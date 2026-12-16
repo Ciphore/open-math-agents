@@ -245,13 +245,13 @@ private structure ZHatIndex where
 private instance (i : ZHatIndex) : NeZero i.modulus :=
   ⟨Nat.ne_of_gt i.positive⟩
 
-private def zHatIndex (n : ℕ) (hn : 0 < n) : ZHatIndex :=
+private def zt (n : ℕ) (hn : 0 < n) : ZHatIndex :=
   ⟨n, hn⟩
 
-private abbrev ZHatAmbient : Type 0 :=
+private abbrev zl : Type 0 :=
   ∀ i : ZHatIndex, ZMod i.modulus
 
-private def zHatDiagonal : ℤ →+* ZHatAmbient where
+private def zs : ℤ →+* zl where
   toFun a i := (a : ZMod i.modulus)
   map_zero' := by
     funext i
@@ -266,11 +266,11 @@ private def zHatDiagonal : ℤ →+* ZHatAmbient where
     funext i
     exact Int.cast_mul a b
 
-private def zHatIntegerSubring : Subring ZHatAmbient :=
-  zHatDiagonal.range
+private def qi : Subring zl :=
+  zs.range
 
-private abbrev ZHatClosureModel : Type 0 :=
-  zHatIntegerSubring.topologicalClosure
+private abbrev zD : Type 0 :=
+  qi.topologicalClosure
 
 /-- The profinite completion `ℤ̂ = lim ℤ/nℤ` over all positive moduli.
 
@@ -278,37 +278,37 @@ This is deliberately a `def`, rather than an `abbrev`: clients use the
 reduction maps and the representation equivalence below instead of depending
 on the closure subtype. -/
 def ZHat : Type 0 :=
-  ZHatClosureModel
+  zD
 
 /-- The closure model equips `ZHat` with its canonical commutative ring structure. -/
 instance : CommRing ZHat := by
-  change CommRing ZHatClosureModel
+  change CommRing zD
   infer_instance
 
 /-- The closure model equips `ZHat` with its subspace topology. -/
 instance : TopologicalSpace ZHat := by
-  change TopologicalSpace ZHatClosureModel
+  change TopologicalSpace zD
   infer_instance
 
 /-- Ring operations on `ZHat` are continuous for the closure-model topology. -/
 instance : IsTopologicalRing ZHat := by
-  change IsTopologicalRing ZHatClosureModel
+  change IsTopologicalRing zD
   infer_instance
 
 /-- The closure-model topology on `ZHat` is Hausdorff. -/
 instance : T2Space ZHat := by
-  change T2Space ZHatClosureModel
+  change T2Space zD
   infer_instance
 
 /-- The profinite integer model is totally disconnected. -/
 instance : TotallyDisconnectedSpace ZHat := by
-  change TotallyDisconnectedSpace ZHatClosureModel
+  change TotallyDisconnectedSpace zD
   infer_instance
 
 /-- The profinite integer closure model is compact. -/
 instance : CompactSpace ZHat :=
   Topology.IsClosedEmbedding.compactSpace
-    (Subring.isClosed_topologicalClosure zHatIntegerSubring).isClosedEmbedding_subtypeVal
+    (Subring.isClosed_topologicalClosure qi).isClosedEmbedding_subtypeVal
 
 /-- `ZHat` as Mathlib's bundled profinite additive group. -/
 def zHatProfiniteAddGrp : ProfiniteAddGrp :=
@@ -325,33 +325,33 @@ def zHatMulProfiniteGrp : ProfiniteGrp :=
   ProfiniteGrp.of (Multiplicative ZHat)
 
 /-- The canonical continuous reduction `ℤ̂ → ℤ/nℤ`. -/
-def zHatReduction (n : ℕ) (hn : 0 < n) :
+def qJ (n : ℕ) (hn : 0 < n) :
     ContinuousAddMonoidHom ZHat (ZMod n) where
-  toFun x := (show ZHatClosureModel from x).1 (zHatIndex n hn)
+  toFun x := (show zD from x).1 (zt n hn)
   map_zero' := rfl
   map_add' _ _ := rfl
   continuous_toFun := by
     change Continuous
-      (fun x : ZHatClosureModel => x.1 (zHatIndex n hn))
-    exact (continuous_apply (zHatIndex n hn)).comp continuous_subtype_val
+      (fun x : zD => x.1 (zt n hn))
+    exact (continuous_apply (zt n hn)).comp continuous_subtype_val
 
 /-- Reduction agrees with the ordinary integer cast.  This is the public
 computation rule; it does not expose the closure model used to construct
 `ZHat`. -/
 @[simp] theorem zHatReduction_intCast (n : ℕ) (hn : 0 < n) (a : ℤ) :
-    zHatReduction n hn (a : ZHat) = (a : ZMod n) :=
+    qJ n hn (a : ZHat) = (a : ZMod n) :=
   rfl
 
 /-- Reduction modulo one sends every profinite integer to the unique residue class. -/
 @[simp] theorem zHatReduction_one (n : ℕ) (hn : 0 < n) :
-    zHatReduction n hn (1 : ZHat) = 1 := by
+    qJ            n hn (1 : ZHat) = 1 := by
   simpa only [Int.cast_one] using zHatReduction_intCast n hn 1
 
 namespace ZHat
 
 /-- Profinite integers are determined by all positive-modulus reductions. -/
 theorem ext {x y : ZHat}
-    (h : ∀ n (hn : 0 < n), zHatReduction n hn x = zHatReduction n hn y) :
+    (h : ∀ n (hn : 0 < n), qJ n hn x = qJ n hn y) :
     x = y := by
   apply Subtype.ext
   funext i
@@ -361,44 +361,44 @@ theorem ext {x y : ZHat}
 end ZHat
 
 /-- Reduction maps commute with reduction along a divisibility relation. -/
-theorem zHatReduction_transition {m n : ℕ}
+theorem qs {m n : ℕ}
     (hm : 0 < m) (hn : 0 < n) (hmn : m ∣ n) (x : ZHat) :
-    ZMod.castHom hmn (ZMod m) (zHatReduction n hn x) =
-      zHatReduction m hm x := by
-  let f : ZHatAmbient → ZMod m :=
-    fun z => ZMod.castHom hmn (ZMod m) (z (zHatIndex n hn))
-  let g : ZHatAmbient → ZMod m :=
-    fun z => z (zHatIndex m hm)
-  have hfg : Set.EqOn f g (zHatIntegerSubring : Set ZHatAmbient) := by
+    ZMod.castHom hmn (ZMod m) (qJ n hn x) =
+      qJ            m hm x := by
+  let f : zl → ZMod m :=
+    fun z => ZMod.castHom hmn (ZMod m) (z (zt n hn))
+  let g : zl → ZMod m :=
+    fun z => z (zt m hm)
+  have hfg : Set.EqOn f g (qi                 : Set zl         ) := by
     rintro _ ⟨a, rfl⟩
     exact map_intCast (ZMod.castHom hmn (ZMod m)) a
   have hf : Continuous f :=
-    continuous_of_discreteTopology.comp (continuous_apply (zHatIndex n hn))
+    continuous_of_discreteTopology.comp (continuous_apply (zt n hn))
   have hg : Continuous g :=
-    continuous_apply (zHatIndex m hm)
+    continuous_apply (zt m hm)
   exact hfg.closure hf hg x.property
 
 /-- The ordinary integers have dense image in their profinite completion. -/
-theorem denseRange_intCast_zHat :
+theorem zr :
     DenseRange (Int.castRingHom ZHat) := by
   have hinclusion : DenseRange
-      (Set.inclusion (Subring.le_topologicalClosure zHatIntegerSubring)) := by
+      (Set.inclusion (Subring.le_topologicalClosure qi                )) := by
     apply (denseRange_inclusion_iff
-      (Subring.le_topologicalClosure zHatIntegerSubring)).2
-    change closure (zHatIntegerSubring : Set ZHatAmbient) ⊆
-      closure (zHatIntegerSubring : Set ZHatAmbient)
+      (Subring.le_topologicalClosure qi)).2
+    change closure (qi : Set zl) ⊆
+      closure (qi : Set zl)
     exact Set.Subset.rfl
-  have hdiagonal : DenseRange zHatDiagonal.rangeRestrict :=
-    zHatDiagonal.rangeRestrict_surjective.denseRange
+  have hdiagonal : DenseRange zs.rangeRestrict :=
+    zs.rangeRestrict_surjective.denseRange
   have hcomp : DenseRange
-      (Set.inclusion (Subring.le_topologicalClosure zHatIntegerSubring) ∘
-        zHatDiagonal.rangeRestrict) :=
+      (Set.inclusion (Subring.le_topologicalClosure qi) ∘
+        zs.rangeRestrict) :=
     hinclusion.comp hdiagonal
       (continuous_inclusion
-        (Subring.le_topologicalClosure zHatIntegerSubring))
+        (Subring.le_topologicalClosure qi))
   have heq :
-      Set.inclusion (Subring.le_topologicalClosure zHatIntegerSubring) ∘
-          zHatDiagonal.rangeRestrict =
+      Set.inclusion (Subring.le_topologicalClosure qi) ∘
+          zs.rangeRestrict =
         (fun a : ℤ => Int.castRingHom ZHat a) := by
     funext a
     apply Subtype.ext
@@ -415,7 +415,7 @@ namespace ClassFormation
 open Set
 noncomputable section
 /-- Multiplication by `n` on the additive group of the profinite integers. -/
-def zHatMulNat (n : ℕ) : ContinuousAddMonoidHom ZHat ZHat where
+def zp (n : ℕ) : ContinuousAddMonoidHom ZHat ZHat where
   toFun := fun x => n • x
   map_zero' := nsmul_zero n
   map_add' := fun x y => nsmul_add x y n
@@ -424,26 +424,26 @@ def zHatMulNat (n : ℕ) : ContinuousAddMonoidHom ZHat ZHat where
 /-- The defining evaluation formula for `zHatMulNat` is `zHatMulNat n x = n • x`. -/
 @[simp]
 theorem zHatMulNat_apply (n : ℕ) (x : ZHat) :
-    zHatMulNat n x = n • x :=
+    zp n x = n • x :=
   rfl
 
 /-- The image `n ℤ̂` is closed. -/
 theorem isClosed_zHatMulNat_range (n : ℕ) :
-    IsClosed ((zHatMulNat n).toAddMonoidHom.range : Set ZHat) := by
+    IsClosed ((zp         n).toAddMonoidHom.range : Set ZHat) := by
   rw [AddMonoidHom.coe_range]
-  exact (isCompact_range (map_continuous (zHatMulNat n))).isClosed
+  exact (isCompact_range (map_continuous (zp n))).isClosed
 
 /-- Establishes the identity `zHatReduction n hn ((Int.castRingHom ZHat) a) = (a : ZMod n)`. -/
 @[simp]
 theorem zHatReduction_int (n : ℕ) (hn : 0 < n) (a : ℤ) :
-    zHatReduction n hn
+    qJ n hn
         ((Int.castRingHom ZHat) a) =
       (a : ZMod n) :=
   rfl
 
 /-- Reduction modulo a positive integer is onto. -/
 theorem zHatReduction_surjective (n : ℕ) (hn : 0 < n) :
-    Function.Surjective (zHatReduction n hn) := by
+    Function.Surjective (qJ            n hn) := by
   intro a
   rcases ZMod.intCast_surjective a with ⟨a, rfl⟩
   exact ⟨(Int.castRingHom ZHat) a, rfl⟩
@@ -454,7 +454,7 @@ Establishes the identity `zHatMulNat n ((Int.castRingHom ZHat) a) = (Int.castRin
 -/
 @[simp]
 theorem zHatMulNat_int (n : ℕ) (a : ℤ) :
-    zHatMulNat n ((Int.castRingHom ZHat) a) =
+    zp n ((Int.castRingHom ZHat) a) =
       (Int.castRingHom ZHat) ((n : ℤ) * a) := by
   apply ZHat.ext
   intro m hm
@@ -463,28 +463,28 @@ theorem zHatMulNat_int (n : ℕ) (a : ℤ) :
 
 /-- The subgroup `n ℤ̂` is exactly the kernel of reduction modulo `n`. -/
 theorem zHatMulNat_range_eq_ker_reduction (n : ℕ) (hn : 0 < n) :
-    (zHatMulNat n).toAddMonoidHom.range =
-      (zHatReduction n hn).toAddMonoidHom.ker := by
+    (zp n).toAddMonoidHom.range =
+      (qJ            n hn).toAddMonoidHom.ker := by
   apply AddSubgroup.ext
   intro y
   constructor
   · rintro ⟨x, rfl⟩
-    change zHatReduction n hn (zHatMulNat n x) = 0
-    change n • zHatReduction n hn x = 0
+    change qJ n hn (zp n x) = 0
+    change n • qJ n hn x = 0
     simp [nsmul_eq_mul]
   · intro hy
     let K : Set ZHat :=
-      ((zHatReduction n hn).toAddMonoidHom.ker : Set ZHat)
+      ((qJ n hn).toAddMonoidHom.ker : Set ZHat)
     let D : Set ZHat :=
       Set.range (Int.castRingHom ZHat)
     have hKopen : IsOpen K := by
-      change IsOpen ((zHatReduction n hn) ⁻¹' ({0} : Set (ZMod n)))
+      change IsOpen ((qJ n hn) ⁻¹' ({0} : Set (ZMod n)))
       have hzeroOpen : IsOpen ({0} : Set (ZMod n)) := isOpen_discrete _
-      exact hzeroOpen.preimage (map_continuous (zHatReduction n hn))
+      exact hzeroOpen.preimage (map_continuous (qJ n hn))
     have hDdense : Dense D := by
-      exact denseRange_intCast_zHat
+      exact zr
     have hKD : K ∩ D ⊆
-        ((zHatMulNat n).toAddMonoidHom.range : Set ZHat) := by
+        ((zp         n).toAddMonoidHom.range : Set ZHat) := by
       rintro _ ⟨hzK, a, rfl⟩
       have ha0 : (a : ZMod n) = 0 := by
         simpa [K] using hzK
@@ -520,13 +520,13 @@ local instance profiniteIntegerPrimeProductFact (p : Nat.Primes) : Fact p.1.Prim
 
 /-- The product of the additive rings of `p`-adic integers over all
 rational primes. -/
-abbrev ProfiniteIntegerPrimeProduct :=
+abbrev qP :=
   ∀ p : Nat.Primes, ℤ_[p.1]
 
 /-- The ring form of the canonical reduction `ℤ̂ → ℤ/nℤ`. -/
-def zHatReductionRingHom (n : ℕ) (hn : 0 < n) :
+def qZ (n : ℕ) (hn : 0 < n) :
     ZHat →+* ZMod n where
-  toFun := zHatReduction n hn
+  toFun := qJ n hn
   map_zero' := rfl
   map_one' := rfl
   map_add' _ _ := rfl
@@ -535,51 +535,51 @@ def zHatReductionRingHom (n : ℕ) (hn : 0 < n) :
 @[simp]
 theorem zHatReductionRingHom_apply
     (n : ℕ) (hn : 0 < n) (z : ZHat) :
-    zHatReductionRingHom n hn z = zHatReduction n hn z :=
+    qZ n hn z = qJ n hn z :=
   rfl
 
 /-- The compatible `p`-power reductions of a profinite integer. -/
-def zHatPadicReduction (p : Nat.Primes) (n : ℕ) :
+def zB (p : Nat.Primes) (n : ℕ) :
     ZHat →+* ZMod (p.1 ^ n) :=
-  zHatReductionRingHom (p.1 ^ n) (pow_pos p.2.pos n)
+  qZ (p.1 ^ n) (pow_pos p.2.pos n)
 
-theorem zHatPadicReduction_compatible
+theorem zd
     (p : Nat.Primes) (m n : ℕ) (hmn : m ≤ n) :
     (ZMod.castHom (pow_dvd_pow p.1 hmn) (ZMod (p.1 ^ m))).comp
-        (zHatPadicReduction p n) =
-      zHatPadicReduction p m := by
+        (zB p n) =
+      zB                 p m := by
   ext z
-  exact zHatReduction_transition
+  exact qs
     (pow_pos p.2.pos m) (pow_pos p.2.pos n)
     (pow_dvd_pow p.1 hmn) z
 
 /-- The `p`-adic coordinate of a profinite integer. -/
-def zHatToPadicInt (p : Nat.Primes) :
+def qh (p : Nat.Primes) :
     ZHat →+* ℤ_[p.1] :=
-  PadicInt.lift (zHatPadicReduction_compatible p)
+  PadicInt.lift (zd p)
 
 @[simp]
-theorem toZModPow_zHatToPadicInt
+theorem zF
     (p : Nat.Primes) (n : ℕ) :
-    (PadicInt.toZModPow n).comp (zHatToPadicInt p) =
-      zHatPadicReduction p n :=
-  PadicInt.lift_spec (zHatPadicReduction_compatible p) n
+    (PadicInt.toZModPow n).comp (qh p) =
+      zB p n :=
+  PadicInt.lift_spec (zd p) n
 
 /-- The canonical ring homomorphism `ℤ̂ → ∏ₚ ℤ_p`. -/
-def zHatToProfiniteIntegerPrimeProduct :
-    ZHat →+* ProfiniteIntegerPrimeProduct :=
-  RingHom.pi zHatToPadicInt
+def qK :
+    ZHat →+* qP :=
+  RingHom.pi qh
 
 @[simp]
 theorem zHatToProfiniteIntegerPrimeProduct_apply
     (z : ZHat) (p : Nat.Primes) :
-    zHatToProfiniteIntegerPrimeProduct z p =
-      zHatToPadicInt p z :=
+    qK z p =
+      qh p z :=
   rfl
 
 /-- The prime-coordinate map separates profinite integers. -/
 theorem zHatToProfiniteIntegerPrimeProduct_injective :
-    Function.Injective zHatToProfiniteIntegerPrimeProduct := by
+    Function.Injective qK                                 := by
   intro x y hxy
   apply ZHat.ext
   intro n hn
@@ -590,19 +590,19 @@ theorem zHatToProfiniteIntegerPrimeProduct_injective :
     Nat.prime_of_mem_primeFactors p.2
   let p' : Nat.Primes := ⟨p.1, hpPrime⟩
   have hpCoord :=
-    congrArg (fun z : ProfiniteIntegerPrimeProduct => z p') hxy
+    congrArg (fun z : qP => z p') hxy
   have hpReduction :=
     congrArg (PadicInt.toZModPow (n.factorization p.1)) hpCoord
   change
     ((PadicInt.toZModPow (n.factorization p.1)).comp
-        (zHatToPadicInt p')) x =
+        (qh p')) x =
       ((PadicInt.toZModPow (n.factorization p.1)).comp
-        (zHatToPadicInt p')) y at hpReduction
-  rw [toZModPow_zHatToPadicInt] at hpReduction
+        (qh p')) y at hpReduction
+  rw [zF] at hpReduction
   have hpReduction' :
-      zHatReduction (p.1 ^ n.factorization p.1)
+      qJ (p.1 ^ n.factorization p.1)
           (pow_pos hpPrime.pos _) x =
-        zHatReduction (p.1 ^ n.factorization p.1)
+        qJ (p.1 ^ n.factorization p.1)
           (pow_pos hpPrime.pos _) y := by
     exact hpReduction
   have hpowDvd :
@@ -611,13 +611,13 @@ theorem zHatToProfiniteIntegerPrimeProduct_injective :
   have hcast :
       ZMod.castHom hpowDvd
           (ZMod (p.1 ^ n.factorization p.1))
-          (zHatReduction n hn x) =
+          (qJ n hn x) =
         ZMod.castHom hpowDvd
           (ZMod (p.1 ^ n.factorization p.1))
-          (zHatReduction n hn y) := by
-    rw [zHatReduction_transition
+          (qJ            n hn y) := by
+    rw [qs
         (pow_pos hpPrime.pos _) hn hpowDvd x,
-      zHatReduction_transition
+      qs
         (pow_pos hpPrime.pos _) hn hpowDvd y]
     exact hpReduction'
   have heval (z : ZMod n) :
@@ -637,55 +637,55 @@ theorem zHatToProfiniteIntegerPrimeProduct_injective :
 
 /-- Each `p`-adic coordinate map is continuous. -/
 theorem continuous_zHatToPadicInt (p : Nat.Primes) :
-    Continuous (zHatToPadicInt p) := by
+    Continuous (qh             p) := by
   apply continuous_of_continuousAt_zero
-    (zHatToPadicInt p).toAddMonoidHom
+    (qh p).toAddMonoidHom
   rw [ContinuousAt, Metric.nhds_basis_closedBall.tendsto_right_iff]
   intro ε hε
   obtain ⟨n, hn⟩ := PadicInt.exists_pow_neg_lt p.1 hε
   let K : Set ZHat :=
-    (zHatPadicReduction p n).toAddMonoidHom.ker
+    (zB p n).toAddMonoidHom.ker
   have hKopen : IsOpen K := by
     change IsOpen
-      ((zHatReduction (p.1 ^ n) (pow_pos p.2.pos n)) ⁻¹'
+      ((qJ (p.1 ^ n) (pow_pos p.2.pos n)) ⁻¹'
         ({0} : Set (ZMod (p.1 ^ n))))
     exact (isOpen_discrete ({0} : Set (ZMod (p.1 ^ n)))).preimage
-      (zHatReduction (p.1 ^ n) (pow_pos p.2.pos n)).continuous
+      (qJ (p.1 ^ n) (pow_pos p.2.pos n)).continuous
   have hKzero : (0 : ZHat) ∈ K := by
-    change zHatPadicReduction p n 0 = 0
+    change zB p n 0 = 0
     exact map_zero _
   apply Filter.mem_of_superset (hKopen.mem_nhds hKzero)
   intro z hz
-  change zHatPadicReduction p n z = 0 at hz
+  change zB p n z = 0 at hz
   have hmod :
-      PadicInt.toZModPow n (zHatToPadicInt p z) = 0 := by
+      PadicInt.toZModPow n (qh             p z) = 0 := by
     have hspec :=
-      RingHom.congr_fun (toZModPow_zHatToPadicInt p n) z
+      RingHom.congr_fun (zF p n) z
     rw [RingHom.comp_apply] at hspec
     rw [hspec]
     exact hz
   have hmem :
-      zHatToPadicInt p z ∈
+      qh p z ∈
         Ideal.span ({(p.1 : ℤ_[p.1]) ^ n} : Set ℤ_[p.1]) := by
     rw [← PadicInt.ker_toZModPow n, RingHom.mem_ker]
     exact hmod
   simp only [Set.mem_ofPred_eq, map_zero]
-  change zHatToPadicInt p z ∈
+  change qh p z ∈
     Metric.closedBall (0 : ℤ_[p.1]) ε
   rw [Metric.mem_closedBall, dist_zero_right]
   exact (PadicInt.norm_le_pow_iff_mem_span_pow
-    (zHatToPadicInt p z) n).2 hmem |>.trans hn.le
+    (qh p z) n).2 hmem |>.trans hn.le
 
 /-- The canonical map to the full prime product is continuous. -/
-theorem continuous_zHatToProfiniteIntegerPrimeProduct :
-    Continuous zHatToProfiniteIntegerPrimeProduct :=
+theorem qj :
+    Continuous qK :=
   continuous_pi continuous_zHatToPadicInt
 
 /-- The diagonal copy of `ℤ` is dense in the product of all `ℤ_p`.
 This is the topological form of the finite Chinese remainder theorem. -/
 theorem denseRange_intCast_profiniteIntegerPrimeProduct :
     DenseRange
-      (Int.castRingHom ProfiniteIntegerPrimeProduct) := by
+      (Int.castRingHom qP                          ) := by
   apply dense_iff_inter_open.mpr
   rintro U hU ⟨x, hx⟩
   obtain ⟨S, u, hu, hSu⟩ :=
@@ -716,7 +716,7 @@ theorem denseRange_intCast_profiniteIntegerPrimeProduct :
     ZMod.prodEquivPi modulus hcoprime
   obtain ⟨a, ha⟩ :=
     ZMod.intCast_surjective (crt.symm target)
-  use Int.castRingHom ProfiniteIntegerPrimeProduct a
+  use Int.castRingHom qP a
   refine ⟨hSu ?_, a, rfl⟩
   intro p hp
   let pS : ↥S := ⟨p, hp⟩
@@ -774,14 +774,14 @@ theorem denseRange_intCast_profiniteIntegerPrimeProduct :
 @[simp]
 theorem zHatToPadicInt_intCast
     (p : Nat.Primes) (a : ℤ) :
-    zHatToPadicInt p (a : ZHat) = (a : ℤ_[p.1]) :=
-  map_intCast (zHatToPadicInt p) a
+    qh p (a : ZHat) = (a : ℤ_[p.1]) :=
+  map_intCast (qh p) a
 
 @[simp]
 theorem zHatToProfiniteIntegerPrimeProduct_intCast
     (a : ℤ) :
-    zHatToProfiniteIntegerPrimeProduct (a : ZHat) =
-      Int.castRingHom ProfiniteIntegerPrimeProduct a := by
+    qK (a : ZHat) =
+      Int.castRingHom qP                           a := by
   funext p
   exact zHatToPadicInt_intCast p a
 
@@ -789,25 +789,25 @@ theorem zHatToProfiniteIntegerPrimeProduct_intCast
 `p`-adic integers is onto.  Compactness closes its range, while the finite
 Chinese remainder theorem makes that range dense. -/
 theorem zHatToProfiniteIntegerPrimeProduct_surjective :
-    Function.Surjective zHatToProfiniteIntegerPrimeProduct := by
+    Function.Surjective qK                                 := by
   have hsubset :
-      Set.range (Int.castRingHom ProfiniteIntegerPrimeProduct) ⊆
-        Set.range zHatToProfiniteIntegerPrimeProduct := by
+      Set.range (Int.castRingHom qP) ⊆
+        Set.range qK                                 := by
     rintro y ⟨a, rfl⟩
     exact
       ⟨(a : ZHat),
         zHatToProfiniteIntegerPrimeProduct_intCast a⟩
   have hdense :
-      Dense (Set.range zHatToProfiniteIntegerPrimeProduct) :=
+      Dense (Set.range qK) :=
     denseRange_intCast_profiniteIntegerPrimeProduct.mono hsubset
   have hclosed :
-      IsClosed (Set.range zHatToProfiniteIntegerPrimeProduct) :=
+      IsClosed (Set.range qK) :=
     (isCompact_range
-      continuous_zHatToProfiniteIntegerPrimeProduct).isClosed
+      qj).isClosed
   intro y
   have hy :
       y ∈ closure
-        (Set.range zHatToProfiniteIntegerPrimeProduct) := by
+        (Set.range qK                                ) := by
     rw [hdense.closure_eq]
     trivial
   rwa [hclosed.closure_eq] at hy
@@ -815,8 +815,8 @@ theorem zHatToProfiniteIntegerPrimeProduct_surjective :
 /-- The Chinese-remainder ring equivalence
 `ℤ̂ ≃ ∏ p : Nat.Primes, ℤ_p`. -/
 noncomputable def zHatRingEquivProfiniteIntegerPrimeProduct :
-    ZHat ≃+* ProfiniteIntegerPrimeProduct :=
-  RingEquiv.ofBijective zHatToProfiniteIntegerPrimeProduct
+    ZHat ≃+* qP :=
+  RingEquiv.ofBijective qK
     ⟨zHatToProfiniteIntegerPrimeProduct_injective,
       zHatToProfiniteIntegerPrimeProduct_surjective⟩
 
@@ -824,7 +824,7 @@ noncomputable def zHatRingEquivProfiniteIntegerPrimeProduct :
 theorem zHatRingEquivProfiniteIntegerPrimeProduct_apply
     (z : ZHat) :
     zHatRingEquivProfiniteIntegerPrimeProduct z =
-      zHatToProfiniteIntegerPrimeProduct z :=
+      qK z :=
   rfl
 
 /-- The Chinese-remainder ring equivalence is a homeomorphism. -/
@@ -832,9 +832,9 @@ theorem isHomeomorph_zHatRingEquivProfiniteIntegerPrimeProduct :
     IsHomeomorph zHatRingEquivProfiniteIntegerPrimeProduct := by
   rw [isHomeomorph_iff_continuous_bijective]
   exact
-    ⟨continuous_zHatToProfiniteIntegerPrimeProduct,
+    ⟨qj,
       (zHatRingEquivProfiniteIntegerPrimeProduct :
-        ZHat ≃ ProfiniteIntegerPrimeProduct).bijective⟩
+        ZHat ≃ qP).bijective⟩
 
 end ClassFormation
 
@@ -857,15 +857,15 @@ namespace ClassFormation
 
 /-- The Chinese-remainder isomorphism as a topological monoid equivalence. -/
 noncomputable def zHatContinuousMulEquivPrimeProduct :
-    ZHat ≃ₜ* ProfiniteIntegerPrimeProduct :=
+    ZHat ≃ₜ* qP :=
   ContinuousMulEquiv.mk'
-    (continuous_zHatToProfiniteIntegerPrimeProduct.homeoOfEquivCompactToT2
+    (qj.homeoOfEquivCompactToT2
       (f := zHatRingEquivProfiniteIntegerPrimeProduct.toEquiv))
     zHatRingEquivProfiniteIntegerPrimeProduct.map_mul
 
 /-- The additive form of the topological Chinese-remainder isomorphism. -/
 noncomputable def zHatContinuousAddEquivPrimeProduct :
-    ZHat ≃ₜ+ ProfiniteIntegerPrimeProduct :=
+    ZHat ≃ₜ+ qP :=
   { zHatRingEquivProfiniteIntegerPrimeProduct.toAddEquiv with
     continuous_toFun :=
       zHatContinuousMulEquivPrimeProduct.continuous_toFun
@@ -889,7 +889,7 @@ equivalence is the canonical `p`-adic coordinate map. -/
 theorem zHatUnitsContinuousMulEquivPrimeProduct_coe_apply
     (u : ZHatˣ) (p : Nat.Primes) :
     (zHatUnitsContinuousMulEquivPrimeProduct u p : ℤ_[p.1]) =
-      zHatToPadicInt p (u : ZHat) :=
+      qh p (u : ZHat) :=
   rfl
 
 end ClassFormation
@@ -905,12 +905,12 @@ open scoped Classical
 noncomputable section
 abbrev R := ∀ n:ℕ+,ZMod (n:ℕ)
 abbrev Z := (Int.castRingHom R).range.topologicalClosure
-def evalHom : ZHat →+ R := AddMonoidHom.pi (fun n:ℕ+ => (zHatReduction n n.property).toAddMonoidHom)
+def evalHom : ZHat →+ R := AddMonoidHom.pi (fun n:ℕ+ => (qJ n n.property).toAddMonoidHom)
 theorem eval_cont : Continuous evalHom :=
-  continuous_pi (fun n => (zHatReduction n n.property).continuous)
+  continuous_pi (fun n => (qJ n n.property).continuous)
 theorem eval_int (z:ℤ) : evalHom (z:ZHat) = (Int.castRingHom R) z := by ext n; exact zHatReduction_intCast n n.property z
 theorem inRange (x:ZHat) : evalHom x ∈ Z := by
-  have dense : DenseRange (Int.cast : ℤ → ZHat) := denseRange_intCast_zHat
+  have dense : DenseRange (Int.cast : ℤ → ZHat) := zr
   have h : Continuous fun y:ZHat=>evalHom y := eval_cont
   have closed : IsClosed ((evalHom : ZHat → R) ⁻¹' (Z : Set R)) := (isClosed_closure (s:=((Int.castRingHom R).range : Set R))).preimage h
   exact dense.induction_on x closed (fun z => eval_int z ▸ Subring.le_topologicalClosure _ ⟨z,rfl⟩)
@@ -956,7 +956,7 @@ noncomputable section
 namespace KummerTheory
 
 /-- The actual field `ℚ(μ∞)` in a fixed separable closure of `ℚ`. -/
-def rationalCyclotomicField :
+def qB :
     IntermediateField ℚ (SeparableClosure ℚ) :=
   IntermediateField.adjoin ℚ
     {ζ : SeparableClosure ℚ |
@@ -966,7 +966,7 @@ def rationalCyclotomicField :
 unity of all positive orders. -/
 noncomputable instance rationalCyclotomicField_isCyclotomicExtension :
     IsCyclotomicExtension (Set.univ : Set ℕ) ℚ
-      rationalCyclotomicField := by
+      qB                      := by
   exact
     IntermediateField.isCyclotomicExtension_adjoin_of_exists_isPrimitiveRoot
       (Set.univ : Set ℕ) ℚ (SeparableClosure ℚ)
@@ -978,17 +978,17 @@ noncomputable instance rationalCyclotomicField_isCyclotomicExtension :
 
 /-- The actual infinite rational cyclotomic extension is abelian Galois. -/
 noncomputable instance rationalCyclotomicField_isAbelianGalois :
-    IsAbelianGalois ℚ rationalCyclotomicField :=
+    IsAbelianGalois ℚ qB :=
   IsCyclotomicExtension.isAbelianGalois
-    (Set.univ : Set ℕ) ℚ rationalCyclotomicField
+    (Set.univ : Set ℕ) ℚ qB
 
 /-- The `n`-th finite cyclotomic level inside `ℚ(μ∞)`.  Positive naturals
 are used so that the zero-order degeneracy cannot enter the directed
 system. -/
-def rationalCyclotomicLevel (n : ℕ+) :
-    IntermediateField ℚ rationalCyclotomicField :=
+def qC (n : ℕ+) :
+    IntermediateField ℚ qB :=
   IntermediateField.adjoin ℚ
-    {ζ : rationalCyclotomicField |
+    {ζ : qB |
       ∃ m ∈ ({(n : ℕ)} : Set ℕ),
         m ≠ 0 ∧ ζ ^ m = 1}
 
@@ -997,58 +997,58 @@ extension. -/
 noncomputable instance rationalCyclotomicLevel_isCyclotomicExtension
     (n : ℕ+) :
     IsCyclotomicExtension {(n : ℕ)} ℚ
-      (rationalCyclotomicLevel n) := by
+      (qC                      n) := by
   exact
     IntermediateField.isCyclotomicExtension_adjoin_of_exists_isPrimitiveRoot
-      {(n : ℕ)} ℚ rationalCyclotomicField
+      {(n : ℕ)} ℚ qB
       (fun m _hm _hm0 =>
         IsCyclotomicExtension.exists_isPrimitiveRoot
           (S := (Set.univ : Set ℕ))
-          ℚ rationalCyclotomicField
+          ℚ qB
           (Set.mem_univ m) _hm0)
 
 /-- Every finite internal cyclotomic level is Galois over `ℚ`. -/
 noncomputable instance rationalCyclotomicLevel_isGalois
     (n : ℕ+) :
-    IsGalois ℚ (rationalCyclotomicLevel n) :=
+    IsGalois ℚ (qC n) :=
   IsCyclotomicExtension.isGalois
-    {(n : ℕ)} ℚ (rationalCyclotomicLevel n)
+    {(n : ℕ)} ℚ (qC n)
 
 /-- A finite level of `ℚ(μ∞)` carries mathlib's standard number-field
 structure coming from its singleton cyclotomic presentation. -/
 noncomputable instance rationalCyclotomicLevel_numberField
     (n : ℕ+) :
-    NumberField (rationalCyclotomicLevel n) :=
+    NumberField (qC n) :=
   IsCyclotomicExtension.numberField
-    {(n : ℕ)} ℚ (rationalCyclotomicLevel n)
+    {(n : ℕ)} ℚ (qC n)
 
 /-- Divisibility of orders gives the canonical inclusion between internal
 cyclotomic levels. -/
-theorem rationalCyclotomicLevel_mono
+theorem zf
     {m n : ℕ+}
     (h : (m : ℕ) ∣ (n : ℕ)) :
-    rationalCyclotomicLevel m ≤
-      rationalCyclotomicLevel n :=
+    qC m ≤
+      qC n :=
   IntermediateField.isCyclotomicExtension_le_of_dvd
-    ℚ rationalCyclotomicField (m : ℕ) (n : ℕ)
-    (rationalCyclotomicLevel m)
-    (rationalCyclotomicLevel n)
+    ℚ qB (m : ℕ) (n : ℕ)
+    (qC m)
+    (qC n)
     (h₁ := rationalCyclotomicLevel_isCyclotomicExtension m)
     (h₂ := rationalCyclotomicLevel_isCyclotomicExtension n)
     h
 
 /-- The internal finite cyclotomic levels exhaust `ℚ(μ∞)`. -/
 theorem iSup_rationalCyclotomicLevel :
-    (⨆ n : ℕ+, rationalCyclotomicLevel n) = ⊤ := by
+    (⨆ n : ℕ+, qC                      n) = ⊤ := by
   have htop :
       IntermediateField.adjoin ℚ
-          {ζ : rationalCyclotomicField |
+          {ζ : qB |
             ∃ n : ℕ, n ∈ (Set.univ : Set ℕ) ∧
               n ≠ 0 ∧ ζ ^ n = 1} =
         ⊤ :=
     IntermediateField.adjoin_eq_top_of_algebra ℚ _
       ((IsCyclotomicExtension.iff_adjoin_eq_top
-        (Set.univ : Set ℕ) ℚ rationalCyclotomicField).1
+        (Set.univ : Set ℕ) ℚ qB).1
           inferInstance).2
   apply le_antisymm le_top
   rw [← htop, IntermediateField.adjoin_le_iff]
@@ -1056,9 +1056,9 @@ theorem iSup_rationalCyclotomicLevel :
   let npos : ℕ+ := ⟨n, Nat.pos_of_ne_zero hn0⟩
   exact
     (le_iSup
-      (fun m : ℕ+ => rationalCyclotomicLevel m) npos)
+      (fun m : ℕ+ => qC m) npos)
       (IntermediateField.subset_adjoin ℚ
-        {x : rationalCyclotomicField |
+        {x : qB |
           ∃ m ∈ ({(npos : ℕ)} : Set ℕ),
             m ≠ 0 ∧ x ^ m = 1}
         (by
@@ -1097,12 +1097,12 @@ open ClassFormation
 unity of every nonzero order. -/
 noncomputable instance rationalCyclotomicField_hasEnoughRootsOfUnity
     (n : ℕ) [NeZero n] :
-    HasEnoughRootsOfUnity rationalCyclotomicField n where
+    HasEnoughRootsOfUnity qB n where
   prim :=
     IsCyclotomicExtension.exists_isPrimitiveRoot
       (S := (Set.univ : Set ℕ))
-      ℚ rationalCyclotomicField (Set.mem_univ n) (NeZero.ne n)
-  cyc := rootsOfUnity.isCyclic rationalCyclotomicField n
+      ℚ qB (Set.mem_univ n) (NeZero.ne n)
+  cyc := rootsOfUnity.isCyclic qB n
 
 local instance rationalCyclotomicCharacterFact (p : Nat.Primes) : Fact p.1.Prime :=
   ⟨p.2⟩
@@ -1110,30 +1110,30 @@ local instance rationalCyclotomicCharacterFact (p : Nat.Primes) : Fact p.1.Prime
 /-- The product, over all rational primes, of mathlib's `p`-adic
 cyclotomic characters of `Gal(rationalCyclotomicField / ℚ)`. -/
 noncomputable def rationalCyclotomicCharacterPrimeProduct :
-    (rationalCyclotomicField ≃ₐ[ℚ] rationalCyclotomicField) →ₜ*
+    (qB ≃ₐ[ℚ] qB) →ₜ*
       ((p : Nat.Primes) → ℤ_[p.1]ˣ) where
   toMonoidHom :=
     MonoidHom.pi fun p =>
-      (cyclotomicCharacter rationalCyclotomicField p.1).comp
+      (cyclotomicCharacter qB p.1).comp
         (MulSemiringAction.toRingAut
-          (rationalCyclotomicField ≃ₐ[ℚ] rationalCyclotomicField)
-          rationalCyclotomicField)
+          (qB ≃ₐ[ℚ] qB)
+          qB)
   continuous_toFun :=
     continuous_pi fun p =>
       cyclotomicCharacter.continuous
-        p.1 ℚ rationalCyclotomicField
+        p.1 ℚ qB
 
 /-- Evaluation at a prime is the corresponding mathlib cyclotomic
 character. -/
 @[simp]
 theorem rationalCyclotomicCharacterPrimeProduct_apply
-    (σ : rationalCyclotomicField ≃ₐ[ℚ] rationalCyclotomicField)
+    (σ : qB ≃ₐ[ℚ] qB)
     (p : Nat.Primes) :
     rationalCyclotomicCharacterPrimeProduct σ p =
-      cyclotomicCharacter rationalCyclotomicField p.1
+      cyclotomicCharacter qB p.1
         (MulSemiringAction.toRingAut
-          (rationalCyclotomicField ≃ₐ[ℚ] rationalCyclotomicField)
-          rationalCyclotomicField σ) :=
+          (qB ≃ₐ[ℚ] qB)
+          qB σ) :=
   rfl
 
 section PrimePowerCharacter
@@ -1141,52 +1141,52 @@ section PrimePowerCharacter
 -- Expose the exact prime-power index to Lean 4.33 instance matching. Both
 -- proposition-valued instances are supplied by the existing canonical factories.
 local instance primePowerLevelNumberField (p : Nat.Primes) (k : ℕ) :
-    NumberField (rationalCyclotomicLevel ⟨p.1 ^ k, pow_pos p.2.pos k⟩) :=
+    NumberField (qC ⟨p.1 ^ k, pow_pos p.2.pos k⟩) :=
   rationalCyclotomicLevel_numberField ⟨p.1 ^ k, pow_pos p.2.pos k⟩
 
 local instance primePowerLevelIsGalois (p : Nat.Primes) (k : ℕ) :
-    IsGalois ℚ (rationalCyclotomicLevel ⟨p.1 ^ k, pow_pos p.2.pos k⟩) :=
+    IsGalois ℚ (qC ⟨p.1 ^ k, pow_pos p.2.pos k⟩) :=
   rationalCyclotomicLevel_isGalois ⟨p.1 ^ k, pow_pos p.2.pos k⟩
 
 /-- Reduction of the `p`-coordinate modulo `p ^ k` is the standard
 mathlib character of the finite internal cyclotomic level. -/
-theorem rationalCyclotomicCharacterPrimeProduct_toZModPow
-    (σ : rationalCyclotomicField ≃ₐ[ℚ] rationalCyclotomicField)
+theorem qx
+    (σ : qB ≃ₐ[ℚ] qB)
     (p : Nat.Primes) (k : ℕ) :
     Units.map (PadicInt.toZModPow k).toMonoidHom
         (rationalCyclotomicCharacterPrimeProduct σ p) =
       IsCyclotomicExtension.Rat.galEquivZMod
         (p.1 ^ k)
-        (rationalCyclotomicLevel
+        (qC
           ⟨p.1 ^ k, pow_pos p.2.pos k⟩)
         (hK :=
           rationalCyclotomicLevel_isCyclotomicExtension
             ⟨p.1 ^ k, pow_pos p.2.pos k⟩)
         (σ.restrictNormal
-          (rationalCyclotomicLevel
+          (qC
             ⟨p.1 ^ k, pow_pos p.2.pos k⟩)) := by
   let n : ℕ+ := ⟨p.1 ^ k, pow_pos p.2.pos k⟩
-  let F := rationalCyclotomicLevel n
+  let F := qC n
   let : IsCyclotomicExtension {p.1 ^ k} ℚ F := by
-    change IsCyclotomicExtension {(n : ℕ)} ℚ (rationalCyclotomicLevel n)
+    change IsCyclotomicExtension {(n : ℕ)} ℚ (qC n)
     exact rationalCyclotomicLevel_isCyclotomicExtension n
   let ζ : F :=
     IsCyclotomicExtension.zeta (p.1 ^ k) ℚ F
   have hζ : IsPrimitiveRoot ζ (p.1 ^ k) :=
     IsCyclotomicExtension.zeta_spec (p.1 ^ k) ℚ F
-  let t : rationalCyclotomicField :=
-    algebraMap F rationalCyclotomicField ζ
+  let t : qB :=
+    algebraMap F qB ζ
   have ht : t ^ (p.1 ^ k) = 1 := by
     dsimp only [t]
     rw [← map_pow, hζ.pow_eq_one, map_one]
-  let g : rationalCyclotomicField ≃+* rationalCyclotomicField :=
+  let g : qB ≃+* qB :=
     MulSemiringAction.toRingAut
-      (rationalCyclotomicField ≃ₐ[ℚ] rationalCyclotomicField)
-      rationalCyclotomicField σ
+      (qB ≃ₐ[ℚ] qB)
+      qB σ
   have hinfinite :
       g t =
         t ^ ((cyclotomicCharacter
-          rationalCyclotomicField p.1 g).val.toZModPow k).val :=
+          qB p.1 g).val.toZModPow k).val :=
     cyclotomicCharacter.spec p.1 g t ht
   have hfinite :
       (σ.restrictNormal F) ζ =
@@ -1196,7 +1196,7 @@ theorem rationalCyclotomicCharacterPrimeProduct_toZModPow
       (p.1 ^ k) F (σ.restrictNormal F) hζ.pow_eq_one
   have hζmap : IsPrimitiveRoot t (p.1 ^ k) := by
     exact hζ.map_of_injective
-      (algebraMap F rationalCyclotomicField).injective
+      (algebraMap F qB).injective
   change
     Units.map (PadicInt.toZModPow k).toMonoidHom
         (rationalCyclotomicCharacterPrimeProduct σ p) =
@@ -1212,10 +1212,10 @@ theorem rationalCyclotomicCharacterPrimeProduct_toZModPow
       rw [rationalCyclotomicCharacterPrimeProduct_apply]
       exact hinfinite.symm
     _ = σ t := rfl
-    _ = algebraMap F rationalCyclotomicField
+    _ = algebraMap F qB
         ((σ.restrictNormal F) ζ) :=
       (AlgEquiv.restrictNormal_commutes σ F ζ).symm
-    _ = algebraMap F rationalCyclotomicField
+    _ = algebraMap F qB
         (ζ ^ (IsCyclotomicExtension.Rat.galEquivZMod
           (p.1 ^ k) F (σ.restrictNormal F)).val.val) := by
       rw [hfinite]
@@ -1228,7 +1228,7 @@ end PrimePowerCharacter
 /-- The rational cyclotomic character with its canonical profinite
 integer-unit target. -/
 noncomputable def rationalCyclotomicCharacter :
-    (rationalCyclotomicField ≃ₐ[ℚ] rationalCyclotomicField) →ₜ* ZHatˣ :=
+    (qB ≃ₐ[ℚ] qB) →ₜ* ZHatˣ :=
   (ContinuousMonoidHom.toContinuousMonoidHom
     zHatUnitsContinuousMulEquivPrimeProduct.symm).comp
       rationalCyclotomicCharacterPrimeProduct
@@ -1260,34 +1260,34 @@ local instance rationalCyclotomicCharacterEquivFact (p : Nat.Primes) : Fact p.1.
 
 /-- The `p ^ k` reduction of the cyclotomic character can be read from
 any finite cyclotomic level whose order is divisible by `p ^ k`. -/
-theorem rationalCyclotomicCharacterPrimeProduct_toZModPow_of_dvd
-    (σ : rationalCyclotomicField ≃ₐ[ℚ] rationalCyclotomicField)
+theorem qb
+    (σ : qB ≃ₐ[ℚ] qB)
     (p : Nat.Primes) (k : ℕ) (n : ℕ+)
     (h : p.1 ^ k ∣ (n : ℕ)) :
     Units.map (PadicInt.toZModPow k).toMonoidHom
         (rationalCyclotomicCharacterPrimeProduct σ p) =
       ZMod.unitsMap h
         (IsCyclotomicExtension.Rat.galEquivZMod
-          (n : ℕ) (rationalCyclotomicLevel n)
-          (σ.restrictNormal (rationalCyclotomicLevel n))) := by
+          (n : ℕ) (qC n)
+          (σ.restrictNormal (qC                      n))) := by
   let m : ℕ+ := ⟨p.1 ^ k, pow_pos p.2.pos k⟩
-  let F := rationalCyclotomicLevel m
-  let K := rationalCyclotomicLevel n
+  let F := qC m
+  let K := qC n
   let : IsCyclotomicExtension {p.1 ^ k} ℚ F := by
     change IsCyclotomicExtension {(m : ℕ)} ℚ
-      (rationalCyclotomicLevel m)
+      (qC m)
     exact rationalCyclotomicLevel_isCyclotomicExtension m
   have hFK : F ≤ K :=
-    rationalCyclotomicLevel_mono h
+    zf h
   let ζ : F :=
     IsCyclotomicExtension.zeta (p.1 ^ k) ℚ F
   have hζ : IsPrimitiveRoot ζ (p.1 ^ k) :=
     IsCyclotomicExtension.zeta_spec (p.1 ^ k) ℚ F
-  let x : rationalCyclotomicField :=
-    algebraMap F rationalCyclotomicField ζ
+  let x : qB :=
+    algebraMap F qB ζ
   have hζx : IsPrimitiveRoot x (p.1 ^ k) :=
     hζ.map_of_injective
-      (algebraMap F rationalCyclotomicField).injective
+      (algebraMap F qB).injective
   let y : K :=
     IntermediateField.inclusion hFK ζ
   have hy : y ^ (n : ℕ) = 1 := by
@@ -1321,7 +1321,7 @@ theorem rationalCyclotomicCharacterPrimeProduct_toZModPow_of_dvd
         (rationalCyclotomicCharacterPrimeProduct σ p) =
         a := by
       simpa only [a, F, m] using
-        rationalCyclotomicCharacterPrimeProduct_toZModPow σ p k
+        qx σ p k
     _ = ZMod.unitsMap h b := by
       suffices x ^ a.val.val = x ^ b.val.val by
         rw [(hζx.isOfFinOrder (NeZero.ne _)).pow_inj_mod,
@@ -1332,18 +1332,18 @@ theorem rationalCyclotomicCharacterPrimeProduct_toZModPow_of_dvd
         rwa [Units.ext_iff]
       calc
         x ^ a.val.val =
-            algebraMap F rationalCyclotomicField
+            algebraMap F qB
               (ζ ^ a.val.val) := by
           rw [map_pow]
-        _ = algebraMap F rationalCyclotomicField
+        _ = algebraMap F qB
               ((σ.restrictNormal F) ζ) := by
           rw [ha]
         _ = σ x :=
           AlgEquiv.restrictNormal_commutes σ F ζ
-        _ = algebraMap K rationalCyclotomicField
+        _ = algebraMap K qB
               ((σ.restrictNormal K) y) :=
           (AlgEquiv.restrictNormal_commutes σ K y).symm
-        _ = algebraMap K rationalCyclotomicField
+        _ = algebraMap K qB
               (y ^ b.val.val) := by
           rw [hb]
         _ = x ^ b.val.val := by
@@ -1356,9 +1356,9 @@ theorem rationalCyclotomicCharacterPrimeProduct_injective :
     Function.Injective rationalCyclotomicCharacterPrimeProduct := by
   intro σ τ hστ
   have hrestrict (n : ℕ+) :
-      σ.restrictNormal (rationalCyclotomicLevel n) =
-        τ.restrictNormal (rationalCyclotomicLevel n) := by
-    let K := rationalCyclotomicLevel n
+      σ.restrictNormal (qC n) =
+        τ.restrictNormal (qC                      n) := by
+    let K := qC n
     apply
       (IsCyclotomicExtension.Rat.galEquivZMod
         (n : ℕ) K).injective
@@ -1380,9 +1380,9 @@ theorem rationalCyclotomicCharacterPrimeProduct_injective :
       congrArg (Units.map (PadicInt.toZModPow k).toMonoidHom)
         hpCoordinate
     rw [
-      rationalCyclotomicCharacterPrimeProduct_toZModPow_of_dvd
+      qb
         σ p k n hpow,
-      rationalCyclotomicCharacterPrimeProduct_toZModPow_of_dvd
+      qb
         τ p k n hpow] at hpReduction
     have heval (z : ZMod (n : ℕ)) :
         e z q =
@@ -1401,7 +1401,7 @@ theorem rationalCyclotomicCharacterPrimeProduct_injective :
         (fun u : (ZMod (p.1 ^ k))ˣ =>
           (u : ZMod (p.1 ^ k)))
         hpReduction
-  let E : IntermediateField ℚ rationalCyclotomicField :=
+  let E : IntermediateField ℚ qB :=
     { AlgHom.equalizer σ.toAlgHom τ.toAlgHom with
       inv_mem' := by
         intro x hx
@@ -1409,26 +1409,26 @@ theorem rationalCyclotomicCharacterPrimeProduct_injective :
         change σ x⁻¹ = τ x⁻¹
         simpa only [map_inv₀] using congrArg Inv.inv hx }
   have hlevel (n : ℕ+) :
-      rationalCyclotomicLevel n ≤ E := by
+      qC                      n ≤ E := by
     intro x hx
     change σ x = τ x
-    let y : rationalCyclotomicLevel n := ⟨x, hx⟩
+    let y : qC n := ⟨x, hx⟩
     calc
       σ x =
-          algebraMap (rationalCyclotomicLevel n)
-            rationalCyclotomicField
+          algebraMap (qC n)
+            qB
             ((σ.restrictNormal
-              (rationalCyclotomicLevel n)) y) :=
+              (qC n)) y) :=
         (AlgEquiv.restrictNormal_commutes σ
-          (rationalCyclotomicLevel n) y).symm
-      _ = algebraMap (rationalCyclotomicLevel n)
-            rationalCyclotomicField
+          (qC n) y).symm
+      _ = algebraMap (qC n)
+            qB
             ((τ.restrictNormal
-              (rationalCyclotomicLevel n)) y) := by
+              (qC                      n)) y) := by
         rw [hrestrict n]
       _ = τ x :=
         AlgEquiv.restrictNormal_commutes τ
-          (rationalCyclotomicLevel n) y
+          (qC n) y
   have hE : E = ⊤ := by
     apply top_unique
     rw [← iSup_rationalCyclotomicLevel]
@@ -1458,38 +1458,38 @@ theorem rationalCyclotomicCharacter_surjective :
     Function.Surjective rationalCyclotomicCharacter := by
   intro u
   let τ (n : ℕ+) :
-      rationalCyclotomicLevel n ≃ₐ[ℚ]
-        rationalCyclotomicLevel n :=
+      qC n ≃ₐ[ℚ]
+        qC n :=
     (IsCyclotomicExtension.Rat.galEquivZMod
-      (n : ℕ) (rationalCyclotomicLevel n)).symm
+      (n : ℕ) (qC n)).symm
         (Units.map
-          (zHatReductionRingHom (n : ℕ) n.2) u)
+          (qZ (n : ℕ) n.2) u)
   let C (n : ℕ+) :
       Set
-        (rationalCyclotomicField ≃ₐ[ℚ]
-          rationalCyclotomicField) :=
+        (qB ≃ₐ[ℚ]
+          qB) :=
     {σ |
-      σ.restrictNormal (rationalCyclotomicLevel n) = τ n}
+      σ.restrictNormal (qC n) = τ n}
   have hclosed (n : ℕ+) : IsClosed (C n) := by
-    let : FiniteDimensional ℚ (rationalCyclotomicLevel n) :=
+    let : FiniteDimensional ℚ (qC n) :=
       IsCyclotomicExtension.finiteDimensional
-        {(n : ℕ)} ℚ (rationalCyclotomicLevel n)
+        {(n : ℕ)} ℚ (qC n)
     change IsClosed
       {σ :
-          rationalCyclotomicField ≃ₐ[ℚ]
-            rationalCyclotomicField |
-        σ.restrictNormal (rationalCyclotomicLevel n) = τ n}
+          qB ≃ₐ[ℚ]
+            qB |
+        σ.restrictNormal (qC n) = τ n}
     refine @isClosed_eq
-      (rationalCyclotomicLevel n ≃ₐ[ℚ]
-        rationalCyclotomicLevel n)
-      (rationalCyclotomicField ≃ₐ[ℚ]
-        rationalCyclotomicField)
+      (qC n ≃ₐ[ℚ]
+        qC n)
+      (qB ≃ₐ[ℚ]
+        qB)
       inferInstance inferInstance krullTopology_t2
       _ _ ?_ ?_
     · exact
         InfiniteGalois.restrictNormalHom_continuous
-          (k := ℚ) (K := rationalCyclotomicField)
-          (rationalCyclotomicLevel n)
+          (k := ℚ) (K := qB)
+          (qC n)
     · exact continuous_const
   have hfip (s : Finset ℕ+) :
       (⋂ n ∈ s, C n).Nonempty := by
@@ -1499,8 +1499,8 @@ theorem rationalCyclotomicCharacter_surjective :
     obtain ⟨σ, hσN⟩ :=
       (AlgEquiv.restrictNormalHom_surjective
         (F := ℚ)
-        (K₁ := rationalCyclotomicLevel N)
-        (E := rationalCyclotomicField)) (τ N)
+        (K₁ := qC N)
+        (E := qB)) (τ N)
     refine ⟨σ, ?_⟩
     rw [Set.mem_iInter₂]
     intro n hn
@@ -1511,10 +1511,10 @@ theorem rationalCyclotomicCharacter_surjective :
       exact
         Finset.dvd_prod_of_mem
           (fun m : ℕ+ => (m : ℕ)) hn
-    let F := rationalCyclotomicLevel n
-    let K := rationalCyclotomicLevel N
+    let F := qC n
+    let K := qC N
     have hFK : F ≤ K :=
-      rationalCyclotomicLevel_mono hnN
+      zf hnN
     let algFK : Algebra F K :=
       RingHom.toAlgebra
         (IntermediateField.inclusion hFK).toRingHom
@@ -1523,11 +1523,11 @@ theorem rationalCyclotomicCharacter_surjective :
     let : Algebra F K := algFK
     let : IsScalarTower ℚ F K :=
       IsScalarTower.of_algebraMap_eq' rfl
-    let : IsScalarTower ℚ F rationalCyclotomicField :=
+    let : IsScalarTower ℚ F qB :=
       IsScalarTower.of_algebraMap_eq' rfl
-    let : IsScalarTower ℚ K rationalCyclotomicField :=
+    let : IsScalarTower ℚ K qB :=
       IsScalarTower.of_algebraMap_eq' rfl
-    let : IsScalarTower F K rationalCyclotomicField :=
+    let : IsScalarTower F K qB :=
       IsScalarTower.of_algebraMap_eq' rfl
     have hτ :
         (AlgEquiv.restrictNormalHom F) (τ N) = τ n := by
@@ -1546,10 +1546,10 @@ theorem rationalCyclotomicCharacter_surjective :
       apply Units.ext
       change
         ZMod.castHom hnN (ZMod (n : ℕ))
-            (zHatReduction (N : ℕ) N.2 (u : ZHat)) =
-          zHatReduction (n : ℕ) n.2 (u : ZHat)
+            (qJ (N : ℕ) N.2 (u : ZHat)) =
+          qJ (n : ℕ) n.2 (u : ZHat)
       exact
-        zHatReduction_transition
+        qs
           n.2 N.2 hnN (u : ZHat)
     change σ.restrictNormal F = τ n
     calc
@@ -1585,42 +1585,42 @@ theorem rationalCyclotomicCharacter_surjective :
   have hσn : σ ∈ C n :=
     Set.mem_iInter.mp hσ n
   change
-    σ.restrictNormal (rationalCyclotomicLevel n) =
+    σ.restrictNormal (qC n) =
       τ n at hσn
   have hleft :=
-    rationalCyclotomicCharacterPrimeProduct_toZModPow
+    qx
       σ p k
   rw [hσn] at hleft
   change
     Units.map (PadicInt.toZModPow k).toMonoidHom
         (rationalCyclotomicCharacterPrimeProduct σ p) =
       (IsCyclotomicExtension.Rat.galEquivZMod
-        (n : ℕ) (rationalCyclotomicLevel n))
+        (n : ℕ) (qC n))
         ((IsCyclotomicExtension.Rat.galEquivZMod
-          (n : ℕ) (rationalCyclotomicLevel n)).symm
+          (n : ℕ) (qC n)).symm
           (Units.map
-            (zHatReductionRingHom (n : ℕ) n.2).toMonoidHom u))
+            (qZ (n : ℕ) n.2).toMonoidHom u))
       at hleft
   rw [MulEquiv.apply_symm_apply] at hleft
   have hright :
       Units.map (PadicInt.toZModPow k).toMonoidHom
           (zHatUnitsContinuousMulEquivPrimeProduct u p) =
         Units.map
-          (zHatReductionRingHom
+          (qZ
             (p.1 ^ k) (pow_pos p.2.pos k)) u := by
     apply Units.ext
     change
       PadicInt.toZModPow k
           (zHatUnitsContinuousMulEquivPrimeProduct u p :
             ℤ_[p.1]) =
-        zHatReduction (p.1 ^ k)
+        qJ (p.1 ^ k)
           (pow_pos p.2.pos k) (u : ZHat)
     rw [
       zHatUnitsContinuousMulEquivPrimeProduct_coe_apply]
-    simpa only [RingHom.comp_apply, zHatPadicReduction,
+    simpa only [RingHom.comp_apply, zB,
       zHatReductionRingHom_apply] using
       RingHom.congr_fun
-        (toZModPow_zHatToPadicInt p k) (u : ZHat)
+        (zF p k) (u : ZHat)
   exact
     congrArg
       (fun z : (ZMod (p.1 ^ k))ˣ =>
@@ -1630,8 +1630,8 @@ theorem rationalCyclotomicCharacter_surjective :
 /-- The canonical topological equivalence
 `Gal(ℚ(μ∞)/ℚ) ≃ ℤ̂ˣ`. -/
 noncomputable def rationalCyclotomicCharacterContinuousMulEquiv :
-    (rationalCyclotomicField ≃ₐ[ℚ]
-      rationalCyclotomicField) ≃ₜ* ZHatˣ :=
+    (qB ≃ₐ[ℚ]
+      qB) ≃ₜ* ZHatˣ :=
   let e :=
     MulEquiv.ofBijective
       rationalCyclotomicCharacter.toMonoidHom
@@ -1649,8 +1649,8 @@ character. -/
 theorem
     zHatUnitsContinuousMulEquivPrimeProduct_rationalCyclotomicCharacter
     (σ :
-      rationalCyclotomicField ≃ₐ[ℚ]
-        rationalCyclotomicField)
+      qB ≃ₐ[ℚ]
+        qB)
     (p : Nat.Primes) :
     zHatUnitsContinuousMulEquivPrimeProduct
         (rationalCyclotomicCharacterContinuousMulEquiv σ) p =
@@ -1677,7 +1677,7 @@ namespace TunnellRationalDegreeCoordinates
 open ClassFormation KummerTheory
 noncomputable section
 local instance (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩
-abbrev P := ProfiniteIntegerPrimeProduct
+abbrev P := qP
 abbrev U := (p : Nat.Primes) → ℤ_[p.val]ˣ
 abbrev Z := TunnellProfiniteCoordinate.Z
 abbrev G := Gal(SeparableClosure ℚ/ℚ)
@@ -1690,19 +1690,19 @@ local instance : IsGalois ℚ (SeparableClosure ℚ) :=
 def chi : G →* U :=
   zHatUnitsContinuousMulEquivPrimeProduct.toMulEquiv.toMonoidHom.comp
     (rationalCyclotomicCharacterContinuousMulEquiv.toMulEquiv.toMonoidHom.comp
-      (AlgEquiv.restrictNormalHom (F:=ℚ) (K₁:=SeparableClosure ℚ) rationalCyclotomicField))
+      (AlgEquiv.restrictNormalHom (F:=ℚ) (K₁:=SeparableClosure ℚ) qB))
 
 theorem chi_cont : Continuous chi := by
-  letI : @Normal ℚ rationalCyclotomicField _ _ rationalCyclotomicField.algebra' := by
-    rw [show rationalCyclotomicField.algebra' = (inferInstance : Algebra ℚ rationalCyclotomicField) from Subsingleton.elim _ _]
+  letI : @Normal ℚ qB                      _ _ qB.algebra'                      := by
+    rw [show qB.algebra' = (inferInstance : Algebra ℚ qB) from Subsingleton.elim _ _]
     exact rationalCyclotomicField_isAbelianGalois.toIsGalois.to_normal
   exact zHatUnitsContinuousMulEquivPrimeProduct.continuous.comp
     (rationalCyclotomicCharacterContinuousMulEquiv.continuous.comp
-      (InfiniteGalois.restrictNormalHom_continuous rationalCyclotomicField))
+      (InfiniteGalois.restrictNormalHom_continuous qB))
 
 theorem chi_surj : Function.Surjective chi := zHatUnitsContinuousMulEquivPrimeProduct.surjective.comp
   (rationalCyclotomicCharacterContinuousMulEquiv.surjective.comp
-    (AlgEquiv.restrictNormalHom_surjective (F:=ℚ) (K₁:=rationalCyclotomicField) (E:=SeparableClosure ℚ)))
+    (AlgEquiv.restrictNormalHom_surjective (F:=ℚ) (K₁:=qB) (E:=SeparableClosure ℚ)))
 
 end
 end TunnellRationalDegreeCoordinates
@@ -1716,18 +1716,18 @@ open Set ClassFormation TunnellRationalDegreeCoordinates
 noncomputable section
 
 def reduction (m : ℕ+) : U →* (ZMod m.val)ˣ :=
-  (Units.map (zHatReductionRingHom m.val m.property).toMonoidHom).comp
+  (Units.map (qZ m.val m.property).toMonoidHom).comp
     zHatUnitsContinuousMulEquivPrimeProduct.symm.toMulEquiv.toMonoidHom
 
 theorem reduction_cont (m : ℕ+) : Continuous (reduction m) :=
   (continuous_of_discreteTopology (f:=id)).comp
-    (((zHatReduction m.val m.property).continuous.units_map (zHatReductionRingHom m.val m.property).toMonoidHom).comp
+    (((qJ m.val m.property).continuous.units_map (qZ m.val m.property).toMonoidHom).comp
     zHatUnitsContinuousMulEquivPrimeProduct.symm.continuous)
 
 theorem reduce_dvd (m n : ℕ+) (hn : m.val ∣ n.val) (u : U) :
     ZMod.unitsMap hn (reduction n u) = reduction m u := by
   apply Units.ext
-  exact zHatReduction_transition m.property n.property hn _
+  exact qs m.property n.property hn _
 
 end
 end TunnellCyclotomicConductors
@@ -1741,7 +1741,7 @@ open ClassFormation TunnellRationalDegreeCoordinates TunnellProfiniteCoordinate
 noncomputable section
 def ring : ZHat ≃+* TunnellProfiniteCoordinate.Z where
   __ := equiv
-  map_mul' a b := Subtype.ext (funext (fun n => (zHatReductionRingHom n.val n.property).map_mul a b))
+  map_mul' a b := Subtype.ext (funext (fun n => (qZ n.val n.property).map_mul a b))
 
 def E : U ≃* TunnellProfiniteCoordinate.Zˣ :=
   zHatUnitsContinuousMulEquivPrimeProduct.symm.toMulEquiv.trans (Units.mapEquiv ring.toMulEquiv)
@@ -1768,18 +1768,18 @@ theorem prime_projection (p : Nat.Primes) (k : ℕ) (u : U) :
     Units.map (PadicInt.toZModPow k).toMonoidHom (u p)=reduction ⟨p.val^k,pow_pos p.property.pos k⟩ u := by
   obtain ⟨x,rfl⟩ := zHatUnitsContinuousMulEquivPrimeProduct.surjective u
   apply Units.ext
-  change PadicInt.toZModPow k (zHatToPadicInt p x.val) = zHatReductionRingHom _ _
+  change PadicInt.toZModPow k (qh p x.val) = qZ _ _
     (zHatUnitsContinuousMulEquivPrimeProduct.symm (zHatUnitsContinuousMulEquivPrimeProduct x)).val
   rw [ContinuousMulEquiv.symm_apply_apply]
-  exact RingHom.congr_fun (toZModPow_zHatToPadicInt p k) x.val
+  exact RingHom.congr_fun (zF p k) x.val
 
-abbrev res (s : G) : Gal(rationalCyclotomicField/ℚ) :=
-  (AlgEquiv.restrictNormalHom (F:=ℚ) (K₁:=SeparableClosure ℚ) rationalCyclotomicField) s
+abbrev res (s : G) : Gal(qB/ℚ) :=
+  (AlgEquiv.restrictNormalHom (F:=ℚ) (K₁:=SeparableClosure ℚ) qB) s
 
 theorem finite_level (m : ℕ+) (s : G) :
-    reduction m (chi s) = IsCyclotomicExtension.Rat.galEquivZMod m.val (rationalCyclotomicLevel m)
-      ((res s).restrictNormal (rationalCyclotomicLevel m)) := by
-  let r := IsCyclotomicExtension.Rat.galEquivZMod m.val (rationalCyclotomicLevel m) ((res s).restrictNormal _)
+    reduction m (chi s) = IsCyclotomicExtension.Rat.galEquivZMod m.val (qC m)
+      ((res s).restrictNormal (qC                      m)) := by
+  let r := IsCyclotomicExtension.Rat.galEquivZMod m.val (qC m) ((res s).restrictNormal _)
   let e := ZMod.equivPi (n:=m.val) m.property.ne'
   apply Units.ext
   apply e.injective
@@ -1797,7 +1797,7 @@ theorem finite_level (m : ℕ+) (s : G) :
   have eq : ZMod.unitsMap d (reduction m (chi s))=ZMod.unitsMap d r :=
     (reduce_dvd n m d (chi s)).trans ((prime_projection p k (chi s)).symm.trans
       ((congrArg (Units.map (PadicInt.toZModPow k).toMonoidHom) coord).trans
-        (rationalCyclotomicCharacterPrimeProduct_toZModPow_of_dvd (res s) p k m d)))
+        (qb (res s) p k m d)))
   rw [ev,ev]
   exact congrArg Units.val eq
 
@@ -2584,11 +2584,11 @@ local instance : IsGalois ℚ Ω :=
     (separableClosure.isSepClosure ℚ (AlgebraicClosure ℚ))
 variable (m : ℕ+)
 local instance : NeZero m.val := ⟨m.property.ne'⟩
-abbrev z := IsCyclotomicExtension.zeta m.val ℚ (rationalCyclotomicLevel m)
-abbrev root : Ω := (((z m : rationalCyclotomicLevel m) : rationalCyclotomicField) : Ω)
+abbrev z := IsCyclotomicExtension.zeta m.val ℚ (qC m)
+abbrev root : Ω := (((z m : qC m) : qB) : Ω)
 theorem primitive : IsPrimitiveRoot (root m) m.val :=
   IsPrimitiveRoot.coe_submonoidClass_iff.mpr (IsPrimitiveRoot.coe_submonoidClass_iff.mpr
-    (IsCyclotomicExtension.zeta_spec m.val ℚ (rationalCyclotomicLevel m)))
+    (IsCyclotomicExtension.zeta_spec m.val ℚ (qC m)))
 
 theorem level : (primitive m).autToPow ℚ = (reduction m).comp chi := by
   ext s : 1
@@ -2597,15 +2597,15 @@ theorem level : (primitive m).autToPow ℚ = (reduction m).comp chi := by
   change s (root m) = (root m) ^ ((reduction m (chi s)).val.val)
   rw [finite_level m s]
   let t := res s
-  let u := t.restrictNormal (rationalCyclotomicLevel m)
+  let u := t.restrictNormal (qC m)
   have e := IsCyclotomicExtension.Rat.galEquivZMod_apply_of_pow_eq m.val _ u
-    (IsCyclotomicExtension.zeta_spec m.val ℚ (rationalCyclotomicLevel m)).pow_eq_one
+    (IsCyclotomicExtension.zeta_spec m.val ℚ (qC m)).pow_eq_one
   calc
-    s (root m) = ((t ((z m : rationalCyclotomicLevel m) : rationalCyclotomicField)) : Ω) :=
-      (AlgEquiv.restrictNormal_commutes s rationalCyclotomicField _).symm
-    _ = (((u (z m) : rationalCyclotomicLevel m) : rationalCyclotomicField) : Ω) :=
-      congrArg Subtype.val (AlgEquiv.restrictNormal_commutes t (rationalCyclotomicLevel m) _).symm
-    _ = _ := congrArg (fun a : rationalCyclotomicLevel m => ((a : rationalCyclotomicField) : Ω)) e
+    s (root m) = ((t ((z m : qC m) : qB)) : Ω) :=
+      (AlgEquiv.restrictNormal_commutes s qB _).symm
+    _ = (((u (z m) : qC m) : qB) : Ω) :=
+      congrArg Subtype.val (AlgEquiv.restrictNormal_commutes t (qC m) _).symm
+    _ = _ := congrArg (fun a : qC m => ((a : qB) : Ω)) e
 
 theorem finite (H : ClosedSubgroup G) [H.toSubgroup.FiniteIndex] :
     FiniteDimensional ℚ (IntermediateField.fixedField H.toSubgroup) := by
@@ -3102,31 +3102,31 @@ abbrev FiniteIdeleGroupOf
   Πʳ v : HeightOneSpectrum R,
     [(v.adicCompletion F)ˣ, (v.adicCompletionIntegers F).units]
  
-abbrev FiniteIdeleGroup :=
+abbrev qD :=
   FiniteIdeleGroupOf (𝓞 K) K
  
-abbrev InfiniteIdeleGroup :=
+abbrev qO :=
   (NumberField.InfiniteAdeleRing K)ˣ
  
 abbrev IdeleGroup :=
-  InfiniteIdeleGroup K × FiniteIdeleGroup K
-namespace FiniteIdeleGroup
+  qO K × qD K
+namespace qD
 variable {K}
  
 def component (v : HeightOneSpectrum (𝓞 K)) :
-    FiniteIdeleGroup K →* (v.adicCompletion K)ˣ where
+    qD K →* (v.adicCompletion K)ˣ where
   toFun a := a v
   map_one' := rfl
   map_mul' _ _ := rfl
-end FiniteIdeleGroup
-namespace InfiniteIdeleGroup
+end qD
+namespace qO
 variable {K}
  
 def component (v : InfinitePlace K) :
-    InfiniteIdeleGroup K →* v.Completionˣ :=
+    qO K →* v.Completionˣ :=
   (Pi.evalMonoidHom (fun w : InfinitePlace K ↦ w.Completionˣ) v).comp
     ContinuousMulEquiv.piUnits.toMonoidHom
-end InfiniteIdeleGroup
+end qO
 namespace IdeleGroup
 variable {K}
  
@@ -3145,11 +3145,11 @@ def finiteEquivFiniteAdeleUnitsOf
  
 def infiniteComponent (v : InfinitePlace K) :
     IdeleGroup K →* v.Completionˣ :=
-  (InfiniteIdeleGroup.component v).comp (MonoidHom.fst _ _)
+  (qO.component v).comp (MonoidHom.fst _ _)
  
 def finiteComponent (v : HeightOneSpectrum (𝓞 K)) :
     IdeleGroup K →* (v.adicCompletion K)ˣ :=
-  (FiniteIdeleGroup.component v).comp (MonoidHom.snd _ _)
+  (qD.component v).comp (MonoidHom.snd _ _)
 @[simp]
 theorem finiteComponent_apply (a : IdeleGroup K)
     (v : HeightOneSpectrum (𝓞 K)) :
@@ -3159,7 +3159,7 @@ theorem finiteComponent_apply (a : IdeleGroup K)
 
 
 def finiteEquivFiniteAdeleUnits :
-    FiniteIdeleGroup K ≃*
+    qD K ≃*
       (IsDedekindDomain.FiniteAdeleRing (𝓞 K) K)ˣ :=
   finiteEquivFiniteAdeleUnitsOf (𝓞 K) K
  
@@ -3169,7 +3169,7 @@ def finiteEquivFiniteAdeleUnits :
 
 def equivAdeleRingUnits :
     IdeleGroup K ≃* (NumberField.AdeleRing (𝓞 K) K)ˣ :=
-  ((MulEquiv.refl (InfiniteIdeleGroup K)).prodCongr
+  ((MulEquiv.refl (qO K)).prodCongr
       (finiteEquivFiniteAdeleUnits (K := K))).trans
     MulEquiv.prodUnits.symm
 end IdeleGroup
@@ -3182,7 +3182,7 @@ open scoped NumberField RestrictedProduct WithZero
 open NumberField IsDedekindDomain
 noncomputable section
 variable {K : Type*} [Field K] [NumberField K]
-namespace FiniteIdeleGroup
+namespace qD
  
 
 def localOrder (v : HeightOneSpectrum (𝓞 K)) :
@@ -3225,13 +3225,13 @@ theorem localOrder_eq_zero_iff (v : HeightOneSpectrum (𝓞 K))
     rfl
  
 
-theorem finite_nonLocalUnits (a : FiniteIdeleGroup K) :
+theorem finite_nonLocalUnits (a : qD K) :
     {v : HeightOneSpectrum (𝓞 K) |
       a v ∉ (v.adicCompletionIntegers K).units}.Finite :=
   Filter.eventually_cofinite.mp a.2
  
 
-def valuationVectorAdd (a : FiniteIdeleGroup K) :
+def valuationVectorAdd (a : qD K) :
     HeightOneSpectrum (𝓞 K) →₀ ℤ :=
   Finsupp.onFinset (finite_nonLocalUnits a).toFinset
     (fun v => (localOrder v (a v)).toAdd) (fun v hv => by
@@ -3241,7 +3241,7 @@ def valuationVectorAdd (a : FiniteIdeleGroup K) :
  
 
 def valuationVector :
-    FiniteIdeleGroup K →* Multiplicative
+    qD K →* Multiplicative
       (HeightOneSpectrum (𝓞 K) →₀ ℤ) :=
   MonoidHom.mk' (fun a => Multiplicative.ofAdd (valuationVectorAdd a))
     fun a b => by
@@ -3250,7 +3250,7 @@ def valuationVector :
       exact congrArg Multiplicative.toAdd
         (map_mul (localOrder v) (a v) (b v))
 @[simp]
-theorem valuationVector_apply (a : FiniteIdeleGroup K)
+theorem valuationVector_apply (a : qD K)
     (v : HeightOneSpectrum (𝓞 K)) :
     (valuationVector a).toAdd v =
       (localOrder v (a v)).toAdd :=
@@ -3282,27 +3282,27 @@ theorem localOrder_chosenLocalOrderSection
     (HeightOneSpectrum.valuedAdicCompletion_surjective K v
       (WithZero.exp (-n)))]
   simp
-end FiniteIdeleGroup
+end qD
  
-abbrev FractionalIdealGroup (K : Type*) [Field K] [NumberField K] :=
+abbrev qA (K : Type*) [Field K] [NumberField K] :=
   (FractionalIdeal (nonZeroDivisors (𝓞 K)) K)ˣ
-namespace FractionalIdealGroup
+namespace qA
  
 def prime (v : HeightOneSpectrum (𝓞 K)) :
-    FractionalIdealGroup K :=
+    qA K :=
   Units.mk0 (v.asIdeal : FractionalIdeal (nonZeroDivisors (𝓞 K)) K)
     (FractionalIdeal.coeIdeal_ne_zero.mpr v.ne_bot)
  
 
 def primePowerHom (v : HeightOneSpectrum (𝓞 K)) :
-    Multiplicative ℤ →* FractionalIdealGroup K :=
+    Multiplicative ℤ →* qA K :=
   MonoidHom.mk' (fun n => prime v ^ n.toAdd) fun m n => by
     simp [zpow_add]
  
 
 def factorization :
     Multiplicative (HeightOneSpectrum (𝓞 K) →₀ ℤ) →*
-      FractionalIdealGroup K :=
+      qA K :=
   MonoidHom.mk' (fun exps =>
       exps.toAdd.prod fun v n => primePowerHom v (Multiplicative.ofAdd n))
     fun a b => by
@@ -3310,13 +3310,13 @@ def factorization :
 @[simp]
 theorem factorization_val (exps :
     Multiplicative (HeightOneSpectrum (𝓞 K) →₀ ℤ)) :
-    ((factorization exps : FractionalIdealGroup K) :
+    ((factorization exps : qA K) :
       FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
       exps.toAdd.prod fun v n =>
         (v.asIdeal : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) ^ n := by
   classical
   simp [factorization, primePowerHom, prime, Finsupp.prod]
-theorem finite_count_support (I : FractionalIdealGroup K) :
+theorem finite_count_support (I : qA K) :
     {v : HeightOneSpectrum (𝓞 K) |
       FractionalIdeal.count K v
         (I : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) ≠ 0}.Finite :=
@@ -3325,7 +3325,7 @@ theorem finite_count_support (I : FractionalIdealGroup K) :
       (I : FractionalIdeal (nonZeroDivisors (𝓞 K)) K))
  
 
-def countVector (I : FractionalIdealGroup K) :
+def countVector (I : qA K) :
     HeightOneSpectrum (𝓞 K) →₀ ℤ :=
   Finsupp.onFinset (finite_count_support I).toFinset
     (fun v => FractionalIdeal.count K v
@@ -3334,7 +3334,7 @@ def countVector (I : FractionalIdealGroup K) :
       rw [Set.Finite.mem_toFinset]
       exact hv)
 @[simp]
-theorem countVector_apply (I : FractionalIdealGroup K)
+theorem countVector_apply (I : qA K)
     (v : HeightOneSpectrum (𝓞 K)) :
     countVector I v =
       FractionalIdeal.count K v
@@ -3345,12 +3345,12 @@ theorem count_factorization (exps :
     Multiplicative (HeightOneSpectrum (𝓞 K) →₀ ℤ))
     (v : HeightOneSpectrum (𝓞 K)) :
     FractionalIdeal.count K v
-      ((factorization exps : FractionalIdealGroup K) :
+      ((factorization exps : qA K) :
         FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
       exps.toAdd v := by
   rw [factorization_val]
   exact FractionalIdeal.count_finsuppProd K v exps.toAdd
-theorem ext_count {I J : FractionalIdealGroup K}
+theorem ext_count {I J : qA K}
     (h : ∀ v : HeightOneSpectrum (𝓞 K),
       FractionalIdeal.count K v
         (I : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
@@ -3386,18 +3386,18 @@ theorem factorization_surjective :
 
 def factorizationEquiv :
     Multiplicative (HeightOneSpectrum (𝓞 K) →₀ ℤ) ≃*
-      FractionalIdealGroup K :=
+      qA K :=
   MulEquiv.ofBijective (factorization (K := K))
     ⟨factorization_injective, factorization_surjective⟩
-end FractionalIdealGroup
-namespace FiniteIdeleGroup
+end qA
+namespace qD
  
 def fractionalIdeal :
-    FiniteIdeleGroup K →* FractionalIdealGroup K :=
-  (FractionalIdealGroup.factorizationEquiv (K := K)).toMonoidHom.comp
+    qD K →* qA K :=
+  (qA.factorizationEquiv (K := K)).toMonoidHom.comp
     (valuationVector (K := K))
  
-def integralSubgroup : Subgroup (FiniteIdeleGroup K) where
+def integralSubgroup : Subgroup (qD K) where
   carrier := {a | ∀ v : HeightOneSpectrum (𝓞 K),
     a v ∈ (v.adicCompletionIntegers K).units}
   one_mem' v := (v.adicCompletionIntegers K).units.one_mem
@@ -3414,7 +3414,7 @@ theorem fractionalIdeal_ker :
         valuationVector a =
           (1 : Multiplicative
             (HeightOneSpectrum (𝓞 K) →₀ ℤ)) := by
-      apply (FractionalIdealGroup.factorizationEquiv
+      apply (qA.factorizationEquiv
         (K := K)).injective
       simpa [fractionalIdeal] using ha
     apply (localOrder_eq_zero_iff v (a v)).1
@@ -3430,26 +3430,26 @@ theorem fractionalIdeal_ker :
       rw [valuationVector_apply]
       exact (localOrder_eq_zero_iff v (a v)).2 (ha v)
     simp [fractionalIdeal, hv]
-end FiniteIdeleGroup
+end qD
 namespace IdeleGroup
  
 
 def fractionalIdeal :
-    IdeleGroup K →* FractionalIdealGroup K :=
-  (FiniteIdeleGroup.fractionalIdeal (K := K)).comp
+    IdeleGroup K →* qA K :=
+  (qD.fractionalIdeal (K := K)).comp
     (MonoidHom.snd _ _)
  
 
 def integralAtFinitePlaces : Subgroup (IdeleGroup K) :=
   Subgroup.comap (MonoidHom.snd _ _)
-    (FiniteIdeleGroup.integralSubgroup (K := K))
+    (qD.integralSubgroup (K := K))
 theorem fractionalIdeal_ker :
     (fractionalIdeal (K := K)).ker = integralAtFinitePlaces := by
   ext a
-  change FiniteIdeleGroup.fractionalIdeal a.2 = 1 ↔
-    a.2 ∈ FiniteIdeleGroup.integralSubgroup
+  change qD.fractionalIdeal a.2 = 1 ↔
+    a.2 ∈ qD.integralSubgroup
   rw [← MonoidHom.mem_ker,
-    FiniteIdeleGroup.fractionalIdeal_ker]
+    qD.fractionalIdeal_ker]
 end IdeleGroup
 end
 end
@@ -3502,7 +3502,7 @@ namespace IdeleGroup
 theorem count_toPrincipalIdeal (x : Kˣ)
     (v : HeightOneSpectrum (𝓞 K)) :
     FractionalIdeal.count K v
-        ((toPrincipalIdeal (𝓞 K) K x : FractionalIdealGroup K) :
+        ((toPrincipalIdeal (𝓞 K) K x : qA K) :
           FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
       -WithZero.log (v.valuation K (x : K)) := by
   obtain ⟨⟨n, d, hd⟩, hnd⟩ :=
@@ -3539,16 +3539,16 @@ theorem count_toPrincipalIdeal (x : Kˣ)
 theorem fractionalIdeal_principalIdele (x : Kˣ) :
     fractionalIdeal (principalIdele K x) =
       toPrincipalIdeal (𝓞 K) K x := by
-  apply FractionalIdealGroup.ext_count
+  apply qA.ext_count
   intro v
   rw [count_toPrincipalIdeal]
   change FractionalIdeal.count K v
-      (((FractionalIdealGroup.factorization (K := K))
-        (FiniteIdeleGroup.valuationVector
-          (principalIdele K x).2) : FractionalIdealGroup K) :
+      (((qA.factorization (K := K))
+        (qD.valuationVector
+          (principalIdele K x).2) : qA K) :
         FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
       -WithZero.log (v.valuation K (x : K))
-  rw [FractionalIdealGroup.count_factorization]
+  rw [qA.count_factorization]
   change -WithZero.log
       (Valued.v (((principalIdele K x).2 v :
         (v.adicCompletion K)ˣ) : v.adicCompletion K)) =
@@ -3568,7 +3568,7 @@ noncomputable section
 variable (K : Type*) [Field K] [NumberField K]
  
 
-theorem isOpen_finiteLocalUnits (v : HeightOneSpectrum (𝓞 K)) :
+theorem zc (v : HeightOneSpectrum (𝓞 K)) :
     IsOpen
       ((v.adicCompletionIntegers K).units :
         Set (v.adicCompletion K)ˣ) :=
@@ -3578,7 +3578,7 @@ instance finiteLocalUnitsOpen :
       IsOpen
         ((v.adicCompletionIntegers K).units :
           Set (v.adicCompletion K)ˣ)) :=
-  ⟨isOpen_finiteLocalUnits K⟩
+  ⟨zc K⟩
 namespace IdeleGroup
 variable {K}
 end IdeleGroup
@@ -3841,20 +3841,20 @@ open NumberField IsDedekindDomain
 open NumberField.Units.dirichletUnitTheorem
 noncomputable section
 variable {K : Type*} [Field K] [NumberField K]
-namespace FiniteIdeleGroup
+namespace qD
  
 
-def integralStructureMap :
+def zk :
     (∀ v : HeightOneSpectrum (𝓞 K),
-      (v.adicCompletionIntegers K).units) → FiniteIdeleGroup K :=
+      (v.adicCompletionIntegers K).units) → qD K :=
   RestrictedProduct.structureMap
     (fun v : HeightOneSpectrum (𝓞 K) ↦ (v.adicCompletion K)ˣ)
     (fun v : HeightOneSpectrum (𝓞 K) ↦
       (v.adicCompletionIntegers K).units)
     Filter.cofinite
 theorem range_integralStructureMap :
-    Set.range (integralStructureMap (K := K)) =
-      (integralSubgroup (K := K) : Set (FiniteIdeleGroup K)) := by
+    Set.range (zk (K := K)) =
+      (integralSubgroup (K := K) : Set (qD               K)) := by
   ext a
   constructor
   · rintro ⟨u, rfl⟩ v
@@ -3868,7 +3868,7 @@ theorem range_integralStructureMap :
 theorem isCompact_integralSubgroup :
     IsCompact
       ((integralSubgroup (K := K) :
-        Subgroup (FiniteIdeleGroup K)) : Set (FiniteIdeleGroup K)) := by
+        Subgroup (qD               K)) : Set (qD               K)) := by
   have hlocal :
       ∀ v : HeightOneSpectrum (𝓞 K),
         CompactSpace (v.adicCompletionIntegers K).units := by
@@ -3884,14 +3884,14 @@ theorem isCompact_integralSubgroup :
           (v.adicCompletionIntegers K).units)) :=
     isCompact_univ
   rw [← range_integralStructureMap (K := K)]
-  unfold integralStructureMap
+  unfold zk
   simpa only [Set.image_univ] using
     hdomain.image
       (RestrictedProduct.isEmbedding_structureMap.continuous :
-        Continuous (integralStructureMap (K := K)))
-end FiniteIdeleGroup
-namespace InfiniteIdeleGroup
-end InfiniteIdeleGroup
+        Continuous (zk (K := K)))
+end qD
+namespace qO
+end qO
 namespace IdeleGroup
 end IdeleGroup
 namespace IdeleClassGroup
@@ -3908,11 +3908,11 @@ variable {K : Type*} [Field K] [NumberField K]
 namespace RayClass
  
 
-abbrev FiniteModulus (K : Type*) [Field K] [NumberField K] :=
+abbrev zG (K : Type*) [Field K] [NumberField K] :=
   HeightOneSpectrum (𝓞 K) →₀ ℕ
  
 
-def localHigherUnitMap
+def zT
     (v : HeightOneSpectrum (𝓞 K)) (n : ℕ) :
     (v.adicCompletionIntegers K).units →*
       ((v.adicCompletionIntegers K) ⧸
@@ -3924,20 +3924,20 @@ def localHigherUnitMap
           (v.adicCompletionIntegers K)) ^ n)).toMonoidHom).comp
     (v.adicCompletionIntegers K).toSubmonoid.unitsEquivUnitsType.toMonoidHom
  
-def localHigherUnitGroup
+def qG
     (v : HeightOneSpectrum (𝓞 K)) (n : ℕ) :
     Subgroup (v.adicCompletion K)ˣ :=
   Subgroup.map
     (v.adicCompletionIntegers K).units.subtype
-    (localHigherUnitMap v n).ker
-theorem mem_localHigherUnitGroup_iff
+    (zT v n).ker
+theorem qV
     (v : HeightOneSpectrum (𝓞 K)) (n : ℕ)
     (x : (v.adicCompletion K)ˣ) :
-    x ∈ localHigherUnitGroup v n ↔
+    x ∈ qG v n ↔
       ∃ y : (v.adicCompletionIntegers K).units,
         (y : (v.adicCompletion K)ˣ) = x ∧
-        localHigherUnitMap v n y = 1 := by
-  rw [localHigherUnitGroup, Subgroup.mem_map]
+        zT                 v n y = 1 := by
+  rw [qG, Subgroup.mem_map]
   constructor
   · rintro ⟨y, hy, rfl⟩
     exact ⟨y, rfl, MonoidHom.mem_ker.mp hy⟩
@@ -3945,12 +3945,12 @@ theorem mem_localHigherUnitGroup_iff
     exact ⟨y, MonoidHom.mem_ker.mpr hy, rfl⟩
  
 
-theorem localHigherUnitGroup_zero
+theorem zm
     (v : HeightOneSpectrum (𝓞 K)) :
-    localHigherUnitGroup v 0 =
+    qG v 0 =
       (v.adicCompletionIntegers K).units := by
   ext x
-  rw [mem_localHigherUnitGroup_iff]
+  rw [qV]
   constructor
   · rintro ⟨y, rfl, _hy⟩
     exact y.property
@@ -3972,7 +3972,7 @@ theorem localHigherUnitGroup_zero
     exact Subsingleton.elim _ _
  
 
-def infinitePositiveSubgroup (v : InfinitePlace K) :
+def qU (v : InfinitePlace K) :
     Subgroup v.Completionˣ where
   carrier := {x | ∀ hv : v.IsReal,
     0 < NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal
@@ -3989,42 +3989,42 @@ def infinitePositiveSubgroup (v : InfinitePlace K) :
     exact inv_pos.mpr (hx hv)
 omit [NumberField K] in
 @[simp]
-theorem mem_infinitePositiveSubgroup_iff
+theorem qv
     (v : InfinitePlace K) (x : v.Completionˣ) :
-    x ∈ infinitePositiveSubgroup v ↔
+    x ∈ qU v ↔
       ∀ hv : v.IsReal,
         0 < NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal
           hv (x : v.Completion) :=
   Iff.rfl
  
-def finiteCongruenceSubgroup (m : FiniteModulus K) :
-    Subgroup (FiniteIdeleGroup K) where
-  carrier := {a | ∀ v, a v ∈ localHigherUnitGroup v (m v)}
-  one_mem' v := (localHigherUnitGroup v (m v)).one_mem
+def finiteCongruenceSubgroup (m : zG K) :
+    Subgroup (qD K) where
+  carrier := {a | ∀ v, a v ∈ qG v (m v)}
+  one_mem' v := (qG v (m v)).one_mem
   mul_mem' ha hb v :=
-    (localHigherUnitGroup v (m v)).mul_mem (ha v) (hb v)
+    (qG v (m v)).mul_mem (ha v) (hb v)
   inv_mem' ha v :=
-    (localHigherUnitGroup v (m v)).inv_mem (ha v)
+    (qG v (m v)).inv_mem (ha v)
 @[simp]
-theorem mem_finiteCongruenceSubgroup_iff
-    (m : FiniteModulus K) (a : FiniteIdeleGroup K) :
+theorem zY
+    (m : zG K) (a : qD K) :
     a ∈ finiteCongruenceSubgroup m ↔
-      ∀ v, a v ∈ localHigherUnitGroup v (m v) :=
+      ∀ v, a v ∈ qG v (m v) :=
   Iff.rfl
  
-def narrowInfiniteCongruenceSubgroup :
-    Subgroup (InfiniteIdeleGroup K) :=
+def qu :
+    Subgroup (qO K) :=
   Subgroup.comap ContinuousMulEquiv.piUnits.toMonoidHom
-    (Subgroup.pi Set.univ (fun v => infinitePositiveSubgroup v))
+    (Subgroup.pi Set.univ (fun v => qU v))
 omit [NumberField K] in
 @[simp]
-theorem mem_narrowInfiniteCongruenceSubgroup_iff
-    (a : InfiniteIdeleGroup K) :
-    a ∈ narrowInfiniteCongruenceSubgroup (K := K) ↔
+theorem qt
+    (a : qO K) :
+    a ∈ qu (K := K) ↔
       ∀ v, ContinuousMulEquiv.piUnits a v ∈
-        infinitePositiveSubgroup v := by
+        qU                       v := by
   change ContinuousMulEquiv.piUnits a ∈
-      Subgroup.pi Set.univ (fun v => infinitePositiveSubgroup v) ↔ _
+      Subgroup.pi Set.univ (fun v => qU v) ↔ _
   rw [Subgroup.mem_pi]
   simp only [Set.mem_univ, true_implies]
 end RayClass
@@ -4045,21 +4045,21 @@ abbrev RealPlace (K : Type*) [Field K] [NumberField K] :=
 
 structure Modulus (K : Type*) [Field K] [NumberField K] where
    
-  finitePart : FiniteModulus K
+  finitePart : zG K
    
   infinitePart : Finset (RealPlace K)
 namespace Modulus
  
 
-noncomputable def narrowOfFinite (m : FiniteModulus K) : Modulus K where
+noncomputable def narrowOfFinite (m : zG K) : Modulus K where
   finitePart := m
   infinitePart := Finset.univ
 @[simp]
-theorem finitePart_narrowOfFinite (m : FiniteModulus K) :
+theorem finitePart_narrowOfFinite (m : zG K) :
     (narrowOfFinite m).finitePart = m :=
   rfl
 @[simp]
-theorem infinitePart_narrowOfFinite (m : FiniteModulus K) :
+theorem infinitePart_narrowOfFinite (m : zG K) :
     (narrowOfFinite m).infinitePart = Finset.univ :=
   rfl
  
@@ -4070,23 +4070,23 @@ noncomputable def localInfiniteCongruenceSubgroup (m : Modulus K)
   classical
   exact if hw : w.IsReal then
     if hmem : (⟨w, hw⟩ : RealPlace K) ∈ m.infinitePart then
-      infinitePositiveSubgroup w
+      qU w
     else ⊤
   else ⊤
 @[simp]
 theorem localInfiniteCongruenceSubgroup_of_mem
     (m : Modulus K) (v : RealPlace K) (hv : v ∈ m.infinitePart) :
-    m.localInfiniteCongruenceSubgroup v.1 = infinitePositiveSubgroup v.1 := by
+    m.localInfiniteCongruenceSubgroup v.1 = qU                       v.1 := by
   simp [localInfiniteCongruenceSubgroup, v.property, hv]
  
 
 def infiniteCongruenceSubgroup (m : Modulus K) :
-    Subgroup (InfiniteIdeleGroup K) :=
+    Subgroup (qO K) :=
   Subgroup.comap ContinuousMulEquiv.piUnits.toMonoidHom
     (Subgroup.pi Set.univ (fun w => m.localInfiniteCongruenceSubgroup w))
 @[simp]
 theorem mem_infiniteCongruenceSubgroup_iff_local
-    (m : Modulus K) (a : InfiniteIdeleGroup K) :
+    (m : Modulus K) (a : qO K) :
     a ∈ m.infiniteCongruenceSubgroup ↔
       ∀ w, ContinuousMulEquiv.piUnits a w ∈ m.localInfiniteCongruenceSubgroup w := by
   change ContinuousMulEquiv.piUnits a ∈
@@ -4095,10 +4095,10 @@ theorem mem_infiniteCongruenceSubgroup_iff_local
   simp only [Set.mem_univ, true_implies]
 @[simp]
 theorem mem_infiniteCongruenceSubgroup_iff
-    (m : Modulus K) (a : InfiniteIdeleGroup K) :
+    (m : Modulus K) (a : qO K) :
     a ∈ m.infiniteCongruenceSubgroup ↔
       ∀ v : RealPlace K, v ∈ m.infinitePart →
-        ContinuousMulEquiv.piUnits a v.1 ∈ infinitePositiveSubgroup v.1 :=
+        ContinuousMulEquiv.piUnits a v.1 ∈ qU v.1 :=
   by
     rw [mem_infiniteCongruenceSubgroup_iff_local]
     constructor
@@ -4115,18 +4115,18 @@ theorem mem_infiniteCongruenceSubgroup_iff
       · simp [localInfiniteCongruenceSubgroup, hw]
  
 
-theorem infiniteCongruenceSubgroup_narrowOfFinite (f : FiniteModulus K) :
+theorem infiniteCongruenceSubgroup_narrowOfFinite (f : zG K) :
     (narrowOfFinite f).infiniteCongruenceSubgroup =
-      narrowInfiniteCongruenceSubgroup (K := K) := by
+      qu                               (K := K) := by
   ext a
   rw [mem_infiniteCongruenceSubgroup_iff,
-    mem_narrowInfiniteCongruenceSubgroup_iff]
+    qt]
   simp only [infinitePart_narrowOfFinite, Finset.mem_univ, true_implies]
   constructor
   · intro ha w
     by_cases hw : w.IsReal
     · exact ha ⟨w, hw⟩
-    · rw [mem_infinitePositiveSubgroup_iff]
+    · rw [qv]
       exact fun hreal => (hw hreal).elim
   · intro ha v
     exact ha v.1
@@ -4149,7 +4149,7 @@ noncomputable section
 variable {K : Type*} [Field K] [NumberField K]
 namespace RayClass
  
-def localIntegralValue
+def ze
     (v : HeightOneSpectrum (𝓞 K))
     (y : (v.adicCompletionIntegers K).units) :
     v.adicCompletionIntegers K :=
@@ -4157,11 +4157,11 @@ def localIntegralValue
     (v.adicCompletionIntegers K)ˣ).1
  
 
-theorem localHigherUnitMap_eq_one_iff
+theorem qo
     (v : HeightOneSpectrum (𝓞 K)) (n : ℕ)
     (y : (v.adicCompletionIntegers K).units) :
-    localHigherUnitMap v n y = 1 ↔
-      localIntegralValue v y - 1 ∈
+    zT v n y = 1 ↔
+      ze v y - 1 ∈
           (IsLocalRing.maximalIdeal
             (v.adicCompletionIntegers K)) ^ n := by
   let I :=
@@ -4172,28 +4172,28 @@ theorem localHigherUnitMap_eq_one_iff
         ((v.adicCompletionIntegers K).toSubmonoid.unitsEquivUnitsType y) =
       1 ↔ _
   rw [Units.ext_iff]
-  change Ideal.Quotient.mk I (localIntegralValue v y) =
+  change Ideal.Quotient.mk I (ze v y) =
       Ideal.Quotient.mk I 1 ↔ _
   exact Ideal.Quotient.mk_eq_mk_iff_sub_mem
-    (I := I) (localIntegralValue v y)
+    (I := I) (ze v y)
       (1 : v.adicCompletionIntegers K)
  
 theorem localHigherUnitGroup_antitone
     (v : HeightOneSpectrum (𝓞 K))
     {m n : ℕ} (hmn : m ≤ n) :
-    localHigherUnitGroup v n ≤ localHigherUnitGroup v m := by
+    qG                   v n ≤ qG                   v m := by
   intro x hx
-  rw [mem_localHigherUnitGroup_iff] at hx ⊢
+  rw [qV] at hx ⊢
   obtain ⟨y, rfl, hy⟩ := hx
   refine ⟨y, rfl, ?_⟩
-  rw [localHigherUnitMap_eq_one_iff] at hy ⊢
+  rw [qo] at hy ⊢
   exact Ideal.pow_le_pow_right hmn hy
  
 
-theorem isOpen_localHigherUnitGroup
+theorem zh
     (v : HeightOneSpectrum (𝓞 K)) (n : ℕ) :
     IsOpen
-      ((localHigherUnitGroup v n :
+      ((qG v n :
         Subgroup (v.adicCompletion K)ˣ) :
           Set (v.adicCompletion K)ˣ) := by
   let D : Subgroup (v.adicCompletion K)ˣ :=
@@ -4202,7 +4202,7 @@ theorem isOpen_localHigherUnitGroup
     (IsLocalRing.maximalIdeal
       (v.adicCompletionIntegers K)) ^ n
   let toInteger : D → v.adicCompletionIntegers K :=
-    fun y ↦ localIntegralValue v y
+    fun y ↦ ze v y
   have htoInteger : Continuous toInteger := by
     apply continuous_induced_rng.mpr
     exact Units.continuous_val.comp continuous_subtype_val
@@ -4215,73 +4215,73 @@ theorem isOpen_localHigherUnitGroup
   have hWOpen : IsOpen W := by
     exact hIOpen.preimage (htoInteger.sub continuous_const)
   have hDOpen : IsOpen (D : Set (v.adicCompletion K)ˣ) := by
-    exact isOpen_finiteLocalUnits K v
+    exact zc K v
   have himageOpen :
       IsOpen (Subtype.val '' W : Set (v.adicCompletion K)ˣ) :=
     hDOpen.isOpenEmbedding_subtypeVal.isOpenMap W hWOpen
   have heq :
-      (localHigherUnitGroup v n :
+      (qG v n :
           Set (v.adicCompletion K)ˣ) =
         Subtype.val '' W := by
     ext x
     constructor
     · intro hx
       obtain ⟨y, rfl, hy⟩ :=
-        (mem_localHigherUnitGroup_iff v n x).1 hx
+        (qV v n x).1 hx
       refine ⟨y, ?_, rfl⟩
-      exact (localHigherUnitMap_eq_one_iff v n y).1 hy
+      exact (qo v n y).1 hy
     · rintro ⟨y, hyW, rfl⟩
       let y' : (v.adicCompletionIntegers K).units := y
-      apply (mem_localHigherUnitGroup_iff v n y).2
+      apply (qV v n y).2
       refine ⟨y', rfl, ?_⟩
-      exact (localHigherUnitMap_eq_one_iff v n y').2 hyW
+      exact (qo v n y').2 hyW
   rw [heq]
   exact himageOpen
  
 theorem localHigherUnitGroup_le_finiteLocalUnits
     (v : HeightOneSpectrum (𝓞 K)) (n : ℕ) :
-    localHigherUnitGroup v n ≤
+    qG v n ≤
       (v.adicCompletionIntegers K).units := by
   intro x hx
-  rw [mem_localHigherUnitGroup_iff] at hx
+  rw [qV] at hx
   obtain ⟨y, rfl, _⟩ := hx
   exact y.property
  
-theorem isOpen_finiteCongruenceSubgroup (m : FiniteModulus K) :
+theorem isOpen_finiteCongruenceSubgroup (m : zG K) :
     IsOpen
       ((finiteCongruenceSubgroup m :
-        Subgroup (FiniteIdeleGroup K)) :
-          Set (FiniteIdeleGroup K)) := by
+        Subgroup (qD K)) :
+          Set (qD               K)) := by
   let T := m.support
-  let U : Set (FiniteIdeleGroup K) :=
-    (FiniteIdeleGroup.integralSubgroup (K := K) :
-      Set (FiniteIdeleGroup K)) ∩
+  let U : Set (qD K) :=
+    (qD.integralSubgroup (K := K) :
+      Set (qD K)) ∩
     ⋂ v ∈ T,
-      (fun a : FiniteIdeleGroup K ↦ a v) ⁻¹'
-        (localHigherUnitGroup v (m v) :
+      (fun a : qD K ↦ a v) ⁻¹'
+        (qG v (m v) :
           Set (v.adicCompletion K)ˣ)
   have hIntegralOpen :
       IsOpen
-        ((FiniteIdeleGroup.integralSubgroup (K := K) :
-          Subgroup (FiniteIdeleGroup K)) :
-            Set (FiniteIdeleGroup K)) := by
-    change IsOpen {a : FiniteIdeleGroup K |
+        ((qD.integralSubgroup (K := K) :
+          Subgroup (qD K)) :
+            Set (qD               K)) := by
+    change IsOpen {a : qD K |
       ∀ v, a v ∈ (v.adicCompletionIntegers K).units}
     exact RestrictedProduct.isOpen_forall_mem
-      (fun v ↦ isOpen_finiteLocalUnits K v)
+      (fun v ↦ zc K v)
   have hUOpen : IsOpen U := by
     apply hIntegralOpen.inter
     apply isOpen_biInter_finset
     intro v hv
-    exact (isOpen_localHigherUnitGroup v (m v)).preimage
+    exact (zh v (m v)).preimage
       (RestrictedProduct.continuous_eval v)
   have heq :
-      (finiteCongruenceSubgroup m : Set (FiniteIdeleGroup K)) = U := by
+      (finiteCongruenceSubgroup m : Set (qD               K)) = U := by
     ext a
     constructor
     · intro ha
       have ha' :=
-        (mem_finiteCongruenceSubgroup_iff m a).1 ha
+        (zY m a).1 ha
       constructor
       · exact fun v ↦
           localHigherUnitGroup_le_finiteLocalUnits v (m v) (ha' v)
@@ -4291,7 +4291,7 @@ theorem isOpen_finiteCongruenceSubgroup (m : FiniteModulus K) :
         intro _hv
         exact ha' v
     · rintro ⟨haIntegral, haT⟩
-      apply (mem_finiteCongruenceSubgroup_iff m a).2
+      apply (zY m a).2
       intro v
       by_cases hv : v ∈ T
       · have h₁ := Set.mem_iInter.mp haT v
@@ -4299,20 +4299,20 @@ theorem isOpen_finiteCongruenceSubgroup (m : FiniteModulus K) :
       · have hmv : m v = 0 := by
           by_contra hne
           exact hv (Finsupp.mem_support_iff.mpr hne)
-        rw [hmv, localHigherUnitGroup_zero]
+        rw [hmv, zm]
         exact haIntegral v
   rw [heq]
   exact hUOpen
 omit [NumberField K] in
  
 
-theorem isOpen_infinitePositiveSubgroup (v : InfinitePlace K) :
+theorem za (v : InfinitePlace K) :
     IsOpen
-      ((infinitePositiveSubgroup v : Subgroup v.Completionˣ) :
+      ((qU v : Subgroup v.Completionˣ) :
         Set v.Completionˣ) := by
   by_cases hv : v.IsReal
   · rw [show
-      (infinitePositiveSubgroup v : Set v.Completionˣ) =
+      (qU v : Set v.Completionˣ) =
         {x : v.Completionˣ |
           0 <
             InfinitePlace.Completion.extensionEmbeddingOfIsReal
@@ -4328,30 +4328,30 @@ theorem isOpen_infinitePositiveSubgroup (v : InfinitePlace K) :
       ((InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal hv).continuous.comp
         Units.continuous_val)
   · have htop :
-        infinitePositiveSubgroup v = ⊤ := by
+        qU                       v = ⊤ := by
       ext x
-      simp [mem_infinitePositiveSubgroup_iff, hv]
+      simp [qv, hv]
     rw [htop]
     exact isOpen_univ
  
 theorem isOpen_infiniteCongruenceSubgroup (m : Modulus K) :
     IsOpen
       ((m.infiniteCongruenceSubgroup :
-        Subgroup (InfiniteIdeleGroup K)) :
-          Set (InfiniteIdeleGroup K)) := by
-  let U : Set (InfiniteIdeleGroup K) :=
+        Subgroup (qO K)) :
+          Set (qO                 K)) := by
+  let U : Set (qO K) :=
     ⋂ v ∈ m.infinitePart,
-      (fun a : InfiniteIdeleGroup K ↦ ContinuousMulEquiv.piUnits a v.1) ⁻¹'
-        (infinitePositiveSubgroup v.1 : Set v.1.Completionˣ)
+      (fun a : qO K ↦ ContinuousMulEquiv.piUnits a v.1) ⁻¹'
+        (qU v.1 : Set v.1.Completionˣ)
   have hUOpen : IsOpen U := by
     apply isOpen_biInter_finset
     intro v hv
     have hEval : Continuous
-        (fun a : InfiniteIdeleGroup K ↦ ContinuousMulEquiv.piUnits a v.1) :=
+        (fun a : qO K ↦ ContinuousMulEquiv.piUnits a v.1) :=
       (continuous_apply v.1).comp ContinuousMulEquiv.piUnits.continuous
-    exact (isOpen_infinitePositiveSubgroup v.1).preimage hEval
+    exact (za v.1).preimage hEval
   have hU :
-      (m.infiniteCongruenceSubgroup : Set (InfiniteIdeleGroup K)) = U := by
+      (m.infiniteCongruenceSubgroup : Set (qO                 K)) = U := by
     ext a
     change a ∈ m.infiniteCongruenceSubgroup ↔ a ∈ U
     rw [Modulus.mem_infiniteCongruenceSubgroup_iff]
@@ -4387,8 +4387,8 @@ variable {K : Type*} [Field K] [NumberField K]
 namespace RayClass
  
 
-def primeToModulusIdeals (m : Modulus K) :
-    Subgroup (FractionalIdealGroup K) where
+def qS (m : Modulus K) :
+    Subgroup (qA K) where
   carrier := {I | ∀ v, v ∈ m.finitePart.support →
     FractionalIdeal.count K v
       (I : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) = 0}
@@ -4402,12 +4402,12 @@ def primeToModulusIdeals (m : Modulus K) :
       hI v hv, neg_zero]
  
 
-def primeToModulusIdeal
+def zb
     (m : Modulus K)
     (v : HeightOneSpectrum (𝓞 K))
     (hv : v ∉ m.finitePart.support) :
-    primeToModulusIdeals m :=
-  ⟨FractionalIdealGroup.prime v, by
+    qS m :=
+  ⟨qA.prime                   v, by
     intro w hw
     have hwv : w ≠ v := by
       intro h
@@ -4423,46 +4423,46 @@ def primeToModulusIdeal
  
 
 def finitePrimeToModulusSubgroup (m : Modulus K) :
-    Subgroup (FiniteIdeleGroup K) where
+    Subgroup (qD K) where
   carrier := {a | ∀ v, v ∈ m.finitePart.support →
-    a v ∈ localHigherUnitGroup v (m.finitePart v)}
-  one_mem' v _ := (localHigherUnitGroup v (m.finitePart v)).one_mem
+    a v ∈ qG v (m.finitePart v)}
+  one_mem' v _ := (qG v (m.finitePart v)).one_mem
   mul_mem' ha hb v hv :=
-    (localHigherUnitGroup v (m.finitePart v)).mul_mem (ha v hv) (hb v hv)
+    (qG v (m.finitePart v)).mul_mem (ha v hv) (hb v hv)
   inv_mem' ha v hv :=
-    (localHigherUnitGroup v (m.finitePart v)).inv_mem (ha v hv)
+    (qG v (m.finitePart v)).inv_mem (ha v hv)
  
 
-def idelePrimeToModulusSubgroup (m : Modulus K) :
+def qE (m : Modulus K) :
     Subgroup (IdeleGroup K) :=
   m.infiniteCongruenceSubgroup.prod
     (finitePrimeToModulusSubgroup m)
-theorem localHigherUnitGroup_le_integralUnits
+theorem zK
     (v : HeightOneSpectrum (𝓞 K)) (n : ℕ) :
-    localHigherUnitGroup v n ≤
+    qG v n ≤
       (v.adicCompletionIntegers K).units := by
   intro x hx
-  rw [mem_localHigherUnitGroup_iff] at hx
+  rw [qV] at hx
   obtain ⟨y, rfl, _⟩ := hx
   exact y.property
 theorem fractionalIdeal_mem_primeToModulusIdeals
     (m : Modulus K) (a : IdeleGroup K)
-    (ha : a ∈ idelePrimeToModulusSubgroup m) :
-    IdeleGroup.fractionalIdeal a ∈ primeToModulusIdeals m := by
+    (ha : a ∈ qE m) :
+    IdeleGroup.fractionalIdeal a ∈ qS                   m := by
   intro v hv
   change FractionalIdeal.count K v
-      (((FractionalIdealGroup.factorization (K := K))
-        (FiniteIdeleGroup.valuationVector a.2) :
-          FractionalIdealGroup K) :
+      (((qA.factorization (K := K))
+        (qD.valuationVector a.2) :
+          qA K) :
         FractionalIdeal (nonZeroDivisors (𝓞 K)) K) = 0
-  rw [FractionalIdealGroup.count_factorization,
-    FiniteIdeleGroup.valuationVector_apply]
-  apply (FiniteIdeleGroup.localOrder_eq_zero_iff v (a.2 v)).2
-  exact localHigherUnitGroup_le_integralUnits v (m.finitePart v) (ha.2 v hv)
+  rw [qA.count_factorization,
+    qD.valuationVector_apply]
+  apply (qD.localOrder_eq_zero_iff v (a.2 v)).2
+  exact zK v (m.finitePart v) (ha.2 v hv)
  
-def primeToIdealMap (m : Modulus K) :
-    idelePrimeToModulusSubgroup m →*
-      primeToModulusIdeals m where
+def qk (m : Modulus K) :
+    qE m →*
+      qS m where
   toFun a :=
     ⟨IdeleGroup.fractionalIdeal a,
       fractionalIdeal_mem_primeToModulusIdeals m a a.property⟩
@@ -4474,96 +4474,96 @@ def primeToIdealMap (m : Modulus K) :
     exact map_mul _ _ _
  
 
-def valuationVectorSectionPrimeTo
+def zH
     (m : Modulus K)
   (e : HeightOneSpectrum (𝓞 K) →₀ ℤ) :
-    FiniteIdeleGroup K :=
+    qD K :=
   ⟨fun v =>
       if v ∈ m.finitePart.support then 1
-      else FiniteIdeleGroup.chosenLocalOrderSection v (e v), by
+      else qD.chosenLocalOrderSection               v (e v), by
     filter_upwards
       [m.finitePart.support.eventually_cofinite_notMem,
         e.support.eventually_cofinite_notMem] with v hvm he
     simp only [hvm, ↓reduceIte]
-    apply (FiniteIdeleGroup.localOrder_eq_zero_iff v _).1
-    rw [FiniteIdeleGroup.localOrder_chosenLocalOrderSection,
+    apply (qD.localOrder_eq_zero_iff v _).1
+    rw [qD.localOrder_chosenLocalOrderSection,
       Finsupp.notMem_support_iff.mp he]⟩
 theorem valuationVector_valuationVectorSectionPrimeTo
     (m : Modulus K)
     (e : HeightOneSpectrum (𝓞 K) →₀ ℤ)
     (he : ∀ v, v ∈ m.finitePart.support → e v = 0) :
-    FiniteIdeleGroup.valuationVector
-        (valuationVectorSectionPrimeTo m e) =
+    qD.valuationVector
+        (zH m e) =
       Multiplicative.ofAdd e := by
   apply Multiplicative.ext
   ext v
-  rw [FiniteIdeleGroup.valuationVector_apply]
+  rw [qD.valuationVector_apply]
   by_cases hv : v ∈ m.finitePart.support
   · change
-      (FiniteIdeleGroup.localOrder v
+      (qD.localOrder v
         (if v ∈ m.finitePart.support then 1
-          else FiniteIdeleGroup.chosenLocalOrderSection v (e v))).toAdd =
+          else qD.chosenLocalOrderSection v (e v))).toAdd =
         e v
     rw [if_pos hv, map_one]
     exact (he v hv).symm
   · change
-      (FiniteIdeleGroup.localOrder v
+      (qD.localOrder v
         (if v ∈ m.finitePart.support then 1
-          else FiniteIdeleGroup.chosenLocalOrderSection v (e v))).toAdd =
+          else qD.chosenLocalOrderSection v (e v))).toAdd =
         e v
     rw [if_neg hv,
-      FiniteIdeleGroup.localOrder_chosenLocalOrderSection]
-theorem primeToIdealMap_surjective (m : Modulus K) :
-    Function.Surjective (primeToIdealMap m) := by
+      qD.localOrder_chosenLocalOrderSection]
+theorem zj (m : Modulus K) :
+    Function.Surjective (qk              m) := by
   intro I
   let e : HeightOneSpectrum (𝓞 K) →₀ ℤ :=
-    FractionalIdealGroup.countVector (I : FractionalIdealGroup K)
+    qA.countVector (I : qA K)
   have he : ∀ v, v ∈ m.finitePart.support → e v = 0 := by
     intro v hv
     exact I.property v hv
   let a : IdeleGroup K :=
-    (1, valuationVectorSectionPrimeTo m e)
-  have ha : a ∈ idelePrimeToModulusSubgroup m := by
+    (1, zH m e)
+  have ha : a ∈ qE                          m := by
     constructor
     · exact m.infiniteCongruenceSubgroup.one_mem
     · intro v hv
       change
         (if v ∈ m.finitePart.support then 1
-          else FiniteIdeleGroup.chosenLocalOrderSection v (e v)) ∈
-            localHigherUnitGroup v (m.finitePart v)
+          else qD.chosenLocalOrderSection v (e v)) ∈
+            qG v (m.finitePart v)
       rw [if_pos hv]
-      exact (localHigherUnitGroup v (m.finitePart v)).one_mem
+      exact (qG v (m.finitePart v)).one_mem
   refine ⟨⟨a, ha⟩, ?_⟩
   apply Subtype.ext
-  apply FractionalIdealGroup.ext_count
+  apply qA.ext_count
   intro v
   change FractionalIdeal.count K v
-      (((FractionalIdealGroup.factorization (K := K))
-        (FiniteIdeleGroup.valuationVector
-          (valuationVectorSectionPrimeTo m e)) :
-          FractionalIdealGroup K) :
+      (((qA.factorization (K := K))
+        (qD.valuationVector
+          (zH m e)) :
+          qA K) :
         FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
       FractionalIdeal.count K v
-        ((I : FractionalIdealGroup K) :
+        ((I : qA K) :
           FractionalIdeal (nonZeroDivisors (𝓞 K)) K)
   rw [valuationVector_valuationVectorSectionPrimeTo m e he,
-    FractionalIdealGroup.count_factorization]
-  exact FractionalIdealGroup.countVector_apply I v
+    qA.count_factorization]
+  exact qA.countVector_apply I v
 theorem ideleCongruenceSubgroup_le_primeTo
     (m : Modulus K) :
     m.ideleCongruenceSubgroup ≤
-      idelePrimeToModulusSubgroup m := by
+      qE                          m := by
   intro a ha
   exact ⟨ha.1, fun v _ => ha.2 v⟩
  
 
-def congruenceSubgroupInPrimeTo (m : Modulus K) :
-    Subgroup (idelePrimeToModulusSubgroup m) :=
+def zO (m : Modulus K) :
+    Subgroup (qE m) :=
   m.ideleCongruenceSubgroup.subgroupOf
-    (idelePrimeToModulusSubgroup m)
-theorem primeToIdealMap_ker (m : Modulus K) :
-    (primeToIdealMap m).ker =
-      congruenceSubgroupInPrimeTo m := by
+    (qE m)
+theorem zw (m : Modulus K) :
+    (qk m).ker =
+      zO                          m := by
   ext a
   constructor
   · intro ha
@@ -4580,7 +4580,7 @@ theorem primeToIdealMap_ker (m : Modulus K) :
       by_cases hv : v ∈ m.finitePart.support
       · exact a.property.2 v hv
       · rw [Finsupp.notMem_support_iff.mp hv,
-          localHigherUnitGroup_zero]
+          zm]
         exact hintegral v
   · intro ha
     apply MonoidHom.mem_ker.mpr
@@ -4589,27 +4589,27 @@ theorem primeToIdealMap_ker (m : Modulus K) :
     rw [← MonoidHom.mem_ker,
       IdeleGroup.fractionalIdeal_ker]
     intro v
-    exact localHigherUnitGroup_le_integralUnits v (m.finitePart v) (ha.2 v)
+    exact zK v (m.finitePart v) (ha.2 v)
  
 
-def principalSubgroupInPrimeTo (m : Modulus K) :
-    Subgroup (idelePrimeToModulusSubgroup m) :=
-  Subgroup.comap (idelePrimeToModulusSubgroup m).subtype
+def zP (m : Modulus K) :
+    Subgroup (qE m) :=
+  Subgroup.comap (qE m).subtype
     (IdeleGroup.principalSubgroup K)
  
 
-def principalRayIdealSubgroup (m : Modulus K) :
-    Subgroup (primeToModulusIdeals m) :=
-  Subgroup.map (primeToIdealMap m)
-    (principalSubgroupInPrimeTo m)
-theorem mem_principalRayIdealSubgroup_iff
-    (m : Modulus K) (I : primeToModulusIdeals m) :
-    I ∈ principalRayIdealSubgroup m ↔
+def qe (m : Modulus K) :
+    Subgroup (qS m) :=
+  Subgroup.map (qk m)
+    (zP m)
+theorem zW
+    (m : Modulus K) (I : qS m) :
+    I ∈ qe m ↔
       ∃ x : Kˣ,
         ∃ _hx : IdeleGroup.principalIdele K x ∈
-          idelePrimeToModulusSubgroup m,
+          qE m,
         toPrincipalIdeal (𝓞 K) K x =
-          (I : FractionalIdealGroup K) := by
+          (I : qA                   K) := by
   constructor
   · rintro ⟨a, ha, hmap⟩
     obtain ⟨x, hx⟩ := ha
@@ -4618,13 +4618,13 @@ theorem mem_principalRayIdealSubgroup_iff
       exact a.property
     · have hval := congrArg Subtype.val hmap
       change IdeleGroup.fractionalIdeal (a : IdeleGroup K) =
-        (I : FractionalIdealGroup K) at hval
+        (I : qA K) at hval
       rw [← IdeleGroup.fractionalIdeal_principalIdele]
       exact (congrArg (IdeleGroup.fractionalIdeal (K := K)) hx).trans hval
   · rintro ⟨x, hx, hideal⟩
-    let a : idelePrimeToModulusSubgroup m :=
+    let a : qE m :=
       ⟨IdeleGroup.principalIdele K x, hx⟩
-    have ha : a ∈ principalSubgroupInPrimeTo m := by
+    have ha : a ∈ zP                         m := by
       change IdeleGroup.principalIdele K x ∈
         IdeleGroup.principalSubgroup K
       exact ⟨x, rfl⟩
@@ -4632,98 +4632,98 @@ theorem mem_principalRayIdealSubgroup_iff
     apply Subtype.ext
     change IdeleGroup.fractionalIdeal
         (IdeleGroup.principalIdele K x) =
-      (I : FractionalIdealGroup K)
+      (I : qA K)
     rw [IdeleGroup.fractionalIdeal_principalIdele, hideal]
  
-abbrev IdealRayClassGroup (m : Modulus K) :=
-  primeToModulusIdeals m ⧸ principalRayIdealSubgroup m
+abbrev zq (m : Modulus K) :=
+  qS m ⧸ qe m
  
 
-def idealRayProjection (m : Modulus K) :
-    idelePrimeToModulusSubgroup m →*
-      IdealRayClassGroup m :=
-  (QuotientGroup.mk' (principalRayIdealSubgroup m)).comp
-    (primeToIdealMap m)
+def zU (m : Modulus K) :
+    qE m →*
+      zq m :=
+  (QuotientGroup.mk' (qe m)).comp
+    (qk m)
  
 
-def raySubgroupInPrimeTo (m : Modulus K) :
-    Subgroup (idelePrimeToModulusSubgroup m) :=
-  congruenceSubgroupInPrimeTo m ⊔
-    principalSubgroupInPrimeTo m
+def qg (m : Modulus K) :
+    Subgroup (qE m) :=
+  zO m ⊔
+    zP m
 theorem idealRayProjection_surjective (m : Modulus K) :
-    Function.Surjective (idealRayProjection m) := by
+    Function.Surjective (zU                 m) := by
   intro c
   obtain ⟨I, rfl⟩ :=
     QuotientGroup.mk'_surjective
-      (principalRayIdealSubgroup m) c
-  obtain ⟨a, rfl⟩ := primeToIdealMap_surjective m I
+      (qe m) c
+  obtain ⟨a, rfl⟩ := zj m I
   exact ⟨a, rfl⟩
 theorem idealRayProjection_ker (m : Modulus K) :
-    (idealRayProjection m).ker =
-      raySubgroupInPrimeTo m := by
+    (zU m).ker =
+      qg                   m := by
   ext a
   constructor
   · intro ha
     change QuotientGroup.mk'
-        (principalRayIdealSubgroup m)
-        (primeToIdealMap m a) = 1 at ha
+        (qe m)
+        (qk m a) = 1 at ha
     rw [QuotientGroup.mk'_apply,
       QuotientGroup.eq_one_iff] at ha
     obtain ⟨p, hp, hpa⟩ := ha
-    let n : idelePrimeToModulusSubgroup m := a * p⁻¹
-    have hn : n ∈ congruenceSubgroupInPrimeTo m := by
-      rw [← primeToIdealMap_ker m, MonoidHom.mem_ker]
-      change primeToIdealMap m (a * p⁻¹) = 1
+    let n : qE m := a * p⁻¹
+    have hn : n ∈ zO                          m := by
+      rw [← zw m, MonoidHom.mem_ker]
+      change qk m (a * p⁻¹) = 1
       rw [map_mul, map_inv, hpa]
       simp
-    rw [raySubgroupInPrimeTo, Subgroup.mem_sup]
+    rw [qg, Subgroup.mem_sup]
     refine ⟨n, hn, p, hp, ?_⟩
     dsimp [n]
     group
   · intro ha
-    rw [raySubgroupInPrimeTo, Subgroup.mem_sup] at ha
+    rw [qg, Subgroup.mem_sup] at ha
     obtain ⟨n, hn, p, hp, rfl⟩ := ha
     change QuotientGroup.mk'
-        (principalRayIdealSubgroup m)
-        (primeToIdealMap m (n * p)) = 1
+        (qe m)
+        (qk m (n * p)) = 1
     rw [map_mul]
-    have hn' : primeToIdealMap m n = 1 :=
+    have hn' : qk m n = 1 :=
       MonoidHom.mem_ker.mp
-        ((primeToIdealMap_ker m).symm ▸ hn)
+        ((zw m).symm ▸ hn)
     rw [hn', one_mul]
     rw [QuotientGroup.mk'_apply,
       QuotientGroup.eq_one_iff]
     exact ⟨p, hp, rfl⟩
  
 
-def quotientRaySubgroupEquivIdealRayClassGroup
+def qW
     (m : Modulus K) :
-    idelePrimeToModulusSubgroup m ⧸
-        raySubgroupInPrimeTo m ≃*
-      IdealRayClassGroup m :=
+    qE m ⧸
+        qg m ≃*
+      zq m :=
   (QuotientGroup.quotientMulEquivOfEq
       (idealRayProjection_ker m).symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective
-      (idealRayProjection m)
+      (zU m)
       (idealRayProjection_surjective m))
  
 
 @[simp]
 theorem quotientRaySubgroupEquivIdealRayClassGroup_mk
-    (m : Modulus K) (a : idelePrimeToModulusSubgroup m) :
-    quotientRaySubgroupEquivIdealRayClassGroup m
-        (QuotientGroup.mk' (raySubgroupInPrimeTo m) a) =
-      idealRayProjection m a := by
-  rw [quotientRaySubgroupEquivIdealRayClassGroup,
+    (m : Modulus K) (a : qE m) :
+    qW m
+        (QuotientGroup.mk' (qg m) a) =
+      zU                 m a := by
+  rw [qW,
     MulEquiv.trans_apply, QuotientGroup.mk'_apply,
     QuotientGroup.quotientMulEquivOfEq_mk]
-  exact QuotientGroup.kerLift_mk (idealRayProjection m) a
+  exact QuotientGroup.kerLift_mk (zU m) a
  
-abbrev ApproximationPlace (m : Modulus K) :=
+abbrev qq (m : Modulus K) :=
   (↥m.finitePart.support) ⊕ InfinitePlace K
  
-abbrev approximationAbsoluteValue (m : Modulus K) :
-    ApproximationPlace m → AbsoluteValue K ℝ
+abbrev qw (m : Modulus K) :
+    qq m → AbsoluteValue K ℝ
   | Sum.inl v => NumberField.HeightOneSpectrum.adicAbv K v.1
   | Sum.inr w => w.1
 theorem adicAbv_isNontrivial
@@ -4759,7 +4759,7 @@ theorem adicAbv_not_isEquiv_of_ne
     rw [← FinitePlace.norm_embedding]
     exact (FinitePlace.norm_eq_one_iff_notMem (K := K) w x).2 hxw
   exact (ne_of_lt hvlt) (h.eq_one_iff.mpr hweq)
-theorem adicAbv_not_isEquiv_infinitePlace
+theorem zX
     (v : HeightOneSpectrum (𝓞 K)) (w : InfinitePlace K) :
     ¬ (NumberField.HeightOneSpectrum.adicAbv K v).IsEquiv w.1 := by
   intro h
@@ -4774,7 +4774,7 @@ theorem adicAbv_not_isEquiv_infinitePlace
   norm_num at hfalse
 theorem approximationAbsoluteValue_isNontrivial
     (m : Modulus K) :
-    ∀ i, (approximationAbsoluteValue m i).IsNontrivial
+    ∀ i, (qw m i).IsNontrivial
   | Sum.inl v => by
       change
         (NumberField.HeightOneSpectrum.adicAbv K v.1).IsNontrivial
@@ -4785,8 +4785,8 @@ theorem approximationAbsoluteValue_isNontrivial
 theorem approximationAbsoluteValue_pairwise
     (m : Modulus K) :
     Pairwise fun i j =>
-      ¬ (approximationAbsoluteValue m i).IsEquiv
-        (approximationAbsoluteValue m j) := by
+      ¬ (qw m i).IsEquiv
+        (qw                         m j) := by
   intro i j hij
   cases i with
   | inl v =>
@@ -4797,12 +4797,12 @@ theorem approximationAbsoluteValue_pairwise
           apply hij
           exact congrArg Sum.inl (Subtype.ext hvw)
       | inr w =>
-          exact adicAbv_not_isEquiv_infinitePlace v.1 w
+          exact zX v.1 w
   | inr v =>
       cases j with
       | inl w =>
           exact fun h =>
-            adicAbv_not_isEquiv_infinitePlace w.1 v h.symm
+            zX w.1 v h.symm
       | inr w =>
           intro h
           apply hij
@@ -4811,19 +4811,19 @@ theorem approximationAbsoluteValue_pairwise
           exact
             (InfinitePlace.eq_iff_isEquiv (K := K)).mpr h
  
-abbrev approximationCompletion (m : Modulus K) :
-    ApproximationPlace m → Type _
+abbrev qn (m : Modulus K) :
+    qq m → Type _
   | Sum.inl v => v.1.adicCompletion K
   | Sum.inr w => w.Completion
 noncomputable instance approximationCompletionTopologicalSpace
-    (m : Modulus K) (i : ApproximationPlace m) :
-    TopologicalSpace (approximationCompletion m i) := by
-  cases i <;> simp only [approximationCompletion] <;> infer_instance
+    (m : Modulus K) (i : qq m) :
+    TopologicalSpace (qn                      m i) := by
+  cases i <;> simp only [qn] <;> infer_instance
  
-def approximationCompletionMap (m : Modulus K) :
-    ∀ i : ApproximationPlace m,
-      WithAbs (approximationAbsoluteValue m i) →
-        approximationCompletion m i
+def zV (m : Modulus K) :
+    ∀ i : qq m,
+      WithAbs (qw m i) →
+        qn m i
   | Sum.inl v =>
       fun x =>
         FinitePlace.embedding v.1
@@ -4875,24 +4875,24 @@ theorem continuous_finiteApproximationCompletionMap
   rfl
 theorem denseRange_approximationCompletionMap
     (m : Modulus K) :
-    ∀ i, DenseRange (approximationCompletionMap m i)
+    ∀ i, DenseRange (zV m i)
   | Sum.inl v => denseRange_finiteApproximationCompletionMap v.1
   | Sum.inr w =>
       NumberField.InfinitePlace.Completion.denseRange_coe w
 theorem continuous_approximationCompletionMap
     (m : Modulus K) :
-    ∀ i, Continuous (approximationCompletionMap m i)
+    ∀ i, Continuous (zV m i)
   | Sum.inl v => continuous_finiteApproximationCompletionMap v.1
   | Sum.inr w =>
       NumberField.InfinitePlace.Completion.continuous_coe w
  
 
 def approximationEmbedding (m : Modulus K) :
-    K → (i : ApproximationPlace m) → approximationCompletion m i :=
-  (Pi.map (approximationCompletionMap m)) ∘
+    K → (i : qq m) → qn m i :=
+  (Pi.map (zV m)) ∘
     algebraMap K
-      ((i : ApproximationPlace m) →
-        WithAbs (approximationAbsoluteValue m i))
+      ((i : qq m) →
+        WithAbs (qw m i))
 theorem denseRange_approximationEmbedding (m : Modulus K) :
     DenseRange (approximationEmbedding m) := by
   exact
@@ -4904,7 +4904,7 @@ theorem denseRange_approximationEmbedding (m : Modulus K) :
       (.piMap (continuous_approximationCompletionMap m))
  
 
-def unitRatioSet
+def zM
     {F : Type*} [Field F] (a : Fˣ) (U : Subgroup Fˣ) :
     Set F :=
   Units.val '' (fun y : Fˣ => a * y⁻¹) ⁻¹' (U : Set Fˣ)
@@ -4914,36 +4914,36 @@ theorem isOpen_unitRatioSet
     [IsTopologicalRing F] [ContinuousInv₀ F] [T1Space F]
     (a : Fˣ) (U : Subgroup Fˣ)
     (hU : IsOpen (U : Set Fˣ)) :
-    IsOpen (unitRatioSet a U) := by
+    IsOpen (zM           a U) := by
   apply IsOpenUnits.isOpenEmbedding_unitsVal.isOpenMap
   exact hU.preimage (continuous_const.mul continuous_inv)
  
-theorem val_mem_unitRatioSet
+theorem zv
     {F : Type*} [Field F] (a : Fˣ) (U : Subgroup Fˣ) :
-    (a : F) ∈ unitRatioSet a U := by
+    (a : F) ∈ zM           a U := by
   exact ⟨a, by simp, rfl⟩
  
-def approximationTarget (m : Modulus K) (a : IdeleGroup K) :
-    ∀ i : ApproximationPlace m, Set (approximationCompletion m i)
+def zn (m : Modulus K) (a : IdeleGroup K) :
+    ∀ i : qq m, Set (qn m i)
   | Sum.inl v =>
-      unitRatioSet (a.2 v.1)
-        (localHigherUnitGroup v.1 (m.finitePart v.1))
+      zM (a.2 v.1)
+        (qG v.1 (m.finitePart v.1))
   | Sum.inr w =>
-      unitRatioSet
+      zM
         (ContinuousMulEquiv.piUnits a.1 w)
         (m.localInfiniteCongruenceSubgroup w)
 theorem isOpen_approximationTarget
     (m : Modulus K) (a : IdeleGroup K) :
-    ∀ i, IsOpen (approximationTarget m a i)
+    ∀ i, IsOpen (zn m a i)
   | Sum.inl v => by
       change IsOpen
-        (unitRatioSet (a.2 v.1)
-          (localHigherUnitGroup v.1 (m.finitePart v.1)))
+        (zM (a.2 v.1)
+          (qG v.1 (m.finitePart v.1)))
       exact isOpen_unitRatioSet _ _
-        (isOpen_localHigherUnitGroup v.1 (m.finitePart v.1))
+        (zh v.1 (m.finitePart v.1))
   | Sum.inr w => by
       change IsOpen
-        (unitRatioSet
+        (zM
           (ContinuousMulEquiv.piUnits a.1 w)
           (m.localInfiniteCongruenceSubgroup w))
       apply isOpen_unitRatioSet _ _
@@ -4952,7 +4952,7 @@ theorem isOpen_approximationTarget
       · by_cases hmem : (⟨w, hw⟩ : RealPlace K) ∈ m.infinitePart
         · rw [Modulus.localInfiniteCongruenceSubgroup,
             dif_pos hw, dif_pos hmem]
-          exact isOpen_infinitePositiveSubgroup w
+          exact za w
         · rw [Modulus.localInfiniteCongruenceSubgroup,
             dif_pos hw, dif_neg hmem]
           exact isOpen_univ
@@ -4960,37 +4960,37 @@ theorem isOpen_approximationTarget
         exact isOpen_univ
  
 
-def approximationTargetPoint
+def zo
     (m : Modulus K) (a : IdeleGroup K) :
-    (i : ApproximationPlace m) → approximationCompletion m i
+    (i : qq m) → qn m i
   | Sum.inl v => (a.2 v.1 : v.1.adicCompletion K)
   | Sum.inr w =>
       (ContinuousMulEquiv.piUnits a.1 w : w.Completion)
 theorem approximationTargetPoint_mem
     (m : Modulus K) (a : IdeleGroup K) :
-    approximationTargetPoint m a ∈
-      Set.univ.pi (approximationTarget m a) := by
+    zo m a ∈
+      Set.univ.pi (zn                  m a) := by
   intro i _hi
   cases i with
   | inl v =>
-      exact val_mem_unitRatioSet _ _
+      exact zv _ _
   | inr w =>
-      exact val_mem_unitRatioSet _ _
+      exact zv _ _
  
 
-theorem exists_principal_quotient_mem_primeTo
+theorem zL
     (m : Modulus K) (a : IdeleGroup K) :
     ∃ x : Kˣ,
       a * (IdeleGroup.principalIdele K x)⁻¹ ∈
-        idelePrimeToModulusSubgroup m := by
+        qE                          m := by
   let U : Set
-      ((i : ApproximationPlace m) → approximationCompletion m i) :=
-    Set.univ.pi (approximationTarget m a)
+      ((i : qq m) → qn m i) :=
+    Set.univ.pi (zn m a)
   have hUOpen : IsOpen U := by
     exact isOpen_set_pi Set.finite_univ fun i _hi =>
       isOpen_approximationTarget m a i
   have hUNonempty : U.Nonempty :=
-    ⟨approximationTargetPoint m a,
+    ⟨zo m a,
       approximationTargetPoint_mem m a⟩
   obtain ⟨x, hx⟩ :=
     (denseRange_approximationEmbedding m).exists_mem_open
@@ -5000,7 +5000,7 @@ theorem exists_principal_quotient_mem_primeTo
     hx (Sum.inr w₀) (Set.mem_univ (Sum.inr w₀))
   change
     (x : w₀.Completion) ∈
-      unitRatioSet
+      zM
         (ContinuousMulEquiv.piUnits a.1 w₀)
         (m.localInfiniteCongruenceSubgroup w₀) at hxw₀
   obtain ⟨y₀, _hy₀, hy₀x⟩ := hxw₀
@@ -5020,7 +5020,7 @@ theorem exists_principal_quotient_mem_primeTo
       hx (Sum.inr w) (Set.mem_univ (Sum.inr w))
     change
       (x : w.Completion) ∈
-        unitRatioSet
+        zM
           (ContinuousMulEquiv.piUnits a.1 w)
           (m.localInfiniteCongruenceSubgroup w) at hw
     obtain ⟨y, hy, hyx⟩ := hw
@@ -5050,8 +5050,8 @@ theorem exists_principal_quotient_mem_primeTo
       hx (Sum.inl vm) (Set.mem_univ (Sum.inl vm))
     change
       FinitePlace.embedding v x ∈
-        unitRatioSet (a.2 v)
-          (localHigherUnitGroup v (m.finitePart v)) at hvx
+        zM (a.2 v)
+          (qG v (m.finitePart v)) at hvx
     obtain ⟨y, hy, hyx⟩ := hvx
     have hprincipal :
         (IdeleGroup.principalIdele K xu).2 v = y := by
@@ -5066,20 +5066,20 @@ theorem exists_principal_quotient_mem_primeTo
     change
       a.2 v *
           ((IdeleGroup.principalIdele K xu).2 v)⁻¹ ∈
-        localHigherUnitGroup v (m.finitePart v)
+        qG v (m.finitePart v)
     rw [hprincipal]
     exact hy
  
 
 theorem idelePrimeToModulusSubgroup_sup_principalSubgroup
     (m : Modulus K) :
-    idelePrimeToModulusSubgroup m ⊔
+    qE m ⊔
         IdeleGroup.principalSubgroup K =
       ⊤ := by
   apply top_unique
   intro a _ha
   obtain ⟨x, hx⟩ :=
-    exists_principal_quotient_mem_primeTo m a
+    zL m a
   rw [Subgroup.mem_sup]
   refine
     ⟨a * (IdeleGroup.principalIdele K x)⁻¹, hx,
@@ -5087,18 +5087,18 @@ theorem idelePrimeToModulusSubgroup_sup_principalSubgroup
   group
  
 
-def primeToRayClassProjection (m : Modulus K) :
-    idelePrimeToModulusSubgroup m →*
+def qp (m : Modulus K) :
+    qE m →*
       IdeleGroup K ⧸
         (m.ideleCongruenceSubgroup ⊔
           IdeleGroup.principalSubgroup K) :=
   (QuotientGroup.mk'
     (m.ideleCongruenceSubgroup ⊔
       IdeleGroup.principalSubgroup K)).comp
-    (idelePrimeToModulusSubgroup m).subtype
+    (qE m).subtype
 theorem primeToRayClassProjection_ker (m : Modulus K) :
-    (primeToRayClassProjection m).ker =
-      raySubgroupInPrimeTo m := by
+    (qp m).ker =
+      qg                   m := by
   ext a
   constructor
   · intro ha
@@ -5111,22 +5111,22 @@ theorem primeToRayClassProjection_ker (m : Modulus K) :
     rw [Subgroup.mem_sup] at hN
     obtain ⟨c, hc, p, hp, hcp⟩ := hN
     have hcA :
-        c ∈ idelePrimeToModulusSubgroup m :=
+        c ∈ qE m :=
       ideleCongruenceSubgroup_le_primeTo m hc
     have hpA :
-        p ∈ idelePrimeToModulusSubgroup m := by
+        p ∈ qE                          m := by
       have haA :
           (a : IdeleGroup K) ∈
-            idelePrimeToModulusSubgroup m :=
+            qE m :=
         a.property
       have hmul :
           c⁻¹ * (a : IdeleGroup K) ∈
-            idelePrimeToModulusSubgroup m :=
-        (idelePrimeToModulusSubgroup m).mul_mem
-          ((idelePrimeToModulusSubgroup m).inv_mem hcA) haA
+            qE m :=
+        (qE m).mul_mem
+          ((qE m).inv_mem hcA) haA
       rw [← hcp] at hmul
       simpa using hmul
-    rw [raySubgroupInPrimeTo, Subgroup.mem_sup]
+    rw [qg, Subgroup.mem_sup]
     refine
       ⟨⟨c, hcA⟩, ?_, ⟨p, hpA⟩, ?_, ?_⟩
     · exact hc
@@ -5143,7 +5143,7 @@ theorem primeToRayClassProjection_ker (m : Modulus K) :
         1
     rw [QuotientGroup.mk'_apply,
       QuotientGroup.eq_one_iff]
-    rw [raySubgroupInPrimeTo, Subgroup.mem_sup] at ha
+    rw [qg, Subgroup.mem_sup] at ha
     obtain ⟨c, hc, p, hp, rfl⟩ := ha
     apply
       (m.ideleCongruenceSubgroup ⊔
@@ -5157,12 +5157,12 @@ theorem primeToRayClassProjection_ker (m : Modulus K) :
             m.ideleCongruenceSubgroup ⊔
               IdeleGroup.principalSubgroup K from le_sup_right) hp
 theorem primeToRayClassProjection_surjective (m : Modulus K) :
-    Function.Surjective (primeToRayClassProjection m) := by
+    Function.Surjective (qp                        m) := by
   intro q
   refine q.inductionOn' ?_
   intro g
   have hg :
-      g ∈ idelePrimeToModulusSubgroup m ⊔
+      g ∈ qE m ⊔
         IdeleGroup.principalSubgroup K := by
     rw [idelePrimeToModulusSubgroup_sup_principalSubgroup m]
     exact Subgroup.mem_top g
@@ -5199,30 +5199,30 @@ theorem primeToRayClassProjection_surjective (m : Modulus K) :
           IdeleGroup.principalSubgroup K) a)).symm
  
 
-def quotientRaySubgroupEquivIdeleRayQuotient
+def qX
     (m : Modulus K) :
-    idelePrimeToModulusSubgroup m ⧸
-        raySubgroupInPrimeTo m ≃*
+    qE m ⧸
+        qg m ≃*
       IdeleGroup K ⧸
         (m.ideleCongruenceSubgroup ⊔
           IdeleGroup.principalSubgroup K) :=
   (QuotientGroup.quotientMulEquivOfEq
       (primeToRayClassProjection_ker m).symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective
-      (primeToRayClassProjection m)
+      (qp m)
       (primeToRayClassProjection_surjective m))
  
 
 @[simp]
 theorem quotientRaySubgroupEquivIdeleRayQuotient_mk
-    (m : Modulus K) (a : idelePrimeToModulusSubgroup m) :
-    quotientRaySubgroupEquivIdeleRayQuotient m
-        (QuotientGroup.mk' (raySubgroupInPrimeTo m) a) =
-      primeToRayClassProjection m a := by
-  rw [quotientRaySubgroupEquivIdeleRayQuotient,
+    (m : Modulus K) (a : qE m) :
+    qX m
+        (QuotientGroup.mk' (qg m) a) =
+      qp                        m a := by
+  rw [qX,
     MulEquiv.trans_apply, QuotientGroup.mk'_apply,
     QuotientGroup.quotientMulEquivOfEq_mk]
-  exact QuotientGroup.kerLift_mk (primeToRayClassProjection m) a
+  exact QuotientGroup.kerLift_mk (qp m) a
 end RayClass
 end
 end
@@ -5247,16 +5247,16 @@ theorem _root_.IdeleGroup.count_fractionalIdeal
     FractionalIdeal.count K v
         (IdeleGroup.fractionalIdeal a :
           FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
-      (FiniteIdeleGroup.localOrder v
+      (qD.localOrder v
         (IdeleGroup.finiteComponent v a)).toAdd := by
   change
     FractionalIdeal.count K v
-        (((FractionalIdealGroup.factorization (K := K))
-          (FiniteIdeleGroup.valuationVector a.2) :
-            FractionalIdealGroup K) :
+        (((qA.factorization (K := K))
+          (qD.valuationVector a.2) :
+            qA K) :
           FractionalIdeal (nonZeroDivisors (𝓞 K)) K) =
       _
-  rw [FractionalIdealGroup.count_factorization]
+  rw [qA.count_factorization]
   rfl
 end RayClass
 end
@@ -5286,7 +5286,7 @@ noncomputable abbrev rationalPrime (p : Nat.Primes) :
     HeightOneSpectrum (𝓞 ℚ) :=
   (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm p
 @[simp]
-theorem natGenerator_rationalPrime (p : Nat.Primes) :
+theorem zR (p : Nat.Primes) :
     Rat.HeightOneSpectrum.natGenerator (rationalPrime p) = p := by
   exact congrArg Subtype.val
     ((Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).apply_symm_apply p)
@@ -5301,13 +5301,13 @@ theorem rational_natGenerator_injective :
 
 
 
-noncomputable def rationalFiniteModulus (m : ℕ) : FiniteModulus ℚ :=
+noncomputable def rationalFiniteModulus (m : ℕ) : zG ℚ :=
   Finsupp.comapDomain
     Rat.HeightOneSpectrum.natGenerator
     m.factorization
     rational_natGenerator_injective.injOn
 @[simp]
-theorem rationalFiniteModulus_apply
+theorem zg
     (m : ℕ) (v : HeightOneSpectrum (𝓞 ℚ)) :
     rationalFiniteModulus m v =
       m.factorization (Rat.HeightOneSpectrum.natGenerator v) := by
@@ -5317,47 +5317,47 @@ theorem rationalFiniteModulus_apply
 noncomputable def rationalModulus (m : ℕ) : Modulus ℚ :=
   Modulus.narrowOfFinite (rationalFiniteModulus m)
 @[simp]
-theorem rationalModulus_finitePart_apply
+theorem qc
     (m : ℕ) (v : HeightOneSpectrum (𝓞 ℚ)) :
     (rationalModulus m).finitePart v =
       m.factorization (Rat.HeightOneSpectrum.natGenerator v) := by
   rw [rationalModulus, Modulus.finitePart_narrowOfFinite,
-    rationalFiniteModulus_apply]
-theorem mem_rationalFiniteModulus_support_iff
+    zg]
+theorem qd
     {m : ℕ} (hm : m ≠ 0) (v : HeightOneSpectrum (𝓞 ℚ)) :
     v ∈ (rationalFiniteModulus m).support ↔
       Rat.HeightOneSpectrum.natGenerator v ∣ m := by
-  rw [Finsupp.mem_support_iff, rationalFiniteModulus_apply]
+  rw [Finsupp.mem_support_iff, zg]
   simp [Nat.factorization_eq_zero_iff,
     Rat.HeightOneSpectrum.prime_natGenerator, hm]
  
-abbrev rationalFractionalIdeal (I : FractionalIdealGroup ℚ) :
+abbrev qR (I : qA ℚ) :
     FractionalIdeal (nonZeroDivisors (𝓞 ℚ)) ℚ :=
   I
  
 
 private noncomputable def rawRationalIdealGenerator
-    (I : FractionalIdealGroup ℚ) : ℚ :=
+    (I : qA ℚ) : ℚ :=
   Submodule.IsPrincipal.generator
-    ((rationalFractionalIdeal I : FractionalIdeal
+    ((qR I : FractionalIdeal
       (nonZeroDivisors (𝓞 ℚ)) ℚ) : Submodule (𝓞 ℚ) ℚ)
 private theorem rawRationalIdealGenerator_ne_zero
-    (I : FractionalIdealGroup ℚ) :
+    (I : qA ℚ) :
     rawRationalIdealGenerator I ≠ 0 := by
   apply mt
     (Submodule.IsPrincipal.eq_bot_iff_generator_eq_zero
-      ((rationalFractionalIdeal I : FractionalIdeal
+      ((qR I : FractionalIdeal
         (nonZeroDivisors (𝓞 ℚ)) ℚ) : Submodule (𝓞 ℚ) ℚ)).2
   exact FractionalIdeal.coeToSubmodule_ne_bot.mpr (Units.ne_zero I)
  
 noncomputable def positiveRationalIdealGenerator
-    (I : FractionalIdealGroup ℚ) : ℚ :=
+    (I : qA ℚ) : ℚ :=
   if 0 < rawRationalIdealGenerator I then
     rawRationalIdealGenerator I
   else
     -rawRationalIdealGenerator I
-theorem positiveRationalIdealGenerator_pos
-    (I : FractionalIdealGroup ℚ) :
+theorem qI
+    (I : qA ℚ) :
     0 < positiveRationalIdealGenerator I := by
   rw [positiveRationalIdealGenerator]
   split_ifs with h
@@ -5365,13 +5365,13 @@ theorem positiveRationalIdealGenerator_pos
   · exact neg_pos.mpr
       (lt_of_le_of_ne (not_lt.mp h)
         (rawRationalIdealGenerator_ne_zero I))
-theorem rationalFractionalIdeal_eq_span_positiveGenerator
-    (I : FractionalIdealGroup ℚ) :
-    rationalFractionalIdeal I =
+theorem qF
+    (I : qA ℚ) :
+    qR I =
       FractionalIdeal.spanSingleton (nonZeroDivisors (𝓞 ℚ))
         (positiveRationalIdealGenerator I) := by
   calc
-    rationalFractionalIdeal I =
+    qR I =
         FractionalIdeal.spanSingleton (nonZeroDivisors (𝓞 ℚ))
           (rawRationalIdealGenerator I) :=
       FractionalIdeal.eq_spanSingleton_of_principal _
@@ -5387,7 +5387,7 @@ theorem rationalFractionalIdeal_eq_span_positiveGenerator
         simp
  
 
-theorem eq_of_spanSingleton_eq_of_pos
+theorem qz
     {x y : ℚ} (hx : 0 < x) (hy : 0 < y)
     (h :
       FractionalIdeal.spanSingleton (nonZeroDivisors (𝓞 ℚ)) x =
@@ -5403,38 +5403,38 @@ theorem eq_of_spanSingleton_eq_of_pos
     linarith
 @[simp]
 theorem positiveRationalIdealGenerator_one :
-    positiveRationalIdealGenerator (1 : FractionalIdealGroup ℚ) = 1 := by
-  apply eq_of_spanSingleton_eq_of_pos
-    (positiveRationalIdealGenerator_pos 1) zero_lt_one
-  rw [← rationalFractionalIdeal_eq_span_positiveGenerator]
+    positiveRationalIdealGenerator (1 : qA                   ℚ) = 1 := by
+  apply qz
+    (qI 1) zero_lt_one
+  rw [← qF]
   exact FractionalIdeal.spanSingleton_one.symm
-theorem positiveRationalIdealGenerator_mul
-    (I J : FractionalIdealGroup ℚ) :
+theorem zC
+    (I J : qA ℚ) :
     positiveRationalIdealGenerator (I * J) =
       positiveRationalIdealGenerator I *
         positiveRationalIdealGenerator J := by
-  apply eq_of_spanSingleton_eq_of_pos
-    (positiveRationalIdealGenerator_pos (I * J))
-    (mul_pos (positiveRationalIdealGenerator_pos I)
-      (positiveRationalIdealGenerator_pos J))
-  rw [← rationalFractionalIdeal_eq_span_positiveGenerator,
+  apply qz
+    (qI (I * J))
+    (mul_pos (qI I)
+      (qI J))
+  rw [← qF,
     ← FractionalIdeal.spanSingleton_mul_spanSingleton,
-    ← rationalFractionalIdeal_eq_span_positiveGenerator,
-    ← rationalFractionalIdeal_eq_span_positiveGenerator]
+    ← qF,
+    ← qF]
   rfl
  
 noncomputable def positiveRationalIdealGeneratorUnit
-    (I : FractionalIdealGroup ℚ) : ℚˣ :=
+    (I : qA ℚ) : ℚˣ :=
   Units.mk0 (positiveRationalIdealGenerator I)
-    (ne_of_gt (positiveRationalIdealGenerator_pos I))
+    (ne_of_gt (qI I))
 @[simp]
-theorem positiveRationalIdealGeneratorUnit_val
-    (I : FractionalIdealGroup ℚ) :
+theorem zI
+    (I : qA ℚ) :
     (positiveRationalIdealGeneratorUnit I : ℚ) =
       positiveRationalIdealGenerator I :=
   rfl
-theorem toPrincipalIdeal_positiveRationalIdealGeneratorUnit
-    (I : FractionalIdealGroup ℚ) :
+theorem qL
+    (I : qA ℚ) :
     toPrincipalIdeal (𝓞 ℚ) ℚ
         (positiveRationalIdealGeneratorUnit I) = I := by
   apply Units.ext
@@ -5442,8 +5442,8 @@ theorem toPrincipalIdeal_positiveRationalIdealGeneratorUnit
   change
     FractionalIdeal.spanSingleton (nonZeroDivisors (𝓞 ℚ))
         (positiveRationalIdealGenerator I) =
-      rationalFractionalIdeal I
-  exact (rationalFractionalIdeal_eq_span_positiveGenerator I).symm
+      qR I
+  exact (qF I).symm
  
 
 theorem withZero_eq_one_of_log_eq_zero
@@ -5457,7 +5457,7 @@ theorem withZero_eq_one_of_log_eq_zero
     _ = 1 := rfl
  
 
-theorem valuation_eq_one_of_principal_count_eq_zero
+theorem qf
     (x : ℚˣ) (v : HeightOneSpectrum (𝓞 ℚ))
     (hcount :
       FractionalIdeal.count ℚ v
@@ -5473,7 +5473,7 @@ theorem valuation_eq_one_of_principal_count_eq_zero
   exact withZero_eq_one_of_log_eq_zero hvne hlog
  
 
-theorem not_dvd_den_of_principal_count_eq_zero
+theorem zJ
     (x : ℚˣ) (v : HeightOneSpectrum (𝓞 ℚ))
     (hcount :
       FractionalIdeal.count ℚ v
@@ -5487,7 +5487,7 @@ theorem not_dvd_den_of_principal_count_eq_zero
     Rat.HeightOneSpectrum.valuation_equiv_padicValuation v
   have hpval : Rat.padicValuation p (x : ℚ) = 1 :=
     hequiv.eq_one_iff_eq_one.mp
-      (valuation_eq_one_of_principal_count_eq_zero x v hcount)
+      (qf x v hcount)
   apply Rat.padicValuation_le_one_iff.mp
   exact le_of_eq hpval
  
@@ -5505,9 +5505,9 @@ theorem not_dvd_num_of_principal_count_eq_zero
   have hpval :
       Rat.padicValuation p (x : ℚ) = 1 :=
     (Rat.HeightOneSpectrum.valuation_equiv_padicValuation v).eq_one_iff_eq_one.mp
-      (valuation_eq_one_of_principal_count_eq_zero x v hcount)
+      (qf x v hcount)
   have hden : ¬ p ∣ (x : ℚ).den :=
-    not_dvd_den_of_principal_count_eq_zero x v hcount
+    zJ x v hcount
   have hdenval :
       Int.padicValuation p ((x : ℚ).den : ℤ) = 1 :=
     Int.padicValuation_eq_one_iff.mpr
@@ -5518,91 +5518,91 @@ theorem not_dvd_num_of_principal_count_eq_zero
   exact fun hpdiv =>
     (Int.padicValuation_eq_one_iff.mp hpval)
       (Int.natCast_dvd.mpr hpdiv)
-theorem positiveGenerator_den_coprime
+theorem qQ
     {m : ℕ} (hm : m ≠ 0)
-    (I : primeToModulusIdeals (rationalModulus m)) :
+    (I : qS (rationalModulus m)) :
     Nat.Coprime
-      (positiveRationalIdealGenerator (I : FractionalIdealGroup ℚ)).den m := by
+      (positiveRationalIdealGenerator (I : qA                   ℚ)).den m := by
   rw [Nat.coprime_comm]
   by_contra hcop
   obtain ⟨p, hp, hpm, hpden⟩ :=
     Nat.Prime.not_coprime_iff_dvd.mp hcop
   let v := rationalPrime ⟨p, hp⟩
   have hvgen : Rat.HeightOneSpectrum.natGenerator v = p :=
-    natGenerator_rationalPrime ⟨p, hp⟩
+    zR ⟨p, hp⟩
   have hv : v ∈ (rationalModulus m).finitePart.support := by
     rw [rationalModulus, Modulus.finitePart_narrowOfFinite]
-    rw [mem_rationalFiniteModulus_support_iff hm]
+    rw [qd hm]
     rw [hvgen]
     exact hpm
   have hcount := I.property v hv
-  rw [← toPrincipalIdeal_positiveRationalIdealGeneratorUnit
-    (I : FractionalIdealGroup ℚ)] at hcount
+  rw [← qL
+    (I : qA ℚ)] at hcount
   exact
-    (not_dvd_den_of_principal_count_eq_zero
+    (zJ
       (positiveRationalIdealGeneratorUnit
-        (I : FractionalIdealGroup ℚ)) v hcount)
+        (I : qA ℚ)) v hcount)
       (by
         rw [hvgen]
         exact hpden)
-theorem positiveGenerator_num_coprime
+theorem qN
     {m : ℕ} (hm : m ≠ 0)
-    (I : primeToModulusIdeals (rationalModulus m)) :
+    (I : qS (rationalModulus m)) :
     Nat.Coprime
       (positiveRationalIdealGenerator
-        (I : FractionalIdealGroup ℚ)).num.natAbs m := by
+        (I : qA                   ℚ)).num.natAbs m := by
   rw [Nat.coprime_comm]
   by_contra hcop
   obtain ⟨p, hp, hpm, hpnum⟩ :=
     Nat.Prime.not_coprime_iff_dvd.mp hcop
   let v := rationalPrime ⟨p, hp⟩
   have hvgen : Rat.HeightOneSpectrum.natGenerator v = p :=
-    natGenerator_rationalPrime ⟨p, hp⟩
+    zR ⟨p, hp⟩
   have hv : v ∈ (rationalModulus m).finitePart.support := by
     rw [rationalModulus, Modulus.finitePart_narrowOfFinite]
-    rw [mem_rationalFiniteModulus_support_iff hm]
+    rw [qd hm]
     rw [hvgen]
     exact hpm
   have hcount := I.property v hv
-  rw [← toPrincipalIdeal_positiveRationalIdealGeneratorUnit
-    (I : FractionalIdealGroup ℚ)] at hcount
+  rw [← qL
+    (I : qA ℚ)] at hcount
   exact
     (not_dvd_num_of_principal_count_eq_zero
       (positiveRationalIdealGeneratorUnit
-        (I : FractionalIdealGroup ℚ)) v hcount)
+        (I : qA ℚ)) v hcount)
       (by
         rw [hvgen]
         exact hpnum)
  
-def rationalNumeratorResidueUnit
+def qT
     (m : ℕ) (q : ℚ) (hq : Nat.Coprime q.num.natAbs m) :
     (ZMod m)ˣ :=
   ZMod.unitOfIsCoprime q.num <| by
     simpa [Int.isCoprime_iff_nat_coprime] using hq
  
-def rationalDenominatorResidueUnit
+def qM
     (m : ℕ) (q : ℚ) (hq : Nat.Coprime q.den m) :
     (ZMod m)ˣ :=
   ZMod.unitOfIsCoprime (q.den : ℤ) <| by
     simpa [Int.isCoprime_iff_nat_coprime] using hq
  
 
-def rationalResidueUnit
+def qH
     (m : ℕ) (q : ℚ)
     (hnum : Nat.Coprime q.num.natAbs m)
     (hden : Nat.Coprime q.den m) :
     (ZMod m)ˣ :=
-  rationalNumeratorResidueUnit m q hnum *
-    (rationalDenominatorResidueUnit m q hden)⁻¹
+  qT m q hnum *
+    (qM m q hden)⁻¹
  
-theorem rationalResidueUnit_congr
+theorem qy
     (m : ℕ) {q r : ℚ} (hqr : q = r)
     (hqnum : Nat.Coprime q.num.natAbs m)
     (hqden : Nat.Coprime q.den m)
     (hrnum : Nat.Coprime r.num.natAbs m)
     (hrden : Nat.Coprime r.den m) :
-    rationalResidueUnit m q hqnum hqden =
-      rationalResidueUnit m r hrnum hrden := by
+    qH m q hqnum hqden =
+      qH                  m r hrnum hrden := by
   subst r
   rfl
  
@@ -5614,22 +5614,22 @@ theorem rationalResidueUnit_mul
     (hrden : Nat.Coprime r.den m)
     (hqrnum : Nat.Coprime (q * r).num.natAbs m)
     (hqrden : Nat.Coprime (q * r).den m) :
-    rationalResidueUnit m (q * r) hqrnum hqrden =
-      rationalResidueUnit m q hqnum hqden *
-        rationalResidueUnit m r hrnum hrden := by
-  let Nq := rationalNumeratorResidueUnit m q hqnum
-  let Dq := rationalDenominatorResidueUnit m q hqden
-  let Nr := rationalNumeratorResidueUnit m r hrnum
-  let Dr := rationalDenominatorResidueUnit m r hrden
-  let Nqr := rationalNumeratorResidueUnit m (q * r) hqrnum
-  let Dqr := rationalDenominatorResidueUnit m (q * r) hqrden
+    qH m (q * r) hqrnum hqrden =
+      qH m q hqnum hqden *
+        qH                  m r hrnum hrden := by
+  let Nq := qT m q hqnum
+  let Dq := qM m q hqden
+  let Nr := qT m r hrnum
+  let Dr := qM m r hrden
+  let Nqr := qT m (q * r) hqrnum
+  let Dqr := qM m (q * r) hqrden
   have hcross : Nqr * Dq * Dr = Nq * Nr * Dqr := by
     apply Units.ext
     have h :=
       congrArg (Int.castRingHom (ZMod m)) (Rat.mul_num_den' q r)
     simpa [Nq, Dq, Nr, Dr, Nqr, Dqr,
-      rationalNumeratorResidueUnit,
-      rationalDenominatorResidueUnit, map_mul] using h
+      qT,
+      qM, map_mul] using h
   change Nqr * Dqr⁻¹ = (Nq * Dq⁻¹) * (Nr * Dr⁻¹)
   calc
     Nqr * Dqr⁻¹ =
@@ -5641,20 +5641,20 @@ theorem rationalResidueUnit_mul
       simp [mul_comm, mul_left_comm, mul_assoc]
  
 theorem rationalResidueUnit_one (m : ℕ) :
-    rationalResidueUnit m 1 (by simp) (by simp) = 1 := by
+    qH                  m 1 (by simp) (by simp) = 1 := by
   apply Units.ext
-  simp [rationalResidueUnit, rationalNumeratorResidueUnit,
-    rationalDenominatorResidueUnit]
+  simp [qH, qT,
+    qM]
  
 
 theorem rationalResidueUnit_eq_one_iff_modEq
     (m : ℕ) (q : ℚ)
     (hnum : Nat.Coprime q.num.natAbs m)
     (hden : Nat.Coprime q.den m) :
-    rationalResidueUnit m q hnum hden = 1 ↔
+    qH m q hnum hden = 1 ↔
       q.num ≡ (q.den : ℤ) [ZMOD m] := by
-  let N := rationalNumeratorResidueUnit m q hnum
-  let D := rationalDenominatorResidueUnit m q hden
+  let N := qT m q hnum
+  let D := qM m q hden
   rw [← ZMod.intCast_eq_intCast_iff]
   constructor
   · intro h
@@ -5663,7 +5663,7 @@ theorem rationalResidueUnit_eq_one_iff_modEq
         N = (N * D⁻¹) * D := by simp
         _ = (1 : (ZMod m)ˣ) * D := by
           rw [show N * D⁻¹ = 1 by
-            simpa only [N, D, rationalResidueUnit] using h]
+            simpa only [N, D, qH] using h]
         _ = D := one_mul D
     exact congrArg Units.val hND
   · intro hND
@@ -5677,70 +5677,70 @@ theorem rationalResidueUnit_eq_one_iff_modEq
 
 noncomputable def primeToIdealResidueHom
     (m : ℕ) (hm : m ≠ 0) :
-    primeToModulusIdeals (rationalModulus m) →* (ZMod m)ˣ where
+    qS (rationalModulus m) →* (ZMod m)ˣ where
   toFun I :=
-    rationalResidueUnit m
-      (positiveRationalIdealGenerator (I : FractionalIdealGroup ℚ))
-      (positiveGenerator_num_coprime hm I)
-      (positiveGenerator_den_coprime hm I)
+    qH m
+      (positiveRationalIdealGenerator (I : qA ℚ))
+      (qN hm I)
+      (qQ hm I)
   map_one' := by
-    change rationalResidueUnit m
+    change qH m
       (positiveRationalIdealGenerator
-        (1 : FractionalIdealGroup ℚ)) _ _ = 1
+        (1 : qA ℚ)) _ _ = 1
     calc
-      rationalResidueUnit m
+      qH m
           (positiveRationalIdealGenerator
-            (1 : FractionalIdealGroup ℚ)) _ _ =
-        rationalResidueUnit m 1 (by simp) (by simp) :=
-          rationalResidueUnit_congr m
+            (1 : qA ℚ)) _ _ =
+        qH                  m 1 (by simp) (by simp) :=
+          qy m
             positiveRationalIdealGenerator_one _ _ _ _
       _ = 1 := rationalResidueUnit_one m
   map_mul' I J := by
     let q :=
-      positiveRationalIdealGenerator (I : FractionalIdealGroup ℚ)
+      positiveRationalIdealGenerator (I : qA ℚ)
     let r :=
-      positiveRationalIdealGenerator (J : FractionalIdealGroup ℚ)
+      positiveRationalIdealGenerator (J : qA ℚ)
     have hprodnum : Nat.Coprime (q * r).num.natAbs m := by
-      rw [← positiveRationalIdealGenerator_mul]
-      exact positiveGenerator_num_coprime hm (I * J)
+      rw [← zC]
+      exact qN hm (I * J)
     have hprodden : Nat.Coprime (q * r).den m := by
-      rw [← positiveRationalIdealGenerator_mul]
-      exact positiveGenerator_den_coprime hm (I * J)
-    change rationalResidueUnit m
+      rw [← zC]
+      exact qQ hm (I * J)
+    change qH m
         (positiveRationalIdealGenerator
-          ((I : FractionalIdealGroup ℚ) *
-            (J : FractionalIdealGroup ℚ))) _ _ =
-      rationalResidueUnit m q _ _ * rationalResidueUnit m r _ _
+          ((I : qA ℚ) *
+            (J : qA ℚ))) _ _ =
+      qH m q _ _ * qH m r _ _
     calc
-      rationalResidueUnit m
+      qH m
           (positiveRationalIdealGenerator
-            ((I : FractionalIdealGroup ℚ) *
-              (J : FractionalIdealGroup ℚ))) _ _ =
-        rationalResidueUnit m (q * r) hprodnum hprodden :=
-          rationalResidueUnit_congr m
-            (positiveRationalIdealGenerator_mul I J) _ _ _ _
-      _ = rationalResidueUnit m q
-              (positiveGenerator_num_coprime hm I)
-              (positiveGenerator_den_coprime hm I) *
-            rationalResidueUnit m r
-              (positiveGenerator_num_coprime hm J)
-              (positiveGenerator_den_coprime hm J) :=
+            ((I : qA ℚ) *
+              (J : qA ℚ))) _ _ =
+        qH m (q * r) hprodnum hprodden :=
+          qy m
+            (zC I J) _ _ _ _
+      _ = qH m q
+              (qN hm I)
+              (qQ hm I) *
+            qH m r
+              (qN hm J)
+              (qQ hm J) :=
         rationalResidueUnit_mul m q r
-          (positiveGenerator_num_coprime hm I)
-          (positiveGenerator_den_coprime hm I)
-          (positiveGenerator_num_coprime hm J)
-          (positiveGenerator_den_coprime hm J)
+          (qN hm I)
+          (qQ hm I)
+          (qN hm J)
+          (qQ hm J)
           hprodnum hprodden
 @[simp]
 theorem primeToIdealResidueHom_apply
     (m : ℕ) (hm : m ≠ 0)
-    (I : primeToModulusIdeals (rationalModulus m)) :
+    (I : qS (rationalModulus m)) :
     primeToIdealResidueHom m hm I =
-      rationalResidueUnit m
+      qH m
         (positiveRationalIdealGenerator
-          (I : FractionalIdealGroup ℚ))
-        (positiveGenerator_num_coprime hm I)
-        (positiveGenerator_den_coprime hm I) :=
+          (I : qA ℚ))
+        (qN hm I)
+        (qQ hm I) :=
   rfl
  
 
@@ -5749,7 +5749,7 @@ theorem principalNat_mem_primeToModulusIdeals
     (hcop : Nat.Coprime a m) :
     toPrincipalIdeal (𝓞 ℚ) ℚ
         (Units.mk0 (a : ℚ) (by exact_mod_cast ha)) ∈
-      primeToModulusIdeals (rationalModulus m) := by
+      qS                   (rationalModulus m) := by
   intro v hv
   let p := Rat.HeightOneSpectrum.natGenerator v
   have hp : p.Prime :=
@@ -5757,7 +5757,7 @@ theorem principalNat_mem_primeToModulusIdeals
   have hpm : p ∣ m :=
     (by
       rw [rationalModulus, Modulus.finitePart_narrowOfFinite] at hv
-      exact (mem_rationalFiniteModulus_support_iff hm v).mp hv)
+      exact (qd hm v).mp hv)
   have hpa : ¬ p ∣ a :=
     hp.coprime_iff_not_dvd.mp
       (hcop.coprime_dvd_right hpm).symm
@@ -5784,16 +5784,16 @@ theorem positiveGenerator_toPrincipalIdeal_nat
       (a : ℚ) := by
   let x : ℚˣ :=
     Units.mk0 (a : ℚ) (by exact_mod_cast ha.ne')
-  apply eq_of_spanSingleton_eq_of_pos
-    (positiveRationalIdealGenerator_pos _)
+  apply qz
+    (qI _)
     (by exact_mod_cast ha)
-  rw [← rationalFractionalIdeal_eq_span_positiveGenerator]
+  rw [← qF]
   calc
-    rationalFractionalIdeal
+    qR
         (toPrincipalIdeal (𝓞 ℚ) ℚ x) =
       FractionalIdeal.spanSingleton (nonZeroDivisors (𝓞 ℚ))
         (x : ℚ) := by
-          simpa only [rationalFractionalIdeal] using
+          simpa only [qR] using
             (coe_toPrincipalIdeal (R := 𝓞 ℚ) (K := ℚ) x)
     _ = FractionalIdeal.spanSingleton
         (nonZeroDivisors (𝓞 ℚ)) (a : ℚ) := rfl
@@ -5801,34 +5801,34 @@ theorem positiveGenerator_toPrincipalIdeal_nat
 
 theorem rationalNumeratorResidueUnit_natCast
     (m a : ℕ) (hcop : Nat.Coprime a m) :
-    (rationalNumeratorResidueUnit m (a : ℚ)
+    (qT m (a : ℚ)
         (by simpa using hcop) : ZMod m) =
       (a : ZMod m) := by
-  simp [rationalNumeratorResidueUnit]
+  simp [qT]
  
 theorem rationalDenominatorResidueUnit_natCast
     (m a : ℕ) (hden : Nat.Coprime ((a : ℚ).den) m) :
-    rationalDenominatorResidueUnit m (a : ℚ) hden = 1 := by
+    qM                             m (a : ℚ) hden = 1 := by
   apply Units.ext
-  simp [rationalDenominatorResidueUnit]
+  simp [qM]
  
 
-theorem rationalResidueUnit_natCast
+theorem zN
     (m a : ℕ) (hcop : Nat.Coprime a m) :
-    (rationalResidueUnit m (a : ℚ)
+    (qH m (a : ℚ)
         (by simpa using hcop) (by simp) : ZMod m) =
       (a : ZMod m) := by
   have hden :
-      rationalDenominatorResidueUnit m (a : ℚ) (by simp) = 1 :=
+      qM                             m (a : ℚ) (by simp) = 1 :=
     rationalDenominatorResidueUnit_natCast m a (by simp)
   change
-    (rationalNumeratorResidueUnit m (a : ℚ) _ *
-      (rationalDenominatorResidueUnit m (a : ℚ) _)⁻¹ :
+    (qT m (a : ℚ) _ *
+      (qM m (a : ℚ) _)⁻¹ :
         (ZMod m)ˣ) =
       (a : ZMod m)
   rw [hden, inv_one, mul_one]
   exact rationalNumeratorResidueUnit_natCast m a hcop
-theorem primeToIdealResidueHom_surjective
+theorem zE
     (m : ℕ) (hm : m ≠ 0) :
     Function.Surjective (primeToIdealResidueHom m hm) := by
   intro u
@@ -5841,13 +5841,13 @@ theorem primeToIdealResidueHom_surjective
     exact ZMod.val_coe_unit_coprime u
   let x : ℚˣ :=
     Units.mk0 (a : ℚ) (by exact_mod_cast ha.ne')
-  let I : primeToModulusIdeals (rationalModulus m) :=
+  let I : qS (rationalModulus m) :=
     ⟨toPrincipalIdeal (𝓞 ℚ) ℚ x,
       principalNat_mem_primeToModulusIdeals hm ha.ne' hcop⟩
   refine ⟨I, ?_⟩
   have hgen :
       positiveRationalIdealGenerator
-          (I : FractionalIdealGroup ℚ) = (a : ℚ) := by
+          (I : qA                   ℚ) = (a : ℚ) := by
     exact positiveGenerator_toPrincipalIdeal_nat ha
   have hanum :
       Nat.Coprime ((a : ℚ).num.natAbs) m := by
@@ -5856,18 +5856,18 @@ theorem primeToIdealResidueHom_surjective
     simp
   apply Units.ext
   change
-    (rationalResidueUnit m
+    (qH m
       (positiveRationalIdealGenerator
-        (I : FractionalIdealGroup ℚ)) _ _ : ZMod m) =
+        (I : qA ℚ)) _ _ : ZMod m) =
       (u : ZMod m)
   calc
-    (rationalResidueUnit m
+    (qH m
         (positiveRationalIdealGenerator
-          (I : FractionalIdealGroup ℚ)) _ _ : ZMod m) =
-      (rationalResidueUnit m (a : ℚ) hanum haden : ZMod m) :=
+          (I : qA ℚ)) _ _ : ZMod m) =
+      (qH m (a : ℚ) hanum haden : ZMod m) :=
         congrArg Units.val
-          (rationalResidueUnit_congr m hgen _ _ hanum haden)
-    _ = (a : ZMod m) := rationalResidueUnit_natCast m a hcop
+          (qy m hgen _ _ hanum haden)
+    _ = (a : ZMod m) := zN m a hcop
     _ = (u : ZMod m) := by
       let : NeZero m := ⟨hm⟩
       change (((u : ZMod m).val + m : ℕ) : ZMod m) =
@@ -5876,7 +5876,7 @@ theorem primeToIdealResidueHom_surjective
         ZMod.natCast_zmod_val]
  
 
-def principalLocalIntegralUnit
+def qm
     (v : HeightOneSpectrum (𝓞 ℚ)) (x : ℚˣ)
     (hx : v.valuation ℚ (x : ℚ) = 1) :
     (v.adicCompletionIntegers ℚ).units :=
@@ -5888,7 +5888,7 @@ def principalLocalIntegralUnit
     rw [hcomp]
     rw [HeightOneSpectrum.valuedAdicCompletion_eq_valuation', hx]⟩
  
-def rationalLocalIntegralValue
+def ql
     (v : HeightOneSpectrum (𝓞 ℚ))
     (y : (v.adicCompletionIntegers ℚ).units) :
     v.adicCompletionIntegers ℚ :=
@@ -5899,8 +5899,8 @@ def rationalLocalIntegralValue
 theorem rationalLocalHigherUnitMap_eq_one_iff
     (v : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ)
     (y : (v.adicCompletionIntegers ℚ).units) :
-    localHigherUnitMap v n y = 1 ↔
-      rationalLocalIntegralValue v y - 1 ∈
+    zT v n y = 1 ↔
+      ql v y - 1 ∈
         (IsLocalRing.maximalIdeal
           (v.adicCompletionIntegers ℚ)) ^ n := by
   let M :=
@@ -5912,17 +5912,17 @@ theorem rationalLocalHigherUnitMap_eq_one_iff
       1 ↔ _
   rw [Units.ext_iff]
   change
-    Ideal.Quotient.mk M (rationalLocalIntegralValue v y) =
+    Ideal.Quotient.mk M (ql v y) =
       Ideal.Quotient.mk M 1 ↔ _
   exact Ideal.Quotient.mk_eq_mk_iff_sub_mem
-    (I := M) (rationalLocalIntegralValue v y) 1
+    (I := M) (ql v y) 1
  
 
 theorem principalLocalIntegralValue_coe
     (v : HeightOneSpectrum (𝓞 ℚ)) (x : ℚˣ)
     (hx : v.valuation ℚ (x : ℚ) = 1) :
-    (rationalLocalIntegralValue v
-      (principalLocalIntegralUnit v x hx) :
+    (ql v
+      (qm v x hx) :
         v.adicCompletion ℚ) =
       NumberField.FinitePlace.embedding v (x : ℚ) := by
   change
@@ -5935,7 +5935,7 @@ theorem principalLocalIntegralValue_coe
   exact hcomp
  
 
-theorem map_maximalIdeal_pow_padicIntEquiv
+theorem zS
     (v : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
     ((IsLocalRing.maximalIdeal
         (v.adicCompletionIntegers ℚ)) ^ n).map
@@ -5968,7 +5968,7 @@ theorem rationalLocalIntegralValue_sub_mem_iff
     have hez : e (z - 1) ∈ M.map e.toRingEquiv :=
       (Ideal.apply_mem_of_equiv_iff
         (I := M) (f := e.toRingEquiv) (x := z - 1)).2 hz
-    rw [map_maximalIdeal_pow_padicIntEquiv,
+    rw [zS,
       ← PadicInt.ker_toZModPow n] at hez
     have hzero :
         PadicInt.toZModPow n (e (z - 1)) = 0 :=
@@ -5982,14 +5982,14 @@ theorem rationalLocalIntegralValue_sub_mem_iff
         e (z - 1) ∈ RingHom.ker (PadicInt.toZModPow n) :=
       (RingHom.mem_ker).2 hzero
     rw [PadicInt.ker_toZModPow,
-      ← map_maximalIdeal_pow_padicIntEquiv] at hez
+      ← zS] at hez
     exact
       (Ideal.apply_mem_of_equiv_iff
         (I := M) (f := e.toRingEquiv) (x := z - 1)).1 hez
  
 
 @[simp]
-theorem primesEquiv_val_eq_natGenerator
+theorem zZ
     (v : HeightOneSpectrum (𝓞 ℚ)) :
     ((Rat.HeightOneSpectrum.primesEquiv
       (R := 𝓞 ℚ) v : Nat.Primes) : ℕ) =
@@ -6001,19 +6001,19 @@ theorem principalFiniteComponent_mem_localHigherUnitGroup_iff
     (v : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) (x : ℚˣ)
     (hx : v.valuation ℚ (x : ℚ) = 1) :
     (IdeleGroup.principalIdele ℚ x).2 v ∈
-        localHigherUnitGroup v n ↔
-      localHigherUnitMap v n
-        (principalLocalIntegralUnit v x hx) = 1 := by
-  rw [mem_localHigherUnitGroup_iff]
+        qG v n ↔
+      zT v n
+        (qm                         v x hx) = 1 := by
+  rw [qV]
   constructor
   · rintro ⟨y, hy, hymap⟩
     have hy' :
-        y = principalLocalIntegralUnit v x hx := by
+        y = qm                         v x hx := by
       apply Subtype.ext
       exact hy
     simpa only [hy'] using hymap
   · intro hmap
-    exact ⟨principalLocalIntegralUnit v x hx, rfl, hmap⟩
+    exact ⟨qm v x hx, rfl, hmap⟩
  
 theorem rational_den_mul_self_eq_num (q : ℚ) :
     (q.den : ℚ) * q = q.num := by
@@ -6027,8 +6027,8 @@ theorem principalLocalIntegralValue_den_mul
     (v : HeightOneSpectrum (𝓞 ℚ)) (x : ℚˣ)
     (hx : v.valuation ℚ (x : ℚ) = 1) :
     algebraMap ℤ (v.adicCompletionIntegers ℚ) (x : ℚ).den *
-        rationalLocalIntegralValue v
-          (principalLocalIntegralUnit v x hx) =
+        ql v
+          (qm v x hx) =
       algebraMap ℤ (v.adicCompletionIntegers ℚ) (x : ℚ).num := by
   apply Subtype.ext
   simp only [algebraMap_int_eq, map_natCast, MulMemClass.coe_mul,
@@ -6039,7 +6039,7 @@ theorem principalLocalIntegralValue_den_mul
     congrArg (NumberField.FinitePlace.embedding v)
       (rational_den_mul_self_eq_num (x : ℚ))
  
-abbrev rationalPadicPrime
+abbrev qY
     (v : HeightOneSpectrum (𝓞 ℚ)) : ℕ :=
   ((Rat.HeightOneSpectrum.primesEquiv
     (R := 𝓞 ℚ) v : Nat.Primes) : ℕ)
@@ -6048,12 +6048,12 @@ abbrev rationalPadicPrime
 theorem principalLocalResidue_den_mul
     (v : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) (x : ℚˣ)
     (hx : v.valuation ℚ (x : ℚ) = 1) :
-    ((x : ℚ).den : ZMod (rationalPadicPrime v ^ n)) *
+    ((x : ℚ).den : ZMod (qY v ^ n)) *
         PadicInt.toZModPow n
           (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v
-            (rationalLocalIntegralValue v
-              (principalLocalIntegralUnit v x hx))) =
-      ((x : ℚ).num : ZMod (rationalPadicPrime v ^ n)) := by
+            (ql v
+              (qm v x hx))) =
+      ((x : ℚ).num : ZMod (qY                 v ^ n)) := by
   let e :=
     Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v
   have he :=
@@ -6083,12 +6083,12 @@ theorem principalLocalResidue_den_mul
     congrArg (PadicInt.toZModPow n) he'
   have hnumZ :
       PadicInt.toZModPow n
-          (algebraMap ℤ ℤ_[rationalPadicPrime v] (x : ℚ).num) =
-        ((x : ℚ).num : ZMod (rationalPadicPrime v ^ n)) := by
+          (algebraMap ℤ ℤ_[qY v] (x : ℚ).num) =
+        ((x : ℚ).num : ZMod (qY                 v ^ n)) := by
     have hcomp :
         (PadicInt.toZModPow n).comp
-            (algebraMap ℤ ℤ_[rationalPadicPrime v]) =
-          algebraMap ℤ (ZMod (rationalPadicPrime v ^ n)) :=
+            (algebraMap ℤ ℤ_[qY v]) =
+          algebraMap ℤ (ZMod (qY v ^ n)) :=
       RingHom.ext_int _ _
     exact DFunLike.congr_fun hcomp (x : ℚ).num
   rw [hnumZ] at hz
@@ -6109,46 +6109,46 @@ theorem not_dvd_den_of_valuation_eq_one
   exact Rat.padicValuation_le_one_iff.mp (le_of_eq hpval)
  
 
-theorem principalLocalHigherUnit_iff_modEq
+theorem zQ
     (v : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) (x : ℚˣ)
     (hx : v.valuation ℚ (x : ℚ) = 1) :
     (IdeleGroup.principalIdele ℚ x).2 v ∈
-        localHigherUnitGroup v n ↔
+        qG v n ↔
       (x : ℚ).num ≡ ((x : ℚ).den : ℤ)
         [ZMOD (Rat.HeightOneSpectrum.natGenerator v) ^ n] := by
   rw [principalFiniteComponent_mem_localHigherUnitGroup_iff v n x hx,
     rationalLocalHigherUnitMap_eq_one_iff,
     rationalLocalIntegralValue_sub_mem_iff]
-  have hp : Nat.Prime (rationalPadicPrime v) :=
+  have hp : Nat.Prime (qY v) :=
     (Rat.HeightOneSpectrum.primesEquiv
       (R := 𝓞 ℚ) v).property
   have hnot :
-      ¬ rationalPadicPrime v ∣ (x : ℚ).den := by
-    simpa only [primesEquiv_val_eq_natGenerator] using
+      ¬ qY                 v ∣ (x : ℚ).den := by
+    simpa only [zZ] using
       not_dvd_den_of_valuation_eq_one v x hx
   have hcop :
-      Nat.Coprime (x : ℚ).den (rationalPadicPrime v ^ n) :=
+      Nat.Coprime (x : ℚ).den (qY v ^ n) :=
     Nat.Coprime.pow_right n
       (hp.coprime_iff_not_dvd.mpr hnot).symm
   have hunit :
       IsUnit
         ((x : ℚ).den :
-          ZMod (rationalPadicPrime v ^ n)) :=
+          ZMod (qY v ^ n)) :=
     (ZMod.isUnit_iff_coprime _ _).mpr hcop
   have hrel :=
     principalLocalResidue_den_mul v n x hx
-  rw [← primesEquiv_val_eq_natGenerator v,
+  rw [← zZ v,
     ← Int.natCast_pow, ← ZMod.intCast_eq_intCast_iff]
   constructor
   · intro hw
     calc
       ((x : ℚ).num :
-          ZMod (rationalPadicPrime v ^ n)) =
+          ZMod (qY v ^ n)) =
           ((x : ℚ).den :
-            ZMod (rationalPadicPrime v ^ n)) := by
+            ZMod (qY                 v ^ n)) := by
         rw [← hrel, hw, mul_one]
       _ = (((x : ℚ).den : ℤ) :
-          ZMod (rationalPadicPrime v ^ n)) := by
+          ZMod (qY                 v ^ n)) := by
         simp only [Int.cast_natCast]
   · intro hnd
     apply hunit.mul_left_cancel
@@ -6226,16 +6226,16 @@ theorem primePower_factorization_dvd
   (hp.pow_dvd_iff_le_factorization hm).2 le_rfl
  
 
-theorem principalIdele_infinite_mem_iff_pos
+theorem zA
     (x : ℚˣ) :
     (IdeleGroup.principalIdele ℚ x).1 ∈
-        narrowInfiniteCongruenceSubgroup (K := ℚ) ↔
+        qu (K := ℚ) ↔
       0 < (x : ℚ) := by
-  rw [mem_narrowInfiniteCongruenceSubgroup_iff]
+  rw [qt]
   constructor
   · intro hx
     have hpos :=
-      (mem_infinitePositiveSubgroup_iff
+      (qv
         Rat.infinitePlace
         (ContinuousMulEquiv.piUnits
           (IdeleGroup.principalIdele ℚ x).1
@@ -6256,7 +6256,7 @@ theorem principalIdele_infinite_mem_iff_pos
         eq_ratCast] using hpos
     exact_mod_cast hpos'
   · intro hx v
-    rw [mem_infinitePositiveSubgroup_iff]
+    rw [qv]
     intro hv
     change
       0 <
@@ -6271,21 +6271,21 @@ theorem principalIdele_infinite_mem_iff_pos
  
 
 
-theorem principalIdele_positiveGenerator_mem_primeTo_iff_modEq
+theorem qr
     {m : ℕ} (hm : m ≠ 0)
-    (I : primeToModulusIdeals (rationalModulus m)) :
+    (I : qS (rationalModulus m)) :
     IdeleGroup.principalIdele ℚ
         (positiveRationalIdealGeneratorUnit
-          (I : FractionalIdealGroup ℚ)) ∈
-        idelePrimeToModulusSubgroup (rationalModulus m) ↔
+          (I : qA ℚ)) ∈
+        qE (rationalModulus m) ↔
       (positiveRationalIdealGenerator
-          (I : FractionalIdealGroup ℚ)).num ≡
+          (I : qA ℚ)).num ≡
         (positiveRationalIdealGenerator
-          (I : FractionalIdealGroup ℚ)).den
+          (I : qA ℚ)).den
         [ZMOD m] := by
   let x :=
     positiveRationalIdealGeneratorUnit
-      (I : FractionalIdealGroup ℚ)
+      (I : qA ℚ)
   constructor
   · intro hx
     apply intModEq_of_primePower_modEq hm
@@ -6294,24 +6294,24 @@ theorem principalIdele_positiveGenerator_mem_primeTo_iff_modEq
       rationalPrime
         ⟨p, (Nat.mem_primeFactors.mp p.2).1⟩
     have hvgen : Rat.HeightOneSpectrum.natGenerator v = (p : ℕ) :=
-      natGenerator_rationalPrime
+      zR
         ⟨p, (Nat.mem_primeFactors.mp p.2).1⟩
     have hv : v ∈ (rationalModulus m).finitePart.support := by
       rw [rationalModulus, Modulus.finitePart_narrowOfFinite]
-      rw [mem_rationalFiniteModulus_support_iff hm]
+      rw [qd hm]
       rw [hvgen]
       exact (Nat.mem_primeFactors.mp p.2).2.1
     have hcount := I.property v hv
-    rw [← toPrincipalIdeal_positiveRationalIdealGeneratorUnit
-      (I : FractionalIdealGroup ℚ)] at hcount
+    rw [← qL
+      (I : qA ℚ)] at hcount
     have hxval : v.valuation ℚ (x : ℚ) = 1 :=
-      valuation_eq_one_of_principal_count_eq_zero x v hcount
+      qf x v hcount
     have hlocal :=
-      (principalLocalHigherUnit_iff_modEq v
+      (zQ v
         ((rationalModulus m).finitePart v) x hxval).1
         (hx.2 v hv)
-    rw [rationalModulus_finitePart_apply, hvgen] at hlocal
-    simpa only [x, positiveRationalIdealGeneratorUnit_val] using hlocal
+    rw [qc, hvgen] at hlocal
+    simpa only [x, zI] using hlocal
   · intro hmod
     constructor
     · change
@@ -6320,19 +6320,19 @@ theorem principalIdele_positiveGenerator_mem_primeTo_iff_modEq
             (rationalFiniteModulus m)).infiniteCongruenceSubgroup
       rw [Modulus.infiniteCongruenceSubgroup_narrowOfFinite]
       exact
-        (principalIdele_infinite_mem_iff_pos x).2
-          (positiveRationalIdealGenerator_pos
-            (I : FractionalIdealGroup ℚ))
+        (zA x).2
+          (qI
+            (I : qA ℚ))
     · intro v hv
       have hcount := I.property v hv
-      rw [← toPrincipalIdeal_positiveRationalIdealGeneratorUnit
-        (I : FractionalIdealGroup ℚ)] at hcount
+      rw [← qL
+        (I : qA ℚ)] at hcount
       have hxval : v.valuation ℚ (x : ℚ) = 1 :=
-        valuation_eq_one_of_principal_count_eq_zero x v hcount
+        qf x v hcount
       apply
-        (principalLocalHigherUnit_iff_modEq v
+        (zQ v
           ((rationalModulus m).finitePart v) x hxval).2
-      rw [rationalModulus_finitePart_apply]
+      rw [qc]
       have hpow :
           Rat.HeightOneSpectrum.natGenerator v ^
               m.factorization
@@ -6340,28 +6340,28 @@ theorem principalIdele_positiveGenerator_mem_primeTo_iff_modEq
             m :=
         primePower_factorization_dvd hm
           (Rat.HeightOneSpectrum.prime_natGenerator v)
-      simpa only [x, positiveRationalIdealGeneratorUnit_val,
+      simpa only [x, zI,
         Int.natCast_pow] using
         hmod.of_dvd (Int.natCast_dvd_natCast.mpr hpow)
  
 
 theorem mem_principalRayIdealSubgroup_iff_modEq
     {m : ℕ} (hm : m ≠ 0)
-    (I : primeToModulusIdeals (rationalModulus m)) :
-    I ∈ principalRayIdealSubgroup (rationalModulus m) ↔
+    (I : qS (rationalModulus m)) :
+    I ∈ qe (rationalModulus m) ↔
       (positiveRationalIdealGenerator
-          (I : FractionalIdealGroup ℚ)).num ≡
+          (I : qA ℚ)).num ≡
         (positiveRationalIdealGenerator
-          (I : FractionalIdealGroup ℚ)).den
+          (I : qA ℚ)).den
         [ZMOD m] := by
   constructor
   · intro hI
     obtain ⟨x, hx, hideal⟩ :=
-      (mem_principalRayIdealSubgroup_iff
+      (zW
         (rationalModulus m) I).1 hI
     have hxinf :
         (IdeleGroup.principalIdele ℚ x).1 ∈
-          narrowInfiniteCongruenceSubgroup (K := ℚ) := by
+          qu                               (K := ℚ) := by
       have hxinf' := hx.1
       change
         (IdeleGroup.principalIdele ℚ x).1 ∈
@@ -6370,57 +6370,57 @@ theorem mem_principalRayIdealSubgroup_iff_modEq
       rw [Modulus.infiniteCongruenceSubgroup_narrowOfFinite] at hxinf'
       exact hxinf'
     have hxpos : 0 < (x : ℚ) :=
-      (principalIdele_infinite_mem_iff_pos x).1 hxinf
+      (zA x).1 hxinf
     have hxgen :
         (x : ℚ) =
           positiveRationalIdealGenerator
-            (I : FractionalIdealGroup ℚ) := by
-      apply eq_of_spanSingleton_eq_of_pos hxpos
-        (positiveRationalIdealGenerator_pos
-          (I : FractionalIdealGroup ℚ))
+            (I : qA                   ℚ) := by
+      apply qz hxpos
+        (qI
+          (I : qA ℚ))
       calc
         FractionalIdeal.spanSingleton
             (nonZeroDivisors (𝓞 ℚ)) (x : ℚ) =
-          rationalFractionalIdeal
+          qR
             (toPrincipalIdeal (𝓞 ℚ) ℚ x) := by
               exact
                 (coe_toPrincipalIdeal
                   (R := 𝓞 ℚ) (K := ℚ) x).symm
-        _ = rationalFractionalIdeal
-            (I : FractionalIdealGroup ℚ) :=
-          congrArg rationalFractionalIdeal hideal
+        _ = qR
+            (I : qA ℚ) :=
+          congrArg qR hideal
         _ = FractionalIdeal.spanSingleton
             (nonZeroDivisors (𝓞 ℚ))
             (positiveRationalIdealGenerator
-              (I : FractionalIdealGroup ℚ)) :=
-          rationalFractionalIdeal_eq_span_positiveGenerator
-            (I : FractionalIdealGroup ℚ)
+              (I : qA ℚ)) :=
+          qF
+            (I : qA ℚ)
     have hxu :
         x = positiveRationalIdealGeneratorUnit
-          (I : FractionalIdealGroup ℚ) := by
+          (I : qA                   ℚ) := by
       apply Units.ext
       exact hxgen
     apply
-      (principalIdele_positiveGenerator_mem_primeTo_iff_modEq
+      (qr
         hm I).1
     simpa only [← hxu] using hx
   · intro hmod
     apply
-      (mem_principalRayIdealSubgroup_iff
+      (zW
         (rationalModulus m) I).2
     exact
       ⟨positiveRationalIdealGeneratorUnit
-          (I : FractionalIdealGroup ℚ),
-        (principalIdele_positiveGenerator_mem_primeTo_iff_modEq
+          (I : qA ℚ),
+        (qr
           hm I).2 hmod,
-        toPrincipalIdeal_positiveRationalIdealGeneratorUnit
-          (I : FractionalIdealGroup ℚ)⟩
+        qL
+          (I : qA ℚ)⟩
  
 
-theorem primeToIdealResidueHom_ker
+theorem zi
     (m : ℕ) (hm : m ≠ 0) :
     (primeToIdealResidueHom m hm).ker =
-      principalRayIdealSubgroup (rationalModulus m) := by
+      qe                        (rationalModulus m) := by
   ext I
   rw [MonoidHom.mem_ker,
     mem_principalRayIdealSubgroup_iff_modEq hm I,
@@ -6428,21 +6428,21 @@ theorem primeToIdealResidueHom_ker
   exact
     rationalResidueUnit_eq_one_iff_modEq m
       (positiveRationalIdealGenerator
-        (I : FractionalIdealGroup ℚ))
-      (positiveGenerator_num_coprime hm I)
-      (positiveGenerator_den_coprime hm I)
+        (I : qA ℚ))
+      (qN hm I)
+      (qQ hm I)
  
 
 noncomputable def idealRayClassGroupEquivZModUnits
     (m : ℕ) (hm : m ≠ 0) :
-    IdealRayClassGroup (rationalModulus m) ≃*
+    zq (rationalModulus m) ≃*
       (ZMod m)ˣ := by
   exact
     (QuotientGroup.quotientMulEquivOfEq
-      (primeToIdealResidueHom_ker m hm).symm).trans
+      (zi m hm).symm).trans
       (QuotientGroup.quotientKerEquivOfSurjective
         (primeToIdealResidueHom m hm)
-        (primeToIdealResidueHom_surjective m hm))
+        (zE m hm))
 end RayClass
 end
 end
@@ -6473,13 +6473,13 @@ open scoped NumberField
 noncomputable section
 variable (m : ℕ+) 
 abbrev modQ := rationalModulus m.val
-abbrev ideals := primeToModulusIdeals (modQ m)
-abbrev primeIdele := idelePrimeToModulusSubgroup (modQ m)
+abbrev ideals := qS (modQ m)
+abbrev zu := qE (modQ m)
 abbrev principal := IdeleGroup.principalSubgroup ℚ
 def symb : IdeleGroup ℚ →* (ZMod m.val)ˣ :=
   let M := modQ m
-  let e := ((quotientRaySubgroupEquivIdeleRayQuotient M).symm.trans
-    (quotientRaySubgroupEquivIdealRayClassGroup M)).trans (idealRayClassGroupEquivZModUnits m.val m.property.ne')
+  let e := ((qX M).symm.trans
+    (qW M)).trans (idealRayClassGroupEquivZModUnits m.val m.property.ne')
   e.toMonoidHom.comp (QuotientGroup.mk' (M.ideleCongruenceSubgroup ⊔ principal))
 theorem kill (x : ℚˣ) : symb m (IdeleGroup.principalIdele ℚ x)=1 := by
   have h : QuotientGroup.mk' ((modQ m).ideleCongruenceSubgroup ⊔ principal) (IdeleGroup.principalIdele ℚ x)=1 :=
@@ -6491,13 +6491,13 @@ private theorem quotient_eval {B C : Type*} [CommGroup B] [Group C] (f : B →* 
       (QuotientGroup.mk' N b)=f b := by
   rw [MulEquiv.trans_apply,QuotientGroup.mk'_apply,QuotientGroup.quotientMulEquivOfEq_mk]
   exact QuotientGroup.kerLift_mk _ _
-theorem ideal_eval (a : primeIdele m) : symb m a=(primeToIdealResidueHom m.val m.property.ne') (primeToIdealMap (modQ m) a) := by
-  change idealRayClassGroupEquivZModUnits m.val m.property.ne' (quotientRaySubgroupEquivIdealRayClassGroup _
-    ((quotientRaySubgroupEquivIdeleRayQuotient _).symm (primeToRayClassProjection _ a)))=_
+theorem ideal_eval (a : zu         m) : symb m a=(primeToIdealResidueHom m.val m.property.ne') (qk              (modQ m) a) := by
+  change idealRayClassGroupEquivZModUnits m.val m.property.ne' (qW _
+    ((qX _).symm (qp _ a)))=_
   rw [←quotientRaySubgroupEquivIdeleRayQuotient_mk,MulEquiv.symm_apply_apply,quotientRaySubgroupEquivIdealRayClassGroup_mk]
-  change idealRayClassGroupEquivZModUnits m.val m.property.ne' (QuotientGroup.mk' _ (primeToIdealMap _ a))=_
-  exact quotient_eval (primeToIdealResidueHom m.val m.property.ne') (primeToIdealResidueHom_surjective _ _)
-    (primeToIdealResidueHom_ker _ _).symm _
+  change idealRayClassGroupEquivZModUnits m.val m.property.ne' (QuotientGroup.mk' _ (qk _ a))=_
+  exact quotient_eval (primeToIdealResidueHom m.val m.property.ne') (zE _ _)
+    (zi _ _).symm _
 variable (F : Type) [Field F] [NumberField F]
 end
 end TunnellRationalRayNormImage
@@ -6515,13 +6515,13 @@ def scale : IdeleGroup ℚ →* ℚˣ :=
   (Units.map (FractionalIdeal.absNorm (R:=𝓞 ℚ) (K:=ℚ)).toMonoidHom).comp fractionalIdeal
 theorem normalized_scale (b : IdeleGroup ℚ) :
     toPrincipalIdeal (𝓞 ℚ) ℚ (scale b) = fractionalIdeal b := by
-  rw [← toPrincipalIdeal_positiveRationalIdealGeneratorUnit (fractionalIdeal b)]
+  rw [← qL (fractionalIdeal b)]
   apply congrArg
   apply Units.ext
-  change FractionalIdeal.absNorm (rationalFractionalIdeal (fractionalIdeal b)) =
+  change FractionalIdeal.absNorm (qR (fractionalIdeal b)) =
     positiveRationalIdealGenerator (fractionalIdeal b)
-  rw [rationalFractionalIdeal_eq_span_positiveGenerator, FractionalIdeal.absNorm_span_singleton,
-    Algebra.norm_self, MonoidHom.id_apply, abs_of_pos (positiveRationalIdealGenerator_pos _)]
+  rw [qF, FractionalIdeal.absNorm_span_singleton,
+    Algebra.norm_self, MonoidHom.id_apply, abs_of_pos (qI _)]
 def normalized : IdeleGroup ℚ →* IdeleGroup ℚ :=
   (MonoidHom.id _) / ((principalIdele (K:=ℚ)).comp scale)
 theorem integral (b : IdeleGroup ℚ) (v : V) :
@@ -6544,32 +6544,32 @@ open NumberField IsDedekindDomain RayClass IdeleGroup TunnellRationalIdeleCoordi
 open scoped NumberField
 noncomputable section
 def K : Set (IdeleGroup ℚ) :=
-  (fun b : FiniteIdeleGroup ℚ => ((1,b) : IdeleGroup ℚ)) ''
-    (FiniteIdeleGroup.integralSubgroup (K:=ℚ) : Set (FiniteIdeleGroup ℚ))
-theorem compact : IsCompact K := (FiniteIdeleGroup.isCompact_integralSubgroup (K:=ℚ)).image
+  (fun b : qD ℚ => ((1,b) : IdeleGroup ℚ)) ''
+    (qD.integralSubgroup (K:=ℚ) : Set (qD ℚ))
+theorem compact : IsCompact K := (qD.isCompact_integralSubgroup (K:=ℚ)).image
   (continuous_const.prodMk continuous_id)
 theorem cont (m : ℕ+) : Continuous (symb m) := by
   let N := (modQ m).ideleCongruenceSubgroup ⊔ principal
   letI : DiscreteTopology (IdeleGroup ℚ ⧸ N) :=
     QuotientGroup.discreteTopology (Subgroup.isOpen_mono (H₂:=N) le_sup_left (isOpen_ideleCongruenceSubgroup (modQ m)))
-  exact (continuous_of_discreteTopology (f:=(((quotientRaySubgroupEquivIdeleRayQuotient (modQ m)).symm.trans
-    (quotientRaySubgroupEquivIdealRayClassGroup (modQ m))).trans (idealRayClassGroupEquivZModUnits m.val m.property.ne')))).comp
+  exact (continuous_of_discreteTopology (f:=(((qX (modQ m)).symm.trans
+    (qW (modQ m))).trans (idealRayClassGroupEquivZModUnits m.val m.property.ne')))).comp
       continuous_quot_mk
 theorem ray_surj (m : ℕ+) (y : (ZMod m.val)ˣ) : ∃ a ∈ K, symb m a=y := by
-  obtain ⟨I,hI⟩ := primeToIdealResidueHom_surjective m.val m.property.ne' y
-  obtain ⟨b,hb⟩ := primeToIdealMap_surjective (modQ m) I
+  obtain ⟨I,hI⟩ := zE m.val m.property.ne' y
+  obtain ⟨b,hb⟩ := zj (modQ m) I
   let c := normalized b.val
   let a : IdeleGroup ℚ := (1,c.2)
   have hs : (0:ℚ)<scale b.val := by
-    change 0 < FractionalIdeal.absNorm (rationalFractionalIdeal (fractionalIdeal b.val))
-    rw [rationalFractionalIdeal_eq_span_positiveGenerator, FractionalIdeal.absNorm_span_singleton,
-      Algebra.norm_self,MonoidHom.id_apply,abs_of_pos (positiveRationalIdealGenerator_pos _)]
-    exact positiveRationalIdealGenerator_pos _
+    change 0 < FractionalIdeal.absNorm (qR (fractionalIdeal b.val))
+    rw [qF, FractionalIdeal.absNorm_span_singleton,
+      Algebra.norm_self,MonoidHom.id_apply,abs_of_pos (qI _)]
+    exact qI _
   have pos : c.1 ∈ (modQ m).infiniteCongruenceSubgroup := by
     apply (modQ m).infiniteCongruenceSubgroup.div_mem b.property.1
     change _ ∈ (Modulus.narrowOfFinite _).infiniteCongruenceSubgroup
     rw [Modulus.infiniteCongruenceSubgroup_narrowOfFinite]
-    exact (principalIdele_infinite_mem_iff_pos _).mpr hs
+    exact (zA _).mpr hs
   have h : c / a ∈ (modQ m).ideleCongruenceSubgroup := by
     constructor
     · simpa [a] using pos
@@ -6633,10 +6633,10 @@ open NumberField IsDedekindDomain RayClass
 open scoped NumberField
 noncomputable section
 variable {F : Type} [Field F] [NumberField F]
-theorem positive_generator (I : FractionalIdealGroup ℚ) :
-    positiveRationalIdealGenerator I = FractionalIdeal.absNorm (rationalFractionalIdeal I) := by
-  rw [rationalFractionalIdeal_eq_span_positiveGenerator,FractionalIdeal.absNorm_span_singleton,Algebra.norm_self,
-    MonoidHom.id_apply,abs_of_pos (positiveRationalIdealGenerator_pos _)]
+theorem positive_generator (I : qA ℚ) :
+    positiveRationalIdealGenerator I = FractionalIdeal.absNorm (qR                      I) := by
+  rw [qF,FractionalIdeal.absNorm_span_singleton,Algebra.norm_self,
+    MonoidHom.id_apply,abs_of_pos (qI _)]
 end
 end TunnellRayPrimeNorm
 end
@@ -6660,12 +6660,12 @@ theorem outside (m : ℕ+) (v : P ℚ) (cop : v.asIdeal.absNorm.Coprime m.val) :
   intro hv
   rw [prime_norm] at cop
   exact (Rat.HeightOneSpectrum.prime_natGenerator v).coprime_iff_not_dvd.mp cop
-    ((mem_rationalFiniteModulus_support_iff m.property.ne' v).mp hv)
+    ((qd m.property.ne' v).mp hv)
 theorem ideal_power (v : P ℚ) (n : ℕ) (a : IdeleGroup ℚ)
     (off : ∀ w : P ℚ, w ≠ v → IdeleGroup.finiteComponent w a = 1)
-    (ord : (FiniteIdeleGroup.localOrder v (IdeleGroup.finiteComponent v a)).toAdd = n) :
-    IdeleGroup.fractionalIdeal a = FractionalIdealGroup.prime v ^ n := by
-  apply FractionalIdealGroup.ext_count
+    (ord : (qD.localOrder v (IdeleGroup.finiteComponent v a)).toAdd = n) :
+    IdeleGroup.fractionalIdeal a = qA.prime                   v ^ n := by
+  apply qA.ext_count
   intro w
   rw [IdeleGroup.count_fractionalIdeal]
   change _ = FractionalIdeal.count ℚ w ((v.asIdeal : FractionalIdeal (nonZeroDivisors (𝓞 ℚ)) ℚ) ^ n)
@@ -6680,7 +6680,7 @@ theorem ray_value (m : ℕ+) (v : P ℚ) (n : ℕ) (z : Aˣ) (real : z.val.1 = 1
   let a := (TunnellIdeleClassPresentation.j ℚ).symm z
   have inf : a.1 = 1 := Units.ext real
   have off (w : P ℚ) (h : w ≠ v) : IdeleGroup.finiteComponent w a = 1 := Units.ext (away w h)
-  have good : a ∈ primeIdele m := by
+  have good : a ∈ zu         m := by
     constructor
     · rw [inf]
       exact Subgroup.one_mem _
@@ -6689,9 +6689,9 @@ theorem ray_value (m : ℕ+) (v : P ℚ) (n : ℕ) (z : Aˣ) (real : z.val.1 = 1
       change IdeleGroup.finiteComponent w a ∈ _
       rw [off w h]
       exact Subgroup.one_mem _
-  let b : primeIdele m := ⟨a,good⟩
-  let I := primeToIdealMap (modQ m) b
-  have f : I.val = FractionalIdealGroup.prime v ^ n := ideal_power v n a off ord
+  let b : zu m := ⟨a,good⟩
+  let I := qk (modQ m) b
+  have f : I.val = qA.prime v ^ n := ideal_power v n a off ord
   have gen : positiveRationalIdealGenerator I.val = ((v.asIdeal.absNorm^n : ℕ) : ℚ) := by
     rw [positive_generator,f]
     change FractionalIdeal.absNorm ((v.asIdeal : FractionalIdeal (nonZeroDivisors (𝓞 ℚ)) ℚ)^n) = _
@@ -6699,9 +6699,9 @@ theorem ray_value (m : ℕ+) (v : P ℚ) (n : ℕ) (z : Aˣ) (real : z.val.1 = 1
   have e := ideal_eval m b
   change (symb m b.val : ZMod m.val) = _
   rw [e]
-  exact (congrArg Units.val (rationalResidueUnit_congr m.val gen (positiveGenerator_num_coprime m.property.ne' I)
-    (positiveGenerator_den_coprime m.property.ne' I) (by simpa using cop.pow_left n) (by simp))).trans
-    ((rationalResidueUnit_natCast m.val _ (cop.pow_left n)).trans (Nat.cast_pow _ _))
+  exact (congrArg Units.val (qy m.val gen (qN m.property.ne' I)
+    (qQ                            m.property.ne' I) (by simpa using cop.pow_left n) (by simp))).trans
+    ((zN m.val _ (cop.pow_left n)).trans (Nat.cast_pow _ _))
 end
 end TunnellRationalOnePlaceRay
 end
@@ -6715,8 +6715,8 @@ noncomputable section
 theorem units (m n : ℕ+) (h : m.val ∣ n.val) (x : ℚ)
     (xm : x.num.natAbs.Coprime m.val) (dm : x.den.Coprime m.val)
     (xn : x.num.natAbs.Coprime n.val) (dn : x.den.Coprime n.val) :
-    ZMod.unitsMap h (rationalResidueUnit n.val x xn dn) = rationalResidueUnit m.val x xm dm := by
-  unfold rationalResidueUnit
+    ZMod.unitsMap h (qH                  n.val x xn dn) = qH                  m.val x xm dm := by
+  unfold qH
   rw [map_mul,map_inv]
   congr 1
   · apply Units.ext
@@ -6724,26 +6724,26 @@ theorem units (m n : ℕ+) (h : m.val ∣ n.val) (x : ℚ)
   · apply congrArg Inv.inv
     apply Units.ext
     exact map_intCast (ZMod.castHom h (ZMod m.val)) (x.den:ℤ)
-theorem inclusion (m n : ℕ+) (h : m.val ∣ n.val) : idelePrimeToModulusSubgroup (modQ n) ≤ idelePrimeToModulusSubgroup (modQ m) := by
+theorem inclusion (m n : ℕ+) (h : m.val ∣ n.val) : qE                          (modQ n) ≤ qE                          (modQ m) := by
   intro x hx
   refine ⟨hx.1,?_⟩
   intro v hv
   have le : (modQ m).finitePart v ≤ (modQ n).finitePart v := by
     change (rationalModulus _).finitePart _ ≤ (rationalModulus _).finitePart _
-    rw [rationalModulus_finitePart_apply,rationalModulus_finitePart_apply]
+    rw [qc,qc]
     exact (Nat.factorization_le_iff_dvd m.property.ne' n.property.ne').mpr h _
   apply localHigherUnitGroup_antitone v le
   apply hx.2 v
   exact Finsupp.mem_support_iff.mpr (Nat.ne_of_gt ((Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hv)).trans_le le))
 theorem compatible (m n : ℕ+) (h : m.val ∣ n.val) (b : IdeleGroup ℚ) :
     ZMod.unitsMap h (symb n b) = symb m b := by
-  obtain ⟨x,hx⟩ := exists_principal_quotient_mem_primeTo (modQ n) b
+  obtain ⟨x,hx⟩ := zL (modQ n) b
   let y := b * (IdeleGroup.principalIdele ℚ x)⁻¹
   have normalize (k : ℕ+) : symb k y = symb k b := by
     simp only [y,map_mul,map_inv,kill,inv_one,mul_one]
   rw [←normalize n,←normalize m]
-  change ZMod.unitsMap h (symb n ((⟨y,hx⟩ : primeIdele n):IdeleGroup ℚ)) =
-    symb m ((⟨y,inclusion m n h hx⟩ : primeIdele m):IdeleGroup ℚ)
+  change ZMod.unitsMap h (symb n ((⟨y,hx⟩ : zu n):IdeleGroup ℚ)) =
+    symb m ((⟨y,inclusion m n h hx⟩ : zu m):IdeleGroup ℚ)
   rw [ideal_eval,ideal_eval]
   exact units m n h (positiveRationalIdealGenerator (IdeleGroup.fractionalIdeal y)) _ _ _ _
 end
@@ -6775,33 +6775,33 @@ open NumberField IsDedekindDomain RayClass TunnellRayRegularModel TunnellRationa
 open scoped NumberField TensorProduct
 noncomputable section
 abbrev j := IdeleGroup.equivAdeleRingUnits (K:=ℚ)
-theorem good (m : ℕ+) (b : Aˣ) : Good m b ↔ j.symm b ∈ idelePrimeToModulusSubgroup (modQ m) := by
+theorem good (m : ℕ+) (b : Aˣ) : Good m b ↔ j.symm b ∈ qE                          (modQ m) := by
   let y:=j.symm b
   have inf : y.1 ∈ (modQ m).infiniteCongruenceSubgroup ↔
       ∀ (w:InfinitePlace ℚ)(h:w.IsReal),0<InfinitePlace.Completion.extensionEmbeddingOfIsReal h (b.val.1 w) := by
     change y.1 ∈ (Modulus.narrowOfFinite _).infiniteCongruenceSubgroup ↔ _
-    rw [Modulus.infiniteCongruenceSubgroup_narrowOfFinite,mem_narrowInfiniteCongruenceSubgroup_iff]
+    rw [Modulus.infiniteCongruenceSubgroup_narrowOfFinite,qt]
     rfl
   constructor
   · rintro ⟨arch,loc⟩
     refine ⟨inf.mpr arch,?_⟩
     intro p hp
-    have nn := (rationalModulus_finitePart_apply m.val p)
+    have nn := (qc m.val p)
     have nz := Finsupp.mem_support_iff.mp hp
     obtain ⟨u,hu,he⟩ := loc p (nn ▸ nz)
     let t := (p.adicCompletionIntegers ℚ).toSubmonoid.unitsEquivUnitsType.symm u
-    apply (mem_localHigherUnitGroup_iff p _ _).mpr
-    refine ⟨t,Units.ext hu,(localHigherUnitMap_eq_one_iff p _ t).mpr ?_⟩
+    apply (qV p _ _).mpr
+    refine ⟨t,Units.ext hu,(qo p _ t).mpr ?_⟩
     rw [nn]; exact he
   · rintro ⟨arch,loc⟩
     refine ⟨inf.mp arch,?_⟩
     intro p n hn
-    have nn := rationalModulus_finitePart_apply m.val p
+    have nn := qc m.val p
     have hp := Finsupp.mem_support_iff.mpr (show (modQ m).finitePart p≠0 from nn.trans_ne hn)
-    obtain ⟨t,ht,he⟩ := (mem_localHigherUnitGroup_iff _ _ _).mp (loc p hp)
+    obtain ⟨t,ht,he⟩ := (qV _ _ _).mp (loc p hp)
     let u := (p.adicCompletionIntegers ℚ).toSubmonoid.unitsEquivUnitsType t
     refine ⟨u,congrArg Units.val ht,?_⟩
-    have h0 := (localHigherUnitMap_eq_one_iff _ _ t).mp he
+    have h0 := (qo _ _ t).mp he
     rw [nn] at h0
     exact h0
 end
@@ -6824,9 +6824,9 @@ open Set ClassFormation TunnellRationalDegreeCoordinates TunnellCyclotomicConduc
 noncomputable section
 private theorem realize (a : ∀ n : ℕ+, ZMod n.val)
     (h : ∀ m n : ℕ+, ∀ d : m.val ∣ n.val, ZMod.castHom d (ZMod m.val) (a n)=a m) :
-    ∃ x : ZHat, ∀ n : ℕ+, zHatReduction n.val n.property x=a n := by
-  let C (n : ℕ+) := {x : ZHat | zHatReduction n.val n.property x=a n}
-  have closed (n : ℕ+) : IsClosed (C n) := isClosed_eq (zHatReduction n.val n.property).continuous continuous_const
+    ∃ x : ZHat, ∀ n : ℕ+, qJ            n.val n.property x=a n := by
+  let C (n : ℕ+) := {x : ZHat | qJ n.val n.property x=a n}
+  have closed (n : ℕ+) : IsClosed (C n) := isClosed_eq (qJ n.val n.property).continuous continuous_const
   have finite (I : Finset ℕ+) : (univ ∩ ⋂ i ∈ I, C i).Nonempty := by
     let N : ℕ+ := I.prod id
     obtain ⟨x,hx⟩ := zHatReduction_surjective N.val N.property (a N)
@@ -6835,8 +6835,8 @@ private theorem realize (a : ∀ n : ℕ+, ZMod n.val)
     have d : i.val ∣ N.val := by
       obtain ⟨k,hk⟩ := Finset.dvd_prod_of_mem (fun j : ℕ+ => j) hi
       exact ⟨k.val,congrArg PNat.val hk⟩
-    change zHatReduction i.val i.property x=a i
-    exact (zHatReduction_transition i.property N.property d x).symm.trans
+    change qJ i.val i.property x=a i
+    exact (qs i.property N.property d x).symm.trans
       ((congrArg (ZMod.castHom d (ZMod i.val)) hx).trans (h i N d))
   obtain ⟨x,_,all⟩ := (isCompact_univ : IsCompact (univ : Set ZHat)).inter_iInter_nonempty C closed finite
   exact ⟨x,fun n => mem_iInter.mp all n⟩
@@ -6848,7 +6848,7 @@ theorem unit (a : ∀ n : ℕ+, (ZMod n.val)ˣ)
   have inv : v*w=1 := by
     apply ZHat.ext
     intro n hn
-    change zHatReductionRingHom n hn (v*w) = zHatReductionRingHom n hn 1
+    change qZ n hn (v*w) = qZ n hn 1
     rw [map_mul,map_one]
     exact (congrArg₂ HMul.hMul (hv ⟨n,hn⟩) (hw ⟨n,hn⟩)).trans (a ⟨n,hn⟩).val_inv
   let z : ZHatˣ := ⟨v,w,inv,(mul_comm w v).trans inv⟩
@@ -6913,43 +6913,43 @@ open NumberField IsDedekindDomain RayClass TunnellRationalRayNormImage TunnellRa
 open scoped NumberField Classical
 noncomputable section
 theorem prime (m : ℕ+) (p : P) (off : p ∉ (modQ m).finitePart.support) :
-    (primeToIdealResidueHom m.val m.property.ne' (primeToModulusIdeal (modQ m) p off) : ZMod m.val)=p.asIdeal.absNorm := by
-  let I:=primeToModulusIdeal (modQ m) p off
+    (primeToIdealResidueHom m.val m.property.ne' (zb                  (modQ m) p off) : ZMod m.val)=p.asIdeal.absNorm := by
+  let I:=zb (modQ m) p off
   have gen : positiveRationalIdealGenerator I.val = (p.asIdeal.absNorm : ℚ) := by
     rw [TunnellRayPrimeNorm.positive_generator]
     exact FractionalIdeal.coeIdeal_absNorm p.asIdeal
   have cop : p.asIdeal.absNorm.Coprime m.val := by
-    have t:=positiveGenerator_num_coprime m.property.ne' I
+    have t:=qN m.property.ne' I
     rw [gen] at t
     simp only [Rat.num_natCast,Int.natAbs_natCast] at t
     exact t
-  exact (congrArg Units.val (rationalResidueUnit_congr m.val gen (positiveGenerator_num_coprime m.property.ne' I)
-    (positiveGenerator_den_coprime m.property.ne' I) (by simpa using cop) (by simp))).trans
-    (rationalResidueUnit_natCast m.val p.asIdeal.absNorm cop)
+  exact (congrArg Units.val (qy m.val gen (qN m.property.ne' I)
+    (qQ                            m.property.ne' I) (by simpa using cop) (by simp))).trans
+    (zN m.val p.asIdeal.absNorm cop)
 theorem regular (m : ℕ+) (z : Aˣ) (hz : Good m z) (C : Subgroup (ZMod m.val)ˣ)
     (factor : ∀ (p:P) (u:(ZMod m.val)ˣ), (u:ZMod m.val)=p.asIdeal.absNorm →
       u ^ (-WithZero.log (Valued.v (z.val.2 p))) ∈ C) :
     symb m (TunnellRayConductorAdjust.j.symm z) ∈ C := by
-  let b : primeIdele m := ⟨_,(TunnellRayConductorAdjust.good m z).mp hz⟩
-  let I:=primeToIdealMap (modQ m) b
-  let e:=(FractionalIdealGroup.factorizationEquiv (K:=ℚ)).symm I.val
+  let b : zu m := ⟨_,(TunnellRayConductorAdjust.good m z).mp hz⟩
+  let I:=qk (modQ m) b
+  let e:=(qA.factorizationEquiv (K:=ℚ)).symm I.val
   have count (p:P) : e.toAdd p= -WithZero.log (Valued.v (z.val.2 p)) := by
-    have h := FractionalIdealGroup.count_factorization e p
-    rw [show FractionalIdealGroup.factorization e=I.val from (FractionalIdealGroup.factorizationEquiv (K:=ℚ)).apply_symm_apply _] at h
+    have h := qA.count_factorization e p
+    rw [show qA.factorization e=I.val from (qA.factorizationEquiv (K:=ℚ)).apply_symm_apply _] at h
     exact h.symm.trans (IdeleGroup.count_fractionalIdeal b.val p)
-  let lift (p:P) : ideals m := if h:p∉(modQ m).finitePart.support then primeToModulusIdeal (modQ m) p h else 1
-  have lift_off (p:P) (h:p∉(modQ m).finitePart.support) : lift p=primeToModulusIdeal (modQ m) p h := dif_pos h
+  let lift (p:P) : ideals m := if h:p∉(modQ m).finitePart.support then zb (modQ m) p h else 1
+  have lift_off (p:P) (h:p∉(modQ m).finitePart.support) : lift p=zb (modQ m) p h := dif_pos h
   have off {p:P} (hp:p∈e.toAdd.support) : p∉(modQ m).finitePart.support := by
     intro h
     apply Finsupp.mem_support_iff.mp hp
-    rw [←FractionalIdealGroup.count_factorization e p, show FractionalIdealGroup.factorization e=I.val from
-      (FractionalIdealGroup.factorizationEquiv (K:=ℚ)).apply_symm_apply _]
+    rw [←qA.count_factorization e p, show qA.factorization e=I.val from
+      (qA.factorizationEquiv (K:=ℚ)).apply_symm_apply _]
     exact I.property p h
   have eq : I = ∏ p ∈ e.toAdd.support, (lift p) ^ e.toAdd p := by
     apply Subtype.ext
     calc
-      I.val = ∏ p ∈ e.toAdd.support,FractionalIdealGroup.prime p ^ e.toAdd p :=
-        ((FractionalIdealGroup.factorizationEquiv (K:=ℚ)).apply_symm_apply I.val).symm
+      I.val = ∏ p ∈ e.toAdd.support,qA.prime p ^ e.toAdd p :=
+        ((qA.factorizationEquiv (K:=ℚ)).apply_symm_apply I.val).symm
       _ = _ := by
         change _ = (ideals m).subtype (∏ p ∈ e.toAdd.support,(lift p)^e.toAdd p)
         rw [map_prod]
@@ -7756,11 +7756,11 @@ abbrev Z := Multiplicative TunnellProfiniteCoordinate.Z
 
 theorem powers_open (n : ℕ) (hn : 0<n) : IsOpen ((powMonoidHom n : Z →* Z).range : Set Z) := by
   let e := TunnellProfiniteCoordinate.equiv.toMultiplicative
-  let red := (zHatReduction n hn).toAddMonoidHom.toMultiplicative.comp e.symm.toMonoidHom
+  let red := (qJ n hn).toAddMonoidHom.toMultiplicative.comp e.symm.toMonoidHom
   have eq : (powMonoidHom n : Z →* Z).range=red.ker := by
     ext y
-    change (∃ x : Z, x^n=y) ↔ zHatReduction n hn ((e.symm y).toAdd)=0
-    change _ ↔ (e.symm y).toAdd ∈ (zHatReduction n hn).toAddMonoidHom.ker
+    change (∃ x : Z, x^n=y) ↔ qJ n hn ((e.symm y).toAdd)=0
+    change _ ↔ (e.symm y).toAdd ∈ (qJ n hn).toAddMonoidHom.ker
     rw [←zHatMulNat_range_eq_ker_reduction]
     constructor
     · rintro ⟨x,rfl⟩
@@ -7771,7 +7771,7 @@ theorem powers_open (n : ℕ) (hn : 0<n) : IsOpen ((powMonoidHom n : Z →* Z).r
       exact congrArg Multiplicative.ofAdd hx
   rw [eq]
   change IsOpen (red ⁻¹' ({1} : Set (Multiplicative (ZMod n))))
-  exact (isOpen_discrete _).preimage ((zHatReduction n hn).continuous.comp TunnellProfiniteCoordinate.continuous_inv)
+  exact (isOpen_discrete _).preimage ((qJ n hn).continuous.comp TunnellProfiniteCoordinate.continuous_inv)
 
 end
 end TunnellProcyclicNormImages

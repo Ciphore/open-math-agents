@@ -58,91 +58,91 @@ private theorem AbHom.map_neg {A B : Ab} (f : AbHom A B) (x : A.carrier) :
   apply ab_eq_neg_of_add_eq_zero B
   rw [← f.map_add, A.neg_add_cancel, f.map_zero]
 
-private theorem abComp_assoc {A B C D : Ab} (h : AbHom C D) (g : AbHom B C) (f : AbHom A B) :
+private theorem qA {A B C D : Ab} (h : AbHom C D) (g : AbHom B C) (f : AbHom A B) :
     abComp (abComp h g) f = abComp h (abComp g f) := rfl
 
-private theorem abComp_id {A B : Ab} (f : AbHom A B) : abComp f (abId A) = f := by
+private theorem qF {A B : Ab} (f : AbHom A B) : abComp f (abId A) = f := by
   apply AbHom.ext; intro x; rfl
 
-private theorem abId_comp {A B : Ab} (f : AbHom A B) : abComp (abId B) f = f := by
+private theorem qE {A B : Ab} (f : AbHom A B) : abComp (abId B) f = f := by
   apply AbHom.ext; intro x; rfl
 
-private theorem abComp_zero {A B C : Ab} (g : AbHom B C) :
+private theorem qJ {A B C : Ab} (g : AbHom B C) :
     abComp g (abZero A B) = abZero A C := by
   apply AbHom.ext; intro _; exact g.map_zero
 
-private theorem abZero_comp {A B C : Ab} (f : AbHom A B) :
+private theorem qU {A B C : Ab} (f : AbHom A B) :
     abComp (abZero B C) f = abZero A C := by
   apply AbHom.ext; intro _; rfl
 
-private theorem abAdd_assoc {A B : Ab} (f g h : AbHom A B) :
+private theorem qS {A B : Ab} (f g h : AbHom A B) :
     abAdd (abAdd f g) h = abAdd f (abAdd g h) := by
   apply AbHom.ext; intro x; exact B.add_assoc _ _ _
 
-private theorem abAdd_comm {A B : Ab} (f g : AbHom A B) :
+private theorem qe {A B : Ab} (f g : AbHom A B) :
     abAdd f g = abAdd g f := by
   apply AbHom.ext; intro x; exact B.add_comm _ _
 
-private theorem abZero_add {A B : Ab} (f : AbHom A B) :
+private theorem qQ {A B : Ab} (f : AbHom A B) :
     abAdd (abZero A B) f = f := by
   apply AbHom.ext; intro x; exact B.zero_add _
 
-private theorem abAdd_zero {A B : Ab} (f : AbHom A B) :
+private theorem qM {A B : Ab} (f : AbHom A B) :
     abAdd f (abZero A B) = f := by
   apply AbHom.ext; intro x; exact B.add_zero _
 
-private theorem abNeg_add_cancel {A B : Ab} (f : AbHom A B) :
+private theorem qh {A B : Ab} (f : AbHom A B) :
     abAdd (abNeg f) f = abZero A B := by
   apply AbHom.ext; intro x; exact B.neg_add_cancel _
 
-private theorem abAdd_neg_cancel {A B : Ab} (f : AbHom A B) :
+private theorem qV {A B : Ab} (f : AbHom A B) :
     abAdd f (abNeg f) = abZero A B := by
   apply AbHom.ext; intro x; exact ab_add_neg_cancel B _
 
-private theorem abNeg_neg {A B : Ab} (f : AbHom A B) : abNeg (abNeg f) = f := by
+private theorem qt {A B : Ab} (f : AbHom A B) : abNeg (abNeg f) = f := by
   apply AbHom.ext; intro x; exact ab_neg_neg B _
 
-private theorem abNeg_zero {A B : Ab} : abNeg (abZero A B) = abZero A B := by
+private theorem zu {A B : Ab} : abNeg (abZero A B) = abZero A B := by
   apply AbHom.ext; intro _; exact ab_neg_zero B
 
-private theorem abNeg_add {A B : Ab} (f g : AbHom A B) :
+private theorem zK {A B : Ab} (f g : AbHom A B) :
     abNeg (abAdd f g) = abAdd (abNeg f) (abNeg g) := by
   apply AbHom.ext; intro x; exact ab_neg_add B _ _
 
 private theorem abSub_self {A B : Ab} (f : AbHom A B) : abSub f f = abZero A B :=
-  abAdd_neg_cancel f
+  qV f
 
 private theorem abSub_zero {A B : Ab} (f : AbHom A B) : abSub f (abZero A B) = f := by
-  unfold abSub; rw [abNeg_zero, abAdd_zero]
+  unfold abSub; rw [zu, qM]
 
 private theorem abZero_sub {A B : Ab} (f : AbHom A B) : abSub (abZero A B) f = abNeg f := by
-  unfold abSub; rw [abZero_add]
+  unfold abSub; rw [qQ]
 
-private theorem abComp_add {A B C : Ab} (g : AbHom B C) (f₁ f₂ : AbHom A B) :
+private theorem qG {A B C : Ab} (g : AbHom B C) (f₁ f₂ : AbHom A B) :
     abComp g (abAdd f₁ f₂) = abAdd (abComp g f₁) (abComp g f₂) := by
   apply AbHom.ext; intro x; exact g.map_add _ _
 
-private theorem abAdd_comp {A B C : Ab} (g₁ g₂ : AbHom B C) (f : AbHom A B) :
+private theorem qN {A B C : Ab} (g₁ g₂ : AbHom B C) (f : AbHom A B) :
     abComp (abAdd g₁ g₂) f = abAdd (abComp g₁ f) (abComp g₂ f) := by
   apply AbHom.ext; intro x; rfl
 
-private theorem abComp_neg {A B C : Ab} (g : AbHom B C) (f : AbHom A B) :
+private theorem qO {A B C : Ab} (g : AbHom B C) (f : AbHom A B) :
     abComp g (abNeg f) = abNeg (abComp g f) := by
   apply AbHom.ext; intro x; exact g.map_neg _
 
-private theorem abNeg_comp {A B C : Ab} (g : AbHom B C) (f : AbHom A B) :
+private theorem qW {A B C : Ab} (g : AbHom B C) (f : AbHom A B) :
     abComp (abNeg g) f = abNeg (abComp g f) := by
   apply AbHom.ext; intro x; rfl
 
 private theorem abComp_sub {A B C : Ab} (g : AbHom B C) (f₁ f₂ : AbHom A B) :
     abComp g (abSub f₁ f₂) = abSub (abComp g f₁) (abComp g f₂) := by
-  unfold abSub; rw [abComp_add, abComp_neg]
+  unfold abSub; rw [qG, qO]
 
-private theorem abSub_comp {A B C : Ab} (g₁ g₂ : AbHom B C) (f : AbHom A B) :
+private theorem zt {A B C : Ab} (g₁ g₂ : AbHom B C) (f : AbHom A B) :
     abComp (abSub g₁ g₂) f = abSub (abComp g₁ f) (abComp g₂ f) := by
-  unfold abSub; rw [abAdd_comp, abNeg_comp]
+  unfold abSub; rw [qN, qW]
 
-private theorem abAdd_add_comm {A B : Ab} (f₁ f₂ g₁ g₂ : AbHom A B) :
+private theorem zj {A B : Ab} (f₁ f₂ g₁ g₂ : AbHom A B) :
     abAdd (abAdd f₁ f₂) (abAdd g₁ g₂) = abAdd (abAdd f₁ g₁) (abAdd f₂ g₂) := by
   apply AbHom.ext; intro x; exact ab_add_add_comm B _ _ _ _
 
@@ -151,80 +151,80 @@ private theorem abEq_of_sub_eq_zero {A B : Ab} {f g : AbHom A B}
   apply AbHom.ext; intro x
   exact ab_eq_of_add_neg_eq_zero B (congrArg (fun u => u.toFun x) h)
 
-private theorem abSign_zero {A B : Ab} (f : AbHom A B) : abSign 0 f = f := rfl
+private theorem qa {A B : Ab} (f : AbHom A B) : abSign 0 f = f := rfl
 
-private theorem abSign_succ {A B : Ab} (n : Nat) (f : AbHom A B) :
+private theorem qq {A B : Ab} (n : Nat) (f : AbHom A B) :
     abSign (n + 1) f = abNeg (abSign n f) := by
   unfold abSign
   by_cases h : n % 2 = 0
   · have h1 : (n + 1) % 2 ≠ 0 := by omega
     rw [if_pos h, if_neg h1]
   · have h1 : (n + 1) % 2 = 0 := by omega
-    rw [if_neg h, if_pos h1, abNeg_neg]
+    rw [if_neg h, if_pos h1, qt]
 
-private theorem abSign_add {A B : Ab} (m n : Nat) (f : AbHom A B) :
+private theorem zJ {A B : Ab} (m n : Nat) (f : AbHom A B) :
     abSign (m + n) f = abSign m (abSign n f) := by
   induction m with
-  | zero => simp [abSign_zero]
+  | zero => simp [qa]
   | succ m ih =>
-    rw [Nat.succ_add, abSign_succ, abSign_succ, ih]
+    rw [Nat.succ_add, qq, qq, ih]
 
 private theorem abSign_neg {A B : Ab} (n : Nat) (f : AbHom A B) :
     abSign n (abNeg f) = abNeg (abSign n f) := by
   unfold abSign; split <;> rfl
 
-private theorem abSign_zero_hom {A B : Ab} (n : Nat) :
+private theorem zF {A B : Ab} (n : Nat) :
     abSign n (abZero A B) = abZero A B := by
   unfold abSign; split
   · rfl
-  · exact abNeg_zero
+  · exact zu
 
-private theorem abSign_add_hom {A B : Ab} (n : Nat) (f g : AbHom A B) :
+private theorem qj {A B : Ab} (n : Nat) (f g : AbHom A B) :
     abSign n (abAdd f g) = abAdd (abSign n f) (abSign n g) := by
   unfold abSign; split
   · rfl
-  · exact abNeg_add f g
+  · exact zK f g
 
-private theorem abSign_comp {A B C : Ab} (n : Nat) (g : AbHom B C) (f : AbHom A B) :
+private theorem qR {A B C : Ab} (n : Nat) (g : AbHom B C) (f : AbHom A B) :
     abComp (abSign n g) f = abSign n (abComp g f) := by
   unfold abSign; split
   · rfl
-  · exact abNeg_comp g f
+  · exact qW g f
 
-private theorem abComp_sign {A B C : Ab} (n : Nat) (g : AbHom B C) (f : AbHom A B) :
+private theorem qK {A B C : Ab} (n : Nat) (g : AbHom B C) (f : AbHom A B) :
     abComp g (abSign n f) = abSign n (abComp g f) := by
   unfold abSign; split
   · rfl
-  · exact abComp_neg g f
+  · exact qO g f
 
 private theorem abIter_zero {A : Ab} (f : AbHom A A) : abIter f 0 = abId A := rfl
 
-private theorem abIter_succ {A : Ab} (f : AbHom A A) (k : Nat) :
+private theorem zD {A : Ab} (f : AbHom A A) (k : Nat) :
     abIter f (k + 1) = abComp f (abIter f k) := rfl
 
 private theorem abIter_succ_right {A : Ab} (f : AbHom A A) (k : Nat) :
     abIter f (k + 1) = abComp (abIter f k) f := by
   induction k with
-  | zero => simp [abIter, abComp_id, abId_comp]
+  | zero => simp [abIter, qF, qE]
   | succ k ih =>
-    rw [abIter_succ, ih, ← abComp_assoc, ← ih, ← abIter_succ]
+    rw [zD, ih, ← qA, ← ih, ← zD]
 
 private theorem abIter_add {A : Ab} (f : AbHom A A) (m n : Nat) :
     abIter f (m + n) = abComp (abIter f m) (abIter f n) := by
   induction m with
-  | zero => simp [abIter, abId_comp]
+  | zero => simp [abIter, qE]
   | succ m ih =>
-    rw [Nat.succ_add, abIter_succ, ih, abIter_succ, abComp_assoc]
+    rw [Nat.succ_add, zD, ih, zD, qA]
 
 private theorem abIter_sign {A : Ab} (n : Nat) (f : AbHom A A) (k : Nat) :
     abIter (abSign n f) k = abSign (n * k) (abIter f k) := by
   induction k with
-  | zero => simp [abIter, abSign_zero]
+  | zero => simp [abIter, qa]
   | succ k ih =>
-    rw [abIter_succ, ih, abSign_comp, abComp_sign, ← abSign_add, ← abIter_succ,
+    rw [zD, ih, qR, qK, ← zJ, ← zD,
       Nat.mul_succ, Nat.add_comm]
 
-private theorem abFinSum_ext {A B : Ab} {m : Nat} {g₁ g₂ : Fin m → AbHom A B}
+private theorem qC {A B : Ab} {m : Nat} {g₁ g₂ : Fin m → AbHom A B}
     (h : ∀ i, g₁ i = g₂ i) : abFinSum m g₁ = abFinSum m g₂ := by
   induction m with
   | zero => rfl
@@ -232,43 +232,43 @@ private theorem abFinSum_ext {A B : Ab} {m : Nat} {g₁ g₂ : Fin m → AbHom A
     simp only [abFinSum]
     rw [ih (fun i => h i.castSucc), h ⟨m, Nat.lt_succ_self m⟩]
 
-private theorem abFinSum_zero {A B : Ab} (m : Nat) :
+private theorem zE {A B : Ab} (m : Nat) :
     abFinSum m (fun _ => abZero A B) = abZero A B := by
   induction m with
   | zero => rfl
-  | succ m ih => simp only [abFinSum, ih, abAdd_zero]
+  | succ m ih => simp only [abFinSum, ih, qM]
 
-private theorem abFinSum_add {A B : Ab} (m : Nat) (g₁ g₂ : Fin m → AbHom A B) :
+private theorem qY {A B : Ab} (m : Nat) (g₁ g₂ : Fin m → AbHom A B) :
     abFinSum m (fun i => abAdd (g₁ i) (g₂ i)) = abAdd (abFinSum m g₁) (abFinSum m g₂) := by
   induction m with
-  | zero => exact (abAdd_zero _).symm
+  | zero => exact (qM _).symm
   | succ m ih =>
     simp only [abFinSum]
-    rw [ih, abAdd_add_comm]
+    rw [ih, zj]
 
 private theorem abFinSum_neg {A B : Ab} (m : Nat) (g : Fin m → AbHom A B) :
     abFinSum m (fun i => abNeg (g i)) = abNeg (abFinSum m g) := by
   induction m with
-  | zero => exact abNeg_zero.symm
+  | zero => exact zu.symm
   | succ m ih =>
     simp only [abFinSum]
-    rw [ih, abNeg_add]
+    rw [ih, zK]
 
-private theorem abComp_finSum {A B C : Ab} (h : AbHom B C) (m : Nat) (g : Fin m → AbHom A B) :
+private theorem qI {A B C : Ab} (h : AbHom B C) (m : Nat) (g : Fin m → AbHom A B) :
     abComp h (abFinSum m g) = abFinSum m (fun i => abComp h (g i)) := by
   induction m with
-  | zero => exact abComp_zero h
+  | zero => exact qJ h
   | succ m ih =>
     simp only [abFinSum]
-    rw [abComp_add, ih]
+    rw [qG, ih]
 
-private theorem abFinSum_comp {A B C : Ab} (m : Nat) (g : Fin m → AbHom B C) (f : AbHom A B) :
+private theorem qc {A B C : Ab} (m : Nat) (g : Fin m → AbHom B C) (f : AbHom A B) :
     abComp (abFinSum m g) f = abFinSum m (fun i => abComp (g i) f) := by
   induction m with
-  | zero => exact abZero_comp f
+  | zero => exact qU f
   | succ m ih =>
     simp only [abFinSum]
-    rw [abAdd_comp, ih]
+    rw [qN, ih]
 
 private theorem abFinSum_sign {A B : Ab} (n m : Nat) (g : Fin m → AbHom A B) :
     abSign n (abFinSum m g) = abFinSum m (fun i => abSign n (g i)) := by
@@ -280,16 +280,16 @@ private theorem abFinSum_swap {A B : Ab} (m n : Nat) (g : Fin m → Fin n → Ab
     abFinSum m (fun i => abFinSum n (fun j => g i j)) =
       abFinSum n (fun j => abFinSum m (fun i => g i j)) := by
   induction m with
-  | zero => exact (abFinSum_zero n).symm
+  | zero => exact (zE n).symm
   | succ m ih =>
     simp only [abFinSum]
-    rw [ih, ← abFinSum_add]
+    rw [ih, ← qY]
 
-private theorem abFinSum_succ_first {A B : Ab} (m : Nat) (g : Fin (m + 1) → AbHom A B) :
+private theorem qP {A B : Ab} (m : Nat) (g : Fin (m + 1) → AbHom A B) :
     abFinSum (m + 1) g = abAdd (g ⟨0, Nat.zero_lt_succ m⟩) (abFinSum m (fun i => g i.succ)) := by
   induction m with
   | zero =>
-    simp only [abFinSum, abZero_add, abAdd_zero]
+    simp only [abFinSum, qQ, qM]
   | succ m ih =>
     calc abFinSum (m + 2) g
         = abAdd (abFinSum (m + 1) (fun i => g i.castSucc)) (g ⟨m + 1, Nat.lt_succ_self _⟩) := rfl
@@ -297,24 +297,24 @@ private theorem abFinSum_succ_first {A B : Ab} (m : Nat) (g : Fin (m + 1) → Ab
             (g ⟨m + 1, Nat.lt_succ_self _⟩) := by rw [ih]; rfl
       _ = abAdd (g ⟨0, Nat.zero_lt_succ _⟩)
             (abAdd (abFinSum m (fun i => g i.succ.castSucc)) (g ⟨m + 1, Nat.lt_succ_self _⟩)) :=
-          abAdd_assoc _ _ _
+          qS _ _ _
       _ = abAdd (g ⟨0, Nat.zero_lt_succ _⟩) (abFinSum (m + 1) (fun i => g i.succ)) := rfl
 
-private theorem abCast_rfl {F : Nat → Ab} (n : Nat) : abCast (F := F) (rfl : n = n) = abId (F n) :=
+private theorem qB {F : Nat → Ab} (n : Nat) : abCast (F := F) (rfl : n = n) = abId (F n) :=
   rfl
 
 private theorem abCast_trans {F : Nat → Ab} {k m n : Nat} (h₁ : k = m) (h₂ : m = n) :
     abComp (abCast (F := F) h₂) (abCast (F := F) h₁) = abCast (F := F) (h₁.trans h₂) := by
-  subst h₁; subst h₂; exact abComp_id _
+  subst h₁; subst h₂; exact qF _
 
 private theorem abCast_comp_cancel {F : Nat → Ab} {m n : Nat} (h : m = n) :
     abComp (abCast (F := F) h.symm) (abCast (F := F) h) = abId (F m) := by
-  subst h; exact abComp_id _
+  subst h; exact qF _
 
 private def tensorMk {A B : Ab} (e : TensorExpr A B) : (AbTensor A B).carrier :=
   Quot.mk (TensorRel A B) e
 
-private theorem abTensor_hom_ext {A B C : Ab} {f g : AbHom (AbTensor A B) C}
+private theorem zX {A B C : Ab} {f g : AbHom (AbTensor A B) C}
     (h : ∀ (a : A.carrier) (b : B.carrier), f.toFun (abTmul a b) = g.toFun (abTmul a b)) :
     f = g := by
   apply AbHom.ext
@@ -339,43 +339,43 @@ private theorem abTensorMap_tmul {A A' B B' : Ab} (f : AbHom A A') (g : AbHom B 
 
 private theorem abTensorMap_id (A B : Ab) :
     abTensorMap (abId A) (abId B) = abId (AbTensor A B) := by
-  apply abTensor_hom_ext; intro a b; rfl
+  apply zX; intro a b; rfl
 
-private theorem abTensorMap_comp {A A' A'' B B' B'' : Ab}
+private theorem qH {A A' A'' B B' B'' : Ab}
     (f₂ : AbHom A' A'') (f₁ : AbHom A A') (g₂ : AbHom B' B'') (g₁ : AbHom B B') :
     abComp (abTensorMap f₂ g₂) (abTensorMap f₁ g₁) =
       abTensorMap (abComp f₂ f₁) (abComp g₂ g₁) := by
-  apply abTensor_hom_ext; intro a b; rfl
+  apply zX; intro a b; rfl
 
-private theorem abTensorMap_zero_left {A A' B B' : Ab} (g : AbHom B B') :
+private theorem qv {A A' B B' : Ab} (g : AbHom B B') :
     abTensorMap (abZero A A') g = abZero (AbTensor A B) (AbTensor A' B') := by
-  apply abTensor_hom_ext; intro _ b
+  apply zX; intro _ b
   exact Quot.sound (TensorRel.zero_left (g.toFun b))
 
-private theorem abTensorMap_zero_right {A A' B B' : Ab} (f : AbHom A A') :
+private theorem qs {A A' B B' : Ab} (f : AbHom A A') :
     abTensorMap f (abZero B B') = abZero (AbTensor A B) (AbTensor A' B') := by
-  apply abTensor_hom_ext; intro a _
+  apply zX; intro a _
   exact Quot.sound (TensorRel.zero_right (f.toFun a))
 
-private theorem abTensorMap_add_left {A A' B B' : Ab} (f₁ f₂ : AbHom A A') (g : AbHom B B') :
+private theorem zr {A A' B B' : Ab} (f₁ f₂ : AbHom A A') (g : AbHom B B') :
     abTensorMap (abAdd f₁ f₂) g = abAdd (abTensorMap f₁ g) (abTensorMap f₂ g) := by
-  apply abTensor_hom_ext; intro a b
+  apply zX; intro a b
   exact Quot.sound (TensorRel.add_left (f₁.toFun a) (f₂.toFun a) (g.toFun b))
 
-private theorem abTensorMap_add_right {A A' B B' : Ab} (f : AbHom A A') (g₁ g₂ : AbHom B B') :
+private theorem zd {A A' B B' : Ab} (f : AbHom A A') (g₁ g₂ : AbHom B B') :
     abTensorMap f (abAdd g₁ g₂) = abAdd (abTensorMap f g₁) (abTensorMap f g₂) := by
-  apply abTensor_hom_ext; intro a b
+  apply zX; intro a b
   exact Quot.sound (TensorRel.add_right (f.toFun a) (g₁.toFun b) (g₂.toFun b))
 
 private theorem abTensorMap_neg_left {A A' B B' : Ab} (f : AbHom A A') (g : AbHom B B') :
     abTensorMap (abNeg f) g = abNeg (abTensorMap f g) := by
   apply abEq_of_sub_eq_zero
-  unfold abSub; rw [abNeg_neg, ← abTensorMap_add_left, abNeg_add_cancel, abTensorMap_zero_left]
+  unfold abSub; rw [qt, ← zr, qh, qv]
 
 private theorem abTensorMap_neg_right {A A' B B' : Ab} (f : AbHom A A') (g : AbHom B B') :
     abTensorMap f (abNeg g) = abNeg (abTensorMap f g) := by
   apply abEq_of_sub_eq_zero
-  unfold abSub; rw [abNeg_neg, ← abTensorMap_add_right, abNeg_add_cancel, abTensorMap_zero_right]
+  unfold abSub; rw [qt, ← zd, qh, qs]
 
 private theorem abTensorMap_sign_left {A A' B B' : Ab} (n : Nat) (f : AbHom A A') (g : AbHom B B') :
     abTensorMap (abSign n f) g = abSign n (abTensorMap f g) := by
@@ -393,21 +393,21 @@ private theorem abTensorMap_finSum_left {A A' B B' : Ab} (m : Nat) (f : Fin m �
     (g : AbHom B B') :
     abTensorMap (abFinSum m f) g = abFinSum m (fun i => abTensorMap (f i) g) := by
   induction m with
-  | zero => exact abTensorMap_zero_left g
-  | succ m ih => simp only [abFinSum]; rw [abTensorMap_add_left, ih]
+  | zero => exact qv g
+  | succ m ih => simp only [abFinSum]; rw [zr, ih]
 
 private theorem abTensorMap_finSum_right {A A' B B' : Ab} (f : AbHom A A') (m : Nat)
     (g : Fin m → AbHom B B') :
     abTensorMap f (abFinSum m g) = abFinSum m (fun i => abTensorMap f (g i)) := by
   induction m with
-  | zero => exact abTensorMap_zero_right f
-  | succ m ih => simp only [abFinSum]; rw [abTensorMap_add_right, ih]
+  | zero => exact qs f
+  | succ m ih => simp only [abFinSum]; rw [zd, ih]
 
 private theorem abTensorMap_iter {A B : Ab} (f : AbHom A A) (g : AbHom B B) (k : Nat) :
     abIter (abTensorMap f g) k = abTensorMap (abIter f k) (abIter g k) := by
   induction k with
   | zero => exact (abTensorMap_id A B).symm
-  | succ k ih => rw [abIter_succ, ih, abTensorMap_comp, ← abIter_succ, ← abIter_succ]
+  | succ k ih => rw [zD, ih, qH, ← zD, ← zD]
 
 /-!
 ## Section 2: Pillar 1 — Cyclic Abelian Groups to Mixed Complexes, Diagonal & Total Complexes
@@ -424,11 +424,11 @@ private theorem abFinSum_sub_cancel_pairs {A B : Ab} :
   induction m with
   | zero =>
     intro F hF
-    simp only [abFinSum, abZero_add]
+    simp only [abFinSum, qQ]
     have h01 := hF ⟨0, Nat.zero_lt_succ 0⟩ ⟨1, Nat.lt_succ_self 1⟩ (Nat.zero_lt_succ 0)
     change F ⟨0, _⟩ ⟨1, _⟩ = abNeg (F ⟨0, _⟩ ⟨0, _⟩) at h01
     have h00 : (⟨0, Nat.zero_lt_succ 0⟩ : Fin 1).castSucc = ⟨0, Nat.zero_lt_succ 1⟩ := rfl
-    rw [h00, h01, abAdd_neg_cancel]
+    rw [h00, h01, qV]
   | succ m ih =>
     intro F hF
     have hsplit :
@@ -447,7 +447,7 @@ private theorem abFinSum_sub_cancel_pairs {A B : Ab} :
         (abAdd (abAdd (abFinSum (m + 1) (fun j => F ⟨m + 1, Nat.lt_succ_self _⟩ j.castSucc.castSucc))
           (F ⟨m + 1, Nat.lt_succ_self _⟩ ⟨m + 1, Nat.lt_succ_of_lt (Nat.lt_succ_self _)⟩))
           (F ⟨m + 1, Nat.lt_succ_self _⟩ ⟨m + 2, Nat.lt_succ_self _⟩)) = _
-      rw [abFinSum_add, abAdd_assoc, abAdd_assoc]
+      rw [qY, qS, qS]
     rw [hsplit]
     have hsub : abFinSum (m + 1) (fun i => abFinSum (m + 2) (fun j => F i.castSucc j.castSucc)) = abZero A B :=
       ih (fun i j => F i.castSucc j.castSucc) (fun i j hij => hF i.castSucc j.castSucc hij)
@@ -457,12 +457,12 @@ private theorem abFinSum_sub_cancel_pairs {A B : Ab} :
           (F ⟨m + 1, Nat.lt_succ_self _⟩ ⟨m + 2, Nat.lt_succ_self _⟩) = abZero A B := by
       have h := hF ⟨m + 1, Nat.lt_succ_self _⟩ ⟨m + 2, Nat.lt_succ_self _⟩ (Nat.lt_succ_self _)
       change F ⟨m + 1, _⟩ ⟨m + 2, _⟩ = abNeg (F ⟨m + 1, _⟩ ⟨m + 1, _⟩) at h
-      rw [h, abAdd_neg_cancel]
+      rw [h, qV]
     have hborder :
         abAdd
           (abFinSum (m + 1) (fun i => F i.castSucc ⟨m + 2, Nat.lt_succ_self _⟩))
           (abFinSum (m + 1) (fun j => F ⟨m + 1, Nat.lt_succ_self _⟩ j.castSucc.castSucc)) = abZero A B := by
-      rw [← abFinSum_add]
+      rw [← qY]
       have hterm : ∀ i : Fin (m + 1),
           abAdd (F i.castSucc ⟨m + 2, Nat.lt_succ_self _⟩)
             (F ⟨m + 1, Nat.lt_succ_self _⟩ i.castSucc.castSucc) = abZero A B := by
@@ -470,28 +470,28 @@ private theorem abFinSum_sub_cancel_pairs {A B : Ab} :
         have hi : i.val < m + 2 := Nat.lt_trans i.isLt (Nat.lt_succ_self _)
         have h := hF i.castSucc ⟨m + 2, Nat.lt_succ_self _⟩ hi
         change F i.castSucc ⟨m + 2, _⟩ = abNeg (F ⟨m + 1, _⟩ i.castSucc.castSucc) at h
-        rw [h, abNeg_add_cancel]
-      rw [abFinSum_ext hterm, abFinSum_zero]
-    rw [hsub, abZero_add, hlast_pair, abAdd_zero, hborder]
+        rw [h, qh]
+      rw [qC hterm, zE]
+    rw [hsub, qQ, hlast_pair, qM, hborder]
 
 private theorem cyclic_b_sq (X : CyclicAb) (n : Nat) :
     abComp (cyclicBdry X n) (cyclicBdry X (n + 1)) = abZero (X.obj (n + 2)) (X.obj n) := by
   unfold cyclicBdry
-  rw [abFinSum_comp]
+  rw [qc]
   have h1 : abFinSum (n + 2) (fun i => abComp (abSign i.val (X.d n i))
       (abFinSum (n + 3) (fun j => abSign j.val (X.d (n + 1) j)))) =
     abFinSum (n + 2) (fun i => abFinSum (n + 3) (fun j =>
       abSign (i.val + j.val) (abComp (X.d n i) (X.d (n + 1) j)))) := by
-    apply abFinSum_ext; intro i
-    rw [abComp_finSum]
-    apply abFinSum_ext; intro j
-    rw [abSign_comp, abComp_sign, ← abSign_add]
+    apply qC; intro i
+    rw [qI]
+    apply qC; intro j
+    rw [qR, qK, ← zJ]
   rw [h1]
   apply abFinSum_sub_cancel_pairs (n + 1)
   intro i j hij
   rw [X.d_d n i j hij]
   have hsum : i.val + j.val = (j.val - 1 + i.val) + 1 := by omega
-  rw [hsum, abSign_succ]
+  rw [hsum, qq]
 
 private theorem cyclic_T_pow (X : CyclicAb) (n : Nat) :
     abIter (cyclicSignedT X n) (n + 1) = abId (X.obj n) := by
@@ -507,15 +507,15 @@ private theorem cyclic_N_comp_one_sub_T (X : CyclicAb) (n : Nat) :
     abComp (cyclicNorm X n) (abSub (abId (X.obj n)) (cyclicSignedT X n)) =
       abZero (X.obj n) (X.obj n) := by
   unfold cyclicNorm
-  rw [abComp_sub, abComp_id]
+  rw [abComp_sub, qF]
   have hshift : abComp (abFinSum (n + 1) (fun j => abIter (cyclicSignedT X n) j.val))
       (cyclicSignedT X n) =
       abFinSum (n + 1) (fun j => abIter (cyclicSignedT X n) (j.val + 1)) := by
-    rw [abFinSum_comp]
-    apply abFinSum_ext; intro j
+    rw [qc]
+    apply qC; intro j
     exact (abIter_succ_right _ _).symm
   rw [hshift]
-  have h1 := abFinSum_succ_first n (fun j => abIter (cyclicSignedT X n) j.val)
+  have h1 := qP n (fun j => abIter (cyclicSignedT X n) j.val)
   have h2 : abFinSum (n + 1) (fun j => abIter (cyclicSignedT X n) (j.val + 1)) =
       abAdd (abFinSum n (fun j => abIter (cyclicSignedT X n) (j.val + 1)))
         (abIter (cyclicSignedT X n) (n + 1)) := rfl
@@ -523,20 +523,20 @@ private theorem cyclic_N_comp_one_sub_T (X : CyclicAb) (n : Nat) :
       abAdd (abId (X.obj n)) (abFinSum n (fun j => abIter (cyclicSignedT X n) (j.val + 1))) := h1
   rw [h1', h2, cyclic_T_pow]
   unfold abSub
-  rw [abNeg_add, abAdd_comm (abId _) (abFinSum _ _), abAdd_add_comm,
-    abAdd_neg_cancel, abAdd_neg_cancel, abAdd_zero]
+  rw [zK, qe (abId _) (abFinSum _ _), zj,
+    qV, qV, qM]
 
 private theorem cyclic_one_sub_T_comp_N (X : CyclicAb) (n : Nat) :
     abComp (abSub (abId (X.obj n)) (cyclicSignedT X n)) (cyclicNorm X n) =
       abZero (X.obj n) (X.obj n) := by
   unfold cyclicNorm
-  rw [abSub_comp, abId_comp]
+  rw [zt, qE]
   have hshift : abComp (cyclicSignedT X n)
       (abFinSum (n + 1) (fun j => abIter (cyclicSignedT X n) j.val)) =
       abFinSum (n + 1) (fun j => abIter (cyclicSignedT X n) (j.val + 1)) := by
-    rw [abComp_finSum]; rfl
+    rw [qI]; rfl
   rw [hshift]
-  have h1 := abFinSum_succ_first n (fun j => abIter (cyclicSignedT X n) j.val)
+  have h1 := qP n (fun j => abIter (cyclicSignedT X n) j.val)
   have h2 : abFinSum (n + 1) (fun j => abIter (cyclicSignedT X n) (j.val + 1)) =
       abAdd (abFinSum n (fun j => abIter (cyclicSignedT X n) (j.val + 1)))
         (abIter (cyclicSignedT X n) (n + 1)) := rfl
@@ -544,45 +544,45 @@ private theorem cyclic_one_sub_T_comp_N (X : CyclicAb) (n : Nat) :
       abAdd (abId (X.obj n)) (abFinSum n (fun j => abIter (cyclicSignedT X n) (j.val + 1))) := h1
   rw [h1', h2, cyclic_T_pow]
   unfold abSub
-  rw [abNeg_add, abAdd_comm (abId _) (abFinSum _ _), abAdd_add_comm,
-    abAdd_neg_cancel, abAdd_neg_cancel, abAdd_zero]
+  rw [zK, qe (abId _) (abFinSum _ _), zj,
+    qV, qV, qM]
 
 private theorem cyclic_B_sq (X : CyclicAb) (n : Nat) :
     abComp (cyclicConnes X (n + 1)) (cyclicConnes X n) =
       abZero (X.obj n) (X.obj (n + 2)) := by
   unfold cyclicConnes
-  rw [abComp_assoc, abComp_assoc (cyclicExtraS X (n + 1)),
-    ← abComp_assoc (cyclicNorm X (n + 1)), cyclic_N_comp_one_sub_T,
-    abZero_comp, abComp_zero, abComp_zero]
+  rw [qA, qA (cyclicExtraS X (n + 1)),
+    ← qA (cyclicNorm X (n + 1)), cyclic_N_comp_one_sub_T,
+    qU, qJ, qJ]
 
 /-- Acyclic bar differential `b'_n = ∑_{i=0}^n (-1)^i d_i`. -/
-private def cyclicBdryPrime (X : CyclicAb) (n : Nat) : AbHom (X.obj (n + 1)) (X.obj n) :=
+private def qi (X : CyclicAb) (n : Nat) : AbHom (X.obj (n + 1)) (X.obj n) :=
   abFinSum (n + 1) (fun i => abSign i.val (X.d n i.castSucc))
 
 private theorem cyclic_b_eq_bPrime_add_last (X : CyclicAb) (n : Nat) :
-    cyclicBdry X n = abAdd (cyclicBdryPrime X n)
+    cyclicBdry X n = abAdd (qi X n)
       (abSign (n + 1) (X.d n ⟨n + 1, Nat.lt_succ_self _⟩)) := rfl
 
 private theorem cyclic_b_comp_one_sub_T (X : CyclicAb) (n : Nat) :
     abComp (cyclicBdry X n) (abSub (abId (X.obj (n + 1))) (cyclicSignedT X (n + 1))) =
-      abComp (abSub (abId (X.obj n)) (cyclicSignedT X n)) (cyclicBdryPrime X n) := by
-  rw [abComp_sub, abComp_id, abSub_comp, abId_comp]
+      abComp (abSub (abId (X.obj n)) (cyclicSignedT X n)) (qi X n) := by
+  rw [abComp_sub, qF, zt, qE]
   have hbT : abComp (cyclicBdry X n) (cyclicSignedT X (n + 1)) =
       abAdd (abSign (n + 1) (X.d n ⟨n + 1, Nat.lt_succ_self _⟩))
-        (abComp (cyclicSignedT X n) (cyclicBdryPrime X n)) := by
-    unfold cyclicBdry cyclicSignedT cyclicBdryPrime
-    rw [abFinSum_succ_first, abAdd_comp, abComp_sign, abSign_zero, X.d_zero_t]
+        (abComp (cyclicSignedT X n) (qi X n)) := by
+    unfold cyclicBdry cyclicSignedT qi
+    rw [qP, qN, qK, qa, X.d_zero_t]
     congr 1
-    rw [abFinSum_comp, abComp_finSum]
-    apply abFinSum_ext; intro i
+    rw [qc, qI]
+    apply qC; intro i
     have hd := X.d_succ_t n i
     change abComp (X.d n i.succ) (X.t (n + 1)) = abComp (X.t n) (X.d n i.castSucc) at hd
-    rw [abSign_comp, abComp_sign, hd, ← abSign_add, abSign_comp, abComp_sign, ← abSign_add]
+    rw [qR, qK, hd, ← zJ, qR, qK, ← zJ]
     have hpar : (i.succ.val + (n + 1)) % 2 = (n + i.val) % 2 := by simp [Fin.val_succ]; omega
     unfold abSign; rw [hpar]
   rw [hbT, cyclic_b_eq_bPrime_add_last]
   unfold abSub
-  rw [abNeg_add, abAdd_comm (cyclicBdryPrime X n), abAdd_add_comm, abAdd_neg_cancel, abZero_add]
+  rw [zK, qe (qi X n), zj, qV, qQ]
 
 private theorem cyclic_d_succ_signedT (X : CyclicAb) (n : Nat) (i : Fin (n + 2)) (hpos : 0 < i.val) :
     abComp (abSign i.val (X.d n i)) (cyclicSignedT X (n + 1)) =
@@ -593,7 +593,7 @@ private theorem cyclic_d_succ_signedT (X : CyclicAb) (n : Nat) (i : Fin (n + 2))
   | succ m =>
     have hm : m < n + 1 := Nat.lt_of_succ_lt_succ hilt
     unfold cyclicSignedT
-    rw [abSign_comp, abComp_sign, X.d_succ_t n ⟨m, hm⟩, ← abSign_add, abSign_comp, abComp_sign, ← abSign_add]
+    rw [qR, qK, X.d_succ_t n ⟨m, hm⟩, ← zJ, qR, qK, ← zJ]
     have hpar : (m + 1 + (n + 1)) % 2 = (n + m) % 2 := by omega
     unfold abSign; rw [hpar]; rfl
 
@@ -612,16 +612,16 @@ private theorem cyclic_d_comp_T_iter (X : CyclicAb) (n : Nat) :
   induction k with
   | zero =>
     intro i
-    simp only [abIter_zero, abComp_id, abId_comp, Nat.zero_le, ↓reduceDIte, Nat.sub_zero]
+    simp only [abIter_zero, qF, qE, Nat.zero_le, ↓reduceDIte, Nat.sub_zero]
   | succ k ih =>
     intro i
     by_cases hle : k + 1 ≤ i.val
     · rw [dif_pos hle]
       have hpos : 0 < i.val := by omega
-      rw [abIter_succ, ← abComp_assoc, cyclic_d_succ_signedT X n i hpos, abComp_assoc,
+      rw [zD, ← qA, cyclic_d_succ_signedT X n i hpos, qA,
         ih ⟨i.val - 1, by omega⟩]
       have hk1 : k ≤ i.val - 1 := by omega
-      rw [dif_pos hk1, ← abComp_assoc, ← abIter_succ]
+      rw [dif_pos hk1, ← qA, ← zD]
       have hsub : i.val - 1 - k = i.val - (k + 1) := by omega
       simp only [hsub]
     · rw [dif_neg hle]
@@ -630,11 +630,11 @@ private theorem cyclic_d_comp_T_iter (X : CyclicAb) (n : Nat) :
         rcases i with ⟨iv, hilt⟩
         cases iv with
         | zero =>
-          rw [abIter_succ, ← abComp_assoc]
+          rw [zD, ← qA]
           have hd0 : abComp (abSign 0 (X.d n ⟨0, hilt⟩)) (cyclicSignedT X (n + 1)) =
               abSign (n + 1) (X.d n ⟨n + 1, Nat.lt_succ_self _⟩) := by
             unfold cyclicSignedT
-            rw [abSign_zero, abComp_sign, X.d_zero_t]
+            rw [qa, qK, X.d_zero_t]
           rw [hd0, ih ⟨n + 1, Nat.lt_succ_self _⟩]
           have hkn' : k ≤ n + 1 := by omega
           rw [dif_pos hkn']
@@ -643,26 +643,26 @@ private theorem cyclic_d_comp_T_iter (X : CyclicAb) (n : Nat) :
           simp only [h1, h2]
         | succ m =>
           have hpos : 0 < m + 1 := Nat.zero_lt_succ m
-          rw [abIter_succ, ← abComp_assoc, cyclic_d_succ_signedT X n ⟨m + 1, hilt⟩ hpos,
-            abComp_assoc]
+          rw [zD, ← qA, cyclic_d_succ_signedT X n ⟨m + 1, hilt⟩ hpos,
+            qA]
           change abComp (cyclicSignedT X n) (abComp (abSign m (X.d n ⟨m, by omega⟩)) (abIter (cyclicSignedT X (n + 1)) k)) = _
           rw [ih ⟨m, by omega⟩]
           have hnk : ¬ k ≤ m := by dsimp at hle; omega
           have hkn' : k ≤ n + 1 := by omega
-          rw [dif_neg hnk, dif_pos hkn', ← abComp_assoc]
+          rw [dif_neg hnk, dif_pos hkn', ← qA]
           have hiter : abComp (cyclicSignedT X n) (abIter (cyclicSignedT X n) (k - 1)) =
               abIter (cyclicSignedT X n) (k + 1 - 1) := by
-            rw [← abIter_succ]; congr 1; omega
+            rw [← zD]; congr 1; omega
           rw [hiter]
           have hidx : n + 2 - k + m = n + 2 - (k + 1) + (m + 1) := by omega
           simp only [hidx]
       · rw [dif_neg hkn]
 
-private theorem abFinSum_congr {A B : Ab} {m n : Nat} (h : m = n)
+private theorem zc {A B : Ab} {m n : Nat} (h : m = n)
     (g₁ : Fin m → AbHom A B) (g₂ : Fin n → AbHom A B)
     (heq : ∀ (i : Fin m), g₁ i = g₂ ⟨i.val, h ▸ i.isLt⟩) :
     abFinSum m g₁ = abFinSum n g₂ := by
-  subst h; exact abFinSum_ext heq
+  subst h; exact qC heq
 
 private theorem abFinSum_split_at {A B : Ab} (m k : Nat) (hk : k ≤ m) (g : Fin m → AbHom A B) :
     abFinSum m g =
@@ -672,11 +672,11 @@ private theorem abFinSum_split_at {A B : Ab} (m k : Nat) (hk : k ≤ m) (g : Fin
   induction m with
   | zero =>
     have hk0 : k = 0 := Nat.le_zero.mp hk
-    subst hk0; simp [abFinSum, abAdd_zero]
+    subst hk0; simp [abFinSum, qM]
   | succ m ih =>
     by_cases hkm : k ≤ m
     · have hsub : m + 1 - k = (m - k) + 1 := Nat.succ_sub hkm
-      have hcast := abFinSum_congr hsub
+      have hcast := zc hsub
         (fun i => g ⟨k + i.val, by omega⟩)
         (fun i => g ⟨k + i.val, by omega⟩)
         (fun i => rfl)
@@ -685,21 +685,21 @@ private theorem abFinSum_split_at {A B : Ab} (m k : Nat) (hk : k ≤ m) (g : Fin
         abAdd (abFinSum k (fun i => g ⟨i.val, Nat.lt_of_lt_of_le i.isLt hk⟩))
           (abAdd (abFinSum (m - k) (fun i => g ⟨k + i.val, by omega⟩))
             (g ⟨k + (m - k), by omega⟩))
-      rw [ih hkm (fun i => g i.castSucc), abAdd_assoc]
+      rw [ih hkm (fun i => g i.castSucc), qS]
       congr 1; congr 1; exact congrArg g (Fin.ext (by dsimp; omega))
     · have hkeq : k = m + 1 := by omega
       subst hkeq
-      have hcast := abFinSum_congr (Nat.sub_self (m + 1))
+      have hcast := zc (Nat.sub_self (m + 1))
         (fun i => g ⟨m + 1 + i.val, by omega⟩)
         (fun i => abZero A B)
         (fun i => False.elim (Nat.not_lt_zero i.val (by omega)))
-      rw [hcast, abFinSum, abAdd_zero]
+      rw [hcast, abFinSum, qM]
 
 private theorem cyclic_bPrime_comp_N (X : CyclicAb) (n : Nat) :
-    abComp (cyclicBdryPrime X n) (cyclicNorm X (n + 1)) =
+    abComp (qi X n) (cyclicNorm X (n + 1)) =
       abComp (cyclicNorm X n) (cyclicBdry X n) := by
-  unfold cyclicBdryPrime cyclicNorm cyclicBdry
-  rw [abComp_finSum, abFinSum_comp]
+  unfold qi cyclicNorm cyclicBdry
+  rw [qI, qc]
   have hL : abFinSum (n + 2) (fun k => abComp (abFinSum (n + 1) (fun r => abSign r.val (X.d n r.castSucc)))
       (abIter (cyclicSignedT X (n + 1)) k.val)) =
     abFinSum (n + 2) (fun k =>
@@ -710,17 +710,17 @@ private theorem cyclic_bPrime_comp_N (X : CyclicAb) (n : Nat) :
         (abFinSum (n + 1 - k.val) (fun s =>
           abComp (abIter (cyclicSignedT X n) k.val)
             (abSign s.val (X.d n ⟨s.val, by omega⟩))))) := by
-    apply abFinSum_ext; intro k
-    rw [abFinSum_comp]
+    apply qC; intro k
+    rw [qc]
     by_cases hk : k.val ≤ n + 1
     · rw [abFinSum_split_at (n + 1) k.val hk]
       congr 1
-      · apply abFinSum_ext; intro r
+      · apply qC; intro r
         have h := cyclic_d_comp_T_iter X n k.val ⟨r.val, by omega⟩
         have hnot : ¬ k.val ≤ r.val := by omega
         rw [dif_neg hnot, dif_pos hk] at h
         exact h
-      · apply abFinSum_ext; intro s
+      · apply qC; intro s
         have h := cyclic_d_comp_T_iter X n k.val ⟨k.val + s.val, by omega⟩
         have hle : k.val ≤ k.val + s.val := Nat.le_add_right _ _
         rw [dif_pos hle] at h
@@ -728,7 +728,7 @@ private theorem cyclic_bPrime_comp_N (X : CyclicAb) (n : Nat) :
         simp only [hsub] at h
         exact h
     · omega
-  rw [hL, abFinSum_add]
+  rw [hL, qY]
   have hPart1 :
       abFinSum (n + 2) (fun k => abFinSum k.val (fun r =>
         abComp (abIter (cyclicSignedT X n) (k.val - 1))
@@ -736,11 +736,11 @@ private theorem cyclic_bPrime_comp_N (X : CyclicAb) (n : Nat) :
       abFinSum (n + 1) (fun j => abFinSum (j.val + 1) (fun r =>
         abComp (abIter (cyclicSignedT X n) j.val)
           (abSign (n + 1 - j.val + r.val) (X.d n ⟨n + 1 - j.val + r.val, by omega⟩)))) := by
-    rw [abFinSum_succ_first]
+    rw [qP]
     change abAdd (abZero _ _) _ = _
-    rw [abZero_add]
-    apply abFinSum_ext; intro j
-    apply abFinSum_ext; intro r
+    rw [qQ]
+    apply qC; intro j
+    apply qC; intro r
     have h1 : j.val + 1 - 1 = j.val := Nat.add_sub_cancel j.val 1
     have h2 : n + 2 - (j.val + 1) + r.val = n + 1 - j.val + r.val := by omega
     simp only [Fin.val_succ, h1, h2]
@@ -757,33 +757,33 @@ private theorem cyclic_bPrime_comp_N (X : CyclicAb) (n : Nat) :
     have h0 : abFinSum (n + 1 - (n + 1)) (fun s =>
         abComp (abIter (cyclicSignedT X n) (n + 1)) (abSign s.val (X.d n ⟨s.val, by omega⟩))) =
         abZero _ _ := by
-      exact abFinSum_congr (Nat.sub_self (n + 1)) _ (fun _ => abZero _ _)
+      exact zc (Nat.sub_self (n + 1)) _ (fun _ => abZero _ _)
         (fun i => False.elim (Nat.not_lt_zero i.val (by omega)))
-    rw [h0, abAdd_zero]
-  rw [hPart1, hPart2, ← abFinSum_add]
-  apply abFinSum_ext; intro j
-  rw [abComp_finSum, abAdd_comm]
+    rw [h0, qM]
+  rw [hPart1, hPart2, ← qY]
+  apply qC; intro j
+  rw [qI, qe]
   have hsplit := abFinSum_split_at (n + 2) (n + 1 - j.val) (by omega)
     (fun i => abComp (abIter (cyclicSignedT X n) j.val) (abSign i.val (X.d n i)))
   rw [hsplit]
   congr 1
-  exact abFinSum_congr (by omega) _ _ (fun _ => rfl)
+  exact zc (by omega) _ _ (fun _ => rfl)
 
 private theorem cyclic_bPrime_zero_sNeg (X : CyclicAb) :
-    abComp (cyclicBdryPrime X 0) (cyclicExtraS X 0) = abId (X.obj 0) := by
-  unfold cyclicBdryPrime cyclicExtraS
-  simp only [abFinSum, abZero_add, abSign_zero]
+    abComp (qi X 0) (cyclicExtraS X 0) = abId (X.obj 0) := by
+  unfold qi cyclicExtraS
+  simp only [abFinSum, qQ, qa]
   have h0 : (⟨0, Nat.zero_lt_succ 0⟩ : Fin 1).castSucc = ⟨0, Nat.zero_lt_succ 1⟩ := rfl
-  rw [h0, ← abComp_assoc, X.d_zero_t, X.d_s_succ 0 ⟨0, Nat.zero_lt_succ 0⟩]
+  rw [h0, ← qA, X.d_zero_t, X.d_s_succ 0 ⟨0, Nat.zero_lt_succ 0⟩]
 
 private theorem cyclic_bPrime_sNeg_add (X : CyclicAb) (n : Nat) :
-    abAdd (abComp (cyclicBdryPrime X (n + 1)) (cyclicExtraS X (n + 1)))
-      (abComp (cyclicExtraS X n) (cyclicBdryPrime X n)) = abId (X.obj (n + 1)) := by
-  unfold cyclicBdryPrime cyclicExtraS
-  rw [abFinSum_succ_first, abAdd_comp, ← abComp_assoc, abSign_zero]
+    abAdd (abComp (qi X (n + 1)) (cyclicExtraS X (n + 1)))
+      (abComp (cyclicExtraS X n) (qi X n)) = abId (X.obj (n + 1)) := by
+  unfold qi cyclicExtraS
+  rw [qP, qN, ← qA, qa]
   have h0 : (⟨0, Nat.zero_lt_succ (n + 1)⟩ : Fin (n + 2)).castSucc = ⟨0, Nat.zero_lt_succ (n + 2)⟩ := rfl
   rw [h0, X.d_zero_t, X.d_s_succ (n + 1) ⟨n + 1, Nat.lt_succ_self _⟩]
-  rw [abAdd_assoc]
+  rw [qS]
   have hcancel :
       abAdd
         (abComp (abFinSum (n + 1) (fun i => abSign (i.val + 1) (X.d (n + 1) i.succ.castSucc)))
@@ -791,7 +791,7 @@ private theorem cyclic_bPrime_sNeg_add (X : CyclicAb) (n : Nat) :
         (abComp (abComp (X.t (n + 1)) (X.s n ⟨n, Nat.lt_succ_self _⟩))
           (abFinSum (n + 1) (fun i => abSign i.val (X.d n i.castSucc)))) =
       abZero (X.obj (n + 1)) (X.obj (n + 1)) := by
-    rw [abFinSum_comp, abComp_finSum, ← abFinSum_add]
+    rw [qc, qI, ← qY]
     have hterm : ∀ i : Fin (n + 1),
         abAdd
           (abComp (abSign (i.val + 1) (X.d (n + 1) i.succ.castSucc))
@@ -802,28 +802,28 @@ private theorem cyclic_bPrime_sNeg_add (X : CyclicAb) (n : Nat) :
       intro i
       have hdt := X.d_succ_t (n + 1) i.castSucc
       change abComp (X.d (n + 1) i.succ.castSucc) (X.t (n + 2)) = abComp (X.t (n + 1)) (X.d (n + 1) i.castSucc.castSucc) at hdt
-      rw [← abComp_assoc, abSign_comp, hdt, abComp_sign, abSign_comp, abComp_assoc,
+      rw [← qA, qR, hdt, qK, qR, qA,
         X.d_s_lt (n + 1) i.castSucc.castSucc ⟨n + 1, Nat.lt_succ_self _⟩ i.isLt]
       dsimp only
-      rw [← abComp_assoc, abSign_succ]
+      rw [← qA, qq]
       have h1 : abComp (abComp (X.t (n + 1)) (X.s n ⟨n + 1 - 1, Nat.lt_of_succ_lt_succ ((Nat.sub_add_cancel (Nat.lt_of_le_of_lt (Nat.zero_le _) i.isLt)).symm ▸ (Nat.lt_succ_self (n + 1)))⟩)) (X.d n ⟨i.castSucc.castSucc.val, Nat.lt_trans i.isLt (Nat.lt_succ_self (n + 1))⟩) = abComp (abComp (X.t (n + 1)) (X.s n ⟨n, Nat.lt_succ_self n⟩)) (X.d n i.castSucc) := rfl
-      rw [h1, abNeg_add_cancel]
-    rw [abFinSum_ext hterm, abFinSum_zero]
+      rw [h1, qh]
+    rw [qC hterm, zE]
   change abAdd (abId (X.obj (n + 1))) (abAdd (abComp (abFinSum (n + 1) (fun i => abSign (i.val + 1) (X.d (n + 1) i.succ.castSucc))) (abComp (X.t (n + 2)) (X.s (n + 1) ⟨n + 1, Nat.lt_succ_self _⟩))) (abComp (abComp (X.t (n + 1)) (X.s n ⟨n, Nat.lt_succ_self _⟩)) (abFinSum (n + 1) (fun i => abSign i.val (X.d n i.castSucc))))) = abId (X.obj (n + 1))
-  rw [hcancel, abAdd_zero]
+  rw [hcancel, qM]
 
-private theorem cyclic_isMixedOps (X : CyclicAb) :
+private theorem zN (X : CyclicAb) :
     IsMixedOps X.obj (cyclicBdry X) (cyclicConnes X) := by
   refine ⟨cyclic_b_sq X, cyclic_B_sq X, ?_, ?_⟩
   · unfold cyclicConnes
-    rw [← abComp_assoc, cyclic_b_comp_one_sub_T, abComp_assoc, ← abComp_assoc (cyclicBdryPrime X 0),
-      cyclic_bPrime_zero_sNeg, abId_comp, cyclic_one_sub_T_comp_N]
+    rw [← qA, cyclic_b_comp_one_sub_T, qA, ← qA (qi X 0),
+      cyclic_bPrime_zero_sNeg, qE, cyclic_one_sub_T_comp_N]
   · intro n
     unfold cyclicConnes
-    rw [← abComp_assoc (cyclicBdry X (n + 1)), cyclic_b_comp_one_sub_T, abComp_assoc,
-      abComp_assoc (abSub _ _), abComp_assoc (cyclicExtraS X n),
-      ← cyclic_bPrime_comp_N, ← abComp_assoc (cyclicExtraS X n),
-      ← abComp_add, ← abComp_assoc (cyclicBdryPrime X (n + 1)), ← abAdd_comp, cyclic_bPrime_sNeg_add, abId_comp,
+    rw [← qA (cyclicBdry X (n + 1)), cyclic_b_comp_one_sub_T, qA,
+      qA (abSub _ _), qA (cyclicExtraS X n),
+      ← cyclic_bPrime_comp_N, ← qA (cyclicExtraS X n),
+      ← qG, ← qA (qi X (n + 1)), ← qN, cyclic_bPrime_sNeg_add, qE,
       cyclic_one_sub_T_comp_N]
 
 /-- Diagonal cyclic abelian group `X ⊗ Y`. -/
@@ -834,53 +834,53 @@ private def diagCyclic (X Y : CyclicAb) : CyclicAb where
   t := diagT X Y
   d_d n i j hij := by
     unfold diagD diagObj
-    rw [abTensorMap_comp, abTensorMap_comp, X.d_d n i j hij, Y.d_d n i j hij]
+    rw [qH, qH, X.d_d n i j hij, Y.d_d n i j hij]
   s_s n i j hij := by
-    unfold diagS diagObj; rw [abTensorMap_comp, abTensorMap_comp, X.s_s n i j hij, Y.s_s n i j hij]
+    unfold diagS diagObj; rw [qH, qH, X.s_s n i j hij, Y.s_s n i j hij]
   d_s_lt n i j hij := by
     unfold diagD diagS diagObj
     cases n with
     | zero => exact False.elim (Nat.not_lt_zero i.val (Nat.lt_of_lt_of_le hij (Nat.le_of_lt_succ j.isLt)))
     | succ m =>
       dsimp only
-      rw [abTensorMap_comp, abTensorMap_comp, X.d_s_lt (m + 1) i j hij, Y.d_s_lt (m + 1) i j hij]
+      rw [qH, qH, X.d_s_lt (m + 1) i j hij, Y.d_s_lt (m + 1) i j hij]
   d_s_eq n j := by
     unfold diagD diagS diagObj
-    rw [abTensorMap_comp, X.d_s_eq n j, Y.d_s_eq n j, abTensorMap_id]
+    rw [qH, X.d_s_eq n j, Y.d_s_eq n j, abTensorMap_id]
   d_s_succ n j := by
     unfold diagD diagS diagObj
-    rw [abTensorMap_comp, X.d_s_succ n j, Y.d_s_succ n j, abTensorMap_id]
+    rw [qH, X.d_s_succ n j, Y.d_s_succ n j, abTensorMap_id]
   d_s_gt n i j hij := by
     unfold diagD diagS diagObj
     cases n with
     | zero => exact False.elim (Nat.not_lt_zero j.val (Nat.lt_of_succ_lt_succ (Nat.lt_of_lt_of_le hij (Nat.le_of_lt_succ i.isLt))))
     | succ m =>
       dsimp only
-      rw [abTensorMap_comp, abTensorMap_comp, X.d_s_gt (m + 1) i j hij, Y.d_s_gt (m + 1) i j hij]
+      rw [qH, qH, X.d_s_gt (m + 1) i j hij, Y.d_s_gt (m + 1) i j hij]
   t_pow n := by
     unfold diagT diagObj
     rw [abTensorMap_iter, X.t_pow n, Y.t_pow n, abTensorMap_id]
   d_zero_t n := by
     unfold diagD diagT diagObj
-    rw [abTensorMap_comp, X.d_zero_t n, Y.d_zero_t n]
+    rw [qH, X.d_zero_t n, Y.d_zero_t n]
   d_succ_t n i := by
     unfold diagD diagT diagObj
-    rw [abTensorMap_comp, abTensorMap_comp, X.d_succ_t n i, Y.d_succ_t n i]
+    rw [qH, qH, X.d_succ_t n i, Y.d_succ_t n i]
   s_zero_t n := by
     unfold diagS diagT diagObj
-    rw [abTensorMap_comp, abTensorMap_comp, abTensorMap_comp, X.s_zero_t n, Y.s_zero_t n]
+    rw [qH, qH, qH, X.s_zero_t n, Y.s_zero_t n]
   s_succ_t n i := by
     unfold diagS diagT diagObj
-    rw [abTensorMap_comp, abTensorMap_comp, X.s_succ_t n i, Y.s_succ_t n i]
+    rw [qH, qH, X.s_succ_t n i, Y.s_succ_t n i]
 
 private theorem diag_isMixedOps (X Y : CyclicAb) :
     IsMixedOps (diagObj X Y) (diagBdry X Y) (diagConnes X Y) :=
-  cyclic_isMixedOps (diagCyclic X Y)
+  zN (diagCyclic X Y)
 
 private theorem abSign_eq_neg_pred {A B : Ab} {k : Nat} (hk : k ≠ 0) (f : AbHom A B) :
     abSign k f = abNeg (abSign (k - 1) f) := by
   have h : k = (k - 1) + 1 := (Nat.sub_add_cancel (Nat.pos_of_ne_zero hk)).symm
-  exact (congrArg (fun m => abSign m f) h).trans (abSign_succ (k - 1) f)
+  exact (congrArg (fun m => abSign m f) h).trans (qq (k - 1) f)
 
 private theorem mixed_bB_add_Bb_cast (Y : CyclicAb) {q q' : Nat} (hq : q' = q + 1) :
     abAdd (abComp (cyclicBdry Y q') (cyclicConnes Y q'))
@@ -888,13 +888,13 @@ private theorem mixed_bB_add_Bb_cast (Y : CyclicAb) {q q' : Nat} (hq : q' = q + 
         (abComp (cyclicConnes Y q) (abComp (cyclicBdry Y q) (abCast (F := Y.obj) hq)))) =
     abZero (Y.obj q') (Y.obj q') := by
   subst hq
-  rw [abCast_rfl, abId_comp, abComp_id]
-  exact (cyclic_isMixedOps Y).2.2.2 q
+  rw [qB, qE, qF]
+  exact (zN Y).2.2.2 q
 
 private theorem mixed_bB_zero_cast (Y : CyclicAb) {q : Nat} (hq : q = 0) :
     abComp (cyclicBdry Y q) (cyclicConnes Y q) = abZero (Y.obj q) (Y.obj q) := by
   subst hq
-  exact (cyclic_isMixedOps Y).2.2.1
+  exact (zN Y).2.2.1
 
 private theorem tot_hom_ext {A : Ab} {X Y : CyclicAb} {n : Nat}
     {f g : AbHom A (totObj X Y n)}
@@ -903,7 +903,7 @@ private theorem tot_hom_ext {A : Ab} {X Y : CyclicAb} {n : Nat}
   apply AbHom.ext; intro a; apply funext; intro p
   exact congrArg (fun u => u.toFun a) (h p)
 
-private theorem totProj_totMk {A : Ab} (X Y : CyclicAb) (n : Nat)
+private theorem zV {A : Ab} (X Y : CyclicAb) (n : Nat)
     (f : (p : Fin (n + 1)) → AbHom A (AbTensor (X.obj p.val) (Y.obj (n - p.val))))
     (p : Fin (n + 1)) :
     abComp (totProj X Y n p) (totMk X Y n f) = f p := by
@@ -913,39 +913,39 @@ private theorem totProj_comp_add {A : Ab} (X Y : CyclicAb) (n : Nat) (p : Fin (n
     (f g : AbHom A (totObj X Y n)) :
     abComp (totProj X Y n p) (abAdd f g) =
       abAdd (abComp (totProj X Y n p) f) (abComp (totProj X Y n p) g) :=
-  abComp_add _ _ _
+  qG _ _ _
 
-private theorem totProj_comp_zero {A : Ab} (X Y : CyclicAb) (n : Nat) (p : Fin (n + 1)) :
+private theorem zo {A : Ab} (X Y : CyclicAb) (n : Nat) (p : Fin (n + 1)) :
     abComp (totProj X Y n p) (abZero A (totObj X Y n)) = abZero A _ :=
-  abComp_zero _
+  qJ _
 
-private theorem abCast_nat_comp {F : Nat → Ab} {k m n : Nat} (h₁ : k = m) (h₂ : m = n) :
+private theorem qD {F : Nat → Ab} {k m n : Nat} (h₁ : k = m) (h₂ : m = n) :
     abComp (abCast (F := F) h₂) (abCast (F := F) h₁) = abCast (F := F) (h₁.trans h₂) :=
   abCast_trans h₁ h₂
 
-private theorem abCast_natural {F : Nat → Ab} (op : (k : Nat) → AbHom (F (k + 1)) (F k))
+private theorem zH {F : Nat → Ab} (op : (k : Nat) → AbHom (F (k + 1)) (F k))
     {m n : Nat} (h : m = n) :
     abComp (abCast (F := F) h) (op m) = abComp (op n) (abCast (F := F) (congrArg (· + 1) h)) := by
-  subst h; rw [abCast_rfl, abCast_rfl, abId_comp, abComp_id]
+  subst h; rw [qB, qB, qE, qF]
 
-private theorem abCast_natural_up {F : Nat → Ab} (op : (k : Nat) → AbHom (F k) (F (k + 1)))
+private theorem zQ {F : Nat → Ab} (op : (k : Nat) → AbHom (F k) (F (k + 1)))
     {m n : Nat} (h : m = n) :
     abComp (abCast (F := F) (congrArg (· + 1) h)) (op m) = abComp (op n) (abCast (F := F) h) := by
-  subst h; rw [abCast_rfl, abCast_rfl, abId_comp, abComp_id]
+  subst h; rw [qB, qB, qE, qF]
 
 private theorem tot_b_sq (X Y : CyclicAb) (n : Nat) :
     abComp (totBdry X Y n) (totBdry X Y (n + 1)) = abZero (totObj X Y (n + 2)) (totObj X Y n) := by
   apply tot_hom_ext; intro p
-  rw [totProj_comp_zero, ← abComp_assoc]
+  rw [zo, ← qA]
   unfold totBdry
-  rw [totProj_totMk, abAdd_comp, abComp_assoc, abComp_assoc,
-    totProj_totMk, totProj_totMk, abComp_add, abComp_add]
+  rw [zV, qN, qA, qA,
+    zV, zV, qG, qG]
   have hXX :
       abComp (abTensorMap (cyclicBdry X p.val) (abCast (F := Y.obj) (Nat.succ_sub_succ_eq_sub n p.val)))
         (abComp (abTensorMap (cyclicBdry X (p.val + 1)) (abCast (F := Y.obj) (Nat.succ_sub_succ_eq_sub (n + 1) (p.val + 1))))
           (totProj X Y (n + 2) ⟨p.val + 2, Nat.succ_lt_succ (Nat.succ_lt_succ p.isLt)⟩)) =
       abZero (totObj X Y (n + 2)) _ := by
-    rw [← abComp_assoc, abTensorMap_comp, cyclic_b_sq X p.val, abTensorMap_zero_left, abZero_comp]
+    rw [← qA, qH, cyclic_b_sq X p.val, qv, qU]
   have hYY :
       abComp (abSign p.val (abTensorMap (abId (X.obj p.val))
           (abComp (cyclicBdry Y (n - p.val)) (abCast (F := Y.obj) (Nat.succ_sub (Nat.le_of_lt_succ p.isLt))))))
@@ -953,14 +953,14 @@ private theorem tot_b_sq (X Y : CyclicAb) (n : Nat) :
             (abComp (cyclicBdry Y (n + 1 - p.val)) (abCast (F := Y.obj) (Nat.succ_sub (Nat.le_of_lt_succ (Nat.lt_trans p.isLt (Nat.lt_succ_self _))))))))
           (totProj X Y (n + 2) ⟨p.val, Nat.lt_trans p.isLt (Nat.lt_trans (Nat.lt_succ_self _) (Nat.lt_succ_self _))⟩)) =
       abZero (totObj X Y (n + 2)) _ := by
-    rw [← abComp_assoc, abSign_comp, abComp_sign, ← abSign_add, abTensorMap_comp, abComp_assoc]
+    rw [← qA, qR, qK, ← zJ, qH, qA]
     have hq : n + 1 - p.val = (n - p.val) + 1 := Nat.succ_sub (Nat.le_of_lt_succ p.isLt)
-    rw [← abComp_assoc (abCast (F := Y.obj) hq), abCast_natural (cyclicBdry Y) hq,
-      abComp_assoc, ← abComp_assoc (cyclicBdry Y (n - p.val)), cyclic_b_sq Y (n - p.val),
-      abZero_comp, abTensorMap_zero_right, abSign_zero_hom, abZero_comp]
-  rw [hXX, abZero_add, hYY, abAdd_zero]
-  rw [← abComp_assoc, ← abComp_assoc, abComp_sign, abSign_comp, abSign_comp,
-    abTensorMap_comp, abTensorMap_comp, abComp_id, abId_comp, abSign_succ]
+    rw [← qA (abCast (F := Y.obj) hq), zH (cyclicBdry Y) hq,
+      qA, ← qA (cyclicBdry Y (n - p.val)), cyclic_b_sq Y (n - p.val),
+      qU, qs, zF, qU]
+  rw [hXX, qQ, hYY, qM]
+  rw [← qA, ← qA, qK, qR, qR,
+    qH, qH, qF, qE, qq]
   have hq1 : n + 1 - (p.val + 1) = n - p.val := Nat.succ_sub_succ_eq_sub n p.val
   have hYeq :
       abComp (abCast (F := Y.obj) hq1)
@@ -968,12 +968,12 @@ private theorem tot_b_sq (X Y : CyclicAb) (n : Nat) :
           (abCast (F := Y.obj) (Nat.succ_sub (Nat.le_of_lt_succ (Nat.succ_lt_succ p.isLt))))) =
       abComp (abComp (cyclicBdry Y (n - p.val)) (abCast (F := Y.obj) (Nat.succ_sub (Nat.le_of_lt_succ p.isLt))))
         (abCast (F := Y.obj) (Nat.succ_sub_succ_eq_sub (n + 1) p.val)) := by
-    rw [← abComp_assoc, abCast_natural (cyclicBdry Y) hq1, abComp_assoc, abComp_assoc,
-      abCast_nat_comp, abCast_nat_comp]
+    rw [← qA, zH (cyclicBdry Y) hq1, qA, qA,
+      qD, qD]
   rw [hYeq]
-  rw [abSign_comp, abNeg_add_cancel]
+  rw [qR, qh]
 
-private theorem totConnes_proj_eq (X Y : CyclicAb) (n : Nat) (p : Fin (n + 2)) :
+private theorem zC (X Y : CyclicAb) (n : Nat) (p : Fin (n + 2)) :
     abComp (totProj X Y (n + 1) p) (totConnes X Y n) =
       abAdd
         (if hp : p.val = 0 then abZero _ _ else
@@ -985,9 +985,9 @@ private theorem totConnes_proj_eq (X Y : CyclicAb) (n : Nat) (p : Fin (n + 2)) :
             (abComp (abCast (F := Y.obj) (Nat.succ_sub (Nat.le_of_lt_succ hp)).symm) (cyclicConnes Y (n - p.val)))))
             (totProj X Y n ⟨p.val, hp⟩)
         else abZero _ _) :=
-  totProj_totMk X Y (n + 1) _ p
+  zV X Y (n + 1) _ p
 
-private theorem totBdry_proj_eq (X Y : CyclicAb) (n : Nat) (p : Fin (n + 1)) :
+private theorem zm (X Y : CyclicAb) (n : Nat) (p : Fin (n + 1)) :
     abComp (totProj X Y n p) (totBdry X Y n) =
       abAdd
         (abComp (abTensorMap (cyclicBdry X p.val) (abCast (F := Y.obj) (Nat.succ_sub_succ_eq_sub n p.val)))
@@ -996,12 +996,12 @@ private theorem totBdry_proj_eq (X Y : CyclicAb) (n : Nat) (p : Fin (n + 1)) :
           (abSign p.val (abTensorMap (abId (X.obj p.val))
             (abComp (cyclicBdry Y (n - p.val)) (abCast (F := Y.obj) (Nat.succ_sub (Nat.le_of_lt_succ p.isLt))))))
           (totProj X Y (n + 1) ⟨p.val, Nat.lt_trans p.isLt (Nat.lt_succ_self _)⟩)) :=
-  totProj_totMk X Y n _ p
+  zV X Y n _ p
 
 private theorem tot_B_sq (X Y : CyclicAb) (n : Nat) :
     abComp (totConnes X Y (n + 1)) (totConnes X Y n) = abZero (totObj X Y n) (totObj X Y (n + 2)) := by
   apply tot_hom_ext; intro p
-  rw [totProj_comp_zero, ← abComp_assoc, totConnes_proj_eq, abAdd_comp]
+  rw [zo, ← qA, zC, qN]
   have hL :
       abComp (if hp : p.val = 0 then abZero _ _ else
         abComp (abTensorMap (abComp (abCast (F := X.obj) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp))) (cyclicConnes X (p.val - 1)))
@@ -1015,8 +1015,8 @@ private theorem tot_B_sq (X Y : CyclicAb) (n : Nat) :
           (totProj X Y n ⟨p.val - 1, hp2⟩)
       else abZero _ _ := by
     by_cases hp : p.val = 0
-    · rw [dif_pos hp, dif_pos hp, abZero_comp]
-    · rw [dif_neg hp, dif_neg hp, abComp_assoc, totConnes_proj_eq, abComp_add]
+    · rw [dif_pos hp, dif_pos hp, qU]
+    · rw [dif_neg hp, dif_neg hp, qA, zC, qG]
       have hXX :
           abComp (abTensorMap (abComp (abCast (F := X.obj) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp))) (cyclicConnes X (p.val - 1)))
             (abCast (F := Y.obj) ((Nat.succ_sub_succ_eq_sub (n + 1) (p.val - 1)).symm.trans (congrArg (n + 2 - ·) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp))))))
@@ -1025,17 +1025,17 @@ private theorem tot_B_sq (X Y : CyclicAb) (n : Nat) :
                 (abCast (F := Y.obj) ((Nat.succ_sub_succ_eq_sub n (p.val - 1 - 1)).symm.trans (congrArg (n + 1 - ·) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp1))))))
                 (totProj X Y n ⟨p.val - 1 - 1, Nat.lt_of_succ_lt_succ (Eq.mp (congrArg (· < n + 2) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp1)).symm) (Nat.lt_of_succ_lt_succ (Eq.mp (congrArg (· < n + 3) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp)).symm) p.isLt)))⟩)) = abZero _ _ := by
         by_cases hp1 : p.val - 1 = 0
-        · rw [dif_pos hp1, abComp_zero]
-        · rw [dif_neg hp1, ← abComp_assoc, abTensorMap_comp, abComp_assoc (abCast (F := X.obj) _),
-            ← abComp_assoc (cyclicConnes X (p.val - 1)),
-            ← abCast_natural_up (cyclicConnes X) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp1)),
-            abComp_assoc (abCast (F := X.obj) _), cyclic_B_sq, abComp_zero, abComp_zero,
-            abTensorMap_zero_left, abZero_comp]
-      rw [hXX, abZero_add]
+        · rw [dif_pos hp1, qJ]
+        · rw [dif_neg hp1, ← qA, qH, qA (abCast (F := X.obj) _),
+            ← qA (cyclicConnes X (p.val - 1)),
+            ← zQ (cyclicConnes X) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp1)),
+            qA (abCast (F := X.obj) _), cyclic_B_sq, qJ, qJ,
+            qv, qU]
+      rw [hXX, qQ]
       by_cases hp2 : p.val - 1 < n + 1
-      · rw [dif_pos hp2, dif_pos hp2, ← abComp_assoc, abComp_sign, abTensorMap_comp, abComp_id,
-          ← abComp_assoc (abCast (F := Y.obj) _), abCast_nat_comp]
-      · rw [dif_neg hp2, dif_neg hp2, abComp_zero]
+      · rw [dif_pos hp2, dif_pos hp2, ← qA, qK, qH, qF,
+          ← qA (abCast (F := Y.obj) _), qD]
+      · rw [dif_neg hp2, dif_neg hp2, qJ]
   have hR :
       abComp (if hp : p.val < n + 2 then
         abComp (abSign p.val (abTensorMap (abId (X.obj p.val))
@@ -1050,7 +1050,7 @@ private theorem tot_B_sq (X Y : CyclicAb) (n : Nat) :
           (totProj X Y n ⟨p.val - 1, hp2⟩)
       else abZero _ _ := by
     by_cases hlt : p.val < n + 2
-    · rw [dif_pos hlt, abComp_assoc, totConnes_proj_eq, abComp_add]
+    · rw [dif_pos hlt, qA, zC, qG]
       have hYY :
           abComp (abSign p.val (abTensorMap (abId (X.obj p.val))
             (abComp (abCast (F := Y.obj) (Nat.succ_sub (Nat.le_of_lt_succ hlt)).symm) (cyclicConnes Y (n + 1 - p.val)))))
@@ -1060,32 +1060,32 @@ private theorem tot_B_sq (X Y : CyclicAb) (n : Nat) :
                 (totProj X Y n ⟨p.val, hp'⟩)
             else abZero _ _) = abZero _ _ := by
         by_cases hp' : p.val < n + 1
-        · rw [dif_pos hp', ← abComp_assoc, abSign_comp, abComp_sign, ← abSign_add, abTensorMap_comp,
-            abComp_assoc (abCast (F := Y.obj) _), ← abComp_assoc (cyclicConnes Y (n + 1 - p.val)),
-            ← abCast_natural_up (cyclicConnes Y) (Nat.succ_sub (Nat.le_of_lt_succ hp')).symm,
-            abComp_assoc (abCast (F := Y.obj) _), cyclic_B_sq, abComp_zero, abComp_zero,
-            abTensorMap_zero_right, abSign_zero_hom, abZero_comp]
-        · rw [dif_neg hp', abComp_zero]
-      rw [hYY, abAdd_zero]
+        · rw [dif_pos hp', ← qA, qR, qK, ← zJ, qH,
+            qA (abCast (F := Y.obj) _), ← qA (cyclicConnes Y (n + 1 - p.val)),
+            ← zQ (cyclicConnes Y) (Nat.succ_sub (Nat.le_of_lt_succ hp')).symm,
+            qA (abCast (F := Y.obj) _), cyclic_B_sq, qJ, qJ,
+            qs, zF, qU]
+        · rw [dif_neg hp', qJ]
+      rw [hYY, qM]
       by_cases hp0 : p.val = 0
-      · rw [dif_pos hp0, dif_pos hp0, abComp_zero]
+      · rw [dif_pos hp0, dif_pos hp0, qJ]
       · have hp2 : p.val - 1 < n + 1 := by omega
-        rw [dif_neg hp0, dif_neg hp0, dif_pos hp2, ← abComp_assoc, abSign_comp, abTensorMap_comp, abId_comp,
-          abComp_assoc (abCast (F := Y.obj) _),
-          ← abCast_natural_up (cyclicConnes Y)
+        rw [dif_neg hp0, dif_neg hp0, dif_pos hp2, ← qA, qR, qH, qE,
+          qA (abCast (F := Y.obj) _),
+          ← zQ (cyclicConnes Y)
             ((Nat.succ_sub_succ_eq_sub n (p.val - 1)).symm.trans (congrArg (n + 1 - ·) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp0)))),
-          ← abComp_assoc (abCast (F := Y.obj) _), abCast_nat_comp]
-    · rw [dif_neg hlt, abZero_comp]
+          ← qA (abCast (F := Y.obj) _), qD]
+    · rw [dif_neg hlt, qU]
       have hp0 : p.val ≠ 0 := by omega
       have hnp2 : ¬ p.val - 1 < n + 1 := by omega
       rw [dif_neg hp0, dif_neg hnp2]
   rw [hL, hR]
   by_cases hp0 : p.val = 0
-  · rw [dif_pos hp0, dif_pos hp0, abAdd_zero]
+  · rw [dif_pos hp0, dif_pos hp0, qM]
   · rw [dif_neg hp0, dif_neg hp0]
     by_cases hp2 : p.val - 1 < n + 1
-    · rw [dif_pos hp2, dif_pos hp2, abSign_eq_neg_pred hp0, abNeg_comp, abAdd_neg_cancel]
-    · rw [dif_neg hp2, dif_neg hp2, abAdd_zero]
+    · rw [dif_pos hp2, dif_pos hp2, abSign_eq_neg_pred hp0, qW, qV]
+    · rw [dif_neg hp2, dif_neg hp2, qM]
 
 private theorem tot_bB_zero (X Y : CyclicAb) :
     abComp (totBdry X Y 0) (totConnes X Y 0) = abZero (totObj X Y 0) (totObj X Y 0) := by
@@ -1093,25 +1093,25 @@ private theorem tot_bB_zero (X Y : CyclicAb) :
   have hp0 : p.val = 0 := Nat.lt_one_iff.mp p.isLt
   have hpeq : p = ⟨0, Nat.zero_lt_succ 0⟩ := Fin.ext hp0
   subst hpeq
-  rw [totProj_comp_zero, ← abComp_assoc, totBdry_proj_eq, abAdd_comp,
-    abComp_assoc, abComp_assoc, totConnes_proj_eq, totConnes_proj_eq]
+  rw [zo, ← qA, zm, qN,
+    qA, qA, zC, zC]
   dsimp only
-  rw [dif_neg (Nat.succ_ne_zero 0), dif_neg (Nat.lt_irrefl 1), abAdd_zero,
-    dif_pos rfl, dif_pos (Nat.zero_lt_succ 0), abZero_add,
-    ← abComp_assoc, ← abComp_assoc, abSign_zero, abSign_zero,
-    abTensorMap_comp, abTensorMap_comp, abComp_id, abCast_nat_comp]
-  simp only [Nat.sub_zero, abCast_rfl, abId_comp, abComp_id]
-  rw [(cyclic_isMixedOps X).2.2.1, (cyclic_isMixedOps Y).2.2.1,
-    abTensorMap_zero_left, abTensorMap_zero_right, abZero_comp, abAdd_zero]
+  rw [dif_neg (Nat.succ_ne_zero 0), dif_neg (Nat.lt_irrefl 1), qM,
+    dif_pos rfl, dif_pos (Nat.zero_lt_succ 0), qQ,
+    ← qA, ← qA, qa, qa,
+    qH, qH, qF, qD]
+  simp only [Nat.sub_zero, qB, qE, qF]
+  rw [(zN X).2.2.1, (zN Y).2.2.1,
+    qv, qs, qU, qM]
 
 private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
     abAdd (abComp (totBdry X Y (n + 1)) (totConnes X Y (n + 1)))
       (abComp (totConnes X Y n) (totBdry X Y n)) =
     abZero (totObj X Y (n + 1)) (totObj X Y (n + 1)) := by
   apply tot_hom_ext; intro p
-  rw [totProj_comp_zero, totProj_comp_add, ← abComp_assoc, ← abComp_assoc,
-    totBdry_proj_eq, totConnes_proj_eq, abAdd_comp, abAdd_comp,
-    abComp_assoc, abComp_assoc, totConnes_proj_eq, totConnes_proj_eq]
+  rw [zo, totProj_comp_add, ← qA, ← qA,
+    zm, zC, qN, qN,
+    qA, qA, zC, zC]
   have h1L :
       abComp (abTensorMap (cyclicBdry X p.val) (abCast (F := Y.obj) (Nat.succ_sub_succ_eq_sub (n + 1) p.val)))
         (abAdd
@@ -1133,15 +1133,15 @@ private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
               (cyclicConnes Y (n + 1 - (p.val + 1))))))
             (totProj X Y (n + 1) ⟨p.val + 1, hp⟩)
         else abZero _ _) := by
-    rw [abComp_add, dif_neg (Nat.succ_ne_zero p.val)]
+    rw [qG, dif_neg (Nat.succ_ne_zero p.val)]
     congr 1
-    · rw [← abComp_assoc, abTensorMap_comp, abCast_nat_comp, abCast_rfl]
+    · rw [← qA, qH, qD, qB]
       change abComp (abTensorMap (abComp (cyclicBdry X p.val) (abComp (abCast (F := X.obj) rfl) (cyclicConnes X p.val))) (abId _)) (totProj X Y (n + 1) p) = _
-      rw [abCast_rfl, abId_comp]
+      rw [qB, qE]
     · by_cases hp : p.val + 1 < n + 2
-      · rw [dif_pos hp, dif_pos hp, ← abComp_assoc, abComp_sign, abTensorMap_comp, abComp_id,
-          ← abComp_assoc (abCast (F := Y.obj) _), abCast_nat_comp]
-      · rw [dif_neg hp, dif_neg hp, abComp_zero]
+      · rw [dif_pos hp, dif_pos hp, ← qA, qK, qH, qF,
+          ← qA (abCast (F := Y.obj) _), qD]
+      · rw [dif_neg hp, dif_neg hp, qJ]
   have h1R :
       abComp (abSign p.val (abTensorMap (abId (X.obj p.val))
           (abComp (cyclicBdry Y (n + 1 - p.val)) (abCast (F := Y.obj) (Nat.succ_sub (Nat.le_of_lt_succ p.isLt))))))
@@ -1162,15 +1162,15 @@ private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
             (totProj X Y (n + 1) ⟨p.val - 1, by omega⟩))
         (abComp (abTensorMap (abId (X.obj p.val)) (abComp (cyclicBdry Y (n + 1 - p.val)) (cyclicConnes Y (n + 1 - p.val))))
           (totProj X Y (n + 1) p)) := by
-    rw [abComp_add, dif_pos p.isLt]
+    rw [qG, dif_pos p.isLt]
     congr 1
     · by_cases hp : p.val = 0
-      · rw [dif_pos hp, dif_pos hp, abComp_zero]
-      · rw [dif_neg hp, dif_neg hp, ← abComp_assoc, abSign_comp, abTensorMap_comp, abId_comp,
-          abComp_assoc, abCast_nat_comp]
-    · rw [← abComp_assoc, abSign_comp, abComp_sign, ← abSign_add, abTensorMap_comp, abId_comp,
-        abComp_assoc (cyclicBdry Y _), ← abComp_assoc (abCast (F := Y.obj) _), abCast_nat_comp,
-        abCast_rfl, abId_comp]
+      · rw [dif_pos hp, dif_pos hp, qJ]
+      · rw [dif_neg hp, dif_neg hp, ← qA, qR, qH, qE,
+          qA, qD]
+    · rw [← qA, qR, qK, ← zJ, qH, qE,
+        qA (cyclicBdry Y _), ← qA (abCast (F := Y.obj) _), qD,
+        qB, qE]
       have hev : (p.val + p.val) % 2 = 0 := by omega
       unfold abSign; rw [if_pos hev]
   have h2L :
@@ -1189,20 +1189,20 @@ private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
             (abComp (cyclicBdry Y (n + 1 - p.val)) (abCast (F := Y.obj) (by omega : n + 1 - (p.val - 1) = (n + 1 - p.val) + 1)))))
             (totProj X Y (n + 1) ⟨p.val - 1, by omega⟩)) := by
     by_cases hp : p.val = 0
-    · rw [dif_pos hp, dif_pos hp, abZero_comp]
-    · rw [dif_neg hp, dif_neg hp, abComp_assoc, totBdry_proj_eq, abComp_add]
+    · rw [dif_pos hp, dif_pos hp, qU]
+    · rw [dif_neg hp, dif_neg hp, qA, zm, qG]
       congr 1
       · rcases p with ⟨pv, hlt⟩; dsimp at hp
         cases pv with
         | zero => exact False.elim (hp rfl)
         | succ m =>
-          rw [← abComp_assoc, abTensorMap_comp, abCast_nat_comp]
-          simp only [abCast_rfl, abId_comp, abComp_id]; rfl
-      · rw [← abComp_assoc, abComp_sign, abTensorMap_comp, abComp_id]
+          rw [← qA, qH, qD]
+          simp only [qB, qE, qF]; rfl
+      · rw [← qA, qK, qH, qF]
         have hqeq : n - (p.val - 1) = n + 1 - p.val :=
           (Nat.succ_sub_succ_eq_sub n (p.val - 1)).symm.trans (congrArg (n + 1 - ·) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp)))
-        rw [← abComp_assoc (abCast (F := Y.obj) hqeq), abCast_natural (cyclicBdry Y) hqeq,
-          abComp_assoc, abCast_nat_comp]
+        rw [← qA (abCast (F := Y.obj) hqeq), zH (cyclicBdry Y) hqeq,
+          qA, qD]
   have h2R :
       abComp (if hp : p.val < n + 1 then
         abComp (abSign p.val (abTensorMap (abId (X.obj p.val))
@@ -1223,17 +1223,17 @@ private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
             (totProj X Y (n + 1) p))
       else abZero _ _ := by
     by_cases hp : p.val < n + 1
-    · rw [dif_pos hp, dif_pos hp, abComp_assoc, totBdry_proj_eq, abComp_add]
+    · rw [dif_pos hp, dif_pos hp, qA, zm, qG]
       congr 1
-      · rw [← abComp_assoc, abSign_comp, abTensorMap_comp, abId_comp,
-          abComp_assoc (abCast (F := Y.obj) _),
-          ← abCast_natural_up (cyclicConnes Y) (Nat.succ_sub_succ_eq_sub n p.val),
-          ← abComp_assoc (abCast (F := Y.obj) _), abCast_nat_comp]
-      · rw [← abComp_assoc, abSign_comp, abComp_sign, ← abSign_add, abTensorMap_comp, abId_comp,
-          abComp_assoc (abCast (F := Y.obj) _)]
+      · rw [← qA, qR, qH, qE,
+          qA (abCast (F := Y.obj) _),
+          ← zQ (cyclicConnes Y) (Nat.succ_sub_succ_eq_sub n p.val),
+          ← qA (abCast (F := Y.obj) _), qD]
+      · rw [← qA, qR, qK, ← zJ, qH, qE,
+          qA (abCast (F := Y.obj) _)]
         have hev : (p.val + p.val) % 2 = 0 := by omega
         unfold abSign; rw [if_pos hev]
-    · rw [dif_neg hp, dif_neg hp, abZero_comp]
+    · rw [dif_neg hp, dif_neg hp, qU]
   rw [h1L, h1R, h2L, h2R]
   have hXdiag :
       abAdd
@@ -1243,10 +1243,10 @@ private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
               (abComp (cyclicConnes X (p.val - 1)) (abComp (cyclicBdry X (p.val - 1)) (abCast (F := X.obj) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp)).symm))))
             (abId (Y.obj (n + 1 - p.val)))) (totProj X Y (n + 1) p)) = abZero _ _ := by
     by_cases hp : p.val = 0
-    · rw [dif_pos hp, abAdd_zero, mixed_bB_zero_cast X hp, abTensorMap_zero_left, abZero_comp]
-    · rw [dif_neg hp, ← abAdd_comp, ← abTensorMap_add_left,
+    · rw [dif_pos hp, qM, mixed_bB_zero_cast X hp, qv, qU]
+    · rw [dif_neg hp, ← qN, ← zr,
         mixed_bB_add_Bb_cast X (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp)).symm,
-        abTensorMap_zero_left, abZero_comp]
+        qv, qU]
   have hYdiag :
       abAdd
         (abComp (abTensorMap (abId (X.obj p.val)) (abComp (cyclicBdry Y (n + 1 - p.val)) (cyclicConnes Y (n + 1 - p.val)))) (totProj X Y (n + 1) p))
@@ -1258,11 +1258,11 @@ private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
             (totProj X Y (n + 1) p)
         else abZero _ _) = abZero _ _ := by
     by_cases hp : p.val < n + 1
-    · rw [dif_pos hp, ← abAdd_comp, ← abTensorMap_add_right,
+    · rw [dif_pos hp, ← qN, ← zd,
         mixed_bB_add_Bb_cast Y (Nat.succ_sub (Nat.le_of_lt_succ hp)),
-        abTensorMap_zero_right, abZero_comp]
-    · rw [dif_neg hp, abAdd_zero, mixed_bB_zero_cast Y (by omega : n + 1 - p.val = 0),
-        abTensorMap_zero_right, abZero_comp]
+        qs, qU]
+    · rw [dif_neg hp, qM, mixed_bB_zero_cast Y (by omega : n + 1 - p.val = 0),
+        qs, qU]
   -- Combine all four quadrants cleanly via abAdd_add_comm!
   have hrearr : ∀ (a b c d e f g h : AbHom (totObj X Y (n + 1)) (AbTensor (X.obj p.val) (Y.obj (n + 1 - p.val)))),
       abAdd (abAdd (abAdd a b) (abAdd c d)) (abAdd (abAdd e f) (abAdd g h)) =
@@ -1297,7 +1297,7 @@ private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
   · have hlt2 : p.val + 1 < n + 2 := Nat.succ_lt_succ hlt
     rw [dif_pos hp0] at hXdiag; rw [dif_pos hlt] at hYdiag
     rw [dif_pos hlt2, dif_pos hp0, dif_pos hp0, dif_pos hlt]
-    rw [abAdd_zero] at hXdiag
+    rw [qM] at hXdiag
     have hc1 :
         abAdd
           (abComp (abSign (p.val + 1) (abTensorMap (cyclicBdry X p.val)
@@ -1306,13 +1306,13 @@ private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
           (abComp (abSign p.val (abTensorMap (cyclicBdry X p.val)
             (abComp (abCast (F := Y.obj) (by omega : (n + 1 - (p.val + 1)) + 1 = n + 1 - p.val))
               (cyclicConnes Y (n + 1 - (p.val + 1)))))) (totProj X Y (n + 1) ⟨p.val + 1, Nat.succ_lt_succ hlt⟩)) = abZero _ _ := by
-      rw [abSign_succ, abNeg_comp, abNeg_add_cancel]
-    rw [abZero_add, abZero_add, hXdiag, abZero_add, abAdd_add_comm, hc1, abZero_add, hYdiag]
+      rw [qq, qW, qh]
+    rw [qQ, qQ, hXdiag, qQ, zj, hc1, qQ, hYdiag]
   · have hlt2 : ¬ p.val + 1 < n + 2 := by omega
-    rw [dif_pos hp0, abAdd_zero] at hXdiag
-    rw [dif_neg hlt, abAdd_zero] at hYdiag
+    rw [dif_pos hp0, qM] at hXdiag
+    rw [dif_neg hlt, qM] at hYdiag
     rw [dif_neg hlt2, dif_pos hp0, dif_pos hp0, dif_neg hlt,
-      abAdd_zero, abZero_add, abZero_add, abAdd_zero, hXdiag, hYdiag, abAdd_zero]
+      qM, qQ, qQ, qM, hXdiag, hYdiag, qM]
   · have hlt2 : p.val + 1 < n + 2 := Nat.succ_lt_succ hlt
     rw [dif_neg hp0] at hXdiag; rw [dif_pos hlt] at hYdiag
     rw [dif_pos hlt2, dif_neg hp0, dif_neg hp0, dif_pos hlt]
@@ -1325,7 +1325,7 @@ private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
           (abComp (abSign p.val (abTensorMap (cyclicBdry X p.val)
             (abComp (abCast (F := Y.obj) (by omega : (n + 1 - (p.val + 1)) + 1 = n + 1 - p.val))
               (cyclicConnes Y (n + 1 - (p.val + 1)))))) (totProj X Y (n + 1) ⟨p.val + 1, Nat.succ_lt_succ hlt⟩)) = abZero _ _ := by
-      rw [abSign_succ, abNeg_comp, abNeg_add_cancel]
+      rw [qq, qW, qh]
     have hc2 :
         abAdd
           (abComp (abSign p.val (abTensorMap (abComp (abCast (F := X.obj) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp0))) (cyclicConnes X (p.val - 1)))
@@ -1334,12 +1334,12 @@ private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
           (abComp (abSign (p.val - 1) (abTensorMap (abComp (abCast (F := X.obj) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp0))) (cyclicConnes X (p.val - 1)))
             (abComp (cyclicBdry Y (n + 1 - p.val)) (abCast (F := Y.obj) (by omega : n + 1 - (p.val - 1) = (n + 1 - p.val) + 1)))))
             (totProj X Y (n + 1) ⟨p.val - 1, by omega⟩)) = abZero _ _ := by
-      rw [abSign_eq_neg_pred hp0, abNeg_comp, abNeg_add_cancel]
-    rw [hXdiag, hYdiag, hc1, hc2, abAdd_zero, abAdd_zero]
+      rw [abSign_eq_neg_pred hp0, qW, qh]
+    rw [hXdiag, hYdiag, hc1, hc2, qM, qM]
   · have hlt2 : ¬ p.val + 1 < n + 2 := by omega
     rw [dif_neg hp0] at hXdiag
-    rw [dif_neg hlt, abAdd_zero] at hYdiag
-    rw [dif_neg hlt2, dif_neg hp0, dif_neg hp0, dif_neg hlt, abAdd_zero, abAdd_zero]
+    rw [dif_neg hlt, qM] at hYdiag
+    rw [dif_neg hlt2, dif_neg hp0, dif_neg hp0, dif_neg hlt, qM, qM]
     have hc2 :
         abAdd
           (abComp (abSign p.val (abTensorMap (abComp (abCast (F := X.obj) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp0))) (cyclicConnes X (p.val - 1)))
@@ -1348,8 +1348,8 @@ private theorem tot_bB_add_Bb (X Y : CyclicAb) (n : Nat) :
           (abComp (abSign (p.val - 1) (abTensorMap (abComp (abCast (F := X.obj) (Nat.sub_add_cancel (Nat.pos_of_ne_zero hp0))) (cyclicConnes X (p.val - 1)))
             (abComp (cyclicBdry Y (n + 1 - p.val)) (abCast (F := Y.obj) (by omega : n + 1 - (p.val - 1) = (n + 1 - p.val) + 1)))))
             (totProj X Y (n + 1) ⟨p.val - 1, by omega⟩)) = abZero _ _ := by
-      rw [abSign_eq_neg_pred hp0, abNeg_comp, abNeg_add_cancel]
-    rw [hYdiag, abAdd_zero, abAdd_add_comm, hXdiag, abZero_add, hc2]
+      rw [abSign_eq_neg_pred hp0, qW, qh]
+    rw [hYdiag, qM, zj, hXdiag, qQ, hc2]
 
 private theorem tot_isMixedOps (X Y : CyclicAb) :
     IsMixedOps (totObj X Y) (totBdry X Y) (totConnes X Y) :=
@@ -1369,22 +1369,22 @@ private theorem d_backFace_le (X : CyclicAb) (p : Nat) :
   intro k
   induction k with
   | zero =>
-    intro i; simp [backFace, abCast_rfl, abComp_id, abId_comp]
+    intro i; simp [backFace, qB, qF, qE]
   | succ k ih =>
     intro i
     change abComp (X.d p ⟨i.val, _⟩)
       (abComp (backFace X (p + 1) k) (X.d (p + 1 + k) ⟨p + 1 + k + 1, Nat.lt_succ_self _⟩)) = _
-    rw [← abComp_assoc, ih i, abComp_assoc, abComp_assoc]
+    rw [← qA, ih i, qA, qA]
     have hcast :
         abComp (abCast (F := X.obj) (Nat.add_right_comm p 1 k))
           (X.d (p + 1 + k) ⟨p + 1 + k + 1, Nat.lt_succ_self _⟩) =
         abComp (X.d (p + k + 1) ⟨p + k + 2, Nat.lt_succ_self _⟩)
           (abCast (F := X.obj) (Nat.add_right_comm p 1 (k + 1))) :=
-      abCast_natural (fun m => X.d m ⟨m + 1, Nat.lt_succ_self _⟩) (Nat.add_right_comm p 1 k)
-    rw [hcast, ← abComp_assoc (X.d (p + k) _),
+      zH (fun m => X.d m ⟨m + 1, Nat.lt_succ_self _⟩) (Nat.add_right_comm p 1 k)
+    rw [hcast, ← qA (X.d (p + k) _),
       X.d_d (p + k) ⟨i.val, by omega⟩ ⟨p + k + 2, Nat.lt_succ_self _⟩ (by dsimp; omega)]
     dsimp only
-    rw [abComp_assoc, ← abComp_assoc (backFace X p k)]
+    rw [qA, ← qA (backFace X p k)]
     rfl
 
 private theorem backFace_d_gt (X : CyclicAb) (p : Nat) :
@@ -1404,13 +1404,13 @@ private theorem backFace_d_gt (X : CyclicAb) (p : Nat) :
     · have hlt : r.val < p + k + 2 := by omega
       change abComp (abComp (backFace X p k) (X.d (p + k) ⟨p + k + 1, Nat.lt_succ_self _⟩))
         (X.d (p + k + 1) r) = _
-      rw [abComp_assoc]
+      rw [qA]
       have hd := X.d_d (p + k) ⟨r.val, hlt⟩ ⟨p + k + 2, Nat.lt_succ_self _⟩ (by dsimp; omega)
       dsimp only at hd
       have hhd : abComp (X.d (p + k) ⟨p + k + 1, Nat.lt_succ_self _⟩) (X.d (p + k + 1) r) =
           abComp (X.d (p + k) ⟨r.val, hlt⟩) (X.d (p + k + 1) ⟨p + k + 2, Nat.lt_succ_self _⟩) :=
         hd.symm
-      rw [hhd, ← abComp_assoc, ih ⟨r.val, hlt⟩ hr]; rfl
+      rw [hhd, ← qA, ih ⟨r.val, hlt⟩ hr]; rfl
 
 private theorem frontFace_d_le (Y : CyclicAb) (q : Nat) :
     ∀ (p : Nat) (i : Fin (q + p + 2)), i.val ≤ p →
@@ -1428,8 +1428,8 @@ private theorem frontFace_d_le (Y : CyclicAb) (q : Nat) :
       rw [hieq]; rfl
     · change abComp (abComp (frontFace Y q p) (Y.d (q + p) ⟨0, Nat.zero_lt_succ _⟩))
         (Y.d (q + p + 1) i) = _
-      rw [abComp_assoc, Y.d_d (q + p) ⟨0, Nat.zero_lt_succ _⟩ i (Nat.pos_of_ne_zero hi0),
-        ← abComp_assoc, ih ⟨i.val - 1, by omega⟩ (by dsimp; omega)]
+      rw [qA, Y.d_d (q + p) ⟨0, Nat.zero_lt_succ _⟩ i (Nat.pos_of_ne_zero hi0),
+        ← qA, ih ⟨i.val - 1, by omega⟩ (by dsimp; omega)]
       rfl
 
 private theorem d_frontFace_ge (Y : CyclicAb) (q : Nat) :
@@ -1441,26 +1441,26 @@ private theorem d_frontFace_ge (Y : CyclicAb) (q : Nat) :
   intro p
   induction p with
   | zero =>
-    intro j; simp [frontFace, abCast_rfl, abComp_id, abId_comp]
+    intro j; simp [frontFace, qB, qF, qE]
   | succ p ih =>
     intro j
     change abComp (Y.d q j)
       (abComp (frontFace Y (q + 1) p) (Y.d (q + 1 + p) ⟨0, Nat.zero_lt_succ _⟩)) = _
-    rw [← abComp_assoc, ih j, abComp_assoc, abComp_assoc]
+    rw [← qA, ih j, qA, qA]
     have hcast :
         abComp (abCast (F := Y.obj) (Nat.add_right_comm q 1 p))
           (Y.d (q + 1 + p) ⟨0, Nat.zero_lt_succ _⟩) =
         abComp (Y.d (q + p + 1) ⟨0, Nat.zero_lt_succ _⟩)
           (abCast (F := Y.obj) (Nat.add_right_comm q 1 (p + 1))) :=
-      abCast_natural (fun m => Y.d m ⟨0, Nat.zero_lt_succ _⟩) (Nat.add_right_comm q 1 p)
-    rw [hcast, ← abComp_assoc (Y.d (q + p) _)]
+      zH (fun m => Y.d m ⟨0, Nat.zero_lt_succ _⟩) (Nat.add_right_comm q 1 p)
+    rw [hcast, ← qA (Y.d (q + p) _)]
     have hd := Y.d_d (q + p) ⟨0, Nat.zero_lt_succ _⟩ ⟨p + 1 + j.val, by omega⟩ (by dsimp; omega)
     dsimp only at hd
     have hsub : p + 1 + j.val - 1 = p + j.val := by omega
     have hhd : abComp (Y.d (q + p) ⟨p + j.val, by omega⟩) (Y.d (q + p + 1) ⟨0, Nat.zero_lt_succ _⟩) =
         abComp (Y.d (q + p) ⟨0, Nat.zero_lt_succ _⟩) (Y.d (q + p + 1) ⟨p + 1 + j.val, by omega⟩) := by
       simpa only [hsub] using hd.symm
-    rw [hhd, abComp_assoc, ← abComp_assoc (frontFace Y q p)]
+    rw [hhd, qA, ← qA (frontFace Y q p)]
     rfl
 
 private theorem backFace_cast_eq (X : CyclicAb) (p : Nat) {k₁ k₂ n : Nat}
@@ -1473,7 +1473,7 @@ private theorem frontFace_cast_eq (Y : CyclicAb) {q₁ q₂ p n : Nat}
     (hq : q₁ = q₂) (h1 : n = q₁ + p) (h2 : n = q₂ + p) :
     abComp (abCast (F := Y.obj) hq) (abComp (frontFace Y q₁ p) (abCast (F := Y.obj) h1)) =
       abComp (frontFace Y q₂ p) (abCast (F := Y.obj) h2) := by
-  subst hq; rw [abCast_rfl, abId_comp]
+  subst hq; rw [qB, qE]
 
 private theorem d_backFace_last (X : CyclicAb) (p : Nat) :
     ∀ k : Nat,
@@ -1481,13 +1481,13 @@ private theorem d_backFace_last (X : CyclicAb) (p : Nat) :
         abComp (backFace X p (k + 1)) (abCast (F := X.obj) (Nat.add_right_comm p 1 k)) := by
   intro k
   induction k with
-  | zero => simp [backFace, abCast_rfl, abComp_id, abId_comp]
+  | zero => simp [backFace, qB, qF, qE]
   | succ k ih =>
     change abComp (X.d p ⟨p + 1, _⟩)
       (abComp (backFace X (p + 1) k) (X.d (p + 1 + k) ⟨p + 1 + k + 1, Nat.lt_succ_self _⟩)) = _
-    rw [← abComp_assoc, ih, abComp_assoc]
-    have hnat := abCast_natural (fun r => X.d r ⟨r + 1, Nat.lt_succ_self _⟩) (Nat.add_right_comm p 1 k)
-    rw [hnat, ← abComp_assoc]; rfl
+    rw [← qA, ih, qA]
+    have hnat := zH (fun r => X.d r ⟨r + 1, Nat.lt_succ_self _⟩) (Nat.add_right_comm p 1 k)
+    rw [hnat, ← qA]; rfl
 
 private theorem backFace_d_cast_le (X : CyclicAb) (p : Nat) {k₁ k₂ n : Nat}
     (hk : k₁ = k₂) (i : Fin (p + 1)) (hn : n = p + k₂) (hn1 : n + 1 = (p + 1) + k₁) :
@@ -1495,11 +1495,11 @@ private theorem backFace_d_cast_le (X : CyclicAb) (p : Nat) {k₁ k₂ n : Nat}
       abComp (abComp (backFace X p k₂) (abCast (F := X.obj) hn))
         (X.d n ⟨i.val, by omega⟩) := by
   subst hk; subst hn
-  rw [abCast_rfl, abComp_id, ← abComp_assoc]
+  rw [qB, qF, ← qA]
   have h1 := d_backFace_le X p k₁ i
   change abComp (abComp (X.d p ⟨i.val, Nat.lt_trans i.isLt (Nat.lt_succ_self _)⟩)
     (backFace X (p + 1) k₁)) (abCast (F := X.obj) hn1) = _
-  rw [h1, abComp_assoc, abComp_assoc, abCast_nat_comp, abCast_rfl, abComp_id]
+  rw [h1, qA, qA, qD, qB, qF]
 
 private theorem frontFace_d_cast_le (Y : CyclicAb) (p : Nat) {q₁ q₂ n : Nat}
     (hq : q₁ = q₂) (i : Fin (p + 1)) (hn : n = q₂ + p) (hn1 : n + 1 = q₁ + (p + 1)) :
@@ -1507,7 +1507,7 @@ private theorem frontFace_d_cast_le (Y : CyclicAb) (p : Nat) {q₁ q₂ n : Nat}
       abComp (abComp (frontFace Y q₂ p) (abCast (F := Y.obj) hn))
         (Y.d n ⟨i.val, by omega⟩) := by
   subst hq; subst hn
-  rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id, abCast_rfl, abComp_id]
+  rw [qB, qE, qB, qF, qB, qF]
   exact (frontFace_d_le Y q₁ p ⟨i.val, by omega⟩ (Nat.le_of_lt_succ i.isLt)).symm
 
 private theorem backFace_last_cast (X : CyclicAb) (p : Nat) {k₁ k₂ n : Nat}
@@ -1515,7 +1515,7 @@ private theorem backFace_last_cast (X : CyclicAb) (p : Nat) {k₁ k₂ n : Nat}
     abComp (X.d p ⟨p + 1, Nat.lt_succ_self _⟩) (abComp (backFace X (p + 1) k₁) (abCast (F := X.obj) hn1)) =
       abComp (backFace X p (k₂ + 1)) (abCast (F := X.obj) hn2) := by
   subst hk
-  rw [← abComp_assoc, d_backFace_last X p k₁, abComp_assoc, abCast_nat_comp]
+  rw [← qA, d_backFace_last X p k₁, qA, qD]
 
 private theorem frontFace_first_cast (Y : CyclicAb) (p : Nat) {q q1 n : Nat}
     (hq : q1 = q + 1) (hn1 : n + 1 = q1 + p) (hn2 : n + 1 = q + (p + 1)) :
@@ -1523,12 +1523,12 @@ private theorem frontFace_first_cast (Y : CyclicAb) (p : Nat) {q q1 n : Nat}
       (abComp (frontFace Y q1 p) (abCast (F := Y.obj) hn1)) =
       abComp (frontFace Y q (p + 1)) (abCast (F := Y.obj) hn2) := by
   subst hq
-  rw [abCast_rfl, abComp_id, ← abComp_assoc]
+  rw [qB, qF, ← qA]
   have hff : abComp (Y.d q ⟨0, Nat.zero_lt_succ _⟩) (frontFace Y (q + 1) p) =
       abComp (frontFace Y q (p + 1)) (abCast (F := Y.obj) (Nat.add_right_comm q 1 p)) := by
     have h := d_frontFace_ge Y q p ⟨0, Nat.zero_lt_succ _⟩
-    rw [h, ← abComp_assoc, frontFace_d_le Y q p ⟨p + 0, by omega⟩ (by dsimp; omega)]
-  rw [hff, abComp_assoc, abCast_nat_comp]
+    rw [h, ← qA, frontFace_d_le Y q p ⟨p + 0, by omega⟩ (by dsimp; omega)]
+  rw [hff, qA, qD]
 
 private theorem backFace_d_cast_gt (X : CyclicAb) (p : Nat) {k k1 n : Nat}
     (hk : k1 = k + 1) (j : Fin (k + 1)) (hn : n = p + k) (hn1 : n + 1 = p + k1) :
@@ -1536,7 +1536,7 @@ private theorem backFace_d_cast_gt (X : CyclicAb) (p : Nat) {k k1 n : Nat}
       abComp (abComp (backFace X p k) (abCast (F := X.obj) hn))
         (X.d n ⟨p + 1 + j.val, by omega⟩) := by
   subst hk; subst hn
-  rw [abCast_rfl, abComp_id, abCast_rfl, abComp_id]
+  rw [qB, qF, qB, qF]
   exact (backFace_d_gt X p k ⟨p + 1 + j.val, by omega⟩ (by dsimp; omega)).symm
 
 private theorem frontFace_d_cast_gt (Y : CyclicAb) (p : Nat) {q q1 n : Nat}
@@ -1546,21 +1546,21 @@ private theorem frontFace_d_cast_gt (Y : CyclicAb) (p : Nat) {q q1 n : Nat}
       abComp (abComp (frontFace Y q p) (abCast (F := Y.obj) hn))
         (Y.d n ⟨p + 1 + j.val, by omega⟩) := by
   subst hq; subst hn
-  rw [abCast_rfl, abComp_id, abCast_rfl, abComp_id, ← abComp_assoc,
-    d_frontFace_ge Y q p j.succ, abComp_assoc, abComp_assoc, abCast_nat_comp, abCast_rfl, abComp_id]
+  rw [qB, qF, qB, qF, ← qA,
+    d_frontFace_ge Y q p j.succ, qA, qA, qD, qB, qF]
   congr 1; congr 1; apply Fin.ext; simp [Fin.val_succ]; omega
 
 private theorem alexWhitney_comm_b (X Y : CyclicAb) (n : Nat) :
     abComp (totBdry X Y n) (alexWhitney X Y (n + 1)) =
       abComp (alexWhitney X Y n) (diagBdry X Y n) := by
   apply tot_hom_ext; intro p
-  rw [← abComp_assoc, ← abComp_assoc, totBdry_proj_eq, abAdd_comp, abComp_assoc, abComp_assoc]
+  rw [← qA, ← qA, zm, qN, qA, qA]
   unfold alexWhitney diagBdry diagD diagObj
-  rw [totProj_totMk, totProj_totMk, totProj_totMk]
+  rw [zV, zV, zV]
   dsimp only
-  rw [abComp_finSum, abFinSum_split_at (n + 2) (p.val + 1) (by omega : p.val + 1 ≤ n + 2)]
-  rw [abTensorMap_comp, abSign_comp, abTensorMap_comp, abId_comp]
-  simp only [abComp_sign]
+  rw [qI, abFinSum_split_at (n + 2) (p.val + 1) (by omega : p.val + 1 ≤ n + 2)]
+  rw [qH, qR, qH, qE]
+  simp only [qK]
   have hL1 :
       abTensorMap
         (abComp (cyclicBdry X p.val)
@@ -1582,16 +1582,16 @@ private theorem alexWhitney_comm_b (X Y : CyclicAb) (n : Nat) :
             (abComp (backFace X p.val (n - p.val + 1)) (abCast (F := X.obj) (by omega : n + 1 = p.val + (n - p.val + 1))))
             (abComp (frontFace Y (n - p.val) (p.val + 1)) (abCast (F := Y.obj) (by omega : n + 1 = (n - p.val) + (p.val + 1)))))) := by
     unfold cyclicBdry
-    rw [abFinSum_comp, abTensorMap_finSum_left]
+    rw [qc, abTensorMap_finSum_left]
     change abAdd (abFinSum (p.val + 1) _) _ = _
     congr 1
-    · apply abFinSum_ext; intro i; dsimp only
-      rw [abSign_comp, abTensorMap_sign_left, abTensorMap_comp]
+    · apply qC; intro i; dsimp only
+      rw [qR, abTensorMap_sign_left, qH]
       congr 1
       apply congrArg₂ abTensorMap
       · exact backFace_d_cast_le X p.val (Nat.succ_sub_succ_eq_sub n p.val) i _ _
       · exact frontFace_d_cast_le Y p.val (Nat.succ_sub_succ_eq_sub n p.val) i _ _
-    · dsimp only; rw [abSign_comp, abTensorMap_sign_left]
+    · dsimp only; rw [qR, abTensorMap_sign_left]
       congr 1
       apply congrArg₂ abTensorMap
       · exact backFace_last_cast X p.val (Nat.succ_sub_succ_eq_sub n p.val) _ _
@@ -1617,26 +1617,26 @@ private theorem alexWhitney_comm_b (X Y : CyclicAb) (n : Nat) :
             (abTensorMap (X.d n ⟨p.val + 1 + j.val, by omega⟩)
               (Y.d n ⟨p.val + 1 + j.val, by omega⟩))))) := by
     unfold cyclicBdry
-    rw [abFinSum_comp, abFinSum_comp, abFinSum_succ_first, abTensorMap_add_right, abSign_add_hom]
+    rw [qc, qc, qP, zd, qj]
     congr 1
     · congr 1
       apply congrArg₂ abTensorMap
       · exact backFace_cast_eq X p.val (Nat.succ_sub (Nat.le_of_lt_succ p.isLt)) _ _
-      · dsimp only; rw [abSign_zero]
+      · dsimp only; rw [qa]
         exact frontFace_first_cast Y p.val (Nat.succ_sub (Nat.le_of_lt_succ p.isLt)) _ _
     · rw [abTensorMap_finSum_right, abFinSum_sign]
       have hrem : n - p.val + 1 = n + 2 - (p.val + 1) := by omega
-      exact abFinSum_congr hrem _ _ (fun j => by
+      exact zc hrem _ _ (fun j => by
         dsimp only
-        rw [abSign_comp, abSign_comp, abTensorMap_sign_right, ← abSign_add, abTensorMap_comp]
+        rw [qR, qR, abTensorMap_sign_right, ← zJ, qH]
         have hpar : p.val + j.succ.val = p.val + 1 + j.val := by simp [Fin.val_succ]; omega
         rw [hpar]
         congr 1
         apply congrArg₂ abTensorMap
         · exact backFace_d_cast_gt X p.val (Nat.succ_sub (Nat.le_of_lt_succ p.isLt)) j _ _
         · exact frontFace_d_cast_gt Y p.val (Nat.succ_sub (Nat.le_of_lt_succ p.isLt)) j _ _)
-  rw [hL1, hL2, abAdd_assoc, ← abAdd_assoc (abSign (p.val + 1) _),
-    abSign_succ p.val, abNeg_add_cancel, abZero_add]
+  rw [hL1, hL2, qS, ← qS (abSign (p.val + 1) _),
+    qq p.val, qh, qQ]
 
 /-!
 ### Section 3b: Free Abelian Group of a Cyclic Set & Explicit Failure of `AW ∘ B_× = B_⊗ ∘ AW`
@@ -1680,24 +1680,24 @@ private def freeAb (α : Type) : Ab where
 private def freeOf {α : Type} (a : α) : (freeAb α).carrier :=
   Quot.mk (FreeRel α) (.of a)
 
-private def freeLiftExpr {α : Type} {C : Ab} (f : α → C.carrier) : FreeExpr α → C.carrier
+private def ze {α : Type} {C : Ab} (f : α → C.carrier) : FreeExpr α → C.carrier
   | .zero => C.zero
   | .of a => f a
-  | .add x y => C.add (freeLiftExpr f x) (freeLiftExpr f y)
-  | .neg x => C.neg (freeLiftExpr f x)
+  | .add x y => C.add (ze f x) (ze f y)
+  | .neg x => C.neg (ze f x)
 
 private def freeLift {α : Type} {C : Ab} (f : α → C.carrier) : AbHom (freeAb α) C where
   toFun :=
-    let rec sound : ∀ {x y : FreeExpr α}, FreeRel α x y → freeLiftExpr f x = freeLiftExpr f y
+    let rec sound : ∀ {x y : FreeExpr α}, FreeRel α x y → ze f x = ze f y
       | _, _, .add_assoc _ _ _ => C.add_assoc _ _ _
       | _, _, .zero_add _ => C.zero_add _
       | _, _, .add_zero _ => C.add_zero _
       | _, _, .add_comm _ _ => C.add_comm _ _
       | _, _, .neg_add _ => C.neg_add_cancel _
-      | _, _, .add_congr_l y h => congrArg (fun u => C.add u (freeLiftExpr f y)) (sound h)
-      | _, _, .add_congr_r x h => congrArg (C.add (freeLiftExpr f x)) (sound h)
+      | _, _, .add_congr_l y h => congrArg (fun u => C.add u (ze f y)) (sound h)
+      | _, _, .add_congr_r x h => congrArg (C.add (ze f x)) (sound h)
       | _, _, .neg_congr h => congrArg C.neg (sound h)
-    Quot.lift (freeLiftExpr f) (fun _ _ h => sound h)
+    Quot.lift (ze f) (fun _ _ h => sound h)
   map_zero := rfl
   map_add := Quot.ind (fun _ => Quot.ind (fun _ => rfl))
 
@@ -1716,7 +1716,7 @@ private theorem abHom_neg {A B : Ab} (f : AbHom A B) (x : A.carrier) :
     _ = B.add B.zero (B.neg (f.toFun x)) := by rw [h1]
     _ = B.neg (f.toFun x) := B.zero_add _
 
-private theorem freeAb_hom_ext {α : Type} {C : Ab} {f g : AbHom (freeAb α) C}
+private theorem qm {α : Type} {C : Ab} {f g : AbHom (freeAb α) C}
     (h : ∀ a : α, f.toFun (freeOf a) = g.toFun (freeOf a)) : f = g := by
   apply AbHom.ext
   refine Quot.ind (fun e => ?_)
@@ -1732,11 +1732,11 @@ private theorem freeAb_hom_ext {α : Type} {C : Ab} {f g : AbHom (freeAb α) C}
     exact (abHom_neg f qx).trans ((congrArg C.neg ihx).trans (abHom_neg g qx).symm)
 
 private theorem freeMap_id (α : Type) : freeMap (fun x : α => x) = abId (freeAb α) := by
-  apply freeAb_hom_ext; intro _; rfl
+  apply qm; intro _; rfl
 
-private theorem freeMap_comp {α β γ : Type} (g : β → γ) (f : α → β) :
+private theorem qg {α β γ : Type} (g : β → γ) (f : α → β) :
     abComp (freeMap g) (freeMap f) = freeMap (fun a => g (f a)) := by
-  apply freeAb_hom_ext; intro _; rfl
+  apply qm; intro _; rfl
 
 private def fnIter {α : Type} (f : α → α) : Nat → α → α
   | 0, x => x
@@ -1747,8 +1747,8 @@ private theorem freeMap_iter {α : Type} (f : α → α) :
   | 0 => (freeMap_id α).symm
   | k + 1 => by
     change abComp (freeMap f) (abIter (freeMap f) k) = _
-    rw [freeMap_iter f k, freeMap_comp]
-    apply freeAb_hom_ext; intro a; rfl
+    rw [freeMap_iter f k, qg]
+    apply qm; intro a; rfl
 
 private def abInt : Ab where
   carrier := Int
@@ -1805,7 +1805,7 @@ private theorem bnT_iter (n : Nat) :
     · rw [dif_neg hk, ih (by omega)]
       apply congrArg w; apply Fin.ext; dsimp; split_ifs <;> omega
 
-private theorem fin_arg_eq {m : Nat} (w : Fin m → Bool) {a b : Nat}
+private theorem qu {m : Nat} (w : Fin m → Bool) {a b : Nat}
     (ha : a < m) (hb : b < m) (h : a = b) : w ⟨a, ha⟩ = w ⟨b, hb⟩ :=
   congrArg w (Fin.ext h)
 
@@ -1826,8 +1826,8 @@ private theorem bn_d_d (n : Nat) (i : Fin (n + 2)) (j : Fin (n + 3)) (hij : i.va
           dif_pos (by omega : (0 : Nat) < i.val), dite_true]
         rw [Bool.xor_assoc]
         congr 1
-        · exact fin_arg_eq w _ _ (by omega)
-        · congr 1 <;> exact fin_arg_eq w _ _ (by omega)
+        · exact qu w _ _ (by omega)
+        · congr 1 <;> exact qu w _ _ (by omega)
       · simp only [dif_neg hk0, dif_pos (by omega : k.val < i.val)]
     · simp only [dif_neg hi]
       by_cases hk0 : k.val = 0
@@ -1838,7 +1838,7 @@ private theorem bn_d_d (n : Nat) (i : Fin (n + 2)) (j : Fin (n + 3)) (hij : i.va
             dif_neg (by omega : ¬ n + 1 < i.val), dif_neg (by omega : ¬ n + 1 = i.val),
             dif_neg (by omega : ¬ (0 : Nat) < i.val), dif_pos hi0.symm]
           rw [Bool.xor_assoc]
-          congr 1; congr 1; exact fin_arg_eq w _ _ (by omega)
+          congr 1; congr 1; exact qu w _ _ (by omega)
         · simp only [dif_pos (by omega : k.val < i.val),
             dif_neg (by omega : ¬ n + 1 < i.val), dif_neg (by omega : ¬ n + 1 = i.val),
             dif_pos (by omega : (0 : Nat) < i.val)]
@@ -1865,7 +1865,7 @@ private theorem bn_d_d (n : Nat) (i : Fin (n + 2)) (j : Fin (n + 3)) (hij : i.va
             dif_neg (by omega : ¬ j.val - 1 < i.val), dif_pos (by omega : j.val - 1 = i.val),
             dif_neg (by omega : ¬ j.val - 1 + 1 < i.val), dif_neg (by omega : ¬ j.val - 1 + 1 = i.val)]
           rw [Bool.xor_assoc]
-          congr 1; congr 1 <;> exact fin_arg_eq w _ _ (by omega)
+          congr 1; congr 1 <;> exact qu w _ _ (by omega)
         · simp only [dif_pos (by omega : k.val < j.val - 1),
             dif_pos (by omega : i.val < j.val), dif_pos (by omega : i.val + 1 < j.val)]
       · simp only [dif_neg hki, dif_neg hke]
@@ -1876,7 +1876,7 @@ private theorem bn_d_d (n : Nat) (i : Fin (n + 2)) (j : Fin (n + 3)) (hij : i.va
               dif_neg (by omega : ¬ k.val + 1 < j.val), dif_pos (by omega : k.val + 1 = j.val),
               dif_neg (by omega : ¬ j.val - 1 < i.val), dif_neg (by omega : ¬ j.val - 1 = i.val),
               dif_neg (by omega : ¬ j.val - 1 + 1 < i.val), dif_neg (by omega : ¬ j.val - 1 + 1 = i.val)]
-            congr 1 <;> exact fin_arg_eq w _ _ (by omega)
+            congr 1 <;> exact qu w _ _ (by omega)
           · simp only [dif_neg hkj, dif_neg hkje,
               dif_neg (by omega : ¬ k.val + 1 < j.val), dif_neg (by omega : ¬ k.val + 1 = j.val),
               dif_neg (by omega : ¬ k.val + 1 < i.val), dif_neg (by omega : ¬ k.val + 1 = i.val)]
@@ -1920,7 +1920,7 @@ private theorem bn_d_s_lt (m : Nat) (i : Fin (m + 3)) (j : Fin (m + 2)) (hij : i
         · simp only [dif_neg h3, dif_neg (by omega : ¬ k.val = j.val - 1 + 1),
             dif_neg (by omega : ¬ k.val + 1 ≤ j.val), dif_neg (by omega : ¬ k.val + 1 = j.val + 1),
             dif_neg (by omega : ¬ k.val - 1 < i.val), dif_neg (by omega : ¬ k.val - 1 = i.val)]
-          exact fin_arg_eq w _ _ (by omega)
+          exact qu w _ _ (by omega)
 
 private theorem bn_d_s_gt (m : Nat) (i : Fin (m + 3)) (j : Fin (m + 2)) (hij : j.val + 1 < i.val)
     (w : bnObj (m + 1)) (k : Fin (m + 2)) :
@@ -1953,11 +1953,11 @@ private theorem bn_d_s_gt (m : Nat) (i : Fin (m + 3)) (j : Fin (m + 2)) (hij : j
               dif_neg (by omega : ¬ i.val ≤ j.val), dif_neg (by omega : ¬ i.val = j.val + 1),
               dif_neg (by omega : ¬ i.val + 1 ≤ j.val), dif_neg (by omega : ¬ i.val + 1 = j.val + 1),
               dif_neg (by omega : ¬ k.val - 1 < i.val - 1), dif_pos (by omega : k.val - 1 = i.val - 1)]
-            congr 1 <;> exact fin_arg_eq w _ _ (by omega)
+            congr 1 <;> exact qu w _ _ (by omega)
           · simp only [dif_neg hki, dif_neg hke,
               dif_neg (by omega : ¬ k.val + 1 ≤ j.val), dif_neg (by omega : ¬ k.val + 1 = j.val + 1),
               dif_neg (by omega : ¬ k.val - 1 < i.val - 1), dif_neg (by omega : ¬ k.val - 1 = i.val - 1)]
-            exact fin_arg_eq w _ _ (by omega)
+            exact qu w _ _ (by omega)
 
 private theorem bn_s_succ_t (n : Nat) (i : Fin n) (w : bnObj n) (k : Fin (n + 2)) :
     bnS n ⟨i.val + 1, by omega⟩ (bnT n w) k = bnT (n + 1) (bnS n ⟨i.val, by omega⟩ w) k := by
@@ -1965,7 +1965,7 @@ private theorem bn_s_succ_t (n : Nat) (i : Fin n) (w : bnObj n) (k : Fin (n + 2)
   by_cases hk0 : k.val = 0
   · simp only [dif_pos (by omega : k.val ≤ i.val + 1), dif_pos hk0,
       dif_neg (by omega : ¬ n + 1 ≤ i.val), dif_neg (by omega : ¬ n + 1 = i.val + 1)]
-    exact fin_arg_eq w _ _ (by omega)
+    exact qu w _ _ (by omega)
   · simp only [dif_neg hk0]
     by_cases h1 : k.val ≤ i.val + 1
     · simp only [dif_pos h1, dif_pos (by omega : k.val - 1 ≤ i.val)]
@@ -1976,29 +1976,29 @@ private theorem bn_s_succ_t (n : Nat) (i : Fin n) (w : bnObj n) (k : Fin (n + 2)
           dif_neg (by omega : ¬ k.val - 1 = 0),
           dif_neg (by omega : ¬ k.val - 1 ≤ i.val), dif_neg (by omega : ¬ k.val - 1 = i.val + 1)]
 
-private def boolNerveCyclic : CyclicAb where
+private def qL : CyclicAb where
   obj n := freeAb (bnObj n)
   d n i := freeMap (bnD n i)
   s n i := freeMap (bnS n i)
   t n := freeMap (bnT n)
   d_d n i j hij := by
-    rw [freeMap_comp, freeMap_comp]
-    apply freeAb_hom_ext; intro w; apply congrArg freeOf; funext k
+    rw [qg, qg]
+    apply qm; intro w; apply congrArg freeOf; funext k
     exact bn_d_d n i j hij w k
   s_s n i j hij := by
-    rw [freeMap_comp, freeMap_comp]
-    apply freeAb_hom_ext; intro w; apply congrArg freeOf; funext k
+    rw [qg, qg]
+    apply qm; intro w; apply congrArg freeOf; funext k
     exact bn_s_s n i j hij w k
   d_s_lt n i j hij := by
     cases n with
     | zero => exact False.elim (by omega)
     | succ m =>
-      dsimp only; rw [freeMap_comp, freeMap_comp]
-      apply freeAb_hom_ext; intro w; apply congrArg freeOf; funext k
+      dsimp only; rw [qg, qg]
+      apply qm; intro w; apply congrArg freeOf; funext k
       exact bn_d_s_lt m i j hij w k
   d_s_eq n j := by
-    rw [freeMap_comp]
-    apply freeAb_hom_ext; intro w; apply congrArg freeOf; funext k
+    rw [qg]
+    apply qm; intro w; apply congrArg freeOf; funext k
     dsimp only [bnD, bnS]
     simp only [dif_neg (by omega : j.val ≠ n + 1)]
     by_cases h1 : k.val < j.val
@@ -2006,20 +2006,20 @@ private def boolNerveCyclic : CyclicAb where
     · by_cases h2 : k.val = j.val
       · simp only [dif_neg h1, dif_pos h2, dif_pos (by omega : j.val ≤ j.val),
           dif_neg (by omega : ¬ j.val + 1 ≤ j.val), dite_true, Bool.xor_false]
-        exact fin_arg_eq w _ _ (by omega)
+        exact qu w _ _ (by omega)
       · simp only [dif_neg h1, dif_neg h2, dif_neg (by omega : ¬ k.val + 1 ≤ j.val),
           dif_neg (by omega : ¬ k.val + 1 = j.val + 1)]
-        exact fin_arg_eq w _ _ (by omega)
+        exact qu w _ _ (by omega)
   d_s_succ n j := by
-    rw [freeMap_comp]
-    apply freeAb_hom_ext; intro w; apply congrArg freeOf; funext k
+    rw [qg]
+    apply qm; intro w; apply congrArg freeOf; funext k
     dsimp only [bnD, bnS]
     by_cases hj : j.val = n
     · simp only [dif_pos (by omega : j.val + 1 = n + 1)]
       by_cases hk0 : k.val = 0
       · simp only [dif_pos hk0, dif_neg (by omega : ¬ n + 1 ≤ j.val),
           dif_pos (by omega : n + 1 = j.val + 1), dif_pos (by omega : (0 : Nat) ≤ j.val), Bool.false_xor]
-        exact fin_arg_eq w _ _ (by omega)
+        exact qu w _ _ (by omega)
       · simp only [dif_neg hk0, dif_pos (by omega : k.val ≤ j.val)]
     · simp only [dif_neg (by omega : j.val + 1 ≠ n + 1)]
       by_cases h1 : k.val < j.val + 1
@@ -2028,41 +2028,41 @@ private def boolNerveCyclic : CyclicAb where
         · simp only [dif_neg h1, dif_pos h2, dif_neg (by omega : ¬ j.val + 1 ≤ j.val),
             dite_true, dif_neg (by omega : ¬ j.val + 1 + 1 ≤ j.val),
             dif_neg (by omega : ¬ j.val + 1 + 1 = j.val + 1), Bool.false_xor]
-          exact fin_arg_eq w _ _ (by omega)
+          exact qu w _ _ (by omega)
         · simp only [dif_neg h1, dif_neg h2, dif_neg (by omega : ¬ k.val + 1 ≤ j.val),
             dif_neg (by omega : ¬ k.val + 1 = j.val + 1)]
-          exact fin_arg_eq w _ _ (by omega)
+          exact qu w _ _ (by omega)
   d_s_gt n i j hij := by
     cases n with
     | zero => exact False.elim (by omega)
     | succ m =>
-      dsimp only; rw [freeMap_comp, freeMap_comp]
-      apply freeAb_hom_ext; intro w; apply congrArg freeOf; funext k
+      dsimp only; rw [qg, qg]
+      apply qm; intro w; apply congrArg freeOf; funext k
       exact bn_d_s_gt m i j hij w k
   t_pow n := by
     rw [freeMap_iter]
-    apply freeAb_hom_ext; intro w; apply congrArg freeOf; funext k
+    apply qm; intro w; apply congrArg freeOf; funext k
     rw [bnT_iter n (n + 1) (Nat.le_refl _)]
     apply congrArg w; apply Fin.ext; dsimp; rw [if_pos k.isLt]; omega
   d_zero_t n := by
-    rw [freeMap_comp]
-    apply freeAb_hom_ext; intro w; apply congrArg freeOf; funext k
+    rw [qg]
+    apply qm; intro w; apply congrArg freeOf; funext k
     dsimp only [bnD, bnT]
     simp only [dif_neg (by omega : (0 : Nat) ≠ n + 1), dite_true]
     by_cases hk0 : k.val = 0
     · simp only [dif_neg (by omega : ¬ k.val < 0), dif_pos hk0, dif_neg (Nat.succ_ne_zero 0)]
     · simp only [dif_neg (by omega : ¬ k.val < 0), dif_neg hk0, dif_neg (Nat.succ_ne_zero k.val)]
-      exact fin_arg_eq w _ _ (by omega)
+      exact qu w _ _ (by omega)
   d_succ_t n i := by
-    rw [freeMap_comp, freeMap_comp]
-    apply freeAb_hom_ext; intro w; apply congrArg freeOf; funext k
+    rw [qg, qg]
+    apply qm; intro w; apply congrArg freeOf; funext k
     dsimp only [bnD, bnT]
     by_cases hi : i.val = n
     · simp only [dif_pos (by omega : i.val + 1 = n + 1), dif_neg (by omega : i.val ≠ n + 1)]
       by_cases hk0 : k.val = 0
       · simp only [dif_pos hk0, dif_neg (Nat.succ_ne_zero n), dite_true,
           dif_neg (by omega : ¬ n < i.val), dif_pos hi.symm]
-        congr 1 <;> exact fin_arg_eq w _ _ (by omega)
+        congr 1 <;> exact qu w _ _ (by omega)
       · simp only [dif_neg hk0, dif_pos (by omega : k.val - 1 < i.val)]
     · simp only [dif_neg (by omega : i.val + 1 ≠ n + 1), dif_neg (by omega : i.val ≠ n + 1)]
       by_cases hk0 : k.val = 0
@@ -2078,78 +2078,78 @@ private def boolNerveCyclic : CyclicAb where
             congr 1
           · simp only [dif_neg hki, dif_neg hke, dif_neg (Nat.succ_ne_zero k.val),
               dif_neg (by omega : ¬ k.val - 1 < i.val), dif_neg (by omega : ¬ k.val - 1 = i.val)]
-            exact fin_arg_eq w _ _ (by omega)
+            exact qu w _ _ (by omega)
   s_zero_t n := by
-    rw [freeMap_comp, freeMap_comp, freeMap_comp]
-    apply freeAb_hom_ext; intro w; apply congrArg freeOf; funext k
+    rw [qg, qg, qg]
+    apply qm; intro w; apply congrArg freeOf; funext k
     dsimp only [bnS, bnT]
     by_cases hk0 : k.val = 0
     · simp only [dif_pos (by omega : k.val ≤ 0), dif_pos hk0,
         dif_neg (Nat.succ_ne_zero n), dif_pos (by omega : n + 1 - 1 ≤ n)]
-      exact fin_arg_eq w _ _ (by omega)
+      exact qu w _ _ (by omega)
     · by_cases hk1 : k.val = 1
       · simp only [dif_neg (by omega : ¬ k.val ≤ 0), dif_pos (by omega : k.val = 0 + 1), dif_neg hk0,
           dif_pos (by omega : k.val - 1 = 0), dif_neg (by omega : ¬ n + 1 ≤ n), dite_true]
       · simp only [dif_neg (by omega : ¬ k.val ≤ 0), dif_neg (by omega : ¬ k.val = 0 + 1), dif_neg hk0,
           dif_neg (by omega : ¬ k.val - 1 = 0), dif_pos (by omega : k.val - 1 - 1 ≤ n)]
   s_succ_t n i := by
-    rw [freeMap_comp, freeMap_comp]
-    apply freeAb_hom_ext; intro w; apply congrArg freeOf; funext k
+    rw [qg, qg]
+    apply qm; intro w; apply congrArg freeOf; funext k
     exact bn_s_succ_t n i w k
 
-private def bnElem01 : bnObj 1 := fun k => if k.val = 0 then false else true
+private def zb : bnObj 1 := fun k => if k.val = 0 then false else true
 private def bnElem10 : bnObj 1 := fun k => if k.val = 0 then true else false
 
-private def bnEval (target : bnObj 1) : AbHom (boolNerveCyclic.obj 1) abInt :=
+private def bnEval (target : bnObj 1) : AbHom (qL.obj 1) abInt :=
   freeLift (fun w =>
     if (w ⟨0, Nat.zero_lt_succ 1⟩ == target ⟨0, Nat.zero_lt_succ 1⟩) &&
        (w ⟨1, Nat.lt_succ_self 1⟩ == target ⟨1, Nat.lt_succ_self 1⟩)
     then (1 : Int) else (0 : Int))
 
 private def bnPairEval :
-    AbHom (AbTensor (boolNerveCyclic.obj 1) (boolNerveCyclic.obj 1)) abInt :=
-  abTensorLift (fun a b => Int.mul ((bnEval bnElem10).toFun a) ((bnEval bnElem01).toFun b))
+    AbHom (AbTensor (qL.obj 1) (qL.obj 1)) abInt :=
+  abTensorLift (fun a b => Int.mul ((bnEval bnElem10).toFun a) ((bnEval zb).toFun b))
     (fun b => by
-      change Int.mul ((bnEval bnElem10).toFun (boolNerveCyclic.obj 1).zero) _ = 0
+      change Int.mul ((bnEval bnElem10).toFun (qL.obj 1).zero) _ = 0
       rw [(bnEval bnElem10).map_zero]; exact Int.zero_mul _)
     (fun a => by
-      change Int.mul _ ((bnEval bnElem01).toFun (boolNerveCyclic.obj 1).zero) = 0
-      rw [(bnEval bnElem01).map_zero]; exact Int.mul_zero _)
+      change Int.mul _ ((bnEval zb).toFun (qL.obj 1).zero) = 0
+      rw [(bnEval zb).map_zero]; exact Int.mul_zero _)
     (fun a₁ a₂ b => by
-      change Int.mul ((bnEval bnElem10).toFun ((boolNerveCyclic.obj 1).add a₁ a₂)) _ = _
+      change Int.mul ((bnEval bnElem10).toFun ((qL.obj 1).add a₁ a₂)) _ = _
       rw [(bnEval bnElem10).map_add]; exact Int.add_mul _ _ _)
     (fun a b₁ b₂ => by
-      change Int.mul _ ((bnEval bnElem01).toFun ((boolNerveCyclic.obj 1).add b₁ b₂)) = _
-      rw [(bnEval bnElem01).map_add]; exact Int.mul_add _ _ _)
+      change Int.mul _ ((bnEval zb).toFun ((qL.obj 1).add b₁ b₂)) = _
+      rw [(bnEval zb).map_add]; exact Int.mul_add _ _ _)
 
 private def bnPairEvalInt
-    (x : (AbTensor (boolNerveCyclic.obj 1) (boolNerveCyclic.obj 1)).carrier) : Int :=
+    (x : (AbTensor (qL.obj 1) (qL.obj 1)).carrier) : Int :=
   bnPairEval.toFun x
 
 private theorem alexWhitney_not_comm_B :
     ∃ (X Y : CyclicAb) (z : (diagObj X Y 1).carrier),
       (alexWhitney X Y 2).toFun ((diagConnes X Y 1).toFun z) ≠
         (totConnes X Y 1).toFun ((alexWhitney X Y 1).toFun z) := by
-  refine ⟨boolNerveCyclic, boolNerveCyclic, abTmul (freeOf bnElem01) (freeOf bnElem01), ?_⟩
+  refine ⟨qL, qL, abTmul (freeOf zb) (freeOf zb), ?_⟩
   intro h
-  have h1 : bnPairEvalInt ((totProj boolNerveCyclic boolNerveCyclic 2 ⟨1, by omega⟩).toFun
-      ((alexWhitney boolNerveCyclic boolNerveCyclic 2).toFun
-        ((diagConnes boolNerveCyclic boolNerveCyclic 1).toFun
-          (abTmul (freeOf bnElem01) (freeOf bnElem01))))) =
-      bnPairEvalInt ((totProj boolNerveCyclic boolNerveCyclic 2 ⟨1, by omega⟩).toFun
-        ((totConnes boolNerveCyclic boolNerveCyclic 1).toFun
-          ((alexWhitney boolNerveCyclic boolNerveCyclic 1).toFun
-            (abTmul (freeOf bnElem01) (freeOf bnElem01))))) :=
-    congrArg (fun u => bnPairEvalInt ((totProj boolNerveCyclic boolNerveCyclic 2 ⟨1, by omega⟩).toFun u)) h
-  have hLHS : bnPairEvalInt ((totProj boolNerveCyclic boolNerveCyclic 2 ⟨1, by omega⟩).toFun
-      ((alexWhitney boolNerveCyclic boolNerveCyclic 2).toFun
-        ((diagConnes boolNerveCyclic boolNerveCyclic 1).toFun
-          (abTmul (freeOf bnElem01) (freeOf bnElem01))))) = 2 := by
+  have h1 : bnPairEvalInt ((totProj qL qL 2 ⟨1, by omega⟩).toFun
+      ((alexWhitney qL qL 2).toFun
+        ((diagConnes qL qL 1).toFun
+          (abTmul (freeOf zb) (freeOf zb))))) =
+      bnPairEvalInt ((totProj qL qL 2 ⟨1, by omega⟩).toFun
+        ((totConnes qL qL 1).toFun
+          ((alexWhitney qL qL 1).toFun
+            (abTmul (freeOf zb) (freeOf zb))))) :=
+    congrArg (fun u => bnPairEvalInt ((totProj qL qL 2 ⟨1, by omega⟩).toFun u)) h
+  have hLHS : bnPairEvalInt ((totProj qL qL 2 ⟨1, by omega⟩).toFun
+      ((alexWhitney qL qL 2).toFun
+        ((diagConnes qL qL 1).toFun
+          (abTmul (freeOf zb) (freeOf zb))))) = 2 := by
     rfl
-  have hRHS : bnPairEvalInt ((totProj boolNerveCyclic boolNerveCyclic 2 ⟨1, by omega⟩).toFun
-      ((totConnes boolNerveCyclic boolNerveCyclic 1).toFun
-        ((alexWhitney boolNerveCyclic boolNerveCyclic 1).toFun
-          (abTmul (freeOf bnElem01) (freeOf bnElem01))))) = 1 := by
+  have hRHS : bnPairEvalInt ((totProj qL qL 2 ⟨1, by omega⟩).toFun
+      ((totConnes qL qL 1).toFun
+        ((alexWhitney qL qL 1).toFun
+          (abTmul (freeOf zb) (freeOf zb))))) = 1 := by
     rfl
   rw [hLHS, hRHS] at h1
   omega
@@ -2158,7 +2158,7 @@ private theorem alexWhitney_not_comm_B :
 ## Section 4: Pillar 3 — Explicit Homological Perturbation & Bauval `A_∞` Extension
 -/
 
-private def seriesZero (M N : MixedComplex) : SeriesMap M N :=
+private def zG (M N : MixedComplex) : SeriesMap M N :=
   fun k n => abZero (M.obj n) (N.obj (n + 2 * k))
 
 private def seriesAdd {M N : MixedComplex} (f g : SeriesMap M N) : SeriesMap M N :=
@@ -2167,28 +2167,28 @@ private def seriesAdd {M N : MixedComplex} (f g : SeriesMap M N) : SeriesMap M N
 private def seriesNeg {M N : MixedComplex} (f : SeriesMap M N) : SeriesMap M N :=
   fun k n => abNeg (f k n)
 
-private def seriesSub {M N : MixedComplex} (f g : SeriesMap M N) : SeriesMap M N :=
+private def qf {M N : MixedComplex} (f g : SeriesMap M N) : SeriesMap M N :=
   fun k n => abSub (f k n) (g k n)
 
-private def seriesHomZero (M N : MixedComplex) : SeriesHomotopy M N :=
+private def zA (M N : MixedComplex) : SeriesHomotopy M N :=
   fun k n => abZero (M.obj n) (N.obj (n + 2 * k + 1))
 
 private def seriesHomAdd {M N : MixedComplex} (H₁ H₂ : SeriesHomotopy M N) : SeriesHomotopy M N :=
   fun k n => abAdd (H₁ k n) (H₂ k n)
 
-private theorem seriesMap_ext {M N : MixedComplex} {f g : SeriesMap M N}
+private theorem qz {M N : MixedComplex} {f g : SeriesMap M N}
     (h : ∀ k n, f k n = g k n) : f = g :=
   funext (fun k => funext (fun n => h k n))
 
-private theorem abFinSum_zero_fn {A B : Ab} (m : Nat) :
+private theorem zY {A B : Ab} (m : Nat) :
     abFinSum m (fun _ : Fin m => abZero A B) = abZero A B := by
   induction m with
   | zero => rfl
   | succ m ih =>
     change abAdd (abFinSum m (fun _ => abZero A B)) (abZero A B) = _
-    rw [ih, abAdd_zero]
+    rw [ih, qM]
 
-private theorem abFinSum_single {A B : Ab} (m : Nat) (g : Fin m → AbHom A B) (i₀ : Fin m)
+private theorem zR {A B : Ab} (m : Nat) (g : Fin m → AbHom A B) (i₀ : Fin m)
     (hz : ∀ i : Fin m, i ≠ i₀ → g i = abZero A B) :
     abFinSum m g = g i₀ := by
   induction m with
@@ -2201,21 +2201,21 @@ private theorem abFinSum_single {A B : Ab} (m : Nat) (g : Fin m → AbHom A B) (
       have hpre : abFinSum m (fun i => g i.castSucc) = abZero A B := by
         have heq : (fun i : Fin m => g i.castSucc) = (fun _ => abZero A B) := by
           funext i; apply hz; intro heq; have := congrArg Fin.val heq; dsimp at this; omega
-        rw [heq, abFinSum_zero_fn]
-      rw [hpre, abZero_add]
+        rw [heq, zY]
+      rw [hpre, qQ]
     · have hlt : i₀.val < m := by omega
       have hlast0 : g ⟨m, Nat.lt_succ_self m⟩ = abZero A B := by
         apply hz; intro heq; exact hlast (congrArg Fin.val heq).symm
-      rw [hlast0, abAdd_zero]
+      rw [hlast0, qM]
       have hih := ih (fun i => g i.castSucc) ⟨i₀.val, hlt⟩ (fun i hne => by
         apply hz; intro heq; apply hne; apply Fin.ext; exact congrArg (fun x : Fin (m + 1) => x.val) heq)
       exact hih
 
-private theorem abFinSum_sub {A B : Ab} (m : Nat) (f g : Fin m → AbHom A B) :
+private theorem zL {A B : Ab} (m : Nat) (f g : Fin m → AbHom A B) :
     abFinSum m (fun i => abSub (f i) (g i)) = abSub (abFinSum m f) (abFinSum m g) := by
-  unfold abSub; rw [abFinSum_add, abFinSum_neg]
+  unfold abSub; rw [qY, abFinSum_neg]
 
-private theorem abFinSum_tri_swap {A B : Ab} (k : Nat)
+private theorem zP {A B : Ab} (k : Nat)
     (F : (a b : Nat) → a + b ≤ k → AbHom A B) :
     abFinSum (k + 1) (fun j =>
       abFinSum (k - j.val + 1) (fun r => F j.val r.val (by omega))) =
@@ -2243,10 +2243,10 @@ private theorem abFinSum_tri_swap {A B : Ab} (k : Nat)
           (abFinSum (k + 1) (fun j =>
             abFinSum (k - j.val + 1) (fun r => F j.val r.val (by omega))))
           (abFinSum (k + 1) (fun j => F j.val (k + 1 - j.val) (by omega))) := by
-      rw [← abFinSum_add]
-      apply abFinSum_ext; intro j
+      rw [← qY]
+      apply qC; intro j
       have hlen : k + 1 - j.val + 1 = (k - j.val + 1) + 1 := by omega
-      rw [abFinSum_congr hlen _ (fun r => F j.val r.val (by omega)) (fun _ => rfl)]
+      rw [zc hlen _ (fun r => F j.val r.val (by omega)) (fun _ => rfl)]
       change abAdd (abFinSum (k - j.val + 1) _) (F j.val (k - j.val + 1) _) = _
       congr 1
       have hval : k - j.val + 1 = k + 1 - j.val := by omega
@@ -2257,10 +2257,10 @@ private theorem abFinSum_tri_swap {A B : Ab} (k : Nat)
         abFinSum (k + 1 - (k + 1) + 1) (fun r => F (k + 1) r.val (by omega)) =
         F (k + 1) 0 (by omega) := by
       have hlen : k + 1 - (k + 1) + 1 = 1 := by omega
-      rw [abFinSum_congr hlen _ (fun r => F (k + 1) r.val (by omega)) (fun _ => rfl)]
+      rw [zc hlen _ (fun r => F (k + 1) r.val (by omega)) (fun _ => rfl)]
       change abAdd (abZero A B) (F (k + 1) 0 _) = _
-      rw [abZero_add]
-    rw [hLsplit, hLlast, abAdd_assoc]
+      rw [qQ]
+    rw [hLsplit, hLlast, qS]
     congr 1
     · exact ih (fun a b hab => F a b (Nat.le_succ_of_le hab))
     · change abAdd (abFinSum (k + 1) (fun j => F j.val (k + 1 - j.val) _)) (F (k + 1) 0 _) =
@@ -2271,38 +2271,38 @@ private theorem abFinSum_tri_swap {A B : Ab} (k : Nat)
           F (k + 1) b₁ h1 = F (k + 1) b₂ h2 := fun hb _ _ => by subst hb; rfl
       exact hF hval _ _
 
-private theorem seriesComp_id_left {M N : MixedComplex} (f : SeriesMap M N) :
+private theorem zZ {M N : MixedComplex} (f : SeriesMap M N) :
     seriesComp (seriesId N) f = f := by
-  apply seriesMap_ext; intro k n
+  apply qz; intro k n
   unfold seriesComp
-  rw [abFinSum_single (k + 1) _ ⟨0, Nat.zero_lt_succ k⟩ (fun j hne => by
+  rw [zR (k + 1) _ ⟨0, Nat.zero_lt_succ k⟩ (fun j hne => by
     cases j with | mk jv hlt =>
       cases jv with
       | zero => exact False.elim (hne (Fin.ext rfl))
       | succ j' =>
         change abComp (abCast _) (abComp (abZero _ _) _) = _
-        rw [abZero_comp, abComp_zero])]
+        rw [qU, qJ])]
   change abComp (abCast _) (abComp (abId _) (f (k - 0) n)) = f k n
-  rw [abId_comp, abCast_rfl, abId_comp]; rfl
+  rw [qE, qB, qE]; rfl
 
-private theorem seriesComp_id_right {M N : MixedComplex} (f : SeriesMap M N) :
+private theorem zg {M N : MixedComplex} (f : SeriesMap M N) :
     seriesComp f (seriesId M) = f := by
-  apply seriesMap_ext; intro k n
+  apply qz; intro k n
   unfold seriesComp
-  rw [abFinSum_single (k + 1) _ ⟨k, Nat.lt_succ_self k⟩ (fun j hne => by
+  rw [zR (k + 1) _ ⟨k, Nat.lt_succ_self k⟩ (fun j hne => by
     have hne' : k - j.val ≠ 0 := by
       intro h0; apply hne; apply Fin.ext; dsimp; omega
     have hsub : ∃ r, k - j.val = r + 1 := Nat.exists_eq_succ_of_ne_zero hne'
     rcases hsub with ⟨r, hr⟩
     have hz : seriesId M (k - j.val) n = abZero _ _ := by rw [hr]; rfl
-    rw [hz, abComp_zero, abComp_zero])]
+    rw [hz, qJ, qJ])]
   dsimp only
   have hsub : k - k = 0 := Nat.sub_self k
   have hfn : ∀ {r : Nat} (hr : r = 0) (hd : (n + 2 * r) + 2 * k = n + 2 * k),
       abComp (abCast (F := N.obj) hd) (abComp (f k (n + 2 * r)) (seriesId M r n)) = f k n := by
     intro r hr hd; subst hr
     change abComp (abCast (F := N.obj) hd) (abComp (f k n) (abId (M.obj n))) = f k n
-    rw [abComp_id, abCast_rfl, abId_comp]
+    rw [qF, qB, qE]
   exact hfn hsub _
 
 private theorem abCast_series_shift {P : MixedComplex} {a b c d : Nat}
@@ -2310,12 +2310,12 @@ private theorem abCast_series_shift {P : MixedComplex} {a b c d : Nat}
     abComp (abCast (F := P.obj) h2) (abComp g (abCast (F := P.obj) h1)) =
       abComp (abCast (F := P.obj) h2) (abComp g (abCast (F := P.obj) h1)) := rfl
 
-private theorem seriesComp_assoc {M N P Q : MixedComplex}
+private theorem zW {M N P Q : MixedComplex}
     (h : SeriesMap P Q) (g : SeriesMap N P) (f : SeriesMap M N) :
     seriesComp h (seriesComp g f) = seriesComp (seriesComp h g) f := by
-  apply seriesMap_ext; intro k n
+  apply qz; intro k n
   unfold seriesComp
-  simp only [abComp_finSum, abFinSum_comp]
+  simp only [qI, qc]
   -- Rewrite LHS as triangular sum over (j, r) with j + r ≤ k
   have hLHS :
       abFinSum (k + 1) (fun j =>
@@ -2329,8 +2329,8 @@ private theorem seriesComp_assoc {M N P Q : MixedComplex}
           abComp (abCast (F := Q.obj) (by omega : (n + 2 * (k - (j.val + r.val)) + 2 * r.val) + 2 * j.val = n + 2 * k))
             (abComp (h j.val (n + 2 * (k - (j.val + r.val)) + 2 * r.val))
               (abComp (g r.val (n + 2 * (k - (j.val + r.val)))) (f (k - (j.val + r.val)) n))))) := by
-    apply abFinSum_ext; intro j
-    apply abFinSum_ext; intro r
+    apply qC; intro j
+    apply qC; intro r
     have hsub : k - j.val - r.val = k - (j.val + r.val) := Nat.sub_sub k j.val r.val
     have haux : ∀ {d₁ d₂ : Nat} (hd : d₁ = d₂)
         (hcast1 : n + 2 * d₁ + 2 * r.val = n + 2 * (k - j.val))
@@ -2352,9 +2352,9 @@ private theorem seriesComp_assoc {M N P Q : MixedComplex}
             (hB : m₁ + 2 * j.val = n + 2 * k),
             abComp (abCast (F := Q.obj) hA) (abComp (h j.val m₂) (abCast (F := P.obj) hm)) =
               abComp (abCast (F := Q.obj) hB) (h j.val m₁) := by
-          intro m₁ m₂ hm hA hB; subst hm; rw [abCast_rfl, abComp_id]
+          intro m₁ m₂ hm hA hB; subst hm; rw [qB, qF]
         exact hstep hc1 hc2 hc3
-      rw [← abComp_assoc (h j.val _), ← abComp_assoc (abCast (F := Q.obj) hc2), hcast_h, abComp_assoc]
+      rw [← qA (h j.val _), ← qA (abCast (F := Q.obj) hc2), hcast_h, qA]
     exact haux hsub _ _ _
   have hRHS :
       abFinSum (k + 1) (fun s =>
@@ -2371,8 +2371,8 @@ private theorem seriesComp_assoc {M N P Q : MixedComplex}
             (abComp (h j.val (n + 2 * (k - (j.val + (s.val - j.val))) + 2 * (s.val - j.val)))
               (abComp (g (s.val - j.val) (n + 2 * (k - (j.val + (s.val - j.val)))))
                 (f (k - (j.val + (s.val - j.val))) n))))) := by
-    apply abFinSum_ext; intro s
-    apply abFinSum_ext; intro j
+    apply qC; intro s
+    apply qC; intro j
     have hsj : j.val + (s.val - j.val) = s.val := Nat.add_sub_of_le (Nat.le_of_lt_succ j.isLt)
     have haux : ∀ {s₁ s₂ : Nat} (hs : s₁ = s₂)
         (hc1 : (n + 2 * (k - s₂)) + 2 * (s.val - j.val) + 2 * j.val = (n + 2 * (k - s₂)) + 2 * s.val)
@@ -2387,11 +2387,11 @@ private theorem seriesComp_assoc {M N P Q : MixedComplex}
           (abComp (h j.val (n + 2 * (k - s₁) + 2 * (s.val - j.val)))
             (abComp (g (s.val - j.val) (n + 2 * (k - s₁))) (f (k - s₁) n))) := by
       intro s₁ s₂ hs hc1 hc2 hc3; subst hs
-      rw [abComp_assoc (abCast (F := Q.obj) hc1), ← abComp_assoc (abCast (F := Q.obj) hc2),
-        abCast_nat_comp, abComp_assoc (h j.val _)]
+      rw [qA (abCast (F := Q.obj) hc1), ← qA (abCast (F := Q.obj) hc2),
+        qD, qA (h j.val _)]
     exact haux hsj _ _ _
   rw [hLHS, hRHS]
-  exact abFinSum_tri_swap k (fun a b hab =>
+  exact zP k (fun a b hab =>
     abComp (abCast (F := Q.obj) (by omega : (n + 2 * (k - (a + b)) + 2 * b) + 2 * a = n + 2 * k))
       (abComp (h a (n + 2 * (k - (a + b)) + 2 * b))
         (abComp (g b (n + 2 * (k - (a + b)))) (f (k - (a + b)) n))))
@@ -2399,135 +2399,135 @@ private theorem seriesComp_assoc {M N P Q : MixedComplex}
 private theorem seriesComp_add_left {M N P : MixedComplex}
     (g₁ g₂ : SeriesMap N P) (f : SeriesMap M N) :
     seriesComp (seriesAdd g₁ g₂) f = seriesAdd (seriesComp g₁ f) (seriesComp g₂ f) := by
-  apply seriesMap_ext; intro k n
+  apply qz; intro k n
   unfold seriesComp seriesAdd
-  rw [← abFinSum_add]
-  apply abFinSum_ext; intro j
-  rw [abAdd_comp, abComp_add]
+  rw [← qY]
+  apply qC; intro j
+  rw [qN, qG]
 
 private theorem seriesComp_add_right {M N P : MixedComplex}
     (g : SeriesMap N P) (f₁ f₂ : SeriesMap M N) :
     seriesComp g (seriesAdd f₁ f₂) = seriesAdd (seriesComp g f₁) (seriesComp g f₂) := by
-  apply seriesMap_ext; intro k n
+  apply qz; intro k n
   unfold seriesComp seriesAdd
-  rw [← abFinSum_add]
-  apply abFinSum_ext; intro j
-  rw [abComp_add, abComp_add]
+  rw [← qY]
+  apply qC; intro j
+  rw [qG, qG]
 
 private theorem seriesComp_neg_left {M N P : MixedComplex}
     (g : SeriesMap N P) (f : SeriesMap M N) :
     seriesComp (seriesNeg g) f = seriesNeg (seriesComp g f) := by
-  apply seriesMap_ext; intro k n
+  apply qz; intro k n
   unfold seriesComp seriesNeg
   rw [← abFinSum_neg]
-  apply abFinSum_ext; intro j
-  rw [abNeg_comp, abComp_neg]
+  apply qC; intro j
+  rw [qW, qO]
 
 private theorem seriesComp_neg_right {M N P : MixedComplex}
     (g : SeriesMap N P) (f : SeriesMap M N) :
     seriesComp g (seriesNeg f) = seriesNeg (seriesComp g f) := by
-  apply seriesMap_ext; intro k n
+  apply qz; intro k n
   unfold seriesComp seriesNeg
   rw [← abFinSum_neg]
-  apply abFinSum_ext; intro j
-  rw [abComp_neg, abComp_neg]
+  apply qC; intro j
+  rw [qO, qO]
 
 private theorem seriesComp_sub_left {M N P : MixedComplex}
     (g₁ g₂ : SeriesMap N P) (f : SeriesMap M N) :
-    seriesComp (seriesSub g₁ g₂) f = seriesSub (seriesComp g₁ f) (seriesComp g₂ f) := by
-  apply seriesMap_ext; intro k n
-  unfold seriesComp seriesSub
-  rw [← abFinSum_sub]
-  apply abFinSum_ext; intro j
-  unfold abSub; rw [abAdd_comp, abNeg_comp, abComp_add, abComp_neg]
+    seriesComp (qf g₁ g₂) f = qf (seriesComp g₁ f) (seriesComp g₂ f) := by
+  apply qz; intro k n
+  unfold seriesComp qf
+  rw [← zL]
+  apply qC; intro j
+  unfold abSub; rw [qN, qW, qG, qO]
 
 private theorem seriesComp_sub_right {M N P : MixedComplex}
     (g : SeriesMap N P) (f₁ f₂ : SeriesMap M N) :
-    seriesComp g (seriesSub f₁ f₂) = seriesSub (seriesComp g f₁) (seriesComp g f₂) := by
-  apply seriesMap_ext; intro k n
-  unfold seriesComp seriesSub
-  rw [← abFinSum_sub]
-  apply abFinSum_ext; intro j
-  unfold abSub; rw [abComp_add, abComp_neg, abComp_add, abComp_neg]
+    seriesComp g (qf f₁ f₂) = qf (seriesComp g f₁) (seriesComp g f₂) := by
+  apply qz; intro k n
+  unfold seriesComp qf
+  rw [← zL]
+  apply qC; intro j
+  unfold abSub; rw [qG, qO, qG, qO]
 
 private theorem seriesComp_zero_left {M N P : MixedComplex} (f : SeriesMap M N) :
-    seriesComp (seriesZero N P) f = seriesZero M P := by
-  apply seriesMap_ext; intro k n
-  unfold seriesComp seriesZero
+    seriesComp (zG N P) f = zG M P := by
+  apply qz; intro k n
+  unfold seriesComp zG
   have heq : (fun j : Fin (k + 1) =>
       abComp (abCast (F := P.obj) (((Nat.add_assoc n (2 * (k - j.val)) (2 * j.val)).trans (congrArg (n + ·) ((Nat.mul_add 2 (k - j.val) j.val).symm.trans (congrArg (2 * ·) (Nat.sub_add_cancel (Nat.le_of_lt_succ j.isLt))))))))
         (abComp (abZero (N.obj (n + 2 * (k - j.val))) (P.obj ((n + 2 * (k - j.val)) + 2 * j.val))) (f (k - j.val) n))) =
       (fun _ => abZero (M.obj n) (P.obj (n + 2 * k))) := by
-    funext j; rw [abZero_comp, abComp_zero]
-  rw [heq, abFinSum_zero_fn]
+    funext j; rw [qU, qJ]
+  rw [heq, zY]
 
 private theorem seriesComp_zero_right {M N P : MixedComplex} (g : SeriesMap N P) :
-    seriesComp g (seriesZero M N) = seriesZero M P := by
-  apply seriesMap_ext; intro k n
-  unfold seriesComp seriesZero
+    seriesComp g (zG M N) = zG M P := by
+  apply qz; intro k n
+  unfold seriesComp zG
   have heq : (fun j : Fin (k + 1) =>
       abComp (abCast (F := P.obj) (((Nat.add_assoc n (2 * (k - j.val)) (2 * j.val)).trans (congrArg (n + ·) ((Nat.mul_add 2 (k - j.val) j.val).symm.trans (congrArg (2 * ·) (Nat.sub_add_cancel (Nat.le_of_lt_succ j.isLt))))))))
         (abComp (g j.val (n + 2 * (k - j.val))) (abZero (M.obj n) (N.obj (n + 2 * (k - j.val)))))) =
       (fun _ => abZero (M.obj n) (P.obj (n + 2 * k))) := by
-    funext j; rw [abComp_zero, abComp_zero]
-  rw [heq, abFinSum_zero_fn]
+    funext j; rw [qJ, qJ]
+  rw [heq, zY]
 
 -- Explicit recursive inverse `seriesInv Phi` for any `Phi : SeriesMap N N` with `Phi 0 = id`
-private def seriesInv {N : MixedComplex} (Phi : SeriesMap N N) : SeriesMap N N
+private def qT {N : MixedComplex} (Phi : SeriesMap N N) : SeriesMap N N
   | 0, n => abId (N.obj n)
   | k + 1, n =>
     abNeg (abFinSum (k + 1) (fun j =>
       let hdeg : (n + 2 * (j.val + 1)) + 2 * (k - j.val) = n + 2 * (k + 1) := by omega
       abComp (abCast (F := N.obj) hdeg)
-        (abComp (seriesInv Phi (k - j.val) (n + 2 * (j.val + 1))) (Phi (j.val + 1) n))))
+        (abComp (qT Phi (k - j.val) (n + 2 * (j.val + 1))) (Phi (j.val + 1) n))))
 
 private theorem seriesInv_zero {N : MixedComplex} (Phi : SeriesMap N N) (n : Nat) :
-    seriesInv Phi 0 n = abId (N.obj n) := by
-  unfold seriesInv; rfl
+    qT Phi 0 n = abId (N.obj n) := by
+  unfold qT; rfl
 
 private theorem seriesInv_succ {N : MixedComplex} (Phi : SeriesMap N N) (k n : Nat) :
-    seriesInv Phi (k + 1) n =
+    qT Phi (k + 1) n =
       abNeg (abFinSum (k + 1) (fun j =>
         abComp (abCast (F := N.obj) (by omega : (n + 2 * (j.val + 1)) + 2 * (k - j.val) = n + 2 * (k + 1)))
-          (abComp (seriesInv Phi (k - j.val) (n + 2 * (j.val + 1))) (Phi (j.val + 1) n)))) := by
-  rw [seriesInv]
+          (abComp (qT Phi (k - j.val) (n + 2 * (j.val + 1))) (Phi (j.val + 1) n)))) := by
+  rw [qT]
 
-private theorem seriesInv_comp_right {N : MixedComplex} (Phi : SeriesMap N N)
+private theorem zq {N : MixedComplex} (Phi : SeriesMap N N)
     (h0 : ∀ n, Phi 0 n = abId (N.obj n)) :
-    seriesComp (seriesInv Phi) Phi = seriesId N := by
-  apply seriesMap_ext; intro k n
+    seriesComp (qT Phi) Phi = seriesId N := by
+  apply qz; intro k n
   cases k with
   | zero =>
     unfold seriesComp seriesId
-    change abAdd (abZero _ _) (abComp (abCast _) (abComp (seriesInv Phi 0 _) (Phi 0 n))) = abId _
-    rw [abZero_add, seriesInv_zero, h0 n, abId_comp, abCast_rfl, abId_comp]
+    change abAdd (abZero _ _) (abComp (abCast _) (abComp (qT Phi 0 _) (Phi 0 n))) = abId _
+    rw [qQ, seriesInv_zero, h0 n, qE, qB, qE]
   | succ k =>
     unfold seriesComp seriesId
     -- Split off the last term j = k + 1 from the sum of length k + 2
     change abAdd (abFinSum (k + 1) (fun j =>
       abComp (abCast (F := N.obj) _)
-        (abComp (seriesInv Phi j.val (n + 2 * (k + 1 - j.val))) (Phi (k + 1 - j.val) n))))
+        (abComp (qT Phi j.val (n + 2 * (k + 1 - j.val))) (Phi (k + 1 - j.val) n))))
       (abComp (abCast (F := N.obj) _)
-        (abComp (seriesInv Phi (k + 1) (n + 2 * (k + 1 - (k + 1)))) (Phi (k + 1 - (k + 1)) n))) =
+        (abComp (qT Phi (k + 1) (n + 2 * (k + 1 - (k + 1)))) (Phi (k + 1 - (k + 1)) n))) =
       abZero _ _
     have hlast :
         abComp (abCast (F := N.obj) (by omega : n + 2 * (k + 1 - (k + 1)) + 2 * (k + 1) = n + 2 * (k + 1)))
-          (abComp (seriesInv Phi (k + 1) (n + 2 * (k + 1 - (k + 1)))) (Phi (k + 1 - (k + 1)) n)) =
-        seriesInv Phi (k + 1) n := by
+          (abComp (qT Phi (k + 1) (n + 2 * (k + 1 - (k + 1)))) (Phi (k + 1 - (k + 1)) n)) =
+        qT Phi (k + 1) n := by
       have haux : ∀ {r : Nat} (hr : r = 0) (hd : (n + 2 * r) + 2 * (k + 1) = n + 2 * (k + 1)),
-          abComp (abCast (F := N.obj) hd) (abComp (seriesInv Phi (k + 1) (n + 2 * r)) (Phi r n)) =
-            seriesInv Phi (k + 1) n := by
-        intro r hr hd; subst hr; rw [h0 n, abComp_id, abCast_rfl, abId_comp]; rfl
+          abComp (abCast (F := N.obj) hd) (abComp (qT Phi (k + 1) (n + 2 * r)) (Phi r n)) =
+            qT Phi (k + 1) n := by
+        intro r hr hd; subst hr; rw [h0 n, qF, qB, qE]; rfl
       exact haux (Nat.sub_self (k + 1)) _
     rw [hlast]
     -- Reverse index in `seriesInv Phi (k + 1) n`: `j' = k - j`
     have hrev :
         abFinSum (k + 1) (fun j =>
           abComp (abCast (F := N.obj) (by omega : (n + 2 * (k + 1 - j.val)) + 2 * j.val = n + 2 * (k + 1)))
-            (abComp (seriesInv Phi j.val (n + 2 * (k + 1 - j.val))) (Phi (k + 1 - j.val) n))) =
+            (abComp (qT Phi j.val (n + 2 * (k + 1 - j.val))) (Phi (k + 1 - j.val) n))) =
         abFinSum (k + 1) (fun j =>
           abComp (abCast (F := N.obj) (by omega : (n + 2 * (j.val + 1)) + 2 * (k - j.val) = n + 2 * (k + 1)))
-            (abComp (seriesInv Phi (k - j.val) (n + 2 * (j.val + 1))) (Phi (j.val + 1) n))) := by
+            (abComp (qT Phi (k - j.val) (n + 2 * (j.val + 1))) (Phi (j.val + 1) n))) := by
       -- Prove via abFinSum_reverse!
       have hrevs : ∀ {A B : Ab} (m : Nat) (g : Fin m → AbHom A B),
           abFinSum m g = abFinSum m (fun i => g ⟨m - 1 - i.val, by omega⟩) := by
@@ -2536,46 +2536,46 @@ private theorem seriesInv_comp_right {N : MixedComplex} (Phi : SeriesMap N N)
         | zero => intro _; rfl
         | succ m ih =>
           intro g
-          rw [abFinSum_succ_first (g := fun i : Fin (m + 1) => g ⟨m + 1 - 1 - i.val, by omega⟩)]
+          rw [qP (g := fun i : Fin (m + 1) => g ⟨m + 1 - 1 - i.val, by omega⟩)]
           change abAdd (abFinSum m (fun i => g i.castSucc)) (g ⟨m, Nat.lt_succ_self m⟩) =
             abAdd (g ⟨m + 1 - 1 - 0, by omega⟩) (abFinSum m (fun i => g ⟨m + 1 - 1 - (i.val + 1), by omega⟩))
-          rw [abAdd_comm]
+          rw [qe]
           congr 1
           have h1 := ih (fun i => g i.castSucc)
           rw [h1]
-          apply abFinSum_ext; intro i
+          apply qC; intro i
           congr 1; apply Fin.ext; dsimp; omega
       rw [hrevs (k + 1)]
-      apply abFinSum_ext; intro j
+      apply qC; intro j
       dsimp only
       have hsub1 : k + 1 - 1 - j.val = k - j.val := by omega
       have hsub2 : k + 1 - (k + 1 - 1 - j.val) = j.val + 1 := by omega
       have haux : ∀ {a₁ a₂ b₁ b₂ : Nat} (ha : a₁ = a₂) (hb : b₁ = b₂)
           (h1 : (n + 2 * b₁) + 2 * a₁ = n + 2 * (k + 1))
           (h2 : (n + 2 * b₂) + 2 * a₂ = n + 2 * (k + 1)),
-          abComp (abCast (F := N.obj) h1) (abComp (seriesInv Phi a₁ (n + 2 * b₁)) (Phi b₁ n)) =
-            abComp (abCast (F := N.obj) h2) (abComp (seriesInv Phi a₂ (n + 2 * b₂)) (Phi b₂ n)) := by
+          abComp (abCast (F := N.obj) h1) (abComp (qT Phi a₁ (n + 2 * b₁)) (Phi b₁ n)) =
+            abComp (abCast (F := N.obj) h2) (abComp (qT Phi a₂ (n + 2 * b₂)) (Phi b₂ n)) := by
         intro a₁ a₂ b₁ b₂ ha hb h1 h2; subst ha; subst hb; rfl
       exact haux hsub1 hsub2 _ _
     rw [hrev, seriesInv_succ]
-    exact abAdd_neg_cancel _
+    exact qV _
 
 private theorem seriesInv_comp_left {N : MixedComplex} (Phi : SeriesMap N N)
     (h0 : ∀ n, Phi 0 n = abId (N.obj n)) :
-    seriesComp Phi (seriesInv Phi) = seriesId N := by
+    seriesComp Phi (qT Phi) = seriesId N := by
   -- Standard monoid trick: if `Psi ∘ Phi = id` and `Psi` also has a left inverse `Chi`,
   -- then `Phi ∘ Psi = Chi ∘ (Psi ∘ Phi) ∘ Psi = Chi ∘ Psi = id`!
-  let Psi := seriesInv Phi
+  let Psi := qT Phi
   have hPsi0 : ∀ n, Psi 0 n = abId (N.obj n) := seriesInv_zero Phi
-  let Chi := seriesInv Psi
-  have hL1 : seriesComp Psi Phi = seriesId N := seriesInv_comp_right Phi h0
-  have hL2 : seriesComp Chi Psi = seriesId N := seriesInv_comp_right Psi hPsi0
+  let Chi := qT Psi
+  have hL1 : seriesComp Psi Phi = seriesId N := zq Phi h0
+  have hL2 : seriesComp Chi Psi = seriesId N := zq Psi hPsi0
   have hChiEq : Chi = Phi := by
-    calc Chi = seriesComp Chi (seriesId N) := (seriesComp_id_right Chi).symm
+    calc Chi = seriesComp Chi (seriesId N) := (zg Chi).symm
       _ = seriesComp Chi (seriesComp Psi Phi) := by rw [hL1]
-      _ = seriesComp (seriesComp Chi Psi) Phi := seriesComp_assoc Chi Psi Phi
+      _ = seriesComp (seriesComp Chi Psi) Phi := zW Chi Psi Phi
       _ = seriesComp (seriesId N) Phi := by rw [hL2]
-      _ = Phi := seriesComp_id_left Phi
+      _ = Phi := zZ Phi
   change seriesComp Phi Psi = seriesId N
   rw [← hChiEq, hL2]
 
@@ -2583,13 +2583,13 @@ private theorem seriesInv_comp_left {N : MixedComplex} (Phi : SeriesMap N N)
 ### Section 4b: Perturbed `S`-Morphisms, Homotopy Algebra, and Basic Perturbation Lemma
 -/
 
-private def constPerturb {M : MixedComplex} (B : (n : Nat) → AbHom (M.obj n) (M.obj (n + 1))) :
+private def ql {M : MixedComplex} (B : (n : Nat) → AbHom (M.obj n) (M.obj (n + 1))) :
     SeriesHomotopy M M :=
   fun k n => match k with
     | 0 => B n
     | k + 1 => abZero (M.obj n) (M.obj (n + 2 * (k + 1) + 1))
 
-private def IsPertMorphism {M N : MixedComplex}
+private def qZ {M N : MixedComplex}
     (dM : SeriesHomotopy M M) (dN : SeriesHomotopy N N) (f : SeriesMap M N) : Prop :=
   (∀ n : Nat, abComp (N.b n) (f 0 (n + 1)) = abComp (f 0 n) (M.b n)) ∧
   (∀ k : Nat,
@@ -2611,111 +2611,111 @@ private def IsPertMorphism {M N : MixedComplex}
       (abComp (abCast (F := N.obj) (by omega : (n + 1) + 2 * k + 1 = n + 2 * (k + 1)))
         (seriesCompMapHom f dM k (n + 1))))
 
-private theorem abSub_eq_sub_iff_add {A B : Ab} (a b c d : AbHom A B) :
+private theorem zs {A B : Ab} (a b c d : AbHom A B) :
     abSub a b = abSub c d ↔ abAdd a d = abAdd b c := by
   constructor
   · intro h
     calc abAdd a d
         = abAdd (abAdd (abSub a b) b) d := by
-            unfold abSub; rw [abAdd_assoc a, abNeg_add_cancel, abAdd_zero]
+            unfold abSub; rw [qS a, qh, qM]
       _ = abAdd (abAdd (abSub c d) b) d := by rw [h]
       _ = abAdd b (abAdd (abSub c d) d) := by
-            rw [abAdd_comm (abSub c d) b, abAdd_assoc]
+            rw [qe (abSub c d) b, qS]
       _ = abAdd b c := by
-            unfold abSub; rw [abAdd_assoc c, abNeg_add_cancel, abAdd_zero]
+            unfold abSub; rw [qS c, qh, qM]
   · intro h
     calc abSub a b
         = abSub (abAdd (abAdd a d) (abNeg d)) b := by
-            rw [abAdd_assoc a, abAdd_neg_cancel, abAdd_zero]
+            rw [qS a, qV, qM]
       _ = abSub (abAdd (abAdd b c) (abNeg d)) b := by rw [h]
       _ = abSub c d := by
             unfold abSub
-            rw [abAdd_assoc b c, abAdd_comm b, abAdd_assoc, abAdd_neg_cancel, abAdd_zero]
+            rw [qS b c, qe b, qS, qV, qM]
 
-private theorem abEq_sub_iff_add {A B : Ab} (a c d : AbHom A B) :
+private theorem zi {A B : Ab} (a c d : AbHom A B) :
     a = abSub c d ↔ abAdd a d = c := by
-  have h := abSub_eq_sub_iff_add a (abZero A B) c d
+  have h := zs a (abZero A B) c d
   unfold abSub at h
-  rw [abNeg_zero, abAdd_zero, abZero_add] at h
+  rw [zu, qM, qQ] at h
   exact h
 
-private theorem seriesCompHomMap_const {M N : MixedComplex} (f : SeriesMap M N) (k n : Nat) :
-    seriesCompHomMap (constPerturb N.B) f k n =
+private theorem zU {M N : MixedComplex} (f : SeriesMap M N) (k n : Nat) :
+    seriesCompHomMap (ql N.B) f k n =
       abComp (abCast (F := N.obj) (by omega : (n + 2 * k) + 1 = n + 2 * k + 1))
         (abComp (N.B (n + 2 * k)) (f k n)) := by
   unfold seriesCompHomMap
-  rw [abFinSum_single (k + 1) _ ⟨0, Nat.zero_lt_succ k⟩ (fun j hne => by
+  rw [zR (k + 1) _ ⟨0, Nat.zero_lt_succ k⟩ (fun j hne => by
     cases j with | mk jv hlt =>
       cases jv with
       | zero => exact False.elim (hne (Fin.ext rfl))
       | succ j' =>
         change abComp (abCast _) (abComp (abZero _ _) _) = _
-        rw [abZero_comp, abComp_zero])]
+        rw [qU, qJ])]
   dsimp only
   change abComp (abCast _) (abComp (N.B (n + 2 * (k - 0))) (f (k - 0) n)) = _
   rfl
 
-private theorem seriesCompMapHom_const {M N : MixedComplex} (f : SeriesMap M N) (k n : Nat) :
-    seriesCompMapHom f (constPerturb M.B) k n =
+private theorem zS {M N : MixedComplex} (f : SeriesMap M N) (k n : Nat) :
+    seriesCompMapHom f (ql M.B) k n =
       abComp (abCast (F := N.obj) (by omega : (n + 1) + 2 * k = n + 2 * k + 1))
         (abComp (f k (n + 1)) (M.B n)) := by
   unfold seriesCompMapHom
-  rw [abFinSum_single (k + 1) _ ⟨k, Nat.lt_succ_self k⟩ (fun j hne => by
+  rw [zR (k + 1) _ ⟨k, Nat.lt_succ_self k⟩ (fun j hne => by
     have hne' : k - j.val ≠ 0 := by intro h0; apply hne; apply Fin.ext; dsimp; omega
     rcases Nat.exists_eq_succ_of_ne_zero hne' with ⟨r, hr⟩
-    have hz : constPerturb M.B (k - j.val) n = abZero _ _ := by rw [hr]; rfl
-    rw [hz, abComp_zero, abComp_zero])]
+    have hz : ql M.B (k - j.val) n = abZero _ _ := by rw [hr]; rfl
+    rw [hz, qJ, qJ])]
   dsimp only
   have haux : ∀ {r : Nat} (hr : r = 0)
       (h1 : (n + 2 * r + 1) + 2 * k = n + 2 * k + 1)
       (h2 : (n + 1) + 2 * k = n + 2 * k + 1),
-      abComp (abCast (F := N.obj) h1) (abComp (f k (n + 2 * r + 1)) (constPerturb M.B r n)) =
+      abComp (abCast (F := N.obj) h1) (abComp (f k (n + 2 * r + 1)) (ql M.B r n)) =
         abComp (abCast (F := N.obj) h2) (abComp (f k (n + 1)) (M.B n)) := by
     intro r hr h1 h2; subst hr; rfl
   exact haux (Nat.sub_self k) _ _
 
-private theorem isPertMorphism_iff_isMixedMorphism {M N : MixedComplex} (f : SeriesMap M N) :
-    IsPertMorphism (constPerturb M.B) (constPerturb N.B) f ↔ IsMixedMorphism f := by
-  unfold IsPertMorphism IsMixedMorphism
+private theorem qr {M N : MixedComplex} (f : SeriesMap M N) :
+    qZ (ql M.B) (ql N.B) f ↔ IsMixedMorphism f := by
+  unfold qZ IsMixedMorphism
   constructor
   · rintro ⟨h0, hz, hs⟩
     refine ⟨h0, fun k => ?_, fun k n => ?_⟩
     · have hk := hz k
-      rw [seriesCompHomMap_const, seriesCompMapHom_const, ← abComp_assoc (abCast (F := N.obj) _),
-        ← abComp_assoc (abCast (F := N.obj) _), abCast_nat_comp, abCast_nat_comp] at hk
-      rw [abEq_sub_iff_add]
+      rw [zU, zS, ← qA (abCast (F := N.obj) _),
+        ← qA (abCast (F := N.obj) _), qD, qD] at hk
+      rw [zi]
       have hcastN :
           abComp (N.B (2 * k)) (abComp (abCast (F := N.obj) (Nat.zero_add (2 * k))) (f k 0)) =
             abComp (abCast (F := N.obj) (by omega : 0 + 2 * k + 1 = 2 * k + 1))
               (abComp (N.B (0 + 2 * k)) (f k 0)) := by
-        rw [← abComp_assoc, ← abCast_natural_up N.B (Nat.zero_add (2 * k)), abComp_assoc]
+        rw [← qA, ← zQ N.B (Nat.zero_add (2 * k)), qA]
       rw [hcastN]; exact hk
     · have hkn := hs k n
-      rw [seriesCompHomMap_const, seriesCompMapHom_const, ← abComp_assoc (abCast (F := N.obj) _),
-        ← abComp_assoc (abCast (F := N.obj) _), abCast_nat_comp, abCast_nat_comp] at hkn
-      rw [abSub_eq_sub_iff_add]; exact hkn
+      rw [zU, zS, ← qA (abCast (F := N.obj) _),
+        ← qA (abCast (F := N.obj) _), qD, qD] at hkn
+      rw [zs]; exact hkn
   · rintro ⟨h0, hz, hs⟩
     refine ⟨h0, fun k => ?_, fun k n => ?_⟩
-    · have hk := (abEq_sub_iff_add _ _ _).mp (hz k)
-      rw [seriesCompHomMap_const, seriesCompMapHom_const, ← abComp_assoc (abCast (F := N.obj) _),
-        ← abComp_assoc (abCast (F := N.obj) _), abCast_nat_comp, abCast_nat_comp]
+    · have hk := (zi _ _ _).mp (hz k)
+      rw [zU, zS, ← qA (abCast (F := N.obj) _),
+        ← qA (abCast (F := N.obj) _), qD, qD]
       have hcastN :
           abComp (N.B (2 * k)) (abComp (abCast (F := N.obj) (Nat.zero_add (2 * k))) (f k 0)) =
             abComp (abCast (F := N.obj) (by omega : 0 + 2 * k + 1 = 2 * k + 1))
               (abComp (N.B (0 + 2 * k)) (f k 0)) := by
-        rw [← abComp_assoc, ← abCast_natural_up N.B (Nat.zero_add (2 * k)), abComp_assoc]
+        rw [← qA, ← zQ N.B (Nat.zero_add (2 * k)), qA]
       rw [← hcastN]; exact hk
-    · have hkn := (abSub_eq_sub_iff_add _ _ _ _).mp (hs k n)
-      rw [seriesCompHomMap_const, seriesCompMapHom_const, ← abComp_assoc (abCast (F := N.obj) _),
-        ← abComp_assoc (abCast (F := N.obj) _), abCast_nat_comp, abCast_nat_comp]
+    · have hkn := (zs _ _ _ _).mp (hs k n)
+      rw [zU, zS, ← qA (abCast (F := N.obj) _),
+        ← qA (abCast (F := N.obj) _), qD, qD]
       exact hkn
 
-private theorem seriesCompMapHom_assoc {M N P Q : MixedComplex}
+private theorem zT {M N P Q : MixedComplex}
     (g : SeriesMap P Q) (f : SeriesMap N P) (H : SeriesHomotopy M N) :
     seriesCompMapHom g (seriesCompMapHom f H) = seriesCompMapHom (seriesComp g f) H := by
   funext k; funext n
   unfold seriesCompMapHom seriesComp
-  simp only [abComp_finSum, abFinSum_comp]
+  simp only [qI, qc]
   have hLHS :
       abFinSum (k + 1) (fun j =>
         abFinSum (k - j.val + 1) (fun r =>
@@ -2728,7 +2728,7 @@ private theorem seriesCompMapHom_assoc {M N P Q : MixedComplex}
           abComp (abCast (F := Q.obj) (by omega : (n + 2 * (k - (j.val + r.val)) + 1 + 2 * r.val) + 2 * j.val = n + 2 * k + 1))
             (abComp (g j.val (n + 2 * (k - (j.val + r.val)) + 1 + 2 * r.val))
               (abComp (f r.val (n + 2 * (k - (j.val + r.val)) + 1)) (H (k - (j.val + r.val)) n))))) := by
-    apply abFinSum_ext; intro j; apply abFinSum_ext; intro r
+    apply qC; intro j; apply qC; intro r
     have hsub : k - j.val - r.val = k - (j.val + r.val) := Nat.sub_sub k j.val r.val
     have haux : ∀ {d₁ d₂ : Nat} (hd : d₁ = d₂)
         (hc1 : (n + 2 * d₁ + 1) + 2 * r.val = n + 2 * (k - j.val) + 1)
@@ -2744,8 +2744,8 @@ private theorem seriesCompMapHom_assoc {M N P Q : MixedComplex}
           (hB : m₁ + 2 * j.val = n + 2 * k + 1),
           abComp (abCast (F := Q.obj) hA) (abComp (g j.val m₂) (abCast (F := P.obj) hm)) =
             abComp (abCast (F := Q.obj) hB) (g j.val m₁) := by
-        intro m₁ m₂ hm hA hB; subst hm; rw [abCast_rfl, abComp_id]
-      rw [← abComp_assoc (g j.val _), ← abComp_assoc (abCast (F := Q.obj) hc2), hstep hc1 hc2 hc3, abComp_assoc]
+        intro m₁ m₂ hm hA hB; subst hm; rw [qB, qF]
+      rw [← qA (g j.val _), ← qA (abCast (F := Q.obj) hc2), hstep hc1 hc2 hc3, qA]
     exact haux hsub _ _ _
   have hRHS :
       abFinSum (k + 1) (fun s =>
@@ -2762,7 +2762,7 @@ private theorem seriesCompMapHom_assoc {M N P Q : MixedComplex}
             (abComp (g j.val (n + 2 * (k - (j.val + (s.val - j.val))) + 1 + 2 * (s.val - j.val)))
               (abComp (f (s.val - j.val) (n + 2 * (k - (j.val + (s.val - j.val))) + 1))
                 (H (k - (j.val + (s.val - j.val))) n))))) := by
-    apply abFinSum_ext; intro s; apply abFinSum_ext; intro j
+    apply qC; intro s; apply qC; intro j
     have hsj : j.val + (s.val - j.val) = s.val := Nat.add_sub_of_le (Nat.le_of_lt_succ j.isLt)
     have haux : ∀ {s₁ s₂ : Nat} (hs : s₁ = s₂)
         (hc1 : (n + 2 * (k - s₂) + 1) + 2 * (s.val - j.val) + 2 * j.val = (n + 2 * (k - s₂) + 1) + 2 * s.val)
@@ -2777,21 +2777,21 @@ private theorem seriesCompMapHom_assoc {M N P Q : MixedComplex}
           (abComp (g j.val (n + 2 * (k - s₁) + 1 + 2 * (s.val - j.val)))
             (abComp (f (s.val - j.val) (n + 2 * (k - s₁) + 1)) (H (k - s₁) n))) := by
       intro s₁ s₂ hs hc1 hc2 hc3; subst hs
-      rw [abComp_assoc (abCast (F := Q.obj) hc1), ← abComp_assoc (abCast (F := Q.obj) hc2),
-        abCast_nat_comp, abComp_assoc (g j.val _)]
+      rw [qA (abCast (F := Q.obj) hc1), ← qA (abCast (F := Q.obj) hc2),
+        qD, qA (g j.val _)]
     exact haux hsj _ _ _
   rw [hLHS, hRHS]
-  exact abFinSum_tri_swap k (fun a b hab =>
+  exact zP k (fun a b hab =>
     abComp (abCast (F := Q.obj) (by omega : (n + 2 * (k - (a + b)) + 1 + 2 * b) + 2 * a = n + 2 * k + 1))
       (abComp (g a (n + 2 * (k - (a + b)) + 1 + 2 * b))
         (abComp (f b (n + 2 * (k - (a + b)) + 1)) (H (k - (a + b)) n))))
 
-private theorem seriesCompHomMap_assoc {M N P Q : MixedComplex}
+private theorem zl {M N P Q : MixedComplex}
     (H : SeriesHomotopy P Q) (g : SeriesMap N P) (f : SeriesMap M N) :
     seriesCompHomMap H (seriesComp g f) = seriesCompHomMap (seriesCompHomMap H g) f := by
   funext k; funext n
   unfold seriesCompHomMap seriesComp
-  simp only [abComp_finSum, abFinSum_comp]
+  simp only [qI, qc]
   have hLHS :
       abFinSum (k + 1) (fun j =>
         abFinSum (k - j.val + 1) (fun r =>
@@ -2804,7 +2804,7 @@ private theorem seriesCompHomMap_assoc {M N P Q : MixedComplex}
           abComp (abCast (F := Q.obj) (by omega : (n + 2 * (k - (j.val + r.val)) + 2 * r.val) + 2 * j.val + 1 = n + 2 * k + 1))
             (abComp (H j.val (n + 2 * (k - (j.val + r.val)) + 2 * r.val))
               (abComp (g r.val (n + 2 * (k - (j.val + r.val)))) (f (k - (j.val + r.val)) n))))) := by
-    apply abFinSum_ext; intro j; apply abFinSum_ext; intro r
+    apply qC; intro j; apply qC; intro r
     have hsub : k - j.val - r.val = k - (j.val + r.val) := Nat.sub_sub k j.val r.val
     have haux : ∀ {d₁ d₂ : Nat} (hd : d₁ = d₂)
         (hc1 : (n + 2 * d₁) + 2 * r.val = n + 2 * (k - j.val))
@@ -2820,8 +2820,8 @@ private theorem seriesCompHomMap_assoc {M N P Q : MixedComplex}
           (hB : m₁ + 2 * j.val + 1 = n + 2 * k + 1),
           abComp (abCast (F := Q.obj) hA) (abComp (H j.val m₂) (abCast (F := P.obj) hm)) =
             abComp (abCast (F := Q.obj) hB) (H j.val m₁) := by
-        intro m₁ m₂ hm hA hB; subst hm; rw [abCast_rfl, abComp_id]
-      rw [← abComp_assoc (H j.val _), ← abComp_assoc (abCast (F := Q.obj) hc2), hstep hc1 hc2 hc3, abComp_assoc]
+        intro m₁ m₂ hm hA hB; subst hm; rw [qB, qF]
+      rw [← qA (H j.val _), ← qA (abCast (F := Q.obj) hc2), hstep hc1 hc2 hc3, qA]
     exact haux hsub _ _ _
   have hRHS :
       abFinSum (k + 1) (fun s =>
@@ -2838,7 +2838,7 @@ private theorem seriesCompHomMap_assoc {M N P Q : MixedComplex}
             (abComp (H j.val (n + 2 * (k - (j.val + (s.val - j.val))) + 2 * (s.val - j.val)))
               (abComp (g (s.val - j.val) (n + 2 * (k - (j.val + (s.val - j.val)))))
                 (f (k - (j.val + (s.val - j.val))) n))))) := by
-    apply abFinSum_ext; intro s; apply abFinSum_ext; intro j
+    apply qC; intro s; apply qC; intro j
     have hsj : j.val + (s.val - j.val) = s.val := Nat.add_sub_of_le (Nat.le_of_lt_succ j.isLt)
     have haux : ∀ {s₁ s₂ : Nat} (hs : s₁ = s₂)
         (hc1 : ((n + 2 * (k - s₂)) + 2 * (s.val - j.val)) + 2 * j.val + 1 = (n + 2 * (k - s₂)) + 2 * s.val + 1)
@@ -2853,21 +2853,21 @@ private theorem seriesCompHomMap_assoc {M N P Q : MixedComplex}
           (abComp (H j.val (n + 2 * (k - s₁) + 2 * (s.val - j.val)))
             (abComp (g (s.val - j.val) (n + 2 * (k - s₁))) (f (k - s₁) n))) := by
       intro s₁ s₂ hs hc1 hc2 hc3; subst hs
-      rw [abComp_assoc (abCast (F := Q.obj) hc1), ← abComp_assoc (abCast (F := Q.obj) hc2),
-        abCast_nat_comp, abComp_assoc (H j.val _)]
+      rw [qA (abCast (F := Q.obj) hc1), ← qA (abCast (F := Q.obj) hc2),
+        qD, qA (H j.val _)]
     exact haux hsj _ _ _
   rw [hLHS, hRHS]
-  exact abFinSum_tri_swap k (fun a b hab =>
+  exact zP k (fun a b hab =>
     abComp (abCast (F := Q.obj) (by omega : (n + 2 * (k - (a + b)) + 2 * b) + 2 * a + 1 = n + 2 * k + 1))
       (abComp (H a (n + 2 * (k - (a + b)) + 2 * b))
         (abComp (g b (n + 2 * (k - (a + b)))) (f (k - (a + b)) n))))
 
-private theorem seriesCompMapHom_homMap {M N P Q : MixedComplex}
+private theorem zh {M N P Q : MixedComplex}
     (g : SeriesMap P Q) (H : SeriesHomotopy N P) (f : SeriesMap M N) :
     seriesCompMapHom g (seriesCompHomMap H f) = seriesCompHomMap (seriesCompMapHom g H) f := by
   funext k; funext n
   unfold seriesCompMapHom seriesCompHomMap
-  simp only [abComp_finSum, abFinSum_comp]
+  simp only [qI, qc]
   have hLHS :
       abFinSum (k + 1) (fun j =>
         abFinSum (k - j.val + 1) (fun r =>
@@ -2880,7 +2880,7 @@ private theorem seriesCompMapHom_homMap {M N P Q : MixedComplex}
           abComp (abCast (F := Q.obj) (by omega : (n + 2 * (k - (j.val + r.val)) + 2 * r.val + 1) + 2 * j.val = n + 2 * k + 1))
             (abComp (g j.val (n + 2 * (k - (j.val + r.val)) + 2 * r.val + 1))
               (abComp (H r.val (n + 2 * (k - (j.val + r.val)))) (f (k - (j.val + r.val)) n))))) := by
-    apply abFinSum_ext; intro j; apply abFinSum_ext; intro r
+    apply qC; intro j; apply qC; intro r
     have hsub : k - j.val - r.val = k - (j.val + r.val) := Nat.sub_sub k j.val r.val
     have haux : ∀ {d₁ d₂ : Nat} (hd : d₁ = d₂)
         (hc1 : (n + 2 * d₁) + 2 * r.val + 1 = n + 2 * (k - j.val) + 1)
@@ -2896,8 +2896,8 @@ private theorem seriesCompMapHom_homMap {M N P Q : MixedComplex}
           (hB : m₁ + 2 * j.val = n + 2 * k + 1),
           abComp (abCast (F := Q.obj) hA) (abComp (g j.val m₂) (abCast (F := P.obj) hm)) =
             abComp (abCast (F := Q.obj) hB) (g j.val m₁) := by
-        intro m₁ m₂ hm hA hB; subst hm; rw [abCast_rfl, abComp_id]
-      rw [← abComp_assoc (g j.val _), ← abComp_assoc (abCast (F := Q.obj) hc2), hstep hc1 hc2 hc3, abComp_assoc]
+        intro m₁ m₂ hm hA hB; subst hm; rw [qB, qF]
+      rw [← qA (g j.val _), ← qA (abCast (F := Q.obj) hc2), hstep hc1 hc2 hc3, qA]
     exact haux hsub _ _ _
   have hRHS :
       abFinSum (k + 1) (fun s =>
@@ -2914,7 +2914,7 @@ private theorem seriesCompMapHom_homMap {M N P Q : MixedComplex}
             (abComp (g j.val (n + 2 * (k - (j.val + (s.val - j.val))) + 2 * (s.val - j.val) + 1))
               (abComp (H (s.val - j.val) (n + 2 * (k - (j.val + (s.val - j.val)))))
                 (f (k - (j.val + (s.val - j.val))) n))))) := by
-    apply abFinSum_ext; intro s; apply abFinSum_ext; intro j
+    apply qC; intro s; apply qC; intro j
     have hsj : j.val + (s.val - j.val) = s.val := Nat.add_sub_of_le (Nat.le_of_lt_succ j.isLt)
     have haux : ∀ {s₁ s₂ : Nat} (hs : s₁ = s₂)
         (hc1 : ((n + 2 * (k - s₂)) + 2 * (s.val - j.val) + 1) + 2 * j.val = (n + 2 * (k - s₂)) + 2 * s.val + 1)
@@ -2929,84 +2929,84 @@ private theorem seriesCompMapHom_homMap {M N P Q : MixedComplex}
           (abComp (g j.val (n + 2 * (k - s₁) + 2 * (s.val - j.val) + 1))
             (abComp (H (s.val - j.val) (n + 2 * (k - s₁))) (f (k - s₁) n))) := by
       intro s₁ s₂ hs hc1 hc2 hc3; subst hs
-      rw [abComp_assoc (abCast (F := Q.obj) hc1), ← abComp_assoc (abCast (F := Q.obj) hc2),
-        abCast_nat_comp, abComp_assoc (g j.val _)]
+      rw [qA (abCast (F := Q.obj) hc1), ← qA (abCast (F := Q.obj) hc2),
+        qD, qA (g j.val _)]
     exact haux hsj _ _ _
   rw [hLHS, hRHS]
-  exact abFinSum_tri_swap k (fun a b hab =>
+  exact zP k (fun a b hab =>
     abComp (abCast (F := Q.obj) (by omega : (n + 2 * (k - (a + b)) + 2 * b + 1) + 2 * a = n + 2 * k + 1))
       (abComp (g a (n + 2 * (k - (a + b)) + 2 * b + 1))
         (abComp (H b (n + 2 * (k - (a + b)))) (f (k - (a + b)) n))))
 
-private theorem seriesCompHomMap_id_right {M N : MixedComplex} (H : SeriesHomotopy M N) :
+private theorem zv {M N : MixedComplex} (H : SeriesHomotopy M N) :
     seriesCompHomMap H (seriesId M) = H := by
   funext k; funext n
   unfold seriesCompHomMap
-  rw [abFinSum_single (k + 1) _ ⟨k, Nat.lt_succ_self k⟩ (fun j hne => by
+  rw [zR (k + 1) _ ⟨k, Nat.lt_succ_self k⟩ (fun j hne => by
     have hne' : k - j.val ≠ 0 := by intro h0; apply hne; apply Fin.ext; dsimp; omega
     rcases Nat.exists_eq_succ_of_ne_zero hne' with ⟨r, hr⟩
     have hz : seriesId M (k - j.val) n = abZero _ _ := by rw [hr]; rfl
-    rw [hz, abComp_zero, abComp_zero])]
+    rw [hz, qJ, qJ])]
   dsimp only
   have haux : ∀ {r : Nat} (hr : r = 0) (hd : (n + 2 * r) + 2 * k + 1 = n + 2 * k + 1),
       abComp (abCast (F := N.obj) hd) (abComp (H k (n + 2 * r)) (seriesId M r n)) = H k n := by
     intro r hr hd; subst hr
     change abComp (abCast (F := N.obj) hd) (abComp (H k n) (abId (M.obj n))) = H k n
-    rw [abComp_id, abCast_rfl, abId_comp]
+    rw [qF, qB, qE]
   exact haux (Nat.sub_self k) _
 
-private theorem seriesCompMapHom_id_left {M N : MixedComplex} (H : SeriesHomotopy M N) :
+private theorem zf {M N : MixedComplex} (H : SeriesHomotopy M N) :
     seriesCompMapHom (seriesId N) H = H := by
   funext k; funext n
   unfold seriesCompMapHom
-  rw [abFinSum_single (k + 1) _ ⟨0, Nat.zero_lt_succ k⟩ (fun j hne => by
+  rw [zR (k + 1) _ ⟨0, Nat.zero_lt_succ k⟩ (fun j hne => by
     cases j with | mk jv hlt =>
       cases jv with
       | zero => exact False.elim (hne (Fin.ext rfl))
       | succ j' =>
         change abComp (abCast _) (abComp (abZero _ _) _) = _
-        rw [abZero_comp, abComp_zero])]
+        rw [qU, qJ])]
   change abComp (abCast _) (abComp (abId _) (H (k - 0) n)) = H k n
-  rw [abId_comp, abCast_rfl, abId_comp]; rfl
+  rw [qE, qB, qE]; rfl
 
 private theorem seriesCompHomMap_zero_left {M N P : MixedComplex} (f : SeriesMap M N) :
-    seriesCompHomMap (seriesHomZero N P) f = seriesHomZero M P := by
+    seriesCompHomMap (zA N P) f = zA M P := by
   funext k; funext n
-  unfold seriesCompHomMap seriesHomZero
+  unfold seriesCompHomMap zA
   calc abFinSum (k + 1) _ = abFinSum (k + 1) (fun _ => abZero (M.obj n) (P.obj (n + 2 * k + 1))) :=
-        abFinSum_ext (fun j => by rw [abZero_comp, abComp_zero])
-    _ = abZero _ _ := abFinSum_zero_fn (k + 1)
+        qC (fun j => by rw [qU, qJ])
+    _ = abZero _ _ := zY (k + 1)
 
 private theorem seriesCompHomMap_zero_right {M N P : MixedComplex} (H : SeriesHomotopy N P) :
-    seriesCompHomMap H (seriesZero M N) = seriesHomZero M P := by
+    seriesCompHomMap H (zG M N) = zA M P := by
   funext k; funext n
-  unfold seriesCompHomMap seriesZero seriesHomZero
+  unfold seriesCompHomMap zG zA
   calc abFinSum (k + 1) _ = abFinSum (k + 1) (fun _ => abZero (M.obj n) (P.obj (n + 2 * k + 1))) :=
-        abFinSum_ext (fun j => by rw [abComp_zero, abComp_zero])
-    _ = abZero _ _ := abFinSum_zero_fn (k + 1)
+        qC (fun j => by rw [qJ, qJ])
+    _ = abZero _ _ := zY (k + 1)
 
-private theorem seriesCompMapHom_zero_right {M N P : MixedComplex} (g : SeriesMap N P) :
-    seriesCompMapHom g (seriesHomZero M N) = seriesHomZero M P := by
+private theorem zp {M N P : MixedComplex} (g : SeriesMap N P) :
+    seriesCompMapHom g (zA M N) = zA M P := by
   funext k; funext n
-  unfold seriesCompMapHom seriesHomZero
+  unfold seriesCompMapHom zA
   calc abFinSum (k + 1) _ = abFinSum (k + 1) (fun _ => abZero (M.obj n) (P.obj (n + 2 * k + 1))) :=
-        abFinSum_ext (fun j => by rw [abComp_zero, abComp_zero])
-    _ = abZero _ _ := abFinSum_zero_fn (k + 1)
+        qC (fun j => by rw [qJ, qJ])
+    _ = abZero _ _ := zY (k + 1)
 
 private theorem seriesCompHomMap_sub_right {M N P : MixedComplex}
     (H : SeriesHomotopy N P) (f₁ f₂ : SeriesMap M N) (k n : Nat) :
-    seriesCompHomMap H (seriesSub f₁ f₂) k n =
+    seriesCompHomMap H (qf f₁ f₂) k n =
       abSub (seriesCompHomMap H f₁ k n) (seriesCompHomMap H f₂ k n) := by
-  unfold seriesCompHomMap seriesSub
-  rw [← abFinSum_sub]
-  apply abFinSum_ext; intro j
-  unfold abSub; rw [abComp_add, abComp_neg, abComp_add, abComp_neg]
+  unfold seriesCompHomMap qf
+  rw [← zL]
+  apply qC; intro j
+  unfold abSub; rw [qG, qO, qG, qO]
 
 /-!
 ### Section 4c: Defect Calculus for `IsPertMorphism` (Composition & Inversion) and BPL
 -/
 
-private def pertDefectZero {M N : MixedComplex}
+private def qn {M N : MixedComplex}
     (dM : SeriesHomotopy M M) (dN : SeriesHomotopy N N) (f : SeriesMap M N) (k : Nat) :
     AbHom (M.obj 0) (N.obj (2 * k + 1)) :=
   abSub
@@ -3018,7 +3018,7 @@ private def pertDefectZero {M N : MixedComplex}
     (abComp (abCast (F := N.obj) (by omega : 0 + 2 * k + 1 = 2 * k + 1))
       (seriesCompMapHom f dM k 0))
 
-private def pertDefectSucc {M N : MixedComplex}
+private def qo {M N : MixedComplex}
     (dM : SeriesHomotopy M M) (dN : SeriesHomotopy N N) (f : SeriesMap M N) (k n : Nat) :
     AbHom (M.obj (n + 1)) (N.obj (n + 2 * (k + 1))) :=
   abSub
@@ -3036,38 +3036,38 @@ private theorem abSub_eq_zero_iff {A B : Ab} (a b : AbHom A B) :
     abSub a b = abZero A B ↔ a = b := by
   constructor
   · intro h
-    calc a = abAdd (abSub a b) b := by unfold abSub; rw [abAdd_assoc, abNeg_add_cancel, abAdd_zero]
+    calc a = abAdd (abSub a b) b := by unfold abSub; rw [qS, qh, qM]
       _ = abAdd (abZero A B) b := by rw [h]
-      _ = b := abZero_add b
-  · intro h; subst h; exact abAdd_neg_cancel a
+      _ = b := qQ b
+  · intro h; subst h; exact qV a
 
-private theorem isPertMorphism_iff_defect {M N : MixedComplex}
+private theorem zI {M N : MixedComplex}
     (dM : SeriesHomotopy M M) (dN : SeriesHomotopy N N) (f : SeriesMap M N) :
-    IsPertMorphism dM dN f ↔
+    qZ dM dN f ↔
       (∀ n, abComp (N.b n) (f 0 (n + 1)) = abComp (f 0 n) (M.b n)) ∧
-      (∀ k, pertDefectZero dM dN f k = abZero _ _) ∧
-      (∀ k n, pertDefectSucc dM dN f k n = abZero _ _) := by
-  unfold IsPertMorphism pertDefectZero pertDefectSucc
+      (∀ k, qn dM dN f k = abZero _ _) ∧
+      (∀ k n, qo dM dN f k n = abZero _ _) := by
+  unfold qZ qn qo
   simp only [abSub_eq_zero_iff]
 
 private theorem pertDefectZero_id {N : MixedComplex} (dN : SeriesHomotopy N N) (k : Nat) :
-    pertDefectZero dN dN (seriesId N) k = abZero _ _ := by
-  unfold pertDefectZero
-  rw [seriesCompHomMap_id_right, seriesCompMapHom_id_left]
+    qn dN dN (seriesId N) k = abZero _ _ := by
+  unfold qn
+  rw [zv, zf]
   dsimp only [seriesId]
-  unfold abSub; rw [abComp_zero, abComp_zero, abZero_add, abAdd_neg_cancel]
+  unfold abSub; rw [qJ, qJ, qQ, qV]
 
 private theorem pertDefectSucc_id {N : MixedComplex} (dN : SeriesHomotopy N N) (k n : Nat) :
-    pertDefectSucc dN dN (seriesId N) k n = abZero _ _ := by
-  unfold pertDefectSucc
-  rw [seriesCompHomMap_id_right, seriesCompMapHom_id_left]
+    qo dN dN (seriesId N) k n = abZero _ _ := by
+  unfold qo
+  rw [zv, zf]
   dsimp only [seriesId]
-  unfold abSub; rw [abComp_zero, abComp_zero, abZero_comp, abZero_add, abAdd_neg_cancel]
+  unfold abSub; rw [qJ, qJ, qU, qQ, qV]
 
 -- Unified cast helper for `N.b` on `seriesComp`
 private theorem pert_b_comp_g {N P : MixedComplex}
     {dN : SeriesHomotopy N N} {dP : SeriesHomotopy P P} {g : SeriesMap N P}
-    (hg : IsPertMorphism dN dP g) (j m : Nat) :
+    (hg : qZ dN dP g) (j m : Nat) :
     abComp (P.b (m + 2 * (j + 1)))
       (abComp (abCast (F := P.obj) (Nat.add_right_comm m 1 (2 * (j + 1)))) (g (j + 1) (m + 1))) =
     abSub
@@ -3076,11 +3076,11 @@ private theorem pert_b_comp_g {N P : MixedComplex}
           (seriesCompMapHom g dN j (m + 1))))
       (abComp (abCast (F := P.obj) (by omega : (m + 1) + 2 * j + 1 = m + 2 * (j + 1)))
         (seriesCompHomMap dP g j (m + 1))) :=
-  (abEq_sub_iff_add _ _ _).mpr (hg.2.2 j m)
+  (zi _ _ _).mpr (hg.2.2 j m)
 
 private theorem pert_b_comp_g_zero {N P : MixedComplex}
     {dN : SeriesHomotopy N N} {dP : SeriesHomotopy P P} {g : SeriesMap N P}
-    (hg : IsPertMorphism dN dP g) (j : Nat) :
+    (hg : qZ dN dP g) (j : Nat) :
     abComp (P.b (2 * j + 1))
       (abComp (abCast (F := P.obj) (Nat.zero_add (2 * (j + 1)))) (g (j + 1) 0)) =
     abSub
@@ -3088,19 +3088,19 @@ private theorem pert_b_comp_g_zero {N P : MixedComplex}
         (seriesCompMapHom g dN j 0))
       (abComp (abCast (F := P.obj) (by omega : 0 + 2 * j + 1 = 2 * j + 1))
         (seriesCompHomMap dP g j 0)) :=
-  (abEq_sub_iff_add _ _ _).mpr (hg.2.1 j)
+  (zi _ _ _).mpr (hg.2.1 j)
 
 -- Key algebraic lemma: defect of `g ∘ f` when `g` is a perturbed morphism and `f 0` commutes with `b`
 private theorem pertDefectSucc_comp {M N P : MixedComplex}
     {dM : SeriesHomotopy M M} {dN : SeriesHomotopy N N} {dP : SeriesHomotopy P P}
     {g : SeriesMap N P} {f : SeriesMap M N}
-    (hg : IsPertMorphism dN dP g)
+    (hg : qZ dN dP g)
     (hf0 : ∀ n, abComp (N.b n) (f 0 (n + 1)) = abComp (f 0 n) (M.b n))
     (k n : Nat) :
-    pertDefectSucc dM dP (seriesComp g f) k n =
+    qo dM dP (seriesComp g f) k n =
       abFinSum (k + 1) (fun j =>
         abComp (abCast (F := P.obj) (by omega : (n + 2 * (k - j.val + 1)) + 2 * j.val = n + 2 * (k + 1)))
-          (abComp (g j.val (n + 2 * (k - j.val + 1))) (pertDefectSucc dM dN f (k - j.val) n))) := by
+          (abComp (g j.val (n + 2 * (k - j.val + 1))) (qo dM dN f (k - j.val) n))) := by
   -- Expand RHS sum of `g j ∘ pertDefectSucc f (k - j)` into 4 sums:
   -- R1 = ∑_{j=0}^k g j ∘ (N.b ∘ f (k+1-j))
   -- R2 = ∑_{j=0}^k g j ∘ (dN ∘ f) (k-j) = (g ∘ (dN ∘ f)) k = ((g ∘ dN) ∘ f) k
@@ -3117,7 +3117,7 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
   have hR_split :
       abFinSum (k + 1) (fun j =>
         abComp (abCast (F := P.obj) (by omega : (n + 2 * (k - j.val + 1)) + 2 * j.val = n + 2 * (k + 1)))
-          (abComp (g j.val (n + 2 * (k - j.val + 1))) (pertDefectSucc dM dN f (k - j.val) n))) =
+          (abComp (g j.val (n + 2 * (k - j.val + 1))) (qo dM dN f (k - j.val) n))) =
       abSub
         (abAdd
           (abFinSum (k + 1) (fun j =>
@@ -3134,7 +3134,7 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
               (abComp (g j.val (n + 2 * (k - j.val + 1))) (abComp (f (k - j.val + 1) n) (M.b n)))))
           (abComp (abCast (F := P.obj) (by omega : (n + 1) + 2 * k + 1 = n + 2 * (k + 1)))
             (seriesCompMapHom g (seriesCompMapHom f dM) k (n + 1)))) := by
-    unfold pertDefectSucc
+    unfold qo
     have hstep : ∀ j : Fin (k + 1),
         abComp (abCast (F := P.obj) (by omega : (n + 2 * (k - j.val + 1)) + 2 * j.val = n + 2 * (k + 1)))
           (abComp (g j.val (n + 2 * (k - j.val + 1)))
@@ -3165,30 +3165,30 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
                 (seriesCompMapHom f dM (k - j.val) (n + 1))))) := by
       intro j
       unfold abSub
-      rw [abComp_add, abComp_neg, abComp_add, abComp_add, abComp_add, abComp_neg, abComp_add, abComp_add]
+      rw [qG, qO, qG, qG, qG, qO, qG, qG]
       have hc : ∀ {m₁ m₂ : Nat} (hm : m₁ = m₂) (hA : m₂ + 2 * j.val = n + 2 * (k + 1))
           (hB : m₁ + 2 * j.val = n + 2 * (k + 1)),
           abComp (abCast (F := P.obj) hA) (abComp (g j.val m₂) (abCast (F := N.obj) hm)) =
             abComp (abCast (F := P.obj) hB) (g j.val m₁) := by
-        intro m₁ m₂ hm hA hB; subst hm; rw [abCast_rfl, abComp_id]
+        intro m₁ m₂ hm hA hB; subst hm; rw [qB, qF]
       congr 1
       · congr 1
-        rw [← abComp_assoc (g j.val _), ← abComp_assoc (abCast (F := P.obj) _), hc _ _ _, abComp_assoc]
+        rw [← qA (g j.val _), ← qA (abCast (F := P.obj) _), hc _ _ _, qA]
       · congr 1; congr 1
-        rw [← abComp_assoc (g j.val _), ← abComp_assoc (abCast (F := P.obj) _), hc _ _ _, abComp_assoc]
-    rw [abFinSum_ext hstep, abFinSum_sub, abFinSum_add, abFinSum_add]
+        rw [← qA (g j.val _), ← qA (abCast (F := P.obj) _), hc _ _ _, qA]
+    rw [qC hstep, zL, qY, qY]
     congr 1
     · congr 1
-      unfold seriesCompMapHom; rw [abComp_finSum]
-      apply abFinSum_ext; intro j
-      dsimp only; rw [← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _), abCast_nat_comp]
+      unfold seriesCompMapHom; rw [qI]
+      apply qC; intro j
+      dsimp only; rw [← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _), qD]
     · congr 1
-      unfold seriesCompMapHom; rw [abComp_finSum]
-      apply abFinSum_ext; intro j
-      dsimp only; rw [← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _), abCast_nat_comp]
-  rw [hR_split, seriesCompMapHom_homMap, seriesCompMapHom_assoc]
+      unfold seriesCompMapHom; rw [qI]
+      apply qC; intro j
+      dsimp only; rw [← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _), qD]
+  rw [hR_split, zh, zT]
   -- Now expand LHS `pertDefectSucc dM dP (seriesComp g f) k n`
-  unfold pertDefectSucc
+  unfold qo
   -- Rewrite `P.b ∘ (g ∘ f) (k+1) (n+1)` by splitting off `j = 0`
   have hPb :
       abComp (P.b (n + 2 * (k + 1)))
@@ -3209,7 +3209,7 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
             (abComp (abCast (F := P.obj) (by omega : (n + 1) + 2 * k + 1 = n + 2 * (k + 1)))
               (seriesCompHomMap (seriesCompHomMap dP g) f k (n + 1))))) := by
     unfold seriesComp
-    rw [abComp_finSum, abComp_finSum, abFinSum_succ_first]
+    rw [qI, qI, qP]
     -- First term j = 0: P.b ∘ g 0 ∘ f (k+1) = g 0 ∘ N.b ∘ f (k+1)
     have hj0 :
         abComp (P.b (n + 2 * (k + 1)))
@@ -3221,18 +3221,18 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
             (abComp (N.b (n + 2 * (k - 0 + 1)))
               (abComp (abCast (F := N.obj) (Nat.add_right_comm n 1 (2 * (k - 0 + 1))))
                 (f (k - 0 + 1) (n + 1))))) := by
-      rw [← abComp_assoc (abCast (F := P.obj) (Nat.add_right_comm n 1 (2 * (k + 1)))),
-        abCast_nat_comp, abCast_rfl, abId_comp]
+      rw [← qA (abCast (F := P.obj) (Nat.add_right_comm n 1 (2 * (k + 1)))),
+        qD, qB, qE]
       have hnat : abComp (abCast (F := P.obj) (Nat.add_right_comm n 1 (2 * (k + 1))))
           (g 0 ((n + 1) + 2 * (k + 1))) =
           abComp (g 0 (n + 2 * (k + 1) + 1)) (abCast (F := N.obj) (Nat.add_right_comm n 1 (2 * (k + 1)))) := by
         have hstep : ∀ {m₁ m₂ : Nat} (hm : m₁ = m₂),
             abComp (abCast (F := P.obj) hm) (g 0 m₁) = abComp (g 0 m₂) (abCast (F := N.obj) hm) := by
-          intro m₁ m₂ hm; subst hm; rw [abCast_rfl, abCast_rfl, abId_comp, abComp_id]
+          intro m₁ m₂ hm; subst hm; rw [qB, qB, qE, qF]
         exact hstep _
       dsimp only [Nat.sub_zero]
-      rw [← abComp_assoc (abCast (F := P.obj) _), hnat, abComp_assoc, ← abComp_assoc (P.b _),
-        hg.1 _, abComp_assoc]
+      rw [← qA (abCast (F := P.obj) _), hnat, qA, ← qA (P.b _),
+        hg.1 _, qA]
     -- Remaining terms j.succ (j : Fin (k + 1)): use pert_b_comp_g
     have hrem :
         abFinSum (k + 1) (fun j =>
@@ -3305,20 +3305,20 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
                 (hc : a₁ + 2 * (j.val + 1) = (n + 2 * (k + 1)) + 1),
                 abComp (abCast (F := P.obj) hc) (g (j.val + 1) a₁) =
                   abComp (abCast (F := P.obj) hb) (abComp (g (j.val + 1) a₂) (abCast (F := N.obj) ha)) := by
-              intro a₁ a₂ ha hb hc; subst ha; rw [abCast_rfl, abComp_id]
-            rw [← abComp_assoc (abCast (F := P.obj) (Nat.add_right_comm n 1 (2 * (k + 1)))),
-              abCast_nat_comp, hstep hm1 (by omega) _]
+              intro a₁ a₂ ha hb hc; subst ha; rw [qB, qF]
+            rw [← qA (abCast (F := P.obj) (Nat.add_right_comm n 1 (2 * (k + 1)))),
+              qD, hstep hm1 (by omega) _]
             have hcast2 : abCast (F := P.obj) (by omega : (m + 1) + 2 * (j.val + 1) = (n + 2 * (k + 1)) + 1) =
                 abComp (abCast (F := P.obj) (congrArg (· + 1) hm2)) (abCast (F := P.obj) (Nat.add_right_comm m 1 (2 * (j.val + 1)))) := by
-              rw [abCast_nat_comp]
-            rw [hcast2, abComp_assoc (abCast (F := P.obj) (congrArg (· + 1) hm2)),
-              ← abComp_assoc (P.b _), ← abCast_natural P.b hm2, abComp_assoc]
-          rw [← abComp_assoc (abCast (F := P.obj) h1), ← abComp_assoc (abCast (F := P.obj) _),
-            ← abComp_assoc (P.b _), hPbg,
-            ← abComp_assoc (abCast (F := P.obj) (Nat.add_right_comm m 1 (2 * (j.val + 1)))),
-            ← abComp_assoc (P.b _), pert_b_comp_g hg j.val m]
+              rw [qD]
+            rw [hcast2, qA (abCast (F := P.obj) (congrArg (· + 1) hm2)),
+              ← qA (P.b _), ← zH P.b hm2, qA]
+          rw [← qA (abCast (F := P.obj) h1), ← qA (abCast (F := P.obj) _),
+            ← qA (P.b _), hPbg,
+            ← qA (abCast (F := P.obj) (Nat.add_right_comm m 1 (2 * (j.val + 1)))),
+            ← qA (P.b _), pert_b_comp_g hg j.val m]
           unfold abSub
-          rw [abAdd_comp, abAdd_comp, abNeg_comp, abComp_add, abComp_add, abComp_neg, abAdd_comp, abAdd_comp, abNeg_comp]
+          rw [qN, qN, qW, qG, qG, qO, qN, qN, qW]
           congr 1
           · congr 1
             have hmap : ∀ {a₁ a₂ : Nat} (ha : a₁ = a₂)
@@ -3327,8 +3327,8 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
                 abComp (abCast (F := P.obj) hm2)
                   (abComp (abCast (F := P.obj) hA) (abComp (seriesCompMapHom g dN j.val a₂) (abCast (F := N.obj) ha))) =
                 abComp (abCast (F := P.obj) hB) (seriesCompMapHom g dN j.val a₁) := by
-              intro a₁ a₂ ha hA hB; subst ha; rw [abCast_rfl, abComp_id, ← abComp_assoc, abCast_nat_comp]
-            rw [abComp_assoc (abCast (F := P.obj) _) (seriesCompMapHom g dN j.val _), hmap hm1 _ _, abComp_assoc]
+              intro a₁ a₂ ha hA hB; subst ha; rw [qB, qF, ← qA, qD]
+            rw [qA (abCast (F := P.obj) _) (seriesCompMapHom g dN j.val _), hmap hm1 _ _, qA]
           · congr 1
             have hhom : ∀ {a₁ a₂ : Nat} (ha : a₁ = a₂)
                 (hA : a₂ + 2 * j.val + 1 = m + 2 * (j.val + 1))
@@ -3336,18 +3336,18 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
                 abComp (abCast (F := P.obj) hm2)
                   (abComp (abCast (F := P.obj) hA) (abComp (seriesCompHomMap dP g j.val a₂) (abCast (F := N.obj) ha))) =
                 abComp (abCast (F := P.obj) hB) (seriesCompHomMap dP g j.val a₁) := by
-              intro a₁ a₂ ha hA hB; subst ha; rw [abCast_rfl, abComp_id, ← abComp_assoc, abCast_nat_comp]
-            rw [abComp_assoc (abCast (F := P.obj) _) (seriesCompHomMap dP g j.val _), hhom hm1 _ _, abComp_assoc]
+              intro a₁ a₂ ha hA hB; subst ha; rw [qB, qF, ← qA, qD]
+            rw [qA (abCast (F := P.obj) _) (seriesCompHomMap dP g j.val _), hhom hm1 _ _, qA]
         exact haux hsub _
-      rw [abFinSum_ext hterm, abFinSum_sub, abFinSum_add]
+      rw [qC hterm, zL, qY]
       -- Rearrange `abSub (abAdd A B) C = abAdd A (abSub B C)`
-      unfold abSub; rw [abAdd_assoc]
+      unfold abSub; rw [qS]
       congr 1
       unfold seriesCompHomMap
-      rw [abComp_finSum, abComp_finSum]
+      rw [qI, qI]
       congr 1
-      · apply abFinSum_ext; intro j; dsimp only; rw [← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _), abCast_nat_comp]
-      · congr 1; apply abFinSum_ext; intro j; dsimp only; rw [← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _), abCast_nat_comp]
+      · apply qC; intro j; dsimp only; rw [← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _), qD]
+      · congr 1; apply qC; intro j; dsimp only; rw [← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _), qD]
     dsimp only [Fin.val_succ]
     rw [hj0, hrem]
     -- Now combine `j = 0` term with `j = 1..k` terms of `hrem`, leaving `j = k + 1` term!
@@ -3383,7 +3383,7 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
               (abComp (abCast (F := N.obj) (Nat.add_right_comm n 1 (2 * (k + 1 - j.val))))
                 (f (k + 1 - j.val) (n + 1)))))
       have h1 : abFinSum (k + 2) F = abAdd (F ⟨0, Nat.zero_lt_succ _⟩) (abFinSum (k + 1) (fun j => F j.succ)) :=
-        abFinSum_succ_first (k + 1) F
+        qP (k + 1) F
       have h2 : abFinSum (k + 2) F = abAdd (abFinSum (k + 1) (fun j => F j.castSucc)) (F ⟨k + 1, Nat.lt_succ_self _⟩) := rfl
       have hEq := h1.symm.trans h2
       have hL1 : F ⟨0, Nat.zero_lt_succ _⟩ =
@@ -3399,7 +3399,7 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
                 (abComp (N.b (n + 2 * (k - j.val)))
                   (abComp (abCast (F := N.obj) (Nat.add_right_comm n 1 (2 * (k - j.val))))
                     (f (k - j.val) (n + 1)))))) := by
-        apply abFinSum_ext; intro j
+        apply qC; intro j
         dsimp only [F, Fin.val_succ]
         have hsub : k + 1 - (j.val + 1) = k - j.val := Nat.succ_sub_succ_eq_sub k j.val
         have haux : ∀ {r : Nat} (hr : r = k - j.val) (hc : (n + 2 * r) + 2 * (j.val + 1) = n + 2 * (k + 1)),
@@ -3418,7 +3418,7 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
                 (abComp (N.b (n + 2 * (k - j.val + 1)))
                   (abComp (abCast (F := N.obj) (Nat.add_right_comm n 1 (2 * (k - j.val + 1))))
                     (f (k - j.val + 1) (n + 1)))))) := by
-        apply abFinSum_ext; intro j
+        apply qC; intro j
         dsimp only [F, Fin.val_castSucc]
         have hsub : k + 1 - j.val = k - j.val + 1 := Nat.succ_sub (Nat.le_of_lt_succ j.isLt)
         have haux : ∀ {r : Nat} (hr : r = k - j.val + 1) (hc : (n + 2 * r) + 2 * j.val = n + 2 * (k + 1)),
@@ -3441,14 +3441,14 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
             abComp (abCast (F := P.obj) (by omega : n + 2 * (k + 1) = n + 2 * (k + 1)))
               (abComp (g (k + 1) n) (abComp (f 0 n) (M.b n))) := by
           intro r hr hc; subst hr
-          rw [abCast_rfl, abId_comp]
+          rw [qB, qE]
           change abComp (g (k + 1) n) (abComp (N.b n) (abComp (abCast (F := N.obj) _) (f 0 (n + 1)))) =
             abComp (abId (P.obj (n + 2 * (k + 1)))) (abComp (g (k + 1) n) (abComp (f 0 n) (M.b n)))
-          rw [abCast_rfl, abId_comp, hf0 n, abId_comp]
+          rw [qB, qE, hf0 n, qE]
         exact haux hsub _
       rw [← hL1, ← hL2, ← hR1, ← hR2]
       exact hEq
-    rw [← abAdd_assoc, hcomb, abAdd_assoc]
+    rw [← qS, hcomb, qS]
   -- Also expand `(g ∘ f) (k+1) n ∘ M.b n` by splitting off last term `j = k + 1`
   have hMb :
       abComp (seriesComp g f (k + 1) n) (M.b n) =
@@ -3459,17 +3459,17 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
         (abComp (abCast (F := P.obj) (by omega : n + 2 * (k + 1) = n + 2 * (k + 1)))
           (abComp (g (k + 1) n) (abComp (f 0 n) (M.b n)))) := by
     unfold seriesComp
-    rw [abFinSum_comp]
+    rw [qc]
     change abAdd (abFinSum (k + 1) _) _ = _
     congr 1
-    · apply abFinSum_ext; intro j
+    · apply qC; intro j
       dsimp only [Fin.val_castSucc]
       have hsub : k + 1 - j.val = k - j.val + 1 := Nat.succ_sub (Nat.le_of_lt_succ j.isLt)
       have haux : ∀ {r : Nat} (hr : r = k - j.val + 1) (hc : (n + 2 * r) + 2 * j.val = n + 2 * (k + 1)),
           abComp (abComp (abCast (F := P.obj) hc) (abComp (g j.val (n + 2 * r)) (f r n))) (M.b n) =
             abComp (abCast (F := P.obj) (by omega : (n + 2 * (k - j.val + 1)) + 2 * j.val = n + 2 * (k + 1)))
               (abComp (g j.val (n + 2 * (k - j.val + 1))) (abComp (f (k - j.val + 1) n) (M.b n))) := by
-        intro r hr hc; subst hr; rw [abComp_assoc, abComp_assoc]
+        intro r hr hc; subst hr; rw [qA, qA]
       exact haux hsub _
     · dsimp only
       have hsub : k + 1 - (k + 1) = 0 := Nat.sub_self (k + 1)
@@ -3477,9 +3477,9 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
           abComp (abComp (abCast (F := P.obj) hc) (abComp (g (k + 1) (n + 2 * r)) (f r n))) (M.b n) =
             abComp (abCast (F := P.obj) (by omega : n + 2 * (k + 1) = n + 2 * (k + 1)))
               (abComp (g (k + 1) n) (abComp (f 0 n) (M.b n))) := by
-        intro r hr hc; subst hr; rw [abComp_assoc, abComp_assoc]; rfl
+        intro r hr hc; subst hr; rw [qA, qA]; rfl
       exact haux hsub _
-  rw [hPb, hMb, seriesCompHomMap_assoc]
+  rw [hPb, hMb, zl]
   -- Pure abelian group cancellation: `((A + (C + (B - D))) + D) - ((E + C) + F) = (A + B) - (E + F)`!
   have hcancel : ∀ {X Y : Ab} (A B C D E F : AbHom X Y),
       abSub (abAdd (abAdd A (abAdd C (abSub B D))) D) (abAdd (abAdd E C) F) =
@@ -3506,15 +3506,15 @@ private theorem pertDefectSucc_comp {M N P : MixedComplex}
 private theorem pertDefectZero_comp {M N P : MixedComplex}
     {dM : SeriesHomotopy M M} {dN : SeriesHomotopy N N} {dP : SeriesHomotopy P P}
     {g : SeriesMap N P} {f : SeriesMap M N}
-    (hg : IsPertMorphism dN dP g) (k : Nat) :
-    pertDefectZero dM dP (seriesComp g f) k =
+    (hg : qZ dN dP g) (k : Nat) :
+    qn dM dP (seriesComp g f) k =
       abFinSum (k + 1) (fun j =>
         abComp (abCast (F := P.obj) (by omega : (2 * (k - j.val) + 1) + 2 * j.val = 2 * k + 1))
-          (abComp (g j.val (2 * (k - j.val) + 1)) (pertDefectZero dM dN f (k - j.val)))) := by
+          (abComp (g j.val (2 * (k - j.val) + 1)) (qn dM dN f (k - j.val)))) := by
   have hR_split :
       abFinSum (k + 1) (fun j =>
         abComp (abCast (F := P.obj) (by omega : (2 * (k - j.val) + 1) + 2 * j.val = 2 * k + 1))
-          (abComp (g j.val (2 * (k - j.val) + 1)) (pertDefectZero dM dN f (k - j.val)))) =
+          (abComp (g j.val (2 * (k - j.val) + 1)) (qn dM dN f (k - j.val)))) =
       abSub
         (abAdd
           (abFinSum (k + 1) (fun j =>
@@ -3527,7 +3527,7 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
             (seriesCompMapHom g (seriesCompHomMap dN f) k 0)))
         (abComp (abCast (F := P.obj) (by omega : 0 + 2 * k + 1 = 2 * k + 1))
           (seriesCompMapHom g (seriesCompMapHom f dM) k 0)) := by
-    unfold pertDefectZero
+    unfold qn
     have hstep : ∀ j : Fin (k + 1),
         abComp (abCast (F := P.obj) (by omega : (2 * (k - j.val) + 1) + 2 * j.val = 2 * k + 1))
           (abComp (g j.val (2 * (k - j.val) + 1))
@@ -3553,28 +3553,28 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
               (seriesCompMapHom f dM (k - j.val) 0))) := by
       intro j
       unfold abSub
-      rw [abComp_add, abComp_neg, abComp_add, abComp_add, abComp_neg, abComp_add]
+      rw [qG, qO, qG, qG, qO, qG]
       have hc : ∀ {m₁ m₂ : Nat} (hm : m₁ = m₂) (hA : m₂ + 2 * j.val = 2 * k + 1)
           (hB : m₁ + 2 * j.val = 2 * k + 1),
           abComp (abCast (F := P.obj) hA) (abComp (g j.val m₂) (abCast (F := N.obj) hm)) =
             abComp (abCast (F := P.obj) hB) (g j.val m₁) := by
-        intro m₁ m₂ hm hA hB; subst hm; rw [abCast_rfl, abComp_id]
+        intro m₁ m₂ hm hA hB; subst hm; rw [qB, qF]
       congr 1
       · congr 1
-        rw [← abComp_assoc (g j.val _), ← abComp_assoc (abCast (F := P.obj) _), hc _ _ _, abComp_assoc]
+        rw [← qA (g j.val _), ← qA (abCast (F := P.obj) _), hc _ _ _, qA]
       · congr 1
-        rw [← abComp_assoc (g j.val _), ← abComp_assoc (abCast (F := P.obj) _), hc _ _ _, abComp_assoc]
-    rw [abFinSum_ext hstep, abFinSum_sub, abFinSum_add]
+        rw [← qA (g j.val _), ← qA (abCast (F := P.obj) _), hc _ _ _, qA]
+    rw [qC hstep, zL, qY]
     congr 1
     · congr 1
-      unfold seriesCompMapHom; rw [abComp_finSum]
-      apply abFinSum_ext; intro j
-      dsimp only; rw [← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _), abCast_nat_comp]
-    · unfold seriesCompMapHom; rw [abComp_finSum]
-      apply abFinSum_ext; intro j
-      dsimp only; rw [← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _), abCast_nat_comp]
-  rw [hR_split, seriesCompMapHom_homMap, seriesCompMapHom_assoc]
-  unfold pertDefectZero
+      unfold seriesCompMapHom; rw [qI]
+      apply qC; intro j
+      dsimp only; rw [← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _), qD]
+    · unfold seriesCompMapHom; rw [qI]
+      apply qC; intro j
+      dsimp only; rw [← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _), qD]
+  rw [hR_split, zh, zT]
+  unfold qn
   have hPb :
       abComp (P.b (2 * k + 1))
         (abComp (abCast (F := P.obj) (Nat.zero_add (2 * (k + 1)))) (seriesComp g f (k + 1) 0)) =
@@ -3591,7 +3591,7 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
           (abComp (abCast (F := P.obj) (by omega : 0 + 2 * k + 1 = 2 * k + 1))
             (seriesCompHomMap (seriesCompHomMap dP g) f k 0))) := by
     unfold seriesComp
-    rw [abComp_finSum, abComp_finSum, abFinSum_succ_first]
+    rw [qI, qI, qP]
     -- `j = 0` term
     have hj0 :
         abComp (P.b (2 * k + 1))
@@ -3616,10 +3616,10 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
                 (abComp (abCast (F := N.obj) hm) f0))) := by
         intro m f0 hm hc1 hc2 hc3
         subst hm
-        rw [abCast_rfl, abId_comp, ← abComp_assoc (abCast (F := P.obj) hc2), abCast_nat_comp,
-          abCast_rfl, abId_comp, abCast_rfl, abId_comp, ← abComp_assoc (P.b _)]
+        rw [qB, qE, ← qA (abCast (F := P.obj) hc2), qD,
+          qB, qE, qB, qE, ← qA (P.b _)]
         change abComp (abComp (P.b (2 * k + 1)) (g 0 ((2 * k + 1) + 1))) f0 = _
-        rw [hg.1 (2 * k + 1), abComp_assoc]
+        rw [hg.1 (2 * k + 1), qA]
       exact haux (f (k + 1) 0) (Nat.zero_add (2 * (k + 1))) _ _ _
     -- `j = j' + 1` terms: split off `j' = k` (where `k - j' = 0`, using `pert_b_comp_g_zero`)
     -- vs `j' < k` (where `k - j' ≥ 1`, using `pert_b_comp_g`)
@@ -3654,12 +3654,12 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
             (abComp (abCast (F := P.obj) (by omega : 0 + 2 * k + 1 = 2 * k + 1))
               (abComp (K k 0) (f 0 0))) := by
         intro K
-        unfold seriesCompHomMap; rw [abComp_finSum]
+        unfold seriesCompHomMap; rw [qI]
         change abAdd (abFinSum k _) _ = _
         congr 1
-        · apply abFinSum_ext; intro j'
+        · apply qC; intro j'
           dsimp only [Fin.val_castSucc]
-          rw [← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _), abCast_nat_comp]
+          rw [← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _), qD]
         · dsimp only
           have hsub : k - k = 0 := Nat.sub_self k
           have haux : ∀ {r : Nat} (hr : r = 0)
@@ -3668,7 +3668,7 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
               abComp (abCast (F := P.obj) h2)
                 (abComp (abCast (F := P.obj) h1) (abComp (K k (0 + 2 * r)) (f r 0))) =
               abComp (abCast (F := P.obj) h2) (abComp (K k 0) (f 0 0)) := by
-            intro r hr h1 h2; subst hr; rw [← abComp_assoc (abCast (F := P.obj) h2), abCast_nat_comp]
+            intro r hr h1 h2; subst hr; rw [← qA (abCast (F := P.obj) h2), qD]
           exact haux hsub _ _
       rw [hsplit_hom (seriesCompMapHom g dN), hsplit_hom (seriesCompHomMap dP g)]
       -- Rewrite the last term (`j' = k`) using `pert_b_comp_g_zero`
@@ -3694,10 +3694,10 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
               (abComp (abCast (F := P.obj) (by omega : 0 + 2 * k + 1 = 2 * k + 1))
                 (abComp (seriesCompHomMap dP g k 0) (f 0 0))) := by
           intro r hr hc1; subst hr
-          rw [← abComp_assoc (abCast (F := P.obj) (Nat.zero_add (2 * (k + 1)))), abCast_nat_comp,
-            ← abComp_assoc (abCast (F := P.obj) _), ← abComp_assoc (P.b (2 * k + 1))]
+          rw [← qA (abCast (F := P.obj) (Nat.zero_add (2 * (k + 1)))), qD,
+            ← qA (abCast (F := P.obj) _), ← qA (P.b (2 * k + 1))]
           change abComp (abComp (P.b (2 * k + 1)) (abComp (abCast (F := P.obj) (Nat.zero_add (2 * (k + 1)))) (g (k + 1) 0))) (f 0 0) = _
-          rw [pert_b_comp_g_zero hg k, abSub_comp, abComp_assoc, abComp_assoc]
+          rw [pert_b_comp_g_zero hg k, zt, qA, qA]
         exact haux hsub _
       -- Rewrite each `j' : Fin k` term using `pert_b_comp_g`
       have hbody :
@@ -3720,8 +3720,8 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
               (abFinSum k (fun j' =>
                 abComp (abCast (F := P.obj) (by omega : (0 + 2 * (k - j'.val)) + 2 * j'.val + 1 = 2 * k + 1))
                   (abComp (seriesCompHomMap dP g j'.val (0 + 2 * (k - j'.val))) (f (k - j'.val) 0))))) := by
-        rw [← abFinSum_sub, ← abFinSum_add]
-        apply abFinSum_ext; intro j'
+        rw [← zL, ← qY]
+        apply qC; intro j'
         have hsub : k + 1 - (j'.val + 1) = k - j'.val := by omega
         have hsub2 : k - (j'.val + 1) + 1 = k - j'.val := by omega
         let m := 2 * (k - (j'.val + 1)) + 1
@@ -3751,7 +3751,7 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
                   (abComp (abCast (F := P.obj) h_in) (g (j'.val + 1) (m + 1)))) =
               abComp (abCast (F := P.obj) ha)
                 (abComp (P.b a) (abComp (abCast (F := P.obj) h_in) (g (j'.val + 1) (m + 1)))) := by
-            intro a ha h_in; subst ha; rw [abCast_rfl, abId_comp, abCast_rfl, abId_comp]
+            intro a ha h_in; subst ha; rw [qB, qE, qB, qE]
           have hcore : ∀ {s : Nat} (hs : m + 1 = s) (f0 : AbHom (M.obj 0) (N.obj s))
               (h_all : s + 2 * (j'.val + 1) = (2 * k + 1) + 1),
               abComp (P.b (2 * k + 1))
@@ -3775,22 +3775,22 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
                     (abComp (abCast (F := P.obj) (Nat.add_right_comm m 1 (2 * (j'.val + 1))))
                       (g (j'.val + 1) (m + 1)))) := by
               rw [← hP_cast hm2 (Nat.add_right_comm m 1 (2 * (j'.val + 1))),
-                ← abComp_assoc (abCast (F := P.obj) (congrArg (· + 1) hm2)), abCast_nat_comp]
-            rw [← abComp_assoc (abCast (F := P.obj) h_all), ← abComp_assoc (P.b (2 * k + 1)),
+                ← qA (abCast (F := P.obj) (congrArg (· + 1) hm2)), qD]
+            rw [← qA (abCast (F := P.obj) h_all), ← qA (P.b (2 * k + 1)),
               hstep1, pert_b_comp_g hg j'.val m]
             unfold abSub
-            rw [abComp_add, abComp_neg, abComp_add, abAdd_comp, abNeg_comp, abAdd_comp]
-            rw [abComp_assoc, abComp_assoc, abComp_assoc, abComp_assoc,
-              ← abComp_assoc (abCast (F := P.obj) hm2) (abCast (F := P.obj) _), abCast_nat_comp,
-              abComp_assoc (abCast (F := P.obj) hm2) _ f0,
-              abComp_assoc (abCast (F := P.obj) _) (seriesCompHomMap dP g j'.val (m + 1)) f0,
-              ← abComp_assoc (abCast (F := P.obj) hm2) (abCast (F := P.obj) _), abCast_nat_comp,
-              abAdd_assoc, abCast_rfl, abId_comp]
+            rw [qG, qO, qG, qN, qW, qN]
+            rw [qA, qA, qA, qA,
+              ← qA (abCast (F := P.obj) hm2) (abCast (F := P.obj) _), qD,
+              qA (abCast (F := P.obj) hm2) _ f0,
+              qA (abCast (F := P.obj) _) (seriesCompHomMap dP g j'.val (m + 1)) f0,
+              ← qA (abCast (F := P.obj) hm2) (abCast (F := P.obj) _), qD,
+              qS, qB, qE]
           have hf0_eq : ∀ {t : Nat} (ht : t = k - j'.val) (h_nb : 0 + 2 * t = m + 1),
               abComp (abCast (F := N.obj) hm1.symm) (f (k - j'.val) 0) =
               abComp (abCast (F := N.obj) h_nb) (f t 0) := by
             intro t ht h_nb; subst ht; rfl
-          rw [← abComp_assoc (abCast (F := P.obj) (Nat.zero_add (2 * (k + 1)))), abCast_nat_comp,
+          rw [← qA (abCast (F := P.obj) (Nat.zero_add (2 * (k + 1)))), qD,
             ← hf0_eq hsub2 _]
           exact hcore hm1 (f (k - j'.val) 0) _
         exact haux hsub _
@@ -3813,11 +3813,11 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
           Y.add_comm (Y.neg (C.toFun x)) (D.toFun x), Y.add_assoc (D.toFun x), ← Y.add_assoc (B.toFun x)]
       exact hrearr _ _ _ _ _
     dsimp only [Fin.val_succ]
-    rw [hj0, hrest, ← abAdd_assoc]
+    rw [hj0, hrest, ← qS]
     congr 1
-    rw [abFinSum_succ_first]
+    rw [qP]
     rfl
-  rw [hPb, seriesCompHomMap_assoc]
+  rw [hPb, zl]
   -- Pure abelian group cancellation: `((A + (B - C)) + C) - D = (A + B) - D`
   have hcancel : ∀ {X Y : Ab} (A B C D : AbHom X Y),
       abSub (abAdd (abAdd A (abSub B C)) C) D = abSub (abAdd A B) D := by
@@ -3828,131 +3828,131 @@ private theorem pertDefectZero_comp {M N P : MixedComplex}
     rw [Y.add_assoc (A.toFun x), Y.add_assoc (B.toFun x), Y.neg_add_cancel, Y.add_zero]
   exact hcancel _ _ _ _
 
-private theorem isPertMorphism_comp {M N P : MixedComplex}
+private theorem zx {M N P : MixedComplex}
     {dM : SeriesHomotopy M M} {dN : SeriesHomotopy N N} {dP : SeriesHomotopy P P}
     {g : SeriesMap N P} {f : SeriesMap M N}
-    (hg : IsPertMorphism dN dP g) (hf : IsPertMorphism dM dN f) :
-    IsPertMorphism dM dP (seriesComp g f) := by
-  rw [isPertMorphism_iff_defect]
-  have hf_def := (isPertMorphism_iff_defect dM dN f).mp hf
+    (hg : qZ dN dP g) (hf : qZ dM dN f) :
+    qZ dM dP (seriesComp g f) := by
+  rw [zI]
+  have hf_def := (zI dM dN f).mp hf
   refine ⟨?_, ?_, ?_⟩
   · intro n
     have hcomp0 : ∀ m, seriesComp g f 0 m = abComp (g 0 m) (f 0 m) := by
       intro m; unfold seriesComp
       change abAdd (abZero _ _) (abComp (abCast (F := P.obj) _) (abComp (g 0 (m + 2 * 0)) (f 0 m))) = _
-      rw [abZero_add, abCast_rfl, abId_comp]; rfl
-    rw [hcomp0 (n + 1), hcomp0 n, ← abComp_assoc, hg.1 n, abComp_assoc, hf.1 n, ← abComp_assoc]
+      rw [qQ, qB, qE]; rfl
+    rw [hcomp0 (n + 1), hcomp0 n, ← qA, hg.1 n, qA, hf.1 n, ← qA]
   · intro k
     rw [pertDefectZero_comp hg k]
     have hz : ∀ j : Fin (k + 1),
         abComp (abCast (F := P.obj) (by omega : (2 * (k - j.val) + 1) + 2 * j.val = 2 * k + 1))
-          (abComp (g j.val (2 * (k - j.val) + 1)) (pertDefectZero dM dN f (k - j.val))) =
+          (abComp (g j.val (2 * (k - j.val) + 1)) (qn dM dN f (k - j.val))) =
         abZero (M.obj 0) (P.obj (2 * k + 1)) := by
-      intro j; rw [hf_def.2.1 (k - j.val), abComp_zero, abComp_zero]
-    rw [abFinSum_ext hz, abFinSum_zero]
+      intro j; rw [hf_def.2.1 (k - j.val), qJ, qJ]
+    rw [qC hz, zE]
   · intro k n
     rw [pertDefectSucc_comp hg hf.1 k n]
     have hz : ∀ j : Fin (k + 1),
         abComp (abCast (F := P.obj) (by omega : (n + 2 * (k - j.val + 1)) + 2 * j.val = n + 2 * (k + 1)))
-          (abComp (g j.val (n + 2 * (k - j.val + 1))) (pertDefectSucc dM dN f (k - j.val) n)) =
+          (abComp (g j.val (n + 2 * (k - j.val + 1))) (qo dM dN f (k - j.val) n)) =
         abZero (M.obj (n + 1)) (P.obj (n + 2 * (k + 1))) := by
-      intro j; rw [hf_def.2.2 (k - j.val) n, abComp_zero, abComp_zero]
-    rw [abFinSum_ext hz, abFinSum_zero]
+      intro j; rw [hf_def.2.2 (k - j.val) n, qJ, qJ]
+    rw [qC hz, zE]
 
 private theorem isPertMorphism_inv {N : MixedComplex}
     {d1 d2 : SeriesHomotopy N N} {Phi : SeriesMap N N}
     (h0 : ∀ n, Phi 0 n = abId (N.obj n))
-    (hPhi : IsPertMorphism d1 d2 Phi) :
-    IsPertMorphism d2 d1 (seriesInv Phi) := by
-  rw [isPertMorphism_iff_defect]
-  have hinv_b : ∀ n, abComp (N.b n) (seriesInv Phi 0 (n + 1)) = abComp (seriesInv Phi 0 n) (N.b n) := by
-    intro n; rw [seriesInv, seriesInv, abComp_id, abId_comp]
-  have hcomp_id : seriesComp Phi (seriesInv Phi) = seriesId N := seriesInv_comp_left Phi h0
+    (hPhi : qZ d1 d2 Phi) :
+    qZ d2 d1 (qT Phi) := by
+  rw [zI]
+  have hinv_b : ∀ n, abComp (N.b n) (qT Phi 0 (n + 1)) = abComp (qT Phi 0 n) (N.b n) := by
+    intro n; rw [qT, qT, qF, qE]
+  have hcomp_id : seriesComp Phi (qT Phi) = seriesId N := seriesInv_comp_left Phi h0
   refine ⟨hinv_b, ?_, ?_⟩
   · -- Strong induction on `k` for `pertDefectZero d2 d1 (seriesInv Phi) k = 0`
-    have hstrong : ∀ m : Nat, ∀ k : Nat, k < m → pertDefectZero d2 d1 (seriesInv Phi) k = abZero _ _ := by
+    have hstrong : ∀ m : Nat, ∀ k : Nat, k < m → qn d2 d1 (qT Phi) k = abZero _ _ := by
       intro m
       induction m with
       | zero => intro k hk; omega
       | succ m ih =>
         intro k hk
-        have hdef := pertDefectZero_comp (dM := d2) (f := seriesInv Phi) hPhi k
+        have hdef := pertDefectZero_comp (dM := d2) (f := qT Phi) hPhi k
         rw [hcomp_id, pertDefectZero_id] at hdef
-        rw [abFinSum_succ_first] at hdef
+        rw [qP] at hdef
         have hrest :
             abFinSum k (fun j : Fin k =>
               abComp (abCast (F := N.obj) (by omega : (2 * (k - (j.val + 1)) + 1) + 2 * (j.val + 1) = 2 * k + 1))
                 (abComp (Phi (j.val + 1) (2 * (k - (j.val + 1)) + 1))
-                  (pertDefectZero d2 d1 (seriesInv Phi) (k - (j.val + 1))))) =
+                  (qn d2 d1 (qT Phi) (k - (j.val + 1))))) =
             abZero _ _ := by
           have hz : ∀ j : Fin k,
               abComp (abCast (F := N.obj) (by omega : (2 * (k - (j.val + 1)) + 1) + 2 * (j.val + 1) = 2 * k + 1))
                 (abComp (Phi (j.val + 1) (2 * (k - (j.val + 1)) + 1))
-                  (pertDefectZero d2 d1 (seriesInv Phi) (k - (j.val + 1)))) = abZero _ _ := by
+                  (qn d2 d1 (qT Phi) (k - (j.val + 1)))) = abZero _ _ := by
             intro j
-            rw [ih (k - (j.val + 1)) (by omega), abComp_zero, abComp_zero]
-          rw [abFinSum_ext hz, abFinSum_zero]
+            rw [ih (k - (j.val + 1)) (by omega), qJ, qJ]
+          rw [qC hz, zE]
         dsimp only [Fin.val_zero, Nat.sub_zero, Fin.val_succ] at hdef
-        rw [hrest, abAdd_zero, h0, abId_comp, abCast_rfl, abId_comp] at hdef
+        rw [hrest, qM, h0, qE, qB, qE] at hdef
         exact hdef.symm
     exact fun k => hstrong (k + 1) k (Nat.lt_succ_self k)
   · -- Strong induction on `k` for `pertDefectSucc d2 d1 (seriesInv Phi) k n = 0`
-    have hstrong : ∀ m : Nat, ∀ k n : Nat, k < m → pertDefectSucc d2 d1 (seriesInv Phi) k n = abZero _ _ := by
+    have hstrong : ∀ m : Nat, ∀ k n : Nat, k < m → qo d2 d1 (qT Phi) k n = abZero _ _ := by
       intro m
       induction m with
       | zero => intro k _ hk; omega
       | succ m ih =>
         intro k n hk
-        have hdef := pertDefectSucc_comp (dM := d2) (f := seriesInv Phi) hPhi hinv_b k n
+        have hdef := pertDefectSucc_comp (dM := d2) (f := qT Phi) hPhi hinv_b k n
         rw [hcomp_id, pertDefectSucc_id] at hdef
-        rw [abFinSum_succ_first] at hdef
+        rw [qP] at hdef
         have hrest :
             abFinSum k (fun j : Fin k =>
               abComp (abCast (F := N.obj) (by omega : (n + 2 * (k - (j.val + 1) + 1)) + 2 * (j.val + 1) = n + 2 * (k + 1)))
                 (abComp (Phi (j.val + 1) (n + 2 * (k - (j.val + 1) + 1)))
-                  (pertDefectSucc d2 d1 (seriesInv Phi) (k - (j.val + 1)) n))) =
+                  (qo d2 d1 (qT Phi) (k - (j.val + 1)) n))) =
             abZero _ _ := by
           have hz : ∀ j : Fin k,
               abComp (abCast (F := N.obj) (by omega : (n + 2 * (k - (j.val + 1) + 1)) + 2 * (j.val + 1) = n + 2 * (k + 1)))
                 (abComp (Phi (j.val + 1) (n + 2 * (k - (j.val + 1) + 1)))
-                  (pertDefectSucc d2 d1 (seriesInv Phi) (k - (j.val + 1)) n)) = abZero _ _ := by
+                  (qo d2 d1 (qT Phi) (k - (j.val + 1)) n)) = abZero _ _ := by
             intro j
-            rw [ih (k - (j.val + 1)) n (by omega), abComp_zero, abComp_zero]
-          rw [abFinSum_ext hz, abFinSum_zero]
+            rw [ih (k - (j.val + 1)) n (by omega), qJ, qJ]
+          rw [qC hz, zE]
         dsimp only [Fin.val_zero, Nat.sub_zero, Fin.val_succ] at hdef
-        rw [hrest, abAdd_zero, h0, abId_comp, abCast_rfl, abId_comp] at hdef
+        rw [hrest, qM, h0, qE, qB, qE] at hdef
         exact hdef.symm
     exact fun k n => hstrong (k + 1) k n (Nat.lt_succ_self k)
 
 /-! ### Section 4d: Basic Perturbation Lemma (BPL) & Pillar 3 -/
 
-private def bplHomotopy {M N : MixedComplex} (sdr : ChainSDR M N) : SeriesHomotopy M M :=
+private def qd {M N : MixedComplex} (sdr : ChainSDR M N) : SeriesHomotopy M M :=
   fun k n => abSign k (abComp (sdr.h (n + 2 * k)) (bplBhIter sdr k n))
 
-private def bplHbIter {M N : MixedComplex} (sdr : ChainSDR M N) :
+private def zO {M N : MixedComplex} (sdr : ChainSDR M N) :
     (k n : Nat) → AbHom (M.obj n) (M.obj (n + 2 * k))
   | 0, n => abId (M.obj n)
-  | k + 1, n => abComp (sdr.h (n + 2 * k + 1)) (abComp (M.B (n + 2 * k)) (bplHbIter sdr k n))
+  | k + 1, n => abComp (sdr.h (n + 2 * k + 1)) (abComp (M.B (n + 2 * k)) (zO sdr k n))
 
 private def bplInclude {M N : MixedComplex} (sdr : ChainSDR M N) : SeriesMap N M :=
-  fun k n => abSign k (abComp (bplHbIter sdr k n) (sdr.i n))
+  fun k n => abSign k (abComp (zO sdr k n) (sdr.i n))
 
-private def bplPerturbDiff {M N : MixedComplex} (sdr : ChainSDR M N) : SeriesHomotopy N N :=
+private def zM {M N : MixedComplex} (sdr : ChainSDR M N) : SeriesHomotopy N N :=
   fun k n => abSign k
     (abComp (sdr.p (n + 2 * k + 1))
-      (abComp (M.B (n + 2 * k)) (abComp (bplHbIter sdr k n) (sdr.i n))))
+      (abComp (M.B (n + 2 * k)) (abComp (zO sdr k n) (sdr.i n))))
 
-private theorem bplBhIter_B_eq_B_bplHbIter {M N : MixedComplex} (sdr : ChainSDR M N) :
+private theorem za {M N : MixedComplex} (sdr : ChainSDR M N) :
     ∀ k n : Nat,
       abComp (bplBhIter sdr k (n + 1)) (M.B n) =
         abComp (abCast (F := M.obj) (Nat.add_right_comm n 1 (2 * k)).symm)
-          (abComp (M.B (n + 2 * k)) (bplHbIter sdr k n))
+          (abComp (M.B (n + 2 * k)) (zO sdr k n))
   | 0, n => by
-      dsimp only [bplBhIter, bplHbIter]
-      rw [abId_comp, abComp_id, abCast_rfl, abId_comp]; rfl
+      dsimp only [bplBhIter, zO]
+      rw [qE, qF, qB, qE]; rfl
   | k + 1, n => by
-      dsimp only [bplBhIter, bplHbIter]
-      rw [abComp_assoc, abComp_assoc, bplBhIter_B_eq_B_bplHbIter sdr k n]
+      dsimp only [bplBhIter, zO]
+      rw [qA, qA, za sdr k n]
       have hc : ∀ {m₁ m₂ : Nat} (hm : m₁ = m₂)
           (h1 : m₂ + 2 = (n + 2 * k + 1) + 1 + 1)
           (h2 : m₁ + 2 = (n + 2 * k + 1) + 1 + 1),
@@ -3960,7 +3960,7 @@ private theorem bplBhIter_B_eq_B_bplHbIter {M N : MixedComplex} (sdr : ChainSDR 
             (abComp (M.B (m₂ + 1)) (abComp (sdr.h m₂) (abCast (F := M.obj) hm))) =
           abComp (abCast (F := M.obj) h2)
             (abComp (M.B (m₁ + 1)) (sdr.h m₁)) := by
-        intro m₁ m₂ hm h1 h2; subst hm; rw [abCast_rfl, abComp_id]
+        intro m₁ m₂ hm h1 h2; subst hm; rw [qB, qF]
       have h1 : abComp (M.B (n + 1 + 2 * k + 1))
           (abComp (sdr.h (n + 1 + 2 * k))
             (abCast (F := M.obj) (Nat.add_right_comm n 1 (2 * k)).symm)) =
@@ -3970,23 +3970,23 @@ private theorem bplBhIter_B_eq_B_bplHbIter {M N : MixedComplex} (sdr : ChainSDR 
           (by omega : (n + 1 + 2 * k) + 2 = (n + 2 * k + 1) + 1 + 1)
           (by omega : (n + 2 * k + 1) + 2 = (n + 2 * k + 1) + 1 + 1)
         have hinv := congrArg (abComp (abCast (F := M.obj) (by omega : (n + 2 * k + 1) + 1 + 1 = (n + 1) + 2 * (k + 1)))) hstep
-        rw [← abComp_assoc (abCast (F := M.obj) _) (abCast (F := M.obj) _), abCast_nat_comp,
-          ← abComp_assoc (abCast (F := M.obj) _) (abCast (F := M.obj) _), abCast_nat_comp,
-          abCast_rfl, abId_comp] at hinv
+        rw [← qA (abCast (F := M.obj) _) (abCast (F := M.obj) _), qD,
+          ← qA (abCast (F := M.obj) _) (abCast (F := M.obj) _), qD,
+          qB, qE] at hinv
         exact hinv
-      rw [← abComp_assoc (sdr.h _), ← abComp_assoc (M.B _), h1, abComp_assoc, abComp_assoc]; rfl
+      rw [← qA (sdr.h _), ← qA (M.B _), h1, qA, qA]; rfl
 
 private theorem bpl_h_bplBhIter_B {M N : MixedComplex} (sdr : ChainSDR M N) (k n : Nat) :
     abComp (sdr.h (n + 1 + 2 * k)) (abComp (bplBhIter sdr k (n + 1)) (M.B n)) =
       abComp (abCast (F := M.obj) (by omega : n + 2 * (k + 1) = (n + 1) + 2 * k + 1))
-        (bplHbIter sdr (k + 1) n) := by
-  rw [bplBhIter_B_eq_B_bplHbIter sdr k n]
-  dsimp only [bplHbIter]
+        (zO sdr (k + 1) n) := by
+  rw [za sdr k n]
+  dsimp only [zO]
   have hc : ∀ {m₁ m₂ : Nat} (hm : m₁ = m₂) (h2 : m₁ + 1 = m₂ + 1),
       abComp (sdr.h m₂) (abCast (F := M.obj) hm) =
         abComp (abCast (F := M.obj) h2) (sdr.h m₁) := by
-    intro m₁ m₂ hm h2; subst hm; rw [abCast_rfl, abComp_id, abCast_rfl, abId_comp]
-  rw [← abComp_assoc (sdr.h _), hc (Nat.add_right_comm n 1 (2 * k)).symm (by omega), abComp_assoc]
+    intro m₁ m₂ hm h2; subst hm; rw [qB, qF, qB, qE]
+  rw [← qA (sdr.h _), hc (Nat.add_right_comm n 1 (2 * k)).symm (by omega), qA]
 
 private theorem ab_bB_neg {M : MixedComplex} (n : Nat) :
     abComp (M.b (n + 1)) (M.B (n + 1)) = abNeg (abComp (M.B n) (M.b n)) := by
@@ -4003,7 +4003,7 @@ private theorem sdr_bh_succ {M N : MixedComplex} (sdr : ChainSDR M N) (r : Nat) 
     abComp (M.b (r + 1)) (sdr.h (r + 1)) =
       abSub (abSub (abId (M.obj (r + 1))) (abComp (sdr.i (r + 1)) (sdr.p (r + 1))))
         (abComp (sdr.h r) (M.b r)) :=
-  (abEq_sub_iff_add _ _ _).mpr (sdr.homotopy_succ r).symm
+  (zi _ _ _).mpr (sdr.homotopy_succ r).symm
 
 -- Core BPL commutator at `n = 0`: `M.b (2k+1) ∘ (B h)^{k+1}`
 private theorem bplBhIter_b_zero {M N : MixedComplex} (sdr : ChainSDR M N) :
@@ -4021,15 +4021,15 @@ private theorem bplBhIter_b_zero {M N : MixedComplex} (sdr : ChainSDR M N) :
           (abComp (bplBhIter sdr k 1) (M.B 0)))
   | 0 => by
       dsimp only [bplBhIter]
-      rw [abComp_id, abCast_rfl, abId_comp, abCast_rfl, abId_comp,
-        ← abComp_assoc (M.b 1), ab_bB_neg 0, abNeg_comp, abComp_assoc]
+      rw [qF, qB, qE, qB, qE,
+        ← qA (M.b 1), ab_bB_neg 0, qW, qA]
       change abNeg (abComp (M.B 0) (abComp (M.b 0) (sdr.h 0))) = _
       rw [← sdr.homotopy_zero]
       unfold abSub
-      rw [abComp_add, abComp_neg, abComp_id, abNeg_add, abNeg_neg, abAdd_comm]
+      rw [qG, qO, qF, zK, qt, qe]
       change _ = abAdd (abAdd (abZero _ _) _) _
-      rw [abZero_add]; dsimp only [Nat.sub_zero, bplBhIter]
-      rw [abCast_rfl, abId_comp, abId_comp, abComp_id, abId_comp]
+      rw [qQ]; dsimp only [Nat.sub_zero, bplBhIter]
+      rw [qB, qE, qE, qF, qE]
   | k + 1 => by
       have ih := bplBhIter_b_zero sdr k
       have hcast : abComp (abCast (F := M.obj) (Nat.zero_add (2 * (k + 2)))) (bplBhIter sdr (k + 2) 0) =
@@ -4041,13 +4041,13 @@ private theorem bplBhIter_b_zero {M N : MixedComplex} (sdr : ChainSDR M N) :
             abComp (abCast (F := M.obj) (by omega : m + 2 = 2 * k + 4))
               (abComp (M.B (m + 1)) (sdr.h m)) =
             abComp (M.B (2 * k + 3)) (abComp (sdr.h (2 * k + 2)) (abCast (F := M.obj) hm)) := by
-          intro m hm; subst hm; rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id]
-        rw [← abComp_assoc (M.B _), ← abComp_assoc (abCast (F := M.obj) _), hstep (Nat.zero_add (2 * (k + 1))),
-          abComp_assoc, abComp_assoc]
-      rw [hcast, ← abComp_assoc (M.b _)]
+          intro m hm; subst hm; rw [qB, qE, qB, qF]
+        rw [← qA (M.B _), ← qA (abCast (F := M.obj) _), hstep (Nat.zero_add (2 * (k + 1))),
+          qA, qA]
+      rw [hcast, ← qA (M.b _)]
       change abComp (abComp (M.b (2 * k + 3)) (M.B (2 * k + 3))) _ = _
-      rw [ab_bB_neg (2 * k + 2), abNeg_comp,
-        abComp_assoc, ← abComp_assoc (M.b (2 * k + 2)), sdr_bh_succ sdr (2 * k + 1)]
+      rw [ab_bB_neg (2 * k + 2), qW,
+        qA, ← qA (M.b (2 * k + 2)), sdr_bh_succ sdr (2 * k + 1)]
       -- Expand `-(M.B (2k+2) ∘ ((id - i p) - h b) ∘ bplBhIter (k+1) 0)`
       have hB_kill :
           abComp (M.B (2 * k + 2))
@@ -4058,27 +4058,27 @@ private theorem bplBhIter_b_zero {M N : MixedComplex} (sdr : ChainSDR M N) :
             abComp (M.B (2 * k + 2))
               (abComp (abCast (F := M.obj) (by omega : m + 1 = 2 * k + 2)) (M.B m)) =
             abComp (M.B (2 * k + 2)) (abComp (M.B (2 * k + 1)) (abCast (F := M.obj) hm)) := by
-          intro m hm; subst hm; rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id]
-        rw [← abComp_assoc (abCast (F := M.obj) _), ← abComp_assoc (M.B _),
+          intro m hm; subst hm; rw [qB, qE, qB, qF]
+        rw [← qA (abCast (F := M.obj) _), ← qA (M.B _),
           hstep (by omega : 0 + 2 * k + 1 = 2 * k + 1),
-          ← abComp_assoc (M.B _), M.B_sq (2 * k + 1), abZero_comp, abZero_comp]
+          ← qA (M.B _), M.B_sq (2 * k + 1), qU, qU]
       unfold abSub
-      rw [abAdd_comp, abAdd_comp, abId_comp, abNeg_comp, abNeg_comp,
-        abComp_add, abComp_add, abComp_neg, abComp_neg,
-        hB_kill, abZero_add, abNeg_add, abNeg_neg, abNeg_neg]
+      rw [qN, qN, qE, qW, qW,
+        qG, qG, qO, qO,
+        hB_kill, qQ, zK, qt, qt]
       -- Now we have `(B ∘ i ∘ p ∘ bplBhIter (k+1) 0) + (B ∘ h ∘ (b ∘ bplBhIter (k+1) 0))`
-      rw [abComp_assoc (sdr.h (2 * k + 1)), ih]
+      rw [qA (sdr.h (2 * k + 1)), ih]
       unfold abSub
-      rw [abComp_add, abComp_neg, abComp_add, abComp_neg, abComp_finSum, abComp_finSum]
+      rw [qG, qO, qG, qO, qI, qI]
       -- Match with `abFinSum (k + 2)` by splitting off `j = k + 1`
-      rw [abAdd_comm (abComp (M.B (2 * k + 2)) _), abAdd_assoc]
+      rw [qe (abComp (M.B (2 * k + 2)) _), qS]
       -- Wait: RHS has `(∑_{j=0}^{k+1} ...) + (-(bplBhIter (k+1) 1 ∘ B 0))`
       -- LHS has `(∑_{j=0}^k ...) + (-(B h ∘ bplBhIter k 1 ∘ B 0)) + (B i p ∘ bplBhIter (k+1) 0)`
-      rw [abAdd_comm (abNeg _), ← abAdd_assoc]
+      rw [qe (abNeg _), ← qS]
       congr 1
       · change _ = abAdd (abFinSum (k + 1) _) _
         congr 1
-        · apply abFinSum_ext; intro j
+        · apply qC; intro j
           dsimp only [Fin.val_castSucc]
           have hsub : k + 1 - j.val = (k - j.val) + 1 := Nat.succ_sub (Nat.le_of_lt_succ j.isLt)
           have haux : ∀ {r : Nat} (hr : r = k - j.val + 1)
@@ -4094,10 +4094,10 @@ private theorem bplBhIter_b_zero {M N : MixedComplex} (sdr : ChainSDR M N) :
                 abComp (M.B (2 * k + 2)) (abComp (sdr.h (2 * k + 1)) (abCast (F := M.obj) hm)) =
                 abComp (abCast (F := M.obj) (by omega : m + 2 = 2 * (k + 1) + 1))
                   (abComp (M.B (m + 1)) (sdr.h m)) := by
-              intro m hm; subst hm; rw [abCast_rfl, abComp_id, abCast_rfl, abId_comp]
-            rw [← abComp_assoc (sdr.h _), ← abComp_assoc (M.B _), hstep hc1, abComp_assoc, abComp_assoc]
-          rw [← abComp_assoc (abCast (F := M.obj) _), ← abComp_assoc (sdr.h _), ← abComp_assoc (M.B _),
-            haux hsub _ _, abComp_assoc]
+              intro m hm; subst hm; rw [qB, qF, qB, qE]
+            rw [← qA (sdr.h _), ← qA (M.B _), hstep hc1, qA, qA]
+          rw [← qA (abCast (F := M.obj) _), ← qA (sdr.h _), ← qA (M.B _),
+            haux hsub _ _, qA]
         · dsimp only
           have hsub : k + 1 - (k + 1) = 0 := Nat.sub_self (k + 1)
           have haux : ∀ {r : Nat} (hr : r = 0)
@@ -4112,14 +4112,14 @@ private theorem bplBhIter_b_zero {M N : MixedComplex} (sdr : ChainSDR M N) :
                     (abComp (sdr.i (0 + 2 * (k + 1)))
                       (abComp (sdr.p (0 + 2 * (k + 1))) (bplBhIter sdr (k + 1) 0))))) := by
             intro r hr hc; subst hr
-            dsimp only [bplBhIter]; rw [abId_comp]
+            dsimp only [bplBhIter]; rw [qE]
             have hstep : ∀ {m : Nat} (hm : m = 2 * k + 2),
                 abComp (M.B (2 * k + 2)) (abComp (sdr.i (2 * k + 2)) (abComp (sdr.p (2 * k + 2)) (abCast (F := M.obj) hm))) =
                 abComp (abCast (F := M.obj) (by omega : m + 1 = 2 * (k + 1) + 1))
                   (abComp (M.B m) (abComp (sdr.i m) (sdr.p m))) := by
-              intro m hm; subst hm; rw [abCast_rfl, abComp_id, abCast_rfl, abId_comp]
-            rw [← abComp_assoc (sdr.p _), ← abComp_assoc (sdr.i _), ← abComp_assoc (M.B _),
-              hstep (Nat.zero_add (2 * (k + 1))), abComp_assoc, abComp_assoc, abComp_assoc]
+              intro m hm; subst hm; rw [qB, qF, qB, qE]
+            rw [← qA (sdr.p _), ← qA (sdr.i _), ← qA (M.B _),
+              hstep (Nat.zero_add (2 * (k + 1))), qA, qA, qA]
           exact haux hsub _
       · congr 1
         dsimp only [bplBhIter]
@@ -4127,11 +4127,11 @@ private theorem bplBhIter_b_zero {M N : MixedComplex} (sdr : ChainSDR M N) :
             abComp (M.B (2 * k + 2)) (abComp (sdr.h (2 * k + 1)) (abCast (F := M.obj) hm)) =
             abComp (abCast (F := M.obj) (by omega : m + 2 = 2 * (k + 1) + 1))
               (abComp (M.B (m + 1)) (sdr.h m)) := by
-          intro m hm; subst hm; rw [abCast_rfl, abComp_id, abCast_rfl, abId_comp]
-        rw [← abComp_assoc (abCast (F := M.obj) _), ← abComp_assoc (sdr.h _), ← abComp_assoc (M.B _),
-          ← abComp_assoc (sdr.h _), ← abComp_assoc (M.B _),
-          hstep (Nat.add_comm 1 (2 * k)), abComp_assoc, abComp_assoc, abComp_assoc,
-          abComp_assoc (M.B _), abComp_assoc (sdr.h _)]
+          intro m hm; subst hm; rw [qB, qF, qB, qE]
+        rw [← qA (abCast (F := M.obj) _), ← qA (sdr.h _), ← qA (M.B _),
+          ← qA (sdr.h _), ← qA (M.B _),
+          hstep (Nat.add_comm 1 (2 * k)), qA, qA, qA,
+          qA (M.B _), qA (sdr.h _)]
 
 -- Core BPL commutator at `n + 1`: `M.b (n + 2*(k+1)) ∘ (B h)^{k+1}`
 private theorem bplBhIter_b_succ {M N : MixedComplex} (sdr : ChainSDR M N) :
@@ -4151,17 +4151,17 @@ private theorem bplBhIter_b_succ {M N : MixedComplex} (sdr : ChainSDR M N) :
             (abComp (bplBhIter sdr k (n + 2)) (M.B (n + 1)))))
   | 0, n => by
       dsimp only [bplBhIter]
-      rw [abComp_id, abComp_id, abCast_rfl, abId_comp, abCast_rfl, abId_comp,
-        ← abComp_assoc (M.b (n + 2)), ab_bB_neg (n + 1), abNeg_comp, abComp_assoc, sdr_bh_succ sdr n]
+      rw [qF, qF, qB, qE, qB, qE,
+        ← qA (M.b (n + 2)), ab_bB_neg (n + 1), qW, qA, sdr_bh_succ sdr n]
       unfold abSub
-      rw [abComp_add, abComp_neg, abComp_add, abComp_neg, abComp_id,
-        abNeg_add, abNeg_neg, abNeg_add, abNeg_neg, abAdd_comm _ (abComp (M.B (n + 1)) (abComp (sdr.h n) (M.b n)))]
+      rw [qG, qO, qG, qO, qF,
+        zK, qt, zK, qt, qe _ (abComp (M.B (n + 1)) (abComp (sdr.h n) (M.b n)))]
       congr 1
-      rw [abAdd_comm (abNeg (M.B (n + 1)))]
+      rw [qe (abNeg (M.B (n + 1)))]
       congr 1
       change _ = abAdd (abZero _ _) _
-      rw [abZero_add]; dsimp only [Nat.sub_zero, bplBhIter]
-      rw [abCast_rfl, abId_comp, abId_comp, abComp_id]
+      rw [qQ]; dsimp only [Nat.sub_zero, bplBhIter]
+      rw [qB, qE, qE, qF]
   | k + 1, n => by
       have ih := bplBhIter_b_succ sdr k n
       have hcast :
@@ -4175,13 +4175,13 @@ private theorem bplBhIter_b_succ {M N : MixedComplex} (sdr : ChainSDR M N) :
               (abComp (M.B (m + 1)) (sdr.h m)) =
             abComp (M.B (n + 2 * (k + 1) + 2))
               (abComp (sdr.h (n + 2 * (k + 1) + 1)) (abCast (F := M.obj) hm)) := by
-          intro m hm; subst hm; rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id]
-        rw [← abComp_assoc (M.B _), ← abComp_assoc (abCast (F := M.obj) _),
-          hstep (Nat.add_right_comm n 1 (2 * (k + 1))), abComp_assoc, abComp_assoc]
-      rw [hcast, ← abComp_assoc (M.b _)]
+          intro m hm; subst hm; rw [qB, qE, qB, qF]
+        rw [← qA (M.B _), ← qA (abCast (F := M.obj) _),
+          hstep (Nat.add_right_comm n 1 (2 * (k + 1))), qA, qA]
+      rw [hcast, ← qA (M.b _)]
       change abComp (abComp (M.b (n + 2 * (k + 1) + 2)) (M.B (n + 2 * (k + 1) + 2))) _ = _
-      rw [ab_bB_neg (n + 2 * (k + 1) + 1), abNeg_comp,
-        abComp_assoc, ← abComp_assoc (M.b (n + 2 * (k + 1) + 1)), sdr_bh_succ sdr (n + 2 * (k + 1))]
+      rw [ab_bB_neg (n + 2 * (k + 1) + 1), qW,
+        qA, ← qA (M.b (n + 2 * (k + 1) + 1)), sdr_bh_succ sdr (n + 2 * (k + 1))]
       have hB_kill :
           abComp (M.B (n + 2 * (k + 1) + 1))
             (abComp (abCast (F := M.obj) (Nat.add_right_comm n 1 (2 * (k + 1)))) (bplBhIter sdr (k + 1) (n + 1))) =
@@ -4192,30 +4192,30 @@ private theorem bplBhIter_b_succ {M N : MixedComplex} (sdr : ChainSDR M N) :
               (abComp (abCast (F := M.obj) (by omega : m + 1 = n + 2 * (k + 1) + 1)) (M.B m)) =
             abComp (M.B (n + 2 * (k + 1) + 1))
               (abComp (M.B (n + 2 * (k + 1))) (abCast (F := M.obj) hm)) := by
-          intro m hm; subst hm; rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id]
-        rw [← abComp_assoc (abCast (F := M.obj) _), ← abComp_assoc (M.B _),
+          intro m hm; subst hm; rw [qB, qE, qB, qF]
+        rw [← qA (abCast (F := M.obj) _), ← qA (M.B _),
           hstep (by omega : (n + 1) + 2 * k + 1 = n + 2 * (k + 1)),
-          ← abComp_assoc (M.B _), M.B_sq (n + 2 * (k + 1)), abZero_comp, abZero_comp]; rfl
+          ← qA (M.B _), M.B_sq (n + 2 * (k + 1)), qU, qU]; rfl
       unfold abSub
-      rw [abAdd_comp, abAdd_comp, abId_comp, abNeg_comp, abNeg_comp,
-        abComp_add, abComp_add, abComp_neg, abComp_neg, hB_kill]
+      rw [qN, qN, qE, qW, qW,
+        qG, qG, qO, qO, hB_kill]
       change abNeg (abAdd (abAdd (abZero _ _) _) _) = _
-      rw [abZero_add, abNeg_add, abNeg_neg, abNeg_neg]
-      rw [abComp_assoc (sdr.h (n + 2 * (k + 1))), ih]
+      rw [qQ, zK, qt, qt]
+      rw [qA (sdr.h (n + 2 * (k + 1))), ih]
       unfold abSub
-      rw [abComp_add, abComp_add, abComp_add, abComp_neg, abComp_add, abComp_neg, abComp_finSum, abComp_finSum]
+      rw [qG, qG, qG, qO, qG, qO, qI, qI]
       -- Rearrange `C + (A + (S + (-E))) = A + ((S + C) + (-E))`
       have hrearr : ∀ {X Y : Ab} (A C S E : AbHom X Y),
           abAdd C (abAdd A (abAdd S (abNeg E))) = abAdd A (abAdd (abAdd S C) (abNeg E)) := by
         intro X Y A C S E
-        rw [abAdd_comm C, abAdd_assoc A, abAdd_comm (abAdd S (abNeg E)) C, ← abAdd_assoc C,
-          abAdd_comm C S]
+        rw [qe C, qS A, qe (abAdd S (abNeg E)) C, ← qS C,
+          qe C S]
       rw [hrearr]
       congr 1
       congr 1
       · change _ = abAdd (abFinSum (k + 1) _) _
         congr 1
-        · apply abFinSum_ext; intro j
+        · apply qC; intro j
           dsimp only [Fin.val_castSucc]
           have hsub : k + 1 - j.val = (k - j.val) + 1 := Nat.succ_sub (Nat.le_of_lt_succ j.isLt)
           have haux : ∀ {r : Nat} (hr : r = k - j.val + 1)
@@ -4231,10 +4231,10 @@ private theorem bplBhIter_b_succ {M N : MixedComplex} (sdr : ChainSDR M N) :
                 abComp (M.B (n + 2 * (k + 1) + 1)) (abComp (sdr.h (n + 2 * (k + 1))) (abCast (F := M.obj) hm)) =
                 abComp (abCast (F := M.obj) (by omega : m + 2 = n + 2 * (k + 2)))
                   (abComp (M.B (m + 1)) (sdr.h m)) := by
-              intro m hm; subst hm; rw [abCast_rfl, abComp_id, abCast_rfl, abId_comp]
-            rw [← abComp_assoc (sdr.h _), ← abComp_assoc (M.B _), hstep hc1, abComp_assoc, abComp_assoc]
-          rw [← abComp_assoc (abCast (F := M.obj) _), ← abComp_assoc (sdr.h _), ← abComp_assoc (M.B _),
-            haux hsub _ _, abComp_assoc]
+              intro m hm; subst hm; rw [qB, qF, qB, qE]
+            rw [← qA (sdr.h _), ← qA (M.B _), hstep hc1, qA, qA]
+          rw [← qA (abCast (F := M.obj) _), ← qA (sdr.h _), ← qA (M.B _),
+            haux hsub _ _, qA]
         · dsimp only
           have hsub : k + 1 - (k + 1) = 0 := Nat.sub_self (k + 1)
           have haux : ∀ {r : Nat} (hr : r = 0)
@@ -4249,16 +4249,16 @@ private theorem bplBhIter_b_succ {M N : MixedComplex} (sdr : ChainSDR M N) :
                     (abComp (sdr.i ((n + 1) + 2 * (k + 1)))
                       (abComp (sdr.p ((n + 1) + 2 * (k + 1))) (bplBhIter sdr (k + 1) (n + 1)))))) := by
             intro r hr hc; subst hr
-            dsimp only [bplBhIter]; rw [abId_comp]
+            dsimp only [bplBhIter]; rw [qE]
             have hstep : ∀ {m : Nat} (hm : m = n + 2 * (k + 1) + 1),
                 abComp (M.B (n + 2 * (k + 1) + 1))
                   (abComp (sdr.i (n + 2 * (k + 1) + 1))
                     (abComp (sdr.p (n + 2 * (k + 1) + 1)) (abCast (F := M.obj) hm))) =
                 abComp (abCast (F := M.obj) (by omega : m + 1 = n + 2 * (k + 2)))
                   (abComp (M.B m) (abComp (sdr.i m) (sdr.p m))) := by
-              intro m hm; subst hm; rw [abCast_rfl, abComp_id, abCast_rfl, abId_comp]
-            rw [← abComp_assoc (sdr.p _), ← abComp_assoc (sdr.i _), ← abComp_assoc (M.B _),
-              hstep (Nat.add_right_comm n 1 (2 * (k + 1))), abComp_assoc, abComp_assoc, abComp_assoc]
+              intro m hm; subst hm; rw [qB, qF, qB, qE]
+            rw [← qA (sdr.p _), ← qA (sdr.i _), ← qA (M.B _),
+              hstep (Nat.add_right_comm n 1 (2 * (k + 1))), qA, qA, qA]
           exact haux hsub _
       · congr 1
         dsimp only [bplBhIter]
@@ -4266,23 +4266,23 @@ private theorem bplBhIter_b_succ {M N : MixedComplex} (sdr : ChainSDR M N) :
             abComp (M.B (n + 2 * (k + 1) + 1)) (abComp (sdr.h (n + 2 * (k + 1))) (abCast (F := M.obj) hm)) =
             abComp (abCast (F := M.obj) (by omega : m + 2 = n + 2 * (k + 2)))
               (abComp (M.B (m + 1)) (sdr.h m)) := by
-          intro m hm; subst hm; rw [abCast_rfl, abComp_id, abCast_rfl, abId_comp]
-        rw [← abComp_assoc (abCast (F := M.obj) _), ← abComp_assoc (sdr.h _), ← abComp_assoc (M.B _),
-          ← abComp_assoc (sdr.h _), ← abComp_assoc (M.B _),
-          hstep (Nat.add_right_comm n 2 (2 * k)), abComp_assoc, abComp_assoc, abComp_assoc,
-          abComp_assoc (M.B _), abComp_assoc (sdr.h _)]
+          intro m hm; subst hm; rw [qB, qF, qB, qE]
+        rw [← qA (abCast (F := M.obj) _), ← qA (sdr.h _), ← qA (M.B _),
+          ← qA (sdr.h _), ← qA (M.B _),
+          hstep (Nat.add_right_comm n 2 (2 * k)), qA, qA, qA,
+          qA (M.B _), qA (sdr.h _)]
 
 private theorem abSign_finSum {A B : Ab} (k m : Nat) (g : Fin m → AbHom A B) :
     abSign k (abFinSum m g) = abFinSum m (fun i => abSign k (g i)) := by
   induction m with
-  | zero => dsimp only [abFinSum]; exact abSign_zero_hom k
-  | succ m ih => dsimp only [abFinSum]; rw [abSign_add_hom, ih]
+  | zero => dsimp only [abFinSum]; exact zF k
+  | succ m ih => dsimp only [abFinSum]; rw [qj, ih]
 
 private theorem abNeg_finSum {A B : Ab} (m : Nat) (g : Fin m → AbHom A B) :
     abNeg (abFinSum m g) = abFinSum m (fun i => abNeg (g i)) := by
   induction m with
-  | zero => dsimp only [abFinSum]; exact abNeg_zero
-  | succ m ih => dsimp only [abFinSum]; rw [abNeg_add, ih]
+  | zero => dsimp only [abFinSum]; exact zu
+  | succ m ih => dsimp only [abFinSum]; rw [zK, ih]
 
 -- Helper: `abSign (k + 1)` on sum of products matches `- (bplPerturbDiff ∘ bplRetract)`
 private theorem bpl_p_sum_eq_perturb {M N : MixedComplex} (sdr : ChainSDR M N) (k m : Nat) :
@@ -4294,8 +4294,8 @@ private theorem bpl_p_sum_eq_perturb {M N : MixedComplex} (sdr : ChainSDR M N) (
               (abComp (M.B (m + 2 * j.val))
                 (abComp (sdr.i (m + 2 * j.val))
                   (abComp (sdr.p (m + 2 * j.val)) (bplBhIter sdr j.val m)))))))) =
-    abNeg (seriesCompHomMap (bplPerturbDiff sdr) (bplRetract sdr) k m) := by
-  unfold seriesCompHomMap bplPerturbDiff bplRetract
+    abNeg (seriesCompHomMap (zM sdr) (bplRetract sdr) k m) := by
+  unfold seriesCompHomMap zM bplRetract
   -- Reverse index in `seriesCompHomMap`: `j_new = k - j`
   have hrevs : ∀ {A B : Ab} (len : Nat) (g : Fin len → AbHom A B),
       abFinSum len g = abFinSum len (fun i => g ⟨len - 1 - i.val, by omega⟩) := by
@@ -4304,15 +4304,15 @@ private theorem bpl_p_sum_eq_perturb {M N : MixedComplex} (sdr : ChainSDR M N) (
     | zero => intro _; rfl
     | succ len ih =>
       intro g
-      rw [abFinSum_succ_first (g := fun i : Fin (len + 1) => g ⟨len + 1 - 1 - i.val, by omega⟩)]
+      rw [qP (g := fun i : Fin (len + 1) => g ⟨len + 1 - 1 - i.val, by omega⟩)]
       change abAdd (abFinSum len (fun i => g i.castSucc)) (g ⟨len, Nat.lt_succ_self len⟩) =
         abAdd (g ⟨len + 1 - 1 - 0, by omega⟩) (abFinSum len (fun i => g ⟨len + 1 - 1 - (i.val + 1), by omega⟩))
-      rw [abAdd_comm]
+      rw [qe]
       congr 1
       rw [ih (fun i => g i.castSucc)]
-      apply abFinSum_ext; intro i; congr 1; apply Fin.ext; dsimp; omega
+      apply qC; intro i; congr 1; apply Fin.ext; dsimp; omega
   rw [hrevs (k + 1), abSign_finSum, abNeg_finSum]
-  apply abFinSum_ext; intro j
+  apply qC; intro j
   dsimp only
   have hsub1 : k + 1 - 1 - j.val = k - j.val := by omega
   have hsub2 : k - (k + 1 - 1 - j.val) = j.val := by omega
@@ -4329,54 +4329,54 @@ private theorem bpl_p_sum_eq_perturb {M N : MixedComplex} (sdr : ChainSDR M N) (
       abNeg
         (abComp (abCast (F := N.obj) hc2)
           (abComp (abSign j.val (abComp (sdr.p ((m + 2 * (k - j.val)) + 2 * j.val + 1))
-              (abComp (M.B ((m + 2 * (k - j.val)) + 2 * j.val)) (abComp (bplHbIter sdr j.val (m + 2 * (k - j.val))) (sdr.i (m + 2 * (k - j.val)))))))
+              (abComp (M.B ((m + 2 * (k - j.val)) + 2 * j.val)) (abComp (zO sdr j.val (m + 2 * (k - j.val))) (sdr.i (m + 2 * (k - j.val)))))))
             (abSign (k - j.val) (abComp (sdr.p (m + 2 * (k - j.val))) (bplBhIter sdr (k - j.val) m))))) := by
     intro a b ha hb hc1 hc2; subst ha; subst hb
-    rw [abComp_sign, abSign_comp, abComp_sign, abComp_sign, ← abSign_add, ← abSign_succ]
+    rw [qK, qR, qK, qK, ← zJ, ← qq]
     have hsign_eq : (k - j.val) + j.val + 1 = k + 1 := by omega
     rw [hsign_eq]
     congr 1
-    rw [← abComp_assoc (bplBhIter sdr j.val _), bplBhIter_B_eq_B_bplHbIter sdr j.val (m + 2 * (k - j.val))]
+    rw [← qA (bplBhIter sdr j.val _), za sdr j.val (m + 2 * (k - j.val))]
     have hp_cast : ∀ {r₁ r₂ : Nat} (hr : r₁ = r₂) (h1 : r₂ = m + 2 * k + 1) (h2 : r₁ = m + 2 * k + 1),
         abComp (abCast (F := N.obj) h1) (abComp (sdr.p r₂) (abCast (F := M.obj) hr)) =
         abComp (abCast (F := N.obj) h2) (sdr.p r₁) := by
-      intro r₁ r₂ hr h1 h2; subst hr; rw [abCast_rfl, abComp_id]
-    rw [abComp_assoc (abCast (F := M.obj) _), ← abComp_assoc (sdr.p _), ← abComp_assoc (abCast hc1), hp_cast _ _ hc2,
-      abComp_assoc, abComp_assoc, abComp_assoc, abComp_assoc, abComp_assoc]
+      intro r₁ r₂ hr h1 h2; subst hr; rw [qB, qF]
+    rw [qA (abCast (F := M.obj) _), ← qA (sdr.p _), ← qA (abCast hc1), hp_cast _ _ hc2,
+      qA, qA, qA, qA, qA]
   exact haux hsub1 hsub2 _ _
 
-private theorem seriesCompMapHom_constPerturb {M N : MixedComplex}
+private theorem zk {M N : MixedComplex}
     (f : SeriesMap M N) (k n : Nat) :
-    seriesCompMapHom f (constPerturb M.B) k n =
+    seriesCompMapHom f (ql M.B) k n =
       abComp (abCast (F := N.obj) (by omega : (n + 1) + 2 * k = n + 2 * k + 1))
         (abComp (f k (n + 1)) (M.B n)) := by
   unfold seriesCompMapHom
-  rw [abFinSum_single (k + 1) _ ⟨k, Nat.lt_succ_self k⟩]
+  rw [zR (k + 1) _ ⟨k, Nat.lt_succ_self k⟩]
   · dsimp only
     have hsub : k - k = 0 := Nat.sub_self k
     have haux : ∀ {r : Nat} (hr : r = 0) (hc : (n + 2 * r + 1) + 2 * k = n + 2 * k + 1),
-        abComp (abCast (F := N.obj) hc) (abComp (f k (n + 2 * r + 1)) (constPerturb M.B r n)) =
+        abComp (abCast (F := N.obj) hc) (abComp (f k (n + 2 * r + 1)) (ql M.B r n)) =
         abComp (abCast (F := N.obj) (by omega : (n + 1) + 2 * k = n + 2 * k + 1))
           (abComp (f k (n + 1)) (M.B n)) := by
-      intro r hr hc; subst hr; dsimp only [constPerturb]
+      intro r hr hc; subst hr; dsimp only [ql]
     exact haux hsub _
   · intro j hj
     dsimp only
     have hne : k - j.val ≠ 0 := by intro h; apply hj; apply Fin.ext; dsimp; omega
-    have hzero : constPerturb M.B (k - j.val) n = abZero _ _ := by
+    have hzero : ql M.B (k - j.val) n = abZero _ _ := by
       cases hkj : k - j.val with
       | zero => exact absurd hkj hne
       | succ _ => rfl
-    rw [hzero, abComp_zero, abComp_zero]
+    rw [hzero, qJ, qJ]
 
 private theorem bplRetract_isPertMorphism {M N : MixedComplex} (sdr : ChainSDR M N) :
-    IsPertMorphism (constPerturb M.B) (bplPerturbDiff sdr) (bplRetract sdr) := by
+    qZ (ql M.B) (zM sdr) (bplRetract sdr) := by
   refine ⟨?_, ?_, ?_⟩
   · intro n; dsimp only [bplRetract, bplBhIter]
-    rw [abSign_zero, abSign_zero, abComp_id, abComp_id, sdr.p_b n]; rfl
+    rw [qa, qa, qF, qF, sdr.p_b n]; rfl
   · intro k
     dsimp only [bplRetract]
-    rw [abComp_sign, abComp_sign]
+    rw [qK, qK]
     have h1 :
         abComp (N.b (2 * k + 1))
           (abComp (abCast (F := N.obj) (Nat.zero_add (2 * (k + 1))))
@@ -4387,12 +4387,12 @@ private theorem bplRetract_isPertMorphism {M N : MixedComplex} (sdr : ChainSDR M
       have hstep : ∀ {m : Nat} (hm : m = 2 * k + 2),
           abComp (N.b (2 * k + 1)) (abComp (abCast (F := N.obj) hm) (sdr.p m)) =
           abComp (sdr.p (2 * k + 1)) (abComp (M.b (2 * k + 1)) (abCast (F := M.obj) hm)) := by
-        intro m hm; subst hm; rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id, sdr.p_b (2 * k + 1)]
-      rw [← abComp_assoc (abCast (F := N.obj) _), ← abComp_assoc (N.b _),
-        hstep (Nat.zero_add (2 * (k + 1))), abComp_assoc, abComp_assoc]
+        intro m hm; subst hm; rw [qB, qE, qB, qF, sdr.p_b (2 * k + 1)]
+      rw [← qA (abCast (F := N.obj) _), ← qA (N.b _),
+        hstep (Nat.zero_add (2 * (k + 1))), qA, qA]
     rw [h1, bplBhIter_b_zero sdr k]
     unfold abSub
-    rw [abComp_add, abComp_neg, abSign_add_hom, abSign_neg, abComp_finSum]
+    rw [qG, qO, qj, abSign_neg, qI]
     have hsum_p :
         abSign (k + 1)
           (abFinSum (k + 1) (fun j =>
@@ -4404,30 +4404,30 @@ private theorem bplRetract_isPertMorphism {M N : MixedComplex} (sdr : ChainSDR M
                       (abComp (sdr.p (0 + 2 * j.val)) (bplBhIter sdr j.val 0)))))))) =
         abNeg
           (abComp (abCast (F := N.obj) (by omega : 0 + 2 * k + 1 = 2 * k + 1))
-            (seriesCompHomMap (bplPerturbDiff sdr) (bplRetract sdr) k 0)) := by
-      rw [← abComp_neg, ← bpl_p_sum_eq_perturb sdr k 0, abComp_sign, abComp_finSum]
-      congr 1; apply abFinSum_ext; intro j
+            (seriesCompHomMap (zM sdr) (bplRetract sdr) k 0)) := by
+      rw [← qO, ← bpl_p_sum_eq_perturb sdr k 0, qK, qI]
+      congr 1; apply qC; intro j
       have hpc : ∀ {m : Nat} (hm : m = 2 * k + 1) (hm' : m = 0 + 2 * k + 1),
           abComp (sdr.p (2 * k + 1)) (abCast (F := M.obj) hm) =
           abComp (abCast (F := N.obj) (by omega : 0 + 2 * k + 1 = 2 * k + 1))
             (abComp (abCast (F := N.obj) hm') (sdr.p m)) := by
         intro m hm hm'; subst hm
-        rw [abCast_rfl, abComp_id, ← abComp_assoc (abCast (F := N.obj) _), abCast_nat_comp, abCast_rfl, abId_comp]
-      rw [← abComp_assoc (sdr.p _), hpc _ (by omega), abComp_assoc, abComp_assoc]
-    rw [hsum_p, abSign_succ, abNeg_neg, seriesCompMapHom_constPerturb]
+        rw [qB, qF, ← qA (abCast (F := N.obj) _), qD, qB, qE]
+      rw [← qA (sdr.p _), hpc _ (by omega), qA, qA]
+    rw [hsum_p, qq, qt, zk]
     dsimp only [bplRetract]
-    rw [abAdd_comm (abNeg _), abAdd_assoc, abAdd_comm (abNeg _), abAdd_neg_cancel, abAdd_zero]
+    rw [qe (abNeg _), qS, qe (abNeg _), qV, qM]
     have hpc2 : ∀ {m : Nat} (hm : m = 2 * k + 1) (hm' : m = 0 + 2 * k + 1),
         abComp (sdr.p (2 * k + 1)) (abCast (F := M.obj) hm) =
         abComp (abCast (F := N.obj) (by omega : 0 + 2 * k + 1 = 2 * k + 1))
           (abComp (abCast (F := N.obj) hm') (sdr.p m)) := by
       intro m hm hm'; subst hm
-      rw [abCast_rfl, abComp_id, ← abComp_assoc (abCast (F := N.obj) _), abCast_nat_comp, abCast_rfl, abId_comp]
-    rw [← abComp_assoc (sdr.p _), hpc2 _ (by omega), abComp_assoc, abComp_assoc,
-      abSign_comp, abComp_sign, abComp_sign, abComp_assoc]
+      rw [qB, qF, ← qA (abCast (F := N.obj) _), qD, qB, qE]
+    rw [← qA (sdr.p _), hpc2 _ (by omega), qA, qA,
+      qR, qK, qK, qA]
   · intro k n
     dsimp only [bplRetract]
-    rw [abComp_sign, abComp_sign]
+    rw [qK, qK]
     have h1 :
         abComp (N.b (n + 2 * (k + 1)))
           (abComp (abCast (F := N.obj) (Nat.add_right_comm n 1 (2 * (k + 1))))
@@ -4438,12 +4438,12 @@ private theorem bplRetract_isPertMorphism {M N : MixedComplex} (sdr : ChainSDR M
       have hstep : ∀ {m : Nat} (hm : m = n + 2 * (k + 1) + 1),
           abComp (N.b (n + 2 * (k + 1))) (abComp (abCast (F := N.obj) hm) (sdr.p m)) =
           abComp (sdr.p (n + 2 * (k + 1))) (abComp (M.b (n + 2 * (k + 1))) (abCast (F := M.obj) hm)) := by
-        intro m hm; subst hm; rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id, sdr.p_b (n + 2 * (k + 1))]
-      rw [← abComp_assoc (abCast (F := N.obj) _), ← abComp_assoc (N.b _),
-        hstep (Nat.add_right_comm n 1 (2 * (k + 1))), abComp_assoc, abComp_assoc]
+        intro m hm; subst hm; rw [qB, qE, qB, qF, sdr.p_b (n + 2 * (k + 1))]
+      rw [← qA (abCast (F := N.obj) _), ← qA (N.b _),
+        hstep (Nat.add_right_comm n 1 (2 * (k + 1))), qA, qA]
     rw [h1, bplBhIter_b_succ sdr k n]
     unfold abSub
-    rw [abComp_add, abComp_add, abComp_neg, abSign_add_hom, abSign_add_hom, abSign_neg, abComp_finSum]
+    rw [qG, qG, qO, qj, qj, abSign_neg, qI]
     have hsum_p :
         abSign (k + 1)
           (abFinSum (k + 1) (fun j =>
@@ -4455,35 +4455,35 @@ private theorem bplRetract_isPertMorphism {M N : MixedComplex} (sdr : ChainSDR M
                       (abComp (sdr.p ((n + 1) + 2 * j.val)) (bplBhIter sdr j.val (n + 1))))))))) =
         abNeg
           (abComp (abCast (F := N.obj) (by omega : (n + 1) + 2 * k + 1 = n + 2 * (k + 1)))
-            (seriesCompHomMap (bplPerturbDiff sdr) (bplRetract sdr) k (n + 1))) := by
-      rw [← abComp_neg, ← bpl_p_sum_eq_perturb sdr k (n + 1), abComp_sign, abComp_finSum]
-      congr 1; apply abFinSum_ext; intro j
+            (seriesCompHomMap (zM sdr) (bplRetract sdr) k (n + 1))) := by
+      rw [← qO, ← bpl_p_sum_eq_perturb sdr k (n + 1), qK, qI]
+      congr 1; apply qC; intro j
       have hpc : ∀ {m : Nat} (hm : m = n + 2 * (k + 1)) (hm' : m = (n + 1) + 2 * k + 1),
           abComp (sdr.p (n + 2 * (k + 1))) (abCast (F := M.obj) hm) =
           abComp (abCast (F := N.obj) (by omega : (n + 1) + 2 * k + 1 = n + 2 * (k + 1)))
             (abComp (abCast (F := N.obj) hm') (sdr.p m)) := by
         intro m hm hm'; subst hm
-        rw [abCast_rfl, abComp_id, ← abComp_assoc (abCast (F := N.obj) _), abCast_nat_comp, abCast_rfl, abId_comp]
-      rw [← abComp_assoc (sdr.p _), hpc _ (by omega), abComp_assoc, abComp_assoc]
-    rw [hsum_p, abSign_succ k (abComp (sdr.p (n + 2 * (k + 1))) (abComp (abCast (F := M.obj) _) _)),
-      abNeg_neg, seriesCompMapHom_constPerturb]
+        rw [qB, qF, ← qA (abCast (F := N.obj) _), qD, qB, qE]
+      rw [← qA (sdr.p _), hpc _ (by omega), qA, qA]
+    rw [hsum_p, qq k (abComp (sdr.p (n + 2 * (k + 1))) (abComp (abCast (F := M.obj) _) _)),
+      qt, zk]
     dsimp only [bplRetract]
-    rw [abAdd_assoc (abSign (k + 1) _), abAdd_comm (abNeg _), abAdd_assoc _ (abNeg _),
-      abAdd_comm (abNeg _), abAdd_neg_cancel, abAdd_zero]
+    rw [qS (abSign (k + 1) _), qe (abNeg _), qS _ (abNeg _),
+      qe (abNeg _), qV, qM]
     congr 1
-    · rw [abSign_comp, abComp_assoc]
+    · rw [qR, qA]
     · have hpc2 : ∀ {m : Nat} (hm : m = n + 2 * (k + 1)) (hm' : m = (n + 1) + 2 * k + 1),
           abComp (sdr.p (n + 2 * (k + 1))) (abCast (F := M.obj) hm) =
           abComp (abCast (F := N.obj) (by omega : (n + 1) + 2 * k + 1 = n + 2 * (k + 1)))
             (abComp (abCast (F := N.obj) hm') (sdr.p m)) := by
         intro m hm hm'; subst hm
-        rw [abCast_rfl, abComp_id, ← abComp_assoc (abCast (F := N.obj) _), abCast_nat_comp, abCast_rfl, abId_comp]
-      rw [← abComp_assoc (sdr.p _), hpc2 _ (by omega), abComp_assoc, abComp_assoc,
-        abSign_comp, abComp_sign, abComp_sign, abComp_assoc]
+        rw [qB, qF, ← qA (abCast (F := N.obj) _), qD, qB, qE]
+      rw [← qA (sdr.p _), hpc2 _ (by omega), qA, qA,
+        qR, qK, qK, qA]
 
 -- Helper: `abSign (k + 1)` on `h ∘ (B h)^{k-j} ∘ B ∘ i ∘ p ∘ (B h)^j` plus `i ∘ p ∘ (B h)^{k+1}`
 -- equals `seriesComp (bplInclude sdr) (bplRetract sdr) (k + 1) m`
-private theorem bpl_h_sum_eq_incl_retract {M N : MixedComplex} (sdr : ChainSDR M N) (k m : Nat) :
+private theorem zw {M N : MixedComplex} (sdr : ChainSDR M N) (k m : Nat) :
     abSign (k + 1)
       (abAdd
         (abComp (sdr.i (m + 2 * (k + 1))) (abComp (sdr.p (m + 2 * (k + 1))) (bplBhIter sdr (k + 1) m)))
@@ -4504,19 +4504,19 @@ private theorem bpl_h_sum_eq_incl_retract {M N : MixedComplex} (sdr : ChainSDR M
     | zero => intro _; rfl
     | succ len ih =>
       intro g
-      rw [abFinSum_succ_first (g := fun i : Fin (len + 1) => g ⟨len + 1 - 1 - i.val, by omega⟩)]
+      rw [qP (g := fun i : Fin (len + 1) => g ⟨len + 1 - 1 - i.val, by omega⟩)]
       change abAdd (abFinSum len (fun i => g i.castSucc)) (g ⟨len, Nat.lt_succ_self len⟩) =
         abAdd (g ⟨len + 1 - 1 - 0, by omega⟩) (abFinSum len (fun i => g ⟨len + 1 - 1 - (i.val + 1), by omega⟩))
-      rw [abAdd_comm]
+      rw [qe]
       congr 1
       rw [ih (fun i => g i.castSucc)]
-      apply abFinSum_ext; intro i; congr 1; apply Fin.ext; dsimp; omega
+      apply qC; intro i; congr 1; apply Fin.ext; dsimp; omega
   rw [hrevs (k + 2)]
   -- Split off last term `i = k + 1` (which corresponds to `j = 0` in `seriesComp`, i.e. `bplInclude 0 ∘ bplRetract (k+1)`)
   change _ = abAdd (abFinSum (k + 1) _) _
-  rw [abSign_add_hom, abAdd_comm, abSign_finSum]
+  rw [qj, qe, abSign_finSum]
   congr 1
-  · apply abFinSum_ext; intro j
+  · apply qC; intro j
     dsimp only [Fin.val_castSucc]
     have hsub1 : k + 2 - 1 - j.val = (k - j.val) + 1 := by omega
     have hsub2 : k + 1 - (k + 2 - 1 - j.val) = j.val := by omega
@@ -4530,17 +4530,17 @@ private theorem bpl_h_sum_eq_incl_retract {M N : MixedComplex} (sdr : ChainSDR M
                   (abComp (sdr.i (m + 2 * j.val))
                     (abComp (sdr.p (m + 2 * j.val)) (bplBhIter sdr j.val m))))))) =
         abComp (abCast (F := M.obj) hc)
-          (abComp (abSign a (abComp (bplHbIter sdr a (m + 2 * b)) (sdr.i (m + 2 * b))))
+          (abComp (abSign a (abComp (zO sdr a (m + 2 * b)) (sdr.i (m + 2 * b))))
             (abSign b (abComp (sdr.p (m + 2 * b)) (bplBhIter sdr b m)))) := by
       intro a b ha hb hc; subst ha; subst hb
-      rw [abComp_sign, abSign_comp, abComp_sign, abComp_sign, ← abSign_add]
+      rw [qK, qR, qK, qK, ← zJ]
       have hsign_eq : j.val + (k - j.val + 1) = k + 1 := by omega
       rw [hsign_eq]
       congr 1
-      rw [← abComp_assoc (bplBhIter sdr (k - j.val) _),
-        ← abComp_assoc (sdr.h _), bpl_h_bplBhIter_B sdr (k - j.val) (m + 2 * j.val),
-        ← abComp_assoc (abCast (F := M.obj) _), ← abComp_assoc (abCast (F := M.obj) _),
-        abCast_nat_comp, abComp_assoc, abComp_assoc]
+      rw [← qA (bplBhIter sdr (k - j.val) _),
+        ← qA (sdr.h _), bpl_h_bplBhIter_B sdr (k - j.val) (m + 2 * j.val),
+        ← qA (abCast (F := M.obj) _), ← qA (abCast (F := M.obj) _),
+        qD, qA, qA]
     exact haux hsub1 hsub2 _
   · dsimp only
     have hsub1 : k + 2 - 1 - (k + 1) = 0 := by omega
@@ -4550,40 +4550,40 @@ private theorem bpl_h_sum_eq_incl_retract {M N : MixedComplex} (sdr : ChainSDR M
         abSign (k + 1)
           (abComp (sdr.i (m + 2 * (k + 1))) (abComp (sdr.p (m + 2 * (k + 1))) (bplBhIter sdr (k + 1) m))) =
         abComp (abCast (F := M.obj) hc)
-          (abComp (abSign a (abComp (bplHbIter sdr a (m + 2 * b)) (sdr.i (m + 2 * b))))
+          (abComp (abSign a (abComp (zO sdr a (m + 2 * b)) (sdr.i (m + 2 * b))))
             (abSign b (abComp (sdr.p (m + 2 * b)) (bplBhIter sdr b m)))) := by
       intro a b ha hb hc; subst ha; subst hb
-      dsimp only [bplHbIter]
-      rw [abSign_zero, abId_comp, abComp_sign, abComp_sign, abCast_rfl, abId_comp]
+      dsimp only [zO]
+      rw [qa, qE, qK, qK, qB, qE]
     exact haux hsub1 hsub2 _
 
 private theorem bplHomotopy_isMixedHomotopy {M N : MixedComplex} (sdr : ChainSDR M N) :
-    IsMixedHomotopy (seriesId M) (seriesComp (bplInclude sdr) (bplRetract sdr)) (bplHomotopy sdr) := by
+    IsMixedHomotopy (seriesId M) (seriesComp (bplInclude sdr) (bplRetract sdr)) (qd sdr) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · dsimp only [seriesId, seriesComp, bplInclude, bplRetract, bplHomotopy, bplHbIter, bplBhIter]
+  · dsimp only [seriesId, seriesComp, bplInclude, bplRetract, qd, zO, bplBhIter]
     change abSub (abId (M.obj 0)) (abAdd (abZero _ _) _) = _
-    rw [abZero_add]; dsimp only
+    rw [qQ]; dsimp only
     change abSub (abId (M.obj 0))
       (abComp (abCast (F := M.obj) _)
         (abComp (abSign 0 (abComp (abId (M.obj 0)) (sdr.i 0)))
           (abSign 0 (abComp (sdr.p 0) (abId (M.obj 0)))))) = _
-    rw [abSign_zero, abSign_zero, abSign_zero, abId_comp, abComp_id, abComp_id,
-      abCast_rfl, abId_comp]
+    rw [qa, qa, qa, qE, qF, qF,
+      qB, qE]
     exact sdr.homotopy_zero
   · intro n
-    dsimp only [seriesId, seriesComp, bplInclude, bplRetract, bplHomotopy, bplHbIter, bplBhIter]
+    dsimp only [seriesId, seriesComp, bplInclude, bplRetract, qd, zO, bplBhIter]
     change abSub (abId (M.obj (n + 1))) (abAdd (abZero _ _) _) = _
-    rw [abZero_add]; dsimp only
+    rw [qQ]; dsimp only
     change abSub (abId (M.obj (n + 1)))
       (abComp (abCast (F := M.obj) _)
         (abComp (abSign 0 (abComp (abId (M.obj (n + 1))) (sdr.i (n + 1))))
           (abSign 0 (abComp (sdr.p (n + 1)) (abId (M.obj (n + 1))))))) = _
-    rw [abSign_zero, abSign_zero, abSign_zero, abSign_zero,
-      abId_comp, abComp_id, abComp_id, abComp_id, abCast_rfl, abId_comp]
+    rw [qa, qa, qa, qa,
+      qE, qF, qF, qF, qB, qE]
     exact sdr.homotopy_succ n
   · intro k
-    dsimp only [seriesId, bplHomotopy]
-    unfold abSub; rw [abZero_add, abComp_neg]
+    dsimp only [seriesId, qd]
+    unfold abSub; rw [qQ, qO]
     -- Expand `M.b (2*k+2) ∘ abCast ∘ H (k+1) 0` using `sdr_bh_succ sdr (2*k+1)` and `bplBhIter_b_zero sdr k`
     have hbh :
         abComp (M.b (2 * k + 2))
@@ -4599,17 +4599,17 @@ private theorem bplHomotopy_isMixedHomotopy {M N : MixedComplex} (sdr : ChainSDR
             (abComp (sdr.h (2 * k + 1))
               (abComp (M.b (2 * k + 1))
                 (abComp (abCast (F := M.obj) (Nat.zero_add (2 * (k + 1)))) (bplBhIter sdr (k + 1) 0))))) := by
-      rw [abComp_sign, abComp_sign]
+      rw [qK, qK]
       congr 1
       have hstep : ∀ {m : Nat} (hm : m = 2 * k + 2),
           abComp (M.b (2 * k + 2)) (abComp (abCast (F := M.obj) (congrArg (· + 1) hm)) (sdr.h m)) =
           abComp (abComp (M.b (2 * k + 2)) (sdr.h (2 * k + 2))) (abCast (F := M.obj) hm) := by
-        intro m hm; subst hm; rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id]
-      rw [← abComp_assoc (abCast (F := M.obj) _), ← abComp_assoc (M.b _),
+        intro m hm; subst hm; rw [qB, qE, qB, qF]
+      rw [← qA (abCast (F := M.obj) _), ← qA (M.b _),
         hstep (Nat.zero_add (2 * (k + 1))), sdr_bh_succ sdr (2 * k + 1)]
       unfold abSub
-      rw [abAdd_comp, abNeg_comp, abAdd_comp, abNeg_comp, abAdd_comp, abNeg_comp, abAdd_comp, abNeg_comp,
-        abId_comp, abComp_assoc, abComp_assoc, abComp_assoc, abComp_assoc]
+      rw [qN, qW, qN, qW, qN, qW, qN, qW,
+        qE, qA, qA, qA, qA]
     rw [hbh, bplBhIter_b_zero sdr k]
     -- Show `M.B (2*k+1) ∘ abCast ∘ H k 0 = - abSign (k+1) (abCast ∘ bplBhIter (k+1) 0)`
     have hB_term :
@@ -4617,14 +4617,14 @@ private theorem bplHomotopy_isMixedHomotopy {M N : MixedComplex} (sdr : ChainSDR
           (abComp (abCast (F := M.obj) (congrArg (· + 1) (Nat.zero_add (2 * k))))
             (abSign k (abComp (sdr.h (0 + 2 * k)) (bplBhIter sdr k 0)))) =
         abNeg (abSign (k + 1) (abComp (abCast (F := M.obj) (Nat.zero_add (2 * (k + 1)))) (bplBhIter sdr (k + 1) 0))) := by
-      rw [abComp_sign, abComp_sign, abSign_succ, abNeg_neg]
+      rw [qK, qK, qq, qt]
       congr 1
       dsimp only [bplBhIter]
       have hstep : ∀ {m : Nat} (hm : m = 2 * k + 1),
           abComp (M.B (2 * k + 1)) (abCast (F := M.obj) hm) =
           abComp (abCast (F := M.obj) (by omega : m + 1 = 2 * k + 2)) (M.B m) := by
-        intro m hm; subst hm; rw [abCast_rfl, abComp_id, abCast_rfl, abId_comp]
-      rw [← abComp_assoc (M.B _), hstep (congrArg (· + 1) (Nat.zero_add (2 * k))), abComp_assoc]
+        intro m hm; subst hm; rw [qB, qF, qB, qE]
+      rw [← qA (M.B _), hstep (congrArg (· + 1) (Nat.zero_add (2 * k))), qA]
     -- Show `abCast ∘ H k 1 ∘ M.B 0 = - abSign (k+1) (h (2*k+1) ∘ abCast ∘ bplBhIter k 1 ∘ M.B 0)`
     have hHB_term :
         abComp (abCast (F := M.obj) (congrArg (· + 1) (Nat.add_comm 1 (2 * k))))
@@ -4632,14 +4632,14 @@ private theorem bplHomotopy_isMixedHomotopy {M N : MixedComplex} (sdr : ChainSDR
         abNeg (abSign (k + 1)
           (abComp (sdr.h (2 * k + 1))
             (abComp (abCast (F := M.obj) (Nat.add_comm 1 (2 * k))) (abComp (bplBhIter sdr k 1) (M.B 0))))) := by
-      rw [abSign_comp, abComp_sign, abSign_succ, abNeg_neg]
+      rw [qR, qK, qq, qt]
       congr 1
       have hstep : ∀ {m : Nat} (hm : m = 2 * k + 1),
           abComp (abCast (F := M.obj) (congrArg (· + 1) hm)) (sdr.h m) =
           abComp (sdr.h (2 * k + 1)) (abCast (F := M.obj) hm) := by
-        intro m hm; subst hm; rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id]
-      rw [abComp_assoc (sdr.h _), ← abComp_assoc (abCast (F := M.obj) _),
-        hstep (Nat.add_comm 1 (2 * k)), abComp_assoc]
+        intro m hm; subst hm; rw [qB, qE, qB, qF]
+      rw [qA (sdr.h _), ← qA (abCast (F := M.obj) _),
+        hstep (Nat.add_comm 1 (2 * k)), qA]
     -- Show the remaining `i p` + `h ∘ sum` equals `- abCast ∘ (bplInclude ∘ bplRetract) (k+1) 0`
     have hIR :
         abSign (k + 1)
@@ -4656,26 +4656,26 @@ private theorem bplHomotopy_isMixedHomotopy {M N : MixedComplex} (sdr : ChainSDR
                         (abComp (sdr.p (0 + 2 * j.val)) (bplBhIter sdr j.val 0))))))))) =
         abComp (abCast (F := M.obj) (Nat.zero_add (2 * (k + 1))))
           (seriesComp (bplInclude sdr) (bplRetract sdr) (k + 1) 0) := by
-      rw [← bpl_h_sum_eq_incl_retract sdr k 0, abComp_sign, abComp_add, abComp_finSum, abComp_finSum]
+      rw [← zw sdr k 0, qK, qG, qI, qI]
       congr 1; congr 1
       · have hstep : ∀ {m : Nat} (hm : m = 2 * k + 2),
             abComp (sdr.i (2 * k + 2)) (abComp (sdr.p (2 * k + 2)) (abCast (F := M.obj) hm)) =
             abComp (abCast (F := M.obj) hm) (abComp (sdr.i m) (sdr.p m)) := by
-          intro m hm; subst hm; rw [abCast_rfl, abComp_id, abId_comp]
-        rw [← abComp_assoc (sdr.p _), ← abComp_assoc (sdr.i _), hstep (Nat.zero_add (2 * (k + 1))),
-          abComp_assoc, abComp_assoc]
-      · apply abFinSum_ext; intro j
+          intro m hm; subst hm; rw [qB, qF, qE]
+        rw [← qA (sdr.p _), ← qA (sdr.i _), hstep (Nat.zero_add (2 * (k + 1))),
+          qA, qA]
+      · apply qC; intro j
         have hstep : ∀ {m : Nat} (hm : m = 2 * k + 1) (h1 : m + 1 = 0 + 2 * (k + 1)),
             abComp (sdr.h (2 * k + 1)) (abCast (F := M.obj) hm) =
             abComp (abCast (F := M.obj) (Nat.zero_add (2 * (k + 1))))
               (abComp (abCast (F := M.obj) h1) (sdr.h m)) := by
           intro m hm h1; subst hm
-          rw [abCast_rfl, abComp_id, ← abComp_assoc (abCast (F := M.obj) _), abCast_nat_comp, abCast_rfl, abId_comp]
-        rw [← abComp_assoc (sdr.h _), hstep _ (by omega), abComp_assoc, abComp_assoc]
+          rw [qB, qF, ← qA (abCast (F := M.obj) _), qD, qB, qE]
+        rw [← qA (sdr.h _), hstep _ (by omega), qA, qA]
     rw [hB_term, hHB_term, ← hIR]
     unfold abSub
-    rw [abComp_add, abComp_neg, abNeg_add, abNeg_neg, abSign_add_hom, abSign_add_hom, abSign_add_hom,
-      abSign_add_hom, abSign_neg, abSign_neg]
+    rw [qG, qO, zK, qt, qj, qj, qj,
+      qj, abSign_neg, abSign_neg]
     -- Pure abelian group cancellation: `((A + (-B)) + ((-C) + D)) + ((-A) + (-D)) = -(B + C)`
     have hcancel : ∀ {X Y : Ab} (A B C D : AbHom X Y),
         abNeg (abAdd B C) =
@@ -4699,8 +4699,8 @@ private theorem bplHomotopy_isMixedHomotopy {M N : MixedComplex} (sdr : ChainSDR
         Y.add_comm (A.toFun x) (Y.neg (A.toFun x)), Y.neg_add_cancel, Y.add_zero]
     exact hcancel _ _ _ _
   · intro k n
-    dsimp only [seriesId, bplHomotopy]
-    unfold abSub; rw [abZero_add, abComp_neg]
+    dsimp only [seriesId, qd]
+    unfold abSub; rw [qQ, qO]
     have hbh :
         abComp (M.b (n + 2 * k + 3))
           (abComp (abCast (F := M.obj) (congrArg (· + 1) ((Nat.add_right_comm n 1 (2 * (k + 1))).trans rfl)))
@@ -4715,32 +4715,32 @@ private theorem bplHomotopy_isMixedHomotopy {M N : MixedComplex} (sdr : ChainSDR
             (abComp (sdr.h (n + 2 * (k + 1)))
               (abComp (M.b (n + 2 * (k + 1)))
                 (abComp (abCast (F := M.obj) (Nat.add_right_comm n 1 (2 * (k + 1)))) (bplBhIter sdr (k + 1) (n + 1)))))) := by
-      rw [abComp_sign, abComp_sign]
+      rw [qK, qK]
       congr 1
       have hstep : ∀ {m : Nat} (hm : m = n + 2 * k + 3),
           abComp (M.b (n + 2 * k + 3)) (abComp (abCast (F := M.obj) (congrArg (· + 1) hm)) (sdr.h m)) =
           abComp (abComp (M.b (n + 2 * k + 3)) (sdr.h (n + 2 * k + 3))) (abCast (F := M.obj) hm) := by
-        intro m hm; subst hm; rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id]
-      rw [← abComp_assoc (abCast (F := M.obj) _), ← abComp_assoc (M.b _),
+        intro m hm; subst hm; rw [qB, qE, qB, qF]
+      rw [← qA (abCast (F := M.obj) _), ← qA (M.b _),
         hstep (Nat.add_right_comm n 1 (2 * (k + 1)))]
       change abComp (abComp (abComp (M.b (n + 2 * (k + 1) + 1)) (sdr.h (n + 2 * (k + 1) + 1))) _) _ = _
       rw [sdr_bh_succ sdr (n + 2 * (k + 1))]
       unfold abSub
-      rw [abAdd_comp, abNeg_comp, abAdd_comp, abNeg_comp, abAdd_comp, abNeg_comp, abAdd_comp, abNeg_comp,
-        abId_comp, abComp_assoc, abComp_assoc, abComp_assoc, abComp_assoc]; rfl
+      rw [qN, qW, qN, qW, qN, qW, qN, qW,
+        qE, qA, qA, qA, qA]; rfl
     rw [hbh, bplBhIter_b_succ sdr k n]
     have hHb_term :
         abComp (abCast (F := M.obj) (rfl : n + 2 * (k + 1) + 1 = n + 2 * k + 3))
           (abComp (abSign (k + 1) (abComp (sdr.h (n + 2 * (k + 1))) (bplBhIter sdr (k + 1) n))) (M.b n)) =
         abSign (k + 1) (abComp (sdr.h (n + 2 * (k + 1))) (abComp (bplBhIter sdr (k + 1) n) (M.b n))) := by
-      rw [abCast_rfl, abId_comp, abSign_comp, abComp_assoc]
+      rw [qB, qE, qR, qA]
     have hB_term :
         abComp (abCast (F := M.obj) (congrArg (· + 2) (Nat.add_right_comm n 1 (2 * k))))
           (abComp (M.B ((n + 1) + 2 * k + 1))
             (abSign k (abComp (sdr.h ((n + 1) + 2 * k)) (bplBhIter sdr k (n + 1))))) =
         abNeg (abSign (k + 1)
           (abComp (abCast (F := M.obj) (Nat.add_right_comm n 1 (2 * (k + 1)))) (bplBhIter sdr (k + 1) (n + 1)))) := by
-      rw [abComp_sign, abComp_sign, abSign_succ, abNeg_neg]
+      rw [qK, qK, qq, qt]
       rfl
     have hHB_term :
         abComp (abCast (F := M.obj) (congrArg (· + 1) (Nat.add_right_comm n 2 (2 * k))))
@@ -4749,14 +4749,14 @@ private theorem bplHomotopy_isMixedHomotopy {M N : MixedComplex} (sdr : ChainSDR
           (abComp (sdr.h (n + 2 * (k + 1)))
             (abComp (abCast (F := M.obj) (Nat.add_right_comm n 2 (2 * k)))
               (abComp (bplBhIter sdr k (n + 2)) (M.B (n + 1)))))) := by
-      rw [abSign_comp, abComp_sign, abSign_succ, abNeg_neg]
+      rw [qR, qK, qq, qt]
       congr 1
       have hstep : ∀ {m : Nat} (hm : m = n + 2 * (k + 1)),
           abComp (abCast (F := M.obj) (congrArg (· + 1) hm)) (sdr.h m) =
           abComp (sdr.h (n + 2 * (k + 1))) (abCast (F := M.obj) hm) := by
-        intro m hm; subst hm; rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id]
-      rw [abComp_assoc (sdr.h _), ← abComp_assoc (abCast (F := M.obj) _),
-        hstep (Nat.add_right_comm n 2 (2 * k)), abComp_assoc]
+        intro m hm; subst hm; rw [qB, qE, qB, qF]
+      rw [qA (sdr.h _), ← qA (abCast (F := M.obj) _),
+        hstep (Nat.add_right_comm n 2 (2 * k)), qA]
     have hIR :
         abSign (k + 1)
           (abAdd
@@ -4772,26 +4772,26 @@ private theorem bplHomotopy_isMixedHomotopy {M N : MixedComplex} (sdr : ChainSDR
                         (abComp (sdr.p ((n + 1) + 2 * j.val)) (bplBhIter sdr j.val (n + 1)))))))))) =
         abComp (abCast (F := M.obj) ((Nat.add_right_comm n 1 (2 * (k + 1))).trans rfl))
           (seriesComp (bplInclude sdr) (bplRetract sdr) (k + 1) (n + 1)) := by
-      rw [← bpl_h_sum_eq_incl_retract sdr k (n + 1), abComp_sign, abComp_add, abComp_finSum, abComp_finSum]
+      rw [← zw sdr k (n + 1), qK, qG, qI, qI]
       congr 1; congr 1
       · have hstep : ∀ {m : Nat} (hm : m = n + 2 * k + 3),
             abComp (sdr.i (n + 2 * k + 3)) (abComp (sdr.p (n + 2 * k + 3)) (abCast (F := M.obj) hm)) =
             abComp (abCast (F := M.obj) hm) (abComp (sdr.i m) (sdr.p m)) := by
-          intro m hm; subst hm; rw [abCast_rfl, abComp_id, abId_comp]
-        rw [← abComp_assoc (sdr.p _), ← abComp_assoc (sdr.i _), hstep (Nat.add_right_comm n 1 (2 * (k + 1))),
-          abComp_assoc, abComp_assoc]
-      · apply abFinSum_ext; intro j
+          intro m hm; subst hm; rw [qB, qF, qE]
+        rw [← qA (sdr.p _), ← qA (sdr.i _), hstep (Nat.add_right_comm n 1 (2 * (k + 1))),
+          qA, qA]
+      · apply qC; intro j
         have hstep : ∀ {m : Nat} (hm : m = n + 2 * (k + 1)) (h1 : m + 1 = (n + 1) + 2 * (k + 1)),
             abComp (sdr.h (n + 2 * (k + 1))) (abCast (F := M.obj) hm) =
             abComp (abCast (F := M.obj) ((Nat.add_right_comm n 1 (2 * (k + 1))).trans rfl))
               (abComp (abCast (F := M.obj) h1) (sdr.h m)) := by
           intro m hm h1; subst hm
-          rw [abCast_rfl, abComp_id, ← abComp_assoc (abCast (F := M.obj) _), abCast_nat_comp, abCast_rfl, abId_comp]
-        rw [← abComp_assoc (sdr.h _), hstep _ (by omega), abComp_assoc, abComp_assoc]
+          rw [qB, qF, ← qA (abCast (F := M.obj) _), qD, qB, qE]
+        rw [← qA (sdr.h _), hstep _ (by omega), qA, qA]
     rw [hHb_term, hB_term, hHB_term, ← hIR]
     unfold abSub
-    rw [abComp_add, abComp_add, abComp_neg, abNeg_add, abNeg_add, abNeg_neg,
-      abSign_add_hom, abSign_add_hom, abSign_add_hom, abSign_add_hom, abSign_add_hom,
+    rw [qG, qG, qO, zK, zK, qt,
+      qj, qj, qj, qj, qj,
       abSign_neg, abSign_neg, abSign_neg]
     have hcancel : ∀ {X Y : Ab} (A B C D E : AbHom X Y),
         abNeg (abAdd B C) =
@@ -4824,29 +4824,29 @@ private theorem bplHomotopy_isMixedHomotopy {M N : MixedComplex} (sdr : ChainSDR
     exact hcancel _ _ _ _ _
 
 -- BPL side-condition annihilation helpers
-private theorem bplBhIter_succ_comp_h {M N : MixedComplex} (sdr : ChainSDR M N) :
+private theorem zn {M N : MixedComplex} (sdr : ChainSDR M N) :
     ∀ j m : Nat, abComp (bplBhIter sdr (j + 1) (m + 1)) (sdr.h m) = abZero (M.obj m) (M.obj ((m + 1) + 2 * (j + 1)))
   | 0, m => by
-      dsimp only [bplBhIter]; rw [abComp_id, abComp_assoc]
+      dsimp only [bplBhIter]; rw [qF, qA]
       change abComp _ (abComp (sdr.h (m + 1)) (sdr.h m)) = _
-      rw [sdr.h_h m, abComp_zero]
+      rw [sdr.h_h m, qJ]
   | j + 1, m => by
       change abComp (abComp (M.B _) (abComp (sdr.h _) (bplBhIter sdr (j + 1) (m + 1)))) (sdr.h m) = _
-      rw [abComp_assoc, abComp_assoc, bplBhIter_succ_comp_h sdr j m, abComp_zero, abComp_zero]; rfl
+      rw [qA, qA, zn sdr j m, qJ, qJ]; rfl
 
 private theorem bplBhIter_succ_comp_i {M N : MixedComplex} (sdr : ChainSDR M N) :
     ∀ j m : Nat, abComp (bplBhIter sdr (j + 1) m) (sdr.i m) = abZero (N.obj m) (M.obj (m + 2 * (j + 1)))
   | 0, m => by
-      dsimp only [bplBhIter]; rw [abComp_id, abComp_assoc]
+      dsimp only [bplBhIter]; rw [qF, qA]
       change abComp _ (abComp (sdr.h m) (sdr.i m)) = _
-      rw [sdr.h_i m, abComp_zero]
+      rw [sdr.h_i m, qJ]
   | j + 1, m => by
       change abComp (abComp (M.B _) (abComp (sdr.h _) (bplBhIter sdr (j + 1) m))) (sdr.i m) = _
-      rw [abComp_assoc, abComp_assoc, bplBhIter_succ_comp_i sdr j m, abComp_zero, abComp_zero]; rfl
+      rw [qA, qA, bplBhIter_succ_comp_i sdr j m, qJ, qJ]; rfl
 
 private theorem bplRetract_comp_bplHomotopy {M N : MixedComplex} (sdr : ChainSDR M N) (k n : Nat) :
-    seriesCompMapHom (bplRetract sdr) (bplHomotopy sdr) k n = abZero (M.obj n) (N.obj (n + 2 * k + 1)) := by
-  unfold seriesCompMapHom bplRetract bplHomotopy
+    seriesCompMapHom (bplRetract sdr) (qd sdr) k n = abZero (M.obj n) (N.obj (n + 2 * k + 1)) := by
+  unfold seriesCompMapHom bplRetract qd
   have hz : ∀ j : Fin (k + 1),
       abComp (abCast (F := N.obj) (by omega : (n + 2 * (k - j.val) + 1) + 2 * j.val = n + 2 * k + 1))
         (abComp (abSign j.val (abComp (sdr.p ((n + 2 * (k - j.val) + 1) + 2 * j.val))
@@ -4854,7 +4854,7 @@ private theorem bplRetract_comp_bplHomotopy {M N : MixedComplex} (sdr : ChainSDR
           (abSign (k - j.val) (abComp (sdr.h (n + 2 * (k - j.val))) (bplBhIter sdr (k - j.val) n)))) =
       abZero (M.obj n) (N.obj (n + 2 * k + 1)) := by
     intro j
-    rw [abComp_sign, abSign_comp, abComp_sign, abComp_sign]
+    rw [qK, qR, qK, qK]
     have hcore :
         abComp (abComp (sdr.p ((n + 2 * (k - j.val) + 1) + 2 * j.val))
             (bplBhIter sdr j.val (n + 2 * (k - j.val) + 1)))
@@ -4862,16 +4862,16 @@ private theorem bplRetract_comp_bplHomotopy {M N : MixedComplex} (sdr : ChainSDR
         abZero _ _ := by
       cases hj : j.val with
       | zero =>
-        dsimp only [bplBhIter]; rw [abComp_id, ← abComp_assoc, sdr.p_h _, abZero_comp]
+        dsimp only [bplBhIter]; rw [qF, ← qA, sdr.p_h _, qU]
       | succ d =>
-        rw [abComp_assoc (sdr.p _), ← abComp_assoc (bplBhIter sdr (d + 1) _),
-          bplBhIter_succ_comp_h sdr d _, abZero_comp, abComp_zero]
-    rw [hcore, abComp_zero, abSign_zero_hom, abSign_zero_hom]
-  rw [abFinSum_ext hz, abFinSum_zero]
+        rw [qA (sdr.p _), ← qA (bplBhIter sdr (d + 1) _),
+          zn sdr d _, qU, qJ]
+    rw [hcore, qJ, zF, zF]
+  rw [qC hz, zE]
 
 private theorem bplHomotopy_comp_bplHomotopy {M N : MixedComplex} (sdr : ChainSDR M N) (k n : Nat) :
-    seriesCompHomHom (bplHomotopy sdr) (bplHomotopy sdr) k n = abZero (M.obj n) (M.obj (n + 2 * k + 2)) := by
-  unfold seriesCompHomHom bplHomotopy
+    seriesCompHomHom (qd sdr) (qd sdr) k n = abZero (M.obj n) (M.obj (n + 2 * k + 2)) := by
+  unfold seriesCompHomHom qd
   have hz : ∀ j : Fin (k + 1),
       abComp (abCast (F := M.obj) (by omega : (n + 2 * (k - j.val) + 1) + 2 * j.val + 1 = n + 2 * k + 2))
         (abComp (abSign j.val (abComp (sdr.h ((n + 2 * (k - j.val) + 1) + 2 * j.val))
@@ -4879,7 +4879,7 @@ private theorem bplHomotopy_comp_bplHomotopy {M N : MixedComplex} (sdr : ChainSD
           (abSign (k - j.val) (abComp (sdr.h (n + 2 * (k - j.val))) (bplBhIter sdr (k - j.val) n)))) =
       abZero (M.obj n) (M.obj (n + 2 * k + 2)) := by
     intro j
-    rw [abComp_sign, abSign_comp, abComp_sign, abComp_sign]
+    rw [qK, qR, qK, qK]
     have hcore :
         abComp (abComp (sdr.h ((n + 2 * (k - j.val) + 1) + 2 * j.val))
             (bplBhIter sdr j.val (n + 2 * (k - j.val) + 1)))
@@ -4887,54 +4887,54 @@ private theorem bplHomotopy_comp_bplHomotopy {M N : MixedComplex} (sdr : ChainSD
         abZero _ _ := by
       cases hj : j.val with
       | zero =>
-        dsimp only [bplBhIter]; rw [abComp_id, ← abComp_assoc, sdr.h_h _, abZero_comp]
+        dsimp only [bplBhIter]; rw [qF, ← qA, sdr.h_h _, qU]
       | succ d =>
-        rw [abComp_assoc (sdr.h _), ← abComp_assoc (bplBhIter sdr (d + 1) _),
-          bplBhIter_succ_comp_h sdr d _, abZero_comp, abComp_zero]
-    rw [hcore, abComp_zero, abSign_zero_hom, abSign_zero_hom]
-  rw [abFinSum_ext hz, abFinSum_zero]
+        rw [qA (sdr.h _), ← qA (bplBhIter sdr (d + 1) _),
+          zn sdr d _, qU, qJ]
+    rw [hcore, qJ, zF, zF]
+  rw [qC hz, zE]
 
 -- Mixed morphism closure under `seriesId`, `seriesComp`, `seriesSub`
 private theorem isMixedMorphism_id (M : MixedComplex) : IsMixedMorphism (seriesId M) := by
-  rw [← isPertMorphism_iff_isMixedMorphism, isPertMorphism_iff_defect]
-  exact ⟨fun n => by dsimp only [seriesId]; rw [abComp_id, abId_comp],
-    fun k => pertDefectZero_id (constPerturb M.B) k,
-    fun k n => pertDefectSucc_id (constPerturb M.B) k n⟩
+  rw [← qr, zI]
+  exact ⟨fun n => by dsimp only [seriesId]; rw [qF, qE],
+    fun k => pertDefectZero_id (ql M.B) k,
+    fun k n => pertDefectSucc_id (ql M.B) k n⟩
 
 private theorem isMixedMorphism_comp {M N P : MixedComplex}
     {g : SeriesMap N P} {f : SeriesMap M N}
     (hg : IsMixedMorphism g) (hf : IsMixedMorphism f) :
     IsMixedMorphism (seriesComp g f) := by
-  rw [← isPertMorphism_iff_isMixedMorphism] at hg hf ⊢
-  exact isPertMorphism_comp hg hf
+  rw [← qr] at hg hf ⊢
+  exact zx hg hf
 
 private theorem isMixedMorphism_sub {M N : MixedComplex}
     {f g : SeriesMap M N} (hf : IsMixedMorphism f) (hg : IsMixedMorphism g) :
-    IsMixedMorphism (seriesSub f g) := by
+    IsMixedMorphism (qf f g) := by
   refine ⟨?_, ?_, ?_⟩
-  · intro n; dsimp only [seriesSub]; unfold abSub
-    rw [abComp_add, abComp_neg, abAdd_comp, abNeg_comp, hf.1 n, hg.1 n]
-  · intro k; dsimp only [seriesSub]; unfold abSub
-    rw [abComp_add, abComp_neg, abComp_add, abComp_neg, hf.2.1 k, hg.2.1 k]
+  · intro n; dsimp only [qf]; unfold abSub
+    rw [qG, qO, qN, qW, hf.1 n, hg.1 n]
+  · intro k; dsimp only [qf]; unfold abSub
+    rw [qG, qO, qG, qO, hf.2.1 k, hg.2.1 k]
     unfold abSub
-    rw [abAdd_comp, abNeg_comp, abComp_add, abComp_neg, abComp_add, abComp_neg,
-      abComp_add, abComp_neg, abNeg_add, abNeg_neg]
+    rw [qN, qW, qG, qO, qG, qO,
+      qG, qO, zK, qt]
     apply AbHom.ext; intro x
     have hneg_add : ∀ u v : (N.obj (2 * k + 1)).carrier,
         (N.obj (2 * k + 1)).neg ((N.obj (2 * k + 1)).add u v) =
           (N.obj (2 * k + 1)).add ((N.obj (2 * k + 1)).neg u) ((N.obj (2 * k + 1)).neg v) :=
       fun u v => (abNeg (abId (N.obj (2 * k + 1)))).map_add u v
     have hnn : ∀ u : (N.obj (2 * k + 1)).carrier, (N.obj (2 * k + 1)).neg ((N.obj (2 * k + 1)).neg u) = u :=
-      fun u => congrArg (fun f => f.toFun u) (abNeg_neg (abId (N.obj (2 * k + 1))))
+      fun u => congrArg (fun f => f.toFun u) (qt (abId (N.obj (2 * k + 1))))
     dsimp only [abAdd, abNeg]
     rw [hneg_add, hnn, (N.obj (2 * k + 1)).add_assoc, (N.obj (2 * k + 1)).add_assoc]
     congr 1
     rw [← (N.obj (2 * k + 1)).add_assoc, (N.obj (2 * k + 1)).add_comm ((N.obj (2 * k + 1)).neg _),
       (N.obj (2 * k + 1)).add_assoc]
-  · intro k n; dsimp only [seriesSub]; unfold abSub
-    rw [abComp_add, abComp_neg, abComp_add, abComp_neg, abAdd_comp, abNeg_comp,
-      abAdd_comp, abNeg_comp, abComp_add, abComp_neg, abComp_add, abComp_neg,
-      abComp_add, abComp_neg]
+  · intro k n; dsimp only [qf]; unfold abSub
+    rw [qG, qO, qG, qO, qN, qW,
+      qN, qW, qG, qO, qG, qO,
+      qG, qO]
     have h1 := hf.2.2 k n
     have h2 := hg.2.2 k n
     unfold abSub at h1 h2
@@ -4952,7 +4952,7 @@ private theorem isMixedMorphism_sub {M N : MixedComplex}
         have hn : ∀ u v : Y.carrier, Y.neg (Y.add u v) = Y.add (Y.neg u) (Y.neg v) :=
           fun u v => (abNeg (abId Y)).map_add u v
         have hnn : ∀ u : Y.carrier, Y.neg (Y.neg u) = u :=
-          fun u => congrArg (fun f => f.toFun u) (abNeg_neg (abId Y))
+          fun u => congrArg (fun f => f.toFun u) (qt (abId Y))
         dsimp only [abAdd, abNeg]
         rw [hn, hn, hnn, Y.add_assoc, Y.add_assoc]
         congr 1
@@ -4969,16 +4969,16 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
   have hcomp0 : ∀ (q : SeriesMap N P) (m : Nat), seriesComp q u 0 m = abComp (q 0 m) (u 0 m) := by
     intro q m; unfold seriesComp
     change abAdd (abZero _ _) (abComp (abCast (F := P.obj) _) (abComp (q 0 (m + 2 * 0)) (u 0 m))) = _
-    rw [abZero_add, abCast_rfl, abId_comp]; rfl
+    rw [qQ, qB, qE]; rfl
   have hhom0 : ∀ (m : Nat), seriesCompHomMap H u 0 m = abComp (H 0 m) (u 0 m) := by
     intro m; unfold seriesCompHomMap
     change abAdd (abZero _ _) (abComp (abCast (F := P.obj) _) (abComp (H 0 (m + 2 * 0)) (u 0 m))) = _
-    rw [abZero_add, abCast_rfl, abId_comp]; rfl
+    rw [qQ, qB, qE]; rfl
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [hcomp0 f 0, hcomp0 g 0, hhom0 0, ← abSub_comp, hH.1, abComp_assoc]
+  · rw [hcomp0 f 0, hcomp0 g 0, hhom0 0, ← zt, hH.1, qA]
   · intro n
-    rw [hcomp0 f (n + 1), hcomp0 g (n + 1), hhom0 (n + 1), hhom0 n, ← abSub_comp, hH.2.1 n,
-      abAdd_comp, abComp_assoc, abComp_assoc, hu.1 n, ← abComp_assoc (H 0 n)]
+    rw [hcomp0 f (n + 1), hcomp0 g (n + 1), hhom0 (n + 1), hhom0 n, ← zt, hH.2.1 n,
+      qN, qA, qA, hu.1 n, ← qA (H 0 n)]
   · intro k
     -- Degree `k + 1, n = 0`:
     -- LHS = cast ∘ ∑_{j=0}^{k+1} (f j - g j) ∘ u (k+1-j) 0
@@ -4990,11 +4990,11 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
             (abComp (abSub (f j.val (0 + 2 * (k + 1 - j.val))) (g j.val (0 + 2 * (k + 1 - j.val))))
               (u (k + 1 - j.val) 0))) := by
       unfold seriesComp
-      rw [← abFinSum_sub, abComp_finSum]
-      apply abFinSum_ext; intro j
-      rw [← abComp_sub, ← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _),
-        abCast_nat_comp, ← abSub_comp]
-    dsimp only; rw [hLHS, abFinSum_succ_first]
+      rw [← zL, qI]
+      apply qC; intro j
+      rw [← abComp_sub, ← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _),
+        qD, ← zt]
+    dsimp only; rw [hLHS, qP]
     -- Split each term using `hH`:
     -- `j = 0`: `u (k+1) 0` lands in degree `2*k + 2 = (2*k+1) + 1`, so `hH.2.1 (2*k+1)` gives `b H_0 u_{k+1} + H_0 b u_{k+1}`
     have hj0 :
@@ -5017,9 +5017,9 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
             (abComp (abCast (F := P.obj) hc3)
               (abComp (H 0 (2 * k + 1)) (abComp (N.b (2 * k + 1)) (abComp (abCast (F := N.obj) hm) u0)))) := by
         intro m u0 hm hc1 hc2 hc3; subst hm
-        rw [abCast_rfl, abId_comp, abCast_rfl, abId_comp, abCast_rfl, abId_comp, abId_comp]
+        rw [qB, qE, qB, qE, qB, qE, qE]
         change abComp (abSub (f 0 ((2 * k + 1) + 1)) (g 0 ((2 * k + 1) + 1))) u0 = _
-        rw [hH.2.1 (2 * k + 1), abAdd_comp, abComp_assoc, abComp_assoc]
+        rw [hH.2.1 (2 * k + 1), qN, qA, qA]
       exact haux (u (k + 1) 0) (Nat.zero_add (2 * (k + 1))) _ _ _
     -- `j = j' + 1` (`j' : Fin (k + 1)`): split off `j' = k` (uses `hH.2.2.1`) vs `j' < k` (uses `hH.2.2.2`)
     -- Better: unify both! For every `j' : Fin (k + 1)`:
@@ -5084,10 +5084,10 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
                 (abComp (P.B (2 * k + 1)) (abComp (abCast (F := P.obj) h3) (abComp (H k (0 + 2 * r2)) (u r2 0))))
                 (abComp (abCast (F := P.obj) h4) (abComp (H k (0 + 2 * r2 + 1)) (abComp (N.B (0 + 2 * r2)) (u r2 0))))) := by
           intro r1 r2 hr1 hr2 h1 h2 h3 h4; subst hr1; subst hr2
-          rw [← abComp_assoc (abCast (F := P.obj) h1)]
+          rw [← qA (abCast (F := P.obj) h1)]
           have hh := hH.2.2.1 k
           dsimp only at hh
-          rw [hh, abAdd_comp, abAdd_comp, abComp_assoc, abComp_assoc, abComp_assoc, abComp_assoc, abComp_assoc, abComp_assoc]
+          rw [hh, qN, qN, qA, qA, qA, qA, qA, qA]
         exact haux hsub1 hsub2 _ _ _ _
       have hbody :
           abFinSum k (fun j' : Fin k =>
@@ -5115,8 +5115,8 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
                 abComp (abCast (F := P.obj) (by omega : (0 + 2 * (k - j'.val) + 1) + 2 * j'.val + 1 = 2 * k + 2))
                   (abComp (H j'.val (0 + 2 * (k - j'.val) + 1))
                     (abComp (N.B (0 + 2 * (k - j'.val))) (u (k - j'.val) 0)))))) := by
-        rw [← abFinSum_add, ← abFinSum_add, ← abFinSum_add]
-        apply abFinSum_ext; intro j'
+        rw [← qY, ← qY, ← qY]
+        apply qC; intro j'
         have hsub : k + 1 - (j'.val + 1) = k - j'.val := by omega
         have hsub2 : k - (j'.val + 1) + 1 = k - j'.val := by omega
         let m := 2 * (k - (j'.val + 1)) + 1
@@ -5162,27 +5162,27 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
             have hcast_split : abCast (F := P.obj) h_all =
                 abComp (abCast (F := P.obj) hm2)
                   (abCast (F := P.obj) ((Nat.add_right_comm m 1 (2 * (j'.val + 1))).trans rfl)) := by
-              rw [abCast_nat_comp]
-            rw [hcast_split, abComp_assoc (abCast (F := P.obj) hm2),
-              ← abComp_assoc (abCast (F := P.obj) ((Nat.add_right_comm m 1 (2 * (j'.val + 1))).trans rfl))]
+              rw [qD]
+            rw [hcast_split, qA (abCast (F := P.obj) hm2),
+              ← qA (abCast (F := P.obj) ((Nat.add_right_comm m 1 (2 * (j'.val + 1))).trans rfl))]
             have hh := hH.2.2.2 j'.val m
             dsimp only at hh
-            rw [hh, abAdd_comp, abAdd_comp, abAdd_comp, abComp_add, abComp_add, abComp_add]
+            rw [hh, qN, qN, qN, qG, qG, qG]
             congr 1
             · congr 1
-              rw [abComp_assoc, abComp_assoc, ← abComp_assoc (abCast (F := P.obj) hm2),
-                abCast_natural P.b hm2, abComp_assoc, ← abComp_assoc (abCast (F := P.obj) (congrArg (· + 1) hm2)),
-                abCast_nat_comp]
+              rw [qA, qA, ← qA (abCast (F := P.obj) hm2),
+                zH P.b hm2, qA, ← qA (abCast (F := P.obj) (congrArg (· + 1) hm2)),
+                qD]
             · congr 1
-              · rw [abComp_assoc, abComp_assoc, ← abComp_assoc (abCast (F := P.obj) hm2), abCast_nat_comp]
+              · rw [qA, qA, ← qA (abCast (F := P.obj) hm2), qD]
                 have hB_nat : ∀ {a : Nat} (ha : a + 1 = 2 * k + 2),
                     abComp (abCast (F := P.obj) ha) (P.B a) =
                     abComp (P.B (2 * k + 1)) (abCast (F := P.obj) (by omega : a = 2 * k + 1)) := by
                   intro a ha
                   have ha' : a = 2 * k + 1 := by omega
-                  subst ha'; rw [abCast_rfl, abId_comp, abCast_rfl, abComp_id]
-                rw [← abComp_assoc (abCast (F := P.obj) _), hB_nat _, abComp_assoc]
-              · rw [abComp_assoc, abComp_assoc, ← abComp_assoc (abCast (F := P.obj) hm2), abCast_nat_comp]
+                  subst ha'; rw [qB, qE, qB, qF]
+                rw [← qA (abCast (F := P.obj) _), hB_nat _, qA]
+              · rw [qA, qA, ← qA (abCast (F := P.obj) hm2), qD]
           have hu_eq : ∀ {r2 : Nat} (hr2 : r2 = k - j'.val)
               (h_nb : 0 + 2 * r2 = m + 1),
               abComp (abCast (F := N.obj) h_nb) (u r2 0) =
@@ -5259,13 +5259,13 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
                 (abComp (N.b (2 * (k - j.val) + 1))
                   (abComp (abCast (F := N.obj) (Nat.zero_add (2 * (k - j.val + 1))))
                     (u (k - j.val + 1) 0))))) := by
-        rw [abFinSum_succ_first]; rfl
-      rw [hmerge, ← abFinSum_add]
+        rw [qP]; rfl
+      rw [hmerge, ← qY]
       unfold seriesCompHomMap
-      rw [abFinSum_comp, abComp_finSum]
-      apply abFinSum_ext; intro j
-      rw [abComp_assoc (abCast (F := P.obj) _), ← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _),
-        abCast_nat_comp, abComp_assoc]
+      rw [qc, qI]
+      apply qC; intro j
+      rw [qA (abCast (F := P.obj) _), ← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _),
+        qD, qA]
       -- Rewrite `H j (2*(k-j)+1) ∘ N.b ∘ u (k-j+1) 0 + H j (0+2*(k-j)+1) ∘ N.B ∘ u (k-j) 0` using `hu.2.1 (k - j)`
       have hterm :
           abComp (abCast (F := P.obj) (by omega : (0 + 2 * (k - j.val) + 1) + 2 * j.val + 1 = 2 * k + 2))
@@ -5279,20 +5279,20 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
             (h2 : (2 * (k - j.val) + 1) + 2 * j.val + 1 = 2 * k + 2),
             abComp (abCast (F := P.obj) h1) (abComp (H j.val (m + 1)) (N.B m)) =
             abComp (abCast (F := P.obj) h2) (abComp (H j.val (2 * (k - j.val) + 1)) (abComp (N.B (2 * (k - j.val))) (abCast (F := N.obj) hm))) := by
-          intro m hm h1 h2; subst hm; rw [abCast_rfl, abComp_id]
-        rw [← abComp_assoc (H j.val _), ← abComp_assoc (abCast (F := P.obj) _),
-          hstep (Nat.zero_add (2 * (k - j.val))) _ _, abComp_assoc, abComp_assoc, abComp_assoc]
-      rw [hterm, ← abComp_add, ← abComp_add, hu.2.1 (k - j.val)]
+          intro m hm h1 h2; subst hm; rw [qB, qF]
+        rw [← qA (H j.val _), ← qA (abCast (F := P.obj) _),
+          hstep (Nat.zero_add (2 * (k - j.val))) _ _, qA, qA, qA]
+      rw [hterm, ← qG, ← qG, hu.2.1 (k - j.val)]
       unfold abSub
-      rw [abAdd_assoc, abAdd_comm (abNeg _), abAdd_neg_cancel, abAdd_zero]
+      rw [qS, qe (abNeg _), qV, qM]
       have hstep2 : ∀ {m : Nat} (hm : m = 2 * (k - j.val) + 1)
           (h1 : (2 * (k - j.val) + 1) + 2 * j.val + 1 = 2 * k + 2)
           (h2 : m + 2 * j.val + 1 = 2 * k + 2),
           abComp (abCast (F := P.obj) h1) (abComp (H j.val (2 * (k - j.val) + 1)) (abCast (F := N.obj) hm)) =
           abComp (abCast (F := P.obj) h2) (H j.val m) := by
-        intro m hm h1 h2; subst hm; rw [abCast_rfl, abComp_id]
-      rw [← abComp_assoc (H j.val _), ← abComp_assoc (abCast (F := P.obj) _),
-        hstep2 (Nat.add_comm 1 (2 * (k - j.val))) _ _, abComp_assoc]
+        intro m hm h1 h2; subst hm; rw [qB, qF]
+      rw [← qA (H j.val _), ← qA (abCast (F := P.obj) _),
+        hstep2 (Nat.add_comm 1 (2 * (k - j.val))) _ _, qA]
     -- Also merge `P.b ∘ H 0 u_{k+1}` + `∑ P.b ∘ H (j'+1) u_{k-j'}` into `P.b ∘ (H ∘ u) (k+1) 0`
     have hb_merge :
         abAdd
@@ -5307,9 +5307,9 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
           (abComp (abCast (F := P.obj) (congrArg (· + 1) (Nat.zero_add (2 * (k + 1)))))
             (seriesCompHomMap H u (k + 1) 0)) := by
       unfold seriesCompHomMap
-      rw [abComp_finSum, abComp_finSum, abFinSum_succ_first (k + 1)]
+      rw [qI, qI, qP (k + 1)]
       congr 1
-      · apply abFinSum_ext; intro j'
+      · apply qC; intro j'
         dsimp only [Fin.val_succ]
         have hsub : k + 1 - (j'.val + 1) = k - j'.val := by omega
         have haux : ∀ {r : Nat} (hr : r = k - j'.val)
@@ -5321,7 +5321,7 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
               (abComp (abCast (F := P.obj) (congrArg (· + 1) (Nat.zero_add (2 * (k + 1)))))
                 (abComp (abCast (F := P.obj) h1) (abComp (H (j'.val + 1) (0 + 2 * r)) (u r 0)))) := by
           intro r hr h1; subst hr
-          rw [← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _), abCast_nat_comp]
+          rw [← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _), qD]
         exact haux hsub _
     have hB_merge :
         abFinSum (k + 1) (fun j' =>
@@ -5332,10 +5332,10 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
           (abComp (abCast (F := P.obj) (congrArg (· + 1) (Nat.zero_add (2 * k))))
             (seriesCompHomMap H u k 0)) := by
       unfold seriesCompHomMap
-      rw [abComp_finSum, abComp_finSum]
-      apply abFinSum_ext; intro j'
+      rw [qI, qI]
+      apply qC; intro j'
       dsimp only
-      rw [← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _), abCast_nat_comp]
+      rw [← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _), qD]
     rw [← hb_merge, ← hB_merge, ← hpair]
     -- Pure AC rearrangement: `(A1 + B1) + ((A2 + B2) + (C + D)) = (A1 + A2) + (C + ((B1 + B2) + D))`
     have hfin : ∀ {X Y : Ab} (A1 A2 B1 B2 C D : AbHom X Y),
@@ -5361,11 +5361,11 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
             (abComp (abSub (f j.val ((n + 1) + 2 * (k + 1 - j.val))) (g j.val ((n + 1) + 2 * (k + 1 - j.val))))
               (u (k + 1 - j.val) (n + 1)))) := by
       unfold seriesComp
-      rw [← abFinSum_sub, abComp_finSum]
-      apply abFinSum_ext; intro j
-      rw [← abComp_sub, ← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _),
-        abCast_nat_comp, ← abSub_comp]
-    dsimp only; rw [hLHS, abFinSum_succ_first]
+      rw [← zL, qI]
+      apply qC; intro j
+      rw [← abComp_sub, ← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _),
+        qD, ← zt]
+    dsimp only; rw [hLHS, qP]
     -- `j = 0`: uses `hH.2.1 (n + 2 * (k + 1))`
     have hj0 :
         abComp (abCast (F := P.obj) (by omega : ((n + 1) + 2 * (k + 1 - 0)) + 2 * 0 = n + 2 * k + 3))
@@ -5387,13 +5387,13 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
             (abComp (abCast (F := P.obj) hc3)
               (abComp (H 0 (n + 2 * (k + 1))) (abComp (N.b (n + 2 * (k + 1))) (abComp (abCast (F := N.obj) hm) u0)))) := by
         intro m u0 hm hc1 hc2 hc3; subst hm
-        rw [abCast_rfl, abId_comp, abCast_rfl, abId_comp, abCast_rfl, abId_comp]
+        rw [qB, qE, qB, qE, qB, qE]
         change abComp (abSub (f 0 ((n + 2 * (k + 1)) + 1)) (g 0 ((n + 2 * (k + 1)) + 1))) u0 =
           abAdd (abComp (P.b (n + 2 * k + 3)) (abComp (H 0 (n + 2 * k + 3)) u0))
             (abComp (abId (P.obj (n + 2 * k + 3)))
               (abComp (H 0 (n + 2 * (k + 1))) (abComp (N.b (n + 2 * (k + 1))) u0)))
-        rw [abId_comp]
-        rw [hH.2.1 (n + 2 * (k + 1)), abAdd_comp, abComp_assoc, abComp_assoc]; rfl
+        rw [qE]
+        rw [hH.2.1 (n + 2 * (k + 1)), qN, qA, qA]; rfl
       exact haux (u (k + 1) (n + 1)) (Nat.add_right_comm n 1 (2 * (k + 1))) _ _ _
     -- `j = j' + 1` (`j' : Fin (k + 1)`): ALL `j'` use `hH.2.2.2 j' (n + 2*(k - j'))`! No case split needed!
     have htail :
@@ -5422,8 +5422,8 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
               abComp (abCast (F := P.obj) (by omega : ((n + 1) + 2 * (k - j'.val) + 1) + 2 * j'.val + 1 = n + 2 * k + 3))
                 (abComp (H j'.val ((n + 1) + 2 * (k - j'.val) + 1))
                   (abComp (N.B ((n + 1) + 2 * (k - j'.val))) (u (k - j'.val) (n + 1))))))) := by
-      rw [← abFinSum_add, ← abFinSum_add, ← abFinSum_add]
-      apply abFinSum_ext; intro j'
+      rw [← qY, ← qY, ← qY]
+      apply qC; intro j'
       have hsub : k + 1 - (j'.val + 1) = k - j'.val := by omega
       let m := n + 2 * (k - j'.val)
       have hm1 : m + 1 = (n + 1) + 2 * (k - j'.val) := (Nat.add_right_comm n 1 (2 * (k - j'.val))).symm
@@ -5469,19 +5469,19 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
           have hcast_split : abCast (F := P.obj) h_all =
               abComp (abCast (F := P.obj) hm2)
                 (abCast (F := P.obj) ((Nat.add_right_comm m 1 (2 * (j'.val + 1))).trans rfl)) := by
-            rw [abCast_nat_comp]
-          rw [hcast_split, abComp_assoc (abCast (F := P.obj) hm2),
-            ← abComp_assoc (abCast (F := P.obj) ((Nat.add_right_comm m 1 (2 * (j'.val + 1))).trans rfl))]
+            rw [qD]
+          rw [hcast_split, qA (abCast (F := P.obj) hm2),
+            ← qA (abCast (F := P.obj) ((Nat.add_right_comm m 1 (2 * (j'.val + 1))).trans rfl))]
           have hh := hH.2.2.2 j'.val m
           dsimp only at hh
-          rw [hh, abAdd_comp, abAdd_comp, abAdd_comp, abComp_add, abComp_add, abComp_add]
+          rw [hh, qN, qN, qN, qG, qG, qG]
           congr 1
           · congr 1
-            rw [abComp_assoc, abComp_assoc, ← abComp_assoc (abCast (F := P.obj) hm2),
-              abCast_natural P.b hm2, abComp_assoc, ← abComp_assoc (abCast (F := P.obj) (congrArg (· + 1) hm2)),
-              abCast_nat_comp]
+            rw [qA, qA, ← qA (abCast (F := P.obj) hm2),
+              zH P.b hm2, qA, ← qA (abCast (F := P.obj) (congrArg (· + 1) hm2)),
+              qD]
           · congr 1
-            rw [abComp_assoc, abComp_assoc, ← abComp_assoc (abCast (F := P.obj) hm2), abCast_nat_comp]
+            rw [qA, qA, ← qA (abCast (F := P.obj) hm2), qD]
         exact hcore (u (k - j'.val) (n + 1)) hm1 h0 hm1.symm _ _ _
       exact haux hsub _
     dsimp only [Fin.val_zero, Fin.val_succ]
@@ -5531,9 +5531,9 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
                 (abComp (N.b (n + 2 * (k - j.val + 1)))
                   (abComp (abCast (F := N.obj) (Nat.add_right_comm n 1 (2 * (k - j.val + 1))))
                     (u (k - j.val + 1) (n + 1)))))) := by
-        rw [abFinSum_succ_first]
+        rw [qP]
         congr 1
-        apply abFinSum_ext; intro j'
+        apply qC; intro j'
         dsimp only [Fin.val_succ]
         have hsub : k - (j'.val + 1) + 1 = k - j'.val := by omega
         have haux : ∀ {r : Nat} (hr : r = k - j'.val)
@@ -5568,7 +5568,7 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
               (abComp (H (k + 1) n) (abComp (u 0 n) (M.b n))) := by
           intro r hr hc; subst hr
           change abComp (abCast (F := P.obj) hc) (abComp (H (k + 1) n) (abComp (N.b n) (abComp (abCast (F := N.obj) _) (u 0 (n + 1))))) = _
-          rw [abCast_rfl, abId_comp, abCast_rfl, abId_comp, hu.1 n, abId_comp]
+          rw [qB, qE, qB, qE, hu.1 n, qE]
         exact haux hsub _
       -- Pair the two `Fin (k + 1)` sums via `hu.2.2 (k - j) n`
       have hsum_pair :
@@ -5590,8 +5590,8 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
             (abFinSum (k + 1) (fun j =>
               abComp (abCast (F := P.obj) (by omega : ((n + 2) + 2 * (k - j.val)) + 2 * j.val + 1 = n + 2 * k + 3))
                 (abComp (H j.val ((n + 2) + 2 * (k - j.val))) (abComp (u (k - j.val) (n + 2)) (M.B (n + 1)))))) := by
-        rw [← abFinSum_add, ← abFinSum_add]
-        apply abFinSum_ext; intro j
+        rw [← qY, ← qY]
+        apply qC; intro j
         have hB_shift :
             abComp (abCast (F := P.obj) (by omega : ((n + 1) + 2 * (k - j.val) + 1) + 2 * j.val + 1 = n + 2 * k + 3))
               (abComp (H j.val ((n + 1) + 2 * (k - j.val) + 1)) (abComp (N.B ((n + 1) + 2 * (k - j.val))) (u (k - j.val) (n + 1)))) =
@@ -5604,11 +5604,11 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
               (h2 : (n + 2 * (k - j.val + 1)) + 2 * j.val + 1 = n + 2 * k + 3),
               abComp (abCast (F := P.obj) h1) (H j.val m) =
               abComp (abCast (F := P.obj) h2) (abComp (H j.val (n + 2 * (k - j.val + 1))) (abCast (F := N.obj) hm)) := by
-            intro m hm h1 h2; subst hm; rw [abCast_rfl, abComp_id]
-          rw [← abComp_assoc (abCast (F := P.obj) _),
+            intro m hm h1 h2; subst hm; rw [qB, qF]
+          rw [← qA (abCast (F := P.obj) _),
             hstep (congrArg (· + 1) (Nat.add_right_comm n 1 (2 * (k - j.val)))) _ _,
-            abComp_assoc, abComp_assoc]
-        rw [hB_shift, ← abComp_add, ← abComp_add]
+            qA, qA]
+        rw [hB_shift, ← qG, ← qG]
         have hu_eq :
             abAdd
               (abComp (N.b (n + 2 * (k - j.val + 1)))
@@ -5635,29 +5635,29 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
               Y.neg_add_cancel, Y.add_zero, Y.add_comm (c.toFun x) (b.toFun x)] at h1
             exact h1
           exact hmove _ _ _ _ h
-        rw [hu_eq, abComp_add, abComp_add]
+        rw [hu_eq, qG, qG]
         congr 1
         have hstep2 : ∀ {m : Nat} (hm : m = n + 2 * (k - j.val + 1))
             (h1 : (n + 2 * (k - j.val + 1)) + 2 * j.val + 1 = n + 2 * k + 3)
             (h2 : m + 2 * j.val + 1 = n + 2 * k + 3),
             abComp (abCast (F := P.obj) h1) (abComp (H j.val (n + 2 * (k - j.val + 1))) (abCast (F := N.obj) hm)) =
             abComp (abCast (F := P.obj) h2) (H j.val m) := by
-          intro m hm h1 h2; subst hm; rw [abCast_rfl, abComp_id]
-        rw [← abComp_assoc (H j.val _), ← abComp_assoc (abCast (F := P.obj) _),
-          hstep2 (Nat.add_right_comm n 2 (2 * (k - j.val))) _ _, abComp_assoc]
+          intro m hm h1 h2; subst hm; rw [qB, qF]
+        rw [← qA (H j.val _), ← qA (abCast (F := P.obj) _),
+          hstep2 (Nat.add_right_comm n 2 (2 * (k - j.val))) _ _, qA]
       dsimp only [Fin.val_castSucc]
-      rw [← abAdd_assoc (abComp (abCast (F := P.obj) _) _), hmerge, hlast_b,
-        abAdd_assoc (abFinSum (k + 1) _), abAdd_comm (abComp (abCast (F := P.obj) _) _),
-        ← abAdd_assoc (abFinSum (k + 1) _), hsum_pair]
+      rw [← qS (abComp (abCast (F := P.obj) _) _), hmerge, hlast_b,
+        qS (abFinSum (k + 1) _), qe (abComp (abCast (F := P.obj) _) _),
+        ← qS (abFinSum (k + 1) _), hsum_pair]
       -- Match RHS
-      rw [abAdd_assoc, abAdd_comm (abFinSum (k + 1) (fun j => abComp (abCast (F := P.obj) _) (abComp (H j.val ((n + 2) + 2 * (k - j.val))) _))),
-        ← abAdd_assoc]
+      rw [qS, qe (abFinSum (k + 1) (fun j => abComp (abCast (F := P.obj) _) (abComp (H j.val ((n + 2) + 2 * (k - j.val))) _))),
+        ← qS]
       congr 1
       · unfold seriesCompHomMap
-        rw [abCast_rfl, abId_comp, abFinSum_comp]
+        rw [qB, qE, qc]
         change abAdd (abFinSum (k + 1) _) _ = abAdd (abFinSum (k + 1) _) _
         congr 1
-        · apply abFinSum_ext; intro j
+        · apply qC; intro j
           dsimp only [Fin.val_castSucc]
           have hsub : k + 1 - j.val = k - j.val + 1 := Nat.succ_sub (Nat.le_of_lt_succ j.isLt)
           have haux : ∀ {r : Nat} (hr : r = k - j.val + 1)
@@ -5665,7 +5665,7 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
               abComp (abCast (F := P.obj) (by omega : (n + 2 * (k - j.val + 1)) + 2 * j.val + 1 = n + 2 * k + 3))
                 (abComp (H j.val (n + 2 * (k - j.val + 1))) (abComp (u (k - j.val + 1) n) (M.b n))) =
               abComp (abComp (abCast (F := P.obj) hc) (abComp (H j.val (n + 2 * r)) (u r n))) (M.b n) := by
-            intro r hr hc; subst hr; rw [abComp_assoc, abComp_assoc]
+            intro r hr hc; subst hr; rw [qA, qA]
           exact haux hsub _
         · dsimp only
           have hsub : k + 1 - (k + 1) = 0 := Nat.sub_self (k + 1)
@@ -5673,13 +5673,13 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
               abComp (abCast (F := P.obj) (by omega : (n + 2 * 0) + 2 * (k + 1) + 1 = n + 2 * k + 3))
                 (abComp (H (k + 1) n) (abComp (u 0 n) (M.b n))) =
               abComp (abComp (abCast (F := P.obj) hc) (abComp (H (k + 1) (n + 2 * r)) (u r n))) (M.b n) := by
-            intro r hr hc; subst hr; rw [abComp_assoc, abComp_assoc]; rfl
+            intro r hr hc; subst hr; rw [qA, qA]; rfl
           exact haux hsub _
       · unfold seriesCompHomMap
-        rw [abFinSum_comp, abComp_finSum]
-        apply abFinSum_ext; intro j
-        rw [abComp_assoc (abCast (F := P.obj) _), ← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _),
-          abCast_nat_comp, abComp_assoc]
+        rw [qc, qI]
+        apply qC; intro j
+        rw [qA (abCast (F := P.obj) _), ← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _),
+          qD, qA]
     -- Merge `P.b` and `P.B` sums
     have hb_merge :
         abAdd
@@ -5694,9 +5694,9 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
           (abComp (abCast (F := P.obj) (congrArg (· + 1) ((Nat.add_right_comm n 1 (2 * (k + 1))).trans rfl)))
             (seriesCompHomMap H u (k + 1) (n + 1))) := by
       unfold seriesCompHomMap
-      rw [abComp_finSum, abComp_finSum, abFinSum_succ_first (k + 1)]
+      rw [qI, qI, qP (k + 1)]
       congr 1
-      · apply abFinSum_ext; intro j'
+      · apply qC; intro j'
         dsimp only [Fin.val_succ]
         have hsub : k + 1 - (j'.val + 1) = k - j'.val := by omega
         have haux : ∀ {r : Nat} (hr : r = k - j'.val)
@@ -5708,7 +5708,7 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
               (abComp (abCast (F := P.obj) (congrArg (· + 1) ((Nat.add_right_comm n 1 (2 * (k + 1))).trans rfl)))
                 (abComp (abCast (F := P.obj) h1) (abComp (H (j'.val + 1) ((n + 1) + 2 * r)) (u r (n + 1))))) := by
           intro r hr h1; subst hr
-          rw [← abComp_assoc (abCast (F := P.obj) _) (abCast (F := P.obj) _), abCast_nat_comp]
+          rw [← qA (abCast (F := P.obj) _) (abCast (F := P.obj) _), qD]
         exact haux hsub _
     have hB_merge :
         abFinSum (k + 1) (fun j' =>
@@ -5718,16 +5718,16 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
         abComp (abCast (F := P.obj) (congrArg (· + 2) (Nat.add_right_comm n 1 (2 * k))))
           (abComp (P.B ((n + 1) + 2 * k + 1)) (seriesCompHomMap H u k (n + 1))) := by
       unfold seriesCompHomMap
-      rw [abComp_finSum, abComp_finSum]
-      apply abFinSum_ext; intro j'
+      rw [qI, qI]
+      apply qC; intro j'
       dsimp only
       have hB_nat : ∀ {a : Nat} (ha : a = (n + 1) + 2 * k + 1)
           (h1 : a + 1 = n + 2 * k + 3),
           abComp (abCast (F := P.obj) h1) (P.B a) =
           abComp (abCast (F := P.obj) (congrArg (· + 2) (Nat.add_right_comm n 1 (2 * k))))
             (abComp (P.B ((n + 1) + 2 * k + 1)) (abCast (F := P.obj) ha)) := by
-        intro a ha h1; subst ha; rw [abCast_rfl, abComp_id]
-      rw [← abComp_assoc (abCast (F := P.obj) _), hB_nat _ _, abComp_assoc, abComp_assoc]
+        intro a ha h1; subst ha; rw [qB, qF]
+      rw [← qA (abCast (F := P.obj) _), hB_nat _ _, qA, qA]
     -- Combine `(A1 + B1) + ((A2 + B2) + (C + D)) = ((A1 + A2) + E1) + (C + E2)` where `(B1 + B2) + D = E1 + E2`!
     have hfin : ∀ {X Y : Ab} (A1 A2 B1 B2 C D E1 E2 : AbHom X Y),
         abAdd (abAdd B1 B2) D = abAdd E1 E2 →
@@ -5755,12 +5755,12 @@ private theorem isMixedHomotopy_comp_right {M N P : MixedComplex}
 -- Extra `seriesCompHomHom` & `seriesCompMapHom` algebraic lemmas for side conditions
 private theorem seriesCompMapHom_sub_left {M N P : MixedComplex}
     (f g : SeriesMap N P) (H : SeriesHomotopy M N) (k n : Nat) :
-    seriesCompMapHom (seriesSub f g) H k n =
+    seriesCompMapHom (qf f g) H k n =
       abSub (seriesCompMapHom f H k n) (seriesCompMapHom g H k n) := by
-  unfold seriesCompMapHom seriesSub
-  rw [← abFinSum_sub]
-  apply abFinSum_ext; intro j; dsimp only
-  rw [abSub_comp, abComp_sub]
+  unfold seriesCompMapHom qf
+  rw [← zL]
+  apply qC; intro j; dsimp only
+  rw [zt, abComp_sub]
 
 private theorem seriesCompHomHom_homMap_left {M N P Q : MixedComplex}
     (H₁ : SeriesHomotopy P Q) (u : SeriesMap N P) (H₂ : SeriesHomotopy M N) (k n : Nat) :
@@ -5779,11 +5779,11 @@ private theorem seriesCompHomHom_homMap_left {M N P Q : MixedComplex}
           abComp (abCast (F := Q.obj) (by omega : ((n + 2 * (k - j.val) + 1) + 2 * (j.val - i.val)) + 2 * i.val + 1 = n + 2 * k + 2))
             (abComp (H₁ i.val ((n + 2 * (k - j.val) + 1) + 2 * (j.val - i.val)))
               (abComp (u (j.val - i.val) (n + 2 * (k - j.val) + 1)) (H₂ (k - j.val) n))))) := by
-    apply abFinSum_ext; intro j
-    rw [abFinSum_comp, abComp_finSum]
-    apply abFinSum_ext; intro i
-    rw [abComp_assoc (abCast (F := Q.obj) _), ← abComp_assoc (abCast (F := Q.obj) _) (abCast (F := Q.obj) _),
-      abCast_nat_comp, abComp_assoc]
+    apply qC; intro j
+    rw [qc, qI]
+    apply qC; intro i
+    rw [qA (abCast (F := Q.obj) _), ← qA (abCast (F := Q.obj) _) (abCast (F := Q.obj) _),
+      qD, qA]
   have hR :
       abFinSum (k + 1) (fun i =>
         abComp (abCast (F := Q.obj) (by omega : (n + 2 * (k - i.val) + 1) + 2 * i.val + 1 = n + 2 * k + 2))
@@ -5796,24 +5796,24 @@ private theorem seriesCompHomHom_homMap_left {M N P Q : MixedComplex}
           abComp (abCast (F := Q.obj) (by omega : ((n + 2 * (k - i.val - r.val) + 1) + 2 * r.val) + 2 * i.val + 1 = n + 2 * k + 2))
             (abComp (H₁ i.val ((n + 2 * (k - i.val - r.val) + 1) + 2 * r.val))
               (abComp (u r.val (n + 2 * (k - i.val - r.val) + 1)) (H₂ (k - i.val - r.val) n))))) := by
-    apply abFinSum_ext; intro i
-    rw [abComp_finSum, abComp_finSum]
-    apply abFinSum_ext; intro r
+    apply qC; intro i
+    rw [qI, qI]
+    apply qC; intro r
     have hc : ∀ {m₁ m₂ : Nat} (hm : m₁ = m₂) (h1 : m₂ + 2 * i.val + 1 = n + 2 * k + 2)
         (h2 : m₁ + 2 * i.val + 1 = n + 2 * k + 2),
         abComp (abCast (F := Q.obj) h1) (abComp (H₁ i.val m₂) (abCast (F := P.obj) hm)) =
         abComp (abCast (F := Q.obj) h2) (H₁ i.val m₁) := by
-      intro m₁ m₂ hm h1 h2; subst hm; rw [abCast_rfl, abComp_id]
-    rw [← abComp_assoc (H₁ i.val _), ← abComp_assoc (abCast (F := Q.obj) _), hc _ _ _, abComp_assoc]
+      intro m₁ m₂ hm h1 h2; subst hm; rw [qB, qF]
+    rw [← qA (H₁ i.val _), ← qA (abCast (F := Q.obj) _), hc _ _ _, qA]
   dsimp only
   rw [hL, hR]
   symm
-  refine (abFinSum_tri_swap k (fun a b hab =>
+  refine (zP k (fun a b hab =>
     abComp (abCast (F := Q.obj) (by omega : ((n + 2 * (k - a - b) + 1) + 2 * b) + 2 * a + 1 = n + 2 * k + 2))
       (abComp (H₁ a ((n + 2 * (k - a - b) + 1) + 2 * b))
         (abComp (u b (n + 2 * (k - a - b) + 1)) (H₂ (k - a - b) n))))).trans ?_
-  apply abFinSum_ext; intro s
-  apply abFinSum_ext; intro i
+  apply qC; intro s
+  apply qC; intro i
   have h1 : k - i.val - (s.val - i.val) = k - s.val := by omega
   have haux : ∀ {a : Nat} (ha : a = k - s.val)
       (hc1 : ((n + 2 * a + 1) + 2 * (s.val - i.val)) + 2 * i.val + 1 = n + 2 * k + 2)
@@ -5854,15 +5854,15 @@ private theorem seriesCompHomHom_homMap_right_zero {M N P Q : MixedComplex}
             abComp (abCast (F := Q.obj) (by omega : ((n + 2 * (k - i.val - r.val)) + 2 * r.val + 1) + 2 * i.val + 1 = n + 2 * k + 2))
               (abComp (H₁ i.val ((n + 2 * (k - i.val - r.val)) + 2 * r.val + 1))
                 (abComp (H₂ r.val (n + 2 * (k - i.val - r.val))) (u (k - i.val - r.val) n))))) := by
-      apply abFinSum_ext; intro i
-      rw [abComp_finSum, abComp_finSum]
-      apply abFinSum_ext; intro r
+      apply qC; intro i
+      rw [qI, qI]
+      apply qC; intro r
       have hc : ∀ {m₁ m₂ : Nat} (hm : m₁ = m₂) (h1 : m₂ + 2 * i.val + 1 = n + 2 * k + 2)
           (h2 : m₁ + 2 * i.val + 1 = n + 2 * k + 2),
           abComp (abCast (F := Q.obj) h1) (abComp (H₁ i.val m₂) (abCast (F := P.obj) hm)) =
           abComp (abCast (F := Q.obj) h2) (H₁ i.val m₁) := by
-        intro m₁ m₂ hm h1 h2; subst hm; rw [abCast_rfl, abComp_id]
-      rw [← abComp_assoc (H₁ i.val _), ← abComp_assoc (abCast (F := Q.obj) _), hc _ _ _, abComp_assoc]
+        intro m₁ m₂ hm h1 h2; subst hm; rw [qB, qF]
+      rw [← qA (H₁ i.val _), ← qA (abCast (F := Q.obj) _), hc _ _ _, qA]
     have h2 :
         abFinSum (k + 1) (fun j =>
           abComp (abCast (F := Q.obj) (by omega : (n + 2 * (k - j.val)) + 2 * j.val + 2 = n + 2 * k + 2))
@@ -5872,19 +5872,19 @@ private theorem seriesCompHomHom_homMap_right_zero {M N P Q : MixedComplex}
             abComp (abCast (F := Q.obj) (by omega : ((n + 2 * (k - j.val)) + 2 * (j.val - i.val) + 1) + 2 * i.val + 1 = n + 2 * k + 2))
               (abComp (H₁ i.val ((n + 2 * (k - j.val)) + 2 * (j.val - i.val) + 1))
                 (abComp (H₂ (j.val - i.val) (n + 2 * (k - j.val))) (u (k - j.val) n))))) := by
-      apply abFinSum_ext; intro j
+      apply qC; intro j
       unfold seriesCompHomHom
-      rw [abFinSum_comp, abComp_finSum]
-      apply abFinSum_ext; intro i
-      rw [abComp_assoc (abCast (F := Q.obj) _), ← abComp_assoc (abCast (F := Q.obj) _) (abCast (F := Q.obj) _),
-        abCast_nat_comp, abComp_assoc]
+      rw [qc, qI]
+      apply qC; intro i
+      rw [qA (abCast (F := Q.obj) _), ← qA (abCast (F := Q.obj) _) (abCast (F := Q.obj) _),
+        qD, qA]
     rw [h1, h2]
-    refine (abFinSum_tri_swap k (fun a b hab =>
+    refine (zP k (fun a b hab =>
       abComp (abCast (F := Q.obj) (by omega : ((n + 2 * (k - a - b)) + 2 * b + 1) + 2 * a + 1 = n + 2 * k + 2))
         (abComp (H₁ a ((n + 2 * (k - a - b)) + 2 * b + 1))
           (abComp (H₂ b (n + 2 * (k - a - b))) (u (k - a - b) n))))).trans ?_
-    apply abFinSum_ext; intro s
-    apply abFinSum_ext; intro i
+    apply qC; intro s
+    apply qC; intro i
     have h1' : k - i.val - (s.val - i.val) = k - s.val := by omega
     have haux : ∀ {a : Nat} (ha' : a = k - s.val)
         (hc1 : ((n + 2 * a) + 2 * (s.val - i.val) + 1) + 2 * i.val + 1 = n + 2 * k + 2)
@@ -5902,16 +5902,16 @@ private theorem seriesCompHomHom_homMap_right_zero {M N P Q : MixedComplex}
       abComp (abCast (F := Q.obj) (by omega : (n + 2 * (k - j.val)) + 2 * j.val + 2 = n + 2 * k + 2))
         (abComp (seriesCompHomHom H₁ H₂ j.val (n + 2 * (k - j.val))) (u (k - j.val) n)) =
       abZero (M.obj n) (Q.obj (n + 2 * k + 2)) := by
-    intro j; rw [h12 j.val _, abZero_comp, abComp_zero]
-  rw [abFinSum_ext hz, abFinSum_zero]
+    intro j; rw [h12 j.val _, qU, qJ]
+  rw [qC hz, zE]
 
 -- Pillar 3 main theorem (all 9 series-level properties of `(aw, H)`)
 private theorem pillar3_cyclic_aw (M N : MixedComplex) (sdr : ChainSDR M N) (sh : SeriesMap N M)
     (hsh_mor : IsMixedMorphism sh) (hsh0 : ∀ n : Nat, sh 0 n = sdr.i n) :
     let Phi := seriesComp (bplRetract sdr) sh
-    let phiInv := seriesInv Phi
+    let phiInv := qT Phi
     let aw := seriesComp phiInv (bplRetract sdr)
-    let H := seriesCompHomMap (bplHomotopy sdr) (seriesSub (seriesId M) (seriesComp sh aw))
+    let H := seriesCompHomMap (qd sdr) (qf (seriesId M) (seriesComp sh aw))
     IsMixedMorphism aw ∧
     (∀ n : Nat, aw 0 n = sdr.p n) ∧
     seriesComp aw sh = seriesId N ∧
@@ -5932,46 +5932,46 @@ private theorem pillar3_cyclic_aw (M N : MixedComplex) (sdr : ChainSDR M N) (sh 
   have hPhi0 : ∀ n : Nat, Phi 0 n = abId (N.obj n) := by
     intro n; dsimp only [Phi, seriesComp, bplRetract]
     change abAdd (abZero _ _) _ = _
-    rw [abZero_add]; dsimp only
+    rw [qQ]; dsimp only
     change abComp (abCast (F := N.obj) _) (abComp (abSign 0 (abComp (sdr.p n) (abId (M.obj n)))) (sh 0 n)) = _
-    rw [abCast_rfl, abId_comp, abSign_zero, abComp_id, hsh0 n, sdr.p_i n]
-  have hPhi_right : seriesComp phiInv Phi = seriesId N := seriesInv_comp_right Phi hPhi0
+    rw [qB, qE, qa, qF, hsh0 n, sdr.p_i n]
+  have hPhi_right : seriesComp phiInv Phi = seriesId N := zq Phi hPhi0
   have hPhi_left : seriesComp Phi phiInv = seriesId N := seriesInv_comp_left Phi hPhi0
-  have hsh_pert : IsPertMorphism (constPerturb N.B) (constPerturb M.B) sh :=
-    (isPertMorphism_iff_isMixedMorphism sh).mpr hsh_mor
-  have hbpl_pert : IsPertMorphism (constPerturb M.B) (bplPerturbDiff sdr) (bplRetract sdr) :=
+  have hsh_pert : qZ (ql N.B) (ql M.B) sh :=
+    (qr sh).mpr hsh_mor
+  have hbpl_pert : qZ (ql M.B) (zM sdr) (bplRetract sdr) :=
     bplRetract_isPertMorphism sdr
-  have hPhi_pert : IsPertMorphism (constPerturb N.B) (bplPerturbDiff sdr) Phi :=
-    isPertMorphism_comp hbpl_pert hsh_pert
-  have hphiInv_pert : IsPertMorphism (bplPerturbDiff sdr) (constPerturb N.B) phiInv :=
+  have hPhi_pert : qZ (ql N.B) (zM sdr) Phi :=
+    zx hbpl_pert hsh_pert
+  have hphiInv_pert : qZ (zM sdr) (ql N.B) phiInv :=
     isPertMorphism_inv hPhi0 hPhi_pert
   have haw_mor : IsMixedMorphism aw :=
-    (isPertMorphism_iff_isMixedMorphism aw).mp (isPertMorphism_comp hphiInv_pert hbpl_pert)
+    (qr aw).mp (zx hphiInv_pert hbpl_pert)
   have haw0 : ∀ n : Nat, aw 0 n = sdr.p n := by
     intro n; dsimp only [aw, seriesComp, phiInv, bplRetract]
     change abAdd (abZero _ _) _ = _
-    rw [abZero_add]; dsimp only
-    change abComp (abCast (F := N.obj) _) (abComp (seriesInv Phi 0 n) (abSign 0 (abComp (sdr.p n) (abId (M.obj n))))) = _
-    rw [abCast_rfl, abId_comp, seriesInv, abId_comp, abSign_zero, abComp_id]
+    rw [qQ]; dsimp only
+    change abComp (abCast (F := N.obj) _) (abComp (qT Phi 0 n) (abSign 0 (abComp (sdr.p n) (abId (M.obj n))))) = _
+    rw [qB, qE, qT, qE, qa, qF]
   have haw_sh : seriesComp aw sh = seriesId N := by
     dsimp only [aw]
-    rw [← seriesComp_assoc]
+    rw [← zW]
     exact hPhi_right
-  have hbpl_u : seriesComp (bplRetract sdr) (seriesSub (seriesId M) (seriesComp sh aw)) = seriesZero M N := by
-    rw [seriesComp_sub_right, seriesComp_id_right, seriesComp_assoc (bplRetract sdr) sh aw]
-    change seriesSub (bplRetract sdr) (seriesComp Phi (seriesComp phiInv (bplRetract sdr))) = _
-    rw [seriesComp_assoc Phi phiInv (bplRetract sdr), hPhi_left, seriesComp_id_left]
-    funext k n; dsimp only [seriesSub, seriesZero]; unfold abSub; exact abAdd_neg_cancel _
+  have hbpl_u : seriesComp (bplRetract sdr) (qf (seriesId M) (seriesComp sh aw)) = zG M N := by
+    rw [seriesComp_sub_right, zg, zW (bplRetract sdr) sh aw]
+    change qf (bplRetract sdr) (seriesComp Phi (seriesComp phiInv (bplRetract sdr))) = _
+    rw [zW Phi phiInv (bplRetract sdr), hPhi_left, zZ]
+    funext k n; dsimp only [qf, zG]; unfold abSub; exact qV _
   have hH_hom : IsMixedHomotopy (seriesId M) (seriesComp sh aw) H := by
-    have hu_mor : IsMixedMorphism (seriesSub (seriesId M) (seriesComp sh aw)) :=
+    have hu_mor : IsMixedMorphism (qf (seriesId M) (seriesComp sh aw)) :=
       isMixedMorphism_sub (isMixedMorphism_id M) (isMixedMorphism_comp hsh_mor haw_mor)
     have hcomp := isMixedHomotopy_comp_right (bplHomotopy_isMixedHomotopy sdr) hu_mor
-    rw [seriesComp_id_left, ← seriesComp_assoc, hbpl_u, seriesComp_zero_right] at hcomp
+    rw [zZ, ← zW, hbpl_u, seriesComp_zero_right] at hcomp
     -- `hcomp : IsMixedHomotopy (seriesSub (seriesId M) (seriesComp sh aw)) (seriesZero M M) H`
     -- Since `abSub (abSub a b) 0 = abSub a b`, this is literally `IsMixedHomotopy (seriesId M) (seriesComp sh aw) H`!
-    have hsub0 : ∀ k n, abSub (seriesSub (seriesId M) (seriesComp sh aw) k n) (seriesZero M M k n) =
+    have hsub0 : ∀ k n, abSub (qf (seriesId M) (seriesComp sh aw) k n) (zG M M k n) =
         abSub (seriesId M k n) (seriesComp sh aw k n) := by
-      intro k n; dsimp only [seriesSub, seriesZero]; unfold abSub; rw [abNeg_zero, abAdd_zero]
+      intro k n; dsimp only [qf, zG]; unfold abSub; rw [zu, qM]
     refine ⟨?_, ?_, ?_, ?_⟩
     · rw [← hsub0 0 0]; exact hcomp.1
     · intro n; rw [← hsub0 0 (n + 1)]; exact hcomp.2.1 n
@@ -5979,41 +5979,41 @@ private theorem pillar3_cyclic_aw (M N : MixedComplex) (sdr : ChainSDR M N) (sh 
     · intro k n; rw [← hsub0 (k + 1) (n + 1)]; exact hcomp.2.2.2 k n
   have haw_H : ∀ k n : Nat, seriesCompMapHom aw H k n = abZero (M.obj n) (N.obj (n + 2 * k + 1)) := by
     intro k n
-    have h1 : seriesCompMapHom aw H = seriesCompHomMap (seriesCompMapHom aw (bplHomotopy sdr))
-        (seriesSub (seriesId M) (seriesComp sh aw)) := by
-      dsimp only [H]; exact seriesCompMapHom_homMap aw (bplHomotopy sdr) _
-    have h2 : seriesCompMapHom aw (bplHomotopy sdr) =
-        seriesCompMapHom phiInv (seriesCompMapHom (bplRetract sdr) (bplHomotopy sdr)) := by
-      dsimp only [aw]; exact (seriesCompMapHom_assoc phiInv (bplRetract sdr) (bplHomotopy sdr)).symm
-    have hbpl_h0 : seriesCompMapHom (bplRetract sdr) (bplHomotopy sdr) = seriesHomZero M N := by
+    have h1 : seriesCompMapHom aw H = seriesCompHomMap (seriesCompMapHom aw (qd sdr))
+        (qf (seriesId M) (seriesComp sh aw)) := by
+      dsimp only [H]; exact zh aw (qd sdr) _
+    have h2 : seriesCompMapHom aw (qd sdr) =
+        seriesCompMapHom phiInv (seriesCompMapHom (bplRetract sdr) (qd sdr)) := by
+      dsimp only [aw]; exact (zT phiInv (bplRetract sdr) (qd sdr)).symm
+    have hbpl_h0 : seriesCompMapHom (bplRetract sdr) (qd sdr) = zA M N := by
       funext k' n'; exact bplRetract_comp_bplHomotopy sdr k' n'
-    have h3 : seriesCompMapHom aw (bplHomotopy sdr) = seriesHomZero M N := by
-      rw [h2, hbpl_h0, seriesCompMapHom_zero_right]
+    have h3 : seriesCompMapHom aw (qd sdr) = zA M N := by
+      rw [h2, hbpl_h0, zp]
     rw [h1, h3, seriesCompHomMap_zero_left]; rfl
   have hH_sh : ∀ k n : Nat, seriesCompHomMap H sh k n = abZero (N.obj n) (M.obj (n + 2 * k + 1)) := by
     intro k n
     have h1 : seriesCompHomMap H sh =
-        seriesCompHomMap (bplHomotopy sdr) (seriesComp (seriesSub (seriesId M) (seriesComp sh aw)) sh) := by
-      dsimp only [H]; exact (seriesCompHomMap_assoc (bplHomotopy sdr) _ sh).symm
-    have h2 : seriesComp (seriesSub (seriesId M) (seriesComp sh aw)) sh = seriesZero N M := by
-      rw [seriesComp_sub_left, seriesComp_id_left, ← seriesComp_assoc, haw_sh, seriesComp_id_right]
-      funext k' n'; dsimp only [seriesSub, seriesZero]; unfold abSub; exact abAdd_neg_cancel _
+        seriesCompHomMap (qd sdr) (seriesComp (qf (seriesId M) (seriesComp sh aw)) sh) := by
+      dsimp only [H]; exact (zl (qd sdr) _ sh).symm
+    have h2 : seriesComp (qf (seriesId M) (seriesComp sh aw)) sh = zG N M := by
+      rw [seriesComp_sub_left, zZ, ← zW, haw_sh, zg]
+      funext k' n'; dsimp only [qf, zG]; unfold abSub; exact qV _
     rw [h1, h2, seriesCompHomMap_zero_right]; rfl
   have hH_H : ∀ k n : Nat, seriesCompHomHom H H k n = abZero (M.obj n) (M.obj (n + 2 * k + 2)) := by
     intro k n
     dsimp only [H]
     rw [seriesCompHomHom_homMap_left]
-    have haw_H0 : seriesCompMapHom aw H = seriesHomZero M N := by
+    have haw_H0 : seriesCompMapHom aw H = zA M N := by
       funext k' n'; exact haw_H k' n'
-    have huH : ∀ k' n', seriesCompMapHom (seriesSub (seriesId M) (seriesComp sh aw)) H k' n' = H k' n' := by
+    have huH : ∀ k' n', seriesCompMapHom (qf (seriesId M) (seriesComp sh aw)) H k' n' = H k' n' := by
       intro k' n'
-      rw [seriesCompMapHom_sub_left, seriesCompMapHom_id_left, ← seriesCompMapHom_assoc,
-        haw_H0, seriesCompMapHom_zero_right]
-      dsimp only [seriesHomZero]; unfold abSub; rw [abNeg_zero, abAdd_zero]
-    have heq : seriesCompMapHom (seriesSub (seriesId M) (seriesComp sh aw)) H = H := by
+      rw [seriesCompMapHom_sub_left, zf, ← zT,
+        haw_H0, zp]
+      dsimp only [zA]; unfold abSub; rw [zu, qM]
+    have heq : seriesCompMapHom (qf (seriesId M) (seriesComp sh aw)) H = H := by
       funext k' n'; exact huH k' n'
     rw [heq]
-    exact seriesCompHomHom_homMap_right_zero (bplHomotopy sdr) (bplHomotopy sdr) _
+    exact seriesCompHomHom_homMap_right_zero (qd sdr) (qd sdr) _
       (bplHomotopy_comp_bplHomotopy sdr) k n
   have haw1 : ∀ n : Nat,
       aw 1 n =
@@ -6027,42 +6027,42 @@ private theorem pillar3_cyclic_aw (M N : MixedComplex) (sdr : ChainSDR M N) (sh 
     have hPhi1 : Phi 1 n = abComp (sdr.p (n + 2)) (sh 1 n) := by
       dsimp only [Phi, seriesComp, bplRetract]
       change abAdd (abAdd (abZero _ _) _) _ = _
-      rw [abZero_add]; dsimp only
+      rw [qQ]; dsimp only
       change abAdd
         (abComp (abCast (F := N.obj) _) (abComp (abSign 0 (abComp (sdr.p (n + 2)) (abId (M.obj (n + 2))))) (sh 1 n)))
         (abComp (abCast (F := N.obj) _) (abComp (abSign 1 (abComp (sdr.p (n + 2)) (bplBhIter sdr 1 n))) (sh 0 n))) = _
-      rw [abCast_rfl, abId_comp, abId_comp, abSign_zero]
+      rw [qB, qE, qE, qa]
       dsimp only [bplBhIter]
-      rw [abComp_id, abSign_comp, hsh0 n, abComp_assoc (sdr.p _), abComp_assoc (M.B _), abComp_id]
+      rw [qF, qR, hsh0 n, qA (sdr.p _), qA (M.B _), qF]
       change abAdd (abComp (sdr.p (n + 2)) (sh 1 n))
         (abSign 1 (abComp (sdr.p (n + 2)) (abComp (M.B (n + 1)) (abComp (sdr.h n) (sdr.i n))))) = _
-      rw [sdr.h_i n, abComp_zero, abComp_zero, abSign_zero_hom, abAdd_zero]
+      rw [sdr.h_i n, qJ, qJ, zF, qM]
     -- Step 2: `phiInv 1 n = - (sdr.p (n + 2) ∘ sh 1 n)`
     have hphiInv1 : phiInv 1 n = abNeg (abComp (sdr.p (n + 2)) (sh 1 n)) := by
       dsimp only [phiInv]
-      rw [seriesInv]
+      rw [qT]
       change abNeg (abAdd (abZero _ _) _) = _
-      rw [abZero_add]; dsimp only
-      rw [abCast_rfl, abId_comp, seriesInv, abId_comp, hPhi1]
+      rw [qQ]; dsimp only
+      rw [qB, qE, qT, qE, hPhi1]
     -- Step 3: `aw 1 n = bplRetract 1 n + phiInv 1 n ∘ sdr.p n`
     have haw1_raw : aw 1 n =
         abAdd (abNeg (abComp (sdr.p (n + 2)) (abComp (M.B (n + 1)) (sdr.h n))))
           (abNeg (abComp (sdr.p (n + 2)) (abComp (sh 1 n) (sdr.p n)))) := by
       dsimp only [aw, seriesComp]
       change abAdd (abAdd (abZero _ _) _) _ = _
-      rw [abZero_add]; dsimp only
+      rw [qQ]; dsimp only
       change abAdd
         (abComp (abCast (F := N.obj) _) (abComp (phiInv 0 (n + 2)) (bplRetract sdr 1 n)))
         (abComp (abCast (F := N.obj) _) (abComp (phiInv 1 n) (bplRetract sdr 0 n))) = _
-      rw [abCast_rfl, abId_comp, abId_comp]
+      rw [qB, qE, qE]
       rw [hphiInv1]
-      dsimp only [phiInv]; rw [seriesInv, abId_comp]
+      dsimp only [phiInv]; rw [qT, qE]
       dsimp only [bplRetract, bplBhIter]
-      rw [abSign_zero, abComp_id, abComp_id, abSign_succ, abSign_zero, abNeg_comp, abComp_assoc]; rfl
+      rw [qa, qF, qF, qq, qa, qW, qA]; rfl
     rw [haw1_raw]
     unfold abSub
     congr 1; congr 1
-    rw [abComp_add, abComp_neg, abComp_id, ← abComp_assoc (sdr.h n), sdr.h_i n, abZero_comp, abNeg_zero, abAdd_zero]
+    rw [qG, qO, qF, ← qA (sdr.h n), sdr.h_i n, qU, zu, qM]
   have hcollapse : (∀ k n : Nat, sh (k + 1) n = abZero (N.obj n) (M.obj (n + 2 * (k + 1)))) →
       aw = bplRetract sdr := by
     intro hsh_strict
@@ -6085,10 +6085,10 @@ private theorem pillar3_cyclic_aw (M N : MixedComplex) (sdr : ChainSDR M N) (sh 
                 abZero (N.obj n) (N.obj (n + 2 * (k + 1))) := by
               intro a b ha hb hc; subst ha; subst hb
               dsimp only [bplRetract]
-              rw [hsh0 n, abSign_comp, abComp_assoc (sdr.p _)]
+              rw [hsh0 n, qR, qA (sdr.p _)]
               change abComp (abCast (F := N.obj) hc)
                 (abSign (k + 1) (abComp (sdr.p (n + 2 * (k + 1))) (abComp (bplBhIter sdr (k + 1) n) (sdr.i n)))) = _
-              rw [bplBhIter_succ_comp_i sdr k n, abComp_zero, abSign_zero_hom, abComp_zero]
+              rw [bplBhIter_succ_comp_i sdr k n, qJ, zF, qJ]
             exact haux hkj hj_eq _
           · have hd : k + 1 - j.val = (k + 1 - j.val - 1) + 1 := by omega
             have haux : ∀ {a : Nat} (ha : a = (k + 1 - j.val - 1) + 1)
@@ -6096,22 +6096,22 @@ private theorem pillar3_cyclic_aw (M N : MixedComplex) (sdr : ChainSDR M N) (sh 
                 abComp (abCast (F := N.obj) hc) (abComp (bplRetract sdr j.val (n + 2 * a)) (sh a n)) =
                 abZero (N.obj n) (N.obj (n + 2 * (k + 1))) := by
               intro a ha hc; subst ha
-              rw [hsh_strict _ n, abComp_zero, abComp_zero]
+              rw [hsh_strict _ n, qJ, qJ]
             exact haux hd _
-        rw [abFinSum_ext hz, abFinSum_zero]
+        rw [qC hz, zE]
     have hphiInv_id : phiInv = seriesId N := by
       have h := hPhi_right
-      rw [hPhi_id, seriesComp_id_right] at h
+      rw [hPhi_id, zg] at h
       exact h
     dsimp only [aw]
-    rw [hphiInv_id, seriesComp_id_left]
+    rw [hphiInv_id, zZ]
   exact ⟨haw_mor, haw0, haw_sh, hH_hom, haw_H, hH_sh, hH_H, haw1, hcollapse⟩
 
 -- ============================================================================
 -- Section 5: Pillar 4 — Negative Cyclic Complex `CC⁻` Functoriality & SDR
 -- ============================================================================
 
-private theorem abElemFinSum_ext {A : Ab} {m : Nat} {f g : Fin m → A.carrier}
+private theorem qb {A : Ab} {m : Nat} {f g : Fin m → A.carrier}
     (h : ∀ i : Fin m, f i = g i) : abElemFinSum m f = abElemFinSum m g := by
   induction m with
   | zero => rfl
@@ -6125,7 +6125,7 @@ private theorem abElemFinSum_zero {A : Ab} (m : Nat) :
   | zero => rfl
   | succ m ih => dsimp only [abElemFinSum]; rw [ih, A.add_zero]
 
-private theorem abElemFinSum_add {A : Ab} (m : Nat) (f g : Fin m → A.carrier) :
+private theorem zB {A : Ab} (m : Nat) (f g : Fin m → A.carrier) :
     abElemFinSum m (fun i => A.add (f i) (g i)) = A.add (abElemFinSum m f) (abElemFinSum m g) := by
   induction m with
   | zero => dsimp only [abElemFinSum]; rw [A.add_zero]
@@ -6146,7 +6146,7 @@ private theorem abElemFinSum_neg {A : Ab} (m : Nat) (f : Fin m → A.carrier) :
     rw [ih]
     exact ((abNeg (abId A)).map_add _ _).symm
 
-private theorem abElemFinSum_map {A B : Ab} (h : AbHom A B) (m : Nat) (f : Fin m → A.carrier) :
+private theorem qp {A B : Ab} (h : AbHom A B) (m : Nat) (f : Fin m → A.carrier) :
     h.toFun (abElemFinSum m f) = abElemFinSum m (fun i => h.toFun (f i)) := by
   induction m with
   | zero => exact h.map_zero
@@ -6154,7 +6154,7 @@ private theorem abElemFinSum_map {A B : Ab} (h : AbHom A B) (m : Nat) (f : Fin m
     dsimp only [abElemFinSum]
     rw [h.map_add, ih]
 
-private theorem abElemFinSum_succ_first {A : Ab} (m : Nat) (f : Fin (m + 1) → A.carrier) :
+private theorem qw {A : Ab} (m : Nat) (f : Fin (m + 1) → A.carrier) :
     abElemFinSum (m + 1) f =
       A.add (f ⟨0, Nat.zero_lt_succ m⟩) (abElemFinSum m (fun i => f i.succ)) := by
   induction m with
@@ -6200,8 +6200,8 @@ private theorem abElemFinSum_tri_swap {A : Ab} (k : Nat)
           (abElemFinSum (k + 1) (fun j =>
             abElemFinSum (k - j.val + 1) (fun r => F j.val r.val (by omega))))
           (abElemFinSum (k + 1) (fun j => F j.val (k + 1 - j.val) (by omega))) := by
-      rw [← abElemFinSum_add]
-      apply abElemFinSum_ext; intro j
+      rw [← zB]
+      apply qb; intro j
       have hlen : k + 1 - j.val = (k - j.val) + 1 := by omega
       have haux : ∀ {m : Nat} (hm : m = k - j.val) (hbound : j.val + (m + 1) ≤ k + 1),
           abElemFinSum ((m + 1) + 1) (fun r => F j.val r.val (by omega)) =
@@ -6236,7 +6236,7 @@ private theorem negCyclicMap_id {M : MixedComplex} (n : Nat) (x : NegCyclicChain
     negCyclicMap (seriesId M) n x = x := by
   funext k
   dsimp only [negCyclicMap]
-  rw [abElemFinSum_succ_first]
+  rw [qw]
   have hz : abElemFinSum k (fun i =>
       (abCast (F := M.obj) (by omega : n + 2 * (k - i.succ.val) + 2 * i.succ.val = n + 2 * k)).toFun
         ((seriesId M i.succ.val (n + 2 * (k - i.succ.val))).toFun (x (k - i.succ.val)))) =
@@ -6248,10 +6248,10 @@ private theorem negCyclicMap_id {M : MixedComplex} (n : Nat) (x : NegCyclicChain
       intro i
       dsimp only [Fin.val_succ, seriesId, abZero]
       exact (abCast (F := M.obj) _).map_zero
-    rw [abElemFinSum_ext h0, abElemFinSum_zero]
+    rw [qb h0, abElemFinSum_zero]
   rw [hz, (M.obj (n + 2 * k)).add_zero]
   dsimp only [Fin.val_zero, Nat.sub_zero, seriesId]
-  rw [abCast_rfl]; rfl
+  rw [qB]; rfl
 
 private theorem negCyclicMap_comp {M N P : MixedComplex}
     (g : SeriesMap N P) (f : SeriesMap M N) (n : Nat) (x : NegCyclicChain M n) :
@@ -6270,14 +6270,14 @@ private theorem negCyclicMap_comp {M N P : MixedComplex}
           (abCast (F := P.obj) (by omega : (n + 2 * (k - j.val - r.val) + 2 * r.val) + 2 * j.val = n + 2 * k)).toFun
             ((g j.val (n + 2 * (k - j.val - r.val) + 2 * r.val)).toFun
               ((f r.val (n + 2 * (k - j.val - r.val))).toFun (x (k - j.val - r.val)))))) := by
-    apply abElemFinSum_ext; intro j
-    rw [abElemFinSum_map, abElemFinSum_map]
-    apply abElemFinSum_ext; intro r
+    apply qb; intro j
+    rw [qp, qp]
+    apply qb; intro r
     have hc : ∀ {m₁ m₂ : Nat} (hm : m₁ = m₂) (h1 : m₂ + 2 * j.val = n + 2 * k)
         (h2 : m₁ + 2 * j.val = n + 2 * k) (y : (N.obj m₁).carrier),
         (abCast (F := P.obj) h1).toFun ((g j.val m₂).toFun ((abCast (F := N.obj) hm).toFun y)) =
         (abCast (F := P.obj) h2).toFun ((g j.val m₁).toFun y) := by
-      intro m₁ m₂ hm h1 h2 y; subst hm; rw [abCast_rfl]; rfl
+      intro m₁ m₂ hm h1 h2 y; subst hm; rw [qB]; rfl
     exact hc _ _ _ _
   have hR :
       abElemFinSum (k + 1) (fun s =>
@@ -6288,10 +6288,10 @@ private theorem negCyclicMap_comp {M N P : MixedComplex}
           (abCast (F := P.obj) (by omega : (n + 2 * (k - s.val) + 2 * (s.val - j.val)) + 2 * j.val = n + 2 * k)).toFun
             ((g j.val (n + 2 * (k - s.val) + 2 * (s.val - j.val))).toFun
               ((f (s.val - j.val) (n + 2 * (k - s.val))).toFun (x (k - s.val)))))) := by
-    apply abElemFinSum_ext; intro s
+    apply qb; intro s
     unfold seriesComp
-    rw [abFinSum_apply, abElemFinSum_map]
-    apply abElemFinSum_ext; intro j
+    rw [abFinSum_apply, qp]
+    apply qb; intro j
     have hc : ∀ {m₁ m₂ m₃ : Nat} (h1 : m₁ = m₂) (h2 : m₂ = m₃) (y : (P.obj m₁).carrier),
         (abCast (F := P.obj) h2).toFun ((abCast (F := P.obj) h1).toFun y) =
         (abCast (F := P.obj) (h1.trans h2)).toFun y := by
@@ -6302,8 +6302,8 @@ private theorem negCyclicMap_comp {M N P : MixedComplex}
     (abCast (F := P.obj) (by omega : (n + 2 * (k - a - b) + 2 * b) + 2 * a = n + 2 * k)).toFun
       ((g a (n + 2 * (k - a - b) + 2 * b)).toFun
         ((f b (n + 2 * (k - a - b))).toFun (x (k - a - b)))))).trans ?_
-  apply abElemFinSum_ext; intro s
-  apply abElemFinSum_ext; intro j
+  apply qb; intro s
+  apply qb; intro j
   have h1 : k - j.val - (s.val - j.val) = k - s.val := by omega
   have haux : ∀ {a : Nat} (ha : a = k - s.val)
       (hc1 : (n + 2 * a + 2 * (s.val - j.val)) + 2 * j.val = n + 2 * k)
@@ -6316,13 +6316,13 @@ private theorem negCyclicMap_comp {M N P : MixedComplex}
     intro a ha hc1 hc2; subst ha; rfl
   exact haux h1 _ _
 
-private theorem abCast_toFun_trans {F : Nat → Ab} {a b c : Nat} (h1 : a = b) (h2 : b = c)
+private theorem qk {F : Nat → Ab} {a b c : Nat} (h1 : a = b) (h2 : b = c)
     (y : (F a).carrier) :
     (abCast (F := F) h2).toFun ((abCast (F := F) h1).toFun y) =
     (abCast (F := F) (h1.trans h2)).toFun y := by
   subst h1; subst h2; rfl
 
-private theorem abCast_toFun_rfl {F : Nat → Ab} {a : Nat} (h : a = a) (y : (F a).carrier) :
+private theorem qX {F : Nat → Ab} {a : Nat} (h : a = a) (y : (F a).carrier) :
     (abCast (F := F) h).toFun y = y := by
   rfl
 
@@ -6339,15 +6339,15 @@ private theorem negCyclicMap_comm_diff {M N : MixedComplex}
     dsimp only [Fin.val_zero, Nat.sub_zero]
     change (N.b n).toFun ((abCast (F := N.obj) _).toFun ((f 0 (n + 1)).toFun (x 0))) =
       (abCast (F := N.obj) _).toFun ((f 0 n).toFun ((M.b n).toFun (x 0)))
-    rw [abCast_toFun_rfl, abCast_toFun_rfl]
+    rw [qX, qX]
     exact congrArg (fun h => h.toFun (x 0)) (hf.1 n)
   | succ k =>
     dsimp only [negCyclicDiff, negCyclicMap]
     -- Expand `N.b` and `N.B` into `abElemFinSum`s
-    rw [abElemFinSum_map, abElemFinSum_map, abElemFinSum_map, abElemFinSum_map]
+    rw [qp, qp, qp, qp]
     -- Split `j = 0` off the `N.b` sum
-    rw [abElemFinSum_succ_first (k + 1)]
-    rw [(N.obj (n + 2 * (k + 1))).add_assoc, ← abElemFinSum_add]
+    rw [qw (k + 1)]
+    rw [(N.obj (n + 2 * (k + 1))).add_assoc, ← zB]
     -- On RHS, split last term `j = k + 1` (where `k + 1 - j = 0`, so `negCyclicDiff` has only `M.b n (x 0)`)
     change _ = (N.obj (n + 2 * (k + 1))).add
       (abElemFinSum (k + 1) (fun j =>
@@ -6371,8 +6371,8 @@ private theorem negCyclicMap_comm_diff {M N : MixedComplex}
               ((f j.val (n + 2 * (k - j.val + 1))).toFun
                 ((abCast (F := M.obj) (congrArg (· + 1) (Nat.add_right_comm n 1 (2 * (k - j.val))))).toFun
                   ((M.B ((n + 1) + 2 * (k - j.val))).toFun (x (k - j.val))))))) := by
-      rw [← abElemFinSum_add]
-      apply abElemFinSum_ext; intro j
+      rw [← zB]
+      apply qb; intro j
       have hsub : k + 1 - j.val = (k - j.val) + 1 := by omega
       have haux : ∀ {r : Nat} (hr : r = (k - j.val) + 1)
           (hc : n + 2 * r + 2 * j.val = n + 2 * (k + 1)),
@@ -6442,12 +6442,12 @@ private theorem negCyclicMap_comm_diff {M N : MixedComplex}
                 ((f (i.val + 1) (n + 2 * (k - i.val))).toFun
                   ((M.b (n + 2 * (k - i.val))).toFun
                     ((abCast (F := M.obj) (Nat.add_right_comm n 1 (2 * (k - i.val)))).toFun (x (k - i.val))))))) := by
-        rw [abElemFinSum_succ_first k]
+        rw [qw k]
         rw [(N.obj (n + 2 * (k + 1))).add_assoc]
         congr 1
         dsimp only [abElemFinSum]
         congr 1
-        · apply abElemFinSum_ext; intro i
+        · apply qb; intro i
           dsimp only [Fin.val_succ, Fin.val_castSucc]
           have hsub : k - (i.val + 1) + 1 = k - i.val := by omega
           have haux : ∀ {r : Nat} (hr : r = k - i.val)
@@ -6472,9 +6472,9 @@ private theorem negCyclicMap_comm_diff {M N : MixedComplex}
                   ((M.b (n + 2 * r2)).toFun ((abCast (F := M.obj) (Nat.add_right_comm n 1 (2 * r2))).toFun (x r2)))) := by
             intro r1 r2 hr1 hr2 hc1 hc2; subst hr1; subst hr2
             dsimp only [negCyclicDiff]
-            rw [abCast_toFun_rfl]; rfl
+            rw [qX]; rfl
           exact haux hsub hsub2 _ _
-      rw [abElemFinSum_add, ← (N.obj (n + 2 * (k + 1))).add_assoc, ← hshift]
+      rw [zB, ← (N.obj (n + 2 * (k + 1))).add_assoc, ← hshift]
       have h3 : ∀ {A : Ab} (a b c : A.carrier), A.add (A.add a b) c = A.add (A.add a c) b := by
         intro A a b c; rw [A.add_assoc, A.add_comm b c, ← A.add_assoc]
       exact h3 _ _ _
@@ -6482,16 +6482,16 @@ private theorem negCyclicMap_comm_diff {M N : MixedComplex}
     congr 1
     · -- `j = 0`: `N.b (n + 2*(k+1)) ∘ f 0 = f 0 ∘ M.b (n + 2*(k+1))`
       dsimp only [Fin.val_zero, Nat.sub_zero]
-      rw [abCast_toFun_trans, abCast_toFun_rfl]
+      rw [qk, qX]
       have h0 : ∀ {m : Nat} (hm : m = n + 2 * (k + 1) + 1) (y : (M.obj m).carrier),
           (N.b (n + 2 * (k + 1))).toFun ((abCast (F := N.obj) hm).toFun ((f 0 m).toFun y)) =
           (f 0 (n + 2 * (k + 1))).toFun ((M.b (n + 2 * (k + 1))).toFun ((abCast (F := M.obj) hm).toFun y)) := by
         intro m hm y; subst hm
-        rw [abCast_toFun_rfl, abCast_toFun_rfl]
+        rw [qX, qX]
         exact congrArg (fun h => h.toFun y) (hf.1 (n + 2 * (k + 1)))
       exact h0 (Nat.add_right_comm n 1 (2 * (k + 1))) (x (k + 1))
     · -- `i : Fin (k + 1)`: apply `hf.2.2 i (n + 2 * (k - i))`!
-      apply abElemFinSum_ext; intro i
+      apply qb; intro i
       dsimp only [Fin.val_succ]
       have hsub : k + 1 - (i.val + 1) = k - i.val := by omega
       have haux : ∀ {r : Nat} (hr : r = k - i.val)
@@ -6557,8 +6557,8 @@ private theorem negCyclicMap_comm_diff {M N : MixedComplex}
                 (N.b (n + 2 * (k + 1))).toFun ((abCast (F := N.obj) (congrArg (· + 1) ha)).toFun z) =
                 (abCast (F := N.obj) ha).toFun ((N.b a).toFun z) := by
               intro a ha z; subst ha; rfl
-            rw [abCast_toFun_trans, ← hn hm2]
-            congr 1; rw [abCast_toFun_trans]
+            rw [qk, ← hn hm2]
+            congr 1; rw [qk]
           have hnat_B :
               (abCast (F := N.obj) (congrArg (· + 1) (Nat.add_right_comm n 1 (2 * k)))).toFun
                 ((N.B ((n + 1) + 2 * k)).toFun
@@ -6570,7 +6570,7 @@ private theorem negCyclicMap_comm_diff {M N : MixedComplex}
                 (abCast (F := N.obj) hb).toFun ((N.B b).toFun ((abCast (F := N.obj) hab).toFun z)) =
                 (abCast (F := N.obj) ((congrArg (· + 1) hab).trans hb)).toFun ((N.B a).toFun z) := by
               intro a b hab hb z; subst hab; rfl
-            rw [hn h_B, abCast_toFun_trans]
+            rw [hn h_B, qk]
           have hnat_MB :
               (abCast (F := N.obj) (by omega : n + 2 * (k - i.val + 1) + 2 * i.val = n + 2 * (k + 1))).toFun
                 ((f i.val (n + 2 * (k - i.val + 1))).toFun
@@ -6582,8 +6582,8 @@ private theorem negCyclicMap_comm_diff {M N : MixedComplex}
                 (abCast (F := N.obj) hb).toFun ((f i.val b).toFun ((abCast (F := M.obj) hab).toFun z)) =
                 (abCast (F := N.obj) ((congrArg (· + 2 * i.val) hab).trans hb)).toFun ((f i.val a).toFun z) := by
               intro a b hab hb z; subst hab; rfl
-            rw [hn h_MB, abCast_toFun_trans]
-          rw [hnat_b, hnat_B, hnat_MB, abCast_toFun_rfl]
+            rw [hn h_MB, qk]
+          rw [hnat_b, hnat_B, hnat_MB, qX]
           rw [(abCast (F := N.obj) hm2).map_add, (abCast (F := N.obj) hm2).map_neg,
             (abCast (F := N.obj) hm2).map_add, (abCast (F := N.obj) hm2).map_neg] at hhf
           exact heq_add _ _ _ _ hhf
@@ -6605,7 +6605,7 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
     rw [(M.obj (n + 1)).zero_add, (M.obj (n + 1)).zero_add,
       (M.obj ((n + 1) + 1)).zero_add, (M.obj (n + 1)).zero_add]
     dsimp only [Fin.val_zero, Nat.sub_zero]
-    rw [abCast_toFun_rfl, abCast_toFun_rfl, abCast_toFun_rfl, abCast_toFun_rfl]
+    rw [qX, qX, qX, qX]
     exact congrArg (fun h => h.toFun (x 0)) (hH.2.1 n)
   | succ k =>
     dsimp only [negCyclicMap, negCyclicDiff, negCyclicHomotopyMap]
@@ -6623,15 +6623,15 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
           (abCast (F := M.obj) (by omega : (n + 1) + 2 * (k + 1 - j.val) + 2 * j.val = (n + 1) + 2 * (k + 1))).toFun
             ((abSub (f j.val ((n + 1) + 2 * (k + 1 - j.val))) (g j.val ((n + 1) + 2 * (k + 1 - j.val)))).toFun
               (x (k + 1 - j.val)))) := by
-      rw [← abElemFinSum_neg, ← abElemFinSum_add]
-      apply abElemFinSum_ext; intro j
+      rw [← abElemFinSum_neg, ← zB]
+      apply qb; intro j
       dsimp only [abSub, abAdd, abNeg]
       rw [(abCast (F := M.obj) _).map_add, (abCast (F := M.obj) _).map_neg]
-    rw [hLHS, abElemFinSum_succ_first (k + 1)]
+    rw [hLHS, qw (k + 1)]
     -- Expand RHS `M.b` and `M.B` into `abElemFinSum`s
-    rw [abElemFinSum_map, abElemFinSum_map, abElemFinSum_map, abElemFinSum_map]
+    rw [qp, qp, qp, qp]
     -- Split `j = 0` off the `M.b` sum on RHS
-    rw [abElemFinSum_succ_first (k + 1)]
+    rw [qw (k + 1)]
     -- Split `negCyclicHomotopyMap H n (negCyclicDiff M n x) (k + 1)` into last term `j = k + 1` + first `k + 1` terms
     have hRHS_H :
         abElemFinSum (k + 2) (fun j =>
@@ -6674,8 +6674,8 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
                 ((H j.val (n + 2 * (k - j.val + 1))).toFun
                   ((abCast (F := M.obj) (congrArg (· + 1) (Nat.add_right_comm n 1 (2 * (k - j.val))))).toFun
                     ((M.B ((n + 1) + 2 * (k - j.val))).toFun (x (k - j.val))))))) := by
-        rw [← abElemFinSum_add]
-        apply abElemFinSum_ext; intro j
+        rw [← zB]
+        apply qb; intro j
         have hsub : k + 1 - j.val = (k - j.val) + 1 := by omega
         have haux : ∀ {r : Nat} (hr : r = (k - j.val) + 1)
             (hc : (n + 2 * r) + 2 * j.val + 1 = (n + 1) + 2 * (k + 1)),
@@ -6713,11 +6713,11 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
                 ((H (i.val + 1) (n + 2 * (k - i.val))).toFun
                   ((M.b (n + 2 * (k - i.val))).toFun
                     ((abCast (F := M.obj) (Nat.add_right_comm n 1 (2 * (k - i.val)))).toFun (x (k - i.val))))))) := by
-        rw [abElemFinSum_succ_first k, (M.obj ((n + 1) + 2 * (k + 1))).add_assoc]
+        rw [qw k, (M.obj ((n + 1) + 2 * (k + 1))).add_assoc]
         congr 1
         dsimp only [abElemFinSum]
         congr 1
-        · apply abElemFinSum_ext; intro i
+        · apply qb; intro i
           dsimp only [Fin.val_succ, Fin.val_castSucc]
           have hsub : k - (i.val + 1) + 1 = k - i.val := by omega
           have haux : ∀ {r : Nat} (hr : r = k - i.val)
@@ -6741,9 +6741,9 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
                 ((H (k + 1) (n + 2 * r2)).toFun
                   ((M.b (n + 2 * r2)).toFun ((abCast (F := M.obj) (Nat.add_right_comm n 1 (2 * r2))).toFun (x r2)))) := by
             intro r1 r2 hr1 hr2 hc1 hc2; subst hr1; subst hr2
-            dsimp only [negCyclicDiff]; rw [abCast_toFun_rfl]; rfl
+            dsimp only [negCyclicDiff]; rw [qX]; rfl
           exact haux hsub hsub2 _ _
-      rw [abElemFinSum_add, ← (M.obj ((n + 1) + 2 * (k + 1))).add_assoc, ← hshift]
+      rw [zB, ← (M.obj ((n + 1) + 2 * (k + 1))).add_assoc, ← hshift]
       have h3 : ∀ {A : Ab} (a b c : A.carrier), A.add (A.add a b) c = A.add (A.add a c) b := by
         intro A a b c; rw [A.add_assoc, A.add_comm b c, ← A.add_assoc]
       exact h3 _ _ _
@@ -6758,11 +6758,11 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
       intro A a b c d e
       rw [A.add_assoc a b, A.add_assoc a, ← A.add_assoc (A.add b c) d e,
         A.add_comm (A.add b c) d, A.add_assoc d, ← A.add_assoc a d]
-    rw [hrearr, ← abElemFinSum_add, ← abElemFinSum_add]
+    rw [hrearr, ← zB, ← zB]
     congr 1
     · -- `j = 0`: apply `hH.2.1 (n + 2 * (k + 1))`
       dsimp only [Fin.val_zero, Nat.sub_zero]
-      rw [abCast_toFun_rfl, abCast_toFun_trans]
+      rw [qX, qk]
       have h0 : ∀ {a : Nat} (ha : a = n + 2 * (k + 1) + 1) (y : (M.obj a).carrier)
           (hc1 : a + 2 * 0 + 1 = a + 1)
           (hc2 : (n + 2 * (k + 1)) + 2 * 0 + 1 = a),
@@ -6772,11 +6772,11 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
             ((abCast (F := M.obj) hc2).toFun ((H 0 (n + 2 * (k + 1))).toFun
               ((M.b (n + 2 * (k + 1))).toFun ((abCast (F := M.obj) ha).toFun y)))) := by
         intro a ha y hc1 hc2; subst ha
-        rw [abCast_toFun_rfl, abCast_toFun_rfl, abCast_toFun_rfl]
+        rw [qX, qX, qX]
         exact congrArg (fun h => h.toFun y) (hH.2.1 (n + 2 * (k + 1)))
       exact h0 (Nat.add_right_comm n 1 (2 * (k + 1))) (x (k + 1)) _ _
     · -- `i : Fin (k + 1)`: apply `hH.2.2.2 i (n + 2 * (k - i))`!
-      apply abElemFinSum_ext; intro i
+      apply qb; intro i
       dsimp only [Fin.val_succ]
       have hsub : k + 1 - (i.val + 1) = k - i.val := by omega
       have haux : ∀ {r : Nat} (hr : r = k - i.val)
@@ -6839,7 +6839,7 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
                   ((abCast (F := M.obj) _).toFun ((M.B (m + 1 + 2 * i.val + 1)).toFun ((H i.val (m + 1)).toFun y)))
                   ((abCast (F := M.obj) _).toFun ((H i.val (m + 1 + 1)).toFun ((M.B (m + 1)).toFun y))))) at hh
           rw [(abCast (F := M.obj) hm2).map_add, (abCast (F := M.obj) hm2).map_add,
-            (abCast (F := M.obj) hm2).map_add, abCast_toFun_trans, abCast_toFun_rfl] at hh
+            (abCast (F := M.obj) hm2).map_add, qk, qX] at hh
           -- Rearrange `(A + C) + (B + D) = (A + B) + (C + D)`
           have h4 : ∀ {A : Ab} (a b c d : A.carrier),
               A.add (A.add a c) (A.add b d) = A.add (A.add a b) (A.add c d) := by
@@ -6859,7 +6859,7 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
                 (abCast (F := M.obj) ha).toFun ((M.b a).toFun z) =
                 (M.b ((n + 1) + 2 * (k + 1))).toFun ((abCast (F := M.obj) (congrArg (· + 1) ha)).toFun z) := by
               intro a ha z; subst ha; rfl
-            rw [hn hm2, abCast_toFun_trans, abCast_toFun_trans]
+            rw [hn hm2, qk, qk]
           have ht2 :
               (abCast (F := M.obj) hm2).toFun
                 ((abCast (F := M.obj) (by omega : m + 1 + 2 * i.val + 1 + 1 = m + 2 * (i.val + 1) + 1)).toFun
@@ -6871,7 +6871,7 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
                 (abCast (F := M.obj) hb).toFun ((M.B b).toFun ((abCast (F := M.obj) hab).toFun z)) =
                 (abCast (F := M.obj) ((congrArg (· + 1) hab).trans hb)).toFun ((M.B a).toFun z) := by
               intro a b hab hb z; subst hab; rfl
-            rw [hn h_B, abCast_toFun_trans]
+            rw [hn h_B, qk]
           have ht4 :
               (abCast (F := M.obj) hm2).toFun
                 ((abCast (F := M.obj) (by omega : (m + 1 + 1) + 2 * i.val + 1 = m + 2 * (i.val + 1) + 1)).toFun
@@ -6883,9 +6883,9 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
                 (abCast (F := M.obj) hb).toFun ((H i.val b).toFun ((abCast (F := M.obj) hab).toFun z)) =
                 (abCast (F := M.obj) ((congrArg (· + 2 * i.val + 1) hab).trans hb)).toFun ((H i.val a).toFun z) := by
               intro a b hab hb z; subst hab; rfl
-            rw [hn h_MB, abCast_toFun_trans]
+            rw [hn h_MB, qk]
           rw [ht1, ht2, ht4] at hh
-          rw [abCast_toFun_rfl]
+          rw [qX]
           exact hh
         exact hcore hm1 (x (k - i.val)) hc1 hc2 _ _
       exact haux hsub _ _
@@ -6895,14 +6895,14 @@ private theorem negCyclicHomotopy_eq {M : MixedComplex}
 -- ============================================================================
 
 private theorem main_proof : type_of% @OMA.S_mo_323065.main := by
-  refine ⟨cyclic_isMixedOps, ?_, alexWhitney_comm_b, alexWhitney_not_comm_B, ?_⟩
+  refine ⟨zN, ?_, alexWhitney_comm_b, alexWhitney_not_comm_B, ?_⟩
   · intro X Y
     exact ⟨diag_isMixedOps X Y, tot_isMixedOps X Y⟩
   · intro M N sdr sh hsh_mor hsh0
     let Phi : SeriesMap N N := seriesComp (bplRetract sdr) sh
-    let phiInv : SeriesMap N N := seriesInv Phi
+    let phiInv : SeriesMap N N := qT Phi
     let aw : SeriesMap M N := seriesComp phiInv (bplRetract sdr)
-    let H : SeriesHomotopy M M := seriesCompHomMap (bplHomotopy sdr) (seriesSub (seriesId M) (seriesComp sh aw))
+    let H : SeriesHomotopy M M := seriesCompHomMap (qd sdr) (qf (seriesId M) (seriesComp sh aw))
     obtain ⟨haw_mor, haw0, haw_sh, hH_hom, haw_H, hH_sh, hH_H, haw1, hcoll⟩ :=
       pillar3_cyclic_aw M N sdr sh hsh_mor hsh0
     refine ⟨aw, H, haw_mor, haw0, haw_sh, hH_hom, haw_H, hH_sh, hH_H, haw1, hcoll, ?_, ?_, ?_, ?_⟩

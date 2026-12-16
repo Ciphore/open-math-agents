@@ -9,11 +9,11 @@ open OMA.S_mo_321154
 --            (Proves Parts (1), (4), and (5) in full generality)
 -- ============================================================================
 
-lemma addCat_add_zero (C : AdditiveCat) {X Y : C.Obj} (f : C.Hom X Y) :
+lemma qz (C : AdditiveCat) {X Y : C.Obj} (f : C.Hom X Y) :
     C.add f C.zero = f := by
   rw [C.add_comm, C.zero_add]
 
-lemma addCat_add_right_neg (C : AdditiveCat) {X Y : C.Obj} (f : C.Hom X Y) :
+lemma qd (C : AdditiveCat) {X Y : C.Obj} (f : C.Hom X Y) :
     C.add f (C.neg f) = C.zero := by
   rw [C.add_comm, C.add_left_neg]
 
@@ -23,47 +23,47 @@ lemma addCat_add_left_cancel (C : AdditiveCat) {X Y : C.Obj} {f g h : C.Hom X Y}
   rw [← C.add_assoc, ← C.add_assoc, C.add_left_neg, C.zero_add, C.zero_add] at h1
   exact h1
 
-lemma addCat_neg_eq_of_add_zero (C : AdditiveCat) {X Y : C.Obj} {f g : C.Hom X Y}
+lemma qm (C : AdditiveCat) {X Y : C.Obj} {f g : C.Hom X Y}
     (h : C.add f g = C.zero) : g = C.neg f := by
   apply addCat_add_left_cancel C (f := f)
-  rw [h, addCat_add_right_neg]
+  rw [h, qd]
 
-lemma addCat_neg_neg (C : AdditiveCat) {X Y : C.Obj} (f : C.Hom X Y) :
+lemma zJ (C : AdditiveCat) {X Y : C.Obj} (f : C.Hom X Y) :
     C.neg (C.neg f) = f :=
-  (addCat_neg_eq_of_add_zero C (C.add_left_neg f)).symm
+  (qm C (C.add_left_neg f)).symm
 
-lemma addCat_neg_zero (C : AdditiveCat) {X Y : C.Obj} :
+lemma zp (C : AdditiveCat) {X Y : C.Obj} :
     C.neg (C.zero : C.Hom X Y) = C.zero :=
-  (addCat_neg_eq_of_add_zero C (C.zero_add C.zero)).symm
+  (qm C (C.zero_add C.zero)).symm
 
 lemma addCat_neg_add (C : AdditiveCat) {X Y : C.Obj} (f g : C.Hom X Y) :
     C.neg (C.add f g) = C.add (C.neg f) (C.neg g) := by
   symm
-  apply addCat_neg_eq_of_add_zero C
+  apply qm C
   rw [C.add_assoc, ← C.add_assoc g, C.add_comm g (C.neg f), C.add_assoc (C.neg f),
-      addCat_add_right_neg, addCat_add_zero, addCat_add_right_neg]
+      qd, qz, qd]
 
-lemma addCat_comp_neg (C : AdditiveCat) {X Y Z : C.Obj} (g : C.Hom Y Z) (f : C.Hom X Y) :
+lemma qr (C : AdditiveCat) {X Y Z : C.Obj} (g : C.Hom Y Z) (f : C.Hom X Y) :
     C.comp g (C.neg f) = C.neg (C.comp g f) := by
-  apply addCat_neg_eq_of_add_zero C
-  rw [← C.comp_add, addCat_add_right_neg, C.comp_zero]
+  apply qm C
+  rw [← C.comp_add, qd, C.comp_zero]
 
-lemma addCat_neg_comp (C : AdditiveCat) {X Y Z : C.Obj} (g : C.Hom Y Z) (f : C.Hom X Y) :
+lemma qo (C : AdditiveCat) {X Y Z : C.Obj} (g : C.Hom Y Z) (f : C.Hom X Y) :
     C.comp (C.neg g) f = C.neg (C.comp g f) := by
-  apply addCat_neg_eq_of_add_zero C
-  rw [← C.add_comp, addCat_add_right_neg, C.zero_comp]
+  apply qm C
+  rw [← C.add_comp, qd, C.zero_comp]
 
-lemma addCat_eq_of_sub_zero (C : AdditiveCat) {X Y : C.Obj} {f g : C.Hom X Y}
+lemma zk (C : AdditiveCat) {X Y : C.Obj} {f g : C.Hom X Y}
     (h : C.add f (C.neg g) = C.zero) : f = g := by
   have h1 := congrArg (fun x => C.add x g) h
-  rw [C.add_assoc, C.add_left_neg, addCat_add_zero, C.zero_add] at h1
+  rw [C.add_assoc, C.add_left_neg, qz, C.zero_add] at h1
   exact h1
 
 lemma addFunctor_map_neg {C D : AdditiveCat} (F : AdditiveFunctor C D)
     {X Y : C.Obj} (f : C.Hom X Y) :
     F.map (C.neg f) = D.neg (F.map f) := by
-  apply addCat_neg_eq_of_add_zero D
-  rw [← F.map_add, addCat_add_right_neg, F.map_zero]
+  apply qm D
+  rw [← F.map_add, qd, F.map_zero]
 
 def X15 (C : AdditiveCat) (X : C.Obj) : CatIso C X X where
   hom := C.id X
@@ -98,7 +98,7 @@ def X29 {C D : AdditiveCat} {F G : AdditiveFunctor C D}
   hom_inv := η.hom_inv X
   inv_hom := η.inv_hom X
 
-lemma autoEquiv_F_faithful {C : AdditiveCat} (E : AddAutoEquiv C)
+lemma zS {C : AdditiveCat} (E : AddAutoEquiv C)
     {X Y : C.Obj} {f g : C.Hom X Y} (h : E.F.map f = E.F.map g) : f = g := by
   have h1 := E.unit.toTrans.naturality f
   have h2 := E.unit.toTrans.naturality g
@@ -110,7 +110,7 @@ lemma autoEquiv_F_faithful {C : AdditiveCat} (E : AddAutoEquiv C)
   erw [← C.comp_assoc, ← C.comp_assoc, E.unit.inv_hom, C.id_comp, C.id_comp] at h4
   exact h4
 
-lemma autoEquiv_inv_faithful {C : AdditiveCat} (E : AddAutoEquiv C)
+lemma zg {C : AdditiveCat} (E : AddAutoEquiv C)
     {X Y : C.Obj} {f g : C.Hom X Y} (h : E.inv.map f = E.inv.map g) : f = g := by
   have h1 := E.counit.toTrans.naturality f
   have h2 := E.counit.toTrans.naturality g
@@ -125,7 +125,7 @@ lemma autoEquiv_F_full {C : AdditiveCat} (E : AddAutoEquiv C)
     {X Y : C.Obj} (g : C.Hom (E.F.obj X) (E.F.obj Y)) :
     ∃ f : C.Hom X Y, E.F.map f = g := by
   refine ⟨C.comp (E.unit.invTrans.app Y) (C.comp (E.inv.map g) (E.unit.toTrans.app X)), ?_⟩
-  apply autoEquiv_inv_faithful E
+  apply zg E
   have hnat := E.unit.toTrans.naturality
     (C.comp (E.unit.invTrans.app Y) (C.comp (E.inv.map g) (E.unit.toTrans.app X)))
   dsimp only [AdditiveFunctor.comp, AdditiveFunctor.id] at hnat
@@ -134,23 +134,23 @@ lemma autoEquiv_F_full {C : AdditiveCat} (E : AddAutoEquiv C)
       E.unit.hom_inv, C.id_comp, C.comp_assoc, E.unit.hom_inv, C.comp_id] at h1
   exact h1
 
-lemma autoEquiv_iterNat_faithful {C : AdditiveCat} (E : AddAutoEquiv C) :
+lemma zR {C : AdditiveCat} (E : AddAutoEquiv C) :
     ∀ (n : Nat) {X Y : C.Obj} {f g : C.Hom X Y},
       (E.iterNat n).map f = (E.iterNat n).map g → f = g
   | 0, _, _, _, _, h => h
-  | n + 1, _, _, _, _, h => autoEquiv_iterNat_faithful E n (autoEquiv_F_faithful E h)
+  | n + 1, _, _, _, _, h => zR E n (zS E h)
 
-lemma autoEquiv_iterInvNat_faithful {C : AdditiveCat} (E : AddAutoEquiv C) :
+lemma zL {C : AdditiveCat} (E : AddAutoEquiv C) :
     ∀ (n : Nat) {X Y : C.Obj} {f g : C.Hom X Y},
       (E.iterInvNat n).map f = (E.iterInvNat n).map g → f = g
   | 0, _, _, _, _, h => h
-  | n + 1, _, _, _, _, h => autoEquiv_iterInvNat_faithful E n (autoEquiv_inv_faithful E h)
+  | n + 1, _, _, _, _, h => zL E n (zg E h)
 
 lemma autoEquiv_iterInt_faithful {C : AdditiveCat} (E : AddAutoEquiv C) :
     ∀ (n : Int) {X Y : C.Obj} {f g : C.Hom X Y},
       (E.iterInt n).map f = (E.iterInt n).map g → f = g
-  | Int.ofNat n, _, _, _, _, h => autoEquiv_iterNat_faithful E n h
-  | Int.negSucc n, _, _, _, _, h => autoEquiv_iterInvNat_faithful E (n + 1) h
+  | Int.ofNat n, _, _, _, _, h => zR E n h
+  | Int.negSucc n, _, _, _, _, h => zL E (n + 1) h
 
 -- Iso lemmas for iterating an autoequivalence by integers
 
@@ -176,7 +176,7 @@ def autoEquiv_iterInvNat_add_iso {C : AdditiveCat} (E : AddAutoEquiv C) :
     rw [h]
     exact X22 E.inv (autoEquiv_iterInvNat_add_iso E m n X)
 
-def autoEquiv_F_iterInt_iso {C : AdditiveCat} (E : AddAutoEquiv C) :
+def zd {C : AdditiveCat} (E : AddAutoEquiv C) :
     ∀ (n : Int) (X : C.Obj),
       CatIso C (E.F.obj ((E.iterInt n).obj X)) ((E.iterInt (n + 1)).obj X)
   | Int.ofNat _, _ => X15 C _
@@ -193,7 +193,7 @@ def autoEquiv_inv_iterInt_iso {C : AdditiveCat} (E : AddAutoEquiv C) :
     exact X20 (X29 E.unit ((E.iterNat n).obj X))
   | Int.negSucc n, X => X15 C _
 
-def autoEquiv_iterNat_iterInt_iso {C : AdditiveCat} (E : AddAutoEquiv C) :
+def zK {C : AdditiveCat} (E : AddAutoEquiv C) :
     ∀ (m : Nat) (n : Int) (X : C.Obj),
       CatIso C ((E.iterNat m).obj ((E.iterInt n).obj X)) ((E.iterInt (n + Int.ofNat m)).obj X)
   | 0, n, X => by
@@ -205,10 +205,10 @@ def autoEquiv_iterNat_iterInt_iso {C : AdditiveCat} (E : AddAutoEquiv C) :
       change n + (Int.ofNat m + 1) = (n + Int.ofNat m) + 1
       rw [Int.add_assoc]
     rw [h]
-    exact X19 (X22 E.F (autoEquiv_iterNat_iterInt_iso E m n X))
-      (autoEquiv_F_iterInt_iso E (n + Int.ofNat m) X)
+    exact X19 (X22 E.F (zK E m n X))
+      (zd E (n + Int.ofNat m) X)
 
-def autoEquiv_iterInvNat_iterInt_iso {C : AdditiveCat} (E : AddAutoEquiv C) :
+def qx {C : AdditiveCat} (E : AddAutoEquiv C) :
     ∀ (m : Nat) (n : Int) (X : C.Obj),
       CatIso C ((E.iterInvNat m).obj ((E.iterInt n).obj X)) ((E.iterInt (n - Int.ofNat m)).obj X)
   | 0, n, X => by
@@ -220,7 +220,7 @@ def autoEquiv_iterInvNat_iterInt_iso {C : AdditiveCat} (E : AddAutoEquiv C) :
       change n - (Int.ofNat m + 1) = (n - Int.ofNat m) - 1
       exact (Int.sub_sub n (Int.ofNat m) 1).symm
     rw [h]
-    exact X19 (X22 E.inv (autoEquiv_iterInvNat_iterInt_iso E m n X))
+    exact X19 (X22 E.inv (qx E m n X))
       (autoEquiv_inv_iterInt_iso E (n - Int.ofNat m) X)
 
 def autoEquiv_iterInt_add_iso {C : AdditiveCat} (E : AddAutoEquiv C) (m n : Int) (X : C.Obj) :
@@ -229,13 +229,13 @@ def autoEquiv_iterInt_add_iso {C : AdditiveCat} (E : AddAutoEquiv C) (m n : Int)
   | Int.ofNat k => by
     have h : Int.ofNat k + n = n + Int.ofNat k := Int.add_comm _ _
     rw [h]
-    exact autoEquiv_iterNat_iterInt_iso E k n X
+    exact zK E k n X
   | Int.negSucc k => by
     have h : Int.negSucc k + n = n - Int.ofNat (k + 1) := by
       rw [Int.add_comm]
       rfl
     rw [h]
-    exact autoEquiv_iterInvNat_iterInt_iso E (k + 1) n X
+    exact qx E (k + 1) n X
 
 -- ============================================================================
 -- Part (1): Bounded t-Structure Obstruction
@@ -287,9 +287,9 @@ lemma part1_bounded_t_obstruction :
   have hiso2 : CatIso T.toAdditiveCat
       ((T.shift.iterInvNat k).obj ((T.shift.iterInt a).obj X))
       (T.shift.F.obj ((T.shift.iterInt (b + n)).obj X)) := by
-    have hA := autoEquiv_iterInvNat_iterInt_iso T.shift k a X
+    have hA := qx T.shift k a X
     rw [← hbn_eq] at hA
-    exact X19 hA (X20 (autoEquiv_F_iterInt_iso T.shift (b + n) X))
+    exact X19 hA (X20 (zd T.shift (b + n) X))
   have hge : t.geZero (T.shift.F.obj ((T.shift.iterInt (b + n)).obj X)) :=
     t.geZero_iso hiso2 (geZero_iterInvNat t k _ ha)
   have hcomp_zero : T.comp hiso1.hom ((T.shift.iterInt b).map f) = T.zero :=
@@ -312,7 +312,7 @@ lemma tri_dist_comp_zero {T : TriangulatedCat}
   obtain ⟨q, _, hq2, _⟩ := T.tr3_morph hid hd (T.id A) u (by rw [T.comp_id])
   rw [← hq2, T.comp_zero]
 
-lemma tri_dist_hom_exact_left {T : TriangulatedCat}
+lemma za {T : TriangulatedCat}
     {A B C : T.Obj} {u : T.Hom A B} {v : T.Hom B C} {w : T.Hom C (T.shift.F.obj A)}
     (hd : T.Distinguished ⟨A, B, C, u, v, w⟩)
     {W : T.Obj} (φ : T.Hom W B) (hφ : T.comp v φ = T.zero) :
@@ -324,13 +324,13 @@ lemma tri_dist_hom_exact_left {T : TriangulatedCat}
     rw [hφ, T.comp_zero]
   obtain ⟨ψ', _, _, hcomm⟩ := T.tr3_morph hid_rot hd_rot φ T.zero hsq
   dsimp only [rotTriangle] at hcomm
-  erw [T.shift.F.map_id, addCat_comp_neg, addCat_neg_comp, T.comp_id] at hcomm
+  erw [T.shift.F.map_id, qr, qo, T.comp_id] at hcomm
   have hcomm' : T.comp (T.shift.F.map u) ψ' = T.shift.F.map φ := by
     have h1 := congrArg T.neg hcomm
-    rw [addCat_neg_neg, addCat_neg_neg] at h1
+    rw [zJ, zJ] at h1
     exact h1.symm
   obtain ⟨ψ, hψ⟩ := autoEquiv_F_full T.shift ψ'
-  refine ⟨ψ, autoEquiv_F_faithful T.shift ?_⟩
+  refine ⟨ψ, zS T.shift ?_⟩
   rw [T.shift.F.map_comp, hψ]
   exact hcomm'
 
@@ -344,8 +344,8 @@ lemma tri_dist_zero_id_id (T : TriangulatedCat) (W : T.Obj) :
   let eNeg : CatIso T.toAdditiveCat (T.shift.F.obj (T.shift.inv.obj W)) W :=
     { hom := T.neg e.hom
       inv := T.neg e.inv
-      hom_inv := by rw [addCat_comp_neg, addCat_neg_comp, addCat_neg_neg, e.hom_inv]
-      inv_hom := by rw [addCat_comp_neg, addCat_neg_comp, addCat_neg_neg, e.inv_hom] }
+      hom_inv := by rw [qr, qo, zJ, e.hom_inv]
+      inv_hom := by rw [qr, qo, zJ, e.inv_hom] }
   have hiso : TriangleIso
       ⟨T.zeroObj, T.shift.F.obj (T.shift.inv.obj W), T.shift.F.obj (T.shift.inv.obj W),
         T.zero, T.neg (T.shift.F.map (T.id (T.shift.inv.obj W))), T.neg (T.shift.F.map T.zero)⟩
@@ -354,11 +354,11 @@ lemma tri_dist_zero_id_id (T : TriangulatedCat) (W : T.Obj) :
       isoY := e
       isoZ := eNeg
       comm := ⟨by rw [T.comp_zero, T.zero_comp],
-        by rw [T.shift.F.map_id, addCat_comp_neg, addCat_neg_comp, addCat_neg_neg, T.comp_id, T.id_comp],
-        by rw [T.shift.F.map_zero, addCat_neg_zero, T.comp_zero, T.zero_comp]⟩ }
+        by rw [T.shift.F.map_id, qr, qo, zJ, T.comp_id, T.id_comp],
+        by rw [T.shift.F.map_zero, zp, T.comp_zero, T.zero_comp]⟩ }
   exact T.tr1_iso hiso h1
 
-lemma tri_dist_hom_exact_right {T : TriangulatedCat}
+lemma zV {T : TriangulatedCat}
     {A B C : T.Obj} {u : T.Hom A B} {v : T.Hom B C} {w : T.Hom C (T.shift.F.obj A)}
     (hd : T.Distinguished ⟨A, B, C, u, v, w⟩)
     {W : T.Obj} (φ : T.Hom B W) (hφ : T.comp φ u = T.zero) :
@@ -402,36 +402,36 @@ lemma part4_truncation_functoriality :
   · -- Existence & uniqueness of f'
     have hcomp0 : F.tri.comp pY (F.tri.comp f iX) = F.tri.zero :=
       F.ortho X' Y'' hX' hY'' _
-    obtain ⟨f', hf'⟩ := tri_dist_hom_exact_left hdY (F.tri.comp f iX) hcomp0
+    obtain ⟨f', hf'⟩ := za hdY (F.tri.comp f iX) hcomp0
     refine ⟨f', hf', fun g' hg' => ?_⟩
     have hdiff : F.tri.comp iY (F.tri.add g' (F.tri.neg f')) = F.tri.zero := by
-      rw [F.tri.comp_add, addCat_comp_neg, hg', hf', addCat_add_right_neg]
+      rw [F.tri.comp_add, qr, hg', hf', qd]
     have hrot2 : F.tri.Distinguished (rotTriangle (rotTriangle ⟨Y', Y, Y'', iY, pY, dY⟩)) :=
       (F.tri.tr2_rot _).mp ((F.tri.tr2_rot _).mp hdY)
     have hsh0 : F.tri.comp (F.tri.neg (F.tri.shift.F.map iY))
         (F.tri.shift.F.map (F.tri.add g' (F.tri.neg f'))) = F.tri.zero := by
-      rw [addCat_neg_comp, ← F.tri.shift.F.map_comp, hdiff, F.tri.shift.F.map_zero, addCat_neg_zero]
-    obtain ⟨q, hq⟩ := tri_dist_hom_exact_left hrot2 (F.tri.shift.F.map (F.tri.add g' (F.tri.neg f'))) hsh0
+      rw [qo, ← F.tri.shift.F.map_comp, hdiff, F.tri.shift.F.map_zero, zp]
+    obtain ⟨q, hq⟩ := za hrot2 (F.tri.shift.F.map (F.tri.add g' (F.tri.neg f'))) hsh0
     have hq0 : q = F.tri.zero := F.ortho (F.tri.shift.F.obj X') Y'' (ftc_ge1_shift F hX') hY'' q
     rw [hq0, F.tri.comp_zero] at hq
     have hsub0 : F.tri.add g' (F.tri.neg f') = F.tri.zero := by
-      apply autoEquiv_F_faithful F.tri.shift
+      apply zS F.tri.shift
       rw [F.tri.shift.F.map_zero]
       exact hq.symm
-    exact addCat_eq_of_sub_zero F.tri.toAdditiveCat hsub0
+    exact zk F.tri.toAdditiveCat hsub0
   · -- Existence & uniqueness of f''
     have hcomp0 : F.tri.comp (F.tri.comp pY f) iX = F.tri.zero :=
       F.ortho X' Y'' hX' hY'' _
-    obtain ⟨f'', hf''⟩ := tri_dist_hom_exact_right hdX (F.tri.comp pY f) hcomp0
+    obtain ⟨f'', hf''⟩ := zV hdX (F.tri.comp pY f) hcomp0
     refine ⟨f'', hf'', fun g'' hg'' => ?_⟩
     have hdiff : F.tri.comp (F.tri.add g'' (F.tri.neg f'')) pX = F.tri.zero := by
-      rw [F.tri.add_comp, addCat_neg_comp, hg'', hf'', addCat_add_right_neg]
+      rw [F.tri.add_comp, qo, hg'', hf'', qd]
     have hrot1 : F.tri.Distinguished (rotTriangle ⟨X', X, X'', iX, pX, dX⟩) :=
       (F.tri.tr2_rot _).mp hdX
-    obtain ⟨r, hr⟩ := tri_dist_hom_exact_right hrot1 (F.tri.add g'' (F.tri.neg f'')) hdiff
+    obtain ⟨r, hr⟩ := zV hrot1 (F.tri.add g'' (F.tri.neg f'')) hdiff
     have hr0 : r = F.tri.zero := F.ortho (F.tri.shift.F.obj X') Y'' (ftc_ge1_shift F hX') hY'' r
     rw [hr0, F.tri.zero_comp] at hr
-    exact addCat_eq_of_sub_zero F.tri.toAdditiveCat hr.symm
+    exact zk F.tri.toAdditiveCat hr.symm
 
 -- ============================================================================
 -- Part (5): Universal Non-Degeneracy / Negative Witness
@@ -459,56 +459,56 @@ lemma part5_negative_witness :
 -- Section 2: Filtered Matrix Algebra & Boundedly Filtered 1-Periodic Complexes
 -- ============================================================================
 
-lemma cring_add_zero (k : CRing) (a : k.Carrier) : k.add a k.zero = a := by
+lemma zI             (k : CRing) (a : k.Carrier) : k.add a k.zero = a := by
   rw [k.add_comm, k.zero_add]
 
-lemma cring_add_right_neg (k : CRing) (a : k.Carrier) : k.add a (k.neg a) = k.zero := by
+lemma zA                  (k : CRing) (a : k.Carrier) : k.add a (k.neg a) = k.zero := by
   rw [k.add_comm, k.add_left_neg]
 
-lemma cring_add_left_cancel (k : CRing) {a b c : k.Carrier}
+lemma zj (k : CRing) {a b c : k.Carrier}
     (h : k.add a b = k.add a c) : b = c := by
   have h1 := congrArg (k.add (k.neg a)) h
   rw [← k.add_assoc, ← k.add_assoc, k.add_left_neg, k.zero_add, k.zero_add] at h1
   exact h1
 
-lemma cring_neg_eq (k : CRing) {a b : k.Carrier} (h : k.add a b = k.zero) : b = k.neg a := by
-  apply cring_add_left_cancel k (a := a)
-  rw [h, cring_add_right_neg]
+lemma zt           (k : CRing) {a b : k.Carrier} (h : k.add a b = k.zero) : b = k.neg a := by
+  apply zj k (a := a)
+  rw [h, zA]
 
 lemma cring_neg_neg (k : CRing) (a : k.Carrier) : k.neg (k.neg a) = a :=
-  (cring_neg_eq k (k.add_left_neg a)).symm
+  (zt k (k.add_left_neg a)).symm
 
-lemma cring_neg_zero (k : CRing) : k.neg k.zero = k.zero :=
-  (cring_neg_eq k (k.zero_add k.zero)).symm
+lemma zf (k : CRing) : k.neg k.zero = k.zero :=
+  (zt k (k.zero_add k.zero)).symm
 
 lemma cring_neg_add (k : CRing) (a b : k.Carrier) :
     k.neg (k.add a b) = k.add (k.neg a) (k.neg b) := by
   symm
-  apply cring_neg_eq k
+  apply zt k
   rw [k.add_assoc, ← k.add_assoc b, k.add_comm b (k.neg a), k.add_assoc (k.neg a),
-      cring_add_right_neg, cring_add_zero, cring_add_right_neg]
+      zA, zI, zA]
 
-lemma cring_mul_one (k : CRing) (a : k.Carrier) : k.mul a k.one = a := by
+lemma zX            (k : CRing) (a : k.Carrier) : k.mul a k.one = a := by
   rw [k.mul_comm, k.one_mul]
 
-lemma cring_right_distrib (k : CRing) (a b c : k.Carrier) :
+lemma zs (k : CRing) (a b c : k.Carrier) :
     k.mul (k.add a b) c = k.add (k.mul a c) (k.mul b c) := by
   rw [k.mul_comm, k.left_distrib, k.mul_comm c a, k.mul_comm c b]
 
-lemma cring_mul_zero (k : CRing) (a : k.Carrier) : k.mul a k.zero = k.zero := by
+lemma qc             (k : CRing) (a : k.Carrier) : k.mul a k.zero = k.zero := by
   have h := k.left_distrib a k.zero k.zero
   rw [k.zero_add] at h
-  apply cring_add_left_cancel k (a := k.mul a k.zero)
-  rw [cring_add_zero]
+  apply zj k (a := k.mul a k.zero)
+  rw [zI]
   exact h.symm
 
-lemma cring_zero_mul (k : CRing) (a : k.Carrier) : k.mul k.zero a = k.zero := by
-  rw [k.mul_comm, cring_mul_zero]
+lemma qf             (k : CRing) (a : k.Carrier) : k.mul k.zero a = k.zero := by
+  rw [k.mul_comm, qc]
 
 lemma cring_mul_neg (k : CRing) (a b : k.Carrier) :
     k.mul a (k.neg b) = k.neg (k.mul a b) := by
-  apply cring_neg_eq k
-  rw [← k.left_distrib, cring_add_right_neg, cring_mul_zero]
+  apply zt k
+  rw [← k.left_distrib, zA, qc]
 
 lemma cring_neg_mul (k : CRing) (a b : k.Carrier) :
     k.mul (k.neg a) b = k.neg (k.mul a b) := by
@@ -520,16 +520,16 @@ def X10 (k : CRing) : ∀ {n : Nat}, (Fin n → k.Carrier) → k.Carrier
   | 0, _ => k.zero
   | n + 1, f => k.add (f ⟨0, Nat.zero_lt_succ n⟩) (X10 k (fun i => f i.succ))
 
-lemma finSum_congr (k : CRing) : ∀ {n : Nat} {f g : Fin n → k.Carrier},
+lemma qj (k : CRing) : ∀ {n : Nat} {f g : Fin n → k.Carrier},
     (∀ i, f i = g i) → X10 k f = X10 k g
   | 0, _, _, _ => rfl
   | _ + 1, _, _, h => by
     dsimp only [X10]
-    rw [h ⟨0, _⟩, finSum_congr k (fun i => h i.succ)]
+    rw [h ⟨0, _⟩, qj k (fun i => h i.succ)]
 
-lemma finSum_zero (k : CRing) : ∀ (n : Nat), X10 k (n := n) (fun _ => k.zero) = k.zero
+lemma zC (k : CRing) : ∀ (n : Nat), X10 k (n := n) (fun _ => k.zero) = k.zero
   | 0 => rfl
-  | n + 1 => by dsimp only [X10]; rw [finSum_zero k n, k.zero_add]
+  | n + 1 => by dsimp only [X10]; rw [zC k n, k.zero_add]
 
 lemma finSum_add (k : CRing) : ∀ {n : Nat} (f g : Fin n → k.Carrier),
     X10 k (fun i => k.add (f i) (g i)) = k.add (X10 k f) (X10 k g)
@@ -541,48 +541,48 @@ lemma finSum_add (k : CRing) : ∀ {n : Nat} (f g : Fin n → k.Carrier),
 
 lemma finSum_neg (k : CRing) : ∀ {n : Nat} (f : Fin n → k.Carrier),
     X10 k (fun i => k.neg (f i)) = k.neg (X10 k f)
-  | 0, _ => (cring_neg_zero k).symm
+  | 0, _ => (zf k).symm
   | _ + 1, f => by
     dsimp only [X10]
     rw [finSum_neg k, cring_neg_add]
 
 lemma finSum_mul_left (k : CRing) : ∀ {n : Nat} (c : k.Carrier) (f : Fin n → k.Carrier),
     k.mul c (X10 k f) = X10 k (fun i => k.mul c (f i))
-  | 0, c, _ => cring_mul_zero k c
+  | 0, c, _ => qc k c
   | _ + 1, c, f => by
     dsimp only [X10]
     rw [k.left_distrib, finSum_mul_left k]
 
 lemma finSum_mul_right (k : CRing) : ∀ {n : Nat} (f : Fin n → k.Carrier) (c : k.Carrier),
     k.mul (X10 k f) c = X10 k (fun i => k.mul (f i) c)
-  | 0, _, c => cring_zero_mul k c
+  | 0, _, c => qf k c
   | _ + 1, f, c => by
     dsimp only [X10]
-    rw [cring_right_distrib, finSum_mul_right k]
+    rw [zs, finSum_mul_right k]
 
 lemma finSum_comm (k : CRing) : ∀ {m n : Nat} (f : Fin m → Fin n → k.Carrier),
     X10 k (fun i => X10 k (fun j => f i j)) =
       X10 k (fun j => X10 k (fun i => f i j))
-  | 0, n, _ => (finSum_zero k n).symm
+  | 0, n, _ => (zC k n).symm
   | _ + 1, _, f => by
     dsimp only [X10]
     rw [finSum_comm k, ← finSum_add k]
 
-lemma finSum_single (k : CRing) : ∀ {n : Nat} (j : Fin n) (f : Fin n → k.Carrier),
+lemma qk (k : CRing) : ∀ {n : Nat} (j : Fin n) (f : Fin n → k.Carrier),
     (∀ i : Fin n, i ≠ j → f i = k.zero) → X10 k f = f j
   | 0, j, _, _ => Fin.elim0 j
   | n + 1, ⟨0, _⟩, f, h => by
     dsimp only [X10]
     have hrest : X10 k (fun i : Fin n => f i.succ) = k.zero := by
-      rw [finSum_congr k (fun i => h i.succ (fun heq => Nat.succ_ne_zero i.val (congrArg Fin.val heq)))]
-      exact finSum_zero k n
-    rw [hrest, cring_add_zero]
+      rw [qj k (fun i => h i.succ (fun heq => Nat.succ_ne_zero i.val (congrArg Fin.val heq)))]
+      exact zC k n
+    rw [hrest, zI]
   | n + 1, ⟨j + 1, hj⟩, f, h => by
     dsimp only [X10]
     have h0 : f ⟨0, Nat.zero_lt_succ n⟩ = k.zero :=
       h ⟨0, Nat.zero_lt_succ n⟩ (fun heq => Nat.succ_ne_zero j (congrArg Fin.val heq).symm)
     rw [h0, k.zero_add]
-    exact finSum_single k ⟨j, Nat.lt_of_succ_lt_succ hj⟩ (fun i => f i.succ)
+    exact qk k ⟨j, Nat.lt_of_succ_lt_succ hj⟩ (fun i => f i.succ)
       (fun i hi => h i.succ (fun heq => hi (Fin.ext (Nat.succ.inj (congrArg Fin.val heq)))))
 
 -- Filtered matrices over CRing k on finite degree lists X, Y : List Int
@@ -591,7 +591,7 @@ structure FilMat (k : CRing) (X Y : List Int) where
   entry : Fin Y.length → Fin X.length → k.Carrier
   filt : ∀ (i : Fin Y.length) (j : Fin X.length), Y[i] < X[j] → entry i j = k.zero
 
-lemma filMat_ext {k : CRing} {X Y : List Int} {f g : FilMat k X Y}
+lemma qK {k : CRing} {X Y : List Int} {f g : FilMat k X Y}
     (h : ∀ i j, f.entry i j = g.entry i j) : f = g := by
   cases f with
   | mk fe ff =>
@@ -621,125 +621,125 @@ def FilMat.add {k : CRing} {X Y : List Int} (f g : FilMat k X Y) : FilMat k X Y 
 
 def FilMat.neg {k : CRing} {X Y : List Int} (f : FilMat k X Y) : FilMat k X Y where
   entry i j := k.neg (f.entry i j)
-  filt i j hlt := by rw [f.filt i j hlt, cring_neg_zero]
+  filt i j hlt := by rw [f.filt i j hlt, zf]
 
 def FilMat.comp {k : CRing} {X Y Z : List Int}
     (g : FilMat k Y Z) (f : FilMat k X Y) : FilMat k X Z where
   entry i j := X10 k (fun r => k.mul (g.entry i r) (f.entry r j))
   filt i j hlt := by
-    rw [finSum_congr k (fun r => by
+    rw [qj           k (fun r => by
       rcases Decidable.em (Z[i] < Y[r]) with h1 | h1
-      · rw [g.filt i r h1, cring_zero_mul]
+      · rw [g.filt i r h1, qf]
       · have h2 : Y[r] < X[j] := Int.lt_of_le_of_lt (Int.not_lt.mp h1) hlt
-        rw [f.filt r j h2, cring_mul_zero])]
-    exact finSum_zero k Y.length
+        rw [f.filt r j h2, qc])]
+    exact zC k Y.length
 
-lemma filMat_id_comp {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
+lemma qE {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
     FilMat.comp (FilMat.id k Y) f = f := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r => k.mul (if i.val = r.val then k.one else k.zero) (f.entry r j)) = f.entry i j
-  rw [finSum_single k i _ (fun r hr => by
+  rw [qk            k i _ (fun r hr => by
     have hne : i.val ≠ r.val := fun heq => hr (Fin.ext heq.symm)
-    simp [hne, cring_zero_mul])]
+    simp [hne, qf])]
   simp [k.one_mul]
 
-lemma filMat_comp_id {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
+lemma qG {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
     FilMat.comp f (FilMat.id k X) = f := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r => k.mul (f.entry i r) (if r.val = j.val then k.one else k.zero)) = f.entry i j
-  rw [finSum_single k j _ (fun r hr => by
+  rw [qk            k j _ (fun r hr => by
     have hne : r.val ≠ j.val := fun heq => hr (Fin.ext heq)
-    simp [hne, cring_mul_zero])]
-  simp [cring_mul_one]
+    simp [hne, qc])]
+  simp [zX]
 
-lemma filMat_comp_assoc {k : CRing} {W X Y Z : List Int}
+lemma qA {k : CRing} {W X Y Z : List Int}
     (h : FilMat k Y Z) (g : FilMat k X Y) (f : FilMat k W X) :
     FilMat.comp (FilMat.comp h g) f = FilMat.comp h (FilMat.comp g f) := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r => k.mul (X10 k (fun s => k.mul (h.entry i s) (g.entry s r))) (f.entry r j)) =
     X10 k (fun s => k.mul (h.entry i s) (X10 k (fun r => k.mul (g.entry s r) (f.entry r j))))
   trans X10 k (fun r => X10 k (fun s => k.mul (k.mul (h.entry i s) (g.entry s r)) (f.entry r j)))
-  · exact finSum_congr k fun r => finSum_mul_right k _ _
+  · exact qj k fun r => finSum_mul_right k _ _
   · rw [finSum_comm k]
-    apply finSum_congr k; intro s
+    apply qj k; intro s
     rw [finSum_mul_left k]
-    exact finSum_congr k fun r => k.mul_assoc _ _ _
+    exact qj k fun r => k.mul_assoc _ _ _
 
-lemma filMat_add_assoc {k : CRing} {X Y : List Int} (f g h : FilMat k X Y) :
+lemma qX {k : CRing} {X Y : List Int} (f g h : FilMat k X Y) :
     FilMat.add (FilMat.add f g) h = FilMat.add f (FilMat.add g h) :=
-  filMat_ext fun _ _ => k.add_assoc _ _ _
+  qK fun _ _ => k.add_assoc _ _ _
 
-lemma filMat_zero_add {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
+lemma qF {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
     FilMat.add (FilMat.zero k X Y) f = f :=
-  filMat_ext fun _ _ => k.zero_add _
+  qK fun _ _ => k.zero_add _
 
-lemma filMat_add_zero {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
+lemma qI {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
     FilMat.add f (FilMat.zero k X Y) = f :=
-  filMat_ext fun _ _ => cring_add_zero k _
+  qK fun _ _ => zI k _
 
-lemma filMat_add_left_neg {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
+lemma qh {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
     FilMat.add (FilMat.neg f) f = FilMat.zero k X Y :=
-  filMat_ext fun _ _ => k.add_left_neg _
+  qK fun _ _ => k.add_left_neg _
 
-lemma filMat_add_right_neg {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
+lemma qi {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
     FilMat.add f (FilMat.neg f) = FilMat.zero k X Y :=
-  filMat_ext fun _ _ => cring_add_right_neg k _
+  qK fun _ _ => zA k _
 
-lemma filMat_add_comm {k : CRing} {X Y : List Int} (f g : FilMat k X Y) :
+lemma qu {k : CRing} {X Y : List Int} (f g : FilMat k X Y) :
     FilMat.add f g = FilMat.add g f :=
-  filMat_ext fun _ _ => k.add_comm _ _
+  qK fun _ _ => k.add_comm _ _
 
-lemma filMat_neg_neg {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
+lemma qb {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
     FilMat.neg (FilMat.neg f) = f :=
-  filMat_ext fun _ _ => cring_neg_neg k _
+  qK fun _ _ => cring_neg_neg k _
 
-lemma filMat_neg_zero {k : CRing} {X Y : List Int} :
+lemma qe {k : CRing} {X Y : List Int} :
     FilMat.neg (FilMat.zero k X Y) = FilMat.zero k X Y :=
-  filMat_ext fun _ _ => cring_neg_zero k
+  qK fun _ _ => zf k
 
-lemma filMat_neg_add {k : CRing} {X Y : List Int} (f g : FilMat k X Y) :
+lemma zP {k : CRing} {X Y : List Int} (f g : FilMat k X Y) :
     FilMat.neg (FilMat.add f g) = FilMat.add (FilMat.neg f) (FilMat.neg g) :=
-  filMat_ext fun _ _ => cring_neg_add k _ _
+  qK fun _ _ => cring_neg_add k _ _
 
-lemma filMat_comp_add {k : CRing} {X Y Z : List Int}
+lemma qN {k : CRing} {X Y Z : List Int}
     (h : FilMat k Y Z) (f g : FilMat k X Y) :
     FilMat.comp h (FilMat.add f g) = FilMat.add (FilMat.comp h f) (FilMat.comp h g) := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r => k.mul (h.entry i r) (k.add (f.entry r j) (g.entry r j))) = _
-  rw [finSum_congr k (fun r => k.left_distrib _ _ _), finSum_add k]; rfl
+  rw [qj k (fun r => k.left_distrib _ _ _), finSum_add k]; rfl
 
-lemma filMat_add_comp {k : CRing} {X Y Z : List Int}
+lemma qJ {k : CRing} {X Y Z : List Int}
     (g h : FilMat k Y Z) (f : FilMat k X Y) :
     FilMat.comp (FilMat.add g h) f = FilMat.add (FilMat.comp g f) (FilMat.comp h f) := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r => k.mul (k.add (g.entry i r) (h.entry i r)) (f.entry r j)) = _
-  rw [finSum_congr k (fun r => cring_right_distrib k _ _ _), finSum_add k]; rfl
+  rw [qj k (fun r => zs k _ _ _), finSum_add k]; rfl
 
-lemma filMat_comp_zero {k : CRing} {X Y Z : List Int} (h : FilMat k Y Z) :
+lemma qD {k : CRing} {X Y Z : List Int} (h : FilMat k Y Z) :
     FilMat.comp h (FilMat.zero k X Y) = FilMat.zero k X Z := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r => k.mul (h.entry i r) k.zero) = k.zero
-  rw [finSum_congr k (fun r => cring_mul_zero k _), finSum_zero k]
+  rw [qj k (fun r => qc k _), zC k]
 
-lemma filMat_zero_comp {k : CRing} {X Y Z : List Int} (f : FilMat k X Y) :
+lemma qC {k : CRing} {X Y Z : List Int} (f : FilMat k X Y) :
     FilMat.comp (FilMat.zero k Y Z) f = FilMat.zero k X Z := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r => k.mul k.zero (f.entry r j)) = k.zero
-  rw [finSum_congr k (fun r => cring_zero_mul k _), finSum_zero k]
+  rw [qj k (fun r => qf k _), zC k]
 
-lemma filMat_comp_neg {k : CRing} {X Y Z : List Int}
+lemma qO {k : CRing} {X Y Z : List Int}
     (g : FilMat k Y Z) (f : FilMat k X Y) :
     FilMat.comp g (FilMat.neg f) = FilMat.neg (FilMat.comp g f) := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r => k.mul (g.entry i r) (k.neg (f.entry r j))) = _
-  rw [finSum_congr k (fun r => cring_mul_neg k _ _), finSum_neg k]; rfl
+  rw [qj k (fun r => cring_mul_neg k _ _), finSum_neg k]; rfl
 
-lemma filMat_neg_comp {k : CRing} {X Y Z : List Int}
+lemma qP {k : CRing} {X Y Z : List Int}
     (g : FilMat k Y Z) (f : FilMat k X Y) :
     FilMat.comp (FilMat.neg g) f = FilMat.neg (FilMat.comp g f) := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r => k.mul (k.neg (g.entry i r)) (f.entry r j)) = _
-  rw [finSum_congr k (fun r => cring_neg_mul k _ _), finSum_neg k]; rfl
+  rw [qj k (fun r => cring_neg_mul k _ _), finSum_neg k]; rfl
 
 -- Block matrix helpers for X ++ Y
 
@@ -808,70 +808,70 @@ def FilMat.snd (k : CRing) (X Y : List Int) : FilMat k (X ++ Y) Y where
       exact Int.lt_irrefl _ hlt
     simp [hne]
 
-lemma filMat_fst_inl (k : CRing) (X Y : List Int) :
+lemma qR (k : CRing) (X Y : List Int) :
     FilMat.comp (FilMat.fst k X Y) (FilMat.inl k X Y) = FilMat.id k X := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r : Fin (X ++ Y).length =>
     k.mul (if i.val = r.val then k.one else k.zero) (if r.val = j.val then k.one else k.zero)) =
     if i.val = j.val then k.one else k.zero
-  rw [finSum_single k (finAppendLeft i) _ (fun r hr => by
+  rw [qk            k (finAppendLeft i) _ (fun r hr => by
     have hne : i.val ≠ r.val := fun heq => hr (Fin.ext heq.symm)
-    simp [hne, cring_zero_mul])]
+    simp [hne, qf])]
   dsimp only [finAppendLeft]
   simp only [ite_true]
   rcases Decidable.em (i.val = j.val) with h | h
   · simp [h, k.one_mul]
-  · simp [h, cring_mul_zero]
+  · simp [h, qc]
 
-lemma filMat_fst_inr (k : CRing) (X Y : List Int) :
+lemma qL (k : CRing) (X Y : List Int) :
     FilMat.comp (FilMat.fst k X Y) (FilMat.inr k X Y) = FilMat.zero k Y X := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r : Fin (X ++ Y).length =>
     k.mul (if i.val = r.val then k.one else k.zero) (if r.val = X.length + j.val then k.one else k.zero)) = k.zero
-  rw [finSum_congr k (g := fun _ => k.zero) (fun r => by
+  rw [qj           k (g := fun _ => k.zero) (fun r => by
     rcases Decidable.em (i.val = r.val) with h | h
     · have hne : r.val ≠ X.length + j.val := by
         intro heq
         have hlt : X.length + j.val < X.length := heq ▸ h ▸ i.isLt
         exact Nat.not_lt.mpr (Nat.le_add_right X.length j.val) hlt
-      simp [h, hne, cring_mul_zero]
-    · simp [h, cring_zero_mul])]
-  exact finSum_zero k _
+      simp [h, hne, qc]
+    · simp [h, qf])]
+  exact zC k _
 
-lemma filMat_snd_inl (k : CRing) (X Y : List Int) :
+lemma qZ (k : CRing) (X Y : List Int) :
     FilMat.comp (FilMat.snd k X Y) (FilMat.inl k X Y) = FilMat.zero k X Y := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r : Fin (X ++ Y).length =>
     k.mul (if X.length + i.val = r.val then k.one else k.zero) (if r.val = j.val then k.one else k.zero)) = k.zero
-  rw [finSum_congr k (g := fun _ => k.zero) (fun r => by
+  rw [qj           k (g := fun _ => k.zero) (fun r => by
     rcases Decidable.em (X.length + i.val = r.val) with h | h
     · have hne : r.val ≠ j.val := by
         intro heq
         have hlt : X.length + i.val < X.length := h.trans heq ▸ j.isLt
         exact Nat.not_lt.mpr (Nat.le_add_right X.length i.val) hlt
-      simp [h, hne, cring_mul_zero]
-    · simp [h, cring_zero_mul])]
-  exact finSum_zero k _
+      simp [h, hne, qc]
+    · simp [h, qf])]
+  exact zC k _
 
-lemma filMat_snd_inr (k : CRing) (X Y : List Int) :
+lemma qQ (k : CRing) (X Y : List Int) :
     FilMat.comp (FilMat.snd k X Y) (FilMat.inr k X Y) = FilMat.id k Y := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r : Fin (X ++ Y).length =>
     k.mul (if X.length + i.val = r.val then k.one else k.zero) (if r.val = X.length + j.val then k.one else k.zero)) =
     if i.val = j.val then k.one else k.zero
-  rw [finSum_single k (finAppendRight i) _ (fun r hr => by
+  rw [qk            k (finAppendRight i) _ (fun r hr => by
     have hne : X.length + i.val ≠ r.val := fun heq => hr (Fin.ext heq.symm)
-    simp [hne, cring_zero_mul])]
+    simp [hne, qf])]
   dsimp only [finAppendRight]
   simp only [ite_true]
   rcases Decidable.em (i.val = j.val) with h | h
   · simp [h, k.one_mul]
-  · simp [h, cring_mul_zero]
+  · simp [h, qc]
 
-lemma filMat_biprod_id (k : CRing) (X Y : List Int) :
+lemma zD (k : CRing) (X Y : List Int) :
     FilMat.add (FilMat.comp (FilMat.inl k X Y) (FilMat.fst k X Y))
                (FilMat.comp (FilMat.inr k X Y) (FilMat.snd k X Y)) = FilMat.id k (X ++ Y) := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change k.add
     (X10 k (fun r : Fin X.length => k.mul (if i.val = r.val then k.one else k.zero) (if r.val = j.val then k.one else k.zero)))
     (X10 k (fun s : Fin Y.length => k.mul (if i.val = X.length + s.val then k.one else k.zero) (if X.length + s.val = j.val then k.one else k.zero))) =
@@ -879,43 +879,43 @@ lemma filMat_biprod_id (k : CRing) (X Y : List Int) :
   rcases Decidable.em (i.val < X.length) with hi | hi
   · have hS2 : X10 k (fun s : Fin Y.length =>
         k.mul (if i.val = X.length + s.val then k.one else k.zero) (if X.length + s.val = j.val then k.one else k.zero)) = k.zero := by
-      rw [finSum_congr k (g := fun _ => k.zero) (fun s => by
+      rw [qj           k (g := fun _ => k.zero) (fun s => by
         have hne : i.val ≠ X.length + s.val := fun heq =>
           Nat.not_lt.mpr (Nat.le_add_right X.length s.val) (heq ▸ hi)
-        simp [hne, cring_zero_mul])]
-      exact finSum_zero k _
-    rw [hS2, cring_add_zero]
-    rw [finSum_single k ⟨i.val, hi⟩ _ (fun r hr => by
+        simp [hne, qf])]
+      exact zC k _
+    rw [hS2, zI]
+    rw [qk            k ⟨i.val, hi⟩ _ (fun r hr => by
       have hne : i.val ≠ r.val := fun heq => hr (Fin.ext heq.symm)
-      simp [hne, cring_zero_mul])]
+      simp [hne, qf])]
     simp only [ite_true]
     rcases Decidable.em (i.val = j.val) with h | h
     · simp [h, k.one_mul]
-    · simp [h, cring_mul_zero]
+    · simp [h, qc]
   · have hge : X.length ≤ i.val := Nat.not_lt.mp hi
     have hS1 : X10 k (fun r : Fin X.length =>
         k.mul (if i.val = r.val then k.one else k.zero) (if r.val = j.val then k.one else k.zero)) = k.zero := by
-      rw [finSum_congr k (g := fun _ => k.zero) (fun r => by
+      rw [qj           k (g := fun _ => k.zero) (fun r => by
         have hne : i.val ≠ r.val := fun heq => hi (heq ▸ r.isLt)
-        simp [hne, cring_zero_mul])]
-      exact finSum_zero k _
+        simp [hne, qf])]
+      exact zC k _
     rw [hS1, k.zero_add]
     have hsubLt : i.val - X.length < Y.length := by
       have hlen : i.val < X.length + Y.length := by rw [← List.length_append]; exact i.isLt
       exact Nat.sub_lt_left_of_lt_add hge hlen
-    rw [finSum_single k ⟨i.val - X.length, hsubLt⟩ _ (fun s hs => by
+    rw [qk            k ⟨i.val - X.length, hsubLt⟩ _ (fun s hs => by
       have hne : i.val ≠ X.length + s.val := by
         intro heq
         apply hs
         apply Fin.ext
         change s.val = i.val - X.length
         rw [heq, Nat.add_sub_cancel_left]
-      simp [hne, cring_zero_mul])]
+      simp [hne, qf])]
     have hadd : X.length + (i.val - X.length) = i.val := Nat.add_sub_of_le hge
     simp only [hadd, ite_true]
     rcases Decidable.em (i.val = j.val) with h | h
     · simp [h, k.one_mul]
-    · simp [h, cring_mul_zero]
+    · simp [h, qc]
 
 -- Universal block matrix constructors (built purely from inl/inr/fst/snd!)
 
@@ -936,83 +936,83 @@ def X25 {k : CRing} {X₁ X₂ Y : List Int}
     (a : FilMat k X₁ Y) (b : FilMat k X₂ Y) : FilMat k (X₁ ++ X₂) Y :=
   FilMat.add (FilMat.comp a (FilMat.fst k X₁ X₂)) (FilMat.comp b (FilMat.snd k X₁ X₂))
 
-lemma filMat_biprod_ext_left {k : CRing} {X₁ X₂ Y : List Int}
+lemma qH {k : CRing} {X₁ X₂ Y : List Int}
     {f g : FilMat k (X₁ ++ X₂) Y}
     (h1 : FilMat.comp f (FilMat.inl k X₁ X₂) = FilMat.comp g (FilMat.inl k X₁ X₂))
     (h2 : FilMat.comp f (FilMat.inr k X₁ X₂) = FilMat.comp g (FilMat.inr k X₁ X₂)) :
     f = g := by
-  calc f = FilMat.comp f (FilMat.id k (X₁ ++ X₂)) := (filMat_comp_id f).symm
+  calc f = FilMat.comp f (FilMat.id k (X₁ ++ X₂)) := (qG f).symm
     _ = FilMat.comp f (FilMat.add (FilMat.comp (FilMat.inl k X₁ X₂) (FilMat.fst k X₁ X₂))
                                   (FilMat.comp (FilMat.inr k X₁ X₂) (FilMat.snd k X₁ X₂))) := by
-          rw [filMat_biprod_id]
+          rw [zD]
     _ = FilMat.add (FilMat.comp (FilMat.comp f (FilMat.inl k X₁ X₂)) (FilMat.fst k X₁ X₂))
                    (FilMat.comp (FilMat.comp f (FilMat.inr k X₁ X₂)) (FilMat.snd k X₁ X₂)) := by
-          rw [filMat_comp_add, filMat_comp_assoc, filMat_comp_assoc]
+          rw [qN, qA, qA]
     _ = FilMat.add (FilMat.comp (FilMat.comp g (FilMat.inl k X₁ X₂)) (FilMat.fst k X₁ X₂))
                    (FilMat.comp (FilMat.comp g (FilMat.inr k X₁ X₂)) (FilMat.snd k X₁ X₂)) := by
           rw [h1, h2]
     _ = FilMat.comp g (FilMat.add (FilMat.comp (FilMat.inl k X₁ X₂) (FilMat.fst k X₁ X₂))
                                   (FilMat.comp (FilMat.inr k X₁ X₂) (FilMat.snd k X₁ X₂))) := by
-          rw [filMat_comp_add, filMat_comp_assoc, filMat_comp_assoc]
-    _ = g := by rw [filMat_biprod_id, filMat_comp_id]
+          rw [qN, qA, qA]
+    _ = g := by rw [zD, qG]
 
-lemma filMat_biprod_ext_right {k : CRing} {X Y₁ Y₂ : List Int}
+lemma qS {k : CRing} {X Y₁ Y₂ : List Int}
     {f g : FilMat k X (Y₁ ++ Y₂)}
     (h1 : FilMat.comp (FilMat.fst k Y₁ Y₂) f = FilMat.comp (FilMat.fst k Y₁ Y₂) g)
     (h2 : FilMat.comp (FilMat.snd k Y₁ Y₂) f = FilMat.comp (FilMat.snd k Y₁ Y₂) g) :
     f = g := by
-  calc f = FilMat.comp (FilMat.id k (Y₁ ++ Y₂)) f := (filMat_id_comp f).symm
+  calc f = FilMat.comp (FilMat.id k (Y₁ ++ Y₂)) f := (qE f).symm
     _ = FilMat.comp (FilMat.add (FilMat.comp (FilMat.inl k Y₁ Y₂) (FilMat.fst k Y₁ Y₂))
                                 (FilMat.comp (FilMat.inr k Y₁ Y₂) (FilMat.snd k Y₁ Y₂))) f := by
-          rw [filMat_biprod_id]
+          rw [zD]
     _ = FilMat.add (FilMat.comp (FilMat.inl k Y₁ Y₂) (FilMat.comp (FilMat.fst k Y₁ Y₂) f))
                    (FilMat.comp (FilMat.inr k Y₁ Y₂) (FilMat.comp (FilMat.snd k Y₁ Y₂) f)) := by
-          rw [filMat_add_comp, filMat_comp_assoc, filMat_comp_assoc]
+          rw [qJ, qA, qA]
     _ = FilMat.add (FilMat.comp (FilMat.inl k Y₁ Y₂) (FilMat.comp (FilMat.fst k Y₁ Y₂) g))
                    (FilMat.comp (FilMat.inr k Y₁ Y₂) (FilMat.comp (FilMat.snd k Y₁ Y₂) g)) := by
           rw [h1, h2]
     _ = FilMat.comp (FilMat.add (FilMat.comp (FilMat.inl k Y₁ Y₂) (FilMat.fst k Y₁ Y₂))
                                 (FilMat.comp (FilMat.inr k Y₁ Y₂) (FilMat.snd k Y₁ Y₂))) g := by
-          rw [filMat_add_comp, filMat_comp_assoc, filMat_comp_assoc]
-    _ = g := by rw [filMat_biprod_id, filMat_id_comp]
+          rw [qJ, qA, qA]
+    _ = g := by rw [zD, qE]
 
-lemma blockMat_fst_inl {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
+lemma qW {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
     (a : FilMat k X₁ Y₁) (b : FilMat k X₂ Y₁) (c : FilMat k X₁ Y₂) (d : FilMat k X₂ Y₂) :
     FilMat.comp (FilMat.fst k Y₁ Y₂) (FilMat.comp (X11 a b c d) (FilMat.inl k X₁ X₂)) = a := by
   unfold X11
-  simp only [filMat_add_comp, filMat_comp_add, filMat_comp_assoc,
-             filMat_fst_inl, filMat_snd_inl, filMat_comp_id, filMat_comp_zero, filMat_add_zero]
-  simp only [← filMat_comp_assoc, filMat_fst_inl, filMat_fst_inr, filMat_id_comp, filMat_zero_comp,
-             filMat_add_zero]
+  simp only [qJ, qN, qA,
+             qR, qZ, qG, qD, qI]
+  simp only [← qA, qR, qL, qE, qC,
+             qI]
 
-lemma blockMat_fst_inr {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
+lemma qU {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
     (a : FilMat k X₁ Y₁) (b : FilMat k X₂ Y₁) (c : FilMat k X₁ Y₂) (d : FilMat k X₂ Y₂) :
     FilMat.comp (FilMat.fst k Y₁ Y₂) (FilMat.comp (X11 a b c d) (FilMat.inr k X₁ X₂)) = b := by
   unfold X11
-  simp only [filMat_add_comp, filMat_comp_add, filMat_comp_assoc,
-             filMat_fst_inr, filMat_snd_inr, filMat_comp_id, filMat_comp_zero, filMat_zero_add]
-  simp only [← filMat_comp_assoc, filMat_fst_inl, filMat_fst_inr, filMat_id_comp, filMat_zero_comp,
-             filMat_add_zero]
+  simp only [qJ, qN, qA,
+             qL, qQ, qG, qD, qF]
+  simp only [← qA, qR, qL, qE, qC,
+             qI]
 
-lemma blockMat_snd_inl {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
+lemma qY {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
     (a : FilMat k X₁ Y₁) (b : FilMat k X₂ Y₁) (c : FilMat k X₁ Y₂) (d : FilMat k X₂ Y₂) :
     FilMat.comp (FilMat.snd k Y₁ Y₂) (FilMat.comp (X11 a b c d) (FilMat.inl k X₁ X₂)) = c := by
   unfold X11
-  simp only [filMat_add_comp, filMat_comp_add, filMat_comp_assoc,
-             filMat_fst_inl, filMat_snd_inl, filMat_comp_id, filMat_comp_zero, filMat_add_zero]
-  simp only [← filMat_comp_assoc, filMat_snd_inl, filMat_snd_inr, filMat_id_comp, filMat_zero_comp,
-             filMat_zero_add]
+  simp only [qJ, qN, qA,
+             qR, qZ, qG, qD, qI]
+  simp only [← qA, qZ, qQ, qE, qC,
+             qF]
 
-lemma blockMat_snd_inr {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
+lemma qT {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
     (a : FilMat k X₁ Y₁) (b : FilMat k X₂ Y₁) (c : FilMat k X₁ Y₂) (d : FilMat k X₂ Y₂) :
     FilMat.comp (FilMat.snd k Y₁ Y₂) (FilMat.comp (X11 a b c d) (FilMat.inr k X₁ X₂)) = d := by
   unfold X11
-  simp only [filMat_add_comp, filMat_comp_add, filMat_comp_assoc,
-             filMat_fst_inr, filMat_snd_inr, filMat_comp_id, filMat_comp_zero, filMat_zero_add]
-  simp only [← filMat_comp_assoc, filMat_snd_inl, filMat_snd_inr, filMat_id_comp, filMat_zero_comp,
-             filMat_zero_add]
+  simp only [qJ, qN, qA,
+             qL, qQ, qG, qD, qF]
+  simp only [← qA, qZ, qQ, qE, qC,
+             qF]
 
-lemma blockMat_comp {k : CRing} {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : List Int}
+lemma qM {k : CRing} {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : List Int}
     (a₁ : FilMat k Y₁ Z₁) (b₁ : FilMat k Y₂ Z₁) (c₁ : FilMat k Y₁ Z₂) (d₁ : FilMat k Y₂ Z₂)
     (a₂ : FilMat k X₁ Y₁) (b₂ : FilMat k X₂ Y₁) (c₂ : FilMat k X₁ Y₂) (d₂ : FilMat k X₂ Y₂) :
     FilMat.comp (X11 a₁ b₁ c₁ d₁) (X11 a₂ b₂ c₂ d₂) =
@@ -1020,79 +1020,79 @@ lemma blockMat_comp {k : CRing} {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : List Int}
                (FilMat.add (FilMat.comp a₁ b₂) (FilMat.comp b₁ d₂))
                (FilMat.add (FilMat.comp c₁ a₂) (FilMat.comp d₁ c₂))
                (FilMat.add (FilMat.comp c₁ b₂) (FilMat.comp d₁ d₂)) := by
-  apply filMat_biprod_ext_right
-  · apply filMat_biprod_ext_left
-    · simp only [filMat_comp_assoc]; rw [blockMat_fst_inl]
+  apply qS
+  · apply qH
+    · simp only [qA]; rw [qW]
       unfold X11
-      simp only [filMat_add_comp, filMat_comp_add, filMat_comp_assoc,
-                 filMat_fst_inl, filMat_snd_inl, filMat_comp_id, filMat_comp_zero, filMat_add_zero]
-      simp only [← filMat_comp_assoc, filMat_fst_inl, filMat_fst_inr, filMat_snd_inl, filMat_snd_inr,
-                 filMat_id_comp, filMat_zero_comp, filMat_comp_zero, filMat_add_zero, filMat_zero_add]
-    · simp only [filMat_comp_assoc]; rw [blockMat_fst_inr]
+      simp only [qJ, qN, qA,
+                 qR, qZ, qG, qD, qI]
+      simp only [← qA, qR, qL, qZ, qQ,
+                 qE, qC, qD, qI, qF]
+    · simp only [qA]; rw [qU]
       unfold X11
-      simp only [filMat_add_comp, filMat_comp_add, filMat_comp_assoc,
-                 filMat_fst_inr, filMat_snd_inr, filMat_comp_id, filMat_comp_zero, filMat_zero_add]
-      simp only [← filMat_comp_assoc, filMat_fst_inl, filMat_fst_inr, filMat_snd_inl, filMat_snd_inr,
-                 filMat_id_comp, filMat_zero_comp, filMat_comp_zero, filMat_add_zero, filMat_zero_add]
-  · apply filMat_biprod_ext_left
-    · simp only [filMat_comp_assoc]; rw [blockMat_snd_inl]
+      simp only [qJ, qN, qA,
+                 qL, qQ, qG, qD, qF]
+      simp only [← qA, qR, qL, qZ, qQ,
+                 qE, qC, qD, qI, qF]
+  · apply qH
+    · simp only [qA]; rw [qY]
       unfold X11
-      simp only [filMat_add_comp, filMat_comp_add, filMat_comp_assoc,
-                 filMat_fst_inl, filMat_snd_inl, filMat_comp_id, filMat_comp_zero, filMat_add_zero]
-      simp only [← filMat_comp_assoc, filMat_fst_inl, filMat_fst_inr, filMat_snd_inl, filMat_snd_inr,
-                 filMat_id_comp, filMat_zero_comp, filMat_comp_zero, filMat_add_zero, filMat_zero_add]
-    · simp only [filMat_comp_assoc]; rw [blockMat_snd_inr]
+      simp only [qJ, qN, qA,
+                 qR, qZ, qG, qD, qI]
+      simp only [← qA, qR, qL, qZ, qQ,
+                 qE, qC, qD, qI, qF]
+    · simp only [qA]; rw [qT]
       unfold X11
-      simp only [filMat_add_comp, filMat_comp_add, filMat_comp_assoc,
-                 filMat_fst_inr, filMat_snd_inr, filMat_comp_id, filMat_comp_zero, filMat_zero_add]
-      simp only [← filMat_comp_assoc, filMat_fst_inl, filMat_fst_inr, filMat_snd_inl, filMat_snd_inr,
-                 filMat_id_comp, filMat_zero_comp, filMat_comp_zero, filMat_add_zero, filMat_zero_add]
+      simp only [qJ, qN, qA,
+                 qL, qQ, qG, qD, qF]
+      simp only [← qA, qR, qL, qZ, qQ,
+                 qE, qC, qD, qI, qF]
 
-lemma blockMat_add {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
+lemma qs {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
     (a₁ : FilMat k X₁ Y₁) (b₁ : FilMat k X₂ Y₁) (c₁ : FilMat k X₁ Y₂) (d₁ : FilMat k X₂ Y₂)
     (a₂ : FilMat k X₁ Y₁) (b₂ : FilMat k X₂ Y₁) (c₂ : FilMat k X₁ Y₂) (d₂ : FilMat k X₂ Y₂) :
     FilMat.add (X11 a₁ b₁ c₁ d₁) (X11 a₂ b₂ c₂ d₂) =
       X11 (FilMat.add a₁ a₂) (FilMat.add b₁ b₂) (FilMat.add c₁ c₂) (FilMat.add d₁ d₂) := by
-  apply filMat_biprod_ext_right
-  · apply filMat_biprod_ext_left
-    · rw [filMat_comp_assoc, filMat_comp_assoc, blockMat_fst_inl, filMat_add_comp, filMat_comp_add,
-          blockMat_fst_inl, blockMat_fst_inl]
-    · rw [filMat_comp_assoc, filMat_comp_assoc, blockMat_fst_inr, filMat_add_comp, filMat_comp_add,
-          blockMat_fst_inr, blockMat_fst_inr]
-  · apply filMat_biprod_ext_left
-    · rw [filMat_comp_assoc, filMat_comp_assoc, blockMat_snd_inl, filMat_add_comp, filMat_comp_add,
-          blockMat_snd_inl, blockMat_snd_inl]
-    · rw [filMat_comp_assoc, filMat_comp_assoc, blockMat_snd_inr, filMat_add_comp, filMat_comp_add,
-          blockMat_snd_inr, blockMat_snd_inr]
+  apply qS
+  · apply qH
+    · rw [qA, qA, qW, qJ, qN,
+          qW, qW]
+    · rw [qA, qA, qU, qJ, qN,
+          qU, qU]
+  · apply qH
+    · rw [qA, qA, qY, qJ, qN,
+          qY, qY]
+    · rw [qA, qA, qT, qJ, qN,
+          qT, qT]
 
-lemma blockMat_neg {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
+lemma qw {k : CRing} {X₁ X₂ Y₁ Y₂ : List Int}
     (a : FilMat k X₁ Y₁) (b : FilMat k X₂ Y₁) (c : FilMat k X₁ Y₂) (d : FilMat k X₂ Y₂) :
     FilMat.neg (X11 a b c d) =
       X11 (FilMat.neg a) (FilMat.neg b) (FilMat.neg c) (FilMat.neg d) := by
-  apply filMat_biprod_ext_right
-  · apply filMat_biprod_ext_left
-    · rw [filMat_comp_assoc, filMat_comp_assoc, blockMat_fst_inl, filMat_neg_comp, filMat_comp_neg,
-          blockMat_fst_inl]
-    · rw [filMat_comp_assoc, filMat_comp_assoc, blockMat_fst_inr, filMat_neg_comp, filMat_comp_neg,
-          blockMat_fst_inr]
-  · apply filMat_biprod_ext_left
-    · rw [filMat_comp_assoc, filMat_comp_assoc, blockMat_snd_inl, filMat_neg_comp, filMat_comp_neg,
-          blockMat_snd_inl]
-    · rw [filMat_comp_assoc, filMat_comp_assoc, blockMat_snd_inr, filMat_neg_comp, filMat_comp_neg,
-          blockMat_snd_inr]
+  apply qS
+  · apply qH
+    · rw [qA, qA, qW, qP, qO,
+          qW]
+    · rw [qA, qA, qU, qP, qO,
+          qU]
+  · apply qH
+    · rw [qA, qA, qY, qP, qO,
+          qY]
+    · rw [qA, qA, qT, qP, qO,
+          qT]
 
-lemma blockMat_id {k : CRing} (X₁ X₂ : List Int) :
+lemma zQ {k : CRing} (X₁ X₂ : List Int) :
     X11 (FilMat.id k X₁) (FilMat.zero k X₂ X₁) (FilMat.zero k X₁ X₂) (FilMat.id k X₂) =
       FilMat.id k (X₁ ++ X₂) := by
   unfold X11
-  simp only [filMat_id_comp, filMat_zero_comp, filMat_comp_zero, filMat_add_zero, filMat_zero_add,
-             filMat_biprod_id]
+  simp only [qE, qC, qD, qI, qF,
+             zD]
 
-lemma blockMat_zero {k : CRing} (X₁ X₂ Y₁ Y₂ : List Int) :
+lemma zn {k : CRing} (X₁ X₂ Y₁ Y₂ : List Int) :
     X11 (FilMat.zero k X₁ Y₁) (FilMat.zero k X₂ Y₁) (FilMat.zero k X₁ Y₂) (FilMat.zero k X₂ Y₂) =
       FilMat.zero k (X₁ ++ X₂) (Y₁ ++ Y₂) := by
   unfold X11
-  simp only [filMat_zero_comp, filMat_comp_zero, filMat_add_zero]
+  simp only [qC, qD, qI]
 
 -- Boundedly filtered 1-periodic chain complexes over k
 
@@ -1105,50 +1105,50 @@ structure FilChainMap {k : CRing} (X Y : FilCpx k) where
   toMat : FilMat k X.deg Y.deg
   comm : FilMat.comp Y.diff toMat = FilMat.comp toMat X.diff
 
-lemma filChainMap_ext {k : CRing} {X Y : FilCpx k} {f g : FilChainMap X Y}
+lemma qB {k : CRing} {X Y : FilCpx k} {f g : FilChainMap X Y}
     (h : f.toMat = g.toMat) : f = g := by
   cases f; cases g; cases h; rfl
 
 def FilChainMap.id {k : CRing} (X : FilCpx k) : FilChainMap X X where
   toMat := FilMat.id k X.deg
-  comm := by rw [filMat_comp_id, filMat_id_comp]
+  comm := by rw [qG, qE]
 
 def FilChainMap.comp {k : CRing} {X Y Z : FilCpx k}
     (g : FilChainMap Y Z) (f : FilChainMap X Y) : FilChainMap X Z where
   toMat := FilMat.comp g.toMat f.toMat
-  comm := by rw [← filMat_comp_assoc, g.comm, filMat_comp_assoc, f.comm, ← filMat_comp_assoc]
+  comm := by rw [← qA, g.comm, qA, f.comm, ← qA]
 
 def FilChainMap.zero {k : CRing} (X Y : FilCpx k) : FilChainMap X Y where
   toMat := FilMat.zero k X.deg Y.deg
-  comm := by rw [filMat_comp_zero, filMat_zero_comp]
+  comm := by rw [qD, qC]
 
 def FilChainMap.add {k : CRing} {X Y : FilCpx k}
     (f g : FilChainMap X Y) : FilChainMap X Y where
   toMat := FilMat.add f.toMat g.toMat
-  comm := by rw [filMat_comp_add, filMat_add_comp, f.comm, g.comm]
+  comm := by rw [qN, qJ, f.comm, g.comm]
 
 def FilChainMap.neg {k : CRing} {X Y : FilCpx k}
     (f : FilChainMap X Y) : FilChainMap X Y where
   toMat := FilMat.neg f.toMat
-  comm := by rw [filMat_comp_neg, filMat_neg_comp, f.comm]
+  comm := by rw [qO, qP, f.comm]
 
 def X13 {k : CRing} {X Y : FilCpx k} (f g : FilChainMap X Y) : Prop :=
   ∃ h : FilMat k X.deg Y.deg,
     FilMat.add f.toMat (FilMat.neg g.toMat) =
       FilMat.add (FilMat.comp Y.diff h) (FilMat.comp h X.diff)
 
-lemma chainHomotopy_refl {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) :
+lemma zZ {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) :
     X13 f f :=
   ⟨FilMat.zero k X.deg Y.deg, by
-    rw [filMat_add_right_neg, filMat_comp_zero, filMat_zero_comp, filMat_zero_add]⟩
+    rw [qi, qD, qC, qF]⟩
 
 lemma chainHomotopy_symm {k : CRing} {X Y : FilCpx k} {f g : FilChainMap X Y}
     (h : X13 f g) : X13 g f := by
   obtain ⟨s, hs⟩ := h
   refine ⟨FilMat.neg s, ?_⟩
   have h1 := congrArg FilMat.neg hs
-  rw [filMat_neg_add, filMat_neg_neg, filMat_add_comm, filMat_neg_add,
-      ← filMat_comp_neg, ← filMat_neg_comp] at h1
+  rw [zP, qb, qu, zP,
+      ← qO, ← qP] at h1
   exact h1
 
 lemma chainHomotopy_trans {k : CRing} {X Y : FilCpx k} {f g e : FilChainMap X Y}
@@ -1159,12 +1159,12 @@ lemma chainHomotopy_trans {k : CRing} {X Y : FilCpx k} {f g e : FilChainMap X Y}
   have hsum : FilMat.add (FilMat.add f.toMat (FilMat.neg g.toMat))
                          (FilMat.add g.toMat (FilMat.neg e.toMat)) =
       FilMat.add f.toMat (FilMat.neg e.toMat) := by
-    rw [filMat_add_assoc, ← filMat_add_assoc (FilMat.neg g.toMat),
-        filMat_add_left_neg, filMat_zero_add]
-  rw [← hsum, hs₁, hs₂, filMat_comp_add, filMat_add_comp]
-  rw [filMat_add_assoc, ← filMat_add_assoc (FilMat.comp s₁ X.diff),
-      filMat_add_comm (FilMat.comp s₁ X.diff), filMat_add_assoc (FilMat.comp Y.diff s₂),
-      ← filMat_add_assoc]
+    rw [qX, ← qX (FilMat.neg g.toMat),
+        qh, qF]
+  rw [← hsum, hs₁, hs₂, qN, qJ]
+  rw [qX, ← qX (FilMat.comp s₁ X.diff),
+      qu (FilMat.comp s₁ X.diff), qX (FilMat.comp Y.diff s₂),
+      ← qX]
 
 lemma chainHomotopy_comp_left {k : CRing} {X Y Z : FilCpx k}
     (g : FilChainMap Y Z) {f₁ f₂ : FilChainMap X Y} (h : X13 f₁ f₂) :
@@ -1172,8 +1172,8 @@ lemma chainHomotopy_comp_left {k : CRing} {X Y Z : FilCpx k}
   obtain ⟨s, hs⟩ := h
   refine ⟨FilMat.comp g.toMat s, ?_⟩
   change FilMat.add (FilMat.comp g.toMat f₁.toMat) (FilMat.neg (FilMat.comp g.toMat f₂.toMat)) = _
-  rw [← filMat_comp_neg, ← filMat_comp_add, hs, filMat_comp_add,
-      ← filMat_comp_assoc, ← g.comm, filMat_comp_assoc, filMat_comp_assoc]
+  rw [← qO, ← qN, hs, qN,
+      ← qA, ← g.comm, qA, qA]
 
 lemma chainHomotopy_comp_right {k : CRing} {X Y Z : FilCpx k}
     {g₁ g₂ : FilChainMap Y Z} (f : FilChainMap X Y) (h : X13 g₁ g₂) :
@@ -1181,9 +1181,9 @@ lemma chainHomotopy_comp_right {k : CRing} {X Y Z : FilCpx k}
   obtain ⟨s, hs⟩ := h
   refine ⟨FilMat.comp s f.toMat, ?_⟩
   change FilMat.add (FilMat.comp g₁.toMat f.toMat) (FilMat.neg (FilMat.comp g₂.toMat f.toMat)) = _
-  rw [← filMat_neg_comp, ← filMat_add_comp, hs, filMat_add_comp,
-      filMat_comp_assoc, filMat_comp_assoc, f.comm]
-  rw [filMat_comp_assoc]
+  rw [← qP, ← qJ, hs, qJ,
+      qA, qA, f.comm]
+  rw [qA]
 
 lemma chainHomotopy_add {k : CRing} {X Y : FilCpx k}
     {f₁ f₂ g₁ g₂ : FilChainMap X Y}
@@ -1193,12 +1193,12 @@ lemma chainHomotopy_add {k : CRing} {X Y : FilCpx k}
   obtain ⟨s₂, hs₂⟩ := hg
   refine ⟨FilMat.add s₁ s₂, ?_⟩
   change FilMat.add (FilMat.add f₁.toMat g₁.toMat) (FilMat.neg (FilMat.add f₂.toMat g₂.toMat)) = _
-  rw [filMat_neg_add, filMat_add_assoc, ← filMat_add_assoc g₁.toMat,
-      filMat_add_comm g₁.toMat (FilMat.neg f₂.toMat), filMat_add_assoc (FilMat.neg f₂.toMat),
-      ← filMat_add_assoc f₁.toMat, hs₁, hs₂, filMat_comp_add, filMat_add_comp,
-      filMat_add_assoc, ← filMat_add_assoc (FilMat.comp s₁ X.diff),
-      filMat_add_comm (FilMat.comp s₁ X.diff), filMat_add_assoc (FilMat.comp Y.diff s₂),
-      ← filMat_add_assoc]
+  rw [zP, qX, ← qX g₁.toMat,
+      qu g₁.toMat (FilMat.neg f₂.toMat), qX (FilMat.neg f₂.toMat),
+      ← qX f₁.toMat, hs₁, hs₂, qN, qJ,
+      qX, ← qX (FilMat.comp s₁ X.diff),
+      qu (FilMat.comp s₁ X.diff), qX (FilMat.comp Y.diff s₂),
+      ← qX]
 
 lemma chainHomotopy_neg {k : CRing} {X Y : FilCpx k}
     {f g : FilChainMap X Y} (h : X13 f g) :
@@ -1207,7 +1207,7 @@ lemma chainHomotopy_neg {k : CRing} {X Y : FilCpx k}
   refine ⟨FilMat.neg s, ?_⟩
   change FilMat.add (FilMat.neg f.toMat) (FilMat.neg (FilMat.neg g.toMat)) = _
   have h1 := congrArg FilMat.neg hs
-  rw [filMat_neg_add, filMat_neg_add, ← filMat_comp_neg, ← filMat_neg_comp] at h1
+  rw [zP, zP, ← qO, ← qP] at h1
   exact h1
 
 def FilHom {k : CRing} (X Y : FilCpx k) : Type :=
@@ -1216,72 +1216,72 @@ def FilHom {k : CRing} (X Y : FilCpx k) : Type :=
 def FilHom.mk {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) : FilHom X Y :=
   Quot.mk _ f
 
-lemma filHom_sound {k : CRing} {X Y : FilCpx k} {f g : FilChainMap X Y}
+lemma qn {k : CRing} {X Y : FilCpx k} {f g : FilChainMap X Y}
     (h : X13 f g) : FilHom.mk f = FilHom.mk g :=
   Quot.sound h
 
 lemma filHom_exact {k : CRing} {X Y : FilCpx k} {f g : FilChainMap X Y}
     (h : FilHom.mk f = FilHom.mk g) : X13 f g := by
   have heqv : Equivalence (@X13 k X Y) :=
-    ⟨@chainHomotopy_refl k X Y, @chainHomotopy_symm k X Y, @chainHomotopy_trans k X Y⟩
+    ⟨@zZ k X Y, @chainHomotopy_symm k X Y, @chainHomotopy_trans k X Y⟩
   exact Quotient.exact (s := ⟨@X13 k X Y, heqv⟩) h
 
 def FilHom.comp {k : CRing} {X Y Z : FilCpx k} :
     FilHom Y Z → FilHom X Y → FilHom X Z :=
   Quot.lift₂ (fun g f => FilHom.mk (FilChainMap.comp g f))
-    (fun g _ _ h => filHom_sound (chainHomotopy_comp_left g h))
-    (fun _ _ f h => filHom_sound (chainHomotopy_comp_right f h))
+    (fun g _ _ h => qn (chainHomotopy_comp_left g h))
+    (fun _ _ f h => qn (chainHomotopy_comp_right f h))
 
 def FilHom.add {k : CRing} {X Y : FilCpx k} :
     FilHom X Y → FilHom X Y → FilHom X Y :=
   Quot.lift₂ (fun f g => FilHom.mk (FilChainMap.add f g))
-    (fun f _ _ h => filHom_sound (chainHomotopy_add (chainHomotopy_refl f) h))
-    (fun _ _ g h => filHom_sound (chainHomotopy_add h (chainHomotopy_refl g)))
+    (fun f _ _ h => qn (chainHomotopy_add (zZ f) h))
+    (fun _ _ g h => qn (chainHomotopy_add h (zZ g)))
 
 def FilHom.neg {k : CRing} {X Y : FilCpx k} :
     FilHom X Y → FilHom X Y :=
   Quot.lift (fun f => FilHom.mk (FilChainMap.neg f))
-    (fun _ _ h => filHom_sound (chainHomotopy_neg h))
+    (fun _ _ h => qn (chainHomotopy_neg h))
 
 def FilCpx.zeroObj (k : CRing) : FilCpx k where
   deg := []
   diff := FilMat.zero k [] []
-  diff_sq := filMat_ext fun i _ => Fin.elim0 i
+  diff_sq := qK fun i _ => Fin.elim0 i
 
 abbrev FilCpx.biprod {k : CRing} (X Y : FilCpx k) : FilCpx k where
   deg := X.deg ++ Y.deg
   diff := X11 X.diff (FilMat.zero k Y.deg X.deg) (FilMat.zero k X.deg Y.deg) Y.diff
   diff_sq := by
-    rw [blockMat_comp, X.diff_sq, Y.diff_sq]
-    simp only [filMat_comp_zero, filMat_zero_comp, filMat_zero_add, blockMat_zero]
+    rw [qM, X.diff_sq, Y.diff_sq]
+    simp only [qD, qC, qF, zn]
 
 def FilChainMap.inl {k : CRing} (X Y : FilCpx k) : FilChainMap X (FilCpx.biprod X Y) where
   toMat := FilMat.inl k X.deg Y.deg
   comm := by
-    apply filMat_biprod_ext_right
-    · rw [blockMat_fst_inl, ← filMat_comp_assoc, filMat_fst_inl, filMat_id_comp]
-    · rw [blockMat_snd_inl, ← filMat_comp_assoc, filMat_snd_inl, filMat_zero_comp]
+    apply qS
+    · rw [qW, ← qA, qR, qE]
+    · rw [qY, ← qA, qZ, qC]
 
 def FilChainMap.inr {k : CRing} (X Y : FilCpx k) : FilChainMap Y (FilCpx.biprod X Y) where
   toMat := FilMat.inr k X.deg Y.deg
   comm := by
-    apply filMat_biprod_ext_right
-    · rw [blockMat_fst_inr, ← filMat_comp_assoc, filMat_fst_inr, filMat_zero_comp]
-    · rw [blockMat_snd_inr, ← filMat_comp_assoc, filMat_snd_inr, filMat_id_comp]
+    apply qS
+    · rw [qU, ← qA, qL, qC]
+    · rw [qT, ← qA, qQ, qE]
 
 def FilChainMap.fst {k : CRing} (X Y : FilCpx k) : FilChainMap (FilCpx.biprod X Y) X where
   toMat := FilMat.fst k X.deg Y.deg
   comm := by
-    apply filMat_biprod_ext_left
-    · rw [filMat_comp_assoc, filMat_fst_inl, filMat_comp_id, filMat_comp_assoc, blockMat_fst_inl]
-    · rw [filMat_comp_assoc, filMat_fst_inr, filMat_comp_zero, filMat_comp_assoc, blockMat_fst_inr]
+    apply qH
+    · rw [qA, qR, qG, qA, qW]
+    · rw [qA, qL, qD, qA, qU]
 
 def FilChainMap.snd {k : CRing} (X Y : FilCpx k) : FilChainMap (FilCpx.biprod X Y) Y where
   toMat := FilMat.snd k X.deg Y.deg
   comm := by
-    apply filMat_biprod_ext_left
-    · rw [filMat_comp_assoc, filMat_snd_inl, filMat_comp_zero, filMat_comp_assoc, blockMat_snd_inl]
-    · rw [filMat_comp_assoc, filMat_snd_inr, filMat_comp_id, filMat_comp_assoc, blockMat_snd_inr]
+    apply qH
+    · rw [qA, qZ, qD, qA, qY]
+    · rw [qA, qQ, qG, qA, qT]
 
 abbrev X3 (k : CRing) : AdditiveCat where
   Obj := FilCpx k
@@ -1290,15 +1290,15 @@ abbrev X3 (k : CRing) : AdditiveCat where
   comp := FilHom.comp
   id_comp f := by
     induction f using Quot.ind with
-    | _ f => exact congrArg FilHom.mk (filChainMap_ext (filMat_id_comp f.toMat))
+    | _ f => exact congrArg FilHom.mk (qB (qE f.toMat))
   comp_id f := by
     induction f using Quot.ind with
-    | _ f => exact congrArg FilHom.mk (filChainMap_ext (filMat_comp_id f.toMat))
+    | _ f => exact congrArg FilHom.mk (qB (qG f.toMat))
   comp_assoc h g f := by
     induction h using Quot.ind with | _ h =>
     induction g using Quot.ind with | _ g =>
     induction f using Quot.ind with | _ f =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_comp_assoc h.toMat g.toMat f.toMat))
+      exact congrArg FilHom.mk (qB (qA h.toMat g.toMat f.toMat))
   zero := FilHom.mk (FilChainMap.zero _ _)
   add := FilHom.add
   neg := FilHom.neg
@@ -1306,50 +1306,50 @@ abbrev X3 (k : CRing) : AdditiveCat where
     induction f using Quot.ind with | _ f =>
     induction g using Quot.ind with | _ g =>
     induction h using Quot.ind with | _ h =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_add_assoc f.toMat g.toMat h.toMat))
+      exact congrArg FilHom.mk (qB (qX f.toMat g.toMat h.toMat))
   zero_add f := by
     induction f using Quot.ind with | _ f =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_zero_add f.toMat))
+      exact congrArg FilHom.mk (qB (qF f.toMat))
   add_left_neg f := by
     induction f using Quot.ind with | _ f =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_add_left_neg f.toMat))
+      exact congrArg FilHom.mk (qB (qh f.toMat))
   add_comm f g := by
     induction f using Quot.ind with | _ f =>
     induction g using Quot.ind with | _ g =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_add_comm f.toMat g.toMat))
+      exact congrArg FilHom.mk (qB (qu f.toMat g.toMat))
   comp_add h f g := by
     induction h using Quot.ind with | _ h =>
     induction f using Quot.ind with | _ f =>
     induction g using Quot.ind with | _ g =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_comp_add h.toMat f.toMat g.toMat))
+      exact congrArg FilHom.mk (qB (qN h.toMat f.toMat g.toMat))
   add_comp g h f := by
     induction g using Quot.ind with | _ g =>
     induction h using Quot.ind with | _ h =>
     induction f using Quot.ind with | _ f =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_add_comp g.toMat h.toMat f.toMat))
+      exact congrArg FilHom.mk (qB (qJ g.toMat h.toMat f.toMat))
   comp_zero h := by
     induction h using Quot.ind with | _ h =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_comp_zero h.toMat))
+      exact congrArg FilHom.mk (qB (qD h.toMat))
   zero_comp f := by
     induction f using Quot.ind with | _ f =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_zero_comp f.toMat))
+      exact congrArg FilHom.mk (qB (qC f.toMat))
   zeroObj := FilCpx.zeroObj k
   zeroObj_to X f := by
     induction f using Quot.ind with | _ f =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_ext fun i _ => Fin.elim0 i))
+      exact congrArg FilHom.mk (qB (qK fun i _ => Fin.elim0 i))
   zeroObj_from X g := by
     induction g using Quot.ind with | _ g =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_ext fun _ j => Fin.elim0 j))
+      exact congrArg FilHom.mk (qB (qK fun _ j => Fin.elim0 j))
   biprod := FilCpx.biprod
   inl X Y := FilHom.mk (FilChainMap.inl X Y)
   inr X Y := FilHom.mk (FilChainMap.inr X Y)
   fst X Y := FilHom.mk (FilChainMap.fst X Y)
   snd X Y := FilHom.mk (FilChainMap.snd X Y)
-  fst_inl X Y := congrArg FilHom.mk (filChainMap_ext (filMat_fst_inl k X.deg Y.deg))
-  fst_inr X Y := congrArg FilHom.mk (filChainMap_ext (filMat_fst_inr k X.deg Y.deg))
-  snd_inl X Y := congrArg FilHom.mk (filChainMap_ext (filMat_snd_inl k X.deg Y.deg))
-  snd_inr X Y := congrArg FilHom.mk (filChainMap_ext (filMat_snd_inr k X.deg Y.deg))
-  biprod_id X Y := congrArg FilHom.mk (filChainMap_ext (filMat_biprod_id k X.deg Y.deg))
+  fst_inl X Y := congrArg FilHom.mk (qB (qR k X.deg Y.deg))
+  fst_inr X Y := congrArg FilHom.mk (qB (qL k X.deg Y.deg))
+  snd_inl X Y := congrArg FilHom.mk (qB (qZ k X.deg Y.deg))
+  snd_inr X Y := congrArg FilHom.mk (qB (qQ k X.deg Y.deg))
+  biprod_id X Y := congrArg FilHom.mk (qB (zD k X.deg Y.deg))
 
 
 -- ============================================================================
@@ -1362,135 +1362,135 @@ lemma colMat_fst {k : CRing} {X Y₁ Y₂ : List Int}
     (a : FilMat k X Y₁) (b : FilMat k X Y₂) :
     FilMat.comp (FilMat.fst k Y₁ Y₂) (X30 a b) = a := by
   unfold X30
-  rw [filMat_comp_add, ← filMat_comp_assoc, ← filMat_comp_assoc,
-      filMat_fst_inl, filMat_fst_inr, filMat_id_comp, filMat_zero_comp, filMat_add_zero]
+  rw [qN, ← qA, ← qA,
+      qR, qL, qE, qC, qI]
 
 lemma colMat_snd {k : CRing} {X Y₁ Y₂ : List Int}
     (a : FilMat k X Y₁) (b : FilMat k X Y₂) :
     FilMat.comp (FilMat.snd k Y₁ Y₂) (X30 a b) = b := by
   unfold X30
-  rw [filMat_comp_add, ← filMat_comp_assoc, ← filMat_comp_assoc,
-      filMat_snd_inl, filMat_snd_inr, filMat_zero_comp, filMat_id_comp, filMat_zero_add]
+  rw [qN, ← qA, ← qA,
+      qZ, qQ, qC, qE, qF]
 
-lemma rowMat_inl {k : CRing} {X₁ X₂ Y : List Int}
+lemma qv {k : CRing} {X₁ X₂ Y : List Int}
     (a : FilMat k X₁ Y) (b : FilMat k X₂ Y) :
     FilMat.comp (X25 a b) (FilMat.inl k X₁ X₂) = a := by
   unfold X25
-  rw [filMat_add_comp, filMat_comp_assoc, filMat_comp_assoc,
-      filMat_fst_inl, filMat_snd_inl, filMat_comp_id, filMat_comp_zero, filMat_add_zero]
+  rw [qJ, qA, qA,
+      qR, qZ, qG, qD, qI]
 
-lemma rowMat_inr {k : CRing} {X₁ X₂ Y : List Int}
+lemma qt {k : CRing} {X₁ X₂ Y : List Int}
     (a : FilMat k X₁ Y) (b : FilMat k X₂ Y) :
     FilMat.comp (X25 a b) (FilMat.inr k X₁ X₂) = b := by
   unfold X25
-  rw [filMat_add_comp, filMat_comp_assoc, filMat_comp_assoc,
-      filMat_fst_inr, filMat_snd_inr, filMat_comp_zero, filMat_comp_id, filMat_zero_add]
+  rw [qJ, qA, qA,
+      qL, qQ, qD, qG, qF]
 
-lemma rowMat_comp_colMat {k : CRing} {X Y₁ Y₂ Z : List Int}
+lemma zu {k : CRing} {X Y₁ Y₂ Z : List Int}
     (a : FilMat k Y₁ Z) (b : FilMat k Y₂ Z) (c : FilMat k X Y₁) (d : FilMat k X Y₂) :
     FilMat.comp (X25 a b) (X30 c d) =
       FilMat.add (FilMat.comp a c) (FilMat.comp b d) := by
   unfold X25 X30
-  simp only [filMat_add_comp, filMat_comp_add, filMat_comp_assoc]
-  rw [← filMat_comp_assoc (FilMat.fst k Y₁ Y₂), filMat_fst_inl, filMat_id_comp,
-      ← filMat_comp_assoc (FilMat.fst k Y₁ Y₂), filMat_fst_inr, filMat_zero_comp,
-      filMat_comp_zero,
-      ← filMat_comp_assoc (FilMat.snd k Y₁ Y₂), filMat_snd_inl, filMat_zero_comp,
-      filMat_comp_zero, filMat_add_zero, filMat_zero_add,
-      ← filMat_comp_assoc (FilMat.snd k Y₁ Y₂), filMat_snd_inr, filMat_id_comp]
+  simp only [qJ, qN, qA]
+  rw [← qA (FilMat.fst k Y₁ Y₂), qR, qE,
+      ← qA (FilMat.fst k Y₁ Y₂), qL, qC,
+      qD,
+      ← qA (FilMat.snd k Y₁ Y₂), qZ, qC,
+      qD, qI, qF,
+      ← qA (FilMat.snd k Y₁ Y₂), qQ, qE]
 
 lemma colMat_comp_rowMat {k : CRing} {X₁ X₂ Y Z₁ Z₂ : List Int}
     (a : FilMat k Y Z₁) (b : FilMat k Y Z₂) (c : FilMat k X₁ Y) (d : FilMat k X₂ Y) :
     FilMat.comp (X30 a b) (X25 c d) =
       X11 (FilMat.comp a c) (FilMat.comp a d) (FilMat.comp b c) (FilMat.comp b d) := by
-  apply filMat_biprod_ext_right
-  · apply filMat_biprod_ext_left
-    · simp only [filMat_comp_assoc]; rw [blockMat_fst_inl, ← filMat_comp_assoc, colMat_fst, rowMat_inl]
-    · simp only [filMat_comp_assoc]; rw [blockMat_fst_inr, ← filMat_comp_assoc, colMat_fst, rowMat_inr]
-  · apply filMat_biprod_ext_left
-    · simp only [filMat_comp_assoc]; rw [blockMat_snd_inl, ← filMat_comp_assoc, colMat_snd, rowMat_inl]
-    · simp only [filMat_comp_assoc]; rw [blockMat_snd_inr, ← filMat_comp_assoc, colMat_snd, rowMat_inr]
+  apply qS
+  · apply qH
+    · simp only [qA]; rw [qW, ← qA, colMat_fst, qv]
+    · simp only [qA]; rw [qU, ← qA, colMat_fst, qt]
+  · apply qH
+    · simp only [qA]; rw [qY, ← qA, colMat_snd, qv]
+    · simp only [qA]; rw [qT, ← qA, colMat_snd, qt]
 
-lemma rowMat_comp_blockMat {k : CRing} {X₁ X₂ Y₁ Y₂ Z : List Int}
+lemma zE {k : CRing} {X₁ X₂ Y₁ Y₂ Z : List Int}
     (r₁ : FilMat k Y₁ Z) (r₂ : FilMat k Y₂ Z)
     (a : FilMat k X₁ Y₁) (b : FilMat k X₂ Y₁) (c : FilMat k X₁ Y₂) (d : FilMat k X₂ Y₂) :
     FilMat.comp (X25 r₁ r₂) (X11 a b c d) =
       X25 (FilMat.add (FilMat.comp r₁ a) (FilMat.comp r₂ c))
              (FilMat.add (FilMat.comp r₁ b) (FilMat.comp r₂ d)) := by
-  apply filMat_biprod_ext_left
-  · rw [rowMat_inl, filMat_comp_assoc]
+  apply qH
+  · rw [qv, qA]
     unfold X25
-    rw [filMat_add_comp, filMat_comp_assoc, filMat_comp_assoc, blockMat_fst_inl, blockMat_snd_inl]
-  · rw [rowMat_inr, filMat_comp_assoc]
+    rw [qJ, qA, qA, qW, qY]
+  · rw [qt, qA]
     unfold X25
-    rw [filMat_add_comp, filMat_comp_assoc, filMat_comp_assoc, blockMat_fst_inr, blockMat_snd_inr]
+    rw [qJ, qA, qA, qU, qT]
 
-lemma blockMat_comp_colMat {k : CRing} {X Y₁ Y₂ Z₁ Z₂ : List Int}
+lemma zo {k : CRing} {X Y₁ Y₂ Z₁ Z₂ : List Int}
     (a : FilMat k Y₁ Z₁) (b : FilMat k Y₂ Z₁) (c : FilMat k Y₁ Z₂) (d : FilMat k Y₂ Z₂)
     (c₁ : FilMat k X Y₁) (c₂ : FilMat k X Y₂) :
     FilMat.comp (X11 a b c d) (X30 c₁ c₂) =
       X30 (FilMat.add (FilMat.comp a c₁) (FilMat.comp b c₂))
              (FilMat.add (FilMat.comp c c₁) (FilMat.comp d c₂)) := by
-  apply filMat_biprod_ext_right
-  · rw [colMat_fst, ← filMat_comp_assoc]
+  apply qS
+  · rw [colMat_fst, ← qA]
     unfold X30
-    rw [filMat_comp_add, ← filMat_comp_assoc, ← filMat_comp_assoc,
-        filMat_comp_assoc (FilMat.fst k Z₁ Z₂), blockMat_fst_inl,
-        filMat_comp_assoc (FilMat.fst k Z₁ Z₂), blockMat_fst_inr]
-  · rw [colMat_snd, ← filMat_comp_assoc]
+    rw [qN, ← qA, ← qA,
+        qA (FilMat.fst k Z₁ Z₂), qW,
+        qA (FilMat.fst k Z₁ Z₂), qU]
+  · rw [colMat_snd, ← qA]
     unfold X30
-    rw [filMat_comp_add, ← filMat_comp_assoc, ← filMat_comp_assoc,
-        filMat_comp_assoc (FilMat.snd k Z₁ Z₂), blockMat_snd_inl,
-        filMat_comp_assoc (FilMat.snd k Z₁ Z₂), blockMat_snd_inr]
+    rw [qN, ← qA, ← qA,
+        qA (FilMat.snd k Z₁ Z₂), qY,
+        qA (FilMat.snd k Z₁ Z₂), qT]
 
-lemma comp_rowMat {k : CRing} {X₁ X₂ Y Z : List Int}
+lemma zc {k : CRing} {X₁ X₂ Y Z : List Int}
     (f : FilMat k Y Z) (a : FilMat k X₁ Y) (b : FilMat k X₂ Y) :
     FilMat.comp f (X25 a b) = X25 (FilMat.comp f a) (FilMat.comp f b) := by
-  apply filMat_biprod_ext_left
-  · rw [filMat_comp_assoc, rowMat_inl, rowMat_inl]
-  · rw [filMat_comp_assoc, rowMat_inr, rowMat_inr]
+  apply qH
+  · rw [qA, qv, qv]
+  · rw [qA, qt, qt]
 
 lemma colMat_comp {k : CRing} {W X Y₁ Y₂ : List Int}
     (a : FilMat k X Y₁) (b : FilMat k X Y₂) (f : FilMat k W X) :
     FilMat.comp (X30 a b) f = X30 (FilMat.comp a f) (FilMat.comp b f) := by
-  apply filMat_biprod_ext_right
-  · rw [← filMat_comp_assoc, colMat_fst, colMat_fst]
-  · rw [← filMat_comp_assoc, colMat_snd, colMat_snd]
+  apply qS
+  · rw [← qA, colMat_fst, colMat_fst]
+  · rw [← qA, colMat_snd, colMat_snd]
 
 lemma rowMat_add {k : CRing} {X₁ X₂ Y : List Int}
     (a₁ : FilMat k X₁ Y) (b₁ : FilMat k X₂ Y) (a₂ : FilMat k X₁ Y) (b₂ : FilMat k X₂ Y) :
     FilMat.add (X25 a₁ b₁) (X25 a₂ b₂) = X25 (FilMat.add a₁ a₂) (FilMat.add b₁ b₂) := by
-  apply filMat_biprod_ext_left
-  · rw [filMat_add_comp, rowMat_inl, rowMat_inl, rowMat_inl]
-  · rw [filMat_add_comp, rowMat_inr, rowMat_inr, rowMat_inr]
+  apply qH
+  · rw [qJ, qv, qv, qv]
+  · rw [qJ, qt, qt, qt]
 
 lemma rowMat_neg {k : CRing} {X₁ X₂ Y : List Int}
     (a : FilMat k X₁ Y) (b : FilMat k X₂ Y) :
     FilMat.neg (X25 a b) = X25 (FilMat.neg a) (FilMat.neg b) := by
-  apply filMat_biprod_ext_left
-  · rw [filMat_neg_comp, rowMat_inl, rowMat_inl]
-  · rw [filMat_neg_comp, rowMat_inr, rowMat_inr]
+  apply qH
+  · rw [qP, qv, qv]
+  · rw [qP, qt, qt]
 
 -- Shift functor Sigma(deg, d) = (deg, -d)
 
 abbrev FilCpx.shift {k : CRing} (X : FilCpx k) : FilCpx k where
   deg := X.deg
   diff := FilMat.neg X.diff
-  diff_sq := by rw [filMat_comp_neg, filMat_neg_comp, filMat_neg_neg, X.diff_sq]
+  diff_sq := by rw [qO, qP, qb, X.diff_sq]
 
-lemma filCpx_shift_shift {k : CRing} (X : FilCpx k) : X.shift.shift = X := by
+lemma zY                 {k : CRing} (X : FilCpx k) : X.shift.shift = X := by
   cases X with
   | mk deg diff hsq =>
     dsimp only [FilCpx.shift]
     congr 1
-    exact filMat_neg_neg diff
+    exact qb diff
 
 def FilChainMap.shift {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) :
     FilChainMap X.shift Y.shift where
   toMat := f.toMat
   comm := by
     change FilMat.comp (FilMat.neg Y.diff) f.toMat = FilMat.comp f.toMat (FilMat.neg X.diff)
-    rw [filMat_neg_comp, filMat_comp_neg, f.comm]
+    rw [qP, qO, f.comm]
 
 lemma chainHomotopy_shift {k : CRing} {X Y : FilCpx k} {f g : FilChainMap X Y}
     (h : X13 f g) : X13 f.shift g.shift := by
@@ -1499,13 +1499,13 @@ lemma chainHomotopy_shift {k : CRing} {X Y : FilCpx k} {f g : FilChainMap X Y}
   change FilMat.add f.toMat (FilMat.neg g.toMat) =
     FilMat.add (FilMat.comp (FilMat.neg Y.diff) (FilMat.neg s))
                (FilMat.comp (FilMat.neg s) (FilMat.neg X.diff))
-  rw [filMat_comp_neg, filMat_neg_comp, filMat_neg_neg,
-      filMat_comp_neg, filMat_neg_comp, filMat_neg_neg]
+  rw [qO, qP, qb,
+      qO, qP, qb]
   exact hs
 
 def FilHom.shift {k : CRing} {X Y : FilCpx k} : FilHom X Y → FilHom X.shift Y.shift :=
   Quot.lift (fun f => FilHom.mk f.shift)
-    (fun _ _ h => filHom_sound (chainHomotopy_shift h))
+    (fun _ _ h => qn (chainHomotopy_shift h))
 
 abbrev X24 (k : CRing) : AdditiveFunctor (X3 k) (X3 k) where
   obj := FilCpx.shift
@@ -1524,13 +1524,13 @@ def X17 (k : CRing) (X : FilCpx k) :
   hom := FilHom.mk ⟨FilMat.id k X.deg, by
     change FilMat.comp (FilMat.neg (FilMat.neg X.diff)) (FilMat.id k X.deg) =
       FilMat.comp (FilMat.id k X.deg) X.diff
-    rw [filMat_neg_neg, filMat_comp_id, filMat_id_comp]⟩
+    rw [qb, qG, qE]⟩
   inv := FilHom.mk ⟨FilMat.id k X.deg, by
     change FilMat.comp X.diff (FilMat.id k X.deg) =
       FilMat.comp (FilMat.id k X.deg) (FilMat.neg (FilMat.neg X.diff))
-    rw [filMat_neg_neg, filMat_comp_id, filMat_id_comp]⟩
-  hom_inv := congrArg FilHom.mk (filChainMap_ext (filMat_id_comp _))
-  inv_hom := congrArg FilHom.mk (filChainMap_ext (filMat_id_comp _))
+    rw [qb, qG, qE]⟩
+  hom_inv := congrArg FilHom.mk (qB (qE _))
+  inv_hom := congrArg FilHom.mk (qB (qE _))
 
 abbrev X4 (k : CRing) : AddAutoEquiv (X3 k) where
   F := X24 k
@@ -1540,16 +1540,16 @@ abbrev X4 (k : CRing) : AddAutoEquiv (X3 k) where
         { app := fun X => (X17 k X).hom
           naturality := fun f => by
             induction f using Quot.ind with
-            | _ f => exact congrArg FilHom.mk (filChainMap_ext (by
+            | _ f => exact congrArg FilHom.mk (qB              (by
                 change FilMat.comp f.toMat (FilMat.id k _) = FilMat.comp (FilMat.id k _) f.toMat
-                rw [filMat_comp_id, filMat_id_comp])) }
+                rw [qG, qE])) }
       invTrans :=
         { app := fun X => (X17 k X).inv
           naturality := fun f => by
             induction f using Quot.ind with
-            | _ f => exact congrArg FilHom.mk (filChainMap_ext (by
+            | _ f => exact congrArg FilHom.mk (qB              (by
                 change FilMat.comp f.toMat (FilMat.id k _) = FilMat.comp (FilMat.id k _) f.toMat
-                rw [filMat_comp_id, filMat_id_comp])) }
+                rw [qG, qE])) }
       hom_inv := fun X => (X17 k X).hom_inv
       inv_hom := fun X => (X17 k X).inv_hom }
   counit :=
@@ -1557,16 +1557,16 @@ abbrev X4 (k : CRing) : AddAutoEquiv (X3 k) where
         { app := fun X => (X17 k X).inv
           naturality := fun f => by
             induction f using Quot.ind with
-            | _ f => exact congrArg FilHom.mk (filChainMap_ext (by
+            | _ f => exact congrArg FilHom.mk (qB              (by
                 change FilMat.comp f.toMat (FilMat.id k _) = FilMat.comp (FilMat.id k _) f.toMat
-                rw [filMat_comp_id, filMat_id_comp])) }
+                rw [qG, qE])) }
       invTrans :=
         { app := fun X => (X17 k X).hom
           naturality := fun f => by
             induction f using Quot.ind with
-            | _ f => exact congrArg FilHom.mk (filChainMap_ext (by
+            | _ f => exact congrArg FilHom.mk (qB              (by
                 change FilMat.comp f.toMat (FilMat.id k _) = FilMat.comp (FilMat.id k _) f.toMat
-                rw [filMat_comp_id, filMat_id_comp])) }
+                rw [qG, qE])) }
       hom_inv := fun X => (X17 k X).inv_hom
       inv_hom := fun X => (X17 k X).hom_inv }
 
@@ -1576,37 +1576,37 @@ abbrev X8 {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) : FilCpx k where
   deg := X.deg ++ Y.deg
   diff := X11 (FilMat.neg X.diff) (FilMat.zero k Y.deg X.deg) f.toMat Y.diff
   diff_sq := by
-    rw [blockMat_comp]
+    rw [qM]
     have h11 : FilMat.add (FilMat.comp (FilMat.neg X.diff) (FilMat.neg X.diff))
         (FilMat.comp (FilMat.zero k Y.deg X.deg) f.toMat) = FilMat.zero k X.deg X.deg := by
-      rw [filMat_comp_neg, filMat_neg_comp, filMat_neg_neg, X.diff_sq,
-          filMat_zero_comp, filMat_add_zero]
+      rw [qO, qP, qb, X.diff_sq,
+          qC, qI]
     have h12 : FilMat.add (FilMat.comp (FilMat.neg X.diff) (FilMat.zero k Y.deg X.deg))
         (FilMat.comp (FilMat.zero k Y.deg X.deg) Y.diff) = FilMat.zero k Y.deg X.deg := by
-      rw [filMat_comp_zero, filMat_zero_comp, filMat_zero_add]
+      rw [qD, qC, qF]
     have h21 : FilMat.add (FilMat.comp f.toMat (FilMat.neg X.diff))
         (FilMat.comp Y.diff f.toMat) = FilMat.zero k X.deg Y.deg := by
-      rw [filMat_comp_neg, ← f.comm, filMat_add_left_neg]
+      rw [qO, ← f.comm, qh]
     have h22 : FilMat.add (FilMat.comp f.toMat (FilMat.zero k Y.deg X.deg))
         (FilMat.comp Y.diff Y.diff) = FilMat.zero k Y.deg Y.deg := by
-      rw [filMat_comp_zero, Y.diff_sq, filMat_zero_add]
-    rw [h11, h12, h21, h22, blockMat_zero]
+      rw [qD, Y.diff_sq, qF]
+    rw [h11, h12, h21, h22, zn]
 
 def X12 {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) :
     FilChainMap Y (X8 f) where
   toMat := FilMat.inr k X.deg Y.deg
   comm := by
-    apply filMat_biprod_ext_right
-    · rw [blockMat_fst_inr, ← filMat_comp_assoc, filMat_fst_inr, filMat_zero_comp]
-    · rw [blockMat_snd_inr, ← filMat_comp_assoc, filMat_snd_inr, filMat_id_comp]
+    apply qS
+    · rw [qU, ← qA, qL, qC]
+    · rw [qT, ← qA, qQ, qE]
 
 def X18 {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) :
     FilChainMap (X8 f) X.shift where
   toMat := FilMat.fst k X.deg Y.deg
   comm := by
-    apply filMat_biprod_ext_left
-    · rw [filMat_comp_assoc, filMat_fst_inl, filMat_comp_id, filMat_comp_assoc, blockMat_fst_inl]
-    · rw [filMat_comp_assoc, filMat_fst_inr, filMat_comp_zero, filMat_comp_assoc, blockMat_fst_inr]
+    apply qH
+    · rw [qA, qR, qG, qA, qW]
+    · rw [qA, qL, qD, qA, qU]
 
 abbrev X7 {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) :
     Triangle (X3 k) (X4 k).F where
@@ -1696,7 +1696,7 @@ def rotTriangleIso {C : AdditiveCat} {S : AdditiveFunctor C C}
     rcases e.comm with ⟨h1, h2, h3⟩
     refine ⟨h2, h3, ?_⟩
     dsimp only [rotTriangle]
-    rw [addCat_comp_neg, addCat_neg_comp, ← S.map_comp, ← S.map_comp, h1]
+    rw [qr, qo, ← S.map_comp, ← S.map_comp, h1]
 
 -- TR1: identity triangle is distinguished
 
@@ -1710,71 +1710,71 @@ lemma fil_tr1_id (k : CRing) (X : FilCpx k) :
     isoZ :=
       { hom := FilHom.mk (FilChainMap.zero (X8 (FilChainMap.id X)) (FilCpx.zeroObj k))
         inv := FilHom.mk (FilChainMap.zero (FilCpx.zeroObj k) (X8 (FilChainMap.id X)))
-        hom_inv := congrArg FilHom.mk (filChainMap_ext (filMat_ext fun i _ => Fin.elim0 i))
+        hom_inv := congrArg FilHom.mk (qB (qK fun i _ => Fin.elim0 i))
         inv_hom := by
-          apply filHom_sound
+          apply qn
           refine ⟨X11 (FilMat.zero k X.deg X.deg) (FilMat.neg (FilMat.id k X.deg))
                            (FilMat.zero k X.deg X.deg) (FilMat.zero k X.deg X.deg), ?_⟩
           change FilMat.add (FilMat.comp (FilMat.zero _ _ _) (FilMat.zero _ _ _))
                             (FilMat.neg (FilMat.id k (X.deg ++ X.deg))) =
             FilMat.add (FilMat.comp (X8 (FilChainMap.id X)).diff _)
                        (FilMat.comp _ (X8 (FilChainMap.id X)).diff)
-          rw [filMat_zero_comp, filMat_zero_add, ← blockMat_id, blockMat_neg,
-              blockMat_comp, blockMat_comp, blockMat_add]
-          simp only [filMat_comp_zero, filMat_zero_comp, filMat_comp_neg, filMat_neg_comp,
-                     filMat_neg_neg, filMat_id_comp, filMat_comp_id,
-                     filMat_zero_add, filMat_add_zero, filMat_neg_zero, filMat_add_right_neg]; rfl }
+          rw [qC, qF, ← zQ, qw,
+              qM, qM, qs]
+          simp only [qD, qC, qO, qP,
+                     qb, qE, qG,
+                     qF, qI, qe, qi]; rfl }
     comm := ⟨by
         change FilHom.comp (FilHom.mk (FilChainMap.id X)) (FilHom.mk (FilChainMap.id X)) =
                FilHom.comp (FilHom.mk (FilChainMap.id X)) (FilHom.mk (FilChainMap.id X))
         rfl,
       by
         change FilHom.mk _ = FilHom.mk _
-        exact congrArg FilHom.mk (filChainMap_ext (filMat_ext fun i _ => Fin.elim0 i)),
+        exact congrArg FilHom.mk (qB (qK fun i _ => Fin.elim0 i)),
       by
-        apply filHom_sound
+        apply qn
         refine ⟨FilMat.snd k X.deg X.deg, ?_⟩
         change FilMat.add (FilMat.comp (FilMat.id k X.deg) (FilMat.fst k X.deg X.deg))
                           (FilMat.neg (FilMat.comp (FilMat.zero _ _ _) (FilMat.zero _ _ _))) =
           FilMat.add (FilMat.comp (FilMat.neg X.diff) (FilMat.snd k X.deg X.deg))
                      (FilMat.comp (FilMat.snd k X.deg X.deg) (X8 (FilChainMap.id X)).diff)
-        rw [filMat_id_comp, filMat_zero_comp, filMat_neg_zero, filMat_add_zero]
-        apply filMat_biprod_ext_left
-        · rw [filMat_fst_inl, filMat_add_comp, filMat_comp_assoc, filMat_snd_inl, filMat_comp_zero,
-              filMat_zero_add, filMat_comp_assoc, blockMat_snd_inl]
+        rw [qE, qC, qe, qI]
+        apply qH
+        · rw [qR, qJ, qA, qZ, qD,
+              qF, qA, qY]
           rfl
-        · rw [filMat_fst_inr, filMat_add_comp, filMat_comp_assoc, filMat_snd_inr, filMat_comp_id,
-              filMat_comp_assoc, blockMat_snd_inr, filMat_add_left_neg]⟩ }⟩⟩
+        · rw [qL, qJ, qA, qQ, qG,
+              qA, qT, qh]⟩ }⟩⟩
 
 -- TR2: forward rotation on a standard triangle
 
-lemma fil_rot_stdTriangle {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) :
+lemma zU {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) :
     X9 k (rotTriangle (X7 f)) := by
   refine ⟨Y, X8 f, X12 f, ⟨?_⟩⟩
   let phi : FilChainMap (X8 (X12 f)) X.shift :=
     { toMat := X25 (FilMat.zero k Y.deg X.deg) (FilMat.fst k X.deg Y.deg)
       comm := by
         dsimp only [X12]
-        rw [comp_rowMat, filMat_comp_zero, rowMat_comp_blockMat,
-            filMat_zero_comp, filMat_zero_comp, filMat_zero_add, filMat_zero_add,
-            filMat_fst_inr]
+        rw [zc, qD, zE,
+            qC, qC, qF, qF,
+            qL]
         congr 1
         exact (X18 f).comm }
   let psi : FilChainMap X.shift (X8 (X12 f)) :=
     { toMat := X30 (FilMat.neg f.toMat) (FilMat.inl k X.deg Y.deg)
       comm := by
         dsimp only [X12]
-        rw [blockMat_comp_colMat, colMat_comp, filMat_zero_comp, filMat_add_zero,
-            filMat_comp_neg, filMat_neg_comp, filMat_neg_neg,
-            filMat_comp_neg, filMat_neg_comp, filMat_comp_neg, filMat_neg_neg, f.comm]
+        rw [zo, colMat_comp, qC, qI,
+            qO, qP, qb,
+            qO, qP, qO, qb, f.comm]
         congr 1
-        apply filMat_biprod_ext_right
-        · rw [filMat_comp_add, filMat_comp_neg, ← filMat_comp_assoc, filMat_fst_inr,
-              filMat_zero_comp, filMat_neg_zero, filMat_zero_add,
-              blockMat_fst_inl, ← filMat_comp_assoc, filMat_fst_inl, filMat_id_comp]
-        · rw [filMat_comp_add, filMat_comp_neg, ← filMat_comp_assoc, filMat_snd_inr,
-              filMat_id_comp, blockMat_snd_inl,
-              ← filMat_comp_assoc, filMat_snd_inl, filMat_zero_comp, filMat_add_left_neg] }
+        apply qS
+        · rw [qN, qO, ← qA, qL,
+              qC, qe, qF,
+              qW, ← qA, qR, qE]
+        · rw [qN, qO, ← qA, qQ,
+              qE, qY,
+              ← qA, qZ, qC, qh] }
   refine
     { isoX := X15 (X3 k) Y
       isoY := X15 (X3 k) (X8 f)
@@ -1783,12 +1783,12 @@ lemma fil_rot_stdTriangle {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) :
           inv := FilHom.mk psi
           hom_inv := by
             apply congrArg FilHom.mk
-            apply filChainMap_ext
+            apply qB
             change FilMat.comp phi.toMat psi.toMat = FilMat.id k X.deg
             dsimp only [phi, psi]
-            rw [rowMat_comp_colMat, filMat_zero_comp, filMat_zero_add, filMat_fst_inl]
+            rw [zu, qC, qF, qR]
           inv_hom := by
-            apply filHom_sound
+            apply qn
             refine ⟨X11 (FilMat.zero k Y.deg Y.deg) (FilMat.neg (FilMat.snd k X.deg Y.deg))
                              (FilMat.zero k Y.deg (X.deg ++ Y.deg))
                              (FilMat.zero k (X.deg ++ Y.deg) (X.deg ++ Y.deg)), ?_⟩
@@ -1797,46 +1797,46 @@ lemma fil_rot_stdTriangle {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) :
               FilMat.add (FilMat.comp (X8 (X12 f)).diff _)
                          (FilMat.comp _ (X8 (X12 f)).diff)
             dsimp only [psi, phi]
-            rw [colMat_comp_rowMat, ← blockMat_id, blockMat_neg, blockMat_add,
-                blockMat_comp, blockMat_comp, blockMat_add]
-            simp only [filMat_comp_zero, filMat_zero_comp, filMat_zero_add, filMat_add_zero,
-                       filMat_neg_zero]
+            rw [colMat_comp_rowMat, ← zQ, qw, qs,
+                qM, qM, qs]
+            simp only [qD, qC, qF, qI,
+                       qe]
             congr 1
-            · dsimp only [X12]; rw [filMat_neg_comp, filMat_snd_inr]
-            · apply filMat_biprod_ext_left
-              · rw [filMat_comp_assoc, filMat_fst_inl, filMat_comp_id,
-                    filMat_add_comp, filMat_comp_assoc, filMat_comp_assoc]
-                simp only [filMat_neg_comp,
-                           filMat_snd_inl, filMat_comp_zero, filMat_neg_zero, filMat_zero_add,
-                           blockMat_snd_inl]
-              · rw [filMat_comp_assoc, filMat_fst_inr, filMat_comp_zero,
-                    filMat_add_comp, filMat_comp_assoc, filMat_comp_assoc]
-                simp only [filMat_neg_comp, filMat_comp_neg, filMat_neg_neg,
-                           filMat_snd_inr, filMat_comp_id, blockMat_snd_inr, filMat_add_right_neg]
+            · dsimp only [X12]; rw [qP, qQ]
+            · apply qH
+              · rw [qA, qR, qG,
+                    qJ, qA, qA]
+                simp only [qP,
+                           qZ, qD, qe, qF,
+                           qY]
+              · rw [qA, qL, qD,
+                    qJ, qA, qA]
+                simp only [qP, qO, qb,
+                           qQ, qG, qT, qi]
             · dsimp only [X12]
-              apply filMat_biprod_ext_right
-              · rw [filMat_comp_add, ← filMat_comp_assoc, ← filMat_comp_assoc,
-                    filMat_fst_inl, filMat_id_comp, filMat_comp_neg, filMat_comp_id,
-                    filMat_add_right_neg, filMat_fst_inr, filMat_zero_comp]
-              · rw [filMat_comp_add, ← filMat_comp_assoc, ← filMat_comp_assoc,
-                    filMat_snd_inl, filMat_zero_comp, filMat_zero_add,
-                    filMat_comp_neg, filMat_comp_id,
-                    filMat_comp_neg, filMat_snd_inr, filMat_id_comp] }
+              apply qS
+              · rw [qN, ← qA, ← qA,
+                    qR, qE, qO, qG,
+                    qi, qL, qC]
+              · rw [qN, ← qA, ← qA,
+                    qZ, qC, qF,
+                    qO, qG,
+                    qO, qQ, qE] }
       comm := ⟨by
           change FilHom.comp (FilHom.mk (FilChainMap.id _)) (FilHom.mk (X12 f)) =
                  FilHom.comp (FilHom.mk (X12 f)) (FilHom.mk (FilChainMap.id _))
-          exact congrArg FilHom.mk (filChainMap_ext (by
+          exact congrArg FilHom.mk (qB              (by
             change FilMat.comp (FilMat.id _ _) _ = FilMat.comp _ (FilMat.id _ _)
-            rw [filMat_id_comp, filMat_comp_id])),
+            rw [qE, qG])),
         by
           apply congrArg FilHom.mk
-          apply filChainMap_ext
+          apply qB
           change FilMat.comp phi.toMat (FilMat.inr k Y.deg (X.deg ++ Y.deg)) =
                  FilMat.comp (FilMat.fst k X.deg Y.deg) (FilMat.id k (X.deg ++ Y.deg))
           dsimp only [phi]
-          rw [rowMat_inr, filMat_comp_id],
+          rw [qt, qG],
         by
-          apply filHom_sound
+          apply qn
           refine ⟨X25 (FilMat.zero k Y.deg Y.deg) (FilMat.snd k X.deg Y.deg), ?_⟩
           change FilMat.add (FilMat.comp (FilMat.id k Y.deg) (FilMat.fst k Y.deg (X.deg ++ Y.deg)))
                             (FilMat.neg (FilMat.comp (FilMat.neg f.toMat) phi.toMat)) =
@@ -1845,26 +1845,26 @@ lemma fil_rot_stdTriangle {k : CRing} {X Y : FilCpx k} (f : FilChainMap X Y) :
                                     (X8 (X12 f)).diff)
           dsimp only [phi]
           dsimp only [X12]
-          rw [filMat_id_comp, filMat_neg_comp, filMat_neg_neg,
-              comp_rowMat, filMat_comp_zero, comp_rowMat, filMat_comp_zero,
-              rowMat_comp_blockMat, filMat_zero_comp, filMat_zero_comp,
-              filMat_zero_add, filMat_zero_add, filMat_snd_inr, rowMat_add]
-          apply filMat_biprod_ext_left
-          · rw [filMat_add_comp, filMat_fst_inl, rowMat_inl, filMat_add_zero, rowMat_inl,
-                filMat_zero_add]
-          · rw [filMat_add_comp, filMat_fst_inr, rowMat_inr, filMat_zero_add, rowMat_inr]
-            apply filMat_biprod_ext_left
-            · rw [filMat_comp_assoc, filMat_fst_inl, filMat_comp_id,
-                  filMat_add_comp, filMat_comp_assoc, filMat_comp_assoc,
-                  filMat_neg_comp, filMat_snd_inl, filMat_comp_zero, filMat_neg_zero, filMat_zero_add, blockMat_snd_inl]
-            · rw [filMat_comp_assoc, filMat_fst_inr, filMat_comp_zero,
-                  filMat_add_comp, filMat_comp_assoc, filMat_comp_assoc,
-                  filMat_neg_comp, filMat_snd_inr, filMat_comp_id, blockMat_snd_inr, filMat_add_left_neg]⟩ }
+          rw [qE, qP, qb,
+              zc, qD, zc, qD,
+              zE, qC, qC,
+              qF, qF, qQ, rowMat_add]
+          apply qH
+          · rw [qJ, qR, qv, qI, qv,
+                qF]
+          · rw [qJ, qL, qt, qF, qt]
+            apply qH
+            · rw [qA, qR, qG,
+                  qJ, qA, qA,
+                  qP, qZ, qD, qe, qF, qY]
+            · rw [qA, qL, qD,
+                  qJ, qA, qA,
+                  qP, qQ, qG, qT, qh]⟩ }
 
-lemma fil_tr2_forward (k : CRing) (T : Triangle (X3 k) (X4 k).F)
+lemma qy (k : CRing) (T : Triangle (X3 k) (X4 k).F)
     (hT : X9 k T) : X9 k (rotTriangle T) := by
   obtain ⟨X, Y, f, ⟨e⟩⟩ := hT
-  obtain ⟨X', Y', f', ⟨e'⟩⟩ := fil_rot_stdTriangle f
+  obtain ⟨X', Y', f', ⟨e'⟩⟩ := zU f
   exact ⟨X', Y', f', ⟨X23 e' (rotTriangleIso e)⟩⟩
 
 def fil_rot6_iso (k : CRing) (T : Triangle (X3 k) (X4 k).F) :
@@ -1878,9 +1878,9 @@ def fil_rot6_iso (k : CRing) (T : Triangle (X3 k) (X4 k).F) :
           FilHom.comp m (X17 k A).inv := fun m => by
       induction m using Quot.ind with
       | _ m =>
-        exact congrArg FilHom.mk (filChainMap_ext (by
+        exact congrArg FilHom.mk (qB              (by
           change FilMat.comp (FilMat.id k _) m.toMat = FilMat.comp m.toMat (FilMat.id k _)
-          rw [filMat_id_comp, filMat_comp_id]))
+          rw [qE, qG]))
     have hneg : ∀ {A B : FilCpx k} (m : FilHom A B),
         FilHom.shift (FilHom.neg m) = FilHom.neg (FilHom.shift m) := fun m => by
       induction m using Quot.ind with
@@ -1888,7 +1888,7 @@ def fil_rot6_iso (k : CRing) (T : Triangle (X3 k) (X4 k).F) :
     have hnn : ∀ {A B : FilCpx k} (m : FilHom A B),
         FilHom.neg (FilHom.neg m) = m := fun m => by
       induction m using Quot.ind with
-      | _ m => exact congrArg FilHom.mk (filChainMap_ext (filMat_neg_neg m.toMat))
+      | _ m => exact congrArg FilHom.mk (qB (qb m.toMat))
     refine ⟨?_, ?_, ?_⟩
     · dsimp only [rotTriangle, X20, X3, X4, X24]
       rw [hneg, hnn]
@@ -1903,10 +1903,10 @@ def fil_rot6_iso (k : CRing) (T : Triangle (X3 k) (X4 k).F) :
 lemma fil_tr2_rot (k : CRing) (T : Triangle (X3 k) (X4 k).F) :
     X9 k T ↔ X9 k (rotTriangle T) := by
   constructor
-  · exact fil_tr2_forward k T
+  · exact qy k T
   · intro h1
-    have h6 := fil_tr2_forward k _ (fil_tr2_forward k _ (fil_tr2_forward k _
-      (fil_tr2_forward k _ (fil_tr2_forward k _ h1))))
+    have h6 := qy k _ (qy k _ (qy k _
+      (qy k _ (qy k _ h1))))
     obtain ⟨X, Y, f, ⟨e⟩⟩ := h6
     exact ⟨X, Y, f, ⟨X23 e (fil_rot6_iso k T)⟩⟩
 
@@ -1931,45 +1931,45 @@ lemma fil_tr3_std {k : CRing} {X₁ Y₁ X₂ Y₂ : FilCpx k}
         (FilMat.neg (FilMat.comp f₂.toMat u.toMat))) (FilMat.comp f₂.toMat u.toMat))
         (FilMat.neg (FilMat.comp s X₁.diff)) =
         FilMat.add (FilMat.comp v.toMat f₁.toMat) (FilMat.neg (FilMat.comp s X₁.diff)) := by
-      rw [filMat_add_assoc (FilMat.comp v.toMat f₁.toMat), filMat_add_left_neg, filMat_add_zero]
+      rw [qX (FilMat.comp v.toMat f₁.toMat), qh, qI]
     have hR : FilMat.add (FilMat.add (FilMat.add (FilMat.comp Y₂.diff s) (FilMat.comp s X₁.diff))
         (FilMat.comp f₂.toMat u.toMat)) (FilMat.neg (FilMat.comp s X₁.diff)) =
         FilMat.add (FilMat.comp f₂.toMat u.toMat) (FilMat.comp Y₂.diff s) := by
-      rw [filMat_add_comm (FilMat.comp Y₂.diff s),
-          filMat_add_assoc (FilMat.comp s X₁.diff),
-          filMat_add_comm (FilMat.comp Y₂.diff s),
-          filMat_add_comm (FilMat.comp s X₁.diff),
-          filMat_add_assoc, filMat_add_right_neg, filMat_add_zero]
+      rw [qu (FilMat.comp Y₂.diff s),
+          qX (FilMat.comp s X₁.diff),
+          qu (FilMat.comp Y₂.diff s),
+          qu (FilMat.comp s X₁.diff),
+          qX, qi, qI]
     change (((FilMat.add (FilMat.comp v.toMat f₁.toMat) (FilMat.neg (FilMat.comp f₂.toMat u.toMat))).add (FilMat.comp f₂.toMat u.toMat)).add (FilMat.neg (FilMat.comp s X₁.diff))) = _ at h1
     rw [hL, hR] at h1
     exact h1.symm
   let w : FilChainMap (X8 f₁) (X8 f₂) :=
     { toMat := X11 u.toMat (FilMat.zero k Y₁.deg X₂.deg) s v.toMat
       comm := by
-        rw [blockMat_comp, blockMat_comp]
-        simp only [filMat_comp_zero, filMat_zero_comp, filMat_zero_add, filMat_add_zero,
-                   filMat_neg_comp, filMat_comp_neg]
+        rw [qM, qM]
+        simp only [qD, qC, qF, qI,
+                   qP, qO]
         congr 1
         · rw [u.comm]
-        · rw [filMat_add_comm (FilMat.neg _)]; exact hdiff
+        · rw [qu (FilMat.neg _)]; exact hdiff
         · exact v.comm }
   refine ⟨FilHom.mk w, hcomm, ?_, ?_⟩
   · apply congrArg FilHom.mk
-    apply filChainMap_ext
+    apply qB
     change FilMat.comp w.toMat (FilMat.inr k X₁.deg Y₁.deg) =
            FilMat.comp (FilMat.inr k X₂.deg Y₂.deg) v.toMat
-    apply filMat_biprod_ext_right
-    · rw [blockMat_fst_inr, ← filMat_comp_assoc, filMat_fst_inr, filMat_zero_comp]
-    · rw [blockMat_snd_inr, ← filMat_comp_assoc, filMat_snd_inr, filMat_id_comp]
+    apply qS
+    · rw [qU, ← qA, qL, qC]
+    · rw [qT, ← qA, qQ, qE]
   · apply congrArg FilHom.mk
-    apply filChainMap_ext
+    apply qB
     change FilMat.comp u.toMat (FilMat.fst k X₁.deg Y₁.deg) =
            FilMat.comp (FilMat.fst k X₂.deg Y₂.deg) w.toMat
-    apply filMat_biprod_ext_left
-    · rw [filMat_comp_assoc, filMat_fst_inl, filMat_comp_id, filMat_comp_assoc, blockMat_fst_inl]
-    · rw [filMat_comp_assoc, filMat_fst_inr, filMat_comp_zero, filMat_comp_assoc, blockMat_fst_inr]
+    apply qH
+    · rw [qA, qR, qG, qA, qW]
+    · rw [qA, qL, qD, qA, qU]
 
-lemma fil_tr3_morph (k : CRing) {T₁ T₂ : Triangle (X3 k) (X4 k).F}
+lemma zm (k : CRing) {T₁ T₂ : Triangle (X3 k) (X4 k).F}
     (h₁ : X9 k T₁) (h₂ : X9 k T₂)
     (u : (X3 k).Hom T₁.X T₂.X) (v : (X3 k).Hom T₁.Y T₂.Y)
     (hcomm : (X3 k).comp v T₁.f = (X3 k).comp T₂.f u) :
@@ -2071,35 +2071,35 @@ lemma fil_tr4_std {k : CRing} {X Y Z : FilCpx k}
     { toMat := X11 (FilMat.id k X.deg) (FilMat.zero k Y.deg X.deg)
                         (FilMat.zero k X.deg Z.deg) g.toMat
       comm := by
-        rw [blockMat_comp, blockMat_comp]
-        simp only [filMat_comp_zero, filMat_zero_comp, filMat_zero_add, filMat_add_zero,
-                   filMat_id_comp, filMat_comp_id]
+        rw [qM, qM]
+        simp only [qD, qC, qF, qI,
+                   qE, qG]
         congr 1
         exact g.comm }
   let v0 : FilChainMap (X8 (FilChainMap.comp g f)) (X8 g) :=
     { toMat := X11 f.toMat (FilMat.zero k Z.deg Y.deg)
                         (FilMat.zero k X.deg Z.deg) (FilMat.id k Z.deg)
       comm := by
-        rw [blockMat_comp, blockMat_comp]
-        simp only [filMat_comp_zero, filMat_zero_comp, filMat_zero_add, filMat_add_zero,
-                   filMat_id_comp, filMat_comp_id, filMat_neg_comp, filMat_comp_neg]
+        rw [qM, qM]
+        simp only [qD, qC, qF, qI,
+                   qE, qG, qP, qO]
         congr 1
         · exact congrArg FilMat.neg f.comm
-        · rw [filMat_neg_zero, filMat_zero_add]; rfl }
+        · rw [qe, qF]; rfl }
   let L : FilMat k (X.deg ++ Y.deg) (Y.deg ++ Z.deg) :=
     X11 (FilMat.zero k X.deg Y.deg) (FilMat.id k Y.deg)
              (FilMat.zero k X.deg Z.deg) (FilMat.zero k Y.deg Z.deg)
   let phi : FilChainMap (X8 u0) (X8 g) :=
     { toMat := X25 L v0.toMat
       comm := by
-        rw [comp_rowMat, rowMat_comp_blockMat]
+        rw [zc, zE]
         congr 1
         · dsimp only [L, u0, v0]
-          rw [blockMat_neg, blockMat_comp, blockMat_comp, blockMat_comp, blockMat_add]
-          simp only [filMat_comp_zero, filMat_zero_comp, filMat_zero_add, filMat_add_zero,
-                     filMat_id_comp, filMat_comp_id, filMat_neg_zero, filMat_neg_neg,
-                     filMat_add_left_neg]
-        · rw [filMat_comp_zero, filMat_zero_add]; exact v0.comm }
+          rw [qw, qM, qM, qM, qs]
+          simp only [qD, qC, qF, qI,
+                     qE, qG, qe, qb,
+                     qh]
+        · rw [qD, qF]; exact v0.comm }
   let P1 : FilMat k (Y.deg ++ Z.deg) (X.deg ++ Y.deg) :=
     X11 (FilMat.zero k Y.deg X.deg) (FilMat.zero k Z.deg X.deg)
              (FilMat.id k Y.deg) (FilMat.zero k Z.deg Y.deg)
@@ -2109,16 +2109,16 @@ lemma fil_tr4_std {k : CRing} {X Y Z : FilCpx k}
   let psi : FilChainMap (X8 g) (X8 u0) :=
     { toMat := X30 P1 P2
       comm := by
-        rw [blockMat_comp_colMat, colMat_comp]
+        rw [zo, colMat_comp]
         congr 1
         · dsimp only [P1]
-          rw [filMat_zero_comp, filMat_add_zero, blockMat_neg, blockMat_comp, blockMat_comp]
-          simp only [filMat_comp_zero, filMat_zero_comp, filMat_zero_add, filMat_add_zero,
-                     filMat_id_comp, filMat_comp_id, filMat_neg_zero, filMat_neg_neg]
+          rw [qC, qI, qw, qM, qM]
+          simp only [qD, qC, qF, qI,
+                     qE, qG, qe, qb]
         · dsimp only [P1, P2, u0]
-          rw [blockMat_comp, blockMat_comp, blockMat_add, blockMat_comp]
-          simp only [filMat_comp_zero, filMat_zero_comp, filMat_zero_add, filMat_add_zero,
-                     filMat_id_comp, filMat_comp_id] }
+          rw [qM, qM, qs, qM]
+          simp only [qD, qC, qF, qI,
+                     qE, qG] }
   let H : FilMat k (X.deg ++ Z.deg) (X.deg ++ Y.deg) :=
     X11 (FilMat.neg (FilMat.id k X.deg)) (FilMat.zero k Z.deg X.deg)
              (FilMat.zero k X.deg Y.deg) (FilMat.zero k Z.deg Y.deg)
@@ -2133,14 +2133,14 @@ lemma fil_tr4_std {k : CRing} {X Y Z : FilCpx k}
           inv := FilHom.mk psi
           hom_inv := by
             apply congrArg FilHom.mk
-            apply filChainMap_ext
+            apply qB
             change FilMat.comp phi.toMat psi.toMat = FilMat.id k (Y.deg ++ Z.deg)
             dsimp only [phi, psi, L, P1, P2, v0]
-            rw [rowMat_comp_colMat, blockMat_comp, blockMat_comp, blockMat_add]
-            simp only [filMat_comp_zero, filMat_zero_add, filMat_add_zero,
-                       filMat_comp_id, blockMat_id]
+            rw [zu, qM, qM, qs]
+            simp only [qD, qF, qI,
+                       qG, zQ]
           inv_hom := by
-            apply filHom_sound
+            apply qn
             refine ⟨X11 (FilMat.zero k (X.deg ++ Y.deg) (X.deg ++ Y.deg)) H
                              (FilMat.zero k (X.deg ++ Y.deg) (X.deg ++ Z.deg))
                              (FilMat.zero k (X.deg ++ Z.deg) (X.deg ++ Z.deg)), ?_⟩
@@ -2149,46 +2149,46 @@ lemma fil_tr4_std {k : CRing} {X Y Z : FilCpx k}
               FilMat.add (FilMat.comp (X8 u0).diff _)
                          (FilMat.comp _ (X8 u0).diff)
             dsimp only [psi, phi]
-            rw [colMat_comp_rowMat, ← blockMat_id (X.deg ++ Y.deg) (X.deg ++ Z.deg),
-                blockMat_neg, blockMat_add,
-                blockMat_comp (FilMat.neg (X8 f).diff),
-                blockMat_comp (FilMat.zero k (X.deg ++ Y.deg) (X.deg ++ Y.deg)),
-                blockMat_add]
-            simp only [filMat_comp_zero, filMat_zero_comp, filMat_zero_add, filMat_add_zero,
-                       filMat_neg_zero]
+            rw [colMat_comp_rowMat, ← zQ (X.deg ++ Y.deg) (X.deg ++ Z.deg),
+                qw, qs,
+                qM (FilMat.neg (X8 f).diff),
+                qM (FilMat.zero k (X.deg ++ Y.deg) (X.deg ++ Y.deg)),
+                qs]
+            simp only [qD, qC, qF, qI,
+                       qe]
             congr 1
             · dsimp only [P1, L, H, u0]
-              rw [blockMat_comp, blockMat_comp, ← blockMat_id X.deg Y.deg, blockMat_neg, blockMat_add]
-              simp only [filMat_comp_zero, filMat_zero_comp, filMat_zero_add, filMat_add_zero,
-                         filMat_comp_id, filMat_neg_zero, filMat_add_right_neg]
+              rw [qM, qM, ← zQ X.deg Y.deg, qw, qs]
+              simp only [qD, qC, qF, qI,
+                         qG, qe, qi]
             · dsimp only [P1, v0, H]
-              rw [blockMat_neg, blockMat_comp, blockMat_comp, blockMat_comp, blockMat_add]
-              simp only [filMat_comp_zero, filMat_zero_comp, filMat_add_zero,
-                         filMat_id_comp, filMat_comp_id, filMat_neg_zero, filMat_neg_neg,
-                         filMat_comp_neg, filMat_neg_comp, filMat_add_left_neg]
+              rw [qw, qM, qM, qM, qs]
+              simp only [qD, qC, qI,
+                         qE, qG, qe, qb,
+                         qO, qP, qh]
             · dsimp only [P2, L]
-              rw [blockMat_comp]
-              simp only [filMat_comp_zero, filMat_zero_comp, filMat_add_zero,
-                         blockMat_zero]
+              rw [qM]
+              simp only [qD, qC, qI,
+                         zn]
             · dsimp only [P2, v0, H, u0]
-              rw [blockMat_comp, blockMat_comp, ← blockMat_id X.deg Z.deg, blockMat_neg, blockMat_add]
-              simp only [filMat_comp_zero, filMat_zero_comp, filMat_zero_add, filMat_add_zero,
-                         filMat_id_comp, filMat_comp_id, filMat_neg_zero, filMat_add_right_neg] }
+              rw [qM, qM, ← zQ X.deg Z.deg, qw, qs]
+              simp only [qD, qC, qF, qI,
+                         qE, qG, qe, qi] }
       comm := ⟨by
           change FilHom.comp (FilHom.mk (FilChainMap.id _)) (FilHom.mk u0) =
                  FilHom.comp (FilHom.mk u0) (FilHom.mk (FilChainMap.id _))
-          exact congrArg FilHom.mk (filChainMap_ext (by
+          exact congrArg FilHom.mk (qB              (by
             change FilMat.comp (FilMat.id _ _) _ = FilMat.comp _ (FilMat.id _ _)
-            rw [filMat_id_comp, filMat_comp_id])),
+            rw [qE, qG])),
         by
           apply congrArg FilHom.mk
-          apply filChainMap_ext
+          apply qB
           change FilMat.comp phi.toMat (FilMat.inr k (X.deg ++ Y.deg) (X.deg ++ Z.deg)) =
                  FilMat.comp v0.toMat (FilMat.id k (X.deg ++ Z.deg))
           dsimp only [phi]
-          rw [rowMat_inr, filMat_comp_id],
+          rw [qt, qG],
         by
-          apply filHom_sound
+          apply qn
           let H' : FilMat k (X.deg ++ Z.deg) (X.deg ++ Y.deg) :=
             X11 (FilMat.id k X.deg) (FilMat.zero k Z.deg X.deg)
                      (FilMat.zero k X.deg Y.deg) (FilMat.zero k Z.deg Y.deg)
@@ -2203,70 +2203,70 @@ lemma fil_tr4_std {k : CRing} {X Y Z : FilCpx k}
                        (FilMat.comp (X25 (FilMat.zero k (X.deg ++ Y.deg) (X.deg ++ Y.deg)) H')
                                     (X8 u0).diff)
           have hP1 : FilMat.comp (FilMat.inr k X.deg Y.deg) (FilMat.fst k Y.deg Z.deg) = P1 := by
-            apply filMat_biprod_ext_right
-            · apply filMat_biprod_ext_left
-              · rw [← filMat_comp_assoc, filMat_fst_inr, filMat_zero_comp, filMat_zero_comp, filMat_comp_assoc,
-                    blockMat_fst_inl]
-              · rw [← filMat_comp_assoc, filMat_fst_inr, filMat_zero_comp, filMat_zero_comp, filMat_comp_assoc,
-                    blockMat_fst_inr]
-            · apply filMat_biprod_ext_left
-              · rw [← filMat_comp_assoc, filMat_snd_inr, filMat_id_comp, filMat_fst_inl,
-                    filMat_comp_assoc, blockMat_snd_inl]
-              · rw [← filMat_comp_assoc, filMat_snd_inr, filMat_id_comp, filMat_fst_inr,
-                    filMat_comp_assoc, blockMat_snd_inr]
-          rw [hP1, filMat_id_comp]
+            apply qS
+            · apply qH
+              · rw [← qA, qL, qC, qC, qA,
+                    qW]
+              · rw [← qA, qL, qC, qC, qA,
+                    qU]
+            · apply qH
+              · rw [← qA, qQ, qE, qR,
+                    qA, qY]
+              · rw [← qA, qQ, qE, qL,
+                    qA, qT]
+          rw [hP1, qE]
           dsimp only [phi]
-          rw [comp_rowMat, rowMat_neg, comp_rowMat, filMat_comp_zero, rowMat_comp_blockMat,
-              filMat_zero_comp, filMat_zero_comp, filMat_zero_add, filMat_zero_add, rowMat_add]
-          apply filMat_biprod_ext_left
-          · rw [filMat_add_comp, filMat_fst_inl, rowMat_inl, rowMat_inl, filMat_zero_add]
+          rw [zc, rowMat_neg, zc, qD, zE,
+              qC, qC, qF, qF, rowMat_add]
+          apply qH
+          · rw [qJ, qR, qv, qv, qF]
             dsimp only [P1, L, H', u0]
-            rw [← blockMat_id, blockMat_comp, blockMat_neg, blockMat_add, blockMat_comp]
-            simp only [filMat_comp_zero, filMat_zero_comp, filMat_add_zero,
-                       filMat_comp_id, filMat_neg_zero, filMat_add_right_neg]
-          · rw [filMat_add_comp, filMat_fst_inr, rowMat_inr, rowMat_inr, filMat_zero_add]
+            rw [← zQ, qM, qw, qs, qM]
+            simp only [qD, qC, qI,
+                       qG, qe, qi]
+          · rw [qJ, qL, qt, qt, qF]
             dsimp only [P1, v0, H']
-            rw [blockMat_neg, blockMat_comp, blockMat_neg, blockMat_comp, blockMat_comp,
-                blockMat_add]
-            simp only [filMat_comp_zero, filMat_zero_comp, filMat_add_zero,
-                       filMat_id_comp, filMat_comp_id, filMat_neg_zero, filMat_neg_neg,
-                       filMat_add_right_neg]⟩ }⟩⟩
+            rw [qw, qM, qw, qM, qM,
+                qs]
+            simp only [qD, qC, qI,
+                       qE, qG, qe, qb,
+                       qi]⟩ }⟩⟩
   refine ⟨FilHom.mk u0, FilHom.mk v0, hdist, ?_, ?_, ?_, ?_⟩
-  · apply congrArg FilHom.mk; apply filChainMap_ext
+  · apply congrArg FilHom.mk; apply qB
     change FilMat.comp u0.toMat (FilMat.inr k X.deg Y.deg) =
            FilMat.comp (FilMat.inr k X.deg Z.deg) g.toMat
-    apply filMat_biprod_ext_right
-    · rw [blockMat_fst_inr, ← filMat_comp_assoc, filMat_fst_inr, filMat_zero_comp]
-    · rw [blockMat_snd_inr, ← filMat_comp_assoc, filMat_snd_inr, filMat_id_comp]
-  · apply congrArg FilHom.mk; apply filChainMap_ext
+    apply qS
+    · rw [qU, ← qA, qL, qC]
+    · rw [qT, ← qA, qQ, qE]
+  · apply congrArg FilHom.mk; apply qB
     change FilMat.comp (FilMat.fst k X.deg Z.deg) u0.toMat = FilMat.fst k X.deg Y.deg
-    apply filMat_biprod_ext_left
-    · rw [filMat_comp_assoc, blockMat_fst_inl, filMat_fst_inl]
-    · rw [filMat_comp_assoc, blockMat_fst_inr, filMat_fst_inr]
-  · apply congrArg FilHom.mk; apply filChainMap_ext
+    apply qH
+    · rw [qA, qW, qR]
+    · rw [qA, qU, qL]
+  · apply congrArg FilHom.mk; apply qB
     change FilMat.comp v0.toMat (FilMat.inr k X.deg Z.deg) = FilMat.inr k Y.deg Z.deg
-    apply filMat_biprod_ext_right
-    · rw [blockMat_fst_inr, filMat_fst_inr]
-    · rw [blockMat_snd_inr, filMat_snd_inr]
-  · apply congrArg FilHom.mk; apply filChainMap_ext
+    apply qS
+    · rw [qU, qL]
+    · rw [qT, qQ]
+  · apply congrArg FilHom.mk; apply qB
     change FilMat.comp f.toMat (FilMat.fst k X.deg Z.deg) =
            FilMat.comp (FilMat.fst k Y.deg Z.deg) v0.toMat
-    apply filMat_biprod_ext_left
-    · rw [filMat_comp_assoc, filMat_fst_inl, filMat_comp_id, filMat_comp_assoc, blockMat_fst_inl]
-    · rw [filMat_comp_assoc, filMat_fst_inr, filMat_comp_zero, filMat_comp_assoc, blockMat_fst_inr]
+    apply qH
+    · rw [qA, qR, qG, qA, qW]
+    · rw [qA, qL, qD, qA, qU]
 
 -- Helper: any distinguished triangle on (X, Y, f) is isomorphic to stdTriangle f0 with isoX = id, isoY = id
 
-lemma fil_dist_iso_std {k : CRing} {X Y C : FilCpx k}
+lemma zH {k : CRing} {X Y C : FilCpx k}
     (f : FilChainMap X Y) (i : FilHom Y C) (p : FilHom C X.shift)
     (hD : X9 k ⟨X, Y, C, FilHom.mk f, i, p⟩) :
     ∃ isoC : CatIso (X3 k) (X8 f) C,
       IsTriangleMorphism (X7 f) ⟨X, Y, C, FilHom.mk f, i, p⟩
         ((X3 k).id X) ((X3 k).id Y) isoC.hom := by
   have hS : X9 k (X7 f) := ⟨X, Y, f, ⟨triangleIso_refl _⟩⟩
-  obtain ⟨w, _, hw2, hw3⟩ := fil_tr3_morph k hS hD ((X3 k).id X) ((X3 k).id Y)
+  obtain ⟨w, _, hw2, hw3⟩ := zm k hS hD ((X3 k).id X) ((X3 k).id Y)
     (by rw [(X3 k).id_comp, (X3 k).comp_id])
-  obtain ⟨w', _, hw2', hw3'⟩ := fil_tr3_morph k hD hS ((X3 k).id X) ((X3 k).id Y)
+  obtain ⟨w', _, hw2', hw3'⟩ := zm k hD hS ((X3 k).id X) ((X3 k).id Y)
     (by rw [(X3 k).id_comp, (X3 k).comp_id])
   -- Actually we can directly transport via an iso of cones from TR3? No, w' ∘ w need not be id!
   -- Wait: use e : TriangleIso (stdTriangle f0) ⟨X, Y, C, f, i, p⟩ directly!
@@ -2312,19 +2312,19 @@ lemma fil_dist_iso_std {k : CRing} {X Y C : FilCpx k}
     let d := (X3 k).add m ((X3 k).neg ((X3 k).id (X8 g)))
     have hd_inr : (X3 k).comp d (X7 g).g = (X3 k).zero := by
       rw [show d = (X3 k).add m ((X3 k).neg ((X3 k).id (X8 g))) from rfl]
-      rw [(X3 k).add_comp, hm2, (X3 k).comp_id, addCat_neg_comp, (X3 k).id_comp, addCat_add_right_neg]
+      rw [(X3 k).add_comp, hm2, (X3 k).comp_id, qo, (X3 k).id_comp, qd]
     have hfst_d : (X3 k).comp (X7 g).h d = (X3 k).zero := by
       rw [show d = (X3 k).add m ((X3 k).neg ((X3 k).id (X8 g))) from rfl]
       rw [(X3 k).comp_add, ← hm3, (X4 k).F.map_id, (X3 k).id_comp,
-          addCat_comp_neg, (X3 k).comp_id, addCat_add_right_neg]
+          qr, (X3 k).comp_id, qd]
     have hrot1 : X9 k (rotTriangle (X7 g)) :=
-      fil_rot_stdTriangle g
+      zU g
     -- rot^2 (C, C, 0, id, 0, 0) = (0, C.shift, C.shift, 0, -id, 0).
     -- Apply to (stdCone g).shift so its shift is (stdCone g).shift.shift ≅ stdCone g!
     have hrot2s : X9 k
         (rotTriangle (rotTriangle ⟨(X8 g).shift, (X8 g).shift, FilCpx.zeroObj k,
           (X3 k).id (X8 g).shift, (X3 k).zero, (X3 k).zero⟩)) :=
-      fil_tr2_forward k _ (fil_tr2_forward k _ (fil_tr1_id k (X8 g).shift))
+      qy k _ (qy k _ (fil_tr1_id k (X8 g).shift))
     let isoSS := X17 k (X8 g)
     let T0 : Triangle (X3 k) (X4 k).F :=
       rotTriangle (rotTriangle ⟨(X8 g).shift, (X8 g).shift, FilCpx.zeroObj k,
@@ -2335,7 +2335,7 @@ lemma fil_dist_iso_std {k : CRing} {X Y C : FilCpx k}
         (X3 k).comp ((X3 k).zero (X := FilCpx.zeroObj k) (Y := (X8 g).shift.shift))
           ((X3 k).zero (X := B) (Y := FilCpx.zeroObj k))
       rw [(X3 k).comp_assoc, hd_inr, (X3 k).comp_zero, (X3 k).comp_zero]
-    obtain ⟨w, _, hw2, _⟩ := fil_tr3_morph k hrot1 hrot2s
+    obtain ⟨w, _, hw2, _⟩ := zm k hrot1 hrot2s
       ((X3 k).zero (X := B) (Y := FilCpx.zeroObj k))
       ((X3 k).comp isoSS.hom d) hcomm_d
     let w0 : FilHom A.shift (X8 g).shift.shift := w
@@ -2346,18 +2346,18 @@ lemma fil_dist_iso_std {k : CRing} {X Y C : FilCpx k}
         have hw2' : (X3 k).comp w0 (X7 g).h =
             (X3 k).comp ((X3 k).neg ((X4 k).F.map ((X3 k).id (X8 g).shift)))
                      ((X3 k).comp isoSS.hom d) := hw2
-        rw [(X4 k).F.map_id, addCat_neg_comp, (X3 k).id_comp] at hw2'
+        rw [(X4 k).F.map_id, qo, (X3 k).id_comp] at hw2'
         exact hw2'
       calc d = (X3 k).comp ((X3 k).id (X8 g)) d := ((X3 k).id_comp d).symm
         _ = (X3 k).comp ((X3 k).comp isoSS.inv isoSS.hom) d := by rw [isoSS.inv_hom]
         _ = (X3 k).comp isoSS.inv ((X3 k).comp isoSS.hom d) := (X3 k).comp_assoc _ _ _
         _ = (X3 k).neg ((X3 k).comp isoSS.inv ((X3 k).neg ((X3 k).comp isoSS.hom d))) := by
-              rw [addCat_comp_neg, addCat_neg_neg]
+              rw [qr, zJ]
         _ = (X3 k).neg ((X3 k).comp isoSS.inv ((X3 k).comp w0 (X7 g).h)) := by
               rw [h1]
         _ = (X3 k).comp h (X7 g).h := by
               change _ = (X3 k).comp ((X3 k).neg ((X3 k).comp isoSS.inv w0)) (X7 g).h
-              rw [addCat_neg_comp, (X3 k).comp_assoc]
+              rw [qo, (X3 k).comp_assoc]
     have hd2 : (X3 k).comp d d = (X3 k).zero := by
       calc (X3 k).comp d d
           = (X3 k).comp ((X3 k).comp h (X7 g).h) d := by rw [← hd_fact]
@@ -2365,14 +2365,14 @@ lemma fil_dist_iso_std {k : CRing} {X Y C : FilCpx k}
         _ = (X3 k).zero := by rw [hfst_d, (X3 k).comp_zero]
     have hm_eq : m = (X3 k).add ((X3 k).id (X8 g)) d := by
       rw [show d = (X3 k).add m ((X3 k).neg ((X3 k).id (X8 g))) from rfl]
-      rw [(X3 k).add_comm ((X3 k).id _), (X3 k).add_assoc, (X3 k).add_left_neg, addCat_add_zero]
+      rw [(X3 k).add_comm ((X3 k).id _), (X3 k).add_assoc, (X3 k).add_left_neg, qz]
     refine ⟨(X3 k).add ((X3 k).id (X8 g)) ((X3 k).neg d), ?_, ?_⟩
     · rw [hm_eq, (X3 k).add_comp, (X3 k).comp_add, (X3 k).comp_add, (X3 k).id_comp, (X3 k).comp_id,
-          addCat_comp_neg, (X3 k).id_comp, addCat_comp_neg, hd2, addCat_neg_zero,
-          addCat_add_zero, (X3 k).add_assoc, (X3 k).add_left_neg, addCat_add_zero]
-    · rw [hm_eq, (X3 k).add_comp, (X3 k).id_comp, addCat_neg_comp,
-          (X3 k).comp_add, (X3 k).comp_id, hd2, addCat_add_zero,
-          (X3 k).add_assoc, addCat_add_right_neg, addCat_add_zero]
+          qr, (X3 k).id_comp, qr, hd2, zp,
+          qz, (X3 k).add_assoc, (X3 k).add_left_neg, qz]
+    · rw [hm_eq, (X3 k).add_comp, (X3 k).id_comp, qo,
+          (X3 k).comp_add, (X3 k).comp_id, hd2, qz,
+          (X3 k).add_assoc, qd, qz]
   have hcomp_morph : IsTriangleMorphism (X7 f) (X7 f)
       ((X3 k).id X) ((X3 k).id Y) ((X3 k).comp w' w) := by
     refine ⟨by rw [(X3 k).id_comp, (X3 k).comp_id], ?_, ?_⟩
@@ -2471,9 +2471,9 @@ lemma fil_tr4_octahedral (k : CRing) {X Y Z Cf Cg Cgf : FilCpx k}
       FilHom.comp (FilHom.shift f) pgf = FilHom.comp pg v := by
   induction f using Quot.ind with | _ f =>
   induction g using Quot.ind with | _ g =>
-  obtain ⟨eF, _, heF2, heF3⟩ := fil_dist_iso_std f if_ pf hf
-  obtain ⟨eG, _, heG2, heG3⟩ := fil_dist_iso_std g ig pg hg
-  obtain ⟨eGF, _, heGF2, heGF3⟩ := fil_dist_iso_std (FilChainMap.comp g f) igf pgf hgf
+  obtain ⟨eF, _, heF2, heF3⟩ := zH f if_ pf hf
+  obtain ⟨eG, _, heG2, heG3⟩ := zH g ig pg hg
+  obtain ⟨eGF, _, heGF2, heGF3⟩ := zH (FilChainMap.comp g f) igf pgf hgf
   obtain ⟨u0, v0, hD0, h1, h2, h3, h4⟩ := fil_tr4_std f g
   change (X3 k).comp u0 (FilHom.mk (X12 f)) = (X3 k).comp (FilHom.mk (X12 (FilChainMap.comp g f))) (FilHom.mk g) at h1
   change (X3 k).comp (FilHom.mk (X18 (FilChainMap.comp g f))) u0 = FilHom.mk (X18 f) at h2
@@ -2555,7 +2555,7 @@ abbrev filTriCat (k : CRing) : TriangulatedCat where
       exact ⟨X8 f, FilHom.mk (X12 f), FilHom.mk (X18 f),
              ⟨_, _, f, ⟨triangleIso_refl _⟩⟩⟩
   tr2_rot := fil_tr2_rot k
-  tr3_morph := fil_tr3_morph k
+  tr3_morph := zm k
   tr4_octahedral := fil_tr4_octahedral k
 
 
@@ -2569,13 +2569,13 @@ def FilMat.eqDeg {k : CRing} {X Y : List Int} (h : X = Y) : FilMat k X Y := by
   subst h
   exact FilMat.id k X
 
-lemma filMat_eqDeg_comp {k : CRing} {X Y Z : List Int} (h1 : X = Y) (h2 : Y = Z) :
+lemma ql {k : CRing} {X Y Z : List Int} (h1 : X = Y) (h2 : Y = Z) :
     FilMat.comp (FilMat.eqDeg (k := k) h2) (FilMat.eqDeg (k := k) h1) =
       FilMat.eqDeg (k := k) (h1.trans h2) := by
   subst h1; subst h2
-  exact filMat_id_comp _
+  exact qE _
 
-lemma filMat_eqDeg_refl {k : CRing} (X : List Int) :
+lemma qg {k : CRing} (X : List Int) :
     FilMat.eqDeg (k := k) (rfl : X = X) = FilMat.id k X := rfl
 
 -- Degree-shifting on FilMat and FilCpx
@@ -2594,45 +2594,45 @@ def FilMat.shiftDeg {k : CRing} {X Y : List Int} (d : Int) (f : FilMat k X Y) :
 
 lemma filMat_shiftDeg_id {k : CRing} (d : Int) (X : List Int) :
     FilMat.shiftDeg d (FilMat.id k X) = FilMat.id k (X.map (· + d)) := by
-  apply filMat_ext; intro i j; rfl
+  apply qK; intro i j; rfl
 
-lemma filMat_shiftDeg_zero {k : CRing} (d : Int) (X Y : List Int) :
+lemma zO {k : CRing} (d : Int) (X Y : List Int) :
     FilMat.shiftDeg d (FilMat.zero k X Y) = FilMat.zero k (X.map (· + d)) (Y.map (· + d)) := by
-  apply filMat_ext; intro i j; rfl
+  apply qK; intro i j; rfl
 
-lemma filMat_shiftDeg_add {k : CRing} {X Y : List Int} (d : Int) (f g : FilMat k X Y) :
+lemma zG {k : CRing} {X Y : List Int} (d : Int) (f g : FilMat k X Y) :
     FilMat.shiftDeg d (FilMat.add f g) = FilMat.add (FilMat.shiftDeg d f) (FilMat.shiftDeg d g) := by
-  apply filMat_ext; intro i j; rfl
+  apply qK; intro i j; rfl
 
-lemma filMat_shiftDeg_neg {k : CRing} {X Y : List Int} (d : Int) (f : FilMat k X Y) :
+lemma zF {k : CRing} {X Y : List Int} (d : Int) (f : FilMat k X Y) :
     FilMat.shiftDeg d (FilMat.neg f) = FilMat.neg (FilMat.shiftDeg d f) := by
-  apply filMat_ext; intro i j; rfl
+  apply qK; intro i j; rfl
 
-lemma finSum_cast_eq {k : CRing} {m n : Nat} (h : m = n) (f : Fin n → k.Carrier) :
+lemma zM {k : CRing} {m n : Nat} (h : m = n) (f : Fin n → k.Carrier) :
     X10 k (fun i : Fin m => f (Fin.cast h i)) = X10 k f := by
   subst h; rfl
 
-lemma filMat_shiftDeg_comp {k : CRing} {X Y Z : List Int} (d : Int)
+lemma qp {k : CRing} {X Y Z : List Int} (d : Int)
     (g : FilMat k Y Z) (f : FilMat k X Y) :
     FilMat.shiftDeg d (FilMat.comp g f) = FilMat.comp (FilMat.shiftDeg d g) (FilMat.shiftDeg d f) := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r : Fin Y.length =>
       k.mul (g.entry (Fin.cast (List.length_map ..) i) r)
             (f.entry r (Fin.cast (List.length_map ..) j))) =
     X10 k (fun r : Fin (Y.map (· + d)).length =>
       k.mul (g.entry (Fin.cast (List.length_map ..) i) (Fin.cast (List.length_map ..) r))
             (f.entry (Fin.cast (List.length_map ..) r) (Fin.cast (List.length_map ..) j)))
-  exact (finSum_cast_eq (List.length_map ..) _).symm
+  exact (zM (List.length_map ..) _).symm
 
 abbrev FilCpx.shiftFil {k : CRing} (d : Int) (X : FilCpx k) : FilCpx k where
   deg := X.deg.map (· + d)
   diff := FilMat.shiftDeg d X.diff
-  diff_sq := by rw [← filMat_shiftDeg_comp, X.diff_sq, filMat_shiftDeg_zero]
+  diff_sq := by rw [← qp, X.diff_sq, zO]
 
 def FilChainMap.shiftFil {k : CRing} {X Y : FilCpx k} (d : Int) (f : FilChainMap X Y) :
     FilChainMap (X.shiftFil d) (Y.shiftFil d) where
   toMat := FilMat.shiftDeg d f.toMat
-  comm := by rw [← filMat_shiftDeg_comp, f.comm, filMat_shiftDeg_comp]
+  comm := by rw [← qp, f.comm, qp]
 
 lemma chainHomotopy_shiftFil {k : CRing} {X Y : FilCpx k} (d : Int)
     {f g : FilChainMap X Y} (h : X13 f g) :
@@ -2642,38 +2642,38 @@ lemma chainHomotopy_shiftFil {k : CRing} {X Y : FilCpx k} (d : Int)
   change FilMat.add (FilMat.shiftDeg d f.toMat) (FilMat.neg (FilMat.shiftDeg d g.toMat)) =
     FilMat.add (FilMat.comp (FilMat.shiftDeg d Y.diff) (FilMat.shiftDeg d s))
                (FilMat.comp (FilMat.shiftDeg d s) (FilMat.shiftDeg d X.diff))
-  rw [← filMat_shiftDeg_neg, ← filMat_shiftDeg_add, hs,
-      filMat_shiftDeg_add, filMat_shiftDeg_comp, filMat_shiftDeg_comp]
+  rw [← zF, ← zG, hs,
+      zG, qp, qp]
 
 def FilHom.shiftFil {k : CRing} {X Y : FilCpx k} (d : Int) :
     FilHom X Y → FilHom (X.shiftFil d) (Y.shiftFil d) :=
   Quot.lift (fun f => FilHom.mk (f.shiftFil d))
-    (fun _ _ h => filHom_sound (chainHomotopy_shiftFil d h))
+    (fun _ _ h => qn (chainHomotopy_shiftFil d h))
 
 abbrev X6 (k : CRing) (d : Int) : AdditiveFunctor (X3 k) (X3 k) where
   obj := FilCpx.shiftFil d
   map := FilHom.shiftFil d
-  map_id X := congrArg FilHom.mk (filChainMap_ext (filMat_shiftDeg_id d X.deg))
+  map_id X := congrArg FilHom.mk (qB (filMat_shiftDeg_id d X.deg))
   map_comp g f := by
     induction g using Quot.ind with | _ g =>
     induction f using Quot.ind with | _ f =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_shiftDeg_comp d g.toMat f.toMat))
+      exact congrArg FilHom.mk (qB (qp d g.toMat f.toMat))
   map_add f g := by
     induction f using Quot.ind with | _ f =>
     induction g using Quot.ind with | _ g =>
-      exact congrArg FilHom.mk (filChainMap_ext (filMat_shiftDeg_add d f.toMat g.toMat))
-  map_zero := congrArg FilHom.mk (filChainMap_ext (filMat_shiftDeg_zero d _ _))
+      exact congrArg FilHom.mk (qB (zG d f.toMat g.toMat))
+  map_zero := congrArg FilHom.mk (qB (zO d _ _))
 
 -- Natural iso between shiftFil d1 (shiftFil d2 X) and shiftFil (d1 + d2) X, and shiftFil 0 X ≅ X
 
-lemma list_map_add_add (L : List Int) (d1 d2 : Int) :
+lemma zl (L : List Int) (d1 d2 : Int) :
     (L.map (· + d2)).map (· + d1) = L.map (· + (d2 + d1)) := by
   induction L with
   | nil => rfl
   | cons x xs ih =>
     simp only [List.map_cons, ih, Int.add_assoc]
 
-lemma list_map_add_zero (L : List Int) : L.map (· + (0 : Int)) = L := by
+lemma ze                (L : List Int) : L.map (· + (0 : Int)) = L := by
   induction L with
   | nil => rfl
   | cons x xs ih =>
@@ -2684,75 +2684,75 @@ lemma filMat_eqDeg_entry {k : CRing} {X Y : List Int} (h : X = Y)
     (FilMat.eqDeg (k := k) h).entry i j = if i.val = j.val then k.one else k.zero := by
   subst h; rfl
 
-lemma filMat_eqDeg_comp_left {k : CRing} {X Y Z : List Int} (h : Y = Z) (f : FilMat k X Y)
+lemma qa {k : CRing} {X Y Z : List Int} (h : Y = Z) (f : FilMat k X Y)
     (i : Fin Z.length) (j : Fin X.length) :
     (FilMat.comp (FilMat.eqDeg (k := k) h) f).entry i j = f.entry (Fin.cast (congrArg List.length h.symm) i) j := by
   subst h
-  rw [filMat_eqDeg_refl, filMat_id_comp]
+  rw [qg, qE]
   rfl
 
-lemma filMat_eqDeg_comp_right {k : CRing} {X Y Z : List Int} (h : X = Y) (f : FilMat k Y Z)
+lemma qV {k : CRing} {X Y Z : List Int} (h : X = Y) (f : FilMat k Y Z)
     (i : Fin Z.length) (j : Fin X.length) :
     (FilMat.comp f (FilMat.eqDeg (k := k) h)).entry i j = f.entry i (Fin.cast (congrArg List.length h) j) := by
   subst h
-  rw [filMat_eqDeg_refl, filMat_comp_id]
+  rw [qg, qG]
   rfl
 
 def filShiftFilAddIso (k : CRing) (d1 d2 : Int) (X : FilCpx k) :
     CatIso (X3 k) ((X.shiftFil d2).shiftFil d1) (X.shiftFil (d2 + d1)) where
-  hom := FilHom.mk ⟨FilMat.eqDeg (list_map_add_add X.deg d1 d2), by
-    apply filMat_ext; intro i j
-    rw [filMat_eqDeg_comp_right, filMat_eqDeg_comp_left]
+  hom := FilHom.mk ⟨FilMat.eqDeg (zl               X.deg d1 d2), by
+    apply qK; intro i j
+    rw [qV, qa]
     rfl⟩
-  inv := FilHom.mk ⟨FilMat.eqDeg (list_map_add_add X.deg d1 d2).symm, by
-    apply filMat_ext; intro i j
-    rw [filMat_eqDeg_comp_right, filMat_eqDeg_comp_left]
+  inv := FilHom.mk ⟨FilMat.eqDeg (zl               X.deg d1 d2).symm, by
+    apply qK; intro i j
+    rw [qV, qa]
     rfl⟩
-  hom_inv := congrArg FilHom.mk (filChainMap_ext (by
+  hom_inv := congrArg FilHom.mk (qB              (by
     change FilMat.comp (FilMat.eqDeg _) (FilMat.eqDeg _) = _
-    rw [filMat_eqDeg_comp, filMat_eqDeg_refl]; rfl))
-  inv_hom := congrArg FilHom.mk (filChainMap_ext (by
+    rw [ql, qg]; rfl))
+  inv_hom := congrArg FilHom.mk (qB              (by
     change FilMat.comp (FilMat.eqDeg _) (FilMat.eqDeg _) = _
-    rw [filMat_eqDeg_comp, filMat_eqDeg_refl]; rfl))
+    rw [ql, qg]; rfl))
 
-def filShiftFilZeroIso (k : CRing) (X : FilCpx k) :
+def zv (k : CRing) (X : FilCpx k) :
     CatIso (X3 k) (X.shiftFil 0) X where
-  hom := FilHom.mk ⟨FilMat.eqDeg (list_map_add_zero X.deg), by
-    apply filMat_ext; intro i j
-    rw [filMat_eqDeg_comp_right, filMat_eqDeg_comp_left]
+  hom := FilHom.mk ⟨FilMat.eqDeg (ze                X.deg), by
+    apply qK; intro i j
+    rw [qV, qa]
     rfl⟩
-  inv := FilHom.mk ⟨FilMat.eqDeg (list_map_add_zero X.deg).symm, by
-    apply filMat_ext; intro i j
-    rw [filMat_eqDeg_comp_right, filMat_eqDeg_comp_left]
+  inv := FilHom.mk ⟨FilMat.eqDeg (ze                X.deg).symm, by
+    apply qK; intro i j
+    rw [qV, qa]
     rfl⟩
-  hom_inv := congrArg FilHom.mk (filChainMap_ext (by
+  hom_inv := congrArg FilHom.mk (qB              (by
     change FilMat.comp (FilMat.eqDeg _) (FilMat.eqDeg _) = _
-    rw [filMat_eqDeg_comp, filMat_eqDeg_refl]; rfl))
-  inv_hom := congrArg FilHom.mk (filChainMap_ext (by
+    rw [ql, qg]; rfl))
+  inv_hom := congrArg FilHom.mk (qB              (by
     change FilMat.comp (FilMat.eqDeg _) (FilMat.eqDeg _) = _
-    rw [filMat_eqDeg_comp, filMat_eqDeg_refl]; rfl))
+    rw [ql, qg]; rfl))
 
-lemma list_map_cancel (L : List Int) (d1 d2 : Int) (h : d2 + d1 = 0) :
+lemma qq (L : List Int) (d1 d2 : Int) (h : d2 + d1 = 0) :
     (L.map (· + d2)).map (· + d1) = L := by
-  rw [list_map_add_add, h]
-  exact list_map_add_zero L
+  rw [zl, h]
+  exact ze L
 
 def X21 (k : CRing) (d1 d2 : Int) (h : d2 + d1 = 0) (X : FilCpx k) :
     CatIso (X3 k) ((X.shiftFil d2).shiftFil d1) X where
-  hom := FilHom.mk ⟨FilMat.eqDeg (list_map_cancel X.deg d1 d2 h), by
-    apply filMat_ext; intro i j
-    rw [filMat_eqDeg_comp_right, filMat_eqDeg_comp_left]
+  hom := FilHom.mk ⟨FilMat.eqDeg (qq              X.deg d1 d2 h), by
+    apply qK; intro i j
+    rw [qV, qa]
     rfl⟩
-  inv := FilHom.mk ⟨FilMat.eqDeg (list_map_cancel X.deg d1 d2 h).symm, by
-    apply filMat_ext; intro i j
-    rw [filMat_eqDeg_comp_right, filMat_eqDeg_comp_left]
+  inv := FilHom.mk ⟨FilMat.eqDeg (qq              X.deg d1 d2 h).symm, by
+    apply qK; intro i j
+    rw [qV, qa]
     rfl⟩
-  hom_inv := congrArg FilHom.mk (filChainMap_ext (by
+  hom_inv := congrArg FilHom.mk (qB              (by
     change FilMat.comp (FilMat.eqDeg _) (FilMat.eqDeg _) = _
-    rw [filMat_eqDeg_comp, filMat_eqDeg_refl]; rfl))
-  inv_hom := congrArg FilHom.mk (filChainMap_ext (by
+    rw [ql, qg]; rfl))
+  inv_hom := congrArg FilHom.mk (qB              (by
     change FilMat.comp (FilMat.eqDeg _) (FilMat.eqDeg _) = _
-    rw [filMat_eqDeg_comp, filMat_eqDeg_refl]; rfl))
+    rw [ql, qg]; rfl))
 
 abbrev X5 (k : CRing) : AddAutoEquiv (X3 k) where
   F := X6 k 1
@@ -2763,24 +2763,24 @@ abbrev X5 (k : CRing) : AddAutoEquiv (X3 k) where
           naturality := fun f => by
             induction f using Quot.ind with
             | _ f =>
-              apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro i j
+              apply congrArg FilHom.mk; apply qB; apply qK; intro i j
               dsimp only [AdditiveFunctor.id, AdditiveFunctor.comp, X6] at i j ⊢
               change (FilMat.comp (FilMat.shiftDeg (-1) (FilMat.shiftDeg 1 f.toMat))
-                        (FilMat.eqDeg (list_map_cancel _ (-1) 1 rfl).symm)).entry i j =
-                     (FilMat.comp (FilMat.eqDeg (list_map_cancel _ (-1) 1 rfl).symm) f.toMat).entry i j
-              rw [filMat_eqDeg_comp_right, filMat_eqDeg_comp_left]
+                        (FilMat.eqDeg (qq _ (-1) 1 rfl).symm)).entry i j =
+                     (FilMat.comp (FilMat.eqDeg (qq _ (-1) 1 rfl).symm) f.toMat).entry i j
+              rw [qV, qa]
               rfl }
       invTrans :=
         { app := fun X => (X21 k (-1) 1 rfl X).hom
           naturality := fun f => by
             induction f using Quot.ind with
             | _ f =>
-              apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro i j
+              apply congrArg FilHom.mk; apply qB; apply qK; intro i j
               dsimp only [AdditiveFunctor.id, AdditiveFunctor.comp, X6] at i j ⊢
-              change (FilMat.comp f.toMat (FilMat.eqDeg (list_map_cancel _ (-1) 1 rfl))).entry i j =
-                     (FilMat.comp (FilMat.eqDeg (list_map_cancel _ (-1) 1 rfl))
+              change (FilMat.comp f.toMat (FilMat.eqDeg (qq _ (-1) 1 rfl))).entry i j =
+                     (FilMat.comp (FilMat.eqDeg (qq _ (-1) 1 rfl))
                         (FilMat.shiftDeg (-1) (FilMat.shiftDeg 1 f.toMat))).entry i j
-              rw [filMat_eqDeg_comp_right, filMat_eqDeg_comp_left]
+              rw [qV, qa]
               rfl }
       hom_inv := fun X => (X21 k (-1) 1 rfl X).inv_hom
       inv_hom := fun X => (X21 k (-1) 1 rfl X).hom_inv }
@@ -2790,24 +2790,24 @@ abbrev X5 (k : CRing) : AddAutoEquiv (X3 k) where
           naturality := fun f => by
             induction f using Quot.ind with
             | _ f =>
-              apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro i j
+              apply congrArg FilHom.mk; apply qB; apply qK; intro i j
               dsimp only [AdditiveFunctor.id, AdditiveFunctor.comp, X6] at i j ⊢
-              change (FilMat.comp f.toMat (FilMat.eqDeg (list_map_cancel _ 1 (-1) rfl))).entry i j =
-                     (FilMat.comp (FilMat.eqDeg (list_map_cancel _ 1 (-1) rfl))
+              change (FilMat.comp f.toMat (FilMat.eqDeg (qq _ 1 (-1) rfl))).entry i j =
+                     (FilMat.comp (FilMat.eqDeg (qq _ 1 (-1) rfl))
                         (FilMat.shiftDeg 1 (FilMat.shiftDeg (-1) f.toMat))).entry i j
-              rw [filMat_eqDeg_comp_right, filMat_eqDeg_comp_left]
+              rw [qV, qa]
               rfl }
       invTrans :=
         { app := fun X => (X21 k 1 (-1) rfl X).inv
           naturality := fun f => by
             induction f using Quot.ind with
             | _ f =>
-              apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro i j
+              apply congrArg FilHom.mk; apply qB; apply qK; intro i j
               dsimp only [AdditiveFunctor.id, AdditiveFunctor.comp, X6] at i j ⊢
               change (FilMat.comp (FilMat.shiftDeg 1 (FilMat.shiftDeg (-1) f.toMat))
-                        (FilMat.eqDeg (list_map_cancel _ 1 (-1) rfl).symm)).entry i j =
-                     (FilMat.comp (FilMat.eqDeg (list_map_cancel _ 1 (-1) rfl).symm) f.toMat).entry i j
-              rw [filMat_eqDeg_comp_right, filMat_eqDeg_comp_left]
+                        (FilMat.eqDeg (qq _ 1 (-1) rfl).symm)).entry i j =
+                     (FilMat.comp (FilMat.eqDeg (qq _ 1 (-1) rfl).symm) f.toMat).entry i j
+              rw [qV, qa]
               rfl }
       hom_inv := fun X => (X21 k 1 (-1) rfl X).hom_inv
       inv_hom := fun X => (X21 k 1 (-1) rfl X).inv_hom }
@@ -2821,26 +2821,26 @@ def X27 (k : CRing) :
     { app := fun X => FilHom.mk ⟨FilMat.id k (X.deg.map (· + 1)), by
         change FilMat.comp (FilMat.neg (FilMat.shiftDeg 1 X.diff)) (FilMat.id k _) =
                FilMat.comp (FilMat.id k _) (FilMat.shiftDeg 1 (FilMat.neg X.diff))
-        rw [filMat_comp_id, filMat_id_comp, filMat_shiftDeg_neg]⟩
+        rw [qG, qE, zF]⟩
       naturality := fun f => by
         induction f using Quot.ind with
-        | _ f => exact congrArg FilHom.mk (filChainMap_ext (by
+        | _ f => exact congrArg FilHom.mk (qB              (by
             change FilMat.comp (FilMat.shiftDeg 1 f.toMat) (FilMat.id k _) =
                    FilMat.comp (FilMat.id k _) (FilMat.shiftDeg 1 f.toMat)
-            rw [filMat_comp_id, filMat_id_comp])) }
+            rw [qG, qE])) }
   invTrans :=
     { app := fun X => FilHom.mk ⟨FilMat.id k (X.deg.map (· + 1)), by
         change FilMat.comp (FilMat.shiftDeg 1 (FilMat.neg X.diff)) (FilMat.id k _) =
                FilMat.comp (FilMat.id k _) (FilMat.neg (FilMat.shiftDeg 1 X.diff))
-        rw [filMat_comp_id, filMat_id_comp, filMat_shiftDeg_neg]⟩
+        rw [qG, qE, zF]⟩
       naturality := fun f => by
         induction f using Quot.ind with
-        | _ f => exact congrArg FilHom.mk (filChainMap_ext (by
+        | _ f => exact congrArg FilHom.mk (qB              (by
             change FilMat.comp (FilMat.shiftDeg 1 f.toMat) (FilMat.id k _) =
                    FilMat.comp (FilMat.id k _) (FilMat.shiftDeg 1 f.toMat)
-            rw [filMat_comp_id, filMat_id_comp])) }
-  hom_inv := fun X => congrArg FilHom.mk (filChainMap_ext (filMat_id_comp _))
-  inv_hom := fun X => congrArg FilHom.mk (filChainMap_ext (filMat_id_comp _))
+            rw [qG, qE])) }
+  hom_inv := fun X => congrArg FilHom.mk (qB (qE _))
+  inv_hom := fun X => congrArg FilHom.mk (qB (qE _))
 
 -- s preserves distinguished triangles
 
@@ -2856,19 +2856,19 @@ lemma fil_s_dist (k : CRing) (T : Triangle (X3 k) (X4 k).F)
     (List.map_append ..).symm
   have hInl : FilMat.comp (FilMat.eqDeg hApp) (FilMat.inl k (X.deg.map (· + 1)) (Y.deg.map (· + 1))) =
       FilMat.shiftDeg 1 (FilMat.inl k X.deg Y.deg) := by
-    apply filMat_ext; intro a b; rw [filMat_eqDeg_comp_left]; rfl
+    apply qK; intro a b; rw [qa]; rfl
   have hInr : FilMat.comp (FilMat.eqDeg hApp) (FilMat.inr k (X.deg.map (· + 1)) (Y.deg.map (· + 1))) =
       FilMat.shiftDeg 1 (FilMat.inr k X.deg Y.deg) := by
-    apply filMat_ext; intro a b; rw [filMat_eqDeg_comp_left]
+    apply qK; intro a b; rw [qa]
     change (if a.val = (X.deg.map (· + 1)).length + b.val then k.one else k.zero) =
            (if a.val = X.deg.length + b.val then k.one else k.zero)
     exact congrArg (fun n => if a.val = n + b.val then k.one else k.zero) (List.length_map ..)
   have hFst : FilMat.comp (FilMat.fst k (X.deg.map (· + 1)) (Y.deg.map (· + 1))) (FilMat.eqDeg hApp.symm) =
       FilMat.shiftDeg 1 (FilMat.fst k X.deg Y.deg) := by
-    apply filMat_ext; intro a b; rw [filMat_eqDeg_comp_right]; rfl
+    apply qK; intro a b; rw [qV]; rfl
   have hSnd : FilMat.comp (FilMat.snd k (X.deg.map (· + 1)) (Y.deg.map (· + 1))) (FilMat.eqDeg hApp.symm) =
       FilMat.shiftDeg 1 (FilMat.snd k X.deg Y.deg) := by
-    apply filMat_ext; intro a b; rw [filMat_eqDeg_comp_right]
+    apply qK; intro a b; rw [qV]
     change (if (X.deg.map (· + 1)).length + a.val = b.val then k.one else k.zero) =
            (if X.deg.length + a.val = b.val then k.one else k.zero)
     exact congrArg (fun n => if n + a.val = b.val then k.one else k.zero) (List.length_map ..)
@@ -2881,21 +2881,21 @@ lemma fil_s_dist (k : CRing) (T : Triangle (X3 k) (X4 k).F)
                (FilMat.zero k (Y.deg.map (· + 1)) (X.deg.map (· + 1)))
                (FilMat.shiftDeg 1 f.toMat) (FilMat.shiftDeg 1 Y.diff)) (FilMat.eqDeg hApp.symm))
     unfold X11
-    simp only [filMat_shiftDeg_add, filMat_shiftDeg_comp, filMat_shiftDeg_neg, filMat_shiftDeg_zero,
+    simp only [zG, qp, zF, zO,
                ← hInl, ← hInr, ← hFst, ← hSnd,
-               filMat_comp_add, filMat_add_comp, filMat_comp_assoc]
+               qN, qJ, qA]
   let hConeIso : CatIso (X3 k) (X8 (f.shiftFil 1)) ((X8 f).shiftFil 1) :=
     { hom := FilHom.mk ⟨FilMat.eqDeg hApp, by
-        rw [hBlock, filMat_comp_assoc, filMat_comp_assoc, filMat_eqDeg_comp, filMat_eqDeg_refl,
-            filMat_comp_id]⟩
+        rw [hBlock, qA, qA, ql, qg,
+            qG]⟩
       inv := FilHom.mk ⟨FilMat.eqDeg hApp.symm, by
-        rw [hBlock, ← filMat_comp_assoc, filMat_eqDeg_comp, filMat_eqDeg_refl, filMat_id_comp]⟩
-      hom_inv := congrArg FilHom.mk (filChainMap_ext (by
+        rw [hBlock, ← qA, ql, qg, qE]⟩
+      hom_inv := congrArg FilHom.mk (qB              (by
         change FilMat.comp (FilMat.eqDeg _) (FilMat.eqDeg _) = _
-        rw [filMat_eqDeg_comp, filMat_eqDeg_refl]; rfl))
-      inv_hom := congrArg FilHom.mk (filChainMap_ext (by
+        rw [ql, qg]; rfl))
+      inv_hom := congrArg FilHom.mk (qB              (by
         change FilMat.comp (FilMat.eqDeg _) (FilMat.eqDeg _) = _
-        rw [filMat_eqDeg_comp, filMat_eqDeg_refl]; rfl)) }
+        rw [ql, qg]; rfl)) }
   have hStdToS : TriangleIso (X7 (f.shiftFil 1))
       ⟨X.shiftFil 1, Y.shiftFil 1, (X8 f).shiftFil 1,
        FilHom.mk (f.shiftFil 1), FilHom.mk ((X12 f).shiftFil 1),
@@ -2912,7 +2912,7 @@ lemma fil_s_dist (k : CRing) (T : Triangle (X3 k) (X4 k).F)
                  (X3 k).comp (FilHom.mk ((X12 f).shiftFil 1)) ((X3 k).id _)
           rw [(X3 k).comp_id]
           change FilHom.mk _ = FilHom.mk _
-          apply congrArg FilHom.mk; apply filChainMap_ext; exact hInr,
+          apply congrArg FilHom.mk; apply qB; exact hInr,
         by
           change (X3 k).comp ((X4 k).F.map ((X3 k).id _))
                    (FilHom.mk (X18 (f.shiftFil 1))) =
@@ -2920,11 +2920,11 @@ lemma fil_s_dist (k : CRing) (T : Triangle (X3 k) (X4 k).F)
                    (FilHom.mk ((X18 f).shiftFil 1))) hConeIso.hom
           rw [(X4 k).F.map_id, (X3 k).id_comp]
           change FilHom.mk _ = FilHom.mk _
-          apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro a b
+          apply congrArg FilHom.mk; apply qB; apply qK; intro a b
           change (FilMat.fst k (X.deg.map (· + 1)) (Y.deg.map (· + 1))).entry a b =
                  (FilMat.comp (FilMat.comp (FilMat.id k _) (FilMat.shiftDeg 1 (FilMat.fst k X.deg Y.deg)))
                    (FilMat.eqDeg hApp)).entry a b
-          rw [filMat_id_comp, filMat_eqDeg_comp_right]
+          rw [qE, qV]
           rfl⟩ }
   let midT : Triangle (X3 k) (X4 k).F :=
       ⟨X.shiftFil 1, Y.shiftFil 1, (X8 f).shiftFil 1,
@@ -2979,29 +2979,29 @@ def FilMat.alphaMat (k : CRing) (X : List Int) : FilMat k X (X.map (· + 1)) whe
       exact Int.lt_asymm hlt hgt
     simp [hne]
 
-lemma filMat_alphaMat_nat {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
+lemma zr {k : CRing} {X Y : List Int} (f : FilMat k X Y) :
     FilMat.comp (FilMat.shiftDeg 1 f) (FilMat.alphaMat k X) =
       FilMat.comp (FilMat.alphaMat k Y) f := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r : Fin (X.map (· + 1)).length =>
       k.mul (f.entry (Fin.cast (List.length_map ..) i) (Fin.cast (List.length_map ..) r))
             (if r.val = j.val then k.one else k.zero)) =
     X10 k (fun r : Fin Y.length =>
       k.mul (if i.val = r.val then k.one else k.zero) (f.entry r j))
-  rw [finSum_single k (Fin.cast (List.length_map ..).symm j) _ (fun r hr => by
+  rw [qk            k (Fin.cast (List.length_map ..).symm j) _ (fun r hr => by
     have hne : r.val ≠ j.val := fun heq => hr (Fin.ext heq)
-    simp [hne, cring_mul_zero])]
-  rw [finSum_single k (Fin.cast (List.length_map ..) i) _ (fun r hr => by
+    simp [hne, qc])]
+  rw [qk            k (Fin.cast (List.length_map ..) i) _ (fun r hr => by
     have hne : i.val ≠ r.val := fun heq => hr (Fin.ext heq.symm)
-    simp [hne, cring_zero_mul])]
-  simp only [Fin.val_cast, ite_true, cring_mul_one, k.one_mul]
+    simp [hne, qf])]
+  simp only [Fin.val_cast, ite_true, zX, k.one_mul]
   rfl
 
 def X26 (k : CRing) : NatTrans (AdditiveFunctor.id (X3 k)) (X5 k).F where
-  app X := FilHom.mk ⟨FilMat.alphaMat k X.deg, filMat_alphaMat_nat X.diff⟩
+  app X := FilHom.mk ⟨FilMat.alphaMat k X.deg, zr X.diff⟩
   naturality f := by
     induction f using Quot.ind with
-    | _ f => exact congrArg FilHom.mk (filChainMap_ext (filMat_alphaMat_nat f.toMat))
+    | _ f => exact congrArg FilHom.mk (qB (zr f.toMat))
 
 -- Subcategories geZero and leZero
 
@@ -3011,7 +3011,7 @@ def filGeZero (k : CRing) (X : FilCpx k) : Prop :=
 def filLeZero (k : CRing) (X : FilCpx k) : Prop :=
   ∃ Y : FilCpx k, (∀ i : Fin Y.deg.length, Y.deg[i] ≤ (0 : Int)) ∧ Nonempty (CatIso (X3 k) X Y)
 
-lemma filGeZero_shiftFil_ge1 {k : CRing} {X : FilCpx k} (h : filGeZero k (X.shiftFil (-1))) :
+lemma zB {k : CRing} {X : FilCpx k} (h : filGeZero k (X.shiftFil (-1))) :
     ∃ Y : FilCpx k, (∀ i : Fin Y.deg.length, (1 : Int) ≤ Y.deg[i]) ∧ Nonempty (CatIso (X3 k) X Y) := by
   obtain ⟨Y, hY, ⟨e⟩⟩ := h
   refine ⟨Y.shiftFil 1, fun i => ?_,
@@ -3044,34 +3044,34 @@ lemma int_le_of_natAbs_le (x : Int) (m : Nat) (h : x.natAbs ≤ m) :
     · exact Int.neg_le_neg (Int.ofNat_le.mpr hn)
     · exact Int.le_trans (Int.le_of_lt (Int.negSucc_lt_zero n)) (Int.natCast_nonneg m)
 
-lemma listMaxAbs_bound : ∀ (L : List Int) (i : Fin L.length),
+lemma zT : ∀ (L : List Int) (i : Fin L.length),
     -(X31 L : Int) ≤ L[i] ∧ L[i] ≤ (X31 L : Int)
   | [], i => Fin.elim0 i
   | x :: xs, ⟨0, _⟩ => int_le_of_natAbs_le x _ (Nat.le_max_left _ _)
   | x :: xs, ⟨n + 1, hlt⟩ => by
     have hlt' : n < xs.length := Nat.lt_of_succ_lt_succ hlt
-    have ih := listMaxAbs_bound xs ⟨n, hlt'⟩
+    have ih := zT xs ⟨n, hlt'⟩
     have hle : (X31 xs : Int) ≤ (X31 (x :: xs) : Int) :=
       Int.ofNat_le.mpr (Nat.le_max_right _ _)
     exact ⟨Int.le_trans (Int.neg_le_neg hle) ih.1, Int.le_trans ih.2 hle⟩
 
-lemma filShiftFil_iterNat_iso (k : CRing) :
+lemma zb (k : CRing) :
     ∀ (n : Nat) (X : FilCpx k),
       Nonempty (CatIso (X3 k) (((X5 k).iterNat n).obj X) (X.shiftFil (n : Int)))
-  | 0, X => ⟨X20 (filShiftFilZeroIso k X)⟩
+  | 0, X => ⟨X20 (zv k X)⟩
   | n + 1, X => by
-    obtain ⟨e⟩ := filShiftFil_iterNat_iso k n X
+    obtain ⟨e⟩ := zb k n X
     have e1 := X22 (X6 k 1) e
     have e2 := filShiftFilAddIso k 1 (n : Int) X
     have heq : (n : Int) + 1 = ((n + 1 : Nat) : Int) := rfl
     exact ⟨X19 e1 (heq ▸ e2)⟩
 
-lemma filShiftFil_iterInvNat_iso (k : CRing) :
+lemma zN (k : CRing) :
     ∀ (n : Nat) (X : FilCpx k),
       Nonempty (CatIso (X3 k) (((X5 k).iterInvNat n).obj X) (X.shiftFil (-(n : Int))))
-  | 0, X => ⟨X20 (filShiftFilZeroIso k X)⟩
+  | 0, X => ⟨X20 (zv k X)⟩
   | n + 1, X => by
-    obtain ⟨e⟩ := filShiftFil_iterInvNat_iso k n X
+    obtain ⟨e⟩ := zN k n X
     have e1 := X22 (X6 k (-1)) e
     have e2 := filShiftFilAddIso k (-1) (-(n : Int)) X
     have heq : -(n : Int) + (-1 : Int) = -((n + 1 : Nat) : Int) := by
@@ -3298,18 +3298,18 @@ def FilMat.perm {k : CRing} {X Y : List Int}
       exact Int.lt_irrefl _ hlt
     simp [hne]
 
-lemma filMat_perm_comp_symm {k : CRing} {X Y : List Int}
+lemma zi {k : CRing} {X Y : List Int}
     (e : Equiv (Fin X.length) (Fin Y.length))
     (he : ∀ i : Fin X.length, Y[e i] = X[i])
     (hes : ∀ j : Fin Y.length, X[e.symm j] = Y[j]) :
     FilMat.comp (FilMat.perm (k := k) e he) (FilMat.perm (k := k) e.symm hes) = FilMat.id k Y := by
-  apply filMat_ext; intro i j
+  apply qK; intro i j
   change X10 k (fun r : Fin X.length =>
       k.mul (if i = e r then k.one else k.zero) (if r = e.symm j then k.one else k.zero)) =
     if i.val = j.val then k.one else k.zero
-  rw [finSum_single k (e.symm j) _ (fun r hr => by simp [hr, cring_mul_zero])]
+  rw [qk            k (e.symm j) _ (fun r hr => by simp [hr, qc])]
   rw [e.apply_symm_apply]
-  simp only [ite_true, cring_mul_one]
+  simp only [ite_true, zX]
   rcases Decidable.em (i = j) with hij | hij
   · subst hij; simp
   · have hne : i.val ≠ j.val := fun h => hij (Fin.ext h)
@@ -3333,60 +3333,60 @@ lemma fil_trunc (k : CRing) (X : FilCpx k) :
   let P : FilMat k X.deg (L2 ++ L1) := FilMat.perm e he
   let Pinv : FilMat k (L2 ++ L1) X.deg := FilMat.perm e.symm hes
   have hPPinv : FilMat.comp P Pinv = FilMat.id k (L2 ++ L1) :=
-    filMat_perm_comp_symm e he hes
+    zi e he hes
   have hPinvP : FilMat.comp Pinv P = FilMat.id k X.deg := by
-    have := filMat_perm_comp_symm (k := k) e.symm hes he
+    have := zi (k := k) e.symm hes he
     exact this
   let d' : FilMat k (L2 ++ L1) (L2 ++ L1) := FilMat.comp P (FilMat.comp X.diff Pinv)
   have hd'_sq : FilMat.comp d' d' = FilMat.zero k (L2 ++ L1) (L2 ++ L1) := by
     dsimp only [d']
     calc FilMat.comp (FilMat.comp P (FilMat.comp X.diff Pinv)) (FilMat.comp P (FilMat.comp X.diff Pinv))
         = FilMat.comp P (FilMat.comp X.diff (FilMat.comp (FilMat.comp Pinv P) (FilMat.comp X.diff Pinv))) := by
-            simp only [filMat_comp_assoc]
+            simp only [qA]
       _ = FilMat.comp P (FilMat.comp (FilMat.comp X.diff X.diff) Pinv) := by
-            rw [hPinvP, filMat_id_comp]; simp only [filMat_comp_assoc]
+            rw [hPinvP, qE]; simp only [qA]
       _ = FilMat.zero k (L2 ++ L1) (L2 ++ L1) := by
-            rw [X.diff_sq, filMat_zero_comp, filMat_comp_zero]
+            rw [X.diff_sq, qC, qD]
   let d22 : FilMat k L2 L2 := FilMat.comp (FilMat.fst k L2 L1) (FilMat.comp d' (FilMat.inl k L2 L1))
   let d21 : FilMat k L1 L2 := FilMat.comp (FilMat.fst k L2 L1) (FilMat.comp d' (FilMat.inr k L2 L1))
   let d12 : FilMat k L2 L1 := FilMat.comp (FilMat.snd k L2 L1) (FilMat.comp d' (FilMat.inl k L2 L1))
   let d11 : FilMat k L1 L1 := FilMat.comp (FilMat.snd k L2 L1) (FilMat.comp d' (FilMat.inr k L2 L1))
   have hd21 : d21 = FilMat.zero k L1 L2 := by
-    apply filMat_ext; intro a b
+    apply qK; intro a b
     have hlt : L2[a] < L1[b] :=
       Int.lt_of_le_of_lt (splitLe0_all X.deg a) (Int.lt_of_lt_of_le (by decide : (0 : Int) < 1) (splitGe1_all X.deg b))
     exact d21.filt a b hlt
   have hd'_eq : d' = X11 d22 (FilMat.zero k L1 L2) d12 d11 := by
-    apply filMat_biprod_ext_right
-    · apply filMat_biprod_ext_left
-      · rw [filMat_comp_assoc (FilMat.fst k L2 L1) d',
-            filMat_comp_assoc (FilMat.fst k L2 L1) (X11 _ _ _ _), blockMat_fst_inl]
-      · rw [filMat_comp_assoc (FilMat.fst k L2 L1) d',
-            filMat_comp_assoc (FilMat.fst k L2 L1) (X11 _ _ _ _), blockMat_fst_inr, ← hd21]
-    · apply filMat_biprod_ext_left
-      · rw [filMat_comp_assoc (FilMat.snd k L2 L1) d',
-            filMat_comp_assoc (FilMat.snd k L2 L1) (X11 _ _ _ _), blockMat_snd_inl]
-      · rw [filMat_comp_assoc (FilMat.snd k L2 L1) d',
-            filMat_comp_assoc (FilMat.snd k L2 L1) (X11 _ _ _ _), blockMat_snd_inr]
+    apply qS
+    · apply qH
+      · rw [qA (FilMat.fst k L2 L1) d',
+            qA (FilMat.fst k L2 L1) (X11 _ _ _ _), qW]
+      · rw [qA (FilMat.fst k L2 L1) d',
+            qA (FilMat.fst k L2 L1) (X11 _ _ _ _), qU, ← hd21]
+    · apply qH
+      · rw [qA (FilMat.snd k L2 L1) d',
+            qA (FilMat.snd k L2 L1) (X11 _ _ _ _), qY]
+      · rw [qA (FilMat.snd k L2 L1) d',
+            qA (FilMat.snd k L2 L1) (X11 _ _ _ _), qT]
   have hd'_sq_blocks :
       X11 (FilMat.comp d22 d22) (FilMat.zero k L1 L2)
                (FilMat.add (FilMat.comp d12 d22) (FilMat.comp d11 d12)) (FilMat.comp d11 d11) =
         X11 (FilMat.zero k L2 L2) (FilMat.zero k L1 L2)
                  (FilMat.zero k L2 L1) (FilMat.zero k L1 L1) := by
-    rw [blockMat_zero, ← hd'_sq, hd'_eq, blockMat_comp]
-    simp only [filMat_comp_zero, filMat_zero_comp, filMat_add_zero, filMat_zero_add]
+    rw [zn, ← hd'_sq, hd'_eq, qM]
+    simp only [qD, qC, qI, qF]
   have hd22_sq : FilMat.comp d22 d22 = FilMat.zero k L2 L2 := by
     have h := congrArg (fun m => FilMat.comp (FilMat.fst k L2 L1) (FilMat.comp m (FilMat.inl k L2 L1))) hd'_sq_blocks
-    rw [blockMat_fst_inl, blockMat_fst_inl] at h; exact h
+    rw [qW, qW] at h; exact h
   have hd11_sq : FilMat.comp d11 d11 = FilMat.zero k L1 L1 := by
     have h := congrArg (fun m => FilMat.comp (FilMat.snd k L2 L1) (FilMat.comp m (FilMat.inr k L2 L1))) hd'_sq_blocks
-    rw [blockMat_snd_inr, blockMat_snd_inr] at h; exact h
+    rw [qT, qT] at h; exact h
   have hd12_comm : FilMat.comp d11 d12 = FilMat.comp d12 (FilMat.neg d22) := by
     have h := congrArg (fun m => FilMat.comp (FilMat.snd k L2 L1) (FilMat.comp m (FilMat.inl k L2 L1))) hd'_sq_blocks
-    rw [blockMat_snd_inl, blockMat_snd_inl] at h
+    rw [qY, qY] at h
     have h2 := congrArg (fun m => FilMat.add (FilMat.neg (FilMat.comp d12 d22)) m) h
-    rw [← filMat_add_assoc, filMat_add_left_neg, filMat_zero_add, filMat_add_zero] at h2
-    rw [filMat_comp_neg]
+    rw [← qX, qh, qF, qI] at h2
+    rw [qO]
     exact h2
   let X1 : FilCpx k := ⟨L1, d11, hd11_sq⟩
   let X2 : FilCpx k := ⟨L2, d22, hd22_sq⟩
@@ -3394,19 +3394,19 @@ lemma fil_trunc (k : CRing) (X : FilCpx k) :
   have hConeDiff : (X8 f12).diff = d' := by
     rw [hd'_eq]
     change X11 (FilMat.neg (FilMat.neg d22)) (FilMat.zero k L1 L2) d12 d11 = _
-    rw [filMat_neg_neg]
+    rw [qb]
   have hConeIsoX : CatIso (X3 k) (X8 f12) X :=
     { hom := FilHom.mk ⟨Pinv, by
         rw [hConeDiff]
         dsimp only [d']
-        rw [← filMat_comp_assoc, hPinvP, filMat_id_comp]⟩
+        rw [← qA, hPinvP, qE]⟩
       inv := FilHom.mk ⟨P, by
         rw [hConeDiff]
         dsimp only [d']
-        rw [filMat_comp_assoc, filMat_comp_assoc, hPinvP, filMat_comp_id]⟩
-      hom_inv := congrArg FilHom.mk (filChainMap_ext hPinvP)
-      inv_hom := congrArg FilHom.mk (filChainMap_ext hPPinv) }
-  have hRot : X9 k (rotTriangle (X7 f12)) := fil_rot_stdTriangle f12
+        rw [qA, qA, hPinvP, qG]⟩
+      hom_inv := congrArg FilHom.mk (qB hPinvP)
+      inv_hom := congrArg FilHom.mk (qB hPPinv) }
+  have hRot : X9 k (rotTriangle (X7 f12)) := zU f12
   let isoX2 : CatIso (X3 k) X2.shift.shift X2 := X20 (X17 k X2)
   let iMap : FilHom X1 X := (X3 k).comp hConeIsoX.hom (FilHom.mk (X12 f12))
   let pMap : FilHom X X2 := (X3 k).comp isoX2.hom ((X3 k).comp (FilHom.mk (X18 f12)) hConeIsoX.inv)
@@ -3463,19 +3463,19 @@ lemma fil_alpha_iso_pre_concrete {k : CRing} (X Y : FilCpx k)
   let invMap : FilHom Y X → FilHom (Y.shiftFil 1) X :=
     Quot.lift (fun f : FilChainMap Y X =>
       FilHom.mk ⟨liftMat f.toMat, by
-        apply filMat_ext; intro i j
+        apply qK; intro i j
         change X10 k (fun r : Fin X.deg.length =>
             k.mul (X.diff.entry i r) (f.toMat.entry r (Fin.cast (List.length_map ..) j))) =
           X10 k (fun r : Fin (Y.deg.map (· + 1)).length =>
             k.mul (f.toMat.entry i (Fin.cast (List.length_map ..) r))
                   (Y.diff.entry (Fin.cast (List.length_map ..) r) (Fin.cast (List.length_map ..) j)))
-        rw [finSum_cast_eq (List.length_map ..) (fun r => k.mul (f.toMat.entry i r) (Y.diff.entry r _))]
+        rw [zM (List.length_map ..) (fun r => k.mul (f.toMat.entry i r) (Y.diff.entry r _))]
         exact congrFun (congrFun (congrArg FilMat.entry f.comm) i) (Fin.cast (List.length_map ..) j)⟩)
       (fun f g h => by
         obtain ⟨s, hs⟩ := h
-        apply filHom_sound
+        apply qn
         refine ⟨liftMat s, ?_⟩
-        apply filMat_ext; intro i j
+        apply qK; intro i j
         change k.add (f.toMat.entry i (Fin.cast (List.length_map ..) j))
                      (k.neg (g.toMat.entry i (Fin.cast (List.length_map ..) j))) =
           k.add (X10 k (fun r : Fin X.deg.length =>
@@ -3483,32 +3483,32 @@ lemma fil_alpha_iso_pre_concrete {k : CRing} (X Y : FilCpx k)
                 (X10 k (fun r : Fin (Y.deg.map (· + 1)).length =>
                    k.mul (s.entry i (Fin.cast (List.length_map ..) r))
                          (Y.diff.entry (Fin.cast (List.length_map ..) r) (Fin.cast (List.length_map ..) j))))
-        rw [finSum_cast_eq (List.length_map ..) (fun r => k.mul (s.entry i r) (Y.diff.entry r _))]
+        rw [zM (List.length_map ..) (fun r => k.mul (s.entry i r) (Y.diff.entry r _))]
         exact congrFun (congrFun (congrArg FilMat.entry hs) i) (Fin.cast (List.length_map ..) j))
   have hLeft : Function.LeftInverse invMap (fun f => (X3 k).comp f ((X26 k).app Y)) := by
     intro f
     induction f using Quot.ind with
     | _ f =>
-      apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro i j
+      apply congrArg FilHom.mk; apply qB; apply qK; intro i j
       change X10 k (fun r : Fin (Y.deg.map (· + 1)).length =>
           k.mul (f.toMat.entry i r) (if r.val = j.val then k.one else k.zero)) =
         f.toMat.entry i j
-      rw [finSum_single k j _ (fun r hr => by
+      rw [qk            k j _ (fun r hr => by
         have hne : r.val ≠ j.val := fun heq => hr (Fin.ext heq)
-        simp [hne, cring_mul_zero])]
-      simp [cring_mul_one]
+        simp [hne, qc])]
+      simp [zX]
   have hRight : Function.RightInverse invMap (fun f => (X3 k).comp f ((X26 k).app Y)) := by
     intro f
     induction f using Quot.ind with
     | _ f =>
-      apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro i j
+      apply congrArg FilHom.mk; apply qB; apply qK; intro i j
       change X10 k (fun r : Fin (Y.deg.map (· + 1)).length =>
           k.mul (f.toMat.entry i (Fin.cast (List.length_map ..) r)) (if r.val = j.val then k.one else k.zero)) =
         f.toMat.entry i j
-      rw [finSum_single k (Fin.cast (List.length_map ..).symm j) _ (fun r hr => by
+      rw [qk            k (Fin.cast (List.length_map ..).symm j) _ (fun r hr => by
         have hne : r.val ≠ j.val := fun heq => hr (Fin.ext heq)
-        simp [hne, cring_mul_zero])]
-      simp only [Fin.val_cast, ite_true, cring_mul_one]
+        simp [hne, qc])]
+      simp only [Fin.val_cast, ite_true, zX]
       rfl
   exact ⟨hLeft.injective, hRight.surjective⟩
 
@@ -3526,7 +3526,7 @@ lemma fil_alpha_iso_post_concrete {k : CRing} (X Y : FilCpx k)
   let invMap : FilHom Y (X.shiftFil 1) → FilHom Y X :=
     Quot.lift (fun f : FilChainMap Y (X.shiftFil 1) =>
       FilHom.mk ⟨unliftMat f.toMat, by
-        apply filMat_ext; intro i j
+        apply qK; intro i j
         change X10 k (fun r : Fin X.deg.length =>
             k.mul (X.diff.entry i r) (f.toMat.entry (Fin.cast (List.length_map ..).symm r) j)) =
           X10 k (fun r : Fin Y.deg.length =>
@@ -3535,15 +3535,15 @@ lemma fil_alpha_iso_post_concrete {k : CRing} (X Y : FilCpx k)
               k.mul (X.diff.entry i r) (f.toMat.entry (Fin.cast (List.length_map ..).symm r) j)) =
             X10 k (fun r : Fin (X.deg.map (· + 1)).length =>
               k.mul (X.diff.entry i (Fin.cast (List.length_map ..) r)) (f.toMat.entry r j)) := by
-          rw [← finSum_cast_eq (List.length_map ..).symm]
+          rw [← zM (List.length_map ..).symm]
           rfl
         rw [hL]
         exact congrFun (congrFun (congrArg FilMat.entry f.comm) (Fin.cast (List.length_map ..).symm i)) j⟩)
       (fun f g h => by
         obtain ⟨s, hs⟩ := h
-        apply filHom_sound
+        apply qn
         refine ⟨unliftMat s, ?_⟩
-        apply filMat_ext; intro i j
+        apply qK; intro i j
         change k.add (f.toMat.entry (Fin.cast (List.length_map ..).symm i) j)
                      (k.neg (g.toMat.entry (Fin.cast (List.length_map ..).symm i) j)) =
           k.add (X10 k (fun r : Fin X.deg.length =>
@@ -3554,7 +3554,7 @@ lemma fil_alpha_iso_post_concrete {k : CRing} (X Y : FilCpx k)
               k.mul (X.diff.entry i r) (s.entry (Fin.cast (List.length_map ..).symm r) j)) =
             X10 k (fun r : Fin (X.deg.map (· + 1)).length =>
               k.mul (X.diff.entry i (Fin.cast (List.length_map ..) r)) (s.entry r j)) := by
-          rw [← finSum_cast_eq (List.length_map ..).symm]
+          rw [← zM (List.length_map ..).symm]
           rfl
         rw [hL]
         exact congrFun (congrFun (congrArg FilMat.entry hs) (Fin.cast (List.length_map ..).symm i)) j)
@@ -3562,25 +3562,25 @@ lemma fil_alpha_iso_post_concrete {k : CRing} (X Y : FilCpx k)
     intro f
     induction f using Quot.ind with
     | _ f =>
-      apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro i j
+      apply congrArg FilHom.mk; apply qB; apply qK; intro i j
       change X10 k (fun r : Fin X.deg.length =>
           k.mul (if i.val = r.val then k.one else k.zero) (f.toMat.entry r j)) =
         f.toMat.entry i j
-      rw [finSum_single k i _ (fun r hr => by
+      rw [qk            k i _ (fun r hr => by
         have hne : i.val ≠ r.val := fun heq => hr (Fin.ext heq.symm)
-        simp [hne, cring_zero_mul])]
+        simp [hne, qf])]
       simp [k.one_mul]
   have hRight : Function.RightInverse invMap (fun f => (X3 k).comp ((X26 k).app X) f) := by
     intro f
     induction f using Quot.ind with
     | _ f =>
-      apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro i j
+      apply congrArg FilHom.mk; apply qB; apply qK; intro i j
       change X10 k (fun r : Fin X.deg.length =>
           k.mul (if i.val = r.val then k.one else k.zero) (f.toMat.entry (Fin.cast (List.length_map ..).symm r) j)) =
         f.toMat.entry i j
-      rw [finSum_single k (Fin.cast (List.length_map ..) i) _ (fun r hr => by
+      rw [qk            k (Fin.cast (List.length_map ..) i) _ (fun r hr => by
         have hne : i.val ≠ r.val := fun heq => hr (Fin.ext heq.symm)
-        simp [hne, cring_zero_mul])]
+        simp [hne, qf])]
       simp only [Fin.val_cast, ite_true, k.one_mul]
       rfl
   exact ⟨hLeft.injective, hRight.surjective⟩
@@ -3594,12 +3594,12 @@ def X33 (k : CRing) : FilteredTriangulatedCat where
   s_dist := fil_s_dist k
   alpha := X26 k
   alpha_comm_shift X := by
-    apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro i j
+    apply congrArg FilHom.mk; apply qB; apply qK; intro i j
     change (FilMat.comp (FilMat.id k (X.deg.map (· + 1))) (FilMat.alphaMat k X.deg)).entry i j =
            (FilMat.alphaMat k X.deg).entry i j
-    rw [filMat_id_comp]
+    rw [qE]
   alpha_s X := by
-    apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro i j
+    apply congrArg FilHom.mk; apply qB; apply qK; intro i j
     rfl
   geZero := filGeZero k
   leZero := filLeZero k
@@ -3646,7 +3646,7 @@ def X33 (k : CRing) : FilteredTriangulatedCat where
     intro hDist'
     induction g using Quot.ind with
     | _ g =>
-      obtain ⟨isoC, _⟩ := fil_dist_iso_std g _ _ hDist'
+      obtain ⟨isoC, _⟩ := zH g _ _ hDist'
       refine ⟨X8 g, fun i => ?_, ⟨X20 isoC⟩⟩
       rcases Decidable.em (i.val < X'.deg.length) with hi | hi
       · change (0 : Int) ≤ (X'.deg ++ Y'.deg)[i.val]
@@ -3683,7 +3683,7 @@ def X33 (k : CRing) : FilteredTriangulatedCat where
     intro hDist'
     induction g using Quot.ind with
     | _ g =>
-      obtain ⟨isoC, _⟩ := fil_dist_iso_std g _ _ hDist'
+      obtain ⟨isoC, _⟩ := zH g _ _ hDist'
       refine ⟨X8 g, fun i => ?_, ⟨X20 isoC⟩⟩
       rcases Decidable.em (i.val < X'.deg.length) with hi | hi
       · change (X'.deg ++ Y'.deg)[i.val] ≤ (0 : Int)
@@ -3696,7 +3696,7 @@ def X33 (k : CRing) : FilteredTriangulatedCat where
           Nat.sub_lt_left_of_lt_add hge (by rw [← List.length_append]; exact i.isLt)
         exact hY' ⟨i.val - X'.deg.length, hsub⟩
   ge_mono X h := by
-    obtain ⟨Y, hY, ⟨e⟩⟩ := filGeZero_shiftFil_ge1 h
+    obtain ⟨Y, hY, ⟨e⟩⟩ := zB h
     exact ⟨Y, fun i => Int.le_trans (by decide : (0 : Int) ≤ 1) (hY i), ⟨e⟩⟩
   le_mono X h := by
     obtain ⟨Y, hY, ⟨e⟩⟩ := h
@@ -3710,12 +3710,12 @@ def X33 (k : CRing) : FilteredTriangulatedCat where
     refine ⟨-(m : Int), (m : Int), ?_, ?_⟩
     · have hneg : -(-(m : Int)) = Int.ofNat m := Int.neg_neg _
       rw [hneg]
-      obtain ⟨e⟩ := filShiftFil_iterNat_iso k m X
+      obtain ⟨e⟩ := zb k m X
       refine ⟨X.shiftFil (m : Int), fun i => ?_, ⟨e⟩⟩
       have hget : (X.deg.map (· + (m : Int)))[i] = X.deg[Fin.cast (List.length_map ..) i] + (m : Int) :=
         List.getElem_map ..
       rw [hget]
-      have hb := (listMaxAbs_bound X.deg (Fin.cast (List.length_map ..) i)).1
+      have hb := (zT X.deg (Fin.cast (List.length_map ..) i)).1
       have h1 := Int.add_le_add_right hb (m : Int)
       rw [Int.add_left_neg] at h1
       exact h1
@@ -3723,31 +3723,31 @@ def X33 (k : CRing) : FilteredTriangulatedCat where
       | zero =>
         change filLeZero k (((X5 k).iterNat 0).obj X)
         refine ⟨X, fun i => ?_, ⟨X15 (X3 k) X⟩⟩
-        have hb := (listMaxAbs_bound X.deg i).2
+        have hb := (zT X.deg i).2
         change X.deg[i] ≤ (m : Int) at hb
         rw [hm] at hb
         exact hb
       | succ m' =>
         change filLeZero k (((X5 k).iterInvNat (m' + 1)).obj X)
-        obtain ⟨e⟩ := filShiftFil_iterInvNat_iso k (m' + 1) X
+        obtain ⟨e⟩ := zN k (m' + 1) X
         refine ⟨X.shiftFil (-((m' + 1 : Nat) : Int)), fun i => ?_, ⟨e⟩⟩
         have hget : (X.deg.map (· + -((m' + 1 : Nat) : Int)))[i] =
             X.deg[Fin.cast (List.length_map ..) i] + -((m' + 1 : Nat) : Int) :=
           List.getElem_map ..
         rw [hget]
-        have hb := (listMaxAbs_bound X.deg (Fin.cast (List.length_map ..) i)).2
+        have hb := (zT X.deg (Fin.cast (List.length_map ..) i)).2
         change X.deg[Fin.cast (List.length_map ..) i] ≤ (m : Int) at hb
         rw [hm] at hb
         have h1 := Int.add_le_add_right hb (-((m' + 1 : Nat) : Int))
         rw [Int.add_right_neg] at h1
         exact h1
   ortho X Y hX hY f := by
-    obtain ⟨X', hX', ⟨eX⟩⟩ := filGeZero_shiftFil_ge1 hX
+    obtain ⟨X', hX', ⟨eX⟩⟩ := zB hX
     obtain ⟨Y', hY', ⟨eY⟩⟩ := hY
     have hzero' : ∀ g : FilHom X' Y', g = (X3 k).zero := fun g => by
       induction g using Quot.ind with
       | _ g =>
-        apply congrArg FilHom.mk; apply filChainMap_ext; apply filMat_ext; intro i j
+        apply congrArg FilHom.mk; apply qB; apply qK; intro i j
         have hlt : Y'.deg[i] < X'.deg[j] :=
           Int.lt_of_le_of_lt (hY' i) (Int.lt_of_lt_of_le (by decide : (0 : Int) < 1) (hX' j))
         exact g.toMat.filt i j hlt
@@ -3762,7 +3762,7 @@ def X33 (k : CRing) : FilteredTriangulatedCat where
                   (X3 k).zero_comp, (X3 k).comp_zero]
   trunc := fil_trunc k
   alpha_iso_pre X Y hX hY := by
-    obtain ⟨X', hX', ⟨eX⟩⟩ := filGeZero_shiftFil_ge1 hX
+    obtain ⟨X', hX', ⟨eX⟩⟩ := zB hX
     obtain ⟨Y', hY', ⟨eY⟩⟩ := hY
     have hbij := fil_alpha_iso_pre_concrete X' Y' hX' hY'
     have hnat2 : (X3 k).comp ((X6 k 1).map eY.inv) ((X26 k).app Y') =
@@ -3825,7 +3825,7 @@ def X33 (k : CRing) : FilteredTriangulatedCat where
           hsq, h1_inv', hf'']
       exact h2_inv g
   alpha_iso_post X Y hX hY := by
-    obtain ⟨X', hX', ⟨eX⟩⟩ := filGeZero_shiftFil_ge1 hX
+    obtain ⟨X', hX', ⟨eX⟩⟩ := zB hX
     obtain ⟨Y', hY', ⟨eY⟩⟩ := hY
     have hbij := fil_alpha_iso_post_concrete X' Y' hX' hY'
     have hnat1 : (X3 k).comp ((X6 k 1).map eX.hom) ((X26 k).app X) =
@@ -3893,7 +3893,7 @@ def X33 (k : CRing) : FilteredTriangulatedCat where
 def X32 (k : CRing) : FilCpx k where
   deg := [0]
   diff := FilMat.zero k [0] [0]
-  diff_sq := filMat_comp_zero _
+  diff_sq := qD _
 
 lemma heartObj_inHeart (k : CRing) : (X33 k).inHeart (X32 k) := by
   refine ⟨⟨X32 k, fun i => ?_, ⟨X15 (X3 k) _⟩⟩,
@@ -3901,7 +3901,7 @@ lemma heartObj_inHeart (k : CRing) : (X33 k).inHeart (X32 k) := by
   · cases i with | mk v hv => cases v with | zero => exact Int.le_refl 0 | succ v' => exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ hv))
   · cases i with | mk v hv => cases v with | zero => exact Int.le_refl 0 | succ v' => exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ hv))
 
-lemma heartObj_id_ne_zero (k : CRing) (hk : k.one ≠ k.zero) :
+lemma zq (k : CRing) (hk : k.one ≠ k.zero) :
     (X33 k).tri.id (X32 k) ≠ (X33 k).tri.zero := by
   intro heq
   have hht := filHom_exact heq
@@ -3911,33 +3911,33 @@ lemma heartObj_id_ne_zero (k : CRing) (hk : k.one ≠ k.zero) :
     k.add (X10 k (fun _ : Fin 1 => k.mul k.zero (s.entry ⟨0, Nat.zero_lt_one⟩ ⟨0, Nat.zero_lt_one⟩)))
           (X10 k (fun _ : Fin 1 => k.mul (s.entry ⟨0, Nat.zero_lt_one⟩ ⟨0, Nat.zero_lt_one⟩) k.zero)) at h00
   dsimp only [X10] at h00
-  rw [cring_neg_zero, cring_add_zero, cring_zero_mul, cring_mul_zero,
+  rw [zf, zI, qf, qc,
       k.zero_add, k.zero_add] at h00
   exact hk h00
 
-lemma filShift_iterNat_even (k : CRing) (X : FilCpx k) :
+lemma zh (k : CRing) (X : FilCpx k) :
     ∀ m : Nat, (((X4 k).iterNat (2 * m)).obj X) = X
   | 0 => rfl
   | m + 1 => by
     have h2 : 2 * (m + 1) = (2 * m) + 1 + 1 := rfl
     rw [h2]
     change ((((X4 k).iterNat (2 * m)).obj X).shift).shift = X
-    rw [filCpx_shift_shift, filShift_iterNat_even k X m]
+    rw [zY, zh k X m]
 
-lemma filShift_iterInvNat_even (k : CRing) (X : FilCpx k) :
+lemma zW (k : CRing) (X : FilCpx k) :
     ∀ m : Nat, (((X4 k).iterInvNat (2 * m)).obj X) = X
   | 0 => rfl
   | m + 1 => by
     have h2 : 2 * (m + 1) = (2 * m) + 1 + 1 := rfl
     rw [h2]
     change ((((X4 k).iterInvNat (2 * m)).obj X).shift).shift = X
-    rw [filCpx_shift_shift, filShift_iterInvNat_even k X m]
+    rw [zY, zW k X m]
 
 lemma filShift_iterInt_even (k : CRing) (X : FilCpx k) (n : Int) :
     (((X4 k).iterInt (2 * n)).obj X) = X := by
   cases n with
   | ofNat m =>
-    exact filShift_iterNat_even k X m
+    exact zh k X m
   | negSucc m =>
     have h2 : (2 : Int) * Int.negSucc m = Int.negSucc (2 * m + 1) := by
       change (2 : Int) * (-(↑(m + 1) : Int)) = -(↑(2 * m + 1 + 1) : Int)
@@ -3946,7 +3946,7 @@ lemma filShift_iterInt_even (k : CRing) (X : FilCpx k) (n : Int) :
         change ((2 * (m + 1) : Nat) : Int) = ((2 * m + 1 + 1 : Nat) : Int)
         rfl)
     rw [h2]
-    exact filShift_iterInvNat_even k X (m + 1)
+    exact zW k X (m + 1)
 
 lemma part2_infinite_family (k : CRing) (hk : k.one ≠ k.zero) :
     ∃ (F : FilteredTriangulatedCat) (E : F.tri.Obj),
@@ -3958,7 +3958,7 @@ lemma part2_infinite_family (k : CRing) (hk : k.one ≠ k.zero) :
   let F := X33 k
   let E := X32 k
   have hHeart : F.inHeart E := heartObj_inHeart k
-  have hIdNe : F.tri.id E ≠ F.tri.zero := heartObj_id_ne_zero k hk
+  have hIdNe : F.tri.id E ≠ F.tri.zero := zq k hk
   have hEven : ∀ n : Int, ∃ f : F.tri.Hom E ((F.tri.shift.iterInt (2 * n)).obj E), f ≠ F.tri.zero := by
     intro n
     have hEq : (F.tri.shift.iterInt (2 * n)).obj E = E := filShift_iterInt_even k E n
@@ -3989,7 +3989,7 @@ lemma part2_infinite_family (k : CRing) (hk : k.one ≠ k.zero) :
     exact hf (hN (2 * m) h2m f)
   have hNotIso : ¬ IsIso (F.alpha.app E) :=
     (part5_negative_witness F E hHeart hIdNe).1
-  exact ⟨F, E, hHeart, fun X => filCpx_shift_shift X, hEven, hNoT, hNotIso⟩
+  exact ⟨F, E, hHeart, fun X => zY X, hEven, hNoT, hNotIso⟩
 
 -- Strictly 1-periodic F_2 example (on Bool: neg = id)
 
@@ -4046,7 +4046,7 @@ lemma part3_f2_one_periodic :
   let E := X32 f2CRing
   have hne : f2CRing.one ≠ f2CRing.zero := fun h => Bool.noConfusion h
   have hHeart : F.inHeart E := heartObj_inHeart f2CRing
-  have hIdNe : F.tri.id E ≠ F.tri.zero := heartObj_id_ne_zero f2CRing hne
+  have hIdNe : F.tri.id E ≠ F.tri.zero := zq f2CRing hne
   have hAll : ∀ n : Int, ∃ f : F.tri.Hom E ((F.tri.shift.iterInt n).obj E), f ≠ F.tri.zero := by
     intro n
     have hEq : (F.tri.shift.iterInt n).obj E = E := f2_iterInt_eq E n

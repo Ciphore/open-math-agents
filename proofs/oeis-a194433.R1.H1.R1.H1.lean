@@ -35,7 +35,7 @@ theorem histories {i j : ℕ} (time : i≤j) : structureAt i ⊆ structureAt j :
   induction j, time using Nat.le_induction with
   | base => exact fun _ h => h
   | succ j _ ih => exact ih.trans (nextContains j)
-def Adjacent (p w : Point) : Prop := -1≤p.1-w.1 ∧ p.1-w.1≤1 ∧ -1≤p.2-w.2 ∧ p.2-w.2≤1
+def qC (p w : Point) : Prop := -1≤p.1-w.1 ∧ p.1-w.1≤1 ∧ -1≤p.2-w.2 ∧ p.2-w.2≤1
 end ToothpickGrowth.Room
 end
 
@@ -47,17 +47,17 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 def pascal : ℕ → ℤ → ZMod 2 :=
   Nat.rec (fun y => if y=0 then 1 else 0) (fun _ f y => f (y-1)+f (y+1))
 
-def supported (H y : ℤ) : Prop := -H < y ∧ y < H ∧ (y+H-1)%2=0
+def zb (H y : ℤ) : Prop := -H < y ∧ y < H ∧ (y+H-1)%2=0
 
-instance (H y : ℤ) : Decidable (supported H y) := by unfold supported; infer_instance
+instance (H y : ℤ) : Decidable (zb        H y) := by unfold zb; infer_instance
 
 /-- Before each dyadic Pascal time the entire alternating interval is active. -/
 theorem fullPascal (k : ℕ) (y : ℤ) :
-    pascal (2^k-1) y = if supported ((2:ℤ)^k) y then 1 else 0 := by
+    pascal (2^k-1) y = if zb        ((2:ℤ)^k) y then 1 else 0 := by
   induction k generalizing y with
   | zero =>
-    change (if y=0 then (1:ZMod 2) else 0) = if supported 1 y then 1 else 0
-    have eq : supported 1 y ↔ y=0 := by unfold supported; omega
+    change (if y=0 then (1:ZMod 2) else 0) = if zb 1 y then 1 else 0
+    have eq : zb        1 y ↔ y=0 := by unfold zb; omega
     simp only [eq]
   | succ k ih =>
     let m : ℕ := 2^k
@@ -67,13 +67,13 @@ theorem fullPascal (k : ℕ) (y : ℤ) :
     have succ : 2^(k+1)-1=m-1+2^k := by rw [pow_succ]; change m*2-1=m-1+m; omega
     have step : ∀ t y, pascal (t+1) y=pascal t (y-1)+pascal t (y+1) := fun _ _ => rfl
     rw [succ,power_step pascal step k (m-1) y,ih,ih,pow_succ]
-    change (if supported H (y-H) then (1:ZMod 2) else 0)+(if supported H (y+H) then 1 else 0) =
-      if supported (H*2) y then 1 else 0
+    change (if zb H (y-H) then (1:ZMod 2) else 0)+(if zb H (y+H) then 1 else 0) =
+      if zb (H*2) y then 1 else 0
     have pp : (y+H+H-1)%2=(y-1)%2 := by
       rw [show y+H+H-1=y-1+H*2 by ring,Int.add_mul_emod_self_right]
     have pp' : (y+H*2-1)%2=(y-1)%2 := by simpa only [show H*2=H+H by ring,Int.add_assoc] using pp
     have pp'' : (y-H+H-1)%2=(y-1)%2 := by rw [sub_add_cancel]
-    split_ifs <;> first | decide | (simp only [supported,pp,pp',pp''] at *; omega)
+    split_ifs <;> first | decide | (simp only [zb,pp,pp',pp''] at *; omega)
 end ToothpickGrowth.Room
 end
 
@@ -95,12 +95,12 @@ open SeparatorFacts
 
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
-def sectorReflection (diagonal : Bool) (v : Point) : Point :=
+def qX (diagonal : Bool) (v : Point) : Point :=
   if diagonal then (v.2,v.1) else (v.1,-v.2)
 
 private theorem SeparatorFacts.refl_neighbor (d : Bool) {n : ℕ} {v u : Point}
     (h : u ∈ neighbors (structureAt n) v) :
-    sectorReflection d u ∈ neighbors (structureAt n) (sectorReflection d v) := by
+    qX               d u ∈ neighbors (structureAt n) (qX               d v) := by
   let hmir (v : Point) : Point := (v.1,-v.2)
   have hm : hmir u ∈ neighbors (structureAt n) (hmir v) := by
     have eq : neighbors (structureAt n) (hmir v) =
@@ -117,11 +117,11 @@ private theorem SeparatorFacts.refl_neighbor (d : Bool) {n : ℕ} {v u : Point}
       neighbors_turn (structure_invariants n).1 (structure_invariants n).2.1 _
     have : turn (hmir u) ∈ neighbors (structureAt n) (turn (hmir v)) :=
       eq ▸ Finset.mem_image_of_mem _ hm
-    simpa [sectorReflection,turn,hmir] using this
+    simpa [qX,turn,hmir] using this
 
 private theorem SeparatorFacts.only_neighbor_fixed {n : ℕ} {d : Bool} {v u : Point}
-    (fixed : sectorReflection d v = v) (h : (neighbors (structureAt n) v).card = 1)
-    (hu : u ∈ neighbors (structureAt n) v) : sectorReflection d u = u := by
+    (fixed : qX d v = v) (h : (neighbors (structureAt n) v).card = 1)
+    (hu : u ∈ neighbors (structureAt n) v) : qX               d u = u := by
   have hv := refl_neighbor d hu
   rw [fixed] at hv
   obtain ⟨z,hz⟩ := Finset.card_eq_one.mp h
@@ -137,13 +137,13 @@ private theorem SeparatorFacts.distinct_neighbor {n : ℕ} {v u : Point}
   · exact hne.symm
 
 private theorem SeparatorFacts.branch_leaves_line {d : Bool} {v u b : Point}
-    (vh : sectorReflection d v = v) (uh : sectorReflection d u = u) (ne : v ≠ u)
+    (vh : qX d v = v) (uh : qX d u = u) (ne : v ≠ u)
     (br : b ∈ branchDirs (v.1-u.1,v.2-u.2)) :
-    sectorReflection d (v.1+b.1,v.2+b.2) ≠ (v.1+b.1,v.2+b.2) := by
+    qX               d (v.1+b.1,v.2+b.2) ≠ (v.1+b.1,v.2+b.2) := by
   rcases v with ⟨x,y⟩
   rcases u with ⟨p,q⟩
   rcases b with ⟨s,t⟩
-  cases d <;> simp [sectorReflection] at vh uh ⊢
+  cases d <;> simp [qX] at vh uh ⊢
   · have yy : y = 0 := by omega
     have qq : q = 0 := by omega
     have dx : x-p ≠ 0 := by intro h; exact ne (Prod.ext (by dsimp; omega) (by dsimp; omega))
@@ -158,7 +158,7 @@ private theorem SeparatorFacts.branch_leaves_line {d : Bool} {v u b : Point}
 
 /-- No proposal can run along a coordinate or diagonal mirror line. -/
 theorem no_raw_along_symmetry {n : ℕ} (d : Bool) {p q : Point}
-    (hp : sectorReflection d p = p) (hq : sectorReflection d q = q) :
+    (hp : qX d p = p) (hq : qX d q = q) :
     mkEdge p q ∉ rawCandidates (structureAt n) := by
   intro h
   obtain ⟨v,_,degree,u,hu,b,br,hh⟩ := (raw_witness _ _).mp h
@@ -168,8 +168,8 @@ theorem no_raw_along_symmetry {n : ℕ} (d : Bool) {p q : Point}
 
 /-- At any stage following the seed, a newly occupied point on either mirror line
 cannot be a leaf. -/
-theorem symmetry_not_fresh {n : ℕ} (hn : 1 ≤ n) (d : Bool) {v : Point}
-    (fixed : sectorReflection d v = v) (new : v ∉ vertices (structureAt n)) :
+theorem zu {n : ℕ} (hn : 1 ≤ n) (d : Bool) {v : Point}
+    (fixed : qX d v = v) (new : v ∉ vertices (structureAt n)) :
     (neighbors (structureAt (n+1)) v).card ≠ 1 := by
   intro h
   obtain ⟨u,hu⟩ := Finset.card_eq_one.mp h
@@ -235,10 +235,10 @@ theorem shellFromOctant {n : ℕ} (late : 2 ≤ n)
     have eq : n-1+1=n := by omega
     have notAx : v.2≠0 := by
       intro axis
-      exact symmetry_not_fresh before false (by ext <;> simp [sectorReflection,axis]) fresh (by simpa only [eq] using one)
+      exact zu                 before false (by ext <;> simp [qX              ,axis]) fresh (by simpa only [eq] using one)
     have notDiag : v.2≠v.1 := by
       intro axis
-      exact symmetry_not_fresh before true (by ext <;> simp [sectorReflection,axis]) fresh (by simpa only [eq] using one)
+      exact zu                 before true (by ext <;> simp [qX              ,axis]) fresh (by simpa only [eq] using one)
     exact b.2 (localShell _ ⟨by omega,by omega⟩ b.1)
   have f0 := outside initial
   have f1 := outside (rotateBad initial)
@@ -346,7 +346,7 @@ def launches (n : ℕ) (p q : Point) : Prop :=
   (neighbors (structureAt n) p).card=1 ∧ ∃ u∈neighbors (structureAt n) p,
     ∃ b∈branchDirs (p.1-u.1,p.2-u.2), (p.1+b.1,p.2+b.2)=q
 
-def alongSlant (n : ℕ) (i : ℤ) : Point := (i+(n:ℤ)/2,(n:ℤ)-i)
+def zC (n : ℕ) (i : ℤ) : Point := (i+(n:ℤ)/2,(n:ℤ)-i)
 
 def slantBit (n : ℕ) (i : ℤ) : Prop := pascal ((n+1)/2) (2*i-(((n+1)/2:ℕ):ℤ))≠0
 
@@ -529,7 +529,7 @@ theorem rearRow (h u v i j : ℕ) (row : i+j+1=2^h) :
   have full : cell i j=1 := by
     change pascal (i+j) ((i:ℤ)-j)=1
     rw [show i+j=2^h-1 by omega,fullPascal,if_pos]
-    unfold supported
+    unfold zb
     rw [←cast]
     omega
   rw [full,mul_one]
@@ -719,27 +719,27 @@ namespace ToothpickGrowth.Room.Primary
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
 /-- Lattice points strictly inside the straight-backed axial chamber of even width M. -/
-def sideInside (M : ℤ) (p : Point) : Prop :=
+def qG (M : ℤ) (p : Point) : Prop :=
   0<p.2 ∧ p.2<M ∧ 1-p.2%2<p.1 ∧ p.1≤2*p.2 ∧ p.1≤2*(M-p.2)
 
-def sideVertex (M : ℤ) (p : Point) : Prop :=
+def qZ (M : ℤ) (p : Point) : Prop :=
   (0≤p.2 ∧ p.2≤M ∧ p.1=1-p.2%2) ∨
   (1≤p.1 ∧ p.1≤M+1 ∧ (p.2=(p.1-1)/2 ∨ p.2=M-(p.1-1)/2))
 
 /-- Directed diagonal pieces of the back and the two advancing roofs. -/
-def sideDiagonal (M : ℤ) (a b : Point) : Prop :=
+def qV (M : ℤ) (a b : Point) : Prop :=
   (a.1=0 ∧ 0<a.2 ∧ a.2<M ∧ a.2%2=1 ∧ b.1=1 ∧ (b.2=a.2-1 ∨ b.2=a.2+1)) ∨
   (1≤a.1 ∧ a.1≤M ∧ b.1=a.1+1 ∧ a.1%2=0 ∧
     ((a.2=(a.1-1)/2 ∧ b.2=a.1/2) ∨ (a.2=M-(a.1-1)/2 ∧ b.2=M-a.1/2)))
 
-theorem sideBarrier {M : ℤ} {p q : Point} (even : M%2=0) (inside : sideInside M q)
-    (outside : ¬sideInside M p) (neighbor : Adjacent p q) :
-    sideVertex M p ∨
+theorem sideBarrier {M : ℤ} {p q : Point} (even : M%2=0) (inside : qG M q)
+    (outside : ¬qG M p) (neighbor : qC p q) :
+    qZ M p ∨
       (p.1≠q.1 ∧ p.2≠q.2 ∧
-        (sideDiagonal M (p.1,q.2) (q.1,p.2) ∨ sideDiagonal M (q.1,p.2) (p.1,q.2))) := by
+        (qV           M (p.1,q.2) (q.1,p.2) ∨ qV           M (q.1,p.2) (p.1,q.2))) := by
   obtain ⟨x,y⟩ := p
   obtain ⟨X,Y⟩ := q
-  simp only [sideInside,sideVertex,sideDiagonal,Adjacent] at *
+  simp only [qG,qZ,qV,qC] at *
   by_cases back : x≤1-y%2
   · by_cases site : x=1-y%2
     · left; left; omega
@@ -854,7 +854,7 @@ private theorem SideEdgesFacts.movingDiagonal {n : ℕ} {z w : ℤ} (np : 0<n) (
   have inc := outgoing_column_added (n:=n) (z:=z) (y:=w) leaf (by simp [odd,adj])
   rw [structure_next np]; exact Finset.mem_union_right _ inc
 
-theorem sideDiagonalPlaced (s : Seed) {a b : Point} (segment : sideDiagonal (2*s.H) a b) :
+theorem sideDiagonalPlaced (s : Seed) {a b : Point} (segment : qV (2*s.H) a b) :
     ∃ n : ℕ, (n:ℤ)=(s.translate b).1 ∧
        mkEdge (s.translate a) (s.translate b)∈structureAt n := by
   obtain ⟨x,y⟩ := a
@@ -938,21 +938,21 @@ theorem planarHistory (n : ℕ) (p q : Point) (diag : isDiag (mkEdge p q)=true) 
 /-- If a diagonal incident to an internal vertex could be obstructed by a
 segment wholly outside the set of internal incidents, that obstacle is one
 of the three prescribed walls. -/
-theorem sideOtherCorners {M : ℤ} {p q : Point} (even : M%2=0) (inside : sideInside M q)
-    (adj : Adjacent p q) (xx : p.1≠q.1) (yy : p.2≠q.2) :
-    sideInside M (p.1,q.2) ∨ sideInside M (q.1,p.2) ∨
-      sideDiagonal M (p.1,q.2) (q.1,p.2) ∨ sideDiagonal M (q.1,p.2) (p.1,q.2) := by
+theorem sideOtherCorners {M : ℤ} {p q : Point} (even : M%2=0) (inside : qG M q)
+    (adj : qC p q) (xx : p.1≠q.1) (yy : p.2≠q.2) :
+    qG M (p.1,q.2) ∨ qG M (q.1,p.2) ∨
+      qV           M (p.1,q.2) (q.1,p.2) ∨ qV           M (q.1,p.2) (p.1,q.2) := by
   by_contra! h
   obtain ⟨l,r,f,b⟩ := h
-  have non : ¬sideInside M p := by
+  have non : ¬qG         M p := by
     rintro ⟨_,_,_,_,_⟩
-    simp only [sideInside] at l r inside
-    unfold Adjacent at adj
+    simp only [qG] at l r inside
+    unfold qC at adj
     omega
-  have off : ¬sideVertex M p := by
+  have off : ¬qZ         M p := by
     intro old
-    simp only [sideInside,sideVertex] at old l r inside
-    unfold Adjacent at adj
+    simp only [qG,qZ] at old l r inside
+    unfold qC at adj
     omega
   rcases (sideBarrier even inside non adj).resolve_left off with ⟨_,_,p|p⟩
   · exact f p
@@ -1002,11 +1002,11 @@ theorem seamDeadline {n : ℕ} {p : Point} (hot : p∈tips n) (oct : Oct p)
 /-- The beam separates accepted edges for every clock. The unique candidate
 between strict opposite sides is the other diagonal of an already determined wire link. -/
 theorem noCrossBeam {t : ℕ} {p q : Point} (pos : 1≤q.1) (lower : p.2<p.1/2)
-    (upper : q.1/2<q.2) (near : Adjacent p q) : mkEdge p q∉structureAt t := by
+    (upper : q.1/2<q.2) (near : qC       p q) : mkEdge p q∉structureAt t := by
   intro present
   let a:=q.1.toNat
   have inc : p.1=q.1+1 ∧ p.2=q.2-1 ∧ p.1/2=q.2 ∧ q.1/2=p.2 := by
-    dsimp [Adjacent] at near;omega
+    dsimp [qC] at near;omega
   have link : mkEdge (beam (a+1)) (beam a)∈structureAt (a+1) := by
     simpa [beam] using peak_link (a+1) (by omega)
   have across : oppDiag (mkEdge p q)=mkEdge (beam (a+1)) (beam a) := by
@@ -1026,16 +1026,16 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 /- The moving rays form a staircase of horizontal and northeast edges.
 For the replay, the opposite diagonal of every watched interior edge
 must also touch the interior, or belong to the finite initial region. -/
-def northInside (p : Point) : Prop := 0<p.2 ∧ p.2<p.1/2
-def northClosed (p : Point) : Prop := 0≤p.2 ∧ p.2≤p.1/2
-def middleInside (p : Point) : Prop := p.1/2<p.2 ∧ p.2/2<p.1
-def middleClosed (p : Point) : Prop := p.1/2≤p.2 ∧ p.2/2≤p.1
-theorem northEdgesStay {p q : Point} {t : ℕ} (inner : northInside p)
-    (near : Adjacent p q) (edge : mkEdge p q∈structureAt t) : northClosed q := by
+def qt (p : Point) : Prop := 0<p.2 ∧ p.2<p.1/2
+def zS (p : Point) : Prop := 0≤p.2 ∧ p.2≤p.1/2
+def qm (p : Point) : Prop := p.1/2<p.2 ∧ p.2/2<p.1
+def zN (p : Point) : Prop := p.1/2≤p.2 ∧ p.2/2≤p.1
+theorem northEdgesStay {p q : Point} {t : ℕ} (inner : qt p)
+    (near : qC       p q) (edge : mkEdge p q∈structureAt t) : zS          q := by
   obtain ⟨pos,low⟩:=inner
-  refine ⟨by dsimp [Adjacent] at near;omega,?_⟩
+  refine ⟨by dsimp [qC] at near;omega,?_⟩
   by_contra! bad
-  apply noCrossBeam (p:=p) (q:=q) (by dsimp [Adjacent] at near;omega) low bad near edge
+  apply noCrossBeam (p:=p) (q:=q) (by dsimp [qC] at near;omega) low bad near edge
 
 end ToothpickGrowth.Room.Frozen.Sector
 end
@@ -1069,28 +1069,28 @@ section
 namespace ToothpickGrowth.Room.Primary
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
-def obInside (H : ℤ) (p : Point) : Prop :=
+def qO (H : ℤ) (p : Point) : Prop :=
   H<p.1+p.2 ∧ 2*(p.2-H)<p.1 ∧ 2*(p.1-H)<p.2
 
 def obRim (H : ℤ) (p : Point) : Prop :=
   0≤p.1 ∧ p.1≤2*H ∧ p.2=H+(p.1+1)/2
 
-def obVertex (H : ℤ) (p : Point) : Prop :=
+def qo (H : ℤ) (p : Point) : Prop :=
   (0≤p.1 ∧ 0≤p.2 ∧ (p.1+p.2=H-1 ∨ p.1+p.2=H)) ∨ obRim H p ∨ obRim H p.swap
 
-def roofDiagonal (H : ℤ) (a b : Point) : Prop :=
+def zH (H : ℤ) (a b : Point) : Prop :=
   0≤a.1 ∧ a.1<2*H ∧ a.1%2=0 ∧ a.2=H+a.1/2 ∧ b.1=a.1+1 ∧ b.2=a.2+1
 
-def obDiagonal (H : ℤ) (a b : Point) : Prop :=
-  roofDiagonal H a b ∨ roofDiagonal H a.swap b.swap
+def qu (H : ℤ) (a b : Point) : Prop :=
+  zH H a b ∨ zH H a.swap b.swap
 
-theorem obBarrier {H : ℤ} {p q : Point} (hp : 0<H) (inside : obInside H q)
-    (outside : ¬obInside H p) (neighbor : Adjacent p q) :
-    obVertex H p ∨
+theorem obBarrier {H : ℤ} {p q : Point} (hp : 0<H) (inside : qO H q)
+    (outside : ¬qO H p) (neighbor : qC p q) :
+    qo H p ∨
       (p.1≠q.1 ∧ p.2≠q.2 ∧
-        (obDiagonal H (p.1,q.2) (q.1,p.2) ∨ obDiagonal H (q.1,p.2) (p.1,q.2))) := by
+        (qu         H (p.1,q.2) (q.1,p.2) ∨ qu         H (q.1,p.2) (p.1,q.2))) := by
   rcases p with ⟨x,y⟩; rcases q with ⟨X,Y⟩
-  simp only [obInside,obVertex,obRim,obDiagonal,roofDiagonal,Adjacent,Prod.swap] at *
+  simp only [qO,qo,obRim,qu,zH,qC,Prod.swap] at *
   by_cases back : x+y≤H
   · left; omega
   · by_cases upper : x≤2*(y-H)
@@ -1144,12 +1144,12 @@ private theorem RoomAddressesFacts.swapAxis (s : Seed) (w : Point) :
   change (_,((s.V:ℤ)-s.U-s.H)+(2*s.H-w.2))=(_, -(((s.U:ℤ)-s.V-s.H)+w.2))
   congr 1 <;> ring
 def InSide (k : ℕ) (z : Point) : Prop :=
-  ∃ s : Seed, 2 ≤ s.H ∧ s.r+s.H≤2^k ∧ ∃ w, sideInside (2*s.H) w ∧ s.translate w=z
+  ∃ s : Seed, 2 ≤ s.H ∧ s.r+s.H≤2^k ∧ ∃ w, qG (2*s.H) w ∧ s.translate w=z
 private theorem RoomAddressesFacts.mirrorSide {k : ℕ} {z : Point} (hit : InSide k z) : InSide k (flipY z) := by
   obtain ⟨s,size,ends,w,inside,rfl⟩ := hit
   refine ⟨s.swap,size,by rwa [swapClock],(w.1,2*s.H-w.2),?_,swapAxis s w⟩
-  change sideInside (2*(s.H:ℤ)) (w.1,2*s.H-w.2)
-  dsimp [sideInside] at inside ⊢; omega
+  change qG (2*(s.H:ℤ)) (w.1,2*s.H-w.2)
+  dsimp [qG] at inside ⊢; omega
 private theorem RoomAddressesFacts.axisPositive {k r : ℕ} {z : ℤ} (rp : 0<r) (early : r<2^k)
     (lit : pascal r z≠0) (prior : pascal (r-1) (z-1)≠0) :
     z=r ∨ InSide k (2*(r:ℤ),z+1) := by
@@ -1169,7 +1169,7 @@ private theorem RoomAddressesFacts.axisPositive {k r : ℕ} {z : ℤ} (rp : 0<r)
   dsimp only at xx yy
   refine ⟨c.toSeed,by change 2≤c.half; omega,by rw [seedStart]; exact finish,
     (2*(c.d:ℤ)+1,(c.d:ℤ)+1),?_,?_⟩
-  · change sideInside (2*(c.half:ℤ)) _; dsimp [sideInside]; omega
+  · change qG (2*(c.half:ℤ)) _; dsimp [qG]; omega
   · dsimp [Seed.translate]; apply Prod.ext <;> dsimp <;> omega
 private theorem RoomAddressesFacts.pascalReflect (n : ℕ) (z : ℤ) : pascal n (-z)=pascal n z := by
   induction n generalizing z with
@@ -1228,18 +1228,18 @@ def free (s : Script) (tick : ℕ) (z : State) : Finset Edge :=
   (offers s tick z).filter fun e =>
     s.allowsEdge e ∧ e∉z.edges ∧ ¬(isDiag e=true ∧ oppDiag e∈z.edges)
 
-def accepted (s : Script) (tick : ℕ) (z : State) : Finset Edge :=
+def qD (s : Script) (tick : ℕ) (z : State) : Finset Edge :=
   let candidates := free s tick z
   candidates.filter fun e => ¬(isDiag e=true ∧ oppDiag e∈candidates)
 
-def arrivals (s : Script) (earlier added : Finset Edge) : Finset (Point × Point) :=
+def qd (s : Script) (earlier added : Finset Edge) : Finset (Point × Point) :=
   let sites := (vertices added \ vertices earlier).filter fun p =>
     s.allowed p ∧ (neighbors added p).card=1
   sites.biUnion fun p => (neighbors added p).image fun u => (p,u)
 
 def advance (s : Script) (tick : ℕ) (z : State) : State :=
-  let add := accepted s tick z
-  ⟨z.edges∪add,arrivals s z.edges add⟩
+  let add := qD s tick z
+  ⟨z.edges∪add,qd s z.edges add⟩
 
 def run (s : Script) : ℕ → State
   | 0 => initial s
@@ -1247,7 +1247,7 @@ def run (s : Script) : ℕ → State
 
 /-- The directed spatial parametrizations are retained separately so that
 clipping a jet can consult its source before the edge is canonicalized. -/
-def axialRear (H : ℕ) : Finset Edge :=
+def qv (H : ℕ) : Finset Edge :=
   (Finset.range H).biUnion fun i =>
     let y : ℤ := 2*(i:ℤ)+1
     {mkEdge (0,y) (1,y-1),mkEdge (0,y) (1,y+1)}
@@ -1255,12 +1255,12 @@ def axialRear (H : ℕ) : Finset Edge :=
 def sideLip (H : ℕ) (upper : Bool) (i : ℕ) : Point :=
   ((i:ℤ)+1,if upper then 2*(H:ℤ)-(i:ℤ)/2 else (i:ℤ)/2)
 
-def axialRoofs (H : ℕ) : Finset Edge :=
+def zv (H : ℕ) : Finset Edge :=
   (Finset.range (2*H)).biUnion fun i =>
     {mkEdge (sideLip H false i) (sideLip H false (i+1)),
      mkEdge (sideLip H true i) (sideLip H true (i+1))}
 
-def axialJets (H t : ℕ) : Finset (Point × Point) :=
+def qH (H t : ℕ) : Finset (Point × Point) :=
   if 4≤t ∧ t≤2*H ∧ t%2=0 then
     let d : ℤ := (t:ℤ)/2-1
     let x : ℤ := (t:ℤ)-1
@@ -1287,22 +1287,22 @@ def obJets (H t : ℕ) : Finset (Point × Point) :=
     {(p,q),(p.swap,q.swap)}
   else ∅
 
-def unoriented (J : Finset (Point × Point)) : Finset Edge :=
+def qW (J : Finset (Point × Point)) : Finset Edge :=
   J.image fun pair => mkEdge pair.1 pair.2
 
 def axial (H : ℕ) : Script where
-  walls := axialRear H ∪ axialRoofs H
-  jetsAt t := unoriented (axialJets H t)
+  walls := qv H ∪ zv H
+  jetsAt t := qW (qH H t)
 
 def oblique (H : ℕ) : Script where
   walls := obRear H ∪ obRoofs H
-  jetsAt t := unoriented (obJets H t)
+  jetsAt t := qW (obJets H t)
 
-theorem memArrivals {s : Script} {earlier added : Finset Edge} {p u : Point} :
-    (p,u)∈arrivals s earlier added ↔
+theorem qF {s : Script} {earlier added : Finset Edge} {p u : Point} :
+    (p,u)∈qd s earlier added ↔
       p∉vertices earlier ∧ s.allowed p=true ∧ (neighbors added p).card=1 ∧
         u∈neighbors added p := by
-  simp only [arrivals,Finset.mem_biUnion,Finset.mem_filter,Finset.mem_sdiff,Finset.mem_image,
+  simp only [qd,Finset.mem_biUnion,Finset.mem_filter,Finset.mem_sdiff,Finset.mem_image,
     Prod.mk.injEq]
   constructor
   · rintro ⟨v,⟨⟨_,old⟩,ok,one⟩,w,mem,rfl,rfl⟩
@@ -1321,7 +1321,7 @@ end AxialEnvelopeFacts
 open AxialEnvelopeFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
-def insideCap (c : ℤ) (p : Point) : Bool := decide (p.1+p.2<c)
+def qn (c : ℤ) (p : Point) : Bool := decide (p.1+p.2<c)
 
 /-- The one-sided lower nozzle. Its own launching endpoint is tested. -/
 def oneJet (h t : ℕ) (c : ℤ) : Finset Edge :=
@@ -1333,36 +1333,36 @@ def oneRoof (h : ℕ) : Finset Edge :=
   (Finset.range (2*h)).image fun i => mkEdge (sideLip h false i) (sideLip h false (i+1))
 
 def oneSide (h : ℕ) (c : ℤ) : Script where
-  walls := axialRear h ∪ oneRoof h
+  walls := qv h ∪ oneRoof h
   jetsAt t := oneJet h t c
-  allowed := insideCap c
+  allowed := qn c
 
 /-- A signed heading is cardinal at even installation clocks and diagonal at odd clocks. -/
 def heading (t : ℕ) (x y : ℤ) : Prop :=
   -1 ≤ x ∧ x ≤ 1 ∧ -1 ≤ y ∧ y ≤ 1 ∧
   if t%2=0 then (x=0 ∧ y≠0) ∨ (x≠0 ∧ y=0) else x≠0 ∧ y≠0
 
-def siteBound (t : ℕ) (p : Point) : Prop :=
+def qS (t : ℕ) (p : Point) : Prop :=
   p.1≤(t:ℤ)-1 ∧ p.2≤(t:ℤ)-2 ∧ p.1+p.2≤(t:ℤ)+((t:ℤ)+1)/2-1
 
 def segmentBound (t : ℕ) (e : Edge) : Prop :=
-  siteBound t e.1 ∧ siteBound t e.2 ∧
+  qS t e.1 ∧ qS t e.2 ∧
     heading t (e.1.1-e.2.1) (e.1.2-e.2.2)
 
 theorem reverseHeading {t x y} (hg : heading t x y) : heading t (-x) (-y) := by
   unfold heading at *
   by_cases ev : t%2=0 <;> simp [ev] at hg ⊢ <;> omega
 
-private theorem AxialEnvelopeFacts.pairBound {t : ℕ} {p q : Point} (hp : siteBound t p) (hq : siteBound t q)
+private theorem AxialEnvelopeFacts.pairBound {t : ℕ} {p q : Point} (hp : qS t p) (hq : qS t q)
     (hd : heading t (q.1-p.1) (q.2-p.2)) : segmentBound t (mkEdge p q) := by
   rcases mk_cases p q with eq|eq <;> rw [eq]
   · exact ⟨hp,hq,by simpa [neg_sub] using reverseHeading hd⟩
   · exact ⟨hq,hp,hd⟩
 
-private theorem AxialEnvelopeFacts.monotoneBound {t p} (hp : siteBound t p) : siteBound (t+1) p := by
-  unfold siteBound at *; push_cast; omega
+private theorem AxialEnvelopeFacts.monotoneBound {t p} (hp : qS        t p) : qS        (t+1) p := by
+  unfold qS at *; push_cast; omega
 
-theorem nextDirection {t x y b} (h : heading t x y) (turn : b∈branchDirs (x,y)) :
+theorem zV {t x y b} (h : heading t x y) (turn : b∈branchDirs (x,y)) :
     heading (t+1) b.1 b.2 := by
   rcases b with ⟨a,c⟩
   unfold heading at *
@@ -1377,9 +1377,9 @@ theorem nextDirection {t x y b} (h : heading t x y) (turn : b∈branchDirs (x,y)
     simp [branchDirs,nx,ny] at turn
     rcases turn with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp <;> omega
 
-private theorem AxialEnvelopeFacts.targetBound {t p} (hp : siteBound t p) {b : Point}
-    (hd : heading (t+1) b.1 b.2) : siteBound (t+1) (p+b) := by
-  unfold siteBound at *
+private theorem AxialEnvelopeFacts.targetBound {t p} (hp : qS t p) {b : Point}
+    (hd : heading (t+1) b.1 b.2) : qS        (t+1) (p+b) := by
+  unfold qS at *
   unfold heading at hd
   rcases p with ⟨x,y⟩; rcases b with ⟨a,c⟩
   dsimp at hp hd ⊢
@@ -1391,21 +1391,21 @@ private theorem AxialEnvelopeFacts.jetBound {h t c e} (jet : e∈oneJet h (t+1) 
   · rename_i ok
     simp only [Finset.mem_singleton] at jet
     subst e
-    apply pairBound <;> simp [siteBound,heading,ok.2.2.1] <;> omega
+    apply pairBound <;> simp [qS,heading,ok.2.2.1] <;> omega
   · simp at jet
 
 def TipBound (t : ℕ) (p u : Point) : Prop :=
-  siteBound t p ∧ heading t (p.1-u.1) (p.2-u.2)
+  qS t p ∧ heading t (p.1-u.1) (p.2-u.2)
 
-theorem currentEdges {h c t z} (tips : ∀ p u, (p,u)∈z.live → TipBound t p u)
-    {e} (he : e∈accepted (oneSide h c) (t+1) z) : segmentBound (t+1) e := by
+theorem zA {h c t z} (tips : ∀ p u, (p,u)∈z.live → TipBound t p u)
+    {e} (he : e∈qD       (oneSide h c) (t+1) z) : segmentBound (t+1) e := by
   obtain ⟨hf,_⟩:=Finset.mem_filter.mp he
   obtain ⟨sup,_⟩:=Finset.mem_filter.mp hf
   rcases Finset.mem_union.mp sup with seed|jet
   · obtain ⟨⟨p,u⟩,mem,branch⟩:=Finset.mem_biUnion.mp seed
     obtain ⟨b,hb,rfl⟩:=Finset.mem_image.mp branch
     obtain ⟨bound,old⟩:=tips p u mem
-    have hd:=nextDirection old (List.mem_toFinset.mp hb)
+    have hd:=zV old (List.mem_toFinset.mp hb)
     apply pairBound (monotoneBound bound) (targetBound bound hd)
     simpa using hd
   · exact jetBound jet
@@ -1416,21 +1416,21 @@ theorem allTips (h : ℕ) (c : ℤ) (t : ℕ) :
   | zero => simp [run,initial,oneSide]
   | succ t ih =>
     intro p u rec
-    obtain ⟨_,_,_,nbr⟩:=memArrivals.mp rec
+    obtain ⟨_,_,_,nbr⟩:=qF.mp rec
     obtain ⟨e,mem,ep⟩:=(neighbor_iff _ _ _).mp nbr
-    obtain ⟨a,b,hd⟩:=currentEdges ih mem
+    obtain ⟨a,b,hd⟩:=zA ih mem
     rcases ep with ⟨hp,hu⟩|⟨hu,hp⟩
     · exact ⟨hp ▸ a,by simpa [hp,hu] using hd⟩
     · exact ⟨hp ▸ b,by simpa [hp,hu,neg_sub] using reverseHeading hd⟩
 
 theorem allDynamic (h : ℕ) (c : ℤ) (t : ℕ) {e} (he : e∈(run (oneSide h c) t).edges)
-    (notWall : e∉(oneSide h c).walls) : siteBound t e.1 ∧ siteBound t e.2 := by
+    (notWall : e∉(oneSide h c).walls) : qS        t e.1 ∧ qS        t e.2 := by
   induction t with
   | zero => exact False.elim (notWall he)
   | succ t ih =>
     rcases Finset.mem_union.mp he with old|new
     · obtain ⟨a,b⟩:=ih old; exact ⟨monotoneBound a,monotoneBound b⟩
-    · obtain ⟨a,b,_⟩:=currentEdges (allTips h c t) new; exact ⟨a,b⟩
+    · obtain ⟨a,b,_⟩:=zA (allTips h c t) new; exact ⟨a,b⟩
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -1446,12 +1446,12 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 def color (t : ℕ) (p : Point) : Prop :=
   (p.1+p.2)%2=(((t:ℤ)/2)+1)%2
 
-theorem bothVertices {F : Finset Edge} {p q} (he : mkEdge p q∈F) :
+theorem qT {F : Finset Edge} {p q} (he : mkEdge p q∈F) :
     p∈vertices F ∧ q∈vertices F := by
   constructor <;> apply Finset.mem_biUnion.mpr <;> refine ⟨_,he,?_⟩ <;>
     rcases mk_cases p q with eq|eq <;> simp [eq]
 
-theorem wallsRemain (s : Script) (t : ℕ) : s.walls⊆(run s t).edges := by
+theorem qx          (s : Script) (t : ℕ) : s.walls⊆(run s t).edges := by
   induction t with
   | zero => exact le_rfl
   | succ t ih => exact ih.trans Finset.subset_union_left
@@ -1461,7 +1461,7 @@ theorem liveOld {s : Script} (empty : s.seeds=∅) {t : ℕ} {p u}
   cases t with
   | zero => simp [run,initial,empty] at hl
   | succ t =>
-    obtain ⟨_,_,_,nbr⟩:=memArrivals.mp hl
+    obtain ⟨_,_,_,nbr⟩:=qF.mp hl
     apply (vertex_iff _ _).mpr
     obtain ⟨ed,he,ep⟩:=(neighbor_iff _ _ _).mp nbr
     exact ⟨u,(neighbor_iff _ _ _).mpr ⟨ed,Finset.mem_union_right _ he,ep⟩⟩
@@ -1470,7 +1470,7 @@ theorem jetSource {h t : ℕ} (start : 4≤t) (end_ : t≤2*h) :
     ((t:ℤ)-1,(t:ℤ)/2-1)∈vertices (oneSide h c).walls := by
   have he : mkEdge (sideLip h false (t-2)) (sideLip h false ((t-2)+1))∈oneRoof h :=
     Finset.mem_image.mpr ⟨t-2,Finset.mem_range.mpr (by omega),rfl⟩
-  have ev:= (bothVertices (F:=(oneSide h c).walls) (Finset.mem_union_right _ he)).1
+  have ev:= (qT (F:=(oneSide h c).walls) (Finset.mem_union_right _ he)).1
   have hp : sideLip h false (t-2)=((t:ℤ)-1,(t:ℤ)/2-1) := by
     apply Prod.ext <;> dsimp [sideLip] <;> omega
   rwa [hp] at ev
@@ -1484,7 +1484,7 @@ private theorem AxialColorsFacts.colorStep {t : ℕ} {p b : Point} (old : color 
 
 /-- Every raw edge has a physically occupied launching point of the preceding
 color. The arrival has the new color and a unit cardinal/diagonal heading. -/
-theorem offerOrigin {h : ℕ} {c : ℤ} {t : ℕ}
+theorem zR {h : ℕ} {c : ℤ} {t : ℕ}
     (colors : ∀ p u, (p,u)∈(run (oneSide h c) t).live → color t p)
     {e} (he : e∈offers (oneSide h c) (t+1) (run (oneSide h c) t)) :
     ∃ p q, e=mkEdge p q ∧ p∈vertices (run (oneSide h c) t).edges ∧
@@ -1495,7 +1495,7 @@ theorem offerOrigin {h : ℕ} {c : ℤ} {t : ℕ}
     obtain ⟨b,hb,rfl⟩:=Finset.mem_image.mp branch
     have old:=colors _ _ mem
     have dir:=(allTips h c t _ _ mem).2
-    have next := nextDirection dir (List.mem_toFinset.mp hb)
+    have next := zV dir (List.mem_toFinset.mp hb)
     exact ⟨p,p+b,rfl,liveOld (s:=oneSide h c) rfl mem,(allTips h c t _ _ mem).1.2,old,colorStep old next,by simpa using next⟩
   · change e∈oneJet h (t+1) c at jet
     unfold oneJet at jet
@@ -1506,24 +1506,24 @@ theorem offerOrigin {h : ℕ} {c : ℤ} {t : ℕ}
       · have hv := (vertex_iff _ _).mp (jetSource (c:=c) ok.1 ok.2.1)
         obtain ⟨z,hit⟩:=hv
         obtain ⟨ed,mem,ep⟩:=(neighbor_iff _ _ _).mp hit
-        exact (vertex_iff _ _).mpr ⟨z,(neighbor_iff _ _ _).mpr ⟨ed,wallsRemain _ _ mem,ep⟩⟩
+        exact (vertex_iff _ _).mpr ⟨z,(neighbor_iff _ _ _).mpr ⟨ed,qx _ _ mem,ep⟩⟩
       · dsimp; omega
       · simp [color]; omega
       · simp [color]; omega
       · simp [heading,ok.2.2.1]
     · simp at jet
 
-theorem liveColor (h : ℕ) (c : ℤ) (t : ℕ) :
+theorem zi (h : ℕ) (c : ℤ) (t : ℕ) :
     ∀ p u, (p,u)∈(run (oneSide h c) t).live → color t p := by
   induction t with
   | zero => simp [run,initial,oneSide]
   | succ t ih =>
     intro p u rec
-    obtain ⟨absent,_,_,nbr⟩:=memArrivals.mp rec
+    obtain ⟨absent,_,_,nbr⟩:=qF.mp rec
     obtain ⟨e,mem,ep⟩:=(neighbor_iff _ _ _).mp nbr
     obtain ⟨hf,_⟩:=Finset.mem_filter.mp mem
     obtain ⟨raw,_⟩:=Finset.mem_filter.mp hf
-    obtain ⟨v,w,rfl,old,_,_,new,_⟩:=offerOrigin ih raw
+    obtain ⟨v,w,rfl,old,_,_,new,_⟩:=zR ih raw
     have ends : v=p ∨ w=p := by
       rcases mk_cases v w with eq|eq <;> rw [eq] at ep <;> dsimp at ep <;> tauto
     rcases ends with same|same
@@ -1534,18 +1534,18 @@ theorem noCross {h c t e} (dia : isDiag e=true)
     (raw : e∈offers (oneSide h c) (t+1) (run (oneSide h c) t)) :
     oppDiag e∉offers (oneSide h c) (t+1) (run (oneSide h c) t) := by
   intro other
-  obtain ⟨p,q,eq,_,_,cp,_,dir⟩:=offerOrigin (liveColor h c t) raw
-  obtain ⟨a,b,eq',_,_,ca,_,_⟩:=offerOrigin (liveColor h c t) other
+  obtain ⟨p,q,eq,_,_,cp,_,dir⟩:=zR (zi h c t) raw
+  obtain ⟨a,b,eq',_,_,ca,_,_⟩:=zR (zi h c t) other
   subst e
   rw [diag_mk] at dia
   rw [opp_mk] at eq'
   rcases in_mk_edge eq' with ⟨ha,_⟩|⟨_,ha⟩ <;> subst a <;>
     unfold color at cp ca <;> unfold heading at dir <;> simp at dia <;> dsimp at ca <;> omega
 
-theorem accepted_eq_free (h : ℕ) (c : ℤ) (t : ℕ) :
-    accepted (oneSide h c) (t+1) (run (oneSide h c) t)=free (oneSide h c) (t+1) (run (oneSide h c) t) := by
+theorem zD (h : ℕ) (c : ℤ) (t : ℕ) :
+    qD       (oneSide h c) (t+1) (run (oneSide h c) t)=free (oneSide h c) (t+1) (run (oneSide h c) t) := by
   ext e
-  simp only [accepted,Finset.mem_filter,and_iff_left_iff_imp]
+  simp only [qD,Finset.mem_filter,and_iff_left_iff_imp]
   intro mem bad
   exact noCross bad.1 (Finset.mem_filter.mp mem).1 (Finset.mem_filter.mp bad.2).1
 
@@ -1581,8 +1581,8 @@ private theorem NorthGasketFacts.wallShape {h : ℕ} {c : ℤ} {e} (wall : e∈(
     apply unordered (P:=fun p q => onLip p ∧ onLip q) (fun _ _ h => h.symm)
     simp [onLip,sideLip]
 
-theorem oldSegment {h t : ℕ} {c : ℤ} {p q : Point} (old : mkEdge p q∈(run (oneSide h c) t).edges) :
-    (p.1≤1 ∧ q.1≤1) ∨ (onLip p ∧ onLip q) ∨ (siteBound t p ∧ siteBound t q) := by
+theorem zk {h t : ℕ} {c : ℤ} {p q : Point} (old : mkEdge p q∈(run (oneSide h c) t).edges) :
+    (p.1≤1 ∧ q.1≤1) ∨ (onLip p ∧ onLip q) ∨ (qS        t p ∧ qS        t q) := by
   by_cases wall : mkEdge p q∈(oneSide h c).walls
   · have w:=wallShape wall
     rcases mk_cases p q with eq|eq <;> rw [eq] at w <;> dsimp at w <;> tauto
@@ -1599,25 +1599,25 @@ theorem topVacant {h t : ℕ} {c : ℤ} {p : Point} (tall : (t:ℤ)-2<p.2) (east
     unfold onLip at w
     rcases ends with ⟨hp,_⟩|⟨_,hp⟩ <;> rw [hp] at w <;> omega
   · have w:=allDynamic h c t he wall
-    unfold siteBound at w
+    unfold qS at w
     rcases ends with ⟨hp,_⟩|⟨_,hp⟩ <;> rw [hp] at w <;> omega
 
 /-- On the new north row, neither a historical edge nor a crossing diagonal
 can suppress an offer away from the straight back. -/
 theorem northAccepted {h t : ℕ} {c : ℤ} (age : 4≤t) {p q : Point} (prev : p.2=(t:ℤ)-2)
     (next : q.2=(t:ℤ)-1) (right : 1<q.1) (past : p.1≤(t:ℤ)+1) (width : q.1≤(t:ℤ)+1) :
-    mkEdge p q∈accepted (oneSide h c) (t+1) (run (oneSide h c) t) ↔
+    mkEdge p q∈qD (oneSide h c) (t+1) (run (oneSide h c) t) ↔
     mkEdge p q∈offers (oneSide h c) (t+1) (run (oneSide h c) t) := by
-  rw [accepted_eq_free]
+  rw [zD]
   have fresh : mkEdge p q∉(run (oneSide h c) t).edges := by
     intro he
-    have alt:=oldSegment he
-    unfold onLip siteBound at alt; omega
+    have alt:=zk he
+    unfold onLip qS at alt; omega
   have clear : oppDiag (mkEdge p q)∉(run (oneSide h c) t).edges := by
     rw [opp_mk]
     intro he
-    have alt:=oldSegment he
-    unfold onLip siteBound at alt; dsimp at alt; omega
+    have alt:=zk he
+    unfold onLip qS at alt; dsimp at alt; omega
   constructor
   · exact fun he => (Finset.mem_filter.mp he).1
   · exact fun raw => Finset.mem_filter.mpr ⟨raw,rfl,fresh,fun hx => clear hx.2⟩
@@ -1626,18 +1626,18 @@ theorem northAccepted {h t : ℕ} {c : ℤ} (age : 4≤t) {p q : Point} (prev : 
 both supporting lines from the preceding tick. -/
 theorem oldEnd {h t : ℕ} {c : ℤ} {p u : Point} (hl : (p,u)∈(run (oneSide h c) (t+1)).live) :
     u.2≤(t:ℤ)-2 ∧ u.1+u.2≤(t:ℤ)+((t:ℤ)+1)/2-1 := by
-  obtain ⟨absent,_,_,nbr⟩:=memArrivals.mp hl
+  obtain ⟨absent,_,_,nbr⟩:=qF.mp hl
   obtain ⟨e,mem,ends⟩:=(neighbor_iff _ _ _).mp nbr
   obtain ⟨hf,_⟩:=Finset.mem_filter.mp mem
   obtain ⟨raw,_⟩:=Finset.mem_filter.mp hf
-  obtain ⟨v,w,rfl,old,bound,_,_,_⟩:=offerOrigin (liveColor h c t) raw
+  obtain ⟨v,w,rfl,old,bound,_,_,_⟩:=zR (zi h c t) raw
   have choice : (v=p ∧ w=u) ∨ (v=u ∧ w=p) := by
     rcases mk_cases v w with eq|eq <;> rw [eq] at ends <;> dsimp at ends <;> tauto
   rcases choice with ⟨rfl,_⟩|⟨rfl,_⟩
   · exact False.elim (absent old)
   · exact bound
 
-theorem topDirection {h t : ℕ} {c : ℤ} {p u : Point} (hl : (p,u)∈(run (oneSide h c) t).live)
+theorem ze {h t : ℕ} {c : ℤ} {p u : Point} (hl : (p,u)∈(run (oneSide h c) t).live)
     (top : p.2=(t:ℤ)-2) : p.2-u.2=1 := by
   cases t with
   | zero => simp [run,initial,oneSide] at hl
@@ -1646,21 +1646,21 @@ theorem topDirection {h t : ℕ} {c : ℤ} {p u : Point} (hl : (p,u)∈(run (one
     have hd:=(allTips h c (t+1) _ _ hl).2
     unfold heading at hd; omega
 
-def northSteps (t : ℕ) : Finset Point :=
+def zO (t : ℕ) : Finset Point :=
   if t%2=0 then {(1,1),(-1,1)} else {(0,1)}
 
 theorem northTurns {h t : ℕ} {c : ℤ} {p u : Point} (hl : (p,u)∈(run (oneSide h c) t).live)
     (top : p.2=(t:ℤ)-2) {b : Point} (vertical : b.2=1) :
-    b∈branchDirs (p.1-u.1,p.2-u.2) ↔ b∈northSteps t := by
-  have vert := topDirection hl top
+    b∈branchDirs (p.1-u.1,p.2-u.2) ↔ b∈zO         t := by
+  have vert := ze hl top
   have dir := (allTips h c t p u hl).2
   unfold heading at dir
   rcases b with ⟨a,z⟩; change z=1 at vertical; subst z
   by_cases ev : t%2=0
   · have xx : p.1-u.1=0 := by rw [if_pos ev] at dir; omega
-    simp [branchDirs,vert,xx,northSteps,ev]
+    simp [branchDirs,vert,xx,zO,ev]
   · have xx : p.1-u.1≠0 := by rw [if_neg ev] at dir; omega
-    simp [branchDirs,vert,xx,northSteps,ev]
+    simp [branchDirs,vert,xx,zO,ev]
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -1675,18 +1675,18 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
 def points (z : State) : Finset Point := z.live.image Prod.fst
 
-theorem point_mem {z : State} {p : Point} : p∈points z ↔ ∃u,(p,u)∈z.live := by
+theorem qY        {z : State} {p : Point} : p∈points z ↔ ∃u,(p,u)∈z.live := by
   simp only [points,Finset.mem_image]
   constructor
   · rintro ⟨⟨a,b⟩,hit,rfl⟩; exact ⟨b,hit⟩
   · rintro ⟨u,hit⟩; exact ⟨(p,u),hit,rfl⟩
 
 private theorem NorthWaveFacts.canonicalBatch {h t : ℕ} {c : ℤ} {e}
-    (mem : e∈accepted (oneSide h c) (t+1) (run (oneSide h c) t)) :
+    (mem : e∈qD (oneSide h c) (t+1) (run (oneSide h c) t)) :
     mkEdge e.1 e.2=e := by
   obtain ⟨hf,_⟩:=Finset.mem_filter.mp mem
   obtain ⟨raw,_⟩:=Finset.mem_filter.mp hf
-  obtain ⟨p,q,rfl,_⟩:=offerOrigin (liveColor h c t) raw
+  obtain ⟨p,q,rfl,_⟩:=zR (zi h c t) raw
   exact canon_mk _ _
 
 private theorem NorthWaveFacts.jetBelow {h t : ℕ} {c : ℤ} {u q : Point} (age : 4≤t) (high : q.2=(t:ℤ)-1) :
@@ -1698,10 +1698,10 @@ private theorem NorthWaveFacts.jetBelow {h t : ℕ} {c : ℤ} {u q : Point} (age
     rcases in_mk_edge eq with ⟨_,h⟩|⟨_,h⟩ <;> rw [h] at high <;> dsimp at high <;> omega
   · simp at hit
 
-theorem northNeighbor {h t : ℕ} {c : ℤ} (age : 4≤t) {q u : Point}
+theorem xG {h t : ℕ} {c : ℤ} (age : 4≤t) {q u : Point}
     (high : q.2=(t:ℤ)-1) (right : 1<q.1) (width : q.1≤(t:ℤ)+1) :
-    u∈neighbors (accepted (oneSide h c) (t+1) (run (oneSide h c) t)) q ↔
-    u∈points (run (oneSide h c) t) ∧ q-u∈northSteps t := by
+    u∈neighbors (qD (oneSide h c) (t+1) (run (oneSide h c) t)) q ↔
+    u∈points (run (oneSide h c) t) ∧ q-u∈zO         t := by
   rw [neighbor_mk (fun _ he => canonicalBatch he),mk_swap u q]
   constructor
   · intro hit
@@ -1711,22 +1711,22 @@ theorem northNeighbor {h t : ℕ} {c : ℤ} (age : 4≤t) {q u : Point}
     · obtain ⟨⟨v,w⟩,hl,branch⟩:=Finset.mem_biUnion.mp base
       obtain ⟨b,hb,eq⟩:=Finset.mem_image.mp branch
       obtain ⟨bound,old⟩:=allTips h c t v w hl
-      have dh:=nextDirection old (List.mem_toFinset.mp hb)
+      have dh:=zV old (List.mem_toFinset.mp hb)
       rcases in_mk_edge eq with ⟨rfl,hq⟩|⟨rfl,_⟩
       · have yh:=congrArg Prod.snd hq
         change v.2+b.2=q.2 at yh
-        have top : v.2=(t:ℤ)-2 := by unfold heading at dh; unfold siteBound at bound; omega
+        have top : v.2=(t:ℤ)-2 := by unfold heading at dh; unfold qS at bound; omega
         have vert : b.2=1 := by omega
         have turn:=(northTurns hl top vert).mp (List.mem_toFinset.mp hb)
         have pd : q-v=b := by change v+b=q at hq; rw [←hq]; abel
-        exact ⟨point_mem.mpr ⟨w,hl⟩,pd ▸ turn⟩
+        exact ⟨qY.mpr ⟨w,hl⟩,pd ▸ turn⟩
       · change v.2=(t:ℤ)-1 at high
-        unfold siteBound at bound; omega
+        unfold qS at bound; omega
     · exact False.elim (jetBelow age high jet)
   · rintro ⟨hu,hstep⟩
-    obtain ⟨w,hl⟩:=point_mem.mp hu
+    obtain ⟨w,hl⟩:=qY.mp hu
     have vy : (q-u).2=1 := by
-      unfold northSteps at hstep
+      unfold zO at hstep
       split at hstep <;> simp at hstep
       · rcases hstep with h'|h' <;> rw [h']
       · rw [hstep]
@@ -1741,16 +1741,16 @@ theorem northNeighbor {h t : ℕ} {c : ℤ} (age : 4≤t) {q u : Point}
     have eq : u+(q-u)=q := by abel
     rw [eq]
 
-def northParents (z : State) (t : ℕ) (q : Point) : Finset Point :=
-  ((northSteps t).image fun d => q-d).filter fun p => p∈points z
+def zU (z : State) (t : ℕ) (q : Point) : Finset Point :=
+  ((zO t).image fun d => q-d).filter fun p => p∈points z
 
 theorem northStar {h t : ℕ} {c : ℤ} (age : 4≤t) {q : Point}
     (high : q.2=(t:ℤ)-1) (right : 1<q.1) (width : q.1≤(t:ℤ)+1) :
-    neighbors (accepted (oneSide h c) (t+1) (run (oneSide h c) t)) q=
-    northParents (run (oneSide h c) t) t q := by
+    neighbors (qD (oneSide h c) (t+1) (run (oneSide h c) t)) q=
+    zU           (run (oneSide h c) t) t q := by
   ext p
-  rw [northNeighbor age high right width]
-  simp only [northParents,Finset.mem_filter,Finset.mem_image]
+  rw [xG age high right width]
+  simp only [zU,Finset.mem_filter,Finset.mem_image]
   constructor
   · rintro ⟨hp,step⟩; exact ⟨⟨q-p,step,by abel⟩,hp⟩
   · rintro ⟨⟨b,mem,rfl⟩,hp⟩; exact ⟨hp,by simpa using mem⟩
@@ -1759,14 +1759,14 @@ theorem northCensus {h t : ℕ} {c : ℤ} (age : 4≤t) {q : Point}
     (high : q.2=(t:ℤ)-1) (right : 1<q.1) (width : q.1≤(t:ℤ)+1)
     (cap : q.1+q.2<c) :
     q∈points (run (oneSide h c) (t+1)) ↔
-    (northParents (run (oneSide h c) t) t q).card=1 := by
-  rw [point_mem,←northStar age high right width]
+    (zU           (run (oneSide h c) t) t q).card=1 := by
+  rw [qY,←northStar age high right width]
   have absent := @topVacant h t c q (by omega) right (by omega)
   constructor
-  · rintro ⟨u,hl⟩; exact (memArrivals.mp hl).2.2.1
+  · rintro ⟨u,hl⟩; exact (qF.mp hl).2.2.1
   · intro one
-    obtain ⟨u,hu⟩:=Finset.card_pos.mp (by omega : 0<(neighbors (accepted (oneSide h c) (t+1) (run (oneSide h c) t)) q).card)
-    exact ⟨u,memArrivals.mpr ⟨absent,by simpa [oneSide,insideCap] using cap,one,hu⟩⟩
+    obtain ⟨u,hu⟩:=Finset.card_pos.mp (by omega : 0<(neighbors (qD (oneSide h c) (t+1) (run (oneSide h c) t)) q).card)
+    exact ⟨u,qF.mpr          ⟨absent,by simpa [oneSide,qn] using cap,one,hu⟩⟩
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -1776,7 +1776,7 @@ section
 namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
-theorem quietBeforeFour (h : ℕ) (c : ℤ) (t : ℕ) (early : t<4) :
+theorem zX (h : ℕ) (c : ℤ) (t : ℕ) (early : t<4) :
     (run (oneSide h c) t).edges=(oneSide h c).walls ∧ (run (oneSide h c) t).live=∅ := by
   induction t with
   | zero => exact ⟨rfl,rfl⟩
@@ -1784,25 +1784,25 @@ theorem quietBeforeFour (h : ℕ) (c : ℤ) (t : ℕ) (early : t<4) :
     obtain ⟨edges,live⟩:=ih (by omega)
     have noJet : oneJet h (t+1) c=∅ := by
       unfold oneJet; rw [if_neg (by omega)]
-    have none : accepted (oneSide h c) (t+1) (run (oneSide h c) t)=∅ := by
-      simp only [accepted,free,offers,live,Finset.biUnion_empty,Finset.empty_union]
+    have none : qD       (oneSide h c) (t+1) (run (oneSide h c) t)=∅ := by
+      simp only [qD,free,offers,live,Finset.biUnion_empty,Finset.empty_union]
       change (((oneJet h (t+1) c).filter _).filter _)=∅
       simp [noJet]
-    change (run (oneSide h c) t).edges∪_= _ ∧ arrivals _ _ _=∅
+    change (run (oneSide h c) t).edges∪_= _ ∧ qd _ _ _=∅
     rw [none]
-    simp [edges,arrivals,vertices]
+    simp [edges,qd,vertices]
 
 theorem firstEdges (h : ℕ) (c : ℤ) (size : 2≤h) (cap : 5<c) :
-    accepted (oneSide h c) 4 (run (oneSide h c) 3) = {mkEdge (3,1) (3,2)} := by
-  have l0:=(quietBeforeFour h c 3 (by decide)).2
+    qD       (oneSide h c) 4 (run (oneSide h c) 3) = {mkEdge (3,1) (3,2)} := by
+  have l0:=(zX              h c 3 (by decide)).2
   have jet : oneJet h 4 c={mkEdge (3,1) (3,2)} := by
     unfold oneJet
     rw [if_pos (by norm_num; omega)]
     decide
   have none := @topVacant h 3 c (3,2) (by decide) (by decide) (by decide)
   have fresh : mkEdge (3,1) (3,2)∉(run (oneSide h c) 3).edges :=
-    fun he => none (bothVertices he).2
-  rw [accepted_eq_free h c 3]
+    fun he => none (qT he).2
+  rw [zD h c 3]
   unfold free offers
   rw [l0,Finset.biUnion_empty,Finset.empty_union]
   change (oneJet h 4 c).filter _=_
@@ -1814,21 +1814,21 @@ theorem firstEdges (h : ℕ) (c : ℤ) (size : 2≤h) (cap : 5<c) :
 
 theorem firstLive (h : ℕ) (c : ℤ) (size : 2≤h) (cap : 5<c) :
     (run (oneSide h c) 4).live={((3,2),(3,1))} := by
-  change arrivals _ _ _=_
+  change qd _ _ _=_
   rw [firstEdges h c size cap]
   let S:=(run (oneSide h c) 3).edges
   have nv : (3,2)∉vertices S := @topVacant h 3 c (3,2) (by decide) (by decide) (by decide)
   have sv : (3,1)∈vertices S := by
-    have h0:=(quietBeforeFour h c 3 (by decide)).1
+    have h0:=(zX              h c 3 (by decide)).1
     dsimp [S]; rw [h0]
     convert jetSource (h:=h) (t:=4) (c:=c) (by decide) (by omega) using 1 <;> norm_num
   have loc : vertices {mkEdge (3,1) (3,2)}={(3,1),(3,2)} := by decide
   have nbr : neighbors {mkEdge (3,1) (3,2)} (3,2)={(3,1)} := by decide
-  have yes : (oneSide h c).allowed (3,2)=true := by simp [oneSide,insideCap]; omega
+  have yes : (oneSide h c).allowed (3,2)=true := by simp [oneSide,qn]; omega
   ext r
   rcases r with ⟨p,u⟩
-  change (p,u)∈arrivals _ S _ ↔ _
-  rw [memArrivals,Finset.mem_singleton,Prod.mk.injEq]
+  change (p,u)∈qd _ S _ ↔ _
+  rw [qF,Finset.mem_singleton,Prod.mk.injEq]
   constructor
   · rintro ⟨fresh,_,_,hn⟩
     have atSite:=(vertex_iff _ _).mpr ⟨u,hn⟩
@@ -1906,24 +1906,24 @@ private theorem NorthPascalFacts.bitCongr {p q : Prop} [Decidable p] [Decidable 
   · simp [CensusBits.bit,hp,eq.mp hp]
   · simp [CensusBits.bit,hp,mt eq.mpr hp]
 
-def northSite (t : ℕ) (x : ℤ) : Point := (x,(t:ℤ)-2)
-def northBit (h : ℕ) (c : ℤ) (t : ℕ) (x : ℤ) : ZMod 2 :=
-  if northSite t x∈points (run (oneSide h c) t) then 1 else 0
+def qK (t : ℕ) (x : ℤ) : Point := (x,(t:ℤ)-2)
+def zK (h : ℕ) (c : ℤ) (t : ℕ) (x : ℤ) : ZMod 2 :=
+  if qK t x∈points (run (oneSide h c) t) then 1 else 0
 
 theorem oddArrival {h t : ℕ} {c x : ℤ} (age : 4≤t) (ev : t%2=0)
     (right : 1<x) (width : x≤(t:ℤ)+1) (cap : x+(t:ℤ)-1<c) :
-    northBit h c (t+1) x=northBit h c t (x-1)+northBit h c t (x+1) := by
+    zK       h c (t+1) x=zK       h c t (x-1)+zK       h c t (x+1) := by
   let z:=run (oneSide h c) t
-  let q:=northSite (t+1) x
-  let a:=northSite t (x-1)
-  let b:=northSite t (x+1)
-  have ab : a≠b := by intro same; have h':=congrArg Prod.fst same; dsimp [a,b,northSite] at h'; omega
-  have ca : q-(1,1)=a := by apply Prod.ext <;> dsimp [q,a,northSite] <;> omega
-  have cb : q-(-1,1)=b := by apply Prod.ext <;> dsimp [q,b,northSite] <;> omega
-  have census:=@northCensus h t c age q (by dsimp [q,northSite]; omega) right width (by dsimp [q,northSite]; omega)
-  have shape : northParents z t q=({a,b}:Finset Point).filter (·∈points z) := by
-    simp [northParents,northSteps,ev,ca,cb]
-  change q∈points _ ↔ (northParents z t q).card=1 at census
+  let q:=qK (t+1) x
+  let a:=qK t (x-1)
+  let b:=qK t (x+1)
+  have ab : a≠b := by intro same; have h':=congrArg Prod.fst same; dsimp [a,b,qK] at h'; omega
+  have ca : q-(1,1)=a := by apply Prod.ext <;> dsimp [q,a,qK] <;> omega
+  have cb : q-(-1,1)=b := by apply Prod.ext <;> dsimp [q,b,qK] <;> omega
+  have census:=@northCensus h t c age q (by dsimp [q,qK       ]; omega) right width (by dsimp [q,qK]; omega)
+  have shape : zU           z t q=({a,b}:Finset Point).filter (·∈points z) := by
+    simp [zU,zO,ev,ca,cb]
+  change q∈points _ ↔ (zU z t q).card=1 at census
   rw [shape] at census
   change CensusBits.bit (q∈points (run (oneSide h c) (t+1))) = CensusBits.bit (a∈points z) + CensusBits.bit (b∈points z)
   calc
@@ -1933,15 +1933,15 @@ theorem oddArrival {h t : ℕ} {c x : ℤ} (age : 4≤t) (ev : t%2=0)
 
 theorem evenArrival {h t : ℕ} {c x : ℤ} (age : 4≤t) (ev : t%2≠0)
     (right : 1<x) (width : x≤(t:ℤ)+1) (cap : x+(t:ℤ)-1<c) :
-    northBit h c (t+1) x=northBit h c t x := by
+    zK       h c (t+1) x=zK       h c t x := by
   let z:=run (oneSide h c) t
-  let q:=northSite (t+1) x
-  let a:=northSite t x
-  have ca : q-(0,1)=a := by apply Prod.ext <;> dsimp [q,a,northSite] <;> omega
-  have census:=@northCensus h t c age q (by dsimp [q,northSite]; omega) right width (by dsimp [q,northSite]; omega)
-  have shape : northParents z t q=({a}:Finset Point).filter (·∈points z) := by
-    simp [northParents,northSteps,ev,ca]
-  change q∈points _ ↔ (northParents z t q).card=1 at census
+  let q:=qK (t+1) x
+  let a:=qK t x
+  have ca : q-(0,1)=a := by apply Prod.ext <;> dsimp [q,a,qK] <;> omega
+  have census:=@northCensus h t c age q (by dsimp [q,qK       ]; omega) right width (by dsimp [q,qK]; omega)
+  have shape : zU           z t q=({a}:Finset Point).filter (·∈points z) := by
+    simp [zU,zO,ev,ca]
+  change q∈points _ ↔ (zU z t q).card=1 at census
   rw [shape] at census
   change CensusBits.bit (q∈points (run (oneSide h c) (t+1))) = CensusBits.bit (a∈points z)
   calc
@@ -1951,21 +1951,21 @@ theorem evenArrival {h t : ℕ} {c x : ℤ} (age : 4≤t) (ev : t%2≠0)
 
 theorem rearEven {h n : ℕ} {c : ℤ} (small : n<h) :
     (1,2*(n:ℤ)+2)∈vertices (oneSide h c).walls := by
-  have e : mkEdge (0,2*(n:ℤ)+1) (1,2*(n:ℤ)+1+1)∈axialRear h :=
+  have e : mkEdge (0,2*(n:ℤ)+1) (1,2*(n:ℤ)+1+1)∈qv h :=
     Finset.mem_biUnion.mpr ⟨n,Finset.mem_range.mpr small,by simp⟩
-  have atWall:= (bothVertices (F:=(oneSide h c).walls) (Finset.mem_union_left _ e)).2
+  have atWall:= (qT (F:=(oneSide h c).walls) (Finset.mem_union_left _ e)).2
   convert atWall using 1 <;> apply Prod.ext <;> dsimp <;> omega
 
-theorem oldWallQuiet {h t : ℕ} {c : ℤ} {p : Point} (mem : p∈vertices (oneSide h c).walls) :
+theorem xC {h t : ℕ} {c : ℤ} {p : Point} (mem : p∈vertices (oneSide h c).walls) :
     p∉points (run (oneSide h c) t) := by
   intro active
-  obtain ⟨u,hl⟩:=point_mem.mp active
+  obtain ⟨u,hl⟩:=qY.mp active
   cases t with
   | zero => simp [run,initial,oneSide] at hl
   | succ t =>
-    apply (memArrivals.mp hl).1
+    apply (qF.mp hl).1
     obtain ⟨e,wall,hp⟩:=Finset.mem_biUnion.mp mem
-    exact Finset.mem_biUnion.mpr ⟨e,wallsRemain _ t wall,hp⟩
+    exact Finset.mem_biUnion.mpr ⟨e,qx _ t wall,hp⟩
 
 private theorem NorthPascalFacts.farNorth {n : ℕ} {x : ℤ} (far : (n:ℤ)+3<x) : Axial.north n x=0 := by
   induction n generalizing x with
@@ -1976,11 +1976,11 @@ private theorem NorthPascalFacts.farNorth {n : ℕ} {x : ℤ} (far : (n:ℤ)+3<x
 
 theorem northPascal {h : ℕ} {c : ℤ} (size : 2≤h) (start : 5<c) (n : ℕ)
     (stop : n+2≤h) (x : ℤ) (right : 1<x) (cap : x+2+2*(n:ℤ)<c) :
-    northBit h c (4+2*n) x=Axial.north n x := by
+    zK       h c (4+2*n) x=Axial.north n x := by
   induction n generalizing x with
   | zero =>
-    simp only [Nat.mul_zero,Nat.add_zero,northBit,points,firstLive h c size start]
-    simp [northSite,Axial.north]
+    simp only [Nat.mul_zero,Nat.add_zero,zK,points,firstLive h c size start]
+    simp [qK,Axial.north]
   | succ n ih =>
     let t:=4+2*n
     have te : t%2=0 := by dsimp [t]; omega
@@ -1989,32 +1989,32 @@ theorem northPascal {h : ℕ} {c : ℤ} (size : 2≤h) (start : 5<c) (n : ℕ)
     by_cases width : x≤(t:ℤ)+1
     · rw [ttl,evenArrival (t:=t+1) (by omega) (by omega) right (by omega) (by dsimp [t]; omega),
           oddArrival age te right width (by dsimp [t]; omega)]
-      have xr : northBit h c t (x+1)=Axial.north n (x+1) :=
+      have xr : zK h c t (x+1)=Axial.north n (x+1) :=
         ih (by omega) (x+1) (by omega) (by omega)
-      have xl : northBit h c t (x-1)=Axial.north n (x-1) := by
+      have xl : zK       h c t (x-1)=Axial.north n (x-1) := by
         by_cases lo : 1<x-1
         · exact ih (by omega) (x-1) lo (by omega)
         · have x2 : x=2 := by omega
           subst x
-          have hp : northSite t (2-1)=(1,2*(n:ℤ)+2) := by apply Prod.ext <;> dsimp [northSite,t] <;> omega
-          have no := @oldWallQuiet h t c (1,2*(n:ℤ)+2) (rearEven (by omega))
+          have hp : qK        t (2-1)=(1,2*(n:ℤ)+2) := by apply Prod.ext <;> dsimp [qK,t] <;> omega
+          have no := @xC           h t c (1,2*(n:ℤ)+2) (rearEven (by omega))
           have az : Axial.north n 1=0 := by cases n <;> simp [Axial.north]
-          change (if northSite t (2-1)∈_ then (1:ZMod 2) else 0)=Axial.north n (2-1)
+          change (if qK t (2-1)∈_ then (1:ZMod 2) else 0)=Axial.north n (2-1)
           rw [hp,if_neg no]
           exact az.symm
       rw [xl,xr,Axial.north,if_pos right]
-    · have absent : northSite (4+2*(n+1)) x∉points (run (oneSide h c) (4+2*(n+1))) := by
+    · have absent : qK        (4+2*(n+1)) x∉points (run (oneSide h c) (4+2*(n+1))) := by
         intro hit
-        obtain ⟨u,hu⟩:=point_mem.mp hit
+        obtain ⟨u,hu⟩:=qY.mp hit
         have bound:=(allTips _ _ _ _ _ hu).1.1
-        dsimp [northSite,t] at bound width
+        dsimp [qK,t] at bound width
         omega
       rw [farNorth (by dsimp [t] at width; omega)]
-      simp [northBit,absent]
+      simp [zK,absent]
 
-theorem northSigned {h : ℕ} {c : ℤ} (size : 2≤h) (start : 5<c) (n : ℕ)
+theorem zz {h : ℕ} {c : ℤ} (size : 2≤h) (start : 5<c) (n : ℕ)
     (stop : n+2≤h) (x : ℤ) (right : 1<x) (cap : x+2+2*(n:ℤ)<c) :
-    northBit h c (4+2*n) x=pascal (n+2) (x-1) := by
+    zK       h c (4+2*n) x=pascal (n+2) (x-1) := by
   rw [northPascal size start n stop x right cap,Axial.northFormula,if_pos right]
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -2030,22 +2030,22 @@ theorem northEvenRecord {h : ℕ} {c : ℤ} (size : 2≤h) (start : 5<c) (n : �
     (on : pascal (n+2) (x-1)≠0) :
     ((x,2+2*(n:ℤ)),(x,1+2*(n:ℤ)))∈(run (oneSide h c) (4+2*n)).live := by
   let t:=4+2*n
-  let p:=northSite t x
-  have nz:= (northSigned size start n stop x right cap).trans_ne on
+  let p:=qK t x
+  have nz:= (zz size start n stop x right cap).trans_ne on
   have active : p∈points (run (oneSide h c) t) := by
     by_contra absent
     exact nz (if_neg absent)
-  obtain ⟨u,hl⟩:=point_mem.mp active
-  have hy:=topDirection hl (show p.2=(t:ℤ)-2 by rfl)
+  obtain ⟨u,hl⟩:=qY.mp active
+  have hy:=ze           hl (show p.2=(t:ℤ)-2 by rfl)
   have hd:=(allTips h c t p u hl).2
   have ev : t%2=0 := by dsimp [t]; omega
   rw [heading,if_pos ev] at hd
   have ue : u=(x,1+2*(n:ℤ)) := by
-    apply Prod.ext <;> dsimp [p,northSite,t] at hy hd ⊢ <;> omega
-  have pe : p=(x,2+2*(n:ℤ)) := by apply Prod.ext <;> dsimp [p,northSite,t] <;> omega
+    apply Prod.ext <;> dsimp [p,qK,t] at hy hd ⊢ <;> omega
+  have pe : p=(x,2+2*(n:ℤ)) := by apply Prod.ext <;> dsimp [p,qK,t] <;> omega
   simpa only [ue,pe] using hl
 
-theorem offeredTurn {s : Script} {t : ℕ} {z : State} {p u b : Point}
+theorem zy {s : Script} {t : ℕ} {z : State} {p u b : Point}
     (hl : (p,u)∈z.live) (turn : b∈branchDirs (p.1-u.1,p.2-u.2)) :
     mkEdge p (p+b)∈offers s t z := by
   apply Finset.mem_union_left
@@ -2055,13 +2055,13 @@ theorem northSourceClear {h t : ℕ} {c : ℤ} (age : 4≤t) {p q : Point}
     (prev : p.2=(t:ℤ)-2) (next : q.2=(t:ℤ)-1) (right : 1<p.1)
     (past : p.1≤(t:ℤ)+1) (width : q.1≤(t:ℤ)+1)
     (raw : mkEdge p q∈offers (oneSide h c) (t+1) (run (oneSide h c) t)) :
-    mkEdge p q∈accepted (oneSide h c) (t+1) (run (oneSide h c) t) := by
-  rw [accepted_eq_free]
+    mkEdge p q∈qD       (oneSide h c) (t+1) (run (oneSide h c) t) := by
+  rw [zD]
   have fresh : mkEdge p q∉(run (oneSide h c) t).edges := by
-    intro he; have alt:=oldSegment he; unfold onLip siteBound at alt; omega
+    intro he; have alt:=zk he; unfold onLip qS at alt; omega
   have clear : oppDiag (mkEdge p q)∉(run (oneSide h c) t).edges := by
-    rw [opp_mk]; intro he; have alt:=oldSegment he
-    unfold onLip siteBound at alt; dsimp at alt; omega
+    rw [opp_mk]; intro he; have alt:=zk he
+    unfold onLip qS at alt; dsimp at alt; omega
   exact Finset.mem_filter.mpr ⟨raw,rfl,fresh,fun hx => clear hx.2⟩
 
 /-- Every occupied north cell installs both diagonal links, even when a
@@ -2077,7 +2077,7 @@ theorem northForwardLink {h : ℕ} {c : ℤ} (size : 2≤h) (start : 5<c) (n : �
   have hd : (d,1)∈branchDirs (p.1-u.1,p.2-u.2) := by
     have yy : p.2-u.2=1 := by dsimp [p,u]; omega
     rcases step with rfl|rfl <;> simp [p,u,yy,branchDirs] <;> omega
-  have raw:= offeredTurn (s:=oneSide h c) (t:=4+2*n+1) hl hd
+  have raw:= zy (s:=oneSide h c) (t:=4+2*n+1) hl hd
   have eq : p+(d,1)=(x+d,3+2*(n:ℤ)) := by apply Prod.ext <;> dsimp [p] <;> omega
   rw [eq] at raw
   apply Finset.mem_union_right
@@ -2109,33 +2109,33 @@ private theorem NorthOddFacts.beyond {n : ℕ} {v : ℤ} (far : (n:ℤ)<v) : pas
 
 /-- Exact odd-row occupational bit at every strictly internal x, with
 the same clipping test as the executable source itself. -/
-theorem northOddSigned {h : ℕ} {c : ℤ} (size : 2≤h) (start : 5<c) (n : ℕ)
+theorem zW {h : ℕ} {c : ℤ} (size : 2≤h) (start : 5<c) (n : ℕ)
     (stop : n+2≤h) (x : ℤ) (right : 1<x) (cap : x+3+2*(n:ℤ)<c) :
-    northBit h c (4+2*n+1) x=pascal (n+3) (x-1) := by
+    zK       h c (4+2*n+1) x=pascal (n+3) (x-1) := by
   let t:=4+2*n
   by_cases width : x≤(t:ℤ)+1
   · rw [oddArrival (t:=t) (by dsimp [t]; omega) (by dsimp [t]; omega) right width (by dsimp [t]; omega)]
-    have xr:= northSigned size start n stop (x+1) (by omega) (by omega)
-    have xl : northBit h c t (x-1)=pascal (n+2) ((x-1)-1) := by
+    have xr:= zz          size start n stop (x+1) (by omega) (by omega)
+    have xl : zK       h c t (x-1)=pascal (n+2) ((x-1)-1) := by
       by_cases lo : 1<x-1
-      · exact northSigned size start n stop (x-1) lo (by omega)
+      · exact zz          size start n stop (x-1) lo (by omega)
       · have eq : x=2 := by omega
         subst x
-        have hp : northSite t (2-1)=(1,2*(n:ℤ)+2) := by apply Prod.ext <;> dsimp [northSite,t] <;> omega
-        have no:=@oldWallQuiet h t c (1,2*(n:ℤ)+2) (rearEven (by omega))
+        have hp : qK        t (2-1)=(1,2*(n:ℤ)+2) := by apply Prod.ext <;> dsimp [qK,t] <;> omega
+        have no:=@xC           h t c (1,2*(n:ℤ)+2) (rearEven (by omega))
         have origin : pascal (n+2) 0=0 := by
           change pascal (n+1) (-1)+pascal (n+1) 1=0
           rw [reflect,←two_mul,show (2:ZMod 2)=0 by decide,zero_mul]
-        simp only [northBit,hp,if_neg no]
+        simp only [zK,hp,if_neg no]
         exact origin.symm
     rw [xl,xr]
     change _=pascal (n+2) ((x-1)-1)+pascal (n+2) ((x-1)+1)
     rw [show x+1-1=(x-1)+1 by omega]
-  · have absent : northSite (t+1) x∉points (run (oneSide h c) (t+1)) := by
+  · have absent : qK        (t+1) x∉points (run (oneSide h c) (t+1)) := by
       intro hit
-      obtain ⟨u,hu⟩:=point_mem.mp hit
+      obtain ⟨u,hu⟩:=qY.mp hit
       have bound:=(allTips _ _ _ _ _ hu).1.1
-      dsimp [northSite,t] at bound width; omega
+      dsimp [qK,t] at bound width; omega
     rw [beyond (by dsimp [t] at width; omega)]
     exact if_neg absent
 
@@ -2169,24 +2169,24 @@ theorem northUpLink {h r : ℕ} {c x : ℤ} (base : 5<c) (age : 3≤r)
     mkEdge (x,2*(r:ℤ)-3) (x,2*(r:ℤ)-2)∈(run (oneSide h c) (2*r)).edges := by
   let n:=r-3
   let t:=4+2*n+1
-  let p:=northSite t x
+  let p:=qK t x
   have ne : n+3=r := by dsimp [n]; omega
   have ti : t+1=2*r := by dsimp [t]; omega
-  have pa : p=(x,2*(r:ℤ)-3) := by apply Prod.ext <;> dsimp [p,northSite,t] <;> omega
-  have qa : p+(0,1)=(x,2*(r:ℤ)-2) := by apply Prod.ext <;> dsimp [p,northSite,t] <;> omega
+  have pa : p=(x,2*(r:ℤ)-3) := by apply Prod.ext <;> dsimp [p,qK,t] <;> omega
+  have qa : p+(0,1)=(x,2*(r:ℤ)-2) := by apply Prod.ext <;> dsimp [p,qK,t] <;> omega
   have active : p∈points (run (oneSide h c) t) := by
     by_contra off
-    have formula:=northOddSigned (h:=h) (by omega) base n (by omega) x right (by omega)
+    have formula:=zW             (h:=h) (by omega) base n (by omega) x right (by omega)
     rw [ne] at formula
     exact on (formula.symm.trans (if_neg off))
-  obtain ⟨u,hl⟩:=point_mem.mp active
+  obtain ⟨u,hl⟩:=qY.mp active
   have hr : p.2=(t:ℤ)-2 := rfl
-  have turn := (northTurns (b:=(0,1)) hl hr rfl).mpr (by simp [northSteps,show t%2≠0 by dsimp [t]; omega])
-  have raw:=offeredTurn (s:=oneSide h c) (t:=t+1) hl turn
+  have turn := (northTurns (b:=(0,1)) hl hr rfl).mpr (by simp [zO        ,show t%2≠0 by dsimp [t]; omega])
+  have raw:=zy (s:=oneSide h c) (t:=t+1) hl turn
   have hh:=(allTips _ _ _ _ _ hl).1.1
   have sel := (northAccepted (t:=t) (h:=h) (c:=c) (q:=p+(0,1))
-      (by dsimp [t]; omega) hr (by dsimp [p,northSite]; omega)
-      (by dsimp [p,northSite]; omega) (by omega) (by dsimp; omega)).mpr raw
+      (by dsimp [t]; omega) hr (by dsimp [p,qK]; omega)
+      (by dsimp [p,qK       ]; omega) (by omega) (by dsimp; omega)).mpr raw
   have edge : mkEdge p (p+(0,1))∈(run (oneSide h c) (t+1)).edges := Finset.mem_union_right _ sel
   rwa [qa,pa,ti] at edge
 
@@ -2215,7 +2215,7 @@ namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
 /-- Physical placement of a straight-backed chamber in a north-Pascal hole. -/
-def northPlace (s : Primary.Seed) (p : Point) : Point :=
+def qA (s : Primary.Seed) (p : Point) : Point :=
   (1+s.y+p.2,2*(s.r:ℤ)-4+p.1)
 
 /-- At its first possible clock each uncropped exterior-facing edge of
@@ -2223,27 +2223,27 @@ the canonical lower or upper roof is already in the physical history.
 The tip that would land at or beyond the clip still installs its edge. -/
 theorem northRoofEdge (s : Primary.Seed) {h i : ℕ} {c : ℤ} (upper : Bool)
     (base : 5<c) (age : 3 ≤ s.r) (size : s.r+i/2≤h) (range : i<2*s.H)
-    (right : 1<(northPlace s (sideLip s.H upper i)).1)
-    (cap : (northPlace s (sideLip s.H upper i)).1+
-      (northPlace s (sideLip s.H upper i)).2<c) :
-    mkEdge (northPlace s (sideLip s.H upper i)) (northPlace s (sideLip s.H upper (i+1)))∈
+    (right : 1<(qA s (sideLip s.H upper i)).1)
+    (cap : (qA s (sideLip s.H upper i)).1+
+      (qA s (sideLip s.H upper i)).2<c) :
+    mkEdge (qA s (sideLip s.H upper i)) (qA s (sideLip s.H upper (i+1)))∈
       (run (oneSide h c) (2*s.r+i)).edges := by
   let d:=i/2
   let r:=s.r+d
-  let p:=northPlace s (sideLip s.H upper i)
-  let q:=northPlace s (sideLip s.H upper (i+1))
+  let p:=qA s (sideLip s.H upper i)
+  let q:=qA s (sideLip s.H upper (i+1))
   have small : d<s.H := by dsimp [d]; omega
   have alive:=Primary.lipRows s d small
   have lit : pascal r (p.1-1)≠0 := by
     cases upper
-    · convert alive.1 using 2 <;> dsimp [r,p,northPlace,sideLip,d] <;> omega
-    · convert alive.2 using 2 <;> dsimp [r,p,northPlace,sideLip,d] <;> omega
+    · convert alive.1 using 2 <;> dsimp [r,p,qA,sideLip,d] <;> omega
+    · convert alive.2 using 2 <;> dsimp [r,p,qA,sideLip,d] <;> omega
   have ra : 3≤r := by dsimp [r]; omega
   have lim : r≤h := size
   by_cases even : i%2=0
-  · have pY : p.2=2*(r:ℤ)-3 := by dsimp [p,r,d,northPlace,sideLip]; omega
+  · have pY : p.2=2*(r:ℤ)-3 := by dsimp [p,r,d,qA,sideLip]; omega
     have qeq : q=(p.1,2*(r:ℤ)-2) := by
-      cases upper <;> apply Prod.ext <;> dsimp [p,q,r,d,northPlace,sideLip] <;> omega
+      cases upper <;> apply Prod.ext <;> dsimp [p,q,r,d,qA,sideLip] <;> omega
     have peq : (p.1,2*(r:ℤ)-3)=p := Prod.ext rfl pY.symm
     have time : 2*r=2*s.r+i := by dsimp [r,d]; omega
     have bound : p.1+2*(r:ℤ)-3<c := by change p.1+p.2<c at cap; omega
@@ -2252,9 +2252,9 @@ theorem northRoofEdge (s : Primary.Seed) {h i : ℕ} {c : ℤ} (upper : Bool)
     rwa [peq,←qeq,time] at use
   · let dx : ℤ := if upper then -1 else 1
     have ok : dx=1 ∨ dx= -1 := by cases upper <;> simp [dx]
-    have pY : p.2=2*(r:ℤ)-2 := by dsimp [p,r,d,northPlace,sideLip]; omega
+    have pY : p.2=2*(r:ℤ)-2 := by dsimp [p,r,d,qA,sideLip]; omega
     have qeq : q=(p.1+dx,2*(r:ℤ)-1) := by
-      cases upper <;> apply Prod.ext <;> dsimp [p,q,r,d,dx,northPlace,sideLip] <;> omega
+      cases upper <;> apply Prod.ext <;> dsimp [p,q,r,d,dx,qA,sideLip] <;> omega
     have peq : (p.1,2*(r:ℤ)-2)=p := Prod.ext rfl pY.symm
     have time : 2*r+1=2*s.r+i := by dsimp [r,d]; omega
     have bound : p.1+2*(r:ℤ)-2<c := by change p.1+p.2<c at cap; omega
@@ -2275,14 +2275,14 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
 def level (t : ℕ) : ℤ := (t:ℤ)+((t:ℤ)+1)/2-1
 
-def slantSteps (t : ℕ) : Finset Point :=
+def qf (t : ℕ) : Finset Point :=
   if t%2=0 then {(1,1)} else {(1,0),(0,1)}
 
 theorem strictLevel (t : ℕ) : level t < level (t+1) := by unfold level; omega
 
-theorem maximalHeading {t : ℕ} {p q : Point} (hd : heading (t+1) (q.1-p.1) (q.2-p.2))
+theorem zd {t : ℕ} {p q : Point} (hd : heading (t+1) (q.1-p.1) (q.2-p.2))
     (prior : p.1+p.2≤level t) (high : q.1+q.2=level (t+1)) :
-    p.1+p.2=level t ∧ q-p∈slantSteps t := by
+    p.1+p.2=level t ∧ q-p∈qf         t := by
   unfold heading at hd
   unfold level at prior high ⊢
   rcases p with ⟨x,y⟩; rcases q with ⟨u,v⟩
@@ -2290,28 +2290,28 @@ theorem maximalHeading {t : ℕ} {p q : Point} (hd : heading (t+1) (q.1-p.1) (q.
   by_cases ev : t%2=0
   · have od : (t+1)%2≠0 := by omega
     rw [if_neg od] at hd
-    simp [slantSteps,ev,Prod.ext_iff]; omega
+    simp [qf,ev,Prod.ext_iff]; omega
   · have od : (t+1)%2=0 := by omega
     rw [if_pos od] at hd
-    simp [slantSteps,ev,Prod.ext_iff]; omega
+    simp [qf,ev,Prod.ext_iff]; omega
 
 theorem slantTurns {h : ℕ} {c : ℤ} {t p u} (hl : (p,u)∈(run (oneSide h c) t).live)
-    (high : p.1+p.2=level t) {b : Point} (want : b∈slantSteps t) :
+    (high : p.1+p.2=level t) {b : Point} (want : b∈qf t) :
     b∈branchDirs (p.1-u.1,p.2-u.2) := by
   cases t with
   | zero => simp [run,initial,oneSide] at hl
   | succ t =>
-    obtain ⟨_,inc⟩:=maximalHeading (allTips h c (t+1) p u hl).2 (oldEnd hl).2 high
+    obtain ⟨_,inc⟩:=zd (allTips h c (t+1) p u hl).2 (oldEnd hl).2 high
     by_cases ev : t%2=0
     · have od : (t+1)%2≠0 := by omega
-      simp only [slantSteps,if_pos ev,Finset.mem_singleton] at inc
+      simp only [qf,if_pos ev,Finset.mem_singleton] at inc
       have hx:=congrArg Prod.fst inc
       have hy:=congrArg Prod.snd inc
       change p.1-u.1=1 at hx; change p.2-u.2=1 at hy
-      simpa [branchDirs,hx,hy,slantSteps,od] using want
+      simpa [branchDirs,hx,hy,qf,od] using want
     · have od : (t+1)%2=0 := by omega
-      simp only [slantSteps,if_neg ev,Finset.mem_insert,Finset.mem_singleton] at inc
-      simp only [slantSteps,if_pos od,Finset.mem_singleton] at want
+      simp only [qf,if_neg ev,Finset.mem_insert,Finset.mem_singleton] at inc
+      simp only [qf,if_pos od,Finset.mem_singleton] at want
       subst b
       rcases inc with inc|inc <;> have hx:=congrArg Prod.fst inc <;> have hy:=congrArg Prod.snd inc <;>
         dsimp at hx hy <;> simp [branchDirs,hx,hy]
@@ -2331,7 +2331,7 @@ private theorem SlantGasketFacts.canonicalLocal {h : ℕ} {c : ℤ} {t} {e}
     · exact ih old
     · obtain ⟨hf,_⟩:=Finset.mem_filter.mp new
       obtain ⟨raw,_⟩:=Finset.mem_filter.mp hf
-      obtain ⟨v,w,rfl,_⟩:=offerOrigin (liveColor h c t) raw
+      obtain ⟨v,w,rfl,_⟩:=zR (zi h c t) raw
       exact canon_mk _ _
 
 theorem slantVacant {h t : ℕ} {c : ℤ} {q : Point} (high : level t<q.1+q.2)
@@ -2339,40 +2339,40 @@ theorem slantVacant {h t : ℕ} {c : ℤ} {q : Point} (high : level t<q.1+q.2)
   intro mem
   obtain ⟨v,nbr⟩:=(vertex_iff _ _).mp mem
   have edge:=(neighbor_mk (fun _ he => canonicalLocal he) q v).mp nbr
-  have cases_:=oldSegment edge
-  unfold onLip siteBound at cases_; unfold level at high; omega
+  have cases_:=zk edge
+  unfold onLip qS at cases_; unfold level at high; omega
 
 /-- An offer into the new, strict slant front cannot hit a prior segment
 or its diagonally opposite segment, even in the first interior strip above
 the lower staircase. -/
-theorem slantAccepted {h t : ℕ} {c : ℤ} {u q : Point} (high : q.1+q.2=level (t+1))
+theorem xF {h t : ℕ} {c : ℤ} {u q : Point} (high : q.1+q.2=level (t+1))
     (right : 1<q.1) (above : (q.1-1)/2<q.2) :
-    mkEdge u q∈accepted (oneSide h c) (t+1) (run (oneSide h c) t) ↔
+    mkEdge u q∈qD (oneSide h c) (t+1) (run (oneSide h c) t) ↔
     mkEdge u q∈offers (oneSide h c) (t+1) (run (oneSide h c) t) := by
-  rw [accepted_eq_free]
+  rw [zD]
   constructor
   · exact fun he => (Finset.mem_filter.mp he).1
   · intro raw
     have empty:= @slantVacant h t c q (by rw [high]; exact strictLevel _) right above
-    obtain ⟨p,v,eq,old,bnd,_,_,dir⟩:=offerOrigin (liveColor h c t) raw
+    obtain ⟨p,v,eq,old,bnd,_,_,dir⟩:=zR (zi h c t) raw
     rcases in_mk_edge eq with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
-    · have step:=(maximalHeading dir bnd.2 high).2
+    · have step:=(zd dir bnd.2 high).2
       apply Finset.mem_filter.mpr
-      refine ⟨raw,rfl,fun oldEdge => empty (bothVertices oldEdge).2,?_⟩
+      refine ⟨raw,rfl,fun oldEdge => empty (qT oldEdge).2,?_⟩
       rintro ⟨diag,opp⟩
       rw [opp_mk] at opp
-      have alt:=oldSegment opp
-      unfold onLip siteBound at alt; dsimp at alt
+      have alt:=zk opp
+      unfold onLip qS at alt; dsimp at alt
       rw [diag_mk] at diag
       simp at diag
       by_cases ev : t%2=0
-      · simp only [slantSteps,if_pos ev,Finset.mem_singleton] at step
+      · simp only [qf,if_pos ev,Finset.mem_singleton] at step
         have dx:=congrArg Prod.fst step
         have dy:=congrArg Prod.snd step
         dsimp at dx dy
         unfold level at high
         omega
-      · simp only [slantSteps,if_neg ev,Finset.mem_insert,Finset.mem_singleton] at step
+      · simp only [qf,if_neg ev,Finset.mem_insert,Finset.mem_singleton] at step
         rcases step with h'|h' <;> have dx:=congrArg Prod.fst h' <;> have dy:=congrArg Prod.snd h' <;>
           dsimp at dx dy <;> omega
     · exact False.elim (empty old)
@@ -2388,37 +2388,37 @@ end SlantWaveFacts
 open SlantWaveFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
-private theorem SlantWaveFacts.batchCanon {h c t} {e} (he : e∈accepted (oneSide h c) (t+1) (run (oneSide h c) t)) :
+private theorem SlantWaveFacts.batchCanon {h c t} {e} (he : e∈qD (oneSide h c) (t+1) (run (oneSide h c) t)) :
     mkEdge e.1 e.2=e := by
   obtain ⟨hf,_⟩:=Finset.mem_filter.mp he
   obtain ⟨raw,_⟩:=Finset.mem_filter.mp hf
-  obtain ⟨v,w,rfl,_⟩:=offerOrigin (liveColor h c t) raw
+  obtain ⟨v,w,rfl,_⟩:=zR (zi h c t) raw
   exact canon_mk _ _
 
 theorem slantNeighbor {h t : ℕ} {c : ℤ} {q u : Point}
     (high : q.1+q.2=level (t+1)) (right : 1<q.1) (above : (q.1-1)/2<q.2) :
-    u∈neighbors (accepted (oneSide h c) (t+1) (run (oneSide h c) t)) q ↔
-    (u∈points (run (oneSide h c) t) ∧ q-u∈slantSteps t) ∨ mkEdge u q∈oneJet h (t+1) c := by
-  rw [neighbor_mk (fun _ he => batchCanon he),mk_swap u q,slantAccepted high right above]
+    u∈neighbors (qD (oneSide h c) (t+1) (run (oneSide h c) t)) q ↔
+    (u∈points (run (oneSide h c) t) ∧ q-u∈qf         t) ∨ mkEdge u q∈oneJet h (t+1) c := by
+  rw [neighbor_mk (fun _ he => batchCanon he),mk_swap u q,xF high right above]
   constructor
   · intro raw
     rcases Finset.mem_union.mp raw with base|jet
     · obtain ⟨⟨v,w⟩,hl,branch⟩:=Finset.mem_biUnion.mp base
       obtain ⟨b,hb,eq⟩:=Finset.mem_image.mp branch
       obtain ⟨bound,old⟩:=allTips h c t v w hl
-      have dir:=nextDirection old (List.mem_toFinset.mp hb)
+      have dir:=zV old (List.mem_toFinset.mp hb)
       rcases in_mk_edge eq with ⟨rfl,hq⟩|⟨rfl,_⟩
       · change v+b=q at hq
         have dh : heading (t+1) (q.1-v.1) (q.2-v.2) := by rw [←hq]; simpa using dir
-        exact Or.inl ⟨point_mem.mpr ⟨w,hl⟩,(maximalHeading dh bound.2.2 high).2⟩
+        exact Or.inl ⟨qY.mpr ⟨w,hl⟩,(zd dh bound.2.2 high).2⟩
       · change v.1+v.2=level (t+1) at high
         have pre : v.1+v.2≤level t:=bound.2.2
         have strict:=strictLevel t; omega
     · exact Or.inr jet
   · rintro (⟨alive,step⟩|jet)
-    · obtain ⟨v,hl⟩:=point_mem.mp alive
+    · obtain ⟨v,hl⟩:=qY.mp alive
       have prior : u.1+u.2=level t := by
-        unfold slantSteps at step
+        unfold qf at step
         unfold level at high ⊢
         split at step
         · obtain eq:=Finset.mem_singleton.mp step
@@ -2435,8 +2435,8 @@ theorem slantNeighbor {h t : ℕ} {c : ℤ} {q u : Point}
       rw [eq]
     · exact Finset.mem_union_right _ jet
 
-def slantParents (h t : ℕ) (c : ℤ) (q : Point) : Finset Point :=
-  (((slantSteps t).image fun b => q-b).filter fun p => p∈points (run (oneSide h c) t)) ∪
+def zf (h t : ℕ) (c : ℤ) (q : Point) : Finset Point :=
+  (((qf t).image fun b => q-b).filter fun p => p∈points (run (oneSide h c) t)) ∪
     neighbors (oneJet h (t+1) c) q
 
 private theorem SlantWaveFacts.jetCanon (h t : ℕ) (c : ℤ) : ∀ e∈oneJet h t c, mkEdge e.1 e.2=e := by
@@ -2448,10 +2448,10 @@ private theorem SlantWaveFacts.jetCanon (h t : ℕ) (c : ℤ) : ∀ e∈oneJet h
 
 theorem slantStar {h t : ℕ} {c : ℤ} {q : Point}
     (high : q.1+q.2=level (t+1)) (right : 1<q.1) (above : (q.1-1)/2<q.2) :
-    neighbors (accepted (oneSide h c) (t+1) (run (oneSide h c) t)) q=slantParents h t c q := by
+    neighbors (qD       (oneSide h c) (t+1) (run (oneSide h c) t)) q=zf           h t c q := by
   ext p
   rw [slantNeighbor high right above]
-  simp only [slantParents,Finset.mem_union,Finset.mem_filter,Finset.mem_image,
+  simp only [zf,Finset.mem_union,Finset.mem_filter,Finset.mem_image,
     neighbor_mk (jetCanon _ _ _),mk_swap p q]
   constructor
   · rintro (⟨hp,step⟩|hj)
@@ -2463,14 +2463,14 @@ theorem slantStar {h t : ℕ} {c : ℤ} {q : Point}
 
 theorem slantCensus {h t : ℕ} {c : ℤ} {q : Point}
     (high : q.1+q.2=level (t+1)) (right : 1<q.1) (above : (q.1-1)/2<q.2) (cap : q.1+q.2<c) :
-    q∈points (run (oneSide h c) (t+1)) ↔ (slantParents h t c q).card=1 := by
-  rw [point_mem,←slantStar high right above]
+    q∈points (run (oneSide h c) (t+1)) ↔ (zf           h t c q).card=1 := by
+  rw [qY,←slantStar high right above]
   have absent := @slantVacant h t c q (by rw [high]; exact strictLevel _) right above
   constructor
-  · rintro ⟨u,hl⟩; exact (memArrivals.mp hl).2.2.1
+  · rintro ⟨u,hl⟩; exact (qF.mp hl).2.2.1
   · intro one
-    obtain ⟨u,hu⟩:=Finset.card_pos.mp (by omega : 0<(neighbors (accepted (oneSide h c) (t+1) (run (oneSide h c) t)) q).card)
-    exact ⟨u,memArrivals.mpr ⟨absent,by simpa [oneSide,insideCap] using cap,one,hu⟩⟩
+    obtain ⟨u,hu⟩:=Finset.card_pos.mp (by omega : 0<(neighbors (qD (oneSide h c) (t+1) (run (oneSide h c) t)) q).card)
+    exact ⟨u,qF.mpr          ⟨absent,by simpa [oneSide,qn] using cap,one,hu⟩⟩
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -2490,9 +2490,9 @@ private theorem SlantBitsFacts.bitCongr {p q : Prop} [Decidable p] [Decidable q]
   · simp [CensusBits.bit,hp,mt eq.mpr hp]
 
 def atBit (z : State) (p : Point) : ZMod 2 := if p∈points z then 1 else 0
-def slantNode (i j : ℤ) : Point := (2*i+j+2,i+2*j)
-def nodeClock (i j : ℕ) : ℕ := 2*(i+j+1)
-def pupil (i j : ℕ) : Point := slantNode i j
+def qJ (i j : ℤ) : Point := (2*i+j+2,i+2*j)
+def qE (i j : ℕ) : ℕ := 2*(i+j+1)
+def pupil (i j : ℕ) : Point := qJ i j
 
 theorem slantAdvance {h t : ℕ} {c : ℤ} {p : Point} (ev : t%2=0)
     (high : p.1+p.2=level t) (right : 1<p.1) (above : (p.1-1)/2<p.2)
@@ -2506,8 +2506,8 @@ theorem slantAdvance {h t : ℕ} {c : ℤ} {p : Point} (ev : t%2=0)
   have jet : oneJet h (t+1) c=∅ := by unfold oneJet; rw [if_neg (by omega)]
   have qi : q-(1,1)=p := by dsimp [q]; abel
   have census:=slantCensus (h:=h) qh qr qa qc
-  have parents : slantParents h t c q=({p}:Finset Point).filter (·∈points (run (oneSide h c) t)) := by
-    simp [slantParents,slantSteps,ev,qi,jet,neighbors]
+  have parents : zf           h t c q=({p}:Finset Point).filter (·∈points (run (oneSide h c) t)) := by
+    simp [zf,qf,ev,qi,jet,neighbors]
   rw [parents] at census
   change CensusBits.bit (q∈points (run (oneSide h c) (t+1)))=CensusBits.bit (p∈points (run (oneSide h c) t))
   calc
@@ -2517,16 +2517,16 @@ theorem slantAdvance {h t : ℕ} {c : ℤ} {p : Point} (ev : t%2=0)
 
 /-- At an even-clock node in the true positive j-band the jet gives the
 north neighbor precisely on the first row of the gasket. -/
-theorem jetAtNode {h i j : ℕ} {c : ℤ} (jpos : 0<j) (sz : nodeClock i j≤2*h)
+theorem jetAtNode {h i j : ℕ} {c : ℤ} (jpos : 0<j) (sz : qE i j≤2*h)
     (cap : (pupil i j).1+(pupil i j).2<c) :
-    neighbors (oneJet h (nodeClock i j) c) (pupil i j) =
+    neighbors (oneJet h (qE i j) c) (pupil i j) =
     if j=1 then {pupil i j-(0,1)} else ∅ := by
-  let T:=nodeClock i j
+  let T:=qE i j
   let a : Point := ((T:ℤ)-1,(T:ℤ)/2-1)
   let b : Point := ((T:ℤ)-1,(T:ℤ)/2)
-  have st : 4≤T := by dsimp [T,nodeClock]; omega
-  have ev : T%2=0 := by dsimp [T,nodeClock]; omega
-  have low : a.1+a.2<c := by dsimp [a,T,nodeClock,pupil,slantNode] at cap ⊢; omega
+  have st : 4≤T := by dsimp [T,qE]; omega
+  have ev : T%2=0 := by dsimp [T,qE]; omega
+  have low : a.1+a.2<c := by dsimp [a,T,qE,pupil,qJ] at cap ⊢; omega
   have only : oneJet h T c={mkEdge a b} := by
     unfold oneJet; rw [if_pos ⟨st,sz,ev,low⟩]
   change neighbors (oneJet h T c) _=_
@@ -2535,12 +2535,12 @@ theorem jetAtNode {h i j : ℕ} {c : ℤ} (jpos : 0<j) (sz : nodeClock i j≤2*h
     intro eq
     have xx:=congrArg Prod.fst eq
     have yy:=congrArg Prod.snd eq
-    dsimp [pupil,slantNode,a,T,nodeClock] at xx yy; omega
+    dsimp [pupil,qJ,a,T,qE] at xx yy; omega
   have dest : pupil i j=b ↔ j=1 := by
     constructor
     · intro eq
-      have xx:=congrArg Prod.fst eq; dsimp [pupil,slantNode,b,T,nodeClock] at xx; omega
-    · rintro rfl; apply Prod.ext <;> dsimp [pupil,slantNode,b,T,nodeClock] <;> omega
+      have xx:=congrArg Prod.fst eq; dsimp [pupil,qJ,b,T,qE] at xx; omega
+    · rintro rfl; apply Prod.ext <;> dsimp [pupil,qJ,b,T,qE] <;> omega
   ext u
   rw [neighbor_iff]
   simp only [Finset.mem_singleton,exists_eq_left]
@@ -2557,30 +2557,30 @@ theorem jetAtNode {h i j : ℕ} {c : ℤ} (jpos : 0<j) (sz : nodeClock i j≤2*h
 
 /-- The exact two-slot cardinal update. The scripted north arrival at
 j=1 is united with the north slot before the count is taken. -/
-theorem nodeRec {h i j : ℕ} {c : ℤ} (jp : 0<j) (sz : nodeClock i j≤2*h)
+theorem nodeRec {h i j : ℕ} {c : ℤ} (jp : 0<j) (sz : qE i j≤2*h)
     (cap : (pupil i j).1+(pupil i j).2<c) :
-    let T:=nodeClock i j
+    let T:=qE i j
     let z:=run (oneSide h c) (T-1)
     let q:=pupil i j
     atBit (run (oneSide h c) T) q=
       atBit z (q-(1,0)) + (if j=1 then 1 else atBit z (q-(0,1))) := by
   dsimp only
-  let T:=nodeClock i j
+  let T:=qE i j
   let q:=pupil i j
   let z:=run (oneSide h c) (T-1)
   let a:=q-(1,0); let b:=q-(0,1)
-  have age : 4≤T := by dsimp [T,nodeClock]; omega
+  have age : 4≤T := by dsimp [T,qE]; omega
   have back : T-1+1=T := by omega
-  have odd : (T-1)%2≠0 := by dsimp [T,nodeClock]; omega
-  have hi : q.1+q.2=level ((T-1)+1) := by rw [back]; dsimp [q,pupil,slantNode,level,T,nodeClock]; omega
-  have right : 1<q.1 := by dsimp [q,pupil,slantNode]; omega
-  have above : (q.1-1)/2<q.2 := by dsimp [q,pupil,slantNode]; omega
+  have odd : (T-1)%2≠0 := by dsimp [T,qE]; omega
+  have hi : q.1+q.2=level ((T-1)+1) := by rw [back]; dsimp [q,pupil,qJ,level,T,qE]; omega
+  have right : 1<q.1 := by dsimp [q,pupil,qJ]; omega
+  have above : (q.1-1)/2<q.2 := by dsimp [q,pupil,qJ]; omega
   have cen:=slantCensus (h:=h) hi right above cap
   have jets:=jetAtNode (h:=h) jp sz cap
   change neighbors (oneJet h T c) q=(if j=1 then {b} else ∅) at jets
-  have parents : slantParents h (T-1) c q =
+  have parents : zf h (T-1) c q =
       ({a,b}:Finset Point).filter (·∈points z) ∪ (if j=1 then {b} else ∅) := by
-    simp [slantParents,slantSteps,odd,back,jets,z,a,b]
+    simp [zf,qf,odd,back,jets,z,a,b]
   rw [parents,back] at cen
   have ab : a≠b := by intro contra; have hh:=congrArg Prod.fst contra; dsimp [a,b] at hh; omega
   change CensusBits.bit (q∈points (run (oneSide h c) T)) =
@@ -2600,59 +2600,59 @@ namespace SlantPascalFacts
 end SlantPascalFacts
 open SlantPascalFacts
 
-def nodeValue (h : ℕ) (c : ℤ) (i j : ℕ) : ZMod 2 :=
-  if j=0 then 1 else atBit (run (oneSide h c) (nodeClock i j)) (pupil i j)
+def zE (h : ℕ) (c : ℤ) (i j : ℕ) : ZMod 2 :=
+  if j=0 then 1 else atBit (run (oneSide h c) (qE i j)) (pupil i j)
 
 private theorem SlantPascalFacts.midValue {h i j : ℕ} {c : ℤ} (pos : 0<j)
     (cap : (pupil i j).1+(pupil i j).2+2<c) :
-    atBit (run (oneSide h c) (nodeClock i j+1)) (pupil i j+(1,1))=nodeValue h c i j := by
-  rw [nodeValue,if_neg (by omega)]
-  apply slantAdvance (by dsimp [nodeClock]; omega) _ _ _ cap <;>
-    dsimp [pupil,slantNode,level,nodeClock] <;> omega
+    atBit (run (oneSide h c) (qE        i j+1)) (pupil i j+(1,1))=zE        h c i j := by
+  rw [zE       ,if_neg (by omega)]
+  apply slantAdvance (by dsimp [qE]; omega) _ _ _ cap <;>
+    dsimp [pupil,qJ,level,qE] <;> omega
 
 private theorem SlantPascalFacts.eastSlot {h i j : ℕ} {c : ℤ} (jp : 0<j)
     (cap : (pupil (i+1) j).1+(pupil (i+1) j).2<c) :
-    atBit (run (oneSide h c) (nodeClock (i+1) j-1)) (pupil (i+1) j-(1,0))=nodeValue h c i j := by
+    atBit (run (oneSide h c) (qE        (i+1) j-1)) (pupil (i+1) j-(1,0))=zE        h c i j := by
   have eq : pupil (i+1) j-(1,0)=pupil i j+(1,1) := by
-    apply Prod.ext <;> dsimp [pupil,slantNode] <;> omega
-  rw [eq,show nodeClock (i+1) j-1=nodeClock i j+1 by dsimp [nodeClock]; omega]
+    apply Prod.ext <;> dsimp [pupil,qJ] <;> omega
+  rw [eq,show qE        (i+1) j-1=qE        i j+1 by dsimp [qE]; omega]
   apply midValue jp
-  dsimp [pupil,slantNode] at cap ⊢; omega
+  dsimp [pupil,qJ] at cap ⊢; omega
 
 private theorem SlantPascalFacts.eastZero {h j : ℕ} {c : ℤ} :
-    atBit (run (oneSide h c) (nodeClock 0 j-1)) (pupil 0 j-(1,0))=0 := by
+    atBit (run (oneSide h c) (qE        0 j-1)) (pupil 0 j-(1,0))=0 := by
   apply if_neg
   intro mem
-  obtain ⟨u,live⟩:=point_mem.mp mem
+  obtain ⟨u,live⟩:=qY.mp mem
   have top:=(allTips _ _ _ _ _ live).1.2.1
-  dsimp [pupil,slantNode,nodeClock] at top; omega
+  dsimp [pupil,qJ,qE] at top; omega
 
 private theorem SlantPascalFacts.northSlot {h i j : ℕ} {c : ℤ}
     (cap : (pupil i (j+1)).1+(pupil i (j+1)).2<c) :
     (if j+1=1 then (1:ZMod 2) else
-      atBit (run (oneSide h c) (nodeClock i (j+1)-1)) (pupil i (j+1)-(0,1)))=nodeValue h c i j := by
+      atBit (run (oneSide h c) (qE        i (j+1)-1)) (pupil i (j+1)-(0,1)))=zE        h c i j := by
   by_cases zero : j=0
-  · subst j; simp [nodeValue]
+  · subst j; simp [zE]
   · rw [if_neg (by omega)]
     obtain ⟨k,rfl⟩:=Nat.exists_eq_succ_of_ne_zero zero
     have eq : pupil i (k+1+1)-(0,1)=pupil i (k+1)+(1,1) := by
-      apply Prod.ext <;> dsimp [pupil,slantNode] <;> omega
-    rw [eq,show nodeClock i (k+1+1)-1=nodeClock i (k+1)+1 by dsimp [nodeClock]; omega]
+      apply Prod.ext <;> dsimp [pupil,qJ] <;> omega
+    rw [eq,show qE        i (k+1+1)-1=qE        i (k+1)+1 by dsimp [qE]; omega]
     apply midValue (by omega)
-    dsimp [pupil,slantNode] at cap ⊢; omega
+    dsimp [pupil,qJ] at cap ⊢; omega
 
-private theorem SlantPascalFacts.leftValue {h j : ℕ} {c : ℤ} (size : nodeClock 0 (j+1)≤2*h)
+private theorem SlantPascalFacts.leftValue {h j : ℕ} {c : ℤ} (size : qE 0 (j+1)≤2*h)
     (cap : (pupil 0 (j+1)).1+(pupil 0 (j+1)).2<c) :
-    nodeValue h c 0 (j+1)=nodeValue h c 0 j := by
-  simp only [nodeValue,if_neg (Nat.succ_ne_zero j)]
+    zE        h c 0 (j+1)=zE        h c 0 j := by
+  simp only [zE,if_neg (Nat.succ_ne_zero j)]
   rw [nodeRec (by omega) size cap]
   simp only [eastZero,zero_add]
   exact northSlot cap
 
-private theorem SlantPascalFacts.interiorValue {h i j : ℕ} {c : ℤ} (size : nodeClock (i+1) (j+1)≤2*h)
+private theorem SlantPascalFacts.interiorValue {h i j : ℕ} {c : ℤ} (size : qE (i+1) (j+1)≤2*h)
     (cap : (pupil (i+1) (j+1)).1+(pupil (i+1) (j+1)).2<c) :
-    nodeValue h c (i+1) (j+1)=nodeValue h c i (j+1)+nodeValue h c (i+1) j := by
-  rw [show nodeValue h c (i+1) (j+1)=_ from if_neg (Nat.succ_ne_zero j),nodeRec (by omega) size cap]
+    zE        h c (i+1) (j+1)=zE        h c i (j+1)+zE        h c (i+1) j := by
+  rw [show zE        h c (i+1) (j+1)=_ from if_neg (Nat.succ_ne_zero j),nodeRec (by omega) size cap]
   rw [eastSlot (by omega) cap,northSlot cap]
 
 private theorem SlantPascalFacts.past {n : ℕ} {v : ℤ} (far : v < -(n:ℤ) ∨ (n:ℤ)<v) : pascal n v=0 := by
@@ -2679,25 +2679,25 @@ private theorem SlantPascalFacts.cellNext (i j : ℕ) :
 
 /-- Exact physical Pascal profile, including clipping and the missing j=0
 boundary supplied by the vertical script. The j=0 field is virtual. -/
-theorem slantCell (h : ℕ) (c : ℤ) (i j : ℕ) (sz : nodeClock i j≤2*h)
+theorem slantCell (h : ℕ) (c : ℤ) (i j : ℕ) (sz : qE i j≤2*h)
     (cap : (pupil i j).1+(pupil i j).2<c) :
-    nodeValue h c i j=Primary.cell i j := by
+    zE        h c i j=Primary.cell i j := by
   induction i generalizing j with
   | zero =>
     induction j with
     | zero => rfl
     | succ j ih =>
-      rw [leftValue sz cap,ih (by dsimp [nodeClock] at sz ⊢; omega) (by dsimp [pupil,slantNode] at cap ⊢; omega)]
+      rw [leftValue sz cap,ih (by dsimp [qE       ] at sz ⊢; omega) (by dsimp [pupil,qJ] at cap ⊢; omega)]
       have axis (n : ℕ) : Primary.cell 0 n=1 := by
         simpa only [Primary.cell,Nat.zero_add,Int.natCast_zero,zero_sub] using (extremes n).2
       rw [axis,axis]
   | succ i old =>
     induction j with
-    | zero => simpa [nodeValue,Primary.cell] using (extremes (i+1)).1.symm
+    | zero => simpa [zE,Primary.cell] using (extremes (i+1)).1.symm
     | succ j ih =>
       rw [interiorValue sz cap,cellNext]
-      rw [old (j+1) (by dsimp [nodeClock] at sz ⊢; omega) (by dsimp [pupil,slantNode] at cap ⊢; omega)]
-      rw [ih (by dsimp [nodeClock] at sz ⊢; omega) (by dsimp [pupil,slantNode] at cap ⊢; omega)]
+      rw [old (j+1) (by dsimp [qE       ] at sz ⊢; omega) (by dsimp [pupil,qJ] at cap ⊢; omega)]
+      rw [ih (by dsimp [qE       ] at sz ⊢; omega) (by dsimp [pupil,qJ] at cap ⊢; omega)]
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -2723,9 +2723,9 @@ theorem atMostBirth {s : Script} {a t : ℕ} {p u : Point}
     (seen : p∈vertices (run s a).edges) (live : (p,u)∈(run s t).live) : t≤a := by
   cases t with
   | zero => omega
-  | succ t => by_contra bad; exact (memArrivals.mp live).1 (sitePersists s (by omega : a≤t) seen)
+  | succ t => by_contra bad; exact (qF.mp          live).1 (sitePersists s (by omega : a≤t) seen)
 
-theorem northWallClock {h a t : ℕ} {c : ℤ} {p u : Point}
+theorem zc {h a t : ℕ} {c : ℤ} {p u : Point}
     (row : p.2=(a:ℤ)-2) (seen : p∈vertices (run (oneSide h c) a).edges)
     (live : (p,u)∈(run (oneSide h c) t).live) : t=a := by
   have past:=atMostBirth seen live
@@ -2743,24 +2743,24 @@ theorem slantWallClock {h a t : ℕ} {c : ℤ} {p u : Point}
 Pascal address; the virtual j=0 roof is excluded by the x-speed bound. -/
 theorem slantAddress {h r : ℕ} {c : ℤ} {p u : Point} (size : r≤h)
     (high : p.1+p.2=level (2*r)) (live : (p,u)∈(run (oneSide h c) (2*r)).live) :
-    ∃ i j : ℕ, 0<j ∧ nodeClock i j=2*r ∧ pupil i j=p ∧ Primary.cell i j≠0 := by
+    ∃ i j : ℕ, 0<j ∧ qE        i j=2*r ∧ pupil i j=p ∧ Primary.cell i j≠0 := by
   have bound:=(allTips _ _ _ _ _ live).1
-  unfold siteBound at bound; unfold level at high
+  unfold qS at bound; unfold level at high
   let i:=(p.1-(r:ℤ)-1).toNat
   let j:=(2*(r:ℤ)-p.1).toNat
   have ii : (i:ℤ)=p.1-(r:ℤ)-1 := Int.toNat_of_nonneg (by omega)
   have jj : (j:ℤ)=2*(r:ℤ)-p.1 := Int.toNat_of_nonneg (by omega)
   have pos : 0<j := by omega
-  have clock : nodeClock i j=2*r := by dsimp [nodeClock]; omega
-  have whereAt : pupil i j=p := by apply Prod.ext <;> dsimp [pupil,slantNode] <;> omega
+  have clock : qE        i j=2*r := by dsimp [qE]; omega
+  have whereAt : pupil i j=p := by apply Prod.ext <;> dsimp [pupil,qJ] <;> omega
   have allowed : p.1+p.2<c := by
     cases q : 2*r with
     | zero => rw [q] at live; simp [run,initial,oneSide] at live
     | succ t =>
       rw [q] at live
-      simpa only [oneSide,insideCap,decide_eq_true_eq] using (memArrivals.mp live).2.1
+      simpa only [oneSide,qn,decide_eq_true_eq] using (qF.mp live).2.1
   have coeff:=slantCell h c i j (by omega) (by rwa [whereAt])
-  rw [nodeValue,if_neg (by omega),clock,whereAt,atBit,if_pos (point_mem.mpr ⟨u,live⟩)] at coeff
+  rw [zE       ,if_neg (by omega),clock,whereAt,atBit,if_pos (qY.mpr ⟨u,live⟩)] at coeff
   exact ⟨i,j,pos,clock,whereAt,coeff ▸ one_ne_zero⟩
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -2780,10 +2780,10 @@ theorem northRowLive {h r : ℕ} {c x : ℤ} (base : 5<c) (age : 2≤r) (limit :
   let n:=r-2
   have nrow : n+2=r := by dsimp [n]; omega
   have t : 4+2*n=2*r := by omega
-  have value:=northSigned (h:=h) (by omega) base n (by omega) x right (by omega)
+  have value:=zz          (h:=h) (by omega) base n (by omega) x right (by omega)
   rw [nrow,t] at value
   by_contra off
-  have eq : northSite (2*r) x=(x,2*(r:ℤ)-2) := by apply Prod.ext <;> dsimp [northSite] <;> omega
+  have eq : qK        (2*r) x=(x,2*(r:ℤ)-2) := by apply Prod.ext <;> dsimp [qK] <;> omega
   exact on (value.symm.trans (if_neg (eq ▸ off)))
 
 theorem northOddLive {h r : ℕ} {c x : ℤ} (base : 5<c) (age : 3≤r) (limit : r-1≤h)
@@ -2792,35 +2792,35 @@ theorem northOddLive {h r : ℕ} {c x : ℤ} (base : 5<c) (age : 3≤r) (limit :
   let n:=r-3
   have nrow : n+3=r := by dsimp [n]; omega
   have t : 4+2*n+1=2*r-1 := by omega
-  have value:=northOddSigned (h:=h) (by omega) base n (by omega) x right (by omega)
+  have value:=zW             (h:=h) (by omega) base n (by omega) x right (by omega)
   rw [nrow,t] at value
   by_contra off
-  have eq : northSite (2*r-1) x=(x,2*(r:ℤ)-3) := by apply Prod.ext <;> dsimp [northSite] <;> omega
+  have eq : qK        (2*r-1) x=(x,2*(r:ℤ)-3) := by apply Prod.ext <;> dsimp [qK] <;> omega
   exact on (value.symm.trans (if_neg (eq ▸ off)))
 
 theorem northRoofTip (s : Seed) {h i : ℕ} {c : ℤ} (upper : Bool)
     (base : 5<c) (age : 3 ≤ s.r) (size : s.r+i/2≤h) (range : i<2*s.H)
-    (right : 1<(northPlace s (sideLip s.H upper i)).1)
-    (cap : (northPlace s (sideLip s.H upper i)).1+(northPlace s (sideLip s.H upper i)).2<c) :
-    northPlace s (sideLip s.H upper i)∈points (run (oneSide h c) (2*s.r+i-1)) := by
+    (right : 1<(qA s (sideLip s.H upper i)).1)
+    (cap : (qA s (sideLip s.H upper i)).1+(qA s (sideLip s.H upper i)).2<c) :
+    qA         s (sideLip s.H upper i)∈points (run (oneSide h c) (2*s.r+i-1)) := by
   let d:=i/2
   let r:=s.r+d
-  let p:=northPlace s (sideLip s.H upper i)
+  let p:=qA s (sideLip s.H upper i)
   have lit:=lipRows s d (by dsimp [d]; omega)
   have on : pascal r (p.1-1)≠0 := by
     cases upper
-    · convert lit.1 using 2 <;> dsimp [r,p,d,northPlace,sideLip] <;> omega
-    · convert lit.2 using 2 <;> dsimp [r,p,d,northPlace,sideLip] <;> omega
+    · convert lit.1 using 2 <;> dsimp [r,p,d,qA,sideLip] <;> omega
+    · convert lit.2 using 2 <;> dsimp [r,p,d,qA,sideLip] <;> omega
   have hi : r≤h := size
   have lo : 3≤r := by dsimp [r]; omega
   change p.1+p.2<c at cap
   change 1<p.1 at right
   by_cases even : i%2=0
-  · have py : p.2=2*(r:ℤ)-3 := by dsimp [p,r,d,northPlace,sideLip]; omega
+  · have py : p.2=2*(r:ℤ)-3 := by dsimp [p,r,d,qA,sideLip]; omega
     have clock : 2*r-1=2*s.r+i-1 := by dsimp [r,d]; omega
     have get:=northOddLive (h:=h) base lo (by omega) right (by omega) on
     rwa [show (p.1,2*(r:ℤ)-3)=p from Prod.ext rfl py.symm,clock] at get
-  · have py : p.2=2*(r:ℤ)-2 := by dsimp [p,r,d,northPlace,sideLip]; omega
+  · have py : p.2=2*(r:ℤ)-2 := by dsimp [p,r,d,qA,sideLip]; omega
     have clock : 2*r=2*s.r+i-1 := by dsimp [r,d]; omega
     have get:=northRowLive (h:=h) base (by omega) hi right (by omega) on
     rwa [show (p.1,2*(r:ℤ)-2)=p from Prod.ext rfl py.symm,clock] at get
@@ -2839,10 +2839,10 @@ clock, even when two incoming links erase it from the live set. -/
 theorem northRearSeen (s : Seed) {h : ℕ} {c : ℤ} {p : Point}
     (base : 5<c) (age : 3 ≤ s.r) (big : 2 ≤ s.H) (size : s.r-1≤h)
     (rear : 0≤p.2 ∧ p.2≤2*s.H ∧ p.1=1-p.2%2)
-    (right : 1<(northPlace s p).1) (cap : (northPlace s p).1+(northPlace s p).2<c) :
-    ∃ t : ℕ, (t:ℤ)=(northPlace s p).2+2 ∧ northPlace s p∈vertices (run (oneSide h c) t).edges := by
+    (right : 1<(qA s p).1) (cap : (qA s p).1+(qA s p).2<c) :
+    ∃ t : ℕ, (t:ℤ)=(qA         s p).2+2 ∧ qA         s p∈vertices (run (oneSide h c) t).edges := by
   obtain ⟨X,Y⟩:=p
-  dsimp [northPlace] at rear right cap ⊢
+  dsimp [qA] at rear right cap ⊢
   obtain ⟨yl,yu,xd⟩:=rear
   by_cases odd : Y%2=1
   · have X0 : X=0 := by omega
@@ -2851,7 +2851,7 @@ theorem northRearSeen (s : Seed) {h : ℕ} {c : ℤ} {p : Point}
     have bit:=rearLives s Y (by omega) (by omega) odd
     have on : pascal (s.r-1) ((1+s.y+Y)-1)≠0 := by rwa [show 1+s.y+Y-1=s.y+Y by omega]
     have point:=northRowLive (h:=h) base (by omega : 2 ≤ s.r-1) size right (by omega) on
-    obtain ⟨u,hit⟩:=point_mem.mp point
+    obtain ⟨u,hit⟩:=qY.mp point
     refine ⟨2*(s.r-1),by omega,?_⟩
     convert liveOld (s:=oneSide h c) rfl hit using 2 <;> first | omega | (apply Prod.ext <;> dsimp <;> omega)
   · have X1 : X=1 := by omega
@@ -2864,7 +2864,7 @@ theorem northRearSeen (s : Seed) {h : ℕ} {c : ℤ} {p : Point}
       · exact ⟨Y-1,1,by omega,by omega,by omega,Or.inl rfl,by omega,by omega,by omega⟩
     obtain ⟨z,d,lo,hi,od,step,eq,inside,clip⟩:=z
     have edge:=northRearEdge (h:=h) s base age size lo hi od inside clip step
-    have hit:=(bothVertices edge).2
+    have hit:=(qT edge).2
     refine ⟨2*s.r-1,by omega,?_⟩
     convert hit using 2 <;> first | omega | (apply Prod.ext <;> dsimp <;> omega)
 
@@ -2878,13 +2878,13 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
 /-- The source test precedes canonicalization because a jet can end just
 outside the clip or start just outside it. -/
-def withCuts (wall : Finset Edge) (jets : ℕ → Finset (Point × Point))
+def qQ (wall : Finset Edge) (jets : ℕ → Finset (Point × Point))
     (inside : Point → Bool) : Script where
   walls := wall
   allowed := inside
-  jetsAt t := unoriented ((jets t).filter fun pq => inside pq.1)
+  jetsAt t := qW ((jets t).filter fun pq => inside pq.1)
 def obliqueCut (H : ℕ) (rear : Finset Edge) (c : ℤ) : Script :=
-  withCuts (rear ∪ obRoofs H) (obJets H) fun p => decide (p.1+p.2<c)
+  qQ (rear ∪ obRoofs H) (obJets H) fun p => decide (p.1+p.2<c)
 
 theorem noReturnOfNoJets {s : Script} {t : ℕ} (empty : (run s t).live=∅)
     (stop : ∀ n, t<n → s.jetsAt n=∅) : ∀ n, t≤n → (run s n).live=∅ := by
@@ -2893,7 +2893,7 @@ theorem noReturnOfNoJets {s : Script} {t : ℕ} (empty : (run s t).live=∅)
   | base => exact empty
   | succ n ge ih =>
     have beyond := stop (n+1) (by omega)
-    simp [run,advance,accepted,free,offers,ih,beyond,arrivals,vertices]
+    simp [run,advance,qD,free,offers,ih,beyond,qd,vertices]
 end ToothpickGrowth.Room.Frozen
 end
 
@@ -2908,12 +2908,12 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 structure ObFamily (H : ℕ) (s : Script) : Prop where
   blank : s.seeds=∅
   roof : obRoofs H⊆s.walls
-  jet : ∀ t, s.jetsAt t⊆unoriented (obJets H t)
+  jet : ∀ t, s.jetsAt t⊆qW (obJets H t)
 
 def within (t : ℕ) (p : Point) : Prop := min p.1 p.2≤(t:ℤ)
 def colour (H t : ℕ) (p : Point) : Prop := (p.1+p.2)%2=((H:ℤ)+(t:ℤ)/2)%2
 def phase (t : ℕ) (p q : Point) : Prop :=
-  Adjacent p q ∧ p≠q ∧ ((p.1≠q.1 ∧ p.2≠q.2) ↔ t%2=1)
+  qC p q ∧ p≠q ∧ ((p.1≠q.1 ∧ p.2≠q.2) ↔ t%2=1)
 
 structure Tip (H t : ℕ) (z : State) (p q : Point) : Prop where
   reached : p∈vertices z.edges
@@ -2936,8 +2936,8 @@ private theorem ObliquePropagationFacts.vertexMono {A B : Finset Edge} (sub : A�
   obtain ⟨e,old,which⟩:=Finset.mem_biUnion.mp hit
   exact Finset.mem_biUnion.mpr ⟨e,sub old,which⟩
 
-private theorem ObliquePropagationFacts.forwardClock {t : ℕ} {p q : Point} (hp : within t p) (adj : Adjacent p q) :
-    within (t+1) q := by unfold within at hp ⊢; unfold Adjacent at adj; omega
+private theorem ObliquePropagationFacts.forwardClock {t : ℕ} {p q : Point} (hp : within t p) (adj : qC p q) :
+    within (t+1) q := by unfold within at hp ⊢; unfold qC at adj; omega
 
 private theorem ObliquePropagationFacts.clockMono {t : ℕ} {p : Point} (h : within t p) : within (t+1) p := by
   unfold within at *; omega
@@ -2947,7 +2947,7 @@ private theorem ObliquePropagationFacts.turn {H t : ℕ} {p u b : Point}
     let w : Point := (p.1+b.1,p.2+b.2)
     phase (t+1) w p ∧ colour H (t+1) w := by
   rcases p with ⟨x,y⟩; rcases u with ⟨i,j⟩
-  simp only [phase,Adjacent,colour,Prod.mk.injEq] at prev par ⊢
+  simp only [phase,qC,colour,Prod.mk.injEq] at prev par ⊢
   have apart : x≠i ∨ y≠j := by by_contra! eq; exact prev.2.1 (Prod.ext eq.1 eq.2)
   by_cases xx : x-i=0 <;> by_cases yy : y-j=0 <;>
     simp [branchDirs,xx,yy] at direction <;>
@@ -2968,10 +2968,10 @@ private theorem ObliquePropagationFacts.jetData {H t : ℕ} {p q : Point} (hit :
     rcases hit with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
     · refine ⟨(endpoints direct).1,?_,?_⟩
       · simp [within,obLip]
-      · simp only [phase,Adjacent,colour,obLip,Nat.cast_succ]; dsimp; simp only [Prod.mk.injEq]; omega
+      · simp only [phase,qC,colour,obLip,Nat.cast_succ]; dsimp; simp only [Prod.mk.injEq]; omega
     · refine ⟨(endpoints mirror).1,?_,?_⟩
       · simp [within,obLip]
-      · simp only [phase,Adjacent,colour,obLip,Prod.swap,Nat.cast_succ]; dsimp; simp only [Prod.mk.injEq]; omega
+      · simp only [phase,qC,colour,obLip,Prod.swap,Nat.cast_succ]; dsimp; simp only [Prod.mk.injEq]; omega
   next => simp at hit
 
 /-- Every accepted edge has an oriented old source and a target within
@@ -2989,8 +2989,8 @@ theorem offeredSource {H t : ℕ} {s : Script} (fam : ObFamily H s) {z : State}
     obtain ⟨wall,first,data⟩ := jetData hit
     exact ⟨p,q,atE,vertexMono (fun _ e => inv.walls (fam.roof e)) wall,first,data⟩
 
-theorem acceptedSource {H t : ℕ} {s : Script} (fam : ObFamily H s) {z : State}
-    (inv : Invariant H t s z) {e : Edge} (add : e∈accepted s (t+1) z) :
+theorem xE {H t : ℕ} {s : Script} (fam : ObFamily H s) {z : State}
+    (inv : Invariant H t s z) {e : Edge} (add : e∈qD s (t+1) z) :
     ∃ p q, mkEdge p q=e ∧ p∈vertices z.edges ∧ within t p ∧
       phase (t+1) q p ∧ colour H (t+1) q :=
   offeredSource fam inv (Finset.mem_filter.mp (Finset.mem_filter.mp add).1).1
@@ -3003,7 +3003,7 @@ theorem runInvariant {H : ℕ} {s : Script} (fam : ObFamily H s) (t : ℕ) :
     simp [run,initial,fam.blank]
   | succ t ih =>
     let z:=run s t
-    let a:=accepted s (t+1) z
+    let a:=qD s (t+1) z
     have oldsub : z.edges⊆(run s (t+1)).edges := Finset.subset_union_left
     have newsub : a⊆(run s (t+1)).edges := Finset.subset_union_right
     refine ⟨fun _ e=>oldsub (ih.walls e),?_,?_⟩
@@ -3012,21 +3012,21 @@ theorem runInvariant {H : ℕ} {s : Script} (fam : ObFamily H s) (t : ℕ) :
       · rcases ih.history e old with static|⟨f,l⟩
         · exact Or.inl static
         · exact Or.inr ⟨clockMono f,clockMono l⟩
-      · obtain ⟨p,q,rfl,_,fp,ph,_⟩:=acceptedSource fam ih new
-        have fq := forwardClock fp (by unfold Adjacent at *; have a:=ph.1; unfold Adjacent at a; omega : Adjacent p q)
+      · obtain ⟨p,q,rfl,_,fp,ph,_⟩:=xE fam ih new
+        have fq := forwardClock fp (by unfold qC at *; have a:=ph.1; unfold qC at a; omega : qC p q)
         rcases mk_cases p q with h|h <;> rw [h] <;> exact Or.inr (by first | exact ⟨clockMono fp,fq⟩ | exact ⟨fq,clockMono fp⟩)
     · intro p u hot
-      obtain ⟨notOld,_,_,neighbor⟩ := memArrivals.mp hot
+      obtain ⟨notOld,_,_,neighbor⟩ := qF.mp hot
       obtain ⟨e,added,way⟩ := (neighbor_iff _ _ _).mp neighbor
       have es : mkEdge p u=e := by
-        obtain ⟨b,c,address,_,_,_,_⟩:=acceptedSource fam ih added
+        obtain ⟨b,c,address,_,_,_,_⟩:=xE fam ih added
         rcases mk_cases b c with h|h <;> rw [h] at address <;> subst e <;>
           rcases way with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> first | exact h | exact (mk_swap _ _).trans h
-      obtain ⟨b,c,eq,old,early,ph,co⟩:=acceptedSource fam ih added
+      obtain ⟨b,c,eq,old,early,ph,co⟩:=xE fam ih added
       rcases in_mk_edge (eq.trans es.symm) with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
       · exact (notOld old).elim
       · refine ⟨(endpoints (es ▸ newsub added)).1,forwardClock early ?_,ph,co⟩
-        have h:=ph.1; unfold Adjacent at *; omega
+        have h:=ph.1; unfold qC at *; omega
 end ToothpickGrowth.Room.Frozen.Oblique
 end
 
@@ -3037,7 +3037,7 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 /-- On an odd front arrival, the only scripted candidate from (t,z)
 to (t+1,y) is the upper jet with z=y+1 at the upper wave extremity. -/
 def limited (H : ℕ) (rear : Finset Edge) (A : ℤ → Bool) : Script :=
-  withCuts (rear ∪ obRoofs H) (obJets H) fun p=>A (p.1+p.2)
+  qQ (rear ∪ obRoofs H) (obJets H) fun p=>A (p.1+p.2)
 
 theorem limitedFamily (H : ℕ) (rear : Finset Edge) (A : ℤ → Bool) : ObFamily H (limited H rear A) := by
   refine ⟨rfl,Finset.subset_union_right,?_⟩
@@ -3046,7 +3046,7 @@ theorem limitedFamily (H : ℕ) (rear : Finset Edge) (A : ℤ → Bool) : ObFami
   exact Finset.mem_image.mpr ⟨q,(Finset.mem_filter.mp a).1,eq⟩
 
 theorem noLimit (H : ℕ) : limited H (obRear H) (fun _=>true)=oblique H := by
-  simp [limited,withCuts,oblique]
+  simp [limited,qQ,oblique]
 end ToothpickGrowth.Room.Frozen.Oblique
 end
 
@@ -3067,13 +3067,13 @@ private theorem ObliqueFenceFacts.histories (s : Script) {n t : ℕ} (le : n≤t
 installed diagonal. This only requires the input walls to avoid the
 specific original edge when the opposing diagonal was initially present. -/
 theorem noFuture {s : Script} {n k : ℕ} {p q : Point}
-    (add : mkEdge p q∈accepted s (n+1) (run s n)) (diag : isDiag (mkEdge p q)=true) :
+    (add : mkEdge p q∈qD s (n+1) (run s n)) (diag : isDiag (mkEdge p q)=true) :
     oppDiag (mkEdge p q)∉(run s k).edges := by
   let e:=mkEdge p q
   have freeE:=Finset.mem_filter.mp add
   have reject:=Finset.mem_filter.mp freeE.1
   have prior : oppDiag e∉(run s n).edges := fun h=>reject.2.2.2 ⟨diag,h⟩
-  have other : oppDiag e∉accepted s (n+1) (run s n) := by
+  have other : oppDiag e∉qD       s (n+1) (run s n) := by
     intro h;exact freeE.2 ⟨diag,(Finset.mem_filter.mp h).1⟩
   have invert : oppDiag (oppDiag e)=e := by dsimp [e];rw [opp_mk,opp_mk]
   have dg:=opposite_is_diagonal diag
@@ -3099,26 +3099,26 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
 /-- The diagonal wall of every translated north hole is physically
 installed at its earliest reachable coordinate time. -/
-theorem northDiagonalBorn (s : Seed) {h : ℕ} {c : ℤ} {a b : Point}
-    (base : 5<c) (age : 3 ≤ s.r) (wall : sideDiagonal (2*s.H) a b)
-    (right : 1<(northPlace s a).1) (cap : (northPlace s a).1+(northPlace s a).2<c)
-    (stop : (northPlace s b).2≤2*(h:ℤ)-1) :
-    ∃ t : ℕ, (t:ℤ)=(northPlace s b).2+2 ∧
-      mkEdge (northPlace s a) (northPlace s b)∈(run (oneSide h c) t).edges := by
+theorem zT (s : Seed) {h : ℕ} {c : ℤ} {a b : Point}
+    (base : 5<c) (age : 3 ≤ s.r) (wall : qV (2*s.H) a b)
+    (right : 1<(qA s a).1) (cap : (qA s a).1+(qA s a).2<c)
+    (stop : (qA s b).2≤2*(h:ℤ)-1) :
+    ∃ t : ℕ, (t:ℤ)=(qA s b).2+2 ∧
+      mkEdge (qA         s a) (qA         s b)∈(run (oneSide h c) t).edges := by
   obtain ⟨x,y⟩:=a
   obtain ⟨X,Y⟩:=b
   have make (r : ℕ) (clock : 2*(r:ℤ)=2*(s.r:ℤ)-2+x) (next : X=x+1)
       (minr : 2≤r) (lit : pascal r (s.y+y)≠0) (dy : Y=y-1 ∨ Y=y+1) :
-      ∃ t : ℕ, (t:ℤ)=(northPlace s (X,Y)).2+2 ∧
-        mkEdge (northPlace s (x,y)) (northPlace s (X,Y))∈(run (oneSide h c) t).edges := by
-    let z:=(northPlace s (x,y)).1
+      ∃ t : ℕ, (t:ℤ)=(qA s (X,Y)).2+2 ∧
+        mkEdge (qA         s (x,y)) (qA         s (X,Y))∈(run (oneSide h c) t).edges := by
+    let z:=(qA s (x,y)).1
     let d:=Y-y
-    have sz : r≤h := by dsimp [northPlace] at stop; omega
-    have clip : z+2*(r:ℤ)-2<c := by dsimp [z,northPlace] at cap ⊢; omega
-    have nz : pascal r (z-1)≠0 := by rwa [show z-1=s.y+y by dsimp [z,northPlace]; omega]
+    have sz : r≤h := by dsimp [qA] at stop; omega
+    have clip : z+2*(r:ℤ)-2<c := by dsimp [z,qA] at cap ⊢; omega
+    have nz : pascal r (z-1)≠0 := by rwa [show z-1=s.y+y by dsimp [z,qA]; omega]
     have add:=northAtRow (h:=h) base minr sz right clip nz (d:=d) (by dsimp [d]; omega)
-    refine ⟨2*r+1,by dsimp [northPlace]; omega,?_⟩
-    convert add using 2 <;> apply Prod.ext <;> dsimp [z,d,northPlace] <;> omega
+    refine ⟨2*r+1,by dsimp [qA]; omega,?_⟩
+    convert add using 2 <;> apply Prod.ext <;> dsimp [z,d,qA] <;> omega
   rcases wall with ⟨x0,yl,yu,yodd,X1,dy⟩|⟨lo,hi,next,even,roof⟩
   · cases x0; cases X1
     exact make (s.r-1) (by dsimp; omega) (by rfl) (by omega) (rearLives s y yl yu yodd) dy
@@ -3139,33 +3139,33 @@ theorem northDiagonalBorn (s : Seed) {h : ℕ} {c : ℤ} {a b : Point}
 has its source inside or on the wall, including edges that would reach the
 chamber before the corresponding outer wall is fully installed. -/
 theorem northEntryFromRim (s : Seed) {h t : ℕ} {c : ℤ} {p q : Point}
-    (base : 5<c) (age : 3 ≤ s.r) (inside : sideInside (2*s.H) q) (adj : Adjacent p q)
-    (pr : 1<(northPlace s p).1) (qr : 1<(northPlace s q).1)
-    (pc : (northPlace s p).1+(northPlace s p).2<c)
-    (qc : (northPlace s q).1+(northPlace s q).2<c)
-    (ps : (northPlace s p).2≤2*(h:ℤ)-1) (qs : (northPlace s q).2≤2*(h:ℤ)-1)
-    (acceptedEdge : mkEdge (northPlace s p) (northPlace s q)∈
-      accepted (oneSide h c) (t+1) (run (oneSide h c) t)) :
-    sideInside (2*s.H) p ∨ sideVertex (2*s.H) p := by
-  by_cases ins : sideInside (2*s.H) p
+    (base : 5<c) (age : 3 ≤ s.r) (inside : qG (2*s.H) q) (adj : qC p q)
+    (pr : 1<(qA s p).1) (qr : 1<(qA s q).1)
+    (pc : (qA s p).1+(qA s p).2<c)
+    (qc : (qA s q).1+(qA s q).2<c)
+    (ps : (qA s p).2≤2*(h:ℤ)-1) (qs : (qA s q).2≤2*(h:ℤ)-1)
+    (acceptedEdge : mkEdge (qA s p) (qA s q)∈
+      qD (oneSide h c) (t+1) (run (oneSide h c) t)) :
+    qG         (2*s.H) p ∨ qZ         (2*s.H) p := by
+  by_cases ins : qG (2*s.H) p
   · exact Or.inl ins
   right
   by_contra outside
   obtain ⟨xx,yy,which⟩:=(sideBarrier (by omega) inside ins adj).resolve_left outside
-  have diag : isDiag (mkEdge (northPlace s p) (northPlace s q))=true := by
-    simp only [northPlace,diag_mk,Bool.and_eq_true,bne_iff_ne]; exact ⟨by omega,by omega⟩
+  have diag : isDiag (mkEdge (qA         s p) (qA         s q))=true := by
+    simp only [qA        ,diag_mk,Bool.and_eq_true,bne_iff_ne]; exact ⟨by omega,by omega⟩
   have ex (n : ℕ):=Oblique.noFuture (k:=n) acceptedEdge diag
-  have order {a b : Point} (wall : sideDiagonal (2*s.H) a b) : a.1≤b.1 := by
-    unfold sideDiagonal at wall; omega
+  have order {a b : Point} (wall : qV           (2*s.H) a b) : a.1≤b.1 := by
+    unfold qV at wall; omega
   rcases which with w|w
   · have o:=order w
-    obtain ⟨n,_,hit⟩:=northDiagonalBorn s base age w qr
-      (by dsimp [northPlace] at pc qc o ⊢; omega) qs
+    obtain ⟨n,_,hit⟩:=zT s base age w qr
+      (by dsimp [qA] at pc qc o ⊢; omega) qs
     apply @ex n; rw [opp_mk,mk_swap]
     exact hit
   · have o:=order w
-    obtain ⟨n,_,hit⟩:=northDiagonalBorn s base age w pr
-      (by dsimp [northPlace] at pc qc o ⊢; omega) ps
+    obtain ⟨n,_,hit⟩:=zT s base age w pr
+      (by dsimp [qA] at pc qc o ⊢; omega) ps
     apply @ex n; rw [opp_mk]
     exact hit
 
@@ -3179,11 +3179,11 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
 theorem northVertexBorn (s : Seed) {h : ℕ} {c : ℤ} {w : Point}
     (base : 5<c) (age : 3 ≤ s.r) (big : 2 ≤ s.H)
-    (wall : sideVertex (2*s.H) w) (right : 1<(northPlace s w).1)
-    (cap : (northPlace s w).1+(northPlace s w).2<c) (reach : (northPlace s w).2≤2*(h:ℤ)-2) :
-    ∃ t : ℕ, (t:ℤ)=(northPlace s w).2+2 ∧ northPlace s w∈vertices (run (oneSide h c) t).edges := by
+    (wall : qZ (2*s.H) w) (right : 1<(qA s w).1)
+    (cap : (qA s w).1+(qA s w).2<c) (reach : (qA s w).2≤2*(h:ℤ)-2) :
+    ∃ t : ℕ, (t:ℤ)=(qA         s w).2+2 ∧ qA         s w∈vertices (run (oneSide h c) t).edges := by
   rcases wall with rear|roof
-  · exact northRearSeen s base age big (by dsimp [northPlace] at reach; omega) rear right cap
+  · exact northRearSeen s base age big (by dsimp [qA] at reach; omega) rear right cap
   obtain ⟨x,y⟩:=w
   change 1≤x ∧ x≤2*(s.H:ℤ)+1 ∧ (y=(x-1)/2 ∨ y=2*(s.H:ℤ)-(x-1)/2) at roof
   let i:=(x-1).toNat
@@ -3193,14 +3193,14 @@ theorem northVertexBorn (s : Seed) {h : ℕ} {c : ℤ} {w : Point}
     let j:=2*s.H-1
     have jv : (j:ℤ)=2*(s.H:ℤ)-1 := by dsimp [j]; omega
     have lip : sideLip s.H true (j+1)=(x,y) := by apply Prod.ext <;> dsimp [sideLip] <;> omega
-    have oldr : 1<(northPlace s (sideLip s.H true j)).1 := by dsimp [northPlace,sideLip] at right ⊢; omega
-    have oldc : (northPlace s (sideLip s.H true j)).1+(northPlace s (sideLip s.H true j)).2<c := by
-      dsimp [northPlace,sideLip] at cap ⊢; omega
+    have oldr : 1<(qA         s (sideLip s.H true j)).1 := by dsimp [qA,sideLip] at right ⊢; omega
+    have oldc : (qA         s (sideLip s.H true j)).1+(qA         s (sideLip s.H true j)).2<c := by
+      dsimp [qA,sideLip] at cap ⊢; omega
     have installed:=northRoofEdge (h:=h) (i:=j) s true base age
-      (by dsimp [northPlace] at reach; omega) (by omega) oldr oldc
-    refine ⟨2*s.r+j,by dsimp [northPlace]; omega,?_⟩
+      (by dsimp [qA        ] at reach; omega) (by omega) oldr oldc
+    refine ⟨2*s.r+j,by dsimp [qA]; omega,?_⟩
     rw [←lip]
-    exact (bothVertices installed).2
+    exact (qT installed).2
   · have small : i<2*s.H := by omega
     have which : ∃ upper : Bool, sideLip s.H upper i=(x,y) := by
       rcases roof.2.2 with lower|upper
@@ -3208,27 +3208,27 @@ theorem northVertexBorn (s : Seed) {h : ℕ} {c : ℤ} {w : Point}
       · exact ⟨true,by apply Prod.ext <;> dsimp [sideLip] <;> omega⟩
     obtain ⟨upper,loc⟩:=which
     have hot:=northRoofTip (h:=h) (i:=i) s upper base age
-      (by dsimp [northPlace] at reach; omega) small (by rwa [loc]) (by rwa [loc])
+      (by dsimp [qA        ] at reach; omega) small (by rwa [loc]) (by rwa [loc])
     rw [loc] at hot
-    obtain ⟨u,live⟩:=point_mem.mp hot
-    exact ⟨2*s.r+i-1,by dsimp [northPlace]; omega,liveOld (s:=oneSide h c) rfl live⟩
+    obtain ⟨u,live⟩:=qY.mp hot
+    exact ⟨2*s.r+i-1,by dsimp [qA]; omega,liveOld (s:=oneSide h c) rfl live⟩
 
 /-- Delayed descendants cannot escape a north hole at an admitted
 point away from the outer terminal back. -/
 theorem northKeepsDelayed (s : Seed) {h t : ℕ} {c : ℤ} {p q u : Point}
     (base : 5<c) (age : 3 ≤ s.r) (big : 2 ≤ s.H)
-    (in0 : sideInside (2*s.H) p) (adj : Adjacent q p)
-    (pr : 1<(northPlace s p).1) (qr : 1<(northPlace s q).1)
-    (pc : (northPlace s p).1+(northPlace s p).2<c) (qc : (northPlace s q).1+(northPlace s q).2<c)
-    (ps : (northPlace s p).2≤2*(h:ℤ)-2) (qs : (northPlace s q).2≤2*(h:ℤ)-2)
-    (edge : mkEdge (northPlace s p) (northPlace s q)∈accepted (oneSide h c) (t+1) (run (oneSide h c) t))
-    (tip : (northPlace s q,u)∈(run (oneSide h c) (t+1)).live)
-    (lag : (northPlace s q).2<((t+1:ℕ):ℤ)-2) : sideInside (2*s.H) q := by
+    (in0 : qG (2*s.H) p) (adj : qC q p)
+    (pr : 1<(qA s p).1) (qr : 1<(qA s q).1)
+    (pc : (qA s p).1+(qA s p).2<c) (qc : (qA s q).1+(qA s q).2<c)
+    (ps : (qA s p).2≤2*(h:ℤ)-2) (qs : (qA s q).2≤2*(h:ℤ)-2)
+    (edge : mkEdge (qA s p) (qA s q)∈qD (oneSide h c) (t+1) (run (oneSide h c) t))
+    (tip : (qA s q,u)∈(run (oneSide h c) (t+1)).live)
+    (lag : (qA         s q).2<((t+1:ℕ):ℤ)-2) : qG         (2*s.H) q := by
   rcases northEntryFromRim s base age in0 adj qr pr qc pc (by omega) (by omega)
       (mk_swap _ _ ▸ edge) with done|wall
   · exact done
   obtain ⟨n,y,seen⟩:=northVertexBorn s base age big wall qr qc qs
-  have eq:=northWallClock (a:=n) (by omega) seen tip
+  have eq:=zc             (a:=n) (by omega) seen tip
   omega
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -3239,11 +3239,11 @@ section
 namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
-theorem liveInsideCap {h t : ℕ} {c : ℤ} {p u : Point}
+theorem qR {h t : ℕ} {c : ℤ} {p u : Point}
     (live : (p,u)∈(run (oneSide h c) t).live) : p.1+p.2<c := by
   cases t with
   | zero => simp [run,initial,oneSide] at live
-  | succ t => simpa only [oneSide,insideCap,decide_eq_true_eq] using (memArrivals.mp live).2.1
+  | succ t => simpa only [oneSide,qn,decide_eq_true_eq] using (qF.mp live).2.1
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
 
@@ -3253,7 +3253,7 @@ namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
 def NorthPocket (k : ℕ) (p : Point) : Prop :=
-  ∃ s : Seed, 2 ≤ s.H ∧ s.r+s.H≤2^k ∧ ∃ q, sideInside (2*s.H) q ∧ northPlace s q=p
+  ∃ s : Seed, 2 ≤ s.H ∧ s.r+s.H≤2^k ∧ ∃ q, qG (2*s.H) q ∧ qA s q=p
 
 theorem northPocketJet {k t : ℕ} {x : ℤ} {q : Point}
     (early : (t+1)/2<2^k) (jet : columnJet t (x-1) (q.2+3,q.1-1))
@@ -3268,7 +3268,7 @@ theorem northPocketJet {k t : ℕ} {x : ℤ} {q : Point}
   obtain ⟨s,sz,done,v,inside,place⟩:=axialDepartureRoom early oct lag jet
   refine ⟨s,sz,done,v,inside,?_⟩
   have a:=congrArg Prod.fst place; have b:=congrArg Prod.snd place
-  apply Prod.ext <;> dsimp [northPlace,Seed.translate] at a b ⊢ <;> omega
+  apply Prod.ext <;> dsimp [qA,Seed.translate] at a b ⊢ <;> omega
 
 /-- An actual horizontal branch from the north Pascal front, if it is
 also strictly behind the slant front, enters a smaller addressed chamber. -/
@@ -3280,9 +3280,9 @@ theorem northLeavesIntoRoom {h n k : ℕ} {c : ℤ} {p u q : Point}
     (northLag : q.2<4+2*(n:ℤ)) (slantLag : q.1+q.2<level (4+2*n+1+1)) :
     NorthPocket k q := by
   let t:=4+2*n
-  have cap:=liveInsideCap live
+  have cap:=qR live
   have bound:=(allTips _ _ _ _ _ live).1.1
-  have hy:=topDirection live (by omega)
+  have hy:=ze           live (by omega)
   have hd:=(allTips _ _ _ _ _ live).2
   rw [heading,if_neg (by omega)] at hd
   let d:=p.1-u.1
@@ -3291,24 +3291,24 @@ theorem northLeavesIntoRoom {h n k : ℕ} {c : ℤ} {p u q : Point}
   have flight : q.1=p.1+d ∧ q.2=p.2 := by
     simp [branchDirs,hy,nz,Prod.ext_iff] at br
     dsimp [d] at *; omega
-  have nbr:=(memArrivals.mp live).2.2.2
-  have old:=((northNeighbor (h:=h) (c:=c) (t:=t) (q:=p) (u:=u) (by dsimp [t]; omega)
+  have nbr:=(qF.mp live).2.2.2
+  have old:=((xG            (h:=h) (c:=c) (t:=t) (q:=p) (u:=u) (by dsimp [t]; omega)
       (by dsimp [t]; omega) right (by dsimp [t]; omega)).mp nbr).1
-  obtain ⟨v,prior⟩:=point_mem.mp old
-  have clip:=liveInsideCap prior
+  obtain ⟨v,prior⟩:=qY.mp old
+  have clip:=qR prior
   have ur : 1<u.1 := by
     by_contra off
     have ue : u=(1,2*(n:ℤ)+2) := by apply Prod.ext <;> dsimp [d] at unit ⊢ <;> omega
-    exact oldWallQuiet (t:=t) (rearEven (h:=h) (c:=c) (n:=n) (by omega)) (ue ▸ old)
-  have spot : northSite (4+2*n+1) p.1=p := by apply Prod.ext <;> dsimp [northSite] <;> omega
-  have occ : northSite (4+2*n+1) p.1∈points (run (oneSide h c) (4+2*n+1)) := by
-    rw [spot]; exact point_mem.mpr ⟨u,live⟩
-  have now:=northOddSigned (h:=h) (by omega) base n size p.1 right (by omega)
-  rw [northBit,if_pos occ] at now
-  have prevPt : northSite (4+2*n) u.1=u := by apply Prod.ext <;> dsimp [northSite] <;> omega
-  have prevMem : northSite (4+2*n) u.1∈points (run (oneSide h c) (4+2*n)) := by rw [prevPt]; exact old
-  have prev:=northSigned (h:=h) (by omega) base n size u.1 ur (by omega)
-  rw [northBit,if_pos prevMem] at prev
+    exact xC           (t:=t) (rearEven (h:=h) (c:=c) (n:=n) (by omega)) (ue ▸ old)
+  have spot : qK        (4+2*n+1) p.1=p := by apply Prod.ext <;> dsimp [qK] <;> omega
+  have occ : qK        (4+2*n+1) p.1∈points (run (oneSide h c) (4+2*n+1)) := by
+    rw [spot]; exact qY.mpr ⟨u,live⟩
+  have now:=zW             (h:=h) (by omega) base n size p.1 right (by omega)
+  rw [zK,if_pos occ] at now
+  have prevPt : qK        (4+2*n) u.1=u := by apply Prod.ext <;> dsimp [qK] <;> omega
+  have prevMem : qK        (4+2*n) u.1∈points (run (oneSide h c) (4+2*n)) := by rw [prevPt]; exact old
+  have prev:=zz          (h:=h) (by omega) base n size u.1 ur (by omega)
+  rw [zK,if_pos prevMem] at prev
   apply northPocketJet (t:=t+1) (x:=p.1) (by dsimp [t]; omega) _ inside
     (by dsimp [t,d] at *; omega) slantLag
   refine ⟨by dsimp [t]; omega,?_,d,unit,?_,?_⟩
@@ -3327,25 +3327,25 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
 /-- An occupied Pascal cell sends a single northeast arrival. Its actual
 prior endpoint, as recorded by the executable, is the even cell itself. -/
-theorem slantOddRecord {h i j : ℕ} {c : ℤ} (jp : 0<j) (size : nodeClock i j≤2*h)
+theorem slantOddRecord {h i j : ℕ} {c : ℤ} (jp : 0<j) (size : qE i j≤2*h)
     (cap : (pupil i j).1+(pupil i j).2+2<c) (on : Primary.cell i j≠0) :
-    (pupil i j+(1,1),pupil i j)∈(run (oneSide h c) (nodeClock i j+1)).live := by
+    (pupil i j+(1,1),pupil i j)∈(run (oneSide h c) (qE        i j+1)).live := by
   let p:=pupil i j
-  let t:=nodeClock i j
-  have even : t%2=0 := by dsimp [t,nodeClock]; omega
-  have high : p.1+p.2=level t := by dsimp [p,pupil,slantNode,t,nodeClock,level]; omega
+  let t:=qE i j
+  have even : t%2=0 := by dsimp [t,qE]; omega
+  have high : p.1+p.2=level t := by dsimp [p,pupil,qJ,t,qE,level]; omega
   have high' : (p+(1,1)).1+(p+(1,1)).2=level (t+1) := by
     dsimp; unfold level at high ⊢; omega
   have cell:=slantCell h c i j size (by omega)
-  rw [nodeValue,if_neg (by omega)] at cell
-  have shifted:=slantAdvance (h:=h) even high (by dsimp [p,pupil,slantNode]; omega)
-    (by dsimp [p,pupil,slantNode]; omega) cap
+  rw [zE       ,if_neg (by omega)] at cell
+  have shifted:=slantAdvance (h:=h) even high (by dsimp [p,pupil,qJ]; omega)
+    (by dsimp [p,pupil,qJ]; omega) cap
   have active : p+(1,1)∈points (run (oneSide h c) (t+1)) := by
     by_contra absent
     exact on (cell.symm.trans (shifted.symm.trans (if_neg absent)))
-  obtain ⟨u,hl⟩:=point_mem.mp active
-  have inc:=(maximalHeading (allTips _ _ _ _ _ hl).2 (oldEnd hl).2 high').2
-  simp only [slantSteps,if_pos even,Finset.mem_singleton] at inc
+  obtain ⟨u,hl⟩:=qY.mp active
+  have inc:=(zd (allTips _ _ _ _ _ hl).2 (oldEnd hl).2 high').2
+  simp only [qf,if_pos even,Finset.mem_singleton] at inc
   have ux:=congrArg Prod.fst inc
   have uy:=congrArg Prod.snd inc
   have eq : u=p := by apply Prod.ext <;> dsimp at ux uy ⊢ <;> omega
@@ -3353,24 +3353,24 @@ theorem slantOddRecord {h i j : ℕ} {c : ℤ} (jp : 0<j) (size : nodeClock i j�
 
 /-- The two cardinal forward links are installed even when the next even
 node is not live, e.g. because of a double arrival or boundary clipping. -/
-theorem slantForwardLink {h i j : ℕ} {c : ℤ} (jp : 0<j) (size : nodeClock i j≤2*h)
+theorem slantForwardLink {h i j : ℕ} {c : ℤ} (jp : 0<j) (size : qE i j≤2*h)
     (cap : (pupil i j).1+(pupil i j).2+2<c) (on : Primary.cell i j≠0)
     (b : Point) (step : b=(1,0) ∨ b=(0,1)) :
-    mkEdge (pupil i j+(1,1)) (pupil i j+(1,1)+b)∈(run (oneSide h c) (nodeClock i j+1+1)).edges := by
+    mkEdge (pupil i j+(1,1)) (pupil i j+(1,1)+b)∈(run (oneSide h c) (qE        i j+1+1)).edges := by
   let p:=pupil i j
-  let t:=nodeClock i j
+  let t:=qE i j
   have hl:= slantOddRecord (h:=h) jp size cap on
   have br : b∈branchDirs ((p+(1,1)).1-p.1,(p+(1,1)).2-p.2) := by
     rcases step with rfl|rfl <;> simp [branchDirs]
-  have raw:=offeredTurn (s:=oneSide h c) (t:=t+1+1) hl br
+  have raw:=zy (s:=oneSide h c) (t:=t+1+1) hl br
   have high : (p+(1,1)+b).1+(p+(1,1)+b).2=level (t+1+1) := by
-    rcases step with rfl|rfl <;> dsimp [p,pupil,slantNode,t,nodeClock,level] <;> omega
+    rcases step with rfl|rfl <;> dsimp [p,pupil,qJ,t,qE,level] <;> omega
   have right : 1<(p+(1,1)+b).1 := by
-    rcases step with rfl|rfl <;> dsimp [p,pupil,slantNode] <;> omega
+    rcases step with rfl|rfl <;> dsimp [p,pupil,qJ] <;> omega
   have above : ((p+(1,1)+b).1-1)/2<(p+(1,1)+b).2 := by
-    rcases step with rfl|rfl <;> dsimp [p,pupil,slantNode] <;> omega
+    rcases step with rfl|rfl <;> dsimp [p,pupil,qJ] <;> omega
   apply Finset.mem_union_right
-  exact (slantAccepted high right above).mpr raw
+  exact (xF high right above).mpr raw
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -3382,52 +3382,52 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
 /-- Both ordinary and virtual nodes provide the northeast roof link.
 A real node may install an edge to an ineligible target. -/
-theorem slantNELink {h i j : ℕ} {c : ℤ} (size : nodeClock i j≤2*h)
+theorem slantNELink {h i j : ℕ} {c : ℤ} (size : qE i j≤2*h)
     (cap : (pupil i j).1+(pupil i j).2<c) (on : Primary.cell i j≠0) :
-    mkEdge (pupil i j) (pupil i j+(1,1))∈(run (oneSide h c) (nodeClock i j+1)).edges := by
+    mkEdge (pupil i j) (pupil i j+(1,1))∈(run (oneSide h c) (qE        i j+1)).edges := by
   let p:=pupil i j
-  let T:=nodeClock i j
+  let T:=qE i j
   by_cases zero : j=0
   · subst j
     let k:=2*i+1
-    have a : sideLip h false k=p := by apply Prod.ext <;> dsimp [p,pupil,slantNode,sideLip,k] <;> omega
-    have b : sideLip h false (k+1)=p+(1,1) := by apply Prod.ext <;> dsimp [p,pupil,slantNode,sideLip,k] <;> omega
+    have a : sideLip h false k=p := by apply Prod.ext <;> dsimp [p,pupil,qJ,sideLip,k] <;> omega
+    have b : sideLip h false (k+1)=p+(1,1) := by apply Prod.ext <;> dsimp [p,pupil,qJ,sideLip,k] <;> omega
     have wall : mkEdge p (p+(1,1))∈(oneSide h c).walls := by
       apply Finset.mem_union_right
-      exact Finset.mem_image.mpr ⟨k,Finset.mem_range.mpr (by dsimp [k,nodeClock] at size ⊢; omega),by rw [a,b]⟩
-    exact wallsRemain _ _ wall
+      exact Finset.mem_image.mpr ⟨k,Finset.mem_range.mpr (by dsimp [k,qE       ] at size ⊢; omega),by rw [a,b]⟩
+    exact qx _ _ wall
   · have jp : 0<j := by omega
     have cell:=slantCell h c i j size cap
-    rw [nodeValue,if_neg zero] at cell
+    rw [zE,if_neg zero] at cell
     have active : p∈points (run (oneSide h c) T) := by
       by_contra off; exact on (cell.symm.trans (if_neg off))
-    obtain ⟨u,hl⟩:=point_mem.mp active
-    have high : p.1+p.2=level T := by dsimp [p,T,pupil,slantNode,nodeClock,level]; omega
-    have step : (1,1)∈slantSteps T := by simp [slantSteps,show T%2=0 by dsimp [T,nodeClock]; omega]
-    have raw:=offeredTurn (s:=oneSide h c) (t:=T+1) hl (slantTurns hl high step)
+    obtain ⟨u,hl⟩:=qY.mp active
+    have high : p.1+p.2=level T := by dsimp [p,T,pupil,qJ,qE,level]; omega
+    have step : (1,1)∈qf         T := by simp [qf        ,show T%2=0 by dsimp [T,qE]; omega]
+    have raw:=zy (s:=oneSide h c) (t:=T+1) hl (slantTurns hl high step)
     apply Finset.mem_union_right
-    apply (slantAccepted (u:=p) (q:=p+(1,1)) (by dsimp [p,pupil,slantNode,T,nodeClock,level]; omega)
-      (by dsimp [p,pupil,slantNode]; omega) (by dsimp [p,pupil,slantNode]; omega)).mpr raw
+    apply (xF            (u:=p) (q:=p+(1,1)) (by dsimp [p,pupil,qJ,T,qE,level]; omega)
+      (by dsimp [p,pupil,qJ       ]; omega) (by dsimp [p,pupil,qJ]; omega)).mpr raw
 
 /-- The virtual lower edge is completed by exactly the scripted north
 jet. This covers holes abutting the original south roof. -/
-theorem slantVirtualNorth {h i : ℕ} {c : ℤ} (size : nodeClock i 0+2≤2*h)
+theorem slantVirtualNorth {h i : ℕ} {c : ℤ} (size : qE i 0+2≤2*h)
     (cap : (pupil i 0).1+(pupil i 0).2+2<c) :
-    mkEdge (pupil i 0+(1,1)) (pupil i 0+(1,1)+(0,1))∈(run (oneSide h c) (nodeClock i 0+1+1)).edges := by
+    mkEdge (pupil i 0+(1,1)) (pupil i 0+(1,1)+(0,1))∈(run (oneSide h c) (qE        i 0+1+1)).edges := by
   let p:=pupil i 0+(1,1)
-  let T:=nodeClock i 0+1+1
-  have src : ((T:ℤ)-1,(T:ℤ)/2-1)=p := by apply Prod.ext <;> dsimp [T,p,pupil,slantNode,nodeClock] <;> omega
-  have dst : ((T:ℤ)-1,(T:ℤ)/2)=p+(0,1) := by apply Prod.ext <;> dsimp [T,p,pupil,slantNode,nodeClock] <;> omega
+  let T:=qE i 0+1+1
+  have src : ((T:ℤ)-1,(T:ℤ)/2-1)=p := by apply Prod.ext <;> dsimp [T,p,pupil,qJ,qE] <;> omega
+  have dst : ((T:ℤ)-1,(T:ℤ)/2)=p+(0,1) := by apply Prod.ext <;> dsimp [T,p,pupil,qJ,qE] <;> omega
   have jet : mkEdge p (p+(0,1))∈oneJet h T c := by
     unfold oneJet
-    rw [if_pos ⟨by dsimp [T,nodeClock]; omega,size,by dsimp [T,nodeClock]; omega,
-      by dsimp [T,pupil,slantNode,nodeClock] at cap ⊢; omega⟩,src,dst]
+    rw [if_pos ⟨by dsimp [T,qE       ]; omega,size,by dsimp [T,qE]; omega,
+      by dsimp [T,pupil,qJ,qE] at cap ⊢; omega⟩,src,dst]
     exact Finset.mem_singleton_self _
-  have raw : mkEdge p (p+(0,1))∈offers (oneSide h c) T (run (oneSide h c) (nodeClock i 0+1)) :=
+  have raw : mkEdge p (p+(0,1))∈offers (oneSide h c) T (run (oneSide h c) (qE i 0+1)) :=
     Finset.mem_union_right _ jet
   apply Finset.mem_union_right
-  apply (slantAccepted (u:=p) (q:=p+(0,1)) (by dsimp [p,pupil,slantNode,nodeClock,level]; omega)
-    (by dsimp [p,pupil,slantNode]; omega) (by dsimp [p,pupil,slantNode]; omega)).mpr raw
+  apply (xF            (u:=p) (q:=p+(0,1)) (by dsimp [p,pupil,qJ,qE,level]; omega)
+    (by dsimp [p,pupil,qJ       ]; omega) (by dsimp [p,pupil,qJ]; omega)).mpr raw
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -3437,31 +3437,31 @@ section
 namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
-def slantPlace (s : Seed) (p : Point) : Point :=
+def qB (s : Seed) (p : Point) : Point :=
   (2*(s.U:ℤ)+s.V+s.H+2+p.1,(s.U:ℤ)+2*s.V+s.H+p.2)
 
-theorem slantCardinalLink {h i j : ℕ} {c : ℤ} (size : nodeClock i j+2≤2*h)
+theorem slantCardinalLink {h i j : ℕ} {c : ℤ} (size : qE i j+2≤2*h)
     (cap : (pupil i j).1+(pupil i j).2+2<c) (on : Primary.cell i j≠0)
     (b : Point) (step : b=(1,0) ∨ b=(0,1)) :
-    mkEdge (pupil i j+(1,1)) (pupil i j+(1,1)+b)∈(run (oneSide h c) (nodeClock i j+1+1)).edges := by
+    mkEdge (pupil i j+(1,1)) (pupil i j+(1,1)+b)∈(run (oneSide h c) (qE        i j+1+1)).edges := by
   by_cases zero : j=0
   · subst j; rcases step with rfl|rfl
     · let k:=2*i+2
       have a : sideLip h false k=pupil i 0+(1,1) := by
-        apply Prod.ext <;> dsimp [pupil,slantNode,sideLip,k] <;> omega
+        apply Prod.ext <;> dsimp [pupil,qJ,sideLip,k] <;> omega
       have b : sideLip h false (k+1)=pupil i 0+(1,1)+(1,0) := by
-        apply Prod.ext <;> dsimp [pupil,slantNode,sideLip,k] <;> omega
-      apply wallsRemain
+        apply Prod.ext <;> dsimp [pupil,qJ,sideLip,k] <;> omega
+      apply qx
       apply Finset.mem_union_right
-      exact Finset.mem_image.mpr ⟨k,Finset.mem_range.mpr (by dsimp [k,nodeClock] at size ⊢; omega),by rw [a,b]⟩
+      exact Finset.mem_image.mpr ⟨k,Finset.mem_range.mpr (by dsimp [k,qE       ] at size ⊢; omega),by rw [a,b]⟩
     · exact slantVirtualNorth size cap
   · exact slantForwardLink (by omega) (by omega) cap on b step
 
 theorem slantRearEdge (s : Seed) {h k : ℕ} {c : ℤ} (ik : k<s.H)
     (size : s.r+1≤h)
-    (cap : (slantPlace s (k,(s.H:ℤ)-1-k)).1+(slantPlace s (k,(s.H:ℤ)-1-k)).2<c)
+    (cap : (qB s (k,(s.H:ℤ)-1-k)).1+(qB s (k,(s.H:ℤ)-1-k)).2<c)
     (b : Point) (step : b=(1,0) ∨ b=(0,1)) :
-    let p:=slantPlace s (k,(s.H:ℤ)-1-k)
+    let p:=qB s (k,(s.H:ℤ)-1-k)
     mkEdge p (p+b)∈(run (oneSide h c) (2*(s.r+1))).edges := by
   dsimp only
   let I:=s.U+k
@@ -3469,9 +3469,9 @@ theorem slantRearEdge (s : Seed) {h k : ℕ} {c : ℤ} (ik : k<s.H)
   have low : k+(s.H-1-k)+1=s.H := by omega
   have nz:=Primary.rearRow s.h s.u s.v k (s.H-1-k) low
   change Primary.cell I J=Primary.cell s.u s.v at nz
-  have eq : pupil I J+(1,1)=slantPlace s (k,(s.H:ℤ)-1-k) := by
-    apply Prod.ext <;> dsimp [I,J,pupil,slantNode,slantPlace] <;> omega
-  have clock : nodeClock I J+1+1=2*(s.r+1) := by dsimp [I,J,nodeClock,Seed.r]; omega
+  have eq : pupil I J+(1,1)=qB         s (k,(s.H:ℤ)-1-k) := by
+    apply Prod.ext <;> dsimp [I,J,pupil,qJ,qB] <;> omega
+  have clock : qE        I J+1+1=2*(s.r+1) := by dsimp [I,J,qE,Seed.r]; omega
   have co : (pupil I J).1+(pupil I J).2+2<c := by rw [←eq] at cap; dsimp at cap; omega
   have got:=slantCardinalLink (h:=h) (i:=I) (j:=J) (by omega) co (nz ▸ s.alive) b step
   rw [eq,clock] at got; exact got
@@ -3480,16 +3480,16 @@ theorem slantRearEdge (s : Seed) {h k : ℕ} {c : ℤ} (ik : k<s.H)
 static-floor and scripted-floor corner. -/
 theorem slantRoofEdge (s : Seed) {h i : ℕ} {c : ℤ} (low : Bool) (range : i<2*s.H)
     (limit : 2*(s.r+1)+i+1≤2*h)
-    (cap : let p:=obLip s.H i; let q:=slantPlace s (if low then p.swap else p); q.1+q.2<c) :
+    (cap : let p:=obLip s.H i; let q:=qB s (if low then p.swap else p); q.1+q.2<c) :
     let f : Point→Point := fun p => if low then p.swap else p
-    mkEdge (slantPlace s (f (obLip s.H i))) (slantPlace s (f (obLip s.H (i+1))))∈
+    mkEdge (qB s (f (obLip s.H i))) (qB s (f (obLip s.H (i+1))))∈
       (run (oneSide h c) (2*(s.r+1)+i+1)).edges := by
   let d:=i/2
   let I:=s.U+(if low then s.H else d)
   let J:=s.V+(if low then d else s.H)
   let f : Point→Point := fun p => if low then p.swap else p
-  let p:=slantPlace s (f (obLip s.H i))
-  let q:=slantPlace s (f (obLip s.H (i+1)))
+  let p:=qB s (f (obLip s.H i))
+  let q:=qB s (f (obLip s.H (i+1)))
   have lit:=Primary.lipRows s d (by dsimp [d]; omega)
   have nz : Primary.cell I J≠0 := by
     have row : I+J=s.r+d := by cases low <;> dsimp [I,J,Seed.r] <;> omega
@@ -3498,25 +3498,25 @@ theorem slantRoofEdge (s : Seed) {h i : ℕ} {c : ℤ} (low : Bool) (range : i<2
     cases low
     · rw [show (I:ℤ)-J=s.y+d by dsimp [I,J,Seed.y]; omega]; exact lit.1
     · rw [show (I:ℤ)-J=s.y+2*s.H-d by dsimp [I,J,Seed.y]; omega]; exact lit.2
-  have T : nodeClock I J=2*(s.r+d+1) := by cases low <;> dsimp [I,J,nodeClock,Seed.r] <;> omega
+  have T : qE        I J=2*(s.r+d+1) := by cases low <;> dsimp [I,J,qE,Seed.r] <;> omega
   change mkEdge p q∈_
   change p.1+p.2<c at cap
   by_cases even : i%2=0
   · have pe : pupil I J=p := by
-      cases low <;> apply Prod.ext <;> dsimp [p,f,d,I,J,pupil,slantNode,slantPlace,obLip] <;> omega
+      cases low <;> apply Prod.ext <;> dsimp [p,f,d,I,J,pupil,qJ,qB,obLip] <;> omega
     have qe : pupil I J+(1,1)=q := by
-      cases low <;> apply Prod.ext <;> dsimp [q,f,d,I,J,pupil,slantNode,slantPlace,obLip] <;> omega
-    have time : nodeClock I J+1=2*(s.r+1)+i+1 := by dsimp [d] at T; omega
-    have got:=slantNELink (h:=h) (by omega : nodeClock I J≤2*h) (by rwa [pe]) nz
+      cases low <;> apply Prod.ext <;> dsimp [q,f,d,I,J,pupil,qJ,qB,obLip] <;> omega
+    have time : qE        I J+1=2*(s.r+1)+i+1 := by dsimp [d] at T; omega
+    have got:=slantNELink (h:=h) (by omega : qE        I J≤2*h) (by rwa [pe]) nz
     rwa [qe,pe,time] at got
   · let b : Point := if low then (0,1) else (1,0)
     have pe : pupil I J+(1,1)=p := by
-      cases low <;> apply Prod.ext <;> dsimp [p,f,d,I,J,pupil,slantNode,slantPlace,obLip] <;> omega
+      cases low <;> apply Prod.ext <;> dsimp [p,f,d,I,J,pupil,qJ,qB,obLip] <;> omega
     have qe : pupil I J+(1,1)+b=q := by
-      cases low <;> apply Prod.ext <;> dsimp [q,f,d,b,I,J,pupil,slantNode,slantPlace,obLip] <;> omega
-    have time : nodeClock I J+1+1=2*(s.r+1)+i+1 := by dsimp [d] at T; omega
+      cases low <;> apply Prod.ext <;> dsimp [q,f,d,b,I,J,pupil,qJ,qB,obLip] <;> omega
+    have time : qE        I J+1+1=2*(s.r+1)+i+1 := by dsimp [d] at T; omega
     have co : (pupil I J).1+(pupil I J).2+2<c := by rw [←pe] at cap; dsimp at cap; omega
-    have got:=slantCardinalLink (h:=h) (by omega : nodeClock I J+2≤2*h) co nz b (by cases low <;> simp [b])
+    have got:=slantCardinalLink (h:=h) (by omega : qE        I J+2≤2*h) co nz b (by cases low <;> simp [b])
     rwa [qe,pe,time] at got
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -3530,11 +3530,11 @@ end SlantAddressesFacts
 open SlantAddressesFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
-def SlantPocket (k : ℕ) (p : Point) : Prop :=
-  ∃ s : Seed, 2 ≤ s.H ∧ s.r+s.H≤2^k ∧ ∃ w, obInside s.H w ∧ slantPlace s w=p
+def xA (k : ℕ) (p : Point) : Prop :=
+  ∃ s : Seed, 2 ≤ s.H ∧ s.r+s.H≤2^k ∧ ∃ w, qO s.H w ∧ qB s w=p
 
-def SlantPocketOrRim (k : ℕ) (p : Point) : Prop :=
-  ∃ s : Seed, 2 ≤ s.H ∧ s.r+s.H≤2^k ∧ ∃ w, (obInside s.H w ∨ obVertex s.H w) ∧ slantPlace s w=p
+def zP (k : ℕ) (p : Point) : Prop :=
+  ∃ s : Seed, 2 ≤ s.H ∧ s.r+s.H≤2^k ∧ ∃ w, (qO s.H w ∨ qo s.H w) ∧ qB s w=p
 
 private theorem SlantAddressesFacts.lipCoords {i j : ℕ} (lip : Lip i j) :
     i=lip.toSeed.U+lip.d ∧ j=lip.toSeed.V+lip.toSeed.H ∧ lip.toSeed.r=lip.start := by
@@ -3549,7 +3549,7 @@ private theorem SlantAddressesFacts.lipCoords {i j : ℕ} (lip : Lip i j) :
 
 theorem slantInsideAddress {i j k : ℕ} (ip : 0 < i) (jp : 0<j) (live : Primary.cell i j≠0)
     (prior : Primary.cell (i-1) j≠0) (early : i+j<2^k) :
-    SlantPocketOrRim k (pupil i j+(1,-1)) := by
+    zP               k (pupil i j+(1,-1)) := by
   obtain ⟨l⟩:=locate ip jp live prior
   let s:=l.toSeed
   have args:=lipCoords l
@@ -3557,26 +3557,26 @@ theorem slantInsideAddress {i j k : ℕ} (ip : 0 < i) (jp : 0<j) (live : Primary
   have small : 0<l.d ∧ l.d<s.H := l.inner
   refine ⟨s,by omega,by rw [show s.r=l.start from args.2.2]; exact finishesBy l early,
     (2*(l.d:ℤ)+1,(s.H:ℤ)+l.d-1),?_,?_⟩
-  · change obInside (s.H:ℤ) _ ∨ obVertex (s.H:ℤ) _
-    dsimp [obInside,obVertex,obRim]; omega
-  · apply Prod.ext <;> dsimp [slantPlace,pupil,slantNode] <;> omega
-theorem slantMirrorPocket {k : ℕ} {p : Point} (inside : SlantPocketOrRim k p) :
-    SlantPocketOrRim k (p.2+2,p.1-2) := by
+  · change qO (s.H:ℤ) _ ∨ qo (s.H:ℤ) _
+    dsimp [qO,qo,obRim]; omega
+  · apply Prod.ext <;> dsimp [qB,pupil,qJ] <;> omega
+theorem slantMirrorPocket {k : ℕ} {p : Point} (inside : zP k p) :
+    zP               k (p.2+2,p.1-2) := by
   obtain ⟨s,sz,ending,w,what,rfl⟩:=inside
   have clock : s.swap.r=s.r := by change s.V+s.U+s.H=s.U+s.V+s.H; omega
   refine ⟨s.swap,sz,by rwa [clock],w.swap,?_,?_⟩
-  · change obInside (s.H:ℤ) w.swap ∨ obVertex (s.H:ℤ) w.swap
-    rcases w with ⟨x,y⟩; dsimp [obInside,obVertex,obRim] at what ⊢; omega
+  · change qO (s.H:ℤ) w.swap ∨ qo (s.H:ℤ) w.swap
+    rcases w with ⟨x,y⟩; dsimp [qO,qo,obRim] at what ⊢; omega
   · change ((2*(s.V:ℤ)+s.U+s.H+2+w.2),(s.V:ℤ)+2*s.U+s.H+w.1)=_
-    apply Prod.ext <;> dsimp [slantPlace] <;> omega
+    apply Prod.ext <;> dsimp [qB] <;> omega
 
 theorem slantInsideAddressMirror {i j k : ℕ} (ip : 0 < i) (jp : 0<j) (live : Primary.cell i j≠0)
     (prior : Primary.cell i (j-1)≠0) (early : i+j<2^k) :
-    SlantPocketOrRim k (pupil i j+(-1,1)) := by
+    zP               k (pupil i j+(-1,1)) := by
   have A:=slantInsideAddress jp ip (cellSwap _ _ ▸ live) (cellSwap _ _ ▸ prior) (by omega : j+i<2^k)
   have B:=slantMirrorPocket A
   convert B using 1
-  apply Prod.ext <;> dsimp [pupil,slantNode] <;> omega
+  apply Prod.ext <;> dsimp [pupil,qJ] <;> omega
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -3588,19 +3588,19 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
 /-- The rising wall of a slant hole is physically installed whenever its
 lower endpoint survives the cut. The opposite diagonal can never install. -/
-theorem slantDiagonalBorn (s : Seed) {h : ℕ} {c : ℤ} {a b : Point}
-    (wall : obDiagonal s.H a b) (range : c≤3*(h:ℤ))
-    (cap : (slantPlace s a).1+(slantPlace s a).2<c) :
-    ∃ t, mkEdge (slantPlace s a) (slantPlace s b)∈(run (oneSide h c) t).edges := by
+theorem zZ (s : Seed) {h : ℕ} {c : ℤ} {a b : Point}
+    (wall : qu s.H a b) (range : c≤3*(h:ℤ))
+    (cap : (qB s a).1+(qB s a).2<c) :
+    ∃ t, mkEdge (qB         s a) (qB         s b)∈(run (oneSide h c) t).edges := by
   obtain ⟨x,y⟩:=a; obtain ⟨X,Y⟩:=b
-  have use (i j : ℕ) (pe : pupil i j=slantPlace s (x,y)) (next : X=x+1 ∧ Y=y+1)
+  have use (i j : ℕ) (pe : pupil i j=qB s (x,y)) (next : X=x+1 ∧ Y=y+1)
       (bit : Primary.cell i j≠0) :
-      ∃ t, mkEdge (slantPlace s (x,y)) (slantPlace s (X,Y))∈(run (oneSide h c) t).edges := by
+      ∃ t, mkEdge (qB         s (x,y)) (qB         s (X,Y))∈(run (oneSide h c) t).edges := by
     have co : (pupil i j).1+(pupil i j).2<c := by rwa [pe]
-    have stop : nodeClock i j≤2*h := by dsimp [pupil,slantNode,nodeClock] at co ⊢; omega
-    have qe : pupil i j+(1,1)=slantPlace s (X,Y) := by
-      rw [pe]; apply Prod.ext <;> dsimp [slantPlace] <;> omega
-    refine ⟨nodeClock i j+1,?_⟩
+    have stop : qE        i j≤2*h := by dsimp [pupil,qJ,qE] at co ⊢; omega
+    have qe : pupil i j+(1,1)=qB         s (X,Y) := by
+      rw [pe]; apply Prod.ext <;> dsimp [qB] <;> omega
+    refine ⟨qE i j+1,?_⟩
     have edge:=slantNELink stop co bit
     rwa [qe,pe] at edge
   rcases wall with front|front
@@ -3608,7 +3608,7 @@ theorem slantDiagonalBorn (s : Seed) {h : ℕ} {c : ℤ} {a b : Point}
     let d:=(x/2).toNat
     have di : (d:ℤ)=x/2 := Int.toNat_of_nonneg (by omega)
     have row:=lipRows s d (by omega)
-    apply use (s.U+d) (s.V+s.H) (by apply Prod.ext <;> dsimp [pupil,slantNode,slantPlace] <;> omega) (by omega)
+    apply use (s.U+d) (s.V+s.H) (by apply Prod.ext <;> dsimp [pupil,qJ       ,qB        ] <;> omega) (by omega)
     unfold Primary.cell
     rw [show s.U+d+(s.V+s.H)=s.r+d by dsimp [Seed.r]; omega,
       show ((s.U+d:ℕ):ℤ)-((s.V+s.H:ℕ):ℤ)=s.y+d by dsimp [Seed.y]; omega]; exact row.1
@@ -3616,35 +3616,35 @@ theorem slantDiagonalBorn (s : Seed) {h : ℕ} {c : ℤ} {a b : Point}
     let d:=(y/2).toNat
     have di : (d:ℤ)=y/2 := Int.toNat_of_nonneg (by omega)
     have row:=lipRows s d (by omega)
-    apply use (s.U+s.H) (s.V+d) (by apply Prod.ext <;> dsimp [pupil,slantNode,slantPlace] <;> omega) (by omega)
+    apply use (s.U+s.H) (s.V+d) (by apply Prod.ext <;> dsimp [pupil,qJ       ,qB        ] <;> omega) (by omega)
     unfold Primary.cell
     rw [show s.U+s.H+(s.V+d)=s.r+d by dsimp [Seed.r]; omega,
       show ((s.U+s.H:ℕ):ℤ)-((s.V+d:ℕ):ℤ)=s.y+2*s.H-d by dsimp [Seed.y]; omega]; exact row.2
 
 theorem slantEntryFromRim (s : Seed) {h t : ℕ} {c : ℤ} {p q : Point}
-    (range : c≤3*(h:ℤ)) (inside : obInside s.H q) (adj : Adjacent p q)
-    (pc : (slantPlace s p).1+(slantPlace s p).2<c)
-    (qc : (slantPlace s q).1+(slantPlace s q).2<c)
-    (acceptedEdge : mkEdge (slantPlace s p) (slantPlace s q)∈
-      accepted (oneSide h c) (t+1) (run (oneSide h c) t)) :
-    obInside s.H p ∨ obVertex s.H p := by
-  by_cases inner : obInside s.H p
+    (range : c≤3*(h:ℤ)) (inside : qO s.H q) (adj : qC p q)
+    (pc : (qB s p).1+(qB s p).2<c)
+    (qc : (qB s q).1+(qB s q).2<c)
+    (acceptedEdge : mkEdge (qB s p) (qB s q)∈
+      qD (oneSide h c) (t+1) (run (oneSide h c) t)) :
+    qO       s.H p ∨ qo       s.H p := by
+  by_cases inner : qO s.H p
   · exact Or.inl inner
   right
   by_contra outside
   have hp : 0<s.H := by dsimp [Seed.H]; positivity
   obtain ⟨xx,yy,which⟩:=(obBarrier (by omega) inside inner adj).resolve_left outside
-  have diag : isDiag (mkEdge (slantPlace s p) (slantPlace s q))=true := by
-    simp only [slantPlace,diag_mk,Bool.and_eq_true,bne_iff_ne]; exact ⟨by omega,by omega⟩
+  have diag : isDiag (mkEdge (qB         s p) (qB         s q))=true := by
+    simp only [qB        ,diag_mk,Bool.and_eq_true,bne_iff_ne]; exact ⟨by omega,by omega⟩
   have ex (n : ℕ):=Oblique.noFuture (k:=n) acceptedEdge diag
-  have order {a b : Point} (wall : obDiagonal s.H a b) : a.1≤b.1 ∧ a.2≤b.2 := by
-    rcases wall with w|w <;> dsimp [roofDiagonal] at w <;> omega
+  have order {a b : Point} (wall : qu         s.H a b) : a.1≤b.1 ∧ a.2≤b.2 := by
+    rcases wall with w|w <;> dsimp [zH] at w <;> omega
   rcases which with w|w
   · have o:=order w
-    obtain ⟨n,edge⟩:=slantDiagonalBorn s w range (by dsimp [slantPlace] at pc qc o ⊢; omega)
+    obtain ⟨n,edge⟩:=zZ                s w range (by dsimp [qB] at pc qc o ⊢; omega)
     apply @ex n; rw [opp_mk]; exact edge
   · have o:=order w
-    obtain ⟨n,edge⟩:=slantDiagonalBorn s w range (by dsimp [slantPlace] at pc qc o ⊢; omega)
+    obtain ⟨n,edge⟩:=zZ                s w range (by dsimp [qB] at pc qc o ⊢; omega)
     apply @ex n; rw [opp_mk,mk_swap]; exact edge
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -3656,15 +3656,15 @@ namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
 theorem slantVertexBorn (s : Seed) {h : ℕ} {c : ℤ} {w : Point}
-    (range : c≤3*(h:ℤ)) (cap : (slantPlace s w).1+(slantPlace s w).2<c)
-    (wall : obVertex s.H w) : ∃ t, (slantPlace s w).1+(slantPlace s w).2=level t ∧
-      slantPlace s w∈vertices (run (oneSide h c) t).edges := by
+    (range : c≤3*(h:ℤ)) (cap : (qB s w).1+(qB s w).2<c)
+    (wall : qo s.H w) : ∃ t, (qB s w).1+(qB s w).2=level t ∧
+      qB         s w∈vertices (run (oneSide h c) t).edges := by
   have hp : 0<s.H := by dsimp [Seed.H]; positivity
   let S:=2*(s.r+1)
   have top (t : ℕ) (a : level t<c) : t≤2*h := by unfold level at a; omega
   have lowerRear (z : Point) (z0 : 0≤z.1 ∧ 0≤z.2) (sum : z.1+z.2=s.H-1)
-      (cut : (slantPlace s z).1+(slantPlace s z).2<c) :
-      slantPlace s z∈vertices (run (oneSide h c) (S-1)).edges := by
+      (cut : (qB s z).1+(qB s z).2<c) :
+      qB         s z∈vertices (run (oneSide h c) (S-1)).edges := by
     let k:=z.1.toNat
     have kk : (k:ℤ)=z.1 := Int.toNat_of_nonneg z0.1
     let I:=s.U+k
@@ -3672,17 +3672,17 @@ theorem slantVertexBorn (s : Seed) {h : ℕ} {c : ℤ} {w : Point}
     have ik : k+(s.H-1-k)+1=s.H := by omega
     have coeff:=rearRow s.h s.u s.v k (s.H-1-k) ik
     change Primary.cell I J=Primary.cell s.u s.v at coeff
-    have pe : pupil I J+(1,1)=slantPlace s z := by
-      apply Prod.ext <;> dsimp [I,J,pupil,slantNode,slantPlace] <;> omega
-    have time : nodeClock I J+1=S-1 := by dsimp [I,J,nodeClock,S,Seed.r]; omega
+    have pe : pupil I J+(1,1)=qB         s z := by
+      apply Prod.ext <;> dsimp [I,J,pupil,qJ,qB] <;> omega
+    have time : qE        I J+1=S-1 := by dsimp [I,J,qE,S,Seed.r]; omega
     have low : (pupil I J).1+(pupil I J).2<c := by rw [←pe] at cut; dsimp at cut; omega
-    have stop : nodeClock I J≤2*h := by dsimp [pupil,slantNode,nodeClock] at low ⊢; omega
-    have seen:=(bothVertices (slantNELink stop low (coeff ▸ s.alive))).2
+    have stop : qE        I J≤2*h := by dsimp [pupil,qJ,qE] at low ⊢; omega
+    have seen:=(qT (slantNELink stop low (coeff ▸ s.alive))).2
     rwa [pe,time] at seen
   have upperRear (z : Point) (z0 : 0≤z.1 ∧ 0≤z.2) (sum : z.1+z.2=s.H)
-      (cut : (slantPlace s z).1+(slantPlace s z).2<c) :
-      slantPlace s z∈vertices (run (oneSide h c) S).edges := by
-    have height : (slantPlace s z).1+(slantPlace s z).2=level S := by dsimp [S,slantPlace,level,Seed.r]; omega
+      (cut : (qB s z).1+(qB s z).2<c) :
+      qB         s z∈vertices (run (oneSide h c) S).edges := by
+    have height : (qB         s z).1+(qB         s z).2=level S := by dsimp [S,qB,level,Seed.r]; omega
     have stop : s.r+1≤h := by have lim:=top S (height ▸ cut); dsimp [S] at lim; omega
     have pred : ∃ k : ℕ, ∃ b : Point, k<s.H ∧ (b=(1,0) ∨ b=(0,1)) ∧
         ((k:ℤ),(s.H:ℤ)-1-k)+b=z := by
@@ -3693,58 +3693,58 @@ theorem slantVertexBorn (s : Seed) {h : ℕ} {c : ℤ} {w : Point}
         exact ⟨k,(1,0),by omega,Or.inl rfl,by apply Prod.ext <;> dsimp <;> omega⟩
     obtain ⟨k,b,small,dir,eq⟩:=pred
     let p : Point := (k,(s.H:ℤ)-1-k)
-    have shifted : slantPlace s p+b=slantPlace s z := by
-      rw [←eq]; apply Prod.ext <;> dsimp [slantPlace,p] <;> ring
-    have sub : (slantPlace s p).1+(slantPlace s p).2<c := by
+    have shifted : qB         s p+b=qB         s z := by
+      rw [←eq]; apply Prod.ext <;> dsimp [qB,p] <;> ring
+    have sub : (qB         s p).1+(qB         s p).2<c := by
       rw [←shifted] at cut; rcases dir with rfl|rfl <;> dsimp at cut <;> omega
     have edge:=slantRearEdge (h:=h) s small stop sub b dir
-    exact shifted ▸ (bothVertices edge).2
+    exact shifted ▸ (qT edge).2
   rcases wall with ⟨x,y,row|row⟩|roof|roof
-  · exact ⟨S-1,by dsimp [S,slantPlace,level,Seed.r]; omega,lowerRear w ⟨x,y⟩ row cap⟩
-  · exact ⟨S,by dsimp [S,slantPlace,level,Seed.r]; omega,upperRear w ⟨x,y⟩ row cap⟩
+  · exact ⟨S-1,by dsimp [S,qB,level,Seed.r]; omega,lowerRear w ⟨x,y⟩ row cap⟩
+  · exact ⟨S,by dsimp [S,qB,level,Seed.r]; omega,upperRear w ⟨x,y⟩ row cap⟩
   case inr.inl =>
     let i:=w.1.toNat
     have ii : (i:ℤ)=w.1 := Int.toNat_of_nonneg roof.1
     have wh : obLip s.H i=w := by apply Prod.ext <;> dsimp [obLip,obRim] at roof ⊢ <;> omega
     by_cases zero : i=0
-    · exact ⟨S,by dsimp [S,slantPlace,level,Seed.r,obRim] at roof ⊢; omega,
+    · exact ⟨S,by dsimp [S,qB,level,Seed.r,obRim] at roof ⊢; omega,
         upperRear w (by dsimp [obRim] at roof; omega) (by dsimp [obRim] at roof; omega) cap⟩
-    · have hh : (slantPlace s w).1+(slantPlace s w).2=level (S+i) := by
-        dsimp [S,slantPlace,level,Seed.r,obRim] at roof ⊢; omega
+    · have hh : (qB         s w).1+(qB         s w).2=level (S+i) := by
+        dsimp [S,qB,level,Seed.r,obRim] at roof ⊢; omega
       have bound : S+i≤2*h := top _ (hh ▸ cap)
       have cur : i-1+1=i := by omega
-      have co : (slantPlace s (obLip s.H (i-1))).1+(slantPlace s (obLip s.H (i-1))).2<c := by
-        dsimp [slantPlace,obLip,obRim] at cap roof ⊢; omega
+      have co : (qB         s (obLip s.H (i-1))).1+(qB         s (obLip s.H (i-1))).2<c := by
+        dsimp [qB,obLip,obRim] at cap roof ⊢; omega
       have e:=slantRoofEdge (h:=h) (i:=i-1) (c:=c) s false (by dsimp [obRim] at roof; omega)
         (by dsimp [S] at bound; omega) co
       dsimp only [Bool.false_eq_true,if_false] at e
       rw [cur,wh,show 2*(s.r+1)+(i-1)+1=S+i by dsimp [S]; omega] at e
-      exact ⟨S+i,hh,(bothVertices e).2⟩
+      exact ⟨S+i,hh,(qT e).2⟩
   case inr.inr =>
     let i:=w.2.toNat
     have ii : (i:ℤ)=w.2 := Int.toNat_of_nonneg roof.1
     have wh : (obLip s.H i).swap=w := by apply Prod.ext <;> dsimp [obLip,obRim] at roof ⊢ <;> omega
     by_cases zero : i=0
-    · exact ⟨S,by dsimp [S,slantPlace,level,Seed.r,obRim] at roof ⊢; omega,
+    · exact ⟨S,by dsimp [S,qB,level,Seed.r,obRim] at roof ⊢; omega,
         upperRear w (by dsimp [obRim] at roof; omega) (by dsimp [obRim] at roof; omega) cap⟩
-    · have hh : (slantPlace s w).1+(slantPlace s w).2=level (S+i) := by
-        dsimp [S,slantPlace,level,Seed.r,obRim] at roof ⊢; omega
+    · have hh : (qB         s w).1+(qB         s w).2=level (S+i) := by
+        dsimp [S,qB,level,Seed.r,obRim] at roof ⊢; omega
       have bound : S+i≤2*h := top _ (hh ▸ cap)
       have cur : i-1+1=i := by omega
-      have co : (slantPlace s (obLip s.H (i-1)).swap).1+(slantPlace s (obLip s.H (i-1)).swap).2<c := by
-        dsimp [slantPlace,obLip,obRim] at cap roof ⊢; omega
+      have co : (qB         s (obLip s.H (i-1)).swap).1+(qB         s (obLip s.H (i-1)).swap).2<c := by
+        dsimp [qB,obLip,obRim] at cap roof ⊢; omega
       have e:=slantRoofEdge (h:=h) (i:=i-1) (c:=c) s true (by dsimp [obRim] at roof; omega)
         (by dsimp [S] at bound; omega) co
       dsimp only [if_true] at e
       rw [cur,wh,show 2*(s.r+1)+(i-1)+1=S+i by dsimp [S]; omega] at e
-      exact ⟨S+i,hh,(bothVertices e).2⟩
+      exact ⟨S+i,hh,(qT e).2⟩
 
 theorem slantKeepsDelayed (s : Seed) {h t : ℕ} {c : ℤ} {p q u : Point}
-    (range : c≤3*(h:ℤ)) (in0 : obInside s.H p) (adj : Adjacent q p)
-    (pc : (slantPlace s p).1+(slantPlace s p).2<c) (qc : (slantPlace s q).1+(slantPlace s q).2<c)
-    (edge : mkEdge (slantPlace s p) (slantPlace s q)∈accepted (oneSide h c) (t+1) (run (oneSide h c) t))
-    (tip : (slantPlace s q,u)∈(run (oneSide h c) (t+1)).live)
-    (lag : (slantPlace s q).1+(slantPlace s q).2<level (t+1)) : obInside s.H q := by
+    (range : c≤3*(h:ℤ)) (in0 : qO s.H p) (adj : qC q p)
+    (pc : (qB s p).1+(qB s p).2<c) (qc : (qB s q).1+(qB s q).2<c)
+    (edge : mkEdge (qB s p) (qB s q)∈qD (oneSide h c) (t+1) (run (oneSide h c) t))
+    (tip : (qB s q,u)∈(run (oneSide h c) (t+1)).live)
+    (lag : (qB         s q).1+(qB         s q).2<level (t+1)) : qO       s.H q := by
   rcases slantEntryFromRim s range in0 adj qc pc (mk_swap _ _ ▸ edge) with done|wall
   · exact done
   obtain ⟨n,l,seen⟩:=slantVertexBorn s range qc wall
@@ -3760,10 +3760,10 @@ namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
 theorem replaceArrival {s : Script} {earlier added : Finset Edge} {p u w : Point}
-    (some : (p,w)∈arrivals s earlier added) (neighbor : u∈neighbors added p) :
-    (p,u)∈arrivals s earlier added := by
-  obtain ⟨old,ok,one,_⟩:=memArrivals.mp some
-  exact memArrivals.mpr ⟨old,ok,one,neighbor⟩
+    (some : (p,w)∈qd s earlier added) (neighbor : u∈neighbors added p) :
+    (p,u)∈qd       s earlier added := by
+  obtain ⟨old,ok,one,_⟩:=qF.mp some
+  exact qF.mpr ⟨old,ok,one,neighbor⟩
 
 /-- An odd-clock north site with a live incoming diagonal source has this
 precise incoming record. Both bit tests and the clip concern actual sites. -/
@@ -3773,23 +3773,23 @@ theorem northOddFrom {h : ℕ} {c : ℤ} (size : 2≤h) (start : 5<c) (n : ℕ)
     (now : pascal (n+3) (x-1)≠0) (before : pascal (n+2) (x-d-1)≠0) :
     ((x,3+2*(n:ℤ)),(x-d,2+2*(n:ℤ)))∈(run (oneSide h c) (4+2*n+1)).live := by
   let t:=4+2*n
-  let q:=northSite (t+1) x
-  let p:=northSite t (x-d)
+  let q:=qK (t+1) x
+  let p:=qK t (x-d)
   have cap' : x-d+2+2*(n:ℤ)<c := by omega
   have earlier:=northEvenRecord size start n stop (x-d) source cap' before
-  have pe : p=(x-d,2+2*(n:ℤ)) := by apply Prod.ext <;> dsimp [p,northSite,t] <;> omega
-  have qe : q=(x,3+2*(n:ℤ)) := by apply Prod.ext <;> dsimp [q,northSite,t] <;> omega
+  have pe : p=(x-d,2+2*(n:ℤ)) := by apply Prod.ext <;> dsimp [p,qK,t] <;> omega
+  have qe : q=(x,3+2*(n:ℤ)) := by apply Prod.ext <;> dsimp [q,qK,t] <;> omega
   have active : q∈points (run (oneSide h c) (t+1)) := by
     by_contra off
-    exact now ((northOddSigned size start n stop x right cap).symm.trans (if_neg off))
-  have step : q-p∈northSteps t := by
+    exact now ((zW size start n stop x right cap).symm.trans (if_neg off))
+  have step : q-p∈zO         t := by
     have ev : t%2=0 := by dsimp [t]; omega
-    rcases unit with rfl|rfl <;> simp [northSteps,ev,Prod.ext_iff,q,p,northSite,t]
-  obtain ⟨w,live⟩:=point_mem.mp active
+    rcases unit with rfl|rfl <;> simp [zO,ev,Prod.ext_iff,q,p,qK,t]
+  obtain ⟨w,live⟩:=qY.mp active
   have bound:=(allTips _ _ _ _ _ live).1.1
-  have nbr:= (northNeighbor (h:=h) (c:=c) (t:=t) (q:=q) (u:=p) (by dsimp [t]; omega)
-    (by dsimp [q,northSite]; omega) right (by dsimp [q,northSite] at bound ⊢; omega)).mpr
-      ⟨pe ▸ point_mem.mpr ⟨_,earlier⟩,step⟩
+  have nbr:= (xG            (h:=h) (c:=c) (t:=t) (q:=q) (u:=p) (by dsimp [t]; omega)
+    (by dsimp [q,qK       ]; omega) right (by dsimp [q,qK] at bound ⊢; omega)).mpr
+      ⟨pe ▸ qY.mpr ⟨_,earlier⟩,step⟩
   have result : (q,p)∈(run (oneSide h c) (t+1)).live := replaceArrival live nbr
   simpa only [qe,pe] using result
 
@@ -3801,13 +3801,13 @@ theorem lastEdgeBehind {h t : ℕ} {c : ℤ} {p q : Point}
     (p.1≤1 ∧ q.1≤1) ∨ (onLip p ∧ onLip q) ∨
     (p.2≤(t:ℤ)-2 ∧ p.1+p.2≤level t) ∨ (q.2≤(t:ℤ)-2 ∧ q.1+q.2≤level t) := by
   rcases Finset.mem_union.mp edge with old|added
-  · rcases oldSegment old with rear|roof|both
+  · rcases zk old with rear|roof|both
     · exact Or.inl rear
     · exact Or.inr (Or.inl roof)
     · exact Or.inr (Or.inr (Or.inl both.1.2))
   · obtain ⟨hf,_⟩:=Finset.mem_filter.mp added
     obtain ⟨raw,_⟩:=Finset.mem_filter.mp hf
-    obtain ⟨a,b,eq,_,bound,_⟩:=offerOrigin (liveColor h c t) raw
+    obtain ⟨a,b,eq,_,bound,_⟩:=zR (zi h c t) raw
     rcases in_mk_edge eq with ⟨rfl,_⟩|⟨_,rfl⟩
     · exact Or.inr (Or.inr (Or.inl bound))
     · exact Or.inr (Or.inr (Or.inr bound))
@@ -3823,59 +3823,59 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 gasket, including the forced lower lip. The predecessor address supplies
 the direction in the actual incoming record. -/
 theorem slantEvenFrom {h i j : ℕ} {c : ℤ} (jp : 0<j)
-    (size : nodeClock i j≤2*h) (cap : (pupil i j).1+(pupil i j).2<c)
+    (size : qE i j≤2*h) (cap : (pupil i j).1+(pupil i j).2<c)
     (on : Primary.cell i j≠0) (d : Point)
     (parent : (d=(1,0) ∧ 0 < i ∧ Primary.cell (i-1) j≠0) ∨
       (d=(0,1) ∧ Primary.cell i (j-1)≠0)) :
-    (pupil i j,pupil i j-d)∈(run (oneSide h c) (nodeClock i j)).live := by
+    (pupil i j,pupil i j-d)∈(run (oneSide h c) (qE        i j)).live := by
   let p:=pupil i j
-  let T:=nodeClock i j
+  let T:=qE i j
   let t:=T-1
-  have back : t+1=T := by dsimp [t,T,nodeClock]; omega
-  have odd : t%2≠0 := by dsimp [t,T,nodeClock]; omega
-  have sz : 4≤T := by dsimp [T,nodeClock]; omega
-  have high : p.1+p.2=level (t+1) := by rw [back]; dsimp [p,T,pupil,slantNode,nodeClock,level]; omega
-  have right : 1<p.1 := by dsimp [p,pupil,slantNode]; omega
-  have above : (p.1-1)/2<p.2 := by dsimp [p,pupil,slantNode]; omega
+  have back : t+1=T := by dsimp [t,T,qE]; omega
+  have odd : t%2≠0 := by dsimp [t,T,qE]; omega
+  have sz : 4≤T := by dsimp [T,qE]; omega
+  have high : p.1+p.2=level (t+1) := by rw [back]; dsimp [p,T,pupil,qJ,qE,level]; omega
+  have right : 1<p.1 := by dsimp [p,pupil,qJ]; omega
+  have above : (p.1-1)/2<p.2 := by dsimp [p,pupil,qJ]; omega
   have active : p∈points (run (oneSide h c) (t+1)) := by
     rw [back]
     by_contra off
     have cell:= slantCell h c i j size cap
-    rw [nodeValue,if_neg (by omega)] at cell
+    rw [zE       ,if_neg (by omega)] at cell
     exact on (cell.symm.trans (if_neg off))
-  obtain ⟨v,live⟩:=point_mem.mp active
-  have nbr : p-d∈neighbors (accepted (oneSide h c) (t+1) (run (oneSide h c) t)) p := by
+  obtain ⟨v,live⟩:=qY.mp active
+  have nbr : p-d∈neighbors (qD       (oneSide h c) (t+1) (run (oneSide h c) t)) p := by
     apply (slantNeighbor high right above).mpr
     rcases parent with ⟨rfl,ip,lit⟩|⟨rfl,lit⟩
     · left
       have old:=slantOddRecord (h:=h) (i:=i-1) (j:=j) (c:=c) jp
-        (by dsimp [nodeClock] at size ⊢; omega)
-        (by dsimp [pupil,slantNode] at cap ⊢; omega) lit
-      have tm : nodeClock (i-1) j+1=t := by dsimp [nodeClock,t,T]; omega
+        (by dsimp [qE] at size ⊢; omega)
+        (by dsimp [pupil,qJ] at cap ⊢; omega) lit
+      have tm : qE        (i-1) j+1=t := by dsimp [qE,t,T]; omega
       have pe : pupil (i-1) j+(1,1)=p-(1,0) := by
-        apply Prod.ext <;> dsimp [p,pupil,slantNode] <;> omega
+        apply Prod.ext <;> dsimp [p,pupil,qJ] <;> omega
       rw [tm,pe] at old
-      exact ⟨point_mem.mpr ⟨_,old⟩,by simp [slantSteps,odd]⟩
+      exact ⟨qY.mpr        ⟨_,old⟩,by simp [qf,odd]⟩
     · by_cases first : j=1
       · right
         subst j
         have je : oneJet h (t+1) c={mkEdge ((T:ℤ)-1,(T:ℤ)/2-1) ((T:ℤ)-1,(T:ℤ)/2)} := by
           rw [back]; unfold oneJet
-          rw [if_pos ⟨sz,size,by dsimp [T,nodeClock]; omega,by dsimp [T,nodeClock,pupil,slantNode] at cap ⊢; omega⟩]
+          rw [if_pos ⟨sz,size,by dsimp [T,qE       ]; omega,by dsimp [T,qE,pupil,qJ] at cap ⊢; omega⟩]
         have a : p-(0,1)=((T:ℤ)-1,(T:ℤ)/2-1) := by
-          apply Prod.ext <;> dsimp [p,pupil,slantNode,T,nodeClock] <;> omega
+          apply Prod.ext <;> dsimp [p,pupil,qJ,T,qE] <;> omega
         have b : p=((T:ℤ)-1,(T:ℤ)/2) := by
-          apply Prod.ext <;> dsimp [p,pupil,slantNode,T,nodeClock] <;> omega
+          apply Prod.ext <;> dsimp [p,pupil,qJ,T,qE] <;> omega
         rw [je,Finset.mem_singleton,a,b]
       · left
         have old:=slantOddRecord (h:=h) (i:=i) (j:=j-1) (c:=c) (by omega)
-          (by dsimp [nodeClock] at size ⊢; omega)
-          (by dsimp [pupil,slantNode] at cap ⊢; omega) lit
-        have tm : nodeClock i (j-1)+1=t := by dsimp [nodeClock,t,T]; omega
+          (by dsimp [qE] at size ⊢; omega)
+          (by dsimp [pupil,qJ] at cap ⊢; omega) lit
+        have tm : qE        i (j-1)+1=t := by dsimp [qE,t,T]; omega
         have pe : pupil i (j-1)+(1,1)=p-(0,1) := by
-          apply Prod.ext <;> dsimp [p,pupil,slantNode] <;> omega
+          apply Prod.ext <;> dsimp [p,pupil,qJ] <;> omega
         rw [tm,pe] at old
-        exact ⟨point_mem.mpr ⟨_,old⟩,by simp [slantSteps,odd]⟩
+        exact ⟨qY.mpr        ⟨_,old⟩,by simp [qf,odd]⟩
   have hl : (p,p-d)∈(run (oneSide h c) (t+1)).live := replaceArrival live nbr
   simpa only [back] using hl
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -3912,14 +3912,14 @@ private theorem SlantCoverageFacts.sameIncoming {s : Script} {T : ℕ} {p u v : 
   cases T with
   | zero => omega
   | succ t =>
-    obtain ⟨_,_,one,m⟩:=memArrivals.mp a
-    obtain ⟨_,_,_,m'⟩:=memArrivals.mp b
+    obtain ⟨_,_,one,m⟩:=qF.mp a
+    obtain ⟨_,_,_,m'⟩:=qF.mp b
     obtain ⟨w,eq⟩:=Finset.card_eq_one.mp one
     rw [eq,Finset.mem_singleton] at m m'; exact m.trans m'.symm
 
 theorem removeSlantRim {h k t : ℕ} {c : ℤ} {p v : Point} (range : c≤3*(h:ℤ))
     (cap : p.1+p.2<c) (live : (p,v)∈(run (oneSide h c) t).live) (lag : p.1+p.2<level t)
-    (whereAt : SlantPocketOrRim k p) : SlantPocket k p := by
+    (whereAt : zP               k p) : xA          k p := by
   obtain ⟨s,big,done,w,inw|rim,rfl⟩:=whereAt
   · exact ⟨s,big,done,w,inw,rfl⟩
   · obtain ⟨n,lev,seen⟩:=slantVertexBorn s range cap rim
@@ -3934,27 +3934,27 @@ theorem slantLeavesIntoRoom {h r k : ℕ} {c : ℤ} {p u q v : Point}
     (live : (p,u)∈(run (oneSide h c) (2*r)).live) (high : p.1+p.2=level (2*r))
     (br : q-p∈branchDirs (p.1-u.1,p.2-u.2)) (next : (q,v)∈(run (oneSide h c) (2*r+1)).live)
     (northLag : q.2<((2*r+1:ℕ):ℤ)-2) (slantLag : q.1+q.2<level (2*r+1)) :
-    SlantPocket k q := by
+    xA          k q := by
   obtain ⟨i,j,jp,T,loc,on⟩:=slantAddress size high live
   have cap : p.1+p.2<c := by
     cases n : 2*r with
     | zero => rw [n] at live; simp [run,initial,oneSide] at live
-    | succ a => rw [n] at live; simpa [oneSide,insideCap] using (memArrivals.mp live).2.1
-  have qc : q.1+q.2<c := by simpa [oneSide,insideCap] using (memArrivals.mp next).2.1
-  have er : i+j<2^k := by dsimp [nodeClock] at T; omega
+    | succ a => rw [n] at live; simpa [oneSide,qn] using (qF.mp live).2.1
+  have qc : q.1+q.2<c := by simpa [oneSide,qn] using (qF.mp next).2.1
+  have er : i+j<2^k := by dsimp [qE] at T; omega
   have parent (d : Point) (pr : (d=(1,0) ∧ 0 < i ∧ Primary.cell (i-1) j≠0) ∨
       (d=(0,1) ∧ Primary.cell i (j-1)≠0)) : u=p-d := by
     have recd:=slantEvenFrom (h:=h) jp (by omega) (by rwa [loc]) on d pr
     rw [loc,T] at recd
-    exact sameIncoming (by dsimp [nodeClock] at T; omega) live recd
-  have horizontal (ip : 0 < i) (pr : Primary.cell (i-1) j≠0) : SlantPocketOrRim k q := by
+    exact sameIncoming (by dsimp [qE] at T; omega) live recd
+  have horizontal (ip : 0 < i) (pr : Primary.cell (i-1) j≠0) : zP               k q := by
     have inc:=parent (1,0) (Or.inl ⟨rfl,ip,pr⟩)
     rw [inc] at br
     have head : q=p+(1,-1) := by
       simp [branchDirs,Prod.ext_iff] at br
       apply Prod.ext <;> dsimp <;> unfold level at high slantLag <;> omega
     rw [head,←loc]; exact slantInsideAddress ip jp on pr er
-  have vertical (pr : Primary.cell i (j-1)≠0) : SlantPocketOrRim k q := by
+  have vertical (pr : Primary.cell i (j-1)≠0) : zP               k q := by
     have inc:=parent (0,1) (Or.inr ⟨rfl,pr⟩)
     rw [inc] at br
     have head : q=p+(-1,1) := by
@@ -3964,8 +3964,8 @@ theorem slantLeavesIntoRoom {h r k : ℕ} {c : ℤ} {p u q v : Point}
     · rw [head,←loc]; exact slantInsideAddressMirror ip jp on pr er
     · have byy:=congrArg Prod.snd loc
       have qy:=congrArg Prod.snd head
-      dsimp [pupil,slantNode] at byy qy
-      dsimp [nodeClock] at T
+      dsimp [pupil,qJ] at byy qy
+      dsimp [qE] at T
       exact False.elim (by omega)
   apply removeSlantRim range qc next slantLag
   by_cases ip : 0 < i
@@ -3986,16 +3986,16 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
 /-- Behind the slant face, the unique incoming edge came from an active
 parent at the preceding clock. Every scripted jet ends exactly on the face. -/
-theorem parentOfDelayed {h t : ℕ} {c : ℤ} {q p : Point}
+theorem zg {h t : ℕ} {c : ℤ} {q p : Point}
     (live : (q,p)∈(run (oneSide h c) (t+1)).live) (lag : q.1+q.2<level (t+1)) :
     ∃ u, (p,u)∈(run (oneSide h c) t).live ∧ q-p∈branchDirs (p.1-u.1,p.2-u.2) ∧
-      mkEdge p q∈accepted (oneSide h c) (t+1) (run (oneSide h c) t) ∧ Adjacent q p := by
-  obtain ⟨absent,_,_,neighbor⟩:=memArrivals.mp live
+      mkEdge p q∈qD       (oneSide h c) (t+1) (run (oneSide h c) t) ∧ qC       q p := by
+  obtain ⟨absent,_,_,neighbor⟩:=qF.mp live
   obtain ⟨e,hit,ends⟩:=(neighbor_iff _ _ _).mp neighbor
   obtain ⟨hf,_⟩:=Finset.mem_filter.mp hit
   obtain ⟨raw,_⟩:=Finset.mem_filter.mp hf
   have canon : mkEdge e.1 e.2=e := by
-    obtain ⟨v,w,rfl,_⟩:=offerOrigin (liveColor h c t) raw
+    obtain ⟨v,w,rfl,_⟩:=zR (zi h c t) raw
     exact canon_mk _ _
   have edge : mkEdge p q=e := by
     rcases ends with ⟨a,b⟩|⟨a,b⟩
@@ -4012,7 +4012,7 @@ theorem parentOfDelayed {h t : ℕ} {c : ℤ} {q p : Point}
       rw [←diff] at dir
       have hd:= (allTips _ _ _ _ _ live).2
       refine ⟨u,active,List.mem_toFinset.mp dir,hit,?_⟩
-      unfold heading at hd; unfold Adjacent; split at hd <;> omega
+      unfold heading at hd; unfold qC; split at hd <;> omega
     · exact False.elim (absent pv)
   · change mkEdge p q∈oneJet h (t+1) c at jet
     unfold oneJet at jet
@@ -4024,13 +4024,13 @@ theorem parentOfDelayed {h t : ℕ} {c : ℤ} {q p : Point}
       · apply False.elim; apply absent
         rw [qr]
         obtain ⟨e,m,v⟩:=Finset.mem_biUnion.mp (jetSource (c:=c) active.1 active.2.1)
-        exact Finset.mem_biUnion.mpr ⟨e,wallsRemain _ _ m,v⟩
+        exact Finset.mem_biUnion.mpr ⟨e,qx _ _ m,v⟩
     next => simp at jet
 
 theorem northEvenCannotLag {h t : ℕ} {c : ℤ} {p u q : Point} (ev : t%2=0)
     (live : (p,u)∈(run (oneSide h c) t).live) (top : p.2=(t:ℤ)-2)
     (turn : q-p∈branchDirs (p.1-u.1,p.2-u.2)) : q.2=(t:ℤ)-1 := by
-  have dy:=topDirection live top
+  have dy:=ze live top
   have hd:=(allTips _ _ _ _ _ live).2
   rw [heading,if_pos ev] at hd
   have dx : p.1-u.1=0 := by omega
@@ -4042,9 +4042,9 @@ theorem slantOddCannotLag {h t : ℕ} {c : ℤ} {p u q : Point} (odd : t%2≠0)
   cases t with
   | zero => contradiction
   | succ t =>
-    have dir:=(maximalHeading (allTips _ _ _ _ _ live).2 (oldEnd live).2 high).2
+    have dir:=(zd (allTips _ _ _ _ _ live).2 (oldEnd live).2 high).2
     have ev : t%2=0 := by omega
-    simp only [slantSteps,if_pos ev,Finset.mem_singleton] at dir
+    simp only [qf,if_pos ev,Finset.mem_singleton] at dir
     have dx:=congrArg Prod.fst dir; have dy:=congrArg Prod.snd dir
     change p.1-u.1=1 at dx; change p.2-u.2=1 at dy
     simp [branchDirs,dx,dy,Prod.ext_iff] at turn
@@ -4107,7 +4107,7 @@ def refl (H : ℤ) (e : Edge) : Edge :=
 def Edges (H : ℤ) (S : Finset Edge) : Prop := ∀ e, refl H e∈S ↔ e∈S
 def Records (H : ℤ) (L : Finset (Point×Point)) : Prop := ∀ p u, (point H p,point H u)∈L ↔ (p,u)∈L
 
-theorem incident {H : ℤ} {e : Edge} {p q : Point} :
+theorem zm {H : ℤ} {e : Edge} {p q : Point} :
     ((refl H e).1=point H p ∧ (refl H e).2=point H q ∨
     (refl H e).1=point H q ∧ (refl H e).2=point H p) ↔
     (e.1=p ∧ e.2=q ∨ e.1=q ∧ e.2=p) := by
@@ -4119,9 +4119,9 @@ theorem star {H : ℤ} {S : Finset Edge} (es : Edges H S) (p q : Point) :
   rw [neighbor_iff,neighbor_iff]
   constructor
   · rintro ⟨f,member,ends⟩
-    exact ⟨refl H f,(es f).mpr member,(incident (H:=H)).mp (by simpa using ends)⟩
+    exact ⟨refl H f,(es f).mpr member,(zm       (H:=H)).mp (by simpa using ends)⟩
   · rintro ⟨e,member,ends⟩
-    exact ⟨refl H e,(es e).mpr member,incident.mpr ends⟩
+    exact ⟨refl H e,(es e).mpr member,zm.mpr ends⟩
 
 theorem degree {H : ℤ} {S : Finset Edge} (es : Edges H S) (p : Point) :
     (neighbors S (point H p)).card=(neighbors S p).card := by
@@ -4170,12 +4170,12 @@ theorem rawSym {H : ℤ} {s : Script} (g : Symmetric H s) (t : ℕ) {z : State}
   exact fun e => ⟨fun h => by simpa using keep h,keep⟩
 
 theorem addSym {H : ℤ} {s : Script} (g : Symmetric H s) (t : ℕ) {z : State}
-    (history : Edges H z.edges) (live : Records H z.live) : Edges H (accepted s t z) := by
+    (history : Edges H z.edges) (live : Records H z.live) : Edges H (qD       s t z) := by
   have raw := rawSym g t live
   have same : Edges H (free s t z) := by
     intro e; unfold free
     rw [Finset.mem_filter,Finset.mem_filter,raw,g.allowsEdge,history,reflDiag,←reflOpp,history]
-  intro e; unfold accepted; rw [Finset.mem_filter,Finset.mem_filter,same,reflDiag,←reflOpp,same]
+  intro e; unfold qD; rw [Finset.mem_filter,Finset.mem_filter,same,reflDiag,←reflOpp,same]
 
 theorem runSym {H : ℤ} {s : Script} (g : Symmetric H s) (t : ℕ) :
     Edges H (run s t).edges ∧ Records H (run s t).live := by
@@ -4183,14 +4183,14 @@ theorem runSym {H : ℤ} {s : Script} (g : Symmetric H s) (t : ℕ) :
   | zero => exact ⟨g.walls,g.seeds⟩
   | succ t ih =>
     let z := run s t
-    let a := accepted s (t+1) z
+    let a := qD s (t+1) z
     have added : Edges H a := addSym g (t+1) ih.1 ih.2
     constructor
     · intro e; change refl H e∈z.edges∪a ↔ e∈z.edges∪a
       rw [Finset.mem_union,Finset.mem_union,ih.1,added]
     · intro p u
-      change (point H p,point H u)∈arrivals s z.edges a ↔ (p,u)∈arrivals s z.edges a
-      rw [memArrivals,memArrivals,vertex ih.1,g.allowed,degree added,star added]
+      change (point H p,point H u)∈qd s z.edges a ↔ (p,u)∈qd s z.edges a
+      rw [qF,qF,vertex ih.1,g.allowed,degree added,star added]
 
 end ToothpickGrowth.Room.Frozen.Horizontal
 end
@@ -4199,7 +4199,7 @@ section
 
 namespace ToothpickGrowth.Room.Frozen.Mirror
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
-theorem acceptedOffer {s : Script} {t : ℕ} {z : State} {e : Edge} (m : e∈accepted s t z) :
+theorem acceptedOffer {s : Script} {t : ℕ} {z : State} {e : Edge} (m : e∈qD s t z) :
     e∈offers s t z := (Finset.mem_filter.mp (Finset.mem_filter.mp m).1).1
 end ToothpickGrowth.Room.Frozen.Mirror
 end
@@ -4211,24 +4211,24 @@ namespace MirrorHalfFacts
 end MirrorHalfFacts
 open MirrorHalfFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
-def Short (A : Finset Edge) : Prop := ∀ e∈A, Adjacent e.1 e.2
+def Short (A : Finset Edge) : Prop := ∀ e∈A, qC e.1 e.2
 
 def ShortLive (R : Finset (Point × Point)) : Prop :=
-  ∀ p u, (p,u)∈R → Adjacent p u
+  ∀ p u, (p,u)∈R → qC p u
 
-private theorem MirrorHalfFacts.adjSym {p q : Point} (h : Adjacent p q) : Adjacent q p := by
-  unfold Adjacent at *; omega
+private theorem MirrorHalfFacts.adjSym {p q : Point} (h : qC       p q) : qC       q p := by
+  unfold qC at *; omega
 
-private theorem MirrorHalfFacts.shortBranch {p u : Point} (adj : Adjacent p u) {e : Edge} (m : e∈branches p u) :
-    Adjacent e.1 e.2 := by
+private theorem MirrorHalfFacts.shortBranch {p u : Point} (adj : qC p u) {e : Edge} (m : e∈branches p u) :
+    qC       e.1 e.2 := by
   obtain ⟨b,mem,eq⟩:=Finset.mem_image.mp m
   have walk:=List.mem_toFinset.mp mem
-  have drop : Adjacent p (p.1+b.1,p.2+b.2) := by
+  have drop : qC       p (p.1+b.1,p.2+b.2) := by
     obtain ⟨x,y⟩:=p
     obtain ⟨a,c⟩:=u
     obtain ⟨v,w⟩:=b
     by_cases hx : x-a=0 <;> by_cases hy : y-c=0 <;>
-      simp [branchDirs,hx,hy] at walk <;> unfold Adjacent at * <;> dsimp at * <;> omega
+      simp [branchDirs,hx,hy] at walk <;> unfold qC at * <;> dsimp at * <;> omega
   rw [←eq]
   rcases mk_cases p (p.1+b.1,p.2+b.2) with h|h <;> rw [h]
   · exact drop
@@ -4241,10 +4241,10 @@ theorem shortRun {s : Script} (init : ShortLive s.seeds) (jets : ∀ t, Short (s
   | succ t ih =>
     intro p u tip
     let z:=run s t
-    let add:=accepted s (t+1) z
-    have mem : u∈neighbors add p := (memArrivals.mp tip).2.2.2
+    let add:=qD s (t+1) z
+    have mem : u∈neighbors add p := (qF.mp tip).2.2.2
     obtain ⟨e,hit,ends⟩:=(neighbor_iff _ _ _).mp mem
-    have short : Adjacent e.1 e.2 := by
+    have short : qC       e.1 e.2 := by
       rcases Finset.mem_union.mp (acceptedOffer hit) with raw|jet
       · obtain ⟨⟨p,u⟩,tip,br⟩:=Finset.mem_biUnion.mp raw
         exact shortBranch (ih _ _ tip) br
@@ -4273,8 +4273,8 @@ theorem noAxis {s : Script} {H : ℤ} (symm : Symmetric H s) (seed : NoAxis H s.
   | succ t ih =>
     intro p u rec on
     let z := run s t
-    let A := accepted s (t+1) z
-    have live := memArrivals.mp rec
+    let A := qD s (t+1) z
+    have live := qF.mp rec
     have pair : u∈neighbors A p := live.2.2.2
     have one : (neighbors A p).card=1 := live.2.2.1
     have sym : Edges H A := addSym symm _ (runSym symm t).1 (runSym symm t).2
@@ -4320,7 +4320,7 @@ structure Fits (H : ℤ) (full lower : State) : Prop where
   live (p u) : ((p,u)∈lower.live ↔ p.2<H ∧ (p,u)∈full.live)
 
 private theorem HorizontalHalfFacts.branchDrop {p u : Point} {e : Edge} {H : ℤ} (m : e∈branches p u)
-    (look : visible H e) (shape : Adjacent p u) (off : p.2≠H) : p.2<H := by
+    (look : visible H e) (shape : qC       p u) (off : p.2≠H) : p.2<H := by
   obtain ⟨b,mem,rfl⟩ := Finset.mem_image.mp m
   rw [visibleMk] at look
   have bd := direction_bounds shape (List.mem_toFinset.mp mem)
@@ -4338,11 +4338,11 @@ private theorem HorizontalHalfFacts.offersFit {H : ℤ} {s : Script} {g l : Stat
 
 private theorem HorizontalHalfFacts.acceptFit {H : ℤ} {s : Script} {g l : State} (f : Fits H g l)
     (off : NoAxis H g.live) (short : Mirror.ShortLive g.live) (t : ℕ) {e} (vis : visible H e) :
-    e∈accepted (half H s) t l ↔ e∈accepted s t g := by
+    e∈qD       (half H s) t l ↔ e∈qD       s t g := by
   have free' {q : Edge} (look : visible H q) : q∈free (half H s) t l ↔ q∈free s t g := by
     unfold free; rw [Finset.mem_filter,Finset.mem_filter,offersFit f off short t look,f.edges _ look,
       f.edges _ ((visibleOpp H q).mpr look)]; rfl
-  unfold accepted; rw [Finset.mem_filter,Finset.mem_filter,free' vis,free' ((visibleOpp H e).mpr vis)]
+  unfold qD; rw [Finset.mem_filter,Finset.mem_filter,free' vis,free' ((visibleOpp H e).mpr vis)]
 
 private theorem HorizontalHalfFacts.stars {H : ℤ} {A B : Finset Edge} (f : ∀ e, visible H e → (e∈A ↔ e∈B))
     {p} (inside : p.2<H) : neighbors A p=neighbors B p := by
@@ -4364,11 +4364,11 @@ theorem exactHalf {H : ℤ} {s : Script} (symm : Symmetric H s) (seed : NoAxis H
       (Mirror.shortRun unitSeed unitJet t) (t+1) look
     constructor
     · intro e look
-      change e∈l.edges∪accepted _ _ _ ↔ e∈g.edges∪accepted _ _ _
+      change e∈l.edges∪qD _ _ _ ↔ e∈g.edges∪qD _ _ _
       rw [Finset.mem_union,Finset.mem_union,ih.edges _ look,A _ look]
     · intro p u
-      change (p,u)∈arrivals (half H s) l.edges _ ↔ _ ∧ (p,u)∈arrivals s g.edges _
-      rw [memArrivals,memArrivals]; by_cases pos : p.2<H
+      change (p,u)∈qd (half H s) l.edges _ ↔ _ ∧ (p,u)∈qd s g.edges _
+      rw [qF,qF]; by_cases pos : p.2<H
       · have old := stars ih.edges pos; have new' := stars A pos
         rw [vertex_iff,vertex_iff,old,new']; simp [half,pos,g]
       · simp [half,pos]
@@ -4386,7 +4386,7 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 private theorem HorizontalOrdinaryFacts.closed {H : ℤ} {S : Finset Edge} (f : ∀ e∈S, refl H e∈S) : Edges H S :=
   fun _ => ⟨fun h => by simpa using f _ h,f _⟩
 
-theorem rearSym (H : ℕ) : Edges H (axialRear H) := by
+theorem rearSym (H : ℕ) : Edges H (qv        H) := by
   apply closed
   intro e m
   obtain ⟨i,idx,mem⟩ := Finset.mem_biUnion.mp m
@@ -4403,7 +4403,7 @@ theorem rearSym (H : ℕ) : Edges H (axialRear H) := by
 @[simp] theorem lipHi (H i : ℕ) : point H (sideLip H true i)=sideLip H false i := by
   rw [←lipLo,point2]
 
-theorem roofsSym (H : ℕ) : Edges H (axialRoofs H) := by
+theorem roofsSym (H : ℕ) : Edges H (zv         H) := by
   apply closed
   intro e m
   obtain ⟨i,idx,mem⟩ := Finset.mem_biUnion.mp m
@@ -4416,39 +4416,39 @@ def lowEdge (t : ℕ) : Edge :=
   mkEdge ((t:ℤ)-1,(t:ℤ)/2-1) ((t:ℤ)-1,(t:ℤ)/2)
 
 theorem jetsPair (H t : ℕ) :
-    unoriented (axialJets H t) = if 4≤t ∧ t≤2*H ∧ t%2=0 then
+    qW (qH H t) = if 4≤t ∧ t≤2*H ∧ t%2=0 then
       {lowEdge t,refl H (lowEdge t)} else ∅ := by
-  unfold axialJets
+  unfold qH
   split
   · have hi : 2*(H:ℤ)-((t:ℤ)/2-1)-1=2*(H:ℤ)-(t:ℤ)/2 := by omega
-    simp [unoriented,lowEdge,point,hi]
-  · simp [unoriented, *]
+    simp [qW,lowEdge,point,hi]
+  · simp [qW, *]
 
 theorem lowVertical (t : ℕ) :
     (lowEdge t).1=((t:ℤ)-1,(t:ℤ)/2-1) ∧ (lowEdge t).2=((t:ℤ)-1,(t:ℤ)/2) := by
   have ord : ptLe ((t:ℤ)-1,(t:ℤ)/2-1) ((t:ℤ)-1,(t:ℤ)/2)=true := by simp [ptLe]
   simp [lowEdge,mkEdge,ord]
 
-def standard (H : ℕ) (rear : Finset Edge) : Script where
-  walls := rear∪axialRoofs H
-  jetsAt t := unoriented (axialJets H t)
+def zY (H : ℕ) (rear : Finset Edge) : Script where
+  walls := rear∪zv H
+  jetsAt t := qW (qH H t)
 
 theorem standardSym (H : ℕ) {rear : Finset Edge} (back : Edges H rear) :
-    Symmetric H (standard H rear) where
-  walls := by intro e; simp only [standard,Finset.mem_union,back e,roofsSym H e]
+    Symmetric H (zY H rear) where
+  walls := by intro e; simp only [zY,Finset.mem_union,back e,roofsSym H e]
   jets t := by
-    change Edges H (unoriented (axialJets H t))
+    change Edges H (qW (qH H t))
     rw [jetsPair]; split
     · apply closed; intro e m
       simp only [Finset.mem_insert,Finset.mem_singleton] at m ⊢
       rcases m with rfl|rfl <;> simp
     · simp [Edges]
-  seeds := by simp [Records,standard]
+  seeds := by simp [Records,zY]
   allowed _ := rfl
   allowsEdge _ := rfl
 
 theorem jetFacts (H t : ℕ) :
-    NoAlong H (unoriented (axialJets H t)) ∧ Mirror.Short (unoriented (axialJets H t)) := by
+    NoAlong H (qW         (qH        H t)) ∧ Mirror.Short (qW         (qH        H t)) := by
   rw [jetsPair]
   split
   · obtain ⟨a,b⟩ := lowVertical t
@@ -4458,17 +4458,17 @@ theorem jetFacts (H t : ℕ) :
     · rw [a,b]; dsimp; omega
     · obtain rfl := Finset.mem_singleton.mp m
       rw [flip,a,b]; dsimp [point]; omega
-    · rw [a,b]; dsimp [Adjacent]; omega
+    · rw [a,b]; dsimp [qC]; omega
     · obtain rfl := Finset.mem_singleton.mp m
-      rw [flip,a,b]; dsimp [point,Adjacent]; omega
+      rw [flip,a,b]; dsimp [point,qC]; omega
   · simp [NoAlong,Mirror.Short]
 
 def lowJets (H t : ℕ) : Finset Edge :=
   if 4≤t ∧ t≤2*H ∧ t%2=0 then {lowEdge t} else ∅
 
 theorem halfJets (H t : ℕ) (rear : Finset Edge) :
-    ((half H (standard H rear)).jetsAt t)=lowJets H t := by
-  change (unoriented (axialJets H t)).filter _=_
+    ((half H (zY       H rear)).jetsAt t)=lowJets H t := by
+  change (qW (qH H t)).filter _=_
   rw [jetsPair]; unfold lowJets
   split
   · rename_i h
@@ -4486,9 +4486,9 @@ theorem halfJets (H t : ℕ) (rear : Finset Edge) :
   · simp
 
 theorem standardFits (H t : ℕ) {rear : Finset Edge} (back : Edges H rear) :
-    Fits H (run (standard H rear) t) (run (half H (standard H rear)) t) :=
-  exactHalf (standardSym H back) (by simp [NoAxis,standard]) (fun k => (jetFacts H k).1)
-    (by simp [Mirror.ShortLive,standard]) (fun k => (jetFacts H k).2) t
+    Fits H (run (zY H rear) t) (run (half H (zY H rear)) t) :=
+  exactHalf (standardSym H back) (by simp [NoAxis,zY]) (fun k => (jetFacts H k).1)
+    (by simp [Mirror.ShortLive,zY]) (fun k => (jetFacts H k).2) t
 end ToothpickGrowth.Room.Frozen.Horizontal
 end
 
@@ -4505,7 +4505,7 @@ def looseCap (H : ℕ) : ℤ := 8*(H:ℤ)+20
 def lower (H : ℕ) (rear : Finset Edge) : Script :=
   {oneSide H (looseCap H) with walls := rear∪oneRoof H}
 
-theorem lowerStraight (H : ℕ) : lower H (axialRear H)=oneSide H (looseCap H) := rfl
+theorem lowerStraight (H : ℕ) : lower H (qv H)=oneSide H (looseCap H) := rfl
 
 theorem lowerJets (H t : ℕ) (rear : Finset Edge) :
     (lower H rear).jetsAt t=lowJets H t := by
@@ -4518,16 +4518,16 @@ theorem lowerTips (H : ℕ) (rear : Finset Edge) (t : ℕ) :
   | zero => simp [run,initial,lower,oneSide]
   | succ t ih =>
     intro p u rec
-    obtain ⟨_,_,_,nbr⟩ := memArrivals.mp rec
+    obtain ⟨_,_,_,nbr⟩ := qF.mp rec
     obtain ⟨e,mem,h⟩ := (neighbor_iff _ _ _).mp nbr
-    have edge := currentEdges (h:=H) (c:=looseCap H) ih (e:=e) mem
+    have edge := zA (h:=H) (c:=looseCap H) ih (e:=e) mem
     obtain ⟨a,b,d⟩ := edge
     rcases h with ⟨x,y⟩|⟨y,x⟩
     · exact ⟨x ▸ a,by simpa [x,y] using d⟩
     · exact ⟨x ▸ b,by simpa [x,y,neg_sub] using reverseHeading d⟩
 
 theorem oldRoofs {H : ℕ} {e : Edge} (vis : visible H e) :
-    e∈axialRoofs H ↔ e∈oneRoof H := by
+    e∈zv         H ↔ e∈oneRoof H := by
   constructor
   · intro roof
     obtain ⟨i,lt,mem⟩ := Finset.mem_biUnion.mp roof
@@ -4553,17 +4553,17 @@ private theorem LowerPhaseFacts.visibleVertex {H : ℤ} {A B : Finset Edge}
 one-spout process, including the directed records installed at that tick.
 The unrestricted process may have fresh sites on the line itself. -/
 theorem lowerPhase (H : ℕ) (rear : Finset Edge) (t : ℕ) (time : t≤H+2) :
-    Fits H (run (lower H rear) t) (run (half H (standard H rear)) t) := by
+    Fits H (run (lower H rear) t) (run (half H (zY       H rear)) t) := by
   induction t with
   | zero =>
     constructor
     · intro e vis
-      change e∈rear∪axialRoofs H ↔ e∈rear∪oneRoof H
+      change e∈rear∪zv H ↔ e∈rear∪oneRoof H
       simp only [Finset.mem_union,oldRoofs vis]
-    · intro p u; simp [run,initial,lower,half,standard,oneSide]
+    · intro p u; simp [run,initial,lower,half,zY,oneSide]
   | succ t ih =>
     let a := lower H rear
-    let b := half H (standard H rear)
+    let b := half H (zY H rear)
     let g := run a t
     let l := run b t
     have f : Fits H g l := ih (by omega)
@@ -4593,29 +4593,29 @@ theorem lowerPhase (H : ℕ) (rear : Finset Edge) (t : ℕ) (time : t≤H+2) :
         simp only [free,Finset.mem_filter,raws,f.edges _ v,f.edges _ ((visibleOpp _ _).mpr v)]
         rfl
       · simp [free,raws,h]
-    have adds : accepted b (t+1) l=accepted a (t+1) g := by unfold accepted; rw [freeEq]
+    have adds : qD       b (t+1) l=qD       a (t+1) g := by unfold qD; rw [freeEq]
     constructor
     · intro e v
-      change e∈l.edges∪accepted b (t+1) l ↔ e∈g.edges∪accepted a (t+1) g
+      change e∈l.edges∪qD b (t+1) l ↔ e∈g.edges∪qD a (t+1) g
       rw [Finset.mem_union,Finset.mem_union,f.edges _ v,adds]
     · intro p u
-      change (p,u)∈arrivals b l.edges _ ↔ p.2<(H:ℤ) ∧ (p,u)∈arrivals a g.edges _
-      rw [adds,memArrivals,memArrivals]
+      change (p,u)∈qd b l.edges _ ↔ p.2<(H:ℤ) ∧ (p,u)∈qd a g.edges _
+      rw [adds,qF,qF]
       by_cases side : p.2<(H:ℤ)
       · rw [visibleVertex f.edges side]
-        have ok (m : u∈neighbors (accepted a (t+1) g) p) : a.allowed p=true := by
+        have ok (m : u∈neighbors (qD       a (t+1) g) p) : a.allowed p=true := by
           obtain ⟨e,mem,ends⟩ := (neighbor_iff _ _ _).mp m
-          obtain ⟨lft,rgt,_⟩ := currentEdges (h:=H) (c:=looseCap H) all mem
-          have bd : siteBound (t+1) p := ends.elim (fun h => h.1 ▸ lft) (fun h => h.2 ▸ rgt)
-          dsimp [a,lower,oneSide,insideCap,looseCap] at *
+          obtain ⟨lft,rgt,_⟩ := zA (h:=H) (c:=looseCap H) all mem
+          have bd : qS (t+1) p := ends.elim (fun h => h.1 ▸ lft) (fun h => h.2 ▸ rgt)
+          dsimp [a,lower,oneSide,qn,looseCap] at *
           simp only [decide_eq_true_eq]; obtain ⟨x,y,_⟩ := bd; omega
-        have allow : b.allowed p=true := by simp [b,half,standard,side]
+        have allow : b.allowed p=true := by simp [b,half,zY,side]
         rw [allow]; tauto
-      · simp [b,half,standard,side]
+      · simp [b,half,zY,side]
 
 theorem ordinaryLower {H t : ℕ} {rear : Finset Edge} (sym : Edges H rear) (time : t≤H+2)
     {p u : Point} (side : p.2<(H:ℤ)) :
-    (p,u)∈(run (standard H rear) t).live ↔ (p,u)∈(run (lower H rear) t).live := by
+    (p,u)∈(run (zY       H rear) t).live ↔ (p,u)∈(run (lower H rear) t).live := by
   have f := (standardFits H t sym).live p u
   have g := (lowerPhase H rear t time).live p u
   rw [and_iff_right side] at f g
@@ -4631,7 +4631,7 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 AxialChamber
 
 theorem rearLinks (H i : ℕ) (idx : i<H) :
     let y := 2*(i:ℤ)+1
-    mkEdge (0,y) (1,y-1)∈axialRear H ∧ mkEdge (0,y) (1,y+1)∈axialRear H := by
+    mkEdge (0,y) (1,y-1)∈qv        H ∧ mkEdge (0,y) (1,y+1)∈qv        H := by
   constructor <;> apply Finset.mem_biUnion.mpr <;> refine ⟨i,Finset.mem_range.mpr idx,?_⟩ <;> simp
 
 /-- The straight rear leaves the odd sites at x=1 initially unoccupied.
@@ -4641,12 +4641,12 @@ theorem terminal (H i : ℕ) (idx : i<H) (z : ℤ) (unit : -1≤z ∧ z≤1) {b 
     (turn : b∈branchDirs (-1,z)) :
     let y := 2*(i:ℤ)+1
     let p : Point := (1,y)
-    p+b∈vertices (axialRear H) ∨
-      (isDiag (mkEdge p (p+b))=true ∧ oppDiag (mkEdge p (p+b))∈axialRear H) := by
+    p+b∈vertices (qv H) ∨
+      (isDiag (mkEdge p (p+b))=true ∧ oppDiag (mkEdge p (p+b))∈qv        H) := by
   let y := 2*(i:ℤ)+1
   obtain ⟨lo,hi⟩ := rearLinks H i idx
-  change mkEdge (0,y) (1,y-1)∈axialRear H at lo
-  change mkEdge (0,y) (1,y+1)∈axialRear H at hi
+  change mkEdge (0,y) (1,y-1)∈qv H at lo
+  change mkEdge (0,y) (1,y+1)∈qv H at hi
   by_cases straight : z=0
   · subst z
     simp [branchDirs] at turn
@@ -4661,12 +4661,12 @@ theorem terminal (H i : ℕ) (idx : i<H) (z : ℤ) (unit : -1≤z ∧ z≤1) {b 
       · rw [opp_mk]; exact mk_swap (0,y) (1,y-1) ▸ lo
   · simp [branchDirs,straight] at turn
     rcases turn with rfl|rfl
-    · left; change ((1:ℤ)+ -1,y+0)∈vertices (axialRear H); simpa using (bothVertices lo).1
+    · left; change ((1:ℤ)+ -1,y+0)∈vertices (qv H); simpa using (qT lo).1
     · left
       have dir : z= -1 ∨ z=1 := by omega
       rcases dir with rfl|rfl
-      · simpa [y] using (bothVertices lo).2
-      · simpa [y] using (bothVertices hi).2
+      · simpa [y] using (qT lo).2
+      · simpa [y] using (qT hi).2
 
 end ToothpickGrowth.Room.Frozen.Horizontal
 end
@@ -4679,35 +4679,35 @@ end TwoGasketCoverageFacts
 open TwoGasketCoverageFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
-def OldNorthPocket (k : ℕ) (p : Point) : Prop :=
-  ∃ s : Seed, 3 ≤ s.r ∧ 2 ≤ s.H ∧ s.r+s.H≤2^k ∧ ∃ v, sideInside (2*s.H) v ∧ northPlace s v=p
+def zn (k : ℕ) (p : Point) : Prop :=
+  ∃ s : Seed, 3 ≤ s.r ∧ 2 ≤ s.H ∧ s.r+s.H≤2^k ∧ ∃ v, qG (2*s.H) v ∧ qA s v=p
 
 def Terminal (h : ℕ) (p u : Point) : Prop :=
   ∃ i<h, p=(1,2*(i:ℤ)+1) ∧ u.1=2
 
 def GasketCensus (h k t : ℕ) (p u : Point) : Prop :=
   Terminal h p u ∨ (1<p.1 ∧ 2≤p.2 ∧
-    (p.2=(t:ℤ)-2 ∨ p.1+p.2=level t ∨ OldNorthPocket k p ∨ SlantPocket k p))
+    (p.2=(t:ℤ)-2 ∨ p.1+p.2=level t ∨ zn k p ∨ xA k p))
 
 private theorem TwoGasketCoverageFacts.oldEnough {k : ℕ} {q : Point} (room : NorthPocket k q)
-    (right : 1<q.1) (high : 3≤q.2) : OldNorthPocket k q := by
+    (right : 1<q.1) (high : 3≤q.2) : zn             k q := by
   obtain ⟨s,big,fin,v,inside,rfl⟩:=room
   refine ⟨s,?_,big,fin,v,inside,rfl⟩
-  dsimp [northPlace,Seed.y,Seed.r,sideInside] at right high inside ⊢
+  dsimp [qA,Seed.y,Seed.r,qG] at right high inside ⊢
   omega
 
-private theorem TwoGasketCoverageFacts.northMin {k : ℕ} {q : Point} (room : OldNorthPocket k q) : 2≤q.2 := by
+private theorem TwoGasketCoverageFacts.northMin {k : ℕ} {q : Point} (room : zn             k q) : 2≤q.2 := by
   obtain ⟨s,age,_,_,v,inside,rfl⟩:=room
-  dsimp [sideInside,northPlace] at inside ⊢; omega
+  dsimp [qG,qA] at inside ⊢; omega
 
-private theorem TwoGasketCoverageFacts.slantMin {k : ℕ} {q : Point} (room : SlantPocket k q) : 2≤q.2 := by
+private theorem TwoGasketCoverageFacts.slantMin {k : ℕ} {q : Point} (room : xA          k q) : 2≤q.2 := by
   obtain ⟨s,big,_,v,inside,rfl⟩:=room
-  dsimp [obInside,slantPlace] at inside ⊢; omega
+  dsimp [qO,qB] at inside ⊢; omega
 
 private theorem TwoGasketCoverageFacts.fromTerminal {h t : ℕ} {c : ℤ} {p u q : Point} (terminal : Terminal h p u)
     (hl : (p,u)∈(run (oneSide h c) t).live)
     (br : q-p∈branchDirs (p.1-u.1,p.2-u.2))
-    (edge : mkEdge p q∈accepted (oneSide h c) (t+1) (run (oneSide h c) t))
+    (edge : mkEdge p q∈qD (oneSide h c) (t+1) (run (oneSide h c) t))
     (new : (q,p)∈(run (oneSide h c) (t+1)).live) : False := by
   obtain ⟨i,ih,rfl,x⟩:=terminal
   let y:=2*(i:ℤ)+1
@@ -4719,22 +4719,22 @@ private theorem TwoGasketCoverageFacts.fromTerminal {h t : ℕ} {c : ℤ} {p u q
   have turn := br
   have no:=Horizontal.terminal h i ih z unit turn
   have eq : (1,y)+(q-(1,y))=q := by abel
-  change (1,y)+(q-(1,y))∈vertices (axialRear h) ∨
-    (isDiag (mkEdge (1,y) ((1,y)+(q-(1,y))))=true ∧ oppDiag (mkEdge (1,y) ((1,y)+(q-(1,y))))∈axialRear h) at no
-  have test : q∈vertices (axialRear h) ∨
-      (isDiag (mkEdge (1,y) q)=true ∧ oppDiag (mkEdge (1,y) q)∈axialRear h) := by simpa only [eq] using no
+  change (1,y)+(q-(1,y))∈vertices (qv h) ∨
+    (isDiag (mkEdge (1,y) ((1,y)+(q-(1,y))))=true ∧ oppDiag (mkEdge (1,y) ((1,y)+(q-(1,y))))∈qv h) at no
+  have test : q∈vertices (qv h) ∨
+      (isDiag (mkEdge (1,y) q)=true ∧ oppDiag (mkEdge (1,y) q)∈qv        h) := by simpa only [eq] using no
   rcases test with old|⟨diag,wall⟩
-  · have absent:=(memArrivals.mp new).1
+  · have absent:=(qF.mp new).1
     obtain ⟨e,mem,site⟩:=Finset.mem_biUnion.mp old
-    exact absent (Finset.mem_biUnion.mpr ⟨e,wallsRemain (oneSide h c) t (Finset.mem_union_left _ mem),site⟩)
+    exact absent (Finset.mem_biUnion.mpr ⟨e,qx (oneSide h c) t (Finset.mem_union_left _ mem),site⟩)
   · have rejected:=(Finset.mem_filter.mp (Finset.mem_filter.mp edge).1).2.2.2
-    exact rejected ⟨diag,wallsRemain (oneSide h c) t (Finset.mem_union_left _ wall)⟩
+    exact rejected ⟨diag,qx (oneSide h c) t (Finset.mem_union_left _ wall)⟩
 
 private theorem TwoGasketCoverageFacts.rearAtLeft {h t : ℕ} {c : ℤ} {p q : Point}
-    (past : 1<p.1 ∧ 2≤p.2) (left : q.1≤1) (age : t+1≤2*h) (adj : Adjacent q p)
+    (past : 1<p.1 ∧ 2≤p.2) (left : q.1≤1) (age : t+1≤2*h) (adj : qC q p)
     (child : (q,p)∈(run (oneSide h c) (t+1)).live) : Terminal h q p := by
   have top:=(allTips _ _ _ _ _ child).1.2.1
-  dsimp [Adjacent] at adj
+  dsimp [qC] at adj
   have xx : q.1=1 := by omega
   have up : q.2≤2*(h:ℤ)-2 := by omega
   have lo : 1≤q.2 := by omega
@@ -4743,8 +4743,8 @@ private theorem TwoGasketCoverageFacts.rearAtLeft {h t : ℕ} {c : ℤ} {p q : P
     let a:=(q.2/2-1).toNat
     have av : (a:ℤ)=q.2/2-1 := Int.toNat_of_nonneg (by omega)
     have eq : q=(1,2*(a:ℤ)+2) := by apply Prod.ext <;> dsimp <;> omega
-    have old:=@oldWallQuiet h (t+1) c q (by rw [eq]; exact rearEven (by omega))
-    exact old (point_mem.mpr ⟨p,child⟩)
+    have old:=@xC           h (t+1) c q (by rw [eq]; exact rearEven (by omega))
+    exact old (qY.mpr ⟨p,child⟩)
   let i:=(q.2/2).toNat
   have ii : (i:ℤ)=q.2/2 := Int.toNat_of_nonneg (by omega)
   exact ⟨i,by omega,by apply Prod.ext <;> dsimp <;> omega,by omega⟩
@@ -4760,18 +4760,18 @@ theorem twoGasketCensus (h k : ℕ) (c : ℤ) (base : 5<c) (range : c≤3*(h:ℤ
   induction t generalizing p u with
   | zero => simp [run,initial,oneSide] at live
   | succ t old =>
-    have cap:=liveInsideCap live
+    have cap:=qR live
     have all:=(allTips _ _ _ _ _ live).1
     have xmin:=all.1; have yn:=all.2.1
     have sum : p.1+p.2≤level (t+1) := all.2.2
     have active : 4≤t+1 := by
       by_contra lt
-      have empty:=(quietBeforeFour h c (t+1) (by omega)).2
+      have empty:=(zX              h c (t+1) (by omega)).2
       rw [empty] at live; simp at live
     by_cases lead : p.1+p.2=level (t+1)
     · right; refine ⟨?_,?_,Or.inr (Or.inl lead)⟩ <;> unfold level at lead <;> omega
     have lag : p.1+p.2<level (t+1) := by omega
-    obtain ⟨v,parent,br,edge,adj⟩:=parentOfDelayed live lag
+    obtain ⟨v,parent,br,edge,adj⟩:=zg live lag
     have came:=old (by omega) (by omega) u v parent
     rcases came with terminal|⟨east,above,whereFrom⟩
     · exact False.elim (fromTerminal terminal parent br edge live)
@@ -4782,17 +4782,17 @@ theorem twoGasketCensus (h k : ℕ) (c : ℤ) (base : 5<c) (range : c≤3*(h:ℤ
     by_cases north : p.2=((t+1:ℕ):ℤ)-2
     · exact ⟨inner,by omega,Or.inl north⟩
     have buried : p.2<((t+1:ℕ):ℤ)-2 := by omega
-    have rooms : OldNorthPocket k p ∨ SlantPocket k p := by
+    have rooms : zn             k p ∨ xA          k p := by
       rcases whereFrom with top|slant|northOld|slantOld
       · left
         by_cases ev : t%2=0
         · have high:=northEvenCannotLag ev parent top br; omega
         let n:=(t-5)/2
         have age : 4≤t := by
-          by_contra no; rw [(quietBeforeFour h c t (by omega)).2] at parent; simp at parent
+          by_contra no; rw [(zX              h c t (by omega)).2] at parent; simp at parent
         have tc : t=4+2*n+1 := by dsimp [n]; omega
         have qh : p.2=u.2 := by
-          have dy:=topDirection parent top
+          have dy:=ze parent top
           have dir:=(allTips _ _ _ _ _ parent).2
           rw [heading,if_neg ev] at dir
           have nz : u.1-v.1≠0 := by omega
@@ -4810,23 +4810,23 @@ theorem twoGasketCensus (h k : ℕ) (c : ℤ) (base : 5<c) (range : c≤3*(h:ℤ
       · left
         obtain ⟨s,age,big,done,w,inw,wp⟩:=northOld
         let q:Point:=(p.2-(2*(s.r:ℤ)-4),p.1-(1+s.y))
-        have pq : northPlace s q=p := by apply Prod.ext <;> dsimp [q,northPlace] <;> omega
-        have ap:=liveInsideCap parent
+        have pq : qA         s q=p := by apply Prod.ext <;> dsimp [q,qA] <;> omega
+        have ap:=qR parent
         have yp:=(allTips _ _ _ _ _ parent).1.2.1
         refine ⟨s,age,big,done,q,?_,pq⟩
-        have ad : Adjacent q w := by
-          rw [←wp,←pq] at adj; dsimp [Adjacent,northPlace] at adj ⊢; omega
+        have ad : qC       q w := by
+          rw [←wp,←pq] at adj; dsimp [qC,qA] at adj ⊢; omega
         apply northKeepsDelayed (h:=h) (t:=t) (u:=u) s base age big inw ad (wp ▸ east) (pq ▸ inner)
           (wp ▸ ap) (pq ▸ cap) (by rw [wp]; omega) (by rw [pq]; omega)
           (by rwa [wp,pq]) (by rwa [pq]) (by rwa [pq])
       · right
         obtain ⟨s,big,done,w,inw,wp⟩:=slantOld
         let q : Point := (p.1-(2*(s.U:ℤ)+s.V+s.H+2),p.2-((s.U:ℤ)+2*s.V+s.H))
-        have pq : slantPlace s q=p := by apply Prod.ext <;> dsimp [q,slantPlace] <;> omega
-        have ap:=liveInsideCap parent
+        have pq : qB         s q=p := by apply Prod.ext <;> dsimp [q,qB] <;> omega
+        have ap:=qR parent
         refine ⟨s,big,done,q,?_,pq⟩
-        have ad : Adjacent q w := by
-          rw [←wp,←pq] at adj; dsimp [Adjacent,slantPlace] at adj ⊢; omega
+        have ad : qC       q w := by
+          rw [←wp,←pq] at adj; dsimp [qC,qB] at adj ⊢; omega
         exact slantKeepsDelayed (h:=h) (t:=t) (u:=u) s range inw ad (wp ▸ ap) (pq ▸ cap)
           (by rwa [wp,pq]) (by rwa [pq]) (by rwa [pq])
     exact ⟨inner,rooms.elim northMin slantMin,Or.inr (Or.inr rooms)⟩
@@ -4855,25 +4855,25 @@ theorem capAtWidth (h : ℕ) (c : ℤ) (t : ℕ) (early : t≤2*h) :
     let z:=run b t
     have offersEq : offers a (t+1) z=offers b (t+1) z := by
       unfold offers; rw [show a.jetsAt (t+1)=b.jetsAt (t+1) from sameJets h (t+1) c]
-    have batch : accepted a (t+1) z=accepted b (t+1) z := by
+    have batch : qD       a (t+1) z=qD       b (t+1) z := by
       have stage : free a (t+1) z=free b (t+1) z := by unfold free; rw [offersEq]; rfl
-      unfold accepted; rw [stage]
+      unfold qD; rw [stage]
     rw [run,run,ih (by omega)]
     change advance a (t+1) z=advance b (t+1) z
     unfold advance; dsimp only; rw [batch]; congr 1
     ext pair
     obtain ⟨p,u⟩:=pair
-    rw [memArrivals,memArrivals]
-    by_cases nb : u∈neighbors (accepted b (t+1) z) p
+    rw [qF,qF]
+    by_cases nb : u∈neighbors (qD b (t+1) z) p
     · obtain ⟨e,added,eps⟩:=(neighbor_iff _ _ _).mp nb
-      have ⟨bd,bd',_⟩:=currentEdges (h:=h) (c:=c) (allTips h c t) added
-      have point : siteBound (t+1) p := eps.elim (fun x => x.1 ▸ bd) (fun x => x.2 ▸ bd')
-      have lim : p.1+p.2<3*(h:ℤ) := by dsimp [siteBound] at point; omega
-      have allow : a.allowed p=b.allowed p := by simp [a,b,oneSide,insideCap,lim]
+      have ⟨bd,bd',_⟩:=zA (h:=h) (c:=c) (allTips h c t) added
+      have point : qS (t+1) p := eps.elim (fun x => x.1 ▸ bd) (fun x => x.2 ▸ bd')
+      have lim : p.1+p.2<3*(h:ℤ) := by dsimp [qS] at point; omega
+      have allow : a.allowed p=b.allowed p := by simp [a,b,oneSide,qn,lim]
       rw [allow]
     · simp [nb]
 
-theorem twoGasketCensusLoose (h k : ℕ) (c : ℤ) (size : 2≤h) (base : 5<c)
+theorem zI (h k : ℕ) (c : ℤ) (size : 2≤h) (base : 5<c)
     (t : ℕ) (early : t<2*2^k) (stop : t≤2*h) (p u : Point)
     (live : (p,u)∈(run (oneSide h c) t).live) : GasketCensus h k t p u := by
   apply twoGasketCensus h k (min c (3*(h:ℤ))) (by simp; omega) (min_le_right ..) t early stop
@@ -4888,28 +4888,28 @@ namespace ToothpickGrowth.Room.Frozen.Sector
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AxialChamber
 
 /-- All shadow exceptions, with the interior endpoint written first. -/
-theorem northShadowCases {p q : Point} (inner : northInside p) (rim : northClosed q)
-    (near : Adjacent p q) :
-    (northClosed (p.1,q.2) ∧ northClosed (q.1,p.2) ∧
-       (northInside (p.1,q.2) ∨ northInside (q.1,p.2))) ∨
+theorem northShadowCases {p q : Point} (inner : qt p) (rim : zS q)
+    (near : qC p q) :
+    (zS (p.1,q.2) ∧ zS (q.1,p.2) ∧
+       (qt (p.1,q.2) ∨ qt (q.1,p.2))) ∨
       (p=(4,1) ∧ q=(3,0)) := by
   rcases p with ⟨x,y⟩;rcases q with ⟨a,b⟩
-  simp only [northClosed,northInside,Adjacent,Prod.mk.injEq] at *;omega
+  simp only [zS,qt,qC,Prod.mk.injEq] at *;omega
 
-theorem middleShadowCases {p q : Point} (inner : middleInside p) (rim : middleClosed q)
-    (near : Adjacent p q) :
-    (middleClosed (p.1,q.2) ∧ middleClosed (q.1,p.2) ∧
-       (middleInside (p.1,q.2) ∨ middleInside (q.1,p.2))) ∨
+theorem middleShadowCases {p q : Point} (inner : qm p) (rim : zN q)
+    (near : qC p q) :
+    (zN (p.1,q.2) ∧ zN (q.1,p.2) ∧
+       (qm (p.1,q.2) ∨ qm (q.1,p.2))) ∨
       (p=(1,1) ∧ (q=(0,0) ∨ q=(2,2))) ∨ (p=(2,2) ∧ q=(1,1)) := by
   rcases p with ⟨x,y⟩;rcases q with ⟨a,b⟩
-  simp only [middleClosed,middleInside,Adjacent,Prod.mk.injEq] at *;omega
+  simp only [zN,qm,qC,Prod.mk.injEq] at *;omega
 
 /-- The exceptional northern edge has no physical source at either end. -/
 theorem apexInactive {h k t : ℕ} {c : ℤ} (size : 2≤h) (base : 5<c)
     (early : t<2*2^k) (stop : t≤2*h) {p u : Point} (atApex : p=(1,0) ∨ p=(2,1)) :
     (p,u)∉(run (oneSide h c) t).live := by
   intro yes
-  rcases twoGasketCensusLoose h k c size base t early stop p u yes with endp|interior
+  rcases zI h k c size base t early stop p u yes with endp|interior
   · obtain ⟨i,_,pos,_⟩:=endp
     rcases atApex with rfl|rfl <;> simp only [Prod.mk.injEq] at pos <;> omega
   · rcases atApex with rfl|rfl <;> dsimp at interior <;> omega
@@ -4955,8 +4955,8 @@ theorem preSlantSquare (k : ℕ) {p : Point}
   have eq : n+1=N := by dsimp [n]; omega
   have half : (n+1)/2=(N+1)/2 := by omega
   let i : ℤ := (n:ℤ)-p.2
-  have form : p=alongSlant n i := by apply Prod.ext <;> dsimp [alongSlant,i]; all_goals change p.1+p.2=(n:ℤ)+(n:ℤ)/2 at face; omega
-  have angle (t : ℕ) (late : 1 ≤ t) : (neighbors (structureAt t) (alongSlant t i)).card=1 ↔ slantBit t i :=
+  have form : p=zC         n i := by apply Prod.ext <;> dsimp [zC,i]; all_goals change p.1+p.2=(n:ℤ)+(n:ℤ)/2 at face; omega
+  have angle (t : ℕ) (late : 1 ≤ t) : (neighbors (structureAt t) (zC t i)).card=1 ↔ slantBit t i :=
     slantLeaf_iff_bit (fun _ h => slant_neighbors h) late i
   have bit := (angle n (by omega)).mp (by rw [←form]; exact one)
   change pascal ((n+1)/2) (2*i-(((n+1)/2:ℕ):ℤ))≠0 at bit
@@ -4991,34 +4991,34 @@ end NativeDynamicsFacts
 open NativeDynamicsFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Frozen
 
-def nativeState (t : ℕ) : State where
+def qN (t : ℕ) : State where
   edges := structureAt t
   live := (tips t).biUnion fun p => (neighbors (structureAt t) p).image fun u => (p,u)
 
-theorem nativeLive {t : ℕ} {p u : Point} : (p,u)∈(nativeState t).live ↔
+theorem qz {t : ℕ} {p u : Point} : (p,u)∈(qN t).live ↔
     p∈tips t ∧ u∈neighbors (structureAt t) p := by
-  simp only [nativeState,Finset.mem_biUnion,Finset.mem_image,Prod.mk.injEq]
+  simp only [qN,Finset.mem_biUnion,Finset.mem_image,Prod.mk.injEq]
   constructor
   · rintro ⟨v,hot,w,inc,rfl,rfl⟩; exact ⟨hot,inc⟩
   · rintro ⟨hot,inc⟩; exact ⟨p,hot,u,inc,rfl,rfl⟩
 
-def unforced (n : ℕ) : Script where
-  walls := (nativeState n).edges
-  seeds := (nativeState n).live
+def zF (n : ℕ) : Script where
+  walls := (qN n).edges
+  seeds := (qN n).live
   jetsAt _ := ∅
 
-private theorem NativeDynamicsFacts.offerRaw {n t tick : ℕ} {e : Edge} (offer : e∈offers (unforced n) tick (nativeState t)) :
+private theorem NativeDynamicsFacts.offerRaw {n t tick : ℕ} {e : Edge} (offer : e∈offers (zF n) tick (qN t)) :
     e∈rawCandidates (structureAt t) := by
-  simp only [offers,unforced,Finset.union_empty,Finset.mem_biUnion] at offer
+  simp only [offers,zF,Finset.union_empty,Finset.mem_biUnion] at offer
   obtain ⟨⟨p,u⟩,live,branch⟩ := offer
-  obtain ⟨site,adj⟩ := nativeLive.mp live
+  obtain ⟨site,adj⟩ := qz.mp live
   obtain ⟨b,dir,eq⟩ := Finset.mem_image.mp branch
   exact raw_of_proposes ⟨(mem_freshLeaves.mp site).2.2,u,adj,b,List.mem_toFinset.mp dir,eq⟩
 
 theorem nativeFree (n t tick : ℕ) (late : 2≤t) :
-    free (unforced n) tick (nativeState t)=freeCandidates (structureAt t) := by
+    free (zF       n) tick (qN          t)=freeCandidates (structureAt t) := by
   ext e
-  simp only [free,Finset.mem_filter,unforced,nativeState,eq_self,true_and] 
+  simp only [free,Finset.mem_filter,zF,qN,eq_self,true_and] 
   constructor
   · rintro ⟨hit,old,cross⟩
     exact Finset.mem_filter.mpr ⟨@offerRaw n t tick e hit,old,cross⟩
@@ -5030,34 +5030,34 @@ theorem nativeFree (n t tick : ℕ) (late : 2≤t) :
     have tip : p∈tips t := mem_freshLeaves.mpr ⟨(vertex_iff _ _).mpr ⟨u,hu⟩,fresh,degree⟩
     refine ⟨?_,old,cross⟩
     apply Finset.mem_union_left _
-    exact Finset.mem_biUnion.mpr ⟨(p,u),nativeLive.mpr ⟨tip,hu⟩,
+    exact Finset.mem_biUnion.mpr ⟨(p,u),qz.mpr ⟨tip,hu⟩,
       Finset.mem_image.mpr ⟨b,List.mem_toFinset.mpr hb,eq⟩⟩
 
-theorem nativeAccepted (n t tick : ℕ) (late : 2≤t) :
-    accepted (unforced n) tick (nativeState t)=addedEdges (structureAt t) := by
-  unfold accepted addedEdges; rw [nativeFree n t tick late]
+theorem xD (n t tick : ℕ) (late : 2≤t) :
+    qD       (zF       n) tick (qN          t)=addedEdges (structureAt t) := by
+  unfold qD addedEdges; rw [nativeFree n t tick late]
 
 private theorem NativeDynamicsFacts.neighborsUnion' (S T : Finset Edge) (p : Point) :
     neighbors (S∪T) p=neighbors S p∪neighbors T p := by
   ext u
   simp only [neighbor_iff,Finset.mem_union]
   constructor
-  · rintro ⟨e,mem|mem,incident⟩ <;> first | exact Or.inl ⟨e,mem,incident⟩ | exact Or.inr ⟨e,mem,incident⟩
-  · rintro (⟨e,mem,incident⟩|⟨e,mem,incident⟩)
-    · exact ⟨e,Or.inl mem,incident⟩
-    · exact ⟨e,Or.inr mem,incident⟩
+  · rintro ⟨e,mem|mem,zm⟩ <;> first | exact Or.inl ⟨e,mem,zm⟩ | exact Or.inr ⟨e,mem,zm⟩
+  · rintro (⟨e,mem,zm⟩|⟨e,mem,zm⟩)
+    · exact ⟨e,Or.inl mem,zm⟩
+    · exact ⟨e,Or.inr mem,zm⟩
 
 theorem nativeAdvance (n t tick : ℕ) (late : 2≤t) :
-    advance (unforced n) tick (nativeState t)=nativeState (t+1) := by
+    advance (zF       n) tick (qN          t)=qN          (t+1) := by
   have next := structure_next (by omega : 1≤t)
   have fields : ∀ {a b : State}, a.edges=b.edges → a.live=b.live → a=b := by
     rintro ⟨_,_⟩ ⟨_,_⟩ rfl rfl; rfl
   apply fields
-  · change structureAt t ∪ accepted (unforced n) tick (nativeState t)=structureAt (t+1)
-    rw [nativeAccepted n t tick late,next]
+  · change structureAt t ∪ qD (zF n) tick (qN t)=structureAt (t+1)
+    rw [xD n t tick late,next]
   · ext ⟨p,u⟩
-    change (p,u)∈arrivals _ _ _ ↔ _
-    rw [memArrivals,nativeAccepted n t tick late,nativeLive]
+    change (p,u)∈qd _ _ _ ↔ _
+    rw [qF,xD n t tick late,qz]
     change (p∉vertices (structureAt t) ∧ true=true ∧
       (neighbors (addedEdges (structureAt t)) p).card=1 ∧ u∈neighbors (addedEdges (structureAt t)) p) ↔ _
     rw [show p∈tips (t+1) ↔ _ from mem_freshLeaves,Nat.add_sub_cancel]
@@ -5227,12 +5227,12 @@ section
 namespace ToothpickGrowth.Room.Frozen
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
-def Canonical (S : Finset Edge) : Prop := ∀ e∈S, mkEdge e.1 e.2=e
+def zQ (S : Finset Edge) : Prop := ∀ e∈S, mkEdge e.1 e.2=e
 def Nonloops (S : Finset Edge) : Prop := ∀ e∈S, e.1≠e.2
 
 structure ScriptOK (s : Script) : Prop where
-  walls : Canonical s.walls
-  jets : ∀ t, Canonical (s.jetsAt t)
+  walls : zQ s.walls
+  jets : ∀ t, zQ (s.jetsAt t)
   jetEnds : ∀ t, Nonloops (s.jetsAt t)
   seeds : ∀ r∈s.seeds, r.1≠r.2
 
@@ -5254,7 +5254,7 @@ theorem inverseEdge_edge (g : Frame) (e : Edge) : g.inverseEdge (g.edge e)=mkEdg
     simp only [inverseEdge,edge,eq,inverse_point]
   exact mk_swap _ _
 
-theorem mem_edges {g : Frame} {S : Finset Edge} {e} (hc : Canonical S)
+theorem mem_edges {g : Frame} {S : Finset Edge} {e} (hc : zQ S)
     (ce : mkEdge e.1 e.2=e) : g.edge e∈g.edges S ↔ e∈S := by
   constructor
   · intro hit
@@ -5304,8 +5304,8 @@ theorem offers_image (g : Frame) (s : Script) (t : ℕ) (z : State)
       exact Finset.mem_image_of_mem _ br
     · exact Finset.mem_union_right _ (Finset.mem_image_of_mem _ jet)
 
-theorem rawCanonical {s : Script} {t : ℕ} {z : State} (jets : Canonical (s.jetsAt t)) :
-    Canonical (offers s t z) := by
+theorem rawCanonical {s : Script} {t : ℕ} {z : State} (jets : zQ (s.jetsAt t)) :
+    zQ        (offers s t z) := by
   intro e he
   rcases Finset.mem_union.mp he with ours|jet
   · obtain ⟨_,_,hit⟩:=Finset.mem_biUnion.mp ours
@@ -5314,7 +5314,7 @@ theorem rawCanonical {s : Script} {t : ℕ} {z : State} (jets : Canonical (s.jet
   · exact jets e jet
 
 theorem free_image (g : Frame) (s : Script) (t : ℕ) (z : State)
-    (ok : ∀ r∈z.live, r.1≠r.2) (hist : Canonical z.edges) (jets : Canonical (s.jetsAt t)) :
+    (ok : ∀ r∈z.live, r.1≠r.2) (hist : zQ z.edges) (jets : zQ (s.jetsAt t)) :
     free (g.script s) t (g.state z)=g.edges (free s t z) := by
   unfold free
   rw [g.offers_image s t z ok]
@@ -5325,11 +5325,11 @@ theorem free_image (g : Frame) (s : Script) (t : ℕ) (z : State)
   simp only [state,script,inverseEdge_edge,canon,mem_edges hist canon,edge_diag,←edge_opp,cross]
 
 theorem accepted_image (g : Frame) (s : Script) (t : ℕ) (z : State)
-    (ok : ∀ r∈z.live, r.1≠r.2) (hist : Canonical z.edges) (jets : Canonical (s.jetsAt t)) :
-    accepted (g.script s) t (g.state z)=g.edges (accepted s t z) := by
-  have freeCanon : Canonical (free s t z) :=
+    (ok : ∀ r∈z.live, r.1≠r.2) (hist : zQ z.edges) (jets : zQ (s.jetsAt t)) :
+    qD       (g.script s) t (g.state z)=g.edges (qD       s t z) := by
+  have freeCanon : zQ (free s t z) :=
     fun e he => rawCanonical jets e (Finset.mem_filter.mp he).1
-  unfold accepted
+  unfold qD
   rw [g.free_image _ _ _ ok hist jets]
   apply filter_edges
   intro e _
@@ -5337,21 +5337,21 @@ theorem accepted_image (g : Frame) (s : Script) (t : ℕ) (z : State)
   simp only [edge_diag,←edge_opp,cross]
 
 theorem arrivals_image (g : Frame) (s : Script) (old new : Finset Edge) :
-    arrivals (g.script s) (g.edges old) (g.edges new)=g.records (arrivals s old new) := by
+    qd       (g.script s) (g.edges old) (g.edges new)=g.records (qd       s old new) := by
   ext r
   rcases r with ⟨p,u⟩
   obtain ⟨v,rfl⟩ : ∃v,g.point v=p := ⟨g.inverse p,g.point_inverse p⟩
   obtain ⟨w,rfl⟩ : ∃w,g.point w=u := ⟨g.inverse u,g.point_inverse u⟩
-  rw [mem_records,memArrivals,memArrivals,g.vertex,g.neighbor,g.neighbors_image,Finset.card_image_of_injective _ g.point_injective]
+  rw [mem_records,qF,qF,g.vertex,g.neighbor,g.neighbors_image,Finset.card_image_of_injective _ g.point_injective]
   simp [script]
 
 theorem advance_image (g : Frame) (s : Script) (t : ℕ) (z : State)
-    (ok : ∀ r∈z.live, r.1≠r.2) (hist : Canonical z.edges) (jets : Canonical (s.jetsAt t)) :
+    (ok : ∀ r∈z.live, r.1≠r.2) (hist : zQ z.edges) (jets : zQ (s.jetsAt t)) :
     advance (g.script s) t (g.state z)=g.state (advance s t z) := by
   unfold advance
   rw [g.accepted_image s t z ok hist jets]
-  change State.mk (g.edges z.edges ∪ g.edges (accepted s t z))
-      (arrivals (g.script s) (g.edges z.edges) (g.edges (accepted s t z))) = _
+  change State.mk (g.edges z.edges ∪ g.edges (qD s t z))
+      (qd (g.script s) (g.edges z.edges) (g.edges (qD s t z))) = _
   rw [arrivals_image]
   simp only [state,edges,Finset.image_union]
 
@@ -5363,12 +5363,12 @@ private theorem TransportRoomFacts.branch_nonloop {p u b : Point} (hb : b∈bran
     dsimp at x' y' <;> omega
 
 private theorem TransportRoomFacts.goodRun (s : Script) (fine : ScriptOK s) (t : ℕ) :
-    Canonical (run s t).edges ∧ ∀ r∈(run s t).live, r.1≠r.2 := by
+    zQ        (run s t).edges ∧ ∀ r∈(run s t).live, r.1≠r.2 := by
   induction t with
   | zero => exact ⟨fine.walls,fine.seeds⟩
   | succ t ih =>
     have rc := @rawCanonical s (t+1) (run s t) (fine.jets _)
-    have raw {e} (he : e∈accepted s (t+1) (run s t)) : e∈offers s (t+1) (run s t) :=
+    have raw {e} (he : e∈qD s (t+1) (run s t)) : e∈offers s (t+1) (run s t) :=
       (Finset.mem_filter.mp (Finset.mem_filter.mp he).1).1
     constructor
     · intro e he
@@ -5376,7 +5376,7 @@ private theorem TransportRoomFacts.goodRun (s : Script) (fine : ScriptOK s) (t :
       · exact ih.1 e old
       · exact rc e (raw new)
     · rintro ⟨p,u⟩ hr
-      obtain ⟨_,_,_,hn⟩:=memArrivals.mp hr
+      obtain ⟨_,_,_,hn⟩:=qF.mp hr
       obtain ⟨e,he,ends⟩:=(neighbor_iff _ _ _).mp hn
       have nl : e.1≠e.2 := by
         rcases Finset.mem_union.mp (raw he) with internal|jet
@@ -5410,7 +5410,7 @@ section
 namespace ToothpickGrowth.Room.Frozen.Sector
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AxialChamber
 
-theorem spoutScriptOK (h : ℕ) (c : ℤ) : ScriptOK (oneSide h c) := by
+theorem zr            (h : ℕ) (c : ℤ) : ScriptOK (oneSide h c) := by
   refine ⟨?_,?_,?_,?_⟩
   · intro e inWall
     rcases Finset.mem_union.mp inWall with back|lip
@@ -5437,16 +5437,16 @@ theorem spoutScriptOK (h : ℕ) (c : ℤ) : ScriptOK (oneSide h c) := by
 
 theorem physicalFree (f : Frame) (h t : ℕ) (c : ℤ) :
     let s:=oneSide h c; let z:=run s t
-    accepted (f.script s) (t+1) (f.state z)=free (f.script s) (t+1) (f.state z) := by
+    qD       (f.script s) (t+1) (f.state z)=free (f.script s) (t+1) (f.state z) := by
   let s:=oneSide h c
-  have ok:=spoutScriptOK h c
+  have ok:=zr h c
   obtain ⟨hist,live⟩:=Frame.TransportRoomFacts.goodRun s ok t
   dsimp only
-  rw [f.accepted_image _ _ _ live hist (ok.jets _),f.free_image _ _ _ live hist (ok.jets _),accepted_eq_free]
+  rw [f.accepted_image _ _ _ live hist (ok.jets _),f.free_image _ _ _ live hist (ok.jets _),zD]
 
 theorem actualFree (n tick : ℕ) (late : 2≤n) :
-    accepted (unforced 2) tick (nativeState n)=free (unforced 2) tick (nativeState n) := by
-  rw [nativeAccepted _ _ _ late,nativeFree _ _ _ late,no_same_stage_cross]
+    qD       (zF       2) tick (qN          n)=free (zF       2) tick (qN          n) := by
+  rw [xD _ _ _ late,nativeFree _ _ _ late,no_same_stage_cross]
 
 theorem actualEdge {p q : Point} {n : ℕ} (positive : 1≤n) (new : mkEdge p q∈addedEdges (structureAt n)) :
     mkEdge p q∈structureAt (n+1) := by
@@ -5455,26 +5455,26 @@ theorem actualEdge {p q : Point} {n : ℕ} (positive : 1≤n) (new : mkEdge p q�
 
 theorem actualBox {p q : Point} {n : ℕ} (positive : 1≤n) (new : mkEdge p q∈addedEdges (structureAt n)) :
     p.1≤n+1 ∧ p.2≤n+1 ∧ q.1≤n+1 ∧ q.2≤n+1 := by
-  have z:=bothVertices (actualEdge positive new)
-  have tr:=bothVertices (actualEdge positive (transpose_new new))
+  have z:=qT (actualEdge positive new)
+  have tr:=qT (actualEdge positive (transpose_new new))
   have a:=(vertex_bound z.1).1
   have b:=(vertex_bound z.2).1
   have c:=(vertex_bound tr.1).1
   have d:=(vertex_bound tr.2).1
   dsimp at c d;push_cast at a b c d;omega
 
-theorem middleNewStays {p q : Point} {n : ℕ} (positive : 1≤n) (inner : middleInside p)
-    (near : Adjacent p q) (new : mkEdge p q∈addedEdges (structureAt n)) : middleClosed q := by
-  have pos : 1≤p.1 ∧ 1≤p.2 := by dsimp [middleInside] at inner;omega
+theorem middleNewStays {p q : Point} {n : ℕ} (positive : 1≤n) (inner : qm p)
+    (near : qC       p q) (new : mkEdge p q∈addedEdges (structureAt n)) : zN           q := by
+  have pos : 1≤p.1 ∧ 1≤p.2 := by dsimp [qm] at inner;omega
   have across {a b : Point} (above : a.1/2<a.2) (aPos : 1≤a.1)
-      (adj : Adjacent a b) (old : mkEdge a b ∈ structureAt (n+1)) : b.1/2≤b.2 := by
+      (adj : qC       a b) (old : mkEdge a b ∈ structureAt (n+1)) : b.1/2≤b.2 := by
     by_contra! low
-    apply noCrossBeam (p:=b) (q:=a) aPos low above (by dsimp [Adjacent] at adj ⊢;omega)
+    apply noCrossBeam (p:=b) (q:=a) aPos low above (by dsimp [qC] at adj ⊢;omega)
     rwa [mk_swap]
   constructor
   · exact across inner.1 pos.1 near (actualEdge positive new)
   · exact across (a:=p.swap) (b:=q.swap) inner.2 pos.2
-      (by dsimp [Adjacent] at near ⊢;omega) (actualEdge positive (transpose_new new))
+      (by dsimp [qC] at near ⊢;omega) (actualEdge positive (transpose_new new))
 
 end ToothpickGrowth.Room.Frozen.Sector
 end
@@ -5504,14 +5504,14 @@ theorem obRearNative (s : Seed) (size : 2 ≤ s.H) {p : Point}
   have east := slant_added (n:=n) (i:=i) (j:=i+1) hot (by simp [even])
   have north := slant_added (n:=n) (i:=i) (j:=i) hot (by simp [even])
   let P := s.obTranslate p
-  have a : alongSlant n i=P := by
-    dsimp [alongSlant,n,i,P,Seed.obTranslate,Seed.r]; apply Prod.ext <;> dsimp <;> omega
-  have e : alongSlant (n+1) (i+1)=(P.1+1,P.2) := by
-    dsimp [alongSlant,n,i,P,Seed.obTranslate,Seed.r]; apply Prod.ext <;> dsimp <;> omega
-  have f : alongSlant (n+1) i=(P.1,P.2+1) := by
-    dsimp [alongSlant,n,i,P,Seed.obTranslate,Seed.r]; apply Prod.ext <;> dsimp <;> omega
-  change mkEdge (alongSlant n i) (alongSlant (n+1) (i+1))∈_ at east
-  change mkEdge (alongSlant n i) (alongSlant (n+1) i)∈_ at north
+  have a : zC         n i=P := by
+    dsimp [zC,n,i,P,Seed.obTranslate,Seed.r]; apply Prod.ext <;> dsimp <;> omega
+  have e : zC         (n+1) (i+1)=(P.1+1,P.2) := by
+    dsimp [zC,n,i,P,Seed.obTranslate,Seed.r]; apply Prod.ext <;> dsimp <;> omega
+  have f : zC         (n+1) i=(P.1,P.2+1) := by
+    dsimp [zC,n,i,P,Seed.obTranslate,Seed.r]; apply Prod.ext <;> dsimp <;> omega
+  change mkEdge (zC n i) (zC (n+1) (i+1))∈_ at east
+  change mkEdge (zC n i) (zC (n+1) i)∈_ at north
   rw [a,e] at east; rw [a,f] at north
   rw [endT,structure_next pos]
   exact ⟨Finset.mem_union_right _ east,Finset.mem_union_right _ north⟩
@@ -5533,23 +5533,23 @@ private theorem NativeFrontChartsFacts.northValue {h t : ℕ} {c : ℤ} {p : Poi
     (face : p.2=(t:ℤ)-2) (right : 1<p.1) (cut : p.1+p.2<c) :
     p∈points (run (oneSide h c) t) ↔ pascal ((t+1)/2) (p.1-1)≠0 := by
   let n:=(t-4)/2
-  have loc : northSite t p.1=p := Prod.ext rfl (by dsimp [northSite];omega)
-  have val : northBit h c t p.1=pascal ((t+1)/2) (p.1-1) := by
+  have loc : qK        t p.1=p := Prod.ext rfl (by dsimp [qK];omega)
+  have val : zK       h c t p.1=pascal ((t+1)/2) (p.1-1) := by
     by_cases ev : t%2=0
     · have tm : 4+2*n=t := by dsimp [n];omega
-      have v:=northSigned (h:=h) (by omega) base n (by omega) p.1 right (by omega)
+      have v:=zz          (h:=h) (by omega) base n (by omega) p.1 right (by omega)
       rwa [tm,show n+2=(t+1)/2 by omega] at v
     · have tm : 4+2*n+1=t := by dsimp [n];omega
-      have v:=northOddSigned (h:=h) (by omega) base n (by omega) p.1 right (by omega)
+      have v:=zW             (h:=h) (by omega) base n (by omega) p.1 right (by omega)
       rwa [tm,show n+3=(t+1)/2 by omega] at v
-  rw [←val];simp [northBit,loc]
+  rw [←val];simp [zK,loc]
 
 private theorem NativeFrontChartsFacts.columnRecord {t : ℕ} {a b : ℤ} (age : 1 ≤ t) (hot : pascal ((t+1)/2) a≠0)
     (previous : pascal (t/2) b≠0) (step : if t%2=0 then a=b else a=b-1 ∨ a=b+1) :
-    ((((t:ℤ)+1,a),((t:ℤ),b)) : Point×Point)∈(nativeState (t+1)).live := by
+    ((((t:ℤ)+1,a),((t:ℤ),b)) : Point×Point)∈(qN          (t+1)).live := by
   have near := (priorColumn t age a ((t:ℤ),b)).mpr ⟨b,rfl,previous,step⟩
   have degree := (columnLeaf_iff_bit (fun _ h=>column_neighbors h) (by omega : 1 ≤ t+1) a).mpr hot
-  rw [nativeLive];refine ⟨mem_freshLeaves.mpr ⟨(vertex_iff _ _).mpr ⟨_,near⟩,?_,by simpa using degree⟩,near⟩
+  rw [qz        ];refine ⟨mem_freshLeaves.mpr ⟨(vertex_iff _ _).mpr ⟨_,near⟩,?_,by simpa using degree⟩,near⟩
   intro before;have bnd:=(vertex_bound before).1;dsimp at bnd;omega
 
 /-- A genuine clipped northern receipt has exactly the incoming direction
@@ -5557,32 +5557,32 @@ of the native east front. The crop tests the source of each segment. -/
 theorem northRecord {h a : ℕ} {c : ℤ} {p u : Point} (base : 5<c) (age : 4 ≤ a) (endp : a ≤ 2*h)
     (face : p.2=(a:ℤ)-1) (right : 1<p.1)
     (record : (p,u)∈(run (oneSide h c) (a+1)).live) :
-    (north p,north u)∈(nativeState (a+1+1)).live := by
-  have cur:=point_mem.mpr ⟨u,record⟩
-  have previous := (northNeighbor age face right (by have:=((allTips _ _ _ _ _ record).1).1;omega)).mp
-    (memArrivals.mp record).2.2.2
+    (north p,north u)∈(qN          (a+1+1)).live := by
+  have cur:=qY.mpr ⟨u,record⟩
+  have previous := (xG            age face right (by have:=((allTips _ _ _ _ _ record).1).1;omega)).mp
+    (qF.mp record).2.2.2
   have up : u.2=(a:ℤ)-2 := by
-    have b:=topDirection record (by push_cast;omega)
+    have b:=ze           record (by push_cast;omega)
     omega
   have dir :=previous.2
   have left : 1<u.1 := by
-    unfold northSteps at dir;split at dir
+    unfold zO at dir;split at dir
     next ev =>
       simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at dir
       by_contra! no
       have one : u.1=1 := by rcases dir with eq|eq <;> have x:=congrArg Prod.fst eq <;> dsimp at x <;> omega
       let n:=(a-4)/2
       have loc : u=(1,2*(n:ℤ)+2) := Prod.ext one (by dsimp [n];omega)
-      have dead:=@oldWallQuiet h a c _ (rearEven (by dsimp [n];omega : n<h))
+      have dead:=@xC           h a c _ (rearEven (by dsimp [n];omega : n<h))
       exact dead (loc ▸ previous.1)
     next od =>
       have eq:=Finset.mem_singleton.mp dir
       have x:=congrArg Prod.fst eq;dsimp at x;omega
-  have alive:=northValue base (by omega) (by omega) (by push_cast;omega) right (liveInsideCap record) |>.mp cur
-  obtain ⟨v,prior⟩:=point_mem.mp previous.1
-  have old:=(northValue base age (by omega) up left (liveInsideCap prior)).mp previous.1
+  have alive:=northValue base (by omega) (by omega) (by push_cast;omega) right (qR record) |>.mp cur
+  obtain ⟨v,prior⟩:=qY.mp previous.1
+  have old:=(northValue base age (by omega) up left (qR prior)).mp previous.1
   have turn : if (a+1)%2=0 then p.1-1=u.1-1 else p.1-1=(u.1-1)-1 ∨ p.1-1=(u.1-1)+1 := by
-    unfold northSteps at dir;split at dir
+    unfold zO at dir;split at dir
     next ev =>
       rw [if_neg (by omega)]
       rcases Finset.mem_insert.mp dir with h|h
@@ -5620,10 +5620,10 @@ theorem spoutSeamRecord {h a : ℕ} {c : ℤ} (base : 5<c) (start : 4≤a) (stop
     apply (northValue base (by omega) (by omega) rfl (by dsimp [spine];omega) cut).mpr
     rw [show (spine (a+1)).1-1=((((a+1+1)/2:ℕ)):ℤ) by dsimp [spine];omega]
     rw [(extremes _).1];decide
-  obtain ⟨v,hit⟩ := point_mem.mp alive
+  obtain ⟨v,hit⟩ := qY.mp alive
   have unique {q : Point} (fresh : (spine (a+1),q)∈(run (oneSide h c) (a+1)).live) :
       q=spine a := by
-    have n:=nativeLive.mp (northRecord base start stop (by dsimp [spine];omega)
+    have n:=qz.mp         (northRecord base start stop (by dsimp [spine];omega)
       (by dsimp [spine];omega) fresh)
     rw [mapsSpine] at n
     have list : neighbors (structureAt (a+1+1)) (beam (a+1+1))={beam (a+1)} := by
@@ -5635,7 +5635,7 @@ theorem spoutSeamRecord {h a : ℕ} {c : ℤ} (base : 5<c) (start : 4≤a) (stop
     apply Prod.ext <;> dsimp [north] at x y <;> omega
   constructor
   · intro fresh
-    have time:=northWallClock (a:=a+1) rfl (liveOld (by rfl) hit) fresh
+    have time:=zc             (a:=a+1) rfl (liveOld (by rfl) hit) fresh
     exact ⟨time,unique (time ▸ fresh)⟩
   · rintro ⟨rfl,rfl⟩
     exact unique hit ▸ hit
@@ -5649,20 +5649,20 @@ namespace ToothpickGrowth.Room.Frozen.Sector
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AxialChamber
 
 theorem spoutAcceptedCanon {h t : ℕ} {c : ℤ} :
-    Canonical (accepted (oneSide h c) (t+1) (run (oneSide h c) t)) := by
+    zQ        (qD       (oneSide h c) (t+1) (run (oneSide h c) t)) := by
   intro e new
-  exact Frame.rawCanonical ((spoutScriptOK h c).jets _) _ (Finset.mem_filter.mp (Finset.mem_filter.mp new).1).1
+  exact Frame.rawCanonical ((zr h c).jets _) _ (Finset.mem_filter.mp (Finset.mem_filter.mp new).1).1
 
 /-- The entire sloping divider, including the initial footprint at ordinate
 zero, blocks any accepted edge from joining opposite open sides. -/
 theorem spoutDivider {H t : ℕ} (big : 4≤H) {P Q : Point}
     (lower : P.1-1<(P.2+3)/2) (upper : (Q.2+3)/2<Q.1-1)
-    (near : Adjacent P Q) (lo : 0≤Q.2) (hi : Q.2≤2*(H:ℤ)+3) :
-    mkEdge P Q ∉accepted (oneSide (8*H) (24*(H:ℤ))) (t+1) (run (oneSide (8*H) (24*(H:ℤ))) t) := by
+    (near : qC P Q) (lo : 0≤Q.2) (hi : Q.2≤2*(H:ℤ)+3) :
+    mkEdge P Q ∉qD       (oneSide (8*H) (24*(H:ℤ))) (t+1) (run (oneSide (8*H) (24*(H:ℤ))) t) := by
   let s:=oneSide (8*H) (24*(H:ℤ))
   intro new
-  have dx : P.1+1=Q.1 := by dsimp [Adjacent] at near;omega
-  have dy : P.2=Q.2+1 := by dsimp [Adjacent] at near;omega
+  have dx : P.1+1=Q.1 := by dsimp [qC] at near;omega
+  have dy : P.2=Q.2+1 := by dsimp [qC] at near;omega
   let a:= (Q.2+2).toNat
   have av : (a:ℤ)=Q.2+2:= Int.toNat_of_nonneg (by omega)
   have shade : oppDiag (mkEdge P Q)=mkEdge (spine a) (spine (a+1)) := by
@@ -5677,7 +5677,7 @@ theorem spoutDivider {H t : ℕ} (big : 4≤H) {P Q : Point}
     · have start : 4≤a := by omega
       have scheduled:=(spoutSeamRecord (h:=8*H) (c:=24*(H:ℤ)) (by omega) start (by omega)
         (by dsimp [spine];push_cast;omega) (a+1) (spine a)).mpr ⟨rfl,rfl⟩
-      have neighbor := (memArrivals.mp scheduled).2.2.2
+      have neighbor := (qF.mp scheduled).2.2.2
       have add := (neighbor_mk (spoutAcceptedCanon (h:=8*H) (t:=a) (c:=24*(H:ℤ))) _ _).mp neighbor
       refine ⟨a+1,Finset.mem_union_right _ ?_⟩
       rwa [mk_swap]
@@ -5688,12 +5688,12 @@ theorem spoutDivider {H t : ℕ} (big : 4≤H) {P Q : Point}
 /-- The lower roof follows y=floor((x−1)/2) from x=1. -/
 theorem spoutRoofBarrier {H t : ℕ} {P Q : Point}
     (above : (P.1-1)/2<P.2) (below : Q.2<(Q.1-1)/2)
-    (near : Adjacent P Q) (lo : 1≤P.1) (hi : P.1≤2*(8*(H:ℤ))) :
-    mkEdge P Q∉accepted (oneSide (8*H) (24*(H:ℤ))) (t+1) (run (oneSide (8*H) (24*(H:ℤ))) t) := by
+    (near : qC P Q) (lo : 1≤P.1) (hi : P.1≤2*(8*(H:ℤ))) :
+    mkEdge P Q∉qD       (oneSide (8*H) (24*(H:ℤ))) (t+1) (run (oneSide (8*H) (24*(H:ℤ))) t) := by
   let i:=(P.1-1).toNat
   have iv : (i:ℤ)=P.1-1 := Int.toNat_of_nonneg (by omega)
-  have dx : Q.1=P.1+1 := by dsimp [Adjacent] at near;omega
-  have dy : Q.2=P.2-1 := by dsimp [Adjacent] at near;omega
+  have dx : Q.1=P.1+1 := by dsimp [qC] at near;omega
+  have dy : Q.2=P.2-1 := by dsimp [qC] at near;omega
   have shadow : oppDiag (mkEdge P Q)=mkEdge (sideLip (8*H) false i) (sideLip (8*H) false (i+1)) := by
     rw [opp_mk];congr 1 <;>apply Prod.ext <;> dsimp [sideLip] <;> push_cast <;> omega
   intro new
@@ -5720,7 +5720,7 @@ structure Fits (I : Point → Prop) (T : Edge → Prop) (g l : State) : Prop whe
   seen {p : Point} : I p → (p∈vertices g.edges ↔ p∈vertices l.edges)
   tips {p u : Point} : I p → ((p,u)∈g.live ↔ (p,u)∈l.live)
 
-def fromInside (I : Point → Prop) (z : State) (e : Edge) : Prop :=
+def ql (I : Point → Prop) (z : State) (e : Edge) : Prop :=
   ∃ p u, I p ∧ (p,u)∈z.live ∧ e∈branches p u
 
 def touches (e : Edge) (p : Point) : Prop := e.1=p ∨ e.2=p
@@ -5735,27 +5735,27 @@ structure Evidence (I : Point → Prop) (T : Edge → Prop) (a b : Script)
   allowEdge {e} : T e → a.allowsEdge e=b.allowsEdge e
   shadow {e} : T e → isDiag e=true → T (oppDiag e) ∨ oppDiag e∈b.walls
   barriers : b.walls⊆l.edges
-  noWallCross {e} : T e → e∈accepted a ta g → isDiag e=true → oppDiag e∉b.walls
-  parentAccepts {e} : T e → e∈free a ta g → e∈accepted a ta g
+  noWallCross {e} : T e → e∈qD a ta g → isDiag e=true → oppDiag e∉b.walls
+  parentAccepts {e} : T e → e∈free a ta g → e∈qD a ta g
   emit {e} : T e → e∈b.jetsAt tb → e∈offers a ta g
-  enter {e} : T e → e∈accepted a ta g → e∈b.jetsAt tb ∨ fromInside I g e
-  localize {e} : T e → e∈offers b tb l → e∈b.jetsAt tb ∨ fromInside I l e
-  watchedOuter {e p} : I p → p∉vertices g.edges → e∈accepted a ta g → touches e p → T e
-  watchedLocal {e p} : I p → p∉vertices l.edges → e∈accepted b tb l → touches e p → T e
+  enter {e} : T e → e∈qD a ta g → e∈b.jetsAt tb ∨ ql I g e
+  localize {e} : T e → e∈offers b tb l → e∈b.jetsAt tb ∨ ql I l e
+  watchedOuter {e p} : I p → p∉vertices g.edges → e∈qD a ta g → touches e p → T e
+  watchedLocal {e p} : I p → p∉vertices l.edges → e∈qD b tb l → touches e p → T e
 
-private theorem AcceptedReplayFacts.emitted {I s t z e} (h : fromInside I z e) : e∈offers s t z := by
+private theorem AcceptedReplayFacts.emitted {I s t z e} (h : ql         I z e) : e∈offers s t z := by
   obtain ⟨p,u,_,pair,branch⟩:=h
   exact Finset.mem_union_left _ (Finset.mem_biUnion.mpr ⟨(p,u),pair,branch⟩)
 
 private theorem AcceptedReplayFacts.flipInside {I T g l} (fit : Fits I T g l) (e : Edge) :
-    fromInside I g e ↔ fromInside I l e := by
+    ql         I g e ↔ ql         I l e := by
   constructor <;> rintro ⟨p,u,h,m,branch⟩
   · exact ⟨p,u,h,(fit.tips h).mp m,branch⟩
   · exact ⟨p,u,h,(fit.tips h).mpr m,branch⟩
 
 theorem outerIffFree {I T a b ta tb g l} (fit : Fits I T g l)
     (d : Evidence I T a b ta tb g l) {e : Edge} (watched : T e) :
-    e∈accepted a ta g ↔ e∈free b tb l := by
+    e∈qD       a ta g ↔ e∈free b tb l := by
   constructor
   · intro add
     have dat:=Finset.mem_filter.mp (Finset.mem_filter.mp add).1
@@ -5785,7 +5785,7 @@ theorem outerIffFree {I T a b ta tb g l} (fit : Fits I T g l)
 crossing invariant of the child needs to be established. -/
 theorem sameAdds {I T a b ta tb g l} (fit : Fits I T g l)
     (d : Evidence I T a b ta tb g l) {e : Edge} (watched : T e) :
-    e∈accepted a ta g ↔ e∈accepted b tb l := by
+    e∈qD       a ta g ↔ e∈qD       b tb l := by
   have real:=outerIffFree fit d watched
   constructor
   · intro add
@@ -5800,7 +5800,7 @@ theorem sameAdds {I T a b ta tb g l} (fit : Fits I T g l)
 
 private theorem AcceptedReplayFacts.vacantStar {I T a b ta tb g l} (fit : Fits I T g l)
     (d : Evidence I T a b ta tb g l) {p} (withinRegion : I p) (empty : p∉vertices g.edges) :
-    neighbors (accepted a ta g) p=neighbors (accepted b tb l) p := by
+    neighbors (qD       a ta g) p=neighbors (qD       b tb l) p := by
   have absent : p∉vertices l.edges := fun h=>empty ((fit.seen withinRegion).mpr h)
   ext u
   constructor <;> intro h <;> obtain ⟨e,added,ends⟩:=(neighbor_iff _ _ _).mp h
@@ -5816,18 +5816,18 @@ theorem step {I T a b ta tb g l} (fit : Fits I T g l) (d : Evidence I T a b ta t
     Fits I T (advance a ta g) (advance b tb l) := by
   constructor
   · intro e track
-    change e∈g.edges∪accepted a ta g ↔ e∈l.edges∪accepted b tb l
+    change e∈g.edges∪qD a ta g ↔ e∈l.edges∪qD b tb l
     simp only [Finset.mem_union,fit.history track,sameAdds fit d track]
   · intro p inside
-    change p∈vertices (g.edges∪accepted a ta g) ↔ p∈vertices (l.edges∪accepted b tb l)
+    change p∈vertices (g.edges∪qD a ta g) ↔ p∈vertices (l.edges∪qD b tb l)
     rw [vertexUnion,vertexUnion]
     by_cases old : p∈vertices g.edges
     · exact ⟨fun _=>Or.inl ((fit.seen inside).mp old),fun _=>Or.inl old⟩
     · have fresh : p∉vertices l.edges := fun h=>old ((fit.seen inside).mpr h)
       simp only [old,fresh,false_or,vertex_iff,vacantStar fit d inside old]
   · intro p u inside
-    change (p,u)∈arrivals a g.edges _ ↔ (p,u)∈arrivals b l.edges _
-    rw [memArrivals,memArrivals]
+    change (p,u)∈qd a g.edges _ ↔ (p,u)∈qd b l.edges _
+    rw [qF,qF]
     by_cases old : p∈vertices g.edges
     · simp only [old,(fit.seen inside).mp old,not_true_eq_false,false_and]
     · rw [fit.seen inside,d.allow inside,vacantStar fit d inside old]
@@ -5858,24 +5858,24 @@ by the other system at the same relative clock. -/
 structure Coupled (I : Point→Prop) (T : Edge→Prop) (a b : Script) (ta tb : ℕ) (g l : State) : Prop where
   allowed {p} : I p → a.allowed p=b.allowed p
   allowedEdge {e} : T e → a.allowsEdge e=b.allowsEdge e
-  acceptsA {e} : T e → e∈free a ta g → e∈accepted a ta g
-  acceptsB {e} : T e → e∈free b tb l → e∈accepted b tb l
-  entryA {e} : T e → e∈accepted a ta g → e∈offers b tb l ∨ fromInside I g e
-  entryB {e} : T e → e∈accepted b tb l → e∈offers a ta g ∨ fromInside I l e
-  shadowA {e} : T e → e∈accepted a ta g → isDiag e=true → T (oppDiag e) ∨ oppDiag e∉l.edges
-  shadowB {e} : T e → e∈accepted b tb l → isDiag e=true → T (oppDiag e) ∨ oppDiag e∉g.edges
-  arrivalsA {p e} : I p → p∉vertices g.edges → e∈accepted a ta g → touches e p → T e
-  arrivalsB {p e} : I p → p∉vertices l.edges → e∈accepted b tb l → touches e p → T e
+  acceptsA {e} : T e → e∈free a ta g → e∈qD a ta g
+  acceptsB {e} : T e → e∈free b tb l → e∈qD b tb l
+  entryA {e} : T e → e∈qD a ta g → e∈offers b tb l ∨ ql I g e
+  entryB {e} : T e → e∈qD b tb l → e∈offers a ta g ∨ ql I l e
+  shadowA {e} : T e → e∈qD a ta g → isDiag e=true → T (oppDiag e) ∨ oppDiag e∉l.edges
+  shadowB {e} : T e → e∈qD b tb l → isDiag e=true → T (oppDiag e) ∨ oppDiag e∉g.edges
+  arrivalsA {p e} : I p → p∉vertices g.edges → e∈qD a ta g → touches e p → T e
+  arrivalsB {p e} : I p → p∉vertices l.edges → e∈qD b tb l → touches e p → T e
 
 private theorem MatchedReplayFacts.coupleOffers {I T g l} (fit : Fits I T g l) {a b : Script} {ta tb : ℕ}
     (d : Coupled I T a b ta tb g l) {e} (w : T e) :
-    e∈accepted a ta g ↔ e∈accepted b tb l := by
+    e∈qD       a ta g ↔ e∈qD       b tb l := by
   have add {s s' : Script} {n n' : ℕ} {z z' : State}
       (inside : ∀ p u,I p → (p,u)∈z.live → (p,u)∈z'.live)
-      (input : e∈offers s' n' z' ∨ fromInside I z e)
+      (input : e∈offers s' n' z' ∨ ql I z e)
       (edge : s.allowsEdge e=s'.allowsEdge e) (unseen : e∈z'.edges → e∈z.edges)
       (clearCell : isDiag e=true → oppDiag e∈z'.edges → oppDiag e∈z.edges)
-      (ready : e∈free s' n' z' → e∈accepted s' n' z') (real : e∈accepted s n z) : e∈accepted s' n' z' := by
+      (ready : e∈free s' n' z' → e∈qD       s' n' z') (real : e∈qD       s n z) : e∈qD       s' n' z' := by
     obtain ⟨_,on,new,clear⟩:=Finset.mem_filter.mp (Finset.mem_filter.mp real).1
     apply ready;apply Finset.mem_filter.mpr
     refine ⟨?_,edge ▸ on,fun h=>new (unseen h),fun ⟨dia,block⟩=>clear ⟨dia,clearCell dia block⟩⟩
@@ -5899,7 +5899,7 @@ private theorem MatchedReplayFacts.coupleOffers {I T g l} (fit : Fits I T g l) {
     · exact (clear block).elim
 private theorem MatchedReplayFacts.coupledStar {I T a b ta tb g l} (fit : Fits I T g l)
     (d : Coupled I T a b ta tb g l) {p} (withinRegion : I p) (empty : p∉vertices g.edges) :
-    neighbors (accepted a ta g) p=neighbors (accepted b tb l) p := by
+    neighbors (qD       a ta g) p=neighbors (qD       b tb l) p := by
   have absent : p∉vertices l.edges := fun h=>empty ((fit.seen withinRegion).mpr h)
   ext u
   constructor <;> intro h <;> obtain ⟨e,added,ends⟩:=(neighbor_iff _ _ _).mp h
@@ -5915,18 +5915,18 @@ theorem coupledStep {I T a b ta tb g l} (fit : Fits I T g l) (d : Coupled I T a 
     Fits I T (advance a ta g) (advance b tb l) := by
   constructor
   · intro e track
-    change e∈g.edges∪accepted a ta g ↔ e∈l.edges∪accepted b tb l
+    change e∈g.edges∪qD a ta g ↔ e∈l.edges∪qD b tb l
     simp only [Finset.mem_union,fit.history track,coupleOffers fit d track]
   · intro p inside
-    change p∈vertices (g.edges∪accepted a ta g) ↔ p∈vertices (l.edges∪accepted b tb l)
+    change p∈vertices (g.edges∪qD a ta g) ↔ p∈vertices (l.edges∪qD b tb l)
     rw [unionAt,unionAt]
     by_cases old : p∈vertices g.edges
     · exact ⟨fun _=>Or.inl ((fit.seen inside).mp old),fun _=>Or.inl old⟩
     · have fresh : p∉vertices l.edges := fun h=>old ((fit.seen inside).mpr h)
       simp only [old,fresh,false_or,vertex_iff,coupledStar fit d inside old]
   · intro p u inside
-    change (p,u)∈arrivals a g.edges _ ↔ (p,u)∈arrivals b l.edges _
-    rw [memArrivals,memArrivals]
+    change (p,u)∈qd a g.edges _ ↔ (p,u)∈qd b l.edges _
+    rw [qF,qF]
     by_cases old : p∈vertices g.edges
     · simp only [old,(fit.seen inside).mp old,not_true_eq_false,false_and]
     · rw [fit.seen inside,d.allowed inside,coupledStar fit d inside old]
@@ -5958,13 +5958,13 @@ def box (H : ℕ) (p : Point) : Prop :=
   0≤p.1 ∧ p.1≤4*(H:ℤ) ∧ 0≤p.2 ∧ p.2≤4*(H:ℤ)
 
 def inside (s : Side) (H : ℕ) (p : Point) : Prop :=
-  (match s with | .north => northInside p | .middle => middleInside p) ∧ box H p
+  (match s with | .north => qt p | .middle => qm p) ∧ box H p
 
 def closed (s : Side) (H : ℕ) (p : Point) : Prop :=
-  (match s with | .north => northClosed p | .middle => middleClosed p) ∧ box H p
+  (match s with | .north => zS p | .middle => zN p) ∧ box H p
 
 def basic (s : Side) (H : ℕ) (e : Edge) : Prop :=
-  mkEdge e.1 e.2=e ∧ e.1≠e.2 ∧ Adjacent e.1 e.2 ∧ closed s H e.1 ∧ closed s H e.2 ∧
+  mkEdge e.1 e.2=e ∧ e.1≠e.2 ∧ qC e.1 e.2 ∧ closed s H e.1 ∧ closed s H e.2 ∧
   (inside s H e.1 ∨ inside s H e.2)
 
 def extra (e : Edge) : Prop := e=mkEdge (0,1) (1,0) ∨ e=mkEdge (1,2) (2,1)
@@ -5972,14 +5972,14 @@ def extra (e : Edge) : Prop := e=mkEdge (0,1) (1,0) ∨ e=mkEdge (1,2) (2,1)
 def tracked (s : Side) (H : ℕ) (e : Edge) : Prop :=
   basic s H e ∨ s=.middle ∧ extra e
 
-def physical (s : Side) (H n : ℕ) : State := (frame s).state (run (program H) (clock s n))
+def qk (s : Side) (H n : ℕ) : State := (frame s).state (run (program H) (clock s n))
 
 abbrev fits (s : Side) (H n : ℕ) :=
-  AcceptedReplay.Fits (inside s H) (tracked s H) (nativeState n) (physical s H n)
+  AcceptedReplay.Fits (inside s H) (tracked s H) (qN n) (qk s H n)
 
 abbrev coupled (s : Side) (H n : ℕ) :=
-  AcceptedReplay.Coupled (inside s H) (tracked s H) (unforced 2) ((frame s).script (program H))
-    (n+1) (clock s n+1) (nativeState n) (physical s H n)
+  AcceptedReplay.Coupled (inside s H) (tracked s H) (zF 2) ((frame s).script (program H))
+    (n+1) (clock s n+1) (qN n) (qk s H n)
 
 /-- The one-tick interface, with the previous clock's full relation available. -/
 def Tick (s : Side) (H : ℕ) : Prop :=
@@ -6011,32 +6011,32 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AxialChamber
 theorem withinClosed {s : Side} {H : ℕ} {p : Point} (insideP : inside s H p) : closed s H p := by
   obtain ⟨openP,boxP⟩:=insideP
   refine ⟨?_,boxP⟩
-  cases s <;> dsimp [northInside,middleInside,northClosed,middleClosed] at openP ⊢ <;> omega
+  cases s <;> dsimp [qt,qm,zS,zN] at openP ⊢ <;> omega
 
 theorem basicAt {s : Side} {H : ℕ} {p q : Point} (inner : inside s H p) (outer : closed s H q)
-    (near : Adjacent p q) (different : p≠q) : basic s H (mkEdge p q) := by
+    (near : qC       p q) (different : p≠q) : basic s H (mkEdge p q) := by
   refine ⟨canon_mk _ _,?_⟩
   rcases mk_cases p q with eq|eq <;> rw [eq]
   · exact ⟨different,near,withinClosed inner,outer,Or.inl inner⟩
-  · exact ⟨Ne.symm different,by dsimp [Adjacent] at near ⊢;omega,outer,withinClosed inner,Or.inr inner⟩
+  · exact ⟨Ne.symm different,by dsimp [qC] at near ⊢;omega,outer,withinClosed inner,Or.inr inner⟩
 
 theorem nativeArrives {s : Side} {H n : ℕ} (age : 2≤n) (stop : n<2*H-1)
     {p : Point} {e : Edge} (ip : inside s H p)
-    (hit : e∈accepted (unforced 2) (n+1) (nativeState n)) (touch : AcceptedReplay.touches e p) :
+    (hit : e∈qD (zF 2) (n+1) (qN n)) (touch : AcceptedReplay.touches e p) :
     tracked s H e := by
-  rw [nativeAccepted _ _ _ age] at hit
+  rw [xD _ _ _ age] at hit
   have history : e∈structureAt (n+1) := by rw [structure_next (by omega : 1≤n)];exact Finset.mem_union_right _ hit
   have can:=(structure_invariants _).2.1 _ history
   obtain ⟨x,X,y,Y,nonloop⟩:=(structure_invariants _).2.2 _ history
-  have near : Adjacent e.1 e.2:=⟨x,X,y,Y⟩
-  have run {a b : Point} (ins : inside s H a) (adj : Adjacent a b) (different : a≠b)
+  have near : qC e.1 e.2:=⟨x,X,y,Y⟩
+  have run {a b : Point} (ins : inside s H a) (adj : qC a b) (different : a≠b)
       (add : mkEdge a b∈addedEdges (structureAt n)) : basic s H (mkEdge a b) := by
     have bounds:=actualBox (by omega) add
     apply basicAt ins _ adj different
     have left := ins.1
     have pos : 1≤a.1 ∧ 1≤a.2 := by
-      cases s <;> dsimp [northInside,middleInside] at left <;> omega
-    refine ⟨?_,by dsimp [box,Adjacent] at adj ⊢;omega⟩
+      cases s <;> dsimp [qt,qm] at left <;> omega
+    refine ⟨?_,by dsimp [box,qC] at adj ⊢;omega⟩
     cases s with
     | north=>exact northEdgesStay left adj (actualEdge (by omega) add)
     | middle=>exact middleNewStays (by omega) left adj add
@@ -6044,11 +6044,11 @@ theorem nativeArrives {s : Side} {H n : ℕ} (age : 2≤n) (stop : n<2*H-1)
   rcases touch with eq|eq
   · rw [←can];exact run (eq ▸ ip) near nonloop (can.symm ▸ hit)
   · rw [←can,mk_swap e.2 e.1]
-    exact run (eq ▸ ip) (by dsimp [Adjacent] at near ⊢;omega) (Ne.symm nonloop)
+    exact run (eq ▸ ip) (by dsimp [qC] at near ⊢;omega) (Ne.symm nonloop)
       (by rwa [mk_swap,can])
 
 theorem masksAgree {s : Side} {H : ℕ} (big : 4≤H) {p : Point} (inner : inside s H p) :
-    (unforced 2).allowed p=((frame s).script (program H)).allowed p := by
+    (zF       2).allowed p=((frame s).script (program H)).allowed p := by
   obtain ⟨_,bounds⟩:=inner
   dsimp [box] at bounds
   change true=decide (((frame s).inverse p).1+((frame s).inverse p).2<24*(H:ℤ))
@@ -6065,69 +6065,69 @@ open WedgeLocalBoundsFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AxialChamber
 
 private theorem WedgeLocalBoundsFacts.slopes {t : ℕ} {p q : Point} (dir : heading t (p.1-q.1) (p.2-q.2)) :
-    Adjacent p q ∧ p≠q := by
+    qC       p q ∧ p≠q := by
   refine ⟨⟨dir.1,dir.2.1,dir.2.2.1,dir.2.2.2.1⟩,?_⟩
   rintro rfl
   dsimp [heading] at dir;split at dir <;> omega
 
 theorem spoutEdgeInfo {h t : ℕ} {c : ℤ} {p q : Point}
-    (add : mkEdge p q∈accepted (oneSide h c) (t+1) (run (oneSide h c) t)) :
-    siteBound (t+1) p ∧ siteBound (t+1) q ∧ Adjacent p q ∧ p≠q := by
-  have stats:=currentEdges (allTips h c t) add
+    (add : mkEdge p q∈qD (oneSide h c) (t+1) (run (oneSide h c) t)) :
+    qS        (t+1) p ∧ qS        (t+1) q ∧ qC       p q ∧ p≠q := by
+  have stats:=zA (allTips h c t) add
   rcases mk_cases p q with eq|eq <;> rw [eq] at stats
   · exact ⟨stats.1,stats.2.1,slopes stats.2.2⟩
   · obtain ⟨near,diff⟩:=slopes stats.2.2
-    exact ⟨stats.2.1,stats.1,by dsimp [Adjacent] at near ⊢;omega,Ne.symm diff⟩
+    exact ⟨stats.2.1,stats.1,by dsimp [qC] at near ⊢;omega,Ne.symm diff⟩
 
 theorem physicalNeighbor {s : Side} {H n : ℕ} (big : 4≤H) (pos : 2≤n) (endp : n<2*H-1)
     {a b : Point} (inner : inside s H ((frame s).point a))
-    (add : mkEdge a b∈accepted (program H) (clock s n+1) (run (program H) (clock s n))) :
+    (add : mkEdge a b∈qD (program H) (clock s n+1) (run (program H) (clock s n))) :
     basic s H (mkEdge ((frame s).point a) ((frame s).point b)) := by
   obtain ⟨speedA,speedB,near,diff⟩:=spoutEdgeInfo add
   apply basicAt inner _ _ ((frame s).point_injective.ne diff)
   swap
-  · cases s <;> simp only [northPoint,middlePoint] <;> dsimp [Adjacent] at near ⊢ <;>omega
+  · cases s <;> simp only [northPoint,middlePoint] <;> dsimp [qC] at near ⊢ <;>omega
   obtain ⟨ip,boxA⟩:=inner
   cases s with
   | north =>
-    change northInside ((frame .north).point a) at ip
+    change qt ((frame .north).point a) at ip
     rw [northPoint] at ip
-    dsimp [northInside] at ip
+    dsimp [qt] at ip
     have lowB : b.1-1≤(b.2+3)/2 := by
       by_contra! violates
-      exact spoutDivider big ip.2 violates near (by dsimp [Adjacent] at near;omega)
-        (by dsimp [siteBound,clock] at speedB;omega) add
-    change northClosed _ ∧ box H _
+      exact spoutDivider big ip.2 violates near (by dsimp [qC] at near;omega)
+        (by dsimp [qS,clock] at speedB;omega) add
+    change zS _ ∧ box H _
     rw [northPoint]
-    dsimp [northClosed,box,Adjacent,siteBound,clock] at near speedA speedB ⊢
+    dsimp [zS,box,qC,qS,clock] at near speedA speedB ⊢
     omega
   | middle =>
-    change middleInside ((frame .middle).point a) at ip
+    change qm ((frame .middle).point a) at ip
     rw [middlePoint] at ip
-    dsimp [middleInside] at ip
+    dsimp [qm] at ip
     have bot : (b.1-3)/2≤b.2-1 := by
       by_contra! fails
       exact spoutRoofBarrier (H:=H) (by omega) (by omega) near (by omega)
-        (by dsimp [siteBound,clock] at speedA;omega) add
+        (by dsimp [qS,clock] at speedA;omega) add
     have top : (b.2-1)/2≤b.1-3 := by
       by_contra! fails
-      apply spoutDivider (P:=b) (Q:=a) big (by omega) (by omega) (by dsimp [Adjacent] at near ⊢;omega)
-        (by omega) (by dsimp [siteBound,clock] at speedA;omega)
+      apply spoutDivider (P:=b) (Q:=a) big (by omega) (by omega) (by dsimp [qC] at near ⊢;omega)
+        (by omega) (by dsimp [qS,clock] at speedA;omega)
       rwa [mk_swap]
-    change middleClosed _ ∧ box H _
+    change zN _ ∧ box H _
     rw [middlePoint]
-    dsimp [middleClosed,box,Adjacent,siteBound,clock] at near speedA speedB ⊢
+    dsimp [zN,box,qC,qS,clock] at near speedA speedB ⊢
     omega
 
 theorem physicalArrives {s : Side} {H n : ℕ} (big : 4≤H) (pos : 2≤n) (endp : n<2*H-1)
     {p : Point} {e : Edge} (inner : inside s H p)
-    (new : e∈accepted ((frame s).script (program H)) (clock s n+1) (physical s H n))
+    (new : e∈qD ((frame s).script (program H)) (clock s n+1) (qk s H n))
     (touch : AcceptedReplay.touches e p) : tracked s H e := by
   let f:=frame s
   let a:=program H
   let t:=clock s n
-  have ok:=spoutScriptOK (8*H) (24*(H:ℤ))
-  have advance : accepted (f.script a) (t+1) (physical s H n)=f.edges (accepted a (t+1) (run a t)) := by
+  have ok:=zr (8*H) (24*(H:ℤ))
+  have advance : qD       (f.script a) (t+1) (qk       s H n)=f.edges (qD       a (t+1) (run a t)) := by
     obtain ⟨past,hits⟩:=Frame.TransportRoomFacts.goodRun a ok t
     exact f.accepted_image _ _ _ hits past (ok.jets _)
   rw [advance] at new
@@ -6162,12 +6162,12 @@ private theorem WedgeShadowsFacts.cornerBox {H : ℕ} {a b : Point} (p : box H a
     box H (a.1,b.2) ∧ box H (b.1,a.2) := by dsimp [box] at *;omega
 
 private theorem WedgeShadowsFacts.shadowAt {s : Side} {H : ℕ} {p q : Point}
-    (inner : inside s H p) (outer : closed s H q) (near : Adjacent p q)
+    (inner : inside s H p) (outer : closed s H q) (near : qC p q)
     (diag : isDiag (mkEdge p q)=true) :
     tracked s H (oppDiag (mkEdge p q)) ∨ (s=.north ∧ mkEdge p q=northApex) := by
   have corners:=cornerBox inner.2 outer.2
   have dx : p.1≠q.1 ∧ p.2≠q.2 := by simpa only [diag_mk,Bool.and_eq_true,bne_iff_ne] using diag
-  have near' : Adjacent (p.1,q.2) (q.1,p.2) := by dsimp [Adjacent] at near ⊢;omega
+  have near' : qC       (p.1,q.2) (q.1,p.2) := by dsimp [qC] at near ⊢;omega
   have diff : (p.1,q.2)≠(q.1,p.2) := fun h => dx.1 (Prod.mk.inj h).1
   have cover (A : inside s H (p.1,q.2) ∨ inside s H (q.1,p.2))
       (C : closed s H (p.1,q.2) ∧ closed s H (q.1,p.2)) : tracked s H (oppDiag (mkEdge p q)) := by
@@ -6175,7 +6175,7 @@ private theorem WedgeShadowsFacts.shadowAt {s : Side} {H : ℕ} {p q : Point}
     rcases A with f|g
     · exact basicAt f C.2 near' diff
     · rw [mk_swap (q.1,p.2) (p.1,q.2)]
-      exact basicAt g C.1 (by dsimp [Adjacent] at near' ⊢;omega) (Ne.symm diff)
+      exact basicAt g C.1 (by dsimp [qC] at near' ⊢;omega) (Ne.symm diff)
   cases s with
   | north=>
     rcases northShadowCases inner.1 outer.1 near with ⟨a,b,on⟩|⟨rfl,rfl⟩
@@ -6190,20 +6190,20 @@ private theorem WedgeShadowsFacts.shadowAt {s : Side} {H : ℕ} {p q : Point}
       exact on.imp (fun x=>⟨x,corners.1⟩) (fun x=>⟨x,corners.2⟩)
     all_goals left;right;refine ⟨rfl,?_⟩;unfold extra;decide
 
-theorem watchShadow {s : Side} {H : ℕ} (big : 4≤H) {e : Edge} (w : tracked s H e) (diag : isDiag e=true) :
+theorem zx {s : Side} {H : ℕ} (big : 4≤H) {e : Edge} (w : tracked s H e) (diag : isDiag e=true) :
     tracked s H (oppDiag e) ∨ s=.north ∧ e=northApex := by
   rcases w with ⟨can,_,near,l,r,inL|inR⟩|⟨rfl,ex⟩
   · rw [←can] at diag ⊢;exact shadowAt inL r near diag
   · rw [←can,mk_swap e.2 e.1] at diag ⊢
-    exact shadowAt inR l (by dsimp [Adjacent] at near ⊢;omega) diag
+    exact shadowAt inR l (by dsimp [qC] at near ⊢;omega) diag
   · rcases ex with rfl|rfl
     all_goals left;left
-    all_goals norm_num [basic,inside,closed,box,middleInside,middleClosed,Adjacent,oppDiag,mkEdge,ptLe] <;> omega
+    all_goals norm_num [basic,inside,closed,box,qm,zN,qC,oppDiag,mkEdge,ptLe] <;> omega
 
 theorem physicalApexAbsent (H n : ℕ) (big : 4≤H) (before : n<2*H-1) :
-    northApex∉offers ((frame .north).script (program H)) (clock .north n+1) (physical .north H n) := by
+    northApex∉offers ((frame .north).script (program H)) (clock .north n+1) (qk       .north H n) := by
   let f:=frame .north; let s:=program H; let t:=clock .north n
-  have ok:=spoutScriptOK (8*H) (24*(H:ℤ))
+  have ok:=zr (8*H) (24*(H:ℤ))
   have can:=Frame.rawCanonical (s:=s) (t:=t+1) (z:=run s t) (ok.jets (t+1))
   have early : t<2*2^n:=by dsimp [t,clock];have:=Nat.lt_two_pow_self (n:=n);omega
   have absent:=apexUnproposed (h:=8*H) (k:=n) (t:=t) (c:=24*(H:ℤ)) (by omega) (by omega) early
@@ -6215,9 +6215,9 @@ theorem physicalApexAbsent (H n : ℕ) (big : 4≤H) (before : n<2*H-1) :
 
 theorem shadowFromOffer {s : Side} {H n : ℕ} (big : 4≤H) (before : n<2*H-1)
     {e : Edge} (w : tracked s H e) (diag : isDiag e=true)
-    (sup : e∈offers ((frame s).script (program H)) (clock s n+1) (physical s H n)) :
+    (sup : e∈offers ((frame s).script (program H)) (clock s n+1) (qk s H n)) :
     tracked s H (oppDiag e) := by
-  rcases watchShadow big w diag with yes|⟨rfl,rfl⟩
+  rcases zx big w diag with yes|⟨rfl,rfl⟩
   · exact yes
   · exact (physicalApexAbsent H n big before sup).elim
 
@@ -6239,8 +6239,8 @@ private theorem NativeWedgeBaseFacts.fiveSubset (h : ℕ) (c : ℤ) (size : 2≤
     (run (oneSide h c) 5).edges ⊆ (oneSide h c).walls ∪ firstFan := by
   have four : (run (oneSide h c) 4).edges=
       (oneSide h c).walls ∪ {mkEdge (3,1) (3,2)} := by
-    change (run (oneSide h c) 3).edges ∪ accepted _ 4 _ = _
-    rw [(quietBeforeFour h c 3 (by decide)).1,firstEdges h c size cap]
+    change (run (oneSide h c) 3).edges ∪ qD _ 4 _ = _
+    rw [(zX              h c 3 (by decide)).1,firstEdges h c size cap]
   have fan : offers (oneSide h c) 5 (run (oneSide h c) 4) =
       {mkEdge (3,2) (2,3),mkEdge (3,2) (4,3)} := by
     unfold offers
@@ -6279,11 +6279,11 @@ private theorem NativeWedgeBaseFacts.wallSite {h : ℕ} {c : ℤ} {p : Point} (o
 private theorem NativeWedgeBaseFacts.violatesWall {s : Side} {H h : ℕ} {c : ℤ} {p : Point}
     (inner : inside s H ((frame s).point p)) (v : p∈vertices (oneSide h c).walls) : False := by
   rcases wallSite v with (r|r)|⟨i,rfl⟩ <;> cases s <;>
-    simp only [inside,northPoint,middlePoint,northInside,middleInside,box,sideLip,
+    simp only [inside,northPoint,middlePoint,qt,qm,box,sideLip,
       Bool.false_eq_true,if_false] at inner <;> omega
 
 private theorem NativeWedgeBaseFacts.absentNative {s : Side} {H : ℕ} {p : Point} (inner : inside s H p) :
-    p∉vertices (nativeState 2).edges := by
+    p∉vertices (qN          2).edges := by
   have check : ∀ v∈vertices (structureAt 2),
       ¬(0<v.2 ∧ v.2<v.1/2) ∧ ¬(v.1/2<v.2 ∧ v.2/2<v.1) := by decide +kernel
   intro v
@@ -6295,23 +6295,23 @@ private theorem NativeWedgeBaseFacts.fanClear : ∀ q∈vertices firstFan,
     ¬((q.1-3)/2<q.2-1 ∧ (q.2-1)/2<q.1-3) := by decide +kernel
 
 private theorem NativeWedgeBaseFacts.absentPhysical {s : Side} {H : ℕ} (size : 4≤H) {p : Point}
-    (inner : inside s H p) : p∉vertices (physical s H 2).edges := by
+    (inner : inside s H p) : p∉vertices (qk       s H 2).edges := by
   obtain ⟨q,rfl⟩ : ∃ q,(frame s).point q=p := ⟨_,(frame s).point_inverse p⟩
   intro old
   have v:=((frame s).vertex _ q).mp old
   cases s
   · change q∈vertices (run (oneSide (8*H) (24*(H:ℤ))) 1).edges at v
-    rw [(quietBeforeFour _ _ 1 (by decide)).1] at v
+    rw [(zX              _ _ 1 (by decide)).1] at v
     exact violatesWall inner v
   · obtain ⟨e,he,ep⟩:=Finset.mem_biUnion.mp v
     have bound := fiveSubset (8*H) (24*(H:ℤ)) (by omega) (by omega) he
     rcases Finset.mem_union.mp bound with wall|fan
     · exact violatesWall inner (Finset.mem_biUnion.mpr ⟨e,wall,ep⟩)
     · apply fanClear q (Finset.mem_biUnion.mpr ⟨e,fan,ep⟩)
-      simpa only [middlePoint,inside,middleInside] using inner.1
+      simpa only [middlePoint,inside,qm] using inner.1
 
 private theorem NativeWedgeBaseFacts.absentExtra {H : ℕ} (size : 4≤H) {e : Edge} (extraEdge : extra e) :
-    e∉(physical .middle H 2).edges := by
+    e∉(qk       .middle H 2).edges := by
   intro present
   obtain ⟨orig,member,mapped⟩:=Finset.mem_image.mp present
   have bound:=fiveSubset (8*H) (24*(H:ℤ)) (by omega) (by omega) member
@@ -6319,10 +6319,10 @@ private theorem NativeWedgeBaseFacts.absentExtra {H : ℕ} (size : 4≤H) {e : E
   · have has : e∈(frame .middle).edges (oneSide (8*H) (24*(H:ℤ))).walls :=
       Finset.mem_image.mpr ⟨orig,wall,mapped⟩
     rcases extraEdge with rfl|rfl
-    · have site:=((frame .middle).vertex _ (3,2)).mp (bothVertices has).1
+    · have site:=((frame .middle).vertex _ (3,2)).mp (qT has).1
       rcases wallSite site with (m|m)|⟨i,m⟩ <;>
         simp [sideLip,Prod.ext_iff] at * <;> omega
-    · have site:=((frame .middle).vertex _ (4,3)).mp (bothVertices has).1
+    · have site:=((frame .middle).vertex _ (4,3)).mp (qT has).1
       rcases wallSite site with (m|m)|⟨i,m⟩ <;>
         simp [sideLip,Prod.ext_iff] at * <;> omega
   · have has : e∈(frame .middle).edges firstFan := Finset.mem_image.mpr ⟨orig,fan,mapped⟩
@@ -6351,7 +6351,7 @@ theorem base (s : Side) (H : ℕ) (size : 4≤H) : fits s H 2 := by
     exact iff_of_false (absentNative inner) (absentPhysical size inner)
   · intro p u inner
     apply iff_of_false
-    · exact fun h=>absentNative inner ((vertex_iff _ p).mpr ⟨u,(nativeLive.mp h).2⟩)
+    · exact fun h=>absentNative inner ((vertex_iff _ p).mpr ⟨u,(qz.mp h).2⟩)
     · obtain ⟨q,rfl⟩ : ∃ q,(frame s).point q=p := ⟨_,(frame s).point_inverse p⟩
       obtain ⟨w,rfl⟩ : ∃ w,(frame s).point w=u := ⟨_,(frame s).point_inverse u⟩
       intro tip
@@ -6412,16 +6412,16 @@ theorem obRoofNative (s : Seed) (i : ℕ) (hi : i<2*s.H) (lower : Bool) :
   have ed := slant_added (n:=n) (i:=j) (j:=next) hot (by
     by_cases parity : n%2=0 <;> simp only [parity,if_true,if_false] <;> cases lower <;> dsimp [j,next,d,n,Seed.start] at * <;> omega)
   let f : Point→Point := fun p => if lower then p.swap else p
-  have start : s.obTranslate (f (obLip s.H i))=alongSlant n j := by
-    cases lower <;> apply Prod.ext <;> dsimp [Seed.obTranslate,f,obLip,alongSlant,n,j,d,Seed.start,Seed.r] <;> omega
-  have finish : s.obTranslate (f (obLip s.H (i+1)))=alongSlant (n+1) next := by
-    cases lower <;> apply Prod.ext <;> dsimp [Seed.obTranslate,f,obLip,alongSlant,n,next,Seed.start,Seed.r] <;> omega
+  have start : s.obTranslate (f (obLip s.H i))=zC         n j := by
+    cases lower <;> apply Prod.ext <;> dsimp [Seed.obTranslate,f,obLip,zC,n,j,d,Seed.start,Seed.r] <;> omega
+  have finish : s.obTranslate (f (obLip s.H (i+1)))=zC         (n+1) next := by
+    cases lower <;> apply Prod.ext <;> dsimp [Seed.obTranslate,f,obLip,zC,n,next,Seed.start,Seed.r] <;> omega
   change mkEdge (s.obTranslate (f _)) (s.obTranslate (f _))∈structureAt (n+1)
   rw [start,finish,structure_next pos]; exact Finset.mem_union_right _ ed
 
 /-- Whenever the shape of a chamber possible blocker is a frozen diagonal,
 the corresponding edge really occurs in the canonical initial history. -/
-theorem sideWallDiag {H : ℕ} {p q : Point} (h : sideDiagonal (2*H) p q) :
+theorem sideWallDiag {H : ℕ} {p q : Point} (h : qV (2*H) p q) :
     mkEdge p q∈(Frozen.axial H).walls := by
   rcases p with ⟨x,y⟩; rcases q with ⟨X,Y⟩
   rcases h with rear|roof
@@ -6446,16 +6446,16 @@ theorem sideWallDiag {H : ℕ} {p q : Point} (h : sideDiagonal (2*H) p q) :
     · left; congr 1 <;> apply Prod.ext <;> dsimp [sideLip] at * <;> omega
     · right; congr 1 <;> apply Prod.ext <;> dsimp [sideLip] at * <;> omega
 
-theorem obWallDiag {H : ℕ} {p q : Point} (h : obDiagonal H p q) :
+theorem obWallDiag {H : ℕ} {p q : Point} (h : qu H p q) :
     mkEdge p q∈(oblique H).walls := by
   rcases p with ⟨x,y⟩; rcases q with ⟨X,Y⟩
   apply Finset.mem_union_right _
   apply Finset.mem_biUnion.mpr
   rcases h with d|d
-  · dsimp [roofDiagonal] at d
+  · dsimp [zH] at d
     exact ⟨x.toNat,Finset.mem_range.mpr (by omega),Finset.mem_insert.mpr (Or.inl (by
       congr 1 <;> apply Prod.ext <;> dsimp [obLip] <;> omega))⟩
-  · dsimp [roofDiagonal,Prod.swap] at d
+  · dsimp [zH,Prod.swap] at d
     exact ⟨y.toNat,Finset.mem_range.mpr (by omega),Finset.mem_insert.mpr (Or.inr
       (Finset.mem_singleton.mpr (by congr 1 <;> apply Prod.ext <;> dsimp [obLip,Prod.swap] <;> omega)))⟩
 
@@ -6471,11 +6471,11 @@ open WallEvidenceFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Frozen
 
 private theorem WallEvidenceFacts.sideLipSite {H i : ℕ} (size : i≤2*H) (up : Bool) :
-    sideVertex (2*H) (sideLip H up i) := by
+    qZ         (2*H) (sideLip H up i) := by
   right; cases up <;> dsimp [sideLip] <;> omega
 
 private theorem WallEvidenceFacts.obLipSite {H i : ℕ} (size : i≤2*H) :
-    obVertex H (obLip H i) ∧ obVertex H (obLip H i).swap := by
+    qo       H (obLip H i) ∧ qo       H (obLip H i).swap := by
   constructor
   · right; left; dsimp [obLip,obRim]; omega
   · right; right; dsimp [obLip,obRim,Prod.swap]; omega
@@ -6484,7 +6484,7 @@ def WallEvidence (W : Point→Prop) (place : Point→Point) (e : Edge) : Prop :=
   ∃ a b, mkEdge a b=e ∧ W a ∧ W b ∧ ∃ n, mkEdge (place a) (place b)∈structureAt n
 
 theorem sideWallEvidence (s : Seed) {e : Edge} (hit : e∈(Frozen.axial s.H).walls) :
-    WallEvidence (sideVertex (2*s.H)) s.translate e := by
+    WallEvidence (qZ         (2*s.H)) s.translate e := by
   rcases Finset.mem_union.mp hit with back|roof
   · obtain ⟨i,ih,link⟩ := Finset.mem_biUnion.mp back
     have hi : i<s.H := Finset.mem_range.mp ih
@@ -6493,8 +6493,8 @@ theorem sideWallEvidence (s : Seed) {e : Edge} (hit : e∈(Frozen.axial s.H).wal
     have lo : 0<j := by dsimp [j]; omega
     have top : j<2*s.H := by dsimp [j]; omega
     have odd : j%2=1 := by dsimp [j]; omega
-    have one (b : ℤ) (step : b=j-1 ∨ b=j+1) : WallEvidence (sideVertex (2*s.H)) s.translate (mkEdge a (1,b)) := by
-      have diag : sideDiagonal (2*s.H) a (1,b) := Or.inl ⟨rfl,lo,top,odd,rfl,step⟩
+    have one (b : ℤ) (step : b=j-1 ∨ b=j+1) : WallEvidence (qZ         (2*s.H)) s.translate (mkEdge a (1,b)) := by
+      have diag : qV (2*s.H) a (1,b) := Or.inl ⟨rfl,lo,top,odd,rfl,step⟩
       obtain ⟨n,_,found⟩ := sideDiagonalPlaced s diag
       exact ⟨a,(1,b),rfl,Or.inl (by dsimp [a]; omega),Or.inl (by dsimp; omega),n,found⟩
     rcases Finset.mem_insert.mp link with rfl|last
@@ -6502,7 +6502,7 @@ theorem sideWallEvidence (s : Seed) {e : Edge} (hit : e∈(Frozen.axial s.H).wal
     · rw [Finset.mem_singleton] at last; subst e; exact one _ (Or.inr rfl)
   · obtain ⟨i,ih,link⟩ := Finset.mem_biUnion.mp roof
     have hi : i<2*s.H := Finset.mem_range.mp ih
-    have one (up : Bool) : WallEvidence (sideVertex (2*s.H)) s.translate
+    have one (up : Bool) : WallEvidence (qZ (2*s.H)) s.translate
         (mkEdge (sideLip s.H up i) (sideLip s.H up (i+1))) :=
       ⟨_,_,rfl,sideLipSite (by omega) up,sideLipSite (by omega) up,_,sideRoofNative s i hi up⟩
     rcases Finset.mem_insert.mp link with rfl|last
@@ -6510,7 +6510,7 @@ theorem sideWallEvidence (s : Seed) {e : Edge} (hit : e∈(Frozen.axial s.H).wal
     · rw [Finset.mem_singleton] at last; subst e; exact one true
 
 theorem obWallEvidence (s : Seed) (size : 2 ≤ s.H) {e : Edge} (hit : e∈(oblique s.H).walls) :
-    WallEvidence (obVertex s.H) s.obTranslate e := by
+    WallEvidence (qo       s.H) s.obTranslate e := by
   rcases Finset.mem_union.mp hit with back|roof
   · obtain ⟨i,ih,link⟩ := Finset.mem_biUnion.mp back
     have hi : i<s.H := Finset.mem_range.mp ih
@@ -6518,7 +6518,7 @@ theorem obWallEvidence (s : Seed) (size : 2 ≤ s.H) {e : Edge} (hit : e∈(obli
     have low : 0≤p.1 ∧ 0≤p.2 := by dsimp [p]; omega
     have sum : p.1+p.2=s.H-1 := by dsimp [p]; omega
     have old := obRearNative s size low sum
-    have w : obVertex s.H p := Or.inl ⟨low.1,low.2,Or.inl sum⟩
+    have w : qo s.H p := Or.inl ⟨low.1,low.2,Or.inl sum⟩
     rcases Finset.mem_insert.mp link with rfl|last
     · refine ⟨p,(p.1+1,p.2),rfl,w,Or.inl (by dsimp; omega),s.start,?_⟩
       convert old.1 using 2 <;> dsimp [Seed.obTranslate] <;> congr 1 <;> omega
@@ -6540,7 +6540,7 @@ private theorem WallEvidenceFacts.eitherEndpoint {S : Finset Edge} {a b p : Poin
   refine ⟨_,installed,?_⟩
   rcases mk_cases a b with m|m <;> rw [m] <;> simp only [Finset.mem_insert,Finset.mem_singleton] <;> tauto
 
-theorem sideStaticSite {H : ℕ} (hp : 0<H) {p : Point} (on : sideVertex (2*H) p) :
+theorem sideStaticSite {H : ℕ} (hp : 0<H) {p : Point} (on : qZ (2*H) p) :
     p∈vertices (Frozen.axial H).walls := by
   rcases p with ⟨x,y⟩
   rcases on with rear|roof
@@ -6576,7 +6576,7 @@ theorem sideStaticSite {H : ℕ} (hp : 0<H) {p : Point} (on : sideVertex (2*H) p
     · convert hold false using 1; apply Prod.ext <;> dsimp [sideLip] <;> omega
     · convert hold true using 1; apply Prod.ext <;> dsimp [sideLip] <;> omega
 
-theorem obStaticSite {H : ℕ} (hp : 0<H) {p : Point} (on : obVertex H p) :
+theorem obStaticSite {H : ℕ} (hp : 0<H) {p : Point} (on : qo H p) :
     p∈vertices (oblique H).walls := by
   rcases p with ⟨x,y⟩
   rcases on with rear|roof|roof
@@ -6629,13 +6629,13 @@ open ToothpickGrowth.Room.Primary
 
 /-- Raw proposals from a fresh site have an arbitrary unit branch of
 its true incoming direction. -/
-private theorem AxialCageFacts.unitTurn {p u : Point} (adj : Adjacent p u) (neq : p≠u) {b}
+private theorem AxialCageFacts.unitTurn {p u : Point} (adj : qC p u) (neq : p≠u) {b}
     (turn : b∈branchDirs (p.1-u.1,p.2-u.2)) :
-    Adjacent p (p.1+b.1,p.2+b.2) ∧ p≠(p.1+b.1,p.2+b.2) := by
+    qC       p (p.1+b.1,p.2+b.2) ∧ p≠(p.1+b.1,p.2+b.2) := by
   have nz : p.1≠u.1 ∨ p.2≠u.2 := by
     by_contra! no;exact neq (Prod.ext no.1 no.2)
   rcases p with ⟨x,y⟩
-  dsimp [Adjacent] at adj ⊢
+  dsimp [qC] at adj ⊢
   dsimp [branchDirs] at turn
   split at turn <;> (try split at turn)
   all_goals
@@ -6648,39 +6648,39 @@ private theorem AxialCageFacts.wallIncluded (s : Script) (n : ℕ) : s.walls⊆(
   | succ n ih=>exact ih.trans Finset.subset_union_left
 
 private theorem AxialCageFacts.oldPt {h : ℕ} {M : Point→Bool} {t : ℕ} {p u}
-    (hot : (p,u)∈(run (withCuts (axial h).walls (axialJets h) M) t).live) :
-    p∈vertices (run (withCuts (axial h).walls (axialJets h) M) t).edges := by
+    (hot : (p,u)∈(run (qQ (axial h).walls (qH h) M) t).live) :
+    p∈vertices (run (qQ       (axial h).walls (qH        h) M) t).edges := by
   cases t with
-  | zero=>simp [run,initial,withCuts] at hot
+  | zero=>simp [run,initial,qQ] at hot
   | succ _ =>
-    obtain ⟨e,a,pair⟩:=(neighbor_iff _ _ _).mp (memArrivals.mp hot).2.2.2
+    obtain ⟨e,a,pair⟩:=(neighbor_iff _ _ _).mp (qF.mp hot).2.2.2
     apply Finset.mem_biUnion.mpr;refine ⟨e,Finset.mem_union_right _ a,?_⟩
     simp only [Finset.mem_insert,Finset.mem_singleton];tauto
 
-private theorem AxialCageFacts.jetData {h t : ℕ} {p q : Point} (hit : (p,q)∈axialJets h t) :
-    sideVertex (2*h) p ∧ sideInside (2*h) q ∧ Adjacent p q ∧ p≠q := by
-  unfold axialJets at hit
+private theorem AxialCageFacts.jetData {h t : ℕ} {p q : Point} (hit : (p,q)∈qH h t) :
+    qZ         (2*h) p ∧ qG         (2*h) q ∧ qC       p q ∧ p≠q := by
+  unfold qH at hit
   split at hit
   next cond =>
     simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at hit
-    rcases hit with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [sideInside,sideVertex,Adjacent] <;> simp only [Prod.mk.injEq] <;> omega
+    rcases hit with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [qG,qZ,qC] <;> simp only [Prod.mk.injEq] <;> omega
   next=>simp at hit
 
 /-- Every local fresh record of a canonical straight-backed axial room
 lies strictly inside its fixed boundary, for arbitrary source/point
 mask. This discharges the localization side of accepted-edge replay. -/
 theorem capturedAxial (h : ℕ) (hp : 0<h) (M : Point→Bool) (t : ℕ) :
-    ∀ p u, (p,u)∈(run (withCuts (axial h).walls (axialJets h) M) t).live →
-      sideInside (2*h) p ∧ M p=true ∧ Adjacent p u ∧ p≠u := by
-  let sc:=withCuts (axial h).walls (axialJets h) M
+    ∀ p u, (p,u)∈(run (qQ (axial h).walls (qH h) M) t).live →
+      qG         (2*h) p ∧ M p=true ∧ qC       p u ∧ p≠u := by
+  let sc:=qQ (axial h).walls (qH h) M
   induction t with
-  | zero=>simp [run,initial,withCuts]
+  | zero=>simp [run,initial,qQ]
   | succ t ih=>
     intro p u hot
-    obtain ⟨new,allowed,_,neigh⟩:=memArrivals.mp hot
+    obtain ⟨new,allowed,_,neigh⟩:=qF.mp hot
     obtain ⟨e,added,ends⟩:=(neighbor_iff _ _ _).mp neigh
     have walls := wallIncluded sc t
-    have old (p : Point) (rim : sideVertex (2*h) p) : p∈vertices (run sc t).edges := by
+    have old (p : Point) (rim : qZ         (2*h) p) : p∈vertices (run sc t).edges := by
       obtain ⟨e,mem,site⟩:=Finset.mem_biUnion.mp (sideStaticSite hp rim)
       exact Finset.mem_biUnion.mpr ⟨e,walls mem,site⟩
     have endpoints {a b : Point} (eq : mkEdge a b=e) (older : a∈vertices (run sc t).edges) :
@@ -6696,7 +6696,7 @@ theorem capturedAxial (h : ℕ) (hp : 0<h) (M : Point→Bool) (t : ℕ) :
       obtain ⟨step,moved⟩:=unitTurn same nz (List.mem_toFinset.mp dir)
       obtain ⟨rfl,whereAt⟩:=endpoints eq (oldPt lit)
       rw [whereAt] at step moved
-      have adj : Adjacent p a := by dsimp [Adjacent] at step ⊢;omega
+      have adj : qC       p a := by dsimp [qC] at step ⊢;omega
       refine ⟨?_,allowed,adj,moved.symm⟩
       by_contra out
       rcases sideBarrier (M:=2*(h:ℤ)) (by omega) inner out adj with rim|⟨xx,yy,cross⟩
@@ -6713,7 +6713,7 @@ theorem capturedAxial (h : ℕ) (hp : 0<h) (M : Point→Bool) (t : ℕ) :
       obtain ⟨jet,_⟩:=Finset.mem_filter.mp sel
       obtain ⟨rim,inner,near,diff⟩:=jetData jet
       obtain ⟨rfl,rfl⟩:=endpoints eq (old a rim)
-      exact ⟨inner,allowed,by dsimp [Adjacent] at near ⊢;omega,diff.symm⟩
+      exact ⟨inner,allowed,by dsimp [qC] at near ⊢;omega,diff.symm⟩
 
 end ToothpickGrowth.Room.Frozen.Oblique
 end
@@ -6726,23 +6726,23 @@ end PlacedChildrenFacts
 open PlacedChildrenFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
-def northFrame (s : Seed) : Frame := ⟨true,(1+s.y,2*(s.r:ℤ)-4)⟩
-def slantFrame (s : Seed) : Frame := ⟨false,(2*(s.U:ℤ)+s.V+s.H+2,(s.U:ℤ)+2*s.V+s.H)⟩
+def qI (s : Seed) : Frame := ⟨true,(1+s.y,2*(s.r:ℤ)-4)⟩
+def qM (s : Seed) : Frame := ⟨false,(2*(s.U:ℤ)+s.V+s.H+2,(s.U:ℤ)+2*s.V+s.H)⟩
 
-@[simp] theorem northAt (s : Seed) (p : Point) : (northFrame s).point p=northPlace s p := rfl
-@[simp] theorem slantAt (s : Seed) (p : Point) : (slantFrame s).point p=slantPlace s p := rfl
+@[simp] theorem northAt (s : Seed) (p : Point) : (qI s).point p=qA s p := rfl
+@[simp] theorem slantAt (s : Seed) (p : Point) : (qM s).point p=qB s p := rfl
 
-def northMask (s : Seed) (c : ℤ) (p : Point) : Bool :=
-  decide (1<(northPlace s p).1 ∧ (northPlace s p).1+(northPlace s p).2<c)
-def slantMask (s : Seed) (c : ℤ) (p : Point) : Bool := insideCap c (slantPlace s p)
-def northChild (s : Seed) (c : ℤ) : Script :=
-  withCuts (axial s.H).walls (axialJets s.H) (northMask s c)
-def slantChild (s : Seed) (c : ℤ) : Script :=
-  withCuts (oblique s.H).walls (obJets s.H) (slantMask s c)
+def zJ (s : Seed) (c : ℤ) (p : Point) : Bool :=
+  decide (1<(qA s p).1 ∧ (qA s p).1+(qA s p).2<c)
+def zp (s : Seed) (c : ℤ) (p : Point) : Bool := qn c (qB s p)
+def qL (s : Seed) (c : ℤ) : Script :=
+  qQ (axial s.H).walls (qH s.H) (zJ s c)
+def qP (s : Seed) (c : ℤ) : Script :=
+  qQ (oblique s.H).walls (obJets s.H) (zp s c)
 
 private theorem PlacedChildrenFacts.withCutsOK {wall : Finset Edge} {jets : ℕ→Finset (Point×Point)} (M : Point→Bool)
-    (canon : Canonical wall) (sep : ∀ t r, r∈jets t → r.1≠r.2) :
-    ScriptOK (withCuts wall jets M) := by
+    (canon : zQ wall) (sep : ∀ t r, r∈jets t → r.1≠r.2) :
+    ScriptOK (qQ       wall jets M) := by
   refine ⟨canon,?_,?_,?_⟩
   · intro t e m
     obtain ⟨r,_,rfl⟩:=Finset.mem_image.mp m; exact canon_mk _ _
@@ -6751,22 +6751,22 @@ private theorem PlacedChildrenFacts.withCutsOK {wall : Finset Edge} {jets : ℕ�
     have ne:=sep t r (Finset.mem_filter.mp yes).1
     change (mkEdge r.1 r.2).1≠(mkEdge r.1 r.2).2
     rcases mk_cases r.1 r.2 with ord|ord <;> rw [ord] <;> first | exact ne | exact Ne.symm ne
-  · simp [withCuts]
+  · simp [qQ]
 
-theorem northOK (s : Seed) (c : ℤ) : ScriptOK (northChild s c) := by
+theorem northOK (s : Seed) (c : ℤ) : ScriptOK (qL         s c) := by
   apply withCutsOK
   · intro e m
     rcases Finset.mem_union.mp m with rear|roof
     all_goals obtain ⟨_,_,m⟩:=Finset.mem_biUnion.mp ‹_›
     all_goals simp only [Finset.mem_insert,Finset.mem_singleton] at m
     all_goals rcases m with rfl|rfl <;> exact canon_mk _ _
-  · intro t r m; unfold axialJets at m
+  · intro t r m; unfold qH at m
     split at m
     · simp only [Finset.mem_insert,Finset.mem_singleton] at m
       rcases m with rfl|rfl <;> simp <;> omega
     · simp at m
 
-theorem slantOK (s : Seed) (c : ℤ) : ScriptOK (slantChild s c) := by
+theorem slantOK (s : Seed) (c : ℤ) : ScriptOK (qP         s c) := by
   apply withCutsOK
   · intro e m
     rcases Finset.mem_union.mp m with rear|roof
@@ -6780,21 +6780,21 @@ theorem slantOK (s : Seed) (c : ℤ) : ScriptOK (slantChild s c) := by
     · simp at m
 
 theorem northPlacedTips (s : Seed) (c : ℤ) (t : ℕ) (p u : Point) :
-    (northPlace s p,northPlace s u)∈(run ((northFrame s).script (northChild s c)) t).live ↔
-    (p,u)∈(run (northChild s c) t).live := by
-  rw [(northFrame s).run_image _ (northOK s c)]
-  exact (northFrame s).mem_records _ _ _
+    (qA s p,qA s u)∈(run ((qI s).script (qL s c)) t).live ↔
+    (p,u)∈(run (qL         s c) t).live := by
+  rw [(qI s).run_image _ (northOK s c)]
+  exact (qI s).mem_records _ _ _
 
 theorem slantPlacedTips (s : Seed) (c : ℤ) (t : ℕ) (p u : Point) :
-    (slantPlace s p,slantPlace s u)∈(run ((slantFrame s).script (slantChild s c)) t).live ↔
-    (p,u)∈(run (slantChild s c) t).live := by
-  rw [(slantFrame s).run_image _ (slantOK s c)]
-  exact (slantFrame s).mem_records _ _ _
+    (qB s p,qB s u)∈(run ((qM s).script (qP s c)) t).live ↔
+    (p,u)∈(run (qP         s c) t).live := by
+  rw [(qM s).run_image _ (slantOK s c)]
+  exact (qM s).mem_records _ _ _
 
 theorem northLocalSource (s : Seed) (c : ℤ) (t : ℕ) {p u : Point}
-    (live : (northPlace s p,northPlace s u)∈(run ((northFrame s).script (northChild s c)) t).live) :
-    sideInside (2*s.H) p ∧ northMask s c p=true :=
-  ((Oblique.capturedAxial s.H (by dsimp [Seed.H]; positivity) (northMask s c) t p u
+    (live : (qA s p,qA s u)∈(run ((qI s).script (qL s c)) t).live) :
+    qG (2*s.H) p ∧ zJ s c p=true :=
+  ((Oblique.capturedAxial s.H (by dsimp [Seed.H]; positivity) (zJ s c) t p u
     ((northPlacedTips s c t p u).mp live)).imp_right And.left)
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -6814,7 +6814,7 @@ def Watch (I admitted : Point → Prop) (walls : Finset Edge) (e : Edge) : Prop 
   mkEdge e.1 e.2=e ∧ e∉walls ∧
     (Direct I admitted e ∨ isDiag e=true ∧ Direct I admitted (oppDiag e))
 
-theorem watchShadow {I admitted W e} (h : Watch I admitted W e) (dg : isDiag e=true) :
+theorem zx {I admitted W e} (h : Watch I admitted W e) (dg : isDiag e=true) :
     Watch I admitted W (oppDiag e) ∨ oppDiag e∈W := by
   by_cases fixed : oppDiag e∈W
   · exact Or.inr fixed
@@ -6859,68 +6859,68 @@ end InitialNorthFacts
 open InitialNorthFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 
-private theorem InitialNorthFacts.adjMk {p q : Point} (near : Adjacent p q) :
-    Adjacent (mkEdge p q).1 (mkEdge p q).2 := by
-  rcases mk_cases p q with ab|ab <;> rw [ab] <;> dsimp [Adjacent] at near ⊢ <;> omega
+private theorem InitialNorthFacts.adjMk {p q : Point} (near : qC p q) :
+    qC       (mkEdge p q).1 (mkEdge p q).2 := by
+  rcases mk_cases p q with ab|ab <;> rw [ab] <;> dsimp [qC] at near ⊢ <;> omega
 
 theorem historyUnit {h t : ℕ} {c : ℤ} {e : Edge} (he : e∈(run (oneSide h c) t).edges) :
-    Adjacent e.1 e.2 := by
+    qC       e.1 e.2 := by
   induction t with
   | zero =>
     rcases Finset.mem_union.mp he with back|roof
     · obtain ⟨_,_,b⟩:=Finset.mem_biUnion.mp back
       simp only [Finset.mem_insert,Finset.mem_singleton] at b
-      rcases b with rfl|rfl <;> apply adjMk <;> dsimp [Adjacent] <;> omega
+      rcases b with rfl|rfl <;> apply adjMk <;> dsimp [qC] <;> omega
     · obtain ⟨_,_,rfl⟩:=Finset.mem_image.mp roof
-      apply adjMk; dsimp [Adjacent,sideLip]; omega
+      apply adjMk; dsimp [qC,sideLip]; omega
   | succ t ih =>
     rcases Finset.mem_union.mp he with old|add
     · exact ih old
     · obtain ⟨hf,_⟩:=Finset.mem_filter.mp add
       obtain ⟨raw,_⟩:=Finset.mem_filter.mp hf
-      obtain ⟨p,q,rfl,_,_,_,_,dir⟩:=offerOrigin (liveColor h c t) raw
-      apply adjMk; unfold heading at dir; unfold Adjacent; split at dir <;> omega
+      obtain ⟨p,q,rfl,_,_,_,_,dir⟩:=zR (zi h c t) raw
+      apply adjMk; unfold heading at dir; unfold qC; split at dir <;> omega
 
-def northInterior (s : Seed) (c : ℤ) (p : Point) : Prop :=
-  sideInside (2*s.H) ((northFrame s).inverse p) ∧ 1<p.1 ∧ p.1+p.2<c
+def qU (s : Seed) (c : ℤ) (p : Point) : Prop :=
+  qG (2*s.H) ((qI s).inverse p) ∧ 1<p.1 ∧ p.1+p.2<c
 
-theorem insideAt {s : Seed} {c : ℤ} {p : Point} :
-    northInterior s c (northPlace s p) ↔ sideInside (2*s.H) p ∧ 1<(northPlace s p).1 ∧
-      (northPlace s p).1+(northPlace s p).2<c := by
-  unfold northInterior; rw [←northAt,Frame.inverse_point,northAt]
+theorem zh {s : Seed} {c : ℤ} {p : Point} :
+    qU s c (qA s p) ↔ qG (2*s.H) p ∧ 1<(qA s p).1 ∧
+      (qA         s p).1+(qA         s p).2<c := by
+  unfold qU; rw [←northAt,Frame.inverse_point,northAt]
 
-def admittedNorth (c : ℤ) (p : Point) : Prop := 1<p.1 ∧ p.1+p.2<c
-def northWatched (s : Seed) (c : ℤ) : Edge→Prop :=
-  Watch (northInterior s c) (admittedNorth c) ((northFrame s).script (northChild s c)).walls
+def zM (c : ℤ) (p : Point) : Prop := 1<p.1 ∧ p.1+p.2<c
+def qg (s : Seed) (c : ℤ) : Edge→Prop :=
+  Watch (qU s c) (zM c) ((qI s).script (qL s c)).walls
 
-theorem northInteriorBounds {s : Seed} {c : ℤ} {q : Point} (inn : northInterior s c q) :
+theorem za {s : Seed} {c : ℤ} {q : Point} (inn : qU s c q) :
     q.1≤(s.r:ℤ) ∧ 2*(s.r:ℤ)-3≤q.2 := by
-  let v:=(northFrame s).inverse q
-  have eq : northPlace s v=q := (northFrame s).point_inverse _
-  have iv : sideInside (2*s.H) v := inn.1
-  rw [←eq]; dsimp [sideInside,northPlace,Seed.r,Seed.y] at iv ⊢; omega
+  let v:=(qI s).inverse q
+  have eq : qA s v=q := (qI s).point_inverse _
+  have iv : qG (2*s.H) v := inn.1
+  rw [←eq]; dsimp [qG,qA,Seed.r,Seed.y] at iv ⊢; omega
 
 private theorem InitialNorthFacts.northInitiallyClear {s : Seed} {h : ℕ} {c : ℤ} {p q v : Point}
-    (age : 3 ≤ s.r) (inside : northInterior s c v)
+    (age : 3 ≤ s.r) (inside : qU s c v)
     (x : v.1=p.1 ∨ v.1=q.1) (y : v.2=p.2 ∨ v.2=q.2)
     (old : mkEdge p q∈(run (oneSide h c) (2*s.r-2)).edges) : False := by
   have east:=inside.2.1
-  have xy:=northInteriorBounds inside
+  have xy:=za inside
   have dist:=historyUnit old
-  rcases mk_cases p q with ab|ab <;> rw [ab] at dist <;> dsimp [Adjacent] at dist
+  rcases mk_cases p q with ab|ab <;> rw [ab] at dist <;> dsimp [qC] at dist
   all_goals
-    have alt:=oldSegment old
-    unfold onLip siteBound at alt; omega
+    have alt:=zk old
+    unfold onLip qS at alt; omega
 
 private theorem InitialNorthFacts.quietStart {s : Seed} {h : ℕ} {c : ℤ} {p : Point}
-    (age : 3 ≤ s.r) (inside : northInterior s c p) :
+    (age : 3 ≤ s.r) (inside : qU s c p) :
     p∉vertices (run (oneSide h c) (2*s.r-2)).edges := by
-  have bd:=northInteriorBounds inside
+  have bd:=za inside
   exact topVacant (by omega) inside.2.1 (by omega)
 
-private theorem InitialNorthFacts.localNotWall {s : Seed} {c : ℤ} {p : Point} (inside : northInterior s c p) :
-    p∉vertices ((northFrame s).script (northChild s c)).walls := by
-  let g:=northFrame s
+private theorem InitialNorthFacts.localNotWall {s : Seed} {c : ℤ} {p : Point} (inside : qU s c p) :
+    p∉vertices ((qI         s).script (qL         s c)).walls := by
+  let g:=qI s
   let a:=g.inverse p
   have round : g.point a=p := g.point_inverse _
   intro on
@@ -6929,16 +6929,16 @@ private theorem InitialNorthFacts.localNotWall {s : Seed} {c : ℤ} {p : Point} 
   obtain ⟨e,he,ends⟩:=Finset.mem_biUnion.mp on
   obtain ⟨v,w,eq,rv,rw',_⟩:=sideWallEvidence s he
   rw [←eq] at ends
-  have iv : sideInside (2*s.H) a := inside.1
+  have iv : qG (2*s.H) a := inside.1
   rcases mk_cases v w with eq|eq <;> rw [eq] at ends <;>
     simp only [Finset.mem_insert,Finset.mem_singleton] at ends <;>
-    rcases ends with rfl|rfl <;> dsimp [sideInside,sideVertex] at iv rv rw' <;> omega
+    rcases ends with rfl|rfl <;> dsimp [qG,qZ] at iv rv rw' <;> omega
 
 /-- At the addressed start tick, both compared runs have empty
 watched history and no internal live records. -/
 theorem northInitial (s : Seed) (h : ℕ) (c : ℤ) (age : 3 ≤ s.r) :
-    Fits (northInterior s c) (northWatched s c)
-      (run (oneSide h c) (2*s.r-2)) (initial ((northFrame s).script (northChild s c))) := by
+    Fits (qU s c) (qg s c)
+      (run (oneSide h c) (2*s.r-2)) (initial ((qI         s).script (qL         s c))) := by
   constructor
   · intro e tr
     have new : e∉(run (oneSide h c) (2*s.r-2)).edges := by
@@ -6954,15 +6954,15 @@ theorem northInitial (s : Seed) (h : ℕ) (c : ℤ) (age : 3 ≤ s.r) :
           rcases mk_cases (e.1.1,e.2.2) (e.2.1,e.1.2) with sq|sq <;> rw [sq] at v <;>
             first | exact northInitiallyClear (p:=e.1) (q:=e.2) age v (Or.inl rfl) (Or.inr rfl) base
                   | exact northInitiallyClear (p:=e.1) (q:=e.2) age v (Or.inr rfl) (Or.inl rfl) base
-    change _ ↔ e∈((northFrame s).script (northChild s c)).walls
+    change _ ↔ e∈((qI s).script (qL s c)).walls
     exact iff_of_false new tr.2.1
   · intro p inside
     exact iff_of_false (quietStart age inside) (localNotWall inside)
   · intro p u inside
     have clear := quietStart (h:=h) age inside
     have left : (p,u)∉(run (oneSide h c) (2*s.r-2)).live := fun hl=>clear (liveOld (s:=oneSide h c) rfl hl)
-    have right : (p,u)∉(initial ((northFrame s).script (northChild s c))).live := by
-      simp [initial,Frame.script,Frame.records,northChild,withCuts]
+    have right : (p,u)∉(initial ((qI         s).script (qL         s c))).live := by
+      simp [initial,Frame.script,Frame.records,qL,qQ]
     exact iff_of_false left right
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -6976,53 +6976,53 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 /-- The turn of a leading north tip in the child's swapped coordinates.
 At odd local X it either advances toward the next row or makes one
 horizontal physical move along the present row. -/
-def northTravel (p q : Point) : Prop :=
+def xH (p q : Point) : Prop :=
   if p.1%2=0 then q.1=p.1+1 ∧ (q.2=p.2-1 ∨ q.2=p.2+1)
   else (q.1=p.1+1 ∧ q.2=p.2) ∨ (q.1=p.1 ∧ (q.2=p.2-1 ∨ q.2=p.2+1))
 
 theorem northRimTravel (s : Seed) {h t : ℕ} {c : ℤ} {p q u : Point}
     (base : 5<c) (age : 3 ≤ s.r) (big : 2 ≤ s.H)
-    (wall : sideVertex (2*s.H) p) (right : 1<(northPlace s p).1)
-    (cap : (northPlace s p).1+(northPlace s p).2<c) (reach : (northPlace s p).2≤2*(h:ℤ)-2)
-    (hl : (northPlace s p,u)∈(run (oneSide h c) t).live)
-    (br : northPlace s q-northPlace s p∈branchDirs ((northPlace s p).1-u.1,(northPlace s p).2-u.2)) :
-    northTravel p q ∧ (t:ℤ)=2*(s.r:ℤ)-2+p.1 := by
+    (wall : qZ (2*s.H) p) (right : 1<(qA s p).1)
+    (cap : (qA s p).1+(qA s p).2<c) (reach : (qA s p).2≤2*(h:ℤ)-2)
+    (hl : (qA s p,u)∈(run (oneSide h c) t).live)
+    (br : qA s q-qA s p∈branchDirs ((qA s p).1-u.1,(qA s p).2-u.2)) :
+    xH          p q ∧ (t:ℤ)=2*(s.r:ℤ)-2+p.1 := by
   obtain ⟨n,y,seen⟩:=northVertexBorn s base age big wall right cap reach
-  have tc:=northWallClock (a:=n) (by omega) seen hl
-  have top : (northPlace s p).2=(t:ℤ)-2 := by omega
-  have hy:=topDirection hl top
+  have tc:=zc             (a:=n) (by omega) seen hl
+  have top : (qA         s p).2=(t:ℤ)-2 := by omega
+  have hy:=ze hl top
   have old:=(allTips _ _ _ _ _ hl).2
-  have ts : (t:ℤ)=2*(s.r:ℤ)-2+p.1 := by dsimp [northPlace] at y; omega
+  have ts : (t:ℤ)=2*(s.r:ℤ)-2+p.1 := by dsimp [qA] at y; omega
   refine ⟨?_,ts⟩
-  dsimp [northPlace] at hy old br
+  dsimp [qA] at hy old br
   by_cases ev : p.1%2=0
   · have even : t%2=0 := by omega
     rw [heading,if_pos even] at old
     have hz : 1+s.y+p.2-u.1=0 := by omega
     simp only [branchDirs,hz,hy,decide_true,if_true,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at br
-    rw [northTravel,if_pos ev]; omega
+    rw [xH,if_pos ev]; omega
   · have odd : t%2≠0 := by omega
     rw [heading,if_neg odd] at old
     have nz : 1+s.y+p.2-u.1≠0 := by omega
     simp only [branchDirs,nz,hy,if_false,one_ne_zero,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at br
-    rw [northTravel,if_neg ev]; omega
+    rw [xH,if_neg ev]; omega
 
 /-- Apart from the local x=1 rear contacts, the only geometric entry
 into a north chamber from a maximal-row source is its canonical nozzle. -/
-theorem northGeometricInlet {H : ℕ} {p q : Point} (wall : sideVertex (2*H) p)
-    (inside : sideInside (2*H) q) (move : northTravel p q) :
-    p.1=1 ∨ (p,q)∈axialJets H (p.1+1).toNat := by
+theorem northGeometricInlet {H : ℕ} {p q : Point} (wall : qZ (2*H) p)
+    (inside : qG (2*H) q) (move : xH p q) :
+    p.1=1 ∨ (p,q)∈qH        H (p.1+1).toNat := by
   by_cases one : p.1=1
   · exact Or.inl one
   right
   rcases p with ⟨x,y⟩; rcases q with ⟨X,Y⟩
-  dsimp only [sideVertex,sideInside,Prod.fst,Prod.snd] at wall inside
+  dsimp only [qZ,qG,Prod.fst,Prod.snd] at wall inside
   have facts : 3≤x ∧ x+1≤2*(H:ℤ) ∧ x%2=1 ∧ X=x ∧
       ((y=(x-1)/2 ∧ Y=y+1) ∨ (y=2*(H:ℤ)-(x-1)/2 ∧ Y=y-1)) := by
-    unfold northTravel at move; dsimp at move one
+    unfold xH at move; dsimp at move one
     split at move <;> omega
   have tx : (((x+1).toNat:ℕ):ℤ)=x+1 := Int.toNat_of_nonneg (by omega)
-  unfold axialJets
+  unfold qH
   rw [if_pos ⟨by omega,by omega,by omega⟩]
   simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq]
   rcases facts.2.2.2.2 with lower|upper
@@ -7041,14 +7041,14 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 two distinct tips and is never live at any clock of the parent process. -/
 theorem northRearQuiet (s : Seed) {h : ℕ} {c y : ℤ} (base : 5<c) (age : 3 ≤ s.r)
     (big : 2 ≤ s.H) (size : s.r-1≤h) (lo : 0<y) (hi : y<2*s.H) (even : y%2=0)
-    (right : 1<(northPlace s (1,y)).1) (cap : (northPlace s (1,y)).1+(northPlace s (1,y)).2<c)
-    (t : ℕ) (u : Point) : (northPlace s (1,y),u)∉(run (oneSide h c) t).live := by
-  let p:=northPlace s (1,y)
+    (right : 1<(qA s (1,y)).1) (cap : (qA s (1,y)).1+(qA s (1,y)).2<c)
+    (t : ℕ) (u : Point) : (qA         s (1,y),u)∉(run (oneSide h c) t).live := by
+  let p:=qA s (1,y)
   intro record
   obtain ⟨n,yn,seen⟩:=northRearSeen (h:=h) s base age big size (p:=(1,y))
     (by dsimp; omega) right cap
-  have tclock:=northWallClock (p:=p) (a:=n) (by dsimp [p]; omega) seen record
-  have tm : t=2*s.r-1 := by dsimp [northPlace] at yn; omega
+  have tclock:=zc             (p:=p) (a:=n) (by dsimp [p]; omega) seen record
+  have tm : t=2*s.r-1 := by dsimp [qA] at yn; omega
   have row : pascal s.r (s.y+y)=0 := by
     have left:=rearLives s (y-1) (by omega) (by omega) (by omega)
     have right':=rearLives s (y+1) (by omega) (by omega) (by omega)
@@ -7061,13 +7061,13 @@ theorem northRearQuiet (s : Seed) {h : ℕ} {c y : ℤ} (base : 5<c) (age : 3 �
   have ni : n0+3=s.r := by dsimp [n0]; omega
   have time : 4+2*n0+1=t := by omega
   have pos : 1<p.1 := right
-  have clip : p.1+3+2*(n0:ℤ)<c := by dsimp [p,northPlace] at cap ⊢; omega
-  have form:=northOddSigned (h:=h) (by omega) base n0 (by omega) p.1 pos clip
-  rw [time,ni,show p.1-1=s.y+y by dsimp [p,northPlace]; omega,row] at form
-  have pe : northSite t p.1=p := by
-    apply Prod.ext <;> dsimp [northSite,p,northPlace] <;> omega
-  have hit : northSite t p.1∈points (run (oneSide h c) t) := by rw [pe]; exact point_mem.mpr ⟨u,record⟩
-  rw [northBit,if_pos hit] at form
+  have clip : p.1+3+2*(n0:ℤ)<c := by dsimp [p,qA] at cap ⊢; omega
+  have form:=zW             (h:=h) (by omega) base n0 (by omega) p.1 pos clip
+  rw [time,ni,show p.1-1=s.y+y by dsimp [p,qA]; omega,row] at form
+  have pe : qK        t p.1=p := by
+    apply Prod.ext <;> dsimp [qK,p,qA] <;> omega
+  have hit : qK        t p.1∈points (run (oneSide h c) t) := by rw [pe]; exact qY.mpr ⟨u,record⟩
+  rw [zK,if_pos hit] at form
   exact one_ne_zero form
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -7092,24 +7092,24 @@ private theorem NorthNozzleOnlyFacts.centerZero (n : ℕ) : pascal (n+1) 0=0 := 
   rw [sym,←two_mul,show (2:ZMod 2)=0 by decide,zero_mul]
 
 theorem uniqueOrigin {s : Script} {earlier added : Finset Edge} {p u v : Point}
-    (left : (p,u)∈arrivals s earlier added) (right : (p,v)∈arrivals s earlier added) : u=v := by
-  obtain ⟨_,_,one,m⟩:=memArrivals.mp left
-  obtain ⟨_,_,_,m'⟩:=memArrivals.mp right
+    (left : (p,u)∈qd       s earlier added) (right : (p,v)∈qd       s earlier added) : u=v := by
+  obtain ⟨_,_,one,m⟩:=qF.mp left
+  obtain ⟨_,_,_,m'⟩:=qF.mp right
   obtain ⟨w,eq⟩:=Finset.card_eq_one.mp one
   rw [eq,Finset.mem_singleton] at m m'; exact m.trans m'.symm
 
 private theorem NorthNozzleOnlyFacts.noRearLaunch (s : Seed) {h t : ℕ} {c y : ℤ} {q u : Point}
     (base : 5<c) (age : 3 ≤ s.r) (big : 2 ≤ s.H) (lim : s.r-1≤h)
     (yl : 0≤y) (yu : y≤2*s.H) (even : y%2=0)
-    (inside : sideInside (2*s.H) q)
-    (right : 1<(northPlace s (1,y)).1) (cap : (northPlace s (1,y)).1+(northPlace s (1,y)).2<c)
-    (hot : (northPlace s (1,y),u)∈(run (oneSide h c) t).live)
-    (branch : northPlace s q-northPlace s (1,y)∈branchDirs ((northPlace s (1,y)).1-u.1,(northPlace s (1,y)).2-u.2)) : False := by
+    (inside : qG (2*s.H) q)
+    (right : 1<(qA s (1,y)).1) (cap : (qA s (1,y)).1+(qA s (1,y)).2<c)
+    (hot : (qA s (1,y),u)∈(run (oneSide h c) t).live)
+    (branch : qA         s q-qA         s (1,y)∈branchDirs ((qA         s (1,y)).1-u.1,(qA         s (1,y)).2-u.2)) : False := by
   by_cases mid : 0<y ∧ y<2*s.H
   · exact northRearQuiet s base age big lim mid.1 mid.2 even right cap t u hot
   have ends : y=0 ∨ y=2*s.H := by omega
   let dx : ℤ:=if y=0 then -1 else 1
-  let x:=(northPlace s (1,y)).1
+  let x:=(qA s (1,y)).1
   let prior:=x-dx
   have unit : dx=1 ∨ dx= -1 := by dsimp [dx]; split <;> simp_all
   have now:=lipRows s 0 (by omega)
@@ -7117,10 +7117,10 @@ private theorem NorthNozzleOnlyFacts.noRearLaunch (s : Seed) {h t : ℕ} {c y : 
     (by dsimp [dx]; split <;> omega)
   have num : pascal s.r (x-1)≠0 := by
     rcases ends with v|v
-    · convert now.1 using 2 <;> dsimp [x,northPlace] <;> omega
-    · convert now.2 using 2 <;> dsimp [x,northPlace] <;> omega
+    · convert now.1 using 2 <;> dsimp [x,qA] <;> omega
+    · convert now.2 using 2 <;> dsimp [x,qA] <;> omega
   have previous : pascal (s.r-1) (x-dx-1)≠0 := by
-    rwa [show x-dx-1=s.y+(y-dx) by dsimp [x,northPlace]; omega]
+    rwa [show x-dx-1=s.y+(y-dx) by dsimp [x,qA]; omega]
   have off : x-dx-1≠0 := by
     intro eq; rw [eq] at previous
     have z:=centerZero (s.r-2)
@@ -7130,26 +7130,26 @@ private theorem NorthNozzleOnlyFacts.noRearLaunch (s : Seed) {h t : ℕ} {c y : 
   let n:=s.r-3
   have nr : n+3=s.r := by dsimp [n]; omega
   have nprev : n+2=s.r-1 := by omega
-  have cut : x+3+2*(n:ℤ)<c := by dsimp [x,northPlace,n] at cap ⊢; omega
+  have cut : x+3+2*(n:ℤ)<c := by dsimp [x,qA,n] at cap ⊢; omega
   have known:=northOddFrom (h:=h) (by omega) base n (by omega) x dx unit right (by omega)
     cut (by rwa [nr]) (by rwa [nprev])
   have seen:=northRearSeen (h:=h) s base age big lim (p:=(1,y)) (by dsimp; omega) right cap
   obtain ⟨j,jtime,jseen⟩:=seen
-  have time:=northWallClock (a:=j) (by omega) jseen hot
-  have time' : t=4+2*n+1 := by dsimp [northPlace] at jtime; omega
-  have pe : (x,3+2*(n:ℤ))=northPlace s (1,y) := by apply Prod.ext <;> dsimp [x,northPlace] <;> omega
+  have time:=zc             (a:=j) (by omega) jseen hot
+  have time' : t=4+2*n+1 := by dsimp [qA] at jtime; omega
+  have pe : (x,3+2*(n:ℤ))=qA         s (1,y) := by apply Prod.ext <;> dsimp [x,qA] <;> omega
   rw [pe] at known
   rw [time'] at hot
   have orig:=uniqueOrigin hot known
   rw [orig] at branch
-  have de : northPlace s q-northPlace s (1,y)=(q.2-y,q.1-1) := by
-    apply Prod.ext <;> dsimp [northPlace] <;> omega
-  have hx : (northPlace s (1,y)).1-(x-dx)=dx := by dsimp [x,northPlace]; omega
-  have hy : (northPlace s (1,y)).2-(2+2*(n:ℤ))=1 := by dsimp [northPlace]; omega
-  change northPlace s q-northPlace s (1,y)∈
-    branchDirs ((northPlace s (1,y)).1-(x-dx),(northPlace s (1,y)).2-(2+2*(n:ℤ))) at branch
+  have de : qA         s q-qA         s (1,y)=(q.2-y,q.1-1) := by
+    apply Prod.ext <;> dsimp [qA] <;> omega
+  have hx : (qA         s (1,y)).1-(x-dx)=dx := by dsimp [x,qA]; omega
+  have hy : (qA         s (1,y)).2-(2+2*(n:ℤ))=1 := by dsimp [qA]; omega
+  change qA s q-qA s (1,y)∈
+    branchDirs ((qA s (1,y)).1-(x-dx),(qA s (1,y)).2-(2+2*(n:ℤ))) at branch
   rw [de,hx,hy] at branch
-  dsimp [sideInside] at inside
+  dsimp [qG] at inside
   rcases ends with v|v
   · have mv : dx= -1 := by simp [dx,v]
     rw [mv] at branch; simp [branchDirs,Prod.ext_iff] at branch; omega
@@ -7161,28 +7161,28 @@ private theorem NorthNozzleOnlyFacts.noRearLaunch (s : Seed) {h t : ℕ} {c y : 
 child's two scripted inputs at the proper local installation time. -/
 theorem northOnlyScripted (s : Seed) {h t : ℕ} {c : ℤ} {p q u : Point}
     (base : 5<c) (age : 3 ≤ s.r) (big : 2 ≤ s.H)
-    (wall : sideVertex (2*s.H) p) (inside : sideInside (2*s.H) q) (right : 1<(northPlace s p).1)
-    (cap : (northPlace s p).1+(northPlace s p).2<c) (reach : (northPlace s p).2≤2*(h:ℤ)-2)
-    (hl : (northPlace s p,u)∈(run (oneSide h c) t).live)
-    (br : northPlace s q-northPlace s p∈branchDirs ((northPlace s p).1-u.1,(northPlace s p).2-u.2)) :
-    (p,q)∈axialJets s.H (t+1-(2*s.r-2)) := by
+    (wall : qZ (2*s.H) p) (inside : qG (2*s.H) q) (right : 1<(qA s p).1)
+    (cap : (qA s p).1+(qA s p).2<c) (reach : (qA s p).2≤2*(h:ℤ)-2)
+    (hl : (qA s p,u)∈(run (oneSide h c) t).live)
+    (br : qA s q-qA s p∈branchDirs ((qA s p).1-u.1,(qA s p).2-u.2)) :
+    (p,q)∈qH        s.H (t+1-(2*s.r-2)) := by
   obtain ⟨move,tm⟩:=northRimTravel s base age big wall right cap reach hl br
-  have nonneg : 0≤p.1 := by dsimp [sideVertex] at wall; omega
+  have nonneg : 0≤p.1 := by dsimp [qZ] at wall; omega
   have step : t+1-(2*s.r-2)=(p.1+1).toNat := by omega
   rw [step]
   rcases northGeometricInlet wall inside move with back|done
   · obtain ⟨x,y⟩:=p; change x=1 at back; subst x
-    have data : 0≤y ∧ y≤2*s.H ∧ y%2=0 := by dsimp [sideVertex] at wall; omega
-    exact False.elim (noRearLaunch s base age big (by dsimp [northPlace] at reach; omega)
+    have data : 0≤y ∧ y≤2*s.H ∧ y%2=0 := by dsimp [qZ] at wall; omega
+    exact False.elim (noRearLaunch s base age big (by dsimp [qA] at reach; omega)
       data.1 data.2.1 data.2.2 inside right cap hl br)
   · exact done
 
 /-- The outer vertical input is spatially separated from each strict
 north child; all of the latter's input is generated by live parent tips. -/
 theorem northJetMiss (s : Seed) {h t : ℕ} {c : ℤ} {p : Point} (age : 3 ≤ s.r)
-    (inside : sideInside (2*s.H) p) : northPlace s p∉vertices (oneJet h t c) := by
-  have bounds : (northPlace s p).1≤(s.r:ℤ) ∧ 2*(s.r:ℤ)-3≤(northPlace s p).2 := by
-    dsimp [northPlace,Seed.r,Seed.y,sideInside] at inside ⊢; omega
+    (inside : qG         (2*s.H) p) : qA         s p∉vertices (oneJet h t c) := by
+  have bounds : (qA         s p).1≤(s.r:ℤ) ∧ 2*(s.r:ℤ)-3≤(qA         s p).2 := by
+    dsimp [qA,Seed.r,Seed.y,qG] at inside ⊢; omega
   unfold oneJet
   split
   · intro seen
@@ -7220,7 +7220,7 @@ theorem northHorizontalOfferAt {h r : ℕ} {c x d : ℤ} (base : 5<c) (age : 3�
   have turn : (d,0)∈branchDirs (p.1-u.1,p.2-u.2) := by
     have yy : p.2-u.2=1 := by dsimp [p,u]; omega
     rcases unit with rfl|rfl <;> simp [p,u,yy,branchDirs]
-  have raw:=offeredTurn (s:=oneSide h c) (t:=2*r) old turn
+  have raw:=zy (s:=oneSide h c) (t:=2*r) old turn
   simpa [p] using raw
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -7237,30 +7237,30 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 at level c. The possible crossing wall starts strictly below that level
 because its source has the lower physical ordinate. -/
 theorem northEntryClosed (s : Seed) {h t : ℕ} {c : ℤ} {p q : Point}
-    (base : 5<c) (age : 3 ≤ s.r) (inside : sideInside (2*s.H) q) (adj : Adjacent p q)
-    (pr : 1<(northPlace s p).1) (qr : 1<(northPlace s q).1)
-    (pc : (northPlace s p).1+(northPlace s p).2≤c)
-    (qc : (northPlace s q).1+(northPlace s q).2≤c)
-    (ps : (northPlace s p).2≤2*(h:ℤ)-1) (qs : (northPlace s q).2≤2*(h:ℤ)-1)
-    (edge : mkEdge (northPlace s p) (northPlace s q)∈accepted (oneSide h c) (t+1) (run (oneSide h c) t)) :
-    sideInside (2*s.H) p ∨ sideVertex (2*s.H) p := by
-  by_cases inner : sideInside (2*s.H) p
+    (base : 5<c) (age : 3 ≤ s.r) (inside : qG (2*s.H) q) (adj : qC p q)
+    (pr : 1<(qA s p).1) (qr : 1<(qA s q).1)
+    (pc : (qA s p).1+(qA s p).2≤c)
+    (qc : (qA s q).1+(qA s q).2≤c)
+    (ps : (qA s p).2≤2*(h:ℤ)-1) (qs : (qA s q).2≤2*(h:ℤ)-1)
+    (edge : mkEdge (qA s p) (qA s q)∈qD (oneSide h c) (t+1) (run (oneSide h c) t)) :
+    qG         (2*s.H) p ∨ qZ         (2*s.H) p := by
+  by_cases inner : qG (2*s.H) p
   · exact Or.inl inner
   right; by_contra outside
   obtain ⟨xx,yy,seam⟩:=(sideBarrier (by omega) inside inner adj).resolve_left outside
-  have diag : isDiag (mkEdge (northPlace s p) (northPlace s q))=true := by
-    simp only [northPlace,diag_mk,Bool.and_eq_true,bne_iff_ne]; exact ⟨by omega,by omega⟩
+  have diag : isDiag (mkEdge (qA         s p) (qA         s q))=true := by
+    simp only [qA        ,diag_mk,Bool.and_eq_true,bne_iff_ne]; exact ⟨by omega,by omega⟩
   have ex (n : ℕ):=Oblique.noFuture (k:=n) edge diag
-  have order {a b : Point} (wall : sideDiagonal (2*s.H) a b) : a.1<b.1 := by
-    unfold sideDiagonal at wall; omega
+  have order {a b : Point} (wall : qV           (2*s.H) a b) : a.1<b.1 := by
+    unfold qV at wall; omega
   rcases seam with w|w
   · have o:=order w
-    obtain ⟨n,_,hit⟩:=northDiagonalBorn s base age w qr
-      (by dsimp [northPlace] at pc qc o ⊢; omega) qs
+    obtain ⟨n,_,hit⟩:=zT s base age w qr
+      (by dsimp [qA] at pc qc o ⊢; omega) qs
     apply @ex n; rw [opp_mk,mk_swap]; exact hit
   · have o:=order w
-    obtain ⟨n,_,hit⟩:=northDiagonalBorn s base age w pr
-      (by dsimp [northPlace] at pc qc o ⊢; omega) ps
+    obtain ⟨n,_,hit⟩:=zT s base age w pr
+      (by dsimp [qA] at pc qc o ⊢; omega) ps
     apply @ex n; rw [opp_mk]; exact hit
 
 private theorem NorthRankFacts.directMk {I M : Point→Prop} {p q : Point} :
@@ -7270,56 +7270,56 @@ private theorem NorthRankFacts.directMk {I M : Point→Prop} {p q : Point} :
 /-- Canonical tracked edges can include the opposite of an internal
 diagonal whose high endpoint lands at the cut. Every endpoint is still
 strictly to the right of the original terminal back. -/
-theorem northWatchRange {s : Seed} {c : ℤ} {p q : Point}
-    (near : Adjacent p q) (watch : northWatched s c (mkEdge p q)) :
+theorem zt {s : Seed} {c : ℤ} {p q : Point}
+    (near : qC p q) (watch : qg s c (mkEdge p q)) :
     1<p.1 ∧ 1<q.1 ∧ p.1+p.2≤c ∧ q.1+q.2≤c := by
   rcases watch.2.2 with direct|⟨_,opp⟩
   · obtain ⟨a,b,_⟩:=directMk.mp direct
-    dsimp [admittedNorth] at a b
+    dsimp [zM] at a b
     omega
   · rw [opp_mk] at opp
     obtain ⟨a,b,_⟩:=directMk.mp opp
-    dsimp [admittedNorth,Adjacent] at a b near
+    dsimp [zM,qC] at a b near
     omega
 
-private theorem NorthRankFacts.northFixed {s : Seed} {c : ℤ} {a b : Point} (w : sideDiagonal (2*s.H) a b) :
-    mkEdge (northPlace s a) (northPlace s b)∈((northFrame s).script (northChild s c)).walls := by
-  change _∈(northFrame s).edges (axial s.H).walls
+private theorem NorthRankFacts.northFixed {s : Seed} {c : ℤ} {a b : Point} (w : qV (2*s.H) a b) :
+    mkEdge (qA         s a) (qA         s b)∈((qI         s).script (qL         s c)).walls := by
+  change _∈(qI s).edges (axial s.H).walls
   rw [←northAt,←northAt,←Frame.edge_mk]
   exact Finset.mem_image_of_mem _ (sideWallDiag w)
 
 /-- The shadow class contributes no edges wholly outside the geometric
 north chamber: if both endpoints were exterior the tracked edge would
 already be one of the child's canonical walls. -/
-theorem northWatchInside {s : Seed} {c : ℤ} {p q : Point}
-    (near : Adjacent p q) (watch : northWatched s c (mkEdge (northPlace s p) (northPlace s q))) :
-    sideInside (2*s.H) p ∨ sideInside (2*s.H) q := by
+theorem zq {s : Seed} {c : ℤ} {p q : Point}
+    (near : qC p q) (watch : qg s c (mkEdge (qA s p) (qA s q))) :
+    qG         (2*s.H) p ∨ qG         (2*s.H) q := by
   rcases watch.2.2 with direct|⟨diag,shadow⟩
   · rcases (directMk.mp direct).2.2 with left|right
-    · exact Or.inl (insideAt.mp left).1
-    · exact Or.inr (insideAt.mp right).1
+    · exact Or.inl (zh.mp left).1
+    · exact Or.inr (zh.mp right).1
   · rw [opp_mk] at shadow
-    have ep : ((northPlace s p).1,(northPlace s q).2)=northPlace s (q.1,p.2) := rfl
-    have eq : ((northPlace s q).1,(northPlace s p).2)=northPlace s (p.1,q.2) := rfl
+    have ep : ((qA s p).1,(qA s q).2)=qA s (q.1,p.2) := rfl
+    have eq : ((qA s q).1,(qA s p).2)=qA s (p.1,q.2) := rfl
     rw [ep,eq] at shadow
     have xx : p.1≠q.1 ∧ p.2≠q.2 := by
-      simp [northPlace,diag_mk] at diag; omega
+      simp [qA,diag_mk] at diag; omega
     rcases (directMk.mp shadow).2.2 with a|b
-    · have do':=sideOtherCorners (M:=2*s.H) (by omega) (insideAt.mp a).1
-        (show Adjacent (p.1,q.2) (q.1,p.2) by dsimp [Adjacent] at near ⊢; omega)
+    · have do':=sideOtherCorners (M:=2*s.H) (by omega) (zh.mp a).1
+        (show qC       (p.1,q.2) (q.1,p.2) by dsimp [qC] at near ⊢; omega)
         (by dsimp; omega) (by dsimp; omega)
-      change sideInside (2*s.H) p ∨ sideInside (2*s.H) q ∨
-        sideDiagonal (2*s.H) p q ∨ sideDiagonal (2*s.H) q p at do'
+      change qG (2*s.H) p ∨ qG (2*s.H) q ∨
+        qV           (2*s.H) p q ∨ qV           (2*s.H) q p at do'
       rcases do' with yes|yes|w|w
       · exact Or.inl yes
       · exact Or.inr yes
       · exact False.elim (watch.2.1 (northFixed w))
       · exact False.elim (watch.2.1 (mk_swap _ _ ▸ northFixed w))
-    · have do':=sideOtherCorners (M:=2*s.H) (by omega) (insideAt.mp b).1
-        (show Adjacent (q.1,p.2) (p.1,q.2) by dsimp [Adjacent] at near ⊢; omega)
+    · have do':=sideOtherCorners (M:=2*s.H) (by omega) (zh.mp b).1
+        (show qC       (q.1,p.2) (p.1,q.2) by dsimp [qC] at near ⊢; omega)
         (by dsimp; omega) (by dsimp; omega)
-      change sideInside (2*s.H) q ∨ sideInside (2*s.H) p ∨
-        sideDiagonal (2*s.H) q p ∨ sideDiagonal (2*s.H) p q at do'
+      change qG (2*s.H) q ∨ qG (2*s.H) p ∨
+        qV           (2*s.H) q p ∨ qV           (2*s.H) p q at do'
       rcases do' with yes|yes|w|w
       · exact Or.inr yes
       · exact Or.inl yes
@@ -7337,81 +7337,81 @@ end NorthSourcesFacts
 open NorthSourcesFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 
-theorem northOffWall {s : Seed} {c : ℤ} {e : Edge} {p : Point} (inside : northInterior s c p)
-    (tip : touches e p) : e∉((northFrame s).script (northChild s c)).walls := by
+theorem northOffWall {s : Seed} {c : ℤ} {e : Edge} {p : Point} (inside : qU s c p)
+    (tip : touches e p) : e∉((qI         s).script (qL         s c)).walls := by
   intro wall
   obtain ⟨f,w,eq⟩:=Finset.mem_image.mp wall
   obtain ⟨a,b,repr,ra,rb,_⟩:=sideWallEvidence s w
   rw [←repr,Frame.edge_mk,northAt,northAt] at eq
   rw [←eq] at tip
-  rcases mk_cases (northPlace s a) (northPlace s b) with v|v <;> rw [v] at tip <;>
+  rcases mk_cases (qA s a) (qA s b) with v|v <;> rw [v] at tip <;>
     rcases tip with z|z
   all_goals
     rw [←z] at inside
-    have v:=(insideAt.mp inside).1
-    dsimp [sideInside,sideVertex] at v ra rb; omega
+    have v:=(zh.mp inside).1
+    dsimp [qG,qZ] at v ra rb; omega
 
 private theorem NorthSourcesFacts.mkTouches {a b p : Point} (v : touches (mkEdge a b) p) : a=p ∨ b=p := by
   rcases mk_cases a b with t|t <;> rw [t] at v <;> dsimp [touches] at v <;> tauto
 
 theorem frameLocalPoint {s : Seed} {c : ℤ} {t : ℕ} {p u : Point}
-    (live : (p,u)∈(run ((northFrame s).script (northChild s c)) t).live) : northInterior s c p := by
-  let g:=northFrame s
-  obtain ⟨a,pa⟩ : ∃a,northPlace s a=p := ⟨g.inverse p,g.point_inverse _⟩
-  obtain ⟨b,ub⟩ : ∃b,northPlace s b=u := ⟨g.inverse u,g.point_inverse _⟩
+    (live : (p,u)∈(run ((qI         s).script (qL         s c)) t).live) : qU            s c p := by
+  let g:=qI s
+  obtain ⟨a,pa⟩ : ∃a,qA s a=p := ⟨g.inverse p,g.point_inverse _⟩
+  obtain ⟨b,ub⟩ : ∃b,qA s b=u := ⟨g.inverse u,g.point_inverse _⟩
   rw [←pa,←ub] at live
   obtain ⟨inn,mask⟩:=northLocalSource s c t live
-  rw [←pa]; exact insideAt.mpr ⟨inn,of_decide_eq_true mask⟩
+  rw [←pa]; exact zh.mpr ⟨inn,of_decide_eq_true mask⟩
 
 theorem northLocalize {s : Seed} {c : ℤ} {t : ℕ} {e : Edge}
-    (raw : e∈offers ((northFrame s).script (northChild s c)) (t+1)
-      (run ((northFrame s).script (northChild s c)) t)) :
-    e∈((northFrame s).script (northChild s c)).jetsAt (t+1) ∨
-    fromInside (northInterior s c) (run ((northFrame s).script (northChild s c)) t) e := by
+    (raw : e∈offers ((qI s).script (qL s c)) (t+1)
+      (run ((qI s).script (qL s c)) t)) :
+    e∈((qI s).script (qL s c)).jetsAt (t+1) ∨
+    ql         (qU            s c) (run ((qI         s).script (qL         s c)) t) e := by
   rcases Finset.mem_union.mp raw with br|jet
   · obtain ⟨⟨p,u⟩,hl,hb⟩:=Finset.mem_biUnion.mp br
     exact Or.inr ⟨p,u,frameLocalPoint hl,hl,hb⟩
   · exact Or.inl jet
 
 theorem northLocalWatch {s : Seed} {c : ℤ} {t : ℕ} {e : Edge} {p : Point}
-    (inside : northInterior s c p) (new : p∉vertices (run ((northFrame s).script (northChild s c)) t).edges)
-    (add : e∈accepted ((northFrame s).script (northChild s c)) (t+1) (run ((northFrame s).script (northChild s c)) t))
-    (whereAt : touches e p) : northWatched s c e := by
-  let g:=northFrame s
-  let sc:=northChild s c
+    (inside : qU s c p) (new : p∉vertices (run ((qI s).script (qL s c)) t).edges)
+    (add : e∈qD ((qI s).script (qL s c)) (t+1) (run ((qI s).script (qL s c)) t))
+    (whereAt : touches e p) : qg           s c e := by
+  let g:=qI s
+  let sc:=qL s c
   obtain ⟨a,b,repr,old,m⟩ : ∃a b,mkEdge a b=e ∧
-      a∈vertices (run (g.script sc) t).edges ∧ admittedNorth c a := by
+      a∈vertices (run (g.script sc) t).edges ∧ zM            c a := by
     rcases Finset.mem_union.mp (Finset.mem_filter.mp (Finset.mem_filter.mp add).1).1 with raw|jet
     · obtain ⟨⟨a,u⟩,hot,hb⟩:=Finset.mem_biUnion.mp raw
       obtain ⟨dir,_,eq⟩:=Finset.mem_image.mp hb
       refine ⟨_,_,eq,liveOld (s:=g.script sc) ?_ hot,(frameLocalPoint hot).2⟩
-      simp [g,sc,Frame.script,Frame.records,northChild,withCuts]
+      simp [g,sc,Frame.script,Frame.records,qL,qQ]
     · obtain ⟨f,pre,eq⟩:=Finset.mem_image.mp jet
       obtain ⟨⟨a,b⟩,both,fe⟩:=Finset.mem_image.mp pre
       obtain ⟨jet,mask⟩:=Finset.mem_filter.mp both
-      have rim : sideVertex (2*s.H) a := by
-        change (a,b)∈axialJets s.H (t+1) at jet
-        unfold axialJets at jet
+      have rim : qZ         (2*s.H) a := by
+        change (a,b)∈qH s.H (t+1) at jet
+        unfold qH at jet
         split at jet
         · simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at jet
-          rcases jet with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [sideVertex] <;> omega
+          rcases jet with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [qZ] <;> omega
         · simp at jet
       change mkEdge a b=f at fe
       rw [←fe,Frame.edge_mk] at eq
       refine ⟨_,_,eq,?_,?_⟩
       swap
-      · change northMask s c a=true at mask
-        exact (of_decide_eq_true mask : 1<(northPlace s a).1 ∧ (northPlace s a).1+(northPlace s a).2<c)
+      · change zJ s c a=true at mask
+        exact (of_decide_eq_true mask : 1<(qA s a).1 ∧ (qA s a).1+(qA s a).2<c)
       have wall := (g.vertex (axial s.H).walls a).mpr (sideStaticSite (by dsimp [Seed.H]; positivity) rim)
       obtain ⟨ed,atW,site⟩:=Finset.mem_biUnion.mp wall
-      exact Finset.mem_biUnion.mpr ⟨ed,wallsRemain (g.script sc) t atW,site⟩
+      exact Finset.mem_biUnion.mpr ⟨ed,qx (g.script sc) t atW,site⟩
   rw [←repr] at whereAt
   have atP : b=p := by
     rcases mkTouches whereAt with hit|hit
     · exact False.elim (new (hit ▸ old))
     · exact hit
-  have source : admittedNorth c a := m
-  have dest : admittedNorth c b := atP ▸ inside.2
+  have source : zM c a := m
+  have dest : zM c b := atP ▸ inside.2
   rw [←repr]
   apply watchArrival inside whereAt (canon_mk _ _) (northOffWall inside whereAt)
   rcases mk_cases a b with v|v <;> rw [v]
@@ -7420,13 +7420,13 @@ theorem northLocalWatch {s : Seed} {c : ℤ} {t : ℕ} {e : Edge} {p : Point}
 
 theorem northParentWatch {s : Seed} {h t : ℕ} {c : ℤ} {e : Edge} {p : Point}
     (base : 5<c) (size : 2≤h) (stop : t≤2*h)
-    (inside : northInterior s c p) (new : p∉vertices (run (oneSide h c) t).edges)
-    (add : e∈accepted (oneSide h c) (t+1) (run (oneSide h c) t))
-    (whereAt : touches e p) : northWatched s c e := by
-  have make (a b : Point) (repr : mkEdge a b=e) (src : admittedNorth c a) (target : b=p) :
-      northWatched s c e := by
+    (inside : qU s c p) (new : p∉vertices (run (oneSide h c) t).edges)
+    (add : e∈qD (oneSide h c) (t+1) (run (oneSide h c) t))
+    (whereAt : touches e p) : qg           s c e := by
+  have make (a b : Point) (repr : mkEdge a b=e) (src : zM c a) (target : b=p) :
+      qg           s c e := by
     apply watchArrival inside whereAt (repr ▸ canon_mk _ _) (northOffWall inside whereAt)
-    have dst : admittedNorth c b := target ▸ inside.2
+    have dst : zM c b := target ▸ inside.2
     rw [←repr];rcases mk_cases a b with v|v <;> rw [v]
     · exact ⟨src,dst⟩
     · exact ⟨dst,src⟩
@@ -7441,8 +7441,8 @@ theorem northParentWatch {s : Seed} {h t : ℕ} {c : ℤ} {e : Edge} {p : Point}
     have target:=touch a (a+b) repr (liveOld rfl live)
     have next : 1<a.1+b.1 := by have x:=inside.2.1; rw [←target] at x; exact x
     have span : t<2*2^(t+1) := by have u:=Nat.lt_two_pow_self (n:=t+1); omega
-    have status:=twoGasketCensusLoose h (t+1) c size base t span stop a u live
-    apply make a (a+b) repr ⟨?_,liveInsideCap live⟩ target
+    have status:=zI h (t+1) c size base t span stop a u live
+    apply make a (a+b) repr ⟨?_,qR live⟩ target
     rcases status with ⟨i,_,pos,fromR⟩|west
     · obtain ⟨bx,by'⟩:=b
       rw [pos] at dir next
@@ -7457,7 +7457,7 @@ theorem northParentWatch {s : Seed} {h t : ℕ} {c : ℤ} {e : Edge} {p : Point}
       have eq:=(Finset.mem_singleton.mp jet).symm
       have orig:=jetSource (c:=c) test.1 test.2.1
       obtain ⟨f,wall,inc⟩:=Finset.mem_biUnion.mp orig
-      have old : ((↑(t+1:ℕ):ℤ)-1,(↑(t+1:ℕ):ℤ)/2-1)∈vertices (run (oneSide h c) t).edges := Finset.mem_biUnion.mpr ⟨f,wallsRemain (oneSide h c) t wall,inc⟩
+      have old : ((↑(t+1:ℕ):ℤ)-1,(↑(t+1:ℕ):ℤ)/2-1)∈vertices (run (oneSide h c) t).edges := Finset.mem_biUnion.mpr ⟨f,qx (oneSide h c) t wall,inc⟩
       apply make _ _ eq ⟨by dsimp; omega,test.2.2.2⟩ (touch _ _ eq old)
     · simp at jet
 
@@ -7475,7 +7475,7 @@ from the smaller x-coordinate. The horizontal roof intervals disappear
 under this premise. -/
 theorem axialWallShape {h : ℕ} {e : Edge}
     (wall : e∈(axial h).walls) (dg : isDiag e=true) :
-    ∃ a b, mkEdge a b=e ∧ sideDiagonal (2*h) a b := by
+    ∃ a b, mkEdge a b=e ∧ qV           (2*h) a b := by
   rcases Finset.mem_union.mp wall with back|roof
   · obtain ⟨i,lo,side⟩:=Finset.mem_biUnion.mp back
     have bound:=Finset.mem_range.mp lo
@@ -7486,7 +7486,7 @@ theorem axialWallShape {h : ℕ} {e : Edge}
   · obtain ⟨i,lo,side⟩:=Finset.mem_biUnion.mp roof
     have bound:=Finset.mem_range.mp lo
     have on (upper : Bool) (id : e=mkEdge (sideLip h upper i) (sideLip h upper (i+1))) :
-        ∃ a b, mkEdge a b=e ∧ sideDiagonal (2*h) a b := by
+        ∃ a b, mkEdge a b=e ∧ qV           (2*h) a b := by
       refine ⟨_,_,id.symm,Or.inr ?_⟩
       rw [id,diag_mk,Bool.and_eq_true,bne_iff_ne,bne_iff_ne] at dg
       cases upper <;> dsimp [sideLip] at dg ⊢ <;> omega
@@ -7504,31 +7504,31 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 
 theorem northNoWallCross (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge}
     (base : 5<c) (age : 3 ≤ s.r) (limit : t≤2*h)
-    (watch : northWatched s c e)
-    (add : e∈accepted (oneSide h c) (t+1) (run (oneSide h c) t)) (dia : isDiag e=true) :
-    oppDiag e∉((northFrame s).script (northChild s c)).walls := by
+    (watch : qg s c e)
+    (add : e∈qD (oneSide h c) (t+1) (run (oneSide h c) t)) (dia : isDiag e=true) :
+    oppDiag e∉((qI         s).script (qL         s c)).walls := by
   intro hit
   obtain ⟨f,hf,img⟩:=Finset.mem_image.mp hit
   have dg : isDiag f=true := by
-    rw [←(northFrame s).edge_diag f,img]; exact opposite_is_diagonal dia
+    rw [←(qI s).edge_diag f,img]; exact opposite_is_diagonal dia
   obtain ⟨a,b,loc,se⟩:=Oblique.axialWallShape hf dg
   rw [←loc,Frame.edge_mk,northAt,northAt] at img
-  let P:=northPlace s a
-  let Q:=northPlace s b
-  have oriented : P.2<Q.2 := by dsimp [P,Q,northPlace]; unfold sideDiagonal at se; omega
+  let P:=qA s a
+  let Q:=qA s b
+  have oriented : P.2<Q.2 := by dsimp [P,Q,qA]; unfold qV at se; omega
   have corners : mkEdge (e.1.1,e.2.2) (e.2.1,e.1.2)=oppDiag e := rfl
-  have near : Adjacent e.1 e.2 := by
-    have u:=(currentEdges (allTips h c t) add).2.2
-    unfold heading at u; unfold Adjacent; split at u <;> omega
-  have box:=northWatchRange near (show northWatched s c (mkEdge e.1 e.2) from watch.1.symm ▸ watch)
-  have h1:=(currentEdges (allTips h c t) add).1.2.1
-  have h2:=(currentEdges (allTips h c t) add).2.1.2.1
+  have near : qC       e.1 e.2 := by
+    have u:=(zA (allTips h c t) add).2.2
+    unfold heading at u; unfold qC; split at u <;> omega
+  have box:=zt near (show qg s c (mkEdge e.1 e.2) from watch.1.symm ▸ watch)
+  have h1:=(zA (allTips h c t) add).1.2.1
+  have h2:=(zA (allTips h c t) add).2.1.2.1
   have whereAt : 1<P.1 ∧ P.1+P.2<c ∧ Q.2≤2*(h:ℤ)-1 := by
     rcases in_mk_edge (img.trans corners.symm) with ⟨u,v⟩|⟨u,v⟩
     all_goals change P=_ at u; change Q=_ at v; rw [u,v] at oriented ⊢; dsimp at oriented ⊢; omega
-  obtain ⟨n,_,wall⟩:=northDiagonalBorn s base age se whereAt.1 whereAt.2.1 whereAt.2.2
+  obtain ⟨n,_,wall⟩:=zT s base age se whereAt.1 whereAt.2.1 whereAt.2.2
   rw [img] at wall
-  have good : mkEdge e.1 e.2∈accepted (oneSide h c) (t+1) (run (oneSide h c) t) := by rwa [watch.1]
+  have good : mkEdge e.1 e.2∈qD       (oneSide h c) (t+1) (run (oneSide h c) t) := by rwa [watch.1]
   exact Oblique.noFuture (k:=n) good (by rwa [watch.1]) (by rwa [watch.1])
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -7543,74 +7543,74 @@ open NorthEnterFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 
 private theorem NorthEnterFacts.toPlacedJet {s : Seed} {c : ℤ} {t : ℕ} {p q : Point}
-    (sched : (p,q)∈axialJets s.H t) (right : 1<(northPlace s p).1)
-    (cap : (northPlace s p).1+(northPlace s p).2<c) :
-    mkEdge (northPlace s p) (northPlace s q)∈((northFrame s).script (northChild s c)).jetsAt t := by
-  have image0 : mkEdge p q∈(northChild s c).jetsAt t :=
+    (sched : (p,q)∈qH s.H t) (right : 1<(qA s p).1)
+    (cap : (qA s p).1+(qA s p).2<c) :
+    mkEdge (qA         s p) (qA         s q)∈((qI         s).script (qL         s c)).jetsAt t := by
+  have image0 : mkEdge p q∈(qL s c).jetsAt t :=
     Finset.mem_image.mpr ⟨(p,q),Finset.mem_filter.mpr ⟨sched,decide_eq_true ⟨right,cap⟩⟩,rfl⟩
-  change _∈((northChild s c).jetsAt t).image (northFrame s).edge
-  simpa only [Frame.edge_mk,northAt] using Finset.mem_image_of_mem (northFrame s).edge image0
+  change _∈((qL s c).jetsAt t).image (qI s).edge
+  simpa only [Frame.edge_mk,northAt] using Finset.mem_image_of_mem (qI s).edge image0
 
 private theorem NorthEnterFacts.turnEntry (s : Seed) {h t : ℕ} {c : ℤ} {p q u : Point}
     (base : 5<c) (age : 3 ≤ s.r) (big : 2 ≤ s.H) (stop : t≤2*h)
-    (w : northWatched s c (mkEdge (northPlace s p) (northPlace s q)))
-    (hit : mkEdge (northPlace s p) (northPlace s q)∈accepted (oneSide h c) (t+1) (run (oneSide h c) t))
-    (live : (northPlace s p,u)∈(run (oneSide h c) t).live)
-    (turn : northPlace s q-northPlace s p∈branchDirs ((northPlace s p).1-u.1,(northPlace s p).2-u.2)) :
-    mkEdge (northPlace s p) (northPlace s q)∈((northFrame s).script (northChild s c)).jetsAt (t+1-(2*s.r-2)) ∨
-    fromInside (northInterior s c) (run (oneSide h c) t) (mkEdge (northPlace s p) (northPlace s q)) := by
-  have hd:=nextDirection (allTips _ _ _ _ _ live).2 turn
-  have close : Adjacent (northPlace s p) (northPlace s q) := by
-    change heading (t+1) ((northPlace s q).1-(northPlace s p).1) ((northPlace s q).2-(northPlace s p).2) at hd
-    unfold heading at hd; unfold Adjacent; split at hd <;> omega
-  have lnear : Adjacent p q := by dsimp [Adjacent,northPlace] at close ⊢; omega
-  obtain ⟨right,rightQ,pc,qc⟩:=northWatchRange close w
-  have cap:=liveInsideCap live
+    (w : qg s c (mkEdge (qA s p) (qA s q)))
+    (hit : mkEdge (qA s p) (qA s q)∈qD (oneSide h c) (t+1) (run (oneSide h c) t))
+    (live : (qA s p,u)∈(run (oneSide h c) t).live)
+    (turn : qA s q-qA s p∈branchDirs ((qA s p).1-u.1,(qA s p).2-u.2)) :
+    mkEdge (qA s p) (qA s q)∈((qI s).script (qL s c)).jetsAt (t+1-(2*s.r-2)) ∨
+    ql         (qU            s c) (run (oneSide h c) t) (mkEdge (qA         s p) (qA         s q)) := by
+  have hd:=zV (allTips _ _ _ _ _ live).2 turn
+  have close : qC       (qA         s p) (qA         s q) := by
+    change heading (t+1) ((qA s q).1-(qA s p).1) ((qA s q).2-(qA s p).2) at hd
+    unfold heading at hd; unfold qC; split at hd <;> omega
+  have lnear : qC       p q := by dsimp [qC,qA] at close ⊢; omega
+  obtain ⟨right,rightQ,pc,qc⟩:=zt close w
+  have cap:=qR live
   have ps:=(allTips _ _ _ _ _ live).1.2.1
-  by_cases inn : sideInside (2*s.H) p
+  by_cases inn : qG (2*s.H) p
   · right
-    refine ⟨northPlace s p,u,insideAt.mpr ⟨inn,right,cap⟩,live,?_⟩
+    refine ⟨qA s p,u,zh.mpr ⟨inn,right,cap⟩,live,?_⟩
     exact Finset.mem_image.mpr ⟨_,List.mem_toFinset.mpr turn,by
-      change mkEdge _ (northPlace s p+(northPlace s q-northPlace s p))=_
+      change mkEdge _ (qA s p+(qA s q-qA s p))=_
       congr 1; abel⟩
-  · have inner := (northWatchInside lnear w).resolve_left inn
-    have qw : (northPlace s q).2≤2*(h:ℤ)-1 := by dsimp [Adjacent] at close; omega
+  · have inner := (zq lnear w).resolve_left inn
+    have qw : (qA         s q).2≤2*(h:ℤ)-1 := by dsimp [qC] at close; omega
     have rim:=(northEntryClosed s base age inner lnear right rightQ pc qc (by omega) qw hit).resolve_left inn
     exact Or.inl (toPlacedJet (northOnlyScripted s base age big rim inner right cap (by omega) live turn) right cap)
 
 theorem northEnter (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge}
     (base : 5<c) (age : 3 ≤ s.r) (big : 2 ≤ s.H) (stop : t≤2*h)
-    (w : northWatched s c e)
-    (hit : e∈accepted (oneSide h c) (t+1) (run (oneSide h c) t)) :
-    e∈((northFrame s).script (northChild s c)).jetsAt (t+1-(2*s.r-2)) ∨
-    fromInside (northInterior s c) (run (oneSide h c) t) e := by
+    (w : qg s c e)
+    (hit : e∈qD (oneSide h c) (t+1) (run (oneSide h c) t)) :
+    e∈((qI s).script (qL s c)).jetsAt (t+1-(2*s.r-2)) ∨
+    ql         (qU            s c) (run (oneSide h c) t) e := by
   have raw:=(Finset.mem_filter.mp (Finset.mem_filter.mp hit).1).1
-  let g:=northFrame s
+  let g:=qI s
   rcases Finset.mem_union.mp raw with branches|jet
   · obtain ⟨⟨a,u⟩,live,br⟩:=Finset.mem_biUnion.mp branches
     obtain ⟨d,turn,eq⟩:=Finset.mem_image.mp br
     change mkEdge a (a+d)=e at eq
     let p:=g.inverse a
     let q:=g.inverse (a+d)
-    have pa : northPlace s p=a := g.point_inverse _
-    have qb : northPlace s q=a+d := g.point_inverse _
+    have pa : qA s p=a := g.point_inverse _
+    have qb : qA s q=a+d := g.point_inverse _
     change mkEdge a (a+d)=e at eq
-    have er : mkEdge (northPlace s p) (northPlace s q)=e := by rwa [pa,qb]
+    have er : mkEdge (qA         s p) (qA         s q)=e := by rwa [pa,qb]
     rw [←er] at w hit ⊢
     apply turnEntry s base age big stop w hit (by rwa [pa])
     rw [pa,qb,show a+d-a=d by abel];exact List.mem_toFinset.mp turn
   · change e∈oneJet h (t+1) c at jet
     let p:=g.inverse e.1
     let q:=g.inverse e.2
-    have pa : northPlace s p=e.1 := g.point_inverse _
-    have qb : northPlace s q=e.2 := g.point_inverse _
-    have eq : mkEdge (northPlace s p) (northPlace s q)=e := by rw [pa,qb,w.1]
-    have near : Adjacent p q := by
-      have hd:=(currentEdges (allTips h c t) hit).2.2
+    have pa : qA s p=e.1 := g.point_inverse _
+    have qb : qA s q=e.2 := g.point_inverse _
+    have eq : mkEdge (qA         s p) (qA         s q)=e := by rw [pa,qb,w.1]
+    have near : qC       p q := by
+      have hd:=(zA (allTips h c t) hit).2.2
       rw [←pa,←qb] at hd
-      dsimp [heading,Adjacent,northPlace] at hd ⊢; split at hd <;> omega
-    have ins:=northWatchInside near (eq.symm ▸ w)
-    have both:=bothVertices (eq.symm ▸ jet)
+      dsimp [heading,qC,qA] at hd ⊢; split at hd <;> omega
+    have ins:=zq near (eq.symm ▸ w)
+    have both:=qT (eq.symm ▸ jet)
     rcases ins with ip|iq
     · exact False.elim (northJetMiss s age ip both.1)
     · exact False.elim (northJetMiss s age iq both.2)
@@ -7638,30 +7638,30 @@ private theorem NorthEmitFacts.centerZero (n : ℕ) : pascal (n+1) 0=0 := by
 
 theorem northRoomJetSharp (s : Primary.Seed) {h a : ℕ} {c : ℤ} (upper : Bool)
     (base : 5<c) (first : 1≤a) (range : a<s.H) (age : 3 ≤ s.r+a) (size : s.r+a-1≤h)
-    (right : 1<(northPlace s (sideLip s.H upper (2*a))).1)
-    (cap : (northPlace s (sideLip s.H upper (2*a))).1+
-      (northPlace s (sideLip s.H upper (2*a))).2<c) :
-    let p:=northPlace s (sideLip s.H upper (2*a))
+    (right : 1<(qA s (sideLip s.H upper (2*a))).1)
+    (cap : (qA s (sideLip s.H upper (2*a))).1+
+      (qA s (sideLip s.H upper (2*a))).2<c) :
+    let p:=qA s (sideLip s.H upper (2*a))
     let dx : ℤ := if upper then -1 else 1
     mkEdge p (p+(dx,0))∈offers (oneSide h c) (2*(s.r+a)) (run (oneSide h c) (2*(s.r+a)-1)) := by
   dsimp only
   let r:=s.r+a
-  let p:=northPlace s (sideLip s.H upper (2*a))
+  let p:=qA s (sideLip s.H upper (2*a))
   let dx : ℤ := if upper then -1 else 1
   have dxunit : dx=1 ∨ dx= -1 := by cases upper <;> simp [dx]
-  have py : p.2=2*(r:ℤ)-3 := by dsimp [r,p,northPlace,sideLip]; omega
+  have py : p.2=2*(r:ℤ)-3 := by dsimp [r,p,qA,sideLip]; omega
   have lit:=Primary.lipRows s a range
   have earlier:=Primary.lipRows s (a-1) (by omega)
   have row : s.r+(a-1)=r-1 := by dsimp [r]; omega
   rw [row] at earlier
   have now : pascal r (p.1-1)≠0 := by
     cases upper
-    · convert lit.1 using 2 <;> dsimp [r,p,northPlace,sideLip] <;> omega
-    · convert lit.2 using 2 <;> dsimp [r,p,northPlace,sideLip] <;> omega
+    · convert lit.1 using 2 <;> dsimp [r,p,qA,sideLip] <;> omega
+    · convert lit.2 using 2 <;> dsimp [r,p,qA,sideLip] <;> omega
   have prior : pascal (r-1) (p.1-dx-1)≠0 := by
     cases upper
-    · convert earlier.1 using 2 <;> dsimp [dx,p,northPlace,sideLip] <;> omega
-    · convert earlier.2 using 2 <;> dsimp [dx,p,northPlace,sideLip] <;> omega
+    · convert earlier.1 using 2 <;> dsimp [dx,p,qA,sideLip] <;> omega
+    · convert earlier.2 using 2 <;> dsimp [dx,p,qA,sideLip] <;> omega
   have peq : (p.1,2*(r:ℤ)-3)=p := Prod.ext rfl py.symm
   have cut : p.1+2*(r:ℤ)-3<c := by change p.1+p.2<c at cap; omega
   have hright : 1<p.1 := right
@@ -7678,17 +7678,17 @@ theorem northRoomJetSharp (s : Primary.Seed) {h a : ℕ} {c : ℤ} (upper : Bool
 
 theorem northEmit (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge}
     (base : 5<c) (age : 3 ≤ s.r) (stop : 2*s.r-2+t≤2*h)
-    (input : e∈((northFrame s).script (northChild s c)).jetsAt (t+1)) :
+    (input : e∈((qI s).script (qL s c)).jetsAt (t+1)) :
     e∈offers (oneSide h c) (2*s.r-2+t+1) (run (oneSide h c) (2*s.r-2+t)) := by
   obtain ⟨f,hf,rfl⟩:=Finset.mem_image.mp input
   obtain ⟨⟨p,q⟩,hj,rfl⟩:=Finset.mem_image.mp hf
   obtain ⟨jet,withinRegion⟩:=Finset.mem_filter.mp hj
-  change northMask s c p=true at withinRegion
+  change zJ s c p=true at withinRegion
   have allowed:=of_decide_eq_true withinRegion
-  change 1<(northPlace s p).1 ∧ (northPlace s p).1+(northPlace s p).2<c at allowed
-  change (p,q)∈axialJets s.H (t+1) at jet
+  change 1<(qA s p).1 ∧ (qA s p).1+(qA s p).2<c at allowed
+  change (p,q)∈qH s.H (t+1) at jet
   rw [Frame.edge_mk,northAt,northAt]
-  unfold axialJets at jet; split at jet
+  unfold qH at jet; split at jet
   · rename_i gate
     let a:=(t+1)/2-1
     have n : 2*a+2=t+1 := by dsimp [a]; omega
@@ -7696,16 +7696,16 @@ theorem northEmit (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge}
     have prev : 2*s.r-2+t=2*(s.r+a)-1 := by omega
     rw [tc,prev]
     have use (upper : Bool) (eq : p=sideLip s.H upper (2*a))
-        (endpt : northPlace s q=northPlace s p+((if upper then -1 else 1 : ℤ),0)) :
-        mkEdge (northPlace s p) (northPlace s q)∈offers (oneSide h c) (2*(s.r+a)) (run (oneSide h c) (2*(s.r+a)-1)) := by
+        (endpt : qA s q=qA s p+((if upper then -1 else 1 : ℤ),0)) :
+        mkEdge (qA         s p) (qA         s q)∈offers (oneSide h c) (2*(s.r+a)) (run (oneSide h c) (2*(s.r+a)-1)) := by
       rw [endpt,eq]
       apply northRoomJetSharp s upper base (by omega) (by omega) (by omega) (by omega)
       · rw [←eq]; exact allowed.1
       · rw [←eq]; exact allowed.2
     simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at jet
     rcases jet with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
-    · apply use false <;> apply Prod.ext <;> dsimp [sideLip,northPlace] <;> omega
-    · apply use true <;> apply Prod.ext <;> dsimp [sideLip,northPlace] <;> omega
+    · apply use false <;> apply Prod.ext <;> dsimp [sideLip,qA] <;> omega
+    · apply use true <;> apply Prod.ext <;> dsimp [sideLip,qA] <;> omega
   · simp at jet
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -7721,21 +7721,21 @@ axial child at each eligible original clock. Both directions preserve
 the complete incoming arrow, including when the arrow crosses a crop. -/
 theorem northCopiedFits (s : Seed) {h : ℕ} {c : ℤ} (base : 5<c) (size : 2≤h)
     (age : 3 ≤ s.r) (big : 2 ≤ s.H) (t : ℕ) (stop : 2*s.r-2+t≤2*h) :
-    Fits (northInterior s c) (northWatched s c)
-      (run (oneSide h c) (2*s.r-2+t)) (run ((northFrame s).script (northChild s c)) t) := by
+    Fits (qU s c) (qg s c)
+      (run (oneSide h c) (2*s.r-2+t)) (run ((qI         s).script (qL         s c)) t) := by
   apply runFitsUntil _ _ (2*s.r-2) t (northInitial s h c age) _ t (by omega)
   intro q before
   have bound : 2*s.r-2+q≤2*h := by omega
   constructor
   · intro p inside
-    change insideCap c p=northMask s c ((northFrame s).inverse p)
-    have pt : northPlace s ((northFrame s).inverse p)=p := (northFrame s).point_inverse p
-    simp [insideCap,northMask,pt,inside.2.1]
+    change qn c p=zJ s c ((qI s).inverse p)
+    have pt : qA s ((qI s).inverse p)=p := (qI s).point_inverse p
+    simp [qn,zJ,pt,inside.2.1]
   · intro e _; rfl
-  · exact fun watch dg=>watchShadow watch dg
-  · exact wallsRemain _ _
+  · exact fun watch dg=>zx watch dg
+  · exact qx _ _
   · intro e w a dg; exact northNoWallCross s base age bound w a dg
-  · intro e _ free; rwa [accepted_eq_free]
+  · intro e _ free; rwa [zD]
   · intro e _ jet; exact northEmit s base age bound jet
   · intro e w hit
     have d:=northEnter s base age big bound w hit
@@ -7746,25 +7746,25 @@ theorem northCopiedFits (s : Seed) {h : ℕ} {c : ℤ} (base : 5<c) (size : 2≤
 
 theorem northCopiedTip (s : Seed) {h : ℕ} {c : ℤ} (base : 5<c) (size : 2≤h)
     (age : 3 ≤ s.r) (big : 2 ≤ s.H) (t : ℕ) (stop : 2*s.r-2+t≤2*h) (p u : Point)
-    (inside : sideInside (2*s.H) p) (mask : northMask s c p=true) :
-    ((northPlace s p,northPlace s u)∈(run (oneSide h c) (2*s.r-2+t)).live) ↔
-    (p,u)∈(run (northChild s c) t).live :=
+    (inside : qG (2*s.H) p) (mask : zJ s c p=true) :
+    ((qA s p,qA s u)∈(run (oneSide h c) (2*s.r-2+t)).live) ↔
+    (p,u)∈(run (qL s c) t).live :=
   ((northCopiedFits s base size age big t stop).tips
-    (insideAt.mpr ⟨inside,of_decide_eq_true mask⟩)).trans (northPlacedTips s c t p u)
+    (zh.mpr ⟨inside,of_decide_eq_true mask⟩)).trans (northPlacedTips s c t p u)
 
 /-- If an admissible pocket record exists at time T, its local age is
 positive. This direction also handles T before the pocket is installed. -/
 theorem northCopiedWitness (s : Seed) {h T : ℕ} {c : ℤ} (base : 5<c) (size : 2≤h)
     (age : 3 ≤ s.r) (big : 2 ≤ s.H) (stop : T≤2*h) {p U : Point}
-    (inside : sideInside (2*s.H) p) (right : 1<(northPlace s p).1)
-    (live : (northPlace s p,U)∈(run (oneSide h c) T).live) :
-    2*s.r-2<T ∧ ∃u,northPlace s u=U ∧ (p,u)∈(run (northChild s c) (T-(2*s.r-2))).live := by
-  have cut:=liveInsideCap live
+    (inside : qG (2*s.H) p) (right : 1<(qA s p).1)
+    (live : (qA s p,U)∈(run (oneSide h c) T).live) :
+    2*s.r-2<T ∧ ∃u,qA         s u=U ∧ (p,u)∈(run (qL         s c) (T-(2*s.r-2))).live := by
+  have cut:=qR live
   have w:=(allTips h c T _ _ live).1.2.1
-  have low:=(northInteriorBounds (insideAt.mpr ⟨inside,right,cut⟩)).2
+  have low:=(za (zh.mpr ⟨inside,right,cut⟩)).2
   have past : 2*s.r-2<T := by omega
-  let u:=(northFrame s).inverse U
-  have place : northPlace s u=U := (northFrame s).point_inverse _
+  let u:=(qI s).inverse U
+  have place : qA s u=U := (qI s).point_inverse _
   refine ⟨past,u,place,?_⟩
   apply (northCopiedTip s base size age big _ (by omega) p u inside (decide_eq_true ⟨right,cut⟩)).mp
   rwa [place,show 2*s.r-2+(T-(2*s.r-2))=T by omega]
@@ -7777,34 +7777,34 @@ section
 namespace ToothpickGrowth.Room.Primary
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
-def obTangent (H : ℤ) (a b : Point) : Prop :=
+def zB (H : ℤ) (a b : Point) : Prop :=
   b.1=a.1+1 ∧ b.2=a.2-1 ∧
     ((0≤a.1 ∧ 0<a.2 ∧ a.1+a.2=H) ∨
     ((a.1=2*H-2 ∨ a.1=2*H-1) ∧ a.2=a.1+1))
 
 /-- Apart from actual roof diagonals, a crossing can hide from the
 interior incident stars only on the two end caps of an oblique chamber. -/
-theorem obOtherCorners {H : ℤ} {p q : Point} (size : 2≤H) (inside : obInside H q)
-    (adj : Adjacent p q) (xx : p.1≠q.1) (yy : p.2≠q.2) :
+theorem obOtherCorners {H : ℤ} {p q : Point} (size : 2≤H) (inside : qO H q)
+    (adj : qC p q) (xx : p.1≠q.1) (yy : p.2≠q.2) :
     let a : Point := (p.1,q.2)
     let b : Point := (q.1,p.2)
-    obInside H a ∨ obInside H b ∨ obDiagonal H a b ∨ obDiagonal H b a ∨
-      obTangent H a b ∨ obTangent H b a := by
+    qO H a ∨ qO H b ∨ qu H a b ∨ qu H b a ∨
+      zB        H a b ∨ zB        H b a := by
   rcases p with ⟨x,y⟩; rcases q with ⟨X,Y⟩
   dsimp only
-  by_cases first : obInside H (x,Y)
+  by_cases first : qO H (x,Y)
   · exact Or.inl first
   right
-  by_cases second : obInside H (X,y)
+  by_cases second : qO H (X,y)
   · exact Or.inl second
   right
-  dsimp [obInside,Adjacent] at inside first second adj
+  dsimp [qO,qC] at inside first second adj
   change x≠X at xx; change y≠Y at yy
   rcases lt_or_gt_of_ne xx with dx|dx <;> rcases lt_or_gt_of_ne yy with dy|dy
-  · right; right; left; dsimp [obTangent]; omega
-  · left; dsimp [obDiagonal,roofDiagonal,Prod.swap]; omega
-  · right; left; dsimp [obDiagonal,roofDiagonal,Prod.swap]; omega
-  · right; right; right; dsimp [obTangent]; omega
+  · right; right; left; dsimp [zB]; omega
+  · left; dsimp [qu,zH,Prod.swap]; omega
+  · right; left; dsimp [qu,zH,Prod.swap]; omega
+  · right; right; right; dsimp [zB]; omega
 end ToothpickGrowth.Room.Primary
 end
 
@@ -7816,81 +7816,81 @@ end SlantRankFacts
 open SlantRankFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 
-def slantInterior (s : Seed) (c : ℤ) (p : Point) : Prop :=
-  obInside s.H ((slantFrame s).inverse p) ∧ p.1+p.2<c
-def slantWatched (s : Seed) (c : ℤ) : Edge→Prop :=
-  Watch (slantInterior s c) (fun p=>p.1+p.2<c) ((slantFrame s).script (slantChild s c)).walls
+def qj (s : Seed) (c : ℤ) (p : Point) : Prop :=
+  qO s.H ((qM s).inverse p) ∧ p.1+p.2<c
+def zG (s : Seed) (c : ℤ) : Edge→Prop :=
+  Watch (qj s c) (fun p=>p.1+p.2<c) ((qM s).script (qP s c)).walls
 
-theorem slantInsideAt {s : Seed} {c : ℤ} {p : Point} :
-    slantInterior s c (slantPlace s p) ↔ obInside s.H p ∧ (slantPlace s p).1+(slantPlace s p).2<c := by
-  unfold slantInterior; rw [←slantAt,Frame.inverse_point,slantAt]
+theorem zL {s : Seed} {c : ℤ} {p : Point} :
+    qj            s c (qB         s p) ↔ qO       s.H p ∧ (qB         s p).1+(qB         s p).2<c := by
+  unfold qj; rw [←slantAt,Frame.inverse_point,slantAt]
 
 private theorem SlantRankFacts.directMk {I M : Point→Prop} {p q : Point} :
     Direct I M (mkEdge p q) ↔ M p ∧ M q ∧ (I p ∨ I q) := by
   rcases mk_cases p q with o|o <;> rw [o] <;> dsimp [Direct] <;> tauto
 
 theorem slantWatchRange {s : Seed} {c : ℤ} {p q : Point}
-    (near : Adjacent p q) (w : slantWatched s c (mkEdge p q)) :
+    (near : qC p q) (w : zG s c (mkEdge p q)) :
     p.1+p.2≤c ∧ q.1+q.2≤c := by
   rcases w.2.2 with z|⟨_,z⟩
   · obtain ⟨a,b,_⟩:=directMk.mp z; omega
   · rw [opp_mk] at z
-    obtain ⟨a,b,_⟩:=directMk.mp z; dsimp [Adjacent] at near a b; omega
+    obtain ⟨a,b,_⟩:=directMk.mp z; dsimp [qC] at near a b; omega
 
-theorem slantSeenShape {s : Seed} {c : ℤ} {p q : Point} (big : 2 ≤ s.H) (near : Adjacent p q)
-    (w : slantWatched s c (mkEdge (slantPlace s p) (slantPlace s q))) :
-    obInside s.H p ∨ obInside s.H q ∨ obTangent s.H p q ∨ obTangent s.H q p := by
+theorem slantSeenShape {s : Seed} {c : ℤ} {p q : Point} (big : 2 ≤ s.H) (near : qC p q)
+    (w : zG s c (mkEdge (qB s p) (qB s q))) :
+    qO       s.H p ∨ qO       s.H q ∨ zB        s.H p q ∨ zB        s.H q p := by
   rcases w.2.2 with m|⟨dg,z⟩
   · rcases (directMk.mp m).2.2 with a|b
-    · exact Or.inl (slantInsideAt.mp a).1
-    · exact Or.inr (Or.inl (slantInsideAt.mp b).1)
+    · exact Or.inl (zL.mp a).1
+    · exact Or.inr (Or.inl (zL.mp b).1)
   · rw [opp_mk] at z
-    have a : ((slantPlace s p).1,(slantPlace s q).2)=slantPlace s (p.1,q.2) := rfl
-    have b : ((slantPlace s q).1,(slantPlace s p).2)=slantPlace s (q.1,p.2) := rfl
+    have a : ((qB s p).1,(qB s q).2)=qB s (p.1,q.2) := rfl
+    have b : ((qB s q).1,(qB s p).2)=qB s (q.1,p.2) := rfl
     rw [a,b] at z
-    have diff : p.1≠q.1 ∧ p.2≠q.2 := by simp [diag_mk,slantPlace] at dg;omega
-    have wall {a b : Point} (d : obDiagonal s.H a b) :
-        mkEdge (slantPlace s a) (slantPlace s b)∈((slantFrame s).script (slantChild s c)).walls := by
-      change _∈(slantFrame s).edges (oblique s.H).walls
+    have diff : p.1≠q.1 ∧ p.2≠q.2 := by simp [diag_mk,qB] at dg;omega
+    have wall {a b : Point} (d : qu s.H a b) :
+        mkEdge (qB         s a) (qB         s b)∈((qM         s).script (qP         s c)).walls := by
+      change _∈(qM s).edges (oblique s.H).walls
       rw [←slantAt,←slantAt,←Frame.edge_mk]
       exact Finset.mem_image_of_mem _ (obWallDiag d)
-    have exclude : ¬obDiagonal s.H p q ∧ ¬obDiagonal s.H q p :=
+    have exclude : ¬qu s.H p q ∧ ¬qu s.H q p :=
       ⟨fun x=>w.2.1 (wall x),fun x=>w.2.1 (mk_swap _ _ ▸ wall x)⟩
     rcases (directMk.mp z).2.2 with yes|yes
-    · have data:=obOtherCorners (show (2:ℤ)≤(s.H:ℤ) by omega) (slantInsideAt.mp yes).1
-        (show Adjacent (q.1,p.2) (p.1,q.2) by dsimp [Adjacent] at near ⊢;omega)
+    · have data:=obOtherCorners (show (2:ℤ)≤(s.H:ℤ) by omega) (zL.mp yes).1
+        (show qC       (q.1,p.2) (p.1,q.2) by dsimp [qC] at near ⊢;omega)
         (by dsimp; omega) (by dsimp; omega)
-      change obInside s.H q ∨ obInside s.H p ∨ obDiagonal s.H q p ∨ obDiagonal s.H p q ∨
-        obTangent s.H q p ∨ obTangent s.H p q at data
+      change qO s.H q ∨ qO s.H p ∨ qu s.H q p ∨ qu s.H p q ∨
+        zB s.H q p ∨ zB s.H p q at data
       tauto
-    · have data:=obOtherCorners (show (2:ℤ)≤(s.H:ℤ) by omega) (slantInsideAt.mp yes).1
-        (show Adjacent (p.1,q.2) (q.1,p.2) by dsimp [Adjacent] at near ⊢;omega)
+    · have data:=obOtherCorners (show (2:ℤ)≤(s.H:ℤ) by omega) (zL.mp yes).1
+        (show qC       (p.1,q.2) (q.1,p.2) by dsimp [qC] at near ⊢;omega)
         (by dsimp; omega) (by dsimp; omega)
-      change obInside s.H p ∨ obInside s.H q ∨ obDiagonal s.H p q ∨ obDiagonal s.H q p ∨
-        obTangent s.H p q ∨ obTangent s.H q p at data
+      change qO s.H p ∨ qO s.H q ∨ qu s.H p q ∨ qu s.H q p ∨
+        zB s.H p q ∨ zB s.H q p at data
       tauto
 
 theorem slantEntryClosed (s : Seed) {h t : ℕ} {c : ℤ} {p q : Point}
-    (range : c≤3*(h:ℤ)) (inside : obInside s.H q) (adj : Adjacent p q)
-    (pc : (slantPlace s p).1+(slantPlace s p).2≤c) (qc : (slantPlace s q).1+(slantPlace s q).2≤c)
-    (a : mkEdge (slantPlace s p) (slantPlace s q)∈accepted (oneSide h c) (t+1) (run (oneSide h c) t)) :
-    obInside s.H p ∨ obVertex s.H p := by
-  by_cases yes : obInside s.H p
+    (range : c≤3*(h:ℤ)) (inside : qO s.H q) (adj : qC p q)
+    (pc : (qB s p).1+(qB s p).2≤c) (qc : (qB s q).1+(qB s q).2≤c)
+    (a : mkEdge (qB s p) (qB s q)∈qD (oneSide h c) (t+1) (run (oneSide h c) t)) :
+    qO       s.H p ∨ qo       s.H p := by
+  by_cases yes : qO s.H p
   · exact Or.inl yes
   right
   have hp : 0<s.H := by dsimp [Seed.H];positivity
   rcases obBarrier (by omega) inside yes adj with rim|⟨xx,yy,w⟩
   · exact rim
-  have dg : isDiag (mkEdge (slantPlace s p) (slantPlace s q))=true := by simp [diag_mk,slantPlace,xx,yy]
-  have ord {a b : Point} (u : obDiagonal s.H a b) : a.1<b.1 ∧ a.2<b.2 := by
-    rcases u with l|l <;> dsimp [roofDiagonal,Prod.swap] at l <;> omega
+  have dg : isDiag (mkEdge (qB         s p) (qB         s q))=true := by simp [diag_mk,qB,xx,yy]
+  have ord {a b : Point} (u : qu         s.H a b) : a.1<b.1 ∧ a.2<b.2 := by
+    rcases u with l|l <;> dsimp [zH,Prod.swap] at l <;> omega
   rcases w with l|l
   · have o:=ord l
-    obtain ⟨k,atW⟩:=slantDiagonalBorn s l range (by dsimp [slantPlace] at pc qc o ⊢;omega)
+    obtain ⟨k,atW⟩:=zZ                s l range (by dsimp [qB] at pc qc o ⊢;omega)
     apply False.elim;apply Oblique.noFuture (k:=k) a dg
     rw [opp_mk];exact atW
   · have o:=ord l
-    obtain ⟨k,atW⟩:=slantDiagonalBorn s l range (by dsimp [slantPlace] at pc qc o ⊢;omega)
+    obtain ⟨k,atW⟩:=zZ                s l range (by dsimp [qB] at pc qc o ⊢;omega)
     apply False.elim;apply Oblique.noFuture (k:=k) a dg
     rw [opp_mk,mk_swap];exact atW
 
@@ -7905,72 +7905,72 @@ end SlantInitialFacts
 open SlantInitialFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 
-theorem slantInitiallyVacant (s : Seed) {h : ℕ} {c : ℤ} {p : Point} (inside : obInside s.H p) :
-    slantPlace s p∉vertices (run (oneSide h c) (2*(s.r+1))).edges := by
-  apply slantVacant <;> dsimp [obInside,slantPlace,level,Seed.r] at inside ⊢ <;> omega
+theorem zj (s : Seed) {h : ℕ} {c : ℤ} {p : Point} (inside : qO s.H p) :
+    qB         s p∉vertices (run (oneSide h c) (2*(s.r+1))).edges := by
+  apply slantVacant <;> dsimp [qO,qB,level,Seed.r] at inside ⊢ <;> omega
 
 theorem slantOffWall {s : Seed} {c : ℤ} {e : Edge} {p : Point} (big : 2 ≤ s.H)
-    (inside : slantInterior s c p) (tip : touches e p) :
-    e∉((slantFrame s).script (slantChild s c)).walls := by
+    (inside : qj s c p) (tip : touches e p) :
+    e∉((qM         s).script (qP         s c)).walls := by
   intro wall
   obtain ⟨f,w,eq⟩:=Finset.mem_image.mp wall
   obtain ⟨a,b,repr,ra,rb,_⟩:=obWallEvidence s big w
   rw [←repr,Frame.edge_mk,slantAt,slantAt] at eq
   rw [←eq] at tip
-  rcases mk_cases (slantPlace s a) (slantPlace s b) with v|v <;> rw [v] at tip <;>
+  rcases mk_cases (qB s a) (qB s b) with v|v <;> rw [v] at tip <;>
     rcases tip with z|z
   all_goals
     rw [←z] at inside
-    have v:=(slantInsideAt.mp inside).1
-    dsimp [obInside,obVertex,obRim,Prod.swap] at v ra rb; omega
+    have v:=(zL.mp inside).1
+    dsimp [qO,qo,obRim,Prod.swap] at v ra rb; omega
 
 private theorem SlantInitialFacts.localEmpty {s : Seed} {c : ℤ} {p : Point} (big : 2 ≤ s.H)
-    (inside : slantInterior s c p) : p∉vertices ((slantFrame s).script (slantChild s c)).walls := by
+    (inside : qj            s c p) : p∉vertices ((qM         s).script (qP         s c)).walls := by
   intro on
   obtain ⟨e,wall,ends⟩:=Finset.mem_biUnion.mp on
   simp only [Finset.mem_insert,Finset.mem_singleton] at ends
   exact slantOffWall big inside (ends.elim (fun h=>Or.inl h.symm) (fun h=>Or.inr h.symm)) wall
 
 private theorem SlantInitialFacts.initialTangent (s : Seed) {h : ℕ} {c : ℤ} {p q : Point}
-    (big : 2 ≤ s.H) (tg : obTangent s.H p q) :
-    mkEdge (slantPlace s p) (slantPlace s q)∉(run (oneSide h c) (2*(s.r+1))).edges := by
+    (big : 2 ≤ s.H) (tg : zB s.H p q) :
+    mkEdge (qB         s p) (qB         s q)∉(run (oneSide h c) (2*(s.r+1))).edges := by
   intro old
   have eq : 2*(s.r+1)=2*s.r+1+1 := by omega
   rw [eq] at old
   have alternatives:=lastEdgeBehind old
-  dsimp [obTangent,slantPlace,level,onLip,Seed.r] at tg alternatives;omega
+  dsimp [zB,qB,level,onLip,Seed.r] at tg alternatives;omega
 
 theorem slantInitial (s : Seed) (h : ℕ) (c : ℤ) (big : 2 ≤ s.H) :
-    Fits (slantInterior s c) (slantWatched s c) (run (oneSide h c) (2*(s.r+1)))
-      (initial ((slantFrame s).script (slantChild s c))) := by
-  let g:=slantFrame s
-  have clear {p : Point} (i : slantInterior s c p) :
+    Fits (qj s c) (zG s c) (run (oneSide h c) (2*(s.r+1)))
+      (initial ((qM         s).script (qP         s c))) := by
+  let g:=qM s
+  have clear {p : Point} (i : qj s c p) :
       p∉vertices (run (oneSide h c) (2*(s.r+1))).edges := by
     let a:=g.inverse p
-    have pa : slantPlace s a=p := g.point_inverse _
-    rw [←pa] at i ⊢; exact slantInitiallyVacant s (slantInsideAt.mp i).1
+    have pa : qB s a=p := g.point_inverse _
+    rw [←pa] at i ⊢; exact zj s (zL.mp i).1
   constructor
   · intro e w
-    change _ ↔ e∈((slantFrame s).script (slantChild s c)).walls
+    change _ ↔ e∈((qM s).script (qP s c)).walls
     refine iff_of_false ?_ w.2.1
     intro old
     let p:=g.inverse e.1;let q:=g.inverse e.2
-    have pa : slantPlace s p=e.1 := g.point_inverse _
-    have qb : slantPlace s q=e.2 := g.point_inverse _
-    have repr : mkEdge (slantPlace s p) (slantPlace s q)=e := by rw [pa,qb,w.1]
+    have pa : qB s p=e.1 := g.point_inverse _
+    have qb : qB s q=e.2 := g.point_inverse _
+    have repr : mkEdge (qB         s p) (qB         s q)=e := by rw [pa,qb,w.1]
     have n:=historyUnit old
     rw [←pa,←qb] at n
-    have near : Adjacent p q := by dsimp [slantPlace,Adjacent] at n ⊢; omega
+    have near : qC       p q := by dsimp [qB,qC] at n ⊢; omega
     rw [←repr] at old w
     rcases slantSeenShape big near w with ip|iq|tg|tg
-    · exact slantInitiallyVacant s ip (bothVertices old).1
-    · exact slantInitiallyVacant s iq (bothVertices old).2
+    · exact zj s ip (qT old).1
+    · exact zj s iq (qT old).2
     · exact initialTangent s big tg old
     · exact initialTangent s big tg (mk_swap _ _ ▸ old)
   · intro p i;exact iff_of_false (clear i) (localEmpty big i)
   · intro p u i
     refine iff_of_false (fun x=>clear i (liveOld (s:=oneSide h c) rfl x)) ?_
-    simp [initial,Frame.script,Frame.records,slantChild,withCuts]
+    simp [initial,Frame.script,Frame.records,qP,qQ]
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -8005,7 +8005,7 @@ theorem nozzleOld {H t : ℕ} {p q : Point} (jet : (p,q)∈obJets H (t+1)) :
 the undirected edge has an inadmissible far endpoint the emitting
 endpoint passes the original sum rule and was previously occupied. -/
 theorem actualOrigin {H t : ℕ} (rear : Finset Edge) (A : ℤ → Bool) {e}
-    (add : e∈accepted (limited H rear A) (t+1) (run (limited H rear A) t)) :
+    (add : e∈qD (limited H rear A) (t+1) (run (limited H rear A) t)) :
     ∃ p q, mkEdge p q=e ∧ p∈vertices (run (limited H rear A) t).edges ∧ A (p.1+p.2)=true ∧
       ((p,q)∈obJets H (t+1) ∨ ∃ u, (p,u)∈(run (limited H rear A) t).live ∧
         (q.1-p.1,q.2-p.2)∈branchDirs (p.1-u.1,p.2-u.2)) := by
@@ -8019,7 +8019,7 @@ theorem actualOrigin {H t : ℕ} (rear : Finset Edge) (A : ℤ → Bool) {e}
     have can : A (p.1+p.2)=true := by
       cases t with
       | zero => simp [run,initial,fam.blank] at mem
-      | succ _ => exact (memArrivals.mp mem).2.1
+      | succ _ => exact (qF.mp mem).2.1
     refine ⟨p,q,eq,(inv.active _ _ mem).reached,can,Or.inr ⟨u,mem,?_⟩⟩
     simpa [q] using List.mem_toFinset.mp bran
   · obtain ⟨⟨p,q⟩,filtered,eq⟩:=Finset.mem_image.mp noz
@@ -8032,7 +8032,7 @@ theorem sourceOfFresh {H t : ℕ} (rear : Finset Edge) (A : ℤ → Bool) {p u}
     A (u.1+u.2)=true ∧
       ((u,p)∈obJets H (t+1) ∨ ∃ v, (u,v)∈(run (limited H rear A) t).live ∧
         (p.1-u.1,p.2-u.2)∈branchDirs (u.1-v.1,u.2-v.2)) := by
-  obtain ⟨new,_,_,neigh⟩:=memArrivals.mp live
+  obtain ⟨new,_,_,neigh⟩:=qF.mp live
   obtain ⟨e,add,ends⟩:=(neighbor_iff _ _ _).mp neigh
   obtain ⟨a,b,mk,old,withinRegion,source⟩:=actualOrigin rear A add
   have id : a=u ∧ b=p ∨ a=p ∧ b=u := by
@@ -8055,17 +8055,17 @@ open ToothpickGrowth.Room.Primary
 condition only concerns raw unit steps which cross out of the cage. -/
 theorem capturedCage {H : ℕ} (rear : Finset Edge) (A : ℤ→Bool) (I : Point→Prop)
     (jetEnd : ∀ {t u p}, (u,p)∈obJets H t → I p ∨ p∈vertices (rear∪obRoofs H))
-    (fence : ∀ {u p}, I u → ¬I p → Adjacent p u → p∈vertices (rear∪obRoofs H) ∨
+    (fence : ∀ {u p}, I u → ¬I p → qC p u → p∈vertices (rear∪obRoofs H) ∨
         (isDiag (mkEdge p u)=true ∧ oppDiag (mkEdge p u)∈rear∪obRoofs H))
     (t : ℕ) : ∀ p u, (p,u)∈(run (limited H rear A) t).live → I p := by
   let fam:=limitedFamily H rear A
   induction t with
-  | zero=>simp [run,initial,limited,withCuts]
+  | zero=>simp [run,initial,limited,qQ]
   | succ t ih=>
     intro p u l
     by_contra outside
     have prev:=runInvariant fam t
-    obtain ⟨fresh,_,_,nb⟩:=memArrivals.mp l
+    obtain ⟨fresh,_,_,nb⟩:=qF.mp l
     have unmarked (s : p∈vertices (rear∪obRoofs H)) : False := by
       obtain ⟨e,w,h⟩:=Finset.mem_biUnion.mp s
       exact fresh (Finset.mem_biUnion.mpr ⟨e,prev.walls w,h⟩)
@@ -8073,23 +8073,23 @@ theorem capturedCage {H : ℕ} (rear : Finset Edge) (A : ℤ→Bool) (I : Point�
     · exact unmarked ((jetEnd j).resolve_left outside)
     · obtain rim|⟨dg,shadow⟩:=fence (ih _ _ lit) outside (((runInvariant fam (t+1)).active _ _ l).timed.1)
       · exact unmarked rim
-      · have canonical : ∀ e∈accepted (limited H rear A) (t+1) (run (limited H rear A) t), mkEdge e.1 e.2=e := by
-          intro e ad;obtain ⟨a,b,rfl,_⟩:=acceptedSource fam prev ad;exact canon_mk a b
+      · have canonical : ∀ e∈qD       (limited H rear A) (t+1) (run (limited H rear A) t), mkEdge e.1 e.2=e := by
+          intro e ad;obtain ⟨a,b,rfl,_⟩:=xE fam prev ad;exact canon_mk a b
         have ad:=(neighbor_mk canonical _ _).mp nb
         exact (Finset.mem_filter.mp (Finset.mem_filter.mp ad).1).2.2.2 ⟨dg,prev.walls shadow⟩
 
 /-- The ordinary oblique room contains every living directed record,
 for all clocks and all longitudinal clipping functions. -/
 theorem nativeEnclosure {H : ℕ} (hp : 0<H) (A : ℤ→Bool) (t : ℕ) :
-    ∀ p u, (p,u)∈(run (limited H (obRear H) A) t).live → obInside H p := by
+    ∀ p u, (p,u)∈(run (limited H (obRear H) A) t).live → qO       H p := by
   apply capturedCage
   · intro n u p j
     unfold obJets at j
     split at j
     next cond =>
       simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at j
-      have dest : obInside H p ∨ obVertex H p := by
-        rcases j with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [obLip,obInside,obVertex,obRim,Prod.swap] <;> omega
+      have dest : qO       H p ∨ qo       H p := by
+        rcases j with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [obLip,qO,qo,obRim,Prod.swap] <;> omega
       exact dest.imp_right (obStaticSite hp)
     next => simp at j
   · intro u p inn out adj
@@ -8113,44 +8113,44 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 
 def slantCut (s : Seed) (c : ℤ) : ℤ := c-(3*(s.U:ℤ)+3*(s.V:ℤ)+2*(s.H:ℤ)+2)
 
-theorem slantChildLimited (s : Seed) (c : ℤ) :
-    slantChild s c = Oblique.limited s.H (obRear s.H) (fun n=>decide (n<slantCut s c)) := by
-  unfold slantChild Oblique.limited
+theorem xB (s : Seed) (c : ℤ) :
+    qP         s c = Oblique.limited s.H (obRear s.H) (fun n=>decide (n<slantCut s c)) := by
+  unfold qP Oblique.limited
   congr 1
   funext p
-  change decide ((slantPlace s p).1+(slantPlace s p).2<c)=decide (p.1+p.2<slantCut s c)
+  change decide ((qB s p).1+(qB s p).2<c)=decide (p.1+p.2<slantCut s c)
   apply Bool.eq_iff_iff.mpr
-  simp only [decide_eq_true_eq];dsimp [slantPlace,slantCut];omega
+  simp only [decide_eq_true_eq];dsimp [qB,slantCut];omega
 
 theorem slantLocalPoint {s : Seed} {c : ℤ} {t : ℕ} {p u : Point}
-    (live : (p,u)∈(run ((slantFrame s).script (slantChild s c)) t).live) : slantInterior s c p := by
-  let g:=slantFrame s
-  obtain ⟨a,pa⟩ : ∃a,slantPlace s a=p := ⟨g.inverse p,g.point_inverse _⟩
-  obtain ⟨b,ub⟩ : ∃b,slantPlace s b=u := ⟨g.inverse u,g.point_inverse _⟩
+    (live : (p,u)∈(run ((qM         s).script (qP         s c)) t).live) : qj            s c p := by
+  let g:=qM s
+  obtain ⟨a,pa⟩ : ∃a,qB s a=p := ⟨g.inverse p,g.point_inverse _⟩
+  obtain ⟨b,ub⟩ : ∃b,qB s b=u := ⟨g.inverse u,g.point_inverse _⟩
   rw [←pa,←ub] at live
   have record:=(slantPlacedTips s c t a b).mp live
   have geom:=record
-  rw [slantChildLimited] at geom
+  rw [xB] at geom
   have inn:=Oblique.nativeEnclosure (by dsimp [Seed.H];positivity) _ _ _ _ geom
   rw [←pa]
-  apply slantInsideAt.mpr;refine ⟨inn,?_⟩
+  apply zL.mpr;refine ⟨inn,?_⟩
   cases t with
-  | zero => simp [run,initial,slantChild,withCuts] at record
-  | succ t => exact of_decide_eq_true (memArrivals.mp record).2.1
+  | zero => simp [run,initial,qP,qQ] at record
+  | succ t => exact of_decide_eq_true (qF.mp record).2.1
 
 theorem slantLocalize {s : Seed} {c : ℤ} {t : ℕ} {e : Edge}
-    (raw : e∈offers ((slantFrame s).script (slantChild s c)) (t+1)
-      (run ((slantFrame s).script (slantChild s c)) t)) :
-    e∈((slantFrame s).script (slantChild s c)).jetsAt (t+1) ∨
-    fromInside (slantInterior s c) (run ((slantFrame s).script (slantChild s c)) t) e := by
+    (raw : e∈offers ((qM s).script (qP s c)) (t+1)
+      (run ((qM s).script (qP s c)) t)) :
+    e∈((qM s).script (qP s c)).jetsAt (t+1) ∨
+    ql         (qj            s c) (run ((qM         s).script (qP         s c)) t) e := by
   rcases Finset.mem_union.mp raw with br|jet
   · obtain ⟨⟨p,u⟩,hl,hb⟩:=Finset.mem_biUnion.mp br
     exact Or.inr ⟨p,u,slantLocalPoint hl,hl,hb⟩
   · exact Or.inl jet
 
 private theorem SlantSourcesFacts.originWatch {s : Seed} {c : ℤ} {e : Edge} {p : Point} {W : Finset Edge}
-    (big : 2 ≤ s.H) (inside : slantInterior s c p) (empty : p∉vertices W) (whereAt : touches e p)
-    {a b : Point} (eq : mkEdge a b=e) (old : a∈vertices W) (src : a.1+a.2<c) : slantWatched s c e := by
+    (big : 2 ≤ s.H) (inside : qj s c p) (empty : p∉vertices W) (whereAt : touches e p)
+    {a b : Point} (eq : mkEdge a b=e) (old : a∈vertices W) (src : a.1+a.2<c) : zG           s c e := by
   have dw:=whereAt
   rw [←eq] at dw
   have endpt : b=p := by
@@ -8163,40 +8163,40 @@ private theorem SlantSourcesFacts.originWatch {s : Seed} {c : ℤ} {e : Edge} {p
   · exact ⟨dst,src⟩
 
 theorem slantLocalWatch {s : Seed} {c : ℤ} {t : ℕ} {e : Edge} {p : Point} (big : 2 ≤ s.H)
-    (inside : slantInterior s c p) (new : p∉vertices (run ((slantFrame s).script (slantChild s c)) t).edges)
-    (add : e∈accepted ((slantFrame s).script (slantChild s c)) (t+1) (run ((slantFrame s).script (slantChild s c)) t))
-    (whereAt : touches e p) : slantWatched s c e := by
-  let g:=slantFrame s; let sc:=slantChild s c
+    (inside : qj s c p) (new : p∉vertices (run ((qM s).script (qP s c)) t).edges)
+    (add : e∈qD ((qM s).script (qP s c)) (t+1) (run ((qM s).script (qP s c)) t))
+    (whereAt : touches e p) : zG           s c e := by
+  let g:=qM s; let sc:=qP s c
   rcases Finset.mem_union.mp (Finset.mem_filter.mp (Finset.mem_filter.mp add).1).1 with raw|jet
   · obtain ⟨⟨a,u⟩,hot,hb⟩:=Finset.mem_biUnion.mp raw
     obtain ⟨dir,_,eq⟩:=Finset.mem_image.mp hb
     apply originWatch big inside new whereAt eq (liveOld (s:=g.script sc) ?_ hot) (slantLocalPoint hot).2
-    simp [g,sc,Frame.script,Frame.records,slantChild,withCuts]
+    simp [g,sc,Frame.script,Frame.records,qP,qQ]
   · obtain ⟨f,pre,eq⟩:=Finset.mem_image.mp jet
     obtain ⟨⟨a,b⟩,both,fe⟩:=Finset.mem_image.mp pre
     obtain ⟨jet,mask⟩:=Finset.mem_filter.mp both
-    have rim : obVertex s.H a := by
+    have rim : qo       s.H a := by
       change (a,b)∈obJets s.H (t+1) at jet
       unfold obJets at jet
       split at jet
       · simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at jet
-        rcases jet with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [obLip,obVertex,obRim,Prod.swap] <;> omega
+        rcases jet with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [obLip,qo,obRim,Prod.swap] <;> omega
       · simp at jet
     change mkEdge a b=f at fe
     rw [←fe,Frame.edge_mk] at eq
     apply originWatch big inside new whereAt eq ?_ (of_decide_eq_true mask)
     have wall := (g.vertex (oblique s.H).walls a).mpr (obStaticSite (by omega) rim)
     obtain ⟨ed,atW,site⟩:=Finset.mem_biUnion.mp wall
-    exact Finset.mem_biUnion.mpr ⟨ed,wallsRemain (g.script sc) t atW,site⟩
+    exact Finset.mem_biUnion.mpr ⟨ed,qx (g.script sc) t atW,site⟩
 
 theorem slantParentWatch {s : Seed} {h t : ℕ} {c : ℤ} {e : Edge} {p : Point}
-    (big : 2 ≤ s.H) (inside : slantInterior s c p) (new : p∉vertices (run (oneSide h c) t).edges)
-    (add : e∈accepted (oneSide h c) (t+1) (run (oneSide h c) t))
-    (whereAt : touches e p) : slantWatched s c e := by
+    (big : 2 ≤ s.H) (inside : qj s c p) (new : p∉vertices (run (oneSide h c) t).edges)
+    (add : e∈qD (oneSide h c) (t+1) (run (oneSide h c) t))
+    (whereAt : touches e p) : zG           s c e := by
   rcases Finset.mem_union.mp (Finset.mem_filter.mp (Finset.mem_filter.mp add).1).1 with branch|jet
   · obtain ⟨⟨a,u⟩,live,choice⟩:=Finset.mem_biUnion.mp branch
     obtain ⟨b,dir,repr⟩:=Finset.mem_image.mp choice
-    exact originWatch big inside new whereAt repr (liveOld rfl live) (liveInsideCap live)
+    exact originWatch big inside new whereAt repr (liveOld rfl live) (qR live)
   · change e∈oneJet h (t+1) c at jet
     unfold oneJet at jet; split at jet
     · rename_i test
@@ -8204,7 +8204,7 @@ theorem slantParentWatch {s : Seed} {h t : ℕ} {c : ℤ} {e : Edge} {p : Point}
       have orig:=jetSource (c:=c) test.1 test.2.1
       obtain ⟨f,wall,inc⟩:=Finset.mem_biUnion.mp orig
       apply originWatch big inside new whereAt eq ?_ test.2.2.2
-      exact Finset.mem_biUnion.mpr ⟨f,wallsRemain (oneSide h c) t wall,inc⟩
+      exact Finset.mem_biUnion.mpr ⟨f,qx (oneSide h c) t wall,inc⟩
     · simp at jet
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -8216,36 +8216,36 @@ namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
 theorem slantSideOffer {h i j : ℕ} {c : ℤ} (jp : 0<j)
-    (size : nodeClock i j≤2*h) (cap : (pupil i j).1+(pupil i j).2<c)
+    (size : qE i j≤2*h) (cap : (pupil i j).1+(pupil i j).2<c)
     (on : Primary.cell i j≠0) (d b : Point)
     (choice : (d=(1,0) ∧ b=(1,-1) ∧ 0 < i ∧ Primary.cell (i-1) j≠0) ∨
       (d=(0,1) ∧ b=(-1,1) ∧ Primary.cell i (j-1)≠0)) :
     mkEdge (pupil i j) (pupil i j+b)∈
-      offers (oneSide h c) (nodeClock i j+1) (run (oneSide h c) (nodeClock i j)) := by
+      offers (oneSide h c) (qE        i j+1) (run (oneSide h c) (qE        i j)) := by
   have hl:=slantEvenFrom (h:=h) jp size cap on d (by tauto)
-  apply offeredTurn hl
+  apply zy hl
   rcases choice with ⟨rfl,rfl,_⟩|⟨rfl,rfl,_⟩ <;> simp [branchDirs]
 
 /-- The actual off-leading departures at both lips of a slant hole are the
 canonical inward scripted diagonals, with the source-only sum crop. -/
 theorem slantRoomJet (s : Seed) {h d : ℕ} {c : ℤ} (low : Bool)
     (first : 1≤d) (range : d<s.H) (size : s.r+d+1≤h)
-    (cap : let a:=obLip s.H (2*d); let p:=slantPlace s (if low then a.swap else a); p.1+p.2<c) :
+    (cap : let a:=obLip s.H (2*d); let p:=qB s (if low then a.swap else a); p.1+p.2<c) :
     let a:=obLip s.H (2*d)
-    let p:=slantPlace s (if low then a.swap else a)
+    let p:=qB s (if low then a.swap else a)
     let b : Point:=if low then (-1,1) else (1,-1)
     mkEdge p (p+b)∈offers (oneSide h c) (2*(s.r+d+1)+1) (run (oneSide h c) (2*(s.r+d+1))) := by
   let I:=s.U+(if low then s.H else d)
   let J:=s.V+(if low then d else s.H)
   let a:=obLip s.H (2*d)
-  let p:=slantPlace s (if low then a.swap else a)
+  let p:=qB s (if low then a.swap else a)
   let dir : Point:=if low then (0,1) else (1,0)
   let b : Point:=if low then (-1,1) else (1,-1)
   have hp : 0<s.H := by dsimp [Seed.H]; positivity
   have Jpos : 0<J := by cases low <;> dsimp [J] <;> omega
-  have T : nodeClock I J=2*(s.r+d+1) := by cases low <;> dsimp [I,J,nodeClock,Seed.r] <;> omega
+  have T : qE        I J=2*(s.r+d+1) := by cases low <;> dsimp [I,J,qE,Seed.r] <;> omega
   have pe : pupil I J=p := by
-    cases low <;> apply Prod.ext <;> dsimp [p,a,I,J,slantPlace,obLip,pupil,slantNode] <;> omega
+    cases low <;> apply Prod.ext <;> dsimp [p,a,I,J,qB,obLip,pupil,qJ] <;> omega
   have now:=lipRows s d range
   have prior:=lipRows s (d-1) (by omega)
   have on : Primary.cell I J≠0 := by
@@ -8283,16 +8283,16 @@ namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
 theorem slantEmit (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge} (stop : 2*(s.r+1)+t≤2*h)
-    (input : e∈((slantFrame s).script (slantChild s c)).jetsAt (t+1)) :
+    (input : e∈((qM s).script (qP s c)).jetsAt (t+1)) :
     e∈offers (oneSide h c) (2*(s.r+1)+t+1) (run (oneSide h c) (2*(s.r+1)+t)) := by
   obtain ⟨f,hf,rfl⟩:=Finset.mem_image.mp input
   obtain ⟨⟨p,q⟩,hj,rfl⟩:=Finset.mem_image.mp hf
   obtain ⟨jet,withinRegion⟩:=Finset.mem_filter.mp hj
-  change slantMask s c p=true at withinRegion
-  have ok : (slantPlace s p).1+(slantPlace s p).2<c := of_decide_eq_true withinRegion
+  change zp s c p=true at withinRegion
+  have ok : (qB s p).1+(qB s p).2<c := of_decide_eq_true withinRegion
   change (p,q)∈obJets s.H (t+1) at jet
-  change mkEdge (slantPlace s (mkEdge p q).1) (slantPlace s (mkEdge p q).2)∈_
-  rw [show mkEdge (slantPlace s (mkEdge p q).1) (slantPlace s (mkEdge p q).2)=mkEdge (slantPlace s p) (slantPlace s q) from (slantFrame s).edge_mk p q]
+  change mkEdge (qB s (mkEdge p q).1) (qB s (mkEdge p q).2)∈_
+  rw [show mkEdge (qB s (mkEdge p q).1) (qB s (mkEdge p q).2)=mkEdge (qB s p) (qB s q) from (qM s).edge_mk p q]
   unfold obJets at jet;split at jet
   · rename_i gate
     let d:=t/2
@@ -8300,8 +8300,8 @@ theorem slantEmit (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge} (stop : 2*(s.r+1)+
     have pre : 2*(s.r+1)+t=2*(s.r+d+1) := by omega
     rw [pre]
     have use (low : Bool) (eq : p=if low then (obLip s.H (2*d)).swap else obLip s.H (2*d))
-        (endpt : slantPlace s q=slantPlace s p+(if low then (-1,1) else (1,-1))) :
-        mkEdge (slantPlace s p) (slantPlace s q)∈offers (oneSide h c) (2*(s.r+d+1)+1)
+        (endpt : qB s q=qB s p+(if low then (-1,1) else (1,-1))) :
+        mkEdge (qB s p) (qB s q)∈offers (oneSide h c) (2*(s.r+d+1)+1)
           (run (oneSide h c) (2*(s.r+d+1))) := by
       rw [endpt,eq]
       apply slantRoomJet s low (by omega) (by omega) (by omega)
@@ -8310,14 +8310,14 @@ theorem slantEmit (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge} (stop : 2*(s.r+1)+
     rcases jet with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
     · apply use false
       · simp [co]
-      · apply Prod.ext <;> dsimp [slantPlace,obLip] <;> omega
+      · apply Prod.ext <;> dsimp [qB,obLip] <;> omega
     · apply use true
       · simp [co]
-      · apply Prod.ext <;> dsimp [slantPlace,obLip] <;> omega
+      · apply Prod.ext <;> dsimp [qB,obLip] <;> omega
   · simp at jet
 
-theorem slantNoJet {s : Seed} {h t : ℕ} {c : ℤ} {p : Point} (inside : obInside s.H p) :
-    slantPlace s p∉vertices (oneJet h t c) := by
+theorem slantNoJet {s : Seed} {h t : ℕ} {c : ℤ} {p : Point} (inside : qO s.H p) :
+    qB         s p∉vertices (oneJet h t c) := by
   unfold oneJet
   split
   · intro seen
@@ -8328,7 +8328,7 @@ theorem slantNoJet {s : Seed} {h t : ℕ} {c : ℤ} {p : Point} (inside : obInsi
       rw [eq] at ends <;> rcases ends with ep|ep
     all_goals
       obtain ⟨xx,yy⟩:=Prod.mk.inj (show (_,_)=_ from ep)
-      dsimp [slantPlace,obInside] at xx yy inside
+      dsimp [qB,qO] at xx yy inside
       omega
   · simp [vertices]
 
@@ -8348,10 +8348,10 @@ theorem incomingFixed {s : Script} {t : ℕ} {p u a : Point}
   cases t with
   | zero => omega
   | succ t =>
-    obtain ⟨fresh,_,one,m⟩:=memArrivals.mp live
+    obtain ⟨fresh,_,one,m⟩:=qF.mp live
     rcases Finset.mem_union.mp link with old|added
-    · exact False.elim (fresh (bothVertices old).2)
-    have nbr : a∈neighbors (accepted s (t+1) (run s t)) p := by
+    · exact False.elim (fresh (qT old).2)
+    have nbr : a∈neighbors (qD       s (t+1) (run s t)) p := by
       apply (neighbor_iff _ _ _).mpr
       refine ⟨_,added,?_⟩
       rcases mk_cases a p with lt|lt <;> rw [lt] <;> simp
@@ -8363,14 +8363,14 @@ theorem incomingFixed {s : Script} {t : ℕ} {p u a : Point}
 incoming link in the parent. Both are present at a rear middle site. -/
 theorem slantRearOrigin (s : Seed) {h : ℕ} {c x y : ℤ} {u : Point}
     (range : c≤3*(h:ℤ)) (rear : 0≤x ∧ 0≤y ∧ x+y=s.H)
-    (live : (slantPlace s (x,y),u)∈(run (oneSide h c) (2*(s.r+1))).live) :
-    (0<x → u=slantPlace s (x-1,y)) ∧ (0<y → u=slantPlace s (x,y-1)) := by
-  have cap:=liveInsideCap live
-  have stop : s.r+1≤h := by dsimp [slantPlace,Seed.r] at cap ⊢; omega
+    (live : (qB s (x,y),u)∈(run (oneSide h c) (2*(s.r+1))).live) :
+    (0<x → u=qB         s (x-1,y)) ∧ (0<y → u=qB         s (x,y-1)) := by
+  have cap:=qR live
+  have stop : s.r+1≤h := by dsimp [qB,Seed.r] at cap ⊢; omega
   have use (k : ℕ) (small : k<s.H) (b : Point) (one : b=(1,0) ∨ b=(0,1))
-      (dest : slantPlace s (k,(s.H:ℤ)-1-k)+b=slantPlace s (x,y)) :
-      u=slantPlace s (k,(s.H:ℤ)-1-k) := by
-    have cut : (slantPlace s (k,(s.H:ℤ)-1-k)).1+(slantPlace s (k,(s.H:ℤ)-1-k)).2<c := by
+      (dest : qB s (k,(s.H:ℤ)-1-k)+b=qB s (x,y)) :
+      u=qB         s (k,(s.H:ℤ)-1-k) := by
+    have cut : (qB         s (k,(s.H:ℤ)-1-k)).1+(qB         s (k,(s.H:ℤ)-1-k)).2<c := by
       rw [←dest] at cap; rcases one with rfl|rfl <;> dsimp at cap ⊢ <;> omega
     have link:=slantRearEdge s small stop cut b one
     dsimp only at link
@@ -8379,32 +8379,32 @@ theorem slantRearOrigin (s : Seed) {h : ℕ} {c x y : ℤ} {u : Point}
   constructor
   · intro pos; let k:=(x-1).toNat
     have kk : (k:ℤ)=x-1 := Int.toNat_of_nonneg (by omega)
-    have here:=use k (by omega) (1,0) (Or.inl rfl) (by apply Prod.ext <;> dsimp [slantPlace] <;> omega)
+    have here:=use k (by omega) (1,0) (Or.inl rfl) (by apply Prod.ext <;> dsimp [qB] <;> omega)
     rw [here];congr 1;apply Prod.ext <;> dsimp <;> omega
   · intro pos; let k:=x.toNat
     have kk : (k:ℤ)=x := Int.toNat_of_nonneg (by omega)
-    have here:=use k (by omega) (0,1) (Or.inr rfl) (by apply Prod.ext <;> dsimp [slantPlace] <;> omega)
+    have here:=use k (by omega) (0,1) (Or.inr rfl) (by apply Prod.ext <;> dsimp [qB] <;> omega)
     rw [here];congr 1;apply Prod.ext <;> dsimp <;> omega
 
 theorem slantRearOut (s : Seed) {h : ℕ} {c x y X Y : ℤ} {u : Point}
     (range : c≤3*(h:ℤ)) (rear : 0≤x ∧ 0≤y ∧ x+y=s.H) (parallel : X+Y=s.H)
-    (live : (slantPlace s (x,y),u)∈(run (oneSide h c) (2*(s.r+1))).live)
-    (dir : (X-x,Y-y)∈branchDirs ((slantPlace s (x,y)).1-u.1,(slantPlace s (x,y)).2-u.2)) :
+    (live : (qB s (x,y),u)∈(run (oneSide h c) (2*(s.r+1))).live)
+    (dir : (X-x,Y-y)∈branchDirs ((qB s (x,y)).1-u.1,(qB s (x,y)).2-u.2)) :
     X<0 ∨ Y<0 := by
   have hb:=slantRearOrigin s range rear live
   have hp : 0<s.H := by dsimp [Seed.H]; positivity
   by_cases px : 0<x
   · have oo:=hb.1 px
     by_cases py : 0<y
-    · exact False.elim (by have eq:=congrArg Prod.fst (oo.symm.trans (hb.2 py)); dsimp [slantPlace] at eq; omega)
+    · exact False.elim (by have eq:=congrArg Prod.fst (oo.symm.trans (hb.2 py)); dsimp [qB] at eq; omega)
     · rw [oo] at dir
-      have dd : (slantPlace s (x,y)).1-(slantPlace s (x-1,y)).1=1 := by dsimp [slantPlace]; omega
-      have dy : (slantPlace s (x,y)).2-(slantPlace s (x-1,y)).2=0 := by dsimp [slantPlace]; omega
+      have dd : (qB         s (x,y)).1-(qB         s (x-1,y)).1=1 := by dsimp [qB]; omega
+      have dy : (qB         s (x,y)).2-(qB         s (x-1,y)).2=0 := by dsimp [qB]; omega
       rw [dd,dy] at dir; simp [branchDirs] at dir; omega
   · have oo:=hb.2 (by omega)
     rw [oo] at dir
-    have dd : (slantPlace s (x,y)).1-(slantPlace s (x,y-1)).1=0 := by dsimp [slantPlace]; omega
-    have dy : (slantPlace s (x,y)).2-(slantPlace s (x,y-1)).2=1 := by dsimp [slantPlace]; omega
+    have dd : (qB         s (x,y)).1-(qB         s (x,y-1)).1=0 := by dsimp [qB]; omega
+    have dy : (qB         s (x,y)).2-(qB         s (x,y-1)).2=1 := by dsimp [qB]; omega
     rw [dd,dy] at dir; simp [branchDirs] at dir; omega
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -8425,36 +8425,36 @@ private theorem SlantSocketsFacts.choices {h t : ℕ} {c : ℤ} {p u d : Point}
   cases t with
   | zero => simp [run,initial,oneSide] at live
   | succ t =>
-    have inc:=(maximalHeading (allTips _ _ _ _ _ live).2 (oldEnd live).2 high).2
+    have inc:=(zd (allTips _ _ _ _ _ live).2 (oldEnd live).2 high).2
     by_cases ev : t%2=0
     · have od : (t+1)%2≠0 := by omega
       rw [if_neg od]
-      simp only [slantSteps,if_pos ev,Finset.mem_singleton] at inc
+      simp only [qf,if_pos ev,Finset.mem_singleton] at inc
       have x:=congrArg Prod.fst inc; have y:=congrArg Prod.snd inc
       change p.1-u.1=1 at x;change p.2-u.2=1 at y
       simpa [branchDirs,x,y] using turn
     · have od : (t+1)%2=0 := by omega
       rw [if_pos od]
-      simp only [slantSteps,if_neg ev,Finset.mem_insert,Finset.mem_singleton] at inc
+      simp only [qf,if_neg ev,Finset.mem_insert,Finset.mem_singleton] at inc
       rcases inc with e|e <;> obtain ⟨x,y⟩:=Prod.mk.inj (show (p.1-u.1,p.2-u.2)=_ from e)
       all_goals simp [branchDirs,x,y] at turn; tauto
 
 private theorem SlantSocketsFacts.rimParam (s : Seed) {h t : ℕ} {c : ℤ} {p u : Point}
-    (range : c≤3*(h:ℤ)) (wall : obVertex s.H p)
-    (live : (slantPlace s p,u)∈(run (oneSide h c) (2*(s.r+1)+t)).live) :
-    (slantPlace s p).1+(slantPlace s p).2=level (2*(s.r+1)+t) ∧
+    (range : c≤3*(h:ℤ)) (wall : qo s.H p)
+    (live : (qB s p,u)∈(run (oneSide h c) (2*(s.r+1)+t)).live) :
+    (qB s p).1+(qB s p).2=level (2*(s.r+1)+t) ∧
       p.1+p.2=s.H+(t:ℤ)+((t:ℤ)+1)/2 := by
-  obtain ⟨n,L,occupied⟩:=slantVertexBorn s range (liveInsideCap live) wall
+  obtain ⟨n,L,occupied⟩:=slantVertexBorn s range (qR live) wall
   have tm:=slantWallClock L occupied live
   rw [←tm] at L
-  exact ⟨L,by dsimp [slantPlace,level,Seed.r] at L; omega⟩
+  exact ⟨L,by dsimp [qB,level,Seed.r] at L; omega⟩
 
 set_option maxHeartbeats 900000 in
 theorem slantSocket (s : Seed) {h t : ℕ} {c : ℤ} {p q u : Point}
-    (range : c≤3*(h:ℤ)) (wide : 2 ≤ s.H) (wall : obVertex s.H p)
-    (live : (slantPlace s p,u)∈(run (oneSide h c) (2*(s.r+1)+t)).live)
-    (branch : (q.1-p.1,q.2-p.2)∈branchDirs ((slantPlace s p).1-u.1,(slantPlace s p).2-u.2))
-    (atQ : obInside s.H q ∨ obTangent s.H p q ∨ obTangent s.H q p) :
+    (range : c≤3*(h:ℤ)) (wide : 2 ≤ s.H) (wall : qo s.H p)
+    (live : (qB s p,u)∈(run (oneSide h c) (2*(s.r+1)+t)).live)
+    (branch : (q.1-p.1,q.2-p.2)∈branchDirs ((qB s p).1-u.1,(qB s p).2-u.2))
+    (atQ : qO s.H q ∨ zB s.H p q ∨ zB s.H q p) :
     (p,q)∈obJets s.H (t+1) := by
   obtain ⟨x,y⟩:=p; obtain ⟨X,Y⟩:=q
   have ⟨high,param⟩:=rimParam s range wall live
@@ -8466,27 +8466,27 @@ theorem slantSocket (s : Seed) {h t : ℕ} {c : ℤ} {p q u : Point}
   · have tz : t=0 := by omega
     subst t; rw [Nat.add_zero] at live
     have base : 0≤x ∧ 0≤y ∧ x+y=s.H := by
-      dsimp [obVertex,obRim,Prod.swap] at wall; omega
+      dsimp [qo,obRim,Prod.swap] at wall; omega
     have corner : x=0 ∨ y=0 := by
       by_contra! both
       have parents:=slantRearOrigin s range base live
       have impossible:=congrArg Prod.fst ((parents.1 (by omega)).symm.trans (parents.2 (by omega)))
-      dsimp [slantPlace] at impossible;omega
+      dsimp [qB] at impossible;omega
     have arc : X+Y=s.H ∧ 0≤X ∧ 0≤Y := by
-      dsimp [obInside,obTangent] at atQ; simp only [Nat.zero_mod,if_true,Prod.mk.injEq] at form; omega
+      dsimp [qO,zB] at atQ; simp only [Nat.zero_mod,if_true,Prod.mk.injEq] at form; omega
     have nope:=slantRearOut s range base arc.1 live branch; omega
   · have rims : (0≤x ∧ x≤2*s.H ∧ y=s.H+(x+1)/2 ∧ x=t) ∨
         (0≤y ∧ y≤2*s.H ∧ x=s.H+(y+1)/2 ∧ y=t) := by
-      dsimp [obVertex,obRim,Prod.swap] at wall;omega
+      dsimp [qo,obRim,Prod.swap] at wall;omega
     by_cases even : t%2=0
     · rw [if_pos even] at form
       simp only [Prod.mk.injEq] at form
       have sched : 3≤t+1 ∧ t+1≤2*s.H ∧ (t+1)%2=1 := by
-        dsimp [obInside,obTangent] at atQ;omega
+        dsimp [qO,zB] at atQ;omega
       simp only [obJets,if_pos sched,Nat.add_sub_cancel,obLip,Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq,Prod.swap]
-      dsimp [obInside,obTangent] at atQ;omega
+      dsimp [qO,zB] at atQ;omega
     · rw [if_neg even] at form; simp only [Prod.mk.injEq] at form
-      dsimp [obInside,obTangent] at atQ;omega
+      dsimp [qO,zB] at atQ;omega
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -8500,73 +8500,73 @@ open SlantEnterFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 
 private theorem SlantEnterFacts.addJet {s : Seed} {c : ℤ} {t : ℕ} {p q : Point}
-    (sched : (p,q)∈obJets s.H t) (cap : (slantPlace s p).1+(slantPlace s p).2<c) :
-    mkEdge (slantPlace s p) (slantPlace s q)∈((slantFrame s).script (slantChild s c)).jetsAt t := by
-  have im : mkEdge p q∈(slantChild s c).jetsAt t :=
+    (sched : (p,q)∈obJets s.H t) (cap : (qB s p).1+(qB s p).2<c) :
+    mkEdge (qB         s p) (qB         s q)∈((qM         s).script (qP         s c)).jetsAt t := by
+  have im : mkEdge p q∈(qP s c).jetsAt t :=
     Finset.mem_image.mpr ⟨(p,q),Finset.mem_filter.mpr ⟨sched,decide_eq_true cap⟩,rfl⟩
-  change _∈((slantChild s c).jetsAt t).image (slantFrame s).edge
-  simpa only [Frame.edge_mk,slantAt] using Finset.mem_image_of_mem (slantFrame s).edge im
+  change _∈((qP s c).jetsAt t).image (qM s).edge
+  simpa only [Frame.edge_mk,slantAt] using Finset.mem_image_of_mem (qM s).edge im
 
 private theorem SlantEnterFacts.turnEntry (s : Seed) {h t : ℕ} {c : ℤ} {p q u : Point}
     (range : c≤3*(h:ℤ)) (big : 2 ≤ s.H)
-    (w : slantWatched s c (mkEdge (slantPlace s p) (slantPlace s q)))
-    (hit : mkEdge (slantPlace s p) (slantPlace s q)∈accepted (oneSide h c) (2*(s.r+1)+t+1) (run (oneSide h c) (2*(s.r+1)+t)))
-    (live : (slantPlace s p,u)∈(run (oneSide h c) (2*(s.r+1)+t)).live)
-    (turn : slantPlace s q-slantPlace s p∈branchDirs ((slantPlace s p).1-u.1,(slantPlace s p).2-u.2)) :
-    mkEdge (slantPlace s p) (slantPlace s q)∈((slantFrame s).script (slantChild s c)).jetsAt (t+1) ∨
-    fromInside (slantInterior s c) (run (oneSide h c) (2*(s.r+1)+t)) (mkEdge (slantPlace s p) (slantPlace s q)) := by
-  have hd:=nextDirection (allTips _ _ _ _ _ live).2 turn
-  have near : Adjacent (slantPlace s p) (slantPlace s q) := by
-    change heading _ ((slantPlace s q).1-(slantPlace s p).1) ((slantPlace s q).2-(slantPlace s p).2) at hd
-    unfold heading at hd;unfold Adjacent;split at hd <;> omega
-  have lnear : Adjacent p q := by dsimp [slantPlace,Adjacent] at near ⊢;omega
-  have cap:=liveInsideCap live
-  by_cases inn : obInside s.H p
+    (w : zG s c (mkEdge (qB s p) (qB s q)))
+    (hit : mkEdge (qB s p) (qB s q)∈qD (oneSide h c) (2*(s.r+1)+t+1) (run (oneSide h c) (2*(s.r+1)+t)))
+    (live : (qB s p,u)∈(run (oneSide h c) (2*(s.r+1)+t)).live)
+    (turn : qB s q-qB s p∈branchDirs ((qB s p).1-u.1,(qB s p).2-u.2)) :
+    mkEdge (qB s p) (qB s q)∈((qM s).script (qP s c)).jetsAt (t+1) ∨
+    ql         (qj            s c) (run (oneSide h c) (2*(s.r+1)+t)) (mkEdge (qB         s p) (qB         s q)) := by
+  have hd:=zV (allTips _ _ _ _ _ live).2 turn
+  have near : qC       (qB         s p) (qB         s q) := by
+    change heading _ ((qB s q).1-(qB s p).1) ((qB s q).2-(qB s p).2) at hd
+    unfold heading at hd;unfold qC;split at hd <;> omega
+  have lnear : qC       p q := by dsimp [qB,qC] at near ⊢;omega
+  have cap:=qR live
+  by_cases inn : qO s.H p
   · right
-    refine ⟨slantPlace s p,u,slantInsideAt.mpr ⟨inn,cap⟩,live,?_⟩
+    refine ⟨qB s p,u,zL.mpr ⟨inn,cap⟩,live,?_⟩
     exact Finset.mem_image.mpr ⟨_,List.mem_toFinset.mpr turn,by
-      change mkEdge _ (slantPlace s p+(slantPlace s q-slantPlace s p))=_
+      change mkEdge _ (qB s p+(qB s q-qB s p))=_
       congr 1;abel⟩
   · left;apply addJet _ cap
     have rest:=(slantSeenShape big lnear w).resolve_left inn
-    have wall : obVertex s.H p := by
+    have wall : qo       s.H p := by
       rcases rest with qi|tang|tang
       · have bd:=slantWatchRange near w
         exact (slantEntryClosed s range qi lnear bd.1 bd.2 hit).resolve_left inn
-      all_goals dsimp [obTangent,obVertex,obRim,Prod.swap] at tang ⊢;omega
+      all_goals dsimp [zB,qo,obRim,Prod.swap] at tang ⊢;omega
     apply slantSocket s range big wall live _ rest
-    have diff : slantPlace s q-slantPlace s p=(q.1-p.1,q.2-p.2) := by
-      apply Prod.ext <;> dsimp [slantPlace] <;> ring
+    have diff : qB         s q-qB         s p=(q.1-p.1,q.2-p.2) := by
+      apply Prod.ext <;> dsimp [qB] <;> ring
     rwa [diff] at turn
 
 theorem slantEnter (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge}
-    (range : c≤3*(h:ℤ)) (big : 2 ≤ s.H) (w : slantWatched s c e)
-    (hit : e∈accepted (oneSide h c) (2*(s.r+1)+t+1) (run (oneSide h c) (2*(s.r+1)+t))) :
-    e∈((slantFrame s).script (slantChild s c)).jetsAt (t+1) ∨
-    fromInside (slantInterior s c) (run (oneSide h c) (2*(s.r+1)+t)) e := by
+    (range : c≤3*(h:ℤ)) (big : 2 ≤ s.H) (w : zG s c e)
+    (hit : e∈qD (oneSide h c) (2*(s.r+1)+t+1) (run (oneSide h c) (2*(s.r+1)+t))) :
+    e∈((qM s).script (qP s c)).jetsAt (t+1) ∨
+    ql         (qj            s c) (run (oneSide h c) (2*(s.r+1)+t)) e := by
   have raw:=(Finset.mem_filter.mp (Finset.mem_filter.mp hit).1).1
-  let g:=slantFrame s
+  let g:=qM s
   rcases Finset.mem_union.mp raw with branches|jet
   · obtain ⟨⟨a,u⟩,live,br⟩:=Finset.mem_biUnion.mp branches
     obtain ⟨d,turn,eq⟩:=Finset.mem_image.mp br
     let p:=g.inverse a; let q:=g.inverse (a+d)
-    have pa : slantPlace s p=a := g.point_inverse _
-    have qb : slantPlace s q=a+d := g.point_inverse _
-    have er : mkEdge (slantPlace s p) (slantPlace s q)=e := by rw [pa,qb];exact eq
+    have pa : qB s p=a := g.point_inverse _
+    have qb : qB s q=a+d := g.point_inverse _
+    have er : mkEdge (qB         s p) (qB         s q)=e := by rw [pa,qb];exact eq
     rw [←er] at w hit ⊢
     apply turnEntry s range big w hit (by rwa [pa])
     rw [pa,qb,show a+d-a=d by abel];exact List.mem_toFinset.mp turn
   · change e∈oneJet h (2*(s.r+1)+t+1) c at jet
     let p:=g.inverse e.1;let q:=g.inverse e.2
-    have pa : slantPlace s p=e.1 := g.point_inverse _
-    have qb : slantPlace s q=e.2 := g.point_inverse _
-    have eq : mkEdge (slantPlace s p) (slantPlace s q)=e := by rw [pa,qb,w.1]
-    have near : Adjacent p q := by
-      have hd:=(currentEdges (allTips h c _) hit).2.2
+    have pa : qB s p=e.1 := g.point_inverse _
+    have qb : qB s q=e.2 := g.point_inverse _
+    have eq : mkEdge (qB         s p) (qB         s q)=e := by rw [pa,qb,w.1]
+    have near : qC       p q := by
+      have hd:=(zA (allTips h c _) hit).2.2
       rw [←pa,←qb] at hd
-      dsimp [heading,Adjacent,slantPlace] at hd ⊢;split at hd <;>omega
+      dsimp [heading,qC,qB] at hd ⊢;split at hd <;>omega
     have seen:=slantSeenShape big near (eq.symm ▸ w)
-    have both:=bothVertices (eq.symm ▸ jet)
+    have both:=qT (eq.symm ▸ jet)
     rcases seen with ip|iq|tg|tg
     · exact False.elim (slantNoJet ip both.1)
     · exact False.elim (slantNoJet iq both.2)
@@ -8578,7 +8578,7 @@ theorem slantEnter (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge}
           rcases mk_cases (z-1,z/2-1) (z-1,z/2) with ord|ord <;> rw [ord]
         · simp at jet
       rw [←pa,←qb] at vertical
-      dsimp [slantPlace,obTangent] at vertical tg;omega
+      dsimp [qB,zB] at vertical tg;omega
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -8592,7 +8592,7 @@ open SlantCrossFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 
 private theorem SlantCrossFacts.obWallShape {h : ℕ} {e : Edge} (wall : e∈(oblique h).walls) (dg : isDiag e=true) :
-    ∃a b,mkEdge a b=e ∧ obDiagonal h a b := by
+    ∃a b,mkEdge a b=e ∧ qu         h a b := by
   rcases Finset.mem_union.mp wall with back|roof
   · obtain ⟨i,_,w⟩:=Finset.mem_biUnion.mp back
     simp only [Finset.mem_insert,Finset.mem_singleton] at w
@@ -8602,33 +8602,33 @@ private theorem SlantCrossFacts.obWallShape {h : ℕ} {e : Edge} (wall : e∈(ob
     simp only [Finset.mem_insert,Finset.mem_singleton] at w
     rcases w with rfl|rfl
     · refine ⟨_,_,rfl,Or.inl ?_⟩; simp [diag_mk,obLip] at dg
-      dsimp [roofDiagonal,obLip];omega
+      dsimp [zH,obLip];omega
     · refine ⟨_,_,rfl,Or.inr ?_⟩; simp [diag_mk,obLip] at dg
-      dsimp [roofDiagonal,obLip,Prod.swap];omega
+      dsimp [zH,obLip,Prod.swap];omega
 
 theorem slantNoWallCross (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge}
-    (range : c≤3*(h:ℤ)) (watch : slantWatched s c e)
-    (add : e∈accepted (oneSide h c) (t+1) (run (oneSide h c) t)) (dia : isDiag e=true) :
-    oppDiag e∉((slantFrame s).script (slantChild s c)).walls := by
+    (range : c≤3*(h:ℤ)) (watch : zG s c e)
+    (add : e∈qD (oneSide h c) (t+1) (run (oneSide h c) t)) (dia : isDiag e=true) :
+    oppDiag e∉((qM         s).script (qP         s c)).walls := by
   intro hit
   obtain ⟨f,hf,img⟩:=Finset.mem_image.mp hit
-  have dg : isDiag f=true := by rw [←(slantFrame s).edge_diag f,img]; exact opposite_is_diagonal dia
+  have dg : isDiag f=true := by rw [←(qM s).edge_diag f,img]; exact opposite_is_diagonal dia
   obtain ⟨a,b,loc,se⟩:=obWallShape hf dg
   rw [←loc,Frame.edge_mk,slantAt,slantAt] at img
-  let P:=slantPlace s a;let Q:=slantPlace s b
+  let P:=qB s a;let Q:=qB s b
   have oriented : P.1<Q.1 ∧ P.2<Q.2 := by
-    dsimp [P,Q,slantPlace];rcases se with s0|s0 <;>dsimp [roofDiagonal,Prod.swap] at s0 <;> omega
+    dsimp [P,Q,qB];rcases se with s0|s0 <;>dsimp [zH,Prod.swap] at s0 <;> omega
   have corners : mkEdge (e.1.1,e.2.2) (e.2.1,e.1.2)=oppDiag e := rfl
-  have near : Adjacent e.1 e.2 := by
-    have u:=(currentEdges (allTips h c t) add).2.2
-    unfold heading at u; unfold Adjacent; split at u <;> omega
-  have box:=slantWatchRange near (show slantWatched s c (mkEdge e.1 e.2) from watch.1.symm ▸ watch)
+  have near : qC       e.1 e.2 := by
+    have u:=(zA (allTips h c t) add).2.2
+    unfold heading at u; unfold qC; split at u <;> omega
+  have box:=slantWatchRange near (show zG s c (mkEdge e.1 e.2) from watch.1.symm ▸ watch)
   have cut : P.1+P.2<c := by
     rcases in_mk_edge (img.trans corners.symm) with ⟨u,v⟩|⟨u,v⟩
     all_goals change P=_ at u; change Q=_ at v; rw [u,v] at oriented;rw [u]; dsimp at oriented ⊢;omega
-  obtain ⟨n,wall⟩:=slantDiagonalBorn s se range cut
+  obtain ⟨n,wall⟩:=zZ s se range cut
   rw [img] at wall
-  have good : mkEdge e.1 e.2∈accepted (oneSide h c) (t+1) (run (oneSide h c) t) := by rwa [watch.1]
+  have good : mkEdge e.1 e.2∈qD       (oneSide h c) (t+1) (run (oneSide h c) t) := by rwa [watch.1]
   exact Oblique.noFuture (k:=n) good (by rwa [watch.1]) (by rwa [watch.1])
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
@@ -8641,20 +8641,20 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 
 theorem slantCopiedFits (s : Seed) {h : ℕ} {c : ℤ} (range : c≤3*(h:ℤ))
     (big : 2 ≤ s.H) (t : ℕ) (stop : 2*(s.r+1)+t≤2*h) :
-    Fits (slantInterior s c) (slantWatched s c)
-      (run (oneSide h c) (2*(s.r+1)+t)) (run ((slantFrame s).script (slantChild s c)) t) := by
+    Fits (qj s c) (zG s c)
+      (run (oneSide h c) (2*(s.r+1)+t)) (run ((qM         s).script (qP         s c)) t) := by
   apply runFitsUntil _ _ (2*(s.r+1)) t (slantInitial s h c big) _ t (by omega)
   intro q before
   have bound : 2*(s.r+1)+q≤2*h := by omega
   constructor
   · intro p _
-    change insideCap c p=slantMask s c ((slantFrame s).inverse p)
-    unfold slantMask;rw [show slantPlace s ((slantFrame s).inverse p)=p from (slantFrame s).point_inverse p]
+    change qn c p=zp s c ((qM s).inverse p)
+    unfold zp;rw [show qB s ((qM s).inverse p)=p from (qM s).point_inverse p]
   · intro e _;rfl
-  · exact fun w dg=>watchShadow w dg
-  · exact wallsRemain _ _
+  · exact fun w dg=>zx w dg
+  · exact qx _ _
   · intro e w a dg;exact slantNoWallCross s range w a dg
-  · intro e _ free;rwa [accepted_eq_free]
+  · intro e _ free;rwa [zD]
   · intro e _ jet;exact slantEmit s bound jet
   · intro e w hit;exact slantEnter s range big w hit
   · exact fun _ raw=>slantLocalize raw
@@ -8663,21 +8663,21 @@ theorem slantCopiedFits (s : Seed) {h : ℕ} {c : ℤ} (range : c≤3*(h:ℤ))
 
 theorem slantCopiedTip (s : Seed) {h : ℕ} {c : ℤ} (range : c≤3*(h:ℤ))
     (big : 2 ≤ s.H) (t : ℕ) (stop : 2*(s.r+1)+t≤2*h) (p u : Point)
-    (inside : obInside s.H p) (mask : slantMask s c p=true) :
-    ((slantPlace s p,slantPlace s u)∈(run (oneSide h c) (2*(s.r+1)+t)).live) ↔
-    (p,u)∈(run (slantChild s c) t).live :=
+    (inside : qO s.H p) (mask : zp s c p=true) :
+    ((qB s p,qB s u)∈(run (oneSide h c) (2*(s.r+1)+t)).live) ↔
+    (p,u)∈(run (qP s c) t).live :=
   ((slantCopiedFits s range big t stop).tips
-    (slantInsideAt.mpr ⟨inside,of_decide_eq_true mask⟩)).trans (slantPlacedTips s c t p u)
+    (zL.mpr ⟨inside,of_decide_eq_true mask⟩)).trans (slantPlacedTips s c t p u)
 
 theorem slantCopiedWitness (s : Seed) {h T : ℕ} {c : ℤ} (range : c≤3*(h:ℤ))
-    (big : 2 ≤ s.H) (stop : T≤2*h) {p U : Point} (inside : obInside s.H p)
-    (live : (slantPlace s p,U)∈(run (oneSide h c) T).live) :
-    2*(s.r+1)<T ∧ ∃u,slantPlace s u=U ∧ (p,u)∈(run (slantChild s c) (T-2*(s.r+1))).live := by
-  have cut:=liveInsideCap live
+    (big : 2 ≤ s.H) (stop : T≤2*h) {p U : Point} (inside : qO s.H p)
+    (live : (qB s p,U)∈(run (oneSide h c) T).live) :
+    2*(s.r+1)<T ∧ ∃u,qB         s u=U ∧ (p,u)∈(run (qP         s c) (T-2*(s.r+1))).live := by
+  have cut:=qR live
   have bound:=(allTips h c T _ _ live).1.2.2
-  have past : 2*(s.r+1)<T := by dsimp [slantPlace,obInside,Seed.r] at bound inside ⊢;omega
-  let u:=(slantFrame s).inverse U
-  have place : slantPlace s u=U := (slantFrame s).point_inverse _
+  have past : 2*(s.r+1)<T := by dsimp [qB,qO,Seed.r] at bound inside ⊢;omega
+  let u:=(qM s).inverse U
+  have place : qB s u=U := (qM s).point_inverse _
   refine ⟨past,u,place,?_⟩
   apply (slantCopiedTip s range big _ (by omega) p u inside (decide_eq_true cut)).mp
   rwa [place,show 2*(s.r+1)+(T-2*(s.r+1))=T by omega]
@@ -8700,59 +8700,59 @@ theorem maskRunEq (a b : Script) (I : Point→Prop)
   induction t with
   | zero=>exact init
   | succ t ih=>
-    have batch : accepted a (t+1) (run a t)=accepted b (t+1) (run b t) := by
-      rw [ih];unfold accepted free offers;rw [jets,edges]
+    have batch : qD       a (t+1) (run a t)=qD       b (t+1) (run b t) := by
+      rw [ih];unfold qD free offers;rw [jets,edges]
     have hist : (run a (t+1)).edges=(run b (t+1)).edges := by
       change (run a t).edges∪_= (run b t).edges∪_; rw [batch,ih]
     have records : (run a (t+1)).live=(run b (t+1)).live := by
       ext e;obtain ⟨p,u⟩:=e
       by_cases inp : I p
-      · change (p,u)∈arrivals a (run a t).edges _ ↔ (p,u)∈arrivals b (run b t).edges _
-        rw [memArrivals,memArrivals,allow p inp,batch,ih]
+      · change (p,u)∈qd a (run a t).edges _ ↔ (p,u)∈qd b (run b t).edges _
+        rw [qF,qF,allow p inp,batch,ih]
       · exact iff_of_false (fun h=>inp (ac _ _ _ h)) (fun h=>inp (bc _ _ _ h))
     rcases ha : run a (t+1) with ⟨s,l⟩;rcases hb : run b (t+1) with ⟨v,w⟩
     rw [ha,hb] at hist records
     cases hist; cases records;rfl
 
-theorem agreeingAxialMasks {h : ℕ} (hp : 0<h) (M N : Point→Bool)
-    (site : ∀p,sideInside (2*h) p → M p=N p)
-    (inlet : ∀ t r,r∈axialJets h t → M r.1=N r.1) (t : ℕ) :
-    run (withCuts (axial h).walls (axialJets h) M) t =
-      run (withCuts (axial h).walls (axialJets h) N) t := by
-  apply maskRunEq (withCuts (axial h).walls (axialJets h) M) (withCuts (axial h).walls (axialJets h) N) (sideInside (2*h)) rfl _ rfl site _ _ t
-  · intro n;unfold withCuts;dsimp only;congr 1
+theorem zw {h : ℕ} (hp : 0<h) (M N : Point→Bool)
+    (site : ∀p,qG (2*h) p → M p=N p)
+    (inlet : ∀ t r,r∈qH h t → M r.1=N r.1) (t : ℕ) :
+    run (qQ (axial h).walls (qH h) M) t =
+      run (qQ       (axial h).walls (qH        h) N) t := by
+  apply maskRunEq (qQ (axial h).walls (qH h) M) (qQ (axial h).walls (qH h) N) (qG (2*h)) rfl _ rfl site _ _ t
+  · intro n;unfold qQ;dsimp only;congr 1
     ext r;simp only [Finset.mem_filter]
-    by_cases yes : r∈axialJets h n
+    by_cases yes : r∈qH h n
     · rw [inlet n r yes]
     · simp [yes]
   · exact fun t p u m=>(Oblique.capturedAxial h hp M t p u m).1
   · exact fun t p u m=>(Oblique.capturedAxial h hp N t p u m).1
 
-theorem initialAxialJets {h t : ℕ} {r : Point×Point} (m : r∈axialJets h t) :
+theorem initialAxialJets {h t : ℕ} {r : Point×Point} (m : r∈qH h t) :
     0≤r.1.1 ∧ r.1.1≤2*h ∧ 0≤r.1.2 ∧ r.1.2≤2*h := by
-  unfold axialJets at m;split at m
+  unfold qH at m;split at m
   · simp only [Finset.mem_insert,Finset.mem_singleton] at m
     rcases m with rfl|rfl <;> dsimp <;>omega
   · simp at m
 
-def northEarly (s : Seed) : Point→Bool := fun p=>decide (1<(northPlace s p).1)
+def zl (s : Seed) : Point→Bool := fun p=>decide (1<(qA s p).1)
 
 theorem northUncutSum (s : Seed) {D : ℕ} (age : s.r≤D) (p : Point)
     (small : p.1≤2*s.H ∧ p.2≤2*s.H) :
-    (northPlace s p).1+(northPlace s p).2<6*(D:ℤ) := by
+    (qA         s p).1+(qA         s p).2<6*(D:ℤ) := by
   have hp : 0<s.H := by dsimp [Seed.H]; positivity
-  dsimp [northPlace,Seed.r,Seed.y] at age ⊢; omega
+  dsimp [qA,Seed.r,Seed.y] at age ⊢; omega
 
 theorem northLoose (s : Seed) {D : ℕ} (age : s.r≤D) (t : ℕ) :
-    run (northChild s (6*(D:ℤ))) t =
-      run (withCuts (axial s.H).walls (axialJets s.H) (northEarly s)) t := by
-  apply agreeingAxialMasks (by dsimp [Seed.H];positivity)
+    run (qL s (6*(D:ℤ))) t =
+      run (qQ       (axial s.H).walls (qH        s.H) (zl         s)) t := by
+  apply zw                 (by dsimp [Seed.H];positivity)
   · intro p inner
-    have bd : p.1≤2*s.H ∧ p.2≤2*s.H := by dsimp [sideInside] at inner;omega
-    simp [northMask,northEarly,northUncutSum s age p bd]
+    have bd : p.1≤2*s.H ∧ p.2≤2*s.H := by dsimp [qG] at inner;omega
+    simp [zJ,zl,northUncutSum s age p bd]
   · intro n r nr
     have ⟨_,a,_,b⟩:=initialAxialJets nr
-    simp [northMask,northEarly,northUncutSum s age _ ⟨a,b⟩]
+    simp [zJ,zl,northUncutSum s age _ ⟨a,b⟩]
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -8765,13 +8765,13 @@ end HiddenRoofFacts
 open HiddenRoofFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
-def upperRoof (H : ℕ) : Finset Edge :=
+def zo (H : ℕ) : Finset Edge :=
   (Finset.range (2*H)).image (fun i=>mkEdge (sideLip H true i) (sideLip H true (i+1)))
 
-theorem roofUnion (h : ℕ) : (axial h).walls=(oneSide h 0).walls∪upperRoof h := by
+theorem roofUnion (h : ℕ) : (axial h).walls=(oneSide h 0).walls∪zo        h := by
   ext e
-  change e∈axialRear h∪axialRoofs h ↔ e∈(axialRear h∪oneRoof h)∪upperRoof h
-  simp only [axialRoofs,oneRoof,upperRoof,Finset.mem_union,Finset.mem_biUnion,Finset.mem_insert,
+  change e∈qv h∪zv h ↔ e∈(qv h∪oneRoof h)∪zo h
+  simp only [zv,oneRoof,zo,Finset.mem_union,Finset.mem_biUnion,Finset.mem_insert,
     Finset.mem_singleton,Finset.mem_image]
   constructor
   · rintro (b|⟨i,r,eq|eq⟩)
@@ -8783,7 +8783,7 @@ theorem roofUnion (h : ℕ) : (axial h).walls=(oneSide h 0).walls∪upperRoof h 
     · exact Or.inr ⟨i,r,Or.inl eq.symm⟩
     · exact Or.inr ⟨i,r,Or.inr eq.symm⟩
 
-private theorem HiddenRoofFacts.high {h : ℕ} {e : Edge} (w : e∈upperRoof h) :
+private theorem HiddenRoofFacts.high {h : ℕ} {e : Edge} (w : e∈zo h) :
     2*(h:ℤ)<e.1.1+e.1.2 ∧ 2*(h:ℤ)<e.2.1+e.2.2 := by
   obtain ⟨i,_,rfl⟩:=Finset.mem_image.mp w
   rcases mk_cases (sideLip h true i) (sideLip h true (i+1)) with eq|eq <;> rw [eq] <;> dsimp [sideLip] <;> omega
@@ -8795,8 +8795,8 @@ private theorem HiddenRoofFacts.smallOffer {h t : ℕ} {c : ℤ} {e : Edge}
   rcases Finset.mem_union.mp raw with src|jet
   · obtain ⟨⟨p,u⟩,lit,branch⟩:=Finset.mem_biUnion.mp src
     obtain ⟨b,dir,rfl⟩:=Finset.mem_image.mp branch
-    have base:=liveInsideCap lit
-    have hd:=nextDirection (allTips _ _ _ _ _ lit).2 (List.mem_toFinset.mp dir)
+    have base:=qR lit
+    have hd:=zV (allTips _ _ _ _ _ lit).2 (List.mem_toFinset.mp dir)
     dsimp only at *
     rcases mk_cases p (p.1+b.1,p.2+b.2) with ord|ord <;> rw [ord] <;> dsimp
     all_goals unfold heading at hd;split at hd <;> omega
@@ -8808,18 +8808,18 @@ private theorem HiddenRoofFacts.smallOffer {h t : ℕ} {c : ℤ} {e : Edge}
 
 theorem oneSideWithRoof (h : ℕ) (c : ℤ) (trim : c≤2*(h:ℤ)-1) (t : ℕ) :
     let a:=oneSide h c
-    let b:=withCuts (axial h).walls (axialJets h) (insideCap c)
-    (run b t).edges=(run a t).edges∪upperRoof h ∧ (run b t).live=(run a t).live := by
-  let a:=oneSide h c;let b:=withCuts (axial h).walls (axialJets h) (insideCap c)
+    let b:=qQ (axial h).walls (qH h) (qn c)
+    (run b t).edges=(run a t).edges∪zo        h ∧ (run b t).live=(run a t).live := by
+  let a:=oneSide h c;let b:=qQ (axial h).walls (qH h) (qn c)
   have jets (n : ℕ) : b.jetsAt n=a.jetsAt n := by
-    change unoriented ((axialJets h n).filter _)=oneJet h n c
-    unfold axialJets oneJet; by_cases time : 4≤n ∧ n≤2*h ∧ n%2=0
+    change qW ((qH h n).filter _)=oneJet h n c
+    unfold qH oneJet; by_cases time : 4≤n ∧ n≤2*h ∧ n%2=0
     · rw [if_pos time]
       have far : ¬((n:ℤ)-1+(2*(h:ℤ)-((n:ℤ)/2-1))<c) := by omega
       by_cases near : (n:ℤ)-1+((n:ℤ)/2-1)<c
-      all_goals simp [unoriented,insideCap,Finset.filter_insert,Finset.filter_singleton,near,far,time.1,time.2.1,time.2.2]
-    · rw [if_neg time,if_neg (by omega)];simp [unoriented]
-  change (run b t).edges=(run a t).edges∪upperRoof h ∧ (run b t).live=(run a t).live
+      all_goals simp [qW,qn,Finset.filter_insert,Finset.filter_singleton,near,far,time.1,time.2.1,time.2.2]
+    · rw [if_neg time,if_neg (by omega)];simp [qW]
+  change (run b t).edges=(run a t).edges∪zo h ∧ (run b t).live=(run a t).live
   induction t with
   | zero=>exact ⟨roofUnion h,rfl⟩
   | succ t ih=>
@@ -8828,25 +8828,25 @@ theorem oneSideWithRoof (h : ℕ) (c : ℤ) (trim : c≤2*(h:ℤ)-1) (t : ℕ) :
       ext e;unfold free;rw [Finset.mem_filter,Finset.mem_filter,raw,ih.1]
       by_cases offer : e∈offers a (t+1) (run a t)
       · have shape:=smallOffer offer
-        have off : e∉upperRoof h := by intro atW;have hi:=high atW;omega
-        have opp : oppDiag e∉upperRoof h := by
+        have off : e∉zo        h := by intro atW;have hi:=high atW;omega
+        have opp : oppDiag e∉zo        h := by
           intro atW;have hi:=high atW
           unfold oppDiag at hi
           rcases mk_cases (e.1.1,e.2.2) (e.2.1,e.1.2) with eq|eq <;> rw [eq] at hi <;> dsimp at hi <;> omega
-        simp [off,opp,a,b,oneSide,withCuts]
+        simp [off,opp,a,b,oneSide,qQ]
       · simp [offer]
-    have adds : accepted b (t+1) (run b t)=accepted a (t+1) (run a t) := by unfold accepted;rw [fr]
+    have adds : qD       b (t+1) (run b t)=qD       a (t+1) (run a t) := by unfold qD;rw [fr]
     constructor
     · change (run b t).edges∪_=((run a t).edges∪_)∪_
       rw [adds,ih.1,Finset.union_right_comm]
     · ext r;obtain ⟨p,u⟩:=r
-      change (_,_)∈arrivals b (run b t).edges _ ↔ (p,u)∈arrivals a (run a t).edges _
-      rw [memArrivals,memArrivals,adds,ih.1]
+      change (_,_)∈qd b (run b t).edges _ ↔ (p,u)∈qd a (run a t).edges _
+      rw [qF,qF,adds,ih.1]
       have va : b.allowed p=a.allowed p := rfl
       rw [va]
       by_cases gate : a.allowed p=true
       · have keep : p.1+p.2<c := of_decide_eq_true gate
-        have below : p∉vertices (upperRoof h) := by
+        have below : p∉vertices (zo        h) := by
           intro present;obtain ⟨e,atW,ep⟩:=Finset.mem_biUnion.mp present
           have hi:=high atW
           simp only [Finset.mem_insert,Finset.mem_singleton] at ep;rcases ep with rfl|rfl <;>omega
@@ -8864,10 +8864,10 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 def northCut (s : Seed) (c : ℤ) := c-3*(s.U:ℤ)-s.V-s.H+3
 
 theorem northGate (s : Seed) (c : ℤ) (p : Point) :
-    northMask s c p=true ↔ (s.H:ℤ)+s.V-s.U<p.2 ∧ p.1+p.2<northCut s c := by
-  simp [northMask,northPlace,Seed.r,Seed.y,northCut];omega
+    zJ        s c p=true ↔ (s.H:ℤ)+s.V-s.U<p.2 ∧ p.1+p.2<northCut s c := by
+  simp [zJ,qA,Seed.r,Seed.y,northCut];omega
 theorem slantIsCut (s : Seed) (c : ℤ) :
-    slantChild s c=obliqueCut s.H (obRear s.H) (slantCut s c) := slantChildLimited s c
+    qP s c=obliqueCut s.H (obRear s.H) (slantCut s c) := xB s c
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -8880,24 +8880,24 @@ end UpperHalfFacts
 open UpperHalfFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1
 
-def RelEdges (H : ℤ) (A B : Finset Edge) : Prop := ∀e,refl H e∈A ↔ e∈B
+def zs (H : ℤ) (A B : Finset Edge) : Prop := ∀e,refl H e∈A ↔ e∈B
 def RelLive (H : ℤ) (A B : Finset (Point×Point)) : Prop :=
   ∀p u,(point H p,point H u)∈A ↔ (p,u)∈B
 
-private theorem UpperHalfFacts.crossStar {H : ℤ} {A B : Finset Edge} (edges : RelEdges H A B) {p q : Point} :
+private theorem UpperHalfFacts.crossStar {H : ℤ} {A B : Finset Edge} (edges : zs H A B) {p q : Point} :
     point H q∈neighbors A (point H p) ↔ q∈neighbors B p := by
   rw [neighbor_iff,neighbor_iff]
   constructor
-  · rintro ⟨f,hit,ends⟩;exact ⟨refl H f,(edges _).mp (by simpa using hit),(incident (H:=H)).mp (by simpa using ends)⟩
-  · rintro ⟨e,hit,ends⟩;exact ⟨refl H e,(edges _).mpr hit,incident.mpr ends⟩
+  · rintro ⟨f,hit,ends⟩;exact ⟨refl H f,(edges _).mp (by simpa using hit),(zm       (H:=H)).mp (by simpa using ends)⟩
+  · rintro ⟨e,hit,ends⟩;exact ⟨refl H e,(edges _).mpr hit,zm.mpr ends⟩
 
-private theorem UpperHalfFacts.crossSites {H : ℤ} {A B : Finset Edge} (edges : RelEdges H A B) {p : Point} :
+private theorem UpperHalfFacts.crossSites {H : ℤ} {A B : Finset Edge} (edges : zs H A B) {p : Point} :
     point H p∈vertices A ↔ p∈vertices B := by
   rw [vertex_iff,vertex_iff]
   exact ⟨fun ⟨u,m⟩=>⟨point H u,(crossStar edges).mp (by simpa using m)⟩,
     fun ⟨u,m⟩=>⟨point H u,(crossStar edges).mpr m⟩⟩
 
-private theorem UpperHalfFacts.crossDegree {H : ℤ} {A B : Finset Edge} (edges : RelEdges H A B) (p : Point) :
+private theorem UpperHalfFacts.crossDegree {H : ℤ} {A B : Finset Edge} (edges : zs H A B) (p : Point) :
     (neighbors A (point H p)).card=(neighbors B p).card := by
   have eq : neighbors A (point H p)=(neighbors B p).image (point H) := by
     ext u
@@ -8906,8 +8906,8 @@ private theorem UpperHalfFacts.crossDegree {H : ℤ} {A B : Finset Edge} (edges 
   rw [eq,Finset.card_image_of_injective];exact fun _ _ h=>pointInj.mp h
 
 private theorem UpperHalfFacts.crossRaw {H : ℤ} {a b : Script} {z w : State} {t : ℕ}
-    (jets : RelEdges H (a.jetsAt t) (b.jetsAt t)) (records : RelLive H z.live w.live) :
-    RelEdges H (offers a t z) (offers b t w) := by
+    (jets : zs H (a.jetsAt t) (b.jetsAt t)) (records : RelLive H z.live w.live) :
+    zs       H (offers a t z) (offers b t w) := by
   intro e
   constructor
   · intro raw
@@ -8922,38 +8922,38 @@ private theorem UpperHalfFacts.crossRaw {H : ℤ} {a b : Script} {z w : State} {
       exact Finset.mem_union_left _ (Finset.mem_biUnion.mpr ⟨(point H p,point H u),(records _ _).mpr m,branchForward H br⟩)
     · exact Finset.mem_union_right _ ((jets _).mpr jet)
 
-theorem crossRun (H : ℤ) (a b : Script) (walls : RelEdges H a.walls b.walls)
-    (jets : ∀t,RelEdges H (a.jetsAt t) (b.jetsAt t)) (seeds : RelLive H a.seeds b.seeds)
+theorem crossRun (H : ℤ) (a b : Script) (walls : zs H a.walls b.walls)
+    (jets : ∀t,zs H (a.jetsAt t) (b.jetsAt t)) (seeds : RelLive H a.seeds b.seeds)
     (allow : ∀p,a.allowed (point H p)=b.allowed p) (can : ∀e,a.allowsEdge (refl H e)=b.allowsEdge e)
-    (t : ℕ) : RelEdges H (run a t).edges (run b t).edges ∧ RelLive H (run a t).live (run b t).live := by
+    (t : ℕ) : zs       H (run a t).edges (run b t).edges ∧ RelLive H (run a t).live (run b t).live := by
   induction t with
   | zero=>exact ⟨walls,seeds⟩
   | succ t ih=>
     have raw:=crossRaw (jets (t+1)) ih.2
-    have fr : RelEdges H (free a (t+1) (run a t)) (free b (t+1) (run b t)) := by
+    have fr : zs       H (free a (t+1) (run a t)) (free b (t+1) (run b t)) := by
       intro e;unfold free
       rw [Finset.mem_filter,Finset.mem_filter,raw,can,ih.1,reflDiag,←reflOpp,ih.1]
-    have ad : RelEdges H (accepted a (t+1) (run a t)) (accepted b (t+1) (run b t)) := by
-      intro e;unfold accepted;rw [Finset.mem_filter,Finset.mem_filter,fr,reflDiag,←reflOpp,fr]
+    have ad : zs       H (qD       a (t+1) (run a t)) (qD       b (t+1) (run b t)) := by
+      intro e;unfold qD;rw [Finset.mem_filter,Finset.mem_filter,fr,reflDiag,←reflOpp,fr]
     constructor
     · intro e;change _∈(run a t).edges∪_ ↔ _∈(run b t).edges∪_
       rw [Finset.mem_union,Finset.mem_union,ih.1,ad]
-    · intro p u;change (_,_)∈arrivals a (run a t).edges _ ↔ (p,u)∈arrivals b (run b t).edges _
-      rw [memArrivals,memArrivals,crossSites ih.1,allow,crossDegree ad,crossStar ad]
+    · intro p u;change (_,_)∈qd a (run a t).edges _ ↔ (p,u)∈qd b (run b t).edges _
+      rw [qF,qF,crossSites ih.1,allow,crossDegree ad,crossStar ad]
 
 def upperAxial (h : ℕ) :=
-  withCuts (axial h).walls (axialJets h) (fun p=>decide ((h:ℤ)<p.2))
+  qQ (axial h).walls (qH h) (fun p=>decide ((h:ℤ)<p.2))
 
 theorem upperToLower (h t : ℕ) :
     RelLive h (run (upperAxial h) t).live (run (half h (axial h)) t).live := by
-  apply (crossRun h (upperAxial h) (half h (axial h)) (standardSym h (rearSym h)).walls _ (by intro p u;simp [upperAxial,half,axial,withCuts]) _ (by intro e;rfl) t).2
+  apply (crossRun h (upperAxial h) (half h (axial h)) (standardSym h (rearSym h)).walls _ (by intro p u;simp [upperAxial,half,axial,qQ      ]) _ (by intro e;rfl) t).2
   · intro n e
-    have lo:=halfJets h n (axialRear h)
+    have lo:=halfJets h n (qv h)
     change (half h (axial h)).jetsAt n=lowJets h n at lo
     rw [lo]
     unfold lowJets
-    change refl (h:ℤ) e∈unoriented ((axialJets h n).filter _) ↔ _
-    unfold axialJets;split
+    change refl (h:ℤ) e∈qW ((qH h n).filter _) ↔ _
+    unfold qH;split
     · rename_i gate
       let a : Point:=((n:ℤ)-1,(n:ℤ)/2-1)
       let b : Point:=((n:ℤ)-1,(n:ℤ)/2)
@@ -8976,8 +8976,8 @@ theorem upperToLower (h t : ℕ) :
         · rintro ⟨rfl|rfl,ok⟩;exact False.elim (visa ok);rfl
         · rintro rfl;exact ⟨Or.inr rfl,visA⟩
       rw [sel]
-      simp only [unoriented,Finset.image_singleton,Finset.mem_singleton,ee,reflInj]
-    · simp [unoriented]
+      simp only [qW,Finset.image_singleton,Finset.mem_singleton,ee,reflInj]
+    · simp [qW]
   · intro p;change decide ((h:ℤ)<(point h p).2)= (true && decide (p.2<(h:ℤ)))
     rw [Bool.true_and];apply Bool.eq_iff_iff.mpr;simp only [decide_eq_true_eq];dsimp [point];omega
 
@@ -9057,44 +9057,44 @@ namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
 theorem emptyPriorFirst (H : ℕ) (M : Point→Bool) (t : ℕ) (early : t<4) :
-    run (withCuts (axial H).walls (axialJets H) M) t=initial (withCuts (axial H).walls (axialJets H) M) := by
+    run (qQ       (axial H).walls (qH        H) M) t=initial (qQ       (axial H).walls (qH        H) M) := by
   induction t with
   | zero=>rfl
   | succ t ih=>
     rw [run,ih (by omega)]
-    have jet : axialJets H (t+1)=∅ := by simp [axialJets,show ¬4≤t+1 by omega]
-    simp [advance,accepted,free,offers,arrivals,initial,withCuts,unoriented,jet,vertices]
+    have jet : qH        H (t+1)=∅ := by simp [qH       ,show ¬4≤t+1 by omega]
+    simp [advance,qD,free,offers,qd,initial,qQ,qW,jet,vertices]
 
 theorem firstPositiveAge {H t : ℕ} {M : Point→Bool} {p u : Point}
-    (live : (p,u)∈(run (withCuts (axial H).walls (axialJets H) M) t).live) : 4≤t := by
+    (live : (p,u)∈(run (qQ       (axial H).walls (qH        H) M) t).live) : 4≤t := by
   by_contra! lt
   rw [emptyPriorFirst H M t lt] at live
-  simp [initial,withCuts] at live
+  simp [initial,qQ] at live
 
 /-- At the first possible local installation time each admissible record
 must have come directly from one of the canonical mouth inputs. -/
 theorem firstPair {H : ℕ} {M : Point→Bool} {p u : Point} (wide : 2≤H)
-    (live : (p,u)∈(run (withCuts (axial H).walls (axialJets H) M) 4).live) :
+    (live : (p,u)∈(run (qQ (axial H).walls (qH H) M) 4).live) :
     (u=(3,1) ∧ p=(3,2)) ∨ (u=(3,2*(H:ℤ)-1) ∧ p=(3,2*(H:ℤ)-2)) := by
-  let a:=withCuts (axial H).walls (axialJets H) M
-  change (p,u)∈arrivals a (run a 3).edges (accepted a 4 (run a 3)) at live
+  let a:=qQ (axial H).walls (qH H) M
+  change (p,u)∈qd a (run a 3).edges (qD a 4 (run a 3)) at live
   rw [emptyPriorFirst H M 3 (by decide)] at live
-  obtain ⟨empty,_,_,nbr⟩:=memArrivals.mp live
+  obtain ⟨empty,_,_,nbr⟩:=qF.mp live
   obtain ⟨ed,acc,ep⟩:=(neighbor_iff _ _ _).mp nbr
   have raw:=(Finset.mem_filter.mp (Finset.mem_filter.mp acc).1).1
   rcases Finset.mem_union.mp raw with fromTip|jet
-  · simpa [a,initial,withCuts] using fromTip
+  · simpa [a,initial,qQ] using fromTip
   · obtain ⟨⟨b,v⟩,filtered,eq⟩:=Finset.mem_image.mp jet
     have body:=(Finset.mem_filter.mp filtered).1
-    change (b,v)∈axialJets H 4 at body
+    change (b,v)∈qH H 4 at body
     have gate : 4≤4 ∧ 4≤2*H ∧ 4%2=0 := by omega
-    unfold axialJets at body;rw [if_pos gate] at body
+    unfold qH at body;rw [if_pos gate] at body
     simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at body
-    have old {b v : Point} (jet' : (b,v)∈axialJets H 4) : b∈vertices (initial a).edges := by
+    have old {b v : Point} (jet' : (b,v)∈qH        H 4) : b∈vertices (initial a).edges := by
       apply sideStaticSite (by omega)
-      unfold axialJets at jet';rw [if_pos gate] at jet'
+      unfold qH at jet';rw [if_pos gate] at jet'
       simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at jet'
-      rcases jet' with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [sideVertex] <;> omega
+      rcases jet' with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [qZ] <;> omega
     have prev : b∈vertices (initial a).edges := old (Finset.mem_filter.mp filtered).1
     change mkEdge b v=ed at eq
     rw [←eq] at ep
@@ -9120,16 +9120,16 @@ theorem northMidSplit (s : Seed) {k : ℕ} (old : 2*s.r-2+4≤2*2^k+2) :
   · exact Or.inr r
 
 theorem centralMidPair (s : Seed) {k : ℕ} {c : ℤ} {v u : Point} (big : 4≤(2:ℕ)^k)
-    (center : s.h=k ∧ s.U=0 ∧ s.V=0) (right : 1<(northPlace s v).1)
-    (live : (v,u)∈(run (northChild s c) 4).live) :
-    northPlace s v=((2:ℤ)^k-1,2*(2:ℤ)^k-1) ∧ northPlace s u=((2:ℤ)^k,2*(2:ℤ)^k-1) := by
+    (center : s.h=k ∧ s.U=0 ∧ s.V=0) (right : 1<(qA s v).1)
+    (live : (v,u)∈(run (qL s c) 4).live) :
+    qA         s v=((2:ℤ)^k-1,2*(2:ℤ)^k-1) ∧ qA         s u=((2:ℤ)^k,2*(2:ℤ)^k-1) := by
   have width : s.H=2^k := by dsimp [Seed.H];rw [center.1]
   have widthi : (s.H:ℤ)=(2:ℤ)^k := by exact_mod_cast width
   have hp : (4:ℤ)≤(s.H:ℤ) := by exact_mod_cast (show 4 ≤ s.H by omega)
   have U:=center.2.1;have V:=center.2.2
   rcases firstPair (by omega) live with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
-  · dsimp [northPlace,Seed.r,Seed.y] at right;omega
-  · constructor <;> apply Prod.ext <;> dsimp [northPlace,Seed.r,Seed.y] <;> omega
+  · dsimp [qA,Seed.r,Seed.y] at right;omega
+  · constructor <;> apply Prod.ext <;> dsimp [qA,Seed.r,Seed.y] <;> omega
 
 end ToothpickGrowth.Room.Frozen.AxialChamber
 end
@@ -9150,52 +9150,52 @@ private theorem MidpointMasksFacts.gridSteps {w U V : ℕ} (hp : 0<w) (gu : 2*w�
   · subst a; exact Or.inr (Or.inl rfl)
   · right;right;have h:=Nat.mul_le_mul_left (2*w) (show a+1≤b by omega);rw [Nat.mul_add,Nat.mul_one] at h;exact h
 
-private theorem MidpointMasksFacts.fullAxial (h : ℕ) : withCuts (axial h).walls (axialJets h) (fun _=>true)=axial h := by
-  simp [withCuts,axial]
+private theorem MidpointMasksFacts.fullAxial (h : ℕ) : qQ       (axial h).walls (qH        h) (fun _=>true)=axial h := by
+  simp [qQ,axial]
 
 theorem northMidIntoFull (s : Seed) {D t : ℕ} (age : s.r≤D) {p u : Point}
-    (live : (p,u)∈(run (northChild s (6*(D:ℤ))) t).live) :
+    (live : (p,u)∈(run (qL s (6*(D:ℤ))) t).live) :
     (p,u)∈(run (axial s.H) t).live := by
   rw [northLoose s age t] at live
-  let A:=northEarly s
+  let A:=zl s
   have hp : 0<s.H := by dsimp [Seed.H];positivity
   have cap:=Oblique.capturedAxial s.H hp A t p u live
   rcases gridSteps hp (seedGridU s) (seedGridV s) with east|same|west
   · have test (q : Point) (pos : 0≤q.2) : A q=true := by
-      change decide (1<(northPlace s q).1)=true
+      change decide (1<(qA s q).1)=true
       apply decide_eq_true
       change 1<1+((s.U:ℤ)-s.V-s.H)+q.2
       omega
-    have eq:=agreeingAxialMasks hp A (fun _=>true) (fun q qi=>test q (by dsimp [sideInside] at qi;omega))
+    have eq:=zw                 hp A (fun _=>true) (fun q qi=>test q (by dsimp [qG] at qi;omega))
       (fun n r src=>test r.1 (initialAxialJets src).2.2.1) t
     rw [fullAxial] at eq
     rwa [←eq]
   · have masks : A=(fun q=>decide ((s.H:ℤ)<q.2)) := by
       funext q;apply Bool.eq_iff_iff.mpr
-      simp [A,northEarly,northPlace,Seed.y,same];omega
-    change (p,u)∈(run (withCuts (axial s.H).walls (axialJets s.H) A) t).live at live
+      simp [A,zl,qA,Seed.y,same];omega
+    change (p,u)∈(run (qQ (axial s.H).walls (qH s.H) A) t).live at live
     rw [masks] at live
     exact Horizontal.upperLivesInFull live
   · have m:=cap.2.1;have v:=cap.1
-    change decide (1<(northPlace s p).1)=true at m
+    change decide (1<(qA s p).1)=true at m
     have inner:=of_decide_eq_true m
-    dsimp [sideInside] at v;dsimp [northPlace,Seed.y] at inner;omega
+    dsimp [qG] at v;dsimp [qA,Seed.y] at inner;omega
 
 theorem slantMidIntoFull (s : Seed) {D t : ℕ} (room : s.r+s.H≤D) {p u : Point}
-    (live : (p,u)∈(run (slantChild s (6*(D:ℤ))) t).live) : (p,u)∈(run (oblique s.H) t).live := by
-  let A:=slantChild s (6*(D:ℤ))
+    (live : (p,u)∈(run (qP         s (6*(D:ℤ))) t).live) : (p,u)∈(run (oblique s.H) t).live := by
+  let A:=qP s (6*(D:ℤ))
   let B:=oblique s.H
   have hp : 0<s.H := by dsimp [Seed.H];positivity
-  have fits (q : Point) (xy : q.1≤2*s.H ∧ q.2≤2*s.H) : (slantPlace s q).1+(slantPlace s q).2<6*(D:ℤ) := by
-    dsimp [slantPlace,Seed.r] at room ⊢;omega
+  have fits (q : Point) (xy : q.1≤2*s.H ∧ q.2≤2*s.H) : (qB         s q).1+(qB         s q).2<6*(D:ℤ) := by
+    dsimp [qB,Seed.r] at room ⊢;omega
   have eq : run A t=run B t := by
-    apply maskRunEq A B (obInside s.H) rfl _ rfl _ _ _ t
+    apply maskRunEq A B (qO s.H) rfl _ rfl _ _ _ t
     · intro n
-      change unoriented ((obJets s.H n).filter _)=unoriented (obJets s.H n)
+      change qW ((obJets s.H n).filter _)=qW (obJets s.H n)
       congr 1
       apply Finset.filter_true_of_mem
       intro r yes
-      change decide ((slantPlace s r.1).1+(slantPlace s r.1).2<6*(D:ℤ))=true
+      change decide ((qB s r.1).1+(qB s r.1).2<6*(D:ℤ))=true
       apply decide_eq_true;apply fits
       unfold obJets at yes
       split at yes
@@ -9203,10 +9203,10 @@ theorem slantMidIntoFull (s : Seed) {D t : ℕ} (room : s.r+s.H≤D) {p u : Poin
         rcases yes with rfl|rfl <;> dsimp [obLip] <;>omega
       · simp at yes
     · intro q i;change decide (_<_)=true
-      apply decide_eq_true;apply fits;dsimp [obInside] at i;omega
+      apply decide_eq_true;apply fits;dsimp [qO] at i;omega
     · intro n p u hot
-      change (p,u)∈(run (slantChild s _) n).live at hot
-      rw [slantChildLimited] at hot
+      change (p,u)∈(run (qP s _) n).live at hot
+      rw [xB] at hot
       exact Oblique.nativeEnclosure hp _ n p u hot
     · intro n p u hot
       change (p,u)∈(run (oblique s.H) n).live at hot
@@ -9225,16 +9225,16 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 point. The remaining strict half-mask, when present, embeds into the
 ordinary symmetric axial room with the incoming direction preserved. -/
 theorem fullNorth (s : Seed) {c : ℤ} (large : 3*(s.H:ℤ)<northCut s c) {t : ℕ} {p u : Point}
-    (hot : (p,u)∈(run (northChild s c) t).live) : (p,u)∈(run (axial s.H) t).live := by
-  have eq : run (northChild s c) t=run (withCuts (axial s.H).walls (axialJets s.H) (northEarly s)) t := by
-    apply agreeingAxialMasks (by dsimp [Seed.H];positivity)
+    (hot : (p,u)∈(run (qL         s c) t).live) : (p,u)∈(run (axial s.H) t).live := by
+  have eq : run (qL         s c) t=run (qQ       (axial s.H).walls (qH        s.H) (zl         s)) t := by
+    apply zw                 (by dsimp [Seed.H];positivity)
     · intro q inside
       apply Bool.eq_iff_iff.mpr;rw [northGate]
-      simp only [northEarly,decide_eq_true_eq]; dsimp [northPlace,Seed.y,sideInside] at inside ⊢;omega
+      simp only [zl,decide_eq_true_eq]; dsimp [qA,Seed.y,qG] at inside ⊢;omega
     · intro t r jet
       apply Bool.eq_iff_iff.mpr;rw [northGate]
-      simp only [northEarly,decide_eq_true_eq];dsimp [northPlace,Seed.y]
-      unfold axialJets at jet;split at jet
+      simp only [zl,decide_eq_true_eq];dsimp [qA,Seed.y]
+      unfold qH at jet;split at jet
       · simp only [Finset.mem_insert,Finset.mem_singleton] at jet
         rcases jet with rfl|rfl <;> dsimp <;>omega
       · simp at jet
@@ -9257,13 +9257,13 @@ theorem obJetBounds {h t : ℕ} {p q : Point} (yes : (p,q)∈obJets h t) :
 set_option maxHeartbeats 900000 in
 theorem fullSlantCut (h : ℕ) (hp : 0<h) {c : ℤ} (large : 4*(h:ℤ)≤c) (t : ℕ) :
     run (obliqueCut h (obRear h) c) t=run (oblique h) t := by
-  apply maskRunEq (obliqueCut h (obRear h) c) (oblique h) (obInside h) rfl _ rfl _ _ _ t
+  apply maskRunEq (obliqueCut h (obRear h) c) (oblique h) (qO h) rfl _ rfl _ _ _ t
   · intro n
-    change unoriented ((obJets h n).filter _)=unoriented (obJets h n)
+    change qW ((obJets h n).filter _)=qW (obJets h n)
     congr 1;apply Finset.filter_true_of_mem
     rintro ⟨p,q⟩ j;change decide (p.1+p.2<c)=true;apply decide_eq_true;have l:=obJetBounds j;omega
   · intro p z;change decide (p.1+p.2<c)=true
-    apply decide_eq_true;dsimp [obInside] at z;omega
+    apply decide_eq_true;dsimp [qO] at z;omega
   · intro n p u m;change (p,u)∈(run (Oblique.limited h (obRear h) (fun n=>decide (n<c))) n).live at m
     exact Oblique.nativeEnclosure hp _ n p u m
   · intro n p u m;rw [←Oblique.noLimit] at m;exact Oblique.nativeEnclosure hp _ n p u m
@@ -9308,11 +9308,11 @@ theorem midSlantAbove (k : ℕ) {h : ℕ} {c : ℤ} {p u : Point} (sz : 2^k+1≤
   have e : 2*2^k+2=2*(R+1) := by dsimp [R];omega
   rw [e] at live front
   obtain ⟨i,j,jp,T,atHe,on⟩:=slantAddress sz front live
-  have sum : i+j=R := by dsimp [nodeClock] at T;omega
+  have sum : i+j=R := by dsimp [qE] at T;omega
   change pascal (i+j) ((i:ℤ)-j)≠0 at on
   rw [sum] at on
   have lr:=dyadicBit on
-  rw [←atHe];dsimp [pupil,slantNode];omega
+  rw [←atHe];dsimp [pupil,qJ];omega
 
 theorem noNorthTipAtTwo (k : ℕ) {h : ℕ} {c : ℤ} {p u : Point} (sz : 2^k≤h)
     (large : 4≤(2:ℕ)^k) (base : 5<c)
@@ -9322,16 +9322,16 @@ theorem noNorthTipAtTwo (k : ℕ) {h : ℕ} {c : ℤ} {p u : Point} (sz : 2^k≤
   have re : (R:ℤ)=(2:ℤ)^k := by simp [R]
   have age : n+2=R := by dsimp [n,R];omega
   have tm : 4+2*n+1=2*2^k+1 := by dsimp [n,R];omega
-  have xc:=liveInsideCap live
+  have xc:=qR live
   have cap : p.1+3+2*(n:ℤ)<c := by omega
-  have value:=northOddSigned (h:=h) (by omega) base n (by omega) p.1 (by omega) cap
+  have value:=zW             (h:=h) (by omega) base n (by omega) p.1 (by omega) cap
   rw [tm,show n+3=R+1 by omega] at value
-  have whereAt : northSite (2*2^k+1) p.1=p := by apply Prod.ext <;> dsimp [northSite] <;> omega
-  have present : northSite (2*2^k+1) p.1∈points (run (oneSide h c) (2*2^k+1)) :=
-    whereAt.symm ▸ point_mem.mpr ⟨u,live⟩
+  have whereAt : qK        (2*2^k+1) p.1=p := by apply Prod.ext <;> dsimp [qK] <;> omega
+  have present : qK (2*2^k+1) p.1∈points (run (oneSide h c) (2*2^k+1)) :=
+    whereAt.symm ▸ qY.mpr ⟨u,live⟩
   have first : pascal R 0=0 := by by_contra! on;have bad:=dyadicBit on;omega
   have second : pascal R 2=0 := by by_contra! on;have bad:=dyadicBit on;omega
-  rw [northBit,if_pos present,x] at value
+  rw [zK,if_pos present,x] at value
   change (1:ZMod 2)=pascal R 0+pascal R 2 at value
   rw [first,second,add_zero] at value;exact one_ne_zero value
 
@@ -9340,7 +9340,7 @@ theorem terminalParent {D h : ℕ} {c : ℤ} {p u : Point} (size : 4≤D) (below
     u.1=2 ∧ u.2=p.2 ∧ ∃v,(u,v)∈(run (oneSide h c) (2*D+1)).live := by
   obtain ⟨j,_,rfl,uX⟩:=wall
   have behind : (1:ℤ)+(2*(j:ℤ)+1)<level ((2*D+1)+1) := by dsimp [level] at *;omega
-  obtain ⟨v,hot,_⟩:=parentOfDelayed (t:=2*D+1) live behind
+  obtain ⟨v,hot,_⟩:=zg (t:=2*D+1) live behind
   have dir:=(allTips h c (2*D+2) _ _ live).2
   rw [heading,if_pos (by omega)] at dir
   exact ⟨uX,by dsimp at dir ⊢;omega,v,hot⟩
@@ -9368,17 +9368,17 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 private theorem WestCensusFacts.noAxialLate {h t : ℕ} (done : (run (axial h) (2*h)).live=∅) (age : 2*h≤t) :
     (run (axial h) t).live=∅ := by
   apply noReturnOfNoJets done _ t age
-  intro n late;simp [axial,axialJets,unoriented,show ¬n≤2*h by omega]
+  intro n late;simp [axial,qH       ,qW        ,show ¬n≤2*h by omega]
 
 private theorem WestCensusFacts.noObliqueLate {h t : ℕ} (done : (run (oblique h) (2*h)).live=∅) (age : 2*h≤t) :
     (run (oblique h) t).live=∅ := by
   apply noReturnOfNoJets done _ t age
-  intro n late;simp [oblique,obJets,unoriented,show ¬n≤2*h by omega]
+  intro n late;simp [oblique,obJets,qW        ,show ¬n≤2*h by omega]
 
 private theorem WestCensusFacts.midNorthRecord (k K : ℕ) (big : 4≤(2:ℕ)^k) {T : ℕ} {p u : Point}
     (near : 2*2^k+1≤T ∧ T≤2*2^k+2) (right : 1<p.1)
     (smaller : ∀j<k, 2≤(2:ℕ)^j → (run (axial (2^j)) (2*2^j)).live=∅)
-    (old : OldNorthPocket K p) (live : (p,u)∈(run (oneSide (2*2^k) (6*(2:ℤ)^k)) T).live) :
+    (old : zn K p) (live : (p,u)∈(run (oneSide (2*2^k) (6*(2:ℤ)^k)) T).live) :
     T=2*2^k+2 ∧ p=((2:ℤ)^k-1,2*(2:ℤ)^k-1) ∧ u=((2:ℤ)^k,2*(2:ℤ)^k-1) := by
   let D:ℕ:=2^k
   have re : (D:ℤ)=(2:ℤ)^k := by simp [D]
@@ -9398,7 +9398,7 @@ private theorem WestCensusFacts.midNorthRecord (k K : ℕ) (big : 4≤(2:ℕ)^k)
 
 private theorem WestCensusFacts.noMidSlant (k K : ℕ) (big : 4≤(2:ℕ)^k) {p u : Point}
     (smaller : ∀j<k, 2≤(2:ℕ)^j → (run (oblique (2^j)) (2*2^j)).live=∅)
-    (pocket : SlantPocket K p) (live : (p,u)∈(run (oneSide (2*2^k) (6*(2:ℤ)^k)) (2*2^k+2)).live) : False := by
+    (pocket : xA          K p) (live : (p,u)∈(run (oneSide (2*2^k) (6*(2:ℤ)^k)) (2*2^k+2)).live) : False := by
   let D:ℕ:=2^k
   have re : (D:ℤ)=(2:ℤ)^k := by simp [D]
   obtain ⟨s,large,_,v,vi,rfl⟩:=pocket
@@ -9441,7 +9441,7 @@ theorem westCensusOfSmaller (k : ℕ) (kp : 2≤k)
     · have impossible:=midNorthRecord k (k+2) big (by omega) east ax north old
       omega
     · obtain ⟨s,wide,_,v,vi,eq⟩:=slant
-      rw [←eq] at xx; dsimp [slantPlace,obInside] at vi xx;omega
+      rw [←eq] at xx; dsimp [qB,qO] at vi xx;omega
   · push_cast at high;omega
   · have too:=midSlantAbove k (by omega) comp front;omega
   · simpa only [re] using (midNorthRecord k (k+2) big (by omega) east ax north comp).2
@@ -9456,10 +9456,10 @@ namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary
 
 theorem insideCropped {h t : ℕ} {c : ℤ} {p u : Point} (hp : 0<h) (trim : c≤2*(h:ℤ)-1)
-    (live : (p,u)∈(run (oneSide h c) t).live) : sideInside (2*h) p := by
+    (live : (p,u)∈(run (oneSide h c) t).live) : qG         (2*h) p := by
   have eq:=(oneSideWithRoof h c trim t).2
-  have r : (p,u)∈(run (withCuts (axial h).walls (axialJets h) (insideCap c)) t).live := eq.symm ▸ live
-  exact (Oblique.capturedAxial h hp (insideCap c) t p u r).1
+  have r : (p,u)∈(run (qQ (axial h).walls (qH h) (qn c)) t).live := eq.symm ▸ live
+  exact (Oblique.capturedAxial h hp (qn c) t p u r).1
 
 /-- For a proper sum-cut the physical rear is one-way for the entire run.
 It follows from the ordinary axial enclosure, since adjoining the dormant
@@ -9470,17 +9470,17 @@ theorem allAgeRear {h t : ℕ} {c : ℤ} {p u : Point} (hp : 0<h) (trim : c≤2*
   · exact Or.inr east
   left
   have cell:=insideCropped hp trim live
-  have at1 : p.1=1 ∧ 0<p.2 ∧ p.2<2*h ∧ p.2%2=1 := by dsimp [sideInside] at cell;omega
+  have at1 : p.1=1 ∧ 0<p.2 ∧ p.2<2*h ∧ p.2%2=1 := by dsimp [qG] at cell;omega
   have ux : u.1=2 := by
     cases t with
     | zero=>simp [run,initial,oneSide] at live
     | succ t=>
       have lag : p.1+p.2<level (t+1) := by
         have lim:=(allTips _ _ _ _ _ live).1.2.1;unfold level;omega
-      obtain ⟨v,source,_,_,near⟩:=parentOfDelayed live lag
+      obtain ⟨v,source,_,_,near⟩:=zg live lag
       have prev:=insideCropped hp trim source
       have hd:=(allTips _ _ _ _ _ live).2
-      dsimp [sideInside,Adjacent] at prev near
+      dsimp [qG,qC] at prev near
       unfold heading at hd;split at hd <;> omega
   let i:=((p.2-1)/2).toNat
   have ii : (i:ℤ)=(p.2-1)/2 := Int.toNat_of_nonneg (by omega)
@@ -9502,115 +9502,115 @@ private theorem NorthLateFacts.mkTouches {a b p : Point} (v : touches (mkEdge a 
 
 theorem northNoWallCrossLate (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge}
     (base : 5<c) (age : 3 ≤ s.r) (limit : c≤2*(h:ℤ)-1)
-    (watch : northWatched s c e)
-    (add : e∈accepted (oneSide h c) (t+1) (run (oneSide h c) t)) (dia : isDiag e=true) :
-    oppDiag e∉((northFrame s).script (northChild s c)).walls := by
+    (watch : qg s c e)
+    (add : e∈qD (oneSide h c) (t+1) (run (oneSide h c) t)) (dia : isDiag e=true) :
+    oppDiag e∉((qI         s).script (qL         s c)).walls := by
   intro hit
   obtain ⟨f,hf,img⟩:=Finset.mem_image.mp hit
   have dg : isDiag f=true := by
-    rw [←(northFrame s).edge_diag f,img]; exact opposite_is_diagonal dia
+    rw [←(qI s).edge_diag f,img]; exact opposite_is_diagonal dia
   obtain ⟨a,b,loc,se⟩:=Oblique.axialWallShape hf dg
   rw [←loc,Frame.edge_mk,northAt,northAt] at img
-  let P:=northPlace s a
-  let Q:=northPlace s b
-  have oriented : P.2<Q.2 := by dsimp [P,Q,northPlace]; unfold sideDiagonal at se; omega
+  let P:=qA s a
+  let Q:=qA s b
+  have oriented : P.2<Q.2 := by dsimp [P,Q,qA]; unfold qV at se; omega
   have corners : mkEdge (e.1.1,e.2.2) (e.2.1,e.1.2)=oppDiag e := rfl
-  have near : Adjacent e.1 e.2 := by
-    have u:=(currentEdges (allTips h c t) add).2.2
-    unfold heading at u; unfold Adjacent; split at u <;> omega
-  have box:=northWatchRange near (show northWatched s c (mkEdge e.1 e.2) from watch.1.symm ▸ watch)
+  have near : qC       e.1 e.2 := by
+    have u:=(zA (allTips h c t) add).2.2
+    unfold heading at u; unfold qC; split at u <;> omega
+  have box:=zt near (show qg s c (mkEdge e.1 e.2) from watch.1.symm ▸ watch)
   have h1 : e.1.2≤2*(h:ℤ)-1 := by omega
   have h2 : e.2.2≤2*(h:ℤ)-1 := by omega
   have whereAt : 1<P.1 ∧ P.1+P.2<c ∧ Q.2≤2*(h:ℤ)-1 := by
     rcases in_mk_edge (img.trans corners.symm) with ⟨u,v⟩|⟨u,v⟩
     all_goals change P=_ at u; change Q=_ at v; rw [u,v] at oriented ⊢; dsimp at oriented ⊢; omega
-  obtain ⟨n,_,wall⟩:=northDiagonalBorn s base age se whereAt.1 whereAt.2.1 whereAt.2.2
+  obtain ⟨n,_,wall⟩:=zT s base age se whereAt.1 whereAt.2.1 whereAt.2.2
   rw [img] at wall
-  have good : mkEdge e.1 e.2∈accepted (oneSide h c) (t+1) (run (oneSide h c) t) := by rwa [watch.1]
+  have good : mkEdge e.1 e.2∈qD       (oneSide h c) (t+1) (run (oneSide h c) t) := by rwa [watch.1]
   exact Oblique.noFuture (k:=n) good (by rwa [watch.1]) (by rwa [watch.1])
 
 private theorem NorthLateFacts.toPlacedJet {s : Seed} {c : ℤ} {t : ℕ} {p q : Point}
-    (sched : (p,q)∈axialJets s.H t) (right : 1<(northPlace s p).1)
-    (cap : (northPlace s p).1+(northPlace s p).2<c) :
-    mkEdge (northPlace s p) (northPlace s q)∈((northFrame s).script (northChild s c)).jetsAt t := by
-  have image0 : mkEdge p q∈(northChild s c).jetsAt t :=
+    (sched : (p,q)∈qH s.H t) (right : 1<(qA s p).1)
+    (cap : (qA s p).1+(qA s p).2<c) :
+    mkEdge (qA         s p) (qA         s q)∈((qI         s).script (qL         s c)).jetsAt t := by
+  have image0 : mkEdge p q∈(qL s c).jetsAt t :=
     Finset.mem_image.mpr ⟨(p,q),Finset.mem_filter.mpr ⟨sched,decide_eq_true ⟨right,cap⟩⟩,rfl⟩
-  change _∈((northChild s c).jetsAt t).image (northFrame s).edge
-  simpa only [Frame.edge_mk,northAt] using Finset.mem_image_of_mem (northFrame s).edge image0
+  change _∈((qL s c).jetsAt t).image (qI s).edge
+  simpa only [Frame.edge_mk,northAt] using Finset.mem_image_of_mem (qI s).edge image0
 
 private theorem NorthLateFacts.turnEntry (s : Seed) {h t : ℕ} {c : ℤ} {p q u : Point}
     (base : 5<c) (age : 3 ≤ s.r) (big : 2 ≤ s.H) (stop : c≤2*(h:ℤ)-1)
-    (w : northWatched s c (mkEdge (northPlace s p) (northPlace s q)))
-    (hit : mkEdge (northPlace s p) (northPlace s q)∈accepted (oneSide h c) (t+1) (run (oneSide h c) t))
-    (live : (northPlace s p,u)∈(run (oneSide h c) t).live)
-    (turn : northPlace s q-northPlace s p∈branchDirs ((northPlace s p).1-u.1,(northPlace s p).2-u.2)) :
-    mkEdge (northPlace s p) (northPlace s q)∈((northFrame s).script (northChild s c)).jetsAt (t+1-(2*s.r-2)) ∨
-    fromInside (northInterior s c) (run (oneSide h c) t) (mkEdge (northPlace s p) (northPlace s q)) := by
-  have hd:=nextDirection (allTips _ _ _ _ _ live).2 turn
-  have close : Adjacent (northPlace s p) (northPlace s q) := by
-    change heading (t+1) ((northPlace s q).1-(northPlace s p).1) ((northPlace s q).2-(northPlace s p).2) at hd
-    unfold heading at hd; unfold Adjacent; split at hd <;> omega
-  have lnear : Adjacent p q := by dsimp [Adjacent,northPlace] at close ⊢; omega
-  obtain ⟨right,rightQ,pc,qc⟩:=northWatchRange close w
-  have cap:=liveInsideCap live
-  have ps : (northPlace s p).2≤2*(h:ℤ)-2 := by omega
-  by_cases inn : sideInside (2*s.H) p
+    (w : qg s c (mkEdge (qA s p) (qA s q)))
+    (hit : mkEdge (qA s p) (qA s q)∈qD (oneSide h c) (t+1) (run (oneSide h c) t))
+    (live : (qA s p,u)∈(run (oneSide h c) t).live)
+    (turn : qA s q-qA s p∈branchDirs ((qA s p).1-u.1,(qA s p).2-u.2)) :
+    mkEdge (qA s p) (qA s q)∈((qI s).script (qL s c)).jetsAt (t+1-(2*s.r-2)) ∨
+    ql         (qU            s c) (run (oneSide h c) t) (mkEdge (qA         s p) (qA         s q)) := by
+  have hd:=zV (allTips _ _ _ _ _ live).2 turn
+  have close : qC       (qA         s p) (qA         s q) := by
+    change heading (t+1) ((qA s q).1-(qA s p).1) ((qA s q).2-(qA s p).2) at hd
+    unfold heading at hd; unfold qC; split at hd <;> omega
+  have lnear : qC       p q := by dsimp [qC,qA] at close ⊢; omega
+  obtain ⟨right,rightQ,pc,qc⟩:=zt close w
+  have cap:=qR live
+  have ps : (qA         s p).2≤2*(h:ℤ)-2 := by omega
+  by_cases inn : qG (2*s.H) p
   · right
-    refine ⟨northPlace s p,u,insideAt.mpr ⟨inn,right,cap⟩,live,?_⟩
+    refine ⟨qA s p,u,zh.mpr ⟨inn,right,cap⟩,live,?_⟩
     exact Finset.mem_image.mpr ⟨_,List.mem_toFinset.mpr turn,by
-      change mkEdge _ (northPlace s p+(northPlace s q-northPlace s p))=_
+      change mkEdge _ (qA s p+(qA s q-qA s p))=_
       congr 1; abel⟩
-  · have inner := (northWatchInside lnear w).resolve_left inn
-    have qw : (northPlace s q).2≤2*(h:ℤ)-1 := by omega
+  · have inner := (zq lnear w).resolve_left inn
+    have qw : (qA         s q).2≤2*(h:ℤ)-1 := by omega
     have rim:=(northEntryClosed s base age inner lnear right rightQ pc qc (by omega) qw hit).resolve_left inn
     exact Or.inl (toPlacedJet (northOnlyScripted s base age big rim inner right cap (by omega) live turn) right cap)
 
 theorem northEnterLate (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge}
     (base : 5<c) (age : 3 ≤ s.r) (big : 2 ≤ s.H) (stop : c≤2*(h:ℤ)-1)
-    (w : northWatched s c e)
-    (hit : e∈accepted (oneSide h c) (t+1) (run (oneSide h c) t)) :
-    e∈((northFrame s).script (northChild s c)).jetsAt (t+1-(2*s.r-2)) ∨
-    fromInside (northInterior s c) (run (oneSide h c) t) e := by
+    (w : qg s c e)
+    (hit : e∈qD (oneSide h c) (t+1) (run (oneSide h c) t)) :
+    e∈((qI s).script (qL s c)).jetsAt (t+1-(2*s.r-2)) ∨
+    ql         (qU            s c) (run (oneSide h c) t) e := by
   have raw:=(Finset.mem_filter.mp (Finset.mem_filter.mp hit).1).1
-  let g:=northFrame s
+  let g:=qI s
   rcases Finset.mem_union.mp raw with branches|jet
   · obtain ⟨⟨a,u⟩,live,br⟩:=Finset.mem_biUnion.mp branches
     obtain ⟨d,turn,eq⟩:=Finset.mem_image.mp br
     change mkEdge a (a+d)=e at eq
     let p:=g.inverse a
     let q:=g.inverse (a+d)
-    have pa : northPlace s p=a := g.point_inverse _
-    have qb : northPlace s q=a+d := g.point_inverse _
+    have pa : qA s p=a := g.point_inverse _
+    have qb : qA s q=a+d := g.point_inverse _
     change mkEdge a (a+d)=e at eq
-    have er : mkEdge (northPlace s p) (northPlace s q)=e := by rwa [pa,qb]
+    have er : mkEdge (qA         s p) (qA         s q)=e := by rwa [pa,qb]
     rw [←er] at w hit ⊢
     apply turnEntry s base age big stop w hit (by rwa [pa])
     rw [pa,qb,show a+d-a=d by abel];exact List.mem_toFinset.mp turn
   · change e∈oneJet h (t+1) c at jet
     let p:=g.inverse e.1
     let q:=g.inverse e.2
-    have pa : northPlace s p=e.1 := g.point_inverse _
-    have qb : northPlace s q=e.2 := g.point_inverse _
-    have eq : mkEdge (northPlace s p) (northPlace s q)=e := by rw [pa,qb,w.1]
-    have near : Adjacent p q := by
-      have hd:=(currentEdges (allTips h c t) hit).2.2
+    have pa : qA s p=e.1 := g.point_inverse _
+    have qb : qA s q=e.2 := g.point_inverse _
+    have eq : mkEdge (qA         s p) (qA         s q)=e := by rw [pa,qb,w.1]
+    have near : qC       p q := by
+      have hd:=(zA (allTips h c t) hit).2.2
       rw [←pa,←qb] at hd
-      dsimp [heading,Adjacent,northPlace] at hd ⊢; split at hd <;> omega
-    have ins:=northWatchInside near (eq.symm ▸ w)
-    have both:=bothVertices (eq.symm ▸ jet)
+      dsimp [heading,qC,qA] at hd ⊢; split at hd <;> omega
+    have ins:=zq near (eq.symm ▸ w)
+    have both:=qT (eq.symm ▸ jet)
     rcases ins with ip|iq
     · exact False.elim (northJetMiss s age ip both.1)
     · exact False.elim (northJetMiss s age iq both.2)
 
 theorem northParentWatchLate {s : Seed} {h t : ℕ} {c : ℤ} {e : Edge} {p : Point}
     (size : 0<h) (stop : c≤2*(h:ℤ)-1)
-    (inside : northInterior s c p) (new : p∉vertices (run (oneSide h c) t).edges)
-    (add : e∈accepted (oneSide h c) (t+1) (run (oneSide h c) t))
-    (whereAt : touches e p) : northWatched s c e := by
-  have make (a b : Point) (repr : mkEdge a b=e) (src : admittedNorth c a) (target : b=p) :
-      northWatched s c e := by
+    (inside : qU s c p) (new : p∉vertices (run (oneSide h c) t).edges)
+    (add : e∈qD (oneSide h c) (t+1) (run (oneSide h c) t))
+    (whereAt : touches e p) : qg           s c e := by
+  have make (a b : Point) (repr : mkEdge a b=e) (src : zM c a) (target : b=p) :
+      qg           s c e := by
     apply watchArrival inside whereAt (repr ▸ canon_mk _ _) (northOffWall inside whereAt)
-    have dst : admittedNorth c b := target ▸ inside.2
+    have dst : zM c b := target ▸ inside.2
     rw [←repr];rcases mk_cases a b with v|v <;> rw [v]
     · exact ⟨src,dst⟩
     · exact ⟨dst,src⟩
@@ -9625,7 +9625,7 @@ theorem northParentWatchLate {s : Seed} {h t : ℕ} {c : ℤ} {e : Edge} {p : Po
     have target:=touch a (a+b) repr (liveOld rfl live)
     have next : 1<a.1+b.1 := by have x:=inside.2.1; rw [←target] at x; exact x
     have status:=allAgeRear size stop live
-    apply make a (a+b) repr ⟨?_,liveInsideCap live⟩ target
+    apply make a (a+b) repr ⟨?_,qR live⟩ target
     rcases status with ⟨i,_,pos,fromR⟩|west
     · obtain ⟨bx,by'⟩:=b
       rw [pos] at dir next
@@ -9640,39 +9640,39 @@ theorem northParentWatchLate {s : Seed} {h t : ℕ} {c : ℤ} {e : Edge} {p : Po
       have eq:=(Finset.mem_singleton.mp jet).symm
       have orig:=jetSource (c:=c) test.1 test.2.1
       obtain ⟨f,wall,inc⟩:=Finset.mem_biUnion.mp orig
-      have old : ((↑(t+1:ℕ):ℤ)-1,(↑(t+1:ℕ):ℤ)/2-1)∈vertices (run (oneSide h c) t).edges := Finset.mem_biUnion.mpr ⟨f,wallsRemain (oneSide h c) t wall,inc⟩
+      have old : ((↑(t+1:ℕ):ℤ)-1,(↑(t+1:ℕ):ℤ)/2-1)∈vertices (run (oneSide h c) t).edges := Finset.mem_biUnion.mpr ⟨f,qx (oneSide h c) t wall,inc⟩
       apply make _ _ eq ⟨by dsimp; omega,test.2.2.2⟩ (touch _ _ eq old)
     · simp at jet
 
 
 theorem northInputTime (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge} (cut : c≤2*(h:ℤ)-1)
-    (input : e∈((northFrame s).script (northChild s c)).jetsAt (t+1)) : 2*s.r-2+t≤2*h := by
+    (input : e∈((qI         s).script (qL         s c)).jetsAt (t+1)) : 2*s.r-2+t≤2*h := by
   obtain ⟨f,hf,_⟩:=Finset.mem_image.mp input
   obtain ⟨⟨p,q⟩,both,_⟩:=Finset.mem_image.mp hf
   obtain ⟨jet,mask⟩:=Finset.mem_filter.mp both
-  have withinRegion : 1<(northPlace s p).1 ∧ (northPlace s p).1+(northPlace s p).2<c := of_decide_eq_true mask
-  change (p,q)∈axialJets s.H (t+1) at jet
-  unfold axialJets at jet;split at jet
+  have withinRegion : 1<(qA s p).1 ∧ (qA s p).1+(qA s p).2<c := of_decide_eq_true mask
+  change (p,q)∈qH s.H (t+1) at jet
+  unfold qH at jet;split at jet
   · simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at jet
-    rcases jet with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [northPlace] at withinRegion <;> omega
+    rcases jet with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [qA] at withinRegion <;> omega
   · simp at jet
 
 theorem northForever (s : Seed) {h : ℕ} {c : ℤ} (base : 5<c) (cut : c≤2*(h:ℤ)-1)
     (age : 3 ≤ s.r) (big : 2 ≤ s.H) (t : ℕ) :
-    Fits (northInterior s c) (northWatched s c)
-      (run (oneSide h c) (2*s.r-2+t)) (run ((northFrame s).script (northChild s c)) t) := by
+    Fits (qU s c) (qg s c)
+      (run (oneSide h c) (2*s.r-2+t)) (run ((qI         s).script (qL         s c)) t) := by
   apply runFits _ _ (2*s.r-2) (northInitial s h c age) _ t
   intro q
   constructor
   · intro p inside
-    change insideCap c p=northMask s c ((northFrame s).inverse p)
-    have pt : northPlace s ((northFrame s).inverse p)=p := (northFrame s).point_inverse p
-    simp [insideCap,northMask,pt,inside.2.1]
+    change qn c p=zJ s c ((qI s).inverse p)
+    have pt : qA s ((qI s).inverse p)=p := (qI s).point_inverse p
+    simp [qn,zJ,pt,inside.2.1]
   · intro e _; rfl
-  · exact fun watch dg=>watchShadow watch dg
-  · exact wallsRemain _ _
+  · exact fun watch dg=>zx watch dg
+  · exact qx _ _
   · intro e w a dg;exact northNoWallCrossLate s base age cut w a dg
-  · intro e _ free;rwa [accepted_eq_free]
+  · intro e _ free;rwa [zD]
   · intro e _ jet;exact northEmit s base age (northInputTime s cut jet) jet
   · intro e w hit
     have d:=northEnterLate s base age big cut w hit
@@ -9690,34 +9690,34 @@ namespace ToothpickGrowth.Room.Frozen.AxialChamber
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AcceptedReplay
 
 theorem slantInputTime (s : Seed) {h t : ℕ} {c : ℤ} {e : Edge} (range : c≤3*(h:ℤ))
-    (input : e∈((slantFrame s).script (slantChild s c)).jetsAt (t+1)) :
+    (input : e∈((qM s).script (qP s c)).jetsAt (t+1)) :
     2*(s.r+1)+t≤2*h := by
   obtain ⟨f,hf,_⟩:=Finset.mem_image.mp input
   obtain ⟨⟨p,q⟩,both,_⟩:=Finset.mem_image.mp hf
   obtain ⟨jet,mask⟩:=Finset.mem_filter.mp both
-  have cap : (slantPlace s p).1+(slantPlace s p).2<c := of_decide_eq_true mask
+  have cap : (qB s p).1+(qB s p).2<c := of_decide_eq_true mask
   change (p,q)∈obJets s.H (t+1) at jet
   unfold obJets at jet;split at jet
   · simp only [Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq,Nat.add_sub_cancel] at jet
-    rcases jet with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [slantPlace,obLip,Seed.r,Prod.swap] at cap ⊢ <;> omega
+    rcases jet with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> dsimp [qB,obLip,Seed.r,Prod.swap] at cap ⊢ <;> omega
   · simp at jet
 
 /-- At any finite clock, the local jet's source sum already enforces
 the exterior size restriction. No global stopping time is required. -/
 theorem slantForever (s : Seed) {h : ℕ} {c : ℤ} (range : c≤3*(h:ℤ)) (big : 2 ≤ s.H) (t : ℕ) :
-    Fits (slantInterior s c) (slantWatched s c)
-      (run (oneSide h c) (2*(s.r+1)+t)) (run ((slantFrame s).script (slantChild s c)) t) := by
+    Fits (qj s c) (zG s c)
+      (run (oneSide h c) (2*(s.r+1)+t)) (run ((qM         s).script (qP         s c)) t) := by
   apply runFits _ _ (2*(s.r+1)) (slantInitial s h c big) _ t
   intro q
   constructor
   · intro p _
-    change insideCap c p=slantMask s c ((slantFrame s).inverse p)
-    unfold slantMask;rw [show slantPlace s ((slantFrame s).inverse p)=p from (slantFrame s).point_inverse p]
+    change qn c p=zp s c ((qM s).inverse p)
+    unfold zp;rw [show qB s ((qM s).inverse p)=p from (qM s).point_inverse p]
   · intro e _;rfl
-  · exact fun w dg=>watchShadow w dg
-  · exact wallsRemain _ _
+  · exact fun w dg=>zx w dg
+  · exact qx _ _
   · intro e w a dg;exact slantNoWallCross s range w a dg
-  · intro e _ free;rwa [accepted_eq_free]
+  · intro e _ free;rwa [zD]
   · intro e _ jet;exact slantEmit s (slantInputTime s range jet) jet
   · intro e w hit;exact slantEnter s range big w hit
   · exact fun _ raw=>slantLocalize raw
@@ -9747,11 +9747,11 @@ theorem boundedAddresses {h k : ℕ} {c : ℤ} (base : 5<c)
     rcases allAgeRear (by omega) cut live with term|inner
     · exact Or.inl term
     right
-    have cap:=liveInsideCap live
+    have cap:=qR live
     have lag : p.1+p.2<level (t+1) := by unfold level;omega
     have buried : p.2<((t+1:ℕ):ℤ)-2 := by omega
-    obtain ⟨v,parent,br,edge,adj⟩:=parentOfDelayed live lag
-    have ap:=liveInsideCap parent
+    obtain ⟨v,parent,br,edge,adj⟩:=zg live lag
+    have ap:=qR parent
     rcases ih u v parent with terminal|⟨east,_,top|slant|northOld|slantOld⟩
     · obtain ⟨i,_,eq,fromR⟩:=terminal
       have xx : u.1=1 := congrArg Prod.fst eq
@@ -9762,66 +9762,66 @@ theorem boundedAddresses {h k : ℕ} {c : ℤ} (base : 5<c)
     · dsimp [level] at slant;omega
     · obtain ⟨s,age,big,done,w,inw,wp⟩:=northOld
       let q:Point:=(p.2-(2*(s.r:ℤ)-4),p.1-(1+s.y))
-      have pq : northPlace s q=p := by apply Prod.ext <;> dsimp [q,northPlace] <;> omega
-      have ad : Adjacent q w := by
-        rw [←wp,←pq] at adj; dsimp [Adjacent,northPlace] at adj ⊢; omega
+      have pq : qA         s q=p := by apply Prod.ext <;> dsimp [q,qA] <;> omega
+      have ad : qC       q w := by
+        rw [←wp,←pq] at adj; dsimp [qC,qA] at adj ⊢; omega
       have g:=northKeepsDelayed (h:=h) (t:=t) (u:=u) s base age big inw ad (wp ▸ east) (pq ▸ inner)
           (wp ▸ ap) (pq ▸ cap) (by rw [wp]; omega) (by rw [pq]; omega)
           (by rwa [wp,pq]) (by rwa [pq]) (by rwa [pq])
       refine ⟨inner,?_,Or.inr (Or.inr (Or.inl ⟨s,age,big,done,q,g,pq⟩))⟩
-      rw [←pq];dsimp [sideInside,northPlace] at g ⊢;omega
+      rw [←pq];dsimp [qG,qA] at g ⊢;omega
     · obtain ⟨s,big,done,w,inw,wp⟩:=slantOld
       let q : Point := (p.1-(2*(s.U:ℤ)+s.V+s.H+2),p.2-((s.U:ℤ)+2*s.V+s.H))
-      have pq : slantPlace s q=p := by apply Prod.ext <;> dsimp [q,slantPlace] <;> omega
-      have ad : Adjacent q w := by
-        rw [←wp,←pq] at adj; dsimp [Adjacent,slantPlace] at adj ⊢; omega
+      have pq : qB         s q=p := by apply Prod.ext <;> dsimp [q,qB] <;> omega
+      have ad : qC       q w := by
+        rw [←wp,←pq] at adj; dsimp [qC,qB] at adj ⊢; omega
       have g:=slantKeepsDelayed (h:=h) (t:=t) (u:=u) s (by omega) inw ad (wp ▸ ap) (pq ▸ cap)
           (by rwa [wp,pq]) (by rwa [pq]) (by rwa [pq])
       refine ⟨inner,?_,Or.inr (Or.inr (Or.inr ⟨s,big,done,q,g,pq⟩))⟩
-      rw [←pq];dsimp [obInside,slantPlace] at g ⊢;omega
+      rw [←pq];dsimp [qO,qB] at g ⊢;omega
 
 theorem northEverTip (s : Seed) {h : ℕ} {c : ℤ} (base : 5<c) (proper : c≤2*(h:ℤ)-1)
     (age : 3 ≤ s.r) (big : 2 ≤ s.H) (t : ℕ) (p u : Point)
-    (inside : sideInside (2*s.H) p) (mask : northMask s c p=true) :
-    ((northPlace s p,northPlace s u)∈(run (oneSide h c) (2*s.r-2+t)).live) ↔
-    (p,u)∈(run (northChild s c) t).live :=
+    (inside : qG (2*s.H) p) (mask : zJ s c p=true) :
+    ((qA s p,qA s u)∈(run (oneSide h c) (2*s.r-2+t)).live) ↔
+    (p,u)∈(run (qL s c) t).live :=
   ((northForever s base proper age big t).tips
-    (insideAt.mpr ⟨inside,of_decide_eq_true mask⟩)).trans (northPlacedTips s c t p u)
+    (zh.mpr ⟨inside,of_decide_eq_true mask⟩)).trans (northPlacedTips s c t p u)
 
 /-- If an admissible pocket record exists at time T, its local age is
 positive. This direction also handles T before the pocket is installed. -/
 theorem northEverWitness (s : Seed) {h T : ℕ} {c : ℤ} (base : 5<c) (proper : c≤2*(h:ℤ)-1)
     (age : 3 ≤ s.r) (big : 2 ≤ s.H) {p U : Point}
-    (inside : sideInside (2*s.H) p) (right : 1<(northPlace s p).1)
-    (live : (northPlace s p,U)∈(run (oneSide h c) T).live) :
-    2*s.r-2<T ∧ ∃u,northPlace s u=U ∧ (p,u)∈(run (northChild s c) (T-(2*s.r-2))).live := by
-  have cut:=liveInsideCap live
+    (inside : qG (2*s.H) p) (right : 1<(qA s p).1)
+    (live : (qA s p,U)∈(run (oneSide h c) T).live) :
+    2*s.r-2<T ∧ ∃u,qA         s u=U ∧ (p,u)∈(run (qL         s c) (T-(2*s.r-2))).live := by
+  have cut:=qR live
   have w:=(allTips h c T _ _ live).1.2.1
-  have low:=(northInteriorBounds (insideAt.mpr ⟨inside,right,cut⟩)).2
+  have low:=(za (zh.mpr ⟨inside,right,cut⟩)).2
   have past : 2*s.r-2<T := by omega
-  let u:=(northFrame s).inverse U
-  have place : northPlace s u=U := (northFrame s).point_inverse _
+  let u:=(qI s).inverse U
+  have place : qA s u=U := (qI s).point_inverse _
   refine ⟨past,u,place,?_⟩
   apply (northEverTip s base proper age big _ p u inside (decide_eq_true ⟨right,cut⟩)).mp
   rwa [place,show 2*s.r-2+(T-(2*s.r-2))=T by omega]
 
 theorem slantEverTip (s : Seed) {h : ℕ} {c : ℤ} (range : c≤3*(h:ℤ))
     (big : 2 ≤ s.H) (t : ℕ) (p u : Point)
-    (inside : obInside s.H p) (mask : slantMask s c p=true) :
-    ((slantPlace s p,slantPlace s u)∈(run (oneSide h c) (2*(s.r+1)+t)).live) ↔
-    (p,u)∈(run (slantChild s c) t).live :=
+    (inside : qO s.H p) (mask : zp s c p=true) :
+    ((qB s p,qB s u)∈(run (oneSide h c) (2*(s.r+1)+t)).live) ↔
+    (p,u)∈(run (qP s c) t).live :=
   ((slantForever s range big t).tips
-    (slantInsideAt.mpr ⟨inside,of_decide_eq_true mask⟩)).trans (slantPlacedTips s c t p u)
+    (zL.mpr ⟨inside,of_decide_eq_true mask⟩)).trans (slantPlacedTips s c t p u)
 
 theorem slantEverWitness (s : Seed) {h T : ℕ} {c : ℤ} (range : c≤3*(h:ℤ))
-    (big : 2 ≤ s.H) {p U : Point} (inside : obInside s.H p)
-    (live : (slantPlace s p,U)∈(run (oneSide h c) T).live) :
-    2*(s.r+1)<T ∧ ∃u,slantPlace s u=U ∧ (p,u)∈(run (slantChild s c) (T-2*(s.r+1))).live := by
-  have cut:=liveInsideCap live
+    (big : 2 ≤ s.H) {p U : Point} (inside : qO s.H p)
+    (live : (qB s p,U)∈(run (oneSide h c) T).live) :
+    2*(s.r+1)<T ∧ ∃u,qB         s u=U ∧ (p,u)∈(run (qP         s c) (T-2*(s.r+1))).live := by
+  have cut:=qR live
   have bound:=(allTips h c T _ _ live).1.2.2
-  have past : 2*(s.r+1)<T := by dsimp [slantPlace,obInside,Seed.r] at bound inside ⊢;omega
-  let u:=(slantFrame s).inverse U
-  have place : slantPlace s u=U := (slantFrame s).point_inverse _
+  have past : 2*(s.r+1)<T := by dsimp [qB,qO,Seed.r] at bound inside ⊢;omega
+  let u:=(qM s).inverse U
+  have place : qB s u=U := (qM s).point_inverse _
   refine ⟨past,u,place,?_⟩
   apply (slantEverTip s range big _ p u inside (decide_eq_true cut)).mp
   rwa [place,show 2*(s.r+1)+(T-2*(s.r+1))=T by omega]
@@ -9840,13 +9840,13 @@ from a genuine strict-interior record at the previous clock. -/
 theorem lateOfChildren {h k T : ℕ} {c : ℤ} (base : 5<c)
     (cut : c≤2*(h:ℤ)-1) (extent : h<2^k) (time : c+2≤(T:ℤ))
     (north : ∀ n, T-1≤n → n≤T → ∀s : Seed, 3 ≤ s.r → 2 ≤ s.H → s.r+s.H≤2^k → 2*s.r-2<n →
-      (run (northChild s c) (n-(2*s.r-2))).live=∅)
+      (run (qL s c) (n-(2*s.r-2))).live=∅)
     (slant : ∀ n, T-1≤n → n≤T → ∀s : Seed, 2 ≤ s.H → s.r+s.H≤2^k → 2*(s.r+1)<n →
-      (run (slantChild s c) (n-2*(s.r+1))).live=∅) :
+      (run (qP s c) (n-2*(s.r+1))).live=∅) :
     (run (oneSide h c) T).live=∅ := by
   have noEast {n : ℕ} (near : T-1≤n) (last : n≤T) {p u : Point}
       (right : 1<p.1) (live : (p,u)∈(run (oneSide h c) n).live) : False := by
-    have cap:=liveInsideCap live
+    have cap:=qR live
     rcases boundedAddresses base cut extent n p u live with ⟨i,_,rfl,_⟩|⟨_,_,top|face|nr|sr⟩
     · norm_num at right
     · omega
@@ -9861,10 +9861,10 @@ theorem lateOfChildren {h k T : ℕ} {c : ℤ} (base : 5<c)
   rintro ⟨p,u⟩ hot
   rcases allAgeRear (by omega) cut hot with term|right
   · obtain ⟨i,_,pos,fromR⟩:=term
-    have cap:=liveInsideCap hot
+    have cap:=qR hot
     obtain ⟨n,rfl⟩:=Nat.exists_eq_succ_of_ne_zero (show T≠0 by omega)
     have lag : p.1+p.2<level (n+1) := by unfold level;omega
-    obtain ⟨v,old,_⟩:=parentOfDelayed hot lag
+    obtain ⟨v,old,_⟩:=zg hot lag
     exact noEast (by omega) (by omega) (by omega) old
   · exact noEast (by omega) (by omega) right hot
 
@@ -9884,9 +9884,9 @@ theorem replayOfTick (s : Side) (H : ℕ) (initialMatch : fits s H 2) (step : Ti
     have prior:=ih (by omega)
     have next:=AcceptedReplay.coupledStep prior (step n pos (by omega) prior)
     rw [nativeAdvance _ _ _ pos] at next
-    have same : advance ((frame s).script (program H)) (clock s n+1) (physical s H n)=physical s H (n+1) := by
-      unfold physical
-      simp only [clock_succ s (by omega : 1≤n),←Frame.run_image (frame s) (program H) (spoutScriptOK ..)]
+    have same : advance ((frame s).script (program H)) (clock s n+1) (qk       s H n)=qk       s H (n+1) := by
+      unfold qk
+      simp only [clock_succ s (by omega : 1≤n),←Frame.run_image (frame s) (program H) (zr ..)]
       rfl
     rw [same] at next
     exact next
@@ -9895,10 +9895,10 @@ theorem readPhysical {s : Side} {H n : ℕ} (match' : fits s H n) {p : Point}
     (source : p∈tips n) (region : inside s H p) :
     ∃v,((frame s).inverse p,v)∈(run (program H) (clock s n)).live := by
   obtain ⟨u,adj⟩:=(vertex_iff _ p).mp (mem_freshLeaves.mp source).1
-  have hot:=(match'.tips region).mp (nativeLive.mpr ⟨source,adj⟩)
+  have hot:=(match'.tips region).mp (qz.mpr ⟨source,adj⟩)
   refine ⟨(frame s).inverse u,?_⟩
   apply (Frame.mem_records (frame s) _ _ _).mp
-  simpa only [Frame.point_inverse,physical,Frame.state] using hot
+  simpa only [Frame.point_inverse,qk,Frame.state] using hot
 
 theorem transferOfWedgeClocks
     (full : ∀s : Side,∀j : ℕ,2≤j → fits s (2^j) (2*2^j-1)) : NativeTransfer := by
@@ -9914,7 +9914,7 @@ theorem transferOfWedgeClocks
   have bounds : box H p := by rcases oct with ⟨yp,xy⟩;dsimp [box];omega
   by_cases axial : 2*p.2≤p.1
   · rw [if_pos axial]
-    have north : northInside p := by
+    have north : qt          p := by
       refine ⟨oct.1,?_⟩
       by_contra! no
       have wrong:=seamDeadline hot oct (by omega)
@@ -9924,7 +9924,7 @@ theorem transferOfWedgeClocks
     refine ⟨v,?_⟩
     simpa only [northInverse,clock,program,show n-1=2*H-2 by omega] using yes
   · rw [if_neg axial]
-    have mid : middleInside p := by rcases oct with ⟨a,b⟩;dsimp [middleInside];omega
+    have mid : qm           p := by rcases oct with ⟨a,b⟩;dsimp [qm];omega
     have equal : fits .middle H n := nn ▸ full .middle j big
     obtain ⟨v,yes⟩:=readPhysical equal hot (show inside .middle H p from ⟨mid,bounds⟩)
     refine ⟨v,?_⟩
@@ -9987,19 +9987,19 @@ private theorem NorthWireFacts.spineFour {H : ℕ} (size : 4≤H) (t : ℕ) (u :
   have seed : (spine 4,spine 3)∈(run (program H) 4).live := by rw [four];decide
   constructor
   · intro hit
-    have time:=@northWallClock (8*H) 4 t (24*(H:ℤ)) (spine 4) u (by decide)
+    have time:=@zc             (8*H) 4 t (24*(H:ℤ)) (spine 4) u (by decide)
       (liveOld (by rfl) seed) hit
     subst t
     exact ⟨rfl,(Prod.mk.inj (Finset.mem_singleton.mp (four ▸ hit))).2⟩
   · rintro ⟨rfl,rfl⟩;exact seed
 
 private theorem NorthWireFacts.nativeWireClock {n a : ℕ} (start : 2≤a) {u : Point} :
-    (beam a,u)∈(nativeState n).live ↔ n=a ∧ u=beam (a-1) := by
+    (beam a,u)∈(qN          n).live ↔ n=a ∧ u=beam (a-1) := by
   have recover : a-1+1=a := by omega
   have oct : Oct (beam a) := by dsimp [Oct,beam];omega
   constructor
   · intro hit
-    obtain ⟨tip,link⟩:=nativeLive.mp hit
+    obtain ⟨tip,link⟩:=qz.mp hit
     have nx:=seamDeadline tip oct (by dsimp [beam];omega)
     change (a:ℤ)=n at nx
     have nt : n=a := by omega
@@ -10011,13 +10011,13 @@ private theorem NorthWireFacts.nativeWireClock {n a : ℕ} (start : 2≤a) {u : 
     subst n
     have both:=beamArrival (a-1) (by omega)
     rw [recover] at both
-    exact nativeLive.mpr both
+    exact qz.mpr both
 
 /-- At every relevant noninitial wire vertex the full predecessor record agrees,
 including the first spout launch (a=5). -/
 theorem northWire {H n a : ℕ} (size : 4≤H) (age : 2≤n)
     (start : 5≤a) (reach : a≤4*H) (u : Point) :
-    ((beam a,u)∈(nativeState n).live ↔ (beam a,u)∈(physical .north H n).live) := by
+    ((beam a,u)∈(qN          n).live ↔ (beam a,u)∈(qk       .north H n).live) := by
   let t:=a-1
   have tpos : 4≤t := by dsimp [t];omega
   have nt : t+1=a := by dsimp [t];omega
@@ -10046,21 +10046,21 @@ theorem northWire {H n a : ℕ} (size : 4≤H) (age : 2≤n)
   · rintro ⟨eq,link⟩;exact ⟨by omega,congrArg _ link⟩
 
 private theorem NorthWireFacts.rearHeading {H n : ℕ} (size : 4≤H) (stop : n<2*H-1)
-    {p u : Point} (rec : (p,u)∈(physical .north H n).live) (axis : p.2=0) :
+    {p u : Point} (rec : (p,u)∈(qk .north H n).live) (axis : p.2=0) :
     u.2=1 := by
   obtain ⟨v,rfl⟩ : ∃ v,(frame .north).point v=p := ⟨_,(frame .north).point_inverse p⟩
   obtain ⟨w,rfl⟩ : ∃ w,(frame .north).point w=u := ⟨_,(frame .north).point_inverse u⟩
   have hit:=((frame .north).mem_records _ v w).mp rec
   change (v,w)∈(run (oneSide (8*H) (24*(H:ℤ))) (n-1)).live at hit
   have early : n-1<2*2^n := by have:=Nat.lt_two_pow_self (n:=n);omega
-  have census:=twoGasketCensusLoose _ n _ (by omega) (by omega) _ early (by omega) v w hit
+  have census:=zI                   _ n _ (by omega) (by omega) _ early (by omega) v w hit
   rw [northPoint] at axis ⊢
   rcases census with ⟨i,ih,whereAt,prior⟩|hi <;> dsimp at axis ⊢ <;> omega
 
 /-- On the fixed northern axis no tracked branch can start from a genuine
 spout record. At that rear every physical predecessor points out of the mask. -/
 theorem northRear {H n : ℕ} (size : 4≤H) (stop : n<2*H-1)
-    {p u : Point} (rec : (p,u)∈(physical .north H n).live) (axis : p.2=0)
+    {p u : Point} (rec : (p,u)∈(qk .north H n).live) (axis : p.2=0)
     {e : Edge} (br : e∈branches p u) (watch : tracked .north H e) : False := by
   have prior:=rearHeading size stop rec axis
   rcases watch with w|⟨no,_⟩
@@ -10108,24 +10108,24 @@ private theorem NorthEntriesFacts.exterior {H : ℕ} {p : Point} (c : closed .no
   · exact Or.inl axis
   right
   have shelf : p.2=p.1/2 := by
-    have imp : ¬northInside p := fun ip=>out ⟨ip,c.2⟩
+    have imp : ¬qt p := fun ip=>out ⟨ip,c.2⟩
     have side:=c.1
-    change northClosed p at side
-    unfold northInside at imp
-    unfold northClosed at side
+    change zS p at side
+    unfold qt at imp
+    unfold zS at side
     omega
   have pos:=c.1.1;have xlo:=c.2.1;have xhi:=c.2.2.1
   exact ⟨p.1.toNat,by omega,by omega,by apply Prod.ext <;> dsimp [beam] <;> omega⟩
 
 private theorem NorthEntriesFacts.smallNative {H n a : ℕ} (age : 2≤n) (lo : 2≤a) (hi : a<5) {u : Point}
-    (live : (beam a,u)∈(nativeState n).live) {e : Edge} (br : e∈branches (beam a) u)
+    (live : (beam a,u)∈(qN n).live) {e : Edge} (br : e∈branches (beam a) u)
     (watched : tracked .north H e) : False := by
-  have tip:=(nativeLive.mp live).1
+  have tip:=(qz.mp live).1
   have eq:=seamDeadline tip (by dsimp [Oct,beam];omega) (by dsimp [beam];omega)
   change (a:ℤ)=n at eq
-  have check : ∀ t∈([2,3,4]:List ℕ), ∀ r∈(nativeState t).live,
-      r.1.2=r.1.1/2 → ∀ z∈branches r.1 r.2, ¬northInside z.1 ∧ ¬northInside z.2 := by
-    unfold northInside;decide +kernel
+  have check : ∀ t∈([2,3,4]:List ℕ), ∀ r∈(qN t).live,
+      r.1.2=r.1.1/2 → ∀ z∈branches r.1 r.2, ¬qt          z.1 ∧ ¬qt          z.2 := by
+    unfold qt;decide +kernel
   have off:=check n (by simp; omega) (beam a,u) live rfl e br
   rcases watched with w|⟨no,_⟩
   · rcases w.2.2.2.2.2 with left|right
@@ -10134,21 +10134,21 @@ private theorem NorthEntriesFacts.smallNative {H n a : ℕ} (age : 2≤n) (lo : 
   · cases no
 
 private theorem NorthEntriesFacts.nativeOffAxis {n : ℕ} (age : 2≤n) {p u : Point}
-    (live : (p,u)∈(nativeState n).live) : p.2≠0 := by
+    (live : (p,u)∈(qN          n).live) : p.2≠0 := by
   intro axis
-  obtain ⟨_,fresh,one⟩:=mem_freshLeaves.mp (nativeLive.mp live).1
+  obtain ⟨_,fresh,one⟩:=mem_freshLeaves.mp (qz.mp live).1
   have time : n-1+1=n := by omega
-  exact symmetry_not_fresh (by omega : 1≤n-1) false
-    (by ext <;> simp [sectorReflection,axis]) fresh (by simpa only [time] using one)
+  exact zu                 (by omega : 1≤n-1) false
+    (by ext <;> simp [qX              ,axis]) fresh (by simpa only [time] using one)
 
 /-- Every accepted tracked native edge is from the common interior or from
 a synchronised physical wire emitter. This field in fact holds for raw offers. -/
 theorem northEntryA {H n : ℕ} (size : 4≤H) (age : 2≤n)
     {e : Edge} (watch : tracked .north H e)
-    (event : e∈accepted (unforced 2) (n+1) (nativeState n)) :
-    e∈offers ((frame .north).script (program H)) (clock .north n+1) (physical .north H n) ∨
-      fromInside (inside .north H) (nativeState n) e := by
-  have raw : e∈offers (unforced 2) (n+1) (nativeState n) :=
+    (event : e∈qD (zF 2) (n+1) (qN n)) :
+    e∈offers ((frame .north).script (program H)) (clock .north n+1) (qk .north H n) ∨
+      ql         (inside .north H) (qN          n) e := by
+  have raw : e∈offers (zF 2) (n+1) (qN n) :=
     (Finset.mem_filter.mp (Finset.mem_filter.mp event).1).1
   rcases Finset.mem_union.mp raw with fan|jet
   · obtain ⟨⟨p,u⟩,live,branch⟩:=Finset.mem_biUnion.mp fan
@@ -10164,7 +10164,7 @@ theorem northEntryA {H n : ℕ} (size : 4≤H) (age : 2≤n)
   · exact (Finset.notMem_empty _ jet).elim
 
 private theorem NorthEntriesFacts.smallPhysical {H n a : ℕ} (size : 4≤H) (stop : n<2*H-1)
-    (lo : 2≤a) (hi : a<5) {u : Point} : (beam a,u)∉(physical .north H n).live := by
+    (lo : 2≤a) (hi : a<5) {u : Point} : (beam a,u)∉(qk       .north H n).live := by
   obtain ⟨v,rfl⟩ : ∃ v,(frame .north).point v=u := ⟨_,(frame .north).point_inverse u⟩
   let p := (frame .north).inverse (beam a)
   have atSite : (frame .north).point p=beam a := (frame .north).point_inverse _
@@ -10173,7 +10173,7 @@ private theorem NorthEntriesFacts.smallPhysical {H n a : ℕ} (size : 4≤H) (st
   have hit:=((frame .north).mem_records _ p v).mp rec
   change (p,v)∈(run (oneSide (8*H) (24*(H:ℤ))) (n-1)).live at hit
   have early : n-1<2*2^n := by have:=Nat.lt_two_pow_self (n:=n);omega
-  have census:=twoGasketCensusLoose _ n _ (by omega) (by omega) _ early (by omega) p v hit
+  have census:=zI                   _ n _ (by omega) (by omega) _ early (by omega) p v hit
   have pp : p=(((a:ℤ)/2+1),(a:ℤ)-3) := by dsimp [p];rw [northInverse];rfl
   rcases census with ⟨i,_,loc,_⟩|rest
   · rw [pp] at loc
@@ -10201,10 +10201,10 @@ theorem northNoJet {H t : ℕ} {e : Edge} (watch : tracked .north H e) :
 native emitter. Fixed-rear turns and scheduled jets cannot enter. -/
 theorem northEntryB {H n : ℕ} (size : 4≤H) (age : 2≤n) (stop : n<2*H-1)
     {e : Edge} (watch : tracked .north H e)
-    (event : e∈accepted ((frame .north).script (program H)) (clock .north n+1) (physical .north H n)) :
-    e∈offers (unforced 2) (n+1) (nativeState n) ∨
-      fromInside (inside .north H) (physical .north H n) e := by
-  have raw : e∈offers ((frame .north).script (program H)) (clock .north n+1) (physical .north H n) :=
+    (event : e∈qD ((frame .north).script (program H)) (clock .north n+1) (qk .north H n)) :
+    e∈offers (zF 2) (n+1) (qN n) ∨
+      ql         (inside .north H) (qk       .north H n) e := by
+  have raw : e∈offers ((frame .north).script (program H)) (clock .north n+1) (qk .north H n) :=
     (Finset.mem_filter.mp (Finset.mem_filter.mp event).1).1
   rcases Finset.mem_union.mp raw with fan|jet
   · obtain ⟨⟨p,u⟩,live,branch⟩:=Finset.mem_biUnion.mp fan
@@ -10228,18 +10228,18 @@ open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AxialChamber AcceptedRepla
 
 theorem coupledOfEntries {s : Side} {H n : ℕ} (size : 4≤H) (age : 2≤n) (limit : n<2*H-1)
     (fit : fits s H n)
-    (outward : ∀{e},tracked s H e → e∈accepted (unforced 2) (n+1) (nativeState n) →
-      e∈offers ((frame s).script (program H)) (clock s n+1) (physical s H n) ∨
-      fromInside (inside s H) (nativeState n) e)
-    (inward : ∀{e},tracked s H e → e∈accepted ((frame s).script (program H)) (clock s n+1) (physical s H n) →
-      e∈offers (unforced 2) (n+1) (nativeState n) ∨ fromInside (inside s H) (physical s H n) e) :
+    (outward : ∀{e},tracked s H e → e∈qD (zF 2) (n+1) (qN n) →
+      e∈offers ((frame s).script (program H)) (clock s n+1) (qk s H n) ∨
+      ql (inside s H) (qN n) e)
+    (inward : ∀{e},tracked s H e → e∈qD ((frame s).script (program H)) (clock s n+1) (qk s H n) →
+      e∈offers (zF 2) (n+1) (qN n) ∨ ql (inside s H) (qk s H n) e) :
     coupled s H n := by
   constructor
   · exact masksAgree size
   · intro f _;rfl
   · intro f _ rf;rwa [actualFree _ _ age]
   · intro f _ rf
-    change f∈accepted ((frame s).script (oneSide _ _)) (clock s n+1)
+    change f∈qD ((frame s).script (oneSide _ _)) (clock s n+1)
       ((frame s).state (run (oneSide (8*H) (24*(H:ℤ))) (clock s n)))
     rwa [physicalFree (frame s) (8*H) (clock s n) (24*(H:ℤ))]
   · exact outward
@@ -10270,14 +10270,14 @@ open WedgeMiddleRaysFacts
 open OMA.S_oeis_a194433 OMA.R_oeis_a194433_R1 Primary AxialChamber
 
 theorem beamRecordAt {a n : ℕ} {u : Point} (late : 2≤n) :
-    (beam a,u)∈(nativeState n).live ↔ a=n ∧ u=beam (n-1) := by
+    (beam a,u)∈(qN          n).live ↔ a=n ∧ u=beam (n-1) := by
   have clock {j : ℕ} (start : 2≤j) (hot : beam j∈tips n) : j=n := by
     have seam:=seamDeadline hot (by dsimp [Oct,beam];omega) (by dsimp [beam];omega)
     dsimp [beam] at seam;omega
   have before {j : ℕ} (start : 2≤j) : j-1+1=j := by omega
   have nbr : neighbors (structureAt n) (beam n)={beam (n-1)} := by
     simpa [beam,show 1≤n by omega] using tip_neighbors (peak_link n (by omega))
-  rw [nativeLive]
+  rw [qz]
   constructor
   · rintro ⟨hot,near⟩
     have start : 2≤a := by
@@ -10293,15 +10293,15 @@ theorem beamRecordAt {a n : ℕ} {u : Point} (late : 2≤n) :
     exact hit
 
 private theorem WedgeMiddleRaysFacts.nativeSwap {p u : Point} {n : ℕ} :
-    (p.swap,u.swap)∈(nativeState n).live ↔ (p,u)∈(nativeState n).live := by
+    (p.swap,u.swap)∈(qN          n).live ↔ (p,u)∈(qN          n).live := by
   have reflect : GridSym (fun z : Point => z.swap) := by
     convert (GridSym.identity.flip.turn) using 1 <;> funext z <;> cases z <;> simp [quarter,flipY]
-  rw [nativeLive,nativeLive,reflect.active,reflect.neighbor]
+  rw [qz,qz,reflect.active,reflect.neighbor]
 
 private theorem WedgeMiddleRaysFacts.inverseRecords (n H : ℕ) (p u : Point) :
-    (p,u)∈(physical .middle H n).live ↔
+    (p,u)∈(qk .middle H n).live ↔
       ((frame .middle).inverse p,(frame .middle).inverse u)∈(run (program H) (n+3)).live := by
-  simpa only [physical,Frame.state,clock,Frame.point_inverse] using
+  simpa only [qk,Frame.state,clock,Frame.point_inverse] using
     (frame .middle).mem_records (run (program H) (n+3)).live
       ((frame .middle).inverse p) ((frame .middle).inverse u)
 
@@ -10311,7 +10311,7 @@ private theorem WedgeMiddleRaysFacts.inverseUpper (a : ℕ) :
   apply Prod.ext <;> dsimp [spine,beam] <;> omega
 
 theorem lowerRoofQuiet {H n : ℕ} {p u : Point} (size : 4≤H) (bound : box H p)
-    (wire : p.2=p.1/2) : (p,u)∉(physical .middle H n).live := by
+    (wire : p.2=p.1/2) : (p,u)∉(qk       .middle H n).live := by
   intro hot
   have birth:=(inverseRecords _ _ _ _).mp hot
   let i:=p.1.toNat+2
@@ -10322,7 +10322,7 @@ theorem lowerRoofQuiet {H n : ℕ} {p u : Point} (size : 4≤H) (bound : box H p
     apply Prod.ext <;> dsimp [sideLip,i] <;> omega
   have wall : mkEdge (sideLip (8*H) false i) (sideLip (8*H) false (i+1))∈
       (run (program H) 0).edges := Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_range.mpr ix))
-  have seen:=bothVertices wall
+  have seen:=qT wall
   rw [pp] at birth
   have time:=atMostBirth seen.1 birth
   omega
@@ -10330,12 +10330,12 @@ theorem lowerRoofQuiet {H n : ℕ} {p u : Point} (size : 4≤H) (bound : box H p
 /-- A directed upper-seam record occurs on both boards at exactly its own clock. -/
 theorem middleUpperRecord {H n : ℕ} {p u : Point} (size : 4≤H) (late : 2≤n)
     (bound : box H p) (wire : p.1=p.2/2) :
-    (p,u)∈(nativeState n).live ↔ (p,u)∈(physical .middle H n).live := by
+    (p,u)∈(qN          n).live ↔ (p,u)∈(qk       .middle H n).live := by
   obtain ⟨xlo,xhi,ylo,yhi⟩:=bound
   let a:=p.2.toNat
   have ya : (a:ℤ)=p.2 := by dsimp [a];omega
   have eqP : p=(beam a).swap := by apply Prod.ext <;> dsimp [beam] <;> omega
-  have nat : (p,u)∈(nativeState n).live ↔ a=n ∧ u=(beam (n-1)).swap := by
+  have nat : (p,u)∈(qN          n).live ↔ a=n ∧ u=(beam (n-1)).swap := by
     rw [eqP,←show u.swap.swap=u from rfl,nativeSwap,beamRecordAt late]
     constructor <;> rintro ⟨rfl,h⟩ <;> exact ⟨rfl,by simpa using congrArg Prod.swap h⟩
   rw [nat, inverseRecords,eqP,inverseUpper]
@@ -10348,7 +10348,7 @@ theorem middleUpperRecord {H n : ℕ} {p u : Point} (size : 4≤H) (late : 2≤n
         apply sitePersists _ (by decide : 0≤4)
         have wall : mkEdge (sideLip (8*H) false 2) (sideLip (8*H) false 3)∈
             (run (program H) 0).edges := Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_range.mpr (by omega)))
-        exact (bothVertices wall).1
+        exact (qT wall).1
       · rw [ho]
         apply liveOld (s:=program H) (by rfl) (u:=(3,1))
         change ((3,2),(3,1))∈(run (oneSide (8*H) (24*(H:ℤ))) 4).live
@@ -10419,7 +10419,7 @@ theorem middleTrackedEnds {H : ℕ} (size : 4≤H) {p q : Point}
       · exact inner.1.1
       · have i:=inner.1.1;omega
   · rcases ex with eq|eq <;> rcases in_mk_edge eq with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
-      dsimp [closed,middleClosed,box] <;> omega
+      dsimp [closed,zN,box] <;> omega
 
 end ToothpickGrowth.Room.Frozen.Sector.Wedge
 end
@@ -10446,12 +10446,12 @@ private theorem WedgeMiddleEntryFacts.exteriorRays {H : ℕ} {p : Point} (rim : 
 lower nozzle or has the same directed record on the physical upper rim. -/
 theorem middleEntryA {H n : ℕ} (size : 4≤H) (late : 2≤n) (within : n<2*H-1)
     {e : Edge} (watch : tracked .middle H e)
-    (add : e∈accepted (unforced 2) (n+1) (nativeState n)) :
-    e∈offers ((frame .middle).script (program H)) (clock .middle n+1) (physical .middle H n) ∨
-    fromInside (inside .middle H) (nativeState n) e := by
-  have raw : e∈offers (unforced 2) (n+1) (nativeState n) :=
+    (add : e∈qD (zF 2) (n+1) (qN n)) :
+    e∈offers ((frame .middle).script (program H)) (clock .middle n+1) (qk .middle H n) ∨
+    ql         (inside .middle H) (qN          n) e := by
+  have raw : e∈offers (zF 2) (n+1) (qN n) :=
     (Finset.mem_filter.mp (Finset.mem_filter.mp add).1).1
-  rw [offers,show (unforced 2).jetsAt (n+1)=∅ from rfl,Finset.union_empty] at raw
+  rw [offers,show (zF 2).jetsAt (n+1)=∅ from rfl,Finset.union_empty] at raw
   obtain ⟨⟨p,u⟩,hot,fan⟩:=Finset.mem_biUnion.mp raw
   by_cases core : inside .middle H p
   · exact Or.inr ⟨p,u,core,hot,fan⟩
@@ -10465,8 +10465,8 @@ theorem middleEntryA {H n : ℕ} (size : 4≤H) (late : 2≤n) (within : n<2*H-1
     have bx:=ends.1.2.1
     have onRay : p=beam a := by apply Prod.ext <;> dsimp [a,beam] <;> omega
     have entry:=ends.2 low
-    have launch : launches n p q := ⟨(mem_freshLeaves.mp (nativeLive.mp hot).1).2.2,
-      u,(nativeLive.mp hot).2,b,List.mem_toFinset.mp dir,rfl⟩
+    have launch : launches n p q := ⟨(mem_freshLeaves.mp (qz.mp hot).1).2.2,
+      u,(qz.mp hot).2,b,List.mem_toFinset.mp dir,rfl⟩
     rw [onRay] at hot
     obtain ⟨eqTime,_⟩:=(beamRecordAt late).mp hot
     rw [eqTime] at onRay
@@ -10480,9 +10480,9 @@ theorem middleEntryA {H n : ℕ} (size : 4≤H) (late : 2≤n) (within : n<2*H-1
 native lower-beam offer, and the physical upper rim has the native record. -/
 theorem middleEntryB {H n : ℕ} (size : 4≤H) (late : 2≤n) (within : n<2*H-1)
     {e : Edge} (watch : tracked .middle H e)
-    (add : e∈accepted ((frame .middle).script (program H)) (clock .middle n+1) (physical .middle H n)) :
-    e∈offers (unforced 2) (n+1) (nativeState n) ∨
-    fromInside (inside .middle H) (physical .middle H n) e := by
+    (add : e∈qD ((frame .middle).script (program H)) (clock .middle n+1) (qk .middle H n)) :
+    e∈offers (zF 2) (n+1) (qN n) ∨
+    ql         (inside .middle H) (qk       .middle H n) e := by
   have raw : e∈offers _ _ _ := (Finset.mem_filter.mp (Finset.mem_filter.mp add).1).1
   rcases Finset.mem_union.mp raw with localFan|scripted
   · obtain ⟨⟨p,u⟩,hot,fan⟩:=Finset.mem_biUnion.mp localFan
@@ -10498,7 +10498,7 @@ theorem middleEntryB {H n : ℕ} (size : 4≤H) (late : 2≤n) (within : n<2*H-1
     have above : q.1/2<q.2 := by dsimp [q];omega
     obtain ⟨_,u,near,b,dir,eq⟩:=(beamEnters (n:=n) (by omega) above).mpr ⟨even,rfl⟩
     have live:=(beamRecordAt (u:=beam (n-1)) late).mpr ⟨rfl,rfl⟩
-    refine Or.inl (branchOffer (nativeLive.mpr ⟨(nativeLive.mp live).1,near⟩)
+    refine Or.inl (branchOffer (qz.mpr ⟨(qz.mp live).1,near⟩)
       (Finset.mem_image.mpr ⟨b,List.mem_toFinset.mpr dir,?_⟩))
     exact congrArg (mkEdge (beam n)) eq
 
@@ -10541,7 +10541,7 @@ theorem axialBelow (j : ℕ) (wide : 2≤(2:ℕ)^j) (dead : Below j Frozen.axial
     (p,u)∉(run (oneSide (8*2^j) (24*((2^j:ℕ):ℤ))) (2*2^j-2)).live := by
   intro live
   have bridge : (2:ℤ)^j=((2^j:ℕ):ℤ) := by push_cast;rfl
-  obtain term|⟨_,_,aa|bb|north|slant⟩ := twoGasketCensusLoose _ j _ (by omega)
+  obtain term|⟨_,_,aa|bb|north|slant⟩ := zI                   _ j _ (by omega)
     (by push_cast;omega) _ (by omega) (by omega) _ _ live
   · obtain ⟨i,_,eq,_⟩:=term;rw [eq] at rear;omega
   · exact a aa
@@ -10557,7 +10557,7 @@ theorem axialBelow (j : ℕ) (wide : 2≤(2:ℕ)^j) (dead : Below j Frozen.axial
     change (run (Frozen.axial s.H) _).live=∅ at z
     rw [z] at g;exact Finset.notMem_empty _ g
   · obtain ⟨s,big,_,v,inside,rfl⟩:=slant
-    dsimp [slantPlace,obInside] at half inside;omega
+    dsimp [qB,qO] at half inside;omega
 
 /-- The open oblique half sees only its own dyadically aligned pockets at the later clock. -/
 theorem obliqueBelow (j : ℕ) (wide : 2≤(2:ℕ)^j) (dead : Below j oblique)
@@ -10566,13 +10566,13 @@ theorem obliqueBelow (j : ℕ) (wide : 2≤(2:ℕ)^j) (dead : Below j oblique)
     (p,u)∉(run (oneSide (8*2^j) (24*((2^j:ℕ):ℤ))) (2*2^j+2)).live := by
   intro live
   have bridge : (2:ℤ)^j=((2^j:ℕ):ℤ) := by push_cast;rfl
-  obtain term|⟨_,_,aa|bb|north|slant⟩ := twoGasketCensusLoose _ (j+2) _ (by omega)
+  obtain term|⟨_,_,aa|bb|north|slant⟩ := zI                   _ (j+2) _ (by omega)
     (by push_cast;omega) _ (by rw [pow_add];omega) (by omega) _ _ live
   · obtain ⟨i,_,eq,_⟩:=term;rw [eq] at rear;omega
   · exact a aa
   · exact b bb
   · obtain ⟨s,age,big,_,v,inside,rfl⟩:=north
-    dsimp [northPlace,Seed.y,Seed.r,sideInside] at diagonal inside;push_cast at diagonal;omega
+    dsimp [qA,Seed.y,Seed.r,qG] at diagonal inside;push_cast at diagonal;omega
   · obtain ⟨s,big,_,v,inside,rfl⟩:=slant
     obtain ⟨time,q,_,hit⟩:=slantCopiedWitness s (by push_cast;omega) big (by omega) inside live
     have fin:=seedBelowFits s j (by omega)
@@ -10700,7 +10700,7 @@ theorem scriptState (s : Script) (gate : s.allowsEdge=fun _=>true) (t : ℕ) :
   | succ t ih =>
     change transition s.jetsAt s.allowed t (evolve s.walls s.seeds s.jetsAt s.allowed t) = _
     rw [ih]
-    simp only [transition,run,advance,accepted,free,offers,arrivals,
+    simp only [transition,run,advance,qD,free,offers,qd,
       ToothpickGrowth.Room.branches,gate,eq_self,true_and,stepTest]
     rfl
 
@@ -10723,23 +10723,23 @@ def crown (o : Bool) (h : ℕ) : Finset Edge :=
     let p:=lip o h i; let q:=lip o h (i+1)
     {mkEdge p q,mkEdge (mirror o h p) (mirror o h q)}
 
-private theorem ChamberSnapshotsFacts.nozzlesAx (h t : ℕ) : nozzles false h t=axialJets h t := by
+private theorem ChamberSnapshotsFacts.nozzlesAx (h t : ℕ) : nozzles false h t=qH        h t := by
   by_cases fire : 4≤t ∧ t≤2*h ∧ t%2=0
   · have lower : 3≤t ∧ t≤2*h ∧ t%2=0 := by omega
     have pt : lip false h (t-2)=((t:ℤ)-1,(t:ℤ)/2-1) := by
       apply Prod.ext <;> dsimp [lip] <;> omega
     simp only [nozzles,Bool.toNat_false, if_pos lower, Bool.false_eq_true, if_false,
-      pt,mirror,axialJets,if_pos fire,Prod.fst_add,Prod.snd_add,add_zero,sub_add_eq_sub_sub]
+      pt,mirror,qH,if_pos fire,Prod.fst_add,Prod.snd_add,add_zero,sub_add_eq_sub_sub]
     <;> congr 2 <;> apply Prod.ext <;> dsimp <;> omega
   · have no : ¬ (3≤t ∧ t≤2*h ∧ t%2=0) := by omega
-    simp [nozzles,axialJets,fire,no]
+    simp [nozzles,qH,fire,no]
 
 private theorem ChamberSnapshotsFacts.nozzlesOb (h t : ℕ) : nozzles true h t=obJets h t := by
   unfold nozzles obJets
   split <;> simp_all [lip,mirror,obLip,sub_eq_add_neg]
 
-private theorem ChamberSnapshotsFacts.rearAx (h : ℕ) : rear false h=axialRear h := by
-  unfold rear axialRear
+private theorem ChamberSnapshotsFacts.rearAx (h : ℕ) : rear false h=qv        h := by
+  unfold rear qv
   apply Finset.biUnion_congr rfl
   intro i _
   simp [sub_eq_add_neg]
@@ -10764,22 +10764,22 @@ def masked (o : Bool) (h : ℕ) (P : Point → Bool) (t : ℕ) :=
     (fun n=>((nozzles o h n).filter fun e=>P e.1).image fun e=>mkEdge e.1 e.2) P t).2
 
 theorem maskedAx (h : ℕ) (P : Point → Bool) (t : ℕ) :
-    masked false h P t = (run (withCuts (axial h).walls (axialJets h) P) t).live := by
-  let s := withCuts (rear false h ∪ crown false h) (nozzles false h) P
+    masked false h P t = (run (qQ       (axial h).walls (qH        h) P) t).live := by
+  let s := qQ (rear false h ∪ crown false h) (nozzles false h) P
   have same : masked false h P t = (run s t).live :=
     congrArg Prod.snd (scriptState s rfl t)
-  have source : s = withCuts (axial h).walls (axialJets h) P := by
+  have source : s = qQ       (axial h).walls (qH        h) P := by
     dsimp only [s]
-    rw [rearAx, show nozzles false h = axialJets h from funext (nozzlesAx h)]
+    rw [rearAx, show nozzles false h = qH h from funext (nozzlesAx h)]
     rfl
   rwa [source] at same
 
 theorem maskedOb (h : ℕ) (P : Point → Bool) (t : ℕ) :
-    masked true h P t = (run (withCuts (oblique h).walls (obJets h) P) t).live := by
-  let s := withCuts (rear true h ∪ crown true h) (nozzles true h) P
+    masked true h P t = (run (qQ       (oblique h).walls (obJets h) P) t).live := by
+  let s := qQ (rear true h ∪ crown true h) (nozzles true h) P
   have same : masked true h P t = (run s t).live :=
     congrArg Prod.snd (scriptState s rfl t)
-  have source : s = withCuts (oblique h).walls (obJets h) P := by
+  have source : s = qQ       (oblique h).walls (obJets h) P := by
     dsimp only [s]
     rw [rearOb, show nozzles true h = obJets h from funext (nozzlesOb h)]
     rfl
@@ -10788,8 +10788,8 @@ theorem maskedOb (h : ℕ) (P : Point → Bool) (t : ℕ) :
 theorem maskedAll (o : Bool) (h t : ℕ) :
     masked o h (fun _=>true) t=(run (if o then oblique h else axial h) t).live := by
   cases o
-  · rw [maskedAx]; simp [withCuts,axial,unoriented]
-  · rw [maskedOb]; simp [withCuts,oblique,unoriented]
+  · rw [maskedAx]; simp [qQ,axial,qW]
+  · rw [maskedOb]; simp [qQ,oblique,qW]
 
 end ToothpickGrowth.Room.Frozen.ChamberSnapshots
 end
@@ -10902,7 +10902,7 @@ theorem jointShellLateProof : jointShellLate := by
     change c<2*(d:ℤ) at cut
     have cap : c≤2*(d:ℤ)-1 := by omega
     have next : 2^(k+1)=2*d := pow_succ' ..
-    change masked false d (insideCap c) T=∅
+    change masked false d (qn c) T=∅
     rw [maskedAx,(oneSideWithRoof d c cap T).2]
     have placed (s : Seed) (n : ℕ) (near : T-1≤n) (last : n≤T)
         (big : 2≤ s.H) (fits : s.r+s.H≤2^(k+1)) :
@@ -10919,10 +10919,10 @@ theorem jointShellLateProof : jointShellLate := by
     · intro n near last s age big fits started
       have pair := (placed s n near last big fits).1 age started
       have north : (fun p : Point=>decide ((s.V:ℤ)+s.H< s.U+p.2 ∧
-          p.1+p.2<c-3*s.U-s.V-s.H+3))=northMask s c := by
+          p.1+p.2<c-3*s.U-s.V-s.H+3))=zJ        s c := by
         funext p
         apply Bool.eq_iff_iff.mpr
-        simp only [northMask,northPlace,Seed.y,Seed.r,Nat.cast_add,decide_eq_true_eq]
+        simp only [zJ,qA,Seed.y,Seed.r,Nat.cast_add,decide_eq_true_eq]
         omega
       change masked false s.H _ (n-(2*s.r-2))=∅ at pair
       rw [north,maskedAx] at pair
@@ -10931,7 +10931,7 @@ theorem jointShellLateProof : jointShellLate := by
       obtain ⟨_,q⟩ := placed s n near last big fits
       have clock : 2*(s.r+1)=2*s.r+2 := by omega
       have quiet := q (by omega)
-      have slant : (fun p : Point=>decide (p.1+p.2<c-3*(s.U:ℤ)-3*s.V-2*s.H-2))=slantMask s c := by
+      have slant : (fun p : Point=>decide (p.1+p.2<c-3*(s.U:ℤ)-3*s.V-2*s.H-2))=zp        s c := by
         funext p
         apply Bool.eq_iff_iff.mpr
         change decide (p.1+p.2<c-3*(s.U:ℤ)-3*s.V-2*s.H-2)=true ↔

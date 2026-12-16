@@ -6,17 +6,17 @@ namespace OMA.S_oeis_a397153
 
 def exceptionalValues : List ℕ := [0, 12, 18, 26, 33, 40, 47, 55, 62, 70, 77, 86, 92]
 
-def residueValues : List ℕ := [5, 12, 19, 27, 34, 42]
+def zM : List ℕ := [5, 12, 19, 27, 34, 42]
 
-def prediction (n : ℕ) : ℕ :=
-  if n < 13 then exceptionalValues[n]! else 44 * (n / 6) + residueValues[n % 6]!
+def qY (n : ℕ) : ℕ :=
+  if n < 13 then exceptionalValues[n]! else 44 * (n / 6) + zM[n % 6]!
 
-theorem prediction_zero : prediction 0 = 0 := by decide
+theorem prediction_zero : qY         0 = 0 := by decide
 
 theorem prediction_add_six (n : ℕ) (hn : 13 ≤ n) :
-    prediction (n + 6) = prediction n + 44 := by
+    qY         (n + 6) = qY         n + 44 := by
   have hn' : 13 ≤ n + 6 := by omega
-  rw [prediction, prediction, if_neg (by omega : ¬n + 6 < 13), if_neg (by omega : ¬n < 13),
+  rw [qY        , qY        , if_neg (by omega : ¬n + 6 < 13), if_neg (by omega : ¬n < 13),
     show (n + 6) % 6 = n % 6 by omega,
     show (n + 6) / 6 = n / 6 + 1 by omega]
   omega
@@ -37,7 +37,7 @@ theorem snakeLengths_bddAbove (n : ℕ) :
   rintro _ ⟨l, hl, rfl⟩
   exact snakeList_length_le hl
 
-theorem le_a_of_snake {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l) :
+theorem zN {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l) :
     l.length ≤ a n :=
   le_csSup (snakeLengths_bddAbove n) ⟨l, hl, rfl⟩
 
@@ -56,11 +56,11 @@ theorem a_zero : a 0 = 0 := by
 open PowerSeries
 
 theorem prediction_series :
-    (PowerSeries.mk fun n => (prediction n : ℤ)) *
+    (PowerSeries.mk fun n => (qY n : ℤ)) *
         ((1 - X) ^ 2 * (1 + X) * (1 - X + X ^ 2) * (1 + X + X ^ 2)) =
       X * (12 + 6 * X + 8 * X ^ 2 + 7 * X ^ 3 + 7 * X ^ 4 + 7 * X ^ 5 - 4 * X ^ 6 + X ^ 7 +
         2 * X ^ 10 - X ^ 11 - X ^ 16 + X ^ 17 - X ^ 18) := by
-  let p : PowerSeries ℤ := PowerSeries.mk fun n => (prediction n : ℤ)
+  let p : PowerSeries ℤ := PowerSeries.mk fun n => (qY n : ℤ)
   change p * _ = _
   rw [show ((1 - X) ^ 2 * (1 + X) * (1 - X + X ^ 2) * (1 + X + X ^ 2) : PowerSeries ℤ) =
     1 - X ^ 1 - X ^ 6 + X ^ 7 by ring]
@@ -86,9 +86,9 @@ theorem prediction_series :
       show n ≠ 8 by omega, show n ≠ 12 by omega, show n ≠ 17 by omega,
       show n ≠ 18 by omega, show n ≠ 19 by omega]
     omega
-  · interval_cases n <;> norm_num [prediction, exceptionalValues, residueValues]
+  · interval_cases n <;> norm_num [qY, exceptionalValues, zM]
 
-theorem generating_function_of_prediction (ha : ∀ n, a n = prediction n) :
+theorem generating_function_of_prediction (ha : ∀ n, a n = qY n) :
     (PowerSeries.mk fun n => if n = 0 then (0 : ℤ) else (a n : ℤ)) *
         ((1 - X) ^ 2 * (1 + X) * (1 - X + X ^ 2) * (1 + X + X ^ 2)) =
       X * (12 + 6 * X + 8 * X ^ 2 + 7 * X ^ 3 + 7 * X ^ 4 + 7 * X ^ 5 - 4 * X ^ 6 + X ^ 7 +
@@ -128,15 +128,15 @@ instance (u v : ℕ) : Decidable (rankStep u v) := by
   unfold rankStep
   infer_instance
 
-def rankGridSafe {n : ℕ} (rank : Fin 12 × Fin n → ℕ) : Prop :=
+def qM {n : ℕ} (rank : Fin 12 × Fin n → ℕ) : Prop :=
   ∀ (r : Fin 12) (c : Fin n),
     (if hr : r.val + 1 < 12 then rankStep (rank (r, c)) (rank (⟨r.val + 1, hr⟩, c))
       else True) ∧
     (if hc : c.val + 1 < n then rankStep (rank (r, c)) (rank (r, ⟨c.val + 1, hc⟩))
       else True)
 
-instance {n : ℕ} (rank : Fin 12 × Fin n → ℕ) : Decidable (rankGridSafe rank) := by
-  unfold rankGridSafe
+instance {n : ℕ} (rank : Fin 12 × Fin n → ℕ) : Decidable (qM           rank) := by
+  unfold qM
   infer_instance
 
 theorem rankStep_symm {u v : ℕ} (h : rankStep u v) : rankStep v u := by
@@ -144,7 +144,7 @@ theorem rankStep_symm {u v : ℕ} (h : rankStep u v) : rankStep v u := by
   tauto
 
 theorem rankGridSafe_of_adj {n : ℕ} {rank : Fin 12 × Fin n → ℕ}
-    (hs : rankGridSafe rank) {p q : Fin 12 × Fin n} (ha : Adj p q) :
+    (hs : qM rank) {p q : Fin 12 × Fin n} (ha : Adj p q) :
     rankStep (rank p) (rank q) := by
   obtain ⟨r, c⟩ := p
   obtain ⟨r', c'⟩ := q
@@ -176,10 +176,10 @@ theorem rankGridSafe_of_adj {n : ℕ} {rank : Fin 12 × Fin n → ℕ}
     rw [dif_pos he] at h
     simpa [show (⟨r'.val + 1, he⟩ : Fin 12) = r from Fin.ext hr] using h
 
-theorem isSnake_of_rank {n : ℕ} {l : List (Fin 12 × Fin n)}
+theorem qI {n : ℕ} {l : List (Fin 12 × Fin n)}
     {rank : Fin 12 × Fin n → ℕ}
     (hidx : ∀ i : Fin l.length, rank (l.get i) = i.val + 1)
-    (hseq : l.IsChain Adj) (hgrid : rankGridSafe rank) : IsSnake l := by
+    (hseq : l.IsChain Adj) (hgrid : qM           rank) : IsSnake l := by
   constructor
   · rw [List.nodup_iff_injective_get]
     intro i j h
@@ -216,7 +216,7 @@ def rank_1 : Fin 12 × Fin 1 → ℕ :=
 structure Verify_1 where
   indexed : ∀ i : Fin witness_1.length, rank_1 (witness_1.get i) = i.val + 1
   chain : witness_1.IsChain Adj
-  localGrid : rankGridSafe rank_1
+  localGrid : qM rank_1
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -226,7 +226,7 @@ def verified_1 : Verify_1 :=
 set_option maxRecDepth 16384 in
 theorem lower_1 : 12 ≤ a 1 := by
   have hs : IsSnake witness_1 :=
-    isSnake_of_rank verified_1.indexed verified_1.chain verified_1.localGrid
+    qI verified_1.indexed verified_1.chain verified_1.localGrid
   exact le_csSup
     ⟨12, by
       rintro _ ⟨l, hl, rfl⟩
@@ -245,7 +245,7 @@ def rank_2 : Fin 12 × Fin 2 → ℕ :=
 structure Verify_2 where
   indexed : ∀ i : Fin witness_2.length, rank_2 (witness_2.get i) = i.val + 1
   chain : witness_2.IsChain Adj
-  localGrid : rankGridSafe rank_2
+  localGrid : qM rank_2
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -255,7 +255,7 @@ def verified_2 : Verify_2 :=
 set_option maxRecDepth 16384 in
 theorem lower_2 : 18 ≤ a 2 := by
   have hs : IsSnake witness_2 :=
-    isSnake_of_rank verified_2.indexed verified_2.chain verified_2.localGrid
+    qI verified_2.indexed verified_2.chain verified_2.localGrid
   exact le_csSup
     ⟨24, by
       rintro _ ⟨l, hl, rfl⟩
@@ -275,7 +275,7 @@ def rank_3 : Fin 12 × Fin 3 → ℕ :=
 structure Verify_3 where
   indexed : ∀ i : Fin witness_3.length, rank_3 (witness_3.get i) = i.val + 1
   chain : witness_3.IsChain Adj
-  localGrid : rankGridSafe rank_3
+  localGrid : qM rank_3
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -285,7 +285,7 @@ def verified_3 : Verify_3 :=
 set_option maxRecDepth 16384 in
 theorem lower_3 : 26 ≤ a 3 := by
   have hs : IsSnake witness_3 :=
-    isSnake_of_rank verified_3.indexed verified_3.chain verified_3.localGrid
+    qI verified_3.indexed verified_3.chain verified_3.localGrid
   exact le_csSup
     ⟨36, by
       rintro _ ⟨l, hl, rfl⟩
@@ -306,7 +306,7 @@ def rank_4 : Fin 12 × Fin 4 → ℕ :=
 structure Verify_4 where
   indexed : ∀ i : Fin witness_4.length, rank_4 (witness_4.get i) = i.val + 1
   chain : witness_4.IsChain Adj
-  localGrid : rankGridSafe rank_4
+  localGrid : qM rank_4
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -316,7 +316,7 @@ def verified_4 : Verify_4 :=
 set_option maxRecDepth 16384 in
 theorem lower_4 : 33 ≤ a 4 := by
   have hs : IsSnake witness_4 :=
-    isSnake_of_rank verified_4.indexed verified_4.chain verified_4.localGrid
+    qI verified_4.indexed verified_4.chain verified_4.localGrid
   exact le_csSup
     ⟨48, by
       rintro _ ⟨l, hl, rfl⟩
@@ -337,7 +337,7 @@ def rank_5 : Fin 12 × Fin 5 → ℕ :=
 structure Verify_5 where
   indexed : ∀ i : Fin witness_5.length, rank_5 (witness_5.get i) = i.val + 1
   chain : witness_5.IsChain Adj
-  localGrid : rankGridSafe rank_5
+  localGrid : qM rank_5
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -347,7 +347,7 @@ def verified_5 : Verify_5 :=
 set_option maxRecDepth 16384 in
 theorem lower_5 : 40 ≤ a 5 := by
   have hs : IsSnake witness_5 :=
-    isSnake_of_rank verified_5.indexed verified_5.chain verified_5.localGrid
+    qI verified_5.indexed verified_5.chain verified_5.localGrid
   exact le_csSup
     ⟨60, by
       rintro _ ⟨l, hl, rfl⟩
@@ -369,7 +369,7 @@ def rank_6 : Fin 12 × Fin 6 → ℕ :=
 structure Verify_6 where
   indexed : ∀ i : Fin witness_6.length, rank_6 (witness_6.get i) = i.val + 1
   chain : witness_6.IsChain Adj
-  localGrid : rankGridSafe rank_6
+  localGrid : qM rank_6
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -379,7 +379,7 @@ def verified_6 : Verify_6 :=
 set_option maxRecDepth 16384 in
 theorem lower_6 : 47 ≤ a 6 := by
   have hs : IsSnake witness_6 :=
-    isSnake_of_rank verified_6.indexed verified_6.chain verified_6.localGrid
+    qI verified_6.indexed verified_6.chain verified_6.localGrid
   exact le_csSup
     ⟨72, by
       rintro _ ⟨l, hl, rfl⟩
@@ -402,7 +402,7 @@ def rank_7 : Fin 12 × Fin 7 → ℕ :=
 structure Verify_7 where
   indexed : ∀ i : Fin witness_7.length, rank_7 (witness_7.get i) = i.val + 1
   chain : witness_7.IsChain Adj
-  localGrid : rankGridSafe rank_7
+  localGrid : qM rank_7
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -412,7 +412,7 @@ def verified_7 : Verify_7 :=
 set_option maxRecDepth 16384 in
 theorem lower_7 : 55 ≤ a 7 := by
   have hs : IsSnake witness_7 :=
-    isSnake_of_rank verified_7.indexed verified_7.chain verified_7.localGrid
+    qI verified_7.indexed verified_7.chain verified_7.localGrid
   exact le_csSup
     ⟨84, by
       rintro _ ⟨l, hl, rfl⟩
@@ -436,7 +436,7 @@ def rank_8 : Fin 12 × Fin 8 → ℕ :=
 structure Verify_8 where
   indexed : ∀ i : Fin witness_8.length, rank_8 (witness_8.get i) = i.val + 1
   chain : witness_8.IsChain Adj
-  localGrid : rankGridSafe rank_8
+  localGrid : qM rank_8
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -446,7 +446,7 @@ def verified_8 : Verify_8 :=
 set_option maxRecDepth 16384 in
 theorem lower_8 : 62 ≤ a 8 := by
   have hs : IsSnake witness_8 :=
-    isSnake_of_rank verified_8.indexed verified_8.chain verified_8.localGrid
+    qI verified_8.indexed verified_8.chain verified_8.localGrid
   exact le_csSup
     ⟨96, by
       rintro _ ⟨l, hl, rfl⟩
@@ -471,7 +471,7 @@ def rank_9 : Fin 12 × Fin 9 → ℕ :=
 structure Verify_9 where
   indexed : ∀ i : Fin witness_9.length, rank_9 (witness_9.get i) = i.val + 1
   chain : witness_9.IsChain Adj
-  localGrid : rankGridSafe rank_9
+  localGrid : qM rank_9
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -481,7 +481,7 @@ def verified_9 : Verify_9 :=
 set_option maxRecDepth 16384 in
 theorem lower_9 : 70 ≤ a 9 := by
   have hs : IsSnake witness_9 :=
-    isSnake_of_rank verified_9.indexed verified_9.chain verified_9.localGrid
+    qI verified_9.indexed verified_9.chain verified_9.localGrid
   exact le_csSup
     ⟨108, by
       rintro _ ⟨l, hl, rfl⟩
@@ -507,7 +507,7 @@ def rank_10 : Fin 12 × Fin 10 → ℕ :=
 structure Verify_10 where
   indexed : ∀ i : Fin witness_10.length, rank_10 (witness_10.get i) = i.val + 1
   chain : witness_10.IsChain Adj
-  localGrid : rankGridSafe rank_10
+  localGrid : qM rank_10
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -517,7 +517,7 @@ def verified_10 : Verify_10 :=
 set_option maxRecDepth 16384 in
 theorem lower_10 : 77 ≤ a 10 := by
   have hs : IsSnake witness_10 :=
-    isSnake_of_rank verified_10.indexed verified_10.chain verified_10.localGrid
+    qI verified_10.indexed verified_10.chain verified_10.localGrid
   exact le_csSup
     ⟨120, by
       rintro _ ⟨l, hl, rfl⟩
@@ -544,7 +544,7 @@ def rank_11 : Fin 12 × Fin 11 → ℕ :=
 structure Verify_11 where
   indexed : ∀ i : Fin witness_11.length, rank_11 (witness_11.get i) = i.val + 1
   chain : witness_11.IsChain Adj
-  localGrid : rankGridSafe rank_11
+  localGrid : qM rank_11
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -554,7 +554,7 @@ def verified_11 : Verify_11 :=
 set_option maxRecDepth 16384 in
 theorem lower_11 : 86 ≤ a 11 := by
   have hs : IsSnake witness_11 :=
-    isSnake_of_rank verified_11.indexed verified_11.chain verified_11.localGrid
+    qI verified_11.indexed verified_11.chain verified_11.localGrid
   exact le_csSup
     ⟨132, by
       rintro _ ⟨l, hl, rfl⟩
@@ -582,7 +582,7 @@ def rank_12 : Fin 12 × Fin 12 → ℕ :=
 structure Verify_12 where
   indexed : ∀ i : Fin witness_12.length, rank_12 (witness_12.get i) = i.val + 1
   chain : witness_12.IsChain Adj
-  localGrid : rankGridSafe rank_12
+  localGrid : qM rank_12
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -592,7 +592,7 @@ def verified_12 : Verify_12 :=
 set_option maxRecDepth 16384 in
 theorem lower_12 : 92 ≤ a 12 := by
   have hs : IsSnake witness_12 :=
-    isSnake_of_rank verified_12.indexed verified_12.chain verified_12.localGrid
+    qI verified_12.indexed verified_12.chain verified_12.localGrid
   exact le_csSup
     ⟨144, by
       rintro _ ⟨l, hl, rfl⟩
@@ -621,7 +621,7 @@ def rank_13 : Fin 12 × Fin 13 → ℕ :=
 structure Verify_13 where
   indexed : ∀ i : Fin witness_13.length, rank_13 (witness_13.get i) = i.val + 1
   chain : witness_13.IsChain Adj
-  localGrid : rankGridSafe rank_13
+  localGrid : qM rank_13
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -631,7 +631,7 @@ def verified_13 : Verify_13 :=
 set_option maxRecDepth 16384 in
 theorem lower_13 : 100 ≤ a 13 := by
   have hs : IsSnake witness_13 :=
-    isSnake_of_rank verified_13.indexed verified_13.chain verified_13.localGrid
+    qI verified_13.indexed verified_13.chain verified_13.localGrid
   exact le_csSup
     ⟨156, by
       rintro _ ⟨l, hl, rfl⟩
@@ -661,7 +661,7 @@ def rank_14 : Fin 12 × Fin 14 → ℕ :=
 structure Verify_14 where
   indexed : ∀ i : Fin witness_14.length, rank_14 (witness_14.get i) = i.val + 1
   chain : witness_14.IsChain Adj
-  localGrid : rankGridSafe rank_14
+  localGrid : qM rank_14
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -671,7 +671,7 @@ def verified_14 : Verify_14 :=
 set_option maxRecDepth 16384 in
 theorem lower_14 : 107 ≤ a 14 := by
   have hs : IsSnake witness_14 :=
-    isSnake_of_rank verified_14.indexed verified_14.chain verified_14.localGrid
+    qI verified_14.indexed verified_14.chain verified_14.localGrid
   exact le_csSup
     ⟨168, by
       rintro _ ⟨l, hl, rfl⟩
@@ -702,7 +702,7 @@ def rank_15 : Fin 12 × Fin 15 → ℕ :=
 structure Verify_15 where
   indexed : ∀ i : Fin witness_15.length, rank_15 (witness_15.get i) = i.val + 1
   chain : witness_15.IsChain Adj
-  localGrid : rankGridSafe rank_15
+  localGrid : qM rank_15
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -712,7 +712,7 @@ def verified_15 : Verify_15 :=
 set_option maxRecDepth 16384 in
 theorem lower_15 : 115 ≤ a 15 := by
   have hs : IsSnake witness_15 :=
-    isSnake_of_rank verified_15.indexed verified_15.chain verified_15.localGrid
+    qI verified_15.indexed verified_15.chain verified_15.localGrid
   exact le_csSup
     ⟨180, by
       rintro _ ⟨l, hl, rfl⟩
@@ -744,7 +744,7 @@ def rank_16 : Fin 12 × Fin 16 → ℕ :=
 structure Verify_16 where
   indexed : ∀ i : Fin witness_16.length, rank_16 (witness_16.get i) = i.val + 1
   chain : witness_16.IsChain Adj
-  localGrid : rankGridSafe rank_16
+  localGrid : qM rank_16
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -754,7 +754,7 @@ def verified_16 : Verify_16 :=
 set_option maxRecDepth 16384 in
 theorem lower_16 : 122 ≤ a 16 := by
   have hs : IsSnake witness_16 :=
-    isSnake_of_rank verified_16.indexed verified_16.chain verified_16.localGrid
+    qI verified_16.indexed verified_16.chain verified_16.localGrid
   exact le_csSup
     ⟨192, by
       rintro _ ⟨l, hl, rfl⟩
@@ -788,7 +788,7 @@ def rank_18 : Fin 12 × Fin 18 → ℕ :=
 structure Verify_18 where
   indexed : ∀ i : Fin witness_18.length, rank_18 (witness_18.get i) = i.val + 1
   chain : witness_18.IsChain Adj
-  localGrid : rankGridSafe rank_18
+  localGrid : qM rank_18
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -798,7 +798,7 @@ def verified_18 : Verify_18 :=
 set_option maxRecDepth 16384 in
 theorem lower_18 : 137 ≤ a 18 := by
   have hs : IsSnake witness_18 :=
-    isSnake_of_rank verified_18.indexed verified_18.chain verified_18.localGrid
+    qI verified_18.indexed verified_18.chain verified_18.localGrid
   exact le_csSup
     ⟨216, by
       rintro _ ⟨l, hl, rfl⟩
@@ -832,7 +832,7 @@ def rank_19 : Fin 12 × Fin 19 → ℕ :=
 structure Verify_19 where
   indexed : ∀ i : Fin witness_19.length, rank_19 (witness_19.get i) = i.val + 1
   chain : witness_19.IsChain Adj
-  localGrid : rankGridSafe rank_19
+  localGrid : qM rank_19
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -842,7 +842,7 @@ def verified_19 : Verify_19 :=
 set_option maxRecDepth 16384 in
 theorem lower_19 : 144 ≤ a 19 := by
   have hs : IsSnake witness_19 :=
-    isSnake_of_rank verified_19.indexed verified_19.chain verified_19.localGrid
+    qI verified_19.indexed verified_19.chain verified_19.localGrid
   exact le_csSup
     ⟨228, by
       rintro _ ⟨l, hl, rfl⟩
@@ -879,7 +879,7 @@ def rank_22 : Fin 12 × Fin 22 → ℕ :=
 structure Verify_22 where
   indexed : ∀ i : Fin witness_22.length, rank_22 (witness_22.get i) = i.val + 1
   chain : witness_22.IsChain Adj
-  localGrid : rankGridSafe rank_22
+  localGrid : qM rank_22
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -889,7 +889,7 @@ def verified_22 : Verify_22 :=
 set_option maxRecDepth 16384 in
 theorem lower_22 : 166 ≤ a 22 := by
   have hs : IsSnake witness_22 :=
-    isSnake_of_rank verified_22.indexed verified_22.chain verified_22.localGrid
+    qI verified_22.indexed verified_22.chain verified_22.localGrid
   exact le_csSup
     ⟨264, by
       rintro _ ⟨l, hl, rfl⟩
@@ -928,7 +928,7 @@ def rank_24 : Fin 12 × Fin 24 → ℕ :=
 structure Verify_24 where
   indexed : ∀ i : Fin witness_24.length, rank_24 (witness_24.get i) = i.val + 1
   chain : witness_24.IsChain Adj
-  localGrid : rankGridSafe rank_24
+  localGrid : qM rank_24
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -938,7 +938,7 @@ def verified_24 : Verify_24 :=
 set_option maxRecDepth 16384 in
 theorem lower_24 : 181 ≤ a 24 := by
   have hs : IsSnake witness_24 :=
-    isSnake_of_rank verified_24.indexed verified_24.chain verified_24.localGrid
+    qI verified_24.indexed verified_24.chain verified_24.localGrid
   exact le_csSup
     ⟨288, by
       rintro _ ⟨l, hl, rfl⟩
@@ -978,7 +978,7 @@ def rank_25 : Fin 12 × Fin 25 → ℕ :=
 structure Verify_25 where
   indexed : ∀ i : Fin witness_25.length, rank_25 (witness_25.get i) = i.val + 1
   chain : witness_25.IsChain Adj
-  localGrid : rankGridSafe rank_25
+  localGrid : qM rank_25
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -988,7 +988,7 @@ def verified_25 : Verify_25 :=
 set_option maxRecDepth 16384 in
 theorem lower_25 : 188 ≤ a 25 := by
   have hs : IsSnake witness_25 :=
-    isSnake_of_rank verified_25.indexed verified_25.chain verified_25.localGrid
+    qI verified_25.indexed verified_25.chain verified_25.localGrid
   exact le_csSup
     ⟨300, by
       rintro _ ⟨l, hl, rfl⟩
@@ -1031,7 +1031,7 @@ def rank_28 : Fin 12 × Fin 28 → ℕ :=
 structure Verify_28 where
   indexed : ∀ i : Fin witness_28.length, rank_28 (witness_28.get i) = i.val + 1
   chain : witness_28.IsChain Adj
-  localGrid : rankGridSafe rank_28
+  localGrid : qM rank_28
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -1041,7 +1041,7 @@ def verified_28 : Verify_28 :=
 set_option maxRecDepth 16384 in
 theorem lower_28 : 210 ≤ a 28 := by
   have hs : IsSnake witness_28 :=
-    isSnake_of_rank verified_28.indexed verified_28.chain verified_28.localGrid
+    qI verified_28.indexed verified_28.chain verified_28.localGrid
   exact le_csSup
     ⟨336, by
       rintro _ ⟨l, hl, rfl⟩
@@ -1086,7 +1086,7 @@ def rank_31 : Fin 12 × Fin 31 → ℕ :=
 structure Verify_31 where
   indexed : ∀ i : Fin witness_31.length, rank_31 (witness_31.get i) = i.val + 1
   chain : witness_31.IsChain Adj
-  localGrid : rankGridSafe rank_31
+  localGrid : qM rank_31
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -1096,7 +1096,7 @@ def verified_31 : Verify_31 :=
 set_option maxRecDepth 16384 in
 theorem lower_31 : 232 ≤ a 31 := by
   have hs : IsSnake witness_31 :=
-    isSnake_of_rank verified_31.indexed verified_31.chain verified_31.localGrid
+    qI verified_31.indexed verified_31.chain verified_31.localGrid
   exact le_csSup
     ⟨372, by
       rintro _ ⟨l, hl, rfl⟩
@@ -1144,7 +1144,7 @@ def rank_34 : Fin 12 × Fin 34 → ℕ :=
 structure Verify_34 where
   indexed : ∀ i : Fin witness_34.length, rank_34 (witness_34.get i) = i.val + 1
   chain : witness_34.IsChain Adj
-  localGrid : rankGridSafe rank_34
+  localGrid : qM rank_34
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -1154,7 +1154,7 @@ def verified_34 : Verify_34 :=
 set_option maxRecDepth 16384 in
 theorem lower_34 : 254 ≤ a 34 := by
   have hs : IsSnake witness_34 :=
-    isSnake_of_rank verified_34.indexed verified_34.chain verified_34.localGrid
+    qI verified_34.indexed verified_34.chain verified_34.localGrid
   exact le_csSup
     ⟨408, by
       rintro _ ⟨l, hl, rfl⟩
@@ -1205,7 +1205,7 @@ def rank_37 : Fin 12 × Fin 37 → ℕ :=
 structure Verify_37 where
   indexed : ∀ i : Fin witness_37.length, rank_37 (witness_37.get i) = i.val + 1
   chain : witness_37.IsChain Adj
-  localGrid : rankGridSafe rank_37
+  localGrid : qM rank_37
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -1215,7 +1215,7 @@ def verified_37 : Verify_37 :=
 set_option maxRecDepth 16384 in
 theorem lower_37 : 276 ≤ a 37 := by
   have hs : IsSnake witness_37 :=
-    isSnake_of_rank verified_37.indexed verified_37.chain verified_37.localGrid
+    qI verified_37.indexed verified_37.chain verified_37.localGrid
   exact le_csSup
     ⟨444, by
       rintro _ ⟨l, hl, rfl⟩
@@ -1271,7 +1271,7 @@ def rank_43 : Fin 12 × Fin 43 → ℕ :=
 structure Verify_43 where
   indexed : ∀ i : Fin witness_43.length, rank_43 (witness_43.get i) = i.val + 1
   chain : witness_43.IsChain Adj
-  localGrid : rankGridSafe rank_43
+  localGrid : qM rank_43
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -1281,7 +1281,7 @@ def verified_43 : Verify_43 :=
 set_option maxRecDepth 16384 in
 theorem lower_43 : 320 ≤ a 43 := by
   have hs : IsSnake witness_43 :=
-    isSnake_of_rank verified_43.indexed verified_43.chain verified_43.localGrid
+    qI verified_43.indexed verified_43.chain verified_43.localGrid
   exact le_csSup
     ⟨516, by
       rintro _ ⟨l, hl, rfl⟩
@@ -1289,7 +1289,7 @@ theorem lower_43 : 320 ≤ a 43 := by
       simpa using hc⟩
     ⟨witness_43, hs, rfl⟩
 
-theorem snake_adj_indices {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l)
+theorem zI {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l)
     (i j : Fin l.length) :
     Adj (l.get i) (l.get j) ↔ i.val + 1 = j.val ∨ j.val + 1 = i.val :=
   hl.2 i.val j.val i.isLt j.isLt
@@ -1298,10 +1298,10 @@ theorem snake_no_four_cycle {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake
     {i j k m : Fin l.length} (hik : i ≠ k) (hjm : j ≠ m)
     (hij : Adj (l.get i) (l.get j)) (hjk : Adj (l.get j) (l.get k))
     (hkm : Adj (l.get k) (l.get m)) (hmi : Adj (l.get m) (l.get i)) : False := by
-  have h₁ := (snake_adj_indices hl i j).mp hij
-  have h₂ := (snake_adj_indices hl j k).mp hjk
-  have h₃ := (snake_adj_indices hl k m).mp hkm
-  have h₄ := (snake_adj_indices hl m i).mp hmi
+  have h₁ := (zI hl i j).mp hij
+  have h₂ := (zI hl j k).mp hjk
+  have h₃ := (zI hl k m).mp hkm
+  have h₄ := (zI hl m i).mp hmi
   have hh₁ : i.val ≠ k.val := fun h => hik (Fin.ext h)
   have hh₂ : j.val ≠ m.val := fun h => hjm (Fin.ext h)
   omega
@@ -1338,12 +1338,12 @@ theorem snake_no_unit_square {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnak
   · rw [ek, em]; exact Or.inr ⟨rfl, Or.inr rfl⟩
   · rw [em, ei]; exact Or.inl ⟨rfl, Or.inr rfl⟩
 
-def neighborIndices {n : ℕ} (l : List (Fin 12 × Fin n)) (i : Fin l.length) :
+def qq {n : ℕ} (l : List (Fin 12 × Fin n)) (i : Fin l.length) :
     Finset (Fin l.length) :=
   Finset.univ.filter fun j => Adj (l.get i) (l.get j)
 
 theorem neighborIndices_card {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l)
-    (i : Fin l.length) : (neighborIndices l i).card =
+    (i : Fin l.length) : (qq l i).card =
       (if i.val = 0 then 0 else 1) + (if i.val + 1 < l.length then 1 else 0) := by
   classical
   let next : Finset (Fin l.length) :=
@@ -1365,10 +1365,10 @@ theorem neighborIndices_card {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnak
     · rename_i h
       simp only [Finset.mem_singleton, Fin.ext_iff]
       omega
-  have heq : neighborIndices l i = prev ∪ next := by
+  have heq : qq              l i = prev ∪ next := by
     ext j
-    simp only [neighborIndices, Finset.mem_filter, Finset.mem_univ, true_and,
-      Finset.mem_union, hnext, hprev, snake_adj_indices hl i j, or_comm]
+    simp only [qq, Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_union, hnext, hprev, zI hl i j, or_comm]
   have hd : Disjoint prev next := by
     refine Finset.disjoint_left.mpr ?_
     intro j hj hj'
@@ -1385,7 +1385,7 @@ theorem neighborIndices_card {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnak
 
 theorem snake_total_deficit {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l)
     (hne : 0 < l.length) :
-    ∑ i : Fin l.length, (2 - (neighborIndices l i).card) = 2 := by
+    ∑ i : Fin l.length, (2 - (qq              l i).card) = 2 := by
   classical
   let first : Fin l.length := ⟨0, hne⟩
   let last : Fin l.length := ⟨l.length - 1, by omega⟩
@@ -1429,49 +1429,49 @@ theorem snake_no_closed_degree_two_set {n : ℕ} {l : List (Fin 12 × Fin n)}
   have hcm : c.val ≤ m.val := Finset.le_max' indices c hci
   rw [← hb] at haq
   rw [← hc] at har
-  have h₁ := (snake_adj_indices hl m b).mp haq
-  have h₂ := (snake_adj_indices hl m c).mp har
+  have h₁ := (zI hl m b).mp haq
+  have h₂ := (zI hl m c).mp har
   have hsame : b = c := Fin.ext (by omega)
   exact hnqr (hb.symm.trans (hsame ▸ hc))
 
 
 def bitNat (b : Bool) : ℕ := if b then 1 else 0
 
-abbrev GridOccupancy := ℤ → ℤ → Bool
+abbrev qF := ℤ → ℤ → Bool
 
-def cellDegree (board : GridOccupancy) (r c : ℤ) : ℕ :=
+def qt (board : qF) (r c : ℤ) : ℕ :=
   bitNat (board (r-1) c) + bitNat (board (r+1) c) +
     bitNat (board r (c-1)) + bitNat (board r (c+1))
 
-def cellDeficit (board : GridOccupancy) (r c : ℤ) : ℕ :=
-  if board r c then 2 - cellDegree board r c else 0
+def cellDeficit (board : qF) (r c : ℤ) : ℕ :=
+  if board r c then 2 - qt board r c else 0
 
-def degreeBound (board : GridOccupancy) : Prop :=
-  ∀ r c, board r c = true → cellDegree board r c ≤ 2
+def zH (board : qF) : Prop :=
+  ∀ r c, board r c = true → qt board r c ≤ 2
 
-def noSquares (board : GridOccupancy) : Prop :=
+def noSquares (board : qF) : Prop :=
   ∀ r c, (board r c && board (r + 1) c && board r (c + 1) && board (r + 1) (c + 1)) = false
 
-def rowSupport (board : GridOccupancy) : Prop :=
+def zJ (board : qF) : Prop :=
   ∀ r c, r < 0 ∨ 12 ≤ r → board r c = false
 
-def columnSupport (board : GridOccupancy) (width : ℕ) : Prop :=
+def columnSupport (board : qF) (width : ℕ) : Prop :=
   ∀ r c, c < 0 ∨ (width : ℤ) ≤ c → board r c = false
 
 theorem bitNat_le_one (b : Bool) : bitNat b ≤ 1 := by cases b <;> decide
 
 
-def snakeBoard {n : ℕ} (l : List (Fin 12 × Fin n)) (r c : ℤ) : Bool :=
+def qL {n : ℕ} (l : List (Fin 12 × Fin n)) (r c : ℤ) : Bool :=
   if hr : 0 ≤ r ∧ r < 12 then
     if hc : 0 ≤ c ∧ c < (n : ℤ) then
       decide ((⟨r.toNat, by omega⟩, ⟨c.toNat, by omega⟩) ∈ l)
     else false
   else false
 
-theorem snakeBoard_iff {n : ℕ} {l : List (Fin 12 × Fin n)} {r c : ℤ} :
-    snakeBoard l r c = true ↔
+theorem zO {n : ℕ} {l : List (Fin 12 × Fin n)} {r c : ℤ} :
+    qL l r c = true ↔
       ∃ p ∈ l, (p.1.val : ℤ) = r ∧ (p.2.val : ℤ) = c := by
-  unfold snakeBoard
+  unfold qL
   split_ifs with hr hc
   · simp only [decide_eq_true_eq]
     constructor
@@ -1495,30 +1495,30 @@ theorem snakeBoard_iff {n : ℕ} {l : List (Fin 12 × Fin n)} {r c : ℤ} :
     rintro ⟨p, hp, hp₁, hp₂⟩
     exact hr ⟨by omega, by have := p.1.isLt; omega⟩
 
-theorem snakeBoard_rowSupport {n : ℕ} (l : List (Fin 12 × Fin n)) :
-    rowSupport (snakeBoard l) := by
+theorem zK {n : ℕ} (l : List (Fin 12 × Fin n)) :
+    zJ         (qL         l) := by
   intro r c h
-  unfold snakeBoard
+  unfold qL
   split_ifs <;> first | rfl | omega
 
-theorem snakeBoard_columnSupport {n : ℕ} (l : List (Fin 12 × Fin n)) :
-    columnSupport (snakeBoard l) n := by
+theorem zC {n : ℕ} (l : List (Fin 12 × Fin n)) :
+    columnSupport (qL         l) n := by
   intro r c h
-  unfold snakeBoard
+  unfold qL
   split_ifs <;> first | rfl | omega
 
-theorem snakeBoard_noSquares {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l) :
-    noSquares (snakeBoard l) := by
+theorem zh {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l) :
+    noSquares (qL         l) := by
   intro r c
   by_contra h
-  have h₀ : (snakeBoard l r c && snakeBoard l (r + 1) c &&
-      snakeBoard l r (c + 1) && snakeBoard l (r + 1) (c + 1)) = true := by
+  have h₀ : (qL l r c && qL l (r + 1) c &&
+      qL         l r (c + 1) && qL         l (r + 1) (c + 1)) = true := by
     exact Bool.eq_true_of_not_eq_false h
   simp only [Bool.and_eq_true] at h₀
-  obtain ⟨p, hp, hp₁, hp₂⟩ := snakeBoard_iff.mp h₀.1.1.1
-  obtain ⟨q, hq, hq₁, hq₂⟩ := snakeBoard_iff.mp h₀.1.1.2
-  obtain ⟨u, hu, hu₁, hu₂⟩ := snakeBoard_iff.mp h₀.1.2
-  obtain ⟨v, hv, hv₁, hv₂⟩ := snakeBoard_iff.mp h₀.2
+  obtain ⟨p, hp, hp₁, hp₂⟩ := zO.mp h₀.1.1.1
+  obtain ⟨q, hq, hq₁, hq₂⟩ := zO.mp h₀.1.1.2
+  obtain ⟨u, hu, hu₁, hu₂⟩ := zO.mp h₀.1.2
+  obtain ⟨v, hv, hv₁, hv₂⟩ := zO.mp h₀.2
   have hr : r.toNat + 1 < 12 := by have := q.1.isLt; omega
   have hc : c.toNat + 1 < n := by have := u.2.isLt; omega
   have e₁ : p = (⟨r.toNat, by omega⟩, ⟨c.toNat, by omega⟩) := by
@@ -1539,56 +1539,56 @@ theorem snakeBoard_noSquares {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnak
   · exact hn hv
   · exact hn hu
 
-def neighborCoordinate (r c : ℤ) (i : Fin 4) : ℤ × ℤ :=
+def qf (r c : ℤ) (i : Fin 4) : ℤ × ℤ :=
   if i.val = 0 then (r-1,c)
   else if i.val = 1 then (r+1,c)
   else if i.val = 2 then (r,c-1)
   else (r,c+1)
 
-theorem neighborCoordinate_injective (r c : ℤ) : Function.Injective (neighborCoordinate r c) := by
+theorem neighborCoordinate_injective (r c : ℤ) : Function.Injective (qf                 r c) := by
   intro i j h
-  fin_cases i <;> fin_cases j <;> first | rfl | (norm_num [neighborCoordinate] at h <;> omega)
+  fin_cases i <;> fin_cases j <;> first | rfl | (norm_num [qf] at h <;> omega)
 
-theorem adjacent_of_neighborCoordinate {n : ℕ} (p q : Fin 12 × Fin n) {i : Fin 4}
-    (h : ((q.1.val : ℤ), (q.2.val : ℤ)) = neighborCoordinate p.1.val p.2.val i) :
+theorem zr {n : ℕ} (p q : Fin 12 × Fin n) {i : Fin 4}
+    (h : ((q.1.val : ℤ), (q.2.val : ℤ)) = qf p.1.val p.2.val i) :
     Adj p q := by
   unfold Adj
-  fin_cases i <;> norm_num [neighborCoordinate, Prod.mk.injEq] at h ⊢ <;> omega
+  fin_cases i <;> norm_num [qf, Prod.mk.injEq] at h ⊢ <;> omega
 
-def occupiedNeighbors (board : GridOccupancy) (r c : ℤ) : Finset (Fin 4) :=
+def qz (board : qF) (r c : ℤ) : Finset (Fin 4) :=
   Finset.univ.filter fun i =>
-    let p := neighborCoordinate r c i
+    let p := qf r c i
     board p.1 p.2 = true
 
-theorem occupiedNeighbors_card (board : GridOccupancy) (r c : ℤ) :
-    (occupiedNeighbors board r c).card = cellDegree board r c := by
-  rw [occupiedNeighbors, Finset.card_filter, Fin.sum_univ_four]
-  unfold cellDegree
-  norm_num [neighborCoordinate]
+theorem occupiedNeighbors_card (board : qF) (r c : ℤ) :
+    (qz                board r c).card = qt         board r c := by
+  rw [qz, Finset.card_filter, Fin.sum_univ_four]
+  unfold qt
+  norm_num [qf]
   rfl
 
-theorem snakeBoard_degreeBound {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l) :
-    degreeBound (snakeBoard l) := by
+theorem zV {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l) :
+    zH          (qL         l) := by
   classical
   intro r c hb
-  obtain ⟨p, hp, rfl, rfl⟩ := snakeBoard_iff.mp hb
+  obtain ⟨p, hp, rfl, rfl⟩ := zO.mp hb
   obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hp
   let a : Fin l.length := ⟨i,hi⟩
   let r : ℤ := (l.get a).1.val
   let c : ℤ := (l.get a).2.val
-  let s := occupiedNeighbors (snakeBoard l) r c
+  let s := qz (qL l) r c
   have hfind (b : {x // x ∈ s}) : ∃ j : Fin l.length,
-      (((l.get j).1.val : ℤ), ((l.get j).2.val : ℤ)) = neighborCoordinate r c b.val := by
+      (((l.get j).1.val : ℤ), ((l.get j).2.val : ℤ)) = qf                 r c b.val := by
     have h := b.property
-    change _ ∈ occupiedNeighbors (snakeBoard l) r c at h
-    simp only [occupiedNeighbors, Finset.mem_filter, Finset.mem_univ, true_and] at h
-    obtain ⟨q, hq, hq₁, hq₂⟩ := snakeBoard_iff.mp h
+    change _ ∈ qz (qL l) r c at h
+    simp only [qz, Finset.mem_filter, Finset.mem_univ, true_and] at h
+    obtain ⟨q, hq, hq₁, hq₂⟩ := zO.mp h
     obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hq
     exact ⟨⟨j,hj⟩, Prod.ext hq₁ hq₂⟩
-  let f : {x // x ∈ s} → {j // j ∈ neighborIndices l a} := fun b =>
+  let f : {x // x ∈ s} → {j // j ∈ qq l a} := fun b =>
     ⟨(hfind b).choose, by
-      simp only [neighborIndices, Finset.mem_filter, Finset.mem_univ, true_and]
-      exact adjacent_of_neighborCoordinate _ _ (hfind b).choose_spec⟩
+      simp only [qq, Finset.mem_filter, Finset.mem_univ, true_and]
+      exact zr _ _ (hfind b).choose_spec⟩
   have hf : Function.Injective f := by
     intro u v h
     have hh := congrArg Subtype.val h
@@ -1598,14 +1598,14 @@ theorem snakeBoard_degreeBound {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSn
     rw [← (hfind u).choose_spec, hh, (hfind v).choose_spec]
   have hcard := Fintype.card_le_of_injective f hf
   simp only [Fintype.card_coe] at hcard
-  change cellDegree (snakeBoard l) r c ≤ 2
+  change qt (qL l) r c ≤ 2
   rw [← occupiedNeighbors_card]
   exact hcard.trans (by rw [neighborIndices_card hl]; split_ifs <;> decide)
 
 
 theorem snakeBoard_at_fin {n : ℕ} (l : List (Fin 12 × Fin n)) (p : Fin 12 × Fin n) :
-    snakeBoard l p.1.val p.2.val = true ↔ p ∈ l := by
-  rw [snakeBoard_iff]
+    qL         l p.1.val p.2.val = true ↔ p ∈ l := by
+  rw [zO]
   constructor
   · rintro ⟨q,hq,h₁,h₂⟩
     have he : q = p := Prod.ext (Fin.ext (by exact_mod_cast h₁)) (Fin.ext (by exact_mod_cast h₂))
@@ -1614,9 +1614,9 @@ theorem snakeBoard_at_fin {n : ℕ} (l : List (Fin 12 × Fin n)) (p : Fin 12 × 
     exact ⟨p,h,rfl,rfl⟩
 
 theorem snakeBoard_area {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l) :
-    ∑ p : Fin 12 × Fin n, bitNat (snakeBoard l p.1.val p.2.val) = l.length := by
+    ∑ p : Fin 12 × Fin n, bitNat (qL         l p.1.val p.2.val) = l.length := by
   classical
-  have H (p : Fin 12 × Fin n) : bitNat (snakeBoard l p.1.val p.2.val) =
+  have H (p : Fin 12 × Fin n) : bitNat (qL l p.1.val p.2.val) =
       if p ∈ l.toFinset then 1 else 0 := by
     simp [bitNat, snakeBoard_at_fin]
   simp only [H, ← Finset.card_filter]
@@ -1626,41 +1626,41 @@ theorem snakeBoard_area {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l) 
   rw [he, List.toFinset_card_of_nodup hl.1]
 
 theorem exists_neighborCoordinate_of_adj {n : ℕ} {p q : Fin 12 × Fin n} (h : Adj p q) :
-    ∃ i, (((q.1.val : ℤ), (q.2.val : ℤ))) = neighborCoordinate p.1.val p.2.val i := by
+    ∃ i, (((q.1.val : ℤ), (q.2.val : ℤ))) = qf                 p.1.val p.2.val i := by
   rcases h with ⟨hr,hc|hc⟩ | ⟨hc,hr|hr⟩
   · refine ⟨(3 : Fin 4), ?_⟩
-    norm_num [neighborCoordinate, Prod.mk.injEq]
+    norm_num [qf, Prod.mk.injEq]
     exact ⟨by omega,by omega⟩
   · refine ⟨(2 : Fin 4), ?_⟩
-    norm_num [neighborCoordinate, Prod.mk.injEq]
+    norm_num [qf, Prod.mk.injEq]
     exact ⟨by omega,by omega⟩
   · refine ⟨(1 : Fin 4), ?_⟩
-    norm_num [neighborCoordinate, Prod.mk.injEq]
+    norm_num [qf, Prod.mk.injEq]
     exact ⟨by omega,by omega⟩
   · refine ⟨(0 : Fin 4), ?_⟩
-    norm_num [neighborCoordinate, Prod.mk.injEq]
+    norm_num [qf, Prod.mk.injEq]
     exact ⟨by omega,by omega⟩
 
 theorem snakeBoard_degree_eq {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l)
     (a : Fin l.length) :
-    cellDegree (snakeBoard l) (l.get a).1.val (l.get a).2.val =
-      (neighborIndices l a).card := by
+    qt (qL l) (l.get a).1.val (l.get a).2.val =
+      (qq              l a).card := by
   classical
   let r : ℤ := (l.get a).1.val
   let c : ℤ := (l.get a).2.val
-  let s := occupiedNeighbors (snakeBoard l) r c
+  let s := qz (qL l) r c
   have hfind (b : {x // x ∈ s}) : ∃ j : Fin l.length,
-      (((l.get j).1.val : ℤ), ((l.get j).2.val : ℤ)) = neighborCoordinate r c b.val := by
+      (((l.get j).1.val : ℤ), ((l.get j).2.val : ℤ)) = qf                 r c b.val := by
     have h := b.property
-    change _ ∈ occupiedNeighbors (snakeBoard l) r c at h
-    simp only [occupiedNeighbors, Finset.mem_filter, Finset.mem_univ, true_and] at h
-    obtain ⟨q, hq, hq₁, hq₂⟩ := snakeBoard_iff.mp h
+    change _ ∈ qz (qL l) r c at h
+    simp only [qz, Finset.mem_filter, Finset.mem_univ, true_and] at h
+    obtain ⟨q, hq, hq₁, hq₂⟩ := zO.mp h
     obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hq
     exact ⟨⟨j,hj⟩, Prod.ext hq₁ hq₂⟩
-  let f : {x // x ∈ s} → {j // j ∈ neighborIndices l a} := fun b =>
+  let f : {x // x ∈ s} → {j // j ∈ qq l a} := fun b =>
     ⟨(hfind b).choose, by
-      simp only [neighborIndices, Finset.mem_filter, Finset.mem_univ, true_and]
-      exact adjacent_of_neighborCoordinate _ _ (hfind b).choose_spec⟩
+      simp only [qq, Finset.mem_filter, Finset.mem_univ, true_and]
+      exact zr _ _ (hfind b).choose_spec⟩
   have hinj : Function.Injective f := by
     intro u v h
     have hh := congrArg Subtype.val h
@@ -1673,7 +1673,7 @@ theorem snakeBoard_degree_eq {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnak
     have hj := (Finset.mem_filter.mp j.property).2
     obtain ⟨b, hb⟩ := exists_neighborCoordinate_of_adj hj
     have hmem : b ∈ s := by
-      simp only [s, occupiedNeighbors, Finset.mem_filter, Finset.mem_univ, true_and]
+      simp only [s, qz, Finset.mem_filter, Finset.mem_univ, true_and]
       rw [← hb]
       exact (snakeBoard_at_fin _ _).mpr (List.get_mem _ _)
     let i : {b // b ∈ s} := ⟨b,hmem⟩
@@ -1690,15 +1690,15 @@ theorem snakeBoard_degree_eq {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnak
 theorem snakeBoard_sum_degree {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l)
     (hne : 0 < l.length) :
     (∑ i : Fin l.length,
-      cellDegree (snakeBoard l) (l.get i).1.val (l.get i).2.val) = 2*l.length-2 := by
-  have heq : ∀ i : Fin l.length, (neighborIndices l i).card ≤ 2 := by
+      qt         (qL         l) (l.get i).1.val (l.get i).2.val) = 2*l.length-2 := by
+  have heq : ∀ i : Fin l.length, (qq              l i).card ≤ 2 := by
     intro i
     rw [neighborIndices_card hl]
     split_ifs <;> decide
   simp only [snakeBoard_degree_eq hl]
   have hs :
-      (∑ i : Fin l.length, (neighborIndices l i).card) +
-      (∑ i : Fin l.length, (2-(neighborIndices l i).card)) =
+      (∑ i : Fin l.length, (qq l i).card) +
+      (∑ i : Fin l.length, (2-(qq l i).card)) =
       ∑ _ : Fin l.length, (2 : ℕ) := by
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun i _ => by have := heq i; omega
@@ -1725,12 +1725,12 @@ theorem line_reverse_edges (f : ℤ → Bool) (n : ℕ)
     intro i _
     rw [mul_comm]
 
-def gridIncoming (board : GridOccupancy) (r c : ℤ) : ℕ :=
+def gridIncoming (board : qF) (r c : ℤ) : ℕ :=
   if board r c then bitNat (board r (c-1)) + bitNat (board (r-1) c) else 0
 
-theorem grid_degree_twice_incoming (board : GridOccupancy) (n : ℕ)
-    (hrs : rowSupport board) (hcs : columnSupport board n) :
-    (∑ p : Fin 12 × Fin n, if board p.1.val p.2.val then cellDegree board p.1.val p.2.val else 0) =
+theorem grid_degree_twice_incoming (board : qF) (n : ℕ)
+    (hrs : zJ board) (hcs : columnSupport board n) :
+    (∑ p : Fin 12 × Fin n, if board p.1.val p.2.val then qt board p.1.val p.2.val else 0) =
       2 * ∑ p : Fin 12 × Fin n, gridIncoming board p.1.val p.2.val := by
   classical
   let N : Fin 12 × Fin n → ℕ := fun p =>
@@ -1754,10 +1754,10 @@ theorem grid_degree_twice_incoming (board : GridOccupancy) (n : ℕ)
     exact line_reverse_edges (board r.val) n
       (hcs _ (-1) (Or.inl (by decide))) (hcs _ n (Or.inr le_rfl))
   have h₁ (p : Fin 12 × Fin n) :
-      (if board p.1.val p.2.val then cellDegree board p.1.val p.2.val else 0) =
+      (if board p.1.val p.2.val then qt board p.1.val p.2.val else 0) =
       N p + S p + W p + E p := by
     cases h : board p.1.val p.2.val <;>
-      simp [h, N, S, W, E, cellDegree, bitNat]
+      simp [h, N, S, W, E, qt, bitNat]
   have h₂ (p : Fin 12 × Fin n) : gridIncoming board p.1.val p.2.val = W p + N p := by
     cases h : board p.1.val p.2.val <;> simp [h, W, N, gridIncoming, bitNat]
   simp only [h₁, h₂, Finset.sum_add_distrib]
@@ -1765,17 +1765,17 @@ theorem grid_degree_twice_incoming (board : GridOccupancy) (n : ℕ)
 
 theorem snakeBoard_sum_incoming {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l)
     (hne : 0 < l.length) :
-    (∑ p : Fin 12 × Fin n, gridIncoming (snakeBoard l) p.1.val p.2.val) = l.length-1 := by
+    (∑ p : Fin 12 × Fin n, gridIncoming (qL         l) p.1.val p.2.val) = l.length-1 := by
   classical
-  have hb := grid_degree_twice_incoming (snakeBoard l) n
-    (snakeBoard_rowSupport l) (snakeBoard_columnSupport l)
+  have hb := grid_degree_twice_incoming (qL l) n
+    (zK l) (zC l)
   let f : Fin 12 × Fin n → ℕ := fun p =>
-    cellDegree (snakeBoard l) p.1.val p.2.val
+    qt (qL l) p.1.val p.2.val
   have hs : (Finset.univ.filter fun p : Fin 12 × Fin n =>
-      snakeBoard l p.1.val p.2.val = true) = l.toFinset := by
+      qL         l p.1.val p.2.val = true) = l.toFinset := by
     ext p
     simp [snakeBoard_at_fin]
-  change (∑ p : Fin 12 × Fin n, if snakeBoard l p.1.val p.2.val = true then f p else 0) = _ at hb
+  change (∑ p : Fin 12 × Fin n, if qL l p.1.val p.2.val = true then f p else 0) = _ at hb
   rw [← Finset.sum_filter, hs] at hb
   have he : ∑ p ∈ l.toFinset, f p = ∑ i : Fin l.length, f (l.get i) := by
     symm
@@ -1789,7 +1789,7 @@ theorem snakeBoard_sum_incoming {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsS
     · intros
       rfl
   rw [he] at hb
-  change (∑ i : Fin l.length, cellDegree (snakeBoard l) (l.get i).1.val (l.get i).2.val) = _ at hb
+  change (∑ i : Fin l.length, qt (qL l) (l.get i).1.val (l.get i).2.val) = _ at hb
   rw [snakeBoard_sum_degree hl hne] at hb
   omega
 
@@ -1904,12 +1904,12 @@ theorem RankedWitness.toSnake {n : ℕ} {cells : Finset (Fin 12 × Fin n)}
 
 abbrev Digits := ℕ → Fin 4
 
-def alignDigits (d : Fin 4) (ds : Digits) : Digits :=
+def zZ (d : Fin 4) (ds : Digits) : Digits :=
   fun j => if j = 13 then d else ds (j+1)
 
 def portSlack (d : Fin 4) : ℕ := if d.val ≤ 1 then 0 else if d.val = 2 then 1 else 2
 
-def aboveInColumn (row : Fin 12) (above : Fin 4) : Fin 4 :=
+def zo (row : Fin 12) (above : Fin 4) : Fin 4 :=
   if row.val = 0 then 0 else above
 
 def capSlot (d : Fin 4) : Fin 4 := Fin.ofNat 4 (min d.val 2)
@@ -1921,7 +1921,7 @@ structure LocalOutcome where
   links : ℕ
 
 def lagRule (row : Fin 12) (left above : Fin 4) (west bit : Bool) : Option LocalOutcome :=
-  let up := aboveInColumn row above
+  let up := zo row above
   let keep := left != 0
   let captured := bitNat keep + bitNat (up != 0)
   if bit then
@@ -1933,11 +1933,11 @@ def lagRule (row : Fin 12) (left above : Fin 4) (west bit : Bool) : Option Local
         keep, captured⟩
   else some ⟨0, if row.val = 0 then above else capSlot above, keep, 0⟩
 
-def nextDigits (old : Digits) (o : LocalOutcome) (j : ℕ) : Fin 4 :=
+def qy (old : Digits) (o : LocalOutcome) (j : ℕ) : Fin 4 :=
   if j = 0 then 0
   else if j = 1 then Fin.ofNat 4 (bitNat o.priorWest)
   else if j = 2 then o.current
-  else alignDigits o.retainedAbove old j
+  else zZ o.retainedAbove old j
 
 def lagEdgeCost (row : Fin 12) (bit : Bool) (o : LocalOutcome) : ℤ :=
   6 * (o.links : ℤ) - 3 * (bitNat bit : ℤ) - (if row.val = 11 then 22 else 0)
@@ -1945,102 +1945,102 @@ def lagEdgeCost (row : Fin 12) (bit : Bool) (o : LocalOutcome) : ℤ :=
 def nextRow (row : Fin 12) : Fin 12 :=
   Fin.ofNat 12 (row.val + 1)
 
-def makeSlot (occupied : Bool) (degree : ℕ) : Fin 4 :=
+def zG (occupied : Bool) (degree : ℕ) : Fin 4 :=
   if occupied then Fin.ofNat 4 (3 - degree) else 0
 
-theorem makeSlot_occupied (b : Bool) {d : ℕ} (hd : d ≤ 2) : (makeSlot b d != 0) = b := by
+theorem makeSlot_occupied (b : Bool) {d : ℕ} (hd : d ≤ 2) : (zG       b d != 0) = b := by
   interval_cases d <;> cases b <;> decide
 
 theorem makeSlot_slack (b : Bool) {d : ℕ} (hd : d ≤ 2) :
-    portSlack (makeSlot b d) = if b then 2-d else 0 := by
+    portSlack (zG       b d) = if b then 2-d else 0 := by
   interval_cases d <;> cases b <;> decide
 
-theorem makeSlot_not_closed (b : Bool) {d : ℕ} (hd : d ≤ 1) : makeSlot b d ≠ 1 := by
+theorem makeSlot_not_closed (b : Bool) {d : ℕ} (hd : d ≤ 1) : zG       b d ≠ 1 := by
   interval_cases d <;> cases b <;> decide
 
-def oldDegree (board : GridOccupancy) (r c : ℤ) : ℕ :=
+def oldDegree (board : qF) (r c : ℤ) : ℕ :=
   bitNat (board (r-1) c) + bitNat (board r (c-1)) + bitNat (board (r+1) c)
 
-def partialDegree (board : GridOccupancy) (before : ℕ) (r c : ℤ) : ℕ :=
+def zA (board : qF) (before : ℕ) (r c : ℤ) : ℕ :=
   bitNat (board (r-1) c) + bitNat (board r (c-1)) +
     (if r+1 < (before : ℤ) then bitNat (board (r+1) c) else 0)
 
-def oldSlot (board : GridOccupancy) (r c : ℤ) : Fin 4 :=
-  makeSlot (board r c) (oldDegree board r c)
+def oldSlot (board : qF) (r c : ℤ) : Fin 4 :=
+  zG (board r c) (oldDegree board r c)
 
-def partialSlot (board : GridOccupancy) (before : ℕ) (r c : ℤ) : Fin 4 :=
-  makeSlot (board r c) (partialDegree board before r c)
+def qh (board : qF) (before : ℕ) (r c : ℤ) : Fin 4 :=
+  zG (board r c) (zA board before r c)
 
-def sweepSlot (board : GridOccupancy) (front : Fin 12) (col : ℤ) (row : ℕ) : Fin 4 :=
+def qi (board : qF) (front : Fin 12) (col : ℤ) (row : ℕ) : Fin 4 :=
   if row < front.val then
-    let val := partialSlot board front.val (row : ℤ) col
+    let val := qh board front.val (row : ℤ) col
     if row+1 = front.val then val else capSlot val
   else capSlot (oldSlot board (row : ℤ) (col-1))
 
-def sweepWest (board : GridOccupancy) (front : Fin 12) (col : ℤ) : Bool :=
+def zB (board : qF) (front : Fin 12) (col : ℤ) : Bool :=
   if front.val = 0 then board 11 (col-2) else board ((front.val : ℤ)-1) (col-1)
 
-def sweepDigits (board : GridOccupancy) (front : Fin 12) (col : ℤ) : Digits :=
+def qJ (board : qF) (front : Fin 12) (col : ℤ) : Digits :=
   fun i => if i = 0 then 0
-    else if i = 1 then Fin.ofNat 4 (bitNat (sweepWest board front col))
-    else if i < 14 then sweepSlot board front col ((front.val + i + 9) % 12)
+    else if i = 1 then Fin.ofNat 4 (bitNat (zB board front col))
+    else if i < 14 then qi board front col ((front.val + i + 9) % 12)
     else 0
 
-theorem oldSlot_occupied (board : GridOccupancy) (h : degreeBound board) (r c : ℤ) :
+theorem oldSlot_occupied (board : qF) (h : zH board) (r c : ℤ) :
     (oldSlot board r c != 0) = board r c := by
   by_cases hb : board r c = true
   · have hd := h r c hb
-    unfold degreeBound at h
-    unfold cellDegree at hd
+    unfold zH at h
+    unfold qt at hd
     have hd' : oldDegree board r c ≤ 2 := by
       unfold oldDegree
       omega
     exact makeSlot_occupied _ hd'
   · have hb' : board r c = false := by simpa using hb
-    simp [oldSlot, makeSlot, hb']
+    simp [oldSlot, zG, hb']
 
-theorem cellDeficit_old (board : GridOccupancy) (h : degreeBound board) (r c : ℤ) :
+theorem cellDeficit_old (board : qF) (h : zH board) (r c : ℤ) :
     cellDeficit board r c =
       portSlack (oldSlot board r c) - (if board r c then bitNat (board r (c+1)) else 0) := by
   by_cases hb : board r c = true
   · have hd := h r c hb
-    unfold cellDegree at hd
+    unfold qt at hd
     have hd' : oldDegree board r c ≤ 2 := by
       unfold oldDegree
       omega
     simp only [cellDeficit, hb, ↓reduceIte, oldSlot, makeSlot_slack _ hd']
-    unfold cellDegree oldDegree
+    unfold qt oldDegree
     omega
   · have hb' : board r c = false := by simpa using hb
-    simp [cellDeficit, oldSlot, makeSlot, portSlack, hb']
+    simp [cellDeficit, oldSlot, zG, portSlack, hb']
 
-theorem sweep_support_0 (board : GridOccupancy) (n : ℕ) (hb : columnSupport board n) :
-    sweepDigits board 0 0 = fun _ => 0 := by
+theorem sweep_support_0 (board : qF) (n : ℕ) (hb : columnSupport board n) :
+    qJ          board 0 0 = fun _ => 0 := by
   funext i
-  unfold sweepDigits
+  unfold qJ
   split
   · rfl
   split
-  · simp [sweepWest, hb 11 (-2) (Or.inl (by omega)), bitNat]
+  · simp [zB       , hb 11 (-2) (Or.inl (by omega)), bitNat]
   split
-  · simp [sweepSlot, oldSlot, makeSlot, hb _ (-1) (Or.inl (by omega)), capSlot]
+  · simp [qi       , oldSlot, zG      , hb _ (-1) (Or.inl (by omega)), capSlot]
   · rfl
 
-theorem sweep_left (board : GridOccupancy) (front : Fin 12) (col : ℤ) :
-    sweepDigits board front col 3 = capSlot (oldSlot board (front.val : ℤ) (col-1)) := by
+theorem sweep_left (board : qF) (front : Fin 12) (col : ℤ) :
+    qJ          board front col 3 = capSlot (oldSlot board (front.val : ℤ) (col-1)) := by
   have hm : (front.val + 3 + 9) % 12 = front.val := by
     have := front.isLt
     omega
-  simp [sweepDigits, sweepSlot, hm]
+  simp [qJ, qi, hm]
 
-theorem sweep_upper {board : GridOccupancy} {front : Fin 12} (col : ℤ) (h : front.val ≠ 0) :
-    sweepDigits board front col 2 =
-      partialSlot board front.val ((front.val : ℤ)-1) col := by
+theorem sweep_upper {board : qF} {front : Fin 12} (col : ℤ) (h : front.val ≠ 0) :
+    qJ board front col 2 =
+      qh          board front.val ((front.val : ℤ)-1) col := by
   have hm : (front.val + 2 + 9) % 12 = front.val-1 := by
     have := front.isLt
     omega
   have hs : front.val - 1 < front.val := by omega
-  simp [sweepDigits, sweepSlot, hm, hs, show front.val - 1 + 1 = front.val by omega,
+  simp [qJ         , qi       , hm, hs, show front.val - 1 + 1 = front.val by omega,
     Nat.cast_sub (by omega : 1 ≤ front.val)]
 
 
@@ -2051,34 +2051,34 @@ theorem capSlot_occupied (d : Fin 4) : (capSlot d != 0) = (d != 0) := by
 theorem capSlot_not_closed {d : Fin 4} (hd : d ≠ 1) : capSlot d ≠ 1 := by
   exact (by decide : ∀ q : Fin 4, q ≠ 1 → capSlot q ≠ 1) d hd
 
-def incomingLinks (board : GridOccupancy) (row col : ℤ) : ℕ :=
+def zn (board : qF) (row col : ℤ) : ℕ :=
   if board row col then bitNat (board row (col-1)) + bitNat (board (row-1) col) else 0
 
-def gridOutcome (board : GridOccupancy) (front : Fin 12) (col : ℤ) : LocalOutcome :=
+def qO (board : qF) (front : Fin 12) (col : ℤ) : LocalOutcome :=
   let r : ℤ := front.val
-  let current := makeSlot (board r col)
+  let current := zG (board r col)
     (bitNat (board (r-1) col) + bitNat (board r (col-1)))
   ⟨if front.val = 11 then capSlot current else current,
-    if front.val = 0 then sweepDigits board front col 2
-    else capSlot (partialSlot board (front.val+1) (r-1) col),
-    board r (col-1), incomingLinks board r col⟩
+    if front.val = 0 then qJ board front col 2
+    else capSlot (qh board (front.val+1) (r-1) col),
+    board r (col-1), zn board r col⟩
 
-theorem partialDegree_upper (board : GridOccupancy) (r c : ℤ) (before : ℕ) :
-    partialDegree board before r c ≤ cellDegree board r c := by
-  unfold partialDegree cellDegree
+theorem partialDegree_upper (board : qF) (r c : ℤ) (before : ℕ) :
+    zA            board before r c ≤ qt         board r c := by
+  unfold zA qt
   split <;> omega
 
-theorem partialSlot_occupied (board : GridOccupancy) (h : degreeBound board)
+theorem partialSlot_occupied (board : qF) (h : zH board)
     (before : ℕ) (r c : ℤ) :
-    (partialSlot board before r c != 0) = board r c := by
+    (qh          board before r c != 0) = board r c := by
   by_cases hb : board r c = true
   · exact makeSlot_occupied _ ((partialDegree_upper _ _ _ _).trans (h _ _ hb))
   · have hb' : board r c = false := by simpa using hb
-    simp [partialSlot, makeSlot, hb']
+    simp [qh, zG, hb']
 
 theorem makeSlot_gains_neighbor (occupied : Bool) (x : ℕ) (hx : x ≤ 1) :
-    (if makeSlot occupied x = 0 then 0 else Fin.ofNat 4 ((makeSlot occupied x).val-1)) =
-      makeSlot occupied (x+1) := by
+    (if zG occupied x = 0 then 0 else Fin.ofNat 4 ((zG occupied x).val-1)) =
+      zG       occupied (x+1) := by
   interval_cases x <;> cases occupied <;> decide
 
 theorem LocalOutcome.eq_of_fields {x y : LocalOutcome}
@@ -2089,30 +2089,30 @@ theorem LocalOutcome.eq_of_fields {x y : LocalOutcome}
   congr
 
 set_option maxRecDepth 4096 in
-theorem sweep_rule_of_grid (board : GridOccupancy) (hd : degreeBound board)
-    (hs : rowSupport board) (hq : noSquares board) (front : Fin 12) (col : ℤ) :
-    lagRule front (sweepDigits board front col 3) (sweepDigits board front col 2)
-      (sweepWest board front col) (board (front.val : ℤ) col) = some (gridOutcome board front col) := by
+theorem sweep_rule_of_grid (board : qF) (hd : zH board)
+    (hs : zJ board) (hq : noSquares board) (front : Fin 12) (col : ℤ) :
+    lagRule front (qJ board front col 3) (qJ board front col 2)
+      (zB        board front col) (board (front.val : ℤ) col) = some (qO          board front col) := by
   let r : ℤ := front.val
   let left := board r (col-1)
   let north := board (r-1) col
   let fill := board r col
-  let prev := sweepDigits board front col 3
-  let up := aboveInColumn front (sweepDigits board front col 2)
+  let prev := qJ board front col 3
+  let up := zo front (qJ board front col 2)
   have hkeep : (prev != 0) = left := by
     simp [prev, sweep_left, capSlot_occupied, oldSlot_occupied board hd, left, r]
   have hupper : (up != 0) = north := by
     by_cases h : front.val = 0
     · have hn := hs (r-1) col (Or.inl (by dsimp [r]; omega))
-      simp [up, aboveInColumn, h, north, hn]
-    · simp [up, aboveInColumn, h, sweep_upper col h, partialSlot_occupied board hd, north, r]
-  have hpart : partialDegree board front.val (r-1) col =
+      simp [up, zo, h, north, hn]
+    · simp [up, zo, h, sweep_upper col h, partialSlot_occupied board hd, north, r]
+  have hpart : zA board front.val (r-1) col =
       bitNat (board (r-2) col) + bitNat (board (r-1) (col-1)) := by
-    simp [partialDegree, r, show (front.val : ℤ) - 1 - 1 = (front.val : ℤ) - 2 by omega]
-  have hpart' : partialDegree board (front.val+1) (r-1) col =
-      partialDegree board front.val (r-1) col + bitNat fill := by
+    simp [zA           , r, show (front.val : ℤ) - 1 - 1 = (front.val : ℤ) - 2 by omega]
+  have hpart' : zA board (front.val+1) (r-1) col =
+      zA            board front.val (r-1) col + bitNat fill := by
     rw [hpart]
-    simp [partialDegree, r, fill, show (front.val : ℤ) - 1 - 1 = (front.val : ℤ) - 2 by omega,
+    simp [zA           , r, fill, show (front.val : ℤ) - 1 - 1 = (front.val : ℤ) - 2 by omega,
       show (front.val : ℤ) - 1 + 1 = (front.val : ℤ) by omega]
   by_cases hfill : fill = true
   · have hprev : prev ≠ 1 := by
@@ -2120,7 +2120,7 @@ theorem sweep_rule_of_grid (board : GridOccupancy) (hd : degreeBound board)
       apply capSlot_not_closed
       by_cases hl : left = true
       · have hp := hd r (col-1) hl
-        simp only [cellDegree, show col - 1 + 1 = col by omega, show board r col = true from hfill,
+        simp only [qt        , show col - 1 + 1 = col by omega, show board r col = true from hfill,
           bitNat, ↓reduceIte] at hp
         apply makeSlot_not_closed
         unfold oldDegree
@@ -2128,88 +2128,88 @@ theorem sweep_rule_of_grid (board : GridOccupancy) (hd : degreeBound board)
         simp only [bitNat]
         omega
       · have hl' : left = false := by simpa using hl
-        simp [oldSlot, makeSlot, show board r (col-1) = false from hl']
-    have hdegree : north = true → partialDegree board front.val (r-1) col ≤ 1 := by
+        simp [oldSlot, zG, show board r (col-1) = false from hl']
+    have hdegree : north = true → zA            board front.val (r-1) col ≤ 1 := by
       intro hn
       have hh := hd (r-1) col hn
       rw [hpart]
-      unfold cellDegree at hh
+      unfold qt at hh
       rw [show r - 1 - 1 = r-2 by omega, show r - 1 + 1 = r by omega, show board r col = true from hfill] at hh
       simp only [bitNat, ↓reduceIte] at hh ⊢
       omega
     have hup : up ≠ 1 := by
       by_cases hz : front.val = 0
-      · simp [up, aboveInColumn, hz]
-      · simp only [up, aboveInColumn, hz, ↓reduceIte, sweep_upper col hz]
+      · simp [up, zo, hz]
+      · simp only [up, zo, hz, ↓reduceIte, sweep_upper col hz]
         by_cases hn : north = true
         · exact makeSlot_not_closed _ (hdegree hn)
         · have hf : north = false := by simpa using hn
-          simp [partialSlot, makeSlot, show board ((front.val : ℤ)-1) col = false from hf]
-    have hcorner : (left && north && sweepWest board front col) = false := by
+          simp [qh, zG, show board ((front.val : ℤ)-1) col = false from hf]
+    have hcorner : (left && north && zB        board front col) = false := by
       by_cases hr : front.val = 0
       · have hh := hs (r-1) col (Or.inl (by dsimp [r]; omega))
         simp [north, hh]
       · have hz := hq (r-1) (col-1)
         rw [show r-1+1=r by omega, show col-1+1=col by omega,
           show board r col = true from hfill] at hz
-        simpa [sweepWest, hr, left, north, r, Bool.and_assoc, Bool.and_comm, Bool.and_left_comm] using hz
+        simpa [zB, hr, left, north, r, Bool.and_assoc, Bool.and_comm, Bool.and_left_comm] using hz
     have hretain :
-        (if front.val = 0 then sweepDigits board front col 2
+        (if front.val = 0 then qJ board front col 2
         else capSlot (if up = 0 then 0 else Fin.ofNat 4 (up.val-1))) =
-        (gridOutcome board front col).retainedAbove := by
-      change (if front.val = 0 then sweepDigits board front col 2
+        (qO          board front col).retainedAbove := by
+      change (if front.val = 0 then qJ board front col 2
         else capSlot (if up = 0 then 0 else Fin.ofNat 4 (up.val-1))) =
-        (if front.val = 0 then sweepDigits board front col 2
-        else capSlot (partialSlot board (front.val+1) (r-1) col))
+        (if front.val = 0 then qJ board front col 2
+        else capSlot (qh board (front.val+1) (r-1) col))
       by_cases hn : front.val = 0
       · simp [hn]
       · rw [if_neg hn, if_neg hn]
         congr 1
-        change (if up = 0 then 0 else Fin.ofNat 4 (up.val-1)) = partialSlot board (front.val+1) (r-1) col
-        have hups : up = partialSlot board front.val (r-1) col := by simp [up, aboveInColumn, hn, sweep_upper col hn, r]
-        rw [hups, partialSlot, partialSlot, hpart', show bitNat fill = 1 by simp [hfill,bitNat]]
+        change (if up = 0 then 0 else Fin.ofNat 4 (up.val-1)) = qh board (front.val+1) (r-1) col
+        have hups : up = qh          board front.val (r-1) col := by simp [up, zo, hn, sweep_upper col hn, r]
+        rw [hups, qh         , qh         , hpart', show bitNat fill = 1 by simp [hfill,bitNat]]
         by_cases hn' : north = true
         · exact makeSlot_gains_neighbor _ _ (hdegree hn')
         · have hz : north = false := by simpa using hn'
-          simp [makeSlot, show board (r-1) col = false from hz]
+          simp [zG, show board (r-1) col = false from hz]
     unfold lagRule
     change (if fill then
-      if prev == 1 || up == 1 || ((prev != 0) && up != 0 && sweepWest board front col)
+      if prev == 1 || up == 1 || ((prev != 0) && up != 0 && zB board front col)
       then none else _ else _) = _
     have hp : (prev == 1) = false := by simpa using hprev
     have hu : (up == 1) = false := by simpa using hup
-    have hc : ((prev != 0) && up != 0 && sweepWest board front col) = false := by rw [hkeep,hupper,hcorner]
+    have hc : ((prev != 0) && up != 0 && zB        board front col) = false := by rw [hkeep,hupper,hcorner]
     simp only [hfill, hp, hu, hc, Bool.false_or, Bool.false_eq_true, ↓reduceIte, Option.some.injEq]
     apply LocalOutcome.eq_of_fields
     · change (if front.val = 11 then capSlot (Fin.ofNat 4 (3 - (bitNat (prev != 0) + bitNat (up != 0))))
-        else Fin.ofNat 4 (3 - (bitNat (prev != 0) + bitNat (up != 0)))) = (gridOutcome board front col).current
+        else Fin.ofNat 4 (3 - (bitNat (prev != 0) + bitNat (up != 0)))) = (qO board front col).current
       rw [hkeep, hupper]
-      simp only [gridOutcome, makeSlot, r, left, north, show board (front.val : ℤ) col = true from hfill, ↓reduceIte]
+      simp only [qO, zG, r, left, north, show board (front.val : ℤ) col = true from hfill, ↓reduceIte]
       rw [Nat.add_comm]
-    · change (if (front : ℕ) = 0 then sweepDigits board front col 2
-        else capSlot (if up = 0 then 0 else Fin.ofNat 4 (up.val-1))) = (gridOutcome board front col).retainedAbove
+    · change (if (front : ℕ) = 0 then qJ board front col 2
+        else capSlot (if up = 0 then 0 else Fin.ofNat 4 (up.val-1))) = (qO board front col).retainedAbove
       exact hretain
     · exact hkeep
-    · change bitNat (prev != 0) + bitNat (up != 0) = incomingLinks board r col
+    · change bitNat (prev != 0) + bitNat (up != 0) = zn board r col
       rw [hkeep, hupper]
-      simp [incomingLinks, show board r col = true from hfill, r, left, north]
+      simp [zn, show board r col = true from hfill, r, left, north]
   · have hf : fill = false := by simpa using hfill
     unfold lagRule
     simp only [show board (front.val : ℤ) col = false from hf, Bool.false_eq_true,
       ↓reduceIte, Option.some.injEq]
     apply LocalOutcome.eq_of_fields
-    · simp [gridOutcome, makeSlot, show board (front.val : ℤ) col = false from hf, capSlot]
-    · change (if front.val = 0 then sweepDigits board front col 2 else capSlot (sweepDigits board front col 2)) =
-          (if front.val = 0 then sweepDigits board front col 2
-          else capSlot (partialSlot board (front.val+1) (r-1) col))
+    · simp [qO, zG, show board (front.val : ℤ) col = false from hf, capSlot]
+    · change (if front.val = 0 then qJ board front col 2 else capSlot (qJ board front col 2)) =
+          (if front.val = 0 then qJ board front col 2
+          else capSlot (qh board (front.val+1) (r-1) col))
       by_cases hz : front.val = 0
       · simp [hz]
-      · rw [if_neg hz, if_neg hz, sweep_upper col hz, partialSlot, partialSlot, hpart',
+      · rw [if_neg hz, if_neg hz, sweep_upper col hz, qh, qh, hpart',
           show bitNat fill = 0 by simp [hf, bitNat], add_zero]
     · exact hkeep
-    · simp [gridOutcome, incomingLinks, show board (front.val : ℤ) col = false from hf]
+    · simp [qO, zn, show board (front.val : ℤ) col = false from hf]
 
-def nextColumn (front : Fin 12) (col : ℤ) : ℤ :=
+def ql (front : Fin 12) (col : ℤ) : ℤ :=
   if front.val = 11 then col + 1 else col
 
 theorem capSlot_idempotent (d : Fin 4) : capSlot (capSlot d) = capSlot d := by
@@ -2222,21 +2222,21 @@ theorem nextRow_val (front : Fin 12) :
   simp only [Fin.val_ofNat]
   split <;> omega
 
-theorem partialSlot_of_south_done (board : GridOccupancy) {before row : ℕ} (col : ℤ)
+theorem ze (board : qF) {before row : ℕ} (col : ℤ)
     (h : row+1 < before) :
-    partialSlot board before row col = oldSlot board row col := by
-  simp [partialSlot, partialDegree, oldSlot, oldDegree, show (row : ℤ)+1 < before by omega]
+    qh          board before row col = oldSlot board row col := by
+  simp [qh         , zA           , oldSlot, oldDegree, show (row : ℤ)+1 < before by omega]
 
-theorem partialSlot_of_south_pending (board : GridOccupancy) {before row : ℕ} (col : ℤ)
+theorem partialSlot_of_south_pending (board : qF) {before row : ℕ} (col : ℤ)
     (h : before ≤ row+1) :
-    partialSlot board before row col =
-      makeSlot (board row col) (bitNat (board ((row : ℤ)-1) col) + bitNat (board row (col-1))) := by
-  simp [partialSlot, partialDegree, show ¬(row : ℤ) + 1 < before by omega]
+    qh board before row col =
+      zG       (board row col) (bitNat (board ((row : ℤ)-1) col) + bitNat (board row (col-1))) := by
+  simp [qh         , zA           , show ¬(row : ℤ) + 1 < before by omega]
 
-theorem gridNextDigits (board : GridOccupancy) (hs : rowSupport board)
+theorem gridNextDigits (board : qF) (hs : zJ board)
     (front : Fin 12) (col : ℤ) :
-    nextDigits (sweepDigits board front col) (gridOutcome board front col) =
-      sweepDigits board (nextRow front) (nextColumn front col) := by
+    qy (qJ board front col) (qO board front col) =
+      qJ          board (nextRow front) (ql         front col) := by
   funext j
   have hf : front.val < 12 := front.isLt
   have hnext := nextRow_val front
@@ -2245,106 +2245,106 @@ theorem gridNextDigits (board : GridOccupancy) (hs : rowSupport board)
   by_cases hlast : front.val = 11
   · rw [if_pos hlast] at hnext
     by_cases hlarge : 14 ≤ j
-    · simp [nextDigits, alignDigits, sweepDigits, show j ≠ 0 by omega, show j ≠ 1 by omega,
+    · simp [qy        , zZ         , qJ         , show j ≠ 0 by omega, show j ≠ 1 by omega,
         show j ≠ 2 by omega, show j ≠ 13 by omega, show ¬ j+1 < 14 by omega, show ¬ j < 14 by omega]
     by_cases hj : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 13
     · rcases hj with rfl | rfl | rfl | rfl
-      · simp [nextDigits, sweepDigits]
-      · simp [nextDigits, sweepDigits, gridOutcome, sweepWest, hnext, hlast, nextColumn, hcol']
+      · simp [qy, qJ]
+      · simp [qy, qJ, qO, zB, hnext, hlast, ql, hcol']
       · have hbelow := hs 12 col (Or.inr (by decide))
-        simp [nextDigits, sweepDigits, gridOutcome, hnext, hlast, nextColumn, hcol,
-          sweepSlot, oldSlot, makeSlot, oldDegree, hbelow, bitNat]
-      · norm_num [nextDigits, alignDigits, sweepDigits, gridOutcome, hnext, hlast,
-          nextColumn, hcol, sweepSlot, oldSlot, oldDegree, partialSlot, partialDegree]
+        simp [qy, qJ, qO, hnext, hlast, ql, hcol,
+          qi, oldSlot, zG, oldDegree, hbelow, bitNat]
+      · norm_num [qy, zZ, qJ, qO, hnext, hlast,
+          ql, hcol, qi, oldSlot, oldDegree, qh, zA]
     · have hmid : 3 ≤ j ∧ j ≤ 12 := by omega
       have hphys : (11 + (j+1) + 9) % 12 = (0+j+9) % 12 := by omega
       have hrow : (0+j+9) % 12 + 1 < 11 := by omega
-      simp only [nextDigits, show j ≠ 0 by omega, show j ≠ 1 by omega, show j ≠ 2 by omega,
-        alignDigits, show j ≠ 13 by omega, ↓reduceIte, sweepDigits,
+      simp only [qy        , show j ≠ 0 by omega, show j ≠ 1 by omega, show j ≠ 2 by omega,
+        zZ         , show j ≠ 13 by omega, ↓reduceIte, qJ,
         show j+1 ≠ 0 by omega, show j+1 ≠ 1 by omega, show j+1 < 14 by omega,
-        show j < 14 by omega, hlast, hnext, nextColumn, hcol, if_pos, hphys,
-        sweepSlot]
+        show j < 14 by omega, hlast, hnext, ql, hcol, if_pos, hphys,
+        qi]
       have hh : (0+j+9)%12 < 11 := by omega
       rw [if_pos hh, if_neg (show ¬ (0+j+9)%12 < 0 by omega),
-        if_neg (show (0+j+9)%12+1 ≠ 11 by omega), partialSlot_of_south_done board col hrow]
+        if_neg (show (0+j+9)%12+1 ≠ 11 by omega), ze board col hrow]
   · rw [if_neg hlast] at hnext
     by_cases hlarge : 14 ≤ j
-    · simp [nextDigits, alignDigits, sweepDigits, show j ≠ 0 by omega, show j ≠ 1 by omega,
+    · simp [qy        , zZ         , qJ         , show j ≠ 0 by omega, show j ≠ 1 by omega,
         show j ≠ 2 by omega, show j ≠ 13 by omega, show ¬j+1 < 14 by omega, show ¬j < 14 by omega]
     by_cases hj : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 13
     · rcases hj with rfl | rfl | rfl | rfl
-      · simp [nextDigits, sweepDigits]
-      · simp [nextDigits, sweepDigits, gridOutcome, sweepWest, hnext, hlast, nextColumn]
+      · simp [qy, qJ]
+      · simp [qy, qJ, qO, zB, hnext, hlast, ql]
       · have hp : (front.val + 1 + 2 + 9) % 12 = front.val := by omega
-        simp only [nextDigits, OfNat.ofNat_ne_zero, show (2 : ℕ) ≠ 1 by decide, ↓reduceIte,
-          sweepDigits, hnext, hlast, nextColumn, hp, sweepSlot, Nat.lt_succ_self,
-          gridOutcome, if_pos]
+        simp only [qy        , OfNat.ofNat_ne_zero, show (2 : ℕ) ≠ 1 by decide, ↓reduceIte,
+          qJ, hnext, hlast, ql, hp, qi, Nat.lt_succ_self,
+          qO, if_pos]
         simp [partialSlot_of_south_pending board col (Nat.le_refl _), Nat.add_comm]
       · have hp : (front.val + 1 + 13 + 9) % 12 = (front.val+11)%12 := by omega
         by_cases hz : front.val = 0
-        · simp [nextDigits, alignDigits, sweepDigits, gridOutcome, hnext, hlast,
-            nextColumn, hz, hp, sweepSlot]
+        · simp [qy, zZ, qJ, qO, hnext, hlast,
+            ql, hz, hp, qi]
         · have hx : (front.val+11)%12 = front.val-1 := by omega
-          simp [nextDigits, alignDigits, sweepDigits, gridOutcome, hnext, hlast, nextColumn,
-            hp, hz, hx, sweepSlot, show front.val-1 < front.val+1 by omega,
+          simp [qy, zZ, qJ, qO, hnext, hlast, ql,
+            hp, hz, hx, qi       , show front.val-1 < front.val+1 by omega,
             show front.val-1 ≠ front.val by omega,
             Nat.cast_sub (by omega : 1 ≤ front.val)]
     · have hm : 3 ≤ j ∧ j ≤ 12 := by omega
       let p := (front.val+(j+1)+9)%12
       have hp : (front.val+1+j+9)%12=p := by dsimp [p]; omega
       have hn : p ≠ front.val ∧ p+1 ≠ front.val := by dsimp [p]; omega
-      simp only [nextDigits, show j ≠ 0 by omega, show j ≠ 1 by omega, show j ≠ 2 by omega,
-        alignDigits, show j ≠ 13 by omega, ↓reduceIte, sweepDigits,
+      simp only [qy        , show j ≠ 0 by omega, show j ≠ 1 by omega, show j ≠ 2 by omega,
+        zZ         , show j ≠ 13 by omega, ↓reduceIte, qJ,
         show j+1 ≠ 0 by omega, show j+1 ≠ 1 by omega, show j+1 < 14 by omega,
-        show j < 14 by omega, hnext, nextColumn, hlast, hp, not_false_eq_true,
-        sweepSlot]
+        show j < 14 by omega, hnext, ql, hlast, hp, not_false_eq_true,
+        qi]
       change (if p < front.val then
-          if p+1 = front.val then partialSlot board front.val p col else capSlot (partialSlot board front.val p col)
+          if p+1 = front.val then qh board front.val p col else capSlot (qh board front.val p col)
         else capSlot (oldSlot board p (col-1))) =
         (if p < front.val+1 then
-          if p+1 = front.val+1 then partialSlot board (front.val+1) p col else capSlot (partialSlot board (front.val+1) p col)
+          if p+1 = front.val+1 then qh board (front.val+1) p col else capSlot (qh board (front.val+1) p col)
         else capSlot (oldSlot board p (col-1)))
       by_cases hsmall : p < front.val
       · rw [if_pos hsmall, if_pos (by omega : p < front.val+1), if_neg hn.2,
           if_neg (show p+1 ≠ front.val+1 by omega),
-          partialSlot_of_south_done board col (by omega : p+1 < front.val),
-          partialSlot_of_south_done board col (by omega : p+1 < front.val+1)]
+          ze                        board col (by omega : p+1 < front.val),
+          ze                        board col (by omega : p+1 < front.val+1)]
       · rw [if_neg hsmall, if_neg (by omega : ¬ p < front.val+1)]
 
 
 def scanRow (i : ℕ) : Fin 12 := Fin.ofNat 12 i
-def scanColumn (i : ℕ) : ℤ := (i/12 : ℕ)
+def qX (i : ℕ) : ℤ := (i/12 : ℕ)
 
 theorem scanRow_next (i : ℕ) : scanRow (i+1) = nextRow (scanRow i) := by
   apply Fin.ext
   simp only [scanRow, nextRow, Fin.val_ofNat]
   omega
 
-theorem scanColumn_next (i : ℕ) : scanColumn (i+1) = nextColumn (scanRow i) (scanColumn i) := by
-  simp only [scanColumn, nextColumn, scanRow, Fin.val_ofNat]
+theorem scanColumn_next (i : ℕ) : qX         (i+1) = ql         (scanRow i) (qX         i) := by
+  simp only [qX, ql, scanRow, Fin.val_ofNat]
   by_cases h : i % 12 = 11 <;> simp [h] <;> omega
 
-def scanReward (board : GridOccupancy) (i : ℕ) : ℤ :=
-  lagEdgeCost (scanRow i) (board (scanRow i).val (scanColumn i))
-    (gridOutcome board (scanRow i) (scanColumn i))
+def scanReward (board : qF) (i : ℕ) : ℤ :=
+  lagEdgeCost (scanRow i) (board (scanRow i).val (qX i))
+    (qO board (scanRow i) (qX i))
 
-def scanWeight (board : GridOccupancy) : ℕ → ℤ
+def scanWeight (board : qF) : ℕ → ℤ
   | 0 => 0
   | i+1 => scanWeight board i + scanReward board i
 
 theorem capped_port_val (d : Fin 4) : (capSlot d).val ≤ 2 := by
   exact (by decide : ∀ d : Fin 4, (capSlot d).val ≤ 2) d
 
-theorem left_port_capped (board : GridOccupancy) (r : Fin 12) (c : ℤ) :
-    (sweepDigits board r c 3).val ≤ 2 := by
+theorem left_port_capped (board : qF) (r : Fin 12) (c : ℤ) :
+    (qJ          board r c 3).val ≤ 2 := by
   rw [sweep_left]
   exact capped_port_val _
 
-theorem first_row_above_capped (board : GridOccupancy) (r : Fin 12) (c : ℤ) (h : r.val = 0) :
-    (sweepDigits board r c 2).val ≤ 2 := by
+theorem first_row_above_capped (board : qF) (r : Fin 12) (c : ℤ) (h : r.val = 0) :
+    (qJ          board r c 2).val ≤ 2 := by
   have hr : r = 0 := Fin.ext h
   subst r
-  simp only [sweepDigits, OfNat.ofNat_ne_zero, show (2 : ℕ) ≠ 1 by decide, ↓reduceIte]
+  simp only [qJ         , OfNat.ofNat_ne_zero, show (2 : ℕ) ≠ 1 by decide, ↓reduceIte]
   change (capSlot (oldSlot board 11 (c-1))).val ≤ 2
   exact capped_port_val _
 
@@ -2377,7 +2377,7 @@ def rank_17 : Fin 12 × Fin 17 → ℕ := rankAt 3170584438697286482147768813784
 structure Verify_17 where
   indexed : ∀ i : Fin witness_17.length, rank_17 (witness_17.get i) = i.val+1
   chain : witness_17.IsChain Adj
-  localGrid : rankGridSafe rank_17
+  localGrid : qM rank_17
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -2385,7 +2385,7 @@ def verified_17 : Verify_17 := ⟨by decide +kernel, by decide +kernel, by decid
 
 set_option maxRecDepth 16384 in
 theorem lower_17 : 130 ≤ a 17 :=
-  le_a_of_snake (isSnake_of_rank verified_17.indexed verified_17.chain verified_17.localGrid)
+  zN (qI verified_17.indexed verified_17.chain verified_17.localGrid)
 
 def witness_20 : List (Fin 12 × Fin 20) :=
   [(5,19), (4,19), (4,18), (3,18), (2,18), (2,19), (1,19), (0,19),
@@ -2413,7 +2413,7 @@ def rank_20 : Fin 12 × Fin 20 → ℕ := rankAt 1083572361175996702756717581184
 structure Verify_20 where
   indexed : ∀ i : Fin witness_20.length, rank_20 (witness_20.get i) = i.val+1
   chain : witness_20.IsChain Adj
-  localGrid : rankGridSafe rank_20
+  localGrid : qM rank_20
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -2421,7 +2421,7 @@ def verified_20 : Verify_20 := ⟨by decide +kernel, by decide +kernel, by decid
 
 set_option maxRecDepth 16384 in
 theorem lower_20 : 151 ≤ a 20 :=
-  le_a_of_snake (isSnake_of_rank verified_20.indexed verified_20.chain verified_20.localGrid)
+  zN (qI verified_20.indexed verified_20.chain verified_20.localGrid)
 
 def witness_21 : List (Fin 12 × Fin 21) :=
   [(5,20), (4,20), (4,19), (3,19), (2,19), (2,20), (1,20), (0,20),
@@ -2450,7 +2450,7 @@ def rank_21 : Fin 12 × Fin 21 → ℕ := rankAt 3516393354330808313131883376435
 structure Verify_21 where
   indexed : ∀ i : Fin witness_21.length, rank_21 (witness_21.get i) = i.val+1
   chain : witness_21.IsChain Adj
-  localGrid : rankGridSafe rank_21
+  localGrid : qM rank_21
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -2458,7 +2458,7 @@ def verified_21 : Verify_21 := ⟨by decide +kernel, by decide +kernel, by decid
 
 set_option maxRecDepth 16384 in
 theorem lower_21 : 159 ≤ a 21 :=
-  le_a_of_snake (isSnake_of_rank verified_21.indexed verified_21.chain verified_21.localGrid)
+  zN (qI verified_21.indexed verified_21.chain verified_21.localGrid)
 
 def witness_23 : List (Fin 12 × Fin 23) :=
   [(5,22), (4,22), (4,21), (3,21), (2,21), (2,22), (1,22), (0,22),
@@ -2489,7 +2489,7 @@ def rank_23 : Fin 12 × Fin 23 → ℕ := rankAt 3703194425526622436324244568646
 structure Verify_23 where
   indexed : ∀ i : Fin witness_23.length, rank_23 (witness_23.get i) = i.val+1
   chain : witness_23.IsChain Adj
-  localGrid : rankGridSafe rank_23
+  localGrid : qM rank_23
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -2497,7 +2497,7 @@ def verified_23 : Verify_23 := ⟨by decide +kernel, by decide +kernel, by decid
 
 set_option maxRecDepth 16384 in
 theorem lower_23 : 174 ≤ a 23 :=
-  le_a_of_snake (isSnake_of_rank verified_23.indexed verified_23.chain verified_23.localGrid)
+  zN (qI verified_23.indexed verified_23.chain verified_23.localGrid)
 
 def witness_26 : List (Fin 12 × Fin 26) :=
   [(5,25), (4,25), (4,24), (3,24), (2,24), (2,25), (1,25), (0,25),
@@ -2531,7 +2531,7 @@ def rank_26 : Fin 12 × Fin 26 → ℕ := rankAt 1265596045507111624778433023370
 structure Verify_26 where
   indexed : ∀ i : Fin witness_26.length, rank_26 (witness_26.get i) = i.val+1
   chain : witness_26.IsChain Adj
-  localGrid : rankGridSafe rank_26
+  localGrid : qM rank_26
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -2539,7 +2539,7 @@ def verified_26 : Verify_26 := ⟨by decide +kernel, by decide +kernel, by decid
 
 set_option maxRecDepth 16384 in
 theorem lower_26 : 195 ≤ a 26 :=
-  le_a_of_snake (isSnake_of_rank verified_26.indexed verified_26.chain verified_26.localGrid)
+  zN (qI verified_26.indexed verified_26.chain verified_26.localGrid)
 
 def witness_27 : List (Fin 12 × Fin 27) :=
   [(5,26), (4,26), (4,25), (3,25), (2,25), (2,26), (1,26), (0,26),
@@ -2574,7 +2574,7 @@ def rank_27 : Fin 12 × Fin 27 → ℕ := rankAt 4107093982037922773555297098273
 structure Verify_27 where
   indexed : ∀ i : Fin witness_27.length, rank_27 (witness_27.get i) = i.val+1
   chain : witness_27.IsChain Adj
-  localGrid : rankGridSafe rank_27
+  localGrid : qM rank_27
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -2582,7 +2582,7 @@ def verified_27 : Verify_27 := ⟨by decide +kernel, by decide +kernel, by decid
 
 set_option maxRecDepth 16384 in
 theorem lower_27 : 203 ≤ a 27 :=
-  le_a_of_snake (isSnake_of_rank verified_27.indexed verified_27.chain verified_27.localGrid)
+  zN (qI verified_27.indexed verified_27.chain verified_27.localGrid)
 
 def witness_30 : List (Fin 12 × Fin 30) :=
   [(5,29), (4,29), (4,28), (3,28), (2,28), (2,29), (1,29), (0,29),
@@ -2620,7 +2620,7 @@ def rank_30 : Fin 12 × Fin 30 → ℕ := rankAt 1403631920150686428807679474907
 structure Verify_30 where
   indexed : ∀ i : Fin witness_30.length, rank_30 (witness_30.get i) = i.val+1
   chain : witness_30.IsChain Adj
-  localGrid : rankGridSafe rank_30
+  localGrid : qM rank_30
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -2628,7 +2628,7 @@ def verified_30 : Verify_30 := ⟨by decide +kernel, by decide +kernel, by decid
 
 set_option maxRecDepth 16384 in
 theorem lower_30 : 225 ≤ a 30 :=
-  le_a_of_snake (isSnake_of_rank verified_30.indexed verified_30.chain verified_30.localGrid)
+  zN (qI verified_30.indexed verified_30.chain verified_30.localGrid)
 
 def witness_36 : List (Fin 12 × Fin 36) :=
   [(5,35), (4,35), (4,34), (3,34), (2,34), (2,35), (1,35), (0,35),
@@ -2671,7 +2671,7 @@ def rank_36 : Fin 12 × Fin 36 → ℕ := rankAt 1639420744879750551724216213840
 structure Verify_36 where
   indexed : ∀ i : Fin witness_36.length, rank_36 (witness_36.get i) = i.val+1
   chain : witness_36.IsChain Adj
-  localGrid : rankGridSafe rank_36
+  localGrid : qM rank_36
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 4096 in
@@ -2679,25 +2679,25 @@ def verified_36 : Verify_36 := ⟨by decide +kernel, by decide +kernel, by decid
 
 set_option maxRecDepth 16384 in
 theorem lower_36 : 269 ≤ a 36 :=
-  le_a_of_snake (isSnake_of_rank verified_36.indexed verified_36.chain verified_36.localGrid)
+  zN (qI verified_36.indexed verified_36.chain verified_36.localGrid)
 
-abbrev AffineRank := ℤ × ℤ × ℤ
+abbrev qn := ℤ × ℤ × ℤ
 
-def arConst (c : ℤ) : AffineRank := (c,0,0)
-def arPlus (x y : AffineRank) : AffineRank := (x.1+y.1,x.2.1+y.2.1,x.2.2+y.2.2)
-def arScale (k : ℤ) (x : AffineRank) : AffineRank := (k*x.1,k*x.2.1,k*x.2.2)
-def arEval (x : AffineRank) (u v : ℕ) : ℤ := x.1+x.2.1*u+x.2.2*v
-def arApply (coeff t j : AffineRank) : AffineRank :=
+def arConst (c : ℤ) : qn := (c,0,0)
+def arPlus (x y : qn) : qn := (x.1+y.1,x.2.1+y.2.1,x.2.2+y.2.2)
+def arScale (k : ℤ) (x : qn) : qn := (k*x.1,k*x.2.1,k*x.2.2)
+def arEval (x : qn) (u v : ℕ) : ℤ := x.1+x.2.1*u+x.2.2*v
+def arApply (coeff t j : qn) : qn :=
   arPlus (arConst coeff.1) (arPlus (arScale coeff.2.1 t) (arScale coeff.2.2 j))
 
-theorem arEval_apply (coeff t j : AffineRank) (u v : ℕ) :
+theorem arEval_apply (coeff t j : qn) (u v : ℕ) :
     arEval (arApply coeff t j) u v =
       coeff.1+coeff.2.1*arEval t u v+coeff.2.2*arEval j u v := by
   unfold arEval arApply arPlus arScale arConst
   dsimp
   ring
 
-theorem arEval_add_const (x : AffineRank) (n : ℤ) (u v : ℕ) :
+theorem zL (x : qn) (n : ℤ) (u v : ℕ) :
     arEval (arPlus x (arConst n)) u v = arEval x u v+n := by
   unfold arEval arPlus arConst
   dsimp
@@ -2710,141 +2710,141 @@ structure PeriodicShape where
   repeatLabels : ℕ
   rightLabels : ℕ
 
-def shapeWidth (s : PeriodicShape) (z : Fin 3) : ℕ :=
+def qE (s : PeriodicShape) (z : Fin 3) : ℕ :=
   if z=0 then s.leftWidth else if z=1 then 6 else s.rightWidth
 
-def shapeSpan (s : PeriodicShape) (n : ℕ) : ℕ :=
+def qg (s : PeriodicShape) (n : ℕ) : ℕ :=
   s.leftWidth+6*(n+1)+s.rightWidth
 
-def shapeAnchor (s : PeriodicShape) (z : Fin 3) (r x : ℤ) : Prop :=
+def zX (s : PeriodicShape) (z : Fin 3) (r x : ℤ) : Prop :=
   z=2 ∧ r=5 ∧ x=(s.rightWidth:ℤ)-1
 
-instance (s : PeriodicShape) (z : Fin 3) (r x : ℤ) : Decidable (shapeAnchor s z r x) :=
+instance (s : PeriodicShape) (z : Fin 3) (r x : ℤ) : Decidable (zX s z r x) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
-def shapeEntry (s : PeriodicShape) (z : Fin 3) (r x : ℤ) : Option AffineRank :=
-  if 0 ≤ r && r < 12 && 0 ≤ x && x < (shapeWidth s z : ℤ) then
+def qk (s : PeriodicShape) (z : Fin 3) (r x : ℤ) : Option qn :=
+  if 0 ≤ r && r < 12 && 0 ≤ x && x < (qE s z : ℤ) then
     let bits := if z=0 then s.leftLabels else if z=1 then s.repeatLabels else s.rightLabels
     let d := (bits >>> (24*(12*x.toNat+r.toNat))) &&& (2^24-1)
     if d=0 then none else
       some (((d%1024:ℕ):ℤ)-512, ((d/1024%128:ℕ):ℤ)-64, ((d/131072%128:ℕ):ℤ)-64)
   else none
 
-def chunkOffset (s : PeriodicShape) (n : ℕ) (z : Fin 3) (j : ℤ) : ℤ :=
+def qU (s : PeriodicShape) (n : ℕ) (z : Fin 3) (j : ℤ) : ℤ :=
   if z=0 then 0 else if z=1 then (s.leftWidth:ℤ)+6*j else (s.leftWidth:ℤ)+6*(n+1)
 
-def layoutRank (s : PeriodicShape) (n : ℕ) (r c : ℤ) : Option ℤ :=
+def qm (s : PeriodicShape) (n : ℕ) (r c : ℤ) : Option ℤ :=
   let a := (s.leftWidth:ℤ)
   let t := a+6*(n+1)
   let z : Fin 3 := if c<a then 0 else if c<t then 1 else 2
   let j := if z=1 then (c-a)/6 else 0
-  ((shapeEntry s z r (c-chunkOffset s n z j)).map fun v => v.1+v.2.1*n+v.2.2*j)
+  ((qk s z r (c-qU s n z j)).map fun v => v.1+v.2.1*n+v.2.2*j)
 
 theorem layoutRank_inChunk (s : PeriodicShape) (n : ℕ) (z : Fin 3) (j r x : ℤ)
-    (hx : 0 ≤ x ∧ x < (shapeWidth s z : ℤ))
+    (hx : 0 ≤ x ∧ x < (qE s z : ℤ))
     (hj : if z=1 then 0 ≤ j ∧ j ≤ n else j=0) :
-    layoutRank s n r (chunkOffset s n z j+x) =
-      (shapeEntry s z r x).map (fun v => v.1+v.2.1*n+v.2.2*j) := by
-  fin_cases z <;> norm_num [shapeWidth] at hx hj ⊢
+    qm s n r (qU s n z j+x) =
+      (qk         s z r x).map (fun v => v.1+v.2.1*n+v.2.2*j) := by
+  fin_cases z <;> norm_num [qE] at hx hj ⊢
   · rw [hj]
     have ha : x < (s.leftWidth:ℤ) := hx.2
-    simp [layoutRank, chunkOffset, ha]
+    simp [qm, qU, ha]
   · have ha : ¬(s.leftWidth:ℤ)+6*j+x < s.leftWidth := by omega
     have hb : (s.leftWidth:ℤ)+6*j+x < (s.leftWidth:ℤ)+6*(n+1) := by omega
     have hdiv : ((s.leftWidth:ℤ)+6*j+x-(s.leftWidth:ℤ))/6 = j := by omega
-    simp [layoutRank, chunkOffset, ha, hb, hdiv, show (s.leftWidth:ℤ)+6*j+x-((s.leftWidth:ℤ)+6*j)=x by omega]
+    simp [qm        , qU         , ha, hb, hdiv, show (s.leftWidth:ℤ)+6*j+x-((s.leftWidth:ℤ)+6*j)=x by omega]
   · rw [hj]
     have ha : ¬(s.leftWidth:ℤ)+6*(n+1)+x < s.leftWidth := by omega
     have hb : ¬(s.leftWidth:ℤ)+6*(n+1)+x < (s.leftWidth:ℤ)+6*(n+1) := by omega
-    simp [layoutRank, chunkOffset, ha, hb, show (s.leftWidth:ℤ)+6*(n+1)+x-((s.leftWidth:ℤ)+6*(n+1))=x by omega]
+    simp [qm        , qU         , ha, hb, show (s.leftWidth:ℤ)+6*(n+1)+x-((s.leftWidth:ℤ)+6*(n+1))=x by omega]
 
 theorem layoutRank_outside (s : PeriodicShape) (n : ℕ) (r c : ℤ)
-    (h : c < 0 ∨ (shapeSpan s n : ℤ) ≤ c) : layoutRank s n r c = none := by
-  unfold shapeSpan at h
+    (h : c < 0 ∨ (qg        s n : ℤ) ≤ c) : qm         s n r c = none := by
+  unfold qg at h
   push_cast at h
   rcases h with h | h
   · have ha : c < (s.leftWidth:ℤ) := by omega
-    simp [layoutRank, chunkOffset, shapeEntry, ha, show ¬0 ≤ c by omega]
+    simp [qm        , qU         , qk        , ha, show ¬0 ≤ c by omega]
   · have ha : ¬c < (s.leftWidth:ℤ) := by omega
     have hb : ¬c < (s.leftWidth:ℤ)+6*(n+1) := by omega
     have hc : ¬c-((s.leftWidth:ℤ)+6*(n+1)) < (s.rightWidth:ℤ) := by omega
-    simp [layoutRank, chunkOffset, shapeEntry, shapeWidth, ha,hb,hc]
+    simp [qm, qU, qk, qE, ha,hb,hc]
 
-def patchJ (left : Bool) : AffineRank := if left then arConst 0 else (1,1,0)
-def patchT (z : Fin 3) (left right : Bool) : AffineRank :=
+def patchJ (left : Bool) : qn := if left then arConst 0 else (1,1,0)
+def patchT (z : Fin 3) (left right : Bool) : qn :=
   if z=1 then arPlus (patchJ left) (if right then arConst 0 else (1,0,1)) else (0,1,0)
 
-def patchBlock (z : Fin 3) (left : Bool) : AffineRank :=
+def qT (z : Fin 3) (left : Bool) : qn :=
   if z=1 then patchJ left else arConst 0
 
-def patchLabel (s : PeriodicShape) (t : AffineRank) (z : Fin 3) (j : AffineRank) (r x : ℤ) :
-    Option AffineRank :=
-  (shapeEntry s z r x).map fun coeff => arApply coeff t j
+def zb (s : PeriodicShape) (t : qn) (z : Fin 3) (j : qn) (r x : ℤ) :
+    Option qn :=
+  (qk s z r x).map fun coeff => arApply coeff t j
 
 def shapeDr (dir : Fin 4) : ℤ := if dir=0 then -1 else if dir=1 then 1 else 0
 def shapeDc (dir : Fin 4) : ℤ := if dir=2 then -1 else if dir=3 then 1 else 0
 
-def patchNeighbor (s : PeriodicShape) (z : Fin 3) (left right : Bool)
-    (r x : ℤ) (dir : Fin 4) : Option AffineRank :=
+def zY (s : PeriodicShape) (z : Fin 3) (left right : Bool)
+    (r x : ℤ) (dir : Fin 4) : Option qn :=
   let t := patchT z left right
-  let j := patchBlock z left
+  let j := qT z left
   let r' := r+shapeDr dir
   let x' := x+shapeDc dir
   if x'<0 then
     if z=0 then none
-    else if z=2 then patchLabel s t 1 t r' 5
-    else if left then patchLabel s t 0 (arConst 0) r' ((s.leftWidth:ℤ)-1)
-    else patchLabel s t 1 (arPlus j (arConst (-1))) r' 5
-  else if x'<(shapeWidth s z : ℤ) then
-    patchLabel s t z j r' x'
+    else if z=2 then zb s t 1 t r' 5
+    else if left then zb s t 0 (arConst 0) r' ((s.leftWidth:ℤ)-1)
+    else zb s t 1 (arPlus j (arConst (-1))) r' 5
+  else if x'<(qE s z : ℤ) then
+    zb s t z j r' x'
   else
     if z=2 then none
-    else if z=0 then patchLabel s t 1 (arConst 0) r' 0
-    else if right then patchLabel s t 2 (arConst 0) r' 0
-    else patchLabel s t 1 (arPlus j (arConst 1)) r' 0
+    else if z=0 then zb s t 1 (arConst 0) r' 0
+    else if right then zb s t 2 (arConst 0) r' 0
+    else zb s t 1 (arPlus j (arConst 1)) r' 0
 
-def positiveLabel (x : AffineRank) : Prop :=
+def positiveLabel (x : qn) : Prop :=
   0 < x.1 ∧ 0 ≤ x.2.1 ∧ 0 ≤ x.2.2
 
-instance (x : AffineRank) : Decidable (positiveLabel x) :=
+instance (x : qn) : Decidable (positiveLabel x) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
-def patchGood (s : PeriodicShape) (z : Fin 3) (left right : Bool) (r x : ℤ) : Prop :=
-  match patchLabel s (patchT z left right) z (patchBlock z left) r x with
+def qG (s : PeriodicShape) (z : Fin 3) (left right : Bool) (r x : ℤ) : Prop :=
+  match zb s (patchT z left right) z (qT z left) r x with
   | none => True
   | some a =>
-    let next := patchNeighbor s z left right r x
-    (if shapeAnchor s z r x then a=arConst 0 else positiveLabel a) ∧
+    let next := zY s z left right r x
+    (if zX s z r x then a=arConst 0 else positiveLabel a) ∧
     (∀ d, next d=none ∨ next d=some (arPlus a (arConst 1)) ∨
       next d=some (arPlus a (arConst (-1)))) ∧
-    (¬shapeAnchor s z r x → ∃ d, next d=some (arPlus a (arConst (-1)))) ∧
+    (¬zX s z r x → ∃ d, next d=some (arPlus a (arConst (-1)))) ∧
     (∀ d e, next d=some (arPlus a (arConst 1)) →
       next e=some (arPlus a (arConst 1)) → d=e)
 
 instance (s : PeriodicShape) (z : Fin 3) (left right : Bool) (r x : ℤ) :
-    Decidable (patchGood s z left right r x) := by
-  unfold patchGood
+    Decidable (qG        s z left right r x) := by
+  unfold qG
   split <;> infer_instance
 
-def allPatches (s : PeriodicShape) : Prop :=
-  ∀ (z : Fin 3) (left right : Bool) (r : Fin 12) (x : Fin (shapeWidth s z)),
-    patchGood s z left right r.val x.val
+def zd (s : PeriodicShape) : Prop :=
+  ∀ (z : Fin 3) (left right : Bool) (r : Fin 12) (x : Fin (qE s z)),
+    qG s z left right r.val x.val
 
-instance (s : PeriodicShape) : Decidable (allPatches s) := by
-  unfold allPatches
+instance (s : PeriodicShape) : Decidable (zd         s) := by
+  unfold zd
   infer_instance
 
 
-theorem layoutRank_of_patch (s : PeriodicShape) (n : ℕ) (z : Fin 3)
-    (t j : AffineRank) (r x : ℤ) (u v : ℕ)
+theorem qx (s : PeriodicShape) (n : ℕ) (z : Fin 3)
+    (t j : qn) (r x : ℤ) (u v : ℕ)
     (ht : arEval t u v = n)
-    (hx : 0 ≤ x ∧ x < (shapeWidth s z : ℤ))
+    (hx : 0 ≤ x ∧ x < (qE s z : ℤ))
     (hj : if z=1 then 0 ≤ arEval j u v ∧ arEval j u v ≤ n else arEval j u v = 0) :
-    (patchLabel s t z j r x).map (fun a => arEval a u v) =
-      layoutRank s n r (chunkOffset s n z (arEval j u v)+x) := by
+    (zb s t z j r x).map (fun a => arEval a u v) =
+      qm         s n r (qU          s n z (arEval j u v)+x) := by
   rw [layoutRank_inChunk _ _ _ _ _ _ hx hj]
-  unfold patchLabel
-  cases he : shapeEntry s z r x <;> simp [arEval_apply, ht]
+  unfold zb
+  cases he : qk s z r x <;> simp [arEval_apply, ht]
 
 theorem shapeZones (z : Fin 3) : z=0 ∨ z=1 ∨ z=2 :=
   (by decide +kernel : ∀ z : Fin 3, z=0 ∨ z=1 ∨ z=2) z
@@ -2853,28 +2853,28 @@ theorem patchNeighbor_eval (s : PeriodicShape) (n : ℕ)
     (hP : 0 < s.leftWidth) (hS : 0 < s.rightWidth)
     (z : Fin 3) (left right : Bool) (r x : ℤ) (u v : ℕ) (dir : Fin 4)
     (ht : arEval (patchT z left right) u v = n)
-    (hx : 0 ≤ x ∧ x < (shapeWidth s z : ℤ))
-    (hj : if z=1 then 0 ≤ arEval (patchBlock z left) u v ∧ arEval (patchBlock z left) u v ≤ n
-      else arEval (patchBlock z left) u v = 0)
-    (hl : z=1 → (left=true ↔ arEval (patchBlock z left) u v = 0))
-    (hr : z=1 → (right=true ↔ arEval (patchBlock z left) u v = n)) :
-    (patchNeighbor s z left right r x dir).map (fun a => arEval a u v) =
-      layoutRank s n (r+shapeDr dir)
-        (chunkOffset s n z (arEval (patchBlock z left) u v)+x+shapeDc dir) := by
+    (hx : 0 ≤ x ∧ x < (qE s z : ℤ))
+    (hj : if z=1 then 0 ≤ arEval (qT z left) u v ∧ arEval (qT z left) u v ≤ n
+      else arEval (qT z left) u v = 0)
+    (hl : z=1 → (left=true ↔ arEval (qT z left) u v = 0))
+    (hr : z=1 → (right=true ↔ arEval (qT z left) u v = n)) :
+    (zY s z left right r x dir).map (fun a => arEval a u v) =
+      qm s n (r+shapeDr dir)
+        (qU          s n z (arEval (qT         z left) u v)+x+shapeDc dir) := by
   let t := patchT z left right
-  let j := patchBlock z left
+  let j := qT z left
   let p := shapeDc dir
   let row := r+shapeDr dir
   have hp : -1 ≤ p ∧ p ≤ 1 := by
     dsimp [p]
     fin_cases dir <;> decide
-  change (patchNeighbor s z left right r x dir).map _ =
-    layoutRank s n row (chunkOffset s n z (arEval j u v)+x+p)
+  change (zY s z left right r x dir).map _ =
+    qm s n row (qU s n z (arEval j u v)+x+p)
   have hNeg (h : x+p<0) : x+p = -1 := by omega
-  have hPos (h : ¬ x+p<(shapeWidth s z : ℤ)) : x+p = (shapeWidth s z : ℤ) := by omega
-  unfold patchNeighbor
-  change Option.map (fun a : AffineRank => arEval a u v)
-    (if x+p<0 then _ else if x+p<(shapeWidth s z:ℤ) then _ else _) = _
+  have hPos (h : ¬ x+p<(qE         s z : ℤ)) : x+p = (qE         s z : ℤ) := by omega
+  unfold zY
+  change Option.map (fun a : qn => arEval a u v)
+    (if x+p<0 then _ else if x+p<(qE s z:ℤ) then _ else _) = _
   by_cases hc0 : x+p<0
   · rw [if_pos hc0]
     have hc := hNeg hc0
@@ -2883,47 +2883,47 @@ theorem patchNeighbor_eval (s : PeriodicShape) (n : ℕ)
       symm
       apply layoutRank_outside
       left
-      change chunkOffset s n 0 (arEval (patchBlock 0 left) u v)+x+p < 0
-      simp [chunkOffset]
+      change qU s n 0 (arEval (qT 0 left) u v)+x+p < 0
+      simp [qU]
       omega
     · have hb := hl rfl
-      have hJ : 0 ≤ arEval (patchBlock 1 left) u v ∧
-          arEval (patchBlock 1 left) u v ≤ n := by simpa using hj
+      have hJ : 0 ≤ arEval (qT 1 left) u v ∧
+          arEval (qT         1 left) u v ≤ n := by simpa using hj
       cases left
-      · have hJ0 : 0 < arEval (patchBlock 1 false) u v := by simp at hb; omega
-        have hJ' : 0 ≤ arEval (arPlus (patchBlock 1 false) (arConst (-1))) u v ∧
-            arEval (arPlus (patchBlock 1 false) (arConst (-1))) u v ≤ n := by
-          rw [arEval_add_const]
+      · have hJ0 : 0 < arEval (qT         1 false) u v := by simp at hb; omega
+        have hJ' : 0 ≤ arEval (arPlus (qT 1 false) (arConst (-1))) u v ∧
+            arEval (arPlus (qT         1 false) (arConst (-1))) u v ≤ n := by
+          rw [zL]
           omega
         simp only [show (1:Fin 3) ≠ 0 by decide, show (1:Fin 3) ≠ 2 by decide, Bool.false_eq_true, if_false]
-        rw [layoutRank_of_patch s n 1 t (arPlus (patchBlock 1 false) (arConst (-1)))
-          row 5 u v ht (by simp [shapeWidth]) (by simpa using hJ')]
-        simp only [chunkOffset, if_pos rfl, show (1:Fin 3) ≠ 0 by decide, if_false, arEval_add_const]
+        rw [qx s n 1 t (arPlus (qT 1 false) (arConst (-1)))
+          row 5 u v ht (by simp [qE        ]) (by simpa using hJ')]
+        simp only [qU         , if_pos rfl, show (1:Fin 3) ≠ 0 by decide, if_false, zL]
         congr 1
         dsimp [j]
         omega
-      · have hJ0 : arEval (patchBlock 1 true) u v = 0 := hb.mp rfl
+      · have hJ0 : arEval (qT 1 true) u v = 0 := hb.mp rfl
         simp only [show (1:Fin 3) ≠ 0 by decide, show (1:Fin 3) ≠ 2 by decide, if_false, if_pos rfl, if_true]
-        rw [layoutRank_of_patch s n 0 t (arConst 0) row ((s.leftWidth:ℤ)-1) u v ht
-          (by simp [shapeWidth]; omega) (by simp [arConst,arEval])]
-        simp only [chunkOffset, if_pos rfl, show (1:Fin 3) ≠ 0 by decide, if_false]
+        rw [qx s n 0 t (arConst 0) row ((s.leftWidth:ℤ)-1) u v ht
+          (by simp [qE        ]; omega) (by simp [arConst,arEval])]
+        simp only [qU         , if_pos rfl, show (1:Fin 3) ≠ 0 by decide, if_false]
         congr 1
         dsimp [j]
         omega
     · simp only [show (2:Fin 3) ≠ 0 by decide, if_false, if_pos rfl, if_true]
-      rw [layoutRank_of_patch s n 1 t t row 5 u v ht (by simp [shapeWidth])
+      rw [qx                  s n 1 t t row 5 u v ht (by simp [qE])
         (by
           change 0 ≤ arEval t u v ∧ arEval t u v ≤ n
           rw [show arEval t u v=n from ht]
           omega)]
-      simp only [chunkOffset, show (2:Fin 3) ≠ 0 by decide, show (2:Fin 3) ≠ 1 by decide,
+      simp only [qU         , show (2:Fin 3) ≠ 0 by decide, show (2:Fin 3) ≠ 1 by decide,
         show (1:Fin 3) ≠ 0 by decide, if_false, if_pos rfl, if_true, ht]
       congr 1
       have htt : arEval t u v = n := ht
       omega
   · rw [if_neg hc0]
-    by_cases hx' : x+p<(shapeWidth s z : ℤ)
-    · rw [if_pos hx', layoutRank_of_patch s n z t j row (x+p) u v ht ⟨by omega,hx'⟩ hj]
+    by_cases hx' : x+p<(qE s z : ℤ)
+    · rw [if_pos hx', qx                  s n z t j row (x+p) u v ht ⟨by omega,hx'⟩ hj]
       congr 1
       dsimp [j]
       ring
@@ -2931,34 +2931,34 @@ theorem patchNeighbor_eval (s : PeriodicShape) (n : ℕ)
       have hc := hPos hx'
       rcases shapeZones z with rfl | rfl | rfl
       · simp only [show (0:Fin 3) ≠ 2 by decide, if_false, if_pos rfl, if_true]
-        rw [layoutRank_of_patch s n 1 t (arConst 0) row 0 u v ht
-          (by simp [shapeWidth]) (by simp [arConst,arEval])]
-        simp only [chunkOffset, show (1:Fin 3) ≠ 0 by decide, if_false, if_pos rfl, if_true, arConst, arEval]
-        simp [shapeWidth] at hc
+        rw [qx s n 1 t (arConst 0) row 0 u v ht
+          (by simp [qE        ]) (by simp [arConst,arEval])]
+        simp only [qU         , show (1:Fin 3) ≠ 0 by decide, if_false, if_pos rfl, if_true, arConst, arEval]
+        simp [qE] at hc
         congr 1
         omega
       · have hb := hr rfl
-        have hJ : 0 ≤ arEval (patchBlock 1 left) u v ∧
-            arEval (patchBlock 1 left) u v ≤ n := by simpa using hj
-        simp [shapeWidth] at hc
+        have hJ : 0 ≤ arEval (qT 1 left) u v ∧
+            arEval (qT         1 left) u v ≤ n := by simpa using hj
+        simp [qE] at hc
         cases right
-        · have hJ0 : arEval (patchBlock 1 left) u v < n := by simp at hb; omega
-          have hJ' : 0 ≤ arEval (arPlus (patchBlock 1 left) (arConst 1)) u v ∧
-              arEval (arPlus (patchBlock 1 left) (arConst 1)) u v ≤ n := by
-            rw [arEval_add_const]
+        · have hJ0 : arEval (qT         1 left) u v < n := by simp at hb; omega
+          have hJ' : 0 ≤ arEval (arPlus (qT 1 left) (arConst 1)) u v ∧
+              arEval (arPlus (qT         1 left) (arConst 1)) u v ≤ n := by
+            rw [zL]
             omega
           simp only [show (1:Fin 3) ≠ 2 by decide, show (1:Fin 3) ≠ 0 by decide, Bool.false_eq_true, if_false]
-          rw [layoutRank_of_patch s n 1 t (arPlus (patchBlock 1 left) (arConst 1))
-            row 0 u v ht (by simp [shapeWidth]) (by simpa using hJ')]
-          simp only [chunkOffset, show (1:Fin 3) ≠ 0 by decide, if_false, if_pos rfl, if_true, arEval_add_const]
+          rw [qx s n 1 t (arPlus (qT 1 left) (arConst 1))
+            row 0 u v ht (by simp [qE        ]) (by simpa using hJ')]
+          simp only [qU         , show (1:Fin 3) ≠ 0 by decide, if_false, if_pos rfl, if_true, zL]
           congr 1
           dsimp [j]
           omega
-        · have hJ' : arEval (patchBlock 1 left) u v = n := hb.mp rfl
+        · have hJ' : arEval (qT 1 left) u v = n := hb.mp rfl
           simp only [show (1:Fin 3) ≠ 2 by decide, show (1:Fin 3) ≠ 0 by decide, if_false, if_pos rfl, if_true]
-          rw [layoutRank_of_patch s n 2 t (arConst 0) row 0 u v ht
-            (by simpa [shapeWidth] using hS) (by simp [arEval,arConst])]
-          simp only [chunkOffset, show (2:Fin 3) ≠ 0 by decide, show (2:Fin 3) ≠ 1 by decide,
+          rw [qx s n 2 t (arConst 0) row 0 u v ht
+            (by simpa [qE        ] using hS) (by simp [arEval,arConst])]
+          simp only [qU         , show (2:Fin 3) ≠ 0 by decide, show (2:Fin 3) ≠ 1 by decide,
             show (1:Fin 3) ≠ 0 by decide, if_false, if_pos rfl, if_true]
           congr 1
           dsimp [j]
@@ -2967,99 +2967,99 @@ theorem patchNeighbor_eval (s : PeriodicShape) (n : ℕ)
         symm
         apply layoutRank_outside
         right
-        simp only [shapeSpan, chunkOffset, show (2:Fin 3) ≠ 0 by decide, show (2:Fin 3) ≠ 1 by decide, if_false]
-        simp [shapeWidth] at hc
+        simp only [qg       , qU         , show (2:Fin 3) ≠ 0 by decide, show (2:Fin 3) ≠ 1 by decide, if_false]
+        simp [qE] at hc
         push_cast
         omega
 
 
 theorem locate_chunk (s : PeriodicShape) (n : ℕ) (c : ℤ)
-    (hc : 0 ≤ c ∧ c < shapeSpan s n) :
-    ∃ (z : Fin 3) (j x : ℤ), 0 ≤ x ∧ x < (shapeWidth s z:ℤ) ∧
-      (if z=1 then 0 ≤ j ∧ j ≤ n else j=0) ∧ c = chunkOffset s n z j+x := by
+    (hc : 0 ≤ c ∧ c < qg s n) :
+    ∃ (z : Fin 3) (j x : ℤ), 0 ≤ x ∧ x < (qE s z:ℤ) ∧
+      (if z=1 then 0 ≤ j ∧ j ≤ n else j=0) ∧ c = qU          s n z j+x := by
   have hs := hc.2
-  unfold shapeSpan at hs
+  unfold qg at hs
   push_cast at hs
   by_cases hl : c < (s.leftWidth:ℤ)
-  · refine ⟨0,0,c,hc.1,?_,?_,?_⟩ <;> simp [shapeWidth,chunkOffset,hl]
+  · refine ⟨0,0,c,hc.1,?_,?_,?_⟩ <;> simp [qE,qU,hl]
   by_cases hm : c < (s.leftWidth:ℤ)+6*(n+1)
   · let x := (c-(s.leftWidth:ℤ))%6
     let j := (c-(s.leftWidth:ℤ))/6
-    refine ⟨1,j,x,?_,?_,?_,?_⟩ <;> simp [shapeWidth, chunkOffset, x, j] <;> omega
+    refine ⟨1,j,x,?_,?_,?_,?_⟩ <;> simp [qE, qU, x, j] <;> omega
   · let x := c-((s.leftWidth:ℤ)+6*(n+1))
-    refine ⟨2,0,x,?_,?_,?_,?_⟩ <;> simp [shapeWidth, chunkOffset, x] <;> omega
+    refine ⟨2,0,x,?_,?_,?_,?_⟩ <;> simp [qE, qU, x] <;> omega
 
 theorem chunkAnchor_iff (s : PeriodicShape) (n : ℕ) (hS : 0 < s.rightWidth)
     (z : Fin 3) (j r x : ℤ)
-    (hx : 0 ≤ x ∧ x < (shapeWidth s z:ℤ))
+    (hx : 0 ≤ x ∧ x < (qE s z:ℤ))
     (hj : if z=1 then 0 ≤ j ∧ j ≤ n else j=0) :
-    shapeAnchor s z r x ↔ r=5 ∧ chunkOffset s n z j+x=(shapeSpan s n:ℤ)-1 := by
+    zX          s z r x ↔ r=5 ∧ qU          s n z j+x=(qg        s n:ℤ)-1 := by
   rcases shapeZones z with rfl | rfl | rfl <;>
-    norm_num [shapeAnchor,shapeWidth,chunkOffset,shapeSpan] at hx hj ⊢ <;> omega
+    norm_num [zX,qE,qU,qg] at hx hj ⊢ <;> omega
 
 theorem choose_patch (n : ℕ) (z : Fin 3) (j : ℤ)
     (hj : if z=1 then 0 ≤ j ∧ j ≤ n else j=0) :
     ∃ (left right : Bool) (u v : ℕ),
       arEval (patchT z left right) u v = n ∧
-      arEval (patchBlock z left) u v = j ∧
+      arEval (qT z left) u v = j ∧
       (z=1 → (left=true ↔ j=0)) ∧
       (z=1 → (right=true ↔ j=n)) := by
   rcases shapeZones z with rfl | rfl | rfl
   · have hj0 : j=0 := by simpa using hj
-    refine ⟨true,true,n,0,?_,?_,?_,?_⟩ <;> simp [patchT,patchBlock, arEval,arConst,hj0]
+    refine ⟨true,true,n,0,?_,?_,?_,?_⟩ <;> simp [patchT,qT, arEval,arConst,hj0]
   · have h := show 0≤j ∧ j≤n from by simpa using hj
     by_cases h0 : j=0 <;> by_cases hn : j=n
     · exact ⟨true,true,0,0,by simp [patchT,patchJ,arPlus,arConst,arEval]; omega,
-        by simp [patchBlock,patchJ,arConst,arEval,h0],by simp [h0],by simp [hn]⟩
+        by simp [qT        ,patchJ,arConst,arEval,h0],by simp [h0],by simp [hn]⟩
     · refine ⟨true,false,0,n-1,?_,?_,?_,?_⟩ <;>
-        simp [patchT,patchBlock,patchJ,arPlus,arConst,arEval,h0,hn] <;> omega
+        simp [patchT,qT,patchJ,arPlus,arConst,arEval,h0,hn] <;> omega
     · refine ⟨false,true,n-1,0,?_,?_,?_,?_⟩ <;>
-        simp [patchT,patchBlock,patchJ,arPlus,arConst,arEval,h0,hn] <;> omega
+        simp [patchT,qT,patchJ,arPlus,arConst,arEval,h0,hn] <;> omega
     · refine ⟨false,false,(j-1).toNat,((n:ℤ)-j-1).toNat,?_,?_,?_,?_⟩ <;>
-        simp [patchT,patchBlock,patchJ,arPlus,arConst,arEval,h0,hn] <;> omega
+        simp [patchT,qT,patchJ,arPlus,arConst,arEval,h0,hn] <;> omega
   · have hj0 : j=0 := by simpa using hj
-    refine ⟨true,true,n,0,?_,?_,?_,?_⟩ <;> simp [patchT,patchBlock, arEval,arConst,hj0]
+    refine ⟨true,true,n,0,?_,?_,?_,?_⟩ <;> simp [patchT,qT, arEval,arConst,hj0]
 
-abbrev localRankNeighbors (s : PeriodicShape) (n : ℕ) (r c : ℤ) (d : Fin 4) : Option ℤ :=
-  layoutRank s n (r+shapeDr d) (c+shapeDc d)
+abbrev qV (s : PeriodicShape) (n : ℕ) (r c : ℤ) (d : Fin 4) : Option ℤ :=
+  qm s n (r+shapeDr d) (c+shapeDc d)
 
 structure RankNeighborhood (s : PeriodicShape) (n : ℕ) (r c a : ℤ) : Prop where
   nonnegative : 0 ≤ a
-  atZero : a=0 ↔ r=5 ∧ c=(shapeSpan s n:ℤ)-1
-  consecutive : ∀ d b, localRankNeighbors s n r c d=some b → a+1=b ∨ b+1=a
-  predecessor : 0<a → ∃ d, localRankNeighbors s n r c d=some (a-1)
-  uniqueSucc : ∀ d e, localRankNeighbors s n r c d=some (a+1) →
-    localRankNeighbors s n r c e=some (a+1) → d=e
+  atZero : a=0 ↔ r=5 ∧ c=(qg s n:ℤ)-1
+  consecutive : ∀ d b, qV s n r c d=some b → a+1=b ∨ b+1=a
+  predecessor : 0<a → ∃ d, qV s n r c d=some (a-1)
+  uniqueSucc : ∀ d e, qV s n r c d=some (a+1) →
+    qV s n r c e=some (a+1) → d=e
 
 theorem periodic_neighborhood (s : PeriodicShape) (n : ℕ)
-    (hP : 0 < s.leftWidth) (hS : 0 < s.rightWidth) (hs : allPatches s)
-    (r c a : ℤ) (hr : 0 ≤ r ∧ r<12) (hc : 0 ≤ c ∧ c < shapeSpan s n)
-    (ha : layoutRank s n r c = some a) :
+    (hP : 0 < s.leftWidth) (hS : 0 < s.rightWidth) (hs : zd s)
+    (r c a : ℤ) (hr : 0 ≤ r ∧ r<12) (hc : 0 ≤ c ∧ c < qg s n)
+    (ha : qm s n r c = some a) :
     RankNeighborhood s n r c a := by
   obtain ⟨z,j,x,hx₀,hx₁,hj,hc'⟩ := locate_chunk s n c hc
   obtain ⟨left,right,u,v,ht,hjq,hleft,hright⟩ := choose_patch n z j hj
-  have hpos : shapeAnchor s z r x ↔ r=5 ∧ c=(shapeSpan s n:ℤ)-1 := by
+  have hpos : zX          s z r x ↔ r=5 ∧ c=(qg        s n:ℤ)-1 := by
     rw [hc']
     exact chunkAnchor_iff s n hS z j r x ⟨hx₀,hx₁⟩ hj
   have hcheck := hs z left right ⟨r.toNat, by omega⟩ ⟨x.toNat, by omega⟩
-  change patchGood s z left right ((r.toNat:ℕ):ℤ) ((x.toNat:ℕ):ℤ) at hcheck
+  change qG s z left right ((r.toNat:ℕ):ℤ) ((x.toNat:ℕ):ℤ) at hcheck
   rw [Int.toNat_of_nonneg hr.1, Int.toNat_of_nonneg hx₀] at hcheck
-  have hcenter := layoutRank_of_patch s n z (patchT z left right) (patchBlock z left) r x u v
+  have hcenter := qx s n z (patchT z left right) (qT z left) r x u v
     ht ⟨hx₀,hx₁⟩ (by rwa [hjq])
   rw [hjq, ← hc', ha] at hcenter
   have hneighbor (d : Fin 4) :
-      (patchNeighbor s z left right r x d).map (fun b => arEval b u v) =
-        localRankNeighbors s n r c d := by
+      (zY s z left right r x d).map (fun b => arEval b u v) =
+        qV                 s n r c d := by
     have := patchNeighbor_eval s n hP hS z left right r x u v d ht ⟨hx₀,hx₁⟩
       (by rwa [hjq]) (by simpa [hjq] using hleft) (by simpa [hjq] using hright)
     simpa [hjq, ← hc'] using this
-  cases hq : patchLabel s (patchT z left right) z (patchBlock z left) r x with
+  cases hq : zb s (patchT z left right) z (qT z left) r x with
   | none => simp [hq] at hcenter
   | some coeff =>
-    simp only [patchGood,hq] at hcheck
+    simp only [qG,hq] at hcheck
     rw [hq, Option.map_some, Option.some.injEq] at hcenter
-    have hzero : a=0 ↔ shapeAnchor s z r x := by
-      by_cases hA : shapeAnchor s z r x
+    have hzero : a=0 ↔ zX          s z r x := by
+      by_cases hA : zX s z r x
       · simp [hA] at hcheck
         simp [← hcenter, hcheck.1, arEval, arConst,hA]
       · have hP := hcheck.1
@@ -3071,7 +3071,7 @@ theorem periodic_neighborhood (s : PeriodicShape) (n : ℕ)
             mul_nonneg hP.2.2 (show (0:ℤ) ≤ v by positivity)]
         exact iff_of_false (by omega) hA
     have hnon : 0 ≤ a := by
-      by_cases hA : shapeAnchor s z r x
+      by_cases hA : zX s z r x
       · rw [hzero.mpr hA]
       · have he := hcheck.1
         rw [if_neg hA] at he
@@ -3081,15 +3081,15 @@ theorem periodic_neighborhood (s : PeriodicShape) (n : ℕ)
         nlinarith [mul_nonneg he.2.1 (show (0:ℤ) ≤ u by positivity),
           mul_nonneg he.2.2 (show (0:ℤ) ≤ v by positivity)]
     have hdiff (d : Fin 4) :
-        localRankNeighbors s n r c d=none ∨
-        (localRankNeighbors s n r c d=some (a+1) ∧
-          patchNeighbor s z left right r x d=some (arPlus coeff (arConst 1))) ∨
-        (localRankNeighbors s n r c d=some (a-1) ∧
-          patchNeighbor s z left right r x d=some (arPlus coeff (arConst (-1)))) := by
+        qV s n r c d=none ∨
+        (qV s n r c d=some (a+1) ∧
+          zY s z left right r x d=some (arPlus coeff (arConst 1))) ∨
+        (qV s n r c d=some (a-1) ∧
+          zY            s z left right r x d=some (arPlus coeff (arConst (-1)))) := by
       rcases hcheck.2.1 d with h | h | h
       · exact Or.inl (by rw [← hneighbor, h]; rfl)
-      · exact Or.inr (Or.inl ⟨by rw [← hneighbor, h, Option.map_some, arEval_add_const,hcenter], h⟩)
-      · exact Or.inr (Or.inr ⟨by rw [← hneighbor, h, Option.map_some, arEval_add_const,hcenter]; rfl, h⟩)
+      · exact Or.inr (Or.inl ⟨by rw [← hneighbor, h, Option.map_some, zL,hcenter], h⟩)
+      · exact Or.inr (Or.inr ⟨by rw [← hneighbor, h, Option.map_some, zL,hcenter]; rfl, h⟩)
     refine ⟨hnon,hzero.trans hpos,?_,?_,?_⟩
     · intro d b hb
       rcases hdiff d with h | h | h <;> rw [hb] at h
@@ -3099,12 +3099,12 @@ theorem periodic_neighborhood (s : PeriodicShape) (n : ℕ)
         have h := Option.some.inj h.1
         omega
     · intro hp
-      have hA : ¬shapeAnchor s z r x := fun hA => by have := hzero.mpr hA; omega
+      have hA : ¬zX          s z r x := fun hA => by have := hzero.mpr hA; omega
       obtain ⟨d,hd⟩ := hcheck.2.2.1 hA
-      exact ⟨d, by rw [← hneighbor,hd,Option.map_some,arEval_add_const,hcenter]; rfl⟩
+      exact ⟨d, by rw [← hneighbor,hd,Option.map_some,zL,hcenter]; rfl⟩
     · intro d e hd he
-      have claim (w : Fin 4) (hw : localRankNeighbors s n r c w=some (a+1)) :
-          patchNeighbor s z left right r x w=some (arPlus coeff (arConst 1)) := by
+      have claim (w : Fin 4) (hw : qV s n r c w=some (a+1)) :
+          zY            s z left right r x w=some (arPlus coeff (arConst 1)) := by
         rcases hdiff w with h | h | h <;> rw [hw] at h
         · contradiction
         · exact h.2
@@ -3114,39 +3114,39 @@ theorem periodic_neighborhood (s : PeriodicShape) (n : ℕ)
 
 
 theorem layoutRank_support {s : PeriodicShape} {n : ℕ} {r c a : ℤ}
-    (h : layoutRank s n r c = some a) :
-    (0 ≤ r ∧ r < 12) ∧ (0 ≤ c ∧ c < shapeSpan s n) := by
+    (h : qm s n r c = some a) :
+    (0 ≤ r ∧ r < 12) ∧ (0 ≤ c ∧ c < qg        s n) := by
   have hrow₀ : 0 ≤ r := by
     by_contra hr
-    simp [layoutRank,shapeEntry,hr] at h
+    simp [qm,qk,hr] at h
   have hrow₁ : r < 12 := by
     by_contra hr
-    simp [layoutRank,shapeEntry,hr] at h
-  have hcol : 0 ≤ c ∧ c < shapeSpan s n := by
+    simp [qm,qk,hr] at h
+  have hcol : 0 ≤ c ∧ c < qg        s n := by
     by_contra hc
-    have hbad : c < 0 ∨ (shapeSpan s n:ℤ) ≤ c := by omega
+    have hbad : c < 0 ∨ (qg        s n:ℤ) ≤ c := by omega
     rw [layoutRank_outside s n r c hbad] at h
     contradiction
   exact ⟨⟨hrow₀,hrow₁⟩,hcol⟩
 
-def periodicCells (s : PeriodicShape) (n : ℕ) : Finset (Fin 12 × Fin (shapeSpan s n)) :=
-  Finset.univ.filter fun p => (layoutRank s n p.1.val p.2.val).isSome
+def periodicCells (s : PeriodicShape) (n : ℕ) : Finset (Fin 12 × Fin (qg s n)) :=
+  Finset.univ.filter fun p => (qm s n p.1.val p.2.val).isSome
 
 abbrev PeriodicCell (s : PeriodicShape) (n : ℕ) := {p // p ∈ periodicCells s n}
 
 def periodicRank (s : PeriodicShape) (n : ℕ) (p : PeriodicCell s n) : ℕ :=
-  ((layoutRank s n p.val.1.val p.val.2.val).getD 0).toNat
+  ((qm s n p.val.1.val p.val.2.val).getD 0).toNat
 
 theorem periodicCell_label (s : PeriodicShape) (n : ℕ) (p : PeriodicCell s n) :
-    ∃ a, layoutRank s n p.val.1.val p.val.2.val = some a := by
+    ∃ a, qm         s n p.val.1.val p.val.2.val = some a := by
   have hp := p.property
   simp only [periodicCells, Finset.mem_filter, Finset.mem_univ, true_and] at hp
-  cases he : layoutRank s n p.val.1.val p.val.2.val with
+  cases he : qm s n p.val.1.val p.val.2.val with
   | none => simp [he] at hp
   | some a => exact ⟨a,rfl⟩
 
 theorem periodicCell_of_label {s : PeriodicShape} {n : ℕ} {r c a : ℤ}
-    (h : layoutRank s n r c=some a) :
+    (h : qm s n r c=some a) :
     ∃ p : PeriodicCell s n, (p.val.1.val:ℤ)=r ∧ (p.val.2.val:ℤ)=c ∧ periodicRank s n p=a.toNat := by
   obtain ⟨hr,hc⟩ := layoutRank_support h
   refine ⟨⟨(⟨r.toNat,by omega⟩,⟨c.toNat,by omega⟩), ?_⟩,
@@ -3169,18 +3169,18 @@ theorem adj_shape_dir {w : ℕ} (p q : Fin 12 × Fin w) :
       norm_num [shapeDr,shapeDc] at hd hc <;> omega
 
 noncomputable def periodicRanks (s : PeriodicShape) (n : ℕ) (hP : 0 < s.leftWidth)
-    (hS : 0 < s.rightWidth) (hs : allPatches s)
-    (hz : shapeEntry s 2 5 ((s.rightWidth:ℤ)-1)=some (0,0,0)) :
+    (hS : 0 < s.rightWidth) (hs : zd s)
+    (hz : qk s 2 5 ((s.rightWidth:ℤ)-1)=some (0,0,0)) :
     RankedWitness (periodicCells s n) := by
   let w := periodicRank s n
-  have hA : layoutRank s n 5 ((shapeSpan s n:ℤ)-1) = some 0 := by
-    have hC : (shapeSpan s n:ℤ)-1 = chunkOffset s n 2 0+((s.rightWidth:ℤ)-1) := by
-      simp [shapeSpan,chunkOffset]
+  have hA : qm         s n 5 ((qg        s n:ℤ)-1) = some 0 := by
+    have hC : (qg        s n:ℤ)-1 = qU          s n 2 0+((s.rightWidth:ℤ)-1) := by
+      simp [qg,qU]
       ring
-    rw [hC, layoutRank_inChunk s n 2 0 _ _ (by simp [shapeWidth]; omega) (by simp), hz]
+    rw [hC, layoutRank_inChunk s n 2 0 _ _ (by simp [qE        ]; omega) (by simp), hz]
     simp
   have hood (p : PeriodicCell s n) :
-      ∃ a, layoutRank s n p.val.1.val p.val.2.val=some a ∧
+      ∃ a, qm s n p.val.1.val p.val.2.val=some a ∧
         w p=a.toNat ∧ RankNeighborhood s n p.val.1.val p.val.2.val a := by
     obtain ⟨a,ha⟩ := periodicCell_label s n p
     have hv := layoutRank_support ha
@@ -3202,8 +3202,8 @@ noncomputable def periodicRanks (s : PeriodicShape) (n : ℕ) (hP : 0 < s.leftWi
     obtain ⟨d,hd,hc⟩ := (adj_shape_dir _ _).mp h
     obtain ⟨a,ha,hea,hna⟩ := hood p
     obtain ⟨b,hb,heb,hnb⟩ := hood q
-    have hnext : localRankNeighbors s n p.val.1.val p.val.2.val d=some b := by
-      rw [localRankNeighbors, ← hd, ← hc]
+    have hnext : qV                 s n p.val.1.val p.val.2.val d=some b := by
+      rw [qV, ← hd, ← hc]
       exact hb
     have := hna.consecutive d b hnext
     have := hna.nonnegative
@@ -3226,25 +3226,25 @@ noncomputable def periodicRanks (s : PeriodicShape) (n : ℕ) (hP : 0 < s.leftWi
     obtain ⟨b',hb',heb',hnb'⟩ := hood q'
     have hbA : b=a+1 := by have := hna.nonnegative; have := hnb.nonnegative; omega
     have hbB : b'=a+1 := by have := hna.nonnegative; have := hnb'.nonnegative; omega
-    have hd' : localRankNeighbors s n p.val.1.val p.val.2.val d=some (a+1) := by
-      rw [localRankNeighbors, ← hd, ← hc, ← hbA]; exact hb
-    have he' : localRankNeighbors s n p.val.1.val p.val.2.val e=some (a+1) := by
-      rw [localRankNeighbors, ← he, ← hce, ← hbB]; exact hb'
+    have hd' : qV                 s n p.val.1.val p.val.2.val d=some (a+1) := by
+      rw [qV, ← hd, ← hc, ← hbA]; exact hb
+    have he' : qV                 s n p.val.1.val p.val.2.val e=some (a+1) := by
+      rw [qV, ← he, ← hce, ← hbB]; exact hb'
     have hh := hna.uniqueSucc d e hd' he'
     subst e
     apply Subtype.ext
     exact Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))
 
-theorem periodic_lower (s : PeriodicShape) (n : ℕ) (hP : 0 < s.leftWidth)
-    (hS : 0 < s.rightWidth) (hs : allPatches s)
-    (hz : shapeEntry s 2 5 ((s.rightWidth:ℤ)-1)=some (0,0,0))
+theorem zq (s : PeriodicShape) (n : ℕ) (hP : 0 < s.leftWidth)
+    (hS : 0 < s.rightWidth) (hs : zd s)
+    (hz : qk s 2 5 ((s.rightWidth:ℤ)-1)=some (0,0,0))
     (z : Fin 3) (r x : ℤ) (area : ℕ)
-    (hx : 0 ≤ x ∧ x < (shapeWidth s z:ℤ))
-    (htop : shapeEntry s z r x = some ((area:ℤ)-1,44,0)) :
-    area+44*n ≤ a (shapeSpan s n) := by
+    (hx : 0 ≤ x ∧ x < (qE s z:ℤ))
+    (htop : qk s z r x = some ((area:ℤ)-1,44,0)) :
+    area+44*n ≤ a (qg        s n) := by
   classical
   let w := periodicRanks s n hP hS hs hz
-  have h : layoutRank s n r (chunkOffset s n z 0 + x) = some ((area:ℤ)-1+44*n) := by
+  have h : qm         s n r (qU          s n z 0 + x) = some ((area:ℤ)-1+44*n) := by
     rw [layoutRank_inChunk s n z 0 r x hx (by split <;> simp), htop]
     simp
   obtain ⟨p,_,_,hp⟩ := periodicCell_of_label h
@@ -3264,59 +3264,59 @@ theorem periodic_lower (s : PeriodicShape) (n : ℕ) (hP : 0 < s.leftWidth)
   have hcard := Fintype.card_le_of_injective f hfin
   obtain ⟨l,hl,hlen⟩ := w.toSnake
   exact (by simpa using hcard : area+44*n ≤ (periodicCells s n).card).trans
-    (hlen ▸ le_a_of_snake hl)
+    (hlen ▸ zN hl)
 
-def periodic0 : PeriodicShape := ⟨24, 12, 0x81b2a400000000000081b29d81b29c00000081b28481b28500000081b26581b26481b26381b2a500000000000000000081b29b81b29a00000081b28681b28700000000000000000081b2a681b2a781b2a881b2a900000081b29981b29800000081b28881b28900000000000000000000000000000081b2aa81b2ab00000081b29781b29600000081b28a81b28b00000081b2ce81b2cd81b2cc00000081b2ac81b2ad00000081b29581b29400000081b28c81b28d81b2cf00000081b2cb81b2ca00000081b2ae81b2af00000081b29381b29200000081b28e81b2d000000000000081b2c981b2c800000081b2b081b2b100000081b29181b29081b28f81b2d181b2d281b2d300000081b2c781b2c600000081b2b281b2b300000000000000000000000000000081b2d481b2d500000081b2c581b2c400000081b2b481b2b500000000000081b33781b33800000081b2d681b2d700000081b2c381b2c200000081b2b681b2b700000081b33600000000000000000081b2d881b2d900000081b2c181b2c000000081b2b881b2b981b33581b33481b33381b33200000081b2da81b2db00000081b2bf81b2be00000081b2ba00000000000000000081b33181b33000000081b2dc81b2dd00000081b2bd81b2bc81b2bb81b31181b31281b31300000081b32f81b32e00000081b2de81b2df00000000000000000081b31000000081b31481b31500000081b32d81b32c00000081b2e081b2e181b2e281b2e381b30f81b30e00000081b31681b31700000081b32b81b32a00000000000000000081b2e400000081b30d00000000000081b31881b31900000081b32981b32800000081b2e681b2e581b30b81b30c00000000000000000081b31a81b31b00000081b32700000081b2e700000081b30a00000081b30681b30581b30400000081b31c00000081b32600000081b2e881b2e981b30981b30881b30700000081b30300000081b31d00000081b32581b32400000081b2ea00000000000000000081b30181b30200000081b31e81b31f00000081b32300000081b2eb81b2fd81b2fe81b2ff81b30000000000000000000081b32081b32181b32200000081b2ec81b2fc00000000000000000081b2f681b2f581b2f400000000000000000081b2ee81b2ed81b2fb81b2fa81b2f981b2f881b2f700000081b2f381b2f281b2f181b2f081b2ef000000, 0x29b27800000000000029b27129b27000000029b25829b25900000029b23929b23829b23729b27900000000000000000029b26f29b26e00000029b25a29b25b00000000000000000029b27a29b27b29b27c29b27d00000029b26d29b26c00000029b25c29b25d00000000000000000000000000000029b27e29b27f00000029b26b29b26a00000029b25e29b25f00000029b2a229b2a129b2a000000029b28029b28100000029b26929b26800000029b26029b26129b2a300000029b29f29b29e00000029b28229b28300000029b26729b26600000029b262, 0x81022081021f81021e81021d81021c00000081020081020100000081020581020681020781022100000000000000000081021b81021a00000081020281020381020400000081020881022281022381022481022500000081021981021800000000000000000081020a81020900000000000000000081022681022700000081021781021681021500000081020b00000081024a81024981024800000081022881022900000000000081021400000081020c81020d81024b00000081024781024600000081022a81022b00000081021381021200000081020e81024c00000000000081024581024400000081022c81022d00000081021181021081020f81024d00000000000000000081024381024200000081022e81022f00000000000000000081024e81024f81025081025100000081024181024000000081023081023100000000000000000000000000000081025281025300000081023f81023e00000081023281023300000081027681027581027400000081025481025500000081023d81023c00000081023481023581027700000081027381027200000081025681025700000081023b81023a000000810236⟩
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 16384 in
-def periodic0_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 0)), patchGood periodic0 0 false false p.val q.val) := ⟨by decide +kernel⟩
+def qe : PeriodicShape := ⟨24, 12, 0x81b2a400000000000081b29d81b29c00000081b28481b28500000081b26581b26481b26381b2a500000000000000000081b29b81b29a00000081b28681b28700000000000000000081b2a681b2a781b2a881b2a900000081b29981b29800000081b28881b28900000000000000000000000000000081b2aa81b2ab00000081b29781b29600000081b28a81b28b00000081b2ce81b2cd81b2cc00000081b2ac81b2ad00000081b29581b29400000081b28c81b28d81b2cf00000081b2cb81b2ca00000081b2ae81b2af00000081b29381b29200000081b28e81b2d000000000000081b2c981b2c800000081b2b081b2b100000081b29181b29081b28f81b2d181b2d281b2d300000081b2c781b2c600000081b2b281b2b300000000000000000000000000000081b2d481b2d500000081b2c581b2c400000081b2b481b2b500000000000081b33781b33800000081b2d681b2d700000081b2c381b2c200000081b2b681b2b700000081b33600000000000000000081b2d881b2d900000081b2c181b2c000000081b2b881b2b981b33581b33481b33381b33200000081b2da81b2db00000081b2bf81b2be00000081b2ba00000000000000000081b33181b33000000081b2dc81b2dd00000081b2bd81b2bc81b2bb81b31181b31281b31300000081b32f81b32e00000081b2de81b2df00000000000000000081b31000000081b31481b31500000081b32d81b32c00000081b2e081b2e181b2e281b2e381b30f81b30e00000081b31681b31700000081b32b81b32a00000000000000000081b2e400000081b30d00000000000081b31881b31900000081b32981b32800000081b2e681b2e581b30b81b30c00000000000000000081b31a81b31b00000081b32700000081b2e700000081b30a00000081b30681b30581b30400000081b31c00000081b32600000081b2e881b2e981b30981b30881b30700000081b30300000081b31d00000081b32581b32400000081b2ea00000000000000000081b30181b30200000081b31e81b31f00000081b32300000081b2eb81b2fd81b2fe81b2ff81b30000000000000000000081b32081b32181b32200000081b2ec81b2fc00000000000000000081b2f681b2f581b2f400000000000000000081b2ee81b2ed81b2fb81b2fa81b2f981b2f881b2f700000081b2f381b2f281b2f181b2f081b2ef000000, 0x29b27800000000000029b27129b27000000029b25829b25900000029b23929b23829b23729b27900000000000000000029b26f29b26e00000029b25a29b25b00000000000000000029b27a29b27b29b27c29b27d00000029b26d29b26c00000029b25c29b25d00000000000000000000000000000029b27e29b27f00000029b26b29b26a00000029b25e29b25f00000029b2a229b2a129b2a000000029b28029b28100000029b26929b26800000029b26029b26129b2a300000029b29f29b29e00000029b28229b28300000029b26729b26600000029b262, 0x81022081021f81021e81021d81021c00000081020081020100000081020581020681020781022100000000000000000081021b81021a00000081020281020381020400000081020881022281022381022481022500000081021981021800000000000000000081020a81020900000000000000000081022681022700000081021781021681021500000081020b00000081024a81024981024800000081022881022900000000000081021400000081020c81020d81024b00000081024781024600000081022a81022b00000081021381021200000081020e81024c00000000000081024581024400000081022c81022d00000081021181021081020f81024d00000000000000000081024381024200000081022e81022f00000000000000000081024e81024f81025081025100000081024181024000000081023081023100000000000000000000000000000081025281025300000081023f81023e00000081023281023300000081027681027581027400000081025481025500000081023d81023c00000081023481023581027700000081027381027200000081025681025700000081023b81023a000000810236⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 0)), patchGood periodic0 0 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic0_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        0)), qG        qe        0 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 0)), patchGood periodic0 0 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic0_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        0)), qG        qe        0 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 0)), patchGood periodic0 0 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic0_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        0)), qG        qe        0 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 1)), patchGood periodic0 1 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic0_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        0)), qG        qe        0 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 1)), patchGood periodic0 1 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic0_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        1)), qG        qe        1 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 1)), patchGood periodic0 1 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic0_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        1)), qG        qe        1 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 1)), patchGood periodic0 1 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic0_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        1)), qG        qe        1 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 2)), patchGood periodic0 2 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic0_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        1)), qG        qe        1 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 2)), patchGood periodic0 2 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic0_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        2)), qG        qe        2 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 2)), patchGood periodic0 2 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic0_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        2)), qG        qe        2 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic0 2)), patchGood periodic0 2 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic0_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        2)), qG        qe        2 true false p.val q.val) := ⟨by decide +kernel⟩
 
-theorem periodic0Good : allPatches periodic0 := by
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 16384 in
+def periodic0_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qe        2)), qG        qe        2 true true p.val q.val) := ⟨by decide +kernel⟩
+
+theorem periodic0Good : zd         qe        := by
   intro z left right
   fin_cases z <;> cases left <;> cases right
 
@@ -3346,63 +3346,63 @@ theorem periodic0Good : allPatches periodic0 := by
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0Top : PLift (shapeEntry periodic0 0 10 14 = some (312,44,0)) := ⟨by decide +kernel⟩
+def periodic0Top : PLift (qk         qe        0 10 14 = some (312,44,0)) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic0Zero : PLift (shapeEntry periodic0 2 5 ((periodic0.rightWidth:ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
+def periodic0Zero : PLift (qk         qe        2 5 ((qe.rightWidth       :ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
 
-def periodic1 : PeriodicShape := ⟨21, 22, 0x81930900000000000081926a81926900000081927981927a00000081928281928181930781930800000081926c81926b00000081927781927800000000000081928300000081930600000081926e81926d00000081927581927600000000000000000081928481928581930500000081926f0000008192738192740000008192f08192ef8192ee0000008192868193040000008192708192718192720000008192f28192f10000008192ed0000008192878193038193020000000000000000008192f48192f30000000000008192ec0000008192880000008193010000008192f78192f68192f50000008192e98192ea8192eb0000008192898192ff8193000000008192f80000000000008192e78192e800000000000081928b81928a8192fe0000008192fa8192f90000008192e58192e600000081928e81928d81928c0000008192fd8192fc8192fb0000008192e38192e400000081929081928f0000000000000000000000000000000000008192e18192e20000008192928192910000008192ad8192ae8192af8192dd8192de8192df8192e00000008192948192930000008192ab8192ac0000008192b08192dc0000000000000000008192968192950000008192a98192aa0000008192b28192b18192db8192da0000008192988192970000008192a78192a80000000000008192b30000000000008192d90000008192990000008192a58192a60000000000000000008192b48192b58192d78192d800000081929a0000008192a40000008192bc8192bb8192ba0000008192b68192d600000081929c81929b0000008192a30000008192bd0000008192b98192b88192b78192d500000081929d0000008192a18192a20000008192be8192bf0000000000000000008192d400000081929e81929f8192a00000000000000000008192c08192c18192c28192c38192d38192d20000000000000000008192cc8192cb8192ca0000000000000000008192c40000008192d18192d08192cf8192ce8192cd0000008192c98192c88192c78192c68192c5, 0x91931100000000000039924639924500000039925539925600000039925e39925d91930f91931000000039924839924700000039925339925400000039926039925f00000091930e00000039924a39924900000039925139925200000039926239926100000000000091930d00000039924b00000039924f39925000000039926439926300000000000000000091930c00000039924c39924d39924e00000039926639926500000039927d39927e39927f91930b91930a00000000000000000039926839926700000039927b39927c000000399280, 0x81b33a81b33981b33881b33781b33600000081020081020100000081020581020681020781b33b00000000000000000081b33581b33400000081020281020381020400000081020881b33c81b33d81b33e81b33f00000081b33381b33200000000000000000081020a81020900000000000000000081b34081b34100000081b33181b33081b32f00000081020b00000081b36481b36381b36200000081b34281b34300000000000081b32e00000081020c81020d81b36500000081b36181b36000000081b34481b34500000081b32d81b32c00000081020e81b36681b36700000081b35f81b35e00000081b34600000000000081b32b00000081020f00000081b36800000000000081b35d00000081b34700000081b32981b32a00000081021081b36a81b36900000081b35b81b35c00000081b34800000081b32800000081021281021181b36b00000081b35981b35a00000081b34a81b34900000081b32700000081021300000000000081b35781b35800000081b34c81b34b00000081b32581b32600000081021481021581b35581b35600000081b34e81b34d00000081b32381b32400000000000000000081021681b35400000081b35081b34f00000081b32181b32200000081021a81021981021881021781b35381b35281b35100000081b31f81b32000000081021c81021b00000000000000000000000000000000000081b31d81b31e00000081021e81021d00000081023581023681023700000000000081b31b81b31c00000081022081021f00000081023381023400000081023800000081b31981b31a00000081022281022100000081023181023200000081023a81023981b31781b31800000081022481022300000081022f81023000000081023c81023b00000081b31600000081022681022500000081022d81022e00000081023e81023d00000000000081b31500000081022700000081022b81022c00000081024081023f00000000000000000081b31400000081022881022981022a00000081024281024100000081025981025a81025b81b31381b31200000000000000000081024481024300000081025781025800000081025c⟩
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 16384 in
-def periodic1_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 0)), patchGood periodic1 0 false false p.val q.val) := ⟨by decide +kernel⟩
+def qd : PeriodicShape := ⟨21, 22, 0x81930900000000000081926a81926900000081927981927a00000081928281928181930781930800000081926c81926b00000081927781927800000000000081928300000081930600000081926e81926d00000081927581927600000000000000000081928481928581930500000081926f0000008192738192740000008192f08192ef8192ee0000008192868193040000008192708192718192720000008192f28192f10000008192ed0000008192878193038193020000000000000000008192f48192f30000000000008192ec0000008192880000008193010000008192f78192f68192f50000008192e98192ea8192eb0000008192898192ff8193000000008192f80000000000008192e78192e800000000000081928b81928a8192fe0000008192fa8192f90000008192e58192e600000081928e81928d81928c0000008192fd8192fc8192fb0000008192e38192e400000081929081928f0000000000000000000000000000000000008192e18192e20000008192928192910000008192ad8192ae8192af8192dd8192de8192df8192e00000008192948192930000008192ab8192ac0000008192b08192dc0000000000000000008192968192950000008192a98192aa0000008192b28192b18192db8192da0000008192988192970000008192a78192a80000000000008192b30000000000008192d90000008192990000008192a58192a60000000000000000008192b48192b58192d78192d800000081929a0000008192a40000008192bc8192bb8192ba0000008192b68192d600000081929c81929b0000008192a30000008192bd0000008192b98192b88192b78192d500000081929d0000008192a18192a20000008192be8192bf0000000000000000008192d400000081929e81929f8192a00000000000000000008192c08192c18192c28192c38192d38192d20000000000000000008192cc8192cb8192ca0000000000000000008192c40000008192d18192d08192cf8192ce8192cd0000008192c98192c88192c78192c68192c5, 0x91931100000000000039924639924500000039925539925600000039925e39925d91930f91931000000039924839924700000039925339925400000039926039925f00000091930e00000039924a39924900000039925139925200000039926239926100000000000091930d00000039924b00000039924f39925000000039926439926300000000000000000091930c00000039924c39924d39924e00000039926639926500000039927d39927e39927f91930b91930a00000000000000000039926839926700000039927b39927c000000399280, 0x81b33a81b33981b33881b33781b33600000081020081020100000081020581020681020781b33b00000000000000000081b33581b33400000081020281020381020400000081020881b33c81b33d81b33e81b33f00000081b33381b33200000000000000000081020a81020900000000000000000081b34081b34100000081b33181b33081b32f00000081020b00000081b36481b36381b36200000081b34281b34300000000000081b32e00000081020c81020d81b36500000081b36181b36000000081b34481b34500000081b32d81b32c00000081020e81b36681b36700000081b35f81b35e00000081b34600000000000081b32b00000081020f00000081b36800000000000081b35d00000081b34700000081b32981b32a00000081021081b36a81b36900000081b35b81b35c00000081b34800000081b32800000081021281021181b36b00000081b35981b35a00000081b34a81b34900000081b32700000081021300000000000081b35781b35800000081b34c81b34b00000081b32581b32600000081021481021581b35581b35600000081b34e81b34d00000081b32381b32400000000000000000081021681b35400000081b35081b34f00000081b32181b32200000081021a81021981021881021781b35381b35281b35100000081b31f81b32000000081021c81021b00000000000000000000000000000000000081b31d81b31e00000081021e81021d00000081023581023681023700000000000081b31b81b31c00000081022081021f00000081023381023400000081023800000081b31981b31a00000081022281022100000081023181023200000081023a81023981b31781b31800000081022481022300000081022f81023000000081023c81023b00000081b31600000081022681022500000081022d81022e00000081023e81023d00000000000081b31500000081022700000081022b81022c00000081024081023f00000000000000000081b31400000081022881022981022a00000081024281024100000081025981025a81025b81b31381b31200000000000000000081024481024300000081025781025800000081025c⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 0)), patchGood periodic1 0 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic1_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        0)), qG        qd        0 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 0)), patchGood periodic1 0 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic1_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        0)), qG        qd        0 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 0)), patchGood periodic1 0 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic1_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        0)), qG        qd        0 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 1)), patchGood periodic1 1 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic1_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        0)), qG        qd        0 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 1)), patchGood periodic1 1 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic1_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        1)), qG        qd        1 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 1)), patchGood periodic1 1 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic1_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        1)), qG        qd        1 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 1)), patchGood periodic1 1 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic1_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        1)), qG        qd        1 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 2)), patchGood periodic1 2 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic1_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        1)), qG        qd        1 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 2)), patchGood periodic1 2 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic1_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        2)), qG        qd        2 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 2)), patchGood periodic1 2 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic1_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        2)), qG        qd        2 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic1 2)), patchGood periodic1 2 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic1_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        2)), qG        qd        2 true false p.val q.val) := ⟨by decide +kernel⟩
 
-theorem periodic1Good : allPatches periodic1 := by
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 16384 in
+def periodic1_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qd        2)), qG        qd        2 true true p.val q.val) := ⟨by decide +kernel⟩
+
+theorem periodic1Good : zd         qd        := by
   intro z left right
   fin_cases z <;> cases left <;> cases right
 
@@ -3432,63 +3432,63 @@ theorem periodic1Good : allPatches periodic1 := by
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1Top : PLift (shapeEntry periodic1 2 11 12 = some (363,44,0)) := ⟨by decide +kernel⟩
+def periodic1Top : PLift (qk         qd        2 11 12 = some (363,44,0)) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic1Zero : PLift (shapeEntry periodic1 2 5 ((periodic1.rightWidth:ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
+def periodic1Zero : PLift (qk         qd        2 5 ((qd.rightWidth       :ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
 
-def periodic2 : PeriodicShape := ⟨15, 11, 0x81b2a300000081b29f81b29e00000081b28281b28300000081b26781b26600000081b26281b2a400000000000081b29d81b29c00000081b28481b28500000081b26581b26481b26381b2a500000000000000000081b29b81b29a00000081b28681b28700000000000000000081b2a681b2a781b2a881b2a900000081b29981b29800000081b28881b28900000000000000000000000000000081b2aa81b2ab00000081b29781b29600000081b28a81b28b00000081b2d081b2cf81b2ce00000081b2ac81b2ad00000081b29581b29400000081b28c81b28d81b2d100000081b2cd81b2cc00000081b2ae81b2af00000081b29381b29200000081b28e81b2d281b2d300000081b2cb81b2ca00000081b2b081b2b100000081b29181b29081b28f00000081b2d481b2d500000081b2c981b2c800000081b2b281b2b300000000000000000081b2ee00000081b2d681b2d700000081b2c781b2c600000081b2b481b2b500000000000081b2ed81b2ec00000081b2d800000000000081b2c581b2c400000081b2b681b2b700000000000081b2eb00000081b2d981b2da81b2db00000081b2c381b2c200000081b2b800000081b2e981b2ea00000000000000000081b2dc81b2dd00000081b2c100000081b2b981b2ba81b2e800000081b2e481b2e381b2e200000081b2de00000081b2c081b2bf00000081b2bb81b2e781b2e681b2e500000081b2e181b2e081b2df00000000000081b2be81b2bd81b2bc, 0x29b27700000029b27329b27200000029b25629b25700000029b23b29b23a00000029b23629b27800000000000029b27129b27000000029b25829b25900000029b23929b23829b23729b27900000000000000000029b26f29b26e00000029b25a29b25b00000000000000000029b27a29b27b29b27c29b27d00000029b26d29b26c00000029b25c29b25d00000000000000000000000000000029b27e29b27f00000029b26b29b26a00000029b25e29b25f00000029b2a229b2a129b2a000000029b28029b28100000029b26929b26800000029b26029b261, 0x81022081021f81021e81021d81021c00000081020081020100000081020581020681020781022100000000000000000081021b81021a00000081020281020381020400000081020881022281022381022481022500000081021981021800000000000000000081020a81020900000000000000000081022681022700000081021781021681021500000081020b00000081024a81024981024800000081022881022900000000000081021400000081020c81020d81024b00000081024781024600000081022a81022b00000081021381021200000081020e81024c00000000000081024581024400000081022c81022d00000081021181021081020f81024d00000000000000000081024381024200000081022e81022f00000000000000000081024e81024f81025081025100000081024181024000000081023081023100000000000000000000000000000081025281025300000081023f81023e00000081023281023300000081027681027581027400000081025481025500000081023d81023c000000810234810235⟩
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 16384 in
-def periodic2_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 0)), patchGood periodic2 0 false false p.val q.val) := ⟨by decide +kernel⟩
+def qc : PeriodicShape := ⟨15, 11, 0x81b2a300000081b29f81b29e00000081b28281b28300000081b26781b26600000081b26281b2a400000000000081b29d81b29c00000081b28481b28500000081b26581b26481b26381b2a500000000000000000081b29b81b29a00000081b28681b28700000000000000000081b2a681b2a781b2a881b2a900000081b29981b29800000081b28881b28900000000000000000000000000000081b2aa81b2ab00000081b29781b29600000081b28a81b28b00000081b2d081b2cf81b2ce00000081b2ac81b2ad00000081b29581b29400000081b28c81b28d81b2d100000081b2cd81b2cc00000081b2ae81b2af00000081b29381b29200000081b28e81b2d281b2d300000081b2cb81b2ca00000081b2b081b2b100000081b29181b29081b28f00000081b2d481b2d500000081b2c981b2c800000081b2b281b2b300000000000000000081b2ee00000081b2d681b2d700000081b2c781b2c600000081b2b481b2b500000000000081b2ed81b2ec00000081b2d800000000000081b2c581b2c400000081b2b681b2b700000000000081b2eb00000081b2d981b2da81b2db00000081b2c381b2c200000081b2b800000081b2e981b2ea00000000000000000081b2dc81b2dd00000081b2c100000081b2b981b2ba81b2e800000081b2e481b2e381b2e200000081b2de00000081b2c081b2bf00000081b2bb81b2e781b2e681b2e500000081b2e181b2e081b2df00000000000081b2be81b2bd81b2bc, 0x29b27700000029b27329b27200000029b25629b25700000029b23b29b23a00000029b23629b27800000000000029b27129b27000000029b25829b25900000029b23929b23829b23729b27900000000000000000029b26f29b26e00000029b25a29b25b00000000000000000029b27a29b27b29b27c29b27d00000029b26d29b26c00000029b25c29b25d00000000000000000000000000000029b27e29b27f00000029b26b29b26a00000029b25e29b25f00000029b2a229b2a129b2a000000029b28029b28100000029b26929b26800000029b26029b261, 0x81022081021f81021e81021d81021c00000081020081020100000081020581020681020781022100000000000000000081021b81021a00000081020281020381020400000081020881022281022381022481022500000081021981021800000000000000000081020a81020900000000000000000081022681022700000081021781021681021500000081020b00000081024a81024981024800000081022881022900000000000081021400000081020c81020d81024b00000081024781024600000081022a81022b00000081021381021200000081020e81024c00000000000081024581024400000081022c81022d00000081021181021081020f81024d00000000000000000081024381024200000081022e81022f00000000000000000081024e81024f81025081025100000081024181024000000081023081023100000000000000000000000000000081025281025300000081023f81023e00000081023281023300000081027681027581027400000081025481025500000081023d81023c000000810234810235⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 0)), patchGood periodic2 0 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic2_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        0)), qG        qc        0 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 0)), patchGood periodic2 0 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic2_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        0)), qG        qc        0 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 0)), patchGood periodic2 0 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic2_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        0)), qG        qc        0 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 1)), patchGood periodic2 1 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic2_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        0)), qG        qc        0 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 1)), patchGood periodic2 1 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic2_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        1)), qG        qc        1 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 1)), patchGood periodic2 1 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic2_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        1)), qG        qc        1 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 1)), patchGood periodic2 1 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic2_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        1)), qG        qc        1 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 2)), patchGood periodic2 2 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic2_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        1)), qG        qc        1 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 2)), patchGood periodic2 2 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic2_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        2)), qG        qc        2 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 2)), patchGood periodic2 2 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic2_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        2)), qG        qc        2 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic2 2)), patchGood periodic2 2 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic2_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        2)), qG        qc        2 true false p.val q.val) := ⟨by decide +kernel⟩
 
-theorem periodic2Good : allPatches periodic2 := by
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 16384 in
+def periodic2_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qc        2)), qG        qc        2 true true p.val q.val) := ⟨by decide +kernel⟩
+
+theorem periodic2Good : zd         qc        := by
   intro z left right
   fin_cases z <;> cases left <;> cases right
 
@@ -3518,63 +3518,63 @@ theorem periodic2Good : allPatches periodic2 := by
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2Top : PLift (shapeEntry periodic2 0 11 5 = some (238,44,0)) := ⟨by decide +kernel⟩
+def periodic2Top : PLift (qk         qc        0 11 5 = some (238,44,0)) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic2Zero : PLift (shapeEntry periodic2 2 5 ((periodic2.rightWidth:ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
+def periodic2Zero : PLift (qk         qc        2 5 ((qc.rightWidth       :ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
 
-def periodic3 : PeriodicShape := ⟨16, 11, 0x81b2a300000081b29f81b29e00000081b28281b28300000081b26781b26600000081b26281b2a400000000000081b29d81b29c00000081b28481b28500000081b26581b26481b26381b2a500000000000000000081b29b81b29a00000081b28681b28700000000000000000081b2a681b2a781b2a881b2a900000081b29981b29800000081b28881b28900000000000000000000000000000081b2aa81b2ab00000081b29781b29600000081b28a81b28b00000081b2d281b2d181b2d000000081b2ac81b2ad00000081b29581b29400000081b28c81b28d81b2d300000081b2cf81b2ce00000081b2ae81b2af00000081b29381b29200000081b28e81b2d481b2d500000081b2cd81b2cc00000081b2b081b2b100000081b29181b29081b28f00000081b2d681b2d700000081b2cb81b2ca00000081b2b281b2b300000000000000000081b2f600000081b2d881b2d900000081b2c981b2c800000081b2b481b2b500000000000081b2f581b2f400000081b2da00000000000081b2c781b2c600000081b2b681b2b700000000000081b2f300000081b2db81b2dc81b2dd00000081b2c581b2c400000081b2b881b2b981b2f181b2f200000000000000000081b2de81b2df00000081b2c381b2c200000081b2ba81b2f000000081b2ea81b2e981b2e800000081b2e081b2e100000081b2c100000081b2bb81b2ef00000081b2eb00000081b2e781b2e600000081b2e200000081b2c000000081b2bc81b2ee81b2ed81b2ec00000000000081b2e581b2e481b2e300000081b2bf81b2be81b2bd, 0x29b27700000029b27329b27200000029b25629b25700000029b23b29b23a00000029b23629b27800000000000029b27129b27000000029b25829b25900000029b23929b23829b23729b27900000000000000000029b26f29b26e00000029b25a29b25b00000000000000000029b27a29b27b29b27c29b27d00000029b26d29b26c00000029b25c29b25d00000000000000000000000000000029b27e29b27f00000029b26b29b26a00000029b25e29b25f00000029b2a229b2a129b2a000000029b28029b28100000029b26929b26800000029b26029b261, 0x81022081021f81021e81021d81021c00000081020081020100000081020581020681020781022100000000000000000081021b81021a00000081020281020381020400000081020881022281022381022481022500000081021981021800000000000000000081020a81020900000000000000000081022681022700000081021781021681021500000081020b00000081024a81024981024800000081022881022900000000000081021400000081020c81020d81024b00000081024781024600000081022a81022b00000081021381021200000081020e81024c00000000000081024581024400000081022c81022d00000081021181021081020f81024d00000000000000000081024381024200000081022e81022f00000000000000000081024e81024f81025081025100000081024181024000000081023081023100000000000000000000000000000081025281025300000081023f81023e00000081023281023300000081027681027581027400000081025481025500000081023d81023c000000810234810235⟩
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 16384 in
-def periodic3_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 0)), patchGood periodic3 0 false false p.val q.val) := ⟨by decide +kernel⟩
+def qb : PeriodicShape := ⟨16, 11, 0x81b2a300000081b29f81b29e00000081b28281b28300000081b26781b26600000081b26281b2a400000000000081b29d81b29c00000081b28481b28500000081b26581b26481b26381b2a500000000000000000081b29b81b29a00000081b28681b28700000000000000000081b2a681b2a781b2a881b2a900000081b29981b29800000081b28881b28900000000000000000000000000000081b2aa81b2ab00000081b29781b29600000081b28a81b28b00000081b2d281b2d181b2d000000081b2ac81b2ad00000081b29581b29400000081b28c81b28d81b2d300000081b2cf81b2ce00000081b2ae81b2af00000081b29381b29200000081b28e81b2d481b2d500000081b2cd81b2cc00000081b2b081b2b100000081b29181b29081b28f00000081b2d681b2d700000081b2cb81b2ca00000081b2b281b2b300000000000000000081b2f600000081b2d881b2d900000081b2c981b2c800000081b2b481b2b500000000000081b2f581b2f400000081b2da00000000000081b2c781b2c600000081b2b681b2b700000000000081b2f300000081b2db81b2dc81b2dd00000081b2c581b2c400000081b2b881b2b981b2f181b2f200000000000000000081b2de81b2df00000081b2c381b2c200000081b2ba81b2f000000081b2ea81b2e981b2e800000081b2e081b2e100000081b2c100000081b2bb81b2ef00000081b2eb00000081b2e781b2e600000081b2e200000081b2c000000081b2bc81b2ee81b2ed81b2ec00000000000081b2e581b2e481b2e300000081b2bf81b2be81b2bd, 0x29b27700000029b27329b27200000029b25629b25700000029b23b29b23a00000029b23629b27800000000000029b27129b27000000029b25829b25900000029b23929b23829b23729b27900000000000000000029b26f29b26e00000029b25a29b25b00000000000000000029b27a29b27b29b27c29b27d00000029b26d29b26c00000029b25c29b25d00000000000000000000000000000029b27e29b27f00000029b26b29b26a00000029b25e29b25f00000029b2a229b2a129b2a000000029b28029b28100000029b26929b26800000029b26029b261, 0x81022081021f81021e81021d81021c00000081020081020100000081020581020681020781022100000000000000000081021b81021a00000081020281020381020400000081020881022281022381022481022500000081021981021800000000000000000081020a81020900000000000000000081022681022700000081021781021681021500000081020b00000081024a81024981024800000081022881022900000000000081021400000081020c81020d81024b00000081024781024600000081022a81022b00000081021381021200000081020e81024c00000000000081024581024400000081022c81022d00000081021181021081020f81024d00000000000000000081024381024200000081022e81022f00000000000000000081024e81024f81025081025100000081024181024000000081023081023100000000000000000000000000000081025281025300000081023f81023e00000081023281023300000081027681027581027400000081025481025500000081023d81023c000000810234810235⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 0)), patchGood periodic3 0 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic3_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        0)), qG        qb        0 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 0)), patchGood periodic3 0 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic3_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        0)), qG        qb        0 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 0)), patchGood periodic3 0 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic3_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        0)), qG        qb        0 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 1)), patchGood periodic3 1 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic3_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        0)), qG        qb        0 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 1)), patchGood periodic3 1 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic3_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        1)), qG        qb        1 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 1)), patchGood periodic3 1 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic3_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        1)), qG        qb        1 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 1)), patchGood periodic3 1 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic3_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        1)), qG        qb        1 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 2)), patchGood periodic3 2 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic3_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        1)), qG        qb        1 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 2)), patchGood periodic3 2 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic3_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        2)), qG        qb        2 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 2)), patchGood periodic3 2 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic3_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        2)), qG        qb        2 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic3 2)), patchGood periodic3 2 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic3_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        2)), qG        qb        2 true false p.val q.val) := ⟨by decide +kernel⟩
 
-theorem periodic3Good : allPatches periodic3 := by
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 16384 in
+def periodic3_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qb        2)), qG        qb        2 true true p.val q.val) := ⟨by decide +kernel⟩
+
+theorem periodic3Good : zd         qb        := by
   intro z left right
   fin_cases z <;> cases left <;> cases right
 
@@ -3604,63 +3604,63 @@ theorem periodic3Good : allPatches periodic3 := by
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3Top : PLift (shapeEntry periodic3 0 11 6 = some (246,44,0)) := ⟨by decide +kernel⟩
+def periodic3Top : PLift (qk         qb        0 11 6 = some (246,44,0)) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic3Zero : PLift (shapeEntry periodic3 2 5 ((periodic3.rightWidth:ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
+def periodic3Zero : PLift (qk         qb        2 5 ((qb.rightWidth       :ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
 
-def periodic4 : PeriodicShape := ⟨12, 22, 0x8192c700000000000081926a81926900000081927981927a0000008192828192818192c58192c600000081926c81926b0000008192778192780000000000008192830000008192c400000081926e81926d0000008192758192760000000000000000008192848192858192c300000081926f0000008192738192740000008192aa8192a98192a80000008192868192c20000008192708192718192720000008192ac8192ab0000008192a70000008192878192c18192c00000000000000000008192ae8192ad0000008192a58192a60000008192880000008192bf0000008192b18192b08192af0000000000008192a400000081928a8192898192bd8192be0000008192b20000000000008192a18192a28192a300000081928b0000008192bc0000008192b48192b300000081929f8192a000000000000000000081928c81928d8192bb0000008192b500000081929d81929e00000081929681929581929400000081928e8192ba0000008192b600000081929c00000081929881929700000081929300000081928f8192b98192b88192b700000081929b81929a819299000000000000819292819291819290, 0x9192cf00000000000039924639924500000039925539925600000039925e39925d9192cd9192ce00000039924839924700000039925339925400000039926039925f0000009192cc00000039924a3992490000003992513992520000003992623992610000000000009192cb00000039924b00000039924f3992500000003992643992630000000000000000009192ca00000039924c39924d39924e00000039926639926500000039927d39927e39927f9192c99192c800000000000000000039926839926700000039927b39927c000000399280, 0x81b2f881b2f781b2f681b2f581b2f400000081020081020100000081020581020681020781b2f900000000000000000081b2f381b2f200000081020281020381020400000081020881b2fa81b2fb81b2fc81b2fd00000081b2f181b2f000000000000000000081020a81020900000000000000000081b2fe81b2ff00000081b2ef81b2ee81b2ed00000081020b00000081b32281b32181b32000000081b30081b30100000000000081b2ec00000081020c81020d81b32300000081b31f81b31e00000081b30281b30300000081b2eb81b2ea00000081020e81b32481b32500000081b31d81b31c00000081b30400000000000081b2e900000081020f00000081b32600000000000081b31b00000081b30500000081b2e781b2e800000081021081b32881b32700000081b31981b31a00000081b30600000081b2e600000081021281021181b32900000081b31781b31800000081b30881b30700000081b2e500000081021300000000000081b31581b31600000081b30a81b30900000081b2e381b2e400000081021481021581b31381b31400000081b30c81b30b00000081b2e181b2e200000000000000000081021681b31200000081b30e81b30d00000081b2df81b2e000000081021a81021981021881021781b31181b31081b30f00000081b2dd81b2de00000081021c81021b00000000000000000000000000000000000081b2db81b2dc00000081021e81021d00000081023581023681023700000000000081b2d981b2da00000081022081021f00000081023381023400000081023800000081b2d781b2d800000081022281022100000081023181023200000081023a81023981b2d581b2d600000081022481022300000081022f81023000000081023c81023b00000081b2d400000081022681022500000081022d81022e00000081023e81023d00000000000081b2d300000081022700000081022b81022c00000081024081023f00000000000000000081b2d200000081022881022981022a00000081024281024100000081025981025a81025b81b2d181b2d000000000000000000081024481024300000081025781025800000081025c⟩
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 16384 in
-def periodic4_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 0)), patchGood periodic4 0 false false p.val q.val) := ⟨by decide +kernel⟩
+def qa : PeriodicShape := ⟨12, 22, 0x8192c700000000000081926a81926900000081927981927a0000008192828192818192c58192c600000081926c81926b0000008192778192780000000000008192830000008192c400000081926e81926d0000008192758192760000000000000000008192848192858192c300000081926f0000008192738192740000008192aa8192a98192a80000008192868192c20000008192708192718192720000008192ac8192ab0000008192a70000008192878192c18192c00000000000000000008192ae8192ad0000008192a58192a60000008192880000008192bf0000008192b18192b08192af0000000000008192a400000081928a8192898192bd8192be0000008192b20000000000008192a18192a28192a300000081928b0000008192bc0000008192b48192b300000081929f8192a000000000000000000081928c81928d8192bb0000008192b500000081929d81929e00000081929681929581929400000081928e8192ba0000008192b600000081929c00000081929881929700000081929300000081928f8192b98192b88192b700000081929b81929a819299000000000000819292819291819290, 0x9192cf00000000000039924639924500000039925539925600000039925e39925d9192cd9192ce00000039924839924700000039925339925400000039926039925f0000009192cc00000039924a3992490000003992513992520000003992623992610000000000009192cb00000039924b00000039924f3992500000003992643992630000000000000000009192ca00000039924c39924d39924e00000039926639926500000039927d39927e39927f9192c99192c800000000000000000039926839926700000039927b39927c000000399280, 0x81b2f881b2f781b2f681b2f581b2f400000081020081020100000081020581020681020781b2f900000000000000000081b2f381b2f200000081020281020381020400000081020881b2fa81b2fb81b2fc81b2fd00000081b2f181b2f000000000000000000081020a81020900000000000000000081b2fe81b2ff00000081b2ef81b2ee81b2ed00000081020b00000081b32281b32181b32000000081b30081b30100000000000081b2ec00000081020c81020d81b32300000081b31f81b31e00000081b30281b30300000081b2eb81b2ea00000081020e81b32481b32500000081b31d81b31c00000081b30400000000000081b2e900000081020f00000081b32600000000000081b31b00000081b30500000081b2e781b2e800000081021081b32881b32700000081b31981b31a00000081b30600000081b2e600000081021281021181b32900000081b31781b31800000081b30881b30700000081b2e500000081021300000000000081b31581b31600000081b30a81b30900000081b2e381b2e400000081021481021581b31381b31400000081b30c81b30b00000081b2e181b2e200000000000000000081021681b31200000081b30e81b30d00000081b2df81b2e000000081021a81021981021881021781b31181b31081b30f00000081b2dd81b2de00000081021c81021b00000000000000000000000000000000000081b2db81b2dc00000081021e81021d00000081023581023681023700000000000081b2d981b2da00000081022081021f00000081023381023400000081023800000081b2d781b2d800000081022281022100000081023181023200000081023a81023981b2d581b2d600000081022481022300000081022f81023000000081023c81023b00000081b2d400000081022681022500000081022d81022e00000081023e81023d00000000000081b2d300000081022700000081022b81022c00000081024081023f00000000000000000081b2d200000081022881022981022a00000081024281024100000081025981025a81025b81b2d181b2d000000000000000000081024481024300000081025781025800000081025c⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 0)), patchGood periodic4 0 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic4_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        0)), qG        qa        0 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 0)), patchGood periodic4 0 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic4_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        0)), qG        qa        0 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 0)), patchGood periodic4 0 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic4_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        0)), qG        qa        0 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 1)), patchGood periodic4 1 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic4_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        0)), qG        qa        0 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 1)), patchGood periodic4 1 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic4_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        1)), qG        qa        1 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 1)), patchGood periodic4 1 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic4_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        1)), qG        qa        1 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 1)), patchGood periodic4 1 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic4_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        1)), qG        qa        1 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 2)), patchGood periodic4 2 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic4_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        1)), qG        qa        1 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 2)), patchGood periodic4 2 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic4_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        2)), qG        qa        2 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 2)), patchGood periodic4 2 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic4_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        2)), qG        qa        2 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic4 2)), patchGood periodic4 2 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic4_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        2)), qG        qa        2 true false p.val q.val) := ⟨by decide +kernel⟩
 
-theorem periodic4Good : allPatches periodic4 := by
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 16384 in
+def periodic4_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qa        2)), qG        qa        2 true true p.val q.val) := ⟨by decide +kernel⟩
+
+theorem periodic4Good : zd         qa        := by
   intro z left right
   fin_cases z <;> cases left <;> cases right
 
@@ -3690,63 +3690,63 @@ theorem periodic4Good : allPatches periodic4 := by
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4Top : PLift (shapeEntry periodic4 2 11 12 = some (297,44,0)) := ⟨by decide +kernel⟩
+def periodic4Top : PLift (qk         qa        2 11 12 = some (297,44,0)) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic4Zero : PLift (shapeEntry periodic4 2 5 ((periodic4.rightWidth:ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
+def periodic4Zero : PLift (qk         qa        2 5 ((qa.rightWidth       :ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
 
-def periodic5 : PeriodicShape := ⟨12, 11, 0x81b2a300000081b29f81b29e00000081b28281b28300000081b26781b26600000081b26281b2a400000000000081b29d81b29c00000081b28481b28500000081b26581b26481b26381b2a500000000000000000081b29b81b29a00000081b28681b28700000000000000000081b2a681b2a781b2a881b2a900000081b29981b29800000081b28881b28900000000000000000000000000000081b2aa81b2ab00000081b29781b29600000081b28a81b28b00000081b2ca81b2c981b2c800000081b2ac81b2ad00000081b29581b29400000081b28c81b28d81b2cb00000081b2c781b2c600000081b2ae81b2af00000081b29381b29200000081b28e81b2cc81b2cd00000081b2c581b2c400000081b2b081b2b100000081b29181b29081b28f00000081b2ce00000000000081b2c381b2c200000081b2b281b2b300000000000000000081b2d081b2cf00000000000000000081b2c181b2c000000081b2b481b2b581b2b681b2b781b2d100000081b2d581b2d681b2d700000081b2bf81b2be00000000000000000081b2b881b2d281b2d381b2d400000081b2d881b2d900000081b2bd81b2bc81b2bb81b2ba81b2b9, 0x29b27700000029b27329b27200000029b25629b25700000029b23b29b23a00000029b23629b27800000000000029b27129b27000000029b25829b25900000029b23929b23829b23729b27900000000000000000029b26f29b26e00000029b25a29b25b00000000000000000029b27a29b27b29b27c29b27d00000029b26d29b26c00000029b25c29b25d00000000000000000000000000000029b27e29b27f00000029b26b29b26a00000029b25e29b25f00000029b2a229b2a129b2a000000029b28029b28100000029b26929b26800000029b26029b261, 0x81022081021f81021e81021d81021c00000081020081020100000081020581020681020781022100000000000000000081021b81021a00000081020281020381020400000081020881022281022381022481022500000081021981021800000000000000000081020a81020900000000000000000081022681022700000081021781021681021500000081020b00000081024a81024981024800000081022881022900000000000081021400000081020c81020d81024b00000081024781024600000081022a81022b00000081021381021200000081020e81024c00000000000081024581024400000081022c81022d00000081021181021081020f81024d00000000000000000081024381024200000081022e81022f00000000000000000081024e81024f81025081025100000081024181024000000081023081023100000000000000000000000000000081025281025300000081023f81023e00000081023281023300000081027681027581027400000081025481025500000081023d81023c000000810234810235⟩
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 16384 in
-def periodic5_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 0)), patchGood periodic5 0 false false p.val q.val) := ⟨by decide +kernel⟩
+def qZ : PeriodicShape := ⟨12, 11, 0x81b2a300000081b29f81b29e00000081b28281b28300000081b26781b26600000081b26281b2a400000000000081b29d81b29c00000081b28481b28500000081b26581b26481b26381b2a500000000000000000081b29b81b29a00000081b28681b28700000000000000000081b2a681b2a781b2a881b2a900000081b29981b29800000081b28881b28900000000000000000000000000000081b2aa81b2ab00000081b29781b29600000081b28a81b28b00000081b2ca81b2c981b2c800000081b2ac81b2ad00000081b29581b29400000081b28c81b28d81b2cb00000081b2c781b2c600000081b2ae81b2af00000081b29381b29200000081b28e81b2cc81b2cd00000081b2c581b2c400000081b2b081b2b100000081b29181b29081b28f00000081b2ce00000000000081b2c381b2c200000081b2b281b2b300000000000000000081b2d081b2cf00000000000000000081b2c181b2c000000081b2b481b2b581b2b681b2b781b2d100000081b2d581b2d681b2d700000081b2bf81b2be00000000000000000081b2b881b2d281b2d381b2d400000081b2d881b2d900000081b2bd81b2bc81b2bb81b2ba81b2b9, 0x29b27700000029b27329b27200000029b25629b25700000029b23b29b23a00000029b23629b27800000000000029b27129b27000000029b25829b25900000029b23929b23829b23729b27900000000000000000029b26f29b26e00000029b25a29b25b00000000000000000029b27a29b27b29b27c29b27d00000029b26d29b26c00000029b25c29b25d00000000000000000000000000000029b27e29b27f00000029b26b29b26a00000029b25e29b25f00000029b2a229b2a129b2a000000029b28029b28100000029b26929b26800000029b26029b261, 0x81022081021f81021e81021d81021c00000081020081020100000081020581020681020781022100000000000000000081021b81021a00000081020281020381020400000081020881022281022381022481022500000081021981021800000000000000000081020a81020900000000000000000081022681022700000081021781021681021500000081020b00000081024a81024981024800000081022881022900000000000081021400000081020c81020d81024b00000081024781024600000081022a81022b00000081021381021200000081020e81024c00000000000081024581024400000081022c81022d00000081021181021081020f81024d00000000000000000081024381024200000081022e81022f00000000000000000081024e81024f81025081025100000081024181024000000081023081023100000000000000000000000000000081025281025300000081023f81023e00000081023281023300000081027681027581027400000081025481025500000081023d81023c000000810234810235⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 0)), patchGood periodic5 0 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic5_0_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        0)), qG        qZ        0 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 0)), patchGood periodic5 0 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic5_0_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        0)), qG        qZ        0 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 0)), patchGood periodic5 0 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic5_0_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        0)), qG        qZ        0 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 1)), patchGood periodic5 1 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic5_0_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        0)), qG        qZ        0 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 1)), patchGood periodic5 1 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic5_1_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        1)), qG        qZ        1 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 1)), patchGood periodic5 1 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic5_1_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        1)), qG        qZ        1 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 1)), patchGood periodic5 1 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic5_1_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        1)), qG        qZ        1 true false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 2)), patchGood periodic5 2 false false p.val q.val) := ⟨by decide +kernel⟩
+def periodic5_1_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        1)), qG        qZ        1 true true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 2)), patchGood periodic5 2 false true p.val q.val) := ⟨by decide +kernel⟩
+def periodic5_2_false_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        2)), qG        qZ        2 false false p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 2)), patchGood periodic5 2 true false p.val q.val) := ⟨by decide +kernel⟩
+def periodic5_2_false_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        2)), qG        qZ        2 false true p.val q.val) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (shapeWidth periodic5 2)), patchGood periodic5 2 true true p.val q.val) := ⟨by decide +kernel⟩
+def periodic5_2_true_false : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        2)), qG        qZ        2 true false p.val q.val) := ⟨by decide +kernel⟩
 
-theorem periodic5Good : allPatches periodic5 := by
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 16384 in
+def periodic5_2_true_true : PLift (∀ (p : Fin 12) (q : Fin (qE         qZ        2)), qG        qZ        2 true true p.val q.val) := ⟨by decide +kernel⟩
+
+theorem periodic5Good : zd         qZ        := by
   intro z left right
   fin_cases z <;> cases left <;> cases right
 
@@ -3776,69 +3776,69 @@ theorem periodic5Good : allPatches periodic5 := by
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5Top : PLift (shapeEntry periodic5 0 6 0 = some (217,44,0)) := ⟨by decide +kernel⟩
+def periodic5Top : PLift (qk         qZ        0 6 0 = some (217,44,0)) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def periodic5Zero : PLift (shapeEntry periodic5 2 5 ((periodic5.rightWidth:ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
+def periodic5Zero : PLift (qk         qZ        2 5 ((qZ.rightWidth       :ℤ)-1) = some (0,0,0)) := ⟨by decide +kernel⟩
 
 -- Six residue classes of Niu, Theorem 1.
 
 theorem periodic_lower_0 (k : ℕ) : 313+44*k ≤ a (42+6*k) := by
-  have h := periodic_lower periodic0 k (by decide) (by decide) periodic0Good
+  have h := zq             qe        k (by decide) (by decide) periodic0Good
     periodic0Zero.down 0 10 14 313 (by decide) periodic0Top.down
-  have hw : shapeSpan periodic0 k = 42+6*k := by
-    have ha : periodic0.leftWidth+6+periodic0.rightWidth = 42 := by decide
-    unfold shapeSpan
+  have hw : qg        qe        k = 42+6*k := by
+    have ha : qe.leftWidth       +6+qe.rightWidth        = 42 := by decide
+    unfold qg
     omega
   rwa [hw] at h
 
 theorem periodic_lower_1 (k : ℕ) : 364+44*k ≤ a (49+6*k) := by
-  have h := periodic_lower periodic1 k (by decide) (by decide) periodic1Good
+  have h := zq             qd        k (by decide) (by decide) periodic1Good
     periodic1Zero.down 2 11 12 364 (by decide) periodic1Top.down
-  have hw : shapeSpan periodic1 k = 49+6*k := by
-    have ha : periodic1.leftWidth+6+periodic1.rightWidth = 49 := by decide
-    unfold shapeSpan
+  have hw : qg        qd        k = 49+6*k := by
+    have ha : qd.leftWidth       +6+qd.rightWidth        = 49 := by decide
+    unfold qg
     omega
   rwa [hw] at h
 
 theorem periodic_lower_2 (k : ℕ) : 239+44*k ≤ a (32+6*k) := by
-  have h := periodic_lower periodic2 k (by decide) (by decide) periodic2Good
+  have h := zq             qc        k (by decide) (by decide) periodic2Good
     periodic2Zero.down 0 11 5 239 (by decide) periodic2Top.down
-  have hw : shapeSpan periodic2 k = 32+6*k := by
-    have ha : periodic2.leftWidth+6+periodic2.rightWidth = 32 := by decide
-    unfold shapeSpan
+  have hw : qg        qc        k = 32+6*k := by
+    have ha : qc.leftWidth       +6+qc.rightWidth        = 32 := by decide
+    unfold qg
     omega
   rwa [hw] at h
 
 theorem periodic_lower_3 (k : ℕ) : 247+44*k ≤ a (33+6*k) := by
-  have h := periodic_lower periodic3 k (by decide) (by decide) periodic3Good
+  have h := zq             qb        k (by decide) (by decide) periodic3Good
     periodic3Zero.down 0 11 6 247 (by decide) periodic3Top.down
-  have hw : shapeSpan periodic3 k = 33+6*k := by
-    have ha : periodic3.leftWidth+6+periodic3.rightWidth = 33 := by decide
-    unfold shapeSpan
+  have hw : qg        qb        k = 33+6*k := by
+    have ha : qb.leftWidth       +6+qb.rightWidth        = 33 := by decide
+    unfold qg
     omega
   rwa [hw] at h
 
 theorem periodic_lower_4 (k : ℕ) : 298+44*k ≤ a (40+6*k) := by
-  have h := periodic_lower periodic4 k (by decide) (by decide) periodic4Good
+  have h := zq             qa        k (by decide) (by decide) periodic4Good
     periodic4Zero.down 2 11 12 298 (by decide) periodic4Top.down
-  have hw : shapeSpan periodic4 k = 40+6*k := by
-    have ha : periodic4.leftWidth+6+periodic4.rightWidth = 40 := by decide
-    unfold shapeSpan
+  have hw : qg        qa        k = 40+6*k := by
+    have ha : qa.leftWidth       +6+qa.rightWidth        = 40 := by decide
+    unfold qg
     omega
   rwa [hw] at h
 
 theorem periodic_lower_5 (k : ℕ) : 218+44*k ≤ a (29+6*k) := by
-  have h := periodic_lower periodic5 k (by decide) (by decide) periodic5Good
+  have h := zq             qZ        k (by decide) (by decide) periodic5Good
     periodic5Zero.down 0 6 0 218 (by decide) periodic5Top.down
-  have hw : shapeSpan periodic5 k = 29+6*k := by
-    have ha : periodic5.leftWidth+6+periodic5.rightWidth = 29 := by decide
-    unfold shapeSpan
+  have hw : qg        qZ        k = 29+6*k := by
+    have ha : qZ.leftWidth       +6+qZ.rightWidth        = 29 := by decide
+    unfold qg
     omega
   rwa [hw] at h
 
-theorem prediction_le_a (n : ℕ) : prediction n ≤ a n := by
+theorem prediction_le_a (n : ℕ) : qY         n ≤ a n := by
   have hmod : n%6<6 := Nat.mod_lt _ (by decide)
   interval_cases hres : n%6
   · by_cases hn : n < 42
@@ -3853,9 +3853,9 @@ theorem prediction_le_a (n : ℕ) : prediction n ≤ a n := by
       · exact lower_36
     · let k := (n-42)/6
       have h : n=42+6*k := by dsimp [k]; omega
-      have hv : prediction n=313+44*k := by
-        unfold prediction
-        simp [show ¬n<13 by omega, hres, residueValues]
+      have hv : qY         n=313+44*k := by
+        unfold qY
+        simp [show ¬n<13 by omega, hres, zM]
         omega
       rw [hv,h]
       exact periodic_lower_0 k
@@ -3872,9 +3872,9 @@ theorem prediction_le_a (n : ℕ) : prediction n ≤ a n := by
       · exact lower_43
     · let k := (n-49)/6
       have h : n=49+6*k := by dsimp [k]; omega
-      have hv : prediction n=364+44*k := by
-        unfold prediction
-        simp [show ¬n<13 by omega, hres, residueValues]
+      have hv : qY         n=364+44*k := by
+        unfold qY
+        simp [show ¬n<13 by omega, hres, zM]
         omega
       rw [hv,h]
       exact periodic_lower_1 k
@@ -3888,9 +3888,9 @@ theorem prediction_le_a (n : ℕ) : prediction n ≤ a n := by
       · exact lower_26
     · let k := (n-32)/6
       have h : n=32+6*k := by dsimp [k]; omega
-      have hv : prediction n=239+44*k := by
-        unfold prediction
-        simp [show ¬n<13 by omega, hres, residueValues]
+      have hv : qY         n=239+44*k := by
+        unfold qY
+        simp [show ¬n<13 by omega, hres, zM]
         omega
       rw [hv,h]
       exact periodic_lower_2 k
@@ -3904,9 +3904,9 @@ theorem prediction_le_a (n : ℕ) : prediction n ≤ a n := by
       · exact lower_27
     · let k := (n-33)/6
       have h : n=33+6*k := by dsimp [k]; omega
-      have hv : prediction n=247+44*k := by
-        unfold prediction
-        simp [show ¬n<13 by omega, hres, residueValues]
+      have hv : qY         n=247+44*k := by
+        unfold qY
+        simp [show ¬n<13 by omega, hres, zM]
         omega
       rw [hv,h]
       exact periodic_lower_3 k
@@ -3921,9 +3921,9 @@ theorem prediction_le_a (n : ℕ) : prediction n ≤ a n := by
       · exact lower_34
     · let k := (n-40)/6
       have h : n=40+6*k := by dsimp [k]; omega
-      have hv : prediction n=298+44*k := by
-        unfold prediction
-        simp [show ¬n<13 by omega, hres, residueValues]
+      have hv : qY         n=298+44*k := by
+        unfold qY
+        simp [show ¬n<13 by omega, hres, zM]
         omega
       rw [hv,h]
       exact periodic_lower_4 k
@@ -3936,115 +3936,115 @@ theorem prediction_le_a (n : ℕ) : prediction n ≤ a n := by
       · exact lower_23
     · let k := (n-29)/6
       have h : n=29+6*k := by dsimp [k]; omega
-      have hv : prediction n=218+44*k := by
-        unfold prediction
-        simp [show ¬n<13 by omega, hres, residueValues]
+      have hv : qY         n=218+44*k := by
+        unfold qY
+        simp [show ¬n<13 by omega, hres, zM]
         omega
       rw [hv,h]
       exact periodic_lower_5 k
 
 
-def scoreField (x i : ℕ) : ℕ := x / 512^i % 512
+def qH (x i : ℕ) : ℕ := x / 512^i % 512
 
 theorem scoreField_succ (x i : ℕ) :
-    scoreField x (i+1) = scoreField (x/512) i := by
-  simp [scoreField, Nat.div_div_eq_div_mul, pow_succ']
+    qH         x (i+1) = qH         (x/512) i := by
+  simp [qH, Nat.div_div_eq_div_mul, pow_succ']
 
-theorem scoreField_lt (x i : ℕ) : scoreField x i < 512 :=
+theorem scoreField_lt (x i : ℕ) : qH x i < 512 :=
   Nat.mod_lt _ (by decide)
 
 theorem scoreField_add (a b : ℕ)
-    (h : ∀ i, scoreField a i + scoreField b i < 512) (i : ℕ) :
-    scoreField (a+b) i = scoreField a i + scoreField b i := by
+    (h : ∀ i, qH a i + qH b i < 512) (i : ℕ) :
+    qH         (a+b) i = qH         a i + qH         b i := by
   induction i generalizing a b with
   | zero =>
     have h₀ := h 0
-    simp only [scoreField, pow_zero, Nat.div_one] at h₀ ⊢
+    simp only [qH, pow_zero, Nat.div_one] at h₀ ⊢
     omega
   | succ i ih =>
     simp only [scoreField_succ]
     have h₀ := h 0
-    simp only [scoreField, pow_zero, Nat.div_one] at h₀
+    simp only [qH, pow_zero, Nat.div_one] at h₀
     rw [show (a+b)/512 = a/512+b/512 by omega]
     apply ih
     intro j
     simpa only [scoreField_succ] using h (j+1)
 
-theorem scoreField_scale (k a : ℕ) (h : ∀ i, k * scoreField a i < 512) (i : ℕ) :
-    scoreField (k*a) i = k * scoreField a i := by
+theorem zp (k a : ℕ) (h : ∀ i, k * qH a i < 512) (i : ℕ) :
+    qH         (k*a) i = k * qH         a i := by
   induction k generalizing i with
-  | zero => simp [scoreField]
+  | zero => simp [qH]
   | succ k ih =>
     rw [Nat.succ_mul]
-    have hh (j : ℕ) : k * scoreField a j < 512 := by
+    have hh (j : ℕ) : k * qH         a j < 512 := by
       have h₀ := h j
       rw [Nat.succ_mul] at h₀
       omega
     rw [scoreField_add _ _ (fun j => by rw [ih hh j]; simpa only [Nat.succ_mul] using h j),
       ih hh i, Nat.succ_mul]
 
-theorem scoreField_bits (x i bit : ℕ) :
-    (scoreField x i).testBit bit = (x.testBit (bit+9*i) && decide (bit < 9)) := by
-  unfold scoreField
+theorem zS (x i bit : ℕ) :
+    (qH         x i).testBit bit = (x.testBit (bit+9*i) && decide (bit < 9)) := by
+  unfold qH
   rw [show (512 : ℕ) = 2^9 by decide, ← pow_mul, Nat.testBit_mod_two_pow,
     Nat.testBit_div_two_pow, Bool.and_comm]
 
-theorem scoreField_and (x y i : ℕ) :
-    scoreField (x &&& y) i = scoreField x i &&& scoreField y i := by
+theorem zP (x y i : ℕ) :
+    qH         (x &&& y) i = qH         x i &&& qH         y i := by
   apply Nat.eq_of_testBit_eq
   intro j
-  by_cases h : j < 9 <;> simp [scoreField_bits, Nat.testBit_land, h]
+  by_cases h : j < 9 <;> simp [zS, Nat.testBit_land, h]
 
 theorem scoreField_xor (x y i : ℕ) :
-    scoreField (x ^^^ y) i = scoreField x i ^^^ scoreField y i := by
+    qH         (x ^^^ y) i = qH         x i ^^^ qH         y i := by
   apply Nat.eq_of_testBit_eq
   intro j
-  by_cases h : j < 9 <;> simp [scoreField_bits, Nat.testBit_xor, h]
+  by_cases h : j < 9 <;> simp [zS, Nat.testBit_xor, h]
 
 theorem scoreField_or (x y i : ℕ) :
-    scoreField (x ||| y) i = scoreField x i ||| scoreField y i := by
+    qH         (x ||| y) i = qH         x i ||| qH         y i := by
   apply Nat.eq_of_testBit_eq
   intro j
-  by_cases h : j < 9 <;> simp [scoreField_bits, Nat.testBit_lor, h]
+  by_cases h : j < 9 <;> simp [zS, Nat.testBit_lor, h]
 
 theorem scoreField_shr (x d i : ℕ) :
-    scoreField (x >>> (9*d)) i = scoreField x (i+d) := by
+    qH         (x >>> (9*d)) i = qH         x (i+d) := by
   apply Nat.eq_of_testBit_eq
   intro j
-  simp only [scoreField_bits, Nat.testBit_shiftRight]
+  simp only [zS, Nat.testBit_shiftRight]
   rw [show 9*d + (j + 9*i) = j + 9*(i+d) by omega]
 
 theorem scoreField_shl (x d i : ℕ) :
-    scoreField (x <<< (9*d)) i = if i < d then 0 else scoreField x (i-d) := by
+    qH         (x <<< (9*d)) i = if i < d then 0 else qH         x (i-d) := by
   apply Nat.eq_of_testBit_eq
   intro j
   by_cases h : j < 9
   · by_cases h₀ : i < d
     · have h₁ : j + 9*i < 9*d := by omega
-      simp [scoreField_bits, Nat.testBit_shiftLeft, h, h₀, show ¬9*d ≤ j+9*i by omega]
+      simp [zS             , Nat.testBit_shiftLeft, h, h₀, show ¬9*d ≤ j+9*i by omega]
     · have h₁ : 9*d ≤ j + 9*i := by omega
-      simp [scoreField_bits, Nat.testBit_shiftLeft, h₀, h, h₁,
+      simp [zS, Nat.testBit_shiftLeft, h₀, h, h₁,
         show j + 9*i - 9*d = j + 9*(i-d) by omega]
-  · by_cases hi : i < d <;> simp [scoreField_bits, h, hi]
+  · by_cases hi : i < d <;> simp [zS, h, hi]
 
 def fieldShift (x : ℕ) (d : ℤ) : ℕ :=
   if 0 ≤ d then x >>> (9*d.natAbs) else x <<< (9*d.natAbs)
 
 theorem scoreField_shift (x i j : ℕ) (d : ℤ) (h : (j : ℤ) = i+d) :
-    scoreField (fieldShift x d) i = scoreField x j := by
+    qH         (fieldShift x d) i = qH         x j := by
   unfold fieldShift
   split
   · rw [scoreField_shr, show i+d.natAbs = j by omega]
   · rw [scoreField_shl, if_neg (by omega), show i-d.natAbs = j by omega]
 
 theorem scoreField_zero_above {x i w : ℕ} (hx : x < 512^w) (hi : w ≤ i) :
-    scoreField x i = 0 := by
-  unfold scoreField
+    qH         x i = 0 := by
+  unfold qH
   rw [Nat.div_eq_of_lt (hx.trans_le (Nat.pow_le_pow_right (by decide) hi)), Nat.zero_mod]
 
 theorem scoreField_concat {lo hi width : ℕ} (h : lo < 512^width) (i : ℕ) :
-    scoreField (lo + 512^width * hi) i =
-      if i < width then scoreField lo i else scoreField hi (i-width) := by
+    qH (lo + 512^width * hi) i =
+      if i < width then qH         lo i else qH         hi (i-width) := by
   have he : 512^width * hi = hi <<< (9*width) := by
     rw [Nat.shiftLeft_eq, pow_mul, Nat.mul_comm]
     rfl
@@ -4061,26 +4061,26 @@ theorem scoreField_concat {lo hi width : ℕ} (h : lo < 512^width) (i : ℕ) :
     · rename_i hneg
       simpa [scoreField_zero_above h (by omega : width ≤ j)] using scoreField_lt hi (j-width)
 
-def packedBlocks (val width copies : ℕ) : ℕ :=
+def zW (val width copies : ℕ) : ℕ :=
   val * ((512^(width*copies)-1)/(512^width-1))
 
 theorem packedBlocks_succ (val width n : ℕ) (hw : 0 < width) :
-    packedBlocks val width (n+1) = val + 512^width * packedBlocks val width n := by
+    zW           val width (n+1) = val + 512^width * zW           val width n := by
   have hp : 2 ≤ 512^width := by
     have : 512^1 ≤ 512^width := Nat.pow_le_pow_right (by decide) hw
     norm_num at this
     omega
-  unfold packedBlocks
+  unfold zW
   simp_rw [pow_mul, ← Nat.geomSum_eq hp]
   rw [Finset.sum_range_succ', pow_zero]
   simp_rw [pow_succ', ← Finset.mul_sum]
   ring
 
 theorem scoreField_block {val width : ℕ} (hw : 0 < width) (hv : val < 512^width) (n i : ℕ) :
-    scoreField (packedBlocks val width n) i =
-      if i < width*n then scoreField val (i%width) else 0 := by
+    qH (zW val width n) i =
+      if i < width*n then qH         val (i%width) else 0 := by
   induction n generalizing i with
-  | zero => simp [packedBlocks, scoreField]
+  | zero => simp [zW, qH]
   | succ n ih =>
     rw [packedBlocks_succ _ _ _ hw, scoreField_concat hv]
     by_cases hi : i < width
@@ -4097,42 +4097,42 @@ theorem scoreField_block {val width : ℕ} (hw : 0 < width) (hv : val < 512^widt
         exact h.symm
       simp only [hiff, he]
 
-def repeatedFields (val n : ℕ) : ℕ := packedBlocks val 1 n
+def zD (val n : ℕ) : ℕ := zW val 1 n
 
 theorem scoreField_repeat (val : ℕ) (hv : val < 512) (n i : ℕ) :
-    scoreField (repeatedFields val n) i = if i < n then val else 0 := by
-  rw [repeatedFields, scoreField_block (by decide) (by simpa using hv)]
-  simp [scoreField, Nat.mod_one, Nat.mod_eq_of_lt hv]
+    qH         (zD             val n) i = if i < n then val else 0 := by
+  rw [zD            , scoreField_block (by decide) (by simpa using hv)]
+  simp [qH, Nat.mod_one, Nat.mod_eq_of_lt hv]
 
-def packedUnits : ℕ := eval% (repeatedFields 1 (3^12))
+def zF : ℕ := eval% (zD 1 (3^12))
 
 set_option maxHeartbeats 0 in
-def packedUnitsCorrect : PLift (packedUnits = repeatedFields 1 (3^12)) := ⟨by decide +kernel⟩
+def packedUnitsCorrect : PLift (zF          = zD             1 (3^12)) := ⟨by decide +kernel⟩
 
-theorem scoreField_units (i : ℕ) :
-    scoreField packedUnits i = if i < 3^12 then 1 else 0 :=
+theorem qv (i : ℕ) :
+    qH zF i = if i < 3^12 then 1 else 0 :=
   packedUnitsCorrect.down.symm ▸ scoreField_repeat 1 (by decide) _ _
 
-def lowerFields : ℕ := eval% (repeatedFields 127 (3^12))
+def qw : ℕ := eval% (zD 127 (3^12))
 
 set_option maxHeartbeats 0 in
-def lowerFieldsCorrect : PLift (lowerFields = repeatedFields 127 (3^12)) := ⟨by decide +kernel⟩
+def lowerFieldsCorrect : PLift (qw          = zD             127 (3^12)) := ⟨by decide +kernel⟩
 
-theorem scoreField_lower (i : ℕ) :
-    scoreField lowerFields i = if i < 3^12 then 127 else 0 :=
+theorem zE (i : ℕ) :
+    qH qw i = if i < 3^12 then 127 else 0 :=
   lowerFieldsCorrect.down.symm ▸ scoreField_repeat 127 (by decide) _ _
 
-theorem scoreField_masked_le (x i : ℕ) :
-    scoreField (x &&& lowerFields) i ≤ 127 := by
-  rw [scoreField_and, scoreField_lower]
+theorem zi (x i : ℕ) :
+    qH         (x &&& qw         ) i ≤ 127 := by
+  rw [zP, zE]
   split
   · exact Nat.and_le_right
   · simp
 
 def packedCompareValue (a b : ℕ) (d c : ℤ) : ℕ :=
-  let x := a &&& lowerFields
-  let y := fieldShift b d &&& lowerFields
-  x + (lowerFields ^^^ y) + (129-c).toNat * packedUnits
+  let x := a &&& qw
+  let y := fieldShift b d &&& qw
+  x + (qw ^^^ y) + (129-c).toNat * zF
 
 theorem xor127_eq (x : ℕ) (h : x ≤ 127) : 127 ^^^ x = 127 - x := by
   have tool : ∀ j : Fin 128, 127 ^^^ j.val = 127 - j.val := by decide +kernel
@@ -4140,36 +4140,36 @@ theorem xor127_eq (x : ℕ) (h : x ≤ 127) : 127 ^^^ x = 127 - x := by
 
 theorem scoreField_compare (a b i : ℕ) (d c : ℤ) (hc : -30 ≤ c ∧ c ≤ 30)
     (hi : i < 3^12) :
-    scoreField (packedCompareValue a b d c) i =
-      scoreField (a &&& lowerFields) i +
-      (127 - scoreField (fieldShift b d &&& lowerFields) i) + (129-c).toNat := by
-  have hu (j : ℕ) : scoreField packedUnits j ≤ 1 := by
-    rw [scoreField_units]; split <;> omega
-  have hx := scoreField_masked_le a
-  have hy := scoreField_masked_le (fieldShift b d)
-  have hl (j : ℕ) : scoreField (lowerFields ^^^ (fieldShift b d &&& lowerFields)) j ≤ 127 := by
-    rw [scoreField_xor, scoreField_lower]
+    qH (packedCompareValue a b d c) i =
+      qH (a &&& qw) i +
+      (127 - qH         (fieldShift b d &&& qw         ) i) + (129-c).toNat := by
+  have hu (j : ℕ) : qH         zF          j ≤ 1 := by
+    rw [qv]; split <;> omega
+  have hx := zi a
+  have hy := zi (fieldShift b d)
+  have hl (j : ℕ) : qH         (qw          ^^^ (fieldShift b d &&& qw         )) j ≤ 127 := by
+    rw [scoreField_xor, zE]
     split
     · rw [xor127_eq _ (hy j)]
       omega
-    · have he : scoreField (fieldShift b d &&& lowerFields) j = 0 := by
-        rw [scoreField_and, scoreField_lower, if_neg ‹_›]
+    · have he : qH         (fieldShift b d &&& qw         ) j = 0 := by
+        rw [zP, zE, if_neg ‹_›]
         simp
       simp [he]
-  have hs (j : ℕ) : scoreField ((129-c).toNat * packedUnits) j ≤ 159 := by
-    rw [scoreField_scale]
+  have hs (j : ℕ) : qH         ((129-c).toNat * zF         ) j ≤ 159 := by
+    rw [zp]
     · have ht : (129-c).toNat ≤ 159 := by omega
       have := Nat.mul_le_mul_left (129-c).toNat (hu j)
       simpa using this.trans (by simpa using ht)
     · intro k
-      rw [scoreField_units]
+      rw [qv]
       split <;> simp <;> omega
   unfold packedCompareValue
-  rw [scoreField_add, scoreField_add, scoreField_xor, scoreField_lower, if_pos hi,
-    xor127_eq _ (hy i), scoreField_scale, scoreField_units, if_pos hi, Nat.mul_one]
+  rw [scoreField_add, scoreField_add, scoreField_xor, zE, if_pos hi,
+    xor127_eq _ (hy i), zp, qv, if_pos hi, Nat.mul_one]
   · intro j
     have := hu j
-    rw [scoreField_units] at *
+    rw [qv] at *
     split <;> simp <;> omega
   · intro j
     have := hx j
@@ -4183,58 +4183,58 @@ theorem scoreField_compare (a b i : ℕ) (d c : ℤ) (hc : -30 ≤ c ∧ c ≤ 3
     omega
 
 def packedCheck (a b mask : ℕ) (d c : ℤ) : Bool :=
-  let choose := mask &&& (256*packedUnits)
+  let choose := mask &&& (256*zF)
   ((packedCompareValue a b d c) &&& choose)==choose
 
-def packedScore (x i : ℕ) : ℤ :=
-  (scoreField (x &&& lowerFields) i : ℤ) - 64
+def qR (x i : ℕ) : ℤ :=
+  (qH (x &&& qw) i : ℤ) - 64
 
 theorem shift_lowerField (b i j : ℕ) (d : ℤ) (h : (j : ℤ) = i+d)
     (hi : i < 3^12) (hj : j < 3^12) :
-    scoreField (fieldShift b d &&& lowerFields) i =
-      scoreField (b &&& lowerFields) j := by
-  rw [scoreField_and, scoreField_and, scoreField_shift _ _ _ _ h,
-    scoreField_lower, scoreField_lower, if_pos hi, if_pos hj]
+    qH (fieldShift b d &&& qw) i =
+      qH         (b &&& qw         ) j := by
+  rw [zP, zP, scoreField_shift _ _ _ _ h,
+    zE, zE, if_pos hi, if_pos hj]
 
 theorem packedCheck_sound {a b mask i j : ℕ} {d c : ℤ}
     (h : packedCheck a b mask d c = true) (hc : -30 ≤ c ∧ c ≤ 30)
     (hi : i < 3^12) (hj : j < 3^12) (hd : (j : ℤ) = i+d)
-    (hm : scoreField mask i = 511) :
-    packedScore b j + c ≤ packedScore a i := by
-  have hguard : scoreField (256*packedUnits) i = 256 := by
-    rw [scoreField_scale _ _ (fun j => by rw [scoreField_units]; split <;> decide),
-      scoreField_units, if_pos hi]
+    (hm : qH mask i = 511) :
+    qR          b j + c ≤ qR          a i := by
+  have hguard : qH         (256*zF         ) i = 256 := by
+    rw [zp               _ _ (fun j => by rw [qv]; split <;> decide),
+      qv, if_pos hi]
   unfold packedCheck at h
-  have he := congrArg (fun x : ℕ => scoreField x i) (beq_iff_eq.mp h)
-  simp only [scoreField_and, hm, hguard] at he
+  have he := congrArg (fun x : ℕ => qH x i) (beq_iff_eq.mp h)
+  simp only [zP, hm, hguard] at he
   have hm' : (511 &&& 256 : ℕ) = 256 := by decide
   rw [hm', scoreField_compare _ _ _ _ _ hc hi, shift_lowerField _ _ _ _ hd hi hj] at he
-  have ha := scoreField_masked_le a i
-  have hb := scoreField_masked_le b j
+  have ha := zi a i
+  have hb := zi b j
   have hnum : ∀ u : Fin 512, u.val &&& 256 = 256 → 256 ≤ u.val := by decide +kernel
-  have ht : scoreField (a &&& lowerFields) i +
-        (127-scoreField (b &&& lowerFields) j) + (129-c).toNat < 512 := by omega
+  have ht : qH (a &&& qw) i +
+        (127-qH         (b &&& qw         ) j) + (129-c).toNat < 512 := by omega
   have hge := hnum ⟨_, ht⟩ he
   simp only [Fin.val_mk] at hge
-  unfold packedScore
+  unfold qR
   omega
 
 
-def radixDigit (s row : ℕ) : ℕ := s / 3^row % 3
+def zT (s row : ℕ) : ℕ := s / 3^row % 3
 
 def digitFields (row d : ℕ) : ℕ :=
   let w := 3^row
-  packedBlocks ((repeatedFields 511 w) <<< (9*(w*d))) (w*3) (3^(11-row))
+  zW ((zD 511 w) <<< (9*(w*d))) (w*3) (3^(11-row))
 
-theorem repeatedFull (w : ℕ) : repeatedFields 511 w = 512^w-1 := by
-  unfold repeatedFields packedBlocks
+theorem repeatedFull (w : ℕ) : zD             511 w = 512^w-1 := by
+  unfold zD zW
   simp only [pow_one, one_mul]
   change 511*((512^w-1)/511) = _
   rw [Nat.mul_comm, Nat.div_mul_cancel]
   exact Nat.sub_one_dvd_pow_sub_one 512 w
 
 theorem digitFields_hit {row d i : ℕ} (hr : row < 12) (hi : i < 3^12)
-    (hj : radixDigit i row = d) : scoreField (digitFields row d) i = 511 := by
+    (hj : zT         i row = d) : qH         (digitFields row d) i = 511 := by
   let w := 3^row
   have hw : 0 < w := by dsimp [w]; positivity
   have hd : d < 3 := hj ▸ Nat.mod_lt _ (by decide)
@@ -4247,7 +4247,7 @@ theorem digitFields_hit {row d i : ℕ} (hr : row < 12) (hi : i < 3^12)
   have hou : i % (w*3) - w*d < w := by
     have hlt := Nat.mod_lt (i%(w*3)) hw
     omega
-  have hs : (repeatedFields 511 w <<< (9*(w*d))) < 512^(w*3) := by
+  have hs : (zD             511 w <<< (9*(w*d))) < 512^(w*3) := by
     rw [Nat.shiftLeft_eq, repeatedFull, show (2:ℕ)^(9*(w*d)) = 512^(w*d) by
       rw [pow_mul]; rfl]
     have hn : 512^w - 1 < 512^w := Nat.sub_lt (by positivity) (by decide)
@@ -4261,7 +4261,7 @@ theorem digitFields_hit {row d i : ℕ} (hr : row < 12) (hi : i < 3^12)
     rw [show row+1+(11-row) = 12 by omega]
     decide
   unfold digitFields
-  change scoreField (packedBlocks (_ <<< (9*(w*d))) (w*3) (3^(11-row))) i = 511
+  change qH (zW (_ <<< (9*(w*d))) (w*3) (3^(11-row))) i = 511
   rw [scoreField_block (by positivity) hs, hsize, if_pos hi, scoreField_shl, if_neg (by omega),
     scoreField_repeat 511 (by decide), if_pos hou]
 
@@ -4269,44 +4269,44 @@ theorem digitFields_hit {row d i : ℕ} (hr : row < 12) (hi : i < 3^12)
 def digitFieldsTable : List (List ℕ) := eval%
   ((List.range 12).map fun row => [digitFields row 0,digitFields row 1,digitFields row 2])
 
-def cachedDigitFields (row d : ℕ) : ℕ := ((digitFieldsTable[row]?).getD [])[d]?.getD 0
+def zR (row d : ℕ) : ℕ := ((digitFieldsTable[row]?).getD [])[d]?.getD 0
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
 def digitFieldsTableCorrect : PLift (∀ (r : Fin 12) (d : Fin 3),
-    cachedDigitFields r.val d.val = digitFields r.val d.val) := ⟨by decide +kernel⟩
+    zR                r.val d.val = digitFields r.val d.val) := ⟨by decide +kernel⟩
 
 theorem cachedDigitFields_hit {row d i : ℕ} (hr : row < 12) (hi : i < 3^12)
-    (hj : radixDigit i row = d) : scoreField (cachedDigitFields row d) i = 511 := by
+    (hj : zT         i row = d) : qH         (zR                row d) i = 511 := by
   have hd : d < 3 := hj ▸ Nat.mod_lt _ (by decide)
   rw [digitFieldsTableCorrect.down ⟨row,hr⟩ ⟨d,hd⟩]
   exact digitFields_hit hr hi hj
 
 
-abbrev CapFrame := ℕ × ℕ × ℕ × ℕ
+abbrev qC := ℕ × ℕ × ℕ × ℕ
 
-def frameGet (v : CapFrame) (w high : Bool) : ℕ :=
+def frameGet (v : qC) (w high : Bool) : ℕ :=
   if high then if w then v.2.2.2 else v.2.2.1 else if w then v.2.1 else v.1
 
-def frameOf (f : Bool → Bool → ℕ) : CapFrame :=
+def frameOf (f : Bool → Bool → ℕ) : qC :=
   (f false false, f true false, f false true, f true true)
 
-def frameMerge (f : ℕ → ℕ → ℕ) (x y : CapFrame) : CapFrame :=
+def frameMerge (f : ℕ → ℕ → ℕ) (x y : qC) : qC :=
   frameOf fun w h => f (frameGet x w h) (frameGet y w h)
 
-def precedingRow (row : Fin 12) : ℕ := (row.val+11)%12
+def qP (row : Fin 12) : ℕ := (row.val+11)%12
 
-def capCharge (penalty : ℤ) (row : Fin 12) (bit : Bool) (links : ℕ) : ℤ :=
+def zg (penalty : ℤ) (row : Fin 12) (bit : Bool) (links : ℕ) : ℤ :=
   3*(bitNat bit : ℤ) + penalty*((links : ℤ) - (bitNat bit : ℤ)) -
     (if row.val = 11 then 22 else 0)
 
 def localCaseMask (row : Fin 12) (l up : Fin 4) : ℕ :=
-  cachedDigitFields row.val l.val &&&
-    cachedDigitFields (precedingRow row) (capSlot up).val
+  zR row.val l.val &&&
+    zR (qP row) (capSlot up).val
 
 def localDelta (row : Fin 12) (l up : Fin 4) (out : LocalOutcome) : ℤ :=
   ((capSlot out.current).val - (l.val : ℤ)) * (3:ℤ)^row.val +
-    ((capSlot out.retainedAbove).val - ((capSlot up).val : ℤ)) * (3:ℤ)^(precedingRow row)
+    ((capSlot out.retainedAbove).val - ((capSlot up).val : ℤ)) * (3:ℤ)^(qP row)
 
 structure CapRule where
   left : Fin 4
@@ -4344,59 +4344,59 @@ theorem mem_capRules {r : Fin 12} {l a : Fin 4} {w b : Bool} {o : LocalOutcome}
   apply List.mem_filterMap.mpr
   exact ⟨b, by cases b <;> simp, by simp [ho]⟩
 
-def CapRule.source (q : CapRule) (f : CapFrame) : ℕ :=
+def CapRule.source (q : CapRule) (f : qC) : ℕ :=
   frameGet f q.west (q.above == 3)
 
-def CapRule.target (q : CapRule) (f : CapFrame) : ℕ :=
+def CapRule.target (q : CapRule) (f : qC) : ℕ :=
   frameGet f q.out.priorWest (q.out.current == 3)
 
-def checkCapRow (penalty : ℤ) (row : Fin 12) (src tgt : CapFrame) : Bool :=
+def qB (penalty : ℤ) (row : Fin 12) (src tgt : qC) : Bool :=
   (capRules row).all fun q =>
     packedCheck (q.source src) (q.target tgt) (localCaseMask row q.left q.above)
-      (localDelta row q.left q.above q.out) (capCharge penalty row q.bit q.out.links)
+      (localDelta row q.left q.above q.out) (zg penalty row q.bit q.out.links)
 
 theorem checkedCapRule {penalty : ℤ} {r : Fin 12} {l a : Fin 4} {w b : Bool} {o : LocalOutcome}
-    {src tgt : CapFrame} {i j : ℕ}
-    (h : checkCapRow penalty r src tgt = true) (hl : l.val ≤ 2)
+    {src tgt : qC} {i j : ℕ}
+    (h : qB penalty r src tgt = true) (hl : l.val ≤ 2)
     (ha : r.val = 0 → a.val ≤ 2) (ho : lagRule r l a w b = some o)
-    (hc : -30 ≤ capCharge penalty r b o.links ∧ capCharge penalty r b o.links ≤ 30)
+    (hc : -30 ≤ zg penalty r b o.links ∧ zg penalty r b o.links ≤ 30)
     (hi : i < 3^12) (hj : j < 3^12) (hd : (j : ℤ) = i + localDelta r l a o)
-    (hleft : radixDigit i r.val = l.val)
-    (hup : radixDigit i (precedingRow r) = (capSlot a).val) :
-    packedScore (frameGet tgt o.priorWest (o.current == 3)) j + capCharge penalty r b o.links ≤
-      packedScore (frameGet src w (a == 3)) i := by
+    (hleft : zT i r.val = l.val)
+    (hup : zT i (qP r) = (capSlot a).val) :
+    qR (frameGet tgt o.priorWest (o.current == 3)) j + zg penalty r b o.links ≤
+      qR          (frameGet src w (a == 3)) i := by
   have ht := List.all_eq_true.mp h _ (mem_capRules hl ha ho)
   apply packedCheck_sound ht hc hi hj hd
-  change scoreField (cachedDigitFields r.val l.val &&& cachedDigitFields (precedingRow r) (capSlot a).val) i = 511
-  have hrow : precedingRow r < 12 := Nat.mod_lt _ (by decide)
-  rw [scoreField_and, cachedDigitFields_hit r.isLt hi hleft, cachedDigitFields_hit hrow hi hup]
+  change qH (zR r.val l.val &&& zR (qP r) (capSlot a).val) i = 511
+  have hrow : qP           r < 12 := Nat.mod_lt _ (by decide)
+  rw [zP, cachedDigitFields_hit r.isLt hi hleft, cachedDigitFields_hit hrow hi hup]
   decide
 
-def emptyFrame : CapFrame :=
-  frameOf fun _ _ => 64*packedUnits
+def emptyFrame : qC :=
+  frameOf fun _ _ => 64*zF
 
 def fieldwiseMax (a b : ℕ) : ℕ :=
-  let mask := (((b + 256*packedUnits - a) &&& (256*packedUnits)) >>> 8)*511
+  let mask := (((b + 256*zF - a) &&& (256*zF)) >>> 8)*511
   a ^^^ ((a ^^^ b) &&& mask)
 
-def capBack (penalty : ℤ) (row : Fin 12) (target : CapFrame) : CapFrame :=
+def capBack (penalty : ℤ) (row : Fin 12) (target : qC) : qC :=
   let rules := capRules row
   frameOf fun w high =>
     rules.foldl (fun value q =>
       if q.west == w && (q.above == 3) == high then
         let mask := localCaseMask row q.left q.above
-        let weight := capCharge penalty row q.bit q.out.links
+        let weight := zg penalty row q.bit q.out.links
         let adjusted := fieldShift (q.target target) (localDelta row q.left q.above q.out) &&& mask
-        let chosen := mask &&& packedUnits
+        let chosen := mask &&& zF
         fieldwiseMax value (adjusted + weight.toNat*chosen - (-weight).toNat*chosen)
       else value) 0
 
-def capBackColumn (penalty : ℤ) (target : CapFrame) : CapFrame :=
+def capBackColumn (penalty : ℤ) (target : qC) : qC :=
   (List.finRange 12).foldr (capBack penalty) target
 
-abbrev PhaseSeeds := CapFrame × CapFrame × CapFrame × CapFrame × CapFrame × CapFrame
+abbrev PhaseSeeds := qC × qC × qC × qC × qC × qC
 
-def absorbPhase (seed : PhaseSeeds) (p : ℕ) (next : CapFrame) : PhaseSeeds :=
+def absorbPhase (seed : PhaseSeeds) (p : ℕ) (next : qC) : PhaseSeeds :=
   (if p=0 then frameMerge fieldwiseMax seed.1 next else seed.1,
    if p=1 then frameMerge fieldwiseMax seed.2.1 next else seed.2.1,
    if p=2 then frameMerge fieldwiseMax seed.2.2.1 next else seed.2.2.1,
@@ -4404,23 +4404,23 @@ def absorbPhase (seed : PhaseSeeds) (p : ℕ) (next : CapFrame) : PhaseSeeds :=
    if p=4 then frameMerge fieldwiseMax seed.2.2.2.2.1 next else seed.2.2.2.2.1,
    if p=5 then frameMerge fieldwiseMax seed.2.2.2.2.2 next else seed.2.2.2.2.2)
 
-def generatePhases : ℕ → ℕ → CapFrame → PhaseSeeds → PhaseSeeds
+def generatePhases : ℕ → ℕ → qC → PhaseSeeds → PhaseSeeds
   | 0, _, _, found => found
   | k+1, d, previous, found =>
     let next := capBackColumn 7 previous
     generatePhases k (d+1) next (absorbPhase found (d%6) next)
 
 def seedPhases : PhaseSeeds :=
-  let z : CapFrame := (0,0,0,0)
+  let z : qC := (0,0,0,0)
   generatePhases 36 1 emptyFrame (emptyFrame,z,z,z,z,z)
 
 
-def radixCode (f : ℕ → ℕ) (n : ℕ) : ℕ :=
+def zf (f : ℕ → ℕ) (n : ℕ) : ℕ :=
   ∑ i ∈ Finset.range n, f i * 3^i
 
 theorem radixCode_succ (f : ℕ → ℕ) (n : ℕ) :
-    radixCode f (n+1) = f 0 + 3 * radixCode (fun i => f (i+1)) n := by
-  unfold radixCode
+    zf        f (n+1) = f 0 + 3 * zf        (fun i => f (i+1)) n := by
+  unfold zf
   rw [Finset.sum_range_succ', Finset.mul_sum]
   simp only [pow_zero, mul_one, pow_succ']
   rw [add_comm]
@@ -4430,9 +4430,9 @@ theorem radixCode_succ (f : ℕ → ℕ) (n : ℕ) :
   ring
 
 theorem radixCode_lt_pow (f : ℕ → ℕ) (n : ℕ) (h : ∀ j, f j < 3) :
-    radixCode f n < 3^n := by
+    zf        f n < 3^n := by
   induction n generalizing f with
-  | zero => simp [radixCode]
+  | zero => simp [zf]
   | succ n ih =>
     rw [radixCode_succ, pow_succ']
     have := ih (fun i => f (i+1)) (fun i => h (i+1))
@@ -4440,7 +4440,7 @@ theorem radixCode_lt_pow (f : ℕ → ℕ) (n : ℕ) (h : ∀ j, f j < 3) :
     omega
 
 theorem radixDigit_radixCode (f : ℕ → ℕ) (n row : ℕ) (hr : row < n)
-    (h : ∀ j, f j < 3) : radixDigit (radixCode f n) row = f row := by
+    (h : ∀ j, f j < 3) : zT         (zf        f n) row = f row := by
   induction n generalizing f row with
   | zero => omega
   | succ n ih =>
@@ -4448,207 +4448,207 @@ theorem radixDigit_radixCode (f : ℕ → ℕ) (n row : ℕ) (hr : row < n)
     cases row with
     | zero =>
       have h₀ := h 0
-      unfold radixDigit
+      unfold zT
       norm_num
       omega
     | succ row =>
-      unfold radixDigit
+      unfold zT
       rw [pow_succ', ← Nat.div_div_eq_div_mul]
-      have hdiv : (f 0 + 3*radixCode (fun i => f (i+1)) n)/3 =
-          radixCode (fun i => f (i+1)) n := by
+      have hdiv : (f 0 + 3*zf (fun i => f (i+1)) n)/3 =
+          zf        (fun i => f (i+1)) n := by
         have h₀ := h 0
         omega
       rw [hdiv]
       exact ih _ _ (by omega) (fun i => h (i+1))
 
-def physicalIndex (r : Fin 12) (p : ℕ) : ℕ := 2+(p+13-r.val)%12
+def qQ (r : Fin 12) (p : ℕ) : ℕ := 2+(p+13-r.val)%12
 
-theorem physicalIndex_slot (board : GridOccupancy) (r : Fin 12) (c : ℤ)
+theorem qp (board : qF) (r : Fin 12) (c : ℤ)
     (p : ℕ) (hp : p < 12) :
-    sweepDigits board r c (physicalIndex r p) = sweepSlot board r c p := by
-  have hh : (r.val + physicalIndex r p + 9) % 12 = p := by
-    unfold physicalIndex
+    qJ          board r c (qQ            r p) = qi        board r c p := by
+  have hh : (r.val + qQ            r p + 9) % 12 = p := by
+    unfold qQ
     have := r.isLt
     omega
-  have ha : 2 ≤ physicalIndex r p := by unfold physicalIndex; omega
-  have hb : physicalIndex r p < 14 := by unfold physicalIndex; omega
-  simp [sweepDigits, show physicalIndex r p ≠ 0 by omega, show physicalIndex r p ≠ 1 by omega, hb, hh]
+  have ha : 2 ≤ qQ            r p := by unfold qQ; omega
+  have hb : qQ            r p < 14 := by unfold qQ; omega
+  simp [qJ         , show qQ            r p ≠ 0 by omega, show qQ            r p ≠ 1 by omega, hb, hh]
 
-theorem physicalIndex_above (r : Fin 12) : physicalIndex r (precedingRow r) = 2 := by
+theorem physicalIndex_above (r : Fin 12) : qQ            r (qP           r) = 2 := by
   have := r.isLt
-  unfold physicalIndex precedingRow
+  unfold qQ qP
   omega
 
-theorem physicalIndex_left (r : Fin 12) : physicalIndex r r.val = 3 := by
+theorem physicalIndex_left (r : Fin 12) : qQ            r r.val = 3 := by
   have := r.isLt
-  unfold physicalIndex
+  unfold qQ
   omega
 
 theorem physicalIndex_move (r : Fin 12) (p : ℕ) (hp : p < 12) :
-    physicalIndex (nextRow r) p =
+    qQ (nextRow r) p =
       if p = r.val then 2 else
-      if p = precedingRow r then 13 else physicalIndex r p - 1 := by
+      if p = qP           r then 13 else qQ            r p - 1 := by
   have hr := r.isLt
-  unfold physicalIndex precedingRow
+  unfold qQ qP
   simp only [nextRow, Fin.val_ofNat]
   split_ifs <;> omega
 
-theorem precedingRow_ne (r : Fin 12) : precedingRow r ≠ r.val := by
-  unfold precedingRow
+theorem precedingRow_ne (r : Fin 12) : qP           r ≠ r.val := by
+  unfold qP
   have := r.isLt
   omega
 
-theorem sweepSlot_move (board : GridOccupancy) (hs : rowSupport board)
+theorem sweepSlot_move (board : qF) (hs : zJ board)
     (r : Fin 12) (c : ℤ) (p : ℕ) (hp : p < 12) :
-    sweepSlot board (nextRow r) (nextColumn r c) p =
-      if p = r.val then (gridOutcome board r c).current
-      else if p = precedingRow r then (gridOutcome board r c).retainedAbove
-      else sweepSlot board r c p := by
-  rw [← physicalIndex_slot board (nextRow r) (nextColumn r c) p hp,
+    qi board (nextRow r) (ql r c) p =
+      if p = r.val then (qO board r c).current
+      else if p = qP r then (qO board r c).retainedAbove
+      else qi        board r c p := by
+  rw [← qp board (nextRow r) (ql r c) p hp,
     ← gridNextDigits board hs, physicalIndex_move r p hp]
   by_cases hl : p = r.val
-  · simp [hl, nextDigits]
-  · by_cases ha : p = precedingRow r
-    · simp [ha, precedingRow_ne r, nextDigits, alignDigits]
-    · have hh : 4 ≤ physicalIndex r p ∧ physicalIndex r p < 14 := by
+  · simp [hl, qy]
+  · by_cases ha : p = qP r
+    · simp [ha, precedingRow_ne r, qy, zZ]
+    · have hh : 4 ≤ qQ            r p ∧ qQ            r p < 14 := by
         have hr := r.isLt
-        unfold physicalIndex precedingRow at *
+        unfold qQ qP at *
         omega
-      have h0 : physicalIndex r p - 1 ≠ 0 := by omega
-      have h1 : physicalIndex r p - 1 ≠ 1 := by omega
-      have h2 : physicalIndex r p - 1 ≠ 2 := by omega
-      have h13 : physicalIndex r p - 1 ≠ 13 := by omega
+      have h0 : qQ            r p - 1 ≠ 0 := by omega
+      have h1 : qQ            r p - 1 ≠ 1 := by omega
+      have h2 : qQ            r p - 1 ≠ 2 := by omega
+      have h13 : qQ            r p - 1 ≠ 13 := by omega
       rw [if_neg hl, if_neg ha, if_neg hl, if_neg ha]
-      simp [nextDigits, alignDigits, h0, h1, h2, h13,
-        show physicalIndex r p - 1 + 1 = physicalIndex r p by omega,
-        physicalIndex_slot board r c p hp]
+      simp [qy, zZ, h0, h1, h2, h13,
+        show qQ            r p - 1 + 1 = qQ            r p by omega,
+        qp board r c p hp]
 
-def scanCapIndex (board : GridOccupancy) (r : Fin 12) (c : ℤ) : ℕ :=
-  radixCode (fun p => (capSlot (sweepSlot board r c p)).val) 12
+def qo (board : qF) (r : Fin 12) (c : ℤ) : ℕ :=
+  zf (fun p => (capSlot (qi board r c p)).val) 12
 
-theorem scanCapIndex_lt (board : GridOccupancy) (r : Fin 12) (c : ℤ) :
-    scanCapIndex board r c < 3^12 :=
-  radixCode_lt_pow _ _ (fun j => by have := capped_port_val (sweepSlot board r c j); omega)
+theorem scanCapIndex_lt (board : qF) (r : Fin 12) (c : ℤ) :
+    qo board r c < 3^12 :=
+  radixCode_lt_pow _ _ (fun j => by have := capped_port_val (qi board r c j); omega)
 
-theorem scanCapIndex_digit (board : GridOccupancy) (r : Fin 12) (c : ℤ) (p : ℕ) (hp : p < 12) :
-    radixDigit (scanCapIndex board r c) p = (capSlot (sweepSlot board r c p)).val :=
-  radixDigit_radixCode _ _ _ hp (fun j => by have := capped_port_val (sweepSlot board r c j); omega)
+theorem scanCapIndex_digit (board : qF) (r : Fin 12) (c : ℤ) (p : ℕ) (hp : p < 12) :
+    zT (qo board r c) p = (capSlot (qi board r c p)).val :=
+  radixDigit_radixCode _ _ _ hp (fun j => by have := capped_port_val (qi board r c j); omega)
 
-theorem scanCapIndex_delta (board : GridOccupancy) (hs : rowSupport board)
+theorem scanCapIndex_delta (board : qF) (hs : zJ board)
     (r : Fin 12) (c : ℤ) :
-    (scanCapIndex board (nextRow r) (nextColumn r c) : ℤ) =
-      (scanCapIndex board r c : ℤ) +
-      localDelta r (sweepDigits board r c 3) (sweepDigits board r c 2) (gridOutcome board r c) := by
-  have hl := physicalIndex_slot board r c r.val r.isLt
+    (qo board (nextRow r) (ql r c) : ℤ) =
+      (qo board r c : ℤ) +
+      localDelta r (qJ          board r c 3) (qJ          board r c 2) (qO          board r c) := by
+  have hl := qp board r c r.val r.isLt
   rw [physicalIndex_left] at hl
-  have ha := physicalIndex_slot board r c (precedingRow r) (Nat.mod_lt _ (by decide))
+  have ha := qp                 board r c (qP           r) (Nat.mod_lt _ (by decide))
   rw [physicalIndex_above] at ha
   rw [hl, ha]
   suffices he :
-      (scanCapIndex board (nextRow r) (nextColumn r c) : ℤ) - (scanCapIndex board r c : ℤ) =
-        localDelta r (sweepSlot board r c r.val) (sweepSlot board r c (precedingRow r)) (gridOutcome board r c)
+      (qo board (nextRow r) (ql r c) : ℤ) - (qo board r c : ℤ) =
+        localDelta r (qi board r c r.val) (qi board r c (qP r)) (qO board r c)
     by omega
-  unfold scanCapIndex radixCode localDelta
+  unfold qo zf localDelta
   push_cast
   rw [← Finset.sum_sub_distrib]
   let deltaL : ℤ :=
-    (((capSlot (gridOutcome board r c).current).val : ℤ) - (sweepSlot board r c r.val).val) * 3^r.val
+    (((capSlot (qO board r c).current).val : ℤ) - (qi board r c r.val).val) * 3^r.val
   let deltaA : ℤ :=
-    (((capSlot (gridOutcome board r c).retainedAbove).val : ℤ) - (capSlot (sweepSlot board r c (precedingRow r))).val) *
-      3^(precedingRow r)
-  have hn : precedingRow r ≠ r.val := precedingRow_ne r
-  have hsum : (∑ i ∈ Finset.range 12, (((capSlot (sweepSlot board (nextRow r) (nextColumn r c) i)).val : ℤ) * 3^i
-        - ((capSlot (sweepSlot board r c i)).val : ℤ) * 3^i)) =
-      ∑ i ∈ Finset.range 12, ((if i=r.val then deltaL else 0) + (if i=precedingRow r then deltaA else 0)) := by
+    (((capSlot (qO board r c).retainedAbove).val : ℤ) - (capSlot (qi board r c (qP r))).val) *
+      3^(qP r)
+  have hn : qP r ≠ r.val := precedingRow_ne r
+  have hsum : (∑ i ∈ Finset.range 12, (((capSlot (qi board (nextRow r) (ql r c) i)).val : ℤ) * 3^i
+        - ((capSlot (qi board r c i)).val : ℤ) * 3^i)) =
+      ∑ i ∈ Finset.range 12, ((if i=r.val then deltaL else 0) + (if i=qP           r then deltaA else 0)) := by
     apply Finset.sum_congr rfl
     intro i hi
     rw [sweepSlot_move board hs r c i (Finset.mem_range.mp hi)]
     by_cases hiL : i = r.val
     · subst i
-      have he : capSlot (sweepSlot board r c r.val) = sweepSlot board r c r.val := by
+      have he : capSlot (qi        board r c r.val) = qi        board r c r.val := by
         rw [← hl, sweep_left]
         exact capSlot_idempotent _
       simp [deltaL, hn.symm, he, sub_mul]
-    · by_cases hiA : i = precedingRow r
+    · by_cases hiA : i = qP r
       · subst i
         simp [deltaA, hn, sub_mul]
       · simp [hiL, hiA]
   rw [hsum, Finset.sum_add_distrib]
-  have hpr : precedingRow r < 12 := Nat.mod_lt _ (by decide)
-  have he : capSlot (sweepSlot board r c r.val) = sweepSlot board r c r.val := by
+  have hpr : qP           r < 12 := Nat.mod_lt _ (by decide)
+  have he : capSlot (qi        board r c r.val) = qi        board r c r.val := by
     rw [← hl, sweep_left]
     exact capSlot_idempotent _
   simp [r.isLt, hpr, deltaL, deltaA]
 
-def scanFrameScore (table : CapFrame) (board : GridOccupancy) (r : Fin 12) (c : ℤ) : ℤ :=
-  packedScore (frameGet table (sweepWest board r c) (sweepDigits board r c 2 == 3))
-    (scanCapIndex board r c)
+def qW (table : qC) (board : qF) (r : Fin 12) (c : ℤ) : ℤ :=
+  qR (frameGet table (zB board r c) (qJ board r c 2 == 3))
+    (qo board r c)
 
-theorem sweepFlags_move (board : GridOccupancy) (hs : rowSupport board) (r : Fin 12) (c : ℤ) :
-    sweepWest board (nextRow r) (nextColumn r c) = (gridOutcome board r c).priorWest ∧
-    sweepDigits board (nextRow r) (nextColumn r c) 2 = (gridOutcome board r c).current := by
+theorem sweepFlags_move (board : qF) (hs : zJ board) (r : Fin 12) (c : ℤ) :
+    zB board (nextRow r) (ql r c) = (qO board r c).priorWest ∧
+    qJ          board (nextRow r) (ql         r c) 2 = (qO          board r c).current := by
   rw [← gridNextDigits board hs]
-  refine ⟨?_, by simp [nextDigits]⟩
+  refine ⟨?_, by simp [qy]⟩
   have h := congrArg Fin.val (congrFun (gridNextDigits board hs r c) 1)
-  change (bitNat (gridOutcome board r c).priorWest) % 4 =
-    (bitNat (sweepWest board (nextRow r) (nextColumn r c))) % 4 at h
-  cases hsA : (gridOutcome board r c).priorWest <;>
-    cases hsB : sweepWest board (nextRow r) (nextColumn r c) <;>
+  change (bitNat (qO board r c).priorWest) % 4 =
+    (bitNat (zB board (nextRow r) (ql r c))) % 4 at h
+  cases hsA : (qO board r c).priorWest <;>
+    cases hsB : zB board (nextRow r) (ql r c) <;>
     simp_all [bitNat]
 
 theorem capCharge_range {penalty : ℤ} (hp : penalty=5 ∨ penalty=7)
     (r : Fin 12) (b : Bool) (links : ℕ) (hl : links ≤ 2) :
-    -30 ≤ capCharge penalty r b links ∧ capCharge penalty r b links ≤ 30 := by
+    -30 ≤ zg        penalty r b links ∧ zg        penalty r b links ≤ 30 := by
   rcases hp with rfl | rfl <;>
     cases b <;> by_cases h : r.val = 11 <;>
-    simp [capCharge, bitNat, h] <;> omega
+    simp [zg, bitNat, h] <;> omega
 
 theorem capGrid_step {penalty : ℤ} (hp : penalty=5 ∨ penalty=7)
-    {src tgt : CapFrame} {r : Fin 12}
-    (h : checkCapRow penalty r src tgt = true)
-    (board : GridOccupancy) (hd : degreeBound board) (hs : rowSupport board) (hq : noSquares board)
+    {src tgt : qC} {r : Fin 12}
+    (h : qB penalty r src tgt = true)
+    (board : qF) (hd : zH board) (hs : zJ board) (hq : noSquares board)
     (c : ℤ) :
-    scanFrameScore tgt board (nextRow r) (nextColumn r c) +
-        capCharge penalty r (board r.val c) (gridOutcome board r c).links ≤
-      scanFrameScore src board r c := by
-  unfold scanFrameScore
+    qW tgt board (nextRow r) (ql r c) +
+        zg penalty r (board r.val c) (qO board r c).links ≤
+      qW             src board r c := by
+  unfold qW
   rw [(sweepFlags_move board hs r c).1, (sweepFlags_move board hs r c).2]
   have hr := sweep_rule_of_grid board hd hs hq r c
-  have hl : (gridOutcome board r c).links ≤ 2 := by
-    unfold gridOutcome incomingLinks
+  have hl : (qO          board r c).links ≤ 2 := by
+    unfold qO zn
     simp only
     split <;> simp [bitNat] <;> split <;> split <;> omega
   apply checkedCapRule h (left_port_capped board r c) (first_row_above_capped board r c) hr
     (capCharge_range hp _ _ _ hl) (scanCapIndex_lt _ _ _) (scanCapIndex_lt _ _ _)
     (scanCapIndex_delta board hs r c)
-  · rw [scanCapIndex_digit _ _ _ _ r.isLt, ← physicalIndex_slot board r c r.val r.isLt,
+  · rw [scanCapIndex_digit _ _ _ _ r.isLt, ← qp board r c r.val r.isLt,
       physicalIndex_left, sweep_left, capSlot_idempotent]
-  · have hrow : precedingRow r < 12 := Nat.mod_lt _ (by decide)
+  · have hrow : qP           r < 12 := Nat.mod_lt _ (by decide)
     rw [scanCapIndex_digit _ _ _ _ hrow,
-      ← physicalIndex_slot board r c (precedingRow r) hrow, physicalIndex_above]
+      ← qp board r c (qP r) hrow, physicalIndex_above]
 
 
-def capScanReward (penalty : ℤ) (board : GridOccupancy) (i : ℕ) : ℤ :=
-  capCharge penalty (scanRow i) (board (scanRow i).val (scanColumn i))
-    (gridOutcome board (scanRow i) (scanColumn i)).links
+def capScanReward (penalty : ℤ) (board : qF) (i : ℕ) : ℤ :=
+  zg penalty (scanRow i) (board (scanRow i).val (qX i))
+    (qO board (scanRow i) (qX i)).links
 
-def capScanWeight (penalty : ℤ) (board : GridOccupancy) (i : ℕ) : ℤ :=
+def qN (penalty : ℤ) (board : qF) (i : ℕ) : ℤ :=
   ∑ j ∈ Finset.range i, capScanReward penalty board j
 
-def capScanDeficit (board : GridOccupancy) (i : ℕ) : ℤ :=
-  ∑ j ∈ Finset.range i, (((gridOutcome board (scanRow j) (scanColumn j)).links : ℤ) -
-    bitNat (board (scanRow j).val (scanColumn j)))
+def qu (board : qF) (i : ℕ) : ℤ :=
+  ∑ j ∈ Finset.range i, (((qO board (scanRow j) (qX j)).links : ℤ) -
+    bitNat (board (scanRow j).val (qX j)))
 
-theorem capScan_sum (penalty : ℤ) (board : GridOccupancy) (n : ℕ) :
-    capScanWeight penalty board (n*12) =
+theorem capScan_sum (penalty : ℤ) (board : qF) (n : ℕ) :
+    qN penalty board (n*12) =
       3*((∑ p : Fin 12 × Fin n, bitNat (board p.1.val p.2.val)) : ℕ) +
-      penalty*capScanDeficit board (n*12) - 22*n ∧
-    capScanDeficit board (n*12) =
-      ((∑ p : Fin 12 × Fin n, incomingLinks board p.1.val p.2.val) : ℕ) -
+      penalty*qu board (n*12) - 22*n ∧
+    qu board (n*12) =
+      ((∑ p : Fin 12 × Fin n, zn board p.1.val p.2.val) : ℕ) -
       ((∑ p : Fin 12 × Fin n, bitNat (board p.1.val p.2.val)) : ℕ) := by
-  unfold capScanWeight capScanDeficit
+  unfold qN qu
   have hrect (f : Fin 12 → ℤ → ℤ) :
-      (∑ j ∈ Finset.range (n*12), f (scanRow j) (scanColumn j)) =
+      (∑ j ∈ Finset.range (n*12), f (scanRow j) (qX j)) =
         ∑ p : Fin 12 × Fin n, f p.1 p.2.val := by
     rw [← Fin.sum_univ_eq_sum_range]
     calc
@@ -4656,22 +4656,22 @@ theorem capScan_sum (penalty : ℤ) (board : GridOccupancy) (n : ℕ) :
         symm
         refine Fintype.sum_equiv (finProdFinEquiv : Fin n × Fin 12 ≃ Fin (n*12)) _ _ ?_
         intro p
-        change _ = f (scanRow (p.2.val+12*p.1.val)) (scanColumn (p.2.val+12*p.1.val))
+        change _ = f (scanRow (p.2.val+12*p.1.val)) (qX (p.2.val+12*p.1.val))
         have hr : scanRow (p.2.val+12*p.1.val) = p.2 := by
           apply Fin.ext
           simp [scanRow, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt p.2.isLt]
-        have hc : scanColumn (p.2.val+12*p.1.val) = (p.1.val : ℤ) := by
-          simp [scanColumn, Nat.add_mul_div_left _ _ (by decide : 0 < 12), Nat.div_eq_of_lt p.2.isLt]
+        have hc : qX         (p.2.val+12*p.1.val) = (p.1.val : ℤ) := by
+          simp [qX        , Nat.add_mul_div_left _ _ (by decide : 0 < 12), Nat.div_eq_of_lt p.2.isLt]
         rw [hr, hc]
       _ = _ := Fintype.sum_equiv (Equiv.prodComm _ _) _ _ fun _ => rfl
-  have hlinks := hrect (fun r c => (incomingLinks board r.val c : ℤ))
+  have hlinks := hrect (fun r c => (zn board r.val c : ℤ))
   have hbits := hrect (fun r c => (bitNat (board r.val c) : ℤ))
   have hlast := hrect (fun r _ => if r.val=11 then (22:ℤ) else 0)
   have hcol : (∑ p : Fin 12 × Fin n, if p.1.val = 11 then (22:ℤ) else 0) = 22*n := by
     rw [Fintype.sum_prod_type_right]
     simp [sum_last_row, mul_comm]
   rw [hcol] at hlast
-  simp only [capScanReward, capCharge, gridOutcome, Finset.sum_sub_distrib,
+  simp only [capScanReward, zg, qO, Finset.sum_sub_distrib,
     Finset.sum_add_distrib, ← Finset.mul_sum] at *
   push_cast
   rw [hlinks, hbits, hlast]
@@ -4679,58 +4679,58 @@ theorem capScan_sum (penalty : ℤ) (board : GridOccupancy) (n : ℕ) :
 
 theorem snake_capScan {n : ℕ} {l : List (Fin 12 × Fin n)} (hl : IsSnake l)
     (hne : 0 < l.length) (penalty : ℤ) :
-    capScanWeight penalty (snakeBoard l) (n*12) = 3*(l.length:ℤ)-22*n-penalty ∧
-    capScanDeficit (snakeBoard l) (n*12) = -1 := by
-  obtain ⟨h₁,h₂⟩ := capScan_sum penalty (snakeBoard l) n
-  change capScanDeficit (snakeBoard l) (n*12) =
-    ((∑ p : Fin 12 × Fin n, gridIncoming (snakeBoard l) p.1.val p.2.val) : ℕ) -
-    ((∑ p : Fin 12 × Fin n, bitNat (snakeBoard l p.1.val p.2.val)) : ℕ) at h₂
+    qN penalty (qL l) (n*12) = 3*(l.length:ℤ)-22*n-penalty ∧
+    qu             (qL         l) (n*12) = -1 := by
+  obtain ⟨h₁,h₂⟩ := capScan_sum penalty (qL l) n
+  change qu (qL l) (n*12) =
+    ((∑ p : Fin 12 × Fin n, gridIncoming (qL l) p.1.val p.2.val) : ℕ) -
+    ((∑ p : Fin 12 × Fin n, bitNat (qL l p.1.val p.2.val)) : ℕ) at h₂
   rw [snakeBoard_area hl, snakeBoard_sum_incoming hl hne, Nat.cast_sub (by omega : 1 ≤ l.length)] at h₂
-  have h₃ : capScanDeficit (snakeBoard l) (n*12) = -1 := by simpa using h₂
+  have h₃ : qu             (qL         l) (n*12) = -1 := by simpa using h₂
   rw [snakeBoard_area hl, h₃] at h₁
   exact ⟨by rw [h₁]; ring, h₃⟩
 
-theorem scoreAt_emptyFrame (board : GridOccupancy) (r : Fin 12) (c : ℤ) :
-    scanFrameScore emptyFrame board r c = 0 := by
-  unfold scanFrameScore emptyFrame frameGet frameOf packedScore
+theorem scoreAt_emptyFrame (board : qF) (r : Fin 12) (c : ℤ) :
+    qW             emptyFrame board r c = 0 := by
+  unfold qW emptyFrame frameGet frameOf qR
   have hi := scanCapIndex_lt board r c
   split <;> split <;>
-    rw [scoreField_and, scoreField_lower, if_pos hi,
-      scoreField_scale _ _ (fun j => by rw [scoreField_units]; split <;> decide),
-      scoreField_units, if_pos hi] <;> decide
+    rw [zP, zE, if_pos hi,
+      zp               _ _ (fun j => by rw [qv]; split <;> decide),
+      qv, if_pos hi] <;> decide
 
-theorem capScanStart_eq (table : CapFrame) (board : GridOccupancy) (n : ℕ)
-    (h : columnSupport board n) : scanFrameScore table board 0 0 = packedScore table.1 0 := by
+theorem zU (table : qC) (board : qF) (n : ℕ)
+    (h : columnSupport board n) : qW             table board 0 0 = qR          table.1 0 := by
   have hzero := sweep_support_0 board n h
-  have hw : sweepWest board 0 0 = false := h _ _ (by omega)
-  have hi : scanCapIndex board 0 0 = 0 := by
-    unfold scanCapIndex radixCode
+  have hw : zB        board 0 0 = false := h _ _ (by omega)
+  have hi : qo           board 0 0 = 0 := by
+    unfold qo zf
     apply Finset.sum_eq_zero
     intro p hp
-    have he := physicalIndex_slot board 0 0 p (Finset.mem_range.mp hp)
+    have he := qp board 0 0 p (Finset.mem_range.mp hp)
     rw [hzero] at he
     simp [← he, capSlot]
-  simp [scanFrameScore, hzero, hw, hi, frameGet]
+  simp [qW, hzero, hw, hi, frameGet]
 
 theorem capScan_segment (penalty : ℤ) (hp : penalty=5 ∨ penalty=7)
-    (board : GridOccupancy) (hd : degreeBound board) (hs : rowSupport board) (hq : noSquares board)
-    (frames : ℕ → CapFrame) (start length : ℕ)
+    (board : qF) (hd : zH board) (hs : zJ board) (hq : noSquares board)
+    (frames : ℕ → qC) (start length : ℕ)
     (hc : ∀ i, start ≤ i → i < start+length →
-      checkCapRow penalty (scanRow i) (frames i) (frames (i+1)) = true) :
-    scanFrameScore (frames (start+length)) board (scanRow (start+length)) (scanColumn (start+length)) +
-      capScanWeight penalty board (start+length) ≤
-    scanFrameScore (frames start) board (scanRow start) (scanColumn start) +
-      capScanWeight penalty board start := by
+      qB penalty (scanRow i) (frames i) (frames (i+1)) = true) :
+    qW (frames (start+length)) board (scanRow (start+length)) (qX (start+length)) +
+      qN penalty board (start+length) ≤
+    qW (frames start) board (scanRow start) (qX start) +
+      qN            penalty board start := by
   induction length with
   | zero => simp
   | succ length ih =>
     have hprev := ih (fun i hi hlt => hc i hi (by omega))
     have hnext := capGrid_step hp (hc (start+length) (by omega) (by omega)) board hd hs hq
-      (scanColumn (start+length))
+      (qX (start+length))
     rw [← scanRow_next, ← scanColumn_next] at hnext
     change _ + capScanReward penalty board (start+length) ≤ _ at hnext
-    rw [show start+(length+1) = start+length+1 by omega, capScanWeight, Finset.sum_range_succ]
-    change _ + (capScanWeight penalty board (start+length) +
+    rw [show start+(length+1) = start+length+1 by omega, qN, Finset.sum_range_succ]
+    change _ + (qN penalty board (start+length) +
       capScanReward penalty board (start+length)) ≤ _
     omega
 
@@ -4738,9 +4738,9 @@ theorem capScan_segment (penalty : ℤ) (hp : penalty=5 ∨ penalty=7)
 def fastScore (x i : ℕ) : ℤ :=
   ((((x >>> (9*i)) &&& 127 : ℕ)) : ℤ)-64
 
-theorem fastScore_eq (x i : ℕ) (hi : i < 3^12) : fastScore x i = packedScore x i := by
-  unfold fastScore packedScore
-  rw [scoreField_and, scoreField_lower, if_pos hi, scoreField]
+theorem fastScore_eq (x i : ℕ) (hi : i < 3^12) : fastScore x i = qR          x i := by
+  unfold fastScore qR
+  rw [zP, zE, if_pos hi, qH]
   have hp : (512 : ℕ)^i = 2^(9*i) := by rw [pow_mul]; rfl
   rw [hp, ← Nat.shiftRight_eq_div_pow]
   have hdiv : 128 ∣ (512 : ℕ) := by decide
@@ -4748,48 +4748,48 @@ theorem fastScore_eq (x i : ℕ) (hi : i < 3^12) : fastScore x i = packedScore x
     Nat.and_two_pow_sub_one_eq_mod]
   exact congrArg (fun k : ℕ => (k:ℤ)-64) (Nat.mod_mod_of_dvd _ hdiv).symm
 
-abbrev PrefixState := ℕ × Bool × Bool × ℤ × ℤ × ℕ
+abbrev qD := ℕ × Bool × Bool × ℤ × ℤ × ℕ
 
-def pIndex (s : PrefixState) := s.1
-def pWest (s : PrefixState) := s.2.1
-def pHigh (s : PrefixState) := s.2.2.1
-def pWeight (s : PrefixState) := s.2.2.2.1
-def pDeficit (s : PrefixState) := s.2.2.2.2.1
-def pBoard (s : PrefixState) := s.2.2.2.2.2
+def pIndex (s : qD) := s.1
+def pWest (s : qD) := s.2.1
+def pHigh (s : qD) := s.2.2.1
+def pWeight (s : qD) := s.2.2.2.1
+def pDeficit (s : qD) := s.2.2.2.2.1
+def pBoard (s : qD) := s.2.2.2.2.2
 
-def startPrefix : PrefixState := (0,false,false,0,0,0)
+def startPrefix : qD := (0,false,false,0,0,0)
 
-def prefixMove (i : ℕ) (bit : Bool) (s : PrefixState) : Option PrefixState := do
+def prefixMove (i : ℕ) (bit : Bool) (s : qD         ) : Option qD          := do
   let r := scanRow i
-  let l := Fin.ofNat 4 (radixDigit (pIndex s) r.val)
-  let a := if pHigh s then 3 else Fin.ofNat 4 (radixDigit (pIndex s) (precedingRow r))
+  let l := Fin.ofNat 4 (zT (pIndex s) r.val)
+  let a := if pHigh s then 3 else Fin.ofNat 4 (zT (pIndex s) (qP r))
   let out ← lagRule r l a (pWest s) bit
   return (((pIndex s : ℤ)+localDelta r l a out).toNat, out.priorWest, out.current == 3,
-    pWeight s + capCharge 5 r bit out.links,
+    pWeight s + zg 5 r bit out.links,
     pDeficit s + ((out.links:ℤ)-(bitNat bit:ℤ)),
     pBoard s ||| (if bit then 2^i else 0))
 
-def prefixRoom (table : CapFrame) (s : PrefixState) : ℤ :=
+def prefixRoom (table : qC) (s : qD) : ℤ :=
   pWeight s + fastScore (frameGet table (pWest s) (pHigh s)) (pIndex s)
 
-def nextPrefixes (cut : ℤ) (table : CapFrame) (i : ℕ) (xs : List PrefixState) :
-    List PrefixState :=
+def qA (cut : ℤ) (table : qC) (i : ℕ) (xs : List qD) :
+    List qD :=
   xs.flatMap fun s => [false,true].filterMap fun b =>
     (prefixMove i b s).filter (fun u => decide (cut ≤ prefixRoom table u))
 
-def scanBit (board : GridOccupancy) (i : ℕ) : Bool :=
-  board (scanRow i).val (scanColumn i)
+def scanBit (board : qF) (i : ℕ) : Bool :=
+  board (scanRow i).val (qX i)
 
-def prefixWord (board : GridOccupancy) : ℕ → ℕ
+def zm (board : qF) : ℕ → ℕ
   | 0 => 0
-  | i+1 => prefixWord board i ||| (if scanBit board i then 2^i else 0)
+  | i+1 => zm board i ||| (if scanBit board i then 2^i else 0)
 
-theorem prefixWord_spec (board : GridOccupancy) (i j : ℕ) :
-    (prefixWord board i).testBit j = if j < i then scanBit board j else false := by
+theorem prefixWord_spec (board : qF) (i j : ℕ) :
+    (zm         board i).testBit j = if j < i then scanBit board j else false := by
   induction i with
-  | zero => simp [prefixWord]
+  | zero => simp [zm]
   | succ i ih =>
-    rw [prefixWord, Nat.testBit_lor, ih]
+    rw [zm, Nat.testBit_lor, ih]
     by_cases hj : j = i
     · subst j
       cases h : scanBit board i <;> simp [h]
@@ -4797,49 +4797,49 @@ theorem prefixWord_spec (board : GridOccupancy) (i j : ℕ) :
       · cases h : scanBit board i <;> simp [h, hr, show j < i+1 by omega, Nat.testBit_two_pow_of_ne (Ne.symm hj)]
       · cases h : scanBit board i <;> simp [h, hr, show ¬ j < i+1 by omega, Nat.testBit_two_pow_of_ne (Ne.symm hj)]
 
-def gridPrefix (board : GridOccupancy) (i : ℕ) : PrefixState :=
+def zc (board : qF) (i : ℕ) : qD :=
   let r := scanRow i
-  let c := scanColumn i
-  (scanCapIndex board r c, sweepWest board r c, sweepDigits board r c 2 == 3,
-    capScanWeight 5 board i, capScanDeficit board i, prefixWord board i)
+  let c := qX i
+  (qo board r c, zB board r c, qJ board r c 2 == 3,
+    qN 5 board i, qu board i, zm board i)
 
-theorem gridPrefix_start (board : GridOccupancy) (n : ℕ) (hs : columnSupport board n) :
-    gridPrefix board 0 = startPrefix := by
+theorem gridPrefix_start (board : qF) (n : ℕ) (hs : columnSupport board n) :
+    zc         board 0 = startPrefix := by
   have hzero := sweep_support_0 board n hs
-  have hw : sweepWest board 0 0 = false := hs _ _ (by omega)
-  have hi : scanCapIndex board 0 0 = 0 := by
-    unfold scanCapIndex radixCode
+  have hw : zB        board 0 0 = false := hs _ _ (by omega)
+  have hi : qo           board 0 0 = 0 := by
+    unfold qo zf
     apply Finset.sum_eq_zero
     intro p hp
-    have he := physicalIndex_slot board 0 0 p (Finset.mem_range.mp hp)
+    have he := qp board 0 0 p (Finset.mem_range.mp hp)
     rw [hzero] at he
     simp [← he, capSlot]
-  change (scanCapIndex board 0 0, sweepWest board 0 0, sweepDigits board 0 0 2 == 3,
-    capScanWeight 5 board 0, capScanDeficit board 0, prefixWord board 0) = _
-  simp [hi, hw, hzero, prefixWord, capScanWeight, capScanDeficit, startPrefix]
+  change (qo board 0 0, zB board 0 0, qJ board 0 0 2 == 3,
+    qN 5 board 0, qu board 0, zm board 0) = _
+  simp [hi, hw, hzero, zm, qN, qu, startPrefix]
 
 theorem uncapDigit (d : Fin 4) :
     (if d == 3 then 3 else Fin.ofNat 4 (capSlot d).val) = d := by decide +revert
 
-theorem prefixMove_grid (board : GridOccupancy)
-    (hd : degreeBound board) (hs : rowSupport board) (hq : noSquares board) (i : ℕ) :
-    prefixMove i (scanBit board i) (gridPrefix board i) = some (gridPrefix board (i+1)) := by
+theorem prefixMove_grid (board : qF)
+    (hd : zH board) (hs : zJ board) (hq : noSquares board) (i : ℕ) :
+    prefixMove i (scanBit board i) (zc         board i) = some (zc         board (i+1)) := by
   let r := scanRow i
-  let c := scanColumn i
-  have hleft : radixDigit (scanCapIndex board r c) r.val = (sweepDigits board r c 3).val := by
-    rw [scanCapIndex_digit _ _ _ _ r.isLt, ← physicalIndex_slot board r c r.val r.isLt,
+  let c := qX i
+  have hleft : zT         (qo           board r c) r.val = (qJ          board r c 3).val := by
+    rw [scanCapIndex_digit _ _ _ _ r.isLt, ← qp board r c r.val r.isLt,
       physicalIndex_left, sweep_left, capSlot_idempotent]
-  have hlt : precedingRow r < 12 := Nat.mod_lt _ (by decide)
-  have habove : radixDigit (scanCapIndex board r c) (precedingRow r) =
-      (capSlot (sweepDigits board r c 2)).val := by
-    rw [scanCapIndex_digit _ _ _ _ hlt, ← physicalIndex_slot board r c (precedingRow r) hlt,
+  have hlt : qP           r < 12 := Nat.mod_lt _ (by decide)
+  have habove : zT (qo board r c) (qP r) =
+      (capSlot (qJ          board r c 2)).val := by
+    rw [scanCapIndex_digit _ _ _ _ hlt, ← qp board r c (qP r) hlt,
       physicalIndex_above]
   have hmove := sweep_rule_of_grid board hd hs hq r c
   have hidx := scanCapIndex_delta board hs r c
   have hflags := sweepFlags_move board hs r c
   have hr : scanRow (i+1) = nextRow r := scanRow_next i
-  have hc : scanColumn (i+1) = nextColumn r c := scanColumn_next i
-  unfold prefixMove gridPrefix pIndex pWest pHigh pWeight pDeficit pBoard
+  have hc : qX (i+1) = ql r c := scanColumn_next i
+  unfold prefixMove zc pIndex pWest pHigh pWeight pDeficit pBoard
   dsimp only [r, c] at hleft habove hmove hidx hflags ⊢
   rw [hleft, habove, uncapDigit]
   simp only [Fin.ofNat_val_eq_self]
@@ -4848,1962 +4848,1962 @@ theorem prefixMove_grid (board : GridOccupancy)
   rw [hmove]
   simp only [bind, Option.bind, pure, Option.some.injEq]
   rw [hr, hc, ← hidx, Int.toNat_natCast, hflags.1, hflags.2]
-  simp only [capScanWeight, capScanDeficit, Finset.sum_range_succ, prefixWord,
+  simp only [qN, qu, Finset.sum_range_succ, zm,
     capScanReward, scanBit]
   rfl
 
-theorem prefixRoom_grid (table : CapFrame) (board : GridOccupancy) (i : ℕ) :
-    prefixRoom table (gridPrefix board i) =
-      capScanWeight 5 board i + scanFrameScore table board (scanRow i) (scanColumn i) := by
-  unfold prefixRoom gridPrefix pWeight pWest pHigh pIndex scanFrameScore
+theorem prefixRoom_grid (table : qC) (board : qF) (i : ℕ) :
+    prefixRoom table (zc board i) =
+      qN            5 board i + qW             table board (scanRow i) (qX         i) := by
+  unfold prefixRoom zc pWeight pWest pHigh pIndex qW
   rw [fastScore_eq _ _ (scanCapIndex_lt _ _ _)]
 
-theorem gridPrefix_mem (table : ℕ → CapFrame) (cut : ℤ) (board : GridOccupancy)
-    (hd : degreeBound board) (hs : rowSupport board) (hq : noSquares board)
-    (n : ℕ) (hb : columnSupport board n) (xs : ℕ → List PrefixState)
-    (hx₀ : xs 0 = [startPrefix]) (hx : ∀ i < n*12, xs (i+1) = nextPrefixes cut (table (i+1)) i (xs i))
-    (hroom : ∀ i ≤ n*12, cut ≤ prefixRoom (table i) (gridPrefix board i)) :
-    ∀ i ≤ n*12, gridPrefix board i ∈ xs i := by
+theorem gridPrefix_mem (table : ℕ → qC) (cut : ℤ) (board : qF)
+    (hd : zH board) (hs : zJ board) (hq : noSquares board)
+    (n : ℕ) (hb : columnSupport board n) (xs : ℕ → List qD)
+    (hx₀ : xs 0 = [startPrefix]) (hx : ∀ i < n*12, xs (i+1) = qA cut (table (i+1)) i (xs i))
+    (hroom : ∀ i ≤ n*12, cut ≤ prefixRoom (table i) (zc board i)) :
+    ∀ i ≤ n*12, zc         board i ∈ xs i := by
   intro i hi
   induction i with
   | zero => simp [hx₀, gridPrefix_start board n hb]
   | succ i ih =>
     rw [hx i (by omega)]
     apply List.mem_flatMap.mpr
-    refine ⟨gridPrefix board i, ih (by omega), ?_⟩
+    refine ⟨zc         board i, ih (by omega), ?_⟩
     apply List.mem_filterMap.mpr
     refine ⟨scanBit board i, by cases scanBit board i <;> simp, ?_⟩
     simp [prefixMove_grid board hd hs hq, hroom _ hi]
 
-def finiteCap0 : CapFrame := emptyFrame
+def finiteCap0 : qC := emptyFrame
 
 set_option maxRecDepth 4096 in
-def finiteCap1 : CapFrame := eval% (capBack 5 11 finiteCap0)
+def finiteCap1 : qC := eval% (capBack 5 11 finiteCap0)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap1Ok : PLift (checkCapRow 5 11 finiteCap1 finiteCap0 = true) := ⟨by decide +kernel⟩
+def finiteCap1Ok : PLift (qB          5 11 finiteCap1 finiteCap0 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap2 : CapFrame := eval% (capBack 5 10 finiteCap1)
+def finiteCap2 : qC := eval% (capBack 5 10 finiteCap1)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap2Ok : PLift (checkCapRow 5 10 finiteCap2 finiteCap1 = true) := ⟨by decide +kernel⟩
+def finiteCap2Ok : PLift (qB          5 10 finiteCap2 finiteCap1 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap3 : CapFrame := eval% (capBack 5 9 finiteCap2)
+def finiteCap3 : qC := eval% (capBack 5 9 finiteCap2)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap3Ok : PLift (checkCapRow 5 9 finiteCap3 finiteCap2 = true) := ⟨by decide +kernel⟩
+def finiteCap3Ok : PLift (qB          5 9 finiteCap3 finiteCap2 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap4 : CapFrame := eval% (capBack 5 8 finiteCap3)
+def finiteCap4 : qC := eval% (capBack 5 8 finiteCap3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap4Ok : PLift (checkCapRow 5 8 finiteCap4 finiteCap3 = true) := ⟨by decide +kernel⟩
+def finiteCap4Ok : PLift (qB          5 8 finiteCap4 finiteCap3 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap5 : CapFrame := eval% (capBack 5 7 finiteCap4)
+def finiteCap5 : qC := eval% (capBack 5 7 finiteCap4)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap5Ok : PLift (checkCapRow 5 7 finiteCap5 finiteCap4 = true) := ⟨by decide +kernel⟩
+def finiteCap5Ok : PLift (qB          5 7 finiteCap5 finiteCap4 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap6 : CapFrame := eval% (capBack 5 6 finiteCap5)
+def finiteCap6 : qC := eval% (capBack 5 6 finiteCap5)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap6Ok : PLift (checkCapRow 5 6 finiteCap6 finiteCap5 = true) := ⟨by decide +kernel⟩
+def finiteCap6Ok : PLift (qB          5 6 finiteCap6 finiteCap5 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap7 : CapFrame := eval% (capBack 5 5 finiteCap6)
+def finiteCap7 : qC := eval% (capBack 5 5 finiteCap6)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap7Ok : PLift (checkCapRow 5 5 finiteCap7 finiteCap6 = true) := ⟨by decide +kernel⟩
+def finiteCap7Ok : PLift (qB          5 5 finiteCap7 finiteCap6 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap8 : CapFrame := eval% (capBack 5 4 finiteCap7)
+def finiteCap8 : qC := eval% (capBack 5 4 finiteCap7)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap8Ok : PLift (checkCapRow 5 4 finiteCap8 finiteCap7 = true) := ⟨by decide +kernel⟩
+def finiteCap8Ok : PLift (qB          5 4 finiteCap8 finiteCap7 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap9 : CapFrame := eval% (capBack 5 3 finiteCap8)
+def finiteCap9 : qC := eval% (capBack 5 3 finiteCap8)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap9Ok : PLift (checkCapRow 5 3 finiteCap9 finiteCap8 = true) := ⟨by decide +kernel⟩
+def finiteCap9Ok : PLift (qB          5 3 finiteCap9 finiteCap8 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap10 : CapFrame := eval% (capBack 5 2 finiteCap9)
+def finiteCap10 : qC := eval% (capBack 5 2 finiteCap9)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap10Ok : PLift (checkCapRow 5 2 finiteCap10 finiteCap9 = true) := ⟨by decide +kernel⟩
+def finiteCap10Ok : PLift (qB          5 2 finiteCap10 finiteCap9 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap11 : CapFrame := eval% (capBack 5 1 finiteCap10)
+def finiteCap11 : qC := eval% (capBack 5 1 finiteCap10)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap11Ok : PLift (checkCapRow 5 1 finiteCap11 finiteCap10 = true) := ⟨by decide +kernel⟩
+def finiteCap11Ok : PLift (qB          5 1 finiteCap11 finiteCap10 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap12 : CapFrame := eval% (capBack 5 0 finiteCap11)
+def zl : qC := eval% (capBack 5 0 finiteCap11)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap12Ok : PLift (checkCapRow 5 0 finiteCap12 finiteCap11 = true) := ⟨by decide +kernel⟩
+def finiteCap12Ok : PLift (qB          5 0 zl          finiteCap11 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap13 : CapFrame := eval% (capBack 5 11 finiteCap12)
+def finiteCap13 : qC := eval% (capBack 5 11 zl)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap13Ok : PLift (checkCapRow 5 11 finiteCap13 finiteCap12 = true) := ⟨by decide +kernel⟩
+def finiteCap13Ok : PLift (qB          5 11 finiteCap13 zl          = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap14 : CapFrame := eval% (capBack 5 10 finiteCap13)
+def finiteCap14 : qC := eval% (capBack 5 10 finiteCap13)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap14Ok : PLift (checkCapRow 5 10 finiteCap14 finiteCap13 = true) := ⟨by decide +kernel⟩
+def finiteCap14Ok : PLift (qB          5 10 finiteCap14 finiteCap13 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap15 : CapFrame := eval% (capBack 5 9 finiteCap14)
+def finiteCap15 : qC := eval% (capBack 5 9 finiteCap14)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap15Ok : PLift (checkCapRow 5 9 finiteCap15 finiteCap14 = true) := ⟨by decide +kernel⟩
+def finiteCap15Ok : PLift (qB          5 9 finiteCap15 finiteCap14 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap16 : CapFrame := eval% (capBack 5 8 finiteCap15)
+def finiteCap16 : qC := eval% (capBack 5 8 finiteCap15)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap16Ok : PLift (checkCapRow 5 8 finiteCap16 finiteCap15 = true) := ⟨by decide +kernel⟩
+def finiteCap16Ok : PLift (qB          5 8 finiteCap16 finiteCap15 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap17 : CapFrame := eval% (capBack 5 7 finiteCap16)
+def finiteCap17 : qC := eval% (capBack 5 7 finiteCap16)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap17Ok : PLift (checkCapRow 5 7 finiteCap17 finiteCap16 = true) := ⟨by decide +kernel⟩
+def finiteCap17Ok : PLift (qB          5 7 finiteCap17 finiteCap16 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap18 : CapFrame := eval% (capBack 5 6 finiteCap17)
+def finiteCap18 : qC := eval% (capBack 5 6 finiteCap17)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap18Ok : PLift (checkCapRow 5 6 finiteCap18 finiteCap17 = true) := ⟨by decide +kernel⟩
+def finiteCap18Ok : PLift (qB          5 6 finiteCap18 finiteCap17 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap19 : CapFrame := eval% (capBack 5 5 finiteCap18)
+def finiteCap19 : qC := eval% (capBack 5 5 finiteCap18)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap19Ok : PLift (checkCapRow 5 5 finiteCap19 finiteCap18 = true) := ⟨by decide +kernel⟩
+def finiteCap19Ok : PLift (qB          5 5 finiteCap19 finiteCap18 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap20 : CapFrame := eval% (capBack 5 4 finiteCap19)
+def finiteCap20 : qC := eval% (capBack 5 4 finiteCap19)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap20Ok : PLift (checkCapRow 5 4 finiteCap20 finiteCap19 = true) := ⟨by decide +kernel⟩
+def finiteCap20Ok : PLift (qB          5 4 finiteCap20 finiteCap19 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap21 : CapFrame := eval% (capBack 5 3 finiteCap20)
+def finiteCap21 : qC := eval% (capBack 5 3 finiteCap20)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap21Ok : PLift (checkCapRow 5 3 finiteCap21 finiteCap20 = true) := ⟨by decide +kernel⟩
+def finiteCap21Ok : PLift (qB          5 3 finiteCap21 finiteCap20 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap22 : CapFrame := eval% (capBack 5 2 finiteCap21)
+def finiteCap22 : qC := eval% (capBack 5 2 finiteCap21)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap22Ok : PLift (checkCapRow 5 2 finiteCap22 finiteCap21 = true) := ⟨by decide +kernel⟩
+def finiteCap22Ok : PLift (qB          5 2 finiteCap22 finiteCap21 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap23 : CapFrame := eval% (capBack 5 1 finiteCap22)
+def finiteCap23 : qC := eval% (capBack 5 1 finiteCap22)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap23Ok : PLift (checkCapRow 5 1 finiteCap23 finiteCap22 = true) := ⟨by decide +kernel⟩
+def finiteCap23Ok : PLift (qB          5 1 finiteCap23 finiteCap22 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap24 : CapFrame := eval% (capBack 5 0 finiteCap23)
+def zk : qC := eval% (capBack 5 0 finiteCap23)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap24Ok : PLift (checkCapRow 5 0 finiteCap24 finiteCap23 = true) := ⟨by decide +kernel⟩
+def finiteCap24Ok : PLift (qB          5 0 zk          finiteCap23 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap25 : CapFrame := eval% (capBack 5 11 finiteCap24)
+def finiteCap25 : qC := eval% (capBack 5 11 zk)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap25Ok : PLift (checkCapRow 5 11 finiteCap25 finiteCap24 = true) := ⟨by decide +kernel⟩
+def finiteCap25Ok : PLift (qB          5 11 finiteCap25 zk          = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap26 : CapFrame := eval% (capBack 5 10 finiteCap25)
+def finiteCap26 : qC := eval% (capBack 5 10 finiteCap25)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap26Ok : PLift (checkCapRow 5 10 finiteCap26 finiteCap25 = true) := ⟨by decide +kernel⟩
+def finiteCap26Ok : PLift (qB          5 10 finiteCap26 finiteCap25 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap27 : CapFrame := eval% (capBack 5 9 finiteCap26)
+def finiteCap27 : qC := eval% (capBack 5 9 finiteCap26)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap27Ok : PLift (checkCapRow 5 9 finiteCap27 finiteCap26 = true) := ⟨by decide +kernel⟩
+def finiteCap27Ok : PLift (qB          5 9 finiteCap27 finiteCap26 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap28 : CapFrame := eval% (capBack 5 8 finiteCap27)
+def finiteCap28 : qC := eval% (capBack 5 8 finiteCap27)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap28Ok : PLift (checkCapRow 5 8 finiteCap28 finiteCap27 = true) := ⟨by decide +kernel⟩
+def finiteCap28Ok : PLift (qB          5 8 finiteCap28 finiteCap27 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap29 : CapFrame := eval% (capBack 5 7 finiteCap28)
+def finiteCap29 : qC := eval% (capBack 5 7 finiteCap28)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap29Ok : PLift (checkCapRow 5 7 finiteCap29 finiteCap28 = true) := ⟨by decide +kernel⟩
+def finiteCap29Ok : PLift (qB          5 7 finiteCap29 finiteCap28 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap30 : CapFrame := eval% (capBack 5 6 finiteCap29)
+def finiteCap30 : qC := eval% (capBack 5 6 finiteCap29)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap30Ok : PLift (checkCapRow 5 6 finiteCap30 finiteCap29 = true) := ⟨by decide +kernel⟩
+def finiteCap30Ok : PLift (qB          5 6 finiteCap30 finiteCap29 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap31 : CapFrame := eval% (capBack 5 5 finiteCap30)
+def finiteCap31 : qC := eval% (capBack 5 5 finiteCap30)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap31Ok : PLift (checkCapRow 5 5 finiteCap31 finiteCap30 = true) := ⟨by decide +kernel⟩
+def finiteCap31Ok : PLift (qB          5 5 finiteCap31 finiteCap30 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap32 : CapFrame := eval% (capBack 5 4 finiteCap31)
+def finiteCap32 : qC := eval% (capBack 5 4 finiteCap31)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap32Ok : PLift (checkCapRow 5 4 finiteCap32 finiteCap31 = true) := ⟨by decide +kernel⟩
+def finiteCap32Ok : PLift (qB          5 4 finiteCap32 finiteCap31 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap33 : CapFrame := eval% (capBack 5 3 finiteCap32)
+def zv : qC := eval% (capBack 5 3 finiteCap32)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap33Ok : PLift (checkCapRow 5 3 finiteCap33 finiteCap32 = true) := ⟨by decide +kernel⟩
+def finiteCap33Ok : PLift (qB          5 3 zv          finiteCap32 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap34 : CapFrame := eval% (capBack 5 2 finiteCap33)
+def zu : qC := eval% (capBack 5 2 zv)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap34Ok : PLift (checkCapRow 5 2 finiteCap34 finiteCap33 = true) := ⟨by decide +kernel⟩
+def finiteCap34Ok : PLift (qB          5 2 zu          zv          = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap35 : CapFrame := eval% (capBack 5 1 finiteCap34)
+def zt : qC := eval% (capBack 5 1 zu)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap35Ok : PLift (checkCapRow 5 1 finiteCap35 finiteCap34 = true) := ⟨by decide +kernel⟩
+def finiteCap35Ok : PLift (qB          5 1 zt          zu          = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap36 : CapFrame := eval% (capBack 5 0 finiteCap35)
+def finiteCap36 : qC := eval% (capBack 5 0 zt)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap36Ok : PLift (checkCapRow 5 0 finiteCap36 finiteCap35 = true) := ⟨by decide +kernel⟩
+def finiteCap36Ok : PLift (qB          5 0 finiteCap36 zt          = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap37 : CapFrame := eval% (capBack 5 11 finiteCap36)
+def finiteCap37 : qC := eval% (capBack 5 11 finiteCap36)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap37Ok : PLift (checkCapRow 5 11 finiteCap37 finiteCap36 = true) := ⟨by decide +kernel⟩
+def finiteCap37Ok : PLift (qB          5 11 finiteCap37 finiteCap36 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap38 : CapFrame := eval% (capBack 5 10 finiteCap37)
+def finiteCap38 : qC := eval% (capBack 5 10 finiteCap37)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap38Ok : PLift (checkCapRow 5 10 finiteCap38 finiteCap37 = true) := ⟨by decide +kernel⟩
+def finiteCap38Ok : PLift (qB          5 10 finiteCap38 finiteCap37 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap39 : CapFrame := eval% (capBack 5 9 finiteCap38)
+def finiteCap39 : qC := eval% (capBack 5 9 finiteCap38)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap39Ok : PLift (checkCapRow 5 9 finiteCap39 finiteCap38 = true) := ⟨by decide +kernel⟩
+def finiteCap39Ok : PLift (qB          5 9 finiteCap39 finiteCap38 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap40 : CapFrame := eval% (capBack 5 8 finiteCap39)
+def finiteCap40 : qC := eval% (capBack 5 8 finiteCap39)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap40Ok : PLift (checkCapRow 5 8 finiteCap40 finiteCap39 = true) := ⟨by decide +kernel⟩
+def finiteCap40Ok : PLift (qB          5 8 finiteCap40 finiteCap39 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap41 : CapFrame := eval% (capBack 5 7 finiteCap40)
+def finiteCap41 : qC := eval% (capBack 5 7 finiteCap40)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap41Ok : PLift (checkCapRow 5 7 finiteCap41 finiteCap40 = true) := ⟨by decide +kernel⟩
+def finiteCap41Ok : PLift (qB          5 7 finiteCap41 finiteCap40 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap42 : CapFrame := eval% (capBack 5 6 finiteCap41)
+def finiteCap42 : qC := eval% (capBack 5 6 finiteCap41)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap42Ok : PLift (checkCapRow 5 6 finiteCap42 finiteCap41 = true) := ⟨by decide +kernel⟩
+def finiteCap42Ok : PLift (qB          5 6 finiteCap42 finiteCap41 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap43 : CapFrame := eval% (capBack 5 5 finiteCap42)
+def finiteCap43 : qC := eval% (capBack 5 5 finiteCap42)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap43Ok : PLift (checkCapRow 5 5 finiteCap43 finiteCap42 = true) := ⟨by decide +kernel⟩
+def finiteCap43Ok : PLift (qB          5 5 finiteCap43 finiteCap42 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap44 : CapFrame := eval% (capBack 5 4 finiteCap43)
+def finiteCap44 : qC := eval% (capBack 5 4 finiteCap43)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap44Ok : PLift (checkCapRow 5 4 finiteCap44 finiteCap43 = true) := ⟨by decide +kernel⟩
+def finiteCap44Ok : PLift (qB          5 4 finiteCap44 finiteCap43 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap45 : CapFrame := eval% (capBack 5 3 finiteCap44)
+def finiteCap45 : qC := eval% (capBack 5 3 finiteCap44)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap45Ok : PLift (checkCapRow 5 3 finiteCap45 finiteCap44 = true) := ⟨by decide +kernel⟩
+def finiteCap45Ok : PLift (qB          5 3 finiteCap45 finiteCap44 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap46 : CapFrame := eval% (capBack 5 2 finiteCap45)
+def finiteCap46 : qC := eval% (capBack 5 2 finiteCap45)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap46Ok : PLift (checkCapRow 5 2 finiteCap46 finiteCap45 = true) := ⟨by decide +kernel⟩
+def finiteCap46Ok : PLift (qB          5 2 finiteCap46 finiteCap45 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap47 : CapFrame := eval% (capBack 5 1 finiteCap46)
+def finiteCap47 : qC := eval% (capBack 5 1 finiteCap46)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap47Ok : PLift (checkCapRow 5 1 finiteCap47 finiteCap46 = true) := ⟨by decide +kernel⟩
+def finiteCap47Ok : PLift (qB          5 1 finiteCap47 finiteCap46 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap48 : CapFrame := eval% (capBack 5 0 finiteCap47)
+def finiteCap48 : qC := eval% (capBack 5 0 finiteCap47)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap48Ok : PLift (checkCapRow 5 0 finiteCap48 finiteCap47 = true) := ⟨by decide +kernel⟩
+def finiteCap48Ok : PLift (qB          5 0 finiteCap48 finiteCap47 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap49 : CapFrame := eval% (capBack 5 11 finiteCap48)
+def finiteCap49 : qC := eval% (capBack 5 11 finiteCap48)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap49Ok : PLift (checkCapRow 5 11 finiteCap49 finiteCap48 = true) := ⟨by decide +kernel⟩
+def finiteCap49Ok : PLift (qB          5 11 finiteCap49 finiteCap48 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap50 : CapFrame := eval% (capBack 5 10 finiteCap49)
+def finiteCap50 : qC := eval% (capBack 5 10 finiteCap49)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap50Ok : PLift (checkCapRow 5 10 finiteCap50 finiteCap49 = true) := ⟨by decide +kernel⟩
+def finiteCap50Ok : PLift (qB          5 10 finiteCap50 finiteCap49 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap51 : CapFrame := eval% (capBack 5 9 finiteCap50)
+def finiteCap51 : qC := eval% (capBack 5 9 finiteCap50)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap51Ok : PLift (checkCapRow 5 9 finiteCap51 finiteCap50 = true) := ⟨by decide +kernel⟩
+def finiteCap51Ok : PLift (qB          5 9 finiteCap51 finiteCap50 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap52 : CapFrame := eval% (capBack 5 8 finiteCap51)
+def finiteCap52 : qC := eval% (capBack 5 8 finiteCap51)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap52Ok : PLift (checkCapRow 5 8 finiteCap52 finiteCap51 = true) := ⟨by decide +kernel⟩
+def finiteCap52Ok : PLift (qB          5 8 finiteCap52 finiteCap51 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap53 : CapFrame := eval% (capBack 5 7 finiteCap52)
+def finiteCap53 : qC := eval% (capBack 5 7 finiteCap52)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap53Ok : PLift (checkCapRow 5 7 finiteCap53 finiteCap52 = true) := ⟨by decide +kernel⟩
+def finiteCap53Ok : PLift (qB          5 7 finiteCap53 finiteCap52 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap54 : CapFrame := eval% (capBack 5 6 finiteCap53)
+def finiteCap54 : qC := eval% (capBack 5 6 finiteCap53)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap54Ok : PLift (checkCapRow 5 6 finiteCap54 finiteCap53 = true) := ⟨by decide +kernel⟩
+def finiteCap54Ok : PLift (qB          5 6 finiteCap54 finiteCap53 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap55 : CapFrame := eval% (capBack 5 5 finiteCap54)
+def finiteCap55 : qC := eval% (capBack 5 5 finiteCap54)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap55Ok : PLift (checkCapRow 5 5 finiteCap55 finiteCap54 = true) := ⟨by decide +kernel⟩
+def finiteCap55Ok : PLift (qB          5 5 finiteCap55 finiteCap54 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap56 : CapFrame := eval% (capBack 5 4 finiteCap55)
+def finiteCap56 : qC := eval% (capBack 5 4 finiteCap55)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap56Ok : PLift (checkCapRow 5 4 finiteCap56 finiteCap55 = true) := ⟨by decide +kernel⟩
+def finiteCap56Ok : PLift (qB          5 4 finiteCap56 finiteCap55 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap57 : CapFrame := eval% (capBack 5 3 finiteCap56)
+def finiteCap57 : qC := eval% (capBack 5 3 finiteCap56)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap57Ok : PLift (checkCapRow 5 3 finiteCap57 finiteCap56 = true) := ⟨by decide +kernel⟩
+def finiteCap57Ok : PLift (qB          5 3 finiteCap57 finiteCap56 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap58 : CapFrame := eval% (capBack 5 2 finiteCap57)
+def finiteCap58 : qC := eval% (capBack 5 2 finiteCap57)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap58Ok : PLift (checkCapRow 5 2 finiteCap58 finiteCap57 = true) := ⟨by decide +kernel⟩
+def finiteCap58Ok : PLift (qB          5 2 finiteCap58 finiteCap57 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap59 : CapFrame := eval% (capBack 5 1 finiteCap58)
+def finiteCap59 : qC := eval% (capBack 5 1 finiteCap58)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap59Ok : PLift (checkCapRow 5 1 finiteCap59 finiteCap58 = true) := ⟨by decide +kernel⟩
+def finiteCap59Ok : PLift (qB          5 1 finiteCap59 finiteCap58 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap60 : CapFrame := eval% (capBack 5 0 finiteCap59)
+def finiteCap60 : qC := eval% (capBack 5 0 finiteCap59)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap60Ok : PLift (checkCapRow 5 0 finiteCap60 finiteCap59 = true) := ⟨by decide +kernel⟩
+def finiteCap60Ok : PLift (qB          5 0 finiteCap60 finiteCap59 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap61 : CapFrame := eval% (capBack 5 11 finiteCap60)
+def finiteCap61 : qC := eval% (capBack 5 11 finiteCap60)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap61Ok : PLift (checkCapRow 5 11 finiteCap61 finiteCap60 = true) := ⟨by decide +kernel⟩
+def finiteCap61Ok : PLift (qB          5 11 finiteCap61 finiteCap60 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap62 : CapFrame := eval% (capBack 5 10 finiteCap61)
+def finiteCap62 : qC := eval% (capBack 5 10 finiteCap61)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap62Ok : PLift (checkCapRow 5 10 finiteCap62 finiteCap61 = true) := ⟨by decide +kernel⟩
+def finiteCap62Ok : PLift (qB          5 10 finiteCap62 finiteCap61 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap63 : CapFrame := eval% (capBack 5 9 finiteCap62)
+def finiteCap63 : qC := eval% (capBack 5 9 finiteCap62)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap63Ok : PLift (checkCapRow 5 9 finiteCap63 finiteCap62 = true) := ⟨by decide +kernel⟩
+def finiteCap63Ok : PLift (qB          5 9 finiteCap63 finiteCap62 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap64 : CapFrame := eval% (capBack 5 8 finiteCap63)
+def finiteCap64 : qC := eval% (capBack 5 8 finiteCap63)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap64Ok : PLift (checkCapRow 5 8 finiteCap64 finiteCap63 = true) := ⟨by decide +kernel⟩
+def finiteCap64Ok : PLift (qB          5 8 finiteCap64 finiteCap63 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap65 : CapFrame := eval% (capBack 5 7 finiteCap64)
+def finiteCap65 : qC := eval% (capBack 5 7 finiteCap64)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap65Ok : PLift (checkCapRow 5 7 finiteCap65 finiteCap64 = true) := ⟨by decide +kernel⟩
+def finiteCap65Ok : PLift (qB          5 7 finiteCap65 finiteCap64 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap66 : CapFrame := eval% (capBack 5 6 finiteCap65)
+def finiteCap66 : qC := eval% (capBack 5 6 finiteCap65)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap66Ok : PLift (checkCapRow 5 6 finiteCap66 finiteCap65 = true) := ⟨by decide +kernel⟩
+def finiteCap66Ok : PLift (qB          5 6 finiteCap66 finiteCap65 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap67 : CapFrame := eval% (capBack 5 5 finiteCap66)
+def finiteCap67 : qC := eval% (capBack 5 5 finiteCap66)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap67Ok : PLift (checkCapRow 5 5 finiteCap67 finiteCap66 = true) := ⟨by decide +kernel⟩
+def finiteCap67Ok : PLift (qB          5 5 finiteCap67 finiteCap66 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap68 : CapFrame := eval% (capBack 5 4 finiteCap67)
+def finiteCap68 : qC := eval% (capBack 5 4 finiteCap67)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap68Ok : PLift (checkCapRow 5 4 finiteCap68 finiteCap67 = true) := ⟨by decide +kernel⟩
+def finiteCap68Ok : PLift (qB          5 4 finiteCap68 finiteCap67 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap69 : CapFrame := eval% (capBack 5 3 finiteCap68)
+def finiteCap69 : qC := eval% (capBack 5 3 finiteCap68)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap69Ok : PLift (checkCapRow 5 3 finiteCap69 finiteCap68 = true) := ⟨by decide +kernel⟩
+def finiteCap69Ok : PLift (qB          5 3 finiteCap69 finiteCap68 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap70 : CapFrame := eval% (capBack 5 2 finiteCap69)
+def finiteCap70 : qC := eval% (capBack 5 2 finiteCap69)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap70Ok : PLift (checkCapRow 5 2 finiteCap70 finiteCap69 = true) := ⟨by decide +kernel⟩
+def finiteCap70Ok : PLift (qB          5 2 finiteCap70 finiteCap69 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap71 : CapFrame := eval% (capBack 5 1 finiteCap70)
+def finiteCap71 : qC := eval% (capBack 5 1 finiteCap70)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap71Ok : PLift (checkCapRow 5 1 finiteCap71 finiteCap70 = true) := ⟨by decide +kernel⟩
+def finiteCap71Ok : PLift (qB          5 1 finiteCap71 finiteCap70 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap72 : CapFrame := eval% (capBack 5 0 finiteCap71)
+def finiteCap72 : qC := eval% (capBack 5 0 finiteCap71)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap72Ok : PLift (checkCapRow 5 0 finiteCap72 finiteCap71 = true) := ⟨by decide +kernel⟩
+def finiteCap72Ok : PLift (qB          5 0 finiteCap72 finiteCap71 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap73 : CapFrame := eval% (capBack 5 11 finiteCap72)
+def finiteCap73 : qC := eval% (capBack 5 11 finiteCap72)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap73Ok : PLift (checkCapRow 5 11 finiteCap73 finiteCap72 = true) := ⟨by decide +kernel⟩
+def finiteCap73Ok : PLift (qB          5 11 finiteCap73 finiteCap72 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap74 : CapFrame := eval% (capBack 5 10 finiteCap73)
+def finiteCap74 : qC := eval% (capBack 5 10 finiteCap73)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap74Ok : PLift (checkCapRow 5 10 finiteCap74 finiteCap73 = true) := ⟨by decide +kernel⟩
+def finiteCap74Ok : PLift (qB          5 10 finiteCap74 finiteCap73 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap75 : CapFrame := eval% (capBack 5 9 finiteCap74)
+def finiteCap75 : qC := eval% (capBack 5 9 finiteCap74)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap75Ok : PLift (checkCapRow 5 9 finiteCap75 finiteCap74 = true) := ⟨by decide +kernel⟩
+def finiteCap75Ok : PLift (qB          5 9 finiteCap75 finiteCap74 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap76 : CapFrame := eval% (capBack 5 8 finiteCap75)
+def finiteCap76 : qC := eval% (capBack 5 8 finiteCap75)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap76Ok : PLift (checkCapRow 5 8 finiteCap76 finiteCap75 = true) := ⟨by decide +kernel⟩
+def finiteCap76Ok : PLift (qB          5 8 finiteCap76 finiteCap75 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap77 : CapFrame := eval% (capBack 5 7 finiteCap76)
+def finiteCap77 : qC := eval% (capBack 5 7 finiteCap76)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap77Ok : PLift (checkCapRow 5 7 finiteCap77 finiteCap76 = true) := ⟨by decide +kernel⟩
+def finiteCap77Ok : PLift (qB          5 7 finiteCap77 finiteCap76 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap78 : CapFrame := eval% (capBack 5 6 finiteCap77)
+def finiteCap78 : qC := eval% (capBack 5 6 finiteCap77)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap78Ok : PLift (checkCapRow 5 6 finiteCap78 finiteCap77 = true) := ⟨by decide +kernel⟩
+def finiteCap78Ok : PLift (qB          5 6 finiteCap78 finiteCap77 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap79 : CapFrame := eval% (capBack 5 5 finiteCap78)
+def finiteCap79 : qC := eval% (capBack 5 5 finiteCap78)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap79Ok : PLift (checkCapRow 5 5 finiteCap79 finiteCap78 = true) := ⟨by decide +kernel⟩
+def finiteCap79Ok : PLift (qB          5 5 finiteCap79 finiteCap78 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap80 : CapFrame := eval% (capBack 5 4 finiteCap79)
+def finiteCap80 : qC := eval% (capBack 5 4 finiteCap79)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap80Ok : PLift (checkCapRow 5 4 finiteCap80 finiteCap79 = true) := ⟨by decide +kernel⟩
+def finiteCap80Ok : PLift (qB          5 4 finiteCap80 finiteCap79 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap81 : CapFrame := eval% (capBack 5 3 finiteCap80)
+def finiteCap81 : qC := eval% (capBack 5 3 finiteCap80)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap81Ok : PLift (checkCapRow 5 3 finiteCap81 finiteCap80 = true) := ⟨by decide +kernel⟩
+def finiteCap81Ok : PLift (qB          5 3 finiteCap81 finiteCap80 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap82 : CapFrame := eval% (capBack 5 2 finiteCap81)
+def finiteCap82 : qC := eval% (capBack 5 2 finiteCap81)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap82Ok : PLift (checkCapRow 5 2 finiteCap82 finiteCap81 = true) := ⟨by decide +kernel⟩
+def finiteCap82Ok : PLift (qB          5 2 finiteCap82 finiteCap81 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap83 : CapFrame := eval% (capBack 5 1 finiteCap82)
+def finiteCap83 : qC := eval% (capBack 5 1 finiteCap82)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap83Ok : PLift (checkCapRow 5 1 finiteCap83 finiteCap82 = true) := ⟨by decide +kernel⟩
+def finiteCap83Ok : PLift (qB          5 1 finiteCap83 finiteCap82 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap84 : CapFrame := eval% (capBack 5 0 finiteCap83)
+def finiteCap84 : qC := eval% (capBack 5 0 finiteCap83)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap84Ok : PLift (checkCapRow 5 0 finiteCap84 finiteCap83 = true) := ⟨by decide +kernel⟩
+def finiteCap84Ok : PLift (qB          5 0 finiteCap84 finiteCap83 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap85 : CapFrame := eval% (capBack 5 11 finiteCap84)
+def finiteCap85 : qC := eval% (capBack 5 11 finiteCap84)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap85Ok : PLift (checkCapRow 5 11 finiteCap85 finiteCap84 = true) := ⟨by decide +kernel⟩
+def finiteCap85Ok : PLift (qB          5 11 finiteCap85 finiteCap84 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap86 : CapFrame := eval% (capBack 5 10 finiteCap85)
+def finiteCap86 : qC := eval% (capBack 5 10 finiteCap85)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap86Ok : PLift (checkCapRow 5 10 finiteCap86 finiteCap85 = true) := ⟨by decide +kernel⟩
+def finiteCap86Ok : PLift (qB          5 10 finiteCap86 finiteCap85 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap87 : CapFrame := eval% (capBack 5 9 finiteCap86)
+def finiteCap87 : qC := eval% (capBack 5 9 finiteCap86)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap87Ok : PLift (checkCapRow 5 9 finiteCap87 finiteCap86 = true) := ⟨by decide +kernel⟩
+def finiteCap87Ok : PLift (qB          5 9 finiteCap87 finiteCap86 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap88 : CapFrame := eval% (capBack 5 8 finiteCap87)
+def finiteCap88 : qC := eval% (capBack 5 8 finiteCap87)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap88Ok : PLift (checkCapRow 5 8 finiteCap88 finiteCap87 = true) := ⟨by decide +kernel⟩
+def finiteCap88Ok : PLift (qB          5 8 finiteCap88 finiteCap87 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap89 : CapFrame := eval% (capBack 5 7 finiteCap88)
+def finiteCap89 : qC := eval% (capBack 5 7 finiteCap88)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap89Ok : PLift (checkCapRow 5 7 finiteCap89 finiteCap88 = true) := ⟨by decide +kernel⟩
+def finiteCap89Ok : PLift (qB          5 7 finiteCap89 finiteCap88 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap90 : CapFrame := eval% (capBack 5 6 finiteCap89)
+def finiteCap90 : qC := eval% (capBack 5 6 finiteCap89)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap90Ok : PLift (checkCapRow 5 6 finiteCap90 finiteCap89 = true) := ⟨by decide +kernel⟩
+def finiteCap90Ok : PLift (qB          5 6 finiteCap90 finiteCap89 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap91 : CapFrame := eval% (capBack 5 5 finiteCap90)
+def finiteCap91 : qC := eval% (capBack 5 5 finiteCap90)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap91Ok : PLift (checkCapRow 5 5 finiteCap91 finiteCap90 = true) := ⟨by decide +kernel⟩
+def finiteCap91Ok : PLift (qB          5 5 finiteCap91 finiteCap90 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap92 : CapFrame := eval% (capBack 5 4 finiteCap91)
+def finiteCap92 : qC := eval% (capBack 5 4 finiteCap91)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap92Ok : PLift (checkCapRow 5 4 finiteCap92 finiteCap91 = true) := ⟨by decide +kernel⟩
+def finiteCap92Ok : PLift (qB          5 4 finiteCap92 finiteCap91 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap93 : CapFrame := eval% (capBack 5 3 finiteCap92)
+def finiteCap93 : qC := eval% (capBack 5 3 finiteCap92)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap93Ok : PLift (checkCapRow 5 3 finiteCap93 finiteCap92 = true) := ⟨by decide +kernel⟩
+def finiteCap93Ok : PLift (qB          5 3 finiteCap93 finiteCap92 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap94 : CapFrame := eval% (capBack 5 2 finiteCap93)
+def finiteCap94 : qC := eval% (capBack 5 2 finiteCap93)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap94Ok : PLift (checkCapRow 5 2 finiteCap94 finiteCap93 = true) := ⟨by decide +kernel⟩
+def finiteCap94Ok : PLift (qB          5 2 finiteCap94 finiteCap93 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap95 : CapFrame := eval% (capBack 5 1 finiteCap94)
+def finiteCap95 : qC := eval% (capBack 5 1 finiteCap94)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap95Ok : PLift (checkCapRow 5 1 finiteCap95 finiteCap94 = true) := ⟨by decide +kernel⟩
+def finiteCap95Ok : PLift (qB          5 1 finiteCap95 finiteCap94 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap96 : CapFrame := eval% (capBack 5 0 finiteCap95)
+def finiteCap96 : qC := eval% (capBack 5 0 finiteCap95)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap96Ok : PLift (checkCapRow 5 0 finiteCap96 finiteCap95 = true) := ⟨by decide +kernel⟩
+def finiteCap96Ok : PLift (qB          5 0 finiteCap96 finiteCap95 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap97 : CapFrame := eval% (capBack 5 11 finiteCap96)
+def finiteCap97 : qC := eval% (capBack 5 11 finiteCap96)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap97Ok : PLift (checkCapRow 5 11 finiteCap97 finiteCap96 = true) := ⟨by decide +kernel⟩
+def finiteCap97Ok : PLift (qB          5 11 finiteCap97 finiteCap96 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap98 : CapFrame := eval% (capBack 5 10 finiteCap97)
+def finiteCap98 : qC := eval% (capBack 5 10 finiteCap97)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap98Ok : PLift (checkCapRow 5 10 finiteCap98 finiteCap97 = true) := ⟨by decide +kernel⟩
+def finiteCap98Ok : PLift (qB          5 10 finiteCap98 finiteCap97 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap99 : CapFrame := eval% (capBack 5 9 finiteCap98)
+def finiteCap99 : qC := eval% (capBack 5 9 finiteCap98)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap99Ok : PLift (checkCapRow 5 9 finiteCap99 finiteCap98 = true) := ⟨by decide +kernel⟩
+def finiteCap99Ok : PLift (qB          5 9 finiteCap99 finiteCap98 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap100 : CapFrame := eval% (capBack 5 8 finiteCap99)
+def finiteCap100 : qC := eval% (capBack 5 8 finiteCap99)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap100Ok : PLift (checkCapRow 5 8 finiteCap100 finiteCap99 = true) := ⟨by decide +kernel⟩
+def finiteCap100Ok : PLift (qB          5 8 finiteCap100 finiteCap99 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap101 : CapFrame := eval% (capBack 5 7 finiteCap100)
+def finiteCap101 : qC := eval% (capBack 5 7 finiteCap100)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap101Ok : PLift (checkCapRow 5 7 finiteCap101 finiteCap100 = true) := ⟨by decide +kernel⟩
+def finiteCap101Ok : PLift (qB          5 7 finiteCap101 finiteCap100 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap102 : CapFrame := eval% (capBack 5 6 finiteCap101)
+def finiteCap102 : qC := eval% (capBack 5 6 finiteCap101)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap102Ok : PLift (checkCapRow 5 6 finiteCap102 finiteCap101 = true) := ⟨by decide +kernel⟩
+def finiteCap102Ok : PLift (qB          5 6 finiteCap102 finiteCap101 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap103 : CapFrame := eval% (capBack 5 5 finiteCap102)
+def finiteCap103 : qC := eval% (capBack 5 5 finiteCap102)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap103Ok : PLift (checkCapRow 5 5 finiteCap103 finiteCap102 = true) := ⟨by decide +kernel⟩
+def finiteCap103Ok : PLift (qB          5 5 finiteCap103 finiteCap102 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap104 : CapFrame := eval% (capBack 5 4 finiteCap103)
+def finiteCap104 : qC := eval% (capBack 5 4 finiteCap103)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap104Ok : PLift (checkCapRow 5 4 finiteCap104 finiteCap103 = true) := ⟨by decide +kernel⟩
+def finiteCap104Ok : PLift (qB          5 4 finiteCap104 finiteCap103 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap105 : CapFrame := eval% (capBack 5 3 finiteCap104)
+def finiteCap105 : qC := eval% (capBack 5 3 finiteCap104)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap105Ok : PLift (checkCapRow 5 3 finiteCap105 finiteCap104 = true) := ⟨by decide +kernel⟩
+def finiteCap105Ok : PLift (qB          5 3 finiteCap105 finiteCap104 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap106 : CapFrame := eval% (capBack 5 2 finiteCap105)
+def finiteCap106 : qC := eval% (capBack 5 2 finiteCap105)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap106Ok : PLift (checkCapRow 5 2 finiteCap106 finiteCap105 = true) := ⟨by decide +kernel⟩
+def finiteCap106Ok : PLift (qB          5 2 finiteCap106 finiteCap105 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap107 : CapFrame := eval% (capBack 5 1 finiteCap106)
+def finiteCap107 : qC := eval% (capBack 5 1 finiteCap106)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap107Ok : PLift (checkCapRow 5 1 finiteCap107 finiteCap106 = true) := ⟨by decide +kernel⟩
+def finiteCap107Ok : PLift (qB          5 1 finiteCap107 finiteCap106 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap108 : CapFrame := eval% (capBack 5 0 finiteCap107)
+def finiteCap108 : qC := eval% (capBack 5 0 finiteCap107)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap108Ok : PLift (checkCapRow 5 0 finiteCap108 finiteCap107 = true) := ⟨by decide +kernel⟩
+def finiteCap108Ok : PLift (qB          5 0 finiteCap108 finiteCap107 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap109 : CapFrame := eval% (capBack 5 11 finiteCap108)
+def finiteCap109 : qC := eval% (capBack 5 11 finiteCap108)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap109Ok : PLift (checkCapRow 5 11 finiteCap109 finiteCap108 = true) := ⟨by decide +kernel⟩
+def finiteCap109Ok : PLift (qB          5 11 finiteCap109 finiteCap108 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap110 : CapFrame := eval% (capBack 5 10 finiteCap109)
+def finiteCap110 : qC := eval% (capBack 5 10 finiteCap109)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap110Ok : PLift (checkCapRow 5 10 finiteCap110 finiteCap109 = true) := ⟨by decide +kernel⟩
+def finiteCap110Ok : PLift (qB          5 10 finiteCap110 finiteCap109 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap111 : CapFrame := eval% (capBack 5 9 finiteCap110)
+def finiteCap111 : qC := eval% (capBack 5 9 finiteCap110)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap111Ok : PLift (checkCapRow 5 9 finiteCap111 finiteCap110 = true) := ⟨by decide +kernel⟩
+def finiteCap111Ok : PLift (qB          5 9 finiteCap111 finiteCap110 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap112 : CapFrame := eval% (capBack 5 8 finiteCap111)
+def finiteCap112 : qC := eval% (capBack 5 8 finiteCap111)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap112Ok : PLift (checkCapRow 5 8 finiteCap112 finiteCap111 = true) := ⟨by decide +kernel⟩
+def finiteCap112Ok : PLift (qB          5 8 finiteCap112 finiteCap111 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap113 : CapFrame := eval% (capBack 5 7 finiteCap112)
+def finiteCap113 : qC := eval% (capBack 5 7 finiteCap112)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap113Ok : PLift (checkCapRow 5 7 finiteCap113 finiteCap112 = true) := ⟨by decide +kernel⟩
+def finiteCap113Ok : PLift (qB          5 7 finiteCap113 finiteCap112 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap114 : CapFrame := eval% (capBack 5 6 finiteCap113)
+def finiteCap114 : qC := eval% (capBack 5 6 finiteCap113)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap114Ok : PLift (checkCapRow 5 6 finiteCap114 finiteCap113 = true) := ⟨by decide +kernel⟩
+def finiteCap114Ok : PLift (qB          5 6 finiteCap114 finiteCap113 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap115 : CapFrame := eval% (capBack 5 5 finiteCap114)
+def finiteCap115 : qC := eval% (capBack 5 5 finiteCap114)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap115Ok : PLift (checkCapRow 5 5 finiteCap115 finiteCap114 = true) := ⟨by decide +kernel⟩
+def finiteCap115Ok : PLift (qB          5 5 finiteCap115 finiteCap114 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap116 : CapFrame := eval% (capBack 5 4 finiteCap115)
+def finiteCap116 : qC := eval% (capBack 5 4 finiteCap115)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap116Ok : PLift (checkCapRow 5 4 finiteCap116 finiteCap115 = true) := ⟨by decide +kernel⟩
+def finiteCap116Ok : PLift (qB          5 4 finiteCap116 finiteCap115 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap117 : CapFrame := eval% (capBack 5 3 finiteCap116)
+def finiteCap117 : qC := eval% (capBack 5 3 finiteCap116)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap117Ok : PLift (checkCapRow 5 3 finiteCap117 finiteCap116 = true) := ⟨by decide +kernel⟩
+def finiteCap117Ok : PLift (qB          5 3 finiteCap117 finiteCap116 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap118 : CapFrame := eval% (capBack 5 2 finiteCap117)
+def finiteCap118 : qC := eval% (capBack 5 2 finiteCap117)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap118Ok : PLift (checkCapRow 5 2 finiteCap118 finiteCap117 = true) := ⟨by decide +kernel⟩
+def finiteCap118Ok : PLift (qB          5 2 finiteCap118 finiteCap117 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap119 : CapFrame := eval% (capBack 5 1 finiteCap118)
+def finiteCap119 : qC := eval% (capBack 5 1 finiteCap118)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap119Ok : PLift (checkCapRow 5 1 finiteCap119 finiteCap118 = true) := ⟨by decide +kernel⟩
+def finiteCap119Ok : PLift (qB          5 1 finiteCap119 finiteCap118 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap120 : CapFrame := eval% (capBack 5 0 finiteCap119)
+def finiteCap120 : qC := eval% (capBack 5 0 finiteCap119)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap120Ok : PLift (checkCapRow 5 0 finiteCap120 finiteCap119 = true) := ⟨by decide +kernel⟩
+def finiteCap120Ok : PLift (qB          5 0 finiteCap120 finiteCap119 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap121 : CapFrame := eval% (capBack 5 11 finiteCap120)
+def finiteCap121 : qC := eval% (capBack 5 11 finiteCap120)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap121Ok : PLift (checkCapRow 5 11 finiteCap121 finiteCap120 = true) := ⟨by decide +kernel⟩
+def finiteCap121Ok : PLift (qB          5 11 finiteCap121 finiteCap120 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap122 : CapFrame := eval% (capBack 5 10 finiteCap121)
+def finiteCap122 : qC := eval% (capBack 5 10 finiteCap121)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap122Ok : PLift (checkCapRow 5 10 finiteCap122 finiteCap121 = true) := ⟨by decide +kernel⟩
+def finiteCap122Ok : PLift (qB          5 10 finiteCap122 finiteCap121 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap123 : CapFrame := eval% (capBack 5 9 finiteCap122)
+def finiteCap123 : qC := eval% (capBack 5 9 finiteCap122)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap123Ok : PLift (checkCapRow 5 9 finiteCap123 finiteCap122 = true) := ⟨by decide +kernel⟩
+def finiteCap123Ok : PLift (qB          5 9 finiteCap123 finiteCap122 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap124 : CapFrame := eval% (capBack 5 8 finiteCap123)
+def finiteCap124 : qC := eval% (capBack 5 8 finiteCap123)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap124Ok : PLift (checkCapRow 5 8 finiteCap124 finiteCap123 = true) := ⟨by decide +kernel⟩
+def finiteCap124Ok : PLift (qB          5 8 finiteCap124 finiteCap123 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap125 : CapFrame := eval% (capBack 5 7 finiteCap124)
+def finiteCap125 : qC := eval% (capBack 5 7 finiteCap124)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap125Ok : PLift (checkCapRow 5 7 finiteCap125 finiteCap124 = true) := ⟨by decide +kernel⟩
+def finiteCap125Ok : PLift (qB          5 7 finiteCap125 finiteCap124 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap126 : CapFrame := eval% (capBack 5 6 finiteCap125)
+def finiteCap126 : qC := eval% (capBack 5 6 finiteCap125)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap126Ok : PLift (checkCapRow 5 6 finiteCap126 finiteCap125 = true) := ⟨by decide +kernel⟩
+def finiteCap126Ok : PLift (qB          5 6 finiteCap126 finiteCap125 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap127 : CapFrame := eval% (capBack 5 5 finiteCap126)
+def finiteCap127 : qC := eval% (capBack 5 5 finiteCap126)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap127Ok : PLift (checkCapRow 5 5 finiteCap127 finiteCap126 = true) := ⟨by decide +kernel⟩
+def finiteCap127Ok : PLift (qB          5 5 finiteCap127 finiteCap126 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap128 : CapFrame := eval% (capBack 5 4 finiteCap127)
+def finiteCap128 : qC := eval% (capBack 5 4 finiteCap127)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap128Ok : PLift (checkCapRow 5 4 finiteCap128 finiteCap127 = true) := ⟨by decide +kernel⟩
+def finiteCap128Ok : PLift (qB          5 4 finiteCap128 finiteCap127 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap129 : CapFrame := eval% (capBack 5 3 finiteCap128)
+def finiteCap129 : qC := eval% (capBack 5 3 finiteCap128)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap129Ok : PLift (checkCapRow 5 3 finiteCap129 finiteCap128 = true) := ⟨by decide +kernel⟩
+def finiteCap129Ok : PLift (qB          5 3 finiteCap129 finiteCap128 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap130 : CapFrame := eval% (capBack 5 2 finiteCap129)
+def finiteCap130 : qC := eval% (capBack 5 2 finiteCap129)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap130Ok : PLift (checkCapRow 5 2 finiteCap130 finiteCap129 = true) := ⟨by decide +kernel⟩
+def finiteCap130Ok : PLift (qB          5 2 finiteCap130 finiteCap129 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap131 : CapFrame := eval% (capBack 5 1 finiteCap130)
+def finiteCap131 : qC := eval% (capBack 5 1 finiteCap130)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap131Ok : PLift (checkCapRow 5 1 finiteCap131 finiteCap130 = true) := ⟨by decide +kernel⟩
+def finiteCap131Ok : PLift (qB          5 1 finiteCap131 finiteCap130 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap132 : CapFrame := eval% (capBack 5 0 finiteCap131)
+def finiteCap132 : qC := eval% (capBack 5 0 finiteCap131)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap132Ok : PLift (checkCapRow 5 0 finiteCap132 finiteCap131 = true) := ⟨by decide +kernel⟩
+def finiteCap132Ok : PLift (qB          5 0 finiteCap132 finiteCap131 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap133 : CapFrame := eval% (capBack 5 11 finiteCap132)
+def finiteCap133 : qC := eval% (capBack 5 11 finiteCap132)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap133Ok : PLift (checkCapRow 5 11 finiteCap133 finiteCap132 = true) := ⟨by decide +kernel⟩
+def finiteCap133Ok : PLift (qB          5 11 finiteCap133 finiteCap132 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap134 : CapFrame := eval% (capBack 5 10 finiteCap133)
+def finiteCap134 : qC := eval% (capBack 5 10 finiteCap133)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap134Ok : PLift (checkCapRow 5 10 finiteCap134 finiteCap133 = true) := ⟨by decide +kernel⟩
+def finiteCap134Ok : PLift (qB          5 10 finiteCap134 finiteCap133 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap135 : CapFrame := eval% (capBack 5 9 finiteCap134)
+def finiteCap135 : qC := eval% (capBack 5 9 finiteCap134)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap135Ok : PLift (checkCapRow 5 9 finiteCap135 finiteCap134 = true) := ⟨by decide +kernel⟩
+def finiteCap135Ok : PLift (qB          5 9 finiteCap135 finiteCap134 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap136 : CapFrame := eval% (capBack 5 8 finiteCap135)
+def finiteCap136 : qC := eval% (capBack 5 8 finiteCap135)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap136Ok : PLift (checkCapRow 5 8 finiteCap136 finiteCap135 = true) := ⟨by decide +kernel⟩
+def finiteCap136Ok : PLift (qB          5 8 finiteCap136 finiteCap135 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap137 : CapFrame := eval% (capBack 5 7 finiteCap136)
+def finiteCap137 : qC := eval% (capBack 5 7 finiteCap136)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap137Ok : PLift (checkCapRow 5 7 finiteCap137 finiteCap136 = true) := ⟨by decide +kernel⟩
+def finiteCap137Ok : PLift (qB          5 7 finiteCap137 finiteCap136 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap138 : CapFrame := eval% (capBack 5 6 finiteCap137)
+def finiteCap138 : qC := eval% (capBack 5 6 finiteCap137)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap138Ok : PLift (checkCapRow 5 6 finiteCap138 finiteCap137 = true) := ⟨by decide +kernel⟩
+def finiteCap138Ok : PLift (qB          5 6 finiteCap138 finiteCap137 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap139 : CapFrame := eval% (capBack 5 5 finiteCap138)
+def finiteCap139 : qC := eval% (capBack 5 5 finiteCap138)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap139Ok : PLift (checkCapRow 5 5 finiteCap139 finiteCap138 = true) := ⟨by decide +kernel⟩
+def finiteCap139Ok : PLift (qB          5 5 finiteCap139 finiteCap138 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap140 : CapFrame := eval% (capBack 5 4 finiteCap139)
+def finiteCap140 : qC := eval% (capBack 5 4 finiteCap139)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap140Ok : PLift (checkCapRow 5 4 finiteCap140 finiteCap139 = true) := ⟨by decide +kernel⟩
+def finiteCap140Ok : PLift (qB          5 4 finiteCap140 finiteCap139 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap141 : CapFrame := eval% (capBack 5 3 finiteCap140)
+def finiteCap141 : qC := eval% (capBack 5 3 finiteCap140)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap141Ok : PLift (checkCapRow 5 3 finiteCap141 finiteCap140 = true) := ⟨by decide +kernel⟩
+def finiteCap141Ok : PLift (qB          5 3 finiteCap141 finiteCap140 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap142 : CapFrame := eval% (capBack 5 2 finiteCap141)
+def finiteCap142 : qC := eval% (capBack 5 2 finiteCap141)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap142Ok : PLift (checkCapRow 5 2 finiteCap142 finiteCap141 = true) := ⟨by decide +kernel⟩
+def finiteCap142Ok : PLift (qB          5 2 finiteCap142 finiteCap141 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap143 : CapFrame := eval% (capBack 5 1 finiteCap142)
+def finiteCap143 : qC := eval% (capBack 5 1 finiteCap142)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap143Ok : PLift (checkCapRow 5 1 finiteCap143 finiteCap142 = true) := ⟨by decide +kernel⟩
+def finiteCap143Ok : PLift (qB          5 1 finiteCap143 finiteCap142 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def finiteCap144 : CapFrame := eval% (capBack 5 0 finiteCap143)
+def finiteCap144 : qC := eval% (capBack 5 0 finiteCap143)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteCap144Ok : PLift (checkCapRow 5 0 finiteCap144 finiteCap143 = true) := ⟨by decide +kernel⟩
+def finiteCap144Ok : PLift (qB          5 0 finiteCap144 finiteCap143 = true) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart1 : PLift (packedScore finiteCap12.1 0 = 9) := ⟨by decide +kernel⟩
+def finiteStart1 : PLift (qR          zl.1          0 = 9) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart2 : PLift (packedScore finiteCap24.1 0 = 5) := ⟨by decide +kernel⟩
+def finiteStart2 : PLift (qR          zk.1          0 = 5) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart3 : PLift (packedScore finiteCap36.1 0 = 12) := ⟨by decide +kernel⟩
+def finiteStart3 : PLift (qR          finiteCap36.1 0 = 12) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart4 : PLift (packedScore finiteCap48.1 0 = 8) := ⟨by decide +kernel⟩
+def finiteStart4 : PLift (qR          finiteCap48.1 0 = 8) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart5 : PLift (packedScore finiteCap60.1 0 = 5) := ⟨by decide +kernel⟩
+def finiteStart5 : PLift (qR          finiteCap60.1 0 = 5) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart6 : PLift (packedScore finiteCap72.1 0 = 6) := ⟨by decide +kernel⟩
+def finiteStart6 : PLift (qR          finiteCap72.1 0 = 6) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart7 : PLift (packedScore finiteCap84.1 0 = 8) := ⟨by decide +kernel⟩
+def finiteStart7 : PLift (qR          finiteCap84.1 0 = 8) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart8 : PLift (packedScore finiteCap96.1 0 = 6) := ⟨by decide +kernel⟩
+def finiteStart8 : PLift (qR          finiteCap96.1 0 = 6) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart9 : PLift (packedScore finiteCap108.1 0 = 7) := ⟨by decide +kernel⟩
+def finiteStart9 : PLift (qR          finiteCap108.1 0 = 7) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart10 : PLift (packedScore finiteCap120.1 0 = 8) := ⟨by decide +kernel⟩
+def finiteStart10 : PLift (qR          finiteCap120.1 0 = 8) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart11 : PLift (packedScore finiteCap132.1 0 = 11) := ⟨by decide +kernel⟩
+def finiteStart11 : PLift (qR          finiteCap132.1 0 = 11) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def finiteStart12 : PLift (packedScore finiteCap144.1 0 = 10) := ⟨by decide +kernel⟩
+def finiteStart12 : PLift (qR          finiteCap144.1 0 = 10) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
 def phaseSeeds : PhaseSeeds := eval% seedPhases
 
-def phaseCap0_0 : CapFrame := phaseSeeds.1
+def zs : qC := phaseSeeds.1
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseStart0 : PLift (packedScore phaseCap0_0.1 0 = 8) := ⟨by decide +kernel⟩
+def phaseStart0 : PLift (qR          zs.1          0 = 8) := ⟨by decide +kernel⟩
 
-def phaseCap1_0 : CapFrame := phaseSeeds.2.1
+def phaseCap1_0 : qC := phaseSeeds.2.1
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseStart1 : PLift (packedScore phaseCap1_0.1 0 = 8) := ⟨by decide +kernel⟩
+def phaseStart1 : PLift (qR          phaseCap1_0.1 0 = 8) := ⟨by decide +kernel⟩
 
-def phaseCap2_0 : CapFrame := phaseSeeds.2.2.1
+def phaseCap2_0 : qC := phaseSeeds.2.2.1
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseStart2 : PLift (packedScore phaseCap2_0.1 0 = 8) := ⟨by decide +kernel⟩
+def phaseStart2 : PLift (qR          phaseCap2_0.1 0 = 8) := ⟨by decide +kernel⟩
 
-def phaseCap3_0 : CapFrame := phaseSeeds.2.2.2.1
+def phaseCap3_0 : qC := phaseSeeds.2.2.2.1
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseStart3 : PLift (packedScore phaseCap3_0.1 0 = 12) := ⟨by decide +kernel⟩
+def phaseStart3 : PLift (qR          phaseCap3_0.1 0 = 12) := ⟨by decide +kernel⟩
 
-def phaseCap4_0 : CapFrame := phaseSeeds.2.2.2.2.1
+def phaseCap4_0 : qC := phaseSeeds.2.2.2.2.1
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseStart4 : PLift (packedScore phaseCap4_0.1 0 = 8) := ⟨by decide +kernel⟩
+def phaseStart4 : PLift (qR          phaseCap4_0.1 0 = 8) := ⟨by decide +kernel⟩
 
-def phaseCap5_0 : CapFrame := phaseSeeds.2.2.2.2.2
+def zj : qC := phaseSeeds.2.2.2.2.2
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseStart5 : PLift (packedScore phaseCap5_0.1 0 = 9) := ⟨by decide +kernel⟩
+def phaseStart5 : PLift (qR          zj.1          0 = 9) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap0_11 : CapFrame := eval% (capBack 7 11 phaseCap5_0)
+def phaseCap0_11 : qC := eval% (capBack 7 11 zj)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_11Ok : PLift (checkCapRow 7 11 phaseCap0_11 phaseCap5_0 = true) := ⟨by decide +kernel⟩
+def phaseCap0_11Ok : PLift (qB          7 11 phaseCap0_11 zj          = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap0_10 : CapFrame := eval% (capBack 7 10 phaseCap0_11)
+def phaseCap0_10 : qC := eval% (capBack 7 10 phaseCap0_11)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_10Ok : PLift (checkCapRow 7 10 phaseCap0_10 phaseCap0_11 = true) := ⟨by decide +kernel⟩
+def phaseCap0_10Ok : PLift (qB          7 10 phaseCap0_10 phaseCap0_11 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap0_9 : CapFrame := eval% (capBack 7 9 phaseCap0_10)
+def phaseCap0_9 : qC := eval% (capBack 7 9 phaseCap0_10)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_9Ok : PLift (checkCapRow 7 9 phaseCap0_9 phaseCap0_10 = true) := ⟨by decide +kernel⟩
+def phaseCap0_9Ok : PLift (qB          7 9 phaseCap0_9 phaseCap0_10 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap0_8 : CapFrame := eval% (capBack 7 8 phaseCap0_9)
+def phaseCap0_8 : qC := eval% (capBack 7 8 phaseCap0_9)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_8Ok : PLift (checkCapRow 7 8 phaseCap0_8 phaseCap0_9 = true) := ⟨by decide +kernel⟩
+def phaseCap0_8Ok : PLift (qB          7 8 phaseCap0_8 phaseCap0_9 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap0_7 : CapFrame := eval% (capBack 7 7 phaseCap0_8)
+def phaseCap0_7 : qC := eval% (capBack 7 7 phaseCap0_8)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_7Ok : PLift (checkCapRow 7 7 phaseCap0_7 phaseCap0_8 = true) := ⟨by decide +kernel⟩
+def phaseCap0_7Ok : PLift (qB          7 7 phaseCap0_7 phaseCap0_8 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap0_6 : CapFrame := eval% (capBack 7 6 phaseCap0_7)
+def phaseCap0_6 : qC := eval% (capBack 7 6 phaseCap0_7)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_6Ok : PLift (checkCapRow 7 6 phaseCap0_6 phaseCap0_7 = true) := ⟨by decide +kernel⟩
+def phaseCap0_6Ok : PLift (qB          7 6 phaseCap0_6 phaseCap0_7 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap0_5 : CapFrame := eval% (capBack 7 5 phaseCap0_6)
+def phaseCap0_5 : qC := eval% (capBack 7 5 phaseCap0_6)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_5Ok : PLift (checkCapRow 7 5 phaseCap0_5 phaseCap0_6 = true) := ⟨by decide +kernel⟩
+def phaseCap0_5Ok : PLift (qB          7 5 phaseCap0_5 phaseCap0_6 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap0_4 : CapFrame := eval% (capBack 7 4 phaseCap0_5)
+def phaseCap0_4 : qC := eval% (capBack 7 4 phaseCap0_5)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_4Ok : PLift (checkCapRow 7 4 phaseCap0_4 phaseCap0_5 = true) := ⟨by decide +kernel⟩
+def phaseCap0_4Ok : PLift (qB          7 4 phaseCap0_4 phaseCap0_5 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap0_3 : CapFrame := eval% (capBack 7 3 phaseCap0_4)
+def phaseCap0_3 : qC := eval% (capBack 7 3 phaseCap0_4)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_3Ok : PLift (checkCapRow 7 3 phaseCap0_3 phaseCap0_4 = true) := ⟨by decide +kernel⟩
+def phaseCap0_3Ok : PLift (qB          7 3 phaseCap0_3 phaseCap0_4 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap0_2 : CapFrame := eval% (capBack 7 2 phaseCap0_3)
+def phaseCap0_2 : qC := eval% (capBack 7 2 phaseCap0_3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_2Ok : PLift (checkCapRow 7 2 phaseCap0_2 phaseCap0_3 = true) := ⟨by decide +kernel⟩
+def phaseCap0_2Ok : PLift (qB          7 2 phaseCap0_2 phaseCap0_3 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap0_1 : CapFrame := eval% (capBack 7 1 phaseCap0_2)
+def phaseCap0_1 : qC := eval% (capBack 7 1 phaseCap0_2)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_1Ok : PLift (checkCapRow 7 1 phaseCap0_1 phaseCap0_2 = true) := ⟨by decide +kernel⟩
+def phaseCap0_1Ok : PLift (qB          7 1 phaseCap0_1 phaseCap0_2 = true) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap0_0Ok : PLift (checkCapRow 7 0 phaseCap0_0 phaseCap0_1 = true) := ⟨by decide +kernel⟩
+def phaseCap0_0Ok : PLift (qB          7 0 zs          phaseCap0_1 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap1_11 : CapFrame := eval% (capBack 7 11 phaseCap0_0)
+def phaseCap1_11 : qC := eval% (capBack 7 11 zs)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_11Ok : PLift (checkCapRow 7 11 phaseCap1_11 phaseCap0_0 = true) := ⟨by decide +kernel⟩
+def phaseCap1_11Ok : PLift (qB          7 11 phaseCap1_11 zs          = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap1_10 : CapFrame := eval% (capBack 7 10 phaseCap1_11)
+def phaseCap1_10 : qC := eval% (capBack 7 10 phaseCap1_11)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_10Ok : PLift (checkCapRow 7 10 phaseCap1_10 phaseCap1_11 = true) := ⟨by decide +kernel⟩
+def phaseCap1_10Ok : PLift (qB          7 10 phaseCap1_10 phaseCap1_11 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap1_9 : CapFrame := eval% (capBack 7 9 phaseCap1_10)
+def phaseCap1_9 : qC := eval% (capBack 7 9 phaseCap1_10)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_9Ok : PLift (checkCapRow 7 9 phaseCap1_9 phaseCap1_10 = true) := ⟨by decide +kernel⟩
+def phaseCap1_9Ok : PLift (qB          7 9 phaseCap1_9 phaseCap1_10 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap1_8 : CapFrame := eval% (capBack 7 8 phaseCap1_9)
+def phaseCap1_8 : qC := eval% (capBack 7 8 phaseCap1_9)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_8Ok : PLift (checkCapRow 7 8 phaseCap1_8 phaseCap1_9 = true) := ⟨by decide +kernel⟩
+def phaseCap1_8Ok : PLift (qB          7 8 phaseCap1_8 phaseCap1_9 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap1_7 : CapFrame := eval% (capBack 7 7 phaseCap1_8)
+def phaseCap1_7 : qC := eval% (capBack 7 7 phaseCap1_8)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_7Ok : PLift (checkCapRow 7 7 phaseCap1_7 phaseCap1_8 = true) := ⟨by decide +kernel⟩
+def phaseCap1_7Ok : PLift (qB          7 7 phaseCap1_7 phaseCap1_8 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap1_6 : CapFrame := eval% (capBack 7 6 phaseCap1_7)
+def phaseCap1_6 : qC := eval% (capBack 7 6 phaseCap1_7)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_6Ok : PLift (checkCapRow 7 6 phaseCap1_6 phaseCap1_7 = true) := ⟨by decide +kernel⟩
+def phaseCap1_6Ok : PLift (qB          7 6 phaseCap1_6 phaseCap1_7 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap1_5 : CapFrame := eval% (capBack 7 5 phaseCap1_6)
+def phaseCap1_5 : qC := eval% (capBack 7 5 phaseCap1_6)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_5Ok : PLift (checkCapRow 7 5 phaseCap1_5 phaseCap1_6 = true) := ⟨by decide +kernel⟩
+def phaseCap1_5Ok : PLift (qB          7 5 phaseCap1_5 phaseCap1_6 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap1_4 : CapFrame := eval% (capBack 7 4 phaseCap1_5)
+def phaseCap1_4 : qC := eval% (capBack 7 4 phaseCap1_5)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_4Ok : PLift (checkCapRow 7 4 phaseCap1_4 phaseCap1_5 = true) := ⟨by decide +kernel⟩
+def phaseCap1_4Ok : PLift (qB          7 4 phaseCap1_4 phaseCap1_5 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap1_3 : CapFrame := eval% (capBack 7 3 phaseCap1_4)
+def phaseCap1_3 : qC := eval% (capBack 7 3 phaseCap1_4)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_3Ok : PLift (checkCapRow 7 3 phaseCap1_3 phaseCap1_4 = true) := ⟨by decide +kernel⟩
+def phaseCap1_3Ok : PLift (qB          7 3 phaseCap1_3 phaseCap1_4 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap1_2 : CapFrame := eval% (capBack 7 2 phaseCap1_3)
+def phaseCap1_2 : qC := eval% (capBack 7 2 phaseCap1_3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_2Ok : PLift (checkCapRow 7 2 phaseCap1_2 phaseCap1_3 = true) := ⟨by decide +kernel⟩
+def phaseCap1_2Ok : PLift (qB          7 2 phaseCap1_2 phaseCap1_3 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap1_1 : CapFrame := eval% (capBack 7 1 phaseCap1_2)
+def phaseCap1_1 : qC := eval% (capBack 7 1 phaseCap1_2)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_1Ok : PLift (checkCapRow 7 1 phaseCap1_1 phaseCap1_2 = true) := ⟨by decide +kernel⟩
+def phaseCap1_1Ok : PLift (qB          7 1 phaseCap1_1 phaseCap1_2 = true) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap1_0Ok : PLift (checkCapRow 7 0 phaseCap1_0 phaseCap1_1 = true) := ⟨by decide +kernel⟩
+def phaseCap1_0Ok : PLift (qB          7 0 phaseCap1_0 phaseCap1_1 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap2_11 : CapFrame := eval% (capBack 7 11 phaseCap1_0)
+def phaseCap2_11 : qC := eval% (capBack 7 11 phaseCap1_0)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_11Ok : PLift (checkCapRow 7 11 phaseCap2_11 phaseCap1_0 = true) := ⟨by decide +kernel⟩
+def phaseCap2_11Ok : PLift (qB          7 11 phaseCap2_11 phaseCap1_0 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap2_10 : CapFrame := eval% (capBack 7 10 phaseCap2_11)
+def phaseCap2_10 : qC := eval% (capBack 7 10 phaseCap2_11)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_10Ok : PLift (checkCapRow 7 10 phaseCap2_10 phaseCap2_11 = true) := ⟨by decide +kernel⟩
+def phaseCap2_10Ok : PLift (qB          7 10 phaseCap2_10 phaseCap2_11 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap2_9 : CapFrame := eval% (capBack 7 9 phaseCap2_10)
+def phaseCap2_9 : qC := eval% (capBack 7 9 phaseCap2_10)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_9Ok : PLift (checkCapRow 7 9 phaseCap2_9 phaseCap2_10 = true) := ⟨by decide +kernel⟩
+def phaseCap2_9Ok : PLift (qB          7 9 phaseCap2_9 phaseCap2_10 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap2_8 : CapFrame := eval% (capBack 7 8 phaseCap2_9)
+def phaseCap2_8 : qC := eval% (capBack 7 8 phaseCap2_9)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_8Ok : PLift (checkCapRow 7 8 phaseCap2_8 phaseCap2_9 = true) := ⟨by decide +kernel⟩
+def phaseCap2_8Ok : PLift (qB          7 8 phaseCap2_8 phaseCap2_9 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap2_7 : CapFrame := eval% (capBack 7 7 phaseCap2_8)
+def phaseCap2_7 : qC := eval% (capBack 7 7 phaseCap2_8)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_7Ok : PLift (checkCapRow 7 7 phaseCap2_7 phaseCap2_8 = true) := ⟨by decide +kernel⟩
+def phaseCap2_7Ok : PLift (qB          7 7 phaseCap2_7 phaseCap2_8 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap2_6 : CapFrame := eval% (capBack 7 6 phaseCap2_7)
+def phaseCap2_6 : qC := eval% (capBack 7 6 phaseCap2_7)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_6Ok : PLift (checkCapRow 7 6 phaseCap2_6 phaseCap2_7 = true) := ⟨by decide +kernel⟩
+def phaseCap2_6Ok : PLift (qB          7 6 phaseCap2_6 phaseCap2_7 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap2_5 : CapFrame := eval% (capBack 7 5 phaseCap2_6)
+def phaseCap2_5 : qC := eval% (capBack 7 5 phaseCap2_6)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_5Ok : PLift (checkCapRow 7 5 phaseCap2_5 phaseCap2_6 = true) := ⟨by decide +kernel⟩
+def phaseCap2_5Ok : PLift (qB          7 5 phaseCap2_5 phaseCap2_6 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap2_4 : CapFrame := eval% (capBack 7 4 phaseCap2_5)
+def phaseCap2_4 : qC := eval% (capBack 7 4 phaseCap2_5)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_4Ok : PLift (checkCapRow 7 4 phaseCap2_4 phaseCap2_5 = true) := ⟨by decide +kernel⟩
+def phaseCap2_4Ok : PLift (qB          7 4 phaseCap2_4 phaseCap2_5 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap2_3 : CapFrame := eval% (capBack 7 3 phaseCap2_4)
+def phaseCap2_3 : qC := eval% (capBack 7 3 phaseCap2_4)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_3Ok : PLift (checkCapRow 7 3 phaseCap2_3 phaseCap2_4 = true) := ⟨by decide +kernel⟩
+def phaseCap2_3Ok : PLift (qB          7 3 phaseCap2_3 phaseCap2_4 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap2_2 : CapFrame := eval% (capBack 7 2 phaseCap2_3)
+def phaseCap2_2 : qC := eval% (capBack 7 2 phaseCap2_3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_2Ok : PLift (checkCapRow 7 2 phaseCap2_2 phaseCap2_3 = true) := ⟨by decide +kernel⟩
+def phaseCap2_2Ok : PLift (qB          7 2 phaseCap2_2 phaseCap2_3 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap2_1 : CapFrame := eval% (capBack 7 1 phaseCap2_2)
+def phaseCap2_1 : qC := eval% (capBack 7 1 phaseCap2_2)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_1Ok : PLift (checkCapRow 7 1 phaseCap2_1 phaseCap2_2 = true) := ⟨by decide +kernel⟩
+def phaseCap2_1Ok : PLift (qB          7 1 phaseCap2_1 phaseCap2_2 = true) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap2_0Ok : PLift (checkCapRow 7 0 phaseCap2_0 phaseCap2_1 = true) := ⟨by decide +kernel⟩
+def phaseCap2_0Ok : PLift (qB          7 0 phaseCap2_0 phaseCap2_1 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap3_11 : CapFrame := eval% (capBack 7 11 phaseCap2_0)
+def phaseCap3_11 : qC := eval% (capBack 7 11 phaseCap2_0)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_11Ok : PLift (checkCapRow 7 11 phaseCap3_11 phaseCap2_0 = true) := ⟨by decide +kernel⟩
+def phaseCap3_11Ok : PLift (qB          7 11 phaseCap3_11 phaseCap2_0 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap3_10 : CapFrame := eval% (capBack 7 10 phaseCap3_11)
+def phaseCap3_10 : qC := eval% (capBack 7 10 phaseCap3_11)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_10Ok : PLift (checkCapRow 7 10 phaseCap3_10 phaseCap3_11 = true) := ⟨by decide +kernel⟩
+def phaseCap3_10Ok : PLift (qB          7 10 phaseCap3_10 phaseCap3_11 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap3_9 : CapFrame := eval% (capBack 7 9 phaseCap3_10)
+def phaseCap3_9 : qC := eval% (capBack 7 9 phaseCap3_10)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_9Ok : PLift (checkCapRow 7 9 phaseCap3_9 phaseCap3_10 = true) := ⟨by decide +kernel⟩
+def phaseCap3_9Ok : PLift (qB          7 9 phaseCap3_9 phaseCap3_10 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap3_8 : CapFrame := eval% (capBack 7 8 phaseCap3_9)
+def phaseCap3_8 : qC := eval% (capBack 7 8 phaseCap3_9)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_8Ok : PLift (checkCapRow 7 8 phaseCap3_8 phaseCap3_9 = true) := ⟨by decide +kernel⟩
+def phaseCap3_8Ok : PLift (qB          7 8 phaseCap3_8 phaseCap3_9 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap3_7 : CapFrame := eval% (capBack 7 7 phaseCap3_8)
+def phaseCap3_7 : qC := eval% (capBack 7 7 phaseCap3_8)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_7Ok : PLift (checkCapRow 7 7 phaseCap3_7 phaseCap3_8 = true) := ⟨by decide +kernel⟩
+def phaseCap3_7Ok : PLift (qB          7 7 phaseCap3_7 phaseCap3_8 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap3_6 : CapFrame := eval% (capBack 7 6 phaseCap3_7)
+def phaseCap3_6 : qC := eval% (capBack 7 6 phaseCap3_7)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_6Ok : PLift (checkCapRow 7 6 phaseCap3_6 phaseCap3_7 = true) := ⟨by decide +kernel⟩
+def phaseCap3_6Ok : PLift (qB          7 6 phaseCap3_6 phaseCap3_7 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap3_5 : CapFrame := eval% (capBack 7 5 phaseCap3_6)
+def phaseCap3_5 : qC := eval% (capBack 7 5 phaseCap3_6)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_5Ok : PLift (checkCapRow 7 5 phaseCap3_5 phaseCap3_6 = true) := ⟨by decide +kernel⟩
+def phaseCap3_5Ok : PLift (qB          7 5 phaseCap3_5 phaseCap3_6 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap3_4 : CapFrame := eval% (capBack 7 4 phaseCap3_5)
+def phaseCap3_4 : qC := eval% (capBack 7 4 phaseCap3_5)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_4Ok : PLift (checkCapRow 7 4 phaseCap3_4 phaseCap3_5 = true) := ⟨by decide +kernel⟩
+def phaseCap3_4Ok : PLift (qB          7 4 phaseCap3_4 phaseCap3_5 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap3_3 : CapFrame := eval% (capBack 7 3 phaseCap3_4)
+def phaseCap3_3 : qC := eval% (capBack 7 3 phaseCap3_4)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_3Ok : PLift (checkCapRow 7 3 phaseCap3_3 phaseCap3_4 = true) := ⟨by decide +kernel⟩
+def phaseCap3_3Ok : PLift (qB          7 3 phaseCap3_3 phaseCap3_4 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap3_2 : CapFrame := eval% (capBack 7 2 phaseCap3_3)
+def phaseCap3_2 : qC := eval% (capBack 7 2 phaseCap3_3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_2Ok : PLift (checkCapRow 7 2 phaseCap3_2 phaseCap3_3 = true) := ⟨by decide +kernel⟩
+def phaseCap3_2Ok : PLift (qB          7 2 phaseCap3_2 phaseCap3_3 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap3_1 : CapFrame := eval% (capBack 7 1 phaseCap3_2)
+def phaseCap3_1 : qC := eval% (capBack 7 1 phaseCap3_2)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_1Ok : PLift (checkCapRow 7 1 phaseCap3_1 phaseCap3_2 = true) := ⟨by decide +kernel⟩
+def phaseCap3_1Ok : PLift (qB          7 1 phaseCap3_1 phaseCap3_2 = true) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap3_0Ok : PLift (checkCapRow 7 0 phaseCap3_0 phaseCap3_1 = true) := ⟨by decide +kernel⟩
+def phaseCap3_0Ok : PLift (qB          7 0 phaseCap3_0 phaseCap3_1 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap4_11 : CapFrame := eval% (capBack 7 11 phaseCap3_0)
+def phaseCap4_11 : qC := eval% (capBack 7 11 phaseCap3_0)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_11Ok : PLift (checkCapRow 7 11 phaseCap4_11 phaseCap3_0 = true) := ⟨by decide +kernel⟩
+def phaseCap4_11Ok : PLift (qB          7 11 phaseCap4_11 phaseCap3_0 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap4_10 : CapFrame := eval% (capBack 7 10 phaseCap4_11)
+def phaseCap4_10 : qC := eval% (capBack 7 10 phaseCap4_11)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_10Ok : PLift (checkCapRow 7 10 phaseCap4_10 phaseCap4_11 = true) := ⟨by decide +kernel⟩
+def phaseCap4_10Ok : PLift (qB          7 10 phaseCap4_10 phaseCap4_11 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap4_9 : CapFrame := eval% (capBack 7 9 phaseCap4_10)
+def phaseCap4_9 : qC := eval% (capBack 7 9 phaseCap4_10)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_9Ok : PLift (checkCapRow 7 9 phaseCap4_9 phaseCap4_10 = true) := ⟨by decide +kernel⟩
+def phaseCap4_9Ok : PLift (qB          7 9 phaseCap4_9 phaseCap4_10 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap4_8 : CapFrame := eval% (capBack 7 8 phaseCap4_9)
+def phaseCap4_8 : qC := eval% (capBack 7 8 phaseCap4_9)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_8Ok : PLift (checkCapRow 7 8 phaseCap4_8 phaseCap4_9 = true) := ⟨by decide +kernel⟩
+def phaseCap4_8Ok : PLift (qB          7 8 phaseCap4_8 phaseCap4_9 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap4_7 : CapFrame := eval% (capBack 7 7 phaseCap4_8)
+def phaseCap4_7 : qC := eval% (capBack 7 7 phaseCap4_8)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_7Ok : PLift (checkCapRow 7 7 phaseCap4_7 phaseCap4_8 = true) := ⟨by decide +kernel⟩
+def phaseCap4_7Ok : PLift (qB          7 7 phaseCap4_7 phaseCap4_8 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap4_6 : CapFrame := eval% (capBack 7 6 phaseCap4_7)
+def phaseCap4_6 : qC := eval% (capBack 7 6 phaseCap4_7)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_6Ok : PLift (checkCapRow 7 6 phaseCap4_6 phaseCap4_7 = true) := ⟨by decide +kernel⟩
+def phaseCap4_6Ok : PLift (qB          7 6 phaseCap4_6 phaseCap4_7 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap4_5 : CapFrame := eval% (capBack 7 5 phaseCap4_6)
+def phaseCap4_5 : qC := eval% (capBack 7 5 phaseCap4_6)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_5Ok : PLift (checkCapRow 7 5 phaseCap4_5 phaseCap4_6 = true) := ⟨by decide +kernel⟩
+def phaseCap4_5Ok : PLift (qB          7 5 phaseCap4_5 phaseCap4_6 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap4_4 : CapFrame := eval% (capBack 7 4 phaseCap4_5)
+def phaseCap4_4 : qC := eval% (capBack 7 4 phaseCap4_5)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_4Ok : PLift (checkCapRow 7 4 phaseCap4_4 phaseCap4_5 = true) := ⟨by decide +kernel⟩
+def phaseCap4_4Ok : PLift (qB          7 4 phaseCap4_4 phaseCap4_5 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap4_3 : CapFrame := eval% (capBack 7 3 phaseCap4_4)
+def phaseCap4_3 : qC := eval% (capBack 7 3 phaseCap4_4)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_3Ok : PLift (checkCapRow 7 3 phaseCap4_3 phaseCap4_4 = true) := ⟨by decide +kernel⟩
+def phaseCap4_3Ok : PLift (qB          7 3 phaseCap4_3 phaseCap4_4 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap4_2 : CapFrame := eval% (capBack 7 2 phaseCap4_3)
+def phaseCap4_2 : qC := eval% (capBack 7 2 phaseCap4_3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_2Ok : PLift (checkCapRow 7 2 phaseCap4_2 phaseCap4_3 = true) := ⟨by decide +kernel⟩
+def phaseCap4_2Ok : PLift (qB          7 2 phaseCap4_2 phaseCap4_3 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap4_1 : CapFrame := eval% (capBack 7 1 phaseCap4_2)
+def phaseCap4_1 : qC := eval% (capBack 7 1 phaseCap4_2)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_1Ok : PLift (checkCapRow 7 1 phaseCap4_1 phaseCap4_2 = true) := ⟨by decide +kernel⟩
+def phaseCap4_1Ok : PLift (qB          7 1 phaseCap4_1 phaseCap4_2 = true) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap4_0Ok : PLift (checkCapRow 7 0 phaseCap4_0 phaseCap4_1 = true) := ⟨by decide +kernel⟩
+def phaseCap4_0Ok : PLift (qB          7 0 phaseCap4_0 phaseCap4_1 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap5_11 : CapFrame := eval% (capBack 7 11 phaseCap4_0)
+def phaseCap5_11 : qC := eval% (capBack 7 11 phaseCap4_0)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_11Ok : PLift (checkCapRow 7 11 phaseCap5_11 phaseCap4_0 = true) := ⟨by decide +kernel⟩
+def phaseCap5_11Ok : PLift (qB          7 11 phaseCap5_11 phaseCap4_0 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap5_10 : CapFrame := eval% (capBack 7 10 phaseCap5_11)
+def phaseCap5_10 : qC := eval% (capBack 7 10 phaseCap5_11)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_10Ok : PLift (checkCapRow 7 10 phaseCap5_10 phaseCap5_11 = true) := ⟨by decide +kernel⟩
+def phaseCap5_10Ok : PLift (qB          7 10 phaseCap5_10 phaseCap5_11 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap5_9 : CapFrame := eval% (capBack 7 9 phaseCap5_10)
+def phaseCap5_9 : qC := eval% (capBack 7 9 phaseCap5_10)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_9Ok : PLift (checkCapRow 7 9 phaseCap5_9 phaseCap5_10 = true) := ⟨by decide +kernel⟩
+def phaseCap5_9Ok : PLift (qB          7 9 phaseCap5_9 phaseCap5_10 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap5_8 : CapFrame := eval% (capBack 7 8 phaseCap5_9)
+def phaseCap5_8 : qC := eval% (capBack 7 8 phaseCap5_9)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_8Ok : PLift (checkCapRow 7 8 phaseCap5_8 phaseCap5_9 = true) := ⟨by decide +kernel⟩
+def phaseCap5_8Ok : PLift (qB          7 8 phaseCap5_8 phaseCap5_9 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap5_7 : CapFrame := eval% (capBack 7 7 phaseCap5_8)
+def phaseCap5_7 : qC := eval% (capBack 7 7 phaseCap5_8)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_7Ok : PLift (checkCapRow 7 7 phaseCap5_7 phaseCap5_8 = true) := ⟨by decide +kernel⟩
+def phaseCap5_7Ok : PLift (qB          7 7 phaseCap5_7 phaseCap5_8 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap5_6 : CapFrame := eval% (capBack 7 6 phaseCap5_7)
+def phaseCap5_6 : qC := eval% (capBack 7 6 phaseCap5_7)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_6Ok : PLift (checkCapRow 7 6 phaseCap5_6 phaseCap5_7 = true) := ⟨by decide +kernel⟩
+def phaseCap5_6Ok : PLift (qB          7 6 phaseCap5_6 phaseCap5_7 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap5_5 : CapFrame := eval% (capBack 7 5 phaseCap5_6)
+def phaseCap5_5 : qC := eval% (capBack 7 5 phaseCap5_6)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_5Ok : PLift (checkCapRow 7 5 phaseCap5_5 phaseCap5_6 = true) := ⟨by decide +kernel⟩
+def phaseCap5_5Ok : PLift (qB          7 5 phaseCap5_5 phaseCap5_6 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap5_4 : CapFrame := eval% (capBack 7 4 phaseCap5_5)
+def phaseCap5_4 : qC := eval% (capBack 7 4 phaseCap5_5)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_4Ok : PLift (checkCapRow 7 4 phaseCap5_4 phaseCap5_5 = true) := ⟨by decide +kernel⟩
+def phaseCap5_4Ok : PLift (qB          7 4 phaseCap5_4 phaseCap5_5 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap5_3 : CapFrame := eval% (capBack 7 3 phaseCap5_4)
+def phaseCap5_3 : qC := eval% (capBack 7 3 phaseCap5_4)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_3Ok : PLift (checkCapRow 7 3 phaseCap5_3 phaseCap5_4 = true) := ⟨by decide +kernel⟩
+def phaseCap5_3Ok : PLift (qB          7 3 phaseCap5_3 phaseCap5_4 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap5_2 : CapFrame := eval% (capBack 7 2 phaseCap5_3)
+def phaseCap5_2 : qC := eval% (capBack 7 2 phaseCap5_3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_2Ok : PLift (checkCapRow 7 2 phaseCap5_2 phaseCap5_3 = true) := ⟨by decide +kernel⟩
+def phaseCap5_2Ok : PLift (qB          7 2 phaseCap5_2 phaseCap5_3 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def phaseCap5_1 : CapFrame := eval% (capBack 7 1 phaseCap5_2)
+def phaseCap5_1 : qC := eval% (capBack 7 1 phaseCap5_2)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_1Ok : PLift (checkCapRow 7 1 phaseCap5_1 phaseCap5_2 = true) := ⟨by decide +kernel⟩
+def phaseCap5_1Ok : PLift (qB          7 1 phaseCap5_1 phaseCap5_2 = true) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseCap5_0Ok : PLift (checkCapRow 7 0 phaseCap5_0 phaseCap5_1 = true) := ⟨by decide +kernel⟩
+def phaseCap5_0Ok : PLift (qB          7 0 zj          phaseCap5_1 = true) := ⟨by decide +kernel⟩
 
-def mandatoryCap0 : CapFrame := phaseCap5_0
+def mandatoryCap0 : qC := zj
 
 set_option maxRecDepth 4096 in
-def mandatoryCap1 : CapFrame := eval% (capBack 7 11 mandatoryCap0)
+def mandatoryCap1 : qC := eval% (capBack 7 11 mandatoryCap0)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap1Ok : PLift (checkCapRow 7 11 mandatoryCap1 mandatoryCap0 = true) := ⟨by decide +kernel⟩
+def mandatoryCap1Ok : PLift (qB          7 11 mandatoryCap1 mandatoryCap0 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap2 : CapFrame := eval% (capBack 7 10 mandatoryCap1)
+def mandatoryCap2 : qC := eval% (capBack 7 10 mandatoryCap1)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap2Ok : PLift (checkCapRow 7 10 mandatoryCap2 mandatoryCap1 = true) := ⟨by decide +kernel⟩
+def mandatoryCap2Ok : PLift (qB          7 10 mandatoryCap2 mandatoryCap1 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap3 : CapFrame := eval% (capBack 7 9 mandatoryCap2)
+def mandatoryCap3 : qC := eval% (capBack 7 9 mandatoryCap2)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap3Ok : PLift (checkCapRow 7 9 mandatoryCap3 mandatoryCap2 = true) := ⟨by decide +kernel⟩
+def mandatoryCap3Ok : PLift (qB          7 9 mandatoryCap3 mandatoryCap2 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap4 : CapFrame := eval% (capBack 7 8 mandatoryCap3)
+def mandatoryCap4 : qC := eval% (capBack 7 8 mandatoryCap3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap4Ok : PLift (checkCapRow 7 8 mandatoryCap4 mandatoryCap3 = true) := ⟨by decide +kernel⟩
+def mandatoryCap4Ok : PLift (qB          7 8 mandatoryCap4 mandatoryCap3 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap5 : CapFrame := eval% (capBack 7 7 mandatoryCap4)
+def mandatoryCap5 : qC := eval% (capBack 7 7 mandatoryCap4)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap5Ok : PLift (checkCapRow 7 7 mandatoryCap5 mandatoryCap4 = true) := ⟨by decide +kernel⟩
+def mandatoryCap5Ok : PLift (qB          7 7 mandatoryCap5 mandatoryCap4 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap6 : CapFrame := eval% (capBack 7 6 mandatoryCap5)
+def mandatoryCap6 : qC := eval% (capBack 7 6 mandatoryCap5)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap6Ok : PLift (checkCapRow 7 6 mandatoryCap6 mandatoryCap5 = true) := ⟨by decide +kernel⟩
+def mandatoryCap6Ok : PLift (qB          7 6 mandatoryCap6 mandatoryCap5 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap7 : CapFrame := eval% (capBack 7 5 mandatoryCap6)
+def mandatoryCap7 : qC := eval% (capBack 7 5 mandatoryCap6)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap7Ok : PLift (checkCapRow 7 5 mandatoryCap7 mandatoryCap6 = true) := ⟨by decide +kernel⟩
+def mandatoryCap7Ok : PLift (qB          7 5 mandatoryCap7 mandatoryCap6 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap8 : CapFrame := eval% (capBack 7 4 mandatoryCap7)
+def mandatoryCap8 : qC := eval% (capBack 7 4 mandatoryCap7)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap8Ok : PLift (checkCapRow 7 4 mandatoryCap8 mandatoryCap7 = true) := ⟨by decide +kernel⟩
+def mandatoryCap8Ok : PLift (qB          7 4 mandatoryCap8 mandatoryCap7 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap9 : CapFrame := eval% (capBack 7 3 mandatoryCap8)
+def mandatoryCap9 : qC := eval% (capBack 7 3 mandatoryCap8)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap9Ok : PLift (checkCapRow 7 3 mandatoryCap9 mandatoryCap8 = true) := ⟨by decide +kernel⟩
+def mandatoryCap9Ok : PLift (qB          7 3 mandatoryCap9 mandatoryCap8 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap10 : CapFrame := eval% (capBack 7 2 mandatoryCap9)
+def mandatoryCap10 : qC := eval% (capBack 7 2 mandatoryCap9)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap10Ok : PLift (checkCapRow 7 2 mandatoryCap10 mandatoryCap9 = true) := ⟨by decide +kernel⟩
+def mandatoryCap10Ok : PLift (qB          7 2 mandatoryCap10 mandatoryCap9 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap11 : CapFrame := eval% (capBack 7 1 mandatoryCap10)
+def mandatoryCap11 : qC := eval% (capBack 7 1 mandatoryCap10)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap11Ok : PLift (checkCapRow 7 1 mandatoryCap11 mandatoryCap10 = true) := ⟨by decide +kernel⟩
+def mandatoryCap11Ok : PLift (qB          7 1 mandatoryCap11 mandatoryCap10 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap12 : CapFrame := eval% (capBack 7 0 mandatoryCap11)
+def mandatoryCap12 : qC := eval% (capBack 7 0 mandatoryCap11)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap12Ok : PLift (checkCapRow 7 0 mandatoryCap12 mandatoryCap11 = true) := ⟨by decide +kernel⟩
+def mandatoryCap12Ok : PLift (qB          7 0 mandatoryCap12 mandatoryCap11 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap13 : CapFrame := eval% (capBack 7 11 mandatoryCap12)
+def mandatoryCap13 : qC := eval% (capBack 7 11 mandatoryCap12)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap13Ok : PLift (checkCapRow 7 11 mandatoryCap13 mandatoryCap12 = true) := ⟨by decide +kernel⟩
+def mandatoryCap13Ok : PLift (qB          7 11 mandatoryCap13 mandatoryCap12 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap14 : CapFrame := eval% (capBack 7 10 mandatoryCap13)
+def mandatoryCap14 : qC := eval% (capBack 7 10 mandatoryCap13)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap14Ok : PLift (checkCapRow 7 10 mandatoryCap14 mandatoryCap13 = true) := ⟨by decide +kernel⟩
+def mandatoryCap14Ok : PLift (qB          7 10 mandatoryCap14 mandatoryCap13 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap15 : CapFrame := eval% (capBack 7 9 mandatoryCap14)
+def mandatoryCap15 : qC := eval% (capBack 7 9 mandatoryCap14)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap15Ok : PLift (checkCapRow 7 9 mandatoryCap15 mandatoryCap14 = true) := ⟨by decide +kernel⟩
+def mandatoryCap15Ok : PLift (qB          7 9 mandatoryCap15 mandatoryCap14 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap16 : CapFrame := eval% (capBack 7 8 mandatoryCap15)
+def mandatoryCap16 : qC := eval% (capBack 7 8 mandatoryCap15)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap16Ok : PLift (checkCapRow 7 8 mandatoryCap16 mandatoryCap15 = true) := ⟨by decide +kernel⟩
+def mandatoryCap16Ok : PLift (qB          7 8 mandatoryCap16 mandatoryCap15 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap17 : CapFrame := eval% (capBack 7 7 mandatoryCap16)
+def mandatoryCap17 : qC := eval% (capBack 7 7 mandatoryCap16)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap17Ok : PLift (checkCapRow 7 7 mandatoryCap17 mandatoryCap16 = true) := ⟨by decide +kernel⟩
+def mandatoryCap17Ok : PLift (qB          7 7 mandatoryCap17 mandatoryCap16 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap18 : CapFrame := eval% (capBack 7 6 mandatoryCap17)
+def mandatoryCap18 : qC := eval% (capBack 7 6 mandatoryCap17)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap18Ok : PLift (checkCapRow 7 6 mandatoryCap18 mandatoryCap17 = true) := ⟨by decide +kernel⟩
+def mandatoryCap18Ok : PLift (qB          7 6 mandatoryCap18 mandatoryCap17 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap19 : CapFrame := eval% (capBack 7 5 mandatoryCap18)
+def mandatoryCap19 : qC := eval% (capBack 7 5 mandatoryCap18)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap19Ok : PLift (checkCapRow 7 5 mandatoryCap19 mandatoryCap18 = true) := ⟨by decide +kernel⟩
+def mandatoryCap19Ok : PLift (qB          7 5 mandatoryCap19 mandatoryCap18 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap20 : CapFrame := eval% (capBack 7 4 mandatoryCap19)
+def mandatoryCap20 : qC := eval% (capBack 7 4 mandatoryCap19)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap20Ok : PLift (checkCapRow 7 4 mandatoryCap20 mandatoryCap19 = true) := ⟨by decide +kernel⟩
+def mandatoryCap20Ok : PLift (qB          7 4 mandatoryCap20 mandatoryCap19 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap21 : CapFrame := eval% (capBack 7 3 mandatoryCap20)
+def mandatoryCap21 : qC := eval% (capBack 7 3 mandatoryCap20)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap21Ok : PLift (checkCapRow 7 3 mandatoryCap21 mandatoryCap20 = true) := ⟨by decide +kernel⟩
+def mandatoryCap21Ok : PLift (qB          7 3 mandatoryCap21 mandatoryCap20 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap22 : CapFrame := eval% (capBack 7 2 mandatoryCap21)
+def mandatoryCap22 : qC := eval% (capBack 7 2 mandatoryCap21)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap22Ok : PLift (checkCapRow 7 2 mandatoryCap22 mandatoryCap21 = true) := ⟨by decide +kernel⟩
+def mandatoryCap22Ok : PLift (qB          7 2 mandatoryCap22 mandatoryCap21 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap23 : CapFrame := eval% (capBack 7 1 mandatoryCap22)
+def mandatoryCap23 : qC := eval% (capBack 7 1 mandatoryCap22)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap23Ok : PLift (checkCapRow 7 1 mandatoryCap23 mandatoryCap22 = true) := ⟨by decide +kernel⟩
+def mandatoryCap23Ok : PLift (qB          7 1 mandatoryCap23 mandatoryCap22 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap24 : CapFrame := eval% (capBack 7 0 mandatoryCap23)
+def mandatoryCap24 : qC := eval% (capBack 7 0 mandatoryCap23)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap24Ok : PLift (checkCapRow 7 0 mandatoryCap24 mandatoryCap23 = true) := ⟨by decide +kernel⟩
+def mandatoryCap24Ok : PLift (qB          7 0 mandatoryCap24 mandatoryCap23 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap25 : CapFrame := eval% (capBack 7 11 mandatoryCap24)
+def mandatoryCap25 : qC := eval% (capBack 7 11 mandatoryCap24)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap25Ok : PLift (checkCapRow 7 11 mandatoryCap25 mandatoryCap24 = true) := ⟨by decide +kernel⟩
+def mandatoryCap25Ok : PLift (qB          7 11 mandatoryCap25 mandatoryCap24 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap26 : CapFrame := eval% (capBack 7 10 mandatoryCap25)
+def mandatoryCap26 : qC := eval% (capBack 7 10 mandatoryCap25)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap26Ok : PLift (checkCapRow 7 10 mandatoryCap26 mandatoryCap25 = true) := ⟨by decide +kernel⟩
+def mandatoryCap26Ok : PLift (qB          7 10 mandatoryCap26 mandatoryCap25 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap27 : CapFrame := eval% (capBack 7 9 mandatoryCap26)
+def mandatoryCap27 : qC := eval% (capBack 7 9 mandatoryCap26)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap27Ok : PLift (checkCapRow 7 9 mandatoryCap27 mandatoryCap26 = true) := ⟨by decide +kernel⟩
+def mandatoryCap27Ok : PLift (qB          7 9 mandatoryCap27 mandatoryCap26 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap28 : CapFrame := eval% (capBack 7 8 mandatoryCap27)
+def mandatoryCap28 : qC := eval% (capBack 7 8 mandatoryCap27)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap28Ok : PLift (checkCapRow 7 8 mandatoryCap28 mandatoryCap27 = true) := ⟨by decide +kernel⟩
+def mandatoryCap28Ok : PLift (qB          7 8 mandatoryCap28 mandatoryCap27 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap29 : CapFrame := eval% (capBack 7 7 mandatoryCap28)
+def mandatoryCap29 : qC := eval% (capBack 7 7 mandatoryCap28)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap29Ok : PLift (checkCapRow 7 7 mandatoryCap29 mandatoryCap28 = true) := ⟨by decide +kernel⟩
+def mandatoryCap29Ok : PLift (qB          7 7 mandatoryCap29 mandatoryCap28 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap30 : CapFrame := eval% (capBack 7 6 mandatoryCap29)
+def mandatoryCap30 : qC := eval% (capBack 7 6 mandatoryCap29)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap30Ok : PLift (checkCapRow 7 6 mandatoryCap30 mandatoryCap29 = true) := ⟨by decide +kernel⟩
+def mandatoryCap30Ok : PLift (qB          7 6 mandatoryCap30 mandatoryCap29 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap31 : CapFrame := eval% (capBack 7 5 mandatoryCap30)
+def mandatoryCap31 : qC := eval% (capBack 7 5 mandatoryCap30)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap31Ok : PLift (checkCapRow 7 5 mandatoryCap31 mandatoryCap30 = true) := ⟨by decide +kernel⟩
+def mandatoryCap31Ok : PLift (qB          7 5 mandatoryCap31 mandatoryCap30 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap32 : CapFrame := eval% (capBack 7 4 mandatoryCap31)
+def mandatoryCap32 : qC := eval% (capBack 7 4 mandatoryCap31)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap32Ok : PLift (checkCapRow 7 4 mandatoryCap32 mandatoryCap31 = true) := ⟨by decide +kernel⟩
+def mandatoryCap32Ok : PLift (qB          7 4 mandatoryCap32 mandatoryCap31 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap33 : CapFrame := eval% (capBack 7 3 mandatoryCap32)
+def mandatoryCap33 : qC := eval% (capBack 7 3 mandatoryCap32)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap33Ok : PLift (checkCapRow 7 3 mandatoryCap33 mandatoryCap32 = true) := ⟨by decide +kernel⟩
+def mandatoryCap33Ok : PLift (qB          7 3 mandatoryCap33 mandatoryCap32 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap34 : CapFrame := eval% (capBack 7 2 mandatoryCap33)
+def mandatoryCap34 : qC := eval% (capBack 7 2 mandatoryCap33)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap34Ok : PLift (checkCapRow 7 2 mandatoryCap34 mandatoryCap33 = true) := ⟨by decide +kernel⟩
+def mandatoryCap34Ok : PLift (qB          7 2 mandatoryCap34 mandatoryCap33 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap35 : CapFrame := eval% (capBack 7 1 mandatoryCap34)
+def mandatoryCap35 : qC := eval% (capBack 7 1 mandatoryCap34)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap35Ok : PLift (checkCapRow 7 1 mandatoryCap35 mandatoryCap34 = true) := ⟨by decide +kernel⟩
+def mandatoryCap35Ok : PLift (qB          7 1 mandatoryCap35 mandatoryCap34 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap36 : CapFrame := eval% (capBack 7 0 mandatoryCap35)
+def mandatoryCap36 : qC := eval% (capBack 7 0 mandatoryCap35)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap36Ok : PLift (checkCapRow 7 0 mandatoryCap36 mandatoryCap35 = true) := ⟨by decide +kernel⟩
+def mandatoryCap36Ok : PLift (qB          7 0 mandatoryCap36 mandatoryCap35 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap37 : CapFrame := eval% (capBack 7 11 mandatoryCap36)
+def mandatoryCap37 : qC := eval% (capBack 7 11 mandatoryCap36)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap37Ok : PLift (checkCapRow 7 11 mandatoryCap37 mandatoryCap36 = true) := ⟨by decide +kernel⟩
+def mandatoryCap37Ok : PLift (qB          7 11 mandatoryCap37 mandatoryCap36 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap38 : CapFrame := eval% (capBack 7 10 mandatoryCap37)
+def mandatoryCap38 : qC := eval% (capBack 7 10 mandatoryCap37)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap38Ok : PLift (checkCapRow 7 10 mandatoryCap38 mandatoryCap37 = true) := ⟨by decide +kernel⟩
+def mandatoryCap38Ok : PLift (qB          7 10 mandatoryCap38 mandatoryCap37 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap39 : CapFrame := eval% (capBack 7 9 mandatoryCap38)
+def mandatoryCap39 : qC := eval% (capBack 7 9 mandatoryCap38)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap39Ok : PLift (checkCapRow 7 9 mandatoryCap39 mandatoryCap38 = true) := ⟨by decide +kernel⟩
+def mandatoryCap39Ok : PLift (qB          7 9 mandatoryCap39 mandatoryCap38 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap40 : CapFrame := eval% (capBack 7 8 mandatoryCap39)
+def mandatoryCap40 : qC := eval% (capBack 7 8 mandatoryCap39)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap40Ok : PLift (checkCapRow 7 8 mandatoryCap40 mandatoryCap39 = true) := ⟨by decide +kernel⟩
+def mandatoryCap40Ok : PLift (qB          7 8 mandatoryCap40 mandatoryCap39 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap41 : CapFrame := eval% (capBack 7 7 mandatoryCap40)
+def mandatoryCap41 : qC := eval% (capBack 7 7 mandatoryCap40)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap41Ok : PLift (checkCapRow 7 7 mandatoryCap41 mandatoryCap40 = true) := ⟨by decide +kernel⟩
+def mandatoryCap41Ok : PLift (qB          7 7 mandatoryCap41 mandatoryCap40 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap42 : CapFrame := eval% (capBack 7 6 mandatoryCap41)
+def mandatoryCap42 : qC := eval% (capBack 7 6 mandatoryCap41)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap42Ok : PLift (checkCapRow 7 6 mandatoryCap42 mandatoryCap41 = true) := ⟨by decide +kernel⟩
+def mandatoryCap42Ok : PLift (qB          7 6 mandatoryCap42 mandatoryCap41 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap43 : CapFrame := eval% (capBack 7 5 mandatoryCap42)
+def mandatoryCap43 : qC := eval% (capBack 7 5 mandatoryCap42)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap43Ok : PLift (checkCapRow 7 5 mandatoryCap43 mandatoryCap42 = true) := ⟨by decide +kernel⟩
+def mandatoryCap43Ok : PLift (qB          7 5 mandatoryCap43 mandatoryCap42 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap44 : CapFrame := eval% (capBack 7 4 mandatoryCap43)
+def mandatoryCap44 : qC := eval% (capBack 7 4 mandatoryCap43)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap44Ok : PLift (checkCapRow 7 4 mandatoryCap44 mandatoryCap43 = true) := ⟨by decide +kernel⟩
+def mandatoryCap44Ok : PLift (qB          7 4 mandatoryCap44 mandatoryCap43 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap45 : CapFrame := eval% (capBack 7 3 mandatoryCap44)
+def mandatoryCap45 : qC := eval% (capBack 7 3 mandatoryCap44)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap45Ok : PLift (checkCapRow 7 3 mandatoryCap45 mandatoryCap44 = true) := ⟨by decide +kernel⟩
+def mandatoryCap45Ok : PLift (qB          7 3 mandatoryCap45 mandatoryCap44 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap46 : CapFrame := eval% (capBack 7 2 mandatoryCap45)
+def mandatoryCap46 : qC := eval% (capBack 7 2 mandatoryCap45)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap46Ok : PLift (checkCapRow 7 2 mandatoryCap46 mandatoryCap45 = true) := ⟨by decide +kernel⟩
+def mandatoryCap46Ok : PLift (qB          7 2 mandatoryCap46 mandatoryCap45 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap47 : CapFrame := eval% (capBack 7 1 mandatoryCap46)
+def mandatoryCap47 : qC := eval% (capBack 7 1 mandatoryCap46)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap47Ok : PLift (checkCapRow 7 1 mandatoryCap47 mandatoryCap46 = true) := ⟨by decide +kernel⟩
+def mandatoryCap47Ok : PLift (qB          7 1 mandatoryCap47 mandatoryCap46 = true) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def mandatoryCap48 : CapFrame := eval% (capBack 7 0 mandatoryCap47)
+def mandatoryCap48 : qC := eval% (capBack 7 0 mandatoryCap47)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryCap48Ok : PLift (checkCapRow 7 0 mandatoryCap48 mandatoryCap47 = true) := ⟨by decide +kernel⟩
+def mandatoryCap48Ok : PLift (qB          7 0 mandatoryCap48 mandatoryCap47 = true) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def mandatoryStart : PLift (packedScore mandatoryCap48.1 0 = 8) := ⟨by decide +kernel⟩
+def mandatoryStart : PLift (qR          mandatoryCap48.1 0 = 8) := ⟨by decide +kernel⟩
 
-def finiteCapAt (k : ℕ) : CapFrame := (if k < 72 then (if k < 36 then (if k < 18 then (if k < 9 then (if k < 4 then (if k < 2 then (if k < 1 then finiteCap0 else finiteCap1) else (if k < 3 then finiteCap2 else finiteCap3)) else (if k < 6 then (if k < 5 then finiteCap4 else finiteCap5) else (if k < 7 then finiteCap6 else (if k < 8 then finiteCap7 else finiteCap8)))) else (if k < 13 then (if k < 11 then (if k < 10 then finiteCap9 else finiteCap10) else (if k < 12 then finiteCap11 else finiteCap12)) else (if k < 15 then (if k < 14 then finiteCap13 else finiteCap14) else (if k < 16 then finiteCap15 else (if k < 17 then finiteCap16 else finiteCap17))))) else (if k < 27 then (if k < 22 then (if k < 20 then (if k < 19 then finiteCap18 else finiteCap19) else (if k < 21 then finiteCap20 else finiteCap21)) else (if k < 24 then (if k < 23 then finiteCap22 else finiteCap23) else (if k < 25 then finiteCap24 else (if k < 26 then finiteCap25 else finiteCap26)))) else (if k < 31 then (if k < 29 then (if k < 28 then finiteCap27 else finiteCap28) else (if k < 30 then finiteCap29 else finiteCap30)) else (if k < 33 then (if k < 32 then finiteCap31 else finiteCap32) else (if k < 34 then finiteCap33 else (if k < 35 then finiteCap34 else finiteCap35)))))) else (if k < 54 then (if k < 45 then (if k < 40 then (if k < 38 then (if k < 37 then finiteCap36 else finiteCap37) else (if k < 39 then finiteCap38 else finiteCap39)) else (if k < 42 then (if k < 41 then finiteCap40 else finiteCap41) else (if k < 43 then finiteCap42 else (if k < 44 then finiteCap43 else finiteCap44)))) else (if k < 49 then (if k < 47 then (if k < 46 then finiteCap45 else finiteCap46) else (if k < 48 then finiteCap47 else finiteCap48)) else (if k < 51 then (if k < 50 then finiteCap49 else finiteCap50) else (if k < 52 then finiteCap51 else (if k < 53 then finiteCap52 else finiteCap53))))) else (if k < 63 then (if k < 58 then (if k < 56 then (if k < 55 then finiteCap54 else finiteCap55) else (if k < 57 then finiteCap56 else finiteCap57)) else (if k < 60 then (if k < 59 then finiteCap58 else finiteCap59) else (if k < 61 then finiteCap60 else (if k < 62 then finiteCap61 else finiteCap62)))) else (if k < 67 then (if k < 65 then (if k < 64 then finiteCap63 else finiteCap64) else (if k < 66 then finiteCap65 else finiteCap66)) else (if k < 69 then (if k < 68 then finiteCap67 else finiteCap68) else (if k < 70 then finiteCap69 else (if k < 71 then finiteCap70 else finiteCap71))))))) else (if k < 108 then (if k < 90 then (if k < 81 then (if k < 76 then (if k < 74 then (if k < 73 then finiteCap72 else finiteCap73) else (if k < 75 then finiteCap74 else finiteCap75)) else (if k < 78 then (if k < 77 then finiteCap76 else finiteCap77) else (if k < 79 then finiteCap78 else (if k < 80 then finiteCap79 else finiteCap80)))) else (if k < 85 then (if k < 83 then (if k < 82 then finiteCap81 else finiteCap82) else (if k < 84 then finiteCap83 else finiteCap84)) else (if k < 87 then (if k < 86 then finiteCap85 else finiteCap86) else (if k < 88 then finiteCap87 else (if k < 89 then finiteCap88 else finiteCap89))))) else (if k < 99 then (if k < 94 then (if k < 92 then (if k < 91 then finiteCap90 else finiteCap91) else (if k < 93 then finiteCap92 else finiteCap93)) else (if k < 96 then (if k < 95 then finiteCap94 else finiteCap95) else (if k < 97 then finiteCap96 else (if k < 98 then finiteCap97 else finiteCap98)))) else (if k < 103 then (if k < 101 then (if k < 100 then finiteCap99 else finiteCap100) else (if k < 102 then finiteCap101 else finiteCap102)) else (if k < 105 then (if k < 104 then finiteCap103 else finiteCap104) else (if k < 106 then finiteCap105 else (if k < 107 then finiteCap106 else finiteCap107)))))) else (if k < 126 then (if k < 117 then (if k < 112 then (if k < 110 then (if k < 109 then finiteCap108 else finiteCap109) else (if k < 111 then finiteCap110 else finiteCap111)) else (if k < 114 then (if k < 113 then finiteCap112 else finiteCap113) else (if k < 115 then finiteCap114 else (if k < 116 then finiteCap115 else finiteCap116)))) else (if k < 121 then (if k < 119 then (if k < 118 then finiteCap117 else finiteCap118) else (if k < 120 then finiteCap119 else finiteCap120)) else (if k < 123 then (if k < 122 then finiteCap121 else finiteCap122) else (if k < 124 then finiteCap123 else (if k < 125 then finiteCap124 else finiteCap125))))) else (if k < 135 then (if k < 130 then (if k < 128 then (if k < 127 then finiteCap126 else finiteCap127) else (if k < 129 then finiteCap128 else finiteCap129)) else (if k < 132 then (if k < 131 then finiteCap130 else finiteCap131) else (if k < 133 then finiteCap132 else (if k < 134 then finiteCap133 else finiteCap134)))) else (if k < 140 then (if k < 137 then (if k < 136 then finiteCap135 else finiteCap136) else (if k < 138 then finiteCap137 else (if k < 139 then finiteCap138 else finiteCap139))) else (if k < 142 then (if k < 141 then finiteCap140 else finiteCap141) else (if k < 143 then finiteCap142 else (if k < 144 then finiteCap143 else finiteCap144))))))))
+def finiteCapAt (k : ℕ) : qC := (if k < 72 then (if k < 36 then (if k < 18 then (if k < 9 then (if k < 4 then (if k < 2 then (if k < 1 then finiteCap0 else finiteCap1) else (if k < 3 then finiteCap2 else finiteCap3)) else (if k < 6 then (if k < 5 then finiteCap4 else finiteCap5) else (if k < 7 then finiteCap6 else (if k < 8 then finiteCap7 else finiteCap8)))) else (if k < 13 then (if k < 11 then (if k < 10 then finiteCap9 else finiteCap10) else (if k < 12 then finiteCap11 else zl)) else (if k < 15 then (if k < 14 then finiteCap13 else finiteCap14) else (if k < 16 then finiteCap15 else (if k < 17 then finiteCap16 else finiteCap17))))) else (if k < 27 then (if k < 22 then (if k < 20 then (if k < 19 then finiteCap18 else finiteCap19) else (if k < 21 then finiteCap20 else finiteCap21)) else (if k < 24 then (if k < 23 then finiteCap22 else finiteCap23) else (if k < 25 then zk else (if k < 26 then finiteCap25 else finiteCap26)))) else (if k < 31 then (if k < 29 then (if k < 28 then finiteCap27 else finiteCap28) else (if k < 30 then finiteCap29 else finiteCap30)) else (if k < 33 then (if k < 32 then finiteCap31 else finiteCap32) else (if k < 34 then zv else (if k < 35 then zu else zt)))))) else (if k < 54 then (if k < 45 then (if k < 40 then (if k < 38 then (if k < 37 then finiteCap36 else finiteCap37) else (if k < 39 then finiteCap38 else finiteCap39)) else (if k < 42 then (if k < 41 then finiteCap40 else finiteCap41) else (if k < 43 then finiteCap42 else (if k < 44 then finiteCap43 else finiteCap44)))) else (if k < 49 then (if k < 47 then (if k < 46 then finiteCap45 else finiteCap46) else (if k < 48 then finiteCap47 else finiteCap48)) else (if k < 51 then (if k < 50 then finiteCap49 else finiteCap50) else (if k < 52 then finiteCap51 else (if k < 53 then finiteCap52 else finiteCap53))))) else (if k < 63 then (if k < 58 then (if k < 56 then (if k < 55 then finiteCap54 else finiteCap55) else (if k < 57 then finiteCap56 else finiteCap57)) else (if k < 60 then (if k < 59 then finiteCap58 else finiteCap59) else (if k < 61 then finiteCap60 else (if k < 62 then finiteCap61 else finiteCap62)))) else (if k < 67 then (if k < 65 then (if k < 64 then finiteCap63 else finiteCap64) else (if k < 66 then finiteCap65 else finiteCap66)) else (if k < 69 then (if k < 68 then finiteCap67 else finiteCap68) else (if k < 70 then finiteCap69 else (if k < 71 then finiteCap70 else finiteCap71))))))) else (if k < 108 then (if k < 90 then (if k < 81 then (if k < 76 then (if k < 74 then (if k < 73 then finiteCap72 else finiteCap73) else (if k < 75 then finiteCap74 else finiteCap75)) else (if k < 78 then (if k < 77 then finiteCap76 else finiteCap77) else (if k < 79 then finiteCap78 else (if k < 80 then finiteCap79 else finiteCap80)))) else (if k < 85 then (if k < 83 then (if k < 82 then finiteCap81 else finiteCap82) else (if k < 84 then finiteCap83 else finiteCap84)) else (if k < 87 then (if k < 86 then finiteCap85 else finiteCap86) else (if k < 88 then finiteCap87 else (if k < 89 then finiteCap88 else finiteCap89))))) else (if k < 99 then (if k < 94 then (if k < 92 then (if k < 91 then finiteCap90 else finiteCap91) else (if k < 93 then finiteCap92 else finiteCap93)) else (if k < 96 then (if k < 95 then finiteCap94 else finiteCap95) else (if k < 97 then finiteCap96 else (if k < 98 then finiteCap97 else finiteCap98)))) else (if k < 103 then (if k < 101 then (if k < 100 then finiteCap99 else finiteCap100) else (if k < 102 then finiteCap101 else finiteCap102)) else (if k < 105 then (if k < 104 then finiteCap103 else finiteCap104) else (if k < 106 then finiteCap105 else (if k < 107 then finiteCap106 else finiteCap107)))))) else (if k < 126 then (if k < 117 then (if k < 112 then (if k < 110 then (if k < 109 then finiteCap108 else finiteCap109) else (if k < 111 then finiteCap110 else finiteCap111)) else (if k < 114 then (if k < 113 then finiteCap112 else finiteCap113) else (if k < 115 then finiteCap114 else (if k < 116 then finiteCap115 else finiteCap116)))) else (if k < 121 then (if k < 119 then (if k < 118 then finiteCap117 else finiteCap118) else (if k < 120 then finiteCap119 else finiteCap120)) else (if k < 123 then (if k < 122 then finiteCap121 else finiteCap122) else (if k < 124 then finiteCap123 else (if k < 125 then finiteCap124 else finiteCap125))))) else (if k < 135 then (if k < 130 then (if k < 128 then (if k < 127 then finiteCap126 else finiteCap127) else (if k < 129 then finiteCap128 else finiteCap129)) else (if k < 132 then (if k < 131 then finiteCap130 else finiteCap131) else (if k < 133 then finiteCap132 else (if k < 134 then finiteCap133 else finiteCap134)))) else (if k < 140 then (if k < 137 then (if k < 136 then finiteCap135 else finiteCap136) else (if k < 138 then finiteCap137 else (if k < 139 then finiteCap138 else finiteCap139))) else (if k < 142 then (if k < 141 then finiteCap140 else finiteCap141) else (if k < 143 then finiteCap142 else (if k < 144 then finiteCap143 else finiteCap144))))))))
 
 theorem finiteCapAt_step (k : ℕ) (hk : k < 144) :
-    checkCapRow 5 (Fin.ofNat 12 (144-1-k)) (finiteCapAt (k+1)) (finiteCapAt k) = true := by
+    qB          5 (Fin.ofNat 12 (144-1-k)) (finiteCapAt (k+1)) (finiteCapAt k) = true := by
   by_cases hsplit72 : k < 72
   · by_cases hsplit36 : k < 36
     · by_cases hsplit18 : k < 18
@@ -7380,10 +7380,10 @@ theorem finiteCapAt_step (k : ℕ) (hk : k < 144) :
                   subst k
                   exact finiteCap144Ok.down
 
-def mandatoryCapAt (k : ℕ) : CapFrame := (if k < 24 then (if k < 12 then (if k < 6 then (if k < 3 then (if k < 1 then mandatoryCap0 else (if k < 2 then mandatoryCap1 else mandatoryCap2)) else (if k < 4 then mandatoryCap3 else (if k < 5 then mandatoryCap4 else mandatoryCap5))) else (if k < 9 then (if k < 7 then mandatoryCap6 else (if k < 8 then mandatoryCap7 else mandatoryCap8)) else (if k < 10 then mandatoryCap9 else (if k < 11 then mandatoryCap10 else mandatoryCap11)))) else (if k < 18 then (if k < 15 then (if k < 13 then mandatoryCap12 else (if k < 14 then mandatoryCap13 else mandatoryCap14)) else (if k < 16 then mandatoryCap15 else (if k < 17 then mandatoryCap16 else mandatoryCap17))) else (if k < 21 then (if k < 19 then mandatoryCap18 else (if k < 20 then mandatoryCap19 else mandatoryCap20)) else (if k < 22 then mandatoryCap21 else (if k < 23 then mandatoryCap22 else mandatoryCap23))))) else (if k < 36 then (if k < 30 then (if k < 27 then (if k < 25 then mandatoryCap24 else (if k < 26 then mandatoryCap25 else mandatoryCap26)) else (if k < 28 then mandatoryCap27 else (if k < 29 then mandatoryCap28 else mandatoryCap29))) else (if k < 33 then (if k < 31 then mandatoryCap30 else (if k < 32 then mandatoryCap31 else mandatoryCap32)) else (if k < 34 then mandatoryCap33 else (if k < 35 then mandatoryCap34 else mandatoryCap35)))) else (if k < 42 then (if k < 39 then (if k < 37 then mandatoryCap36 else (if k < 38 then mandatoryCap37 else mandatoryCap38)) else (if k < 40 then mandatoryCap39 else (if k < 41 then mandatoryCap40 else mandatoryCap41))) else (if k < 45 then (if k < 43 then mandatoryCap42 else (if k < 44 then mandatoryCap43 else mandatoryCap44)) else (if k < 47 then (if k < 46 then mandatoryCap45 else mandatoryCap46) else (if k < 48 then mandatoryCap47 else mandatoryCap48))))))
+def mandatoryCapAt (k : ℕ) : qC := (if k < 24 then (if k < 12 then (if k < 6 then (if k < 3 then (if k < 1 then mandatoryCap0 else (if k < 2 then mandatoryCap1 else mandatoryCap2)) else (if k < 4 then mandatoryCap3 else (if k < 5 then mandatoryCap4 else mandatoryCap5))) else (if k < 9 then (if k < 7 then mandatoryCap6 else (if k < 8 then mandatoryCap7 else mandatoryCap8)) else (if k < 10 then mandatoryCap9 else (if k < 11 then mandatoryCap10 else mandatoryCap11)))) else (if k < 18 then (if k < 15 then (if k < 13 then mandatoryCap12 else (if k < 14 then mandatoryCap13 else mandatoryCap14)) else (if k < 16 then mandatoryCap15 else (if k < 17 then mandatoryCap16 else mandatoryCap17))) else (if k < 21 then (if k < 19 then mandatoryCap18 else (if k < 20 then mandatoryCap19 else mandatoryCap20)) else (if k < 22 then mandatoryCap21 else (if k < 23 then mandatoryCap22 else mandatoryCap23))))) else (if k < 36 then (if k < 30 then (if k < 27 then (if k < 25 then mandatoryCap24 else (if k < 26 then mandatoryCap25 else mandatoryCap26)) else (if k < 28 then mandatoryCap27 else (if k < 29 then mandatoryCap28 else mandatoryCap29))) else (if k < 33 then (if k < 31 then mandatoryCap30 else (if k < 32 then mandatoryCap31 else mandatoryCap32)) else (if k < 34 then mandatoryCap33 else (if k < 35 then mandatoryCap34 else mandatoryCap35)))) else (if k < 42 then (if k < 39 then (if k < 37 then mandatoryCap36 else (if k < 38 then mandatoryCap37 else mandatoryCap38)) else (if k < 40 then mandatoryCap39 else (if k < 41 then mandatoryCap40 else mandatoryCap41))) else (if k < 45 then (if k < 43 then mandatoryCap42 else (if k < 44 then mandatoryCap43 else mandatoryCap44)) else (if k < 47 then (if k < 46 then mandatoryCap45 else mandatoryCap46) else (if k < 48 then mandatoryCap47 else mandatoryCap48))))))
 
 theorem mandatoryCapAt_step (k : ℕ) (hk : k < 48) :
-    checkCapRow 7 (Fin.ofNat 12 (48-1-k)) (mandatoryCapAt (k+1)) (mandatoryCapAt k) = true := by
+    qB          7 (Fin.ofNat 12 (48-1-k)) (mandatoryCapAt (k+1)) (mandatoryCapAt k) = true := by
   by_cases hsplit24 : k < 24
   · by_cases hsplit12 : k < 12
     · by_cases hsplit6 : k < 6
@@ -7576,25 +7576,25 @@ theorem mandatoryCapAt_step (k : ℕ) (hk : k < 48) :
               subst k
               exact mandatoryCap48Ok.down
 
-def phaseTable0 (k : ℕ) : CapFrame := (if k < 6 then (if k < 3 then (if k < 1 then phaseCap0_0 else (if k < 2 then phaseCap0_1 else phaseCap0_2)) else (if k < 4 then phaseCap0_3 else (if k < 5 then phaseCap0_4 else phaseCap0_5))) else (if k < 9 then (if k < 7 then phaseCap0_6 else (if k < 8 then phaseCap0_7 else phaseCap0_8)) else (if k < 10 then phaseCap0_9 else (if k < 11 then phaseCap0_10 else phaseCap0_11))))
+def phaseTable0 (k : ℕ) : qC := (if k < 6 then (if k < 3 then (if k < 1 then zs else (if k < 2 then phaseCap0_1 else phaseCap0_2)) else (if k < 4 then phaseCap0_3 else (if k < 5 then phaseCap0_4 else phaseCap0_5))) else (if k < 9 then (if k < 7 then phaseCap0_6 else (if k < 8 then phaseCap0_7 else phaseCap0_8)) else (if k < 10 then phaseCap0_9 else (if k < 11 then phaseCap0_10 else phaseCap0_11))))
 
-def phaseTable1 (k : ℕ) : CapFrame := (if k < 6 then (if k < 3 then (if k < 1 then phaseCap1_0 else (if k < 2 then phaseCap1_1 else phaseCap1_2)) else (if k < 4 then phaseCap1_3 else (if k < 5 then phaseCap1_4 else phaseCap1_5))) else (if k < 9 then (if k < 7 then phaseCap1_6 else (if k < 8 then phaseCap1_7 else phaseCap1_8)) else (if k < 10 then phaseCap1_9 else (if k < 11 then phaseCap1_10 else phaseCap1_11))))
+def phaseTable1 (k : ℕ) : qC := (if k < 6 then (if k < 3 then (if k < 1 then phaseCap1_0 else (if k < 2 then phaseCap1_1 else phaseCap1_2)) else (if k < 4 then phaseCap1_3 else (if k < 5 then phaseCap1_4 else phaseCap1_5))) else (if k < 9 then (if k < 7 then phaseCap1_6 else (if k < 8 then phaseCap1_7 else phaseCap1_8)) else (if k < 10 then phaseCap1_9 else (if k < 11 then phaseCap1_10 else phaseCap1_11))))
 
-def phaseTable2 (k : ℕ) : CapFrame := (if k < 6 then (if k < 3 then (if k < 1 then phaseCap2_0 else (if k < 2 then phaseCap2_1 else phaseCap2_2)) else (if k < 4 then phaseCap2_3 else (if k < 5 then phaseCap2_4 else phaseCap2_5))) else (if k < 9 then (if k < 7 then phaseCap2_6 else (if k < 8 then phaseCap2_7 else phaseCap2_8)) else (if k < 10 then phaseCap2_9 else (if k < 11 then phaseCap2_10 else phaseCap2_11))))
+def phaseTable2 (k : ℕ) : qC := (if k < 6 then (if k < 3 then (if k < 1 then phaseCap2_0 else (if k < 2 then phaseCap2_1 else phaseCap2_2)) else (if k < 4 then phaseCap2_3 else (if k < 5 then phaseCap2_4 else phaseCap2_5))) else (if k < 9 then (if k < 7 then phaseCap2_6 else (if k < 8 then phaseCap2_7 else phaseCap2_8)) else (if k < 10 then phaseCap2_9 else (if k < 11 then phaseCap2_10 else phaseCap2_11))))
 
-def phaseTable3 (k : ℕ) : CapFrame := (if k < 6 then (if k < 3 then (if k < 1 then phaseCap3_0 else (if k < 2 then phaseCap3_1 else phaseCap3_2)) else (if k < 4 then phaseCap3_3 else (if k < 5 then phaseCap3_4 else phaseCap3_5))) else (if k < 9 then (if k < 7 then phaseCap3_6 else (if k < 8 then phaseCap3_7 else phaseCap3_8)) else (if k < 10 then phaseCap3_9 else (if k < 11 then phaseCap3_10 else phaseCap3_11))))
+def phaseTable3 (k : ℕ) : qC := (if k < 6 then (if k < 3 then (if k < 1 then phaseCap3_0 else (if k < 2 then phaseCap3_1 else phaseCap3_2)) else (if k < 4 then phaseCap3_3 else (if k < 5 then phaseCap3_4 else phaseCap3_5))) else (if k < 9 then (if k < 7 then phaseCap3_6 else (if k < 8 then phaseCap3_7 else phaseCap3_8)) else (if k < 10 then phaseCap3_9 else (if k < 11 then phaseCap3_10 else phaseCap3_11))))
 
-def phaseTable4 (k : ℕ) : CapFrame := (if k < 6 then (if k < 3 then (if k < 1 then phaseCap4_0 else (if k < 2 then phaseCap4_1 else phaseCap4_2)) else (if k < 4 then phaseCap4_3 else (if k < 5 then phaseCap4_4 else phaseCap4_5))) else (if k < 9 then (if k < 7 then phaseCap4_6 else (if k < 8 then phaseCap4_7 else phaseCap4_8)) else (if k < 10 then phaseCap4_9 else (if k < 11 then phaseCap4_10 else phaseCap4_11))))
+def phaseTable4 (k : ℕ) : qC := (if k < 6 then (if k < 3 then (if k < 1 then phaseCap4_0 else (if k < 2 then phaseCap4_1 else phaseCap4_2)) else (if k < 4 then phaseCap4_3 else (if k < 5 then phaseCap4_4 else phaseCap4_5))) else (if k < 9 then (if k < 7 then phaseCap4_6 else (if k < 8 then phaseCap4_7 else phaseCap4_8)) else (if k < 10 then phaseCap4_9 else (if k < 11 then phaseCap4_10 else phaseCap4_11))))
 
-def phaseTable5 (k : ℕ) : CapFrame := (if k < 6 then (if k < 3 then (if k < 1 then phaseCap5_0 else (if k < 2 then phaseCap5_1 else phaseCap5_2)) else (if k < 4 then phaseCap5_3 else (if k < 5 then phaseCap5_4 else phaseCap5_5))) else (if k < 9 then (if k < 7 then phaseCap5_6 else (if k < 8 then phaseCap5_7 else phaseCap5_8)) else (if k < 10 then phaseCap5_9 else (if k < 11 then phaseCap5_10 else phaseCap5_11))))
+def phaseTable5 (k : ℕ) : qC := (if k < 6 then (if k < 3 then (if k < 1 then zj else (if k < 2 then phaseCap5_1 else phaseCap5_2)) else (if k < 4 then phaseCap5_3 else (if k < 5 then phaseCap5_4 else phaseCap5_5))) else (if k < 9 then (if k < 7 then phaseCap5_6 else (if k < 8 then phaseCap5_7 else phaseCap5_8)) else (if k < 10 then phaseCap5_9 else (if k < 11 then phaseCap5_10 else phaseCap5_11))))
 
-def phaseTable (k : ℕ) : ℕ → CapFrame := (if k < 3 then (if k < 1 then phaseTable0 else (if k < 2 then phaseTable1 else phaseTable2)) else (if k < 4 then phaseTable3 else (if k < 5 then phaseTable4 else phaseTable5)))
+def za (k : ℕ) : ℕ → qC := (if k < 3 then (if k < 1 then phaseTable0 else (if k < 2 then phaseTable1 else phaseTable2)) else (if k < 4 then phaseTable3 else (if k < 5 then phaseTable4 else phaseTable5)))
 
 def prevPhase (q : ℕ) : ℕ := (q+5)%6
 
 theorem phaseTable_step (q : Fin 6) (r : Fin 12) :
-    checkCapRow 7 r (phaseTable q.val r.val)
-      (if r.val=11 then phaseTable (prevPhase q.val) 0 else phaseTable q.val (r.val+1)) = true := by
+    qB 7 r (za q.val r.val)
+      (if r.val=11 then za         (prevPhase q.val) 0 else za         q.val (r.val+1)) = true := by
   fin_cases q <;> fin_cases r
 
   · exact phaseCap0_0Ok.down
@@ -7670,10 +7670,10 @@ theorem phaseTable_step (q : Fin 6) (r : Fin 12) :
   · exact phaseCap5_10Ok.down
   · exact phaseCap5_11Ok.down
 
-def finiteGridFrames (n i : ℕ) : CapFrame := finiteCapAt (n*12-i)
+def qr (n i : ℕ) : qC := finiteCapAt (n*12-i)
 
 theorem finiteGridFrames_step (n i : ℕ) (hn : n ≤ 12) (hi : i < n*12) :
-    checkCapRow 5 (scanRow i) (finiteGridFrames n i) (finiteGridFrames n (i+1)) = true := by
+    qB          5 (scanRow i) (qr               n i) (qr               n (i+1)) = true := by
   let k := n*12-(i+1)
   have hrow : scanRow i = Fin.ofNat 12 (144-1-k) := by
     apply Fin.ext
@@ -7681,54 +7681,54 @@ theorem finiteGridFrames_step (n i : ℕ) (hn : n ≤ 12) (hi : i < n*12) :
     dsimp [k]
     omega
   have hsrc : n*12-i = k+1 := by dsimp [k]; omega
-  unfold finiteGridFrames
+  unfold qr
   rw [hsrc, hrow]
   exact finiteCapAt_step k (by dsimp [k]; omega)
 
 theorem finiteGrid_segment {n : ℕ} (hn : n ≤ 12)
-    (board : GridOccupancy) (hd : degreeBound board) (hs : rowSupport board) (hq : noSquares board)
+    (board : qF) (hd : zH board) (hs : zJ board) (hq : noSquares board)
     {i : ℕ} (hi : i ≤ n*12) :
-    capScanWeight 5 board (n*12) ≤ prefixRoom (finiteGridFrames n i) (gridPrefix board i) := by
-  have h := capScan_segment 5 (Or.inl rfl) board hd hs hq (finiteGridFrames n) i (n*12-i)
+    qN            5 board (n*12) ≤ prefixRoom (qr               n i) (zc         board i) := by
+  have h := capScan_segment 5 (Or.inl rfl) board hd hs hq (qr n) i (n*12-i)
     (fun j hj hlt => finiteGridFrames_step n j hn (by omega))
   rw [show i+(n*12-i) = n*12 by omega] at h
-  have htable : finiteGridFrames n (n*12) = emptyFrame := by simp [finiteGridFrames, finiteCapAt, finiteCap0]
+  have htable : qr               n (n*12) = emptyFrame := by simp [qr, finiteCapAt, finiteCap0]
   rw [htable, scoreAt_emptyFrame, zero_add] at h
   rwa [prefixRoom_grid, add_comm]
 
-def terminalCapOk (table : CapFrame) : Bool :=
+def terminalCapOk (table : qC) : Bool :=
   ([false,true].flatMap fun a => [false,true].map fun b => (a,b)).all fun (w,h) =>
-    packedCheck (frameGet table w h) (frameGet emptyFrame w h) (511*packedUnits) 0 0
+    packedCheck (frameGet table w h) (frameGet emptyFrame w h) (511*zF) 0 0
 
-theorem terminalCap_sound (table : CapFrame) (hc : terminalCapOk table = true)
-    (board : GridOccupancy) (r : Fin 12) (c : ℤ) : 0 ≤ scanFrameScore table board r c := by
-  let w := sweepWest board r c
-  let u := sweepDigits board r c 2 == 3
-  let i := scanCapIndex board r c
+theorem terminalCap_sound (table : qC) (hc : terminalCapOk table = true)
+    (board : qF           ) (r : Fin 12) (c : ℤ) : 0 ≤ qW             table board r c := by
+  let w := zB board r c
+  let u := qJ board r c 2 == 3
+  let i := qo board r c
   have ht := List.all_eq_true.mp hc (w,u) (by
     apply List.mem_flatMap.mpr
     refine ⟨w, by cases w <;> simp, ?_⟩
     cases u <;> simp)
   have hi : i < 3^12 := scanCapIndex_lt _ _ _
-  have hm : scoreField (511*packedUnits) i = 511 := by
-    rw [scoreField_scale _ _ (fun j => by rw [scoreField_units]; split <;> decide),
-      scoreField_units, if_pos hi]
+  have hm : qH         (511*zF         ) i = 511 := by
+    rw [zp               _ _ (fun j => by rw [qv]; split <;> decide),
+      qv, if_pos hi]
   have h := packedCheck_sound ht (by decide) hi hi (by simp) hm
-  change scanFrameScore emptyFrame board r c + 0 ≤ scanFrameScore table board r c at h
+  change qW emptyFrame board r c + 0 ≤ qW table board r c at h
   rwa [scoreAt_emptyFrame, add_zero] at h
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def phaseTerminal : PLift (terminalCapOk phaseCap0_0 = true) := ⟨by decide +kernel⟩
+def phaseTerminal : PLift (terminalCapOk zs          = true) := ⟨by decide +kernel⟩
 
-def phaseGridFrames (n i : ℕ) : CapFrame :=
-  phaseTable ((n-i/12)%6) (i%12)
+def qS (n i : ℕ) : qC :=
+  za ((n-i/12)%6) (i%12)
 
 theorem phaseGridFrames_step (n i : ℕ) (hi : i < n*12) :
-    checkCapRow 7 (scanRow i) (phaseGridFrames n i) (phaseGridFrames n (i+1)) = true := by
+    qB          7 (scanRow i) (qS              n i) (qS              n (i+1)) = true := by
   have h := phaseTable_step (Fin.ofNat 6 (n-i/12)) (scanRow i)
   simp only [scanRow, Fin.val_ofNat] at h
-  unfold phaseGridFrames
+  unfold qS
   by_cases hr : i%12 = 11
   · have hp : (n-(i+1)/12)%6 = prevPhase ((n-i/12)%6) := by
       unfold prevPhase
@@ -7741,33 +7741,33 @@ theorem phaseGridFrames_step (n i : ℕ) (hi : i < n*12) :
     rw [hp, hz]
     simpa [hr, scanRow] using h
 
-theorem phaseGrid_final (board : GridOccupancy) (n : ℕ) :
-    0 ≤ scanFrameScore (phaseGridFrames n (n*12)) board 0 n := by
-  have ht : phaseGridFrames n (n*12) = phaseCap0_0 := by
-    simp [phaseGridFrames, phaseTable, phaseTable0]
+theorem phaseGrid_final (board : qF) (n : ℕ) :
+    0 ≤ qW             (qS              n (n*12)) board 0 n := by
+  have ht : qS              n (n*12) = zs          := by
+    simp [qS, za, phaseTable0]
   rw [ht]
   exact terminalCap_sound _ phaseTerminal.down _ _ _
 
-theorem phaseGrid_segment (board : GridOccupancy) (hd : degreeBound board)
-    (hs : rowSupport board) (hq : noSquares board)
+theorem zQ (board : qF) (hd : zH board)
+    (hs : zJ board) (hq : noSquares board)
     (n i : ℕ) (hi : i ≤ n*12) :
-    capScanWeight 7 board (n*12) ≤
-      scanFrameScore (phaseGridFrames n i) board (scanRow i) (scanColumn i) +
-      capScanWeight 7 board i := by
-  have h := capScan_segment 7 (Or.inr rfl) board hd hs hq (phaseGridFrames n) i (n*12-i)
+    qN 7 board (n*12) ≤
+      qW (qS n i) board (scanRow i) (qX i) +
+      qN            7 board i := by
+  have h := capScan_segment 7 (Or.inr rfl) board hd hs hq (qS n) i (n*12-i)
     (fun j hj hj' => phaseGridFrames_step n j (by omega))
   rw [show i+(n*12-i) = n*12 by omega] at h
   have h₁ : scanRow (n*12) = 0 := by apply Fin.ext; simp [scanRow]
-  have h₂ : scanColumn (n*12) = (n:ℤ) := by simp [scanColumn]
+  have h₂ : qX         (n*12) = (n:ℤ) := by simp [qX]
   rw [h₁,h₂] at h
   have hz := phaseGrid_final board n
   omega
 
-theorem mandatoryGrid_segment (board : GridOccupancy) (hd : degreeBound board)
-    (hs : rowSupport board) (hq : noSquares board) (n : ℕ)
+theorem mandatoryGrid_segment (board : qF) (hd : zH board)
+    (hs : zJ board) (hq : noSquares board) (n : ℕ)
     (hn : 4 ≤ n) (hr : n%6 = 3) :
-    capScanWeight 7 board (n*12) ≤ scanFrameScore mandatoryCap48 board 0 0 := by
-  have hphase := phaseGrid_segment board hd hs hq n 48 (by omega)
+    qN            7 board (n*12) ≤ qW             mandatoryCap48 board 0 0 := by
+  have hphase := zQ                board hd hs hq n 48 (by omega)
   have hmandatory := capScan_segment 7 (Or.inr rfl) board hd hs hq
     (fun i => mandatoryCapAt (48-i)) 0 48 (fun i hi hj => by
       have ht : scanRow i = Fin.ofNat 12 (48-1-(48-(i+1))) := by
@@ -7777,73 +7777,73 @@ theorem mandatoryGrid_segment (board : GridOccupancy) (hd : degreeBound board)
       have he : 48-i = (48-(i+1))+1 := by omega
       rw [ht, he]
       exact mandatoryCapAt_step _ (by omega))
-  have hh : phaseGridFrames n 48 = phaseCap5_0 := by
+  have hh : qS              n 48 = zj          := by
     have he : (n-4)%6 = 5 := by omega
-    simp [phaseGridFrames, he, phaseTable, phaseTable5]
+    simp [qS, he, za, phaseTable5]
   rw [hh] at hphase
-  change scanFrameScore phaseCap5_0 board (scanRow 48) (scanColumn 48) +
-      capScanWeight 7 board 48 ≤ scanFrameScore mandatoryCap48 board 0 0 +
-        capScanWeight 7 board 0 at hmandatory
-  have hz : capScanWeight 7 board 0 = 0 := by simp [capScanWeight]
+  change qW zj board (scanRow 48) (qX 48) +
+      qN 7 board 48 ≤ qW mandatoryCap48 board 0 0 +
+        qN 7 board 0 at hmandatory
+  have hz : qN            7 board 0 = 0 := by simp [qN]
   rw [hz, add_zero] at hmandatory
   exact hphase.trans hmandatory
 
 theorem tailCap_bound {n : ℕ} {l : List (Fin 12 × Fin n)} (hn : 13 ≤ n)
-    (hl : IsSnake l) : l.length ≤ prediction n := by
+    (hl : IsSnake l) : l.length ≤ qY         n := by
   by_cases hne : 0 < l.length
   · have hs := (snake_capScan hl hne 7).1
-    have hd := snakeBoard_degreeBound hl
-    have hrows := snakeBoard_rowSupport l
-    have hsq := snakeBoard_noSquares hl
-    have hcols := snakeBoard_columnSupport l
+    have hd := zV hl
+    have hrows := zK l
+    have hsq := zh hl
+    have hcols := zC l
     have hZeroRow : scanRow 0 = 0 := rfl
-    have hZeroCol : scanColumn 0 = 0 := rfl
-    have hh : capScanWeight 7 (snakeBoard l) (n*12) ≤ [8,8,8,8,8,9][n%6]! := by
+    have hZeroCol : qX 0 = 0 := rfl
+    have hh : qN            7 (qL         l) (n*12) ≤ [8,8,8,8,8,9][n%6]! := by
       have ht : n%6 < 6 := Nat.mod_lt _ (by decide)
       interval_cases hj : n%6
-      · have h := phaseGrid_segment (snakeBoard l) hd hrows hsq n 0 (by omega)
-        rw [show phaseGridFrames n 0 = phaseCap0_0 by simp [phaseGridFrames,hj,phaseTable,phaseTable0],
-          hZeroRow, hZeroCol, capScanStart_eq _ _ n hcols, phaseStart0.down] at h
-        simpa [capScanWeight,hj] using h
-      · have h := phaseGrid_segment (snakeBoard l) hd hrows hsq n 0 (by omega)
-        rw [show phaseGridFrames n 0 = phaseCap1_0 by simp [phaseGridFrames,hj,phaseTable,phaseTable1],
-          hZeroRow, hZeroCol, capScanStart_eq _ _ n hcols, phaseStart1.down] at h
-        simpa [capScanWeight,hj] using h
-      · have h := phaseGrid_segment (snakeBoard l) hd hrows hsq n 0 (by omega)
-        rw [show phaseGridFrames n 0 = phaseCap2_0 by simp [phaseGridFrames,hj,phaseTable,phaseTable2],
-          hZeroRow, hZeroCol, capScanStart_eq _ _ n hcols, phaseStart2.down] at h
-        simpa [capScanWeight,hj] using h
-      · have h := mandatoryGrid_segment (snakeBoard l) hd hrows hsq n (by omega) hj
-        rw [capScanStart_eq _ _ n hcols, mandatoryStart.down] at h
+      · have h := zQ                (qL         l) hd hrows hsq n 0 (by omega)
+        rw [show qS              n 0 = zs          by simp [qS,hj,za,phaseTable0],
+          hZeroRow, hZeroCol, zU _ _ n hcols, phaseStart0.down] at h
+        simpa [qN,hj] using h
+      · have h := zQ                (qL         l) hd hrows hsq n 0 (by omega)
+        rw [show qS              n 0 = phaseCap1_0 by simp [qS,hj,za,phaseTable1],
+          hZeroRow, hZeroCol, zU _ _ n hcols, phaseStart1.down] at h
+        simpa [qN,hj] using h
+      · have h := zQ                (qL         l) hd hrows hsq n 0 (by omega)
+        rw [show qS              n 0 = phaseCap2_0 by simp [qS,hj,za,phaseTable2],
+          hZeroRow, hZeroCol, zU _ _ n hcols, phaseStart2.down] at h
+        simpa [qN,hj] using h
+      · have h := mandatoryGrid_segment (qL         l) hd hrows hsq n (by omega) hj
+        rw [zU _ _ n hcols, mandatoryStart.down] at h
         simpa [hj] using h
-      · have h := phaseGrid_segment (snakeBoard l) hd hrows hsq n 0 (by omega)
-        rw [show phaseGridFrames n 0 = phaseCap4_0 by simp [phaseGridFrames,hj,phaseTable,phaseTable4],
-          hZeroRow, hZeroCol, capScanStart_eq _ _ n hcols, phaseStart4.down] at h
-        simpa [capScanWeight,hj] using h
-      · have h := phaseGrid_segment (snakeBoard l) hd hrows hsq n 0 (by omega)
-        rw [show phaseGridFrames n 0 = phaseCap5_0 by simp [phaseGridFrames,hj,phaseTable,phaseTable5],
-          hZeroRow, hZeroCol, capScanStart_eq _ _ n hcols, phaseStart5.down] at h
-        simpa [capScanWeight,hj] using h
+      · have h := zQ                (qL         l) hd hrows hsq n 0 (by omega)
+        rw [show qS              n 0 = phaseCap4_0 by simp [qS,hj,za,phaseTable4],
+          hZeroRow, hZeroCol, zU _ _ n hcols, phaseStart4.down] at h
+        simpa [qN,hj] using h
+      · have h := zQ                (qL         l) hd hrows hsq n 0 (by omega)
+        rw [show qS              n 0 = zj          by simp [qS,hj,za,phaseTable5],
+          hZeroRow, hZeroCol, zU _ _ n hcols, phaseStart5.down] at h
+        simpa [qN,hj] using h
     rw [hs] at hh
     have ht : n%6 < 6 := Nat.mod_lt _ (by decide)
-    unfold prediction
+    unfold qY
     simp only [if_neg (by omega : ¬ n < 13)]
-    interval_cases hj : n%6 <;> norm_num [hj, residueValues] at hh ⊢ <;> omega
+    interval_cases hj : n%6 <;> norm_num [hj, zM] at hh ⊢ <;> omega
   · omega
 
-abbrev ForbiddenCell := Fin 12 × Fin 12
+abbrev qK := Fin 12 × Fin 12
 
-def maskHasCell (mask : ℕ) (p : ForbiddenCell) : Bool :=
+def maskHasCell (mask : ℕ) (p : qK) : Bool :=
   mask / 2^(12*p.2.val+p.1.val) % 2 == 1
 
-def cycleEntriesValid (mask : ℕ) (entries : List (ForbiddenCell × ForbiddenCell × ForbiddenCell)) : Bool :=
+def qs (mask : ℕ) (entries : List (qK × qK × qK)) : Bool :=
   let cells := entries.map Prod.fst
   entries.all fun (p,q,r) =>
     maskHasCell mask p && decide (q ∈ cells ∧ r ∈ cells ∧ q ≠ r ∧ Adj p q ∧ Adj p r)
 
-theorem cycleEntries_obstruction (mask : ℕ) (entries : List (ForbiddenCell × ForbiddenCell × ForbiddenCell))
-    (he : entries ≠ []) (hc : cycleEntriesValid mask entries = true)
-    {l : List ForbiddenCell} (hl : IsSnake l)
+theorem qj (mask : ℕ) (entries : List (qK × qK × qK))
+    (he : entries ≠ []) (hc : qs mask entries = true)
+    {l : List qK} (hl : IsSnake l)
     (hin : ∀ p, maskHasCell mask p = true → p ∈ l) : False := by
   classical
   let cells := (entries.map Prod.fst).toFinset
@@ -7851,9 +7851,9 @@ theorem cycleEntries_obstruction (mask : ℕ) (entries : List (ForbiddenCell × 
     cases entries with
     | nil => contradiction
     | cons p ps => exact ⟨p.1, by simp [cells]⟩
-  unfold cycleEntriesValid at hc
+  unfold qs at hc
   have hcheck := List.all_eq_true.mp hc
-  have get (p : ForbiddenCell) (hp : p ∈ cells) :
+  have get (p : qK) (hp : p ∈ cells) :
       ∃ q r, (p,q,r) ∈ entries := by
     obtain ⟨⟨u,a,b⟩, he, hs⟩ := List.mem_map.mp (List.mem_toFinset.mp hp)
     change u = p at hs
@@ -7873,264 +7873,264 @@ theorem cycleEntries_obstruction (mask : ℕ) (entries : List (ForbiddenCell × 
     exact ⟨q,List.mem_toFinset.mpr hs.1,r,List.mem_toFinset.mpr hs.2.1,hs.2.2⟩
 
 
-def prefix3_0 : List PrefixState := [startPrefix]
+def prefix3_0 : List qD := [startPrefix]
 
 set_option maxRecDepth 4096 in
-def prefix3_1 : List PrefixState := eval% (nextPrefixes 10 finiteCap35 0 prefix3_0)
+def prefix3_1 : List qD := eval% (qA 10 zt 0 prefix3_0)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_1Ok : PLift (prefix3_1 = nextPrefixes 10 finiteCap35 0 prefix3_0) := ⟨by decide +kernel⟩
+def prefix3_1Ok : PLift (prefix3_1 = qA           10 zt          0 prefix3_0) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_2 : List PrefixState := eval% (nextPrefixes 10 finiteCap34 1 prefix3_1)
+def prefix3_2 : List qD := eval% (qA 10 zu 1 prefix3_1)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_2Ok : PLift (prefix3_2 = nextPrefixes 10 finiteCap34 1 prefix3_1) := ⟨by decide +kernel⟩
+def prefix3_2Ok : PLift (prefix3_2 = qA           10 zu          1 prefix3_1) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_3 : List PrefixState := eval% (nextPrefixes 10 finiteCap33 2 prefix3_2)
+def prefix3_3 : List qD := eval% (qA 10 zv 2 prefix3_2)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_3Ok : PLift (prefix3_3 = nextPrefixes 10 finiteCap33 2 prefix3_2) := ⟨by decide +kernel⟩
+def prefix3_3Ok : PLift (prefix3_3 = qA           10 zv          2 prefix3_2) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_4 : List PrefixState := eval% (nextPrefixes 10 finiteCap32 3 prefix3_3)
+def prefix3_4 : List qD := eval% (qA 10 finiteCap32 3 prefix3_3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_4Ok : PLift (prefix3_4 = nextPrefixes 10 finiteCap32 3 prefix3_3) := ⟨by decide +kernel⟩
+def prefix3_4Ok : PLift (prefix3_4 = qA           10 finiteCap32 3 prefix3_3) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_5 : List PrefixState := eval% (nextPrefixes 10 finiteCap31 4 prefix3_4)
+def prefix3_5 : List qD := eval% (qA 10 finiteCap31 4 prefix3_4)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_5Ok : PLift (prefix3_5 = nextPrefixes 10 finiteCap31 4 prefix3_4) := ⟨by decide +kernel⟩
+def prefix3_5Ok : PLift (prefix3_5 = qA           10 finiteCap31 4 prefix3_4) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_6 : List PrefixState := eval% (nextPrefixes 10 finiteCap30 5 prefix3_5)
+def prefix3_6 : List qD := eval% (qA 10 finiteCap30 5 prefix3_5)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_6Ok : PLift (prefix3_6 = nextPrefixes 10 finiteCap30 5 prefix3_5) := ⟨by decide +kernel⟩
+def prefix3_6Ok : PLift (prefix3_6 = qA           10 finiteCap30 5 prefix3_5) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_7 : List PrefixState := eval% (nextPrefixes 10 finiteCap29 6 prefix3_6)
+def prefix3_7 : List qD := eval% (qA 10 finiteCap29 6 prefix3_6)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_7Ok : PLift (prefix3_7 = nextPrefixes 10 finiteCap29 6 prefix3_6) := ⟨by decide +kernel⟩
+def prefix3_7Ok : PLift (prefix3_7 = qA           10 finiteCap29 6 prefix3_6) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_8 : List PrefixState := eval% (nextPrefixes 10 finiteCap28 7 prefix3_7)
+def prefix3_8 : List qD := eval% (qA 10 finiteCap28 7 prefix3_7)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_8Ok : PLift (prefix3_8 = nextPrefixes 10 finiteCap28 7 prefix3_7) := ⟨by decide +kernel⟩
+def prefix3_8Ok : PLift (prefix3_8 = qA           10 finiteCap28 7 prefix3_7) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_9 : List PrefixState := eval% (nextPrefixes 10 finiteCap27 8 prefix3_8)
+def prefix3_9 : List qD := eval% (qA 10 finiteCap27 8 prefix3_8)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_9Ok : PLift (prefix3_9 = nextPrefixes 10 finiteCap27 8 prefix3_8) := ⟨by decide +kernel⟩
+def prefix3_9Ok : PLift (prefix3_9 = qA           10 finiteCap27 8 prefix3_8) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_10 : List PrefixState := eval% (nextPrefixes 10 finiteCap26 9 prefix3_9)
+def prefix3_10 : List qD := eval% (qA 10 finiteCap26 9 prefix3_9)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_10Ok : PLift (prefix3_10 = nextPrefixes 10 finiteCap26 9 prefix3_9) := ⟨by decide +kernel⟩
+def prefix3_10Ok : PLift (prefix3_10 = qA           10 finiteCap26 9 prefix3_9) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_11 : List PrefixState := eval% (nextPrefixes 10 finiteCap25 10 prefix3_10)
+def prefix3_11 : List qD := eval% (qA 10 finiteCap25 10 prefix3_10)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_11Ok : PLift (prefix3_11 = nextPrefixes 10 finiteCap25 10 prefix3_10) := ⟨by decide +kernel⟩
+def prefix3_11Ok : PLift (prefix3_11 = qA           10 finiteCap25 10 prefix3_10) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_12 : List PrefixState := eval% (nextPrefixes 10 finiteCap24 11 prefix3_11)
+def prefix3_12 : List qD := eval% (qA 10 zk 11 prefix3_11)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_12Ok : PLift (prefix3_12 = nextPrefixes 10 finiteCap24 11 prefix3_11) := ⟨by decide +kernel⟩
+def prefix3_12Ok : PLift (prefix3_12 = qA           10 zk          11 prefix3_11) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_13 : List PrefixState := eval% (nextPrefixes 10 finiteCap23 12 prefix3_12)
+def prefix3_13 : List qD := eval% (qA 10 finiteCap23 12 prefix3_12)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_13Ok : PLift (prefix3_13 = nextPrefixes 10 finiteCap23 12 prefix3_12) := ⟨by decide +kernel⟩
+def prefix3_13Ok : PLift (prefix3_13 = qA           10 finiteCap23 12 prefix3_12) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_14 : List PrefixState := eval% (nextPrefixes 10 finiteCap22 13 prefix3_13)
+def prefix3_14 : List qD := eval% (qA 10 finiteCap22 13 prefix3_13)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_14Ok : PLift (prefix3_14 = nextPrefixes 10 finiteCap22 13 prefix3_13) := ⟨by decide +kernel⟩
+def prefix3_14Ok : PLift (prefix3_14 = qA           10 finiteCap22 13 prefix3_13) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_15 : List PrefixState := eval% (nextPrefixes 10 finiteCap21 14 prefix3_14)
+def prefix3_15 : List qD := eval% (qA 10 finiteCap21 14 prefix3_14)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_15Ok : PLift (prefix3_15 = nextPrefixes 10 finiteCap21 14 prefix3_14) := ⟨by decide +kernel⟩
+def prefix3_15Ok : PLift (prefix3_15 = qA           10 finiteCap21 14 prefix3_14) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_16 : List PrefixState := eval% (nextPrefixes 10 finiteCap20 15 prefix3_15)
+def prefix3_16 : List qD := eval% (qA 10 finiteCap20 15 prefix3_15)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_16Ok : PLift (prefix3_16 = nextPrefixes 10 finiteCap20 15 prefix3_15) := ⟨by decide +kernel⟩
+def prefix3_16Ok : PLift (prefix3_16 = qA           10 finiteCap20 15 prefix3_15) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_17 : List PrefixState := eval% (nextPrefixes 10 finiteCap19 16 prefix3_16)
+def prefix3_17 : List qD := eval% (qA 10 finiteCap19 16 prefix3_16)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_17Ok : PLift (prefix3_17 = nextPrefixes 10 finiteCap19 16 prefix3_16) := ⟨by decide +kernel⟩
+def prefix3_17Ok : PLift (prefix3_17 = qA           10 finiteCap19 16 prefix3_16) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_18 : List PrefixState := eval% (nextPrefixes 10 finiteCap18 17 prefix3_17)
+def prefix3_18 : List qD := eval% (qA 10 finiteCap18 17 prefix3_17)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_18Ok : PLift (prefix3_18 = nextPrefixes 10 finiteCap18 17 prefix3_17) := ⟨by decide +kernel⟩
+def prefix3_18Ok : PLift (prefix3_18 = qA           10 finiteCap18 17 prefix3_17) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_19 : List PrefixState := eval% (nextPrefixes 10 finiteCap17 18 prefix3_18)
+def prefix3_19 : List qD := eval% (qA 10 finiteCap17 18 prefix3_18)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_19Ok : PLift (prefix3_19 = nextPrefixes 10 finiteCap17 18 prefix3_18) := ⟨by decide +kernel⟩
+def prefix3_19Ok : PLift (prefix3_19 = qA           10 finiteCap17 18 prefix3_18) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_20 : List PrefixState := eval% (nextPrefixes 10 finiteCap16 19 prefix3_19)
+def prefix3_20 : List qD := eval% (qA 10 finiteCap16 19 prefix3_19)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_20Ok : PLift (prefix3_20 = nextPrefixes 10 finiteCap16 19 prefix3_19) := ⟨by decide +kernel⟩
+def prefix3_20Ok : PLift (prefix3_20 = qA           10 finiteCap16 19 prefix3_19) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_21 : List PrefixState := eval% (nextPrefixes 10 finiteCap15 20 prefix3_20)
+def prefix3_21 : List qD := eval% (qA 10 finiteCap15 20 prefix3_20)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_21Ok : PLift (prefix3_21 = nextPrefixes 10 finiteCap15 20 prefix3_20) := ⟨by decide +kernel⟩
+def prefix3_21Ok : PLift (prefix3_21 = qA           10 finiteCap15 20 prefix3_20) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_22 : List PrefixState := eval% (nextPrefixes 10 finiteCap14 21 prefix3_21)
+def prefix3_22 : List qD := eval% (qA 10 finiteCap14 21 prefix3_21)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_22Ok : PLift (prefix3_22 = nextPrefixes 10 finiteCap14 21 prefix3_21) := ⟨by decide +kernel⟩
+def prefix3_22Ok : PLift (prefix3_22 = qA           10 finiteCap14 21 prefix3_21) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_23 : List PrefixState := eval% (nextPrefixes 10 finiteCap13 22 prefix3_22)
+def prefix3_23 : List qD := eval% (qA 10 finiteCap13 22 prefix3_22)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_23Ok : PLift (prefix3_23 = nextPrefixes 10 finiteCap13 22 prefix3_22) := ⟨by decide +kernel⟩
+def prefix3_23Ok : PLift (prefix3_23 = qA           10 finiteCap13 22 prefix3_22) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_24 : List PrefixState := eval% (nextPrefixes 10 finiteCap12 23 prefix3_23)
+def prefix3_24 : List qD := eval% (qA 10 zl 23 prefix3_23)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_24Ok : PLift (prefix3_24 = nextPrefixes 10 finiteCap12 23 prefix3_23) := ⟨by decide +kernel⟩
+def prefix3_24Ok : PLift (prefix3_24 = qA           10 zl          23 prefix3_23) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_25 : List PrefixState := eval% (nextPrefixes 10 finiteCap11 24 prefix3_24)
+def prefix3_25 : List qD := eval% (qA 10 finiteCap11 24 prefix3_24)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_25Ok : PLift (prefix3_25 = nextPrefixes 10 finiteCap11 24 prefix3_24) := ⟨by decide +kernel⟩
+def prefix3_25Ok : PLift (prefix3_25 = qA           10 finiteCap11 24 prefix3_24) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_26 : List PrefixState := eval% (nextPrefixes 10 finiteCap10 25 prefix3_25)
+def prefix3_26 : List qD := eval% (qA 10 finiteCap10 25 prefix3_25)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_26Ok : PLift (prefix3_26 = nextPrefixes 10 finiteCap10 25 prefix3_25) := ⟨by decide +kernel⟩
+def prefix3_26Ok : PLift (prefix3_26 = qA           10 finiteCap10 25 prefix3_25) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_27 : List PrefixState := eval% (nextPrefixes 10 finiteCap9 26 prefix3_26)
+def prefix3_27 : List qD := eval% (qA 10 finiteCap9 26 prefix3_26)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_27Ok : PLift (prefix3_27 = nextPrefixes 10 finiteCap9 26 prefix3_26) := ⟨by decide +kernel⟩
+def prefix3_27Ok : PLift (prefix3_27 = qA           10 finiteCap9 26 prefix3_26) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_28 : List PrefixState := eval% (nextPrefixes 10 finiteCap8 27 prefix3_27)
+def prefix3_28 : List qD := eval% (qA 10 finiteCap8 27 prefix3_27)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_28Ok : PLift (prefix3_28 = nextPrefixes 10 finiteCap8 27 prefix3_27) := ⟨by decide +kernel⟩
+def prefix3_28Ok : PLift (prefix3_28 = qA           10 finiteCap8 27 prefix3_27) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_29 : List PrefixState := eval% (nextPrefixes 10 finiteCap7 28 prefix3_28)
+def prefix3_29 : List qD := eval% (qA 10 finiteCap7 28 prefix3_28)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_29Ok : PLift (prefix3_29 = nextPrefixes 10 finiteCap7 28 prefix3_28) := ⟨by decide +kernel⟩
+def prefix3_29Ok : PLift (prefix3_29 = qA           10 finiteCap7 28 prefix3_28) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_30 : List PrefixState := eval% (nextPrefixes 10 finiteCap6 29 prefix3_29)
+def prefix3_30 : List qD := eval% (qA 10 finiteCap6 29 prefix3_29)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_30Ok : PLift (prefix3_30 = nextPrefixes 10 finiteCap6 29 prefix3_29) := ⟨by decide +kernel⟩
+def prefix3_30Ok : PLift (prefix3_30 = qA           10 finiteCap6 29 prefix3_29) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_31 : List PrefixState := eval% (nextPrefixes 10 finiteCap5 30 prefix3_30)
+def prefix3_31 : List qD := eval% (qA 10 finiteCap5 30 prefix3_30)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_31Ok : PLift (prefix3_31 = nextPrefixes 10 finiteCap5 30 prefix3_30) := ⟨by decide +kernel⟩
+def prefix3_31Ok : PLift (prefix3_31 = qA           10 finiteCap5 30 prefix3_30) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_32 : List PrefixState := eval% (nextPrefixes 10 finiteCap4 31 prefix3_31)
+def prefix3_32 : List qD := eval% (qA 10 finiteCap4 31 prefix3_31)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_32Ok : PLift (prefix3_32 = nextPrefixes 10 finiteCap4 31 prefix3_31) := ⟨by decide +kernel⟩
+def prefix3_32Ok : PLift (prefix3_32 = qA           10 finiteCap4 31 prefix3_31) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_33 : List PrefixState := eval% (nextPrefixes 10 finiteCap3 32 prefix3_32)
+def prefix3_33 : List qD := eval% (qA 10 finiteCap3 32 prefix3_32)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_33Ok : PLift (prefix3_33 = nextPrefixes 10 finiteCap3 32 prefix3_32) := ⟨by decide +kernel⟩
+def prefix3_33Ok : PLift (prefix3_33 = qA           10 finiteCap3 32 prefix3_32) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_34 : List PrefixState := eval% (nextPrefixes 10 finiteCap2 33 prefix3_33)
+def prefix3_34 : List qD := eval% (qA 10 finiteCap2 33 prefix3_33)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_34Ok : PLift (prefix3_34 = nextPrefixes 10 finiteCap2 33 prefix3_33) := ⟨by decide +kernel⟩
+def prefix3_34Ok : PLift (prefix3_34 = qA           10 finiteCap2 33 prefix3_33) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_35 : List PrefixState := eval% (nextPrefixes 10 finiteCap1 34 prefix3_34)
+def prefix3_35 : List qD := eval% (qA 10 finiteCap1 34 prefix3_34)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_35Ok : PLift (prefix3_35 = nextPrefixes 10 finiteCap1 34 prefix3_34) := ⟨by decide +kernel⟩
+def prefix3_35Ok : PLift (prefix3_35 = qA           10 finiteCap1 34 prefix3_34) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix3_36 : List PrefixState := eval% (nextPrefixes 10 finiteCap0 35 prefix3_35)
+def prefix3_36 : List qD := eval% (qA 10 finiteCap0 35 prefix3_35)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix3_36Ok : PLift (prefix3_36 = nextPrefixes 10 finiteCap0 35 prefix3_35) := ⟨by decide +kernel⟩
+def prefix3_36Ok : PLift (prefix3_36 = qA           10 finiteCap0 35 prefix3_35) := ⟨by decide +kernel⟩
 
-def prefix3_table (k : ℕ) : List PrefixState := (if k < 18 then (if k < 9 then (if k < 4 then (if k < 2 then (if k < 1 then prefix3_0 else prefix3_1) else (if k < 3 then prefix3_2 else prefix3_3)) else (if k < 6 then (if k < 5 then prefix3_4 else prefix3_5) else (if k < 7 then prefix3_6 else (if k < 8 then prefix3_7 else prefix3_8)))) else (if k < 13 then (if k < 11 then (if k < 10 then prefix3_9 else prefix3_10) else (if k < 12 then prefix3_11 else prefix3_12)) else (if k < 15 then (if k < 14 then prefix3_13 else prefix3_14) else (if k < 16 then prefix3_15 else (if k < 17 then prefix3_16 else prefix3_17))))) else (if k < 27 then (if k < 22 then (if k < 20 then (if k < 19 then prefix3_18 else prefix3_19) else (if k < 21 then prefix3_20 else prefix3_21)) else (if k < 24 then (if k < 23 then prefix3_22 else prefix3_23) else (if k < 25 then prefix3_24 else (if k < 26 then prefix3_25 else prefix3_26)))) else (if k < 32 then (if k < 29 then (if k < 28 then prefix3_27 else prefix3_28) else (if k < 30 then prefix3_29 else (if k < 31 then prefix3_30 else prefix3_31))) else (if k < 34 then (if k < 33 then prefix3_32 else prefix3_33) else (if k < 35 then prefix3_34 else (if k < 36 then prefix3_35 else prefix3_36))))))
+def prefix3_table (k : ℕ) : List qD := (if k < 18 then (if k < 9 then (if k < 4 then (if k < 2 then (if k < 1 then prefix3_0 else prefix3_1) else (if k < 3 then prefix3_2 else prefix3_3)) else (if k < 6 then (if k < 5 then prefix3_4 else prefix3_5) else (if k < 7 then prefix3_6 else (if k < 8 then prefix3_7 else prefix3_8)))) else (if k < 13 then (if k < 11 then (if k < 10 then prefix3_9 else prefix3_10) else (if k < 12 then prefix3_11 else prefix3_12)) else (if k < 15 then (if k < 14 then prefix3_13 else prefix3_14) else (if k < 16 then prefix3_15 else (if k < 17 then prefix3_16 else prefix3_17))))) else (if k < 27 then (if k < 22 then (if k < 20 then (if k < 19 then prefix3_18 else prefix3_19) else (if k < 21 then prefix3_20 else prefix3_21)) else (if k < 24 then (if k < 23 then prefix3_22 else prefix3_23) else (if k < 25 then prefix3_24 else (if k < 26 then prefix3_25 else prefix3_26)))) else (if k < 32 then (if k < 29 then (if k < 28 then prefix3_27 else prefix3_28) else (if k < 30 then prefix3_29 else (if k < 31 then prefix3_30 else prefix3_31))) else (if k < 34 then (if k < 33 then prefix3_32 else prefix3_33) else (if k < 35 then prefix3_34 else (if k < 36 then prefix3_35 else prefix3_36))))))
 
 theorem prefix3_step (k : ℕ) (hk : k < 36) :
-    prefix3_table (k+1) = nextPrefixes 10 (finiteGridFrames 3 (k+1)) k (prefix3_table k) := by
+    prefix3_table (k+1) = qA           10 (qr               3 (k+1)) k (prefix3_table k) := by
   by_cases hsplit18 : k < 18
   · by_cases hsplit9 : k < 9
     · by_cases hsplit4 : k < 4
@@ -8283,1020 +8283,1020 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
 def prefix3_cycle : PLift ((prefix3_36.all fun s => pDeficit s == 0) = true) := ⟨by decide +kernel⟩
 
-def prefix12_0 : List PrefixState := [startPrefix]
+def prefix12_0 : List qD := [startPrefix]
 
 set_option maxRecDepth 4096 in
-def prefix12_1 : List PrefixState := eval% (nextPrefixes 10 finiteCap143 0 prefix12_0)
+def prefix12_1 : List qD := eval% (qA 10 finiteCap143 0 prefix12_0)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_1Ok : PLift (prefix12_1 = nextPrefixes 10 finiteCap143 0 prefix12_0) := ⟨by decide +kernel⟩
+def prefix12_1Ok : PLift (prefix12_1 = qA           10 finiteCap143 0 prefix12_0) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_2 : List PrefixState := eval% (nextPrefixes 10 finiteCap142 1 prefix12_1)
+def prefix12_2 : List qD := eval% (qA 10 finiteCap142 1 prefix12_1)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_2Ok : PLift (prefix12_2 = nextPrefixes 10 finiteCap142 1 prefix12_1) := ⟨by decide +kernel⟩
+def prefix12_2Ok : PLift (prefix12_2 = qA           10 finiteCap142 1 prefix12_1) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_3 : List PrefixState := eval% (nextPrefixes 10 finiteCap141 2 prefix12_2)
+def prefix12_3 : List qD := eval% (qA 10 finiteCap141 2 prefix12_2)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_3Ok : PLift (prefix12_3 = nextPrefixes 10 finiteCap141 2 prefix12_2) := ⟨by decide +kernel⟩
+def prefix12_3Ok : PLift (prefix12_3 = qA           10 finiteCap141 2 prefix12_2) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_4 : List PrefixState := eval% (nextPrefixes 10 finiteCap140 3 prefix12_3)
+def prefix12_4 : List qD := eval% (qA 10 finiteCap140 3 prefix12_3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_4Ok : PLift (prefix12_4 = nextPrefixes 10 finiteCap140 3 prefix12_3) := ⟨by decide +kernel⟩
+def prefix12_4Ok : PLift (prefix12_4 = qA           10 finiteCap140 3 prefix12_3) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_5 : List PrefixState := eval% (nextPrefixes 10 finiteCap139 4 prefix12_4)
+def prefix12_5 : List qD := eval% (qA 10 finiteCap139 4 prefix12_4)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_5Ok : PLift (prefix12_5 = nextPrefixes 10 finiteCap139 4 prefix12_4) := ⟨by decide +kernel⟩
+def prefix12_5Ok : PLift (prefix12_5 = qA           10 finiteCap139 4 prefix12_4) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_6 : List PrefixState := eval% (nextPrefixes 10 finiteCap138 5 prefix12_5)
+def prefix12_6 : List qD := eval% (qA 10 finiteCap138 5 prefix12_5)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_6Ok : PLift (prefix12_6 = nextPrefixes 10 finiteCap138 5 prefix12_5) := ⟨by decide +kernel⟩
+def prefix12_6Ok : PLift (prefix12_6 = qA           10 finiteCap138 5 prefix12_5) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_7 : List PrefixState := eval% (nextPrefixes 10 finiteCap137 6 prefix12_6)
+def prefix12_7 : List qD := eval% (qA 10 finiteCap137 6 prefix12_6)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_7Ok : PLift (prefix12_7 = nextPrefixes 10 finiteCap137 6 prefix12_6) := ⟨by decide +kernel⟩
+def prefix12_7Ok : PLift (prefix12_7 = qA           10 finiteCap137 6 prefix12_6) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_8 : List PrefixState := eval% (nextPrefixes 10 finiteCap136 7 prefix12_7)
+def prefix12_8 : List qD := eval% (qA 10 finiteCap136 7 prefix12_7)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_8Ok : PLift (prefix12_8 = nextPrefixes 10 finiteCap136 7 prefix12_7) := ⟨by decide +kernel⟩
+def prefix12_8Ok : PLift (prefix12_8 = qA           10 finiteCap136 7 prefix12_7) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_9 : List PrefixState := eval% (nextPrefixes 10 finiteCap135 8 prefix12_8)
+def prefix12_9 : List qD := eval% (qA 10 finiteCap135 8 prefix12_8)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_9Ok : PLift (prefix12_9 = nextPrefixes 10 finiteCap135 8 prefix12_8) := ⟨by decide +kernel⟩
+def prefix12_9Ok : PLift (prefix12_9 = qA           10 finiteCap135 8 prefix12_8) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_10 : List PrefixState := eval% (nextPrefixes 10 finiteCap134 9 prefix12_9)
+def prefix12_10 : List qD := eval% (qA 10 finiteCap134 9 prefix12_9)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_10Ok : PLift (prefix12_10 = nextPrefixes 10 finiteCap134 9 prefix12_9) := ⟨by decide +kernel⟩
+def prefix12_10Ok : PLift (prefix12_10 = qA           10 finiteCap134 9 prefix12_9) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_11 : List PrefixState := eval% (nextPrefixes 10 finiteCap133 10 prefix12_10)
+def prefix12_11 : List qD := eval% (qA 10 finiteCap133 10 prefix12_10)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_11Ok : PLift (prefix12_11 = nextPrefixes 10 finiteCap133 10 prefix12_10) := ⟨by decide +kernel⟩
+def prefix12_11Ok : PLift (prefix12_11 = qA           10 finiteCap133 10 prefix12_10) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_12 : List PrefixState := eval% (nextPrefixes 10 finiteCap132 11 prefix12_11)
+def prefix12_12 : List qD := eval% (qA 10 finiteCap132 11 prefix12_11)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_12Ok : PLift (prefix12_12 = nextPrefixes 10 finiteCap132 11 prefix12_11) := ⟨by decide +kernel⟩
+def prefix12_12Ok : PLift (prefix12_12 = qA           10 finiteCap132 11 prefix12_11) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_13 : List PrefixState := eval% (nextPrefixes 10 finiteCap131 12 prefix12_12)
+def prefix12_13 : List qD := eval% (qA 10 finiteCap131 12 prefix12_12)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_13Ok : PLift (prefix12_13 = nextPrefixes 10 finiteCap131 12 prefix12_12) := ⟨by decide +kernel⟩
+def prefix12_13Ok : PLift (prefix12_13 = qA           10 finiteCap131 12 prefix12_12) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_14 : List PrefixState := eval% (nextPrefixes 10 finiteCap130 13 prefix12_13)
+def prefix12_14 : List qD := eval% (qA 10 finiteCap130 13 prefix12_13)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_14Ok : PLift (prefix12_14 = nextPrefixes 10 finiteCap130 13 prefix12_13) := ⟨by decide +kernel⟩
+def prefix12_14Ok : PLift (prefix12_14 = qA           10 finiteCap130 13 prefix12_13) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_15 : List PrefixState := eval% (nextPrefixes 10 finiteCap129 14 prefix12_14)
+def prefix12_15 : List qD := eval% (qA 10 finiteCap129 14 prefix12_14)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_15Ok : PLift (prefix12_15 = nextPrefixes 10 finiteCap129 14 prefix12_14) := ⟨by decide +kernel⟩
+def prefix12_15Ok : PLift (prefix12_15 = qA           10 finiteCap129 14 prefix12_14) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_16 : List PrefixState := eval% (nextPrefixes 10 finiteCap128 15 prefix12_15)
+def prefix12_16 : List qD := eval% (qA 10 finiteCap128 15 prefix12_15)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_16Ok : PLift (prefix12_16 = nextPrefixes 10 finiteCap128 15 prefix12_15) := ⟨by decide +kernel⟩
+def prefix12_16Ok : PLift (prefix12_16 = qA           10 finiteCap128 15 prefix12_15) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_17 : List PrefixState := eval% (nextPrefixes 10 finiteCap127 16 prefix12_16)
+def prefix12_17 : List qD := eval% (qA 10 finiteCap127 16 prefix12_16)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_17Ok : PLift (prefix12_17 = nextPrefixes 10 finiteCap127 16 prefix12_16) := ⟨by decide +kernel⟩
+def prefix12_17Ok : PLift (prefix12_17 = qA           10 finiteCap127 16 prefix12_16) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_18 : List PrefixState := eval% (nextPrefixes 10 finiteCap126 17 prefix12_17)
+def prefix12_18 : List qD := eval% (qA 10 finiteCap126 17 prefix12_17)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_18Ok : PLift (prefix12_18 = nextPrefixes 10 finiteCap126 17 prefix12_17) := ⟨by decide +kernel⟩
+def prefix12_18Ok : PLift (prefix12_18 = qA           10 finiteCap126 17 prefix12_17) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_19 : List PrefixState := eval% (nextPrefixes 10 finiteCap125 18 prefix12_18)
+def prefix12_19 : List qD := eval% (qA 10 finiteCap125 18 prefix12_18)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_19Ok : PLift (prefix12_19 = nextPrefixes 10 finiteCap125 18 prefix12_18) := ⟨by decide +kernel⟩
+def prefix12_19Ok : PLift (prefix12_19 = qA           10 finiteCap125 18 prefix12_18) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_20 : List PrefixState := eval% (nextPrefixes 10 finiteCap124 19 prefix12_19)
+def prefix12_20 : List qD := eval% (qA 10 finiteCap124 19 prefix12_19)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_20Ok : PLift (prefix12_20 = nextPrefixes 10 finiteCap124 19 prefix12_19) := ⟨by decide +kernel⟩
+def prefix12_20Ok : PLift (prefix12_20 = qA           10 finiteCap124 19 prefix12_19) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_21 : List PrefixState := eval% (nextPrefixes 10 finiteCap123 20 prefix12_20)
+def prefix12_21 : List qD := eval% (qA 10 finiteCap123 20 prefix12_20)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_21Ok : PLift (prefix12_21 = nextPrefixes 10 finiteCap123 20 prefix12_20) := ⟨by decide +kernel⟩
+def prefix12_21Ok : PLift (prefix12_21 = qA           10 finiteCap123 20 prefix12_20) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_22 : List PrefixState := eval% (nextPrefixes 10 finiteCap122 21 prefix12_21)
+def prefix12_22 : List qD := eval% (qA 10 finiteCap122 21 prefix12_21)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_22Ok : PLift (prefix12_22 = nextPrefixes 10 finiteCap122 21 prefix12_21) := ⟨by decide +kernel⟩
+def prefix12_22Ok : PLift (prefix12_22 = qA           10 finiteCap122 21 prefix12_21) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_23 : List PrefixState := eval% (nextPrefixes 10 finiteCap121 22 prefix12_22)
+def prefix12_23 : List qD := eval% (qA 10 finiteCap121 22 prefix12_22)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_23Ok : PLift (prefix12_23 = nextPrefixes 10 finiteCap121 22 prefix12_22) := ⟨by decide +kernel⟩
+def prefix12_23Ok : PLift (prefix12_23 = qA           10 finiteCap121 22 prefix12_22) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_24 : List PrefixState := eval% (nextPrefixes 10 finiteCap120 23 prefix12_23)
+def prefix12_24 : List qD := eval% (qA 10 finiteCap120 23 prefix12_23)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_24Ok : PLift (prefix12_24 = nextPrefixes 10 finiteCap120 23 prefix12_23) := ⟨by decide +kernel⟩
+def prefix12_24Ok : PLift (prefix12_24 = qA           10 finiteCap120 23 prefix12_23) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_25 : List PrefixState := eval% (nextPrefixes 10 finiteCap119 24 prefix12_24)
+def prefix12_25 : List qD := eval% (qA 10 finiteCap119 24 prefix12_24)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_25Ok : PLift (prefix12_25 = nextPrefixes 10 finiteCap119 24 prefix12_24) := ⟨by decide +kernel⟩
+def prefix12_25Ok : PLift (prefix12_25 = qA           10 finiteCap119 24 prefix12_24) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_26 : List PrefixState := eval% (nextPrefixes 10 finiteCap118 25 prefix12_25)
+def prefix12_26 : List qD := eval% (qA 10 finiteCap118 25 prefix12_25)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_26Ok : PLift (prefix12_26 = nextPrefixes 10 finiteCap118 25 prefix12_25) := ⟨by decide +kernel⟩
+def prefix12_26Ok : PLift (prefix12_26 = qA           10 finiteCap118 25 prefix12_25) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_27 : List PrefixState := eval% (nextPrefixes 10 finiteCap117 26 prefix12_26)
+def prefix12_27 : List qD := eval% (qA 10 finiteCap117 26 prefix12_26)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_27Ok : PLift (prefix12_27 = nextPrefixes 10 finiteCap117 26 prefix12_26) := ⟨by decide +kernel⟩
+def prefix12_27Ok : PLift (prefix12_27 = qA           10 finiteCap117 26 prefix12_26) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_28 : List PrefixState := eval% (nextPrefixes 10 finiteCap116 27 prefix12_27)
+def prefix12_28 : List qD := eval% (qA 10 finiteCap116 27 prefix12_27)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_28Ok : PLift (prefix12_28 = nextPrefixes 10 finiteCap116 27 prefix12_27) := ⟨by decide +kernel⟩
+def prefix12_28Ok : PLift (prefix12_28 = qA           10 finiteCap116 27 prefix12_27) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_29 : List PrefixState := eval% (nextPrefixes 10 finiteCap115 28 prefix12_28)
+def prefix12_29 : List qD := eval% (qA 10 finiteCap115 28 prefix12_28)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_29Ok : PLift (prefix12_29 = nextPrefixes 10 finiteCap115 28 prefix12_28) := ⟨by decide +kernel⟩
+def prefix12_29Ok : PLift (prefix12_29 = qA           10 finiteCap115 28 prefix12_28) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_30 : List PrefixState := eval% (nextPrefixes 10 finiteCap114 29 prefix12_29)
+def prefix12_30 : List qD := eval% (qA 10 finiteCap114 29 prefix12_29)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_30Ok : PLift (prefix12_30 = nextPrefixes 10 finiteCap114 29 prefix12_29) := ⟨by decide +kernel⟩
+def prefix12_30Ok : PLift (prefix12_30 = qA           10 finiteCap114 29 prefix12_29) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_31 : List PrefixState := eval% (nextPrefixes 10 finiteCap113 30 prefix12_30)
+def prefix12_31 : List qD := eval% (qA 10 finiteCap113 30 prefix12_30)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_31Ok : PLift (prefix12_31 = nextPrefixes 10 finiteCap113 30 prefix12_30) := ⟨by decide +kernel⟩
+def prefix12_31Ok : PLift (prefix12_31 = qA           10 finiteCap113 30 prefix12_30) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_32 : List PrefixState := eval% (nextPrefixes 10 finiteCap112 31 prefix12_31)
+def prefix12_32 : List qD := eval% (qA 10 finiteCap112 31 prefix12_31)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_32Ok : PLift (prefix12_32 = nextPrefixes 10 finiteCap112 31 prefix12_31) := ⟨by decide +kernel⟩
+def prefix12_32Ok : PLift (prefix12_32 = qA           10 finiteCap112 31 prefix12_31) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_33 : List PrefixState := eval% (nextPrefixes 10 finiteCap111 32 prefix12_32)
+def prefix12_33 : List qD := eval% (qA 10 finiteCap111 32 prefix12_32)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_33Ok : PLift (prefix12_33 = nextPrefixes 10 finiteCap111 32 prefix12_32) := ⟨by decide +kernel⟩
+def prefix12_33Ok : PLift (prefix12_33 = qA           10 finiteCap111 32 prefix12_32) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_34 : List PrefixState := eval% (nextPrefixes 10 finiteCap110 33 prefix12_33)
+def prefix12_34 : List qD := eval% (qA 10 finiteCap110 33 prefix12_33)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_34Ok : PLift (prefix12_34 = nextPrefixes 10 finiteCap110 33 prefix12_33) := ⟨by decide +kernel⟩
+def prefix12_34Ok : PLift (prefix12_34 = qA           10 finiteCap110 33 prefix12_33) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_35 : List PrefixState := eval% (nextPrefixes 10 finiteCap109 34 prefix12_34)
+def prefix12_35 : List qD := eval% (qA 10 finiteCap109 34 prefix12_34)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_35Ok : PLift (prefix12_35 = nextPrefixes 10 finiteCap109 34 prefix12_34) := ⟨by decide +kernel⟩
+def prefix12_35Ok : PLift (prefix12_35 = qA           10 finiteCap109 34 prefix12_34) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_36 : List PrefixState := eval% (nextPrefixes 10 finiteCap108 35 prefix12_35)
+def prefix12_36 : List qD := eval% (qA 10 finiteCap108 35 prefix12_35)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_36Ok : PLift (prefix12_36 = nextPrefixes 10 finiteCap108 35 prefix12_35) := ⟨by decide +kernel⟩
+def prefix12_36Ok : PLift (prefix12_36 = qA           10 finiteCap108 35 prefix12_35) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_37 : List PrefixState := eval% (nextPrefixes 10 finiteCap107 36 prefix12_36)
+def prefix12_37 : List qD := eval% (qA 10 finiteCap107 36 prefix12_36)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_37Ok : PLift (prefix12_37 = nextPrefixes 10 finiteCap107 36 prefix12_36) := ⟨by decide +kernel⟩
+def prefix12_37Ok : PLift (prefix12_37 = qA           10 finiteCap107 36 prefix12_36) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_38 : List PrefixState := eval% (nextPrefixes 10 finiteCap106 37 prefix12_37)
+def prefix12_38 : List qD := eval% (qA 10 finiteCap106 37 prefix12_37)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_38Ok : PLift (prefix12_38 = nextPrefixes 10 finiteCap106 37 prefix12_37) := ⟨by decide +kernel⟩
+def prefix12_38Ok : PLift (prefix12_38 = qA           10 finiteCap106 37 prefix12_37) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_39 : List PrefixState := eval% (nextPrefixes 10 finiteCap105 38 prefix12_38)
+def prefix12_39 : List qD := eval% (qA 10 finiteCap105 38 prefix12_38)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_39Ok : PLift (prefix12_39 = nextPrefixes 10 finiteCap105 38 prefix12_38) := ⟨by decide +kernel⟩
+def prefix12_39Ok : PLift (prefix12_39 = qA           10 finiteCap105 38 prefix12_38) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_40 : List PrefixState := eval% (nextPrefixes 10 finiteCap104 39 prefix12_39)
+def prefix12_40 : List qD := eval% (qA 10 finiteCap104 39 prefix12_39)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_40Ok : PLift (prefix12_40 = nextPrefixes 10 finiteCap104 39 prefix12_39) := ⟨by decide +kernel⟩
+def prefix12_40Ok : PLift (prefix12_40 = qA           10 finiteCap104 39 prefix12_39) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_41 : List PrefixState := eval% (nextPrefixes 10 finiteCap103 40 prefix12_40)
+def prefix12_41 : List qD := eval% (qA 10 finiteCap103 40 prefix12_40)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_41Ok : PLift (prefix12_41 = nextPrefixes 10 finiteCap103 40 prefix12_40) := ⟨by decide +kernel⟩
+def prefix12_41Ok : PLift (prefix12_41 = qA           10 finiteCap103 40 prefix12_40) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_42 : List PrefixState := eval% (nextPrefixes 10 finiteCap102 41 prefix12_41)
+def prefix12_42 : List qD := eval% (qA 10 finiteCap102 41 prefix12_41)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_42Ok : PLift (prefix12_42 = nextPrefixes 10 finiteCap102 41 prefix12_41) := ⟨by decide +kernel⟩
+def prefix12_42Ok : PLift (prefix12_42 = qA           10 finiteCap102 41 prefix12_41) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_43 : List PrefixState := eval% (nextPrefixes 10 finiteCap101 42 prefix12_42)
+def prefix12_43 : List qD := eval% (qA 10 finiteCap101 42 prefix12_42)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_43Ok : PLift (prefix12_43 = nextPrefixes 10 finiteCap101 42 prefix12_42) := ⟨by decide +kernel⟩
+def prefix12_43Ok : PLift (prefix12_43 = qA           10 finiteCap101 42 prefix12_42) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_44 : List PrefixState := eval% (nextPrefixes 10 finiteCap100 43 prefix12_43)
+def prefix12_44 : List qD := eval% (qA 10 finiteCap100 43 prefix12_43)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_44Ok : PLift (prefix12_44 = nextPrefixes 10 finiteCap100 43 prefix12_43) := ⟨by decide +kernel⟩
+def prefix12_44Ok : PLift (prefix12_44 = qA           10 finiteCap100 43 prefix12_43) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_45 : List PrefixState := eval% (nextPrefixes 10 finiteCap99 44 prefix12_44)
+def prefix12_45 : List qD := eval% (qA 10 finiteCap99 44 prefix12_44)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_45Ok : PLift (prefix12_45 = nextPrefixes 10 finiteCap99 44 prefix12_44) := ⟨by decide +kernel⟩
+def prefix12_45Ok : PLift (prefix12_45 = qA           10 finiteCap99 44 prefix12_44) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_46 : List PrefixState := eval% (nextPrefixes 10 finiteCap98 45 prefix12_45)
+def prefix12_46 : List qD := eval% (qA 10 finiteCap98 45 prefix12_45)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_46Ok : PLift (prefix12_46 = nextPrefixes 10 finiteCap98 45 prefix12_45) := ⟨by decide +kernel⟩
+def prefix12_46Ok : PLift (prefix12_46 = qA           10 finiteCap98 45 prefix12_45) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_47 : List PrefixState := eval% (nextPrefixes 10 finiteCap97 46 prefix12_46)
+def prefix12_47 : List qD := eval% (qA 10 finiteCap97 46 prefix12_46)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_47Ok : PLift (prefix12_47 = nextPrefixes 10 finiteCap97 46 prefix12_46) := ⟨by decide +kernel⟩
+def prefix12_47Ok : PLift (prefix12_47 = qA           10 finiteCap97 46 prefix12_46) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_48 : List PrefixState := eval% (nextPrefixes 10 finiteCap96 47 prefix12_47)
+def prefix12_48 : List qD := eval% (qA 10 finiteCap96 47 prefix12_47)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_48Ok : PLift (prefix12_48 = nextPrefixes 10 finiteCap96 47 prefix12_47) := ⟨by decide +kernel⟩
+def prefix12_48Ok : PLift (prefix12_48 = qA           10 finiteCap96 47 prefix12_47) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_49 : List PrefixState := eval% (nextPrefixes 10 finiteCap95 48 prefix12_48)
+def prefix12_49 : List qD := eval% (qA 10 finiteCap95 48 prefix12_48)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_49Ok : PLift (prefix12_49 = nextPrefixes 10 finiteCap95 48 prefix12_48) := ⟨by decide +kernel⟩
+def prefix12_49Ok : PLift (prefix12_49 = qA           10 finiteCap95 48 prefix12_48) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_50 : List PrefixState := eval% (nextPrefixes 10 finiteCap94 49 prefix12_49)
+def prefix12_50 : List qD := eval% (qA 10 finiteCap94 49 prefix12_49)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_50Ok : PLift (prefix12_50 = nextPrefixes 10 finiteCap94 49 prefix12_49) := ⟨by decide +kernel⟩
+def prefix12_50Ok : PLift (prefix12_50 = qA           10 finiteCap94 49 prefix12_49) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_51 : List PrefixState := eval% (nextPrefixes 10 finiteCap93 50 prefix12_50)
+def prefix12_51 : List qD := eval% (qA 10 finiteCap93 50 prefix12_50)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_51Ok : PLift (prefix12_51 = nextPrefixes 10 finiteCap93 50 prefix12_50) := ⟨by decide +kernel⟩
+def prefix12_51Ok : PLift (prefix12_51 = qA           10 finiteCap93 50 prefix12_50) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_52 : List PrefixState := eval% (nextPrefixes 10 finiteCap92 51 prefix12_51)
+def prefix12_52 : List qD := eval% (qA 10 finiteCap92 51 prefix12_51)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_52Ok : PLift (prefix12_52 = nextPrefixes 10 finiteCap92 51 prefix12_51) := ⟨by decide +kernel⟩
+def prefix12_52Ok : PLift (prefix12_52 = qA           10 finiteCap92 51 prefix12_51) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_53 : List PrefixState := eval% (nextPrefixes 10 finiteCap91 52 prefix12_52)
+def prefix12_53 : List qD := eval% (qA 10 finiteCap91 52 prefix12_52)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_53Ok : PLift (prefix12_53 = nextPrefixes 10 finiteCap91 52 prefix12_52) := ⟨by decide +kernel⟩
+def prefix12_53Ok : PLift (prefix12_53 = qA           10 finiteCap91 52 prefix12_52) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_54 : List PrefixState := eval% (nextPrefixes 10 finiteCap90 53 prefix12_53)
+def prefix12_54 : List qD := eval% (qA 10 finiteCap90 53 prefix12_53)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_54Ok : PLift (prefix12_54 = nextPrefixes 10 finiteCap90 53 prefix12_53) := ⟨by decide +kernel⟩
+def prefix12_54Ok : PLift (prefix12_54 = qA           10 finiteCap90 53 prefix12_53) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_55 : List PrefixState := eval% (nextPrefixes 10 finiteCap89 54 prefix12_54)
+def prefix12_55 : List qD := eval% (qA 10 finiteCap89 54 prefix12_54)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_55Ok : PLift (prefix12_55 = nextPrefixes 10 finiteCap89 54 prefix12_54) := ⟨by decide +kernel⟩
+def prefix12_55Ok : PLift (prefix12_55 = qA           10 finiteCap89 54 prefix12_54) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_56 : List PrefixState := eval% (nextPrefixes 10 finiteCap88 55 prefix12_55)
+def prefix12_56 : List qD := eval% (qA 10 finiteCap88 55 prefix12_55)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_56Ok : PLift (prefix12_56 = nextPrefixes 10 finiteCap88 55 prefix12_55) := ⟨by decide +kernel⟩
+def prefix12_56Ok : PLift (prefix12_56 = qA           10 finiteCap88 55 prefix12_55) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_57 : List PrefixState := eval% (nextPrefixes 10 finiteCap87 56 prefix12_56)
+def prefix12_57 : List qD := eval% (qA 10 finiteCap87 56 prefix12_56)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_57Ok : PLift (prefix12_57 = nextPrefixes 10 finiteCap87 56 prefix12_56) := ⟨by decide +kernel⟩
+def prefix12_57Ok : PLift (prefix12_57 = qA           10 finiteCap87 56 prefix12_56) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_58 : List PrefixState := eval% (nextPrefixes 10 finiteCap86 57 prefix12_57)
+def prefix12_58 : List qD := eval% (qA 10 finiteCap86 57 prefix12_57)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_58Ok : PLift (prefix12_58 = nextPrefixes 10 finiteCap86 57 prefix12_57) := ⟨by decide +kernel⟩
+def prefix12_58Ok : PLift (prefix12_58 = qA           10 finiteCap86 57 prefix12_57) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_59 : List PrefixState := eval% (nextPrefixes 10 finiteCap85 58 prefix12_58)
+def prefix12_59 : List qD := eval% (qA 10 finiteCap85 58 prefix12_58)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_59Ok : PLift (prefix12_59 = nextPrefixes 10 finiteCap85 58 prefix12_58) := ⟨by decide +kernel⟩
+def prefix12_59Ok : PLift (prefix12_59 = qA           10 finiteCap85 58 prefix12_58) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_60 : List PrefixState := eval% (nextPrefixes 10 finiteCap84 59 prefix12_59)
+def prefix12_60 : List qD := eval% (qA 10 finiteCap84 59 prefix12_59)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_60Ok : PLift (prefix12_60 = nextPrefixes 10 finiteCap84 59 prefix12_59) := ⟨by decide +kernel⟩
+def prefix12_60Ok : PLift (prefix12_60 = qA           10 finiteCap84 59 prefix12_59) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_61 : List PrefixState := eval% (nextPrefixes 10 finiteCap83 60 prefix12_60)
+def prefix12_61 : List qD := eval% (qA 10 finiteCap83 60 prefix12_60)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_61Ok : PLift (prefix12_61 = nextPrefixes 10 finiteCap83 60 prefix12_60) := ⟨by decide +kernel⟩
+def prefix12_61Ok : PLift (prefix12_61 = qA           10 finiteCap83 60 prefix12_60) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_62 : List PrefixState := eval% (nextPrefixes 10 finiteCap82 61 prefix12_61)
+def prefix12_62 : List qD := eval% (qA 10 finiteCap82 61 prefix12_61)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_62Ok : PLift (prefix12_62 = nextPrefixes 10 finiteCap82 61 prefix12_61) := ⟨by decide +kernel⟩
+def prefix12_62Ok : PLift (prefix12_62 = qA           10 finiteCap82 61 prefix12_61) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_63 : List PrefixState := eval% (nextPrefixes 10 finiteCap81 62 prefix12_62)
+def prefix12_63 : List qD := eval% (qA 10 finiteCap81 62 prefix12_62)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_63Ok : PLift (prefix12_63 = nextPrefixes 10 finiteCap81 62 prefix12_62) := ⟨by decide +kernel⟩
+def prefix12_63Ok : PLift (prefix12_63 = qA           10 finiteCap81 62 prefix12_62) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_64 : List PrefixState := eval% (nextPrefixes 10 finiteCap80 63 prefix12_63)
+def prefix12_64 : List qD := eval% (qA 10 finiteCap80 63 prefix12_63)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_64Ok : PLift (prefix12_64 = nextPrefixes 10 finiteCap80 63 prefix12_63) := ⟨by decide +kernel⟩
+def prefix12_64Ok : PLift (prefix12_64 = qA           10 finiteCap80 63 prefix12_63) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_65 : List PrefixState := eval% (nextPrefixes 10 finiteCap79 64 prefix12_64)
+def prefix12_65 : List qD := eval% (qA 10 finiteCap79 64 prefix12_64)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_65Ok : PLift (prefix12_65 = nextPrefixes 10 finiteCap79 64 prefix12_64) := ⟨by decide +kernel⟩
+def prefix12_65Ok : PLift (prefix12_65 = qA           10 finiteCap79 64 prefix12_64) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_66 : List PrefixState := eval% (nextPrefixes 10 finiteCap78 65 prefix12_65)
+def prefix12_66 : List qD := eval% (qA 10 finiteCap78 65 prefix12_65)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_66Ok : PLift (prefix12_66 = nextPrefixes 10 finiteCap78 65 prefix12_65) := ⟨by decide +kernel⟩
+def prefix12_66Ok : PLift (prefix12_66 = qA           10 finiteCap78 65 prefix12_65) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_67 : List PrefixState := eval% (nextPrefixes 10 finiteCap77 66 prefix12_66)
+def prefix12_67 : List qD := eval% (qA 10 finiteCap77 66 prefix12_66)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_67Ok : PLift (prefix12_67 = nextPrefixes 10 finiteCap77 66 prefix12_66) := ⟨by decide +kernel⟩
+def prefix12_67Ok : PLift (prefix12_67 = qA           10 finiteCap77 66 prefix12_66) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_68 : List PrefixState := eval% (nextPrefixes 10 finiteCap76 67 prefix12_67)
+def prefix12_68 : List qD := eval% (qA 10 finiteCap76 67 prefix12_67)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_68Ok : PLift (prefix12_68 = nextPrefixes 10 finiteCap76 67 prefix12_67) := ⟨by decide +kernel⟩
+def prefix12_68Ok : PLift (prefix12_68 = qA           10 finiteCap76 67 prefix12_67) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_69 : List PrefixState := eval% (nextPrefixes 10 finiteCap75 68 prefix12_68)
+def prefix12_69 : List qD := eval% (qA 10 finiteCap75 68 prefix12_68)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_69Ok : PLift (prefix12_69 = nextPrefixes 10 finiteCap75 68 prefix12_68) := ⟨by decide +kernel⟩
+def prefix12_69Ok : PLift (prefix12_69 = qA           10 finiteCap75 68 prefix12_68) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_70 : List PrefixState := eval% (nextPrefixes 10 finiteCap74 69 prefix12_69)
+def prefix12_70 : List qD := eval% (qA 10 finiteCap74 69 prefix12_69)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_70Ok : PLift (prefix12_70 = nextPrefixes 10 finiteCap74 69 prefix12_69) := ⟨by decide +kernel⟩
+def prefix12_70Ok : PLift (prefix12_70 = qA           10 finiteCap74 69 prefix12_69) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_71 : List PrefixState := eval% (nextPrefixes 10 finiteCap73 70 prefix12_70)
+def prefix12_71 : List qD := eval% (qA 10 finiteCap73 70 prefix12_70)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_71Ok : PLift (prefix12_71 = nextPrefixes 10 finiteCap73 70 prefix12_70) := ⟨by decide +kernel⟩
+def prefix12_71Ok : PLift (prefix12_71 = qA           10 finiteCap73 70 prefix12_70) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_72 : List PrefixState := eval% (nextPrefixes 10 finiteCap72 71 prefix12_71)
+def prefix12_72 : List qD := eval% (qA 10 finiteCap72 71 prefix12_71)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_72Ok : PLift (prefix12_72 = nextPrefixes 10 finiteCap72 71 prefix12_71) := ⟨by decide +kernel⟩
+def prefix12_72Ok : PLift (prefix12_72 = qA           10 finiteCap72 71 prefix12_71) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_73 : List PrefixState := eval% (nextPrefixes 10 finiteCap71 72 prefix12_72)
+def prefix12_73 : List qD := eval% (qA 10 finiteCap71 72 prefix12_72)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_73Ok : PLift (prefix12_73 = nextPrefixes 10 finiteCap71 72 prefix12_72) := ⟨by decide +kernel⟩
+def prefix12_73Ok : PLift (prefix12_73 = qA           10 finiteCap71 72 prefix12_72) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_74 : List PrefixState := eval% (nextPrefixes 10 finiteCap70 73 prefix12_73)
+def prefix12_74 : List qD := eval% (qA 10 finiteCap70 73 prefix12_73)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_74Ok : PLift (prefix12_74 = nextPrefixes 10 finiteCap70 73 prefix12_73) := ⟨by decide +kernel⟩
+def prefix12_74Ok : PLift (prefix12_74 = qA           10 finiteCap70 73 prefix12_73) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_75 : List PrefixState := eval% (nextPrefixes 10 finiteCap69 74 prefix12_74)
+def prefix12_75 : List qD := eval% (qA 10 finiteCap69 74 prefix12_74)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_75Ok : PLift (prefix12_75 = nextPrefixes 10 finiteCap69 74 prefix12_74) := ⟨by decide +kernel⟩
+def prefix12_75Ok : PLift (prefix12_75 = qA           10 finiteCap69 74 prefix12_74) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_76 : List PrefixState := eval% (nextPrefixes 10 finiteCap68 75 prefix12_75)
+def prefix12_76 : List qD := eval% (qA 10 finiteCap68 75 prefix12_75)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_76Ok : PLift (prefix12_76 = nextPrefixes 10 finiteCap68 75 prefix12_75) := ⟨by decide +kernel⟩
+def prefix12_76Ok : PLift (prefix12_76 = qA           10 finiteCap68 75 prefix12_75) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_77 : List PrefixState := eval% (nextPrefixes 10 finiteCap67 76 prefix12_76)
+def prefix12_77 : List qD := eval% (qA 10 finiteCap67 76 prefix12_76)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_77Ok : PLift (prefix12_77 = nextPrefixes 10 finiteCap67 76 prefix12_76) := ⟨by decide +kernel⟩
+def prefix12_77Ok : PLift (prefix12_77 = qA           10 finiteCap67 76 prefix12_76) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_78 : List PrefixState := eval% (nextPrefixes 10 finiteCap66 77 prefix12_77)
+def prefix12_78 : List qD := eval% (qA 10 finiteCap66 77 prefix12_77)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_78Ok : PLift (prefix12_78 = nextPrefixes 10 finiteCap66 77 prefix12_77) := ⟨by decide +kernel⟩
+def prefix12_78Ok : PLift (prefix12_78 = qA           10 finiteCap66 77 prefix12_77) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_79 : List PrefixState := eval% (nextPrefixes 10 finiteCap65 78 prefix12_78)
+def prefix12_79 : List qD := eval% (qA 10 finiteCap65 78 prefix12_78)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_79Ok : PLift (prefix12_79 = nextPrefixes 10 finiteCap65 78 prefix12_78) := ⟨by decide +kernel⟩
+def prefix12_79Ok : PLift (prefix12_79 = qA           10 finiteCap65 78 prefix12_78) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_80 : List PrefixState := eval% (nextPrefixes 10 finiteCap64 79 prefix12_79)
+def prefix12_80 : List qD := eval% (qA 10 finiteCap64 79 prefix12_79)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_80Ok : PLift (prefix12_80 = nextPrefixes 10 finiteCap64 79 prefix12_79) := ⟨by decide +kernel⟩
+def prefix12_80Ok : PLift (prefix12_80 = qA           10 finiteCap64 79 prefix12_79) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_81 : List PrefixState := eval% (nextPrefixes 10 finiteCap63 80 prefix12_80)
+def prefix12_81 : List qD := eval% (qA 10 finiteCap63 80 prefix12_80)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_81Ok : PLift (prefix12_81 = nextPrefixes 10 finiteCap63 80 prefix12_80) := ⟨by decide +kernel⟩
+def prefix12_81Ok : PLift (prefix12_81 = qA           10 finiteCap63 80 prefix12_80) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_82 : List PrefixState := eval% (nextPrefixes 10 finiteCap62 81 prefix12_81)
+def prefix12_82 : List qD := eval% (qA 10 finiteCap62 81 prefix12_81)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_82Ok : PLift (prefix12_82 = nextPrefixes 10 finiteCap62 81 prefix12_81) := ⟨by decide +kernel⟩
+def prefix12_82Ok : PLift (prefix12_82 = qA           10 finiteCap62 81 prefix12_81) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_83 : List PrefixState := eval% (nextPrefixes 10 finiteCap61 82 prefix12_82)
+def prefix12_83 : List qD := eval% (qA 10 finiteCap61 82 prefix12_82)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_83Ok : PLift (prefix12_83 = nextPrefixes 10 finiteCap61 82 prefix12_82) := ⟨by decide +kernel⟩
+def prefix12_83Ok : PLift (prefix12_83 = qA           10 finiteCap61 82 prefix12_82) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_84 : List PrefixState := eval% (nextPrefixes 10 finiteCap60 83 prefix12_83)
+def prefix12_84 : List qD := eval% (qA 10 finiteCap60 83 prefix12_83)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_84Ok : PLift (prefix12_84 = nextPrefixes 10 finiteCap60 83 prefix12_83) := ⟨by decide +kernel⟩
+def prefix12_84Ok : PLift (prefix12_84 = qA           10 finiteCap60 83 prefix12_83) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_85 : List PrefixState := eval% (nextPrefixes 10 finiteCap59 84 prefix12_84)
+def prefix12_85 : List qD := eval% (qA 10 finiteCap59 84 prefix12_84)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_85Ok : PLift (prefix12_85 = nextPrefixes 10 finiteCap59 84 prefix12_84) := ⟨by decide +kernel⟩
+def prefix12_85Ok : PLift (prefix12_85 = qA           10 finiteCap59 84 prefix12_84) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_86 : List PrefixState := eval% (nextPrefixes 10 finiteCap58 85 prefix12_85)
+def prefix12_86 : List qD := eval% (qA 10 finiteCap58 85 prefix12_85)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_86Ok : PLift (prefix12_86 = nextPrefixes 10 finiteCap58 85 prefix12_85) := ⟨by decide +kernel⟩
+def prefix12_86Ok : PLift (prefix12_86 = qA           10 finiteCap58 85 prefix12_85) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_87 : List PrefixState := eval% (nextPrefixes 10 finiteCap57 86 prefix12_86)
+def prefix12_87 : List qD := eval% (qA 10 finiteCap57 86 prefix12_86)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_87Ok : PLift (prefix12_87 = nextPrefixes 10 finiteCap57 86 prefix12_86) := ⟨by decide +kernel⟩
+def prefix12_87Ok : PLift (prefix12_87 = qA           10 finiteCap57 86 prefix12_86) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_88 : List PrefixState := eval% (nextPrefixes 10 finiteCap56 87 prefix12_87)
+def prefix12_88 : List qD := eval% (qA 10 finiteCap56 87 prefix12_87)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_88Ok : PLift (prefix12_88 = nextPrefixes 10 finiteCap56 87 prefix12_87) := ⟨by decide +kernel⟩
+def prefix12_88Ok : PLift (prefix12_88 = qA           10 finiteCap56 87 prefix12_87) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_89 : List PrefixState := eval% (nextPrefixes 10 finiteCap55 88 prefix12_88)
+def prefix12_89 : List qD := eval% (qA 10 finiteCap55 88 prefix12_88)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_89Ok : PLift (prefix12_89 = nextPrefixes 10 finiteCap55 88 prefix12_88) := ⟨by decide +kernel⟩
+def prefix12_89Ok : PLift (prefix12_89 = qA           10 finiteCap55 88 prefix12_88) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_90 : List PrefixState := eval% (nextPrefixes 10 finiteCap54 89 prefix12_89)
+def prefix12_90 : List qD := eval% (qA 10 finiteCap54 89 prefix12_89)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_90Ok : PLift (prefix12_90 = nextPrefixes 10 finiteCap54 89 prefix12_89) := ⟨by decide +kernel⟩
+def prefix12_90Ok : PLift (prefix12_90 = qA           10 finiteCap54 89 prefix12_89) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_91 : List PrefixState := eval% (nextPrefixes 10 finiteCap53 90 prefix12_90)
+def prefix12_91 : List qD := eval% (qA 10 finiteCap53 90 prefix12_90)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_91Ok : PLift (prefix12_91 = nextPrefixes 10 finiteCap53 90 prefix12_90) := ⟨by decide +kernel⟩
+def prefix12_91Ok : PLift (prefix12_91 = qA           10 finiteCap53 90 prefix12_90) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_92 : List PrefixState := eval% (nextPrefixes 10 finiteCap52 91 prefix12_91)
+def prefix12_92 : List qD := eval% (qA 10 finiteCap52 91 prefix12_91)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_92Ok : PLift (prefix12_92 = nextPrefixes 10 finiteCap52 91 prefix12_91) := ⟨by decide +kernel⟩
+def prefix12_92Ok : PLift (prefix12_92 = qA           10 finiteCap52 91 prefix12_91) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_93 : List PrefixState := eval% (nextPrefixes 10 finiteCap51 92 prefix12_92)
+def prefix12_93 : List qD := eval% (qA 10 finiteCap51 92 prefix12_92)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_93Ok : PLift (prefix12_93 = nextPrefixes 10 finiteCap51 92 prefix12_92) := ⟨by decide +kernel⟩
+def prefix12_93Ok : PLift (prefix12_93 = qA           10 finiteCap51 92 prefix12_92) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_94 : List PrefixState := eval% (nextPrefixes 10 finiteCap50 93 prefix12_93)
+def prefix12_94 : List qD := eval% (qA 10 finiteCap50 93 prefix12_93)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_94Ok : PLift (prefix12_94 = nextPrefixes 10 finiteCap50 93 prefix12_93) := ⟨by decide +kernel⟩
+def prefix12_94Ok : PLift (prefix12_94 = qA           10 finiteCap50 93 prefix12_93) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_95 : List PrefixState := eval% (nextPrefixes 10 finiteCap49 94 prefix12_94)
+def prefix12_95 : List qD := eval% (qA 10 finiteCap49 94 prefix12_94)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_95Ok : PLift (prefix12_95 = nextPrefixes 10 finiteCap49 94 prefix12_94) := ⟨by decide +kernel⟩
+def prefix12_95Ok : PLift (prefix12_95 = qA           10 finiteCap49 94 prefix12_94) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_96 : List PrefixState := eval% (nextPrefixes 10 finiteCap48 95 prefix12_95)
+def prefix12_96 : List qD := eval% (qA 10 finiteCap48 95 prefix12_95)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_96Ok : PLift (prefix12_96 = nextPrefixes 10 finiteCap48 95 prefix12_95) := ⟨by decide +kernel⟩
+def prefix12_96Ok : PLift (prefix12_96 = qA           10 finiteCap48 95 prefix12_95) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_97 : List PrefixState := eval% (nextPrefixes 10 finiteCap47 96 prefix12_96)
+def prefix12_97 : List qD := eval% (qA 10 finiteCap47 96 prefix12_96)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_97Ok : PLift (prefix12_97 = nextPrefixes 10 finiteCap47 96 prefix12_96) := ⟨by decide +kernel⟩
+def prefix12_97Ok : PLift (prefix12_97 = qA           10 finiteCap47 96 prefix12_96) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_98 : List PrefixState := eval% (nextPrefixes 10 finiteCap46 97 prefix12_97)
+def prefix12_98 : List qD := eval% (qA 10 finiteCap46 97 prefix12_97)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_98Ok : PLift (prefix12_98 = nextPrefixes 10 finiteCap46 97 prefix12_97) := ⟨by decide +kernel⟩
+def prefix12_98Ok : PLift (prefix12_98 = qA           10 finiteCap46 97 prefix12_97) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_99 : List PrefixState := eval% (nextPrefixes 10 finiteCap45 98 prefix12_98)
+def prefix12_99 : List qD := eval% (qA 10 finiteCap45 98 prefix12_98)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_99Ok : PLift (prefix12_99 = nextPrefixes 10 finiteCap45 98 prefix12_98) := ⟨by decide +kernel⟩
+def prefix12_99Ok : PLift (prefix12_99 = qA           10 finiteCap45 98 prefix12_98) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_100 : List PrefixState := eval% (nextPrefixes 10 finiteCap44 99 prefix12_99)
+def prefix12_100 : List qD := eval% (qA 10 finiteCap44 99 prefix12_99)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_100Ok : PLift (prefix12_100 = nextPrefixes 10 finiteCap44 99 prefix12_99) := ⟨by decide +kernel⟩
+def prefix12_100Ok : PLift (prefix12_100 = qA           10 finiteCap44 99 prefix12_99) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_101 : List PrefixState := eval% (nextPrefixes 10 finiteCap43 100 prefix12_100)
+def prefix12_101 : List qD := eval% (qA 10 finiteCap43 100 prefix12_100)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_101Ok : PLift (prefix12_101 = nextPrefixes 10 finiteCap43 100 prefix12_100) := ⟨by decide +kernel⟩
+def prefix12_101Ok : PLift (prefix12_101 = qA           10 finiteCap43 100 prefix12_100) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_102 : List PrefixState := eval% (nextPrefixes 10 finiteCap42 101 prefix12_101)
+def prefix12_102 : List qD := eval% (qA 10 finiteCap42 101 prefix12_101)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_102Ok : PLift (prefix12_102 = nextPrefixes 10 finiteCap42 101 prefix12_101) := ⟨by decide +kernel⟩
+def prefix12_102Ok : PLift (prefix12_102 = qA           10 finiteCap42 101 prefix12_101) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_103 : List PrefixState := eval% (nextPrefixes 10 finiteCap41 102 prefix12_102)
+def prefix12_103 : List qD := eval% (qA 10 finiteCap41 102 prefix12_102)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_103Ok : PLift (prefix12_103 = nextPrefixes 10 finiteCap41 102 prefix12_102) := ⟨by decide +kernel⟩
+def prefix12_103Ok : PLift (prefix12_103 = qA           10 finiteCap41 102 prefix12_102) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_104 : List PrefixState := eval% (nextPrefixes 10 finiteCap40 103 prefix12_103)
+def prefix12_104 : List qD := eval% (qA 10 finiteCap40 103 prefix12_103)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_104Ok : PLift (prefix12_104 = nextPrefixes 10 finiteCap40 103 prefix12_103) := ⟨by decide +kernel⟩
+def prefix12_104Ok : PLift (prefix12_104 = qA           10 finiteCap40 103 prefix12_103) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_105 : List PrefixState := eval% (nextPrefixes 10 finiteCap39 104 prefix12_104)
+def prefix12_105 : List qD := eval% (qA 10 finiteCap39 104 prefix12_104)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_105Ok : PLift (prefix12_105 = nextPrefixes 10 finiteCap39 104 prefix12_104) := ⟨by decide +kernel⟩
+def prefix12_105Ok : PLift (prefix12_105 = qA           10 finiteCap39 104 prefix12_104) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_106 : List PrefixState := eval% (nextPrefixes 10 finiteCap38 105 prefix12_105)
+def prefix12_106 : List qD := eval% (qA 10 finiteCap38 105 prefix12_105)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_106Ok : PLift (prefix12_106 = nextPrefixes 10 finiteCap38 105 prefix12_105) := ⟨by decide +kernel⟩
+def prefix12_106Ok : PLift (prefix12_106 = qA           10 finiteCap38 105 prefix12_105) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_107 : List PrefixState := eval% (nextPrefixes 10 finiteCap37 106 prefix12_106)
+def prefix12_107 : List qD := eval% (qA 10 finiteCap37 106 prefix12_106)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_107Ok : PLift (prefix12_107 = nextPrefixes 10 finiteCap37 106 prefix12_106) := ⟨by decide +kernel⟩
+def prefix12_107Ok : PLift (prefix12_107 = qA           10 finiteCap37 106 prefix12_106) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_108 : List PrefixState := eval% (nextPrefixes 10 finiteCap36 107 prefix12_107)
+def prefix12_108 : List qD := eval% (qA 10 finiteCap36 107 prefix12_107)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_108Ok : PLift (prefix12_108 = nextPrefixes 10 finiteCap36 107 prefix12_107) := ⟨by decide +kernel⟩
+def prefix12_108Ok : PLift (prefix12_108 = qA           10 finiteCap36 107 prefix12_107) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_109 : List PrefixState := eval% (nextPrefixes 10 finiteCap35 108 prefix12_108)
+def prefix12_109 : List qD := eval% (qA 10 zt 108 prefix12_108)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_109Ok : PLift (prefix12_109 = nextPrefixes 10 finiteCap35 108 prefix12_108) := ⟨by decide +kernel⟩
+def prefix12_109Ok : PLift (prefix12_109 = qA           10 zt          108 prefix12_108) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_110 : List PrefixState := eval% (nextPrefixes 10 finiteCap34 109 prefix12_109)
+def prefix12_110 : List qD := eval% (qA 10 zu 109 prefix12_109)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_110Ok : PLift (prefix12_110 = nextPrefixes 10 finiteCap34 109 prefix12_109) := ⟨by decide +kernel⟩
+def prefix12_110Ok : PLift (prefix12_110 = qA           10 zu          109 prefix12_109) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_111 : List PrefixState := eval% (nextPrefixes 10 finiteCap33 110 prefix12_110)
+def prefix12_111 : List qD := eval% (qA 10 zv 110 prefix12_110)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_111Ok : PLift (prefix12_111 = nextPrefixes 10 finiteCap33 110 prefix12_110) := ⟨by decide +kernel⟩
+def prefix12_111Ok : PLift (prefix12_111 = qA           10 zv          110 prefix12_110) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_112 : List PrefixState := eval% (nextPrefixes 10 finiteCap32 111 prefix12_111)
+def prefix12_112 : List qD := eval% (qA 10 finiteCap32 111 prefix12_111)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_112Ok : PLift (prefix12_112 = nextPrefixes 10 finiteCap32 111 prefix12_111) := ⟨by decide +kernel⟩
+def prefix12_112Ok : PLift (prefix12_112 = qA           10 finiteCap32 111 prefix12_111) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_113 : List PrefixState := eval% (nextPrefixes 10 finiteCap31 112 prefix12_112)
+def prefix12_113 : List qD := eval% (qA 10 finiteCap31 112 prefix12_112)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_113Ok : PLift (prefix12_113 = nextPrefixes 10 finiteCap31 112 prefix12_112) := ⟨by decide +kernel⟩
+def prefix12_113Ok : PLift (prefix12_113 = qA           10 finiteCap31 112 prefix12_112) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_114 : List PrefixState := eval% (nextPrefixes 10 finiteCap30 113 prefix12_113)
+def prefix12_114 : List qD := eval% (qA 10 finiteCap30 113 prefix12_113)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_114Ok : PLift (prefix12_114 = nextPrefixes 10 finiteCap30 113 prefix12_113) := ⟨by decide +kernel⟩
+def prefix12_114Ok : PLift (prefix12_114 = qA           10 finiteCap30 113 prefix12_113) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_115 : List PrefixState := eval% (nextPrefixes 10 finiteCap29 114 prefix12_114)
+def prefix12_115 : List qD := eval% (qA 10 finiteCap29 114 prefix12_114)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_115Ok : PLift (prefix12_115 = nextPrefixes 10 finiteCap29 114 prefix12_114) := ⟨by decide +kernel⟩
+def prefix12_115Ok : PLift (prefix12_115 = qA           10 finiteCap29 114 prefix12_114) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_116 : List PrefixState := eval% (nextPrefixes 10 finiteCap28 115 prefix12_115)
+def prefix12_116 : List qD := eval% (qA 10 finiteCap28 115 prefix12_115)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_116Ok : PLift (prefix12_116 = nextPrefixes 10 finiteCap28 115 prefix12_115) := ⟨by decide +kernel⟩
+def prefix12_116Ok : PLift (prefix12_116 = qA           10 finiteCap28 115 prefix12_115) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_117 : List PrefixState := eval% (nextPrefixes 10 finiteCap27 116 prefix12_116)
+def prefix12_117 : List qD := eval% (qA 10 finiteCap27 116 prefix12_116)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_117Ok : PLift (prefix12_117 = nextPrefixes 10 finiteCap27 116 prefix12_116) := ⟨by decide +kernel⟩
+def prefix12_117Ok : PLift (prefix12_117 = qA           10 finiteCap27 116 prefix12_116) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_118 : List PrefixState := eval% (nextPrefixes 10 finiteCap26 117 prefix12_117)
+def prefix12_118 : List qD := eval% (qA 10 finiteCap26 117 prefix12_117)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_118Ok : PLift (prefix12_118 = nextPrefixes 10 finiteCap26 117 prefix12_117) := ⟨by decide +kernel⟩
+def prefix12_118Ok : PLift (prefix12_118 = qA           10 finiteCap26 117 prefix12_117) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_119 : List PrefixState := eval% (nextPrefixes 10 finiteCap25 118 prefix12_118)
+def prefix12_119 : List qD := eval% (qA 10 finiteCap25 118 prefix12_118)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_119Ok : PLift (prefix12_119 = nextPrefixes 10 finiteCap25 118 prefix12_118) := ⟨by decide +kernel⟩
+def prefix12_119Ok : PLift (prefix12_119 = qA           10 finiteCap25 118 prefix12_118) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_120 : List PrefixState := eval% (nextPrefixes 10 finiteCap24 119 prefix12_119)
+def prefix12_120 : List qD := eval% (qA 10 zk 119 prefix12_119)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_120Ok : PLift (prefix12_120 = nextPrefixes 10 finiteCap24 119 prefix12_119) := ⟨by decide +kernel⟩
+def prefix12_120Ok : PLift (prefix12_120 = qA           10 zk          119 prefix12_119) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_121 : List PrefixState := eval% (nextPrefixes 10 finiteCap23 120 prefix12_120)
+def prefix12_121 : List qD := eval% (qA 10 finiteCap23 120 prefix12_120)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_121Ok : PLift (prefix12_121 = nextPrefixes 10 finiteCap23 120 prefix12_120) := ⟨by decide +kernel⟩
+def prefix12_121Ok : PLift (prefix12_121 = qA           10 finiteCap23 120 prefix12_120) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_122 : List PrefixState := eval% (nextPrefixes 10 finiteCap22 121 prefix12_121)
+def prefix12_122 : List qD := eval% (qA 10 finiteCap22 121 prefix12_121)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_122Ok : PLift (prefix12_122 = nextPrefixes 10 finiteCap22 121 prefix12_121) := ⟨by decide +kernel⟩
+def prefix12_122Ok : PLift (prefix12_122 = qA           10 finiteCap22 121 prefix12_121) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_123 : List PrefixState := eval% (nextPrefixes 10 finiteCap21 122 prefix12_122)
+def prefix12_123 : List qD := eval% (qA 10 finiteCap21 122 prefix12_122)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_123Ok : PLift (prefix12_123 = nextPrefixes 10 finiteCap21 122 prefix12_122) := ⟨by decide +kernel⟩
+def prefix12_123Ok : PLift (prefix12_123 = qA           10 finiteCap21 122 prefix12_122) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_124 : List PrefixState := eval% (nextPrefixes 10 finiteCap20 123 prefix12_123)
+def prefix12_124 : List qD := eval% (qA 10 finiteCap20 123 prefix12_123)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_124Ok : PLift (prefix12_124 = nextPrefixes 10 finiteCap20 123 prefix12_123) := ⟨by decide +kernel⟩
+def prefix12_124Ok : PLift (prefix12_124 = qA           10 finiteCap20 123 prefix12_123) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_125 : List PrefixState := eval% (nextPrefixes 10 finiteCap19 124 prefix12_124)
+def prefix12_125 : List qD := eval% (qA 10 finiteCap19 124 prefix12_124)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_125Ok : PLift (prefix12_125 = nextPrefixes 10 finiteCap19 124 prefix12_124) := ⟨by decide +kernel⟩
+def prefix12_125Ok : PLift (prefix12_125 = qA           10 finiteCap19 124 prefix12_124) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_126 : List PrefixState := eval% (nextPrefixes 10 finiteCap18 125 prefix12_125)
+def prefix12_126 : List qD := eval% (qA 10 finiteCap18 125 prefix12_125)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_126Ok : PLift (prefix12_126 = nextPrefixes 10 finiteCap18 125 prefix12_125) := ⟨by decide +kernel⟩
+def prefix12_126Ok : PLift (prefix12_126 = qA           10 finiteCap18 125 prefix12_125) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_127 : List PrefixState := eval% (nextPrefixes 10 finiteCap17 126 prefix12_126)
+def prefix12_127 : List qD := eval% (qA 10 finiteCap17 126 prefix12_126)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_127Ok : PLift (prefix12_127 = nextPrefixes 10 finiteCap17 126 prefix12_126) := ⟨by decide +kernel⟩
+def prefix12_127Ok : PLift (prefix12_127 = qA           10 finiteCap17 126 prefix12_126) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_128 : List PrefixState := eval% (nextPrefixes 10 finiteCap16 127 prefix12_127)
+def prefix12_128 : List qD := eval% (qA 10 finiteCap16 127 prefix12_127)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_128Ok : PLift (prefix12_128 = nextPrefixes 10 finiteCap16 127 prefix12_127) := ⟨by decide +kernel⟩
+def prefix12_128Ok : PLift (prefix12_128 = qA           10 finiteCap16 127 prefix12_127) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_129 : List PrefixState := eval% (nextPrefixes 10 finiteCap15 128 prefix12_128)
+def prefix12_129 : List qD := eval% (qA 10 finiteCap15 128 prefix12_128)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_129Ok : PLift (prefix12_129 = nextPrefixes 10 finiteCap15 128 prefix12_128) := ⟨by decide +kernel⟩
+def prefix12_129Ok : PLift (prefix12_129 = qA           10 finiteCap15 128 prefix12_128) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_130 : List PrefixState := eval% (nextPrefixes 10 finiteCap14 129 prefix12_129)
+def prefix12_130 : List qD := eval% (qA 10 finiteCap14 129 prefix12_129)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_130Ok : PLift (prefix12_130 = nextPrefixes 10 finiteCap14 129 prefix12_129) := ⟨by decide +kernel⟩
+def prefix12_130Ok : PLift (prefix12_130 = qA           10 finiteCap14 129 prefix12_129) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_131 : List PrefixState := eval% (nextPrefixes 10 finiteCap13 130 prefix12_130)
+def prefix12_131 : List qD := eval% (qA 10 finiteCap13 130 prefix12_130)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_131Ok : PLift (prefix12_131 = nextPrefixes 10 finiteCap13 130 prefix12_130) := ⟨by decide +kernel⟩
+def prefix12_131Ok : PLift (prefix12_131 = qA           10 finiteCap13 130 prefix12_130) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_132 : List PrefixState := eval% (nextPrefixes 10 finiteCap12 131 prefix12_131)
+def prefix12_132 : List qD := eval% (qA 10 zl 131 prefix12_131)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_132Ok : PLift (prefix12_132 = nextPrefixes 10 finiteCap12 131 prefix12_131) := ⟨by decide +kernel⟩
+def prefix12_132Ok : PLift (prefix12_132 = qA           10 zl          131 prefix12_131) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_133 : List PrefixState := eval% (nextPrefixes 10 finiteCap11 132 prefix12_132)
+def prefix12_133 : List qD := eval% (qA 10 finiteCap11 132 prefix12_132)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_133Ok : PLift (prefix12_133 = nextPrefixes 10 finiteCap11 132 prefix12_132) := ⟨by decide +kernel⟩
+def prefix12_133Ok : PLift (prefix12_133 = qA           10 finiteCap11 132 prefix12_132) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_134 : List PrefixState := eval% (nextPrefixes 10 finiteCap10 133 prefix12_133)
+def prefix12_134 : List qD := eval% (qA 10 finiteCap10 133 prefix12_133)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_134Ok : PLift (prefix12_134 = nextPrefixes 10 finiteCap10 133 prefix12_133) := ⟨by decide +kernel⟩
+def prefix12_134Ok : PLift (prefix12_134 = qA           10 finiteCap10 133 prefix12_133) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_135 : List PrefixState := eval% (nextPrefixes 10 finiteCap9 134 prefix12_134)
+def prefix12_135 : List qD := eval% (qA 10 finiteCap9 134 prefix12_134)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_135Ok : PLift (prefix12_135 = nextPrefixes 10 finiteCap9 134 prefix12_134) := ⟨by decide +kernel⟩
+def prefix12_135Ok : PLift (prefix12_135 = qA           10 finiteCap9 134 prefix12_134) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_136 : List PrefixState := eval% (nextPrefixes 10 finiteCap8 135 prefix12_135)
+def prefix12_136 : List qD := eval% (qA 10 finiteCap8 135 prefix12_135)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_136Ok : PLift (prefix12_136 = nextPrefixes 10 finiteCap8 135 prefix12_135) := ⟨by decide +kernel⟩
+def prefix12_136Ok : PLift (prefix12_136 = qA           10 finiteCap8 135 prefix12_135) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_137 : List PrefixState := eval% (nextPrefixes 10 finiteCap7 136 prefix12_136)
+def prefix12_137 : List qD := eval% (qA 10 finiteCap7 136 prefix12_136)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_137Ok : PLift (prefix12_137 = nextPrefixes 10 finiteCap7 136 prefix12_136) := ⟨by decide +kernel⟩
+def prefix12_137Ok : PLift (prefix12_137 = qA           10 finiteCap7 136 prefix12_136) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_138 : List PrefixState := eval% (nextPrefixes 10 finiteCap6 137 prefix12_137)
+def prefix12_138 : List qD := eval% (qA 10 finiteCap6 137 prefix12_137)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_138Ok : PLift (prefix12_138 = nextPrefixes 10 finiteCap6 137 prefix12_137) := ⟨by decide +kernel⟩
+def prefix12_138Ok : PLift (prefix12_138 = qA           10 finiteCap6 137 prefix12_137) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_139 : List PrefixState := eval% (nextPrefixes 10 finiteCap5 138 prefix12_138)
+def prefix12_139 : List qD := eval% (qA 10 finiteCap5 138 prefix12_138)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_139Ok : PLift (prefix12_139 = nextPrefixes 10 finiteCap5 138 prefix12_138) := ⟨by decide +kernel⟩
+def prefix12_139Ok : PLift (prefix12_139 = qA           10 finiteCap5 138 prefix12_138) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_140 : List PrefixState := eval% (nextPrefixes 10 finiteCap4 139 prefix12_139)
+def prefix12_140 : List qD := eval% (qA 10 finiteCap4 139 prefix12_139)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_140Ok : PLift (prefix12_140 = nextPrefixes 10 finiteCap4 139 prefix12_139) := ⟨by decide +kernel⟩
+def prefix12_140Ok : PLift (prefix12_140 = qA           10 finiteCap4 139 prefix12_139) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_141 : List PrefixState := eval% (nextPrefixes 10 finiteCap3 140 prefix12_140)
+def prefix12_141 : List qD := eval% (qA 10 finiteCap3 140 prefix12_140)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_141Ok : PLift (prefix12_141 = nextPrefixes 10 finiteCap3 140 prefix12_140) := ⟨by decide +kernel⟩
+def prefix12_141Ok : PLift (prefix12_141 = qA           10 finiteCap3 140 prefix12_140) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_142 : List PrefixState := eval% (nextPrefixes 10 finiteCap2 141 prefix12_141)
+def prefix12_142 : List qD := eval% (qA 10 finiteCap2 141 prefix12_141)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_142Ok : PLift (prefix12_142 = nextPrefixes 10 finiteCap2 141 prefix12_141) := ⟨by decide +kernel⟩
+def prefix12_142Ok : PLift (prefix12_142 = qA           10 finiteCap2 141 prefix12_141) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_143 : List PrefixState := eval% (nextPrefixes 10 finiteCap1 142 prefix12_142)
+def prefix12_143 : List qD := eval% (qA 10 finiteCap1 142 prefix12_142)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_143Ok : PLift (prefix12_143 = nextPrefixes 10 finiteCap1 142 prefix12_142) := ⟨by decide +kernel⟩
+def prefix12_143Ok : PLift (prefix12_143 = qA           10 finiteCap1 142 prefix12_142) := ⟨by decide +kernel⟩
 
 set_option maxRecDepth 4096 in
-def prefix12_144 : List PrefixState := eval% (nextPrefixes 10 finiteCap0 143 prefix12_143)
+def prefix12_144 : List qD := eval% (qA 10 finiteCap0 143 prefix12_143)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def prefix12_144Ok : PLift (prefix12_144 = nextPrefixes 10 finiteCap0 143 prefix12_143) := ⟨by decide +kernel⟩
+def prefix12_144Ok : PLift (prefix12_144 = qA           10 finiteCap0 143 prefix12_143) := ⟨by decide +kernel⟩
 
-def prefix12_table (k : ℕ) : List PrefixState := (if k < 72 then (if k < 36 then (if k < 18 then (if k < 9 then (if k < 4 then (if k < 2 then (if k < 1 then prefix12_0 else prefix12_1) else (if k < 3 then prefix12_2 else prefix12_3)) else (if k < 6 then (if k < 5 then prefix12_4 else prefix12_5) else (if k < 7 then prefix12_6 else (if k < 8 then prefix12_7 else prefix12_8)))) else (if k < 13 then (if k < 11 then (if k < 10 then prefix12_9 else prefix12_10) else (if k < 12 then prefix12_11 else prefix12_12)) else (if k < 15 then (if k < 14 then prefix12_13 else prefix12_14) else (if k < 16 then prefix12_15 else (if k < 17 then prefix12_16 else prefix12_17))))) else (if k < 27 then (if k < 22 then (if k < 20 then (if k < 19 then prefix12_18 else prefix12_19) else (if k < 21 then prefix12_20 else prefix12_21)) else (if k < 24 then (if k < 23 then prefix12_22 else prefix12_23) else (if k < 25 then prefix12_24 else (if k < 26 then prefix12_25 else prefix12_26)))) else (if k < 31 then (if k < 29 then (if k < 28 then prefix12_27 else prefix12_28) else (if k < 30 then prefix12_29 else prefix12_30)) else (if k < 33 then (if k < 32 then prefix12_31 else prefix12_32) else (if k < 34 then prefix12_33 else (if k < 35 then prefix12_34 else prefix12_35)))))) else (if k < 54 then (if k < 45 then (if k < 40 then (if k < 38 then (if k < 37 then prefix12_36 else prefix12_37) else (if k < 39 then prefix12_38 else prefix12_39)) else (if k < 42 then (if k < 41 then prefix12_40 else prefix12_41) else (if k < 43 then prefix12_42 else (if k < 44 then prefix12_43 else prefix12_44)))) else (if k < 49 then (if k < 47 then (if k < 46 then prefix12_45 else prefix12_46) else (if k < 48 then prefix12_47 else prefix12_48)) else (if k < 51 then (if k < 50 then prefix12_49 else prefix12_50) else (if k < 52 then prefix12_51 else (if k < 53 then prefix12_52 else prefix12_53))))) else (if k < 63 then (if k < 58 then (if k < 56 then (if k < 55 then prefix12_54 else prefix12_55) else (if k < 57 then prefix12_56 else prefix12_57)) else (if k < 60 then (if k < 59 then prefix12_58 else prefix12_59) else (if k < 61 then prefix12_60 else (if k < 62 then prefix12_61 else prefix12_62)))) else (if k < 67 then (if k < 65 then (if k < 64 then prefix12_63 else prefix12_64) else (if k < 66 then prefix12_65 else prefix12_66)) else (if k < 69 then (if k < 68 then prefix12_67 else prefix12_68) else (if k < 70 then prefix12_69 else (if k < 71 then prefix12_70 else prefix12_71))))))) else (if k < 108 then (if k < 90 then (if k < 81 then (if k < 76 then (if k < 74 then (if k < 73 then prefix12_72 else prefix12_73) else (if k < 75 then prefix12_74 else prefix12_75)) else (if k < 78 then (if k < 77 then prefix12_76 else prefix12_77) else (if k < 79 then prefix12_78 else (if k < 80 then prefix12_79 else prefix12_80)))) else (if k < 85 then (if k < 83 then (if k < 82 then prefix12_81 else prefix12_82) else (if k < 84 then prefix12_83 else prefix12_84)) else (if k < 87 then (if k < 86 then prefix12_85 else prefix12_86) else (if k < 88 then prefix12_87 else (if k < 89 then prefix12_88 else prefix12_89))))) else (if k < 99 then (if k < 94 then (if k < 92 then (if k < 91 then prefix12_90 else prefix12_91) else (if k < 93 then prefix12_92 else prefix12_93)) else (if k < 96 then (if k < 95 then prefix12_94 else prefix12_95) else (if k < 97 then prefix12_96 else (if k < 98 then prefix12_97 else prefix12_98)))) else (if k < 103 then (if k < 101 then (if k < 100 then prefix12_99 else prefix12_100) else (if k < 102 then prefix12_101 else prefix12_102)) else (if k < 105 then (if k < 104 then prefix12_103 else prefix12_104) else (if k < 106 then prefix12_105 else (if k < 107 then prefix12_106 else prefix12_107)))))) else (if k < 126 then (if k < 117 then (if k < 112 then (if k < 110 then (if k < 109 then prefix12_108 else prefix12_109) else (if k < 111 then prefix12_110 else prefix12_111)) else (if k < 114 then (if k < 113 then prefix12_112 else prefix12_113) else (if k < 115 then prefix12_114 else (if k < 116 then prefix12_115 else prefix12_116)))) else (if k < 121 then (if k < 119 then (if k < 118 then prefix12_117 else prefix12_118) else (if k < 120 then prefix12_119 else prefix12_120)) else (if k < 123 then (if k < 122 then prefix12_121 else prefix12_122) else (if k < 124 then prefix12_123 else (if k < 125 then prefix12_124 else prefix12_125))))) else (if k < 135 then (if k < 130 then (if k < 128 then (if k < 127 then prefix12_126 else prefix12_127) else (if k < 129 then prefix12_128 else prefix12_129)) else (if k < 132 then (if k < 131 then prefix12_130 else prefix12_131) else (if k < 133 then prefix12_132 else (if k < 134 then prefix12_133 else prefix12_134)))) else (if k < 140 then (if k < 137 then (if k < 136 then prefix12_135 else prefix12_136) else (if k < 138 then prefix12_137 else (if k < 139 then prefix12_138 else prefix12_139))) else (if k < 142 then (if k < 141 then prefix12_140 else prefix12_141) else (if k < 143 then prefix12_142 else (if k < 144 then prefix12_143 else prefix12_144))))))))
+def prefix12_table (k : ℕ) : List qD := (if k < 72 then (if k < 36 then (if k < 18 then (if k < 9 then (if k < 4 then (if k < 2 then (if k < 1 then prefix12_0 else prefix12_1) else (if k < 3 then prefix12_2 else prefix12_3)) else (if k < 6 then (if k < 5 then prefix12_4 else prefix12_5) else (if k < 7 then prefix12_6 else (if k < 8 then prefix12_7 else prefix12_8)))) else (if k < 13 then (if k < 11 then (if k < 10 then prefix12_9 else prefix12_10) else (if k < 12 then prefix12_11 else prefix12_12)) else (if k < 15 then (if k < 14 then prefix12_13 else prefix12_14) else (if k < 16 then prefix12_15 else (if k < 17 then prefix12_16 else prefix12_17))))) else (if k < 27 then (if k < 22 then (if k < 20 then (if k < 19 then prefix12_18 else prefix12_19) else (if k < 21 then prefix12_20 else prefix12_21)) else (if k < 24 then (if k < 23 then prefix12_22 else prefix12_23) else (if k < 25 then prefix12_24 else (if k < 26 then prefix12_25 else prefix12_26)))) else (if k < 31 then (if k < 29 then (if k < 28 then prefix12_27 else prefix12_28) else (if k < 30 then prefix12_29 else prefix12_30)) else (if k < 33 then (if k < 32 then prefix12_31 else prefix12_32) else (if k < 34 then prefix12_33 else (if k < 35 then prefix12_34 else prefix12_35)))))) else (if k < 54 then (if k < 45 then (if k < 40 then (if k < 38 then (if k < 37 then prefix12_36 else prefix12_37) else (if k < 39 then prefix12_38 else prefix12_39)) else (if k < 42 then (if k < 41 then prefix12_40 else prefix12_41) else (if k < 43 then prefix12_42 else (if k < 44 then prefix12_43 else prefix12_44)))) else (if k < 49 then (if k < 47 then (if k < 46 then prefix12_45 else prefix12_46) else (if k < 48 then prefix12_47 else prefix12_48)) else (if k < 51 then (if k < 50 then prefix12_49 else prefix12_50) else (if k < 52 then prefix12_51 else (if k < 53 then prefix12_52 else prefix12_53))))) else (if k < 63 then (if k < 58 then (if k < 56 then (if k < 55 then prefix12_54 else prefix12_55) else (if k < 57 then prefix12_56 else prefix12_57)) else (if k < 60 then (if k < 59 then prefix12_58 else prefix12_59) else (if k < 61 then prefix12_60 else (if k < 62 then prefix12_61 else prefix12_62)))) else (if k < 67 then (if k < 65 then (if k < 64 then prefix12_63 else prefix12_64) else (if k < 66 then prefix12_65 else prefix12_66)) else (if k < 69 then (if k < 68 then prefix12_67 else prefix12_68) else (if k < 70 then prefix12_69 else (if k < 71 then prefix12_70 else prefix12_71))))))) else (if k < 108 then (if k < 90 then (if k < 81 then (if k < 76 then (if k < 74 then (if k < 73 then prefix12_72 else prefix12_73) else (if k < 75 then prefix12_74 else prefix12_75)) else (if k < 78 then (if k < 77 then prefix12_76 else prefix12_77) else (if k < 79 then prefix12_78 else (if k < 80 then prefix12_79 else prefix12_80)))) else (if k < 85 then (if k < 83 then (if k < 82 then prefix12_81 else prefix12_82) else (if k < 84 then prefix12_83 else prefix12_84)) else (if k < 87 then (if k < 86 then prefix12_85 else prefix12_86) else (if k < 88 then prefix12_87 else (if k < 89 then prefix12_88 else prefix12_89))))) else (if k < 99 then (if k < 94 then (if k < 92 then (if k < 91 then prefix12_90 else prefix12_91) else (if k < 93 then prefix12_92 else prefix12_93)) else (if k < 96 then (if k < 95 then prefix12_94 else prefix12_95) else (if k < 97 then prefix12_96 else (if k < 98 then prefix12_97 else prefix12_98)))) else (if k < 103 then (if k < 101 then (if k < 100 then prefix12_99 else prefix12_100) else (if k < 102 then prefix12_101 else prefix12_102)) else (if k < 105 then (if k < 104 then prefix12_103 else prefix12_104) else (if k < 106 then prefix12_105 else (if k < 107 then prefix12_106 else prefix12_107)))))) else (if k < 126 then (if k < 117 then (if k < 112 then (if k < 110 then (if k < 109 then prefix12_108 else prefix12_109) else (if k < 111 then prefix12_110 else prefix12_111)) else (if k < 114 then (if k < 113 then prefix12_112 else prefix12_113) else (if k < 115 then prefix12_114 else (if k < 116 then prefix12_115 else prefix12_116)))) else (if k < 121 then (if k < 119 then (if k < 118 then prefix12_117 else prefix12_118) else (if k < 120 then prefix12_119 else prefix12_120)) else (if k < 123 then (if k < 122 then prefix12_121 else prefix12_122) else (if k < 124 then prefix12_123 else (if k < 125 then prefix12_124 else prefix12_125))))) else (if k < 135 then (if k < 130 then (if k < 128 then (if k < 127 then prefix12_126 else prefix12_127) else (if k < 129 then prefix12_128 else prefix12_129)) else (if k < 132 then (if k < 131 then prefix12_130 else prefix12_131) else (if k < 133 then prefix12_132 else (if k < 134 then prefix12_133 else prefix12_134)))) else (if k < 140 then (if k < 137 then (if k < 136 then prefix12_135 else prefix12_136) else (if k < 138 then prefix12_137 else (if k < 139 then prefix12_138 else prefix12_139))) else (if k < 142 then (if k < 141 then prefix12_140 else prefix12_141) else (if k < 143 then prefix12_142 else (if k < 144 then prefix12_143 else prefix12_144))))))))
 
 theorem prefix12_step (k : ℕ) (hk : k < 144) :
-    prefix12_table (k+1) = nextPrefixes 10 (finiteGridFrames 12 (k+1)) k (prefix12_table k) := by
+    prefix12_table (k+1) = qA           10 (qr               12 (k+1)) k (prefix12_table k) := by
   by_cases hsplit72 : k < 72
   · by_cases hsplit36 : k < 36
     · by_cases hsplit18 : k < 18
@@ -9877,7 +9877,7 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
 def prefix12_length : PLift (prefix12_144.length = 64) := ⟨by decide +kernel⟩
 
-def shortCycle0 : List (ForbiddenCell × ForbiddenCell × ForbiddenCell) :=
+def shortCycle0 : List (qK × qK × qK) :=
   [((0,9),(1,9),(0,10)),
   ((0,10),(0,9),(0,11)),
   ((0,11),(1,11),(0,10)),
@@ -9929,9 +9929,9 @@ def shortCycle0Nonempty : PLift (shortCycle0 ≠ []) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def shortCycle0Ok : PLift (cycleEntriesValid 168845222223539971845010000193298184015360 shortCycle0 = true) := ⟨by decide +kernel⟩
+def shortCycle0Ok : PLift (qs                168845222223539971845010000193298184015360 shortCycle0 = true) := ⟨by decide +kernel⟩
 
-def shortCycle1 : List (ForbiddenCell × ForbiddenCell × ForbiddenCell) :=
+def shortCycle1 : List (qK × qK × qK) :=
   [((0,9),(1,9),(0,10)),
   ((0,10),(0,9),(0,11)),
   ((0,11),(1,11),(0,10)),
@@ -9983,9 +9983,9 @@ def shortCycle1Nonempty : PLift (shortCycle1 ≠ []) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def shortCycle1Ok : PLift (cycleEntriesValid 168845222203260038121436900529900730977792 shortCycle1 = true) := ⟨by decide +kernel⟩
+def shortCycle1Ok : PLift (qs                168845222203260038121436900529900730977792 shortCycle1 = true) := ⟨by decide +kernel⟩
 
-def shortCycle2 : List (ForbiddenCell × ForbiddenCell × ForbiddenCell) :=
+def shortCycle2 : List (qK × qK × qK) :=
   [((0,7),(1,7),(0,8)),
   ((0,8),(0,7),(0,9)),
   ((0,9),(0,8),(0,10)),
@@ -10037,9 +10037,9 @@ def shortCycle2Nonempty : PLift (shortCycle2 ≠ []) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def shortCycle2Ok : PLift (cycleEntriesValid 38118272858747289403167985317765297475456 shortCycle2 = true) := ⟨by decide +kernel⟩
+def shortCycle2Ok : PLift (qs                38118272858747289403167985317765297475456 shortCycle2 = true) := ⟨by decide +kernel⟩
 
-def shortCycle3 : List (ForbiddenCell × ForbiddenCell × ForbiddenCell) :=
+def shortCycle3 : List (qK × qK × qK) :=
   [((0,7),(1,7),(0,8)),
   ((0,8),(0,7),(0,9)),
   ((0,9),(0,8),(0,10)),
@@ -10091,9 +10091,9 @@ def shortCycle3Nonempty : PLift (shortCycle3 ≠ []) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def shortCycle3Ok : PLift (cycleEntriesValid 38118272858747289403167980814715425918848 shortCycle3 = true) := ⟨by decide +kernel⟩
+def shortCycle3Ok : PLift (qs                38118272858747289403167980814715425918848 shortCycle3 = true) := ⟨by decide +kernel⟩
 
-def shortCycle4 : List (ForbiddenCell × ForbiddenCell × ForbiddenCell) :=
+def shortCycle4 : List (qK × qK × qK) :=
   [((0,0),(1,0),(0,1)),
   ((0,1),(0,0),(0,2)),
   ((0,2),(1,2),(0,1)),
@@ -10145,9 +10145,9 @@ def shortCycle4Nonempty : PLift (shortCycle4 ≠ []) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def shortCycle4Ok : PLift (cycleEntriesValid 19516555703374175361614343112910073445421087 shortCycle4 = true) := ⟨by decide +kernel⟩
+def shortCycle4Ok : PLift (qs                19516555703374175361614343112910073445421087 shortCycle4 = true) := ⟨by decide +kernel⟩
 
-def shortCycle5 : List (ForbiddenCell × ForbiddenCell × ForbiddenCell) :=
+def shortCycle5 : List (qK × qK × qK) :=
   [((0,0),(1,0),(0,1)),
   ((0,1),(0,0),(0,2)),
   ((0,2),(1,2),(0,1)),
@@ -10199,9 +10199,9 @@ def shortCycle5Nonempty : PLift (shortCycle5 ≠ []) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def shortCycle5Ok : PLift (cycleEntriesValid 19516555703374175361614343076898868612501535 shortCycle5 = true) := ⟨by decide +kernel⟩
+def shortCycle5Ok : PLift (qs                19516555703374175361614343076898868612501535 shortCycle5 = true) := ⟨by decide +kernel⟩
 
-def shortCycle6 : List (ForbiddenCell × ForbiddenCell × ForbiddenCell) :=
+def shortCycle6 : List (qK × qK × qK) :=
   [((0,0),(1,0),(0,1)),
   ((0,1),(0,0),(0,2)),
   ((0,2),(0,1),(0,3)),
@@ -10253,9 +10253,9 @@ def shortCycle6Nonempty : PLift (shortCycle6 ≠ []) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def shortCycle6Ok : PLift (cycleEntriesValid 21606825659126990840064605143811631827931143 shortCycle6 = true) := ⟨by decide +kernel⟩
+def shortCycle6Ok : PLift (qs                21606825659126990840064605143811631827931143 shortCycle6 = true) := ⟨by decide +kernel⟩
 
-def shortCycle7 : List (ForbiddenCell × ForbiddenCell × ForbiddenCell) :=
+def shortCycle7 : List (qK × qK × qK) :=
   [((0,0),(1,0),(0,1)),
   ((0,1),(0,0),(0,2)),
   ((0,2),(0,1),(0,3)),
@@ -10307,7 +10307,7 @@ def shortCycle7Nonempty : PLift (shortCycle7 ≠ []) := ⟨by decide +kernel⟩
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
-def shortCycle7Ok : PLift (cycleEntriesValid 21606825659126357324249500850455952201109511 shortCycle7 = true) := ⟨by decide +kernel⟩
+def shortCycle7Ok : PLift (qs                21606825659126357324249500850455952201109511 shortCycle7 = true) := ⟨by decide +kernel⟩
 
 def cycleMasks : List ℕ := [168845222223539971845010000193298184015360, 168845222203260038121436900529900730977792, 38118272858747289403167985317765297475456, 38118272858747289403167980814715425918848, 19516555703374175361614343112910073445421087, 19516555703374175361614343076898868612501535, 21606825659126990840064605143811631827931143, 21606825659126357324249500850455952201109511]
 
@@ -10318,69 +10318,69 @@ set_option maxRecDepth 16384 in
 def prefix12_cycles : PLift ((prefix12_144.all fun s => containsCycle (pBoard s)) = true) := ⟨by decide +kernel⟩
 
 
-theorem forbidsCycleMask {l : List ForbiddenCell} (hl : IsSnake l) {mask : ℕ}
+theorem forbidsCycleMask {l : List qK} (hl : IsSnake l) {mask : ℕ}
     (hm : mask ∈ cycleMasks) (h : ∀ p, maskHasCell mask p = true → p ∈ l) : False := by
   simp [cycleMasks] at hm
   rcases hm with
     he | he | he | he | he | he | he | he
 
   · subst mask
-    exact cycleEntries_obstruction _ _ shortCycle0Nonempty.down shortCycle0Ok.down hl h
+    exact qj _ _ shortCycle0Nonempty.down shortCycle0Ok.down hl h
 
   · subst mask
-    exact cycleEntries_obstruction _ _ shortCycle1Nonempty.down shortCycle1Ok.down hl h
+    exact qj _ _ shortCycle1Nonempty.down shortCycle1Ok.down hl h
 
   · subst mask
-    exact cycleEntries_obstruction _ _ shortCycle2Nonempty.down shortCycle2Ok.down hl h
+    exact qj _ _ shortCycle2Nonempty.down shortCycle2Ok.down hl h
 
   · subst mask
-    exact cycleEntries_obstruction _ _ shortCycle3Nonempty.down shortCycle3Ok.down hl h
+    exact qj _ _ shortCycle3Nonempty.down shortCycle3Ok.down hl h
 
   · subst mask
-    exact cycleEntries_obstruction _ _ shortCycle4Nonempty.down shortCycle4Ok.down hl h
+    exact qj _ _ shortCycle4Nonempty.down shortCycle4Ok.down hl h
 
   · subst mask
-    exact cycleEntries_obstruction _ _ shortCycle5Nonempty.down shortCycle5Ok.down hl h
+    exact qj _ _ shortCycle5Nonempty.down shortCycle5Ok.down hl h
 
   · subst mask
-    exact cycleEntries_obstruction _ _ shortCycle6Nonempty.down shortCycle6Ok.down hl h
+    exact qj _ _ shortCycle6Nonempty.down shortCycle6Ok.down hl h
 
   · subst mask
-    exact cycleEntries_obstruction _ _ shortCycle7Nonempty.down shortCycle7Ok.down hl h
+    exact qj _ _ shortCycle7Nonempty.down shortCycle7Ok.down hl h
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
 theorem widthThree_cap {l : List (Fin 12 × Fin 3)} (hl : IsSnake l) : l.length ≤ 26 := by
   by_contra h
   have hp : 0 < l.length := by omega
-  let board := snakeBoard l
-  have hd := snakeBoard_degreeBound hl
-  have hrs := snakeBoard_rowSupport l
-  have hsq := snakeBoard_noSquares hl
-  have hcs := snakeBoard_columnSupport l
-  have hw : 10 ≤ capScanWeight 5 board 36 := by
+  let board := qL l
+  have hd := zV hl
+  have hrs := zK l
+  have hsq := zh hl
+  have hcs := zC l
+  have hw : 10 ≤ qN            5 board 36 := by
     have hw := (snake_capScan hl hp 5).1
-    change capScanWeight 5 board 36 = _ at hw
+    change qN 5 board 36 = _ at hw
     omega
-  have hm := gridPrefix_mem (finiteGridFrames 3) 10 board hd hrs hsq 3 hcs prefix3_table
+  have hm := gridPrefix_mem (qr 3) 10 board hd hrs hsq 3 hcs prefix3_table
     rfl prefix3_step (fun i hi => hw.trans (finiteGrid_segment (by decide) board hd hrs hsq hi))
     36 (by decide)
-  change gridPrefix board 36 ∈ prefix3_36 at hm
+  change zc board 36 ∈ prefix3_36 at hm
   have hz := List.all_eq_true.mp prefix3_cycle.down _ hm
   have he := beq_iff_eq.mp hz
-  change capScanDeficit board (3*12) = 0 at he
+  change qu board (3*12) = 0 at he
   have hh := (snake_capScan hl hp 5).2
-  change capScanDeficit board (3*12) = -1 at hh
+  change qu board (3*12) = -1 at hh
   exact (by decide : (-1:ℤ) ≠ 0) (hh.symm.trans he)
 
-theorem maskHasCell_testBit (mask : ℕ) (p : ForbiddenCell) :
+theorem maskHasCell_testBit (mask : ℕ) (p : qK) :
     maskHasCell mask p = mask.testBit (12*p.2.val+p.1.val) := by
   rw [Nat.testBit_eq_decide_div_mod_eq]
   unfold maskHasCell
   by_cases h : mask / 2^(12*p.2.val+p.1.val) % 2 = 1 <;> simp [h]
 
-theorem prefixWord_mem {l : List ForbiddenCell} (p : ForbiddenCell)
-    (h : (prefixWord (snakeBoard l) 144).testBit (12*p.2.val+p.1.val) = true) :
+theorem prefixWord_mem {l : List qK} (p : qK)
+    (h : (zm (qL l) 144).testBit (12*p.2.val+p.1.val) = true) :
     p ∈ l := by
   have hi : 12*p.2.val+p.1.val < 144 := by
     have := p.1.isLt
@@ -10390,28 +10390,28 @@ theorem prefixWord_mem {l : List ForbiddenCell} (p : ForbiddenCell)
   have hr : scanRow (12*p.2.val+p.1.val) = p.1 := by
     apply Fin.ext
     simp [scanRow, Nat.mul_add_mod, Nat.mod_eq_of_lt p.1.isLt]
-  have hc : scanColumn (12*p.2.val+p.1.val) = (p.2.val : ℤ) := by
-    simp [scanColumn, Nat.mul_add_div (by decide : 0 < 12), Nat.div_eq_of_lt p.1.isLt]
+  have hc : qX         (12*p.2.val+p.1.val) = (p.2.val : ℤ) := by
+    simp [qX        , Nat.mul_add_div (by decide : 0 < 12), Nat.div_eq_of_lt p.1.isLt]
   rw [scanBit, hr, hc, snakeBoard_at_fin] at h
   exact h
 
-theorem widthTwelve_cap {l : List ForbiddenCell} (hl : IsSnake l) : l.length ≤ 92 := by
+theorem widthTwelve_cap {l : List qK           } (hl : IsSnake l) : l.length ≤ 92 := by
   by_contra h
   have hp : 0 < l.length := by omega
-  let board := snakeBoard l
-  have hd := snakeBoard_degreeBound hl
-  have hrs := snakeBoard_rowSupport l
-  have hsq := snakeBoard_noSquares hl
-  have hcs := snakeBoard_columnSupport l
-  have hw : 10 ≤ capScanWeight 5 board 144 := by
+  let board := qL l
+  have hd := zV hl
+  have hrs := zK l
+  have hsq := zh hl
+  have hcs := zC l
+  have hw : 10 ≤ qN            5 board 144 := by
     have hw := (snake_capScan hl hp 5).1
-    change capScanWeight 5 board 144 = _ at hw
+    change qN 5 board 144 = _ at hw
     omega
-  have hm := gridPrefix_mem (finiteGridFrames 12) 10 board hd hrs hsq 12 hcs prefix12_table
+  have hm := gridPrefix_mem (qr 12) 10 board hd hrs hsq 12 hcs prefix12_table
     rfl prefix12_step (fun i hi => hw.trans (finiteGrid_segment (by decide) board hd hrs hsq hi))
     144 (by decide)
   have hz := List.all_eq_true.mp prefix12_cycles.down _ hm
-  change containsCycle (prefixWord board 144) = true at hz
+  change containsCycle (zm board 144) = true at hz
   unfold containsCycle at hz
   obtain ⟨mask,hm,hc⟩ := List.any_eq_true.mp hz
   apply forbidsCycleMask hl hm
@@ -10425,7 +10425,7 @@ theorem widthTwelve_cap {l : List ForbiddenCell} (hl : IsSnake l) : l.length ≤
 def finiteValues : List ℤ := [0,9,5,12,8,5,6,8,6,7,8,11,10]
 
 theorem finiteCapAt_start (n : ℕ) (hn : n<13) (h0 : n≠0) :
-    packedScore (finiteCapAt (n*12)).1 0 = finiteValues[n]! := by
+    qR          (finiteCapAt (n*12)).1 0 = finiteValues[n]! := by
   have he : n=1 ∨ n=2 ∨ n=3 ∨ n=4 ∨ n=5 ∨ n=6 ∨ n=7 ∨ n=8 ∨ n=9 ∨ n=10 ∨ n=11 ∨ n=12 := by omega
   rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact finiteStart1.down
@@ -10442,11 +10442,11 @@ theorem finiteCapAt_start (n : ℕ) (hn : n<13) (h0 : n≠0) :
   · exact finiteStart12.down
 
 theorem finiteValues_bound (n k : ℕ) (hn : n<13) (h0 : n≠0) (h3 : n≠3) (h12 : n≠12)
-    (hw : (3:ℤ)*k-22*n-5 ≤ finiteValues[n]!) : k ≤ prediction n := by
-  interval_cases n <;> norm_num [finiteValues,prediction,exceptionalValues] at * <;> omega
+    (hw : (3:ℤ)*k-22*n-5 ≤ finiteValues[n]!) : k ≤ qY         n := by
+  interval_cases n <;> norm_num [finiteValues,qY,exceptionalValues] at * <;> omega
 
 theorem finiteCap_bound {n : ℕ} {l : List (Fin 12 × Fin n)} (hn : n < 13)
-    (hl : IsSnake l) : l.length ≤ prediction n := by
+    (hl : IsSnake l) : l.length ≤ qY         n := by
   by_cases he : 0 < l.length
   · by_cases h0 : n=0
     · subst n
@@ -10458,19 +10458,19 @@ theorem finiteCap_bound {n : ℕ} {l : List (Fin 12 × Fin n)} (hn : n < 13)
     · subst n
       exact widthTwelve_cap hl
     have hweight := (snake_capScan hl he 5).1
-    have hw := finiteGrid_segment (by omega : n≤12) (snakeBoard l)
-      (snakeBoard_degreeBound hl) (snakeBoard_rowSupport l) (snakeBoard_noSquares hl)
+    have hw := finiteGrid_segment (by omega : n≤12) (qL l)
+      (zV hl) (zK l) (zh hl)
       (by omega : 0≤n*12)
     rw [prefixRoom_grid] at hw
-    change capScanWeight 5 (snakeBoard l) (n*12) ≤
-      capScanWeight 5 (snakeBoard l) 0 + scanFrameScore (finiteCapAt (n*12)) (snakeBoard l) 0 0 at hw
-    rw [capScanStart_eq _ _ n (snakeBoard_columnSupport l), hweight] at hw
-    simp only [capScanWeight, Finset.range_zero, Finset.sum_empty, zero_add] at hw
+    change qN 5 (qL l) (n*12) ≤
+      qN 5 (qL l) 0 + qW (finiteCapAt (n*12)) (qL l) 0 0 at hw
+    rw [zU _ _ n (zC l), hweight] at hw
+    simp only [qN, Finset.range_zero, Finset.sum_empty, zero_add] at hw
     rw [finiteCapAt_start n hn h0] at hw
     exact finiteValues_bound n l.length hn h0 h3 h12 hw
   · omega
 
-theorem maximum_eq_prediction (n : ℕ) : a n = prediction n := by
+theorem maximum_eq_prediction (n : ℕ) : a n = qY         n := by
   apply le_antisymm _ (prediction_le_a n)
   apply a_le_of_snakeLengths
   intro l hl

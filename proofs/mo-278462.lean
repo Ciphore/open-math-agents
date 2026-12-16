@@ -31,13 +31,13 @@ private noncomputable def mapLoop {N X Y : Type*} [TopologicalSpace X] [Topologi
   ext t
   exact hf
 
-private def fiberProj {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+private def qi {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : C(X, Y)} {y : Y} : C(HomotopyFiber f y, X) :=
   ⟨fun a => a.val.1, continuous_fst.comp continuous_subtype_val⟩
 
 private def fiberEval {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) (y : Y) :
-    (f.comp (fiberProj (f := f) (y := y))).Homotopy (ContinuousMap.const _ y) where
+    (f.comp (qi (f := f) (y := y))).Homotopy (ContinuousMap.const _ y) where
   toFun p := p.2.val.2 p.1
   continuous_toFun := by
     have h : Continuous (fun p : I × HomotopyFiber f y => p.2.val.2) :=
@@ -46,54 +46,54 @@ private def fiberEval {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   map_zero_left a := a.property.1
   map_one_left a := a.property.2
 
-private def insertFiberLoop {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+private def qc {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : C(X, Y)} {x : X} {y : Y} (hf : f x = y) : C(Path y y, HomotopyFiber f y) :=
   ⟨fun p => ⟨(x, p.toContinuousMap), p.source.trans hf.symm, p.target⟩,
     (continuous_const.prodMk continuous_induced_dom).subtype_mk _⟩
 
 @[simp] private theorem insertFiberLoop_refl {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : C(X, Y)} {x : X} {y : Y} (hf : f x = y) :
-    insertFiberLoop hf (Path.refl y) = fiberBase hf := rfl
+    qc hf (Path.refl y) = fiberBase hf := rfl
 
 private theorem fiberLoop_detect {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : C(X, Y)} {x : X} {y : Y} (hf : f x = y)
     [Subsingleton (FundamentalGroup X x)] (p : Path y y)
-    (hp : Joined (insertFiberLoop hf p) (fiberBase hf)) : p.Homotopic (Path.refl y) := by
+    (hp : Joined (qc hf p) (fiberBase hf)) : p.Homotopic (Path.refl y) := by
   subst y
   obtain ⟨γ⟩ := hp
   have h := Path.Homotopic.map_trans_evalAt (fiberEval f (f x)) γ
   have h₁ : (fiberEval f (f x)).evalAt (fiberBase rfl) = Path.refl (f x) := by
     ext t
     rfl
-  have h₂ : (fiberEval f (f x)).evalAt (insertFiberLoop rfl p) = p := by
+  have h₂ : (fiberEval f (f x)).evalAt (qc rfl p) = p := by
     ext t
     rfl
   have h₃ : γ.map (ContinuousMap.continuous (ContinuousMap.const (HomotopyFiber f (f x)) (f x))) =
       Path.refl (f x) := by
     ext t
     rfl
-  have h₄ : (γ.map (fiberProj (f := f) (y := f x)).continuous).Homotopic (Path.refl x) :=
+  have h₄ : (γ.map (qi (f := f) (y := f x)).continuous).Homotopic (Path.refl x) :=
     Path.Homotopic.Quotient.eq.mp (Subsingleton.elim
       (α := FundamentalGroup X x) (Path.Homotopic.Quotient.mk _) (Path.Homotopic.Quotient.mk _))
-  have h₅ : (γ.map (f.comp (fiberProj (f := f) (y := f x))).continuous).Homotopic
+  have h₅ : (γ.map (f.comp (qi (f := f) (y := f x))).continuous).Homotopic
       (Path.refl (f x)) := by
     obtain ⟨H⟩ := h₄
     exact ⟨H.map f⟩
   rw [h₁, h₂, h₃] at h
-  have h₆ : ((γ.map (f.comp (fiberProj (f := f) (y := f x))).continuous).trans
-      (Path.refl (f x))).Homotopic (γ.map (f.comp (fiberProj (f := f) (y := f x))).continuous) :=
+  have h₆ : ((γ.map (f.comp (qi (f := f) (y := f x))).continuous).trans
+      (Path.refl (f x))).Homotopic (γ.map (f.comp (qi (f := f) (y := f x))).continuous) :=
     ⟨Path.Homotopy.transRefl _⟩
   exact (show (p.trans (Path.refl _)).Homotopic p from ⟨Path.Homotopy.transRefl p⟩).symm.trans (h.symm.trans
     (h₆.trans h₅))
 
 private theorem fiberJoinInsert {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) {x : X} {y : Y} (hf : f x = y)
-    (z : HomotopyFiber f y) (hz : Joined (fiberProj z) x) :
-    ∃ p : Path y y, Joined z (insertFiberLoop hf p) := by
+    (z : HomotopyFiber f y) (hz : Joined (qi z) x) :
+    ∃ p : Path y y, Joined z (qc hf p) := by
   subst y
   obtain ⟨γ⟩ := hz
-  let p : Path (f (fiberProj z)) (f x) := ⟨z.val.2, z.property.1, z.property.2⟩
-  let backtrack : ∀ s : I, Path (f (γ s)) (f (fiberProj z)) := fun s =>
+  let p : Path (f (qi z)) (f x) := ⟨z.val.2, z.property.1, z.property.2⟩
+  let backtrack : ∀ s : I, Path (f (γ s)) (f (qi z)) := fun s =>
     (((γ.truncateOfLE s.property.1).symm).cast (γ.extend_extends' s).symm γ.extend_zero.symm).map
       f.continuous
   have hp : Continuous (fun st : I × I => backtrack st.1 st.2) := by
@@ -110,19 +110,19 @@ private theorem fiberJoinInsert {X Y : Type*} [TopologicalSpace X] [TopologicalS
     exact ⟨(q s).source, (q s).target⟩
   let F : C(I, HomotopyFiber f (f x)) :=
     ⟨fun s => ⟨(γ s, Q s), hQend s⟩, (γ.continuous.prodMk Q.continuous).subtype_mk hQend⟩
-  have hbacktrack : backtrack 0 = (Path.refl (f (fiberProj z))).cast (by rw [γ.source]) rfl := by
+  have hbacktrack : backtrack 0 = (Path.refl (f (qi z))).cast (by rw [γ.source]) rfl := by
     ext t
     change f (γ.truncate 0 0 (unitInterval.symm t)) = _
     rw [γ.truncate_zero_zero]
     rfl
   let loop : Path (f x) (f x) := (q 1).cast (by rw [γ.target]) rfl
-  have hend : F 1 = insertFiberLoop rfl loop := by
+  have hend : F 1 = qc rfl loop := by
     apply Subtype.ext
     exact Prod.ext γ.target (hQ 1)
   have hstart : Joined z (F 0) := by
     let H := (Path.Homotopy.reflTrans p).symm
     let P : C(I, HomotopyFiber f (f x)) :=
-      ⟨fun s => ⟨(fiberProj z, (H.eval s).toContinuousMap), (H.eval s).source, (H.eval s).target⟩,
+      ⟨fun s => ⟨(qi z, (H.eval s).toContinuousMap), (H.eval s).source, (H.eval s).target⟩,
         (continuous_const.prodMk (show Continuous (fun s => (H.eval s).toContinuousMap) from
           H.toHomotopy.curry.continuous)).subtype_mk _⟩
     refine ⟨⟨P, ?_, ?_⟩⟩
@@ -131,7 +131,7 @@ private theorem fiberJoinInsert {X Y : Type*} [TopologicalSpace X] [TopologicalS
     · apply Subtype.ext
       refine Prod.ext γ.source.symm ?_
       change (H.eval 1).toContinuousMap = Q 0
-      rw [hQ, show q 0 = ((Path.refl (f (fiberProj z))).trans p).cast
+      rw [hQ, show q 0 = ((Path.refl (f (qi z))).trans p).cast
         (by rw [γ.source]) rfl by
           ext t
           simp only [q, hbacktrack, Path.trans_apply, Path.cast_coe]]
@@ -140,15 +140,15 @@ private theorem fiberJoinInsert {X Y : Type*} [TopologicalSpace X] [TopologicalS
 
 private theorem insertFiberLoop_joined {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : C(X, Y)} {x : X} {y : Y} (hf : f x = y) {p q : Path y y}
-    (h : p.Homotopic q) : Joined (insertFiberLoop hf p) (insertFiberLoop hf q) := by
+    (h : p.Homotopic q) : Joined (qc hf p) (qc hf q) := by
   obtain ⟨H⟩ := h
-  exact ⟨⟨⟨fun s => insertFiberLoop hf (H.eval s), (insertFiberLoop hf).continuous.comp
+  exact ⟨⟨⟨fun s => qc hf (H.eval s), (qc hf).continuous.comp
     (Path.continuous_uncurry_iff.mp (map_continuous H))⟩, by simp, by simp⟩⟩
 
 private theorem fiberJoinBase {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) {x : X} {y : Y} (hf : f x = y)
     [Subsingleton (FundamentalGroup Y y)] (z : HomotopyFiber f y)
-    (hz : Joined (fiberProj z) x) : Joined z (fiberBase hf) := by
+    (hz : Joined (qi z) x) : Joined z (fiberBase hf) := by
   obtain ⟨p, hp⟩ := fiberJoinInsert f hf z hz
   have h : p.Homotopic (Path.refl y) := Path.Homotopic.Quotient.eq.mp (Subsingleton.elim
     (α := FundamentalGroup Y y) (Path.Homotopic.Quotient.mk _) (Path.Homotopic.Quotient.mk _))
@@ -156,7 +156,7 @@ private theorem fiberJoinBase {X Y : Type*} [TopologicalSpace X] [TopologicalSpa
 
 private theorem fiberJoinMappedLoop {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) {x : X} {y : Y} (hf : f x = y) (q : Path x x) :
-    Joined (insertFiberLoop hf ((q.map f.continuous).cast hf.symm hf.symm)) (fiberBase hf) := by
+    Joined (qc hf ((q.map f.continuous).cast hf.symm hf.symm)) (fiberBase hf) := by
   subst y
   let H : C(I × I, Y) := ⟨fun p => f (q (max p.1 p.2)), by fun_prop⟩
   have h0 (t : I) : (0 : I) ≤ t := t.property.1
@@ -196,7 +196,7 @@ private noncomputable def loopFiberHomeo {N X Y : Type*}
     change (p.1 t).val.2 p.2 = y
     rw [GenLoop.boundary p.1 t ht]
     rfl⟩, P.continuous.subtype_mk _⟩
-  let proj : C(A, ↥(GenLoop N X x)) := mapLoop fiberProj rfl
+  let proj : C(A, ↥(GenLoop N X x)) := mapLoop qi rfl
   have hP (a : A) : P'.curry a 0 = mapLoop f hf (proj a) ∧ P'.curry a 1 = GenLoop.const := by
     constructor
     · exact GenLoop.ext _ _ fun t => (a t).property.1
@@ -238,7 +238,7 @@ private noncomputable def loopFiberHomeo {N X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y} {f : C(X, Y)} (hf : f x = y) :
     loopFiberHomeo (N := N) hf GenLoop.const = fiberBase (mapLoop_const (N := N) f hf) := rfl
 
-private theorem genLoop_joined_iff {N X : Type*} [TopologicalSpace X] {x : X}
+private theorem qW {N X : Type*} [TopologicalSpace X] {x : X}
     {a b : ↥(GenLoop N X x)} : Joined a b ↔ GenLoop.Homotopic a b := by
   constructor
   · rintro ⟨p⟩
@@ -257,13 +257,13 @@ private theorem genLoop_joined_iff {N X : Type*} [TopologicalSpace X] {x : X}
 
 private noncomputable def homotopyPiComponents (n : ℕ) {X : Type*} [TopologicalSpace X] (x : X) :
     HomotopyGroup.Pi n X x ≃ ZerothHomotopy (↥(GenLoop (Fin n) X x)) :=
-  Quotient.congr (Equiv.refl _) (fun _ _ => genLoop_joined_iff.symm)
+  Quotient.congr (Equiv.refl _) (fun _ _ => qW.symm)
 
 private noncomputable def homotopyPiMap (n : ℕ) [NeZero n] {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y} (f : C(X, Y)) (hf : f x = y) :
     HomotopyGroup.Pi n X x →* HomotopyGroup.Pi n Y y where
   toFun := Quotient.map (mapLoop f hf) fun _ _ h =>
-    genLoop_joined_iff.mp ((genLoop_joined_iff.mpr h).map (mapLoop f hf).continuous)
+    qW.mp ((qW.mpr h).map (mapLoop f hf).continuous)
   map_one' := by
     simp only [HomotopyGroup.one_def]
     exact congrArg (Quotient.mk _) (mapLoop_const f hf)
@@ -317,9 +317,9 @@ private theorem loopPi_natural (n : ℕ) {X Y : Type*} [TopologicalSpace X] [Top
     rw [FundamentalGroup.mapOfEq_apply]
     rfl
 
-private def circleBase : OMA.S_mo_278462.Circle := Quot.mk _ (0 : I)
+private def zi : OMA.S_mo_278462.Circle := Quot.mk _ (0 : I)
 
-private theorem doubleSuspension_base : doubleSuspension circleBase = GenLoop.const :=
+private theorem qg : doubleSuspension zi = GenLoop.const :=
   suspensionFamily_endpoint (Or.inl rfl)
 
 private noncomputable def circleHomeo : OMA.S_mo_278462.Circle ≃ₜ AddCircle (1 : ℝ) := by
@@ -349,16 +349,16 @@ private noncomputable def circleHomeo : OMA.S_mo_278462.Circle ≃ₜ AddCircle 
       continuous_invFun := continuous_quot_lift hback (continuous_quot_mk.comp a.symm.continuous) }
   exact e.trans (AddCircle.homeoIccQuot (1 : ℝ) 0).symm
 
-private theorem circleHomeo_base : circleHomeo circleBase = 0 := by
+private theorem circleHomeo_base : circleHomeo zi = 0 := by
   change ((0 : ℝ) : AddCircle (1 : ℝ)) = 0
   simp
 
-private theorem circlePiTwo : Subsingleton (HomotopyGroup.Pi 2 OMA.S_mo_278462.Circle circleBase) := by
+private theorem circlePiTwo : Subsingleton (HomotopyGroup.Pi 2 OMA.S_mo_278462.Circle zi) := by
   let cov := AddCircle.isCoveringMap_coe (1 : ℝ)
   have h0 (t : I) : (0 : I) ≤ t := t.property.1
   have h1 (t : I) : t ≤ (1 : I) := t.property.2
   have hzero : (0 : I^Fin 2) ∈ Cube.boundary (Fin 2) := ⟨0, Or.inl rfl⟩
-  have hn (g : ↥(GenLoop (Fin 2) OMA.S_mo_278462.Circle circleBase)) : GenLoop.Homotopic g GenLoop.const := by
+  have hn (g : ↥(GenLoop (Fin 2) OMA.S_mo_278462.Circle zi)) : GenLoop.Homotopic g GenLoop.const := by
     let P : C(I × (I^Fin 2), AddCircle (1 : ℝ)) :=
       ⟨fun (s, u) => circleHomeo (g (fun i => min (u i) s)), by fun_prop⟩
     have hP0 (u : I^Fin 2) : P (0, u) = ((0 : ℝ) : AddCircle (1 : ℝ)) := by
@@ -419,13 +419,13 @@ private theorem circlePiTwo : Subsingleton (HomotopyGroup.Pi 2 OMA.S_mo_278462.C
       change circleHomeo.symm (((1 - (0 : ℝ)) * L u : ℝ) : AddCircle (1 : ℝ)) = g u
       rw [sub_zero, one_mul, hL, circleHomeo.symm_apply_apply]
     · intro u
-      change circleHomeo.symm (((1 - (1 : ℝ)) * L u : ℝ) : AddCircle (1 : ℝ)) = circleBase
-      rw [sub_self, zero_mul, ← show circleHomeo circleBase = ((0 : ℝ) : AddCircle (1 : ℝ)) from circleHomeo_base,
+      change circleHomeo.symm (((1 - (1 : ℝ)) * L u : ℝ) : AddCircle (1 : ℝ)) = zi
+      rw [sub_self, zero_mul, ← show circleHomeo zi = ((0 : ℝ) : AddCircle (1 : ℝ)) from circleHomeo_base,
         circleHomeo.symm_apply_apply]
     · intro s u hu
       change circleHomeo.symm (((1 - (s : ℝ)) * L u : ℝ) : AddCircle (1 : ℝ)) = g u
       rw [hLboundary u hu, mul_zero, GenLoop.boundary g _ hu,
-        ← show circleHomeo circleBase = ((0 : ℝ) : AddCircle (1 : ℝ)) from circleHomeo_base,
+        ← show circleHomeo zi = ((0 : ℝ) : AddCircle (1 : ℝ)) from circleHomeo_base,
         circleHomeo.symm_apply_apply]
   refine ⟨fun a b => ?_⟩
   induction a using Quotient.inductionOn with
@@ -437,11 +437,11 @@ private noncomputable def loopPiShift (m n : ℕ) {X : Type*} [TopologicalSpace 
     HomotopyGroup.Pi m (↥(GenLoop (Fin n) X x)) GenLoop.const ≃ HomotopyGroup.Pi (m+n) X x :=
   let h := (GenLoop.genLoopGenLoopEquiv (M := Fin m) (N := Fin n) x).trans
     (GenLoop.congr x finSumFinEquiv)
-  Quotient.congr h.toEquiv fun a b => ⟨fun H => genLoop_joined_iff.mp
-    ((genLoop_joined_iff.mpr H).map h.continuous), fun H => genLoop_joined_iff.mp
+  Quotient.congr h.toEquiv fun a b => ⟨fun H => qW.mp
+    ((qW.mpr H).map h.continuous), fun H => qW.mp
     (by
       change GenLoop.Homotopic (h a) (h b) at H
-      simpa only [h.symm_apply_apply] using (genLoop_joined_iff.mpr H).map h.symm.continuous)⟩
+      simpa only [h.symm_apply_apply] using (qW.mpr H).map h.symm.continuous)⟩
 
 private theorem piOne_natural {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {x : X} {y : Y} (f : C(X, Y)) (hf : f x = y) (g : HomotopyGroup.Pi 1 X x) :
@@ -463,7 +463,7 @@ private theorem fiberFGNontrivial {X Y : Type*} [TopologicalSpace X] [Topologica
   obtain ⟨pclass, hpclass⟩ := exists_ne (1 : FundamentalGroup (↥(GenLoop (Fin 1) Y y)) GenLoop.const)
   obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective pclass
   let h := loopFiberHomeo (N := Fin 1) hf
-  let z := insertFiberLoop (mapLoop_const (N := Fin 1) f hf) p
+  let z := qc (mapLoop_const (N := Fin 1) f hf) p
   have hn : ¬ Joined z (fiberBase (mapLoop_const (N := Fin 1) f hf)) := fun H =>
     hpclass (Path.Homotopic.Quotient.eq.mpr (fiberLoop_detect (mapLoop_const f hf) p H))
   suffices Nontrivial (HomotopyGroup.Pi 1 (HomotopyFiber f y) (fiberBase hf)) from
@@ -471,7 +471,7 @@ private theorem fiberFGNontrivial {X Y : Type*} [TopologicalSpace X] [Topologica
   refine ⟨⟨Quotient.mk _ (h.symm z), Quotient.mk _ GenLoop.const, ?_⟩⟩
   intro heq
   apply hn
-  have hj := (genLoop_joined_iff.mpr (Quotient.exact heq)).map h.continuous
+  have hj := (qW.mpr (Quotient.exact heq)).map h.continuous
   simpa only [h.apply_symm_apply, h, loopFiberHomeo_const] using hj
 
 private theorem fiberFGSubsingleton {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -486,26 +486,26 @@ private theorem fiberFGSubsingleton {X Y : Type*} [TopologicalSpace X] [Topologi
       Joined (h a) (fiberBase (mapLoop_const (N := Fin 1) f hf)) := by
     apply fiberJoinBase (mapLoop f hf) (mapLoop_const f hf)
     let z := h a
-    have hz : Joined (mapLoop f hf (fiberProj z)) GenLoop.const :=
+    have hz : Joined (mapLoop f hf (qi z)) GenLoop.const :=
       ⟨⟨z.val.2, z.property.1, z.property.2⟩⟩
-    have hmap : homotopyPiMap 1 f hf (Quotient.mk _ (fiberProj z)) =
+    have hmap : homotopyPiMap 1 f hf (Quotient.mk _ (qi z)) =
         homotopyPiMap 1 f hf (Quotient.mk _ GenLoop.const) := by
-      change Quotient.mk _ (mapLoop f hf (fiberProj z)) = Quotient.mk _ (mapLoop f hf GenLoop.const)
+      change Quotient.mk _ (mapLoop f hf (qi z)) = Quotient.mk _ (mapLoop f hf GenLoop.const)
       rw [mapLoop_const]
-      exact Quotient.sound (genLoop_joined_iff.mp hz)
-    let pa : HomotopyGroup.Pi 1 X x := Quotient.mk _ (fiberProj z)
+      exact Quotient.sound (qW.mp hz)
+    let pa : HomotopyGroup.Pi 1 X x := Quotient.mk _ (qi z)
     let pb : HomotopyGroup.Pi 1 X x := Quotient.mk _ GenLoop.const
     have hq : HomotopyGroup.pi1EquivFundamentalGroup pa = HomotopyGroup.pi1EquivFundamentalGroup pb := by
       apply hinj
       rw [← piOne_natural f hf pa, ← piOne_natural f hf pb]
       exact congrArg HomotopyGroup.pi1EquivFundamentalGroup hmap
-    exact genLoop_joined_iff.mpr (Quotient.exact (HomotopyGroup.pi1EquivFundamentalGroup.injective hq))
+    exact qW.mpr (Quotient.exact (HomotopyGroup.pi1EquivFundamentalGroup.injective hq))
   have hnull (a : ↥(GenLoop (Fin 1) (HomotopyFiber f y) (fiberBase hf))) :
       GenLoop.Homotopic a GenLoop.const := by
     have hbase : h GenLoop.const = fiberBase (mapLoop_const (N := Fin 1) f hf) := loopFiberHomeo_const hf
     have ha := hj a
     rw [← hbase] at ha
-    exact genLoop_joined_iff.mp (by simpa only [h.symm_apply_apply] using ha.map h.symm.continuous)
+    exact qW.mp (by simpa only [h.symm_apply_apply] using ha.map h.symm.continuous)
   haveI : Subsingleton (HomotopyGroup.Pi 1 (HomotopyFiber f y) (fiberBase hf)) :=
     ⟨fun a b => Quotient.inductionOn₂ a b fun p q => Quotient.sound ((hnull p).trans (hnull q).symm)⟩
   exact HomotopyGroup.pi1EquivFundamentalGroup.symm.injective.subsingleton
@@ -513,7 +513,7 @@ private theorem fiberFGSubsingleton {X Y : Type*} [TopologicalSpace X] [Topologi
 private theorem fiberJoinedBaseOfSurjective {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {x : X} {y : Y} (f : C(X, Y)) (hf : f x = y)
     (hsurj : Function.Surjective (FundamentalGroup.mapOfEq f hf))
-    (z : HomotopyFiber f y) (hz : Joined (fiberProj z) x) : Joined z (fiberBase hf) := by
+    (z : HomotopyFiber f y) (hz : Joined (qi z) x) : Joined z (fiberBase hf) := by
   obtain ⟨p, hp⟩ := fiberJoinInsert f hf z hz
   obtain ⟨qclass, hqclass⟩ := hsurj (Path.Homotopic.Quotient.mk p)
   obtain ⟨q, rfl⟩ := Path.Homotopic.Quotient.mk_surjective qclass
@@ -554,7 +554,7 @@ private theorem noEquivOfFG {X Y : Type*} [TopologicalSpace X] [TopologicalSpace
 private def sphereGenerator : ↥(GenLoop (Fin 3) SphereThree sphereBase) :=
   ⟨cubeToSphere, fun _ hx => cubeToSphere_boundary hx⟩
 
-private def sphereGeneratorClass : HomotopyGroup.Pi 3 SphereThree sphereBase :=
+private def qJ : HomotopyGroup.Pi 3 SphereThree sphereBase :=
   Quotient.mk _ sphereGenerator
 
 noncomputable section
@@ -564,7 +564,7 @@ open Set Metric MeasureTheory
 
 /- Realize the cube quotient as a sphere in the quaternions. -/
 
-private abbrev CubeInterior (N : Type*) := ↥(Cube.boundary N)ᶜ
+private abbrev qT (N : Type*) := ↥(Cube.boundary N)ᶜ
 
 private theorem isClosed_cubeBoundary (N : Type*) [Finite N] : IsClosed (Cube.boundary N) := by
   classical
@@ -575,18 +575,18 @@ private theorem isClosed_cubeBoundary (N : Type*) [Finite N] : IsClosed (Cube.bo
   exact isClosed_iUnion_of_finite (fun i =>
     ((Set.finite_singleton (1 : I)).insert 0).isClosed.preimage (continuous_apply i))
 
-private noncomputable def cubeCollapse (N : Type*) (v : I^N) : OnePoint (CubeInterior N) := by
+private noncomputable def cubeCollapse (N : Type*) (v : I^N) : OnePoint (qT N) := by
   classical
-  exact if h : v ∈ (Cube.boundary N)ᶜ then ((⟨v, h⟩ : CubeInterior N) : OnePoint (CubeInterior N))
+  exact if h : v ∈ (Cube.boundary N)ᶜ then ((⟨v, h⟩ : qT N) : OnePoint (qT N))
     else ∞
 
 private theorem cubeCollapse_continuous (N : Type*) [Finite N] : Continuous (cubeCollapse N) := by
   classical
   rw [continuous_def]
   intro s hs
-  let T := (((↑) : CubeInterior N → OnePoint (CubeInterior N)) ⁻¹' s)
+  let T := (((↑) : qT N → OnePoint (qT N)) ⁻¹' s)
   have hcoe := (OnePoint.isOpen_def.mp hs).2
-  by_cases hinf : (∞ : OnePoint (CubeInterior N)) ∈ s
+  by_cases hinf : (∞ : OnePoint (qT N)) ∈ s
   · have hcompact := ((OnePoint.isOpen_def.mp hs).1 hinf).image continuous_subtype_val
     have heq : cubeCollapse N ⁻¹' s = (Subtype.val '' Tᶜ)ᶜ := by
       ext v
@@ -606,13 +606,13 @@ private theorem cubeCollapse_continuous (N : Type*) [Finite N] : Continuous (cub
     rw [heq]
     exact (isClosed_cubeBoundary N).isOpen_compl.isOpenMap_subtype_val T hcoe
 
-private noncomputable def sphereThreeOnePoint : SphereThree ≃ₜ OnePoint (CubeInterior (Fin 3)) := by
+private noncomputable def sphereThreeOnePoint : SphereThree ≃ₜ OnePoint (qT (Fin 3)) := by
   classical
   have h : ∀ s t : I^Fin 3, s ∈ Cube.boundary (Fin 3) ∧ t ∈ Cube.boundary (Fin 3) →
       cubeCollapse (Fin 3) s = cubeCollapse (Fin 3) t := by
     intro s t hst
     simp [cubeCollapse, hst.1, hst.2]
-  let f : C(SphereThree, OnePoint (CubeInterior (Fin 3))) :=
+  let f : C(SphereThree, OnePoint (qT (Fin 3))) :=
     ⟨Quot.lift _ h, continuous_quot_lift h (cubeCollapse_continuous _)⟩
   have hfst : f sphereBase = ∞ := by
     change cubeCollapse _ 0 = _
@@ -644,7 +644,7 @@ private noncomputable def sphereThreeOnePoint : SphereThree ≃ₜ OnePoint (Cub
   letI : CompactSpace SphereThree :=
     (show IsQuotientMap cubeToSphere from isQuotientMap_quot_mk).surjective.compactSpace
       cubeToSphere.continuous
-  letI : LocallyCompactSpace (CubeInterior (Fin 3)) :=
+  letI : LocallyCompactSpace (qT (Fin 3)) :=
     (isClosed_cubeBoundary (Fin 3)).isOpen_compl.locallyCompactSpace
   exact Continuous.homeoOfEquivCompactToT2
     (f := Equiv.ofBijective f hbij) f.continuous
@@ -663,18 +663,18 @@ private noncomputable def openIntervalReal : Set.Ioo (0 : ℝ) 1 ≃ₜ ℝ := b
   exact (a.toHomeomorph.isEmbedding.homeomorphImage _).trans
     ((Homeomorph.setCongr h).trans Real.tanOrderIso.toHomeomorph)
 
-private noncomputable def cubeInteriorReal (N : Type*) : CubeInterior N ≃ₜ (N → ℝ) := by
-  have h (v : CubeInterior N) (i : N) : (v.val i : ℝ) ∈ Set.Ioo (0 : ℝ) 1 := by
+private noncomputable def cubeInteriorReal (N : Type*) : qT N ≃ₜ (N → ℝ) := by
+  have h (v : qT N) (i : N) : (v.val i : ℝ) ∈ Set.Ioo (0 : ℝ) 1 := by
     obtain ⟨h₀, h₁⟩ := (v.val i).property
     refine ⟨lt_of_le_of_ne h₀ (fun h => v.property ⟨i, Or.inl (Subtype.ext h.symm)⟩),
       lt_of_le_of_ne h₁ (fun h => v.property ⟨i, Or.inr (Subtype.ext h)⟩)⟩
-  let f (v : CubeInterior N) (i : N) : Set.Ioo (0 : ℝ) 1 := ⟨(v.val i : ℝ), h v i⟩
-  let g (v : N → Set.Ioo (0 : ℝ) 1) : CubeInterior N :=
+  let f (v : qT N) (i : N) : Set.Ioo (0 : ℝ) 1 := ⟨(v.val i : ℝ), h v i⟩
+  let g (v : N → Set.Ioo (0 : ℝ) 1) : qT N :=
     ⟨fun i => ⟨v i, (v i).property.1.le, (v i).property.2.le⟩, by
       rintro ⟨i, h₀ | h₁⟩
       · exact (v i).property.1.ne' (congrArg Subtype.val h₀)
       · exact (v i).property.2.ne (congrArg Subtype.val h₁)⟩
-  let e : CubeInterior N ≃ₜ (N → Set.Ioo (0 : ℝ) 1) :=
+  let e : qT N ≃ₜ (N → Set.Ioo (0 : ℝ) 1) :=
     { toFun := f
       invFun := g
       left_inv := fun _ => rfl
@@ -697,39 +697,39 @@ private noncomputable def sphereThreeStandard :
 
 open Set Metric
 
-private abbrev CenteredCube := Fin 3 → ℝ
+private abbrev qA := Fin 3 → ℝ
 
-private noncomputable def normalizeCube (x : CenteredCube) : I^Fin 3 :=
+private noncomputable def normalizeCube (x : qA) : I^Fin 3 :=
   fun i => ⟨max 0 (min 1 ((x i + 1) / 2)), le_max_left _ _,
     max_le (by norm_num) (min_le_left _ _)⟩
 
-private theorem normalizeCube_continuous : Continuous normalizeCube := by
+private theorem qs : Continuous normalizeCube := by
   apply continuous_pi
   intro i
   apply Continuous.subtype_mk
   exact continuous_const.max (continuous_const.min (((continuous_apply i).add continuous_const).div_const _))
 
-private def centerCube (x : I^Fin 3) : CenteredCube := fun i => 2 * (x i : ℝ) - 1
+private def qC (x : I^Fin 3) : qA := fun i => 2 * (x i : ℝ) - 1
 
-private theorem centerCube_continuous : Continuous centerCube := by
+private theorem qU : Continuous qC := by
   apply continuous_pi
   intro i
   exact (continuous_const.mul (continuous_subtype_val.comp (continuous_apply i))).sub continuous_const
 
-private theorem normalizeCube_centerCube (x : I^Fin 3) : normalizeCube (centerCube x) = x := by
+private theorem qd (x : I^Fin 3) : normalizeCube (qC x) = x := by
   ext i
   change max 0 (min 1 ((2 * (x i : ℝ) - 1 + 1) / 2)) = (x i : ℝ)
   rw [show (2 * (x i : ℝ) - 1 + 1) / 2 = (x i : ℝ) by ring,
     min_eq_right (x i).property.2, max_eq_right (x i).property.1]
 
-private theorem centerCube_closedBall (x : I^Fin 3) : centerCube x ∈ closedBall 0 1 := by
+private theorem centerCube_closedBall (x : I^Fin 3) : qC x ∈ closedBall 0 1 := by
   rw [closedBall_pi _ zero_le_one]
   intro i _
   change dist (2 * (x i : ℝ) - 1) 0 ≤ 1
   rw [Real.dist_eq, sub_zero, abs_le]
   exact ⟨by linarith [(x i).property.1], by linarith [(x i).property.2]⟩
 
-private theorem normalizeCube_val {x : CenteredCube} (hx : x ∈ closedBall 0 1) (i : Fin 3) :
+private theorem zN {x : qA} (hx : x ∈ closedBall 0 1) (i : Fin 3) :
     (normalizeCube x i : ℝ) = (x i + 1) / 2 := by
   rw [closedBall_pi _ zero_le_one] at hx
   have hi := hx i (mem_univ i)
@@ -739,7 +739,7 @@ private theorem normalizeCube_val {x : CenteredCube} (hx : x ∈ closedBall 0 1)
   rw [min_eq_right (by linarith [hi.2] : (x i + 1) / 2 ≤ 1),
     max_eq_right (by linarith [hi.1] : 0 ≤ (x i + 1) / 2)]
 
-private theorem centerCube_mem_ball (x : CubeInterior (Fin 3)) : centerCube x.val ∈ ball 0 1 := by
+private theorem centerCube_mem_ball (x : qT (Fin 3)) : qC x.val ∈ ball 0 1 := by
   rw [ball_pi _ zero_lt_one]
   intro i _
   change dist (2 * (x.val i : ℝ) - 1) 0 < 1
@@ -752,7 +752,7 @@ private theorem centerCube_mem_ball (x : CubeInterior (Fin 3)) : centerCube x.va
 
 /- Use a regular value of a smooth approximation to the cubical coordinates. -/
 
-private theorem regularValues_dense (f : CenteredCube → CenteredCube) (hf : Differentiable ℝ f) :
+private theorem regularValues_dense (f : qA → qA) (hf : Differentiable ℝ f) :
     Dense (f '' {x | LinearMap.det (fderiv ℝ f x).toLinearMap = 0})ᶜ := by
   let S := {x | LinearMap.det (fderiv ℝ f x).toLinearMap = 0}
   have hz : volume (f '' S) = 0 := by
@@ -767,22 +767,22 @@ private theorem regularValues_dense (f : CenteredCube → CenteredCube) (hf : Di
     exact he ⟨x, hx, h⟩
   exact (hU.measure_ne_zero volume hUn) (measure_mono_null hsub hz)
 
-private noncomputable def cubeChart : C(CenteredCube, SphereThree) :=
-  cubeToSphere.comp ⟨normalizeCube, normalizeCube_continuous⟩
+private noncomputable def cubeChart : C(qA, SphereThree) :=
+  cubeToSphere.comp ⟨normalizeCube, qs⟩
 
-private theorem centerCube_norm_le (x : I^Fin 3) : ‖centerCube x‖ ≤ 1 := by
+private theorem centerCube_norm_le (x : I^Fin 3) : ‖qC x‖ ≤ 1 := by
   simpa [mem_closedBall, dist_zero_right] using centerCube_closedBall x
 
-private theorem centerCube_norm_eq {x : I^Fin 3} (hx : x ∈ Cube.boundary (Fin 3)) :
-    ‖centerCube x‖ = 1 := by
+private theorem qj {x : I^Fin 3} (hx : x ∈ Cube.boundary (Fin 3)) :
+    ‖qC x‖ = 1 := by
   obtain ⟨i, hi | hi⟩ := hx
   all_goals
     apply le_antisymm (centerCube_norm_le x)
-    have h := norm_le_pi_norm (centerCube x) i
-    norm_num [centerCube, hi] at h
+    have h := norm_le_pi_norm (qC x) i
+    norm_num [qC, hi] at h
     exact h
 
-private theorem cubeChart_of_norm_ge {x : CenteredCube} (hx : 1 ≤ ‖x‖) :
+private theorem cubeChart_of_norm_ge {x : qA} (hx : 1 ≤ ‖x‖) :
     cubeChart x = sphereBase := by
   apply cubeToSphere_boundary
   by_contra h
@@ -805,20 +805,20 @@ private theorem cubeChart_of_norm_ge {x : CenteredCube} (hx : 1 ≤ ‖x‖) :
       · exact h
     rw [Real.dist_eq, sub_zero, abs_lt]
     constructor <;> linarith
-  have hb : x ∈ ball (0 : CenteredCube) 1 := by
+  have hb : x ∈ ball (0 : qA) 1 := by
     rw [ball_pi _ zero_lt_one]
     exact fun i _ => hxcoord i
   exact (not_lt_of_ge hx) (by simpa [mem_ball, dist_zero_right] using hb)
 
-private theorem cubeChart_centerCube (x : I^Fin 3) : cubeChart (centerCube x) = cubeToSphere x := by
-  change cubeToSphere (normalizeCube (centerCube x)) = cubeToSphere x
-  rw [normalizeCube_centerCube]
+private theorem cubeChart_centerCube (x : I^Fin 3) : cubeChart (qC x) = cubeToSphere x := by
+  change cubeToSphere (normalizeCube (qC x)) = cubeToSphere x
+  rw [qd]
 
-private theorem centerCube_normalizeCube {x : CenteredCube} (hx : ‖x‖ ≤ 1) :
-    centerCube (normalizeCube x) = x := by
+private theorem qZ {x : qA} (hx : ‖x‖ ≤ 1) :
+    qC (normalizeCube x) = x := by
   funext i
   change 2 * (normalizeCube x i : ℝ) - 1 = x i
-  rw [normalizeCube_val (by simpa [mem_closedBall, dist_zero_right] using hx)]
+  rw [zN (by simpa [mem_closedBall, dist_zero_right] using hx)]
   ring
 
 private def quotientCoordinate {X : Type*} [TopologicalSpace X]
@@ -828,28 +828,28 @@ private def quotientCoordinate {X : Type*} [TopologicalSpace X]
     continuous_quot_lift _ f.continuous⟩
 
 private noncomputable def cubeDepth : C(SphereThree, ℝ) :=
-  quotientCoordinate ⟨fun x => 1 - ‖centerCube x‖, continuous_const.sub
-    centerCube_continuous.norm⟩ 0 (fun _ h => sub_eq_zero.mpr (centerCube_norm_eq h).symm)
+  quotientCoordinate ⟨fun x => 1 - ‖qC x‖, continuous_const.sub
+    qU.norm⟩ 0 (fun _ h => sub_eq_zero.mpr (qj h).symm)
 
-private noncomputable def cubeCoordinates : C(SphereThree, CenteredCube) :=
-  quotientCoordinate ⟨fun x => min 1 (4 * (1 - ‖centerCube x‖)) • centerCube x,
+private noncomputable def cubeCoordinates : C(SphereThree, qA) :=
+  quotientCoordinate ⟨fun x => min 1 (4 * (1 - ‖qC x‖)) • qC x,
     (continuous_const.min (continuous_const.mul
-      (continuous_const.sub centerCube_continuous.norm))).smul centerCube_continuous⟩ 0 (by
+      (continuous_const.sub qU.norm))).smul qU⟩ 0 (by
     intro x hx
-    change min 1 (4 * (1 - ‖centerCube x‖)) • centerCube x = 0
-    rw [centerCube_norm_eq hx]
+    change min 1 (4 * (1 - ‖qC x‖)) • qC x = 0
+    rw [qj hx]
     simp)
 
-private theorem cubeCoordinates_apply {x : I^Fin 3} (h : 1/4 ≤ cubeDepth (cubeToSphere x)) :
-    cubeCoordinates (cubeToSphere x) = centerCube x := by
-  change 1/4 ≤ 1 - ‖centerCube x‖ at h
-  change min 1 (4 * (1 - ‖centerCube x‖)) • centerCube x = centerCube x
-  rw [min_eq_left (by linarith : (1 : ℝ) ≤ 4 * (1 - ‖centerCube x‖)), one_smul]
+private theorem qa {x : I^Fin 3} (h : 1/4 ≤ cubeDepth (cubeToSphere x)) :
+    cubeCoordinates (cubeToSphere x) = qC x := by
+  change 1/4 ≤ 1 - ‖qC x‖ at h
+  change min 1 (4 * (1 - ‖qC x‖)) • qC x = qC x
+  rw [min_eq_left (by linarith : (1 : ℝ) ≤ 4 * (1 - ‖qC x‖)), one_smul]
 
 /- Collapse the complement of a small target ball by a based homotopy. -/
 
-private noncomputable def pinchRepresentative (a : CenteredCube) (r : ℝ) (s : I) (x : I^Fin 3) :
-    SphereThree := cubeChart ((1 - s.val + s.val * r)⁻¹ • (centerCube x - s.val • a))
+private noncomputable def pinchRepresentative (a : qA) (r : ℝ) (s : I) (x : I^Fin 3) :
+    SphereThree := cubeChart ((1 - s.val + s.val * r)⁻¹ • (qC x - s.val • a))
 
 private theorem pinch_scale_pos {r : ℝ} (hr : 0 < r) (s : I) : 0 < 1 - s.val + s.val * r := by
   by_cases hs : s.val = 0
@@ -858,63 +858,63 @@ private theorem pinch_scale_pos {r : ℝ} (hr : 0 < r) (s : I) : 0 < 1 - s.val +
     have h₂ : 0 < s.val * r := mul_pos (lt_of_le_of_ne s.property.1 (Ne.symm hs)) hr
     linarith
 
-private theorem cubeChart_smul_of_le {r : ℝ} (hr : 0 < r) {x : CenteredCube} (hx : r ≤ ‖x‖) :
+private theorem qM {r : ℝ} (hr : 0 < r) {x : qA} (hx : r ≤ ‖x‖) :
     cubeChart (r⁻¹ • x) = sphereBase := by
   apply cubeChart_of_norm_ge
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr)]
   simpa only [div_eq_inv_mul] using (one_le_div hr).mpr hx
 
-private theorem pinchRepresentative_boundary {a : CenteredCube} {r : ℝ}
+private theorem zs {a : qA} {r : ℝ}
     (hr : 0 < r) (ha : ‖a‖ + r ≤ 1) (s : I) (x : I^Fin 3) (hx : x ∈ Cube.boundary (Fin 3)) :
     pinchRepresentative a r s x = sphereBase := by
-  apply cubeChart_smul_of_le (pinch_scale_pos hr s)
-  have h := norm_sub_norm_le (centerCube x) (s.val • a)
-  rw [centerCube_norm_eq hx, norm_smul, Real.norm_eq_abs, abs_of_nonneg s.property.1] at h
+  apply qM (pinch_scale_pos hr s)
+  have h := norm_sub_norm_le (qC x) (s.val • a)
+  rw [qj hx, norm_smul, Real.norm_eq_abs, abs_of_nonneg s.property.1] at h
   have hs := mul_le_mul_of_nonneg_left ha s.property.1
   linarith
 
-private noncomputable def spherePinch {a : CenteredCube} {r : ℝ}
+private noncomputable def spherePinch {a : qA} {r : ℝ}
     (hr : 0 < r) (ha : ‖a‖ + r ≤ 1) : C(I × SphereThree, SphereThree) :=
   ⟨fun p => quotientCoordinate
       ⟨pinchRepresentative a r p.1, cubeChart.continuous.comp (by
         exact (continuous_const (y := (1 - p.1.val + p.1.val * r)⁻¹)).smul
-          (centerCube_continuous.sub continuous_const))⟩
-      sphereBase (pinchRepresentative_boundary hr ha p.1) p.2,
+          (qU.sub continuous_const))⟩
+      sphereBase (zs hr ha p.1) p.2,
     (show IsQuotientMap cubeToSphere from isQuotientMap_quot_mk).continuous_lift_prod_right (by
       change Continuous (fun p : I × (I^Fin 3) => pinchRepresentative a r p.1 p.2)
       refine cubeChart.continuous.comp ?_
       exact ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).add
         ((continuous_subtype_val.comp continuous_fst).mul_const r)).inv₀
         (fun p => (pinch_scale_pos hr p.1).ne') |>.smul
-        ((centerCube_continuous.comp continuous_snd).sub
+        ((qU.comp continuous_snd).sub
           ((continuous_subtype_val.comp continuous_fst).smul continuous_const)))⟩
 
-private theorem spherePinch_boundary {a : CenteredCube} {r : ℝ}
+private theorem qv {a : qA} {r : ℝ}
     (hr : 0 < r) (ha : ‖a‖ + r ≤ 1) (s : I) : spherePinch hr ha (s, sphereBase) = sphereBase :=
-  pinchRepresentative_boundary hr ha s 0 ⟨0, Or.inl rfl⟩
+  zs hr ha s 0 ⟨0, Or.inl rfl⟩
 
-private theorem spherePinch_zero {a : CenteredCube} {r : ℝ}
+private theorem spherePinch_zero {a : qA} {r : ℝ}
     (hr : 0 < r) (ha : ‖a‖ + r ≤ 1) (y : SphereThree) : spherePinch hr ha (0, y) = y := by
   obtain ⟨x, rfl⟩ := Quot.exists_rep y
-  change cubeChart ((1 - (0 : ℝ) + 0 * r)⁻¹ • (centerCube x - (0 : ℝ) • a)) = cubeToSphere x
+  change cubeChart ((1 - (0 : ℝ) + 0 * r)⁻¹ • (qC x - (0 : ℝ) • a)) = cubeToSphere x
   simp [cubeChart_centerCube]
 
-private theorem spherePinch_one {a : CenteredCube} {r : ℝ}
+private theorem spherePinch_one {a : qA} {r : ℝ}
     (hr : 0 < r) (ha : ‖a‖ + r ≤ 1) (x : I^Fin 3) :
-    spherePinch hr ha (1, cubeToSphere x) = cubeChart (r⁻¹ • (centerCube x - a)) := by
-  change cubeChart ((1 - (1 : ℝ) + 1 * r)⁻¹ • (centerCube x - (1 : ℝ) • a)) = _
+    spherePinch hr ha (1, cubeToSphere x) = cubeChart (r⁻¹ • (qC x - a)) := by
+  change cubeChart ((1 - (1 : ℝ) + 1 * r)⁻¹ • (qC x - (1 : ℝ) • a)) = _
   simp
 
-private theorem smoothLocalChart {g : CenteredCube → CenteredCube} {x : CenteredCube}
+private theorem smoothLocalChart {g : qA → qA} {x : qA}
     (hg : ContDiff ℝ 1 g) (hx : LinearMap.det (fderiv ℝ g x).toLinearMap ≠ 0) :
-    ∃ e : OpenPartialHomeomorph CenteredCube CenteredCube, x ∈ e.source ∧ (e : _ → _) = g := by
+    ∃ e : OpenPartialHomeomorph qA qA, x ∈ e.source ∧ (e : _ → _) = g := by
   let e := ((fderiv ℝ g x).toLinearMap.equivOfDetNeZero hx).toContinuousLinearEquiv
-  have h : HasStrictFDerivAt g (e : CenteredCube →L[ℝ] CenteredCube) x :=
+  have h : HasStrictFDerivAt g (e : qA →L[ℝ] qA) x :=
     hg.hasStrictFDerivAt (by norm_num)
   exact ⟨h.toOpenPartialHomeomorph g, h.mem_toOpenPartialHomeomorph_source, rfl⟩
 
-private theorem finiteRegularFiber {g : CenteredCube → CenteredCube} {a : CenteredCube}
-    {s : Set CenteredCube} (hs : IsCompact s) (hg : ContDiff ℝ 1 g)
+private theorem finiteRegularFiber {g : qA → qA} {a : qA}
+    {s : Set qA} (hs : IsCompact s) (hg : ContDiff ℝ 1 g)
     (ha : ∀ x ∈ s, g x = a → LinearMap.det (fderiv ℝ g x).toLinearMap ≠ 0) :
     (s ∩ g ⁻¹' {a}).Finite := by
   let S := s ∩ g ⁻¹' {a}
@@ -935,18 +935,18 @@ private theorem finiteRegularFiber {g : CenteredCube → CenteredCube} {a : Cent
     · rintro rfl
       exact he
   have h : (univ : Set S).Finite := isCompact_univ.finite_of_discrete
-  simpa only [image_univ, Subtype.range_coe] using h.image ((↑) : S → CenteredCube)
+  simpa only [image_univ, Subtype.range_coe] using h.image ((↑) : S → qA)
 
 private noncomputable def cubeSmoothPatch (f : ↥(GenLoop (Fin 3) SphereThree sphereBase))
-    (g : CenteredCube → CenteredCube) (a : CenteredCube) (r : ℝ) (p : I × (I^Fin 3)) : SphereThree :=
+    (g : qA → qA) (a : qA) (r : ℝ) (p : I × (I^Fin 3)) : SphereThree :=
   if 1/4 ≤ cubeDepth (f p.2) then
-    cubeChart (r⁻¹ • ((1 - p.1.val) • cubeCoordinates (f p.2) + p.1.val • g (centerCube p.2) - a))
+    cubeChart (r⁻¹ • ((1 - p.1.val) • cubeCoordinates (f p.2) + p.1.val • g (qC p.2) - a))
   else sphereBase
 
 private theorem cubeSmoothPatch_continuous (f : ↥(GenLoop (Fin 3) SphereThree sphereBase))
-    {g : CenteredCube → CenteredCube} (hg : Continuous g)
+    {g : qA → qA} (hg : Continuous g)
     (happrox : ∀ x, dist (g x) (cubeCoordinates (f (normalizeCube x))) < 1/8)
-    {a : CenteredCube} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
+    {a : qA} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
     Continuous (cubeSmoothPatch f g a r) := by
   let depth : I × (I^Fin 3) → ℝ := fun p => cubeDepth (f p.2)
   have hdepth : Continuous depth := cubeDepth.continuous.comp (f.val.continuous.comp continuous_snd)
@@ -960,34 +960,34 @@ private theorem cubeSmoothPatch_continuous (f : ↥(GenLoop (Fin 3) SphereThree 
       simpa [frontier_Ici] using h
     obtain ⟨u, hu⟩ := Quot.exists_rep (f p.2)
     change cubeToSphere u = f p.2 at hu
-    have hc : cubeCoordinates (f p.2) = centerCube u := by
+    have hc : cubeCoordinates (f p.2) = qC u := by
       rw [← hu]
-      apply cubeCoordinates_apply
+      apply qa
       rw [hu]
       exact le_of_eq hd.symm
-    have hnorm : ‖centerCube u‖ = 3/4 := by
+    have hnorm : ‖qC u‖ = 3/4 := by
       change cubeDepth (f p.2) = 1/4 at hd
       rw [← hu] at hd
-      change 1 - ‖centerCube u‖ = 1/4 at hd
+      change 1 - ‖qC u‖ = 1/4 at hd
       linarith
-    have happrox' := happrox (centerCube p.2)
-    rw [normalizeCube_centerCube, hc, dist_eq_norm] at happrox'
+    have happrox' := happrox (qC p.2)
+    rw [qd, hc, dist_eq_norm] at happrox'
     change cubeChart (r⁻¹ • ((1 - p.1.val) • cubeCoordinates (f p.2) +
-      p.1.val • g (centerCube p.2) - a)) = sphereBase
+      p.1.val • g (qC p.2) - a)) = sphereBase
     rw [hc]
-    apply cubeChart_smul_of_le hr
-    let δ := p.1.val • (g (centerCube p.2) - centerCube u)
+    apply qM hr
+    let δ := p.1.val • (g (qC p.2) - qC u)
     have hδ : ‖δ‖ < 1/8 := by
-      rw [show δ = p.1.val • (g (centerCube p.2) - centerCube u) from rfl,
+      rw [show δ = p.1.val • (g (qC p.2) - qC u) from rfl,
         norm_smul, Real.norm_eq_abs, abs_of_nonneg p.1.property.1]
       exact (mul_le_of_le_one_left (norm_nonneg _) p.1.property.2).trans_lt happrox'
-    have hw : (1 - p.1.val) • centerCube u + p.1.val • g (centerCube p.2) = centerCube u + δ := by
+    have hw : (1 - p.1.val) • qC u + p.1.val • g (qC p.2) = qC u + δ := by
       dsimp [δ]
       rw [sub_smul, one_smul, smul_sub]
       abel
     rw [hw, add_sub_assoc]
     have h₁ := norm_sub_le δ a
-    have h₂ := norm_add_le (centerCube u + (δ - a)) (-(δ - a))
+    have h₂ := norm_add_le (qC u + (δ - a)) (-(δ - a))
     rw [add_neg_cancel_right, norm_neg, hnorm] at h₂
     linarith
   · have hc : Continuous (fun p : I × (I^Fin 3) => cubeCoordinates (f p.2)) :=
@@ -996,42 +996,42 @@ private theorem cubeSmoothPatch_continuous (f : ↥(GenLoop (Fin 3) SphereThree 
       continuous_subtype_val.comp continuous_fst
     exact cubeChart.continuous.comp ((continuous_const (y := r⁻¹)).smul
       ((((continuous_const.sub ht).smul hc).add
-        (ht.smul (hg.comp (centerCube_continuous.comp continuous_snd)))).sub continuous_const))
+        (ht.smul (hg.comp (qU.comp continuous_snd)))).sub continuous_const))
 
-private theorem cubeDepth_base : cubeDepth sphereBase = 0 := by
-  change 1 - ‖centerCube 0‖ = 0
-  rw [centerCube_norm_eq ⟨0, Or.inl rfl⟩, sub_self]
+private theorem zC : cubeDepth sphereBase = 0 := by
+  change 1 - ‖qC 0‖ = 0
+  rw [qj ⟨0, Or.inl rfl⟩, sub_self]
 
 private theorem cubeSmoothPatch_boundary (f : ↥(GenLoop (Fin 3) SphereThree sphereBase))
-    (g : CenteredCube → CenteredCube) (a : CenteredCube) (r : ℝ) (t : I)
+    (g : qA → qA) (a : qA) (r : ℝ) (t : I)
     (x : I^Fin 3) (hx : x ∈ Cube.boundary (Fin 3)) :
     cubeSmoothPatch f g a r (t, x) = sphereBase := by
   unfold cubeSmoothPatch
-  rw [GenLoop.boundary f x hx, cubeDepth_base]
+  rw [GenLoop.boundary f x hx, zC]
   norm_num
 
 private noncomputable def smoothPinchedLoop (f : ↥(GenLoop (Fin 3) SphereThree sphereBase))
-    {g : CenteredCube → CenteredCube} (hg : Continuous g)
+    {g : qA → qA} (hg : Continuous g)
     (happrox : ∀ x, dist (g x) (cubeCoordinates (f (normalizeCube x))) < 1/8)
-    {a : CenteredCube} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
+    {a : qA} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
     ↥(GenLoop (Fin 3) SphereThree sphereBase) :=
   ⟨⟨fun x => cubeSmoothPatch f g a r (1, x), (cubeSmoothPatch_continuous f hg happrox ha hr hr').comp
     (continuous_const.prodMk continuous_id)⟩, cubeSmoothPatch_boundary f g a r 1⟩
 
 private theorem smoothPinchedLoop_apply (f : ↥(GenLoop (Fin 3) SphereThree sphereBase))
-    {g : CenteredCube → CenteredCube} (hg : Continuous g)
+    {g : qA → qA} (hg : Continuous g)
     (happrox : ∀ x, dist (g x) (cubeCoordinates (f (normalizeCube x))) < 1/8)
-    {a : CenteredCube} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4)
+    {a : qA} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4)
     (x : I^Fin 3) : smoothPinchedLoop f hg happrox ha hr hr' x =
-      if 1/4 ≤ cubeDepth (f x) then cubeChart (r⁻¹ • (g (centerCube x) - a)) else sphereBase := by
+      if 1/4 ≤ cubeDepth (f x) then cubeChart (r⁻¹ • (g (qC x) - a)) else sphereBase := by
   change cubeSmoothPatch f g a r (1, x) = _
   unfold cubeSmoothPatch
   simp
 
 private theorem smoothPinchedLoop_homotopic (f : ↥(GenLoop (Fin 3) SphereThree sphereBase))
-    {g : CenteredCube → CenteredCube} (hg : Continuous g)
+    {g : qA → qA} (hg : Continuous g)
     (happrox : ∀ x, dist (g x) (cubeCoordinates (f (normalizeCube x))) < 1/8)
-    {a : CenteredCube} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
+    {a : qA} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
     GenLoop.Homotopic f (smoothPinchedLoop f hg happrox ha hr hr') := by
   have har : ‖a‖ + r ≤ 1 := by linarith
   let P := spherePinch hr har
@@ -1040,7 +1040,7 @@ private theorem smoothPinchedLoop_homotopic (f : ↥(GenLoop (Fin 3) SphereThree
       fun x hx => by
         change P (1, f x) = sphereBase
         rw [GenLoop.boundary f x hx]
-        exact spherePinch_boundary hr har 1⟩
+        exact qv hr har 1⟩
   have h : GenLoop.Homotopic f f' := ⟨{
     toFun := fun p => P (p.1, f p.2)
     continuous_toFun := P.continuous.comp (continuous_fst.prodMk (f.val.continuous.comp continuous_snd))
@@ -1049,7 +1049,7 @@ private theorem smoothPinchedLoop_homotopic (f : ↥(GenLoop (Fin 3) SphereThree
     prop' := fun t x hx => by
       change P (t, f x) = f x
       rw [GenLoop.boundary f x hx]
-      exact spherePinch_boundary hr har t }⟩
+      exact qv hr har t }⟩
   refine h.trans ⟨{
     toFun := cubeSmoothPatch f g a r
     continuous_toFun := cubeSmoothPatch_continuous f hg happrox ha hr hr'
@@ -1067,12 +1067,12 @@ private theorem smoothPinchedLoop_homotopic (f : ↥(GenLoop (Fin 3) SphereThree
   unfold cubeSmoothPatch
   rw [← hu]
   split_ifs with h₁
-  · rw [cubeCoordinates_apply h₁]
+  · rw [qa h₁]
     simp
   · symm
-    apply cubeChart_smul_of_le hr
-    change ¬ 1/4 ≤ 1 - ‖centerCube u‖ at h₁
-    linarith [norm_sub_norm_le (centerCube u) a]
+    apply qM hr
+    change ¬ 1/4 ≤ 1 - ‖qC u‖ at h₁
+    linarith [norm_sub_norm_le (qC u) a]
 
 private noncomputable def quaternionSphere : SphereThree ≃ₜ sphere (0 : Quaternion ℝ) 1 :=
   sphereThreeStandard.trans
@@ -1105,7 +1105,7 @@ private theorem sphereMul_continuous : Continuous (fun p : SphereThree × Sphere
     ((((continuous_subtype_val.comp quaternionSphere.continuous).comp continuous_fst).mul
       (continuous_const.mul ((continuous_subtype_val.comp quaternionSphere.continuous).comp continuous_snd))).subtype_mk _)
 
-private theorem sphereMul_base_left (x : SphereThree) : sphereMul sphereBase x = x := by
+private theorem zk (x : SphereThree) : sphereMul sphereBase x = x := by
   apply quaternionSphere.injective
   rw [sphereMul, quaternionSphere.apply_symm_apply]
   apply Subtype.ext
@@ -1121,17 +1121,17 @@ private theorem sphereMul_base_right (x : SphereThree) : sphereMul x sphereBase 
 
 /- Pointwise quaternion multiplication realizes multiplication of cubical homotopy classes. -/
 
-private abbrev CubeLoop := ↥(GenLoop (Fin 3) SphereThree sphereBase)
+private abbrev zE := ↥(GenLoop (Fin 3) SphereThree sphereBase)
 
-private noncomputable def cubeLoopMul (a b : CubeLoop) : CubeLoop :=
+private noncomputable def cubeLoopMul (a b : zE) : zE :=
   ⟨(⟨fun p => sphereMul p.1 p.2, sphereMul_continuous⟩ : C(SphereThree × SphereThree, SphereThree)).comp
     (a.val.prodMk b.val),
     fun x hx => by
       change sphereMul (a x) (b x) = _
-      rw [GenLoop.boundary a x hx, sphereMul_base_left, GenLoop.boundary b x hx]⟩
+      rw [GenLoop.boundary a x hx, zk, GenLoop.boundary b x hx]⟩
 
 set_option maxHeartbeats 1200000 in
-private theorem cubeLoopMul_homotopic {a b c d : CubeLoop}
+private theorem cubeLoopMul_homotopic {a b c d : zE}
     (ha : GenLoop.Homotopic a b) (hc : GenLoop.Homotopic c d) :
     GenLoop.Homotopic (cubeLoopMul a c) (cubeLoopMul b d) := by
   obtain ⟨A⟩ := ha
@@ -1158,21 +1158,21 @@ private theorem cubeLoopMul_homotopic {a b c d : CubeLoop}
     rw [show A (t, x) = a x from A.prop' t x hx,
       show B (t, x) = c x from B.prop' t x hx]
 
-private def cubeLoopClass (a : CubeLoop) : HomotopyGroup.Pi 3 SphereThree sphereBase := Quotient.mk _ a
+private def qK (a : zE) : HomotopyGroup.Pi 3 SphereThree sphereBase := Quotient.mk _ a
 
-private theorem cubeLoopClass_const : cubeLoopClass GenLoop.const = 1 := rfl
+private theorem zS : qK GenLoop.const = 1 := rfl
 
-private theorem cubeLoopClass_mul (a b : CubeLoop) :
-    cubeLoopClass (cubeLoopMul a b) = cubeLoopClass a * cubeLoopClass b := by
+private theorem cubeLoopClass_mul (a b : zE) :
+    qK (cubeLoopMul a b) = qK a * qK b := by
   let i : Fin 3 := 0
-  have ha : cubeLoopClass (GenLoop.transAt i GenLoop.const a) = cubeLoopClass a := by
-    have h : cubeLoopClass a * cubeLoopClass GenLoop.const =
-        cubeLoopClass (GenLoop.transAt i GenLoop.const a) := HomotopyGroup.mul_spec
-    simpa only [cubeLoopClass_const, mul_one] using h.symm
-  have hb : cubeLoopClass (GenLoop.transAt i b GenLoop.const) = cubeLoopClass b := by
-    have h : cubeLoopClass GenLoop.const * cubeLoopClass b =
-        cubeLoopClass (GenLoop.transAt i b GenLoop.const) := HomotopyGroup.mul_spec
-    simpa only [cubeLoopClass_const, one_mul] using h.symm
+  have ha : qK (GenLoop.transAt i GenLoop.const a) = qK a := by
+    have h : qK a * qK GenLoop.const =
+        qK (GenLoop.transAt i GenLoop.const a) := HomotopyGroup.mul_spec
+    simpa only [zS, mul_one] using h.symm
+  have hb : qK (GenLoop.transAt i b GenLoop.const) = qK b := by
+    have h : qK GenLoop.const * qK b =
+        qK (GenLoop.transAt i b GenLoop.const) := HomotopyGroup.mul_spec
+    simpa only [zS, one_mul] using h.symm
   have h : GenLoop.transAt i b a = cubeLoopMul (GenLoop.transAt i GenLoop.const a)
       (GenLoop.transAt i b GenLoop.const) := by
     apply GenLoop.ext
@@ -1181,29 +1181,29 @@ private theorem cubeLoopClass_mul (a b : CubeLoop) :
       (GenLoop.transAt i b GenLoop.const x)
     simp only [GenLoop.transAt, GenLoop.coe_copy]
     split_ifs
-    · exact (sphereMul_base_left _).symm
+    · exact (zk _).symm
     · exact (sphereMul_base_right _).symm
-  have hm : cubeLoopClass a * cubeLoopClass b = cubeLoopClass (GenLoop.transAt i b a) :=
+  have hm : qK a * qK b = qK (GenLoop.transAt i b a) :=
     HomotopyGroup.mul_spec
   rw [hm, h]
   exact (Quotient.sound (cubeLoopMul_homotopic (Quotient.exact ha) (Quotient.exact hb))).symm
 
-private def cubeLoopFold (s : List CubeLoop) : CubeLoop := s.foldr cubeLoopMul GenLoop.const
+private def zB (s : List zE) : zE := s.foldr cubeLoopMul GenLoop.const
 
-private theorem cubeLoopFold_eq (s : List CubeLoop) (x : I^Fin 3) (y : SphereThree)
+private theorem cubeLoopFold_eq (s : List zE) (x : I^Fin 3) (y : SphereThree)
     (h : ∀ p ∈ s, p x = sphereBase ∨ p x = y)
     (hu : ∀ p ∈ s, ∀ q ∈ s, p x ≠ sphereBase → q x ≠ sphereBase → p = q)
     (hd : s.Nodup) (hy : y ≠ sphereBase → ∃ p ∈ s, p x = y) :
-    cubeLoopFold s x = y := by
+    zB s x = y := by
   induction s with
   | nil =>
     by_contra hne
     obtain ⟨p, hp, _⟩ := hy (Ne.symm hne)
     simp at hp
   | cons a l ih =>
-    change sphereMul (a x) (cubeLoopFold l x) = y
+    change sphereMul (a x) (zB l x) = y
     rcases eq_or_ne (a x) sphereBase with he | he
-    · rw [he, sphereMul_base_left]
+    · rw [he, zk]
       apply ih (fun p hp => h p (List.mem_cons_of_mem _ hp))
         (fun p hp q hq => hu p (List.mem_cons_of_mem _ hp) q (List.mem_cons_of_mem _ hq))
         (List.nodup_cons.mp hd).2
@@ -1218,37 +1218,37 @@ private theorem cubeLoopFold_eq (s : List CubeLoop) (x : I^Fin 3) (y : SphereThr
         by_contra hne
         have heq := hu a (by simp) p (List.mem_cons_of_mem _ hp) he hne
         exact (List.nodup_cons.mp hd).1 (heq ▸ hp)
-      have heq : cubeLoopFold l x = sphereBase := by
-        have aux (m : List CubeLoop) (hm : ∀ p ∈ m, p x = sphereBase) :
-            cubeLoopFold m x = sphereBase := by
+      have heq : zB l x = sphereBase := by
+        have aux (m : List zE) (hm : ∀ p ∈ m, p x = sphereBase) :
+            zB m x = sphereBase := by
           induction m with
           | nil => rfl
           | cons a m ih =>
-            change sphereMul (a x) (cubeLoopFold m x) = sphereBase
-            rw [hm a (by simp), sphereMul_base_left]
+            change sphereMul (a x) (zB m x) = sphereBase
+            rw [hm a (by simp), zk]
             exact ih (fun p hp => hm p (List.mem_cons_of_mem _ hp))
         exact aux l htail
       rw [heq, sphereMul_base_right, hya]
 
-private theorem cubeLoopFold_generated (s : List CubeLoop)
-    (h : ∀ p ∈ s, ∃ z : ℤ, sphereGeneratorClass ^ z = cubeLoopClass p) :
-    ∃ z : ℤ, sphereGeneratorClass ^ z = cubeLoopClass (cubeLoopFold s) := by
+private theorem cubeLoopFold_generated (s : List zE)
+    (h : ∀ p ∈ s, ∃ z : ℤ, qJ ^ z = qK p) :
+    ∃ z : ℤ, qJ ^ z = qK (zB s) := by
   induction s with
-  | nil => exact ⟨0, by rw [zpow_zero]; exact cubeLoopClass_const.symm⟩
+  | nil => exact ⟨0, by rw [zpow_zero]; exact zS.symm⟩
   | cons a l ih =>
     obtain ⟨z, hz⟩ := h a (by simp)
     obtain ⟨w, hw⟩ := ih (fun p hp => h p (List.mem_cons_of_mem _ hp))
     refine ⟨z + w, ?_⟩
-    change _ = cubeLoopClass (cubeLoopMul a (cubeLoopFold l))
+    change _ = qK (cubeLoopMul a (zB l))
     rw [zpow_add, hz, hw, cubeLoopClass_mul]
 
-private theorem exists_smoothCubeCoordinates (f : CubeLoop) :
-    ∃ (g : CenteredCube → CenteredCube) (a : CenteredCube),
+private theorem exists_smoothCubeCoordinates (f : zE) :
+    ∃ (g : qA → qA) (a : qA),
       ContDiff ℝ 1 g ∧
       (∀ x, dist (g x) (cubeCoordinates (f (normalizeCube x))) < 1/8) ∧
       ‖a‖ < 1/8 ∧ ∀ x, g x = a → LinearMap.det (fderiv ℝ g x).toLinearMap ≠ 0 := by
-  let F : C(CenteredCube, CenteredCube) := cubeCoordinates.comp
-    (f.val.comp ⟨normalizeCube, normalizeCube_continuous⟩)
+  let F : C(qA, qA) := cubeCoordinates.comp
+    (f.val.comp ⟨normalizeCube, qs⟩)
   obtain ⟨g, hg, hdist, _⟩ := F.continuous.exists_contDiff_approx 1 (ε := fun _ => 1/8) continuous_const
     (fun _ => by norm_num)
   have hd := regularValues_dense g (hg.differentiable (by norm_num))
@@ -1257,8 +1257,8 @@ private theorem exists_smoothCubeCoordinates (f : CubeLoop) :
   refine ⟨g, a, hg, hdist, ?_, fun x hx hcrit => ha_reg ⟨x, hcrit, hx⟩⟩
   simpa [mem_ball, dist_zero_right] using ha_ball
 
-private theorem compact_avoidance {g : CenteredCube → CenteredCube} (hg : Continuous g)
-    {D O : Set CenteredCube} (hD : IsCompact D) (hO : IsOpen O) {a : CenteredCube}
+private theorem compact_avoidance {g : qA → qA} (hg : Continuous g)
+    {D O : Set qA} (hD : IsCompact D) (hO : IsOpen O) {a : qA}
     (h : D ∩ g ⁻¹' {a} ⊆ O) :
     ∃ r : ℝ, 0 < r ∧ ∀ x ∈ D \ O, r ≤ ‖g x - a‖ := by
   by_cases hne : (D \ O).Nonempty
@@ -1270,16 +1270,16 @@ private theorem compact_avoidance {g : CenteredCube → CenteredCube} (hg : Cont
 
 /- An invertible linear map is joined to a diagonal matrix with entries ±1. -/
 
-private abbrev CubeMatrix := Matrix (Fin 3) (Fin 3) ℝ
+private abbrev qk := Matrix (Fin 3) (Fin 3) ℝ
 
-private theorem matrixPathDiagonal (A : CubeMatrix) (hA : A.det ≠ 0) :
-    ∃ (d : Fin 3 → ℝ) (F : C(I, CubeMatrix)),
+private theorem matrixPathDiagonal (A : qk) (hA : A.det ≠ 0) :
+    ∃ (d : Fin 3 → ℝ) (F : C(I, qk)),
       (∀ i, d i = 1 ∨ d i = -1) ∧ F 0 = A ∧ F 1 = Matrix.diagonal d ∧ ∀ s, (F s).det ≠ 0 := by
   classical
   apply Matrix.diagonal_transvection_induction_of_det_ne_zero _ A hA
   · intro D hD
     let d (i : Fin 3) : ℝ := if 0 < D i then 1 else -1
-    let F : C(I, CubeMatrix) := ⟨fun s => Matrix.diagonal fun i => (1 - s.val) * D i + s.val * d i, by
+    let F : C(I, qk) := ⟨fun s => Matrix.diagonal fun i => (1 - s.val) * D i + s.val * d i, by
       apply continuous_pi
       intro i
       apply continuous_pi
@@ -1320,7 +1320,7 @@ private theorem matrixPathDiagonal (A : CubeMatrix) (hA : A.det ≠ 0) :
           linarith [lt_of_le_of_ne hs (Ne.symm he)]
   · intro t
     let T (s : I) : Matrix.TransvectionStruct (Fin 3) ℝ := { t with c := (1 - s.val) * t.c }
-    let F : C(I, CubeMatrix) := ⟨fun s => (T s).toMatrix, by
+    let F : C(I, qk) := ⟨fun s => (T s).toMatrix, by
       apply continuous_pi
       intro i
       apply continuous_pi
@@ -1341,7 +1341,7 @@ private theorem matrixPathDiagonal (A : CubeMatrix) (hA : A.det ≠ 0) :
   · intro A B _ _ hA hB
     obtain ⟨d, F, hd, hF₀, hF₁, hF⟩ := hA
     obtain ⟨e, G, he, hG₀, hG₁, hG⟩ := hB
-    let H : C(I, CubeMatrix) := ⟨fun s => F s * G s, by
+    let H : C(I, qk) := ⟨fun s => F s * G s, by
       apply continuous_pi
       intro i
       apply continuous_pi
@@ -1360,42 +1360,42 @@ private theorem matrixPathDiagonal (A : CubeMatrix) (hA : A.det ≠ 0) :
       rw [Matrix.det_mul]
       exact mul_ne_zero (hF s) (hG s)
 
-private theorem matrixMulVec_continuous : Continuous (fun p : CubeMatrix × CenteredCube => p.1.mulVec p.2) := by
+private theorem zO : Continuous (fun p : qk × qA => p.1.mulVec p.2) := by
   apply continuous_pi
   intro i
-  change Continuous (fun p : CubeMatrix × CenteredCube => ∑ j, p.1 i j * p.2 j)
+  change Continuous (fun p : qk × qA => ∑ j, p.1 i j * p.2 j)
   apply continuous_finset_sum
   intro j _
-  have h₁ : Continuous (fun p : CubeMatrix × CenteredCube => p.1 i j) :=
+  have h₁ : Continuous (fun p : qk × qA => p.1 i j) :=
     (continuous_apply j).comp ((continuous_apply i).comp continuous_fst)
-  have h₂ : Continuous (fun p : CubeMatrix × CenteredCube => p.2 j) :=
+  have h₂ : Continuous (fun p : qk × qA => p.2 j) :=
     (continuous_apply j).comp continuous_snd
   exact h₁.mul h₂
 
-private theorem matrixMulVec_ne_zero {A : CubeMatrix} (hA : A.det ≠ 0)
-    {x : CenteredCube} (hx : x ≠ 0) : A.mulVec x ≠ 0 := by
+private theorem matrixMulVec_ne_zero {A : qk} (hA : A.det ≠ 0)
+    {x : qA} (hx : x ≠ 0) : A.mulVec x ≠ 0 := by
   intro he
   apply hx
   have h := congrArg (Matrix.mulVec A⁻¹) he
   rwa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hA),
     Matrix.one_mulVec, Matrix.mulVec_zero] at h
 
-private theorem continuousFamily_lowerBound (F : C(I, CubeMatrix)) (hF : ∀ s, (F s).det ≠ 0) :
+private theorem continuousFamily_lowerBound (F : C(I, qk)) (hF : ∀ s, (F s).det ≠ 0) :
     ∃ c : ℝ, 0 < c ∧ ∀ s x, c * ‖x‖ ≤ ‖(F s).mulVec x‖ := by
-  let U := (univ : Set I) ×ˢ sphere (0 : CenteredCube) 1
-  let φ (p : I × CenteredCube) := ‖(F p.1).mulVec p.2‖
+  let U := (univ : Set I) ×ˢ sphere (0 : qA) 1
+  let φ (p : I × qA) := ‖(F p.1).mulVec p.2‖
   have hU : IsCompact U := isCompact_univ.prod (isCompact_sphere _ _)
   have hU' : U.Nonempty := ⟨(0, fun _ => 1), trivial, by
     change ‖(fun _ : Fin 3 => (1 : ℝ)) - 0‖ = 1
     rw [sub_zero]
     exact le_antisymm (by
-      have h : (fun _ : Fin 3 => (1 : ℝ)) ∈ closedBall (0 : CenteredCube) 1 := by
+      have h : (fun _ : Fin 3 => (1 : ℝ)) ∈ closedBall (0 : qA) 1 := by
         rw [closedBall_pi _ zero_le_one]
         intro _ _
         norm_num [mem_closedBall, Real.dist_eq]
       simpa [mem_closedBall, dist_zero_right] using h)
       (by simpa using norm_le_pi_norm (fun _ : Fin 3 => (1 : ℝ)) 0)⟩
-  have hφ : Continuous φ := (matrixMulVec_continuous.comp
+  have hφ : Continuous φ := (zO.comp
     ((F.continuous.comp continuous_fst).prodMk continuous_snd)).norm
   obtain ⟨u, hu, hmin⟩ := hU.exists_isMinOn hU' hφ.continuousOn
   have hu' : ‖u.2‖ = 1 := by simpa [mem_sphere, dist_zero_right] using hu.2
@@ -1416,33 +1416,33 @@ private theorem continuousFamily_lowerBound (F : C(I, CubeMatrix)) (hF : ∀ s, 
     ← div_eq_inv_mul] at h
   exact (le_div_iff₀ hpos).mp h
 
-private noncomputable def affineCubeLoop (A : CubeMatrix) (p : CenteredCube) (r : ℝ)
-    (hr : 0 < r) (hb : ∀ x ∈ Cube.boundary (Fin 3), r ≤ ‖A.mulVec (centerCube x - p)‖) : CubeLoop :=
-  ⟨⟨fun x => cubeChart (r⁻¹ • A.mulVec (centerCube x - p)), cubeChart.continuous.comp
-    ((continuous_const (y := r⁻¹)).smul (matrixMulVec_continuous.comp
-      (continuous_const.prodMk (centerCube_continuous.sub continuous_const))))⟩,
-    fun x hx => cubeChart_smul_of_le hr (hb x hx)⟩
+private noncomputable def affineCubeLoop (A : qk) (p : qA) (r : ℝ)
+    (hr : 0 < r) (hb : ∀ x ∈ Cube.boundary (Fin 3), r ≤ ‖A.mulVec (qC x - p)‖) : zE :=
+  ⟨⟨fun x => cubeChart (r⁻¹ • A.mulVec (qC x - p)), cubeChart.continuous.comp
+    ((continuous_const (y := r⁻¹)).smul (zO.comp
+      (continuous_const.prodMk (qU.sub continuous_const))))⟩,
+    fun x hx => qM hr (hb x hx)⟩
 
-private theorem affineCubeLoop_homotopic (F : C(I, CubeMatrix)) (p : C(I, CenteredCube)) (r : C(I, ℝ))
+private theorem affineCubeLoop_homotopic (F : C(I, qk)) (p : C(I, qA)) (r : C(I, ℝ))
     (hr : ∀ t, 0 < r t)
-    (hb : ∀ t x, x ∈ Cube.boundary (Fin 3) → r t ≤ ‖(F t).mulVec (centerCube x - p t)‖) :
+    (hb : ∀ t x, x ∈ Cube.boundary (Fin 3) → r t ≤ ‖(F t).mulVec (qC x - p t)‖) :
     GenLoop.Homotopic (affineCubeLoop (F 0) (p 0) (r 0) (hr 0) (hb 0))
       (affineCubeLoop (F 1) (p 1) (r 1) (hr 1) (hb 1)) := by
   refine ⟨{
-    toFun := fun q => cubeChart ((r q.1)⁻¹ • (F q.1).mulVec (centerCube q.2 - p q.1))
+    toFun := fun q => cubeChart ((r q.1)⁻¹ • (F q.1).mulVec (qC q.2 - p q.1))
     continuous_toFun := cubeChart.continuous.comp
       (((r.continuous.comp continuous_fst).inv₀ (fun q => (hr q.1).ne')).smul
-        (matrixMulVec_continuous.comp ((F.continuous.comp continuous_fst).prodMk
-          ((centerCube_continuous.comp continuous_snd).sub (p.continuous.comp continuous_fst)))))
+        (zO.comp ((F.continuous.comp continuous_fst).prodMk
+          ((qU.comp continuous_snd).sub (p.continuous.comp continuous_fst)))))
     map_zero_left := fun _ => rfl
     map_one_left := fun _ => rfl
-    prop' := fun t x hx => (cubeChart_smul_of_le (hr t) (hb t x hx)).trans
-      (cubeChart_smul_of_le (hr 0) (hb 0 x hx)).symm }⟩
+    prop' := fun t x hx => (qM (hr t) (hb t x hx)).trans
+      (qM (hr 0) (hb 0 x hx)).symm }⟩
 
-private theorem affineCubeLoop_change_radius (A : CubeMatrix) (p : CenteredCube)
+private theorem zu (A : qk) (p : qA)
     {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
-    (hbr : ∀ x ∈ Cube.boundary (Fin 3), r ≤ ‖A.mulVec (centerCube x - p)‖)
-    (hbs : ∀ x ∈ Cube.boundary (Fin 3), s ≤ ‖A.mulVec (centerCube x - p)‖) :
+    (hbr : ∀ x ∈ Cube.boundary (Fin 3), r ≤ ‖A.mulVec (qC x - p)‖)
+    (hbs : ∀ x ∈ Cube.boundary (Fin 3), s ≤ ‖A.mulVec (qC x - p)‖) :
     GenLoop.Homotopic (affineCubeLoop A p r hr hbr) (affineCubeLoop A p s hs hbs) := by
   let R : C(I, ℝ) := ⟨fun t => (1 - t.val) * r + t.val * s, by fun_prop⟩
   have h₀ : R 0 = r := by change (1 - (0 : ℝ)) * r + 0 * s = r; ring
@@ -1456,7 +1456,7 @@ private theorem affineCubeLoop_change_radius (A : CubeMatrix) (p : CenteredCube)
     · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr h') hr.le)
         (mul_pos (lt_of_le_of_ne h (Ne.symm he)) hs)
   have hb (t : I) (x : I^Fin 3) (hx : x ∈ Cube.boundary (Fin 3)) :
-      R t ≤ ‖A.mulVec (centerCube x - p)‖ := by
+      R t ≤ ‖A.mulVec (qC x - p)‖ := by
     change (1 - t.val) * r + t.val * s ≤ _
     have h₁ := mul_le_mul_of_nonneg_left (hbr x hx) (sub_nonneg.mpr t.property.2)
     have h₂ := mul_le_mul_of_nonneg_left (hbs x hx) t.property.1
@@ -1464,15 +1464,15 @@ private theorem affineCubeLoop_change_radius (A : CubeMatrix) (p : CenteredCube)
   have H := affineCubeLoop_homotopic (ContinuousMap.const _ A) (ContinuousMap.const _ p) R hp hb
   change GenLoop.Homotopic (affineCubeLoop A p (R 0) _ _) (affineCubeLoop A p (R 1) _ _) at H
   convert H using 1 <;> apply GenLoop.ext <;> intro x
-  · change cubeChart (r⁻¹ • A.mulVec (centerCube x - p)) =
-      cubeChart ((R 0)⁻¹ • A.mulVec (centerCube x - p))
+  · change cubeChart (r⁻¹ • A.mulVec (qC x - p)) =
+      cubeChart ((R 0)⁻¹ • A.mulVec (qC x - p))
     rw [h₀]
-  · change cubeChart (s⁻¹ • A.mulVec (centerCube x - p)) =
-      cubeChart ((R 1)⁻¹ • A.mulVec (centerCube x - p))
+  · change cubeChart (s⁻¹ • A.mulVec (qC x - p)) =
+      cubeChart ((R 1)⁻¹ • A.mulVec (qC x - p))
     rw [h₁]
 
 private theorem signedDiagonal_norm {d : Fin 3 → ℝ} (hd : ∀ i, d i = 1 ∨ d i = -1)
-    (x : CenteredCube) : ‖(Matrix.diagonal d).mulVec x‖ = ‖x‖ := by
+    (x : qA) : ‖(Matrix.diagonal d).mulVec x‖ = ‖x‖ := by
   have h (i : Fin 3) : ‖((Matrix.diagonal d).mulVec x) i‖₊ = ‖x i‖₊ := by
     rw [Matrix.mulVec_diagonal]
     change ‖d i * x i‖₊ = ‖x i‖₊
@@ -1480,7 +1480,7 @@ private theorem signedDiagonal_norm {d : Fin 3 → ℝ} (hd : ∀ i, d i = 1 ∨
   simp only [Pi.norm_def, h]
 
 private theorem reflectCubeLoop_generated (S : Finset (Fin 3)) :
-    ∃ (f : CubeLoop) (z : ℤ), sphereGeneratorClass ^ z = cubeLoopClass f ∧
+    ∃ (f : zE) (z : ℤ), qJ ^ z = qK f ∧
       ∀ x : I^Fin 3, f x = cubeToSphere (fun i => if i ∈ S then unitInterval.symm (x i) else x i) := by
   classical
   induction S using Finset.induction_on with
@@ -1500,25 +1500,25 @@ private theorem reflectCubeLoop_generated (S : Finset (Fin 3)) :
       · simp [hj, Finset.mem_insert]
 
 private theorem signedDiagonal_generated {d : Fin 3 → ℝ} (hd : ∀ i, d i = 1 ∨ d i = -1) :
-    ∃ z : ℤ, sphereGeneratorClass ^ z = cubeLoopClass
+    ∃ z : ℤ, qJ ^ z = qK
       (affineCubeLoop (Matrix.diagonal d) 0 1 zero_lt_one (fun x hx => by
-        rw [sub_zero, signedDiagonal_norm hd, centerCube_norm_eq hx])) := by
+        rw [sub_zero, signedDiagonal_norm hd, qj hx])) := by
   classical
   let S := Finset.univ.filter fun i => d i = -1
   obtain ⟨f, z, hz, hf⟩ := reflectCubeLoop_generated S
-  refine ⟨z, hz.trans (congrArg cubeLoopClass ?_)⟩
+  refine ⟨z, hz.trans (congrArg qK ?_)⟩
   apply GenLoop.ext
   intro x
   rw [hf]
   change cubeToSphere (fun i => if i ∈ S then unitInterval.symm (x i) else x i) =
-    cubeChart ((1 : ℝ)⁻¹ • (Matrix.diagonal d).mulVec (centerCube x - 0))
+    cubeChart ((1 : ℝ)⁻¹ • (Matrix.diagonal d).mulVec (qC x - 0))
   rw [inv_one, one_smul, sub_zero, ← cubeChart_centerCube]
   apply congrArg cubeChart
   funext i
   rw [Matrix.mulVec_diagonal]
   rcases hd i with hi | hi
   · have hn : i ∉ S := by norm_num [S, hi]
-    simp [centerCube, hn, hi]
+    simp [qC, hn, hi]
   · have hm : i ∈ S := by simp [S, hi]
     change 2 * ((if i ∈ S then unitInterval.symm (x i) else x i) : I).val - 1 =
       d i * (2 * (x i : ℝ) - 1)
@@ -1526,20 +1526,20 @@ private theorem signedDiagonal_generated {d : Fin 3 → ℝ} (hd : ∀ i, d i = 
     change 2 * (1 - (x i : ℝ)) - 1 = _
     ring
 
-private theorem affineCubeLoop_generated {A : CubeMatrix} (hA : A.det ≠ 0)
-    {p : CenteredCube} (hp : ‖p‖ < 1) {r : ℝ} (hr : 0 < r)
-    (hb : ∀ x ∈ Cube.boundary (Fin 3), r ≤ ‖A.mulVec (centerCube x - p)‖) :
-    ∃ z : ℤ, sphereGeneratorClass ^ z = cubeLoopClass (affineCubeLoop A p r hr hb) := by
+private theorem affineCubeLoop_generated {A : qk} (hA : A.det ≠ 0)
+    {p : qA} (hp : ‖p‖ < 1) {r : ℝ} (hr : 0 < r)
+    (hb : ∀ x ∈ Cube.boundary (Fin 3), r ≤ ‖A.mulVec (qC x - p)‖) :
+    ∃ z : ℤ, qJ ^ z = qK (affineCubeLoop A p r hr hb) := by
   obtain ⟨d, F, hd, hF₀, hF₁, hF⟩ := matrixPathDiagonal A hA
   obtain ⟨c, hc, hcl⟩ := continuousFamily_lowerBound F hF
   let R := min 1 (c * (1 - ‖p‖))
   have hR : 0 < R := lt_min zero_lt_one (mul_pos hc (sub_pos.mpr hp))
-  let P : C(I, CenteredCube) := ⟨fun t => (1 - t.val) • p,
+  let P : C(I, qA) := ⟨fun t => (1 - t.val) • p,
     (continuous_const.sub continuous_subtype_val).smul continuous_const⟩
   have hP₀ : P 0 = p := by change (1 - (0 : ℝ)) • p = p; simp
   have hP₁ : P 1 = 0 := by change (1 - (1 : ℝ)) • p = 0; simp
   have hbr (t : I) (x : I^Fin 3) (hx : x ∈ Cube.boundary (Fin 3)) :
-      R ≤ ‖(F t).mulVec (centerCube x - P t)‖ := by
+      R ≤ ‖(F t).mulVec (qC x - P t)‖ := by
     apply (min_le_right _ _).trans
     apply le_trans _ (hcl t _)
     apply mul_le_mul_of_nonneg_left _ hc.le
@@ -1547,33 +1547,33 @@ private theorem affineCubeLoop_generated {A : CubeMatrix} (hA : A.det ≠ 0)
       change ‖(1 - t.val) • p‖ ≤ ‖p‖
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr t.property.2)]
       exact mul_le_of_le_one_left (norm_nonneg p) (by linarith [t.property.1])
-    have hl := norm_sub_norm_le (centerCube x) (P t)
-    rw [centerCube_norm_eq hx] at hl
+    have hl := norm_sub_norm_le (qC x) (P t)
+    rw [qj hx] at hl
     linarith
-  have Hb₀ : ∀ x ∈ Cube.boundary (Fin 3), R ≤ ‖A.mulVec (centerCube x - p)‖ := by
+  have Hb₀ : ∀ x ∈ Cube.boundary (Fin 3), R ≤ ‖A.mulVec (qC x - p)‖ := by
     simpa only [hF₀, hP₀] using hbr 0
   have Hb₁ (s : ℝ) (hs : s ≤ 1) (x : I^Fin 3) (hx : x ∈ Cube.boundary (Fin 3)) :
-      s ≤ ‖(Matrix.diagonal d).mulVec (centerCube x - 0)‖ := by
-    rwa [sub_zero, signedDiagonal_norm hd, centerCube_norm_eq hx]
+      s ≤ ‖(Matrix.diagonal d).mulVec (qC x - 0)‖ := by
+    rwa [sub_zero, signedDiagonal_norm hd, qj hx]
   have H := affineCubeLoop_homotopic F P (ContinuousMap.const _ R) (fun _ => hR) hbr
   have hmid : GenLoop.Homotopic (affineCubeLoop A p R hR Hb₀)
       (affineCubeLoop (Matrix.diagonal d) 0 R hR (Hb₁ R (min_le_left _ _))) := by
     convert H using 1 <;> apply GenLoop.ext <;> intro x
-    · change cubeChart (R⁻¹ • A.mulVec (centerCube x - p)) =
-        cubeChart (R⁻¹ • (F 0).mulVec (centerCube x - P 0))
+    · change cubeChart (R⁻¹ • A.mulVec (qC x - p)) =
+        cubeChart (R⁻¹ • (F 0).mulVec (qC x - P 0))
       rw [hF₀, hP₀]
-    · change cubeChart (R⁻¹ • (Matrix.diagonal d).mulVec (centerCube x - 0)) =
-        cubeChart (R⁻¹ • (F 1).mulVec (centerCube x - P 1))
+    · change cubeChart (R⁻¹ • (Matrix.diagonal d).mulVec (qC x - 0)) =
+        cubeChart (R⁻¹ • (F 1).mulVec (qC x - P 1))
       rw [hF₁, hP₁]
-  have h := (affineCubeLoop_change_radius A p hr hR hb Hb₀).trans <| hmid.trans <|
-    affineCubeLoop_change_radius (Matrix.diagonal d) 0 hR zero_lt_one
+  have h := (zu A p hr hR hb Hb₀).trans <| hmid.trans <|
+    zu (Matrix.diagonal d) 0 hR zero_lt_one
       (Hb₁ R (min_le_left _ _)) (Hb₁ 1 le_rfl)
   obtain ⟨z, hz⟩ := signedDiagonal_generated hd
   exact ⟨z, hz.trans (Quotient.sound h).symm⟩
 
-private theorem regularLinearization {g : CenteredCube → CenteredCube} {p : CenteredCube}
+private theorem regularLinearization {g : qA → qA} {p : qA}
     (hg : ContDiff ℝ 1 g) (hreg : LinearMap.det (fderiv ℝ g p).toLinearMap ≠ 0) :
-    ∃ (A : CubeMatrix) (c δ : ℝ), A.det ≠ 0 ∧ 0 < c ∧ 0 < δ ∧
+    ∃ (A : qk) (c δ : ℝ), A.det ≠ 0 ∧ 0 < c ∧ 0 < δ ∧
       (∀ x, 2 * c * ‖x‖ ≤ ‖A.mulVec x‖) ∧
       ∀ x ∈ ball p δ, ‖g x - g p - A.mulVec (x - p)‖ ≤ c * ‖x - p‖ := by
   let A := LinearMap.toMatrix' (fderiv ℝ g p).toLinearMap
@@ -1582,7 +1582,7 @@ private theorem regularLinearization {g : CenteredCube → CenteredCube} {p : Ce
   have hc' : 0 < c/2 := by linarith
   have hdiff := (hg.differentiable (by norm_num) p).hasFDerivAt.isLittleO.bound hc'
   obtain ⟨δ, hδ, hδ'⟩ := Metric.mem_nhds_iff.mp hdiff
-  have hAe (x : CenteredCube) : A.mulVec x = fderiv ℝ g p x := by
+  have hAe (x : qA) : A.mulVec x = fderiv ℝ g p x := by
     rw [← Matrix.toLin'_apply]
     change LinearMap.toMatrix'.symm (LinearMap.toMatrix' (fderiv ℝ g p).toLinearMap) x = _
     rw [LinearEquiv.symm_apply_apply]
@@ -1593,44 +1593,44 @@ private theorem regularLinearization {g : CenteredCube → CenteredCube} {p : Ce
   · rw [hAe]
     exact hδ' hx
 
-local instance (x p : CenteredCube) (r : ℝ) : Decidable (x ∈ ball p r) :=
+local instance (x p : qA) (r : ℝ) : Decidable (x ∈ ball p r) :=
   inferInstanceAs (Decidable (dist x p < r))
 
 /- Linearize the map near one preimage of the regular value. -/
 
-private theorem regularBubble {g : CenteredCube → CenteredCube} (hg : Continuous g)
-    {a p : CenteredCube} (hp : g p = a) {A : CubeMatrix} (hA : A.det ≠ 0)
+private theorem regularBubble {g : qA → qA} (hg : Continuous g)
+    {a p : qA} (hp : g p = a) {A : qk} (hA : A.det ≠ 0)
     {c δ r : ℝ} (hc : 0 < c) (hδ : 0 < δ) (hr : 0 < r)
     (hpi : ‖p‖ < 1) (hrδ : r ≤ c * (δ / 2)) (hrp : r ≤ c * (1 - ‖p‖))
     (hbound : ∀ x, 2 * c * ‖x‖ ≤ ‖A.mulVec x‖)
     (happrox : ∀ x ∈ ball p δ, ‖g x - g p - A.mulVec (x - p)‖ ≤ c * ‖x - p‖) :
-    ∃ b : CubeLoop, (∃ z : ℤ, sphereGeneratorClass ^ z = cubeLoopClass b) ∧
-      ∀ x : I^Fin 3, b x = if centerCube x ∈ ball p (δ / 2) then
-        cubeChart (r⁻¹ • (g (centerCube x) - a)) else sphereBase := by
-  let L (x : CenteredCube) := A.mulVec (x - p)
-  let χ (x : CenteredCube) := max 0 (min 1 (2 - 2 * ‖x - p‖ / δ))
-  let V (s : I) (x : CenteredCube) := ((1 - s.val) * χ x) • (g x - a - L x)
-  let W (s : I) (x : CenteredCube) := L x + V s x
-  have hL : Continuous L := matrixMulVec_continuous.comp
+    ∃ b : zE, (∃ z : ℤ, qJ ^ z = qK b) ∧
+      ∀ x : I^Fin 3, b x = if qC x ∈ ball p (δ / 2) then
+        cubeChart (r⁻¹ • (g (qC x) - a)) else sphereBase := by
+  let L (x : qA) := A.mulVec (x - p)
+  let χ (x : qA) := max 0 (min 1 (2 - 2 * ‖x - p‖ / δ))
+  let V (s : I) (x : qA) := ((1 - s.val) * χ x) • (g x - a - L x)
+  let W (s : I) (x : qA) := L x + V s x
+  have hL : Continuous L := zO.comp
     (continuous_const.prodMk (continuous_id.sub continuous_const))
   have hχ : Continuous χ := continuous_const.max (continuous_const.min
     (continuous_const.sub ((continuous_const.mul (continuous_id.sub continuous_const).norm).div_const _)))
-  have hV : Continuous (fun q : I × CenteredCube => V q.1 q.2) :=
+  have hV : Continuous (fun q : I × qA => V q.1 q.2) :=
     (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
       (hχ.comp continuous_snd)).smul (((hg.sub continuous_const).sub hL).comp continuous_snd))
-  have hχlo (x : CenteredCube) : 0 ≤ χ x := le_max_left _ _
-  have hχhi (x : CenteredCube) : χ x ≤ 1 := max_le zero_le_one (min_le_left _ _)
-  have hχzero (x : CenteredCube) (hx : δ ≤ ‖x - p‖) : χ x = 0 := by
+  have hχlo (x : qA) : 0 ≤ χ x := le_max_left _ _
+  have hχhi (x : qA) : χ x ≤ 1 := max_le zero_le_one (min_le_left _ _)
+  have hχzero (x : qA) (hx : δ ≤ ‖x - p‖) : χ x = 0 := by
     change max 0 (min 1 (2 - 2 * ‖x - p‖ / δ)) = 0
     apply max_eq_left
     apply (min_le_right _ _).trans
     have h : (2 : ℝ) ≤ 2 * ‖x - p‖ / δ := (le_div_iff₀ hδ).mpr (by linarith)
     linarith
-  have hχone (x : CenteredCube) (hx : ‖x - p‖ < δ/2) : χ x = 1 := by
+  have hχone (x : qA) (hx : ‖x - p‖ < δ/2) : χ x = 1 := by
     change max 0 (min 1 (2 - 2 * ‖x - p‖ / δ)) = 1
     have h : 2 * ‖x - p‖ / δ ≤ 1 := (div_le_iff₀ hδ).mpr (by linarith)
     rw [min_eq_left (by linarith), max_eq_right (by norm_num : (0 : ℝ) ≤ 1)]
-  have hlow (s : I) (x : CenteredCube) : c * ‖x - p‖ ≤ ‖W s x‖ := by
+  have hlow (s : I) (x : qA) : c * ‖x - p‖ ≤ ‖W s x‖ := by
     have hlo : 0 ≤ (1 - s.val) * χ x := mul_nonneg (sub_nonneg.mpr s.property.2) (hχlo x)
     have hhi : (1 - s.val) * χ x ≤ 1 :=
       mul_le_one₀ (by linarith [s.property.1]) (hχlo x) (hχhi x)
@@ -1648,41 +1648,41 @@ private theorem regularBubble {g : CenteredCube → CenteredCube} (hg : Continuo
     have h := hbound (x - p)
     change 2 * c * ‖x - p‖ ≤ ‖L x‖ at h
     linarith
-  have bnd (x : I^Fin 3) (hx : x ∈ Cube.boundary (Fin 3)) : 1 - ‖p‖ ≤ ‖centerCube x - p‖ := by
-    simpa only [centerCube_norm_eq hx] using norm_sub_norm_le (centerCube x) p
-  let T : C(I × (I^Fin 3), SphereThree) := ⟨fun q => cubeChart (r⁻¹ • W q.1 (centerCube q.2)),
+  have bnd (x : I^Fin 3) (hx : x ∈ Cube.boundary (Fin 3)) : 1 - ‖p‖ ≤ ‖qC x - p‖ := by
+    simpa only [qj hx] using norm_sub_norm_le (qC x) p
+  let T : C(I × (I^Fin 3), SphereThree) := ⟨fun q => cubeChart (r⁻¹ • W q.1 (qC q.2)),
     cubeChart.continuous.comp ((continuous_const (y := r⁻¹)).smul
       ((hL.comp continuous_snd).add hV |>.comp (continuous_fst.prodMk
-        (centerCube_continuous.comp continuous_snd))))⟩
+        (qU.comp continuous_snd))))⟩
   have hTb (s : I) (x : I^Fin 3) (hx : x ∈ Cube.boundary (Fin 3)) : T (s, x) = sphereBase :=
-    cubeChart_smul_of_le hr (hrp.trans ((mul_le_mul_of_nonneg_left (bnd x hx) hc.le).trans (hlow s _)))
-  let b : CubeLoop := ⟨T.curry 0, hTb 0⟩
-  have hb₁ (x : I^Fin 3) (hx : x ∈ Cube.boundary (Fin 3)) : r ≤ ‖L (centerCube x)‖ := by
-    have h := hbound (centerCube x - p)
+    qM hr (hrp.trans ((mul_le_mul_of_nonneg_left (bnd x hx) hc.le).trans (hlow s _)))
+  let b : zE := ⟨T.curry 0, hTb 0⟩
+  have hb₁ (x : I^Fin 3) (hx : x ∈ Cube.boundary (Fin 3)) : r ≤ ‖L (qC x)‖ := by
+    have h := hbound (qC x - p)
     have h' := mul_le_mul_of_nonneg_left (bnd x hx) hc.le
-    have h'' := mul_nonneg hc.le (norm_nonneg (centerCube x - p))
-    change 2 * c * ‖centerCube x - p‖ ≤ ‖L (centerCube x)‖ at h
+    have h'' := mul_nonneg hc.le (norm_nonneg (qC x - p))
+    change 2 * c * ‖qC x - p‖ ≤ ‖L (qC x)‖ at h
     linarith
   have H : GenLoop.Homotopic b (affineCubeLoop A p r hr hb₁) := ⟨{
     toFun := T
     continuous_toFun := T.continuous
     map_zero_left := fun _ => rfl
     map_one_left := fun x => by
-      change cubeChart (r⁻¹ • (L (centerCube x) + ((1 - (1 : ℝ)) * χ (centerCube x)) • _)) =
-        cubeChart (r⁻¹ • L (centerCube x))
+      change cubeChart (r⁻¹ • (L (qC x) + ((1 - (1 : ℝ)) * χ (qC x)) • _)) =
+        cubeChart (r⁻¹ • L (qC x))
       simp
     prop' := fun t x hx => (hTb t x hx).trans (hTb 0 x hx).symm }⟩
   obtain ⟨z, hz⟩ := affineCubeLoop_generated hA hpi hr hb₁
   refine ⟨b, ⟨z, hz.trans (Quotient.sound H).symm⟩, fun x => ?_⟩
-  change cubeChart (r⁻¹ • W 0 (centerCube x)) = _
+  change cubeChart (r⁻¹ • W 0 (qC x)) = _
   split_ifs with h
-  · have hh := hχone (centerCube x) (by simpa [mem_ball, dist_eq_norm] using h)
-    change cubeChart (r⁻¹ • (L (centerCube x) + ((1 - (0 : ℝ)) * χ (centerCube x)) • _)) = _
+  · have hh := hχone (qC x) (by simpa [mem_ball, dist_eq_norm] using h)
+    change cubeChart (r⁻¹ • (L (qC x) + ((1 - (0 : ℝ)) * χ (qC x)) • _)) = _
     rw [hh]
     simp only [sub_zero, mul_one, one_smul]
-    rw [show L (centerCube x) + (g (centerCube x) - a - L (centerCube x)) =
-      g (centerCube x) - a by abel]
-  · apply cubeChart_smul_of_le hr
+    rw [show L (qC x) + (g (qC x) - a - L (qC x)) =
+      g (qC x) - a by abel]
+  · apply qM hr
     apply hrδ.trans
     apply le_trans _ (hlow 0 _)
     exact mul_le_mul_of_nonneg_left (by simpa [mem_ball, dist_eq_norm, not_lt] using h) hc.le
@@ -1707,57 +1707,57 @@ private theorem positive_common_bound {T : Type*} [Finite T] (f : T → ℝ)
 
 set_option maxHeartbeats 1200000 in
 private theorem cubeSpherePiThree : ∀ g : HomotopyGroup.Pi 3 SphereThree sphereBase,
-    ∃ z : ℤ, sphereGeneratorClass ^ z = g := by
+    ∃ z : ℤ, qJ ^ z = g := by
   classical
   intro h
   obtain ⟨f, rfl⟩ := Quotient.exists_rep h
   obtain ⟨g, a, hg, happrox, ha, hreg⟩ := exists_smoothCubeCoordinates f
-  let d (x : CenteredCube) := cubeDepth (f (normalizeCube x))
+  let d (x : qA) := cubeDepth (f (normalizeCube x))
   have hd : Continuous d := cubeDepth.continuous.comp
-    (f.val.continuous.comp normalizeCube_continuous)
-  let D : Set CenteredCube := closedBall 0 1 ∩ d ⁻¹' Ici (1/4)
-  let P : Set CenteredCube := D ∩ g ⁻¹' {a}
-  let O : Set CenteredCube := ball 0 1 ∩ d ⁻¹' Ioi (1/4)
-  have hD : IsCompact D := (isCompact_closedBall (0 : CenteredCube) 1).inter_right
+    (f.val.continuous.comp qs)
+  let D : Set qA := closedBall 0 1 ∩ d ⁻¹' Ici (1/4)
+  let P : Set qA := D ∩ g ⁻¹' {a}
+  let O : Set qA := ball 0 1 ∩ d ⁻¹' Ioi (1/4)
+  have hD : IsCompact D := (isCompact_closedBall (0 : qA) 1).inter_right
     (isClosed_Ici.preimage hd)
   have hO : IsOpen O := isOpen_ball.inter (isOpen_Ioi.preimage hd)
   have hP : P.Finite := finiteRegularFiber hD hg (fun x _ hx => hreg x hx)
   letI : Finite P := hP
   have hpa (p : P) : g p = a := p.property.2
-  have hpO (p : P) : (p : CenteredCube) ∈ O := by
+  have hpO (p : P) : (p : qA) ∈ O := by
     have hp := p.property.1
     have hpD : 1/4 ≤ d p := hp.2
-    have hpn : ‖(p : CenteredCube)‖ ≤ 1 := by
-      have hpb : (p : CenteredCube) ∈ closedBall 0 1 := hp.1
+    have hpn : ‖(p : qA)‖ ≤ 1 := by
+      have hpb : (p : qA) ∈ closedBall 0 1 := hp.1
       simpa [mem_closedBall, dist_zero_right] using hpb
     have hnb : normalizeCube p ∉ Cube.boundary (Fin 3) := by
       intro hb
       change 1/4 ≤ cubeDepth (f (normalizeCube p)) at hpD
-      rw [GenLoop.boundary f _ hb, cubeDepth_base] at hpD
+      rw [GenLoop.boundary f _ hb, zC] at hpD
       norm_num at hpD
     have hinner := centerCube_mem_ball ⟨normalizeCube p, hnb⟩
-    change centerCube (normalizeCube p) ∈ ball 0 1 at hinner
-    rw [centerCube_normalizeCube hpn] at hinner
+    change qC (normalizeCube p) ∈ ball 0 1 at hinner
+    rw [qZ hpn] at hinner
     refine ⟨hinner, lt_of_le_of_ne hpD ?_⟩
     intro he
     obtain ⟨u, hu⟩ := Quot.exists_rep (f (normalizeCube p))
     change cubeToSphere u = f (normalizeCube p) at hu
-    have hcoord : cubeCoordinates (f (normalizeCube p)) = centerCube u := by
+    have hcoord : cubeCoordinates (f (normalizeCube p)) = qC u := by
       rw [← hu]
-      apply cubeCoordinates_apply
+      apply qa
       simpa only [hu] using hpD
-    have hn : ‖centerCube u‖ = 3/4 := by
+    have hn : ‖qC u‖ = 3/4 := by
       change 1/4 = cubeDepth (f (normalizeCube p)) at he
       rw [← hu] at he
-      change 1/4 = 1 - ‖centerCube u‖ at he
+      change 1/4 = 1 - ‖qC u‖ at he
       linarith
     have H := happrox p
     rw [hpa p, hcoord, dist_eq_norm] at H
-    have H' := norm_sub_norm_le (centerCube u) a
+    have H' := norm_sub_norm_le (qC u) a
     rw [norm_sub_rev, hn] at H'
     linarith
   let sep (pq : P × P) := if pq.1 = pq.2 then (1 : ℝ)
-    else dist (pq.1 : CenteredCube) (pq.2 : CenteredCube)
+    else dist (pq.1 : qA) (pq.2 : qA)
   obtain ⟨ε, hε, hsep⟩ := positive_common_bound sep (by
     intro pq
     dsimp [sep]
@@ -1768,19 +1768,19 @@ private theorem cubeSpherePiThree : ∀ g : HomotopyGroup.Pi 3 SphereThree spher
   choose e he hball using (fun p : P => Metric.isOpen_iff.mp hO p (hpO p))
   let ρ (p : P) := min (δ p) (min (e p) ε)
   have hρ (p : P) : 0 < ρ p := lt_min (hδ p) (lt_min (he p) hε)
-  have hsub (p : P) : ball (p : CenteredCube) (ρ p / 2) ⊆ O :=
+  have hsub (p : P) : ball (p : qA) (ρ p / 2) ⊆ O :=
     (ball_subset_ball (show ρ p / 2 ≤ e p by
       have hh : ρ p ≤ e p := (min_le_right _ _).trans (min_le_left _ _)
       linarith [he p])).trans (hball p)
-  have hnorm (p : P) : ‖(p : CenteredCube)‖ < 1 := by
-    have hp : (p : CenteredCube) ∈ ball 0 1 := (hpO p).1
+  have hnorm (p : P) : ‖(p : qA)‖ < 1 := by
+    have hp : (p : qA) ∈ ball 0 1 := (hpO p).1
     simpa [mem_ball, dist_zero_right] using hp
-  let U := ⋃ p : P, ball (p : CenteredCube) (ρ p / 2)
+  let U := ⋃ p : P, ball (p : qA) (ρ p / 2)
   have hcover : P ⊆ U := fun x hx =>
     mem_iUnion.mpr ⟨⟨x,hx⟩, mem_ball_self (by linarith [hρ ⟨x,hx⟩])⟩
   obtain ⟨η, hη, havoid⟩ := compact_avoidance hg.continuous hD (isOpen_iUnion fun _ => isOpen_ball) hcover
   obtain ⟨θ, hθ, hθ'⟩ := positive_common_bound
-    (fun p : P => min (c p * (ρ p / 2)) (c p * (1 - ‖(p : CenteredCube)‖)))
+    (fun p : P => min (c p * (ρ p / 2)) (c p * (1 - ‖(p : qA)‖)))
     (fun p => lt_min (mul_pos (hc p) (by linarith [hρ p])) (mul_pos (hc p) (by linarith [hnorm p])))
   let r := min (1/4) (min η θ)
   have hr : 0 < r := lt_min (by norm_num) (lt_min hη hθ)
@@ -1794,34 +1794,34 @@ private theorem cubeSpherePiThree : ∀ g : HomotopyGroup.Pi 3 SphereThree spher
     (fun x hx => hlin p x (ball_subset_ball (min_le_left _ _) hx)))
   letI := Fintype.ofFinite P
   let l := (Finset.univ.image b).toList
-  have hmem (q : CubeLoop) : q ∈ l ↔ ∃ p : P, b p = q := by simp [l]
+  have hmem (q : zE) : q ∈ l ↔ ∃ p : P, b p = q := by simp [l]
   have hs (x : I^Fin 3) (p : P) (hbp : b p x ≠ sphereBase) :
-      centerCube x ∈ ball (p : CenteredCube) (ρ p / 2) := by
+      qC x ∈ ball (p : qA) (ρ p / 2) := by
     by_contra hn
     exact hbp (by rw [hb' p x, if_neg hn])
   let F := smoothPinchedLoop f hg.continuous happrox ha hr hr'
   have hFx (x : I^Fin 3) : F x = if 1/4 ≤ cubeDepth (f x) then
-      cubeChart (r⁻¹ • (g (centerCube x) - a)) else sphereBase :=
+      cubeChart (r⁻¹ • (g (qC x) - a)) else sphereBase :=
     smoothPinchedLoop_apply f hg.continuous happrox ha hr hr' x
-  have hlocal (x : I^Fin 3) (p : P) (hx : centerCube x ∈ ball (p : CenteredCube) (ρ p / 2)) :
+  have hlocal (x : I^Fin 3) (p : P) (hx : qC x ∈ ball (p : qA) (ρ p / 2)) :
       b p x = F x := by
-    have hdi : 1/4 < d (centerCube x) := (hsub p hx).2
-    change 1/4 < cubeDepth (f (normalizeCube (centerCube x))) at hdi
-    rw [normalizeCube_centerCube] at hdi
+    have hdi : 1/4 < d (qC x) := (hsub p hx).2
+    change 1/4 < cubeDepth (f (normalizeCube (qC x))) at hdi
+    rw [qd] at hdi
     rw [hb' p x, if_pos hx, hFx, if_pos hdi.le]
-  have huniq (x : CenteredCube) (p q : P) (hp : x ∈ ball (p : CenteredCube) (ρ p / 2))
-      (hq : x ∈ ball (q : CenteredCube) (ρ q / 2)) : p = q := by
+  have huniq (x : qA) (p q : P) (hp : x ∈ ball (p : qA) (ρ p / 2))
+      (hq : x ∈ ball (q : qA) (ρ q / 2)) : p = q := by
     by_contra hn
     have h := hsep (p,q)
-    change ε ≤ (if p = q then 1 else dist (p : CenteredCube) q) at h
+    change ε ≤ (if p = q then 1 else dist (p : qA) q) at h
     rw [if_neg hn] at h
-    have htriangle := dist_triangle (p : CenteredCube) x q
-    rw [dist_comm (p : CenteredCube) x] at htriangle
+    have htriangle := dist_triangle (p : qA) x q
+    rw [dist_comm (p : qA) x] at htriangle
     have h₁ : ρ p ≤ ε := (min_le_right _ _).trans (min_le_right _ _)
     have h₂ : ρ q ≤ ε := (min_le_right _ _).trans (min_le_right _ _)
     rw [mem_ball] at hp hq
     linarith
-  have hfold : cubeLoopFold l = F := by
+  have hfold : zB l = F := by
     apply GenLoop.ext
     intro x
     apply cubeLoopFold_eq l x (F x)
@@ -1837,14 +1837,14 @@ private theorem cubeSpherePiThree : ∀ g : HomotopyGroup.Pi 3 SphereThree spher
       have hdepth : 1/4 ≤ cubeDepth (f x) := by
         by_contra hn
         exact hx (by rw [hFx, if_neg hn])
-      have hDx : centerCube x ∈ D := ⟨centerCube_closedBall x, by
-        change 1/4 ≤ cubeDepth (f (normalizeCube (centerCube x)))
-        rwa [normalizeCube_centerCube]⟩
-      have hUx : centerCube x ∈ U := by
+      have hDx : qC x ∈ D := ⟨centerCube_closedBall x, by
+        change 1/4 ≤ cubeDepth (f (normalizeCube (qC x)))
+        rwa [qd]⟩
+      have hUx : qC x ∈ U := by
         by_contra hn
         apply hx
         rw [hFx, if_pos hdepth]
-        exact cubeChart_smul_of_le hr (hrη.trans (havoid _ ⟨hDx,hn⟩))
+        exact qM hr (hrη.trans (havoid _ ⟨hDx,hn⟩))
       obtain ⟨p, hp⟩ := mem_iUnion.mp hUx
       exact ⟨b p, (hmem _).2 ⟨p,rfl⟩, hlocal x p hp⟩
   obtain ⟨z, hz⟩ := cubeLoopFold_generated l (fun q hq => by
@@ -1878,15 +1878,15 @@ private noncomputable def loopPiMulEquiv (n : ℕ) {X : Type*} [TopologicalSpace
     HomotopyGroup.Pi (n+1) X x ≃* FundamentalGroup (↥(GenLoop (Fin n) X x)) GenLoop.const :=
   { toEquiv := loopPi n x, map_mul' := loopPi_mul n x }
 
-private def circleLoop : Path circleBase circleBase :=
+private def circleLoop : Path zi zi :=
   ⟨⟨Quot.mk _, continuous_quot_mk⟩, rfl, Quot.sound ⟨Or.inr rfl, Or.inl rfl⟩⟩
 
-private def circleLoopClass : FundamentalGroup OMA.S_mo_278462.Circle circleBase :=
+private def circleLoopClass : FundamentalGroup OMA.S_mo_278462.Circle zi :=
   Path.Homotopic.Quotient.mk circleLoop
 
 private theorem suspension_map_generator :
-    FundamentalGroup.mapOfEq doubleSuspension doubleSuspension_base
-      (Path.Homotopic.Quotient.mk circleLoop) = loopPi 2 sphereBase sphereGeneratorClass := by
+    FundamentalGroup.mapOfEq doubleSuspension qg
+      (Path.Homotopic.Quotient.mk circleLoop) = loopPi 2 sphereBase qJ := by
   rw [FundamentalGroup.mapOfEq_apply, ← Path.Homotopic.Quotient.mk_map,
     ← Path.Homotopic.Quotient.mk_cast]
   change Path.Homotopic.Quotient.mk _ = Path.Homotopic.Quotient.mk _
@@ -1907,21 +1907,21 @@ private theorem suspension_map_generator :
     rw [← hi, Equiv.symm_apply_apply]
 
 private theorem suspensionFGSurjective :
-    Function.Surjective (FundamentalGroup.mapOfEq doubleSuspension doubleSuspension_base) := by
+    Function.Surjective (FundamentalGroup.mapOfEq doubleSuspension qg) := by
   intro b
   obtain ⟨a, rfl⟩ := (loopPiMulEquiv 2 sphereBase).surjective b
   obtain ⟨z, rfl⟩ := cubeSpherePiThree a
   refine ⟨circleLoopClass ^ z, ?_⟩
-  rw [map_zpow, show FundamentalGroup.mapOfEq doubleSuspension doubleSuspension_base circleLoopClass =
-    loopPi 2 sphereBase sphereGeneratorClass from suspension_map_generator]
-  exact (map_zpow (loopPiMulEquiv 2 sphereBase) sphereGeneratorClass z).symm
+  rw [map_zpow, show FundamentalGroup.mapOfEq doubleSuspension qg circleLoopClass =
+    loopPi 2 sphereBase qJ from suspension_map_generator]
+  exact (map_zpow (loopPiMulEquiv 2 sphereBase) qJ z).symm
 
 private theorem suspensionFiberConnected (z : HomotopyFiber doubleSuspension GenLoop.const) :
-    Joined z (fiberBase doubleSuspension_base) := by
-  apply fiberJoinedBaseOfSurjective doubleSuspension doubleSuspension_base suspensionFGSurjective
+    Joined z (fiberBase qg) := by
+  apply fiberJoinedBaseOfSurjective doubleSuspension qg suspensionFGSurjective
   let q : C(I, OMA.S_mo_278462.Circle) := ⟨Quot.mk _, continuous_quot_mk⟩
-  obtain ⟨t, ht⟩ := Quot.exists_rep (fiberProj z)
-  change q t = fiberProj z at ht
+  obtain ⟨t, ht⟩ := Quot.exists_rep (qi z)
+  change q t = qi z at ht
   rw [← ht]
   have h (s : I) : (0 : I) ≤ s := s.property.1
   have h' (s : I) : s ≤ (1 : I) := s.property.2
@@ -1936,9 +1936,9 @@ noncomputable section
 open Set Metric
 open scoped OnePoint
 
-private abbrev CubeCompactification := OnePoint (CubeInterior (Fin 3))
+private abbrev qP := OnePoint (qT (Fin 3))
 
-private theorem normalizeCube_mem_interior {x : CenteredCube} (hx : x ∈ ball 0 1) :
+private theorem normalizeCube_mem_interior {x : qA} (hx : x ∈ ball 0 1) :
     normalizeCube x ∈ (Cube.boundary (Fin 3))ᶜ := by
   have hc := ball_subset_closedBall hx
   rw [ball_pi _ zero_lt_one] at hx
@@ -1949,18 +1949,18 @@ private theorem normalizeCube_mem_interior {x : CenteredCube} (hx : x ∈ ball 0
     rw [Real.dist_eq, sub_zero, abs_lt] at hi
   · have h := congrArg Subtype.val h₀
     change (normalizeCube x i : ℝ) = 0 at h
-    rw [normalizeCube_val hc] at h
+    rw [zN hc] at h
     linarith [hi.1]
   · have h := congrArg Subtype.val h₁
     change (normalizeCube x i : ℝ) = 1 at h
-    rw [normalizeCube_val hc] at h
+    rw [zN hc] at h
     linarith [hi.2]
 
-private noncomputable def cubeClosedCell : PartialEquiv CenteredCube CubeCompactification where
+private noncomputable def cubeClosedCell : PartialEquiv qA qP where
   toFun x := cubeCollapse (Fin 3) (normalizeCube x)
-  invFun := OnePoint.rec 0 (fun x => centerCube x.val)
+  invFun := OnePoint.rec 0 (fun x => qC x.val)
   source := ball 0 1
-  target := range ((↑) : CubeInterior (Fin 3) → CubeCompactification)
+  target := range ((↑) : qT (Fin 3) → qP)
   map_source' x hx := by
     rw [cubeCollapse, dif_pos (normalizeCube_mem_interior hx)]
     exact mem_range_self _
@@ -1971,12 +1971,12 @@ private noncomputable def cubeClosedCell : PartialEquiv CenteredCube CubeCompact
     rw [cubeCollapse, dif_pos (normalizeCube_mem_interior hx)]
     ext i
     change 2 * (normalizeCube x i : ℝ) - 1 = _
-    rw [normalizeCube_val (ball_subset_closedBall hx)]
+    rw [zN (ball_subset_closedBall hx)]
     ring
   right_inv' y hy := by
     rcases hy with ⟨v, rfl⟩
-    change cubeCollapse (Fin 3) (normalizeCube (centerCube v.val)) = _
-    rw [normalizeCube_centerCube, cubeCollapse, dif_pos v.property]
+    change cubeCollapse (Fin 3) (normalizeCube (qC v.val)) = _
+    rw [qd, cubeCollapse, dif_pos v.property]
 
 private theorem cubeClosedCell_image : cubeClosedCell '' closedBall 0 1 = univ := by
   have hs : Function.Surjective (cubeCollapse (Fin 3)) := by
@@ -1987,11 +1987,11 @@ private theorem cubeClosedCell_image : cubeClosedCell '' closedBall 0 1 = univ :
   rw [eq_univ_iff_forall]
   intro y
   obtain ⟨x, rfl⟩ := hs y
-  refine ⟨centerCube x, centerCube_closedBall x, ?_⟩
-  change cubeCollapse (Fin 3) (normalizeCube (centerCube x)) = _
-  rw [normalizeCube_centerCube]
+  refine ⟨qC x, centerCube_closedBall x, ?_⟩
+  change cubeCollapse (Fin 3) (normalizeCube (qC x)) = _
+  rw [qd]
 
-private theorem cubeClosedCell_boundary (x : CenteredCube) (hx : x ∈ sphere 0 1) :
+private theorem cubeClosedCell_boundary (x : qA) (hx : x ∈ sphere 0 1) :
     cubeClosedCell x = ∞ := by
   rw [sphere_pi _ (Or.inl zero_lt_one)] at hx
   obtain ⟨h, hc⟩ := hx
@@ -2002,15 +2002,15 @@ private theorem cubeClosedCell_boundary (x : CenteredCube) (hx : x ∈ sphere 0 
     refine ⟨i, ?_⟩
     rcases hi with hi | hi
     · refine Or.inr (Subtype.ext ?_)
-      rw [normalizeCube_val hc, hi]
+      rw [zN hc, hi]
       norm_num
     · refine Or.inl (Subtype.ext ?_)
-      rw [normalizeCube_val hc, hi]
+      rw [zN hc, hi]
       norm_num
   change cubeCollapse (Fin 3) (normalizeCube x) = ∞
   simp [cubeCollapse, h]
 
-private def cubePointCell : PartialEquiv (Fin 0 → ℝ) CubeCompactification where
+private def cubePointCell : PartialEquiv (Fin 0 → ℝ) qP where
   toFun _ := ∞
   invFun _ := 0
   source := ball 0 1
@@ -2023,18 +2023,18 @@ private def cubePointCell : PartialEquiv (Fin 0 → ℝ) CubeCompactification wh
 private abbrev SphereCell (n : ℕ) := Sum (PLift (n = 0)) (PLift (n = 3))
 
 private noncomputable def sphereCellMap (n : ℕ) :
-    SphereCell n → PartialEquiv (Fin n → ℝ) CubeCompactification
+    SphereCell n → PartialEquiv (Fin n → ℝ) qP
   | .inl ⟨h⟩ => h.symm ▸ cubePointCell
   | .inr ⟨h⟩ => h.symm ▸ cubeClosedCell
 
-private theorem sphereCellMap_open (n : ℕ) (j : SphereCell n) :
+private theorem zp (n : ℕ) (j : SphereCell n) :
     sphereCellMap n j '' ball 0 1 =
-      j.elim (fun _ => {∞}) (fun _ => range ((↑) : CubeInterior (Fin 3) → CubeCompactification)) := by
+      j.elim (fun _ => {∞}) (fun _ => range ((↑) : qT (Fin 3) → qP)) := by
   rcases j with ⟨⟨rfl⟩⟩ | ⟨⟨rfl⟩⟩
   · exact cubePointCell.image_source_eq_target
   · exact cubeClosedCell.image_source_eq_target
 
-noncomputable def cubeCompactificationCW : CWComplex (univ : Set CubeCompactification) := by
+noncomputable def cubeCompactificationCW : CWComplex (univ : Set qP) := by
   classical
   refine {
     cell := SphereCell
@@ -2049,26 +2049,26 @@ noncomputable def cubeCompactificationCW : CWComplex (univ : Set CubeCompactific
   · rintro n (⟨⟨rfl⟩⟩ | ⟨⟨rfl⟩⟩) <;> rfl
   · rintro n (⟨⟨rfl⟩⟩ | ⟨⟨rfl⟩⟩)
     · exact continuous_const.continuousOn
-    · exact ((cubeCollapse_continuous _).comp normalizeCube_continuous).continuousOn
+    · exact ((cubeCollapse_continuous _).comp qs).continuousOn
   · rintro n (⟨⟨rfl⟩⟩ | ⟨⟨rfl⟩⟩)
     · exact continuous_const.continuousOn
-    · let coe : CubeInterior (Fin 3) → CubeCompactification := (↑)
+    · let coe : qT (Fin 3) → qP := (↑)
       let hi : IsEmbedding coe := OnePoint.isOpenEmbedding_coe.isEmbedding
       let e := hi.homeomorphOfSubsetRange (show range coe ⊆ range coe from Subset.rfl)
       rw [continuousOn_iff_continuous_domRestrict]
-      refine Continuous.congr ((centerCube_continuous.comp continuous_subtype_val).comp
+      refine Continuous.congr ((qU.comp continuous_subtype_val).comp
         (continuous_subtype_val.comp e.symm.continuous)) ?_
       rintro ⟨_, ⟨v, rfl⟩⟩
       have he : e ⟨v, mem_range_self v⟩ = ⟨coe v, mem_range_self v⟩ := rfl
-      change centerCube (e.symm ⟨coe v, mem_range_self v⟩).val.val = centerCube v.val
+      change qC (e.symm ⟨coe v, mem_range_self v⟩).val.val = qC v.val
       rw [← he, e.symm_apply_apply]
   · rintro ⟨n, j⟩ _ ⟨m, k⟩ _ hne
     change Disjoint (sphereCellMap n j '' ball 0 1) (sphereCellMap m k '' ball 0 1)
     rcases j with ⟨⟨rfl⟩⟩ | ⟨⟨rfl⟩⟩ <;> rcases k with ⟨⟨rfl⟩⟩ | ⟨⟨rfl⟩⟩
     · exact (hne rfl).elim
-    · rw [sphereCellMap_open, sphereCellMap_open]
+    · rw [zp, zp]
       exact disjoint_singleton_left.mpr OnePoint.infty_notMem_range_coe
-    · rw [sphereCellMap_open, sphereCellMap_open]
+    · rw [zp, zp]
       exact disjoint_singleton_right.mpr OnePoint.infty_notMem_range_coe
     · exact (hne rfl).elim
   · rintro n (⟨⟨rfl⟩⟩ | ⟨⟨rfl⟩⟩)
@@ -2094,12 +2094,12 @@ noncomputable def cubeCompactificationCW : CWComplex (univ : Set CubeCompactific
     rw [cubeClosedCell_image]
     exact mem_univ x
 
-theorem cubeCompactificationT2 : T2Space CubeCompactification := by
-  letI : LocallyCompactSpace (CubeInterior (Fin 3)) :=
+theorem cubeCompactificationT2 : T2Space qP := by
+  letI : LocallyCompactSpace (qT (Fin 3)) :=
     (isClosed_cubeBoundary (Fin 3)).isOpen_compl.locallyCompactSpace
   infer_instance
 
-theorem cubeCompactificationPathConnected : PathConnectedSpace CubeCompactification := by
+theorem cubeCompactificationPathConnected : PathConnectedSpace qP := by
   letI : PathConnectedSpace I :=
     isPathConnected_iff_pathConnectedSpace.mp
       ((convex_Icc (0 : ℝ) 1).isPathConnected ⟨0, by norm_num⟩)
@@ -2120,15 +2120,15 @@ private theorem cubeMap_approx_denseCompl {m n : ℕ} (hmn : m < n)
   exact ⟨g, hg.continuous, hdist, smoothCubeImage_denseCompl hmn hg⟩
 
 private noncomputable def cubeSmoothPatchGeneral {N : Type*} (f : ↥(GenLoop N SphereThree sphereBase))
-    (g : (I^N) → CenteredCube) (a : CenteredCube) (r : ℝ) (p : I × (I^N)) : SphereThree :=
+    (g : (I^N) → qA) (a : qA) (r : ℝ) (p : I × (I^N)) : SphereThree :=
   if 1/4 ≤ cubeDepth (f p.2) then
     cubeChart (r⁻¹ • ((1 - p.1.val) • cubeCoordinates (f p.2) + p.1.val • g p.2 - a))
   else sphereBase
 
-private theorem cubeSmoothPatchGeneral_continuous {N : Type*} (f : ↥(GenLoop N SphereThree sphereBase))
-    {g : (I^N) → CenteredCube} (hg : Continuous g)
+private theorem zZ {N : Type*} (f : ↥(GenLoop N SphereThree sphereBase))
+    {g : (I^N) → qA} (hg : Continuous g)
     (happrox : ∀ x, dist (g x) (cubeCoordinates (f x)) < 1/8)
-    {a : CenteredCube} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
+    {a : qA} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
     Continuous (cubeSmoothPatchGeneral f g a r) := by
   let depth : I × (I^N) → ℝ := fun p => cubeDepth (f p.2)
   have hdepth : Continuous depth := cubeDepth.continuous.comp (f.val.continuous.comp continuous_snd)
@@ -2142,34 +2142,34 @@ private theorem cubeSmoothPatchGeneral_continuous {N : Type*} (f : ↥(GenLoop N
       simpa [frontier_Ici] using h
     obtain ⟨u, hu⟩ := Quot.exists_rep (f p.2)
     change cubeToSphere u = f p.2 at hu
-    have hc : cubeCoordinates (f p.2) = centerCube u := by
+    have hc : cubeCoordinates (f p.2) = qC u := by
       rw [← hu]
-      apply cubeCoordinates_apply
+      apply qa
       rw [hu]
       exact le_of_eq hd.symm
-    have hnorm : ‖centerCube u‖ = 3/4 := by
+    have hnorm : ‖qC u‖ = 3/4 := by
       change cubeDepth (f p.2) = 1/4 at hd
       rw [← hu] at hd
-      change 1 - ‖centerCube u‖ = 1/4 at hd
+      change 1 - ‖qC u‖ = 1/4 at hd
       linarith
     have happrox' := happrox p.2
     rw [hc, dist_eq_norm] at happrox'
     change cubeChart (r⁻¹ • ((1 - p.1.val) • cubeCoordinates (f p.2) +
       p.1.val • g p.2 - a)) = sphereBase
     rw [hc]
-    apply cubeChart_smul_of_le hr
-    let δ := p.1.val • (g p.2 - centerCube u)
+    apply qM hr
+    let δ := p.1.val • (g p.2 - qC u)
     have hδ : ‖δ‖ < 1/8 := by
-      rw [show δ = p.1.val • (g p.2 - centerCube u) from rfl,
+      rw [show δ = p.1.val • (g p.2 - qC u) from rfl,
         norm_smul, Real.norm_eq_abs, abs_of_nonneg p.1.property.1]
       exact (mul_le_of_le_one_left (norm_nonneg _) p.1.property.2).trans_lt happrox'
-    have hw : (1 - p.1.val) • centerCube u + p.1.val • g p.2 = centerCube u + δ := by
+    have hw : (1 - p.1.val) • qC u + p.1.val • g p.2 = qC u + δ := by
       dsimp [δ]
       rw [sub_smul, one_smul, smul_sub]
       abel
     rw [hw, add_sub_assoc]
     have h₁ := norm_sub_le δ a
-    have h₂ := norm_add_le (centerCube u + (δ - a)) (-(δ - a))
+    have h₂ := norm_add_le (qC u + (δ - a)) (-(δ - a))
     rw [add_neg_cancel_right, norm_neg, hnorm] at h₂
     linarith
   · have hc : Continuous (fun p : I × (I^N) => cubeCoordinates (f p.2)) :=
@@ -2180,26 +2180,26 @@ private theorem cubeSmoothPatchGeneral_continuous {N : Type*} (f : ↥(GenLoop N
       ((((continuous_const.sub ht).smul hc).add
         (ht.smul (hg.comp continuous_snd))).sub continuous_const))
 
-private theorem cubeSmoothPatchGeneral_boundary {N : Type*} (f : ↥(GenLoop N SphereThree sphereBase))
-    (g : (I^N) → CenteredCube) (a : CenteredCube) (r : ℝ) (t : I)
+private theorem zj {N : Type*} (f : ↥(GenLoop N SphereThree sphereBase))
+    (g : (I^N) → qA) (a : qA) (r : ℝ) (t : I)
     (x : I^N) (hx : x ∈ Cube.boundary N) :
     cubeSmoothPatchGeneral f g a r (t, x) = sphereBase := by
   unfold cubeSmoothPatchGeneral
-  rw [GenLoop.boundary f x hx, cubeDepth_base]
+  rw [GenLoop.boundary f x hx, zC]
   norm_num
 
 private noncomputable def smoothPinchedLoopGeneral {N : Type*} (f : ↥(GenLoop N SphereThree sphereBase))
-    {g : (I^N) → CenteredCube} (hg : Continuous g)
+    {g : (I^N) → qA} (hg : Continuous g)
     (happrox : ∀ x, dist (g x) (cubeCoordinates (f x)) < 1/8)
-    {a : CenteredCube} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
+    {a : qA} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
     ↥(GenLoop N SphereThree sphereBase) :=
-  ⟨⟨fun x => cubeSmoothPatchGeneral f g a r (1, x), (cubeSmoothPatchGeneral_continuous f hg happrox ha hr hr').comp
-    (continuous_const.prodMk continuous_id)⟩, cubeSmoothPatchGeneral_boundary f g a r 1⟩
+  ⟨⟨fun x => cubeSmoothPatchGeneral f g a r (1, x), (zZ f hg happrox ha hr hr').comp
+    (continuous_const.prodMk continuous_id)⟩, zj f g a r 1⟩
 
 private theorem smoothPinchedLoopGeneral_apply {N : Type*} (f : ↥(GenLoop N SphereThree sphereBase))
-    {g : (I^N) → CenteredCube} (hg : Continuous g)
+    {g : (I^N) → qA} (hg : Continuous g)
     (happrox : ∀ x, dist (g x) (cubeCoordinates (f x)) < 1/8)
-    {a : CenteredCube} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4)
+    {a : qA} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4)
     (x : I^N) : smoothPinchedLoopGeneral f hg happrox ha hr hr' x =
       if 1/4 ≤ cubeDepth (f x) then cubeChart (r⁻¹ • (g x - a)) else sphereBase := by
   change cubeSmoothPatchGeneral f g a r (1, x) = _
@@ -2207,9 +2207,9 @@ private theorem smoothPinchedLoopGeneral_apply {N : Type*} (f : ↥(GenLoop N Sp
   simp
 
 private theorem smoothPinchedLoopGeneral_homotopic {N : Type*} (f : ↥(GenLoop N SphereThree sphereBase))
-    {g : (I^N) → CenteredCube} (hg : Continuous g)
+    {g : (I^N) → qA} (hg : Continuous g)
     (happrox : ∀ x, dist (g x) (cubeCoordinates (f x)) < 1/8)
-    {a : CenteredCube} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
+    {a : qA} (ha : ‖a‖ < 1/8) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1/4) :
     GenLoop.Homotopic f (smoothPinchedLoopGeneral f hg happrox ha hr hr') := by
   have har : ‖a‖ + r ≤ 1 := by linarith
   let P := spherePinch hr har
@@ -2218,7 +2218,7 @@ private theorem smoothPinchedLoopGeneral_homotopic {N : Type*} (f : ↥(GenLoop 
       fun x hx => by
         change P (1, f x) = sphereBase
         rw [GenLoop.boundary f x hx]
-        exact spherePinch_boundary hr har 1⟩
+        exact qv hr har 1⟩
   have h : GenLoop.Homotopic f f' := ⟨{
     toFun := fun p => P (p.1, f p.2)
     continuous_toFun := P.continuous.comp (continuous_fst.prodMk (f.val.continuous.comp continuous_snd))
@@ -2227,15 +2227,15 @@ private theorem smoothPinchedLoopGeneral_homotopic {N : Type*} (f : ↥(GenLoop 
     prop' := fun t x hx => by
       change P (t, f x) = f x
       rw [GenLoop.boundary f x hx]
-      exact spherePinch_boundary hr har t }⟩
+      exact qv hr har t }⟩
   refine h.trans ⟨{
     toFun := cubeSmoothPatchGeneral f g a r
-    continuous_toFun := cubeSmoothPatchGeneral_continuous f hg happrox ha hr hr'
+    continuous_toFun := zZ f hg happrox ha hr hr'
     map_zero_left := ?_
     map_one_left := fun _ => rfl
     prop' := fun t x hx => by
       change cubeSmoothPatchGeneral f g a r (t, x) = f' x
-      rw [cubeSmoothPatchGeneral_boundary f g a r t x hx, GenLoop.boundary f' x hx] }⟩
+      rw [zj f g a r t x hx, GenLoop.boundary f' x hx] }⟩
   intro x
   change cubeSmoothPatchGeneral f g a r (0, x) = P (1, f x)
   obtain ⟨u, hu⟩ := Quot.exists_rep (f x)
@@ -2245,12 +2245,12 @@ private theorem smoothPinchedLoopGeneral_homotopic {N : Type*} (f : ↥(GenLoop 
   unfold cubeSmoothPatchGeneral
   rw [← hu]
   split_ifs with h₁
-  · rw [cubeCoordinates_apply h₁]
+  · rw [qa h₁]
     simp
   · symm
-    apply cubeChart_smul_of_le hr
-    change ¬ 1/4 ≤ 1 - ‖centerCube u‖ at h₁
-    linarith [norm_sub_norm_le (centerCube u) a]
+    apply qM hr
+    change ¬ 1/4 ≤ 1 - ‖qC u‖ at h₁
+    linarith [norm_sub_norm_le (qC u) a]
 
 private theorem sphereCubePiBelowThree (n : ℕ) (hn : n < 3) :
     Subsingleton (HomotopyGroup.Pi n SphereThree sphereBase) := by
@@ -2295,7 +2295,7 @@ private theorem sphereCubePiBelowThree (n : ℕ) (hn : n < 3) :
       intro y
       rw [smoothPinchedLoopGeneral_apply]
       split_ifs
-      · apply cubeChart_smul_of_le hr
+      · apply qM hr
         exact (min_le_right _ _).trans (hx (mem_univ y))
       · rfl
     rw [← heq]
@@ -2307,39 +2307,39 @@ private theorem sphereCubePiBelowThree (n : ℕ) (hn : n < 3) :
 
 section
 
-private theorem cubeDepth_chart {v : CenteredCube} (hv : ‖v‖ ≤ 1) :
+private theorem zc {v : qA} (hv : ‖v‖ ≤ 1) :
     cubeDepth (cubeChart v) = 1 - ‖v‖ := by
-  change 1 - ‖centerCube (normalizeCube v)‖ = _
-  rw [centerCube_normalizeCube hv]
+  change 1 - ‖qC (normalizeCube v)‖ = _
+  rw [qZ hv]
 
-private theorem cubeCoordinates_chart {v : CenteredCube} (hv : ‖v‖ ≤ 3/4) :
+private theorem cubeCoordinates_chart {v : qA} (hv : ‖v‖ ≤ 3/4) :
     cubeCoordinates (cubeChart v) = v := by
   have hv' : ‖v‖ ≤ 1 := hv.trans (by norm_num)
   change cubeCoordinates (cubeToSphere (normalizeCube v)) = v
-  rw [cubeCoordinates_apply, centerCube_normalizeCube hv']
+  rw [qa, qZ hv']
   change (1/4 : ℝ) ≤ cubeDepth (cubeChart v)
-  rw [cubeDepth_chart hv']
+  rw [zc hv']
   linarith
 
-private abbrev FrameAmbient := Fin 4 → ℝ
+private abbrev qE := Fin 4 → ℝ
 
-private def frameRho (x : FrameAmbient) : ℝ := Real.sqrt (x 0 ^ 2 + x 1 ^ 2)
+private def qO (x : qE) : ℝ := Real.sqrt (x 0 ^ 2 + x 1 ^ 2)
 
-private def frameDenom (x : FrameAmbient) : ℝ := max (1/4) (frameRho x)
+private def qf (x : qE) : ℝ := max (1/4) (qO x)
 
 /- The first coordinate measures distance from the circle along the radius.
 The remaining two rotate the last two coordinates once along the circle. -/
-private def frameRaw (x : FrameAmbient) : CenteredCube :=
-  ![frameRho x - 1/2, (x 0 * x 2 - x 1 * x 3) / frameDenom x,
-    (x 1 * x 2 + x 0 * x 3) / frameDenom x]
+private def qQ (x : qE) : qA :=
+  ![qO x - 1/2, (x 0 * x 2 - x 1 * x 3) / qf x,
+    (x 1 * x 2 + x 0 * x 3) / qf x]
 
-private theorem frameRho_sq (x : FrameAmbient) : frameRho x ^ 2 = x 0 ^ 2 + x 1 ^ 2 :=
+private theorem frameRho_sq (x : qE) : qO x ^ 2 = x 0 ^ 2 + x 1 ^ 2 :=
   Real.sq_sqrt (by positivity)
 
-private theorem frameRaw_continuous : Continuous frameRaw := by
-  have hρ : Continuous frameRho := by unfold frameRho; fun_prop
-  have hD : Continuous frameDenom := continuous_const.max hρ
-  have hpos (x : FrameAmbient) : frameDenom x ≠ 0 :=
+private theorem frameRaw_continuous : Continuous qQ := by
+  have hρ : Continuous qO := by unfold qO; fun_prop
+  have hD : Continuous qf := continuous_const.max hρ
+  have hpos (x : qE) : qf x ≠ 0 :=
     ne_of_gt ((by norm_num : (0 : ℝ) < 1/4).trans_le (le_max_left _ _))
   apply continuous_pi
   intro i
@@ -2350,22 +2350,22 @@ private theorem frameRaw_continuous : Continuous frameRaw := by
   · apply Continuous.div _ hD hpos
     fun_prop
 
-private theorem frameRaw_sq (x : FrameAmbient) (h : 1/4 ≤ frameRho x) :
-    frameRaw x 1 ^ 2 + frameRaw x 2 ^ 2 = x 2 ^ 2 + x 3 ^ 2 := by
-  change ((x 0 * x 2 - x 1 * x 3) / frameDenom x)^2 +
-    ((x 1 * x 2 + x 0 * x 3) / frameDenom x)^2 = _
-  have hpos : 0 < frameRho x := (by norm_num : (0 : ℝ) < 1/4).trans_le h
-  rw [frameDenom, max_eq_right h]
+private theorem frameRaw_sq (x : qE) (h : 1/4 ≤ qO x) :
+    qQ x 1 ^ 2 + qQ x 2 ^ 2 = x 2 ^ 2 + x 3 ^ 2 := by
+  change ((x 0 * x 2 - x 1 * x 3) / qf x)^2 +
+    ((x 1 * x 2 + x 0 * x 3) / qf x)^2 = _
+  have hpos : 0 < qO x := (by norm_num : (0 : ℝ) < 1/4).trans_le h
+  rw [qf, max_eq_right h]
   field_simp
   rw [frameRho_sq]
   ring
 
-private theorem frameRaw_zero_iff (x : FrameAmbient) :
-    frameRaw x = 0 ↔ x 0 ^ 2 + x 1 ^ 2 = 1/4 ∧ x 2 = 0 ∧ x 3 = 0 := by
+private theorem qh (x : qE) :
+    qQ x = 0 ↔ x 0 ^ 2 + x 1 ^ 2 = 1/4 ∧ x 2 = 0 ∧ x 3 = 0 := by
   constructor
   · intro hz
-    have hz0 : frameRho x - 1/2 = 0 := congrFun hz 0
-    have hρ : frameRho x = 1/2 := by linarith
+    have hz0 : qO x - 1/2 = 0 := congrFun hz 0
+    have hρ : qO x = 1/2 := by linarith
     have hsum := frameRho_sq x
     rw [hρ] at hsum
     norm_num at hsum
@@ -2376,30 +2376,30 @@ private theorem frameRaw_zero_iff (x : FrameAmbient) :
     · nlinarith [sq_nonneg (x 3)]
     · nlinarith [sq_nonneg (x 2)]
   · rintro ⟨h, h2, h3⟩
-    have hρ : frameRho x = 1/2 := by
-      have h0 : 0 ≤ frameRho x := Real.sqrt_nonneg _
+    have hρ : qO x = 1/2 := by
+      have h0 : 0 ≤ qO x := Real.sqrt_nonneg _
       have hs := (frameRho_sq x).trans h
       nlinarith
     funext i
     fin_cases i
-    · change frameRho x - 1/2 = 0
+    · change qO x - 1/2 = 0
       rw [hρ, sub_self]
-    · change (x 0 * x 2 - x 1 * x 3) / frameDenom x = 0
+    · change (x 0 * x 2 - x 1 * x 3) / qf x = 0
       simp [h2, h3]
-    · change (x 1 * x 2 + x 0 * x 3) / frameDenom x = 0
+    · change (x 1 * x 2 + x 0 * x 3) / qf x = 0
       simp [h2, h3]
 
-private theorem frameRaw_boundary (x : FrameAmbient) (i : Fin 4) (hi : |x i| = 1) :
-    1/8 ≤ ‖frameRaw x‖ := by
+private theorem frameRaw_boundary (x : qE) (i : Fin 4) (hi : |x i| = 1) :
+    1/8 ≤ ‖qQ x‖ := by
   by_contra h
   push_neg at h
-  have hsmall (i : Fin 3) : |frameRaw x i| < 1/8 := by
-    simpa only [Real.norm_eq_abs] using (norm_le_pi_norm (frameRaw x) i).trans_lt h
-  have h₀ : |frameRho x - 1/2| < 1/8 := hsmall 0
+  have hsmall (i : Fin 3) : |qQ x i| < 1/8 := by
+    simpa only [Real.norm_eq_abs] using (norm_le_pi_norm (qQ x) i).trans_lt h
+  have h₀ : |qO x - 1/2| < 1/8 := hsmall 0
   rw [abs_lt] at h₀
-  have hρ : 3/8 < frameRho x := by linarith [h₀.1]
-  have hρ' : frameRho x < 5/8 := by linarith [h₀.2]
-  have hρ0 : 0 ≤ frameRho x := hρ.le.trans' (by norm_num)
+  have hρ : 3/8 < qO x := by linarith [h₀.1]
+  have hρ' : qO x < 5/8 := by linarith [h₀.2]
+  have hρ0 : 0 ≤ qO x := hρ.le.trans' (by norm_num)
   have hs := frameRho_sq x
   have hpow {a : ℝ} (ha : |a| = 1) : a ^ 2 = 1 := by
     rw [← sq_abs, ha, one_pow]
@@ -2424,15 +2424,15 @@ private theorem frameRaw_boundary (x : FrameAmbient) (i : Fin 4) (hi : |x i| = 1
     linarith [hb hA, hb hB, sq_nonneg (x 2)]
 
 private def twistedCircleLoop : ↥(GenLoop (Fin 4) SphereThree sphereBase) :=
-  let e : (I^Fin 4) → FrameAmbient := fun x i => 2 * (x i : ℝ) - 1
+  let e : (I^Fin 4) → qE := fun x i => 2 * (x i : ℝ) - 1
   have he : Continuous e := by
     apply continuous_pi
     intro i
     exact (continuous_const.mul (continuous_subtype_val.comp (continuous_apply i))).sub continuous_const
-  ⟨⟨fun x => cubeChart ((1/8 : ℝ)⁻¹ • frameRaw (e x)),
+  ⟨⟨fun x => cubeChart ((1/8 : ℝ)⁻¹ • qQ (e x)),
     cubeChart.continuous.comp ((frameRaw_continuous.comp he).const_smul ((1/8 : ℝ)⁻¹))⟩,
     fun x hx => by
-      apply cubeChart_smul_of_le (by norm_num)
+      apply qM (by norm_num)
       obtain ⟨i, hi | hi⟩ := hx
       all_goals
         apply frameRaw_boundary (e x) i
@@ -2440,67 +2440,67 @@ private def twistedCircleLoop : ↥(GenLoop (Fin 4) SphereThree sphereBase) :=
 
 open Filter
 
-private theorem frameDeriv_formula (x v : FrameAmbient) (hx : frameRaw x = 0) :
-    fderiv ℝ frameRaw x v =
+private theorem frameDeriv_formula (x v : qE) (hx : qQ x = 0) :
+    fderiv ℝ qQ x v =
       ![2 * (x 0 * v 0 + x 1 * v 1), 2 * (x 0 * v 2 - x 1 * v 3),
         2 * (x 1 * v 2 + x 0 * v 3)] := by
-  obtain ⟨h01, h2, h3⟩ := (frameRaw_zero_iff x).mp hx
-  have hρ : frameRho x = 1/2 := by
-    have h : frameRho x - 1/2 = 0 := congrFun hx 0
+  obtain ⟨h01, h2, h3⟩ := (qh x).mp hx
+  have hρ : qO x = 1/2 := by
+    have h : qO x - 1/2 = 0 := congrFun hx 0
     linarith
-  have hρpos : frameRho x ≠ 0 := by rw [hρ]; norm_num
-  have hD : frameDenom =ᶠ[𝓝 x] frameRho := by
-    have hc : Continuous frameRho := by unfold frameRho; fun_prop
-    have ht : x ∈ {w | (1/4 : ℝ) < frameRho w} := by
-      change 1/4 < frameRho x
+  have hρpos : qO x ≠ 0 := by rw [hρ]; norm_num
+  have hD : qf =ᶠ[𝓝 x] qO := by
+    have hc : Continuous qO := by unfold qO; fun_prop
+    have ht : x ∈ {w | (1/4 : ℝ) < qO w} := by
+      change 1/4 < qO x
       rw [hρ]; norm_num
     filter_upwards [(isOpen_lt continuous_const hc).mem_nhds ht] with w hw
-    exact max_eq_right (show 1/4 ≤ frameRho w from le_of_lt hw)
-  let p (i : Fin 4) : FrameAmbient →L[ℝ] ℝ := ContinuousLinearMap.proj (R := ℝ) i
-  have hp (i : Fin 4) : HasFDerivAt (fun z : FrameAmbient => z i) (p i) x :=
+    exact max_eq_right (show 1/4 ≤ qO w from le_of_lt hw)
+  let p (i : Fin 4) : qE →L[ℝ] ℝ := ContinuousLinearMap.proj (R := ℝ) i
+  have hp (i : Fin 4) : HasFDerivAt (fun z : qE => z i) (p i) x :=
     (p i).hasFDerivAt
   have hs := ((hp 0).pow 2).add ((hp 1).pow 2)
   have hr := hs.sqrt (by change x 0 ^ 2 + x 1 ^ 2 ≠ 0; rw [h01]; norm_num)
-  have hr' : HasFDerivAt frameRho _ x := hr
+  have hr' : HasFDerivAt qO _ x := hr
   have hd := hr'.congr_of_eventuallyEq hD
-  have ht0 : HasFDerivAt (fun z => frameRaw z 0) _ x := hr'.sub_const (1/2)
-  have hden : frameDenom x = 1/2 := hD.eq_of_nhds.trans hρ
-  have hden0 : frameDenom x ≠ 0 := by rw [hden]; norm_num
-  have hinv : HasFDerivAt (fun z : FrameAmbient => (frameDenom z)⁻¹) _ x :=
+  have ht0 : HasFDerivAt (fun z => qQ z 0) _ x := hr'.sub_const (1/2)
+  have hden : qf x = 1/2 := hD.eq_of_nhds.trans hρ
+  have hden0 : qf x ≠ 0 := by rw [hden]; norm_num
+  have hinv : HasFDerivAt (fun z : qE => (qf z)⁻¹) _ x :=
     (hasFDerivAt_inv (𝕜 := ℝ) hden0).comp x hd
-  have he1 : (fun z => frameRaw z 1) =ᶠ[𝓝 x]
-      (fun z => (z 0 * z 2 - z 1 * z 3) * (frameDenom z)⁻¹) :=
+  have he1 : (fun z => qQ z 1) =ᶠ[𝓝 x]
+      (fun z => (z 0 * z 2 - z 1 * z 3) * (qf z)⁻¹) :=
     Filter.Eventually.of_forall (fun _ => div_eq_mul_inv _ _)
-  have he2 : (fun z => frameRaw z 2) =ᶠ[𝓝 x]
-      (fun z => (z 1 * z 2 + z 0 * z 3) * (frameDenom z)⁻¹) :=
+  have he2 : (fun z => qQ z 2) =ᶠ[𝓝 x]
+      (fun z => (z 1 * z 2 + z 0 * z 3) * (qf z)⁻¹) :=
     Filter.Eventually.of_forall (fun _ => div_eq_mul_inv _ _)
   have ht1 := ((((hp 0).mul (hp 2)).sub ((hp 1).mul (hp 3))).mul hinv).congr_of_eventuallyEq he1
   have ht2 := ((((hp 1).mul (hp 2)).add ((hp 0).mul (hp 3))).mul hinv).congr_of_eventuallyEq he2
-  have ha (i : Fin 3) : DifferentiableAt ℝ (fun z => frameRaw z i) x := by
+  have ha (i : Fin 3) : DifferentiableAt ℝ (fun z => qQ z i) x := by
     fin_cases i
     · exact ht0.differentiableAt
     · exact ht1.differentiableAt
     · exact ht2.differentiableAt
-  rw [show fderiv ℝ frameRaw x = ContinuousLinearMap.pi
-    (fun i => fderiv ℝ (fun z => frameRaw z i) x) from fderiv_pi ha]
+  rw [show fderiv ℝ qQ x = ContinuousLinearMap.pi
+    (fun i => fderiv ℝ (fun z => qQ z i) x) from fderiv_pi ha]
   funext i
   rw [ContinuousLinearMap.pi_apply]
   fin_cases i
-  · change fderiv ℝ (fun z => frameRaw z 0) x v = 2 * (x 0 * v 0 + x 1 * v 1)
+  · change fderiv ℝ (fun z => qQ z 0) x v = 2 * (x 0 * v 0 + x 1 * v 1)
     rw [ht0.fderiv]
-    change ((1 / (2 * frameRho x)) • ((2 • x 0 ^ (2 - 1)) • p 0 +
+    change ((1 / (2 * qO x)) • ((2 • x 0 ^ (2 - 1)) • p 0 +
       (2 • x 1 ^ (2 - 1)) • p 1)) v = _
     simp [hρ, p, two_nsmul] <;> ring
-  · change fderiv ℝ (fun z => frameRaw z 1) x v = 2 * (x 0 * v 2 - x 1 * v 3)
+  · change fderiv ℝ (fun z => qQ z 1) x v = 2 * (x 0 * v 2 - x 1 * v 3)
     rw [ht1.fderiv]
     norm_num [ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply, smul_eq_mul, h2, h3, hden, p] <;> ring
-  · change fderiv ℝ (fun z => frameRaw z 2) x v = 2 * (x 1 * v 2 + x 0 * v 3)
+  · change fderiv ℝ (fun z => qQ z 2) x v = 2 * (x 1 * v 2 + x 0 * v 3)
     rw [ht2.fderiv]
     norm_num [ContinuousLinearMap.smul_apply, ContinuousLinearMap.add_apply, smul_eq_mul, h2, h3, hden, p] <;> ring
 
-private theorem frameDeriv_surjective (x : FrameAmbient) (hx : frameRaw x = 0) :
-    Function.Surjective (fderiv ℝ frameRaw x) := by
-  obtain ⟨h01, _, _⟩ := (frameRaw_zero_iff x).mp hx
+private theorem frameDeriv_surjective (x : qE) (hx : qQ x = 0) :
+    Function.Surjective (fderiv ℝ qQ x) := by
+  obtain ⟨h01, _, _⟩ := (qh x).mp hx
   intro z
   refine ⟨![2 * x 0 * z 0, 2 * x 1 * z 0, 2 * (x 0 * z 1 + x 1 * z 2),
     2 * (-x 1 * z 1 + x 0 * z 2)], ?_⟩
@@ -2514,23 +2514,23 @@ private theorem frameDeriv_surjective (x : FrameAmbient) (hx : frameRaw x = 0) :
   · change 2 * (x 1 * (2 * (x 0 * z 1 + x 1 * z 2)) + x 0 * (2 * (-x 1 * z 1 + x 0 * z 2))) = z 2
     linear_combination 4 * z 2 * h01
 
-private theorem frameRaw_smooth_nearCore {x : FrameAmbient} (hx : 1/4 < frameRho x) :
-    ContDiffAt ℝ ↑(⊤ : ℕ∞) frameRaw x := by
-  have hρ : ContDiffAt ℝ ↑(⊤ : ℕ∞) frameRho x := by
-    unfold frameRho
+private theorem zh {x : qE} (hx : 1/4 < qO x) :
+    ContDiffAt ℝ ↑(⊤ : ℕ∞) qQ x := by
+  have hρ : ContDiffAt ℝ ↑(⊤ : ℕ∞) qO x := by
+    unfold qO
     apply ContDiffAt.sqrt
     · fun_prop
     · have hs := frameRho_sq x
       rw [← hs]
       exact pow_ne_zero 2 (ne_of_gt ((by norm_num : (0 : ℝ) < 1/4).trans hx))
-  have hD : ContDiffAt ℝ ↑(⊤ : ℕ∞) frameDenom x := by
+  have hD : ContDiffAt ℝ ↑(⊤ : ℕ∞) qf x := by
     apply hρ.congr_of_eventuallyEq
-    have hc : Continuous frameRho := by unfold frameRho; fun_prop
-    have ht : x ∈ {w | (1/4 : ℝ) < frameRho w} := hx
+    have hc : Continuous qO := by unfold qO; fun_prop
+    have ht : x ∈ {w | (1/4 : ℝ) < qO w} := hx
     filter_upwards [(isOpen_lt continuous_const hc).mem_nhds ht] with w hw
-    exact max_eq_right (show 1/4 ≤ frameRho w from le_of_lt hw)
-  have hz : frameDenom x ≠ 0 := by
-    unfold frameDenom
+    exact max_eq_right (show 1/4 ≤ qO w from le_of_lt hw)
+  have hz : qf x ≠ 0 := by
+    unfold qf
     rw [max_eq_right hx.le]
     exact ne_of_gt ((by norm_num : (0 : ℝ) < 1/4).trans hx)
   apply contDiffAt_pi.mpr
@@ -2542,11 +2542,11 @@ private theorem frameRaw_smooth_nearCore {x : FrameAmbient} (hx : 1/4 < frameRho
   · refine ContDiffAt.div ?_ hD hz
     fun_prop
 
-private def frameCirclePoint (θ : ℝ) : FrameAmbient :=
+private def qm (θ : ℝ) : qE :=
   ![Real.cos θ / 2, Real.sin θ / 2, 0, 0]
 
-private theorem frameCirclePoint_zero (θ : ℝ) : frameRaw (frameCirclePoint θ) = 0 := by
-  apply (frameRaw_zero_iff _).mpr
+private theorem frameCirclePoint_zero (θ : ℝ) : qQ (qm θ) = 0 := by
+  apply (qh _).mpr
   refine ⟨?_, rfl, rfl⟩
   change (Real.cos θ / 2)^2 + (Real.sin θ / 2)^2 = 1/4
   nlinarith [Real.sin_sq_add_cos_sq θ]
@@ -2564,20 +2564,20 @@ abbrev Rows (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℕ) :=
 abbrev Parameters (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℕ) :=
   Rows E n × (Fin n → ℝ)
 
-abbrev ChartDomain (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℕ) :=
+abbrev qz (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℕ) :=
   E × ((Fin n → ℝ) × Rows E n)
 
 private def row {n : ℕ} (i : Fin n) (L : E →L[ℝ] (Fin n → ℝ)) : E →L[ℝ] ℝ :=
   (ContinuousLinearMap.proj i).comp L
 
 private noncomputable def chartRows {n : ℕ} (F : E → Fin (n + 1) → ℝ) (i : Fin (n + 1))
-    (z : ChartDomain E n) : Rows E (n + 1) :=
+    (z : qz E n) : Rows E (n + 1) :=
   i.insertNth
     (-row i (fderiv ℝ F z.1) -
       ∑ j, z.2.1 j • (row (i.succAbove j) (fderiv ℝ F z.1) + z.2.2 j)) z.2.2
 
 private noncomputable def chart {n : ℕ} (F : E → Fin (n + 1) → ℝ) (i : Fin (n + 1))
-    (z : ChartDomain E n) : Parameters E (n + 1) :=
+    (z : qz E n) : Parameters E (n + 1) :=
   (chartRows F i z, fun j => -F z.1 j - chartRows F i z j z.1)
 
 private theorem dual_coordinates {n : ℕ} (l : Module.Dual ℝ (Fin n → ℝ)) (z : Fin n → ℝ) :
@@ -2615,7 +2615,7 @@ private theorem mem_chart {n : ℕ} {F : E → Fin (n + 1) → ℝ} {x : E}
     ext z
     simp [dual_coordinates l z, h]
   let c (j : Fin n) : ℝ := l (Pi.single (i.succAbove j) 1) / l (Pi.single i 1)
-  let z : ChartDomain E n := (x, c, fun j => p.1 (i.succAbove j))
+  let z : qz E n := (x, c, fun j => p.1 (i.succAbove j))
   have hrows : chartRows F i z = p.1 := by
     apply funext
     refine (Fin.forall_iff_succAbove (P := fun k => chartRows F i z k = p.1 k) i).mpr ⟨?_, ?_⟩
@@ -2648,25 +2648,25 @@ private theorem mem_chart {n : ℕ} {F : E → Fin (n + 1) → ℝ} {x : E}
 private theorem chart_smooth {n : ℕ} {F : E → Fin (n + 1) → ℝ} {U : Set E}
     (hU : IsOpen U) (hF : ContDiffOn ℝ 2 F U) (i : Fin (n + 1)) :
     ContDiffOn ℝ 1 (chart F i) (Prod.fst ⁻¹' U) := by
-  let S : Set (ChartDomain E n) := Prod.fst ⁻¹' U
-  have hf : ContDiffOn ℝ 1 (fun z : ChartDomain E n => F z.1) S :=
+  let S : Set (qz E n) := Prod.fst ⁻¹' U
+  have hf : ContDiffOn ℝ 1 (fun z : qz E n => F z.1) S :=
     (hF.of_le (by norm_num)).comp (by fun_prop) (fun _ hz => hz)
   have hD : ContDiffOn ℝ 1 (fderiv ℝ F) U :=
     (hF.fderivWithin hU.uniqueDiffOn (by norm_num)).congr
       (fun _ hx => (fderivWithin_of_isOpen hU hx).symm)
   have hrow (j : Fin (n + 1)) :
-      ContDiffOn ℝ 1 (fun z : ChartDomain E n => row j (fderiv ℝ F z.1)) S := by
+      ContDiffOn ℝ 1 (fun z : qz E n => row j (fderiv ℝ F z.1)) S := by
     have hcomp := (ContinuousLinearMap.compL ℝ E (Fin (n + 1) → ℝ) ℝ
         (ContinuousLinearMap.proj j)).contDiff (n := 1)
     exact hcomp.comp_contDiffOn (hD.comp (by fun_prop) (fun _ hz => hz))
   have hrows : ContDiffOn ℝ 1 (chartRows F i) S := by
     apply contDiffOn_pi.mpr
     refine (Fin.forall_iff_succAbove
-      (P := fun j => ContDiffOn ℝ 1 (fun z : ChartDomain E n => chartRows F i z j) S) i).mpr
+      (P := fun j => ContDiffOn ℝ 1 (fun z : qz E n => chartRows F i z j) S) i).mpr
       ⟨?_, ?_⟩
     · simp only [chartRows, Fin.insertNth_apply_same]
       refine (hrow i).neg.sub (ContDiffOn.sum fun j _ => ?_)
-      exact (by fun_prop : ContDiffOn ℝ 1 (fun z : ChartDomain E n => z.2.1 j) S).smul
+      exact (by fun_prop : ContDiffOn ℝ 1 (fun z : qz E n => z.2.1 j) S).smul
         ((hrow (i.succAbove j)).add (by fun_prop))
     · intro j
       simp only [chartRows, Fin.insertNth_apply_succAbove]
@@ -2678,11 +2678,11 @@ private theorem chart_smooth {n : ℕ} {F : E → Fin (n + 1) → ℝ} {U : Set 
     ((contDiffOn_pi.mp hrows j).clm_apply (by fun_prop))
 
 private theorem parameter_finranks (n : ℕ) :
-    Module.finrank ℝ (ChartDomain E n) < Module.finrank ℝ (Parameters E (n + 1)) := by
+    Module.finrank ℝ (qz E n) < Module.finrank ℝ (Parameters E (n + 1)) := by
   have hdual : Module.finrank ℝ (E →L[ℝ] ℝ) = Module.finrank ℝ E :=
     (LinearMap.toContinuousLinearMap (𝕜 := ℝ) (E := E) (F' := ℝ)).finrank_eq.symm.trans
       (Module.finrank_linearMap_self ℝ ℝ E)
-  simp only [ChartDomain, Parameters, Rows, Module.finrank_prod, Module.finrank_pi,
+  simp only [qz, Parameters, Rows, Module.finrank_prod, Module.finrank_pi,
     Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hdual]
   change Module.finrank ℝ E + (n + n * Module.finrank ℝ E) <
     (n + 1) * Module.finrank ℝ E + (n + 1)
@@ -2694,11 +2694,11 @@ theorem dense_regular {n : ℕ} {F : E → Fin (n + 1) → ℝ} {U : Set E}
     Dense {p : Parameters E (n + 1) | ∀ x ∈ U,
       F x + (ContinuousLinearMap.pi p.1) x + p.2 = 0 →
       Function.Surjective (fderiv ℝ F x + ContinuousLinearMap.pi p.1)} := by
-  let S : Set (ChartDomain E n) := Prod.fst ⁻¹' U
+  let S : Set (qz E n) := Prod.fst ⁻¹' U
   let B : Set (Parameters E (n + 1)) := ⋃ i, chart F i '' S
   have hS : IsOpen S := hU.preimage continuous_fst
   have hdim (i : Fin (n + 1)) :
-      dimH (chart F i '' S) ≤ Module.finrank ℝ (ChartDomain E n) := by
+      dimH (chart F i '' S) ≤ Module.finrank ℝ (qz E n) := by
     calc
       _ ≤ dimH S := by
         have h := dimH_image_le_of_locally_holder_on (r := 1) (f := chart F i)
@@ -2709,7 +2709,7 @@ theorem dense_regular {n : ℕ} {F : E → Fin (n + 1) → ℝ} {U : Set E}
         obtain ⟨C, t, ht, hLip⟩ :=
           ((chart_smooth hU hF i).contDiffAt (hS.mem_nhds hz)).exists_lipschitzOnWith
         exact ⟨C, t, mem_nhdsWithin_of_mem_nhds ht, hLip.holderOnWith⟩
-      _ ≤ _ := Real.dimH_univ_eq_finrank (ChartDomain E n) ▸ dimH_mono (subset_univ S)
+      _ ≤ _ := Real.dimH_univ_eq_finrank (qz E n) ▸ dimH_mono (subset_univ S)
   have hB : dimH B < Module.finrank ℝ (Parameters E (n + 1)) := by
     rw [show dimH B = ⨆ i, dimH (chart F i '' S) from dimH_iUnion _]
     exact (iSup_le hdim).trans_lt (by exact_mod_cast parameter_finranks (E := E) n)
@@ -2765,43 +2765,43 @@ theorem exists_regular_cutoff {n : ℕ} {G : E → Fin (n + 1) → ℝ} {χ : E 
 
 end RegularAffine
 
-private abbrev FillingAmbient := ℝ × FrameAmbient
+private abbrev qB := ℝ × qE
 
-private def fillingTime (t : ℝ) : I :=
+private def zd (t : ℝ) : I :=
   ⟨max 0 (min 1 (2 * t - 1/2)), le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
 
-private theorem fillingTime_continuous : Continuous fillingTime := by
+private theorem fillingTime_continuous : Continuous zd := by
   apply Continuous.subtype_mk
   exact continuous_const.max (continuous_const.min (by fun_prop))
 
-private theorem fillingTime_zero {t : ℝ} (h : t ≤ 1/4) : fillingTime t = 0 := by
+private theorem fillingTime_zero {t : ℝ} (h : t ≤ 1/4) : zd t = 0 := by
   apply Subtype.ext
   change max 0 (min 1 (2 * t - 1/2)) = 0
   rw [min_eq_right (by linarith), max_eq_left (by linarith)]
 
-private theorem fillingTime_one : fillingTime 1 = 1 := by
+private theorem fillingTime_one : zd 1 = 1 := by
   apply Subtype.ext
-  norm_num [fillingTime]
+  norm_num [zd]
 
-private def fillingCube (x : FrameAmbient) : I^Fin 4 :=
+private def ze (x : qE) : I^Fin 4 :=
   fun i => ⟨max 0 (min 1 ((x i + 1) / 2)), le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
 
-private theorem fillingCube_continuous : Continuous fillingCube := by
+private theorem fillingCube_continuous : Continuous ze := by
   apply continuous_pi
   intro i
   apply Continuous.subtype_mk
   exact continuous_const.max (continuous_const.min (by fun_prop))
 
-private theorem fillingCube_center {x : FrameAmbient} (hx : ‖x‖ ≤ 1) :
-    (fun i => 2 * (fillingCube x i : ℝ) - 1) = x := by
+private theorem fillingCube_center {x : qE} (hx : ‖x‖ ≤ 1) :
+    (fun i => 2 * (ze x i : ℝ) - 1) = x := by
   funext i
   have h := abs_le.mp (show |x i| ≤ 1 from (norm_le_pi_norm x i).trans hx)
   change 2 * max 0 (min 1 ((x i + 1) / 2)) - 1 = x i
   rw [min_eq_right (by linarith), max_eq_right (by linarith)]
   ring
 
-private theorem fillingCube_boundary {x : FrameAmbient} (hx : ‖x‖ = 1) :
-    fillingCube x ∈ Cube.boundary (Fin 4) := by
+private theorem fillingCube_boundary {x : qE} (hx : ‖x‖ = 1) :
+    ze x ∈ Cube.boundary (Fin 4) := by
   have hbound (i : Fin 4) : |x i| ≤ 1 := (norm_le_pi_norm x i).trans_eq hx
   obtain ⟨i, hi⟩ : ∃ i : Fin 4, |x i| = 1 := by
     by_contra! h
@@ -2819,15 +2819,15 @@ private theorem fillingCube_boundary {x : FrameAmbient} (hx : ‖x‖ = 1) :
     change max 0 (min 1 ((x i + 1) / 2)) = 0
     norm_num [h]
 
-private theorem frameRaw_small {x : FrameAmbient} (hx : ‖frameRaw x‖ ≤ 1/8) :
-    1/4 < frameRho x ∧ ‖x‖ ≤ 3/4 := by
-  have hval (j : Fin 3) : |frameRaw x j| ≤ 1/8 := (norm_le_pi_norm _ j).trans hx
-  have hrange := abs_le.mp (show |frameRho x - 1/2| ≤ 1/8 from hval 0)
-  have hlo : 1/4 < frameRho x := by linarith [hrange.1]
-  have hhi : frameRho x ≤ 5/8 := by linarith [hrange.2]
-  have hρ2 : frameRho x ^ 2 ≤ (5/8 : ℝ)^2 := by
+private theorem frameRaw_small {x : qE} (hx : ‖qQ x‖ ≤ 1/8) :
+    1/4 < qO x ∧ ‖x‖ ≤ 3/4 := by
+  have hval (j : Fin 3) : |qQ x j| ≤ 1/8 := (norm_le_pi_norm _ j).trans hx
+  have hrange := abs_le.mp (show |qO x - 1/2| ≤ 1/8 from hval 0)
+  have hlo : 1/4 < qO x := by linarith [hrange.1]
+  have hhi : qO x ≤ 5/8 := by linarith [hrange.2]
+  have hρ2 : qO x ^ 2 ≤ (5/8 : ℝ)^2 := by
     gcongr
-  have hsq (j : Fin 3) : frameRaw x j ^ 2 ≤ (1/8 : ℝ)^2 := by
+  have hsq (j : Fin 3) : qQ x j ^ 2 ≤ (1/8 : ℝ)^2 := by
     rw [← sq_abs]
     gcongr
     exact hval j
@@ -2847,33 +2847,33 @@ private theorem frameRaw_small {x : FrameAmbient} (hx : ‖frameRaw x‖ ≤ 1/8
   · change x 3 ^ 2 ≤ _
     nlinarith [hsq 1, hsq 2, sq_nonneg (x 2)]
 
-private def frameValue (x : FrameAmbient) : CenteredCube := (8 : ℝ) • frameRaw x
+private def qF (x : qE) : qA := (8 : ℝ) • qQ x
 
-private theorem frameValue_norm (x : FrameAmbient) : ‖frameValue x‖ = 8 * ‖frameRaw x‖ := by
-  rw [frameValue, norm_smul]
+private theorem frameValue_norm (x : qE) : ‖qF x‖ = 8 * ‖qQ x‖ := by
+  rw [qF, norm_smul]
   norm_num
 
-private theorem frameValue_continuous : Continuous frameValue := frameRaw_continuous.const_smul (8 : ℝ)
+private theorem frameValue_continuous : Continuous qF := frameRaw_continuous.const_smul (8 : ℝ)
 
-private theorem frameValue_smooth {x : FrameAmbient} (hx : ‖frameValue x‖ ≤ 1) :
-    ContDiffAt ℝ ↑(⊤ : ℕ∞) frameValue x := by
+private theorem frameValue_smooth {x : qE} (hx : ‖qF x‖ ≤ 1) :
+    ContDiffAt ℝ ↑(⊤ : ℕ∞) qF x := by
   have h := frameValue_norm x
-  exact (frameRaw_smooth_nearCore (frameRaw_small (by linarith : ‖frameRaw x‖ ≤ 1/8)).1).const_smul 8
+  exact (zh (frameRaw_small (by linarith : ‖qQ x‖ ≤ 1/8)).1).const_smul 8
 
-private theorem frameValue_fderiv {x : FrameAmbient} (hx : frameValue x = 0) :
-    fderiv ℝ frameValue x = (8 : ℝ) • fderiv ℝ frameRaw x := by
-  have h : frameRaw x = 0 := by simpa [frameValue] using hx
-  have hρ : 1/4 < frameRho x := (frameRaw_small (by rw [h, norm_zero]; norm_num)).1
-  exact (((frameRaw_smooth_nearCore hρ).differentiableAt (by simp)).hasFDerivAt.const_smul (8 : ℝ)).fderiv
+private theorem frameValue_fderiv {x : qE} (hx : qF x = 0) :
+    fderiv ℝ qF x = (8 : ℝ) • fderiv ℝ qQ x := by
+  have h : qQ x = 0 := by simpa [qF] using hx
+  have hρ : 1/4 < qO x := (frameRaw_small (by rw [h, norm_zero]; norm_num)).1
+  exact (((zh hρ).differentiableAt (by simp)).hasFDerivAt.const_smul (8 : ℝ)).fderiv
 
-private theorem frameValue_regular {x : FrameAmbient} (hx : frameValue x = 0) :
-    Function.Surjective (fderiv ℝ frameValue x) := by
-  have h : frameRaw x = 0 := by simpa [frameValue] using hx
+private theorem frameValue_regular {x : qE} (hx : qF x = 0) :
+    Function.Surjective (fderiv ℝ qF x) := by
+  have h : qQ x = 0 := by simpa [qF] using hx
   rw [frameValue_fderiv hx]
   intro z
   obtain ⟨v, hv⟩ := frameDeriv_surjective x h ((8 : ℝ)⁻¹ • z)
   refine ⟨v, ?_⟩
-  change (8 : ℝ) • fderiv ℝ frameRaw x v = z
+  change (8 : ℝ) • fderiv ℝ qQ x v = z
   rw [hv, smul_smul]
   norm_num
 
@@ -2882,17 +2882,17 @@ private theorem frameDepth_coord {s : SphereThree} (hs : 1/2 ≤ cubeDepth s) :
   obtain ⟨x, rfl⟩ := (Quot.mk_surjective : Function.Surjective cubeToSphere) s
   change 1/2 ≤ cubeDepth (cubeToSphere x) at hs
   change ‖cubeCoordinates (cubeToSphere x)‖ = 1 - cubeDepth (cubeToSphere x)
-  rw [cubeCoordinates_apply ((by norm_num : (1/4 : ℝ) ≤ 1/2).trans hs)]
-  change ‖centerCube x‖ = 1 - (1 - ‖centerCube x‖)
+  rw [qa ((by norm_num : (1/4 : ℝ) ≤ 1/2).trans hs)]
+  change ‖qC x‖ = 1 - (1 - ‖qC x‖)
   ring
 
-private def fillingCutoff (x : FillingAmbient) : ℝ := expNegInvGlue (x.1 - 1/8)
+private def zJ (x : qB) : ℝ := expNegInvGlue (x.1 - 1/8)
 
-private theorem fillingCutoff_smooth : ContDiff ℝ ↑(⊤ : ℕ∞) fillingCutoff :=
+private theorem fillingCutoff_smooth : ContDiff ℝ ↑(⊤ : ℕ∞) zJ :=
   expNegInvGlue.contDiff.comp (by fun_prop)
 
-private theorem fillingCutoff_bound (x : FillingAmbient) : ‖fillingCutoff x‖ ≤ 1 := by
-  unfold fillingCutoff
+private theorem fillingCutoff_bound (x : qB) : ‖zJ x‖ ≤ 1 := by
+  unfold zJ
   rw [Real.norm_eq_abs, abs_of_nonneg (expNegInvGlue.nonneg _)]
   unfold expNegInvGlue
   split_ifs with h
@@ -2900,64 +2900,64 @@ private theorem fillingCutoff_bound (x : FillingAmbient) : ‖fillingCutoff x‖
   · have hp : 0 < x.1 - 1/8 := lt_of_not_ge h
     exact Real.exp_le_one_iff.mpr (neg_nonpos.mpr (inv_nonneg.mpr hp.le))
 
-private def frameHeight (α β : ℝ) : FillingAmbient →L[ℝ] ℝ :=
-  ContinuousLinearMap.fst ℝ ℝ FrameAmbient +
-    α • (ContinuousLinearMap.proj 2).comp (ContinuousLinearMap.snd ℝ ℝ FrameAmbient) +
-    β • (ContinuousLinearMap.proj 3).comp (ContinuousLinearMap.snd ℝ ℝ FrameAmbient)
+private def qx (α β : ℝ) : qB →L[ℝ] ℝ :=
+  ContinuousLinearMap.fst ℝ ℝ qE +
+    α • (ContinuousLinearMap.proj 2).comp (ContinuousLinearMap.snd ℝ ℝ qE) +
+    β • (ContinuousLinearMap.proj 3).comp (ContinuousLinearMap.snd ℝ ℝ qE)
 
-private theorem frameHeight_apply (α β : ℝ) (x : FillingAmbient) :
-    frameHeight α β x = x.1 + α * x.2 2 + β * x.2 3 := rfl
+private theorem qq (α β : ℝ) (x : qB) :
+    qx α β x = x.1 + α * x.2 2 + β * x.2 3 := rfl
 
 private structure FramedLevel where
-  F : FillingAmbient → CenteredCube
+  F : qB → qA
   smooth : ContDiff ℝ ↑(⊤ : ℕ∞) F
-  U : Set FillingAmbient
+  U : Set qB
   open_U : IsOpen U
   compact : IsCompact {x ∈ U | 0 ≤ x.1 ∧ F x = 0}
   regular : ∀ x ∈ U, 0 ≤ x.1 → F x = 0 → Function.Surjective (fderiv ℝ F x)
-  boundary : ∀ w : FrameAmbient, (0, w) ∈ U ∧ F (0, w) = 0 ↔ frameValue w = 0
+  boundary : ∀ w : qE, (0, w) ∈ U ∧ F (0, w) = 0 ↔ qF w = 0
   extendedRegular : ∀ x ∈ U, -1/2 < x.1 → F x = 0 → Function.Surjective (fderiv ℝ F x)
   tiltedCompact : ∀ α β : ℝ, |α| + |β| < 1/16 →
-    IsCompact {x ∈ U ∩ {y | -1/2 < y.1} | 0 ≤ frameHeight α β x ∧ F x = 0}
+    IsCompact {x ∈ U ∩ {y | -1/2 < y.1} | 0 ≤ qx α β x ∧ F x = 0}
   tiltedBoundary : ∀ α β : ℝ, |α| + |β| < 1/16 →
-    ∀ x ∈ U, frameHeight α β x = 0 → F x = 0 → x.1 = 0 ∧ frameValue x.2 = 0
-  collar : ∀ w : FrameAmbient, frameValue w = 0 →
-    F =ᶠ[𝓝 ((0 : ℝ), w)] frameValue ∘ Prod.snd
+    ∀ x ∈ U, qx α β x = 0 → F x = 0 → x.1 = 0 ∧ qF x.2 = 0
+  collar : ∀ w : qE, qF w = 0 →
+    F =ᶠ[𝓝 ((0 : ℝ), w)] qF ∘ Prod.snd
 
 /- Smooth a hypothetical contraction while preserving the prescribed collar.
 The regular zero set is compact above each sufficiently small tilt. -/
 private theorem frameNull_regularFilling (h : GenLoop.Homotopic twistedCircleLoop GenLoop.const) :
     Nonempty FramedLevel := by
   obtain ⟨H⟩ := h
-  let F : FillingAmbient → SphereThree := fun x => H (fillingTime x.1, fillingCube x.2)
+  let F : qB → SphereThree := fun x => H (zd x.1, ze x.2)
   have hF : Continuous F := H.continuous_toFun.comp
     ((fillingTime_continuous.comp continuous_fst).prodMk (fillingCube_continuous.comp continuous_snd))
   let d := cubeDepth ∘ F
   let G₀ := cubeCoordinates ∘ F
   have hd : Continuous d := cubeDepth.continuous.comp hF
   have hG₀ : Continuous G₀ := cubeCoordinates.continuous.comp hF
-  have hbottom (x : FillingAmbient) (ht : x.1 ≤ 1/4) (hx : ‖x.2‖ ≤ 1) :
-      F x = cubeChart (frameValue x.2) := by
-    change H.toFun (fillingTime x.1, fillingCube x.2) = _
+  have hbottom (x : qB) (ht : x.1 ≤ 1/4) (hx : ‖x.2‖ ≤ 1) :
+      F x = cubeChart (qF x.2) := by
+    change H.toFun (zd x.1, ze x.2) = _
     rw [fillingTime_zero ht, H.map_zero_left]
-    change cubeChart ((1/8 : ℝ)⁻¹ • frameRaw (fun i => 2 * (fillingCube x.2 i : ℝ) - 1)) = _
+    change cubeChart ((1/8 : ℝ)⁻¹ • qQ (fun i => 2 * (ze x.2 i : ℝ) - 1)) = _
     rw [fillingCube_center hx]
-    norm_num [frameValue]
-  have htop (x : FillingAmbient) (ht : x.1 = 1) : d x = 0 := by
-    change cubeDepth (H.toFun (fillingTime x.1, fillingCube x.2)) = 0
+    norm_num [qF]
+  have htop (x : qB) (ht : x.1 = 1) : d x = 0 := by
+    change cubeDepth (H.toFun (zd x.1, ze x.2)) = 0
     rw [ht, fillingTime_one, H.map_one_left]
-    exact cubeDepth_base
-  have hside (x : FillingAmbient) (hx : ‖x.2‖ = 1) : d x = 0 := by
-    change cubeDepth (H.toFun (fillingTime x.1, fillingCube x.2)) = 0
+    exact zC
+  have hside (x : qB) (hx : ‖x.2‖ = 1) : d x = 0 := by
+    change cubeDepth (H.toFun (zd x.1, ze x.2)) = 0
     have hb := fillingCube_boundary hx
-    have he : H.toFun (fillingTime x.1, fillingCube x.2) = sphereBase :=
+    have he : H.toFun (zd x.1, ze x.2) = sphereBase :=
       (H.prop' _ _ hb).trans (GenLoop.boundary _ _ hb)
-    rw [he, cubeDepth_base]
-  let L : Set FillingAmbient :=
-    {x | x.1 ≤ 3/16} ∩ {x | ‖frameValue x.2‖ ≤ 1/8}
-  let V : Set FillingAmbient :=
-    {x | x.1 < 1/4} ∩ {x | ‖frameValue x.2‖ < 1/2}
-  have hvalCont : Continuous (fun x : FillingAmbient => ‖frameValue x.2‖) :=
+    rw [he, zC]
+  let L : Set qB :=
+    {x | x.1 ≤ 3/16} ∩ {x | ‖qF x.2‖ ≤ 1/8}
+  let V : Set qB :=
+    {x | x.1 < 1/4} ∩ {x | ‖qF x.2‖ < 1/2}
+  have hvalCont : Continuous (fun x : qB => ‖qF x.2‖) :=
     (frameValue_continuous.comp continuous_snd).norm
   have hL : IsClosed L :=
     (isClosed_le continuous_fst continuous_const).inter (isClosed_le hvalCont continuous_const)
@@ -2966,22 +2966,22 @@ private theorem frameNull_regularFilling (h : GenLoop.Homotopic twistedCircleLoo
   have hLV : L ⊆ V := by
     intro x hx
     have ht : x.1 ≤ 3/16 := hx.1
-    have hw : ‖frameValue x.2‖ ≤ 1/8 := hx.2
+    have hw : ‖qF x.2‖ ≤ 1/8 := hx.2
     exact ⟨ht.trans_lt (by norm_num), hw.trans_lt (by norm_num)⟩
-  have hlocal : EqOn G₀ (frameValue ∘ Prod.snd) V := by
+  have hlocal : EqOn G₀ (qF ∘ Prod.snd) V := by
     intro x hx
     have ht : x.1 < 1/4 := hx.1
-    have hv : ‖frameValue x.2‖ < 1/2 := hx.2
-    have hraw : ‖frameRaw x.2‖ ≤ 1/8 := by linarith [frameValue_norm x.2]
+    have hv : ‖qF x.2‖ < 1/2 := hx.2
+    have hraw : ‖qQ x.2‖ ≤ 1/8 := by linarith [frameValue_norm x.2]
     have hs := (frameRaw_small hraw).2.trans (by norm_num : (3/4 : ℝ) ≤ 1)
-    change cubeCoordinates (F x) = frameValue x.2
+    change cubeCoordinates (F x) = qF x.2
     rw [hbottom x ht.le hs, cubeCoordinates_chart (hv.le.trans (by norm_num))]
   have hGs : ContDiffOn ℝ ↑(⊤ : ℕ∞) G₀ V := by
     intro x hx
-    have hv : ‖frameValue x.2‖ < 1/2 := hx.2
+    have hv : ‖qF x.2‖ < 1/2 := hx.2
     have hs := (frameValue_smooth (hv.le.trans (by norm_num))).comp x
       (contDiff_snd.contDiffAt (x := x))
-    have he : G₀ =ᶠ[𝓝 x] frameValue ∘ Prod.snd :=
+    have he : G₀ =ᶠ[𝓝 x] qF ∘ Prod.snd :=
       Filter.Eventually.mono (hV.mem_nhds hx) fun y hy => hlocal hy
     exact (hs.congr_of_eventuallyEq he).contDiffWithinAt
   obtain ⟨g, hg, hdist, heq, -⟩ := hG₀.exists_contDiff_approx_and_eqOn ⊤
@@ -2993,10 +2993,10 @@ private theorem frameNull_regularFilling (h : GenLoop.Homotopic twistedCircleLoo
   obtain ⟨p, hp, hreg⟩ := RegularAffine.exists_regular_cutoff (n := 2)
     (hg.of_le h2) (fillingCutoff_smooth.of_le h2) (ε := 1/64) (by norm_num)
   let A := ContinuousLinearMap.pi p.1
-  let G : FillingAmbient → CenteredCube := fun x => g x + fillingCutoff x • (A x + p.2)
+  let G : qB → qA := fun x => g x + zJ x • (A x + p.2)
   have hG : ContDiff ℝ ↑(⊤ : ℕ∞) G :=
     hg.add (fillingCutoff_smooth.smul (A.contDiff.add contDiff_const))
-  have hnear (x : FillingAmbient) (hx : ‖x‖ ≤ 1) : ‖G x - G₀ x‖ < 1/16 := by
+  have hnear (x : qB) (hx : ‖x‖ ≤ 1) : ‖G x - G₀ x‖ < 1/16 := by
     have hA : ‖A x‖ ≤ ‖p‖ := by
       apply (pi_norm_le_iff_of_nonneg (norm_nonneg p)).mpr
       intro j
@@ -3007,26 +3007,26 @@ private theorem frameNull_regularFilling (h : GenLoop.Homotopic twistedCircleLoo
         _ ≤ ‖p‖ := (norm_le_pi_norm p.1 j).trans (norm_fst_le p)
     have hb : ‖A x + p.2‖ ≤ 2 * ‖p‖ := by
       linarith [norm_add_le (A x) p.2, norm_snd_le p]
-    have hcut : ‖fillingCutoff x • (A x + p.2)‖ ≤ 2 * ‖p‖ := by
+    have hcut : ‖zJ x • (A x + p.2)‖ ≤ 2 * ‖p‖ := by
       rw [norm_smul]
       exact (mul_le_of_le_one_left (norm_nonneg _) (fillingCutoff_bound x)).trans hb
-    have he : G x - G₀ x = (g x - G₀ x) + fillingCutoff x • (A x + p.2) := by
+    have he : G x - G₀ x = (g x - G₀ x) + zJ x • (A x + p.2) := by
       dsimp [G]
       abel
     rw [he]
     have hn : ‖g x - G₀ x‖ < 1/32 := by simpa only [dist_eq_norm] using hdist x
-    linarith [norm_add_le (g x - G₀ x) (fillingCutoff x • (A x + p.2))]
-  let Q : Set FillingAmbient := Icc (-1/2 : ℝ) 1 ×ˢ closedBall (0 : FrameAmbient) 1
-  let U : Set FillingAmbient :=
+    linarith [norm_add_le (g x - G₀ x) (zJ x • (A x + p.2))]
+  let Q : Set qB := Icc (-1/2 : ℝ) 1 ×ˢ closedBall (0 : qE) 1
+  let U : Set qB :=
     {x | x.1 < 1} ∩ ({x | ‖x.2‖ < 1} ∩ {x | 1/2 < d x})
   have hU : IsOpen U := (isOpen_lt continuous_fst continuous_const).inter
     ((isOpen_lt continuous_snd.norm continuous_const).inter (isOpen_lt continuous_const hd))
-  have hQnorm (x : FillingAmbient) (hx : x ∈ Q) : ‖x‖ ≤ 1 := by
+  have hQnorm (x : qB) (hx : x ∈ Q) : ‖x‖ ≤ 1 := by
     have ht : x.1 ∈ Icc (-1/2 : ℝ) 1 := hx.1
     have hw : ‖x.2‖ ≤ 1 := by simpa using hx.2
     rw [Prod.norm_def, max_le_iff, Real.norm_eq_abs, abs_le]
     exact ⟨⟨by linarith [ht.1], ht.2⟩, hw⟩
-  have hinside (x : FillingAmbient) (hx : x ∈ Q) (hD : 1/2 ≤ d x) (hzero : G x = 0) :
+  have hinside (x : qB) (hx : x ∈ Q) (hD : 1/2 ≤ d x) (hzero : G x = 0) :
       x ∈ U := by
     have ht : x.1 ≤ 1 := hx.1.2
     have hw : ‖x.2‖ ≤ 1 := by simpa using hx.2
@@ -3042,10 +3042,10 @@ private theorem frameNull_regularFilling (h : GenLoop.Homotopic twistedCircleLoo
       change 1 - d x < 1/16 at hn
       linarith
     exact ⟨ht', hw', hD'⟩
-  have hUQ (x : FillingAmbient) (hx : x ∈ U) (ht : -1/2 ≤ x.1) : x ∈ Q := by
+  have hUQ (x : qB) (hx : x ∈ U) (ht : -1/2 ≤ x.1) : x ∈ Q := by
     refine ⟨⟨ht, le_of_lt hx.1⟩, ?_⟩
     simpa only [mem_closedBall, dist_zero_right] using le_of_lt hx.2.1
-  have hpert (α β : ℝ) (x : FillingAmbient) (hx : ‖x.2‖ ≤ 1) :
+  have hpert (α β : ℝ) (x : qB) (hx : ‖x.2‖ ≤ 1) :
       |α * x.2 2 + β * x.2 3| ≤ |α| + |β| := by
     have hn (i : Fin 4) : |x.2 i| ≤ 1 := (norm_le_pi_norm x.2 i).trans hx
     calc
@@ -3055,9 +3055,9 @@ private theorem frameNull_regularFilling (h : GenLoop.Homotopic twistedCircleLoo
         exact add_le_add (mul_le_of_le_one_right (abs_nonneg _) (hn _))
           (mul_le_of_le_one_right (abs_nonneg _) (hn _))
   have htcompact (α β : ℝ) (hab : |α| + |β| < 1/16) :
-      IsCompact {x ∈ U ∩ {y | -1/2 < y.1} | 0 ≤ frameHeight α β x ∧ G x = 0} := by
-    have he : {x ∈ U ∩ {y | -1/2 < y.1} | 0 ≤ frameHeight α β x ∧ G x = 0} =
-        Q ∩ ({x | 1/2 ≤ d x} ∩ ({x | 0 ≤ frameHeight α β x} ∩ {x | G x = 0})) := by
+      IsCompact {x ∈ U ∩ {y | -1/2 < y.1} | 0 ≤ qx α β x ∧ G x = 0} := by
+    have he : {x ∈ U ∩ {y | -1/2 < y.1} | 0 ≤ qx α β x ∧ G x = 0} =
+        Q ∩ ({x | 1/2 ≤ d x} ∩ ({x | 0 ≤ qx α β x} ∩ {x | G x = 0})) := by
       ext x
       constructor
       · rintro ⟨⟨hxu, ht⟩, hheight, hz⟩
@@ -3067,63 +3067,63 @@ private theorem frameNull_regularFilling (h : GenLoop.Homotopic twistedCircleLoo
         have hw : ‖x.2‖ ≤ 1 := mem_closedBall_zero_iff.mp hxq.2
         have ht := le_abs_self (α*x.2 2 + β*x.2 3)
         have hb := hpert α β x hw
-        change 0 ≤ frameHeight α β x at hheight
-        rw [frameHeight_apply] at hheight
+        change 0 ≤ qx α β x at hheight
+        rw [qq] at hheight
         have hl : -1/2 < x.1 := by linarith
         exact ⟨⟨hinside x hxq hD hz, hl⟩, hheight, hz⟩
     rw [he]
     exact (isCompact_Icc.prod (isCompact_closedBall _ _)).inter_right
       ((isClosed_le continuous_const hd).inter
-        ((isClosed_le continuous_const (frameHeight α β).continuous).inter
+        ((isClosed_le continuous_const (qx α β).continuous).inter
           (isClosed_eq hG.continuous continuous_const)))
-  have hc0 : {x ∈ U ∩ {y | -1/2 < y.1} | 0 ≤ frameHeight 0 0 x ∧ G x = 0} =
+  have hc0 : {x ∈ U ∩ {y | -1/2 < y.1} | 0 ≤ qx 0 0 x ∧ G x = 0} =
       {x ∈ U | 0 ≤ x.1 ∧ G x = 0} := by
     ext x
-    simp only [mem_setOf_eq, mem_inter_iff, frameHeight_apply, zero_mul, add_zero]
+    simp only [mem_setOf_eq, mem_inter_iff, qq, zero_mul, add_zero]
     exact ⟨fun h => ⟨h.1.1, h.2⟩, fun h => ⟨⟨h.1, by linarith [h.2.1]⟩, h.2⟩⟩
   have hcompact := hc0 ▸ htcompact 0 0 (by norm_num)
-  have hleft_eq (x : FillingAmbient) (ht : x.1 ≤ 1/8) (hx : ‖frameValue x.2‖ ≤ 1/8) :
-      G x = frameValue x.2 := by
+  have hleft_eq (x : qB) (ht : x.1 ≤ 1/8) (hx : ‖qF x.2‖ ≤ 1/8) :
+      G x = qF x.2 := by
     have hxL : x ∈ L := ⟨ht.trans (by norm_num), hx⟩
-    have hχ : fillingCutoff x = 0 := expNegInvGlue.zero_of_nonpos (sub_nonpos.mpr ht)
-    change g x + fillingCutoff x • (A x + p.2) = frameValue x.2
+    have hχ : zJ x = 0 := expNegInvGlue.zero_of_nonpos (sub_nonpos.mpr ht)
+    change g x + zJ x • (A x + p.2) = qF x.2
     rw [hχ, zero_smul, add_zero]
     exact (heq hxL).trans (hlocal (hLV hxL))
-  have hleft_small (x : FillingAmbient) (hx : x ∈ U) (h0 : -1/2 ≤ x.1)
-      (ht : x.1 ≤ 1/8) (hz : G x = 0) : ‖frameValue x.2‖ < 1/8 := by
+  have hleft_small (x : qB) (hx : x ∈ U) (h0 : -1/2 ≤ x.1)
+      (ht : x.1 ≤ 1/8) (hz : G x = 0) : ‖qF x.2‖ < 1/8 := by
     have hD : 1/2 ≤ d x := le_of_lt hx.2.2
     have hFx := hbottom x (ht.trans (by norm_num)) (le_of_lt hx.2.1)
-    have hv : ‖frameValue x.2‖ < 1 := by
+    have hv : ‖qF x.2‖ < 1 := by
       by_contra! h
       change 1/2 ≤ cubeDepth (F x) at hD
-      rw [hFx, cubeChart_of_norm_ge h, cubeDepth_base] at hD
+      rw [hFx, cubeChart_of_norm_ge h, zC] at hD
       norm_num at hD
-    have hD' : ‖frameValue x.2‖ ≤ 1/2 := by
+    have hD' : ‖qF x.2‖ ≤ 1/2 := by
       change 1/2 ≤ cubeDepth (F x) at hD
-      rw [hFx, cubeDepth_chart hv.le] at hD
+      rw [hFx, zc hv.le] at hD
       linarith
-    have hcoord : G₀ x = frameValue x.2 := by
+    have hcoord : G₀ x = qF x.2 := by
       change cubeCoordinates (F x) = _
       rw [hFx, cubeCoordinates_chart (hD'.trans (by norm_num))]
     have hn := hnear x (hQnorm x (hUQ x hx h0))
     rw [hz, hcoord, zero_sub, norm_neg] at hn
     exact hn.trans (by norm_num)
-  have hleft_regular (x : FillingAmbient) (hx : x ∈ U) (h0 : -1/2 ≤ x.1)
+  have hleft_regular (x : qB) (hx : x ∈ U) (h0 : -1/2 ≤ x.1)
       (ht : x.1 ≤ 1/8) (hz : G x = 0) : Function.Surjective (fderiv ℝ G x) := by
     have hv := hleft_small x hx h0 ht hz
-    have hvzero : frameValue x.2 = 0 := (hleft_eq x ht hv.le).symm.trans hz
-    let S := {w | ‖frameValue w‖ < 1/8}
+    have hvzero : qF x.2 = 0 := (hleft_eq x ht hv.le).symm.trans hz
+    let S := {w | ‖qF w‖ < 1/8}
     have hS : IsOpen S := isOpen_lt frameValue_continuous.norm continuous_const
-    have he : (fun w : FrameAmbient => G (x.1, w)) =ᶠ[𝓝 x.2] frameValue :=
+    have he : (fun w : qE => G (x.1, w)) =ᶠ[𝓝 x.2] qF :=
       Filter.Eventually.mono (hS.mem_nhds hv) fun w hw =>
         hleft_eq (x.1, w) ht (le_of_lt hw)
-    let L := ContinuousLinearMap.inr ℝ ℝ FrameAmbient
-    have hslice : HasFDerivAt (fun w : FrameAmbient => (x.1, w)) L x.2 := by
-      have heq' : (fun w : FrameAmbient => L w + (x.1, 0)) = (fun w => (x.1, w)) := by
+    let L := ContinuousLinearMap.inr ℝ ℝ qE
+    have hslice : HasFDerivAt (fun w : qE => (x.1, w)) L x.2 := by
+      have heq' : (fun w : qE => L w + (x.1, 0)) = (fun w => (x.1, w)) := by
         funext w
         change (0 + x.1, w + 0) = (x.1, w)
         simp
-      have hd' := (L.hasFDerivAt (x := x.2)).add_const (x.1, (0 : FrameAmbient))
+      have hd' := (L.hasFDerivAt (x := x.2)).add_const (x.1, (0 : qE))
       rwa [heq'] at hd'
     have hds := ((hG.differentiable (by simp) x).hasFDerivAt).comp x.2 hslice
     have hzD := (hds.congr_of_eventuallyEq he.symm).fderiv
@@ -3131,7 +3131,7 @@ private theorem frameNull_regularFilling (h : GenLoop.Homotopic twistedCircleLoo
     obtain ⟨v, hv⟩ := frameValue_regular hvzero z
     refine ⟨L v, ?_⟩
     rw [← ContinuousLinearMap.comp_apply, ← hzD, hv]
-  have hregAll (x : FillingAmbient) (hx : x ∈ U) (h0 : -1/2 < x.1) (hz : G x = 0) :
+  have hregAll (x : qB) (hx : x ∈ U) (h0 : -1/2 < x.1) (hz : G x = 0) :
       Function.Surjective (fderiv ℝ G x) := by
     rcases le_or_gt x.1 (1/8 : ℝ) with ht | ht
     · exact hleft_regular x hx h0.le ht hz
@@ -3145,12 +3145,12 @@ private theorem frameNull_regularFilling (h : GenLoop.Homotopic twistedCircleLoo
       have hs := hleft_small (0, w) hx (by norm_num) (by norm_num) hz
       exact (hleft_eq (0, w) (by norm_num) hs.le).symm.trans hz
     · intro hw
-      have hraw : frameRaw w = 0 := by simpa [frameValue] using hw
+      have hraw : qQ w = 0 := by simpa [qF] using hw
       have hnorm : ‖w‖ ≤ 3/4 := (frameRaw_small (by rw [hraw, norm_zero]; norm_num)).2
       have hFx := hbottom (0, w) (by norm_num) (hnorm.trans (by norm_num))
       refine ⟨⟨by norm_num, hnorm.trans_lt (by norm_num), ?_⟩, ?_⟩
       · change 1/2 < cubeDepth (F (0, w))
-        rw [hFx, hw, cubeDepth_chart (by norm_num), norm_zero]
+        rw [hFx, hw, zc (by norm_num), norm_zero]
         norm_num
       · rw [hleft_eq (0, w) (by norm_num) (by simpa only [hw, norm_zero] using
           (show (0 : ℝ) ≤ 1/8 by norm_num)), hw]
@@ -3160,18 +3160,18 @@ private theorem frameNull_regularFilling (h : GenLoop.Homotopic twistedCircleLoo
     have hle := le_abs_self (α*x.2 2 + β*x.2 3)
     have hge := le_abs_self (-(α*x.2 2 + β*x.2 3))
     rw [abs_neg] at hge
-    rw [frameHeight_apply] at ht
+    rw [qq] at ht
     have hsmall := hleft_small x hx (by linarith) (by linarith) hz
-    have hw : frameValue x.2 = 0 := (hleft_eq x (by linarith) hsmall.le).symm.trans hz
-    have hraw : frameRaw x.2 = 0 := by simpa [frameValue] using hw
-    obtain ⟨-, hz2, hz3⟩ := (frameRaw_zero_iff _).mp hraw
+    have hw : qF x.2 = 0 := (hleft_eq x (by linarith) hsmall.le).symm.trans hz
+    have hraw : qQ x.2 = 0 := by simpa [qF] using hw
+    obtain ⟨-, hz2, hz3⟩ := (qh _).mp hraw
     simpa [hz2, hz3, hw] using ht
   · intro w hw
-    have hO : IsOpen ({x : FillingAmbient | x.1 < 1/8} ∩
-        {x | ‖frameValue x.2‖ < 1/8}) :=
+    have hO : IsOpen ({x : qB | x.1 < 1/8} ∩
+        {x | ‖qF x.2‖ < 1/8}) :=
       (isOpen_lt continuous_fst continuous_const).inter (isOpen_lt hvalCont continuous_const)
-    have hwO : ((0 : ℝ), w) ∈ {x : FillingAmbient | x.1 < 1/8} ∩
-        {x | ‖frameValue x.2‖ < 1/8} := ⟨by norm_num, by simpa [hw]⟩
+    have hwO : ((0 : ℝ), w) ∈ {x : qB | x.1 < 1/8} ∩
+        {x | ‖qF x.2‖ < 1/8} := ⟨by norm_num, by simpa [hw]⟩
     filter_upwards [hO.mem_nhds hwO] with x hx
     exact hleft_eq x (le_of_lt hx.1) (le_of_lt hx.2)
 
@@ -3806,7 +3806,7 @@ theorem dimH_image_regular_level (p : E →L[ℝ] P) {g : E → F} {S : Set E}
     rw [dimH_bUnion hJ]
     exact iSup_le fun i => iSup_le fun _ => hbound i)
 
-theorem surjective_fderiv_prod_family {f : E → F} {G : E × P → F} {x : E} {p : P}
+theorem zo {f : E → F} {G : E × P → F} {x : E} {p : P}
     (hf : DifferentiableAt ℝ f x) (hG : DifferentiableAt ℝ G (x,p))
     (sf : Function.Surjective (fderiv ℝ f x)) (L : P →L[ℝ] F)
     (hLin : ∀ z : P, G (x,z) = L z + (G (x,0))) (sL : Function.Surjective L) :
@@ -3862,7 +3862,7 @@ theorem dimH_bad_direction {f : E → F} {S : Set E}
   · intro z hz
     exact Prod.ext (hzero z.1 hz.1) hz.2
   · rintro ⟨x,a⟩ hz
-    apply surjective_fderiv_prod_family (hf₁.differentiable (by norm_num) x)
+    apply zo (hf₁.differentiable (by norm_num) x)
       (hG.differentiable (by norm_num) (x,a)) (hregular x hz.1) (fderiv ℝ f x)
     · intro v
       simp [G]
@@ -4088,7 +4088,7 @@ theorem addHaar_bad_product_affine [FiniteDimensional ℝ P] [MeasurableSpace P]
     (fun z hz => Prod.ext (hzero z hz).1 (hzero z hz).2) _ hdim
   rintro ⟨x,p⟩ hz
   obtain ⟨L, hL, ha⟩ := haffine (x,p) hz
-  exact surjective_fderiv_prod_family (hf.differentiable (by norm_num) x)
+  exact zo (hf.differentiable (by norm_num) x)
     (hG.differentiable (by norm_num) (x,p)) (hregular (x,p) hz) L ha hL
 
 theorem dense_good_direction [MeasurableSpace E] [BorelSpace E] {f : E → F} {S : Set E}
@@ -4554,19 +4554,19 @@ variable {E P : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-private def derivParameter (g : P × ℝ → E) (z : P × ℝ) : P →L[ℝ] E :=
+private def zM (g : P × ℝ → E) (z : P × ℝ) : P →L[ℝ] E :=
   (fderiv ℝ g z).comp (ContinuousLinearMap.inl ℝ P ℝ)
 
 private theorem derivParameter_smooth {g : P × ℝ → E} {m n : WithTop ℕ∞}
     (hg : ContDiff ℝ n g) (hm : m+1 ≤ n) :
-    ContDiff ℝ m (derivParameter g) := by
-  unfold derivParameter
+    ContDiff ℝ m (zM g) := by
+  unfold zM
   exact ((ContinuousLinearMap.compL ℝ P (P × ℝ) E).contDiff.comp
     (hg.fderiv_right hm)).clm_apply contDiff_const
 
 private theorem derivParameter_deriv {g : P × ℝ → E} (hg : Differentiable ℝ g)
     (p : P) (t : ℝ) :
-    HasFDerivAt (fun x => g (x,t)) (derivParameter g (p,t)) p := by
+    HasFDerivAt (fun x => g (x,t)) (zM g (p,t)) p := by
   let L := ContinuousLinearMap.inl ℝ P ℝ
   have hL : HasFDerivAt (fun x : P => (x,t)) L p := by
     have he : (fun x : P => L x + (0,t)) = fun x => (x,t) := by
@@ -4579,18 +4579,18 @@ private theorem derivParameter_deriv {g : P × ℝ → E} (hg : Differentiable �
 
 private theorem integral_deriv {g : P × ℝ → E} (hg : ContDiff ℝ 1 g) (p : P) :
     HasFDerivAt (fun x => ∫ t in (0:ℝ)..1, g (x,t))
-      (∫ t in (0:ℝ)..1, derivParameter g (p,t)) p := by
+      (∫ t in (0:ℝ)..1, zM g (p,t)) p := by
   have hD := (derivParameter_smooth (m := 0) hg (by norm_num)).continuous
   have hc (x : P) : Continuous (fun t => g (x,t)) :=
     hg.continuous.comp (continuous_const.prodMk continuous_id)
-  have hdc : Continuous (fun t => derivParameter g (p,t)) :=
+  have hdc : Continuous (fun t => zM g (p,t)) :=
     hD.comp (continuous_const.prodMk continuous_id)
   let S : Set (P × ℝ) := closedBall p 1 ×ˢ Icc 0 1
   have hS : IsCompact S := (isCompact_closedBall _ _).prod isCompact_Icc
   have hn : S.Nonempty := ⟨(p,0), mem_closedBall_self (by norm_num), by simp⟩
   obtain ⟨b, hb, hmax⟩ := hS.exists_isMaxOn hn hD.norm.continuousOn
   apply intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le
-    (bound := fun _ => ‖derivParameter g b‖) (closedBall_mem_nhds p (by norm_num : (0:ℝ) < 1))
+    (bound := fun _ => ‖zM g b‖) (closedBall_mem_nhds p (by norm_num : (0:ℝ) < 1))
   · exact Eventually.of_forall fun x => (hc x).aestronglyMeasurable
   · exact (hc p).intervalIntegrable 0 1
   · exact hdc.aestronglyMeasurable
@@ -4603,8 +4603,8 @@ private theorem integral_deriv {g : P × ℝ → E} (hg : ContDiff ℝ 1 g) (p :
 
 private theorem integral_smooth_two {g : P × ℝ → E} (hg : ContDiff ℝ 3 g) :
     ContDiff ℝ 2 (fun x => ∫ t in (0:ℝ)..1, g (x,t)) := by
-  let g₁ := derivParameter g
-  let g₂ := derivParameter g₁
+  let g₁ := zM g
+  let g₂ := zM g₁
   have hg₁ : ContDiff ℝ 2 g₁ := derivParameter_smooth hg (by norm_num)
   have hg₂ : ContDiff ℝ 1 g₂ := derivParameter_smooth hg₁ (by norm_num)
   have hd₀ := integral_deriv (hg.of_le (by norm_num))
@@ -4668,16 +4668,16 @@ open scoped NNReal ENNReal
 
 noncomputable section
 
-private def FramedLevel.extDomain (M : FramedLevel) : Set FillingAmbient :=
+private def FramedLevel.extDomain (M : FramedLevel) : Set qB :=
   M.U ∩ {x | -1/2 < x.1}
 
 private theorem FramedLevel.extDomain_open (M : FramedLevel) : IsOpen M.extDomain :=
   M.open_U.inter (isOpen_lt continuous_const continuous_fst)
 
-private def FramedLevel.extLevel (M : FramedLevel) : Set FillingAmbient :=
+private def FramedLevel.extLevel (M : FramedLevel) : Set qB :=
   {x ∈ M.extDomain | M.F x = 0}
 
-private theorem FramedLevel.extLevel_regular (M : FramedLevel) {x : FillingAmbient}
+private theorem FramedLevel.extLevel_regular (M : FramedLevel) {x : qB}
     (hx : x ∈ M.extLevel) : Function.Surjective (fderiv ℝ M.F x) :=
   M.extendedRegular x hx.1.1 hx.1.2 hx.2
 
@@ -4696,23 +4696,23 @@ private theorem dense_of_hausdorff_null {E : Type*}
     exact hm
   exact (hU.measure_pos μH[Module.finrank ℝ E] hn).ne' (measure_mono_null hs hB)
 
-private def framedTangentMap (M : FramedLevel) (a b : FillingAmbient) (z : FillingAmbient × ℝ) :
-    CenteredCube × CenteredCube :=
+private def qR (M : FramedLevel) (a b : qB) (z : qB × ℝ) :
+    qA × qA :=
   (M.F z.1, fderiv ℝ M.F z.1 (b + z.2 • a))
 
-private theorem filling_finrank : Module.finrank ℝ FillingAmbient = 5 := by
-  simp [FillingAmbient, FrameAmbient, Module.finrank_prod]
+private theorem zb : Module.finrank ℝ qB = 5 := by
+  simp [qB, qE, Module.finrank_prod]
 
-private theorem centered_finrank : Module.finrank ℝ CenteredCube = 3 := by
-  simp [CenteredCube]
+private theorem zI : Module.finrank ℝ qA = 3 := by
+  simp [qA]
 
-private theorem tangent_good_dense (M : FramedLevel) (a : FillingAmbient) :
-    Dense {b : FillingAmbient | ∀ z : FillingAmbient × ℝ, z.1 ∈ M.extLevel →
-      framedTangentMap M a b z = 0 → Function.Surjective (fderiv ℝ (framedTangentMap M a b) z)} := by
-  let S : Set ((FillingAmbient × ℝ) × FillingAmbient) :=
-    {z | z.1.1 ∈ M.extLevel ∧ framedTangentMap M a z.2 z.1 = 0}
-  let F := M.F ∘ (Prod.fst : FillingAmbient × ℝ → FillingAmbient)
-  let G := fun z : (FillingAmbient × ℝ) × FillingAmbient =>
+private theorem tangent_good_dense (M : FramedLevel) (a : qB) :
+    Dense {b : qB | ∀ z : qB × ℝ, z.1 ∈ M.extLevel →
+      qR M a b z = 0 → Function.Surjective (fderiv ℝ (qR M a b) z)} := by
+  let S : Set ((qB × ℝ) × qB) :=
+    {z | z.1.1 ∈ M.extLevel ∧ qR M a z.2 z.1 = 0}
+  let F := M.F ∘ (Prod.fst : qB × ℝ → qB)
+  let G := fun z : (qB × ℝ) × qB =>
     fderiv ℝ M.F z.1.1 (z.2 + z.1.2 • a)
   have hF : ContDiff ℝ 1 F := (M.smooth.of_le (by simp)).comp contDiff_fst
   have hG : ContDiff ℝ 1 G :=
@@ -4720,77 +4720,77 @@ private theorem tangent_good_dense (M : FramedLevel) (a : FillingAmbient) :
       (WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top))).comp
       (contDiff_fst.comp contDiff_fst)) (by fun_prop)
   have hnull := RegularProjection.addHaar_bad_product_affine
-    (μH[Module.finrank ℝ FillingAmbient]) (S := S) hF hG
+    (μH[Module.finrank ℝ qB]) (S := S) hF hG
     (fun z hz => ⟨hz.1.2, congrArg Prod.snd hz.2⟩) (by
       intro z hz
       have h := (M.smooth.differentiable (by simp) z.1.1).hasFDerivAt.comp z.1
-        (ContinuousLinearMap.fst ℝ FillingAmbient ℝ).hasFDerivAt
+        (ContinuousLinearMap.fst ℝ qB ℝ).hasFDerivAt
       rw [show fderiv ℝ F z.1 = _ from h.fderiv]
       exact (M.extLevel_regular hz.1).comp (fun x => ⟨(x,0), rfl⟩)) (by
       intro z hz
       exact ⟨fderiv ℝ M.F z.1.1, M.extLevel_regular hz.1, fun b => by
-        simp [G, map_add]⟩) (by simp [Module.finrank_prod, filling_finrank, centered_finrank])
+        simp [G, map_add]⟩) (by simp [Module.finrank_prod, zb, zI])
   apply (dense_of_hausdorff_null hnull).mono
   intro b hb z hz hzero
   by_contra hn
   exact hb ⟨z, ⟨hz, hzero⟩, hn⟩
 
-private def planeDet (a b : FillingAmbient) : ℝ := a.2 2 * b.2 3 - a.2 3 * b.2 2
+private def qo (a b : qB) : ℝ := a.2 2 * b.2 3 - a.2 3 * b.2 2
 
-private def planeAlpha (a b : FillingAmbient) : ℝ :=
-  (a.2 3 * b.1 - b.2 3 * a.1) / planeDet a b
+private def zQ (a b : qB) : ℝ :=
+  (a.2 3 * b.1 - b.2 3 * a.1) / qo a b
 
-private def planeBeta (a b : FillingAmbient) : ℝ :=
-  (b.2 2 * a.1 - a.2 2 * b.1) / planeDet a b
+private def za (a b : qB) : ℝ :=
+  (b.2 2 * a.1 - a.2 2 * b.1) / qo a b
 
-private theorem planeHeight_zero (a b : FillingAmbient) (h : planeDet a b ≠ 0) :
-    frameHeight (planeAlpha a b) (planeBeta a b) a = 0 ∧
-    frameHeight (planeAlpha a b) (planeBeta a b) b = 0 := by
-  simp only [frameHeight_apply, planeAlpha, planeBeta]
-  constructor <;> field_simp <;> unfold planeDet <;> ring
+private theorem planeHeight_zero (a b : qB) (h : qo a b ≠ 0) :
+    qx (zQ a b) (za a b) a = 0 ∧
+    qx (zQ a b) (za a b) b = 0 := by
+  simp only [qq, zQ, za]
+  constructor <;> field_simp <;> unfold qo <;> ring
 
 private structure FramedDirections (M : FramedLevel) where
-  a : FillingAmbient
-  b : FillingAmbient
-  det_ne : planeDet a b ≠ 0
-  small : |planeAlpha a b| + |planeBeta a b| < 1/16
+  a : qB
+  b : qB
+  det_ne : qo a b ≠ 0
+  small : |zQ a b| + |za a b| < 1/16
   nonvanishing : ∀ x ∈ M.extLevel, fderiv ℝ M.F x a ≠ 0
-  secant : ∀ x : FillingAmbient, ∀ r : ℝ, 0 < r →
+  secant : ∀ x : qB, ∀ r : ℝ, 0 < r →
     x + r • a ∈ M.extLevel → x - r • a ∈ M.extLevel →
     Function.Surjective (fderiv ℝ
-      (fun v : FillingAmbient × ℝ => RegularProjection.secantMap M.F (v,a)) (x,r))
-  tangent : ∀ z : FillingAmbient × ℝ, z.1 ∈ M.extLevel → framedTangentMap M a b z = 0 →
-    Function.Surjective (fderiv ℝ (framedTangentMap M a b) z)
+      (fun v : qB × ℝ => RegularProjection.secantMap M.F (v,a)) (x,r))
+  tangent : ∀ z : qB × ℝ, z.1 ∈ M.extLevel → qR M a b z = 0 →
+    Function.Surjective (fderiv ℝ (qR M a b) z)
 
 private theorem framedDirections_exists (M : FramedLevel) : Nonempty (FramedDirections M) := by
-  let a₀ : FillingAmbient := (0, ![0,0,1,0])
-  let b₀ : FillingAmbient := (0, ![0,0,0,1])
-  have hd0 : planeDet a₀ b₀ = 1 := by
-    norm_num [planeDet, a₀, b₀, Matrix.cons_val_zero, Matrix.cons_val_one,
+  let a₀ : qB := (0, ![0,0,1,0])
+  let b₀ : qB := (0, ![0,0,0,1])
+  have hd0 : qo a₀ b₀ = 1 := by
+    norm_num [qo, a₀, b₀, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val_three]
-  have hd : Continuous (fun p : FillingAmbient × FillingAmbient => planeDet p.1 p.2) := by
-    unfold planeDet; fun_prop
-  have ha0 : planeAlpha a₀ b₀ = 0 := by simp [planeAlpha, a₀, b₀]
-  have hb0 : planeBeta a₀ b₀ = 0 := by simp [planeBeta, a₀, b₀]
-  have ha : ContinuousAt (fun p : FillingAmbient × FillingAmbient => planeAlpha p.1 p.2) (a₀,b₀) := by
-    unfold planeAlpha
-    exact ContinuousAt.div (by fun_prop) hd.continuousAt (by change planeDet a₀ b₀ ≠ 0; simp [hd0])
-  have hb : ContinuousAt (fun p : FillingAmbient × FillingAmbient => planeBeta p.1 p.2) (a₀,b₀) := by
-    unfold planeBeta
-    exact ContinuousAt.div (by fun_prop) hd.continuousAt (by change planeDet a₀ b₀ ≠ 0; simp [hd0])
-  have hnear : ∀ᶠ p : FillingAmbient × FillingAmbient in 𝓝 (a₀,b₀),
-      planeDet p.1 p.2 ≠ 0 ∧ |planeAlpha p.1 p.2| + |planeBeta p.1 p.2| < 1/16 := by
-    have h₁ : ∀ᶠ p : FillingAmbient × FillingAmbient in 𝓝 (a₀,b₀), planeDet p.1 p.2 ≠ 0 :=
-      hd.continuousAt.eventually_ne (by change planeDet a₀ b₀ ≠ 0; simp [hd0])
-    have h₂ : ∀ᶠ p : FillingAmbient × FillingAmbient in 𝓝 (a₀,b₀),
-        |planeAlpha p.1 p.2| + |planeBeta p.1 p.2| < 1/16 :=
-      (ha.abs.add hb.abs).eventually_lt continuousAt_const (by change |planeAlpha a₀ b₀| + |planeBeta a₀ b₀| < _; norm_num [ha0,hb0])
+  have hd : Continuous (fun p : qB × qB => qo p.1 p.2) := by
+    unfold qo; fun_prop
+  have ha0 : zQ a₀ b₀ = 0 := by simp [zQ, a₀, b₀]
+  have hb0 : za a₀ b₀ = 0 := by simp [za, a₀, b₀]
+  have ha : ContinuousAt (fun p : qB × qB => zQ p.1 p.2) (a₀,b₀) := by
+    unfold zQ
+    exact ContinuousAt.div (by fun_prop) hd.continuousAt (by change qo a₀ b₀ ≠ 0; simp [hd0])
+  have hb : ContinuousAt (fun p : qB × qB => za p.1 p.2) (a₀,b₀) := by
+    unfold za
+    exact ContinuousAt.div (by fun_prop) hd.continuousAt (by change qo a₀ b₀ ≠ 0; simp [hd0])
+  have hnear : ∀ᶠ p : qB × qB in 𝓝 (a₀,b₀),
+      qo p.1 p.2 ≠ 0 ∧ |zQ p.1 p.2| + |za p.1 p.2| < 1/16 := by
+    have h₁ : ∀ᶠ p : qB × qB in 𝓝 (a₀,b₀), qo p.1 p.2 ≠ 0 :=
+      hd.continuousAt.eventually_ne (by change qo a₀ b₀ ≠ 0; simp [hd0])
+    have h₂ : ∀ᶠ p : qB × qB in 𝓝 (a₀,b₀),
+        |zQ p.1 p.2| + |za p.1 p.2| < 1/16 :=
+      (ha.abs.add hb.abs).eventually_lt continuousAt_const (by change |zQ a₀ b₀| + |za a₀ b₀| < _; norm_num [ha0,hb0])
     exact h₁.and h₂
   obtain ⟨ε, hε, hp⟩ := Metric.eventually_nhds_iff.mp hnear
   have hA := RegularProjection.dense_good_direction
     (M.smooth.of_le (WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top)) : ContDiff ℝ 2 M.F) (S := M.extLevel)
     (fun _ hx => hx.2) (fun _ hx => M.extLevel_regular hx) (by
-      norm_num [filling_finrank, centered_finrank]) (by norm_num [filling_finrank])
+      norm_num [zb, zI]) (by norm_num [zb])
   obtain ⟨a, ha, haR⟩ := (dense_iff_inter_open.mp hA) (ball a₀ ε) isOpen_ball
     ⟨a₀, mem_ball_self hε⟩
   obtain ⟨b, hb, hbR⟩ := (dense_iff_inter_open.mp (tangent_good_dense M a))
@@ -4802,8 +4802,8 @@ private theorem framedDirections_exists (M : FramedLevel) : Nonempty (FramedDire
 end
 
 private def FramedDirections.height {M : FramedLevel} (D : FramedDirections M) :
-    FillingAmbient →L[ℝ] ℝ :=
-  frameHeight (planeAlpha D.a D.b) (planeBeta D.a D.b)
+    qB →L[ℝ] ℝ :=
+  qx (zQ D.a D.b) (za D.a D.b)
 
 private theorem FramedDirections.height_a {M : FramedLevel} (D : FramedDirections M) :
     D.height D.a = 0 := (planeHeight_zero _ _ D.det_ne).1
@@ -4812,7 +4812,7 @@ private theorem FramedDirections.height_b {M : FramedLevel} (D : FramedDirection
     D.height D.b = 0 := (planeHeight_zero _ _ D.det_ne).2
 
 private def FramedDirections.cut {M : FramedLevel} (D : FramedDirections M) :
-    Set FillingAmbient :=
+    Set qB :=
   {x ∈ M.extLevel | 0 ≤ D.height x}
 
 private theorem FramedDirections.cut_compact {M : FramedLevel} (D : FramedDirections M) :
@@ -4822,48 +4822,48 @@ private theorem FramedDirections.cut_compact {M : FramedLevel} (D : FramedDirect
     M.tiltedCompact _ _ D.small
 
 private theorem FramedDirections.cut_boundary {M : FramedLevel} (D : FramedDirections M)
-    {x : FillingAmbient} (hx : x ∈ D.cut) (hh : D.height x = 0) :
-    x.1 = 0 ∧ frameValue x.2 = 0 := M.tiltedBoundary _ _ D.small x hx.1.1.1 hh hx.1.2
+    {x : qB} (hx : x ∈ D.cut) (hh : D.height x = 0) :
+    x.1 = 0 ∧ qF x.2 = 0 := M.tiltedBoundary _ _ D.small x hx.1.1.1 hh hx.1.2
 
-private theorem frameValue_raw_zero {w : FrameAmbient} (hw : frameValue w = 0) :
-    frameRaw w = 0 := by
-  simpa [frameValue] using hw
+private theorem qp {w : qE} (hw : qF w = 0) :
+    qQ w = 0 := by
+  simpa [qF] using hw
 
-private theorem plane_coeff_zero {a b : FillingAmbient} (hd : planeDet a b ≠ 0)
+private theorem plane_coeff_zero {a b : qB} (hd : qo a b ≠ 0)
     {s t : ℝ} (h₂ : (s • a + t • b).2 2 = 0) (h₃ : (s • a + t • b).2 3 = 0) :
     s = 0 ∧ t = 0 := by
   change s * a.2 2 + t * b.2 2 = 0 at h₂
   change s * a.2 3 + t * b.2 3 = 0 at h₃
-  have hₛ : s * planeDet a b = 0 := by
-    unfold planeDet
+  have hₛ : s * qo a b = 0 := by
+    unfold qo
     linear_combination b.2 3 * h₂ - b.2 2 * h₃
-  have hₜ : t * planeDet a b = 0 := by
-    unfold planeDet
+  have hₜ : t * qo a b = 0 := by
+    unfold qo
     linear_combination a.2 2 * h₃ - a.2 3 * h₂
   exact ⟨(mul_eq_zero.mp hₛ).resolve_right hd, (mul_eq_zero.mp hₜ).resolve_right hd⟩
 
-private theorem FramedLevel.collarDerivative (M : FramedLevel) {w : FrameAmbient}
-    (hw : frameValue w = 0) (v : FillingAmbient) :
-    fderiv ℝ M.F (0,w) v = (8 : ℝ) • fderiv ℝ frameRaw w v.2 := by
-  have h₀ := frameValue_raw_zero hw
-  have hρ : frameRho w = 1/2 := by
+private theorem FramedLevel.collarDerivative (M : FramedLevel) {w : qE}
+    (hw : qF w = 0) (v : qB) :
+    fderiv ℝ M.F (0,w) v = (8 : ℝ) • fderiv ℝ qQ w v.2 := by
+  have h₀ := qp hw
+  have hρ : qO w = 1/2 := by
     have h := congrFun h₀ 0
-    change frameRho w - 1/2 = 0 at h
+    change qO w - 1/2 = 0 at h
     linarith
-  have hs := frameRaw_smooth_nearCore (x := w) (by rw [hρ]; norm_num)
+  have hs := zh (x := w) (by rw [hρ]; norm_num)
   have hd := (hs.differentiableAt (by simp)).hasFDerivAt.const_smul (8 : ℝ)
-  let pr : FillingAmbient →L[ℝ] FrameAmbient := ContinuousLinearMap.snd ℝ _ _
-  have hc : HasFDerivAt (frameValue ∘ Prod.snd)
-      (((8 : ℝ) • fderiv ℝ frameRaw w).comp pr) (0,w) :=
+  let pr : qB →L[ℝ] qE := ContinuousLinearMap.snd ℝ _ _
+  have hc : HasFDerivAt (qF ∘ Prod.snd)
+      (((8 : ℝ) • fderiv ℝ qQ w).comp pr) (0,w) :=
     hd.comp (0,w) pr.hasFDerivAt
   rw [(hc.congr_of_eventuallyEq (M.collar w hw)).fderiv]
   rfl
 
-private theorem FramedLevel.collar_normal_zero (M : FramedLevel) {w : FrameAmbient}
-    (hw : frameValue w = 0) {v : FillingAmbient}
+private theorem FramedLevel.collar_normal_zero (M : FramedLevel) {w : qE}
+    (hw : qF w = 0) {v : qB}
     (h : fderiv ℝ M.F (0,w) v = 0) : v.2 2 = 0 ∧ v.2 3 = 0 := by
-  have h₀ := frameValue_raw_zero hw
-  obtain ⟨hc, -, -⟩ := (frameRaw_zero_iff w).mp h₀
+  have h₀ := qp hw
+  obtain ⟨hc, -, -⟩ := (qh w).mp h₀
   rw [M.collarDerivative hw, frameDeriv_formula _ _ h₀] at h
   have h₂ := congrFun h (1 : Fin 3)
   have h₃ := congrFun h (2 : Fin 3)
@@ -4874,7 +4874,7 @@ private theorem FramedLevel.collar_normal_zero (M : FramedLevel) {w : FrameAmbie
   · linear_combination (w 0 / 4) * h₃ - (w 1 / 4) * h₂ - 4 * v.2 3 * hc
 
 private def FramedDirections.secantDirection {M : FramedLevel} (D : FramedDirections M)
-    (s : ℝ) : FillingAmbient := Real.sin s • D.a + Real.cos s • D.b
+    (s : ℝ) : qB := Real.sin s • D.a + Real.cos s • D.b
 
 private theorem FramedDirections.secantDirection_smooth {M : FramedLevel} (D : FramedDirections M) :
     ContDiff ℝ 3 D.secantDirection := by
@@ -4893,10 +4893,10 @@ private theorem FramedDirections.secantDirection_normal_ne {M : FramedLevel} (D 
   rw [hs, hc] at h
   norm_num at h
 
-private abbrev SecantAmbient := (FillingAmbient × ℝ) × ℝ
+private abbrev qD := (qB × ℝ) × ℝ
 
 private def FramedDirections.secantEnds {M : FramedLevel} (D : FramedDirections M)
-    (z : SecantAmbient) : FillingAmbient × FillingAmbient :=
+    (z : qD) : qB × qB :=
   (z.1.1 + z.1.2 • D.secantDirection z.2, z.1.1 - z.1.2 • D.secantDirection z.2)
 
 private theorem FramedDirections.secantEnds_continuous {M : FramedLevel} (D : FramedDirections M) :
@@ -4906,14 +4906,14 @@ private theorem FramedDirections.secantEnds_continuous {M : FramedLevel} (D : Fr
   fun_prop
 
 private def FramedDirections.secantDomain {M : FramedLevel} (D : FramedDirections M) :
-    Set SecantAmbient :=
+    Set qD :=
   D.secantEnds ⁻¹' (M.extDomain ×ˢ M.extDomain)
 
 private theorem FramedDirections.secantDomain_open {M : FramedLevel} (D : FramedDirections M) :
     IsOpen D.secantDomain := (M.extDomain_open.prod M.extDomain_open).preimage D.secantEnds_continuous
 
 private def FramedDirections.secantEquation {M : FramedLevel} (D : FramedDirections M)
-    (z : SecantAmbient) : CenteredCube × CenteredCube :=
+    (z : qD) : qA × qA :=
   ((1/2 : ℝ) • (M.F (D.secantEnds z).1 + M.F (D.secantEnds z).2),
     SmoothSecant.difference M.F z.1.1 z.1.2 (D.secantDirection z.2))
 
@@ -4930,7 +4930,7 @@ private theorem FramedDirections.secantEquation_smooth {M : FramedLevel} (D : Fr
       (D.secantDirection_smooth.comp contDiff_snd))
 
 private theorem FramedDirections.secant_equations_nonzero {M : FramedLevel} (D : FramedDirections M)
-    (z : SecantAmbient) (hr : z.1.2 ≠ 0) :
+    (z : qD) (hr : z.1.2 ≠ 0) :
     D.secantEquation z = 0 ↔ M.F (D.secantEnds z).1 = 0 ∧ M.F (D.secantEnds z).2 = 0 := by
   have hd := SmoothSecant.difference_smul (M.smooth_of_nat 1) z.1.1 z.1.2 (D.secantDirection z.2)
   change (2 * z.1.2) • _ = M.F (D.secantEnds z).1 - M.F (D.secantEnds z).2 at hd
@@ -4954,14 +4954,14 @@ private theorem FramedDirections.secant_equations_nonzero {M : FramedLevel} (D :
       exact (smul_eq_zero.mp hd).resolve_left (mul_ne_zero (by norm_num) hr)
 
 private theorem FramedDirections.secant_equation_zeroRadius {M : FramedLevel} (D : FramedDirections M)
-    (x : FillingAmbient) (s : ℝ) :
+    (x : qB) (s : ℝ) :
     D.secantEquation ((x,0),s) = (M.F x, fderiv ℝ M.F x (D.secantDirection s)) := by
   simp only [FramedDirections.secantEquation, FramedDirections.secantEnds, zero_smul, add_zero,
     sub_zero, SmoothSecant.difference_zero, ← two_smul ℝ, smul_smul]
   norm_num
 
 private theorem FramedDirections.secant_roots_cut {M : FramedLevel} (D : FramedDirections M)
-    (z : SecantAmbient) (hz : z ∈ D.secantDomain) (hr : 0 ≤ z.1.2)
+    (z : qD) (hz : z ∈ D.secantDomain) (hr : 0 ≤ z.1.2)
     (hh : 0 ≤ D.height z.1.1) (he : D.secantEquation z = 0) :
     (D.secantEnds z).1 ∈ D.cut ∧ (D.secantEnds z).2 ∈ D.cut := by
   have hzero : M.F (D.secantEnds z).1 = 0 ∧ M.F (D.secantEnds z).2 = 0 := by
@@ -4976,7 +4976,7 @@ private theorem FramedDirections.secant_roots_cut {M : FramedLevel} (D : FramedD
     ⟨⟨hz.2, hzero.2⟩, by simpa [FramedDirections.secantEnds, D.secantDirection_height]⟩⟩
 
 private theorem FramedDirections.secant_roots_above {M : FramedLevel} (D : FramedDirections M)
-    (z : SecantAmbient) (hz : z ∈ D.secantDomain) (hr : 0 ≤ z.1.2)
+    (z : qD) (hz : z ∈ D.secantDomain) (hr : 0 ≤ z.1.2)
     (hh : 0 ≤ D.height z.1.1) (he : D.secantEquation z = 0) : 0 < D.height z.1.1 := by
   by_contra! h
   have hb := le_antisymm h hh
@@ -4998,8 +4998,8 @@ private theorem FramedDirections.secant_roots_above {M : FramedLevel} (D : Frame
       simpa [FramedDirections.secantEnds, D.secantDirection_height] using hb
     obtain ⟨-, hpF⟩ := D.cut_boundary hp hp₀
     obtain ⟨-, hmF⟩ := D.cut_boundary hm hm₀
-    obtain ⟨-, hp₂, hp₃⟩ := (frameRaw_zero_iff _).mp (frameValue_raw_zero hpF)
-    obtain ⟨-, hm₂, hm₃⟩ := (frameRaw_zero_iff _).mp (frameValue_raw_zero hmF)
+    obtain ⟨-, hp₂, hp₃⟩ := (qh _).mp (qp hpF)
+    obtain ⟨-, hm₂, hm₃⟩ := (qh _).mp (qp hmF)
     change x.2 2 + r * (D.secantDirection s).2 2 = 0 at hp₂
     change x.2 3 + r * (D.secantDirection s).2 3 = 0 at hp₃
     change x.2 2 - r * (D.secantDirection s).2 2 = 0 at hm₂
@@ -5009,18 +5009,18 @@ private theorem FramedDirections.secant_roots_above {M : FramedLevel} (D : Frame
     exact D.secantDirection_normal_ne s
       ⟨(mul_eq_zero.mp h₂).resolve_left h, (mul_eq_zero.mp h₃).resolve_left h⟩
 
-private def secantFaces {M : FramedLevel} (D : FramedDirections M) : Fin 4 → SecantAmbient →L[ℝ] ℝ :=
-  ![D.height.comp ((ContinuousLinearMap.fst ℝ FillingAmbient ℝ).comp
-      (ContinuousLinearMap.fst ℝ (FillingAmbient × ℝ) ℝ)),
-    (ContinuousLinearMap.snd ℝ FillingAmbient ℝ).comp
-      (ContinuousLinearMap.fst ℝ (FillingAmbient × ℝ) ℝ),
-    ContinuousLinearMap.snd ℝ (FillingAmbient × ℝ) ℝ,
-    -(ContinuousLinearMap.snd ℝ (FillingAmbient × ℝ) ℝ)]
+private def zH {M : FramedLevel} (D : FramedDirections M) : Fin 4 → qD →L[ℝ] ℝ :=
+  ![D.height.comp ((ContinuousLinearMap.fst ℝ qB ℝ).comp
+      (ContinuousLinearMap.fst ℝ (qB × ℝ) ℝ)),
+    (ContinuousLinearMap.snd ℝ qB ℝ).comp
+      (ContinuousLinearMap.fst ℝ (qB × ℝ) ℝ),
+    ContinuousLinearMap.snd ℝ (qB × ℝ) ℝ,
+    -(ContinuousLinearMap.snd ℝ (qB × ℝ) ℝ)]
 
-private def secantOffsets : Fin 4 → ℝ := ![0,0,Real.pi/2,Real.pi/2]
+private def zA : Fin 4 → ℝ := ![0,0,Real.pi/2,Real.pi/2]
 
-private theorem mem_secant_halfspaces {M : FramedLevel} (D : FramedDirections M) (z : SecantAmbient) :
-    z ∈ RegularCurve.halfspaces (secantFaces D) secantOffsets ↔
+private theorem qr {M : FramedLevel} (D : FramedDirections M) (z : qD) :
+    z ∈ RegularCurve.halfspaces (zH D) zA ↔
       0 ≤ D.height z.1.1 ∧ 0 ≤ z.1.2 ∧ z.2 ∈ Icc (-(Real.pi/2)) (Real.pi/2) := by
   constructor
   · intro h
@@ -5044,11 +5044,11 @@ private theorem mem_secant_halfspaces {M : FramedLevel} (D : FramedDirections M)
       linarith
 
 private theorem FramedDirections.secant_roots_compact {M : FramedLevel} (D : FramedDirections M) :
-    IsCompact {z ∈ D.secantDomain ∩ RegularCurve.halfspaces (secantFaces D) secantOffsets |
+    IsCompact {z ∈ D.secantDomain ∩ RegularCurve.halfspaces (zH D) zA |
       D.secantEquation z = 0} := by
-  let S := {z : SecantAmbient | D.secantEnds z ∈ D.cut ×ˢ D.cut ∧
+  let S := {z : qD | D.secantEnds z ∈ D.cut ×ˢ D.cut ∧
     0 ≤ z.1.2 ∧ z.2 ∈ Icc (-(Real.pi/2)) (Real.pi/2) ∧ D.secantEquation z = 0}
-  have hS : S = {z ∈ D.secantDomain ∩ RegularCurve.halfspaces (secantFaces D) secantOffsets |
+  have hS : S = {z ∈ D.secantDomain ∩ RegularCurve.halfspaces (zH D) zA |
       D.secantEquation z = 0} := by
     ext z
     constructor
@@ -5056,9 +5056,9 @@ private theorem FramedDirections.secant_roots_compact {M : FramedLevel} (D : Fra
       have hh := hends.1.2
       change 0 ≤ D.height (z.1.1 + z.1.2 • D.secantDirection z.2) at hh
       rw [map_add, map_smul, D.secantDirection_height, smul_zero, add_zero] at hh
-      exact ⟨⟨⟨hends.1.1.1, hends.2.1.1⟩, (mem_secant_halfspaces _ _).mpr ⟨hh,hr,hs⟩⟩, hzero⟩
+      exact ⟨⟨⟨hends.1.1.1, hends.2.1.1⟩, (qr _ _).mpr ⟨hh,hr,hs⟩⟩, hzero⟩
     · rintro ⟨⟨hz, hhalf⟩, hzero⟩
-      obtain ⟨hh, hr, hs⟩ := (mem_secant_halfspaces _ _).mp hhalf
+      obtain ⟨hh, hr, hs⟩ := (qr _ _).mp hhalf
       exact ⟨D.secant_roots_cut z hz hr hh hzero, hr, hs, hzero⟩
   rw [← hS]
   have hclosed : IsClosed S :=
@@ -5072,7 +5072,7 @@ private theorem FramedDirections.secant_roots_compact {M : FramedLevel} (D : Fra
     ⟨0, by unfold J; constructor <;> linarith [Real.pi_pos]⟩ D.secantDirection_smooth.continuous.norm.continuousOn
   let δ := ‖D.secantDirection s₀‖
   have hδ : 0 < δ := norm_pos_iff.mpr (fun h => D.secantDirection_normal_ne s₀ (by simp [h]))
-  have hball : S ⊆ closedBall (0 : SecantAmbient) (max (max B (B / δ)) (Real.pi / 2)) := by
+  have hball : S ⊆ closedBall (0 : qD) (max (max B (B / δ)) (Real.pi / 2)) := by
     rintro ⟨⟨x,r⟩,s⟩ ⟨hends, hr, hs, -⟩
     have hp : ‖x + r • D.secantDirection s‖ ≤ B := hB _ hends.1
     have hm : ‖x - r • D.secantDirection s‖ ≤ B := hB _ hends.2
@@ -5118,7 +5118,7 @@ theorem surjective_with_face {E P F : Type*}
 end RegularCurve
 
 private theorem FramedDirections.secant_ends_identity {M : FramedLevel} (D : FramedDirections M)
-    (z : SecantAmbient) :
+    (z : qD) :
     (M.F (D.secantEnds z).1, M.F (D.secantEnds z).2) =
       ((D.secantEquation z).1 + z.1.2 • (D.secantEquation z).2,
        (D.secantEquation z).1 - z.1.2 • (D.secantEquation z).2) := by
@@ -5129,7 +5129,7 @@ private theorem FramedDirections.secant_ends_identity {M : FramedLevel} (D : Fra
       (1/2 : ℝ) • (M.F (D.secantEnds z).1 - M.F (D.secantEnds z).2) := by
     rw [← hd, smul_smul]
     ring_nf
-  have hhalf (v : CenteredCube) : (1/2 : ℝ) • v + (1/2 : ℝ) • v = v := by
+  have hhalf (v : qA) : (1/2 : ℝ) • v + (1/2 : ℝ) • v = v := by
     rw [← add_smul]
     norm_num
   apply Prod.ext <;> dsimp only
@@ -5143,12 +5143,12 @@ private theorem FramedDirections.secant_ends_identity {M : FramedLevel} (D : Fra
     linear_combination - hhalf (M.F (D.secantEnds z).2)
 
 private theorem FramedDirections.secant_angle_regular {M : FramedLevel} (D : FramedDirections M)
-    (u : FillingAmbient × ℝ) (s : ℝ) (hr : 0 < u.2)
+    (u : qB × ℝ) (s : ℝ) (hr : 0 < u.2)
     (hs : s = -(Real.pi/2) ∨ s = Real.pi/2)
     (hz : (u,s) ∈ D.secantDomain) (he : D.secantEquation (u,s) = 0) :
-    Function.Surjective (fderiv ℝ (fun v : FillingAmbient × ℝ => D.secantEquation (v,s)) u) := by
-  let H := fun v : FillingAmbient × ℝ => D.secantEquation (v,s)
-  let J := fun v : FillingAmbient × ℝ => (M.F (D.secantEnds (v,s)).1, M.F (D.secantEnds (v,s)).2)
+    Function.Surjective (fderiv ℝ (fun v : qB × ℝ => D.secantEquation (v,s)) u) := by
+  let H := fun v : qB × ℝ => D.secantEquation (v,s)
+  let J := fun v : qB × ℝ => (M.F (D.secantEnds (v,s)).1, M.F (D.secantEnds (v,s)).2)
   have hp : (D.secantEnds (u,s)).1 ∈ M.extLevel :=
     ⟨hz.1, ((D.secant_equations_nonzero _ hr.ne').mp he).1⟩
   have hm : (D.secantEnds (u,s)).2 ∈ M.extLevel :=
@@ -5161,12 +5161,12 @@ private theorem FramedDirections.secant_angle_regular {M : FramedLevel} (D : Fra
         simpa [FramedDirections.secantEnds, hdir] using hm
       have hm' : u.1 - u.2 • D.a ∈ M.extLevel := by
         simpa [FramedDirections.secantEnds, hdir, sub_eq_add_neg] using hp
-      let Q := fun v : FillingAmbient × ℝ => RegularProjection.secantMap M.F (v,D.a)
+      let Q := fun v : qB × ℝ => RegularProjection.secantMap M.F (v,D.a)
       have hQ : Differentiable ℝ Q := by
         unfold Q RegularProjection.secantMap
         have hF := (M.smooth_of_nat 1).differentiable (by norm_num)
         fun_prop
-      let e := ContinuousLinearEquiv.prodComm ℝ CenteredCube CenteredCube
+      let e := ContinuousLinearEquiv.prodComm ℝ qA qA
       have hj : J = e ∘ Q := by
         funext v
         simp [J, Q, RegularProjection.secantMap, FramedDirections.secantEnds, hdir, e, sub_eq_add_neg]
@@ -5177,7 +5177,7 @@ private theorem FramedDirections.secant_angle_regular {M : FramedLevel} (D : Fra
       exact e.surjective.comp (D.secant u.1 u.2 hr hp' hm')
     · have hdir : D.secantDirection (Real.pi/2) = D.a := by
         simp [FramedDirections.secantDirection]
-      have hJ : J = fun v : FillingAmbient × ℝ => RegularProjection.secantMap M.F (v,D.a) := by
+      have hJ : J = fun v : qB × ℝ => RegularProjection.secantMap M.F (v,D.a) := by
         funext v
         simp [J, RegularProjection.secantMap, FramedDirections.secantEnds, hdir]
       exact hJ ▸ D.secant u.1 u.2 hr
@@ -5188,13 +5188,13 @@ private theorem FramedDirections.secant_angle_regular {M : FramedLevel} (D : Fra
   let L := fderiv ℝ H u
   have h1 := (hH u).hasFDerivAt.fst
   have h2 := (hH u).hasFDerivAt.snd
-  have hrD := (ContinuousLinearMap.snd ℝ FillingAmbient ℝ).hasFDerivAt (x := u)
+  have hrD := (ContinuousLinearMap.snd ℝ qB ℝ).hasFDerivAt (x := u)
   have hrd := hrD.smul h2
   have hv : H u = 0 := he
   have hEq : J = fun v => ((H v).1 + v.2 • (H v).2, (H v).1 - v.2 • (H v).2) :=
     funext fun v => D.secant_ends_identity (v,s)
   have hrd' : HasFDerivAt (fun v => v.2 • (H v).2)
-      (u.2 • ((ContinuousLinearMap.snd ℝ CenteredCube CenteredCube).comp L)) u := by
+      (u.2 • ((ContinuousLinearMap.snd ℝ qA qA).comp L)) u := by
     simpa [hv, L] using hrd
   have hJ := (h1.add hrd').prodMk (h1.sub hrd')
   change HasFDerivAt (fun v => ((H v).1 + v.2 • (H v).2, (H v).1 - v.2 • (H v).2)) _ u at hJ
@@ -5214,25 +5214,25 @@ private theorem FramedDirections.secant_angle_regular {M : FramedLevel} (D : Fra
     (sub_eq_zero.mp ((smul_eq_zero.mp hdiff).resolve_left (mul_ne_zero (by norm_num) hr.ne')))⟩
 
 private theorem FramedDirections.secant_radius_eq {M : FramedLevel} (D : FramedDirections M)
-    (x : FillingAmbient) (s : ℝ) (hc : Real.cos s ≠ 0) :
+    (x : qB) (s : ℝ) (hc : Real.cos s ≠ 0) :
     D.secantEquation ((x,0),s) =
-      ((framedTangentMap M D.a D.b (x,Real.tan s)).1,
-        Real.cos s • (framedTangentMap M D.a D.b (x,Real.tan s)).2) := by
+      ((qR M D.a D.b (x,Real.tan s)).1,
+        Real.cos s • (qR M D.a D.b (x,Real.tan s)).2) := by
   rw [D.secant_equation_zeroRadius]
   refine Prod.ext rfl ?_
-  dsimp only [Prod.snd, framedTangentMap]
+  dsimp only [Prod.snd, qR]
   have ht : Real.cos s * Real.tan s = Real.sin s := by rw [Real.tan_eq_sin_div_cos]; field_simp
   simp only [FramedDirections.secantDirection, smul_add, smul_smul, ht]
   rw [← map_smul, smul_add, smul_smul, ht, add_comm]
 
 private theorem FramedDirections.secant_radius_regular {M : FramedLevel} (D : FramedDirections M)
-    (x : FillingAmbient) (s : ℝ) (hx : x ∈ M.extLevel)
+    (x : qB) (s : ℝ) (hx : x ∈ M.extLevel)
     (hs : s ∈ Ioo (-(Real.pi/2)) (Real.pi/2)) (he : D.secantEquation ((x,0),s) = 0) :
-    Function.Surjective (fderiv ℝ (fun v : FillingAmbient × ℝ =>
+    Function.Surjective (fderiv ℝ (fun v : qB × ℝ =>
       D.secantEquation ((v.1,0),v.2)) (x,s)) := by
-  let p : FillingAmbient × ℝ := (x,s)
-  let T := framedTangentMap M D.a D.b
-  let ρ := fun v : FillingAmbient × ℝ => (v.1,Real.tan v.2)
+  let p : qB × ℝ := (x,s)
+  let T := qR M D.a D.b
+  let ρ := fun v : qB × ℝ => (v.1,Real.tan v.2)
   let J := T ∘ ρ
   have hc : 0 < Real.cos s := Real.cos_pos_of_mem_Ioo hs
   have hT : T (ρ p) = 0 := by
@@ -5243,22 +5243,22 @@ private theorem FramedDirections.secant_radius_regular {M : FramedLevel} (D : Fr
   have hTd : Differentiable ℝ T := by
     have hF := (M.smooth_of_nat 1).differentiable (by norm_num)
     have hDF := ((M.smooth_of_nat 2).fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num)
-    unfold T framedTangentMap
+    unfold T qR
     fun_prop
   let l : ℝ →L[ℝ] ℝ := ContinuousLinearMap.toSpanSingleton ℝ (1 / Real.cos s ^ 2)
   have ht : HasFDerivAt Real.tan l p.2 := (Real.hasDerivAt_tan hc.ne').hasFDerivAt
-  have hρ : HasFDerivAt ρ ((ContinuousLinearMap.fst ℝ FillingAmbient ℝ).prod
-      (l.comp (ContinuousLinearMap.snd ℝ FillingAmbient ℝ))) p :=
-    (ContinuousLinearMap.fst ℝ FillingAmbient ℝ).hasFDerivAt.prodMk
-      (ht.comp p (ContinuousLinearMap.snd ℝ FillingAmbient ℝ).hasFDerivAt)
+  have hρ : HasFDerivAt ρ ((ContinuousLinearMap.fst ℝ qB ℝ).prod
+      (l.comp (ContinuousLinearMap.snd ℝ qB ℝ))) p :=
+    (ContinuousLinearMap.fst ℝ qB ℝ).hasFDerivAt.prodMk
+      (ht.comp p (ContinuousLinearMap.snd ℝ qB ℝ).hasFDerivAt)
   have hl : Function.Surjective l := by
     intro y
     have h₁ : 1 / Real.cos s ^ 2 ≠ 0 := by positivity
     refine ⟨y / (1 / Real.cos s ^ 2), ?_⟩
     change (y / (1 / Real.cos s ^ 2)) * (1 / Real.cos s ^ 2) = y
     exact div_mul_cancel₀ _ h₁
-  have hL : Function.Surjective ((ContinuousLinearMap.fst ℝ FillingAmbient ℝ).prod
-      (l.comp (ContinuousLinearMap.snd ℝ FillingAmbient ℝ))) := by
+  have hL : Function.Surjective ((ContinuousLinearMap.fst ℝ qB ℝ).prod
+      (l.comp (ContinuousLinearMap.snd ℝ qB ℝ))) := by
     intro y
     obtain ⟨t,ht⟩ := hl y.2
     exact ⟨(y.1,t), Prod.ext rfl ht⟩
@@ -5266,24 +5266,24 @@ private theorem FramedDirections.secant_radius_regular {M : FramedLevel} (D : Fr
   have hJsur : Function.Surjective (fderiv ℝ J p) := by
     rw [hJ.fderiv]
     exact (D.tangent (x,Real.tan s) hx hT).comp hL
-  let H := fun v : FillingAmbient × ℝ => ((J v).1, Real.cos v.2 • (J v).2)
+  let H := fun v : qB × ℝ => ((J v).1, Real.cos v.2 • (J v).2)
   have hm : HasFDerivAt H
-      (((ContinuousLinearMap.fst ℝ CenteredCube CenteredCube).prod
-        (Real.cos s • ContinuousLinearMap.snd ℝ CenteredCube CenteredCube)).comp (fderiv ℝ J p)) p := by
+      (((ContinuousLinearMap.fst ℝ qA qA).prod
+        (Real.cos s • ContinuousLinearMap.snd ℝ qA qA)).comp (fderiv ℝ J p)) p := by
     have hD : HasFDerivAt J (fderiv ℝ J p) p := by rw [hJ.fderiv]; exact hJ
-    have hcos : DifferentiableAt ℝ (fun v : FillingAmbient × ℝ => Real.cos v.2) p :=
+    have hcos : DifferentiableAt ℝ (fun v : qB × ℝ => Real.cos v.2) p :=
       Real.differentiable_cos.differentiableAt.comp p
-        (ContinuousLinearMap.snd ℝ FillingAmbient ℝ).differentiableAt
+        (ContinuousLinearMap.snd ℝ qB ℝ).differentiableAt
     have heq := hcos.hasFDerivAt.smul hD.snd
-    have heq' : HasFDerivAt (fun v : FillingAmbient × ℝ => Real.cos v.2 • (J v).2)
-        (Real.cos s • ((ContinuousLinearMap.snd ℝ CenteredCube CenteredCube).comp
+    have heq' : HasFDerivAt (fun v : qB × ℝ => Real.cos v.2 • (J v).2)
+        (Real.cos s • ((ContinuousLinearMap.snd ℝ qA qA).comp
           (fderiv ℝ J p))) p := by
       simp only [show J p = 0 from hT, Prod.snd_zero, ContinuousLinearMap.smulRight_zero, add_zero] at heq
       exact heq
-    have hL' : ((ContinuousLinearMap.fst ℝ CenteredCube CenteredCube).prod
-        (Real.cos s • ContinuousLinearMap.snd ℝ CenteredCube CenteredCube)).comp (fderiv ℝ J p) =
-        (((ContinuousLinearMap.fst ℝ CenteredCube CenteredCube).comp (fderiv ℝ J p)).prod
-          (Real.cos s • ((ContinuousLinearMap.snd ℝ CenteredCube CenteredCube).comp (fderiv ℝ J p)))) := by
+    have hL' : ((ContinuousLinearMap.fst ℝ qA qA).prod
+        (Real.cos s • ContinuousLinearMap.snd ℝ qA qA)).comp (fderiv ℝ J p) =
+        (((ContinuousLinearMap.fst ℝ qA qA).comp (fderiv ℝ J p)).prod
+          (Real.cos s • ((ContinuousLinearMap.snd ℝ qA qA).comp (fderiv ℝ J p)))) := by
       ext v <;> rfl
     rw [hL']
     exact hD.fst.prodMk heq' 
@@ -5293,8 +5293,8 @@ private theorem FramedDirections.secant_radius_regular {M : FramedLevel} (D : Fr
     exact (D.secant_radius_eq v.1 v.2 hv).symm
   rw [(hm.congr_of_eventuallyEq hf.symm).fderiv]
   change Function.Surjective
-    (((ContinuousLinearMap.fst ℝ CenteredCube CenteredCube).prod
-      (Real.cos s • ContinuousLinearMap.snd ℝ CenteredCube CenteredCube)) ∘ fderiv ℝ J p)
+    (((ContinuousLinearMap.fst ℝ qA qA).prod
+      (Real.cos s • ContinuousLinearMap.snd ℝ qA qA)) ∘ fderiv ℝ J p)
   apply Function.Surjective.comp _ hJsur
   intro y
   refine ⟨(y.1,(Real.cos s)⁻¹ • y.2), Prod.ext rfl ?_⟩
@@ -5302,7 +5302,7 @@ private theorem FramedDirections.secant_radius_regular {M : FramedLevel} (D : Fr
   rw [smul_smul, mul_inv_cancel₀ hc.ne', one_smul]
 
 private theorem FramedDirections.secant_no_corner {M : FramedLevel} (D : FramedDirections M)
-    (x : FillingAmbient) (s : ℝ) (hz : ((x,0),s) ∈ D.secantDomain)
+    (x : qB) (s : ℝ) (hz : ((x,0),s) ∈ D.secantDomain)
     (hs : s = -(Real.pi/2) ∨ s = Real.pi/2) :
     D.secantEquation ((x,0),s) ≠ 0 := by
   intro h
@@ -5331,33 +5331,33 @@ theorem fderiv_affine_slice {E P F : Type*}
 
 end RegularCurve
 
-private theorem secantFaces_surjective {M : FramedLevel} (D : FramedDirections M) (i : Fin 4) :
-    Function.Surjective (secantFaces D i) := by
+private theorem zT {M : FramedLevel} (D : FramedDirections M) (i : Fin 4) :
+    Function.Surjective (zH D i) := by
   intro y
   fin_cases i
-  · exact ⟨(((y,0),0),0), by change D.height (y,0) = y; simp [FramedDirections.height, frameHeight_apply]⟩
+  · exact ⟨(((y,0),0),0), by change D.height (y,0) = y; simp [FramedDirections.height, qq]⟩
   · exact ⟨((0,y),0), rfl⟩
   · exact ⟨((0,0),y), rfl⟩
   · exact ⟨((0,0),-y), by change - -y = y; simp⟩
 
 private theorem FramedDirections.secant_face_regular {M : FramedLevel} (D : FramedDirections M)
-    (z : SecantAmbient) (hz : z ∈ D.secantDomain ∩ RegularCurve.halfspaces (secantFaces D) secantOffsets)
-    (he : D.secantEquation z = 0) (i : Fin 4) (hi : secantFaces D i z + secantOffsets i = 0) :
-    (∀ j, j ≠ i → 0 < secantFaces D j z + secantOffsets j) ∧
-      Function.Surjective ((secantFaces D i).prod (fderiv ℝ D.secantEquation z)) := by
+    (z : qD) (hz : z ∈ D.secantDomain ∩ RegularCurve.halfspaces (zH D) zA)
+    (he : D.secantEquation z = 0) (i : Fin 4) (hi : zH D i z + zA i = 0) :
+    (∀ j, j ≠ i → 0 < zH D j z + zA j) ∧
+      Function.Surjective ((zH D i).prod (fderiv ℝ D.secantEquation z)) := by
   obtain ⟨⟨x,r⟩,s⟩ := z
   have hG := D.secantEquation_smooth.differentiable (by norm_num) ((x,r),s)
-  obtain ⟨hh,hr,hs⟩ := (mem_secant_halfspaces D ((x,r),s)).mp hz.2
+  obtain ⟨hh,hr,hs⟩ := (qr D ((x,r),s)).mp hz.2
   have hh' := D.secant_roots_above _ hz.1 hr hh he
   have hboundary (hs' : s = -(Real.pi/2) ∨ s = Real.pi/2) : 0 < r := by
     by_contra! h
     have e := le_antisymm h hr
     subst r
     exact D.secant_no_corner x s hz.1 hs' he
-  let j₁ : FillingAmbient × ℝ →L[ℝ] SecantAmbient :=
-    (((ContinuousLinearMap.fst ℝ FillingAmbient ℝ).prod 0).prod
-      (ContinuousLinearMap.snd ℝ FillingAmbient ℝ))
-  let j₂ : FillingAmbient × ℝ →L[ℝ] SecantAmbient := ContinuousLinearMap.inl ℝ _ _
+  let j₁ : qB × ℝ →L[ℝ] qD :=
+    (((ContinuousLinearMap.fst ℝ qB ℝ).prod 0).prod
+      (ContinuousLinearMap.snd ℝ qB ℝ))
+  let j₂ : qB × ℝ →L[ℝ] qD := ContinuousLinearMap.inl ℝ _ _
   fin_cases i
   · change D.height x + 0 = 0 at hi
     linarith
@@ -5371,16 +5371,16 @@ private theorem FramedDirections.secant_face_regular {M : FramedLevel} (D : Fram
     have hx : x ∈ M.extLevel := by
       have hc := (D.secant_roots_cut _ hz.1 hr hh he).1
       simpa [FramedDirections.cut, FramedDirections.secantEnds] using hc.1
-    refine ⟨?_, RegularCurve.surjective_with_face _ j₁ _ (secantFaces_surjective D _) (fun _ => rfl) ?_⟩
+    refine ⟨?_, RegularCurve.surjective_with_face _ j₁ _ (zT D _) (fun _ => rfl) ?_⟩
     · intro j hj
       fin_cases j
       · change 0 < D.height x + 0; linarith
       · exact (hj rfl).elim
       · change 0 < s + Real.pi/2; linarith [hinner.1]
       · change 0 < -s + Real.pi/2; linarith [hinner.2]
-    · have heq := RegularCurve.fderiv_affine_slice j₁ (0 : SecantAmbient)
+    · have heq := RegularCurve.fderiv_affine_slice j₁ (0 : qD)
         (p := (x,s)) (by simp [j₁]) hG
-      have hf : (fun w : FillingAmbient × ℝ => D.secantEquation (j₁ w + 0)) =
+      have hf : (fun w : qB × ℝ => D.secantEquation (j₁ w + 0)) =
           fun w => D.secantEquation ((w.1,0),w.2) := by
         funext w
         rw [add_zero]
@@ -5391,16 +5391,16 @@ private theorem FramedDirections.secant_face_regular {M : FramedLevel} (D : Fram
       change s + Real.pi/2 = 0 at hi
       linarith
     have hr' := hboundary (Or.inl hs')
-    refine ⟨?_, RegularCurve.surjective_with_face _ j₂ _ (secantFaces_surjective D _) (fun _ => rfl) ?_⟩
+    refine ⟨?_, RegularCurve.surjective_with_face _ j₂ _ (zT D _) (fun _ => rfl) ?_⟩
     · intro j hj
       fin_cases j
       · change 0 < D.height x + 0; linarith
       · change 0 < r + 0; linarith
       · exact (hj rfl).elim
       · change 0 < -s + Real.pi/2; linarith [Real.pi_pos]
-    · have heq := RegularCurve.fderiv_affine_slice j₂ ((0,s) : SecantAmbient)
+    · have heq := RegularCurve.fderiv_affine_slice j₂ ((0,s) : qD)
         (p := (x,r)) (by simp [j₂]) hG
-      have hf : (fun w : FillingAmbient × ℝ => D.secantEquation (j₂ w + (0,s))) =
+      have hf : (fun w : qB × ℝ => D.secantEquation (j₂ w + (0,s))) =
           fun w => D.secantEquation (w,s) := by funext w; simp [j₂]
       rw [← heq, hf]
       exact D.secant_angle_regular (x,r) s hr' (Or.inl hs') hz.1 he
@@ -5408,44 +5408,44 @@ private theorem FramedDirections.secant_face_regular {M : FramedLevel} (D : Fram
       change -s + Real.pi/2 = 0 at hi
       linarith
     have hr' := hboundary (Or.inr hs')
-    refine ⟨?_, RegularCurve.surjective_with_face _ j₂ _ (secantFaces_surjective D _) (fun _ => neg_zero) ?_⟩
+    refine ⟨?_, RegularCurve.surjective_with_face _ j₂ _ (zT D _) (fun _ => neg_zero) ?_⟩
     · intro j hj
       fin_cases j
       · change 0 < D.height x + 0; linarith
       · change 0 < r + 0; linarith
       · change 0 < s + Real.pi/2; linarith [Real.pi_pos]
       · exact (hj rfl).elim
-    · have heq := RegularCurve.fderiv_affine_slice j₂ ((0,s) : SecantAmbient)
+    · have heq := RegularCurve.fderiv_affine_slice j₂ ((0,s) : qD)
         (p := (x,r)) (by simp [j₂]) hG
-      have hf : (fun w : FillingAmbient × ℝ => D.secantEquation (j₂ w + (0,s))) =
+      have hf : (fun w : qB × ℝ => D.secantEquation (j₂ w + (0,s))) =
           fun w => D.secantEquation (w,s) := by funext w; simp [j₂]
       rw [← heq, hf]
       exact D.secant_angle_regular (x,r) s hr' (Or.inr hs') hz.1 he
 
 private theorem FramedDirections.secant_boundary_even {M : FramedLevel} (D : FramedDirections M) :
-    ∃ hB : {z ∈ D.secantDomain ∩ RegularCurve.halfspaces (secantFaces D) secantOffsets |
-      D.secantEquation z = 0 ∧ ∃ i, secantFaces D i z + secantOffsets i = 0}.Finite,
+    ∃ hB : {z ∈ D.secantDomain ∩ RegularCurve.halfspaces (zH D) zA |
+      D.secantEquation z = 0 ∧ ∃ i, zH D i z + zA i = 0}.Finite,
       Even hB.toFinset.card := by
-  apply RegularCurve.even_boundary_halfspaces _ _ (secantFaces_surjective D)
+  apply RegularCurve.even_boundary_halfspaces _ _ (zT D)
     D.secantEquation_smooth _ _ D.secantDomain_open D.secant_roots_compact D.secant_face_regular
-  · simp [SecantAmbient, Module.finrank_prod, filling_finrank, centered_finrank]
-  · simp [Module.finrank_prod, centered_finrank]
+  · simp [qD, Module.finrank_prod, zb, zI]
+  · simp [Module.finrank_prod, zI]
 
 private def FramedDirections.secantBoundary {M : FramedLevel} (D : FramedDirections M) :
-    Set SecantAmbient :=
-  {z ∈ D.secantDomain ∩ RegularCurve.halfspaces (secantFaces D) secantOffsets |
-    D.secantEquation z = 0 ∧ ∃ i, secantFaces D i z + secantOffsets i = 0}
+    Set qD :=
+  {z ∈ D.secantDomain ∩ RegularCurve.halfspaces (zH D) zA |
+    D.secantEquation z = 0 ∧ ∃ i, zH D i z + zA i = 0}
 
 private def FramedDirections.tangentRoots {M : FramedLevel} (D : FramedDirections M) :
-    Set (FillingAmbient × ℝ) :=
-  {z | z.1 ∈ D.cut ∧ framedTangentMap M D.a D.b z = 0}
+    Set (qB × ℝ) :=
+  {z | z.1 ∈ D.cut ∧ qR M D.a D.b z = 0}
 
 private def FramedDirections.angleRoots {M : FramedLevel} (D : FramedDirections M) :
-    Set (FillingAmbient × ℝ) :=
+    Set (qB × ℝ) :=
   {z | 0 < z.2 ∧ z.1 + z.2 • D.a ∈ D.cut ∧ z.1 - z.2 • D.a ∈ D.cut}
 
 private theorem FramedDirections.secantBoundary_partition {M : FramedLevel} (D : FramedDirections M)
-    (z : SecantAmbient) :
+    (z : qD) :
     z ∈ D.secantBoundary ↔
       (z.1.2 = 0 ∧ z.2 ∈ Ioo (-(Real.pi/2)) (Real.pi/2) ∧ (z.1.1,Real.tan z.2) ∈ D.tangentRoots) ∨
       ((z.2 = -(Real.pi/2) ∨ z.2 = Real.pi/2) ∧ z.1 ∈ D.angleRoots) := by
@@ -5456,7 +5456,7 @@ private theorem FramedDirections.secantBoundary_partition {M : FramedLevel} (D :
   have hpos : D.secantDirection (Real.pi/2) = D.a := by simp [FramedDirections.secantDirection]
   constructor
   · rintro ⟨⟨hz,hd⟩,he,i,hi⟩
-    obtain ⟨hh,hr,hs⟩ := (mem_secant_halfspaces D ((x,r),s)).mp hd
+    obtain ⟨hh,hr,hs⟩ := (qr D ((x,r),s)).mp hd
     have hh' := D.secant_roots_above _ hz hr hh he
     obtain ⟨hp,hm⟩ := D.secant_roots_cut _ hz hr hh he
     have hangle (hs' : s = -(Real.pi/2) ∨ s = Real.pi/2) :
@@ -5484,8 +5484,8 @@ private theorem FramedDirections.secantBoundary_partition {M : FramedLevel} (D :
         ⟨lt_of_le_of_ne hs.1 (Ne.symm h₁), lt_of_le_of_ne hs.2 h₂⟩
       have hc := (Real.cos_pos_of_mem_Ioo hs').ne'
       rw [D.secant_radius_eq x s hc] at he
-      have hF : (framedTangentMap M D.a D.b (x,Real.tan s)).1 = 0 := congrArg Prod.fst he
-      have hD : Real.cos s • (framedTangentMap M D.a D.b (x,Real.tan s)).2 = 0 := congrArg Prod.snd he
+      have hF : (qR M D.a D.b (x,Real.tan s)).1 = 0 := congrArg Prod.fst he
+      have hD : Real.cos s • (qR M D.a D.b (x,Real.tan s)).2 = 0 := congrArg Prod.snd he
       exact Or.inl ⟨rfl,hs',by simpa [FramedDirections.secantEnds] using hp,
         Prod.ext hF ((smul_eq_zero.mp hD).resolve_left hc)⟩
     · change s + Real.pi/2 = 0 at hi
@@ -5501,7 +5501,7 @@ private theorem FramedDirections.secantBoundary_partition {M : FramedLevel} (D :
         change _ ∈ M.extDomain ×ˢ M.extDomain
         simpa [FramedDirections.secantEnds] using
           (show (x,x) ∈ M.extDomain ×ˢ M.extDomain from ⟨hx.1.1,hx.1.1⟩)
-      have hd := (mem_secant_halfspaces D ((x,0),s)).mpr ⟨hx.2,le_rfl,hs'.1.le,hs'.2.le⟩
+      have hd := (qr D ((x,0),s)).mpr ⟨hx.2,le_rfl,hs'.1.le,hs'.2.le⟩
       refine ⟨⟨hz,hd⟩,?_,1,by change (0 : ℝ) + 0 = 0; simp⟩
       rw [D.secant_radius_eq x s (Real.cos_pos_of_mem_Ioo hs').ne', hT]
       simp
@@ -5515,7 +5515,7 @@ private theorem FramedDirections.secantBoundary_partition {M : FramedLevel} (D :
             by simpa [FramedDirections.secantEnds, hneg] using hp⟩
         · exact ⟨by simpa [FramedDirections.secantEnds,hpos] using hp,
             by simpa [FramedDirections.secantEnds,hpos] using hm⟩
-      have hd := (mem_secant_halfspaces D ((x,r),s)).mpr ⟨hh,hr.le,by
+      have hd := (qr D ((x,r),s)).mpr ⟨hh,hr.le,by
         rcases hs with rfl | rfl
         · exact ⟨le_rfl,hspos.le⟩
         · exact ⟨hspos.le,le_rfl⟩⟩
@@ -5607,32 +5607,32 @@ private theorem FramedDirections.tangent_count_even {M : FramedLevel} (D : Frame
   rw [hbc,htc] at hc
   exact ⟨hT, by obtain ⟨k,hk⟩ := hEven; exact ⟨k-Fintype.card D.angleRoots, by omega⟩⟩
 
-private def framedTargetMap (M : FramedLevel) (a : FillingAmbient) (p : CenteredCube)
-    (z : FillingAmbient × ℝ) : CenteredCube × CenteredCube :=
+private def qL (M : FramedLevel) (a : qB) (p : qA)
+    (z : qB × ℝ) : qA × qA :=
   (M.F z.1, p + z.2 • fderiv ℝ M.F z.1 a)
 
-private theorem target_good_dense (M : FramedLevel) (a : FillingAmbient) :
-    Dense {p : CenteredCube | ∀ z : FillingAmbient × ℝ, z.1 ∈ M.extLevel →
-      framedTargetMap M a p z = 0 → Function.Surjective (fderiv ℝ (framedTargetMap M a p) z)} := by
-  let S : Set ((FillingAmbient × ℝ) × CenteredCube) :=
-    {z | z.1.1 ∈ M.extLevel ∧ framedTargetMap M a z.2 z.1 = 0}
-  let F := M.F ∘ (Prod.fst : FillingAmbient × ℝ → FillingAmbient)
-  let G := fun z : (FillingAmbient × ℝ) × CenteredCube =>
+private theorem target_good_dense (M : FramedLevel) (a : qB) :
+    Dense {p : qA | ∀ z : qB × ℝ, z.1 ∈ M.extLevel →
+      qL M a p z = 0 → Function.Surjective (fderiv ℝ (qL M a p) z)} := by
+  let S : Set ((qB × ℝ) × qA) :=
+    {z | z.1.1 ∈ M.extLevel ∧ qL M a z.2 z.1 = 0}
+  let F := M.F ∘ (Prod.fst : qB × ℝ → qB)
+  let G := fun z : (qB × ℝ) × qA =>
     z.2 + z.1.2 • fderiv ℝ M.F z.1.1 a
   have hF : ContDiff ℝ 1 F := (M.smooth_of_nat 1).comp contDiff_fst
   have hDF : ContDiff ℝ 1 (fderiv ℝ M.F) := (M.smooth_of_nat 2).fderiv_right (m := 1) (by norm_num)
   have hG : ContDiff ℝ 1 G := by unfold G; fun_prop
   have hnull := RegularProjection.addHaar_bad_product_affine
-    (μH[Module.finrank ℝ CenteredCube]) (S := S) hF hG
+    (μH[Module.finrank ℝ qA]) (S := S) hF hG
     (fun z hz => ⟨hz.1.2, congrArg Prod.snd hz.2⟩) (by
       intro z hz
       have h := ((M.smooth_of_nat 1).differentiable (by norm_num) z.1.1).hasFDerivAt.comp z.1
-        (ContinuousLinearMap.fst ℝ FillingAmbient ℝ).hasFDerivAt
+        (ContinuousLinearMap.fst ℝ qB ℝ).hasFDerivAt
       rw [show fderiv ℝ F z.1 = _ from h.fderiv]
       exact (M.extLevel_regular hz.1).comp (fun x => ⟨(x,0), rfl⟩)) (by
       intro z hz
-      exact ⟨ContinuousLinearMap.id ℝ CenteredCube, Function.surjective_id, fun p => by simp [G]⟩)
-    (by simp [Module.finrank_prod, filling_finrank, centered_finrank])
+      exact ⟨ContinuousLinearMap.id ℝ qA, Function.surjective_id, fun p => by simp [G]⟩)
+    (by simp [Module.finrank_prod, zb, zI])
   apply (dense_of_hausdorff_null hnull).mono
   intro p hp z hz hzero
   by_contra hn
@@ -5640,10 +5640,10 @@ private theorem target_good_dense (M : FramedLevel) (a : FillingAmbient) :
 
 /- Choose a generic target direction p transverse both to the plane of the
 boundary ellipse and to every pair of boundary field values. -/
-private def triVol (a b p : CenteredCube) : ℝ :=
+private def triVol (a b p : qA) : ℝ :=
   (a 1*b 2 - a 2*b 1)*p 0 + (a 2*b 0 - a 0*b 2)*p 1 + (a 0*b 1 - a 1*b 0)*p 2
 
-private theorem tri_indep {a b p : CenteredCube} (h : triVol a b p ≠ 0) {u v w : ℝ}
+private theorem tri_indep {a b p : qA} (h : triVol a b p ≠ 0) {u v w : ℝ}
     (he : u • a + v • b + w • p = 0) : u = 0 ∧ v = 0 ∧ w = 0 := by
   have h0 := congrFun he 0
   have h1 := congrFun he 1
@@ -5659,7 +5659,7 @@ private theorem tri_indep {a b p : CenteredCube} (h : triVol a b p ≠ 0) {u v w
   · unfold triVol
     linear_combination (a 1*b 2-a 2*b 1)*h0 + (a 2*b 0-a 0*b 2)*h1 + (a 0*b 1-a 1*b 0)*h2
 
-private theorem tri_span {a b p : CenteredCube} (h : triVol a b p ≠ 0) (y : CenteredCube) :
+private theorem tri_span {a b p : qA} (h : triVol a b p ≠ 0) (y : qA) :
     ∃ u v w : ℝ, u • a + v • b + w • p = y := by
   refine ⟨triVol b p y / triVol a b p, triVol p a y / triVol a b p,
     triVol a b y / triVol a b p, ?_⟩
@@ -5668,59 +5668,59 @@ private theorem tri_span {a b p : CenteredCube} (h : triVol a b p ≠ 0) (y : Ce
   field_simp
   fin_cases i <;> unfold triVol <;> simp <;> ring
 
-private def axisU (a : FillingAmbient) : CenteredCube :=
+private def axisU (a : qB) : qA :=
   ![8 * a.2 0, 8 * a.2 2, 8 * a.2 3]
 
-private def axisV (a : FillingAmbient) : CenteredCube :=
+private def axisV (a : qB) : qA :=
   ![8 * a.2 1, -8 * a.2 3, 8 * a.2 2]
 
-private def fieldAt (M : FramedLevel) (a : FillingAmbient) (x : FillingAmbient) : CenteredCube :=
+private def fieldAt (M : FramedLevel) (a : qB) (x : qB) : qA :=
   fderiv ℝ M.F x a
 
-private theorem field_smooth (M : FramedLevel) (a : FillingAmbient) :
+private theorem field_smooth (M : FramedLevel) (a : qB) :
     ContDiff ℝ 2 (fieldAt M a) := by
   have h : ContDiff ℝ 2 (fderiv ℝ M.F) := (M.smooth_of_nat 3).fderiv_right (m := 2) (by norm_num)
   exact h.clm_apply contDiff_const
 
-private theorem field_collar (M : FramedLevel) (a : FillingAmbient) {w : FrameAmbient}
-    (hw : frameValue w = 0) :
+private theorem field_collar (M : FramedLevel) (a : qB) {w : qE}
+    (hw : qF w = 0) :
     fieldAt M a (0,w) = (2*w 0) • axisU a + (2*w 1) • axisV a := by
-  rw [fieldAt, M.collarDerivative hw, frameDeriv_formula _ _ (frameValue_raw_zero hw)]
+  rw [fieldAt, M.collarDerivative hw, frameDeriv_formula _ _ (qp hw)]
   funext i
   fin_cases i <;> simp [axisU, axisV] <;> ring
 
-private def circleX (t : ℝ) : FillingAmbient := (0, frameCirclePoint t)
+private def circleX (t : ℝ) : qB := (0, qm t)
 
-private theorem circle_zero (t : ℝ) : frameValue (frameCirclePoint t) = 0 := by
-  simp [frameValue, frameCirclePoint_zero]
+private theorem circle_zero (t : ℝ) : qF (qm t) = 0 := by
+  simp [qF, frameCirclePoint_zero]
 
-private theorem field_circle (M : FramedLevel) (a : FillingAmbient) (t : ℝ) :
+private theorem field_circle (M : FramedLevel) (a : qB) (t : ℝ) :
     fieldAt M a (circleX t) = Real.cos t • axisU a + Real.sin t • axisV a := by
   rw [circleX, field_collar M a (circle_zero t)]
-  simp [frameCirclePoint, show ∀ x : ℝ, 2 * (x/2) = x from fun x => by ring]
+  simp [qm, show ∀ x : ℝ, 2 * (x/2) = x from fun x => by ring]
 
 namespace FramedDirections
 
 variable {M : FramedLevel} (D : FramedDirections M)
 
 private theorem circle_height (t : ℝ) : D.height (circleX t) = 0 := by
-  simp [height, circleX, frameHeight_apply, frameCirclePoint]
+  simp [height, circleX, qq, qm]
 
 private theorem circle_cut (t : ℝ) : circleX t ∈ D.cut := by
   obtain ⟨hu,hf⟩ := (M.boundary _).mpr (circle_zero t)
   exact ⟨⟨⟨hu,by change (-1:ℝ)/2 < 0; norm_num⟩,hf⟩,(D.circle_height t).ge⟩
 
-private def good (p : CenteredCube) : Prop :=
+private def good (p : qA) : Prop :=
   triVol (axisU D.a) (axisV D.a) p ≠ 0 ∧
   (∀ x ∈ D.cut, D.height x = 0 → triVol (fieldAt M D.a x) (fieldAt M D.b x) p ≠ 0) ∧
-  ∀ z : FillingAmbient × ℝ, z.1 ∈ M.extLevel → framedTargetMap M D.a p z = 0 →
-    Function.Surjective (fderiv ℝ (framedTargetMap M D.a p) z)
+  ∀ z : qB × ℝ, z.1 ∈ M.extLevel → qL M D.a p z = 0 →
+    Function.Surjective (fderiv ℝ (qL M D.a p) z)
 
 private theorem exists_good : ∃ p, D.good p := by
-  let e : CenteredCube := ![1,0,0]
+  let e : qA := ![1,0,0]
   let K := D.cut ∩ {x | D.height x = 0}
   have hk : IsCompact K := D.cut_compact.inter_right (isClosed_eq D.height.continuous continuous_const)
-  let N := {z : FillingAmbient × CenteredCube |
+  let N := {z : qB × qA |
     triVol (fieldAt M D.a z.1) (fieldAt M D.b z.1) z.2 ≠ 0}
   have hn : IsOpen N := by
     have ha := (field_smooth M D.a).continuous
@@ -5728,18 +5728,18 @@ private theorem exists_good : ∃ p, D.good p := by
     apply isOpen_ne_fun _ continuous_const
     unfold triVol
     fun_prop
-  have hs : K ×ˢ ({e} : Set CenteredCube) ⊆ N := by
+  have hs : K ×ˢ ({e} : Set qA) ⊆ N := by
     rintro ⟨⟨t,w⟩,p⟩ ⟨⟨hx,hh⟩,hp⟩
     obtain ⟨ht,hw⟩ := D.cut_boundary hx hh
     change t = 0 at ht
     change p = e at hp
     subst t p
-    have hc := ((frameRaw_zero_iff w).mp (frameValue_raw_zero hw)).1
+    have hc := ((qh w).mp (qp hw)).1
     change triVol (fieldAt M D.a (0,w)) (fieldAt M D.b (0,w)) e ≠ 0
     have he : triVol (fieldAt M D.a (0,w)) (fieldAt M D.b (0,w)) e =
-        64 * planeDet D.a D.b := by
+        64 * qo D.a D.b := by
       rw [field_collar _ _ hw, field_collar _ _ hw]
-      simp [triVol, axisU, axisV, e, planeDet]
+      simp [triVol, axisU, axisV, e, qo]
       linear_combination 256 * (D.a.2 2 * D.b.2 3 - D.a.2 3 * D.b.2 2) * hc
     rw [he]
     exact mul_ne_zero (by norm_num) D.det_ne
@@ -5750,7 +5750,7 @@ private theorem exists_good : ∃ p, D.good p := by
     have hz : D.a.2 2 ^ 2 + D.a.2 3 ^ 2 = 0 := by linarith
     have h2 : D.a.2 2 = 0 := by nlinarith [sq_nonneg (D.a.2 3)]
     have h3 : D.a.2 3 = 0 := by nlinarith [sq_nonneg (D.a.2 2)]
-    exact D.det_ne (by simp [planeDet,h2,h3])
+    exact D.det_ne (by simp [qo,h2,h3])
   have ho : IsOpen {p | triVol (axisU D.a) (axisV D.a) p ≠ 0} := by
     apply isOpen_ne_fun _ continuous_const
     unfold triVol
@@ -5759,37 +5759,37 @@ private theorem exists_good : ∃ p, D.good p := by
     (hv.inter ho) ⟨e,hev (mem_singleton _),he⟩
   exact ⟨p,h,fun x hx hh => huv (show (x,p) ∈ U ×ˢ V from ⟨hku ⟨hx,hh⟩,hp⟩),hr⟩
 
-private abbrev FieldPath := FillingAmbient × ℝ → CenteredCube
-private abbrev RootSpace := FillingAmbient × ℝ
-private abbrev TargetPair := CenteredCube × CenteredCube
+private abbrev zP := qB × ℝ → qA
+private abbrev zG := qB × ℝ
+private abbrev zW := qA × qA
 
-private def eqn (P : FieldPath) (z : SecantAmbient) : TargetPair :=
+private def eqn (P : zP) (z : qD) : zW :=
   (M.F z.1.1, P (z.1.1,z.2) + z.1.2 • fieldAt M D.a z.1.1)
 
-private def slice (P : FieldPath) (s : ℝ) (v : RootSpace) : TargetPair :=
+private def slice (P : zP) (s : ℝ) (v : zG) : zW :=
   D.eqn P (v,s)
 
-private def side (P : FieldPath) (J : Set ℝ) (s : ℝ) : Set RootSpace :=
+private def side (P : zP) (J : Set ℝ) (s : ℝ) : Set zG :=
   {v | v.1 ∈ D.cut ∧ v.2 ∈ J ∧ D.slice P s v = 0}
 
-private def bottom (P : FieldPath) (J : Set ℝ) : Set SecantAmbient :=
+private def bottom (P : zP) (J : Set ℝ) : Set qD :=
   {z | z.1 ∈ D.side P J z.2 ∧ z.2 ∈ Icc (0:ℝ) 1 ∧ D.height z.1.1 = 0}
 
-private def faces : Fin 3 → SecantAmbient →L[ℝ] ℝ :=
-  ![D.height.comp ((ContinuousLinearMap.fst ℝ FillingAmbient ℝ).comp
-        (ContinuousLinearMap.fst ℝ RootSpace ℝ)),
-    ContinuousLinearMap.snd ℝ RootSpace ℝ, -(ContinuousLinearMap.snd ℝ RootSpace ℝ)]
+private def faces : Fin 3 → qD →L[ℝ] ℝ :=
+  ![D.height.comp ((ContinuousLinearMap.fst ℝ qB ℝ).comp
+        (ContinuousLinearMap.fst ℝ zG ℝ)),
+    ContinuousLinearMap.snd ℝ zG ℝ, -(ContinuousLinearMap.snd ℝ zG ℝ)]
 
 private def shifts : Fin 3 → ℝ := ![0,0,1]
 
 private theorem faces_onto (i : Fin 3) : Function.Surjective (D.faces i) := by
   intro y
   fin_cases i
-  · exact ⟨(((y,0),0),0), by change D.height (y,0) = y; simp [height, frameHeight_apply]⟩
+  · exact ⟨(((y,0),0),0), by change D.height (y,0) = y; simp [height, qq]⟩
   · exact ⟨((0,0),y), rfl⟩
   · exact ⟨((0,0),-y), by change - -y = y; simp⟩
 
-private theorem in_faces (z : SecantAmbient) :
+private theorem in_faces (z : qD) :
     z ∈ RegularCurve.halfspaces D.faces shifts ↔
       0 ≤ D.height z.1.1 ∧ z.2 ∈ Icc (0:ℝ) 1 := by
   constructor
@@ -5807,17 +5807,17 @@ private theorem in_faces (z : SecantAmbient) :
     · change 0 ≤ -z.2 + 1
       linarith
 
-private def region (M : FramedLevel) (J : Set ℝ) : Set SecantAmbient :=
+private def region (M : FramedLevel) (J : Set ℝ) : Set qD :=
   {z | z.1.1 ∈ M.extDomain ∧ z.1.2 ∈ J}
 
-private theorem eqn_smooth {P : FieldPath} (h : ContDiff ℝ 2 P) : ContDiff ℝ 2 (D.eqn P) := by
+private theorem eqn_smooth {P : zP} (h : ContDiff ℝ 2 P) : ContDiff ℝ 2 (D.eqn P) := by
   have hf : ContDiff ℝ 2 M.F := M.smooth_of_nat 2
   have ha := field_smooth M D.a
   exact (hf.comp (contDiff_fst.comp contDiff_fst)).prodMk
     ((h.comp ((contDiff_fst.comp contDiff_fst).prodMk contDiff_snd)).add
       ((contDiff_snd.comp contDiff_fst).smul (ha.comp (contDiff_fst.comp contDiff_fst))))
 
-private theorem in_region (P : FieldPath) (J : Set ℝ) (z : SecantAmbient) :
+private theorem in_region (P : zP) (J : Set ℝ) (z : qD) :
     (z ∈ region M J ∩ RegularCurve.halfspaces D.faces shifts ∧ D.eqn P z = 0) ↔
       z.1 ∈ D.side P J z.2 ∧ z.2 ∈ Icc (0:ℝ) 1 := by
   constructor
@@ -5827,11 +5827,11 @@ private theorem in_region (P : FieldPath) (J : Set ℝ) (z : SecantAmbient) :
   · rintro ⟨⟨hx,hj,he⟩,hs⟩
     exact ⟨⟨⟨hx.1.1,hj⟩,(D.in_faces _).mpr ⟨hx.2,hs⟩⟩,he⟩
 
-private theorem roots_compact {P : FieldPath} (hp : ContDiff ℝ 2 P)
+private theorem roots_compact {P : zP} (hp : ContDiff ℝ 2 P)
     {J K : Set ℝ} (hk : IsClosed K) (hjk : J ⊆ K)
-    (hkj : ∀ z : SecantAmbient, z.1 ∈ D.side P K z.2 → z.2 ∈ Icc (0:ℝ) 1 → z.1.2 ∈ J) :
+    (hkj : ∀ z : qD, z.1 ∈ D.side P K z.2 → z.2 ∈ Icc (0:ℝ) 1 → z.1.2 ∈ J) :
     IsCompact {z ∈ region M J ∩ RegularCurve.halfspaces D.faces shifts | D.eqn P z = 0} := by
-  let S := {z : SecantAmbient | z.1.1 ∈ D.cut ∧ z.1.2 ∈ K ∧
+  let S := {z : qD | z.1.1 ∈ D.cut ∧ z.1.2 ∈ K ∧
     D.eqn P z = 0 ∧ z.2 ∈ Icc (0:ℝ) 1}
   have hs : {z ∈ region M J ∩ RegularCurve.halfspaces D.faces shifts | D.eqn P z = 0} = S := by
     ext z
@@ -5861,18 +5861,18 @@ private theorem roots_compact {P : FieldPath} (hp : ContDiff ℝ 2 P)
   exact (le_div_iff₀ hd).mpr ((mul_le_mul_of_nonneg_left (hmin hx) (abs_nonneg r)).trans
     (hnr.le.trans (hC (x,s) ⟨hx,ht⟩)))
 
-private theorem edge_surjective (P : FieldPath) (hp : ContDiff ℝ 2 P)
-    (s : ℝ) (v : RootSpace) (i : Fin 3) (hi : i = 1 ∨ i = 2)
+private theorem edge_surjective (P : zP) (hp : ContDiff ℝ 2 P)
+    (s : ℝ) (v : zG) (i : Fin 3) (hi : i = 1 ∨ i = 2)
     (hr : Function.Surjective (fderiv ℝ (D.slice P s) v)) :
     Function.Surjective ((D.faces i).prod (fderiv ℝ (D.eqn P) (v,s))) := by
-  let j := ContinuousLinearMap.inl ℝ RootSpace ℝ
+  let j := ContinuousLinearMap.inl ℝ zG ℝ
   apply RegularCurve.surjective_with_face _ j _ (D.faces_onto i)
   · intro w
     rcases hi with rfl | rfl
     · rfl
     · change -(0:ℝ) = 0
       simp
-  · have e (w : RootSpace) : j w + (0,s) = (w,s) := by
+  · have e (w : zG) : j w + (0,s) = (w,s) := by
       change (w + 0, 0+s) = (w,s)
       simp
     rw [← RegularCurve.fderiv_affine_slice j (0,s) (e v)
@@ -5880,17 +5880,17 @@ private theorem edge_surjective (P : FieldPath) (hp : ContDiff ℝ 2 P)
     simp only [e]
     exact hr
 
-private def endRegular (P : FieldPath) (J : Set ℝ) (s : ℝ) : Prop :=
+private def endRegular (P : zP) (J : Set ℝ) (s : ℝ) : Prop :=
   ∀ v ∈ D.side P J s, Function.Surjective (fderiv ℝ (D.slice P s) v)
 
-private def floorRegular (P : FieldPath) (J : Set ℝ) : Prop :=
+private def floorRegular (P : zP) (J : Set ℝ) : Prop :=
   ∀ z ∈ D.bottom P J, z.2 ∈ Ioo (0:ℝ) 1 ∧
     Function.Surjective ((D.faces 0).prod (fderiv ℝ (D.eqn P) z))
 
-private theorem face_regular {P : FieldPath} (hp : ContDiff ℝ 2 P)
+private theorem face_regular {P : zP} (hp : ContDiff ℝ 2 P)
     {J : Set ℝ} (h0 : D.endRegular P J 0) (h1 : D.endRegular P J 1)
     (hb : D.floorRegular P J)
-    (z : SecantAmbient) (hz : z ∈ region M J ∩ RegularCurve.halfspaces D.faces shifts)
+    (z : qD) (hz : z ∈ region M J ∩ RegularCurve.halfspaces D.faces shifts)
     (he : D.eqn P z = 0) (i : Fin 3) (hi : D.faces i z + shifts i = 0) :
     (∀ j, j ≠ i → 0 < D.faces j z + shifts j) ∧
       Function.Surjective ((D.faces i).prod (fderiv ℝ (D.eqn P) z)) := by
@@ -5938,13 +5938,13 @@ private theorem face_regular {P : FieldPath} (hp : ContDiff ℝ 2 P)
       norm_num
     · exact (hj rfl).elim
 
-private def endpoint (s : ℝ) (v : RootSpace) : SecantAmbient := (v,s)
+private def endpoint (s : ℝ) (v : zG) : qD := (v,s)
 
 /- For a varying field P, count the zeros of F and P + r A. The boundary
 consists of the two parameter endpoints and the zeros on the tilted cut. -/
-private theorem compare_parity {P : FieldPath} (hp : ContDiff ℝ 2 P)
+private theorem compare_parity {P : zP} (hp : ContDiff ℝ 2 P)
     {J K : Set ℝ} (hj : IsOpen J) (hk : IsClosed K) (hjk : J ⊆ K)
-    (hkj : ∀ z : SecantAmbient, z.1 ∈ D.side P K z.2 → z.2 ∈ Icc (0:ℝ) 1 → z.1.2 ∈ J)
+    (hkj : ∀ z : qD, z.1 ∈ D.side P K z.2 → z.2 ∈ Icc (0:ℝ) 1 → z.1.2 ∈ J)
     (h0 : D.endRegular P J 0) (h1 : D.endRegular P J 1)
     (hb : D.floorRegular P J) :
     (D.side P J 0).Finite ∧ (D.side P J 1).Finite ∧
@@ -5953,8 +5953,8 @@ private theorem compare_parity {P : FieldPath} (hp : ContDiff ℝ 2 P)
     (M.extDomain_open.preimage (continuous_fst.comp continuous_fst)).inter
       (hj.preimage (continuous_snd.comp continuous_fst))
   obtain ⟨hfin,hev⟩ := RegularCurve.even_boundary_halfspaces D.faces shifts D.faces_onto
-    (D.eqn_smooth hp) (by simp [SecantAmbient,TargetPair,Module.finrank_prod,filling_finrank,centered_finrank])
-    (by simp [TargetPair,Module.finrank_prod,centered_finrank]) hopen
+    (D.eqn_smooth hp) (by simp [qD,zW,Module.finrank_prod,zb,zI])
+    (by simp [zW,Module.finrank_prod,zI]) hopen
     (D.roots_compact hp hk hjk hkj) (D.face_regular hp h0 h1 hb)
   let A := endpoint 0 '' D.side P J 0
   let B := endpoint 1 '' D.side P J 1
@@ -5976,7 +5976,7 @@ private theorem compare_parity {P : FieldPath} (hp : ContDiff ℝ 2 P)
         have h : s = 1 := by linarith
         subst s
         exact Or.inl (Or.inr ⟨v,hv,rfl⟩)
-    · have aux (z : SecantAmbient) (hz : z.1 ∈ D.side P J z.2) (hs : z.2 ∈ Icc (0:ℝ) 1)
+    · have aux (z : qD) (hz : z.1 ∈ D.side P J z.2) (hs : z.2 ∈ Icc (0:ℝ) 1)
           (i : Fin 3) (hi : D.faces i z + shifts i = 0) :
           z ∈ {z ∈ region M J ∩ RegularCurve.halfspaces D.faces shifts |
             D.eqn P z = 0 ∧ ∃ i, D.faces i z + shifts i = 0} := by
@@ -6010,30 +6010,30 @@ private theorem compare_parity {P : FieldPath} (hp : ContDiff ℝ 2 P)
   unfold A B at hev
   rwa [Set.ncard_image_of_injective _ (hinj 0),Set.ncard_image_of_injective _ (hinj 1)] at hev
 
-private def targets (p : CenteredCube) (J : Set ℝ) : Set RootSpace :=
-  {v | v.1 ∈ D.cut ∧ v.2 ∈ J ∧ framedTargetMap M D.a p v = 0}
+private def targets (p : qA) (J : Set ℝ) : Set zG :=
+  {v | v.1 ∈ D.cut ∧ v.2 ∈ J ∧ qL M D.a p v = 0}
 
 /- Deform B to the constant p. The independent triple A, B, p prevents
 any zero on the cut, preserving the parity of the tangencies. -/
-private def startPath (p : CenteredCube) : FieldPath :=
+private def startPath (p : qA) : zP :=
   fun z => (1-z.2) • fieldAt M D.b z.1 + z.2 • p
 
-private theorem start_smooth (p : CenteredCube) : ContDiff ℝ 2 (D.startPath p) := by
+private theorem start_smooth (p : qA) : ContDiff ℝ 2 (D.startPath p) := by
   have hb := field_smooth M D.b
   unfold startPath
   fun_prop
 
-private theorem start_zero (p : CenteredCube) :
-    D.slice (D.startPath p) 0 = framedTangentMap M D.a D.b := by
+private theorem start_zero (p : qA) :
+    D.slice (D.startPath p) 0 = qR M D.a D.b := by
   funext v
-  simp [slice,eqn,startPath,fieldAt,framedTangentMap,map_add,map_smul]
+  simp [slice,eqn,startPath,fieldAt,qR,map_add,map_smul]
 
-private theorem start_one (p : CenteredCube) :
-    D.slice (D.startPath p) 1 = framedTargetMap M D.a p := by
+private theorem start_one (p : qA) :
+    D.slice (D.startPath p) 1 = qL M D.a p := by
   funext v
-  simp [slice,eqn,startPath,fieldAt,framedTargetMap]
+  simp [slice,eqn,startPath,fieldAt,qL]
 
-private theorem start_bottom {p : CenteredCube} (hp : D.good p) :
+private theorem start_bottom {p : qA} (hp : D.good p) :
     D.bottom (D.startPath p) univ = ∅ := by
   apply eq_empty_of_forall_notMem
   rintro ⟨⟨x,r⟩,s⟩ ⟨⟨hx,_,he⟩,_,hh⟩
@@ -6044,7 +6044,7 @@ private theorem start_bottom {p : CenteredCube} (hp : D.good p) :
   obtain ⟨_,h1,h2⟩ := tri_indep (hp.2.1 x hx hh) h'
   linarith
 
-private theorem targets_even {p : CenteredCube} (hp : D.good p) :
+private theorem targets_even {p : qA} (hp : D.good p) :
     (D.targets p univ).Finite ∧ Even (D.targets p univ).ncard := by
   have h0 : D.endRegular (D.startPath p) univ 0 := by
     unfold endRegular side
@@ -6075,24 +6075,24 @@ private theorem targets_even {p : CenteredCube} (hp : D.good p) :
 
 /- Deform p to its negative using only positive r. The boundary ellipse
 meets the resulting ray once, at parameter one half and r equal to one. -/
-private def rayPath (p : CenteredCube) : FieldPath :=
+private def rayPath (p : qA) : zP :=
   fun z => (1 - 2*z.2) • p - (4*z.2*(1-z.2)) • axisU D.a
 
-private theorem ray_smooth (p : CenteredCube) : ContDiff ℝ 2 (D.rayPath p) := by
+private theorem ray_smooth (p : qA) : ContDiff ℝ 2 (D.rayPath p) := by
   unfold rayPath
   fun_prop
 
-private theorem ray_zero (p : CenteredCube) :
-    D.slice (D.rayPath p) 0 = framedTargetMap M D.a p := by
+private theorem ray_zero (p : qA) :
+    D.slice (D.rayPath p) 0 = qL M D.a p := by
   funext v
-  simp [slice,eqn,rayPath,fieldAt,framedTargetMap]
+  simp [slice,eqn,rayPath,fieldAt,qL]
 
-private theorem ray_one (p : CenteredCube) :
-    D.slice (D.rayPath p) 1 = framedTargetMap M D.a (-p) := by
+private theorem ray_one (p : qA) :
+    D.slice (D.rayPath p) 1 = qL M D.a (-p) := by
   funext v
-  norm_num [slice,eqn,rayPath,fieldAt,framedTargetMap]
+  norm_num [slice,eqn,rayPath,fieldAt,qL]
 
-private theorem ray_ne {p : CenteredCube} (hp : D.good p) (x : FillingAmbient) (s : ℝ) :
+private theorem ray_ne {p : qA} (hp : D.good p) (x : qB) (s : ℝ) :
     D.rayPath p (x,s) ≠ 0 := by
   intro h
   have he : (-(4*s*(1-s))) • axisU D.a + (0:ℝ) • axisV D.a + (1-2*s) • p = 0 := by
@@ -6102,9 +6102,9 @@ private theorem ray_ne {p : CenteredCube} (hp : D.good p) (x : FillingAmbient) (
   rw [show s = 1/2 by linarith] at hu
   norm_num at hu
 
-private def crossing : SecantAmbient := ((circleX 0,1),1/2)
+private def crossing : qD := ((circleX 0,1),1/2)
 
-private theorem ray_bottom {p : CenteredCube} (hp : D.good p) :
+private theorem ray_bottom {p : qA} (hp : D.good p) :
     D.bottom (D.rayPath p) (Ioi 0) = {crossing} := by
   ext z
   constructor
@@ -6114,7 +6114,7 @@ private theorem ray_bottom {p : CenteredCube} (hp : D.good p) :
     change t = 0 at ht
     change 0 < r at hr
     subst t
-    obtain ⟨hc,h2,h3⟩ := (frameRaw_zero_iff w).mp (frameValue_raw_zero hw)
+    obtain ⟨hc,h2,h3⟩ := (qh w).mp (qp hw)
     have h : (1-2*s) • p - (4*s*(1-s)) • axisU D.a + r • fieldAt M D.a (0,w) = 0 :=
       congrArg Prod.snd he
     rw [field_collar M D.a hw] at h
@@ -6134,9 +6134,9 @@ private theorem ray_bottom {p : CenteredCube} (hp : D.good p) :
     have h0 : w 0 = 1/2 := by nlinarith
     rw [h0] at hu
     have hr1 : r = 1 := by linarith
-    have hw' : w = frameCirclePoint 0 := by
+    have hw' : w = qm 0 := by
       funext i
-      fin_cases i <;> simp [frameCirclePoint,h0,h1,h2,h3]
+      fin_cases i <;> simp [qm,h0,h1,h2,h3]
     subst w r
     rfl
   · rintro rfl
@@ -6146,23 +6146,23 @@ private theorem ray_bottom {p : CenteredCube} (hp : D.good p) :
     change D.rayPath p (circleX 0,1/2) + (1:ℝ) • fieldAt M D.a (circleX 0) = 0
     norm_num [rayPath,field_circle]
 
-private def fullRay (p : CenteredCube) (z : SecantAmbient) : ℝ × TargetPair :=
+private def fullRay (p : qA) (z : qD) : ℝ × zW :=
   (D.faces 0 z, D.eqn (D.rayPath p) z)
 
-private def linearRay (p : CenteredCube) : SecantAmbient →L[ℝ] (ℝ × TargetPair) :=
+private def linearRay (p : qA) : qD →L[ℝ] (ℝ × zW) :=
   (D.faces 0).prod (fderiv ℝ (D.eqn (D.rayPath p)) crossing)
 
-private theorem ray_derivative (p : CenteredCube) :
+private theorem ray_derivative (p : qA) :
     HasFDerivAt (D.fullRay p) (D.linearRay p) crossing := by
   exact (D.faces 0).hasFDerivAt.prodMk
     (((D.eqn_smooth (D.ray_smooth p)).differentiable (by norm_num) crossing).hasFDerivAt)
 
-private theorem linearRay_left (p : CenteredCube) (v : SecantAmbient) :
+private theorem linearRay_left (p : qA) (v : qD) :
     (D.linearRay p v).2.1 = fderiv ℝ M.F (circleX 0) v.1.1 := by
-  let π₁ : SecantAmbient →L[ℝ] FillingAmbient :=
-    (ContinuousLinearMap.fst ℝ FillingAmbient ℝ).comp (ContinuousLinearMap.fst ℝ RootSpace ℝ)
-  let π₂ : (ℝ × TargetPair) →L[ℝ] CenteredCube :=
-    (ContinuousLinearMap.fst ℝ CenteredCube CenteredCube).comp (ContinuousLinearMap.snd ℝ ℝ TargetPair)
+  let π₁ : qD →L[ℝ] qB :=
+    (ContinuousLinearMap.fst ℝ qB ℝ).comp (ContinuousLinearMap.fst ℝ zG ℝ)
+  let π₂ : (ℝ × zW) →L[ℝ] qA :=
+    (ContinuousLinearMap.fst ℝ qA qA).comp (ContinuousLinearMap.snd ℝ ℝ zW)
   have h := π₂.hasFDerivAt.comp crossing (D.ray_derivative p)
   have h' : HasFDerivAt (π₂ ∘ D.fullRay p) ((fderiv ℝ M.F (circleX 0)).comp π₁) crossing :=
     (((M.smooth_of_nat 1).differentiable (by norm_num) (π₁ crossing)).hasFDerivAt.comp
@@ -6171,12 +6171,12 @@ private theorem linearRay_left (p : CenteredCube) (v : SecantAmbient) :
 
 /- Varying the radius, circle angle and path parameter realizes arbitrary
 linear combinations of the two ellipse axes and p in the derivative. -/
-private def floorCurve (u v w t : ℝ) : SecantAmbient :=
+private def floorCurve (u v w t : ℝ) : qD :=
   ((circleX (v*t),1+u*t), 1/2 - (w/2)*t)
 
 private theorem floorCurve_diff (u v w : ℝ) :
     DifferentiableAt ℝ (floorCurve u v w) 0 := by
-  have h : Differentiable ℝ frameCirclePoint := by
+  have h : Differentiable ℝ qm := by
     apply differentiable_pi.mpr
     intro i
     fin_cases i
@@ -6189,7 +6189,7 @@ private theorem floorCurve_diff (u v w : ℝ) :
   unfold floorCurve circleX
   fun_prop
 
-private theorem fullRay_formula (p : CenteredCube) (u v w t : ℝ) :
+private theorem fullRay_formula (p : qA) (u v w t : ℝ) :
     D.fullRay p (floorCurve u v w t) =
       (0,0, ((1 - 2*(1/2 - (w/2)*t)) • p -
         (4*(1/2 - (w/2)*t)*(1-(1/2 - (w/2)*t))) • axisU D.a) +
@@ -6200,7 +6200,7 @@ private theorem fullRay_formula (p : CenteredCube) (u v w t : ℝ) :
   rw [field_circle]
   rfl
 
-private theorem ray_variation (p : CenteredCube) (u v w : ℝ) :
+private theorem ray_variation (p : qA) (u v w : ℝ) :
     HasDerivAt (D.fullRay p ∘ floorCurve u v w)
       (0,0,u • axisU D.a + v • axisV D.a + w • p) 0 := by
   let s := fun t : ℝ => 1/2 - (w/2)*t
@@ -6217,14 +6217,14 @@ private theorem ray_variation (p : CenteredCube) (u v w : ℝ) :
   have ha := (hθ.cos.smul_const (axisU D.a)).add (hθ.sin.smul_const (axisV D.a))
   have hsum := hpath.add (hr.smul ha)
   have h := (hasDerivAt_const (0:ℝ) (0:ℝ)).prodMk
-    ((hasDerivAt_const (0:ℝ) (0:CenteredCube)).prodMk hsum)
+    ((hasDerivAt_const (0:ℝ) (0:qA)).prodMk hsum)
   rw [show D.fullRay p ∘ floorCurve u v w = _ from funext (D.fullRay_formula p u v w)]
   convert h using 1 <;> try rfl
   refine Prod.ext rfl (Prod.ext rfl ?_)
   simp [s]
   module
 
-private theorem ray_right {p : CenteredCube} (hp : D.good p) (y : CenteredCube) :
+private theorem ray_right {p : qA} (hp : D.good p) (y : qA) :
     ∃ v, D.linearRay p v = (0,0,y) := by
   obtain ⟨u,v,w,rfl⟩ := tri_span hp.1 y
   have h0 : floorCurve u v w 0 = crossing := by simp [floorCurve,crossing]
@@ -6233,23 +6233,23 @@ private theorem ray_right {p : CenteredCube} (hp : D.good p) (y : CenteredCube) 
   have hh := h.comp_hasDerivAt 0 (floorCurve_diff u v w).hasDerivAt
   exact ⟨_,hh.unique (D.ray_variation p u v w)⟩
 
-private theorem ray_onto {p : CenteredCube} (hp : D.good p) :
+private theorem ray_onto {p : qA} (hp : D.good p) :
     Function.Surjective (D.linearRay p) := by
   rintro ⟨t,y,z⟩
   obtain ⟨x,hx⟩ := M.extLevel_regular (D.circle_cut 0).1 y
-  let v : FillingAmbient := x + (t - D.height x,0)
+  let v : qB := x + (t - D.height x,0)
   have hv : D.height v = t := by
     unfold v
     rw [map_add]
-    change D.height x + frameHeight _ _ (t - D.height x,0) = _
-    simp [frameHeight_apply]
+    change D.height x + qx _ _ (t - D.height x,0) = _
+    simp [qq]
   have hf : fderiv ℝ M.F (circleX 0) v = y := by
     change fderiv ℝ M.F (circleX 0) (x + (t - D.height x,0)) = y
     rw [map_add,hx]
-    change y + fderiv ℝ M.F (0,frameCirclePoint 0) (t - D.height x,0) = y
+    change y + fderiv ℝ M.F (0,qm 0) (t - D.height x,0) = y
     rw [M.collarDerivative (circle_zero 0)]
     simp
-  let a : SecantAmbient := ((v,0),0)
+  let a : qD := ((v,0),0)
   obtain ⟨b,hb⟩ := D.ray_right hp (z - (D.linearRay p a).2.2)
   refine ⟨a+b,?_⟩
   rw [map_add,hb]
@@ -6266,40 +6266,40 @@ private def reflectLast (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] : E × F →L[ℝ] E × F :=
   (ContinuousLinearMap.fst ℝ E F).prod (-(ContinuousLinearMap.snd ℝ E F))
 
-private def negIn : RootSpace →L[ℝ] RootSpace := reflectLast FillingAmbient ℝ
+private def negIn : zG →L[ℝ] zG := reflectLast qB ℝ
 
-private def negOut : TargetPair →L[ℝ] TargetPair := reflectLast CenteredCube CenteredCube
+private def negOut : zW →L[ℝ] zW := reflectLast qA qA
 
-private theorem negIn_twice (x : RootSpace) : negIn (negIn x) = x := by
+private theorem negIn_twice (x : zG) : negIn (negIn x) = x := by
   change (x.1,- -x.2) = x
   simp
 
-private theorem negOut_twice (x : TargetPair) : negOut (negOut x) = x := by
+private theorem negOut_twice (x : zW) : negOut (negOut x) = x := by
   change (x.1,- -x.2) = x
   simp
 
-private theorem target_reflect (a : FillingAmbient) (p : CenteredCube) (v : RootSpace) :
-    framedTargetMap M a (-p) v = negOut (framedTargetMap M a p (negIn v)) := by
+private theorem target_reflect (a : qB) (p : qA) (v : zG) :
+    qL M a (-p) v = negOut (qL M a p (negIn v)) := by
   refine Prod.ext rfl ?_
   change -p + v.2 • fderiv ℝ M.F v.1 a = -(p + (-v.2) • fderiv ℝ M.F v.1 a)
   rw [neg_smul]
   abel
 
-private theorem reflected_regular {p : CenteredCube} (hp : D.good p) (v : RootSpace)
-    (hv : v.1 ∈ M.extLevel) (he : framedTargetMap M D.a (-p) v = 0) :
-    Function.Surjective (fderiv ℝ (framedTargetMap M D.a (-p)) v) := by
-  have hm : framedTargetMap M D.a p (negIn v) = 0 := by
+private theorem reflected_regular {p : qA} (hp : D.good p) (v : zG)
+    (hv : v.1 ∈ M.extLevel) (he : qL M D.a (-p) v = 0) :
+    Function.Surjective (fderiv ℝ (qL M D.a (-p)) v) := by
+  have hm : qL M D.a p (negIn v) = 0 := by
     rw [target_reflect] at he
-    rw [← negOut_twice (framedTargetMap M D.a p (negIn v)),he,map_zero]
+    rw [← negOut_twice (qL M D.a p (negIn v)),he,map_zero]
   have hr := hp.2.2 (negIn v) hv hm
-  have hd : Differentiable ℝ (framedTargetMap M D.a p) := by
-    have h : ContDiff ℝ 2 (framedTargetMap M D.a p) :=
+  have hd : Differentiable ℝ (qL M D.a p) := by
+    have h : ContDiff ℝ 2 (qL M D.a p) :=
       ((M.smooth_of_nat 2).comp contDiff_fst).prodMk
         (contDiff_const.add (contDiff_snd.smul ((field_smooth M D.a).comp contDiff_fst)))
     exact h.differentiable (by norm_num)
   have ha := (hd (negIn v)).hasFDerivAt.comp v negIn.hasFDerivAt
   have hb := negOut.hasFDerivAt.comp v ha
-  have hc : framedTargetMap M D.a (-p) = negOut ∘ (framedTargetMap M D.a p ∘ negIn) :=
+  have hc : qL M D.a (-p) = negOut ∘ (qL M D.a p ∘ negIn) :=
     funext (target_reflect _ _)
   rw [hc,hb.fderiv]
   intro y
@@ -6307,7 +6307,7 @@ private theorem reflected_regular {p : CenteredCube} (hp : D.good p) (v : RootSp
   refine ⟨negIn u,?_⟩
   simp only [ContinuousLinearMap.comp_apply,negIn_twice,hu,negOut_twice]
 
-private theorem target_split {p : CenteredCube} (hp : D.good p)
+private theorem target_split {p : qA} (hp : D.good p)
     (hf : (D.targets p univ).Finite) :
     (D.targets p univ).ncard =
       (D.targets p (Ioi 0)).ncard + (D.targets (-p) (Ioi 0)).ncard := by
@@ -6341,7 +6341,7 @@ private theorem target_split {p : CenteredCube} (hp : D.good p)
     refine ⟨negIn v,⟨hv.1,show -v.2 < 0 from neg_neg_of_pos (show 0 < v.2 from hv.2.1),?_⟩,negIn_twice _⟩
     have he := hv.2.2
     rw [target_reflect] at he
-    rw [← negOut_twice (framedTargetMap M D.a p (negIn v)),he,map_zero]
+    rw [← negOut_twice (qL M D.a p (negIn v)),he,map_zero]
 
 include D in
 private theorem impossible : False := by
@@ -6361,7 +6361,7 @@ private theorem impossible : False := by
     rintro z hz
     rw [mem_singleton_iff.mp hz]
     exact ⟨by change (1/2:ℝ) ∈ Ioo 0 1; constructor <;> norm_num,D.ray_onto hp⟩
-  have hkj (z : SecantAmbient) (hz : z.1 ∈ D.side (D.rayPath p) (Ici 0) z.2)
+  have hkj (z : qD) (hz : z.1 ∈ D.side (D.rayPath p) (Ici 0) z.2)
       (_ : z.2 ∈ Icc (0:ℝ) 1) : z.1.2 ∈ Ioi (0:ℝ) := by
     change 0 < z.1.2
     apply lt_of_le_of_ne (show 0 ≤ z.1.2 from hz.2.1)
@@ -6397,21 +6397,21 @@ end
 
 /- To detect infinite order, place disjoint positive copies of the degree
 generator inside the cube and integrate a closed form over a contraction. -/
-private def degreeBubble {p : CenteredCube} {r : ℝ}
-    (hr : 0 < r) (hp : ‖p‖ + r ≤ 1) : CubeLoop :=
+private def degreeBubble {p : qA} {r : ℝ}
+    (hr : 0 < r) (hp : ‖p‖ + r ≤ 1) : zE :=
   ⟨⟨fun x => spherePinch hr hp (1, cubeToSphere x),
     (spherePinch hr hp).continuous.comp (continuous_const.prodMk cubeToSphere.continuous)⟩,
     fun x hx => by
       change spherePinch hr hp (1, cubeToSphere x) = _
-      rw [cubeToSphere_boundary hx, spherePinch_boundary]⟩
+      rw [cubeToSphere_boundary hx, qv]⟩
 
-private theorem degreeBubble_apply {p : CenteredCube} {r : ℝ}
+private theorem degreeBubble_apply {p : qA} {r : ℝ}
     (hr : 0 < r) (hp : ‖p‖ + r ≤ 1) (x : I^Fin 3) :
-    degreeBubble hr hp x = cubeChart (r⁻¹ • (centerCube x - p)) :=
+    degreeBubble hr hp x = cubeChart (r⁻¹ • (qC x - p)) :=
   spherePinch_one hr hp x
 
-private theorem degreeBubble_class {p : CenteredCube} {r : ℝ}
-    (hr : 0 < r) (hp : ‖p‖ + r ≤ 1) : cubeLoopClass (degreeBubble hr hp) = sphereGeneratorClass := by
+private theorem degreeBubble_class {p : qA} {r : ℝ}
+    (hr : 0 < r) (hp : ‖p‖ + r ≤ 1) : qK (degreeBubble hr hp) = qJ := by
   symm
   apply Quotient.sound
   exact ⟨{
@@ -6422,25 +6422,25 @@ private theorem degreeBubble_class {p : CenteredCube} {r : ℝ}
     map_one_left := fun _ => rfl
     prop' := fun t x hx => by
       change spherePinch hr hp (t, cubeToSphere x) = cubeToSphere x
-      rw [cubeToSphere_boundary hx, spherePinch_boundary] }⟩
+      rw [cubeToSphere_boundary hx, qv] }⟩
 
-private def degreeRadius (n : ℕ) : ℝ := (4 * ((n : ℝ) + 1))⁻¹
+private def qI (n : ℕ) : ℝ := (4 * ((n : ℝ) + 1))⁻¹
 
-private theorem degreeRadius_pos (n : ℕ) : 0 < degreeRadius n := by
-  unfold degreeRadius
+private theorem qS (n : ℕ) : 0 < qI n := by
+  unfold qI
   positivity
 
-private theorem degreeRadius_le (n : ℕ) : degreeRadius n ≤ 1/4 := by
-  unfold degreeRadius
+private theorem degreeRadius_le (n : ℕ) : qI n ≤ 1/4 := by
+  unfold qI
   rw [inv_eq_one_div]
   apply (div_le_div_iff_of_pos_left zero_lt_one (by positivity) (by norm_num)).2
   nlinarith [show 0 ≤ (n : ℝ) by positivity]
 
-private def degreeCenter {n : ℕ} (j : Fin n) : CenteredCube :=
+private def qG {n : ℕ} (j : Fin n) : qA :=
   fun _ => (j.val : ℝ) / ((n : ℝ) + 1) - 1/2
 
-private theorem degreeCenter_le {n : ℕ} (j : Fin n) : ‖degreeCenter j‖ ≤ 1/2 := by
-  suffices h : degreeCenter j ∈ closedBall (0 : CenteredCube) (1/2) by
+private theorem zt {n : ℕ} (j : Fin n) : ‖qG j‖ ≤ 1/2 := by
+  suffices h : qG j ∈ closedBall (0 : qA) (1/2) by
     simpa only [mem_closedBall, dist_zero_right] using h
   rw [closedBall_pi _ (by norm_num : (0 : ℝ) ≤ 1/2)]
   intro i _
@@ -6453,16 +6453,16 @@ private theorem degreeCenter_le {n : ℕ} (j : Fin n) : ‖degreeCenter j‖ ≤
   constructor <;> linarith
 
 private theorem degreeCenters_separate {n : ℕ} {i j : Fin n} (h : i ≠ j) :
-    4 * degreeRadius n ≤ ‖degreeCenter i - degreeCenter j‖ := by
+    4 * qI n ≤ ‖qG i - qG j‖ := by
   refine le_trans ?_ (norm_le_pi_norm _ (0 : Fin 3))
-  change 4 * degreeRadius n ≤ ‖((i.val : ℝ) / ((n : ℝ) + 1) - 1/2) -
+  change 4 * qI n ≤ ‖((i.val : ℝ) / ((n : ℝ) + 1) - 1/2) -
     ((j.val : ℝ) / ((n : ℝ) + 1) - 1/2)‖
   rw [Real.norm_eq_abs, sub_sub_sub_cancel_right, ← sub_div, abs_div,
     abs_of_pos (by positivity : 0 < (n : ℝ) + 1)]
   have hd : 0 < (n : ℝ) + 1 := by positivity
   rw [le_div_iff₀ hd]
-  have he : 4 * degreeRadius n * ((n : ℝ) + 1) = 1 := by
-    unfold degreeRadius
+  have he : 4 * qI n * ((n : ℝ) + 1) = 1 := by
+    unfold qI
     field_simp
   rw [he]
   rcases lt_or_gt_of_ne h with hl | hl
@@ -6473,79 +6473,79 @@ private theorem degreeCenters_separate {n : ℕ} {i j : Fin n} (h : i ≠ j) :
     rw [abs_of_nonneg (by linarith)]
     linarith
 
-private def indexedBubble {n : ℕ} (j : Fin n) : CubeLoop :=
-  degreeBubble (degreeRadius_pos n)
-    (by linarith [degreeCenter_le j, degreeRadius_le n] : ‖degreeCenter j‖ + degreeRadius n ≤ 1)
+private def qt {n : ℕ} (j : Fin n) : zE :=
+  degreeBubble (qS n)
+    (by linarith [zt j, degreeRadius_le n] : ‖qG j‖ + qI n ≤ 1)
 
 private theorem indexedBubble_apply {n : ℕ} (j : Fin n) (x : I^Fin 3) :
-    indexedBubble j x = cubeChart ((degreeRadius n)⁻¹ • (centerCube x - degreeCenter j)) :=
+    qt j x = cubeChart ((qI n)⁻¹ • (qC x - qG j)) :=
   degreeBubble_apply _ _ _
 
 private theorem indexedBubble_zero {n : ℕ} {j : Fin n} {x : I^Fin 3}
-    (h : degreeRadius n ≤ ‖centerCube x - degreeCenter j‖) : indexedBubble j x = sphereBase := by
+    (h : qI n ≤ ‖qC x - qG j‖) : qt j x = sphereBase := by
   rw [indexedBubble_apply]
-  exact cubeChart_smul_of_le (degreeRadius_pos n) h
+  exact qM (qS n) h
 
-private def degreeLoop (n : ℕ) : CubeLoop :=
-  cubeLoopFold ((List.finRange n).map indexedBubble)
+private def degreeLoop (n : ℕ) : zE :=
+  zB ((List.finRange n).map qt)
 
-private theorem degreeLoop_class (n : ℕ) : cubeLoopClass (degreeLoop n) = sphereGeneratorClass ^ n := by
-  have h (l : List (Fin n)) : cubeLoopClass (cubeLoopFold (l.map indexedBubble)) =
-      sphereGeneratorClass ^ l.length := by
+private theorem degreeLoop_class (n : ℕ) : qK (degreeLoop n) = qJ ^ n := by
+  have h (l : List (Fin n)) : qK (zB (l.map qt)) =
+      qJ ^ l.length := by
     induction l with
-    | nil => exact cubeLoopClass_const
+    | nil => exact zS
     | cons j l ih =>
-      change cubeLoopClass (cubeLoopMul (indexedBubble j) (cubeLoopFold (l.map indexedBubble))) =
-        sphereGeneratorClass ^ (l.length + 1)
-      rw [cubeLoopClass_mul, ih, pow_succ', indexedBubble, degreeBubble_class]
+      change qK (cubeLoopMul (qt j) (zB (l.map qt))) =
+        qJ ^ (l.length + 1)
+      rw [cubeLoopClass_mul, ih, pow_succ', qt, degreeBubble_class]
   simpa [degreeLoop] using h (List.finRange n)
 
-private theorem indexedBubble_other {n : ℕ} {i j : Fin n} (hij : i ≠ j) {x : I^Fin 3}
-    (hx : ‖centerCube x - degreeCenter j‖ < degreeRadius n) :
-    indexedBubble i x = sphereBase := by
+private theorem zl {n : ℕ} {i j : Fin n} (hij : i ≠ j) {x : I^Fin 3}
+    (hx : ‖qC x - qG j‖ < qI n) :
+    qt i x = sphereBase := by
   apply indexedBubble_zero
-  have h := norm_sub_le (degreeCenter i - centerCube x) (degreeCenter j - centerCube x)
+  have h := norm_sub_le (qG i - qC x) (qG j - qC x)
   rw [sub_sub_sub_cancel_right] at h
-  rw [show ‖degreeCenter i - centerCube x‖ = ‖centerCube x - degreeCenter i‖ from norm_sub_rev _ _,
-    show ‖degreeCenter j - centerCube x‖ = ‖centerCube x - degreeCenter j‖ from norm_sub_rev _ _] at h
-  linarith [degreeCenters_separate hij, degreeRadius_pos n]
+  rw [show ‖qG i - qC x‖ = ‖qC x - qG i‖ from norm_sub_rev _ _,
+    show ‖qG j - qC x‖ = ‖qC x - qG j‖ from norm_sub_rev _ _] at h
+  linarith [degreeCenters_separate hij, qS n]
 
-private theorem indexedBubble_injective (n : ℕ) : Function.Injective (@indexedBubble n) := by
+private theorem indexedBubble_injective (n : ℕ) : Function.Injective (@qt n) := by
   intro i j he
   by_contra hij
-  let x := normalizeCube (degreeCenter j)
-  have hx : centerCube x = degreeCenter j :=
-    centerCube_normalizeCube ((degreeCenter_le j).trans (by norm_num))
-  have hh : ‖centerCube x - degreeCenter j‖ < degreeRadius n := by
+  let x := normalizeCube (qG j)
+  have hx : qC x = qG j :=
+    qZ ((zt j).trans (by norm_num))
+  have hh : ‖qC x - qG j‖ < qI n := by
     rw [hx, sub_self, norm_zero]
-    exact degreeRadius_pos n
-  have h := indexedBubble_other hij hh
+    exact qS n
+  have h := zl hij hh
   rw [he, indexedBubble_apply, hx, sub_self, smul_zero] at h
   have hD := congrArg cubeDepth h
-  rw [cubeDepth_chart (by simp), norm_zero, cubeDepth_base] at hD
+  rw [zc (by simp), norm_zero, zC] at hD
   norm_num at hD
 
 private theorem degreeLoop_inside {n : ℕ} {j : Fin n} {x : I^Fin 3}
-    (hx : ‖centerCube x - degreeCenter j‖ < degreeRadius n) :
-    degreeLoop n x = indexedBubble j x := by
+    (hx : ‖qC x - qG j‖ < qI n) :
+    degreeLoop n x = qt j x := by
   apply cubeLoopFold_eq
   · intro b hb
     obtain ⟨i, _, rfl⟩ := List.mem_map.mp hb
     rcases eq_or_ne i j with rfl | h
     · exact Or.inr rfl
-    · exact Or.inl (indexedBubble_other h hx)
+    · exact Or.inl (zl h hx)
   · intro b hb c hc hb' hc'
     obtain ⟨i, _, rfl⟩ := List.mem_map.mp hb
     obtain ⟨k, _, rfl⟩ := List.mem_map.mp hc
-    have hi : i = j := by by_contra h; exact hb' (indexedBubble_other h hx)
-    have hk : k = j := by by_contra h; exact hc' (indexedBubble_other h hx)
+    have hi : i = j := by by_contra h; exact hb' (zl h hx)
+    have hk : k = j := by by_contra h; exact hc' (zl h hx)
     rw [hi, hk]
   · exact (List.nodup_finRange n).map (indexedBubble_injective n)
   · intro _
-    exact ⟨indexedBubble j, List.mem_map.mpr ⟨j, by simp, rfl⟩, rfl⟩
+    exact ⟨qt j, List.mem_map.mpr ⟨j, by simp, rfl⟩, rfl⟩
 
 private theorem degreeLoop_outside {n : ℕ} {x : I^Fin 3}
-    (hx : ∀ j : Fin n, degreeRadius n ≤ ‖centerCube x - degreeCenter j‖) :
+    (hx : ∀ j : Fin n, qI n ≤ ‖qC x - qG j‖) :
     degreeLoop n x = sphereBase := by
   apply cubeLoopFold_eq
   · intro b hb
@@ -6564,35 +6564,35 @@ noncomputable section
 private abbrev Coord (n : ℕ) := Fin n → ℝ
 private abbrev Form (n : ℕ) := Coord n [⋀^Fin 3]→L[ℝ] ℝ
 
-private def basisVector (n : ℕ) (i : Fin n) : Coord n := Pi.single i 1
+private def qb (n : ℕ) (i : Fin n) : Coord n := Pi.single i 1
 
 private def flux (ω : Coord 4 → Form 4) (i : Fin 4) (x : Coord 4) : ℝ :=
-  (-1 : ℝ) ^ i.val * ω x (i.removeNth (basisVector 4))
+  (-1 : ℝ) ^ i.val * ω x (i.removeNth (qb 4))
 
 private theorem fluxDifferentiable (ω : Coord 4 → Form 4) (x : Coord 4)
     (h : DifferentiableAt ℝ ω x) (i : Fin 4) :
     DifferentiableAt ℝ (flux ω i) x := by
-  exact ((ContinuousAlternatingMap.apply ℝ _ _ (i.removeNth (basisVector 4))).differentiableAt.comp x h).const_mul _
+  exact ((ContinuousAlternatingMap.apply ℝ _ _ (i.removeNth (qb 4))).differentiableAt.comp x h).const_mul _
 
 private theorem fluxContinuousOn (ω : Coord 4 → Form 4) (S : Set (Coord 4))
     (h : ContinuousOn ω S) (i : Fin 4) : ContinuousOn (flux ω i) S := by
-  exact ((ContinuousAlternatingMap.apply ℝ _ _ (i.removeNth (basisVector 4))).continuous.comp_continuousOn h).const_mul _
+  exact ((ContinuousAlternatingMap.apply ℝ _ _ (i.removeNth (qb 4))).continuous.comp_continuousOn h).const_mul _
 
 private theorem fluxDerivative (ω : Coord 4 → Form 4) (x : Coord 4)
     (h : DifferentiableAt ℝ ω x) :
-    (∑ i : Fin 4, fderiv ℝ (flux ω i) x (basisVector 4 i)) =
-      extDeriv ω x (basisVector 4) := by
+    (∑ i : Fin 4, fderiv ℝ (flux ω i) x (qb 4 i)) =
+      extDeriv ω x (qb 4) := by
   rw [extDeriv_apply h]
   apply Finset.sum_congr rfl
   intro i _
-  have hd := (ContinuousAlternatingMap.apply ℝ _ _ (i.removeNth (basisVector 4))).differentiableAt.comp x h
+  have hd := (ContinuousAlternatingMap.apply ℝ _ _ (i.removeNth (qb 4))).differentiableAt.comp x h
   have hh := (hd.hasFDerivAt.const_mul ((-1 : ℝ) ^ i.val)).fderiv
-  change fderiv ℝ (flux ω i) x (basisVector 4 i) = _
+  change fderiv ℝ (flux ω i) x (qb 4 i) = _
   rw [show fderiv ℝ (flux ω i) x =
-    ((-1 : ℝ) ^ i.val) • fderiv ℝ (fun y => ω y (i.removeNth (basisVector 4))) x from hh]
+    ((-1 : ℝ) ^ i.val) • fderiv ℝ (fun y => ω y (i.removeNth (qb 4))) x from hh]
   simp only [ContinuousLinearMap.smul_apply, smul_eq_mul, zsmul_eq_mul, Int.cast_pow, Int.cast_neg, Int.cast_one]
 
-private def faceIntegral (ω : Coord 4 → Form 4) (i : Fin 4) (t : ℝ) : ℝ :=
+private def zf (ω : Coord 4 → Form 4) (i : Fin 4) (t : ℝ) : ℝ :=
   ∫ x : Coord 3 in Icc (-1 : Coord 3) 1, flux ω i (i.insertNth t x)
 
 private theorem closedForm_boxSlice (ω : Coord 4 → Form 4)
@@ -6601,16 +6601,16 @@ private theorem closedForm_boxSlice (ω : Coord 4 → Form 4)
     (hclosed : ∀ x ∈ Icc (-1 : Coord 4) 1, extDeriv ω x = 0)
     (hside : ∀ (i : Fin 4), i ≠ 0 → ∀ t ∈ ({-1,1} : Set ℝ), ∀ x ∈ Icc (-1 : Coord 3) 1,
       ω (i.insertNth t x) = 0) :
-    faceIntegral ω 0 (-1) = faceIntegral ω 0 1 := by
+    zf ω 0 (-1) = zf ω 0 1 := by
   let Q := Icc (-1 : Coord 4) 1
   have hz (x : Coord 4) (hx : x ∈ Q) :
-      (∑ i : Fin 4, fderiv ℝ (flux ω i) x (basisVector 4 i)) = 0 := by
+      (∑ i : Fin 4, fderiv ℝ (flux ω i) x (qb 4 i)) = 0 := by
     rw [fluxDerivative ω x (hd x hx), hclosed x hx]
     rfl
   have hle : (-1 : Coord 4) ≤ 1 := fun i => by norm_num
-  have hEq : ∫ x : Coord 4 in Q, (∑ i : Fin 4, fderiv ℝ (flux ω i) x (basisVector 4 i)) = 0 := by
+  have hEq : ∫ x : Coord 4 in Q, (∑ i : Fin 4, fderiv ℝ (flux ω i) x (qb 4 i)) = 0 := by
     rw [setIntegral_congr_fun measurableSet_Icc hz, integral_zero]
-  have hInt : IntegrableOn (fun x => ∑ i : Fin 4, fderiv ℝ (flux ω i) x (basisVector 4 i)) Q := by
+  have hInt : IntegrableOn (fun x => ∑ i : Fin 4, fderiv ℝ (flux ω i) x (qb 4 i)) Q := by
     have hzero : IntegrableOn (fun _ : Coord 4 => (0 : ℝ)) Q := integrableOn_zero
     exact Integrable.congr hzero (ae_restrict_of_forall_mem measurableSet_Icc
       (fun x hx => (hz x hx).symm))
@@ -6618,11 +6618,11 @@ private theorem closedForm_boxSlice (ω : Coord 4 → Form 4)
     (fun i x => fderiv ℝ (flux ω i) x) ∅ countable_empty (fluxContinuousOn ω _ hc)
     (fun x hx i => (fluxDifferentiable ω x (hd x ⟨fun j => (hx.1 j (mem_univ j)).1.le,
       fun j => (hx.1 j (mem_univ j)).2.le⟩) i).hasFDerivAt) hInt
-  change (∫ x : Coord 4 in Q, ∑ i : Fin 4, fderiv ℝ (flux ω i) x (basisVector 4 i)) =
-    ∑ i : Fin 4, (faceIntegral ω i 1 - faceIntegral ω i (-1)) at hs
+  change (∫ x : Coord 4 in Q, ∑ i : Fin 4, fderiv ℝ (flux ω i) x (qb 4 i)) =
+    ∑ i : Fin 4, (zf ω i 1 - zf ω i (-1)) at hs
   have hf (i : Fin 4) (hi : i ≠ 0) (t : ℝ) (ht : t ∈ ({-1,1} : Set ℝ)) :
-      faceIntegral ω i t = 0 := by
-    unfold faceIntegral
+      zf ω i t = 0 := by
+    unfold zf
     rw [setIntegral_congr_fun measurableSet_Icc (fun x hx => show flux ω i (i.insertNth t x) = 0 by
       simp [flux, hside i hi t ht x hx]), integral_zero]
   rw [hEq, Finset.sum_eq_single (0 : Fin 4)] at hs
@@ -6670,7 +6670,7 @@ private theorem chartFormClosed (v : Coord 3) : extDeriv chartForm v = 0 := by
     have hn := h.fintype_card_le_finrank
     simp at hn)
 
-private def pulledChart {n : ℕ} (g : Coord n → Coord 3) (x : Coord n) : Form n :=
+private def zL {n : ℕ} (g : Coord n → Coord 3) (x : Coord n) : Form n :=
   (chartForm (g x)).compContinuousLinearMap (fderiv ℝ g x)
 
 private theorem smoothnessTwo : (2 : WithTop ℕ∞) ≤ ↑(⊤ : ℕ∞) := by
@@ -6678,7 +6678,7 @@ private theorem smoothnessTwo : (2 : WithTop ℕ∞) ≤ ↑(⊤ : ℕ∞) := by
 
 private theorem pulledChartDifferentiable {n : ℕ} {g : Coord n → Coord 3}
     (hg : ContDiff ℝ ↑(⊤ : ℕ∞) g) :
-    Differentiable ℝ (pulledChart g) := by
+    Differentiable ℝ (zL g) := by
   intro x
   apply DifferentiableAt.continuousAlternatingMapCompContinuousLinearMap
   · exact (chartFormDifferentiable (g x)).comp x (hg.differentiable (by simp) x)
@@ -6686,43 +6686,43 @@ private theorem pulledChartDifferentiable {n : ℕ} {g : Coord n → Coord 3}
 
 private theorem pulledChartClosed {n : ℕ} {g : Coord n → Coord 3}
     (hg : ContDiff ℝ ↑(⊤ : ℕ∞) g) (x : Coord n) :
-    extDeriv (pulledChart g) x = 0 := by
-  unfold pulledChart
+    extDeriv (zL g) x = 0 := by
+  unfold zL
   rw [extDeriv_pullback (chartFormDifferentiable (g x)) hg.contDiffAt (by simpa using smoothnessTwo), chartFormClosed]
   ext v
   rfl
 
 private theorem pulledChartZero {n : ℕ} {g : Coord n → Coord 3} {x : Coord n}
-    (h : 1/8 ≤ ‖g x‖) : pulledChart g x = 0 := by
+    (h : 1/8 ≤ ‖g x‖) : zL g x = 0 := by
   have hz : chartBump (g x) = 0 :=
     chartBump.zero_of_le_dist (by simpa [chartBump, dist_zero_right] using h)
-  unfold pulledChart chartForm
+  unfold zL chartForm
   rw [hz, zero_smul]
   ext v
   rfl
 
-private def restrictedChart {n : ℕ} (d : Coord n → ℝ) (g : Coord n → Coord 3)
+private def ql {n : ℕ} (d : Coord n → ℝ) (g : Coord n → Coord 3)
     (x : Coord n) : Form n :=
-  if 1/2 ≤ d x then pulledChart g x else 0
+  if 1/2 ≤ d x then zL g x else 0
 
 private theorem restrictedChart_properties {n : ℕ}
     {d : Coord n → ℝ} {g : Coord n → Coord 3} (hd : Continuous d)
     (hg : ContDiff ℝ ↑(⊤ : ℕ∞) g) (hm : ∀ x, d x = 1/2 → 1/8 < ‖g x‖)
     (x : Coord n) :
-    DifferentiableAt ℝ (restrictedChart d g) x ∧ extDeriv (restrictedChart d g) x = 0 := by
+    DifferentiableAt ℝ (ql d g) x ∧ extDeriv (ql d g) x = 0 := by
   by_cases hi : 1/2 < d x
-  · have he : restrictedChart d g =ᶠ[𝓝 x] pulledChart g := by
+  · have he : ql d g =ᶠ[𝓝 x] zL g := by
       filter_upwards [(isOpen_lt continuous_const hd).mem_nhds hi] with y hy
       exact if_pos (le_of_lt hy)
     exact ⟨he.differentiableAt_iff.mpr (pulledChartDifferentiable hg x),
       he.extDeriv_eq.trans (pulledChartClosed hg x)⟩
-  · have he : restrictedChart d g =ᶠ[𝓝 x] (fun _ => 0) := by
+  · have he : ql d g =ᶠ[𝓝 x] (fun _ => 0) := by
       rcases (le_of_not_gt hi).lt_or_eq with hl | he
       · filter_upwards [(isOpen_lt hd continuous_const).mem_nhds hl] with y hy
         exact if_neg (not_le.mpr hy)
       · have hz : x ∈ {y | (1/8 : ℝ) < ‖g y‖} := hm x he
         filter_upwards [(isOpen_lt continuous_const hg.continuous.norm).mem_nhds hz] with y hy
-        unfold restrictedChart
+        unfold ql
         split_ifs
         · exact pulledChartZero (le_of_lt hy)
         · rfl
@@ -6732,10 +6732,10 @@ private theorem restrictedChart_properties {n : ℕ}
       rw [extDeriv_apply (differentiableAt_const 0)]
       simp [fderiv_const]⟩
 
-private abbrev degreeFace (i : Fin 4) (t : ℝ) (y : Coord 3) : Coord 4 :=
+private abbrev qY (i : Fin 4) (t : ℝ) (y : Coord 3) : Coord 4 :=
   Fin.insertNth (α := fun _ => ℝ) i t y
 
-private def degreeSpatial : Coord 4 →L[ℝ] CenteredCube :=
+private def qH : Coord 4 →L[ℝ] qA :=
   ContinuousLinearMap.pi (fun i : Fin 3 => ContinuousLinearMap.proj (R := ℝ) i.succ)
 
 private def degreeTime (x : Coord 4) : I :=
@@ -6757,48 +6757,48 @@ private theorem degreeTime_eq_one {x : Coord 4} (hx : x 0 = 1) : degreeTime x = 
   norm_num
 
 private theorem degreeSpatial_face (s : ℝ) (x : Coord 3) :
-    degreeSpatial (degreeFace 0 s x) = x := by
+    qH (qY 0 s x) = x := by
   funext i
-  change (degreeFace 0 s x) i.succ = _
-  simp only [degreeFace, Fin.insertNth_zero', Fin.cons_succ]
+  change (qY 0 s x) i.succ = _
+  simp only [qY, Fin.insertNth_zero', Fin.cons_succ]
 
-private theorem degreeTime_face_coord (s : ℝ) (x : Coord 3) :
-    (degreeFace 0 s x) 0 = s :=
+private theorem zY (s : ℝ) (x : Coord 3) :
+    (qY 0 s x) 0 = s :=
   Fin.insertNth_apply_same (α := fun _ => ℝ) _ _ _
 
-private def degreeAffine {n : ℕ} (j : Fin n) (x : Coord 4) : CenteredCube :=
-  (degreeRadius n)⁻¹ • (degreeSpatial x - degreeCenter j)
+private def qn {n : ℕ} (j : Fin n) (x : Coord 4) : qA :=
+  (qI n)⁻¹ • (qH x - qG j)
 
-private theorem degreeAffine_smooth {n : ℕ} (j : Fin n) : ContDiff ℝ ↑(⊤ : ℕ∞) (degreeAffine j) :=
-  (degreeSpatial.contDiff.sub contDiff_const).const_smul _
+private theorem degreeAffine_smooth {n : ℕ} (j : Fin n) : ContDiff ℝ ↑(⊤ : ℕ∞) (qn j) :=
+  (qH.contDiff.sub contDiff_const).const_smul _
 
 private theorem degreeAffine_norm {n : ℕ} (j : Fin n) (x : Coord 4) :
-    ‖degreeAffine j x‖ = (degreeRadius n)⁻¹ * ‖degreeSpatial x - degreeCenter j‖ := by
-  unfold degreeAffine
-  rw [norm_smul, Real.norm_of_nonneg (by positivity [degreeRadius_pos n])]
+    ‖qn j x‖ = (qI n)⁻¹ * ‖qH x - qG j‖ := by
+  unfold qn
+  rw [norm_smul, Real.norm_of_nonneg (by positivity [qS n])]
 
 private theorem degreeAffine_fderiv {n : ℕ} (j : Fin n) (x : Coord 4) :
-    fderiv ℝ (degreeAffine j) x = (degreeRadius n)⁻¹ • degreeSpatial :=
+    fderiv ℝ (qn j) x = (qI n)⁻¹ • qH :=
   by
-  have h := ((degreeSpatial.hasFDerivAt (x := x)).sub_const (degreeCenter j)).const_smul ((degreeRadius n)⁻¹)
+  have h := ((qH.hasFDerivAt (x := x)).sub_const (qG j)).const_smul ((qI n)⁻¹)
   exact h.fderiv
 
 private theorem degreeVolume_eval (c : ℝ) :
-    volumeForm (fun i => (c • degreeSpatial) ((0 : Fin 4).removeNth (basisVector 4) i)) = c ^ 3 := by
+    volumeForm (fun i => (c • qH) ((0 : Fin 4).removeNth (qb 4) i)) = c ^ 3 := by
   change Matrix.det (Matrix.of (fun i j : Fin 3 =>
-    ((c • degreeSpatial) ((0 : Fin 4).removeNth (basisVector 4) i)) j)) = _
+    ((c • qH) ((0 : Fin 4).removeNth (qb 4) i)) j)) = _
   have hm : Matrix.of (fun i j : Fin 3 =>
-    ((c • degreeSpatial) ((0 : Fin 4).removeNth (basisVector 4) i)) j) =
+    ((c • qH) ((0 : Fin 4).removeNth (qb 4) i)) j) =
       c • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
     ext i j
-    simp [degreeSpatial, basisVector, Fin.removeNth, Matrix.one_apply, Pi.single_apply, eq_comm]
+    simp [qH, qb, Fin.removeNth, Matrix.one_apply, Pi.single_apply, eq_comm]
   rw [hm, Matrix.det_smul, Matrix.det_one, mul_one]
   simp
 
 private theorem degreeForm_eval {n : ℕ} {g : Coord 4 → Coord 3} {x : Coord 4}
-    (j : Fin n) (h : g =ᶠ[𝓝 x] degreeAffine j) :
-    flux (pulledChart g) 0 x = chartBump (g x) * ((degreeRadius n)⁻¹)^3 := by
-  unfold flux pulledChart chartForm
+    (j : Fin n) (h : g =ᶠ[𝓝 x] qn j) :
+    flux (zL g) 0 x = chartBump (g x) * ((qI n)⁻¹)^3 := by
+  unfold flux zL chartForm
   simp only [Fin.val_zero, pow_zero, one_mul, ContinuousAlternatingMap.compContinuousLinearMap_apply,
     ContinuousAlternatingMap.smul_apply, smul_eq_mul]
   rw [h.fderiv_eq, degreeAffine_fderiv]
@@ -6814,11 +6814,11 @@ set_option maxHeartbeats 1200000 in
 private theorem degreeNonzero {n : ℕ} (hn : 0 < n) :
     ¬ GenLoop.Homotopic (degreeLoop n) GenLoop.const := by
   rintro ⟨H⟩
-  let F : Coord 4 → SphereThree := fun x => H (degreeTime x, normalizeCube (degreeSpatial x))
+  let F : Coord 4 → SphereThree := fun x => H (degreeTime x, normalizeCube (qH x))
   have hF : Continuous F := H.continuous.comp
-    (degreeTime_continuous.prodMk (normalizeCube_continuous.comp degreeSpatial.continuous))
+    (degreeTime_continuous.prodMk (qs.comp qH.continuous))
   have hbottom (x : Coord 4) (hx : x 0 ≤ -1/2) :
-      F x = degreeLoop n (normalizeCube (degreeSpatial x)) := by
+      F x = degreeLoop n (normalizeCube (qH x)) := by
     change H (degreeTime x, _) = _
     rw [degreeTime_eq_zero hx]
     exact H.map_zero_left _
@@ -6827,23 +6827,23 @@ private theorem degreeNonzero {n : ℕ} (hn : 0 < n) :
     rw [degreeTime_eq_one hx]
     exact H.map_one_left _
   have hside (i : Fin 4) (hi : i ≠ 0) (t : ℝ) (ht : t ∈ ({-1,1} : Set ℝ)) (y : Coord 3) :
-      F (degreeFace i t y) = sphereBase := by
+      F (qY i t y) = sphereBase := by
     obtain ⟨j, rfl⟩ := Fin.exists_succ_eq.mpr hi
-    have hh : degreeSpatial (degreeFace j.succ t y) j = t := by
-      change degreeFace j.succ t y j.succ = _
+    have hh : qH (qY j.succ t y) j = t := by
+      change qY j.succ t y j.succ = _
       exact Fin.insertNth_apply_same (α := fun _ => ℝ) _ _ _
-    have hb : normalizeCube (degreeSpatial (degreeFace j.succ t y)) ∈ Cube.boundary (Fin 3) := by
+    have hb : normalizeCube (qH (qY j.succ t y)) ∈ Cube.boundary (Fin 3) := by
       refine ⟨j, ?_⟩
       rcases mem_insert_iff.mp ht with rfl | ht
       · left
         apply Subtype.ext
-        change max 0 (min 1 ((degreeSpatial (degreeFace j.succ (-1) y) j + 1) / 2)) = 0
+        change max 0 (min 1 ((qH (qY j.succ (-1) y) j + 1) / 2)) = 0
         rw [hh]; norm_num
       · have ht' : t = 1 := ht
         subst t
         right
         apply Subtype.ext
-        change max 0 (min 1 ((degreeSpatial (degreeFace j.succ 1 y) j + 1) / 2)) = 1
+        change max 0 (min 1 ((qH (qY j.succ 1 y) j + 1) / 2)) = 1
         rw [hh]; norm_num
     exact (H.prop' _ _ hb).trans (GenLoop.boundary _ _ hb)
   let d : Coord 4 → ℝ := cubeDepth ∘ F
@@ -6851,40 +6851,40 @@ private theorem degreeNonzero {n : ℕ} (hn : 0 < n) :
   have hd : Continuous d := cubeDepth.continuous.comp hF
   have hg₀ : Continuous g₀ := cubeCoordinates.continuous.comp hF
   let L (j : Fin n) : Set (Coord 4) :=
-    {x | x 0 ≤ -3/4} ∩ {x | ‖degreeSpatial x - degreeCenter j‖ ≤ degreeRadius n / 4}
+    {x | x 0 ≤ -3/4} ∩ {x | ‖qH x - qG j‖ ≤ qI n / 4}
   let U (j : Fin n) : Set (Coord 4) :=
-    {x | x 0 < -1/2} ∩ {x | ‖degreeSpatial x - degreeCenter j‖ < degreeRadius n / 2}
+    {x | x 0 < -1/2} ∩ {x | ‖qH x - qG j‖ < qI n / 2}
   have hL (j : Fin n) : IsClosed (L j) :=
     (isClosed_le (continuous_apply 0) continuous_const).inter
-      (isClosed_le (degreeSpatial.continuous.sub continuous_const).norm continuous_const)
+      (isClosed_le (qH.continuous.sub continuous_const).norm continuous_const)
   have hU (j : Fin n) : IsOpen (U j) :=
     (isOpen_lt (continuous_apply 0) continuous_const).inter
-      (isOpen_lt (degreeSpatial.continuous.sub continuous_const).norm continuous_const)
+      (isOpen_lt (qH.continuous.sub continuous_const).norm continuous_const)
   have hLU (j : Fin n) : L j ⊆ U j := fun x hx =>
     ⟨by have h := hx.1; change x 0 ≤ -3/4 at h; change x 0 < -1/2; linarith,
      by have h := hx.2
-        change ‖degreeSpatial x - degreeCenter j‖ ≤ degreeRadius n / 4 at h
-        change ‖degreeSpatial x - degreeCenter j‖ < degreeRadius n / 2
-        linarith [degreeRadius_pos n]⟩
+        change ‖qH x - qG j‖ ≤ qI n / 4 at h
+        change ‖qH x - qG j‖ < qI n / 2
+        linarith [qS n]⟩
   have hFloc (j : Fin n) (x : Coord 4) (ht : x 0 ≤ -1/2)
-      (hs : ‖degreeSpatial x‖ ≤ 1) (hx : ‖degreeSpatial x - degreeCenter j‖ < degreeRadius n) :
-      F x = cubeChart (degreeAffine j x) := by
-    rw [hbottom x ht, degreeLoop_inside (by simpa only [centerCube_normalizeCube hs] using hx),
-      indexedBubble_apply, centerCube_normalizeCube hs]
+      (hs : ‖qH x‖ ≤ 1) (hx : ‖qH x - qG j‖ < qI n) :
+      F x = cubeChart (qn j x) := by
+    rw [hbottom x ht, degreeLoop_inside (by simpa only [qZ hs] using hx),
+      indexedBubble_apply, qZ hs]
     rfl
-  have hlocal (j : Fin n) : EqOn g₀ (degreeAffine j) (U j) := by
+  have hlocal (j : Fin n) : EqOn g₀ (qn j) (U j) := by
     intro x hx
     have ht : x 0 < -1/2 := hx.1
-    have hs : ‖degreeSpatial x - degreeCenter j‖ < degreeRadius n / 2 := hx.2
-    have hx' : ‖degreeSpatial x‖ ≤ 1 := by
-      have hh := norm_sub_le (degreeSpatial x - degreeCenter j) (-degreeCenter j)
+    have hs : ‖qH x - qG j‖ < qI n / 2 := hx.2
+    have hx' : ‖qH x‖ ≤ 1 := by
+      have hh := norm_sub_le (qH x - qG j) (-qG j)
       rw [sub_neg_eq_add, sub_add_cancel, norm_neg] at hh
-      linarith [degreeCenter_le j, degreeRadius_le n]
-    have hv : ‖degreeAffine j x‖ ≤ 3/4 := by
-      rw [degreeAffine_norm, inv_mul_eq_div, div_le_iff₀ (degreeRadius_pos n)]
-      linarith [degreeRadius_pos n]
+      linarith [zt j, degreeRadius_le n]
+    have hv : ‖qn j x‖ ≤ 3/4 := by
+      rw [degreeAffine_norm, inv_mul_eq_div, div_le_iff₀ (qS n)]
+      linarith [qS n]
     change cubeCoordinates (F x) = _
-    rw [hFloc j x ht.le hx' (by linarith [degreeRadius_pos n]), cubeCoordinates_chart hv]
+    rw [hFloc j x ht.le hx' (by linarith [qS n]), cubeCoordinates_chart hv]
   have hsmooth : ContDiffOn ℝ ↑(⊤ : ℕ∞) g₀ (⋃ j, U j) := by
     intro x hx
     obtain ⟨j, hj⟩ := mem_iUnion.mp hx
@@ -6905,8 +6905,8 @@ private theorem degreeNonzero {n : ℕ} (hn : 0 < n) :
     have h' : 1/4 ≤ cubeDepth (cubeToSphere y) := by
       rw [hy]
       exact (by norm_num : (1/4 : ℝ) ≤ 1/2).trans hx
-    rw [← hy, cubeCoordinates_apply h']
-    change ‖centerCube y‖ = 1 - (1 - ‖centerCube y‖)
+    rw [← hy, qa h']
+    change ‖qC y‖ = 1 - (1 - ‖qC y‖)
     ring
   have hm (x : Coord 4) (hx : d x = 1/2) : 1/8 < ‖g x‖ := by
     have h := hcoord x (le_of_eq hx.symm)
@@ -6915,29 +6915,29 @@ private theorem degreeNonzero {n : ℕ} (hn : 0 < n) :
     have hk := norm_sub_le (g x - g₀ x) (g x)
     rw [sub_sub_cancel_left, norm_neg] at hk
     linarith [hnear x]
-  let ω := restrictedChart d g
+  let ω := ql d g
   have hω (x : Coord 4) : DifferentiableAt ℝ ω x ∧ extDeriv ω x = 0 :=
     restrictedChart_properties hd hg hm x
   have hcω : Continuous ω := continuous_iff_continuousAt.mpr (fun x => (hω x).1.continuousAt)
   have hzero (x : Coord 4) (hx : F x = sphereBase) : ω x = 0 := by
-    unfold ω restrictedChart
-    have hz : d x = 0 := by simpa only [d, Function.comp_apply, hx] using cubeDepth_base
+    unfold ω ql
+    have hz : d x = 0 := by simpa only [d, Function.comp_apply, hx] using zC
     rw [hz, if_neg (by norm_num)]
   have hfaces := closedForm_boxSlice ω hcω.continuousOn (fun x _ => (hω x).1)
     (fun x _ => (hω x).2) (fun i hi t ht y _ => hzero _ (hside i hi t ht y))
-  have htopzero : faceIntegral ω 0 1 = 0 := by
-    have he (y : Coord 3) : flux ω 0 (degreeFace 0 1 y) = 0 :=
-      flux_zero_at (hzero _ (htop _ (degreeTime_face_coord 1 y)))
-    change (∫ y : Coord 3 in Icc (-1 : Coord 3) 1, flux ω 0 (degreeFace 0 1 y)) = 0
+  have htopzero : zf ω 0 1 = 0 := by
+    have he (y : Coord 3) : flux ω 0 (qY 0 1 y) = 0 :=
+      flux_zero_at (hzero _ (htop _ (zY 1 y)))
+    change (∫ y : Coord 3 in Icc (-1 : Coord 3) 1, flux ω 0 (qY 0 1 y)) = 0
     rw [setIntegral_congr_fun measurableSet_Icc (fun y _ => he y), integral_zero]
-  let P : Coord 3 → ℝ := fun y => flux ω 0 (degreeFace 0 (-1) y)
+  let P : Coord 3 → ℝ := fun y => flux ω 0 (qY 0 (-1) y)
   let Q : Set (Coord 3) := Icc (-1 : Coord 3) 1
   have hP : Continuous P := by
     have h₁ : Continuous (flux ω 0) := by
       unfold flux
-      exact ((ContinuousAlternatingMap.apply ℝ _ _ ((0 : Fin 4).removeNth (basisVector 4))).continuous.comp hcω).const_mul _
+      exact ((ContinuousAlternatingMap.apply ℝ _ _ ((0 : Fin 4).removeNth (qb 4))).continuous.comp hcω).const_mul _
     apply h₁.comp
-    have hf : degreeFace 0 (-1) = @Fin.cons 3 (fun _ => ℝ) (-1) := by
+    have hf : qY 0 (-1) = @Fin.cons 3 (fun _ => ℝ) (-1) := by
       funext y
       exact Fin.insertNth_zero' (-1 : ℝ) y
     rw [hf]
@@ -6955,91 +6955,91 @@ private theorem degreeNonzero {n : ℕ} (hn : 0 < n) :
     rw [Real.dist_eq, sub_zero, abs_le]
     exact ⟨hy.1 i, hy.2 i⟩
   have hderiv (y : Coord 3) (j : Fin n)
-      (hj : ‖y - degreeCenter j‖ < degreeRadius n / 4) :
-      g =ᶠ[𝓝 (degreeFace 0 (-1) y)] degreeAffine j := by
+      (hj : ‖y - qG j‖ < qI n / 4) :
+      g =ᶠ[𝓝 (qY 0 (-1) y)] qn j := by
     have ho : IsOpen ({x : Coord 4 | x 0 < -3/4} ∩
-        {x | ‖degreeSpatial x - degreeCenter j‖ < degreeRadius n / 4}) :=
+        {x | ‖qH x - qG j‖ < qI n / 4}) :=
       (isOpen_lt (continuous_apply 0) continuous_const).inter
-        (isOpen_lt (degreeSpatial.continuous.sub continuous_const).norm continuous_const)
-    have hx : degreeFace 0 (-1) y ∈
-        {x : Coord 4 | x 0 < -3/4} ∩ {x | ‖degreeSpatial x - degreeCenter j‖ < degreeRadius n / 4} := by
+        (isOpen_lt (qH.continuous.sub continuous_const).norm continuous_const)
+    have hx : qY 0 (-1) y ∈
+        {x : Coord 4 | x 0 < -3/4} ∩ {x | ‖qH x - qG j‖ < qI n / 4} := by
       constructor
-      · change (degreeFace 0 (-1) y) 0 < -3/4
-        rw [degreeTime_face_coord]; norm_num
-      · change ‖degreeSpatial (degreeFace 0 (-1) y) - degreeCenter j‖ < _
+      · change (qY 0 (-1) y) 0 < -3/4
+        rw [zY]; norm_num
+      · change ‖qH (qY 0 (-1) y) - qG j‖ < _
         rwa [degreeSpatial_face]
     filter_upwards [ho.mem_nhds hx] with x hx
     have hxL : x ∈ L j := by
       have ht : x 0 < -3/4 := hx.1
-      have hs : ‖degreeSpatial x - degreeCenter j‖ < degreeRadius n / 4 := hx.2
+      have hs : ‖qH x - qG j‖ < qI n / 4 := hx.2
       exact ⟨ht.le, hs.le⟩
     exact (heq (mem_iUnion.mpr ⟨j, hxL⟩)).trans (hlocal j (hLU j hxL))
   have hnonneg (y : Coord 3) (hy : y ∈ Q) : 0 ≤ P y := by
-    let x := degreeFace 0 (-1) y
-    have htx : x 0 ≤ -1/2 := by change (degreeFace 0 (-1) y) 0 ≤ _; rw [degreeTime_face_coord]; norm_num
-    have hsx : degreeSpatial x = y := degreeSpatial_face _ _
+    let x := qY 0 (-1) y
+    have htx : x 0 ≤ -1/2 := by change (qY 0 (-1) y) 0 ≤ _; rw [zY]; norm_num
+    have hsx : qH x = y := degreeSpatial_face _ _
     by_cases hdx : 1/2 ≤ d x
     · by_cases hsup : 1/8 ≤ ‖g x‖
       · change 0 ≤ flux ω 0 x
         have hωx : ω x = 0 := by
-          unfold ω restrictedChart
+          unfold ω ql
           rw [if_pos hdx, pulledChartZero hsup]
         rw [flux_zero_at hωx]
       · have hfne : F x ≠ sphereBase := fun he => by
-          have hh : d x = 0 := (congrArg cubeDepth he).trans cubeDepth_base
+          have hh : d x = 0 := (congrArg cubeDepth he).trans zC
           linarith
-        obtain ⟨j, hj⟩ : ∃ j : Fin n, ‖y - degreeCenter j‖ < degreeRadius n := by
+        obtain ⟨j, hj⟩ : ∃ j : Fin n, ‖y - qG j‖ < qI n := by
           by_contra h
           push_neg at h
           apply hfne
           rw [hbottom x htx]
           apply degreeLoop_outside
-          rw [hsx, centerCube_normalizeCube (hgnorm y hy)]
+          rw [hsx, qZ (hgnorm y hy)]
           exact h
         have hFx := hFloc j x htx (by rw [hsx]; exact hgnorm y hy) (by rwa [hsx])
-        have hnA : ‖degreeAffine j x‖ ≤ 1 := by
-          rw [degreeAffine_norm, hsx, inv_mul_eq_div, div_le_iff₀ (degreeRadius_pos n)]
+        have hnA : ‖qn j x‖ ≤ 1 := by
+          rw [degreeAffine_norm, hsx, inv_mul_eq_div, div_le_iff₀ (qS n)]
           simpa using hj.le
-        have hdx' : d x = 1 - ‖degreeAffine j x‖ := by
+        have hdx' : d x = 1 - ‖qn j x‖ := by
           change cubeDepth (F x) = _
-          rw [hFx, cubeDepth_chart hnA]
+          rw [hFx, zc hnA]
         have hsmall : ‖g₀ x‖ < 1/4 := by
           have hh := norm_sub_le (g x - g₀ x) (g x)
           rw [sub_sub_cancel_left, norm_neg] at hh
           linarith [hnear x, lt_of_not_ge hsup]
-        have hj' : ‖y - degreeCenter j‖ < degreeRadius n / 4 := by
+        have hj' : ‖y - qG j‖ < qI n / 4 := by
           have hh := hcoord x hdx
           rw [hdx', sub_sub_cancel, degreeAffine_norm, hsx, inv_mul_eq_div] at hh
-          have hb := (div_lt_iff₀ (degreeRadius_pos n)).mp (hh ▸ hsmall)
+          have hb := (div_lt_iff₀ (qS n)).mp (hh ▸ hsmall)
           linarith
         change 0 ≤ flux ω 0 x
-        rw [show flux ω 0 x = flux (pulledChart g) 0 x by simp only [flux, ω, restrictedChart, if_pos hdx],
+        rw [show flux ω 0 x = flux (zL g) 0 x by simp only [flux, ω, ql, if_pos hdx],
           degreeForm_eval j (hderiv y j hj')]
-        exact mul_nonneg chartBump.nonneg (by positivity [degreeRadius_pos n])
+        exact mul_nonneg chartBump.nonneg (by positivity [qS n])
     · change 0 ≤ flux ω 0 x
       exact le_of_eq (flux_zero_at (show ω x = 0 from if_neg hdx)).symm
   let j : Fin n := ⟨0, hn⟩
-  let y := degreeCenter j
-  let x := degreeFace 0 (-1) y
-  have htx : x 0 ≤ -1/2 := by change (degreeFace 0 (-1) y) 0 ≤ _; rw [degreeTime_face_coord]; norm_num
-  have hsx : degreeSpatial x = y := degreeSpatial_face _ _
-  have hj : ‖y - degreeCenter j‖ < degreeRadius n / 4 := by simpa [y] using (show 0 < degreeRadius n / 4 by positivity [degreeRadius_pos n])
-  have hAff : degreeAffine j x = 0 := by simp [degreeAffine, hsx, y]
+  let y := qG j
+  let x := qY 0 (-1) y
+  have htx : x 0 ≤ -1/2 := by change (qY 0 (-1) y) 0 ≤ _; rw [zY]; norm_num
+  have hsx : qH x = y := degreeSpatial_face _ _
+  have hj : ‖y - qG j‖ < qI n / 4 := by simpa [y] using (show 0 < qI n / 4 by positivity [qS n])
+  have hAff : qn j x = 0 := by simp [qn, hsx, y]
   have hFx : F x = cubeChart 0 := by
     rw [← hAff]
-    exact hFloc j x htx (by rw [hsx]; exact (degreeCenter_le j).trans (by norm_num))
-      (by rw [hsx]; linarith [degreeRadius_pos n])
+    exact hFloc j x htx (by rw [hsx]; exact (zt j).trans (by norm_num))
+      (by rw [hsx]; linarith [qS n])
   have hdx : 1/2 ≤ d x := by
     change 1/2 ≤ cubeDepth (F x)
-    rw [hFx, cubeDepth_chart (by simp), norm_zero]
+    rw [hFx, zc (by simp), norm_zero]
     norm_num
   have hgx : g x = 0 := ((hderiv y j hj).eq_of_nhds).trans hAff
   have hpos : 0 < P y := by
     change 0 < flux ω 0 x
-    rw [show flux ω 0 x = flux (pulledChart g) 0 x by simp only [flux, ω, restrictedChart, if_pos hdx],
+    rw [show flux ω 0 x = flux (zL g) 0 x by simp only [flux, ω, ql, if_pos hdx],
       degreeForm_eval j (hderiv y j hj), hgx, chartBump.one_of_mem_closedBall (by
         simp [chartBump, mem_closedBall])]
-    positivity [degreeRadius_pos n]
+    positivity [qS n]
   have hyi : y ∈ interior Q := by
     have hb : ball (0 : Coord 3) 1 ⊆ Q := by
       intro v hv
@@ -7049,7 +7049,7 @@ private theorem degreeNonzero {n : ℕ} (hn : 0 < n) :
         rwa [Real.norm_eq_abs, abs_lt] at hi
       exact ⟨fun i => (h i).1.le, fun i => (h i).2.le⟩
     apply interior_maximal hb isOpen_ball
-    simpa [mem_ball, dist_zero_right, y] using (degreeCenter_le j).trans_lt (by norm_num : (1/2 : ℝ) < 1)
+    simpa [mem_ball, dist_zero_right, y] using (zt j).trans_lt (by norm_num : (1/2 : ℝ) < 1)
   have hint : IntegrableOn P Q := hP.continuousOn.integrableOn_compact isCompact_Icc
   have hpInt : 0 < ∫ v in Q, P v := by
     rw [setIntegral_pos_iff_support_of_nonneg_ae
@@ -7058,16 +7058,16 @@ private theorem degreeNonzero {n : ℕ} (hn : 0 < n) :
       (isOpen_lt continuous_const hP).inter isOpen_interior
     have hmpos := hopen.measure_pos volume (show ({v | 0 < P v} ∩ interior Q).Nonempty from ⟨y, hpos, hyi⟩)
     exact hmpos.trans_le (measure_mono (fun v hv => ⟨ne_of_gt hv.1, interior_subset hv.2⟩))
-  change 0 < faceIntegral ω 0 (-1) at hpInt
+  change 0 < zf ω 0 (-1) at hpInt
   rw [hfaces, htopzero] at hpInt
   exact (lt_irrefl _ hpInt)
 
 private theorem sphereGenerator_injective :
-    Function.Injective (fun z : ℤ => sphereGeneratorClass ^ z) := by
+    Function.Injective (fun z : ℤ => qJ ^ z) := by
   rw [injective_zpow_iff_not_isOfFinOrder, isOfFinOrder_iff_pow_eq_one]
   rintro ⟨n, hn, he⟩
   apply degreeNonzero hn
-  exact Quotient.exact ((degreeLoop_class n).trans (he.trans cubeLoopClass_const.symm))
+  exact Quotient.exact ((degreeLoop_class n).trans (he.trans zS.symm))
 
 end
 
@@ -7097,7 +7097,7 @@ def cell (j : J) : C(Disk d, Space a) :=
   ⟨fun v => Quot.mk _ (.inr ⟨j, v⟩),
     continuous_quot_mk.comp (continuous_inr.comp continuous_sigmaMk)⟩
 
-theorem cell_edge (j : J) (v : Edge d) :
+theorem zF (j : J) (v : Edge d) :
     cell a j v.val = incl a (a j v) :=
   Quot.sound (Glue.edge j v)
 
@@ -7132,7 +7132,7 @@ theorem incl_injective : Function.Injective (incl a) :=
 theorem norm_le (v : Disk d) : ‖v.val‖ ≤ 1 := by
   simpa only [mem_closedBall, dist_zero_right] using v.property
 
-theorem cases_space (p : Space a) :
+theorem zg (p : Space a) :
     (∃ x, incl a x = p) ∨ ∃ j v, ‖v.val‖ < 1 ∧ cell a j v = p := by
   induction p using Quot.ind with
   | _ p =>
@@ -7140,15 +7140,15 @@ theorem cases_space (p : Space a) :
     · exact Or.inl ⟨x, rfl⟩
     · rcases (norm_le v).lt_or_eq with h | h
       · exact Or.inr ⟨j, v, h, rfl⟩
-      · exact Or.inl ⟨a j ⟨v, h⟩, (cell_edge a j ⟨v, h⟩).symm⟩
+      · exact Or.inl ⟨a j ⟨v, h⟩, (zF a j ⟨v, h⟩).symm⟩
 
-theorem cell_ne_incl {j : J} {v : Disk d} (hv : ‖v.val‖ < 1) (x : X) :
+theorem zK {j : J} {v : Disk d} (hv : ‖v.val‖ < 1) (x : X) :
     cell a j v ≠ incl a x := by
   intro h
   have h' := (mk_eq_iff a (.inr ⟨j, v⟩) (.inl x)).mp h
   simp [normal, hv.ne] at h'
 
-theorem cell_eq_cell_iff {j k : J} {v w : Disk d} (hv : ‖v.val‖ < 1) (hw : ‖w.val‖ < 1) :
+theorem qy {j k : J} {v w : Disk d} (hv : ‖v.val‖ < 1) (hw : ‖w.val‖ < 1) :
     cell a j v = cell a k w ↔ (⟨j, v⟩ : Σ _ : J, Disk d) = ⟨k, w⟩ := by
   change Quot.mk (Glue a) (.inr ⟨j, v⟩) = Quot.mk (Glue a) (.inr ⟨k, w⟩) ↔ _
   rw [mk_eq_iff]
@@ -7175,12 +7175,12 @@ theorem incl_isClosedMap : IsClosedMap (incl a) := by
     constructor
     · rintro ⟨x, hx, he⟩
       have hv : ‖v.val‖ = 1 := (norm_le v).lt_or_eq.resolve_left fun h =>
-        cell_ne_incl a h x he.symm
+        zK a h x he.symm
       refine ⟨⟨v, hv⟩, ?_, rfl⟩
       change a j ⟨v, hv⟩ ∈ F
-      rwa [incl_injective a ((cell_edge a j ⟨v, hv⟩).symm.trans he.symm)]
+      rwa [incl_injective a ((zF a j ⟨v, hv⟩).symm.trans he.symm)]
     · rintro ⟨w, hw, rfl⟩
-      exact ⟨a j w, hw, (cell_edge a j w).symm⟩
+      exact ⟨a j w, hw, (zF a j w).symm⟩
   have hc : IsClosed {v : Disk d | ‖v.val‖ = 1} :=
     isClosed_eq (continuous_subtype_val.norm) continuous_const
   rw [heq]
@@ -7196,17 +7196,17 @@ def inner (j : J) (r : ℝ) : Set (Space a) := cell a j '' innerDisk r
 theorem incl_notMem_inner {j : J} {r : ℝ} (hr : r ≤ 1) (x : X) :
     incl a x ∉ inner a j r := by
   rintro ⟨v, hv, he⟩
-  exact cell_ne_incl a (lt_of_lt_of_le hv hr) x he
+  exact zK a (lt_of_lt_of_le hv hr) x he
 
-theorem cell_mem_inner_iff {j k : J} {r : ℝ} (hr : r ≤ 1) (v : Disk d) :
+theorem zr {j k : J} {r : ℝ} (hr : r ≤ 1) (v : Disk d) :
     cell a k v ∈ inner a j r ↔ k = j ∧ ‖v.val‖ < r := by
   constructor
   · rintro ⟨w, hw, he⟩
     rcases (norm_le v).lt_or_eq with hv | hv
-    · have h := (cell_eq_cell_iff a (hw.trans_le hr) hv).mp he
+    · have h := (qy a (hw.trans_le hr) hv).mp he
       cases h
       exact ⟨rfl, hw⟩
-    · exact (cell_ne_incl a (hw.trans_le hr) _ (he.trans (cell_edge a k ⟨v, hv⟩))).elim
+    · exact (zK a (hw.trans_le hr) _ (he.trans (zF a k ⟨v, hv⟩))).elim
   · rintro ⟨rfl, hv⟩
     exact ⟨v, hv, rfl⟩
 
@@ -7219,11 +7219,11 @@ theorem isOpen_inner {j : J} {r : ℝ} (hr : r ≤ 1) : IsOpen (inner a j r) := 
   · by_cases h : k = j
     · have he : cell a k ⁻¹' inner a j r = innerDisk r := by
         ext v
-        exact (cell_mem_inner_iff a hr v).trans (and_iff_right h)
+        exact (zr a hr v).trans (and_iff_right h)
       rw [he]
       exact isOpen_lt continuous_subtype_val.norm continuous_const
     · rw [show cell a k ⁻¹' inner a j r = ∅ from eq_empty_iff_forall_notMem.mpr
-        (fun v hv => h ((cell_mem_inner_iff a hr v).mp hv).1)]
+        (fun v hv => h ((zr a hr v).mp hv).1)]
       exact isOpen_empty
 
 theorem cellInterior_isOpenEmbedding (j : J) :
@@ -7232,7 +7232,7 @@ theorem cellInterior_isOpenEmbedding (j : J) :
   refine IsOpenEmbedding.of_continuous_injective_isOpenMap
     ((cell a j).continuous.comp continuous_subtype_val) ?_ ?_
   · intro v w h
-    have eq := (cell_eq_cell_iff a v.property w.property).mp h
+    have eq := (qy a v.property w.property).mp h
     exact Subtype.ext (congrArg Sigma.snd eq)
   · intro V hV
     obtain ⟨U,hU,rfl⟩ := isOpen_induced_iff.mp hV
@@ -7241,7 +7241,7 @@ theorem cellInterior_isOpenEmbedding (j : J) :
     constructor
     · rw [show incl a ⁻¹' T = ∅ from eq_empty_iff_forall_notMem.mpr (fun x hx => by
         obtain ⟨v,_,hv⟩ := hx
-        exact cell_ne_incl a v.property x hv)]
+        exact zK a v.property x hv)]
       exact isOpen_empty
     · intro k
       by_cases hk : k = j
@@ -7250,8 +7250,8 @@ theorem cellInterior_isOpenEmbedding (j : J) :
           ext w
           constructor
           · rintro ⟨v,hv,he⟩
-            have hw := ((cell_mem_inner_iff a (j := j) le_rfl w).mp ⟨v.val,v.property,he⟩).2
-            have he' := (cell_eq_cell_iff a v.property hw).mp he
+            have hw := ((zr a (j := j) le_rfl w).mp ⟨v.val,v.property,he⟩).2
+            have he' := (qy a v.property hw).mp he
             have he'' : v.val = w := congrArg Sigma.snd he'
             exact ⟨he'' ▸ hv,hw⟩
           · intro hw
@@ -7260,7 +7260,7 @@ theorem cellInterior_isOpenEmbedding (j : J) :
         exact hU.inter (isOpen_lt continuous_subtype_val.norm continuous_const)
       · rw [show cell a k ⁻¹' T = ∅ from eq_empty_iff_forall_notMem.mpr (fun w hw => by
           obtain ⟨v,_,he⟩ := hw
-          exact hk ((cell_mem_inner_iff a (j := j) le_rfl w).mp ⟨v.val,v.property,he⟩).1)]
+          exact hk ((zr a (j := j) le_rfl w).mp ⟨v.val,v.property,he⟩).1)]
         exact isOpen_empty
 
 theorem compact_meets_finitely_many {S : Set (Space a)} (hS : IsCompact S) :
@@ -7274,7 +7274,7 @@ theorem compact_meets_finitely_many {S : Set (Space a)} (hS : IsCompact S) :
   let p (j : L) := cell a j.val (v j)
   have hp : Function.Injective p := by
     intro j k h
-    have h' := (cell_eq_cell_iff a (hv j) (hv k)).mp h
+    have h' := (qy a (hv j) (hv k)).mp h
     exact Subtype.ext (congrArg Sigma.fst h')
   let T := range p
   have hclosed (R : Set (Space a)) (hR : R ⊆ T) : IsClosed R := by
@@ -7282,7 +7282,7 @@ theorem compact_meets_finitely_many {S : Set (Space a)} (hS : IsCompact S) :
     constructor
     · rw [show incl a ⁻¹' R = ∅ from eq_empty_iff_forall_notMem.mpr (fun x hx => by
         obtain ⟨j, hj⟩ := hR hx
-        exact cell_ne_incl a (hv j) x hj)]
+        exact zK a (hv j) x hj)]
       exact isClosed_empty
     · intro j
       by_cases hj : j ∈ L
@@ -7292,18 +7292,18 @@ theorem compact_meets_finitely_many {S : Set (Space a)} (hS : IsCompact S) :
         intro w hw
         obtain ⟨k,hk⟩ := hR hw
         rcases (norm_le w).lt_or_eq with hw' | hw'
-        · have he := (cell_eq_cell_iff a (hv k) hw').mp hk
+        · have he := (qy a (hv k) hw').mp hk
           have hkj : k = jj := Subtype.ext (congrArg Sigma.fst he)
           subst k
           exact mem_singleton_iff.mpr (congrArg Sigma.snd he).symm
-        · exact (cell_ne_incl a (hv k) _ (hk.trans (cell_edge a j ⟨w,hw'⟩))).elim
+        · exact (zK a (hv k) _ (hk.trans (zF a j ⟨w,hw'⟩))).elim
       · rw [show cell a j ⁻¹' R = ∅ from eq_empty_iff_forall_notMem.mpr (fun w hw => by
           obtain ⟨k,hk⟩ := hR hw
           rcases (norm_le w).lt_or_eq with hw' | hw'
-          · have he := (cell_eq_cell_iff a (hv k) hw').mp hk
+          · have he := (qy a (hv k) hw').mp hk
             have he' : k.val = j := congrArg Sigma.fst he
             exact hj (he' ▸ k.property)
-          · exact cell_ne_incl a (hv k) _ (hk.trans (cell_edge a j ⟨w,hw'⟩)))]
+          · exact zK a (hv k) _ (hk.trans (zF a j ⟨w,hw'⟩)))]
         exact isClosed_empty
   have hTD : IsDiscrete T := by
     rw [isDiscrete_iff_discreteTopology, discreteTopology_iff_forall_isOpen]
@@ -7415,7 +7415,7 @@ noncomputable def nudge (δ : J → C(Z,E d)) (hδ : ∀ j z, ‖δ j z‖ ≤ 1
       apply Subtype.ext
       change v.val.val + cut 2 v.val • δ j z = v.val.val
       rw [cut_zero (by rw [v.property]; norm_num : 2 ≤ 4 * ‖v.val.val‖), zero_smul, add_zero]
-    rw [hv, cell_edge]
+    rw [hv, zF]
   let T := lift a A B h
   exact ⟨fun p => T p.1 p.2, continuous_eval.comp (T.continuous.prodMap continuous_id)⟩
 
@@ -7428,14 +7428,14 @@ noncomputable def nudge (δ : J → C(Z,E d)) (hδ : ∀ j z, ‖δ j z‖ ≤ 1
 
 def origin (d : ℕ) : Disk d := ⟨0, mem_closedBall_self zero_le_one⟩
 
-def punctured : Set (Space a) := (range fun j => cell a j (origin d))ᶜ
+def qw : Set (Space a) := (range fun j => cell a j (origin d))ᶜ
 
-theorem incl_mem_punctured (x : X) : incl a x ∈ punctured a := by
+theorem incl_mem_punctured (x : X) : incl a x ∈ qw a := by
   rintro ⟨j, hj⟩
-  exact cell_ne_incl a (by simp [origin] : ‖(origin d).val‖ < 1) x hj
+  exact zK a (by simp [origin] : ‖(origin d).val‖ < 1) x hj
 
-theorem cell_mem_punctured_iff (j : J) (v : Disk d) :
-    cell a j v ∈ punctured a ↔ v.val ≠ 0 := by
+theorem zD (j : J) (v : Disk d) :
+    cell a j v ∈ qw a ↔ v.val ≠ 0 := by
   constructor
   · intro h hv
     apply h
@@ -7444,18 +7444,18 @@ theorem cell_mem_punctured_iff (j : J) (v : Disk d) :
     rintro ⟨k, hk⟩
     have hzero : ‖(origin d).val‖ < 1 := by simp [origin]
     rcases (norm_le v).lt_or_eq with hl | he
-    · have h := (cell_eq_cell_iff a hzero hl).mp hk
+    · have h := (qy a hzero hl).mp hk
       cases h
       exact hv rfl
-    · exact cell_ne_incl a hzero _ (hk.trans (cell_edge a j ⟨v, he⟩))
+    · exact zK a hzero _ (hk.trans (zF a j ⟨v, he⟩))
 
-theorem isOpen_punctured : IsOpen (punctured a) := by
+theorem isOpen_punctured : IsOpen (qw a) := by
   rw [isOpen_iff]
   refine ⟨?_, fun j => ?_⟩
-  · rw [show incl a ⁻¹' punctured a = univ from eq_univ_of_forall (incl_mem_punctured a)]
+  · rw [show incl a ⁻¹' qw a = univ from eq_univ_of_forall (incl_mem_punctured a)]
     exact isOpen_univ
-  · have he : cell a j ⁻¹' punctured a = {v : Disk d | v.val ≠ 0} :=
-      Set.ext (fun v => cell_mem_punctured_iff a j v)
+  · have he : cell a j ⁻¹' qw a = {v : Disk d | v.val ≠ 0} :=
+      Set.ext (fun v => zD a j v)
     rw [he]
     exact (isClosed_eq continuous_subtype_val continuous_const).isOpen_compl
 
@@ -7475,7 +7475,7 @@ theorem avoid {m : ℕ} (hmd : m < d) (e : C(Z,E m)) (r : C(E m,Z))
     (hre : ∀ z, r (e z) = z) (f : C(Z,Space a)) :
     ∃ H : C(I × Z, Space a),
       (∀ z, H (0,z) = f z) ∧
-      (∀ z, H (1,z) ∈ punctured a) ∧
+      (∀ z, H (1,z) ∈ qw a) ∧
       (∀ t z, f z ∈ range (incl a) → H (t,z) = f z) := by
   classical
   choose g hg b hb hgb using fun j : J => approximation hmd ((coords a j).comp (f.comp r))
@@ -7503,7 +7503,7 @@ theorem avoid {m : ℕ} (hmd : m < d) (e : C(Z,E m)) (r : C(E m,Z))
       ⟨fun p => (f p.2,p),(f.continuous.comp continuous_snd).prodMk continuous_id⟩
   refine ⟨H, ?_, ?_, ?_⟩
   · intro z
-    rcases cases_space a (f z) with ⟨x,hx⟩ | ⟨j,v,hv,he⟩
+    rcases zg a (f z) with ⟨x,hx⟩ | ⟨j,v,hv,he⟩
     · change nudge a δ hδ (f z,(0,z)) = f z
       rw [← hx, nudge_incl]
     · change nudge a δ hδ (f z,(0,z)) = f z
@@ -7513,11 +7513,11 @@ theorem avoid {m : ℕ} (hmd : m < d) (e : C(Z,E m)) (r : C(E m,Z))
       change v.val + cut 2 v • ((0 : ℝ) • D j z) = v.val
       simp
   · intro z
-    change nudge a δ hδ (f z,(1,z)) ∈ punctured a
-    rcases cases_space a (f z) with ⟨x,hx⟩ | ⟨j,v,hv,he⟩
+    change nudge a δ hδ (f z,(1,z)) ∈ qw a
+    rcases zg a (f z) with ⟨x,hx⟩ | ⟨j,v,hv,he⟩
     · rw [← hx, nudge_incl]
       exact incl_mem_punctured a x
-    · rw [← he, nudge_cell, cell_mem_punctured_iff]
+    · rw [← he, nudge_cell, zD]
       change v.val + cut 2 v • ((1 : ℝ) • D j z) ≠ 0
       rw [one_smul]
       by_cases hl : ‖v.val‖ ≤ 1/4
@@ -7541,14 +7541,14 @@ theorem avoid {m : ℕ} (hmd : m < d) (e : C(Z,E m)) (r : C(E m,Z))
     change nudge a δ hδ (f z,(t,z)) = f z
     rw [← hx, nudge_incl]
 
-abbrev PunctureDisk (d : ℕ) := {v : Disk d // v.val ≠ 0}
+abbrev qX (d : ℕ) := {v : Disk d // v.val ≠ 0}
 
-def inclP (x : X) : ↥(punctured a) := ⟨incl a x, incl_mem_punctured a x⟩
+def inclP (x : X) : ↥(qw a) := ⟨incl a x, incl_mem_punctured a x⟩
 
-def cellP (j : J) (v : PunctureDisk d) : ↥(punctured a) :=
-  ⟨cell a j v.val, (cell_mem_punctured_iff a j v.val).mpr v.property⟩
+def cellP (j : J) (v : qX d) : ↥(qw a) :=
+  ⟨cell a j v.val, (zD a j v.val).mpr v.property⟩
 
-theorem punctured_continuous {Y : Type*} [TopologicalSpace Y] (F : ↥(punctured a) → Y)
+theorem punctured_continuous {Y : Type*} [TopologicalSpace Y] (F : ↥(qw a) → Y)
     (hg : Continuous (fun x => F (inclP a x)))
     (hb : ∀ j, Continuous (fun v => F (cellP a j v))) : Continuous F := by
   rw [continuous_def]
@@ -7574,7 +7574,7 @@ theorem punctured_continuous {Y : Type*} [TopologicalSpace Y] (F : ↥(punctured
       ext v
       constructor
       · rintro ⟨w,hw,hw'⟩
-        have hp : v.val ≠ 0 := (cell_mem_punctured_iff a j v).mp (hw' ▸ w.property)
+        have hp : v.val ≠ 0 := (zD a j v).mp (hw' ▸ w.property)
         have hEq : w = cellP a j ⟨v,hp⟩ := Subtype.ext hw'
         refine ⟨⟨v,hp⟩,?_,rfl⟩
         change F (cellP a j ⟨v,hp⟩) ∈ S
@@ -7586,9 +7586,9 @@ theorem punctured_continuous {Y : Type*} [TopologicalSpace Y] (F : ↥(punctured
       _ (hS.preimage (hb j))
 
 noncomputable def liftP {Y : Type*} [TopologicalSpace Y] (y : Y) (g : C(X,Y))
-    (b : J → C(PunctureDisk d,Y))
+    (b : J → C(qX d,Y))
     (h : ∀ j (v : Edge d) (hv : v.val.val ≠ 0),
-      b j ⟨v.val,hv⟩ = g (a j v)) : C(↥(punctured a),Y) := by
+      b j ⟨v.val,hv⟩ = g (a j v)) : C(↥(qw a),Y) := by
   classical
   let G : Raw d J X → Y := Sum.elim g fun p =>
     if hp : p.2.val ≠ 0 then b p.1 ⟨p.2,hp⟩ else y
@@ -7606,64 +7606,64 @@ noncomputable def liftP {Y : Type*} [TopologicalSpace Y] (y : Y) (g : C(X,Y))
       rw [dif_pos v.property])⟩
 
 @[simp] theorem liftP_incl {Y : Type*} [TopologicalSpace Y] (y : Y) (g : C(X,Y))
-    (b : J → C(PunctureDisk d,Y)) (h)
+    (b : J → C(qX d,Y)) (h)
     (x : X) : liftP a y g b h (inclP a x) = g x := rfl
 
 @[simp] theorem liftP_cell {Y : Type*} [TopologicalSpace Y] (y : Y) (g : C(X,Y))
-    (b : J → C(PunctureDisk d,Y)) (h) (j : J) (v : PunctureDisk d) :
+    (b : J → C(qX d,Y)) (h) (j : J) (v : qX d) :
     liftP a y g b h (cellP a j v) = b j v := by
   classical
   change (if hp : v.val.val ≠ 0 then b j ⟨v.val,hp⟩ else y) = b j v
   rw [dif_pos v.property]
 
-noncomputable def radial (v : PunctureDisk d) : Edge d := by
+noncomputable def radial (v : qX d) : Edge d := by
   have h : ‖‖v.val.val‖⁻¹ • v.val.val‖ = 1 := norm_smul_inv_norm v.property
   exact ⟨⟨_, by rw [mem_closedBall, dist_zero_right, h]⟩, h⟩
 
 theorem radial_continuous : Continuous (radial (d := d)) := by
-  let G : PunctureDisk d → E d := fun v => v.val.val
+  let G : qX d → E d := fun v => v.val.val
   have hG : Continuous G := continuous_subtype_val.comp continuous_subtype_val
   exact ((hG.norm.inv₀ (fun v => norm_ne_zero_iff.mpr v.property)).smul hG).subtype_mk
     _ |>.subtype_mk _
 
 @[simp] theorem radial_edge (v : Edge d) (hv : v.val.val ≠ 0) :
-    radial (⟨v.val,hv⟩ : PunctureDisk d) = v := by
+    radial (⟨v.val,hv⟩ : qX d) = v := by
   apply Subtype.ext
   apply Subtype.ext
   change ‖v.val.val‖⁻¹ • v.val.val = v.val.val
   rw [v.property, inv_one, one_smul]
 
-noncomputable def retractP (x : X) : C(↥(punctured a),X) :=
+noncomputable def retractP (x : X) : C(↥(qw a),X) :=
   liftP a x (ContinuousMap.id X)
     (fun j => (a j).comp ⟨radial,radial_continuous⟩)
     (fun j v hv => by change a j (radial ⟨v.val,hv⟩) = a j v; rw [radial_edge])
 
 theorem retractP_incl (x y : X) : retractP a x (inclP a y) = y := rfl
 
-theorem retractP_cell (x : X) (j : J) (v : PunctureDisk d) :
+theorem retractP_cell (x : X) (j : J) (v : qX d) :
     retractP a x (cellP a j v) = a j (radial v) := by simp [retractP]
 
-noncomputable def radialPath (v : PunctureDisk d) (t : I) : Disk d :=
+noncomputable def radialPath (v : qX d) (t : I) : Disk d :=
   ⟨(1 - (t : ℝ)) • v.val.val + (t : ℝ) • (radial v).val.val,
     (convex_closedBall (0 : E d) 1) v.val.property (radial v).val.property
       (sub_nonneg.mpr t.property.2) t.property.1 (sub_add_cancel _ _)⟩
 
 theorem radialPath_continuous :
-    Continuous (fun p : PunctureDisk d × I => radialPath p.1 p.2) := by
-  let c : PunctureDisk d × I → ℝ := fun p => p.2.val
+    Continuous (fun p : qX d × I => radialPath p.1 p.2) := by
+  let c : qX d × I → ℝ := fun p => p.2.val
   have hc : Continuous c := continuous_subtype_val.comp continuous_snd
-  have h₀ : Continuous (fun p : PunctureDisk d × I => p.1.val.val) :=
+  have h₀ : Continuous (fun p : qX d × I => p.1.val.val) :=
     continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst)
-  have h₁ : Continuous (fun p : PunctureDisk d × I => (radial p.1).val.val) :=
+  have h₁ : Continuous (fun p : qX d × I => (radial p.1).val.val) :=
     continuous_subtype_val.comp (continuous_subtype_val.comp (radial_continuous.comp continuous_fst))
   exact (((continuous_const.sub hc).smul h₀).add (hc.smul h₁)).subtype_mk _
 
-@[simp] theorem radialPath_zero (v : PunctureDisk d) : radialPath v 0 = v.val := by
+@[simp] theorem radialPath_zero (v : qX d) : radialPath v 0 = v.val := by
   apply Subtype.ext
   change (1 - (0 : ℝ)) • v.val.val + (0 : ℝ) • (radial v).val.val = v.val.val
   simp
 
-@[simp] theorem radialPath_one (v : PunctureDisk d) : radialPath v 1 = (radial v).val := by
+@[simp] theorem radialPath_one (v : qX d) : radialPath v 1 = (radial v).val := by
   apply Subtype.ext
   change (1 - (1 : ℝ)) • v.val.val + (1 : ℝ) • (radial v).val.val = (radial v).val.val
   simp
@@ -7674,53 +7674,53 @@ theorem radialPath_continuous :
   change (1 - (t : ℝ)) • v.val.val + (t : ℝ) • (radial ⟨v.val,hv⟩).val.val = v.val.val
   rw [radial_edge, ← add_smul, sub_add_cancel, one_smul]
 
-noncomputable def retractHomotopy (x : X) : C(I × ↥(punctured a),Space a) := by
+noncomputable def retractHomotopy (x : X) : C(I × ↥(qw a),Space a) := by
   let g : C(X,C(I,Space a)) := ContinuousMap.curry
     ⟨fun p : X × I => incl a p.1, (incl a).continuous.comp continuous_fst⟩
-  let b (j : J) : C(PunctureDisk d,C(I,Space a)) := ContinuousMap.curry
+  let b (j : J) : C(qX d,C(I,Space a)) := ContinuousMap.curry
     ⟨fun p => cell a j (radialPath p.1 p.2), (cell a j).continuous.comp radialPath_continuous⟩
   have h (j : J) (v : Edge d) (hv : v.val.val ≠ 0) : b j ⟨v.val,hv⟩ = g (a j v) := by
     ext t
     change cell a j (radialPath ⟨v.val,hv⟩ t) = incl a (a j v)
-    rw [radialPath_edge, cell_edge]
+    rw [radialPath_edge, zF]
   let F := liftP a (ContinuousMap.const _ (incl a x)) g b h
   exact ⟨fun p => F p.2 p.1, continuous_eval.comp ((F.continuous.comp continuous_snd).prodMk continuous_fst)⟩
 
 @[simp] theorem retractHomotopy_incl (x y : X) (t : I) :
     retractHomotopy a x (t,inclP a y) = incl a y := rfl
 
-@[simp] theorem retractHomotopy_cell (x : X) (j : J) (v : PunctureDisk d) (t : I) :
+@[simp] theorem retractHomotopy_cell (x : X) (j : J) (v : qX d) (t : I) :
     retractHomotopy a x (t,cellP a j v) = cell a j (radialPath v t) := by
   change (liftP a (Y := C(I,Space a)) _ _ _ _ (cellP a j v)) t = _
   rw [liftP_cell]
   rfl
 
-theorem punctured_cases (w : ↥(punctured a)) :
+theorem punctured_cases (w : ↥(qw a)) :
     (∃ x, inclP a x = w) ∨ ∃ j v, cellP a j v = w := by
-  rcases cases_space a w.val with ⟨x,hx⟩ | ⟨j,v,_,hv⟩
+  rcases zg a w.val with ⟨x,hx⟩ | ⟨j,v,_,hv⟩
   · exact Or.inl ⟨x,Subtype.ext hx⟩
-  · have h : v.val ≠ 0 := (cell_mem_punctured_iff a j v).mp (hv.symm ▸ w.property)
+  · have h : v.val ≠ 0 := (zD a j v).mp (hv.symm ▸ w.property)
     exact Or.inr ⟨j,⟨v,h⟩,Subtype.ext hv⟩
 
-theorem retractHomotopy_zero (x : X) (w : ↥(punctured a)) :
+theorem retractHomotopy_zero (x : X) (w : ↥(qw a)) :
     retractHomotopy a x (0,w) = w.val := by
   rcases punctured_cases a w with ⟨y,rfl⟩ | ⟨j,v,rfl⟩
   · rfl
   · change retractHomotopy a x (0,cellP a j v) = cell a j v.val
     rw [retractHomotopy_cell, radialPath_zero]
 
-theorem retractHomotopy_one (x : X) (w : ↥(punctured a)) :
+theorem retractHomotopy_one (x : X) (w : ↥(qw a)) :
     retractHomotopy a x (1,w) = incl a (retractP a x w) := by
   rcases punctured_cases a w with ⟨y,rfl⟩ | ⟨j,v,rfl⟩
   · rfl
-  · rw [retractP_cell, retractHomotopy_cell, radialPath_one, cell_edge]
+  · rw [retractP_cell, retractHomotopy_cell, radialPath_one, zF]
 
 theorem push {m : ℕ} (hmd : m < d) (e : C(Z,E m)) (r : C(E m,Z))
     (hre : ∀ z, r (e z) = z) (f : C(Z,Space a)) (x : X) :
     ∃ g : C(Z,X), ∃ H : f.Homotopy ((incl a).comp g),
       ∀ t z, f z ∈ range (incl a) → H (t,z) = f z := by
   obtain ⟨A,hA₀,hA₁,hAf⟩ := avoid a hmd e r hre f
-  let h : C(Z,↥(punctured a)) :=
+  let h : C(Z,↥(qw a)) :=
     ⟨fun z => ⟨A (1,z),hA₁ z⟩,
       (A.continuous.comp (continuous_const.prodMk continuous_id)).subtype_mk _⟩
   let F : C(Z,Space a) := ⟨fun z => (h z).val, continuous_subtype_val.comp h.continuous⟩
@@ -7771,7 +7771,7 @@ theorem clampCube_cubeE (n : ℕ) (v : I^Fin n) : clampCube n (cubeE n v) = v :=
   funext i
   exact clampI_coe (v i)
 
-def cylinderE (n : ℕ) : C(I × (I^Fin n),E (n+1)) :=
+def zn (n : ℕ) : C(I × (I^Fin n),E (n+1)) :=
   ⟨fun p => Fin.cons p.1.val (cubeE n p.2),
     Continuous.finCons (A := fun _ : Fin (n+1) => ℝ)
       (continuous_subtype_val.comp continuous_fst) ((cubeE n).continuous.comp continuous_snd)⟩
@@ -7782,7 +7782,7 @@ def clampCylinder (n : ℕ) : C(E (n+1), I × (I^Fin n)) :=
       (continuous_pi fun i => clampI_continuous.comp (continuous_apply _))⟩
 
 theorem clampCylinder_cylinderE (n : ℕ) (p : I × (I^Fin n)) :
-    clampCylinder n (cylinderE n p) = p := by
+    clampCylinder n (zn n p) = p := by
   apply Prod.ext
   · change clampI p.1.val = p.1
     exact clampI_coe _
@@ -7832,7 +7832,7 @@ theorem inclPi_injective {n : ℕ} (hnd : n+1 < d) (x : X) :
   obtain ⟨g,rfl⟩ := Quotient.exists_rep v
   obtain ⟨H⟩ : GenLoop.Homotopic (inclLoop a f) (inclLoop a g) := Quotient.exact huv
   let F : C(I × (I^Fin n),Space a) := ⟨H,H.continuous⟩
-  obtain ⟨q,A,hA⟩ := push a hnd (cylinderE n) (clampCylinder n)
+  obtain ⟨q,A,hA⟩ := push a hnd (zn n) (clampCylinder n)
     (clampCylinder_cylinderE n) F x
   have hq (p : I × (I^Fin n)) (y : X) (hy : F p = incl a y) : q p = y := by
     apply incl_injective a
@@ -7863,11 +7863,11 @@ theorem tailCube_val (v : Disk (n+1)) (i : Fin n) :
   rw [min_eq_right (by linarith [h.2] : (v.val i.succ + 1) / 2 ≤ 1),
     max_eq_right (by linarith [h.1] : 0 ≤ (v.val i.succ + 1) / 2)]
 
-def bottomFace : Set (Edge (n+1)) := {v | v.val.val 0 = -1}
+def zV : Set (Edge (n+1)) := {v | v.val.val 0 = -1}
 def otherFaces : Set (Edge (n+1)) := {v |
   v.val.val 0 = 1 ∨ tailCube v.val.val ∈ Cube.boundary (Fin n)}
 
-theorem bottomFace_closed : IsClosed (bottomFace (n := n)) :=
+theorem bottomFace_closed : IsClosed (zV (n := n)) :=
   isClosed_eq ((continuous_apply _).comp (continuous_subtype_val.comp continuous_subtype_val))
     continuous_const
 
@@ -7884,7 +7884,7 @@ theorem otherFaces_closed : IsClosed (otherFaces (n := n)) :=
     continuous_const).union ((boundary_closed n).preimage
       (tailCube.continuous.comp (continuous_subtype_val.comp continuous_subtype_val)))
 
-theorem face_cover : bottomFace (n := n) ∪ otherFaces = univ := by
+theorem face_cover : zV (n := n) ∪ otherFaces = univ := by
   apply eq_univ_of_forall
   intro v
   have hv : v.val.val ∈ sphere (0 : E (n+1)) 1 := by
@@ -7910,22 +7910,22 @@ theorem face_cover : bottomFace (n := n) ∪ otherFaces = univ := by
 noncomputable def attachLoop (f : ↥(GenLoop (Fin n) X x)) : C(Edge (n+1),X) := by
   classical
   let F : Edge (n+1) → X := fun v => f (tailCube v.val.val)
-  let G : Edge (n+1) → X := bottomFace.piecewise F (fun _ => x)
+  let G : Edge (n+1) → X := zV.piecewise F (fun _ => x)
   have hF : Continuous F :=
     f.val.continuous.comp (tailCube.continuous.comp
       (continuous_subtype_val.comp continuous_subtype_val))
-  have hu : Set.EqOn F G bottomFace := fun v hv => (Set.piecewise_eq_of_mem _ _ _ hv).symm
+  have hu : Set.EqOn F G zV := fun v hv => (Set.piecewise_eq_of_mem _ _ _ hv).symm
   have hv : Set.EqOn (fun _ => x) G otherFaces := by
     intro v hv
-    change x = bottomFace.piecewise F (fun _ => x) v
-    by_cases h : v ∈ bottomFace
+    change x = zV.piecewise F (fun _ => x) v
+    by_cases h : v ∈ zV
     · rw [Set.piecewise_eq_of_mem _ _ _ h]
       change v.val.val 0 = -1 at h
       rcases hv with hv | hv
       · change v.val.val 0 = 1 at hv
         linarith
       · exact (GenLoop.boundary f _ hv).symm
-    · exact (Set.piecewise_eq_of_notMem bottomFace F (fun _ => x) h).symm
+    · exact (Set.piecewise_eq_of_notMem zV F (fun _ => x) h).symm
   have hg := (hF.continuousOn.congr (fun _ hw => (hu hw).symm)).union_of_isClosed
     (continuous_const.continuousOn.congr (fun _ hw => (hv hw).symm))
     bottomFace_closed otherFaces_closed
@@ -7933,52 +7933,52 @@ noncomputable def attachLoop (f : ↥(GenLoop (Fin n) X x)) : C(Edge (n+1),X) :=
   exact ⟨G,hg⟩
 
 theorem attachLoop_bottom (f : ↥(GenLoop (Fin n) X x)) (v : Edge (n+1))
-    (h : v ∈ bottomFace) : attachLoop x f v = f (tailCube v.val.val) := by
+    (h : v ∈ zV) : attachLoop x f v = f (tailCube v.val.val) := by
   classical
-  change bottomFace.piecewise (fun w => f (tailCube w.val.val)) (fun _ => x) v = _
+  change zV.piecewise (fun w => f (tailCube w.val.val)) (fun _ => x) v = _
   exact Set.piecewise_eq_of_mem _ _ _ h
 
 theorem attachLoop_other (f : ↥(GenLoop (Fin n) X x)) (v : Edge (n+1))
     (h : v ∈ otherFaces) : attachLoop x f v = x := by
   classical
-  by_cases hb : v ∈ bottomFace
+  by_cases hb : v ∈ zV
   · rw [attachLoop_bottom x f v hb]
     change v.val.val 0 = -1 at hb
     rcases h with h | h
     · change v.val.val 0 = 1 at h
       linarith
     · exact GenLoop.boundary f _ h
-  · change bottomFace.piecewise (fun w => f (tailCube w.val.val)) (fun _ => x) v = _
+  · change zV.piecewise (fun w => f (tailCube w.val.val)) (fun _ => x) v = _
     exact Set.piecewise_eq_of_notMem _ _ _ hb
 
-def cylinderDisk (n : ℕ) : C(I × (I^Fin n),Disk (n+1)) := by
-  let V (p : I × (I^Fin n)) : E (n+1) := fun i => 2 * cylinderE n p i - 1
+def zU (n : ℕ) : C(I × (I^Fin n),Disk (n+1)) := by
+  let V (p : I × (I^Fin n)) : E (n+1) := fun i => 2 * zn n p i - 1
   have hV : Continuous V := continuous_pi fun i =>
-    (continuous_const.mul ((continuous_apply i).comp (cylinderE n).continuous)).sub continuous_const
+    (continuous_const.mul ((continuous_apply i).comp (zn n).continuous)).sub continuous_const
   have hr (p : I × (I^Fin n)) (i : Fin (n+1)) :
-      cylinderE n p i ∈ Icc (0 : ℝ) 1 :=
+      zn n p i ∈ Icc (0 : ℝ) 1 :=
     Fin.cases p.1.property (fun j => (p.2 j).property) i
   have hd (p : I × (I^Fin n)) : V p ∈ closedBall 0 1 := by
     rw [closedBall_pi _ zero_le_one]
     intro i _
-    change dist (2 * cylinderE n p i - 1) 0 ≤ 1
+    change dist (2 * zn n p i - 1) 0 ≤ 1
     rw [Real.dist_eq, sub_zero, abs_le]
     exact ⟨by linarith [(hr p i).1],by linarith [(hr p i).2]⟩
   exact ⟨fun p => ⟨V p,hd p⟩, hV.subtype_mk hd⟩
 
 theorem cylinderDisk_norm_one (p : I × (I^Fin n)) (i : Fin (n+1))
-    (hi : cylinderE n p i = 0 ∨ cylinderE n p i = 1) :
-    ‖(cylinderDisk n p).val‖ = 1 := by
-  have h : (cylinderDisk n p).val ∈ sphere (0 : E (n+1)) 1 := by
+    (hi : zn n p i = 0 ∨ zn n p i = 1) :
+    ‖(zU n p).val‖ = 1 := by
+  have h : (zU n p).val ∈ sphere (0 : E (n+1)) 1 := by
     rw [sphere_pi _ (Or.inl zero_lt_one)]
-    refine ⟨mem_iUnion.mpr ⟨i,?_⟩,(cylinderDisk n p).property⟩
-    change dist (2 * cylinderE n p i - 1) 0 = 1
+    refine ⟨mem_iUnion.mpr ⟨i,?_⟩,(zU n p).property⟩
+    change dist (2 * zn n p i - 1) 0 = 1
     rw [Real.dist_eq,sub_zero]
     rcases hi with hi | hi <;> rw [hi] <;> norm_num
   simpa only [mem_sphere, dist_zero_right] using h
 
 theorem tailCube_cylinderDisk (p : I × (I^Fin n)) :
-    tailCube (cylinderDisk n p).val = p.2 := by
+    tailCube (zU n p).val = p.2 := by
   funext i
   apply Subtype.ext
   rw [tailCube_val]
@@ -7989,27 +7989,27 @@ theorem image_null (f : ↥(GenLoop (Fin n) X x)) :
     GenLoop.Homotopic (inclLoop (attachLoop (n := n) x) f) GenLoop.const := by
   let a := attachLoop (n := n) x
   refine ⟨{
-    toFun := (cell a f).comp (cylinderDisk n)
-    continuous_toFun := ((cell a f).comp (cylinderDisk n)).continuous
+    toFun := (cell a f).comp (zU n)
+    continuous_toFun := ((cell a f).comp (zU n)).continuous
     map_zero_left := ?_
     map_one_left := ?_
     prop' := ?_ }⟩
   · intro z
-    let v : Edge (n+1) := ⟨cylinderDisk n (0,z),cylinderDisk_norm_one (0,z) 0 (Or.inl rfl)⟩
+    let v : Edge (n+1) := ⟨zU n (0,z),cylinderDisk_norm_one (0,z) 0 (Or.inl rfl)⟩
     change cell a f v.val = incl a (f z)
-    rw [cell_edge, attachLoop_bottom x f v (by change 2 * (0 : ℝ) - 1 = -1; norm_num)]
+    rw [zF, attachLoop_bottom x f v (by change 2 * (0 : ℝ) - 1 = -1; norm_num)]
     rw [show tailCube v.val.val = z from tailCube_cylinderDisk (0,z)]
   · intro z
-    let v : Edge (n+1) := ⟨cylinderDisk n (1,z),cylinderDisk_norm_one (1,z) 0 (Or.inr rfl)⟩
+    let v : Edge (n+1) := ⟨zU n (1,z),cylinderDisk_norm_one (1,z) 0 (Or.inr rfl)⟩
     change cell a f v.val = incl a x
-    rw [cell_edge, attachLoop_other x f v]
+    rw [zF, attachLoop_other x f v]
     exact Or.inl (by change 2 * (1 : ℝ) - 1 = 1; norm_num)
   · rintro t z ⟨i,hi⟩
-    have h : cylinderE n (t,z) i.succ = 0 ∨ cylinderE n (t,z) i.succ = 1 :=
+    have h : zn n (t,z) i.succ = 0 ∨ zn n (t,z) i.succ = 1 :=
       hi.imp (congrArg Subtype.val) (congrArg Subtype.val)
-    let v : Edge (n+1) := ⟨cylinderDisk n (t,z),cylinderDisk_norm_one (t,z) i.succ h⟩
+    let v : Edge (n+1) := ⟨zU n (t,z),cylinderDisk_norm_one (t,z) i.succ h⟩
     change cell a f v.val = incl a (f z)
-    rw [cell_edge, attachLoop_other x f v]
+    rw [zF, attachLoop_other x f v]
     · exact congrArg (incl a) (GenLoop.boundary f z ⟨i,hi⟩).symm
     · exact Or.inr ((tailCube_cylinderDisk (t,z)).symm ▸ ⟨i,hi⟩)
 
@@ -8050,7 +8050,7 @@ noncomputable def weighted {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y
 @[simp] theorem weighted_incl {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (j : J) (g : C(Disk d,Y)) (x : X) : weighted a j g (incl a x) = 0 := rfl
 
-theorem weighted_cell {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+theorem zv {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (j k : J) (g : C(Disk d,Y)) (v : Disk d) :
     weighted a j g (cell a k v) = if k = j then (1 - ‖v.val‖) • g v else 0 := by
   classical
@@ -8062,16 +8062,16 @@ theorem separates (hX : ∀ x y : X, x ≠ y → ∃ g : C(X,ℝ), g x ≠ g y)
   have hNew (j : J) (v : Disk d) (hv : ‖v.val‖ < 1) (x₀ : X) :
       ∃ g : C(Space a,ℝ), g (cell a j v) ≠ g (incl a x₀) := by
     refine ⟨weighted a j (ContinuousMap.const _ 1), ?_⟩
-    rw [weighted_incl, weighted_cell, if_pos rfl]
+    rw [weighted_incl, zv, if_pos rfl]
     simpa using (sub_pos.mpr hv).ne'
-  rcases cases_space a x with ⟨x₀,rfl⟩ | ⟨j,v,hv,rfl⟩
-  · rcases cases_space a y with ⟨y₀,rfl⟩ | ⟨k,w,hw,rfl⟩
+  rcases zg a x with ⟨x₀,rfl⟩ | ⟨j,v,hv,rfl⟩
+  · rcases zg a y with ⟨y₀,rfl⟩ | ⟨k,w,hw,rfl⟩
     · obtain ⟨g,hg⟩ := hX x₀ y₀ (ne_of_apply_ne (incl a) hxy)
       obtain ⟨G,hG⟩ := real_extend a g
       exact ⟨G,by simpa only [hG] using hg⟩
     · obtain ⟨g,hg⟩ := hNew k w hw x₀
       exact ⟨g,hg.symm⟩
-  · rcases cases_space a y with ⟨y₀,rfl⟩ | ⟨k,w,hw,rfl⟩
+  · rcases zg a y with ⟨y₀,rfl⟩ | ⟨k,w,hw,rfl⟩
     · exact hNew j v hv y₀
     · by_cases hjk : k = j
       · subst k
@@ -8081,18 +8081,18 @@ theorem separates (hX : ∀ x y : X, x ≠ y → ∃ g : C(X,ℝ), g x ≠ g y)
             by_contra! h
             exact hn (funext h)
           refine ⟨weighted a j ⟨fun p => p.val i,(continuous_apply i).comp continuous_subtype_val⟩,?_⟩
-          rw [weighted_cell,weighted_cell,if_pos rfl,if_pos rfl]
+          rw [zv,zv,if_pos rfl,if_pos rfl]
           change (1 - ‖v.val‖) * v.val i ≠ (1 - ‖w.val‖) * w.val i
           rw [← he]
           exact fun h => hi (mul_left_cancel₀ (sub_pos.mpr hv).ne' h)
         · refine ⟨weighted a j (ContinuousMap.const _ 1),?_⟩
-          simp only [weighted_cell, if_pos rfl, if_true, ContinuousMap.const_apply, smul_eq_mul, mul_one]
+          simp only [zv, if_pos rfl, if_true, ContinuousMap.const_apply, smul_eq_mul, mul_one]
           exact fun h => he (by linarith)
       · refine ⟨weighted a j (ContinuousMap.const _ 1),?_⟩
-        rw [weighted_cell,weighted_cell,if_pos rfl,if_neg hjk]
+        rw [zv,zv,if_pos rfl,if_neg hjk]
         simpa using (sub_pos.mpr hv).ne'
 
-theorem hausdorff_of_separates {Y : Type*} [TopologicalSpace Y]
+theorem zq {Y : Type*} [TopologicalSpace Y]
     (hY : ∀ x y : Y, x ≠ y → ∃ g : C(Y,ℝ), g x ≠ g y) : T2Space Y := by
   let G (x : Y) (g : C(Y,ℝ)) : ℝ := g x
   have hinj : Function.Injective G := by
@@ -8109,10 +8109,10 @@ theorem pathConnected [PathConnectedSpace X] (z : Edge d) :
       ((convex_closedBall (0 : E d) 1).isPathConnected ⟨0,mem_closedBall_self zero_le_one⟩)
   let x₀ : X := Classical.choice (inferInstance : Nonempty X)
   have P (p : Space a) : Joined p (incl a x₀) := by
-    rcases cases_space a p with ⟨x,rfl⟩ | ⟨j,v,_,rfl⟩
+    rcases zg a p with ⟨x,rfl⟩ | ⟨j,v,_,rfl⟩
     · exact (PathConnectedSpace.joined x x₀).map (incl a).continuous
     · have h := (PathConnectedSpace.joined v z.val).map (cell a j).continuous
-      rw [cell_edge] at h
+      rw [zF] at h
       exact h.trans ((PathConnectedSpace.joined (a j z) x₀).map (incl a).continuous)
   exact ⟨⟨incl a x₀⟩,fun p q => (P p).trans (P q).symm⟩
 
@@ -8463,7 +8463,7 @@ noncomputable def trans (R : BasedSpace.{u}) (i j : ℕ) (h : i ≤ j) :
   Nat.leRec (motive := fun k _ => C(X R i,X R k)) (ContinuousMap.id _)
     (fun {k} _ F => (step R k).comp F) h
 
-theorem trans_refl (R : BasedSpace.{u}) (i : ℕ) :
+theorem qu (R : BasedSpace.{u}) (i : ℕ) :
     trans R i i le_rfl = ContinuousMap.id _ :=
   Nat.leRec_self _ _
 
@@ -8474,7 +8474,7 @@ theorem trans_succ (R : BasedSpace.{u}) {i j : ℕ} (hij : i ≤ j) :
 theorem trans_comp (R : BasedSpace.{u}) (i j k : ℕ) (hij : i ≤ j) (hjk : j ≤ k)
     (v : X R i) : trans R j k hjk (trans R i j hij v) = trans R i k (hij.trans hjk) v := by
   induction hjk using Nat.leRec with
-  | refl => rw [trans_refl]; rfl
+  | refl => rw [qu]; rfl
   | @le_succ_of_le l hjl ih =>
     rw [trans_succ R hjl, trans_succ R (hij.trans hjl)]
     exact congrArg (step R l) ih
@@ -8482,15 +8482,15 @@ theorem trans_comp (R : BasedSpace.{u}) (i j k : ℕ) (hij : i ≤ j) (hjk : j �
 theorem trans_base (R : BasedSpace.{u}) (i j : ℕ) (h : i ≤ j) :
     trans R i j h (base R i) = base R j := by
   induction h using Nat.leRec with
-  | refl => rw [trans_refl]; rfl
+  | refl => rw [qu]; rfl
   | @le_succ_of_le l hil ih =>
     rw [trans_succ R hil, ContinuousMap.comp_apply, ih, step_base]
 
-theorem trans_closedEmbedding (R : BasedSpace.{u}) (i j : ℕ) (h : i ≤ j) :
+theorem zX (R : BasedSpace.{u}) (i j : ℕ) (h : i ≤ j) :
     IsClosedEmbedding (trans R i j h) := by
   induction h using Nat.leRec with
   | refl =>
-    rw [trans_refl]
+    rw [qu]
     exact (Homeomorph.refl (X R i)).isClosedEmbedding
   | @le_succ_of_le l hil ih =>
     rw [trans_succ R hil]
@@ -8522,7 +8522,7 @@ noncomputable def limitBase (R : BasedSpace.{u}) : limit R :=
 theorem limit_pathConnected (R : BasedSpace.{u}) (hR : PathConnectedSpace (X R 0)) :
     PathConnectedSpace (limit R) := by
   letI : ∀ i, PathConnectedSpace (X R i) := stage_pathConnected R hR
-  exact ClosedTower.pathConnected (X R) (trans R) (fun i _ => DFunLike.congr_fun (trans_refl R i) _)
+  exact ClosedTower.pathConnected (X R) (trans R) (fun i _ => DFunLike.congr_fun (qu R i) _)
     (base R) (trans_base R)
 
 theorem step_kills (R : BasedSpace.{u}) (i : ℕ) :
@@ -8553,7 +8553,7 @@ theorem transPi_bijective_three (R : BasedSpace.{u}) (j : ℕ) :
       apply GenLoop.ext
       intro u
       change trans R 0 0 le_rfl (f u) = f u
-      rw [trans_refl]
+      rw [qu]
       rfl
     rw [h]
     exact Function.bijective_id
@@ -8589,12 +8589,12 @@ theorem limit_subsingleton (R : BasedSpace.{u})
     (hR : ∀ x y : X R 0, x ≠ y → ∃ g : C(X R 0,ℝ), g x ≠ g y)
     (hPi : ∀ m < 3, Subsingleton (HomotopyGroup.Pi m (X R 0) (base R 0)))
     (m : ℕ) (hm : m ≠ 3) : Subsingleton (HomotopyGroup.Pi m (limit R) (limitBase R)) := by
-  haveI T (i : ℕ) : T2Space (X R i) := hausdorff_of_separates (stage_separates R hR i)
+  haveI T (i : ℕ) : T2Space (X R i) := zq (stage_separates R hR i)
   letI : ∀ i, T1Space (X R i) := fun i => inferInstance
   obtain ⟨N,hN⟩ := eventual_subsingleton R hPi m hm
   exact ClosedTower.subsingletonPi (X R) (trans R)
-    (fun i _ => DFunLike.congr_fun (trans_refl R i) _) (trans_comp R)
-    (trans_closedEmbedding R) (base R) (trans_base R) m N hN
+    (fun i _ => DFunLike.congr_fun (qu R i) _) (trans_comp R)
+    (zX R) (base R) (trans_base R) m N hN
 
 noncomputable def extendStep (R : BasedSpace.{u}) (i : ℕ) (g : C(X R i,ℝ)) : C(X R (i+1),ℝ) :=
   Classical.choose (real_extend (attachLoop (n := i+4) (base R i)) g)
@@ -8627,7 +8627,7 @@ theorem extendReal_past (R : BasedSpace.{u}) {i j : ℕ} (h : j ≤ i) (g : C(X 
     extendReal R g j = g.comp (trans R j i h) := by
   by_cases he : j = i
   · subst j
-    rw [extendReal_eq, trans_refl]
+    rw [extendReal_eq, qu]
     exact (ContinuousMap.comp_id g).symm
   · rw [extendReal, dif_neg (show ¬ i ≤ j by omega)]
 
@@ -8640,7 +8640,7 @@ theorem extendReal_step (R : BasedSpace.{u}) {i : ℕ} (g : C(X R i,ℝ))
     rw [extendReal_past R hj, extendReal_past R (show j ≤ i by omega)]
     change g (trans R (j+1) i hj (step R j p)) = g (trans R j i (by omega) p)
     have he : trans R j (j+1) (Nat.le_succ j) p = step R j p := by
-      rw [trans_succ R (show j ≤ j from le_rfl), trans_refl]
+      rw [trans_succ R (show j ≤ j from le_rfl), qu]
       rfl
     rw [← he, trans_comp]
 
@@ -8648,7 +8648,7 @@ theorem extendReal_compat (R : BasedSpace.{u}) {i : ℕ} (g : C(X R i,ℝ))
     (j k : ℕ) (h : j ≤ k) (p : X R j) :
     extendReal R g k (trans R j k h p) = extendReal R g j p := by
   induction h using Nat.leRec with
-  | refl => rw [trans_refl]; rfl
+  | refl => rw [qu]; rfl
   | @le_succ_of_le l hjl ih =>
     rw [trans_succ R hjl, ContinuousMap.comp_apply, extendReal_step, ih]
 
@@ -8659,10 +8659,10 @@ theorem limit_extend_real (R : BasedSpace.{u}) {i : ℕ} (g : C(X R i,ℝ)) :
 
 theorem limit_hausdorff (R : BasedSpace.{u})
     (hR : ∀ x y : X R 0, x ≠ y → ∃ g : C(X R 0,ℝ), g x ≠ g y) : T2Space (limit R) := by
-  apply hausdorff_of_separates
+  apply zq
   intro x y hxy
   let h₀ (i : ℕ) (p : X R i) : trans R i i le_rfl p = p :=
-    DFunLike.congr_fun (trans_refl R i) p
+    DFunLike.congr_fun (qu R i) p
   obtain ⟨i,x₀,hx⟩ := ClosedTower.exists_stage (X R) (trans R) x
   obtain ⟨j,y₀,hy⟩ := ClosedTower.exists_stage (X R) (trans R) y
   let k := max i j
@@ -8682,15 +8682,15 @@ theorem limitPi_bijective_three (R : BasedSpace.{u})
     (hR : ∀ x y : X R 0, x ≠ y → ∃ g : C(X R 0,ℝ), g x ≠ g y) :
     Function.Bijective (ClosedTower.mapPi (y := base R 0)
       (ClosedTower.inc (X R) (trans R) 0) rfl 3) := by
-  haveI T (i : ℕ) : T2Space (X R i) := hausdorff_of_separates (stage_separates R hR i)
+  haveI T (i : ℕ) : T2Space (X R i) := zq (stage_separates R hR i)
   letI : ∀ i, T1Space (X R i) := fun i => inferInstance
   let h₀ (i : ℕ) (p : X R i) : trans R i i le_rfl p = p :=
-    DFunLike.congr_fun (trans_refl R i) p
+    DFunLike.congr_fun (qu R i) p
   exact ⟨ClosedTower.incPi_injective (X R) (trans R) h₀ (trans_comp R)
-      (trans_closedEmbedding R) (base R) (trans_base R) 3
+      (zX R) (base R) (trans_base R) 3
       (fun i => (transPi_bijective_three R i).injective),
     ClosedTower.incPi_surjective (X R) (trans R) h₀ (trans_comp R)
-      (trans_closedEmbedding R) (base R) (trans_base R) 3
+      (zX R) (base R) (trans_base R) 3
       (fun i => (transPi_bijective_three R i).surjective)⟩
 
 abbrev NewCell (R : BasedSpace.{u}) (i : ℕ) :=
@@ -8706,22 +8706,22 @@ noncomputable def newChar (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) :
 theorem limitInc_step (R : BasedSpace.{u}) (i : ℕ) (x : X R i) :
     limitInc R (i+1) (step R i x) = limitInc R i x := by
   have h : trans R i (i+1) (Nat.le_succ i) x = step R i x := by
-    rw [trans_succ R (show i ≤ i from le_rfl), trans_refl]
+    rw [trans_succ R (show i ≤ i from le_rfl), qu]
     rfl
   rw [← h]
   exact ClosedTower.inc_comp (X R) (trans R)
-    (fun j _ => DFunLike.congr_fun (trans_refl R j) _) (Nat.le_succ i) x
+    (fun j _ => DFunLike.congr_fun (qu R j) _) (Nat.le_succ i) x
 
-theorem limitInc_closedEmbedding (R : BasedSpace.{u}) (i : ℕ) :
+theorem qV (R : BasedSpace.{u}) (i : ℕ) :
     IsClosedEmbedding (limitInc R i) :=
   ClosedTower.inc_isClosedEmbedding (X R) (trans R)
-    (fun j _ => DFunLike.congr_fun (trans_refl R j) _) (trans_comp R)
-    (trans_closedEmbedding R) i
+    (fun j _ => DFunLike.congr_fun (qu R j) _) (trans_comp R)
+    (zX R) i
 
 theorem limitInc_range_mono (R : BasedSpace.{u}) {i j : ℕ} (h : i ≤ j) :
     range (limitInc R i) ⊆ range (limitInc R j) :=
   ClosedTower.inc_range_mono (X R) (trans R)
-    (fun l _ => DFunLike.congr_fun (trans_refl R l) _) h
+    (fun l _ => DFunLike.congr_fun (qu R l) _) h
 
 noncomputable def newFromBall (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i)
     (v : ↥(ball (0 : E (i+5)) 1)) : limit R :=
@@ -8743,7 +8743,7 @@ theorem newFromBall_embedding (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) :
         apply continuous_induced_rng.mpr
         change Continuous (fun x : ↥(innerDisk (d := i+5) 1) => x.val.val)
         exact continuous_subtype_val.comp continuous_subtype_val }
-  exact (limitInc_closedEmbedding R (i+1)).isEmbedding.comp
+  exact (qV R (i+1)).isEmbedding.comp
     ((cellInterior_isOpenEmbedding (attachLoop (n := i+4) (base R i)) j).isEmbedding.comp
       e.isEmbedding)
 
@@ -8752,7 +8752,7 @@ noncomputable def newOnVector (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i)
   classical
   exact if h : v ∈ closedBall (0 : E (i+5)) 1 then newChar R i j ⟨v,h⟩ else limitBase R
 
-theorem newOnVector_closedBall (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i)
+theorem qN (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i)
     (v : Disk (i+5)) : newOnVector R i j v.val = newChar R i j v := by
   simp only [newOnVector, dif_pos v.property]
 
@@ -8773,24 +8773,24 @@ noncomputable def newPartial (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) :
       left_inv' := ?_
       right_inv' := ?_ }
   · intro x hx
-    exact ⟨⟨x,hx⟩,(newOnVector_closedBall R i j ⟨x,ball_subset_closedBall hx⟩).symm⟩
+    exact ⟨⟨x,hx⟩,(qN R i j ⟨x,ball_subset_closedBall hx⟩).symm⟩
   · intro y hy
     simpa only [dif_pos hy] using (e.symm ⟨y,hy⟩).property
   · intro x hx
-    rw [newOnVector_closedBall R i j ⟨x,ball_subset_closedBall hx⟩]
+    rw [qN R i j ⟨x,ball_subset_closedBall hx⟩]
     change (if h : F ⟨x,hx⟩ ∈ range F then (e.symm ⟨F ⟨x,hx⟩,h⟩).val else 0) = x
     rw [dif_pos (mem_range_self (⟨x,hx⟩ : ↥(ball (0 : E (i+5)) 1))), ← he,
       e.symm_apply_apply]
   · intro y hy
     rw [dif_pos hy]
     have hx := (e.symm ⟨y,hy⟩).property
-    rw [newOnVector_closedBall R i j ⟨_,ball_subset_closedBall hx⟩]
+    rw [qN R i j ⟨_,ball_subset_closedBall hx⟩]
     exact congrArg Subtype.val (e.apply_symm_apply ⟨y,hy⟩)
 
 theorem newPartial_continuousOn (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) :
     ContinuousOn (newPartial R i j) (closedBall 0 1) := by
   rw [continuousOn_iff_continuous_domRestrict]
-  exact (newChar R i j).continuous.congr (fun x => (newOnVector_closedBall R i j x).symm)
+  exact (newChar R i j).continuous.congr (fun x => (qN R i j x).symm)
 
 theorem newPartial_continuousOn_symm (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) :
     ContinuousOn (newPartial R i j).symm (newPartial R i j).target := by
@@ -8804,11 +8804,11 @@ theorem newPartial_continuousOn_symm (R : BasedSpace.{u}) (i : ℕ) (j : NewCell
     (if h : y ∈ range F then (e.symm ⟨y,h⟩).val else 0)
   rw [dif_pos hy]
 
-theorem newPartial_closed_image (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) :
+theorem zm (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) :
     newPartial R i j '' closedBall 0 1 = range (newChar R i j) := by
   ext x
-  exact ⟨fun ⟨v,hv,h⟩ => ⟨⟨v,hv⟩,(newOnVector_closedBall R i j ⟨v,hv⟩).symm.trans h⟩,
-    fun ⟨v,h⟩ => ⟨v.val,v.property,(newOnVector_closedBall R i j v).trans h⟩⟩
+  exact ⟨fun ⟨v,hv,h⟩ => ⟨⟨v,hv⟩,(qN R i j ⟨v,hv⟩).symm.trans h⟩,
+    fun ⟨v,h⟩ => ⟨v.val,v.property,(qN R i j v).trans h⟩⟩
 
 theorem newPartial_boundary (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) :
     MapsTo (newPartial R i j) (sphere 0 1) (range (limitInc R i)) := by
@@ -8818,9 +8818,9 @@ theorem newPartial_boundary (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) :
   let a := attachLoop (n := i+4) (base R i)
   refine ⟨a j u,?_⟩
   change limitInc R i (a j u) = newOnVector R i j w.val
-  rw [newOnVector_closedBall]
+  rw [qN]
   change limitInc R i (a j u) = limitInc R (i+1) (cell a j w)
-  rw [cell_edge a j u]
+  rw [zF a j u]
   exact (limitInc_step R i (a j u)).symm
 
 theorem compact_stage_finite_cells (R : BasedSpace.{u}) (i : ℕ)
@@ -8842,7 +8842,7 @@ theorem compact_stage_finite_cells (R : BasedSpace.{u}) (i : ℕ)
       · exact (hi q hq).trans (Nat.lt_succ_self i)
       · exact Nat.lt_succ_self i
     · rintro _ ⟨z,hz,rfl⟩
-      rcases cases_space a z with ⟨x,hx⟩ | ⟨j,v,hv,he⟩
+      rcases zg a z with ⟨x,hx⟩ | ⟨j,v,hv,he⟩
       · change step R i x = z at hx
         subst z
         rw [limitInc_step]
@@ -8859,19 +8859,19 @@ theorem newPartial_ball_subset (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) 
   rintro _ ⟨v,hv,rfl⟩
   let w : Disk (i+5) := ⟨v,ball_subset_closedBall hv⟩
   change newOnVector R i j w.val ∈ _
-  rw [newOnVector_closedBall]
+  rw [qN]
   exact mem_range_self (cell (attachLoop (n := i+4) (base R i)) j w)
 
-theorem newPartial_disjoint_previous (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) :
+theorem zR (R : BasedSpace.{u}) (i : ℕ) (j : NewCell R i) :
     Disjoint (newPartial R i j '' ball 0 1) (range (limitInc R i)) := by
   apply Set.disjoint_left.mpr
   rintro _ ⟨v,hv,rfl⟩ ⟨z,hz⟩
   let w : Disk (i+5) := ⟨v,ball_subset_closedBall hv⟩
   let a := attachLoop (n := i+4) (base R i)
   change limitInc R i z = newOnVector R i j w.val at hz
-  rw [newOnVector_closedBall, ← limitInc_step R i z] at hz
-  have he : incl a z = cell a j w := (limitInc_closedEmbedding R (i+1)).injective hz
-  exact cell_ne_incl a (by simpa only [mem_ball, dist_zero_right] using hv) z he.symm
+  rw [qN, ← limitInc_step R i z] at hz
+  have he : incl a z = cell a j w := (qV R (i+1)).injective hz
+  exact zK a (by simpa only [mem_ball, dist_zero_right] using hv) z he.symm
 
 theorem newPartial_disjoint_same_stage (R : BasedSpace.{u}) (i : ℕ)
     {j k : NewCell R i} (h : j ≠ k) :
@@ -8882,11 +8882,11 @@ theorem newPartial_disjoint_same_stage (R : BasedSpace.{u}) (i : ℕ)
   let w' : Disk (i+5) := ⟨w,ball_subset_closedBall hw⟩
   let a := attachLoop (n := i+4) (base R i)
   change newOnVector R i k w'.val = newOnVector R i j v'.val at he
-  rw [newOnVector_closedBall, newOnVector_closedBall] at he
-  have he' : cell a j v' = cell a k w' := (limitInc_closedEmbedding R (i+1)).injective he.symm
+  rw [qN, qN] at he
+  have he' : cell a j v' = cell a k w' := (qV R (i+1)).injective he.symm
   have hv' : ‖v'.val‖ < 1 := by simpa only [mem_ball, dist_zero_right] using hv
   have hw' : ‖w'.val‖ < 1 := by simpa only [mem_ball, dist_zero_right] using hw
-  exact h (congrArg Sigma.fst ((cell_eq_cell_iff a hv' hw').mp he'))
+  exact h (congrArg Sigma.fst ((qy a hv' hw').mp he'))
 
 theorem isClosed_of_cells (R : BasedSpace.{u}) {A : Set (limit R)}
     (h₀ : IsClosed (A ∩ range (limitInc R 0)))
@@ -8919,7 +8919,7 @@ theorem union_cells (R : BasedSpace.{u}) :
   | zero => exact Or.inl (mem_range_self z)
   | succ i ih =>
     let a := attachLoop (n := i+4) (base R i)
-    rcases cases_space a z with ⟨x,hx⟩ | ⟨j,v,_,he⟩
+    rcases zg a z with ⟨x,hx⟩ | ⟨j,v,_,he⟩
     · change step R i x = z at hx
       rw [← hx, limitInc_step]
       exact ih x
@@ -8950,23 +8950,23 @@ theorem charMap_continuousOn_symm (R : BasedSpace.{u}) (n : ℕ) (j : Cell R n) 
 theorem charMap_closed_image (R : BasedSpace.{u}) (n : ℕ) (j : Cell R n) :
     charMap R n j '' closedBall 0 1 = range (newChar R j.1.val j.2) := by
   rcases j with ⟨⟨i,rfl⟩,j⟩
-  exact newPartial_closed_image R i j
+  exact zm R i j
 
 theorem charMap_disjointBase (R : BasedSpace.{u}) (n : ℕ) (j : Cell R n) :
     Disjoint (charMap R n j '' ball 0 1) (range (limitInc R 0)) := by
   rcases j with ⟨⟨i,rfl⟩,j⟩
-  exact (newPartial_disjoint_previous R i j).mono_right (limitInc_range_mono R (Nat.zero_le i))
+  exact (zR R i j).mono_right (limitInc_range_mono R (Nat.zero_le i))
 
 theorem charMap_pairwiseDisjoint (R : BasedSpace.{u}) :
     (univ : Set (Σ n, Cell R n)).PairwiseDisjoint
       (fun q => charMap R q.1 q.2 '' ball 0 1) := by
   rintro ⟨_,⟨⟨i,rfl⟩,j⟩⟩ _ ⟨_,⟨⟨k,rfl⟩,l⟩⟩ _ hne
   rcases lt_trichotomy i k with hik | hie | hki
-  · exact ((newPartial_disjoint_previous R k l).mono_right
+  · exact ((zR R k l).mono_right
       ((newPartial_ball_subset R i j).trans (limitInc_range_mono R hik))).symm
   · subst k
     exact newPartial_disjoint_same_stage R i (fun e => hne (by cases e; rfl))
-  · exact (newPartial_disjoint_previous R i j).mono_right
+  · exact (zR R i j).mono_right
       ((newPartial_ball_subset R k l).trans (limitInc_range_mono R hki))
 
 theorem charMap_mapsTo (R : BasedSpace.{u}) (n : ℕ) (j : Cell R n) :
@@ -8994,9 +8994,9 @@ theorem charMap_mapsTo (R : BasedSpace.{u}) (n : ℕ) (j : Cell R n) :
   let u : Edge (i+5) := ⟨w,by simpa only [mem_sphere, dist_zero_right] using hv⟩
   have he : charMap R (i+5) ⟨⟨i,rfl⟩,j⟩ v = limitInc R i (a j u) := by
     change newOnVector R i j w.val = _
-    rw [newOnVector_closedBall]
+    rw [qN]
     change limitInc R (i+1) (cell a j w) = _
-    rw [cell_edge a j u]
+    rw [zF a j u]
     exact limitInc_step R i (a j u)
   rw [he]
   rcases hcover ⟨_,mem_range_self u,rfl⟩ with hz | hz
@@ -9032,9 +9032,9 @@ noncomputable def relativeCW (R : BasedSpace.{u}) :
   disjointBase' := charMap_disjointBase R
   mapsTo := charMap_mapsTo R
   closed' A _ h := isClosed_of_cells R h.2 (fun i j => by
-    rw [← newPartial_closed_image]
+    rw [← zm]
     exact h.1 (i+5) ⟨⟨i,rfl⟩,j⟩)
-  isClosedBase := (limitInc_closedEmbedding R 0).isClosed_range
+  isClosedBase := (qV R 0).isClosed_range
   union' := charMap_union R
 
 noncomputable def liftPartial {Z Y W : Type*} [TopologicalSpace Y] [TopologicalSpace W]
@@ -9095,10 +9095,10 @@ abbrev seedMap (n : ℕ) (j : SeedCell R n) : PartialEquiv (E n) (X R 0) :=
 abbrev TotalCell (n : ℕ) := SeedCell R n ⊕ Cell R n
 
 noncomputable def totalMap (n : ℕ) : TotalCell R n → PartialEquiv (E n) (limit R)
-  | .inl j => liftPartial (limitInc R 0) (limitInc_closedEmbedding R 0).isEmbedding 0 (seedMap R n j)
+  | .inl j => liftPartial (limitInc R 0) (qV R 0).isEmbedding 0 (seedMap R n j)
   | .inr j => charMap R n j
 
-theorem totalMap_seed_image (n : ℕ) (j : SeedCell R n) (A : Set (E n)) :
+theorem qe (n : ℕ) (j : SeedCell R n) (A : Set (E n)) :
     totalMap R n (.inl j) '' A = limitInc R 0 '' (seedMap R n j '' A) := by
   change (fun x => limitInc R 0 (seedMap R n j x)) '' A = _
   exact (image_image _ _ _).symm
@@ -9138,15 +9138,15 @@ noncomputable def absoluteCW (hfin : ∀ n, Finite (SeedCell R n))
     · exact charMap_continuousOn_symm R n j
   · rintro ⟨n,j | j⟩ _ ⟨m,k | k⟩ _ hne
     all_goals simp only [Function.onFun]
-    · rw [totalMap_seed_image, totalMap_seed_image]
-      apply Set.disjoint_image_of_injective (limitInc_closedEmbedding R 0).injective
+    · rw [qe, qe]
+      apply Set.disjoint_image_of_injective (qV R 0).injective
       exact Topology.CWComplex.pairwiseDisjoint' (C := (univ : Set (X R 0)))
         (show ⟨n,j⟩ ∈ univ from trivial) (show ⟨m,k⟩ ∈ univ from trivial)
         (fun h => hne (congrArg (fun q : Σ t, SeedCell R t =>
           (⟨q.1,Sum.inl q.2⟩ : Σ t, TotalCell R t)) h))
-    · rw [totalMap_seed_image]
+    · rw [qe]
       exact ((charMap_disjointBase R m k).mono_right (image_subset_range _ _)).symm
-    · rw [totalMap_seed_image]
+    · rw [qe]
       exact (charMap_disjointBase R n j).mono_right (image_subset_range _ _)
     · exact charMap_pairwiseDisjoint R
         (show ⟨n,j⟩ ∈ univ from trivial) (show ⟨m,k⟩ ∈ univ from trivial)
@@ -9159,7 +9159,7 @@ noncomputable def absoluteCW (hfin : ∀ n, Finite (SeedCell R n))
       obtain ⟨y,hy,hy'⟩ := mem_iUnion₂.mp hm'
       exact mem_iUnion₂.mpr ⟨m,hm,mem_iUnion₂.mpr
         ⟨Sum.inl y,Finset.mem_map.mpr ⟨y,hy,rfl⟩,by
-          rw [totalMap_seed_image]
+          rw [qe]
           exact mem_image_of_mem _ hy'⟩⟩
     · obtain ⟨support,h⟩ := charMap_mapsTo R n j
       refine ⟨fun m => (Finset.univ : Finset (SeedCell R m)).map Function.Embedding.inl ∪
@@ -9171,7 +9171,7 @@ noncomputable def absoluteCW (hfin : ∀ n, Finite (SeedCell R n))
         refine mem_iUnion₂.mpr ⟨Sum.inl y,Finset.mem_union_left _ (Finset.mem_map.mpr
           ⟨y,Finset.mem_univ _,rfl⟩),?_⟩
         change charMap R n j x ∈ _
-        rw [totalMap_seed_image, ← hp]
+        rw [qe, ← hp]
         exact mem_image_of_mem _ hy
       · obtain ⟨m,hm,hb⟩ := mem_iUnion₂.mp hb
         obtain ⟨y,hy,hb⟩ := mem_iUnion₂.mp hb
@@ -9184,12 +9184,12 @@ noncomputable def absoluteCW (hfin : ∀ n, Finite (SeedCell R n))
         apply Topology.CWComplex.closed' _ (subset_univ _)
         intro n j
         have hc := (h n (.inl j)).preimage inc.continuous
-        rwa [totalMap_seed_image, preimage_inter, preimage_image_eq _
-          (limitInc_closedEmbedding R 0).injective] at hc
+        rwa [qe, preimage_inter, preimage_image_eq _
+          (qV R 0).injective] at hc
       rw [← image_preimage_eq_inter_range]
-      exact (limitInc_closedEmbedding R 0).isClosedMap _ hpre
+      exact (qV R 0).isClosedMap _ hpre
     · intro i j
-      rw [← newPartial_closed_image]
+      rw [← zm]
       exact h (i+5) (.inr ⟨⟨i,rfl⟩,j⟩)
   · apply eq_univ_iff_forall.mpr
     intro p
@@ -9197,7 +9197,7 @@ noncomputable def absoluteCW (hfin : ∀ n, Finite (SeedCell R n))
         charMap R n j '' closedBall 0 1 := by rw [charMap_union]; trivial
     rcases hp with ⟨q,rfl⟩ | hp
     · obtain ⟨n,j,hj⟩ := seed_cell_cover R q
-      exact mem_iUnion₂.mpr ⟨n,Sum.inl j,by rw [totalMap_seed_image]; exact mem_image_of_mem _ hj⟩
+      exact mem_iUnion₂.mpr ⟨n,Sum.inl j,by rw [qe]; exact mem_image_of_mem _ hj⟩
     · obtain ⟨n,j,hj⟩ := mem_iUnion₂.mp hp
       exact mem_iUnion₂.mpr ⟨n,Sum.inr j,hj⟩
 
@@ -9287,7 +9287,7 @@ private noncomputable def cwHomeo {X : Type} {Y : Type u} [TopologicalSpace X] [
     exact mem_iUnion₂.mpr ⟨n,ULift.up j,by rw [h_image]; exact mem_image_of_mem _ hj⟩
 
 private noncomputable def sphereSeed : KillingTower.BasedSpace.{u} :=
-  ⟨ULift.{u} CubeCompactification, inferInstance, ULift.up ∞⟩
+  ⟨ULift.{u} qP, inferInstance, ULift.up ∞⟩
 
 private noncomputable def sphereSeedHomeo : SphereThree ≃ₜ KillingTower.X sphereSeed.{u} 0 :=
   sphereThreeOnePoint.trans Homeomorph.ulift.symm
@@ -9309,11 +9309,11 @@ private theorem sphereSeed_separates :
   exact fun h => hxy (e.injective h).symm
 
 private theorem integralDegreeThreeModel_of_injective
-    (hq : Function.Injective (fun z : ℤ => sphereGeneratorClass ^ z)) :
+    (hq : Function.Injective (fun z : ℤ => qJ ^ z)) :
     Nonempty (IntegralDegreeThreeModel.{u}) := by
   let R := sphereSeed.{u}
-  let e : CubeCompactification ≃ₜ KillingTower.X R 0 := Homeomorph.ulift.symm
-  letI : CWComplex (univ : Set CubeCompactification) := cubeCompactificationCW
+  let e : qP ≃ₜ KillingTower.X R 0 := Homeomorph.ulift.symm
+  letI : CWComplex (univ : Set qP) := cubeCompactificationCW
   letI : CWComplex (univ : Set (KillingTower.X R 0)) := cwHomeo e
   have hfin (n : ℕ) : Finite (KillingTower.SeedCell R n) := by
     change Finite (ULift.{u} (SphereCell n))
@@ -9321,7 +9321,7 @@ private theorem integralDegreeThreeModel_of_injective
   have hdim (n : ℕ) (j : KillingTower.SeedCell R n) : n < 5 := by
     change ULift.{u} (SphereCell n) at j
     rcases j.down with ⟨⟨rfl⟩⟩ | ⟨⟨rfl⟩⟩ <;> decide
-  letI : PathConnectedSpace CubeCompactification := cubeCompactificationPathConnected
+  letI : PathConnectedSpace qP := cubeCompactificationPathConnected
   have hconn : PathConnectedSpace (KillingTower.X R 0) :=
     e.surjective.pathConnectedSpace e.continuous
   let c : C(SphereThree, KillingTower.X R 0) := ⟨sphereSeedHomeo, sphereSeedHomeo.continuous⟩
@@ -9331,7 +9331,7 @@ private theorem integralDegreeThreeModel_of_injective
     letI := sphereCubePiBelowThree n hn
     exact (homeoPi_bijective sphereSeedHomeo hc n).surjective.subsingleton
   let m : Multiplicative ℤ →* HomotopyGroup.Pi 3 SphereThree sphereBase :=
-    { toFun := fun z => sphereGeneratorClass ^ z.toAdd
+    { toFun := fun z => qJ ^ z.toAdd
       map_one' := zpow_zero _
       map_mul' := fun a b => zpow_add _ a.toAdd b.toAdd }
   let E := MulEquiv.ofBijective m
@@ -9367,7 +9367,7 @@ private theorem fundamentalMap_bijective {K : Type*} [TopologicalSpace K] {k : K
     (f : C(SphereThree, K)) (hf : f sphereBase = k) (h : IsFundamentalClass k f hf) :
     Function.Bijective (homotopyPiMap 3 f hf) := by
   obtain ⟨e, he⟩ := h
-  let q := sphereGeneratorClass
+  let q := qJ
   let m := e.toMonoidHom.comp (homotopyPiMap 3 f hf)
   have hq : m q = Multiplicative.ofAdd 1 := he
   have hz (n : ℤ) : m (q^n) = Multiplicative.ofAdd n := by
@@ -9401,7 +9401,7 @@ private theorem noFiberEquiv {K : Type*} [TopologicalSpace K] (k : K)
   letI := circlePiTwo
   letI : Nontrivial (HomotopyGroup.Pi 2 (DoubleLoop sphereBase) GenLoop.const) :=
     (loopPiShift 2 2 sphereBase).symm.injective.nontrivial
-  letI := fiberFGNontrivial doubleSuspension doubleSuspension_base
+  letI := fiberFGNontrivial doubleSuspension qg
   let h := loopFiberHomeo (N := Fin 2) hf
   letI : Subsingleton (HomotopyGroup.Pi 2 (DoubleLoop k) GenLoop.const) :=
     (loopPiShift 2 2 k).injective.subsingleton
@@ -9409,7 +9409,7 @@ private theorem noFiberEquiv {K : Type*} [TopologicalSpace K] (k : K)
   letI := fiberFGSubsingleton (mapLoop (N := Fin 2) f hf) (mapLoop_const f hf) hb.1
   letI : Subsingleton (FundamentalGroup (DoubleLoop (fiberBase hf)) GenLoop.const) :=
     (fgHomeo h (loopFiberHomeo_const hf)).injective.subsingleton
-  exact noEquivOfFG (fiberBase doubleSuspension_base) GenLoop.const suspensionFiberConnected
+  exact noEquivOfFG (fiberBase qg) GenLoop.const suspensionFiberConnected
 
 theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_278462.main) := by
   intro claim

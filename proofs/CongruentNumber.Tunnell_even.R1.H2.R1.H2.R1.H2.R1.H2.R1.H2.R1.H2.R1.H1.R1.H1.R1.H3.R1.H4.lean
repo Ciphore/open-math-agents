@@ -368,7 +368,7 @@ end AlgebraNorm
 section UnitNorm
 variable [Field K] [Field L] [Algebra K L]
  
-def mapBaseUnitsToExtensionUnits
+def zt
     (K : Type u) (L : Type v) [Field K] [Field L] [Algebra K L] :
     Kˣ →* Lˣ :=
   Units.map (algebraMap K L).toMonoidHom
@@ -376,7 +376,7 @@ def mapBaseUnitsToExtensionUnits
 
 @[simp]
 lemma mapBaseUnitsToExtensionUnits_apply_coe (x : Kˣ) :
-    ((mapBaseUnitsToExtensionUnits K L x : Lˣ) : L) = algebraMap K L (x : K) :=
+    ((zt K L x : Lˣ) : L) = algebraMap K L (x : K) :=
   rfl
  
 lemma algebraNorm_mem_integers_of_mem_integers [ValuativeRel K] [ValuativeRel L]
@@ -453,10 +453,10 @@ omit [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
 lemma mapBaseUnits_normUnits_eq_prod_gal [FiniteDimensional K L] [IsGalois K L]
     (x : Lˣ) :
-    mapBaseUnitsToExtensionUnits K L (normUnits K L x) =
+    zt K L (normUnits K L x) =
       ∏ σ : L ≃ₐ[K] L, Units.mapEquiv σ.toMulEquiv x := by
   ext
-  simp [mapBaseUnitsToExtensionUnits, normUnits, Algebra.norm_eq_prod_automorphisms]
+  simp [zt, normUnits, Algebra.norm_eq_prod_automorphisms]
 end Valuation
 end IsNonarchimedeanLocalField
 end
@@ -497,7 +497,7 @@ def X0 (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
     exact (𝓂[K] ^ n : Ideal 𝒪[K]).neg_mem (Ideal.mul_mem_left _ _ ha)
  
 
-theorem mem_principalUnits_iff (K : Type u) [Field K] [ValuativeRel K]
+theorem qR (K : Type u) [Field K] [ValuativeRel K]
     (u : 𝒪[K]ˣ) (n : Nat) :
     u ∈ X0 K n ↔ ((u : 𝒪[K]) - 1) ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) :=
   Iff.rfl
@@ -509,7 +509,7 @@ theorem principalUnits_integerRingEquiv_mem (K : Type u) [Field K] [ValuativeRel
       x ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) → σ𝒪 x ∈ (𝓂[K] ^ n : Ideal 𝒪[K]))
     (u : 𝒪[K]ˣ) (hu : u ∈ X0 K n) :
     Units.mapEquiv σ𝒪.toMulEquiv u ∈ X0 K n := by
-  rw [mem_principalUnits_iff] at hu ⊢
+  rw [qR] at hu ⊢
   have hmem : σ𝒪 ((u : 𝒪[K]) - 1) ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) :=
     hpow ((u : 𝒪[K]) - 1) hu
   simpa using hmem
@@ -519,7 +519,7 @@ theorem principalUnits_integerRingEquiv_mem (K : Type u) [Field K] [ValuativeRel
   ext u
   simp [X0]
  
-theorem principalUnits_antitone (K : Type u) [Field K] [ValuativeRel K]
+theorem zK (K : Type u) [Field K] [ValuativeRel K]
     {m n : Nat} (h : m ≤ n) :
     X0 K n ≤ X0 K m := by
   intro u hu
@@ -527,16 +527,16 @@ theorem principalUnits_antitone (K : Type u) [Field K] [ValuativeRel K]
  
 theorem principalUnits_succ_le (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
     X0 K (n + 1) ≤ X0 K n :=
-  principalUnits_antitone K (Nat.le_succ n)
+  zK K (Nat.le_succ n)
  
-def IntegerUnitsPrincipalQuot (K : Type u) [Field K] [ValuativeRel K]
+def zh (K : Type u) [Field K] [ValuativeRel K]
     (n : Nat) : Type u :=
   𝒪[K]ˣ ⧸ X0 K n
  
 
 instance integerUnitsPrincipalQuotCommGroup
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    CommGroup (IntegerUnitsPrincipalQuot K n) := by
+    CommGroup (zh                        K n) := by
   change CommGroup (𝒪[K]ˣ ⧸ X0 K n)
   infer_instance
  
@@ -544,12 +544,12 @@ instance integerUnitsPrincipalQuotCommGroup
 
 def integerUnitsPrincipalQuotConcreteEquiv
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    IntegerUnitsPrincipalQuot K n ≃* (𝒪[K]ˣ ⧸ X0 K n) := by
+    zh                        K n ≃* (𝒪[K]ˣ ⧸ X0 K n) := by
   change (𝒪[K]ˣ ⧸ X0 K n) ≃* (𝒪[K]ˣ ⧸ X0 K n)
   exact MulEquiv.refl _
  
 def X58 (K : Type u) [Field K] [ValuativeRel K]
-    (n : Nat) : 𝒪[K]ˣ →* IntegerUnitsPrincipalQuot K n := by
+    (n : Nat) : 𝒪[K]ˣ →* zh                        K n := by
   change 𝒪[K]ˣ →* (𝒪[K]ˣ ⧸ X0 K n)
   exact QuotientGroup.mk' (X0 K n)
  
@@ -584,7 +584,7 @@ theorem integerUnitsPrincipalQuotMk_eq_iff_div_mem
 def integerUnitsPrincipalQuotLift
     {K : Type u} {M : Type*} [Field K] [ValuativeRel K] [Group M]
     (n : Nat) (f : 𝒪[K]ˣ →* M) (h : X0 K n ≤ f.ker) :
-    IntegerUnitsPrincipalQuot K n →* M := by
+    zh                        K n →* M := by
   change (𝒪[K]ˣ ⧸ X0 K n) →* M
   exact QuotientGroup.lift (X0 K n) f h
  
@@ -609,14 +609,14 @@ universe u
 open scoped ValuativeRel
 open Filter
  
-def PrincipalUnitsSuccQuot (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
+def qC (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
     Type u :=
   X0 K n ⧸ (X0 K (n + 1)).subgroupOf (X0 K n)
  
 
 instance principalUnitsSuccQuotCommGroup
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    CommGroup (PrincipalUnitsSuccQuot K n) := by
+    CommGroup (qC                     K n) := by
   change CommGroup
     (X0 K n ⧸
       (X0 K (n + 1)).subgroupOf (X0 K n))
@@ -624,7 +624,7 @@ instance principalUnitsSuccQuotCommGroup
  
 def X53
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    PrincipalUnitsSuccQuot K n ≃*
+    qC K n ≃*
       (X0 K n ⧸
         (X0 K (n + 1)).subgroupOf (X0 K n)) := by
   change
@@ -635,19 +635,19 @@ def X53
   exact MulEquiv.refl _
  
 def X13 (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    X0 K n →* PrincipalUnitsSuccQuot K n := by
+    X0 K n →* qC                     K n := by
   change X0 K n →*
     (X0 K n ⧸
       (X0 K (n + 1)).subgroupOf (X0 K n))
   exact QuotientGroup.mk'
     ((X0 K (n + 1)).subgroupOf (X0 K n))
  
-def principalUnitsSuccQuotLift
+def zb
     {K : Type u} {M : Type*} [Field K] [ValuativeRel K] [Group M]
     (n : Nat) (f : X0 K n →* M)
     (h : (X0 K (n + 1)).subgroupOf
       (X0 K n) ≤ f.ker) :
-    PrincipalUnitsSuccQuot K n →* M := by
+    qC                     K n →* M := by
   change
     (X0 K n ⧸
       (X0 K (n + 1)).subgroupOf (X0 K n)) →* M
@@ -661,14 +661,14 @@ theorem principalUnitsSuccQuotLift_mk
     (n : Nat) (f : X0 K n →* M)
     (h : (X0 K (n + 1)).subgroupOf
       (X0 K n) ≤ f.ker) (x : X0 K n) :
-    principalUnitsSuccQuotLift n f h
+    zb n f h
         (X13 K n x) = f x :=
   rfl
  
-protected theorem PrincipalUnitsSuccQuot.inductionOn
+protected theorem qC.inductionOn
     {K : Type u} [Field K] [ValuativeRel K] (n : Nat)
-    {motive : PrincipalUnitsSuccQuot K n → Prop}
-    (q : PrincipalUnitsSuccQuot K n)
+    {motive : qC K n → Prop}
+    (q : qC K n)
     (h : ∀ x : X0 K n,
       motive (X13 K n x)) :
     motive q := by
@@ -710,7 +710,7 @@ theorem principalUnits_eq_one_of_mem_all
       ((u : 𝒪[K]) - 1) = 0 :=
     eq_zero_of_mem_all_maximalIdeal_pow K ((u : 𝒪[K]) - 1) (by
       intro n
-      exact (mem_principalUnits_iff K u n).1 (hu n))
+      exact (qR K u n).1 (hu n))
   exact sub_eq_zero.mp hsub
  
 
@@ -722,7 +722,7 @@ theorem principalUnits_eq_one_of_mem_add_all
   refine principalUnits_eq_one_of_mem_all K u ?_
   intro m
   by_cases hm : m ≤ n
-  · exact principalUnits_antitone K hm (hu 0)
+  · exact zK K hm (hu 0)
   · have hnm : n ≤ m := Nat.le_of_not_ge hm
     obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hnm
     exact hu d
@@ -827,7 +827,7 @@ theorem eventually_div_mem_principalUnits_of_tendsto_units
     ∀ᶠ d in atTop, f d / x ∈ X0 K n := by
   have hsub := eventually_sub_mem_maximalIdeal_pow_of_tendsto K n hf
   filter_upwards [hsub] with d hd
-  rw [mem_principalUnits_iff]
+  rw [qR]
   change (((f d / x : 𝒪[K]ˣ) : 𝒪[K]) - 1) ∈ (𝓂[K] ^ n : Ideal 𝒪[K])
   rw [show (((f d / x : 𝒪[K]ˣ) : 𝒪[K]) - 1) =
       (((f d : 𝒪[K]ˣ) : 𝒪[K]) - ((x : 𝒪[K]ˣ) : 𝒪[K])) * ↑(x⁻¹) by
@@ -857,7 +857,7 @@ theorem principalUnitsCorrectionProduct_zero
   rfl
  
 @[simp]
-theorem principalUnitsCorrectionProduct_succ
+theorem zw
     (K : Type u) [Field K] [ValuativeRel K] (n d : Nat)
     (z : ∀ d : Nat, X0 K (n + d)) :
     X7 K n z (d + 1) =
@@ -873,9 +873,9 @@ theorem principalUnitsCorrectionProduct_mem
   | zero =>
       simp [X7]
   | succ d ih =>
-      rw [principalUnitsCorrectionProduct_succ]
+      rw [zw]
       exact (X0 K n).mul_mem ih
-        (principalUnits_antitone K (Nat.le_add_right n d) (z d).2)
+        (zK K (Nat.le_add_right n d) (z d).2)
  
 
 
@@ -898,7 +898,7 @@ theorem principalUnitsCorrectionProduct_div_mem
       rw [hprod]
       have hz :
           (z (m + d) : 𝒪[K]ˣ) ∈ X0 K (n + m) := by
-        exact principalUnits_antitone K
+        exact zK K
           (Nat.add_le_add_left (Nat.le_add_right m d) n) (z (m + d)).2
       have hEq :
           X7 K n z (m + d) *
@@ -918,7 +918,7 @@ theorem principalUnitsCorrectionProduct_div_sub_one_mem
     ((X7 K n z (m + d) /
           X7 K n z m : 𝒪[K]ˣ) : 𝒪[K]) - 1 ∈
       (𝓂[K] ^ (n + m) : Ideal 𝒪[K]) := by
-  exact (mem_principalUnits_iff K
+  exact (qR K
     (X7 K n z (m + d) /
       X7 K n z m) (n + m)).1
     (principalUnitsCorrectionProduct_div_mem K n m d z)
@@ -939,7 +939,7 @@ lemma unit_sub_eq_mul_div_sub_one
       ring
  
 
-theorem principalUnitsCorrectionProduct_sub_mem
+theorem zk
     (K : Type u) [Field K] [ValuativeRel K] (n m d : Nat)
     (z : ∀ d : Nat, X0 K (n + d)) :
     ((X7 K n z (m + d) : 𝒪[K]ˣ) : 𝒪[K]) -
@@ -964,7 +964,7 @@ theorem principalUnitsCorrectionProduct_sub_mem_of_le
   by_cases hji : j ≤ i
   · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hji
     exact Ideal.pow_le_pow_right (Nat.add_le_add_left hj n)
-      (principalUnitsCorrectionProduct_sub_mem K n j d z)
+      (zk K n j d z)
   · have hij : i ≤ j := Nat.le_of_not_ge hji
     obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hij
     have hdiff :
@@ -972,7 +972,7 @@ theorem principalUnitsCorrectionProduct_sub_mem_of_le
             ((X7 K n z i : 𝒪[K]ˣ) : 𝒪[K]) ∈
           (𝓂[K] ^ (n + N) : Ideal 𝒪[K]) := by
       exact Ideal.pow_le_pow_right (Nat.add_le_add_left hi n)
-        (principalUnitsCorrectionProduct_sub_mem K n i d z)
+        (zk K n i d z)
     have hEq :
         ((X7 K n z i : 𝒪[K]ˣ) : 𝒪[K]) -
             ((X7 K n z (i + d) : 𝒪[K]ˣ) : 𝒪[K]) =
@@ -1030,7 +1030,7 @@ theorem principalUnitsCorrectionProduct_limit_sub_one_mem
     (b := (atTop : Filter Nat)) (x := x - 1) ?_ ?_
   · exact hx.sub tendsto_const_nhds
   · exact Eventually.of_forall fun d =>
-      (mem_principalUnits_iff K (X7 K n z d) n).1
+      (qR K (X7 K n z d) n).1
         (principalUnitsCorrectionProduct_mem K n z d)
  
 
@@ -1056,7 +1056,7 @@ theorem principalUnitsSuccQuotConcreteEquiv_mk
       QuotientGroup.mk u :=
   rfl
  
-def principalUnitsSuccIncl (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
+def zy (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
     X0 K (n + 1) →* X0 K n where
   toFun u := ⟨u.1, principalUnits_succ_le K n u.2⟩
   map_one' := rfl
@@ -1067,7 +1067,7 @@ def principalUnitsSuccIncl (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
 
 theorem principalUnitsSuccIncl_range
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    MonoidHom.range (principalUnitsSuccIncl K n) =
+    MonoidHom.range (zy K n) =
       (X0 K (n + 1)).subgroupOf (X0 K n) := by
   ext u
   constructor
@@ -1089,7 +1089,7 @@ theorem principalUnitsSuccQuotMk_ker (K : Type u) [Field K] [ValuativeRel K] (n 
   QuotientGroup.ker_mk'
     (N := (X0 K (n + 1)).subgroupOf (X0 K n))
  
-theorem principalUnitsSuccQuotMk_eq_one_iff
+theorem qk
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
     (u : X0 K n) :
     X13 K n u = 1 ↔
@@ -1107,7 +1107,7 @@ theorem principalUnitsSuccQuotMk_eq_one_iff
         (N := (X0 K (n + 1)).subgroupOf (X0 K n)) u).mpr h
  
 
-theorem principalUnitsSuccQuotMk_eq_iff_div_mem
+theorem qq
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
     (u v : X0 K n) :
     X13 K n u = X13 K n v ↔
@@ -1124,14 +1124,14 @@ theorem principalUnitsSuccQuotMk_eq_iff_div_mem
  
 theorem principalUnitsSuccIncl_exact
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
-    MonoidHom.range (principalUnitsSuccIncl K n) =
+    MonoidHom.range (zy K n) =
       MonoidHom.ker (X13 K n) := by
   rw [principalUnitsSuccIncl_range, principalUnitsSuccQuotMk_ker]
  
 theorem principalUnitsSuccIncl_mem_ker
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
     (u : X0 K (n + 1)) :
-    principalUnitsSuccIncl K n u ∈ MonoidHom.ker (X13 K n) := by
+    zy                     K n u ∈ MonoidHom.ker (X13 K n) := by
   rw [← principalUnitsSuccIncl_exact K n]
   exact ⟨u, rfl⟩
  
@@ -1139,17 +1139,17 @@ theorem principalUnitsSuccIncl_mem_ker
 theorem principalUnitsSuccQuotMk_comp_incl_apply
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
     (u : X0 K (n + 1)) :
-    X13 K n (principalUnitsSuccIncl K n u) = 1 := by
+    X13 K n (zy                     K n u) = 1 := by
   exact principalUnitsSuccIncl_mem_ker K n u
  
 
-theorem mem_principalUnits_succ_subgroupOf_iff
+theorem qe
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
     (u : X0 K n) :
     u ∈ (X0 K (n + 1)).subgroupOf (X0 K n) ↔
       (((u : 𝒪[K]ˣ) : 𝒪[K]) - 1) ∈
         (𝓂[K] ^ (n + 1) : Ideal 𝒪[K]) := by
-  rw [Subgroup.mem_subgroupOf, mem_principalUnits_iff]
+  rw [Subgroup.mem_subgroupOf, qR]
  
 abbrev maximalIdealPowSuccSubmodule
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) :
@@ -1261,7 +1261,7 @@ def maximalIdealPowSuccQuotLift
     ((Submodule.Quotient.eq (maximalIdealPowSuccSubmodule K n)).1 hq)
  
 @[simp]
-theorem maximalIdealPowSuccQuotLift_mk
+theorem ql
     {K : Type u} {P : Sort*} [Field K] [ValuativeRel K] (n : Nat)
     (f : ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) → P)
     (h : ∀ a b, a - b ∈ maximalIdealPowSuccSubmodule K n →
@@ -1295,7 +1295,7 @@ theorem maximalIdealPowSuccQuotLinearLift_mk
   rfl
  
 
-theorem mem_maximalIdealPowSuccSubmodule_iff
+theorem qh
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat)
     (a : ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u)) :
     a ∈ maximalIdealPowSuccSubmodule K n ↔
@@ -1327,7 +1327,7 @@ theorem maximalIdealPowSuccQuotMk_eq_iff
     Submodule.Quotient.mk b ↔ _
   exact Submodule.Quotient.eq (maximalIdealPowSuccSubmodule K n)
  
-theorem isUnit_one_add_of_mem_maximalIdeal_pow
+theorem zn
     (K : Type u) [Field K] [ValuativeRel K] {n : Nat} (hn : 1 ≤ n)
     (a : 𝒪[K]) (ha : a ∈ (𝓂[K] ^ n : Ideal 𝒪[K])) : IsUnit (1 + a) := by
   have ha1 : a ∈ (𝓂[K] : Ideal 𝒪[K]) := by
@@ -1344,21 +1344,21 @@ theorem isUnit_one_add_of_mem_maximalIdeal_pow
 noncomputable def X8
     (K : Type u) [Field K] [ValuativeRel K] {n : Nat} (hn : 1 ≤ n)
     (a : 𝒪[K]) (ha : a ∈ (𝓂[K] ^ n : Ideal 𝒪[K])) : 𝒪[K]ˣ :=
-  (isUnit_one_add_of_mem_maximalIdeal_pow K hn a ha).unit
+  (zn K hn a ha).unit
  
 @[simp]
-theorem principalUnitOneAddOfMemPow_val
+theorem qH
     (K : Type u) [Field K] [ValuativeRel K] {n : Nat} (hn : 1 ≤ n)
     (a : 𝒪[K]) (ha : a ∈ (𝓂[K] ^ n : Ideal 𝒪[K])) :
     ((X8 K hn a ha : 𝒪[K]ˣ) : 𝒪[K]) = 1 + a :=
-  IsUnit.unit_spec (isUnit_one_add_of_mem_maximalIdeal_pow K hn a ha)
+  IsUnit.unit_spec (zn K hn a ha)
  
 noncomputable def X16
     (K : Type u) [Field K] [ValuativeRel K] {n : Nat} (hn : 1 ≤ n)
     (a : 𝒪[K]) (ha : a ∈ (𝓂[K] ^ n : Ideal 𝒪[K])) : X0 K n :=
   ⟨X8 K hn a ha, by
-    rw [mem_principalUnits_iff]
-    simp [principalUnitOneAddOfMemPow_val, ha]
+    rw [qR]
+    simp [qH, ha]
   ⟩
  
 @[simp]
@@ -1384,19 +1384,19 @@ theorem exists_tendsto_principalUnitsCorrectionProduct_principalUnit
   refine ⟨u, ?_⟩
   have huval : (((u : X0 K n) : 𝒪[K]ˣ) : 𝒪[K]) = x := by
     change ((X8 K hn (x - 1) hmem : 𝒪[K]ˣ) : 𝒪[K]) = x
-    rw [principalUnitOneAddOfMemPow_val]
+    rw [qH]
     ring
   simpa [huval] using hx
  
 noncomputable def X22
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n) :
-    (𝓂[K] ^ n : Ideal 𝒪[K]) → PrincipalUnitsSuccQuot K n :=
+    (𝓂[K] ^ n : Ideal 𝒪[K]) → qC K n :=
   fun a =>
     X13 K n
       (X16 K hn a.1 a.2)
  
 @[simp]
-theorem principalUnitsSuccQuotOfIdealPow_apply
+theorem qL
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n)
     (a : (𝓂[K] ^ n : Ideal 𝒪[K])) :
     X22 K n hn a =
@@ -1412,9 +1412,9 @@ theorem principalUnitsSuccQuotMk_eq_oneAdd_of_sub_one_sub_mem_succ
       (𝓂[K] ^ (n + 1) : Ideal 𝒪[K])) :
     X13 K n u =
       X22 K n hn a := by
-  rw [principalUnitsSuccQuotOfIdealPow_apply]
-  apply (principalUnitsSuccQuotMk_eq_iff_div_mem K n _ _).2
-  rw [mem_principalUnits_succ_subgroupOf_iff]
+  rw [qL]
+  apply (qq K n _ _).2
+  rw [qe]
   change ((((u : 𝒪[K]ˣ) /
         X8 K hn (a : 𝒪[K]) a.2 : 𝒪[K]ˣ) : 𝒪[K]) - 1) ∈
     (𝓂[K] ^ (n + 1) : Ideal 𝒪[K])
@@ -1437,18 +1437,18 @@ theorem principalUnitsSuccQuotMk_eq_oneAdd_of_sub_one_sub_mem_succ
         rw [hunit]
       _ = (((u : 𝒪[K]ˣ) : 𝒪[K]) - 1 - (a : 𝒪[K])) *
           ↑(X8 K hn (a : 𝒪[K]) a.2)⁻¹ := by
-        rw [principalUnitOneAddOfMemPow_val K hn (a : 𝒪[K]) a.2]
+        rw [qH K hn (a : 𝒪[K]) a.2]
         ring]
   exact (𝓂[K] ^ (n + 1) : Ideal 𝒪[K]).mul_mem_right _ h
  
-theorem principalUnitsSuccQuotOfIdealPow_eq_one_of_mem_succ
+theorem zL
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n)
     (a : (𝓂[K] ^ n : Ideal 𝒪[K]))
     (ha : (a : 𝒪[K]) ∈ (𝓂[K] ^ (n + 1) : Ideal 𝒪[K])) :
     X22 K n hn a = 1 := by
-  apply (principalUnitsSuccQuotMk_eq_one_iff K n _).2
-  rw [mem_principalUnits_succ_subgroupOf_iff]
-  simp [X16, principalUnitOneAddOfMemPow_val, ha]
+  apply (qk K n _).2
+  rw [qe]
+  simp [X16, qH, ha]
  
 theorem principalUnitsSuccQuotOfIdealPow_eq_of_sub_mem_succ
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n)
@@ -1456,8 +1456,8 @@ theorem principalUnitsSuccQuotOfIdealPow_eq_of_sub_mem_succ
     (hab : ((a : 𝒪[K]) - (b : 𝒪[K])) ∈ (𝓂[K] ^ (n + 1) : Ideal 𝒪[K])) :
     X22 K n hn a =
       X22 K n hn b := by
-  apply (principalUnitsSuccQuotMk_eq_iff_div_mem K n _ _).2
-  rw [mem_principalUnits_succ_subgroupOf_iff]
+  apply (qq K n _ _).2
+  rw [qe]
   change (((X8 K hn (a : 𝒪[K]) a.2 /
             X8 K hn (b : 𝒪[K]) b.2 : 𝒪[K]ˣ) : 𝒪[K]) - 1) ∈
     (𝓂[K] ^ (n + 1) : Ideal 𝒪[K])
@@ -1466,11 +1466,11 @@ theorem principalUnitsSuccQuotOfIdealPow_eq_of_sub_mem_succ
       ((a : 𝒪[K]) - (b : 𝒪[K])) *
         ↑(X8 K hn (b : 𝒪[K]) b.2)⁻¹ by
     simp only [div_eq_mul_inv, Units.val_mul]
-    rw [principalUnitOneAddOfMemPow_val K hn (a : 𝒪[K]) a.2]
+    rw [qH K hn (a : 𝒪[K]) a.2]
     have hbval :
         ((X8 K hn (b : 𝒪[K]) b.2 : 𝒪[K]ˣ) : 𝒪[K]) =
           1 + (b : 𝒪[K]) :=
-      principalUnitOneAddOfMemPow_val K hn (b : 𝒪[K]) b.2
+      qH K hn (b : 𝒪[K]) b.2
     have hbinv :
         ((X8 K hn (b : 𝒪[K]) b.2 : 𝒪[K]ˣ) : 𝒪[K]) *
           ↑(X8 K hn (b : 𝒪[K]) b.2)⁻¹ = 1 := by
@@ -1488,17 +1488,17 @@ theorem principalUnitsSuccQuotOfIdealPow_eq_of_sub_mem_succ
  
 noncomputable def X3
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n) :
-    MaximalIdealPowSuccQuot K n → PrincipalUnitsSuccQuot K n :=
+    MaximalIdealPowSuccQuot K n → qC K n :=
   maximalIdealPowSuccQuotLift n
     (X22 K n hn)
     (fun a b hab =>
       principalUnitsSuccQuotOfIdealPow_eq_of_sub_mem_succ K n hn a b (by
         simpa using
-          (mem_maximalIdealPowSuccSubmodule_iff K n (a - b)).1 hab))
+          (qh K n (a - b)).1 hab))
  
 
 @[simp]
-theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk
+theorem qF
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n)
     (a : (𝓂[K] ^ n : Ideal 𝒪[K])) :
     X3 K n hn
@@ -1590,26 +1590,26 @@ theorem finset_prod_one_add_sub_one_sub_sum_mem_maximalIdeal_pow_succ
     exact (𝓂[K] ^ (n + 1) : Ideal 𝒪[K]).add_mem hind hmul
  
 @[simp]
-theorem principalUnitsSuccQuotOfIdealPow_zero
+theorem zp
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n) :
     X22 K n hn (0 : (𝓂[K] ^ n : Ideal 𝒪[K])) = 1 := by
-  apply principalUnitsSuccQuotOfIdealPow_eq_one_of_mem_succ
+  apply zL
   simp
  
 
-theorem principalUnitsSuccQuotOfIdealPow_add
+theorem zv
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n)
     (a b : (𝓂[K] ^ n : Ideal 𝒪[K])) :
     X22 K n hn (a + b) =
       X22 K n hn a *
         X22 K n hn b := by
-  rw [principalUnitsSuccQuotOfIdealPow_apply,
-    principalUnitsSuccQuotOfIdealPow_apply,
-    principalUnitsSuccQuotOfIdealPow_apply,
+  rw [qL,
+    qL,
+    qL,
     ← (X13 K n).map_mul]
   symm
-  apply (principalUnitsSuccQuotMk_eq_iff_div_mem K n _ _).2
-  rw [mem_principalUnits_succ_subgroupOf_iff]
+  apply (qq K n _ _).2
+  rw [qe]
   change ((((X8 K hn (a : 𝒪[K]) a.2 *
               X8 K hn (b : 𝒪[K]) b.2 : 𝒪[K]ˣ) /
             X8 K hn
@@ -1625,14 +1625,14 @@ theorem principalUnitsSuccQuotOfIdealPow_add
         ↑(X8 K hn
           ((a + b : (𝓂[K] ^ n : Ideal 𝒪[K])) : 𝒪[K]) (a + b).2)⁻¹ by
     simp only [div_eq_mul_inv, Units.val_mul]
-    rw [principalUnitOneAddOfMemPow_val K hn (a : 𝒪[K]) a.2,
-      principalUnitOneAddOfMemPow_val K hn (b : 𝒪[K]) b.2]
+    rw [qH K hn (a : 𝒪[K]) a.2,
+      qH K hn (b : 𝒪[K]) b.2]
     have habval :
         ((X8 K hn
             ((a + b : (𝓂[K] ^ n : Ideal 𝒪[K])) : 𝒪[K]) (a + b).2 : 𝒪[K]ˣ) :
             𝒪[K]) =
           1 + (a : 𝒪[K]) + (b : 𝒪[K]) := by
-      rw [principalUnitOneAddOfMemPow_val K hn
+      rw [qH K hn
         ((a + b : (𝓂[K] ^ n : Ideal 𝒪[K])) : 𝒪[K]) (a + b).2]
       change 1 + ((a : 𝒪[K]) + (b : 𝒪[K])) = 1 + (a : 𝒪[K]) + (b : 𝒪[K])
       ring
@@ -1671,8 +1671,8 @@ theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_map_zero
   rw [← map_zero (maximalIdealPowSuccQuotMk K n)]
   change X3 K n hn
       (maximalIdealPowSuccQuotMk K n (0 : (𝓂[K] ^ n : Ideal 𝒪[K]))) = 1
-  rw [principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk]
-  exact principalUnitsSuccQuotOfIdealPow_zero K n hn
+  rw [qF]
+  exact zp K n hn
  
 theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_map_add
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n)
@@ -1707,15 +1707,15 @@ theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_map_add
         (maximalIdealPowSuccQuotMk K n a) *
       X3 K n hn
         (maximalIdealPowSuccQuotMk K n b)
-    rw [principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk,
-      principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk,
-      principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk]
-    exact principalUnitsSuccQuotOfIdealPow_add K n hn a b
+    rw [qF,
+      qF,
+      qF]
+    exact zv K n hn a b
   exact hleft.trans hrep
  
 noncomputable def X19
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n) :
-    MaximalIdealPowSuccQuot K n →+ Additive (PrincipalUnitsSuccQuot K n) where
+    MaximalIdealPowSuccQuot K n →+ Additive (qC K n) where
   toFun x := Additive.ofMul (X3 K n hn x)
   map_zero' := by
     change Additive.ofMul (X3 K n hn 0) = 0
@@ -1742,12 +1742,12 @@ theorem principalUnitsSuccQuotOfIdealPow_eq_one_iff
       (a : 𝒪[K]) ∈ (𝓂[K] ^ (n + 1) : Ideal 𝒪[K]) := by
   constructor
   · intro h
-    have hmem := (principalUnitsSuccQuotMk_eq_one_iff K n _).1 h
-    rw [mem_principalUnits_succ_subgroupOf_iff] at hmem
+    have hmem := (qk K n _).1 h
+    rw [qe] at hmem
     simpa [X22, X16,
-      principalUnitOneAddOfMemPow_val] using hmem
+      qH] using hmem
   · intro ha
-    exact principalUnitsSuccQuotOfIdealPow_eq_one_of_mem_succ K n hn a ha
+    exact zL K n hn a ha
  
 
 theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_eq_one_iff
@@ -1763,7 +1763,7 @@ theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_eq_one_iff
   change X3 K n hn
       (maximalIdealPowSuccQuotMk K n a) = 1 ↔
     (maximalIdealPowSuccQuotMk K n a : MaximalIdealPowSuccQuot K n) = 0
-  rw [principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk,
+  rw [qF,
     maximalIdealPowSuccQuotMk_eq_zero_iff]
   exact principalUnitsSuccQuotOfIdealPow_eq_one_iff K n hn a
  
@@ -1775,17 +1775,17 @@ theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_surjective
   let a0 : 𝒪[K] := ((u : 𝒪[K]ˣ) : 𝒪[K]) - 1
   have ha0 : a0 ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) := by
     dsimp [a0]
-    exact (mem_principalUnits_iff K (u : 𝒪[K]ˣ) n).1 u.2
+    exact (qR K (u : 𝒪[K]ˣ) n).1 u.2
   let a : (𝓂[K] ^ n : Ideal 𝒪[K]) := ⟨a0, ha0⟩
   refine ⟨maximalIdealPowSuccQuotMk K n a, ?_⟩
-  rw [principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk,
-    principalUnitsSuccQuotOfIdealPow_apply]
+  rw [qF,
+    qL]
   congr 1
   dsimp [a]
   apply Subtype.ext
   rw [principalUnitOneAddOfMemPowSubgroup_val]
   apply Units.ext
-  rw [principalUnitOneAddOfMemPow_val]
+  rw [qH]
   dsimp [a0]
   ring
  
@@ -1809,7 +1809,7 @@ theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd_injective
     rw [map_sub, hxy, sub_self]
   have hmul : X3 K n hn (x - y) = 1 := by
     change Additive.ofMul (X3 K n hn (x - y)) =
-      Additive.ofMul (1 : PrincipalUnitsSuccQuot K n) at hzero
+      Additive.ofMul (1 : qC K n) at hzero
     exact Additive.ofMul.injective hzero
   have hxmy : x - y = 0 :=
     (principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_eq_one_iff K n hn (x - y)).1 hmul
@@ -1817,7 +1817,7 @@ theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd_injective
  
 noncomputable def X17
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n) :
-    MaximalIdealPowSuccQuot K n ≃+ Additive (PrincipalUnitsSuccQuot K n) :=
+    MaximalIdealPowSuccQuot K n ≃+ Additive (qC K n) :=
   AddEquiv.ofBijective (X19 K n hn)
     ⟨principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd_injective K n hn,
       principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd_surjective K n hn⟩
@@ -1836,7 +1836,7 @@ theorem maximalIdealPowSuccQuotAddEquivPrincipalUnitsSuccQuot_apply
 noncomputable def maximalIdealPowSuccQuotMulEquivPrincipalUnitsSuccQuot
     (K : Type u) [Field K] [ValuativeRel K] (n : Nat) (hn : 1 ≤ n) :
     Multiplicative (MaximalIdealPowSuccQuot K n) ≃*
-      PrincipalUnitsSuccQuot K n where
+      qC K n where
   toFun x :=
     Additive.toMul
       (X17 K n hn
@@ -1925,14 +1925,14 @@ theorem integerRingEquiv_map_maximalIdeal
       simpa using hy
     exact (integerRingEquiv_mem_maximalIdeal K e (e.symm y)).1 hy'
  
-theorem integerRingEquiv_map_maximalIdeal_pow
+theorem zq
     (K : Type u) [Field K] [ValuativeRel K]
     (e : 𝒪[K] ≃+* 𝒪[K]) (n : Nat) :
     Ideal.map e.toRingHom (𝓂[K] ^ n : Ideal 𝒪[K]) =
       (𝓂[K] ^ n : Ideal 𝒪[K]) := by
   rw [Ideal.map_pow, integerRingEquiv_map_maximalIdeal]
  
-theorem integerRingEquiv_mem_maximalIdeal_pow
+theorem qP
     (K : Type u) [Field K] [ValuativeRel K]
     (e : 𝒪[K] ≃+* 𝒪[K]) (n : Nat) (x : 𝒪[K]) :
     e x ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) ↔ x ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) := by
@@ -1941,12 +1941,12 @@ theorem integerRingEquiv_mem_maximalIdeal_pow
     have hxmap :
         e.symm (e x) ∈ Ideal.map e.symm.toRingHom (𝓂[K] ^ n : Ideal 𝒪[K]) :=
       Ideal.mem_map_of_mem e.symm.toRingHom hx
-    rw [integerRingEquiv_map_maximalIdeal_pow K e.symm n] at hxmap
+    rw [zq K e.symm n] at hxmap
     simpa using hxmap
   · intro hx
     have hxmap : e x ∈ Ideal.map e.toRingHom (𝓂[K] ^ n : Ideal 𝒪[K]) :=
       Ideal.mem_map_of_mem e.toRingHom hx
-    rw [integerRingEquiv_map_maximalIdeal_pow K e n] at hxmap
+    rw [zq K e n] at hxmap
     exact hxmap
  
 def X42
@@ -1954,9 +1954,9 @@ def X42
     (n : Nat) (e : 𝒪[K] ≃+* 𝒪[K]) :
     ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) ≃+
       ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) where
-  toFun a := ⟨e (a : 𝒪[K]), (integerRingEquiv_mem_maximalIdeal_pow K e n a).2 a.2⟩
+  toFun a := ⟨e (a : 𝒪[K]), (qP K e n a).2 a.2⟩
   invFun a :=
-    ⟨e.symm (a : 𝒪[K]), (integerRingEquiv_mem_maximalIdeal_pow K e.symm n a).2 a.2⟩
+    ⟨e.symm (a : 𝒪[K]), (qP K e.symm n a).2 a.2⟩
   left_inv := by
     intro a
     ext
@@ -1969,7 +1969,7 @@ def X42
     intro a b
     ext
     simp
-private theorem maximalIdealPowSuccQuotMapOfIntegerRingEquiv_respects
+private theorem zE
     (K : Type u) [Field K] [ValuativeRel K]
     (n : Nat) (e : 𝒪[K] ≃+* 𝒪[K])
     (a b : ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u))
@@ -1979,13 +1979,13 @@ private theorem maximalIdealPowSuccQuotMapOfIntegerRingEquiv_respects
       maximalIdealPowSuccQuotMk K n
         (X42 K n e b) := by
   apply (maximalIdealPowSuccQuotMk_eq_iff K n _ _).2
-  rw [mem_maximalIdealPowSuccSubmodule_iff]
+  rw [qh]
   change e (a : 𝒪[K]) - e (b : 𝒪[K]) ∈
     (𝓂[K] ^ (n + 1) : Ideal 𝒪[K])
   rw [← map_sub]
-  exact (integerRingEquiv_mem_maximalIdeal_pow K e (n + 1)
+  exact (qP K e (n + 1)
     ((a - b : (𝓂[K] ^ n : Ideal 𝒪[K])) : 𝒪[K])).2
-      ((mem_maximalIdealPowSuccSubmodule_iff K n (a - b)).1 hab)
+      ((qh K n (a - b)).1 hab)
  
 def X38
     (K : Type u) [Field K] [ValuativeRel K]
@@ -1995,7 +1995,7 @@ def X38
     maximalIdealPowSuccQuotLift n
       (fun a => maximalIdealPowSuccQuotMk K n
         (X42 K n e a))
-      (maximalIdealPowSuccQuotMapOfIntegerRingEquiv_respects K n e)
+      (zE K n e)
   refine
     { toFun := f
       map_zero' := ?_
@@ -2003,7 +2003,7 @@ def X38
   · change f 0 = 0
     rw [← map_zero (maximalIdealPowSuccQuotMk K n)]
     dsimp only [f]
-    rw [maximalIdealPowSuccQuotLift_mk, map_zero, map_zero]
+    rw [ql, map_zero, map_zero]
   · intro x y
     change f (x + y) = f x + f y
     refine MaximalIdealPowSuccQuot.inductionOn₂ n
@@ -2011,12 +2011,12 @@ def X38
     intro a b
     rw [← map_add (maximalIdealPowSuccQuotMk K n)]
     dsimp only [f]
-    rw [maximalIdealPowSuccQuotLift_mk,
-      maximalIdealPowSuccQuotLift_mk,
-      maximalIdealPowSuccQuotLift_mk, map_add, map_add]
+    rw [ql,
+      ql,
+      ql, map_add, map_add]
  
 
-theorem maximalIdealPowSuccQuotMapOfIntegerRingEquiv_mk
+theorem qZ
     (K : Type u) [Field K] [ValuativeRel K]
     (n : Nat) (e : 𝒪[K] ≃+* 𝒪[K])
     (a : ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u)) :
@@ -2027,11 +2027,11 @@ theorem maximalIdealPowSuccQuotMapOfIntegerRingEquiv_mk
   change maximalIdealPowSuccQuotLift n
       (fun b => maximalIdealPowSuccQuotMk K n
         (X42 K n e b))
-      (maximalIdealPowSuccQuotMapOfIntegerRingEquiv_respects K n e)
+      (zE K n e)
       (maximalIdealPowSuccQuotMk K n a) =
     maximalIdealPowSuccQuotMk K n
       (X42 K n e a)
-  exact maximalIdealPowSuccQuotLift_mk n _ _ a
+  exact ql n _ _ a
  
 def X23
     (K : Type u) [Field K] [ValuativeRel K]
@@ -2047,8 +2047,8 @@ def X23
             (X38 K n e x') = x')
       x ?_
     intro a
-    rw [maximalIdealPowSuccQuotMapOfIntegerRingEquiv_mk,
-      maximalIdealPowSuccQuotMapOfIntegerRingEquiv_mk]
+    rw [qZ,
+      qZ]
     have h := (X42 K n e).left_inv a
     exact congrArg (maximalIdealPowSuccQuotMk K n) h
   right_inv := by
@@ -2059,21 +2059,21 @@ def X23
             (X38 K n e.symm x') = x')
       x ?_
     intro a
-    rw [maximalIdealPowSuccQuotMapOfIntegerRingEquiv_mk,
-      maximalIdealPowSuccQuotMapOfIntegerRingEquiv_mk]
+    rw [qZ,
+      qZ]
     have h := (X42 K n e).right_inv a
     exact congrArg (maximalIdealPowSuccQuotMk K n) h
   map_add' := by
     intro x y
     exact map_add (X38 K n e) x y
  
-theorem principalUnits_integerRingEquiv_mem_self
+theorem qo
     (K : Type u) [Field K] [ValuativeRel K]
     (n : Nat) (e : 𝒪[K] ≃+* 𝒪[K]) (u : 𝒪[K]ˣ)
     (hu : u ∈ X0 K n) :
     Units.mapEquiv e.toMulEquiv u ∈ X0 K n :=
   principalUnits_integerRingEquiv_mem K n e
-    (fun x hx => (integerRingEquiv_mem_maximalIdeal_pow K e n x).2 hx) u hu
+    (fun x hx => (qP K e n x).2 hx) u hu
  
 def X50
     (K : Type u) [Field K] [ValuativeRel K]
@@ -2081,10 +2081,10 @@ def X50
     X0 K n ≃* X0 K n where
   toFun u :=
     ⟨Units.mapEquiv e.toMulEquiv u.1,
-      principalUnits_integerRingEquiv_mem_self K n e u.1 u.2⟩
+      qo K n e u.1 u.2⟩
   invFun u :=
     ⟨Units.mapEquiv e.symm.toMulEquiv u.1,
-      principalUnits_integerRingEquiv_mem_self K n e.symm u.1 u.2⟩
+      qo K n e.symm u.1 u.2⟩
   left_inv := by
     intro u
     ext
@@ -2101,18 +2101,18 @@ def X50
 def X39
     (K : Type u) [Field K] [ValuativeRel K]
     (n : Nat) (e : 𝒪[K] ≃+* 𝒪[K]) :
-    PrincipalUnitsSuccQuot K n →* PrincipalUnitsSuccQuot K n :=
-  principalUnitsSuccQuotLift n
+    qC K n →* qC K n :=
+  zb n
     ((X13 K n).comp
       (X50 K n e).toMonoidHom)
     (by
       intro u hu
       rw [MonoidHom.mem_ker, MonoidHom.comp_apply,
-        principalUnitsSuccQuotMk_eq_one_iff]
-      exact principalUnits_integerRingEquiv_mem_self K (n + 1) e u.1 hu)
+        qk]
+      exact qo K (n + 1) e u.1 hu)
  
 
-theorem principalUnitsSuccQuotMapOfIntegerRingEquiv_apply
+theorem qW
     (K : Type u) [Field K] [ValuativeRel K]
     (n : Nat) (e : 𝒪[K] ≃+* 𝒪[K]) (u : X0 K n) :
     X39 K n e
@@ -2124,33 +2124,33 @@ theorem principalUnitsSuccQuotMapOfIntegerRingEquiv_apply
 def X24
     (K : Type u) [Field K] [ValuativeRel K]
     (n : Nat) (e : 𝒪[K] ≃+* 𝒪[K]) :
-    PrincipalUnitsSuccQuot K n ≃* PrincipalUnitsSuccQuot K n where
+    qC K n ≃* qC K n where
   toFun := X39 K n e
   invFun := X39 K n e.symm
   left_inv := by
     intro x
-    refine PrincipalUnitsSuccQuot.inductionOn n
+    refine qC.inductionOn n
       (motive := fun x' =>
         X39 K n e.symm
             (X39 K n e x') = x')
       x ?_
     intro u
-    rw [principalUnitsSuccQuotMapOfIntegerRingEquiv_apply,
-      principalUnitsSuccQuotMapOfIntegerRingEquiv_apply]
+    rw [qW,
+      qW]
     have h := (X50 K n e).left_inv u
     exact congrArg
       (fun z : X0 K n =>
         X13 K n z) h
   right_inv := by
     intro x
-    refine PrincipalUnitsSuccQuot.inductionOn n
+    refine qC.inductionOn n
       (motive := fun x' =>
         X39 K n e
             (X39 K n e.symm x') = x')
       x ?_
     intro u
-    rw [principalUnitsSuccQuotMapOfIntegerRingEquiv_apply,
-      principalUnitsSuccQuotMapOfIntegerRingEquiv_apply]
+    rw [qW,
+      qW]
     have h := (X50 K n e).right_inv u
     exact congrArg
       (fun z : X0 K n =>
@@ -2163,8 +2163,8 @@ def X24
 def principalUnitsSuccQuotAddEquivOfIntegerRingEquiv
     (K : Type u) [Field K] [ValuativeRel K]
     (n : Nat) (e : 𝒪[K] ≃+* 𝒪[K]) :
-    Additive (PrincipalUnitsSuccQuot K n) ≃+
-      Additive (PrincipalUnitsSuccQuot K n) where
+    Additive (qC K n) ≃+
+      Additive (qC K n) where
   toFun x :=
     Additive.ofMul
       (X24 K n e (Additive.toMul x))
@@ -2205,7 +2205,7 @@ def principalUnitsSuccQuotAddEquivOfIntegerRingEquiv
 @[simp]
 theorem principalUnitsSuccQuotAddEquivOfIntegerRingEquiv_apply
     (K : Type u) [Field K] [ValuativeRel K]
-    (n : Nat) (e : 𝒪[K] ≃+* 𝒪[K]) (x : PrincipalUnitsSuccQuot K n) :
+    (n : Nat) (e : 𝒪[K] ≃+* 𝒪[K]) (x : qC K n) :
     principalUnitsSuccQuotAddEquivOfIntegerRingEquiv K n e (Additive.ofMul x) =
       Additive.ofMul (X24 K n e x) :=
   rfl
@@ -2311,7 +2311,7 @@ instance residueUnitsCommGroup
   change CommGroup 𝓀[K]ˣ
   infer_instance
  
-def residueUnitsConcreteEquiv
+def zg
     (K : Type u) [Field K] [ValuativeRel K] :
     X62 K ≃* 𝓀[K]ˣ := by
   change 𝓀[K]ˣ ≃* 𝓀[K]ˣ
@@ -2321,22 +2321,22 @@ def residueUnitsConcreteEquiv
 @[simp]
 theorem residueUnitsConcreteEquiv_apply
     (K : Type u) [Field K] [ValuativeRel K] (u : X62 K) :
-    residueUnitsConcreteEquiv K u = u :=
+    zg K u = u :=
   rfl
  
-abbrev IntegerUnitsModPrincipalUnits
+abbrev qE
     (K : Type u) [Field K] [ValuativeRel K] : Type u :=
   𝒪[K]ˣ ⧸ X0 K 1
  
 instance integerUnitsModPrincipalUnitsCommGroup
     (K : Type u) [Field K] [ValuativeRel K] :
-    CommGroup (IntegerUnitsModPrincipalUnits K) := by
+    CommGroup (qE                            K) := by
   change CommGroup (𝒪[K]ˣ ⧸ X0 K 1)
   infer_instance
  
-def integerUnitsModPrincipalUnitsConcreteEquiv
+def zc
     (K : Type u) [Field K] [ValuativeRel K] :
-    IntegerUnitsModPrincipalUnits K ≃*
+    qE K ≃*
       (𝒪[K]ˣ ⧸ X0 K 1) := by
   change (𝒪[K]ˣ ⧸ X0 K 1) ≃*
     (𝒪[K]ˣ ⧸ X0 K 1)
@@ -2344,7 +2344,7 @@ def integerUnitsModPrincipalUnitsConcreteEquiv
  
 abbrev X27
     (K : Type u) [Field K] [ValuativeRel K] :
-    𝒪[K]ˣ →* IntegerUnitsModPrincipalUnits K := by
+    𝒪[K]ˣ →* qE                            K := by
   change 𝒪[K]ˣ →* (𝒪[K]ˣ ⧸ X0 K 1)
   exact QuotientGroup.mk' (X0 K 1)
  
@@ -2352,15 +2352,15 @@ abbrev X27
 @[simp]
 theorem integerUnitsModPrincipalUnitsConcreteEquiv_mk
     (K : Type u) [Field K] [ValuativeRel K] (x : 𝒪[K]ˣ) :
-    integerUnitsModPrincipalUnitsConcreteEquiv K
+    zc K
         (X27 K x) =
       QuotientGroup.mk x :=
   rfl
  
-protected theorem IntegerUnitsModPrincipalUnits.inductionOn
+protected theorem qE.inductionOn
     {K : Type u} [Field K] [ValuativeRel K]
-    {motive : IntegerUnitsModPrincipalUnits K → Prop}
-    (q : IntegerUnitsModPrincipalUnits K)
+    {motive : qE K → Prop}
+    (q : qE K)
     (h : ∀ x : 𝒪[K]ˣ, motive (X27 K x)) :
     motive q := by
   change motive (show 𝒪[K]ˣ ⧸ X0 K 1 from q)
@@ -2368,10 +2368,10 @@ protected theorem IntegerUnitsModPrincipalUnits.inductionOn
   intro x
   exact h x
  
-def integerUnitsModPrincipalUnitsLift
+def zY
     {K : Type u} {M : Type*} [Field K] [ValuativeRel K] [Group M]
     (f : 𝒪[K]ˣ →* M) (h : X0 K 1 ≤ f.ker) :
-    IntegerUnitsModPrincipalUnits K →* M := by
+    qE                            K →* M := by
   change (𝒪[K]ˣ ⧸ X0 K 1) →* M
   exact QuotientGroup.lift (X0 K 1) f h
  
@@ -2380,7 +2380,7 @@ def integerUnitsModPrincipalUnitsLift
 theorem integerUnitsModPrincipalUnitsLift_mk
     {K : Type u} {M : Type*} [Field K] [ValuativeRel K] [Group M]
     (f : 𝒪[K]ˣ →* M) (h : X0 K 1 ≤ f.ker) (x : 𝒪[K]ˣ) :
-    integerUnitsModPrincipalUnitsLift f h
+    zY f h
         (X27 K x) = f x :=
   rfl
  
@@ -2391,7 +2391,7 @@ def X34 (K : Type u) [Field K] [ValuativeRel K] :
 
 theorem integerUnitsToResidueUnits_apply (K : Type u) [Field K] [ValuativeRel K]
     (x : 𝒪[K]ˣ) :
-    ((residueUnitsConcreteEquiv K (X34 K x) : 𝓀[K]ˣ) :
+    ((zg K (X34 K x) : 𝓀[K]ˣ) :
         𝓀[K]) =
       IsLocalRing.residue 𝒪[K] (x : 𝒪[K]) :=
   rfl
@@ -2403,28 +2403,28 @@ theorem mem_ker_integerUnitsToResidueUnits_iff (K : Type u) [Field K] [Valuative
   rw [MonoidHom.mem_ker]
   constructor
   · intro h
-    have h' := congrArg (residueUnitsConcreteEquiv K) h
+    have h' := congrArg (zg K) h
     have h'' := congrArg Units.val h'
     simpa only [integerUnitsToResidueUnits_apply, map_one, Units.val_one] using h''
   · intro h
-    apply (residueUnitsConcreteEquiv K).injective
+    apply (zg K).injective
     apply Units.ext
     simpa only [integerUnitsToResidueUnits_apply, map_one, Units.val_one] using h
  
-theorem principalUnits_one_eq_ker_integerUnitsToResidueUnits
+theorem zH
     (K : Type u) [Field K] [ValuativeRel K] :
     X0 K 1 = (X34 K).ker := by
   ext x
-  rw [mem_principalUnits_iff, mem_ker_integerUnitsToResidueUnits_iff]
+  rw [qR, mem_ker_integerUnitsToResidueUnits_iff]
   rw [pow_one]
   rw [← sub_eq_zero]
   rw [← map_one (IsLocalRing.residue 𝒪[K]), ← map_sub]
   exact Ideal.Quotient.eq_zero_iff_mem.symm
  
-theorem integerUnitsToResidueUnits_eq_one_iff_mem_principalUnits_one
+theorem qv
     (K : Type u) [Field K] [ValuativeRel K] (x : 𝒪[K]ˣ) :
     X34 K x = 1 ↔ x ∈ X0 K 1 := by
-  rw [principalUnits_one_eq_ker_integerUnitsToResidueUnits K, MonoidHom.mem_ker]
+  rw [zH K, MonoidHom.mem_ker]
  
 theorem integerUnitsToResidueUnits_surjective (K : Type u) [Field K] [ValuativeRel K] :
     Function.Surjective (X34 K) :=
@@ -2433,16 +2433,16 @@ theorem integerUnitsToResidueUnits_surjective (K : Type u) [Field K] [ValuativeR
  
 def X6
     (K : Type u) [Field K] [ValuativeRel K] :
-    IntegerUnitsModPrincipalUnits K ≃* X62 K :=
-  (integerUnitsModPrincipalUnitsConcreteEquiv K).trans
+    qE K ≃* X62 K :=
+  (zc K).trans
     ((QuotientGroup.quotientMulEquivOfEq
-      (principalUnits_one_eq_ker_integerUnitsToResidueUnits K)).trans
+      (zH K)).trans
       (QuotientGroup.quotientKerEquivOfSurjective (X34 K)
         (integerUnitsToResidueUnits_surjective K)))
  
 
 @[simp]
-theorem integerUnitsModPrincipalUnitsEquivResidueUnits_mk
+theorem qp
     (K : Type u) [Field K] [ValuativeRel K] (x : 𝒪[K]ˣ) :
     X6 K
         (X27 K x) =
@@ -2456,7 +2456,7 @@ theorem integerUnitsModPrincipalUnitsEquivResidueUnits_mk
  
 def integerUnitsModPrincipalUnitsAddEquivResidueUnits
     (K : Type u) [Field K] [ValuativeRel K] :
-    Additive (IntegerUnitsModPrincipalUnits K) ≃+ Additive (X62 K) :=
+    Additive (qE K) ≃+ Additive (X62 K) :=
   additiveEquivOfMulEquiv (X6 K)
  
 theorem IntegerUnitsModPrincipalUnits_mk_eq_mk_iff
@@ -2469,7 +2469,7 @@ theorem IntegerUnitsModPrincipalUnits_mk_eq_mk_iff
       QuotientGroup.mk y ↔ _
     exact QuotientGroup.eq_iff_div_mem (N := X0 K 1)
  
-theorem IntegerUnitsModPrincipalUnits_mk_eq_one_iff
+theorem zZ
     (K : Type u) [Field K] [ValuativeRel K] (x : 𝒪[K]ˣ) :
     X27 K x = 1 ↔
       x ∈ X0 K 1 :=
@@ -2484,7 +2484,7 @@ theorem integerUnitsModPrincipalUnitsAddEquivResidueUnits_mk
         (Additive.ofMul (X27 K x)) =
       Additive.ofMul (X34 K x) := by
   exact congrArg Additive.ofMul
-    (integerUnitsModPrincipalUnitsEquivResidueUnits_mk K x)
+    (qp K x)
 end
 end LocalFieldTheory
 end
@@ -2592,7 +2592,7 @@ theorem integerUnitsMapOfValuationExtension_apply (K L : Type u)
  
 
 @[simp]
-theorem residueUnitsMap_integerUnitsToResidueUnits (K L : Type u)
+theorem za (K L : Type u)
     [Field K] [ValuativeRel K] [Field L] [ValuativeRel L] [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     (u : 𝒪[K]ˣ) :
@@ -2606,22 +2606,22 @@ theorem integerUnitsMapOfValuationExtension_mem_principalUnits_one (K L : Type u
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     (u : 𝒪[K]ˣ) (hu : u ∈ X0 K 1) :
     X25 K L u ∈ X0 L 1 := by
-  rw [← integerUnitsToResidueUnits_eq_one_iff_mem_principalUnits_one L]
-  rw [← residueUnitsMap_integerUnitsToResidueUnits K L u]
-  rw [(integerUnitsToResidueUnits_eq_one_iff_mem_principalUnits_one K u).2 hu]
+  rw [← qv L]
+  rw [← za K L u]
+  rw [(qv K u).2 hu]
   exact map_one (X33 K L)
  
 def integerUnitsModPrincipalUnitsMapOfValuationExtension (K L : Type u)
     [Field K] [ValuativeRel K] [Field L] [ValuativeRel L] [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)] :
-    IntegerUnitsModPrincipalUnits K →* IntegerUnitsModPrincipalUnits L :=
-  integerUnitsModPrincipalUnitsLift
+    qE K →* qE L :=
+  zY
     ((X27 L).comp
       (X25 K L))
     (by
       intro u hu
       rw [MonoidHom.mem_ker, MonoidHom.comp_apply,
-        IntegerUnitsModPrincipalUnits_mk_eq_one_iff]
+        zZ]
       exact integerUnitsMapOfValuationExtension_mem_principalUnits_one K L u hu)
  
 @[simp]
@@ -2642,16 +2642,16 @@ theorem integerUnitsModPrincipalUnitsMapOfValuationExtension_mk (K L : Type u)
 def X44 (K L : Type u)
     [Field K] [ValuativeRel K] [Field L] [ValuativeRel L] [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)] :
-    IntegerUnitsModPrincipalUnits L →* IntegerUnitsModPrincipalUnits K :=
+    qE L →* qE K :=
   (X6 K).symm.toMonoidHom.comp
     ((Units.map (Algebra.norm 𝓀[K] (S := 𝓀[L]))).comp
       (X6 L).toMonoidHom)
  
 
-theorem integerUnitsModPrincipalUnitsResidueNorm_residue (K L : Type u)
+theorem zS (K L : Type u)
     [Field K] [ValuativeRel K] [Field L] [ValuativeRel L] [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
-    (x : IntegerUnitsModPrincipalUnits L) :
+    (x : qE L) :
     X6 K
         (X44 K L x) =
       Units.map (Algebra.norm 𝓀[K] (S := 𝓀[L]))
@@ -2690,13 +2690,13 @@ theorem integerUnitsModPrincipalUnitsResidueNorm_base_extend_eq_prod_algEquiv
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
-    (x : IntegerUnitsModPrincipalUnits L) :
+    (x : qE L) :
     X33 K L
         (X6 K
           (X44 K L x)) =
       Finset.univ.prod (fun τ : 𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L] =>
         Units.mapEquiv τ.toMulEquiv (X6 L x)) := by
-  rw [integerUnitsModPrincipalUnitsResidueNorm_residue]
+  rw [zS]
   exact residueUnitsMap_residueField_norm_eq_prod_algEquiv K L
     (X6 L x)
  
@@ -2772,7 +2772,7 @@ theorem maximalIdeal_ramificationIdx_mul_residue_finrank_eq_finrank
   rw [← maximalIdeal_inertiaDeg_eq_residue_finrank K L]
   exact maximalIdeal_ramificationIdx_mul_inertiaDeg_eq_finrank K L
  
-theorem residueFieldAlgebra_isSeparable_of_valuationExtension (K L : Type u)
+theorem zD (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     [Algebra K L]
@@ -2788,7 +2788,7 @@ theorem residueField_trace_surjective_of_valuationExtension (K L : Type u)
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)] :
     Function.Surjective (Algebra.trace 𝓀[K] 𝓀[L]) := by
   let : Algebra.IsSeparable 𝓀[K] 𝓀[L] :=
-    residueFieldAlgebra_isSeparable_of_valuationExtension K L
+    zD K L
   exact Algebra.trace_surjective 𝓀[K] 𝓀[L]
  
 
@@ -2814,7 +2814,7 @@ theorem integerUnitsModPrincipalUnitsResidueNorm_surjective_of_valuationExtensio
     (X6 K y)
   refine ⟨(X6 L).symm v, ?_⟩
   apply (X6 K).injective
-  rw [integerUnitsModPrincipalUnitsResidueNorm_residue]
+  rw [zS]
   exact (congrArg (Units.map (Algebra.norm 𝓀[K] (S := 𝓀[L])))
     ((X6 L).apply_symm_apply v)).trans hv
 end
@@ -2834,7 +2834,7 @@ open scoped ValuativeRel
 
 
 
-theorem galoisGroup_mem_integerRing_of_isIntegralClosure
+theorem zT
     (K L : Type u) [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
     [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
@@ -2858,9 +2858,9 @@ def X2
     [IsIntegralClosure 𝒪[L] 𝒪[K] L] (σ : Gal(L / K)) :
     𝒪[L] ≃+* 𝒪[L] where
   toFun x :=
-    ⟨σ (x : L), galoisGroup_mem_integerRing_of_isIntegralClosure K L σ x⟩
+    ⟨σ (x : L), zT K L σ x⟩
   invFun x :=
-    ⟨σ.symm (x : L), galoisGroup_mem_integerRing_of_isIntegralClosure K L σ.symm x⟩
+    ⟨σ.symm (x : L), zT K L σ.symm x⟩
   left_inv := by
     intro x
     ext
@@ -2880,7 +2880,7 @@ def X2
  
 
 @[simp]
-theorem galoisGroupIntegerRingEquivOfIsIntegralClosure_apply
+theorem zJ
     (K L : Type u) [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
     [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
@@ -2927,7 +2927,7 @@ abbrev X15
   MulSemiringAction.compHom 𝒪[L] (galoisGroupIntegerRingEquivHomOfIsIntegralClosure K L)
  
 
-theorem galoisGroupIntegerRingEquivOfIsIntegralClosure_integerRingMap
+theorem qV
     (K L : Type u) [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
     [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
@@ -2941,7 +2941,7 @@ theorem galoisGroupIntegerRingEquivOfIsIntegralClosure_integerRingMap
   exact σ.commutes (x : K)
  
 
-theorem galoisGroupIntegerRingSMulCommClassOfIsIntegralClosure
+theorem zB
     (K L : Type u) [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
     [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
@@ -2960,7 +2960,7 @@ theorem galoisGroupIntegerRingSMulCommClassOfIsIntegralClosure
   have hx : X2 K L σ
       (algebraMap 𝒪[K] 𝒪[L] x) = algebraMap 𝒪[K] 𝒪[L] x := by
     simpa [X5] using
-      galoisGroupIntegerRingEquivOfIsIntegralClosure_integerRingMap K L σ x
+      qV K L σ x
   rw [hx]
  
 
@@ -2977,11 +2977,11 @@ theorem galoisGroupIntegerRingFieldSMulDistribClassOfIsIntegralClosure
   change σ (((r : 𝒪[L]) : L) * s) =
     ((X2 K L σ r : 𝒪[L]) : L) * σ s
   rw [map_mul]
-  rw [galoisGroupIntegerRingEquivOfIsIntegralClosure_apply]
+  rw [zJ]
  
 
 
-theorem galoisGroupIntegerRing_isGaloisGroup_of_isIntegralClosure
+theorem qy
     (K L : Type u) [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
     [Algebra K L] [IsGalois K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
@@ -2994,7 +2994,7 @@ theorem galoisGroupIntegerRing_isGaloisGroup_of_isIntegralClosure
     IsIntegralClosure.isIntegral_algebra 𝒪[K] L
   exact IsGaloisGroup.of_isFractionRing (Gal(L / K)) 𝒪[K] 𝒪[L] K L
  
-abbrev galoisGroupIntegerRingIdealDistribMulActionOfIsIntegralClosure
+abbrev qS
     (K L : Type u) [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
     [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
@@ -3010,7 +3010,7 @@ abbrev X49
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     [IsIntegralClosure 𝒪[L] 𝒪[K] L] :
     MulAction (Gal(L / K)) (Ideal 𝒪[L]) := by
-  exact (galoisGroupIntegerRingIdealDistribMulActionOfIsIntegralClosure K L).toMulAction
+  exact (qS K L).toMulAction
  
 theorem galoisGroupIntegerRingAction_map_maximalIdeal_of_isIntegralClosure
     (K L : Type u) [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
@@ -3048,7 +3048,7 @@ theorem galoisGroupIntegerRingAction_mem_maximalIdeal_stabilizer_of_isIntegralCl
   exact galoisGroupIntegerRingAction_map_maximalIdeal_of_isIntegralClosure K L σ
  
 
-def galoisGroupMaximalIdealStabilizerHomOfIsIntegralClosure
+def zA
     (K L : Type u) [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
     [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
@@ -3066,7 +3066,7 @@ def galoisGroupMaximalIdealStabilizerHomOfIsIntegralClosure
     rfl
  
 
-def galoisGroupPrincipalUnitsMapEquivOfIsIntegralClosure
+def qj
     (K L : Type u) [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
     [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
@@ -3083,7 +3083,7 @@ theorem galoisGroupPrincipalUnitsMapEquivOfIsIntegralClosure_apply
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     [IsIntegralClosure 𝒪[L] 𝒪[K] L]
     (n : Nat) (σ : Gal(L / K)) (u : X0 L n) :
-    ((galoisGroupPrincipalUnitsMapEquivOfIsIntegralClosure K L n σ u :
+    ((qj K L n σ u :
         X0 L n) : 𝒪[L]ˣ) =
       Units.mapEquiv
         (X2 K L σ).toMulEquiv u.1 :=
@@ -3106,7 +3106,7 @@ theorem galoisGroup_prod_one_add_sub_one_sub_sum_mem_maximalIdeal_pow_succ_of_is
     (Finset.univ : Finset (Gal(L / K))) n hn
     (fun σ => X2 K L σ (a : 𝒪[L])) ?_
   intro σ _
-  exact (integerRingEquiv_mem_maximalIdeal_pow L
+  exact (qP L
     (X2 K L σ) n (a : 𝒪[L])).2 a.2
 end
 end LocalFieldTheory
@@ -3171,7 +3171,7 @@ theorem galoisGroupResidueFieldEquivOfIsIntegralClosure_algebraMap (K L : Type u
   rw [residueField_algebraMap_residue K L a]
   rw [galoisGroupResidueFieldEquivOfIsIntegralClosure_residue]
   exact congrArg (fun z : 𝒪[L] => IsLocalRing.residue 𝒪[L] z)
-    (galoisGroupIntegerRingEquivOfIsIntegralClosure_integerRingMap K L σ a)
+    (qV K L σ a)
  
 abbrev X26 (K L : Type u)
     [Field K] [ValuativeRel K] [Field L] [ValuativeRel L] [Algebra K L]
@@ -3228,7 +3228,7 @@ theorem galoisGroup_sum_residue_eq_residueAlgEquiv_sum_of_isIntegralClosure
   simp [X26]
  
 
-def galoisGroupResidueStabilizerHomOfIsIntegralClosure (K L : Type u)
+def qn (K L : Type u)
     [Field K] [ValuativeRel K] [Field L] [ValuativeRel L] [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     [IsIntegralClosure 𝒪[L] 𝒪[K] L] :
@@ -3237,8 +3237,8 @@ def galoisGroupResidueStabilizerHomOfIsIntegralClosure (K L : Type u)
         (𝓂[L] : Ideal 𝒪[L]) →*
       (𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]) := by
   letI := X15 K L
-  letI := galoisGroupIntegerRingSMulCommClassOfIsIntegralClosure K L
-  letI := galoisGroupIntegerRingIdealDistribMulActionOfIsIntegralClosure K L
+  letI := zB K L
+  letI := qS K L
   exact Ideal.Quotient.stabilizerHom (𝓂[L] : Ideal 𝒪[L])
     (𝓂[K] : Ideal 𝒪[K]) Gal(L / K)
  
@@ -3255,8 +3255,8 @@ def galoisGroupResidueStabilizerHomFromGaloisGroupOfIsIntegralClosure (K L : Typ
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     [IsIntegralClosure 𝒪[L] 𝒪[K] L] :
     Gal(L / K) →* (𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]) :=
-  (galoisGroupResidueStabilizerHomOfIsIntegralClosure K L).comp
-    (galoisGroupMaximalIdealStabilizerHomOfIsIntegralClosure K L)
+  (qn K L).comp
+    (zA K L)
  
 
 theorem galoisGroupResidueStabilizerHomFromGaloisGroupOfIsIntegralClosure_eq
@@ -3277,8 +3277,8 @@ theorem galoisGroupResidueAlgEquivHomOfIsIntegralClosure_mem_ker_iff_stabilizerH
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     [IsIntegralClosure 𝒪[L] 𝒪[K] L] (σ : Gal(L / K)) :
     σ ∈ (X20 K L).ker ↔
-      galoisGroupMaximalIdealStabilizerHomOfIsIntegralClosure K L σ ∈
-        (galoisGroupResidueStabilizerHomOfIsIntegralClosure K L).ker := by
+      zA K L σ ∈
+        (qn                                                 K L).ker := by
   rw [← galoisGroupResidueStabilizerHomFromGaloisGroupOfIsIntegralClosure_eq K L]
   rfl
  
@@ -3287,14 +3287,14 @@ theorem galoisGroupResidueStabilizerHomOfIsIntegralClosure_ker_eq_maximalIdealIn
     [Field K] [ValuativeRel K] [Field L] [ValuativeRel L] [Algebra K L]
     [Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L)]
     [IsIntegralClosure 𝒪[L] 𝒪[K] L] :
-    (galoisGroupResidueStabilizerHomOfIsIntegralClosure K L).ker =
+    (qn K L).ker =
       (X47 K L).subgroupOf
         (@MulAction.stabilizer Gal(L / K) (Ideal 𝒪[L]) _
           (X49 K L)
           (𝓂[L] : Ideal 𝒪[L])) := by
   let := X15 K L
-  let := galoisGroupIntegerRingSMulCommClassOfIsIntegralClosure K L
-  let := galoisGroupIntegerRingIdealDistribMulActionOfIsIntegralClosure K L
+  let := zB K L
+  let := qS K L
   exact Ideal.Quotient.ker_stabilizerHom (𝓂[L] : Ideal 𝒪[L])
     (𝓂[K] : Ideal 𝒪[K]) Gal(L / K)
  
@@ -3332,12 +3332,12 @@ theorem galoisGroupMaximalIdealInertiaOfIsIntegralClosure_card_eq_ramificationId
     Nat.card (X47 K L) =
       (𝓂[K] : Ideal 𝒪[K]).ramificationIdxIn 𝒪[L] := by
   let := X15 K L
-  let := galoisGroupIntegerRing_isGaloisGroup_of_isIntegralClosure K L
+  let := qy K L
   let : Module.Finite 𝒪[K] 𝒪[L] :=
     integerRing_moduleFinite_of_isIntegralClosure K L
   let : Algebra.IsSeparable (𝒪[K] ⧸ (𝓂[K] : Ideal 𝒪[K]))
       (𝒪[L] ⧸ (𝓂[L] : Ideal 𝒪[L])) :=
-    residueFieldAlgebra_isSeparable_of_valuationExtension K L
+    zD K L
   let : Finite (𝒪[K] ⧸ (𝓂[K] : Ideal 𝒪[K])) := by
     change Finite 𝓀[K]
     infer_instance
@@ -3357,7 +3357,7 @@ theorem galoisGroupMaximalIdealInertiaOfIsIntegralClosure_card_eq_ramificationId
     Nat.card (X47 K L) =
       (𝓂[L] : Ideal 𝒪[L]).ramificationIdx 𝒪[K] := by
   let := X15 K L
-  let := galoisGroupIntegerRing_isGaloisGroup_of_isIntegralClosure K L
+  let := qy K L
   rw [galoisGroupMaximalIdealInertiaOfIsIntegralClosure_card_eq_ramificationIdxIn K L]
   exact Ideal.ramificationIdxIn_eq_ramificationIdx
     (𝓂[K] : Ideal 𝒪[K]) (𝓂[L] : Ideal 𝒪[L]) Gal(L / K)
@@ -3405,7 +3405,7 @@ open LocalFieldTheory.IsNonarchimedeanLocalField
 
 
 
-theorem integerUnitsMap_normIntegerUnits_eq_galoisGroup_prod_of_isIntegralClosure
+theorem qN
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -3429,7 +3429,7 @@ theorem integerUnitsMap_normIntegerUnits_eq_galoisGroup_prod_of_isIntegralClosur
           (X2 K L σ).toMulEquiv u) : 𝒪[L]ˣ) :
           𝒪[L]) : L)
   rw [normIntegerUnits_apply_coe]
-  simpa [galoisGroupIntegerRingEquivOfIsIntegralClosure_apply] using hfield'
+  simpa [zJ] using hfield'
  
 
 theorem galoisGroup_prod_mem_principalUnits_of_isIntegralClosure (K L : Type u)
@@ -3448,11 +3448,11 @@ theorem galoisGroup_prod_mem_principalUnits_of_isIntegralClosure (K L : Type u)
       Units.mapEquiv
         (X2 K L σ).toMulEquiv u)
     (fun σ _ =>
-      principalUnits_integerRingEquiv_mem_self L n
+      qo L n
         (X2 K L σ) u hu))
  
 
-theorem integerUnitsMap_normIntegerUnits_mem_principalUnits_of_isIntegralClosure
+theorem qg
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -3462,7 +3462,7 @@ theorem integerUnitsMap_normIntegerUnits_mem_principalUnits_of_isIntegralClosure
     (n : Nat) (u : 𝒪[L]ˣ) (hu : u ∈ X0 L n) :
     X25 K L (X12 K L u) ∈
       X0 L n := by
-  rw [integerUnitsMap_normIntegerUnits_eq_galoisGroup_prod_of_isIntegralClosure K L u]
+  rw [qN K L u]
   exact galoisGroup_prod_mem_principalUnits_of_isIntegralClosure K L n u hu
  
 
@@ -3477,7 +3477,7 @@ noncomputable def principalUnitsNormExtensionSideOfIsIntegralClosure (K L : Type
     X0 L n →* X0 L n where
   toFun u :=
     ⟨X25 K L (X12 K L u.1),
-      integerUnitsMap_normIntegerUnits_mem_principalUnits_of_isIntegralClosure
+      qg
         K L n u.1 u.2⟩
   map_one' := by
     ext
@@ -3511,11 +3511,11 @@ theorem principalUnitsNormExtensionSideOfIsIntegralClosure_eq_galoisGroup_prod
     (n : Nat) (u : X0 L n) :
     principalUnitsNormExtensionSideOfIsIntegralClosure K L n u =
       Finset.univ.prod (fun σ : Gal(L / K) =>
-        galoisGroupPrincipalUnitsMapEquivOfIsIntegralClosure K L n σ u) := by
+        qj                                                   K L n σ u) := by
   apply Subtype.ext
   simpa [principalUnitsNormExtensionSideOfIsIntegralClosure_apply,
     galoisGroupPrincipalUnitsMapEquivOfIsIntegralClosure_apply] using
-    integerUnitsMap_normIntegerUnits_eq_galoisGroup_prod_of_isIntegralClosure K L u.1
+    qN K L u.1
  
 
 theorem principalUnitsNormExtensionSideOfIsIntegralClosure_oneAdd_sub_one_sub_sum_mem_maximalIdeal_pow_succ
@@ -3535,9 +3535,9 @@ theorem principalUnitsNormExtensionSideOfIsIntegralClosure_oneAdd_sub_one_sub_su
   classical
   rw [principalUnitsNormExtensionSideOfIsIntegralClosure_eq_galoisGroup_prod K L n
     (X16 L hn (a : 𝒪[L]) a.2)]
-  simpa [galoisGroupPrincipalUnitsMapEquivOfIsIntegralClosure,
+  simpa [qj,
     X50,
-    X16, principalUnitOneAddOfMemPow_val]
+    X16, qH]
     using
       galoisGroup_prod_one_add_sub_one_sub_sum_mem_maximalIdeal_pow_succ_of_isIntegralClosure
         K L n hn a
@@ -3575,7 +3575,7 @@ def X11
     [IsNonarchimedeanLocalField K] : 𝒪[K] :=
   Classical.choose (IsDiscreteValuationRing.exists_irreducible 𝒪[K])
  
-theorem chosenIntegerRingUniformizer_irreducible
+theorem qB
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] :
     Irreducible (X11 K) :=
@@ -3585,7 +3585,7 @@ theorem chosenIntegerRingUniformizer_maximalIdeal_eq
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] :
     (𝓂[K] : Ideal 𝒪[K]) = Ideal.span ({X11 K} : Set 𝒪[K]) :=
-  (chosenIntegerRingUniformizer_irreducible K).maximalIdeal_eq
+  (qB K).maximalIdeal_eq
  
 
 
@@ -3596,7 +3596,7 @@ def integerRingUniformizerFieldUnit
     [IsNonarchimedeanLocalField K] : Kˣ :=
   Units.mk0 (((X11 K : 𝒪[K]) : K)) (by
     intro h
-    exact (chosenIntegerRingUniformizer_irreducible K).ne_zero (Subtype.ext h))
+    exact (qB K).ne_zero (Subtype.ext h))
  
 
 @[simp]
@@ -3625,7 +3625,7 @@ theorem inverseIntegerRingUniformizerFieldUnit_coe
   rfl
  
 
-theorem maximalIdeal_pow_eq_span_uniformizer_pow_of_irreducible
+theorem qQ
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ) (n : Nat) :
     (𝓂[K] ^ n : Ideal 𝒪[K]) = Ideal.span ({ϖ ^ n} : Set 𝒪[K]) := by
@@ -3636,8 +3636,8 @@ theorem maximalIdeal_pow_eq_span_uniformizer_pow
     [IsNonarchimedeanLocalField K] (n : Nat) :
     (𝓂[K] ^ n : Ideal 𝒪[K]) =
       Ideal.span ({X11 K ^ n} : Set 𝒪[K]) :=
-  maximalIdeal_pow_eq_span_uniformizer_pow_of_irreducible K
-    (X11 K) (chosenIntegerRingUniformizer_irreducible K) n
+  qQ K
+    (X11 K) (qB K) n
  
 
 theorem mul_uniformizer_pow_mem_maximalIdeal_pow
@@ -3645,7 +3645,7 @@ theorem mul_uniformizer_pow_mem_maximalIdeal_pow
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) (r : 𝒪[K]) :
     r * ϖ ^ n ∈ (𝓂[K] ^ n : Ideal 𝒪[K]) := by
-  rw [maximalIdeal_pow_eq_span_uniformizer_pow_of_irreducible K ϖ hϖ n]
+  rw [qQ K ϖ hϖ n]
   rw [Ideal.mem_span_singleton]
   exact ⟨r, by rw [mul_comm]⟩
  
@@ -3708,7 +3708,7 @@ def maximalIdealPowSuccQuotMulUniformizerPowMap
  
 
 @[simp]
-theorem maximalIdealPowSuccQuotMulUniformizerPowMap_apply
+theorem qX
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) (r : 𝒪[K]) :
@@ -3746,7 +3746,7 @@ theorem maximalIdealPowSuccQuotMulUniformizerPowMap_surjective
     x ?_
   intro a
   have ha_span : (a : 𝒪[K]) ∈ Ideal.span ({ϖ ^ n} : Set 𝒪[K]) := by
-    simpa [maximalIdeal_pow_eq_span_uniformizer_pow_of_irreducible K ϖ hϖ n] using a.2
+    simpa [qQ K ϖ hϖ n] using a.2
   rcases (Ideal.mem_span_singleton.mp ha_span) with ⟨r, hr⟩
   refine ⟨r, ?_⟩
   change maximalIdealPowSuccQuotMk K n
@@ -3778,7 +3778,7 @@ def X21
  
 
 @[simp]
-theorem residueAddEquivMaximalIdealPowSuccQuotOfIrreducible_residue
+theorem qM
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) (r : 𝒪[K]) :
@@ -3810,13 +3810,13 @@ def X10
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) (hn : 1 ≤ n) :
-    Additive (PrincipalUnitsSuccQuot K n) ≃+ 𝓀[K] :=
+    Additive (qC K n) ≃+ 𝓀[K] :=
   (X17 K n hn).symm.trans
     (X21 K ϖ hϖ n).symm
  
 
 @[simp]
-theorem principalUnitsSuccQuotAddEquivResidueOfIrreducible_symm_apply
+theorem qu
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) (hn : 1 ≤ n) (x : 𝓀[K]) :
@@ -3839,11 +3839,11 @@ theorem principalUnitsSuccQuotAddEquivResidueOfIrreducible_symm_residue
             ((maximalIdealPowMulUniformizerPowMap K ϖ hϖ n r :
               (𝓂[K] ^ n : Ideal 𝒪[K])) : 𝒪[K])
             (maximalIdealPowMulUniformizerPowMap K ϖ hϖ n r).2)) := by
-  rw [principalUnitsSuccQuotAddEquivResidueOfIrreducible_symm_apply]
-  rw [residueAddEquivMaximalIdealPowSuccQuotOfIrreducible_residue]
+  rw [qu]
+  rw [qM]
   rw [principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd_apply]
-  rw [maximalIdealPowSuccQuotMulUniformizerPowMap_apply]
-  rw [principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk]
+  rw [qX]
+  rw [qF]
   rfl
  
 
@@ -3853,7 +3853,7 @@ noncomputable def X35
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) (hn : 1 ≤ n) (r : 𝒪[K]) :
-    PrincipalUnitsSuccQuot K n :=
+    qC K n :=
   X13 K n
     (X16 K hn
       ((maximalIdealPowMulUniformizerPowMap K ϖ hϖ n r :
@@ -3869,7 +3869,7 @@ theorem principalUnitsSuccQuotUniformizerCoord_zero
   change X22 K n hn
       (maximalIdealPowMulUniformizerPowMap K ϖ hϖ n 0) = 1
   rw [map_zero]
-  exact principalUnitsSuccQuotOfIdealPow_zero K n hn
+  exact zp K n hn
  
 
 
@@ -3887,7 +3887,7 @@ theorem principalUnitsSuccQuotUniformizerCoord_add
       X22 K n hn
         (maximalIdealPowMulUniformizerPowMap K ϖ hϖ n s)
   rw [map_add]
-  exact principalUnitsSuccQuotOfIdealPow_add K n hn
+  exact zv K n hn
     (maximalIdealPowMulUniformizerPowMap K ϖ hϖ n r)
     (maximalIdealPowMulUniformizerPowMap K ϖ hϖ n s)
  
@@ -3896,7 +3896,7 @@ noncomputable def principalUnitsSuccQuotUniformizerCoordAddHom
     (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] (ϖ : 𝒪[K]) (hϖ : Irreducible ϖ)
     (n : Nat) (hn : 1 ≤ n) :
-    𝒪[K] →+ Additive (PrincipalUnitsSuccQuot K n) where
+    𝒪[K] →+ Additive (qC K n) where
   toFun r := Additive.ofMul (X35 K ϖ hϖ n hn r)
   map_zero' := by
     change Additive.ofMul (X35 K ϖ hϖ n hn 0) = 0
@@ -4000,7 +4000,7 @@ theorem maximalIdeal_map_eq_maximalIdeal_of_unramifiedValuation (K L : Type u)
     using hfact
  
 
-theorem integerRingMap_uniformizer_irreducible_of_unramifiedValuation
+theorem qA
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -4026,7 +4026,7 @@ theorem integerRingMap_uniformizer_irreducible_of_unramifiedValuation
 
 
 
-theorem integerRingMap_mem_maximalIdeal_pow_of_unramifiedValuation
+theorem qO
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -4038,11 +4038,11 @@ theorem integerRingMap_mem_maximalIdeal_pow_of_unramifiedValuation
     X5 K L a ∈ (𝓂[L] ^ n : Ideal 𝒪[L]) := by
   let πK : 𝒪[K] := X11 K
   have hπL : Irreducible (X5 K L πK) := by
-    simpa [πK] using integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L
+    simpa [πK] using qA K L
   have ha_span : a ∈ Ideal.span ({πK ^ n} : Set 𝒪[K]) := by
     simpa [πK, maximalIdeal_pow_eq_span_uniformizer_pow K n] using ha
   rcases (Ideal.mem_span_singleton.mp ha_span) with ⟨r, hr⟩
-  rw [maximalIdeal_pow_eq_span_uniformizer_pow_of_irreducible L
+  rw [qQ L
     (X5 K L πK) hπL n]
   rw [Ideal.mem_span_singleton]
   refine ⟨X5 K L r, ?_⟩
@@ -4060,7 +4060,7 @@ def X51 (K L : Type u)
     ((𝓂[K] ^ n : Ideal 𝒪[K]) : Type u) →+ ((𝓂[L] ^ n : Ideal 𝒪[L]) : Type u) where
   toFun a :=
     ⟨X5 K L (a : 𝒪[K]),
-      integerRingMap_mem_maximalIdeal_pow_of_unramifiedValuation K L n a.2⟩
+      qO K L n a.2⟩
   map_zero' := by
     ext
     simp [X5]
@@ -4098,13 +4098,13 @@ def X36 (K L : Type u)
     (X51 K L n)
     (by
       intro a ha
-      exact (mem_maximalIdealPowSuccSubmodule_iff L n
+      exact (qh L n
         (X51 K L n a)).2
-        (integerRingMap_mem_maximalIdeal_pow_of_unramifiedValuation K L (n + 1)
-          ((mem_maximalIdealPowSuccSubmodule_iff K n a).1 ha)))
+        (qO K L (n + 1)
+          ((qh K n a).1 ha)))
  
 
-theorem maximalIdealPowSuccQuotMapOfUnramifiedValuation_mk (K L : Type u)
+theorem zM (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     [Algebra K L] [FiniteDimensional K L]
@@ -4130,10 +4130,10 @@ theorem maximalIdealPowMapOfUnramifiedValuation_mul_uniformizer_pow
     (n : Nat) (r : 𝒪[K]) :
     X51 K L n
         (maximalIdealPowMulUniformizerPowMap K (X11 K)
-          (chosenIntegerRingUniformizer_irreducible K) n r) =
+          (qB K) n r) =
       maximalIdealPowMulUniformizerPowMap L
         (X5 K L (X11 K))
-        (integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L) n
+        (qA K L) n
         (X5 K L r) := by
   ext
   simp [maximalIdealPowMulUniformizerPowMap, X5, map_pow]
@@ -4150,14 +4150,14 @@ theorem maximalIdealPowSuccQuotMapOfUnramifiedValuation_mul_uniformizer_pow
     (n : Nat) (r : 𝒪[K]) :
     X36 K L n
         (maximalIdealPowSuccQuotMulUniformizerPowMap K (X11 K)
-          (chosenIntegerRingUniformizer_irreducible K) n r) =
+          (qB K) n r) =
       maximalIdealPowSuccQuotMulUniformizerPowMap L
         (X5 K L (X11 K))
-        (integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L) n
+        (qA K L) n
         (X5 K L r) := by
-  rw [maximalIdealPowSuccQuotMulUniformizerPowMap_apply,
-    maximalIdealPowSuccQuotMapOfUnramifiedValuation_mk,
-    maximalIdealPowSuccQuotMulUniformizerPowMap_apply]
+  rw [qX,
+    zM,
+    qX]
   exact congrArg (maximalIdealPowSuccQuotMk L n)
     (maximalIdealPowMapOfUnramifiedValuation_mul_uniformizer_pow K L n r)
  
@@ -4174,16 +4174,16 @@ theorem residueAddEquivMaximalIdealPowSuccQuotOfIrreducible_map_residue
     (n : Nat) (r : 𝒪[K]) :
     X36 K L n
         (X21 K
-          (X11 K) (chosenIntegerRingUniformizer_irreducible K) n
+          (X11 K) (qB K) n
           (IsLocalRing.residue 𝒪[K] r)) =
       X21 L
         (X5 K L (X11 K))
-        (integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L) n
+        (qA K L) n
         (X29 K L (IsLocalRing.residue 𝒪[K] r)) := by
-  rw [residueAddEquivMaximalIdealPowSuccQuotOfIrreducible_residue,
+  rw [qM,
     maximalIdealPowSuccQuotMapOfUnramifiedValuation_mul_uniformizer_pow]
   rw [residueFieldMapOfValuationExtension_residue]
-  rw [residueAddEquivMaximalIdealPowSuccQuotOfIrreducible_residue]
+  rw [qM]
  
 
 
@@ -4201,17 +4201,17 @@ theorem residueAddEquivMaximalIdealPowSuccQuotOfIrreducible_map
     (n : Nat) (x : 𝓀[K]) :
     X36 K L n
         (X21 K
-          (X11 K) (chosenIntegerRingUniformizer_irreducible K) n x) =
+          (X11 K) (qB K) n x) =
       X21 L
         (X5 K L (X11 K))
-        (integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L) n
+        (qA K L) n
         (X29 K L x) := by
   refine Quotient.inductionOn' x ?_
   intro r
   exact residueAddEquivMaximalIdealPowSuccQuotOfIrreducible_map_residue K L n r
  
 
-theorem integerUnitsMapOfValuationExtension_mem_principalUnits_of_unramifiedValuation
+theorem qc
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -4221,9 +4221,9 @@ theorem integerUnitsMapOfValuationExtension_mem_principalUnits_of_unramifiedValu
     [LocalFieldTheory.IsNonarchimedeanLocalField.IsUnramifiedValuedExtension K L]
     (n : Nat) {u : 𝒪[K]ˣ} (hu : u ∈ X0 K n) :
     X25 K L u ∈ X0 L n := by
-  rw [mem_principalUnits_iff] at hu ⊢
+  rw [qR] at hu ⊢
   have hmap :=
-    integerRingMap_mem_maximalIdeal_pow_of_unramifiedValuation K L n hu
+    qO K L n hu
   simpa [integerUnitsMapOfValuationExtension_apply, X5,
     sub_eq_add_neg] using hmap
  
@@ -4239,7 +4239,7 @@ def X40 (K L : Type u)
     X0 K n →* X0 L n where
   toFun u :=
     ⟨X25 K L u.1,
-      integerUnitsMapOfValuationExtension_mem_principalUnits_of_unramifiedValuation
+      qc
         K L n u.2⟩
   map_one' := by
     ext
@@ -4276,10 +4276,10 @@ theorem principalUnitsMapOfUnramifiedValuation_oneAdd (K L : Type u)
         (X16 K hn (a : 𝒪[K]) a.2) =
       X16 L hn
         (X5 K L (a : 𝒪[K]))
-        (integerRingMap_mem_maximalIdeal_pow_of_unramifiedValuation K L n a.2) := by
+        (qO                                                         K L n a.2) := by
   ext
   simp [X40, X16,
-    principalUnitOneAddOfMemPow_val, X5]
+    qH, X5]
  
 
 def X9 (K L : Type u)
@@ -4290,23 +4290,23 @@ def X9 (K L : Type u)
     [Module.Finite 𝒪[K] 𝒪[L]]
     [LocalFieldTheory.IsNonarchimedeanLocalField.IsUnramifiedValuedExtension K L]
     (n : Nat) :
-    PrincipalUnitsSuccQuot K n →* PrincipalUnitsSuccQuot L n :=
-  principalUnitsSuccQuotLift n
+    qC K n →* qC L n :=
+  zb n
     ((X13 L n).comp
       (X40 K L n))
     (by
       intro u hu
       rw [MonoidHom.mem_ker, MonoidHom.comp_apply,
-        principalUnitsSuccQuotMk_eq_one_iff]
+        qk]
       change ((X40 K L n u :
         X0 L n) : 𝒪[L]ˣ) ∈ X0 L (n + 1)
       simpa [principalUnitsMapOfUnramifiedValuation_apply]
-        using integerUnitsMapOfValuationExtension_mem_principalUnits_of_unramifiedValuation
+        using qc
           K L (n + 1) (u := u.1) hu)
  
 
 @[simp]
-theorem principalUnitsSuccQuotMapOfUnramifiedValuation_mk (K L : Type u)
+theorem zQ (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
     [Algebra K L] [FiniteDimensional K L]
@@ -4342,11 +4342,11 @@ theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_map
           (X36 K L n x))
     x ?_
   intro a
-  rw [maximalIdealPowSuccQuotMapOfUnramifiedValuation_mk,
-    principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk,
-    principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk]
-  rw [principalUnitsSuccQuotOfIdealPow_apply, principalUnitsSuccQuotOfIdealPow_apply,
-    principalUnitsSuccQuotMapOfUnramifiedValuation_mk]
+  rw [zM,
+    qF,
+    qF]
+  rw [qL, qL,
+    zQ]
   congr 1
   exact principalUnitsMapOfUnramifiedValuation_oneAdd K L n hn a
  
@@ -4374,7 +4374,7 @@ theorem principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd_map
  
 
 
-theorem principalUnitsSuccQuotAddEquivResidueOfIrreducible_symm_map
+theorem qY
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -4385,20 +4385,20 @@ theorem principalUnitsSuccQuotAddEquivResidueOfIrreducible_symm_map
     (n : Nat) (hn : 1 ≤ n) (x : 𝓀[K]) :
     MonoidHom.toAdditive (X9 K L n)
         ((X10 K
-          (X11 K) (chosenIntegerRingUniformizer_irreducible K)
+          (X11 K) (qB K)
           n hn).symm x) =
       (X10 L
         (X5 K L (X11 K))
-        (integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L)
+        (qA K L)
         n hn).symm (X29 K L x) := by
   change MonoidHom.toAdditive (X9 K L n)
       (X19 K n hn
         (X21 K
-          (X11 K) (chosenIntegerRingUniformizer_irreducible K) n x)) =
+          (X11 K) (qB K) n x)) =
     X19 L n hn
       (X21 L
         (X5 K L (X11 K))
-        (integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L)
+        (qA K L)
         n (X29 K L x))
   rw [principalUnitsSuccQuotOfMaximalIdealPowSuccQuotAdd_map]
   rw [residueAddEquivMaximalIdealPowSuccQuotOfIrreducible_map]
@@ -4417,11 +4417,11 @@ theorem principalUnitsSuccQuotMapOfUnramifiedValuation_injective
   intro x y hxy
   let eK :=
     X10 K
-      (X11 K) (chosenIntegerRingUniformizer_irreducible K) n hn
+      (X11 K) (qB K) n hn
   let eL :=
     X10 L
       (X5 K L (X11 K))
-      (integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L) n hn
+      (qA K L) n hn
   let xκ : 𝓀[K] := eK (Additive.ofMul x)
   let yκ : 𝓀[K] := eK (Additive.ofMul y)
   have hxmap :
@@ -4429,13 +4429,13 @@ theorem principalUnitsSuccQuotMapOfUnramifiedValuation_injective
           (Additive.ofMul x) =
         eL.symm (X29 K L xκ) := by
     simpa [eK, eL, xκ] using
-      principalUnitsSuccQuotAddEquivResidueOfIrreducible_symm_map K L n hn xκ
+      qY K L n hn xκ
   have hymap :
       MonoidHom.toAdditive (X9 K L n)
           (Additive.ofMul y) =
         eL.symm (X29 K L yκ) := by
     simpa [eK, eL, yκ] using
-      principalUnitsSuccQuotAddEquivResidueOfIrreducible_symm_map K L n hn yκ
+      qY K L n hn yκ
   have hxyAdd :
       MonoidHom.toAdditive (X9 K L n)
           (Additive.ofMul x) =
@@ -4473,10 +4473,10 @@ theorem principalUnits_of_integerUnitsMap_mem_principalUnits_of_unramifiedValuat
   let πK : 𝒪[K] := X11 K
   have hxLpow : X5 K L xK ∈ (𝓂[L] ^ n : Ideal 𝒪[L]) := by
     have haLpow :=
-      (mem_principalUnits_iff L (X25 K L a) n).1 haL
+      (qR L (X25 K L a) n).1 haL
     simpa [xK, X5, sub_eq_add_neg] using haLpow
   have hπL : Irreducible (X5 K L πK) := by
-    simpa [πK] using integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L
+    simpa [πK] using qA K L
   have hvalL :
       ValuativeRel.valuation L
           ((X5 K L xK : 𝒪[L]) : L) ≤
@@ -4500,10 +4500,10 @@ theorem principalUnits_of_integerUnitsMap_mem_principalUnits_of_unramifiedValuat
     (Valuation.HasExtension.val_map_le_iff
       (ValuativeRel.valuation K) (ValuativeRel.valuation L)
       (xK : K) (((πK ^ n : 𝒪[K]) : K))).1 hvalL'
-  rw [mem_principalUnits_iff]
+  rw [qR]
   change xK ∈ (𝓂[K] ^ n : Ideal 𝒪[K])
   have hsetK := Irreducible.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow
-    (ValuativeRel.valuation K) (chosenIntegerRingUniformizer_irreducible K) n
+    (ValuativeRel.valuation K) (qB K) n
   have hvalK : xK ∈
       ({y : 𝒪[K] | ValuativeRel.valuation K (y : K) ≤
         ValuativeRel.valuation K ((πK : 𝒪[K]) : K) ^ n}) := by
@@ -4557,7 +4557,7 @@ theorem galoisGroupResidueAlgEquivHomOfIsIntegralClosure_ker_card_eq_one_of_unra
     (LocalFieldTheory.IsNonarchimedeanLocalField.unramifiedValuation_ramificationIdx_eq_one K L)
  
 
-theorem galoisGroupResidueAlgEquivHomOfIsIntegralClosure_injective_of_unramifiedValuation
+theorem qU
     (K L : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
     [IsNonarchimedeanLocalField L] [Algebra K L] [FiniteDimensional K L]
@@ -4583,7 +4583,7 @@ theorem galoisGroupResidueAlgEquivHomOfIsIntegralClosure_surjective_of_unramifie
     Function.Surjective (X20 K L) := by
   exact ((Nat.bijective_iff_injective_and_card
     (X20 K L)).2
-      ⟨galoisGroupResidueAlgEquivHomOfIsIntegralClosure_injective_of_unramifiedValuation
+      ⟨qU
           K L,
         (residueAlgEquiv_card_eq_galoisGroup_card_of_unramifiedValuation K L).symm⟩).2
  
@@ -4597,7 +4597,7 @@ theorem galoisGroupResidueAlgEquivHomOfIsIntegralClosure_bijective_of_unramified
     [IsIntegralClosure 𝒪[L] 𝒪[K] L] [Module.Finite 𝒪[K] 𝒪[L]]
     [LocalFieldTheory.IsNonarchimedeanLocalField.IsUnramifiedValuedExtension K L] :
     Function.Bijective (X20 K L) :=
-  ⟨galoisGroupResidueAlgEquivHomOfIsIntegralClosure_injective_of_unramifiedValuation K L,
+  ⟨qU K L,
     galoisGroupResidueAlgEquivHomOfIsIntegralClosure_surjective_of_unramifiedValuation K L⟩
  
 
@@ -4715,7 +4715,7 @@ theorem galoisGroup_sum_mul_base_uniformizer_pow_eq_coeff_sum_of_isIntegralClosu
       (X2 K L σ
         (X5 K L (X11 K))) ^ n =
     X2 K L σ r * πL ^ n
-  rw [galoisGroupIntegerRingEquivOfIsIntegralClosure_integerRingMap]
+  rw [qV]
  
 
 theorem galoisSum_uniformizerGraded_eq_residueTrace
@@ -4728,7 +4728,7 @@ theorem galoisSum_uniformizerGraded_eq_residueTrace
     [LocalFieldTheory.IsNonarchimedeanLocalField.IsUnramifiedValuedExtension K L]
     (n : Nat) (r : 𝒪[L]) :
     let πL := X5 K L (X11 K)
-    let hπL := integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L
+    let hπL := qA K L
     maximalIdealPowSuccQuotMulUniformizerPowMap L πL hπL n
         (Finset.univ.sum fun σ : Gal(L / K) =>
           X2 K L σ r) =
@@ -4736,7 +4736,7 @@ theorem galoisSum_uniformizerGraded_eq_residueTrace
         (algebraMap 𝓀[K] 𝓀[L]
           (Algebra.trace 𝓀[K] 𝓀[L] (IsLocalRing.residue 𝒪[L] r))) := by
   intro πL hπL
-  rw [← residueAddEquivMaximalIdealPowSuccQuotOfIrreducible_residue L πL hπL n
+  rw [← qM L πL hπL n
     (Finset.univ.sum fun σ : Gal(L / K) =>
       X2 K L σ r)]
   rw [galoisGroup_sum_residue_eq_algebraMap_trace_of_unramifiedValuation_of_isIntegralClosure
@@ -4756,7 +4756,7 @@ open LocalFieldTheory.IsNonarchimedeanLocalField
 open Filter
  
 
-theorem normIntegerUnits_mem_principalUnits_of_unramifiedValuation_of_isIntegralClosure
+theorem qI
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -4768,7 +4768,7 @@ theorem normIntegerUnits_mem_principalUnits_of_unramifiedValuation_of_isIntegral
     (n : Nat) (u : 𝒪[L]ˣ) (hu : u ∈ X0 L n) :
     X12 K L u ∈ X0 K n := by
   apply principalUnits_of_integerUnitsMap_mem_principalUnits_of_unramifiedValuation K L n
-  exact integerUnitsMap_normIntegerUnits_mem_principalUnits_of_isIntegralClosure K L n u hu
+  exact qg K L n u hu
  
 
 noncomputable def X14
@@ -4783,7 +4783,7 @@ noncomputable def X14
     X0 L n →* X0 K n where
   toFun u :=
     ⟨X12 K L u.1,
-      normIntegerUnits_mem_principalUnits_of_unramifiedValuation_of_isIntegralClosure
+      qI
         K L n u.1 u.2⟩
   map_one' := by
     ext
@@ -4794,7 +4794,7 @@ noncomputable def X14
     simp
  
 @[simp]
-theorem principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_apply
+theorem qK
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -4864,23 +4864,23 @@ noncomputable def X18
     [LocalFieldTheory.ValuativeExtension K L] [IsIntegralClosure 𝒪[L] 𝒪[K] L]
     [Module.Finite 𝒪[K] 𝒪[L]]
     [LocalFieldTheory.IsNonarchimedeanLocalField.IsUnramifiedValuedExtension K L] (n : Nat) :
-    PrincipalUnitsSuccQuot L n →* PrincipalUnitsSuccQuot K n :=
-  principalUnitsSuccQuotLift n
+    qC L n →* qC K n :=
+  zb n
     ((X13 K n).comp
       (X14 K L n))
     (by
       intro u hu
       rw [MonoidHom.mem_ker, MonoidHom.comp_apply,
-        principalUnitsSuccQuotMk_eq_one_iff]
+        qk]
       change ((X14 K L n u :
           X0 K n) : 𝒪[K]ˣ) ∈ X0 K (n + 1)
-      simpa [principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_apply]
+      simpa [qK]
         using
-          normIntegerUnits_mem_principalUnits_of_unramifiedValuation_of_isIntegralClosure
+          qI
             K L (n + 1) u.1 hu)
  
 @[simp]
-theorem principalUnitsSuccQuotNormOfUnramifiedValuationOfIsIntegralClosure_mk
+theorem qi
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -4913,7 +4913,7 @@ theorem principalUnitsSuccQuotMap_normOfUnramifiedValuationOfIsIntegralClosure_o
         by
           classical
           exact Ideal.sum_mem _ fun σ _ =>
-            (integerRingEquiv_mem_maximalIdeal_pow L
+            (qP L
               (X2 K L σ) n
               (a : 𝒪[L])).2 a.2⟩
     X9 K L n
@@ -4923,8 +4923,8 @@ theorem principalUnitsSuccQuotMap_normOfUnramifiedValuationOfIsIntegralClosure_o
       X22 L n hn b := by
   classical
   intro b
-  rw [principalUnitsSuccQuotNormOfUnramifiedValuationOfIsIntegralClosure_mk,
-    principalUnitsSuccQuotMapOfUnramifiedValuation_mk]
+  rw [qi,
+    zQ]
   exact principalUnitsSuccQuotMk_eq_oneAdd_of_sub_one_sub_mem_succ L n hn
     (X40 K L n
       (X14 K L n
@@ -4961,7 +4961,7 @@ theorem quotientNorm_oneAdd_uniformizerPow_eq_trace
     [LocalFieldTheory.IsNonarchimedeanLocalField.IsUnramifiedValuedExtension K L]
     (n : Nat) (hn : 1 ≤ n) (r : 𝒪[L]) :
     let πL := X5 K L (X11 K)
-    let hπL := integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L
+    let hπL := qA K L
     let a : (𝓂[L] ^ n : Ideal 𝒪[L]) :=
       maximalIdealPowMulUniformizerPowMap L πL hπL n r
     Additive.ofMul
@@ -4979,7 +4979,7 @@ theorem quotientNorm_oneAdd_uniformizerPow_eq_trace
         X2 K L σ (a : 𝒪[L]),
       by
         exact Ideal.sum_mem _ fun σ _ =>
-          (integerRingEquiv_mem_maximalIdeal_pow L
+          (qP L
             (X2 K L σ) n
             (a : 𝒪[L])).2 a.2⟩
   have hnorm :=
@@ -4994,13 +4994,13 @@ theorem quotientNorm_oneAdd_uniformizerPow_eq_trace
       (algebraMap 𝓀[K] 𝓀[L]
         (Algebra.trace 𝓀[K] 𝓀[L] (IsLocalRing.residue 𝒪[L] r)))
   rw [hnorm]
-  rw [principalUnitsSuccQuotAddEquivResidueOfIrreducible_symm_apply]
+  rw [qu]
   change Additive.ofMul (X22 L n hn b) =
     X19 L n hn
       (X21 L πL hπL n
         (algebraMap 𝓀[K] 𝓀[L]
           (Algebra.trace 𝓀[K] 𝓀[L] (IsLocalRing.residue 𝒪[L] r))))
-  rw [← principalUnitsSuccQuotOfMaximalIdealPowSuccQuot_mk L n hn b]
+  rw [← qF L n hn b]
   change X19 L n hn
       (maximalIdealPowSuccQuotMk L n b) =
     X19 L n hn
@@ -5018,7 +5018,7 @@ theorem quotientNorm_oneAdd_uniformizerPow_eq_trace
       maximalIdealPowSuccQuotMulUniformizerPowMap L πL hπL n
         (Finset.univ.sum fun σ : Gal(L / K) =>
           X2 K L σ r) by
-    rw [maximalIdealPowSuccQuotMulUniformizerPowMap_apply]
+    rw [qX]
     apply congrArg (maximalIdealPowSuccQuotMk L n)
     apply Subtype.ext
     calc
@@ -5049,7 +5049,7 @@ theorem principalUnitsSuccQuotNormOfUnramifiedValuationOfIsIntegralClosure_oneAd
     (n : Nat) (hn : 1 ≤ n) (r : 𝒪[L]) :
     let πK := X11 K
     let πL := X5 K L πK
-    let hπL := integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L
+    let hπL := qA K L
     let a : (𝓂[L] ^ n : Ideal 𝒪[L]) :=
       maximalIdealPowMulUniformizerPowMap L πL hπL n r
     Additive.ofMul
@@ -5057,7 +5057,7 @@ theorem principalUnitsSuccQuotNormOfUnramifiedValuationOfIsIntegralClosure_oneAd
           (X13 L n
             (X16 L hn (a : 𝒪[L]) a.2))) =
       (X10 K πK
-        (chosenIntegerRingUniformizer_irreducible K) n hn).symm
+        (qB K) n hn).symm
         (Algebra.trace 𝓀[K] 𝓀[L] (IsLocalRing.residue 𝒪[L] r)) := by
   classical
   intro πK πL hπL a
@@ -5067,7 +5067,7 @@ theorem principalUnitsSuccQuotNormOfUnramifiedValuationOfIsIntegralClosure_oneAd
         (X16 L hn (a : 𝒪[L]) a.2))
   let y :=
     (X10 K πK
-      (chosenIntegerRingUniformizer_irreducible K) n hn).symm
+      (qB K) n hn).symm
       (Algebra.trace 𝓀[K] 𝓀[L] (IsLocalRing.residue 𝒪[L] r))
   have hxmap :
       MonoidHom.toAdditive (X9 K L n)
@@ -5084,7 +5084,7 @@ theorem principalUnitsSuccQuotNormOfUnramifiedValuationOfIsIntegralClosure_oneAd
           (algebraMap 𝓀[K] 𝓀[L]
             (Algebra.trace 𝓀[K] 𝓀[L] (IsLocalRing.residue 𝒪[L] r))) := by
     simpa [y, πK, πL, hπL, residueFieldMapOfValuationExtension_eq_algebraMap] using
-      principalUnitsSuccQuotAddEquivResidueOfIrreducible_symm_map K L n hn
+      qY K L n hn
         (Algebra.trace 𝓀[K] 𝓀[L] (IsLocalRing.residue 𝒪[L] r))
   have hmul : x = Additive.toMul y := by
     apply principalUnitsSuccQuotMapOfUnramifiedValuation_injective K L n hn
@@ -5109,9 +5109,9 @@ theorem principalUnitsSuccQuotNormOfUnramifiedValuationOfIsIntegralClosure_trace
     (n : Nat) (hn : 1 ≤ n) (x : 𝓀[L]) :
     let πK := X11 K
     let πL := X5 K L πK
-    let hπL := integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L
+    let hπL := qA K L
     let eK := X10 K πK
-      (chosenIntegerRingUniformizer_irreducible K) n hn
+      (qB K) n hn
     let eL := X10 L πL hπL n hn
     MonoidHom.toAdditive
         (X18 K L n)
@@ -5136,12 +5136,12 @@ noncomputable def principalUnitsSuccQuotTraceOfUnramifiedValuation (K L : Type u
     [Module.Finite 𝒪[K] 𝒪[L]]
     [LocalFieldTheory.IsNonarchimedeanLocalField.IsUnramifiedValuedExtension K L]
     (n : Nat) (hn : 1 ≤ n) :
-    Additive (PrincipalUnitsSuccQuot L n) →+ Additive (PrincipalUnitsSuccQuot K n) :=
+    Additive (qC L n) →+ Additive (qC K n) :=
   let πK := X11 K
   let πL := X5 K L πK
-  let hπL := integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L
+  let hπL := qA K L
   ((X10 K πK
-    (chosenIntegerRingUniformizer_irreducible K) n hn).symm.toAddMonoidHom).comp
+    (qB K) n hn).symm.toAddMonoidHom).comp
     ((Algebra.trace 𝓀[K] 𝓀[L]).toAddMonoidHom.comp
       (X10 L πL hπL n hn).toAddMonoidHom)
  
@@ -5160,9 +5160,9 @@ theorem principalUnitsSuccQuotTraceOfUnramifiedValuation_surjective
   intro y
   let πK := X11 K
   let πL := X5 K L πK
-  let hπL := integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L
+  let hπL := qA K L
   let eK := X10 K πK
-    (chosenIntegerRingUniformizer_irreducible K) n hn
+    (qB K) n hn
   let eL := X10 L πL hπL n hn
   obtain ⟨x, hx⟩ :=
     residueField_trace_surjective_of_valuationExtension K L (eK y)
@@ -5192,7 +5192,7 @@ theorem principalUnitsSuccQuotNormOfUnramifiedValuationOfIsIntegralClosure_eq_tr
   intro x
   let πK := X11 K
   let πL := X5 K L πK
-  let hπL := integerRingMap_uniformizer_irreducible_of_unramifiedValuation K L
+  let hπL := qA K L
   let eL := X10 L πL hπL n hn
   have hcoord :=
     principalUnitsSuccQuotNormOfUnramifiedValuationOfIsIntegralClosure_trace_coord
@@ -5274,12 +5274,12 @@ theorem principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_lift_mod_succ
       K L n hn (X13 K n y)
   obtain ⟨x, rfl⟩ := principalUnitsSuccQuotMk_surjective L n q
   refine ⟨x, ?_⟩
-  simpa [principalUnitsSuccQuotNormOfUnramifiedValuationOfIsIntegralClosure_mk]
+  simpa [qi]
     using hq
  
 
 
-theorem principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_div_lift_mem_succ
+theorem qd
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -5295,7 +5295,7 @@ theorem principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_div_lift_mem_
   obtain ⟨x, hx⟩ :=
     principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_lift_mod_succ K L n hn y
   refine ⟨x, ?_⟩
-  exact (principalUnitsSuccQuotMk_eq_iff_div_mem K n y
+  exact (qq K n y
     (X14 K L n x)).1 hx.symm
  
 
@@ -5317,7 +5317,7 @@ noncomputable def chosenPrincipalUnitsNormOfUnramifiedValuationOfIsIntegralClosu
     ⟨(y : 𝒪[K]ˣ) / X12 K L (s.1 : 𝒪[L]ˣ), s.2⟩
   have hnd : 1 ≤ n + d := le_trans hn (Nat.le_add_right n d)
   Classical.choose
-    (principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_div_lift_mem_succ
+    (qd
       K L (n + d) hnd r)
  
 
@@ -5345,7 +5345,7 @@ noncomputable def principalUnitsNormOfUnramifiedValuationOfIsIntegralClosureAppr
   let x' : X0 L n :=
     ⟨(s.1 : 𝒪[L]ˣ) * (z : 𝒪[L]ˣ),
       (X0 L n).mul_mem s.1.2
-        (principalUnits_antitone L (Nat.le_add_right n d) z.2)⟩
+        (zK L (Nat.le_add_right n d) z.2)⟩
   have hz :
       (((r / X14 K L
           (n + d) z : X0 K (n + d)) : 𝒪[K]ˣ) ∈
@@ -5354,7 +5354,7 @@ noncomputable def principalUnitsNormOfUnramifiedValuationOfIsIntegralClosureAppr
       have hnd : 1 ≤ n + d := le_trans hn (Nat.le_add_right n d)
       dsimp [z, chosenPrincipalUnitsNormOfUnramifiedValuationOfIsIntegralClosureApproxCorrection]
       exact Classical.choose_spec
-        (principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_div_lift_mem_succ
+        (qd
           K L (n + d) hnd r)
   refine ⟨x', ?_⟩
   have hresEq :
@@ -5366,7 +5366,7 @@ noncomputable def principalUnitsNormOfUnramifiedValuationOfIsIntegralClosureAppr
         (r : 𝒪[K]ˣ) /
           ((X14 K L
               (n + d) z : X0 K (n + d)) : 𝒪[K]ˣ)
-    simp only [x', r, principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_apply,
+    simp only [x', r, qK,
       (X12 K L).map_mul]
     exact div_mul_eq_div_div _ _ _
   rw [hresEq]
@@ -5491,7 +5491,7 @@ theorem principalUnitsCorrectionProduct_approxCorrectionSeqOfIsIntegralClosure
       simp [principalUnitsCorrectionProduct_zero,
         X4]
   | succ d ih =>
-      rw [principalUnitsCorrectionProduct_succ, ih]
+      rw [zw, ih]
       change
         (((X4
             K L n hn y d).1 : X0 L n) : 𝒪[L]ˣ) *
@@ -5578,7 +5578,7 @@ theorem eventually_normIntegerUnits_div_mem_principalUnits_of_tendsto_units_of_i
   have hdiv := eventually_div_mem_principalUnits_of_tendsto_units L n hf
   filter_upwards [hdiv] with d hd
   have hnorm : X12 K L (f d / x) ∈ X0 K n :=
-    normIntegerUnits_mem_principalUnits_of_unramifiedValuation_of_isIntegralClosure
+    qI
       K L n (f d / x) hd
   simpa [(X12 K L).map_div] using hnorm
  
@@ -5630,7 +5630,7 @@ theorem principalUnitsNormOfUnramifiedValuationOfIsIntegralClosureApproxState_li
             ((X4
               K L n hn y i).1 : 𝒪[L]ˣ)) ∈
         X0 K (n + d) :=
-    principalUnits_antitone K (Nat.add_le_add_left hdi n) herrDeep
+    zK K (Nat.add_le_add_left hdi n) herrDeep
   have heq :
       (y : 𝒪[K]ˣ) / X12 K L (x : 𝒪[L]ˣ) =
         ((y : 𝒪[K]ˣ) /
@@ -5694,7 +5694,7 @@ theorem principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_surjective
     principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_eq_of_error_mem_add_all
       K L n y x hmem
   apply Subtype.ext
-  simpa [principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_apply] using hEq.symm
+  simpa [qK] using hEq.symm
 end LocalClassFieldTheory
 end
 
@@ -5718,18 +5718,18 @@ noncomputable def X31
     [LocalFieldTheory.ValuativeExtension K L] [IsIntegralClosure 𝒪[L] 𝒪[K] L]
     [Module.Finite 𝒪[K] 𝒪[L]]
     [LocalFieldTheory.IsNonarchimedeanLocalField.IsUnramifiedValuedExtension K L] :
-    IntegerUnitsModPrincipalUnits L →* IntegerUnitsModPrincipalUnits K :=
-  integerUnitsModPrincipalUnitsLift
+    qE L →* qE K :=
+  zY
     ((X27 K).comp (X12 K L))
     (by
       intro u hu
       rw [MonoidHom.mem_ker, MonoidHom.comp_apply,
-        IntegerUnitsModPrincipalUnits_mk_eq_one_iff]
-      exact normIntegerUnits_mem_principalUnits_of_unramifiedValuation_of_isIntegralClosure
+        zZ]
+      exact qI
         K L 1 u hu)
  
 @[simp]
-theorem integerUnitsModPrincipalUnitsNormOfGaloisOfIsIntegralClosure_mk
+theorem qr
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -5760,8 +5760,8 @@ theorem residueUnitsMap_normIntegerUnits_eq_galoisGroup_residue_prod_of_isIntegr
         Units.mapEquiv
           (X48 K L σ).toMulEquiv
           (X34 L u)) := by
-  rw [residueUnitsMap_integerUnitsToResidueUnits K L (X12 K L u)]
-  rw [integerUnitsMap_normIntegerUnits_eq_galoisGroup_prod_of_isIntegralClosure K L u]
+  rw [za K L (X12 K L u)]
+  rw [qN K L u]
   rw [map_prod]
   apply Finset.prod_congr rfl
   intro σ _
@@ -5797,7 +5797,7 @@ theorem integerUnitsModPrincipalUnitsNormOfGaloisOfIsIntegralClosure_residue_alg
     [LocalFieldTheory.ValuativeExtension K L] [IsIntegralClosure 𝒪[L] 𝒪[K] L]
     [Module.Finite 𝒪[K] 𝒪[L]]
     [LocalFieldTheory.IsNonarchimedeanLocalField.IsUnramifiedValuedExtension K L]
-    (x : IntegerUnitsModPrincipalUnits L) :
+    (x : qE L) :
     X33 K L
         (X6 K
           (X31 K L x)) =
@@ -5805,7 +5805,7 @@ theorem integerUnitsModPrincipalUnitsNormOfGaloisOfIsIntegralClosure_residue_alg
         Units.mapEquiv
           (X26 K L σ).toMulEquiv
           (X6 L x)) := by
-  refine IntegerUnitsModPrincipalUnits.inductionOn
+  refine qE.inductionOn
     (motive := fun x =>
       X33 K L
           (X6 K
@@ -5816,9 +5816,9 @@ theorem integerUnitsModPrincipalUnitsNormOfGaloisOfIsIntegralClosure_residue_alg
             (X6 L x)))
     x ?_
   intro u
-  rw [integerUnitsModPrincipalUnitsNormOfGaloisOfIsIntegralClosure_mk]
-  rw [integerUnitsModPrincipalUnitsEquivResidueUnits_mk]
-  rw [integerUnitsModPrincipalUnitsEquivResidueUnits_mk]
+  rw [qr]
+  rw [qp]
+  rw [qp]
   exact
     residueUnitsMap_normIntegerUnits_eq_galoisGroup_residue_algEquiv_prod_of_isIntegralClosure
       K L u
@@ -5833,7 +5833,7 @@ theorem integerUnitsModPrincipalUnitsNormOfGaloisOfIsIntegralClosure_residue_bas
     [LocalFieldTheory.ValuativeExtension K L] [IsIntegralClosure 𝒪[L] 𝒪[K] L]
     [Module.Finite 𝒪[K] 𝒪[L]]
     [LocalFieldTheory.IsNonarchimedeanLocalField.IsUnramifiedValuedExtension K L]
-    (x : IntegerUnitsModPrincipalUnits L) :
+    (x : qE L) :
     X33 K L
         (X6 K
           (X31 K L x)) =
@@ -5895,7 +5895,7 @@ open LocalFieldTheory.IsNonarchimedeanLocalField
  
 
 
-theorem normIntegerUnits_surjective_unramified_of_isIntegralClosure
+theorem qw
     (K L : Type u)
     [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [Field L] [ValuativeRel L] [UniformSpace L] [IsUniformAddGroup L]
@@ -5909,15 +5909,15 @@ theorem normIntegerUnits_surjective_unramified_of_isIntegralClosure
   intro y
   obtain ⟨q, hq⟩ :=
     integerUnitsModPrincipalUnitsNormOfGaloisOfIsIntegralClosure_surjective_of_unramifiedValuation
-      K L (QuotientGroup.mk y : IntegerUnitsModPrincipalUnits K)
+      K L (QuotientGroup.mk y : qE K)
   obtain ⟨u, rfl⟩ := Quotient.exists_rep q
   have hclass :
-      (QuotientGroup.mk (X12 K L u) : IntegerUnitsModPrincipalUnits K) =
+      (QuotientGroup.mk (X12 K L u) : qE K) =
         QuotientGroup.mk y := by
     change X31 K L
         (X27 L u) =
       X27 K y at hq
-    rw [integerUnitsModPrincipalUnitsNormOfGaloisOfIsIntegralClosure_mk] at hq
+    rw [qr] at hq
     exact hq
   have hresInv : X12 K L u / y ∈ X0 K 1 :=
     (IntegerUnitsModPrincipalUnits_mk_eq_mk_iff K (X12 K L u) y).1 hclass
@@ -5932,7 +5932,7 @@ theorem normIntegerUnits_surjective_unramified_of_isIntegralClosure
   refine ⟨u * (z : 𝒪[L]ˣ), ?_⟩
   have hzUnits : X12 K L (z : 𝒪[L]ˣ) = y / X12 K L u := by
     have hzUnitsSub := congrArg (fun w : X0 K 1 => (w : 𝒪[K]ˣ)) hz
-    simpa [principalUnitsNormOfUnramifiedValuationOfIsIntegralClosure_apply, r]
+    simpa [qK, r]
       using hzUnitsSub
   calc
     X12 K L (u * (z : 𝒪[L]ˣ))
@@ -6122,7 +6122,7 @@ def maximalIdealPowSuccQuotLift
     ((Submodule.Quotient.eq (F.maximalIdealPowSuccSubmodule n)).1 hq)
  
 @[simp]
-theorem maximalIdealPowSuccQuotLift_mk
+theorem ql
     (F : DVF.{u, v} K) {P : Sort*} (n : ℕ)
     (f : ((F.maximalIdeal ^ n : Ideal F.valuationSubring) : Type u) → P)
     (h : ∀ a b, a - b ∈ F.maximalIdealPowSuccSubmodule n →
@@ -6509,7 +6509,7 @@ theorem mem_map_algebraMap_pow_smul_top_iff
       (R := R) (S := S) I n (x := x))
  
 
-theorem smodEq_map_algebraMap_pow_smul_top_iff
+theorem qs
     {S : Type*} [CommRing S] [Algebra R S] (I : Ideal R)
     {x y : S} (n : ℕ) :
     x ≡ y [SMOD ((I.map (algebraMap R S)) ^ n • ⊤ : Submodule S S)] ↔
@@ -6529,20 +6529,20 @@ theorem isPrecomplete_map_algebraMap_iff
           f m ≡ f n
             [SMOD ((I.map (algebraMap R S)) ^ m • ⊤ : Submodule S S)] := by
       intro m n hmn
-      exact (smodEq_map_algebraMap_pow_smul_top_iff (I := I) m).mpr (hf hmn)
+      exact (qs (I := I) m).mpr (hf hmn)
     obtain ⟨L, hL⟩ := IsPrecomplete.prec h hfS
     refine ⟨L, fun n => ?_⟩
-    exact (smodEq_map_algebraMap_pow_smul_top_iff (I := I) n).mp (hL n)
+    exact (qs (I := I) n).mp (hL n)
   · intro h
     refine ⟨fun f hf => ?_⟩
     have hfR :
         ∀ {m n : ℕ}, m ≤ n →
           f m ≡ f n [SMOD (I ^ m • ⊤ : Submodule R S)] := by
       intro m n hmn
-      exact (smodEq_map_algebraMap_pow_smul_top_iff (I := I) m).mp (hf hmn)
+      exact (qs (I := I) m).mp (hf hmn)
     obtain ⟨L, hL⟩ := IsPrecomplete.prec h hfR
     refine ⟨L, fun n => ?_⟩
-    exact (smodEq_map_algebraMap_pow_smul_top_iff (I := I) n).mpr (hL n)
+    exact (qs (I := I) n).mpr (hL n)
  
 
 theorem isAdicComplete_map_algebraMap_iff
@@ -6912,7 +6912,7 @@ theorem target_valuationSubring_mem_integralClosure_of_moduleFinite
   simpa using hz_L
  
 
-def targetValuationSubringToIntegralClosureOfModuleFinite
+def zC
     (base : CompleteDVF.{u, v} K) (target : CompleteDVF.{w, x} L)
     [base.valuation.HasExtension target.valuation]
     [Module.Finite base.toDVF.valuationSubring target.toDVF.valuationSubring]
@@ -6934,7 +6934,7 @@ omit [FiniteDimensional K L] in
     [Module.Finite base.toDVF.valuationSubring target.toDVF.valuationSubring]
     [IsScalarTower base.toDVF.valuationSubring target.toDVF.valuationSubring L]
     (z : target.toDVF.valuationSubring) :
-    ((targetValuationSubringToIntegralClosureOfModuleFinite
+    ((zC
       (K := K) (L := L) base target z :
         integralClosure base.toDVF.valuationSubring L) : L) = z :=
   rfl
@@ -6950,7 +6950,7 @@ theorem integralClosureToTargetValuationSubringOfHasExtension_surjective_of_modu
       (X37
         (K := K) (L := L) base target) := by
   intro z
-  refine ⟨targetValuationSubringToIntegralClosureOfModuleFinite
+  refine ⟨zC
     (K := K) (L := L) base target z, ?_⟩
   ext
   rfl
@@ -7030,16 +7030,16 @@ omit [FiniteDimensional K L] in
   integralClosureRingEquivTargetValuationSubringOfModuleFinite_apply
     (K := K) (L := L) base target z
  
-theorem base_valuationSubring_isFractionRing (base : CompleteDVF.{u, v} K) :
+theorem qx (base : CompleteDVF.{u, v} K) :
     IsFractionRing base.toDVF.valuationSubring K :=
   (Valuation.valuationSubring.integers (v := base.valuation)).isFractionRing
  
-theorem base_valuationSubring_isIntegrallyClosed
+theorem zi
     (base : CompleteDVF.{u, v} K) :
     IsIntegrallyClosed base.toDVF.valuationSubring := by
   exact inferInstanceAs (IsIntegrallyClosed base.valuation.valuationSubring)
  
-theorem base_valuationSubring_isNoetherianRing
+theorem zO
     (base : CompleteDVF.{u, v} K) :
     IsNoetherianRing base.toDVF.valuationSubring := by
   have : IsDiscreteValuationRing base.toDVF.valuationSubring :=
@@ -7077,15 +7077,15 @@ theorem integralClosure_faithfulSMul :
 omit [base.valuation.HasExtension target.valuation] in
  
 
-theorem moduleFinite_integralClosureIntegers
+theorem zx
     [Algebra.IsSeparable K L] :
     Module.Finite base.toDVF.valuationSubring (X1 base target) := by
   let : IsFractionRing base.toDVF.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qx (K := K) base
   let : IsIntegrallyClosed base.toDVF.valuationSubring :=
-    base_valuationSubring_isIntegrallyClosed (K := K) base
+    zi (K := K) base
   let : IsNoetherianRing base.toDVF.valuationSubring :=
-    base_valuationSubring_isNoetherianRing (K := K) base
+    zO (K := K) base
   exact
     (show Module.Finite base.toDVF.valuationSubring
         (integralClosure base.toDVF.valuationSubring L) from
@@ -7098,7 +7098,7 @@ theorem integralClosure_quasiFinite
     [Algebra.IsSeparable K L] :
     Algebra.QuasiFinite base.toDVF.valuationSubring (X1 base target) := by
   let : Module.Finite base.toDVF.valuationSubring (X1 base target) :=
-    (moduleFinite_integralClosureIntegers base target)
+    (zx base target)
   infer_instance
 omit [base.valuation.HasExtension target.valuation] in
  
@@ -7258,7 +7258,7 @@ theorem integralClosure_base_maximal_fiber_subsingleton_of_includeRight_henselia
 omit [base.valuation.HasExtension target.valuation] in
  
 
-theorem integralClosure_base_maximal_fiber_subsingleton_of_henselianRing_maximalIdeal_map
+theorem qT
     [Algebra.IsSeparable K L]
     [HenselianRing (X1 base target)
       (base.maximalIdeal.map
@@ -7282,15 +7282,15 @@ omit [base.valuation.HasExtension target.valuation] in
 
 
 
-theorem integralClosure_base_maximal_map_henselianRing
+theorem zV
     [Algebra.IsSeparable K L] :
     HenselianRing (X1 base target)
       (base.maximalIdeal.map
         (algebraMap base.toDVF.valuationSubring (X1 base target))) := by
   let : IsNoetherianRing base.toDVF.valuationSubring :=
-    base_valuationSubring_isNoetherianRing (K := K) base
+    zO (K := K) base
   let : Module.Finite base.toDVF.valuationSubring (X1 base target) :=
-    (moduleFinite_integralClosureIntegers base target)
+    (zx base target)
   have : IsAdicComplete base.maximalIdeal base.toDVF.valuationSubring :=
     base.isAdicComplete
   have hcomplete : IsAdicComplete base.maximalIdeal (X1 base target) :=
@@ -7357,7 +7357,7 @@ omit [base.valuation.HasExtension target.valuation] in
 theorem integralClosure_isFractionRing :
     IsFractionRing (X1 base target) L := by
   let : IsFractionRing base.toDVF.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qx (K := K) base
   exact
     (show IsFractionRing (integralClosure base.toDVF.valuationSubring L) L from
       integralClosure.isFractionRing_of_finite_extension K L)
@@ -7453,7 +7453,7 @@ theorem integralClosure_isLocalRing_of_primesOver_base_maximal_eq_singleton
 omit [base.valuation.HasExtension target.valuation] in
  
 
-theorem integralClosure_isLocalRing_of_base_maximal_fiber_subsingleton
+theorem qt
     [Subsingleton
       (PrimeSpectrum (base.maximalIdeal.Fiber (X1 base target)))] :
     IsLocalRing (X1 base target) := by
@@ -7475,11 +7475,11 @@ theorem integralClosure_valuationRing_of_isLocalRing
     [IsLocalRing (X1 base target)] :
     ValuationRing (X1 base target) := by
   let : IsFractionRing base.toDVF.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qx (K := K) base
   let : IsIntegrallyClosed base.toDVF.valuationSubring :=
-    base_valuationSubring_isIntegrallyClosed (K := K) base
+    zi (K := K) base
   let : IsNoetherianRing base.toDVF.valuationSubring :=
-    base_valuationSubring_isNoetherianRing (K := K) base
+    zO (K := K) base
   let : IsDomain (X1 base target) := by
     exact inferInstanceAs
       (IsDomain (integralClosure base.toDVF.valuationSubring L))
@@ -7492,7 +7492,7 @@ theorem integralClosure_valuationRing_of_isLocalRing
 omit [base.valuation.HasExtension target.valuation] in
  
 
-theorem integralClosure_mem_or_inv_of_isLocalRing
+theorem zf
     [Algebra.IsSeparable K L]
     [IsLocalRing (X1 base target)] :
     ∀ z : L,
@@ -7589,7 +7589,7 @@ theorem hasExtension_valuation_of_valuationSubring_pullback
  
 
 
-theorem integralClosure_mem_valuationSubring_of_hasExtension
+theorem zI
     {ΓL : Type x} [LinearOrderedCommGroupWithZero ΓL]
     (vK : _root_.Valuation K ΓK) (vL : _root_.Valuation L ΓL)
     [vK.HasExtension vL] (z : integralClosure vK.valuationSubring L) :
@@ -7661,7 +7661,7 @@ def integralClosureValuationSubringOfMemOrInv
   ValuationSubring.mem_ofSubring _ _ z
  
 
-theorem integralClosureValuationSubringOfMemOrInv_pullback
+theorem zN
     (vK : _root_.Valuation K ΓK)
     (hval :
       ∀ z : L,
@@ -7686,7 +7686,7 @@ theorem integralClosureValuationSubringOfMemOrInv_hasExtension
       (integralClosureValuationSubringOfMemOrInv (L := L) vK hval).valuation := by
   exact hasExtension_valuation_of_valuationSubring_pullback vK
     (integralClosureValuationSubringOfMemOrInv (L := L) vK hval)
-    (integralClosureValuationSubringOfMemOrInv_pullback (L := L) vK hval)
+    (zN (L := L) vK hval)
  
 
 
@@ -7742,7 +7742,7 @@ theorem integralClosureValuationSubringOfMemOrInv_le_valuationSubring_of_hasExte
     exact
       (mem_integralClosureValuationSubringOfMemOrInv
         (L := L) vK hval z).1 hz
-  exact integralClosure_mem_valuationSubring_of_hasExtension
+  exact zI
     (L := L) vK vL ⟨z, hz_integral⟩
  
 
@@ -7790,7 +7790,7 @@ def integralClosureToValuationSubringOfHasExtension
     integralClosure vK.valuationSubring L →+* vL.valuationSubring where
   toFun z :=
     ⟨(z : L),
-      integralClosure_mem_valuationSubring_of_hasExtension
+      zI
         (L := L) vK vL z⟩
   map_zero' := by ext; simp
   map_one' := by ext; simp
@@ -7904,7 +7904,7 @@ def X28
         (L := L) base.valuation hval where
   toFun a :=
     ⟨algebraMap K L (a : K),
-      (integralClosureValuationSubringOfMemOrInv_pullback
+      (zN
         (L := L) base.valuation hval (a : K)).2 a.2⟩
   map_zero' := by ext; simp
   map_one' := by ext; simp
@@ -7958,7 +7958,7 @@ omit [FiniteDimensional K L] in
 
 
 
-theorem idealOfLE_comap_integralClosureValuationSubringIntegerMap_eq_maximalIdeal
+theorem qf
     {ΓL : Type x} [LinearOrderedCommGroupWithZero ΓL]
     (base : CompleteDVF.{u, v} K) (vL : _root_.Valuation L ΓL)
     [base.valuation.HasExtension vL]
@@ -8044,7 +8044,7 @@ theorem prime_eq_maximalIdeal_of_comap_integralClosureValuationSubringIntegerMap
     integralClosureValuationSubringOfMemOrInv_hasExtension
       (L := L) base.valuation hval
   let : IsFractionRing base.valuationSubring K :=
-    base_valuationSubring_isFractionRing (K := K) base
+    qx (K := K) base
   let : IsDiscreteValuationRing base.valuationSubring :=
     base.valuationSubring_isDiscreteValuationRing
   let : IsDedekindDomain base.valuationSubring := inferInstance
@@ -8096,7 +8096,7 @@ variable [Algebra K L] [FiniteDimensional K L]
 variable (base : CompleteDVF.{u, v} K) (target : CompleteDVF.{w, x} L)
 variable [base.valuation.HasExtension target.valuation]
  
-def HasUniqueValuationExtension (base : CompleteDVF.{u, v} K)
+def qJ (base : CompleteDVF.{u, v} K)
     (target : CompleteDVF.{w, x} L) : Prop :=
   ∀ {Gamma' : Type y} [LinearOrderedCommGroupWithZero Gamma']
     (v' : _root_.Valuation L Gamma') [base.valuation.HasExtension v'],
@@ -8140,7 +8140,7 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_forall_cent
             IsLocalRing.maximalIdeal
               (ValuationTheory.DiscreteValuationField.Valuation.integralClosureValuationSubringOfMemOrInv
                 (L := L) base.valuation hval)) :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) := by
+    qJ.{u, v, w, x, y}                          (base := base) (target := target) := by
   let B :=
     ValuationTheory.DiscreteValuationField.Valuation.integralClosureValuationSubringOfMemOrInv
       (L := L) base.valuation hval
@@ -8187,7 +8187,7 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_unique_prim
           (K := K) (L := L) base hval
       ∀ P : Ideal B, P.IsPrime → P.comap i = base.maximalIdeal →
         P = IsLocalRing.maximalIdeal B) :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) := by
+    qJ.{u, v, w, x, y}                          (base := base) (target := target) := by
   let B :=
     ValuationTheory.DiscreteValuationField.Valuation.integralClosureValuationSubringOfMemOrInv
       (L := L) base.valuation hval
@@ -8197,7 +8197,7 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_unique_prim
   refine
     (hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_forall_center_eq_maximalIdeal
       (K := K) (L := L) (base := base) (target := target)  hval ?_ ?_ :
-        HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target))
+        qJ.{u, v, w, x, y} (base := base) (target := target))
   · let htarget_le : B ≤ target.valuation.valuationSubring :=
       ValuationTheory.DiscreteValuationField.Valuation.integralClosureValuationSubringOfMemOrInv_le_valuationSubring_of_hasExtension
         (L := L) base.valuation target.valuation hval
@@ -8206,7 +8206,7 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_unique_prim
       (by infer_instance)
       (by
         simpa [B, htarget_le, i] using
-          idealOfLE_comap_integralClosureValuationSubringIntegerMap_eq_maximalIdeal
+          qf
             (K := K) (L := L) base target.valuation hval)
   · intro Gamma' _ v' hExt
     let : base.valuation.HasExtension v' := hExt
@@ -8218,7 +8218,7 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_unique_prim
       (by infer_instance)
       (by
         simpa [B, hv_le, i] using
-          idealOfLE_comap_integralClosureValuationSubringIntegerMap_eq_maximalIdeal
+          qf
             (K := K) (L := L) base v' hval)
  
 
@@ -8234,7 +8234,7 @@ theorem hasUniqueValuationExtension_of_integralClosure_mem_or_inv
       ∀ z : L,
         z ∈ (integralClosure base.valuationSubring L).toSubring ∨
           z⁻¹ ∈ (integralClosure base.valuationSubring L).toSubring) :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) :=
+    qJ.{u, v, w, x, y} (base := base) (target := target) :=
   (hasUniqueValuationExtension_of_integralClosure_mem_or_inv_of_unique_primes_over_base_maximal base target)
     hval
     (by
@@ -8260,9 +8260,9 @@ theorem hasUniqueValuationExtension_of_integralClosure_isLocalRing
 
     [Algebra.IsSeparable K L]
     [IsLocalRing (X1 base target)] :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) :=
+    qJ.{u, v, w, x, y} (base := base) (target := target) :=
   (hasUniqueValuationExtension_of_integralClosure_mem_or_inv base target)
-    (integralClosure_mem_or_inv_of_isLocalRing base target)
+    (zf base target)
  
 
 
@@ -8275,13 +8275,13 @@ theorem hasUniqueValuationExtension_of_integralClosure_base_maximal_fiber_subsin
     [Algebra.IsSeparable K L]
     [Subsingleton
       (PrimeSpectrum (base.maximalIdeal.Fiber (X1 base target)))] :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) := by
+    qJ.{u, v, w, x, y}                          (base := base) (target := target) := by
   let : IsLocalRing (X1 base target) :=
-    (integralClosure_isLocalRing_of_base_maximal_fiber_subsingleton base target)
+    (qt base target)
   exact
     (hasUniqueValuationExtension_of_integralClosure_isLocalRing
       (K := K) (L := L) (base := base) (target := target)  :
-        HasUniqueValuationExtension.{u, v, w, x, y}
+        qJ.{u, v, w, x, y}
           (base := base) (target := target))
  
 
@@ -8295,14 +8295,14 @@ theorem hasUniqueValuationExtension_of_integralClosure_base_maximal_map_henselia
     [HenselianRing (X1 base target)
       (base.maximalIdeal.map
         (algebraMap base.valuationSubring (X1 base target)))] :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) := by
+    qJ.{u, v, w, x, y}                          (base := base) (target := target) := by
   let : Subsingleton
       (PrimeSpectrum (base.maximalIdeal.Fiber (X1 base target))) :=
-    (integralClosure_base_maximal_fiber_subsingleton_of_henselianRing_maximalIdeal_map base target)
+    (qT base target)
   exact
     (hasUniqueValuationExtension_of_integralClosure_base_maximal_fiber_subsingleton
       (K := K) (L := L) (base := base) (target := target)  :
-        HasUniqueValuationExtension.{u, v, w, x, y}
+        qJ.{u, v, w, x, y}
           (base := base) (target := target))
  
 
@@ -8314,15 +8314,15 @@ theorem hasUniqueValuationExtension_of_integralClosure_base_maximal_map_henselia
 theorem hasUniqueValuationExtension_of_finite_separable
 
     [Algebra.IsSeparable K L] :
-    HasUniqueValuationExtension.{u, v, w, x, y} (base := base) (target := target) := by
+    qJ.{u, v, w, x, y}                          (base := base) (target := target) := by
   let : HenselianRing (X1 base target)
       (base.maximalIdeal.map
         (algebraMap base.valuationSubring (X1 base target))) :=
-    (integralClosure_base_maximal_map_henselianRing base target)
+    (zV base target)
   exact
     (hasUniqueValuationExtension_of_integralClosure_base_maximal_map_henselianRing
       (K := K) (L := L) (base := base) (target := target)  :
-        HasUniqueValuationExtension.{u, v, w, x, y}
+        qJ.{u, v, w, x, y}
           (base := base) (target := target))
  
 
@@ -8336,18 +8336,18 @@ theorem integralClosure_mem_or_inv_of_finite_separable
   let : HenselianRing (X1 base target)
       (base.maximalIdeal.map
         (algebraMap base.valuationSubring (X1 base target))) :=
-    (integralClosure_base_maximal_map_henselianRing base target)
+    (zV base target)
   let : Subsingleton
       (PrimeSpectrum (base.maximalIdeal.Fiber (X1 base target))) :=
-    (integralClosure_base_maximal_fiber_subsingleton_of_henselianRing_maximalIdeal_map base target)
+    (qT base target)
   let : IsLocalRing (X1 base target) :=
-    (integralClosure_isLocalRing_of_base_maximal_fiber_subsingleton base target)
-  exact (integralClosure_mem_or_inv_of_isLocalRing base target)
+    (qt base target)
+  exact (zf base target)
 omit [FiniteDimensional K L] [base.valuation.HasExtension target.valuation] in
  
 
 theorem target_valuationSubring_eq_of_hasUniqueValuationExtension
-    (huniq : HasUniqueValuationExtension.{u, v, w, x, w}
+    (huniq : qJ.{u, v, w, x, w}
       (base := base) (target := target))
     (B : ValuationSubring L) [base.valuation.HasExtension B.valuation] :
     target.valuation.valuationSubring = B := by
@@ -8368,7 +8368,7 @@ theorem target_valuationSubring_eq_of_finite_separable
   exact target_valuationSubring_eq_of_hasUniqueValuationExtension
     (K := K) (L := L) (base := base) (target := target)
     ((hasUniqueValuationExtension_of_finite_separable base target) :
-      HasUniqueValuationExtension.{u, v, w, x, w}
+      qJ.{u, v, w, x, w}
         (base := base) (target := target)) B
  
 
@@ -8575,7 +8575,7 @@ theorem localCompleteDVFValuation_hasExtension
       (ValuativeRel.valuation K) (ValuativeRel.valuation L) x
  
 
-theorem localCompleteDVF_integerRing_isIntegralClosure
+theorem zU
     (K : Type u) (L : Type v) [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
@@ -9125,32 +9125,32 @@ abbrev FiniteIdeleGroupOf
   Πʳ v : HeightOneSpectrum R,
     [(v.adicCompletion F)ˣ, (v.adicCompletionIntegers F).units]
  
-abbrev FiniteIdeleGroup :=
+abbrev qm :=
   FiniteIdeleGroupOf (𝓞 K) K
  
-abbrev InfiniteIdeleGroup :=
+abbrev zP :=
   (NumberField.InfiniteAdeleRing K)ˣ
  
-abbrev IdeleGroup :=
-  InfiniteIdeleGroup K × FiniteIdeleGroup K
-namespace FiniteIdeleGroup
+abbrev qG :=
+  zP K × qm K
+namespace qm
 variable {K}
  
 def component (v : HeightOneSpectrum (𝓞 K)) :
-    FiniteIdeleGroup K →* (v.adicCompletion K)ˣ where
+    qm K →* (v.adicCompletion K)ˣ where
   toFun a := a v
   map_one' := rfl
   map_mul' _ _ := rfl
-end FiniteIdeleGroup
-namespace InfiniteIdeleGroup
+end qm
+namespace zP
 variable {K}
  
 def component (v : InfinitePlace K) :
-    InfiniteIdeleGroup K →* v.Completionˣ :=
+    zP K →* v.Completionˣ :=
   (Pi.evalMonoidHom (fun w : InfinitePlace K ↦ w.Completionˣ) v).comp
     ContinuousMulEquiv.piUnits.toMonoidHom
-end InfiniteIdeleGroup
-namespace IdeleGroup
+end zP
+namespace qG
 variable {K}
  
 
@@ -9167,17 +9167,17 @@ def finiteEquivFiniteAdeleUnitsOf
     (fun v : HeightOneSpectrum R ↦ v.adicCompletion F)).symm
  
 def infiniteComponent (v : InfinitePlace K) :
-    IdeleGroup K →* v.Completionˣ :=
-  (InfiniteIdeleGroup.component v).comp (MonoidHom.fst _ _)
+    qG K →* v.Completionˣ :=
+  (zP.component v).comp (MonoidHom.fst _ _)
  
 def finiteComponent (v : HeightOneSpectrum (𝓞 K)) :
-    IdeleGroup K →* (v.adicCompletion K)ˣ :=
-  (FiniteIdeleGroup.component v).comp (MonoidHom.snd _ _)
+    qG K →* (v.adicCompletion K)ˣ :=
+  (qm.component v).comp (MonoidHom.snd _ _)
  
 
 
 def finiteEquivFiniteAdeleUnits :
-    FiniteIdeleGroup K ≃*
+    qm K ≃*
       (IsDedekindDomain.FiniteAdeleRing (𝓞 K) K)ˣ :=
   finiteEquivFiniteAdeleUnitsOf (𝓞 K) K
  
@@ -9186,11 +9186,11 @@ def finiteEquivFiniteAdeleUnits :
 
 
 def equivAdeleRingUnits :
-    IdeleGroup K ≃* (NumberField.AdeleRing (𝓞 K) K)ˣ :=
-  ((MulEquiv.refl (InfiniteIdeleGroup K)).prodCongr
+    qG K ≃* (NumberField.AdeleRing (𝓞 K) K)ˣ :=
+  ((MulEquiv.refl (zP K)).prodCongr
       (finiteEquivFiniteAdeleUnits (K := K))).trans
     MulEquiv.prodUnits.symm
-end IdeleGroup
+end qG
 end
 end
 
@@ -9200,14 +9200,14 @@ open scoped NumberField
 open NumberField IsDedekindDomain
 noncomputable section
 variable (K : Type*) [Field K] [NumberField K]
-namespace IdeleGroup
+namespace qG
  
-def principalIdele : Kˣ →* IdeleGroup K :=
+def principalIdele : Kˣ →* qG K :=
   (equivAdeleRingUnits (K := K)).symm.toMonoidHom.comp
     (Units.map (algebraMap K (NumberField.AdeleRing (𝓞 K) K)))
 variable {K}
 variable (K)
-end IdeleGroup
+end qG
 end
 end
 
@@ -9225,9 +9225,9 @@ variable
 abbrev X41 :=
   NumberField.AdeleRing (𝓞 K) K ⊗[K] L
  
-abbrev RelativeIdeleGroup :=
+abbrev qD :=
   (X41 K L)ˣ
-namespace RelativeIdeleGroup
+namespace qD
 instance baseAdeleRingNontrivial :
     Nontrivial (NumberField.AdeleRing (𝓞 K) K) :=
   Function.Injective.nontrivial
@@ -9242,18 +9242,18 @@ def adeleInclusion :
     (A := NumberField.AdeleRing (𝓞 K) K) (B := L)).toRingHom
  
 def inclusion :
-    IdeleGroup K →* RelativeIdeleGroup K L :=
+    qG K →* qD K L :=
   (Units.map (adeleInclusion K L)).comp
-    (IdeleGroup.equivAdeleRingUnits (K := K)).toMonoidHom
+    (qG.equivAdeleRingUnits (K := K)).toMonoidHom
  
 
 def norm :
-    RelativeIdeleGroup K L →* IdeleGroup K :=
-  (IdeleGroup.equivAdeleRingUnits (K := K)).symm.toMonoidHom.comp
+    qD K L →* qG K :=
+  (qG.equivAdeleRingUnits (K := K)).symm.toMonoidHom.comp
     (Units.map
       (Algebra.norm
         (NumberField.AdeleRing (𝓞 K) K)))
-end RelativeIdeleGroup
+end qD
 end
 end
 
@@ -9262,7 +9262,7 @@ section
 open scoped BigOperators TensorProduct
 open NumberField
 noncomputable section
-namespace RelativeIdeleGroup
+namespace qD
 universe u v w
 variable
     {K : Type u} {L : Type v}
@@ -9331,7 +9331,7 @@ theorem eval₂_normPolynomial_baseChange
     LinearMap.det_eq_sign_charpoly_coeff,
     Module.finrank_baseChange]
   rfl
-end RelativeIdeleGroup
+end qD
 end
 end
 
@@ -9348,7 +9348,7 @@ variable
     [FiniteDimensional K L]
  
 
-def infiniteAdeleComponentAlgHom
+def zW
     (v : InfinitePlace K) :
     NumberField.AdeleRing (𝓞 K) K →ₐ[K]
       v.Completion :=
@@ -9361,7 +9361,7 @@ def infiniteAdeleComponentAlgHom
 theorem infiniteAdeleComponentAlgHom_apply
     (v : InfinitePlace K)
     (a : NumberField.AdeleRing (𝓞 K) K) :
-    infiniteAdeleComponentAlgHom v a = a.1 v :=
+    zW v a = a.1 v :=
   rfl
  
 
@@ -9370,7 +9370,7 @@ def X43
     X41 K L →ₐ[K]
       v.Completion ⊗[K] L :=
   Algebra.TensorProduct.map
-    (infiniteAdeleComponentAlgHom v)
+    (zW v)
     (AlgHom.id K L)
 omit [NumberField L] [FiniteDimensional K L] in
 @[simp]
@@ -9383,7 +9383,7 @@ theorem relativeAdeleInfiniteComponent_tmul
   simp [X43]
  
 
-def finiteAdeleComponentAlgHom
+def ze
     (v : HeightOneSpectrum (𝓞 K)) :
     NumberField.AdeleRing (𝓞 K) K →ₐ[K]
       v.adicCompletion K :=
@@ -9401,7 +9401,7 @@ def finiteAdeleComponentAlgHom
 theorem finiteAdeleComponentAlgHom_apply
     (v : HeightOneSpectrum (𝓞 K))
     (a : NumberField.AdeleRing (𝓞 K) K) :
-    finiteAdeleComponentAlgHom v a = a.2 v :=
+    ze v a = a.2 v :=
   rfl
 omit [NumberField L] [FiniteDimensional K L] in
  
@@ -9411,7 +9411,7 @@ def X45
     X41 K L →ₐ[K]
       v.adicCompletion K ⊗[K] L :=
   Algebra.TensorProduct.map
-    (finiteAdeleComponentAlgHom v)
+    (ze v)
     (AlgHom.id K L)
 omit [NumberField L] [FiniteDimensional K L] in
 @[simp]
@@ -9455,23 +9455,23 @@ theorem map_norm_tensorProduct_baseChange
         f
           (MvPolynomial.eval₂ (algebraMap K A)
             ((Algebra.TensorProduct.basis A b).repr z)
-            (RelativeIdeleGroup.normPolynomial b)) := by
-      rw [RelativeIdeleGroup.eval₂_normPolynomial_baseChange]
+            (qD.normPolynomial                 b)) := by
+      rw [qD.eval₂_normPolynomial_baseChange]
     _ =
         MvPolynomial.eval₂
           (f.toRingHom.comp (algebraMap K A))
           (fun i => f
             ((Algebra.TensorProduct.basis A b).repr z i))
-          (RelativeIdeleGroup.normPolynomial b) :=
+          (qD.normPolynomial b) :=
       MvPolynomial.hom_eval₂
-        (RelativeIdeleGroup.normPolynomial b)
+        (qD.normPolynomial b)
         (algebraMap K A) f.toRingHom _
     _ =
         MvPolynomial.eval₂ (algebraMap K B)
           ((Algebra.TensorProduct.basis B b).repr
             (Algebra.TensorProduct.map f
               (AlgHom.id K L) z))
-          (RelativeIdeleGroup.normPolynomial b) := by
+          (qD.normPolynomial                 b) := by
       congr 1
       · ext x
         exact f.commutes x
@@ -9481,20 +9481,20 @@ theorem map_norm_tensorProduct_baseChange
         Algebra.norm B
           (Algebra.TensorProduct.map f
             (AlgHom.id K L) z) :=
-      RelativeIdeleGroup.eval₂_normPolynomial_baseChange
+      qD.eval₂_normPolynomial_baseChange
         B b _
  
-def RelativeIdeleGroup.infiniteComponent
+def qD.infiniteComponent
     (v : InfinitePlace K) :
-    RelativeIdeleGroup K L →*
+    qD K L →*
       (v.Completion ⊗[K] L)ˣ :=
   Units.map
     (X43
       (K := K) (L := L) v).toRingHom
  
-def RelativeIdeleGroup.finiteComponent
+def qD.finiteComponent
     (v : HeightOneSpectrum (𝓞 K)) :
-    RelativeIdeleGroup K L →*
+    qD K L →*
       (v.adicCompletion K ⊗[K] L)ˣ :=
   Units.map
     (X45
@@ -9509,17 +9509,17 @@ omit [NumberField L] in
  
 
 @[simp]
-theorem RelativeIdeleGroup.finiteComponent_norm
+theorem qD.finiteComponent_norm
     (v : HeightOneSpectrum (𝓞 K))
-    (a : RelativeIdeleGroup K L) :
-    IdeleGroup.finiteComponent v
-        (RelativeIdeleGroup.norm K L a) =
+    (a : qD K L) :
+    qG.finiteComponent v
+        (qD.norm K L a) =
       localTensorNorm (K := K) (L := L) v
-        (RelativeIdeleGroup.finiteComponent
+        (qD.finiteComponent
           (K := K) (L := L) v a) := by
   apply Units.ext
   change
-    finiteAdeleComponentAlgHom v
+    ze v
         (Algebra.norm
           (NumberField.AdeleRing (𝓞 K) K)
           (a : X41 K L)) =
@@ -9529,23 +9529,23 @@ theorem RelativeIdeleGroup.finiteComponent_norm
           (a : X41 K L))
   exact map_norm_tensorProduct_baseChange
     (K := K) (L := L)
-    (finiteAdeleComponentAlgHom v)
+    (ze v)
     (a : X41 K L)
 omit [NumberField L] in
  
 
 @[simp]
-theorem RelativeIdeleGroup.infiniteComponent_norm
+theorem qD.infiniteComponent_norm
     (v : InfinitePlace K)
-    (a : RelativeIdeleGroup K L) :
-    IdeleGroup.infiniteComponent v
-        (RelativeIdeleGroup.norm K L a) =
+    (a : qD K L) :
+    qG.infiniteComponent v
+        (qD.norm K L a) =
       Units.map (Algebra.norm v.Completion)
-        (RelativeIdeleGroup.infiniteComponent
+        (qD.infiniteComponent
           (K := K) (L := L) v a) := by
   apply Units.ext
   change
-    infiniteAdeleComponentAlgHom v
+    zW v
         (Algebra.norm
           (NumberField.AdeleRing (𝓞 K) K)
           (a : X41 K L)) =
@@ -9555,7 +9555,7 @@ theorem RelativeIdeleGroup.infiniteComponent_norm
           (a : X41 K L))
   exact map_norm_tensorProduct_baseChange
     (K := K) (L := L)
-    (infiniteAdeleComponentAlgHom v)
+    (zW v)
     (a : X41 K L)
 end
 end
@@ -9595,7 +9595,7 @@ noncomputable def X46
   (relativeAdeleBasis (K := K) (L := L)).repr z i
 omit [NumberField L] in
  
-theorem relativeAdele_eq_sum_tmul_coefficients
+theorem zm
     (z : X41 K L) :
     z =
       ∑ i : X32 (K := K) (L := L),
@@ -9624,7 +9624,7 @@ theorem relativeAdeleFiniteComponent_eq_sum_tmul_coefficients
     congrArg
       (X45
         (K := K) (L := L) w)
-      (relativeAdele_eq_sum_tmul_coefficients
+      (zm
         (K := K) (L := L) z)
   simpa only [map_sum,
     relativeAdeleFiniteComponent_tmul] using h
@@ -9644,7 +9644,7 @@ theorem relativeAdeleInfiniteComponent_eq_sum_tmul_coefficients
     congrArg
       (X43
         (K := K) (L := L) w)
-      (relativeAdele_eq_sum_tmul_coefficients
+      (zm
         (K := K) (L := L) z)
   simpa only [map_sum,
     relativeAdeleInfiniteComponent_tmul] using h
@@ -9652,7 +9652,7 @@ omit [NumberField L] in
  
 
 
-def RelativeBasisIntegralAt
+def zs
     (w : HeightOneSpectrum (𝓞 K))
     (x : w.adicCompletion K ⊗[K] L) : Prop :=
   ∃ c :
@@ -9666,13 +9666,13 @@ def RelativeBasisIntegralAt
 omit [NumberField L] in
  
 
-def RelativeBasisIntegralUnitAt
+def zX
     (w : HeightOneSpectrum (𝓞 K))
     (x : (w.adicCompletion K ⊗[K] L)ˣ) : Prop :=
-  RelativeBasisIntegralAt
+  zs
       (K := K) (L := L) w
       (x : w.adicCompletion K ⊗[K] L) ∧
-    RelativeBasisIntegralAt
+    zs
       (K := K) (L := L) w
       ((x⁻¹ : (w.adicCompletion K ⊗[K] L)ˣ) :
         w.adicCompletion K ⊗[K] L)
@@ -9708,7 +9708,7 @@ noncomputable def relativeAdeleOfCoefficients
     (K := K) (L := L)).symm a
 omit [NumberField L] in
 @[simp]
-theorem relativeAdeleCoefficient_ofCoefficients
+theorem zj
     (a :
       X32 (K := K) (L := L) →
         NumberField.AdeleRing (𝓞 K) K)
@@ -9898,7 +9898,7 @@ noncomputable def X56
       (K := K) (L := L) a)
 omit [NumberField L] in
 @[simp]
-theorem relativeAdeleOfLocalData_infiniteComponent
+theorem qz
     (a : X60 (K := K) (L := L))
     (w : InfinitePlace K) :
     X43
@@ -9915,7 +9915,7 @@ theorem relativeAdeleOfLocalData_infiniteComponent
   intro i
   rw [relativeAdeleInfiniteComponent_basis_repr]
   have h :=
-    relativeAdeleCoefficient_ofCoefficients
+    zj
       (K := K) (L := L)
       (relativeLocalAdeleCoefficient
         (K := K) (L := L) a) i
@@ -9924,7 +9924,7 @@ theorem relativeAdeleOfLocalData_infiniteComponent
       q.1 w) h
 omit [NumberField L] in
 @[simp]
-theorem relativeAdeleOfLocalData_finiteComponent
+theorem zF
     (a : X60 (K := K) (L := L))
     (w : HeightOneSpectrum (𝓞 K)) :
     X45
@@ -9941,7 +9941,7 @@ theorem relativeAdeleOfLocalData_finiteComponent
   intro i
   rw [relativeAdeleFiniteComponent_basis_repr]
   have h :=
-    relativeAdeleCoefficient_ofCoefficients
+    zj
       (K := K) (L := L)
       (relativeLocalAdeleCoefficient
         (K := K) (L := L) a) i
@@ -10003,7 +10003,7 @@ noncomputable def RelativeLocalIdeleData.inverse
  
 noncomputable def X61
     (a : RelativeLocalIdeleData (K := K) (L := L)) :
-    RelativeIdeleGroup K L := by
+    qD                 K L := by
   let x :=
     X56
       (K := K) (L := L) a.value
@@ -10014,8 +10014,8 @@ noncomputable def X61
     apply relativeAdele_ext_of_components
     · intro w
       rw [map_mul,
-        relativeAdeleOfLocalData_infiniteComponent,
-        relativeAdeleOfLocalData_infiniteComponent,
+        qz,
+        qz,
         map_one]
       change
         (((a.infinite w) * (a.infinite w)⁻¹ :
@@ -10024,8 +10024,8 @@ noncomputable def X61
       simp
     · intro w
       rw [map_mul,
-        relativeAdeleOfLocalData_finiteComponent,
-        relativeAdeleOfLocalData_finiteComponent,
+        zF,
+        zF,
         map_one]
       change
         (((a.finite w) * (a.finite w)⁻¹ :
@@ -10038,7 +10038,7 @@ omit [NumberField L] in
 theorem relativeIdeleOfLocalData_infiniteComponent
     (a : RelativeLocalIdeleData (K := K) (L := L))
     (w : InfinitePlace K) :
-    RelativeIdeleGroup.infiniteComponent
+    qD.infiniteComponent
         (K := K) (L := L) w
         (X61
           (K := K) (L := L) a) =
@@ -10051,7 +10051,7 @@ theorem relativeIdeleOfLocalData_infiniteComponent
           (K := K) (L := L) a.value) =
       (a.infinite w :
         w.Completion ⊗[K] L)
-  rw [relativeAdeleOfLocalData_infiniteComponent]
+  rw [qz]
   change
     (↑(a.infinite w) :
       w.Completion ⊗[K] L) =
@@ -10063,7 +10063,7 @@ omit [NumberField L] in
 theorem relativeIdeleOfLocalData_finiteComponent
     (a : RelativeLocalIdeleData (K := K) (L := L))
     (w : HeightOneSpectrum (𝓞 K)) :
-    RelativeIdeleGroup.finiteComponent
+    qD.finiteComponent
         (K := K) (L := L) w
         (X61
           (K := K) (L := L) a) =
@@ -10076,7 +10076,7 @@ theorem relativeIdeleOfLocalData_finiteComponent
           (K := K) (L := L) a.value) =
       (a.finite w :
         w.adicCompletion K ⊗[K] L)
-  rw [relativeAdeleOfLocalData_finiteComponent]
+  rw [zF]
   change
     (↑(a.finite w) :
       w.adicCompletion K ⊗[K] L) =
@@ -10466,7 +10466,7 @@ omit [NumberField L] [IsGalois K L] in
 theorem relativeBasisIntegralAt_repr_mem
     (w : HeightOneSpectrum (𝓞 K))
     (x : w.adicCompletion K ⊗[K] L)
-    (hx : RelativeBasisIntegralAt
+    (hx : zs
       (K := K) (L := L) w x)
     (i : X32 (K := K) (L := L)) :
     (Algebra.TensorProduct.basis
@@ -10554,7 +10554,7 @@ def infiniteTensorDetNorm
     (v.Completion ⊗[K] L)ˣ →* v.Completionˣ :=
   Units.map (Algebra.norm v.Completion)
  
-def infiniteTensorNormSubgroup
+def zd
     (v : InfinitePlace K) :
     Subgroup v.Completionˣ :=
   (infiniteTensorDetNorm (K := K) (L := L) v).range
@@ -10563,7 +10563,7 @@ def infiniteTensorNormSubgroup
 theorem infinitePositiveSubgroup_le_infiniteTensorNormSubgroup
     (v : InfinitePlace K) :
     RayClass.infinitePositiveSubgroup v ≤
-      infiniteTensorNormSubgroup (K := K) (L := L) v := by
+      zd                         (K := K) (L := L) v := by
   intro x hx
   let n := Module.finrank K L
   have hn : 0 < n :=
@@ -10605,7 +10605,7 @@ omit [NumberField L] [IsGalois K L] in
 
 
 theorem exists_relativeIdele_norm_eq_of_localTensorPreimages
-    (a : IdeleGroup K)
+    (a : qG K)
     (zInfinite :
       ∀ w : InfinitePlace K,
         (w.Completion ⊗[K] L)ˣ)
@@ -10616,18 +10616,18 @@ theorem exists_relativeIdele_norm_eq_of_localTensorPreimages
       ∀ w : InfinitePlace K,
         infiniteTensorDetNorm (K := K) (L := L) w
             (zInfinite w) =
-          IdeleGroup.infiniteComponent w a)
+          qG.infiniteComponent w a)
     (hFinite :
       ∀ w : HeightOneSpectrum (𝓞 K),
         _root_.localTensorNorm
             (K := K) (L := L) w (zFinite w) =
-          IdeleGroup.finiteComponent w a)
+          qG.finiteComponent w a)
     (hIntegral :
       ∀ᶠ w : HeightOneSpectrum (𝓞 K) in Filter.cofinite,
-        RelativeBasisIntegralUnitAt
+        zX
           (K := K) (L := L) w (zFinite w)) :
-    ∃ z : RelativeIdeleGroup K L,
-      RelativeIdeleGroup.norm K L z = a := by
+    ∃ z : qD K L,
+      qD.norm                 K L z = a := by
   let d : RelativeLocalIdeleData (K := K) (L := L) :=
     { infinite := zInfinite
       finite := zFinite
@@ -10645,23 +10645,23 @@ theorem exists_relativeIdele_norm_eq_of_localTensorPreimages
   · apply ContinuousMulEquiv.piUnits.injective
     funext w
     change
-      IdeleGroup.infiniteComponent w
-          (RelativeIdeleGroup.norm K L
+      qG.infiniteComponent w
+          (qD.norm K L
             (X61
               (K := K) (L := L) d)) =
-        IdeleGroup.infiniteComponent w a
-    rw [RelativeIdeleGroup.infiniteComponent_norm,
+        qG.infiniteComponent w a
+    rw [qD.infiniteComponent_norm,
       relativeIdeleOfLocalData_infiniteComponent]
     exact hInfinite w
   · apply RestrictedProduct.ext
     intro w
     change
-      IdeleGroup.finiteComponent w
-          (RelativeIdeleGroup.norm K L
+      qG.finiteComponent w
+          (qD.norm K L
             (X61
               (K := K) (L := L) d)) =
-        IdeleGroup.finiteComponent w a
-    rw [RelativeIdeleGroup.finiteComponent_norm,
+        qG.finiteComponent w a
+    rw [qD.finiteComponent_norm,
       relativeIdeleOfLocalData_finiteComponent]
     exact hFinite w
 omit [NumberField L] [IsGalois K L] in
@@ -10669,11 +10669,11 @@ omit [NumberField L] [IsGalois K L] in
 
 
 theorem idele_mem_relativeNorm_range_of_localNorms_with_integralPreimages
-    (a : IdeleGroup K)
+    (a : qG K)
     (hInfinite :
       ∀ w : InfinitePlace K,
-        IdeleGroup.infiniteComponent w a ∈
-          infiniteTensorNormSubgroup
+        qG.infiniteComponent w a ∈
+          zd
             (K := K) (L := L) w)
     (zFinite :
       ∀ w : HeightOneSpectrum (𝓞 K),
@@ -10682,19 +10682,19 @@ theorem idele_mem_relativeNorm_range_of_localNorms_with_integralPreimages
       ∀ w : HeightOneSpectrum (𝓞 K),
         _root_.localTensorNorm
             (K := K) (L := L) w (zFinite w) =
-          IdeleGroup.finiteComponent w a)
+          qG.finiteComponent w a)
     (hIntegral :
       ∀ᶠ w : HeightOneSpectrum (𝓞 K) in Filter.cofinite,
-        RelativeBasisIntegralUnitAt
+        zX
           (K := K) (L := L) w (zFinite w)) :
-    a ∈ (RelativeIdeleGroup.norm K L).range := by
+    a ∈ (qD.norm                 K L).range := by
   have hInfinite' :
       ∀ w : InfinitePlace K,
         ∃ z : (w.Completion ⊗[K] L)ˣ,
           infiniteTensorDetNorm (K := K) (L := L) w z =
-            IdeleGroup.infiniteComponent w a := by
+            qG.infiniteComponent         w a := by
     intro w
-    simpa [infiniteTensorNormSubgroup] using hInfinite w
+    simpa [zd] using hInfinite w
   choose zInfinite hNorm using hInfinite'
   obtain ⟨z, hz⟩ :=
     exists_relativeIdele_norm_eq_of_localTensorPreimages
@@ -10708,7 +10708,7 @@ section
 open scoped NumberField Classical TensorProduct
 open NumberField IsDedekindDomain
 noncomputable section
-namespace IdeleGroup
+namespace qG
 variable {K : Type*} [Field K] [NumberField K]
  
 
@@ -10729,7 +10729,7 @@ private theorem infinitePlaceValue_same
     (M := fun u : InfinitePlace K ↦ u.Completionˣ) v x
 omit [NumberField K] in
 @[simp]
-private theorem infinitePlaceValue_of_ne
+private theorem zl
     (v w : InfinitePlace K)
     (x : v.Completionˣ)
     (h : w ≠ v) :
@@ -10740,7 +10740,7 @@ private theorem infinitePlaceValue_of_ne
 
 def infinitePlaceIdele
     (v : InfinitePlace K) :
-    v.Completionˣ →* IdeleGroup K where
+    v.Completionˣ →* qG K where
   toFun x :=
     (ContinuousMulEquiv.piUnits.symm
       (X52 v x), 1)
@@ -10750,7 +10750,7 @@ def infinitePlaceIdele
       by_cases hw : w = v
       · subst w
         exact infinitePlaceValue_same v 1
-      · exact infinitePlaceValue_of_ne v w 1 hw
+      · exact zl v w 1 hw
     apply Prod.ext
     · change
         ContinuousMulEquiv.piUnits.symm
@@ -10765,9 +10765,9 @@ def infinitePlaceIdele
       by_cases hw : w = v
       · subst w
         simp
-      · simp [infinitePlaceValue_of_ne v w x hw,
-          infinitePlaceValue_of_ne v w y hw,
-          infinitePlaceValue_of_ne v w (x * y) hw]
+      · simp [zl v w x hw,
+          zl v w y hw,
+          zl v w (x * y) hw]
     apply Prod.ext
     · change
         ContinuousMulEquiv.piUnits.symm
@@ -10792,7 +10792,7 @@ private theorem finitePlaceValue_same
     X57 v x v = x := by
   simp [X57]
 @[simp]
-private theorem finitePlaceValue_of_ne
+private theorem zR
     (v w : HeightOneSpectrum (𝓞 K))
     (x : (v.adicCompletion K)ˣ)
     (h : w ≠ v) :
@@ -10802,7 +10802,7 @@ private theorem finitePlaceValue_of_ne
 
 def finitePlaceIdele
     (v : HeightOneSpectrum (𝓞 K)) :
-    (v.adicCompletion K)ˣ →* IdeleGroup K where
+    (v.adicCompletion K)ˣ →* qG K where
   toFun x :=
     (1,
       ⟨X57 v x, by
@@ -10812,7 +10812,7 @@ def finitePlaceIdele
           rw [Filter.eventually_cofinite]
           simp
         filter_upwards [hAway] with w hw
-        rw [finitePlaceValue_of_ne v w x hw]
+        rw [zR v w x hw]
         exact Subgroup.one_mem _⟩)
   map_one' := by
     apply Prod.ext
@@ -10823,7 +10823,7 @@ def finitePlaceIdele
       by_cases hw : w = v
       · subst w
         simp
-      · simp [finitePlaceValue_of_ne v w 1 hw]
+      · simp [zR v w 1 hw]
   map_mul' x y := by
     apply Prod.ext
     · simp
@@ -10834,36 +10834,36 @@ def finitePlaceIdele
       by_cases hw : w = v
       · subst w
         simp
-      · simp [finitePlaceValue_of_ne v w x hw,
-          finitePlaceValue_of_ne v w y hw,
-          finitePlaceValue_of_ne v w (x * y) hw]
+      · simp [zR v w x hw,
+          zR v w y hw,
+          zR v w (x * y) hw]
  
 
 @[simp]
-theorem finitePlaceIdele_finiteComponent_same
+theorem zr
     (v : HeightOneSpectrum (𝓞 K))
     (x : (v.adicCompletion K)ˣ) :
-    IdeleGroup.finiteComponent v
+    qG.finiteComponent v
         (finitePlaceIdele v x) = x :=
   finitePlaceValue_same v x
  
 @[simp]
-theorem finitePlaceIdele_finiteComponent_of_ne
+theorem zo
     (v w : HeightOneSpectrum (𝓞 K))
     (x : (v.adicCompletion K)ˣ)
     (h : w ≠ v) :
-    IdeleGroup.finiteComponent w
+    qG.finiteComponent w
         (finitePlaceIdele v x) = 1 :=
-  finitePlaceValue_of_ne v w x h
-end IdeleGroup
-namespace RelativeIdeleGroup
+  zR v w x h
+end qG
+namespace qD
 section Relative
 variable
     {K : Type*} [Field K] [NumberField K]
     {L : Type*} [Field L] [NumberField L] [Algebra K L]
     [FiniteDimensional K L]
 end Relative
-end RelativeIdeleGroup
+end qD
 end
 end
 
@@ -10891,29 +10891,29 @@ end
 /- TunnellPrincipalGluing -/
 section
 namespace TunnellPrincipalGluing
-open NumberField IsDedekindDomain IdeleGroup
+open NumberField IsDedekindDomain qG
 open scoped NumberField TensorProduct Classical IsMulCommutative
 noncomputable section
 variable {D N:Type} [Field D] [NumberField D] [Field N] [Algebra D N] [FiniteDimensional D N]
 abbrev U (u:(𝓞 D)ˣ):Dˣ:=Units.map (algebraMap (𝓞 D) D).toMonoidHom u
-abbrev a (u:(𝓞 D)ˣ):IdeleGroup D:=principalIdele D (U u)
+abbrev a (u:(𝓞 D)ˣ):qG D:=principalIdele D (U u)
 abbrev x (u:(𝓞 D)ˣ) (v:HeightOneSpectrum (𝓞 D)): (v.adicCompletion D)ˣ:=finiteComponent v (a u)
 abbrev X63 (u:(𝓞 D)ˣ) (v:HeightOneSpectrum (𝓞 D)):=finitePlaceIdele v (x u v)
 abbrev A (D:Type) [Field D] [NumberField D]:=AdeleRing (𝓞 D) D
 abbrev rel (D N:Type) [Field D] [NumberField D] [Field N] [Algebra D N]:Subgroup (A D)ˣ:=
   (Units.map (algebraMap D (A D)).toMonoidHom).range ⊔ (Units.map (Algebra.norm (A D) : A D⊗[D]N →* A D)).range
 theorem mem_of_norm (u:(𝓞 D)ˣ) (v:HeightOneSpectrum (𝓞 D))
-    (h:a u/X63 u v∈(RelativeIdeleGroup.norm D N).range):
+    (h:a u/X63 u v∈(qD.norm D N).range):
     equivAdeleRingUnits (X63 u v) ∈rel D N := by
   obtain ⟨t,ht⟩:=h
   apply Subgroup.mem_sup.mpr
   refine ⟨_,⟨U u,rfl⟩,_,⟨t⁻¹,rfl⟩,?_⟩
   apply equivAdeleRingUnits.symm.injective
   rw [map_mul,map_inv,map_inv,MulEquiv.symm_apply_apply]
-  change a u * (RelativeIdeleGroup.norm D N t)⁻¹=X63 u v
+  change a u * (qD.norm D N t)⁻¹=X63 u v
   rw [ht,inv_div, mul_comm,div_mul_cancel]
-theorem complex_norm (complex:∀ i:InfinitePlace D,i.IsComplex) (b:IdeleGroup D) (i:InfinitePlace D):
-    infiniteComponent i b∈infiniteTensorNormSubgroup (L:=N) i := by
+theorem complex_norm (complex:∀ i:InfinitePlace D,i.IsComplex) (b:qG D) (i:InfinitePlace D):
+    infiniteComponent i b∈zd                         (L:=N) i := by
   apply infinitePositiveSubgroup_le_infiniteTensorNormSubgroup
   apply (RayClass.mem_infinitePositiveSubgroup_iff _ _).mpr
   intro hi
@@ -10922,7 +10922,7 @@ theorem assemble (u:(𝓞 D)ˣ) (v:HeightOneSpectrum (𝓞 D))
     (complex:∀ i:InfinitePlace D,i.IsComplex)
     (z:∀ s:HeightOneSpectrum (𝓞 D),(s.adicCompletion D⊗[D]N)ˣ)
     (hz:∀ s,s≠v → localTensorNorm (L:=N) s (z s)=x u s)
-    (hint:∀ᶠ s in Filter.cofinite, RelativeBasisIntegralUnitAt (K:=D) (L:=N) s (z s)) :
+    (hint:∀ᶠ s in Filter.cofinite, zX (K:=D) (L:=N) s (z s)) :
     equivAdeleRingUnits (X63 u v) ∈ rel D N := by
   classical
   let y (s:HeightOneSpectrum (𝓞 D)) : (s.adicCompletion D⊗[D]N)ˣ:=if s=v then 1 else z s
@@ -10932,8 +10932,8 @@ theorem assemble (u:(𝓞 D)ˣ) (v:HeightOneSpectrum (𝓞 D))
     rw [map_div]
     by_cases e:s=v
     · subst s
-      rw [show y v=1 by simp [y],map_one,show finiteComponent v (X63 u v)=x u v from finitePlaceIdele_finiteComponent_same _ _,x,div_self']
-    · simp [y,e,X63,finitePlaceIdele_finiteComponent_of_ne _ _ _ e,hz _ e,x]
+      rw [show y v=1 by simp [y],map_one,show finiteComponent v (X63 u v)=x u v from zr _ _,x,div_self']
+    · simp [y,e,X63,zo _ _ _ e,hz _ e,x]
   · filter_upwards [Filter.eventually_cofinite_ne v,hint] with s hs hi
     simpa [y,hs] using hi
 theorem canonical (u:(𝓞 D)ˣ) (v:HeightOneSpectrum (𝓞 D))
@@ -10941,9 +10941,9 @@ theorem canonical (u:(𝓞 D)ˣ) (v:HeightOneSpectrum (𝓞 D))
     ∃ z:(A D)ˣ,z.val.1=1 ∧ z.val.2 v=(u.val.val:v.adicCompletion D) ∧
     (∀ w:HeightOneSpectrum (𝓞 D),w≠v → z.val.2 w=1) ∧ z∈rel D N := by
   refine ⟨equivAdeleRingUnits (X63 u v),rfl,?_,?_,h⟩
-  · exact congrArg Units.val (finitePlaceIdele_finiteComponent_same v (x u v))
+  · exact congrArg Units.val (zr v (x u v))
   · intro w hw
-    exact congrArg Units.val (finitePlaceIdele_finiteComponent_of_ne v w (x u v) hw)
+    exact congrArg Units.val (zo v w (x u v) hw)
 end
 end TunnellPrincipalGluing
 end
@@ -10999,13 +10999,13 @@ theorem eventually_integral (n:N) :
 theorem unit_integral (z:∀ s:HeightOneSpectrum (𝓞 D),(T N s)ˣ)
     (tr:∀ (s:HeightOneSpectrum (𝓞 D)) (t:T N s),IsIntegral (O s) t → IsIntegral (O s) (Algebra.trace (V s) (T N s) t))
     (hi:∀ᶠ s in Filter.cofinite,IsIntegral (O s) ((z s):T N s) ∧ IsIntegral (O s) (↑((z s)⁻¹):T N s)) :
-    ∀ᶠ s in Filter.cofinite,RelativeBasisIntegralUnitAt (K:=D) (L:=N) s (z s) := by
+    ∀ᶠ s in Filter.cofinite,zX                          (K:=D) (L:=N) s (z s) := by
   classical
   let b:=X30 (K:=D) (L:=N)
   have ev:∀ᶠ s in Filter.cofinite,∀ i,IsIntegral (O s) ((1:V s)⊗ₜ[D]b.traceDual i):=
     Filter.eventually_all.mpr (fun i=>eventually_integral (D:=D) (b.traceDual i))
   filter_upwards [ev,hi] with s hs hu
-  have H(t:T N s)(ht:IsIntegral (O s) t):RelativeBasisIntegralAt (K:=D) (L:=N) s t:=by
+  have H(t:T N s)(ht:IsIntegral (O s) t):zs                      (K:=D) (L:=N) s t:=by
     let B:=Algebra.TensorProduct.basis (V s) b
     have co(i):IsIntegral (O s) (B.repr t i):= (coord b s t i) ▸ tr s _ (ht.mul (hs i))
     choose c hc using fun i=>IsIntegrallyClosed.isIntegral_iff.mp (co i)
@@ -11060,12 +11060,12 @@ theorem local_units (v:HeightOneSpectrum (𝓞 D)) (t:HeightOneSpectrum (𝓞 N)
   letI : IsGalois K L := hgal
   letI he : Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L) :=
     TunnellDenseCompletions.extension v t hr f hf hc
-  haveI : IsIntegralClosure ((ValuativeRel.valuation (L)).integer) ((ValuativeRel.valuation (K)).integer) L := localCompleteDVF_integerRing_isIntegralClosure K L
+  haveI : IsIntegralClosure ((ValuativeRel.valuation (L)).integer) ((ValuativeRel.valuation (K)).integer) L := zU K L
   haveI : Module.Finite ((ValuativeRel.valuation (K)).integer) ((ValuativeRel.valuation (L)).integer) := IsIntegralClosure.finite ((ValuativeRel.valuation (K)).integer) K L ((ValuativeRel.valuation (L)).integer)
   have hi := @TunnellUnramifiedCompletion.indices D N _ _ _ _ _ _ _ v t ht f hf hc hK hL he hr
   letI : IsUnramifiedValuedExtension K L := ⟨hi⟩
   obtain ⟨a,ha⟩ := TunnellCompletionUnits.unit D v u
-  obtain ⟨y,hy⟩ := normIntegerUnits_surjective_unramified_of_isIntegralClosure K L a
+  obtain ⟨y,hy⟩ := qw K L a
   letI:Algebra (v.adicCompletionIntegers D) L:=Algebra.compHom L (algebraMap (v.adicCompletionIntegers D) K)
   have integ (b:(ValuativeRel.valuation L).integer):IsIntegral (v.adicCompletionIntegers D) (b:L):=by
     have h:IsIntegral (ValuativeRel.valuation K).integer (b:L):=(IsIntegralClosure.isIntegral (ValuativeRel.valuation K).integer L b).algebraMap
@@ -11270,7 +11270,7 @@ theorem lift_field (v:HeightOneSpectrum (𝓞 D)) (t:HeightOneSpectrum (𝓞 N))
   letI : IsGalois K L := hgal
   letI he : Valuation.HasExtension (ValuativeRel.valuation K) (ValuativeRel.valuation L) :=
     TunnellDenseCompletions.extension v t hr f hf hc
-  haveI : IsIntegralClosure ((ValuativeRel.valuation (L)).integer) ((ValuativeRel.valuation (K)).integer) L := localCompleteDVF_integerRing_isIntegralClosure K L
+  haveI : IsIntegralClosure ((ValuativeRel.valuation (L)).integer) ((ValuativeRel.valuation (K)).integer) L := zU K L
   haveI : Module.Finite ((ValuativeRel.valuation (K)).integer) ((ValuativeRel.valuation (L)).integer) := IsIntegralClosure.finite ((ValuativeRel.valuation (K)).integer) K L ((ValuativeRel.valuation (L)).integer)
   have hi := @TunnellUnramifiedCompletion.indices D N _ _ _ _ _ _ _ v t ht f hf hc hK hL he hr
   letI : IsUnramifiedValuedExtension K L := ⟨hi⟩
@@ -11280,7 +11280,7 @@ theorem lift_field (v:HeightOneSpectrum (𝓞 D)) (t:HeightOneSpectrum (𝓞 N))
     val_inv := Subtype.ext u.val_inv
     inv_val := Subtype.ext u.inv_val }
   have ha : (a.val : K) = u.val := rfl
-  obtain ⟨y,hy⟩ := normIntegerUnits_surjective_unramified_of_isIntegralClosure K L a
+  obtain ⟨y,hy⟩ := qw K L a
   letI:Algebra (v.adicCompletionIntegers D) L:=Algebra.compHom L (algebraMap (v.adicCompletionIntegers D) K)
   have integ (b:(ValuativeRel.valuation L).integer):IsIntegral (v.adicCompletionIntegers D) (b:L):=by
     have h:IsIntegral (ValuativeRel.valuation K).integer (b:L):=(IsIntegralClosure.isIntegral (ValuativeRel.valuation K).integer L b).algebraMap
@@ -11291,7 +11291,7 @@ theorem lift_field (v:HeightOneSpectrum (𝓞 D)) (t:HeightOneSpectrum (𝓞 N))
 end
 end TunnellPrincipalProduct
 namespace TunnellKummerLocal
-open NumberField IsDedekindDomain IdeleGroup TunnellIntegralTensorBasis
+open NumberField IsDedekindDomain qG TunnellIntegralTensorBasis
 open scoped Classical NumberField TensorProduct TunnellIntegralTensorBasis
 noncomputable section
 variable {D N:Type} [Field D] [NumberField D] [Field N] [NumberField N]
@@ -11814,15 +11814,15 @@ variable (K : Type*) [Field K] [NumberField K]
  
  
  
-namespace FiniteIdeleGroup
+namespace qm
 variable {K}
  
-end FiniteIdeleGroup
-namespace InfiniteIdeleGroup
+end qm
+namespace zP
 variable {K}
  
-end InfiniteIdeleGroup
-namespace IdeleGroup
+end zP
+namespace qG
 variable {K}
  
 
@@ -11836,7 +11836,7 @@ variable {K}
 
 
 
-end IdeleGroup
+end qG
 end
 end
 
@@ -11846,7 +11846,7 @@ open scoped NumberField
 open NumberField IsDedekindDomain
 noncomputable section
 variable (K : Type*) [Field K] [NumberField K]
-namespace IdeleGroup
+namespace qG
  
 variable {K}
  
@@ -11867,9 +11867,9 @@ theorem infiniteComponent_principalIdele
   rfl
 variable (K)
  
-def principalSubgroup : Subgroup (IdeleGroup K) :=
+def principalSubgroup : Subgroup (qG K) :=
   (principalIdele K).range
-end IdeleGroup
+end qG
 end
 end
 
@@ -11879,10 +11879,10 @@ open scoped NumberField RestrictedProduct
 open NumberField IsDedekindDomain
 noncomputable section
 variable {K : Type*} [Field K] [NumberField K]
-namespace FiniteIdeleGroup
+namespace qm
  
 def supportedAt (S : Set (HeightOneSpectrum (𝓞 K))) :
-    Subgroup (FiniteIdeleGroup K) where
+    Subgroup (qm K) where
   carrier := {a | ∀ v, v ∉ S →
     a v ∈ (v.adicCompletionIntegers K).units}
   one_mem' _ _ := Submonoid.one_mem _
@@ -11895,18 +11895,18 @@ theorem supportedAt_mono {S T : Set (HeightOneSpectrum (𝓞 K))}
     supportedAt (K := K) S ≤ supportedAt (K := K) T := by
   intro a ha v hv
   exact ha v (fun h => hv (hST h))
-end FiniteIdeleGroup
-namespace IdeleGroup
+end qm
+namespace qG
  
 
 def supportedAt (S : Set (HeightOneSpectrum (𝓞 K))) :
-    Subgroup (IdeleGroup K) :=
+    Subgroup (qG K) :=
   Subgroup.comap (MonoidHom.snd _ _)
-    (FiniteIdeleGroup.supportedAt S)
+    (qm.supportedAt S)
 @[simp]
 theorem mem_supportedAt_iff
     (S : Set (HeightOneSpectrum (𝓞 K)))
-    (a : IdeleGroup K) :
+    (a : qG K) :
     a ∈ supportedAt (K := K) S ↔
       ∀ v, v ∉ S →
         a.2 v ∈ (v.adicCompletionIntegers K).units :=
@@ -11915,8 +11915,8 @@ theorem supportedAt_mono {S T : Set (HeightOneSpectrum (𝓞 K))}
     (hST : S ⊆ T) :
     supportedAt (K := K) S ≤ supportedAt (K := K) T :=
   Subgroup.comap_mono
-    (FiniteIdeleGroup.supportedAt_mono hST)
-end IdeleGroup
+    (qm.supportedAt_mono hST)
+end qG
  
 
 abbrev SUnitGroup
@@ -11944,13 +11944,13 @@ variable
     [FiniteDimensional K L] [IsGalois K L]
  
 
-theorem principalIdele_mem_supportedAt_iff_sUnit
+theorem zG
     (T : Finset (HeightOneSpectrum (𝓞 L)))
     (x : Lˣ) :
-    IdeleGroup.principalIdele L x ∈
-        IdeleGroup.supportedAt (K := L) (T : Set _) ↔
+    qG.principalIdele L x ∈
+        qG.supportedAt (K := L) (T : Set _) ↔
       x ∈ SUnitGroup (K := L) T := by
-  rw [IdeleGroup.mem_supportedAt_iff, mem_SUnitGroup_iff]
+  rw [qG.mem_supportedAt_iff, mem_SUnitGroup_iff]
   constructor
   · intro hx W hW
     have hunit := hx W (by simpa using hW)
@@ -11959,11 +11959,11 @@ theorem principalIdele_mem_supportedAt_iff_sUnit
         at hunit
     change
       Valued.v
-          (((IdeleGroup.finiteComponent W
-            (IdeleGroup.principalIdele L x) :
+          (((qG.finiteComponent W
+            (qG.principalIdele L x) :
               (W.adicCompletion L)ˣ) :
             W.adicCompletion L)) = 1 at hunit
-    rw [IdeleGroup.finiteComponent_principalIdele,
+    rw [qG.finiteComponent_principalIdele,
       HeightOneSpectrum.valuedAdicCompletion_eq_valuation'] at hunit
     exact hunit
   · intro hx W hW
@@ -11971,11 +11971,11 @@ theorem principalIdele_mem_supportedAt_iff_sUnit
       HeightOneSpectrum.adicCompletionIntegers.mem_units_iff_valued_eq_one]
     change
       Valued.v
-          (((IdeleGroup.finiteComponent W
-            (IdeleGroup.principalIdele L x) :
+          (((qG.finiteComponent W
+            (qG.principalIdele L x) :
               (W.adicCompletion L)ˣ) :
             W.adicCompletion L)) = 1
-    rw [IdeleGroup.finiteComponent_principalIdele,
+    rw [qG.finiteComponent_principalIdele,
       HeightOneSpectrum.valuedAdicCompletion_eq_valuation']
     exact hx W (by simpa using hW)
 end
@@ -11993,38 +11993,38 @@ variable {K : Type*} [Field K] [NumberField K]
 def X59
     (n : ℕ+)
     (S T : Finset (HeightOneSpectrum (𝓞 K))) :
-    Subgroup (IdeleGroup K) :=
+    Subgroup (qG K) :=
   (⨅ w : InfinitePlace K,
       ((powMonoidHom (n : ℕ) :
         w.Completionˣ →* w.Completionˣ).range).comap
-        (IdeleGroup.infiniteComponent w)) ⊓
+        (qG.infiniteComponent w)) ⊓
     (⨅ v : HeightOneSpectrum (𝓞 K),
       ⨅ (_ : v ∈ S),
         (powMonoidHom (n : ℕ) :
           (v.adicCompletion K)ˣ →*
             (v.adicCompletion K)ˣ).range.comap
-          (IdeleGroup.finiteComponent v)) ⊓
+          (qG.finiteComponent v)) ⊓
     (⨅ v : HeightOneSpectrum (𝓞 K),
       ⨅ (_ : v ∉ S ∪ T),
         (v.adicCompletionIntegers K).units.comap
-          (IdeleGroup.finiteComponent v))
+          (qG.finiteComponent v))
  
 theorem mem_idelePowerLocalUnitSubgroup_iff
     (n : ℕ+)
     (S T : Finset (HeightOneSpectrum (𝓞 K)))
-    (a : IdeleGroup K) :
+    (a : qG K) :
     a ∈ X59 (K := K) n S T ↔
       (∀ w : InfinitePlace K,
-        IdeleGroup.infiniteComponent w a ∈
+        qG.infiniteComponent w a ∈
           (powMonoidHom (n : ℕ) :
             w.Completionˣ →* w.Completionˣ).range) ∧
       (∀ v : HeightOneSpectrum (𝓞 K), v ∈ S →
-        IdeleGroup.finiteComponent v a ∈
+        qG.finiteComponent v a ∈
           (powMonoidHom (n : ℕ) :
             (v.adicCompletion K)ˣ →*
               (v.adicCompletion K)ˣ).range) ∧
       (∀ v : HeightOneSpectrum (𝓞 K), v ∉ S ∪ T →
-        IdeleGroup.finiteComponent v a ∈
+        qG.finiteComponent v a ∈
           (v.adicCompletionIntegers K).units) := by
   simp only [X59, Subgroup.mem_inf,
     Subgroup.mem_iInf, Subgroup.mem_comap, and_assoc]
@@ -12033,7 +12033,7 @@ end
 end
 
 namespace TunnellKummerSupportGroups
-open NumberField IsDedekindDomain IdeleGroup GlobalClassFieldTheory.ClassFieldAxiom
+open NumberField IsDedekindDomain qG GlobalClassFieldTheory.ClassFieldAxiom
 open scoped NumberField Classical
 noncomputable section
 variable (K:Type) [Field K] [NumberField K]
@@ -12082,7 +12082,7 @@ end
 end TunnellKummerSupportGroups
 
 namespace TunnellAuxiliaryPrincipal
-open NumberField IsDedekindDomain IdeleGroup TunnellKummerSupportGroups
+open NumberField IsDedekindDomain qG TunnellKummerSupportGroups
 open GlobalClassFieldTheory.ClassFieldAxiom
 open scoped NumberField Classical
 noncomputable section
@@ -12096,7 +12096,7 @@ theorem principal : TunnellGroupedPart2.Statement := by
   let j:=Units.map (algebraMap D (A D)).toMonoidHom
   have hJ (x:Dˣ) : j x ∈ J D (S∪T) ↔ x∈W := by
     rw [supported]
-    exact principalIdele_mem_supportedAt_iff_sUnit (S∪T) x
+    exact zG (S∪T) x
   refine ⟨Subgroup.ext hJ,?_⟩
   intro separate
   ext x
@@ -12106,14 +12106,14 @@ theorem principal : TunnellGroupedPart2.Statement := by
   rw [mem_idelePowerLocalUnitSubgroup_iff]
   constructor
   · rintro ⟨hi,hs,hf⟩
-    have hW : x∈W := (principalIdele_mem_supportedAt_iff_sUnit (S∪T) x).mp ((mem_supportedAt_iff _ _).mpr hf)
+    have hW : x∈W := (zG (S∪T) x).mp ((mem_supportedAt_iff _ _).mpr hf)
     let a:W:=⟨x,hW⟩
     obtain ⟨b,hb⟩:=separate a (fun w=>(powers_mem n _).mp (hi w)) (fun v hv=>(powers_mem n _).mp (hs v hv))
     exact ⟨a,⟨b,hb⟩,rfl⟩
   · rintro ⟨_,⟨y,rfl⟩,rfl⟩
     have hval : (W.subtype ((powMonoidHom p) y)) ∈ W := ((powMonoidHom p) y).property
     have hs:principalIdele D (W.subtype ((powMonoidHom p) y)) ∈ supportedAt (K:=D) (↑(S∪T):Set (V D)) :=
-      (principalIdele_mem_supportedAt_iff_sUnit (S∪T) _).mpr hval
+      (zG (S∪T) _).mpr hval
     refine ⟨?_,?_,?_⟩
     · intro w
       apply (powers_mem n _).mpr
@@ -12124,7 +12124,7 @@ theorem principal : TunnellGroupedPart2.Statement := by
       refine ⟨(y.val.val:v.adicCompletion D),?_⟩
       exact (map_pow (algebraMap D (v.adicCompletion D)) y.val.val p).symm
     · intro v hv
-      exact (IdeleGroup.mem_supportedAt_iff (K:=D) (↑(S∪T):Set (V D)) _).mp hs v hv
+      exact (qG.mem_supportedAt_iff (K:=D) (↑(S∪T):Set (V D)) _).mp hs v hv
 
 end
 end TunnellAuxiliaryPrincipal

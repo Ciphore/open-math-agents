@@ -85,13 +85,13 @@ instance finite_bfsCode (d n : ℕ) : Finite (BFSCode d n) := by
   | succ n ih => simp [BFSCode, ih, pow_succ, mul_comm]
 
 /-- Exact-length breadth-first routes.  Unlike graph walks, these permit stationary moves. -/
-def BFSRouteCode {V : Type u} (G : SimpleGraph V) : V → ℕ → Type u
+def zn {V : Type u} (G : SimpleGraph V) : V → ℕ → Type u
   | _, 0 => PUnit
-  | x, n + 1 => Σ y : ClosedNeighbor G x, BFSRouteCode G y.1 n
+  | x, n + 1 => Σ y : ClosedNeighbor G x, zn G y.1 n
 
 /-- The endpoint of a breadth-first route code. -/
-def BFSRouteCode.endpoint {V : Type u} (G : SimpleGraph V) :
-    {x : V} → {n : ℕ} → BFSRouteCode G x n → V
+def zn.endpoint {V : Type u} (G : SimpleGraph V) :
+    {x : V} → {n : ℕ} → zn G x n → V
   | x, 0, _ => x
   | _, _ + 1, c => endpoint G c.2
 
@@ -99,7 +99,7 @@ def BFSRouteCode.endpoint {V : Type u} (G : SimpleGraph V) :
 breadth-first route code with the same endpoint. -/
 lemma exists_bfsRouteCode_endpoint_of_walk {V : Type u} {G : SimpleGraph V} {x y : V}
     (p : G.Walk x y) {n : ℕ} (hp : p.length ≤ n) :
-    ∃ c : BFSRouteCode G x n, c.endpoint G = y := by
+    ∃ c : zn G x n, c.endpoint G = y := by
   induction n generalizing x y with
   | zero =>
       have hlen : p.length = 0 := Nat.eq_zero_of_le_zero hp
@@ -125,7 +125,7 @@ noncomputable def closedNeighborEmbedding {V : Type u} [Finite V] {G : SimpleGra
 /-- Encode a breadth-first route into a fixed-length word over `Fin (d + 1)`. -/
 noncomputable def encodeBFSRoute {V : Type u} [Finite V] {G : SimpleGraph V} {d : ℕ}
     (hdegree : MaxDegreeLE G d) :
-    (n : ℕ) → (x : V) → BFSRouteCode G x n → BFSCode d n
+    (n : ℕ) → (x : V) → zn G x n → BFSCode d n
   | 0, _, _ => PUnit.unit
   | n + 1, x, c =>
       (closedNeighborEmbedding hdegree x c.1, encodeBFSRoute hdegree n c.1.1 c.2)
@@ -152,18 +152,18 @@ lemma encodeBFSRoute_injective {V : Type u} [Finite V] {G : SimpleGraph V} {d : 
 
 noncomputable def bfsRouteEmbedding {V : Type u} [Finite V]
     {G : SimpleGraph V} {d : ℕ} (hdegree : MaxDegreeLE G d) (n : ℕ) (x : V) :
-    BFSRouteCode G x n ↪ BFSCode d n :=
+    zn G x n ↪ BFSCode d n :=
   ⟨encodeBFSRoute hdegree n x, encodeBFSRoute_injective hdegree n x⟩
 
 /-- Coarse breadth-first bound.  Its leading term is still `d^k`, so it is sufficient for the
 upper asymptotic in Theorem 1.1. -/
-lemma natCard_le_add_one_pow_of_ediam_le {V : Type u} [Finite V] [Nonempty V]
+lemma zG {V : Type u} [Finite V] [Nonempty V]
     {G : SimpleGraph V} {d k : ℕ} (hdegree : MaxDegreeLE G d)
     (hdiam : G.ediam ≤ (k : ℕ∞)) : Nat.card V ≤ (d + 1) ^ k := by
   let root : V := Classical.ofNonempty
   let e := bfsRouteEmbedding hdegree k root
-  letI : Finite (BFSRouteCode G root k) := Finite.of_injective e e.injective
-  have hsurj : Function.Surjective (BFSRouteCode.endpoint G (x := root) (n := k)) := by
+  letI : Finite (zn G root k) := Finite.of_injective e e.injective
+  have hsurj : Function.Surjective (zn.endpoint G (x := root) (n := k)) := by
     intro y
     have hdist : G.edist root y ≤ (k : ℕ∞) := SimpleGraph.edist_le_ediam.trans hdiam
     have hfinite : G.edist root y ≠ ⊤ := ne_top_of_le_ne_top (ENat.coe_ne_top k) hdist
@@ -173,17 +173,17 @@ lemma natCard_le_add_one_pow_of_ediam_le {V : Type u} [Finite V] [Nonempty V]
       exact_mod_cast hdist
     exact exists_bfsRouteCode_endpoint_of_walk p hlength
   calc
-    Nat.card V ≤ Nat.card (BFSRouteCode G root k) :=
+    Nat.card V ≤ Nat.card (zn G root k) :=
       Nat.card_le_card_of_surjective _ hsurj
     _ ≤ Nat.card (BFSCode d k) := Nat.card_le_card_of_injective e e.injective
     _ = (d + 1) ^ k := natCard_bfsCode d k
 
-lemma natCard_le_add_one_pow_of_ediam_le' {V : Type u} [Finite V]
+lemma zG' {V : Type u} [Finite V]
     {G : SimpleGraph V} {d k : ℕ} (hdegree : MaxDegreeLE G d)
     (hdiam : G.ediam ≤ (k : ℕ∞)) : Nat.card V ≤ (d + 1) ^ k := by
   cases isEmpty_or_nonempty V
   · simp
-  · exact natCard_le_add_one_pow_of_ediam_le hdegree hdiam
+  · exact zG hdegree hdiam
 
 /- ## A coarse degree bound for line graphs -/
 
@@ -285,7 +285,7 @@ lemma edgeAdmissible_le_coarseBound {ell d m : ℕ} (hm : EdgeAdmissible ell d m
   calc
     G.edgeSet.ncard = Nat.card G.edgeSet := (Nat.card_coe_set_eq _).symm
     _ ≤ (2 * d + 1) ^ ell :=
-      natCard_le_add_one_pow_of_ediam_le' (maxDegreeLE_lineGraph hdegree) hdiam
+      zG' (maxDegreeLE_lineGraph hdegree) hdiam
 
 /-- The paper defines `h_ell(d) - 1` as the maximum admissible edge count, so we define `h` to be
 one plus that maximum. -/
@@ -293,7 +293,7 @@ noncomputable def h (ell d : ℕ) : ℕ :=
   1 + sSup {m : ℕ | EdgeAdmissible ell d m}
 
 /-- The exact Moore expression. -/
-def mooreBound (k d : ℕ) : ℕ :=
+def zH (k d : ℕ) : ℕ :=
   1 + d * ∑ j ∈ Finset.range k, (d - 1) ^ j
 
 lemma maxDegreeLE_mono {V : Type*} {G : SimpleGraph V} {d d' : ℕ}
@@ -337,7 +337,7 @@ lemma linked_symm {H : SimpleGraph V} {x y : V} : Linked H x y → Linked H y x 
   · exact Or.inr h.symm
 
 /-- The graph `B(H)` from the draft.  Its two parts are the two summands of `V ⊕ V`. -/
-def bipartiteExpansion (H : SimpleGraph V) : SimpleGraph (V ⊕ V) where
+def qE (H : SimpleGraph V) : SimpleGraph (V ⊕ V) where
   Adj
     | .inl x, .inr y => Linked H x y
     | .inr y, .inl x => Linked H x y
@@ -348,54 +348,54 @@ def bipartiteExpansion (H : SimpleGraph V) : SimpleGraph (V ⊕ V) where
     grind
 
 @[simp] lemma bipartiteExpansion_adj_inl_inr (H : SimpleGraph V) (x y : V) :
-    (bipartiteExpansion H).Adj (.inl x) (.inr y) ↔ Linked H x y :=
+    (qE H).Adj (.inl x) (.inr y) ↔ Linked H x y :=
   Iff.rfl
 
 @[simp] lemma bipartiteExpansion_adj_inr_inl (H : SimpleGraph V) (x y : V) :
-    (bipartiteExpansion H).Adj (.inr y) (.inl x) ↔ Linked H x y :=
+    (qE H).Adj (.inr y) (.inl x) ↔ Linked H x y :=
   Iff.rfl
 
 @[simp] lemma bipartiteExpansion_not_adj_inl_inl (H : SimpleGraph V) (x y : V) :
-    ¬ (bipartiteExpansion H).Adj (.inl x) (.inl y) := by
-  simp [bipartiteExpansion]
+    ¬ (qE H).Adj (.inl x) (.inl y) := by
+  simp [qE]
 
 @[simp] lemma bipartiteExpansion_not_adj_inr_inr (H : SimpleGraph V) (x y : V) :
-    ¬ (bipartiteExpansion H).Adj (.inr x) (.inr y) := by
-  simp [bipartiteExpansion]
+    ¬ (qE H).Adj (.inr x) (.inr y) := by
+  simp [qE]
 
 /-- The edge of `B(H)` represented in the draft by `[x,y]`. -/
-def bipartiteEdge (H : SimpleGraph V) (x y : V) (hxy : Linked H x y) :
-    (bipartiteExpansion H).edgeSet :=
+def qK (H : SimpleGraph V) (x y : V) (hxy : Linked H x y) :
+    (qE H).edgeSet :=
   ⟨s(.inl x, .inr y), by simpa [SimpleGraph.mem_edgeSet] using hxy⟩
 
 @[simp] lemma bipartiteEdge_val (H : SimpleGraph V) (x y : V) (hxy : Linked H x y) :
-    (bipartiteEdge H x y hxy : Sym2 (V ⊕ V)) = s(.inl x, .inr y) :=
+    (qK H x y hxy : Sym2 (V ⊕ V)) = s(.inl x, .inr y) :=
   rfl
 
 lemma neighborSet_bipartiteExpansion_inl (H : SimpleGraph V) (x : V) :
-    (bipartiteExpansion H).neighborSet (.inl x) =
+    (qE H).neighborSet (.inl x) =
       Sum.inr '' insert x (H.neighborSet x) := by
   ext y
-  cases y <;> simp [SimpleGraph.mem_neighborSet, bipartiteExpansion, Linked, eq_comm]
+  cases y <;> simp [SimpleGraph.mem_neighborSet, qE, Linked, eq_comm]
 
 lemma neighborSet_bipartiteExpansion_inr (H : SimpleGraph V) (x : V) :
-    (bipartiteExpansion H).neighborSet (.inr x) =
+    (qE H).neighborSet (.inr x) =
       Sum.inl '' insert x (H.neighborSet x) := by
   ext y
-  cases y <;> simp [SimpleGraph.mem_neighborSet, bipartiteExpansion, Linked, eq_comm,
+  cases y <;> simp [SimpleGraph.mem_neighborSet, qE, Linked, eq_comm,
     SimpleGraph.adj_comm]
 
-lemma ncard_neighborSet_bipartiteExpansion_inl [Finite V]
+lemma zY [Finite V]
     (H : SimpleGraph V) (x : V) :
-    ((bipartiteExpansion H).neighborSet (.inl x)).ncard =
+    ((qE H).neighborSet (.inl x)).ncard =
       (H.neighborSet x).ncard + 1 := by
   rw [neighborSet_bipartiteExpansion_inl, Set.ncard_image_of_injective _ Sum.inr_injective,
     Set.ncard_insert_of_notMem]
   simp
 
-lemma ncard_neighborSet_bipartiteExpansion_inr [Finite V]
+lemma zX [Finite V]
     (H : SimpleGraph V) (x : V) :
-    ((bipartiteExpansion H).neighborSet (.inr x)).ncard =
+    ((qE H).neighborSet (.inr x)).ncard =
       (H.neighborSet x).ncard + 1 := by
   rw [neighborSet_bipartiteExpansion_inr, Set.ncard_image_of_injective _ Sum.inl_injective,
     Set.ncard_insert_of_notMem]
@@ -403,14 +403,14 @@ lemma ncard_neighborSet_bipartiteExpansion_inr [Finite V]
 
 /-- `B(H)` raises the maximum-degree bound by exactly one. -/
 lemma maxDegreeLE_bipartiteExpansion [Finite V] {H : SimpleGraph V} {d : ℕ}
-    (hdegree : MaxDegreeLE H d) : MaxDegreeLE (bipartiteExpansion H) (d + 1) := by
+    (hdegree : MaxDegreeLE H d) : MaxDegreeLE (qE H) (d + 1) := by
   intro x
   cases x with
   | inl x =>
-      rw [ncard_neighborSet_bipartiteExpansion_inl]
+      rw [zY]
       exact Nat.add_le_add_right (hdegree x) 1
   | inr x =>
-      rw [ncard_neighborSet_bipartiteExpansion_inr]
+      rw [zX]
       exact Nat.add_le_add_right (hdegree x) 1
 
 /-- If every vertex of `H` has degree `Delta`, then the paper's graph `B(H)` has exactly
@@ -418,17 +418,17 @@ lemma maxDegreeLE_bipartiteExpansion [Finite V] {H : SimpleGraph V} {d : ℕ}
 theorem ncard_edgeSet_bipartiteExpansion_of_regular [Finite V]
     (H : SimpleGraph V) (Delta : ℕ)
     (hregular : ∀ x, (H.neighborSet x).ncard = Delta) :
-    (bipartiteExpansion H).edgeSet.ncard = Nat.card V * (Delta + 1) := by
+    (qE H).edgeSet.ncard = Nat.card V * (Delta + 1) := by
   classical
   letI : Fintype V := Fintype.ofFinite V
-  let B := bipartiteExpansion H
+  let B := qE H
   letI : DecidableRel B.Adj := Classical.decRel B.Adj
   have hBdegree : ∀ v, B.degree v = Delta + 1 := by
     intro v
     rw [← B.card_neighborSet_eq_degree, Set.fintypeCard_eq_ncard]
     cases v with
-    | inl x => exact (ncard_neighborSet_bipartiteExpansion_inl H x).trans (congrArg (.+ 1) (hregular x))
-    | inr x => exact (ncard_neighborSet_bipartiteExpansion_inr H x).trans (congrArg (.+ 1) (hregular x))
+    | inl x => exact (zY H x).trans (congrArg (.+ 1) (hregular x))
+    | inr x => exact (zX H x).trans (congrArg (.+ 1) (hregular x))
   have hsum : Fintype.card (V ⊕ V) * (Delta + 1) = 2 * B.edgeFinset.card := by
     simpa [hBdegree] using B.sum_degrees_eq_twice_card_edges
   have htwice : 2 * (Nat.card V * (Delta + 1)) = 2 * B.edgeFinset.card := by
@@ -446,49 +446,49 @@ theorem ncard_edgeSet_bipartiteExpansion_of_regular [Finite V]
     _ = Nat.card V * (Delta + 1) := hedge
 
 /-- Every edge of `B(H)` has a unique orientation from the left part to the right part. -/
-lemma exists_eq_bipartiteEdge (H : SimpleGraph V) (e : (bipartiteExpansion H).edgeSet) :
-    ∃ x y, ∃ hxy : Linked H x y, e = bipartiteEdge H x y hxy := by
+lemma exists_eq_bipartiteEdge (H : SimpleGraph V) (e : (qE H).edgeSet) :
+    ∃ x y, ∃ hxy : Linked H x y, e = qK H x y hxy := by
   rcases e with ⟨e, he⟩
   induction e with
   | _ u v =>
       cases u with
       | inl x =>
           cases v with
-          | inl y => simp [SimpleGraph.mem_edgeSet, bipartiteExpansion] at he
+          | inl y => simp [SimpleGraph.mem_edgeSet, qE] at he
           | inr y =>
               refine ⟨x, y, ?_, ?_⟩
-              · simpa [SimpleGraph.mem_edgeSet, bipartiteExpansion] using he
+              · simpa [SimpleGraph.mem_edgeSet, qE] using he
               · rfl
       | inr y =>
           cases v with
           | inl x =>
               refine ⟨x, y, ?_, ?_⟩
-              · simpa [SimpleGraph.mem_edgeSet, bipartiteExpansion] using he
+              · simpa [SimpleGraph.mem_edgeSet, qE] using he
               · apply Subtype.ext
-                simp [bipartiteEdge]
-          | inr x => simp [SimpleGraph.mem_edgeSet, bipartiteExpansion] at he
+                simp [qK]
+          | inr x => simp [SimpleGraph.mem_edgeSet, qE] at he
 
 /-- Two represented edges with the same left endpoint have line-graph distance at most one. -/
-lemma lineGraph_edist_bipartiteEdge_le_one_of_left
+lemma zI
     (H : SimpleGraph V) (a b c : V) (hab : Linked H a b) (hac : Linked H a c) :
-    (bipartiteExpansion H).lineGraph.edist
-        (bipartiteEdge H a b hab) (bipartiteEdge H a c hac) ≤ 1 := by
+    (qE H).lineGraph.edist
+        (qK H a b hab) (qK H a c hac) ≤ 1 := by
   rw [SimpleGraph.edist_le_one_iff_adj_or_eq]
-  by_cases hEq : bipartiteEdge H a b hab = bipartiteEdge H a c hac
+  by_cases hEq : qK H a b hab = qK H a c hac
   · exact Or.inr hEq
   · exact Or.inl <| SimpleGraph.lineGraph_adj_iff_exists.mpr
-      ⟨hEq, .inl a, by simp [bipartiteEdge], by simp [bipartiteEdge]⟩
+      ⟨hEq, .inl a, by simp [qK], by simp [qK]⟩
 
 /-- Two represented edges with the same right endpoint have line-graph distance at most one. -/
-lemma lineGraph_edist_bipartiteEdge_le_one_of_right
+lemma zF
     (H : SimpleGraph V) (a b c : V) (hac : Linked H a c) (hbc : Linked H b c) :
-    (bipartiteExpansion H).lineGraph.edist
-        (bipartiteEdge H a c hac) (bipartiteEdge H b c hbc) ≤ 1 := by
+    (qE H).lineGraph.edist
+        (qK H a c hac) (qK H b c hbc) ≤ 1 := by
   rw [SimpleGraph.edist_le_one_iff_adj_or_eq]
-  by_cases hEq : bipartiteEdge H a c hac = bipartiteEdge H b c hbc
+  by_cases hEq : qK H a c hac = qK H b c hbc
   · exact Or.inr hEq
   · exact Or.inl <| SimpleGraph.lineGraph_adj_iff_exists.mpr
-      ⟨hEq, .inr c, by simp [bipartiteEdge], by simp [bipartiteEdge]⟩
+      ⟨hEq, .inr c, by simp [qK], by simp [qK]⟩
 
 /-- A route permits stationary steps as well as graph edges.  It is indexed by its exact length;
 this is the formal counterpart of the padded sequences in the paper's proof of Lemma 4.1. -/
@@ -525,32 +525,32 @@ end Route
 mutual
 
 /-- Follow a route by first replacing the left coordinate of a represented bipartite edge. -/
-def zigFirst (H : SimpleGraph V) {x y : V} {n : ℕ} (p : Route H x y n)
-    (a : V) (ha : Linked H a x) : (bipartiteExpansion H).edgeSet :=
+def zl (H : SimpleGraph V) {x y : V} {n : ℕ} (p : Route H x y n)
+    (a : V) (ha : Linked H a x) : (qE H).edgeSet :=
   match p with
-  | .nil _ => bipartiteEdge H a x ha
+  | .nil _ => qK H a x ha
   | .cons h tail => zigSecond H tail x (linked_symm h)
 
 /-- Follow a route by first replacing the right coordinate of a represented bipartite edge. -/
 def zigSecond (H : SimpleGraph V) {x y : V} {n : ℕ} (p : Route H x y n)
-    (b : V) (hb : Linked H x b) : (bipartiteExpansion H).edgeSet :=
+    (b : V) (hb : Linked H x b) : (qE H).edgeSet :=
   match p with
-  | .nil _ => bipartiteEdge H x b hb
-  | .cons h tail => zigFirst H tail x h
+  | .nil _ => qK H x b hb
+  | .cons h tail => zl H tail x h
 
 end
 
 theorem zig_terminal (H : SimpleGraph V) {x y : V} {n : ℕ} (p : Route H x y n) :
     (∀ a (ha : Linked H a x),
       (Even n → ∃ a', ∃ ha' : Linked H a' y,
-        zigFirst H p a ha = bipartiteEdge H a' y ha') ∧
+        zl H p a ha = qK H a' y ha') ∧
       (Odd n → ∃ b', ∃ hb' : Linked H y b',
-        zigFirst H p a ha = bipartiteEdge H y b' hb')) ∧
+        zl H p a ha = qK H y b' hb')) ∧
     (∀ b (hb : Linked H x b),
       (Even n → ∃ b', ∃ hb' : Linked H y b',
-        zigSecond H p b hb = bipartiteEdge H y b' hb') ∧
+        zigSecond H p b hb = qK H y b' hb') ∧
       (Odd n → ∃ a', ∃ ha' : Linked H a' y,
-        zigSecond H p b hb = bipartiteEdge H a' y ha')) := by
+        zigSecond H p b hb = qK H a' y ha')) := by
   induction p with
   | nil x =>
       constructor
@@ -572,10 +572,10 @@ theorem zig_terminal (H : SimpleGraph V) {x y : V} {n : ℕ} (p : Route H x y n)
         constructor
         · intro hn
           have hn' : Odd n := Nat.not_even_iff_odd.mp (Nat.even_add_one.mp hn)
-          simpa [zigFirst] using (ih.2 x (linked_symm hxx')).2 hn'
+          simpa [zl] using (ih.2 x (linked_symm hxx')).2 hn'
         · intro hn
           have hn' : Even n := Nat.not_odd_iff_even.mp (Nat.odd_add_one.mp hn)
-          simpa [zigFirst] using (ih.2 x (linked_symm hxx')).1 hn'
+          simpa [zl] using (ih.2 x (linked_symm hxx')).1 hn'
       · intro b hb
         constructor
         · intro hn
@@ -587,59 +587,59 @@ theorem zig_terminal (H : SimpleGraph V) {x y : V} {n : ℕ} (p : Route H x y n)
 
 theorem zigFirst_of_even (H : SimpleGraph V) {x y : V} {n : ℕ}
     (p : Route H x y n) (a : V) (ha : Linked H a x) (hn : Even n) :
-    ∃ a', ∃ ha' : Linked H a' y, zigFirst H p a ha = bipartiteEdge H a' y ha' :=
+    ∃ a', ∃ ha' : Linked H a' y, zl H p a ha = qK H a' y ha' :=
   ((zig_terminal H p).1 a ha).1 hn
 
 theorem zigFirst_of_odd (H : SimpleGraph V) {x y : V} {n : ℕ}
     (p : Route H x y n) (a : V) (ha : Linked H a x) (hn : Odd n) :
-    ∃ b', ∃ hb' : Linked H y b', zigFirst H p a ha = bipartiteEdge H y b' hb' :=
+    ∃ b', ∃ hb' : Linked H y b', zl H p a ha = qK H y b' hb' :=
   ((zig_terminal H p).1 a ha).2 hn
 
 /-- Both alternating coordinate routes cost no more than one line-graph step per route step. -/
 theorem edist_zig_le (H : SimpleGraph V) {x y : V} {n : ℕ} (p : Route H x y n) :
     (∀ a (ha : Linked H a x),
-      (bipartiteExpansion H).lineGraph.edist
-        (bipartiteEdge H a x ha) (zigFirst H p a ha) ≤ (n : ℕ∞)) ∧
+      (qE H).lineGraph.edist
+        (qK H a x ha) (zl H p a ha) ≤ (n : ℕ∞)) ∧
     (∀ b (hb : Linked H x b),
-      (bipartiteExpansion H).lineGraph.edist
-        (bipartiteEdge H x b hb) (zigSecond H p b hb) ≤ (n : ℕ∞)) := by
+      (qE H).lineGraph.edist
+        (qK H x b hb) (zigSecond H p b hb) ≤ (n : ℕ∞)) := by
   induction p with
   | nil x =>
-      constructor <;> intro z hz <;> simp [zigFirst, zigSecond]
+      constructor <;> intro z hz <;> simp [zl, zigSecond]
   | @cons x x' y n hxx' tail ih =>
       constructor
       · intro a ha
         calc
-          (bipartiteExpansion H).lineGraph.edist
-              (bipartiteEdge H a x ha) (zigFirst H (.cons hxx' tail) a ha)
-              ≤ (bipartiteExpansion H).lineGraph.edist
-                  (bipartiteEdge H a x ha) (bipartiteEdge H x' x (linked_symm hxx')) +
-                (bipartiteExpansion H).lineGraph.edist
-                  (bipartiteEdge H x' x (linked_symm hxx'))
+          (qE H).lineGraph.edist
+              (qK H a x ha) (zl H (.cons hxx' tail) a ha)
+              ≤ (qE H).lineGraph.edist
+                  (qK H a x ha) (qK H x' x (linked_symm hxx')) +
+                (qE H).lineGraph.edist
+                  (qK H x' x (linked_symm hxx'))
                   (zigSecond H tail x (linked_symm hxx')) :=
             SimpleGraph.edist_triangle
           _ ≤ 1 + (n : ℕ∞) := add_le_add
-            (lineGraph_edist_bipartiteEdge_le_one_of_right H a x' x ha (linked_symm hxx'))
+            (zF H a x' x ha (linked_symm hxx'))
             (ih.2 x (linked_symm hxx'))
           _ = ((n + 1 : ℕ) : ℕ∞) := by simp [add_comm]
       · intro b hb
         calc
-          (bipartiteExpansion H).lineGraph.edist
-              (bipartiteEdge H x b hb) (zigSecond H (.cons hxx' tail) b hb)
-              ≤ (bipartiteExpansion H).lineGraph.edist
-                  (bipartiteEdge H x b hb) (bipartiteEdge H x x' hxx') +
-                (bipartiteExpansion H).lineGraph.edist
-                  (bipartiteEdge H x x' hxx') (zigFirst H tail x hxx') :=
+          (qE H).lineGraph.edist
+              (qK H x b hb) (zigSecond H (.cons hxx' tail) b hb)
+              ≤ (qE H).lineGraph.edist
+                  (qK H x b hb) (qK H x x' hxx') +
+                (qE H).lineGraph.edist
+                  (qK H x x' hxx') (zl H tail x hxx') :=
             SimpleGraph.edist_triangle
           _ ≤ 1 + (n : ℕ∞) := add_le_add
-            (lineGraph_edist_bipartiteEdge_le_one_of_left H x b x' hb hxx')
+            (zI H x b x' hb hxx')
             (ih.1 x hxx')
           _ = ((n + 1 : ℕ) : ℕ∞) := by simp [add_comm]
 
 theorem edist_zigFirst_le (H : SimpleGraph V) {x y : V} {n : ℕ}
     (p : Route H x y n) (a : V) (ha : Linked H a x) :
-    (bipartiteExpansion H).lineGraph.edist
-        (bipartiteEdge H a x ha) (zigFirst H p a ha) ≤ (n : ℕ∞) :=
+    (qE H).lineGraph.edist
+        (qK H a x ha) (zl H p a ha) ≤ (n : ℕ∞) :=
   (edist_zig_le H p).1 a ha
 
 /-- A diameter bound in `H` supplies an exact-length padded route between every two vertices. -/
@@ -657,45 +657,45 @@ lemma nonempty_route_of_ediam_le (H : SimpleGraph V) (k : ℕ)
 /-- Pointwise distance form of Lemma 4.1. -/
 lemma lineGraph_edist_bipartiteExpansion_le (H : SimpleGraph V) (k : ℕ)
     (hdiam : H.ediam ≤ (k : ℕ∞))
-    (e f : (bipartiteExpansion H).edgeSet) :
-    (bipartiteExpansion H).lineGraph.edist e f ≤ ((k + 1 : ℕ) : ℕ∞) := by
+    (e f : (qE H).edgeSet) :
+    (qE H).lineGraph.edist e f ≤ ((k + 1 : ℕ) : ℕ∞) := by
   obtain ⟨a, b, hab, rfl⟩ := exists_eq_bipartiteEdge H e
   obtain ⟨c, d, hcd, rfl⟩ := exists_eq_bipartiteEdge H f
   by_cases hk : Even k
   · obtain ⟨p⟩ := nonempty_route_of_ediam_le H k hdiam b d
     obtain ⟨u, hud, hterminal⟩ := zigFirst_of_even H p a hab hk
     calc
-      (bipartiteExpansion H).lineGraph.edist
-          (bipartiteEdge H a b hab) (bipartiteEdge H c d hcd)
-          ≤ (bipartiteExpansion H).lineGraph.edist
-              (bipartiteEdge H a b hab) (zigFirst H p a hab) +
-            (bipartiteExpansion H).lineGraph.edist
-              (zigFirst H p a hab) (bipartiteEdge H c d hcd) :=
+      (qE H).lineGraph.edist
+          (qK H a b hab) (qK H c d hcd)
+          ≤ (qE H).lineGraph.edist
+              (qK H a b hab) (zl H p a hab) +
+            (qE H).lineGraph.edist
+              (zl H p a hab) (qK H c d hcd) :=
         SimpleGraph.edist_triangle
       _ ≤ (k : ℕ∞) + 1 := add_le_add (edist_zigFirst_le H p a hab) <| by
         rw [hterminal]
-        exact lineGraph_edist_bipartiteEdge_le_one_of_right H u c d hud hcd
+        exact zF H u c d hud hcd
       _ = ((k + 1 : ℕ) : ℕ∞) := by simp
   · have hk' : Odd k := Nat.not_even_iff_odd.mp hk
     obtain ⟨p⟩ := nonempty_route_of_ediam_le H k hdiam b c
     obtain ⟨u, hcu, hterminal⟩ := zigFirst_of_odd H p a hab hk'
     calc
-      (bipartiteExpansion H).lineGraph.edist
-          (bipartiteEdge H a b hab) (bipartiteEdge H c d hcd)
-          ≤ (bipartiteExpansion H).lineGraph.edist
-              (bipartiteEdge H a b hab) (zigFirst H p a hab) +
-            (bipartiteExpansion H).lineGraph.edist
-              (zigFirst H p a hab) (bipartiteEdge H c d hcd) :=
+      (qE H).lineGraph.edist
+          (qK H a b hab) (qK H c d hcd)
+          ≤ (qE H).lineGraph.edist
+              (qK H a b hab) (zl H p a hab) +
+            (qE H).lineGraph.edist
+              (zl H p a hab) (qK H c d hcd) :=
         SimpleGraph.edist_triangle
       _ ≤ (k : ℕ∞) + 1 := add_le_add (edist_zigFirst_le H p a hab) <| by
         rw [hterminal]
-        exact lineGraph_edist_bipartiteEdge_le_one_of_left H c u d hcu hcd
+        exact zI H c u d hcu hcd
       _ = ((k + 1 : ℕ) : ℕ∞) := by simp
 
 /-- Lemma 4.1 in bounded-diameter form.  This formulation also handles empty vertex and edge
 types without adding nonemptiness hypotheses. -/
 theorem lemma_4_1_le (H : SimpleGraph V) (k : ℕ) (hdiam : H.ediam ≤ (k : ℕ∞)) :
-    (bipartiteExpansion H).lineGraph.ediam ≤ ((k + 1 : ℕ) : ℕ∞) :=
+    (qE H).lineGraph.ediam ≤ ((k + 1 : ℕ) : ℕ∞) :=
   SimpleGraph.ediam_le_of_edist_le (lineGraph_edist_bipartiteExpansion_le H k hdiam)
 
 end DegreeDiameter
@@ -728,80 +728,80 @@ universe u
 
 /-- A possible next vertex after traversing `previous -- current`, excluding
 the immediate reverse step. -/
-def ForwardNeighbor {V : Type u} (G : SimpleGraph V) (previous current : V) :=
+def qk {V : Type u} (G : SimpleGraph V) (previous current : V) :=
   {next : V // G.Adj current next ∧ next ≠ previous}
 
 instance finite_forwardNeighbor {V : Type u} [Finite V] (G : SimpleGraph V)
-    (previous current : V) : Finite (ForwardNeighbor G previous current) :=
+    (previous current : V) : Finite (qk G previous current) :=
   Finite.of_injective Subtype.val Subtype.val_injective
 
 /-- An exact-length nonbacktracking continuation, after an initial directed
 edge `previous -- current` has already been traversed. -/
-def NBContinuation {V : Type u} (G : SimpleGraph V) : V → V → ℕ → Type u
+def qN {V : Type u} (G : SimpleGraph V) : V → V → ℕ → Type u
   | _, _, 0 => PUnit
   | previous, current, n + 1 =>
-      Σ next : ForwardNeighbor G previous current,
-        NBContinuation G current next.1 n
+      Σ next : qk G previous current,
+        qN G current next.1 n
 
 instance finite_nbContinuation {V : Type u} [Finite V] (G : SimpleGraph V)
-    (previous current : V) (n : ℕ) : Finite (NBContinuation G previous current n) := by
+    (previous current : V) (n : ℕ) : Finite (qN G previous current n) := by
   classical
   induction n generalizing previous current with
   | zero => exact inferInstanceAs (Finite PUnit)
   | succ n ih =>
       change Finite
-        (Σ next : ForwardNeighbor G previous current,
-          NBContinuation G current next.1 n)
-      letI (next : ForwardNeighbor G previous current) :
-          Finite (NBContinuation G current next.1 n) := ih current next.1
-      letI : Fintype (ForwardNeighbor G previous current) := Fintype.ofFinite _
-      letI (next : ForwardNeighbor G previous current) :
-          Fintype (NBContinuation G current next.1 n) := Fintype.ofFinite _
+        (Σ next : qk G previous current,
+          qN G current next.1 n)
+      letI (next : qk G previous current) :
+          Finite (qN G current next.1 n) := ih current next.1
+      letI : Fintype (qk G previous current) := Fintype.ofFinite _
+      letI (next : qk G previous current) :
+          Fintype (qN G current next.1 n) := Fintype.ofFinite _
       infer_instance
 
 /-- An exact-length nonbacktracking route beginning at `root`. -/
-def ExactNBRoute {V : Type u} (G : SimpleGraph V) (root : V) : ℕ → Type u
+def qU {V : Type u} (G : SimpleGraph V) (root : V) : ℕ → Type u
   | 0 => PUnit
-  | n + 1 => Σ first : G.neighborSet root, NBContinuation G root first.1 n
+  | n + 1 => Σ first : G.neighborSet root, qN G root first.1 n
 
 instance finite_exactNBRoute {V : Type u} [Finite V] (G : SimpleGraph V)
-    (root : V) (n : ℕ) : Finite (ExactNBRoute G root n) := by
+    (root : V) (n : ℕ) : Finite (qU G root n) := by
   classical
   cases n with
   | zero => exact inferInstanceAs (Finite PUnit)
   | succ n =>
-      change Finite (Σ first : G.neighborSet root, NBContinuation G root first.1 n)
+      change Finite (Σ first : G.neighborSet root, qN G root first.1 n)
       letI (first : G.neighborSet root) :
-          Finite (NBContinuation G root first.1 n) := finite_nbContinuation G root first.1 n
+          Finite (qN G root first.1 n) := finite_nbContinuation G root first.1 n
       letI : Fintype (G.neighborSet root) := Fintype.ofFinite _
       letI (first : G.neighborSet root) :
-          Fintype (NBContinuation G root first.1 n) := Fintype.ofFinite _
+          Fintype (qN G root first.1 n) := Fintype.ofFinite _
       infer_instance
 
 /-- The last vertex of a nonbacktracking continuation. -/
-def NBContinuation.endpoint {V : Type u} (G : SimpleGraph V) :
-    {previous current : V} → {n : ℕ} → NBContinuation G previous current n → V
+def qN.endpoint {V : Type u} (G : SimpleGraph V) :
+    {previous current : V} → {n : ℕ} → qN G previous current n → V
   | _, current, 0, _ => current
   | _, _, _ + 1, route => endpoint G route.2
 
 /-- The last vertex of an exact nonbacktracking route. -/
-def ExactNBRoute.endpoint {V : Type u} (G : SimpleGraph V) (root : V) :
-    {n : ℕ} → ExactNBRoute G root n → V
+def qU.endpoint {V : Type u} (G : SimpleGraph V) (root : V) :
+    {n : ℕ} → qU G root n → V
   | 0, _ => root
-  | _ + 1, route => NBContinuation.endpoint G route.2
+  | _ + 1, route => qN.endpoint G route.2
 
-lemma ExactNBRoute.endpoint_cast {V : Type u} (G : SimpleGraph V) (root : V)
-    {m n : ℕ} (h : m = n) (route : ExactNBRoute G root m) :
-    ExactNBRoute.endpoint G root (h ▸ route) =
-      ExactNBRoute.endpoint G root route := by
+lemma qU.endpoint_cast {V : Type u} (G : SimpleGraph V) (root : V)
+    {m n : ℕ} (h : m = n) (route : qU G root m) :
+    qU.endpoint G root (h ▸ route) =
+      qU.endpoint G root route := by
   cases h
   rfl
 
 /-- Convert a path beginning at `current`, which avoids `previous`, into the
 corresponding nonbacktracking continuation. -/
-def NBContinuation.ofPath {V : Type u} {G : SimpleGraph V} :
+def qN.ofPath {V : Type u} {G : SimpleGraph V} :
     {previous current target : V} → (p : G.Walk current target) →
-      p.IsPath → previous ∉ p.support → NBContinuation G previous current p.length
+      p.IsPath → previous ∉ p.support → qN G previous current p.length
   | _, _, _, .nil, _, _ => PUnit.unit
   | previous, current, target, .cons hadj tail, hp, hprevious =>
       ⟨⟨_, hadj, fun h ↦ hprevious (by
@@ -809,40 +809,40 @@ def NBContinuation.ofPath {V : Type u} {G : SimpleGraph V} :
           exact Or.inr (by simpa [h] using tail.start_mem_support))⟩,
         ofPath tail hp.of_cons ((Walk.cons_isPath_iff hadj tail).mp hp).2⟩
 
-lemma NBContinuation.endpoint_ofPath {V : Type u} {G : SimpleGraph V}
+lemma qN.endpoint_ofPath {V : Type u} {G : SimpleGraph V}
     {previous current target : V} (p : G.Walk current target) (hp : p.IsPath)
     (hprevious : previous ∉ p.support) :
-    (NBContinuation.ofPath p hp hprevious).endpoint G = target := by
+    (qN.ofPath p hp hprevious).endpoint G = target := by
   induction p generalizing previous with
   | nil => rfl
   | @cons current next target hadj tail ih =>
-      simp only [NBContinuation.ofPath]
+      simp only [qN.ofPath]
       exact ih hp.of_cons ((Walk.cons_isPath_iff hadj tail).mp hp).2
 
 /-- Every path gives an exact nonbacktracking route with the same endpoint. -/
-def ExactNBRoute.ofPath {V : Type u} {G : SimpleGraph V} {root target : V}
-    (p : G.Walk root target) (hp : p.IsPath) : ExactNBRoute G root p.length :=
+def qU.ofPath {V : Type u} {G : SimpleGraph V} {root target : V}
+    (p : G.Walk root target) (hp : p.IsPath) : qU G root p.length :=
   match p with
   | .nil => PUnit.unit
   | .cons hadj tail =>
       ⟨⟨_, hadj⟩,
-        NBContinuation.ofPath tail hp.of_cons
+        qN.ofPath tail hp.of_cons
           ((Walk.cons_isPath_iff hadj tail).mp hp).2⟩
 
-lemma ExactNBRoute.endpoint_ofPath {V : Type u} {G : SimpleGraph V}
+lemma qU.endpoint_ofPath {V : Type u} {G : SimpleGraph V}
     {root target : V} (p : G.Walk root target) (hp : p.IsPath) :
-    (ExactNBRoute.ofPath p hp).endpoint G root = target := by
+    (qU.ofPath p hp).endpoint G root = target := by
   cases p with
   | nil => rfl
   | @cons root next target hadj tail =>
-      exact NBContinuation.endpoint_ofPath tail hp.of_cons
+      exact qN.endpoint_ofPath tail hp.of_cons
         ((Walk.cons_isPath_iff hadj tail).mp hp).2
 
 /-- Removing the vertex just left leaves at most `d - 1` choices. -/
 lemma natCard_forwardNeighbor_le {V : Type u} [Finite V] {G : SimpleGraph V}
     {d : ℕ} (hdegree : MaxDegreeLE G d) {previous current : V}
     (hpc : G.Adj previous current) :
-    Nat.card (ForwardNeighbor G previous current) ≤ d - 1 := by
+    Nat.card (qk G previous current) ≤ d - 1 := by
   change ({next : V | G.Adj current next ∧ next ≠ previous} : Set V).ncard ≤ d - 1
   have hset : {next : V | G.Adj current next ∧ next ≠ previous} =
       G.neighborSet current \ {previous} := by
@@ -857,29 +857,29 @@ lemma natCard_forwardNeighbor_le {V : Type u} [Finite V] {G : SimpleGraph V}
 lemma natCard_nbContinuation_le {V : Type u} [Finite V] {G : SimpleGraph V}
     {d : ℕ} (hdegree : MaxDegreeLE G d) {previous current : V}
     (hpc : G.Adj previous current) (n : ℕ) :
-    Nat.card (NBContinuation G previous current n) ≤ (d - 1) ^ n := by
+    Nat.card (qN G previous current n) ≤ (d - 1) ^ n := by
   classical
   induction n generalizing previous current with
-  | zero => simp [NBContinuation]
+  | zero => simp [qN]
   | succ n ih =>
-      letI : Fintype (ForwardNeighbor G previous current) := Fintype.ofFinite _
-      letI (next : ForwardNeighbor G previous current) :
-          Fintype (NBContinuation G current next.1 n) := Fintype.ofFinite _
-      rw [show Nat.card (NBContinuation G previous current (n + 1)) =
-          ∑ next : ForwardNeighbor G previous current,
-            Nat.card (NBContinuation G current next.1 n) by
+      letI : Fintype (qk G previous current) := Fintype.ofFinite _
+      letI (next : qk G previous current) :
+          Fintype (qN G current next.1 n) := Fintype.ofFinite _
+      rw [show Nat.card (qN G previous current (n + 1)) =
+          ∑ next : qk G previous current,
+            Nat.card (qN G current next.1 n) by
         change Nat.card
-            (Σ next : ForwardNeighbor G previous current,
-              NBContinuation G current next.1 n) = _
+            (Σ next : qk G previous current,
+              qN G current next.1 n) = _
         rw [Nat.card_sigma]]
       calc
-        ∑ next : ForwardNeighbor G previous current,
-            Nat.card (NBContinuation G current next.1 n)
-            ≤ ∑ _next : ForwardNeighbor G previous current, (d - 1) ^ n := by
+        ∑ next : qk G previous current,
+            Nat.card (qN G current next.1 n)
+            ≤ ∑ _next : qk G previous current, (d - 1) ^ n := by
               apply Finset.sum_le_sum
               intro next _
               exact ih next.2.1
-        _ = Nat.card (ForwardNeighbor G previous current) * (d - 1) ^ n := by
+        _ = Nat.card (qk G previous current) * (d - 1) ^ n := by
               simp
         _ ≤ (d - 1) * (d - 1) ^ n :=
               Nat.mul_le_mul_right ((d - 1) ^ n)
@@ -889,20 +889,20 @@ lemma natCard_nbContinuation_le {V : Type u} [Finite V] {G : SimpleGraph V}
 /-- The distance-`n+1` route layer has at most `d(d-1)^n` members. -/
 lemma natCard_exactNBRoute_succ_le {V : Type u} [Finite V] {G : SimpleGraph V}
     {d : ℕ} (hdegree : MaxDegreeLE G d) (root : V) (n : ℕ) :
-    Nat.card (ExactNBRoute G root (n + 1)) ≤ d * (d - 1) ^ n := by
+    Nat.card (qU G root (n + 1)) ≤ d * (d - 1) ^ n := by
   classical
   letI : Fintype (G.neighborSet root) := Fintype.ofFinite _
   letI (first : G.neighborSet root) :
-      Fintype (NBContinuation G root first.1 n) := Fintype.ofFinite _
-  rw [show Nat.card (ExactNBRoute G root (n + 1)) =
+      Fintype (qN G root first.1 n) := Fintype.ofFinite _
+  rw [show Nat.card (qU G root (n + 1)) =
       ∑ first : G.neighborSet root,
-        Nat.card (NBContinuation G root first.1 n) by
+        Nat.card (qN G root first.1 n) by
     change Nat.card
-        (Σ first : G.neighborSet root, NBContinuation G root first.1 n) = _
+        (Σ first : G.neighborSet root, qN G root first.1 n) = _
     rw [Nat.card_sigma]]
   calc
     ∑ first : G.neighborSet root,
-        Nat.card (NBContinuation G root first.1 n)
+        Nat.card (qN G root first.1 n)
         ≤ ∑ _first : G.neighborSet root, (d - 1) ^ n := by
           apply Finset.sum_le_sum
           intro first _
@@ -914,25 +914,25 @@ lemma natCard_exactNBRoute_succ_le {V : Type u} [Finite V] {G : SimpleGraph V}
 
 /-- Routes of length at most `k`, presented recursively as the disjoint union
 of the earlier layers and the exact length-`k` layer. -/
-def BoundedNBRoute {V : Type u} (G : SimpleGraph V) (root : V) : ℕ → Type u
+def qm {V : Type u} (G : SimpleGraph V) (root : V) : ℕ → Type u
   | 0 => PUnit
-  | k + 1 => BoundedNBRoute G root k ⊕ ExactNBRoute G root (k + 1)
+  | k + 1 => qm G root k ⊕ qU G root (k + 1)
 
 instance finite_boundedNBRoute {V : Type u} [Finite V] (G : SimpleGraph V)
-    (root : V) (k : ℕ) : Finite (BoundedNBRoute G root k) := by
+    (root : V) (k : ℕ) : Finite (qm G root k) := by
   classical
   induction k with
   | zero => exact inferInstanceAs (Finite PUnit)
   | succ k ih =>
-      change Finite (BoundedNBRoute G root k ⊕ ExactNBRoute G root (k + 1))
-      letI : Finite (BoundedNBRoute G root k) := ih
-      letI : Fintype (BoundedNBRoute G root k) := Fintype.ofFinite _
-      letI : Fintype (ExactNBRoute G root (k + 1)) := Fintype.ofFinite _
+      change Finite (qm G root k ⊕ qU G root (k + 1))
+      letI : Finite (qm G root k) := ih
+      letI : Fintype (qm G root k) := Fintype.ofFinite _
+      letI : Fintype (qU G root (k + 1)) := Fintype.ofFinite _
       infer_instance
 
 /-- Endpoint of a route of length at most `k`. -/
-def BoundedNBRoute.endpoint {V : Type u} (G : SimpleGraph V) (root : V) :
-    {k : ℕ} → BoundedNBRoute G root k → V
+def qm.endpoint {V : Type u} (G : SimpleGraph V) (root : V) :
+    {k : ℕ} → qm G root k → V
   | 0, _ => root
   | _ + 1, .inl route => endpoint G root route
   | _ + 1, .inr route => route.endpoint G root
@@ -943,7 +943,7 @@ standard Moore-bound proof. -/
 lemma exists_boundedNBRoute_endpoint_of_path {V : Type u} {G : SimpleGraph V}
     {root target : V} (p : G.Walk root target) (hp : p.IsPath) {k : ℕ}
     (hlength : p.length ≤ k) :
-    ∃ route : BoundedNBRoute G root k, route.endpoint G root = target := by
+    ∃ route : qm G root k, route.endpoint G root = target := by
   induction k with
   | zero =>
       have hz : p.length = 0 := Nat.eq_zero_of_le_zero hlength
@@ -955,47 +955,47 @@ lemma exists_boundedNBRoute_endpoint_of_path {V : Type u} {G : SimpleGraph V}
       · obtain ⟨route, hroute⟩ := ih hle
         exact ⟨Sum.inl route, hroute⟩
       · have heq : p.length = k + 1 := by omega
-        let route : ExactNBRoute G root (k + 1) :=
-          heq ▸ ExactNBRoute.ofPath p hp
+        let route : qU G root (k + 1) :=
+          heq ▸ qU.ofPath p hp
         refine ⟨Sum.inr route, ?_⟩
-        change ExactNBRoute.endpoint G root route = target
-        rw [show ExactNBRoute.endpoint G root route =
-            ExactNBRoute.endpoint G root (ExactNBRoute.ofPath p hp) by
-          exact ExactNBRoute.endpoint_cast G root heq (ExactNBRoute.ofPath p hp)]
-        exact ExactNBRoute.endpoint_ofPath p hp
+        change qU.endpoint G root route = target
+        rw [show qU.endpoint G root route =
+            qU.endpoint G root (qU.ofPath p hp) by
+          exact qU.endpoint_cast G root heq (qU.ofPath p hp)]
+        exact qU.endpoint_ofPath p hp
 
 /-- The recursive bounded-route type has exactly the cardinality estimate in
 the Moore expression. -/
 lemma natCard_boundedNBRoute_le {V : Type u} [Finite V] {G : SimpleGraph V}
     {d : ℕ} (hdegree : MaxDegreeLE G d) (root : V) (k : ℕ) :
-    Nat.card (BoundedNBRoute G root k) ≤ mooreBound k d := by
+    Nat.card (qm G root k) ≤ zH k d := by
   induction k with
-  | zero => simp [BoundedNBRoute, mooreBound]
+  | zero => simp [qm, zH]
   | succ k ih =>
       change Nat.card
-          (BoundedNBRoute G root k ⊕ ExactNBRoute G root (k + 1)) ≤
-        mooreBound (k + 1) d
+          (qm G root k ⊕ qU G root (k + 1)) ≤
+        zH (k + 1) d
       rw [Nat.card_sum]
       calc
-        Nat.card (BoundedNBRoute G root k) +
-            Nat.card (ExactNBRoute G root (k + 1))
-            ≤ mooreBound k d + d * (d - 1) ^ k :=
+        Nat.card (qm G root k) +
+            Nat.card (qU G root (k + 1))
+            ≤ zH k d + d * (d - 1) ^ k :=
               Nat.add_le_add ih (natCard_exactNBRoute_succ_le hdegree root k)
-        _ = mooreBound (k + 1) d := by
-              simp [mooreBound, Finset.sum_range_succ, Nat.mul_add, Nat.add_assoc]
+        _ = zH (k + 1) d := by
+              simp [zH, Finset.sum_range_succ, Nat.mul_add, Nat.add_assoc]
 
 /-- The exact Moore expression is bounded by the convenient leading-term
 comparison `(d + 1)^k`.  This lemma is used only after the exact graph bound
 has been established. -/
-lemma mooreBound_le_add_one_pow (k d : ℕ) : mooreBound k d ≤ (d + 1) ^ k := by
+lemma mooreBound_le_add_one_pow (k d : ℕ) : zH k d ≤ (d + 1) ^ k := by
   induction k with
-  | zero => simp [mooreBound]
+  | zero => simp [zH]
   | succ k ih =>
-      rw [show mooreBound (k + 1) d =
-          mooreBound k d + d * (d - 1) ^ k by
-        simp [mooreBound, Finset.sum_range_succ, Nat.mul_add, Nat.add_assoc]]
+      rw [show zH (k + 1) d =
+          zH k d + d * (d - 1) ^ k by
+        simp [zH, Finset.sum_range_succ, Nat.mul_add, Nat.add_assoc]]
       calc
-        mooreBound k d + d * (d - 1) ^ k ≤
+        zH k d + d * (d - 1) ^ k ≤
             (d + 1) ^ k + d * (d + 1) ^ k := by
           exact Nat.add_le_add ih
             (Nat.mul_le_mul_left d (Nat.pow_le_pow_left (by omega) k))
@@ -1005,12 +1005,12 @@ lemma mooreBound_le_add_one_pow (k d : ℕ) : mooreBound k d ≤ (d + 1) ^ k := 
 
 /-- Exact Moore bound for every finite graph of maximum degree at most `d`
 and extended diameter at most `k`. -/
-theorem natCard_le_mooreBound_of_ediam_le {V : Type u} [Finite V] [Nonempty V]
+theorem zL {V : Type u} [Finite V] [Nonempty V]
     {G : SimpleGraph V} {d k : ℕ} (hdegree : MaxDegreeLE G d)
-    (hdiam : G.ediam ≤ (k : ℕ∞)) : Nat.card V ≤ mooreBound k d := by
+    (hdiam : G.ediam ≤ (k : ℕ∞)) : Nat.card V ≤ zH k d := by
   let root : V := Classical.ofNonempty
   have hsurj : Function.Surjective
-      (BoundedNBRoute.endpoint G root (k := k)) := by
+      (qm.endpoint G root (k := k)) := by
     intro target
     have hdist : G.edist root target ≤ (k : ℕ∞) :=
       SimpleGraph.edist_le_ediam.trans hdiam
@@ -1024,17 +1024,17 @@ theorem natCard_le_mooreBound_of_ediam_le {V : Type u} [Finite V] [Nonempty V]
       exact_mod_cast hreachable.coe_dist_eq_edist.trans_le hdist
     exact exists_boundedNBRoute_endpoint_of_path p hp hlength
   calc
-    Nat.card V ≤ Nat.card (BoundedNBRoute G root k) :=
+    Nat.card V ≤ Nat.card (qm G root k) :=
       Nat.card_le_card_of_surjective _ hsurj
-    _ ≤ mooreBound k d := natCard_boundedNBRoute_le hdegree root k
+    _ ≤ zH k d := natCard_boundedNBRoute_le hdegree root k
 
 /-- The exact Moore bound, including the empty vertex type. -/
-theorem natCard_le_mooreBound_of_ediam_le' {V : Type u} [Finite V]
+theorem zL' {V : Type u} [Finite V]
     {G : SimpleGraph V} {d k : ℕ} (hdegree : MaxDegreeLE G d)
-    (hdiam : G.ediam ≤ (k : ℕ∞)) : Nat.card V ≤ mooreBound k d := by
+    (hdiam : G.ediam ≤ (k : ℕ∞)) : Nat.card V ≤ zH k d := by
   cases isEmpty_or_nonempty V
   · simp
-  · exact natCard_le_mooreBound_of_ediam_le hdegree hdiam
+  · exact zL hdegree hdiam
 
 end DegreeDiameter
 
@@ -1110,7 +1110,7 @@ end CompleteFlag
 def PrefixSet {n : ℕ} (σ : Equiv.Perm (Fin n)) (i : Fin (n + 1)) : Set (Fin n) :=
   σ '' {j | j.castSucc < i}
 
-theorem ofBasis_reindex_apply {n : ℕ} (b : Basis (Fin n) K V)
+theorem zW {n : ℕ} (b : Basis (Fin n) K V)
     (σ : Equiv.Perm (Fin n)) (i : Fin (n + 1)) :
     CompleteFlag.ofBasis (b.reindex σ.symm) i =
       Submodule.span K (b '' PrefixSet σ i) := by
@@ -1391,7 +1391,7 @@ theorem common_apartment {n : ℕ} (F F' : CompleteFlag K V n) :
         apply (Submodule.eq_of_le_of_finrank_eq ?_ ?_).symm
         · rw [show CompleteFlag.ofBasis (b.reindex e) r =
               Submodule.span K (b '' PrefixSet e.symm r) by
-                simpa using ofBasis_reindex_apply K V b e.symm r,
+                simpa using zW K V b e.symm r,
             Submodule.span_le]
           intro x hx
           obtain ⟨i, ⟨j, hj, hji⟩, rfl⟩ := hx
@@ -1422,7 +1422,7 @@ theorem common_basis_orderings {n : ℕ}
     rfl
   · intro i
     rw [hF']
-    exact ofBasis_reindex_apply K V b π i
+    exact zW K V b π i
 
 end DegreeDiameter
 
@@ -1433,39 +1433,39 @@ section PortOddEvenRoute
 
 namespace OddEvenSorting
 
-def pairPhase {α : Type*} [LinearOrder α] : List α → List α
-  | a :: b :: xs => min a b :: max a b :: pairPhase xs
+def qj {α : Type*} [LinearOrder α] : List α → List α
+  | a :: b :: xs => min a b :: max a b :: qj xs
   | xs => xs
 
 def phase {α : Type*} [LinearOrder α] (shifted : Bool) (xs : List α) : List α :=
   if shifted then
     match xs with
     | [] => []
-    | x :: xs => x :: pairPhase xs
+    | x :: xs => x :: qj xs
   else
-    pairPhase xs
+    qj xs
 
 @[simp] theorem pairPhase_nil {α : Type*} [LinearOrder α] :
-    pairPhase ([] : List α) = [] := rfl
+    qj ([] : List α) = [] := rfl
 
 @[simp] theorem pairPhase_singleton {α : Type*} [LinearOrder α] (a : α) :
-    pairPhase [a] = [a] := rfl
+    qj [a] = [a] := rfl
 
 @[simp] theorem pairPhase_cons_cons {α : Type*} [LinearOrder α] (a b : α) (xs : List α) :
-    pairPhase (a :: b :: xs) = min a b :: max a b :: pairPhase xs := rfl
+    qj (a :: b :: xs) = min a b :: max a b :: qj xs := rfl
 
 @[simp] theorem phase_false {α : Type*} [LinearOrder α] (xs : List α) :
-    phase false xs = pairPhase xs := rfl
+    phase false xs = qj xs := rfl
 
 @[simp] theorem phase_true_nil {α : Type*} [LinearOrder α] :
     phase true ([] : List α) = [] := rfl
 
 @[simp] theorem phase_true_cons {α : Type*} [LinearOrder α] (a : α) (xs : List α) :
-    phase true (a :: xs) = a :: pairPhase xs := rfl
+    phase true (a :: xs) = a :: qj xs := rfl
 
 @[simp] theorem length_pairPhase {α : Type*} [LinearOrder α] (xs : List α) :
-    (pairPhase xs).length = xs.length := by
-  induction xs using pairPhase.induct <;> simp_all [pairPhase]
+    (qj xs).length = xs.length := by
+  induction xs using qj.induct <;> simp_all [qj]
 
 @[simp] theorem length_phase {α : Type*} [LinearOrder α] (p : Bool) (xs : List α) :
     (phase p xs).length = xs.length := by
@@ -1483,7 +1483,7 @@ def bitInt (b : Bool) : ℤ := if b then 1 else 0
     pref (a :: xs) (i + 1) = bitInt a + pref xs i := by
   cases a <;> simp [pref, bitInt, add_comm]
 
-theorem pref_cons_cons_add (a b : Bool) (xs : List Bool) (i : ℕ) :
+theorem zs (a b : Bool) (xs : List Bool) (i : ℕ) :
     pref (a :: b :: xs) (i + 2) = bitInt a + bitInt b + pref xs i := by
   rw [show i + 2 = (i + 1) + 1 by omega, pref_cons_succ, pref_cons_succ]
   omega
@@ -1493,7 +1493,7 @@ theorem bitInt_min_add_max (a b : Bool) :
   cases a <;> cases b <;> decide
 
 theorem pref_pairPhase_even (xs : List Bool) (k : ℕ) :
-    pref (pairPhase xs) (2 * k) = pref xs (2 * k) := by
+    pref (qj xs) (2 * k) = pref xs (2 * k) := by
   induction k generalizing xs with
   | zero => simp
   | succ k ih =>
@@ -1501,15 +1501,15 @@ theorem pref_pairPhase_even (xs : List Bool) (k : ℕ) :
       | nil => simp
       | cons a xs =>
           cases xs with
-          | nil => simp [pairPhase, pref]
+          | nil => simp [qj, pref]
           | cons b xs =>
               rw [show 2 * (k + 1) = 2 * k + 2 by omega]
-              rw [pairPhase_cons_cons, pref_cons_cons_add, pref_cons_cons_add,
+              rw [pairPhase_cons_cons, zs, zs,
                 bitInt_min_add_max, ih]
 
 theorem pref_pairPhase_odd (xs : List Bool) (k : ℕ)
     (hk : 2 * k + 1 < xs.length) :
-    pref (pairPhase xs) (2 * k + 1) =
+    pref (qj xs) (2 * k + 1) =
       max (pref xs (2 * k)) (pref xs (2 * k + 2) - 1) := by
   induction k generalizing xs with
   | zero =>
@@ -1518,7 +1518,7 @@ theorem pref_pairPhase_odd (xs : List Bool) (k : ℕ)
       | cons a xs =>
           cases xs with
           | nil => simp at hk
-          | cons b xs => cases a <;> cases b <;> simp [pairPhase, pref]
+          | cons b xs => cases a <;> cases b <;> simp [qj, pref]
   | succ k ih =>
       cases xs with
       | nil => simp at hk
@@ -1531,8 +1531,8 @@ theorem pref_pairPhase_odd (xs : List Bool) (k : ℕ)
               have h := ih xs hk'
               rw [show 2 * (k + 1) + 1 = (2 * k + 1) + 2 by omega]
               rw [show 2 * (k + 1) = 2 * k + 2 by omega]
-              rw [pairPhase_cons_cons, pref_cons_cons_add, pref_cons_cons_add,
-                pref_cons_cons_add, bitInt_min_add_max, h]
+              rw [pairPhase_cons_cons, zs, zs,
+                zs, bitInt_min_add_max, h]
               simp only [max_def]
               split <;> split <;> omega
 
@@ -1619,12 +1619,12 @@ theorem pref_phaseN (q : ℕ) (xs : List Bool) (i : ℕ)
     rw [heq]
     exact pref_phase_true_odd xs (i / 2)
 
-def countTrue (xs : List Bool) : ℕ := xs.count true
+def qh (xs : List Bool) : ℕ := xs.count true
 
 @[simp] theorem countTrue_pairPhase (xs : List Bool) :
-    countTrue (pairPhase xs) = countTrue xs := by
-  induction xs using pairPhase.induct with
-  | case1 a b xs ih => cases a <;> cases b <;> simp_all [countTrue, pairPhase]
+    qh (qj xs) = qh xs := by
+  induction xs using qj.induct with
+  | case1 a b xs ih => cases a <;> cases b <;> simp_all [qh, qj]
   | case2 xs h =>
       cases xs with
       | nil => rfl
@@ -1634,21 +1634,21 @@ def countTrue (xs : List Bool) : ℕ := xs.count true
           | cons b xs => exact (h a b xs rfl).elim
 
 @[simp] theorem countTrue_phase (p : Bool) (xs : List Bool) :
-    countTrue (phase p xs) = countTrue xs := by
+    qh (phase p xs) = qh xs := by
   cases p with
   | false => exact countTrue_pairPhase xs
   | true =>
       cases xs with
       | nil => rfl
       | cons a xs =>
-          change (a :: pairPhase xs).count true = (a :: xs).count true
+          change (a :: qj xs).count true = (a :: xs).count true
           have h := countTrue_pairPhase xs
-          unfold countTrue at h
+          unfold qh at h
           simp only [List.count_cons]
           rw [h]
 
 @[simp] theorem countTrue_phaseN (q : ℕ) (xs : List Bool) :
-    countTrue (phaseN q xs) = countTrue xs := by
+    qh (phaseN q xs) = qh xs := by
   simp [phaseN]
 
 def evolve {α : Type*} [LinearOrder α] (q : ℕ) (xs : List α) : ℕ → List α
@@ -1671,7 +1671,7 @@ def evolve {α : Type*} [LinearOrder α] (q : ℕ) (xs : List α) : ℕ → List
   | succ t ih => simp [evolve, ih]
 
 @[simp] theorem countTrue_evolve (q : ℕ) (xs : List Bool) (t : ℕ) :
-    countTrue (evolve q xs t) = countTrue xs := by
+    qh (evolve q xs t) = qh xs := by
   induction t with
   | zero => rfl
   | succ t ih => simp [evolve, ih]
@@ -1680,7 +1680,7 @@ def evolve {α : Type*} [LinearOrder α] (q : ℕ) (xs : List α) : ℕ → List
 def low (z i : ℕ) : ℤ := max 0 ((i : ℤ) - (z : ℤ))
 
 /-- The potential used to rule out a bad prefix surviving all layers. -/
-def potential (z i : ℕ) (h : ℤ) : ℤ :=
+def zg (z i : ℕ) (h : ℤ) : ℤ :=
   if i ≤ z then (i : ℤ) - 2 * h else 2 * (z : ℤ) - (i : ℤ) - 2 * h
 
 def Bad (z : ℕ) (xs : List Bool) (i : ℕ) (h : ℤ) : Prop :=
@@ -1692,51 +1692,51 @@ theorem pref_le_index (xs : List Bool) (i : ℕ) : pref xs i ≤ i := by
   have ht := List.length_take_le i xs
   omega
 
-theorem pref_le_total (xs : List Bool) (i : ℕ) : pref xs i ≤ countTrue xs := by
-  unfold pref countTrue
+theorem pref_le_total (xs : List Bool) (i : ℕ) : pref xs i ≤ qh xs := by
+  unfold pref qh
   exact_mod_cast (List.take_sublist i xs).count_le true
 
-theorem pref_at_length (xs : List Bool) : pref xs xs.length = countTrue xs := by
-  simp [pref, countTrue]
+theorem pref_at_length (xs : List Bool) : pref xs xs.length = qh xs := by
+  simp [pref, qh]
 
 theorem pref_lower (xs : List Bool) (z r i : ℕ)
-    (hlen : xs.length = r + z) (hcount : countTrue xs = r) (hi : i ≤ xs.length) :
+    (hlen : xs.length = r + z) (hcount : qh xs = r) (hi : i ≤ xs.length) :
     low z i ≤ pref xs i := by
   have hsplit : xs.take i ++ xs.drop i = xs := List.take_append_drop i xs
   have hc : (xs.take i).count true + (xs.drop i).count true = xs.count true := by
     simpa only [List.count_append] using congrArg (List.count true) hsplit
   have hd := List.count_le_length (a := true) (l := xs.drop i)
   have hdl : (xs.drop i).length = xs.length - i := List.length_drop
-  unfold low pref countTrue at *
+  unfold low pref qh at *
   simp only [max_def]
   split <;> omega
 
 theorem potential_upper (z i : ℕ) (h : ℤ) (hh : 1 ≤ h) :
-    potential z i h ≤ (z : ℤ) - 2 := by
-  unfold potential
+    zg z i h ≤ (z : ℤ) - 2 := by
+  unfold zg
   split <;> omega
 
 theorem potential_lower_of_initial_bad (xs : List Bool) (z r i : ℕ) (h : ℤ)
-    (hcount : countTrue xs = r) (hb : Bad z xs i h) :
-    -(r : ℤ) ≤ potential z i h := by
+    (hcount : qh xs = r) (hb : Bad z xs i h) :
+    -(r : ℤ) ≤ zg z i h := by
   have hpi := pref_le_index xs i
   have hpr := pref_le_total xs i
   unfold Bad at hb
   unfold low at hb
-  unfold potential
+  unfold zg
   rcases hb with ⟨hh, hb⟩
   simp only [max_def] at hb
   split at hb <;> split <;> omega
 
 theorem potential_left (z i : ℕ) (h : ℤ) (hi : 0 < i) :
-    potential z (i - 1) (h + low z i - low z (i - 1)) = potential z i h - 1 := by
-  unfold potential low
+    zg z (i - 1) (h + low z i - low z (i - 1)) = zg z i h - 1 := by
+  unfold zg low
   simp only [max_def]
   split <;> split <;> split <;> split <;> omega
 
 theorem potential_right (z i : ℕ) (h : ℤ) :
-    potential z (i + 1) (h + 1 + low z i - low z (i + 1)) = potential z i h - 1 := by
-  unfold potential low
+    zg z (i + 1) (h + 1 + low z i - low z (i + 1)) = zg z i h - 1 := by
+  unfold zg low
   simp only [max_def]
   split <;> split <;> split <;> split <;> omega
 
@@ -1746,7 +1746,7 @@ theorem not_bad_zero (z : ℕ) (xs : List Bool) (h : ℤ) : ¬Bad z xs 0 h := by
   omega
 
 theorem not_bad_length (z r : ℕ) (xs : List Bool) (h : ℤ)
-    (hlen : xs.length = r + z) (hcount : countTrue xs = r) :
+    (hlen : xs.length = r + z) (hcount : qh xs = r) :
     ¬Bad z xs xs.length h := by
   intro hb
   have hp := pref_at_length xs
@@ -1756,12 +1756,12 @@ theorem not_bad_length (z r : ℕ) (xs : List Bool) (h : ℤ)
   split at hb <;> omega
 
 theorem bad_predecessor (z r q i : ℕ) (xs : List Bool) (h : ℤ)
-    (hlen : xs.length = r + z) (hcount : countTrue xs = r)
+    (hlen : xs.length = r + z) (hcount : qh xs = r)
     (hi0 : 0 < i) (hin : i < xs.length) (hact : active q i = true)
     (hb : Bad z (phaseN q xs) i h) :
     ∃ j : ℕ, ∃ h' : ℤ,
       (j = i - 1 ∨ j = i + 1) ∧ 0 < j ∧ j < xs.length ∧
-      Bad z xs j h' ∧ potential z j h' = potential z i h - 1 := by
+      Bad z xs j h' ∧ zg z j h' = zg z i h - 1 := by
   have hp := pref_phaseN q xs i hi0 hin
   rw [hact] at hp
   simp only [if_true] at hp
@@ -1820,12 +1820,12 @@ theorem active_previous_same (q i : ℕ) (hq : 0 < q)
   omega
 
 theorem trace_bad_active (z r q : ℕ) (xs : List Bool) (t i : ℕ) (h : ℤ)
-    (hlen : xs.length = r + z) (hcount : countTrue xs = r) (ht : 0 < t)
+    (hlen : xs.length = r + z) (hcount : qh xs = r) (ht : 0 < t)
     (hact : active (q + t - 1) i = true)
     (hb : Bad z (evolve q xs t) i h) :
     ∃ j : ℕ, ∃ h' : ℤ,
       0 < j ∧ j < xs.length ∧ Bad z xs j h' ∧
-      potential z j h' = potential z i h - t := by
+      zg z j h' = zg z i h - t := by
   induction t generalizing i h with
   | zero => omega
   | succ t ih =>
@@ -1840,7 +1840,7 @@ theorem trace_bad_active (z r q : ℕ) (xs : List Bool) (t i : ℕ) (h : ℤ)
         by_contra hn
         have hle : (evolve q xs t).length ≤ i := by omega
         have hpref := pref_le_total (evolve q xs (t + 1)) i
-        have hc : countTrue (evolve q xs (t + 1)) = r := by simpa using hcount
+        have hc : qh (evolve q xs (t + 1)) = r := by simpa using hcount
         have hl : (evolve q xs t).length = r + z := by simpa using hlen
         unfold Bad at hb
         unfold low at hb
@@ -1870,7 +1870,7 @@ theorem trace_bad_active (z r q : ℕ) (xs : List Bool) (t i : ℕ) (h : ℤ)
         omega
 
 theorem pref_evolve_full (z r q : ℕ) (xs : List Bool)
-    (hlen : xs.length = r + z) (hcount : countTrue xs = r)
+    (hlen : xs.length = r + z) (hcount : qh xs = r)
     (i : ℕ) (hi : i ≤ xs.length) :
     pref (evolve q xs (r + z)) i = low z i := by
   have hlower : low z i ≤ pref (evolve q xs (r + z)) i :=
@@ -1934,40 +1934,40 @@ theorem pref_evolve_full (z r q : ℕ) (xs : List Bool)
     have hup := potential_upper z i h hh
     omega
 
-def threshold {α : Type*} [LinearOrder α] (a x : α) : Bool := decide (a ≤ x)
+def qT {α : Type*} [LinearOrder α] (a x : α) : Bool := decide (a ≤ x)
 
 theorem threshold_min {α : Type*} [LinearOrder α] (a x y : α) :
-    threshold a (min x y) = min (threshold a x) (threshold a y) := by
+    qT a (min x y) = min (qT a x) (qT a y) := by
   rcases le_total x y with hxy | hyx
   · rw [min_eq_left hxy]
     by_cases hx : a ≤ x
     · have hy : a ≤ y := hx.trans hxy
-      simp [threshold, hx, hy]
-    · by_cases hy : a ≤ y <;> simp [threshold, hx, hy]
+      simp [qT, hx, hy]
+    · by_cases hy : a ≤ y <;> simp [qT, hx, hy]
   · rw [min_eq_right hyx]
     by_cases hy : a ≤ y
     · have hx : a ≤ x := hy.trans hyx
-      simp [threshold, hx, hy]
-    · by_cases hx : a ≤ x <;> simp [threshold, hx, hy]
+      simp [qT, hx, hy]
+    · by_cases hx : a ≤ x <;> simp [qT, hx, hy]
 
 theorem threshold_max {α : Type*} [LinearOrder α] (a x y : α) :
-    threshold a (max x y) = max (threshold a x) (threshold a y) := by
+    qT a (max x y) = max (qT a x) (qT a y) := by
   rcases le_total x y with hxy | hyx
   · rw [max_eq_right hxy]
     by_cases hy : a ≤ y
-    · by_cases hx : a ≤ x <;> simp [threshold, hx, hy]
+    · by_cases hx : a ≤ x <;> simp [qT, hx, hy]
     · have hx : ¬a ≤ x := fun hx ↦ hy (hx.trans hxy)
-      simp [threshold, hx, hy]
+      simp [qT, hx, hy]
   · rw [max_eq_left hyx]
     by_cases hx : a ≤ x
-    · by_cases hy : a ≤ y <;> simp [threshold, hx, hy]
+    · by_cases hy : a ≤ y <;> simp [qT, hx, hy]
     · have hy : ¬a ≤ y := fun hy ↦ hx (hy.trans hyx)
-      simp [threshold, hx, hy]
+      simp [qT, hx, hy]
 
 theorem map_threshold_pairPhase {α : Type*} [LinearOrder α] (a : α) (xs : List α) :
-    (pairPhase xs).map (threshold a) = pairPhase (xs.map (threshold a)) := by
-  induction xs using pairPhase.induct with
-  | case1 x y xs ih => simp [pairPhase, ih, threshold_min, threshold_max]
+    (qj xs).map (qT a) = qj (xs.map (qT a)) := by
+  induction xs using qj.induct with
+  | case1 x y xs ih => simp [qj, ih, threshold_min, threshold_max]
   | case2 xs h =>
       cases xs with
       | nil => rfl
@@ -1978,7 +1978,7 @@ theorem map_threshold_pairPhase {α : Type*} [LinearOrder α] (a : α) (xs : Lis
 
 theorem map_threshold_phase {α : Type*} [LinearOrder α]
     (a : α) (p : Bool) (xs : List α) :
-    (phase p xs).map (threshold a) = phase p (xs.map (threshold a)) := by
+    (phase p xs).map (qT a) = phase p (xs.map (qT a)) := by
   cases p with
   | false => exact map_threshold_pairPhase a xs
   | true =>
@@ -1988,12 +1988,12 @@ theorem map_threshold_phase {α : Type*} [LinearOrder α]
 
 theorem map_threshold_phaseN {α : Type*} [LinearOrder α]
     (a : α) (q : ℕ) (xs : List α) :
-    (phaseN q xs).map (threshold a) = phaseN q (xs.map (threshold a)) := by
+    (phaseN q xs).map (qT a) = phaseN q (xs.map (qT a)) := by
   exact map_threshold_phase a _ xs
 
 theorem map_threshold_evolve {α : Type*} [LinearOrder α]
     (a : α) (q t : ℕ) (xs : List α) :
-    (evolve q xs t).map (threshold a) = evolve q (xs.map (threshold a)) t := by
+    (evolve q xs t).map (qT a) = evolve q (xs.map (qT a)) t := by
   induction t with
   | zero => rfl
   | succ t ih => simp [evolve, map_threshold_phaseN, ih]
@@ -2012,7 +2012,7 @@ theorem pref_succ (xs : List Bool) (i : ℕ) (hi : i < xs.length) :
           simpa [List.getElem_cons_succ, add_assoc] using congrArg (fun z : ℤ ↦ bitInt x + z) h
 
 theorem bool_getElem_of_pref_full (z r q : ℕ) (xs : List Bool)
-    (hlen : xs.length = r + z) (hcount : countTrue xs = r)
+    (hlen : xs.length = r + z) (hcount : qh xs = r)
     (i : ℕ) (hi : i < xs.length) :
     (evolve q xs (r + z))[i]'(by simpa using hi) = decide (z ≤ i) := by
   let ys := evolve q xs (r + z)
@@ -2040,44 +2040,44 @@ theorem bool_getElem_of_pref_full (z r q : ℕ) (xs : List Bool)
     cases hval : ys[i]'hiy <;> simp_all [bitInt, ys]
 
 theorem countTrue_map_threshold {α : Type*} [LinearOrder α] (a : α) (xs : List α) :
-    countTrue (xs.map (threshold a)) = (xs.filter (threshold a)).length := by
+    qh (xs.map (qT a)) = (xs.filter (qT a)).length := by
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-      unfold countTrue at ih ⊢
-      by_cases hx : a ≤ x <;> simp [threshold, hx, ih]
+      unfold qh at ih ⊢
+      by_cases hx : a ≤ x <;> simp [qT, hx, ih]
 
 theorem countTrue_map_threshold_finRange {n : ℕ} (a : Fin n) :
-    countTrue ((List.finRange n).map (threshold a)) = n - a.val := by
+    qh ((List.finRange n).map (qT a)) = n - a.val := by
   rw [countTrue_map_threshold]
-  have hn : ((List.finRange n).filter (threshold a)).Nodup :=
+  have hn : ((List.finRange n).filter (qT a)).Nodup :=
     (List.nodup_finRange n).filter _
   rw [← List.toFinset_card_of_nodup hn]
   rw [List.toFinset_filter, List.toFinset_finRange]
-  have heq : ({x : Fin n | threshold a x = true} : Finset (Fin n)) = Finset.Ici a := by
+  have heq : ({x : Fin n | qT a x = true} : Finset (Fin n)) = Finset.Ici a := by
     ext x
-    simp [threshold]
+    simp [qT]
   rw [heq, Fin.card_Ici]
 
 theorem countTrue_map_threshold_of_perm_finRange {n : ℕ} (a : Fin n)
     (xs : List (Fin n)) (hp : xs.Perm (List.finRange n)) :
-    countTrue (xs.map (threshold a)) = n - a.val := by
+    qh (xs.map (qT a)) = n - a.val := by
   rw [countTrue_map_threshold]
-  rw [(hp.filter (threshold a)).length_eq]
+  rw [(hp.filter (qT a)).length_eq]
   rw [← countTrue_map_threshold]
   exact countTrue_map_threshold_finRange a
 
 theorem threshold_evolve_perm_finRange {n : ℕ} (xs : List (Fin n))
     (hp : xs.Perm (List.finRange n)) (q : ℕ) (a : Fin n) (i : ℕ)
     (hi : i < n) :
-    threshold a ((evolve q xs n)[i]'(by
+    qT a ((evolve q xs n)[i]'(by
       have hl : xs.length = n := by simpa using hp.length_eq
       simpa [hl] using hi)) =
       decide (a.val ≤ i) := by
-  let bs := xs.map (threshold a)
+  let bs := xs.map (qT a)
   have hlenxs : xs.length = n := by simpa using hp.length_eq
   have hlenbs : bs.length = n := by simp [bs, hlenxs]
-  have hcountbs : countTrue bs = n - a.val := by
+  have hcountbs : qh bs = n - a.val := by
     dsimp [bs]
     exact countTrue_map_threshold_of_perm_finRange a xs hp
   have hsum : (n - a.val) + a.val = n := by omega
@@ -2087,15 +2087,15 @@ theorem threshold_evolve_perm_finRange {n : ℕ} (xs : List (Fin n))
   dsimp [bs] at hb
   have hmap := map_threshold_evolve a q n xs
   have hie : i < (evolve q xs n).length := by simpa [hlenxs] using hi
-  have hib : i < (evolve q (xs.map (threshold a)) n).length := by simp [hlenxs, hi]
-  have hbOpt : (evolve q (xs.map (threshold a)) n)[i]? = some (decide (a.val ≤ i)) := by
+  have hib : i < (evolve q (xs.map (qT a)) n).length := by simp [hlenxs, hi]
+  have hbOpt : (evolve q (xs.map (qT a)) n)[i]? = some (decide (a.val ≤ i)) := by
     rw [List.getElem?_eq_getElem hib]
     exact congrArg some hb
   have hmapAt := congrArg (fun l : List Bool ↦ l[i]?) hmap
-  have houtOpt : ((evolve q xs n).map (threshold a))[i]? =
-      some (threshold a ((evolve q xs n)[i]'hie)) := by
+  have houtOpt : ((evolve q xs n).map (qT a))[i]? =
+      some (qT a ((evolve q xs n)[i]'hie)) := by
     simp [List.getElem?_map, List.getElem?_eq_getElem hie]
-  have hsome : some (threshold a ((evolve q xs n)[i]'hie)) =
+  have hsome : some (qT a ((evolve q xs n)[i]'hie)) =
       some (decide (a.val ≤ i)) := by
     rw [← houtOpt, hmapAt, hbOpt]
   exact Option.some.inj hsome
@@ -2110,11 +2110,11 @@ theorem evolve_perm_finRange_eq {n : ℕ} (xs : List (Fin n))
   have hy := threshold_evolve_perm_finRange xs hp q y i hi
   have hk := threshold_evolve_perm_finRange xs hp q (⟨i, hi⟩ : Fin n) i hi
   have hy_le : y.val ≤ i := by
-    change threshold y y = decide (y.val ≤ i) at hy
-    simpa [threshold] using hy
+    change qT y y = decide (y.val ≤ i) at hy
+    simpa [qT] using hy
   have hi_le : i ≤ y.val := by
-    change threshold (⟨i, hi⟩ : Fin n) y = decide (i ≤ i) at hk
-    have hk' : (⟨i, hi⟩ : Fin n) ≤ y := by simpa [threshold] using hk
+    change qT (⟨i, hi⟩ : Fin n) y = decide (i ≤ i) at hk
+    have hk' : (⟨i, hi⟩ : Fin n) ≤ y := by simpa [qT] using hk
     change i ≤ y.val at hk'
     exact hk'
   have hyval : y = (⟨i, hi⟩ : Fin n) := Fin.ext (Nat.le_antisymm hy_le hi_le)
@@ -2131,8 +2131,8 @@ theorem pair_minmax_perm {α : Type*} [LinearOrder α] (a b : α) (xs : List α)
     simpa [min_eq_right h', max_eq_left h'] using List.Perm.swap a b xs
 
 @[simp] theorem pairPhase_perm {α : Type*} [LinearOrder α] (xs : List α) :
-    (pairPhase xs).Perm xs := by
-  induction xs using pairPhase.induct with
+    (qj xs).Perm xs := by
+  induction xs using qj.induct with
   | case1 a b xs ih =>
       exact ((ih.cons (max a b)).cons (min a b)).trans (pair_minmax_perm a b xs)
   | case2 xs h =>
@@ -2163,7 +2163,7 @@ theorem pair_minmax_perm {α : Type*} [LinearOrder α] (a b : α) (xs : List α)
 
 theorem take_pairPhase_even_perm {α : Type*} [LinearOrder α]
     (xs : List α) (k : ℕ) :
-    ((pairPhase xs).take (2 * k)).Perm (xs.take (2 * k)) := by
+    ((qj xs).take (2 * k)).Perm (xs.take (2 * k)) := by
   induction k generalizing xs with
   | zero => exact .refl _
   | succ k ih =>
@@ -2264,7 +2264,7 @@ theorem mem_PrefixSet2_permOfList_iff {n : ℕ} (l : List (Fin n))
     · rw [permOfList_apply]
       exact hget
 
-theorem mem_PrefixSet2_trans_permOfList_iff {n : ℕ} (l : List (Fin n))
+theorem zo {n : ℕ} (l : List (Fin n))
     (hp : l.Perm (List.finRange n)) (π : Equiv.Perm (Fin n))
     (i : Fin (n + 1)) (x : Fin n) :
     x ∈ PrefixSet2 ((permOfList l hp).trans π) i ↔ π.symm x ∈ l.take i.val := by
@@ -2289,8 +2289,8 @@ theorem prefixSet2_trans_eq_of_take_perm {n : ℕ}
     PrefixSet2 ((permOfList l hl).trans π) i =
       PrefixSet2 ((permOfList m hm).trans π) i := by
   ext x
-  rw [mem_PrefixSet2_trans_permOfList_iff,
-    mem_PrefixSet2_trans_permOfList_iff]
+  rw [zo,
+    zo]
   exact htake.mem_iff
 
 /-- Odd--even transposition routing, in the exact combinatorial form needed
@@ -2391,7 +2391,7 @@ theorem ofBasis_reindex_eq_at_of_prefixSet_eq {n : ℕ} (b : Basis (Fin n) K V)
     {σ τ : Equiv.Perm (Fin n)} {i : Fin (n + 1)} (h : PrefixSet σ i = PrefixSet τ i) :
     CompleteFlag.ofBasis (b.reindex σ.symm) i =
       CompleteFlag.ofBasis (b.reindex τ.symm) i := by
-  rw [ofBasis_reindex_apply, ofBasis_reindex_apply, h]
+  rw [zW, zW, h]
 
 /-- Step `s + 1` may change only ranks with the same parity as `s + 1`.
 Equivalently, every rank of the other parity is frozen. -/
@@ -2418,7 +2418,7 @@ theorem alternating_route {n : ℕ} (F F' : CompleteFlag K V n) :
     apply CompleteFlag.ext
     intro i
     rw [hF'span i]
-    exact (ofBasis_reindex_apply K V b π i).symm
+    exact (zW K V b π i).symm
   obtain ⟨route, hroute0, hrouteLast, hrouteStep⟩ := oddEvenRoute π
   refine ⟨fun j ↦ CompleteFlag.ofBasis (b.reindex (route j).symm), ?_, ?_, ?_⟩
   · change CompleteFlag.ofBasis (b.reindex (route 0).symm) = F
@@ -2459,88 +2459,88 @@ variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
   {n : ℕ}
 
 /-- Keep the ranks congruent to `parity` modulo two and erase the others. -/
-def flagPart (parity : ℕ) (F : CompleteFlag K V n) :
+def ql (parity : ℕ) (F : CompleteFlag K V n) :
     Fin (n + 1) → Submodule K V :=
   fun i ↦ if i.val % 2 = parity % 2 then F i else ⊥
 
 /-- Partial complete flags supported on one parity of ranks. -/
-def PartialFlag (parity : ℕ) :=
+def qA (parity : ℕ) :=
   {P : Fin (n + 1) → Submodule K V //
-    ∃ F : CompleteFlag K V n, flagPart parity F = P}
+    ∃ F : CompleteFlag K V n, ql parity F = P}
 
-abbrev EvenPartialFlag := PartialFlag (K := K) (V := V) (n := n) 0
-abbrev OddPartialFlag := PartialFlag (K := K) (V := V) (n := n) 1
+abbrev qD := qA (K := K) (V := V) (n := n) 0
+abbrev qH := qA (K := K) (V := V) (n := n) 1
 
-namespace PartialFlag
+namespace qA
 
 instance {parity : ℕ} [Finite K] [Finite V] :
-    Finite (PartialFlag (K := K) (V := V) (n := n) parity) := by
+    Finite (qA (K := K) (V := V) (n := n) parity) := by
   letI : Finite (Submodule K V) :=
     Finite.of_injective (fun S : Submodule K V ↦ (S : Set V)) SetLike.coe_injective
   exact Finite.of_injective
-    (fun P : PartialFlag (K := K) (V := V) (n := n) parity ↦ P.1)
+    (fun P : qA (K := K) (V := V) (n := n) parity ↦ P.1)
     Subtype.val_injective
 
 
 theorem ext {parity : ℕ}
-    {P Q : PartialFlag (K := K) (V := V) (n := n) parity}
+    {P Q : qA (K := K) (V := V) (n := n) parity}
     (h : ∀ i, P.1 i = Q.1 i) : P = Q := by
   apply Subtype.ext
   exact funext h
 
 /-- The partial flag of a complete flag at the selected parity. -/
 def ofComplete (parity : ℕ) (F : CompleteFlag K V n) :
-    PartialFlag (K := K) (V := V) (n := n) parity :=
-  ⟨flagPart parity F, F, rfl⟩
+    qA (K := K) (V := V) (n := n) parity :=
+  ⟨ql parity F, F, rfl⟩
 
 @[simp]
 theorem ofComplete_val (parity : ℕ) (F : CompleteFlag K V n) :
-    (ofComplete parity F).1 = flagPart parity F := rfl
+    (ofComplete parity F).1 = ql parity F := rfl
 
-end PartialFlag
+end qA
 
 /-- An even and an odd partial flag are compatible when they are the two
 parts of one complete flag. -/
-def Compatible (P : EvenPartialFlag (K := K) (V := V) (n := n))
-    (Q : OddPartialFlag (K := K) (V := V) (n := n)) : Prop :=
+def qQ (P : qD (K := K) (V := V) (n := n))
+    (Q : qH (K := K) (V := V) (n := n)) : Prop :=
   ∃ F : CompleteFlag K V n,
-    PartialFlag.ofComplete 0 F = P ∧ PartialFlag.ofComplete 1 F = Q
+    qA.ofComplete 0 F = P ∧ qA.ofComplete 1 F = Q
 
 theorem compatible_parts (F : CompleteFlag K V n) :
-    Compatible (PartialFlag.ofComplete 0 F) (PartialFlag.ofComplete 1 F) :=
+    qQ (qA.ofComplete 0 F) (qA.ofComplete 1 F) :=
   ⟨F, rfl, rfl⟩
 
 /-- Even and odd parts determine their common complete flag uniquely. -/
 theorem compatible_unique
-    {P : EvenPartialFlag (K := K) (V := V) (n := n)}
-    {Q : OddPartialFlag (K := K) (V := V) (n := n)}
+    {P : qD (K := K) (V := V) (n := n)}
+    {Q : qH (K := K) (V := V) (n := n)}
     {F G : CompleteFlag K V n}
-    (hF : PartialFlag.ofComplete 0 F = P)
-    (hF' : PartialFlag.ofComplete 1 F = Q)
-    (hG : PartialFlag.ofComplete 0 G = P)
-    (hG' : PartialFlag.ofComplete 1 G = Q) : F = G := by
+    (hF : qA.ofComplete 0 F = P)
+    (hF' : qA.ofComplete 1 F = Q)
+    (hG : qA.ofComplete 0 G = P)
+    (hG' : qA.ofComplete 1 G = Q) : F = G := by
   apply CompleteFlag.ext
   intro i
   by_cases hi : i.val % 2 = 0
   · have h := congrFun (congrArg Subtype.val (hF.trans hG.symm)) i
-    simpa [PartialFlag.ofComplete, flagPart, hi] using h
+    simpa [qA.ofComplete, ql, hi] using h
   · have hi' : i.val % 2 = 1 := by omega
     have h := congrFun (congrArg Subtype.val (hF'.trans hG'.symm)) i
-    simpa [PartialFlag.ofComplete, flagPart, hi'] using h
+    simpa [qA.ofComplete, ql, hi'] using h
 
 /-- The graph on even partial flags in which distinct flags are adjacent when
 they have a common compatible odd partial flag. -/
-def halvedFlagGraph : SimpleGraph (EvenPartialFlag (K := K) (V := V) (n := n)) :=
+def qS : SimpleGraph (qD (K := K) (V := V) (n := n)) :=
   SimpleGraph.fromRel fun P P' ↦
-    ∃ Q : OddPartialFlag (K := K) (V := V) (n := n),
-      Compatible P Q ∧ Compatible P' Q
+    ∃ Q : qH (K := K) (V := V) (n := n),
+      qQ P Q ∧ qQ P' Q
 
-theorem halvedFlagGraph_adj_iff
-    {P P' : EvenPartialFlag (K := K) (V := V) (n := n)} :
-    (halvedFlagGraph (K := K) (V := V) (n := n)).Adj P P' ↔
-      P ≠ P' ∧ ∃ Q : OddPartialFlag (K := K) (V := V) (n := n),
-        Compatible P Q ∧ Compatible P' Q := by
-  rw [halvedFlagGraph, SimpleGraph.fromRel_adj]
+theorem zJ
+    {P P' : qD (K := K) (V := V) (n := n)} :
+    (qS (K := K) (V := V) (n := n)).Adj P P' ↔
+      P ≠ P' ∧ ∃ Q : qH (K := K) (V := V) (n := n),
+        qQ P Q ∧ qQ P' Q := by
+  rw [qS, SimpleGraph.fromRel_adj]
   constructor
   · rintro ⟨hne, ⟨Q, hPQ, hP'Q⟩ | ⟨Q, hP'Q, hPQ⟩⟩
     · exact ⟨hne, Q, hPQ, hP'Q⟩
@@ -2551,40 +2551,40 @@ theorem halvedFlagGraph_adj_iff
 theorem evenPart_eq_of_alternatingStep {s : Fin n}
     {F G : CompleteFlag K V n} (h : AlternatingStep K V s F G)
     (hs : (s.val + 1) % 2 = 1) :
-    PartialFlag.ofComplete 0 F = PartialFlag.ofComplete 0 G := by
-  apply PartialFlag.ext
+    qA.ofComplete 0 F = qA.ofComplete 0 G := by
+  apply qA.ext
   intro i
   by_cases hi : i.val % 2 = 0
   · have hFG : F i = G i := h i (by omega)
-    simpa [PartialFlag.ofComplete, flagPart, hi] using hFG
-  · simp [PartialFlag.ofComplete, flagPart, hi]
+    simpa [qA.ofComplete, ql, hi] using hFG
+  · simp [qA.ofComplete, ql, hi]
 
 theorem oddPart_eq_of_alternatingStep {s : Fin n}
     {F G : CompleteFlag K V n} (h : AlternatingStep K V s F G)
     (hs : (s.val + 1) % 2 = 0) :
-    PartialFlag.ofComplete 1 F = PartialFlag.ofComplete 1 G := by
-  apply PartialFlag.ext
+    qA.ofComplete 1 F = qA.ofComplete 1 G := by
+  apply qA.ext
   intro i
   by_cases hi : i.val % 2 = 1
   · have hFG : F i = G i := h i (by omega)
-    simpa [PartialFlag.ofComplete, flagPart, hi] using hFG
+    simpa [qA.ofComplete, ql, hi] using hFG
   · have hi' : i.val % 2 ≠ 1 := hi
-    simp [PartialFlag.ofComplete, flagPart, hi']
+    simp [qA.ofComplete, ql, hi']
 
 /-- Two even parts separated by an odd step and then an even step have
 extended graph distance at most one. -/
 theorem halved_edist_le_one_of_parts
     (F₀ F₁ F₂ : CompleteFlag K V n)
-    (heven : PartialFlag.ofComplete 0 F₀ = PartialFlag.ofComplete 0 F₁)
-    (hodd : PartialFlag.ofComplete 1 F₁ = PartialFlag.ofComplete 1 F₂) :
-    (halvedFlagGraph (K := K) (V := V) (n := n)).edist
-      (PartialFlag.ofComplete 0 F₀) (PartialFlag.ofComplete 0 F₂) ≤ 1 := by
+    (heven : qA.ofComplete 0 F₀ = qA.ofComplete 0 F₁)
+    (hodd : qA.ofComplete 1 F₁ = qA.ofComplete 1 F₂) :
+    (qS (K := K) (V := V) (n := n)).edist
+      (qA.ofComplete 0 F₀) (qA.ofComplete 0 F₂) ≤ 1 := by
   rw [SimpleGraph.edist_le_one_iff_adj_or_eq]
-  by_cases heq : PartialFlag.ofComplete 0 F₀ = PartialFlag.ofComplete 0 F₂
+  by_cases heq : qA.ofComplete 0 F₀ = qA.ofComplete 0 F₂
   · exact Or.inr heq
   · apply Or.inl
-    rw [halvedFlagGraph_adj_iff]
-    refine ⟨heq, PartialFlag.ofComplete 1 F₁, ?_, ?_⟩
+    rw [zJ]
+    refine ⟨heq, qA.ofComplete 1 F₁, ?_, ?_⟩
     · exact ⟨F₁, heven.symm, rfl⟩
     · exact ⟨F₂, rfl, hodd.symm⟩
 
@@ -2609,24 +2609,24 @@ theorem edist_chain_le {W : Type*} (G : SimpleGraph W) (P : ℕ → W) :
 /-- The odd-first alternating route of Lemma 2.1 projects to a route of at
 most `k` edges in the halved graph on a `(2*k+1)`-dimensional space. -/
 theorem halvedFlagGraph_ediam_le (k : ℕ) :
-    (halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)).ediam ≤ (k : ℕ∞) := by
+    (qS (K := K) (V := V) (n := 2 * k + 1)).ediam ≤ (k : ℕ∞) := by
   apply SimpleGraph.ediam_le_of_edist_le
   intro P P'
   obtain ⟨F, hF⟩ := P.property
   obtain ⟨F', hF'⟩ := P'.property
-  have hPF : PartialFlag.ofComplete 0 F = P := by
+  have hPF : qA.ofComplete 0 F = P := by
     apply Subtype.ext
     exact hF
-  have hPF' : PartialFlag.ofComplete 0 F' = P' := by
+  have hPF' : qA.ofComplete 0 F' = P' := by
     apply Subtype.ext
     exact hF'
   obtain ⟨route, hroute₀, hrouteLast, hroute⟩ := alternating_route K V F F'
-  let E : ℕ → EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) := fun j ↦
+  let E : ℕ → qD (K := K) (V := V) (n := 2 * k + 1) := fun j ↦
     if hj : j ≤ k then
-      PartialFlag.ofComplete 0 (route ⟨2 * j, by omega⟩)
+      qA.ofComplete 0 (route ⟨2 * j, by omega⟩)
     else P
   have hchain : ∀ j < k,
-      (halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)).edist
+      (qS (K := K) (V := V) (n := 2 * k + 1)).edist
         (E j) (E (j + 1)) ≤ 1 := by
     intro j hj
     have hj₀ : j ≤ k := Nat.le_of_lt hj
@@ -2634,12 +2634,12 @@ theorem halvedFlagGraph_ediam_le (k : ℕ) :
     let sOdd : Fin (2 * k + 1) := ⟨2 * j, by omega⟩
     let sEven : Fin (2 * k + 1) := ⟨2 * j + 1, by omega⟩
     have heven :
-        PartialFlag.ofComplete 0 (route sOdd.castSucc) =
-          PartialFlag.ofComplete 0 (route sOdd.succ) :=
+        qA.ofComplete 0 (route sOdd.castSucc) =
+          qA.ofComplete 0 (route sOdd.succ) :=
       evenPart_eq_of_alternatingStep (hroute sOdd) (by simp [sOdd])
     have hodd :
-        PartialFlag.ofComplete 1 (route sEven.castSucc) =
-          PartialFlag.ofComplete 1 (route sEven.succ) :=
+        qA.ofComplete 1 (route sEven.castSucc) =
+          qA.ofComplete 1 (route sEven.succ) :=
       oddPart_eq_of_alternatingStep (hroute sEven) (by simp [sEven]; omega)
     have hdist := halved_edist_le_one_of_parts
       (route sOdd.castSucc) (route sOdd.succ) (route sEven.succ) heven (by
@@ -2656,8 +2656,8 @@ theorem halvedFlagGraph_ediam_le (k : ℕ) :
   have hE₀ : E 0 = P := by
     simp [E, hroute₀, hPF]
   have hlastPart :
-      PartialFlag.ofComplete 0 (route ⟨2 * k, by omega⟩) =
-        PartialFlag.ofComplete 0 F' := by
+      qA.ofComplete 0 (route ⟨2 * k, by omega⟩) =
+        qA.ofComplete 0 F' := by
     let sLast : Fin (2 * k + 1) := Fin.last (2 * k)
     have h := evenPart_eq_of_alternatingStep (hroute sLast) (by simp [sLast])
     have hstart : sLast.castSucc = ⟨2 * k, by omega⟩ := by
@@ -2671,7 +2671,7 @@ theorem halvedFlagGraph_ediam_le (k : ℕ) :
   have hEk : E k = P' := by
     simp [E, hlastPart, hPF']
   simpa [hE₀, hEk] using
-    (edist_chain_le (halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)) E k hchain)
+    (edist_chain_le (qS (K := K) (V := V) (n := 2 * k + 1)) E k hchain)
 
 end DegreeDiameter
 
@@ -2702,20 +2702,20 @@ namespace DegreeDiameter
 variable {K : Type*} [DivisionRing K]
 
 /-- The retained even rank `2*j` in dimension `2*k+1`. -/
-def evenRank (k j : ℕ) (hj : j ≤ k) : Fin ((2 * k + 1) + 1) :=
+def zu (k j : ℕ) (hj : j ≤ k) : Fin ((2 * k + 1) + 1) :=
   ⟨2 * j, by omega⟩
 
 /-- A candidate entry block: either a positive retained even rank containing
 `e`, or the sentinel `k+1`. -/
 def EvenEntryCandidate {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
     (j : ℕ) : Prop :=
-  (1 ≤ j ∧ ∃ hj : j ≤ k, e ∈ P.1 (evenRank k j hj)) ∨ j = k + 1
+  (1 ≤ j ∧ ∃ hj : j ≤ k, e ∈ P.1 (zu k j hj)) ∨ j = k + 1
 
-theorem exists_evenEntryCandidate {V : Type*} [AddCommGroup V] [Module K V]
+theorem zT {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
     ∃ j, EvenEntryCandidate k e P j :=
   ⟨k + 1, Or.inr rfl⟩
 
@@ -2723,21 +2723,21 @@ theorem exists_evenEntryCandidate {V : Type*} [AddCommGroup V] [Module K V]
 the value is `k+1` if no retained even rank contains `e`. -/
 noncomputable def evenEntryBlock {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) : ℕ := by
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) : ℕ := by
   classical
-  exact Nat.find (exists_evenEntryCandidate k e P)
+  exact Nat.find (zT k e P)
 
 theorem evenEntryBlock_spec {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
     EvenEntryCandidate k e P (evenEntryBlock k e P) :=
   by
     classical
-    exact Nat.find_spec (exists_evenEntryCandidate k e P)
+    exact Nat.find_spec (zT k e P)
 
 theorem one_le_evenEntryBlock {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
     1 ≤ evenEntryBlock k e P := by
   rcases evenEntryBlock_spec k e P with h | h
   · exact h.1
@@ -2745,26 +2745,26 @@ theorem one_le_evenEntryBlock {V : Type*} [AddCommGroup V] [Module K V]
 
 theorem evenEntryBlock_le_sentinel {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
     evenEntryBlock k e P ≤ k + 1 := by
   classical
-  exact Nat.find_min' (exists_evenEntryCandidate k e P) (Or.inr rfl)
+  exact Nat.find_min' (zT k e P) (Or.inr rfl)
 
 theorem evenEntryBlock_le_of_mem {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
     (j : ℕ) (hj1 : 1 ≤ j) (hjk : j ≤ k)
-    (hmem : e ∈ P.1 (evenRank k j hjk)) :
+    (hmem : e ∈ P.1 (zu k j hjk)) :
     evenEntryBlock k e P ≤ j := by
   classical
-  exact Nat.find_min' (exists_evenEntryCandidate k e P)
+  exact Nat.find_min' (zT k e P)
     (Or.inl ⟨hj1, hjk, hmem⟩)
 
 theorem evenEntryBlock_mem {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
     (hblock : evenEntryBlock k e P ≤ k) :
-    e ∈ P.1 (evenRank k (evenEntryBlock k e P) hblock) := by
+    e ∈ P.1 (zu k (evenEntryBlock k e P) hblock) := by
   rcases evenEntryBlock_spec k e P with h | h
   · exact h.2.choose_spec
   · omega
@@ -2773,49 +2773,49 @@ theorem evenEntryBlock_ofComplete_le_of_mem
     {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V) (F : CompleteFlag K V (2 * k + 1))
     (j : ℕ) (hj1 : 1 ≤ j) (hjk : j ≤ k)
-    (hmem : e ∈ F (evenRank k j hjk)) :
-    evenEntryBlock k e (PartialFlag.ofComplete 0 F) ≤ j := by
-  apply evenEntryBlock_le_of_mem k e (PartialFlag.ofComplete 0 F) j hj1 hjk
-  simpa [PartialFlag.ofComplete, flagPart, evenRank] using hmem
+    (hmem : e ∈ F (zu k j hjk)) :
+    evenEntryBlock k e (qA.ofComplete 0 F) ≤ j := by
+  apply evenEntryBlock_le_of_mem k e (qA.ofComplete 0 F) j hj1 hjk
+  simpa [qA.ofComplete, ql, zu] using hmem
 
 /-- Compatibility with a common odd partial flag makes the first even entry
 block move by at most one.  This is the paper's rank-potential estimate. -/
 theorem evenEntryBlock_le_add_one_of_common_compatible
     {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    {P P' : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)}
-    {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)}
-    (hPQ : Compatible P Q) (hP'Q : Compatible P' Q) :
+    {P P' : qD (K := K) (V := V) (n := 2 * k + 1)}
+    {Q : qH (K := K) (V := V) (n := 2 * k + 1)}
+    (hPQ : qQ P Q) (hP'Q : qQ P' Q) :
     evenEntryBlock k e P' ≤ evenEntryBlock k e P + 1 := by
   let a := evenEntryBlock k e P
   by_cases hak : a < k
   · have ha_le : a ≤ k := by omega
     have ha1 : 1 ≤ a := one_le_evenEntryBlock k e P
-    have hmemP : e ∈ P.1 (evenRank k a ha_le) := evenEntryBlock_mem k e P ha_le
+    have hmemP : e ∈ P.1 (zu k a ha_le) := evenEntryBlock_mem k e P ha_le
     obtain ⟨F, hFP, hFQ⟩ := hPQ
     obtain ⟨G, hGP', hGQ⟩ := hP'Q
-    let ie : Fin ((2 * k + 1) + 1) := evenRank k a ha_le
+    let ie : Fin ((2 * k + 1) + 1) := zu k a ha_le
     let io : Fin ((2 * k + 1) + 1) := ⟨2 * a + 1, by omega⟩
-    let ie' : Fin ((2 * k + 1) + 1) := evenRank k (a + 1) (by omega)
+    let ie' : Fin ((2 * k + 1) + 1) := zu k (a + 1) (by omega)
     have heF : e ∈ F ie := by
-      have hm : e ∈ (PartialFlag.ofComplete 0 F).1 ie := by
+      have hm : e ∈ (qA.ofComplete 0 F).1 ie := by
         rw [hFP]
         exact hmemP
-      simpa [PartialFlag.ofComplete, flagPart, ie, evenRank] using hm
-    have heFo : e ∈ F io := F.strictMono_space.monotone (by simp [ie, io, evenRank]) heF
+      simpa [qA.ofComplete, ql, ie, zu] using hm
+    have heFo : e ∈ F io := F.strictMono_space.monotone (by simp [ie, io, zu]) heF
     have heQ : e ∈ Q.1 io := by
       rw [← hFQ]
-      simpa [PartialFlag.ofComplete, flagPart, io] using heFo
+      simpa [qA.ofComplete, ql, io] using heFo
     have heGo : e ∈ G io := by
-      have hm : e ∈ (PartialFlag.ofComplete 1 G).1 io := by
+      have hm : e ∈ (qA.ofComplete 1 G).1 io := by
         rw [hGQ]
         exact heQ
-      simpa [PartialFlag.ofComplete, flagPart, io] using hm
+      simpa [qA.ofComplete, ql, io] using hm
     have heGe : e ∈ G ie' :=
-      G.strictMono_space.monotone (by simp [io, ie', evenRank]) heGo
+      G.strictMono_space.monotone (by simp [io, ie', zu]) heGo
     have heP' : e ∈ P'.1 ie' := by
       rw [← hGP']
-      simpa [PartialFlag.ofComplete, flagPart, ie', evenRank] using heGe
+      simpa [qA.ofComplete, ql, ie', zu] using heGe
     exact evenEntryBlock_le_of_mem k e P' (a + 1) (by omega) (by omega) heP'
   · have hka : k ≤ a := by omega
     exact (evenEntryBlock_le_sentinel k e P').trans (by omega)
@@ -2823,24 +2823,24 @@ theorem evenEntryBlock_le_add_one_of_common_compatible
 theorem evenEntryBlock_adjacent
     {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    {P P' : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)}
-    (h : (halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)).Adj P P') :
+    {P P' : qD (K := K) (V := V) (n := 2 * k + 1)}
+    (h : (qS (K := K) (V := V) (n := 2 * k + 1)).Adj P P') :
     evenEntryBlock k e P' ≤ evenEntryBlock k e P + 1 := by
-  obtain ⟨_, Q, hPQ, hP'Q⟩ := (halvedFlagGraph_adj_iff.mp h)
+  obtain ⟨_, Q, hPQ, hP'Q⟩ := (zJ.mp h)
   exact evenEntryBlock_le_add_one_of_common_compatible k e hPQ hP'Q
 
 /-- The rank potential `lambda` from the paper. -/
 noncomputable def rankPotential {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) : ℕ :=
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) : ℕ :=
   2 * (evenEntryBlock k e P - 1)
 
 /-- Along a walk, the entry block changes by no more than its length. -/
 theorem evenEntryBlock_walk_le
     {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    {P P' : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)}
-    (p : (halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)).Walk P P') :
+    {P P' : qD (K := K) (V := V) (n := 2 * k + 1)}
+    (p : (qS (K := K) (V := V) (n := 2 * k + 1)).Walk P P') :
     evenEntryBlock k e P' ≤ evenEntryBlock k e P + p.length := by
   induction p with
   | nil => simp
@@ -2858,8 +2858,8 @@ theorem evenEntryBlock_walk_le
 theorem rankPotential_walk_le
     {V : Type*} [AddCommGroup V] [Module K V]
     (k : ℕ) (e : V)
-    {P P' : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)}
-    (p : (halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)).Walk P P') :
+    {P P' : qD (K := K) (V := V) (n := 2 * k + 1)}
+    (p : (qS (K := K) (V := V) (n := 2 * k + 1)).Walk P P') :
     rankPotential k e P' ≤ rankPotential k e P + 2 * p.length := by
   have hblock := evenEntryBlock_walk_le k e p
   have hP := one_le_evenEntryBlock k e P
@@ -2874,7 +2874,7 @@ variable {V : Type*} [AddCommGroup V] [Module K V]
 theorem evenEntryBlock_standard_basis (k : ℕ) (hk : 1 ≤ k)
     (b : Basis (Fin (2 * k + 1)) K V) :
     evenEntryBlock k (b 0)
-      (PartialFlag.ofComplete 0 (CompleteFlag.ofBasis b)) = 1 := by
+      (qA.ofComplete 0 (CompleteFlag.ofBasis b)) = 1 := by
   apply Nat.le_antisymm
   · apply evenEntryBlock_ofComplete_le_of_mem k (b 0)
       (CompleteFlag.ofBasis b) 1 (by omega) hk
@@ -2882,28 +2882,28 @@ theorem evenEntryBlock_standard_basis (k : ℕ) (hk : 1 ≤ k)
     change (0 : ℕ) < 2
     omega
   · exact one_le_evenEntryBlock k (b 0)
-      (PartialFlag.ofComplete 0 (CompleteFlag.ofBasis b))
+      (qA.ofComplete 0 (CompleteFlag.ofBasis b))
 
 theorem evenEntryBlock_opposite_basis (k : ℕ)
     (b : Basis (Fin (2 * k + 1)) K V) :
     evenEntryBlock k (b 0)
-      (PartialFlag.ofComplete 0
+      (qA.ofComplete 0
         (CompleteFlag.ofBasis (b.reindex Fin.revPerm))) = k + 1 := by
   apply Nat.le_antisymm (evenEntryBlock_le_sentinel k (b 0) _)
   let a := evenEntryBlock k (b 0)
-    (PartialFlag.ofComplete 0
+    (qA.ofComplete 0
       (CompleteFlag.ofBasis (b.reindex Fin.revPerm)))
   have hspec : EvenEntryCandidate k (b 0)
-      (PartialFlag.ofComplete 0
+      (qA.ofComplete 0
         (CompleteFlag.ofBasis (b.reindex Fin.revPerm))) a :=
     evenEntryBlock_spec k (b 0) _
   rcases hspec with hentry | hsentinel
   · obtain ⟨ha1, ha, hmem⟩ := hentry
     have hmemFlag : b 0 ∈
-        (b.reindex Fin.revPerm).flag (evenRank k a ha) := by
-      change b 0 ∈ flagPart 0
-        (CompleteFlag.ofBasis (b.reindex Fin.revPerm)) (evenRank k a ha) at hmem
-      rw [flagPart, if_pos (by simp [evenRank])] at hmem
+        (b.reindex Fin.revPerm).flag (zu k a ha) := by
+      change b 0 ∈ ql 0
+        (CompleteFlag.ofBasis (b.reindex Fin.revPerm)) (zu k a ha) at hmem
+      rw [ql, if_pos (by simp [zu])] at hmem
       exact hmem
     have hb0 : b 0 = (b.reindex Fin.revPerm) (Fin.last (2 * k)) := by
       simp [Basis.reindex_apply]
@@ -2915,13 +2915,13 @@ theorem evenEntryBlock_opposite_basis (k : ℕ)
 theorem rankPotential_standard_basis (k : ℕ) (hk : 1 ≤ k)
     (b : Basis (Fin (2 * k + 1)) K V) :
     rankPotential k (b 0)
-      (PartialFlag.ofComplete 0 (CompleteFlag.ofBasis b)) = 0 := by
+      (qA.ofComplete 0 (CompleteFlag.ofBasis b)) = 0 := by
   simp [rankPotential, evenEntryBlock_standard_basis k hk b]
 
 theorem rankPotential_opposite_basis (k : ℕ)
     (b : Basis (Fin (2 * k + 1)) K V) :
     rankPotential k (b 0)
-      (PartialFlag.ofComplete 0
+      (qA.ofComplete 0
         (CompleteFlag.ofBasis (b.reindex Fin.revPerm))) = 2 * k := by
   rw [rankPotential, evenEntryBlock_opposite_basis k b]
   omega
@@ -2930,9 +2930,9 @@ theorem rankPotential_opposite_basis (k : ℕ)
 edges, exactly as in the potential argument in Proposition 3.1. -/
 theorem standard_to_opposite_walk_length (k : ℕ) (hk : 1 ≤ k)
     (b : Basis (Fin (2 * k + 1)) K V)
-    (p : (halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)).Walk
-      (PartialFlag.ofComplete 0 (CompleteFlag.ofBasis b))
-      (PartialFlag.ofComplete 0
+    (p : (qS (K := K) (V := V) (n := 2 * k + 1)).Walk
+      (qA.ofComplete 0 (CompleteFlag.ofBasis b))
+      (qA.ofComplete 0
         (CompleteFlag.ofBasis (b.reindex Fin.revPerm)))) :
     k ≤ p.length := by
   have h := rankPotential_walk_le k (b 0) p
@@ -2945,10 +2945,10 @@ opposite complete flags and proved with the paper's rank potential. -/
 theorem halvedFlagGraph_ediam_ge_ofBasis (k : ℕ) (hk : 1 ≤ k)
     (b : Basis (Fin (2 * k + 1)) K V) :
     (k : ℕ∞) ≤
-      (halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)).ediam := by
-  let G := halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)
-  let A := PartialFlag.ofComplete 0 (CompleteFlag.ofBasis b)
-  let C := PartialFlag.ofComplete 0
+      (qS (K := K) (V := V) (n := 2 * k + 1)).ediam := by
+  let G := qS (K := K) (V := V) (n := 2 * k + 1)
+  let A := qA.ofComplete 0 (CompleteFlag.ofBasis b)
+  let C := qA.ofComplete 0
     (CompleteFlag.ofBasis (b.reindex Fin.revPerm))
   have hupper : G.edist A C ≤ (k : ℕ∞) :=
     (SimpleGraph.edist_le_ediam (G := G)).trans
@@ -2970,7 +2970,7 @@ theorem halvedFlagGraph_ediam_ge_ofBasis (k : ℕ) (hk : 1 ≤ k)
 in extended-diameter form. -/
 theorem halvedFlagGraph_ediam_eq_ofBasis (k : ℕ) (hk : 1 ≤ k)
     (b : Basis (Fin (2 * k + 1)) K V) :
-    (halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)).ediam = (k : ℕ∞) :=
+    (qS (K := K) (V := V) (n := 2 * k + 1)).ediam = (k : ℕ∞) :=
   le_antisymm (halvedFlagGraph_ediam_le (K := K) (V := V) k)
     (halvedFlagGraph_ediam_ge_ofBasis k hk b)
 
@@ -3197,71 +3197,71 @@ section PartialFlagCompletions
 variable [FiniteDimensional K V] [Finite K] [Finite V]
 
 /-- Consecutive retained even ranks surrounding the `j`-th missing odd rank. -/
-def evenLowerRank (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
+def qf (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
   ⟨2 * j.val, by omega⟩
 
-def oddMiddleRank (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
+def qc (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
   ⟨2 * j.val + 1, by omega⟩
 
-def evenUpperRank (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
+def qn (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
   ⟨2 * j.val + 2, by omega⟩
 
 /-- Consecutive retained odd ranks surrounding the `j`-th missing positive
 even rank. -/
-def oddLowerRank (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
+def qi (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
   ⟨2 * j.val + 1, by omega⟩
 
-def evenMiddleRank (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
+def qY (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
   ⟨2 * j.val + 2, by omega⟩
 
-def oddUpperRank (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
+def qq (k : ℕ) (j : Fin k) : Fin ((2 * k + 1) + 1) :=
   ⟨2 * j.val + 3, by omega⟩
 
 @[simp] theorem evenLowerRank_val (k : ℕ) (j : Fin k) :
-    (evenLowerRank k j).val = 2 * j.val := rfl
+    (qf k j).val = 2 * j.val := rfl
 @[simp] theorem oddMiddleRank_val (k : ℕ) (j : Fin k) :
-    (oddMiddleRank k j).val = 2 * j.val + 1 := rfl
+    (qc k j).val = 2 * j.val + 1 := rfl
 @[simp] theorem evenUpperRank_val (k : ℕ) (j : Fin k) :
-    (evenUpperRank k j).val = 2 * j.val + 2 := rfl
+    (qn k j).val = 2 * j.val + 2 := rfl
 @[simp] theorem oddLowerRank_val (k : ℕ) (j : Fin k) :
-    (oddLowerRank k j).val = 2 * j.val + 1 := rfl
+    (qi k j).val = 2 * j.val + 1 := rfl
 @[simp] theorem evenMiddleRank_val (k : ℕ) (j : Fin k) :
-    (evenMiddleRank k j).val = 2 * j.val + 2 := rfl
+    (qY k j).val = 2 * j.val + 2 := rfl
 @[simp] theorem oddUpperRank_val (k : ℕ) (j : Fin k) :
-    (oddUpperRank k j).val = 2 * j.val + 3 := rfl
+    (qq k j).val = 2 * j.val + 3 := rfl
 
-theorem ofComplete_space_eq_of_mod
+theorem qJ
     {n parity : ℕ} {F : CompleteFlag K V n}
-    {P : PartialFlag (K := K) (V := V) (n := n) parity}
-    (h : PartialFlag.ofComplete parity F = P) (i : Fin (n + 1))
+    {P : qA (K := K) (V := V) (n := n) parity}
+    (h : qA.ofComplete parity F = P) (i : Fin (n + 1))
     (hi : i.val % 2 = parity % 2) : F i = P.1 i := by
   have hi' := congrFun (congrArg Subtype.val h) i
-  simpa [PartialFlag.ofComplete, flagPart, hi] using hi'
+  simpa [qA.ofComplete, ql, hi] using hi'
 
 /-- A represented partial flag is bottom at every erased rank. -/
-theorem partialFlag_space_eq_bot_of_mod_ne
+theorem zt
     {n parity : ℕ}
-    (P : PartialFlag (K := K) (V := V) (n := n) parity)
+    (P : qA (K := K) (V := V) (n := n) parity)
     (i : Fin (n + 1)) (hi : i.val % 2 ≠ parity % 2) : P.1 i = ⊥ := by
   obtain ⟨F, hF⟩ := P.property
   have hi' := congrFun hF i
-  simpa [flagPart, hi] using hi'.symm
+  simpa [ql, hi] using hi'.symm
 
 /-- At every retained rank a partial flag has the prescribed dimension. -/
-theorem partialFlag_finrank_space_of_mod
+theorem qu
     {n parity : ℕ}
-    (P : PartialFlag (K := K) (V := V) (n := n) parity)
+    (P : qA (K := K) (V := V) (n := n) parity)
     (i : Fin (n + 1)) (hi : i.val % 2 = parity % 2) :
     finrank K (P.1 i) = i.val := by
   obtain ⟨F, hF⟩ := P.property
-  have hPF : PartialFlag.ofComplete parity F = P := Subtype.ext hF
-  rw [← ofComplete_space_eq_of_mod hPF i hi, F.finrank_space]
+  have hPF : qA.ofComplete parity F = P := Subtype.ext hF
+  rw [← qJ hPF i hi, F.finrank_space]
 
 /-- The existence of a partial flag already fixes the dimension of the
 ambient space. -/
 theorem finrank_eq_of_partialFlag
     {n parity : ℕ}
-    (P : PartialFlag (K := K) (V := V) (n := n) parity) :
+    (P : qA (K := K) (V := V) (n := n) parity) :
     finrank K V = n := by
   obtain ⟨F, _hF⟩ := P.property
   rw [← finrank_top K V, ← F.space_last, F.finrank_space]
@@ -3269,7 +3269,7 @@ theorem finrank_eq_of_partialFlag
 
 /-- Package a ranked adjacent chain as a complete flag.  Strictness follows
 from adjacent containment together with the one-rank dimension increase. -/
-def completeFlagOfRankedSpaces {n : ℕ}
+def zw {n : ℕ}
     (S : Fin (n + 1) → Submodule K V)
     (hrank : ∀ i, finrank K (S i) = i.val)
     (hstep : ∀ i : Fin n, S i.castSucc ≤ S i.succ)
@@ -3293,173 +3293,173 @@ theorem completeFlagOfRankedSpaces_apply {n : ℕ}
     (hstep : ∀ i : Fin n, S i.castSucc ≤ S i.succ)
     (hzero : S 0 = ⊥) (hlast : S (Fin.last n) = ⊤)
     (i : Fin (n + 1)) :
-    completeFlagOfRankedSpaces S hrank hstep hzero hlast i = S i := rfl
+    zw S hrank hstep hzero hlast i = S i := rfl
 
 /-- The product of the `k` projective-line intervals in which an even
 partial flag can be completed. -/
-abbrev EvenCompletionCoordinates (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :=
+abbrev qV (k : ℕ)
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :=
   ∀ j : Fin k,
-    IntermediateSubspace (P.1 (evenLowerRank k j)) (P.1 (evenUpperRank k j))
+    IntermediateSubspace (P.1 (qf k j)) (P.1 (qn k j))
 
 /-- The common complete flag selected from a compatible pair.  Its
 uniqueness was proved in `compatible_unique`; choice is used only to define
 the counting injection. -/
 noncomputable def completeOfEvenCompatibility (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (x : {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q}) :
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (x : {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q}) :
     CompleteFlag K V (2 * k + 1) :=
   Classical.choose x.property
 
-theorem completeOfEvenCompatibility_even (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (x : {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q}) :
-    PartialFlag.ofComplete 0 (completeOfEvenCompatibility k P x) = P :=
+theorem qw (k : ℕ)
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (x : {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q}) :
+    qA.ofComplete 0 (completeOfEvenCompatibility k P x) = P :=
   (Classical.choose_spec x.property).1
 
-theorem completeOfEvenCompatibility_odd (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (x : {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q}) :
-    PartialFlag.ofComplete 1 (completeOfEvenCompatibility k P x) = x.1 :=
+theorem zS (k : ℕ)
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (x : {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q}) :
+    qA.ofComplete 1 (completeOfEvenCompatibility k P x) = x.1 :=
   (Classical.choose_spec x.property).2
 
 noncomputable def evenCompletionCoordinates (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
-    {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} →
-      EvenCompletionCoordinates k P :=
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
+    {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} →
+      qV k P :=
   fun x j ↦ by
     let F := completeOfEvenCompatibility k P x
-    have hEven := completeOfEvenCompatibility_even k P x
-    have hlow : F (evenLowerRank k j) = P.1 (evenLowerRank k j) :=
-      ofComplete_space_eq_of_mod hEven _ (by simp [evenLowerRank])
-    have hhigh : F (evenUpperRank k j) = P.1 (evenUpperRank k j) :=
-      ofComplete_space_eq_of_mod hEven _ (by simp [evenUpperRank])
-    refine ⟨F (oddMiddleRank k j), ?_, ?_, ?_⟩
+    have hEven := qw k P x
+    have hlow : F (qf k j) = P.1 (qf k j) :=
+      qJ hEven _ (by simp [qf])
+    have hhigh : F (qn k j) = P.1 (qn k j) :=
+      qJ hEven _ (by simp [qn])
+    refine ⟨F (qc k j), ?_, ?_, ?_⟩
     · rw [← hlow]
-      exact F.strictMono_space.monotone (by simp [evenLowerRank, oddMiddleRank])
+      exact F.strictMono_space.monotone (by simp [qf, qc])
     · rw [← hhigh]
-      exact F.strictMono_space.monotone (by simp [oddMiddleRank, evenUpperRank])
+      exact F.strictMono_space.monotone (by simp [qc, qn])
     · rw [F.finrank_space]
-      have hlowrank := F.finrank_space (evenLowerRank k j)
+      have hlowrank := F.finrank_space (qf k j)
       rw [hlow] at hlowrank
       rw [hlowrank]
-      simp [oddMiddleRank, evenLowerRank]
+      simp [qc, qf]
 
 @[simp]
 theorem evenCompletionCoordinates_space (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (x : {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q})
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (x : {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q})
     (j : Fin k) :
     (evenCompletionCoordinates k P x j).space =
-      completeOfEvenCompatibility k P x (oddMiddleRank k j) := rfl
+      completeOfEvenCompatibility k P x (qc k j) := rfl
 
 theorem evenCompletionCoordinates_injective (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
     Function.Injective (evenCompletionCoordinates k P) := by
   intro x y hxy
   let F := completeOfEvenCompatibility k P x
   let G := completeOfEvenCompatibility k P y
-  have hEvenF := completeOfEvenCompatibility_even k P x
-  have hEvenG := completeOfEvenCompatibility_even k P y
+  have hEvenF := qw k P x
+  have hEvenG := qw k P y
   have hFG : F = G := by
     apply CompleteFlag.ext
     intro i
     by_cases hi : i.val % 2 = 0
-    · exact (ofComplete_space_eq_of_mod hEvenF i hi).trans
-        (ofComplete_space_eq_of_mod hEvenG i hi).symm
+    · exact (qJ hEvenF i hi).trans
+        (qJ hEvenG i hi).symm
     · have hiOdd : i.val % 2 = 1 := by omega
       by_cases hlast : i.val = 2 * k + 1
       · have hiLast : i = Fin.last (2 * k + 1) := by ext; simpa using hlast
         rw [hiLast, F.space_last, G.space_last]
       · have hiLt : i.val < 2 * k + 1 := by omega
         let j : Fin k := ⟨i.val / 2, by omega⟩
-        have hij : i = oddMiddleRank k j := by
+        have hij : i = qc k j := by
           apply Fin.ext
-          simp [j, oddMiddleRank]
+          simp [j, qc]
           omega
         have hs := congrArg (fun c ↦ (c j).space) hxy
         simpa [F, G, hij] using hs
   apply Subtype.ext
   calc
-    x.1 = PartialFlag.ofComplete 1 F :=
-      (completeOfEvenCompatibility_odd k P x).symm
-    _ = PartialFlag.ofComplete 1 G := congrArg (PartialFlag.ofComplete 1) hFG
-    _ = y.1 := completeOfEvenCompatibility_odd k P y
+    x.1 = qA.ofComplete 1 F :=
+      (zS k P x).symm
+    _ = qA.ofComplete 1 G := congrArg (qA.ofComplete 1) hFG
+    _ = y.1 := zS k P y
 
 theorem evenBoundary_le (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
-    P.1 (evenLowerRank k j) ≤ P.1 (evenUpperRank k j) := by
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
+    P.1 (qf k j) ≤ P.1 (qn k j) := by
   obtain ⟨F, hF⟩ := P.property
-  have hPF : PartialFlag.ofComplete 0 F = P := Subtype.ext hF
-  rw [← ofComplete_space_eq_of_mod hPF _ (by simp [evenLowerRank]),
-    ← ofComplete_space_eq_of_mod hPF _ (by simp [evenUpperRank])]
-  exact F.strictMono_space.monotone (by simp [evenLowerRank, evenUpperRank])
+  have hPF : qA.ofComplete 0 F = P := Subtype.ext hF
+  rw [← qJ hPF _ (by simp [qf]),
+    ← qJ hPF _ (by simp [qn])]
+  exact F.strictMono_space.monotone (by simp [qf, qn])
 
 theorem evenBoundary_finrank (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
-    finrank K (P.1 (evenUpperRank k j)) =
-      finrank K (P.1 (evenLowerRank k j)) + 2 := by
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
+    finrank K (P.1 (qn k j)) =
+      finrank K (P.1 (qf k j)) + 2 := by
   obtain ⟨F, hF⟩ := P.property
-  have hPF : PartialFlag.ofComplete 0 F = P := Subtype.ext hF
-  rw [← ofComplete_space_eq_of_mod hPF _ (by simp),
-    ← ofComplete_space_eq_of_mod hPF _ (by simp),
+  have hPF : qA.ofComplete 0 F = P := Subtype.ext hF
+  rw [← qJ hPF _ (by simp),
+    ← qJ hPF _ (by simp),
     F.finrank_space, F.finrank_space]
-  simp [evenLowerRank, evenUpperRank]
+  simp [qf, qn]
 
 /-- Interleave arbitrary rank-one choices in the rank-two intervals of an
 even partial flag; the final odd rank is the ambient top space. -/
-def evenCompletedSpace (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : EvenCompletionCoordinates k P) :
+def qr (k : ℕ)
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (c : qV k P) :
     Fin ((2 * k + 1) + 1) → Submodule K V := fun i ↦
   if hi : i.val % 2 = 0 then P.1 i
   else if _hlast : i.val = 2 * k + 1 then ⊤
   else (c ⟨i.val / 2, by omega⟩).space
 
 @[simp]
-theorem evenCompletedSpace_of_even (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : EvenCompletionCoordinates k P) (i : Fin ((2 * k + 1) + 1))
-    (hi : i.val % 2 = 0) : evenCompletedSpace k P c i = P.1 i := by
-  simp [evenCompletedSpace, hi]
+theorem zP (k : ℕ)
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (c : qV k P) (i : Fin ((2 * k + 1) + 1))
+    (hi : i.val % 2 = 0) : qr k P c i = P.1 i := by
+  simp [qr, hi]
 
 @[simp]
-theorem evenCompletedSpace_oddMiddle (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : EvenCompletionCoordinates k P) (j : Fin k) :
-    evenCompletedSpace k P c (oddMiddleRank k j) = (c j).space := by
-  have hparity : (oddMiddleRank k j).val % 2 ≠ 0 := by
-    simp [oddMiddleRank]
-  have hlast : (oddMiddleRank k j).val ≠ 2 * k + 1 := by
-    simp [oddMiddleRank]
+theorem zk (k : ℕ)
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (c : qV k P) (j : Fin k) :
+    qr k P c (qc k j) = (c j).space := by
+  have hparity : (qc k j).val % 2 ≠ 0 := by
+    simp [qc]
+  have hlast : (qc k j).val ≠ 2 * k + 1 := by
+    simp [qc]
     omega
   have hindex :
-      (⟨(oddMiddleRank k j).val / 2, by omega⟩ : Fin k) = j := by
+      (⟨(qc k j).val / 2, by omega⟩ : Fin k) = j := by
     apply Fin.ext
     change (2 * j.val + 1) / 2 = j.val
     rw [Nat.mul_add_div (by omega)]
     simp
-  unfold evenCompletedSpace
+  unfold qr
   rw [dif_neg hparity, dif_neg hlast, hindex]
 
 @[simp]
 theorem evenCompletedSpace_last (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : EvenCompletionCoordinates k P) :
-    evenCompletedSpace k P c (Fin.last (2 * k + 1)) = ⊤ := by
-  simp [evenCompletedSpace]
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (c : qV k P) :
+    qr k P c (Fin.last (2 * k + 1)) = ⊤ := by
+  simp [qr]
 
 /-- Every coordinate tuple over an even partial flag assembles into a
 complete flag.  This is the formal independence assertion for the missing
 odd ranks. -/
 noncomputable def completeFlagOfEvenCoordinates (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : EvenCompletionCoordinates k P) : CompleteFlag K V (2 * k + 1) :=
-  completeFlagOfRankedSpaces (evenCompletedSpace k P c) (by
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (c : qV k P) : CompleteFlag K V (2 * k + 1) :=
+  zw (qr k P c) (by
     intro i
     by_cases hi : i.val % 2 = 0
-    · rw [evenCompletedSpace_of_even k P c i hi]
-      exact partialFlag_finrank_space_of_mod P i hi
+    · rw [zP k P c i hi]
+      exact qu P i hi
     · have hiOdd : i.val % 2 = 1 := by omega
       by_cases hlast : i.val = 2 * k + 1
       · have hiLast : i = Fin.last (2 * k + 1) := by
@@ -3469,80 +3469,80 @@ noncomputable def completeFlagOfEvenCoordinates (k : ℕ)
           finrank_eq_of_partialFlag P]
         simp
       · let j : Fin k := ⟨i.val / 2, by omega⟩
-        have hij : i = oddMiddleRank k j := by
+        have hij : i = qc k j := by
           apply Fin.ext
-          simp [j, oddMiddleRank]
+          simp [j, qc]
           omega
-        rw [hij, evenCompletedSpace_oddMiddle,
+        rw [hij, zk,
           (c j).finrank_space,
-          partialFlag_finrank_space_of_mod P (evenLowerRank k j) (by simp)]
-        simp [evenLowerRank, oddMiddleRank]) (by
+          qu P (qf k j) (by simp)]
+        simp [qf, qc]) (by
     intro i
     by_cases hi : i.val % 2 = 0
     · have hiNext : (i.val + 1) % 2 ≠ 0 := by omega
       by_cases hlast : i.val + 1 = 2 * k + 1
-      · simp [evenCompletedSpace, hi, hiNext, hlast]
+      · simp [qr, hi, hiNext, hlast]
       · let j : Fin k := ⟨i.val / 2, by omega⟩
-        have hsource : i.castSucc = evenLowerRank k j := by
+        have hsource : i.castSucc = qf k j := by
           apply Fin.ext
-          simp [j, evenLowerRank]
+          simp [j, qf]
           omega
-        have htarget : i.succ = oddMiddleRank k j := by
+        have htarget : i.succ = qc k j := by
           apply Fin.ext
-          simp [j, oddMiddleRank]
+          simp [j, qc]
           omega
-        rw [hsource, htarget, evenCompletedSpace_of_even,
-          evenCompletedSpace_oddMiddle]
+        rw [hsource, htarget, zP,
+          zk]
         · exact (c j).lower
-        · simp [evenLowerRank]
+        · simp [qf]
     · have hiOdd : i.val % 2 = 1 := by omega
       let j : Fin k := ⟨i.val / 2, by omega⟩
-      have hsource : i.castSucc = oddMiddleRank k j := by
+      have hsource : i.castSucc = qc k j := by
         apply Fin.ext
-        simp [j, oddMiddleRank]
+        simp [j, qc]
         omega
-      have htarget : i.succ = evenUpperRank k j := by
+      have htarget : i.succ = qn k j := by
         apply Fin.ext
-        simp [j, evenUpperRank]
+        simp [j, qn]
         omega
-      rw [hsource, htarget, evenCompletedSpace_oddMiddle,
-        evenCompletedSpace_of_even]
+      rw [hsource, htarget, zk,
+        zP]
       · exact (c j).upper
-      · simp [evenUpperRank]) (by
-    rw [evenCompletedSpace_of_even]
+      · simp [qn]) (by
+    rw [zP]
     · obtain ⟨F, hF⟩ := P.property
-      have hPF : PartialFlag.ofComplete 0 F = P := Subtype.ext hF
-      rw [← ofComplete_space_eq_of_mod hPF 0 (by simp), F.space_zero]
+      have hPF : qA.ofComplete 0 F = P := Subtype.ext hF
+      rw [← qJ hPF 0 (by simp), F.space_zero]
     · simp) (evenCompletedSpace_last k P c)
 
 @[simp]
 theorem completeFlagOfEvenCoordinates_apply (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : EvenCompletionCoordinates k P) (i : Fin ((2 * k + 1) + 1)) :
-    completeFlagOfEvenCoordinates k P c i = evenCompletedSpace k P c i := rfl
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (c : qV k P) (i : Fin ((2 * k + 1) + 1)) :
+    completeFlagOfEvenCoordinates k P c i = qr k P c i := rfl
 
-theorem completeFlagOfEvenCoordinates_evenPart (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : EvenCompletionCoordinates k P) :
-    PartialFlag.ofComplete 0 (completeFlagOfEvenCoordinates k P c) = P := by
-  apply PartialFlag.ext
+theorem ze (k : ℕ)
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (c : qV k P) :
+    qA.ofComplete 0 (completeFlagOfEvenCoordinates k P c) = P := by
+  apply qA.ext
   intro i
   by_cases hi : i.val % 2 = 0
-  · simp [PartialFlag.ofComplete, flagPart, hi]
-  · rw [partialFlag_space_eq_bot_of_mod_ne P i (by simpa using hi)]
-    simp [PartialFlag.ofComplete, flagPart, hi]
+  · simp [qA.ofComplete, ql, hi]
+  · rw [zt P i (by simpa using hi)]
+    simp [qA.ofComplete, ql, hi]
 
 /-- The compatible odd part assembled from an arbitrary coordinate tuple. -/
 noncomputable def oddCompatibleOfEvenCoordinates (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : EvenCompletionCoordinates k P) :
-    {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} :=
-  ⟨PartialFlag.ofComplete 1 (completeFlagOfEvenCoordinates k P c),
+    (P : qD (K := K) (V := V) (n := 2 * k + 1))
+    (c : qV k P) :
+    {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} :=
+  ⟨qA.ofComplete 1 (completeFlagOfEvenCoordinates k P c),
     completeFlagOfEvenCoordinates k P c,
-    completeFlagOfEvenCoordinates_evenPart k P c, rfl⟩
+    ze k P c, rfl⟩
 
-theorem evenCompletionCoordinates_rightInverse (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
+theorem zd (k : ℕ)
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
     Function.RightInverse (oddCompatibleOfEvenCoordinates k P)
       (evenCompletionCoordinates k P) := by
   intro c
@@ -3552,35 +3552,35 @@ theorem evenCompletionCoordinates_rightInverse (k : ℕ)
   have hchosen : completeOfEvenCompatibility k P x =
       completeFlagOfEvenCoordinates k P c :=
     compatible_unique
-      (completeOfEvenCompatibility_even k P x)
-      (completeOfEvenCompatibility_odd k P x)
-      (completeFlagOfEvenCoordinates_evenPart k P c) rfl
+      (qw k P x)
+      (zS k P x)
+      (ze k P c) rfl
   simpa [x, hchosen] using
     (evenCompletionCoordinates_space k P x j)
 
 /-- Compatible odd parts are exactly independent products of the `k`
 rank-two intervals. -/
 noncomputable def evenCompletionEquiv (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
-    {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} ≃
-      EvenCompletionCoordinates k P where
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
+    {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} ≃
+      qV k P where
   toFun := evenCompletionCoordinates k P
   invFun := oddCompatibleOfEvenCoordinates k P
   left_inv x := (evenCompletionCoordinates_injective k P)
-    (evenCompletionCoordinates_rightInverse k P (evenCompletionCoordinates k P x))
-  right_inv := evenCompletionCoordinates_rightInverse k P
+    (zd k P (evenCompletionCoordinates k P x))
+  right_inv := zd k P
 
 /-- An even partial flag has exactly `(q+1)^k` compatible odd parts. -/
 theorem natCard_odd_compatible_eq (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
-    Nat.card {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} =
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
+    Nat.card {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} =
       (Nat.card K + 1) ^ k := by
   calc
-    Nat.card {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} =
-        Nat.card (EvenCompletionCoordinates k P) :=
+    Nat.card {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} =
+        Nat.card (qV k P) :=
       Nat.card_congr (evenCompletionEquiv k P)
     _ = ∏ j : Fin k, Nat.card
-          (IntermediateSubspace (P.1 (evenLowerRank k j)) (P.1 (evenUpperRank k j))) :=
+          (IntermediateSubspace (P.1 (qf k j)) (P.1 (qn k j))) :=
       Nat.card_pi
     _ = ∏ _j : Fin k, (Nat.card K + 1) := by
       apply Finset.prod_congr rfl
@@ -3591,169 +3591,169 @@ theorem natCard_odd_compatible_eq (k : ℕ)
 
 /-- The upper bound as a direct corollary of the exact completion count. -/
 theorem natCard_odd_compatible_le (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
-    Nat.card {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} ≤
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
+    Nat.card {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} ≤
       (Nat.card K + 1) ^ k := by
   exact (natCard_odd_compatible_eq k P).le
 
 /- The dual-parity completion count. -/
 
-abbrev OddCompletionCoordinates (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :=
+abbrev qZ (k : ℕ)
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1)) :=
   ∀ j : Fin k,
-    IntermediateSubspace (Q.1 (oddLowerRank k j)) (Q.1 (oddUpperRank k j))
+    IntermediateSubspace (Q.1 (qi k j)) (Q.1 (qq k j))
 
 noncomputable def completeOfOddCompatibility (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (x : {P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q}) :
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (x : {P : qD (K := K) (V := V) (n := 2 * k + 1) // qQ P Q}) :
     CompleteFlag K V (2 * k + 1) :=
   Classical.choose x.property
 
-theorem completeOfOddCompatibility_even (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (x : {P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q}) :
-    PartialFlag.ofComplete 0 (completeOfOddCompatibility k Q x) = x.1 :=
+theorem zR (k : ℕ)
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (x : {P : qD (K := K) (V := V) (n := 2 * k + 1) // qQ P Q}) :
+    qA.ofComplete 0 (completeOfOddCompatibility k Q x) = x.1 :=
   (Classical.choose_spec x.property).1
 
-theorem completeOfOddCompatibility_odd (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (x : {P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q}) :
-    PartialFlag.ofComplete 1 (completeOfOddCompatibility k Q x) = Q :=
+theorem zB (k : ℕ)
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (x : {P : qD (K := K) (V := V) (n := 2 * k + 1) // qQ P Q}) :
+    qA.ofComplete 1 (completeOfOddCompatibility k Q x) = Q :=
   (Classical.choose_spec x.property).2
 
 noncomputable def oddCompletionCoordinates (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
-    {P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} →
-      OddCompletionCoordinates k Q :=
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1)) :
+    {P : qD (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} →
+      qZ k Q :=
   fun x j ↦ by
     let F := completeOfOddCompatibility k Q x
-    have hOdd := completeOfOddCompatibility_odd k Q x
-    have hlow : F (oddLowerRank k j) = Q.1 (oddLowerRank k j) :=
-      ofComplete_space_eq_of_mod hOdd _ (by simp [oddLowerRank])
-    have hhigh : F (oddUpperRank k j) = Q.1 (oddUpperRank k j) :=
-      ofComplete_space_eq_of_mod hOdd _ (by simp [oddUpperRank])
-    refine ⟨F (evenMiddleRank k j), ?_, ?_, ?_⟩
+    have hOdd := zB k Q x
+    have hlow : F (qi k j) = Q.1 (qi k j) :=
+      qJ hOdd _ (by simp [qi])
+    have hhigh : F (qq k j) = Q.1 (qq k j) :=
+      qJ hOdd _ (by simp [qq])
+    refine ⟨F (qY k j), ?_, ?_, ?_⟩
     · rw [← hlow]
-      exact F.strictMono_space.monotone (by simp [oddLowerRank, evenMiddleRank])
+      exact F.strictMono_space.monotone (by simp [qi, qY])
     · rw [← hhigh]
-      exact F.strictMono_space.monotone (by simp [evenMiddleRank, oddUpperRank])
+      exact F.strictMono_space.monotone (by simp [qY, qq])
     · rw [F.finrank_space]
-      have hlowrank := F.finrank_space (oddLowerRank k j)
+      have hlowrank := F.finrank_space (qi k j)
       rw [hlow] at hlowrank
       rw [hlowrank]
-      simp [evenMiddleRank, oddLowerRank]
+      simp [qY, qi]
 
 @[simp]
 theorem oddCompletionCoordinates_space (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (x : {P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q})
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (x : {P : qD (K := K) (V := V) (n := 2 * k + 1) // qQ P Q})
     (j : Fin k) :
     (oddCompletionCoordinates k Q x j).space =
-      completeOfOddCompatibility k Q x (evenMiddleRank k j) := rfl
+      completeOfOddCompatibility k Q x (qY k j) := rfl
 
 theorem oddCompletionCoordinates_injective (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1)) :
     Function.Injective (oddCompletionCoordinates k Q) := by
   intro x y hxy
   let F := completeOfOddCompatibility k Q x
   let G := completeOfOddCompatibility k Q y
-  have hOddF := completeOfOddCompatibility_odd k Q x
-  have hOddG := completeOfOddCompatibility_odd k Q y
+  have hOddF := zB k Q x
+  have hOddG := zB k Q y
   have hFG : F = G := by
     apply CompleteFlag.ext
     intro i
     by_cases hi : i.val % 2 = 1
-    · exact (ofComplete_space_eq_of_mod hOddF i hi).trans
-        (ofComplete_space_eq_of_mod hOddG i hi).symm
+    · exact (qJ hOddF i hi).trans
+        (qJ hOddG i hi).symm
     · have hiEven : i.val % 2 = 0 := by omega
       by_cases hzero : i.val = 0
       · have hiZero : i = 0 := by ext; simpa using hzero
         rw [hiZero, F.space_zero, G.space_zero]
       · let j : Fin k := ⟨i.val / 2 - 1, by omega⟩
-        have hij : i = evenMiddleRank k j := by
+        have hij : i = qY k j := by
           apply Fin.ext
-          simp [j, evenMiddleRank]
+          simp [j, qY]
           omega
         have hs := congrArg (fun c ↦ (c j).space) hxy
         simpa [F, G, hij] using hs
   apply Subtype.ext
   calc
-    x.1 = PartialFlag.ofComplete 0 F :=
-      (completeOfOddCompatibility_even k Q x).symm
-    _ = PartialFlag.ofComplete 0 G := congrArg (PartialFlag.ofComplete 0) hFG
-    _ = y.1 := completeOfOddCompatibility_even k Q y
+    x.1 = qA.ofComplete 0 F :=
+      (zR k Q x).symm
+    _ = qA.ofComplete 0 G := congrArg (qA.ofComplete 0) hFG
+    _ = y.1 := zR k Q y
 
 theorem oddBoundary_le (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
-    Q.1 (oddLowerRank k j) ≤ Q.1 (oddUpperRank k j) := by
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
+    Q.1 (qi k j) ≤ Q.1 (qq k j) := by
   obtain ⟨F, hF⟩ := Q.property
-  have hQF : PartialFlag.ofComplete 1 F = Q := Subtype.ext hF
-  rw [← ofComplete_space_eq_of_mod hQF _ (by simp [oddLowerRank]),
-    ← ofComplete_space_eq_of_mod hQF _ (by simp [oddUpperRank])]
-  exact F.strictMono_space.monotone (by simp [oddLowerRank, oddUpperRank])
+  have hQF : qA.ofComplete 1 F = Q := Subtype.ext hF
+  rw [← qJ hQF _ (by simp [qi]),
+    ← qJ hQF _ (by simp [qq])]
+  exact F.strictMono_space.monotone (by simp [qi, qq])
 
 theorem oddBoundary_finrank (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
-    finrank K (Q.1 (oddUpperRank k j)) =
-      finrank K (Q.1 (oddLowerRank k j)) + 2 := by
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1)) (j : Fin k) :
+    finrank K (Q.1 (qq k j)) =
+      finrank K (Q.1 (qi k j)) + 2 := by
   obtain ⟨F, hF⟩ := Q.property
-  have hQF : PartialFlag.ofComplete 1 F = Q := Subtype.ext hF
-  rw [← ofComplete_space_eq_of_mod hQF _ (by simp),
-    ← ofComplete_space_eq_of_mod hQF _ (by simp),
+  have hQF : qA.ofComplete 1 F = Q := Subtype.ext hF
+  rw [← qJ hQF _ (by simp),
+    ← qJ hQF _ (by simp),
     F.finrank_space, F.finrank_space]
-  simp [oddLowerRank, oddUpperRank]
+  simp [qi, qq]
 
 /-- Interleave arbitrary positive-even-rank choices in the rank-two
 intervals of an odd partial flag; rank zero is the bottom space. -/
-def oddCompletedSpace (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : OddCompletionCoordinates k Q) :
+def zD (k : ℕ)
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (c : qZ k Q) :
     Fin ((2 * k + 1) + 1) → Submodule K V := fun i ↦
   if hi : i.val % 2 = 1 then Q.1 i
   else if _hzero : i.val = 0 then ⊥
   else (c ⟨i.val / 2 - 1, by omega⟩).space
 
 @[simp]
-theorem oddCompletedSpace_of_odd (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : OddCompletionCoordinates k Q) (i : Fin ((2 * k + 1) + 1))
-    (hi : i.val % 2 = 1) : oddCompletedSpace k Q c i = Q.1 i := by
-  simp [oddCompletedSpace, hi]
+theorem za (k : ℕ)
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (c : qZ k Q) (i : Fin ((2 * k + 1) + 1))
+    (hi : i.val % 2 = 1) : zD k Q c i = Q.1 i := by
+  simp [zD, hi]
 
 @[simp]
-theorem oddCompletedSpace_evenMiddle (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : OddCompletionCoordinates k Q) (j : Fin k) :
-    oddCompletedSpace k Q c (evenMiddleRank k j) = (c j).space := by
-  have hparity : (evenMiddleRank k j).val % 2 ≠ 1 := by
-    simp [evenMiddleRank]
-  have hzero : (evenMiddleRank k j).val ≠ 0 := by
-    simp [evenMiddleRank]
+theorem zj (k : ℕ)
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (c : qZ k Q) (j : Fin k) :
+    zD k Q c (qY k j) = (c j).space := by
+  have hparity : (qY k j).val % 2 ≠ 1 := by
+    simp [qY]
+  have hzero : (qY k j).val ≠ 0 := by
+    simp [qY]
   have hindex :
-      (⟨(evenMiddleRank k j).val / 2 - 1, by omega⟩ : Fin k) = j := by
+      (⟨(qY k j).val / 2 - 1, by omega⟩ : Fin k) = j := by
     apply Fin.ext
     change (2 * j.val + 2) / 2 - 1 = j.val
     rw [Nat.mul_add_div (by omega)]
     simp
-  unfold oddCompletedSpace
+  unfold zD
   rw [dif_neg hparity, dif_neg hzero, hindex]
 
 @[simp]
 theorem oddCompletedSpace_zero (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : OddCompletionCoordinates k Q) : oddCompletedSpace k Q c 0 = ⊥ := by
-  simp [oddCompletedSpace]
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (c : qZ k Q) : zD k Q c 0 = ⊥ := by
+  simp [zD]
 
 /-- Every coordinate tuple over an odd partial flag assembles into a
 complete flag.  This is the dual formal independence assertion. -/
 noncomputable def completeFlagOfOddCoordinates (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : OddCompletionCoordinates k Q) : CompleteFlag K V (2 * k + 1) :=
-  completeFlagOfRankedSpaces (oddCompletedSpace k Q c) (by
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (c : qZ k Q) : CompleteFlag K V (2 * k + 1) :=
+  zw (zD k Q c) (by
     intro i
     by_cases hi : i.val % 2 = 1
-    · rw [oddCompletedSpace_of_odd k Q c i hi]
-      exact partialFlag_finrank_space_of_mod Q i hi
+    · rw [za k Q c i hi]
+      exact qu Q i hi
     · have hiEven : i.val % 2 = 0 := by omega
       by_cases hzero : i.val = 0
       · have hiZero : i = 0 := by
@@ -3762,14 +3762,14 @@ noncomputable def completeFlagOfOddCoordinates (k : ℕ)
         rw [hiZero, oddCompletedSpace_zero, finrank_bot]
         simp
       · let j : Fin k := ⟨i.val / 2 - 1, by omega⟩
-        have hij : i = evenMiddleRank k j := by
+        have hij : i = qY k j := by
           apply Fin.ext
-          simp [j, evenMiddleRank]
+          simp [j, qY]
           omega
-        rw [hij, oddCompletedSpace_evenMiddle,
+        rw [hij, zj,
           (c j).finrank_space,
-          partialFlag_finrank_space_of_mod Q (oddLowerRank k j) (by simp)]
-        simp [oddLowerRank, evenMiddleRank]) (by
+          qu Q (qi k j) (by simp)]
+        simp [qi, qY]) (by
     intro i
     by_cases hi : i.val % 2 = 0
     · by_cases hzero : i.val = 0
@@ -3779,67 +3779,67 @@ noncomputable def completeFlagOfOddCoordinates (k : ℕ)
         rw [hsource, oddCompletedSpace_zero]
         exact bot_le
       · let j : Fin k := ⟨i.val / 2 - 1, by omega⟩
-        have hsource : i.castSucc = evenMiddleRank k j := by
+        have hsource : i.castSucc = qY k j := by
           apply Fin.ext
-          simp [j, evenMiddleRank]
+          simp [j, qY]
           omega
-        have htarget : i.succ = oddUpperRank k j := by
+        have htarget : i.succ = qq k j := by
           apply Fin.ext
-          simp [j, oddUpperRank]
+          simp [j, qq]
           omega
-        rw [hsource, htarget, oddCompletedSpace_evenMiddle,
-          oddCompletedSpace_of_odd]
+        rw [hsource, htarget, zj,
+          za]
         · exact (c j).upper
-        · simp [oddUpperRank]
+        · simp [qq]
     · have hiOdd : i.val % 2 = 1 := by omega
       let j : Fin k := ⟨i.val / 2, by omega⟩
-      have hsource : i.castSucc = oddLowerRank k j := by
+      have hsource : i.castSucc = qi k j := by
         apply Fin.ext
-        simp [j, oddLowerRank]
+        simp [j, qi]
         omega
-      have htarget : i.succ = evenMiddleRank k j := by
+      have htarget : i.succ = qY k j := by
         apply Fin.ext
-        simp [j, evenMiddleRank]
+        simp [j, qY]
         omega
-      rw [hsource, htarget, oddCompletedSpace_of_odd,
-        oddCompletedSpace_evenMiddle]
+      rw [hsource, htarget, za,
+        zj]
       · exact (c j).lower
-      · simp [oddLowerRank]) (oddCompletedSpace_zero k Q c) (by
-    rw [oddCompletedSpace_of_odd]
+      · simp [qi]) (oddCompletedSpace_zero k Q c) (by
+    rw [za]
     · obtain ⟨F, hF⟩ := Q.property
-      have hQF : PartialFlag.ofComplete 1 F = Q := Subtype.ext hF
-      rw [← ofComplete_space_eq_of_mod hQF (Fin.last (2 * k + 1)) (by simp),
+      have hQF : qA.ofComplete 1 F = Q := Subtype.ext hF
+      rw [← qJ hQF (Fin.last (2 * k + 1)) (by simp),
         F.space_last]
     · simp)
 
 @[simp]
 theorem completeFlagOfOddCoordinates_apply (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : OddCompletionCoordinates k Q) (i : Fin ((2 * k + 1) + 1)) :
-    completeFlagOfOddCoordinates k Q c i = oddCompletedSpace k Q c i := rfl
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (c : qZ k Q) (i : Fin ((2 * k + 1) + 1)) :
+    completeFlagOfOddCoordinates k Q c i = zD k Q c i := rfl
 
-theorem completeFlagOfOddCoordinates_oddPart (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : OddCompletionCoordinates k Q) :
-    PartialFlag.ofComplete 1 (completeFlagOfOddCoordinates k Q c) = Q := by
-  apply PartialFlag.ext
+theorem zm (k : ℕ)
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (c : qZ k Q) :
+    qA.ofComplete 1 (completeFlagOfOddCoordinates k Q c) = Q := by
+  apply qA.ext
   intro i
   by_cases hi : i.val % 2 = 1
-  · simp [PartialFlag.ofComplete, flagPart, hi]
-  · rw [partialFlag_space_eq_bot_of_mod_ne Q i (by simpa using hi)]
-    simp [PartialFlag.ofComplete, flagPart, hi]
+  · simp [qA.ofComplete, ql, hi]
+  · rw [zt Q i (by simpa using hi)]
+    simp [qA.ofComplete, ql, hi]
 
 /-- The compatible even part assembled from an arbitrary coordinate tuple. -/
 noncomputable def evenCompatibleOfOddCoordinates (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1))
-    (c : OddCompletionCoordinates k Q) :
-    {P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} :=
-  ⟨PartialFlag.ofComplete 0 (completeFlagOfOddCoordinates k Q c),
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1))
+    (c : qZ k Q) :
+    {P : qD (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} :=
+  ⟨qA.ofComplete 0 (completeFlagOfOddCoordinates k Q c),
     completeFlagOfOddCoordinates k Q c, rfl,
-    completeFlagOfOddCoordinates_oddPart k Q c⟩
+    zm k Q c⟩
 
-theorem oddCompletionCoordinates_rightInverse (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
+theorem zh (k : ℕ)
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1)) :
     Function.RightInverse (evenCompatibleOfOddCoordinates k Q)
       (oddCompletionCoordinates k Q) := by
   intro c
@@ -3849,35 +3849,35 @@ theorem oddCompletionCoordinates_rightInverse (k : ℕ)
   have hchosen : completeOfOddCompatibility k Q x =
       completeFlagOfOddCoordinates k Q c :=
     compatible_unique
-      (completeOfOddCompatibility_even k Q x)
-      (completeOfOddCompatibility_odd k Q x) rfl
-      (completeFlagOfOddCoordinates_oddPart k Q c)
+      (zR k Q x)
+      (zB k Q x) rfl
+      (zm k Q c)
   simpa [x, hchosen] using
     (oddCompletionCoordinates_space k Q x j)
 
 /-- Compatible even parts are exactly independent products of the `k`
 rank-two intervals. -/
 noncomputable def oddCompletionEquiv (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
-    {P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} ≃
-      OddCompletionCoordinates k Q where
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1)) :
+    {P : qD (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} ≃
+      qZ k Q where
   toFun := oddCompletionCoordinates k Q
   invFun := evenCompatibleOfOddCoordinates k Q
   left_inv x := (oddCompletionCoordinates_injective k Q)
-    (oddCompletionCoordinates_rightInverse k Q (oddCompletionCoordinates k Q x))
-  right_inv := oddCompletionCoordinates_rightInverse k Q
+    (zh k Q (oddCompletionCoordinates k Q x))
+  right_inv := zh k Q
 
 /-- An odd partial flag has exactly `(q+1)^k` compatible even parts. -/
 theorem natCard_even_compatible_eq (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
-    Nat.card {P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} =
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1)) :
+    Nat.card {P : qD (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} =
       (Nat.card K + 1) ^ k := by
   calc
-    Nat.card {P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} =
-        Nat.card (OddCompletionCoordinates k Q) :=
+    Nat.card {P : qD (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} =
+        Nat.card (qZ k Q) :=
       Nat.card_congr (oddCompletionEquiv k Q)
     _ = ∏ j : Fin k, Nat.card
-          (IntermediateSubspace (Q.1 (oddLowerRank k j)) (Q.1 (oddUpperRank k j))) :=
+          (IntermediateSubspace (Q.1 (qi k j)) (Q.1 (qq k j))) :=
       Nat.card_pi
     _ = ∏ _j : Fin k, (Nat.card K + 1) := by
       apply Finset.prod_congr rfl
@@ -3888,8 +3888,8 @@ theorem natCard_even_compatible_eq (k : ℕ)
 
 /-- The dual upper bound as a direct corollary of the exact completion count. -/
 theorem natCard_even_compatible_le (k : ℕ)
-    (Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
-    Nat.card {P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q} ≤
+    (Q : qH (K := K) (V := V) (n := 2 * k + 1)) :
+    Nat.card {P : qD (K := K) (V := V) (n := 2 * k + 1) // qQ P Q} ≤
       (Nat.card K + 1) ^ k := by
   exact (natCard_even_compatible_eq k Q).le
 
@@ -3897,23 +3897,23 @@ theorem natCard_even_compatible_le (k : ℕ)
 compatible with that odd part.  We deliberately keep all such pairs, rather
 than assuming that a neighbor has a unique common odd part. -/
 abbrev NeighborEncoding (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :=
-  Σ q : {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q},
-    {P' : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) //
-      P' ∈ ({R | Compatible R q.1} \ {P} : Set _)}
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :=
+  Σ q : {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q},
+    {P' : qD (K := K) (V := V) (n := 2 * k + 1) //
+      P' ∈ ({R | qQ R q.1} \ {P} : Set _)}
 
 noncomputable def encodeNeighbor (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
-    (halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)).neighborSet P →
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
+    (qS (K := K) (V := V) (n := 2 * k + 1)).neighborSet P →
       NeighborEncoding k P :=
   fun P' ↦ by
-    have ha := (halvedFlagGraph_adj_iff (K := K) (V := V)).mp P'.property
+    have ha := (zJ (K := K) (V := V)).mp P'.property
     let Q := Classical.choose ha.2
     have hQ := Classical.choose_spec ha.2
     exact ⟨⟨Q, hQ.1⟩, ⟨P'.1, hQ.2, by simpa using ha.1.symm⟩⟩
 
 theorem encodeNeighbor_injective (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
     Function.Injective (encodeNeighbor k P) := by
   intro P' P'' h
   apply Subtype.ext
@@ -3925,25 +3925,25 @@ count a neighbor twice or posit uniqueness of its common odd flag: the
 injection chooses one witness, and its second coordinate excludes the original
 vertex from the at-most-`A` compatible even parts. -/
 theorem halvedFlagGraph_natCard_neighborSet_le_sharp (k : ℕ)
-    (P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) :
-    Nat.card ((halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)).neighborSet P) ≤
+    (P : qD (K := K) (V := V) (n := 2 * k + 1)) :
+    Nat.card ((qS (K := K) (V := V) (n := 2 * k + 1)).neighborSet P) ≤
       ((Nat.card K + 1) ^ k) * (((Nat.card K + 1) ^ k) - 1) := by
   let A := (Nat.card K + 1) ^ k
-  let Base := {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q}
+  let Base := {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q}
   letI : Fintype Base := Fintype.ofFinite _
   calc
-    Nat.card ((halvedFlagGraph (K := K) (V := V) (n := 2 * k + 1)).neighborSet P) ≤
+    Nat.card ((qS (K := K) (V := V) (n := 2 * k + 1)).neighborSet P) ≤
         Nat.card (NeighborEncoding k P) :=
       Nat.card_le_card_of_injective (encodeNeighbor k P) (encodeNeighbor_injective k P)
     _ = ∑ q : Base, Nat.card
-          {P' : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1) //
-            P' ∈ ({R | Compatible R q.1} \ {P} : Set _)} :=
+          {P' : qD (K := K) (V := V) (n := 2 * k + 1) //
+            P' ∈ ({R | qQ R q.1} \ {P} : Set _)} :=
       Nat.card_sigma
     _ ≤ ∑ _q : Base, (A - 1) := by
       exact Finset.sum_le_sum fun q _ ↦ by
         rw [Nat.card_coe_set_eq,
           Set.ncard_sdiff_singleton_of_mem
-            (show P ∈ {R | Compatible R q.1} from q.2)]
+            (show P ∈ {R | qQ R q.1} from q.2)]
         exact Nat.sub_le_sub_right (natCard_even_compatible_le k q.1) 1
     _ = Nat.card Base * (A - 1) := by
       simp [Nat.card_eq_fintype_card]
@@ -3975,9 +3975,9 @@ namespace DegreeDiameter
 universe u
 
 /-- The recursively split `(2*k+1)`-dimensional coordinate space. -/
-abbrev FlagSpace (K : Type u) : ℕ → Type u
+abbrev qz (K : Type u) : ℕ → Type u
   | 0 => Fin 1 → K
-  | k + 1 => (Fin 2 → K) × FlagSpace K k
+  | k + 1 => (Fin 2 → K) × qz K k
 
 /-- The dimension of `FlagSpace`, kept recursive so adjoining its first two
 coordinates remains definitionally transparent. -/
@@ -3994,30 +3994,30 @@ section LinearAlgebra
 
 variable (K : Type u) [Field K]
 
-instance flagSpaceAddCommGroup : ∀ k : ℕ, AddCommGroup (FlagSpace K k)
+instance flagSpaceAddCommGroup : ∀ k : ℕ, AddCommGroup (qz K k)
   | 0 => inferInstanceAs (AddCommGroup (Fin 1 → K))
   | k + 1 =>
       letI := flagSpaceAddCommGroup k
-      inferInstanceAs (AddCommGroup ((Fin 2 → K) × FlagSpace K k))
+      inferInstanceAs (AddCommGroup ((Fin 2 → K) × qz K k))
 
-instance flagSpaceModule : ∀ k : ℕ, Module K (FlagSpace K k)
+instance flagSpaceModule : ∀ k : ℕ, Module K (qz K k)
   | 0 => inferInstanceAs (Module K (Fin 1 → K))
   | k + 1 =>
       letI := flagSpaceModule k
-      inferInstanceAs (Module K ((Fin 2 → K) × FlagSpace K k))
+      inferInstanceAs (Module K ((Fin 2 → K) × qz K k))
 
 noncomputable instance flagSpaceFiniteDimensional : ∀ k : ℕ,
-    FiniteDimensional K (FlagSpace K k)
+    FiniteDimensional K (qz K k)
   | 0 => inferInstanceAs (FiniteDimensional K (Fin 1 → K))
   | k + 1 =>
       letI := flagSpaceFiniteDimensional k
-      inferInstanceAs (FiniteDimensional K ((Fin 2 → K) × FlagSpace K k))
+      inferInstanceAs (FiniteDimensional K ((Fin 2 → K) × qz K k))
 
-theorem finrank_flagSpace (k : ℕ) : finrank K (FlagSpace K k) = flagDim k := by
+theorem finrank_flagSpace (k : ℕ) : finrank K (qz K k) = flagDim k := by
   induction k with
-  | zero => simp [FlagSpace, flagDim]
+  | zero => simp [qz, flagDim]
   | succ k ih =>
-      simp only [FlagSpace, flagDim, Module.finrank_prod]
+      simp only [qz, flagDim, Module.finrank_prod]
       have htwo : finrank K (Fin 2 → K) = 2 := by simp
       rw [htwo, ih]
       omega
@@ -4028,11 +4028,11 @@ section Cardinality
 
 variable (K : Type u)
 
-instance flagSpaceFinite [Finite K] : ∀ k : ℕ, Finite (FlagSpace K k)
+instance flagSpaceFinite [Finite K] : ∀ k : ℕ, Finite (qz K k)
   | 0 => inferInstanceAs (Finite (Fin 1 → K))
   | k + 1 =>
       letI := flagSpaceFinite k
-      inferInstanceAs (Finite ((Fin 2 → K) × FlagSpace K k))
+      inferInstanceAs (Finite ((Fin 2 → K) × qz K k))
 
 end Cardinality
 
@@ -4068,31 +4068,31 @@ open scoped BigOperators
 namespace DegreeDiameter
 
 /-- The `q`-integer `[n]_q = 1 + q + ... + q^(n-1)`. -/
-def qInteger (q n : ℕ) : ℕ :=
+def zb (q n : ℕ) : ℕ :=
   ∑ i ∈ Finset.range n, q ^ i
 
 /-- The `q`-factorial `[n]_q! = [n]_q [n-1]_q ... [1]_q`.
 
 Writing the factors in descending order agrees with the usual q-factorial
 because multiplication in `ℕ` is commutative. -/
-def qFactorial (q n : ℕ) : ℕ :=
-  ∏ i : Fin n, qInteger q (n - i.val)
+def qd (q n : ℕ) : ℕ :=
+  ∏ i : Fin n, zb q (n - i.val)
 
 @[simp]
-theorem qInteger_zero (q : ℕ) : qInteger q 0 = 0 := by
-  simp [qInteger]
+theorem qInteger_zero (q : ℕ) : zb q 0 = 0 := by
+  simp [zb]
 
 @[simp]
-theorem qInteger_one (q : ℕ) : qInteger q 1 = 1 := by
-  simp [qInteger]
+theorem qInteger_one (q : ℕ) : zb q 1 = 1 := by
+  simp [zb]
 
 @[simp]
-theorem qFactorial_zero (q : ℕ) : qFactorial q 0 = 1 := by
-  simp [qFactorial]
+theorem qFactorial_zero (q : ℕ) : qd q 0 = 1 := by
+  simp [qd]
 
 theorem qFactorial_succ (q n : ℕ) :
-    qFactorial q (n + 1) = qInteger q (n + 1) * qFactorial q n := by
-  rw [qFactorial, Fin.prod_univ_succ, qFactorial]
+    qd q (n + 1) = zb q (n + 1) * qd q n := by
+  rw [qd, Fin.prod_univ_succ, qd]
   congr 1
   apply Finset.prod_congr rfl
   intro i _
@@ -4102,15 +4102,15 @@ theorem qFactorial_succ (q n : ℕ) :
 /-- The descending-product definition is the conventional ascending product
 `[1]_q [2]_q ... [n]_q`. -/
 theorem qFactorial_eq_prod_range (q n : ℕ) :
-    qFactorial q n = ∏ j ∈ Finset.range n, qInteger q (j + 1) := by
+    qd q n = ∏ j ∈ Finset.range n, zb q (j + 1) := by
   induction n with
   | zero => simp
   | succ n ih =>
       rw [qFactorial_succ, Finset.prod_range_succ, ih, Nat.mul_comm]
 
 theorem qInteger_mul_sub_one (q n : ℕ) (hq : 1 ≤ q) :
-    qInteger q n * (q - 1) = q ^ n - 1 := by
-  simpa [qInteger] using (geom_sum_mul_of_one_le hq n)
+    zb q n * (q - 1) = q ^ n - 1 := by
+  simpa [zb] using (geom_sum_mul_of_one_le hq n)
 
 section CompleteFlagFinite
 
@@ -4155,12 +4155,12 @@ noncomputable instance flagStepChoicesFinite [Finite V]
 
 /-- A complete flag together with a choice of one advancing vector at every
 rank. -/
-def AdaptedFlagBasis (K V : Type*) [Field K] [AddCommGroup V] [Module K V]
+def zp (K V : Type*) [Field K] [AddCommGroup V] [Module K V]
     (n : ℕ) :=
   Σ F : CompleteFlag K V n, FlagStepChoices F
 
 /-- Forget the submodule-membership proofs in an adapted flag basis. -/
-def adaptedVectors (d : AdaptedFlagBasis K V n) : Fin n → V :=
+def zf (d : zp K V n) : Fin n → V :=
   fun i ↦ ((d.2 i).1 : V)
 
 /-- Vectors in the preceding subspace, regarded as vectors in the next
@@ -4193,9 +4193,9 @@ theorem natCard_flagStepVector [Finite K] [Finite V]
   rw [F.finrank_space, F.finrank_space]
   rfl
 
-theorem adaptedVectors_linearIndependent (d : AdaptedFlagBasis K V n) :
-    LinearIndependent K (adaptedVectors d) := by
-  let v := adaptedVectors d
+theorem adaptedVectors_linearIndependent (d : zp K V n) :
+    LinearIndependent K (zf d) := by
+  let v := zf d
   let F := d.1
   have hv_mem (i : Fin n) : v i ∈ F i.succ := (d.2 i).1.2
   have hv_not (i : Fin n) : v i ∉ F i.castSucc := (d.2 i).2
@@ -4231,13 +4231,13 @@ theorem adaptedVectors_linearIndependent (d : AdaptedFlagBasis K V n) :
 
 /-- The span of the first `r` adapted vectors is exactly the rank-`r`
 subspace of the flag. -/
-theorem span_adaptedVectors_eq (d : AdaptedFlagBasis K V n)
+theorem span_adaptedVectors_eq (d : zp K V n)
     [FiniteDimensional K V]
     (r : Fin (n + 1)) :
     Submodule.span K
-        (adaptedVectors d '' {i : Fin n | i.castSucc < r}) = d.1 r := by
+        (zf d '' {i : Fin n | i.castSucc < r}) = d.1 r := by
   classical
-  have hLI : LinearIndependent K (adaptedVectors d) :=
+  have hLI : LinearIndependent K (zf d) :=
     adaptedVectors_linearIndependent d
   apply Submodule.eq_of_le_of_finrank_eq
   · rw [Submodule.span_le]
@@ -4247,7 +4247,7 @@ theorem span_adaptedVectors_eq (d : AdaptedFlagBasis K V n)
       (Fin.castSucc_lt_iff_succ_le.mp hi) (d.2 i).1.2
   · calc
       finrank K (Submodule.span K
-          (adaptedVectors d '' {i : Fin n | i.castSucc < r})) = r.val := by
+          (zf d '' {i : Fin n | i.castSucc < r})) = r.val := by
             rw [finrank_span_set_eq_card
               ((hLI.linearIndepOn _).id_image)]
             rw [Set.toFinset_image,
@@ -4263,15 +4263,15 @@ theorem span_adaptedVectors_eq (d : AdaptedFlagBasis K V n)
 /-- An adapted flag basis is exactly a linearly independent `n`-tuple. -/
 noncomputable def adaptedFlagBasisEquivLinearIndependent
     [FiniteDimensional K V] (hV : finrank K V = n) :
-    AdaptedFlagBasis K V n ≃
+    zp K V n ≃
       {v : Fin n → V // LinearIndependent K v} := by
-  let f : AdaptedFlagBasis K V n →
+  let f : zp K V n →
       {v : Fin n → V // LinearIndependent K v} := fun d ↦
-    ⟨adaptedVectors d, adaptedVectors_linearIndependent d⟩
+    ⟨zf d, adaptedVectors_linearIndependent d⟩
   apply Equiv.ofBijective f
   constructor
   · intro d e h
-    have hv : adaptedVectors d = adaptedVectors e :=
+    have hv : zf d = zf e :=
       congrArg Subtype.val h
     have hflag : d.1 = e.1 := by
       apply CompleteFlag.ext
@@ -4316,7 +4316,7 @@ section Arithmetic
 number of choices advancing a fixed flag and the corresponding q-integer. -/
 theorem independentFactor_eq (q n : ℕ) (hq : 1 ≤ q) (i : Fin n) :
     q ^ n - q ^ i.val =
-      (q ^ (i.val + 1) - q ^ i.val) * qInteger q (n - i.val) := by
+      (q ^ (i.val + 1) - q ^ i.val) * zb q (n - i.val) := by
   have hi : i.val ≤ n := Nat.le_of_lt i.isLt
   have hn : i.val + (n - i.val) = n := Nat.add_sub_of_le hi
   have hgeom := qInteger_mul_sub_one q (n - i.val) hq
@@ -4330,26 +4330,26 @@ theorem independentFactor_eq (q n : ℕ) (hq : 1 ≤ q) (i : Fin n) :
           rw [← pow_add, hn, mul_one]
     _ = q ^ i.val * (q ^ (n - i.val) - 1) := by
           rw [Nat.mul_sub_left_distrib]
-    _ = q ^ i.val * (qInteger q (n - i.val) * (q - 1)) := by
+    _ = q ^ i.val * (zb q (n - i.val) * (q - 1)) := by
           rw [hgeom]
-    _ = (q ^ i.val * (q - 1)) * qInteger q (n - i.val) := by
+    _ = (q ^ i.val * (q - 1)) * zb q (n - i.val) := by
           ac_rfl
-    _ = (q ^ (i.val + 1) - q ^ i.val) * qInteger q (n - i.val) := by
+    _ = (q ^ (i.val + 1) - q ^ i.val) * zb q (n - i.val) := by
           rw [hadvance]
 
 theorem independentProduct_eq (q n : ℕ) (hq : 1 ≤ q) :
     (∏ i : Fin n, (q ^ n - q ^ i.val)) =
-      (∏ i : Fin n, (q ^ (i.val + 1) - q ^ i.val)) * qFactorial q n := by
-  rw [qFactorial]
+      (∏ i : Fin n, (q ^ (i.val + 1) - q ^ i.val)) * qd q n := by
+  rw [qd]
   calc
     (∏ i : Fin n, (q ^ n - q ^ i.val)) =
         ∏ i : Fin n,
-          ((q ^ (i.val + 1) - q ^ i.val) * qInteger q (n - i.val)) := by
+          ((q ^ (i.val + 1) - q ^ i.val) * zb q (n - i.val)) := by
             apply Finset.prod_congr rfl
             intro i _
             exact independentFactor_eq q n hq i
     _ = (∏ i : Fin n, (q ^ (i.val + 1) - q ^ i.val)) *
-          ∏ i : Fin n, qInteger q (n - i.val) := by
+          ∏ i : Fin n, zb q (n - i.val) := by
             exact Finset.prod_mul_distrib
 
 end Arithmetic
@@ -4363,7 +4363,7 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 over a finite field is `[n]_q!`, where `q` is the cardinality of the field. -/
 theorem natCard_completeFlag_of_finrank {n : ℕ}
     (hV : finrank K V = n) :
-    Nat.card (CompleteFlag K V n) = qFactorial (Nat.card K) n := by
+    Nat.card (CompleteFlag K V n) = qd (Nat.card K) n := by
   classical
   letI := Fintype.ofFinite K
   letI := Fintype.ofFinite V
@@ -4378,7 +4378,7 @@ theorem natCard_completeFlag_of_finrank {n : ℕ}
     rw [Nat.sub_pos_iff_lt]
     exact pow_lt_pow_right₀ hq (Nat.lt_succ_self i.val)
   have hdata :
-      Nat.card (AdaptedFlagBasis K V n) =
+      Nat.card (zp K V n) =
         Nat.card (CompleteFlag K V n) * A := by
     change Nat.card (Σ F : CompleteFlag K V n, FlagStepChoices F) = _
     rw [Nat.card_sigma]
@@ -4397,14 +4397,14 @@ theorem natCard_completeFlag_of_finrank {n : ℕ}
       (adaptedFlagBasisEquivLinearIndependent (K := K) (V := V) (n := n) hV)]
     exact hindependent
   have hfactor :
-      (∏ i : Fin n, (q ^ n - q ^ i.val)) = A * qFactorial q n :=
+      (∏ i : Fin n, (q ^ n - q ^ i.val)) = A * qd q n :=
     independentProduct_eq q n hq.le
   apply Nat.eq_of_mul_eq_mul_right hA
   calc
     Nat.card (CompleteFlag K V n) * A =
         ∏ i : Fin n, (q ^ n - q ^ i.val) := hcount
-    _ = A * qFactorial q n := hfactor
-    _ = qFactorial q n * A := Nat.mul_comm _ _
+    _ = A * qd q n := hfactor
+    _ = qd q n * A := Nat.mul_comm _ _
 
 end CompleteFlagCount
 
@@ -4436,8 +4436,8 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
 /-- The dependent type of compatible even/odd partial-flag pairs. -/
 abbrev CompatiblePartialFlagPair (k : ℕ) :=
-  Σ P : EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1),
-    {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) // Compatible P Q}
+  Σ P : qD (K := K) (V := V) (n := 2 * k + 1),
+    {Q : qH (K := K) (V := V) (n := 2 * k + 1) // qQ P Q}
 
 /-- Splitting a complete flag into its parity parts is an equivalence onto
 the type of compatible pairs.  This is the precise bijection used in the
@@ -4445,33 +4445,33 @@ double count. -/
 noncomputable def completeFlagEquivCompatiblePartialFlagPair (k : ℕ) :
     CompleteFlag K V (2 * k + 1) ≃ CompatiblePartialFlagPair (K := K) (V := V) k where
   toFun F :=
-    ⟨PartialFlag.ofComplete 0 F,
-      ⟨PartialFlag.ofComplete 1 F, compatible_parts F⟩⟩
+    ⟨qA.ofComplete 0 F,
+      ⟨qA.ofComplete 1 F, compatible_parts F⟩⟩
   invFun x := Classical.choose x.2.property
   left_inv F := by
     apply compatible_unique
-      (P := PartialFlag.ofComplete 0 F)
-      (Q := PartialFlag.ofComplete 1 F)
+      (P := qA.ofComplete 0 F)
+      (Q := qA.ofComplete 1 F)
     · exact (Classical.choose_spec
-        (show Compatible (PartialFlag.ofComplete 0 F)
-          (PartialFlag.ofComplete 1 F) from compatible_parts F)).1
+        (show qQ (qA.ofComplete 0 F)
+          (qA.ofComplete 1 F) from compatible_parts F)).1
     · exact (Classical.choose_spec
-        (show Compatible (PartialFlag.ofComplete 0 F)
-          (PartialFlag.ofComplete 1 F) from compatible_parts F)).2
+        (show qQ (qA.ofComplete 0 F)
+          (qA.ofComplete 1 F) from compatible_parts F)).2
     · rfl
     · rfl
   right_inv x := by
     obtain ⟨P, Q, hPQ⟩ := x
     have hchosen := Classical.choose_spec hPQ
     change
-      (⟨PartialFlag.ofComplete 0 (Classical.choose hPQ),
-        ⟨PartialFlag.ofComplete 1 (Classical.choose hPQ),
+      (⟨qA.ofComplete 0 (Classical.choose hPQ),
+        ⟨qA.ofComplete 1 (Classical.choose hPQ),
           compatible_parts (Classical.choose hPQ)⟩⟩ :
         CompatiblePartialFlagPair (K := K) (V := V) k) =
       ⟨P, ⟨Q, hPQ⟩⟩
-    have hpred : ∀ R : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1),
-        Compatible (PartialFlag.ofComplete 0 (Classical.choose hPQ)) R ↔
-          Compatible P R := by
+    have hpred : ∀ R : qH (K := K) (V := V) (n := 2 * k + 1),
+        qQ (qA.ofComplete 0 (Classical.choose hPQ)) R ↔
+          qQ P R := by
       intro R
       rw [hchosen.1]
     apply Sigma.ext hchosen.1
@@ -4483,10 +4483,10 @@ the number of complete flags is the number of even partial flags times the
 constant compatible-completion multiplicity. -/
 theorem natCard_completeFlag_eq_evenPartialFlag_mul_completion (k : ℕ) :
     Nat.card (CompleteFlag K V (2 * k + 1)) =
-      Nat.card (EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) *
+      Nat.card (qD (K := K) (V := V) (n := 2 * k + 1)) *
         (Nat.card K + 1) ^ k := by
   classical
-  let X := EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)
+  let X := qD (K := K) (V := V) (n := 2 * k + 1)
   letI : Fintype X := Fintype.ofFinite X
   calc
     Nat.card (CompleteFlag K V (2 * k + 1)) =
@@ -4494,8 +4494,8 @@ theorem natCard_completeFlag_eq_evenPartialFlag_mul_completion (k : ℕ) :
       Nat.card_congr (completeFlagEquivCompatiblePartialFlagPair
         (K := K) (V := V) k)
     _ = ∑ P : X,
-          Nat.card {Q : OddPartialFlag (K := K) (V := V) (n := 2 * k + 1) //
-            Compatible P Q} := Nat.card_sigma
+          Nat.card {Q : qH (K := K) (V := V) (n := 2 * k + 1) //
+            qQ P Q} := Nat.card_sigma
     _ = ∑ _P : X, (Nat.card K + 1) ^ k := by
       apply Finset.sum_congr rfl
       intro P _hP
@@ -4505,37 +4505,37 @@ theorem natCard_completeFlag_eq_evenPartialFlag_mul_completion (k : ℕ) :
 
 /-- Equation (6) of the write-up in multiplication form.  This form records
 the exact double count without relying on truncated natural-number division. -/
-theorem natCard_evenPartialFlag_mul_completion_eq_qFactorial (k : ℕ)
+theorem qv (k : ℕ)
     (hV : finrank K V = 2 * k + 1) :
-    Nat.card (EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) *
+    Nat.card (qD (K := K) (V := V) (n := 2 * k + 1)) *
         (Nat.card K + 1) ^ k =
-      qFactorial (Nat.card K) (2 * k + 1) := by
+      qd (Nat.card K) (2 * k + 1) := by
   rw [← natCard_completeFlag_eq_evenPartialFlag_mul_completion (K := K) (V := V) k]
   exact natCard_completeFlag_of_finrank hV
 
 /-- Equation (6) of the write-up in its displayed division form. -/
 theorem natCard_evenPartialFlag_eq_qFactorial_div (k : ℕ)
     (hV : finrank K V = 2 * k + 1) :
-    Nat.card (EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) =
-      qFactorial (Nat.card K) (2 * k + 1) / (Nat.card K + 1) ^ k := by
-  have hmul := natCard_evenPartialFlag_mul_completion_eq_qFactorial
+    Nat.card (qD (K := K) (V := V) (n := 2 * k + 1)) =
+      qd (Nat.card K) (2 * k + 1) / (Nat.card K + 1) ^ k := by
+  have hmul := qv
     (K := K) (V := V) k hV
   have hcompletion : 0 < (Nat.card K + 1) ^ k :=
     pow_pos (Nat.succ_pos (Nat.card K)) k
   calc
-    Nat.card (EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) =
-        (Nat.card (EvenPartialFlag (K := K) (V := V) (n := 2 * k + 1)) *
+    Nat.card (qD (K := K) (V := V) (n := 2 * k + 1)) =
+        (Nat.card (qD (K := K) (V := V) (n := 2 * k + 1)) *
           (Nat.card K + 1) ^ k) / (Nat.card K + 1) ^ k := by
       rw [Nat.mul_div_left _ hcompletion]
-    _ = qFactorial (Nat.card K) (2 * k + 1) / (Nat.card K + 1) ^ k := by
+    _ = qd (Nat.card K) (2 * k + 1) / (Nat.card K + 1) ^ k := by
       rw [hmul]
 
 /-- The same exact formula for the recursively split coordinate model used
 by the big-cell construction. -/
 theorem natCard_flagSpaceEvenPartialFlag_eq_qFactorial_div (k : ℕ) :
-    Nat.card (EvenPartialFlag
-      (K := K) (V := FlagSpace K k) (n := 2 * k + 1)) =
-      qFactorial (Nat.card K) (2 * k + 1) / (Nat.card K + 1) ^ k := by
+    Nat.card (qD
+      (K := K) (V := qz K k) (n := 2 * k + 1)) =
+      qd (Nat.card K) (2 * k + 1) / (Nat.card K + 1) ^ k := by
   apply natCard_evenPartialFlag_eq_qFactorial_div
   simpa [flagDim_eq] using finrank_flagSpace (K := K) k
 
@@ -4582,7 +4582,7 @@ end FiniteFieldModel
 
 /-- Every natural-number prime power is the cardinality of an explicitly
 packaged finite field.  The field is the Mathlib Galois field `GF(p^e)`. -/
-theorem exists_finiteFieldModel_of_isPrimePow (q : ℕ) (hq : IsPrimePow q) :
+theorem zi (q : ℕ) (hq : IsPrimePow q) :
     ∃ M : FiniteFieldModel, M.card = q := by
   rcases (isPrimePow_nat_iff q).mp hq with ⟨p, e, hp, he, rfl⟩
   letI : Fact (Nat.Prime p) := ⟨hp⟩
@@ -4596,13 +4596,13 @@ theorem exists_finiteFieldModel_of_isPrimePow (q : ℕ) (hq : IsPrimePow q) :
 
 /-- Natural numbers that are positive powers of a prime.  Its inherited
 order is the order of the underlying cardinalities. -/
-abbrev PrimePowerIndex := {q : ℕ // IsPrimePow q}
+abbrev qF := {q : ℕ // IsPrimePow q}
 
 /-- Prime powers are cofinal in the natural numbers.  Consequently `atTop`
 on `PrimePowerIndex` is precisely “tending to infinity through prime
 powers”. -/
 theorem tendsto_primePowerIndex_val :
-    Tendsto (fun q : PrimePowerIndex ↦ q.1) atTop atTop := by
+    Tendsto (fun q : qF ↦ q.1) atTop atTop := by
   apply Monotone.tendsto_atTop_atTop
   · intro a b hab
     exact hab
@@ -4611,31 +4611,31 @@ theorem tendsto_primePowerIndex_val :
     exact ⟨⟨p, hp.isPrimePow⟩, hnp⟩
 
 /-- A chosen finite field model of order `q`, for each prime power `q`. -/
-noncomputable def finiteFieldModelOfPrimePower (q : PrimePowerIndex) :
+noncomputable def finiteFieldModelOfPrimePower (q : qF) :
     FiniteFieldModel :=
-  Classical.choose (exists_finiteFieldModel_of_isPrimePow q.1 q.2)
+  Classical.choose (zi q.1 q.2)
 
 @[simp]
-theorem finiteFieldModelOfPrimePower_card (q : PrimePowerIndex) :
+theorem finiteFieldModelOfPrimePower_card (q : qF) :
     (finiteFieldModelOfPrimePower q).card = q.1 :=
-  Classical.choose_spec (exists_finiteFieldModel_of_isPrimePow q.1 q.2)
+  Classical.choose_spec (zi q.1 q.2)
 
 /-- A chosen field of each prime-power cardinality.  The construction is
 noncomputable only because a prime/exponent presentation of `q` is chosen. -/
-noncomputable abbrev PrimePowerField (q : PrimePowerIndex) : Type :=
+noncomputable abbrev PrimePowerField (q : qF) : Type :=
   (finiteFieldModelOfPrimePower q).carrier
 
-noncomputable instance primePowerFieldField (q : PrimePowerIndex) :
+noncomputable instance primePowerFieldField (q : qF) :
     Field (PrimePowerField q) :=
   (finiteFieldModelOfPrimePower q).field
 
-noncomputable instance primePowerFieldFinite (q : PrimePowerIndex) :
+noncomputable instance primePowerFieldFinite (q : qF) :
     Finite (PrimePowerField q) :=
   (finiteFieldModelOfPrimePower q).finite
 
 /-- The chosen field really has the prime-power cardinality indexing it. -/
 @[simp]
-theorem natCard_primePowerField (q : PrimePowerIndex) :
+theorem natCard_primePowerField (q : qF) :
     Nat.card (PrimePowerField q) = q.1 := by
   simpa only [FiniteFieldModel.card] using
     finiteFieldModelOfPrimePower_card q
@@ -4708,44 +4708,44 @@ theorem map_ofBasis (e : V ≃ₗ[K] V) (b : Basis (Fin n) K V) :
 
 end CompleteFlag
 
-namespace PartialFlag
+namespace qA
 
 /-- Transport a partial flag along a linear equivalence. -/
 noncomputable def map {parity : ℕ} (e : V ≃ₗ[K] V)
-    (P : PartialFlag (K := K) (V := V) (n := n) parity) :
-    PartialFlag (K := K) (V := V) (n := n) parity := by
+    (P : qA (K := K) (V := V) (n := n) parity) :
+    qA (K := K) (V := V) (n := n) parity := by
   refine ⟨fun i ↦ (Submodule.orderIsoMapComap e) (P.1 i), ?_⟩
   obtain ⟨F, hF⟩ := P.property
   refine ⟨F.map e, ?_⟩
   funext i
   rw [← congrFun hF i]
   by_cases hi : i.val % 2 = parity % 2
-  · simp [flagPart, hi]
-  · simp [flagPart, hi]
+  · simp [ql, hi]
+  · simp [ql, hi]
 
 @[simp]
 theorem map_val {parity : ℕ} (e : V ≃ₗ[K] V)
-    (P : PartialFlag (K := K) (V := V) (n := n) parity) (i : Fin (n + 1)) :
+    (P : qA (K := K) (V := V) (n := n) parity) (i : Fin (n + 1)) :
     (P.map e).1 i = (Submodule.orderIsoMapComap e) (P.1 i) := rfl
 
 @[simp]
 theorem map_symm_map {parity : ℕ} (e : V ≃ₗ[K] V)
-    (P : PartialFlag (K := K) (V := V) (n := n) parity) :
+    (P : qA (K := K) (V := V) (n := n) parity) :
     (P.map e).map e.symm = P := by
-  apply PartialFlag.ext
+  apply qA.ext
   intro i
   exact submodule_map_symm_map e (P.1 i)
 
 @[simp]
 theorem map_map_symm {parity : ℕ} (e : V ≃ₗ[K] V)
-    (P : PartialFlag (K := K) (V := V) (n := n) parity) :
+    (P : qA (K := K) (V := V) (n := n) parity) :
     (P.map e.symm).map e = P := by
   simpa using map_symm_map e.symm P
 
 /-- Linear transport is an equivalence on partial flags. -/
 noncomputable def mapEquiv {parity : ℕ} (e : V ≃ₗ[K] V) :
-    PartialFlag (K := K) (V := V) (n := n) parity ≃
-      PartialFlag (K := K) (V := V) (n := n) parity where
+    qA (K := K) (V := V) (n := n) parity ≃
+      qA (K := K) (V := V) (n := n) parity where
   toFun := map e
   invFun := map e.symm
   left_inv := map_symm_map e
@@ -4753,68 +4753,68 @@ noncomputable def mapEquiv {parity : ℕ} (e : V ≃ₗ[K] V) :
 
 @[simp]
 theorem mapEquiv_apply {parity : ℕ} (e : V ≃ₗ[K] V)
-    (P : PartialFlag (K := K) (V := V) (n := n) parity) :
+    (P : qA (K := K) (V := V) (n := n) parity) :
     mapEquiv e P = P.map e := rfl
 
 @[simp]
 theorem map_ofComplete {parity : ℕ} (e : V ≃ₗ[K] V)
     (F : CompleteFlag K V n) :
-    (PartialFlag.ofComplete parity F).map e =
-      PartialFlag.ofComplete parity (F.map e) := by
-  apply PartialFlag.ext
+    (qA.ofComplete parity F).map e =
+      qA.ofComplete parity (F.map e) := by
+  apply qA.ext
   intro i
   by_cases hi : i.val % 2 = parity % 2
-  · change (Submodule.orderIsoMapComap e) (flagPart parity F i) =
-        flagPart parity (F.map e) i
-    simp [flagPart, hi]
-  · change (Submodule.orderIsoMapComap e) (flagPart parity F i) =
-        flagPart parity (F.map e) i
-    simp [flagPart, hi]
+  · change (Submodule.orderIsoMapComap e) (ql parity F i) =
+        ql parity (F.map e) i
+    simp [ql, hi]
+  · change (Submodule.orderIsoMapComap e) (ql parity F i) =
+        ql parity (F.map e) i
+    simp [ql, hi]
 
-end PartialFlag
+end qA
 
-theorem Compatible.map
-    {P : EvenPartialFlag (K := K) (V := V) (n := n)}
-    {Q : OddPartialFlag (K := K) (V := V) (n := n)}
-    (h : Compatible P Q) (e : V ≃ₗ[K] V) :
-    Compatible (P.map e) (Q.map e) := by
+theorem qQ.map
+    {P : qD (K := K) (V := V) (n := n)}
+    {Q : qH (K := K) (V := V) (n := n)}
+    (h : qQ P Q) (e : V ≃ₗ[K] V) :
+    qQ (P.map e) (Q.map e) := by
   obtain ⟨F, hEven, hOdd⟩ := h
   refine ⟨F.map e, ?_, ?_⟩
-  · exact (PartialFlag.map_ofComplete e F).symm.trans (congrArg (PartialFlag.map e) hEven)
-  · exact (PartialFlag.map_ofComplete e F).symm.trans (congrArg (PartialFlag.map e) hOdd)
+  · exact (qA.map_ofComplete e F).symm.trans (congrArg (qA.map e) hEven)
+  · exact (qA.map_ofComplete e F).symm.trans (congrArg (qA.map e) hOdd)
 
 /-- Every linear equivalence acts by an automorphism of the halved graph. -/
 noncomputable def halvedFlagGraphIso (e : V ≃ₗ[K] V) :
-    halvedFlagGraph (K := K) (V := V) (n := n) ≃g
-      halvedFlagGraph (K := K) (V := V) (n := n) where
-  __ := PartialFlag.mapEquiv e
+    qS (K := K) (V := V) (n := n) ≃g
+      qS (K := K) (V := V) (n := n) where
+  __ := qA.mapEquiv e
   map_rel_iff' := by
     intro P P'
-    rw [halvedFlagGraph_adj_iff, halvedFlagGraph_adj_iff]
+    rw [zJ, zJ]
     constructor
     · rintro ⟨hne, Q, hPQ, hP'Q⟩
-      refine ⟨fun h ↦ hne (congrArg (PartialFlag.map e) h), Q.map e.symm, ?_, ?_⟩
+      refine ⟨fun h ↦ hne (congrArg (qA.map e) h), Q.map e.symm, ?_, ?_⟩
       · simpa using hPQ.map e.symm
       · simpa using hP'Q.map e.symm
     · rintro ⟨hne, Q, hPQ, hP'Q⟩
-      refine ⟨fun h ↦ hne ((PartialFlag.mapEquiv e).injective h), Q.map e, ?_, ?_⟩
+      refine ⟨fun h ↦ hne ((qA.mapEquiv e).injective h), Q.map e, ?_, ?_⟩
       · exact hPQ.map e
       · exact hP'Q.map e
 
 @[simp]
 theorem halvedFlagGraphIso_apply (e : V ≃ₗ[K] V)
-    (P : EvenPartialFlag (K := K) (V := V) (n := n)) :
+    (P : qD (K := K) (V := V) (n := n)) :
     halvedFlagGraphIso e P = P.map e := rfl
 
 /-- Transitivity on even partial flags. -/
 theorem exists_halvedFlagGraphIso_map_eq
-    (P P' : EvenPartialFlag (K := K) (V := V) (n := n)) :
-    ∃ φ : halvedFlagGraph (K := K) (V := V) (n := n) ≃g
-        halvedFlagGraph (K := K) (V := V) (n := n), φ P = P' := by
+    (P P' : qD (K := K) (V := V) (n := n)) :
+    ∃ φ : qS (K := K) (V := V) (n := n) ≃g
+        qS (K := K) (V := V) (n := n), φ P = P' := by
   obtain ⟨F, hF⟩ := P.property
   obtain ⟨F', hF'⟩ := P'.property
-  have hPF : PartialFlag.ofComplete 0 F = P := Subtype.ext hF
-  have hPF' : PartialFlag.ofComplete 0 F' = P' := Subtype.ext hF'
+  have hPF : qA.ofComplete 0 F = P := Subtype.ext hF
+  have hPF' : qA.ofComplete 0 F' = P' := Subtype.ext hF'
   obtain ⟨b, π, hFb, hF'b⟩ := common_apartment K V F F'
   let b' : Basis (Fin n) K V := b.reindex π.symm
   let e : V ≃ₗ[K] V := b.equiv b' (Equiv.refl (Fin n))
@@ -4831,17 +4831,17 @@ theorem exists_halvedFlagGraphIso_map_eq
   refine ⟨halvedFlagGraphIso e, ?_⟩
   calc
     halvedFlagGraphIso e P = P.map e := rfl
-    _ = (PartialFlag.ofComplete 0 F).map e := congrArg (PartialFlag.map e) hPF.symm
-    _ = PartialFlag.ofComplete 0 (F.map e) := PartialFlag.map_ofComplete e F
-    _ = PartialFlag.ofComplete 0 F' := congrArg (PartialFlag.ofComplete 0) hmapFlag
+    _ = (qA.ofComplete 0 F).map e := congrArg (qA.map e) hPF.symm
+    _ = qA.ofComplete 0 (F.map e) := qA.map_ofComplete e F
+    _ = qA.ofComplete 0 F' := congrArg (qA.ofComplete 0) hmapFlag
     _ = P' := hPF'
 
 /-- All neighbor sets have the same finite cardinality. -/
 theorem halvedFlagGraph_natCard_neighborSet_eq
     [Finite K] [Finite V]
-    (P P' : EvenPartialFlag (K := K) (V := V) (n := n)) :
-    Nat.card ((halvedFlagGraph (K := K) (V := V) (n := n)).neighborSet P) =
-      Nat.card ((halvedFlagGraph (K := K) (V := V) (n := n)).neighborSet P') := by
+    (P P' : qD (K := K) (V := V) (n := n)) :
+    Nat.card ((qS (K := K) (V := V) (n := n)).neighborSet P) =
+      Nat.card ((qS (K := K) (V := V) (n := n)).neighborSet P') := by
   obtain ⟨φ, hφ⟩ := exists_halvedFlagGraphIso_map_eq P P'
   simpa [hφ] using Nat.card_congr (φ.mapNeighborSet P)
 
@@ -4873,36 +4873,36 @@ namespace DegreeDiameter
 open Module
 
 /-- The vertex type of the graph `H_{k,K}` in Proposition 3.1. -/
-abbrev Proposition31Vertex (K : Type*) [Field K] (k : ℕ) :=
-  EvenPartialFlag (K := K) (V := FlagSpace K k) (n := 2 * k + 1)
+abbrev qe (K : Type*) [Field K] (k : ℕ) :=
+  qD (K := K) (V := qz K k) (n := 2 * k + 1)
 
 /-- The concrete halved flag graph `H_{k,K}`. -/
-abbrev Proposition31Graph (K : Type*) [Field K] (k : ℕ) :
-    SimpleGraph (Proposition31Vertex K k) :=
-  halvedFlagGraph (K := K) (V := FlagSpace K k) (n := 2 * k + 1)
+abbrev qo (K : Type*) [Field K] (k : ℕ) :
+    SimpleGraph (qe K k) :=
+  qS (K := K) (V := qz K k) (n := 2 * k + 1)
 
 /-- A coordinate basis of the recursively split model. -/
 noncomputable def proposition31Basis (K : Type*) [Field K] (k : ℕ) :
-    Basis (Fin (2 * k + 1)) K (FlagSpace K k) :=
-  Module.finBasisOfFinrankEq K (FlagSpace K k) (by
+    Basis (Fin (2 * k + 1)) K (qz K k) :=
+  Module.finBasisOfFinrankEq K (qz K k) (by
     simpa only [flagDim_eq] using finrank_flagSpace (K := K) k)
 
 /-- The standard vertex used to name the actual common degree. -/
 noncomputable def proposition31StandardEven (K : Type*) [Field K] (k : ℕ) :
-    Proposition31Vertex K k :=
-  PartialFlag.ofComplete 0 (CompleteFlag.ofBasis (proposition31Basis K k))
+    qe K k :=
+  qA.ofComplete 0 (CompleteFlag.ofBasis (proposition31Basis K k))
 
 /-- The actual degree of `H_{k,K}`, measured at the standard coordinate
 flag.  Regularity below proves that this is independent of the vertex. -/
 noncomputable def proposition31Degree (K : Type*) [Field K] [Finite K]
     (k : ℕ) : ℕ :=
-  Nat.card ((Proposition31Graph K k).neighborSet
+  Nat.card ((qo K k).neighborSet
     (proposition31StandardEven K k))
 
 /-- All vertices of the concrete graph have its named actual degree. -/
 theorem proposition31_regular (K : Type*) [Field K] [Finite K] (k : ℕ) :
-    ∀ P : Proposition31Vertex K k,
-      Nat.card ((Proposition31Graph K k).neighborSet P) =
+    ∀ P : qe K k,
+      Nat.card ((qo K k).neighborSet P) =
         proposition31Degree K k := by
   intro P
   exact halvedFlagGraph_natCard_neighborSet_eq P (proposition31StandardEven K k)
@@ -4913,42 +4913,42 @@ order in both multiplication and division form, obeys the paper's sharp
 degree cap, and has extended diameter exactly `k`. -/
 theorem proposition_3_1_over_finite_field
     (K : Type*) [Field K] [Finite K] (k : ℕ) (hk : 0 < k) :
-    (∀ P : Proposition31Vertex K k,
-        Nat.card ((Proposition31Graph K k).neighborSet P) =
+    (∀ P : qe K k,
+        Nat.card ((qo K k).neighborSet P) =
           proposition31Degree K k) ∧
-    Nat.card (Proposition31Vertex K k) * (Nat.card K + 1) ^ k =
-      qFactorial (Nat.card K) (2 * k + 1) ∧
-    Nat.card (Proposition31Vertex K k) =
-      qFactorial (Nat.card K) (2 * k + 1) / (Nat.card K + 1) ^ k ∧
+    Nat.card (qe K k) * (Nat.card K + 1) ^ k =
+      qd (Nat.card K) (2 * k + 1) ∧
+    Nat.card (qe K k) =
+      qd (Nat.card K) (2 * k + 1) / (Nat.card K + 1) ^ k ∧
     proposition31Degree K k ≤
       (Nat.card K + 1) ^ k * ((Nat.card K + 1) ^ k - 1) ∧
-    (Proposition31Graph K k).ediam = (k : ℕ∞) := by
+    (qo K k).ediam = (k : ℕ∞) := by
   refine ⟨proposition31_regular K k, ?_, ?_, ?_, ?_⟩
-  · exact natCard_evenPartialFlag_mul_completion_eq_qFactorial
-      (K := K) (V := FlagSpace K k) k (by
+  · exact qv
+      (K := K) (V := qz K k) k (by
         simpa only [flagDim_eq] using finrank_flagSpace (K := K) k)
   · exact natCard_flagSpaceEvenPartialFlag_eq_qFactorial_div (K := K) k
   · exact halvedFlagGraph_natCard_neighborSet_le_sharp
-      (K := K) (V := FlagSpace K k) k
+      (K := K) (V := qz K k) k
       (proposition31StandardEven K k)
   · exact halvedFlagGraph_ediam_eq_ofBasis
-      (K := K) (V := FlagSpace K k) k hk (proposition31Basis K k)
+      (K := K) (V := qz K k) k hk (proposition31Basis K k)
 
 /-- **Proposition 3.1 (prime-power form).**  Every prime power `q` supplies
 a finite field of cardinality exactly `q`, and hence the graph with exactly
 the numerical parameters stated in the write-up. -/
-theorem proposition_3_1_for_prime_power (q : PrimePowerIndex)
+theorem zA (q : qF)
     (k : ℕ) (hk : 0 < k) :
-    (∀ P : Proposition31Vertex (PrimePowerField q) k,
-        Nat.card ((Proposition31Graph (PrimePowerField q) k).neighborSet P) =
+    (∀ P : qe (PrimePowerField q) k,
+        Nat.card ((qo (PrimePowerField q) k).neighborSet P) =
           proposition31Degree (PrimePowerField q) k) ∧
-    Nat.card (Proposition31Vertex (PrimePowerField q) k) * (q.1 + 1) ^ k =
-      qFactorial q.1 (2 * k + 1) ∧
-    Nat.card (Proposition31Vertex (PrimePowerField q) k) =
-      qFactorial q.1 (2 * k + 1) / (q.1 + 1) ^ k ∧
+    Nat.card (qe (PrimePowerField q) k) * (q.1 + 1) ^ k =
+      qd q.1 (2 * k + 1) ∧
+    Nat.card (qe (PrimePowerField q) k) =
+      qd q.1 (2 * k + 1) / (q.1 + 1) ^ k ∧
     proposition31Degree (PrimePowerField q) k ≤
       (q.1 + 1) ^ k * ((q.1 + 1) ^ k - 1) ∧
-    (Proposition31Graph (PrimePowerField q) k).ediam = (k : ℕ∞) := by
+    (qo (PrimePowerField q) k).ediam = (k : ℕ∞) := by
   simpa only [natCard_primePowerField] using
     (proposition_3_1_over_finite_field (PrimePowerField q) k hk)
 
@@ -4981,78 +4981,78 @@ namespace DegreeDiameter
 noncomputable section
 
 /-- The factor `A_q = (q+1)^k` in Proposition 3.1. -/
-def proposition31Amplitude (q k : ℕ) : ℕ :=
+def qG (q k : ℕ) : ℕ :=
   (q + 1) ^ k
 
 /-- The sharp displayed degree cap
 `K_q = (q+1)^k ((q+1)^k-1)`. -/
-def proposition31DegreeCap (q k : ℕ) : ℕ :=
-  proposition31Amplitude q k * (proposition31Amplitude q k - 1)
+def qB (q k : ℕ) : ℕ :=
+  qG q k * (qG q k - 1)
 
 /-- The order of the concrete graph over the chosen field of order `q`. -/
-abbrev proposition31PrimePowerOrder (k : ℕ) (q : PrimePowerIndex) : ℕ :=
-  Nat.card (Proposition31Vertex (PrimePowerField q) k)
+abbrev qI (k : ℕ) (q : qF) : ℕ :=
+  Nat.card (qe (PrimePowerField q) k)
 
 /-- The actual common degree of the concrete graph over the chosen field of
 order `q`. -/
-abbrev proposition31PrimePowerDegree (k : ℕ) (q : PrimePowerIndex) : ℕ :=
+abbrev qC (k : ℕ) (q : qF) : ℕ :=
   proposition31Degree (PrimePowerField q) k
 
 /- ## Polynomial form of exact flag enumeration -/
 
 /-- The real polynomial `1 + X + ... + X^(n-1)`. -/
-def proposition31QIntegerPolynomial (n : ℕ) : ℝ[X] :=
+def qO (n : ℕ) : ℝ[X] :=
   ∑ i ∈ Finset.range n, X ^ i
 
 /-- The real polynomial whose value at a natural number `q` is
 `qFactorial q n`. -/
-def proposition31QFactorialPolynomial (n : ℕ) : ℝ[X] :=
-  ∏ i ∈ Finset.range n, proposition31QIntegerPolynomial (i + 1)
+def qP (n : ℕ) : ℝ[X] :=
+  ∏ i ∈ Finset.range n, qO (i + 1)
 
 /-- The polynomial `(X+1)^k`. -/
-def proposition31AmplitudePolynomial (k : ℕ) : ℝ[X] :=
+def qM (k : ℕ) : ℝ[X] :=
   (X + 1) ^ k
 
 /-- The polynomial version of the sharp degree cap. -/
-def proposition31CapPolynomial (k : ℕ) : ℝ[X] :=
-  proposition31AmplitudePolynomial k *
-    (proposition31AmplitudePolynomial k - 1)
+def qp (k : ℕ) : ℝ[X] :=
+  qM k *
+    (qM k - 1)
 
 /-- The denominator polynomial `A_q K_q^k` occurring after the exact
 multiplication count is substituted into `N_q / K_q^k`. -/
-def proposition31DenominatorPolynomial (k : ℕ) : ℝ[X] :=
-  proposition31AmplitudePolynomial k * proposition31CapPolynomial k ^ k
+def qR (k : ℕ) : ℝ[X] :=
+  qM k * qp k ^ k
 
 @[simp]
 theorem proposition31_eval_qIntegerPolynomial (x : ℝ) (n : ℕ) :
-    eval x (proposition31QIntegerPolynomial n) =
+    eval x (qO n) =
       ∑ i ∈ Finset.range n, x ^ i := by
-  simp [proposition31QIntegerPolynomial]
+  simp [qO]
 
 @[simp]
 theorem proposition31_eval_qIntegerPolynomial_nat (q n : ℕ) :
-    eval (q : ℝ) (proposition31QIntegerPolynomial n) =
-      (qInteger q n : ℝ) := by
-  simp [proposition31QIntegerPolynomial, qInteger]
+    eval (q : ℝ) (qO n) =
+      (zb q n : ℝ) := by
+  simp [qO, zb]
 
-theorem proposition31_qIntegerPolynomial_monic {n : ℕ} (hn : n ≠ 0) :
-    (proposition31QIntegerPolynomial n).Monic := by
-  simpa only [proposition31QIntegerPolynomial] using
+theorem zc {n : ℕ} (hn : n ≠ 0) :
+    (qO n).Monic := by
+  simpa only [qO] using
     (Polynomial.monic_geom_sum_X (R := ℝ) hn)
 
 theorem proposition31_qIntegerPolynomial_natDegree_succ (n : ℕ) :
-    (proposition31QIntegerPolynomial (n + 1)).natDegree = n := by
+    (qO (n + 1)).natDegree = n := by
   induction n with
-  | zero => simp [proposition31QIntegerPolynomial]
+  | zero => simp [qO]
   | succ n ih =>
       change
         (∑ i ∈ Finset.range ((n + 1) + 1), (X : ℝ[X]) ^ i).natDegree = n + 1
       rw [Finset.sum_range_succ]
       change
-        (proposition31QIntegerPolynomial (n + 1) + (X : ℝ[X]) ^ (n + 1)).natDegree =
+        (qO (n + 1) + (X : ℝ[X]) ^ (n + 1)).natDegree =
           n + 1
       have hlt :
-          (proposition31QIntegerPolynomial (n + 1)).natDegree <
+          (qO (n + 1)).natDegree <
             ((X : ℝ[X]) ^ (n + 1)).natDegree := by
         rw [ih, Polynomial.natDegree_X_pow]
         exact Nat.lt_succ_self n
@@ -5061,32 +5061,32 @@ theorem proposition31_qIntegerPolynomial_natDegree_succ (n : ℕ) :
 
 @[simp]
 theorem proposition31_eval_qFactorialPolynomial_nat (q n : ℕ) :
-    eval (q : ℝ) (proposition31QFactorialPolynomial n) =
-      (qFactorial q n : ℝ) := by
-  rw [qFactorial_eq_prod_range, proposition31QFactorialPolynomial,
+    eval (q : ℝ) (qP n) =
+      (qd q n : ℝ) := by
+  rw [qFactorial_eq_prod_range, qP,
     Polynomial.eval_prod]
   simp_rw [proposition31_eval_qIntegerPolynomial_nat]
   push_cast
   rfl
 
-theorem proposition31_qFactorialPolynomial_monic (n : ℕ) :
-    (proposition31QFactorialPolynomial n).Monic := by
+theorem zU (n : ℕ) :
+    (qP n).Monic := by
   apply Polynomial.monic_prod_of_monic
   intro i hi
-  exact proposition31_qIntegerPolynomial_monic (by omega)
+  exact zc (by omega)
 
 theorem proposition31_qFactorialPolynomial_natDegree_eq_sum (n : ℕ) :
-    (proposition31QFactorialPolynomial n).natDegree =
+    (qP n).natDegree =
       ∑ i ∈ Finset.range n, i := by
-  rw [proposition31QFactorialPolynomial,
+  rw [qP,
     Polynomial.natDegree_prod_of_monic]
   · exact Finset.sum_congr rfl fun i hi ↦
       proposition31_qIntegerPolynomial_natDegree_succ i
   · intro i hi
-    exact proposition31_qIntegerPolynomial_monic (by omega)
+    exact zc (by omega)
 
 theorem proposition31_qFactorialPolynomial_natDegree_odd (k : ℕ) :
-    (proposition31QFactorialPolynomial (2 * k + 1)).natDegree =
+    (qP (2 * k + 1)).natDegree =
       2 * k * k + k := by
   rw [proposition31_qFactorialPolynomial_natDegree_eq_sum]
   refine Nat.mul_right_cancel (m := 2) (by omega) ?_
@@ -5095,93 +5095,93 @@ theorem proposition31_qFactorialPolynomial_natDegree_odd (k : ℕ) :
   rw [hsub]
   ring
 
-theorem proposition31_amplitudePolynomial_monic (k : ℕ) :
-    (proposition31AmplitudePolynomial k).Monic := by
-  simpa only [proposition31AmplitudePolynomial, Polynomial.C_1] using
+theorem qa (k : ℕ) :
+    (qM k).Monic := by
+  simpa only [qM, Polynomial.C_1] using
     (Polynomial.monic_X_add_C (1 : ℝ)).pow k
 
 @[simp]
-theorem proposition31_amplitudePolynomial_natDegree (k : ℕ) :
-    (proposition31AmplitudePolynomial k).natDegree = k := by
-  rw [proposition31AmplitudePolynomial, ← Polynomial.C_1,
+theorem qg (k : ℕ) :
+    (qM k).natDegree = k := by
+  rw [qM, ← Polynomial.C_1,
     (Polynomial.monic_X_add_C (1 : ℝ)).natDegree_pow,
     Polynomial.natDegree_X_add_C, Nat.mul_one]
 
-private theorem proposition31_degree_one_lt_amplitudePolynomial_degree
+private theorem qs
     {k : ℕ} (hk : 0 < k) :
-    degree (1 : ℝ[X]) < degree (proposition31AmplitudePolynomial k) := by
+    degree (1 : ℝ[X]) < degree (qM k) := by
   rw [Polynomial.degree_one,
-    Polynomial.degree_eq_natDegree (proposition31_amplitudePolynomial_monic k).ne_zero,
-    proposition31_amplitudePolynomial_natDegree]
+    Polynomial.degree_eq_natDegree (qa k).ne_zero,
+    qg]
   exact_mod_cast hk
 
-theorem proposition31_amplitudePolynomial_sub_one_monic
+theorem zC
     {k : ℕ} (hk : 0 < k) :
-    (proposition31AmplitudePolynomial k - 1).Monic :=
-  (proposition31_amplitudePolynomial_monic k).sub_of_left
-    (proposition31_degree_one_lt_amplitudePolynomial_degree hk)
+    (qM k - 1).Monic :=
+  (qa k).sub_of_left
+    (qs hk)
 
 @[simp]
 theorem proposition31_amplitudePolynomial_sub_one_natDegree
     {k : ℕ} (hk : 0 < k) :
-    (proposition31AmplitudePolynomial k - 1).natDegree = k := by
+    (qM k - 1).natDegree = k := by
   rw [Polynomial.natDegree_eq_of_degree_eq
     (Polynomial.degree_sub_eq_left_of_degree_lt
-      (proposition31_degree_one_lt_amplitudePolynomial_degree hk)),
-    proposition31_amplitudePolynomial_natDegree]
+      (qs hk)),
+    qg]
 
-theorem proposition31_capPolynomial_monic {k : ℕ} (hk : 0 < k) :
-    (proposition31CapPolynomial k).Monic := by
-  exact (proposition31_amplitudePolynomial_monic k).mul
-    (proposition31_amplitudePolynomial_sub_one_monic hk)
+theorem zK {k : ℕ} (hk : 0 < k) :
+    (qp k).Monic := by
+  exact (qa k).mul
+    (zC hk)
 
 @[simp]
 theorem proposition31_capPolynomial_natDegree {k : ℕ} (hk : 0 < k) :
-    (proposition31CapPolynomial k).natDegree = 2 * k := by
-  rw [proposition31CapPolynomial,
-    (proposition31_amplitudePolynomial_monic k).natDegree_mul
-      (proposition31_amplitudePolynomial_sub_one_monic hk),
-    proposition31_amplitudePolynomial_natDegree,
+    (qp k).natDegree = 2 * k := by
+  rw [qp,
+    (qa k).natDegree_mul
+      (zC hk),
+    qg,
     proposition31_amplitudePolynomial_sub_one_natDegree hk]
   omega
 
-theorem proposition31_denominatorPolynomial_monic {k : ℕ} (hk : 0 < k) :
-    (proposition31DenominatorPolynomial k).Monic := by
-  exact (proposition31_amplitudePolynomial_monic k).mul
-    ((proposition31_capPolynomial_monic hk).pow k)
+theorem zQ {k : ℕ} (hk : 0 < k) :
+    (qR k).Monic := by
+  exact (qa k).mul
+    ((zK hk).pow k)
 
 @[simp]
 theorem proposition31_denominatorPolynomial_natDegree {k : ℕ} (hk : 0 < k) :
-    (proposition31DenominatorPolynomial k).natDegree = 2 * k * k + k := by
-  rw [proposition31DenominatorPolynomial,
-    (proposition31_amplitudePolynomial_monic k).natDegree_mul
-      ((proposition31_capPolynomial_monic hk).pow k),
-    (proposition31_capPolynomial_monic hk).natDegree_pow,
-    proposition31_amplitudePolynomial_natDegree,
+    (qR k).natDegree = 2 * k * k + k := by
+  rw [qR,
+    (qa k).natDegree_mul
+      ((zK hk).pow k),
+    (zK hk).natDegree_pow,
+    qg,
     proposition31_capPolynomial_natDegree hk]
   ring
 
 @[simp]
 theorem proposition31_eval_amplitudePolynomial_nat (q k : ℕ) :
-    eval (q : ℝ) (proposition31AmplitudePolynomial k) =
-      (proposition31Amplitude q k : ℝ) := by
-  simp [proposition31AmplitudePolynomial, proposition31Amplitude]
+    eval (q : ℝ) (qM k) =
+      (qG q k : ℝ) := by
+  simp [qM, qG]
 
 @[simp]
 theorem proposition31_eval_capPolynomial_nat (q k : ℕ) :
-    eval (q : ℝ) (proposition31CapPolynomial k) =
-      (proposition31DegreeCap q k : ℝ) := by
-  have hA : 1 ≤ proposition31Amplitude q k := by
+    eval (q : ℝ) (qp k) =
+      (qB q k : ℝ) := by
+  have hA : 1 ≤ qG q k := by
     exact Nat.one_le_pow' k q
-  rw [proposition31CapPolynomial, eval_mul, eval_sub, eval_one,
+  rw [qp, eval_mul, eval_sub, eval_one,
     proposition31_eval_amplitudePolynomial_nat,
-    proposition31DegreeCap, Nat.cast_mul, Nat.cast_sub hA, Nat.cast_one]
+    qB, Nat.cast_mul, Nat.cast_sub hA, Nat.cast_one]
 
 @[simp]
 theorem proposition31_eval_denominatorPolynomial_nat (q k : ℕ) :
-    eval (q : ℝ) (proposition31DenominatorPolynomial k) =
-      (proposition31Amplitude q k * proposition31DegreeCap q k ^ k : ℕ) := by
-  simp [proposition31DenominatorPolynomial]
+    eval (q : ℝ) (qR k) =
+      (qG q k * qB q k ^ k : ℕ) := by
+  simp [qR]
 
 /-- Exact q-factorial enumeration and the cap have the same monic leading
 term after the multiplication count is substituted. -/
@@ -5189,24 +5189,24 @@ theorem proposition31_qFactorial_div_denominator_tendsto_one
     (k : ℕ) (hk : 0 < k) :
     Tendsto
       (fun x : ℝ ↦
-        eval x (proposition31QFactorialPolynomial (2 * k + 1)) /
-          eval x (proposition31DenominatorPolynomial k))
+        eval x (qP (2 * k + 1)) /
+          eval x (qR k))
       atTop (nhds 1) := by
   have hdegree :
-      (proposition31QFactorialPolynomial (2 * k + 1)).degree =
-        (proposition31DenominatorPolynomial k).degree := by
+      (qP (2 * k + 1)).degree =
+        (qR k).degree := by
     rw [Polynomial.degree_eq_natDegree
-        (proposition31_qFactorialPolynomial_monic (2 * k + 1)).ne_zero,
+        (zU (2 * k + 1)).ne_zero,
       Polynomial.degree_eq_natDegree
-        (proposition31_denominatorPolynomial_monic hk).ne_zero,
+        (zQ hk).ne_zero,
       proposition31_qFactorialPolynomial_natDegree_odd,
       proposition31_denominatorPolynomial_natDegree hk]
   have h := Polynomial.div_tendsto_atTop_leadingCoeff_div_of_degree_eq
-    (proposition31QFactorialPolynomial (2 * k + 1))
-    (proposition31DenominatorPolynomial k) hdegree
+    (qP (2 * k + 1))
+    (qR k) hdegree
   simpa only [
-      (proposition31_qFactorialPolynomial_monic (2 * k + 1)).leadingCoeff,
-      (proposition31_denominatorPolynomial_monic hk).leadingCoeff,
+      (zU (2 * k + 1)).leadingCoeff,
+      (zQ hk).leadingCoeff,
       div_one] using h
 
 /-- The purely algebraic ratio, restricted from all real `q` to prime-power
@@ -5214,19 +5214,19 @@ cardinalities. -/
 theorem proposition31_qFactorial_div_capDenominator_tendsto_one
     (k : ℕ) (hk : 0 < k) :
     Tendsto
-      (fun q : PrimePowerIndex ↦
-        (qFactorial q.1 (2 * k + 1) : ℝ) /
-          (proposition31Amplitude q.1 k *
-            proposition31DegreeCap q.1 k ^ k : ℕ))
+      (fun q : qF ↦
+        (qd q.1 (2 * k + 1) : ℝ) /
+          (qG q.1 k *
+            qB q.1 k ^ k : ℕ))
       atTop (nhds 1) := by
   have hreal := proposition31_qFactorial_div_denominator_tendsto_one k hk
-  have hcast : Tendsto (fun q : PrimePowerIndex ↦ (q.1 : ℝ)) atTop atTop :=
+  have hcast : Tendsto (fun q : qF ↦ (q.1 : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp tendsto_primePowerIndex_val
   have hcomp := hreal.comp hcast
   change Tendsto
-    (fun q : PrimePowerIndex ↦
-      eval (q.1 : ℝ) (proposition31QFactorialPolynomial (2 * k + 1)) /
-        eval (q.1 : ℝ) (proposition31DenominatorPolynomial k))
+    (fun q : qF ↦
+      eval (q.1 : ℝ) (qP (2 * k + 1)) /
+        eval (q.1 : ℝ) (qR k))
     atTop (nhds 1) at hcomp
   simpa only [
     proposition31_eval_qFactorialPolynomial_nat,
@@ -5235,62 +5235,62 @@ theorem proposition31_qFactorial_div_capDenominator_tendsto_one
 /- ## Exact order versus the cap -/
 
 private theorem proposition31_amplitude_pos (q k : ℕ) :
-    0 < proposition31Amplitude q k := by
+    0 < qG q k := by
   exact pow_pos (Nat.succ_pos q) k
 
-private theorem proposition31_cap_pos (q : PrimePowerIndex)
+private theorem zx (q : qF)
     {k : ℕ} (hk : 0 < k) :
-    0 < proposition31DegreeCap q.1 k := by
+    0 < qB q.1 k := by
   have hbase : 1 < q.1 + 1 := by
     have hq := q.2.two_le
     omega
-  have hpow : q.1 + 1 ≤ proposition31Amplitude q.1 k := by
-    simpa only [proposition31Amplitude, pow_one] using
+  have hpow : q.1 + 1 ≤ qG q.1 k := by
+    simpa only [qG, pow_one] using
       (pow_le_pow_right₀ (a := q.1 + 1) (by omega) hk)
-  have hA : 1 < proposition31Amplitude q.1 k := hbase.trans_le hpow
+  have hA : 1 < qG q.1 k := hbase.trans_le hpow
   exact Nat.mul_pos (Nat.zero_lt_of_lt hA) (Nat.sub_pos_of_lt hA)
 
 private theorem proposition31_order_mul_amplitude
-    (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k) :
-    proposition31PrimePowerOrder k q * proposition31Amplitude q.1 k =
-      qFactorial q.1 (2 * k + 1) := by
-  simpa only [proposition31Amplitude] using
-    (proposition_3_1_for_prime_power q k hk).2.1
+    (q : qF) (k : ℕ) (hk : 0 < k) :
+    qI k q * qG q.1 k =
+      qd q.1 (2 * k + 1) := by
+  simpa only [qG] using
+    (zA q k hk).2.1
 
 private theorem proposition31_degree_le_cap
-    (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k) :
-    proposition31PrimePowerDegree k q ≤ proposition31DegreeCap q.1 k := by
-  simpa only [proposition31DegreeCap, proposition31Amplitude] using
-    (proposition_3_1_for_prime_power q k hk).2.2.2.1
+    (q : qF) (k : ℕ) (hk : 0 < k) :
+    qC k q ≤ qB q.1 k := by
+  simpa only [qB, qG] using
+    (zA q k hk).2.2.2.1
 
 private theorem proposition31_order_div_cap_pow_eq_qFactorial_ratio
-    (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k) :
-    (proposition31PrimePowerOrder k q : ℝ) /
-        (proposition31DegreeCap q.1 k : ℝ) ^ k =
-      (qFactorial q.1 (2 * k + 1) : ℝ) /
-        (proposition31Amplitude q.1 k *
-          proposition31DegreeCap q.1 k ^ k : ℕ) := by
+    (q : qF) (k : ℕ) (hk : 0 < k) :
+    (qI k q : ℝ) /
+        (qB q.1 k : ℝ) ^ k =
+      (qd q.1 (2 * k + 1) : ℝ) /
+        (qG q.1 k *
+          qB q.1 k ^ k : ℕ) := by
   have hmul :
-      (proposition31PrimePowerOrder k q : ℝ) *
-          proposition31Amplitude q.1 k =
-        qFactorial q.1 (2 * k + 1) := by
+      (qI k q : ℝ) *
+          qG q.1 k =
+        qd q.1 (2 * k + 1) := by
     exact_mod_cast proposition31_order_mul_amplitude q k hk
-  have hA : (proposition31Amplitude q.1 k : ℝ) ≠ 0 := by
+  have hA : (qG q.1 k : ℝ) ≠ 0 := by
     exact_mod_cast (proposition31_amplitude_pos q.1 k).ne'
-  have hC : (proposition31DegreeCap q.1 k : ℝ) ≠ 0 := by
-    exact_mod_cast (proposition31_cap_pos q hk).ne'
+  have hC : (qB q.1 k : ℝ) ≠ 0 := by
+    exact_mod_cast (zx q hk).ne'
   push_cast
   rw [← hmul]
   field_simp [hA, hC]
 
 /-- The exact graph order divided by the `k`-th power of the displayed cap
 tends to one.  This is the algebraic input to the Moore squeeze. -/
-theorem proposition31_order_div_cap_pow_tendsto_one
+theorem zM
     (k : ℕ) (hk : 0 < k) :
     Tendsto
-      (fun q : PrimePowerIndex ↦
-        (proposition31PrimePowerOrder k q : ℝ) /
-          (proposition31DegreeCap q.1 k : ℝ) ^ k)
+      (fun q : qF ↦
+        (qI k q : ℝ) /
+          (qB q.1 k : ℝ) ^ k)
       atTop (nhds 1) := by
   refine (proposition31_qFactorial_div_capDenominator_tendsto_one k hk).congr' ?_
   exact Eventually.of_forall fun q ↦
@@ -5299,26 +5299,26 @@ theorem proposition31_order_div_cap_pow_tendsto_one
 /- ## The Moore squeeze for the actual common degree -/
 
 private theorem proposition31_val_le_cap
-    (q : PrimePowerIndex) {k : ℕ} (hk : 0 < k) :
-    q.1 ≤ proposition31DegreeCap q.1 k := by
-  have hAone : 1 ≤ proposition31Amplitude q.1 k := by
+    (q : qF) {k : ℕ} (hk : 0 < k) :
+    q.1 ≤ qB q.1 k := by
+  have hAone : 1 ≤ qG q.1 k := by
     exact Nat.one_le_pow' k q.1
-  have hqA : q.1 + 1 ≤ proposition31Amplitude q.1 k := by
-    simpa only [proposition31Amplitude, pow_one] using
+  have hqA : q.1 + 1 ≤ qG q.1 k := by
+    simpa only [qG, pow_one] using
       (pow_le_pow_right₀ (a := q.1 + 1) (by omega) hk)
-  have hqsub : q.1 ≤ proposition31Amplitude q.1 k - 1 := by
+  have hqsub : q.1 ≤ qG q.1 k - 1 := by
     omega
   calc
-    q.1 ≤ proposition31Amplitude q.1 k - 1 := hqsub
-    _ = 1 * (proposition31Amplitude q.1 k - 1) := by simp
-    _ ≤ proposition31Amplitude q.1 k *
-          (proposition31Amplitude q.1 k - 1) :=
+    q.1 ≤ qG q.1 k - 1 := hqsub
+    _ = 1 * (qG q.1 k - 1) := by simp
+    _ ≤ qG q.1 k *
+          (qG q.1 k - 1) :=
       Nat.mul_le_mul_right _ hAone
-    _ = proposition31DegreeCap q.1 k := rfl
+    _ = qB q.1 k := rfl
 
 private theorem proposition31_cap_tendsto_atTop
     {k : ℕ} (hk : 0 < k) :
-    Tendsto (fun q : PrimePowerIndex ↦ proposition31DegreeCap q.1 k)
+    Tendsto (fun q : qF ↦ qB q.1 k)
       atTop atTop :=
   tendsto_atTop_mono (fun q ↦ proposition31_val_le_cap q hk)
     tendsto_primePowerIndex_val
@@ -5326,43 +5326,43 @@ private theorem proposition31_cap_tendsto_atTop
 private theorem proposition31_inv_cap_tendsto_zero
     {k : ℕ} (hk : 0 < k) :
     Tendsto
-      (fun q : PrimePowerIndex ↦
-        (proposition31DegreeCap q.1 k : ℝ)⁻¹)
+      (fun q : qF ↦
+        (qB q.1 k : ℝ)⁻¹)
       atTop (nhds 0) := by
   have hcast : Tendsto
-      (fun q : PrimePowerIndex ↦ (proposition31DegreeCap q.1 k : ℝ))
+      (fun q : qF ↦ (qB q.1 k : ℝ))
       atTop atTop :=
     tendsto_natCast_atTop_atTop.comp (proposition31_cap_tendsto_atTop hk)
   exact tendsto_inv_atTop_zero.comp hcast
 
 private theorem proposition31_order_le_degree_add_one_pow
-    (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k) :
-    proposition31PrimePowerOrder k q ≤
-      (proposition31PrimePowerDegree k q + 1) ^ k := by
-  let G := Proposition31Graph (PrimePowerField q) k
-  have hp := proposition_3_1_for_prime_power q k hk
+    (q : qF) (k : ℕ) (hk : 0 < k) :
+    qI k q ≤
+      (qC k q + 1) ^ k := by
+  let G := qo (PrimePowerField q) k
+  have hp := zA q k hk
   have hregular : ∀ P,
-      ((G.neighborSet P).ncard : ℕ) = proposition31PrimePowerDegree k q := by
+      ((G.neighborSet P).ncard : ℕ) = qC k q := by
     intro P
     simpa only [G, Nat.card_coe_set_eq] using hp.1 P
-  have hdegree : MaxDegreeLE G (proposition31PrimePowerDegree k q) := by
+  have hdegree : MaxDegreeLE G (qC k q) := by
     intro P
     exact (hregular P).le
   have hdiam : G.ediam ≤ (k : ℕ∞) := hp.2.2.2.2.le
-  have hmoore := natCard_le_mooreBound_of_ediam_le' hdegree hdiam
+  have hmoore := zL' hdegree hdiam
   have hcoarse := mooreBound_le_add_one_pow k
-    (proposition31PrimePowerDegree k q)
+    (qC k q)
   simpa only [G] using hmoore.trans hcoarse
 
 /-- **First asymptotic in Proposition 3.1, equation (9).**  For fixed
 positive `k`, the actual common degree of the concrete graph is asymptotic
 to the paper's sharp cap as `q` tends to infinity through prime powers. -/
-theorem proposition31_degree_div_cap_tendsto_one
+theorem zV
     (k : ℕ) (hk : 0 < k) :
     Tendsto
-      (fun q : PrimePowerIndex ↦
+      (fun q : qF ↦
         (proposition31Degree (PrimePowerField q) k : ℝ) /
-          (proposition31DegreeCap q.1 k : ℝ))
+          (qB q.1 k : ℝ))
       atTop (nhds 1) := by
   rw [tendsto_order]
   constructor
@@ -5381,73 +5381,73 @@ theorem proposition31_degree_div_cap_tendsto_one
         dsimp only [s]
         linarith
       have hspow : s ^ k < 1 := pow_lt_one₀ hs0 hs1 hk.ne'
-      have horder := (proposition31_order_div_cap_pow_tendsto_one k hk).eventually
+      have horder := (zM k hk).eventually
         (Ioi_mem_nhds hspow)
       have hinv := (proposition31_inv_cap_tendsto_zero hk).eventually
         (Iio_mem_nhds (sub_pos.mpr hys))
       filter_upwards [horder, hinv] with q horderq hinvq
       by_contra hnot
       have hratio_le :
-          (proposition31PrimePowerDegree k q : ℝ) /
-              (proposition31DegreeCap q.1 k : ℝ) ≤ y :=
+          (qC k q : ℝ) /
+              (qB q.1 k : ℝ) ≤ y :=
         le_of_not_gt hnot
-      have hcapPos : (0 : ℝ) < proposition31DegreeCap q.1 k := by
-        exact_mod_cast proposition31_cap_pos q hk
+      have hcapPos : (0 : ℝ) < qB q.1 k := by
+        exact_mod_cast zx q hk
       have hbase_lt :
-          (proposition31PrimePowerDegree k q : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) +
-              1 / (proposition31DegreeCap q.1 k : ℝ) < s := by
+          (qC k q : ℝ) /
+                (qB q.1 k : ℝ) +
+              1 / (qB q.1 k : ℝ) < s := by
         rw [one_div]
         linarith
       have hbase_nonneg :
           0 ≤
-            (proposition31PrimePowerDegree k q : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) +
-              1 / (proposition31DegreeCap q.1 k : ℝ) := by
+            (qC k q : ℝ) /
+                (qB q.1 k : ℝ) +
+              1 / (qB q.1 k : ℝ) := by
         positivity
       have hpow_lt :
-          ((proposition31PrimePowerDegree k q : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) +
-              1 / (proposition31DegreeCap q.1 k : ℝ)) ^ k < s ^ k :=
+          ((qC k q : ℝ) /
+                (qB q.1 k : ℝ) +
+              1 / (qB q.1 k : ℝ)) ^ k < s ^ k :=
         pow_lt_pow_left₀ hbase_lt hbase_nonneg hk.ne'
       have hMoore :
-          (proposition31PrimePowerOrder k q : ℝ) ≤
-            ((proposition31PrimePowerDegree k q + 1) ^ k : ℕ) := by
+          (qI k q : ℝ) ≤
+            ((qC k q + 1) ^ k : ℕ) := by
         exact_mod_cast proposition31_order_le_degree_add_one_pow q k hk
       have hdenPos :
-          0 < (proposition31DegreeCap q.1 k : ℝ) ^ k :=
+          0 < (qB q.1 k : ℝ) ^ k :=
         pow_pos hcapPos k
       have hMooreRatio :
-          (proposition31PrimePowerOrder k q : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) ^ k ≤
-            ((proposition31PrimePowerDegree k q : ℝ) /
-                  (proposition31DegreeCap q.1 k : ℝ) +
-                1 / (proposition31DegreeCap q.1 k : ℝ)) ^ k := by
+          (qI k q : ℝ) /
+                (qB q.1 k : ℝ) ^ k ≤
+            ((qC k q : ℝ) /
+                  (qB q.1 k : ℝ) +
+                1 / (qB q.1 k : ℝ)) ^ k := by
         calc
-          (proposition31PrimePowerOrder k q : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) ^ k ≤
-              (((proposition31PrimePowerDegree k q + 1) ^ k : ℕ) : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) ^ k :=
+          (qI k q : ℝ) /
+                (qB q.1 k : ℝ) ^ k ≤
+              (((qC k q + 1) ^ k : ℕ) : ℝ) /
+                (qB q.1 k : ℝ) ^ k :=
             div_le_div_of_nonneg_right hMoore hdenPos.le
-          _ = ((proposition31PrimePowerDegree k q : ℝ) /
-                  (proposition31DegreeCap q.1 k : ℝ) +
-                1 / (proposition31DegreeCap q.1 k : ℝ)) ^ k := by
+          _ = ((qC k q : ℝ) /
+                  (qB q.1 k : ℝ) +
+                1 / (qB q.1 k : ℝ)) ^ k := by
             push_cast
             rw [← div_pow]
             congr 1
             field_simp [hcapPos.ne']
       have hcontr :
-          (proposition31PrimePowerOrder k q : ℝ) /
-              (proposition31DegreeCap q.1 k : ℝ) ^ k < s ^ k :=
+          (qI k q : ℝ) /
+              (qB q.1 k : ℝ) ^ k < s ^ k :=
         hMooreRatio.trans_lt hpow_lt
       exact lt_asymm horderq hcontr
   · intro z hz
     exact Eventually.of_forall fun q ↦ by
-      have hcapPos : (0 : ℝ) < proposition31DegreeCap q.1 k := by
-        exact_mod_cast proposition31_cap_pos q hk
+      have hcapPos : (0 : ℝ) < qB q.1 k := by
+        exact_mod_cast zx q hk
       have hdegree :
-          (proposition31PrimePowerDegree k q : ℝ) ≤
-            proposition31DegreeCap q.1 k := by
+          (qC k q : ℝ) ≤
+            qB q.1 k := by
         exact_mod_cast proposition31_degree_le_cap q k hk
       exact ((div_le_one hcapPos).2 hdegree).trans_lt hz
 
@@ -5458,31 +5458,31 @@ prime powers. -/
 theorem proposition31_order_div_degree_pow_tendsto_one
     (k : ℕ) (hk : 0 < k) :
     Tendsto
-      (fun q : PrimePowerIndex ↦
-        (Nat.card (Proposition31Vertex (PrimePowerField q) k) : ℝ) /
+      (fun q : qF ↦
+        (Nat.card (qe (PrimePowerField q) k) : ℝ) /
           (proposition31Degree (PrimePowerField q) k : ℝ) ^ k)
       atTop (nhds 1) := by
-  have horder := proposition31_order_div_cap_pow_tendsto_one k hk
-  have hdegree := proposition31_degree_div_cap_tendsto_one k hk
+  have horder := zM k hk
+  have hdegree := zV k hk
   have hquot : Tendsto
-      (fun q : PrimePowerIndex ↦
-        ((proposition31PrimePowerOrder k q : ℝ) /
-            (proposition31DegreeCap q.1 k : ℝ) ^ k) /
-          (((proposition31PrimePowerDegree k q : ℝ) /
-            (proposition31DegreeCap q.1 k : ℝ)) ^ k))
+      (fun q : qF ↦
+        ((qI k q : ℝ) /
+            (qB q.1 k : ℝ) ^ k) /
+          (((qC k q : ℝ) /
+            (qB q.1 k : ℝ)) ^ k))
       atTop (nhds 1) := by
-    simpa only [proposition31PrimePowerDegree, Pi.div_def, Pi.div_apply, Pi.pow_apply,
+    simpa only [qC, Pi.div_def, Pi.div_apply, Pi.pow_apply,
       one_pow, div_one] using
       horder.div (hdegree.pow k) (by simp)
-  have hdegreePos : ∀ᶠ q : PrimePowerIndex in atTop,
-      0 < (proposition31PrimePowerDegree k q : ℝ) /
-        (proposition31DegreeCap q.1 k : ℝ) :=
+  have hdegreePos : ∀ᶠ q : qF in atTop,
+      0 < (qC k q : ℝ) /
+        (qB q.1 k : ℝ) :=
     hdegree.eventually (Ioi_mem_nhds zero_lt_one)
   refine hquot.congr' ?_
   filter_upwards [hdegreePos] with q hdegreeq
-  have hcap : (proposition31DegreeCap q.1 k : ℝ) ≠ 0 := by
-    exact_mod_cast (proposition31_cap_pos q hk).ne'
-  have hdegree_ne : (proposition31PrimePowerDegree k q : ℝ) ≠ 0 := by
+  have hcap : (qB q.1 k : ℝ) ≠ 0 := by
+    exact_mod_cast (zx q hk).ne'
+  have hdegree_ne : (qC k q : ℝ) ≠ 0 := by
     intro hzero
     simp [hzero] at hdegreeq
   rw [div_pow]
@@ -5518,34 +5518,34 @@ The named fields expose the five claims in the paper: regularity with the
 actual common degree, the exact order in multiplication and division form
 (equation (6)), the sharp degree cap (equation (7)), and exact extended
 diameter (equation (8)). -/
-structure Proposition31FiniteClaims (q : PrimePowerIndex) (k : ℕ) : Prop where
+structure Proposition31FiniteClaims (q : qF) (k : ℕ) : Prop where
   /-- The graph is regular of its actual common degree. -/
-  regularity : ∀ P : Proposition31Vertex (PrimePowerField q) k,
-    Nat.card ((Proposition31Graph (PrimePowerField q) k).neighborSet P) =
-      proposition31PrimePowerDegree k q
+  regularity : ∀ P : qe (PrimePowerField q) k,
+    Nat.card ((qo (PrimePowerField q) k).neighborSet P) =
+      qC k q
   /-- Equation (6), before taking natural-number division. -/
-  order_mul : proposition31PrimePowerOrder k q * (q.1 + 1) ^ k =
-    qFactorial q.1 (2 * k + 1)
+  order_mul : qI k q * (q.1 + 1) ^ k =
+    qd q.1 (2 * k + 1)
   /-- Equation (6), in the displayed natural-division form. -/
-  order_eq : proposition31PrimePowerOrder k q =
-    qFactorial q.1 (2 * k + 1) / (q.1 + 1) ^ k
+  order_eq : qI k q =
+    qd q.1 (2 * k + 1) / (q.1 + 1) ^ k
   /-- Equation (7), with the actual degree on the left. -/
   degree_le_cap :
-    proposition31PrimePowerDegree k q ≤ proposition31DegreeCap q.1 k
+    qC k q ≤ qB q.1 k
   /-- Equation (8), as equality of extended diameters. -/
   ediam_eq :
-    (Proposition31Graph (PrimePowerField q) k).ediam = (k : ℕ∞)
+    (qo (PrimePowerField q) k).ediam = (k : ℕ∞)
 
 /-- The finite part of Proposition 3.1, repackaged under a named proposition. -/
-theorem proposition31_finite_claims (q : PrimePowerIndex)
+theorem proposition31_finite_claims (q : qF)
     (k : ℕ) (hk : 0 < k) : Proposition31FiniteClaims q k := by
-  have hp := proposition_3_1_for_prime_power q k hk
+  have hp := zA q k hk
   exact
     { regularity := hp.1
       order_mul := hp.2.1
       order_eq := hp.2.2.1
       degree_le_cap := by
-        simpa only [proposition31DegreeCap, proposition31Amplitude] using
+        simpa only [qB, qG] using
           hp.2.2.2.1
       ediam_eq := hp.2.2.2.2 }
 
@@ -5557,19 +5557,19 @@ through all prime powers, its actual degree divided by the cap and its exact
 order divided by the `k`-th power of that actual degree both tend to one, as in
 equation (9). -/
 theorem proposition_3_1 (k : ℕ) (hk : 0 < k) :
-    (∀ q : PrimePowerIndex, Proposition31FiniteClaims q k) ∧
+    (∀ q : qF, Proposition31FiniteClaims q k) ∧
     Tendsto
-      (fun q : PrimePowerIndex ↦
-        (proposition31PrimePowerDegree k q : ℝ) /
-          (proposition31DegreeCap q.1 k : ℝ))
+      (fun q : qF ↦
+        (qC k q : ℝ) /
+          (qB q.1 k : ℝ))
       atTop (nhds 1) ∧
     Tendsto
-      (fun q : PrimePowerIndex ↦
-        (proposition31PrimePowerOrder k q : ℝ) /
-          (proposition31PrimePowerDegree k q : ℝ) ^ k)
+      (fun q : qF ↦
+        (qI k q : ℝ) /
+          (qC k q : ℝ) ^ k)
       atTop (nhds 1) := by
   exact ⟨fun q ↦ proposition31_finite_claims q k hk,
-    proposition31_degree_div_cap_tendsto_one k hk,
+    zV k hk,
     proposition31_order_div_degree_pow_tendsto_one k hk⟩
 
 end DegreeDiameter
@@ -6173,7 +6173,7 @@ section PortSmoothExistence
 open MeasureTheory Set Real
 open scoped ContDiff
 
-lemma smooth_urysohn_support_Ioo {a b c d : ℝ} (h1 : a < b) (h3 : c < d) :
+lemma zN {a b c d : ℝ} (h1 : a < b) (h3 : c < d) :
     ∃ Ψ : ℝ → ℝ, (ContDiff ℝ ∞ Ψ) ∧ (HasCompactSupport Ψ) ∧
     Set.indicator (Set.Icc b c) 1 ≤ Ψ ∧ Ψ ≤ Set.indicator (Set.Ioo a d) 1 ∧
     (Function.support Ψ = Set.Ioo a d) := by
@@ -6224,7 +6224,7 @@ lemma SmoothExistence :
     · rw [Function.support_div, Function.support_const (ne_of_lt hνpos).symm, inter_univ]
       convert hνsupp
     · simp only [div_right_comm _ c _, integral_div c, div_self <| ne_of_gt hνpos, c]
-  have := smooth_urysohn_support_Ioo (a := 1 / 2) (b := 1) (c := 3 / 2) (d := 2)
+  have := zN (a := 1 / 2) (b := 1) (c := 3 / 2) (d := 2)
     (by linarith) (by linarith)
   obtain ⟨ν, hνContDiff, _, hν0, hν1, hνSupport⟩ := this
   use ν, hνContDiff
@@ -6530,7 +6530,7 @@ lemma decay_bounds_cor (ψ : W21) :
     ∃ C : ℝ, ∀ u, ‖𝓕 (ψ : ℝ → ℂ) u‖ ≤ C / (1 + u ^ 2) := by
   simpa only [div_eq_mul_inv] using ⟨_, decay_bounds_key ψ⟩
 
- lemma continuous_FourierIntegral (ψ : W21) : Continuous (𝓕 (ψ : ℝ → ℂ)) :=
+ lemma zv (ψ : W21) : Continuous (𝓕 (ψ : ℝ → ℂ)) :=
   VectorFourier.fourierIntegral_continuous continuous_fourierChar
     (by simp only [innerₗ_apply_apply, RCLike.inner_apply', conj_trivial, continuous_mul])
     ψ.hf
@@ -6540,7 +6540,7 @@ lemma W21.integrable_fourier (ψ : W21) (hc : c ≠ 0) :
   have l1 (C) : Integrable (fun u ↦ C / (1 + (u / c) ^ 2)) volume := by
     simpa using! (integrable_inv_one_add_sq.comp_div hc).const_mul C
   have l2 : AEStronglyMeasurable (fun u ↦ 𝓕 (ψ : ℝ → ℂ) (u / c)) volume := by
-    exact (continuous_FourierIntegral ψ |>.comp (by fun_prop)).aestronglyMeasurable
+    exact (zv ψ |>.comp (by fun_prop)).aestronglyMeasurable
   obtain ⟨C, h⟩ := decay_bounds_cor ψ
   apply @Integrable.mono' ℝ ℂ _ volume _ _ (fun u => C / (1 + (u / c) ^ 2)) (l1 C) l2 ?_
   apply Eventually.of_forall (fun x => h _)
@@ -6657,7 +6657,7 @@ lemma Finset.sum_shift_back {E : Type*} [Ring E] {u : ℕ → E} {n : ℕ} :
     cumsum u (n + 1) = cumsum u n + u n := by
   simp [cumsum, Finset.range_add_one, add_comm]
 
-lemma summation_by_parts {E : Type*} [Ring E] {a A b : ℕ → E} (ha : a = nabla A) {n : ℕ} :
+lemma zr {E : Type*} [Ring E] {a A b : ℕ → E} (ha : a = nabla A) {n : ℕ} :
     cumsum (a * b) (n + 1) = A (n + 1) * b n - A 0 * b 0 -
     cumsum (shift A * fun i => (b (i + 1) - b i)) n := by
   have l1 : ∑ x ∈ Finset.range (n + 1), A (x + 1) * b x = ∑ x ∈ Finset.range n,
@@ -6670,13 +6670,13 @@ lemma summation_by_parts {E : Type*} [Ring E] {a A b : ℕ → E} (ha : a = nabl
     mul_sub]
   abel
 
-lemma summation_by_parts' {E : Type*} [Ring E] {a b : ℕ → E} {n : ℕ} :
+lemma zr' {E : Type*} [Ring E] {a b : ℕ → E} {n : ℕ} :
     cumsum (a * b) (n + 1) = cumsum a (n + 1) * b n - cumsum (shift (cumsum a) * nabla b) n := by
-  simpa using! summation_by_parts (a := a) (b := b) (A := cumsum a) (by simp)
+  simpa using! zr (a := a) (b := b) (A := cumsum a) (by simp)
 
-lemma summation_by_parts'' {E : Type*} [Ring E] {a b : ℕ → E} :
+lemma zr'' {E : Type*} [Ring E] {a b : ℕ → E} :
     shift (cumsum (a * b)) = shift (cumsum a) * b - cumsum (shift (cumsum a) * nabla b) := by
-  ext n ; apply summation_by_parts'
+  ext n ; apply zr'
 
 lemma summable_iff_bounded {u : ℕ → ℝ} (hu : 0 ≤ u) :
     Summable u ↔ BoundedAtFilter atTop (cumsum u) := by
@@ -6739,7 +6739,7 @@ lemma dirichlet_test' {a b : ℕ → ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
   rw [summable_iff_bounded (mul_nonneg ha hb)]
   rw [summable_iff_bounded' l1] at h
   apply bounded_of_shift
-  simpa only [summation_by_parts'', sub_eq_add_neg, neg_cumsum, ← mul_neg, neg_nabla]
+  simpa only [zr'', sub_eq_add_neg, neg_cumsum, ← mul_neg, neg_nabla]
     using hAb.add h
 
 lemma exists_antitone_of_eventually {u : ℕ → ℝ} (hu : ∀ᶠ n in atTop, u (n + 1) ≤ u n) :
@@ -6781,14 +6781,14 @@ lemma tendsto_mul_add_atTop {a : ℝ} (ha : 0 < a) (b : ℝ) :
     Tendsto (fun x => a * x + b) atTop atTop :=
   tendsto_atTop_add_const_right _ b (tendsto_id.const_mul_atTop ha)
 
-lemma isLittleO_const_of_tendsto_atTop {α : Type*} [Preorder α] (a : ℝ) {f : α → ℝ}
+lemma zO {α : Type*} [Preorder α] (a : ℝ) {f : α → ℝ}
     (hf : Tendsto f atTop atTop) : (fun _ => a) =o[atTop] f := by
   simp [tendsto_norm_atTop_atTop.comp hf]
 
 lemma isLittleO_mul_add_sq (a b : ℝ) : (fun x => a * x + b) =o[atTop] (fun x => x ^ 2) := by
   apply IsLittleO.add
   · apply IsLittleO.const_mul_left ; simpa using isLittleO_pow_pow_atTop_of_lt (𝕜 := ℝ) one_lt_two
-  · apply isLittleO_const_of_tendsto_atTop _ <| tendsto_pow_atTop (by linarith)
+  · apply zO _ <| tendsto_pow_atTop (by linarith)
 
 lemma log_mul_add_isBigO_log {a : ℝ} (ha : 0 < a) (b : ℝ) :
     (fun x => Real.log (a * x + b)) =O[atTop] Real.log := by
@@ -6837,7 +6837,7 @@ lemma Asymptotics.IsBigO.sq {α : Type*} [Preorder α] {f g : α → ℝ} (h : f
 lemma log_sq_isbigo_mul {a b : ℝ} (hb : 0 < b) :
     (fun x ↦ Real.log x ^ 2) =O[atTop] (fun x ↦ a + Real.log (x / b) ^ 2) := by
   apply (log_isbigo_log_div hb).sq.trans ; simp_rw [add_comm a]
-  refine IsBigO.add_isLittleO_right <| isLittleO_const_of_tendsto_atTop _ ?_
+  refine IsBigO.add_isLittleO_right <| zO _ ?_
   exact (tendsto_pow_atTop two_ne_zero).comp <|
     tendsto_log_atTop.comp <| tendsto_id.atTop_div_const hb
 
@@ -6875,7 +6875,7 @@ lemma nnabla_mul_log_sq (a : ℝ) {b : ℝ} (hb : 0 < b) :
       a + Real.log ((n + 1) / b) ^ 2 +
         (n * (Real.log ((n + 1) / b) ^ 2 - Real.log (n / b) ^ 2)) := by
     ext n ; simp [nabla] ; ring
-  have l2 := (isLittleO_const_of_tendsto_atTop a
+  have l2 := (zO a
     ((tendsto_pow_atTop two_ne_zero).comp tendsto_log_atTop)).isBigO
   have l3 := (log_add_div_isBigO_log 1 hb).sq
   have l4 : (fun x => Real.log ((x + 1) / b) + Real.log (x / b)) =O[atTop] Real.log := by
@@ -7075,7 +7075,7 @@ theorem limiting_fourier_lim2 (A : ℝ) (ψ : W21) (hx : 1 ≤ x) :
       (limiting_fourier_lim2_aux x C) ?_
     · apply Eventually.of_forall ; intro σ'
       apply Continuous.aestronglyMeasurable
-      have := continuous_FourierIntegral ψ
+      have := zv ψ
       continuity
     · apply eventually_of_mem (U := Ioo 1 2)
       · apply Ioo_mem_nhdsGT_of_mem ; simp
@@ -7221,7 +7221,7 @@ lemma smooth_urysohn (a b c d : ℝ) (h1 : a < b) (h3 : c < d) : ∃ Ψ : ℝ �
     (ContDiff ℝ ∞ Ψ) ∧ (HasCompactSupport Ψ) ∧
       Set.indicator (Set.Icc b c) 1 ≤ Ψ ∧ Ψ ≤ Set.indicator (Set.Ioo a d) 1 := by
 
-  obtain ⟨ψ, l1, l2, l3, l4, -⟩ := smooth_urysohn_support_Ioo h1 h3
+  obtain ⟨ψ, l1, l2, l3, l4, -⟩ := zN h1 h3
   refine ⟨ψ, l1, l2, l3, l4⟩
 
 
@@ -7646,7 +7646,7 @@ lemma bound_I2 (x : ℝ) (ψ : W21) :
     exact (l3.const_mul _).integrableOn
   have l1 : IntegrableOn (fun i ↦ ‖𝓕 (ψ : ℝ → ℂ) (i / (2 * π))‖) (Ici (-Real.log x)) := by
     refine ((l3.const_mul (W21.norm ψ)).mono' ?_ ?_).integrableOn
-    · exact ((continuous_FourierIntegral ψ |>.comp (by fun_prop)).norm).aestronglyMeasurable
+    · exact ((zv ψ |>.comp (by fun_prop)).norm).aestronglyMeasurable
     · simp only [norm_norm, key] ; simp
   have l5 : 0 ≤ᵐ[volume] fun a ↦ (1 + (a / (2 * π)) ^ 2)⁻¹ := by
     apply Eventually.of_forall ; intro x ; positivity
@@ -7925,7 +7925,7 @@ lemma wiener_ikehara_smooth' (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm 
 local instance {E : Type*} : Coe (E → ℝ) (E → ℂ) := ⟨fun f n => f n⟩
 
 
-lemma wiener_ikehara_smooth_real {f : ℕ → ℝ} {Ψ : ℝ → ℝ}
+lemma zq {f : ℕ → ℝ} {Ψ : ℝ → ℝ}
     (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
     (hcheby : cheby f) (hG : ContinuousOn G {s | 1 ≤ s.re})
     (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1)) {s | 1 < s.re})
@@ -7952,7 +7952,7 @@ lemma interval_approx_inf (ha : 0 < a) (hab : a < b) :
   filter_upwards [self_mem_nhdsWithin, l1] with ε (hε : 0 < ε) (hε' : ε < (b - a) / 3)
   have l2 : a < a + ε / 2 := by simp [hε]
   have l3 : b - ε / 2 < b := by simp [hε]
-  obtain ⟨ψ, h1, h2, h3, h4, h5⟩ := smooth_urysohn_support_Ioo l2 l3
+  obtain ⟨ψ, h1, h2, h3, h4, h5⟩ := zN l2 l3
   refine ⟨ψ, h1, h2, ?_, ?_, ?_⟩
   · simp [h5, hab.ne, Icc_subset_Ioi_iff hab.le, ha]
   · exact h4.trans <| indicator_le_indicator_of_subset Ioo_subset_Ico_self (by simp)
@@ -7984,7 +7984,7 @@ lemma interval_approx_sup (ha : 0 < a) (hab : a < b) :
   filter_upwards [self_mem_nhdsWithin, l1] with ε (hε : 0 < ε) (hε' : ε < a / 2)
   have l2 : a - ε / 2 < a := by linarith
   have l3 : b < b + ε / 2 := by linarith
-  obtain ⟨ψ, h1, h2, h3, h4, h5⟩ := smooth_urysohn_support_Ioo l2 l3
+  obtain ⟨ψ, h1, h2, h3, h4, h5⟩ := zN l2 l3
   refine ⟨ψ, h1, h2, ?_, ?_, ?_⟩
   · have l4 : a - ε / 2 < b + ε / 2 := by linarith
     have l5 : ε / 2 < a := by linarith
@@ -8099,7 +8099,7 @@ theorem residue_nonneg {f : ℕ → ℝ} (hpos : 0 ≤ f)
     filter_upwards [eventually_ge_atTop 0] with x hx
     exact div_nonneg (tsum_nonneg (fun i => mul_nonneg (hpos _) (hg _))) hx
   obtain ⟨ε, ψ, h1, h2, h3, h4, -⟩ := (interval_approx_sup zero_lt_one one_lt_two).exists
-  have key := @wiener_ikehara_smooth_real A G f ψ hf hcheby hG hG' h1 h2 h3
+  have key := @zq A G f ψ hf hcheby hG hG' h1 h2 h3
   have l2 : 0 ≤ ψ := by apply le_trans _ h4 ; apply indicator_nonneg ; simp
   have l1 : ∀ᶠ x in atTop, 0 ≤ S ψ x := hSnonneg l2
   have l3 : 0 ≤ A * ∫ (y : ℝ) in Ioi 0, ψ y := ge_of_tendsto key l1
@@ -8153,7 +8153,7 @@ lemma WienerIkeharaInterval {f : ℕ → ℝ} (hpos : 0 ≤ f) (hf : ∀ (σ' : 
   have sup_le : limsup (S Iab) atTop ≤ A * (b - a) := by
     have l_sup : ∀ᶠ ε in 𝓝[>] 0, limsup (S Iab) atTop ≤ A * (b - a + ε) := by
       filter_upwards [interval_approx_sup ha hb] with ε ⟨ψ, h1, h2, h3, h4, h6⟩
-      have l1 : Tendsto (S ψ) atTop _ := wiener_ikehara_smooth_real hf hcheby hG hG' h1 h2 h3
+      have l1 : Tendsto (S ψ) atTop _ := zq hf hcheby hG hG' h1 h2 h3
       have l6 : S Iab ≤ᶠ[atTop] S ψ := by
         filter_upwards [eventually_gt_atTop 0] with x hx using WI_sum_le hpos h4 hx hIab h2
       have l5 : IsBoundedUnder (· ≤ ·) atTop (S ψ) := l1.isBoundedUnder_le
@@ -8170,7 +8170,7 @@ lemma WienerIkeharaInterval {f : ℕ → ℝ} (hpos : 0 ≤ f) (hf : ∀ (σ' : 
   have le_inf : A * (b - a) ≤ liminf (S Iab) atTop := by
     have l_inf : ∀ᶠ ε in 𝓝[>] 0, A * (b - a - ε) ≤ liminf (S Iab) atTop := by
       filter_upwards [interval_approx_inf ha hb] with ε ⟨ψ, h1, h2, h3, h5, h6⟩
-      have l1 : Tendsto (S ψ) atTop _ := wiener_ikehara_smooth_real hf hcheby hG hG' h1 h2 h3
+      have l1 : Tendsto (S ψ) atTop _ := zq hf hcheby hG hG' h1 h2 h3
       have l2 : S ψ ≤ᶠ[atTop] S Iab := by
         filter_upwards [eventually_gt_atTop 0] with x hx using WI_sum_le hpos h5 hx h2 hIab
       have l4 : IsBoundedUnder (· ≥ ·) atTop (S ψ) := l1.isBoundedUnder_ge
@@ -8204,7 +8204,7 @@ lemma tsum_indicator {f : ℕ → ℝ} (hx : 0 < x) :
     simp [mem_Ico_iff_div hx] ; tauto
   rw [tsum_eq_sum l1] ; apply Finset.sum_congr rfl ; simp only [mem_Ico_iff_div hx] ; intro n hn ; simp [hn]
 
-lemma WienerIkeharaInterval_discrete {f : ℕ → ℝ} (hpos : 0 ≤ f) (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
+lemma zZ {f : ℕ → ℝ} (hpos : 0 ≤ f) (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
     (hcheby : cheby f) (hG : ContinuousOn G {s | 1 ≤ s.re})
     (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1)) {s | 1 < s.re}) (ha : 0 < a) (hb : a ≤ b) :
     Tendsto (fun x : ℝ ↦ (∑ n ∈ Finset.Ico ⌈a * x⌉₊ ⌈b * x⌉₊, f n) / x) atTop (nhds (A * (b - a))) := by
@@ -8212,11 +8212,11 @@ lemma WienerIkeharaInterval_discrete {f : ℕ → ℝ} (hpos : 0 ≤ f) (hf : �
   filter_upwards [eventually_gt_atTop 0] with x hx
   rw [tsum_indicator hx]
 
-lemma WienerIkeharaInterval_discrete' {f : ℕ → ℝ} (hpos : 0 ≤ f) (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
+lemma zZ' {f : ℕ → ℝ} (hpos : 0 ≤ f) (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
     (hcheby : cheby f) (hG : ContinuousOn G {s | 1 ≤ s.re})
     (hG' : Set.EqOn G (fun s ↦ LSeries f s - A / (s - 1)) {s | 1 < s.re}) (ha : 0 < a) (hb : a ≤ b) :
     Tendsto (fun N : ℕ ↦ (∑ n ∈ Finset.Ico ⌈a * N⌉₊ ⌈b * N⌉₊, f n) / N) atTop (nhds (A * (b - a))) :=
-  WienerIkeharaInterval_discrete hpos hf hcheby hG hG' ha hb |>.comp tendsto_natCast_atTop_atTop
+  zZ hpos hf hcheby hG hG' ha hb |>.comp tendsto_natCast_atTop_atTop
 
 -- TODO with `Ico`
 
@@ -8284,7 +8284,7 @@ theorem WienerIkeharaTheorem' {f : ℕ → ℝ} (hpos : 0 ≤ f)
   · have L0 : Ioc 0 1 ∈ 𝓝[>] (0 : ℝ) := inter_mem_nhdsWithin _ (Iic_mem_nhds zero_lt_one)
     apply eventually_of_mem L0
     · intro ε hε
-      simpa using! WienerIkeharaInterval_discrete' hpos hf hcheby hG hG' hε.1 hε.2
+      simpa using! zZ' hpos hf hcheby hG hG' hε.1 hε.2
   · have : Tendsto (fun ε : ℝ => ε) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
     simpa using (this.const_sub 1).const_mul A
 
@@ -8484,26 +8484,26 @@ noncomputable section
 
 /-- A prime, viewed as one of the prime-power field orders used in
 Proposition 3.1. -/
-def proposition31PrimePowerIndexOfPrime (p : ℕ) (hp : p.Prime) :
-    PrimePowerIndex :=
+def zE (p : ℕ) (hp : p.Prime) :
+    qF :=
   ⟨p, hp.isPrimePow⟩
 
 @[simp]
-theorem proposition31PrimePowerIndexOfPrime_val (p : ℕ) (hp : p.Prime) :
-    (proposition31PrimePowerIndexOfPrime p hp).1 = p :=
+theorem qy (p : ℕ) (hp : p.Prime) :
+    (zE p hp).1 = p :=
   rfl
 
-instance proposition31PrimePowerIndex_nonempty : Nonempty PrimePowerIndex :=
-  ⟨proposition31PrimePowerIndexOfPrime 2 Nat.prime_two⟩
+instance proposition31PrimePowerIndex_nonempty : Nonempty qF :=
+  ⟨zE 2 Nat.prime_two⟩
 
 /-- The cap is bounded above by the power used to fit the construction below
 an ambient degree. -/
 theorem proposition31_cap_le_succ_pow_two_mul
-    (q : PrimePowerIndex) (k : ℕ) :
-    proposition31DegreeCap q.1 k ≤ (q.1 + 1) ^ (2 * k) := by
+    (q : qF) (k : ℕ) :
+    qB q.1 k ≤ (q.1 + 1) ^ (2 * k) := by
   have hsub : (q.1 + 1) ^ k - 1 ≤ (q.1 + 1) ^ k := Nat.sub_le _ _
   calc
-    proposition31DegreeCap q.1 k =
+    qB q.1 k =
         (q.1 + 1) ^ k * ((q.1 + 1) ^ k - 1) := rfl
     _ ≤ (q.1 + 1) ^ k * (q.1 + 1) ^ k :=
       Nat.mul_le_mul_left _ hsub
@@ -8515,8 +8515,8 @@ theorem proposition31_cap_le_succ_pow_two_mul
 /-- For positive `k`, the cap also dominates `q^(2k)`.  This is the scale
 comparison needed after choosing a prime close to the relevant root. -/
 theorem proposition31_pow_two_mul_le_cap
-    (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k) :
-    q.1 ^ (2 * k) ≤ proposition31DegreeCap q.1 k := by
+    (q : qF) (k : ℕ) (hk : 0 < k) :
+    q.1 ^ (2 * k) ≤ qB q.1 k := by
   have hpowlt : q.1 ^ k < (q.1 + 1) ^ k :=
     Nat.pow_lt_pow_left (Nat.lt_succ_self q.1) hk.ne'
   have hleft : q.1 ^ k ≤ (q.1 + 1) ^ k := hpowlt.le
@@ -8528,12 +8528,12 @@ theorem proposition31_pow_two_mul_le_cap
       omega
     _ ≤ (q.1 + 1) ^ k * ((q.1 + 1) ^ k - 1) :=
       Nat.mul_le_mul hleft hright
-    _ = proposition31DegreeCap q.1 k := rfl
+    _ = qB q.1 k := rfl
 
 /- ## Prime interpolation -/
 
 /-- Taking a fixed positive integral root preserves divergence to infinity. -/
-theorem proposition31_tendsto_nthRoot_comp_atTop
+theorem qt
     {D : ℕ → ℕ} (hD : Tendsto D atTop atTop)
     {m : ℕ} (hm : 0 < m) :
     Tendsto (fun d ↦ Nat.nthRoot m (D d)) atTop atTop := by
@@ -8551,7 +8551,7 @@ theorem proposition31_tendsto_nthRoot_div_add_one
       (fun d ↦ (Nat.nthRoot m (D d) : ℝ) /
         ((Nat.nthRoot m (D d) : ℝ) + 1))
       atTop (nhds 1) := by
-  have hrootNat := proposition31_tendsto_nthRoot_comp_atTop hD hm
+  have hrootNat := qt hD hm
   have hrootReal :
       Tendsto (fun d ↦ (Nat.nthRoot m (D d) : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp hrootNat
@@ -8598,7 +8598,7 @@ theorem proposition31_eventually_prime_near_nthRoot
     ∀ᶠ d : ℕ in atTop, ∃ p : ℕ, p.Prime ∧
       (Nat.nthRoot m (D d) : ℝ) / (1 + η) < p ∧
       p + 1 ≤ Nat.nthRoot m (D d) := by
-  have hrootNat := proposition31_tendsto_nthRoot_comp_atTop hD hm
+  have hrootNat := qt hD hm
   have hrootReal :
       Tendsto (fun d ↦ (Nat.nthRoot m (D d) : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp hrootNat
@@ -8619,7 +8619,7 @@ theorem proposition31_eventually_prime_near_nthRoot
   omega
 
 /-- The root comparison factor used in the lower bound. -/
-def proposition31RootComparison
+def qb
     (D : ℕ → ℕ) (m t : ℕ) (η : ℝ) (d : ℕ) : ℝ :=
   ((Nat.nthRoot m (D d) : ℝ) /
     ((Nat.nthRoot m (D d) : ℝ) + 1) / (1 + η)) ^ (m * t)
@@ -8627,7 +8627,7 @@ def proposition31RootComparison
 theorem proposition31_tendsto_rootComparison
     {D : ℕ → ℕ} (hD : Tendsto D atTop atTop)
     {m : ℕ} (hm : 0 < m) (t : ℕ) {η : ℝ} (_hη : 0 < η) :
-    Tendsto (proposition31RootComparison D m t η) atTop
+    Tendsto (qb D m t η) atTop
       (nhds (((1 + η)⁻¹) ^ (m * t))) := by
   change Tendsto
     (fun d ↦ ((Nat.nthRoot m (D d) : ℝ) /
@@ -8818,31 +8818,31 @@ noncomputable section
 
 /-- The product of the two equation-(9) ratios needed after applying
 Lemma 4.1.  The exponent `k + 1` is the line-graph diameter parameter. -/
-private def proposition31EdgeFactor (k : ℕ) (q : PrimePowerIndex) : ℝ :=
-  (proposition31PrimePowerOrder k q : ℝ) /
-      (proposition31PrimePowerDegree k q : ℝ) ^ k *
-    ((proposition31PrimePowerDegree k q : ℝ) /
-      (proposition31DegreeCap q.1 k : ℝ)) ^ (k + 1)
+private def qX (k : ℕ) (q : qF) : ℝ :=
+  (qI k q : ℝ) /
+      (qC k q : ℝ) ^ k *
+    ((qC k q : ℝ) /
+      (qB q.1 k : ℝ)) ^ (k + 1)
 
 /-- The two limits in equation (9), combined in exactly the form consumed by
 the edge construction. -/
 private theorem proposition31_edgeFactor_tendsto_one
     (k : ℕ) (hk : 0 < k) :
-    Tendsto (proposition31EdgeFactor k) atTop (nhds 1) := by
+    Tendsto (qX k) atTop (nhds 1) := by
   have hP31 := proposition_3_1 k hk
   have hdegree := hP31.2.1
   have horder := hP31.2.2
   change Tendsto
-    (fun q : PrimePowerIndex ↦
-      (proposition31PrimePowerOrder k q : ℝ) /
-          (proposition31PrimePowerDegree k q : ℝ) ^ k *
-        ((proposition31PrimePowerDegree k q : ℝ) /
-          (proposition31DegreeCap q.1 k : ℝ)) ^ (k + 1))
+    (fun q : qF ↦
+      (qI k q : ℝ) /
+          (qC k q : ℝ) ^ k *
+        ((qC k q : ℝ) /
+          (qB q.1 k : ℝ)) ^ (k + 1))
     atTop (nhds 1)
   simpa only [one_pow, one_mul] using
     horder.mul (hdegree.pow (k + 1))
 
-private theorem proposition31_tendsto_nat_sub_one_atTop :
+private theorem qx :
     Tendsto (fun d : ℕ ↦ d - 1) atTop atTop := by
   rw [Filter.tendsto_atTop]
   intro a
@@ -8853,27 +8853,27 @@ private theorem proposition31_tendsto_nat_sub_one_atTop :
 analogue of the pointwise interpolation step for Theorem 1.1, with exponent
 `t = k + 1`. -/
 private theorem proposition31_rootComparison_lt_capRatio
-    (q : PrimePowerIndex) {k r d t : ℕ} (hk : 0 < k) (ht : 0 < t)
+    (q : qF) {k r d t : ℕ} (hk : 0 < k) (ht : 0 < t)
     {η : ℝ} (hη : 0 < η)
     (hqLower : (r : ℝ) / (1 + η) < q.1)
     (hdUpper : d ≤ (r + 1) ^ (2 * k)) (hdPos : 0 < d) :
     ((r : ℝ) / ((r : ℝ) + 1) / (1 + η)) ^ ((2 * k) * t) <
-      (proposition31DegreeCap q.1 k : ℝ) ^ t / (d : ℝ) ^ t := by
+      (qB q.1 k : ℝ) ^ t / (d : ℝ) ^ t := by
   let m := 2 * k
   have hm : 0 < m := Nat.mul_pos (by norm_num) hk
   have hmt : m * t ≠ 0 := Nat.mul_ne_zero hm.ne' ht.ne'
   have hnum :
       ((r : ℝ) / (1 + η)) ^ (m * t) < (q.1 : ℝ) ^ (m * t) :=
     pow_lt_pow_left₀ hqLower (by positivity) hmt
-  have hcapNat : q.1 ^ m ≤ proposition31DegreeCap q.1 k := by
+  have hcapNat : q.1 ^ m ≤ qB q.1 k := by
     simpa only [m] using proposition31_pow_two_mul_le_cap q k hk
   have hcapPowNat :
-      q.1 ^ (m * t) ≤ proposition31DegreeCap q.1 k ^ t := by
+      q.1 ^ (m * t) ≤ qB q.1 k ^ t := by
     rw [pow_mul]
     exact Nat.pow_le_pow_left hcapNat t
   have hcapPow :
       (q.1 : ℝ) ^ (m * t) ≤
-        (proposition31DegreeCap q.1 k : ℝ) ^ t := by
+        (qB q.1 k : ℝ) ^ t := by
     exact_mod_cast hcapPowNat
   have hden : 0 < (d : ℝ) ^ t := by positivity
   have hupperDen :
@@ -8897,10 +8897,10 @@ private theorem proposition31_rootComparison_lt_capRatio
         (q.1 : ℝ) ^ (m * t) /
           (((r : ℝ) + 1) ^ m) ^ t :=
       (div_lt_div_iff_of_pos_right (by positivity)).2 hnum
-    _ ≤ (proposition31DegreeCap q.1 k : ℝ) ^ t /
+    _ ≤ (qB q.1 k : ℝ) ^ t /
           (((r : ℝ) + 1) ^ m) ^ t :=
       div_le_div_of_nonneg_right hcapPow (by positivity)
-    _ ≤ (proposition31DegreeCap q.1 k : ℝ) ^ t /
+    _ ≤ (qB q.1 k : ℝ) ^ t /
           (d : ℝ) ^ t :=
       div_le_div_of_nonneg_left (by positivity) hden hupperDen
 
@@ -8909,41 +8909,41 @@ an admissible edge graph whenever the actual degree plus one fits below the
 ambient degree.  This records regularity, the exact edge count, and Lemma 4.1
 in one finite step. -/
 private theorem proposition31_bipartiteExpansion_edgeAdmissible
-    (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k)
+    (q : qF) (k : ℕ) (hk : 0 < k)
     {ell d : ℕ} (hkell : k + 1 = ell)
-    (hcap : proposition31DegreeCap q.1 k + 1 ≤ d) :
+    (hcap : qB q.1 k + 1 ≤ d) :
     EdgeAdmissible ell d
-      (proposition31PrimePowerOrder k q *
-        (proposition31PrimePowerDegree k q + 1)) := by
-  let G := Proposition31Graph (PrimePowerField q) k
+      (qI k q *
+        (qC k q + 1)) := by
+  let G := qo (PrimePowerField q) k
   have hP31 := proposition_3_1 k hk
   have hp : Proposition31FiniteClaims q k := hP31.1 q
   have hregular : ∀ P,
-      (G.neighborSet P).ncard = proposition31PrimePowerDegree k q := by
+      (G.neighborSet P).ncard = qC k q := by
     intro P
     simpa only [G, Nat.card_coe_set_eq] using hp.regularity P
   have hdegreeCap :
-      proposition31PrimePowerDegree k q ≤
-        proposition31DegreeCap q.1 k := by
+      qC k q ≤
+        qB q.1 k := by
     exact hp.degree_le_cap
-  have hdegree : MaxDegreeLE (bipartiteExpansion G) d :=
+  have hdegree : MaxDegreeLE (qE G) d :=
     maxDegreeLE_mono
       ((Nat.add_le_add_right hdegreeCap 1).trans hcap)
       (maxDegreeLE_bipartiteExpansion
         (fun P ↦ (hregular P).le))
   have hedges :
-      (bipartiteExpansion G).edgeSet.ncard =
-        proposition31PrimePowerOrder k q *
-          (proposition31PrimePowerDegree k q + 1) := by
+      (qE G).edgeSet.ncard =
+        qI k q *
+          (qC k q + 1) := by
     simpa only [G] using
       ncard_edgeSet_bipartiteExpansion_of_regular G
-        (proposition31PrimePowerDegree k q) hregular
+        (qC k q) hregular
   have hdiamG : G.ediam ≤ (k : ℕ∞) := by
     simpa only [G] using hp.ediam_eq.le
   have hline :
-      (bipartiteExpansion G).lineGraph.ediam ≤ (ell : ℕ∞) := by
+      (qE G).lineGraph.ediam ≤ (ell : ℕ∞) := by
     simpa only [hkell] using lemma_4_1_le G k hdiamG
-  exact ⟨_, bipartiteExpansion G, inferInstance, hedges, hdegree, hline⟩
+  exact ⟨_, qE G, inferInstance, hedges, hdegree, hline⟩
 
 /-- The exact Proposition 3.1 family gives every lower estimate below one
 eventually for the edge ratio.  Prime interpolation is performed against the
@@ -8979,25 +8979,25 @@ private theorem proposition31_eventually_lt_edgeRatio
     simpa only [mul_comm] using hy_aL
 
   have hfactorEventually :
-      ∀ᶠ q : PrimePowerIndex in atTop,
-        a < proposition31EdgeFactor k q :=
+      ∀ᶠ q : qF in atTop,
+        a < qX k q :=
     (proposition31_edgeFactor_tendsto_one k hk).eventually
       (Ioi_mem_nhds haOne)
   obtain ⟨q₀, hq₀⟩ := (eventually_atTop.1 hfactorEventually)
 
   have hcomparisonEventually :
       ∀ᶠ d : ℕ in atTop,
-        y / a < proposition31RootComparison (fun d : ℕ ↦ d - 1) m t η d := by
+        y / a < qb (fun d : ℕ ↦ d - 1) m t η d := by
     have hlim := proposition31_tendsto_rootComparison
-      proposition31_tendsto_nat_sub_one_atTop hm t hη
+      qx hm t hη
     exact hlim.eventually (Ioi_mem_nhds (by
       simpa only [L] using hyaLimit))
 
   have hprimeEventually := proposition31_eventually_prime_near_nthRoot
-    proposition31_tendsto_nat_sub_one_atTop hm hη
+    qx hm hη
 
-  have hrootNat := proposition31_tendsto_nthRoot_comp_atTop
-    proposition31_tendsto_nat_sub_one_atTop hm
+  have hrootNat := qt
+    qx hm
   have hrootReal : Tendsto
       (fun d : ℕ ↦
         (Nat.nthRoot m (d - 1) : ℝ)) atTop atTop :=
@@ -9016,29 +9016,29 @@ private theorem proposition31_eventually_lt_edgeRatio
   filter_upwards [hcomparisonEventually, hprimeEventually, hrootLarge]
     with d hcomparison hdprime hlarge
   obtain ⟨p, hp, hpLower, hpUpper⟩ := hdprime
-  let q : PrimePowerIndex := proposition31PrimePowerIndexOfPrime p hp
+  let q : qF := zE p hp
   let r := Nat.nthRoot m (d - 1)
-  let C := proposition31DegreeCap q.1 k
-  let Δ := proposition31PrimePowerDegree k q
-  let N := proposition31PrimePowerOrder k q
+  let C := qB q.1 k
+  let Δ := qC k q
+  let N := qI k q
 
   have hq₀q : q₀ ≤ q := by
     change q₀.1 ≤ p
     have : (q₀.1 : ℝ) < p := hlarge.trans hpLower
     exact Nat.le_of_lt (by exact_mod_cast this)
-  have hfactor : a < proposition31EdgeFactor k q := hq₀ q hq₀q
-  have hfactorPos : 0 < proposition31EdgeFactor k q := haPos.trans hfactor
+  have hfactor : a < qX k q := hq₀ q hq₀q
+  have hfactorPos : 0 < qX k q := haPos.trans hfactor
 
   have hsuccPow : (p + 1) ^ m ≤ d - 1 :=
     (Nat.pow_le_pow_left hpUpper m).trans
       (Nat.pow_nthRoot_le (Or.inl hm.ne'))
   have hcapUpper : C ≤ (p + 1) ^ m := by
-    simpa only [C, q, m, proposition31PrimePowerIndexOfPrime_val] using
+    simpa only [C, q, m, qy] using
       proposition31_cap_le_succ_pow_two_mul q k
   have hsuccPos : 0 < (p + 1) ^ m := Nat.pow_pos (Nat.succ_pos p)
   have hcapAmbient : C + 1 ≤ d := by omega
   have hpCap : p ^ m ≤ C := by
-    simpa only [C, q, m, proposition31PrimePowerIndexOfPrime_val] using
+    simpa only [C, q, m, qy] using
       proposition31_pow_two_mul_le_cap q k hk
   have hpPos : 0 < p := hp.pos
   have hCpos : 0 < C := (Nat.pow_pos hpPos).trans_le hpCap
@@ -9049,50 +9049,50 @@ private theorem proposition31_eventually_lt_edgeRatio
     omega
 
   have hrootCap :
-      proposition31RootComparison (fun d : ℕ ↦ d - 1) m t η d <
+      qb (fun d : ℕ ↦ d - 1) m t η d <
         (C ^ t : ℕ) / (d : ℝ) ^ t := by
-    simpa only [proposition31RootComparison, r, m, C, q, Nat.cast_pow,
-      proposition31PrimePowerIndexOfPrime_val] using
+    simpa only [qb, r, m, C, q, Nat.cast_pow,
+      qy] using
       proposition31_rootComparison_lt_capRatio
         q hk ht hη hpLower hdupper hdPos
 
   have hcomparisonPos :
-      0 < proposition31RootComparison (fun d : ℕ ↦ d - 1) m t η d :=
+      0 < qb (fun d : ℕ ↦ d - 1) m t η d :=
     (div_nonneg hyNonneg haPos.le).trans_lt hcomparison
   have hyProduct :
-      y < proposition31EdgeFactor k q *
-        proposition31RootComparison (fun d : ℕ ↦ d - 1) m t η d := by
+      y < qX k q *
+        qb (fun d : ℕ ↦ d - 1) m t η d := by
     calc
       y = a * (y / a) := by field_simp
-      _ < a * proposition31RootComparison
+      _ < a * qb
           (fun d : ℕ ↦ d - 1) m t η d :=
         mul_lt_mul_of_pos_left hcomparison haPos
-      _ < proposition31EdgeFactor k q *
-          proposition31RootComparison
+      _ < qX k q *
+          qb
             (fun d : ℕ ↦ d - 1) m t η d :=
         mul_lt_mul_of_pos_right hfactor hcomparisonPos
 
   have hΔne : (Δ : ℝ) ≠ 0 := by
     intro hzero
-    have hfactorZero : proposition31EdgeFactor k q = 0 := by
-      change (proposition31PrimePowerDegree k q : ℝ) = 0 at hzero
-      simp [proposition31EdgeFactor, hzero, hk.ne']
+    have hfactorZero : qX k q = 0 := by
+      change (qC k q : ℝ) = 0 at hzero
+      simp [qX, hzero, hk.ne']
     rw [hfactorZero] at hfactorPos
     exact lt_irrefl 0 hfactorPos
   have hCne : (C : ℝ) ≠ 0 := by exact_mod_cast hCpos.ne'
   have hdne : (d : ℝ) ≠ 0 := by exact_mod_cast hdPos.ne'
 
   have hfactorCapIdentity :
-      proposition31EdgeFactor k q *
+      qX k q *
           ((C ^ t : ℕ) / (d : ℝ) ^ t) =
         (N * Δ : ℕ) / (d : ℝ) ^ t := by
     have hΔactual :
-        (proposition31PrimePowerDegree k q : ℝ) ≠ 0 := by
+        (qC k q : ℝ) ≠ 0 := by
       simpa only [Δ] using hΔne
     have hCactual :
-        (proposition31DegreeCap q.1 k : ℝ) ≠ 0 := by
+        (qB q.1 k : ℝ) ≠ 0 := by
       simpa only [C] using hCne
-    simp only [proposition31EdgeFactor, N, Δ, C, t,
+    simp only [qX, N, Δ, C, t,
       Nat.cast_mul, Nat.cast_pow, div_pow, pow_succ]
     field_simp [hΔactual, hCactual, hdne]
 
@@ -9105,10 +9105,10 @@ private theorem proposition31_eventually_lt_edgeRatio
   have hdenPos : 0 < (d : ℝ) ^ t := pow_pos (by exact_mod_cast hdPos) t
 
   calc
-    y < proposition31EdgeFactor k q *
-        proposition31RootComparison
+    y < qX k q *
+        qb
           (fun d : ℕ ↦ d - 1) m t η d := hyProduct
-    _ < proposition31EdgeFactor k q *
+    _ < qX k q *
         ((C ^ t : ℕ) / (d : ℝ) ^ t) :=
       mul_lt_mul_of_pos_left hrootCap hfactorPos
     _ = (N * Δ : ℕ) / (d : ℝ) ^ t := hfactorCapIdentity

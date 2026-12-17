@@ -1,5 +1,23 @@
 import OMAReductions.R_Erdos114_erdos_114_R1_H2_R1_H1_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1
 import Mathlib
+open Complex renaming norm_real → 𝒠,norm_exp_ofReal_mul_I → 𝒢,norm_natCast → 𝒧,ofReal_sin → 𝒯,ofReal_cos → 𝒰,exp_nat_mul → 𝒲,abs_re_le_norm → 𝒳,exp_mul_I → 𝒹,norm_mul_exp_arg_mul_I → 𝒺,exp_add → 𝓀,ofReal_re → 𝓆,ofRealCLM → 𝓌,add_re → 𝓒,ofReal_im → 𝓖,continuous_re → 𝓘,ofReal_pow → 𝓚,exp_eq_exp_iff_exists_int → 𝓢,continuous_ofReal → 𝓩,re_ofReal_mul → 𝓪,norm_I → 𝓬,mul_re → 𝓴,slitPlane_ne_zero → 𝓶,normSq_apply → 𝓷,cpow_nat_inv_pow → 𝓺,exp_zero → 𝓽,sq_norm → 𝔆,exp_two_pi_mul_I → 𝔒,abs_im_le_norm → 𝔚,exp_int_mul_two_pi_mul_I → 𝔛,log → 𝔥,exp_ofReal_mul_I_re → 𝔮,sub_re → 𝔳,add_im → 𝔴,ofReal_one → 𝔶,mem_slitPlane_iff → 𝔺,im → 𝕌,I_re → 𝕍,continuousAt_cpow_const_of_re_pos → 𝕓,one_re → 𝕘,mul_im → 𝕙,exp_pi_mul_I → 𝕚,ofReal_sub → 𝕡,ofReal_inv → 𝕢,real_smul → 𝕥,arg_cos_add_sin_mul_I → 𝕰,exp_ofReal_mul_I_im → 𝕵,re_sum → 𝕺,one_im → 𝕻,normSq_eq_norm_sq → 𝖋,reCLM → 𝖍,continuous_exp → 𝖓,ofReal_zero → ă,exp_ne_zero → Ą,conj_ofReal → ą,slitPlane → ē,mul_conj → ė,mul_I_re → Ę,mul_I_im → ę,exp_sub → Ğ,sub_im → Ĥ,neg_re → ĥ,I_im → ı,re → ĵ
+open ENNReal renaming ofReal_le_ofReal → 𝒥,ofReal_mul → 𝒸,ofReal_add → 𝒼,ofReal_sum_of_nonneg → 𝓯,ofReal_natCast → 𝓲,ofReal_ne_top → 𝓵,rpow_one → 𝕅,natCast_ne_top → 𝕎,ofReal_coe_nnreal → 𝖊,ofReal_toReal → 𝖙,ofReal_lt_top → 𝖚
+open Finset renaming mem_range → 𝒜,sum_congr → 𝒞,sum_le_sum → 𝒪,mem_filter → 𝒴,sum_range_succ → 𝒻,mem_image → 𝓄,mem_univ → 𝓇,mul_sum → 𝓈,mem_coe → 𝓉,sum_add_distrib → 𝓊,sum_eq_single → 𝓏,sum_const → 𝓑,univ → 𝓗,sum_eq_zero → 𝓛,univ_nonempty → 𝓡,mem_Ico → 𝓦,mem_insert → 𝓧,sum_mul → 𝓭,sum_insert → 𝓹,card_image_of_injective → 𝓿,lt_inf'_iff → 𝔅,mem_sort → 𝔈,mem_singleton → 𝔌,mem_insert_of_mem → 𝔓,card_fin → 𝔔,length_sort → 𝔕,fold_max_le → 𝔖,inf'_le → 𝔜,card_range → 𝔝,sum_sub_distrib → 𝔞,mem_product → 𝔷,sum_nonneg → 𝕃,mem_insert_self → 𝕒,measurable_sum → 𝕗,le_max' → 𝕝,le_sup'_of_le → 𝕞,Ico → 𝕾,mem_Icc → 𝖁,sorted_zero_eq_min' → 𝖈,sorted_last_eq_max' → 𝖉,mem_union_left → 𝖟,filter_subset → Ă,induction_on → ċ,card_le_card → Č,Icc → č,max'_le_iff → đ,le_min'_iff → Ē,mem_union → ě,card_univ → Ĝ,card_pair → ĝ,max'_mem → ģ,min'_le → Ī
+open Finset.HasAntidiagonal renaming mem_antidiagonal → 𝔩
+open Finset.Nat renaming sum_antidiagonal_eq_sum_range_succ_mk → 𝔲
+open Fintype renaming equivFinOfCardEq → 𝖎
+open Function renaming iterate_succ_apply' → 𝒿,Injective → 𝓃,IsFixedPt → 𝓎,iterate_succ_apply → 𝔬,onFun → 𝔰
+open Int renaming emod_nonneg → 𝕛,mul_ediv_add_emod → 𝕟,toNat_of_nonneg → 𝕤,floor_le_iff → 𝕹,le_ceil_iff → 𝖌,cast_zero → 𝖜,natMod → ğ,emod_lt_of_pos → Ģ
+open List renaming mem_iff_get → 𝕏,mem_cons_of_mem → Đ,getElem_mem → ĩ,get_mem → Ĺ
+open MeasureTheory renaming restrict_Ioc_eq_restrict_Icc → 𝔾,ae_iff → 𝕆
+open Multiset renaming mem_toFinset → 𝓅,mem_map → 𝓼,filter_eq_self → 𝕄,le_iff_subset → 𝕊,nodup_iff_count_le_one → 𝕦,eq_of_le_of_card_le → 𝕯,toFinset_card_le → 𝕽,card → 𝖀,count_replicate → 𝖇,count_eq_zero → 𝖑
+open Multiset.Nodup renaming map → 𝔣
+open Nat renaming cast_ne_zero → 𝒡,cast_nonneg → 𝒣,descFactorial → 𝒵,cast_pos → 𝓂,lt_succ_self → 𝓍,choose → 𝓓,sub_add_cancel → 𝓔,lt_succ_iff → 𝓠,le_succ → 𝓣,sub_le → 𝔉,cast_one → 𝔏,cast_sub → 𝔡,descFactorial_eq_zero_iff_lt → 𝔢,zero_le → 𝔭,lt_of_le_of_ne → 𝕁,add_sub_cancel → 𝕂,floor → 𝕶,succ_lt_succ → 𝕸,sub_self → Ć,lt_of_not_le → İ,le_add_left → Ĳ,choose_self → ĳ,abs_cast → Ļ,cast_lt → ļ,cast_le → Ľ,not_lt → ľ
+open Polynomial renaming coeff_eq_zero_of_natDegree_lt → 𝒦,mem_roots → 𝒩,eval_eq_sum_range' → 𝒭,iterate_derivative_X_pow_eq_C_mul → 𝓋,natDegree_derivative_le → 𝓙,derivative_add → 𝓨,resultant → 𝓫,coeff_X_pow → 𝓰,natDegree_derivative → 𝓸,coeff_C_mul → 𝓾,derivative_C_mul → 𝔇,derivative_sum → 𝔋,coeff_zero_eq_eval_zero → 𝔎,derivative_C → 𝔑,card_roots' → 𝔗,splits_iff_card_roots → 𝔘,rootMultiplicity_pos → 𝔙,leadingCoeff_zero → 𝔤,natDegree_sub_le → 𝔧,C_leadingCoeff_mul_prod_multiset_X_sub_C → 𝔨,coe_evalRingHom → 𝔫,derivative_map → 𝔱,natDegree_eq_of_le_of_coeff_ne_zero → 𝔸,derivative_rootMultiplicity_of_root → 𝔹,eval_zero → 𝕑,resultant_eq_prod_eval → 𝕠,resultant_map_map → 𝕧,eval_eq_sum_range → 𝕨,natDegree_pow_le → 𝕫,natDegree_sub_C → 𝕭,natDegree_X_pow → 𝕮,eval_map_apply → 𝕳,derivative_sub → 𝕴,monic_X_pow → 𝖃,evalRingHom → 𝖄,degree_C_le → 𝖅,count_roots → 𝖆,coeff_one → 𝖐,map_sum → 𝖖,coeff_C → 𝖗,funext → 𝖞,map_C → Ā,deriv → ā,sylvester → Ł,rootMultiplicity_eq_zero → ł,natDegree_map → Ń,natDegree_derivative_lt → ń,natDegree_add_eq_left_of_natDegree_lt → Ņ,natDegree_X_pow_le → ņ,natDegree_C_mul_le → Ň,map_sub → ň,map_pow → ŉ
+open Real renaming pi_pos → 𝒝,norm_eq_abs → 𝒨,norm_of_nonneg → 𝒱,tan → 𝒶,rpow_natCast → 𝒽,dist_eq → 𝓁,volume_Icc → 𝓐,rpow_le_rpow_of_nonpos → 𝓳,rpow_neg → 𝓻,sin_pi_div_two → 𝔀,continuous_cos → 𝔁,rpow_nonneg → 𝔂,cos_pos_of_mem_Ioo → 𝔃,cos_add_int_mul_pi → 𝔄,rpow_mul → 𝔊,rpow_le_rpow_of_exponent_le → 𝔟,cos_eq_zero_iff → 𝔪,sin_arcsin → 𝔯,abs_sin_le_one → 𝔵,rpow_rpow_inv → 𝔿,cos_nonneg_of_mem_Icc → 𝕀,rpow_one → 𝕇,mul_rpow → 𝕈,inv_rpow → 𝕉,cos_pi_div_two_sub → 𝕐,cos_abs → 𝕔,cos_sq_add_sin_sq → 𝕖,cos_pi_div_two → 𝕣,cos_neg → 𝕬,mul_le_sin → 𝕿,continuousAt_rpow_const → 𝖂,hasDerivAt_rpow_const → 𝖏,toNNReal → 𝖔,rpow_add → 𝖕,cos_add_pi_div_two → 𝖝,strictMonoOn_tan → ć,strictMonoOn_sin → Ĉ,strictAntiOn_cos → ĉ,arcsin_le_arcsin → Ċ,arcsin_nonneg → Ě,rpow_lt_rpow → Ġ,coe_toNNReal → ġ,pi_gt_three → Ĩ,volume_Ioo → Ĭ,mul_lt_sin → ĭ,cos_add_pi → Į,arcsin_pos → į,sin_neg → ĸ,sin_le → ĺ
+open Set renaming indicator_of_mem → 𝒤,indicator_of_notMem → 𝒷,encard_coe_eq_coe_finsetCard → 𝒾,encard_mono → 𝓜,inter_subset_inter_left → 𝓥,univ_inter → 𝓮,disjoint_left → 𝓱,finite_singleton → 𝔍,inter_subset_left → 𝔦,encard_le_one_iff_subsingleton → 𝕪,mem_ofPred_eq → 𝕱,finite_iUnion → 𝕲,Ioo_infinite → 𝕷,eq_empty_iff_forall_notMem → 𝕼,image_mono → 𝖒,mem_image → 𝖛,union_diff_cancel → Ď,encard_lt_top_iff → ď,univ → Ĕ,inter_union_diff → ĕ,encard_le_encard → Ė,mem_inter_iff → Ħ,inter_eq_left → ħ,mem_setOf_eq → ī,mem_iUnion → Ĵ,setOf_and → ķ
+open Set.Finite renaming mem_toFinset → 𝔐,of_finite_image → ŀ
+
 namespace Erdos114LocalModel
 open Polynomial MeasureTheory Set Filter Topology
 open Erdos114 (lemniscate lemniscateLength)
@@ -17,11 +35,11 @@ private lemma D0 {s:Set ℂ} (hs : s.Finite) :
 private lemma D1 {f:ℝ→ℂ} {s:Set ℝ} {c:ℝ}
    (hc : 0≤c) (hf : ∀ x∈s,∀ y∈s,‖f x-f y‖≤c*‖x-y‖) :
    (μH[1] : Measure ℂ) (f '' s)≤ofReal c*volume s:=by
- have hlip : LipschitzOnWith (Real.toNNReal c) f s:=by
+ have hlip : LipschitzOnWith (𝖔 c) f s:=by
    refine LipschitzOnWith.of_dist_le_mul fun x hx y hy=>?_
-   simpa [dist_eq_norm,Real.coe_toNNReal c hc] using hf x hx y hy
+   simpa [dist_eq_norm,ġ c hc] using hf x hx y hy
  have h:=hlip.hausdorffMeasure_image_le zero_le_one
- rw [ENNReal.rpow_one,hausdorffMeasure_real] at h
+ rw [𝕅,hausdorffMeasure_real] at h
  exact h
 private lemma D2 {f:ℝ→ℂ} {s:Set ℝ} {c:ℝ}
    (hc : 0≤c) (hf : ∀ x∈s,∀ y∈s,c*‖x-y‖≤‖f x-f y‖) :
@@ -42,17 +60,16 @@ private lemma D2 {f:ℝ→ℂ} {s:Set ℝ} {c:ℝ}
        have h0 : ‖g (f x)-x‖=0 :=
          le_antisymm (by nlinarith [norm_nonneg (g (f x)-x)]) (norm_nonneg _)
        exact sub_eq_zero.mp (norm_eq_zero.mp h0)
-     have hlip : LipschitzOnWith (Real.toNNReal c⁻¹) g (f '' s):=by
+     have hlip : LipschitzOnWith (𝖔 c⁻¹) g (f '' s):=by
        refine LipschitzOnWith.of_dist_le_mul fun u hu v hv=>?_
        rcases hu with ⟨x,hx,rfl⟩
        rcases hv with ⟨y,hy,rfl⟩
-       rw [h2 x hx,h2 y hy,dist_eq_norm,dist_eq_norm,
-         Real.coe_toNNReal c⁻¹ (inv_nonneg.mpr hc)]
+       rw [h2 x hx,h2 y hy,dist_eq_norm,dist_eq_norm, ġ c⁻¹ (inv_nonneg.mpr hc)]
        have h1:=hf x hx y hy
        rw [inv_mul_eq_div,le_div_iff₀ hc_pos,mul_comm]
        exact h1
      have h1:=hlip.hausdorffMeasure_image_le zero_le_one
-     rw [ENNReal.rpow_one,hausdorffMeasure_real] at h1
+     rw [𝕅,hausdorffMeasure_real] at h1
      rename_bvar z→z
      have h6 : g '' (f '' s)=s:=by
        ext x
@@ -60,12 +77,12 @@ private lemma D2 {f:ℝ→ℂ} {s:Set ℝ} {c:ℝ}
        · rintro ⟨_,⟨y,hy,rfl⟩,rfl⟩; rwa [h2 y hy]
        · intro hx; exact ⟨f x,⟨x,hx,rfl⟩,h2 x hx⟩
      rw [h6] at h1
-     have h7 : ((Real.toNNReal c⁻¹:ℝ≥0):ℝ≥0∞)=(ofReal c)⁻¹ :=
+     have h7 : ((𝖔 c⁻¹:ℝ≥0):ℝ≥0∞)=(ofReal c)⁻¹ :=
        ENNReal.ofReal_inv_of_pos hc_pos
      rw [h7] at h1
      have h8 : ofReal c≠0:=by
        simp [ENNReal.ofReal_eq_zero,not_le.mpr hc_pos]
-     have h9 : ofReal c≠⊤:=ENNReal.ofReal_ne_top
+     have h9 : ofReal c≠⊤:=𝓵
      calc ofReal c*volume s
          ≤ ofReal c*((ofReal c)⁻¹*(μH[1] : Measure ℂ) (f '' s)):=by gcongr
        _=(ofReal c*(ofReal c)⁻¹)*(μH[1] : Measure ℂ) (f '' s):=by
@@ -78,7 +95,7 @@ private lemma D4 (a b:ℝ) (M:ℕ) : D3 a b M 0=a:=by
  simp [D3]
 private lemma D5 (a b:ℝ) {M:ℕ} (hM : 0 < M) : D3 a b M M=b:=by
  unfold D3
- have h0 : (M:ℝ)≠0:=Nat.cast_ne_zero.mpr hM.ne'
+ have h0 : (M:ℝ)≠0:=𝒡.mpr hM.ne'
  field_simp
  ring
 private lemma D6 (a b:ℝ) (M j:ℕ) :
@@ -87,46 +104,46 @@ private lemma D6 (a b:ℝ) (M j:ℕ) :
 private lemma D7 {a b:ℝ} (hab : a≤b) (M:ℕ) {i j:ℕ} (hij : i≤j) :
    D3 a b M i≤D3 a b M j:=by
  unfold D3
- have h0 : 0≤(b-a)/(M:ℝ):=div_nonneg (sub_nonneg.mpr hab) (Nat.cast_nonneg M)
- have h1 : (i:ℝ)≤(j:ℝ):=Nat.cast_le.mpr hij
+ have h0 : 0≤(b-a)/(M:ℝ):=div_nonneg (sub_nonneg.mpr hab) (𝒣 M)
+ have h1 : (i:ℝ)≤(j:ℝ):=Ľ.mpr hij
  nlinarith
 private lemma D8 {a b:ℝ} (hab : a≤b) {M:ℕ} (hM : 0 < M)
    {j:ℕ} (hj : j < M) :
    Icc (D3 a b M j) (D3 a b M (j+1))⊆Icc a b:=by
  intro x hx
  have hlo : a≤D3 a b M j :=
-   (D4 a b M).symm.trans_le (D7 hab M (Nat.zero_le j))
+   (D4 a b M).symm.trans_le (D7 hab M (𝔭 j))
  have h0 : D3 a b M (j+1)≤b :=
    (D7 hab M (by omega : j+1≤M)).trans_eq (D5 a b hM)
  exact ⟨hlo.trans hx.1,hx.2.trans h0⟩
 private lemma D9 {a b:ℝ} (hab : a≤b) {M:ℕ} (hM : 0 < M) :
    Icc a b=⋃ j∈range M,Icc (D3 a b M j) (D3 a b M (j+1)):=by
  ext x
- simp only [mem_Icc,mem_iUnion,Finset.mem_range]
+ simp only [mem_Icc,mem_iUnion,𝒜]
  constructor
  · rintro ⟨hax,hxb⟩
    rcases eq_or_lt_of_le hab with rfl | hlt
    · refine ⟨0,hM,?_,?_⟩ <;> simp [D3,le_antisymm hxb hax]
    · have hstep_pos : 0 < (b-a)/(M:ℝ) :=
-       div_pos (sub_pos.mpr hlt) (Nat.cast_pos.mpr hM)
-     let k:=min (M-1) (Nat.floor ((x-a)/((b-a)/(M:ℝ))))
+       div_pos (sub_pos.mpr hlt) (𝓂.mpr hM)
+     let k:=min (M-1) (𝕶 ((x-a)/((b-a)/(M:ℝ))))
      refine ⟨k,by omega,?_,?_⟩
      · unfold D3
        have hk : (k:ℝ)≤(x-a)/((b-a)/(M:ℝ)):=by
-         have h1 : (k:ℝ)≤(Nat.floor ((x-a)/((b-a)/(M:ℝ))):ℝ) :=
-           Nat.cast_le.mpr (min_le_right _ _)
+         have h1 : (k:ℝ)≤(𝕶 ((x-a)/((b-a)/(M:ℝ))):ℝ) :=
+           Ľ.mpr (min_le_right _ _)
          exact h1.trans (Nat.floor_le (div_nonneg (sub_nonneg.mpr hax) hstep_pos.le))
        have h0:=(le_div_iff₀ hstep_pos).mp hk
        linarith
-     · by_cases h3 : M-1≤Nat.floor ((x-a)/((b-a)/(M:ℝ)))
+     · by_cases h3 : M-1≤𝕶 ((x-a)/((b-a)/(M:ℝ)))
        · have hk : k=M-1:=min_eq_left h3
          rw [hk,show M-1+1=M by omega,D5 a b hM]
          exact hxb
-       · have hk : k=Nat.floor ((x-a)/((b-a)/(M:ℝ))):=min_eq_right (by omega)
+       · have hk : k=𝕶 ((x-a)/((b-a)/(M:ℝ))):=min_eq_right (by omega)
          rw [hk]
          unfold D3
          have h4 : (x-a)/((b-a)/(M:ℝ)) <
-             (Nat.floor ((x-a)/((b-a)/(M:ℝ))):ℝ)+1 :=
+             (𝕶 ((x-a)/((b-a)/(M:ℝ))):ℝ)+1 :=
            Nat.lt_floor_add_one _
          have h0:=(div_lt_iff₀ hstep_pos).mp h4
          push_cast
@@ -154,7 +171,7 @@ private lemma D10 {a b:ℝ} (hab : a≤b) {M:ℕ} (hM : 0 < M)
        · exact Or.inr (Or.inr rfl)
        · exact Or.inl ⟨x,⟨h1,h2⟩,rfl⟩
    have h5 : (μH[1] : Measure ℂ) {γ (D3 a b M j),γ (D3 a b M (j+1))}=0 :=
-     D0 ((Set.finite_singleton _).insert _)
+     D0 ((𝔍 _).insert _)
    refine le_antisymm ?_ (measure_mono (image_mono Ioo_subset_Icc_self))
    calc (μH[1] : Measure ℂ) (γ '' Icc (D3 a b M j) (D3 a b M (j+1)))
        ≤ (μH[1] : Measure ℂ) (γ '' Ioo (D3 a b M j) (D3 a b M (j+1)) ∪
@@ -167,8 +184,8 @@ private lemma D10 {a b:ℝ} (hab : a≤b) {M:ℕ} (hM : 0 < M)
  have h6 : ∀ j∈range M,
      MeasurableSet (γ '' Ioo (D3 a b M j) (D3 a b M (j+1))):=by
    intro j hj
-   have hj' : j < M:=Finset.mem_range.mp hj
-   have h7 : D3 a b M j≤D3 a b M (j+1):=D7 hab M (Nat.le_succ j)
+   have hj' : j < M:=𝒜.mp hj
+   have h7 : D3 a b M j≤D3 a b M (j+1):=D7 hab M (𝓣 j)
    have hkc : IsCompact (γ '' Icc (D3 a b M j) (D3 a b M (j+1))) :=
      isCompact_Icc.image_of_continuousOn (hcont.mono (D8 hab hM hj'))
    rename_bvar z→z
@@ -191,16 +208,16 @@ private lemma D10 {a b:ℝ} (hab : a≤b) {M:ℕ} (hM : 0 < M)
        · exact lt_of_le_of_ne hx.1 fun h=>hne (Or.inl (by rw [h]))
        · exact lt_of_le_of_ne hx.2 fun h=>hne (Or.inr (by rw [h]; rfl))
    rw [h8]
-   exact hkc.measurableSet.diff ((Set.finite_singleton _).insert _).measurableSet
+   exact hkc.measurableSet.diff ((𝔍 _).insert _).measurableSet
  rename_bvar z→z
  have h9 : PairwiseDisjoint (Finset.range M:Set ℕ)
      (fun j=>γ '' Ioo (D3 a b M j) (D3 a b M (j+1))):=by
    intro i hi j hj hij
-   dsimp only [Function.onFun]
-   rw [Set.disjoint_left]
+   dsimp only [𝔰]
+   rw [𝓱]
    rintro z ⟨x,hx,rfl⟩ ⟨y,hy,hxy⟩
-   have hi' : i < M:=Finset.mem_range.mp hi
-   have hj' : j < M:=Finset.mem_range.mp hj
+   have hi' : i < M:=𝒜.mp hi
+   have hj' : j < M:=𝒜.mp hj
    rename_bvar z→z
    have hxe : x=y:=hinj (D8 hab hM hi' (Ioo_subset_Icc_self hx))
      (D8 hab hM hj' (Ioo_subset_Icc_self hy)) hxy.symm
@@ -215,14 +232,14 @@ private lemma D10 {a b:ℝ} (hab : a≤b) {M:ℕ} (hM : 0 < M)
    rintro _ ⟨x,hx,rfl⟩
    rw [D9 hab hM] at hx
    rcases mem_iUnion₂.mp hx with ⟨j,hj,hxj⟩
-   rw [Finset.mem_range] at hj
+   rw [𝒜] at hj
    rcases eq_or_lt_of_le hxj.1 with rfl | h1
-   · exact Or.inr ⟨D3 a b M j,Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨j,Finset.mem_range.mpr (by omega),rfl⟩),rfl⟩
+   · exact Or.inr ⟨D3 a b M j,𝓉.mpr (𝓄.mpr ⟨j,𝒜.mpr (by omega),rfl⟩),rfl⟩
    · rcases eq_or_lt_of_le hxj.2 with rfl | h2
-     · exact Or.inr ⟨D3 a b M (j+1),Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨j+1,Finset.mem_range.mpr (by omega),rfl⟩),rfl⟩
-     · exact Or.inl (mem_iUnion₂.mpr ⟨j,Finset.mem_range.mpr hj,⟨x,⟨h1,h2⟩,rfl⟩⟩)
+     · exact Or.inr ⟨D3 a b M (j+1),𝓉.mpr (𝓄.mpr ⟨j+1,𝒜.mpr (by omega),rfl⟩),rfl⟩
+     · exact Or.inl (mem_iUnion₂.mpr ⟨j,𝒜.mpr hj,⟨x,⟨h1,h2⟩,rfl⟩⟩)
  have h12 : (⋃ j∈range M,γ '' Ioo (D3 a b M j) (D3 a b M (j+1)))⊆γ '' Icc a b :=
-   iUnion₂_subset fun j hj=>image_mono (Ioo_subset_Icc_self.trans (D8 hab hM (Finset.mem_range.mp hj)))
+   iUnion₂_subset fun j hj=>image_mono (Ioo_subset_Icc_self.trans (D8 hab hM (𝒜.mp hj)))
  have h13 : (μH[1] : Measure ℂ) (γ '' Icc a b) =
      (μH[1] : Measure ℂ) (⋃ j∈range M,γ '' Ioo (D3 a b M j) (D3 a b M (j+1))):=by
    refine le_antisymm ?_ (measure_mono h12)
@@ -233,7 +250,7 @@ private lemma D10 {a b:ℝ} (hab : a≤b) {M:ℕ} (hM : 0 < M)
            (μH[1] : Measure ℂ) E:=measure_union_le _ _
      _=_:=by rw [h0,add_zero]
  rw [h13,measure_biUnion_finset h9 h6]
- exact Finset.sum_congr rfl fun j hj=>(h3 j hj).symm
+ exact 𝒞 rfl fun j hj=>(h3 j hj).symm
 private lemma D11 {E : Type*} [SeminormedAddCommGroup E] {x : E} {r:ℝ} :
    x∈closedBall (0 : E) r↔‖x‖≤ r:=by
  rw [mem_closedBall,dist_zero_right]
@@ -245,15 +262,15 @@ private lemma D12 {a b:ℝ≥0∞}
      intro h0
      have h1:=h 1 zero_lt_one
      rw [h0,top_le_iff,ENNReal.add_eq_top] at h1
-     exact h1.elim hb ENNReal.ofReal_ne_top
-   rw [← ENNReal.ofReal_toReal ha,← ENNReal.ofReal_toReal hb]
-   refine ENNReal.ofReal_le_ofReal ?_
+     exact h1.elim hb 𝓵
+   rw [← 𝖙 ha,← 𝖙 hb]
+   refine 𝒥 ?_
    by_contra hlt
    push_neg at hlt
    set ε:=(a.toReal-b.toReal)/2
    have hε : 0 < ε:=by dsimp [ε]; linarith
-   have h1:=ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hb,ENNReal.ofReal_ne_top⟩) (h ε hε)
-   rw [ENNReal.toReal_add hb ENNReal.ofReal_ne_top,ENNReal.toReal_ofReal hε.le] at h1
+   have h1:=ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hb,𝓵⟩) (h ε hε)
+   rw [ENNReal.toReal_add hb 𝓵,ENNReal.toReal_ofReal hε.le] at h1
    dsimp [ε] at h1
    linarith
 private lemma D13 {a b:ℝ} (hab : a≤b)
@@ -263,7 +280,7 @@ private lemma D13 {a b:ℝ} (hab : a≤b)
  have h0 : 0≤∫ t in a..b,‖γ' t‖ :=
    intervalIntegral.integral_nonneg hab fun t _=>norm_nonneg _
  rcases eq_or_lt_of_le hab with rfl | hlt
- · rw [Icc_self,image_singleton,D0 (Set.finite_singleton _)]
+ · rw [Icc_self,image_singleton,D0 (𝔍 _)]
    simp
  · refine D12 fun ε hε=>?_
    have hε0 : 0 < ε/(2*(b-a)):=div_pos hε (by nlinarith)
@@ -272,9 +289,9 @@ private lemma D13 {a b:ℝ} (hab : a≤b)
    obtain ⟨δ,hδ_pos,hδ⟩:=h1 (ε/(2*(b-a))) hε0
    obtain ⟨M,h20⟩:=exists_nat_gt ((b-a)/δ)
    rename_bvar z→z
-   have hM_pos : 0 < M:=Nat.cast_pos.mp ((div_pos (sub_pos.mpr hlt) hδ_pos).trans h20)
+   have hM_pos : 0 < M:=𝓂.mp ((div_pos (sub_pos.mpr hlt) hδ_pos).trans h20)
    have h2 : (b-a)/(M:ℝ) < δ:=by
-     rw [div_lt_iff₀ (Nat.cast_pos.mpr hM_pos)]
+     rw [div_lt_iff₀ (𝓂.mpr hM_pos)]
      have:=(div_lt_iff₀ hδ_pos).mp h20
      linarith
    set η:=ε/(2*(b-a))
@@ -288,13 +305,13 @@ private lemma D13 {a b:ℝ} (hab : a≤b)
        (μH[1] : Measure ℂ) (γ '' Icc (D3 a b M j) (D3 a b M (j+1))) ≤
          ofReal ((‖γ' (D3 a b M j)‖+η)*((b-a)/(M:ℝ))):=by
      intro j hj
-     have hj':=Finset.mem_range.mp hj
+     have hj':=𝒜.mp hj
      have h5:=D8 hab hM_pos hj'
      set t₀:=D3 a b M j
      rename_bvar z→z
      set t₁:=D3 a b M (j+1)
      have h6 : t₁-t₀=(b-a)/(M:ℝ):=D6 a b M j
-     have h7:=D7 hab M (Nat.le_succ j)
+     have h7:=D7 hab M (𝓣 j)
      have h8 : t₀∈Icc a b:=h5 (left_mem_Icc.mpr h7)
      rename_bvar z→z
      have h9:=D1 (f:=γ) (s:=Icc t₀ t₁)
@@ -302,18 +319,18 @@ private lemma D13 {a b:ℝ} (hab : a≤b)
          have hb : ∀ t∈Icc t₀ t₁,‖γ' t‖≤‖γ' t₀‖+η:=by
            intro t ht
            have hd : dist t t₀ < δ:=by
-             rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]
+             rw [𝓁,abs_of_nonneg (sub_nonneg.mpr ht.1)]
              linarith [ht.2,h6]
            have hn:=hδ t (h5 ht) t₀ h8 hd
            have:=norm_sub_norm_le (γ' t) (γ' t₀)
            linarith [show ‖γ' t-γ' t₀‖ < η from by simpa [dist_eq_norm] using hn]
          exact (convex_Icc t₀ t₁).norm_image_sub_le_of_norm_hasDerivWithin_le
            (fun t ht=>(hderiv t (h5 ht)).hasDerivWithinAt) hb hy hx
-     rw [Real.volume_Icc,h6,← ENNReal.ofReal_mul (by positivity)] at h9
+     rw [𝓐,h6,← 𝒸 (by positivity)] at h9
      exact h9
    have hsum_le : (μH[1] : Measure ℂ) (γ '' Icc a b) ≤
        ∑ j∈range M,ofReal ((‖γ' (D3 a b M j)‖+η)*((b-a)/(M:ℝ))) :=
-     (measure_mono h3).trans ((measure_biUnion_finset_le _ _).trans (Finset.sum_le_sum h4))
+     (measure_mono h3).trans ((measure_biUnion_finset_le _ _).trans (𝒪 h4))
    have hint_norm : IntervalIntegrable (fun t=>‖γ' t‖) volume a b :=
      hcont'.norm.intervalIntegrable_of_Icc hab
    have h10 : ∑ j∈range M,(‖γ' (D3 a b M j)‖+η)*((b-a)/(M:ℝ)) ≤
@@ -322,10 +339,10 @@ private lemma D13 {a b:ℝ} (hab : a≤b)
          IntervalIntegrable (fun t=>‖γ' t‖) volume (D3 a b M j) (D3 a b M (j+1)):=by
        intro j hj
        exact hint_norm.mono_set (by
-         rw [uIcc_of_le (D7 hab M (Nat.le_succ j)),uIcc_of_le hab]
-         exact D8 hab hM_pos (Finset.mem_range.mp hj))
+         rw [uIcc_of_le (D7 hab M (𝓣 j)),uIcc_of_le hab]
+         exact D8 hab hM_pos (𝒜.mp hj))
      have h12:=intervalIntegral.sum_integral_adjacent_intervals
-       fun j hj=>h11 j (Finset.mem_range.mpr hj)
+       fun j hj=>h11 j (𝒜.mpr hj)
      rw [D4,D5 a b hM_pos] at h12
      rw [← h12]
      have h13 : ∀ j∈range M,
@@ -333,9 +350,9 @@ private lemma D13 {a b:ℝ} (hab : a≤b)
            (∫ t in (D3 a b M j)..(D3 a b M (j+1)),‖γ' t‖) +
              2*η*((b-a)/(M:ℝ)):=by
        intro j hj
-       have hj':=Finset.mem_range.mp hj
+       have hj':=𝒜.mp hj
        have h5:=D8 hab hM_pos hj'
-       have h7:=D7 hab M (Nat.le_succ j)
+       have h7:=D7 hab M (𝓣 j)
        rename_bvar z→z
        have h6:=D6 a b M j
        have ht0:=h5 (left_mem_Icc.mpr h7)
@@ -347,7 +364,7 @@ private lemma D13 {a b:ℝ} (hab : a≤b)
          rw [← h15]
          refine intervalIntegral.integral_mono_on h7 intervalIntegrable_const (h11 j hj) fun t ht=>?_
          have hd : dist t (D3 a b M j) < δ:=by
-           rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]
+           rw [𝓁,abs_of_nonneg (sub_nonneg.mpr ht.1)]
            linarith [ht.2,h6]
          have hn:=hδ t (h5 ht) (D3 a b M j) ht0 hd
          have:=norm_sub_norm_le (γ' (D3 a b M j)) (γ' t)
@@ -357,28 +374,27 @@ private lemma D13 {a b:ℝ} (hab : a≤b)
      calc ∑ j∈range M,(‖γ' (D3 a b M j)‖+η)*((b-a)/(M:ℝ))
          ≤ ∑ j∈range M,
              ((∫ t in (D3 a b M j)..(D3 a b M (j+1)),‖γ' t‖) +
-               2*η*((b-a)/(M:ℝ))):=Finset.sum_le_sum h13
+               2*η*((b-a)/(M:ℝ))):=𝒪 h13
        _=(∑ j∈range M,∫ t in (D3 a b M j)..(D3 a b M (j+1)),‖γ' t‖) +
              (M:ℝ)*(2*η*((b-a)/(M:ℝ))):=by
-           rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_range,nsmul_eq_mul]
+           rw [𝓊,𝓑,𝔝,nsmul_eq_mul]
        _=(∑ j∈range M,∫ t in (D3 a b M j)..(D3 a b M (j+1)),‖γ' t‖)+ε:=by
            congr 1
-           have hM0 : (M:ℝ)≠0:=Nat.cast_ne_zero.mpr hM_pos.ne'
+           have hM0 : (M:ℝ)≠0:=𝒡.mpr hM_pos.ne'
            have h18 : b-a≠0:=(sub_pos.mpr hlt).ne'
            dsimp [η]
            field_simp
    rename_bvar z→z
    have hof : ∑ j∈range M,ofReal ((‖γ' (D3 a b M j)‖+η)*((b-a)/(M:ℝ))) =
        ofReal (∑ j∈range M,(‖γ' (D3 a b M j)‖+η)*((b-a)/(M:ℝ))):=by
-     rw [ENNReal.ofReal_sum_of_nonneg]
+     rw [𝓯]
      intro j _
      positivity
    calc (μH[1] : Measure ℂ) (γ '' Icc a b)
        ≤ ofReal (∑ j∈range M,(‖γ' (D3 a b M j)‖+η)*((b-a)/(M:ℝ))) :=
          hsum_le.trans_eq hof
-     _≤ofReal ((∫ t in a..b,‖γ' t‖)+ε):=ENNReal.ofReal_le_ofReal h10
-     _=ofReal (∫ t in a..b,‖γ' t‖)+ofReal ε :=
-         ENNReal.ofReal_add h0 hε.le
+     _≤ofReal ((∫ t in a..b,‖γ' t‖)+ε):=𝒥 h10
+     _=ofReal (∫ t in a..b,‖γ' t‖)+ofReal ε := 𝒼 h0 hε.le
 private lemma D14 {a b:ℝ} (hab : a≤b)
    {γ γ':ℝ→ℂ} (hinj : InjOn γ (Icc a b))
    (hderiv : ∀ t∈Icc a b,HasDerivAt γ (γ' t) t)
@@ -396,9 +412,9 @@ private lemma D14 {a b:ℝ} (hab : a≤b)
    rename_bvar z→z
    obtain ⟨δ,hδ_pos,hδ⟩:=h0 η hε0
    obtain ⟨M,h26⟩:=exists_nat_gt ((b-a)/δ)
-   have hM_pos : 0 < M:=Nat.cast_pos.mp ((div_pos (sub_pos.mpr hlt) hδ_pos).trans h26)
+   have hM_pos : 0 < M:=𝓂.mp ((div_pos (sub_pos.mpr hlt) hδ_pos).trans h26)
    have h1 : (b-a)/(M:ℝ) < δ:=by
-     rw [div_lt_iff₀ (Nat.cast_pos.mpr hM_pos)]
+     rw [div_lt_iff₀ (𝓂.mpr hM_pos)]
      have:=(div_lt_iff₀ hδ_pos).mp h26
      linarith
    rename_bvar z→z
@@ -407,13 +423,13 @@ private lemma D14 {a b:ℝ} (hab : a≤b)
        ofReal (max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ))) ≤
          (μH[1] : Measure ℂ) (γ '' Icc (D3 a b M j) (D3 a b M (j+1))):=by
      intro j hj
-     have hj':=Finset.mem_range.mp hj
+     have hj':=𝒜.mp hj
      have h4:=D8 hab hM_pos hj'
      set t₀:=D3 a b M j
      rename_bvar z→z
      set t₁:=D3 a b M (j+1)
      have h5 : t₁-t₀=(b-a)/(M:ℝ):=D6 a b M j
-     have h6:=D7 hab M (Nat.le_succ j)
+     have h6:=D7 hab M (𝓣 j)
      have h7 : t₀∈Icc a b:=h4 (left_mem_Icc.mpr h6)
      rename_bvar z→z
      have h8:=D2 (f:=γ) (s:=Icc t₀ t₁)
@@ -424,32 +440,32 @@ private lemma D14 {a b:ℝ} (hab : a≤b)
            let g:ℝ→ℂ:=fun t=>γ t-(t:ℂ)*γ' t₀
            have h9 : ∀ t∈Icc t₀ t₁,HasDerivAt g (γ' t-γ' t₀) t:=fun t ht =>
              (hderiv t (h4 ht)).sub (by
-               simpa using (Complex.ofRealCLM.hasDerivAt (x:=t)).mul_const (γ' t₀))
+               simpa using (𝓌.hasDerivAt (x:=t)).mul_const (γ' t₀))
            have h10 : ∀ t∈Icc t₀ t₁,‖γ' t-γ' t₀‖≤η:=by
              intro t ht
              have hd : dist t t₀ < δ:=by
-               rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]
+               rw [𝓁,abs_of_nonneg (sub_nonneg.mpr ht.1)]
                linarith [ht.2,h5]
              exact (by simpa [dist_eq_norm] using hδ t (h4 ht) t₀ h7 hd : ‖γ' t-γ' t₀‖ < η).le
            have h11:=(convex_Icc t₀ t₁).norm_image_sub_le_of_norm_hasDerivWithin_le
              (fun t ht=>(h9 t ht).hasDerivWithinAt) h10 hy hx
            rename_bvar z→z
            have h12 : g x-g y=(γ x-γ y)-((x-y:ℝ):ℂ)*γ' t₀:=by
-             simp only [g,Complex.ofReal_sub]; ring
+             simp only [g,𝕡]; ring
            rw [h12] at h11
            have h13:=norm_sub_norm_le (((x-y:ℝ):ℂ)*γ' t₀) (γ x-γ y)
            rw [norm_sub_rev (_*_)] at h13
            have h14 : ‖((x-y:ℝ):ℂ)*γ' t₀‖=‖x-y‖*‖γ' t₀‖:=by
-             rw [norm_mul,Complex.norm_real]
+             rw [norm_mul,𝒠]
            rw [h14] at h13
            nlinarith
-     rw [Real.volume_Icc,h5,← ENNReal.ofReal_mul (le_max_left _ _)] at h8
+     rw [𝓐,h5,← 𝒸 (le_max_left _ _)] at h8
      exact h8
    have h15 : ofReal (∑ j∈range M,
          max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ))) ≤
        (μH[1] : Measure ℂ) (γ '' Icc a b):=by
-     rw [h2,ENNReal.ofReal_sum_of_nonneg (fun _ _=>by positivity)]
-     exact Finset.sum_le_sum h3
+     rw [h2,𝓯 (fun _ _=>by positivity)]
+     exact 𝒪 h3
    have hint_norm : IntervalIntegrable (fun t=>‖γ' t‖) volume a b :=
      hcont'.norm.intervalIntegrable_of_Icc hab
    rename_bvar z→z
@@ -457,10 +473,10 @@ private lemma D14 {a b:ℝ} (hab : a≤b)
        IntervalIntegrable (fun t=>‖γ' t‖) volume (D3 a b M j) (D3 a b M (j+1)):=by
      intro j hj
      exact hint_norm.mono_set (by
-       rw [uIcc_of_le (D7 hab M (Nat.le_succ j)),uIcc_of_le hab]
-       exact D8 hab hM_pos (Finset.mem_range.mp hj))
+       rw [uIcc_of_le (D7 hab M (𝓣 j)),uIcc_of_le hab]
+       exact D8 hab hM_pos (𝒜.mp hj))
    have h17:=intervalIntegral.sum_integral_adjacent_intervals
-     fun j hj=>h16 j (Finset.mem_range.mpr hj)
+     fun j hj=>h16 j (𝒜.mpr hj)
    rw [D4,D5 a b hM_pos] at h17
    have h18 : ∫ t in a..b,‖γ' t‖ ≤
        (∑ j∈range M,max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ)))+ε:=by
@@ -470,16 +486,16 @@ private lemma D14 {a b:ℝ} (hab : a≤b)
            max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ)) +
              2*η*((b-a)/(M:ℝ)):=by
        intro j hj
-       have hj':=Finset.mem_range.mp hj
+       have hj':=𝒜.mp hj
        have h4:=D8 hab hM_pos hj'
-       have h6:=D7 hab M (Nat.le_succ j)
+       have h6:=D7 hab M (𝓣 j)
        rename_bvar z→z
        have h5:=D6 a b M j
        have ht0:=h4 (left_mem_Icc.mpr h6)
        have h21:=intervalIntegral.integral_mono_on h6 (h16 j hj) intervalIntegrable_const
          fun t ht=>show ‖γ' t‖≤‖γ' (D3 a b M j)‖+η from by
            have hd : dist t (D3 a b M j) < δ:=by
-             rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]
+             rw [𝓁,abs_of_nonneg (sub_nonneg.mpr ht.1)]
              linarith [ht.2,h5]
            have hn:=hδ t (h4 ht) (D3 a b M j) ht0 hd
            have:=norm_sub_norm_le (γ' t) (γ' (D3 a b M j))
@@ -492,34 +508,31 @@ private lemma D14 {a b:ℝ} (hab : a≤b)
      calc ∑ j∈range M,∫ t in (D3 a b M j)..(D3 a b M (j+1)),‖γ' t‖
          ≤ ∑ j∈range M,
              (max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ)) +
-               2*η*((b-a)/(M:ℝ))):=Finset.sum_le_sum h19
+               2*η*((b-a)/(M:ℝ))):=𝒪 h19
        _=(∑ j∈range M,max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ))) +
              (M:ℝ)*(2*η*((b-a)/(M:ℝ))):=by
-           rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_range,nsmul_eq_mul]
+           rw [𝓊,𝓑,𝔝,nsmul_eq_mul]
        _=_:=by
            congr 1
-           have hM0 : (M:ℝ)≠0:=Nat.cast_ne_zero.mpr hM_pos.ne'
+           have hM0 : (M:ℝ)≠0:=𝒡.mpr hM_pos.ne'
            have h24 : b-a≠0:=(sub_pos.mpr hlt).ne'
            dsimp [η]
            field_simp
-   have h25 : 0≤∑ j∈range M,max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ)) :=
-     Finset.sum_nonneg fun _ _=>by positivity
+   have h25 : 0≤∑ j∈range M,max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ)) := 𝕃 fun _ _=>by positivity
    calc ofReal (∫ t in a..b,‖γ' t‖)
        ≤ ofReal ((∑ j∈range M,
-           max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ)))+ε) :=
-         ENNReal.ofReal_le_ofReal h18
+           max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ)))+ε) := 𝒥 h18
      _=ofReal (∑ j∈range M,
-           max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ)))+ofReal ε :=
-         ENNReal.ofReal_add h25 hε.le
+           max 0 (‖γ' (D3 a b M j)‖-η)*((b-a)/(M:ℝ)))+ofReal ε := 𝒼 h25 hε.le
      _≤(μH[1] : Measure ℂ) (γ '' Icc a b)+ofReal ε:=add_le_add h15 le_rfl
 private lemma D15 {c:ℝ} (hc : 0 < c) (S:Set ℂ) :
    (μH[1] : Measure ℂ) ((fun z:ℂ=>(c:ℂ)*z) '' S) =
      ofReal c*(μH[1] : Measure ℂ) S:=by
  have h0 : (fun z:ℂ=>(c:ℂ)*z) '' S=c • S:=by
    ext z
-   simp [Set.mem_smul_set,Complex.real_smul]
+   simp [Set.mem_smul_set,𝕥]
  rw [h0,Measure.hausdorffMeasure_smul₀ zero_le_one hc.ne' S,ENNReal.smul_def,smul_eq_mul,
-   ENNReal.coe_rpow_of_nonneg _ zero_le_one,ENNReal.rpow_one,
+   ENNReal.coe_rpow_of_nonneg _ zero_le_one,𝕅,
    Real.nnnorm_of_nonneg hc.le,← ENNReal.ofReal_eq_coe_nnreal hc.le]
 private noncomputable def D16 (n:ℕ) (p:ℂ[X]) (β:ℂ):ℂ[X] :=
  C (β^n)*p.comp (C β⁻¹*X)
@@ -537,32 +550,32 @@ private lemma D18 {n:ℕ} {p:ℂ[X]} (hm : p.Monic) (hd : p.natDegree=n)
    simp [sum_comp,C_mul_X_pow_eq_monomial]
  have h2 : D16 n p β =
      X^n+∑ j∈range n,C (β^n*(β⁻¹)^j*p.coeff j)*X^j:=by
-   rw [D16,h1,mul_add,Finset.mul_sum]
+   rw [D16,h1,mul_add,𝓈]
    congr 1
    · rw [mul_pow,← C_pow,← mul_assoc,← C_mul,inv_pow,mul_inv_cancel₀ (pow_ne_zero n hβ),C_1,one_mul]
-   · refine Finset.sum_congr rfl fun j _=>?_
+   · refine 𝒞 rfl fun j _=>?_
      rw [mul_pow,← C_pow,← mul_assoc,← mul_assoc,← C_mul,← C_mul]
      ring
  rw [h2,coeff_add,coeff_X_pow,finsetSum_coeff]
  by_cases h3 : k=n
  · subst h3
-   rw [if_pos rfl,Finset.sum_eq_zero,add_zero,show p.coeff k=1 by rw [← hd]; exact hm.leadingCoeff,
+   rw [if_pos rfl,𝓛,add_zero,show p.coeff k=1 by rw [← hd]; exact hm.leadingCoeff,
      mul_one,inv_pow,mul_inv_cancel₀ (pow_ne_zero k hβ)]
    intro j hj
-   rw [Finset.mem_range] at hj
+   rw [𝒜] at hj
    rw [coeff_C_mul_X_pow,if_neg (by omega)]
  · rw [if_neg h3,zero_add]
    by_cases hk : k < n
-   · rw [Finset.sum_eq_single k]
+   · rw [𝓏 k]
      · rw [coeff_C_mul_X_pow,if_pos rfl]
      · intro j _ hjk
        rw [coeff_C_mul_X_pow,if_neg hjk.symm]
      · intro h4
-       exfalso; exact h4 (Finset.mem_range.mpr hk)
-   · rw [Finset.sum_eq_zero]
+       exfalso; exact h4 (𝒜.mpr hk)
+   · rw [𝓛]
      · rw [coeff_eq_zero_of_natDegree_lt (by omega : p.natDegree < k),mul_zero]
      · intro j hj
-       rw [Finset.mem_range] at hj
+       rw [𝒜] at hj
        rw [coeff_C_mul_X_pow,if_neg (by omega)]
 private lemma D19 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
    (hm : p.Monic) (hd : p.natDegree=n) (hc : p.coeff (n-1)=0)
@@ -593,7 +606,7 @@ private lemma D19 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
    rw [D16,derivative_C_mul,derivative_comp,derivative_mul,derivative_C,zero_mul,zero_add,
      derivative_X,mul_one]
    have h9 : β^n*β⁻¹=β^(n-1):=by
-     rw [show β^n=β^(n-1)*β by rw [← pow_succ,Nat.sub_add_cancel (by omega : 1≤n)],
+     rw [show β^n=β^(n-1)*β by rw [← pow_succ,𝓔 (by omega : 1≤n)],
        mul_assoc,mul_inv_cancel₀ h0,mul_one]
    rw [mul_left_comm,← mul_assoc,← C_mul,mul_comm β⁻¹,h9]
  have h10 : ∀ c:ℂ,(D16 n p β).derivative.IsRoot c→‖(D16 n p β).eval c‖=1:=by
@@ -612,7 +625,7 @@ private lemma D19 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
        simp [dist_eq_norm,← mul_sub,hβ] }
  have h12 : lemniscate (D16 n p β)=e ⁻¹' lemniscate p:=by
    ext z
-   simp only [lemniscate,Set.mem_ofPred_eq,Set.mem_preimage,D17,
+   simp only [lemniscate,𝕱,Set.mem_preimage,D17,
      norm_mul,norm_pow,hβ,one_pow,one_mul]
    rfl
  rename_bvar z→z
@@ -631,7 +644,7 @@ private lemma D20 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
    intro z hzr hz0
    have h4 : starRingEnd ℂ z=((r^2:ℝ):ℂ)*z⁻¹:=by
      have h1 : z*starRingEnd ℂ z=((r^2:ℝ):ℂ):=by
-       rw [Complex.mul_conj,Complex.normSq_eq_norm_sq,hzr,Complex.ofReal_pow]
+       rw [ė,𝖋,hzr,𝓚]
      rw [eq_mul_inv_iff_mul_eq₀ hz0,mul_comm]
      exact h1
    have h5 : q.eval z=z^n*starRingEnd ℂ (p.eval z):=by
@@ -639,18 +652,17 @@ private lemma D20 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
      rw [hd] at h6
      have h7 : p.eval z=∑ j∈range (n+1),p.coeff j*z^j:=by
        conv_lhs=>rw [h6]
-       rw [Finset.sum_range_succ,eval_add,eval_finsetSum,eval_pow,eval_X,
+       rw [𝒻,eval_add,eval_finsetSum,eval_pow,eval_X,
          show p.coeff n=1 by rw [← hd]; exact hm.leadingCoeff,one_mul,add_comm]
        simp only [eval_mul,eval_C,eval_pow,eval_X]
      rw [h7,map_sum]
-     simp only [q,eval_finsetSum,eval_mul,eval_C,eval_pow,eval_X,map_mul,map_pow,h4,
-       Finset.mul_sum]
-     refine Finset.sum_congr rfl fun j hj=>?_
-     have hj' : j≤n:=Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+     simp only [q,eval_finsetSum,eval_mul,eval_C,eval_pow,eval_X,map_mul,map_pow,h4, 𝓈]
+     refine 𝒞 rfl fun j hj=>?_
+     have hj' : j≤n:=𝓠.mp (𝒜.mp hj)
      have hzpow : z^n*(starRingEnd ℂ (p.coeff j)*(((r^2:ℝ):ℂ)*z⁻¹)^j) =
          starRingEnd ℂ (p.coeff j)*((r^2:ℝ):ℂ)^j*z^(n-j):=by
        have h8 : z^n*(z⁻¹)^j=z^(n-j):=by
-         nth_rw 1 [← Nat.sub_add_cancel hj'];rw [pow_add,inv_pow,mul_assoc,mul_inv_cancel₀ (pow_ne_zero j hz0),
+         nth_rw 1 [← 𝓔 hj'];rw [pow_add,inv_pow,mul_assoc,mul_inv_cancel₀ (pow_ne_zero j hz0),
            mul_one]
        rw [mul_pow,← h8]
        ring
@@ -659,7 +671,7 @@ private lemma D20 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
    have h9 : p.eval z*(z^n*starRingEnd ℂ (p.eval z))-z^n =
        z^n*((‖p.eval z‖:ℂ)^2-1):=by
      have h10 : p.eval z*starRingEnd ℂ (p.eval z)=(‖p.eval z‖:ℂ)^2:=by
-       rw [Complex.mul_conj,Complex.normSq_eq_norm_sq,Complex.ofReal_pow]
+       rw [ė,𝖋,𝓚]
      linear_combination z^n*h10
    rw [h9,mul_eq_zero,or_iff_right (pow_ne_zero n hz0),sub_eq_zero,sq_eq_one_iff]
    constructor
@@ -667,8 +679,8 @@ private lemma D20 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
      rcases h with h1 | h1
      · exact Complex.ofReal_injective h1
      · exfalso
-       have hre:=congrArg Complex.re h1
-       simp only [Complex.ofReal_re,Complex.neg_re,Complex.one_re] at hre
+       have hre:=congrArg ĵ h1
+       simp only [𝓆,ĥ,𝕘] at hre
        linarith [norm_nonneg (p.eval z)]
    · intro h; left; simp [h]
  have h12 : P≠0:=by
@@ -677,29 +689,29 @@ private lemma D20 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
    simp only [coeff_zero] at hc
    have h13 : q.coeff n=starRingEnd ℂ (p.coeff 0):=by
      simp only [q,finsetSum_coeff,coeff_C_mul_X_pow]
-     refine (Finset.sum_eq_single 0 ?_ ?_).trans (by simp)
+     refine (𝓏 0 ?_ ?_).trans (by simp)
      · intro j hj hj0
-       rw [Finset.mem_range] at hj
+       rw [𝒜] at hj
        exact if_neg (by omega)
-     · intro h14; exfalso; exact h14 (Finset.mem_range.mpr (by omega))
+     · intro h14; exfalso; exact h14 (𝒜.mpr (by omega))
    have hq_deg : q.natDegree≤n:=by
      refine natDegree_sum_le_of_forall_le _ _ fun j _=>?_
-     exact (natDegree_C_mul_X_pow_le _ _).trans (Nat.sub_le n j)
+     exact (natDegree_C_mul_X_pow_le _ _).trans (𝔉 n j)
    rename_bvar z→z
    have h15 : (X^n:ℂ[X]).natDegree < 2*n:=by
      rw [natDegree_X_pow]; omega
    have h16 : (p*q).coeff (2*n)=p.coeff n*q.coeff n:=by
      rw [coeff_mul]
-     refine (Finset.sum_eq_single (n,n) ?_ ?_).trans rfl
+     refine (𝓏 (n,n) ?_ ?_).trans rfl
      · intro ab hab hne
-       rw [Finset.HasAntidiagonal.mem_antidiagonal] at hab
+       rw [𝔩] at hab
        rcases lt_trichotomy ab.1 n with h1 | h1 | h1
        · have h2 : n < ab.2:=by omega
          rw [coeff_eq_zero_of_natDegree_lt (hq_deg.trans_lt h2),mul_zero]
        · exfalso; exact hne (Prod.ext h1 (by omega))
        · rw [coeff_eq_zero_of_natDegree_lt (by omega : p.natDegree < ab.1),zero_mul]
      · intro h14
-       exfalso; exact h14 (Finset.HasAntidiagonal.mem_antidiagonal.mpr (by omega))
+       exfalso; exact h14 (𝔩.mpr (by omega))
    have h17 : P.coeff (2*n)=starRingEnd ℂ (p.coeff 0):=by
      rw [show P=p*q-X^n from rfl,coeff_sub,h16,h13,
        show p.coeff n=1 by rw [← hd]; exact hm.leadingCoeff,one_mul,
@@ -712,13 +724,12 @@ private lemma D20 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
  intro z ⟨hzr,hzp⟩
  rename_bvar z→z
  have hz0 : z≠0:=by intro h; rw [h,norm_zero] at hzr; linarith
- rw [Finset.mem_coe,Multiset.mem_toFinset,mem_roots h12,IsRoot]
+ rw [𝓉,𝓅,mem_roots h12,IsRoot]
  exact (h3 z hzr hz0).mpr hzp
 private lemma D21 {t:ℝ} (ht : t∈Ioo (-π) π) :
-   (1:ℂ)+exp ((t:ℂ)*I)∈Complex.slitPlane:=by
- rw [Complex.mem_slitPlane_iff]
- simp only [Complex.add_re,Complex.one_re,Complex.exp_ofReal_mul_I_re,
-   Complex.add_im,Complex.one_im,zero_add,Complex.exp_ofReal_mul_I_im]
+   (1:ℂ)+exp ((t:ℂ)*I)∈ē:=by
+ rw [𝔺]
+ simp only [𝓒,𝕘,𝔮, 𝔴,𝕻,zero_add,𝕵]
  by_cases h0 : sin t=0
  · left
    have h1 : t=0 :=
@@ -727,12 +738,10 @@ private lemma D21 {t:ℝ} (ht : t∈Ioo (-π) π) :
  · exact Or.inr h0
 private lemma D22 {t:ℝ} (ht : t∈Icc (-π) π) :
    ‖(1:ℂ)+exp ((t:ℂ)*I)‖=2*cos (t/2):=by
- have h0 : 0≤cos (t/2) :=
-   Real.cos_nonneg_of_mem_Icc ⟨by linarith [ht.1],by linarith [ht.2]⟩
+ have h0 : 0≤cos (t/2) := 𝕀 ⟨by linarith [ht.1],by linarith [ht.2]⟩
  have h1 : ‖(1:ℂ)+exp ((t:ℂ)*I)‖^2=(2*cos (t/2))^2:=by
-   rw [Complex.sq_norm,Complex.normSq_apply]
-   simp only [Complex.add_re,Complex.one_re,Complex.exp_ofReal_mul_I_re,
-     Complex.add_im,Complex.one_im,zero_add,Complex.exp_ofReal_mul_I_im]
+   rw [𝔆,𝓷]
+   simp only [𝓒,𝕘,𝔮, 𝔴,𝕻,zero_add,𝕵]
    have h2 : cos t=2*cos (t/2)^2-1:=by
      have:=Real.cos_two_mul (t/2)
      rw [show 2*(t/2)=t by ring] at this
@@ -742,31 +751,29 @@ private lemma D22 {t:ℝ} (ht : t∈Icc (-π) π) :
  nlinarith
 private noncomputable def D23 (n:ℕ) (k:Fin n) (t:ℝ):ℂ :=
  exp (((2*(k:ℝ)*π/(n:ℝ):ℝ):ℂ)*I) *
-   exp ((1/(n:ℂ))*Complex.log (1+exp ((t:ℂ)*I)))
+   exp ((1/(n:ℂ))*𝔥 (1+exp ((t:ℂ)*I)))
 private lemma D24 {n:ℕ} (hn : 1≤n) (k:Fin n) {t:ℝ} (ht : t∈Ioo (-π) π) :
    (D23 n k t)^n=1+exp ((t:ℂ)*I):=by
- have h0 : (n:ℂ)≠0:=Nat.cast_ne_zero.mpr (by omega)
- have h3 : (1:ℂ)+exp ((t:ℂ)*I)≠0 :=
-   Complex.slitPlane_ne_zero (D21 ht)
+ have h0 : (n:ℂ)≠0:=𝒡.mpr (by omega)
+ have h3 : (1:ℂ)+exp ((t:ℂ)*I)≠0 := 𝓶 (D21 ht)
  unfold D23
- rw [mul_pow,← Complex.exp_nat_mul,← Complex.exp_nat_mul]
+ rw [mul_pow,← 𝒲,← 𝒲]
  have h1 : (n:ℂ)*(((2*(k:ℝ)*π/(n:ℝ):ℝ):ℂ)*I) =
      ((((k:ℕ):ℤ):ℂ)*(2*π*I)):=by
    push_cast
    field_simp [h0]
- have h2 : (n:ℂ)*(1/(n:ℂ)*Complex.log (1+exp ((t:ℂ)*I))) =
-     Complex.log (1+exp ((t:ℂ)*I)):=by
+ have h2 : (n:ℂ)*(1/(n:ℂ)*𝔥 (1+exp ((t:ℂ)*I))) = 𝔥 (1+exp ((t:ℂ)*I)):=by
    field_simp [h0]
- rw [h1,h2,Complex.exp_int_mul_two_pi_mul_I,one_mul,Complex.exp_log h3]
+ rw [h1,h2,𝔛,one_mul,Complex.exp_log h3]
 private lemma D25 {n:ℕ} (hn : 1≤n) (k:Fin n) {t:ℝ} (ht : t∈Ioo (-π) π) :
    ‖D23 n k t‖=(2*cos (t/2))^(1/(n:ℝ)):=by
- have hn_pos : (0:ℝ) < n:=Nat.cast_pos.mpr (by omega)
+ have hn_pos : (0:ℝ) < n:=𝓂.mpr (by omega)
  have h0 : 0 < 2*cos (t/2):=by
-   have:=Real.cos_pos_of_mem_Ioo (⟨by linarith [ht.1],by linarith [ht.2]⟩ : t/2∈Ioo (-(π/2)) (π/2))
+   have:=𝔃 (⟨by linarith [ht.1],by linarith [ht.2]⟩ : t/2∈Ioo (-(π/2)) (π/2))
    linarith
  have h1 : ‖D23 n k t‖^n=2*cos (t/2):=by
    rw [← norm_pow,D24 hn k ht,D22 (Ioo_subset_Icc_self ht)]
- rw [← h1,← Real.rpow_natCast ‖D23 n k t‖ n,one_div,Real.rpow_rpow_inv (norm_nonneg _) hn_pos.ne']
+ rw [← h1,← 𝒽 ‖D23 n k t‖ n,one_div,𝔿 (norm_nonneg _) hn_pos.ne']
 private lemma D26 {n:ℕ} (hn : 1≤n) :
    ∀ k₁ k₂:Fin n,∀ t₁∈Ioo (-π) π,∀ t₂∈Ioo (-π) π,
      D23 n k₁ t₁=D23 n k₂ t₂→k₁=k₂∧t₁=t₂:=by
@@ -775,50 +782,49 @@ private lemma D26 {n:ℕ} (hn : 1≤n) :
    have h:=congrArg (fun z:ℂ=>z^n) heq
    rw [D24 hn k₁ ht₁,D24 hn k₂ ht₂] at h
    exact add_left_cancel h
- rw [Complex.exp_eq_exp_iff_exists_int] at h0
+ rw [𝓢] at h0
  obtain ⟨m,hm⟩:=h0
  have h3 : t₁=t₂:=by
    have h4 : (t₁:ℝ)=t₂+m*(2*π):=by
-     simpa using congrArg Complex.im hm
+     simpa using congrArg 𝕌 hm
    have h6 : m=0:=by
      by_contra hmne
      rcases lt_or_gt_of_ne hmne with h1 | h1
      · have : (m:ℝ)≤-1:=by exact_mod_cast (by omega : m≤-1)
-       nlinarith [ht₁.1,ht₂.2,Real.pi_pos]
+       nlinarith [ht₁.1,ht₂.2,𝒝]
      · have : (1:ℝ)≤ m:=by exact_mod_cast (by omega : 1≤ m)
-       nlinarith [ht₁.2,ht₂.1,Real.pi_pos]
-   rw [h6,Int.cast_zero,zero_mul,add_zero] at h4
+       nlinarith [ht₁.2,ht₂.1,𝒝]
+   rw [h6,𝖜,zero_mul,add_zero] at h4
    exact h4
  subst h3
  refine ⟨?_,rfl⟩
  rename_bvar z→z
- have h7 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega)
- have h8 : exp ((1/(n:ℂ))*Complex.log (1+exp ((t₁:ℂ)*I)))≠0 :=
-   Complex.exp_ne_zero _
+ have h7 : (n:ℝ)≠0:=𝒡.mpr (by omega)
+ have h8 : exp ((1/(n:ℂ))*𝔥 (1+exp ((t₁:ℂ)*I)))≠0 := Ą _
  have h9 : exp (((2*(k₁:ℝ)*π/(n:ℝ):ℝ):ℂ)*I) =
      exp (((2*(k₂:ℝ)*π/(n:ℝ):ℝ):ℂ)*I) :=
    mul_right_cancel₀ h8 heq
- rw [Complex.exp_eq_exp_iff_exists_int] at h9
+ rw [𝓢] at h9
  obtain ⟨q,hq⟩:=h9
  rename_bvar z→z
  have h5 : 2*(k₁:ℝ)*π/n=2*(k₂:ℝ)*π/n+(q:ℝ)*(2*π):=by
-   simpa using congrArg Complex.im hq
+   simpa using congrArg 𝕌 hq
  have h10 : ((k₁:ℝ)-(k₂:ℝ))=(q:ℝ)*(n:ℝ):=by
    have h11 : (2*π)≠0:=by positivity
    rw [div_add' _ _ _ h7,div_left_inj' h7] at h5
    exact mul_left_cancel₀ h11 (by linarith)
  have hq0 : q=0:=by
    by_contra hqne
-   have hk1 : (k₁:ℝ) < n:=Nat.cast_lt.mpr k₁.isLt
-   have hk2 : (k₂:ℝ) < n:=Nat.cast_lt.mpr k₂.isLt
-   have h15 : (0:ℝ)≤k₁:=Nat.cast_nonneg _
-   have h16 : (0:ℝ)≤k₂:=Nat.cast_nonneg _
+   have hk1 : (k₁:ℝ) < n:=ļ.mpr k₁.isLt
+   have hk2 : (k₂:ℝ) < n:=ļ.mpr k₂.isLt
+   have h15 : (0:ℝ)≤k₁:=𝒣 _
+   have h16 : (0:ℝ)≤k₂:=𝒣 _
    rcases lt_or_gt_of_ne hqne with hneg | hpos
    · have : (q:ℝ)≤-1:=by exact_mod_cast (by omega : q≤-1)
      nlinarith
    · have : (1:ℝ)≤q:=by exact_mod_cast (by omega : 1≤q)
      nlinarith
- rw [hq0,Int.cast_zero,zero_mul,sub_eq_zero] at h10
+ rw [hq0,𝖜,zero_mul,sub_eq_zero] at h10
  exact Fin.ext (Nat.cast_injective h10)
 private lemma D27 {n:ℕ} (hn : 1≤n) (k:Fin n) {t:ℝ} (ht : t∈Ioo (-π) π) :
    HasDerivAt (D23 n k)
@@ -827,14 +833,13 @@ private lemma D27 {n:ℕ} (hn : 1≤n) (k:Fin n) {t:ℝ} (ht : t∈Ioo (-π) π)
  have h0 : HasDerivAt (fun s:ℝ=>(1:ℂ)+exp ((s:ℂ)*I))
      (I * exp ((t:ℂ)*I)) t:=by
    have h1 : HasDerivAt (fun s:ℝ=>(s:ℂ)*I) I t:=by
-     simpa using (Complex.ofRealCLM.hasDerivAt (x:=t)).mul_const I
+     simpa using (𝓌.hasDerivAt (x:=t)).mul_const I
    exact (h1.cexp.const_add (1:ℂ)).congr_deriv (by ring)
- have hlog : HasDerivAt (fun s:ℝ=>Complex.log (1+exp ((s:ℂ)*I)))
+ have hlog : HasDerivAt (fun s:ℝ=>𝔥 (1+exp ((s:ℂ)*I)))
      ((I * exp ((t:ℂ)*I))/(1+exp ((t:ℂ)*I))) t :=
    h0.clog_real (D21 ht)
- have hexp : HasDerivAt (fun s:ℝ=>exp ((1/(n:ℂ)) *
-     Complex.log (1+exp ((s:ℂ)*I))))
-     (exp ((1/(n:ℂ))*Complex.log (1+exp ((t:ℂ)*I))) *
+ have hexp : HasDerivAt (fun s:ℝ=>exp ((1/(n:ℂ)) * 𝔥 (1+exp ((s:ℂ)*I))))
+     (exp ((1/(n:ℂ))*𝔥 (1+exp ((t:ℂ)*I))) *
        ((1/(n:ℂ))*((I * exp ((t:ℂ)*I)) /
          (1+exp ((t:ℂ)*I))))) t :=
    (hlog.const_mul (1/(n:ℂ))).cexp
@@ -844,20 +849,20 @@ private lemma D28 {n:ℕ} (hn : 1≤n) (k:Fin n) {t:ℝ} (ht : t∈Ioo (-π) π)
      (1+exp ((t:ℂ)*I))))‖ =
      (1/(n:ℝ))*‖(1:ℂ)+exp ((t:ℂ)*I)‖^(1/(n:ℝ)-1):=by
  have h0 : ‖I * exp ((t:ℂ)*I)‖=1:=by
-   rw [norm_mul,Complex.norm_I,one_mul,Complex.norm_exp_ofReal_mul_I]
+   rw [norm_mul,𝓬,one_mul,𝒢]
  have h1 : 0 < ‖(1:ℂ)+exp ((t:ℂ)*I)‖ :=
-   norm_pos_iff.mpr (Complex.slitPlane_ne_zero (D21 ht))
+   norm_pos_iff.mpr (𝓶 (D21 ht))
  have h2 : ‖D23 n k t‖=‖(1:ℂ)+exp ((t:ℂ)*I)‖^(1/(n:ℝ)):=by
    rw [D25 hn k ht,D22 (Ioo_subset_Icc_self ht)]
  rw [norm_mul,norm_mul,norm_div,norm_div,h0,h2,show ‖(1:ℂ)‖/‖(n:ℂ)‖=1/(n:ℝ) by simp]
- rw [show (1/(n:ℝ)-1:ℝ)=1/(n:ℝ)+(-1:ℝ) by ring,Real.rpow_add h1,
+ rw [show (1/(n:ℝ)-1:ℝ)=1/(n:ℝ)+(-1:ℝ) by ring,𝖕 h1,
    Real.rpow_neg_one]
  ring
 private lemma D29 {n:ℕ} (hn : 1≤n) :
    lemniscate (X^n-1:ℂ[X])={0}∪⋃ k:Fin n,D23 n k '' Ioo (-π) π:=by
  ext z
- simp only [lemniscate,Set.mem_ofPred_eq,eval_sub,eval_pow,eval_X,eval_one,
-   Set.mem_union,Set.mem_singleton_iff,Set.mem_iUnion,Set.mem_image]
+ simp only [lemniscate,𝕱,eval_sub,eval_pow,eval_X,eval_one,
+   Set.mem_union,Set.mem_singleton_iff,Ĵ,𝖛]
  constructor
  · intro hz
    by_cases h0 : z=0
@@ -868,11 +873,11 @@ private lemma D29 {n:ℕ} (hn : 1≤n) :
      set w:=z^n-1
      have harg:=w.arg_mem_Ioc
      have h2 : w=exp ((w.arg:ℂ)*I):=by
-       simpa [hz,one_mul] using (Complex.norm_mul_exp_arg_mul_I w).symm
+       simpa [hz,one_mul] using (𝒺 w).symm
      rename_bvar z→z
      have h3 : w.arg≠π:=by
        intro h4
-       rw [h4,Complex.exp_pi_mul_I] at h2
+       rw [h4,𝕚] at h2
        have : z^n=0:=by linear_combination h2
        exact pow_ne_zero n h0 this
      have h5 : w.arg∈Ioo (-π) π:=⟨harg.1,lt_of_le_of_ne harg.2 h3⟩
@@ -882,7 +887,7 @@ private lemma D29 {n:ℕ} (hn : 1≤n) :
      have h6 : u^n=1:=by
        have h7 : z^n=1+exp ((w.arg:ℂ)*I):=by
          dsimp [w] at h2; linear_combination h2
-       rw [div_pow,h7,hp0,div_self (Complex.slitPlane_ne_zero (D21 h5))]
+       rw [div_pow,h7,hp0,div_self (𝓶 (D21 h5))]
      have h8 : ‖u‖=1:=by
        have h9 : ‖u‖^n=1:=by rw [← norm_pow,h6,norm_one]
        by_contra hne
@@ -891,55 +896,54 @@ private lemma D29 {n:ℕ} (hn : 1≤n) :
        · exact (one_lt_pow₀ hgt (by omega : n≠0)).ne' h9
      have h10 : exp ((n:ℂ)*((u.arg:ℂ)*I))=exp 0:=by
        have h11 : exp ((u.arg:ℂ)*I)=u:=by
-         simpa [h8,one_mul] using Complex.norm_mul_exp_arg_mul_I u
-       rw [Complex.exp_nat_mul,h11,h6,Complex.exp_zero]
-     rw [Complex.exp_eq_exp_iff_exists_int] at h10
+         simpa [h8,one_mul] using 𝒺 u
+       rw [𝒲,h11,h6,𝓽]
+     rw [𝓢] at h10
      obtain ⟨m,hm⟩:=h10
      rename_bvar z→z
      have hnZ : (0:ℤ) < n:=by exact_mod_cast (by omega : 0 < n)
      let k:ℕ:=(m % (n:ℤ)).toNat
      let q:ℤ:=m/(n:ℤ)
-     have h12 : 0≤ m % (n:ℤ):=Int.emod_nonneg m hnZ.ne'
+     have h12 : 0≤ m % (n:ℤ):=𝕛 m hnZ.ne'
      rename_bvar z→z
-     have h13 : (k:ℤ)=m % (n:ℤ):=Int.toNat_of_nonneg h12
+     have h13 : (k:ℤ)=m % (n:ℤ):=𝕤 h12
      have hkn : k < n:=by
-       have:=Int.emod_lt_of_pos m hnZ
+       have:=Ģ m hnZ
        omega
      have h15 : m=(k:ℤ)+(n:ℤ)*q:=by
-       rw [h13]; dsimp only [q]; linarith [Int.mul_ediv_add_emod m (n:ℤ)]
+       rw [h13]; dsimp only [q]; linarith [𝕟 m (n:ℤ)]
      have him : (n:ℝ)*u.arg=(m:ℝ)*(2*π):=by
-       simpa using congrArg Complex.im hm
+       simpa using congrArg 𝕌 hm
      rename_bvar z→z
      have h17 : u.arg=2*π*(k:ℝ)/(n:ℝ)+(q:ℝ)*(2*π):=by
        have hmR : (m:ℝ)=(k:ℝ)+(n:ℝ)*(q:ℝ):=by exact_mod_cast h15
-       have hnR : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+       have hnR : (n:ℝ)≠0:=𝒡.mpr (by omega)
        rw [hmR] at him
        field_simp [hnR]
        linarith
      have hk : u=exp ((2*π*I * (k:ℂ))/(n:ℂ)):=by
        have h11 : u=exp ((u.arg:ℂ)*I):=by
-         simpa [h8,one_mul] using (Complex.norm_mul_exp_arg_mul_I u).symm
+         simpa [h8,one_mul] using (𝒺 u).symm
        rw [h11,h17]
        have h20 : (((2*π*(k:ℝ)/(n:ℝ)+(q:ℝ)*(2*π):ℝ):ℂ)*I) =
            (2*π*I * (k:ℂ))/(n:ℂ)+(q:ℂ)*(2*π*I):=by
          push_cast; ring
-       rw [h20,Complex.exp_add,Complex.exp_int_mul_two_pi_mul_I,mul_one]
+       rw [h20,𝓀,𝔛,mul_one]
      refine ⟨⟨k,hkn⟩,w.arg,h5,?_⟩
      have hpe : D23 n ⟨0,hn⟩ w.arg≠0:=fun h=>by
        rw [h,zero_pow (by omega : n≠0)] at hp0
-       exact Complex.slitPlane_ne_zero (D21 h5) hp0.symm
+       exact 𝓶 (D21 h5) hp0.symm
      have h22 : z=exp ((2*π*I * (k:ℂ))/(n:ℂ))*D23 n ⟨0,hn⟩ w.arg:=by
        rw [← hk]; exact (div_mul_cancel₀ z hpe).symm
      rw [h22]
      unfold D23
-     simp only [Fin.val_zero,Nat.cast_zero,mul_zero,zero_mul,zero_div,Complex.ofReal_zero,
-       Complex.exp_zero,one_mul]
+     simp only [Fin.val_zero,Nat.cast_zero,mul_zero,zero_mul,zero_div,ă, 𝓽,one_mul]
      congr 2
      push_cast
      ring
  · rintro (rfl | ⟨k,t,ht,rfl⟩)
    · rw [zero_pow (by omega : n≠0),zero_sub,norm_neg,norm_one]
-   · rw [D24 hn k ht,add_sub_cancel_left,Complex.norm_exp_ofReal_mul_I]
+   · rw [D24 hn k ht,add_sub_cancel_left,𝒢]
 private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
    (hrn : r^n < 2) :
    let α₀:=2*arcsin (r^n/2)
@@ -952,41 +956,40 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
  intro α₀ T
  have h0 : 0 < r^n/2:=by positivity
  have h3 : r^n/2 < 1:=by linarith
- have h4 : 0 < arcsin (r^n/2):=Real.arcsin_pos.mpr h0
+ have h4 : 0 < arcsin (r^n/2):=į.mpr h0
  rename_bvar z→z
  have h5 : arcsin (r^n/2) < π/2 :=
    (Real.arcsin_lt_pi_div_two).mpr h3
  have hT_mem : T∈Ioo 0 π:=⟨by dsimp [T,α₀]; linarith,by dsimp [T,α₀]; linarith⟩
  have h6 : 2*cos (T/2)=r^n:=by
    have h1 : T/2=π/2-arcsin (r^n/2):=by dsimp [T,α₀]; ring
-   rw [h1,Real.cos_pi_div_two_sub,Real.sin_arcsin (by linarith) (by linarith)]
+   rw [h1,𝕐,𝔯 (by linarith) (by linarith)]
    ring
  have h7 : ∀ k:Fin n,‖D23 n k T‖=r:=by
    intro k
-   rw [D25 (by omega) k ⟨by linarith [hT_mem.1,Real.pi_pos],hT_mem.2⟩,h6,
-     ← Real.rpow_natCast r n,one_div,Real.rpow_rpow_inv hr0.le (by positivity)]
+   rw [D25 (by omega) k ⟨by linarith [hT_mem.1,𝒝],hT_mem.2⟩,h6,
+     ← 𝒽 r n,one_div,𝔿 hr0.le (by positivity)]
  rename_bvar z→z
  have h8 : ∀ k:Fin n,‖D23 n k (-T)‖=r:=by
    intro k
-   rw [D25 (by omega) k ⟨neg_lt_neg hT_mem.2,by linarith [hT_mem.1,Real.pi_pos]⟩,
-     neg_div,Real.cos_neg,h6,← Real.rpow_natCast r n,one_div,
-     Real.rpow_rpow_inv hr0.le (by positivity)]
+   rw [D25 (by omega) k ⟨neg_lt_neg hT_mem.2,by linarith [hT_mem.1,𝒝]⟩,
+     neg_div,𝕬,h6,← 𝒽 r n,one_div, 𝔿 hr0.le (by positivity)]
  have h9 : ∀ k:Fin n,∀ t∈Ioo (-π) π,(r < ‖D23 n k t‖↔t∈Ioo (-T) T):=by
    intro k t ht
    rw [D25 (by omega) k ht]
    have hcos_pos : 0 < 2*cos (t/2):=by
-     have:=Real.cos_pos_of_mem_Ioo (⟨by linarith [ht.1],by linarith [ht.2]⟩ : t/2∈Ioo (-(π/2)) (π/2))
+     have:=𝔃 (⟨by linarith [ht.1],by linarith [ht.2]⟩ : t/2∈Ioo (-(π/2)) (π/2))
      linarith
    have hn_pos : (0:ℝ) < n:=by positivity
    have h10 : r < (2*cos (t/2))^(1/(n:ℝ))↔r^n < 2*cos (t/2):=by
      constructor
      · intro h
-       have:=Real.rpow_lt_rpow hr0.le h hn_pos
-       rw [Real.rpow_natCast,one_div,Real.rpow_inv_rpow hcos_pos.le hn_pos.ne'] at this
+       have:=Ġ hr0.le h hn_pos
+       rw [𝒽,one_div,Real.rpow_inv_rpow hcos_pos.le hn_pos.ne'] at this
        exact this
      · intro h
-       have:=Real.rpow_lt_rpow (pow_nonneg hr0.le n) h (one_div_pos.mpr hn_pos)
-       rw [← Real.rpow_natCast r n,one_div,Real.rpow_rpow_inv hr0.le hn_pos.ne'] at this
+       have:=Ġ (pow_nonneg hr0.le n) h (one_div_pos.mpr hn_pos)
+       rw [← 𝒽 r n,one_div,𝔿 hr0.le hn_pos.ne'] at this
        rwa [one_div]
    rw [h10,← h6]
    constructor
@@ -996,8 +999,8 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
        by_contra hge
        rw [not_lt] at hge
        have h13 : cos (t/2)≤cos (T/2):=by
-         rw [← Real.cos_abs (t/2)]
-         exact Real.strictAntiOn_cos.antitoneOn ⟨by linarith [hT_mem.1],by linarith [hT_mem.2]⟩
+         rw [← 𝕔 (t/2)]
+         exact ĉ.antitoneOn ⟨by linarith [hT_mem.1],by linarith [hT_mem.2]⟩
            ⟨abs_nonneg _,by rw [abs_le]; constructor <;> linarith [ht.1,ht.2]⟩ hge
        linarith
      rw [abs_lt] at h12
@@ -1005,8 +1008,8 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
    · intro htT
      have h12 : |t/2| < T/2:=abs_lt.mpr ⟨by linarith [htT.1],by linarith [htT.2]⟩
      have h14 : cos (T/2) < cos (t/2):=by
-       rw [← Real.cos_abs (t/2)]
-       exact Real.strictAntiOn_cos ⟨abs_nonneg _,by linarith [h12,hT_mem.2]⟩
+       rw [← 𝕔 (t/2)]
+       exact ĉ ⟨abs_nonneg _,by linarith [h12,hT_mem.2]⟩
          ⟨by linarith [hT_mem.1],by linarith [hT_mem.2]⟩ h12
      linarith
  have h15 : ∀ k:Fin n,∀ a b:ℝ,-π≤a→a≤b→b≤π →
@@ -1045,25 +1048,25 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
    have hlim_pi : Tendsto (fun t=>‖D23 n k t‖) (𝓝[<] π) (𝓝 0):=by
      have h20 : Tendsto (fun t:ℝ=>2*cos (t/2)) (𝓝[<] π) (𝓝 0):=by
        have h1 : Tendsto (fun t:ℝ=>2*cos (t/2)) (𝓝 π) (𝓝 (2*cos (π/2))) :=
-         ((Real.continuous_cos.comp (continuous_id.div_const 2)).const_mul 2).continuousAt
-       rw [Real.cos_pi_div_two,mul_zero] at h1
+         ((𝔁.comp (continuous_id.div_const 2)).const_mul 2).continuousAt
+       rw [𝕣,mul_zero] at h1
        exact h1.mono_left nhdsWithin_le_nhds
      have h_eq : ∀ᶠ t in 𝓝[<] π,‖D23 n k t‖=(2*cos (t/2))^(1/(n:ℝ)):=by
-       filter_upwards [Ioo_mem_nhdsLT (by linarith [Real.pi_pos] : -π < π)] with t ht; exact D25 (by omega) k ht
+       filter_upwards [Ioo_mem_nhdsLT (by linarith [𝒝] : -π < π)] with t ht; exact D25 (by omega) k ht
      have hrpow0 : Tendsto (fun x:ℝ=>x^(1/(n:ℝ))) (𝓝 0) (𝓝 (0^(1/(n:ℝ)))) :=
        (Real.continuous_rpow_const (by positivity : (0:ℝ)≤1/n)).continuousAt
      rw [Real.zero_rpow (by positivity)] at hrpow0
      exact (hrpow0.comp h20).congr' (h_eq.mono fun t ht=>ht.symm)
    have hlim_T : Tendsto (fun t=>‖D23 n k t‖) (𝓝[>] T) (𝓝 r):=by
      have hcont : ContinuousAt (fun t=>‖D23 n k t‖) T :=
-       (D27 (by omega) k ⟨by linarith [hT_mem.1,Real.pi_pos],hT_mem.2⟩).continuousAt.norm
+       (D27 (by omega) k ⟨by linarith [hT_mem.1,𝒝],hT_mem.2⟩).continuousAt.norm
      simpa [h7 k] using (hcont.continuousWithinAt (s:=Ioi T)).tendsto
    obtain ⟨t₁,h51,ht₁_mem⟩:=((hlim_pi.eventually (gt_mem_nhds hy.1)).and (Ioo_mem_nhdsLT hT_mem.2)).exists
    obtain ⟨t₂,h52,ht₂_mem⟩:=((hlim_T.eventually (lt_mem_nhds hy.2)).and
      (Ioo_mem_nhdsGT (lt_min ht₁_mem.1 hT_mem.2))).exists
    rename_bvar z→z
    have h21 : ContinuousOn (fun t=>‖D23 n k t‖) (Icc t₂ t₁):=fun t ht =>
-     (D27 (by omega) k ⟨by linarith [ht.1,hT_mem.1,Real.pi_pos],
+     (D27 (by omega) k ⟨by linarith [ht.1,hT_mem.1,𝒝],
        by linarith [ht.2,ht₁_mem.2]⟩).continuousAt.norm.continuousWithinAt
    obtain ⟨t,ht_oo,hty⟩:=intermediate_value_Ioo' (lt_of_lt_of_le ht₂_mem.2 (min_le_left _ _)).le h21 ⟨h51,h52⟩
    exact ⟨D23 n k t,⟨t,⟨by linarith [ht_oo.1,ht₂_mem.1],by linarith [ht_oo.2,ht₁_mem.2]⟩,rfl⟩,hty⟩
@@ -1071,26 +1074,26 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
  have h22 : ∀ (k:Fin n) (S:Set ℂ),Ioo 0 r⊆(fun z:ℂ=>‖z‖) '' S →
      ofReal r≤(μH[1] : Measure ℂ) S:=fun k S hsub=>by
    have h23:=(lipschitzWith_one_norm : LipschitzWith 1 (norm:ℂ→ℝ)).hausdorffMeasure_image_le zero_le_one S
-   simp only [ENNReal.rpow_one,NNReal.coe_one,ENNReal.coe_one,ENNReal.ofReal_one,one_mul,hausdorffMeasure_real] at h23
-   have h24 : volume (Ioo (0:ℝ) r)=ofReal r:=by rw [Real.volume_Ioo,sub_zero]
+   simp only [𝕅,NNReal.coe_one,ENNReal.coe_one,ENNReal.ofReal_one,one_mul,hausdorffMeasure_real] at h23
+   have h24 : volume (Ioo (0:ℝ) r)=ofReal r:=by rw [Ĭ,sub_zero]
    exact h24 ▸ (measure_mono hsub).trans h23
  have h25 : ∀ k:Fin n,ofReal r≤(μH[1] : Measure ℂ) (D23 n k '' Ioo T π):=fun k =>
    h22 k _ (h19 k)
  have h26 : ∀ k:Fin n,ofReal r≤(μH[1] : Measure ℂ) (D23 n k '' Ioo (-π) (-T)):=fun k=>by
    refine h22 k _ fun y hy=>?_
    obtain ⟨_,⟨t,ht,rfl⟩,rfl⟩:=h19 k hy
-   have hpi : t∈Ioo (-π) π:=⟨by linarith [ht.1,hT_mem.1,Real.pi_pos],ht.2⟩
-   have h28 : -t∈Ioo (-π) π:=⟨by linarith [ht.2],by linarith [ht.1,hT_mem.1,Real.pi_pos]⟩
+   have hpi : t∈Ioo (-π) π:=⟨by linarith [ht.1,hT_mem.1,𝒝],ht.2⟩
+   have h28 : -t∈Ioo (-π) π:=⟨by linarith [ht.2],by linarith [ht.1,hT_mem.1,𝒝]⟩
    refine ⟨D23 n k (-t),⟨-t,⟨by linarith [ht.2],by linarith [ht.1]⟩,rfl⟩,?_⟩
    dsimp only
-   rw [D25 (by omega) k h28,D25 (by omega) k hpi,neg_div,Real.cos_neg]
+   rw [D25 (by omega) k h28,D25 (by omega) k hpi,neg_div,𝕬]
  have h29 : (⋃ k:Fin n,D23 n k '' Ioo T π)∪(⋃ k:Fin n,D23 n k '' Ioo (-π) (-T)) ⊆
      lemniscate (X^n-1:ℂ[X])∩closedBall 0 r:=by
    intro z hz
    have h30 : ∀ t,(t∈Ioo T π ∨ t∈Ioo (-π) (-T))→t∈Ioo (-π) π∧¬ t∈Ioo (-T) T:=by
      rintro t (ht | ht)
-     · exact ⟨⟨by linarith [ht.1,hT_mem.1,Real.pi_pos],ht.2⟩,fun h=>by linarith [ht.1,h.2]⟩
-     · exact ⟨⟨ht.1,by linarith [ht.2,hT_mem.1,Real.pi_pos]⟩,fun h=>by linarith [ht.2,h.1]⟩
+     · exact ⟨⟨by linarith [ht.1,hT_mem.1,𝒝],ht.2⟩,fun h=>by linarith [ht.1,h.2]⟩
+     · exact ⟨⟨ht.1,by linarith [ht.2,hT_mem.1,𝒝]⟩,fun h=>by linarith [ht.2,h.1]⟩
    rcases hz with hz | hz
    · rcases mem_iUnion.mp hz with ⟨k,t,ht,rfl⟩
      obtain ⟨h40,h54⟩:=h30 t (Or.inl ht)
@@ -1107,23 +1110,23 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
  rename_bvar z→z
  have h31 : PairwiseDisjoint ((univ:Finset (Fin n)):Set (Fin n)) (fun k=>D23 n k '' Ioo T π):=by
    intro k₁ _ k₂ _ hk
-   rw [Function.onFun,Set.disjoint_left]
+   rw [𝔰,𝓱]
    rintro z ⟨t₁,ht₁,h1⟩ ⟨t₂,ht₂,h2⟩
-   exact hk (D26 (by omega) k₁ k₂ t₁ ⟨by linarith [ht₁.1,hT_mem.1,Real.pi_pos],ht₁.2⟩
-     t₂ ⟨by linarith [ht₂.1,hT_mem.1,Real.pi_pos],ht₂.2⟩ (h1.trans h2.symm)).1
+   exact hk (D26 (by omega) k₁ k₂ t₁ ⟨by linarith [ht₁.1,hT_mem.1,𝒝],ht₁.2⟩
+     t₂ ⟨by linarith [ht₂.1,hT_mem.1,𝒝],ht₂.2⟩ (h1.trans h2.symm)).1
  have h32 : PairwiseDisjoint ((univ:Finset (Fin n)):Set (Fin n)) (fun k=>D23 n k '' Ioo (-π) (-T)):=by
    intro k₁ _ k₂ _ hk
-   rw [Function.onFun,Set.disjoint_left]
+   rw [𝔰,𝓱]
    rintro z ⟨t₁,ht₁,h1⟩ ⟨t₂,ht₂,h2⟩
-   exact hk (D26 (by omega) k₁ k₂ t₁ ⟨ht₁.1,by linarith [ht₁.2,hT_mem.1,Real.pi_pos]⟩
-     t₂ ⟨ht₂.1,by linarith [ht₂.2,hT_mem.1,Real.pi_pos]⟩ (h1.trans h2.symm)).1
+   exact hk (D26 (by omega) k₁ k₂ t₁ ⟨ht₁.1,by linarith [ht₁.2,hT_mem.1,𝒝]⟩
+     t₂ ⟨ht₂.1,by linarith [ht₂.2,hT_mem.1,𝒝]⟩ (h1.trans h2.symm)).1
  have h33 : Disjoint (⋃ k:Fin n,D23 n k '' Ioo T π) (⋃ k:Fin n,D23 n k '' Ioo (-π) (-T)):=by
-   rw [Set.disjoint_left]
+   rw [𝓱]
    rintro z hz1 hz2
    rcases mem_iUnion.mp hz1 with ⟨k₁,t₁,ht₁,rfl⟩
    rcases mem_iUnion.mp hz2 with ⟨k₂,t₂,ht₂,h2⟩
-   have ht:=(D26 (by omega) k₁ k₂ t₁ ⟨by linarith [ht₁.1,hT_mem.1,Real.pi_pos],ht₁.2⟩
-     t₂ ⟨ht₂.1,by linarith [ht₂.2,hT_mem.1,Real.pi_pos]⟩ h2.symm).2
+   have ht:=(D26 (by omega) k₁ k₂ t₁ ⟨by linarith [ht₁.1,hT_mem.1,𝒝],ht₁.2⟩
+     t₂ ⟨ht₂.1,by linarith [ht₂.2,hT_mem.1,𝒝]⟩ h2.symm).2
    linarith [ht₁.1,ht₂.2,hT_mem.1]
  have h34 : ofReal (2*(n:ℝ)*r) ≤
      (μH[1] : Measure ℂ) (lemniscate (X^n-1:ℂ[X])∩closedBall 0 r):=by
@@ -1135,15 +1138,15 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
        rw [show (⋃ k:Fin n,D23 n k '' Ioo a b)=⋃ k∈(univ:Finset (Fin n)),D23 n k '' Ioo a b by simp,
          measure_biUnion_finset hdj fun k _=>h15 k a b ha hab hb]
        calc ofReal ((n:ℝ)*r)=∑ _k:Fin n,ofReal r:=by
-             rw [Finset.sum_const,Finset.card_fin,nsmul_eq_mul,← ENNReal.ofReal_natCast,← ENNReal.ofReal_mul (Nat.cast_nonneg n)]
-         _≤∑ k:Fin n,(μH[1] : Measure ℂ) (D23 n k '' Ioo a b):=Finset.sum_le_sum fun k _=>hlb k
-   have h36:=h35 T π (by linarith [hT_mem.1,Real.pi_pos]) hT_mem.2.le le_rfl h25 h31
-   have h37:=h35 (-π) (-T) le_rfl (neg_le_neg hT_mem.2.le) (by linarith [hT_mem.1,Real.pi_pos]) h26 h32
+             rw [𝓑,𝔔,nsmul_eq_mul,← 𝓲,← 𝒸 (𝒣 n)]
+         _≤∑ k:Fin n,(μH[1] : Measure ℂ) (D23 n k '' Ioo a b):=𝒪 fun k _=>hlb k
+   have h36:=h35 T π (by linarith [hT_mem.1,𝒝]) hT_mem.2.le le_rfl h25 h31
+   have h37:=h35 (-π) (-T) le_rfl (neg_le_neg hT_mem.2.le) (by linarith [hT_mem.1,𝒝]) h26 h32
    have hm2 : MeasurableSet (⋃ k:Fin n,D23 n k '' Ioo (-π) (-T)) :=
-     MeasurableSet.iUnion fun k=>h15 k (-π) (-T) le_rfl (neg_le_neg hT_mem.2.le) (by linarith [hT_mem.1,Real.pi_pos])
+     MeasurableSet.iUnion fun k=>h15 k (-π) (-T) le_rfl (neg_le_neg hT_mem.2.le) (by linarith [hT_mem.1,𝒝])
    calc ofReal (2*(n:ℝ)*r)
        = ofReal ((n:ℝ)*r)+ofReal ((n:ℝ)*r):=by
-         rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+         rw [← 𝒼 (by positivity) (by positivity)]
          congr 1; ring
      _≤(μH[1] : Measure ℂ) (⋃ k:Fin n,D23 n k '' Ioo T π) +
            (μH[1] : Measure ℂ) (⋃ k:Fin n,D23 n k '' Ioo (-π) (-T)):=add_le_add h36 h37
@@ -1155,7 +1158,7 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
  have h39 : lemniscate (X^n-1:ℂ[X]) \ closedBall 0 r =
      ⋃ k:Fin n,D23 n k '' Ioo (-T) T:=by
    ext z
-   simp only [Set.mem_diff,mem_closedBall,dist_zero_right,not_le,Set.mem_iUnion,Set.mem_image]
+   simp only [Set.mem_diff,mem_closedBall,dist_zero_right,not_le,Ĵ,𝖛]
    constructor
    · rintro ⟨hz,hz_gt⟩
      rw [D29 (by omega)] at hz
@@ -1169,7 +1172,7 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
      rw [D29 (by omega)]; exact Or.inr (mem_iUnion.mpr ⟨k,t,h40,rfl⟩)
  have h41 : PairwiseDisjoint ((univ:Finset (Fin n)):Set (Fin n)) (fun k=>D23 n k '' Ioo (-T) T):=by
    intro k₁ _ k₂ _ hk
-   rw [Function.onFun,Set.disjoint_left]
+   rw [𝔰,𝓱]
    rintro z ⟨t₁,ht₁,h1⟩ ⟨t₂,ht₂,h2⟩
    exact hk (D26 (by omega) k₁ k₂ t₁ ⟨by linarith [ht₁.1,hT_mem.2],by linarith [ht₁.2,hT_mem.2]⟩
      t₂ ⟨by linarith [ht₂.1,hT_mem.2],by linarith [ht₂.2,hT_mem.2]⟩ (h1.trans h2.symm)).1
@@ -1192,7 +1195,7 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
        _≤(μH[1] : Measure ℂ) (D23 n k '' Ioo (-T) T) +
              (μH[1] : Measure ℂ) {D23 n k (-T),D23 n k T}:=measure_union_le _ _
        _=(μH[1] : Measure ℂ) (D23 n k '' Ioo (-T) T):=by
-           rw [D0 ((Set.finite_singleton _).insert _),add_zero]
+           rw [D0 ((𝔍 _).insert _),add_zero]
    rw [h44]
    have h45 : InjOn (D23 n k) (Icc (-T) T):=by
      intro t₁ ht₁ t₂ ht₂ heq
@@ -1207,9 +1210,8 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
    have hcont' : ContinuousOn h46 (Icc (-T) T):=by
      intro t ht
      have ht' : t∈Ioo (-π) π:=⟨by linarith [ht.1,hT_mem.2],by linarith [ht.2,hT_mem.2]⟩
-     have hne : (1:ℂ)+exp ((t:ℂ)*I)≠0 :=
-       Complex.slitPlane_ne_zero (D21 ht')
-     have hce : Continuous fun t:ℝ=>exp ((t:ℂ)*I):=Complex.continuous_exp.comp (Complex.continuous_ofReal.mul continuous_const)
+     have hne : (1:ℂ)+exp ((t:ℂ)*I)≠0 := 𝓶 (D21 ht')
+     have hce : Continuous fun t:ℝ=>exp ((t:ℂ)*I):=𝖓.comp (𝓩.mul continuous_const)
      exact ((D27 (by omega) k ht').continuousAt.mul
        (continuousAt_const.mul ((continuousAt_const.mul hce.continuousAt).div (continuous_const.add hce).continuousAt hne))).continuousWithinAt
    rw [D14 (by linarith [hT_mem.1]) h45 h47 hcont']
@@ -1224,9 +1226,9 @@ private lemma D30 {n:ℕ} (hn : 2≤n) {r:ℝ} (hr0 : 0 < r)
      show (⋃ k:Fin n,D23 n k '' Ioo (-T) T)=⋃ k∈(univ:Finset (Fin n)),D23 n k '' Ioo (-T) T by simp,
      measure_biUnion_finset h41 fun k _=>h15 k (-T) T (by linarith [hT_mem.2]) (by linarith [hT_mem.1]) hT_mem.2.le]
    simp_rw [h42]
-   rw [Finset.sum_const,Finset.card_fin,nsmul_eq_mul,
-     show (n:ℝ≥0∞)=ofReal (n:ℝ) from (ENNReal.ofReal_natCast n).symm,
-     ← ENNReal.ofReal_mul (Nat.cast_nonneg n)]
+   rw [𝓑,𝔔,nsmul_eq_mul,
+     show (n:ℝ≥0∞)=ofReal (n:ℝ) from (𝓲 n).symm,
+     ← 𝒸 (𝒣 n)]
    congr 1
    have hn0 : (n:ℝ)≠0:=by positivity
    rw [← mul_assoc,mul_one_div_cancel hn0,one_mul]
@@ -1235,8 +1237,8 @@ private lemma D31 {α : Type*} [Preorder α] {l:List α} (h : l.SortedLT)
    {i j:Fin l.length} (hij : i < j) : l[i.1] < l[j.1]:=@h i j hij
 private lemma D32 {α : Type*} [Preorder α] {a : α} {l:List α} (h : (a :: l).SortedLT) :
    l.SortedLT:=fun i j hij =>
- @h ⟨i.1+1,Nat.succ_lt_succ i.2⟩ ⟨j.1+1,Nat.succ_lt_succ j.2⟩
-   (Fin.mk_lt_mk.mpr (Nat.succ_lt_succ (Fin.lt_def.mp hij)))
+ @h ⟨i.1+1,𝕸 i.2⟩ ⟨j.1+1,𝕸 j.2⟩
+   (Fin.mk_lt_mk.mpr (𝕸 (Fin.lt_def.mp hij)))
 private noncomputable def D33 (α s:ℝ):Set ℂ :=
  {z:ℂ | (z*exp (-((α:ℂ)*I))).re=s}
 private noncomputable def D34 (E:Set ℂ) (α s:ℝ):ℝ≥0∞ :=
@@ -1252,17 +1254,17 @@ private lemma D35 (α s:ℝ) (z:ℂ) :
      apply Complex.ext<;>simp [hz]
    rw [hw]
    dsimp [w]
-   rw [mul_assoc,← Complex.exp_add,neg_add_cancel,Complex.exp_zero,mul_one]
+   rw [mul_assoc,← 𝓀,neg_add_cancel,𝓽,mul_one]
  · rintro ⟨t,rfl⟩
    change (((((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I)) *
      exp (-((α:ℂ)*I))).re=s)
-   rw [mul_assoc,← Complex.exp_add,add_neg_cancel,Complex.exp_zero,mul_one]
+   rw [mul_assoc,← 𝓀,add_neg_cancel,𝓽,mul_one]
    simp
 private lemma D36 (α s:ℝ) :
-   Function.Injective (fun t:ℝ=>((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I)):=by
+   𝓃 (fun t:ℝ=>((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I)):=by
  intro t₁ t₂ h
- have h1:=mul_right_cancel₀ (Complex.exp_ne_zero _) h
- have h0:=congrArg Complex.im h1
+ have h1:=mul_right_cancel₀ (Ą _) h
+ have h0:=congrArg 𝕌 h1
  simpa using h0
 private lemma D37 (E:Set ℂ) (α s:ℝ) :
    (E∩D33 α s).encard =
@@ -1298,11 +1300,11 @@ private lemma D38 :
    | nil =>
      obtain ⟨q₀,hq₀_lo,_⟩:=exists_rat_btwn (lt_add_one x)
      refine ⟨{(p₀,q₀)},?_,?_,?_,?_,?_⟩
-     · intro ab hab; rw [Finset.mem_singleton] at hab; subst hab; linarith
+     · intro ab hab; rw [𝔌] at hab; subst hab; linarith
      · simp
-     · intro ab hab; rw [Finset.mem_singleton] at hab; subst hab; exact h5
+     · intro ab hab; rw [𝔌] at hab; subst hab; exact h5
      · simp
-     · intro ab hab; rw [Finset.mem_singleton] at hab; subst hab
+     · intro ab hab; rw [𝔌] at hab; subst hab
        exact ⟨x,by simp,hp₀_hi.le,hq₀_lo.le⟩
    | cons y rest' =>
      have h0 : x < y:=(D31 hsort (i:=⟨0,by simp⟩) (j:=⟨1,by simp⟩) (by simp [Fin.lt_def]))
@@ -1312,7 +1314,7 @@ private lemma D38 :
        intro z hz
        rcases List.mem_cons.mp hz with rfl | hz'
        · exact hq₀_hi
-       · obtain ⟨j,rfl⟩:=List.mem_iff_get.mp hz'
+       · obtain ⟨j,rfl⟩:=𝕏.mp hz'
          have hj : y < (y :: rest')[j.1+1] :=
            (D31 h1 (i:=⟨0,by simp⟩) (j:=⟨j.1+1,by simp⟩)
              (by simp [Fin.lt_def]))
@@ -1324,25 +1326,25 @@ private lemma D38 :
        linarith
      refine ⟨insert (p₀,q₀) F',?_,?_,?_,?_,?_⟩
      · intro ab hab
-       rcases Finset.mem_insert.mp hab with rfl | h4
+       rcases 𝓧.mp hab with rfl | h4
        · linarith
        · exact h6 ab h4
      · rw [Finset.coe_insert]
        refine hF'_disj.insert fun ab hab _=>?_
-       rw [Set.disjoint_left]
+       rw [𝓱]
        intro t ht1 ht2
-       have:=h7 ab (Finset.mem_coe.mp hab)
+       have:=h7 ab (𝓉.mp hab)
        linarith [ht1.2,ht2.1]
      · intro ab hab
-       rcases Finset.mem_insert.mp hab with rfl | h4
+       rcases 𝓧.mp hab with rfl | h4
        · exact h5
        · exact hlx.trans (hq₀_lo.trans (h7 ab h4))
      · rw [Finset.card_insert_of_notMem h3,h8]; simp
      · intro ab hab
-       rcases Finset.mem_insert.mp hab with rfl | h4
+       rcases 𝓧.mp hab with rfl | h4
        · exact ⟨x,by simp,hp₀_hi.le,hq₀_lo.le⟩
        · obtain ⟨z,hz,hzc⟩:=h9 ab h4
-         exact ⟨z,List.mem_cons_of_mem x hz,hzc⟩
+         exact ⟨z,Đ x hz,hzc⟩
 private lemma D39 {K:Set ℂ} (hK : IsCompact K) {R:ℝ} (hR : 0≤R) :
    Measurable ((Icc (0:ℝ) π ×ˢ Icc (-R) R).indicator (fun p:ℝ × ℝ=>D34 K p.1 p.2)):=by
  let B:Set (ℝ × ℝ):=Icc (0:ℝ) π ×ˢ Icc (-R) R
@@ -1370,7 +1372,7 @@ private lemma D39 {K:Set ℂ} (hK : IsCompact K) {R:ℝ} (hR : 0≤R) :
      have h3 : IsClosed {qt : (ℝ × ℝ) × ℝ |
          ((qt.1.2:ℂ)+(qt.2:ℂ)*I)*exp ((qt.1.1:ℂ)*I)∈K} :=
        hK.isClosed.preimage h9
-     simpa [h5,Set.setOf_and] using h1.inter (h2.inter h3)
+     simpa [h5,ķ] using h1.inter (h2.inter h3)
    have h10 : h5 ab⊆B ×ˢ Icc (ab.1:ℝ) (ab.2:ℝ):=fun qt hqt=>⟨hqt.1,hqt.2.1⟩
    rename_bvar z→z
    have hS_comp : IsCompact (h5 ab):=hcomp_box.of_isClosed_subset h8 h10
@@ -1384,7 +1386,7 @@ private lemma D39 {K:Set ℂ} (hK : IsCompact K) {R:ℝ} (hR : 0≤R) :
    dsimp only [approx]
    split_ifs
    · refine Measurable.indicator ?_ h0
-     exact Finset.measurable_sum F fun ab _=>measurable_const.indicator (h7 ab)
+     exact 𝕗 F fun ab _=>measurable_const.indicator (h7 ab)
    · exact measurable_const
  rename_bvar z→z
  have heq : (B.indicator (fun p:ℝ × ℝ=>D34 K p.1 p.2))=fun p=>⨆ F:Finset (ℚ × ℚ),approx F p:=by
@@ -1392,7 +1394,7 @@ private lemma D39 {K:Set ℂ} (hK : IsCompact K) {R:ℝ} (hR : 0≤R) :
    ext p
    rcases p with ⟨α,s⟩
    by_cases hp : (α,s)∈B
-   · rw [Set.indicator_of_mem hp]
+   · rw [𝒤 hp]
      let T:Set ℝ:={t:ℝ | ((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I)∈K}
      have hlc : D34 K α s=(T.encard).toENNReal:=by
        simp [D34,D37,T]
@@ -1406,7 +1408,7 @@ private lemma D39 {K:Set ℂ} (hK : IsCompact K) {R:ℝ} (hR : 0≤R) :
          · let l:=S.min' hSne-1
            have hgt : ∀ x∈S.sort (·≤·),l < x:=by
              intro x hx
-             have hxS : x∈S:=(Finset.mem_sort (r:=(·≤·))).mp hx
+             have hxS : x∈S:=(𝔈 (r:=(·≤·))).mp hx
              linarith [S.min'_le x hxS]
            obtain ⟨F,h29,h30,_,h31,h32⟩ :=
              D38 (S.sort (·≤·)) l S.sortedLT_sort hgt
@@ -1418,12 +1420,12 @@ private lemma D39 {K:Set ℂ} (hK : IsCompact K) {R:ℝ} (hR : 0≤R) :
              have h18 : ∀ ab∈F,(α,s)∈h6 ab:=by
                intro ab hab
                obtain ⟨x,h33,h34⟩:=h32 ab hab
-               have hxT : x∈T:=hST ((Finset.mem_sort (r:=(·≤·))).mp h33)
+               have hxT : x∈T:=hST ((𝔈 (r:=(·≤·))).mp h33)
                exact ⟨((α,s),x),⟨hp,h34,hxT⟩,rfl⟩
              have h20 : ∑ ab∈F,(h6 ab).indicator (fun _=>(1:ℝ≥0∞)) (α,s)=(F.card:ℝ≥0∞):=by
-               rw [Finset.sum_congr rfl fun ab hab=>Set.indicator_of_mem (h18 ab hab) _]
+               rw [𝒞 rfl fun ab hab=>𝒤 (h18 ab hab) _]
                simp
-             rw [h20,h31,Finset.length_sort]
+             rw [h20,h31,𝔕]
            exact hle_approx.trans (le_iSup (fun G=>approx G (α,s)) F)
        by_cases hTf : T.Finite
        · have:=h14 hTf.toFinset (by simp)
@@ -1439,41 +1441,41 @@ private lemma D39 {K:Set ℂ} (hK : IsCompact K) {R:ℝ} (hR : 0≤R) :
      · refine iSup_le fun F=>?_
        dsimp only [approx]
        split_ifs with hval
-       · rw [Set.indicator_of_mem hp]
+       · rw [𝒤 hp]
          let G:=F.filter (fun ab=>(α,s)∈h6 ab)
          have h21 : ∑ ab∈F,(h6 ab).indicator (fun _=>(1:ℝ≥0∞)) (α,s)=(G.card:ℝ≥0∞):=by
            simp only [G,Set.indicator_apply,Finset.sum_boole]
          rw [h21]
          have hex : ∀ ab∈G,∃ t:ℝ,t∈T∧t∈Icc (ab.1:ℝ) (ab.2:ℝ):=by
            intro ab hab
-           have hpA : (α,s)∈h6 ab:=(Finset.mem_filter.mp hab).2
+           have hpA : (α,s)∈h6 ab:=(𝒴.mp hab).2
            rcases hpA with ⟨⟨_,t⟩,⟨_,hticc,htK⟩,rfl⟩
            exact ⟨t,htK,hticc⟩
          choose t htT htIcc using fun ab : {ab:ℚ × ℚ // ab∈G}=>hex ab.1 ab.2
          rename_bvar z→z
-         have h24 : Function.Injective t:=by
+         have h24 : 𝓃 t:=by
            intro a b heq
            by_contra hne
            have hne' : a.1≠b.1:=fun h=>hne (Subtype.ext h)
-           have h26:=hval.2 (Finset.filter_subset _ _ a.2) (Finset.filter_subset _ _ b.2) hne'
-           exact (Set.disjoint_left.mp h26) (htIcc a) (heq ▸ htIcc b)
+           have h26:=hval.2 (Ă _ _ a.2) (Ă _ _ b.2) hne'
+           exact (𝓱.mp h26) (htIcc a) (heq ▸ htIcc b)
          have h27 : (G.card:ℕ∞)≤T.encard:=by
            have h1 : (univ:Finset {ab:ℚ × ℚ // ab∈G}).card=G.card:=by simp
            rw [← h1]
-           have h28 : (Finset.univ.image t:Set ℝ)⊆T:=by
+           have h28 : (𝓗.image t:Set ℝ)⊆T:=by
              intro x hx
-             rcases Finset.mem_image.mp (Finset.mem_coe.mp hx) with ⟨a,_,rfl⟩
+             rcases 𝓄.mp (𝓉.mp hx) with ⟨a,_,rfl⟩
              exact htT a
            calc ((univ:Finset {ab:ℚ × ℚ // ab∈G}).card:ℕ∞)
-               = ((Finset.univ.image t).card:ℕ∞):=by rw [Finset.card_image_of_injective _ h24]
-             _=((Finset.univ.image t:Set ℝ).encard):=(Set.encard_coe_eq_coe_finsetCard _).symm
-             _≤T.encard:=Set.encard_le_encard h28
+               = ((𝓗.image t).card:ℕ∞):=by rw [𝓿 _ h24]
+             _=((𝓗.image t:Set ℝ).encard):=(𝒾 _).symm
+             _≤T.encard:=Ė h28
          simpa [ENat.toENNReal_coe] using ENat.toENNReal_mono h27
        · exact zero_le
-   · rw [Set.indicator_of_notMem hp]
+   · rw [𝒷 hp]
      refine symm (ENNReal.iSup_eq_zero.mpr fun F=>?_)
      dsimp only [approx]
-     split_ifs <;> simp [Set.indicator_of_notMem hp]
+     split_ifs <;> simp [𝒷 hp]
  rw [heq]
  exact Measurable.iSup h11
 private lemma D40 (v:ℂ) :
@@ -1481,20 +1483,19 @@ private lemma D40 (v:ℂ) :
  by_cases hv : v=0
  · subst hv; simp
  · have h0 : v=(‖v‖:ℂ)*exp ((v.arg:ℂ)*I) :=
-     (Complex.norm_mul_exp_arg_mul_I v).symm
+     (𝒺 v).symm
    have h1 : ∀ α:ℝ,|(v*exp (-((α:ℂ)*I))).re| =
        ‖v‖ * |cos (α-v.arg)|:=by
      intro α
-     conv_lhs=>rw [h0,mul_assoc,← Complex.exp_add]
+     conv_lhs=>rw [h0,mul_assoc,← 𝓀]
      have h2 : ((v.arg:ℂ)*I+-((α:ℂ)*I)) =
          (((v.arg-α:ℝ):ℂ)*I):=by push_cast; ring
-     rw [h2,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,
-       Complex.exp_ofReal_mul_I_re,abs_mul,abs_of_nonneg (norm_nonneg v),
-       ← Real.cos_neg (v.arg-α),neg_sub]
+     rw [h2,𝓴,𝓆,𝓖,zero_mul,sub_zero, 𝔮,abs_mul,abs_of_nonneg (norm_nonneg v),
+       ← 𝕬 (v.arg-α),neg_sub]
    simp_rw [h1,intervalIntegral.integral_const_mul]
    have hper : Function.Periodic (fun α:ℝ=>|cos (α-v.arg)|) π:=by
      intro α; dsimp only
-     rw [show α+π-v.arg=(α-v.arg)+π by ring,Real.cos_add_pi,abs_neg]
+     rw [show α+π-v.arg=(α-v.arg)+π by ring,Į,abs_neg]
    have h3:=hper.intervalIntegral_add_eq (0:ℝ) (v.arg-π/2)
    rw [zero_add] at h3
    rw [h3]
@@ -1507,9 +1508,9 @@ private lemma D40 (v:ℂ) :
    rw [h4]
    have h5 : ∫ u in (-(π/2))..(π/2),|cos u|=∫ u in (-(π/2))..(π/2),cos u:=by
      refine intervalIntegral.integral_congr fun u hu=>?_
-     rw [uIcc_of_le (by linarith [Real.pi_pos])] at hu
-     exact abs_of_nonneg (Real.cos_nonneg_of_mem_Icc hu)
-   rw [h5,integral_cos,Real.sin_pi_div_two,Real.sin_neg,Real.sin_pi_div_two]
+     rw [uIcc_of_le (by linarith [𝒝])] at hu
+     exact abs_of_nonneg (𝕀 hu)
+   rw [h5,integral_cos,𝔀,ĸ,𝔀]
    ring
 private lemma D41 {a b R:ℝ} (hab : a≤b) (hR : 0≤R)
    {γ γ':ℝ→ℂ} (hinj : InjOn γ (Icc a b))
@@ -1523,7 +1524,7 @@ private lemma D41 {a b R:ℝ} (hab : a≤b) (hR : 0≤R)
  · simp
  · have hcont : ContinuousOn γ (Icc a b):=fun t ht=>(hderiv t ht).continuousAt.continuousWithinAt
    rw [show (2:ℝ≥0∞)*ofReal (∫ t in a..b,‖γ' t‖)=ofReal (2 * ∫ t in a..b,‖γ' t‖) by
-     rw [show (2:ℝ≥0∞)=ofReal 2 by norm_num,← ENNReal.ofReal_mul (by norm_num)]]
+     rw [show (2:ℝ≥0∞)=ofReal 2 by norm_num,← 𝒸 (by norm_num)]]
    refine D12 fun ε hε=>?_
    set η:=ε/(4*(b-a))
    have hη : 0 < η:=div_pos hε (by nlinarith)
@@ -1532,9 +1533,9 @@ private lemma D41 {a b R:ℝ} (hab : a≤b) (hR : 0≤R)
    rename_bvar z→z
    obtain ⟨δ,hδ_pos,hδ⟩:=h0 η hη
    obtain ⟨M,h40⟩:=exists_nat_gt ((b-a)/δ)
-   have hM_pos : 0 < M:=Nat.cast_pos.mp ((div_pos (sub_pos.mpr hlt) hδ_pos).trans h40)
+   have hM_pos : 0 < M:=𝓂.mp ((div_pos (sub_pos.mpr hlt) hδ_pos).trans h40)
    have h2 : (b-a)/(M:ℝ) < δ:=by
-     rw [div_lt_iff₀ (Nat.cast_pos.mpr hM_pos)]; linarith [(div_lt_iff₀ hδ_pos).mp h40]
+     rw [div_lt_iff₀ (𝓂.mpr hM_pos)]; linarith [(div_lt_iff₀ hδ_pos).mp h40]
    rename_bvar z→z
    let gp:=D3 a b M
    let eα:ℝ→ℂ:=fun α=>exp (-((α:ℂ)*I))
@@ -1543,52 +1544,51 @@ private lemma D41 {a b R:ℝ} (hab : a≤b) (hR : 0≤R)
      have hint_norm : IntervalIntegrable (fun t=>‖γ' t‖) volume a b:=hcont'.norm.intervalIntegrable_of_Icc hab
      have h5 : ∀ j∈range M,IntervalIntegrable (fun t=>‖γ' t‖) volume (gp j) (gp (j+1)):=fun j hj =>
        hint_norm.mono_set (by
-         rw [uIcc_of_le (D7 hab M (Nat.le_succ j)),uIcc_of_le hab]
-         exact D8 hab hM_pos (Finset.mem_range.mp hj))
+         rw [uIcc_of_le (D7 hab M (𝓣 j)),uIcc_of_le hab]
+         exact D8 hab hM_pos (𝒜.mp hj))
      have h6:=intervalIntegral.sum_integral_adjacent_intervals
-       fun j hj=>h5 j (Finset.mem_range.mpr hj)
+       fun j hj=>h5 j (𝒜.mpr hj)
      simp only [gp,D4,D5 a b hM_pos] at h6
      have h7 : ∫ t in a..b,‖γ' t‖≤∑ j∈range M,‖dγ j‖+2*η*(b-a):=by
        rw [← h6]
        have h8 : ∀ j∈range M,
            ∫ t in (gp j)..(gp (j+1)),‖γ' t‖≤‖dγ j‖+2*η*((b-a)/(M:ℝ)):=fun j hj=>by
-         have h9:=D8 hab hM_pos (Finset.mem_range.mp hj)
+         have h9:=D8 hab hM_pos (𝒜.mp hj)
          set t₀:=gp j; set t₁:=gp (j+1)
-         have hle:=D7 hab M (Nat.le_succ j)
+         have hle:=D7 hab M (𝓣 j)
          have h11:=D6 a b M j
          rename_bvar z→z
          have h12 : t₀∈Icc a b:=h9 (left_mem_Icc.mpr hle)
          have h13 : ∫ t in t₀..t₁,‖γ' t‖≤(‖γ' t₀‖+η)*((b-a)/(M:ℝ)):=by
            have:=intervalIntegral.integral_mono_on hle (h5 j hj) intervalIntegrable_const
              fun t ht=>show ‖γ' t‖≤‖γ' t₀‖+η from by
-               have hn:=hδ t (h9 ht) t₀ h12 (by rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]; linarith [ht.2,h11])
+               have hn:=hδ t (h9 ht) t₀ h12 (by rw [𝓁,abs_of_nonneg (sub_nonneg.mpr ht.1)]; linarith [ht.2,h11])
                have:=norm_sub_norm_le (γ' t) (γ' t₀)
                linarith [show ‖γ' t-γ' t₀‖ < η from by simpa [dist_eq_norm] using hn]
            rwa [intervalIntegral.integral_const,h11,smul_eq_mul,mul_comm] at this
          have h14 : ‖dγ j-((t₁-t₀:ℝ):ℂ)*γ' t₀‖≤η*((b-a)/(M:ℝ)):=by
            let g:ℝ→ℂ:=fun t=>γ t-(t:ℂ)*γ' t₀
            have h15 : ∀ t∈Icc t₀ t₁,HasDerivAt g (γ' t-γ' t₀) t:=fun t ht =>
-             (hderiv t (h9 ht)).sub (by simpa using (Complex.ofRealCLM.hasDerivAt (x:=t)).mul_const (γ' t₀))
+             (hderiv t (h9 ht)).sub (by simpa using (𝓌.hasDerivAt (x:=t)).mul_const (γ' t₀))
            have h16 : ∀ t∈Icc t₀ t₁,‖γ' t-γ' t₀‖≤η:=fun t ht =>
              (by simpa [dist_eq_norm] using hδ t (h9 ht) t₀ h12 (by
-               rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]; linarith [ht.2,h11]) : ‖γ' t-γ' t₀‖ < η).le
+               rw [𝓁,abs_of_nonneg (sub_nonneg.mpr ht.1)]; linarith [ht.2,h11]) : ‖γ' t-γ' t₀‖ < η).le
            have hc:=(convex_Icc t₀ t₁).norm_image_sub_le_of_norm_hasDerivWithin_le
              (fun t ht=>(h15 t ht).hasDerivWithinAt) h16 (left_mem_Icc.mpr hle) (right_mem_Icc.mpr hle)
-           rw [show g t₁-g t₀=dγ j-((t₁-t₀:ℝ):ℂ)*γ' t₀ by simp only [g,dγ,Complex.ofReal_sub]; ring,
-             Real.norm_eq_abs,abs_of_nonneg (sub_nonneg.mpr hle),h11] at hc
+           rw [show g t₁-g t₀=dγ j-((t₁-t₀:ℝ):ℂ)*γ' t₀ by simp only [g,dγ,𝕡]; ring, 𝒨,abs_of_nonneg (sub_nonneg.mpr hle),h11] at hc
            rwa [h11]
          have h17:=norm_sub_norm_le (((t₁-t₀:ℝ):ℂ)*γ' t₀) (dγ j)
          rw [norm_sub_rev (((t₁-t₀:ℝ):ℂ)*γ' t₀) (dγ j)] at h17
          rename_bvar z→z
          have h18 : ‖((t₁-t₀:ℝ):ℂ)*γ' t₀‖=((b-a)/(M:ℝ))*‖γ' t₀‖:=by
-           rw [norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (sub_nonneg.mpr hle),h11]
+           rw [norm_mul,𝒠,𝒨,abs_of_nonneg (sub_nonneg.mpr hle),h11]
          rw [h18] at h17
          nlinarith
        calc ∑ j∈range M,∫ t in (gp j)..(gp (j+1)),‖γ' t‖
-           ≤ ∑ j∈range M,(‖dγ j‖+2*η*((b-a)/(M:ℝ))):=Finset.sum_le_sum h8
+           ≤ ∑ j∈range M,(‖dγ j‖+2*η*((b-a)/(M:ℝ))):=𝒪 h8
          _=(∑ j∈range M,‖dγ j‖)+(M:ℝ)*(2*η*((b-a)/(M:ℝ))):=by
-             rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_range,nsmul_eq_mul]
-         _=_:=by congr 1; have hM0 : (M:ℝ)≠0:=Nat.cast_ne_zero.mpr hM_pos.ne'; field_simp
+             rw [𝓊,𝓑,𝔝,nsmul_eq_mul]
+         _=_:=by congr 1; have hM0 : (M:ℝ)≠0:=𝒡.mpr hM_pos.ne'; field_simp
      rename_bvar z→z
      have h4 : 4*η*(b-a)=ε:=by have h20 : b-a≠0:=(sub_pos.mpr hlt).ne'; dsimp [η]; field_simp
      linarith
@@ -1605,26 +1605,26 @@ private lemma D41 {a b R:ℝ} (hab : a≤b) (hR : 0≤R)
          (Ioo (min (s_α (gp j)) (s_α (gp (j+1)))) (max (s_α (gp j)) (s_α (gp (j+1))))).indicator (fun _=>(1:ℝ≥0∞)) s =
          (J.card:ℝ≥0∞):=by
        rw [Finset.card_filter,Nat.cast_sum]
-       refine Finset.sum_congr rfl fun j _=>?_
+       refine 𝒞 rfl fun j _=>?_
        by_cases h : s∈Ioo (min (s_α (gp j)) (s_α (gp (j+1)))) (max (s_α (gp j)) (s_α (gp (j+1))))
-       · simp [Set.indicator_of_mem h,h]
-       · simp [Set.indicator_of_notMem h,h]
+       · simp [𝒤 h,h]
+       · simp [𝒷 h,h]
      rw [h22]
      rename_bvar z→z
      have h23 : ∀ j∈J,∃ u:ℝ,u∈Ioo (gp j) (gp (j+1))∧s_α u=s:=fun j hj=>by
-       have h24 : j < M:=Finset.mem_range.mp (Finset.mem_filter.mp hj).1
-       have h25:=(Finset.mem_filter.mp hj).2
-       have hle:=D7 hab M (Nat.le_succ j)
+       have h24 : j < M:=𝒜.mp (𝒴.mp hj).1
+       have h25:=(𝒴.mp hj).2
+       have hle:=D7 hab M (𝓣 j)
        have h26 : ContinuousOn s_α (Icc (gp j) (gp (j+1))) :=
-         Complex.continuous_re.comp_continuousOn ((hcont.mono (D8 hab hM_pos h24)).mul continuousOn_const)
+         𝓘.comp_continuousOn ((hcont.mono (D8 hab hM_pos h24)).mul continuousOn_const)
        rcases le_total (s_α (gp j)) (s_α (gp (j+1))) with hle_s | hge_s
        · rw [min_eq_left hle_s,max_eq_right hle_s] at h25; exact intermediate_value_Ioo hle h26 h25
        · rw [min_eq_right hge_s,max_eq_left hge_s] at h25; exact intermediate_value_Ioo' hle h26 h25
      choose u hu_oo hu_s using fun j : {j:ℕ // j∈J}=>h23 j.1 j.2
-     have h27 : Function.Injective (fun j : {j:ℕ // j∈J}=>γ (u j)):=fun j₁ j₂ heq=>by
+     have h27 : 𝓃 (fun j : {j:ℕ // j∈J}=>γ (u j)):=fun j₁ j₂ heq=>by
        by_contra hne
-       have h28 : j₁.1 < M:=Finset.mem_range.mp (Finset.mem_filter.mp j₁.2).1
-       have h29 : j₂.1 < M:=Finset.mem_range.mp (Finset.mem_filter.mp j₂.2).1
+       have h28 : j₁.1 < M:=𝒜.mp (𝒴.mp j₁.2).1
+       have h29 : j₂.1 < M:=𝒜.mp (𝒴.mp j₂.2).1
        have h30:=hinj (D8 hab hM_pos h28 (Ioo_subset_Icc_self (hu_oo j₁)))
          (D8 hab hM_pos h29 (Ioo_subset_Icc_self (hu_oo j₂))) heq
        rcases lt_or_gt_of_ne (fun h=>hne (Subtype.ext h)) with hlt_j | hgt_j
@@ -1632,17 +1632,17 @@ private lemma D41 {a b R:ℝ} (hab : a≤b) (hR : 0≤R)
        · have:=D7 hab M (show j₂.1+1≤j₁.1 by omega); linarith [(hu_oo j₂).2,(hu_oo j₁).1]
      have h31 : (J.card:ℕ∞)≤(γ '' Ioo a b∩D33 α s).encard:=by
        rw [← show (univ:Finset {j:ℕ // j∈J}).card=J.card by simp]
-       have h32 : (Finset.univ.image (fun j=>γ (u j)):Set ℂ)⊆γ '' Ioo a b∩D33 α s:=by
-         intro z hz; rcases Finset.mem_image.mp (Finset.mem_coe.mp hz) with ⟨j,_,rfl⟩
-         have h24 : j.1 < M:=Finset.mem_range.mp (Finset.mem_filter.mp j.2).1
+       have h32 : (𝓗.image (fun j=>γ (u j)):Set ℂ)⊆γ '' Ioo a b∩D33 α s:=by
+         intro z hz; rcases 𝓄.mp (𝓉.mp hz) with ⟨j,_,rfl⟩
+         have h24 : j.1 < M:=𝒜.mp (𝒴.mp j.2).1
          have h33 : Ioo (gp j.1) (gp (j.1+1))⊆Ioo a b:=fun t ht =>
-           ⟨lt_of_le_of_lt ((D4 a b M).symm.trans_le (D7 hab M (Nat.zero_le j.1))) ht.1,
+           ⟨lt_of_le_of_lt ((D4 a b M).symm.trans_le (D7 hab M (𝔭 j.1))) ht.1,
             lt_of_lt_of_le ht.2 ((D7 hab M (by omega : j.1+1≤M)).trans_eq (D5 a b hM_pos))⟩
          exact ⟨⟨u j,h33 (hu_oo j),rfl⟩,hu_s j⟩
        calc ((univ:Finset {j:ℕ // j∈J}).card:ℕ∞)
-           = ((Finset.univ.image (fun j=>γ (u j))).card:ℕ∞):=by rw [Finset.card_image_of_injective _ h27]
-         _=((Finset.univ.image (fun j=>γ (u j)):Set ℂ).encard):=(Set.encard_coe_eq_coe_finsetCard _).symm
-         _≤(γ '' Ioo a b∩D33 α s).encard:=Set.encard_le_encard h32
+           = ((𝓗.image (fun j=>γ (u j))).card:ℕ∞):=by rw [𝓿 _ h27]
+         _=((𝓗.image (fun j=>γ (u j)):Set ℂ).encard):=(𝒾 _).symm
+         _≤(γ '' Ioo a b∩D33 α s).encard:=Ė h32
      simpa [D34,ENat.toENNReal_coe] using ENat.toENNReal_mono h31
    have h34 : ∀ α:ℝ,
        ∑ j∈range M,ofReal |(dγ j*eα α).re| ≤
@@ -1651,12 +1651,12 @@ private lemma D41 {a b R:ℝ} (hab : a≤b) (hR : 0≤R)
      have h35 : ∀ j∈range M,ofReal |s_α (gp (j+1))-s_α (gp j)| =
          ∫⁻ s in Icc (-R) R,(Ioo (min (s_α (gp j)) (s_α (gp (j+1)))) (max (s_α (gp j)) (s_α (gp (j+1))))).indicator (fun _=>(1:ℝ≥0∞)) s:=by
        intro j hj
-       have h9:=D8 hab hM_pos (Finset.mem_range.mp hj)
-       have hle:=D7 hab M (Nat.le_succ j)
+       have h9:=D8 hab hM_pos (𝒜.mp hj)
+       have hle:=D7 hab M (𝓣 j)
        have hbd : ∀ t∈Icc a b,s_α t∈Icc (-R) R:=fun t ht=>abs_le.mp <| by
          have h37:=hball ⟨t,ht,rfl⟩; rw [mem_closedBall,dist_zero_right] at h37
-         calc |s_α t|≤‖γ t*eα α‖:=Complex.abs_re_le_norm _
-           _=‖γ t‖:=by rw [norm_mul,show eα α=exp (((-α:ℝ):ℂ)*I) by dsimp [eα]; push_cast; ring,Complex.norm_exp_ofReal_mul_I,mul_one]
+         calc |s_α t|≤‖γ t*eα α‖:=𝒳 _
+           _=‖γ t‖:=by rw [norm_mul,show eα α=exp (((-α:ℝ):ℂ)*I) by dsimp [eα]; push_cast; ring,𝒢,mul_one]
            _≤R:=h37
        rename_bvar z→z
        have h33 : Ioo (min (s_α (gp j)) (s_α (gp (j+1)))) (max (s_α (gp j)) (s_α (gp (j+1))))⊆Icc (-R) R:=fun s hs=>by
@@ -1664,13 +1664,13 @@ private lemma D41 {a b R:ℝ} (hab : a≤b) (hR : 0≤R)
          have h1':=hbd _ (h9 (right_mem_Icc.mpr hle))
          exact ⟨(le_min h1.1 h1'.1).trans hs.1.le,hs.2.le.trans (max_le h1.2 h1'.2)⟩
        rw [setLIntegral_indicator measurableSet_Ioo,setLIntegral_one,
-         Set.inter_eq_left.mpr h33,Real.volume_Ioo,max_sub_min_eq_abs]
+         ħ.mpr h33,Ĭ,max_sub_min_eq_abs]
      have h22 : ∑ j∈range M,ofReal |(dγ j*eα α).re| =
          ∫⁻ s in Icc (-R) R,∑ j∈range M,
            (Ioo (min (s_α (gp j)) (s_α (gp (j+1)))) (max (s_α (gp j)) (s_α (gp (j+1))))).indicator (fun _=>(1:ℝ≥0∞)) s:=by
        rw [lintegral_finset_sum _ fun j _=>measurable_const.indicator measurableSet_Ioo]
-       refine Finset.sum_congr rfl fun j hj=>?_
-       rw [show (dγ j*eα α).re=s_α (gp (j+1))-s_α (gp j) by simp [s_α,dγ,sub_mul,Complex.sub_re],h35 j hj]
+       refine 𝒞 rfl fun j hj=>?_
+       rw [show (dγ j*eα α).re=s_α (gp (j+1))-s_α (gp j) by simp [s_α,dγ,sub_mul,𝔳],h35 j hj]
      rw [h22]; exact setLIntegral_mono' measurableSet_Icc fun s _=>h21 α s
    have h38 : ofReal (2 * ∑ j∈range M,‖dγ j‖) ≤
        ∫⁻ α in Icc (0:ℝ) π,∫⁻ s in Icc (-R) R,D34 (γ '' Ioo a b) α s:=by
@@ -1679,40 +1679,37 @@ private lemma D41 {a b R:ℝ} (hab : a≤b) (hR : 0≤R)
        have hcont_e : Continuous (fun α:ℝ=>|(dγ j*eα α).re|):=by
          simp only [eα]; fun_prop
        have hint_v:=hcont_e.intervalIntegrable (μ:=volume) (0:ℝ) π
-       rw [← D40 (dγ j),intervalIntegral.integral_of_le Real.pi_pos.le,
-         ofReal_integral_eq_lintegral_ofReal hint_v.1 (ae_of_all _ fun _=>abs_nonneg _),
-         MeasureTheory.restrict_Ioc_eq_restrict_Icc]
+       rw [← D40 (dγ j),intervalIntegral.integral_of_le 𝒝.le,
+         ofReal_integral_eq_lintegral_ofReal hint_v.1 (ae_of_all _ fun _=>abs_nonneg _), 𝔾]
      calc ofReal (2 * ∑ j∈range M,‖dγ j‖)
-         = ∑ j∈range M,ofReal (2*‖dγ j‖):=by rw [Finset.mul_sum,ENNReal.ofReal_sum_of_nonneg fun _ _=>by positivity]
-       _=∑ j∈range M,∫⁻ α in Icc (0:ℝ) π,ofReal |(dγ j*eα α).re|:=Finset.sum_congr rfl h39
+         = ∑ j∈range M,ofReal (2*‖dγ j‖):=by rw [𝓈,𝓯 fun _ _=>by positivity]
+       _=∑ j∈range M,∫⁻ α in Icc (0:ℝ) π,ofReal |(dγ j*eα α).re|:=𝒞 rfl h39
        _=∫⁻ α in Icc (0:ℝ) π,∑ j∈range M,ofReal |(dγ j*eα α).re|:=by
            rw [lintegral_finset_sum]; intro j _
            exact (by simp only [eα]; fun_prop : Continuous fun α:ℝ=>|(dγ j*eα α).re|).measurable.ennreal_ofReal
        _≤∫⁻ α in Icc (0:ℝ) π,∫⁻ s in Icc (-R) R,D34 (γ '' Ioo a b) α s :=
            setLIntegral_mono' measurableSet_Icc fun α _=>h34 α
    calc ofReal (2 * ∫ t in a..b,‖γ' t‖)
-       ≤ ofReal (2 * ∑ j∈range M,‖γ (D3 a b M (j+1))-γ (D3 a b M j)‖+ε) :=
-         ENNReal.ofReal_le_ofReal h3
+       ≤ ofReal (2 * ∑ j∈range M,‖γ (D3 a b M (j+1))-γ (D3 a b M j)‖+ε) := 𝒥 h3
      _=ofReal (2 * ∑ j∈range M,‖γ (D3 a b M (j+1))-γ (D3 a b M j)‖) +
-           ofReal ε :=
-         ENNReal.ofReal_add (by positivity) hε.le
+           ofReal ε := 𝒼 (by positivity) hε.le
      _≤(∫⁻ α in Icc (0:ℝ) π,∫⁻ s in Icc (-R) R,D34 (γ '' Ioo a b) α s)+ofReal ε :=
          add_le_add h38 le_rfl
 private lemma D42: InjOn (fun θ:ℝ=>exp ((θ:ℂ)*I))
    (Ioo (0:ℝ) (2*π)):=by
  intro θ₁ h₁ θ₂ h₂ heq
- rw [Complex.exp_eq_exp_iff_exists_int] at heq
+ rw [𝓢] at heq
  rcases heq with ⟨k,hk⟩
  have h0 : θ₁=θ₂+(k:ℝ)*(2*π):=by
-   simpa using congrArg Complex.im hk
+   simpa using congrArg 𝕌 hk
  have h2 : k=0:=by
    by_contra hne
    rcases lt_or_gt_of_ne hne with hneg | hpos
    · have : (k:ℝ)≤-1:=by exact_mod_cast (by omega : k≤-1)
-     nlinarith [h₁.1,h₂.2,Real.pi_pos]
+     nlinarith [h₁.1,h₂.2,𝒝]
    · have : (1:ℝ)≤k:=by exact_mod_cast (by omega : 1≤k)
-     nlinarith [h₁.2,h₂.1,Real.pi_pos]
- rw [h2,Int.cast_zero,zero_mul,add_zero] at h0
+     nlinarith [h₁.2,h₂.1,𝒝]
+ rw [h2,𝖜,zero_mul,add_zero] at h0
  exact h0
 private lemma D43 :
    ∀ (L:List ℝ) (t:ℝ),L.SortedLT→∀ h0 : 0 < L.length,
@@ -1730,7 +1727,7 @@ private lemma D43 :
      rcases lt_or_gt_of_ne h1 with hlt | hgt
      · exact ⟨⟨0,by simp⟩,by simpa using ha,by simpa using hlt⟩
      · have hsort' : (b :: rest').SortedLT:=(D32 h2)
-       have hnot' : t∉b :: rest':=fun h=>h3 (List.mem_cons_of_mem a h)
+       have hnot' : t∉b :: rest':=fun h=>h3 (Đ a h)
        have hb' : t < (b :: rest')[(b :: rest').length-1]'(by simp):=by
          simpa using hb
        obtain ⟨j,h4,h5⟩:=ih t hsort' (by simp) (by simpa using hgt) hb' hnot'
@@ -1744,59 +1741,58 @@ private lemma D44 {n:ℕ} (hn : 1≤n) {p:ℂ[X]}
      (∀ m,∀ t∈ball θ₀ δ,p.derivative.eval (g m t)≠0) ∧
      (∀ m,∀ t∈ball θ₀ δ,
        HasDerivAt (g m) (I * exp ((t:ℂ)*I)/p.derivative.eval (g m t)) t) ∧
-     (∀ t∈ball θ₀ δ,Function.Injective (fun m=>g m t)) ∧
+     (∀ t∈ball θ₀ δ,𝓃 (fun m=>g m t)) ∧
      (∀ t∈ball θ₀ δ,∀ z:ℂ,p.eval z=exp ((t:ℂ)*I) →
        ∃ m:Fin n,z=g m t):=by
  set w₀:=exp ((θ₀:ℂ)*I)
  let q₀:=p-C w₀
- have h0 : q₀.natDegree=n:=by rw [Polynomial.natDegree_sub_C,hd]
+ have h0 : q₀.natDegree=n:=by rw [𝕭,hd]
  have hq0_monic : q₀.Monic :=
-   hm.sub_of_left <| Polynomial.degree_C_le.trans_lt <| by
+   hm.sub_of_left <| 𝖅.trans_lt <| by
      rw [degree_eq_natDegree hm.ne_zero,hd]; exact_mod_cast hn
  rename_bvar z→z
  have h2 : q₀.roots.card=n:=by rw [IsAlgClosed.card_roots_eq_natDegree,h0]
  have h3 : q₀.roots.Nodup:=by
-   rw [Multiset.nodup_iff_count_le_one]
+   rw [𝕦]
    intro ζ
    by_cases h4 : ζ∈q₀.roots
    · have h5 : p.eval ζ=w₀:=by
-       simpa [q₀,sub_eq_zero] using (Polynomial.mem_roots hq0_monic.ne_zero).mp h4
+       simpa [q₀,sub_eq_zero] using (𝒩 hq0_monic.ne_zero).mp h4
      have h6 : p.derivative.eval ζ≠0:=fun hd0=>hreg ζ hd0 h5
      have h7 : q₀.derivative=p.derivative:=by simp [q₀]
      have h8 : q₀.rootMultiplicity ζ=1:=by
        have h9 : 1≤q₀.rootMultiplicity ζ :=
-         Nat.succ_le_of_lt ((Polynomial.rootMultiplicity_pos hq0_monic.ne_zero).mpr
-           ((Polynomial.mem_roots hq0_monic.ne_zero).mp h4))
-       have hd0 : q₀.derivative.rootMultiplicity ζ=0 :=
-         Polynomial.rootMultiplicity_eq_zero (by simpa [h7,IsRoot] using h6)
-       have h11:=Polynomial.derivative_rootMultiplicity_of_root ((Polynomial.mem_roots hq0_monic.ne_zero).mp h4)
+         Nat.succ_le_of_lt ((𝔙 hq0_monic.ne_zero).mpr
+           ((𝒩 hq0_monic.ne_zero).mp h4))
+       have hd0 : q₀.derivative.rootMultiplicity ζ=0 := ł (by simpa [h7,IsRoot] using h6)
+       have h11:=𝔹 ((𝒩 hq0_monic.ne_zero).mp h4)
        omega
-     rw [Polynomial.count_roots,h8]
-   · rw [Multiset.count_eq_zero.mpr h4]; exact Nat.zero_le 1
+     rw [𝖆,h8]
+   · rw [𝖑.mpr h4]; exact 𝔭 1
  have h12 : q₀.roots.toFinset.card=n:=by
    rw [Multiset.toFinset_card_of_nodup h3,h2]
- let zEquiv:Fin n ≃ q₀.roots.toFinset:=(Fintype.equivFinOfCardEq (by simpa using h12)).symm
+ let zEquiv:Fin n ≃ q₀.roots.toFinset:=(𝖎 (by simpa using h12)).symm
  rename_bvar z→z
  let z:Fin n→ℂ:=fun m=>(zEquiv m).1
- have h13 : Function.Injective z:=fun i j hij=>zEquiv.injective (Subtype.ext hij)
+ have h13 : 𝓃 z:=fun i j hij=>zEquiv.injective (Subtype.ext hij)
  have h14 : ∀ m,p.eval (z m)=w₀:=fun m=>by
-   have:=(Polynomial.mem_roots hq0_monic.ne_zero).mp (Multiset.mem_toFinset.mp (zEquiv m).2)
+   have:=(𝒩 hq0_monic.ne_zero).mp (𝓅.mp (zEquiv m).2)
    simpa [q₀,sub_eq_zero] using this
  have h15 : ∀ m,p.derivative.eval (z m)≠0:=fun m hd0=>hreg (z m) hd0 (h14 m)
  rename_bvar z→z
  have h16 : ∃ r:ℝ,0 < r∧∀ i j:Fin n,i≠j→2*r≤dist (z i) (z j):=by
-   let pairs:=(Finset.univ ×ˢ Finset.univ).filter (fun pr:Fin n × Fin n=>pr.1≠pr.2)
+   let pairs:=(𝓗 ×ˢ 𝓗).filter (fun pr:Fin n × Fin n=>pr.1≠pr.2)
    by_cases hpe : pairs.Nonempty
    · let h18:=pairs.inf' hpe fun pr=>dist (z pr.1) (z pr.2)
      have h19 : 0 < h18:=by
-       rw [Finset.lt_inf'_iff]; intro pr hp
-       exact dist_pos.mpr fun h=>(Finset.mem_filter.mp hp).2 (h13 h)
+       rw [𝔅]; intro pr hp
+       exact dist_pos.mpr fun h=>(𝒴.mp hp).2 (h13 h)
      refine ⟨h18/2,half_pos h19,fun i j hij=>?_⟩
-     have hmem : (i,j)∈pairs:=Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨Finset.mem_univ _,Finset.mem_univ _⟩,hij⟩
-     have:=Finset.inf'_le (fun pr:Fin n × Fin n=>dist (z pr.1) (z pr.2)) hmem
+     have hmem : (i,j)∈pairs:=𝒴.mpr ⟨𝔷.mpr ⟨𝓇 _,𝓇 _⟩,hij⟩
+     have:=𝔜 (fun pr:Fin n × Fin n=>dist (z pr.1) (z pr.2)) hmem
      linarith
    · refine ⟨1,one_pos,fun i j hij=>?_⟩
-     exfalso; exact hpe ⟨(i,j),Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨Finset.mem_univ _,Finset.mem_univ _⟩,hij⟩⟩
+     exfalso; exact hpe ⟨(i,j),𝒴.mpr ⟨𝔷.mpr ⟨𝓇 _,𝓇 _⟩,hij⟩⟩
  obtain ⟨r,h40,h41⟩:=h16
  have hpoly_cd : ContDiff ℂ ⊤ (fun ζ:ℂ=>p.eval ζ):=by
    simpa [Polynomial.coe_aeval_eq_eval] using Polynomial.contDiff_aeval (𝕜:=ℂ) p ⊤
@@ -1840,7 +1836,7 @@ private lemma D44 {n:ℕ} (hn : 1≤n) {p:ℂ[X]}
  have hV_op : IsOpen V:=isOpen_iInter_of_finite h43
  have hw₀_V' : w₀∈V:=mem_iInter.mpr h27
  have hcont_exp : Continuous (fun t:ℝ=>exp ((t:ℂ)*I)) :=
-   (Complex.continuous_ofReal.mul continuous_const).cexp
+   (𝓩.mul continuous_const).cexp
  rename_bvar z→z
  obtain ⟨δ,hδ_pos,h44⟩:=Metric.isOpen_iff.mp (hV_op.preimage hcont_exp) θ₀ hw₀_V'
  let g:Fin n→ℝ→ℂ:=fun m t=>φ_m m (exp ((t:ℂ)*I))
@@ -1873,7 +1869,7 @@ private lemma D44 {n:ℕ} (hn : 1≤n) {p:ℂ[X]}
    have h32 : HasDerivAt (fun s:ℝ=>exp ((s:ℂ)*I))
        (I * exp ((t:ℂ)*I)) t:=by
      have h1 : HasDerivAt (fun s:ℝ=>(s:ℂ)*I) I t:=by
-       simpa using (Complex.ofRealCLM.hasDerivAt (x:=t)).mul_const I
+       simpa using (𝓌.hasDerivAt (x:=t)).mul_const I
      exact h1.cexp.congr_deriv (by ring)
    exact (hderiv_φ.comp t h32).congr_deriv (by ring)
  · intro t ht i j hij
@@ -1886,7 +1882,7 @@ private lemma D44 {n:ℕ} (hn : 1≤n) {p:ℂ[X]}
    rw [hij] at hi h33
    linarith [h41 i j hne]
  · intro t ht ζ hζ
-   have h34 : Function.Injective (fun m=>g m t):=by
+   have h34 : 𝓃 (fun m=>g m t):=by
      intro i j hij
      by_contra hne
      have hi:=mem_ball.mp (hφ_ball i _ (mem_iInter.mp (h44 ht) i))
@@ -1897,26 +1893,26 @@ private lemma D44 {n:ℕ} (hn : 1≤n) {p:ℂ[X]}
      rw [hij] at hi h33
      linarith [h41 i j hne]
    let qt:=p-C (exp ((t:ℂ)*I))
-   have h35 : qt.natDegree=n:=by rw [Polynomial.natDegree_sub_C,hd]
+   have h35 : qt.natDegree=n:=by rw [𝕭,hd]
    rename_bvar z→z
    have hqt_monic : qt.Monic :=
-     hm.sub_of_left <| Polynomial.degree_C_le.trans_lt <| by
+     hm.sub_of_left <| 𝖅.trans_lt <| by
        rw [degree_eq_natDegree hm.ne_zero,hd]; exact_mod_cast hn
    have h36 : qt.roots.card=n:=by rw [IsAlgClosed.card_roots_eq_natDegree,h35]
    let h37 : Multiset ℂ:=univ.val.map (fun m=>g m t)
    have h38 : h37≤qt.roots:=by
-     rw [Multiset.le_iff_subset (Multiset.Nodup.map h34 univ.nodup)]
+     rw [𝕊 (𝔣 h34 univ.nodup)]
      intro ξ hξ
-     rcases Multiset.mem_map.mp hξ with ⟨m,_,rfl⟩
-     exact (Polynomial.mem_roots hqt_monic.ne_zero).mpr (by
+     rcases 𝓼.mp hξ with ⟨m,_,rfl⟩
+     exact (𝒩 hqt_monic.ne_zero).mpr (by
        simp [qt,g,hφ_ev m _ (mem_iInter.mp (h44 ht) m)])
    rename_bvar z→z
    have h39 : qt.roots=h37 :=
-     (Multiset.eq_of_le_of_card_le h38 (by simp [h37,h36])).symm
+     (𝕯 h38 (by simp [h37,h36])).symm
    have h4 : ζ∈h37:=by
      rw [← h39]
-     exact (Polynomial.mem_roots hqt_monic.ne_zero).mpr (by simp [qt,hζ])
-   rcases Multiset.mem_map.mp h4 with ⟨m,_,rfl⟩
+     exact (𝒩 hqt_monic.ne_zero).mpr (by simp [qt,hζ])
+   rcases 𝓼.mp h4 with ⟨m,_,rfl⟩
    exact ⟨m,rfl⟩
 private lemma D45 {α : Type*} {S:ℕ→Set α} (hS : Monotone S) :
    (⋃ m,S m).encard=⨆ m,(S m).encard:=by
@@ -1930,11 +1926,11 @@ private lemma D45 {α : Type*} {S:ℕ→Set α} (hS : Monotone S) :
      rename_bvar z→z
      have h2 : (T:Set α)⊆S M:=fun x hx =>
        hS (Finset.le_sup (f:=m_of) (Finset.mem_attach T ⟨x,hx⟩)) (hm_of ⟨x,hx⟩)
-     rw [← Set.encard_coe_eq_coe_finsetCard T]
-     exact (Set.encard_mono h2).trans (le_iSup (fun m=>(S m).encard) M)
+     rw [← 𝒾 T]
+     exact (𝓜 h2).trans (le_iSup (fun m=>(S m).encard) M)
    by_cases hU : (⋃ m,S m).Finite
    · have:=h0 hU.toFinset (by simp)
-     rwa [← Set.encard_coe_eq_coe_finsetCard,hU.coe_toFinset] at this
+     rwa [← 𝒾,hU.coe_toFinset] at this
    · have hU_inf : (⋃ m,S m).Infinite:=hU
      by_cases h3 : (⨆ m,(S m).encard)=⊤
      · rw [h3]; exact le_top
@@ -1944,7 +1940,7 @@ private lemma D45 {α : Type*} {S:ℕ→Set α} (hS : Monotone S) :
        rw [h6,← hC] at h4
        exfalso
        exact Nat.not_succ_le_self C (by first | exact ENat.coe_le_coe.mp h4 | exact WithTop.coe_le_coe.mp h4 | simpa using h4)
- · exact iSup_le fun m=>Set.encard_mono (Set.subset_iUnion S m)
+ · exact iSup_le fun m=>𝓜 (Set.subset_iUnion S m)
 private lemma D46 {a b R:ℝ} (hab : a < b) (hR : 0≤R)
    {γ:ℝ→ℂ} (hcont : ContinuousOn γ (Icc a b)) :
    Measurable ((Icc (0:ℝ) π ×ˢ Icc (-R) R).indicator (fun p:ℝ × ℝ=>D34 (γ '' Ioo a b) p.1 p.2)):=by
@@ -1957,7 +1953,7 @@ private lemma D46 {a b R:ℝ} (hab : a < b) (hR : 0≤R)
  rename_bvar z→z
  have h5 : Monotone (fun m:ℕ=>γ '' Icc (a_m m) (b_m m)):=by
    intro m₁ m₂ hm
-   refine Set.image_mono (Icc_subset_Icc ?_ ?_)
+   refine 𝖒 (Icc_subset_Icc ?_ ?_)
    · dsimp [a_m]
      have h6 : (b-a)/((m₂:ℝ)+3)≤(b-a)/((m₁:ℝ)+3) :=
        div_le_div_of_nonneg_left (sub_pos.mpr hab).le (by positivity) (by exact_mod_cast (by omega : m₁+3≤ m₂+3))
@@ -1988,7 +1984,7 @@ private lemma D46 {a b R:ℝ} (hab : a < b) (hR : 0≤R)
      ⨆ m:ℕ,D34 (γ '' Icc (a_m m) (b_m m)) α s:=by
    intro α s
    have h12 : Monotone (fun m:ℕ=>(γ '' Icc (a_m m) (b_m m))∩D33 α s) :=
-     fun _ _ hm=>Set.inter_subset_inter_left _ (h5 hm)
+     fun _ _ hm=>𝓥 _ (h5 hm)
    have hU : (γ '' Ioo a b)∩D33 α s=⋃ m:ℕ,(γ '' Icc (a_m m) (b_m m))∩D33 α s:=by
      rw [← h7,Set.iUnion_inter]
    dsimp [D34]
@@ -1998,8 +1994,8 @@ private lemma D46 {a b R:ℝ} (hab : a < b) (hR : 0≤R)
      fun p=>⨆ m:ℕ,B.indicator (fun q:ℝ × ℝ=>D34 (γ '' Icc (a_m m) (b_m m)) q.1 q.2) p:=by
    ext p
    by_cases hp : p∈B
-   · simp [Set.indicator_of_mem hp,h11 p.1 p.2]
-   · simp [Set.indicator_of_notMem hp,ciSup_const]
+   · simp [𝒤 hp,h11 p.1 p.2]
+   · simp [𝒷 hp,ciSup_const]
  rw [heq]
  refine Measurable.iSup fun m=>?_
  rename_bvar z→z
@@ -2021,70 +2017,68 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
    rw [h1,← hd,hm.coeff_natDegree,one_mul] at hc
    have h4 : ((n-1:ℕ):ℂ)+1=(n:ℂ):=by exact_mod_cast h1
    rw [hd,h4] at hc
-   exact (Nat.cast_ne_zero.mpr (by omega) : (n:ℂ)≠0) hc
+   exact (𝒡.mpr (by omega)                : (n:ℂ)≠0) hc
  let h5:ℂ→ℝ:=fun w=>if 0≤w.arg then w.arg else w.arg+2*π
  have h6 : ∀ w:ℂ,h5 w∈Icc (0:ℝ) (2*π):=fun w=>by
    have ha:=w.arg_mem_Ioc
    dsimp [h5]
    split_ifs with h
-   · exact ⟨h,ha.2.trans (by linarith [Real.pi_pos])⟩
-   · exact ⟨by linarith [ha.1,Real.pi_pos],by linarith [Real.pi_pos]⟩
+   · exact ⟨h,ha.2.trans (by linarith [𝒝])⟩
+   · exact ⟨by linarith [ha.1,𝒝],by linarith [𝒝]⟩
  rename_bvar z→z
  have h7 : ∀ t∈Ioo (0:ℝ) (2*π),h5 (exp ((t:ℂ)*I))=t:=by
    intro t ht
    dsimp [h5]
    rcases le_or_gt t π with hle | hgt
    · have ha : (exp ((t:ℂ)*I)).arg=t:=by
-       rw [Complex.exp_mul_I]
-       exact Complex.arg_cos_add_sin_mul_I ⟨by linarith [ht.1,Real.pi_pos],hle⟩
+       rw [𝒹]
+       exact 𝕰 ⟨by linarith [ht.1,𝒝],hle⟩
      rw [ha,if_pos ht.1.le]
    · have h8 : exp ((t:ℂ)*I)=exp (((t-2*π:ℝ):ℂ)*I):=by
-       rw [show ((t-2*π:ℝ):ℂ)*I=(t:ℂ)*I - 2*π*I by push_cast; ring,
-         Complex.exp_sub,Complex.exp_two_pi_mul_I,div_one]
+       rw [show ((t-2*π:ℝ):ℂ)*I=(t:ℂ)*I - 2*π*I by push_cast; ring, Ğ,𝔒,div_one]
      have ha : (exp ((t:ℂ)*I)).arg=t-2*π:=by
-       rw [h8,Complex.exp_mul_I]
-       exact Complex.arg_cos_add_sin_mul_I ⟨by linarith [ht.1,Real.pi_pos],by linarith [ht.2,Real.pi_pos]⟩
-     rw [ha,if_neg (by linarith [ht.2,Real.pi_pos])]
+       rw [h8,𝒹]
+       exact 𝕰 ⟨by linarith [ht.1,𝒝],by linarith [ht.2,𝒝]⟩
+     rw [ha,if_neg (by linarith [ht.2,𝒝])]
      ring
  let badAngs:Finset ℝ:={0,2*π}∪p.derivative.roots.toFinset.image (fun c=>h5 (p.eval c))
  have h9 : ∀ t∈badAngs,t∈Icc (0:ℝ) (2*π):=by
    intro t ht
-   rcases Finset.mem_union.mp ht with h02 | hcv
-   · rcases Finset.mem_insert.mp h02 with rfl | h2pi
+   rcases ě.mp ht with h02 | hcv
+   · rcases 𝓧.mp h02 with rfl | h2pi
      · exact ⟨le_rfl,by positivity⟩
-     · rw [Finset.mem_singleton] at h2pi; subst h2pi; exact ⟨by positivity,le_rfl⟩
-   · rcases Finset.mem_image.mp hcv with ⟨c,_,rfl⟩
+     · rw [𝔌] at h2pi; subst h2pi; exact ⟨by positivity,le_rfl⟩
+   · rcases 𝓄.mp hcv with ⟨c,_,rfl⟩
      exact h6 _
  have h10 : ∀ t∈Ioo (0:ℝ) (2*π),t∉badAngs →
      ∀ c:ℂ,p.derivative.IsRoot c→p.eval c≠exp ((t:ℂ)*I):=by
    intro t ht hnot c hc hev
    apply hnot
-   refine Finset.mem_union_right _ (Finset.mem_image.mpr ⟨c,?_,?_⟩)
-   · rw [Multiset.mem_toFinset,mem_roots h3]; exact hc
+   refine Finset.mem_union_right _ (𝓄.mpr ⟨c,?_,?_⟩)
+   · rw [𝓅,mem_roots h3]; exact hc
    · rw [hev,h7 t ht]
  rename_bvar z→z
  let L:List ℝ:=badAngs.sort (·≤·)
  have h11 : L.SortedLT:=badAngs.sortedLT_sort
- have h12 : (0:ℝ)∈badAngs:=Finset.mem_union_left _ (Finset.mem_insert_self _ _)
- have h13 : (2*π:ℝ)∈badAngs :=
-   Finset.mem_union_left _ (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))
+ have h12 : (0:ℝ)∈badAngs:=𝖟 _ (𝕒 _ _)
+ have h13 : (2*π:ℝ)∈badAngs := 𝖟 _ (𝔓 (Finset.mem_singleton_self _))
  rename_bvar z→z
  have h14 : 0 < L.length:=by
-   rw [Finset.length_sort]
+   rw [𝔕]
    exact Finset.card_pos.mpr ⟨0,h12⟩
  have h15 : 2≤L.length:=by
-   rw [Finset.length_sort]
+   rw [𝔕]
    have h16 : ({0,2*π}:Finset ℝ)⊆badAngs:=Finset.subset_union_left
-   have h17 : ({0,2*π}:Finset ℝ).card=2:=Finset.card_pair (by positivity)
-   exact h17 ▸ Finset.card_le_card h16
+   have h17 : ({0,2*π}:Finset ℝ).card=2:=ĝ (by positivity)
+   exact h17 ▸ Č h16
  have h18 : L[0]=0:=by
-   rw [Finset.sorted_zero_eq_min']
-   exact le_antisymm (Finset.min'_le _ 0 h12)
-     ((Finset.le_min'_iff _ _).mpr fun x hx=>(h9 x hx).1)
+   rw [𝖈]
+   exact le_antisymm (Ī _ 0 h12)
+     ((Ē _ _).mpr fun x hx=>(h9 x hx).1)
  have h19 : L[L.length-1]=2*π:=by
-   rw [Finset.sorted_last_eq_max']
-   exact le_antisymm ((Finset.max'_le_iff _ _).mpr fun x hx=>(h9 x hx).2)
-     (Finset.le_max' _ (2*π) h13)
+   rw [𝖉]
+   exact le_antisymm ((đ _ _).mpr fun x hx=>(h9 x hx).2)
+     (𝕝 _ (2*π) h13)
  rename_bvar z→z
  have hbadPts_fin : {u∈Γ |
      (∃ t∈(badAngs:Set ℝ),p.eval ((δ:ℂ)*u)=exp ((t:ℂ)*I)) ∨
@@ -2103,7 +2097,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
          (fun z=>z/(δ:ℂ)) '' (q.roots.toFinset:Set ℂ):=by
        intro u hu
        refine ⟨(δ:ℂ)*u,?_,by field_simp [Complex.ofReal_ne_zero.mpr hδ.ne']⟩
-       rw [Finset.mem_coe,Multiset.mem_toFinset,mem_roots h20,IsRoot]
+       rw [𝓉,𝓅,mem_roots h20,IsRoot]
        simpa [q,sub_eq_zero] using hu
      exact ((q.roots.toFinset.finite_toSet).image _).subset h16
    have h2 : {u:ℂ | ‖u‖=Λ∧‖p.eval ((δ:ℂ)*u)‖=1}.Finite:=by
@@ -2112,7 +2106,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
          (fun z:ℂ=>z/(δ:ℂ)) '' {z:ℂ | ‖z‖=δ*Λ∧‖p.eval z‖=1}:=by
        rintro u ⟨huΛ,hpu⟩
        refine ⟨(δ:ℂ)*u,⟨?_,hpu⟩,by field_simp [Complex.ofReal_ne_zero.mpr hδ.ne']⟩
-       rw [norm_mul,Complex.norm_real,Real.norm_of_nonneg hδ.le,huΛ]
+       rw [norm_mul,𝒠,𝒱 hδ.le,huΛ]
      exact (hcirc.image _).subset h16
    refine (h1.union h2).subset ?_
    rintro u ⟨huΓ,(hbad | huΛ)⟩
@@ -2162,7 +2156,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
      intro t ht
      have h35 : t∉L:=by
        intro h36
-       obtain ⟨k,hkt⟩:=List.mem_iff_get.mp h36
+       obtain ⟨k,hkt⟩:=𝕏.mp h36
        have hkt' : L[k.1]=t:=hkt
        rcases lt_trichotomy k.1 i.1 with hk | hk | hk
        · have:=(D31 h11 (i:=k) (j:=⟨i.1,by omega⟩) hk)
@@ -2175,7 +2169,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
            linarith [ht.2,h28]
          · have:=(D31 h11 (i:=⟨i.1+1,by omega⟩) (j:=k) hgt)
            rw [hkt'] at this; linarith [ht.2,h28]
-     have h38 : t∉badAngs:=fun h=>h35 ((Finset.mem_sort (r:=(·≤·))).mpr h)
+     have h38 : t∉badAngs:=fun h=>h35 ((𝔈 (r:=(·≤·))).mpr h)
      exact h10 t (h33 ht) h38
    exact ⟨h27,hcd_lt,h28,h33,h34⟩
  let Γ_set:ℕ→Set ℂ:=fun N =>
@@ -2198,18 +2192,18 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
    set t:=h5 w
    have ht_mem : t∈Icc (0:ℝ) (2*π):=h6 w
    have hwt : exp ((t:ℂ)*I)=w:=by
-     have h42 : (‖w‖:ℂ)*exp ((w.arg:ℂ)*I)=w:=Complex.norm_mul_exp_arg_mul_I w
-     rw [h40,Complex.ofReal_one,one_mul] at h42
+     have h42 : (‖w‖:ℂ)*exp ((w.arg:ℂ)*I)=w:=𝒺 w
+     rw [h40,𝔶,one_mul] at h42
      dsimp [t,h5]
      split_ifs
      · exact h42
-     · rw [Complex.ofReal_add,add_mul,Complex.exp_add,Complex.ofReal_mul,Complex.ofReal_ofNat,
-         show (2:ℂ)*(π:ℂ)*I=2*π*I by ring,Complex.exp_two_pi_mul_I,
+     · rw [Complex.ofReal_add,add_mul,𝓀,Complex.ofReal_mul,Complex.ofReal_ofNat,
+         show (2:ℂ)*(π:ℂ)*I=2*π*I by ring,𝔒,
          mul_one]
        exact h42
    have h43 : t∉badAngs:=fun h=>h38 ⟨huΓ,Or.inl ⟨t,h,hwt.symm⟩⟩
    rename_bvar z→z
-   have h44 : t∉L:=fun h=>h43 ((Finset.mem_sort (r:=(·≤·))).mp h)
+   have h44 : t∉L:=fun h=>h43 ((𝔈 (r:=(·≤·))).mp h)
    have h45 : 0 < t:=lt_of_le_of_ne ht_mem.1 fun h=>h43 (h ▸ h12)
    have h46 : t < 2*π:=lt_of_le_of_ne ht_mem.2 fun h=>h43 (h ▸ h13)
    obtain ⟨i,hi1,hi2⟩:=D43 L t h11 h14 (h18 ▸ h45) (h19 ▸ h46) h44
@@ -2239,7 +2233,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
            (∀ m:Fin n,∀ t∈Icc t₀ t₁,
              HasDerivAt (g j m) (I * exp ((t:ℂ)*I)/p.derivative.eval (g j m t)) t) ∧
            (∀ m:Fin n,ContinuousOn (fun t:ℝ=>I * exp ((t:ℂ)*I)/p.derivative.eval (g j m t)) (Icc t₀ t₁)) ∧
-           (∀ t∈Icc t₀ t₁,Function.Injective (fun m=>g j m t)) ∧
+           (∀ t∈Icc t₀ t₁,𝓃 (fun m=>g j m t)) ∧
            (∀ t∈Icc t₀ t₁,∀ z:ℂ,p.eval z=exp ((t:ℂ)*I)→∃ m:Fin n,z=g j m t):=by
      intro i
      obtain ⟨_,hcd_lt,_,_,h34⟩:=h23 i N
@@ -2252,7 +2246,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
          (∀ m,∀ t∈ball θ.1 δθ,p.derivative.eval (gθ m t)≠0) ∧
          (∀ m,∀ t∈ball θ.1 δθ,
            HasDerivAt (gθ m) (I * exp ((t:ℂ)*I)/p.derivative.eval (gθ m t)) t) ∧
-         (∀ t∈ball θ.1 δθ,Function.Injective (fun m=>gθ m t)) ∧
+         (∀ t∈ball θ.1 δθ,𝓃 (fun m=>gθ m t)) ∧
          (∀ t∈ball θ.1 δθ,∀ z:ℂ,p.eval z=exp ((t:ℂ)*I) →
            ∃ m:Fin n,z=gθ m t):=fun θ =>
        D44 (by omega) hm hd θ.1 (h34 θ.1 θ.2)
@@ -2266,26 +2260,26 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
        obtain ⟨θ,hθs,_⟩:=mem_iUnion₂.mp (h134 (left_mem_Icc.mpr hcd_lt.le))
        exact ⟨θ,hθs⟩
      let δmin:ℝ:=s.inf' h54 fun θ=>δθ θ/2
-     have hδmin_pos : 0 < δmin:=(Finset.lt_inf'_iff h54).mpr fun θ _=>half_pos (hδθ_pos θ)
+     have hδmin_pos : 0 < δmin:=(𝔅 h54).mpr fun θ _=>half_pos (hδθ_pos θ)
      obtain ⟨M,h135⟩:=exists_nat_gt ((b-a)/δmin+1)
      rename_bvar z→z
-     have h55 : 0 < M:=Nat.cast_pos.mp ((by positivity : (0:ℝ) < (b-a)/δmin+1).trans h135)
+     have h55 : 0 < M:=𝓂.mp ((by positivity : (0:ℝ) < (b-a)/δmin+1).trans h135)
      have h26 : (b-a)/(M:ℝ) < δmin:=by
-       rw [div_lt_iff₀ (Nat.cast_pos.mpr h55)]
+       rw [div_lt_iff₀ (𝓂.mpr h55)]
        have:=(div_lt_iff₀ hδmin_pos).mp (show (b-a)/δmin < (M:ℝ) by linarith)
        linarith
      have hpick_θ : ∀ j:Fin M,∃ θ∈s,
          Icc (D3 a b M j.1) (D3 a b M (j.1+1))⊆ball θ.1 (δθ θ):=by
        intro j
        have h16:=D8 hcd_lt.le h55 j.isLt
-       have hle:=D7 hcd_lt.le M (Nat.le_succ j.1)
+       have hle:=D7 hcd_lt.le M (𝓣 j.1)
        obtain ⟨θ,hθs,h136⟩:=mem_iUnion₂.mp (h134 (h16 (left_mem_Icc.mpr hle)))
        refine ⟨θ,hθs,fun t ht=>?_⟩
        rename_bvar z→z
        have hd0 : dist t (D3 a b M j.1) < δmin:=by
-         rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]
+         rw [𝓁,abs_of_nonneg (sub_nonneg.mpr ht.1)]
          linarith [ht.2,D6 a b M j.1]
-       have hdm : δmin≤δθ θ/2:=Finset.inf'_le _ hθs
+       have hdm : δmin≤δθ θ/2:=𝔜 _ hθs
        exact (dist_triangle t (D3 a b M j.1) θ.1).trans_lt (by linarith [mem_ball.mp h136])
      choose θ_of hθ_s hθ_ball using hpick_θ
      refine ⟨M,fun j=>gθ (θ_of j),h55,fun j=>?_⟩
@@ -2298,7 +2292,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
      intro m t ht
      rename_bvar z→z
      have h58:=hθ_ball j ht
-     have hc1 : ContinuousAt (fun τ:ℝ=>I * exp ((τ:ℂ)*I)) t:=(continuous_const.mul (Complex.continuous_exp.comp (Complex.continuous_ofReal.mul continuous_const))).continuousAt
+     have hc1 : ContinuousAt (fun τ:ℝ=>I * exp ((τ:ℂ)*I)) t:=(continuous_const.mul (𝖓.comp (𝓩.mul continuous_const))).continuousAt
      have hc2 : ContinuousWithinAt (fun τ:ℝ=>p.derivative.eval (gθ (θ_of j) m τ))
          (Icc (D3 a b M j.1) (D3 a b M (j.1+1))) t :=
        p.derivative.continuous.continuousAt.comp_continuousWithinAt
@@ -2323,7 +2317,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
      let t₀:=D3 a b M j.1
      let t₁:=D3 a b M (j.1+1)
      have hcd:=(h23 i N).2.1
-     have h25 : 0 < (b-a)/(M:ℝ):=div_pos (sub_pos.mpr hcd) (Nat.cast_pos.mpr (h55 i))
+     have h25 : 0 < (b-a)/(M:ℝ):=div_pos (sub_pos.mpr hcd) (𝓂.mpr (h55 i))
      rename_bvar z→z
      have hlt_t : t₀ < t₁:=by dsimp [t₀,t₁]; linarith [D6 a b M j.1]
      have h33:=(h23 i N).2.2.2.1
@@ -2336,39 +2330,39 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
        exact D42 (h33 (h62 hs₁)) (h33 (h62 hs₂)) hev1.symm
      rename_bvar z→z
      have hfin_t : {t∈Icc t₀ t₁ | ‖g_of i j m t/(δ:ℂ)‖=Λ}.Finite:=by
-       refine Set.Finite.of_finite_image (hS_circ_fin.subset ?_) (hinj_g.mono (fun _ ht=>ht.1))
+       refine ŀ (hS_circ_fin.subset ?_) (hinj_g.mono (fun _ ht=>ht.1))
        rintro _ ⟨t,⟨h72,hnorm⟩,rfl⟩
        refine ⟨?_,?_⟩
-       · rw [norm_div,Complex.norm_real,Real.norm_of_nonneg hδ.le,div_eq_iff hδ.ne'] at hnorm
+       · rw [norm_div,𝒠,𝒱 hδ.le,div_eq_iff hδ.ne'] at hnorm
          exact hnorm
-       · rw [(hgrid_prop i j).1 m t h72,Complex.norm_exp_ofReal_mul_I]
+       · rw [(hgrid_prop i j).1 m t h72,𝒢]
      let pts:Finset ℝ:=insert t₀ (insert t₁ hfin_t.toFinset)
      let τ:=pts.sort (·≤·)
      have h64 : τ.SortedLT:=pts.sortedLT_sort
      rename_bvar z→z
-     have h65 : t₀∈pts:=Finset.mem_insert_self _ _
-     have h66 : t₁∈pts:=Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)
+     have h65 : t₀∈pts:=𝕒 _ _
+     have h66 : t₁∈pts:=𝔓 (𝕒 _ _)
      have h67 : 2≤τ.length:=by
-       rw [Finset.length_sort]
+       rw [𝔕]
        have h68 : ({t₀,t₁}:Finset ℝ)⊆pts:=fun x hx=>by
-         rcases Finset.mem_insert.mp hx with rfl | hx1
+         rcases 𝓧.mp hx with rfl | hx1
          · exact h65
-         · rw [Finset.mem_singleton.mp hx1]; exact h66
-       simpa [Finset.card_pair hlt_t.ne] using Finset.card_le_card h68
+         · rw [𝔌.mp hx1]; exact h66
+       simpa [ĝ hlt_t.ne] using Č h68
      have h69 : ∀ t∈pts,t∈Icc t₀ t₁:=by
        intro t ht
-       rcases Finset.mem_insert.mp ht with rfl | ht1
+       rcases 𝓧.mp ht with rfl | ht1
        · exact left_mem_Icc.mpr hlt_t.le
-       · rcases Finset.mem_insert.mp ht1 with rfl | ht2
+       · rcases 𝓧.mp ht1 with rfl | ht2
          · exact right_mem_Icc.mpr hlt_t.le
-         · exact ((Set.Finite.mem_toFinset hfin_t).mp ht2).1
+         · exact ((𝔐 hfin_t).mp ht2).1
      rename_bvar z→z
      have hτ0 : τ[0]'(by omega)=t₀:=by
-       rw [Finset.sorted_zero_eq_min']
-       exact le_antisymm (Finset.min'_le _ t₀ h65) ((Finset.le_min'_iff _ _).mpr fun x hx=>(h69 x hx).1)
+       rw [𝖈]
+       exact le_antisymm (Ī _ t₀ h65) ((Ē _ _).mpr fun x hx=>(h69 x hx).1)
      have hτ1 : τ[τ.length-1]'(by omega)=t₁:=by
-       rw [Finset.sorted_last_eq_max']
-       exact le_antisymm ((Finset.max'_le_iff _ _).mpr fun x hx=>(h69 x hx).2) (Finset.le_max' _ t₁ h66)
+       rw [𝖉]
+       exact le_antisymm ((đ _ _).mpr fun x hx=>(h69 x hx).2) (𝕝 _ t₁ h66)
      refine ⟨τ,h67,h64,hτ0,hτ1,fun k t ht hnorm=>?_⟩
      have h72 : t∈Icc t₀ t₁:=by
        have hlo : τ[0]≤τ[k.1] :=
@@ -2378,10 +2372,9 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
          if hkl : k.1+1=τ.length-1 then by simp [hkl] else
            (D31 h64 (i:=⟨k.1+1,by omega⟩) (j:=⟨τ.length-1,by omega⟩) (Fin.mk_lt_mk.mpr (by omega))).le
        exact ⟨by linarith [ht.1,hlo,hτ0],by linarith [ht.2,hhi,hτ1]⟩
-     have h75 : t∈pts :=
-       Finset.mem_insert_of_mem (Finset.mem_insert_of_mem ((Set.Finite.mem_toFinset hfin_t).mpr ⟨h72,hnorm⟩))
+     have h75 : t∈pts := 𝔓 (𝔓 ((𝔐 hfin_t).mpr ⟨h72,hnorm⟩))
      rename_bvar z→z
-     obtain ⟨r,hrt⟩:=List.mem_iff_get.mp ((Finset.mem_sort (r:=(·≤·))).mpr h75)
+     obtain ⟨r,hrt⟩:=𝕏.mp ((𝔈 (r:=(·≤·))).mpr h75)
      have hrt' : τ[r.1]=t:=hrt
      rcases lt_trichotomy r.1 k.1 with hr1 | hr1 | hr1
      · have:=D31 h64 (i:=r) (j:=⟨k.1,by omega⟩) hr1
@@ -2461,7 +2454,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
      have h85 : (δ:ℂ)*u_arc idx t=g_of idx.1 idx.2.1 idx.2.2 t:=by
        dsimp [u_arc]
        field_simp [Complex.ofReal_ne_zero.mpr hδ.ne']
-     rw [h85,(hgrid_prop idx.1 idx.2.1).1 idx.2.2 t h16,Complex.norm_exp_ofReal_mul_I]
+     rw [h85,(hgrid_prop idx.1 idx.2.1).1 idx.2.2 t h16,𝒢]
    have h86 : ∀ a : h76,InjOn (u_arc a.1) (Icc ((τ_of a.1)[a.2.1]) ((τ_of a.1)[a.2.1+1])):=by
      rintro ⟨idx,k⟩ s₁ hs₁ s₂ hs₂ heq
      have h1:=h78 idx k hs₁
@@ -2495,7 +2488,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
              (j:=⟨(τ_of idx).length-1,by have:=h67 idx; omega⟩) (Fin.mk_lt_mk.mpr (by omega)))).le
        exact ⟨by linarith [ht.1,hlo,hτ0 idx],by linarith [ht.2,hhi,hτ1 idx]⟩
      rintro ⟨⟨i₁,j₁,m₁⟩,k₁⟩ ⟨⟨i₂,j₂,m₂⟩,k₂⟩ hne
-     rw [Function.onFun,Set.disjoint_left]
+     rw [𝔰,𝓱]
      rintro z ⟨t₁,ht₁,rfl⟩ ⟨t₂,ht₂,heq⟩
      have h93:=h78 ⟨i₁,j₁,m₁⟩ k₁ (Ioo_subset_Icc_self ht₁)
      rename_bvar z→z
@@ -2548,8 +2541,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
    rename_bvar z→z
    let endPts:Set ℂ :=
      ⋃ (idx : h60) (r:Fin (τ_of idx).length),{u_arc idx ((τ_of idx)[r.1])}
-   have h99 : endPts.Finite :=
-     Set.finite_iUnion fun idx=>Set.finite_iUnion fun _=>Set.finite_singleton _
+   have h99 : endPts.Finite := 𝕲 fun idx=>𝕲 fun _=>𝔍 _
    classical
    let h100:Finset h76:=univ.filter h77
    have hΓN_cov : Γ_set N⊆(⋃ a∈h100,h90 a)∪(h22∪endPts):=by
@@ -2564,7 +2556,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
        rw [D9 hcd.le (h55 i)] at h103
        rename_bvar z→z
        obtain ⟨j_nat,h139,ht_j⟩:=mem_iUnion₂.mp h103
-       let j:Fin (M_of i):=⟨j_nat,Finset.mem_range.mp h139⟩
+       let j:Fin (M_of i):=⟨j_nat,𝒜.mp h139⟩
        obtain ⟨m,h97⟩:=(hgrid_prop i j).2.2.2.2.2 t ht_j ((δ:ℂ)*u) hpu
        let idx : h60:=⟨i,j,m⟩
        rename_bvar z→z
@@ -2572,12 +2564,12 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
          show u=g_of i j m t/(δ:ℂ)
          rw [← h97,mul_div_cancel_left₀ _ (Complex.ofReal_ne_zero.mpr hδ.ne')]
        by_cases h104 : t∈τ_of idx
-       · obtain ⟨r,h138⟩:=List.mem_iff_get.mp h104
+       · obtain ⟨r,h138⟩:=𝕏.mp h104
          exact Or.inr (Or.inr (mem_iUnion.mpr ⟨idx,mem_iUnion.mpr ⟨r,by subst h138; exact hu_arc⟩⟩))
        · have ht_ne0 : t≠(τ_of idx)[0]'(by have:=h67 idx; omega) :=
-           fun h=>h104 (h ▸ List.getElem_mem _)
+           fun h=>h104 (h ▸ ĩ _)
          have h105 : t≠(τ_of idx)[(τ_of idx).length-1]'(by have:=h67 idx; omega) :=
-           fun h=>h104 (h ▸ List.getElem_mem _)
+           fun h=>h104 (h ▸ ĩ _)
          have h106 : (τ_of idx)[0]'(by have:=h67 idx; omega) < t :=
            lt_of_le_of_ne (by linarith [ht_j.1,hτ0 idx]) ht_ne0.symm
          have h107 : t < (τ_of idx)[(τ_of idx).length-1]'(by have:=h67 idx; omega) :=
@@ -2606,7 +2598,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
            · obtain ⟨r,hr_oo,h138⟩:=intermediate_value_Ioo' hmt
                (hcont_u.mono (Icc_subset_Icc hmid.1.le hk2.le)) ⟨h110,h109⟩
              exact hτ_ne idx k r ⟨by linarith [hmid.1,hr_oo.1],by linarith [hk2,hr_oo.2]⟩ h138
-         exact Or.inl (mem_iUnion₂.mpr ⟨⟨idx,k⟩,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hact⟩,
+         exact Or.inl (mem_iUnion₂.mpr ⟨⟨idx,k⟩,𝒴.mpr ⟨𝓇 _,hact⟩,
            t,⟨hk1,hk2⟩,hu_arc.symm⟩)
    rename_bvar z→z
    have h111 : (μH[1] : Measure ℂ) (h22∪endPts)=0 :=
@@ -2615,7 +2607,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
        2*(μH[1] : Measure ℂ) (h90 a) ≤
          ∫⁻ α in Icc (0:ℝ) π,∫⁻ s in Icc (-Λ) Λ,D34 (h90 a) α s:=by
      intro a ha
-     have hact : h77 a:=(Finset.mem_filter.mp ha).2
+     have hact : h77 a:=(𝒴.mp ha).2
      rcases a with ⟨idx,k⟩
      have h113 : (τ_of idx)[k.1]≤(τ_of idx)[k.1+1] :=
        ((D31 (h64 idx) (i:=⟨k.1,by omega⟩) (j:=⟨k.1+1,by omega⟩) (Fin.mk_lt_mk.mpr (by omega)))).le
@@ -2632,8 +2624,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
        ((hgrid_prop idx.1 idx.2.1).2.2.2.1 idx.2.2).mono (h78 idx k) |>.div_const (δ:ℂ)
      have h115 : u_arc idx '' Icc ((τ_of idx)[k.1]) ((τ_of idx)[k.1+1])⊆closedBall 0 Λ :=
        (h79 ⟨idx,k⟩ hact).trans fun _ hz=>hz.1
-     have h116 : h90 ⟨idx,k⟩⊆u_arc idx '' Icc ((τ_of idx)[k.1]) ((τ_of idx)[k.1+1]) :=
-       Set.image_mono Ioo_subset_Icc_self
+     have h116 : h90 ⟨idx,k⟩⊆u_arc idx '' Icc ((τ_of idx)[k.1]) ((τ_of idx)[k.1+1]) := 𝖒 Ioo_subset_Icc_self
      exact (mul_le_mul_right (measure_mono h116) 2).trans
        (D41 h113 hΛ.le (h86 ⟨idx,k⟩) h114 hcont_u' h115)
    let B:Set (ℝ × ℝ):=Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ
@@ -2660,7 +2651,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
          ∫⁻ q,B.indicator (fun q:ℝ × ℝ=>D34 S q.1 q.2) q ∂μB:=fun S hm=>by
      rw [lintegral_prod _ hm.aemeasurable]
      exact setLIntegral_congr_fun measurableSet_Icc fun α hα =>
-       setLIntegral_congr_fun measurableSet_Icc fun s hs=>(Set.indicator_of_mem (Set.mk_mem_prod hα hs) fun q:ℝ × ℝ=>D34 S q.1 q.2).symm
+       setLIntegral_congr_fun measurableSet_Icc fun s hs=>(𝒤 (Set.mk_mem_prod hα hs) fun q:ℝ × ℝ=>D34 S q.1 q.2).symm
    rename_bvar z→z
    have hswap_Γ:=h119 Γ hmeas_Γ
    have h120 : ∀ a : h76,
@@ -2671,29 +2662,29 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
          B.indicator (fun q:ℝ × ℝ=>D34 Γ q.1 q.2) q:=by
      rintro ⟨α,s⟩
      by_cases hq : (α,s)∈B
-     · simp only [Set.indicator_of_mem hq]
+     · simp only [𝒤 hq]
        let h122:=D33 α s
        have h123 : Pairwise (Disjoint on fun a : h100=>h90 a.1∩h122):=fun a₁ a₂ hne =>
-         Disjoint.mono Set.inter_subset_left Set.inter_subset_left (h91 (Subtype.coe_ne_coe.mpr hne))
+         Disjoint.mono 𝔦 𝔦 (h91 (Subtype.coe_ne_coe.mpr hne))
        have h124 : (⋃ a : h100,h90 a.1∩h122)⊆Γ∩h122:=by
-         refine Set.iUnion_subset fun a=>Set.inter_subset_inter_left _ ?_
-         have hact : h77 a.1:=(Finset.mem_filter.mp a.2).2
-         exact Set.Subset.trans (Set.image_mono Ioo_subset_Icc_self) (h79 a.1 hact)
+         refine Set.iUnion_subset fun a=>𝓥 _ ?_
+         have hact : h77 a.1:=(𝒴.mp a.2).2
+         exact Set.Subset.trans (𝖒 Ioo_subset_Icc_self) (h79 a.1 hact)
        have h125:=Set.encard_iUnion_of_finite h123
        rw [finsum_eq_sum_of_fintype] at h125
        rename_bvar z→z
        have h126 : (∑ a : h100,(h90 a.1∩h122).encard)≤(Γ∩h122).encard :=
-         h125 ▸ Set.encard_mono h124
+         h125 ▸ 𝓜 h124
        have h127 : ∀ (S:Finset h100) (f : h100→ℕ∞),
            (∑ x∈S,f x).toENNReal=∑ x∈S,(f x).toENNReal:=by
          intro S f
-         induction S using Finset.induction_on with
+         induction S using ċ with
          | empty=>simp [ENat.toENNReal_zero]
-         | @insert x S hx ih=>rw [Finset.sum_insert hx,Finset.sum_insert hx,ENat.toENNReal_add,ih]
+         | @insert x S hx ih=>rw [𝓹 hx,𝓹 hx,ENat.toENNReal_add,ih]
        have h128 : ∑ a : h100,D34 (h90 a.1) α s≤D34 Γ α s :=
          (h127 univ fun a : h100=>(h90 a.1∩h122).encard).symm.trans_le (ENat.toENNReal_mono h126)
        exact (Finset.sum_coe_sort h100 fun a=>D34 (h90 a) α s).ge.trans h128
-     · simp [Set.indicator_of_notMem hq]
+     · simp [𝒷 hq]
    calc 2*(μH[1] : Measure ℂ) (Γ_set N)
        ≤ 2*(μH[1] : Measure ℂ) ((⋃ a∈h100,h90 a)∪(h22∪endPts)) :=
          mul_le_mul_right (measure_mono hΓN_cov) 2
@@ -2702,11 +2693,9 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
      _=2*(μH[1] : Measure ℂ) (⋃ a∈h100,h90 a):=by rw [h111,add_zero]
      _≤2 * ∑ a∈h100,(μH[1] : Measure ℂ) (h90 a) :=
          mul_le_mul_right (measure_biUnion_finset_le _ _) 2
-     _=∑ a∈h100,2*(μH[1] : Measure ℂ) (h90 a):=Finset.mul_sum _ _ _
-     _≤∑ a∈h100,∫⁻ α in Icc (0:ℝ) π,∫⁻ s in Icc (-Λ) Λ,D34 (h90 a) α s :=
-         Finset.sum_le_sum h112
-     _=∑ a∈h100,∫⁻ q,B.indicator (fun q:ℝ × ℝ=>D34 (h90 a) q.1 q.2) q ∂μB :=
-         Finset.sum_congr rfl fun a _=>h120 a
+     _=∑ a∈h100,2*(μH[1] : Measure ℂ) (h90 a):=𝓈 _ _ _
+     _≤∑ a∈h100,∫⁻ α in Icc (0:ℝ) π,∫⁻ s in Icc (-Λ) Λ,D34 (h90 a) α s := 𝒪 h112
+     _=∑ a∈h100,∫⁻ q,B.indicator (fun q:ℝ × ℝ=>D34 (h90 a) q.1 q.2) q ∂μB := 𝒞 rfl fun a _=>h120 a
      _=∫⁻ q,∑ a∈h100,B.indicator (fun q:ℝ × ℝ=>D34 (h90 a) q.1 q.2) q ∂μB :=
          (lintegral_finset_sum h100 fun a _=>h118 a).symm
      _≤∫⁻ q,B.indicator (fun q:ℝ × ℝ=>D34 Γ q.1 q.2) q ∂μB :=
@@ -2734,7 +2723,7 @@ private lemma D47 {n:ℕ} (hn : 2≤n) {p:ℂ[X]}
 private noncomputable def D48 (c:ℂ) (j:ℕ) (α s:ℝ):ℝ[X] :=
  ∑ m∈range (j+1),
    C (c*exp ((α:ℂ)*I)^j*I ^ m *
-     (s:ℂ)^(j-m)*((Nat.choose j m:ℕ):ℂ)).re*X^m
+     (s:ℂ)^(j-m)*((𝓓 j m:ℕ):ℂ)).re*X^m
 private lemma D49 (c:ℂ) (j:ℕ) (α s t:ℝ) :
    (D48 c j α s).eval t =
      (c*(((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I))^j).re:=by
@@ -2744,33 +2733,33 @@ private lemma D49 (c:ℂ) (j:ℕ) (α s t:ℝ) :
  have h0 : (((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I))^j =
      ∑ m∈range (j+1),
        (exp ((α:ℂ)*I)^j*I ^ m*(s:ℂ)^(j-m) *
-         ((Nat.choose j m:ℕ):ℂ))*((t^m:ℝ):ℂ):=by
-   rw [mul_pow,add_comm (s:ℂ) ((t:ℂ)*I),add_pow,Finset.sum_mul]
-   refine Finset.sum_congr rfl fun m _=>?_
-   rw [mul_pow,Complex.ofReal_pow]
+         ((𝓓 j m:ℕ):ℂ))*((t^m:ℝ):ℂ):=by
+   rw [mul_pow,add_comm (s:ℂ) ((t:ℂ)*I),add_pow,𝓭]
+   refine 𝒞 rfl fun m _=>?_
+   rw [mul_pow,𝓚]
    ring
- rw [h0,Finset.mul_sum,Complex.re_sum]
- refine Finset.sum_congr rfl fun m _=>?_
+ rw [h0,𝓈,𝕺]
+ refine 𝒞 rfl fun m _=>?_
  have h1 : ∀ z:ℂ,(z*((t^m:ℝ):ℂ)).re=z.re*t^m:=fun z=>by
-   rw [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,mul_zero,sub_zero]
+   rw [𝓴,𝓆,𝓖,mul_zero,sub_zero]
  rw [← h1]
  congr 1
  ring
 private lemma D50 (c:ℂ) (j:ℕ) (α s:ℝ) :
    (D48 c j α s).natDegree≤j:=by
  refine (natDegree_sum_le _ _).trans ?_
- rw [Finset.fold_max_le]
- refine ⟨Nat.zero_le j,fun m hm=>?_⟩
- have h0 : m < j+1:=Finset.mem_range.mp hm
- exact (natDegree_C_mul_X_pow_le _ m).trans (Nat.lt_succ_iff.mp h0)
+ rw [𝔖]
+ refine ⟨𝔭 j,fun m hm=>?_⟩
+ have h0 : m < j+1:=𝒜.mp hm
+ exact (natDegree_C_mul_X_pow_le _ m).trans (𝓠.mp h0)
 private lemma D51 (c:ℂ) (j:ℕ) (α s:ℝ) {m:ℕ} (hm : m≤j) :
    (D48 c j α s).coeff m =
      (c*exp ((α:ℂ)*I)^j*I ^ m *
-       (s:ℂ)^(j-m)*((Nat.choose j m:ℕ):ℂ)).re:=by
+       (s:ℂ)^(j-m)*((𝓓 j m:ℕ):ℂ)).re:=by
  dsimp [D48]
  rw [finsetSum_coeff]
- have h0 : m∈range (j+1):=Finset.mem_range.mpr (Nat.lt_succ_of_le hm)
- rw [Finset.sum_eq_single m]
+ have h0 : m∈range (j+1):=𝒜.mpr (Nat.lt_succ_of_le hm)
+ rw [𝓏 m]
  · rw [coeff_C_mul_X_pow,if_pos rfl]
  · intro r _ hrm
    rw [coeff_C_mul_X_pow,if_neg hrm.symm]
@@ -2788,23 +2777,21 @@ private lemma D54 (Q:ℂ[X]) (μ α s t:ℝ) :
  dsimp [D53]
  rw [eval_sub,eval_C,eval_finsetSum]
  simp_rw [D49]
- rw [← Complex.re_sum]
+ rw [← 𝕺]
  congr 2
- rw [Polynomial.eval_eq_sum_range]
+ rw [𝕨]
 private lemma D55 (n:ℕ) (α:ℝ) :
    (exp ((α:ℂ)*I)^n*I ^ n).re =
      cos ((n:ℝ)*(α+π/2)):=by
  have hI : I=exp (((π/2:ℝ):ℂ)*I):=by
-   rw [Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin,
-     Real.cos_pi_div_two,Real.sin_pi_div_two]
+   rw [𝒹,← 𝒰,← 𝒯, 𝕣,𝔀]
    simp
  nth_rw 2 [hI]
- rw [← mul_pow,← Complex.exp_add,← Complex.exp_nat_mul]
+ rw [← mul_pow,← 𝓀,← 𝒲]
  have h0 : (n:ℂ)*((α:ℂ)*I+((π/2:ℝ):ℂ)*I) =
      (((n:ℝ)*(α+π/2):ℝ):ℂ)*I:=by
    push_cast; ring
- rw [h0,Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin,Complex.add_re,Complex.ofReal_re,
-   Complex.re_ofReal_mul,Complex.I_re,mul_zero,add_zero]
+ rw [h0,𝒹,← 𝒰,← 𝒯,𝓒,𝓆, 𝓪,𝕍,mul_zero,add_zero]
 private lemma D56 {Q:ℂ[X]} {n:ℕ} (hn : 1≤n)
    (hQm : Q.Monic) (hQd : Q.natDegree=n) (μ α s:ℝ) :
    (D53 Q μ α s).coeff n=cos ((n:ℝ)*(α+π/2)):=by
@@ -2812,22 +2799,22 @@ private lemma D56 {Q:ℂ[X]} {n:ℕ} (hn : 1≤n)
  rw [coeff_sub,finsetSum_coeff,hQd]
  have h0 : ∑ j∈range (n+1),(D48 (Q.coeff j) j α s).coeff n =
      (D48 (Q.coeff n) n α s).coeff n:=by
-   refine Finset.sum_eq_single n ?_ ?_
+   refine 𝓏 n ?_ ?_
    · intro j hj hjn
-     have h1 : j < n:=Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)) hjn
-     exact Polynomial.coeff_eq_zero_of_natDegree_lt ((D50 _ _ _ _).trans_lt h1)
-   · intro h2; exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self n)) h2
+     have h1 : j < n:=𝕁 (𝓠.mp (𝒜.mp hj)) hjn
+     exact 𝒦 ((D50 _ _ _ _).trans_lt h1)
+   · intro h2; exact absurd (𝒜.mpr (𝓍 n)) h2
  have h3 : n≠0:=by omega
  rw [h0,← hQd,hQm.coeff_natDegree,D52,one_mul,hQd,
    D55,Polynomial.coeff_C_ne_zero h3,sub_zero]
 private lemma D57 {Q:ℂ[X]} {n:ℕ} (hQd : Q.natDegree=n)
    (μ α s:ℝ) : (D53 Q μ α s).natDegree≤n:=by
  dsimp [D53]
- refine (Polynomial.natDegree_sub_le _ _).trans (max_le ?_ (by simp))
+ refine (𝔧 _ _).trans (max_le ?_ (by simp))
  refine (natDegree_sum_le _ _).trans ?_
- rw [Finset.fold_max_le,hQd]
- refine ⟨Nat.zero_le n,fun j hj=>?_⟩
- exact (D50 _ _ _ _).trans (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))
+ rw [𝔖,hQd]
+ refine ⟨𝔭 n,fun j hj=>?_⟩
+ exact (D50 _ _ _ _).trans (𝓠.mp (𝒜.mp hj))
 private lemma D58 {Q:ℂ[X]} {n:ℕ} (hn : 1≤n)
    (hQm : Q.Monic) (hQd : Q.natDegree=n) (μ α s:ℝ)
    (hcos : cos ((n:ℝ)*(α+π/2))≠0) :
@@ -2848,65 +2835,65 @@ private lemma D59 {Q:ℂ[X]} {n:ℕ} (hn : 1≤n)
  have h4 : {t:ℝ | ((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I) ∈
      {u:ℂ | (Q.eval u).re=μ}}⊆(P.roots.toFinset:Set ℝ):=by
    intro t ht
-   rw [Finset.mem_coe,Multiset.mem_toFinset,Polynomial.mem_roots h0,IsRoot]
+   rw [𝓉,𝓅,𝒩 h0,IsRoot]
    change P.eval t=0
    rw [D54,sub_eq_zero]
    exact ht
  rename_bvar z→z
  have h5 : {t:ℝ | ((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I) ∈
      {u:ℂ | (Q.eval u).re=μ}}.encard≤(n:ℕ∞):=by
-   refine (Set.encard_mono h4).trans ?_
-   rw [Set.encard_coe_eq_coe_finsetCard]
-   have h1 : P.roots.toFinset.card≤P.roots.card:=Multiset.toFinset_card_le _
-   have h2 : P.roots.card≤P.natDegree:=Polynomial.card_roots' P
+   refine (𝓜 h4).trans ?_
+   rw [𝒾]
+   have h1 : P.roots.toFinset.card≤P.roots.card:=𝕽 _
+   have h2 : P.roots.card≤P.natDegree:=𝔗 P
    exact_mod_cast (h1.trans (h2.trans h3))
  simpa using ENat.toENNReal_mono h5
 private lemma D60 (n:ℕ) (hn : 1≤n) (a b:ℝ) :
    {α∈Icc a b | cos ((n:ℝ)*(α+π/2))=0}.Finite:=by
- have h0 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+ have h0 : (n:ℝ)≠0:=𝒡.mpr (by omega)
  let h3:ℤ:=⌊((n:ℝ)*(a+π/2))/π-1⌋
  let h4:ℤ:=⌈((n:ℝ)*(b+π/2))/π+1⌉
- let F:Finset ℝ:=(Finset.Icc h3 h4).image
+ let F:Finset ℝ:=(č h3 h4).image
    fun k:ℤ=>((2*(k:ℝ)+1)*π/2)/(n:ℝ)-π/2
  refine F.finite_toSet.subset fun α ⟨hα,hcos⟩=>?_
- rw [Real.cos_eq_zero_iff] at hcos
+ rw [𝔪] at hcos
  rcases hcos with ⟨k,hk⟩
  rename_bvar z→z
  have hα_eq : α=((2*(k:ℝ)+1)*π/2)/(n:ℝ)-π/2:=by
    field_simp [h0]; linarith
  have h5 : h3≤k:=by
-   refine Int.floor_le_iff.mpr ?_
+   refine 𝕹.mpr ?_
    have h1 : (n:ℝ)*(a+π/2)≤(2*(k:ℝ)+1)*π/2:=by
      rw [← hk]; exact mul_le_mul_of_nonneg_left (by linarith [hα.1]) (by positivity)
    have h2 : ((n:ℝ)*(a+π/2))/π-1≤(k:ℝ):=by
-     rw [sub_le_iff_le_add,div_le_iff₀ Real.pi_pos]
-     linarith [Real.pi_pos]
+     rw [sub_le_iff_le_add,div_le_iff₀ 𝒝]
+     linarith [𝒝]
    exact_mod_cast h2.trans_lt (lt_add_one _)
  have h6 : k≤h4:=by
-   refine Int.le_ceil_iff.mpr ?_
+   refine 𝖌.mpr ?_
    have h1 : (2*(k:ℝ)+1)*π/2≤(n:ℝ)*(b+π/2):=by
      rw [← hk]; exact mul_le_mul_of_nonneg_left (by linarith [hα.2]) (by positivity)
    have h2 : (k:ℝ)≤((n:ℝ)*(b+π/2))/π+1:=by
-     rw [← sub_le_iff_le_add,le_div_iff₀ Real.pi_pos]
-     linarith [Real.pi_pos]
+     rw [← sub_le_iff_le_add,le_div_iff₀ 𝒝]
+     linarith [𝒝]
    exact_mod_cast (sub_one_lt _).trans_le h2
- rw [Finset.mem_coe,Finset.mem_image]
- exact ⟨k,Finset.mem_Icc.mpr ⟨h5,h6⟩,hα_eq.symm⟩
+ rw [𝓉,𝓄]
+ exact ⟨k,𝖁.mpr ⟨h5,h6⟩,hα_eq.symm⟩
 private lemma D61 {P:ℝ[X]} (hP : P≠0) :
    {t:ℝ | P.IsRoot t}.encard≤{t:ℝ | P.derivative.IsRoot t}.encard+1:=by
  classical
  have hfin_P : {t:ℝ | P.IsRoot t}.Finite:=P.roots.toFinset.finite_toSet.subset fun t ht=>by
-   rw [Finset.mem_coe,Multiset.mem_toFinset,Polynomial.mem_roots hP]; exact ht
+   rw [𝓉,𝓅,𝒩 hP]; exact ht
  let S:=hfin_P.toFinset
  by_cases h0 : S.card≤1
  · have h1 : {t:ℝ | P.IsRoot t}.encard≤1:=by
-     rw [← hfin_P.coe_toFinset,Set.encard_coe_eq_coe_finsetCard]
+     rw [← hfin_P.coe_toFinset,𝒾]
      exact_mod_cast h0
    exact h1.trans le_add_self
  · have h2 : 2≤S.card:=by omega
    let xs:=S.sort (·≤·)
    have h3 : xs.SortedLT:=S.sortedLT_sort
-   have h4 : 2≤xs.length:=by simpa [xs,Finset.length_sort] using h2
+   have h4 : 2≤xs.length:=by simpa [xs,𝔕] using h2
    rename_bvar z→z
    have h5 : ∀ i:Fin (xs.length-1),∃ c∈Ioo (xs[i.1]) (xs[i.1+1]),
        P.derivative.IsRoot c:=by
@@ -2914,9 +2901,9 @@ private lemma D61 {P:ℝ[X]} (hP : P≠0) :
      have h6 : xs[i.1] < xs[i.1+1] :=
        (D31 h3 (i:=⟨i.1,by omega⟩) (j:=⟨i.1+1,by omega⟩) (Fin.mk_lt_mk.mpr (by omega)))
      have hr1 : P.IsRoot xs[i.1] :=
-       (hfin_P.mem_toFinset.mp ((Finset.mem_sort (r:=(·≤·))).mp (List.get_mem xs ⟨i.1,by omega⟩)))
+       (hfin_P.mem_toFinset.mp ((𝔈 (r:=(·≤·))).mp (Ĺ xs ⟨i.1,by omega⟩)))
      have hr2 : P.IsRoot xs[i.1+1] :=
-       (hfin_P.mem_toFinset.mp ((Finset.mem_sort (r:=(·≤·))).mp (List.get_mem xs ⟨i.1+1,by omega⟩)))
+       (hfin_P.mem_toFinset.mp ((𝔈 (r:=(·≤·))).mp (Ĺ xs ⟨i.1+1,by omega⟩)))
      rename_bvar z→z
      obtain ⟨c,h14,h15⟩:=exists_deriv_eq_zero h6 P.continuous.continuousOn
        (by simpa [IsRoot] using hr1.trans hr2.symm)
@@ -2925,7 +2912,7 @@ private lemma D61 {P:ℝ[X]} (hP : P≠0) :
      rw [← P.deriv]
      exact h15
    choose c h14 hc_root using h5
-   have h7 : Function.Injective c:=by
+   have h7 : 𝓃 c:=by
      intro i j hij
      by_contra hne
      rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hne) with h6 | h6
@@ -2943,18 +2930,18 @@ private lemma D61 {P:ℝ[X]} (hP : P≠0) :
        have hcj:=h14 j
        rw [hij] at hci
        linarith [hci.1,hcj.2]
-   have h9 : (Finset.univ.image c:Set ℝ)⊆{t:ℝ | P.derivative.IsRoot t}:=by
+   have h9 : (𝓗.image c:Set ℝ)⊆{t:ℝ | P.derivative.IsRoot t}:=by
      intro t ht
-     rcases Finset.mem_image.mp (Finset.mem_coe.mp ht) with ⟨i,_,rfl⟩
+     rcases 𝓄.mp (𝓉.mp ht) with ⟨i,_,rfl⟩
      exact hc_root i
    rename_bvar z→z
    have h10 : ((xs.length-1:ℕ):ℕ∞)≤{t:ℝ | P.derivative.IsRoot t}.encard:=by
-     have h11 : (Finset.univ.image c).card=xs.length-1:=by
-       rw [Finset.card_image_of_injective _ h7,Finset.card_univ,Fintype.card_fin]
-     rw [← h11,← Set.encard_coe_eq_coe_finsetCard]
-     exact Set.encard_mono h9
+     have h11 : (𝓗.image c).card=xs.length-1:=by
+       rw [𝓿 _ h7,Ĝ,Fintype.card_fin]
+     rw [← h11,← 𝒾]
+     exact 𝓜 h9
    have h12 : S.card=xs.length:=by simp [xs]
-   rw [← hfin_P.coe_toFinset,Set.encard_coe_eq_coe_finsetCard]
+   rw [← hfin_P.coe_toFinset,𝒾]
    change (S.card:ℕ∞)≤_
    rw [h12]
    have h13 : ((xs.length:ℕ):ℕ∞)=((xs.length-1:ℕ):ℕ∞)+1:=by
@@ -2974,35 +2961,34 @@ private lemma D62 {P:ℝ[X]} :
      simp at hk
    have h2:=D61 h1
    have h3 : derivative^[k] P.derivative≠0:=by
-     simpa [Function.iterate_succ_apply] using hk
+     simpa [𝔬] using hk
    have h4:=ih h3
    calc {t:ℝ | P.IsRoot t}.encard
        ≤ {t:ℝ | P.derivative.IsRoot t}.encard+1:=h2
      _≤({t:ℝ | (derivative^[k] P.derivative).IsRoot t}.encard+k)+1 :=
          add_le_add_left h4 1
      _={t:ℝ | (derivative^[k+1] P).IsRoot t}.encard+(k+1:ℕ):=by
-         rw [Function.iterate_succ_apply,Nat.cast_add,Nat.cast_one,add_assoc]
+         rw [𝔬,Nat.cast_add,𝔏,add_assoc]
 private lemma D63 {ι : Type*} (S:Finset ι) (f : ι→ℝ[X]) (k:ℕ) :
    derivative^[k] (∑ i∈S,f i)=∑ i∈S,derivative^[k] (f i):=by
  induction k with
  | zero=>simp
  | succ k ih =>
-   rw [Function.iterate_succ_apply',ih,Polynomial.derivative_sum]
-   refine Finset.sum_congr rfl fun i _=>?_
-   rw [Function.iterate_succ_apply']
+   rw [𝒿,ih,𝔋]
+   refine 𝒞 rfl fun i _=>?_
+   rw [𝒿]
 private lemma D64 (P R:ℝ[X]) (k:ℕ) :
    derivative^[k] (P-R)=derivative^[k] P-derivative^[k] R:=by
  induction k with
  | zero=>simp
  | succ k ih =>
-   rw [Function.iterate_succ_apply',ih,Polynomial.derivative_sub,
-     Function.iterate_succ_apply',Function.iterate_succ_apply']
+   rw [𝒿,ih,𝕴, 𝒿,𝒿]
 private lemma D65 (a:ℝ) (P:ℝ[X]) (k:ℕ) :
    derivative^[k] (C a*P)=C a*derivative^[k] P:=by
  induction k with
  | zero=>simp
  | succ k ih =>
-   rw [Function.iterate_succ_apply',ih,Polynomial.derivative_C_mul,Function.iterate_succ_apply']
+   rw [𝒿,ih,𝔇,𝒿]
 private lemma D66 (c:ℂ) {j k:ℕ} (hjk : j < k) (α s:ℝ) :
    derivative^[k] (D48 c j α s)=0 :=
  Polynomial.iterate_derivative_eq_zero ((D50 c j α s).trans_lt hjk)
@@ -3011,38 +2997,37 @@ private lemma D67 (c:ℂ) (k:ℕ) (α s:ℝ) :
      C ((k.factorial:ℝ)*(c*exp ((α:ℂ)*I)^k*I ^ k).re):=by
  dsimp [D48]
  rw [D63]
- rw [Finset.sum_eq_single k]
- · rw [D65,Polynomial.iterate_derivative_X_pow_eq_C_mul,
-     Nat.sub_self,pow_zero,mul_one,pow_zero,mul_one,Nat.descFactorial_self,← Polynomial.C_mul]
+ rw [𝓏 k]
+ · rw [D65,𝓋, Ć,pow_zero,mul_one,pow_zero,mul_one,Nat.descFactorial_self,← Polynomial.C_mul]
    congr 1
    simp [mul_comm]
  · intro m hm hmk
-   have h0 : m < k:=Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp (Finset.mem_range.mp hm)) hmk
-   rw [D65,Polynomial.iterate_derivative_X_pow_eq_C_mul,
-     Nat.descFactorial_eq_zero_iff_lt.mpr h0]
+   have h0 : m < k:=𝕁 (𝓠.mp (𝒜.mp hm)) hmk
+   rw [D65,𝓋,
+     𝔢.mpr h0]
    simp
- · intro h1; exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self k)) h1
+ · intro h1; exact absurd (𝒜.mpr (𝓍 k)) h1
 private lemma D68 (c:ℂ) (j k:ℕ) (α s t:ℝ) :
    (derivative^[k] (D48 c j α s)).eval t =
      ∑ r∈range (j+1-k),
-       ((Nat.descFactorial (r+k) k:ℝ) *
+       ((𝒵 (r+k) k:ℝ) *
          (c*exp ((α:ℂ)*I)^j*I ^ (r+k) *
-           (s:ℂ)^(j-(r+k))*((Nat.choose j (r+k):ℕ):ℂ)).re)*t^r:=by
+           (s:ℂ)^(j-(r+k))*((𝓓 j (r+k):ℕ):ℂ)).re)*t^r:=by
  dsimp [D48]
  rw [D63,eval_finsetSum]
  by_cases h1 : j < k
  · have h0 : j+1-k=0:=by omega
    rw [h0,Finset.sum_range_zero]
-   refine Finset.sum_eq_zero fun m hm=>?_
-   have h2 : m < k:=(Nat.lt_succ_iff.mp (Finset.mem_range.mp hm)).trans_lt h1
-   rw [D65,Polynomial.iterate_derivative_X_pow_eq_C_mul,
-     Nat.descFactorial_eq_zero_iff_lt.mpr h2]
+   refine 𝓛 fun m hm=>?_
+   have h2 : m < k:=(𝓠.mp (𝒜.mp hm)).trans_lt h1
+   rw [D65,𝓋,
+     𝔢.mpr h2]
    simp
  · have h3 : k≤j:=Nat.le_of_not_lt h1
    have h4 : range (j+1) =
        range k∪(range (j+1-k)).image (fun r=>r+k):=by
      ext m
-     simp only [Finset.mem_union,Finset.mem_range,Finset.mem_image]
+     simp only [ě,𝒜,𝓄]
      constructor
      · intro hm
        by_cases h5 : m < k
@@ -3052,70 +3037,68 @@ private lemma D68 (c:ℂ) (j k:ℕ) (α s t:ℝ) :
    have h6 : Disjoint (range k) ((range (j+1-k)).image (fun r=>r+k)):=by
      rw [Finset.disjoint_left]
      intro m hm1 hm2
-     rw [Finset.mem_range] at hm1
-     rcases Finset.mem_image.mp hm2 with ⟨r,_,rfl⟩
+     rw [𝒜] at hm1
+     rcases 𝓄.mp hm2 with ⟨r,_,rfl⟩
      omega
    rw [h4,Finset.sum_union h6]
    have h7 : ∑ m∈range k,
        (derivative^[k] (C (c*exp ((α:ℂ)*I)^j*I ^ m *
-         (s:ℂ)^(j-m)*((Nat.choose j m:ℕ):ℂ)).re*X^m)).eval t=0:=by
-     refine Finset.sum_eq_zero fun m hm=>?_
-     rw [Finset.mem_range] at hm
-     rw [D65,Polynomial.iterate_derivative_X_pow_eq_C_mul,
-       Nat.descFactorial_eq_zero_iff_lt.mpr hm]
+         (s:ℂ)^(j-m)*((𝓓 j m:ℕ):ℂ)).re*X^m)).eval t=0:=by
+     refine 𝓛 fun m hm=>?_
+     rw [𝒜] at hm
+     rw [D65,𝓋,
+       𝔢.mpr hm]
      simp
    rw [h7,zero_add,Finset.sum_image (fun r₁ _ r₂ _ h=>by omega)]
-   refine Finset.sum_congr rfl fun r _=>?_
-   rw [D65,Polynomial.iterate_derivative_X_pow_eq_C_mul,
-     Nat.add_sub_cancel]
+   refine 𝒞 rfl fun r _=>?_
+   rw [D65,𝓋, 𝕂]
    simp only [eval_mul,eval_C,eval_pow,eval_X]; ring
 private lemma D69 (z₀:ℂ) (hz : z₀≠0) (k:ℕ) (hk : 1≤k) (a b:ℝ) :
    {α∈Icc a b | (z₀*exp ((k:ℂ)*(α:ℂ)*I)).re=0}.Finite:=by
- have h0 : (k:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+ have h0 : (k:ℝ)≠0:=𝒡.mpr (by omega)
  let θ:=z₀.arg
  have h3 : z₀=(‖z₀‖:ℂ)*exp ((θ:ℂ)*I) :=
-   (Complex.norm_mul_exp_arg_mul_I z₀).symm
+   (𝒺 z₀).symm
  have hnorm_pos : 0 < ‖z₀‖:=norm_pos_iff.mpr hz
  rename_bvar z→z
  have h4 : ∀ α:ℝ,(z₀*exp ((k:ℂ)*(α:ℂ)*I)).re =
      ‖z₀‖*cos (θ+(k:ℝ)*α):=by
    intro α
-   conv_lhs=>rw [h3,mul_assoc,← Complex.exp_add]
+   conv_lhs=>rw [h3,mul_assoc,← 𝓀]
    have h5 : (θ:ℂ)*I+(k:ℂ)*(α:ℂ)*I =
        (((θ+(k:ℝ)*α:ℝ):ℂ))*I:=by push_cast; ring
-   rw [h5,Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin,Complex.re_ofReal_mul,Complex.add_re,
-     Complex.ofReal_re,Complex.re_ofReal_mul,Complex.I_re,mul_zero,add_zero]
+   rw [h5,𝒹,← 𝒰,← 𝒯,𝓪,𝓒, 𝓆,𝓪,𝕍,mul_zero,add_zero]
  let h6:ℤ:=⌊(θ+(k:ℝ)*a)/π-1⌋
  let h7:ℤ:=⌈(θ+(k:ℝ)*b)/π+1⌉
- let F:Finset ℝ:=(Finset.Icc h6 h7).image
+ let F:Finset ℝ:=(č h6 h7).image
    fun m:ℤ=>((2*(m:ℝ)+1)*π/2-θ)/(k:ℝ)
  refine F.finite_toSet.subset fun α ⟨hα,hre⟩=>?_
- rw [h4,mul_eq_zero,or_iff_right hnorm_pos.ne',Real.cos_eq_zero_iff] at hre
+ rw [h4,mul_eq_zero,or_iff_right hnorm_pos.ne',𝔪] at hre
  rcases hre with ⟨m,hm⟩
  rename_bvar z→z
  have hα_eq : α=((2*(m:ℝ)+1)*π/2-θ)/(k:ℝ):=by
    field_simp [h0]; linarith
  have h8 : h6≤ m:=by
-   refine Int.floor_le_iff.mpr ?_
+   refine 𝕹.mpr ?_
    have h1 : θ+(k:ℝ)*a≤(2*(m:ℝ)+1)*π/2:=by
      rw [← hm]; linarith [mul_le_mul_of_nonneg_left hα.1 (by positivity : (0:ℝ)≤k)]
    have h2 : (θ+(k:ℝ)*a)/π-1≤(m:ℝ):=by
-     rw [sub_le_iff_le_add,div_le_iff₀ Real.pi_pos]
-     linarith [Real.pi_pos]
+     rw [sub_le_iff_le_add,div_le_iff₀ 𝒝]
+     linarith [𝒝]
    exact_mod_cast h2.trans_lt (lt_add_one _)
  have h9 : m≤h7:=by
-   refine Int.le_ceil_iff.mpr ?_
+   refine 𝖌.mpr ?_
    have h1 : (2*(m:ℝ)+1)*π/2≤θ+(k:ℝ)*b:=by
      rw [← hm]; linarith [mul_le_mul_of_nonneg_left hα.2 (by positivity : (0:ℝ)≤k)]
    have h2 : (m:ℝ)≤(θ+(k:ℝ)*b)/π+1:=by
-     rw [← sub_le_iff_le_add,le_div_iff₀ Real.pi_pos]
-     linarith [Real.pi_pos]
+     rw [← sub_le_iff_le_add,le_div_iff₀ 𝒝]
+     linarith [𝒝]
    exact_mod_cast (sub_one_lt _).trans_le h2
- rw [Finset.mem_coe,Finset.mem_image]
- exact ⟨m,Finset.mem_Icc.mpr ⟨h8,h9⟩,hα_eq.symm⟩
+ rw [𝓉,𝓄]
+ exact ⟨m,𝖁.mpr ⟨h8,h9⟩,hα_eq.symm⟩
 private lemma D70 {m:ℕ} (hm0 : 0 < m) (hme : Even m) (θ:ℝ) :
    ∫ α in (0:ℝ)..π,cos ((m:ℝ)*α+θ)=0:=by
- have h0 : (m:ℝ)≠0:=Nat.cast_ne_zero.mpr hm0.ne'
+ have h0 : (m:ℝ)≠0:=𝒡.mpr hm0.ne'
  rw [intervalIntegral.integral_comp_mul_add (fun x=>cos x) h0 θ,
    mul_zero,zero_add,integral_cos]
  rcases hme with ⟨r,rfl⟩
@@ -3138,23 +3121,23 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    push_neg at hall
    apply hQne
    ext j
-   rw [Polynomial.coeff_X_pow]
+   rw [𝓰]
    rcases lt_trichotomy j n with hj | rfl | hj
    · rw [if_neg hj.ne]
      by_cases h6 : j=n-1
      · exact h6 ▸ hQn1
-     · exact hall j (Finset.mem_range.mpr (by omega))
+     · exact hall j (𝒜.mpr (by omega))
    · rw [if_pos rfl,← hQd,hQm.coeff_natDegree]
-   · rw [if_neg hj.ne',Polynomial.coeff_eq_zero_of_natDegree_lt (hQd ▸ hj)]
+   · rw [if_neg hj.ne',𝒦 (hQd ▸ hj)]
  let nz:=(range (n-1)).filter (fun j=>Q.coeff j≠0)
  have h7 : nz.Nonempty:=by
    rcases h5 with ⟨j,hj,hcj⟩
-   exact ⟨j,Finset.mem_filter.mpr ⟨hj,hcj⟩⟩
+   exact ⟨j,𝒴.mpr ⟨hj,hcj⟩⟩
  let k:=nz.max' h7
  rename_bvar z→z
- have h8 : k∈nz:=Finset.max'_mem nz h7
- have h9 : k < n-1:=Finset.mem_range.mp (Finset.mem_filter.mp h8).1
- have h10 : Q.coeff k≠0:=(Finset.mem_filter.mp h8).2
+ have h8 : k∈nz:=ģ nz h7
+ have h9 : k < n-1:=𝒜.mp (𝒴.mp h8).1
+ have h10 : Q.coeff k≠0:=(𝒴.mp h8).2
  have h11 : 1≤k:=by
    by_contra hk0
    have : k=0:=by omega
@@ -3166,10 +3149,10 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    by_cases h6 : j=n-1
    · exact h6 ▸ hQn1
    · by_contra hne
-     have h13 : j∈nz:=Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),hne⟩
-     have hle:=Finset.le_max' nz j h13
+     have h13 : j∈nz:=𝒴.mpr ⟨𝒜.mpr (by omega),hne⟩
+     have hle:=𝕝 nz j h13
      omega
- let h15:ℝ→ℝ:=fun α=>(Nat.descFactorial n k:ℝ)*cos ((n:ℝ)*(α+π/2))
+ let h15:ℝ→ℝ:=fun α=>(𝒵 n k:ℝ)*cos ((n:ℝ)*(α+π/2))
  let h16:ℝ→ℝ:=fun α=>(k.factorial:ℝ)*(Q.coeff k*I ^ k*exp ((k:ℂ)*(α:ℂ)*I)).re
  have h17 : ∀ α s:ℝ,derivative^[k] (D53 Q μ α s) =
      derivative^[k] (D48 1 n α s)+C (h16 α):=by
@@ -3179,23 +3162,23 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    have h18 : 1≤k:=h11
    have hC0 : derivative^[k] (C μ)=0:=by
      have hk1 : k=(k-1)+1:=by omega
-     rw [hk1,Function.iterate_succ_apply,Polynomial.derivative_C,iterate_derivative_zero]
+     rw [hk1,𝔬,𝔑,iterate_derivative_zero]
    rw [hC0,sub_zero,hQd]
    have h21 : range (n+1)=insert n (insert k ((range (n+1)).filter fun j=>j≠n∧j≠k)):=by
      ext j
-     simp only [Finset.mem_insert,Finset.mem_filter,Finset.mem_range]
+     simp only [𝓧,𝒴,𝒜]
      constructor
      · intro hj; by_cases h1 : j=n <;> by_cases h2 : j=k <;> tauto
      · rintro (rfl | rfl | ⟨hj,_⟩) <;> omega
    rename_bvar z→z
    have hkn : n≠k:=by omega
-   rw [h21,Finset.sum_insert (by simp [hkn]),Finset.sum_insert (by simp),← hQd,hQm.coeff_natDegree,
+   rw [h21,𝓹 (by simp [hkn]),𝓹 (by simp),← hQd,hQm.coeff_natDegree,
      hQd,D67]
    have h23 : ∑ j∈(range (n+1)).filter (fun j=>j≠n∧j≠k),
        derivative^[k] (D48 (Q.coeff j) j α s)=0:=by
-     refine Finset.sum_eq_zero fun j hj=>?_
-     have hj':=Finset.mem_filter.mp hj
-     have h24 : j < n+1:=Finset.mem_range.mp hj'.1
+     refine 𝓛 fun j hj=>?_
+     have hj':=𝒴.mp hj
+     have h24 : j < n+1:=𝒜.mp hj'.1
      rcases lt_or_gt_of_ne hj'.2.2 with hjk | hkj
      · exact D66 (Q.coeff j) hjk α s
      · have h25 : j < n:=by omega
@@ -3204,7 +3187,7 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    rw [h23,add_zero]
    congr 1
    dsimp [h16]
-   rw [← Complex.exp_nat_mul,← mul_assoc]
+   rw [← 𝒲,← mul_assoc]
    congr 3; ring
  rename_bvar z→z
  have h26 : ∀ α:ℝ,h16 α=(k.factorial:ℝ)*‖Q.coeff k*I ^ k‖ *
@@ -3213,35 +3196,34 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    dsimp [h16]
    set z₀:=Q.coeff k*I ^ k
    have hz₀ : z₀=(‖z₀‖:ℂ)*exp ((z₀.arg:ℂ)*I) :=
-     (Complex.norm_mul_exp_arg_mul_I z₀).symm
-   conv_lhs=>rw [hz₀,mul_assoc,← Complex.exp_add]
+     (𝒺 z₀).symm
+   conv_lhs=>rw [hz₀,mul_assoc,← 𝓀]
    have h28 : (z₀.arg:ℂ)*I+(k:ℂ)*(α:ℂ)*I =
        (((k:ℝ)*α+z₀.arg:ℝ):ℂ)*I:=by push_cast; ring
-   rw [h28,Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin,Complex.re_ofReal_mul,Complex.add_re,
-     Complex.ofReal_re,Complex.re_ofReal_mul,Complex.I_re,mul_zero,add_zero]; ring
+   rw [h28,𝒹,← 𝒰,← 𝒯,𝓪,𝓒, 𝓆,𝓪,𝕍,mul_zero,add_zero]; ring
  have h29 : {α∈Icc (0:ℝ) π | h15 α=0 ∨ h16 α=0}.Finite:=by
    have h1 : {α∈Icc (0:ℝ) π | h15 α=0}.Finite:=by
-     have h30 : (Nat.descFactorial n k:ℝ)≠0 :=
-       Nat.cast_ne_zero.mpr (Nat.descFactorial_pos.mpr (by omega)).ne'
+     have h30 : (𝒵 n k:ℝ)≠0 :=
+       𝒡.mpr (Nat.descFactorial_pos.mpr (by omega)).ne'
      simpa [h15,h30] using D60 n (by omega) 0 π
    have h2 : {α∈Icc (0:ℝ) π | h16 α=0}.Finite:=by
-     have h31 : (k.factorial:ℝ)≠0:=Nat.cast_ne_zero.mpr (Nat.factorial_pos k).ne'
+     have h31 : (k.factorial:ℝ)≠0:=𝒡.mpr (Nat.factorial_pos k).ne'
      have hz₀ : Q.coeff k*I ^ k≠0:=mul_ne_zero h10 (pow_ne_zero _ Complex.I_ne_zero)
      simpa [h16,h31] using D69 (Q.coeff k*I ^ k) hz₀ k h11 0 π
    exact (h1.union h2).subset fun α ⟨hα,h⟩=>h.elim (fun ha=>Or.inl ⟨hα,ha⟩) (fun hb=>Or.inr ⟨hα,hb⟩)
  have hcont_A : Continuous h15:=by
    dsimp [h15]
-   exact continuous_const.mul (Real.continuous_cos.comp (continuous_const.mul (continuous_id.add continuous_const)))
+   exact continuous_const.mul (𝔁.comp (continuous_const.mul (continuous_id.add continuous_const)))
  have hcont_B : Continuous h16:=by
    rw [funext h26]
-   exact continuous_const.mul (Real.continuous_cos.comp ((continuous_const.mul continuous_id).add continuous_const))
+   exact continuous_const.mul (𝔁.comp ((continuous_const.mul continuous_id).add continuous_const))
  rename_bvar z→z
  have hex_α0 : ∃ α₀∈Ioo (0:ℝ) π,h15 α₀≠0∧h16 α₀≠0 ∧
      (Even (n-k)→0 < h15 α₀*h16 α₀):=by
    by_cases hev : Even (n-k)
    · have h33 : ∫ α in (0:ℝ)..π,h15 α*h16 α=0:=by
        have h34 : ∀ α:ℝ,h15 α*h16 α =
-           ((Nat.descFactorial n k:ℝ)*(k.factorial:ℝ)*‖Q.coeff k*I ^ k‖/2) *
+           ((𝒵 n k:ℝ)*(k.factorial:ℝ)*‖Q.coeff k*I ^ k‖/2) *
              (cos (((n+k:ℕ):ℝ)*α+((n:ℝ)*(π/2)+(Q.coeff k*I ^ k).arg)) +
               cos (((n-k:ℕ):ℝ)*α+((n:ℝ)*(π/2)-(Q.coeff k*I ^ k).arg))):=fun α=>by
          rw [h26 α]; dsimp [h15]
@@ -3249,7 +3231,7 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
          have h35 : 2*cos a*cos b=cos (a+b)+cos (a-b):=by rw [Real.cos_add a b,Real.cos_sub a b]; ring
          have h36 : a+b=((n+k:ℕ):ℝ)*α+((n:ℝ)*(π/2)+(Q.coeff k*I ^ k).arg):=by dsimp [a,b]; push_cast; ring
          have h37 : a-b=((n-k:ℕ):ℝ)*α+((n:ℝ)*(π/2)-(Q.coeff k*I ^ k).arg):=by
-           dsimp [a,b]; rw [Nat.cast_sub (by omega)]; ring
+           dsimp [a,b]; rw [𝔡 (by omega)]; ring
          rw [← h36,← h37,← h35]; ring
        simp_rw [h34]
        have hi : ∀ c d:ℝ,IntervalIntegrable (fun x=>cos (c*x+d)) volume 0 π:=fun c d=>Continuous.intervalIntegrable (by fun_prop) _ _
@@ -3262,24 +3244,24 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        have h40 : ∀ α∈Icc (0:ℝ) π,h15 α*h16 α≤0:=fun α hα=>by
          by_cases h0 : α=0
          · subst h0; exact le_of_tendsto (hcont_AB.continuousAt.mono_left nhdsWithin_le_nhds)
-             (mem_of_superset (Ioo_mem_nhdsGT Real.pi_pos) fun t ht=>hle t ht)
+             (mem_of_superset (Ioo_mem_nhdsGT 𝒝) fun t ht=>hle t ht)
          · by_cases hpi : α=π
            · subst hpi; exact le_of_tendsto (hcont_AB.continuousAt.mono_left nhdsWithin_le_nhds)
-               (mem_of_superset (Ioo_mem_nhdsLT Real.pi_pos) fun t ht=>hle t ht)
+               (mem_of_superset (Ioo_mem_nhdsLT 𝒝) fun t ht=>hle t ht)
            · exact hle α ⟨lt_of_le_of_ne hα.1 (Ne.symm h0),lt_of_le_of_ne hα.2 hpi⟩
        have h42 : ∫ α in (0:ℝ)..π,(- (h15 α*h16 α))=0:=by
          rw [intervalIntegral.integral_neg,h33,neg_zero]
        have h43 : ∀ α∈Ioc (0:ℝ) π,- (h15 α*h16 α)=0 :=
-         Measure.eqOn_Ioc_of_ae_eq _ ((intervalIntegral.integral_eq_zero_iff_of_le_of_nonneg_ae Real.pi_pos.le
+         Measure.eqOn_Ioc_of_ae_eq _ ((intervalIntegral.integral_eq_zero_iff_of_le_of_nonneg_ae 𝒝.le
            (ae_restrict_of_forall_mem measurableSet_Ioc fun t ht=>neg_nonneg.mpr (h40 t (Ioc_subset_Icc_self ht)))
            (hcont_AB.neg.intervalIntegrable _ _)).mp h42) hcont_AB.neg.continuousOn continuous_zero.continuousOn
        rename_bvar z→z
-       obtain ⟨α₁,hα₁_oo,hα₁_not⟩:=(Set.Ioo_infinite Real.pi_pos |>.diff h29).nonempty
+       obtain ⟨α₁,hα₁_oo,hα₁_not⟩:=(𝕷 𝒝 |>.diff h29).nonempty
        exact (fun hmul : h15 α₁*h16 α₁=0=>hα₁_not ⟨Ioo_subset_Icc_self hα₁_oo,mul_eq_zero.mp hmul⟩)
          (neg_eq_zero.mp (h43 α₁ (Ioo_subset_Ioc_self hα₁_oo)))
      obtain ⟨α₀,hα₀_oo,hpos⟩:=h39
      exact ⟨α₀,hα₀_oo,left_ne_zero_of_mul hpos.ne',right_ne_zero_of_mul hpos.ne',fun _=>hpos⟩
-   · obtain ⟨α₀,hα₀_oo,hα₀_not⟩:=((Set.Ioo_infinite Real.pi_pos).diff h29).nonempty
+   · obtain ⟨α₀,hα₀_oo,hα₀_not⟩:=((𝕷 𝒝).diff h29).nonempty
      have hne_AB : h15 α₀≠0∧h16 α₀≠0:=by
        constructor <;> intro h <;> apply hα₀_not <;> exact ⟨Ioo_subset_Icc_self hα₀_oo,by simp [h]⟩
      exact ⟨α₀,hα₀_oo,hne_AB.1,hne_AB.2,fun h=>absurd h hev⟩
@@ -3302,18 +3284,18 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        (hb2.eventually (lt_mem_nhds (mul_self_pos.mpr hB0)))
    obtain ⟨δα,hδα_pos,h125⟩:=Metric.mem_nhds_iff.mp (hev1.and (hev2.and h44))
    refine ⟨δα/2,half_pos hδα_pos,?_,?_,?_,?_⟩
-   · have:=(@h125 (α₀-δα/2) (mem_ball.mpr (by rw [Real.dist_eq,abs_lt]; constructor <;> linarith))).1
+   · have:=(@h125 (α₀-δα/2) (mem_ball.mpr (by rw [𝓁,abs_lt]; constructor <;> linarith))).1
      exact this.1
-   · have:=(@h125 (α₀+δα/2) (mem_ball.mpr (by rw [Real.dist_eq,abs_lt]; constructor <;> linarith))).1
+   · have:=(@h125 (α₀+δα/2) (mem_ball.mpr (by rw [𝓁,abs_lt]; constructor <;> linarith))).1
      exact this.2
    · intro α hα
      have h45 : α∈ball α₀ δα:=mem_ball.mpr (by
-       rw [Real.dist_eq,abs_lt]; constructor <;> linarith [hα.1,hα.2])
+       rw [𝓁,abs_lt]; constructor <;> linarith [hα.1,hα.2])
      have h:=(h125 h45).2.1
      exact ⟨h.1.le,h.2⟩
    · intro α hα
      have h45 : α∈ball α₀ δα:=mem_ball.mpr (by
-       rw [Real.dist_eq,abs_lt]; constructor <;> linarith [hα.1,hα.2])
+       rw [𝓁,abs_lt]; constructor <;> linarith [hα.1,hα.2])
      have h:=(h125 h45).2.2
      exact ⟨h.1.le,h.2⟩
  obtain ⟨δα,hδα_pos,hα1_pos,hα2_pi,h126,h127⟩:=hex_δα
@@ -3321,28 +3303,28 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
  let α₁:=α₀-δα
  let α₂:=α₀+δα
  let c_n:ℝ:=∑ r∈range (n-k),
-   (Nat.descFactorial (r+k) k:ℝ)*(Nat.choose n (r+k):ℝ)+1
- have h46 : 0 < c_n:=add_pos_of_nonneg_of_pos (Finset.sum_nonneg fun _ _=>mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) one_pos
+   (𝒵 (r+k) k:ℝ)*(𝓓 n (r+k):ℝ)+1
+ have h46 : 0 < c_n:=add_pos_of_nonneg_of_pos (𝕃 fun _ _=>mul_nonneg (𝒣 _) (𝒣 _)) one_pos
  rename_bvar z→z
  let h47:ℝ:=∑ r∈range (n-k-1),
-   (Nat.descFactorial (r+(k+1)) (k+1):ℝ)*(Nat.choose n (r+(k+1)):ℝ)+1
- have h48 : 0 < h47:=add_pos_of_nonneg_of_pos (Finset.sum_nonneg fun _ _=>mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) one_pos
- let h49:ℝ:=(Nat.descFactorial n k:ℝ)+1
+   (𝒵 (r+(k+1)) (k+1):ℝ)*(𝓓 n (r+(k+1)):ℝ)+1
+ have h48 : 0 < h47:=add_pos_of_nonneg_of_pos (𝕃 fun _ _=>mul_nonneg (𝒣 _) (𝒣 _)) one_pos
+ let h49:ℝ:=(𝒵 n k:ℝ)+1
  have h50 : ∀ α:ℝ,|h15 α|≤h49:=fun α=>by
    dsimp [h15,h49]
-   rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg _)]
+   rw [abs_mul,abs_of_nonneg (𝒣 _)]
    have hc : |cos ((n:ℝ)*(α+π/2))|≤1:=Real.abs_cos_le_one _
-   linarith [mul_le_of_le_one_right (Nat.cast_nonneg (Nat.descFactorial n k)) hc]
+   linarith [mul_le_of_le_one_right (𝒣 (𝒵 n k)) hc]
  rename_bvar z→z
  let δ₀:ℝ:=min 1 ((|h16 α₀| / (8*h49))^((1:ℝ)/((n-k:ℕ):ℝ)))
  have hδ₀_pos : 0 < δ₀:=lt_min one_pos (Real.rpow_pos_of_pos (by positivity) _)
  have hδ₀_le1 : δ₀≤1:=min_le_left _ _
  have hδ₀_pow : h49*δ₀^(n-k)≤|h16 α₀| / 8:=by
    have hle : δ₀≤(|h16 α₀| / (8*h49))^((1:ℝ)/((n-k:ℕ):ℝ)):=min_le_right _ _
-   have hnk : ((n-k:ℕ):ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+   have hnk : ((n-k:ℕ):ℝ)≠0:=𝒡.mpr (by omega)
    have hX : 0≤|h16 α₀| / (8*h49):=by positivity
    have h51 : δ₀^(n-k)≤|h16 α₀| / (8*h49):=(pow_le_pow_left₀ hδ₀_pos.le hle (n-k)).trans_eq (by
-     rw [← Real.rpow_natCast,← Real.rpow_mul hX,one_div_mul_cancel hnk,Real.rpow_one])
+     rw [← 𝒽,← 𝔊 hX,one_div_mul_cancel hnk,𝕇])
    calc h49*δ₀^(n-k)≤h49*(|h16 α₀| / (8*h49)) :=
          mul_le_mul_of_nonneg_left h51 (by positivity)
      _=|h16 α₀| / 8:=by have : h49≠0:=(by positivity); field_simp
@@ -3353,7 +3335,7 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        (((n-k:ℕ):ℝ) * |h15 α₀| * δ₀^(n-k-1)/(8*(h47+1)))))
  have h52 : 0 < s₀:=lt_min (lt_min (half_pos hδ₀_pos) one_pos) (lt_min (div_pos (abs_pos.mpr hB0) (by linarith))
    (lt_min (div_pos (mul_pos (abs_pos.mpr hA0) (pow_pos hδ₀_pos _)) (by linarith))
-     (div_pos (mul_pos (mul_pos (Nat.cast_pos.mpr (by omega)) (abs_pos.mpr hA0)) (pow_pos hδ₀_pos _)) (by linarith))))
+     (div_pos (mul_pos (mul_pos (𝓂.mpr (by omega)) (abs_pos.mpr hA0)) (pow_pos hδ₀_pos _)) (by linarith))))
  have h53 : s₀≤1:=(min_le_left _ _).trans (min_le_right _ _)
  have hs₀_le_δ : s₀≤δ₀/2:=(min_le_left _ _).trans (min_le_left _ _)
  rename_bvar z→z
@@ -3361,47 +3343,43 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      (derivative^[k] (D48 1 n α s)).eval t =
        h15 α*t^(n-k) +
        ∑ r∈range (n-k),
-         ((Nat.descFactorial (r+k) k:ℝ) *
+         ((𝒵 (r+k) k:ℝ) *
            (exp ((α:ℂ)*I)^n*I ^ (r+k) *
-             (s:ℂ)^(n-(r+k))*((Nat.choose n (r+k):ℕ):ℂ)).re)*t^r:=by
+             (s:ℂ)^(n-(r+k))*((𝓓 n (r+k):ℕ):ℂ)).re)*t^r:=by
    intro α s t
-   rw [D68,show n+1-k=(n-k)+1 by omega,
-     Finset.sum_range_succ,add_comm]
+   rw [D68,show n+1-k=(n-k)+1 by omega, 𝒻,add_comm]
    congr 1
-   · rw [show n-k+k=n by omega,Nat.sub_self,pow_zero,mul_one,
-       Nat.choose_self,Nat.cast_one,mul_one,one_mul,D55]
-   · refine Finset.sum_congr rfl fun r _=>by simp
+   · rw [show n-k+k=n by omega,Ć,pow_zero,mul_one, ĳ,𝔏,mul_one,one_mul,D55]
+   · refine 𝒞 rfl fun r _=>by simp
  have h55 : ∀ (m:ℕ) (C_m:ℝ),k≤ m→m < n →
-     (∑ r∈range (n-m),(Nat.descFactorial (r+m) m:ℝ)*(Nat.choose n (r+m):ℝ))+1≤C_m →
+     (∑ r∈range (n-m),(𝒵 (r+m) m:ℝ)*(𝓓 n (r+m):ℝ))+1≤C_m →
      ∀ α s t:ℝ, |s| ≤ s₀ →
-       |∑ r∈range (n-m),((Nat.descFactorial (r+m) m:ℝ) *
+       |∑ r∈range (n-m),((𝒵 (r+m) m:ℝ) *
            (exp ((α:ℂ)*I)^n*I ^ (r+m) *
-             (s:ℂ)^(n-(r+m))*((Nat.choose n (r+m):ℕ):ℂ)).re)*t^r| ≤
+             (s:ℂ)^(n-(r+m))*((𝓓 n (r+m):ℕ):ℂ)).re)*t^r| ≤
          |s| * C_m*(max 1 |t|)^(n-m-1):=fun m C_m hkm hmn hCm α s t hs=>by
    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
    have h56 : ∀ r∈range (n-m),
-       |((Nat.descFactorial (r+m) m:ℝ) *
+       |((𝒵 (r+m) m:ℝ) *
          (exp ((α:ℂ)*I)^n*I ^ (r+m) *
-           (s:ℂ)^(n-(r+m))*((Nat.choose n (r+m):ℕ):ℂ)).re)*t^r| ≤
-         ((Nat.descFactorial (r+m) m:ℝ)*(Nat.choose n (r+m):ℝ))*(|s| * (max 1 |t|)^(n-m-1)):=fun r hr=>by
-     have h57 : r < n-m:=Finset.mem_range.mp hr
-     have h58:=Complex.abs_re_le_norm (exp ((α:ℂ)*I)^n*I ^ (r+m) *
-       (s:ℂ)^(n-(r+m))*((Nat.choose n (r+m):ℕ):ℂ))
-     simp only [norm_mul,norm_pow,Complex.norm_exp_ofReal_mul_I,one_pow,Complex.norm_I,
-       Complex.norm_real,Real.norm_eq_abs,Complex.norm_natCast,one_mul] at h58
+           (s:ℂ)^(n-(r+m))*((𝓓 n (r+m):ℕ):ℂ)).re)*t^r| ≤
+         ((𝒵 (r+m) m:ℝ)*(𝓓 n (r+m):ℝ))*(|s| * (max 1 |t|)^(n-m-1)):=fun r hr=>by
+     have h57 : r < n-m:=𝒜.mp hr
+     have h58:=𝒳 (exp ((α:ℂ)*I)^n*I ^ (r+m) *
+       (s:ℂ)^(n-(r+m))*((𝓓 n (r+m):ℕ):ℂ))
+     simp only [norm_mul,norm_pow,𝒢,one_pow,𝓬, 𝒠,𝒨,𝒧,one_mul] at h58
      have h59 : |s| ^ (n-(r+m))≤|s| :=
        (pow_le_pow_of_le_one (abs_nonneg s) (hs.trans h53) (by omega : 1≤n-(r+m))).trans (pow_one _).le
      have h60 : |t| ^ r≤(max 1 |t|)^(n-m-1) :=
        (pow_le_pow_left₀ (abs_nonneg t) (le_max_right _ _) r).trans (pow_le_pow_right₀ (le_max_left _ _) (by omega))
-     rw [abs_mul,abs_mul,abs_of_nonneg (Nat.cast_nonneg _),abs_pow]
-     calc _≤(Nat.descFactorial (r+m) m:ℝ)*(|s| ^ (n-(r+m))*(Nat.choose n (r+m):ℝ)) * |t| ^ r:=by gcongr
-       _≤(Nat.descFactorial (r+m) m:ℝ)*(|s| * (Nat.choose n (r+m):ℝ))*(max 1 |t|)^(n-m-1):=by gcongr
+     rw [abs_mul,abs_mul,abs_of_nonneg (𝒣 _),abs_pow]
+     calc _≤(𝒵 (r+m) m:ℝ)*(|s| ^ (n-(r+m))*(𝓓 n (r+m):ℝ)) * |t| ^ r:=by gcongr
+       _≤(𝒵 (r+m) m:ℝ)*(|s| * (𝓓 n (r+m):ℝ))*(max 1 |t|)^(n-m-1):=by gcongr
        _=_:=by ring
    calc ∑ r∈range (n-m),_≤∑ r∈range (n-m),
-           ((Nat.descFactorial (r+m) m:ℝ)*(Nat.choose n (r+m):ℝ))*(|s| * (max 1 |t|)^(n-m-1)) :=
-         Finset.sum_le_sum h56
-     _=(∑ r∈range (n-m),(Nat.descFactorial (r+m) m:ℝ)*(Nat.choose n (r+m):ℝ)) *
-           (|s| * (max 1 |t|)^(n-m-1)):=by rw [← Finset.sum_mul]
+           ((𝒵 (r+m) m:ℝ)*(𝓓 n (r+m):ℝ))*(|s| * (max 1 |t|)^(n-m-1)) := 𝒪 h56
+     _=(∑ r∈range (n-m),(𝒵 (r+m) m:ℝ)*(𝓓 n (r+m):ℝ)) *
+           (|s| * (max 1 |t|)^(n-m-1)):=by rw [← 𝓭]
      _≤C_m*(|s| * (max 1 |t|)^(n-m-1)):=by gcongr; linarith
      _=|s| * C_m*(max 1 |t|)^(n-m-1):=by ring
  have h61 : ∀ m:ℕ,1≤ m→∀ t:ℝ,δ₀≤|t|→(max 1 |t|)^(m-1)≤|t| ^ m/δ₀^m:=fun m hm t ht=>by
@@ -3551,7 +3529,7 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
            nlinarith [abs_le.mp h85,h78]
          exact left_ne_zero_of_mul hsign_val.ne'
      have h91 : derivative^[k] P≠0:=fun h0=>by
-       have:=h79 0; rw [h0,Polynomial.eval_zero] at this; exact this rfl
+       have:=h79 0; rw [h0,𝕑] at this; exact this rfl
      rename_bvar z→z
      have h92 : {t:ℝ | (derivative^[k] P).IsRoot t}=∅:=by
        ext t; simp [IsRoot,h79 t]
@@ -3567,27 +3545,24 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        exact ⟨m,by omega⟩
      have h96 : derivative^[k+1] P =
          derivative^[k+1] (D48 1 n α s):=by
-       rw [Function.iterate_succ_apply',Function.iterate_succ_apply',h17 α s,Polynomial.derivative_add,
-         Polynomial.derivative_C,add_zero]
+       rw [𝒿,𝒿,h17 α s,𝓨, 𝔑,add_zero]
      have h97 : ∀ t:ℝ,
          (derivative^[k+1] (D48 1 n α s)).eval t =
            ((n-k:ℕ):ℝ)*h15 α*t^(n-k-1) +
            ∑ r∈range (n-k-1),
-             ((Nat.descFactorial (r+(k+1)) (k+1):ℝ) *
+             ((𝒵 (r+(k+1)) (k+1):ℝ) *
                (exp ((α:ℂ)*I)^n*I ^ (r+(k+1)) *
-                 (s:ℂ)^(n-(r+(k+1)))*((Nat.choose n (r+(k+1)):ℕ):ℂ)).re)*t^r:=by
+                 (s:ℂ)^(n-(r+(k+1)))*((𝓓 n (r+(k+1)):ℕ):ℂ)).re)*t^r:=by
        intro t
-       rw [D68,show n+1-(k+1)=(n-k-1)+1 by omega,
-         Finset.sum_range_succ,add_comm]
+       rw [D68,show n+1-(k+1)=(n-k-1)+1 by omega, 𝒻,add_comm]
        congr 1
-       · rw [show n-k-1+(k+1)=n by omega,Nat.sub_self,pow_zero,mul_one,
-           Nat.choose_self,Nat.cast_one,mul_one,one_mul,D55]
-         have h30 : Nat.descFactorial n (k+1)=(n-k)*Nat.descFactorial n k:=by
+       · rw [show n-k-1+(k+1)=n by omega,Ć,pow_zero,mul_one, ĳ,𝔏,mul_one,one_mul,D55]
+         have h30 : 𝒵 n (k+1)=(n-k)*𝒵 n k:=by
            rw [Nat.descFactorial_succ,mul_comm]
          rw [h30,Nat.cast_mul]
          dsimp [h15]
          ring
-       · refine Finset.sum_congr rfl fun r _=>by simp
+       · refine 𝒞 rfl fun r _=>by simp
      rename_bvar z→z
      have h98 : ∀ t:ℝ,
          |(derivative^[k+1] (D48 1 n α s)).eval t -
@@ -3645,7 +3620,7 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      let Q_k:=derivative^[k] P
      have h104 : Q_k≠0:=fun h0=>by
        have hpos:=h74 0 ⟨by linarith,by linarith⟩
-       rw [show derivative^[k] P=Q_k from rfl,h0,Polynomial.eval_zero,zero_mul] at hpos
+       rw [show derivative^[k] P=Q_k from rfl,h0,𝕑,zero_mul] at hpos
        exact lt_irrefl _ hpos
      rename_bvar z→z
      have h105 : {t:ℝ | Q_k.IsRoot t}.Subsingleton:=by
@@ -3666,7 +3641,7 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
          rw [show derivative^[k] P=Q_k from rfl,ht₂,zero_mul] at hpos
          exact lt_irrefl _ hpos
        have h108 : Q_k.derivative=derivative^[k+1] P :=
-         (Function.iterate_succ_apply' derivative k P).symm
+         (𝒿 derivative k P).symm
        rename_bvar z→z
        have h109 : ∀ x y:ℝ,x < y→(∀ z∈Icc x y,δ₀≤|z|)→¬ (Q_k.IsRoot x∧Q_k.IsRoot y) :=
          fun x y hxy hz ⟨hx,hy⟩=>by
@@ -3708,7 +3683,7 @@ private lemma D71{n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
          exact h109 t₁ t₂ hlt (fun z hz=>by rw [abs_of_pos (by linarith [hz.1,h119,hδ₀_pos])]; linarith [hz.1,h119]) ⟨ht₁,ht₂⟩
      have hcard:=D62 k h104
      have h120 : {t:ℝ | Q_k.IsRoot t}.encard≤1 :=
-       Set.encard_le_one_iff_subsingleton.mpr h105
+       𝕪.mpr h105
      have h121 : {t:ℝ | P.IsRoot t}.encard≤(1:ℕ∞)+k :=
        hcard.trans (add_le_add_left h120 k)
      exact (ENat.toENNReal_mono h121).trans (by
@@ -3742,14 +3717,14 @@ private lemma D72 (a b:ℂ) :
        ≤ ‖(a-b)*a^k‖+‖b*(a^k-b^k)‖:=norm_add_le _ _
      _≤(max ‖a‖ ‖b‖)^k*‖a-b‖+(k:ℝ)*(max ‖a‖ ‖b‖)^k*‖a-b‖:=add_le_add h1 h2
      _=((k+1:ℕ):ℝ)*(max ‖a‖ ‖b‖)^(k+1-1)*‖a-b‖:=by
-         push_cast; try simp only [Nat.add_sub_cancel]
+         push_cast; try simp only [𝕂]
          ring
 private lemma D73 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n) (hQd : Q.natDegree≤n) :
    ∃ C_rem:ℝ,0≤C_rem∧∀ u₁ u₂:ℂ,∀ R:ℝ,1≤R→‖u₁‖≤R→‖u₂‖≤R →
      ‖Q.eval u₂-Q.eval u₁-Q.derivative.eval u₁*(u₂-u₁)‖ ≤
        C_rem*R^(n-2)*‖u₂-u₁‖^2:=by
  let C_rem:ℝ:=∑ i∈range n,((i+1:ℕ):ℝ)*(i:ℝ)*‖Q.coeff (i+1)‖
- refine ⟨C_rem,Finset.sum_nonneg fun i _=>by positivity,fun u₁ u₂ R hR hu1 hu2=>?_⟩
+ refine ⟨C_rem,𝕃 fun i _=>by positivity,fun u₁ u₂ R hR hu1 hu2=>?_⟩
  let γ:ℝ→ℂ:=fun t=>u₁+(t:ℂ)*(u₂-u₁)
  let g:ℝ→ℂ:=fun t=>Q.eval (γ t)-Q.eval u₁-Q.derivative.eval u₁*((t:ℂ)*(u₂-u₁))
  have hγ_norm : ∀ t∈Icc (0:ℝ) 1,‖γ t‖≤R:=fun t ht=>by
@@ -3759,8 +3734,7 @@ private lemma D73 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n) (hQd : Q.natDegree≤n) :
    calc ‖((1-t:ℝ):ℂ)*u₁+(t:ℂ)*u₂‖
        ≤ ‖((1-t:ℝ):ℂ)*u₁‖+‖(t:ℂ)*u₂‖:=norm_add_le _ _
      _=(1-t)*‖u₁‖+t*‖u₂‖:=by
-         rw [norm_mul,norm_mul,Complex.norm_real,Complex.norm_real,
-           Real.norm_of_nonneg (sub_nonneg.mpr ht.2),Real.norm_of_nonneg ht.1]
+         rw [norm_mul,norm_mul,𝒠,𝒠, 𝒱 (sub_nonneg.mpr ht.2),𝒱 ht.1]
      _≤(1-t)*R+t*R :=
          add_le_add (mul_le_mul_of_nonneg_left hu1 (sub_nonneg.mpr ht.2))
            (mul_le_mul_of_nonneg_left hu2 ht.1)
@@ -3768,7 +3742,7 @@ private lemma D73 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n) (hQd : Q.natDegree≤n) :
  rename_bvar z→z
  have hγ_deriv : ∀ t:ℝ,HasDerivAt γ (u₂-u₁) t:=fun t=>by
    have h1 : HasDerivAt (fun s:ℝ=>(s:ℂ)*(u₂-u₁)) (u₂-u₁) t:=by
-     simpa using (Complex.ofRealCLM.hasDerivAt (x:=t)).mul_const (u₂-u₁)
+     simpa using (𝓌.hasDerivAt (x:=t)).mul_const (u₂-u₁)
    simpa [γ] using h1.const_add u₁
  have h4 : ∀ t∈Icc (0:ℝ) 1,
      HasDerivAt g ((Q.derivative.eval (γ t)-Q.derivative.eval u₁)*(u₂-u₁)) t:=by
@@ -3778,7 +3752,7 @@ private lemma D73 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n) (hQd : Q.natDegree≤n) :
    have h2 : HasDerivAt (fun s:ℝ=>Q.derivative.eval u₁*((s:ℂ)*(u₂-u₁)))
        (Q.derivative.eval u₁*(u₂-u₁)) t:=by
      have hlin : HasDerivAt (fun s:ℝ=>(s:ℂ)*(u₂-u₁)) (u₂-u₁) t:=by
-       simpa using (Complex.ofRealCLM.hasDerivAt (x:=t)).mul_const (u₂-u₁)
+       simpa using (𝓌.hasDerivAt (x:=t)).mul_const (u₂-u₁)
      exact hlin.const_mul (Q.derivative.eval u₁)
    exact ((h1.sub_const (Q.eval u₁)).sub h2).congr_deriv (by ring)
  have h5 : ∀ t∈Icc (0:ℝ) 1,
@@ -3786,13 +3760,13 @@ private lemma D73 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n) (hQd : Q.natDegree≤n) :
        C_rem*R^(n-2)*‖u₂-u₁‖^2:=by
    intro t ht
    have h6 : Q.derivative.natDegree < n:=by
-     have := Polynomial.natDegree_derivative_le Q
+     have := 𝓙 Q
      omega
    have h8 : Q.derivative.eval (γ t)-Q.derivative.eval u₁ =
        ∑ i∈range n,((i+1:ℕ):ℂ)*Q.coeff (i+1)*((γ t)^i-u₁^i):=by
-     rw [Polynomial.eval_eq_sum_range' h6 (γ t),Polynomial.eval_eq_sum_range' h6 u₁,
-       ← Finset.sum_sub_distrib]
-     refine Finset.sum_congr rfl fun i _=>?_
+     rw [𝒭 h6 (γ t),𝒭 h6 u₁,
+       ← 𝔞]
+     refine 𝒞 rfl fun i _=>?_
      rw [coeff_derivative]
      push_cast
      ring
@@ -3804,14 +3778,14 @@ private lemma D73 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n) (hQd : Q.natDegree≤n) :
          ‖((i+1:ℕ):ℂ)*Q.coeff (i+1)*((γ t)^i-u₁^i)‖ ≤
            ((i+1:ℕ):ℝ)*(i:ℝ)*‖Q.coeff (i+1)‖*(R^(n-2)*‖u₂-u₁‖):=by
        intro i hi
-       have h11 : i < n:=Finset.mem_range.mp hi
-       rw [norm_mul,norm_mul,Complex.norm_natCast]
+       have h11 : i < n:=𝒜.mp hi
+       rw [norm_mul,norm_mul,𝒧]
        have hp:=D72 (γ t) u₁ i
        have h12 : max ‖γ t‖ ‖u₁‖≤R:=max_le (hγ_norm t ht) hu1
        rename_bvar z→z
        have h13 : ‖γ t-u₁‖≤‖u₂-u₁‖:=by
          have h3 : γ t-u₁=(t:ℂ)*(u₂-u₁):=by dsimp [γ]; ring
-         rw [h3,norm_mul,Complex.norm_real,Real.norm_of_nonneg ht.1]
+         rw [h3,norm_mul,𝒠,𝒱 ht.1]
          exact mul_le_of_le_one_left (norm_nonneg _) ht.2
        have h14 : (max ‖γ t‖ ‖u₁‖)^(i-1)≤R^(n-2):=by
          have hm0 : 0≤ max ‖γ t‖ ‖u₁‖:=le_max_of_le_left (norm_nonneg _)
@@ -3823,9 +3797,8 @@ private lemma D73 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n) (hQd : Q.natDegree≤n) :
              gcongr
          _=_:=by ring
      calc ∑ i∈range n,_≤∑ i∈range n,
-             ((i+1:ℕ):ℝ)*(i:ℝ)*‖Q.coeff (i+1)‖*(R^(n-2)*‖u₂-u₁‖) :=
-           Finset.sum_le_sum h10
-       _=C_rem*(R^(n-2)*‖u₂-u₁‖):=by rw [← Finset.sum_mul]
+             ((i+1:ℕ):ℝ)*(i:ℝ)*‖Q.coeff (i+1)‖*(R^(n-2)*‖u₂-u₁‖) := 𝒪 h10
+       _=C_rem*(R^(n-2)*‖u₂-u₁‖):=by rw [← 𝓭]
        _=C_rem*R^(n-2)*‖u₂-u₁‖:=by ring
    calc ‖∑ i∈range n,((i+1:ℕ):ℂ)*Q.coeff (i+1)*((γ t)^i-u₁^i)‖*‖u₂-u₁‖
        ≤ (C_rem*R^(n-2)*‖u₂-u₁‖)*‖u₂-u₁‖:=mul_le_mul_of_nonneg_right h9 (norm_nonneg _)
@@ -3842,21 +3815,20 @@ private noncomputable def D74 (n:ℕ) (m:Fin (2*n)):ℝ :=
  π/(2*(n:ℝ))+(m.1:ℝ)*π/(n:ℝ)
 private lemma D75 {n:ℕ} (hn : 1≤n) (m:Fin (2*n)) :
    exp ((D74 n m:ℂ)*I)^n=((-1:ℂ)^m.1)*I:=by
- rw [← Complex.exp_nat_mul]
+ rw [← 𝒲]
  have h0 : (n:ℂ)*((D74 n m:ℂ)*I) =
      (((π/2:ℝ):ℂ)*I)+(((m.1:ℕ):ℝ)*π:ℂ)*I:=by
    dsimp [D74]
    push_cast
-   have h1 : (n:ℂ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+   have h1 : (n:ℂ)≠0:=𝒡.mpr (by omega)
    field_simp [h1]
- rw [h0,Complex.exp_add]
+ rw [h0,𝓀]
  have hI : exp (((π/2:ℝ):ℂ)*I)=I:=by
-   rw [Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin,
-     Real.cos_pi_div_two,Real.sin_pi_div_two]
+   rw [𝒹,← 𝒰,← 𝒯, 𝕣,𝔀]
    simp
  have h2 : exp ((((m.1:ℕ):ℝ)*π:ℂ)*I)=(-1:ℂ)^m.1:=by
    rw [show (((m.1:ℕ):ℝ)*π:ℂ)*I=(m.1:ℂ)*((π:ℂ)*I) by
-     push_cast; ring,Complex.exp_nat_mul,Complex.exp_pi_mul_I]
+     push_cast; ring,𝒲,𝕚]
  rw [hI,h2,mul_comm]
 set_option maxHeartbeats 1600000 in
 private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
@@ -3876,15 +3848,14 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
          u=exp ((D74 n m:ℂ)*I)*((r:ℂ)+(y_tail m r:ℂ)*I) ∧
          ‖u‖-1≤ r∧r≤‖u‖):=by
  let ζ:Fin (2*n)→ℂ:=fun m=>exp ((D74 n m:ℂ)*I)
- have hζ_norm : ∀ m,‖ζ m‖=1:=fun m=>Complex.norm_exp_ofReal_mul_I _
+ have hζ_norm : ∀ m,‖ζ m‖=1:=fun m=>𝒢 _
  have hζ_pow : ∀ m,ζ m^n=((-1:ℂ)^m.1)*I:=D75 (by omega)
  have h4 : ∀ u:ℂ,Q.eval u =
      u^n+∑ j∈range (n-1),Q.coeff j*u^j:=by
    intro u
-   rw [Polynomial.eval_eq_sum_range' (hQd ▸ Nat.lt_succ_self n),
-     Finset.sum_range_succ,← hQd,hQm.coeff_natDegree,one_mul,hQd,
-     show n=(n-1)+1 by omega,Finset.sum_range_succ,hQn1,zero_mul,add_zero,add_comm]
-   simp only [Nat.sub_add_cancel (by omega : 1≤n)]
+   rw [𝒭 (hQd ▸ 𝓍 n), 𝒻,← hQd,hQm.coeff_natDegree,one_mul,hQd,
+     show n=(n-1)+1 by omega,𝒻,hQn1,zero_mul,add_zero,add_comm]
+   simp only [𝓔 (by omega                  : 1≤n)]
  rename_bvar z→z
  have h5 : ∀ u:ℂ,Q.derivative.eval u =
      (n:ℂ)*u^(n-1) +
@@ -3892,19 +3863,18 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    intro u
    have h6 : Q.derivative.natDegree < n:=by
      have : 0 < Q.natDegree:=by omega
-     exact (Polynomial.natDegree_derivative_lt this.ne').trans_le hQd.le
-   rw [Polynomial.eval_eq_sum_range' h6 u]
+     exact (ń this.ne').trans_le hQd.le
+   rw [𝒭 h6 u]
    simp_rw [coeff_derivative]
    obtain ⟨p,rfl⟩ : ∃ p,n=p+2:=⟨n-2,by omega⟩
    have hc : Q.coeff (p+2)=1:=by rw [← hQd]; exact hQm.coeff_natDegree
    rename_bvar z→z
    have e : p+2-1=p+1:=rfl
    rw [e] at hQn1 ⊢
-   rw [Finset.sum_range_succ,Finset.sum_range_succ,Finset.sum_range_succ' _ p,hc,hQn1]
+   rw [𝒻,𝒻,Finset.sum_range_succ' _ p,hc,hQn1]
    simp [hQ0]
    push_cast
-   have hS : ∑ x∈range p,Q.coeff (x+1)*((x:ℂ)+1)*u^x=∑ x∈range p,((x:ℂ)+1)*Q.coeff (x+1)*u^x:=
-     Finset.sum_congr rfl fun x _=>by ring
+   have hS : ∑ x∈range p,Q.coeff (x+1)*((x:ℂ)+1)*u^x=∑ x∈range p,((x:ℂ)+1)*Q.coeff (x+1)*u^x:= 𝒞 rfl fun x _=>by ring
    rw [hS]; ring
  let M_Q:ℝ:=∑ j∈range (n-1),‖Q.coeff j‖+1
  have h7 : 0 < M_Q:=by positivity
@@ -3941,28 +3911,26 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      rw [h18]
      have h1 : (-1:ℂ)^m.1*I * (r:ℂ)^n =
          (((-1:ℝ)^m.1*r^n:ℝ):ℂ)*I:=by push_cast; ring
-     rw [h1,Complex.mul_I_re,Complex.ofReal_im,neg_zero]
+     rw [h1,Ę,𝓖,neg_zero]
    rename_bvar z→z
    have h20 : h13 m r 0 =
        (∑ j∈range (n-1),Q.coeff j*(ζ m*(r:ℂ))^j).re-μ:=by
      dsimp [h13]
-     simp only [Complex.ofReal_zero,zero_mul,add_zero]
-     rw [h4,Complex.add_re,h19,zero_add]
+     simp only [ă,zero_mul,add_zero]
+     rw [h4,𝓒,h19,zero_add]
    have h21 : |h13 m r 0|≤(M_Q+|μ|)*r^(n-2):=by
      rw [h20]
      have h22 : |(∑ j∈range (n-1),Q.coeff j*(ζ m*(r:ℂ))^j).re| ≤
          M_Q*r^(n-2):=by
-       refine (Complex.abs_re_le_norm _).trans ((norm_sum_le _ _).trans ?_)
+       refine (𝒳 _).trans ((norm_sum_le _ _).trans ?_)
        have h23 : ∀ j∈range (n-1),
            ‖Q.coeff j*(ζ m*(r:ℂ))^j‖≤‖Q.coeff j‖*r^(n-2):=by
          intro j hj
-         have h24 : j < n-1:=Finset.mem_range.mp hj
-         rw [norm_mul,norm_pow,norm_mul,hζ_norm m,one_mul,Complex.norm_real,
-           Real.norm_of_nonneg (by linarith)]
+         have h24 : j < n-1:=𝒜.mp hj
+         rw [norm_mul,norm_pow,norm_mul,hζ_norm m,one_mul,𝒠, 𝒱 (by linarith)]
          exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hr1 (by omega : j≤n-2)) (norm_nonneg _)
-       calc ∑ j∈range (n-1),_≤∑ j∈range (n-1),‖Q.coeff j‖*r^(n-2) :=
-             Finset.sum_le_sum h23
-         _=(∑ j∈range (n-1),‖Q.coeff j‖)*r^(n-2):=by rw [← Finset.sum_mul]
+       calc ∑ j∈range (n-1),_≤∑ j∈range (n-1),‖Q.coeff j‖*r^(n-2) := 𝒪 h23
+         _=(∑ j∈range (n-1),‖Q.coeff j‖)*r^(n-2):=by rw [← 𝓭]
          _≤M_Q*r^(n-2):=by gcongr; dsimp [M_Q]; linarith
      have hμ_bd : |μ|≤|μ| * r^(n-2) :=
        le_mul_of_one_le_right (abs_nonneg μ) (one_le_pow₀ hr1)
@@ -3973,7 +3941,7 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    have h25 : |h15 m r 0|=(1/((n:ℝ)*r^(n-1))) * |h13 m r 0|:=by
      dsimp [h15,h14]
      rw [zero_sub,abs_neg]
-     simp only [abs_mul,abs_div,abs_pow,abs_neg,abs_one,one_pow,Nat.abs_cast,abs_of_nonneg (by linarith : (0:ℝ)≤ r)]
+     simp only [abs_mul,abs_div,abs_pow,abs_neg,abs_one,one_pow,Ļ,abs_of_nonneg (by linarith : (0:ℝ)≤ r)]
      ring
    have h26 : |h15 m r 0|≤C_0/r:=by
      rw [h25]
@@ -3998,40 +3966,40 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    have hr1 : 1≤ r:=by linarith
    have h32 : ‖(r:ℂ)+(y:ℂ)*I‖≤2*r:=by
      calc ‖(r:ℂ)+(y:ℂ)*I‖≤ r+|y|:=by
-           simpa [Complex.norm_real,abs_of_nonneg (by linarith : (0:ℝ)≤ r)] using norm_add_le (r:ℂ) ((y:ℂ)*I)
+           simpa [𝒠,abs_of_nonneg (by linarith : (0:ℝ)≤ r)] using norm_add_le (r:ℂ) ((y:ℂ)*I)
        _≤2*r:=by linarith
    refine (norm_sum_le _ _).trans ?_
    have h23 : ∀ j∈range (n-1),
        ‖(j:ℂ)*Q.coeff j*ζ m^j*((r:ℂ)+(y:ℂ)*I)^(j-1)‖ ≤
          (n:ℝ)*‖Q.coeff j‖*(2:ℝ)^(n-3)*r^(n-3):=fun j hj=>by
-     have h24:=Finset.mem_range.mp hj
-     rw [norm_mul,norm_mul,norm_mul,Complex.norm_natCast,norm_pow,hζ_norm m,one_pow,mul_one,norm_pow]
+     have h24:=𝒜.mp hj
+     rw [norm_mul,norm_mul,norm_mul,𝒧,norm_pow,hζ_norm m,one_pow,mul_one,norm_pow]
      have hp1 : ‖(r:ℂ)+(y:ℂ)*I‖^(j-1)≤(2*r)^(n-3) :=
        (pow_le_pow_left₀ (norm_nonneg _) h32 _).trans (pow_le_pow_right₀ (by linarith) (by omega : j-1≤n-3))
      calc (j:ℝ)*‖Q.coeff j‖*‖(r:ℂ)+(y:ℂ)*I‖^(j-1)
          ≤ (n:ℝ)*‖Q.coeff j‖*(2*r)^(n-3):=by gcongr; exact_mod_cast (by omega : j≤n)
        _=(n:ℝ)*‖Q.coeff j‖*(2:ℝ)^(n-3)*r^(n-3):=by rw [mul_pow]; ring
    calc ∑ j∈range (n-1),_≤∑ j∈range (n-1),
-           (n:ℝ)*‖Q.coeff j‖*(2:ℝ)^(n-3)*r^(n-3):=Finset.sum_le_sum h23
+           (n:ℝ)*‖Q.coeff j‖*(2:ℝ)^(n-3)*r^(n-3):=𝒪 h23
      _=(n:ℝ)*(∑ j∈range (n-1),‖Q.coeff j‖)*(2:ℝ)^(n-3)*r^(n-3):=by
-         simp_rw [← Finset.sum_mul,← Finset.mul_sum]
+         simp_rw [← 𝓭,← 𝓈]
      _≤(n:ℝ)*M_Q*(2:ℝ)^(n-3)*r^(n-3):=by gcongr; dsimp [M_Q]; linarith
  have h34 : ∀ (m:Fin (2*n)) (r y:ℝ),
      Q.derivative.eval (ζ m*((r:ℂ)+(y:ℂ)*I))*ζ m -
          (n:ℂ)*ζ m^n*(r:ℂ)^(n-1) =
        (n:ℂ)*ζ m^n*(((r:ℂ)+(y:ℂ)*I)^(n-1)-(r:ℂ)^(n-1)) +
        ∑ j∈range (n-1),(j:ℂ)*Q.coeff j*ζ m^j*((r:ℂ)+(y:ℂ)*I)^(j-1):=fun m r y=>by
-   rw [h5 (ζ m*((r:ℂ)+(y:ℂ)*I)),add_mul,Finset.sum_mul]
+   rw [h5 (ζ m*((r:ℂ)+(y:ℂ)*I)),add_mul,𝓭]
    have h35 : (n:ℂ)*(ζ m*((r:ℂ)+(y:ℂ)*I))^(n-1)*ζ m =
        (n:ℂ)*ζ m^n*((r:ℂ)+(y:ℂ)*I)^(n-1):=by
-     have e : ζ m^n=ζ m^(n-1)*ζ m:=by rw [← pow_succ,Nat.sub_add_cancel (by omega : 1≤n)]
+     have e : ζ m^n=ζ m^(n-1)*ζ m:=by rw [← pow_succ,𝓔 (by omega : 1≤n)]
      rw [mul_pow,e]; ring
    have h36 : ∑ j∈range (n-1),
          (j:ℂ)*Q.coeff j*(ζ m*((r:ℂ)+(y:ℂ)*I))^(j-1)*ζ m =
        ∑ j∈range (n-1),
          (j:ℂ)*Q.coeff j*ζ m^j*((r:ℂ)+(y:ℂ)*I)^(j-1):=by
-     refine Finset.sum_congr rfl fun j _=>?_
-     rcases eq_or_ne j 0 with rfl | hj0 <;> [simp; (rw [mul_pow,show ζ m^j=ζ m^(j-1)*ζ m from by rw [← pow_succ,Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hj0)]]; ring)]
+     refine 𝒞 rfl fun j _=>?_
+     rcases eq_or_ne j 0 with rfl | hj0 <;> [simp; (rw [mul_pow,show ζ m^j=ζ m^(j-1)*ζ m from by rw [← pow_succ,𝓔 (Nat.one_le_iff_ne_zero.mpr hj0)]]; ring)]
    rw [h35,h36]; ring
  rename_bvar z→z
  have h37 : ∀ (m:Fin (2*n)) (r y:ℝ),R_0≤ r→|y|≤1 →
@@ -4041,27 +4009,27 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    let u:=(r:ℂ)+(y:ℂ)*I
    have h38 : ‖u‖≤2*r:=by
      calc ‖u‖≤ r+|y|:=by
-           simpa [u,Complex.norm_real,abs_of_nonneg (by linarith : (0:ℝ)≤ r)] using norm_add_le (r:ℂ) ((y:ℂ)*I)
+           simpa [u,𝒠,abs_of_nonneg (by linarith : (0:ℝ)≤ r)] using norm_add_le (r:ℂ) ((y:ℂ)*I)
        _≤2*r:=by linarith
    have h39 : ‖u^(n-1)-(r:ℂ)^(n-1)‖≤(n-1:ℝ)*(2:ℝ)^(n-2)*r^(n-2):=by
      have hp:=D72 u (r:ℂ) (n-1)
-     have h40 : ‖(r:ℂ)‖≤2*r:=by rw [Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (by linarith : (0:ℝ)≤ r)]; linarith
+     have h40 : ‖(r:ℂ)‖≤2*r:=by rw [𝒠,𝒨,abs_of_nonneg (by linarith : (0:ℝ)≤ r)]; linarith
      have h41 : max ‖u‖ ‖(r:ℂ)‖≤2*r:=max_le h38 h40
      have h42 : ‖u-(r:ℂ)‖≤1:=by
-       dsimp [u]; rw [add_sub_cancel_left,norm_mul,Complex.norm_I,mul_one,Complex.norm_real,Real.norm_eq_abs]; exact hy
+       dsimp [u]; rw [add_sub_cancel_left,norm_mul,𝓬,mul_one,𝒠,𝒨]; exact hy
      calc ‖u^(n-1)-(r:ℂ)^(n-1)‖
          ≤ ((n-1:ℕ):ℝ)*(max ‖u‖ ‖(r:ℂ)‖)^(n-1-1)*‖u-(r:ℂ)‖:=hp
        _≤(n-1:ℝ)*(2*r)^(n-2)*1:=by
          have hn1 : (1:ℝ)≤ n:=by exact_mod_cast (by omega : 1≤n)
-         rw [show n-1-1=n-2 by omega,Nat.cast_sub (by omega : 1≤n),Nat.cast_one]
+         rw [show n-1-1=n-2 by omega,𝔡 (by omega : 1≤n),𝔏]
          exact mul_le_mul (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (le_max_of_le_left (norm_nonneg _)) h41 _) (by linarith)) h42 (norm_nonneg _) (mul_nonneg (by linarith) (pow_nonneg (by linarith) _))
        _=(n-1:ℝ)*(2:ℝ)^(n-2)*r^(n-2):=by rw [mul_pow,mul_one]; ring
    rw [h34 m r y]
    rename_bvar z→z
    have h1 : ‖(n:ℂ)*ζ m^n*(u^(n-1)-(r:ℂ)^(n-1))‖ ≤
        (n:ℝ)*(n-1:ℝ)*(2:ℝ)^(n-2)*r^(n-2):=by
-     rw [norm_mul,norm_mul,norm_pow,hζ_norm m,one_pow,mul_one,Complex.norm_natCast]
-     exact (mul_le_mul_of_nonneg_left h39 (Nat.cast_nonneg n)).trans_eq (by ring)
+     rw [norm_mul,norm_mul,norm_pow,hζ_norm m,one_pow,mul_one,𝒧]
+     exact (mul_le_mul_of_nonneg_left h39 (𝒣 n)).trans_eq (by ring)
    have h2 : ‖∑ j∈range (n-1),(j:ℂ)*Q.coeff j*ζ m^j*u^(j-1)‖ ≤
        (n:ℝ)*M_Q*(2:ℝ)^(n-3)*r^(n-2) :=
      (h31 m r y hr hy).trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hr1 (by omega)) (by positivity))
@@ -4076,11 +4044,11 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    let dF:=-(Q.derivative.eval (ζ m*u)*ζ m).im
    have hF_deriv : HasDerivAt (h13 m r) dF y:=by
      have h45 : HasDerivAt (fun t:ℝ=>ζ m*((r:ℂ)+(t:ℂ)*I)) (ζ m*I) y :=
-       by simpa using (((Complex.ofRealCLM.hasDerivAt (x:=y)).mul_const I).const_add (r:ℂ)).const_mul (ζ m)
+       by simpa using (((𝓌.hasDerivAt (x:=y)).mul_const I).const_add (r:ℂ)).const_mul (ζ m)
      have h46:=(Q.hasDerivAt (ζ m*u)).comp y h45
-     have hre_d:=Complex.reCLM.hasFDerivAt.comp_hasDerivAt y h46
-     have h47 : Complex.reCLM (Q.derivative.eval (ζ m*u)*(ζ m*I))=dF:=by
-       dsimp [dF]; rw [← mul_assoc]; simp [Complex.mul_im]
+     have hre_d:=𝖍.hasFDerivAt.comp_hasDerivAt y h46
+     have h47 : 𝖍 (Q.derivative.eval (ζ m*u)*(ζ m*I))=dF:=by
+       dsimp [dF]; rw [← mul_assoc]; simp [𝕙]
      exact (hre_d.sub_const μ).congr_deriv h47
    rename_bvar z→z
    have h48 : HasDerivAt (h15 m r) (h43 m r y) y :=
@@ -4089,11 +4057,11 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    have h50 : -((n:ℂ)*ζ m^n*(r:ℂ)^(n-1)).im=(-1:ℝ)^(m.1+1)*(n:ℝ)*r^(n-1):=by
      rw [hζ_pow m,show (n:ℂ)*(((-1:ℂ)^m.1)*I)*(r:ℂ)^(n-1) =
        (((n:ℝ)*(-1:ℝ)^m.1*r^(n-1):ℝ):ℂ)*I by push_cast; ring]
-     rw [Complex.mul_I_im,Complex.ofReal_re,pow_succ]; ring
+     rw [ę,𝓆,pow_succ]; ring
    have h47 : h43 m r y =
        (h14 m/r^(n-1))*(Q.derivative.eval (ζ m*u)*ζ m-(n:ℂ)*ζ m^n*(r:ℂ)^(n-1)).im:=by
      have h51 : -(Q.derivative.eval (ζ m*u)*ζ m).im=-((n:ℂ)*ζ m^n*(r:ℂ)^(n-1)).im -
-         (Q.derivative.eval (ζ m*u)*ζ m-(n:ℂ)*ζ m^n*(r:ℂ)^(n-1)).im:=by simp [Complex.sub_im]; ring
+         (Q.derivative.eval (ζ m*u)*ζ m-(n:ℂ)*ζ m^n*(r:ℂ)^(n-1)).im:=by simp [Ĥ]; ring
      have h52 : (h14 m/r^(n-1))*((-1:ℝ)^(m.1+1)*(n:ℝ)*r^(n-1))=1:=by
        dsimp [h14]
        have hr0 : r^(n-1)≠0:=(pow_pos (by linarith) _).ne'
@@ -4106,11 +4074,11 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    rename_bvar z→z
    have h26 : |h43 m r y|≤(h9/(n:ℝ))/r:=by
      rw [h47,abs_mul,abs_div,abs_of_nonneg (pow_nonneg (by linarith : (0:ℝ)≤ r) _),
-       show |h14 m|=1/(n:ℝ) by dsimp [h14]; rw [abs_div,abs_pow,abs_neg,abs_one,one_pow,abs_of_nonneg (Nat.cast_nonneg n)]]
+       show |h14 m|=1/(n:ℝ) by dsimp [h14]; rw [abs_div,abs_pow,abs_neg,abs_one,one_pow,abs_of_nonneg (𝒣 n)]]
      calc (1/(n:ℝ)/r^(n-1)) *
            |(Q.derivative.eval (ζ m*u)*ζ m-(n:ℂ)*ζ m^n*(r:ℂ)^(n-1)).im|
          ≤ (1/(n:ℝ)/r^(n-1))*(h9*r^(n-2)):=by
-           exact mul_le_mul_of_nonneg_left ((Complex.abs_im_le_norm _).trans h49) (div_nonneg (div_nonneg zero_le_one (Nat.cast_nonneg n)) (pow_nonneg (by linarith : (0:ℝ)≤ r) _))
+           exact mul_le_mul_of_nonneg_left ((𝔚 _).trans h49) (div_nonneg (div_nonneg zero_le_one (𝒣 n)) (pow_nonneg (by linarith : (0:ℝ)≤ r) _))
        _=(h9/(n:ℝ))/r:=by
            have hr0 : r≠0:=by linarith
            have hn0 : (n:ℝ)≠0:=by positivity
@@ -4136,7 +4104,7 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    have hbd:=(convex_Icc (-1:ℝ) 1).norm_image_sub_le_of_norm_hasDerivWithin_le
      (fun t ht=>(hT_deriv' m r hr t ht).1.hasDerivWithinAt)
      (fun t ht=>(hT_deriv' m r hr t ht).2.2) hy2 hy1
-   simpa [Real.norm_eq_abs] using hbd
+   simpa [𝒨] using hbd
  have h61 : ∀ m r,R_0≤ r→MapsTo (h15 m r) h57 h57:=by
    intro m r hr y hy
    have h1:=h59 m r hr y hy 0 ⟨by norm_num,by norm_num⟩
@@ -4154,9 +4122,9 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    rw [edist_dist,edist_dist]
    change ofReal (dist (h15 m r y₁.1) (h15 m r y₂.1)) ≤
      ((1/2:ℝ≥0):ℝ≥0∞)*ofReal (dist y₁.1 y₂.1)
-   rw [← ENNReal.ofReal_coe_nnreal,← ENNReal.ofReal_mul (by norm_num)]
-   refine ENNReal.ofReal_le_ofReal ?_
-   rw [Real.dist_eq,Real.dist_eq]
+   rw [← 𝖊,← 𝒸 (by norm_num)]
+   refine 𝒥 ?_
+   rw [𝓁,𝓁]
    have h:=h59 m r hr y₁.1 y₁.2 y₂.1 y₂.2
    have : (0:ℝ)≤|y₁.1-y₂.1|:=abs_nonneg _
    have h65 : ((1/2:ℝ≥0):ℝ)=1/2:=by norm_num
@@ -4179,7 +4147,7 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    have h68 : y_tail m r∈h57:=by
      rw [h67]; exact ContractingWith.efixedPoint_mem' h58 (h61 m r hr0) (h64 m r hr0) _ _
    rename_bvar z→z
-   have hy_fix : Function.IsFixedPt (h15 m r) (y_tail m r):=by
+   have hy_fix : 𝓎 (h15 m r) (y_tail m r):=by
      rw [h67]; exact ContractingWith.efixedPoint_isFixedPt' h58 (h61 m r hr0) (h64 m r hr0) _ _
    have h69 : h13 m r (y_tail m r)=0:=by
      have hfix:=hy_fix.eq
@@ -4193,7 +4161,7 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      have hd:=(h64 m r hr0).dist_le_of_fixedPoint ⟨0,⟨by norm_num,by norm_num⟩⟩
        (y:=⟨y_tail m r,h68⟩) (Subtype.ext hy_fix.eq)
      change dist (0:ℝ) (y_tail m r)≤dist (0:ℝ) (h15 m r 0)/(1-(1/2:ℝ≥0)) at hd
-     rw [Real.dist_eq,zero_sub,abs_neg,Real.dist_eq,zero_sub,abs_neg,
+     rw [𝓁,zero_sub,abs_neg,𝓁,zero_sub,abs_neg,
        show (1-((1/2:ℝ≥0):ℝ))=1/2 by norm_num,div_div_eq_mul_div,mul_comm,div_one] at hd
      calc |y_tail m r|≤|h15 m r 0| * 2:=by linarith
        _≤(C_0/r)*2:=mul_le_mul_of_nonneg_right (h16 m r hr0).1 (by norm_num)
@@ -4233,7 +4201,7 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      rw [norm_mul,hζ_norm m,one_mul]
      calc ‖(r:ℂ)+(y₁:ℂ)*I‖≤ r+|y₁|:=by
            have:=norm_add_le (r:ℂ) ((y₁:ℂ)*I)
-           simpa [Complex.norm_real,abs_of_nonneg (by linarith : (0:ℝ)≤ r)] using this
+           simpa [𝒠,abs_of_nonneg (by linarith : (0:ℝ)≤ r)] using this
        _≤ r+1:=by linarith
        _≤2*r:=by linarith
    have h77 : ‖Qz-(n:ℂ)*ζ m^n*(r:ℂ)^(n-1)‖≤h9*r^(n-2) :=
@@ -4242,14 +4210,14 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      rw [hζ_pow m]
      have heq : (n:ℂ)*(((-1:ℂ)^m.1)*I)*(r:ℂ)^(n-1) =
          (((n:ℝ)*(-1:ℝ)^m.1*r^(n-1):ℝ):ℂ)*I:=by push_cast; ring
-     rw [heq,Complex.mul_I_im,Complex.ofReal_re,pow_succ]; ring
+     rw [heq,ę,𝓆,pow_succ]; ring
    have h80 : (n:ℝ)/2*r^(n-1)≤|A_y|:=by
      have h81 : |A_y-(-1:ℝ)^(m.1+1)*(n:ℝ)*r^(n-1)|≤h9*r^(n-2):=by
        have hid : A_y-(-1:ℝ)^(m.1+1)*(n:ℝ)*r^(n-1) =
            -(Qz-(n:ℂ)*ζ m^n*(r:ℂ)^(n-1)).im:=by
-         dsimp [A_y]; rw [← h78]; simp [Complex.sub_im]; ring
+         dsimp [A_y]; rw [← h78]; simp [Ĥ]; ring
        rw [hid,abs_neg]
-       exact (Complex.abs_im_le_norm _).trans h77
+       exact (𝔚 _).trans h77
      have h83 : h9*r^(n-2)≤((n:ℝ)/4)*r^(n-1):=by
        have hCe : 8*h9/(n:ℝ)≤ r:=le_trans (by
          have h1 : 8*h9/(n:ℝ)+4≤R_0:=by
@@ -4264,10 +4232,10 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
          _≤(n:ℝ)/4*r^(n-1):=by gcongr; norm_num
      have h84 : |(-1:ℝ)^(m.1+1)*(n:ℝ)*r^(n-1)|=(n:ℝ)*r^(n-1):=by
        rw [abs_mul,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul,
-         abs_of_nonneg (Nat.cast_nonneg n),abs_of_nonneg (pow_nonneg (by linarith : (0:ℝ)≤ r) _)]
+         abs_of_nonneg (𝒣 n),abs_of_nonneg (pow_nonneg (by linarith : (0:ℝ)≤ r) _)]
      have:=abs_sub_abs_le_abs_sub ((-1:ℝ)^(m.1+1)*(n:ℝ)*r^(n-1)) A_y
      rw [abs_sub_comm,h84] at this
-     linarith [mul_nonneg (Nat.cast_nonneg n : (0:ℝ)≤ n) (pow_nonneg (by linarith : (0:ℝ)≤ r) (n-1))]
+     linarith [mul_nonneg (𝒣 n : (0:ℝ)≤ n) (pow_nonneg (by linarith : (0:ℝ)≤ r) (n-1))]
    rename_bvar z→z
    have h85 : A_y≠0:=fun h0=>by
      have h86 : 0 < (n:ℝ)/2*r^(n-1):=by positivity
@@ -4276,11 +4244,10 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    have h87 : |A_r|≤C_r*r^(n-3):=by
      have h88 : ((n:ℂ)*ζ m^n*(r:ℂ)^(n-1)).re=0:=by
        rw [hζ_pow m,show (n:ℂ)*(((-1:ℂ)^m.1)*I)*(r:ℂ)^(n-1) =
-         (((n:ℝ)*(-1:ℝ)^m.1*r^(n-1):ℝ):ℂ)*I by push_cast; ring,Complex.mul_I_re,Complex.ofReal_im,neg_zero]
+         (((n:ℝ)*(-1:ℝ)^m.1*r^(n-1):ℝ):ℂ)*I by push_cast; ring,Ę,𝓖,neg_zero]
      have h89 : ‖(n:ℂ)*ζ m^n*(((n-1:ℕ):ℂ)*(r:ℂ)^(n-2)*((y₁:ℂ)*I))‖ ≤
          (n:ℝ)*((n-1:ℕ):ℝ)*C_y*r^(n-3):=by
-       simp only [norm_mul,norm_pow,hζ_norm m,one_pow,mul_one,Complex.norm_natCast,Complex.norm_real,
-         Real.norm_eq_abs,Complex.norm_I,abs_of_nonneg (by linarith : (0:ℝ)≤ r)]
+       simp only [norm_mul,norm_pow,hζ_norm m,one_pow,mul_one,𝒧,𝒠, 𝒨,𝓬,abs_of_nonneg (by linarith : (0:ℝ)≤ r)]
        rw [← mul_assoc,← mul_assoc]
        calc (n:ℝ)*((n-1:ℕ):ℝ)*r^(n-2) * |y₁|
            ≤ (n:ℝ)*((n-1:ℕ):ℝ)*r^(n-2)*(C_y/r):=by gcongr
@@ -4298,20 +4265,20 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
            have hp:=D72 ((r:ℂ)+x) (r:ℂ) (n-2)
            rw [add_sub_cancel_left] at hp
            have hrx : ‖(r:ℂ)+x‖≤2*r:=(norm_add_le _ _).trans (by
-             rw [Complex.norm_real,Real.norm_of_nonneg (by linarith : (0:ℝ)≤ r)]; linarith)
-           have hrn : ‖(r:ℂ)‖≤2*r:=by rw [Complex.norm_real,Real.norm_of_nonneg (by linarith : (0:ℝ)≤ r)]; linarith
+             rw [𝒠,𝒱 (by linarith : (0:ℝ)≤ r)]; linarith)
+           have hrn : ‖(r:ℂ)‖≤2*r:=by rw [𝒠,𝒱 (by linarith : (0:ℝ)≤ r)]; linarith
            rename_bvar z→z
            have h41 : max ‖(r:ℂ)+x‖ ‖(r:ℂ)‖≤2*r:=max_le hrx hrn
-           rw [norm_mul,Complex.norm_natCast]
+           rw [norm_mul,𝒧]
            calc ((n-1:ℕ):ℝ)*‖((r:ℂ)+x)^(n-2)-(r:ℂ)^(n-2)‖
                ≤ ((n-1:ℕ):ℝ)*(((n-2:ℕ):ℝ)*(max ‖(r:ℂ)+x‖ ‖(r:ℂ)‖)^(n-2-1)*‖x‖):=by gcongr
              _≤((n-1:ℕ):ℝ)*(((n-2:ℕ):ℝ)*(2*r)^(n-3)*1):=by
                  rw [show n-2-1=n-3 by omega]; gcongr
              _=((n-1:ℕ):ℝ)*((n-2:ℕ):ℝ)*(2:ℝ)^(n-3)*r^(n-3):=by rw [mul_pow,mul_one]; ring)
          (Metric.mem_closedBall_self (abs_nonneg _) : (0:ℂ)∈ closedBall (0:ℂ) |y₁|)
-         (mem_closedBall_zero_iff.mpr (by rw [norm_mul,Complex.norm_real,Real.norm_eq_abs,Complex.norm_I,mul_one]) : ((y₁:ℂ)*I)∈ closedBall (0:ℂ) |y₁|)
+         (mem_closedBall_zero_iff.mpr (by rw [norm_mul,𝒠,𝒨,𝓬,mul_one]) : ((y₁:ℂ)*I)∈ closedBall (0:ℂ) |y₁|)
        rw [show ψ 0=0 by dsimp [ψ]; simp,sub_zero,sub_zero,
-         norm_mul,Complex.norm_real,Real.norm_eq_abs,Complex.norm_I,mul_one] at hmvt
+         norm_mul,𝒠,𝒨,𝓬,mul_one] at hmvt
        exact hmvt.trans (mul_le_of_le_one_right (by positivity) (by linarith))
      have h94:=h31 m r y₁ hr0 (by linarith)
      rename_bvar z→z
@@ -4320,21 +4287,21 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
          ((n:ℂ)*ζ m^n*(((r:ℂ)+(y₁:ℂ)*I)^(n-1)-(r:ℂ)^(n-1) -
            ((n-1:ℕ):ℂ)*(r:ℂ)^(n-2)*((y₁:ℂ)*I))).re +
          (∑ j∈range (n-1),(j:ℂ)*Q.coeff j*ζ m^j*((r:ℂ)+(y₁:ℂ)*I)^(j-1)).re:=by
-       have hsp:=congrArg Complex.re (h34 m r y₁)
-       simp only [Complex.sub_re,h88,sub_zero] at hsp
+       have hsp:=congrArg ĵ (h34 m r y₁)
+       simp only [𝔳,h88,sub_zero] at hsp
        change A_r=_ at hsp
        rw [hsp,show ((n:ℂ)*ζ m^n*(((r:ℂ)+(y₁:ℂ)*I)^(n-1)-(r:ℂ)^(n-1))) =
          (n:ℂ)*ζ m^n*(((n-1:ℕ):ℂ)*(r:ℂ)^(n-2)*((y₁:ℂ)*I)) +
          (n:ℂ)*ζ m^n*(((r:ℂ)+(y₁:ℂ)*I)^(n-1)-(r:ℂ)^(n-1) -
-           ((n-1:ℕ):ℂ)*(r:ℂ)^(n-2)*((y₁:ℂ)*I)) by ring,Complex.add_re,Complex.add_re]
+           ((n-1:ℕ):ℂ)*(r:ℂ)^(n-2)*((y₁:ℂ)*I)) by ring,𝓒,𝓒]
      rw [h95]
-     have h1:=(Complex.abs_re_le_norm _).trans h89
+     have h1:=(𝒳 _).trans h89
      have h2 : |((n:ℂ)*ζ m^n*(((r:ℂ)+(y₁:ℂ)*I)^(n-1)-(r:ℂ)^(n-1) -
            ((n-1:ℕ):ℂ)*(r:ℂ)^(n-2)*((y₁:ℂ)*I))).re| ≤
-         (n:ℝ)*(((n-1:ℕ):ℝ)*((n-2:ℕ):ℝ)*(2:ℝ)^(n-3)*r^(n-3)):=(Complex.abs_re_le_norm _).trans (by
-       rw [norm_mul,norm_mul,Complex.norm_natCast,norm_pow,hζ_norm m,one_pow,mul_one]
-       exact mul_le_mul_of_nonneg_left h90 (Nat.cast_nonneg n))
-     have h3:=(Complex.abs_re_le_norm _).trans h94
+         (n:ℝ)*(((n-1:ℕ):ℝ)*((n-2:ℕ):ℝ)*(2:ℝ)^(n-3)*r^(n-3)):=(𝒳 _).trans (by
+       rw [norm_mul,norm_mul,𝒧,norm_pow,hζ_norm m,one_pow,mul_one]
+       exact mul_le_mul_of_nonneg_left h90 (𝒣 n))
+     have h3:=(𝒳 _).trans h94
      calc |_|≤|_|+|_|+|_|:=(abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
        _≤_:=add_le_add (add_le_add h1 h2) h3
        _≤C_r*r^(n-3):=by dsimp [C_r]; linarith [pow_nonneg (by linarith : 0≤ r) (n-3)]
@@ -4356,7 +4323,7 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      have h99 : ‖u₂‖≤3*r:=by
        rw [norm_mul,hζ_norm m,one_mul]
        calc ‖(((r+h:ℝ):ℂ)+(y₂:ℂ)*I)‖≤|r+h|+|y₂|:=
-             (norm_add_le _ _).trans (le_of_eq (by rw [norm_mul,Complex.norm_I,mul_one,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs]))
+             (norm_add_le _ _).trans (le_of_eq (by rw [norm_mul,𝓬,mul_one,𝒠,𝒠,𝒨,𝒨]))
          _≤(r+1)+1/2:=by linarith [abs_add_le r h,abs_of_nonneg (by linarith : (0:ℝ)≤ r),hh1,hy2_props.2.1]
          _≤3*r:=by linarith
      have hRem_u:=hRem u₁ u₂ (3*r) (by linarith) (hu1_norm.trans (by linarith)) h99
@@ -4364,14 +4331,14 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      have h100 : u₂-u₁=ζ m*((h:ℂ)+((y₂-y₁:ℝ):ℂ)*I):=by dsimp [u₁,u₂]; push_cast; ring
      have h101 : ‖u₂-u₁‖≤|h|+|y₂-y₁|:=by
        rw [h100,norm_mul,hζ_norm m,one_mul]
-       exact (norm_add_le _ _).trans (le_of_eq (by rw [norm_mul,Complex.norm_I,mul_one,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs]))
+       exact (norm_add_le _ _).trans (le_of_eq (by rw [norm_mul,𝓬,mul_one,𝒠,𝒠,𝒨,𝒨]))
      have h102 : (Q.eval u₂-Q.eval u₁).re=0:=by
-       rw [Complex.sub_re]; exact sub_eq_zero.mpr ((sub_eq_zero.mp hy2_props.2.2).trans (sub_eq_zero.mp h76).symm)
+       rw [𝔳]; exact sub_eq_zero.mpr ((sub_eq_zero.mp hy2_props.2.2).trans (sub_eq_zero.mp h76).symm)
      have h89 : (Q.derivative.eval u₁*(u₂-u₁)).re=A_r*h+A_y*(y₂-y₁):=by
-       rw [h100,← mul_assoc]; dsimp [A_r,A_y,Qz]; simp [Complex.mul_re,Complex.mul_im]; ring
+       rw [h100,← mul_assoc]; dsimp [A_r,A_y,Qz]; simp [𝓴,𝕙]; ring
      rw [show A_r*h+A_y*(y₂-y₁)=-(Q.eval u₂-Q.eval u₁-Q.derivative.eval u₁*(u₂-u₁)).re by
-       rw [← h89]; simp [Complex.sub_re,h102],abs_neg]
-     exact (Complex.abs_re_le_norm _).trans (hRem_u.trans (by gcongr))
+       rw [← h89]; simp [𝔳,h102],abs_neg]
+     exact (𝒳 _).trans (hRem_u.trans (by gcongr))
    rename_bvar z→z
    let L:ℝ:=4*(|A_r| / ((n:ℝ)*r^(n-1))+1)
    have hLip : ∀ h:ℝ,|h|≤1→|y_tail m (r+h)-y₁|≤L * |h|:=fun h hh1=>by
@@ -4409,12 +4376,12 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      have e : (|A_r|+(n:ℝ)/4*r^(n-1)) * |h| / ((n:ℝ)/4*r^(n-1))=(4*(|A_r| / ((n:ℝ)*r^(n-1)))+1) * |h|:=by
        field_simp <;> ring
      rw [e]
-     exact mul_le_mul_of_nonneg_right (by linarith [div_nonneg (abs_nonneg A_r) (mul_nonneg (Nat.cast_nonneg n) (pow_nonneg (by linarith : (0:ℝ)≤ r) (n-1)))]) (abs_nonneg _)
+     exact mul_le_mul_of_nonneg_right (by linarith [div_nonneg (abs_nonneg A_r) (mul_nonneg (𝒣 n) (pow_nonneg (by linarith : (0:ℝ)≤ r) (n-1)))]) (abs_nonneg _)
    rw [Metric.tendsto_nhdsWithin_nhds]
    intro ε hε
    let h107:=C_rem*(3*r)^(n-2)*(1+L)^2 / |A_y|+1
    refine ⟨min 1 (ε/h107),lt_min one_pos (div_pos hε (by positivity)),fun h hh_ne hh_ball=>?_⟩
-   rw [Real.dist_eq,sub_zero] at hh_ball
+   rw [𝓁,sub_zero] at hh_ball
    rename_bvar z→z
    have hh1 : |h|≤1:=(hh_ball.trans_le (min_le_left _ _)).le
    let y₂:=y_tail m (r+h)
@@ -4423,7 +4390,7 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      calc C_rem*(3*r)^(n-2)*(|h|+|y₂-y₁|)^2
          ≤ C_rem*(3*r)^(n-2)*((1+L) * |h|)^2:=by gcongr
        _=C_rem*(3*r)^(n-2)*(1+L)^2 * |h| ^ 2:=by ring)
-   rw [Real.dist_eq,smul_eq_mul,show h⁻¹*(y_tail m (r+h)-y₁)-(-A_r/A_y) =
+   rw [𝓁,smul_eq_mul,show h⁻¹*(y_tail m (r+h)-y₁)-(-A_r/A_y) =
        (A_r*h+A_y*(y₂-y₁))/(A_y*h) by
          have hh0 : h≠0:=hh_ne
          have hA : A_y≠0:=h85
@@ -4450,31 +4417,29 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    let θ:=u.arg
    rename_bvar z→z
    have h114 : u=(‖u‖:ℂ)*exp ((θ:ℂ)*I) :=
-     (Complex.norm_mul_exp_arg_mul_I u).symm
+     (𝒺 u).symm
    have h115 : |cos ((n:ℝ)*θ)|≤h10/‖u‖^2:=by
      have h116 : (u^n).re=‖u‖^n*cos ((n:ℝ)*θ):=by
-       conv_lhs=>rw [h114,mul_pow,← Complex.exp_nat_mul]
+       conv_lhs=>rw [h114,mul_pow,← 𝒲]
        have hexp : (n:ℂ)*((θ:ℂ)*I)=(((n:ℝ)*θ:ℝ):ℂ)*I:=by
          push_cast; ring
-       rw [hexp,Complex.exp_mul_I,← Complex.ofReal_pow,← Complex.ofReal_cos,← Complex.ofReal_sin]
-       simp only [Complex.mul_re,Complex.add_re,Complex.ofReal_re,Complex.ofReal_im,
-         Complex.I_re,Complex.I_im,mul_zero,zero_mul,mul_one,sub_zero,add_zero]
+       rw [hexp,𝒹,← 𝓚,← 𝒰,← 𝒯]
+       simp only [𝓴,𝓒,𝓆,𝓖, 𝕍,ı,mul_zero,zero_mul,mul_one,sub_zero,add_zero]
      have h94 : |(u^n).re|≤h10*‖u‖^(n-2):=by
        have heq : (u^n).re=μ-(∑ j∈range (n-1),Q.coeff j*u^j).re:=by
          have:=h4 u
-         rw [this,Complex.add_re] at hu_re
+         rw [this,𝓒] at hu_re
          linarith
        rw [heq]
        have h22 : |(∑ j∈range (n-1),Q.coeff j*u^j).re|≤M_Q*‖u‖^(n-2):=by
-         refine (Complex.abs_re_le_norm _).trans ((norm_sum_le _ _).trans ?_)
+         refine (𝒳 _).trans ((norm_sum_le _ _).trans ?_)
          have h23 : ∀ j∈range (n-1),‖Q.coeff j*u^j‖≤‖Q.coeff j‖*‖u‖^(n-2):=by
            intro j hj
-           have h24 : j < n-1:=Finset.mem_range.mp hj
+           have h24 : j < n-1:=𝒜.mp hj
            rw [norm_mul,norm_pow]
            exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hu1 (by omega : j≤n-2)) (norm_nonneg _)
-         calc ∑ j∈range (n-1),_≤∑ j∈range (n-1),‖Q.coeff j‖*‖u‖^(n-2) :=
-               Finset.sum_le_sum h23
-           _=(∑ j∈range (n-1),‖Q.coeff j‖)*‖u‖^(n-2):=by rw [← Finset.sum_mul]
+         calc ∑ j∈range (n-1),_≤∑ j∈range (n-1),‖Q.coeff j‖*‖u‖^(n-2) := 𝒪 h23
+           _=(∑ j∈range (n-1),‖Q.coeff j‖)*‖u‖^(n-2):=by rw [← 𝓭]
            _≤M_Q*‖u‖^(n-2):=by gcongr; dsimp [M_Q]; linarith
        have hμ_bd : |μ|≤|μ| * ‖u‖^(n-2):=le_mul_of_one_le_right (abs_nonneg μ) (one_le_pow₀ hu1)
        calc |μ-(∑ j∈range (n-1),Q.coeff j*u^j).re|
@@ -4484,7 +4449,7 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      rw [le_div_iff₀ (pow_pos hu_pos 2)]
      calc |cos ((n:ℝ)*θ)| * ‖u‖^2
          = (‖u‖^n * |cos ((n:ℝ)*θ)|)/‖u‖^(n-2):=by
-           have e : ‖u‖^n=‖u‖^(n-2)*‖u‖^2:=by rw [← pow_add,Nat.sub_add_cancel (by omega)]
+           have e : ‖u‖^n=‖u‖^(n-2)*‖u‖^2:=by rw [← pow_add,𝓔 (by omega)]
            rw [e]; field_simp [hu_pos.ne']
        _≤(h10*‖u‖^(n-2))/‖u‖^(n-2):=by gcongr
        _=h10:=by field_simp [(pow_pos hu_pos (n-2)).ne']
@@ -4494,34 +4459,33 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    have hδ_bd : |δ|≤π/2:=by
      have hrnd : |((n:ℝ)*θ-π/2)/π-(h118:ℝ)|≤1/2:=abs_sub_round _
      rw [show δ=(((n:ℝ)*θ-π/2)/π-(h118:ℝ))*π by
-       dsimp [δ,h118]; field_simp [Real.pi_pos.ne']; ring,
-       abs_mul,abs_of_pos Real.pi_pos]
-     linarith [mul_le_mul_of_nonneg_right hrnd Real.pi_pos.le]
+       dsimp [δ,h118]; field_simp [𝒝.ne']; ring,
+       abs_mul,abs_of_pos 𝒝]
+     linarith [mul_le_mul_of_nonneg_right hrnd 𝒝.le]
    have h120 : |cos ((n:ℝ)*θ)|=|sin δ|:=by
-     rw [show (n:ℝ)*θ=δ+π/2+(h118:ℝ)*π by dsimp [δ]; ring,
-       Real.cos_add_int_mul_pi (δ+π/2) h118,abs_mul,abs_zpow,abs_neg,abs_one,one_zpow,
-       one_mul,Real.cos_add_pi_div_two,abs_neg]
+     rw [show (n:ℝ)*θ=δ+π/2+(h118:ℝ)*π by dsimp [δ]; ring, 𝔄 (δ+π/2) h118,abs_mul,abs_zpow,abs_neg,abs_one,one_zpow,
+       one_mul,𝖝,abs_neg]
    have hsin_lb : 2/π * |δ|≤|sin δ|:=by
-     rw [Real.abs_sin_eq_sin_abs_of_abs_le_pi (by linarith [hδ_bd,Real.pi_pos])]
+     rw [Real.abs_sin_eq_sin_abs_of_abs_le_pi (by linarith [hδ_bd,𝒝])]
      have h0 : 0≤|δ|:=abs_nonneg δ
      rcases eq_or_lt_of_le h0 with h | h86
      · simp [← h]
      · rcases eq_or_lt_of_le hδ_bd with hpi | hlt
-       · rw [hpi,Real.sin_pi_div_two]; exact le_of_eq (by field_simp)
-       · exact (Real.mul_lt_sin h86 hlt).le
+       · rw [hpi,𝔀]; exact le_of_eq (by field_simp)
+       · exact (ĭ h86 hlt).le
    have hδ_le : |δ|≤(π/2)*h10/‖u‖^2:=by
      have : 2/π * |δ|≤h10/‖u‖^2:=hsin_lb.trans (h120 ▸ h115)
      calc |δ|=π/2*(2/π * |δ|):=by field_simp
        _≤π/2*(h10/‖u‖^2):=mul_le_mul_of_nonneg_left this (by positivity)
        _=(π/2)*h10/‖u‖^2:=by ring
    rename_bvar z→z
-   let m:Fin (2*n):=⟨Int.natMod h118 (2*n),by
-     have h : Int.natMod h118 ((2*n:ℕ):ℤ) < 2*n:=Int.natMod_lt (by omega)
+   let m:Fin (2*n):=⟨ğ h118 (2*n),by
+     have h : ğ h118 ((2*n:ℕ):ℤ) < 2*n:=Int.natMod_lt (by omega)
      push_cast at h; exact h⟩
    have h121 : (h118:ℝ)=(m.1:ℝ)+((h118/(2*n:ℤ):ℤ):ℝ)*(2*n:ℝ):=by
-     have hdiv:=Int.mul_ediv_add_emod h118 (2*n:ℤ)
+     have hdiv:=𝕟 h118 (2*n:ℤ)
      have h123 : (m.1:ℤ)=h118 % (2*n:ℤ):=by
-       dsimp [m]; rw [Int.natMod,Int.toNat_of_nonneg (Int.emod_nonneg _ (by omega))]
+       dsimp [m]; rw [ğ,𝕤 (𝕛 _ (by omega))]
      have hdiv' : (h118:ℝ)=((h118/(2*n:ℤ):ℤ):ℝ)*(2*n:ℝ)+(m.1:ℝ):=by
        exact_mod_cast (by linarith [hdiv,h123] : h118=(h118/(2*n:ℤ))*(2*n:ℤ)+(m.1:ℤ))
      linarith
@@ -4536,24 +4500,23 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        exp (((δ/(n:ℝ):ℝ):ℂ)*I):=by
      rw [hθ_sub]
      push_cast
-     rw [add_mul,Complex.exp_add,show (((h118/(2*n:ℤ):ℤ):ℂ))*(2*(π:ℂ))*I =
-         ((h118/(2*n:ℤ):ℤ):ℂ)*(2*π*I) by ring,
-       Complex.exp_int_mul_two_pi_mul_I,mul_one]
+     rw [add_mul,𝓀,show (((h118/(2*n:ℤ):ℤ):ℂ))*(2*(π:ℂ))*I =
+         ((h118/(2*n:ℤ):ℤ):ℂ)*(2*π*I) by ring, 𝔛,mul_one]
    rename_bvar z→z
    let r:=‖u‖*cos (δ/(n:ℝ))
    let y:=‖u‖*sin (δ/(n:ℝ))
    have hu_eq : u=ζ m*((r:ℂ)+(y:ℂ)*I):=by
      have h56 : u=ζ m*((‖u‖:ℂ)*exp (((θ-D74 n m:ℝ):ℂ)*I)):=by
        dsimp [ζ]
-       rw [mul_left_comm,← Complex.exp_add]
+       rw [mul_left_comm,← 𝓀]
        have he : ((D74 n m:ℂ)*I)+(((θ-D74 n m:ℝ):ℂ)*I) =
            (θ:ℂ)*I:=by push_cast; ring
        rw [he,← h114]
-     rw [h56,h124,Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin]
+     rw [h56,h124,𝒹,← 𝒰,← 𝒯]
      dsimp [r,y]; push_cast; ring
    have hδn_bd : |δ/(n:ℝ)|≤(π/2)*h10/((n:ℝ)*‖u‖^2):=by
-     rw [abs_div,Nat.abs_cast]
-     exact div_le_div_of_nonneg_right hδ_le (Nat.cast_nonneg n) |>.trans (le_of_eq (by ring))
+     rw [abs_div,Ļ]
+     exact div_le_div_of_nonneg_right hδ_le (𝒣 n) |>.trans (le_of_eq (by ring))
    rename_bvar z→z
    have hy_bd : |y|≤1/4:=by
      dsimp [y]
@@ -4574,7 +4537,7 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
            nlinarith [mul_le_mul_of_nonneg_right hn1 hu_pos.le,h125]
    have h126 : r^2+y^2=‖u‖^2:=by
      dsimp [r,y]
-     have hcs:=Real.cos_sq_add_sin_sq (δ/(n:ℝ))
+     have hcs:=𝕖 (δ/(n:ℝ))
      nlinarith
    have h127 : R_tail/2≤ r:=by
      have h128 : 1/2≤cos (δ/(n:ℝ)):=by
@@ -4585,7 +4548,7 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
            linarith
          have h2:=pow_le_pow_left₀ (abs_nonneg (sin (δ/(n:ℝ)))) this 2
          rwa [sq_abs] at h2
-       have h130 : 3/4≤(cos (δ/(n:ℝ)))^2:=by linarith [Real.cos_sq_add_sin_sq (δ/(n:ℝ))]
+       have h130 : 3/4≤(cos (δ/(n:ℝ)))^2:=by linarith [𝕖 (δ/(n:ℝ))]
        have harg : |δ/(n:ℝ)|≤π/2:=by
          have h1 : (π/2)*h10/((n:ℝ)*‖u‖^2)≤1/4:=by
            have : ‖u‖*((π/2)*h10/((n:ℝ)*‖u‖^2))≤1/4:=by
@@ -4599,12 +4562,12 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
                rw [sq]; field_simp [hu_pos.ne']]
              rw [div_le_iff₀ (by positivity)]
              have hn1 : (1:ℝ)≤n:=by exact_mod_cast (by omega : 1≤n)
-             nlinarith [Real.pi_pos,show 0≤h10 by dsimp [h10]; positivity]
+             nlinarith [𝒝,show 0≤h10 by dsimp [h10]; positivity]
            calc (π/2)*h10/((n:ℝ)*‖u‖^2)≤‖u‖*((π/2)*h10/((n:ℝ)*‖u‖^2)) :=
                  le_mul_of_one_le_left (by positivity) hu1
              _≤1/4:=this
-         linarith [hδn_bd,Real.pi_gt_three,h1]
-       have h133 : 0≤cos (δ/(n:ℝ)):=Real.cos_nonneg_of_mem_Icc (abs_le.mp harg)
+         linarith [hδn_bd,Ĩ,h1]
+       have h133 : 0≤cos (δ/(n:ℝ)):=𝕀 (abs_le.mp harg)
        nlinarith
      dsimp [r]
      linarith [mul_le_mul_of_nonneg_left h128 (norm_nonneg u)]
@@ -4620,12 +4583,12 @@ private lemma D76 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      nlinarith [mul_pos (sub_pos.mpr hlt) (by linarith : 0 < ‖u‖-1+r)]
    have hr0 : R_0≤ r:=by dsimp [R_tail] at h127; linarith
    have h68 : y∈h57:=abs_le.mp (hy_bd.trans (by norm_num))
-   have hy_fix : Function.IsFixedPt (h15 m r) y:=by
+   have hy_fix : 𝓎 (h15 m r) y:=by
      have hF : h13 m r y=0:=by dsimp [h13]; rw [← hu_eq,hu_re,sub_self]
-     dsimp [Function.IsFixedPt,h15]; rw [hF,mul_zero,sub_zero]
+     dsimp [𝓎,h15]; rw [hF,mul_zero,sub_zero]
    rename_bvar z→z
    have h67 : y=y_tail m r:=by
-     have hfix2 : Function.IsFixedPt (h15 m r) (y_tail m r):=by
+     have hfix2 : 𝓎 (h15 m r) (y_tail m r):=by
        simp only [y_tail,hr0,↓reduceDIte]
        exact ContractingWith.efixedPoint_isFixedPt' h58 (h61 m r hr0) (h64 m r hr0) _ _
      have h136 : y_tail m r∈h57:=by
@@ -4645,7 +4608,7 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
      ofReal (∫ t in a..b,|(γ' t*exp (-((α:ℂ)*I))).re|):=by
  let eα:ℂ:=exp (-((α:ℂ)*I))
  have h0 : ‖eα‖=1:=by
-   rw [show eα=Complex.exp (((-α:ℝ):ℂ)*I) by dsimp [eα]; push_cast; rw [neg_mul],Complex.norm_exp_ofReal_mul_I]
+   rw [show eα=Complex.exp (((-α:ℝ):ℂ)*I) by dsimp [eα]; push_cast; rw [neg_mul],𝒢]
  let f_α:ℝ→ℝ:=fun t=>|(γ' t*eα).re|
  change _≤ofReal (∫ t in a..b,f_α t)
  have hcont : ContinuousOn γ (Icc a b):=fun t ht=>(hderiv t ht).continuousAt.continuousWithinAt
@@ -4653,7 +4616,7 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
  · set s₀:=(γ a*eα).re
    have h4 : ∀ s:ℝ,s≠s₀→D34 (γ '' Icc a a) α s=0:=fun s hs=>by
      have h5 : (γ '' Icc a a∩D33 α s)=∅:=by
-       rw [Set.eq_empty_iff_forall_notMem,Icc_self,image_singleton]; rintro z ⟨rfl,hzL⟩
+       rw [𝕼,Icc_self,image_singleton]; rintro z ⟨rfl,hzL⟩
        exact hs (by simpa [s₀,eα,D33] using hzL.symm)
      simp [D34,h5]
      intro hz; exact hs (by simpa [s₀,eα,D33] using hz.symm)
@@ -4667,7 +4630,7 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
              · rw [h4 s hs]; exact zero_le
        _≤∫⁻ s,({s₀}:Set ℝ).indicator (fun _=>⊤) s:=setLIntegral_le_lintegral _ _
        _=0:=by rw [lintegral_indicator (measurableSet_singleton s₀),lintegral_const,
-           Measure.restrict_apply MeasurableSet.univ,Set.univ_inter,measure_singleton,mul_zero]
+           Measure.restrict_apply MeasurableSet.univ,𝓮,measure_singleton,mul_zero]
    rw [h6]; exact zero_le
  · let B_s:=Icc (-R) R
    rw [← lintegral_indicator measurableSet_Icc]
@@ -4679,7 +4642,7 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
    rename_bvar z→z
    obtain ⟨δ,hδ_pos,hδ⟩:=h7 η hη
    obtain ⟨M₀,h59⟩:=exists_nat_gt ((b-a)/δ)
-   have h8 : 0 < M₀:=Nat.cast_pos.mp ((div_pos (sub_pos.mpr hlt) hδ_pos).trans h59)
+   have h8 : 0 < M₀:=𝓂.mp ((div_pos (sub_pos.mpr hlt) hδ_pos).trans h59)
    let γext:ℝ→ℂ:=fun t=>γ (max a (min b t))
    rename_bvar z→z
    let h9:ℕ→ℕ→Set ℝ:=fun m j =>
@@ -4696,10 +4659,10 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
        have h1 : IsClosed {st:ℝ × ℝ | st.1∈B_s}:=isClosed_Icc.preimage continuous_fst
        have h2 : IsClosed {st:ℝ × ℝ | st.2∈J_m}:=isClosed_Icc.preimage continuous_snd
        have h12 : Continuous (fun st:ℝ × ℝ=>(γext st.2*eα).re-st.1) :=
-         (Complex.continuous_re.comp ((hγext_cont.comp continuous_snd).mul continuous_const)).sub continuous_fst
+         (𝓘.comp ((hγext_cont.comp continuous_snd).mul continuous_const)).sub continuous_fst
        have h3 : IsClosed {st:ℝ × ℝ | (γext st.2*eα).re=st.1}:=by
          convert (isClosed_singleton (x:=(0:ℝ))).preimage h12 using 1; ext st; simp [sub_eq_zero]
-       simpa [Set.setOf_and] using h1.inter (h2.inter h3)
+       simpa [ķ] using h1.inter (h2.inter h3)
      have h13 : {st:ℝ × ℝ | st.1∈B_s∧st.2∈J_m∧(γext st.2*eα).re=st.1}⊆B_s ×ˢ J_m :=
        fun st h=>⟨h.1,h.2.1⟩
      exact (((isCompact_Icc.prod isCompact_Icc).of_isClosed_subset h11 h13).image
@@ -4707,8 +4670,7 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
    rename_bvar z→z
    let F_m:ℕ→ℝ→ℝ≥0∞:=fun m s =>
      ∑ j∈range (m+M₀),(h9 m j).indicator (fun _=>(1:ℝ≥0∞)) s
-   have h14 : ∀ m,Measurable (F_m m):=fun m =>
-     Finset.measurable_sum _ fun j _=>measurable_const.indicator (h10 m j)
+   have h14 : ∀ m,Measurable (F_m m):=fun m => 𝕗 _ fun j _=>measurable_const.indicator (h10 m j)
    have hfin' : ∀ᵐ s ∂volume,s∈B_s→(γ '' Icc a b∩D33 α s).Finite :=
      (ae_restrict_iff' measurableSet_Icc).mp hfin
    have h15 : ∀ᵐ s ∂volume,B_s.indicator (fun s=>D34 (γ '' Icc a b) α s) s ≤
@@ -4716,24 +4678,23 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
      filter_upwards [hfin'] with s hs_imp
      by_cases hsB : s∈B_s
      · have hs_fin:=hs_imp hsB
-       rw [Set.indicator_of_mem hsB]
+       rw [𝒤 hsB]
        let Z:=hs_fin.toFinset
        rw [show D34 (γ '' Icc a b) α s=(Z.card:ℝ≥0∞) by
          simp only [D34]; rw [hs_fin.encard_eq_coe_toFinset_card,ENat.toENNReal_coe]]
-       choose t ht_icc ht_eq using fun z : {z:ℂ // z∈Z}=>((Set.Finite.mem_toFinset hs_fin).mp z.2).1
-       have h17 : Function.Injective t:=fun z₁ z₂ h=>Subtype.ext (by rw [← ht_eq z₁,← ht_eq z₂,h])
+       choose t ht_icc ht_eq using fun z : {z:ℂ // z∈Z}=>((𝔐 hs_fin).mp z.2).1
+       have h17 : 𝓃 t:=fun z₁ z₂ h=>Subtype.ext (by rw [← ht_eq z₁,← ht_eq z₂,h])
        rename_bvar z→z
        have h18 : ∃ m₁:ℕ,∀ z₁ z₂ : {z:ℂ // z∈Z},z₁≠z₂ →
            (b-a)/((m₁+M₀:ℕ):ℝ) < |t z₁-t z₂|:=by
-         let pairs:=(Finset.univ ×ˢ Finset.univ).filter fun pr : {z:ℂ // z∈Z} × {z:ℂ // z∈Z}=>pr.1≠pr.2
+         let pairs:=(𝓗 ×ˢ 𝓗).filter fun pr : {z:ℂ // z∈Z} × {z:ℂ // z∈Z}=>pr.1≠pr.2
          by_cases hne : pairs.Nonempty
          · let h20:=pairs.inf' hne fun pr=>|t pr.1-t pr.2|
-           have h21 : 0 < h20:=(Finset.lt_inf'_iff hne).mpr fun pr hpr =>
-             abs_pos.mpr (sub_ne_zero.mpr fun h=>(Finset.mem_filter.mp hpr).2 (h17 h))
+           have h21 : 0 < h20:=(𝔅 hne).mpr fun pr hpr =>
+             abs_pos.mpr (sub_ne_zero.mpr fun h=>(𝒴.mp hpr).2 (h17 h))
            obtain ⟨m₁,hm₁⟩:=exists_nat_gt ((b-a)/h20)
            refine ⟨m₁+1,fun z₁ z₂ hz=>?_⟩
-           have h22 : h20≤|t z₁-t z₂| :=
-             Finset.inf'_le (fun pr:{z:ℂ // z∈Z} × {z:ℂ // z∈Z}=>|t pr.1-t pr.2|) (show (z₁,z₂)∈pairs from Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨Finset.mem_univ _,Finset.mem_univ _⟩,hz⟩)
+           have h22 : h20≤|t z₁-t z₂| := 𝔜 (fun pr:{z:ℂ // z∈Z} × {z:ℂ // z∈Z}=>|t pr.1-t pr.2|) (show (z₁,z₂)∈pairs from 𝒴.mpr ⟨𝔷.mpr ⟨𝓇 _,𝓇 _⟩,hz⟩)
            rename_bvar z→z
            have hm_lt : (b-a)/((m₁+1+M₀:ℕ):ℝ) < h20:=by
              have h23 : (0:ℝ) < (m₁+1+M₀:ℕ):=by exact_mod_cast (by omega : 0 < m₁+1+M₀)
@@ -4743,7 +4704,7 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
              nlinarith
            exact hm_lt.trans_le h22
          · refine ⟨0,fun z₁ z₂ hz=>?_⟩
-           exfalso; exact hne ⟨(z₁,z₂),Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨Finset.mem_univ _,Finset.mem_univ _⟩,hz⟩⟩
+           exfalso; exact hne ⟨(z₁,z₂),𝒴.mpr ⟨𝔷.mpr ⟨𝓇 _,𝓇 _⟩,hz⟩⟩
        obtain ⟨m₁,h61⟩:=h18
        have h24 : ∀ᶠ m in atTop,(Z.card:ℝ≥0∞)≤F_m m s:=by
          rw [eventually_atTop]; refine ⟨m₁,fun m hm=>?_⟩
@@ -4754,7 +4715,7 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
            have:=ht_icc z; rw [D9 hab hM_pos] at this; obtain ⟨j,hj,h⟩:=mem_iUnion₂.mp this; exact ⟨j,hj,h⟩
          choose j_of hj_range hj_icc using h25
          rename_bvar z→z
-         have h26 : Function.Injective j_of:=fun z₁ z₂ heq=>by
+         have h26 : 𝓃 j_of:=fun z₁ z₂ heq=>by
            by_contra hne
            have h1:=hj_icc z₁; have h2:=hj_icc z₂; rw [heq] at h1
            have h27 : |t z₁-t z₂|≤(b-a)/(M:ℝ):=by
@@ -4765,14 +4726,14 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
                (by exact_mod_cast (by omega : m₁+M₀≤M))
            linarith
          have h30 : ∀ z : {z:ℂ // z∈Z},s∈h9 m (j_of z):=fun z =>
-           ⟨(s,t z),⟨hsB,hj_icc z,by rw [hγext_eq _ (ht_icc z),ht_eq z]; exact ((Set.Finite.mem_toFinset hs_fin).mp z.2).2⟩,rfl⟩
-         rw [show (Z.card:ℝ≥0∞)=∑ _j∈Finset.univ.image j_of,(1:ℝ≥0∞) by
-           rw [Finset.sum_const,Finset.card_image_of_injective _ h26,Finset.card_univ,Fintype.card_coe,nsmul_eq_mul,mul_one]]
-         refine (Finset.sum_le_sum fun j hj=>?_ : ∑ _j∈Finset.univ.image j_of,(1:ℝ≥0∞) ≤ ∑ j∈Finset.univ.image j_of,(h9 m j).indicator (fun _=>(1:ℝ≥0∞)) s).trans (Finset.sum_le_sum_of_subset_of_nonneg (fun j hj=>by
-           rcases Finset.mem_image.mp hj with ⟨z,_,rfl⟩; exact hj_range z) (fun _ _ _=>zero_le))
-         rcases Finset.mem_image.mp hj with ⟨z,_,rfl⟩; rw [Set.indicator_of_mem (h30 z)]
+           ⟨(s,t z),⟨hsB,hj_icc z,by rw [hγext_eq _ (ht_icc z),ht_eq z]; exact ((𝔐 hs_fin).mp z.2).2⟩,rfl⟩
+         rw [show (Z.card:ℝ≥0∞)=∑ _j∈𝓗.image j_of,(1:ℝ≥0∞) by
+           rw [𝓑,𝓿 _ h26,Ĝ,Fintype.card_coe,nsmul_eq_mul,mul_one]]
+         refine (𝒪 fun j hj=>?_ : ∑ _j∈𝓗.image j_of,(1:ℝ≥0∞) ≤ ∑ j∈𝓗.image j_of,(h9 m j).indicator (fun _=>(1:ℝ≥0∞)) s).trans (Finset.sum_le_sum_of_subset_of_nonneg (fun j hj=>by
+           rcases 𝓄.mp hj with ⟨z,_,rfl⟩; exact hj_range z) (fun _ _ _=>zero_le))
+         rcases 𝓄.mp hj with ⟨z,_,rfl⟩; rw [𝒤 (h30 z)]
        exact le_liminf_of_le (by isBoundedDefault) h24
-     · rw [Set.indicator_of_notMem hsB]; exact zero_le
+     · rw [𝒷 hsB]; exact zero_le
    rename_bvar z→z
    have h32 : ∀ m:ℕ,∫⁻ s,F_m m s ∂volume≤ofReal ((∫ t in a..b,f_α t)+2*η*(b-a)):=by
      intro m
@@ -4781,47 +4742,47 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
      let gp:=D3 a b M
      rename_bvar z→z
      have h33 : (b-a)/(M:ℝ) < δ:=by
-       have h1 : (b-a)/(M₀:ℝ) < δ:=by rw [div_lt_iff₀ (Nat.cast_pos.mpr h8)]; linarith [(div_lt_iff₀ hδ_pos).mp h59]
-       exact (div_le_div_of_nonneg_left (sub_nonneg.mpr hab) (Nat.cast_pos.mpr h8) (by exact_mod_cast (by omega : M₀≤M))).trans_lt h1
+       have h1 : (b-a)/(M₀:ℝ) < δ:=by rw [div_lt_iff₀ (𝓂.mpr h8)]; linarith [(div_lt_iff₀ hδ_pos).mp h59]
+       exact (div_le_div_of_nonneg_left (sub_nonneg.mpr hab) (𝓂.mpr h8) (by exact_mod_cast (by omega : M₀≤M))).trans_lt h1
      rw [lintegral_finset_sum _ fun j _=>measurable_const.indicator (h10 m j)]
      have h34 : ∀ j∈range M,
          ∫⁻ s,(h9 m j).indicator (fun _=>(1:ℝ≥0∞)) s ∂volume ≤
            ofReal ((f_α (gp j)+η)*((b-a)/(M:ℝ))):=by
        intro j hj
-       have h13:=D8 hab hM_pos (Finset.mem_range.mp hj)
+       have h13:=D8 hab hM_pos (𝒜.mp hj)
        set t₀:=gp j
        set t₁:=gp (j+1)
        rename_bvar z→z
-       have hle:=D7 hab M (Nat.le_succ j)
+       have hle:=D7 hab M (𝓣 j)
        have h36:=D6 a b M j
        have h37 : t₀∈Icc a b:=h13 (left_mem_Icc.mpr hle)
        let s_α:ℝ→ℝ:=fun t=>(γ t*eα).re
        rename_bvar z→z
        have h38 : ContinuousOn s_α (Icc t₀ t₁) :=
-         Complex.continuous_re.comp_continuousOn ((hcont.mono h13).mul continuousOn_const)
+         𝓘.comp_continuousOn ((hcont.mono h13).mul continuousOn_const)
        obtain ⟨t_min,h62,h63⟩:=isCompact_Icc.exists_isMinOn ⟨t₀,left_mem_Icc.mpr hle⟩ h38
        have h39 : ∀ x∈Icc t₀ t₁,∀ y∈Icc t₀ t₁,
            |s_α x-s_α y|≤(f_α t₀+η)*((b-a)/(M:ℝ)):=fun x hx y hy=>by
          let g:ℝ→ℂ:=fun t=>γ t-(t:ℂ)*γ' t₀
          have h40 : ∀ t∈Icc t₀ t₁,HasDerivAt g (γ' t-γ' t₀) t:=fun t ht =>
-           (hderiv t (h13 ht)).sub (by simpa using (Complex.ofRealCLM.hasDerivAt (x:=t)).mul_const (γ' t₀))
+           (hderiv t (h13 ht)).sub (by simpa using (𝓌.hasDerivAt (x:=t)).mul_const (γ' t₀))
          have h41 : ∀ t∈Icc t₀ t₁,‖γ' t-γ' t₀‖≤η:=fun t ht =>
            (by simpa [dist_eq_norm] using hδ t (h13 ht) t₀ h37 (by
-             rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]; linarith [ht.2,h36]) : ‖γ' t-γ' t₀‖ < η).le
+             rw [𝓁,abs_of_nonneg (sub_nonneg.mpr ht.1)]; linarith [ht.2,h36]) : ‖γ' t-γ' t₀‖ < η).le
          have hc:=(convex_Icc t₀ t₁).norm_image_sub_le_of_norm_hasDerivWithin_le
            (fun t ht=>(h40 t ht).hasDerivWithinAt) h41 hy hx
          rename_bvar z→z
          have h42 : g x-g y=(γ x-γ y)-((x-y:ℝ):ℂ)*γ' t₀:=by
-           simp only [g,Complex.ofReal_sub]; ring
+           simp only [g,𝕡]; ring
          rw [h42] at hc
          have h43 : s_α x-s_α y=((x-y:ℝ)*(γ' t₀*eα).re) +
              (((γ x-γ y)-((x-y:ℝ):ℂ)*γ' t₀)*eα).re:=by
-           simp only [s_α,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,Complex.sub_re,
+           simp only [s_α,𝓴,𝓆,𝓖,𝔳,
              sub_mul,add_mul,mul_assoc]; ring
-         have h1:=Complex.abs_re_le_norm (((γ x-γ y)-((x-y:ℝ):ℂ)*γ' t₀)*eα)
+         have h1:=𝒳 (((γ x-γ y)-((x-y:ℝ):ℂ)*γ' t₀)*eα)
          rw [norm_mul,h0,mul_one] at h1
          have h44 : ‖x-y‖≤(b-a)/(M:ℝ):=by
-           rw [Real.norm_eq_abs,abs_le]; constructor <;> linarith [hx.1,hx.2,hy.1,hy.2,h36]
+           rw [𝒨,abs_le]; constructor <;> linarith [hx.1,hx.2,hy.1,hy.2,h36]
          rename_bvar z→z
          have h45 : |s_α x-s_α y|≤|x-y| * f_α t₀+η*‖x-y‖:=by
            rw [h43,← abs_mul]
@@ -4838,52 +4799,51 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
            ≤ ∫⁻ s,(Icc (s_α t_min) (s_α t_min+r_α)).indicator (fun _=>(1:ℝ≥0∞)) s ∂volume :=
              lintegral_mono fun s=>by
                by_cases hs : s∈h9 m j
-               · rw [Set.indicator_of_mem hs,Set.indicator_of_mem (h47 hs)]
-               · rw [Set.indicator_of_notMem hs]; exact zero_le
+               · rw [𝒤 hs,𝒤 (h47 hs)]
+               · rw [𝒷 hs]; exact zero_le
          _=ofReal r_α:=by
              rw [lintegral_indicator measurableSet_Icc,lintegral_const,
-               Measure.restrict_apply MeasurableSet.univ,Set.univ_inter,Real.volume_Icc,add_sub_cancel_left,one_mul]
+               Measure.restrict_apply MeasurableSet.univ,𝓮,𝓐,add_sub_cancel_left,one_mul]
      have hint_f : IntervalIntegrable f_α volume a b :=
-       (Complex.continuous_re.comp_continuousOn (hcont'.mul continuousOn_const)).abs.intervalIntegrable_of_Icc hab
+       (𝓘.comp_continuousOn (hcont'.mul continuousOn_const)).abs.intervalIntegrable_of_Icc hab
      have h48 : ∀ j∈range M,IntervalIntegrable f_α volume (gp j) (gp (j+1)):=fun j hj =>
        hint_f.mono_set (by
-         rw [uIcc_of_le (D7 hab M (Nat.le_succ j)),uIcc_of_le hab]
-         exact D8 hab hM_pos (Finset.mem_range.mp hj))
+         rw [uIcc_of_le (D7 hab M (𝓣 j)),uIcc_of_le hab]
+         exact D8 hab hM_pos (𝒜.mp hj))
      rename_bvar z→z
      have h49:=intervalIntegral.sum_integral_adjacent_intervals
-       fun j hj=>h48 j (Finset.mem_range.mpr hj)
+       fun j hj=>h48 j (𝒜.mpr hj)
      rw [show gp 0=a from D4 a b M,show gp M=b from D5 a b hM_pos] at h49
      have h50 : ∑ j∈range M,(f_α (gp j)+η)*((b-a)/(M:ℝ)) ≤
          (∫ t in a..b,f_α t)+2*η*(b-a):=by
        have h51 : ∀ j∈range M,
            (f_α (gp j)+η)*((b-a)/(M:ℝ)) ≤
              (∫ t in (gp j)..(gp (j+1)),f_α t)+2*η*((b-a)/(M:ℝ)):=fun j hj=>by
-         have h13:=D8 hab hM_pos (Finset.mem_range.mp hj)
-         have hle:=D7 hab M (Nat.le_succ j)
+         have h13:=D8 hab hM_pos (𝒜.mp hj)
+         have hle:=D7 hab M (𝓣 j)
          have h36:=D6 a b M j
          have ht0:=h13 (left_mem_Icc.mpr hle)
          rename_bvar z→z
          have h53:=intervalIntegral.integral_mono_on hle intervalIntegrable_const (h48 j hj)
            fun t ht=>show f_α (gp j)-η≤f_α t from by
-             have hn:=hδ t (h13 ht) (gp j) ht0 (by rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]; linarith [ht.2,h36])
-             have h3:=Complex.abs_re_le_norm ((γ' (gp j)-γ' t)*eα)
+             have hn:=hδ t (h13 ht) (gp j) ht0 (by rw [𝓁,abs_of_nonneg (sub_nonneg.mpr ht.1)]; linarith [ht.2,h36])
+             have h3:=𝒳 ((γ' (gp j)-γ' t)*eα)
              rw [norm_mul,h0,mul_one,norm_sub_rev] at h3
              have h54 : (γ' (gp j)*eα).re-(γ' t*eα).re=((γ' (gp j)-γ' t)*eα).re:=by simp [sub_mul]
              linarith [abs_sub_abs_le_abs_sub (γ' (gp j)*eα).re (γ' t*eα).re,
                h54 ▸ h3.trans (by simpa [dist_eq_norm] using hn.le)]
          rw [intervalIntegral.integral_const,h36,smul_eq_mul,mul_comm] at h53
-         have h55 : 0≤(b-a)/(M:ℝ):=div_nonneg (sub_nonneg.mpr hab) (Nat.cast_nonneg M)
+         have h55 : 0≤(b-a)/(M:ℝ):=div_nonneg (sub_nonneg.mpr hab) (𝒣 M)
          nlinarith
-       calc ∑ j∈range M,_≤∑ j∈range M,((∫ t in (gp j)..(gp (j+1)),f_α t)+2*η*((b-a)/(M:ℝ))) :=
-             Finset.sum_le_sum h51
+       calc ∑ j∈range M,_≤∑ j∈range M,((∫ t in (gp j)..(gp (j+1)),f_α t)+2*η*((b-a)/(M:ℝ))) := 𝒪 h51
          _=(∑ j∈range M,∫ t in (gp j)..(gp (j+1)),f_α t)+(M:ℝ)*(2*η*((b-a)/(M:ℝ))):=by
-             rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_range,nsmul_eq_mul]
-         _=_:=by rw [h49]; have hM0 : (M:ℝ)≠0:=Nat.cast_ne_zero.mpr hM_pos.ne'; field_simp
+             rw [𝓊,𝓑,𝔝,nsmul_eq_mul]
+         _=_:=by rw [h49]; have hM0 : (M:ℝ)≠0:=𝒡.mpr hM_pos.ne'; field_simp
      calc ∑ j∈range M,∫⁻ s,(h9 m j).indicator (fun _=>(1:ℝ≥0∞)) s ∂volume
-         ≤ ∑ j∈range M,ofReal ((f_α (gp j)+η)*((b-a)/(M:ℝ))):=Finset.sum_le_sum h34
+         ≤ ∑ j∈range M,ofReal ((f_α (gp j)+η)*((b-a)/(M:ℝ))):=𝒪 h34
        _=ofReal (∑ j∈range M,(f_α (gp j)+η)*((b-a)/(M:ℝ))) :=
-           (ENNReal.ofReal_sum_of_nonneg fun _ _=>by positivity).symm
-       _≤ofReal _:=ENNReal.ofReal_le_ofReal h50
+           (𝓯 fun _ _=>by positivity).symm
+       _≤ofReal _:=𝒥 h50
    have h2 : 2*η*(b-a)≤ε:=by
      have h57 : 0 < b-a:=sub_pos.mpr hlt
      dsimp [η]; have : 2*(ε/(8*(b-a)))*(b-a)=1/4*ε:=by field_simp; ring
@@ -4894,8 +4854,8 @@ private lemma D77 {a b R α:ℝ} (hab : a≤b) (hR : 0≤R)
      _≤liminf (fun m=>∫⁻ s,F_m m s ∂volume) atTop:=lintegral_liminf_le h14
      _≤ofReal ((∫ t in a..b,f_α t)+2*η*(b-a)) :=
          liminf_le_of_frequently_le' (Eventually.of_forall h32).frequently
-     _≤ofReal ((∫ t in a..b,f_α t)+ε):=ENNReal.ofReal_le_ofReal (by linarith)
-     _=ofReal (∫ t in a..b,f_α t)+ofReal ε:=ENNReal.ofReal_add h58 hε.le
+     _≤ofReal ((∫ t in a..b,f_α t)+ε):=𝒥 (by linarith)
+     _=ofReal (∫ t in a..b,f_α t)+ofReal ε:=𝒼 h58 hε.le
 private lemma D78 (φ ε:ℝ) (hε : 0≤ε) :
    volume {α∈Icc (0:ℝ) π | |cos (φ-α)|≤ε}≤ofReal (2*π*ε):=by
  let k₀:ℤ:=⌊(φ-π/2)/π⌋
@@ -4906,10 +4866,10 @@ private lemma D78 (φ ε:ℝ) (hε : 0≤ε) :
    intro α ⟨hα,hcos⟩
    have h3 : (k₀:ℝ)*π≤φ-π/2:=by
      have:=Int.floor_le ((φ-π/2)/π)
-     rwa [le_div_iff₀ Real.pi_pos] at this
+     rwa [le_div_iff₀ 𝒝] at this
    have h4 : φ-π/2 < ((k₀+1:ℤ):ℝ)*π:=by
      have:=Int.lt_floor_add_one ((φ-π/2)/π)
-     rw [div_lt_iff₀ Real.pi_pos] at this
+     rw [div_lt_iff₀ 𝒝] at this
      exact_mod_cast (by push_cast; linarith : φ-π/2 < ((k₀:ℝ)+1)*π)
    let x:=φ-α
    rename_bvar z→z
@@ -4924,20 +4884,19 @@ private lemma D78 (φ ε:ℝ) (hε : 0≤ε) :
    set t:=x-(k:ℝ)*π
    rename_bvar z→z
    have h7 : |cos (φ-α)|=sin (π/2 - |t|):=by
-     rw [show φ-α=t+(k:ℝ)*π by dsimp [t,x]; ring,
-       Real.cos_add_int_mul_pi,abs_mul,abs_zpow,abs_neg,abs_one,one_zpow,one_mul,
-       ← Real.cos_abs t,← Real.sin_pi_div_two_sub,abs_of_nonneg]
+     rw [show φ-α=t+(k:ℝ)*π by dsimp [t,x]; ring, 𝔄,abs_mul,abs_zpow,abs_neg,abs_one,one_zpow,one_mul,
+       ← 𝕔 t,← Real.sin_pi_div_two_sub,abs_of_nonneg]
      have harg : π/2 - |t|∈Icc (0:ℝ) (π/2) :=
        ⟨by linarith [abs_le.mpr ⟨by linarith [ht_icc.1],ht_icc.2⟩],by linarith [abs_nonneg t]⟩
-     exact Real.sin_nonneg_of_mem_Icc ⟨harg.1,harg.2.trans (by linarith [Real.pi_pos])⟩
+     exact Real.sin_nonneg_of_mem_Icc ⟨harg.1,harg.2.trans (by linarith [𝒝])⟩
    have hsin_lb : 2/π*(π/2 - |t|)≤ sin (π/2 - |t|):=by
      have harg : π/2 - |t|∈Icc (0:ℝ) (π/2) :=
        ⟨by linarith [abs_le.mpr ⟨by linarith [ht_icc.1],ht_icc.2⟩],by linarith [abs_nonneg t]⟩
      rcases eq_or_lt_of_le harg.1 with h0 | hpos
      · rw [← h0]; simp
      · rcases eq_or_lt_of_le harg.2 with hpi | hlt
-       · rw [hpi,Real.sin_pi_div_two]; exact le_of_eq (by field_simp)
-       · exact (Real.mul_lt_sin hpos hlt).le
+       · rw [hpi,𝔀]; exact le_of_eq (by field_simp)
+       · exact (ĭ hpos hlt).le
    have h8 : π/2-(π/2)*ε≤|t|:=by
      have h1 : 2/π*(π/2 - |t|)≤ε:=hsin_lb.trans (h7 ▸ hcos)
      have h2 : π/2*(2/π*(π/2 - |t|))=π/2 - |t|:=by field_simp
@@ -4959,17 +4918,17 @@ private lemma D78 (φ ε:ℝ) (hε : 0≤ε) :
          volume (Icc (φ-(k:ℝ)*π+π/2-(π/2)*ε) (φ-(k:ℝ)*π+π/2)) :=
          measure_union_le _ _
      _=ofReal ((π/2)*ε)+ofReal ((π/2)*ε):=by
-         rw [Real.volume_Icc,Real.volume_Icc]
+         rw [𝓐,𝓐]
          congr 2 <;> ring
      _=ofReal (π*ε):=by
-         rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+         rw [← 𝒼 (by positivity) (by positivity)]
          congr 1; ring
  calc volume {α∈Icc (0:ℝ) π | |cos (φ-α)|≤ε}
      ≤ volume (I_k k₀∪I_k (k₀+1)):=measure_mono h2
    _≤volume (I_k k₀)+volume (I_k (k₀+1)):=measure_union_le _ _
    _≤ofReal (π*ε)+ofReal (π*ε):=add_le_add (h10 k₀) (h10 (k₀+1))
    _=ofReal (2*π*ε):=by
-       rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+       rw [← 𝒼 (by positivity) (by positivity)]
        congr 1; ring
 set_option maxHeartbeats 1600000 in
 private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
@@ -4985,46 +4944,46 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
  have h0 : {α∈Icc α₁ α₂ | ∃ m:Fin (2*n),cos (D74 n m-α)=0}.Finite:=by
    rw [show {α∈Icc α₁ α₂ | ∃ m:Fin (2*n),cos (D74 n m-α)=0} =
        ⋃ m:Fin (2*n),{α∈Icc α₁ α₂ | cos (D74 n m-α)=0} by ext; simp]
-   refine Set.finite_iUnion fun m=>?_
+   refine 𝕲 fun m=>?_
    have h1 : ∀ α:ℝ,cos (D74 n m-α)=0 ↔
        cos ((1:ℝ)*(α+(-D74 n m)))=0:=fun α=>by
-     rw [one_mul,← Real.cos_neg]; congr 2; ring
+     rw [one_mul,← 𝕬]; congr 2; ring
    let h5:ℤ:=⌊(α₁-D74 n m)/π-1⌋
    let h6:ℤ:=⌈(α₂-D74 n m)/π+1⌉
-   let F:Finset ℝ:=(Finset.Icc h5 h6).image
+   let F:Finset ℝ:=(č h5 h6).image
      fun k:ℤ=>D74 n m+(2*(k:ℝ)+1)*π/2
    refine F.finite_toSet.subset fun α ⟨hα,hcos⟩=>?_
-   rw [Real.cos_eq_zero_iff] at hcos
+   rw [𝔪] at hcos
    rcases hcos with ⟨k,hk⟩
    rename_bvar z→z
    have h7 : α-D74 n m=(2*((-k-1:ℤ):ℝ)+1)*π/2:=by
      push_cast; linarith
    let k':ℤ:=-k-1
    have h8 : h5≤k':=by
-     refine Int.floor_le_iff.mpr ?_
+     refine 𝕹.mpr ?_
      have h1' : α₁-D74 n m≤(2*(k':ℝ)+1)*π/2:=by linarith [hα.1]
      have h2' : (α₁-D74 n m)/π-1≤(k':ℝ):=by
-       rw [sub_le_iff_le_add,div_le_iff₀ Real.pi_pos]; linarith
+       rw [sub_le_iff_le_add,div_le_iff₀ 𝒝]; linarith
      push_cast; linarith
    have h9 : k'≤h6:=by
-     refine Int.le_ceil_iff.mpr ?_
+     refine 𝖌.mpr ?_
      have h1' : (2*(k':ℝ)+1)*π/2≤α₂-D74 n m:=by linarith [hα.2]
      have h2' : (k':ℝ)≤(α₂-D74 n m)/π+1:=by
-       rw [← sub_le_iff_le_add,le_div_iff₀ Real.pi_pos]; linarith [Real.pi_pos]
+       rw [← sub_le_iff_le_add,le_div_iff₀ 𝒝]; linarith [𝒝]
      push_cast; linarith
-   rw [Finset.mem_coe,Finset.mem_image]
-   refine ⟨k',Finset.mem_Icc.mpr ⟨h8,h9⟩,?_⟩
+   rw [𝓉,𝓄]
+   refine ⟨k',𝖁.mpr ⟨h8,h9⟩,?_⟩
    push_cast; linarith
- obtain ⟨α₀',hα₀'_oo,hα₀'_not⟩:=((Set.Ioo_infinite hα12).diff h0).nonempty
+ obtain ⟨α₀',hα₀'_oo,hα₀'_not⟩:=((𝕷 hα12).diff h0).nonempty
  rename_bvar z→z
  have h11 : ∀ m:Fin (2*n),cos (D74 n m-α₀')≠0:=fun m h =>
    hα₀'_not ⟨Ioo_subset_Icc_self hα₀'_oo,m,h⟩
  have h12 : ∃ (α₁' α₂' δ_α:ℝ),α₁≤α₁'∧α₁' < α₂'∧α₂'≤α₂∧0 < δ_α ∧
      ∀ α∈Icc α₁' α₂',∀ m:Fin (2*n),δ_α≤|cos (D74 n m-α)|:=by
    haveI : NeZero (2*n):=⟨by omega⟩
-   let δ_0:ℝ:=(univ:Finset (Fin (2*n))).inf' Finset.univ_nonempty
+   let δ_0:ℝ:=(univ:Finset (Fin (2*n))).inf' 𝓡
      fun m=>|cos (D74 n m-α₀')| / 2
-   have hδ0_pos : 0 < δ_0:=(Finset.lt_inf'_iff Finset.univ_nonempty).mpr fun m _ =>
+   have hδ0_pos : 0 < δ_0:=(𝔅 𝓡).mpr fun m _ =>
      half_pos (abs_pos.mpr (h11 m))
    have hev1 : ∀ᶠ α in 𝓝 α₀',α∈Ioo α₁ α₂:=IsOpen.mem_nhds isOpen_Ioo hα₀'_oo
    have h14 : ∀ᶠ α in 𝓝 α₀',∀ m:Fin (2*n),δ_0 < |cos (D74 n m-α)|:=by
@@ -5032,19 +4991,19 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      intro m
      have hc : Tendsto (fun α:ℝ=>|cos (D74 n m-α)|) (𝓝 α₀')
          (𝓝 |cos (D74 n m-α₀')|):=by
-       exact (Real.continuous_cos.comp (continuous_const.sub continuous_id)).abs.continuousAt
+       exact (𝔁.comp (continuous_const.sub continuous_id)).abs.continuousAt
      have hlt : δ_0 < |cos (D74 n m-α₀')|:=by
-       have:=Finset.inf'_le (fun m=>|cos (D74 n m-α₀')| / 2) (Finset.mem_univ m)
+       have:=𝔜 (fun m=>|cos (D74 n m-α₀')| / 2) (𝓇 m)
        have h15 : 0 < |cos (D74 n m-α₀')|:=abs_pos.mpr (h11 m)
        linarith
      exact hc.eventually (lt_mem_nhds hlt)
    rename_bvar z→z
    obtain ⟨r,h151,h152⟩:=Metric.mem_nhds_iff.mp (hev1.and h14)
    refine ⟨α₀'-r/2,α₀'+r/2,δ_0,?_,by linarith,?_,hδ0_pos,fun α hα m=>?_⟩
-   · exact (h152 (mem_ball.mpr (show dist (α₀'-r/2) α₀' < r by rw [Real.dist_eq,abs_lt]; constructor <;> linarith))).1.1.le
-   · exact (h152 (mem_ball.mpr (show dist (α₀'+r/2) α₀' < r by rw [Real.dist_eq,abs_lt]; constructor <;> linarith))).1.2.le
+   · exact (h152 (mem_ball.mpr (show dist (α₀'-r/2) α₀' < r by rw [𝓁,abs_lt]; constructor <;> linarith))).1.1.le
+   · exact (h152 (mem_ball.mpr (show dist (α₀'+r/2) α₀' < r by rw [𝓁,abs_lt]; constructor <;> linarith))).1.2.le
    · have h16 : α∈ball α₀' r:=mem_ball.mpr (by
-       rw [Real.dist_eq,abs_lt]; constructor <;> linarith [hα.1,hα.2])
+       rw [𝓁,abs_lt]; constructor <;> linarith [hα.1,hα.2])
      exact ((h152 h16).2 m).le
  obtain ⟨α₁',α₂',δ_α,hα1_le,hα12',hα2_le,hδα_pos,h153⟩:=h12
  let h17:ℝ:=(α₂'-α₁')*(2*s₀)
@@ -5085,7 +5044,7 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
  rename_bvar z→z
  let h29:Set ℝ:=Icc (-Λ) Λ \ h28
  have h30 : Icc (-Λ) Λ=h28∪h29 :=
-   (Set.union_diff_cancel (Icc_subset_Icc (by linarith) (by linarith))).symm
+   (Ď (Icc_subset_Icc (by linarith) (by linarith))).symm
  have h31 : Disjoint h28 h29:=disjoint_sdiff_self_right
  have h32 : MeasurableSet h29:=measurableSet_Icc.diff measurableSet_Icc
  rename_bvar z→z
@@ -5101,9 +5060,9 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      rw [h30,Measure.restrict_union h31 h32,lintegral_add_measure]
      congr 1
      · refine setLIntegral_congr_fun measurableSet_Icc (fun s hs=>?_)
-       exact (Set.indicator_of_mem (show (α,s)∈Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ from ⟨hα,⟨by linarith [hs.1],by linarith [hs.2]⟩⟩) (fun q:ℝ × ℝ=>D34 Γ_Λ q.1 q.2)).symm
+       exact (𝒤 (show (α,s)∈Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ from ⟨hα,⟨by linarith [hs.1],by linarith [hs.2]⟩⟩) (fun q:ℝ × ℝ=>D34 Γ_Λ q.1 q.2)).symm
      · refine setLIntegral_congr_fun h32 (fun s hs=>?_)
-       exact (Set.indicator_of_mem (show (α,s)∈Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ from ⟨hα,hs.1⟩) (fun q:ℝ × ℝ=>D34 Γ_Λ q.1 q.2)).symm
+       exact (𝒤 (show (α,s)∈Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ from ⟨hα,hs.1⟩) (fun q:ℝ × ℝ=>D34 Γ_Λ q.1 q.2)).symm
    rw [h35,lintegral_add_left (hmeas_2d.lintegral_prod_right')]
  have hcos_fin:=D60 n (by omega) 0 π
  have h36 : ∀ᵐ α ∂(volume.restrict (Icc (0:ℝ) π)),
@@ -5112,7 +5071,7 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    have h37 : volume {α∈Icc (0:ℝ) π | cos ((n:ℝ)*(α+π/2))=0}=0 :=
      hcos_fin.measure_zero volume
    have h37' : ∀ᵐ α ∂volume,¬(α∈Icc (0:ℝ) π∧cos ((n:ℝ)*(α+π/2))=0):=by
-     rw [MeasureTheory.ae_iff]; simpa only [not_not] using h37
+     rw [𝕆]; simpa only [not_not] using h37
    filter_upwards [h37'] with α hα_not hα_icc hcos
    exact hα_not ⟨hα_icc,hcos⟩
  rename_bvar z→z
@@ -5124,11 +5083,11 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      push_cast
      have hn0 : (n:ℝ)≠0:=by positivity
      field_simp [hn0]; ring
-   rw [h39,Real.cos_add_pi,abs_neg]
+   rw [h39,Į,abs_neg]
  let N₀:ℝ→ℝ→ℝ≥0∞:=fun α s =>
    ∑ k:Fin n,if |s|≤Λ * |cos (φ_k k-α)| then (1:ℝ≥0∞) else 0
  have h41 : ∀ α:ℝ,Measurable (N₀ α):=fun α=>by
-   refine Finset.measurable_sum _ fun k _=>?_
+   refine 𝕗 _ fun k _=>?_
    exact Measurable.ite (isClosed_le continuous_abs continuous_const).measurableSet
      measurable_const measurable_const
  rename_bvar z→z
@@ -5141,24 +5100,21 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        ≤ ∑ k:Fin n,volume {α∈Icc (0:ℝ) π | |cos (φ_k k-α)| < h19/Λ}:=by
          have h:=measure_biUnion_finset_le (μ:=volume) univ
            fun k:Fin n=>{α∈Icc (0:ℝ) π | |cos (φ_k k-α)| < h19/Λ}
-         simp only [Finset.mem_univ,Set.iUnion_true] at h; exact h
-     _≤∑ k:Fin n,volume {α∈Icc (0:ℝ) π | |cos (φ_k k-α)|≤h19/Λ} :=
-         Finset.sum_le_sum fun k _=>measure_mono fun α h=>⟨h.1,h.2.le⟩
-     _≤∑ _k:Fin n,ofReal (2*π*(h19/Λ)) :=
-         Finset.sum_le_sum fun k _=>D78 (φ_k k) (h19/Λ) (by positivity)
+         simp only [𝓇,Set.iUnion_true] at h; exact h
+     _≤∑ k:Fin n,volume {α∈Icc (0:ℝ) π | |cos (φ_k k-α)|≤h19/Λ} := 𝒪 fun k _=>measure_mono fun α h=>⟨h.1,h.2.le⟩
+     _≤∑ _k:Fin n,ofReal (2*π*(h19/Λ)) := 𝒪 fun k _=>D78 (φ_k k) (h19/Λ) (by positivity)
      _=ofReal ((n:ℝ)*(2*π*(h19/Λ))):=by
-         rw [Finset.sum_const,Finset.card_fin,nsmul_eq_mul,
-           show (n:ℝ≥0∞)=ofReal (n:ℝ) from (ENNReal.ofReal_natCast n).symm,
-           ← ENNReal.ofReal_mul (Nat.cast_nonneg n)]
+         rw [𝓑,𝔔,nsmul_eq_mul,
+           show (n:ℝ≥0∞)=ofReal (n:ℝ) from (𝓲 n).symm,
+           ← 𝒸 (𝒣 n)]
  have h44 : ∀ᵐ α ∂(volume.restrict (Icc (0:ℝ) π)),
      (∫⁻ s in h28,h33 (α,s))+(Icc α₁' α₂').indicator (fun _=>ofReal (2*s₀)) α ≤
        (∫⁻ s in h28,N₀ α s)+E_in_bad.indicator (fun _=>ofReal ((n:ℝ)*(2*h19))) α:=by
    filter_upwards [ae_restrict_mem measurableSet_Icc,h36] with α hα hcos_ne
    have h45 : ∀ s:ℝ,D34 Γ_Λ α s≤(n:ℝ≥0∞):=fun s =>
-     (ENat.toENNReal_mono (Set.encard_mono (Set.inter_subset_inter_left _ Set.inter_subset_left))).trans
+     (ENat.toENNReal_mono (𝓜 (𝓥 _ 𝔦))).trans
        (D59 (by omega) hQm hQd hcos_ne)
-   have h46 : ∀ s∈h28,h33 (α,s)=D34 Γ_Λ α s:=fun s hs =>
-     Set.indicator_of_mem (show (α,s)∈Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ from ⟨hα,⟨by linarith [hs.1],by linarith [hs.2]⟩⟩) _
+   have h46 : ∀ s∈h28,h33 (α,s)=D34 Γ_Λ α s:=fun s hs => 𝒤 (show (α,s)∈Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ from ⟨hα,⟨by linarith [hs.1],by linarith [hs.2]⟩⟩) _
    by_cases h47 : α∈E_in_bad
    · have h48 : α∉Icc α₁' α₂':=fun hbox=>by
        rcases mem_iUnion.mp h47 with ⟨k,_,hcos_lt⟩
@@ -5166,16 +5122,16 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        change δ_α≤|cos (φ_k k-α)| at h1
        have h2 : h19/Λ≤δ_α:=(div_le_iff₀ hΛ_pos).mpr ((div_le_iff₀ hδα_pos).mp hΛ_δ |>.trans_eq (mul_comm _ _))
        linarith
-     rw [Set.indicator_of_notMem h48,add_zero,Set.indicator_of_mem h47]
+     rw [𝒷 h48,add_zero,𝒤 h47]
      have hle_n : ∫⁻ s in h28,h33 (α,s)≤∫⁻ _s in h28,(n:ℝ≥0∞) :=
        setLIntegral_mono' measurableSet_Icc fun s hs=>by rw [h46 s hs]; exact h45 s
      have hconst : ∫⁻ _s in h28,(n:ℝ≥0∞)=ofReal ((n:ℝ)*(2*h19)):=by
-       rw [lintegral_const,Measure.restrict_apply MeasurableSet.univ,Set.univ_inter,Real.volume_Icc,
+       rw [lintegral_const,Measure.restrict_apply MeasurableSet.univ,𝓮,𝓐,
          show h19 - -h19=2*h19 by ring,
-         show (n:ℝ≥0∞)=ofReal (n:ℝ) from (ENNReal.ofReal_natCast n).symm,
-         ← ENNReal.ofReal_mul (Nat.cast_nonneg n)]
+         show (n:ℝ≥0∞)=ofReal (n:ℝ) from (𝓲 n).symm,
+         ← 𝒸 (𝒣 n)]
      exact (hle_n.trans hconst.le).trans le_add_self
-   · rw [Set.indicator_of_notMem h47,add_zero]
+   · rw [𝒷 h47,add_zero]
      have h49 : ∀ s∈h28,N₀ α s=(n:ℝ≥0∞):=fun s hs=>by
        have h50 : ∀ k:Fin n,|s|≤Λ * |cos (φ_k k-α)|:=fun k=>by
          have hge : h19/Λ≤|cos (φ_k k-α)|:=by
@@ -5187,25 +5143,25 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        dsimp [N₀]
        simp [h50]
      by_cases hbox : α∈Icc α₁' α₂'
-     · rw [Set.indicator_of_mem hbox]
+     · rw [𝒤 hbox]
        let h53:=Icc (-s₀) s₀
        let h54:=h28 \ h53
        have h55 : h53⊆h28:=Icc_subset_Icc (by linarith) (by linarith)
-       have h56 : h28=h53∪h54:=(Set.union_diff_cancel h55).symm
+       have h56 : h28=h53∪h54:=(Ď h55).symm
        rename_bvar z→z
        have h57 : Disjoint h53 h54:=disjoint_sdiff_self_right
        have h58 : MeasurableSet h54:=measurableSet_Icc.diff measurableSet_Icc
        rw [h56,Measure.restrict_union h57 h58,lintegral_add_measure,lintegral_add_measure]
        have h59 : (∫⁻ s in h53,h33 (α,s))+ofReal (2*s₀)≤∫⁻ s in h53,N₀ α s:=by
          have h60 : ofReal (2*s₀)=∫⁻ _s in h53,(1:ℝ≥0∞):=by
-           rw [lintegral_const,Measure.restrict_apply MeasurableSet.univ,Set.univ_inter,Real.volume_Icc,
+           rw [lintegral_const,Measure.restrict_apply MeasurableSet.univ,𝓮,𝓐,
              show s₀ - -s₀=2*s₀ by ring,one_mul]
          rw [h60,← lintegral_add_right _ measurable_const]
          refine setLIntegral_mono' measurableSet_Icc fun s hs=>?_
          rw [h46 s (h55 hs),h49 s (h55 hs)]
          have h61:=h150 α ⟨hα1_le.trans hbox.1,hbox.2.trans hα2_le⟩ s hs
          have h62 : D34 Γ_Λ α s≤((n-1:ℕ):ℝ≥0∞) :=
-           (ENat.toENNReal_mono (Set.encard_mono (Set.inter_subset_inter_left _ Set.inter_subset_left))).trans h61
+           (ENat.toENNReal_mono (𝓜 (𝓥 _ 𝔦))).trans h61
          have h63 : ((n-1:ℕ):ℝ≥0∞)+1=(n:ℝ≥0∞):=by
            norm_cast; omega
          exact (add_le_add_left h62 1).trans_eq h63
@@ -5217,7 +5173,7 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
            = ((∫⁻ s in h53,h33 (α,s))+ofReal (2*s₀))+(∫⁻ s in h54,h33 (α,s)):=by
              ring
          _≤(∫⁻ s in h53,N₀ α s)+(∫⁻ s in h54,N₀ α s):=add_le_add h59 h64
-     · rw [Set.indicator_of_notMem hbox,add_zero]
+     · rw [𝒷 hbox,add_zero]
        refine setLIntegral_mono' measurableSet_Icc fun s hs=>?_
        rw [h46 s hs,h49 s hs]
        exact h45 s
@@ -5227,21 +5183,20 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    have h66 : Icc α₁' α₂'⊆Icc (0:ℝ) π :=
      Icc_subset_Icc (hα1_pos.le.trans hα1_le) (hα2_le.trans hα2_pi.le)
    rw [lintegral_indicator measurableSet_Icc,Measure.restrict_restrict measurableSet_Icc,
-     Set.inter_eq_left.mpr h66,lintegral_const,Measure.restrict_apply MeasurableSet.univ,
-     Set.univ_inter,Real.volume_Icc,← ENNReal.ofReal_mul (by linarith [hs₀_pos] : (0:ℝ)≤2*s₀)]
+     ħ.mpr h66,lintegral_const,Measure.restrict_apply MeasurableSet.univ, 𝓮,𝓐,← 𝒸 (by linarith [hs₀_pos] : (0:ℝ)≤2*s₀)]
    congr 1; dsimp [h17]; ring
  have h67 : ∫⁻ α in Icc (0:ℝ) π,E_in_bad.indicator (fun _=>ofReal ((n:ℝ)*(2*h19))) α ≤
      ofReal (h17/4):=by
-   rw [lintegral_indicator h42,lintegral_const,Measure.restrict_apply MeasurableSet.univ,Set.univ_inter]
+   rw [lintegral_indicator h42,lintegral_const,Measure.restrict_apply MeasurableSet.univ,𝓮]
    calc ofReal ((n:ℝ)*(2*h19))*(volume.restrict (Icc (0:ℝ) π)) E_in_bad
        ≤ ofReal ((n:ℝ)*(2*h19))*volume E_in_bad:=by
          gcongr; exact Measure.restrict_le_self
      _≤ofReal ((n:ℝ)*(2*h19))*ofReal ((n:ℝ)*(2*π*(h19/Λ))):=by
          gcongr
      _=ofReal (((n:ℝ)*(2*h19))*((n:ℝ)*(2*π*(h19/Λ)))) :=
-         (ENNReal.ofReal_mul (by positivity)).symm
+         (𝒸 (by positivity)).symm
      _≤ofReal (h17/4):=by
-         refine ENNReal.ofReal_le_ofReal ?_
+         refine 𝒥 ?_
          rw [show ((n:ℝ)*(2*h19))*((n:ℝ)*(2*π*(h19/Λ))) =
              (4*(n:ℝ)^2*π*h19^2)/Λ by ring,
            div_le_div_iff₀ hΛ_pos (by norm_num)]
@@ -5257,7 +5212,7 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      dsimp [N₀]
      rw [lintegral_finset_sum _ fun k _=>Measurable.ite (isClosed_le continuous_abs continuous_const).measurableSet
        measurable_const measurable_const]
-     refine Finset.sum_congr rfl fun k _=>?_
+     refine 𝒞 rfl fun k _=>?_
      set M_k:=min h19 (Λ * |cos (φ_k k-α)|)
      have h70 : 0≤M_k:=le_min (by linarith) (by positivity)
      have h71 : M_k≤h19:=min_le_left _ _
@@ -5267,7 +5222,7 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        ext s; simp only [Set.indicator,mem_Icc,abs_le]
      rw [h72,lintegral_indicator measurableSet_Icc,Measure.restrict_restrict measurableSet_Icc,
        show Icc (-(Λ * |cos (φ_k k-α)|)) (Λ * |cos (φ_k k-α)|)∩h28=Icc (-M_k) M_k by
-         ext s; simp only [Set.mem_inter_iff,mem_Icc,h28,M_k]
+         ext s; simp only [Ħ,mem_Icc,h28,M_k]
          constructor
          · rintro ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
            exact ⟨neg_le.mp (le_min (neg_le.mp h3) (neg_le.mp h1)),le_min h4 h2⟩
@@ -5276,7 +5231,7 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
                by linarith [min_le_right h19 (Λ * |cos (φ_k k-α)|)]⟩,
              ⟨by linarith [min_le_left h19 (Λ * |cos (φ_k k-α)|)],
                by linarith [min_le_left h19 (Λ * |cos (φ_k k-α)|)]⟩⟩,
-       lintegral_const,Measure.restrict_apply MeasurableSet.univ,Set.univ_inter,Real.volume_Icc,
+       lintegral_const,Measure.restrict_apply MeasurableSet.univ,𝓮,𝓐,
        one_mul]
      congr 1; ring
    simp_rw [h69]
@@ -5295,7 +5250,7 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
  let K_m:Fin (2*n)→Set ℂ:=fun m=>γ_tail m '' Icc (h19-1) Λ
  have h74 : ∀ m,ContinuousOn (γ_tail m) (Icc (h19-1) Λ):=fun m r hr=>by
    have hy':=(h156 m r (by linarith [hr.1])).2.1
-   exact (((Complex.ofRealCLM.hasDerivAt (x:=r)).add
+   exact (((𝓌.hasDerivAt (x:=r)).add
      (hy'.ofReal_comp.mul_const I)).const_mul _).continuousAt.continuousWithinAt
  have h75 : ∀ m,IsCompact (K_m m):=fun m =>
    isCompact_Icc.image_of_continuousOn (h74 m)
@@ -5310,10 +5265,9 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      have h52 : h19 < |s|:=by
        by_contra hle; rw [not_lt] at hle
        exact hs.2 (abs_le.mp hle)
-     have hre:=Complex.abs_re_le_norm (u*exp (-((α:ℂ)*I)))
+     have hre:=𝒳 (u*exp (-((α:ℂ)*I)))
      have h79 : ‖exp (-((α:ℂ)*I))‖=1:=by
-       rw [show -((α:ℂ)*I)=((-α:ℝ):ℂ)*I by push_cast; ring,
-         Complex.norm_exp_ofReal_mul_I]
+       rw [show -((α:ℂ)*I)=((-α:ℝ):ℂ)*I by push_cast; ring, 𝒢]
      rw [norm_mul,h79,mul_one] at hre
      change (u*exp (-((α:ℂ)*I))).re=s at huL
      rw [huL] at hre; linarith
@@ -5325,19 +5279,19 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        (Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ).indicator (fun q=>D34 (K_m m) q.1 q.2) (α,s):=by
    intro α s hα hs
    have hmem : (α,s)∈Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ:=⟨hα,hs.1⟩
-   have e : ∀ m:Fin (2*n),(Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ).indicator (fun q:ℝ × ℝ=>D34 (K_m m) q.1 q.2) (α,s)=D34 (K_m m) α s:=fun m=>Set.indicator_of_mem hmem _
-   rw [show h33 (α,s)=D34 Γ_Λ α s from Set.indicator_of_mem hmem _]
+   have e : ∀ m:Fin (2*n),(Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ).indicator (fun q:ℝ × ℝ=>D34 (K_m m) q.1 q.2) (α,s)=D34 (K_m m) α s:=fun m=>𝒤 hmem _
+   rw [show h33 (α,s)=D34 Γ_Λ α s from 𝒤 hmem _]
    simp_rw [e]
    have h82 : (Γ_Λ∩D33 α s).encard≤∑ m:Fin (2*n),(K_m m∩D33 α s).encard :=
-     (Set.encard_mono (h76 α s hs)).trans (by
+     (𝓜 (h76 α s hs)).trans (by
        simpa using Finset.set_encard_biUnion_le (univ:Finset (Fin (2*n)))
          fun m=>K_m m∩D33 α s)
    rename_bvar z→z
    have h83 : ∀ (S:Finset (Fin (2*n))) (f:Fin (2*n)→ℕ∞),
        (∑ x∈S,f x).toENNReal=∑ x∈S,(f x).toENNReal:=fun S f=>by
-     induction S using Finset.induction_on with
+     induction S using ċ with
      | empty=>simp [ENat.toENNReal_zero]
-     | @insert x S hx ih=>rw [Finset.sum_insert hx,Finset.sum_insert hx,ENat.toENNReal_add,ih]
+     | @insert x S hx ih=>rw [𝓹 hx,𝓹 hx,ENat.toENNReal_add,ih]
    dsimp [D34]
    rw [← h83 univ fun m=>(K_m m∩D33 α s).encard]
    exact ENat.toENNReal_mono h82
@@ -5379,7 +5333,7 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      have h90 : ∫⁻ s in h29,
          (Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ).indicator (fun q=>D34 (K_m m) q.1 q.2) (α,s) =
          ∫⁻ s in h29,D34 (K_m m) α s :=
-       setLIntegral_congr_fun h32 (fun s hs=>Set.indicator_of_mem (show (α,s)∈Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ from ⟨hα,hs.1⟩) (fun q:ℝ × ℝ=>D34 (K_m m) q.1 q.2))
+       setLIntegral_congr_fun h32 (fun s hs=>𝒤 (show (α,s)∈Icc (0:ℝ) π ×ˢ Icc (-Λ) Λ from ⟨hα,hs.1⟩) (fun q:ℝ × ℝ=>D34 (K_m m) q.1 q.2))
      rw [h90]
      rename_bvar z→z
      let ζm:=exp ((D74 n m:ℂ)*I)
@@ -5390,29 +5344,29 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      let γ':ℝ→ℂ:=fun r=>ζm*((1:ℂ)+(y' r:ℂ)*I)
      rename_bvar z→z
      have hγ_deriv : ∀ r∈Icc R₁ Λ,HasDerivAt (γ_tail m) (γ' r) r:=fun r hr =>
-       (Complex.ofRealCLM.hasDerivAt.add ((h91 r hr).2.1.ofReal_comp.mul_const I)).const_mul ζm
+       (𝓌.hasDerivAt.add ((h91 r hr).2.1.ofReal_comp.mul_const I)).const_mul ζm
      have hγ_cont' : ContinuousOn γ' (Icc R₁ Λ):=fun r hr=>by
        have h92 : ContinuousWithinAt (fun t=>Q.derivative.eval (γ_tail m t)*ζm) (Icc R₁ Λ) r :=
          (Q.derivative.continuous.continuousAt.comp_continuousWithinAt (h74 m r hr)).mul continuousWithinAt_const
        have hc_y' : ContinuousWithinAt y' (Icc R₁ Λ) r :=
-         (Complex.continuous_re.continuousAt.comp_continuousWithinAt h92).div
+         (𝓘.continuousAt.comp_continuousWithinAt h92).div
            (Complex.continuous_im.continuousAt.comp_continuousWithinAt h92) (h91 r hr).1
        exact continuousWithinAt_const.mul (continuousWithinAt_const.add
-         ((Complex.continuous_ofReal.continuousAt.comp_continuousWithinAt hc_y').mul continuousWithinAt_const))
+         ((𝓩.continuousAt.comp_continuousWithinAt hc_y').mul continuousWithinAt_const))
      have h94 : ∀ r∈Icc R₁ Λ,
          (γ' r*exp (-((α:ℂ)*I))).re=c_m-y' r*h89:=fun r _=>by
        have h95 : γ' r*exp (-((α:ℂ)*I)) =
            exp ((θm:ℂ)*I)*((1:ℂ)+(y' r:ℂ)*I):=by
-         dsimp [γ',ζm,θm]; rw [mul_right_comm,← Complex.exp_add]; congr 2; push_cast; ring
-       rw [h95,Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin]; simp [-Complex.ofReal_cos,-Complex.ofReal_sin,Complex.mul_re,c_m,h89] <;> ring
+         dsimp [γ',ζm,θm]; rw [mul_right_comm,← 𝓀]; congr 2; push_cast; ring
+       rw [h95,𝒹,← 𝒰,← 𝒯]; simp [-𝒰,-𝒯,𝓴,c_m,h89] <;> ring
      by_cases h47 : α∈E_bad_m
-     · rw [Set.indicator_of_mem h47]
+     · rw [𝒤 h47]
        have h96 : ∀ᵐ s ∂(volume.restrict (Icc (-Λ) Λ)),(K_m m∩D33 α s).Finite:=ae_of_all _ fun s=>by
          have hlc : D34 Γ_Q α s≤(n:ℝ≥0∞):=D59 (by omega) hQm hQd hcos_ne
          have h97 : (Γ_Q∩D33 α s).encard < ⊤:=by
            by_contra htop; rw [not_lt,top_le_iff] at htop; dsimp [D34] at hlc
-           rw [htop,ENat.toENNReal_top,top_le_iff] at hlc; exact ENNReal.natCast_ne_top n hlc
-         exact Set.encard_lt_top_iff.mp ((Set.encard_mono (Set.inter_subset_inter_left _ (hKm_sub_Γ m))).trans_lt h97)
+           rw [htop,ENat.toENNReal_top,top_le_iff] at hlc; exact 𝕎 n hlc
+         exact ď.mp ((𝓜 (𝓥 _ (hKm_sub_Γ m))).trans_lt h97)
        have h98:=D77 (by linarith : R₁≤Λ) hΛ_pos.le hα hγ_deriv hγ_cont' h96
        have h99 : ∫ r in R₁..Λ,|(γ' r*exp (-((α:ℂ)*I))).re| ≤
            max 0 (Λ * |c_m| - h19)+(h19+C_d/R₁):=by
@@ -5420,11 +5374,11 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
              |c_m|+C_d*r^(-2:ℤ):=fun r hr=>by
            rw [h94 r hr]
            have h101 : |y' r*h89|≤C_d/r^2:=by
-             rw [abs_mul]; exact (mul_le_mul (h91 r hr).2.2 (Real.abs_sin_le_one _) (abs_nonneg _) (by positivity)).trans (by rw [mul_one])
+             rw [abs_mul]; exact (mul_le_mul (h91 r hr).2.2 (𝔵 _) (abs_nonneg _) (by positivity)).trans (by rw [mul_one])
            have h102 : C_d/r^2=C_d*r^(-2:ℤ):=by rw [zpow_neg,div_eq_mul_inv]; norm_num
            linarith [abs_sub c_m (y' r*h89)]
          have hi1 : IntervalIntegrable (fun r=>|(γ' r*exp (-((α:ℂ)*I))).re|) volume R₁ Λ :=
-           (Complex.continuous_re.comp_continuousOn (hγ_cont'.mul continuousOn_const)).abs.intervalIntegrable_of_Icc (by linarith)
+           (𝓘.comp_continuousOn (hγ_cont'.mul continuousOn_const)).abs.intervalIntegrable_of_Icc (by linarith)
          have hzp_int : IntervalIntegrable (fun r:ℝ=>r^(-2:ℤ)) volume R₁ Λ :=
            intervalIntegral.intervalIntegrable_zpow (Or.inr fun hx=>by
              rw [uIcc_of_le (by linarith)] at hx; linarith [hx.1])
@@ -5449,21 +5403,19 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        calc ∫⁻ s in h29,D34 (K_m m) α s
            ≤ ∫⁻ s in Icc (-Λ) Λ,D34 (K_m m) α s:=lintegral_mono_set Set.diff_subset
          _≤ofReal (∫ r in R₁..Λ,|(γ' r*exp (-((α:ℂ)*I))).re|):=h98
-         _≤ofReal ((max 0 (Λ * |c_m| - h19)+C_y/R₁)+(h19+C_d/R₁)) :=
-             ENNReal.ofReal_le_ofReal (by linarith [show 0≤C_y/R₁ by positivity])
-         _=ofReal (max 0 (Λ * |c_m| - h19)+C_y/R₁)+ofReal (h19+C_d/R₁) :=
-             ENNReal.ofReal_add (by positivity) (by positivity)
-     · rw [Set.indicator_of_notMem h47,add_zero]
+         _≤ofReal ((max 0 (Λ * |c_m| - h19)+C_y/R₁)+(h19+C_d/R₁)) := 𝒥 (by linarith [show 0≤C_y/R₁ by positivity])
+         _=ofReal (max 0 (Λ * |c_m| - h19)+C_y/R₁)+ofReal (h19+C_d/R₁) := 𝒼 (by positivity) (by positivity)
+     · rw [𝒷 h47,add_zero]
        have h107 : ε_m < |c_m|:=not_le.mp fun h=>h47 ⟨hα,h⟩
        let s_m:ℝ→ℝ:=fun r=>(γ_tail m r*exp (-((α:ℂ)*I))).re
        have h108 : ∀ r∈Icc R₁ Λ,HasDerivAt s_m (c_m-y' r*h89) r:=fun r hr =>
-         (Complex.reCLM.hasFDerivAt.comp_hasDerivAt r ((hγ_deriv r hr).mul_const _)).congr_deriv
+         (𝖍.hasFDerivAt.comp_hasDerivAt r ((hγ_deriv r hr).mul_const _)).congr_deriv
            (by simpa [Complex.reCLM_apply] using h94 r hr)
        have h109 : ∀ r∈Icc R₁ Λ,0 < (c_m-y' r*h89)*c_m:=fun r hr=>by
          have h110 : |y' r*h89|≤C_d/R₁^2:=by
            rw [abs_mul]
            calc |y' r| * |h89|≤(C_d/r^2)*1 :=
-               mul_le_mul (h91 r hr).2.2 (Real.abs_sin_le_one _) (abs_nonneg _) (by positivity)
+               mul_le_mul (h91 r hr).2.2 (𝔵 _) (abs_nonneg _) (by positivity)
              _≤C_d/R₁^2:=by rw [mul_one]; gcongr; linarith [hr.1]
          have h111 : C_d/R₁^2 < |c_m| / 2:=by dsimp [ε_m] at h107; rw [mul_div_assoc] at h107; linarith
          have hprod_le : |y' r*h89*c_m| < |c_m| ^ 2/2:=by
@@ -5486,16 +5438,16 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
          dsimp [D34]; rw [D37]
          have h116 : {t:ℝ | ((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I)∈K_m m}.Subsingleton:=by
            rintro t₁ ⟨r₁,hr1,hr1_eq⟩ t₂ ⟨r₂,hr2,hr2_eq⟩
-           have hs1 : s_m r₁=s:=by dsimp [s_m]; rw [hr1_eq,mul_assoc,← Complex.exp_add,add_neg_cancel,Complex.exp_zero,mul_one]; simp
-           have hs2 : s_m r₂=s:=by dsimp [s_m]; rw [hr2_eq,mul_assoc,← Complex.exp_add,add_neg_cancel,Complex.exp_zero,mul_one]; simp
+           have hs1 : s_m r₁=s:=by dsimp [s_m]; rw [hr1_eq,mul_assoc,← 𝓀,add_neg_cancel,𝓽,mul_one]; simp
+           have hs2 : s_m r₂=s:=by dsimp [s_m]; rw [hr2_eq,mul_assoc,← 𝓀,add_neg_cancel,𝓽,mul_one]; simp
            rw [h113 hr1 hr2 (hs1.trans hs2.symm),hr2_eq] at hr1_eq
            exact D36 α s hr1_eq.symm
-         exact (ENat.toENNReal_mono (Set.encard_le_one_iff_subsingleton.mpr h116)).trans (by simp)
+         exact (ENat.toENNReal_mono (𝕪.mpr h116)).trans (by simp)
        have h117 : ∀ r∈Icc R₁ Λ,s_m r=r*c_m-y_tail m r*h89:=fun r _=>by
          dsimp [s_m,γ_tail]
-         rw [mul_right_comm,← Complex.exp_add,show ((D74 n m:ℂ)*I+-((α:ℂ)*I)) =
-           ((θm:ℂ)*I) by dsimp [θm]; push_cast; ring,Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin]
-         simp [-Complex.ofReal_cos,-Complex.ofReal_sin,Complex.mul_re,c_m,h89] <;> ring
+         rw [mul_right_comm,← 𝓀,show ((D74 n m:ℂ)*I+-((α:ℂ)*I)) =
+           ((θm:ℂ)*I) by dsimp [θm]; push_cast; ring,𝒹,← 𝒰,← 𝒯]
+         simp [-𝒰,-𝒯,𝓴,c_m,h89] <;> ring
        have h118 : ∀ r∈Icc R₁ Λ,|y_tail m r|≤C_y/R₁∧|y_tail m r|≤1/4:=fun r hr=>by
          have hp:=(h155 m r (by linarith [hr.1])).1
          have h1 : C_y/r≤C_y/R₁:=div_le_div_of_nonneg_left hCy_pos.le (by linarith) hr.1
@@ -5510,11 +5462,11 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
          have hsm_bd : |s|≤M_s:=by
            rw [← hsr,h117 r hr]
            have h1 : |r*c_m|≤Λ * |c_m|:=by rw [abs_mul,abs_of_nonneg (by linarith [hr.1])]; exact mul_le_mul_of_nonneg_right hr.2 (abs_nonneg _)
-           have h2 : |y_tail m r*h89|≤C_y/R₁:=by rw [abs_mul]; exact (mul_le_mul (h118 r hr).1 (Real.abs_sin_le_one _) (abs_nonneg _) (by positivity)).trans (by rw [mul_one])
+           have h2 : |y_tail m r*h89|≤C_y/R₁:=by rw [abs_mul]; exact (mul_le_mul (h118 r hr).1 (𝔵 _) (abs_nonneg _) (by positivity)).trans (by rw [mul_one])
            linarith [abs_sub (r*c_m) (y_tail m r*h89)]
          have h120 : 0 < s*c_m:=by
            have h1 : s=r*c_m-y_tail m r*h89:=by rw [← hsr,h117 r hr]
-           have h121 : |y_tail m r*h89|≤1/4:=by rw [abs_mul]; exact (mul_le_mul (h118 r hr).2 (Real.abs_sin_le_one _) (abs_nonneg _) (by norm_num)).trans (by rw [mul_one])
+           have h121 : |y_tail m r*h89|≤1/4:=by rw [abs_mul]; exact (mul_le_mul (h118 r hr).2 (𝔵 _) (abs_nonneg _) (by norm_num)).trans (by rw [mul_one])
            have h122 : 0 < s*(r*c_m):=by
              rw [show s*(r*c_m)=s^2+s*(y_tail m r*h89) by rw [h1]; ring]
              have : |s*(y_tail m r*h89)|≤(1/4) * |s|:=by rw [abs_mul]; exact (mul_le_mul_of_nonneg_left h121 (abs_nonneg s)).trans_eq (mul_comm _ _)
@@ -5534,10 +5486,10 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        rename_bvar z→z
        have h125 : ∀ s∈h29,D34 (K_m m) α s≤hit_S.indicator (fun _=>(1:ℝ≥0∞)) s:=fun s hs=>by
          by_cases hhit : s∈hit_S
-         · rw [Set.indicator_of_mem hhit]; exact h115 s
-         · rw [Set.indicator_of_notMem hhit]
+         · rw [𝒤 hhit]; exact h115 s
+         · rw [𝒷 hhit]
            have hemp : K_m m∩D33 α s=∅:=by
-             rw [Set.eq_empty_iff_forall_notMem]; rintro z ⟨⟨r,hr,rfl⟩,hzL⟩
+             rw [𝕼]; rintro z ⟨⟨r,hr,rfl⟩,hzL⟩
              exact hhit ⟨hs,r,hr,hzL⟩
            simp [D34,hemp]
        have h128 : volume I_hit≤
@@ -5549,8 +5501,8 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
                (show Λ * |c_m|+C_y/R₁≤_ by linarith [le_max_right 0 (Λ * |c_m| - h19)])
            linarith
          dsimp [I_hit]; split_ifs
-         · rw [Real.volume_Icc]; exact ENNReal.ofReal_le_ofReal h129
-         · rw [Real.volume_Icc,show -h19 - -max h19 M_s=max h19 M_s-h19 by ring]; exact ENNReal.ofReal_le_ofReal h129
+         · rw [𝓐]; exact 𝒥 h129
+         · rw [𝓐,show -h19 - -max h19 M_s=max h19 M_s-h19 by ring]; exact 𝒥 h129
        calc ∫⁻ s in h29,D34 (K_m m) α s
            ≤ ∫⁻ s in h29,hit_S.indicator (fun _=>(1:ℝ≥0∞)) s:=setLIntegral_mono' h32 h125
          _≤∫⁻ s,hit_S.indicator (fun _=>(1:ℝ≥0∞)) s:=setLIntegral_le_lintegral _ _
@@ -5560,7 +5512,7 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
              refine le_trans (le_of_eq ?_) h128
              dsimp [I_hit]; split_ifs <;>
                rw [lintegral_indicator measurableSet_Icc,lintegral_const,
-                 Measure.restrict_apply MeasurableSet.univ,Set.univ_inter,one_mul]
+                 Measure.restrict_apply MeasurableSet.univ,𝓮,one_mul]
    rename_bvar z→z
    have h130:=lintegral_mono_ae h88
    rw [lintegral_add_right _ (Measurable.indicator measurable_const h86)] at h130
@@ -5568,19 +5520,19 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        (∫⁻ α in Icc (0:ℝ) π,ofReal (max 0 (Λ * |cos (D74 n m-α)| - h19)))+ofReal (π*(C_y/R₁)):=by
      have h132 : (fun α:ℝ=>ofReal (max 0 (Λ * |cos (D74 n m-α)| - h19)+C_y/R₁)) =
          fun α=>ofReal (max 0 (Λ * |cos (D74 n m-α)| - h19))+ofReal (C_y/R₁):=by
-       ext α; exact ENNReal.ofReal_add (le_max_left _ _) (by positivity)
+       ext α; exact 𝒼 (le_max_left _ _) (by positivity)
      rw [h132,lintegral_add_right _ measurable_const,lintegral_const,
-       Measure.restrict_apply MeasurableSet.univ,Set.univ_inter,Real.volume_Icc,sub_zero,
-       ← ENNReal.ofReal_mul (by positivity),mul_comm (C_y/R₁) π]
+       Measure.restrict_apply MeasurableSet.univ,𝓮,𝓐,sub_zero,
+       ← 𝒸 (by positivity),mul_comm (C_y/R₁) π]
    have h133 : ∫⁻ α in Icc (0:ℝ) π,E_bad_m.indicator (fun _=>ofReal (h19+C_d/R₁)) α ≤
        ofReal (16*π*C_d*(1+C_d)/h19):=by
-     rw [lintegral_indicator h86,lintegral_const,Measure.restrict_apply MeasurableSet.univ,Set.univ_inter]
+     rw [lintegral_indicator h86,lintegral_const,Measure.restrict_apply MeasurableSet.univ,𝓮]
      calc ofReal (h19+C_d/R₁)*(volume.restrict (Icc (0:ℝ) π)) E_bad_m
          ≤ ofReal (h19+C_d/R₁)*volume E_bad_m:=by gcongr; exact Measure.restrict_le_self
        _≤ofReal (h19+C_d/R₁)*ofReal (2*π*ε_m):=by gcongr
-       _=ofReal ((h19+C_d/R₁)*(2*π*ε_m)):=(ENNReal.ofReal_mul (by positivity)).symm
+       _=ofReal ((h19+C_d/R₁)*(2*π*ε_m)):=(𝒸 (by positivity)).symm
        _≤ofReal (16*π*C_d*(1+C_d)/h19):=by
-           refine ENNReal.ofReal_le_ofReal ?_
+           refine 𝒥 ?_
            have hR1 : h19/2≤R₁:=h26
            have h135 : h19^2/4≤R₁^2:=by nlinarith
            have hRc : h19+C_d/R₁≤h19*(1+C_d):=by
@@ -5596,8 +5548,8 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
              _=16*π*C_d*(1+C_d)/h19:=by rw [sq]; field_simp [show h19≠0 by linarith]
    have h137 : ofReal (π*(C_y/R₁))+ofReal (16*π*C_d*(1+C_d)/h19) ≤
        ofReal (16*π*(C_y+1+4*C_d*(1+C_d))/h19):=by
-     rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
-     refine ENNReal.ofReal_le_ofReal ?_
+     rw [← 𝒼 (by positivity) (by positivity)]
+     refine 𝒥 ?_
      have hR1 : h19/2≤R₁:=h26
      have h1 : π*(C_y/R₁)≤2*π*C_y/h19:=by
        calc π*(C_y/R₁)≤π*(C_y/(h19/2)):=by gcongr
@@ -5605,7 +5557,7 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      have h2 : 2*π*C_y/h19+16*π*C_d*(1+C_d)/h19 ≤
          16*π*(C_y+1+4*C_d*(1+C_d))/h19:=by
        rw [← add_div,div_le_div_iff_of_pos_right (by linarith)]
-       nlinarith [Real.pi_pos,show 0≤C_y by positivity,show 0≤C_d*(1+C_d) by positivity]
+       nlinarith [𝒝,show 0≤C_y by positivity,show 0≤C_d*(1+C_d) by positivity]
      linarith
    calc _≤_:=h130
      _=_:=by rw [h131]
@@ -5616,17 +5568,16 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    calc ∫⁻ α in Icc (0:ℝ) π,∫⁻ s in h29,h33 (α,s)
        ≤ ∑ m:Fin (2*n),((∫⁻ α in Icc (0:ℝ) π,ofReal (max 0 (Λ * |cos (D74 n m-α)| - h19))) +
            ofReal (16*π*(C_y+1+4*C_d*(1+C_d))/h19)) :=
-         hI_out_split.trans (Finset.sum_le_sum fun m _=>h85 m)
+         hI_out_split.trans (𝒪 fun m _=>h85 m)
      _=(∑ m:Fin (2*n),∫⁻ α in Icc (0:ℝ) π,ofReal (max 0 (Λ * |cos (D74 n m-α)| - h19))) +
-           ∑ _m:Fin (2*n),ofReal (16*π*(C_y+1+4*C_d*(1+C_d))/h19) :=
-         Finset.sum_add_distrib
+           ∑ _m:Fin (2*n),ofReal (16*π*(C_y+1+4*C_d*(1+C_d))/h19) := 𝓊
      _≤(∑ m:Fin (2*n),∫⁻ α in Icc (0:ℝ) π,ofReal (max 0 (Λ * |cos (D74 n m-α)| - h19))) +
            ofReal (h17/4):=by
          gcongr
-         rw [Finset.sum_const,Finset.card_fin,nsmul_eq_mul,
-           show ((2*n:ℕ):ℝ≥0∞)=ofReal ((2*n:ℕ):ℝ) from (ENNReal.ofReal_natCast _).symm,
-           ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
-         refine ENNReal.ofReal_le_ofReal ?_
+         rw [𝓑,𝔔,nsmul_eq_mul,
+           show ((2*n:ℕ):ℝ≥0∞)=ofReal ((2*n:ℕ):ℝ) from (𝓲 _).symm,
+           ← 𝒸 (𝒣 _)]
+         refine 𝒥 ?_
          push_cast
          have h139 : 128*(n:ℝ)*π*(C_y+1+4*C_d*(1+C_d))/h17≤h19:=by
            linarith
@@ -5641,11 +5592,11 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
    let e:Fin n ⊕ Fin n ≃ Fin (2*n) :=
      { toFun:=Sum.elim (fun k=>⟨k.1,by omega⟩) (fun k=>⟨k.1+n,by omega⟩),
        invFun:=fun m=>if h : m.1 < n then Sum.inl ⟨m.1,h⟩ else Sum.inr ⟨m.1-n,by omega⟩,
-       left_inv:=fun s=>by cases s with | inl k=>simp [k.2] | inr k=>simp [Nat.not_lt.mpr (Nat.le_add_left n k.1)],
+       left_inv:=fun s=>by cases s with | inl k=>simp [k.2] | inr k=>simp [ľ.mpr (Ĳ n k.1)],
        right_inv:=fun m=>by
          by_cases h : m.1 < n
          · simp [h]
-         · simp [h,Nat.sub_add_cancel (Nat.not_lt.mp h)] }
+         · simp [h,𝓔 (ľ.mp h)] }
    rw [← Equiv.sum_comp e,Fintype.sum_sum_type]
    simp only [e,Equiv.coe_fn_mk,Sum.elim_inl,Sum.elim_inr]
    have h141 : ∀ k:Fin n,
@@ -5653,26 +5604,26 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        ∫⁻ α in Icc (0:ℝ) π,ofReal (max 0 (Λ * |cos (φ_k k-α)| - h19)):=fun k=>by
      congr 1; ext α; rw [h38 k α]
    simp_rw [h141]
-   rw [← Finset.sum_add_distrib]
-   refine Finset.sum_congr rfl fun k _=>?_
+   rw [← 𝓊]
+   refine 𝒞 rfl fun k _=>?_
    have h130 : Measurable (fun α:ℝ=>ofReal (max 0 (Λ * |cos (φ_k k-α)| - h19))) :=
-     ((continuous_const.max ((continuous_const.mul (Real.continuous_cos.comp (continuous_const.sub continuous_id)).abs).sub continuous_const)).measurable).ennreal_ofReal
+     ((continuous_const.max ((continuous_const.mul (𝔁.comp (continuous_const.sub continuous_id)).abs).sub continuous_const)).measurable).ennreal_ofReal
    rw [← lintegral_add_left h130]
    refine setLIntegral_congr_fun measurableSet_Icc (fun α _=>?_)
-   rw [← ENNReal.ofReal_add (le_max_left _ _) (le_max_left _ _)]
+   rw [← 𝒼 (le_max_left _ _) (le_max_left _ _)]
    congr 1; ring
  rename_bvar z→z
  have h142 :
      (∑ k:Fin n,∫⁻ α in Icc (0:ℝ) π,ofReal (2*min h19 (Λ * |cos (φ_k k-α)|))) +
      (∑ m:Fin (2*n),∫⁻ α in Icc (0:ℝ) π,ofReal (max 0 (Λ * |cos (D74 n m-α)| - h19))) =
        ofReal (4*(n:ℝ)*Λ):=by
-   rw [h140,← Finset.sum_add_distrib]
+   rw [h140,← 𝓊]
    have h143 : ∀ k:Fin n,
        (∫⁻ α in Icc (0:ℝ) π,ofReal (2*min h19 (Λ * |cos (φ_k k-α)|))) +
        (∫⁻ α in Icc (0:ℝ) π,ofReal (2*max 0 (Λ * |cos (φ_k k-α)| - h19))) =
          ofReal (4*Λ):=fun k=>by
      have hm1 : Measurable (fun α:ℝ=>ofReal (2*min h19 (Λ * |cos (φ_k k-α)|))) :=
-       ((continuous_const.mul (continuous_const.min (continuous_const.mul (Real.continuous_cos.comp (continuous_const.sub continuous_id)).abs))).measurable).ennreal_ofReal
+       ((continuous_const.mul (continuous_const.min (continuous_const.mul (𝔁.comp (continuous_const.sub continuous_id)).abs))).measurable).ennreal_ofReal
      rw [← lintegral_add_left hm1]
      have h145 : ∀ α:ℝ,
          ofReal (2*min h19 (Λ * |cos (φ_k k-α)|)) +
@@ -5681,11 +5632,11 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
        intro α
        have hre : (exp ((φ_k k:ℂ)*I)*exp (-((α:ℂ)*I))).re =
            cos (φ_k k-α):=by
-         rw [← Complex.exp_add,show (φ_k k:ℂ)*I+-((α:ℂ)*I) =
-           (((φ_k k-α:ℝ):ℂ)*I) by push_cast; ring,Complex.exp_mul_I,← Complex.ofReal_cos,
-           ← Complex.ofReal_sin]
-         simp [-Complex.ofReal_cos,-Complex.ofReal_sin]
-       rw [hre,← ENNReal.ofReal_add (mul_nonneg (by norm_num) (le_min (by linarith) (by positivity)))
+         rw [← 𝓀,show (φ_k k:ℂ)*I+-((α:ℂ)*I) =
+           (((φ_k k-α:ℝ):ℂ)*I) by push_cast; ring,𝒹,← 𝒰,
+           ← 𝒯]
+         simp [-𝒰,-𝒯]
+       rw [hre,← 𝒼 (mul_nonneg (by norm_num) (le_min (by linarith) (by positivity)))
          (mul_nonneg (by norm_num) (le_max_left _ _))]
        congr 1
        rcases le_total h19 (Λ * |cos (φ_k k-α)|) with hle | hge
@@ -5695,16 +5646,15 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
      have hint_c : IntervalIntegrable (fun α:ℝ =>
          2*Λ * |(exp ((φ_k k:ℂ)*I)*exp (-((α:ℂ)*I))).re|) volume (0:ℝ) π :=
        (Continuous.intervalIntegrable (by fun_prop) _ _)
-     rw [← MeasureTheory.restrict_Ioc_eq_restrict_Icc,
+     rw [← 𝔾,
        ← ofReal_integral_eq_lintegral_ofReal hint_c.1 (ae_of_all _ fun _=>by positivity),
-       ← intervalIntegral.integral_of_le Real.pi_pos.le,
+       ← intervalIntegral.integral_of_le 𝒝.le,
        intervalIntegral.integral_const_mul,
-       D40 (exp ((φ_k k:ℂ)*I)),
-       Complex.norm_exp_ofReal_mul_I,mul_one]
+       D40 (exp ((φ_k k:ℂ)*I)), 𝒢,mul_one]
      congr 1; ring
-   simp_rw [h143,Finset.sum_const,Finset.card_fin,nsmul_eq_mul,
-     show (n:ℝ≥0∞)=ofReal (n:ℝ) from (ENNReal.ofReal_natCast n).symm,
-     ← ENNReal.ofReal_mul (Nat.cast_nonneg n)]
+   simp_rw [h143,𝓑,𝔔,nsmul_eq_mul,
+     show (n:ℝ≥0∞)=ofReal (n:ℝ) from (𝓲 n).symm,
+     ← 𝒸 (𝒣 n)]
    congr 1; ring
  have h146 :
      (∫⁻ α in Icc (0:ℝ) π,∫⁻ s in Icc (-Λ) Λ,D34 Γ_Λ α s)+ofReal h17 ≤
@@ -5722,15 +5672,15 @@ private lemma D79 {n:ℕ} (hn : 3≤n) {Q:ℂ[X]}
            (∑ m:Fin (2*n),∫⁻ α in Icc (0:ℝ) π,ofReal (max 0 (Λ * |cos (D74 n m-α)| - h19)))) +
            (ofReal (h17/4)+ofReal (h17/4)):=by ring
      _=ofReal (4*(n:ℝ)*Λ)+ofReal (h17/2):=by
-         rw [h142,← ENNReal.ofReal_add (by positivity) (by positivity)]
+         rw [h142,← 𝒼 (by positivity) (by positivity)]
          congr 2; ring
  have h147 : ofReal h17=ofReal (h17/2)+ofReal (h17/2):=by
-   rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+   rw [← 𝒼 (by positivity) (by positivity)]
    congr 1; ring
  rw [h147,← add_assoc] at h146
- have h148:=(ENNReal.add_le_add_iff_right ENNReal.ofReal_ne_top).mp h146
+ have h148:=(ENNReal.add_le_add_iff_right 𝓵).mp h146
  rw [ENNReal.ofReal_sub _ (half_pos h18).le]
- exact ENNReal.le_sub_of_add_le_right ENNReal.ofReal_ne_top h148
+ exact ENNReal.le_sub_of_add_le_right 𝓵 h148
 private noncomputable def D80 (Q:ℂ[X]) (α s:ℝ):ℝ[X] :=
  ∑ j∈range (Q.natDegree+1),D48 (Q.coeff j) j α s
 private noncomputable def D81 (Q:ℂ[X]) (α s:ℝ):ℝ[X] :=
@@ -5746,50 +5696,50 @@ private lemma D83 (Q:ℂ[X]) (α s t:ℝ) :
  dsimp [D81]
  rw [eval_finsetSum]
  simp_rw [D49]
- rw [← Complex.re_sum]
+ rw [← 𝕺]
  have h0 : ∑ x∈range (Q.natDegree+1),
      (-I * Q.coeff x*(((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I))^x) =
      (-I)*Q.eval (((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I)):=by
-   rw [Polynomial.eval_eq_sum_range,Finset.mul_sum]
-   exact Finset.sum_congr rfl fun j _=>mul_assoc _ _ _
+   rw [𝕨,𝓈]
+   exact 𝒞 rfl fun j _=>mul_assoc _ _ _
  rw [h0]
  simp
 private lemma D84 (Q:ℂ[X]) (α s:ℝ) : (D80 Q α s).natDegree≤Q.natDegree:=by
  refine (natDegree_sum_le _ _).trans ?_
- rw [Finset.fold_max_le]
- refine ⟨Nat.zero_le _,fun j hj=>(D50 _ _ _ _).trans
-   (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))⟩
+ rw [𝔖]
+ refine ⟨𝔭 _,fun j hj=>(D50 _ _ _ _).trans
+   (𝓠.mp (𝒜.mp hj))⟩
 private lemma D85 (Q:ℂ[X]) (α s:ℝ) : (D81 Q α s).natDegree≤Q.natDegree:=by
  refine (natDegree_sum_le _ _).trans ?_
- rw [Finset.fold_max_le]
- refine ⟨Nat.zero_le _,fun j hj=>(D50 _ _ _ _).trans
-   (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))⟩
+ rw [𝔖]
+ refine ⟨𝔭 _,fun j hj=>(D50 _ _ _ _).trans
+   (𝓠.mp (𝒜.mp hj))⟩
 private lemma D86 {Q:ℂ[X]} {n:ℕ} (hQm : Q.Monic) (hQd : Q.natDegree=n)
    (α s:ℝ) : (D80 Q α s).coeff n=cos ((n:ℝ)*(α+π/2)):=by
  dsimp [D80]
- rw [finsetSum_coeff,hQd,Finset.sum_eq_single n]
+ rw [finsetSum_coeff,hQd,𝓏 n]
  · rw [← hQd,hQm.coeff_natDegree,D52,one_mul,hQd,D55]
  · intro j hj hjn
-   have h0 : j < n:=Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)) hjn
-   exact Polynomial.coeff_eq_zero_of_natDegree_lt ((D50 _ _ _ _).trans_lt h0)
- · intro h1; exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self n)) h1
+   have h0 : j < n:=𝕁 (𝓠.mp (𝒜.mp hj)) hjn
+   exact 𝒦 ((D50 _ _ _ _).trans_lt h0)
+ · intro h1; exact absurd (𝒜.mpr (𝓍 n)) h1
 private lemma D87 {Q:ℂ[X]} {n:ℕ} (hQm : Q.Monic) (hQd : Q.natDegree=n)
    (α s:ℝ) : (D81 Q α s).coeff n=sin ((n:ℝ)*(α+π/2)):=by
  dsimp [D81]
- rw [finsetSum_coeff,hQd,Finset.sum_eq_single n]
+ rw [finsetSum_coeff,hQd,𝓏 n]
  · rw [← hQd,hQm.coeff_natDegree,mul_one,D52,hQd]
    have h0 : exp ((α:ℂ)*I)^n*I ^ n =
        exp ((((n:ℝ)*(α+π/2):ℝ):ℂ)*I):=by
      have hI : exp ((π:ℂ)/2*I)=I:=Complex.exp_pi_div_two_mul_I
      have e : ((((n:ℝ)*(α+π/2):ℝ):ℂ)*I)=(n:ℂ)*((α:ℂ)*I+(π:ℂ)/2*I):=by
        push_cast; ring
-     rw [e,Complex.exp_nat_mul,Complex.exp_add,hI,mul_pow]
-   rw [mul_assoc,h0,Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin]
-   simp [-Complex.ofReal_cos,-Complex.ofReal_sin]
+     rw [e,𝒲,𝓀,hI,mul_pow]
+   rw [mul_assoc,h0,𝒹,← 𝒰,← 𝒯]
+   simp [-𝒰,-𝒯]
  · intro j hj hjn
-   have h1 : j < n:=Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)) hjn
-   exact Polynomial.coeff_eq_zero_of_natDegree_lt ((D50 _ _ _ _).trans_lt h1)
- · intro h2; exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self n)) h2
+   have h1 : j < n:=𝕁 (𝓠.mp (𝒜.mp hj)) hjn
+   exact 𝒦 ((D50 _ _ _ _).trans_lt h1)
+ · intro h2; exact absurd (𝒜.mpr (𝓍 n)) h2
 private noncomputable def D88 (Q:ℂ[X]) (c_2 μ α s:ℝ):ℝ[X] :=
  D80 Q α s-C μ-C c_2*((D80 Q α s)^2+(D81 Q α s)^2)
 private lemma D89 (Q:ℂ[X]) (c_2 μ α s t:ℝ) :
@@ -5801,7 +5751,7 @@ private lemma D89 (Q:ℂ[X]) (c_2 μ α s t:ℝ) :
    eval_C,eval_add,eval_pow,eval_pow,
    D82,D83]
  have h0 : ∀ w:ℂ,‖w‖^2=w.re^2+w.im^2:=fun w=>by
-   rw [Complex.sq_norm,Complex.normSq_apply,sq,sq]
+   rw [𝔆,𝓷,sq,sq]
  rw [h0]
 private lemma D90 {Q:ℂ[X]} {n:ℕ} (hn : 1≤n)
    (hQm : Q.Monic) (hQd : Q.natDegree=n) {c_2:ℝ} (hc2 : c_2≠0) (μ α s:ℝ) :
@@ -5809,36 +5759,35 @@ private lemma D90 {Q:ℂ[X]} {n:ℕ} (hn : 1≤n)
  have h1 : (D80 Q α s).natDegree≤n:=hQd ▸ D84 Q α s
  have h2 : (D81 Q α s).natDegree≤n:=hQd ▸ D85 Q α s
  have h3 : ((D80 Q α s)^2).natDegree≤2*n :=
-   (Polynomial.natDegree_pow_le).trans (by omega)
+   (𝕫).trans (by omega)
  have h4 : ((D81 Q α s)^2).natDegree≤2*n :=
-   (Polynomial.natDegree_pow_le).trans (by omega)
+   (𝕫).trans (by omega)
  rename_bvar z→z
  have h5 : ((D80 Q α s)^2+(D81 Q α s)^2).natDegree≤2*n :=
    (natDegree_add_le _ _).trans (max_le h3 h4)
  have hdeg_lin : (D80 Q α s-C μ).natDegree < 2*n :=
-   (Polynomial.natDegree_sub_le _ _).trans_lt (max_lt (by omega) (by simp; omega))
+   (𝔧 _ _).trans_lt (max_lt (by omega) (by simp; omega))
  have h6 : (D88 Q c_2 μ α s).natDegree≤2*n:=by
    dsimp [D88]
-   exact (Polynomial.natDegree_sub_le _ _).trans (max_le hdeg_lin.le
-     ((Polynomial.natDegree_C_mul_le _ _).trans h5))
+   exact (𝔧 _ _).trans (max_le hdeg_lin.le
+     ((Ň _ _).trans h5))
  have h7 : ∀ f:ℝ[X],f.natDegree≤n→(f^2).coeff (2*n)=(f.coeff n)^2:=by
    intro f hf
-   rw [sq,coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-   rw [Finset.sum_eq_single n]
+   rw [sq,coeff_mul,𝔲]
+   rw [𝓏 n]
    · simp [sq,show 2*n-n=n by omega]
    · intro k hk hkn
-     have h8 : k≤2*n:=Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+     have h8 : k≤2*n:=𝓠.mp (𝒜.mp hk)
      rcases lt_or_gt_of_ne hkn with hlt | hgt
      · have h9 : n < 2*n-k:=by omega
-       rw [Polynomial.coeff_eq_zero_of_natDegree_lt (hf.trans_lt h9),mul_zero]
-     · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (hf.trans_lt hgt),zero_mul]
-   · intro h10; exact absurd (Finset.mem_range.mpr (by omega)) h10
+       rw [𝒦 (hf.trans_lt h9),mul_zero]
+     · rw [𝒦 (hf.trans_lt hgt),zero_mul]
+   · intro h10; exact absurd (𝒜.mpr (by omega)) h10
  rename_bvar z→z
  have h11 : (D88 Q c_2 μ α s).coeff (2*n)=-c_2:=by
    dsimp [D88]
-   rw [coeff_sub,Polynomial.coeff_eq_zero_of_natDegree_lt hdeg_lin,zero_sub,
-     Polynomial.coeff_C_mul,coeff_add,h7 _ h1,h7 _ h2,
-     D86 hQm hQd α s,D87 hQm hQd α s,Real.cos_sq_add_sin_sq,mul_one]
+   rw [coeff_sub,𝒦 hdeg_lin,zero_sub, 𝓾,coeff_add,h7 _ h1,h7 _ h2,
+     D86 hQm hQd α s,D87 hQm hQd α s,𝕖,mul_one]
  refine ⟨fun h0=>?_,h6⟩
  have hc:=congrArg (fun f:ℝ[X]=>f.coeff (2*n)) h0
  rw [h11,coeff_zero] at hc
@@ -5853,9 +5802,9 @@ private lemma D91 (R δ_n w:ℂ) (R_real δ_n_real:ℝ)
    constructor
    · intro h; rw [h,one_pow]
    · intro h; exact (sq_eq_one_iff.mp h).resolve_right (by linarith [norm_nonneg (-(R_real:ℂ)+(δ_n_real:ℂ)*w)])]
- rw [Complex.sq_norm,Complex.normSq_apply,Complex.sq_norm,Complex.normSq_apply]
- simp only [Complex.add_re,Complex.neg_re,Complex.ofReal_re,Complex.mul_re,Complex.ofReal_im,
-   zero_mul,sub_zero,Complex.add_im,Complex.neg_im,Complex.mul_im,add_zero,neg_zero]
+ rw [𝔆,𝓷,𝔆,𝓷]
+ simp only [𝓒,ĥ,𝓆,𝓴,𝓖,
+   zero_mul,sub_zero,𝔴,Complex.neg_im,𝕙,add_zero,neg_zero]
  have h0 : 2*R_real*δ_n_real≠0:=by positivity
  have h2R' : 2*R_real≠0:=by positivity
  constructor
@@ -5870,38 +5819,35 @@ private lemma D91 (R δ_n w:ℂ) (R_real δ_n_real:ℝ)
 private noncomputable def D92 (c:ℂ) (j:ℕ) (α:ℝ) : (ℝ[X])[X] :=
  ∑ m∈range (j+1),
    C (C ((c*exp ((α:ℂ)*I)^j*I ^ m *
-     ((Nat.choose j m:ℕ):ℂ)).re)*X^(j-m))*X^m
+     ((𝓓 j m:ℕ):ℂ)).re)*X^(j-m))*X^m
 private noncomputable def D93 (Q:ℂ[X]) (μ α:ℝ) : (ℝ[X])[X] :=
  (∑ j∈range (Q.natDegree+1),D92 (Q.coeff j) j α) -
    C (C μ)
 private lemma D94 (c:ℂ) (j:ℕ) (α s:ℝ) :
-   (D92 c j α).map (Polynomial.evalRingHom s)=D48 c j α s:=by
+   (D92 c j α).map (𝖄 s)=D48 c j α s:=by
  dsimp [D92,D48]
- rw [Polynomial.map_sum]
- refine Finset.sum_congr rfl fun m _=>?_
- rw [Polynomial.map_mul,Polynomial.map_C,Polynomial.map_pow,Polynomial.map_X,
-   Polynomial.coe_evalRingHom,eval_mul,eval_C,eval_pow,
+ rw [𝖖]
+ refine 𝒞 rfl fun m _=>?_
+ rw [Polynomial.map_mul,Ā,ŉ,Polynomial.map_X, 𝔫,eval_mul,eval_C,eval_pow,
    eval_X]
  congr 2
- have h0 : ∀ (z:ℂ) (r:ℝ),(z*(r:ℂ)).re=z.re*r:=fun z r=>by simp [Complex.mul_re]
- rw [← Complex.ofReal_pow,← h0]
+ have h0 : ∀ (z:ℂ) (r:ℝ),(z*(r:ℂ)).re=z.re*r:=fun z r=>by simp [𝓴]
+ rw [← 𝓚,← h0]
  congr 1; ring
 private lemma D95 (Q:ℂ[X]) (μ α s:ℝ) :
-   (D93 Q μ α).map (Polynomial.evalRingHom s)=D53 Q μ α s:=by
+   (D93 Q μ α).map (𝖄 s)=D53 Q μ α s:=by
  dsimp [D93,D53]
- rw [Polynomial.map_sub,Polynomial.map_sum,Polynomial.map_C,Polynomial.coe_evalRingHom,eval_C]
+ rw [ň,𝖖,Ā,𝔫,eval_C]
  congr 1
- exact Finset.sum_congr rfl fun j _=>D94 (Q.coeff j) j α s
-private noncomputable def D96 (Q:ℂ[X]) (μ α:ℝ):ℝ[X] :=
- Polynomial.resultant (D93 Q μ α) (D93 Q μ α).derivative
+ exact 𝒞 rfl fun j _=>D94 (Q.coeff j) j α s
+private noncomputable def D96 (Q:ℂ[X]) (μ α:ℝ):ℝ[X] := 𝓫 (D93 Q μ α) (D93 Q μ α).derivative
    Q.natDegree (Q.natDegree-1)
 private lemma D97 (Q:ℂ[X]) (μ α s:ℝ) :
-   (D96 Q μ α).eval s =
-     Polynomial.resultant (D53 Q μ α s) (D53 Q μ α s).derivative
+   (D96 Q μ α).eval s = 𝓫 (D53 Q μ α s) (D53 Q μ α s).derivative
        Q.natDegree (Q.natDegree-1):=by
  dsimp [D96]
- rw [← Polynomial.coe_evalRingHom s,← Polynomial.resultant_map_map,
-   D95,← Polynomial.derivative_map,D95]
+ rw [← 𝔫 s,← 𝕧,
+   D95,← 𝔱,D95]
 private lemma D98 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n)
    (hQm : Q.Monic) (hQd : Q.natDegree=n) (μ α:ℝ)
    (hcos : cos ((n:ℝ)*(α+π/2))≠0) :
@@ -5913,43 +5859,42 @@ private lemma D98 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n)
  let θ_k:Fin n→ℝ:=fun k=>h0 k-α
  rename_bvar z→z
  have h3 : cos ((n:ℝ)*(α-π/2))≠0:=by
-   rw [show (n:ℝ)*(α-π/2)=(n:ℝ)*(α+π/2)+((-n:ℤ):ℝ)*π by push_cast; ring,
-     Real.cos_add_int_mul_pi]
+   rw [show (n:ℝ)*(α-π/2)=(n:ℝ)*(α+π/2)+((-n:ℤ):ℝ)*π by push_cast; ring, 𝔄]
    exact mul_ne_zero (zpow_ne_zero _ (by norm_num)) hcos
  have hθ_mem : ∀ k:Fin n,θ_k k∈Ioo (-π/2) (π/2):=fun k=>by
    have hn0 : (0:ℝ) < n:=by exact_mod_cast (by omega : 0 < n)
    have h4:=Int.le_ceil ((n:ℝ)*(α-π/2)/π-1/2)
    have h5:=Int.ceil_lt_add_one ((n:ℝ)*(α-π/2)/π-1/2)
-   have h6 : (0:ℝ)≤(k.1:ℝ):=Nat.cast_nonneg _
+   have h6 : (0:ℝ)≤(k.1:ℝ):=𝒣 _
    rename_bvar z→z
    have h7 : (k.1:ℝ)≤(n:ℝ)-1:=by have : (k.1:ℝ)+1≤n:=(by exact_mod_cast k.isLt); linarith
    have h8 : α-π/2≤h0 k:=by
      dsimp [h0]; push_cast
-     have h2:=mul_le_mul_of_nonneg_right h4 Real.pi_pos.le
-     rw [sub_mul,div_mul_cancel₀ _ Real.pi_pos.ne'] at h2
-     have : 0≤(k.1:ℝ)*π:=mul_nonneg h6 Real.pi_pos.le
+     have h2:=mul_le_mul_of_nonneg_right h4 𝒝.le
+     rw [sub_mul,div_mul_cancel₀ _ 𝒝.ne'] at h2
+     have : 0≤(k.1:ℝ)*π:=mul_nonneg h6 𝒝.le
      exact (le_div_iff₀ (by positivity : (0:ℝ) < 2*n)).mpr (by linarith)
    have h9 : α-π/2≠h0 k:=fun heq=>by
      apply h3; rw [heq]
      rw [show (n:ℝ)*h0 k=(2*((m₀+(k.1:ℤ):ℤ):ℝ)+1)*π/2 by dsimp [h0]; field_simp [hn0.ne']]
-     exact Real.cos_eq_zero_iff.mpr ⟨m₀+(k.1:ℤ),by ring⟩
+     exact 𝔪.mpr ⟨m₀+(k.1:ℤ),by ring⟩
    have h10 : h0 k < α+π/2:=by
      dsimp [h0]; push_cast
-     have h2:=mul_lt_mul_of_pos_right h5 Real.pi_pos
-     rw [add_mul,sub_mul,div_mul_cancel₀ _ Real.pi_pos.ne'] at h2
-     have hkp : (k.1:ℝ)*π≤((n:ℝ)-1)*π:=mul_le_mul_of_nonneg_right h7 Real.pi_pos.le
+     have h2:=mul_lt_mul_of_pos_right h5 𝒝
+     rw [add_mul,sub_mul,div_mul_cancel₀ _ 𝒝.ne'] at h2
+     have hkp : (k.1:ℝ)*π≤((n:ℝ)-1)*π:=mul_le_mul_of_nonneg_right h7 𝒝.le
      rw [div_lt_iff₀ (by positivity : (0:ℝ) < 2*n)]
-     nlinarith [Real.pi_pos]
+     nlinarith [𝒝]
    dsimp [θ_k]; exact ⟨by linarith [lt_of_le_of_ne h8 h9],by linarith⟩
- let h12:ℝ:=(univ:Finset (Fin n)).inf' Finset.univ_nonempty
+ let h12:ℝ:=(univ:Finset (Fin n)).inf' 𝓡
    fun k=>min (θ_k k-(-π/2)) (π/2-θ_k k)
- have h13 : 0 < h12:=(Finset.lt_inf'_iff Finset.univ_nonempty).mpr fun k _ =>
+ have h13 : 0 < h12:=(𝔅 𝓡).mpr fun k _ =>
    lt_min (sub_pos.mpr (hθ_mem k).1) (sub_pos.mpr (hθ_mem k).2)
  rename_bvar z→z
  let δ_θ:ℝ:=min (h12/2) (π/(4*(n:ℝ)))
- have hδθ_pos : 0 < δ_θ:=lt_min (half_pos h13) (div_pos Real.pi_pos (by positivity))
+ have hδθ_pos : 0 < δ_θ:=lt_min (half_pos h13) (div_pos 𝒝 (by positivity))
  have h14 : ∀ k:Fin n,Icc (θ_k k-δ_θ) (θ_k k+δ_θ)⊆Ioo (-π/2) (π/2):=fun k θ hθ=>by
-   have hm:=Finset.inf'_le (fun j:Fin n=>min (θ_k j-(-π/2)) (π/2-θ_k j)) (Finset.mem_univ k)
+   have hm:=𝔜 (fun j:Fin n=>min (θ_k j-(-π/2)) (π/2-θ_k j)) (𝓇 k)
    have hm1 : h12≤θ_k k-(-π/2):=hm.trans (min_le_left _ _)
    have hm2 : h12≤π/2-θ_k k:=hm.trans (min_le_right _ _)
    have hδm : δ_θ≤h12/2:=min_le_left _ _
@@ -5958,43 +5903,42 @@ private lemma D98 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n)
    ((((1:ℂ)+(v:ℂ)*I)*exp ((α:ℂ)*I))^n).re
  rename_bvar z→z
  have h17 : ∀ θ∈Ioo (-π/2) (π/2),
-     p₀ (Real.tan θ)=(cos θ)⁻¹^n*cos ((n:ℝ)*(θ+α)):=by
+     p₀ (𝒶 θ)=(cos θ)⁻¹^n*cos ((n:ℝ)*(θ+α)):=by
    intro θ hθ
-   have hcos_pos : 0 < cos θ:=Real.cos_pos_of_mem_Ioo (hI hθ)
-   have h18 : ((1:ℂ)+(Real.tan θ:ℂ)*I) =
+   have hcos_pos : 0 < cos θ:=𝔃 (hI hθ)
+   have h18 : ((1:ℂ)+(𝒶 θ:ℂ)*I) =
        ((cos θ)⁻¹:ℂ)*exp ((θ:ℂ)*I):=by
      have hc : ((cos θ:ℝ):ℂ)≠0:=Complex.ofReal_ne_zero.mpr hcos_pos.ne'
-     rw [Real.tan_eq_sin_div_cos,Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin,Complex.ofReal_div,mul_add,inv_mul_cancel₀ hc]
+     rw [Real.tan_eq_sin_div_cos,𝒹,← 𝒰,← 𝒯,Complex.ofReal_div,mul_add,inv_mul_cancel₀ hc]
      ring
    dsimp [p₀]
-   rw [h18,mul_assoc,← Complex.exp_add,mul_pow,← Complex.exp_nat_mul]
+   rw [h18,mul_assoc,← 𝓀,mul_pow,← 𝒲]
    have h19 : (n:ℂ)*((θ:ℂ)*I+(α:ℂ)*I) =
        (((n:ℝ)*(θ+α):ℝ):ℂ)*I:=by push_cast; ring
-   rw [h19,Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin,
-     ← Complex.ofReal_inv,← Complex.ofReal_pow,Complex.re_ofReal_mul]
-   simp [-Complex.ofReal_cos,-Complex.ofReal_sin]
+   rw [h19,𝒹,← 𝒰,← 𝒯,
+     ← 𝕢,← 𝓚,𝓪]
+   simp [-𝒰,-𝒯]
  have h20 : ∀ k:Fin n,
-     p₀ (Real.tan (θ_k k-δ_θ))*p₀ (Real.tan (θ_k k+δ_θ)) < 0:=by
+     p₀ (𝒶 (θ_k k-δ_θ))*p₀ (𝒶 (θ_k k+δ_θ)) < 0:=by
    intro k
    have hm1:=h14 k (left_mem_Icc.mpr (by linarith))
    have hm2:=h14 k (right_mem_Icc.mpr (by linarith))
    rw [h17 _ hm1,h17 _ hm2]
-   have h21 : 0 < (cos (θ_k k-δ_θ))⁻¹^n:=pow_pos (inv_pos.mpr (Real.cos_pos_of_mem_Ioo (hI hm1))) n
+   have h21 : 0 < (cos (θ_k k-δ_θ))⁻¹^n:=pow_pos (inv_pos.mpr (𝔃 (hI hm1))) n
    rename_bvar z→z
-   have h22 : 0 < (cos (θ_k k+δ_θ))⁻¹^n:=pow_pos (inv_pos.mpr (Real.cos_pos_of_mem_Ioo (hI hm2))) n
+   have h22 : 0 < (cos (θ_k k+δ_θ))⁻¹^n:=pow_pos (inv_pos.mpr (𝔃 (hI hm2))) n
    have h23 : (n:ℝ)*(θ_k k-δ_θ+α)=(π/2-(n:ℝ)*δ_θ)+((m₀+(k.1:ℤ):ℤ):ℝ)*π:=by
      dsimp [θ_k,h0]; push_cast; have hn0 : (n:ℝ)≠0:=(by positivity); field_simp [hn0] <;> ring
    have h24 : (n:ℝ)*(θ_k k+δ_θ+α)=(π/2+(n:ℝ)*δ_θ)+((m₀+(k.1:ℤ):ℤ):ℝ)*π:=by
      dsimp [θ_k,h0]; push_cast; have hn0 : (n:ℝ)≠0:=(by positivity); field_simp [hn0] <;> ring
-   rw [h23,h24,Real.cos_add_int_mul_pi,Real.cos_add_int_mul_pi,
-     Real.cos_pi_div_two_sub,add_comm (π/2),Real.cos_add_pi_div_two]
+   rw [h23,h24,𝔄,𝔄, 𝕐,add_comm (π/2),𝖝]
    have h25 : 0 < sin ((n:ℝ)*δ_θ):=by
      refine Real.sin_pos_of_pos_of_lt_pi (by positivity) ?_
      have hδ_le : δ_θ≤π/(4*(n:ℝ)):=min_le_right _ _
      have hn_pos : (0:ℝ) < n:=by exact_mod_cast (by omega : 0 < n)
      calc (n:ℝ)*δ_θ≤(n:ℝ)*(π/(4*(n:ℝ))):=mul_le_mul_of_nonneg_left hδ_le hn_pos.le
        _=π/4:=by field_simp [hn_pos.ne']
-       _ < π:=by linarith [Real.pi_pos]
+       _ < π:=by linarith [𝒝]
    rename_bvar z→z
    set sg:ℝ:=(-1:ℝ)^(m₀+(k.1:ℤ))
    have h26 : sg*sg=1:=by
@@ -6007,20 +5951,19 @@ private lemma D98 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n)
    have : 0 < (cos (θ_k k-δ_θ))⁻¹^n*(cos (θ_k k+δ_θ))⁻¹^n *
        (sin ((n:ℝ)*δ_θ)*sin ((n:ℝ)*δ_θ)):=by positivity
    linarith
- let h28:ℝ:=(univ:Finset (Fin n)).sup' Finset.univ_nonempty
-   (fun k=>max |Real.tan (θ_k k-δ_θ)| |Real.tan (θ_k k+δ_θ)|)+1
+ let h28:ℝ:=(univ:Finset (Fin n)).sup' 𝓡
+   (fun k=>max |𝒶 (θ_k k-δ_θ)| |𝒶 (θ_k k+δ_θ)|)+1
  have h29 : 1≤h28:=by
-   have : 0≤(univ:Finset (Fin n)).sup' Finset.univ_nonempty
-       (fun k=>max |Real.tan (θ_k k-δ_θ)| |Real.tan (θ_k k+δ_θ)|) :=
-     Finset.le_sup'_of_le _ (Finset.mem_univ ⟨0,by omega⟩) (le_max_of_le_left (abs_nonneg _))
+   have : 0≤(univ:Finset (Fin n)).sup' 𝓡
+       (fun k=>max |𝒶 (θ_k k-δ_θ)| |𝒶 (θ_k k+δ_θ)|) := 𝕞 _ (𝓇 ⟨0,by omega⟩) (le_max_of_le_left (abs_nonneg _))
    linarith
  rename_bvar z→z
- let h30:ℝ:=(univ:Finset (Fin n)).inf' Finset.univ_nonempty
-   fun k=>min |p₀ (Real.tan (θ_k k-δ_θ))| |p₀ (Real.tan (θ_k k+δ_θ))|
- have h31 : 0 < h30:=(Finset.lt_inf'_iff Finset.univ_nonempty).mpr fun k _=>by
+ let h30:ℝ:=(univ:Finset (Fin n)).inf' 𝓡
+   fun k=>min |p₀ (𝒶 (θ_k k-δ_θ))| |p₀ (𝒶 (θ_k k+δ_θ))|
+ have h31 : 0 < h30:=(𝔅 𝓡).mpr fun k _=>by
    have hs:=h20 k
-   have h1 : p₀ (Real.tan (θ_k k-δ_θ))≠0:=fun h=>by rw [h,zero_mul] at hs; exact lt_irrefl _ hs
-   have h2 : p₀ (Real.tan (θ_k k+δ_θ))≠0:=fun h=>by rw [h,mul_zero] at hs; exact lt_irrefl _ hs
+   have h1 : p₀ (𝒶 (θ_k k-δ_θ))≠0:=fun h=>by rw [h,zero_mul] at hs; exact lt_irrefl _ hs
+   have h2 : p₀ (𝒶 (θ_k k+δ_θ))≠0:=fun h=>by rw [h,mul_zero] at hs; exact lt_irrefl _ hs
    exact lt_min (abs_pos.mpr h1) (abs_pos.mpr h2)
  let C_Q:ℝ:=(∑ j∈range n,‖Q.coeff j‖*(1+h28)^j)+|μ|+1
  let h32:ℝ:=max 1 (2*C_Q/h30)
@@ -6034,23 +5977,22 @@ private lemma D98 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n)
        (h32:ℂ)^n*(((1:ℂ)+(v:ℂ)*I)*exp ((α:ℂ)*I))^n +
        ∑ j∈range n,Q.coeff j*(h32:ℂ)^j *
          (((1:ℂ)+(v:ℂ)*I)*exp ((α:ℂ)*I))^j:=by
-     rw [Polynomial.eval_eq_sum_range' (hQd ▸ Nat.lt_succ_self n),
-       Finset.sum_range_succ,← hQd,hQm.coeff_natDegree,one_mul,hQd,add_comm]
+     rw [𝒭 (hQd ▸ 𝓍 n), 𝒻,← hQd,hQm.coeff_natDegree,one_mul,hQd,add_comm]
      have h35 : (((h32:ℂ)+((h32*v:ℝ):ℂ)*I)*exp ((α:ℂ)*I)) =
          (h32:ℂ)*(((1:ℂ)+(v:ℂ)*I)*exp ((α:ℂ)*I)):=by
        push_cast; ring
      rw [h35,mul_pow]
      congr 1
-     refine Finset.sum_congr rfl fun j _=>?_
+     refine 𝒞 rfl fun j _=>?_
      rw [mul_pow]; ring
    have h36 : (((h32:ℂ)^n*(((1:ℂ)+(v:ℂ)*I) *
        exp ((α:ℂ)*I))^n)).re=h32^n*p₀ v:=by
-     rw [← Complex.ofReal_pow,Complex.re_ofReal_mul]
+     rw [← 𝓚,𝓪]
    have h37 : (Q.eval (((h32:ℂ)+(h32*v:ℝ)*I) *
          exp ((α:ℂ)*I))).re-μ-h32^n*p₀ v =
        (∑ j∈range n,Q.coeff j*(h32:ℂ)^j *
          (((1:ℂ)+(v:ℂ)*I)*exp ((α:ℂ)*I))^j).re-μ:=by
-     rw [h34,Complex.add_re,h36]; ring
+     rw [h34,𝓒,h36]; ring
    rename_bvar z→z
    have hS1 : 1≤h32:=le_max_left _ _
    have hS0 : h32^n≠0:=pow_ne_zero _ (by linarith)
@@ -6063,28 +6005,27 @@ private lemma D98 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n)
          (((1:ℂ)+(v:ℂ)*I)*exp ((α:ℂ)*I))^j).re-μ| ≤
        C_Q*h32^(n-1):=by
      have h1v : ‖((1:ℂ)+(v:ℂ)*I)*exp ((α:ℂ)*I)‖≤1+h28:=by
-       rw [norm_mul,Complex.norm_exp_ofReal_mul_I,mul_one]
+       rw [norm_mul,𝒢,mul_one]
        calc ‖(1:ℂ)+(v:ℂ)*I‖≤‖(1:ℂ)‖+‖(v:ℂ)*I‖:=norm_add_le _ _
-         _=1+|v|:=by simp [Complex.norm_real]
+         _=1+|v|:=by simp [𝒠]
          _≤1+h28:=by linarith
      have h42 : |(∑ j∈range n,Q.coeff j*(h32:ℂ)^j *
            (((1:ℂ)+(v:ℂ)*I)*exp ((α:ℂ)*I))^j).re| ≤
          (∑ j∈range n,‖Q.coeff j‖*(1+h28)^j)*h32^(n-1):=by
-       refine (Complex.abs_re_le_norm _).trans ((norm_sum_le _ _).trans ?_)
+       refine (𝒳 _).trans ((norm_sum_le _ _).trans ?_)
        have h43 : ∀ j∈range n,
            ‖Q.coeff j*(h32:ℂ)^j*(((1:ℂ)+(v:ℂ)*I)*exp ((α:ℂ)*I))^j‖ ≤
              (‖Q.coeff j‖*(1+h28)^j)*h32^(n-1):=by
          intro j hj
-         have h44 : j < n:=Finset.mem_range.mp hj
-         rw [norm_mul,norm_mul,norm_pow,norm_pow,Complex.norm_real,Real.norm_of_nonneg hS_pos.le]
+         have h44 : j < n:=𝒜.mp hj
+         rw [norm_mul,norm_mul,norm_pow,norm_pow,𝒠,𝒱 hS_pos.le]
          have hSp : h32^j≤h32^(n-1):=pow_le_pow_right₀ hS1 (by omega : j≤n-1)
          have hVp : ‖((1:ℂ)+(v:ℂ)*I)*exp ((α:ℂ)*I)‖^j≤(1+h28)^j :=
            pow_le_pow_left₀ (norm_nonneg _) h1v j
          calc ‖Q.coeff j‖*h32^j*_≤‖Q.coeff j‖*h32^(n-1)*(1+h28)^j:=by gcongr
            _=_:=by ring
-       calc ∑ j∈range n,_≤∑ j∈range n,(‖Q.coeff j‖*(1+h28)^j)*h32^(n-1) :=
-             Finset.sum_le_sum h43
-         _=_:=(Finset.sum_mul _ _ _).symm
+       calc ∑ j∈range n,_≤∑ j∈range n,(‖Q.coeff j‖*(1+h28)^j)*h32^(n-1) := 𝒪 h43
+         _=_:=(𝓭 _ _ _).symm
      have hμ_bd : |μ|≤|μ| * h32^(n-1):=le_mul_of_one_le_right (abs_nonneg μ) (one_le_pow₀ hS1)
      calc |_|≤|_|+|μ|:=abs_sub _ _
        _≤(∑ j∈range n,‖Q.coeff j‖*(1+h28)^j)*h32^(n-1)+|μ| * h32^(n-1) :=
@@ -6101,51 +6042,50 @@ private lemma D98 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n)
          have h1:=(div_le_iff₀ h31).mp hS2
          linarith
  let P_s:=D53 Q μ α h32
- have h48 : ∀ k:Fin n,∃ r∈Ioo (h32*Real.tan (θ_k k-δ_θ))
-     (h32*Real.tan (θ_k k+δ_θ)),P_s.IsRoot r:=fun k=>by
-   have hv1 : |Real.tan (θ_k k-δ_θ)|≤h28:=by
-     have:=Finset.le_sup'_of_le (fun j:Fin n=>max |Real.tan (θ_k j-δ_θ)| |Real.tan (θ_k j+δ_θ)|)
-       (Finset.mem_univ k) (le_max_left _ _); dsimp [h28]; linarith
-   have hv2 : |Real.tan (θ_k k+δ_θ)|≤h28:=by
-     have:=Finset.le_sup'_of_le (fun j:Fin n=>max |Real.tan (θ_k j-δ_θ)| |Real.tan (θ_k j+δ_θ)|)
-       (Finset.mem_univ k) (le_max_right _ _); dsimp [h28]; linarith
-   have hm_eps : h30≤ min |p₀ (Real.tan (θ_k k-δ_θ))| |p₀ (Real.tan (θ_k k+δ_θ))| :=
-     Finset.inf'_le (fun j:Fin n=>min |p₀ (Real.tan (θ_k j-δ_θ))| |p₀ (Real.tan (θ_k j+δ_θ))|) (Finset.mem_univ k)
-   have h51 : ∀ θ:ℝ,|Real.tan θ|≤h28→h30≤|p₀ (Real.tan θ)| →
-       0 < (P_s.eval (h32*Real.tan θ)/h32^n)*p₀ (Real.tan θ):=fun θ hv heps_t=>by
-     set a:=p₀ (Real.tan θ); set b:=P_s.eval (h32*Real.tan θ)/h32^n
+ have h48 : ∀ k:Fin n,∃ r∈Ioo (h32*𝒶 (θ_k k-δ_θ))
+     (h32*𝒶 (θ_k k+δ_θ)),P_s.IsRoot r:=fun k=>by
+   have hv1 : |𝒶 (θ_k k-δ_θ)|≤h28:=by
+     have:=𝕞 (fun j:Fin n=>max |𝒶 (θ_k j-δ_θ)| |𝒶 (θ_k j+δ_θ)|)
+       (𝓇 k) (le_max_left _ _); dsimp [h28]; linarith
+   have hv2 : |𝒶 (θ_k k+δ_θ)|≤h28:=by
+     have:=𝕞 (fun j:Fin n=>max |𝒶 (θ_k j-δ_θ)| |𝒶 (θ_k j+δ_θ)|)
+       (𝓇 k) (le_max_right _ _); dsimp [h28]; linarith
+   have hm_eps : h30≤ min |p₀ (𝒶 (θ_k k-δ_θ))| |p₀ (𝒶 (θ_k k+δ_θ))| := 𝔜 (fun j:Fin n=>min |p₀ (𝒶 (θ_k j-δ_θ))| |p₀ (𝒶 (θ_k j+δ_θ))|) (𝓇 k)
+   have h51 : ∀ θ:ℝ,|𝒶 θ|≤h28→h30≤|p₀ (𝒶 θ)| →
+       0 < (P_s.eval (h32*𝒶 θ)/h32^n)*p₀ (𝒶 θ):=fun θ hv heps_t=>by
+     set a:=p₀ (𝒶 θ); set b:=P_s.eval (h32*𝒶 θ)/h32^n
      have hbd : |(b-a)*a|≤(h30/2) * |a|:=by rw [abs_mul]; exact mul_le_mul_of_nonneg_right (h33 _ hv) (abs_nonneg _)
      rw [show b*a=a^2+(b-a)*a by ring,← sq_abs a]; nlinarith [abs_le.mp hbd]
    rename_bvar z→z
    have h53:=h51 (θ_k k-δ_θ) hv1 (hm_eps.trans (min_le_left _ _))
    have h54:=h51 (θ_k k+δ_θ) hv2 (hm_eps.trans (min_le_right _ _))
    have h55 : 0 < h32^n:=pow_pos hS_pos n
-   have htan_lt : h32*Real.tan (θ_k k-δ_θ) < h32*Real.tan (θ_k k+δ_θ) :=
-     mul_lt_mul_of_pos_left (Real.strictMonoOn_tan (hI (h14 k (left_mem_Icc.mpr (by linarith))))
+   have htan_lt : h32*𝒶 (θ_k k-δ_θ) < h32*𝒶 (θ_k k+δ_θ) :=
+     mul_lt_mul_of_pos_left (ć (hI (h14 k (left_mem_Icc.mpr (by linarith))))
        (hI (h14 k (right_mem_Icc.mpr (by linarith)))) (by linarith)) hS_pos
    rename_bvar z→z
-   have hopp_p : P_s.eval (h32*Real.tan (θ_k k-δ_θ)) *
-       P_s.eval (h32*Real.tan (θ_k k+δ_θ)) < 0:=by
+   have hopp_p : P_s.eval (h32*𝒶 (θ_k k-δ_θ)) *
+       P_s.eval (h32*𝒶 (θ_k k+δ_θ)) < 0:=by
      have h27:=mul_pos h53 h54
      have hs:=h20 k
-     have heq : ((P_s.eval (h32*Real.tan (θ_k k-δ_θ))/h32^n)*p₀ (Real.tan (θ_k k-δ_θ))) *
-         ((P_s.eval (h32*Real.tan (θ_k k+δ_θ))/h32^n)*p₀ (Real.tan (θ_k k+δ_θ))) =
-         (P_s.eval (h32*Real.tan (θ_k k-δ_θ))*P_s.eval (h32*Real.tan (θ_k k+δ_θ))) *
-         ((p₀ (Real.tan (θ_k k-δ_θ))*p₀ (Real.tan (θ_k k+δ_θ)))/(h32^n*h32^n)):=by ring
+     have heq : ((P_s.eval (h32*𝒶 (θ_k k-δ_θ))/h32^n)*p₀ (𝒶 (θ_k k-δ_θ))) *
+         ((P_s.eval (h32*𝒶 (θ_k k+δ_θ))/h32^n)*p₀ (𝒶 (θ_k k+δ_θ))) =
+         (P_s.eval (h32*𝒶 (θ_k k-δ_θ))*P_s.eval (h32*𝒶 (θ_k k+δ_θ))) *
+         ((p₀ (𝒶 (θ_k k-δ_θ))*p₀ (𝒶 (θ_k k+δ_θ)))/(h32^n*h32^n)):=by ring
      rw [heq] at h27
-     have hneg_fac : (p₀ (Real.tan (θ_k k-δ_θ))*p₀ (Real.tan (θ_k k+δ_θ))) /
+     have hneg_fac : (p₀ (𝒶 (θ_k k-δ_θ))*p₀ (𝒶 (θ_k k+δ_θ))) /
          (h32^n*h32^n) < 0:=div_neg_of_neg_of_pos hs (by positivity)
      exact neg_of_mul_pos_left h27 hneg_fac.le
    rcases lt_or_gt_of_ne (left_ne_zero_of_mul hopp_p.ne) with hneg | hpos
-   · have h56 : 0 < P_s.eval (h32*Real.tan (θ_k k+δ_θ)):=((mul_neg_iff.mp hopp_p).resolve_left fun h=>(lt_asymm h.1 hneg).elim).2
+   · have h56 : 0 < P_s.eval (h32*𝒶 (θ_k k+δ_θ)):=((mul_neg_iff.mp hopp_p).resolve_left fun h=>(lt_asymm h.1 hneg).elim).2
      obtain ⟨r,h81,h82⟩:=intermediate_value_Ioo htan_lt.le P_s.continuous.continuousOn ⟨hneg,h56⟩
      exact ⟨r,h81,h82⟩
-   · have h57 : P_s.eval (h32*Real.tan (θ_k k+δ_θ)) < 0:=neg_of_mul_neg_right hopp_p hpos.le
+   · have h57 : P_s.eval (h32*𝒶 (θ_k k+δ_θ)) < 0:=neg_of_mul_neg_right hopp_p hpos.le
      obtain ⟨r,h81,h82⟩:=intermediate_value_Ioo' htan_lt.le P_s.continuous.continuousOn ⟨h57,hpos⟩
      exact ⟨r,h81,h82⟩
  choose r_k h81 hr_root using h48
  rename_bvar z→z
- have h58 : Function.Injective r_k:=by
+ have h58 : 𝓃 r_k:=by
    intro k₁ k₂ heq
    by_contra hne
    wlog hlt : k₁ < k₂ generalizing k₁ k₂
@@ -6164,54 +6104,53 @@ private lemma D98 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n)
        rw [show π/(2*(n:ℝ))=2*(π/(4*(n:ℝ))) by ring]; linarith
      rename_bvar z→z
      have hpn : π/(2*(n:ℝ)) < π/(n:ℝ):=by
-       have h:=div_pos Real.pi_pos (Nat.cast_pos.mpr (by omega) : (0:ℝ) < n)
+       have h:=div_pos 𝒝 (𝓂.mpr (by omega) : (0:ℝ) < n)
        rw [show π/(2*(n:ℝ))=(π/(n:ℝ))/2 by ring]; linarith
      linarith
-   have h62 : h32*Real.tan (θ_k k₁+δ_θ) < h32*Real.tan (θ_k k₂-δ_θ):=by
+   have h62 : h32*𝒶 (θ_k k₁+δ_θ) < h32*𝒶 (θ_k k₂-δ_θ):=by
      refine mul_lt_mul_of_pos_left ?_ hS_pos
-     exact Real.strictMonoOn_tan (hI (h14 k₁ (right_mem_Icc.mpr (by linarith))))
+     exact ć (hI (h14 k₁ (right_mem_Icc.mpr (by linarith))))
        (hI (h14 k₂ (left_mem_Icc.mpr (by linarith)))) hθ_gap
    have h1:=h81 k₁; have h2:=h81 k₂; rw [heq] at h1
    linarith [h1.2,h2.1]
  have h63 : P_s≠0:=D58 (by omega) hQm hQd μ α h32 hcos
- have hPs_deg : P_s.natDegree=n :=
-   Polynomial.natDegree_eq_of_le_of_coeff_ne_zero (D57 hQd μ α h32)
+ have hPs_deg : P_s.natDegree=n := 𝔸 (D57 hQd μ α h32)
      (by rw [D56 (by omega) hQm hQd]; exact hcos)
  have h64 : n≤P_s.roots.card:=by
    let h65 : Multiset ℝ:=univ.val.map r_k
    have h66 : h65≤P_s.roots:=by
-     rw [Multiset.le_iff_subset (Multiset.Nodup.map h58 univ.nodup)]
-     rintro r hr; rcases Multiset.mem_map.mp hr with ⟨k,_,rfl⟩
-     exact (Polynomial.mem_roots h63).mpr (hr_root k)
+     rw [𝕊 (𝔣 h58 univ.nodup)]
+     rintro r hr; rcases 𝓼.mp hr with ⟨k,_,rfl⟩
+     exact (𝒩 h63).mpr (hr_root k)
    simpa [h65] using Multiset.card_le_card h66
  rename_bvar z→z
  have h67 : P_s.roots.Nodup:=by
    let h65 : Multiset ℝ:=univ.val.map r_k
    have h66 : h65≤P_s.roots:=by
-     rw [Multiset.le_iff_subset (Multiset.Nodup.map h58 univ.nodup)]
-     rintro r hr; rcases Multiset.mem_map.mp hr with ⟨k,_,rfl⟩
-     exact (Polynomial.mem_roots h63).mpr (hr_root k)
-   have h68 : P_s.roots.card=n:=le_antisymm ((Polynomial.card_roots' P_s).trans hPs_deg.le) h64
-   rw [← Multiset.eq_of_le_of_card_le h66 (by simp [h65,h68])]
-   exact Multiset.Nodup.map h58 univ.nodup
- have h69 : P_s.Splits:=Polynomial.splits_iff_card_roots.mpr
-   (by rw [le_antisymm ((Polynomial.card_roots' P_s).trans hPs_deg.le) h64,hPs_deg])
+     rw [𝕊 (𝔣 h58 univ.nodup)]
+     rintro r hr; rcases 𝓼.mp hr with ⟨k,_,rfl⟩
+     exact (𝒩 h63).mpr (hr_root k)
+   have h68 : P_s.roots.card=n:=le_antisymm ((𝔗 P_s).trans hPs_deg.le) h64
+   rw [← 𝕯 h66 (by simp [h65,h68])]
+   exact 𝔣 h58 univ.nodup
+ have h69 : P_s.Splits:=𝔘.mpr
+   (by rw [le_antisymm ((𝔗 P_s).trans hPs_deg.le) h64,hPs_deg])
  have h70 : P_s.derivative.natDegree≤n-1 :=
-   (Polynomial.natDegree_derivative_le _).trans (by rw [hPs_deg])
- have h71:=Polynomial.resultant_eq_prod_eval P_s P_s.derivative (n-1) h70 h69
+   (𝓙 _).trans (by rw [hPs_deg])
+ have h71:=𝕠 P_s P_s.derivative (n-1) h70 h69
  rw [hPs_deg] at h71
  intro h72
  rename_bvar z→z
- have h73 : (D96 Q μ α).eval h32=0:=by rw [h72,Polynomial.eval_zero]
+ have h73 : (D96 Q μ α).eval h32=0:=by rw [h72,𝕑]
  rw [D97,hQd] at h73
- change Polynomial.resultant P_s P_s.derivative n (n-1)=0 at h73
+ change 𝓫 P_s P_s.derivative n (n-1)=0 at h73
  rw [h71,mul_eq_zero] at h73
  rcases h73 with hlead | hprod0
  · exact pow_ne_zero _ (P_s.leadingCoeff_ne_zero.mpr h63) hlead
- · rw [Multiset.prod_eq_zero_iff,Multiset.mem_map] at hprod0
+ · rw [Multiset.prod_eq_zero_iff,𝓼] at hprod0
    rcases hprod0 with ⟨r,hr_mem,hder_r⟩
    have h74 : 2≤P_s.rootMultiplicity r:=by
-     have h1 : 1≤P_s.rootMultiplicity r:=(Polynomial.rootMultiplicity_pos h63).mpr ((Polynomial.mem_roots h63).mp hr_mem)
+     have h1 : 1≤P_s.rootMultiplicity r:=(𝔙 h63).mpr ((𝒩 h63).mp hr_mem)
      have hd1 : 1≤P_s.derivative.rootMultiplicity r:=by
        by_cases hd0 : P_s.derivative=0
        · have:=congrArg natDegree hd0
@@ -6221,11 +6160,11 @@ private lemma D98 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n)
              D56 (by omega) hQm hQd]
            exact mul_ne_zero hcos (by positivity)
          exfalso; apply hlc; rw [hd0,coeff_zero]
-       · exact (Polynomial.rootMultiplicity_pos hd0).mpr hder_r
-     have h79:=Polynomial.derivative_rootMultiplicity_of_root ((Polynomial.mem_roots h63).mp hr_mem)
+       · exact (𝔙 hd0).mpr hder_r
+     have h79:=𝔹 ((𝒩 h63).mp hr_mem)
      omega
-   have h80:=(Multiset.nodup_iff_count_le_one.mp h67) r
-   rw [Polynomial.count_roots] at h80
+   have h80:=(𝕦.mp h67) r
+   rw [𝖆] at h80
    omega
 private lemma D99 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n)
    (hQm : Q.Monic) (hQd : Q.natDegree=n) {μ α s:ℝ}
@@ -6235,39 +6174,38 @@ private lemma D99 {Q:ℂ[X]} {n:ℕ} (hn : 2≤n)
  let P:=D53 Q μ α s
  let P_c:=P.map (algebraMap ℝ ℂ)
  have h0 : P≠0:=D58 (by omega) hQm hQd μ α s hcos
- have h1 : P.natDegree=n :=
-   Polynomial.natDegree_eq_of_le_of_coeff_ne_zero (D57 hQd μ α s)
+ have h1 : P.natDegree=n := 𝔸 (D57 hQd μ α s)
      (by rw [D56 (by omega) hQm hQd]; exact hcos)
  rename_bvar z→z
  have h2 : P_c≠0:=Polynomial.map_ne_zero h0
- have h3 : P_c.natDegree=n:=by rw [Polynomial.natDegree_map,h1]
+ have h3 : P_c.natDegree=n:=by rw [Ń,h1]
  have h4 : P_c.Splits:=IsAlgClosed.splits P_c
  have h5 : P_c.derivative.natDegree≤n-1 :=
-   (Polynomial.natDegree_derivative_le _).trans (by rw [h3])
+   (𝓙 _).trans (by rw [h3])
  rename_bvar z→z
- have h6 : Polynomial.resultant P_c P_c.derivative n (n-1)≠0:=by
-   have h7:=Polynomial.resultant_map_map (f:=P) (g:=P.derivative) (m:=n) (n:=n-1)
+ have h6 : 𝓫 P_c P_c.derivative n (n-1)≠0:=by
+   have h7:=𝕧 (f:=P) (g:=P.derivative) (m:=n) (n:=n-1)
      (algebraMap ℝ ℂ)
-   rw [← Polynomial.derivative_map] at h7
-   change Polynomial.resultant P_c P_c.derivative n (n-1) =
-     algebraMap ℝ ℂ (Polynomial.resultant P P.derivative n (n-1)) at h7
+   rw [← 𝔱] at h7
+   change 𝓫 P_c P_c.derivative n (n-1) =
+     algebraMap ℝ ℂ (𝓫 P P.derivative n (n-1)) at h7
    rw [h7]
    have h8:=D97 Q μ α s
    rw [hQd] at h8
    rw [← h8]
    exact Complex.ofReal_ne_zero.mpr hres
- have h9:=Polynomial.resultant_eq_prod_eval P_c P_c.derivative (n-1) h5 h4
+ have h9:=𝕠 P_c P_c.derivative (n-1) h5 h4
  rw [h3] at h9
  intro t ht hder
  apply h6
  rw [h9,mul_eq_zero]
- refine Or.inr (Multiset.prod_eq_zero (Multiset.mem_map.mpr ⟨(t:ℂ),?_,?_⟩))
- · rw [Polynomial.mem_roots h2,IsRoot]
+ refine Or.inr (Multiset.prod_eq_zero (𝓼.mpr ⟨(t:ℂ),?_,?_⟩))
+ · rw [𝒩 h2,IsRoot]
    change (P.map (algebraMap ℝ ℂ)).eval ((algebraMap ℝ ℂ) t)=0
-   rw [Polynomial.eval_map_apply]
+   rw [𝕳]
    exact (congrArg (algebraMap ℝ ℂ) ht).trans (map_zero _)
  · change (P.map (algebraMap ℝ ℂ)).derivative.eval ((algebraMap ℝ ℂ) t)=0
-   rw [Polynomial.derivative_map,Polynomial.eval_map_apply]
+   rw [𝔱,𝕳]
    exact (congrArg (algebraMap ℝ ℂ) hder).trans (map_zero _)
 set_option maxHeartbeats 1600000 in
 private lemma D100 {n:ℕ} (hn : 3≤n)
@@ -6306,7 +6244,7 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
    rw [lintegral_prod _ hm.aemeasurable]
    exact setLIntegral_congr_fun measurableSet_Icc (fun α hα =>
      setLIntegral_congr_fun measurableSet_Icc (fun s hs =>
-       (Set.indicator_of_mem (show (α,s)∈B from ⟨hα,hs⟩) (fun q:ℝ × ℝ=>D34 S q.1 q.2)).symm))
+       (𝒤 (show (α,s)∈B from ⟨hα,hs⟩) (fun q:ℝ × ℝ=>D34 S q.1 q.2)).symm))
  have h6 : ∀ k,∫⁻ α in Icc (0:ℝ) π,∫⁻ s in Icc (-Λ) Λ,D34 (Γ_k k) α s =
      ∫⁻ p,F_k k p ∂μB:=fun k=>h5 _ (h3 k)
  have h7 : ∫⁻ α in Icc (0:ℝ) π,∫⁻ s in Icc (-Λ) Λ,D34 Γ α s =
@@ -6315,7 +6253,7 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
  rename_bvar z→z
  have h8 : ∀ k,F_k k ≤ᵐ[μB] (fun _=>((2*n:ℕ):ℝ≥0∞)):=fun k=>ae_of_all _ fun p=>by
    by_cases hp : p∈B
-   · rw [show F_k k p=D34 (Γ_k k) p.1 p.2 from Set.indicator_of_mem hp _]
+   · rw [show F_k k p=D34 (Γ_k k) p.1 p.2 from 𝒤 hp _]
      let c_2:=δ_k k^n/(2*R_k k)
      have h9 : c_2≠0:=div_ne_zero (pow_ne_zero _ (hδ_pos k).ne') (mul_ne_zero (by norm_num) (hR_pos k).ne')
      obtain ⟨h63,hP_deg⟩:=D90 (by omega) (hQk_monic k) (hQk_deg k) h9 (μ_k k) p.1 p.2
@@ -6324,7 +6262,7 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
      have h10 : {t:ℝ | ((p.2:ℂ)+(t:ℂ)*I)*exp ((p.1:ℂ)*I)∈Γ_k k} ⊆
          ((D88 (Q_k k) c_2 (μ_k k) p.1 p.2).roots.toFinset:Set ℝ):=by
        intro t ht
-       rw [Finset.mem_coe,Multiset.mem_toFinset,Polynomial.mem_roots h63,IsRoot,
+       rw [𝓉,𝓅,𝒩 h63,IsRoot,
          D89]
        have h11:=ht.2
        have h12:=(D91 (R_k k:ℂ) ((δ_k k:ℂ)^n)
@@ -6335,31 +6273,30 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
      rename_bvar z→z
      have h13 : {t:ℝ | ((p.2:ℂ)+(t:ℂ)*I)*exp ((p.1:ℂ)*I)∈Γ_k k}.encard ≤
          ((2*n:ℕ):ℕ∞):=by
-       refine (Set.encard_mono h10).trans ?_
-       rw [Set.encard_coe_eq_coe_finsetCard]
-       exact_mod_cast ((Multiset.toFinset_card_le _).trans (Polynomial.card_roots' _)).trans hP_deg
+       refine (𝓜 h10).trans ?_
+       rw [𝒾]
+       exact_mod_cast ((𝕽 _).trans (𝔗 _)).trans hP_deg
      simpa using ENat.toENNReal_mono h13
-   · rw [show F_k k p=0 from Set.indicator_of_notMem hp _]; exact zero_le
+   · rw [show F_k k p=0 from 𝒷 hp _]; exact zero_le
  have h14 : ∫⁻ _p,((2*n:ℕ):ℝ≥0∞) ∂μB≠⊤:=by
    rw [lintegral_const]
-   have hvol : μB Set.univ < ⊤:=by
+   have hvol : μB Ĕ < ⊤:=by
      dsimp [μB]
      rw [Measure.prod_apply MeasurableSet.univ]
-     simp [Measure.restrict_apply,Real.volume_Icc]
-     exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
-   exact ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) hvol.ne
+     simp [Measure.restrict_apply,𝓐]
+     exact ENNReal.mul_lt_top 𝖚 𝖚
+   exact ENNReal.mul_ne_top (𝕎 _) hvol.ne
  have hlimsup_swap:=limsup_lintegral_le (fun _:ℝ × ℝ=>((2*n:ℕ):ℝ≥0∞)) h3 h8 h14
  have h15 : Continuous (fun p:ℝ × ℝ=>(D96 Q μ p.1).eval p.2):=by
    have h16 : ∀ r:ℕ,Continuous (fun p:ℝ × ℝ=>(D53 Q μ p.1 p.2).coeff r):=fun r=>by
      dsimp [D53]
-     simp_rw [coeff_sub,finsetSum_coeff,Polynomial.coeff_C]
+     simp_rw [coeff_sub,finsetSum_coeff,𝖗]
      refine Continuous.sub (continuous_finset_sum _ fun j _=>?_) continuous_const
      by_cases hrj : r≤j
      · simp_rw [D51 _ j _ _ hrj]
-       refine Complex.continuous_re.comp ?_
+       refine 𝓘.comp ?_
        fun_prop
-     · have h18 : ∀ p:ℝ × ℝ,(D48 (Q.coeff j) j p.1 p.2).coeff r=0:=fun p =>
-         Polynomial.coeff_eq_zero_of_natDegree_lt ((D50 _ _ _ _).trans_lt (Nat.lt_of_not_le hrj))
+     · have h18 : ∀ p:ℝ × ℝ,(D48 (Q.coeff j) j p.1 p.2).coeff r=0:=fun p => 𝒦 ((D50 _ _ _ _).trans_lt (İ hrj))
        simp_rw [h18]; exact continuous_const
    have h19 : ∀ r:ℕ,Continuous (fun p:ℝ × ℝ=>(D53 Q μ p.1 p.2).derivative.coeff r):=fun r=>by
      simp_rw [coeff_derivative]
@@ -6370,10 +6307,10 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
            ((D53 Q μ p.1 p.2).sylvester (D53 Q μ p.1 p.2).derivative
              Q.natDegree (Q.natDegree-1)) (σ i) i:=by
      ext p
-     rw [D97,Polynomial.resultant,Matrix.det_apply]; rfl
+     rw [D97,𝓫,Matrix.det_apply]; rfl
    rw [h20]
    refine continuous_finset_sum _ fun σ _=>Continuous.zsmul (continuous_finset_prod _ fun i _=>?_) _
-   dsimp [Polynomial.sylvester]
+   dsimp [Ł]
    refine (σ i).2 |> fun _=>?_
    induction i using Fin.addCases with
    | left j₁ =>
@@ -6397,7 +6334,7 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
      have h23 : volume {α∈Icc (0:ℝ) π | cos ((n:ℝ)*(α+π/2))=0}=0 :=
        hcos_fin.measure_zero volume
      have h23' : ∀ᵐ α ∂volume,¬(α∈Icc (0:ℝ) π∧cos ((n:ℝ)*(α+π/2))=0):=by
-       rw [MeasureTheory.ae_iff]; simpa only [not_not] using h23
+       rw [𝕆]; simpa only [not_not] using h23
      filter_upwards [h23'] with α hα_not hα_icc hcos
      exact hα_not ⟨hα_icc,hcos⟩
    filter_upwards [h22] with α hcos_ne
@@ -6405,28 +6342,27 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
    have h24 : D96 Q μ α≠0:=D98 (by omega) hQm hQd μ α hcos_ne
    have hres_fin : {s:ℝ | (D96 Q μ α).eval s=0}.Finite :=
      (D96 Q μ α).roots.toFinset.finite_toSet.subset fun s hs=>by
-       rw [Finset.mem_coe,Multiset.mem_toFinset,Polynomial.mem_roots h24]; exact hs
+       rw [𝓉,𝓅,𝒩 h24]; exact hs
    have h25 : ∀ᵐ s ∂(volume.restrict (Icc (-Λ) Λ)),(D96 Q μ α).eval s≠0:=by
      refine ae_restrict_of_ae ?_
      have h23 : volume {s:ℝ | (D96 Q μ α).eval s=0}=0:=hres_fin.measure_zero volume
-     rw [MeasureTheory.ae_iff]; simpa only [ne_eq,not_not] using h23
+     rw [𝕆]; simpa only [ne_eq,not_not] using h23
    filter_upwards [h25] with s hs_ne
    exact ⟨hcos_ne,hs_ne⟩
  have h26 : ∀ᵐ p ∂μB,limsup (fun k=>F_k k p) atTop≤F p:=by
    filter_upwards [h21] with p ⟨hcos_ne,h24⟩
    rcases p with ⟨α,s⟩
    by_cases hp : (α,s)∈B
-   · simp only [F_k,F,Set.indicator_of_mem hp]
+   · simp only [F_k,F,𝒤 hp]
      have h27:=D99 (by omega) hQm hQd hcos_ne h24
      have hΓ_fin : (Γ∩D33 α s).Finite:=by
        have hlc:=D59 (by omega) hQm hQd (μ:=μ) (s:=s) hcos_ne
-       have h10 : Γ∩D33 α s⊆{u:ℂ | (Q.eval u).re=μ}∩D33 α s :=
-         Set.inter_subset_inter_left _ (fun u (hu : u∈closedBall (0:ℂ) Λ∧(Q.eval u).re=μ)=>hu.2)
+       have h10 : Γ∩D33 α s⊆{u:ℂ | (Q.eval u).re=μ}∩D33 α s := 𝓥 _ (fun u (hu : u∈closedBall (0:ℂ) Λ∧(Q.eval u).re=μ)=>hu.2)
        have h28 : ({u:ℂ | (Q.eval u).re=μ}∩D33 α s).encard < ⊤:=by
          by_contra htop
          rw [not_lt,top_le_iff] at htop; dsimp [D34] at hlc
-         rw [htop,ENat.toENNReal_top,top_le_iff] at hlc; exact ENNReal.natCast_ne_top n hlc
-       exact Set.encard_lt_top_iff.mp ((Set.encard_mono h10).trans_lt h28)
+         rw [htop,ENat.toENNReal_top,top_le_iff] at hlc; exact 𝕎 n hlc
+       exact ď.mp ((𝓜 h10).trans_lt h28)
      let M:=hΓ_fin.toFinset.card
      have h29 : D34 Γ α s=(M:ℝ≥0∞):=by
        simp only [D34,hΓ_fin.encard_eq_coe_toFinset_card,ENat.toENNReal_coe,M]
@@ -6441,7 +6377,7 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
          limsup_le_of_le (by isBoundedDefault) (hnot.mono fun k hk=>not_lt.mp hk)
        exact lt_irrefl _ (hgt.trans_le hle)
      have h32 : ∀ N:ℕ,∃ k≥N,
-         ∃ (t:Fin (M+1)→ℝ),Function.Injective t ∧
+         ∃ (t:Fin (M+1)→ℝ),𝓃 t ∧
            ∀ i:Fin (M+1),t i∈Icc (-Λ) Λ ∧
              ((s:ℂ)+(t i:ℂ)*I)*exp ((α:ℂ)*I)∈Γ_k k:=by
        intro N
@@ -6456,7 +6392,7 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
            rintro z ⟨hzΓ,hzL⟩
            obtain ⟨t,rfl⟩:=(D35 α s z).mp hzL
            refine ⟨t,?_,rfl⟩
-           rw [Finset.mem_coe,Multiset.mem_toFinset,Polynomial.mem_roots h63,IsRoot,
+           rw [𝓉,𝓅,𝒩 h63,IsRoot,
              D89]
            have heq:=(D91 (R_k k:ℂ) ((δ_k k:ℂ)^n)
              ((Q_k k).eval (((s:ℂ)+(t:ℂ)*I)*exp ((α:ℂ)*I)))
@@ -6471,9 +6407,9 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
          exact_mod_cast h65
        rename_bvar z→z
        have h35 : M+1≤hfin_k.toFinset.card:=h34
-       let equivFin:Fin hfin_k.toFinset.card ≃ hfin_k.toFinset:=(Fintype.equivFinOfCardEq (by simp)).symm
+       let equivFin:Fin hfin_k.toFinset.card ≃ hfin_k.toFinset:=(𝖎 (by simp)).symm
        let u:Fin (M+1)→ℂ:=fun i=>(equivFin ⟨i.1,by omega⟩).1
-       have h36 : Function.Injective u:=fun i₁ i₂ heq=>by
+       have h36 : 𝓃 u:=fun i₁ i₂ heq=>by
          have h1:=equivFin.injective (Subtype.ext heq)
          exact Fin.ext (by simpa using congrArg Fin.val h1)
        rename_bvar z→z
@@ -6487,16 +6423,15 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
        rename_bvar z→z
        have h39 : |t i|≤Λ:=by
          have h40:=D11.mp hui.1
-         have him:=Complex.abs_im_le_norm (u i*exp (-((α:ℂ)*I)))
+         have him:=𝔚 (u i*exp (-((α:ℂ)*I)))
          have h1 : (u i*exp (-((α:ℂ)*I))).im=t i:=by
-           rw [h56 i,mul_assoc,← Complex.exp_add,add_neg_cancel,Complex.exp_zero,mul_one]; simp
+           rw [h56 i,mul_assoc,← 𝓀,add_neg_cancel,𝓽,mul_one]; simp
          have h2 : ‖u i*exp (-((α:ℂ)*I))‖=‖u i‖:=by
-           rw [norm_mul,show -((α:ℂ)*I)=((-α:ℝ):ℂ)*I by push_cast; ring,
-             Complex.norm_exp_ofReal_mul_I,mul_one]
+           rw [norm_mul,show -((α:ℂ)*I)=((-α:ℝ):ℂ)*I by push_cast; ring, 𝒢,mul_one]
          rw [h1,h2] at him
          linarith
        exact ⟨abs_le.mp h39,h56 i ▸ hui⟩
-     let seq:ℕ→Σ k:ℕ,{t:Fin (M+1)→ℝ // Function.Injective t ∧
+     let seq:ℕ→Σ k:ℕ,{t:Fin (M+1)→ℝ // 𝓃 t ∧
          ∀ i:Fin (M+1),t i∈Icc (-Λ) Λ ∧
            ((s:ℂ)+(t i:ℂ)*I)*exp ((α:ℂ)*I)∈Γ_k k} :=
        Nat.rec
@@ -6508,7 +6443,7 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
      have hseq_mono : StrictMono (fun j=>(seq j).1) :=
        strictMono_nat_of_lt_succ fun j=>(h32 ((seq j).1+1)).choose_spec.1
      rename_bvar z→z
-     have hcomp_pi : IsCompact (Set.univ.pi (fun _:Fin (M+1)=>Icc (-Λ) Λ)) :=
+     have hcomp_pi : IsCompact (Ĕ.pi (fun _:Fin (M+1)=>Icc (-Λ) Λ)) :=
        isCompact_univ_pi fun _=>isCompact_Icc
      obtain ⟨t_lim,h66,ψ,hψ_mono,h67⟩ :=
        hcomp_pi.tendsto_subseq fun j=>fun i _=>((seq j).2.2.2 i).1
@@ -6533,9 +6468,8 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
        refine tendsto_finset_sum _ fun j _=>?_
        by_cases hrj : r≤j
        · simp_rw [D51 _ j _ _ hrj]
-         exact Complex.continuous_re.continuousAt.tendsto.comp (((((hc j).mul_const _).mul_const _).mul_const _).mul_const _)
-       · have h0 : ∀ c:ℂ,(D48 c j α s).coeff r=0:=fun c =>
-           Polynomial.coeff_eq_zero_of_natDegree_lt ((D50 _ _ _ _).trans_lt (Nat.lt_of_not_le hrj))
+         exact 𝓘.continuousAt.tendsto.comp (((((hc j).mul_const _).mul_const _).mul_const _).mul_const _)
+       · have h0 : ∀ c:ℂ,(D48 c j α s).coeff r=0:=fun c => 𝒦 ((D50 _ _ _ _).trans_lt (İ hrj))
          simp_rw [h0]; exact tendsto_const_nhds
      have h43 : ∀ r:ℕ,Tendsto (fun k=>(D80 (Q_k k) α s).coeff r) atTop (𝓝 ((D80 Q α s).coeff r)):=fun r=>by
        simpa [D80,hQk_deg,hQd] using h42 (fun k j=>(Q_k k).coeff j) (fun j=>Q.coeff j) hQk_lim r
@@ -6546,13 +6480,13 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
          (∀ r,Tendsto (fun k=>(f k).coeff r) atTop (𝓝 (f₀.coeff r))) →
          (∀ r,Tendsto (fun k=>(g k).coeff r) atTop (𝓝 (g₀.coeff r))) →
          ∀ r,Tendsto (fun k=>(f k*g k).coeff r) atTop (𝓝 ((f₀*g₀).coeff r)):=fun f g f₀ g₀ hf hg r=>by
-       simp_rw [coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+       simp_rw [coeff_mul,𝔲]
        exact tendsto_finset_sum _ fun i _=>(hf i).mul (hg (r-i))
      rename_bvar z→z
      have h46 : ∀ r:ℕ,
          Tendsto (fun k=>(P_k k).coeff r) atTop (𝓝 ((D53 Q μ α s).coeff r)):=fun r=>by
        dsimp [P_k,D88,D53,D80]
-       simp_rw [hQd,coeff_sub,Polynomial.coeff_C_mul,coeff_add,Polynomial.coeff_C]
+       simp_rw [hQd,coeff_sub,𝓾,coeff_add,𝖗]
        have hlin : Tendsto (fun k=>(D80 (Q_k k) α s).coeff r-if r=0 then μ_k k else 0) atTop
            (𝓝 ((D80 Q α s).coeff r-if r=0 then μ else 0)):=by
          refine (h43 r).sub ?_
@@ -6575,11 +6509,9 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
          Tendsto (fun j=>(P_k (κ j)).eval (a_seq j)) atTop (𝓝 ((D53 Q μ α s).eval a₀)):=by
        intro a_seq a₀ ha
        have h1 : ∀ j,(P_k (κ j)).eval (a_seq j) =
-           ∑ r∈range (2*n+1),(P_k (κ j)).coeff r*(a_seq j)^r:=fun j =>
-         Polynomial.eval_eq_sum_range' ((h48 (κ j)).trans_lt (Nat.lt_succ_self _)) _
+           ∑ r∈range (2*n+1),(P_k (κ j)).coeff r*(a_seq j)^r:=fun j => 𝒭 ((h48 (κ j)).trans_lt (𝓍 _)) _
        have h2 : (D53 Q μ α s).eval a₀ =
-           ∑ r∈range (2*n+1),(D53 Q μ α s).coeff r*a₀^r :=
-         Polynomial.eval_eq_sum_range' (hP_deg.trans_lt (Nat.lt_succ_self _)) _
+           ∑ r∈range (2*n+1),(D53 Q μ α s).coeff r*a₀^r := 𝒭 (hP_deg.trans_lt (𝓍 _)) _
        simp_rw [h1,h2]
        exact tendsto_finset_sum _ fun r _=>((h46 r).comp hκ_top).mul (ha.pow r)
      rename_bvar z→z
@@ -6589,13 +6521,13 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
        intro a_seq a₀ ha
        have h1 : ∀ j,(P_k (κ j)).derivative.eval (a_seq j) =
            ∑ r∈range (2*n+1),((r+1:ℕ):ℝ)*(P_k (κ j)).coeff (r+1)*(a_seq j)^r:=fun j=>by
-         rw [Polynomial.eval_eq_sum_range' (((Polynomial.natDegree_derivative_le _).trans ((Nat.sub_le _ _).trans (h48 (κ j)))).trans_lt (Nat.lt_succ_self _))]
-         refine Finset.sum_congr rfl fun r _=>?_
+         rw [𝒭 (((𝓙 _).trans ((𝔉 _ _).trans (h48 (κ j)))).trans_lt (𝓍 _))]
+         refine 𝒞 rfl fun r _=>?_
          rw [coeff_derivative]; push_cast; ring
        have h2 : (D53 Q μ α s).derivative.eval a₀ =
            ∑ r∈range (2*n+1),((r+1:ℕ):ℝ)*(D53 Q μ α s).coeff (r+1)*a₀^r:=by
-         rw [Polynomial.eval_eq_sum_range' (((Polynomial.natDegree_derivative_le _).trans ((Nat.sub_le _ _).trans hP_deg)).trans_lt (Nat.lt_succ_self _))]
-         refine Finset.sum_congr rfl fun r _=>?_
+         rw [𝒭 (((𝓙 _).trans ((𝔉 _ _).trans hP_deg)).trans_lt (𝓍 _))]
+         refine 𝒞 rfl fun r _=>?_
          rw [coeff_derivative]; push_cast; ring
        simp_rw [h1,h2]
        exact tendsto_finset_sum _ fun r _ =>
@@ -6614,7 +6546,7 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
          tendsto_nhds_unique (h49 h52) (by simpa [fun j=>h51 j i] using tendsto_const_nhds)
        have hu_lim : Tendsto (fun j=>((s:ℂ)+((seq (ψ j)).2.1 i:ℂ)*I)*exp ((α:ℂ)*I))
            atTop (𝓝 (((s:ℂ)+(t_lim i:ℂ)*I)*exp ((α:ℂ)*I))) :=
-         ((continuous_const.add (Complex.continuous_ofReal.mul continuous_const)).mul continuous_const).continuousAt.tendsto.comp h52
+         ((continuous_const.add (𝓩.mul continuous_const)).mul continuous_const).continuousAt.tendsto.comp h52
        have h54 : ‖((s:ℂ)+(t_lim i:ℂ)*I)*exp ((α:ℂ)*I)‖≤Λ :=
          le_of_tendsto hu_lim.norm (Eventually.of_forall fun j=>D11.mp ((seq (ψ j)).2.2.2 i).2.1)
        exact ⟨⟨D11.mpr h54,sub_eq_zero.mp (D54 Q μ α s (t_lim i) ▸ h53)⟩,
@@ -6632,11 +6564,11 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
        · obtain ⟨c,h70,h71⟩:=exists_deriv_eq_zero hlt (P_k (κ j)).continuous.continuousOn
            ((h51 j i₁).trans (h51 j i₂).symm)
          rw [min_eq_left hlt.le,max_eq_right hlt.le]
-         exact ⟨c,Ioo_subset_Icc_self h70,by rw [← Polynomial.deriv]; exact h71⟩
+         exact ⟨c,Ioo_subset_Icc_self h70,by rw [← ā]; exact h71⟩
        · obtain ⟨c,h70,h71⟩:=exists_deriv_eq_zero hgt (P_k (κ j)).continuous.continuousOn
            ((h51 j i₂).trans (h51 j i₁).symm)
          rw [min_eq_right hgt.le,max_eq_left hgt.le]
-         exact ⟨c,Ioo_subset_Icc_self h70,by rw [← Polynomial.deriv]; exact h71⟩
+         exact ⟨c,Ioo_subset_Icc_self h70,by rw [← ā]; exact h71⟩
      choose c_seq hc_mem hc_der0 using h57
      rename_bvar z→z
      have h59 : Tendsto c_seq atTop (𝓝 (t_lim i₁)):=by
@@ -6657,25 +6589,25 @@ private lemma D100 {n:ℕ} (hn : 3≤n)
        rw [D54,sub_eq_zero]
        exact hm
      exact h27 (t_lim i₁) h62 h61
-   · simp only [F_k,F,Set.indicator_of_notMem hp,limsup_const]; exact le_rfl
+   · simp only [F_k,F,𝒷 hp,limsup_const]; exact le_rfl
  exact hlimsup_swap.trans (lintegral_mono_ae h26)
 private lemma D101 {n:ℕ} (hn : 1≤n) {k:ℕ} (hk1 : 1≤k) (hkn : k < n) :
    ∑ m:Fin n,exp (((2*π*(m.1:ℝ)/(n:ℝ):ℝ):ℂ)*I)^k=0:=by
  let ω:ℂ:=exp (((2*π/(n:ℝ):ℝ):ℂ)*I)
  have hω_pow : ∀ m:Fin n,
      exp (((2*π*(m.1:ℝ)/(n:ℝ):ℝ):ℂ)*I)^k=(ω^k)^m.1:=fun m=>by
-   dsimp [ω]; rw [← Complex.exp_nat_mul,← Complex.exp_nat_mul,← Complex.exp_nat_mul]
+   dsimp [ω]; rw [← 𝒲,← 𝒲,← 𝒲]
    congr 1; push_cast; ring
  simp_rw [hω_pow]; rw [Fin.sum_univ_eq_sum_range (fun m:ℕ=>(ω^k)^m) n]
  have h0 : ω^k≠1:=fun heq=>by
-   dsimp [ω] at heq; rw [← Complex.exp_nat_mul,Complex.exp_eq_one_iff] at heq
+   dsimp [ω] at heq; rw [← 𝒲,Complex.exp_eq_one_iff] at heq
    rcases heq with ⟨j,hj⟩
-   have h2:=congrArg Complex.im hj
+   have h2:=congrArg 𝕌 hj
    have e1 : ((k:ℂ)*(((2*π/(n:ℝ):ℝ):ℂ)*I)).im=(k:ℝ)*(2*π/(n:ℝ)):=by simp
    have e2 : ((j:ℂ)*(2*(π:ℂ)*I)).im=(j:ℝ)*(2*π):=by simp
    rw [e1,e2] at h2
    rename_bvar z→z
-   have h4 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+   have h4 : (n:ℝ)≠0:=𝒡.mpr (by omega)
    have h1 : (k:ℝ)=(j:ℝ)*(n:ℝ):=by
      have h7 : (k:ℝ)*(2*π)=((j:ℝ)*(n:ℝ))*(2*π):=by
        calc (k:ℝ)*(2*π)=(k:ℝ)*(2*π/(n:ℝ))*(n:ℝ):=by
@@ -6689,11 +6621,11 @@ private lemma D101 {n:ℕ} (hn : 1≤n) {k:ℕ} (hk1 : 1≤k) (hkn : k < n) :
    · have : (n:ℤ)≤j*(n:ℤ):=le_mul_of_one_le_left (by omega) hj1; omega
  rw [geom_sum_eq h0 n]
  have hωkn : (ω^k)^n=1:=by
-   dsimp [ω]; rw [← pow_mul,mul_comm k n,← Complex.exp_nat_mul]
+   dsimp [ω]; rw [← pow_mul,mul_comm k n,← 𝒲]
    have h5 : ((n*k:ℕ):ℂ)*(((2*π/(n:ℝ):ℝ):ℂ)*I) =
        (k:ℂ)*(2*π*I):=by
-     push_cast; have h4 : (n:ℂ)≠0:=Nat.cast_ne_zero.mpr (by omega); field_simp [h4]
-   rw [h5,Complex.exp_nat_mul,Complex.exp_two_pi_mul_I,one_pow]
+     push_cast; have h4 : (n:ℂ)≠0:=𝒡.mpr (by omega); field_simp [h4]
+   rw [h5,𝒲,𝔒,one_pow]
  rw [hωkn,sub_self,zero_div]
 private lemma D102 {n:ℕ} (hn : 1≤n) {k:ℕ} (hk1 : 1≤k) (hkn : k < n) :
    ∑ m:Fin n,(exp (((2*π*(m.1:ℝ)/(n:ℝ):ℝ):ℂ)*I))⁻¹^k=0:=by
@@ -6701,20 +6633,20 @@ private lemma D102 {n:ℕ} (hn : 1≤n) {k:ℕ} (hk1 : 1≤k) (hkn : k < n) :
      (exp (((2*π*(m.1:ℝ)/(n:ℝ):ℝ):ℂ)*I))⁻¹ =
        starRingEnd ℂ (exp (((2*π*(m.1:ℝ)/(n:ℝ):ℝ):ℂ)*I)):=fun m=>by
    have h1 : Complex.normSq (exp (((2*π*(m.1:ℝ)/(n:ℝ):ℝ):ℂ)*I))=1:=by
-     rw [← Complex.sq_norm,Complex.norm_exp_ofReal_mul_I,one_pow]
-   rw [Complex.inv_def,h1,inv_one,Complex.ofReal_one,mul_one]
+     rw [← 𝔆,𝒢,one_pow]
+   rw [Complex.inv_def,h1,inv_one,𝔶,mul_one]
  simp_rw [h0,← map_pow,← map_sum,D101 hn hk1 hkn,map_zero]
 private lemma D103 {u:ℂ} (hu : ‖u‖≤1/2) :
    ‖1+u‖≤1+u.re+2*‖u‖^2:=by
  have h0 : ‖1+u‖^2=1+2*u.re+‖u‖^2:=by
-   rw [Complex.sq_norm,Complex.normSq_apply,Complex.sq_norm,Complex.normSq_apply]
-   simp only [Complex.add_re,Complex.one_re,Complex.add_im,Complex.one_im,zero_add]; ring
+   rw [𝔆,𝓷,𝔆,𝓷]
+   simp only [𝓒,𝕘,𝔴,𝕻,zero_add]; ring
  have h3 : 0≤1+u.re+2*‖u‖^2:=by
-   have:=(Complex.abs_re_le_norm u).trans hu; linarith [abs_le.mp this,sq_nonneg ‖u‖]
+   have:=(𝒳 u).trans hu; linarith [abs_le.mp this,sq_nonneg ‖u‖]
  have h4 : (1+u.re+2*‖u‖^2)^2-‖1+u‖^2≥0:=by
    rw [h0,show (1+u.re+2*‖u‖^2)^2-(1+2*u.re+‖u‖^2) =
      u.re^2+3*‖u‖^2+4*u.re*‖u‖^2+4*‖u‖^4 by ring]
-   have h5 : -‖u‖≤u.re:=(abs_le.mp (Complex.abs_re_le_norm u)).1
+   have h5 : -‖u‖≤u.re:=(abs_le.mp (𝒳 u)).1
    have h1 : -(4*‖u‖*‖u‖^2)≤4*u.re*‖u‖^2:=by nlinarith [sq_nonneg ‖u‖]
    have h2 : 4*‖u‖*‖u‖^2≤2*‖u‖^2:=by nlinarith [norm_nonneg u]
    nlinarith [sq_nonneg u.re,sq_nonneg (‖u‖^2)]
@@ -6723,10 +6655,10 @@ private lemma D104 {T a:ℝ} (hT0 : 0≤T) (hTpi : T < π) (ha : 0 < a) :
    ∫ t in (-T)..T,(π - |t|)^(-1-a)≤2*(π-T)^(-a)/a:=by
  have h0 : 0 < π-T:=sub_pos.mpr hTpi
  have hint_pos : IntervalIntegrable (fun t:ℝ=>(π-t)^(-1-a)) volume 0 T :=
-   ContinuousOn.intervalIntegrable_of_Icc hT0 (fun t ht=>((Real.continuousAt_rpow_const (π-t) (-1-a) (Or.inl (ne_of_gt (by linarith [ht.2])))).comp
+   ContinuousOn.intervalIntegrable_of_Icc hT0 (fun t ht=>((𝖂 (π-t) (-1-a) (Or.inl (ne_of_gt (by linarith [ht.2])))).comp
      (continuous_const.sub continuous_id).continuousAt).continuousWithinAt)
  have hint_neg : IntervalIntegrable (fun t:ℝ=>(π+t)^(-1-a)) volume (-T) 0 :=
-   ContinuousOn.intervalIntegrable_of_Icc (by linarith) (fun t ht=>((Real.continuousAt_rpow_const (π+t) (-1-a) (Or.inl (ne_of_gt (by linarith [ht.1])))).comp
+   ContinuousOn.intervalIntegrable_of_Icc (by linarith) (fun t ht=>((𝖂 (π+t) (-1-a) (Or.inl (ne_of_gt (by linarith [ht.1])))).comp
      (continuous_const.add continuous_id).continuousAt).continuousWithinAt)
  have h1 : ∫ t in (0:ℝ)..T,(π - |t|)^(-1-a)=∫ t in (0:ℝ)..T,(π-t)^(-1-a) :=
    intervalIntegral.integral_congr fun t ht=>by rw [uIcc_of_le hT0] at ht; rw [abs_of_nonneg ht.1]
@@ -6750,7 +6682,7 @@ private lemma D104 {T a:ℝ} (hT0 : 0≤T) (hTpi : T < π) (ha : 0 < a) :
    have h6 : ∀ t∈uIcc (0:ℝ) T,HasDerivAt F ((π-t)^(-1-a)) t:=fun t ht=>by
      rw [uIcc_of_le hT0] at ht
      have hpos : 0 < π-t:=by linarith [ht.2]
-     refine (((Real.hasDerivAt_rpow_const (p:=-a) (Or.inl hpos.ne')).comp t
+     refine (((𝖏 (p:=-a) (Or.inl hpos.ne')).comp t
        ((hasDerivAt_const t π).sub (hasDerivAt_id t))).div_const a).congr_deriv ?_
      rw [show -a-1=-1-a by ring]; field_simp [ha.ne']; ring
    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h6 hint_pos]
@@ -6758,7 +6690,7 @@ private lemma D104 {T a:ℝ} (hT0 : 0≤T) (hTpi : T < π) (ha : 0 < a) :
  rw [h5]
  rename_bvar z→z
  have h7 : ((π-T)^(-a)-π^(-a))/a≤(π-T)^(-a)/a :=
-   div_le_div_of_nonneg_right (by linarith [Real.rpow_nonneg Real.pi_pos.le (-a)]) ha.le
+   div_le_div_of_nonneg_right (by linarith [𝔂 𝒝.le (-a)]) ha.le
  rw [mul_div_assoc]; linarith
 set_option maxHeartbeats 6400000 in
 private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
@@ -6800,8 +6732,8 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
  have hn1r : (0:ℝ)≤(n:ℝ)-1:=by have h3 : (3:ℝ)≤n:=(by exact_mod_cast hn); linarith
  have hh5 : 0≤h5:=show 0≤8*(M_Q+1)/(n:ℝ) by positivity
  have hh6 : 0≤h6:=show 0≤(n:ℝ)*(n-1:ℝ)*(2:ℝ)^(n-2)*h5^2+(n:ℝ)*M_Q*(2:ℝ)^(n-2)*h5+1 from
-   add_nonneg (add_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hn1r) (by positivity)) (sq_nonneg h5))
-     (mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hMQ_nn) (by positivity)) hh5)) zero_le_one
+   add_nonneg (add_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (𝒣 n) hn1r) (by positivity)) (sq_nonneg h5))
+     (mul_nonneg (mul_nonneg (mul_nonneg (𝒣 n) hMQ_nn) (by positivity)) hh5)) zero_le_one
  have hh8 : 0≤h8:=show 0≤h6+h6+1 by linarith
  rename_bvar z→z
  have hCD : 0≤C_D:=show 0≤(n:ℝ)*M_Q+1 by positivity
@@ -6840,9 +6772,9 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      ‖∑ j∈range (n-1),Q.coeff j*f j‖≤M_Q*B:=fun f B hB hf=>by
    refine (norm_sum_le _ _).trans ?_
    calc ∑ j∈range (n-1),‖Q.coeff j*f j‖
-       ≤ ∑ j∈range (n-1),‖Q.coeff j‖*B:=Finset.sum_le_sum fun j hj=>by
+       ≤ ∑ j∈range (n-1),‖Q.coeff j‖*B:=𝒪 fun j hj=>by
          rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hf j hj) (norm_nonneg _)
-     _=(∑ j∈range (n-1),‖Q.coeff j‖)*B:=(Finset.sum_mul _ _ _).symm
+     _=(∑ j∈range (n-1),‖Q.coeff j‖)*B:=(𝓭 _ _ _).symm
      _≤M_Q*B:=mul_le_mul_of_nonneg_right hMQ hB
  have h1η_sub_bd : ∀ η_v∈closedBall (0:ℂ) r_η,∀ k≤n,
      ‖(1+η_v)^k-1‖≤(k:ℝ)*(2:ℝ)^(n-2)*‖η_v‖:=fun η_v hηv k hk=>by
@@ -6869,40 +6801,39 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    rw [hp_eq z]
    have h16 : Q.eval (z/(δ:ℂ)) =
        (z/(δ:ℂ))^n+∑ j∈range (n-1),Q.coeff j*(z/(δ:ℂ))^j:=by
-     rw [Polynomial.eval_eq_sum_range' (hQd ▸ Nat.lt_succ_self n),
-       Finset.sum_range_succ,← hQd,hQm.coeff_natDegree,one_mul,hQd,
-       show n=(n-1)+1 by omega,Finset.sum_range_succ,hQn1,zero_mul,add_zero,add_comm]
-     simp only [Nat.sub_add_cancel (by omega : 1≤n)]
-   rw [h16,mul_add,Finset.mul_sum]
+     rw [𝒭 (hQd ▸ 𝓍 n), 𝒻,← hQd,hQm.coeff_natDegree,one_mul,hQd,
+       show n=(n-1)+1 by omega,𝒻,hQn1,zero_mul,add_zero,add_comm]
+     simp only [𝓔 (by omega                  : 1≤n)]
+   rw [h16,mul_add,𝓈]
    have hδc : (δ:ℂ)≠0:=Complex.ofReal_ne_zero.mpr hδ.ne'
    have h17 : (δ:ℂ)^n*(z/(δ:ℂ))^n=z^n:=by rw [div_pow]; field_simp [hδc]
    rw [h17,show ∑ j∈range (n-1),(δ:ℂ)^n*(Q.coeff j*(z/(δ:ℂ))^j) =
        ∑ j∈range (n-1),Q.coeff j*(δ:ℂ)^(n-j)*z^j from
-     Finset.sum_congr rfl fun j hj=>by
-       have:=Finset.mem_range.mp hj
-       rw [div_pow,show n=(n-j)+j by omega,pow_add]; field_simp [hδc] <;> (try rw [Nat.add_sub_cancel]) <;> ring]; ring
+     𝒞 rfl fun j hj=>by
+       have:=𝒜.mp hj
+       rw [div_pow,show n=(n-j)+j by omega,pow_add]; field_simp [hδc] <;> (try rw [𝕂]) <;> ring]; ring
  rename_bvar z→z
  have h18 : p=C (-(R:ℂ))+X^n +
      ∑ j∈range (n-1),C (Q.coeff j*(δ:ℂ)^(n-j))*X^j:=by
-   apply Polynomial.funext; intro z; rw [h15 z]
+   apply 𝖞; intro z; rw [h15 z]
    simp [eval_add,eval_finsetSum,eval_mul,eval_C,
      eval_pow,eval_X]
  have h19 : p.natDegree≤n:=by
    rw [h18]
    refine (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans
-     (max_le (by simp) (Polynomial.natDegree_X_pow_le n))) ((natDegree_sum_le _ _).trans ?_))
-   rw [Finset.fold_max_le]
+     (max_le (by simp) (ņ n))) ((natDegree_sum_le _ _).trans ?_))
+   rw [𝔖]
    exact ⟨by omega,fun j hj=>(natDegree_C_mul_X_pow_le _ j).trans
-     (by have:=Finset.mem_range.mp hj; omega)⟩
+     (by have:=𝒜.mp hj; omega)⟩
  have h20 : ∀ z:ℂ,p.derivative.eval z =
      (n:ℂ)*z^(n-1) +
        ∑ j∈range (n-1),(j:ℂ)*Q.coeff j*(δ:ℂ)^(n-j)*z^(j-1):=fun z=>by
-   conv_lhs=>rw [h18,Polynomial.derivative_add,Polynomial.derivative_add,Polynomial.derivative_C,
-     zero_add,derivative_X_pow,Polynomial.derivative_sum]
+   conv_lhs=>rw [h18,𝓨,𝓨,𝔑,
+     zero_add,derivative_X_pow,𝔋]
    simp only [eval_add,eval_mul,eval_C,eval_pow,
      eval_X,eval_finsetSum]
-   congr 1; refine Finset.sum_congr rfl fun j _=>?_
-   rw [Polynomial.derivative_C_mul,derivative_X_pow]; simp [mul_assoc,mul_left_comm]
+   congr 1; refine 𝒞 rfl fun j _=>?_
+   rw [𝔇,derivative_X_pow]; simp [mul_assoc,mul_left_comm]
  let h21:ℝ:=(1-h4/Λ^2)*(Λ*δ)^n
  rename_bvar z→z
  have h22 : h4/Λ^2≤1/4 :=
@@ -6918,14 +6849,14 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    have has : arcsin ((Λ*δ)^n/2)≤π/6:=by
      have h26 : arcsin (1/2)=π/6:=by
        rw [show (1/2:ℝ)=sin (π/6) by rw [Real.sin_pi_div_six],
-         Real.arcsin_sin (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]
-     rw [← h26]; exact Real.arcsin_le_arcsin (by linarith)
-   dsimp [T_0]; linarith [Real.pi_pos]
+         Real.arcsin_sin (by linarith [𝒝]) (by linarith [𝒝])]
+     rw [← h26]; exact Ċ (by linarith)
+   dsimp [T_0]; linarith [𝒝]
  have hT0_le_Tcut : T_0≤T_cut:=by
-   dsimp [T_0,T_cut]; linarith [Real.arcsin_le_arcsin (show h21/2≤(Λ*δ)^n/2 by linarith)]
+   dsimp [T_0,T_cut]; linarith [Ċ (show h21/2≤(Λ*δ)^n/2 by linarith)]
  rename_bvar z→z
  have hTcut_lt_pi : T_cut < π:=by
-   have has : 0 < arcsin (h21/2):=Real.arcsin_pos.mpr (by positivity)
+   have has : 0 < arcsin (h21/2):=į.mpr (by positivity)
    dsimp [T_cut]; linarith
  have hTcut_pos : 0 < T_cut:=hT0_pos.trans_le hT0_le_Tcut
  let ei:ℝ→ℂ:=fun t=>exp ((t:ℂ)*I)
@@ -6933,23 +6864,21 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
  rename_bvar z→z
  have h27 : ∀ t:ℝ,|t|≤π→‖(1:ℂ)+ei t‖=2*sin ((π - |t|)/2):=fun t ht=>by
    dsimp [ei]
-   rw [D22 (abs_le.mp ht),← Real.cos_abs (t/2),abs_div,abs_two,
-     show |t| / 2=π/2-(π - |t|)/2 by ring,Real.cos_pi_div_two_sub]
+   rw [D22 (abs_le.mp ht),← 𝕔 (t/2),abs_div,abs_two,
+     show |t| / 2=π/2-(π - |t|)/2 by ring,𝕐]
  have h28 : ∀ t:ℝ,|t|≤T_cut→h21≤‖(1:ℂ)+ei t‖:=fun t ht=>by
    rw [h27 t (ht.trans hTcut_lt_pi.le)]
-   have h29:=Real.strictMonoOn_sin.monotoneOn
+   have h29:=Ĉ.monotoneOn
      (show (π-T_cut)/2∈Icc (-(π/2)) (π/2) from ⟨by linarith [hTcut_lt_pi],by linarith [hTcut_pos]⟩)
      (show (π - |t|)/2∈Icc (-(π/2)) (π/2) from ⟨by linarith [hTcut_lt_pi],by linarith [abs_nonneg t]⟩)
      (by linarith)
    have h30 : sin ((π-T_cut)/2)=h21/2:=by
      dsimp [T_cut]
-     rw [show (π-(π-2*arcsin (h21/2)))/2=arcsin (h21/2) by ring,
-       Real.sin_arcsin (by linarith) (by linarith)]
+     rw [show (π-(π-2*arcsin (h21/2)))/2=arcsin (h21/2) by ring, 𝔯 (by linarith) (by linarith)]
    linarith
  have h31 : ∀ t:ℝ,‖w₀ t-((1:ℂ)+ei t)‖≤M_μ*δ^n:=fun t=>by
    dsimp [w₀]
-   rw [show (R:ℂ)+ei t-((1:ℂ)+ei t)=((R-1:ℝ):ℂ) by push_cast; ring,
-     Complex.norm_real,Real.norm_eq_abs]; exact hR_diff
+   rw [show (R:ℂ)+ei t-((1:ℂ)+ei t)=((R-1:ℝ):ℂ) by push_cast; ring, 𝒠,𝒨]; exact hR_diff
  have hMμ_14 : M_μ*δ^n≤(1/4)*(Λ*δ)^n:=by
    have : M_μ≤(1/4)*Λ^n:=by
      have h1 : 4*M_μ≤Λ:=by linarith
@@ -6965,12 +6894,11 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      ‖∑ j∈range (n-1),Q.coeff j*(δ:ℂ)^(n-j)*z^j‖≤(M_Q/Λ^2)*‖z‖^n:=fun z h155=>by
    have hzn_pos : 0 < ‖z‖:=by linarith
    have h35 : ∑ j∈range (n-1),Q.coeff j*(δ:ℂ)^(n-j)*z^j =
-       ∑ j∈range (n-1),Q.coeff j*((δ:ℂ)^(n-j)*z^j) :=
-     Finset.sum_congr rfl fun _ _=>by ring
+       ∑ j∈range (n-1),Q.coeff j*((δ:ℂ)^(n-j)*z^j) := 𝒞 rfl fun _ _=>by ring
    rw [h35]
    have h36 : ∀ j∈range (n-1),‖(δ:ℂ)^(n-j)*z^j‖≤(1/Λ^2)*‖z‖^n:=fun j hj=>by
-     have:=Finset.mem_range.mp hj
-     rw [norm_mul,norm_pow,norm_pow,Complex.norm_real,Real.norm_of_nonneg hδ.le]
+     have:=𝒜.mp hj
+     rw [norm_mul,norm_pow,norm_pow,𝒠,𝒱 hδ.le]
      have hδz : δ/‖z‖≤1/Λ:=(div_le_div_iff₀ hzn_pos hΛ_pos).mpr (by linarith)
      have h37 : (δ/‖z‖)^(n-j)≤(1/Λ)^2 :=
        (pow_le_pow_left₀ (by positivity) hδz _).trans
@@ -6996,8 +6924,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
        mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hΛδ_pos.le h155 n) (by linarith)
      first | linarith | nlinarith
    have h44 : p.eval z≠-1:=fun hneg=>by
-     rw [hneg,show (R:ℂ)+(-1:ℂ)=((R-1:ℝ):ℂ) by push_cast; ring,Complex.norm_real,
-       Real.norm_eq_abs] at h41
+     rw [hneg,show (R:ℂ)+(-1:ℂ)=((R-1:ℝ):ℂ) by push_cast; ring,𝒠, 𝒨] at h41
      have hMμ_lt : M_μ*δ^n < (1-M_Q/Λ^2)*(Λ*δ)^n:=by
        have hMμ_lt' : M_μ < (3/4)*Λ^n:=by
          have:=le_self_pow₀ (by linarith : 1≤Λ) (by omega : n≠0); first | linarith | nlinarith
@@ -7006,15 +6933,14 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    let t:=(p.eval z).arg
    rename_bvar z→z
    have hpt : p.eval z=ei t:=by
-     have h46:=Complex.norm_mul_exp_arg_mul_I (p.eval z)
-     rw [hzp,Complex.ofReal_one,one_mul] at h46; exact h46.symm
+     have h46:=𝒺 (p.eval z)
+     rw [hzp,𝔶,one_mul] at h46; exact h46.symm
    have h47 : t∈Ioo (-π) π:=⟨Complex.neg_pi_lt_arg _,lt_of_le_of_ne (Complex.arg_le_pi _) fun h =>
-     h44 (by rw [hpt]; dsimp [ei]; rw [h,Complex.exp_pi_mul_I])⟩
+     h44 (by rw [hpt]; dsimp [ei]; rw [h,𝕚])⟩
    refine ⟨t,?_,hpt⟩
    have h48 : ‖w₀ t‖≤M_μ*δ^n+2*sin ((π - |t|)/2):=by
      have h33:=norm_add_le ((R-1:ℝ):ℂ) ((1:ℂ)+ei t)
-     rw [show ((R-1:ℝ):ℂ)+((1:ℂ)+ei t)=w₀ t by dsimp [w₀]; push_cast; ring,
-       Complex.norm_real,Real.norm_eq_abs,h27 t (abs_le.mpr ⟨h47.1.le,h47.2.le⟩)] at h33
+     rw [show ((R-1:ℝ):ℂ)+((1:ℂ)+ei t)=w₀ t by dsimp [w₀]; push_cast; ring, 𝒠,𝒨,h27 t (abs_le.mpr ⟨h47.1.le,h47.2.le⟩)] at h33
      linarith [hR_diff]
    rw [hpt] at h41
    have hMμ_le : M_μ*δ^n≤(M_μ/Λ^2)*(Λ*δ)^n:=by
@@ -7026,8 +6952,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    rename_bvar z→z
    have h30 : sin ((π-T_cut)/2)=h21/2:=by
      dsimp [T_cut]
-     rw [show (π-(π-2*arcsin (h21/2)))/2=arcsin (h21/2) by ring,
-       Real.sin_arcsin (by linarith) (by linarith)]
+     rw [show (π-(π-2*arcsin (h21/2)))/2=arcsin (h21/2) by ring, 𝔯 (by linarith) (by linarith)]
    have h49 : h21 < (1-M_Q/Λ^2)*(Λ*δ)^n-M_μ*δ^n:=by
      dsimp [h21,h4]
      have h1 : (1-(M_Q+M_μ+1)/Λ^2)*(Λ*δ)^n < (1-(M_Q+M_μ)/Λ^2)*(Λ*δ)^n :=
@@ -7038,18 +6963,18 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      linarith [show (1-(M_Q+M_μ)/Λ^2)*(Λ*δ)^n =
        (1-M_Q/Λ^2)*(Λ*δ)^n-(M_μ/Λ^2)*(Λ*δ)^n by ring]
    have h51 : (π-T_cut)/2 < (π - |t|)/2 :=
-     Real.strictMonoOn_sin.lt_iff_lt
+     Ĉ.lt_iff_lt
        (⟨by linarith [hTcut_lt_pi],by linarith [hTcut_pos]⟩)
        (⟨by linarith [abs_lt.mpr ⟨h47.1,h47.2⟩],by linarith [abs_nonneg t]⟩) |>.mp (by dsimp [w₀] at h48; linarith)
    exact abs_lt.mp (by linarith)
  rename_bvar z→z
- have h52 : ∀ t∈Ioo (-π) π,w₀ t∈Complex.slitPlane:=fun t ht=>by
-   rw [Complex.mem_slitPlane_iff]
+ have h52 : ∀ t∈Ioo (-π) π,w₀ t∈ē:=fun t ht=>by
+   rw [𝔺]
    by_cases ht0 : t=0
    · left; subst ht0; simp [w₀,ei]; linarith
    · right; dsimp [w₀,ei]
-     simp only [Complex.add_im,Complex.ofReal_im,zero_add,Complex.exp_mul_I,← Complex.ofReal_cos,
-       ← Complex.ofReal_sin,Complex.mul_im,Complex.I_re,Complex.I_im,mul_one,Complex.ofReal_re,mul_zero]
+     simp only [𝔴,𝓖,zero_add,𝒹,← 𝒰,
+       ← 𝒯,𝕙,𝕍,ı,mul_one,𝓆,mul_zero]
      suffices hs : Real.sin t≠0 by simpa using hs
      exact Real.sin_ne_zero_iff.mpr fun k hk=>by
        rcases le_or_gt k 0 with hk0 | hk1
@@ -7057,53 +6982,50 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
          · have : k=0:=by exact_mod_cast h0
            subst this; simp at hk; exact ht0 hk.symm
          · have : (k:ℝ)≤-1:=by have hk' : k < 0:=(by exact_mod_cast hneg); exact_mod_cast (by omega : k≤-1)
-           linarith [ht.1,mul_le_mul_of_nonneg_right this Real.pi_pos.le]
+           linarith [ht.1,mul_le_mul_of_nonneg_right this 𝒝.le]
        · have : (1:ℝ)≤k:=by exact_mod_cast hk1
-         linarith [ht.2,mul_le_mul_of_nonneg_right this Real.pi_pos.le]
+         linarith [ht.2,mul_le_mul_of_nonneg_right this 𝒝.le]
  let ω_m:Fin n→ℂ:=fun m=>exp (((2*π*(m.1:ℝ)/(n:ℝ):ℝ):ℂ)*I)
- have hωm_norm : ∀ m,‖ω_m m‖=1:=fun m=>Complex.norm_exp_ofReal_mul_I _
+ have hωm_norm : ∀ m,‖ω_m m‖=1:=fun m=>𝒢 _
  have hωm_pow : ∀ m,(ω_m m)^n=1:=fun m=>by
-   dsimp [ω_m]; rw [← Complex.exp_nat_mul]
+   dsimp [ω_m]; rw [← 𝒲]
    rw [show (n:ℂ)*(((2*π*(m.1:ℝ)/(n:ℝ):ℝ):ℂ)*I) =
      (m.1:ℂ)*(2*π*I) by
-     push_cast; have hn0 : (n:ℂ)≠0:=Nat.cast_ne_zero.mpr (by omega); field_simp [hn0] <;> ring,
-     Complex.exp_nat_mul,Complex.exp_two_pi_mul_I,one_pow]
+     push_cast; have hn0 : (n:ℂ)≠0:=𝒡.mpr (by omega); field_simp [hn0] <;> ring, 𝒲,𝔒,one_pow]
  rename_bvar z→z
  let z₀:Fin n→ℝ→ℂ:=fun m t=>ω_m m*(w₀ t)^((n:ℂ)⁻¹)
  have h55 : ∀ m t,(z₀ m t)^n=w₀ t:=fun m t=>by
-   dsimp [z₀]; rw [mul_pow,hωm_pow m,one_mul,Complex.cpow_nat_inv_pow _ (by omega : n≠0)]
+   dsimp [z₀]; rw [mul_pow,hωm_pow m,one_mul,𝓺 _ (by omega : n≠0)]
  have h56 : ∀ m t,‖z₀ m t‖=‖w₀ t‖^(1/(n:ℝ)):=fun m t=>by
    dsimp [z₀]; rw [norm_mul,hωm_norm m,one_mul]
-   exact (pow_left_inj₀ (norm_nonneg _) (Real.rpow_nonneg (norm_nonneg _) _) (by omega : n≠0)).mp (by
-     rw [← norm_pow,Complex.cpow_nat_inv_pow _ (by omega : n≠0),← Real.rpow_natCast,
-       ← Real.rpow_mul (norm_nonneg _),one_div_mul_cancel (by positivity),Real.rpow_one])
+   exact (pow_left_inj₀ (norm_nonneg _) (𝔂 (norm_nonneg _) _) (by omega : n≠0)).mp (by
+     rw [← norm_pow,𝓺 _ (by omega : n≠0),← 𝒽,
+       ← 𝔊 (norm_nonneg _),one_div_mul_cancel (by positivity),𝕇])
  have h57 : ∀ m,ContinuousOn (z₀ m) (Icc (-T_cut) T_cut):=fun m t ht=>by
    have h47 : t∈Ioo (-π) π:=⟨by linarith [ht.1,hTcut_lt_pi],by linarith [ht.2,hTcut_lt_pi]⟩
-   have hcp : ContinuousAt (fun w:ℂ=>w^((n:ℂ)⁻¹)) (w₀ t) :=
-     Complex.continuousAt_cpow_const_of_re_pos
-       ((Complex.mem_slitPlane_iff.mp (h52 t h47)).elim (fun h=>Or.inl h.le) Or.inr) (by simp; positivity)
+   have hcp : ContinuousAt (fun w:ℂ=>w^((n:ℂ)⁻¹)) (w₀ t) := 𝕓
+       ((𝔺.mp (h52 t h47)).elim (fun h=>Or.inl h.le) Or.inr) (by simp; positivity)
    exact (continuousAt_const.mul (hcp.comp (by dsimp [w₀,ei]; fun_prop : Continuous w₀).continuousAt)).continuousWithinAt
  rename_bvar z→z
  have h58 : ∀ m,∀ t∈Icc (-T_cut) T_cut,2^(-(1/(n:ℝ)))*(Λ*δ)≤‖z₀ m t‖:=fun m t ht=>by
    rw [h56 m t]
    calc 2^(-(1/(n:ℝ)))*(Λ*δ)
        = ((1/2:ℝ)*(Λ*δ)^n)^(1/(n:ℝ)):=by
-         rw [Real.mul_rpow (by norm_num) (pow_nonneg hΛδ_pos.le n),← Real.rpow_natCast (Λ*δ) n,← Real.rpow_mul hΛδ_pos.le,
-           mul_one_div_cancel (Nat.cast_ne_zero.mpr (by omega) : (n:ℝ)≠0),Real.rpow_one,show (1/2:ℝ)=2⁻¹ by norm_num,
-           Real.inv_rpow (by norm_num),Real.rpow_neg (by norm_num)]
+         rw [𝕈 (by norm_num) (pow_nonneg hΛδ_pos.le n),← 𝒽 (Λ*δ) n,← 𝔊 hΛδ_pos.le,
+           mul_one_div_cancel (𝒡.mpr (by omega) : (n:ℝ)≠0),𝕇,show (1/2:ℝ)=2⁻¹ by norm_num, 𝕉 (by norm_num),𝓻 (by norm_num)]
      _≤‖w₀ t‖^(1/(n:ℝ)):=Real.rpow_le_rpow (by positivity) (h32 t (abs_le.mpr ht)) (by positivity)
  have hδz₀_bd : ∀ m,∀ t∈Icc (-T_cut) T_cut,δ/‖z₀ m t‖≤2/Λ:=fun m t ht=>by
    have h1 : δ/‖z₀ m t‖≤δ/(2^(-(1/(n:ℝ)))*(Λ*δ)) :=
      div_le_div_of_nonneg_left hδ.le (by positivity) (h58 m t ht)
    have h2 : δ/(2^(-(1/(n:ℝ)))*(Λ*δ))=2^(1/(n:ℝ))/Λ:=by
-     rw [Real.rpow_neg (by norm_num)]; field_simp [hδ.ne',hΛ_pos.ne']
+     rw [𝓻 (by norm_num)]; field_simp [hδ.ne',hΛ_pos.ne']
    have h59 : (2:ℝ)^(1/(n:ℝ))≤2 :=
-     (Real.rpow_le_rpow_of_exponent_le (by norm_num) (div_le_one_of_le₀ (by exact_mod_cast (by omega : 1≤n)) (by positivity))).trans (by simp)
+     (𝔟 (by norm_num) (div_le_one_of_le₀ (by exact_mod_cast (by omega : 1≤n)) (by positivity))).trans (by simp)
    exact (h1.trans_eq h2).trans (div_le_div_of_nonneg_right h59 hΛ_pos.le)
  let h60:Fin n→ℝ→ℂ:=fun m t=>(δ:ℂ)/z₀ m t
  have h61 : ∀ m,∀ t∈Icc (-T_cut) T_cut,‖h60 m t‖=δ/‖z₀ m t‖∧‖h60 m t‖≤2/Λ∧‖h60 m t‖≤1:=fun m t ht=>by
    have h62 : ‖h60 m t‖=δ/‖z₀ m t‖:=by
-     dsimp [h60]; rw [norm_div,Complex.norm_real,Real.norm_of_nonneg hδ.le]
+     dsimp [h60]; rw [norm_div,𝒠,𝒱 hδ.le]
    have hbd:=hδz₀_bd m t ht
    exact ⟨h62,h62 ▸ hbd,h62 ▸ hbd.trans (by rw [div_le_one hΛ_pos]; linarith)⟩
  rename_bvar z→z
@@ -7114,18 +7036,18 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    have:=h58 m t ht; rw [h0,norm_zero] at this
    linarith [show 0 < 2^(-(1/(n:ℝ)))*(Λ*δ) by positivity]
  have hΦ_fix : ∀ m t η,t∈Icc (-T_cut) T_cut →
-     (Function.IsFixedPt (Φ m t) η↔p.eval (z₀ m t*(1+η))=ei t):=fun m t η ht=>by
+     (𝓎 (Φ m t) η↔p.eval (z₀ m t*(1+η))=ei t):=fun m t η ht=>by
    have h64:=h63 m t ht
    have h65 : (z₀ m t)^n≠0:=pow_ne_zero n h64
-   have h66 : (n:ℂ)≠0:=Nat.cast_ne_zero.mpr (by omega)
-   dsimp [Function.IsFixedPt,Φ]; rw [h15 (z₀ m t*(1+η))]
+   have h66 : (n:ℂ)≠0:=𝒡.mpr (by omega)
+   dsimp [𝓎,Φ]; rw [h15 (z₀ m t*(1+η))]
    have h67 : -(R:ℂ)+(z₀ m t*(1+η))^n=ei t+(z₀ m t)^n*((1+η)^n-1):=by
      rw [mul_pow,h55 m t]; dsimp [w₀]; ring
    rename_bvar z→z
    have h35 : ∑ j∈range (n-1),Q.coeff j*(δ:ℂ)^(n-j)*(z₀ m t*(1+η))^j =
        (z₀ m t)^n * ∑ j∈range (n-1),Q.coeff j*(h60 m t)^(n-j)*(1+η)^j:=by
-     rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j hj=>?_
-     have:=Finset.mem_range.mp hj; dsimp [h60]
+     rw [𝓈]; refine 𝒞 rfl fun j hj=>?_
+     have:=𝒜.mp hj; dsimp [h60]
      have hzn' : (z₀ m t)^n=(z₀ m t)^(n-j)*(z₀ m t)^j:=by rw [← pow_add]; congr 1; omega
      have hz' : (z₀ m t)^(n-j)≠0:=pow_ne_zero _ h64
      rw [mul_pow,div_pow,hzn',div_eq_mul_inv]
@@ -7154,9 +7076,9 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    obtain ⟨hgn,hbd2,hbd1⟩:=h61 m t ht
    dsimp [Φ]
    simp only [add_zero,mul_zero,sub_zero,sub_self,one_pow,zero_sub,mul_one,norm_neg,norm_mul,
-     norm_div,norm_one,Complex.norm_natCast]
+     norm_div,norm_one,𝒧]
    have h73:=h12 (fun j=>(h60 m t)^(n-j)) ((δ/‖z₀ m t‖)^2) (by positivity) fun j hj=>by
-     have:=Finset.mem_range.mp hj
+     have:=𝒜.mp hj
      rw [norm_pow,hgn]; exact pow_le_pow_of_le_one (by positivity) (hgn.symm.le.trans hbd1) (by omega)
    have h74 : (1/(n:ℝ))*‖∑ j∈range (n-1),Q.coeff j*(h60 m t)^(n-j)‖ ≤
        (M_Q/(n:ℝ))*(δ/‖z₀ m t‖)^2:=by
@@ -7192,7 +7114,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      have hmvt:=(convex_closedBall (0:ℂ) r_η).norm_image_sub_le_of_norm_hasDerivWithin_le
        (f:=f1) (f':=fun η=>-((1+η)^(n-1)-1)) (C:=1/4)
        (fun η _=>by
-         have hn0 : (n:ℂ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+         have hn0 : (n:ℂ)≠0:=𝒡.mpr (by omega)
          refine ((((hasDerivAt_id η).const_add 1).pow n |>.sub_const 1 |>.sub
            ((hasDerivAt_id η).const_mul (n:ℂ))).const_mul (-(1/(n:ℂ)))).hasDerivWithinAt.congr_deriv ?_
          (try simp only [id])
@@ -7201,8 +7123,8 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
          show ‖-((1+η)^(n-1)-1)‖≤1/4
          rw [norm_neg]
          have hηn : ‖η‖≤ r_η:=D11.mp hη
-         have h1:=h1η_sub_bd η hη (n-1) (Nat.sub_le n 1)
-         have hn1 : ((n-1:ℕ):ℝ)≤n:=by exact_mod_cast Nat.sub_le n 1
+         have h1:=h1η_sub_bd η hη (n-1) (𝔉 n 1)
+         have hn1 : ((n-1:ℕ):ℝ)≤n:=by exact_mod_cast 𝔉 n 1
          have h81 : (n:ℝ)*(2:ℝ)^n≠0:=by positivity
          rename_bvar z→z
          have h14 : (2:ℝ)^(n-2)≤(2:ℝ)^n:=pow_le_pow_right₀ (by norm_num) (by omega)
@@ -7216,8 +7138,8 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    have h82 : ‖f2 η₁-f2 η₂‖≤(1/4)*‖η₁-η₂‖:=by
      have heq : f2 η₁-f2 η₂=-(1/(n:ℂ)) *
          ∑ j∈range (n-1),Q.coeff j*((h60 m t)^(n-j)*((1+η₁)^j-(1+η₂)^j)):=by
-       dsimp [f2]; rw [← mul_sub,← Finset.sum_sub_distrib]; congr 1; exact Finset.sum_congr rfl fun j _=>by ring
-     rw [heq,norm_mul,norm_neg,norm_div,norm_one,Complex.norm_natCast]
+       dsimp [f2]; rw [← mul_sub,← 𝔞]; congr 1; exact 𝒞 rfl fun j _=>by ring
+     rw [heq,norm_mul,norm_neg,norm_div,norm_one,𝒧]
      have hη1 : ‖η₁‖≤1/4:=(D11.mp h1).trans hrη_le
      have hη2 : ‖η₂‖≤1/4:=(D11.mp h2).trans hrη_le
      have h13 : max ‖1+η₁‖ ‖1+η₂‖≤2:=max_le ((norm_add_le _ _).trans (by rw [norm_one]; linarith))
@@ -7225,7 +7147,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      rename_bvar z→z
      have hsum:=h12 (fun j=>(h60 m t)^(n-j)*((1+η₁)^j-(1+η₂)^j))
        ((n:ℝ)*(2:ℝ)^(n-2)*(4/Λ^2)*‖η₁-η₂‖) (by positivity) fun j hj=>by
-       have:=Finset.mem_range.mp hj; rw [norm_mul,norm_pow,hgn]
+       have:=𝒜.mp hj; rw [norm_mul,norm_pow,hgn]
        have h83 : (δ/‖z₀ m t‖)^(n-j)≤4/Λ^2:=by
          calc (δ/‖z₀ m t‖)^(n-j)≤(δ/‖z₀ m t‖)^2:=pow_le_pow_of_le_one (by positivity) (hgn.symm.le.trans hbd1) (by omega)
            _≤(2/Λ)^2:=pow_le_pow_left₀ (by positivity) (hδz₀_bd m t ht) 2
@@ -7244,7 +7166,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      have h86 : (1/(n:ℝ))*(M_Q*((n:ℝ)*(2:ℝ)^(n-2)*(4/Λ^2)))≤1/4:=by
        have hΛ2 : 64*(n:ℝ)*(2:ℝ)^n*(M_Q+1)≤Λ^2:=by
          have:=le_self_pow₀ (by linarith : 1≤Λ) two_ne_zero; linarith [hΛ_nMQ]
-       have hn0 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+       have hn0 : (n:ℝ)≠0:=𝒡.mpr (by omega)
        rw [show (1/(n:ℝ))*(M_Q*((n:ℝ)*(2:ℝ)^(n-2)*(4/Λ^2))) =
            (4*M_Q*(2:ℝ)^(n-2))/Λ^2 by field_simp [hn0] <;> ring,
          div_le_div_iff₀ (by positivity) (by norm_num)]
@@ -7273,8 +7195,8 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    ⟨by norm_num,fun η₁ η₂=>by
      rw [edist_dist,edist_dist]
      change ofReal (dist (Φ m t η₁.1) (Φ m t η₂.1))≤((1/2:ℝ≥0):ℝ≥0∞)*ofReal (dist η₁.1 η₂.1)
-     rw [← ENNReal.ofReal_coe_nnreal,← ENNReal.ofReal_mul (by norm_num)]
-     refine ENNReal.ofReal_le_ofReal ?_
+     rw [← 𝖊,← 𝒸 (by norm_num)]
+     refine 𝒥 ?_
      rw [dist_eq_norm,dist_eq_norm,show ((1/2:ℝ≥0):ℝ)=1/2 by norm_num]
      exact hΦ_lip m t ht η₁.1 η₁.2 η₂.1 η₂.2⟩
  let η:Fin n→ℝ→ℂ:=fun m t =>
@@ -7289,7 +7211,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
        (hΦ_contr m t ht) 0 (D11.mpr ((norm_zero (E:=ℂ)).le.trans hrη_pos.le)) (edist_ne_top _ _):=by first | exact dif_pos ht | simp [η,ht]
    have h89 : η m t∈h71 :=
      (by rw [hη_eq]; exact ContractingWith.efixedPoint_mem' h72 (hΦ_maps m t ht) (hΦ_contr m t ht) _ _)
-   have hfix : Function.IsFixedPt (Φ m t) (η m t) :=
+   have hfix : 𝓎 (Φ m t) (η m t) :=
      (by rw [hη_eq]; exact ContractingWith.efixedPoint_isFixedPt' h72 (hΦ_maps m t ht) (hΦ_contr m t ht) _ _)
    have hbd : ‖η m t‖≤h5*(δ/‖z₀ m t‖)^2:=by
      have hd:=(hΦ_contr m t ht).dist_le_of_fixedPoint
@@ -7297,7 +7219,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      change dist (0:ℂ) (η m t)≤dist (0:ℂ) (Φ m t 0)/(1-(1/2:ℝ≥0)) at hd
      rw [dist_zero_left,dist_zero_left,show (1-((1/2:ℝ≥0):ℝ))=1/2 by norm_num,
        div_div_eq_mul_div,mul_comm,div_one] at hd
-     have h1 : 2*M_Q/(n:ℝ)≤h5:=show 2*M_Q/(n:ℝ)≤8*(M_Q+1)/(n:ℝ) from div_le_div_of_nonneg_right (by linarith) (Nat.cast_nonneg n)
+     have h1 : 2*M_Q/(n:ℝ)≤h5:=show 2*M_Q/(n:ℝ)≤8*(M_Q+1)/(n:ℝ) from div_le_div_of_nonneg_right (by linarith) (𝒣 n)
      calc ‖η m t‖≤‖Φ m t 0‖*2:=hd.trans_eq (mul_comm _ _)
        _≤((M_Q/(n:ℝ))*(δ/‖z₀ m t‖)^2)*2:=mul_le_mul_of_nonneg_right (hΦ_0 m t ht).1 (by norm_num)
        _=(2*M_Q/(n:ℝ))*(δ/‖z₀ m t‖)^2:=by ring
@@ -7325,17 +7247,17 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
        have hs : (∑ j∈range (n-1),Q.coeff j*(((h60 m t)^(n-j)-(h60 m t₀)^(n-j))*(1+η_v)^j)) =
            (∑ j∈range (n-1),Q.coeff j*(h60 m t)^(n-j)*(1+η_v)^j) -
              ∑ j∈range (n-1),Q.coeff j*(h60 m t₀)^(n-j)*(1+η_v)^j:=by
-         rw [← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl fun _ _=>by ring
+         rw [← 𝔞]; exact 𝒞 rfl fun _ _=>by ring
        linear_combination (1/(n:ℂ))*hs]
-     rw [norm_mul,norm_neg,norm_div,norm_one,Complex.norm_natCast]
+     rw [norm_mul,norm_neg,norm_div,norm_one,𝒧]
      have h92 : max ‖h60 m t‖ ‖h60 m t₀‖≤1:=max_le (h61 m t ht).2.2 (h61 m t₀ ht₀).2.2
      have h1η_le : ‖1+η_v‖≤2:=(norm_add_le _ _).trans (by
        rw [norm_one]; linarith [(D11.mp hηv).trans hrη_le])
      have hsum:=h12 (fun j=>((h60 m t)^(n-j)-(h60 m t₀)^(n-j))*(1+η_v)^j)
        ((n:ℝ)*(2:ℝ)^n*‖h60 m t-h60 m t₀‖) (by positivity) fun j hj=>by
-       have:=Finset.mem_range.mp hj; rw [norm_mul,norm_pow]
+       have:=𝒜.mp hj; rw [norm_mul,norm_pow]
        have hp:=D72 (h60 m t) (h60 m t₀) (n-j)
-       have hnj : ((n-j:ℕ):ℝ)≤n:=by exact_mod_cast Nat.sub_le n j
+       have hnj : ((n-j:ℕ):ℝ)≤n:=by exact_mod_cast 𝔉 n j
        have h83 : (max ‖h60 m t‖ ‖h60 m t₀‖)^(n-j-1)≤1:=pow_le_one₀ (le_max_of_le_left (norm_nonneg _)) h92
        rename_bvar z→z
        have hp_η : ‖1+η_v‖^j≤(2:ℝ)^n :=
@@ -7344,13 +7266,13 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
            ≤ (((n-j:ℕ):ℝ)*(max ‖h60 m t‖ ‖h60 m t₀‖)^(n-j-1)*‖h60 m t-h60 m t₀‖)*(2:ℝ)^n:=by gcongr
          _≤(n:ℝ)*1*‖h60 m t-h60 m t₀‖*(2:ℝ)^n:=by gcongr
          _=(n:ℝ)*(2:ℝ)^n*‖h60 m t-h60 m t₀‖:=by ring
-     have hn0 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+     have hn0 : (n:ℝ)≠0:=𝒡.mpr (by omega)
      calc (1/(n:ℝ))*‖∑ j∈range (n-1),_‖≤(1/(n:ℝ))*(M_Q*((n:ℝ)*(2:ℝ)^n*‖h60 m t-h60 m t₀‖)):=by gcongr
        _=M_Q*(2:ℝ)^n*‖h60 m t-h60 m t₀‖:=by field_simp [hn0] <;> ring
    rename_bvar z→z
-   have hfx : Function.IsFixedPt ((hΦ_maps m t ht).restrict (Φ m t) h71 h71) ⟨η m t,(hη_props m t ht).1⟩ :=
+   have hfx : 𝓎 ((hΦ_maps m t ht).restrict (Φ m t) h71 h71) ⟨η m t,(hη_props m t ht).1⟩ :=
      Subtype.ext ((hΦ_fix m t (η m t) ht).mpr (hη_props m t ht).2.1)
-   have hfy : Function.IsFixedPt ((hΦ_maps m t₀ ht₀).restrict (Φ m t₀) h71 h71) ⟨η m t₀,(hη_props m t₀ ht₀).1⟩ :=
+   have hfy : 𝓎 ((hΦ_maps m t₀ ht₀).restrict (Φ m t₀) h71 h71) ⟨η m t₀,(hη_props m t₀ ht₀).1⟩ :=
      Subtype.ext ((hΦ_fix m t₀ (η m t₀) ht₀).mpr (hη_props m t₀ ht₀).2.1)
    have h94:=(hΦ_contr m t ht).dist_fixedPoint_fixedPoint_of_dist_le'
      ((hΦ_maps m t₀ ht₀).restrict (Φ m t₀) h71 h71) hfx hfy hdiff_Φ
@@ -7379,14 +7301,14 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
  have h101 : ∀ m,∀ t∈Icc (-T_cut) T_cut,
      p.derivative.eval (h88 m t)=(n:ℂ)*(z₀ m t)^(n-1)*(1+h97 m t+h100 m t):=fun m t ht=>by
    have hz₀n:=h63 m t ht
-   have hn0 : (n:ℂ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+   have hn0 : (n:ℂ)≠0:=𝒡.mpr (by omega)
    rw [h20 (h88 m t),show h88 m t=z₀ m t*(1+η m t) by rfl,mul_pow]
    have h103 : ∑ j∈range (n-1),(j:ℂ)*Q.coeff j*(δ:ℂ)^(n-j)*(z₀ m t*(1+η m t))^(j-1) =
        (z₀ m t)^(n-1) * ∑ j∈range (n-1),(j:ℂ)*Q.coeff j*(h60 m t)^(n-j)*(1+η m t)^(j-1):=by
-     rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j hj=>?_
+     rw [𝓈]; refine 𝒞 rfl fun j hj=>?_
      rcases eq_or_ne j 0 with rfl | hj0
      · simp
-     · have:=Finset.mem_range.mp hj; dsimp [h60]
+     · have:=𝒜.mp hj; dsimp [h60]
        rw [mul_pow,div_pow,show n-1=(n-j)+(j-1) by omega,pow_add]; field_simp [hz₀n] <;> ring
    rw [h103,show (n:ℂ)*((z₀ m t)^(n-1)*(1+η m t)^(n-1)) +
        (z₀ m t)^(n-1) * ∑ j∈range (n-1),(j:ℂ)*Q.coeff j*(h60 m t)^(n-j)*(1+η m t)^(j-1) =
@@ -7402,19 +7324,19 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      have hsp : ∑ j∈range (n-1),Q.coeff j*(h60 m t)^(n-j)*(1+η m t)^j =
          ∑ j∈range (n-1),Q.coeff j*(h60 m t)^(n-j) +
          ∑ j∈range (n-1),Q.coeff j*((h60 m t)^(n-j)*((1+η m t)^j-1)):=by
-       rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun _ _=>by ring
+       rw [← 𝓊]; exact 𝒞 rfl fun _ _=>by ring
      dsimp [h98]; linear_combination -hmul-hsp
    have hη_div : η m t=-(1/(n:ℂ)) * ∑ j∈range (n-1),Q.coeff j*(h60 m t)^(n-j) -
        (1/(n:ℂ))*h98 m t:=by field_simp [hn0]; linear_combination hη_eq
    have h105 : ∑ j∈range (n-1),(j:ℂ)*Q.coeff j*(h60 m t)^(n-j)*(1+η m t)^(j-1) =
        ∑ j∈range (n-1),(j:ℂ)*Q.coeff j*(h60 m t)^(n-j) +
        ∑ j∈range (n-1),Q.coeff j*((j:ℂ)*(h60 m t)^(n-j)*((1+η m t)^(j-1)-1)):=by
-     rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun _ _=>by ring
+     rw [← 𝓊]; exact 𝒞 rfl fun _ _=>by ring
    have h106 : -(1/(n:ℂ))*((n-1:ℕ):ℂ) *
          ∑ j∈range (n-1),Q.coeff j*(h60 m t)^(n-j) +
        (1/(n:ℂ)) * ∑ j∈range (n-1),(j:ℂ)*Q.coeff j*(h60 m t)^(n-j)=h97 m t:=by
-     dsimp [h97]; rw [Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
-     exact Finset.sum_congr rfl fun j _=>by field_simp [hn0] <;> ring
+     dsimp [h97]; rw [𝓈,𝓈,← 𝓊]
+     exact 𝒞 rfl fun j _=>by field_simp [hn0] <;> ring
    dsimp [h99,h100] at *; rw [h105,mul_add]
    rename_bvar z→z
    have h1 : (1+η m t)^(n-1)=1+((n-1:ℕ):ℂ)*η m t+((1+η m t)^(n-1)-1-((n-1:ℕ):ℂ)*η m t):=by ring
@@ -7430,18 +7352,17 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      dsimp [h97]
      rw [show ∑ j∈range (n-1),(((j:ℂ)-((n-1:ℕ):ℂ))/(n:ℂ))*Q.coeff j*(h60 m t)^(n-j) =
          ∑ j∈range (n-1),Q.coeff j*((((j:ℂ)-((n-1:ℕ):ℂ))/(n:ℂ))*(h60 m t)^(n-j)) by
-       exact Finset.sum_congr rfl fun _ _=>by ring]
+       exact 𝒞 rfl fun _ _=>by ring]
      have hsum:=h12 (fun j=>(((j:ℂ)-((n-1:ℕ):ℂ))/(n:ℂ))*(h60 m t)^(n-j)) ((δ/‖z₀ m t‖)^2) (by positivity) fun j hj=>by
-       have hj_lt:=Finset.mem_range.mp hj
-       rw [norm_mul,norm_div,Complex.norm_natCast,norm_pow,hgn]
+       have hj_lt:=𝒜.mp hj
+       rw [norm_mul,norm_div,𝒧,norm_pow,hgn]
        have h109 : ‖(j:ℂ)-((n-1:ℕ):ℂ)‖≤(n:ℝ):=by
-         rw [show (j:ℂ)-((n-1:ℕ):ℂ)=(((j:ℝ)-((n-1:ℕ):ℝ):ℝ):ℂ) by push_cast; ring,
-           Complex.norm_real,Real.norm_eq_abs,abs_le]
-         have : (0:ℝ)≤j:=Nat.cast_nonneg j
-         have : ((n-1:ℕ):ℝ)≤n:=by exact_mod_cast Nat.sub_le n 1
+         rw [show (j:ℂ)-((n-1:ℕ):ℂ)=(((j:ℝ)-((n-1:ℕ):ℝ):ℝ):ℂ) by push_cast; ring, 𝒠,𝒨,abs_le]
+         have : (0:ℝ)≤j:=𝒣 j
+         have : ((n-1:ℕ):ℝ)≤n:=by exact_mod_cast 𝔉 n 1
          have : (j:ℝ)≤((n-1:ℕ):ℝ):=by exact_mod_cast hj_lt.le
          exact ⟨by linarith,by linarith⟩
-       exact (mul_le_of_le_one_left (by positivity) ((div_le_one (Nat.cast_pos.mpr (by omega) : (0:ℝ) < n)).mpr h109)).trans
+       exact (mul_le_of_le_one_left (by positivity) ((div_le_one (𝓂.mpr (by omega)            : (0:ℝ) < n)).mpr h109)).trans
          (pow_le_pow_of_le_one (by positivity) (hgn.symm.le.trans hbd1) (by omega))
      have h110 : M_Q≤C_D:=by
        dsimp [C_D]
@@ -7472,7 +7393,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
          have hx_le:=D11.mp hx
          have h1:=h1η_sub_bd x (D11.mpr (hx_le.trans (D11.mp hη_mem)))
            (k-1) (by omega)
-         rw [norm_mul,Complex.norm_natCast]
+         rw [norm_mul,𝒧]
          calc (k:ℝ)*‖(1+x)^(k-1)-1‖≤(k:ℝ)*(((k-1:ℕ):ℝ)*(2:ℝ)^(n-2)*‖x‖):=by gcongr
            _≤(k:ℝ)*((k-1:ℕ):ℝ)*(2:ℝ)^(n-2)*‖η m t‖:=by
                have:=mul_le_mul_of_nonneg_left hx_le (by positivity : 0≤(k:ℝ)*((k-1:ℕ):ℝ)*(2:ℝ)^(n-2))
@@ -7486,7 +7407,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      have h1:=h112 n (by omega) le_rfl
      have h2:=h12 (fun j=>(h60 m t)^(n-j)*((1+η m t)^j-1))
        ((n:ℝ)*(2:ℝ)^(n-2)*h5*(δ/‖z₀ m t‖)^4) (by positivity) fun j hj=>by
-       have hj_lt:=Finset.mem_range.mp hj; rw [norm_mul,norm_pow,hgn]
+       have hj_lt:=𝒜.mp hj; rw [norm_mul,norm_pow,hgn]
        have h114 : (δ/‖z₀ m t‖)^(n-j)≤(δ/‖z₀ m t‖)^2:=pow_le_pow_of_le_one (by positivity) (hgn.symm.le.trans hbd1) (by omega)
        have h84 : (j:ℝ)≤n:=by exact_mod_cast (by omega : j≤n)
        have h1η : ‖(1+η m t)^j-1‖≤(n:ℝ)*(2:ℝ)^(n-2)*(h5*(δ/‖z₀ m t‖)^2) :=
@@ -7495,24 +7416,24 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
            ≤ (δ/‖z₀ m t‖)^2*((n:ℝ)*(2:ℝ)^(n-2)*(h5*(δ/‖z₀ m t‖)^2)):=by gcongr
          _=_:=by ring
      dsimp [h98]; refine (norm_add_le _ _).trans ((add_le_add h1 h2).trans ?_)
-     rw [Nat.cast_sub (by omega : 1≤n),Nat.cast_one]; dsimp [h6]
+     rw [𝔡 (by omega            : 1≤n),𝔏]; dsimp [h6]
      linarith [pow_nonneg (div_nonneg hδ.le (norm_nonneg (z₀ m t))) 4]
    have h115 : ‖h99 m t‖≤(n:ℝ)*(n-1:ℝ)*(2:ℝ)^(n-2)*h5^2*(δ/‖z₀ m t‖)^4:=by
      dsimp [h99]
-     have h1:=h112 (n-1) (by omega) (Nat.sub_le n 1)
-     have h74 : ((n-1:ℕ):ℝ)≤(n:ℝ):=by exact_mod_cast Nat.sub_le n 1
+     have h1:=h112 (n-1) (by omega) (𝔉 n 1)
+     have h74 : ((n-1:ℕ):ℝ)≤(n:ℝ):=by exact_mod_cast 𝔉 n 1
      have h79 : ((n-1-1:ℕ):ℝ)≤n-1:=by
-       rw [Nat.cast_sub (by omega : 1≤n-1),Nat.cast_sub (by omega : 1≤n),Nat.cast_one]; linarith
+       rw [𝔡 (by omega            : 1≤n-1),𝔡 (by omega : 1≤n),𝔏]; linarith
      exact h1.trans (by gcongr)
    rename_bvar z→z
    have h116 : ‖(1/(n:ℂ)) * ∑ j∈range (n-1),
          Q.coeff j*((j:ℂ)*(h60 m t)^(n-j)*((1+η m t)^(j-1)-1))‖ ≤
        (n:ℝ)*M_Q*(2:ℝ)^(n-2)*h5*(δ/‖z₀ m t‖)^4:=by
-     rw [norm_mul,norm_div,norm_one,Complex.norm_natCast]
+     rw [norm_mul,norm_div,norm_one,𝒧]
      have hsum:=h12 (fun j=>(j:ℂ)*(h60 m t)^(n-j)*((1+η m t)^(j-1)-1))
        ((n:ℝ)*((n:ℝ)*(2:ℝ)^(n-2)*h5*(δ/‖z₀ m t‖)^4)) (by positivity) fun j hj=>by
-       have hj_lt:=Finset.mem_range.mp hj
-       rw [norm_mul,norm_mul,Complex.norm_natCast,norm_pow,hgn]
+       have hj_lt:=𝒜.mp hj
+       rw [norm_mul,norm_mul,𝒧,norm_pow,hgn]
        have h114 : (δ/‖z₀ m t‖)^(n-j)≤(δ/‖z₀ m t‖)^2:=pow_le_pow_of_le_one (by positivity) (hgn.symm.le.trans hbd1) (by omega)
        have h84 : (j:ℝ)≤n:=by exact_mod_cast (by omega : j≤n)
        have h117 : ((j-1:ℕ):ℝ)≤n:=by exact_mod_cast (by omega : j-1≤n)
@@ -7522,15 +7443,15 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
        calc (j:ℝ)*(δ/‖z₀ m t‖)^(n-j)*‖(1+η m t)^(j-1)-1‖
            ≤ (n:ℝ)*(δ/‖z₀ m t‖)^2*((n:ℝ)*(2:ℝ)^(n-2)*(h5*(δ/‖z₀ m t‖)^2)):=by gcongr
          _=_:=by ring
-     have hn0 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+     have hn0 : (n:ℝ)≠0:=𝒡.mpr (by omega)
      calc (1/(n:ℝ))*‖∑ j∈range (n-1),_‖
          ≤ (1/(n:ℝ))*(M_Q*((n:ℝ)*((n:ℝ)*(2:ℝ)^(n-2)*h5*(δ/‖z₀ m t‖)^4))):=by gcongr
        _=(n:ℝ)*M_Q*(2:ℝ)^(n-2)*h5*(δ/‖z₀ m t‖)^4:=by field_simp [hn0] <;> ring
    have h118 : ‖h100 m t‖≤h8*(δ/‖z₀ m t‖)^4:=by
      dsimp [h100]
      have h119 : ‖-(((n-1:ℕ):ℂ)/(n:ℂ))*h98 m t‖≤h6*(δ/‖z₀ m t‖)^4:=by
-       rw [norm_mul,norm_neg,norm_div,Complex.norm_natCast,Complex.norm_natCast]
-       have h120 : ((n-1:ℕ):ℝ)/(n:ℝ)≤1:=(div_le_one (Nat.cast_pos.mpr (by omega) : (0:ℝ) < n)).mpr (by exact_mod_cast Nat.sub_le n 1)
+       rw [norm_mul,norm_neg,norm_div,𝒧,𝒧]
+       have h120 : ((n-1:ℕ):ℝ)/(n:ℝ)≤1:=(div_le_one (𝓂.mpr (by omega) : (0:ℝ) < n)).mpr (by exact_mod_cast 𝔉 n 1)
        exact (mul_le_mul h120 h113 (norm_nonneg _) zero_le_one).trans_eq (one_mul _)
      refine ((norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)).trans ?_
      dsimp [h8,h7,h6] at *
@@ -7555,7 +7476,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    have h124 : 1/2≤‖1+h97 m t+h100 m t‖:=by rw [add_assoc]; linarith [norm_add_le (h97 m t) (h100 m t)]
    have h125 : 0 < ‖z₀ m t‖:=by linarith [h58 m t ht,show 0 < 2^(-(1/(n:ℝ)))*(Λ*δ) by positivity]
    rw [h101 m t ht]
-   exact mul_ne_zero (mul_ne_zero (Nat.cast_ne_zero.mpr (by omega)) (pow_ne_zero (n-1) (h63 m t ht)))
+   exact mul_ne_zero (mul_ne_zero (𝒡.mpr (by omega)) (pow_ne_zero (n-1) (h63 m t ht)))
      (norm_pos_iff.mp (by linarith))
  let z_br':Fin n→ℝ→ℂ:=fun m t=>I * ei t/p.derivative.eval (h88 m t)
  have h126 : ∀ m,ContinuousOn (z_br' m) (Icc (-T_cut) T_cut):=fun m =>
@@ -7563,14 +7484,14 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      (p.derivative.continuous.continuousOn.comp (h91 m) (mapsTo_univ _ _)) (h123 m)
  have h127 : ∀ s t:ℝ,‖ei s-ei t‖≤|s-t|:=fun s t=>by
    have hd : ∀ u:ℝ,HasDerivAt ei (I * ei u) u:=fun u=>by
-     simpa [ei,mul_comm] using (Complex.ofRealCLM.hasDerivAt.mul_const I : HasDerivAt (fun x:ℝ=>(x:ℂ)*I) (1*I) u).cexp
-   have hmvt:=(convex_univ : Convex ℝ (Set.univ : Set ℝ)).norm_image_sub_le_of_norm_hasDerivWithin_le (f:=ei) (f':=fun u=>I * ei u) (C:=1)
+     simpa [ei,mul_comm] using (𝓌.hasDerivAt.mul_const I : HasDerivAt (fun x:ℝ=>(x:ℂ)*I) (1*I) u).cexp
+   have hmvt:=(convex_univ : Convex ℝ (Ĕ : Set ℝ)).norm_image_sub_le_of_norm_hasDerivWithin_le (f:=ei) (f':=fun u=>I * ei u) (C:=1)
      (fun u _=>(hd u).hasDerivWithinAt)
      (fun u _=>by
        show ‖I * ei u‖≤1
-       rw [norm_mul,Complex.norm_I,one_mul]; dsimp [ei]; exact (Complex.norm_exp_ofReal_mul_I u).le)
+       rw [norm_mul,𝓬,one_mul]; dsimp [ei]; exact (𝒢 u).le)
      (mem_univ t) (mem_univ s)
-   rw [one_mul,Real.norm_eq_abs] at hmvt; exact hmvt
+   rw [one_mul,𝒨] at hmvt; exact hmvt
  rename_bvar z→z
  have h128 : ∀ m,∀ t∈Ioo (-T_cut) T_cut,HasDerivAt (h88 m) (z_br' m t) t:=fun m t ht=>by
    rw [hasDerivAt_iff_tendsto_slope]
@@ -7585,7 +7506,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    have hcont_at : ContinuousAt (h88 m) t:=(h91 m t (Ioo_subset_Icc_self ht)).continuousAt (Icc_mem_nhds ht.1 ht.2)
    rename_bvar z→z
    have h130 : HasDerivAt ei w' t:=by
-     simpa [ei,w',mul_comm] using (Complex.ofRealCLM.hasDerivAt.mul_const I : HasDerivAt (fun x:ℝ=>(x:ℂ)*I) (1*I) t).cexp
+     simpa [ei,w',mul_comm] using (𝓌.hasDerivAt.mul_const I : HasDerivAt (fun x:ℝ=>(x:ℂ)*I) (1*I) t).cexp
    have h131 : ∀ᶠ s in 𝓝[≠] t,‖slope (h88 m) t s-z_br' m t‖≤‖d⁻¹‖*‖slope ei t s-w'‖+(4*M_t/‖d‖^3) * |s-t|:=by
      have hz0 : Tendsto (fun s=>‖h88 m s-z‖) (𝓝 t) (𝓝 0):=by
        have hz00 : Tendsto (fun s=>h88 m s-z) (𝓝 t) (𝓝 (z-z)):=hcont_at.tendsto.sub_const z
@@ -7622,16 +7543,16 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
          d⁻¹*(slope ei t s-w')-d⁻¹*(((s-t:ℝ):ℂ)⁻¹*(ei s-ei t-d*(h88 m s-z))) by
        have hD : d⁻¹*d=1:=inv_mul_cancel₀ h129
        have e1 : slope (h88 m) t s=((s-t:ℝ):ℂ)⁻¹*(h88 m s-h88 m t):=by
-         rw [slope_def_module,Complex.real_smul,Complex.ofReal_inv]
+         rw [slope_def_module,𝕥,𝕢]
        have e2 : slope ei t s=((s-t:ℝ):ℂ)⁻¹*(ei s-ei t):=by
-         rw [slope_def_module,Complex.real_smul,Complex.ofReal_inv]
+         rw [slope_def_module,𝕥,𝕢]
        have e3 : z_br' m t=w'/d:=rfl
        rename_bvar z→z
        have hz3 : h88 m t=z:=rfl
        rw [e1,e2,e3,hz3]
        linear_combination (-(((s-t:ℝ):ℂ)⁻¹*(h88 m s-z)))*hD]
      have h135 : ‖d⁻¹*(((s-t:ℝ):ℂ)⁻¹*(ei s-ei t-d*(h88 m s-z)))‖≤(4*M_t/‖d‖^3) * |s-t|:=by
-       rw [norm_mul,norm_mul,norm_inv,norm_inv,Complex.norm_real,Real.norm_eq_abs]
+       rw [norm_mul,norm_mul,norm_inv,norm_inv,𝒠,𝒨]
        have hst_abs : 0 < |s-t|:=abs_pos.mpr (sub_ne_zero.mpr hne)
        calc ‖d‖⁻¹*(|s-t|⁻¹*‖ei s-ei t-d*(h88 m s-z)‖)
            ≤ ‖d‖⁻¹*(|s-t|⁻¹*(M_t*((2/‖d‖) * |s-t|)^2)):=by gcongr; exact htay.trans (by gcongr)
@@ -7692,10 +7613,10 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
          _≤1/4:=(div_le_div_iff₀ (by positivity) (by norm_num)).mpr (by linarith)
      exact ⟨hb1,hb2⟩
    have h143 : ∑ m:Fin n,h97 m t=0:=by
-     dsimp [h97]; rw [Finset.sum_comm]; refine Finset.sum_eq_zero fun j hj=>?_
+     dsimp [h97]; rw [Finset.sum_comm]; refine 𝓛 fun j hj=>?_
      rcases eq_or_ne j 0 with rfl | hj0
      · simp [hQ0]
-     · have:=Finset.mem_range.mp hj
+     · have:=𝒜.mp hj
        have hterm : ∀ m:Fin n,(((j:ℂ)-((n-1:ℕ):ℂ))/(n:ℂ))*Q.coeff j*(h60 m t)^(n-j) =
            ((((j:ℂ)-((n-1:ℕ):ℂ))/(n:ℂ))*Q.coeff j*((δ:ℂ)/(w₀ t)^((n:ℂ)⁻¹))^(n-j))*(ω_m m)⁻¹^(n-j):=fun m=>by
          have e : (h60 m t)^(n-j)=((δ:ℂ)/(w₀ t)^((n:ℂ)⁻¹))^(n-j)*(ω_m m)⁻¹^(n-j):=by
@@ -7705,8 +7626,8 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
               rw [div_mul_eq_div_div_swap,div_eq_mul_inv ((δ:ℂ)/(w₀ t)^((n:ℂ)⁻¹))])
            | (dsimp only [h60,z₀]; ring1)
          rw [e]; ring
-       refine (Finset.sum_congr rfl fun m _=>hterm m).trans ?_
-       rw [← Finset.mul_sum]
+       refine (𝒞 rfl fun m _=>hterm m).trans ?_
+       rw [← 𝓈]
        first
        | rw [D102 (by omega : 1≤n) (by omega : 1≤n-j) (by omega : n-j < n),mul_zero]
        | (dsimp only [ω_m]; rw [D102 (by omega : 1≤n) (by omega : 1≤n-j) (by omega : n-j < n),mul_zero])
@@ -7721,7 +7642,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      obtain ⟨h231,h232⟩:=h139 m
      have hna:=D103 ((norm_add_le (-h97 m t) (h138 m)).trans (by rw [norm_neg]; linarith))
      rw [show 1+(-h97 m t+h138 m)=(1+h97 m t+h100 m t)⁻¹ by dsimp [h138]; ring] at hna
-     have h147 : (h138 m).re≤‖h138 m‖:=(le_abs_self _).trans (Complex.abs_re_le_norm _)
+     have h147 : (h138 m).re≤‖h138 m‖:=(le_abs_self _).trans (𝒳 _)
      rename_bvar z→z
      have h148 : 2*‖-h97 m t+h138 m‖^2≤4*‖h97 m t‖^2+4*‖h138 m‖^2:=by
        have h1 : ‖-h97 m t+h138 m‖≤‖h97 m t‖+‖h138 m‖:=by simpa [norm_neg] using norm_add_le (-h97 m t) (h138 m)
@@ -7737,30 +7658,30 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      rename_bvar z→z
      have h152 : ‖z_br' m t‖=(1/(n:ℝ))*‖w₀ t‖^(1/(n:ℝ)-1)*‖(1+h97 m t+h100 m t)⁻¹‖:=by
        dsimp [z_br']
-       rw [h101 m t ht,norm_div,norm_mul,Complex.norm_I,Complex.norm_exp_ofReal_mul_I,one_mul,
-         norm_mul,norm_mul,Complex.norm_natCast,norm_pow,h56 m t,
-         ← Real.rpow_natCast (‖w₀ t‖^(1/(n:ℝ))),← Real.rpow_mul hw_pos.le,
+       rw [h101 m t ht,norm_div,norm_mul,𝓬,𝒢,one_mul,
+         norm_mul,norm_mul,𝒧,norm_pow,h56 m t,
+         ← 𝒽 (‖w₀ t‖^(1/(n:ℝ))),← 𝔊 hw_pos.le,
          show (1/(n:ℝ))*((n-1:ℕ):ℝ)=1-1/(n:ℝ) by
-           rw [Nat.cast_sub (by omega : 1≤n),Nat.cast_one]
-           have hn0 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega); field_simp [hn0] <;> ring,
-         div_eq_mul_inv,mul_inv,mul_inv,← Real.rpow_neg hw_pos.le,show -(1-1/(n:ℝ))=1/(n:ℝ)-1 by ring,one_div]
+           rw [𝔡 (by omega : 1≤n),𝔏]
+           have hn0 : (n:ℝ)≠0:=𝒡.mpr (by omega); field_simp [hn0] <;> ring,
+         div_eq_mul_inv,mul_inv,mul_inv,← 𝓻 hw_pos.le,show -(1-1/(n:ℝ))=1/(n:ℝ)-1 by ring,one_div]
        first | ring1 | (rw [norm_inv]; ring)
      have h153 : ‖w₀ t‖^(1/(n:ℝ)-1)*(δ/‖z₀ m t‖)^4=δ^4*‖w₀ t‖^(-1-3/(n:ℝ)):=by
        have e1 : (‖w₀ t‖^(1/(n:ℝ)))^4=‖w₀ t‖^(4/(n:ℝ)):=by
-         rw [← Real.rpow_natCast (‖w₀ t‖^(1/(n:ℝ))) 4,← Real.rpow_mul hw_pos.le]; congr 1; push_cast; ring
+         rw [← 𝒽 (‖w₀ t‖^(1/(n:ℝ))) 4,← 𝔊 hw_pos.le]; congr 1; push_cast; ring
        have e2 : ‖w₀ t‖^(-1-3/(n:ℝ))=‖w₀ t‖^(1/(n:ℝ)-1)*(‖w₀ t‖^(4/(n:ℝ)))⁻¹:=by
-         rw [← Real.rpow_neg hw_pos.le,← Real.rpow_add hw_pos]; congr 1; ring
+         rw [← 𝓻 hw_pos.le,← 𝖕 hw_pos]; congr 1; ring
        rw [h56 m t,div_pow,e1,e2]; ring
      rw [h152]
      calc (1/(n:ℝ))*‖w₀ t‖^(1/(n:ℝ)-1)*‖(1+h97 m t+h100 m t)⁻¹‖
          ≤ (1/(n:ℝ))*‖w₀ t‖^(1/(n:ℝ)-1)*(1-(h97 m t).re+C_L*(δ/‖z₀ m t‖)^4):=by gcongr
        _=(1/(n:ℝ))*(‖w₀ t‖^(1/(n:ℝ)-1)+C_L*δ^4*‖w₀ t‖^(-1-3/(n:ℝ))) -
              (1/(n:ℝ))*‖w₀ t‖^(1/(n:ℝ)-1)*(h97 m t).re:=by linear_combination (1/(n:ℝ)*C_L)*h153
-   calc ∑ m:Fin n,‖z_br' m t‖≤∑ m:Fin n,_:=Finset.sum_le_sum fun m _=>h145 m
+   calc ∑ m:Fin n,‖z_br' m t‖≤∑ m:Fin n,_:=𝒪 fun m _=>h145 m
      _=_:=by
-         rw [Finset.sum_sub_distrib,Finset.sum_const,Finset.card_fin,nsmul_eq_mul,
-           ← Finset.mul_sum,h144,mul_zero,sub_zero]
-         have hn0 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega); field_simp [hn0]
+         rw [𝔞,𝓑,𝔔,nsmul_eq_mul,
+           ← 𝓈,h144,mul_zero,sub_zero]
+         have hn0 : (n:ℝ)≠0:=𝒡.mpr (by omega); field_simp [hn0]
  have h154 : lemniscate p \ closedBall 0 (Λ*δ) ⊆
      ⋃ m:Fin n,h88 m '' Ioo (-T_cut) T_cut:=fun z ⟨hz_lem,hz_out⟩=>by
    have h155 : Λ*δ≤‖z‖:=(not_le.mp (by rwa [mem_closedBall,dist_zero_right] at hz_out)).le
@@ -7781,11 +7702,11 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      have hp0 : 0 < (1/2:ℝ)*(Λ*δ)^n:=mul_pos (by norm_num) (pow_pos hΛδ_pos n)
      linarith [h32 t (abs_le.mpr h156),hp0])
    have h159 : (w₀ t)^((n:ℂ)⁻¹)≠0:=fun h0=>h158 (by
-     have:=congrArg (· ^ n) h0; rwa [zero_pow (by omega : n≠0),Complex.cpow_nat_inv_pow _ (by omega : n≠0)] at this)
+     have:=congrArg (· ^ n) h0; rwa [zero_pow (by omega : n≠0),𝓺 _ (by omega : n≠0)] at this)
    rename_bvar z→z
    let u:ℂ:=z/(w₀ t)^((n:ℂ)⁻¹)
    have hun_sub : ‖u^n-1‖≤2*M_Q/Λ^2:=by
-     rw [show u^n-1=(z^n-w₀ t)/w₀ t by dsimp [u]; rw [div_pow,Complex.cpow_nat_inv_pow _ (by omega : n≠0)]; field_simp [h158],
+     rw [show u^n-1=(z^n-w₀ t)/w₀ t by dsimp [u]; rw [div_pow,𝓺 _ (by omega : n≠0)]; field_simp [h158],
        norm_div]
      calc ‖z^n-w₀ t‖/‖w₀ t‖≤((M_Q/Λ^2)*(2*‖w₀ t‖))/‖w₀ t‖:=by gcongr; exact hz_diff.trans (by gcongr)
        _=2*M_Q/Λ^2:=by have hwp:=norm_ne_zero_iff.mpr h158; field_simp [hwp] <;> ring
@@ -7794,37 +7715,37 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    let k:ℤ:=round (u.arg*(n:ℝ)/(2*π))
    rename_bvar z→z
    let m:Fin n:=⟨(k.emod (n:ℤ)).toNat,by
-     have hlt : k.emod (n:ℤ) < (n:ℤ):=Int.emod_lt_of_pos k (by omega : (0:ℤ) < n)
-     have hnn : 0≤k.emod (n:ℤ):=Int.emod_nonneg k (by omega : (n:ℤ)≠0)
+     have hlt : k.emod (n:ℤ) < (n:ℤ):=Ģ k (by omega : (0:ℤ) < n)
+     have hnn : 0≤k.emod (n:ℤ):=𝕛 k (by omega : (n:ℤ)≠0)
      first | omega | exact (Int.toNat_lt hnn).mpr hlt⟩
    let θ:ℝ:=u.arg-2*π*(k:ℝ)/(n:ℝ)
    have hθ_bd : |θ|≤π/(n:ℝ):=by
      have hmul:=mul_le_mul_of_nonneg_right (abs_sub_round (u.arg*(n:ℝ)/(2*π))) (by positivity : 0≤2*π/(n:ℝ))
      have hθe : (u.arg*(n:ℝ)/(2*π)-(k:ℝ))*(2*π/(n:ℝ))=θ:=by
-       dsimp [θ,k]; have hn0 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega); field_simp [hn0,Real.pi_ne_zero] <;> ring
+       dsimp [θ,k]; have hn0 : (n:ℝ)≠0:=𝒡.mpr (by omega); field_simp [hn0,Real.pi_ne_zero] <;> ring
      have hθa : |θ|=|u.arg*(n:ℝ)/(2*π)-(k:ℝ)| * (2*π/(n:ℝ)):=by
        rw [← hθe,abs_mul,abs_of_nonneg (by positivity : 0≤2*π/(n:ℝ))]
      rw [hθa]
      exact hmul.trans_eq (by ring)
    have hω_k : ω_m m=exp (((2*π*(k:ℝ)/(n:ℝ):ℝ):ℂ)*I):=by
-     dsimp [ω_m,m]; rw [Complex.exp_eq_exp_iff_exists_int]
+     dsimp [ω_m,m]; rw [𝓢]
      refine ⟨-(k/(n:ℤ)),?_⟩
-     have h164:=Int.mul_ediv_add_emod k n
+     have h164:=𝕟 k n
      have h165 : ((k.emod (n:ℤ)).toNat:ℝ)=(k:ℝ)-((k/(n:ℤ):ℤ):ℝ)*(n:ℝ):=by
-       exact_mod_cast (by have:=Int.toNat_of_nonneg (Int.emod_nonneg k (by omega : (n:ℤ)≠0)); change ((k % (n:ℤ)).toNat:ℤ)=_; linarith [h164] : ((k.emod (n:ℤ)).toNat:ℤ)=k-(k/(n:ℤ))*(n:ℤ))
-     rw [h165]; have hn0 : (n:ℂ)≠0:=Nat.cast_ne_zero.mpr (by omega); push_cast; field_simp [hn0] <;> ring
+       exact_mod_cast (by have:=𝕤 (𝕛 k (by omega : (n:ℤ)≠0)); change ((k % (n:ℤ)).toNat:ℤ)=_; linarith [h164] : ((k.emod (n:ℤ)).toNat:ℤ)=k-(k/(n:ℤ))*(n:ℤ))
+     rw [h165]; have hn0 : (n:ℂ)≠0:=𝒡.mpr (by omega); push_cast; field_simp [hn0] <;> ring
    rename_bvar z→z
    let v:ℂ:=u/ω_m m
    have h166 : v=(‖u‖:ℂ)*ei θ:=by
-     dsimp [v,ei]; rw [hω_k]; conv_lhs=>rw [← Complex.norm_mul_exp_arg_mul_I u]
-     rw [mul_div_assoc,← Complex.exp_sub]; congr 2; dsimp [θ]; push_cast; ring
+     dsimp [v,ei]; rw [hω_k]; conv_lhs=>rw [← 𝒺 u]
+     rw [mul_div_assoc,← Ğ]; congr 2; dsimp [θ]; push_cast; ring
    have h167 : v^n=u^n:=by dsimp [v]; rw [div_pow,hωm_pow m,div_one]
    have h168 : |‖u‖-1|≤2*M_Q/Λ^2:=by
      have h169:=norm_sub_norm_le (u^n) (1:ℂ); have h170:=norm_sub_norm_le (1:ℂ) (u^n)
      rw [norm_pow,norm_one] at h169 h170; rw [norm_sub_rev] at h170
      have h171 : 1≤∑ i∈range n,‖u‖^i :=
        calc (1:ℝ)=‖u‖^0:=(pow_zero _).symm
-         _≤_:=Finset.single_le_sum (fun i _=>pow_nonneg (norm_nonneg _) i) (Finset.mem_range.mpr (by omega))
+         _≤_:=Finset.single_le_sum (fun i _=>pow_nonneg (norm_nonneg _) i) (𝒜.mpr (by omega))
      have h172:=mul_le_mul_of_nonneg_left h171 (abs_nonneg (‖u‖-1))
      have h173 : |‖u‖-1| * ∑ i∈range n,‖u‖^i=|‖u‖^n-1|:=by
        rw [← abs_of_nonneg (by linarith : 0≤∑ i∈range n,‖u‖^i),← abs_mul]
@@ -7836,15 +7757,15 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    let φ:ℝ:=(n:ℝ)*θ
    have hφ_le : |φ|≤π:=by
      dsimp [φ]; rw [abs_mul,abs_of_nonneg (by positivity)]
-     have hn0 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega)
+     have hn0 : (n:ℝ)≠0:=𝒡.mpr (by omega)
      exact (mul_le_mul_of_nonneg_left hθ_bd (by positivity)).trans_eq (mul_div_cancel₀ _ hn0)
    have h173 : v^n=(‖u‖^n:ℂ)*ei φ:=by
-     rw [h166]; dsimp [ei,φ]; rw [mul_pow,← Complex.exp_nat_mul]; push_cast; ring_nf
+     rw [h166]; dsimp [ei,φ]; rw [mul_pow,← 𝒲]; push_cast; ring_nf
    have h174 : 7/8≤‖u‖^n*cos φ:=by
      have hre : ((v^n-1:ℂ)).re=‖u‖^n*cos φ-1:=by
-       rw [h173]; dsimp [ei]; simp [Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin]
-       rw [← Complex.ofReal_pow,Complex.ofReal_re,Complex.ofReal_im]; ring
-     linarith [(abs_le.mp ((Complex.abs_re_le_norm (v^n-1)).trans (h167 ▸ h161))).1]
+       rw [h173]; dsimp [ei]; simp [𝒹,← 𝒰,← 𝒯]
+       rw [← 𝓚,𝓆,𝓖]; ring
+     linarith [(abs_le.mp ((𝒳 (v^n-1)).trans (h167 ▸ h161))).1]
    rename_bvar z→z
    have hφ_half : |φ|≤π/2:=by
      have hc0 : 0 < cos φ:=by
@@ -7852,27 +7773,27 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
        linarith [mul_nonpos_of_nonneg_of_nonpos (pow_nonneg (norm_nonneg u) n) hc]
      by_contra hgt; rw [not_le] at hgt
      have hc1:=Real.cos_nonpos_of_pi_div_two_le_of_le hgt.le (by linarith [hφ_le] : |φ|≤π+π/2)
-     rw [Real.cos_abs] at hc1; linarith
+     rw [𝕔] at hc1; linarith
    have h177 : 7/8≤‖u‖^n:=by
      have h33:=norm_sub_norm_le (1:ℂ) (u^n); rw [norm_one,norm_pow,norm_sub_rev] at h33; linarith
    have h178 : |‖u‖^n*sin φ|≤2*M_Q/Λ^2:=by
      have him : ((v^n-1:ℂ)).im=‖u‖^n*sin φ:=by
-       rw [h173]; dsimp [ei]; simp [Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin]
-       rw [← Complex.ofReal_pow,Complex.ofReal_re,Complex.ofReal_im]; ring
-     exact him ▸ (Complex.abs_im_le_norm _).trans (h167 ▸ hun_sub)
+       rw [h173]; dsimp [ei]; simp [𝒹,← 𝒰,← 𝒯]
+       rw [← 𝓚,𝓆,𝓖]; ring
+     exact him ▸ (𝔚 _).trans (h167 ▸ hun_sub)
    have hφ_bd : |φ|≤4*M_Q/Λ^2:=by
      have hsa : (2/π) * |φ|≤|sin φ|:=by
        rcases le_total 0 φ with h0 | h0
        · rw [abs_of_nonneg h0] at hφ_half ⊢
-         exact (Real.mul_le_sin h0 hφ_half).trans (le_abs_self _)
+         exact (𝕿 h0 hφ_half).trans (le_abs_self _)
        · rw [abs_of_nonpos h0] at hφ_half ⊢
-         have hs1:=Real.mul_le_sin (by linarith : 0≤-φ) hφ_half
-         rw [Real.sin_neg] at hs1
+         have hs1:=𝕿 (by linarith : 0≤-φ) hφ_half
+         rw [ĸ] at hs1
          exact hs1.trans (neg_le_abs _)
      have h1 : (7/8:ℝ)*(2/π * |φ|)≤‖u‖^n * |sin φ| :=
        mul_le_mul h177 hsa (by positivity) (by positivity)
      rw [← abs_of_nonneg (pow_nonneg (norm_nonneg u) n),← abs_mul] at h1
-     have hA : (4/7:ℝ)≤2/π:=(le_div_iff₀ Real.pi_pos).mpr (by linarith [Real.pi_lt_d2])
+     have hA : (4/7:ℝ)≤2/π:=(le_div_iff₀ 𝒝).mpr (by linarith [Real.pi_lt_d2])
      have hB:=mul_le_mul_of_nonneg_right hA (abs_nonneg φ)
      rename_bvar z→z
      have e : 4*M_Q/Λ^2=2*(2*M_Q/Λ^2):=by ring
@@ -7880,13 +7801,13 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    rename_bvar z→z
    have hθ_small : |θ|≤4*M_Q/Λ^2:=by
      have hn1 : (1:ℝ)≤n:=by exact_mod_cast (by omega : 1≤n)
-     have : |θ|≤|φ|:=by dsimp [φ]; rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg n : (0:ℝ)≤n)]; linarith [mul_le_mul_of_nonneg_right hn1 (abs_nonneg θ)]
+     have : |θ|≤|φ|:=by dsimp [φ]; rw [abs_mul,abs_of_nonneg (𝒣 n : (0:ℝ)≤n)]; linarith [mul_le_mul_of_nonneg_right hn1 (abs_nonneg θ)]
      linarith
    have h181 : ‖v-1‖≤ r_η:=by
      have h1 : v-1=((‖u‖-1:ℝ):ℂ)*ei θ+(ei θ-1):=by rw [h166]; push_cast; ring
      have h2 : ‖v-1‖≤|‖u‖-1|+|θ|:=by
        rw [h1]; refine (norm_add_le _ _).trans (add_le_add ?_ (by simpa [sub_zero,ei] using h127 θ 0))
-       rw [norm_mul,Complex.norm_real,Real.norm_eq_abs]; dsimp [ei]; rw [Complex.norm_exp_ofReal_mul_I,mul_one]
+       rw [norm_mul,𝒠,𝒨]; dsimp [ei]; rw [𝒢,mul_one]
      have hΛ2 : 64*(n:ℝ)*(2:ℝ)^n*(M_Q+1)≤Λ^2:=by
        have:=le_self_pow₀ (by linarith : 1≤Λ) two_ne_zero; linarith [hΛ_nMQ]
      have hn1 : (1:ℝ)≤n:=by exact_mod_cast (by omega : 1≤n)
@@ -7910,9 +7831,9 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      first | done | (show (w₀ t)^((n:ℂ)⁻¹)*(z/(w₀ t)^((n:ℂ)⁻¹))=z; rw [mul_comm]; exact div_mul_cancel₀ z h159)
    rename_bvar z→z
    have hv_mem : v-1∈h71:=D11.mpr h181
-   have hfx : Function.IsFixedPt ((hΦ_maps m t h156).restrict (Φ m t) h71 h71) ⟨v-1,hv_mem⟩ :=
+   have hfx : 𝓎 ((hΦ_maps m t h156).restrict (Φ m t) h71 h71) ⟨v-1,hv_mem⟩ :=
      Subtype.ext ((hΦ_fix m t (v-1) h156).mpr (by first | exact hzv.symm ▸ hpt | (rw [hzv]; exact hpt)))
-   have hfy : Function.IsFixedPt ((hΦ_maps m t h156).restrict (Φ m t) h71 h71) ⟨η m t,(hη_props m t h156).1⟩ :=
+   have hfy : 𝓎 ((hΦ_maps m t h156).restrict (Φ m t) h71 h71) ⟨η m t,(hη_props m t h156).1⟩ :=
      Subtype.ext ((hΦ_fix m t (η m t) h156).mpr (hη_props m t h156).2.1)
    have hη_eq : v-1=η m t:=congrArg Subtype.val ((hΦ_contr m t h156).fixedPoint_unique' hfx hfy)
    exact mem_iUnion.mpr ⟨m,t,ht,by dsimp [h88]; rwa [← hη_eq]⟩
@@ -7936,10 +7857,10 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
          have hm0 : 0 < min (x+T_cut) (T_cut-x):=lt_min (by linarith) (by linarith)
          refine ⟨k,?_,?_⟩
          · have : T_cut/((k:ℝ)+2) < x+T_cut:=by
-             rw [div_lt_iff₀ (by positivity)]; first | linarith [(div_lt_iff₀ hm0).mp hk,mul_le_mul_of_nonneg_left (min_le_left (x+T_cut) (T_cut-x)) (Nat.cast_nonneg k : (0:ℝ)≤k)] | nlinarith [(div_lt_iff₀ hm0).mp hk,min_le_left (x+T_cut) (T_cut-x)]
+             rw [div_lt_iff₀ (by positivity)]; first | linarith [(div_lt_iff₀ hm0).mp hk,mul_le_mul_of_nonneg_left (min_le_left (x+T_cut) (T_cut-x)) (𝒣 k : (0:ℝ)≤k)] | nlinarith [(div_lt_iff₀ hm0).mp hk,min_le_left (x+T_cut) (T_cut-x)]
            linarith
          · have : T_cut/((k:ℝ)+2) < T_cut-x:=by
-             rw [div_lt_iff₀ (by positivity)]; first | linarith [(div_lt_iff₀ hm0).mp hk,mul_le_mul_of_nonneg_left (min_le_right (x+T_cut) (T_cut-x)) (Nat.cast_nonneg k : (0:ℝ)≤k)] | nlinarith [(div_lt_iff₀ hm0).mp hk,min_le_right (x+T_cut) (T_cut-x)]
+             rw [div_lt_iff₀ (by positivity)]; first | linarith [(div_lt_iff₀ hm0).mp hk,mul_le_mul_of_nonneg_left (min_le_right (x+T_cut) (T_cut-x)) (𝒣 k : (0:ℝ)≤k)] | nlinarith [(div_lt_iff₀ hm0).mp hk,min_le_right (x+T_cut) (T_cut-x)]
            linarith
        · rintro ⟨k,h1,h2⟩; have : 0 < T_cut/((k:ℝ)+2):=div_pos hTcut_pos (by positivity); exact ⟨by linarith,by linarith⟩
      have hmono : Monotone (fun k:ℕ=>h88 m '' Icc (-T_cut+T_cut/(k+2:ℝ)) (T_cut-T_cut/(k+2:ℝ))) :=
@@ -7956,7 +7877,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      have hab : a_k≤b_k:=by dsimp [a_k,b_k]; linarith
      have hsub_oo : Icc a_k b_k⊆Ioo (-T_cut) T_cut:=fun x hx=>⟨by dsimp [a_k] at hx; linarith [hx.1],by dsimp [b_k] at hx; linarith [hx.2]⟩
      exact (D13 hab (fun t ht=>h128 m t (hsub_oo ht))
-       ((h126 m).mono (hsub_oo.trans Ioo_subset_Icc_self))).trans (ENNReal.ofReal_le_ofReal
+       ((h126 m).mono (hsub_oo.trans Ioo_subset_Icc_self))).trans (𝒥
          (intervalIntegral.integral_mono_interval (by dsimp [a_k]; linarith) hab (by dsimp [b_k]; linarith)
            (ae_of_all _ fun _=>norm_nonneg _) (((h126 m).norm).intervalIntegrable_of_Icc (by linarith))))
    have h188 : ∀ m:Fin n,IntervalIntegrable (fun t=>‖z_br' m t‖) volume (-T_cut) T_cut:=fun m =>
@@ -7965,22 +7886,22 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    have h189 : IntervalIntegrable (fun t:ℝ=>C_L*δ^4*‖w₀ t‖^(-1-3/(n:ℝ))) volume (-T_cut) T_cut:=hw₀_err_cont.intervalIntegrable_of_Icc (by linarith [hTcut_pos])
    rename_bvar z→z
    have hsum_int : IntervalIntegrable (fun t:ℝ=>∑ m:Fin n,‖z_br' m t‖) volume (-T_cut) T_cut :=
-     (continuousOn_finset_sum Finset.univ fun m _=>(h126 m).norm).intervalIntegrable_of_Icc (by linarith [hTcut_pos])
+     (continuousOn_finset_sum 𝓗 fun m _=>(h126 m).norm).intervalIntegrable_of_Icc (by linarith [hTcut_pos])
    calc (μH[1] : Measure ℂ) (lemniscate p \ closedBall 0 (Λ*δ))
        ≤ ∑' m:Fin n,(μH[1] : Measure ℂ) (h88 m '' Ioo (-T_cut) T_cut):=(measure_mono h154).trans (measure_iUnion_le _)
      _≤∑ m:Fin n,ofReal (∫ t in (-T_cut)..T_cut,‖z_br' m t‖) :=
-         (tsum_fintype _).le.trans (Finset.sum_le_sum fun m _=>h182 m)
+         (tsum_fintype _).le.trans (𝒪 fun m _=>h182 m)
      _=ofReal (∫ t in (-T_cut)..T_cut,∑ m:Fin n,‖z_br' m t‖):=by
-         rw [← ENNReal.ofReal_sum_of_nonneg (fun m _=>intervalIntegral.integral_nonneg (by linarith)
+         rw [← 𝓯 (fun m _=>intervalIntegral.integral_nonneg (by linarith)
            fun _ _=>norm_nonneg _),intervalIntegral.integral_finsetSum fun m _=>h188 m]
      _≤ofReal ((∫ t in (-T_cut)..T_cut,‖w₀ t‖^(1/(n:ℝ)-1)) +
-           ∫ t in (-T_cut)..T_cut,C_L*δ^4*‖w₀ t‖^(-1-3/(n:ℝ))):=ENNReal.ofReal_le_ofReal (by
+           ∫ t in (-T_cut)..T_cut,C_L*δ^4*‖w₀ t‖^(-1-3/(n:ℝ))):=𝒥 (by
          rw [← intervalIntegral.integral_add hint_w h189]
          exact intervalIntegral.integral_mono_on (by linarith [hTcut_pos]) hsum_int
            (hint_w.add h189) h137)
  have h190 : ∀ t:ℝ,|t|≤T_cut→(2/π)*(π - |t|)≤‖(1:ℂ)+ei t‖:=fun t ht=>by
    rw [h27 t (ht.trans hTcut_lt_pi.le)]
-   linarith [Real.mul_le_sin (by linarith [hTcut_lt_pi] : 0≤(π - |t|)/2) (by linarith [abs_nonneg t] : (π - |t|)/2≤π/2)]
+   linarith [𝕿 (by linarith [hTcut_lt_pi] : 0≤(π - |t|)/2) (by linarith [abs_nonneg t] : (π - |t|)/2≤π/2)]
  rename_bvar z→z
  have h191 : ∀ t:ℝ,|t|≤T_cut→(1/2)*‖(1:ℂ)+ei t‖≤‖w₀ t‖:=fun t ht=>by
    have h33:=norm_sub_norm_le ((1:ℂ)+ei t) (w₀ t); rw [norm_sub_rev] at h33
@@ -7992,16 +7913,16 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
        fun t ht=>Or.inl (by linarith [abs_le.mpr ht,hTcut_lt_pi] : (0:ℝ) < π - |t|).ne')) _
    have hmono:=intervalIntegral.integral_mono_on (by linarith) (hw₀_err_cont.intervalIntegrable_of_Icc (by linarith)) h193
      fun t ht=>by
-       have hpi_t : 0 < (1/π)*(π - |t|):=mul_pos (one_div_pos.mpr Real.pi_pos) (by linarith [abs_le.mpr ht,hTcut_lt_pi])
+       have hpi_t : 0 < (1/π)*(π - |t|):=mul_pos (one_div_pos.mpr 𝒝) (by linarith [abs_le.mpr ht,hTcut_lt_pi])
        have h194 : (1/π)*(π - |t|)≤‖w₀ t‖:=by
          have e : (1/π)*(π - |t|)=(1/2)*((2/π)*(π - |t|)):=by ring
          linarith [h190 t (abs_le.mpr ht),h191 t (abs_le.mpr ht)]
        have h195 : -1-3/(n:ℝ)≤0:=by
-         have h3n : (0:ℝ) < 3/(n:ℝ):=div_pos (by norm_num) (Nat.cast_pos.mpr (by omega))
+         have h3n : (0:ℝ) < 3/(n:ℝ):=div_pos (by norm_num) (𝓂.mpr (by omega))
          linarith
-       have hrp:=Real.rpow_le_rpow_of_nonpos hpi_t h194 h195
-       rw [Real.mul_rpow (by positivity) (by linarith [abs_le.mpr ht,hTcut_lt_pi]),
-         one_div,Real.inv_rpow Real.pi_pos.le,← Real.rpow_neg Real.pi_pos.le,show -(-1-3/(n:ℝ))=1+3/(n:ℝ) by ring] at hrp
+       have hrp:=𝓳 hpi_t h194 h195
+       rw [𝕈 (by positivity) (by linarith [abs_le.mpr ht,hTcut_lt_pi]),
+         one_div,𝕉 𝒝.le,← 𝓻 𝒝.le,show -(-1-3/(n:ℝ))=1+3/(n:ℝ) by ring] at hrp
        rename_bvar z→z
        have hnn : 0≤C_L*δ^4:=mul_nonneg hCL (by positivity)
        calc C_L*δ^4*‖w₀ t‖^(-1-3/(n:ℝ))
@@ -8010,20 +7931,19 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    have hcm : ∫ u in (-T_cut)..T_cut,C_L*δ^4*π^(1+3/(n:ℝ))*(π - |u|)^(-1-3/(n:ℝ))=C_L*δ^4*π^(1+3/(n:ℝ)) * ∫ u in (-T_cut)..T_cut,(π - |u|)^(-1-3/(n:ℝ)):=intervalIntegral.integral_const_mul _ _
    have h198 : (3/4)*(Λ*δ)^n≤π-T_cut:=by
      have heq : π-T_cut=2*arcsin (h21/2):=by dsimp [T_cut]; ring
-     have has:=Real.sin_le (Real.arcsin_nonneg.mpr (by linarith [h24] : 0≤h21/2))
-     rw [Real.sin_arcsin (by linarith) (by linarith)] at has; linarith
+     have has:=ĺ (Ě.mpr (by linarith [h24]                            : 0≤h21/2))
+     rw [𝔯 (by linarith) (by linarith)] at has; linarith
    rename_bvar z→z
    have h199 : -(3/(n:ℝ))≤0:=by
-     have h3n : (0:ℝ) < 3/(n:ℝ):=div_pos (by norm_num) (Nat.cast_pos.mpr (by omega))
+     have h3n : (0:ℝ) < 3/(n:ℝ):=div_pos (by norm_num) (𝓂.mpr (by omega))
      linarith
    have h200 : (π-T_cut)^(-(3/(n:ℝ)))≤(4/3:ℝ)^(3/(n:ℝ))*(Λ*δ)^(-3:ℝ) :=
-     (Real.rpow_le_rpow_of_nonpos (by positivity) h198 h199).trans_eq (by
-       rw [Real.mul_rpow (by norm_num) (pow_nonneg hΛδ_pos.le n),show (3/4:ℝ)=(4/3:ℝ)⁻¹ by norm_num,
-         Real.inv_rpow (by norm_num),← Real.rpow_neg (by norm_num),neg_neg,← Real.rpow_natCast (Λ*δ) n,
-         ← Real.rpow_mul hΛδ_pos.le]
-       have hn0 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega); congr 2; field_simp [hn0] <;> ring)
-   have h1:=hmono.trans (hcm.trans_le (mul_le_mul_of_nonneg_left (D104 hTcut_pos.le hTcut_lt_pi (div_pos (by norm_num) (Nat.cast_pos.mpr (by omega)) : 0 < 3/(n:ℝ)))
-     (mul_nonneg (mul_nonneg hCL (pow_nonneg hδ.le 4)) (Real.rpow_nonneg Real.pi_pos.le _))))
+     (𝓳 (by positivity) h198 h199).trans_eq (by
+       rw [𝕈 (by norm_num) (pow_nonneg hΛδ_pos.le n),show (3/4:ℝ)=(4/3:ℝ)⁻¹ by norm_num, 𝕉 (by norm_num),← 𝓻 (by norm_num),neg_neg,← 𝒽 (Λ*δ) n,
+         ← 𝔊 hΛδ_pos.le]
+       have hn0 : (n:ℝ)≠0:=𝒡.mpr (by omega); congr 2; field_simp [hn0] <;> ring)
+   have h1:=hmono.trans (hcm.trans_le (mul_le_mul_of_nonneg_left (D104 hTcut_pos.le hTcut_lt_pi (div_pos (by norm_num) (𝓂.mpr (by omega)) : 0 < 3/(n:ℝ)))
+     (mul_nonneg (mul_nonneg hCL (pow_nonneg hδ.le 4)) (𝔂 𝒝.le _))))
    have hid : δ^4*(Λ*δ)^(-3:ℝ)=δ/Λ^3:=by
      rw [show (-3:ℝ)=((-3:ℤ):ℝ) by norm_num,Real.rpow_intCast,zpow_neg,show (3:ℤ)=(3:ℕ) by norm_num,
        zpow_natCast,mul_pow]; field_simp [hδ.ne',hΛ_pos.ne'] <;> ring
@@ -8048,9 +7968,9 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
        have h203 : (1/2:ℝ)≤√(1-x^2):=by
          rw [← Real.sqrt_sq (by norm_num : (0:ℝ)≤1/2)]
          exact Real.sqrt_le_sqrt (by first | ((have hx0 : 0≤x:=(by linarith [hx.1,h24])); (have hx1 : x≤1/2:=(by linarith [hx.2])); linarith [mul_le_mul hx1 hx1 hx0 (by norm_num : (0:ℝ)≤1/2)]) | nlinarith [hx.1,hx.2])
-       rw [Real.norm_of_nonneg (by positivity)]; exact (div_le_iff₀ (by linarith)).mpr (by linarith))
+       rw [𝒱 (by positivity)]; exact (div_le_iff₀ (by linarith)).mpr (by linarith))
      ⟨le_rfl,by linarith⟩ ⟨by linarith,le_rfl⟩
-   rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (by linarith : 0≤(Λ*δ)^n/2-h21/2)] at hmvt
+   rw [𝒨,𝒨,abs_of_nonneg (by linarith                               : 0≤(Λ*δ)^n/2-h21/2)] at hmvt
    have h204 : (Λ*δ)^n/2-h21/2=(1/2)*(h4/Λ^2)*(Λ*δ)^n:=by dsimp [h21]; ring
    linarith [(abs_le.mp hmvt).2]
  have h205 : ∫ t in T_0..T_cut,‖w₀ t‖^(1/(n:ℝ)-1)≤(4*h4/Λ)*δ:=by
@@ -8059,23 +7979,23 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      (intervalIntegrable_const : IntervalIntegrable (fun _:ℝ=>(2:ℝ)^(1-1/(n:ℝ))*(Λ*δ)^(1-(n:ℝ))) volume T_0 T_cut) fun t ht=>by
        have h195 : 1/(n:ℝ)-1≤0:=by
          have : 1/(n:ℝ)≤1:=div_le_one_of_le₀ (by exact_mod_cast (by omega : 1≤n)) (by positivity); linarith
-       exact (Real.rpow_le_rpow_of_nonpos (by positivity) (h32 t (abs_le.mpr ⟨by linarith [ht.1],ht.2⟩)) h195).trans_eq (by
-         rw [Real.mul_rpow (by norm_num) (pow_nonneg hΛδ_pos.le n),one_div,Real.inv_rpow (by norm_num),
-           ← Real.rpow_neg (by norm_num),← Real.rpow_natCast (Λ*δ) n,← Real.rpow_mul hΛδ_pos.le]
-         have hn0 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega); congr 2 <;> first | ring1 | (field_simp [hn0] <;> ring))
+       exact (𝓳 (by positivity) (h32 t (abs_le.mpr ⟨by linarith [ht.1],ht.2⟩)) h195).trans_eq (by
+         rw [𝕈 (by norm_num) (pow_nonneg hΛδ_pos.le n),one_div,𝕉 (by norm_num),
+           ← 𝓻 (by norm_num),← 𝒽 (Λ*δ) n,← 𝔊 hΛδ_pos.le]
+         have hn0 : (n:ℝ)≠0:=𝒡.mpr (by omega); congr 2 <;> first | ring1 | (field_simp [hn0] <;> ring))
    rw [intervalIntegral.integral_const,smul_eq_mul] at h1
    have h14 : (2:ℝ)^(1-1/(n:ℝ))≤2:=by
      have h1n : 0≤1/(n:ℝ):=by positivity
-     have h0:=Real.rpow_le_rpow_of_exponent_le (by norm_num : (1:ℝ)≤2) (by linarith : 1-1/(n:ℝ)≤1)
-     rwa [Real.rpow_one] at h0
+     have h0:=𝔟 (by norm_num                                : (1:ℝ)≤2) (by linarith : 1-1/(n:ℝ)≤1)
+     rwa [𝕇] at h0
    have hh4 : 0≤h4:=by dsimp [h4]; linarith [hMQ_nn,hMμ_nn]
-   have hmul:=mul_le_mul h202 (mul_le_mul_of_nonneg_right h14 (Real.rpow_nonneg hΛδ_pos.le (1-(n:ℝ)))) (by positivity) (by positivity)
-   rw [← Real.rpow_natCast (Λ*δ) n] at hmul
+   have hmul:=mul_le_mul h202 (mul_le_mul_of_nonneg_right h14 (𝔂 hΛδ_pos.le (1-(n:ℝ)))) (by positivity) (by positivity)
+   rw [← 𝒽 (Λ*δ) n] at hmul
    rename_bvar z→z
    have heq : (2*(h4/Λ^2)*(Λ*δ)^(n:ℝ))*(2*(Λ*δ)^(1-(n:ℝ)))=(4*h4/Λ)*δ:=by
      calc _=4*(h4/Λ^2)*((Λ*δ)^(n:ℝ)*(Λ*δ)^(1-(n:ℝ))):=by ring
-       _=4*(h4/Λ^2)*(Λ*δ)^((n:ℝ)+(1-(n:ℝ))):=by rw [Real.rpow_add hΛδ_pos]
-       _=(4*h4/Λ)*δ:=by rw [show (n:ℝ)+(1-(n:ℝ))=1 by ring,Real.rpow_one]; field_simp [hΛ_pos.ne'] <;> ring
+       _=4*(h4/Λ^2)*(Λ*δ)^((n:ℝ)+(1-(n:ℝ))):=by rw [𝖕 hΛδ_pos]
+       _=(4*h4/Λ)*δ:=by rw [show (n:ℝ)+(1-(n:ℝ))=1 by ring,𝕇]; field_simp [hΛ_pos.ne'] <;> ring
    exact h1.trans (hmul.trans_eq heq)
  rename_bvar z→z
  have h207 : ∫ t in (-T_cut)..(-T_0),‖w₀ t‖^(1/(n:ℝ)-1)≤(4*h4/Λ)*δ:=by
@@ -8085,7 +8005,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      show ‖w₀ (-t)‖^(1/(n:ℝ)-1)=‖w₀ t‖^(1/(n:ℝ)-1)
      have h208 : w₀ (-t)=starRingEnd ℂ (w₀ t):=by
        show (R:ℂ)+exp (((-t:ℝ):ℂ)*I)=starRingEnd ℂ ((R:ℂ)+exp ((t:ℂ)*I))
-       rw [map_add,Complex.conj_ofReal,← Complex.exp_conj,map_mul,Complex.conj_ofReal,Complex.conj_I,Complex.ofReal_neg]
+       rw [map_add,ą,← Complex.exp_conj,map_mul,ą,Complex.conj_I,Complex.ofReal_neg]
        congr 2; ring
      first | rw [h208,Complex.norm_conj] | (rw [h208]; simp)
    exact heq ▸ h205
@@ -8113,23 +8033,23 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      have hat2 : a_t≤‖w₀ t‖:=by linarith [h190 t h212,h191 t h212,e]
      have hmvt:=(convex_Icc a_t (max ‖w₀ t‖ ‖(1:ℂ)+ei t‖)).norm_image_sub_le_of_norm_hasDerivWithin_le
        (f:=fun x:ℝ=>x^(1/(n:ℝ)-1)) (f':=fun x:ℝ=>(1/(n:ℝ)-1)*x^(1/(n:ℝ)-2)) (C:=(1-1/(n:ℝ))*a_t^(1/(n:ℝ)-2))
-       (fun x hx=>(Real.hasDerivAt_rpow_const (p:=1/(n:ℝ)-1) (Or.inl (lt_of_lt_of_le h213 hx.1).ne')).hasDerivWithinAt.congr_deriv (by first | (congr 2; ring) | (rw [show 1/(n:ℝ)-1-1=1/(n:ℝ)-2 by ring])))
+       (fun x hx=>(𝖏 (p:=1/(n:ℝ)-1) (Or.inl (lt_of_lt_of_le h213 hx.1).ne')).hasDerivWithinAt.congr_deriv (by first | (congr 2; ring) | (rw [show 1/(n:ℝ)-1-1=1/(n:ℝ)-2 by ring])))
        (fun x hx=>by
          have h1n : 1/(n:ℝ)≤1:=div_le_one_of_le₀ (by exact_mod_cast (by omega : 1≤n)) (by positivity)
-         have hrp:=Real.rpow_le_rpow_of_nonpos h213 hx.1 (by linarith : 1/(n:ℝ)-2≤0)
+         have hrp:=𝓳 h213 hx.1 (by linarith : 1/(n:ℝ)-2≤0)
          show ‖(1/(n:ℝ)-1)*x^(1/(n:ℝ)-2)‖≤(1-1/(n:ℝ))*a_t^(1/(n:ℝ)-2)
-         rw [Real.norm_eq_abs,abs_mul,abs_of_nonpos (by linarith),neg_sub,abs_of_nonneg (Real.rpow_nonneg (lt_of_lt_of_le h213 hx.1).le _)]
+         rw [𝒨,abs_mul,abs_of_nonpos (by linarith),neg_sub,abs_of_nonneg (𝔂 (lt_of_lt_of_le h213 hx.1).le _)]
          exact mul_le_mul_of_nonneg_left hrp (by linarith))
        ⟨hat1,le_max_right _ _⟩
        ⟨hat2,le_max_left _ _⟩
-     rw [Real.norm_eq_abs,Real.norm_eq_abs] at hmvt
+     rw [𝒨,𝒨] at hmvt
      rename_bvar z→z
      have h214 : |‖w₀ t‖-‖(1:ℂ)+ei t‖|≤M_μ*δ^n:=by
        have h1:=norm_sub_norm_le (w₀ t) ((1:ℂ)+ei t); have h2:=norm_sub_norm_le ((1:ℂ)+ei t) (w₀ t)
        have h3:=h31 t; have h3':=h3; rw [norm_sub_rev] at h3'; exact abs_le.mpr ⟨by linarith,by linarith⟩
      have h215 : a_t^(1/(n:ℝ)-2)=π^(2-1/(n:ℝ))*(π - |t|)^(-1-(1-1/(n:ℝ))):=by
-       dsimp [a_t]; rw [Real.mul_rpow (by positivity) hpi_t.le,one_div,Real.inv_rpow Real.pi_pos.le,
-         ← Real.rpow_neg Real.pi_pos.le]; congr 2 <;> ring
+       dsimp [a_t]; rw [𝕈 (by positivity) hpi_t.le,one_div,𝕉 𝒝.le,
+         ← 𝓻 𝒝.le]; congr 2 <;> ring
      have h216 : 0≤1-1/(n:ℝ):=by
        have : 1/(n:ℝ)≤1:=div_le_one_of_le₀ (by exact_mod_cast (by omega : 1≤n)) (by positivity); linarith
      have h217 : (1-1/(n:ℝ))*a_t^(1/(n:ℝ)-2) * |‖w₀ t‖-‖(1:ℂ)+ei t‖| ≤
@@ -8144,22 +8064,21 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
      have : 1/(n:ℝ)≤1/3:=div_le_div_of_nonneg_left zero_le_one (by norm_num) (by exact_mod_cast hn); linarith
    have h218 : (Λ*δ)^n≤π-T_0:=by
      have heq : π-T_0=2*arcsin ((Λ*δ)^n/2):=by dsimp [T_0]; ring
-     have has:=Real.sin_le (Real.arcsin_nonneg.mpr (by positivity : 0≤(Λ*δ)^n/2))
-     rw [Real.sin_arcsin (by linarith) (by linarith)] at has; linarith
+     have has:=ĺ (Ě.mpr (by positivity                            : 0≤(Λ*δ)^n/2))
+     rw [𝔯 (by linarith) (by linarith)] at has; linarith
    have h200 : (π-T_0)^(-(1-1/(n:ℝ)))≤(Λ*δ)^(1-(n:ℝ)) :=
-     (Real.rpow_le_rpow_of_nonpos (pow_pos hΛδ_pos n) h218 (by linarith)).trans_eq (by
-       rw [← Real.rpow_natCast (Λ*δ) n,← Real.rpow_mul hΛδ_pos.le]
-       have hn0 : (n:ℝ)≠0:=Nat.cast_ne_zero.mpr (by omega); congr 1; field_simp [hn0] <;> ring)
+     (𝓳 (pow_pos hΛδ_pos n) h218 (by linarith)).trans_eq (by
+       rw [← 𝒽 (Λ*δ) n,← 𝔊 hΛδ_pos.le]
+       have hn0 : (n:ℝ)≠0:=𝒡.mpr (by omega); congr 1; field_simp [hn0] <;> ring)
    have h1:=mul_le_mul_of_nonneg_left (D104 hT0_pos.le (hT0_le_Tcut.trans_lt hTcut_lt_pi) h1n_pos)
      (by positivity : 0≤(1-1/(n:ℝ))*M_μ*δ^n*π^(2-1/(n:ℝ)))
    rename_bvar z→z
    have h219 : π^(2-1/(n:ℝ))≤π^2:=by
-     simpa [Real.rpow_two] using Real.rpow_le_rpow_of_exponent_le (by linarith [Real.pi_gt_three])
+     simpa [Real.rpow_two] using 𝔟 (by linarith [Ĩ])
        (by linarith [show (0:ℝ)≤1/(n:ℝ) by positivity] : (2:ℝ)-1/(n:ℝ)≤2)
    have hid : δ^n*(Λ*δ)^(1-(n:ℝ))=δ/Λ^(n-1):=by
-     rw [← Real.rpow_natCast δ n,show (1-(n:ℝ))=-((n-1:ℕ):ℝ) by rw [Nat.cast_sub (by omega : 1≤n),Nat.cast_one]; ring,
-       Real.rpow_neg hΛδ_pos.le,Real.rpow_natCast,Real.rpow_natCast,mul_pow,
-       show δ^n=δ*δ^(n-1) by rw [← pow_succ',Nat.sub_add_cancel (by omega : 1≤n)]]
+     rw [← 𝒽 δ n,show (1-(n:ℝ))=-((n-1:ℕ):ℝ) by rw [𝔡 (by omega : 1≤n),𝔏]; ring, 𝓻 hΛδ_pos.le,𝒽,𝒽,mul_pow,
+       show δ^n=δ*δ^(n-1) by rw [← pow_succ',𝓔 (by omega : 1≤n)]]
      field_simp [(pow_pos hδ (n-1)).ne',(pow_pos hΛ_pos (n-1)).ne'] <;> ring
    have hΛn1 : δ/Λ^(n-1)≤δ/Λ:=div_le_div_of_nonneg_left hδ.le hΛ_pos (le_self_pow₀ (by linarith) (by omega))
    have hgen : ∀ a M D P X:ℝ,a≠0→a*M*D*P*(2*X/a)=2*M*P*(D*X):=fun a M D P X ha=>by
@@ -8171,7 +8090,7 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
        _=2*M_μ*π^(2-1/(n:ℝ))*(δ^n*(π-T_0)^(-(1-1/(n:ℝ)))):=hgen _ _ _ _ _ h1n_pos.ne'
        _≤2*M_μ*π^2*(δ^n*(Λ*δ)^(1-(n:ℝ))):=mul_le_mul (mul_le_mul_of_nonneg_left h219 (by linarith [hMμ_nn]))
          (mul_le_mul_of_nonneg_left h200 (pow_nonneg hδ.le n))
-         (mul_nonneg (pow_nonneg hδ.le n) (Real.rpow_nonneg (by linarith [h218,pow_pos hΛδ_pos n]) _)) (mul_nonneg (by linarith [hMμ_nn]) (by positivity))
+         (mul_nonneg (pow_nonneg hδ.le n) (𝔂 (by linarith [h218,pow_pos hΛδ_pos n]) _)) (mul_nonneg (by linarith [hMμ_nn]) (by positivity))
        _=2*M_μ*π^2*(δ/Λ^(n-1)):=by rw [hid]
        _≤2*M_μ*π^2*(δ/Λ):=by gcongr
        _≤(h10/Λ)*δ:=by
@@ -8187,10 +8106,10 @@ private lemma D105 {n:ℕ} (hn : 3≤n) {M_Q M_μ:ℝ}
    have hi3 : IntervalIntegrable (fun t:ℝ=>‖w₀ t‖^(1/(n:ℝ)-1)) volume T_0 T_cut:=(hw₀_cont.mono (Icc_subset_Icc (by linarith) le_rfl)).intervalIntegrable_of_Icc hT0_le_Tcut
    rw [intervalIntegral.integral_add_adjacent_intervals hi1 hi2,intervalIntegral.integral_add_adjacent_intervals (hi1.trans hi2) hi3]
  have h224:=(D30 (by omega : 2≤n) hΛδ_pos (by linarith)).2.2
- rw [h224,← ENNReal.ofReal_add
-   (intervalIntegral.integral_nonneg (by linarith [hT0_pos]) fun _ _=>Real.rpow_nonneg (norm_nonneg _) _)
+ rw [h224,← 𝒼
+   (intervalIntegral.integral_nonneg (by linarith [hT0_pos]) fun _ _=>𝔂 (norm_nonneg _) _)
    (by dsimp [C_out]; positivity)]
- refine houter_sum_int.trans (ENNReal.ofReal_le_ofReal ?_)
+ refine houter_sum_int.trans (𝒥 ?_)
  rename_bvar z→z
  have h225 : (4*h4/Λ)*δ+(h10/Λ)*δ+(4*h4/Λ)*δ+(h11/Λ)*δ≤(C_out/Λ)*δ:=by
    dsimp [C_out]
@@ -8203,14 +8122,14 @@ private lemma D106 (L : Multiset ℂ)
    ‖(L.map fun r=>X-C r).prod.coeff j‖≤(2:ℝ)^L.card:=by
  induction L using Multiset.induction_on generalizing j with
  | empty =>
-   simp only [Multiset.map_zero,Multiset.prod_zero,Multiset.card_zero,pow_zero,Polynomial.coeff_one]
+   simp only [Multiset.map_zero,Multiset.prod_zero,Multiset.card_zero,pow_zero,𝖐]
    split_ifs <;> norm_num
  | @cons a s ih =>
    have ha : ‖a‖≤1:=hL a (Multiset.mem_cons_self a s)
    have hs : ∀ r∈s,‖r‖≤1:=fun r hr=>hL r (Multiset.mem_cons_of_mem hr)
    rw [Multiset.map_cons,Multiset.prod_cons,Multiset.card_cons,pow_succ]
    set P:ℂ[X]:=(s.map fun r=>X-C r).prod
-   rw [sub_mul,coeff_sub,Polynomial.coeff_C_mul]
+   rw [sub_mul,coeff_sub,𝓾]
    cases j with
    | zero =>
      rw [Polynomial.coeff_X_mul_zero,zero_sub,norm_neg,norm_mul]
@@ -8226,25 +8145,25 @@ private lemma D106 (L : Multiset ℂ)
 private lemma D107 {n:ℕ} (hn : 3≤n) (c:ℕ→ℂ) :
    let Q:ℂ[X]:=X^n+∑ j∈Ico 1 (n-1),C (c j)*X^j
    Q.Monic∧Q.natDegree=n∧Q.coeff 0=0∧Q.coeff (n-1)=0 ∧
-     ∀ j∈Finset.Ico 1 (n-1),Q.coeff j=c j:=by
+     ∀ j∈𝕾 1 (n-1),Q.coeff j=c j:=by
  intro Q
  have h0 : (∑ j∈Ico 1 (n-1),C (c j)*X^j).natDegree < n:=by
    refine (natDegree_sum_le _ _).trans_lt ?_
    rw [Finset.fold_max_lt]
-   exact ⟨by omega,fun j hj=>(natDegree_C_mul_X_pow_le _ j).trans_lt (by have:=(Finset.mem_Ico.mp hj).2; omega)⟩
- have h1 : Q.Monic:=(Polynomial.monic_X_pow n).add_of_left (by
-   rw [degree_eq_natDegree (Polynomial.monic_X_pow n).ne_zero,Polynomial.natDegree_X_pow]
+   exact ⟨by omega,fun j hj=>(natDegree_C_mul_X_pow_le _ j).trans_lt (by have:=(𝓦.mp hj).2; omega)⟩
+ have h1 : Q.Monic:=(𝖃 n).add_of_left (by
+   rw [degree_eq_natDegree (𝖃 n).ne_zero,𝕮]
    exact Polynomial.degree_le_natDegree.trans_lt (WithBot.coe_lt_coe.mpr h0))
- have h2 : Q.natDegree=n:=(Polynomial.natDegree_add_eq_left_of_natDegree_lt (by simpa using h0)).trans (Polynomial.natDegree_X_pow n)
+ have h2 : Q.natDegree=n:=(Ņ (by simpa using h0)).trans (𝕮 n)
  rename_bvar z→z
  have h3 : ∀ j < n,Q.coeff j=∑ i∈Ico 1 (n-1),if j=i then c i else 0:=fun j hj=>by
-   dsimp [Q]; rw [coeff_add,Polynomial.coeff_X_pow,if_neg hj.ne,zero_add,finsetSum_coeff]
-   refine Finset.sum_congr rfl fun i _=>?_
-   rw [Polynomial.coeff_C_mul,Polynomial.coeff_X_pow]; split_ifs with h <;> simp [h]
+   dsimp [Q]; rw [coeff_add,𝓰,if_neg hj.ne,zero_add,finsetSum_coeff]
+   refine 𝒞 rfl fun i _=>?_
+   rw [𝓾,𝓰]; split_ifs with h <;> simp [h]
  refine ⟨h1,h2,?_,?_,?_⟩
- · rw [h3 0 (by omega)]; exact Finset.sum_eq_zero fun i hi=>if_neg (by have:=(Finset.mem_Ico.mp hi).1; omega)
- · rw [h3 (n-1) (by omega)]; exact Finset.sum_eq_zero fun i hi=>if_neg (by have:=(Finset.mem_Ico.mp hi).2; omega)
- · intro j hj; rw [h3 j (by have:=(Finset.mem_Ico.mp hj).2; omega),Finset.sum_eq_single j (fun i _ hne=>if_neg hne.symm) (fun h=>absurd hj h),if_pos rfl]
+ · rw [h3 0 (by omega)]; exact 𝓛 fun i hi=>if_neg (by have:=(𝓦.mp hi).1; omega)
+ · rw [h3 (n-1) (by omega)]; exact 𝓛 fun i hi=>if_neg (by have:=(𝓦.mp hi).2; omega)
+ · intro j hj; rw [h3 j (by have:=(𝓦.mp hj).2; omega),𝓏 j (fun i _ hne=>if_neg hne.symm) (fun h=>absurd hj h),if_pos rfl]
 set_option maxHeartbeats 1600000 in
 private lemma D108 :
    OMA.R_Erdos114_erdos_114_R1_H2_R1_H1_R1_H1_R1_H3_R1_H2_R1_H1_R1_H2_R1.H2:=by
@@ -8262,14 +8181,14 @@ private lemma D108 :
  have hp₀_0_lim : Tendsto (fun k=>(p₀ k).eval 0) atTop (𝓝 (-1:ℂ)):=Metric.tendsto_nhds.mpr fun ε hε=>by
    obtain ⟨K,hK⟩:=h3 0 ε hε
    refine eventually_atTop.mpr ⟨K,fun k hk=>?_⟩
-   rw [dist_eq_norm,← Polynomial.coeff_zero_eq_eval_zero,
-     ← show (X^n-1:ℂ[X]).coeff 0=-1 by simp [Polynomial.coeff_X_pow,show ¬(0=n) by omega]]
+   rw [dist_eq_norm,← 𝔎,
+     ← show (X^n-1:ℂ[X]).coeff 0=-1 by simp [𝓰,show ¬(0=n) by omega]]
    exact (hp₀_near k 0 (by omega)).trans (by simpa using hK k hk)
  rename_bvar z→z
  obtain ⟨K₀,hK₀⟩:=eventually_atTop.mp ((Metric.tendsto_nhds.mp hp₀_0_lim) (1/4) (by norm_num))
  let p₁:ℕ→ℂ[X]:=fun k=>p₀ (k+K₀)
  have h4 : ∀ k,3/4≤‖(p₁ k).eval 0‖∧‖(p₁ k).eval 0‖≤5/4:=fun k=>by
-   have h:=hK₀ (k+K₀) (Nat.le_add_left K₀ k); rw [dist_eq_norm] at h
+   have h:=hK₀ (k+K₀) (Ĳ K₀ k); rw [dist_eq_norm] at h
    have h5:=norm_sub_norm_le (-1:ℂ) ((p₁ k).eval 0); have h6:=norm_sub_norm_le ((p₁ k).eval 0) (-1:ℂ)
    rw [norm_neg,norm_one] at h5 h6; rw [norm_sub_rev] at h5; exact ⟨by linarith,by linarith⟩
  let R_k:ℕ→ℝ:=fun k=>‖(p₁ k).eval 0‖
@@ -8280,21 +8199,20 @@ private lemma D108 :
  let u₀:ℕ→ℂ:=fun k=>-((p₁ k).eval 0)/(R_k k:ℂ)
  have h8 : ∀ k,‖u₀ k‖=1:=fun k=>by
    dsimp [u₀,R_k]; have hpos : 0 < ‖(p₁ k).eval 0‖:=by linarith [(h4 k).1]
-   rw [norm_div,norm_neg,Complex.norm_real,Real.norm_of_nonneg hpos.le,div_self hpos.ne']
+   rw [norm_div,norm_neg,𝒠,𝒱 hpos.le,div_self hpos.ne']
  rename_bvar z→z
  have hu₀_lim : Tendsto u₀ atTop (𝓝 1):=by
    have h:=(hp₀_0_lim.comp (tendsto_add_atTop_nat K₀)).neg.div
-     (Complex.continuous_ofReal.continuousAt.tendsto.comp hRk_lim) one_ne_zero
+     (𝓩.continuousAt.tendsto.comp hRk_lim) one_ne_zero
    have h' : Tendsto (fun k=>-(p₁ k).eval 0/(R_k k:ℂ)) atTop _:=h
    simpa [u₀] using h'
  let β:ℕ→ℂ:=fun k=>((u₀ k)⁻¹)^((n:ℂ)⁻¹)
- have h9 : ∀ k,(β k)^n=(u₀ k)⁻¹:=fun k=>Complex.cpow_nat_inv_pow _ (by omega : n≠0)
+ have h9 : ∀ k,(β k)^n=(u₀ k)⁻¹:=fun k=>𝓺 _ (by omega : n≠0)
  have h10 : ∀ k,‖β k‖=1:=fun k=>(pow_left_inj₀ (norm_nonneg _) zero_le_one (by omega : n≠0)).mp
    (by rw [← norm_pow,h9 k,norm_inv,h8 k,inv_one,one_pow])
  rename_bvar z→z
  have hβ_lim : Tendsto β atTop (𝓝 1):=by
-   have hcp : ContinuousAt (fun w:ℂ=>w^((n:ℂ)⁻¹)) 1 :=
-     Complex.continuousAt_cpow_const_of_re_pos (Or.inl (by simp)) (by simp; positivity)
+   have hcp : ContinuousAt (fun w:ℂ=>w^((n:ℂ)⁻¹)) 1 := 𝕓 (Or.inl (by simp)) (by simp; positivity)
    have h:=hcp.tendsto.comp (show Tendsto (fun k=>(u₀ k)⁻¹) atTop (𝓝 1) by simpa using hu₀_lim.inv₀ one_ne_zero)
    have h' : Tendsto (fun k=>((u₀ k)⁻¹)^((n:ℂ)⁻¹)) atTop _:=h
    simpa [β,Complex.one_cpow] using h'
@@ -8327,23 +8245,21 @@ private lemma D108 :
    rw [e,mul_assoc (β k^(n-j)),← mul_pow,mul_inv_cancel₀ (h17 k),one_pow,mul_one]
  have h18 : ∀ k,p k=C (-(R_k k:ℂ))+X^n +
      ∑ j∈Ico 1 (n-1),C ((p k).coeff j)*X^j:=fun k=>by
-   apply Polynomial.funext; intro z
-   rw [Polynomial.eval_eq_sum_range' ((h11 k).2.1 ▸ Nat.lt_succ_self n),
-     Finset.sum_range_succ,← (h11 k).2.1,(h11 k).1.coeff_natDegree,one_mul,
-     (h11 k).2.1,show n=(n-1)+1 by omega,Finset.sum_range_succ,
-     (h11 k).2.2.1,zero_mul,add_zero,add_comm,Nat.sub_add_cancel (by omega : 1≤n),
-     show range (n-1)=insert 0 (Finset.Ico 1 (n-1)) by ext j; simp only [Finset.mem_range,Finset.mem_insert,Finset.mem_Ico]; omega,
-     Finset.sum_insert (by simp),pow_zero,mul_one,Polynomial.coeff_zero_eq_eval_zero,h12 k]
+   apply 𝖞; intro z
+   rw [𝒭 ((h11 k).2.1 ▸ 𝓍 n), 𝒻,← (h11 k).2.1,(h11 k).1.coeff_natDegree,one_mul,
+     (h11 k).2.1,show n=(n-1)+1 by omega,𝒻,
+     (h11 k).2.2.1,zero_mul,add_zero,add_comm,𝓔 (by omega                  : 1≤n),
+     show range (n-1)=insert 0 (𝕾 1 (n-1)) by ext j; simp only [𝒜,𝓧,𝓦]; omega, 𝓹 (by simp),pow_zero,mul_one,𝔎,h12 k]
    simp [eval_add,eval_finsetSum,eval_mul,eval_C,eval_pow,eval_X]; ring
  have h19 : ∀ k (z:ℂ),(p k).derivative.eval z =
      (n:ℂ)*z^(n-1)+∑ j∈Ico 1 (n-1),(j:ℂ)*(p k).coeff j*z^(j-1):=fun k z=>by
-   conv_lhs=>rw [h18 k,Polynomial.derivative_add,Polynomial.derivative_add,Polynomial.derivative_C,zero_add,
-     derivative_X_pow,Polynomial.derivative_sum]
+   conv_lhs=>rw [h18 k,𝓨,𝓨,𝔑,zero_add,
+     derivative_X_pow,𝔋]
    simp only [eval_add,eval_mul,eval_C,eval_pow,eval_X,
-     eval_finsetSum,Polynomial.derivative_C_mul,derivative_X_pow]
-   congr 1; exact Finset.sum_congr rfl fun j _=>by ring
+     eval_finsetSum,𝔇,derivative_X_pow]
+   congr 1; exact 𝒞 rfl fun j _=>by ring
  have h20 : ∀ k,(p k).derivative.natDegree=n-1:=fun k=>by
-   rw [Polynomial.natDegree_derivative,(h11 k).2.1]
+   rw [𝓸,(h11 k).2.1]
  rename_bvar z→z
  have h21 : ∀ k,(p k).derivative.leadingCoeff=(n:ℂ):=fun k=>by
    have h22:=(h11 k).2.1
@@ -8352,42 +8268,42 @@ private lemma D108 :
      show n-1+1=n by omega,← h22,hp_m.coeff_natDegree,one_mul,h22]
    have heq : ((n-1:ℕ):ℂ)+1=(n:ℂ):=by exact_mod_cast (by omega : n-1+1=n)
    exact heq
- have h24 : ∀ k,Multiset.card (p k).derivative.roots=n-1:=fun k=>by
+ have h24 : ∀ k,𝖀 (p k).derivative.roots=n-1:=fun k=>by
    have hsp:=IsAlgClosed.splits ((p k).derivative)
-   rw [Polynomial.splits_iff_card_roots.mp hsp,h20 k]
+   rw [𝔘.mp hsp,h20 k]
  have h26 : ∀ k,((p k).derivative.roots.toFinset.image norm).Nonempty:=fun k=>by
-   have h27 : 0 < Multiset.card (p k).derivative.roots:=by rw [h24 k]; omega
+   have h27 : 0 < 𝖀 (p k).derivative.roots:=by rw [h24 k]; omega
    obtain ⟨r,hr⟩:=Multiset.card_pos_iff_exists_mem.mp h27
-   exact ⟨‖r‖,Finset.mem_image.mpr ⟨r,Multiset.mem_toFinset.mpr hr,rfl⟩⟩
+   exact ⟨‖r‖,𝓄.mpr ⟨r,𝓅.mpr hr,rfl⟩⟩
  let δ_k:ℕ→ℝ:=fun k=>((p k).derivative.roots.toFinset.image norm).max' (h26 k)
  rename_bvar z→z
  have h28 : ∀ k,∃ c,(p k).derivative.IsRoot c∧‖c‖=δ_k k:=fun k=>by
-   have h29:=Finset.max'_mem _ (h26 k)
-   obtain ⟨c,hc,hcn⟩:=Finset.mem_image.mp h29
+   have h29:=ģ _ (h26 k)
+   obtain ⟨c,hc,hcn⟩:=𝓄.mp h29
    have hne : (p k).derivative≠0:=by
-     intro h0; have:=h21 k; rw [h0,Polynomial.leadingCoeff_zero] at this
-     exact (Nat.cast_ne_zero.mpr (by omega) : (n:ℂ)≠0) this.symm
-   exact ⟨c,(Polynomial.mem_roots hne).mp (Multiset.mem_toFinset.mp hc),hcn⟩
+     intro h0; have:=h21 k; rw [h0,𝔤] at this
+     exact (𝒡.mpr (by omega) : (n:ℂ)≠0) this.symm
+   exact ⟨c,(𝒩 hne).mp (𝓅.mp hc),hcn⟩
  choose c_max hc_max_root hc_max_norm using h28
  have hroot_le_δ : ∀ k c,(p k).derivative.IsRoot c→‖c‖≤δ_k k:=fun k c hc=>by
    have hne : (p k).derivative≠0:=by
-     intro h0; have:=h21 k; rw [h0,Polynomial.leadingCoeff_zero] at this
-     exact (Nat.cast_ne_zero.mpr (by omega) : (n:ℂ)≠0) this.symm
+     intro h0; have:=h21 k; rw [h0,𝔤] at this
+     exact (𝒡.mpr (by omega) : (n:ℂ)≠0) this.symm
    have h29 : c∈(p k).derivative.roots.toFinset :=
-     Multiset.mem_toFinset.mpr ((Polynomial.mem_roots hne).mpr hc)
-   exact Finset.le_max' _ _ (Finset.mem_image.mpr ⟨c,h29,rfl⟩)
+     𝓅.mpr ((𝒩 hne).mpr hc)
+   exact 𝕝 _ _ (𝓄.mpr ⟨c,h29,rfl⟩)
  have hδ_pos : ∀ k,0 < δ_k k:=fun k=>by
    have hnn : 0≤δ_k k:=by rw [← hc_max_norm k]; exact norm_nonneg _
    refine lt_of_le_of_ne hnn fun h0=>?_
    have h32 : ∀ r∈(p k).derivative.roots,r=0:=fun r hr=>by
      have hne : (p k).derivative≠0:=by
-       intro h0'; have:=h21 k; rw [h0',Polynomial.leadingCoeff_zero] at this
-       exact (Nat.cast_ne_zero.mpr (by omega) : (n:ℂ)≠0) this.symm
-     have hle:=hroot_le_δ k r ((Polynomial.mem_roots hne).mp hr)
+       intro h0'; have:=h21 k; rw [h0',𝔤] at this
+       exact (𝒡.mpr (by omega) : (n:ℂ)≠0) this.symm
+     have hle:=hroot_le_δ k r ((𝒩 hne).mp hr)
      rw [← h0] at hle
      exact norm_le_zero_iff.mp hle
    have h34 : (p k).derivative=C (n:ℂ)*X^(n-1):=by
-     have hfac:=Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C
+     have hfac:=𝔨
        ((h24 k).trans (h20 k).symm)
      rw [h21 k] at hfac
      have h35 : ((p k).derivative.roots.map fun a=>X-C a) =
@@ -8396,26 +8312,25 @@ private lemma D108 :
        intro q
        by_cases hq : q=X
        · subst hq
-         rw [Multiset.count_replicate,if_pos rfl,Multiset.count_map]
+         rw [𝖇,if_pos rfl,Multiset.count_map]
          have h36 : Multiset.filter (fun a:ℂ=>X-C a=X) (p k).derivative.roots =
              (p k).derivative.roots:=by
-           rw [Multiset.filter_eq_self]
+           rw [𝕄]
            intro a ha; simp [h32 a ha]
-         rw [← h24 k]; congr 1; exact Multiset.filter_eq_self.mpr fun a ha=>(Multiset.filter_eq_self.mp h36 a ha).symm
-       · rw [Multiset.count_replicate,if_neg (Ne.symm hq),Multiset.count_eq_zero]
+         rw [← h24 k]; congr 1; exact 𝕄.mpr fun a ha=>(𝕄.mp h36 a ha).symm
+       · rw [𝖇,if_neg (Ne.symm hq),𝖑]
          intro h29
-         obtain ⟨a,ha,haq⟩:=Multiset.mem_map.mp h29
+         obtain ⟨a,ha,haq⟩:=𝓼.mp h29
          rw [h32 a ha,Polynomial.C_0,sub_zero] at haq
          exact hq haq.symm
      rw [h35,Multiset.prod_replicate] at hfac
      exact hfac.symm
    have h37 : (p k-X^n).derivative=0:=by
-     rw [Polynomial.derivative_sub,derivative_X_pow,h34,sub_self]
+     rw [𝕴,derivative_X_pow,h34,sub_self]
    rename_bvar z→z
    have h38:=Polynomial.eq_C_of_derivative_eq_zero h37
    have hc0 : (p k-X^n).coeff 0=-(R_k k:ℂ):=by
-     rw [coeff_sub,Polynomial.coeff_X_pow,if_neg (by omega : 0≠n),sub_zero,
-       Polynomial.coeff_zero_eq_eval_zero,h12 k]
+     rw [coeff_sub,𝓰,if_neg (by omega : 0≠n),sub_zero, 𝔎,h12 k]
    rw [hc0] at h38
    have h40 : p k=X^n-C (R_k k:ℂ):=by
      linear_combination (h38.trans C_neg)
@@ -8424,9 +8339,9 @@ private lemma D108 :
        eval_X,zero_pow (by omega : n-1≠0),mul_zero]
    rename_bvar z→z
    have h42:=(h11 k).2.2.2.1 0 h41
-   rw [h12 k,norm_neg,Complex.norm_real,Real.norm_of_nonneg (by linarith [(h7 k).1])] at h42
+   rw [h12 k,norm_neg,𝒠,𝒱 (by linarith [(h7 k).1])] at h42
    have h43 : p k=X^n-1:=by
-     rw [h40,h42,Complex.ofReal_one,Polynomial.C_1]
+     rw [h40,h42,𝔶,Polynomial.C_1]
    have hgt:=(h11 k).2.2.2.2
    rw [h43] at hgt
    exact lt_irrefl _ hgt
@@ -8437,13 +8352,13 @@ private lemma D108 :
      have h45 : Tendsto (fun k=>∑ j∈Ico 1 (n-1),(j:ℝ)*‖(p k).coeff j‖) atTop
          (𝓝 (∑ j∈Ico 1 (n-1),(j:ℝ)*‖((X^n-1:ℂ[X]).coeff j)‖)):=by
        refine tendsto_finset_sum _ fun j hj=>?_
-       have hj_mem:=Finset.mem_Ico.mp hj
+       have hj_mem:=𝓦.mp hj
        exact tendsto_const_nhds.mul (h15 j hj_mem.2).norm
      have h0 : ∑ j∈Ico 1 (n-1),(j:ℝ)*‖((X^n-1:ℂ[X]).coeff j)‖=0:=by
-       refine Finset.sum_eq_zero fun j hj=>?_
-       have hj_mem:=Finset.mem_Ico.mp hj
+       refine 𝓛 fun j hj=>?_
+       have hj_mem:=𝓦.mp hj
        have hc : (X^n-1:ℂ[X]).coeff j=0:=by
-         simp [Polynomial.coeff_X_pow,Polynomial.coeff_one,show j≠n by omega,show j≠0 by omega]
+         simp [𝓰,𝖐,show j≠n by omega,show j≠0 by omega]
        rw [hc,norm_zero,mul_zero]
      rwa [h0] at h45
    have hδ_pow_le : ∀ k,(n:ℝ)*(δ_k k)^(n-1)≤M_c k*max 1 ((δ_k k)^(n-2)):=by
@@ -8456,26 +8371,26 @@ private lemma D108 :
      have hnorm : (n:ℝ)*(δ_k k)^(n-1) ≤
          ∑ j∈Ico 1 (n-1),(j:ℝ)*‖(p k).coeff j‖*(δ_k k)^(j-1):=by
        calc (n:ℝ)*(δ_k k)^(n-1)=‖(n:ℂ)*(c_max k)^(n-1)‖:=by
-             rw [norm_mul,Complex.norm_natCast,norm_pow,hc_max_norm k]
+             rw [norm_mul,𝒧,norm_pow,hc_max_norm k]
          _=‖-∑ j∈Ico 1 (n-1),(j:ℂ)*(p k).coeff j*(c_max k)^(j-1)‖:=by rw [heq]
          _=‖∑ j∈Ico 1 (n-1),(j:ℂ)*(p k).coeff j*(c_max k)^(j-1)‖:=norm_neg _
          _≤∑ j∈Ico 1 (n-1),‖(j:ℂ)*(p k).coeff j*(c_max k)^(j-1)‖:=norm_sum_le _ _
          _=∑ j∈Ico 1 (n-1),(j:ℝ)*‖(p k).coeff j‖*(δ_k k)^(j-1):=by
-             refine Finset.sum_congr rfl fun j _=>?_
-             rw [norm_mul,norm_mul,Complex.norm_natCast,norm_pow,hc_max_norm k]
+             refine 𝒞 rfl fun j _=>?_
+             rw [norm_mul,norm_mul,𝒧,norm_pow,hc_max_norm k]
      rename_bvar z→z
-     have h46 : ∀ j∈Finset.Ico 1 (n-1),
+     have h46 : ∀ j∈𝕾 1 (n-1),
          (j:ℝ)*‖(p k).coeff j‖*(δ_k k)^(j-1) ≤
            (j:ℝ)*‖(p k).coeff j‖*max 1 ((δ_k k)^(n-2)):=fun j hj=>by
-       have hj_mem:=Finset.mem_Ico.mp hj
+       have hj_mem:=𝓦.mp hj
        have h47 : (δ_k k)^(j-1)≤ max 1 ((δ_k k)^(n-2)):=by
          rcases le_or_gt (δ_k k) 1 with hle1 | hgt1
          · exact (pow_le_one₀ (hδ_pos k).le hle1).trans (le_max_left _ _)
          · exact (pow_le_pow_right₀ hgt1.le (by omega : j-1≤n-2)).trans (le_max_right _ _)
        gcongr
      calc (n:ℝ)*(δ_k k)^(n-1)≤∑ j∈Ico 1 (n-1),(j:ℝ)*‖(p k).coeff j‖*max 1 ((δ_k k)^(n-2)) :=
-           hnorm.trans (Finset.sum_le_sum h46)
-       _=M_c k*max 1 ((δ_k k)^(n-2)):=by dsimp [M_c]; rw [← Finset.sum_mul]
+           hnorm.trans (𝒪 h46)
+       _=M_c k*max 1 ((δ_k k)^(n-2)):=by dsimp [M_c]; rw [← 𝓭]
    rw [Metric.tendsto_nhds]
    intro ε hε
    rename_bvar z→z
@@ -8483,7 +8398,7 @@ private lemma D108 :
    have hη_pos : 0 < η:=by positivity
    obtain ⟨K,hK⟩:=eventually_atTop.mp ((Metric.tendsto_nhds.mp h44) η hη_pos)
    refine eventually_atTop.mpr ⟨K,fun k hk=>?_⟩
-   have hMc_lt : M_c k < η:=lt_of_le_of_lt (le_abs_self _) (by simpa [Real.dist_eq] using hK k hk)
+   have hMc_lt : M_c k < η:=lt_of_le_of_lt (le_abs_self _) (by simpa [𝓁] using hK k hk)
    rename_bvar z→z
    have h48 : M_c k < 1/2:=hMc_lt.trans_le (by dsimp [η]; linarith [min_le_left 1 ((n:ℝ)*(min 1 ε)^(n-1))])
    have hδ_le1 : δ_k k≤1:=by
@@ -8506,12 +8421,12 @@ private lemma D108 :
      have hη2 : η≤(n:ℝ)*(min 1 ε)^(n-1):=by
        dsimp [η]; have hx : 0≤(n:ℝ)*(min 1 ε)^(n-1):=(by positivity); linarith [min_le_right 1 ((n:ℝ)*(min 1 ε)^(n-1)),le_min zero_le_one hx]
      have hlt : (n:ℝ)*(δ_k k)^(n-1) < (n:ℝ)*(min 1 ε)^(n-1):=by linarith
-     exact (mul_lt_mul_iff_of_pos_left (Nat.cast_pos.mpr (by omega) : (0:ℝ) < n)).mp hlt
+     exact (mul_lt_mul_iff_of_pos_left (𝓂.mpr (by omega)            : (0:ℝ) < n)).mp hlt
    have hδ_lt : δ_k k < min 1 ε:=by
      by_contra hge; rw [not_lt] at hge
      have:=pow_le_pow_left₀ (by positivity : 0≤ min 1 ε) hge (n-1)
      linarith
-   rw [Real.dist_eq,sub_zero,abs_of_pos (hδ_pos k)]
+   rw [𝓁,sub_zero,abs_of_pos (hδ_pos k)]
    exact hδ_lt.trans_le (min_le_right _ _)
  let Q_k:ℕ→ℂ[X]:=fun k =>
    X^n+∑ j∈Ico 1 (n-1),
@@ -8525,27 +8440,26 @@ private lemma D108 :
      conv_lhs=>rw [h18 k]
      dsimp [Q_k]
      simp only [eval_add,eval_pow,eval_X,eval_finsetSum,eval_C,eval_mul]
-     rw [mul_add,Finset.mul_sum,div_pow,show (δ_k k:ℂ)^n*(z^n/(δ_k k:ℂ)^n)=z^n by field_simp [hδc]]
+     rw [mul_add,𝓈,div_pow,show (δ_k k:ℂ)^n*(z^n/(δ_k k:ℂ)^n)=z^n by field_simp [hδc]]
      have h45 : ∑ j∈Ico 1 (n-1),
            (δ_k k:ℂ)^n*(((p k).coeff j/(δ_k k:ℂ)^(n-j))*(z/(δ_k k:ℂ))^j) =
-         ∑ j∈Ico 1 (n-1),(p k).coeff j*z^j :=
-       Finset.sum_congr rfl fun j hj=>by
-         have hj_mem:=Finset.mem_Ico.mp hj
-         rw [div_pow,show n=(n-j)+j by omega,pow_add]; field_simp [hδc] <;> (try rw [Nat.add_sub_cancel]) <;> ring
+         ∑ j∈Ico 1 (n-1),(p k).coeff j*z^j := 𝒞 rfl fun j hj=>by
+         have hj_mem:=𝓦.mp hj
+         rw [div_pow,show n=(n-j)+j by omega,pow_add]; field_simp [hδc] <;> (try rw [𝕂]) <;> ring
      rw [h45]; ring
    exact ⟨hmon,hdeg,hc0,hcn1,hev⟩
  have h57 : ∀ k (w:ℂ),
      (p k).derivative.eval ((δ_k k:ℂ)*w)=(δ_k k:ℂ)^(n-1)*(Q_k k).derivative.eval w:=fun k w=>by
    rw [h19 k ((δ_k k:ℂ)*w)]
-   conv_rhs=>dsimp [Q_k]; rw [Polynomial.derivative_add,derivative_X_pow,Polynomial.derivative_sum]
+   conv_rhs=>dsimp [Q_k]; rw [𝓨,derivative_X_pow,𝔋]
    simp only [eval_add,eval_mul,eval_C,eval_pow,
-     eval_X,eval_finsetSum,Polynomial.derivative_C_mul,derivative_X_pow]
-   rw [mul_add,Finset.mul_sum,mul_pow]
+     eval_X,eval_finsetSum,𝔇,derivative_X_pow]
+   rw [mul_add,𝓈,mul_pow]
    have hδc : (δ_k k:ℂ)≠0:=Complex.ofReal_ne_zero.mpr (hδ_pos k).ne'
    congr 1
    · ring
-   · refine Finset.sum_congr rfl fun j hj=>?_
-     have hj_mem:=Finset.mem_Ico.mp hj
+   · refine 𝒞 rfl fun j hj=>?_
+     have hj_mem:=𝓦.mp hj
      rw [mul_pow,show n-1=(n-j)+(j-1) by omega,pow_add]; field_simp [hδc] <;> ring
  rename_bvar z→z
  let h58:ℕ→ℂ:=fun k=>c_max k/(δ_k k:ℂ)
@@ -8553,7 +8467,7 @@ private lemma D108 :
    have hδc : (δ_k k:ℂ)≠0:=Complex.ofReal_ne_zero.mpr (hδ_pos k).ne'
    have hnorm : ‖h58 k‖=1:=by
      dsimp [h58]
-     rw [norm_div,Complex.norm_real,Real.norm_of_nonneg (hδ_pos k).le,hc_max_norm k,div_self (hδ_pos k).ne']
+     rw [norm_div,𝒠,𝒱 (hδ_pos k).le,hc_max_norm k,div_self (hδ_pos k).ne']
    have hrt : (Q_k k).derivative.IsRoot (h58 k):=by
      have h1:=hc_max_root k
      have h61 : (δ_k k:ℂ)*h58 k=c_max k:=by dsimp [h58]; field_simp [hδc]
@@ -8564,7 +8478,7 @@ private lemma D108 :
    have hδc : (δ_k k:ℂ)≠0:=Complex.ofReal_ne_zero.mpr (hδ_pos k).ne'
    have h63:=(h55 k).2.1
    have hQk_m:=(h55 k).1
-   have hdeg_Q' : (Q_k k).derivative.natDegree=n-1:=by rw [Polynomial.natDegree_derivative,h63]
+   have hdeg_Q' : (Q_k k).derivative.natDegree=n-1:=by rw [𝓸,h63]
    rename_bvar z→z
    have h65 : (Q_k k).derivative≠0:=by
      intro h0
@@ -8573,12 +8487,12 @@ private lemma D108 :
        one_mul,h63,coeff_zero] at hc
      have h66 : ((n-1:ℕ):ℂ)+1=(n:ℂ):=by exact_mod_cast (by omega : n-1+1=n)
      rw [h66] at hc
-     exact (Nat.cast_ne_zero.mpr (by omega) : (n:ℂ)≠0) hc
-   have h67 : (Q_k k).derivative.IsRoot r:=(Polynomial.mem_roots h65).mp hr
+     exact (𝒡.mpr (by omega) : (n:ℂ)≠0) hc
+   have h67 : (Q_k k).derivative.IsRoot r:=(𝒩 h65).mp hr
    have h68 : (p k).derivative.IsRoot ((δ_k k:ℂ)*r):=by
      rw [IsRoot,h57 k r,h67,mul_zero]
    have hle:=hroot_le_δ k ((δ_k k:ℂ)*r) h68
-   rw [norm_mul,Complex.norm_real,Real.norm_of_nonneg (hδ_pos k).le] at hle
+   rw [norm_mul,𝒠,𝒱 (hδ_pos k).le] at hle
    exact (mul_le_mul_iff_of_pos_left (hδ_pos k)).mp (by linarith)
  let M_Q:ℝ:=(n:ℝ)*(n:ℝ)*(2:ℝ)^(n-1)
  rename_bvar z→z
@@ -8589,15 +8503,15 @@ private lemma D108 :
    · rw [(h55 k).2.2.1,norm_zero]; positivity
    · have h63:=(h55 k).2.1
      have hQk_m:=(h55 k).1
-     have hdeg_Q' : (Q_k k).derivative.natDegree=n-1:=by rw [Polynomial.natDegree_derivative,h63]
+     have hdeg_Q' : (Q_k k).derivative.natDegree=n-1:=by rw [𝓸,h63]
      have hlc_Q' : (Q_k k).derivative.leadingCoeff=(n:ℂ):=by
        rw [leadingCoeff,hdeg_Q',coeff_derivative,show n-1+1=n by omega,
          ← h63,hQk_m.coeff_natDegree,one_mul,h63]
        exact_mod_cast (by omega : n-1+1=n)
      rename_bvar z→z
-     have hroots_card : Multiset.card (Q_k k).derivative.roots=n-1:=by
-       rw [Polynomial.splits_iff_card_roots.mp (IsAlgClosed.splits _),hdeg_Q']
-     have hfac:=Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C
+     have hroots_card : 𝖀 (Q_k k).derivative.roots=n-1:=by
+       rw [𝔘.mp (IsAlgClosed.splits _),hdeg_Q']
+     have hfac:=𝔨
        (hroots_card.trans hdeg_Q'.symm)
      rw [hlc_Q'] at hfac
      have h72 : (Q_k k).derivative.coeff (j-1)=(j:ℂ)*(Q_k k).coeff j:=by
@@ -8608,21 +8522,20 @@ private lemma D108 :
      rw [hroots_card] at h73
      rename_bvar z→z
      have h74 : ‖(Q_k k).derivative.coeff (j-1)‖≤(n:ℝ)*(2:ℝ)^(n-1):=by
-       rw [← hfac,Polynomial.coeff_C_mul,norm_mul,Complex.norm_natCast]
-       exact mul_le_mul_of_nonneg_left h73 (Nat.cast_nonneg n)
-     rw [h72,norm_mul,Complex.norm_natCast] at h74
+       rw [← hfac,𝓾,norm_mul,𝒧]
+       exact mul_le_mul_of_nonneg_left h73 (𝒣 n)
+     rw [h72,norm_mul,𝒧] at h74
      have hj1 : (1:ℝ)≤j:=by exact_mod_cast (by omega : 1≤j)
      calc ‖(Q_k k).coeff j‖≤(j:ℝ)*‖(Q_k k).coeff j‖:=le_mul_of_one_le_left (norm_nonneg _) hj1
        _≤(n:ℝ)*(2:ℝ)^(n-1):=h74
  have h76 : ∀ k,∑ j∈range (n-1),‖(Q_k k).coeff j‖≤M_Q:=fun k=>by
    calc ∑ j∈range (n-1),‖(Q_k k).coeff j‖
-       ≤ ∑ _j∈range (n-1),(n:ℝ)*(2:ℝ)^(n-1) :=
-         Finset.sum_le_sum fun j hj=>h70 k j (Finset.mem_range.mp hj)
+       ≤ ∑ _j∈range (n-1),(n:ℝ)*(2:ℝ)^(n-1) := 𝒪 fun j hj=>h70 k j (𝒜.mp hj)
      _=((n-1:ℕ):ℝ)*((n:ℝ)*(2:ℝ)^(n-1)):=by
-         rw [Finset.sum_const,Finset.card_range,nsmul_eq_mul]
+         rw [𝓑,𝔝,nsmul_eq_mul]
      _≤M_Q:=by
          dsimp [M_Q]
-         have : ((n-1:ℕ):ℝ)≤n:=by exact_mod_cast Nat.sub_le n 1
+         have : ((n-1:ℕ):ℝ)≤n:=by exact_mod_cast 𝔉 n 1
          exact (mul_le_mul_of_nonneg_right this (by positivity)).trans_eq (by ring)
  let μ_k:ℕ→ℝ:=fun k=>(R_k k^2-1)/(2*R_k k*δ_k k^n)
  rename_bvar z→z
@@ -8636,9 +8549,8 @@ private lemma D108 :
    rw [show c_max k/(δ_k k:ℂ)=h58 k from rfl] at hev
    rw [hev] at h78
    have h79 : ‖(Q_k k).eval (h58 k)‖≤1+M_Q:=by
-     rw [Polynomial.eval_eq_sum_range' ((h55 k).2.1 ▸ Nat.lt_succ_self n),
-       Finset.sum_range_succ,(h55 k).1.coeff_natDegree,one_mul,
-       (h55 k).2.1,show n=(n-1)+1 by omega,Finset.sum_range_succ,
+     rw [𝒭 ((h55 k).2.1 ▸ 𝓍 n), 𝒻,(h55 k).1.coeff_natDegree,one_mul,
+       (h55 k).2.1,show n=(n-1)+1 by omega,𝒻,
        (h55 k).2.2.2.1,zero_mul,add_zero]
      refine (norm_add_le _ _).trans ?_
      rw [norm_pow,(h59 k).1,one_pow]
@@ -8646,7 +8558,7 @@ private lemma D108 :
        refine (norm_sum_le _ _).trans ?_
        calc ∑ j∈range (n-1),‖(Q_k k).coeff j*(h58 k)^j‖
            = ∑ j∈range (n-1),‖(Q_k k).coeff j‖:=by
-             refine Finset.sum_congr rfl fun j _=>?_
+             refine 𝒞 rfl fun j _=>?_
              rw [norm_mul,norm_pow,(h59 k).1,one_pow,mul_one]
          _≤M_Q:=h76 k
      linarith
@@ -8654,11 +8566,11 @@ private lemma D108 :
    have hR1 : |R_k k-1|≤(1+M_Q)*δ_k k^n:=by
      have h81:=norm_sub_norm_le (-(R_k k:ℂ)) (-(R_k k:ℂ)+(δ_k k:ℂ)^n*(Q_k k).eval (h58 k))
      have h82:=norm_sub_norm_le (-(R_k k:ℂ)+(δ_k k:ℂ)^n*(Q_k k).eval (h58 k)) (-(R_k k:ℂ))
-     rw [norm_neg,Complex.norm_real,Real.norm_of_nonneg (by linarith [(h7 k).1]),h78] at h81 h82
+     rw [norm_neg,𝒠,𝒱 (by linarith [(h7 k).1]),h78] at h81 h82
      have h83 : ‖-(R_k k:ℂ)-(-(R_k k:ℂ)+(δ_k k:ℂ)^n*(Q_k k).eval (h58 k))‖≤(1+M_Q)*δ_k k^n:=by
        rw [show -(R_k k:ℂ)-(-(R_k k:ℂ)+(δ_k k:ℂ)^n*(Q_k k).eval (h58 k)) =
            -((δ_k k:ℂ)^n*(Q_k k).eval (h58 k)) by ring,
-         norm_neg,norm_mul,norm_pow,Complex.norm_real,Real.norm_of_nonneg (hδ_pos k).le,mul_comm]
+         norm_neg,norm_mul,norm_pow,𝒠,𝒱 (hδ_pos k).le,mul_comm]
        exact mul_le_mul_of_nonneg_right h79 (pow_nonneg (hδ_pos k).le n)
      rw [norm_sub_rev] at h82
      exact abs_le.mpr ⟨by linarith,by linarith⟩
@@ -8682,7 +8594,7 @@ private lemma D108 :
  let h87:ℕ→(Fin (n-1)→ℂ) × ℝ × ℂ:=fun k =>
    (fun j:Fin (n-1)=>(Q_k k).coeff j.1,μ_k k,h58 k)
  let K_comp:Set ((Fin (n-1)→ℂ) × ℝ × ℂ) :=
-   (Set.univ.pi fun _:Fin (n-1)=>closedBall (0:ℂ) M_Q) ×ˢ
+   (Ĕ.pi fun _:Fin (n-1)=>closedBall (0:ℂ) M_Q) ×ˢ
      (Icc (-M_μ) M_μ ×ˢ closedBall (0:ℂ) 1)
  have hK_comp : IsCompact K_comp :=
    (isCompact_univ_pi fun _=>isCompact_closedBall 0 M_Q).prod
@@ -8715,14 +8627,14 @@ private lemma D108 :
      · rcases lt_or_ge j (n-1) with hj1 | hj1
        · rcases eq_or_ne j 0 with rfl | hj0
          · simp_rw [fun l=>(h55 (κ l)).2.2.1]; rw [hc0]; exact tendsto_const_nhds
-         · have hj_mem : j∈Finset.Ico 1 (n-1):=Finset.mem_Ico.mpr ⟨by omega,hj1⟩
+         · have hj_mem : j∈𝕾 1 (n-1):=𝓦.mpr ⟨by omega,hj1⟩
            rw [hcj j hj_mem]; dsimp [h90]; simp [hj1]; exact h89 ⟨j,hj1⟩
        · have h92 : j=n-1:=by omega
          subst h92; simp_rw [fun l=>(h55 (κ l)).2.2.2.1]; rw [hcn1]; exact tendsto_const_nhds
      · simp_rw [show ∀ l,(Q_k (κ l)).coeff j=1 from fun l=>by rw [← (h55 (κ l)).2.1,(h55 (κ l)).1.coeff_natDegree]]
        rw [← hdeg,hmon.coeff_natDegree]; exact tendsto_const_nhds
-     · simp_rw [fun l=>Polynomial.coeff_eq_zero_of_natDegree_lt (by rw [(h55 (κ l)).2.1]; exact hjn)]
-       rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by rw [hdeg]; exact hjn)]; exact tendsto_const_nhds
+     · simp_rw [fun l=>𝒦 (by rw [(h55 (κ l)).2.1]; exact hjn)]
+       rw [𝒦 (by rw [hdeg]; exact hjn)]; exact tendsto_const_nhds
    exact ⟨hmon,hdeg,hc0,hcn1,h91⟩
  have h93 : ‖w_star‖=1:=by
    have hnorm : Tendsto (fun l=>‖h58 (κ l)‖) atTop (𝓝 ‖w_star‖):=hw_tend.norm
@@ -8733,15 +8645,15 @@ private lemma D108 :
    have h95 : Tendsto (fun l=>(Q_k (κ l)).derivative.eval (h58 (κ l))) atTop (𝓝 (Q_lim.derivative.eval w_star)):=by
      have h96 : ∀ (P:ℂ[X]) (_ : P.natDegree=n) (z:ℂ),
          P.derivative.eval z=∑ j∈range n,((j+1:ℕ):ℂ)*P.coeff (j+1)*z^j:=fun P hPd z=>by
-       rw [Polynomial.eval_eq_sum_range' (n:=n) (by rw [Polynomial.natDegree_derivative,hPd]; omega)]
-       exact Finset.sum_congr rfl fun j _=>by rw [coeff_derivative]; push_cast; ring
+       rw [𝒭 (n:=n) (by rw [𝓸,hPd]; omega)]
+       exact 𝒞 rfl fun j _=>by rw [coeff_derivative]; push_cast; ring
      simp_rw [fun l=>h96 (Q_k (κ l)) (h55 (κ l)).2.1 (h58 (κ l)),h96 Q_lim hQ_lim_props.2.1 w_star]
      exact tendsto_finset_sum _ fun j _=>(tendsto_const_nhds.mul (hQ_lim_props.2.2.2.2 (j+1))).mul (hw_tend.pow j)
    have h97 : ∀ l,(Q_k (κ l)).derivative.eval (h58 (κ l))=0:=fun l=>(h59 (κ l)).2
    simp_rw [h97] at h95
    have h98 : Q_lim.derivative.eval w_star=0:=tendsto_nhds_unique h95 tendsto_const_nhds
    rw [heq,derivative_X_pow,eval_mul,eval_C,eval_pow,eval_X] at h98
-   exact mul_ne_zero (Nat.cast_ne_zero.mpr (by omega)) (pow_ne_zero (n-1) (norm_pos_iff.mp (by rw [h93]; norm_num))) h98
+   exact mul_ne_zero (𝒡.mpr (by omega)) (pow_ne_zero (n-1) (norm_pos_iff.mp (by rw [h93]; norm_num))) h98
  obtain ⟨c₀,h117,Λ₀,hΛ₀_pos,h118⟩ :=
    D79 hn hQ_lim_props.1 hQ_lim_props.2.1 hQ_lim_props.2.2.1 hQ_lim_props.2.2.2.1 h94 μ
  obtain ⟨Λ_min,C_out,hΛmin_ge,h119,h120⟩:=D105 hn h69 hMμ_nn
@@ -8759,7 +8671,7 @@ private lemma D108 :
      have hc:=(div_le_iff₀ h117).mp hb; rw [div_le_div_iff₀ hΛ_pos (by norm_num)]; linarith
    have h2 : C_out/Λ≤(n:ℝ)*Λ/2:=by
      have hb : 2*C_out/(n:ℝ)≤Λ:=by have hb' : 2*C_out/(n:ℝ)+4≤Λ:=show 2*C_out/(n:ℝ)+4 ≤ max Λ₀ (max Λ_min (max (4*C_out/c₀+4) (2*C_out/(n:ℝ)+4))) from (le_max_right (4*C_out/c₀+4) (2*C_out/(n:ℝ)+4)).trans ((le_max_right Λ_min _).trans (le_max_right Λ₀ _)); linarith
-     have hc:=(div_le_iff₀ (Nat.cast_pos.mpr (by omega) : (0:ℝ) < n)).mp hb
+     have hc:=(div_le_iff₀ (𝓂.mpr (by omega) : (0:ℝ) < n)).mp hb
      have hd : 2*C_out≤(n:ℝ)*Λ*Λ:=by nlinarith [show 1≤Λ by linarith [hΛmin_ge]]
      rw [div_le_div_iff₀ hΛ_pos (by norm_num)]; linarith
    exact (le_min h1 h2).trans_eq (by dsimp [ε_gap]; rw [← min_div_div_right (by norm_num : (0:ℝ)≤2)]; congr 1; ring)
@@ -8775,7 +8687,7 @@ private lemma D108 :
  have hε1 : ε_gap≤c₀/2:=min_le_left _ _
  have hε2 : ε_gap≤(n:ℝ)*Λ:=min_le_right _ _
  rename_bvar z→z
- have hnΛ : 0 < (n:ℝ)*Λ:=mul_pos (Nat.cast_pos.mpr (by omega)) hΛ_pos
+ have hnΛ : 0 < (n:ℝ)*Λ:=mul_pos (𝓂.mpr (by omega)) hΛ_pos
  have hev_line : ∀ᶠ l in atTop,
      ∫⁻ α in Icc (0:ℝ) π,∫⁻ s in Icc (-Λ) Λ,
        D34 {u∈closedBall 0 Λ | ‖-(R_k (κ l):ℂ)+((δ_k (κ l):ℂ)^n)*(Q_k (κ l)).eval u‖=1} α s <
@@ -8804,7 +8716,7 @@ private lemma D108 :
    have hev:=(h55 k).2.2.2.2 ((δ:ℂ)*u)
    have hδc : (δ:ℂ)≠0:=Complex.ofReal_ne_zero.mpr hδp.ne'
    rw [show (δ:ℂ)*u/(δ:ℂ)=u by field_simp [hδc]] at hev
-   simp only [Set.mem_setOf_eq,hev]
+   simp only [ī,hev]
    exact Iff.rfl
  rw [hΓ_eq] at hcrofton
  have h100 :
@@ -8821,22 +8733,21 @@ private lemma D108 :
          ≤ ofReal (4*(n:ℝ)*Λ-ε_gap):=h100
        _=ofReal (2*(2*(n:ℝ)*Λ-ε_gap/2)):=by congr 1; ring
        _=(2:ℝ≥0∞)*ofReal (2*(n:ℝ)*Λ-ε_gap/2):=by
-           rw [ENNReal.ofReal_mul (by norm_num),show ofReal 2=(2:ℝ≥0∞) by norm_num]
+           rw [𝒸 (by norm_num),show ofReal 2=(2:ℝ≥0∞) by norm_num]
    exact (ENNReal.mul_le_mul_iff_right (by norm_num) (by norm_num)).mp h61
  have h102 :
      ((fun z:ℂ=>(δ:ℂ)*z) '' {u∈closedBall 0 Λ | ‖(p k).eval ((δ:ℂ)*u)‖=1}) =
        lemniscate (p k)∩closedBall 0 (Λ*δ):=by
    ext z
-   simp only [Set.mem_image,Set.mem_setOf_eq,Set.mem_inter_iff,lemniscate,
-     Set.mem_ofPred_eq,mem_closedBall,dist_zero_right]
+   simp only [𝖛,ī,Ħ,lemniscate, 𝕱,mem_closedBall,dist_zero_right]
    constructor
    · rintro ⟨u,⟨hu_cb,hu_ev⟩,rfl⟩
      refine ⟨hu_ev,?_⟩
-     rw [norm_mul,Complex.norm_real,Real.norm_of_nonneg hδp.le,mul_comm]
+     rw [norm_mul,𝒠,𝒱 hδp.le,mul_comm]
      exact mul_le_mul_of_nonneg_right hu_cb hδp.le
    · rintro ⟨hz_lem,hz_cb⟩
      refine ⟨z/(δ:ℂ),⟨?_,?_⟩,?_⟩
-     · rw [norm_div,Complex.norm_real,Real.norm_of_nonneg hδp.le]
+     · rw [norm_div,𝒠,𝒱 hδp.le]
        exact (div_le_iff₀ hδp).mpr hz_cb
      · have hδc : (δ:ℂ)≠0:=Complex.ofReal_ne_zero.mpr hδp.ne'
        rwa [mul_div_cancel₀ _ hδc]
@@ -8849,7 +8760,7 @@ private lemma D108 :
    calc ofReal δ*(μH[1] : Measure ℂ) {u∈closedBall 0 Λ | ‖(p k).eval ((δ:ℂ)*u)‖=1}
        ≤ ofReal δ*ofReal (2*(n:ℝ)*Λ-ε_gap/2):=by gcongr
      _=ofReal ((2*(n:ℝ)*Λ-ε_gap/2)*δ):=by
-         rw [← ENNReal.ofReal_mul hδp.le,mul_comm]
+         rw [← 𝒸 hδp.le,mul_comm]
  have h104:=h120 (h55 k).1 (h55 k).2.1 (h55 k).2.2.1
    (h55 k).2.2.2.1 (h7 k).1 (h7 k).2 hδp (h76 k) (h77 k).2.1
    (h55 k).2.2.2.2 Λ hΛ_ge_min hl_δ
@@ -8861,7 +8772,7 @@ private lemma D108 :
        (μH[1] : Measure ℂ) (lemniscate (p k)∩closedBall 0 (Λ*δ)) +
          (μH[1] : Measure ℂ) (lemniscate (p k) \ closedBall 0 (Λ*δ)):=by
    rw [lemniscateLength]
-   exact (measure_mono (Set.inter_union_diff _ _).symm.subset).trans (measure_union_le _ _)
+   exact (measure_mono (ĕ _ _).symm.subset).trans (measure_union_le _ _)
  have hmodel_split :
      lemniscateLength (X^n-1:ℂ[X]) =
        (μH[1] : Measure ℂ) (lemniscate (X^n-1:ℂ[X])∩closedBall 0 (Λ*δ)) +
@@ -8878,7 +8789,7 @@ private lemma D108 :
        (lemniscate (X^n-1:ℂ[X])∩closedBall 0 (Λ*δ))
        (lemniscate (X^n-1:ℂ[X]) \ closedBall 0 (Λ*δ)) :=
      disjoint_sdiff_self_right.mono_left Set.inter_subset_right
-   conv_lhs=>rw [← Set.inter_union_diff (lemniscate (X^n-1:ℂ[X])) (closedBall 0 (Λ*δ))]
+   conv_lhs=>rw [← ĕ (lemniscate (X^n-1:ℂ[X])) (closedBall 0 (Λ*δ))]
    exact measure_union h108 h107
  have h109 :
      ofReal ((2*(n:ℝ)*Λ-ε_gap/2)*δ)+ofReal ((C_out/Λ)*δ) ≤
@@ -8889,8 +8800,8 @@ private lemma D108 :
        dsimp [ε_gap] at *; linarith
      exact mul_nonneg this hδp.le
    have h2 : 0≤(C_out/Λ)*δ:=by positivity
-   rw [← ENNReal.ofReal_add h1 h2]
-   refine ENNReal.ofReal_le_ofReal ?_
+   rw [← 𝒼 h1 h2]
+   refine 𝒥 ?_
    have hlin : (2*(n:ℝ)*Λ-ε_gap/2)*δ+(C_out/Λ)*δ≤2*(n:ℝ)*Λ*δ:=by
      nlinarith
    exact hlin

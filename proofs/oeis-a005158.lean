@@ -1,4 +1,15 @@
 import OMAStatements.S_oeis_a005158
+open Bool renaming not_false → 𝔋,not_true → 𝔑,not_not → 𝔤,noConfusion → 𝕧
+open Finset renaming univ → 𝒜,sum_congr → 𝒝,mem_filter → 𝒞,mem_univ → 𝒠,sum_eq_zero → 𝒡,prod_congr → 𝒤,sum_comm → 𝒩,prod_eq_zero → 𝒪,prod_mul_distrib → 𝒬,mul_sum → 𝒳,sum_eq_single → 𝒶,Ioi → 𝒷,mem_image → 𝒹,mem_insert → 𝒻,prod_insert → 𝓁,prod_ne_zero_iff → 𝓃,sum_bij → 𝓈,mem_union → 𝓌,prod_filter_mul_prod_filter_not → 𝓒,prod_map → 𝓓,prod_bij → 𝓔,sum_filter_add_sum_filter_not → 𝓖,prod_pow → 𝓚,prod_const → 𝓜,mem_Ioi → 𝓣,card_univ → 𝓥,subset_univ → 𝓭,sum_mul → 𝓯,sum_insert → 𝓰,prod_singleton → 𝓴,card_image_of_injective → 𝓵,mem_singleton → 𝓸,disjoint_left → 𝓹,range → 𝓺,prod_sdiff → 𝓼,mem_sdiff → 𝔄,mem_erase → 𝔅,sum_const_zero → 𝔇,mul_prod_erase → 𝔈,le_sup → 𝔌,prod_empty → 𝔒,sum_union → 𝔕,mem_insert_of_mem → 𝔛,sum_add_distrib → 𝔝,ne_of_mem_erase → 𝔞,mem_insert_self → 𝔟,prod_const_one → 𝔣,notMem_empty → 𝔧,induction_on → 𝔨,card_le_card → 𝔩,sum_le_sum → 𝔮,sum_const → 𝔲,prod_comm → 𝔳,sum_ite → 𝔶,mem_map → 𝔷,sum_subset → 𝕝,sum_image → 𝕞,sum_eq_add → 𝕟,sum_empty → 𝕠,prod_sigma → 𝕡,prod_eq_one → 𝕢,mem_sigma → 𝕣,card_union_of_disjoint → 𝕤,card_range → 𝕥,card_insert_of_notMem → 𝕦
+open Fintype renaming sum_prod_type → 𝒣,sum_bool → 𝒭,sum_equiv → 𝒯,sum_prod_type' → 𝓐,card_fin → 𝓡,sum_unique → 𝓦,card → 𝔐,card_subtype → 𝔢,prod_equiv → 𝕎
+open Function renaming update → 𝒢,update_of_ne → 𝒦,update_self → 𝒲,comp_apply → 𝒵,Injective → 𝓆,update_eq_self → 𝓾
+open Int renaming units_eq_one_or → 𝔱
+open Matrix renaming of_apply → 𝒰,vandermonde → 𝒺,det_vandermonde_ne_zero_iff → 𝓗,of → 𝓮,submatrix_apply → 𝓲,det_vandermonde → 𝓳,reindex_apply → 𝓶,det_fin_three → 𝓷,transpose → 𝔃,det_updateRow_add_smul_self → 𝔏,det_transpose → 𝔥,det_permute → 𝔪,det_isEmpty → 𝔫,det_fin_one → 𝔬,mul_apply → 𝔰,det_mul → 𝔵,zero_apply → 𝕏,updateRow_self → 𝕐,transpose_apply → 𝕑,reindex → 𝕒,fromBlocks → 𝕓,diagonal_mul → 𝕔,diagonal → 𝕕,det_zero_of_row_eq → 𝕖,det_reindex_self → 𝕗,det_of_isUpperTriangular → 𝕘,det_fin_two → 𝕙,det_eq_zero_of_row_eq_zero → 𝕚,det_diagonal → 𝕛,det_apply → 𝕜
+open Multiset renaming toFinset_card_le → 𝔘,mem_toFinset → 𝔜
+open MvPolynomial renaming X → 𝒧,eval → 𝒸,rename → 𝓀,induction_on → 𝓄,finSuccEquiv_X_succ → 𝓉,finSuccEquiv_X_zero → 𝓍,aeval → 𝓑,eval_X → 𝓛,aeval_X → 𝓱,rename_X → 𝓽,C → 𝔂,finSuccEquiv → 𝔔,rename_rename → 𝔿,rename_id → 𝕀,rename_C → 𝕁,eval_rename → 𝕂,aeval_C → 𝕃
+open Nat renaming mod_eq_of_lt → 𝒾,factorial_succ → 𝓂,cast_injective → 𝓇,zero_le → 𝓊,cast_ne_zero → 𝓎,choose → 𝓙,add_le_add_right → 𝓠,succ_sub_succ_eq_sub → 𝓢,factorial_ne_zero → 𝓨,mul_succ → 𝓬,add_mod → 𝔀,mul_div_right → 𝔁,sub_zero → 𝔉,choose_mul_factorial_mul_factorial → 𝔍,card_eq_fintype_card → 𝔡,cast_mul → 𝔦,ceil → 𝔭,card_coe_set_eq → 𝔯,le_of_succ_le → 𝔴,succ_ne_zero → 𝔸,card_congr → 𝔹,cast_prod → 𝔺,cast_pow → 𝔾
+open Polynomial renaming C → 𝒥,X → 𝒨,eval_mul → 𝒱,eval_C → 𝒴,natDegree_sum_le_of_forall_le → 𝒼,natDegree_zero → 𝒽,natDegree_mul_le → 𝒿,natDegree_C → 𝓅,eval_prod → 𝓋,eval_sub → 𝓏,eval_X → 𝓘,natDegree_sub_le → 𝓧,eval_finsetSum → 𝓩,eval_add → 𝓪,monic_X_sub_C → 𝓫,natDegree_mul → 𝓻,eval → 𝓿,eval_zero → 𝔆,natDegree_prod_of_monic → 𝔊,monic_prod_of_monic → 𝔎,natDegree_prod_le → 𝔓,natDegree_X_le → 𝔖,dvd_iff_isRoot → 𝔗,card_roots' → 𝔙,mem_roots → 𝔚,natDegree_map_le → 𝕄,natDegree_X_pow → 𝕅,map_mul → 𝕆,map_add → 𝕇,eval_pow → 𝕈,eval_finset_sum → 𝕉,eq_C_of_natDegree_eq_zero → 𝕊,X_sub_C_ne_zero → 𝕌,C_ne_zero → 𝕍
+
 namespace OMA.P_oeis_a005158
 open OMA.S_oeis_a005158
 open scoped BigOperators
@@ -97,7 +108,7 @@ instance : Field QOmega where
   nnqsmul := _
   qsmul := _
   ratCast_def q := by
-    have hden : (q.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr q.den_nz
+    have hden : (q.den : ℚ) ≠ 0 := 𝓎.mpr                q.den_nz
     have hnorm : ((q.den : QOmega)).norm = (q.den : ℚ) ^ 2 := by
       simp [norm]
     change (q : QOmega) = (q.num : QOmega) * ((q.den : QOmega))⁻¹
@@ -112,7 +123,7 @@ instance : CharZero QOmega where
     have hre := congrArg QOmega.re h
     simp at hre
     exact_mod_cast hre
-lemma ratCast_injective : Function.Injective (fun q : ℚ => (q : QOmega)) := by
+lemma ratCast_injective : 𝓆                  (fun q : ℚ => (q : QOmega)) := by
   intro a b h
   have hre := congrArg QOmega.re h
   simpa using hre
@@ -155,29 +166,29 @@ open QOmega
 lemma Ca (p : Polynomial QOmega) (N : ℕ)
     (h : ∀ n : ℕ, N <= n -> p.eval ((n : ℕ) : QOmega) = 0) : p = 0 := by
   by_contra hp
-  have hsub : ((Finset.range (p.natDegree + 1)).image (fun k => ((N + k : ℕ) : QOmega))) ⊆
+  have hsub : ((𝓺            (p.natDegree + 1)).image (fun k => ((N + k : ℕ) : QOmega))) ⊆
       p.roots.toFinset := by
     intro x hx
-    rcases Finset.mem_image.mp hx with ⟨k, _, rfl⟩
-    rw [Multiset.mem_toFinset, Polynomial.mem_roots hp]
+    rcases 𝒹.mp                hx with ⟨k, _, rfl⟩
+    rw [𝔜                    , 𝔚                    hp]
     exact h (N + k) (Nat.le_add_right N k)
-  have hcard_img : ((Finset.range (p.natDegree + 1)).image
+  have hcard_img : ((𝓺            (p.natDegree + 1)).image
       (fun k => ((N + k : ℕ) : QOmega))).card = p.natDegree + 1 := by
-    rw [Finset.card_image_of_injective]
-    . exact Finset.card_range _
+    rw [𝓵                             ]
+    . exact 𝕥                 _
     . intro a b hab
-      have hnat : N + a = N + b := Nat.cast_injective hab
+      have hnat : N + a = N + b := 𝓇                  hab
       omega
   have hle1 : p.natDegree + 1 <= p.roots.toFinset.card := by
-    rw [<- hcard_img]; exact Finset.card_le_card hsub
-  have hle2 : p.roots.toFinset.card <= p.roots.card := Multiset.toFinset_card_le _
-  have hle3 : p.roots.card <= p.natDegree := Polynomial.card_roots' p
+    rw [<- hcard_img]; exact 𝔩                   hsub
+  have hle2 : p.roots.toFinset.card <= p.roots.card := 𝔘                         _
+  have hle3 : p.roots.card <= p.natDegree := 𝔙                      p
   omega
 lemma Aw {m : ℕ}
     (F : (Fin m -> QOmega) -> QOmega)
     (hpoly : ∀ (y : Fin m -> QOmega) (i : Fin m),
-      ∃ p : Polynomial QOmega, ∀ t : QOmega, F (Function.update y i t) = p.eval t)
-    (hzero : ∀ f : Fin m -> ℕ, Function.Injective f -> F (fun i => ((f i + 1 : ℕ) : QOmega)) = 0) :
+      ∃ p : Polynomial QOmega, ∀ t : QOmega, F (𝒢               y i t) = p.eval t)
+    (hzero : ∀ f : Fin m -> ℕ, 𝓆                  f -> F (fun i => ((f i + 1 : ℕ) : QOmega)) = 0) :
     ∀ y : Fin m -> QOmega, F y = 0 := by
   have hind : ∀ k : ℕ, k <= m -> ∀ (y : Fin m -> QOmega) (f : Fin m -> ℕ),
         (∀ i j : Fin m, k <= i.1 -> k <= j.1 -> f i = f j -> i = j) -> (∀ i : Fin m, k <= i.1 -> y i = ((f i + 1 : ℕ) : QOmega)) -> F y = 0 := by
@@ -186,20 +197,20 @@ lemma Aw {m : ℕ}
     | zero =>
       intro y f hfinj hy
       have hy_eq : y = fun i => ((f i + 1 : ℕ) : QOmega) := by
-        funext i; exact hy i (Nat.zero_le _)
+        funext i; exact hy i (𝓊           _)
       rw [hy_eq]
-      exact hzero f (fun i j hij => hfinj i j (Nat.zero_le _) (Nat.zero_le _) hij)
+      exact hzero f (fun i j hij => hfinj i j (𝓊           _) (𝓊           _) hij)
     | succ k ih =>
       intro y f hfinj hy
       let idx : Fin m := ⟨k, hk⟩
       obtain ⟨p, hp⟩ := hpoly y idx
-      let N : ℕ := (Finset.univ.sup f) + 1
+      let N : ℕ := (𝒜.sup           f) + 1
       have hp0 : p = 0 := by
         apply Ca p (N + 1)
         intro n hn
         rw [<- hp]
-        let f' : Fin m -> ℕ := Function.update f idx (n - 1)
-        apply ih (Nat.le_of_succ_le hk) (Function.update y idx ((n : ℕ) : QOmega)) f'
+        let f' : Fin m -> ℕ := 𝒢               f idx (n - 1)
+        apply ih (𝔴                 hk) (𝒢               y idx ((n : ℕ) : QOmega)) f'
         . intro i j hi hj heq
           by_cases hik : i = idx <;> by_cases hjk : j = idx
           . rw [hik, hjk]
@@ -207,14 +218,14 @@ lemma Aw {m : ℕ}
             have hj_gt : k + 1 <= j.1 := by
               have : j.1 ≠ k := fun h => hjk (Fin.ext h)
               omega
-            have hfj : f j <= Finset.univ.sup f := Finset.le_sup (Finset.mem_univ j)
+            have hfj : f j <= 𝒜.sup           f := 𝔌             (𝒠               j)
             simp [f', hik, hjk] at heq
             omega
           . exfalso
             have hi_gt : k + 1 <= i.1 := by
               have : i.1 ≠ k := fun h => hik (Fin.ext h)
               omega
-            have hfi : f i <= Finset.univ.sup f := Finset.le_sup (Finset.mem_univ i)
+            have hfi : f i <= 𝒜.sup           f := 𝔌             (𝒠               i)
             simp [f', hik, hjk] at heq
             omega
           . have hi_gt : k + 1 <= i.1 := by
@@ -228,16 +239,16 @@ lemma Aw {m : ℕ}
         . intro i hi
           by_cases hik : i = idx
           . subst hik
-            simp only [Function.update_self, f']
+            simp only [𝒲                   , f']
             have hn1 : n - 1 + 1 = n := by omega
             rw [hn1]
           . have hi_gt : k + 1 <= i.1 := by
               have : i.1 ≠ k := fun h => hik (Fin.ext h)
               omega
-            simp only [Function.update_of_ne hik, f']
+            simp only [𝒦                     hik, f']
             exact hy i hi_gt
-      have hupd : Function.update y idx (y idx) = y := Function.update_eq_self idx y
-      rw [<- hupd, hp, hp0, Polynomial.eval_zero]
+      have hupd : 𝒢               y idx (y idx) = y := 𝓾                       idx y
+      rw [<- hupd, hp, hp0, 𝔆                   ]
   intro y
   exact hind m (le_refl m) y (fun _ => 0) (fun i _ hi => by omega) (fun i hi => by omega)
 lemma D8 (p : Polynomial QOmega) (s : Finset QOmega)
@@ -245,40 +256,40 @@ lemma D8 (p : Polynomial QOmega) (s : Finset QOmega)
   by_contra hp
   have hsub : s ⊆ p.roots.toFinset := by
     intro x hx
-    rw [Multiset.mem_toFinset, Polynomial.mem_roots hp]
+    rw [𝔜                    , 𝔚                    hp]
     exact hroots x hx
-  have h1 : s.card <= p.roots.toFinset.card := Finset.card_le_card hsub
-  have h2 : p.roots.toFinset.card <= p.roots.card := Multiset.toFinset_card_le _
-  have h3 : p.roots.card <= p.natDegree := Polynomial.card_roots' p
+  have h1 : s.card <= p.roots.toFinset.card := 𝔩                   hsub
+  have h2 : p.roots.toFinset.card <= p.roots.card := 𝔘                         _
+  have h3 : p.roots.card <= p.natDegree := 𝔙                      p
   omega
 lemma D3 (p : Polynomial QOmega) (s : Finset QOmega)
     (hdeg : p.natDegree <= s.card) (hroots : ∀ r ∈ s, p.eval r = 0) :
-    ∃ c : QOmega, p = Polynomial.C c * ∏ r ∈ s, (Polynomial.X - Polynomial.C r) := by
+    ∃ c : QOmega, p = 𝒥            c * ∏ r ∈ s, (𝒨            - 𝒥            r) := by
   have hdvd : ∀ (t : Finset QOmega) (f : Polynomial QOmega),
-      (∀ r ∈ t, f.eval r = 0) -> (∏ r ∈ t, (Polynomial.X - Polynomial.C r)) ∣ f := by
+      (∀ r ∈ t, f.eval r = 0) -> (∏ r ∈ t, (𝒨            - 𝒥            r)) ∣ f := by
     intro t
-    induction t using Finset.induction_on with
+    induction t using 𝔨                   with
     | empty => intro f _; simp
     | @insert a t hat ih =>
       intro f hf
-      have hroot_a : f.IsRoot a := hf a (Finset.mem_insert_self a t)
-      obtain ⟨f1, hf1⟩ := Polynomial.dvd_iff_isRoot.mpr hroot_a
+      have hroot_a : f.IsRoot a := hf a (𝔟                      a t)
+      obtain ⟨f1, hf1⟩ := 𝔗.mpr                         hroot_a
       have hf1_roots : ∀ r ∈ t, f1.eval r = 0 := by
         intro r hr
-        have h0 := hf r (Finset.mem_insert_of_mem hr)
-        rw [hf1, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C] at h0
+        have h0 := hf r (𝔛                        hr)
+        rw [hf1, 𝒱                  , 𝓏                  , 𝓘                , 𝒴                ] at h0
         have hne : r - a ≠ 0 := sub_ne_zero.mpr (fun h => hat (h ▸ hr))
         exact (mul_eq_zero.mp h0).resolve_left hne
       obtain ⟨u, hu⟩ := ih f1 hf1_roots
       refine ⟨u, ?_⟩
-      rw [hf1, hu, Finset.prod_insert hat, mul_assoc]
-  let q : Polynomial QOmega := ∏ r ∈ s, (Polynomial.X - Polynomial.C r)
+      rw [hf1, hu, 𝓁                  hat, mul_assoc]
+  let q : Polynomial QOmega := ∏ r ∈ s, (𝒨            - 𝒥            r)
   have hq_monic : q.Monic :=
-    Polynomial.monic_prod_of_monic _ _ (fun r _ => Polynomial.monic_X_sub_C r)
+    𝔎                              _ _ (fun r _ => 𝓫                        r)
   have hq_deg : q.natDegree = s.card := by
     dsimp only [q]
-    rw [Polynomial.natDegree_prod_of_monic s (fun r => Polynomial.X - Polynomial.C r)
-      (fun r _ => Polynomial.monic_X_sub_C r)]
+    rw [𝔊                                  s (fun r => 𝒨            - 𝒥            r)
+      (fun r _ => 𝓫                        r)]
     simp
   obtain ⟨u, hu⟩ := hdvd s p hroots
   by_cases huz : u = 0
@@ -289,7 +300,7 @@ lemma D3 (p : Polynomial QOmega) (s : Finset QOmega)
       omega
     refine ⟨u.coeff 0, ?_⟩
     rw [hu, mul_comm]
-    have huC : u = Polynomial.C (u.coeff 0) := Polynomial.eq_C_of_natDegree_eq_zero hudeg
+    have huC : u = 𝒥            (u.coeff 0) := 𝕊                                    hudeg
     rw [<- huC]
 def A4 (N r : ℕ) (j : Fin N) : ℕ :=
   if j.1 % 2 = 0 then 3 * (j.1 / 2) else 3 * (j.1 / 2) + r
@@ -327,26 +338,26 @@ lemma Ej (m r : ℕ) (hr : r = 1 \/ r = 2) (j : Fin (2 * m + 1)) :
   unfold A4; rcases hr with rfl | rfl <;> split_ifs <;> omega
 def B4 {R : Type*} [CommRing R] {N : ℕ} (μ : Fin N -> ℕ) (v : Fin N -> R) :
     Matrix (Fin N) (Fin N) R :=
-  Matrix.of fun i j => v i ^ μ j
+  𝓮         fun i j => v i ^ μ j
 noncomputable def By {N : ℕ} (μ : Fin N -> ℕ) : MvPolynomial (Fin N) QOmega :=
-  (B4 μ (MvPolynomial.X : Fin N -> MvPolynomial (Fin N) QOmega)).det
+  (B4 μ (𝒧              : Fin N -> MvPolynomial (Fin N) QOmega)).det
 noncomputable def Bk (N : ℕ) : MvPolynomial (Fin N) QOmega :=
-  (Matrix.vandermonde (MvPolynomial.X : Fin N -> MvPolynomial (Fin N) QOmega)).det
+  (𝒺                  (𝒧              : Fin N -> MvPolynomial (Fin N) QOmega)).det
 lemma C3 (N : ℕ) :
-    Bk N = ∏ i : Fin N, ∏ j ∈ Finset.Ioi i, (MvPolynomial.X j - MvPolynomial.X i) :=
-  Matrix.det_vandermonde _
+    Bk N = ∏ i : Fin N, ∏ j ∈ 𝒷          i, (𝒧              j - 𝒧              i) :=
+  𝓳                      _
 lemma D0 (N : ℕ) : Bk N ≠ 0 := by
   rw [C3]
-  refine Finset.prod_ne_zero_iff.mpr fun i _ => Finset.prod_ne_zero_iff.mpr fun j hj => ?_
-  have hne : i ≠ j := ne_of_lt (Finset.mem_Ioi.mp hj)
+  refine 𝓃.mpr                       fun i _ => 𝓃.mpr                       fun j hj => ?_
+  have hne : i ≠ j := ne_of_lt (𝓣.mp              hj)
   intro h0
-  have hev := congrArg (MvPolynomial.eval (fun k : Fin N => if k = j then (1 : QOmega) else 0)) h0
+  have hev := congrArg (𝒸                 (fun k : Fin N => if k = j then (1 : QOmega) else 0)) h0
   simp [hne] at hev
 lemma Dk {N : ℕ} (p : MvPolynomial (Fin N) QOmega)
     {i j : Fin N} (hij : i ≠ j)
-    (h : MvPolynomial.aeval (Function.update (MvPolynomial.X : Fin N -> MvPolynomial (Fin N) QOmega)
-      j (MvPolynomial.X i)) p = 0) :
-    (MvPolynomial.X j - MvPolynomial.X i) ∣ p := by
+    (h : 𝓑                  (𝒢               (𝒧              : Fin N -> MvPolynomial (Fin N) QOmega)
+      j (𝒧              i)) p = 0) :
+    (𝒧              j - 𝒧              i) ∣ p := by
   cases N with
   | zero => exact Fin.elim0 i
   | succ n =>
@@ -356,118 +367,118 @@ lemma Dk {N : ℕ} (p : MvPolynomial (Fin N) QOmega)
       intro h0
       exact hij (σ.injective (h0.trans hσj.symm))
     obtain ⟨i', hi'⟩ := Fin.eq_succ_of_ne_zero hσi_ne
-    let e := MvPolynomial.finSuccEquiv QOmega n
-    let q : Polynomial (MvPolynomial (Fin n) QOmega) := e (MvPolynomial.rename σ p)
-    have hroot : q.IsRoot (MvPolynomial.X i') := by
-      change Polynomial.eval (MvPolynomial.X i') (e (MvPolynomial.rename σ p)) = 0
+    let e := 𝔔                         QOmega n
+    let q : Polynomial (MvPolynomial (Fin n) QOmega) := e (𝓀                   σ p)
+    have hroot : q.IsRoot (𝒧              i') := by
+      change 𝓿               (𝒧              i') (e (𝓀                   σ p)) = 0
       have hcomp : ∀ r : MvPolynomial (Fin (n + 1)) QOmega,
-          Polynomial.eval (MvPolynomial.X i') (e (MvPolynomial.rename σ r)) =
-            MvPolynomial.aeval (fun k : Fin (n + 1) =>
-              if hkj : k = j then MvPolynomial.X i'
-              else MvPolynomial.X ((σ k).pred (fun h0 => hkj (σ.injective (h0.trans hσj.symm))))) r := by
+          𝓿               (𝒧              i') (e (𝓀                   σ r)) =
+            𝓑                  (fun k : Fin (n + 1) =>
+              if hkj : k = j then 𝒧              i'
+              else 𝒧              ((σ k).pred (fun h0 => hkj (σ.injective (h0.trans hσj.symm))))) r := by
         intro r
-        induction r using MvPolynomial.induction_on with
+        induction r using 𝓄                         with
         | C c =>
-          simp only [MvPolynomial.rename_C, MvPolynomial.aeval_C]
-          have hC' : e (MvPolynomial.C c) = Polynomial.C (MvPolynomial.C c) := by
+          simp only [𝕁                    , 𝕃                   ]
+          have hC' : e (𝔂              c) = 𝒥            (𝔂              c) := by
             change e (algebraMap QOmega (MvPolynomial (Fin (n + 1)) QOmega) c) =
               algebraMap QOmega (Polynomial (MvPolynomial (Fin n) QOmega)) c
             exact e.commutes c
-          rw [hC', Polynomial.eval_C]
+          rw [hC', 𝒴                ]
           rfl
         | add a b ha hb =>
-          simp only [map_add, Polynomial.eval_add, ha, hb]
+          simp only [map_add, 𝓪                  , ha, hb]
         | mul_X a k ha =>
-          simp only [map_mul, Polynomial.eval_mul, ha, MvPolynomial.rename_X, MvPolynomial.aeval_X]
+          simp only [map_mul, 𝒱                  , ha, 𝓽                    , 𝓱                   ]
           congr 1
           by_cases hkj : k = j
           . subst hkj
-            simp only [↓reduceDIte, hσj, e, MvPolynomial.finSuccEquiv_X_zero, Polynomial.eval_X]
+            simp only [↓reduceDIte, hσj, e, 𝓍                               , 𝓘                ]
           . have hσk_ne : σ k ≠ 0 := fun h0 => hkj (σ.injective (h0.trans hσj.symm))
             obtain ⟨k', hk'⟩ := Fin.eq_succ_of_ne_zero hσk_ne
-            simp only [hkj, ↓reduceDIte, hk', e, MvPolynomial.finSuccEquiv_X_succ, Polynomial.eval_C, Fin.pred_succ]
+            simp only [hkj, ↓reduceDIte, hk', e, 𝓉                               , 𝒴                , Fin.pred_succ]
       rw [hcomp p]
       let lift : MvPolynomial (Fin n) QOmega →ₐ[QOmega] MvPolynomial (Fin (n + 1)) QOmega :=
-        MvPolynomial.aeval (fun k : Fin n => MvPolynomial.X (σ.symm k.succ))
-      have hlift_inj : Function.Injective lift := by
+        𝓑                  (fun k : Fin n => 𝒧              (σ.symm k.succ))
+      have hlift_inj : 𝓆                  lift := by
         intro a b hab
         have hret : ∀ u : MvPolynomial (Fin n) QOmega,
-            MvPolynomial.aeval (fun k : Fin (n + 1) =>
+            𝓑                  (fun k : Fin (n + 1) =>
               if h : σ k = 0 then (0 : MvPolynomial (Fin n) QOmega)
-              else MvPolynomial.X ((σ k).pred h)) (lift u) = u := by
+              else 𝒧              ((σ k).pred h)) (lift u) = u := by
           intro u
-          induction u using MvPolynomial.induction_on with
+          induction u using 𝓄                         with
           | C c => simp [lift]
           | add x y hx hy => simp only [map_add, hx, hy]
           | mul_X x k hx =>
-            simp only [lift, map_mul, MvPolynomial.aeval_X, hx]
+            simp only [lift, map_mul, 𝓱                   , hx]
             simp
-        have h1 := congrArg (MvPolynomial.aeval (fun k : Fin (n + 1) =>
+        have h1 := congrArg (𝓑                  (fun k : Fin (n + 1) =>
           if h : σ k = 0 then (0 : MvPolynomial (Fin n) QOmega)
-          else MvPolynomial.X ((σ k).pred h))) hab
+          else 𝒧              ((σ k).pred h))) hab
         rw [hret a, hret b] at h1
         exact h1
       apply hlift_inj
       rw [map_zero, <- h]
       have hlift_eq : ∀ r : MvPolynomial (Fin (n + 1)) QOmega,
-          lift (MvPolynomial.aeval (fun k : Fin (n + 1) =>
-              if hkj : k = j then MvPolynomial.X i'
-              else MvPolynomial.X ((σ k).pred (fun h0 => hkj (σ.injective (h0.trans hσj.symm))))) r) =
-            MvPolynomial.aeval
-              (Function.update (MvPolynomial.X : Fin (n + 1) -> MvPolynomial (Fin (n + 1)) QOmega)
-                j (MvPolynomial.X i)) r := by
+          lift (𝓑                  (fun k : Fin (n + 1) =>
+              if hkj : k = j then 𝒧              i'
+              else 𝒧              ((σ k).pred (fun h0 => hkj (σ.injective (h0.trans hσj.symm))))) r) =
+            𝓑                 
+              (𝒢               (𝒧              : Fin (n + 1) -> MvPolynomial (Fin (n + 1)) QOmega)
+                j (𝒧              i)) r := by
         intro r
-        induction r using MvPolynomial.induction_on with
+        induction r using 𝓄                         with
         | C c => simp [lift]
         | add a b ha hb => simp only [map_add, ha, hb]
         | mul_X a k ha =>
-          simp only [map_mul, ha, MvPolynomial.aeval_X]
+          simp only [map_mul, ha, 𝓱                   ]
           by_cases hkj : k = j
           . subst hkj
             simp [lift, <- hi']
           . have hσk_ne : σ k ≠ 0 := fun h0 => hkj (σ.injective (h0.trans hσj.symm))
             simp [lift, hkj, Fin.succ_pred _ hσk_ne]
       exact hlift_eq p
-    obtain ⟨u, hu⟩ := Polynomial.dvd_iff_isRoot.mpr hroot
-    refine ⟨MvPolynomial.rename σ.symm (e.symm u), ?_⟩
-    have h1 := congrArg (fun t => MvPolynomial.rename σ.symm (e.symm t)) hu
-    simp only [q, AlgEquiv.symm_apply_apply, map_mul, map_sub, MvPolynomial.rename_rename] at h1
-    have hX0 : e.symm Polynomial.X = MvPolynomial.X 0 := by
-      apply e.injective; simp [e, MvPolynomial.finSuccEquiv_X_zero]
-    have hXi : e.symm (Polynomial.C (MvPolynomial.X i')) = MvPolynomial.X i'.succ := by
-      apply e.injective; simp [e, MvPolynomial.finSuccEquiv_X_succ]
-    rw [hX0, hXi, MvPolynomial.rename_X, MvPolynomial.rename_X, <- hi'] at h1
+    obtain ⟨u, hu⟩ := 𝔗.mpr                         hroot
+    refine ⟨𝓀                   σ.symm (e.symm u), ?_⟩
+    have h1 := congrArg (fun t => 𝓀                   σ.symm (e.symm t)) hu
+    simp only [q, AlgEquiv.symm_apply_apply, map_mul, map_sub, 𝔿                         ] at h1
+    have hX0 : e.symm 𝒨            = 𝒧              0 := by
+      apply e.injective; simp [e, 𝓍                               ]
+    have hXi : e.symm (𝒥            (𝒧              i')) = 𝒧              i'.succ := by
+      apply e.injective; simp [e, 𝓉                               ]
+    rw [hX0, hXi, 𝓽                    , 𝓽                    , <- hi'] at h1
     have hσ_inv : σ.symm ∘ σ = id := by ext k; simp
     have hσ0 : σ.symm 0 = j := by simp [σ]
     have hσi : σ.symm (σ i) = i := by simp
-    rw [hσ_inv, MvPolynomial.rename_id, hσ0, hσi] at h1
+    rw [hσ_inv, 𝕀                     , hσ0, hσi] at h1
     exact h1
 lemma D5 {N : ℕ} (μ : Fin N -> ℕ) :
     Bk N ∣ By μ := by
   have haux : ∀ S : Finset (Fin N × Fin N),
-      (∀ p ∈ S, p.1 < p.2) -> (∏ p ∈ S, (MvPolynomial.X p.2 - MvPolynomial.X p.1)) ∣ By μ := by
+      (∀ p ∈ S, p.1 < p.2) -> (∏ p ∈ S, (𝒧              p.2 - 𝒧              p.1)) ∣ By μ := by
     intro S
-    induction S using Finset.induction_on with
+    induction S using 𝔨                   with
     | empty => intro _; simp
     | @insert ab T hab ih =>
       intro hlt
-      have hab_lt : ab.1 < ab.2 := hlt ab (Finset.mem_insert_self ab T)
-      have hT_lt : ∀ p ∈ T, p.1 < p.2 := fun p hp => hlt p (Finset.mem_insert_of_mem hp)
+      have hab_lt : ab.1 < ab.2 := hlt ab (𝔟                      ab T)
+      have hT_lt : ∀ p ∈ T, p.1 < p.2 := fun p hp => hlt p (𝔛                        hp)
       obtain ⟨g, hg⟩ := ih hT_lt
       let φ : MvPolynomial (Fin N) QOmega →ₐ[QOmega] MvPolynomial (Fin N) QOmega :=
-        MvPolynomial.aeval (Function.update MvPolynomial.X ab.2 (MvPolynomial.X ab.1))
+        𝓑                  (𝒢               𝒧              ab.2 (𝒧              ab.1))
       have hφ_alt : φ (By μ) = 0 := by
         unfold By
         rw [AlgHom.map_det]
-        apply Matrix.det_zero_of_row_eq (ne_of_lt hab_lt)
+        apply 𝕖                         (ne_of_lt hab_lt)
         ext k
-        simp [φ, B4, Function.update_of_ne (ne_of_lt hab_lt)]
-      have hφ_prod_ne : φ (∏ p ∈ T, (MvPolynomial.X p.2 - MvPolynomial.X p.1)) ≠ 0 := by
+        simp [φ, B4, 𝒦                     (ne_of_lt hab_lt)]
+      have hφ_prod_ne : φ (∏ p ∈ T, (𝒧              p.2 - 𝒧              p.1)) ≠ 0 := by
         rw [map_prod]
-        refine Finset.prod_ne_zero_iff.mpr fun p hp => ?_
+        refine 𝓃.mpr                       fun p hp => ?_
         have hp_lt : p.1 < p.2 := hT_lt p hp
         have hp_ne_ab : p ≠ ab := fun h => hab (h ▸ hp)
-        simp only [map_sub, φ, MvPolynomial.aeval_X]
+        simp only [map_sub, φ, 𝓱                   ]
         let u1 : Fin N := if p.1 = ab.2 then ab.1 else p.1
         let u2 : Fin N := if p.2 = ab.2 then ab.1 else p.2
         have hu : u2 ≠ u1 := by
@@ -479,16 +490,16 @@ lemma D5 {N : ℕ} (μ : Fin N -> ℕ) :
           . exact lt_asymm hab_lt (h ▸ h1 ▸ hp_lt)
           . exact ne_of_lt hp_lt h.symm
         have hupd : ∀ k : Fin N,
-            Function.update (MvPolynomial.X : Fin N -> MvPolynomial (Fin N) QOmega) ab.2
-              (MvPolynomial.X ab.1) k = MvPolynomial.X (if k = ab.2 then ab.1 else k) := by
+            𝒢               (𝒧              : Fin N -> MvPolynomial (Fin N) QOmega) ab.2
+              (𝒧              ab.1) k = 𝒧              (if k = ab.2 then ab.1 else k) := by
           intro k
           by_cases hk : k = ab.2
           . subst hk; simp
           . simp [hk]
         rw [hupd p.2, hupd p.1]
         intro h0
-        have hev := congrArg (MvPolynomial.eval (fun k : Fin N => if k = u2 then (1 : QOmega) else 0)) h0
-        simp only [map_sub, MvPolynomial.eval_X, map_zero] at hev
+        have hev := congrArg (𝒸                 (fun k : Fin N => if k = u2 then (1 : QOmega) else 0)) h0
+        simp only [map_sub, 𝓛                  , map_zero] at hev
         change (if u2 = u2 then (1 : QOmega) else 0) - (if u1 = u2 then 1 else 0) = 0 at hev
         simp [hu.symm] at hev
       have hφg : φ g = 0 := by
@@ -497,76 +508,76 @@ lemma D5 {N : ℕ} (μ : Fin N -> ℕ) :
         exact (mul_eq_zero.mp h1.symm).resolve_left hφ_prod_ne
       obtain ⟨g', hg'⟩ := Dk g (ne_of_lt hab_lt) hφg
       refine ⟨g', ?_⟩
-      rw [hg, hg', Finset.prod_insert hab]
+      rw [hg, hg', 𝓁                  hab]
       ring
-  let S : Finset (Fin N × Fin N) := Finset.univ.filter (fun p : Fin N × Fin N => p.1 < p.2)
-  have hS : (∏ p ∈ S, (MvPolynomial.X p.2 - MvPolynomial.X p.1)) = Bk N := by
+  let S : Finset (Fin N × Fin N) := 𝒜.filter           (fun p : Fin N × Fin N => p.1 < p.2)
+  have hS : (∏ p ∈ S, (𝒧              p.2 - 𝒧              p.1)) = Bk N := by
     rw [C3]
-    have hsig : (∏ i : Fin N, ∏ j ∈ Finset.Ioi i, (MvPolynomial.X j - MvPolynomial.X i : MvPolynomial (Fin N) QOmega)) =
-        ∏ x ∈ (Finset.univ : Finset (Fin N)).sigma (fun i => Finset.Ioi i),
-          (MvPolynomial.X x.2 - MvPolynomial.X x.1) := by
-      rw [Finset.prod_sigma]
+    have hsig : (∏ i : Fin N, ∏ j ∈ 𝒷          i, (𝒧              j - 𝒧              i : MvPolynomial (Fin N) QOmega)) =
+        ∏ x ∈ (𝒜           : Finset (Fin N)).sigma (fun i => 𝒷          i),
+          (𝒧              x.2 - 𝒧              x.1) := by
+      rw [𝕡                ]
     rw [hsig]
-    refine Finset.prod_bij (fun p _ => ⟨p.1, p.2⟩) ?_ ?_ ?_ ?_
+    refine 𝓔               (fun p _ => ⟨p.1, p.2⟩) ?_ ?_ ?_ ?_
     . intro p hp
-      simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hp
+      simp only [S, 𝒞                , 𝒠              , true_and] at hp
       simp [hp]
     . intro a _ b _ h
       cases a; cases b; simp at h; exact Prod.ext h.1 h.2
     . intro b hb
-      simp only [Finset.mem_sigma, Finset.mem_univ, Finset.mem_Ioi, true_and] at hb
+      simp only [𝕣               , 𝒠              , 𝓣             , true_and] at hb
       exact ⟨(b.1, b.2), by simp [S, hb], rfl⟩
     . intro p _; rfl
   rw [<- hS]
-  exact haux S (fun p hp => (Finset.mem_filter.mp hp).2)
+  exact haux S (fun p hp => (𝒞.mp                 hp).2)
 noncomputable def B5 {N : ℕ} (μ : Fin N -> ℕ) : MvPolynomial (Fin N) QOmega :=
   Classical.choose (D5 μ)
 lemma Bm {N : ℕ} (μ : Fin N -> ℕ) :
     Bk N * B5 μ = By μ :=
   (Classical.choose_spec (D5 μ)).symm
 noncomputable def A6 {N : ℕ} (μ : Fin N -> ℕ) (v : Fin N -> QOmega) : QOmega :=
-  MvPolynomial.eval v (B5 μ)
+  𝒸                 v (B5 μ)
 lemma B3 {N : ℕ} (μ : Fin N -> ℕ) (v : Fin N -> QOmega) :
-    (Matrix.vandermonde v).det * A6 μ v = (B4 μ v).det := by
-  have h := congrArg (MvPolynomial.eval v) (Bm μ)
+    (𝒺                  v).det * A6 μ v = (B4 μ v).det := by
+  have h := congrArg (𝒸                 v) (Bm μ)
   simp only [map_mul] at h
-  have hv : MvPolynomial.eval v (Bk N) = (Matrix.vandermonde v).det := by
+  have hv : 𝒸                 v (Bk N) = (𝒺                  v).det := by
     unfold Bk
     rw [RingHom.map_det]
     congr 1; ext i j; simp
-  have ha : MvPolynomial.eval v (By μ) = (B4 μ v).det := by
+  have ha : 𝒸                 v (By μ) = (B4 μ v).det := by
     unfold By
     rw [RingHom.map_det]
     congr 1; ext i j; simp [B4]
   rw [hv, ha] at h
   exact h
 lemma F0 {N : ℕ} (μ : Fin N -> ℕ) (σ : Equiv.Perm (Fin N)) :
-    MvPolynomial.rename σ (B5 μ) = B5 μ := by
-  have h1 := congrArg (MvPolynomial.rename σ) (Bm μ)
+    𝓀                   σ (B5 μ) = B5 μ := by
+  have h1 := congrArg (𝓀                   σ) (Bm μ)
   rw [map_mul] at h1
-  have hv : MvPolynomial.rename σ (Bk N) = (σ.sign : MvPolynomial (Fin N) QOmega) * Bk N := by
+  have hv : 𝓀                   σ (Bk N) = (σ.sign : MvPolynomial (Fin N) QOmega) * Bk N := by
     unfold Bk
     rw [AlgHom.map_det]
-    have hm : (MvPolynomial.rename σ).mapMatrix
-        (Matrix.vandermonde (MvPolynomial.X : Fin N -> MvPolynomial (Fin N) QOmega)) =
-        (Matrix.vandermonde (MvPolynomial.X : Fin N -> MvPolynomial (Fin N) QOmega)).submatrix σ id := by
+    have hm : (𝓀                   σ).mapMatrix
+        (𝒺                  (𝒧              : Fin N -> MvPolynomial (Fin N) QOmega)) =
+        (𝒺                  (𝒧              : Fin N -> MvPolynomial (Fin N) QOmega)).submatrix σ id := by
       ext i j; simp
-    rw [hm, Matrix.det_permute]
-  have ha : MvPolynomial.rename σ (By μ) = (σ.sign : MvPolynomial (Fin N) QOmega) * By μ := by
+    rw [hm, 𝔪                 ]
+  have ha : 𝓀                   σ (By μ) = (σ.sign : MvPolynomial (Fin N) QOmega) * By μ := by
     unfold By
     rw [AlgHom.map_det]
-    have hm : (MvPolynomial.rename σ).mapMatrix
-        (B4 μ (MvPolynomial.X : Fin N -> MvPolynomial (Fin N) QOmega)) =
-        (B4 μ (MvPolynomial.X : Fin N -> MvPolynomial (Fin N) QOmega)).submatrix σ id := by
+    have hm : (𝓀                   σ).mapMatrix
+        (B4 μ (𝒧              : Fin N -> MvPolynomial (Fin N) QOmega)) =
+        (B4 μ (𝒧              : Fin N -> MvPolynomial (Fin N) QOmega)).submatrix σ id := by
       ext i j; simp [B4]
-    rw [hm, Matrix.det_permute]
+    rw [hm, 𝔪                 ]
   rw [hv, ha, <- Bm μ] at h1
   have hsign_ne : (σ.sign : MvPolynomial (Fin N) QOmega) ≠ 0 := by
-    rcases Int.units_eq_one_or σ.sign with h | h <;> simp [h]
+    rcases 𝔱                   σ.sign with h | h <;> simp [h]
   have hne : (σ.sign : MvPolynomial (Fin N) QOmega) * Bk N ≠ 0 :=
     mul_ne_zero hsign_ne (D0 N)
   rw [mul_assoc] at h1
-  have h2 : ((σ.sign : MvPolynomial (Fin N) QOmega) * Bk N) * MvPolynomial.rename σ (B5 μ) =
+  have h2 : ((σ.sign : MvPolynomial (Fin N) QOmega) * Bk N) * 𝓀                   σ (B5 μ) =
       ((σ.sign : MvPolynomial (Fin N) QOmega) * Bk N) * B5 μ := by
     rw [mul_assoc, h1, <- mul_assoc]
   exact mul_left_cancel₀ hne h2
@@ -574,18 +585,18 @@ lemma Af {N : ℕ} (μ : Fin N -> ℕ) (v : Fin N -> QOmega)
     (σ : Equiv.Perm (Fin N)) :
     A6 μ (v ∘ σ) = A6 μ v := by
   unfold A6
-  rw [<- MvPolynomial.eval_rename, F0]
+  rw [<- 𝕂                       , F0]
 lemma An {N : ℕ} (p : MvPolynomial (Fin N) QOmega)
     (v : Fin N -> QOmega) (i : Fin N) :
-    ∃ q : Polynomial QOmega, ∀ t : QOmega, MvPolynomial.eval (Function.update v i t) p = q.eval t := by
+    ∃ q : Polynomial QOmega, ∀ t : QOmega, 𝒸                 (𝒢               v i t) p = q.eval t := by
   let φ : MvPolynomial (Fin N) QOmega →+* Polynomial QOmega :=
-    MvPolynomial.eval₂Hom Polynomial.C (fun k => if k = i then Polynomial.X else Polynomial.C (v k))
+    MvPolynomial.eval₂Hom 𝒥            (fun k => if k = i then 𝒨            else 𝒥            (v k))
   refine ⟨φ p, fun t => ?_⟩
-  induction p using MvPolynomial.induction_on with
+  induction p using 𝓄                         with
   | C c => simp [φ]
   | add a b ha hb => simp [φ, ha, hb]
   | mul_X a k ha =>
-    simp only [map_mul, Polynomial.eval_mul, ha, φ, MvPolynomial.eval₂Hom_X', MvPolynomial.eval_X]
+    simp only [map_mul, 𝒱                  , ha, φ, MvPolynomial.eval₂Hom_X', 𝓛                  ]
     by_cases hki : k = i
     . subst hki; simp
     . simp [hki]
@@ -593,12 +604,12 @@ lemma Bn {N : ℕ} (μ : Fin N -> ℕ) (M : ℕ)
     (hμ : ∀ j : Fin N, μ j <= M) (v : Fin N -> QOmega) (i : Fin N) :
     ∃ q : Polynomial QOmega,
       q.natDegree <= M - (N - 1) ∧
-      ∀ t : QOmega, A6 μ (Function.update v i t) = q.eval t := by
+      ∀ t : QOmega, A6 μ (𝒢               v i t) = q.eval t := by
   cases N with
   | zero => exact Fin.elim0 i
   | succ n =>
     let σ : Equiv.Perm (Fin (n + 1)) := Equiv.swap i 0
-    let e := MvPolynomial.finSuccEquiv QOmega n
+    let e := 𝔔                         QOmega n
     let P_v : Polynomial (MvPolynomial (Fin n) QOmega) := e (Bk (n + 1))
     let P_s : Polynomial (MvPolynomial (Fin n) QOmega) := e (B5 μ)
     let P_a : Polynomial (MvPolynomial (Fin n) QOmega) := e (By μ)
@@ -610,115 +621,115 @@ lemma Bn {N : ℕ} (μ : Fin N -> ℕ) (M : ℕ)
       exact D0 (n + 1) (e.injective (by simpa [P_v] using h0))
     have hPv_deg : P_v.natDegree = n := by
       have hsplit : Bk (n + 1) =
-          (∏ j : Fin n, (MvPolynomial.X j.succ - MvPolynomial.X 0)) * (∏ a : Fin n, ∏ b ∈ Finset.Ioi a, (MvPolynomial.X b.succ - MvPolynomial.X a.succ)) := by
+          (∏ j : Fin n, (𝒧              j.succ - 𝒧              0)) * (∏ a : Fin n, ∏ b ∈ 𝒷          a, (𝒧              b.succ - 𝒧              a.succ)) := by
         rw [C3, Fin.prod_univ_succ]
         congr 1
-        . rw [Fin.Ioi_zero_eq_map, Finset.prod_map]; rfl
-        . refine Finset.prod_congr rfl fun a _ => ?_
-          rw [Fin.Ioi_succ, Finset.prod_map]; rfl
+        . rw [Fin.Ioi_zero_eq_map, 𝓓              ]; rfl
+        . refine 𝒤                 rfl fun a _ => ?_
+          rw [Fin.Ioi_succ, 𝓓              ]; rfl
       have hev : P_v =
-          (∏ j : Fin n, (Polynomial.C (MvPolynomial.X j) - Polynomial.X)) * Polynomial.C (∏ a : Fin n, ∏ b ∈ Finset.Ioi a, (MvPolynomial.X b - MvPolynomial.X a)) := by
+          (∏ j : Fin n, (𝒥            (𝒧              j) - 𝒨           )) * 𝒥            (∏ a : Fin n, ∏ b ∈ 𝒷          a, (𝒧              b - 𝒧              a)) := by
         dsimp only [P_v]
         rw [hsplit, map_mul, map_prod]
         congr 1
-        . refine Finset.prod_congr rfl fun j _ => by
-            simp [e, MvPolynomial.finSuccEquiv_X_succ, MvPolynomial.finSuccEquiv_X_zero]
+        . refine 𝒤                 rfl fun j _ => by
+            simp [e, 𝓉                               , 𝓍                               ]
         . rw [map_prod, map_prod]
-          refine Finset.prod_congr rfl fun a _ => ?_
+          refine 𝒤                 rfl fun a _ => ?_
           rw [map_prod, map_prod]
-          refine Finset.prod_congr rfl fun b _ => by
-            simp [e, MvPolynomial.finSuccEquiv_X_succ]
+          refine 𝒤                 rfl fun b _ => by
+            simp [e, 𝓉                               ]
       rw [hev]
-      have htail_ne : (∏ a : Fin n, ∏ b ∈ Finset.Ioi a,
-          (MvPolynomial.X b - MvPolynomial.X a) : MvPolynomial (Fin n) QOmega) ≠ 0 := by
+      have htail_ne : (∏ a : Fin n, ∏ b ∈ 𝒷          a,
+          (𝒧              b - 𝒧              a) : MvPolynomial (Fin n) QOmega) ≠ 0 := by
         simpa [C3] using D0 n
       let linProd : Polynomial (MvPolynomial (Fin n) QOmega) :=
-        ∏ j : Fin n, (Polynomial.C (MvPolynomial.X j) - Polynomial.X)
+        ∏ j : Fin n, (𝒥            (𝒧              j) - 𝒨           )
       have hlin_eq : linProd =
-          Polynomial.C ((-1 : MvPolynomial (Fin n) QOmega) ^ n) * ∏ j : Fin n, (Polynomial.X - Polynomial.C (MvPolynomial.X j)) := by
+          𝒥            ((-1 : MvPolynomial (Fin n) QOmega) ^ n) * ∏ j : Fin n, (𝒨            - 𝒥            (𝒧              j)) := by
         have h1 : ∀ j : Fin n,
-            Polynomial.C (MvPolynomial.X j) - Polynomial.X =
-              Polynomial.C (-1 : MvPolynomial (Fin n) QOmega) * (Polynomial.X - Polynomial.C (MvPolynomial.X j)) := fun j => by
+            𝒥            (𝒧              j) - 𝒨            =
+              𝒥            (-1 : MvPolynomial (Fin n) QOmega) * (𝒨            - 𝒥            (𝒧              j)) := fun j => by
           simp; ring
         dsimp only [linProd]
-        simp_rw [h1, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, <- map_pow]
-      have hmon : (∏ j : Fin n, (Polynomial.X - Polynomial.C (MvPolynomial.X j : MvPolynomial (Fin n) QOmega))).Monic :=
-        Polynomial.monic_prod_of_monic (Finset.univ : Finset (Fin n))
-          (fun j => Polynomial.X - Polynomial.C (MvPolynomial.X j))
-          (fun j _ => Polynomial.monic_X_sub_C _)
-      have hC_ne : Polynomial.C ((-1 : MvPolynomial (Fin n) QOmega) ^ n) ≠ 0 := by simp
+        simp_rw [h1, 𝒬                      , 𝓜                , 𝓥               , 𝓡               , <- map_pow]
+      have hmon : (∏ j : Fin n, (𝒨            - 𝒥            (𝒧              j : MvPolynomial (Fin n) QOmega))).Monic :=
+        𝔎                              (𝒜           : Finset (Fin n))
+          (fun j => 𝒨            - 𝒥            (𝒧              j))
+          (fun j _ => 𝓫                        _)
+      have hC_ne : 𝒥            ((-1 : MvPolynomial (Fin n) QOmega) ^ n) ≠ 0 := by simp
       have hlin_deg : linProd.natDegree = n := by
-        rw [hlin_eq, Polynomial.natDegree_mul hC_ne hmon.ne_zero, Polynomial.natDegree_C, zero_add]
+        rw [hlin_eq, 𝓻                        hC_ne hmon.ne_zero, 𝓅                     , zero_add]
         have hmp : (∏ j : Fin n,
-            (Polynomial.X - Polynomial.C (MvPolynomial.X j : MvPolynomial (Fin n) QOmega))).natDegree =
+            (𝒨            - 𝒥            (𝒧              j : MvPolynomial (Fin n) QOmega))).natDegree =
             ∑ j : Fin n,
-              (Polynomial.X - Polynomial.C (MvPolynomial.X j : MvPolynomial (Fin n) QOmega)).natDegree :=
-          Polynomial.natDegree_prod_of_monic Finset.univ
-            (fun j : Fin n => Polynomial.X - Polynomial.C (MvPolynomial.X j : MvPolynomial (Fin n) QOmega))
-            (fun j _ => Polynomial.monic_X_sub_C _)
+              (𝒨            - 𝒥            (𝒧              j : MvPolynomial (Fin n) QOmega)).natDegree :=
+          𝔊                                  𝒜          
+            (fun j : Fin n => 𝒨            - 𝒥            (𝒧              j : MvPolynomial (Fin n) QOmega))
+            (fun j _ => 𝓫                        _)
         rw [hmp]
         simp
       have hlin_ne : linProd ≠ 0 := by
         rw [hlin_eq]
         exact mul_ne_zero hC_ne hmon.ne_zero
-      change (linProd * Polynomial.C _).natDegree = n
-      rw [Polynomial.natDegree_mul hlin_ne (Polynomial.C_ne_zero.mpr htail_ne), Polynomial.natDegree_C, add_zero, hlin_deg]
+      change (linProd * 𝒥            _).natDegree = n
+      rw [𝓻                        hlin_ne (𝕍.mpr                    htail_ne), 𝓅                     , add_zero, hlin_deg]
     have hPa_deg : P_a.natDegree <= M := by
       dsimp only [P_a, By]
-      rw [<- Matrix.det_transpose, Matrix.det_apply, map_sum]
-      refine Polynomial.natDegree_sum_le_of_forall_le _ _ fun τ _ => ?_
+      rw [<- 𝔥                   , 𝕜               , map_sum]
+      refine 𝒼                                        _ _ fun τ _ => ?_
       rw [Units.smul_def, zsmul_eq_mul, map_mul, map_prod, Fin.prod_univ_succ]
       have hC1 : (e (τ.sign : MvPolynomial (Fin (n + 1)) QOmega)).natDegree = 0 := by
-        rcases Int.units_eq_one_or τ.sign with h | h <;> simp [h]
-      have hterm0 : (e (Matrix.transpose (B4 μ MvPolynomial.X) (τ 0) 0)).natDegree <= M := by
-        simp only [Matrix.transpose_apply, B4, Matrix.of_apply, map_pow, e, MvPolynomial.finSuccEquiv_X_zero]
-        rw [Polynomial.natDegree_X_pow]
+        rcases 𝔱                   τ.sign with h | h <;> simp [h]
+      have hterm0 : (e (𝔃                (B4 μ 𝒧             ) (τ 0) 0)).natDegree <= M := by
+        simp only [𝕑                     , B4, 𝒰              , map_pow, e, 𝓍                               ]
+        rw [𝕅                         ]
         exact hμ (τ 0)
       have hrest :
-          (∏ k : Fin n, e (Matrix.transpose (B4 μ MvPolynomial.X) (τ k.succ) k.succ)).natDegree = 0 := by
-        have hC : ∀ k : Fin n, e (Matrix.transpose (B4 μ MvPolynomial.X) (τ k.succ) k.succ) =
-            Polynomial.C ((MvPolynomial.X k) ^ μ (τ k.succ)) := fun k => by
-          simp [B4, e, MvPolynomial.finSuccEquiv_X_succ]
-        simp_rw [hC, <- map_prod, Polynomial.natDegree_C]
-      refine le_trans Polynomial.natDegree_mul_le ?_
+          (∏ k : Fin n, e (𝔃                (B4 μ 𝒧             ) (τ k.succ) k.succ)).natDegree = 0 := by
+        have hC : ∀ k : Fin n, e (𝔃                (B4 μ 𝒧             ) (τ k.succ) k.succ) =
+            𝒥            ((𝒧              k) ^ μ (τ k.succ)) := fun k => by
+          simp [B4, e, 𝓉                               ]
+        simp_rw [hC, <- map_prod, 𝓅                     ]
+      refine le_trans 𝒿                           ?_
       rw [hC1, zero_add]
-      refine le_trans Polynomial.natDegree_mul_le ?_
+      refine le_trans 𝒿                           ?_
       rw [hrest, add_zero]
       exact hterm0
     have hPs_deg : P_s.natDegree <= M - n := by
       by_cases hPs0 : P_s = 0
       . simp [hPs0]
       . have hd : P_v.natDegree + P_s.natDegree = P_a.natDegree := by
-          rw [<- hmul, Polynomial.natDegree_mul hPv_ne hPs0]
+          rw [<- hmul, 𝓻                        hPv_ne hPs0]
         omega
     let v' : Fin n -> QOmega := fun k => v (σ k.succ)
-    let q : Polynomial QOmega := P_s.map (MvPolynomial.eval v')
+    let q : Polynomial QOmega := P_s.map (𝒸                 v')
     refine ⟨q, ?_, fun t => ?_⟩
-    . exact le_trans Polynomial.natDegree_map_le (by simpa using hPs_deg)
-    . have hswap : A6 μ (Function.update v i t) =
-          A6 μ ((Function.update v i t) ∘ σ) :=
-        (Af μ (Function.update v i t) σ).symm
+    . exact le_trans 𝕄                           (by simpa using hPs_deg)
+    . have hswap : A6 μ (𝒢               v i t) =
+          A6 μ ((𝒢               v i t) ∘ σ) :=
+        (Af μ (𝒢               v i t) σ).symm
       rw [hswap]
       unfold A6
       have hheval : ∀ r : MvPolynomial (Fin (n + 1)) QOmega,
-          MvPolynomial.eval ((Function.update v i t) ∘ σ) r =
-            Polynomial.eval t ((e r).map (MvPolynomial.eval v')) := by
+          𝒸                 ((𝒢               v i t) ∘ σ) r =
+            𝓿               t ((e r).map (𝒸                 v')) := by
         intro r
-        induction r using MvPolynomial.induction_on with
+        induction r using 𝓄                         with
         | C c =>
-          have hC' : e (MvPolynomial.C c) = Polynomial.C (MvPolynomial.C c) := e.commutes c
+          have hC' : e (𝔂              c) = 𝒥            (𝔂              c) := e.commutes c
           simp [hC']
-        | add a b ha hb => simp only [map_add, Polynomial.map_add, Polynomial.eval_add, ha, hb]
+        | add a b ha hb => simp only [map_add, 𝕇                 , 𝓪                  , ha, hb]
         | mul_X a k ha =>
-          simp only [map_mul, Polynomial.map_mul, Polynomial.eval_mul, ha, MvPolynomial.eval_X, Function.comp_apply]
+          simp only [map_mul, 𝕆                 , 𝒱                  , ha, 𝓛                  , 𝒵                  ]
           congr 1
           refine Fin.cases ?_ (fun k' => ?_) k
-          . simp [e, σ, MvPolynomial.finSuccEquiv_X_zero]
+          . simp [e, σ, 𝓍                               ]
           . have hne : σ k'.succ ≠ i := by
               intro h0
               have : σ (σ k'.succ) = σ i := congrArg σ h0
               simp [σ] at this
-            simp [e, v', MvPolynomial.finSuccEquiv_X_succ, Function.update_of_ne hne]
+            simp [e, v', 𝓉                               , 𝒦                     hne]
       exact hheval (B5 μ)
 def Ax {R : Type*} {N : ℕ} (a b : R) (u : Fin N -> R) : Fin (N + 2) -> R :=
   fun i =>
@@ -738,7 +749,7 @@ lemma Dx {N r a : ℕ} (ha : a = 1 \/ a = 2)
       (1 - ω ^ (a * r)) * y ^ r * (∏ k : Fin N, (u k ^ 3 - y ^ 3)) * (B4 (A4 N r) u).det := by
   let v := Ax (ω ^ a * y) y u
   let M : Matrix (Fin (N + 2)) (Fin (N + 2)) QOmega := B4 (A4 (N + 2) r) v
-  let U : Matrix (Fin (N + 2)) (Fin (N + 2)) QOmega := Matrix.of fun i j =>
+  let U : Matrix (Fin (N + 2)) (Fin (N + 2)) QOmega := 𝓮         fun i j =>
     if i = j then 1
     else if i.1 + 2 = j.1 then -(y ^ 3)
     else 0
@@ -746,36 +757,36 @@ lemma Dx {N r a : ℕ} (ha : a = 1 \/ a = 2)
     intro i j hij
     dsimp only [id] at hij
     have hlt : j.1 < i.1 := hij
-    simp only [U, Matrix.of_apply]
+    simp only [U, 𝒰              ]
     have hne : i ≠ j := fun h => by subst h; omega
     have hne2 : i.1 + 2 ≠ j.1 := by omega
     simp [hne, hne2]
   have hU_det : U.det = 1 := by
-    rw [Matrix.det_of_isUpperTriangular hU_tri]
-    refine Finset.prod_eq_one fun i _ => ?_
+    rw [𝕘                               hU_tri]
+    refine 𝕢                  fun i _ => ?_
     simp [U]
   have hMU : M.det = (M * U).det := by
-    rw [Matrix.det_mul, hU_det, mul_one]
+    rw [𝔵             , hU_det, mul_one]
   rw [hMU]
   have hMU_0 : ∀ i : Fin (N + 2), (M * U) i 0 = 1 := by
     intro i
-    simp only [Matrix.mul_apply, U, Matrix.of_apply]
-    rw [Finset.sum_eq_single (0 : Fin (N + 2))]
+    simp only [𝔰               , U, 𝒰              ]
+    rw [𝒶                    (0 : Fin (N + 2))]
     . simp [M, B4, Fx]
     . intro k _ hk
       have h2 : ¬ (k.1 + 2 = (0 : Fin (N + 2)).1) := by simp
       simp [hk, h2]
-    . intro h; exact absurd (Finset.mem_univ _) h
+    . intro h; exact absurd (𝒠               _) h
   have hMU_1 : ∀ i : Fin (N + 2), (M * U) i 1 = v i ^ r := by
     intro i
-    simp only [Matrix.mul_apply, U, Matrix.of_apply]
-    rw [Finset.sum_eq_single (1 : Fin (N + 2))]
+    simp only [𝔰               , U, 𝒰              ]
+    rw [𝒶                    (1 : Fin (N + 2))]
     . simp [M, B4, G0]
     . intro k _ hk
       have h1v : (1 : Fin (N + 2)).1 = 1 := by simp
       have h2 : ¬ (k.1 + 2 = (1 : Fin (N + 2)).1) := by omega
       simp [hk, h2]
-    . intro h; exact absurd (Finset.mem_univ _) h
+    . intro h; exact absurd (𝒠               _) h
   have hMU_succ2 : ∀ (i : Fin (N + 2)) (k : Fin N),
       (M * U) i ⟨k.1 + 2, by omega⟩ = (v i ^ 3 - y ^ 3) * v i ^ A4 N r k := by
     intro i k
@@ -783,23 +794,23 @@ lemma Dx {N r a : ℕ} (ha : a = 1 \/ a = 2)
     let j0 : Fin (N + 2) := ⟨k.1, by omega⟩
     have hjne : j ≠ j0 := by intro h; have := congrArg Fin.val h; dsimp [j, j0] at this; omega
     change ∑ l : Fin (N + 2), M i l * U l j = _
-    rw [Finset.sum_eq_add j j0 hjne]
+    rw [𝕟                 j j0 hjne]
     . have hUj : U j j = 1 := by simp [U]
       have hUj0 : U j0 j = -(y ^ 3) := by
-        simp only [U, Matrix.of_apply, hjne.symm, ↓reduceIte]
+        simp only [U, 𝒰              , hjne.symm, ↓reduceIte]
         have hval : j0.1 + 2 = j.1 := rfl
         simp [hval]
       have hexp_j : A4 (N + 2) r j = A4 N r k + 3 := Ft N r k
       have hexp_j0 : A4 (N + 2) r j0 = A4 N r k := by
         unfold A4; rfl
       rw [hUj, hUj0]
-      simp only [M, B4, Matrix.of_apply, hexp_j, hexp_j0, pow_add]
+      simp only [M, B4, 𝒰              , hexp_j, hexp_j0, pow_add]
       ring
     . intro l _ ⟨hl1, hl2⟩
       have hne2 : l.1 + 2 ≠ j.1 := fun h => hl2 (Fin.ext (by dsimp [j, j0] at h ⊢; omega))
       simp [U, hl1, hne2]
-    . intro h; exact absurd (Finset.mem_univ _) h
-    . intro h; exact absurd (Finset.mem_univ _) h
+    . intro h; exact absurd (𝒠               _) h
+    . intro h; exact absurd (𝒠               _) h
   let e : Fin 2 ⊕ Fin N ≃ Fin (N + 2) :=
     { toFun := Sum.elim (fun i => ⟨i.1, by omega⟩) (fun k => ⟨k.1 + 2, by omega⟩)
       invFun := fun i => if h : i.1 < 2 then Sum.inl ⟨i.1, h⟩ else Sum.inr ⟨i.1 - 2, by omega⟩
@@ -808,20 +819,20 @@ lemma Dx {N r a : ℕ} (ha : a = 1 \/ a = 2)
         by_cases h : i.1 < 2
         . simp [h]
         . ext; simp [h]; omega }
-  rw [<- Matrix.det_reindex_self e.symm (M * U)]
-  have hre : Matrix.reindex e.symm e.symm (M * U) =
-      Matrix.fromBlocks
-        (Matrix.of fun (i : Fin 2) (j : Fin 2) => (M * U) (e (Sum.inl i)) (e (Sum.inl j)))
+  rw [<- 𝕗                       e.symm (M * U)]
+  have hre : 𝕒              e.symm e.symm (M * U) =
+      𝕓                
+        (𝓮         fun (i : Fin 2) (j : Fin 2) => (M * U) (e (Sum.inl i)) (e (Sum.inl j)))
         (0 : Matrix (Fin 2) (Fin N) QOmega)
-        (Matrix.of fun (k : Fin N) (j : Fin 2) => (M * U) (e (Sum.inr k)) (e (Sum.inl j)))
-        (Matrix.of fun (k : Fin N) (l : Fin N) => (u k ^ 3 - y ^ 3) * u k ^ A4 N r l) := by
+        (𝓮         fun (k : Fin N) (j : Fin 2) => (M * U) (e (Sum.inr k)) (e (Sum.inl j)))
+        (𝓮         fun (k : Fin N) (l : Fin N) => (u k ^ 3 - y ^ 3) * u k ^ A4 N r l) := by
     ext x y'
     cases x with
     | inl i =>
       cases y' with
-      | inl j => simp [Matrix.reindex_apply, Matrix.submatrix_apply]
+      | inl j => simp [𝓶                   , 𝓲                     ]
       | inr l =>
-        simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_symm, Matrix.fromBlocks_apply₁₂, Matrix.zero_apply]
+        simp only [𝓶                   , 𝓲                     , Equiv.symm_symm, Matrix.fromBlocks_apply₁₂, 𝕏                ]
         change (M * U) ⟨i.1, by omega⟩ ⟨l.1 + 2, by omega⟩ = 0
         rw [hMU_succ2]
         have hcube : v ⟨i.1, by omega⟩ ^ 3 - y ^ 3 = 0 := by
@@ -833,16 +844,16 @@ lemma Dx {N r a : ℕ} (ha : a = 1 \/ a = 2)
         rw [hcube, zero_mul]
     | inr k =>
       cases y' with
-      | inl j => simp [Matrix.reindex_apply, Matrix.submatrix_apply]
+      | inl j => simp [𝓶                   , 𝓲                     ]
       | inr l =>
-        simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_symm, Matrix.fromBlocks_apply₂₂, Matrix.of_apply]
+        simp only [𝓶                   , 𝓲                     , Equiv.symm_symm, Matrix.fromBlocks_apply₂₂, 𝒰              ]
         change (M * U) ⟨k.1 + 2, by omega⟩ ⟨l.1 + 2, by omega⟩ = _
         rw [hMU_succ2]
         simp [v, Cy]
   rw [hre, Matrix.det_fromBlocks_zero₁₂]
-  have h22 : (Matrix.of fun (i : Fin 2) (j : Fin 2) => (M * U) (e (Sum.inl i)) (e (Sum.inl j))).det =
+  have h22 : (𝓮         fun (i : Fin 2) (j : Fin 2) => (M * U) (e (Sum.inl i)) (e (Sum.inl j))).det =
       (1 - ω ^ (a * r)) * y ^ r := by
-    rw [Matrix.det_fin_two]
+    rw [𝕙                 ]
     have h00 : (M * U) (e (Sum.inl 0)) (e (Sum.inl 0)) = 1 := hMU_0 _
     have h10 : (M * U) (e (Sum.inl 1)) (e (Sum.inl 0)) = 1 := hMU_0 _
     have h01 : (M * U) (e (Sum.inl 0)) (e (Sum.inl 1)) = (ω ^ a * y) ^ r := by
@@ -853,42 +864,42 @@ lemma Dx {N r a : ℕ} (ha : a = 1 \/ a = 2)
       change (M * U) 1 1 = y ^ r
       rw [hMU_1 1]
       exact congrArg (· ^ r) (Eo _ _ _)
-    simp only [Matrix.of_apply, h00, h10, h01, h11, mul_pow, <- pow_mul]
+    simp only [𝒰              , h00, h10, h01, h11, mul_pow, <- pow_mul]
     ring
-  have hbr : (Matrix.of fun k l : Fin N => (u k ^ 3 - y ^ 3) * u k ^ A4 N r l).det =
+  have hbr : (𝓮         fun k l : Fin N => (u k ^ 3 - y ^ 3) * u k ^ A4 N r l).det =
       (∏ k : Fin N, (u k ^ 3 - y ^ 3)) * (B4 (A4 N r) u).det := by
-    have hfac : (Matrix.of fun k l : Fin N => (u k ^ 3 - y ^ 3) * u k ^ A4 N r l) =
-        Matrix.diagonal (fun k : Fin N => u k ^ 3 - y ^ 3) * B4 (A4 N r) u := by
-      ext k l; simp [Matrix.diagonal_mul, B4]
-    rw [hfac, Matrix.det_mul, Matrix.det_diagonal]
+    have hfac : (𝓮         fun k l : Fin N => (u k ^ 3 - y ^ 3) * u k ^ A4 N r l) =
+        𝕕               (fun k : Fin N => u k ^ 3 - y ^ 3) * B4 (A4 N r) u := by
+      ext k l; simp [𝕔                  , B4]
+    rw [hfac, 𝔵             , 𝕛                  ]
   rw [h22, hbr]
   ring
 lemma E7 {N : ℕ} (a b : QOmega) (u : Fin N -> QOmega) :
-    (Matrix.vandermonde (Ax a b u)).det =
-      (b - a) * (∏ k : Fin N, (u k - a) * (u k - b)) * (Matrix.vandermonde u).det := by
-  rw [Matrix.det_vandermonde, Matrix.det_vandermonde]
+    (𝒺                  (Ax a b u)).det =
+      (b - a) * (∏ k : Fin N, (u k - a) * (u k - b)) * (𝒺                  u).det := by
+  rw [𝓳                     , 𝓳                     ]
   rw [Fin.prod_univ_succ, Fin.prod_univ_succ]
-  have h0 : ∏ j ∈ Finset.Ioi (0 : Fin (N + 2)),
+  have h0 : ∏ j ∈ 𝒷          (0 : Fin (N + 2)),
       (Ax a b u j - Ax a b u 0) =
       (b - a) * ∏ k : Fin N, (u k - a) := by
-    rw [Fin.Ioi_zero_eq_map, Finset.prod_map, Fin.prod_univ_succ]
+    rw [Fin.Ioi_zero_eq_map, 𝓓              , Fin.prod_univ_succ]
     rfl
-  have h1 : ∏ j ∈ Finset.Ioi (0 : Fin (N + 1)).succ,
+  have h1 : ∏ j ∈ 𝒷          (0 : Fin (N + 1)).succ,
       (Ax a b u j - Ax a b u (0 : Fin (N + 1)).succ) =
       ∏ k : Fin N, (u k - b) := by
-    rw [Fin.Ioi_succ, Finset.prod_map, Fin.Ioi_zero_eq_map, Finset.prod_map]
-    refine Finset.prod_congr rfl fun k _ => ?_
+    rw [Fin.Ioi_succ, 𝓓              , Fin.Ioi_zero_eq_map, 𝓓              ]
+    refine 𝒤                 rfl fun k _ => ?_
     change Ax a b u ⟨k.1 + 2, by omega⟩ - Ax a b u ⟨1, by omega⟩ = u k - b
     rw [Cy, Eo]
-  have hrest : ∏ k : Fin N, ∏ j ∈ Finset.Ioi k.succ.succ,
+  have hrest : ∏ k : Fin N, ∏ j ∈ 𝒷          k.succ.succ,
       (Ax a b u j - Ax a b u k.succ.succ) =
-      ∏ k : Fin N, ∏ l ∈ Finset.Ioi k, (u l - u k) := by
-    refine Finset.prod_congr rfl fun k _ => ?_
-    rw [Fin.Ioi_succ, Finset.prod_map, Fin.Ioi_succ, Finset.prod_map]
-    refine Finset.prod_congr rfl fun l _ => ?_
+      ∏ k : Fin N, ∏ l ∈ 𝒷          k, (u l - u k) := by
+    refine 𝒤                 rfl fun k _ => ?_
+    rw [Fin.Ioi_succ, 𝓓              , Fin.Ioi_succ, 𝓓              ]
+    refine 𝒤                 rfl fun l _ => ?_
     change Ax a b u ⟨l.1 + 2, by omega⟩ - Ax a b u ⟨k.1 + 2, by omega⟩ = u l - u k
     rw [Cy, Cy]
-  rw [h0, h1, hrest, Finset.prod_mul_distrib]
+  rw [h0, h1, hrest, 𝒬                      ]
   ring
 lemma cube_sub_cube_ω {a : ℕ} (ha : a = 1 \/ a = 2) (u y : QOmega) :
     u ^ 3 - y ^ 3 = (u - ω ^ a * y) * (u - y) * (u - ω ^ (2 * a) * y) := by
@@ -911,57 +922,57 @@ lemma Av {N r a : ℕ} (hr : r = 1 \/ r = 2) (ha : a = 1 \/ a = 2)
     intro w i
     have hLHS : ∃ p : Polynomial QOmega, ∀ t : QOmega,
         A6 (A4 (N + 2) r)
-          (Ax (ω ^ a * Function.update w i t 0) (Function.update w i t 0)
-            (fun k => Function.update w i t k.succ)) = p.eval t := by
+          (Ax (ω ^ a * 𝒢               w i t 0) (𝒢               w i t 0)
+            (fun k => 𝒢               w i t k.succ)) = p.eval t := by
       let φ : MvPolynomial (Fin (N + 2)) QOmega →+* Polynomial QOmega :=
-        MvPolynomial.eval₂Hom Polynomial.C (fun j : Fin (N + 2) =>
+        MvPolynomial.eval₂Hom 𝒥            (fun j : Fin (N + 2) =>
           if j.1 = 0 then
-            if (0 : Fin (N + 1)) = i then Polynomial.C (ω ^ a) * Polynomial.X
-            else Polynomial.C (ω ^ a * w 0)
+            if (0 : Fin (N + 1)) = i then 𝒥            (ω ^ a) * 𝒨           
+            else 𝒥            (ω ^ a * w 0)
           else if j.1 = 1 then
-            if (0 : Fin (N + 1)) = i then Polynomial.X
-            else Polynomial.C (w 0)
+            if (0 : Fin (N + 1)) = i then 𝒨           
+            else 𝒥            (w 0)
           else
             let k : Fin (N + 1) := ⟨j.1 - 1, by omega⟩
-            if k = i then Polynomial.X else Polynomial.C (w k))
+            if k = i then 𝒨            else 𝒥            (w k))
       refine ⟨φ (B5 (A4 (N + 2) r)), fun t => ?_⟩
       unfold A6
-      induction B5 (A4 (N + 2) r) using MvPolynomial.induction_on with
+      induction B5 (A4 (N + 2) r) using 𝓄                         with
       | C c => simp [φ]
       | add p1 p2 h1 h2 => simp [φ, h1, h2]
       | mul_X p1 j h1 =>
-        simp only [map_mul, Polynomial.eval_mul, h1, φ, MvPolynomial.eval₂Hom_X', MvPolynomial.eval_X]
+        simp only [map_mul, 𝒱                  , h1, φ, MvPolynomial.eval₂Hom_X', 𝓛                  ]
         by_cases hj0 : j.1 = 0
-        . have : Ax (ω ^ a * Function.update w i t 0) (Function.update w i t 0)
-              (fun k => Function.update w i t k.succ) j = ω ^ a * Function.update w i t 0 := by
+        . have : Ax (ω ^ a * 𝒢               w i t 0) (𝒢               w i t 0)
+              (fun k => 𝒢               w i t k.succ) j = ω ^ a * 𝒢               w i t 0 := by
             simp [Ax, hj0]
           rw [this, if_pos hj0]
           by_cases hi0 : (0 : Fin (N + 1)) = i
           . subst hi0; simp
-          . simp [hi0, Function.update_of_ne hi0]
+          . simp [hi0, 𝒦                     hi0]
         . by_cases hj1 : j.1 = 1
-          . have : Ax (ω ^ a * Function.update w i t 0) (Function.update w i t 0)
-                (fun k => Function.update w i t k.succ) j = Function.update w i t 0 := by
+          . have : Ax (ω ^ a * 𝒢               w i t 0) (𝒢               w i t 0)
+                (fun k => 𝒢               w i t k.succ) j = 𝒢               w i t 0 := by
               simp [Ax, hj0, hj1]
             rw [this, if_neg hj0, if_pos hj1]
             by_cases hi0 : (0 : Fin (N + 1)) = i
             . subst hi0; simp
-            . simp [hi0, Function.update_of_ne hi0]
+            . simp [hi0, 𝒦                     hi0]
           . have hsub : (⟨j.1 - 2, by omega⟩ : Fin N).succ = ⟨j.1 - 1, by omega⟩ := by
               ext; simp; omega
-            have : Ax (ω ^ a * Function.update w i t 0) (Function.update w i t 0)
-                (fun k => Function.update w i t k.succ) j =
-                Function.update w i t ⟨j.1 - 1, by omega⟩ := by
+            have : Ax (ω ^ a * 𝒢               w i t 0) (𝒢               w i t 0)
+                (fun k => 𝒢               w i t k.succ) j =
+                𝒢               w i t ⟨j.1 - 1, by omega⟩ := by
               simp [Ax, hj0, hj1, hsub]
             rw [this, if_neg hj0, if_neg hj1]
             by_cases hik : (⟨j.1 - 1, by omega⟩ : Fin (N + 1)) = i
-            . rw [if_pos hik, hik, Function.update_self, Polynomial.eval_X]
-            . rw [if_neg hik, Function.update_of_ne hik, Polynomial.eval_C]
+            . rw [if_pos hik, hik, 𝒲                   , 𝓘                ]
+            . rw [if_neg hik, 𝒦                     hik, 𝒴                ]
     have hRHS_s : ∃ p : Polynomial QOmega, ∀ t : QOmega,
-        A6 (A4 N r) (fun k => Function.update w i t k.succ) = p.eval t := by
+        A6 (A4 N r) (fun k => 𝒢               w i t k.succ) = p.eval t := by
       refine Fin.cases ?_ (fun i' => ?_) i
-      . refine ⟨Polynomial.C (A6 (A4 N r) (fun k => w k.succ)), fun t => ?_⟩
-        simp [Function.update_of_ne (Fin.succ_ne_zero _)]
+      . refine ⟨𝒥            (A6 (A4 N r) (fun k => w k.succ)), fun t => ?_⟩
+        simp [𝒦                     (Fin.succ_ne_zero _)]
       . obtain ⟨p, hp⟩ := An (B5 (A4 N r)) (fun k => w k.succ) i'
         refine ⟨p, fun t => ?_⟩
         rw [<- hp t]
@@ -970,42 +981,42 @@ lemma Av {N r a : ℕ} (hr : r = 1 \/ r = 2) (ha : a = 1 \/ a = 2)
         funext k
         by_cases hk : k = i'
         . subst hk; simp
-        . simp [hk, Function.update_of_ne (Fin.succ_injective _ |>.ne hk)]
+        . simp [hk, 𝒦                     (Fin.succ_injective _ |>.ne hk)]
     have hRHS_p : ∃ p : Polynomial QOmega, ∀ t : QOmega,
-        (if r = 1 then (1 : QOmega) else -(ω ^ (2 * a)) * Function.update w i t 0) * (∏ k : Fin N, (Function.update w i t k.succ - ω ^ (2 * a) * Function.update w i t 0)) =
+        (if r = 1 then (1 : QOmega) else -(ω ^ (2 * a)) * 𝒢               w i t 0) * (∏ k : Fin N, (𝒢               w i t k.succ - ω ^ (2 * a) * 𝒢               w i t 0)) =
           p.eval t := by
       let p0 : Polynomial QOmega :=
-        if (0 : Fin (N + 1)) = i then Polynomial.X else Polynomial.C (w 0)
+        if (0 : Fin (N + 1)) = i then 𝒨            else 𝒥            (w 0)
       let pf : Polynomial QOmega :=
-        if r = 1 then 1 else Polynomial.C (-(ω ^ (2 * a))) * p0
+        if r = 1 then 1 else 𝒥            (-(ω ^ (2 * a))) * p0
       let pk : Fin N -> Polynomial QOmega := fun k =>
-        (if k.succ = i then Polynomial.X else Polynomial.C (w k.succ)) - Polynomial.C (ω ^ (2 * a)) * p0
+        (if k.succ = i then 𝒨            else 𝒥            (w k.succ)) - 𝒥            (ω ^ (2 * a)) * p0
       refine ⟨pf * ∏ k : Fin N, pk k, fun t => ?_⟩
-      have hp0 : p0.eval t = Function.update w i t 0 := by
+      have hp0 : p0.eval t = 𝒢               w i t 0 := by
         dsimp [p0]
         by_cases h0 : (0 : Fin (N + 1)) = i
         . subst h0; simp
-        . simp [h0, Function.update_of_ne h0]
-      simp only [Polynomial.eval_mul, Polynomial.eval_prod]
+        . simp [h0, 𝒦                     h0]
+      simp only [𝒱                  , 𝓋                   ]
       congr 1
       . dsimp [pf]; split_ifs <;> simp [hp0]
-      . refine Finset.prod_congr rfl fun k _ => ?_
+      . refine 𝒤                 rfl fun k _ => ?_
         dsimp [pk]
-        simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_C, hp0]
+        simp only [𝓏                  , 𝒱                  , 𝒴                , hp0]
         by_cases hk : k.succ = i
         . subst hk; simp
-        . simp [hk, Function.update_of_ne hk]
+        . simp [hk, 𝒦                     hk]
     obtain ⟨p1, hp1⟩ := hLHS
     obtain ⟨p2, hp2⟩ := hRHS_s
     obtain ⟨p3, hp3⟩ := hRHS_p
     refine ⟨p1 - p3 * p2, fun t => ?_⟩
-    simp only [F, Polynomial.eval_sub, Polynomial.eval_mul, <- hp1 t, <- hp2 t, <- hp3 t]
+    simp only [F, 𝓏                  , 𝒱                  , <- hp1 t, <- hp2 t, <- hp3 t]
   ·
     intro f hf
     let y0 : QOmega := ((f 0 + 1 : ℕ) : QOmega)
     let u0 : Fin N -> QOmega := fun k => ((f k.succ + 1 : ℕ) : QOmega)
     let v0 := Ax (ω ^ a * y0) y0 u0
-    have hv_inj : Function.Injective v0 := by
+    have hv_inj : 𝓆                  v0 := by
       have hpos : ∀ k : Fin (N + 1), ((f k + 1 : ℕ) : ℚ) ≠ 0 := fun k => by positivity
       intro i j hij
       by_cases hi0 : i.1 = 0 <;> by_cases hj0 : j.1 = 0
@@ -1013,7 +1024,7 @@ lemma Av {N r a : ℕ} (hr : r = 1 \/ r = 2) (ha : a = 1 \/ a = 2)
       . exfalso
         by_cases hj1 : j.1 = 1
         . have : ω ^ a * y0 = y0 := by simpa [v0, Ax, hi0, hj0, hj1] using hij
-          have hy0_ne : y0 ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)
+          have hy0_ne : y0 ≠ 0 := 𝓎.mpr                (𝔸                _)
           have hω : ω ^ a = 1 := mul_right_cancel₀ hy0_ne (by simpa using this)
           rcases ha with rfl | rfl
           . exact ω_sub_one_ne_zero (sub_eq_zero.mpr (by simpa using hω))
@@ -1037,7 +1048,7 @@ lemma Av {N r a : ℕ} (hr : r = 1 \/ r = 2) (ha : a = 1 \/ a = 2)
       . exfalso
         by_cases hi1 : i.1 = 1
         . have : y0 = ω ^ a * y0 := by simpa [v0, Ax, hi0, hj0, hi1] using hij
-          have hy0_ne : y0 ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)
+          have hy0_ne : y0 ≠ 0 := 𝓎.mpr                (𝔸                _)
           have hω : ω ^ a = 1 := mul_right_cancel₀ hy0_ne (by simpa using this.symm)
           rcases ha with rfl | rfl
           . exact ω_sub_one_ne_zero (sub_eq_zero.mpr (by simpa using hω))
@@ -1062,33 +1073,33 @@ lemma Av {N r a : ℕ} (hr : r = 1 \/ r = 2) (ha : a = 1 \/ a = 2)
         . exact Fin.ext (by omega)
         . exfalso
           have : y0 = u0 ⟨j.1 - 2, by omega⟩ := by simpa [v0, Ax, hi0, hj0, hi1, hj1] using hij
-          have hnat : f 0 + 1 = f (⟨j.1 - 2, by omega⟩ : Fin N).succ + 1 := Nat.cast_injective this
+          have hnat : f 0 + 1 = f (⟨j.1 - 2, by omega⟩ : Fin N).succ + 1 := 𝓇                  this
           have hfeq := hf (by omega : f 0 = f (⟨j.1 - 2, by omega⟩ : Fin N).succ)
           exact Fin.succ_ne_zero _ hfeq.symm
         . exfalso
           have : u0 ⟨i.1 - 2, by omega⟩ = y0 := by simpa [v0, Ax, hi0, hj0, hi1, hj1] using hij
-          have hnat : f (⟨i.1 - 2, by omega⟩ : Fin N).succ + 1 = f 0 + 1 := Nat.cast_injective this
+          have hnat : f (⟨i.1 - 2, by omega⟩ : Fin N).succ + 1 = f 0 + 1 := 𝓇                  this
           have hfeq := hf (by omega : f (⟨i.1 - 2, by omega⟩ : Fin N).succ = f 0)
           exact Fin.succ_ne_zero _ hfeq
         . have : u0 ⟨i.1 - 2, by omega⟩ = u0 ⟨j.1 - 2, by omega⟩ := by
             simpa [v0, Ax, hi0, hj0, hi1, hj1] using hij
           have hnat : f (⟨i.1 - 2, by omega⟩ : Fin N).succ + 1 =
-              f (⟨j.1 - 2, by omega⟩ : Fin N).succ + 1 := Nat.cast_injective this
+              f (⟨j.1 - 2, by omega⟩ : Fin N).succ + 1 := 𝓇                  this
           have hfeq := hf (by omega :
             f (⟨i.1 - 2, by omega⟩ : Fin N).succ = f (⟨j.1 - 2, by omega⟩ : Fin N).succ)
           have hval := congrArg Fin.val hfeq
           simp at hval
           exact Fin.ext (by omega)
-    have hvd_ne : (Matrix.vandermonde v0).det ≠ 0 :=
-      Matrix.det_vandermonde_ne_zero_iff.mpr hv_inj
+    have hvd_ne : (𝒺                  v0).det ≠ 0 :=
+      𝓗.mpr                                  hv_inj
     dsimp only [F]
     rw [sub_eq_zero]
     apply mul_left_cancel₀ hvd_ne
     rw [B3, Dx ha y0 u0, E7 (ω ^ a * y0) y0 u0, <- B3]
     have hprod_cube : ∏ k : Fin N, (u0 k ^ 3 - y0 ^ 3) =
         (∏ k : Fin N, (u0 k - ω ^ a * y0) * (u0 k - y0)) * (∏ k : Fin N, (u0 k - ω ^ (2 * a) * y0)) := by
-      rw [<- Finset.prod_mul_distrib]
-      refine Finset.prod_congr rfl fun k _ => cube_sub_cube_ω ha (u0 k) y0
+      rw [<- 𝒬                      ]
+      refine 𝒤                 rfl fun k _ => cube_sub_cube_ω ha (u0 k) y0
     rw [hprod_cube]
     have hcoeff : (1 - ω ^ (a * r)) * y0 ^ r =
         (y0 - ω ^ a * y0) * (if r = 1 then 1 else -(ω ^ (2 * a)) * y0) := by
@@ -1129,48 +1140,48 @@ lemma Cv {N r : ℕ} (hN : 3 <= N) (hr : r = 1 \/ r = 2)
   apply Aw G
   . intro w idx
     let φ : MvPolynomial (Fin (m + 3)) QOmega →+* Polynomial QOmega :=
-      MvPolynomial.eval₂Hom Polynomial.C (fun j : Fin (m + 3) =>
+      MvPolynomial.eval₂Hom 𝒥            (fun j : Fin (m + 3) =>
         if j.1 = 0 then
-          if (0 : Fin (m + 1)) = idx then Polynomial.X else Polynomial.C (w 0)
+          if (0 : Fin (m + 1)) = idx then 𝒨            else 𝒥            (w 0)
         else if j.1 = 1 then
-          if (0 : Fin (m + 1)) = idx then Polynomial.C ω * Polynomial.X else Polynomial.C (ω * w 0)
+          if (0 : Fin (m + 1)) = idx then 𝒥            ω * 𝒨            else 𝒥            (ω * w 0)
         else if j.1 = 2 then
-          if (0 : Fin (m + 1)) = idx then Polynomial.C (ω ^ 2) * Polynomial.X
-          else Polynomial.C (ω ^ 2 * w 0)
+          if (0 : Fin (m + 1)) = idx then 𝒥            (ω ^ 2) * 𝒨           
+          else 𝒥            (ω ^ 2 * w 0)
         else
           let k : Fin (m + 1) := ⟨j.1 - 2, by omega⟩
-          if k = idx then Polynomial.X else Polynomial.C (w k))
+          if k = idx then 𝒨            else 𝒥            (w k))
     refine ⟨φ (B5 (A4 (m + 3) r)), fun t => ?_⟩
     dsimp only [G, A6]
-    induction B5 (A4 (m + 3) r) using MvPolynomial.induction_on with
+    induction B5 (A4 (m + 3) r) using 𝓄                         with
     | C c => simp [φ]
     | add a b ha hb => simp [φ, ha, hb]
     | mul_X a j ha =>
-      simp only [map_mul, Polynomial.eval_mul, ha, φ, MvPolynomial.eval₂Hom_X', MvPolynomial.eval_X]
+      simp only [map_mul, 𝒱                  , ha, φ, MvPolynomial.eval₂Hom_X', 𝓛                  ]
       dsimp only [vec]
       by_cases hj0 : j.1 = 0
       . simp only [hj0, ↓reduceDIte, ↓reduceIte]
         by_cases h0i : (0 : Fin (m + 1)) = idx
         . subst h0i; simp
-        . simp [h0i, Function.update_of_ne h0i]
+        . simp [h0i, 𝒦                     h0i]
       . by_cases hj1 : j.1 = 1
         . simp only [hj0, hj1, ↓reduceDIte, ↓reduceIte]
           by_cases h0i : (0 : Fin (m + 1)) = idx
           . subst h0i; simp
-          . simp [h0i, Function.update_of_ne h0i]
+          . simp [h0i, 𝒦                     h0i]
         . by_cases hj2 : j.1 = 2
           . simp only [hj0, hj1, hj2, ↓reduceDIte, ↓reduceIte]
             by_cases h0i : (0 : Fin (m + 1)) = idx
             . subst h0i; simp
-            . simp [h0i, Function.update_of_ne h0i]
+            . simp [h0i, 𝒦                     h0i]
           . simp only [hj0, hj1, hj2, ↓reduceDIte, ↓reduceIte]
             by_cases hki : (⟨j.1 - 2, by omega⟩ : Fin (m + 1)) = idx
-            . rw [if_pos hki, hki, Function.update_self, Polynomial.eval_X]
-            . rw [if_neg hki, Function.update_of_ne hki, Polynomial.eval_C]
+            . rw [if_pos hki, hki, 𝒲                   , 𝓘                ]
+            . rw [if_neg hki, 𝒦                     hki, 𝒴                ]
   . intro f hf
     let w0 : Fin (m + 1) -> QOmega := fun k => ((f k + 1 : ℕ) : QOmega)
     let v0 := vec w0
-    have hv0_inj : Function.Injective v0 := by
+    have hv0_inj : 𝓆                  v0 := by
       have hpos : ∀ k : Fin (m + 1), ((f k + 1 : ℕ) : ℚ) ≠ 0 := fun k => by positivity
       intro i j hij
       have hω1 : ∀ k : Fin (m + 1), ω * w0 0 ≠ w0 k := fun k =>
@@ -1190,19 +1201,19 @@ lemma Cv {N r : ℕ} (hN : 3 <= N) (hr : r = 1 \/ r = 2)
       all_goals try exact absurd hij hω12
       all_goals try exact absurd hij.symm hω12
       ·
-        have hnat : f 0 + 1 = f ⟨j.1 - 2, by omega⟩ + 1 := Nat.cast_injective hij
+        have hnat : f 0 + 1 = f ⟨j.1 - 2, by omega⟩ + 1 := 𝓇                  hij
         have hfeq := hf (by omega : f 0 = f ⟨j.1 - 2, by omega⟩)
         have hval := congrArg Fin.val hfeq; simp at hval; omega
       ·
-        have hnat : f ⟨i.1 - 2, by omega⟩ + 1 = f 0 + 1 := Nat.cast_injective hij
+        have hnat : f ⟨i.1 - 2, by omega⟩ + 1 = f 0 + 1 := 𝓇                  hij
         have hfeq := hf (by omega : f ⟨i.1 - 2, by omega⟩ = f 0)
         have hval := congrArg Fin.val hfeq; simp at hval; omega
       ·
-        have hnat : f ⟨i.1 - 2, by omega⟩ + 1 = f ⟨j.1 - 2, by omega⟩ + 1 := Nat.cast_injective hij
+        have hnat : f ⟨i.1 - 2, by omega⟩ + 1 = f ⟨j.1 - 2, by omega⟩ + 1 := 𝓇                  hij
         have hfeq := hf (by omega : f ⟨i.1 - 2, by omega⟩ = f ⟨j.1 - 2, by omega⟩)
         have hval := congrArg Fin.val hfeq; simp at hval; exact Fin.ext (by omega)
-    have hvd_ne : (Matrix.vandermonde v0).det ≠ 0 :=
-      Matrix.det_vandermonde_ne_zero_iff.mpr hv0_inj
+    have hvd_ne : (𝒺                  v0).det ≠ 0 :=
+      𝓗.mpr                                  hv0_inj
     have halt0 : (B4 (A4 (m + 3) r) v0).det = 0 := by
       let A := B4 (A4 (m + 3) r) v0
       let r0 : Fin (m + 3) := ⟨0, by omega⟩
@@ -1211,20 +1222,20 @@ lemma Cv {N r : ℕ} (hN : 3 <= N) (hr : r = 1 \/ r = 2)
       have h01 : r0 ≠ r1 := fun h => by have := congrArg Fin.val h; simp [r0, r1] at this
       have h02 : r0 ≠ r2 := fun h => by have := congrArg Fin.val h; simp [r0, r2] at this
       have hstep1 : A.det = (A.updateRow r0 (A r0 + ω ^ r • A r1)).det := by
-        rw [Matrix.det_updateRow_add_smul_self A h01]
+        rw [𝔏                                  A h01]
       let A1 := A.updateRow r0 (A r0 + ω ^ r • A r1)
       have hstep2 : A1.det = (A1.updateRow r0 (A1 r0 + ω ^ (2 * r) • A1 r2)).det := by
-        rw [Matrix.det_updateRow_add_smul_self A1 h02]
+        rw [𝔏                                  A1 h02]
       rw [hstep1, hstep2]
-      apply Matrix.det_eq_zero_of_row_eq_zero r0
+      apply 𝕚                                 r0
       intro j
       have hA1_r0 : A1 r0 j = A r0 j + ω ^ r * A r1 j := by simp [A1]
       have hA1_r2 : A1 r2 j = A r2 j := by simp [A1, h02.symm]
-      simp only [Matrix.updateRow_self, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hA1_r0, hA1_r2]
+      simp only [𝕐                    , Pi.add_apply, Pi.smul_apply, smul_eq_mul, hA1_r0, hA1_r2]
       have hv0 : v0 r0 = w0 0 := by simp [v0, vec, r0]
       have hv1 : v0 r1 = ω * w0 0 := by simp [v0, vec, r1]
       have hv2 : v0 r2 = ω ^ 2 * w0 0 := by simp [v0, vec, r2]
-      simp only [A, B4, Matrix.of_apply, hv0, hv1, hv2, mul_pow]
+      simp only [A, B4, 𝒰              , hv0, hv1, hv2, mul_pow]
       set e := A4 (m + 3) r j
       have hpow : (1 + ω ^ r * ω ^ e + ω ^ (2 * r) * (ω ^ 2) ^ e) = 0 := by
         have hmod := F5 hr j
@@ -1252,79 +1263,79 @@ lemma Cv {N r : ℕ} (hN : 3 <= N) (hr : r = 1 \/ r = 2)
     rw [halt0] at hmul
     exact (mul_eq_zero.mp hmul).resolve_left hvd_ne
 lemma Ds {N : ℕ} (μ : Fin N -> ℕ) (hμ : StrictMono μ) :
-    (∏ i : Fin N, ∏ j ∈ Finset.Ioi i, ((j.1 - i.1 : ℕ) : QOmega)) * A6 μ (fun _ => 1) =
-    ∏ i : Fin N, ∏ j ∈ Finset.Ioi i, ((μ j - μ i : ℕ) : QOmega) := by
+    (∏ i : Fin N, ∏ j ∈ 𝒷          i, ((j.1 - i.1 : ℕ) : QOmega)) * A6 μ (fun _ => 1) =
+    ∏ i : Fin N, ∏ j ∈ 𝒷          i, ((μ j - μ i : ℕ) : QOmega) := by
   let φ : MvPolynomial (Fin N) QOmega →+* Polynomial QOmega :=
-    MvPolynomial.eval₂Hom Polynomial.C (fun i : Fin N => Polynomial.X ^ i.1)
+    MvPolynomial.eval₂Hom 𝒥            (fun i : Fin N => 𝒨            ^ i.1)
   have hφ_eq := congrArg φ (Bm μ)
   rw [map_mul] at hφ_eq
   let geom (a b : ℕ) : Polynomial QOmega :=
-    Polynomial.X ^ a * ∑ k ∈ Finset.range (b - a), Polynomial.X ^ k
-  have hgeom : ∀ a b : ℕ, a <= b -> (Polynomial.X : Polynomial QOmega) ^ b - Polynomial.X ^ a = (Polynomial.X - 1) * geom a b := by
+    𝒨            ^ a * ∑ k ∈ 𝓺            (b - a), 𝒨            ^ k
+  have hgeom : ∀ a b : ℕ, a <= b -> (𝒨            : Polynomial QOmega) ^ b - 𝒨            ^ a = (𝒨            - 1) * geom a b := by
     intro a b hab
     dsimp only [geom]
-    have hsum : (Polynomial.X - 1 : Polynomial QOmega) * ∑ k ∈ Finset.range (b - a), Polynomial.X ^ k = Polynomial.X ^ (b - a) - 1 := by
+    have hsum : (𝒨            - 1 : Polynomial QOmega) * ∑ k ∈ 𝓺            (b - a), 𝒨            ^ k = 𝒨            ^ (b - a) - 1 := by
       rw [mul_comm, geom_sum_mul]
-    calc (Polynomial.X : Polynomial QOmega) ^ b - Polynomial.X ^ a
-        = Polynomial.X ^ a * (Polynomial.X ^ (b - a) - 1) := by
+    calc (𝒨            : Polynomial QOmega) ^ b - 𝒨            ^ a
+        = 𝒨            ^ a * (𝒨            ^ (b - a) - 1) := by
           rw [mul_sub, mul_one, <- pow_add, Nat.add_sub_cancel' hab]
-      _ = Polynomial.X ^ a * ((Polynomial.X - 1) * ∑ k ∈ Finset.range (b - a), Polynomial.X ^ k) := by
+      _ = 𝒨            ^ a * ((𝒨            - 1) * ∑ k ∈ 𝓺            (b - a), 𝒨            ^ k) := by
           rw [hsum]
-      _ = (Polynomial.X - 1) * (Polynomial.X ^ a * ∑ k ∈ Finset.range (b - a), Polynomial.X ^ k) := by
+      _ = (𝒨            - 1) * (𝒨            ^ a * ∑ k ∈ 𝓺            (b - a), 𝒨            ^ k) := by
           ring
   have hgeom_eval1 : ∀ a b : ℕ, (geom a b).eval 1 = ((b - a : ℕ) : QOmega) := by
     intro a b
     simp [geom]
   have hφ_alt : φ (By μ) =
-      ∏ i : Fin N, ∏ j ∈ Finset.Ioi i, (Polynomial.X ^ μ j - Polynomial.X ^ μ i) := by
+      ∏ i : Fin N, ∏ j ∈ 𝒷          i, (𝒨            ^ μ j - 𝒨            ^ μ i) := by
     unfold By
     rw [RingHom.map_det]
-    have hm : φ.mapMatrix (B4 μ (MvPolynomial.X : Fin N -> MvPolynomial (Fin N) QOmega)) =
-        Matrix.transpose (Matrix.vandermonde (fun j : Fin N => (Polynomial.X : Polynomial QOmega) ^ μ j)) := by
+    have hm : φ.mapMatrix (B4 μ (𝒧              : Fin N -> MvPolynomial (Fin N) QOmega)) =
+        𝔃                (𝒺                  (fun j : Fin N => (𝒨            : Polynomial QOmega) ^ μ j)) := by
       ext i j
       simp [B4, φ, <- pow_mul, mul_comm]
-    rw [hm, Matrix.det_transpose, Matrix.det_vandermonde]
+    rw [hm, 𝔥                   , 𝓳                     ]
   have hφ_vand : φ (Bk N) =
-      ∏ i : Fin N, ∏ j ∈ Finset.Ioi i, (Polynomial.X ^ j.1 - Polynomial.X ^ i.1) := by
+      ∏ i : Fin N, ∏ j ∈ 𝒷          i, (𝒨            ^ j.1 - 𝒨            ^ i.1) := by
     rw [C3, map_prod]
-    refine Finset.prod_congr rfl fun i _ => ?_
+    refine 𝒤                 rfl fun i _ => ?_
     rw [map_prod]
-    refine Finset.prod_congr rfl fun j _ => by simp [φ]
+    refine 𝒤                 rfl fun j _ => by simp [φ]
   rw [hφ_vand, hφ_alt] at hφ_eq
-  let P : Polynomial QOmega := ∏ i : Fin N, ∏ _j ∈ Finset.Ioi i, (Polynomial.X - 1)
+  let P : Polynomial QOmega := ∏ i : Fin N, ∏ _j ∈ 𝒷          i, (𝒨            - 1)
   have hP_ne : P ≠ 0 := by
-    refine Finset.prod_ne_zero_iff.mpr fun i _ => Finset.prod_ne_zero_iff.mpr fun j _ => ?_
-    exact Polynomial.X_sub_C_ne_zero 1
-  have hLHS_fac : (∏ i : Fin N, ∏ j ∈ Finset.Ioi i, (Polynomial.X ^ j.1 - Polynomial.X ^ i.1)) =
-      P * ∏ i : Fin N, ∏ j ∈ Finset.Ioi i, geom i.1 j.1 := by
+    refine 𝓃.mpr                       fun i _ => 𝓃.mpr                       fun j _ => ?_
+    exact 𝕌                          1
+  have hLHS_fac : (∏ i : Fin N, ∏ j ∈ 𝒷          i, (𝒨            ^ j.1 - 𝒨            ^ i.1)) =
+      P * ∏ i : Fin N, ∏ j ∈ 𝒷          i, geom i.1 j.1 := by
     dsimp only [P]
-    rw [<- Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun i _ => ?_
-    rw [<- Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun j hj => ?_
-    have hij : i < j := Finset.mem_Ioi.mp hj
+    rw [<- 𝒬                      ]
+    refine 𝒤                 rfl fun i _ => ?_
+    rw [<- 𝒬                      ]
+    refine 𝒤                 rfl fun j hj => ?_
+    have hij : i < j := 𝓣.mp              hj
     exact hgeom i.1 j.1 (Nat.le_of_lt hij)
-  have hRHS_fac : (∏ i : Fin N, ∏ j ∈ Finset.Ioi i, (Polynomial.X ^ μ j - Polynomial.X ^ μ i)) =
-      P * ∏ i : Fin N, ∏ j ∈ Finset.Ioi i, geom (μ i) (μ j) := by
+  have hRHS_fac : (∏ i : Fin N, ∏ j ∈ 𝒷          i, (𝒨            ^ μ j - 𝒨            ^ μ i)) =
+      P * ∏ i : Fin N, ∏ j ∈ 𝒷          i, geom (μ i) (μ j) := by
     dsimp only [P]
-    rw [<- Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun i _ => ?_
-    rw [<- Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun j hj => ?_
-    have hij : i < j := Finset.mem_Ioi.mp hj
+    rw [<- 𝒬                      ]
+    refine 𝒤                 rfl fun i _ => ?_
+    rw [<- 𝒬                      ]
+    refine 𝒤                 rfl fun j hj => ?_
+    have hij : i < j := 𝓣.mp              hj
     exact hgeom (μ i) (μ j) (le_of_lt (hμ hij))
   rw [hLHS_fac, hRHS_fac, mul_assoc] at hφ_eq
   have hcancel := mul_left_cancel₀ hP_ne hφ_eq
-  have heval1 := congrArg (Polynomial.eval (1 : QOmega)) hcancel
-  simp only [Polynomial.eval_mul, Polynomial.eval_prod, hgeom_eval1] at heval1
+  have heval1 := congrArg (𝓿               (1 : QOmega)) hcancel
+  simp only [𝒱                  , 𝓋                   , hgeom_eval1] at heval1
   have hφ_eval1 : ∀ p : MvPolynomial (Fin N) QOmega,
-      (φ p).eval 1 = MvPolynomial.eval (fun _ => 1) p := by
+      (φ p).eval 1 = 𝒸                 (fun _ => 1) p := by
     intro p
-    induction p using MvPolynomial.induction_on with
+    induction p using 𝓄                         with
     | C c => simp [φ]
-    | add a b ha hb => simp only [map_add, Polynomial.eval_add, ha, hb]
+    | add a b ha hb => simp only [map_add, 𝓪                  , ha, hb]
     | mul_X a k ha =>
-      simp only [map_mul, Polynomial.eval_mul, ha, φ, MvPolynomial.eval₂Hom_X', MvPolynomial.eval_X, Polynomial.eval_pow, Polynomial.eval_X, one_pow]
+      simp only [map_mul, 𝒱                  , ha, φ, MvPolynomial.eval₂Hom_X', 𝓛                  , 𝕈                  , 𝓘                , one_pow]
   rw [hφ_eval1] at heval1
   exact heval1
 def Bq (w e n s : Bool) : Prop :=
@@ -1349,56 +1360,56 @@ lemma Fv (x y : QOmega) (w e n s : Bool) (h : ¬ Bq w e n s) :
   cases w <;> cases e <;> cases n <;> cases s <;> simp [W, Bq] at h ⊢
 noncomputable def Dg (y : QOmega) (w e n s : Bool) : Polynomial QOmega :=
   match w, e, n, s with
-  | false, false, false, false => Polynomial.C ω * Polynomial.X - Polynomial.C y
-  | true, true, true, true => Polynomial.C ω * Polynomial.X - Polynomial.C y
-  | false, false, true, true => Polynomial.C (ω * y) - Polynomial.X
-  | true, true, false, false => Polynomial.C (ω * y) - Polynomial.X
-  | false, true, false, true => Polynomial.C (ω - 1) * Polynomial.X
-  | true, false, true, false => Polynomial.C ((ω - 1) * y)
+  | false, false, false, false => 𝒥            ω * 𝒨            - 𝒥            y
+  | true, true, true, true => 𝒥            ω * 𝒨            - 𝒥            y
+  | false, false, true, true => 𝒥            (ω * y) - 𝒨           
+  | true, true, false, false => 𝒥            (ω * y) - 𝒨           
+  | false, true, false, true => 𝒥            (ω - 1) * 𝒨           
+  | true, false, true, false => 𝒥            ((ω - 1) * y)
   | _, _, _, _ => 0
 lemma E1 (x y : QOmega) (w e n s : Bool) :
     (Dg y w e n s).eval x = W x y w e n s := by
   cases w <;> cases e <;> cases n <;> cases s <;> simp [Dg, W]
 lemma C1 (c : QOmega) :
-    (Polynomial.C c * Polynomial.X).natDegree <= 1 := by
-  refine le_trans Polynomial.natDegree_mul_le ?_
-  rw [Polynomial.natDegree_C, zero_add]
-  exact Polynomial.natDegree_X_le
+    (𝒥            c * 𝒨           ).natDegree <= 1 := by
+  refine le_trans 𝒿                           ?_
+  rw [𝓅                     , zero_add]
+  exact 𝔖                        
 lemma Cj (a b : QOmega) :
-    (Polynomial.C a * Polynomial.X - Polynomial.C b).natDegree <= 1 :=
-  le_trans (Polynomial.natDegree_sub_le _ _)
-    (max_le (C1 a) (by rw [Polynomial.natDegree_C]; exact Nat.zero_le 1))
+    (𝒥            a * 𝒨            - 𝒥            b).natDegree <= 1 :=
+  le_trans (𝓧                           _ _)
+    (max_le (C1 a) (by rw [𝓅                     ]; exact 𝓊           1))
 lemma D6 (a : QOmega) :
-    (Polynomial.C a - Polynomial.X).natDegree <= 1 :=
-  le_trans (Polynomial.natDegree_sub_le _ _)
-    (max_le (by rw [Polynomial.natDegree_C]; exact Nat.zero_le 1) Polynomial.natDegree_X_le)
+    (𝒥            a - 𝒨           ).natDegree <= 1 :=
+  le_trans (𝓧                           _ _)
+    (max_le (by rw [𝓅                     ]; exact 𝓊           1) 𝔖                        )
 lemma Dd (y : QOmega) (w e n s : Bool) :
     (Dg y w e n s).natDegree <= 1 := by
   cases w <;> cases e <;> cases n <;> cases s
   . exact Cj _ _
-  . exact le_of_eq_of_le Polynomial.natDegree_zero (Nat.zero_le 1)
-  . exact le_of_eq_of_le Polynomial.natDegree_zero (Nat.zero_le 1)
+  . exact le_of_eq_of_le 𝒽                         (𝓊           1)
+  . exact le_of_eq_of_le 𝒽                         (𝓊           1)
   . exact D6 _
-  . exact le_of_eq_of_le Polynomial.natDegree_zero (Nat.zero_le 1)
+  . exact le_of_eq_of_le 𝒽                         (𝓊           1)
   . exact C1 _
-  . exact le_of_eq_of_le Polynomial.natDegree_zero (Nat.zero_le 1)
-  . exact le_of_eq_of_le Polynomial.natDegree_zero (Nat.zero_le 1)
-  . exact le_of_eq_of_le Polynomial.natDegree_zero (Nat.zero_le 1)
-  . exact le_of_eq_of_le Polynomial.natDegree_zero (Nat.zero_le 1)
-  . exact le_of_eq_of_le (Polynomial.natDegree_C _) (Nat.zero_le 1)
-  . exact le_of_eq_of_le Polynomial.natDegree_zero (Nat.zero_le 1)
+  . exact le_of_eq_of_le 𝒽                         (𝓊           1)
+  . exact le_of_eq_of_le 𝒽                         (𝓊           1)
+  . exact le_of_eq_of_le 𝒽                         (𝓊           1)
+  . exact le_of_eq_of_le 𝒽                         (𝓊           1)
+  . exact le_of_eq_of_le (𝓅                      _) (𝓊           1)
+  . exact le_of_eq_of_le 𝒽                         (𝓊           1)
   . exact D6 _
-  . exact le_of_eq_of_le Polynomial.natDegree_zero (Nat.zero_le 1)
-  . exact le_of_eq_of_le Polynomial.natDegree_zero (Nat.zero_le 1)
+  . exact le_of_eq_of_le 𝒽                         (𝓊           1)
+  . exact le_of_eq_of_le 𝒽                         (𝓊           1)
   . exact Cj _ _
 noncomputable def Df (x : QOmega) (w e n s : Bool) : Polynomial QOmega :=
   match w, e, n, s with
-  | false, false, false, false => Polynomial.C (ω * x) - Polynomial.X
-  | true, true, true, true => Polynomial.C (ω * x) - Polynomial.X
-  | false, false, true, true => Polynomial.C ω * Polynomial.X - Polynomial.C x
-  | true, true, false, false => Polynomial.C ω * Polynomial.X - Polynomial.C x
-  | false, true, false, true => Polynomial.C ((ω - 1) * x)
-  | true, false, true, false => Polynomial.C (ω - 1) * Polynomial.X
+  | false, false, false, false => 𝒥            (ω * x) - 𝒨           
+  | true, true, true, true => 𝒥            (ω * x) - 𝒨           
+  | false, false, true, true => 𝒥            ω * 𝒨            - 𝒥            x
+  | true, true, false, false => 𝒥            ω * 𝒨            - 𝒥            x
+  | false, true, false, true => 𝒥            ((ω - 1) * x)
+  | true, false, true, false => 𝒥            (ω - 1) * 𝒨           
   | _, _, _, _ => 0
 lemma Cl (x y : QOmega) (w e n s : Bool) :
     (Df x w e n s).eval y = W x y w e n s := by
@@ -1439,7 +1450,7 @@ lemma G3 (x1 x2 y : QOmega) (i1 i2 o1 o2 n s : Bool) :
     (∑ m1 : Bool, ∑ m2 : Bool, ∑ mv : Bool,
       W x2 y i1 m1 mv s * W x1 y i2 m2 n mv * RH x1 x2 m1 m2 o1 o2) := by
   cases i1 <;> cases i2 <;> cases o1 <;> cases o2 <;> cases n <;> cases s <;>
-    simp only [Fintype.sum_bool, RH, W, zero_mul, mul_zero, add_zero, zero_add] <;>
+    simp only [𝒭               , RH, W, zero_mul, mul_zero, add_zero, zero_add] <;>
     (ring_nf <;> simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five] <;> ring)
 lemma Fn (x y1 y2 : QOmega) (wE eE n1 n2 s1 s2 : Bool) :
     (∑ m1 : Bool, ∑ m2 : Bool, ∑ mh : Bool,
@@ -1447,7 +1458,7 @@ lemma Fn (x y1 y2 : QOmega) (wE eE n1 n2 s1 s2 : Bool) :
     (∑ m1 : Bool, ∑ m2 : Bool, ∑ mh : Bool,
       W x y2 wE mh n1 m1 * W x y1 mh eE n2 m2 * RV y1 y2 m1 m2 s1 s2) := by
   cases wE <;> cases eE <;> cases n1 <;> cases n2 <;> cases s1 <;> cases s2 <;>
-    simp only [Fintype.sum_bool, RV, W, zero_mul, mul_zero, add_zero, zero_add] <;>
+    simp only [𝒭               , RV, W, zero_mul, mul_zero, add_zero, zero_add] <;>
     (ring_nf <;> simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five] <;> ring)
 lemma Fw (x y1 y2 : QOmega) (wE eE n1 n2 s1 s2 : Bool) :
     (∑ m1 : Bool, ∑ m2 : Bool, ∑ mh : Bool,
@@ -1455,7 +1466,7 @@ lemma Fw (x y1 y2 : QOmega) (wE eE n1 n2 s1 s2 : Bool) :
     (∑ m1 : Bool, ∑ m2 : Bool, ∑ mh : Bool,
       RV y1 y2 (!m2) (!m1) (!n2) (!n1) * W x y1 wE mh m1 s1 * W x y2 mh eE m2 s2) := by
   cases wE <;> cases eE <;> cases n1 <;> cases n2 <;> cases s1 <;> cases s2 <;>
-    simp only [Fintype.sum_bool, Bool.not_false, Bool.not_true, RV, W, zero_mul, mul_zero, add_zero, zero_add] <;>
+    simp only [𝒭               , 𝔋             , 𝔑            , RV, W, zero_mul, mul_zero, add_zero, zero_add] <;>
     (ring_nf <;> simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five] <;> ring)
 def Dz (u y : QOmega) (s : Bool) (vec : Bool × Bool × Bool -> QOmega)
     (e : Bool × Bool × Bool) : QOmega :=
@@ -1473,13 +1484,13 @@ lemma Dm (u y : QOmega) (s : Bool) (vec : Bool × Bool × Bool -> QOmega)
   rcases hV with ⟨h1, h2, h3⟩
   refine ⟨?_, ?_, ?_⟩
   . cases s <;>
-      simp only [Dz, Fintype.sum_bool, W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
+      simp only [Dz, 𝒭               , W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
       try (ring_nf; simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five, ω_pow_six, ω_pow_seven, ω_pow_eight, ω_pow_nine]; ring)
   . cases s <;>
-      simp only [Dz, Fintype.sum_bool, W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
+      simp only [Dz, 𝒭               , W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
       try (ring_nf; simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five, ω_pow_six, ω_pow_seven, ω_pow_eight, ω_pow_nine]; ring)
   . cases s <;>
-      simp only [Dz, Fintype.sum_bool, W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
+      simp only [Dz, 𝒭               , W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
       try (ring_nf; simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five, ω_pow_six, ω_pow_seven, ω_pow_eight, ω_pow_nine]; ring)
 def Dq (u : QOmega) (vec : Bool × Bool × Bool -> QOmega)
     (e : Bool × Bool) : QOmega :=
@@ -1495,24 +1506,24 @@ lemma Ey (u : QOmega) (vec : Bool × Bool × Bool -> QOmega)
     (hV : Cz vec) : Ep (Dq u vec) := by
   rcases hV with ⟨h1, h2, h3⟩
   refine ⟨?_, ?_, ?_⟩
-  . simp only [Dq, Fintype.sum_bool, W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
+  . simp only [Dq, 𝒭               , W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
       (ring_nf <;> simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five, ω_pow_six, ω_pow_seven, ω_pow_eight, ω_pow_nine] <;> ring)
-  . simp only [Dq, Fintype.sum_bool, W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
+  . simp only [Dq, 𝒭               , W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
       (ring_nf <;> simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five, ω_pow_six, ω_pow_seven, ω_pow_eight, ω_pow_nine] <;> ring)
-  . simp only [Dq, Fintype.sum_bool, W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
+  . simp only [Dq, 𝒭               , W, h1, h2, h3, zero_mul, mul_zero, add_zero, zero_add] <;>
       (ring_nf <;> simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five, ω_pow_six, ω_pow_seven, ω_pow_eight, ω_pow_nine] <;> ring)
 lemma E4 (u y : QOmega) (s : Bool) (vec : Bool × Bool -> QOmega)
     (hV : Ep vec) : Ep (En u y s vec) := by
   rcases hV with ⟨h0, h3, h12⟩
   refine ⟨?_, ?_, ?_⟩
   . cases s <;>
-      simp only [En, Fintype.sum_bool, W, h0, h3, h12, zero_mul, mul_zero, add_zero, zero_add] <;>
+      simp only [En, 𝒭               , W, h0, h3, h12, zero_mul, mul_zero, add_zero, zero_add] <;>
       try (ring_nf; simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five, ω_pow_six]; ring)
   . cases s <;>
-      simp only [En, Fintype.sum_bool, W, h0, h3, h12, zero_mul, mul_zero, add_zero, zero_add] <;>
+      simp only [En, 𝒭               , W, h0, h3, h12, zero_mul, mul_zero, add_zero, zero_add] <;>
       try (ring_nf; simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five, ω_pow_six]; ring)
   . cases s <;>
-      simp only [En, Fintype.sum_bool, W, h0, h3, h12, zero_mul, mul_zero, add_zero, zero_add] <;>
+      simp only [En, 𝒭               , W, h0, h3, h12, zero_mul, mul_zero, add_zero, zero_add] <;>
       try (ring_nf; simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five, ω_pow_six]; ring)
 def Au : ∀ {R : ℕ}, (Fin R -> QOmega) -> QOmega -> QOmega -> (Fin R -> Bool) -> (Fin R -> Bool) -> Bool -> Bool -> Bool -> Bool -> QOmega
   | 0, _, _, _, _, _, n1, n2, s1, s2 =>
@@ -1534,7 +1545,7 @@ lemma Fd {R : ℕ} (x : Fin R -> QOmega) (y1 y2 : QOmega)
         ∑ k1 : Bool, ∑ k2 : Bool,
           (∑ m1 : Bool, ∑ m2 : Bool, ∑ mh : Bool,
             RV y1 y2 n1 n2 m1 m2 * W (x 0) y1 (wL 0) mh m1 k1 * W (x 0) y2 mh (eR 0) m2 k2) * Au (x ∘ Fin.succ) y1 y2 (wL ∘ Fin.succ) (eR ∘ Fin.succ) k1 k2 s1 s2 := by
-      simp only [Fintype.sum_bool]; ring
+      simp only [𝒭               ]; ring
     rw [h1]
     simp_rw [Fn]
     have h2 : (∑ k1 : Bool, ∑ k2 : Bool,
@@ -1542,10 +1553,10 @@ lemma Fd {R : ℕ} (x : Fin R -> QOmega) (y1 y2 : QOmega)
           W (x 0) y2 (wL 0) mh n1 m1 * W (x 0) y1 mh (eR 0) n2 m2 * RV y1 y2 m1 m2 k1 k2) * Au (x ∘ Fin.succ) y1 y2 (wL ∘ Fin.succ) (eR ∘ Fin.succ) k1 k2 s1 s2) =
         ∑ m1 : Bool, ∑ m2 : Bool, ∑ mh : Bool,
           W (x 0) y2 (wL 0) mh n1 m1 * W (x 0) y1 mh (eR 0) n2 m2 * (∑ k1 : Bool, ∑ k2 : Bool, RV y1 y2 m1 m2 k1 k2 * Au (x ∘ Fin.succ) y1 y2 (wL ∘ Fin.succ) (eR ∘ Fin.succ) k1 k2 s1 s2) := by
-      simp only [Fintype.sum_bool]; ring
+      simp only [𝒭               ]; ring
     rw [h2]
     simp_rw [ih]
-    simp only [Fintype.sum_bool]; ring
+    simp only [𝒭               ]; ring
 lemma Fo {R : ℕ} (x : Fin R -> QOmega) (y1 y2 : QOmega)
     (wL eR : Fin R -> Bool) (n1 n2 s1 s2 : Bool) :
     (∑ m1 : Bool, ∑ m2 : Bool,
@@ -1563,7 +1574,7 @@ lemma Fo {R : ℕ} (x : Fin R -> QOmega) (y1 y2 : QOmega)
         ∑ k1 : Bool, ∑ k2 : Bool, ∑ mh : Bool,
           W (x 0) y2 (wL 0) mh n1 k1 * W (x 0) y1 mh (eR 0) n2 k2 * (∑ m1 : Bool, ∑ m2 : Bool,
               Au (x ∘ Fin.succ) y2 y1 (wL ∘ Fin.succ) (eR ∘ Fin.succ) k1 k2 m1 m2 * RV y1 y2 (!s2) (!s1) (!m2) (!m1)) := by
-      simp only [Fintype.sum_bool]; ring
+      simp only [𝒭               ]; ring
     rw [h1]
     simp_rw [ih]
     have h2 : (∑ k1 : Bool, ∑ k2 : Bool, ∑ mh : Bool,
@@ -1572,10 +1583,10 @@ lemma Fo {R : ℕ} (x : Fin R -> QOmega) (y1 y2 : QOmega)
         ∑ m1 : Bool, ∑ m2 : Bool,
           (∑ k1 : Bool, ∑ k2 : Bool, ∑ mh : Bool,
             W (x 0) y2 (wL 0) mh n1 k1 * W (x 0) y1 mh (eR 0) n2 k2 * RV y1 y2 (!m2) (!m1) (!k2) (!k1)) * Au (x ∘ Fin.succ) y1 y2 (wL ∘ Fin.succ) (eR ∘ Fin.succ) m1 m2 s1 s2 := by
-      simp only [Fintype.sum_bool]; ring
+      simp only [𝒭               ]; ring
     rw [h2]
     simp_rw [Fw]
-    simp only [Fintype.sum_bool]; ring
+    simp only [𝒭               ]; ring
 def Bb : ∀ {C : ℕ}, QOmega -> QOmega -> (Fin C -> QOmega) -> (Fin C -> Bool) -> (Fin C -> Bool) -> Bool -> Bool -> Bool -> Bool -> QOmega
   | 0, _, _, _, _, _, i1, i2, o1, o2 =>
       if i1 = o1 /\ i2 = o2 then 1 else 0
@@ -1596,7 +1607,7 @@ lemma Fp {C : ℕ} (x1 x2 : QOmega) (y : Fin C -> QOmega)
         ∑ k1 : Bool, ∑ k2 : Bool,
           (∑ m1 : Bool, ∑ m2 : Bool, ∑ mv : Bool,
             RH x1 x2 i1 i2 m1 m2 * W x1 (y 0) m1 k1 mv (vB 0) * W x2 (y 0) m2 k2 (vT 0) mv) * Bb x1 x2 (y ∘ Fin.succ) (vT ∘ Fin.succ) (vB ∘ Fin.succ) k1 k2 o1 o2 := by
-      simp only [Fintype.sum_bool]; ring
+      simp only [𝒭               ]; ring
     rw [h1]
     simp_rw [G3]
     have h2 : (∑ k1 : Bool, ∑ k2 : Bool,
@@ -1604,10 +1615,10 @@ lemma Fp {C : ℕ} (x1 x2 : QOmega) (y : Fin C -> QOmega)
           W x2 (y 0) i1 m1 mv (vB 0) * W x1 (y 0) i2 m2 (vT 0) mv * RH x1 x2 m1 m2 k1 k2) * Bb x1 x2 (y ∘ Fin.succ) (vT ∘ Fin.succ) (vB ∘ Fin.succ) k1 k2 o1 o2) =
         ∑ m1 : Bool, ∑ m2 : Bool, ∑ mv : Bool,
           W x2 (y 0) i1 m1 mv (vB 0) * W x1 (y 0) i2 m2 (vT 0) mv * (∑ k1 : Bool, ∑ k2 : Bool, RH x1 x2 m1 m2 k1 k2 * Bb x1 x2 (y ∘ Fin.succ) (vT ∘ Fin.succ) (vB ∘ Fin.succ) k1 k2 o1 o2) := by
-      simp only [Fintype.sum_bool]; ring
+      simp only [𝒭               ]; ring
     rw [h2]
     simp_rw [ih]
-    simp only [Fintype.sum_bool]; ring
+    simp only [𝒭               ]; ring
 lemma Dt {R1 R2 : ℕ} (xL : Fin R1 -> QOmega) (xR : Fin R2 -> QOmega)
     (y1 y2 : QOmega) (wL1 eR1 : Fin R1 -> Bool) (wL2 eR2 : Fin R2 -> Bool) :
     (ω * y1 - ω ^ 2 * y2) * (∑ s1 : Bool, ∑ s2 : Bool,
@@ -1618,7 +1629,7 @@ lemma Dt {R1 R2 : ℕ} (xL : Fin R1 -> QOmega) (xR : Fin R2 -> QOmega)
         Au xL y1 y2 wL1 eR1 false false s1 s2 * Au xR y2 y1 wL2 eR2 false false (!s2) (!s1)) =
       ∑ s1 : Bool, ∑ s2 : Bool,
         (∑ m1 : Bool, ∑ m2 : Bool, RV y1 y2 false false m1 m2 * Au xL y1 y2 wL1 eR1 m1 m2 s1 s2) * Au xR y2 y1 wL2 eR2 false false (!s2) (!s1) := by
-    simp only [Fintype.sum_bool, RV, zero_mul, add_zero, zero_add]; ring
+    simp only [𝒭               , RV, zero_mul, add_zero, zero_add]; ring
   rw [hL]
   simp_rw [Fd]
   have hmid : (∑ s1 : Bool, ∑ s2 : Bool,
@@ -1626,10 +1637,10 @@ lemma Dt {R1 R2 : ℕ} (xL : Fin R1 -> QOmega) (xR : Fin R2 -> QOmega)
       ∑ m1 : Bool, ∑ m2 : Bool,
         Au xL y2 y1 wL1 eR1 false false m1 m2 * (∑ t1 : Bool, ∑ t2 : Bool,
           Au xR y2 y1 wL2 eR2 false false t1 t2 * RV y1 y2 (!(!m1)) (!(!m2)) (!t2) (!t1)) := by
-    simp only [Fintype.sum_bool, Bool.not_false, Bool.not_true]; ring
+    simp only [𝒭               , 𝔋             , 𝔑            ]; ring
   rw [hmid]
   simp_rw [Fo]
-  simp only [Fintype.sum_bool, Bool.not_false, Bool.not_true, RV, zero_mul, add_zero, zero_add]
+  simp only [𝒭               , 𝔋             , 𝔑            , RV, zero_mul, add_zero, zero_add]
   ring
 lemma Fh {C : ℕ} (x1 x2 : QOmega) (y : Fin C -> QOmega)
     (vT vB : Fin C -> Bool) :
@@ -1637,10 +1648,10 @@ lemma Fh {C : ℕ} (x1 x2 : QOmega) (y : Fin C -> QOmega)
     (ω * x1 - ω ^ 2 * x2) * Bb x2 x1 y vT vB false false true true := by
   have hL : (ω * x1 - ω ^ 2 * x2) * Bb x1 x2 y vT vB false false true true =
       ∑ m1 : Bool, ∑ m2 : Bool, RH x1 x2 false false m1 m2 * Bb x1 x2 y vT vB m1 m2 true true := by
-    simp only [Fintype.sum_bool, RH, zero_mul, add_zero, zero_add]
+    simp only [𝒭               , RH, zero_mul, add_zero, zero_add]
   have hR : (ω * x1 - ω ^ 2 * x2) * Bb x2 x1 y vT vB false false true true =
       ∑ m1 : Bool, ∑ m2 : Bool, Bb x2 x1 y vT vB false false m1 m2 * RH x1 x2 m1 m2 true true := by
-    simp only [Fintype.sum_bool, RH, mul_zero, add_zero, zero_add]; ring
+    simp only [𝒭               , RH, mul_zero, add_zero, zero_add]; ring
   rw [hL, hR, Fp]
 def Bg (n : ℕ) {β : Type*} : β × (Fin n -> β) ≃ (Fin (n + 1) -> β) where
   toFun p := Fin.cons p.1 p.2
@@ -1657,42 +1668,42 @@ lemma Dl {R : ℕ} (x : Fin R -> QOmega) (y1 y2 : QOmega)
   induction R generalizing n1 n2 with
   | zero =>
     simp only [Au, Fin.prod_univ_zero]
-    rw [Fintype.sum_unique (f := fun _ : Fin 0 -> Bool => _)]
+    rw [𝓦                  (f := fun _ : Fin 0 -> Bool => _)]
     symm
     have h1 : (∑ v1 : Fin 1 -> Bool, ∑ v2 : Fin 1 -> Bool,
         if v1 0 = n1 /\ v2 0 = n2 /\ v1 (Fin.last 0) = s1 /\ v2 (Fin.last 0) = s2 then (1 : QOmega)
         else 0) =
         ∑ b1 : Bool, ∑ b2 : Bool,
           if b1 = n1 /\ b2 = n2 /\ b1 = s1 /\ b2 = s2 then (1 : QOmega) else 0 := by
-      refine Fintype.sum_equiv (Equiv.funUnique (Fin 1) Bool) _ _ fun v1 => ?_
-      refine Fintype.sum_equiv (Equiv.funUnique (Fin 1) Bool) _ _ fun v2 => ?_
+      refine 𝒯                 (Equiv.funUnique (Fin 1) Bool) _ _ fun v1 => ?_
+      refine 𝒯                 (Equiv.funUnique (Fin 1) Bool) _ _ fun v2 => ?_
       rfl
     rw [h1]
-    cases n1 <;> cases n2 <;> cases s1 <;> cases s2 <;> simp only [Fintype.sum_bool] <;> simp
+    cases n1 <;> cases n2 <;> cases s1 <;> cases s2 <;> simp only [𝒭               ] <;> simp
   | succ R ih =>
     simp only [Au]
     let eH : Bool × (Fin R -> Bool) ≃ (Fin (R + 1) -> Bool) := Bg R
     let eV : Bool × (Fin (R + 1) -> Bool) ≃ (Fin (R + 2) -> Bool) := Bg (R + 1)
     symm
-    rw [Fintype.sum_equiv eH.symm _ (fun p => ∑ v1 : Fin (R + 2) -> Bool, ∑ v2 : Fin (R + 2) -> Bool, if v1 0 = n1 /\ v2 0 = n2 /\ v1 (Fin.last (R + 1)) = s1 /\ v2 (Fin.last (R + 1)) = s2 then
+    rw [𝒯                 eH.symm _ (fun p => ∑ v1 : Fin (R + 2) -> Bool, ∑ v2 : Fin (R + 2) -> Bool, if v1 0 = n1 /\ v2 0 = n2 /\ v1 (Fin.last (R + 1)) = s1 /\ v2 (Fin.last (R + 1)) = s2 then
         ∏ i : Fin (R + 1), W (x i) y1 (wL i) (eH p i) (v1 i.castSucc) (v1 i.succ) * W (x i) y2 (eH p i) (eR i) (v2 i.castSucc) (v2 i.succ)
       else 0) (fun f => by simp)]
-    rw [Fintype.sum_prod_type]
+    rw [𝒣                    ]
     conv_lhs =>
       arg 2; ext mh0; arg 2; ext mhR
-      rw [Fintype.sum_equiv eV.symm _ (fun p1 => ∑ v2 : Fin (R + 2) -> Bool, if eV p1 0 = n1 /\ v2 0 = n2 /\ eV p1 (Fin.last (R + 1)) = s1 /\ v2 (Fin.last (R + 1)) = s2 then
+      rw [𝒯                 eV.symm _ (fun p1 => ∑ v2 : Fin (R + 2) -> Bool, if eV p1 0 = n1 /\ v2 0 = n2 /\ eV p1 (Fin.last (R + 1)) = s1 /\ v2 (Fin.last (R + 1)) = s2 then
           ∏ i : Fin (R + 1), W (x i) y1 (wL i) (eH (mh0, mhR) i) (eV p1 i.castSucc) (eV p1 i.succ) * W (x i) y2 (eH (mh0, mhR) i) (eR i) (v2 i.castSucc) (v2 i.succ)
         else 0) (fun f => by simp)]
-      rw [Fintype.sum_prod_type]
+      rw [𝒣                    ]
     conv_lhs =>
       arg 2; ext mh0; arg 2; ext mhR; arg 2; ext v10; arg 2; ext v1R
-      rw [Fintype.sum_equiv eV.symm _ (fun p2 =>
+      rw [𝒯                 eV.symm _ (fun p2 =>
         if eV (v10, v1R) 0 = n1 /\ eV p2 0 = n2 /\ eV (v10, v1R) (Fin.last (R + 1)) = s1 ∧
             eV p2 (Fin.last (R + 1)) = s2 then
           ∏ i : Fin (R + 1),
             W (x i) y1 (wL i) (eH (mh0, mhR) i) (eV (v10, v1R) i.castSucc) (eV (v10, v1R) i.succ) * W (x i) y2 (eH (mh0, mhR) i) (eR i) (eV p2 i.castSucc) (eV p2 i.succ)
         else 0) (fun f => by simp)]
-      rw [Fintype.sum_prod_type]
+      rw [𝒣                    ]
     have heH0 : ∀ a b, eH (a, b) 0 = a := fun a b => by simp [eH, Bg]
     have heHs : ∀ a b (i : Fin R), eH (a, b) i.succ = b i := fun a b i => by simp [eH, Bg]
     have heV0 : ∀ a b, eV (a, b) 0 = a := fun a b => by simp [eV, Bg]
@@ -1718,16 +1729,16 @@ lemma Dl {R : ℕ} (x : Fin R -> QOmega) (y1 y2 : QOmega)
         have : i.succ.castSucc = i.castSucc.succ := rfl
         rw [this, heVs]
       simp_rw [hcs]
-      rw [Finset.sum_eq_single n1]
-      . refine Finset.sum_congr rfl fun v1R _ => ?_
-        rw [Finset.sum_eq_single n2]
-        . refine Finset.sum_congr rfl fun v2R _ => by simp
-        . intro b _ hb; refine Finset.sum_eq_zero fun _ _ => by simp [hb]
-        . intro h; exact absurd (Finset.mem_univ _) h
+      rw [𝒶                    n1]
+      . refine 𝒝                rfl fun v1R _ => ?_
+        rw [𝒶                    n2]
+        . refine 𝒝                rfl fun v2R _ => by simp
+        . intro b _ hb; refine 𝒡                  fun _ _ => by simp [hb]
+        . intro h; exact absurd (𝒠               _) h
       . intro b _ hb
-        refine Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-          Finset.sum_eq_zero fun _ _ => by simp [hb]
-      . intro h; exact absurd (Finset.mem_univ _) h
+        refine 𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+          𝒡                  fun _ _ => by simp [hb]
+      . intro h; exact absurd (𝒠               _) h
     simp_rw [hkill1]
     simp_rw [ih]
     have hsplit : ∀ mh0 : Bool,
@@ -1744,13 +1755,13 @@ lemma Dl {R : ℕ} (x : Fin R -> QOmega) (y1 y2 : QOmega)
             else 0) := by
       intro mh0
       symm
-      simp_rw [Finset.mul_sum, mul_ite, mul_zero]
-      simp only [Fintype.sum_bool, <- Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun mhR _ => Finset.sum_congr rfl fun v1R _ =>
-        Finset.sum_congr rfl fun v2R _ => ?_
+      simp_rw [𝒳             , mul_ite, mul_zero]
+      simp only [𝒭               , <- 𝔝                     ]
+      refine 𝒝                rfl fun mhR _ => 𝒝                rfl fun v1R _ =>
+        𝒝                rfl fun v2R _ => ?_
       cases v1R 0 <;> cases v2R 0 <;> simp
     simp_rw [hsplit]
-    simp only [Fintype.sum_bool, Function.comp_apply]; ring
+    simp only [𝒭               , 𝒵                  ]; ring
 lemma F1 {C : ℕ} (x1 x2 : QOmega) (y : Fin C -> QOmega)
     (vT vB : Fin C -> Bool) (i1 i2 o1 o2 : Bool) :
     Bb x1 x2 y vT vB i1 i2 o1 o2 =
@@ -1761,42 +1772,42 @@ lemma F1 {C : ℕ} (x1 x2 : QOmega) (y : Fin C -> QOmega)
   induction C generalizing i1 i2 with
   | zero =>
     simp only [Bb, Fin.prod_univ_zero]
-    rw [Fintype.sum_unique (f := fun _ : Fin 0 -> Bool => _)]
+    rw [𝓦                  (f := fun _ : Fin 0 -> Bool => _)]
     symm
     have h1 : (∑ h1 : Fin 1 -> Bool, ∑ h2 : Fin 1 -> Bool,
         if h1 0 = i1 /\ h2 0 = i2 /\ h1 (Fin.last 0) = o1 /\ h2 (Fin.last 0) = o2 then (1 : QOmega)
         else 0) =
         ∑ b1 : Bool, ∑ b2 : Bool,
           if b1 = i1 /\ b2 = i2 /\ b1 = o1 /\ b2 = o2 then (1 : QOmega) else 0 := by
-      refine Fintype.sum_equiv (Equiv.funUnique (Fin 1) Bool) _ _ fun h1 => ?_
-      refine Fintype.sum_equiv (Equiv.funUnique (Fin 1) Bool) _ _ fun h2 => ?_
+      refine 𝒯                 (Equiv.funUnique (Fin 1) Bool) _ _ fun h1 => ?_
+      refine 𝒯                 (Equiv.funUnique (Fin 1) Bool) _ _ fun h2 => ?_
       rfl
     rw [h1]
-    cases i1 <;> cases i2 <;> cases o1 <;> cases o2 <;> simp only [Fintype.sum_bool] <;> simp
+    cases i1 <;> cases i2 <;> cases o1 <;> cases o2 <;> simp only [𝒭               ] <;> simp
   | succ C ih =>
     simp only [Bb]
     let eV : Bool × (Fin C -> Bool) ≃ (Fin (C + 1) -> Bool) := Bg C
     let eH : Bool × (Fin (C + 1) -> Bool) ≃ (Fin (C + 2) -> Bool) := Bg (C + 1)
     symm
-    rw [Fintype.sum_equiv eV.symm _ (fun p => ∑ h1 : Fin (C + 2) -> Bool, ∑ h2 : Fin (C + 2) -> Bool, if h1 0 = i1 /\ h2 0 = i2 /\ h1 (Fin.last (C + 1)) = o1 /\ h2 (Fin.last (C + 1)) = o2 then
+    rw [𝒯                 eV.symm _ (fun p => ∑ h1 : Fin (C + 2) -> Bool, ∑ h2 : Fin (C + 2) -> Bool, if h1 0 = i1 /\ h2 0 = i2 /\ h1 (Fin.last (C + 1)) = o1 /\ h2 (Fin.last (C + 1)) = o2 then
         ∏ j : Fin (C + 1), W x1 (y j) (h1 j.castSucc) (h1 j.succ) (eV p j) (vB j) * W x2 (y j) (h2 j.castSucc) (h2 j.succ) (vT j) (eV p j)
       else 0) (fun f => by simp)]
-    rw [Fintype.sum_prod_type]
+    rw [𝒣                    ]
     conv_lhs =>
       arg 2; ext mv0; arg 2; ext mvR
-      rw [Fintype.sum_equiv eH.symm _ (fun p1 => ∑ h2 : Fin (C + 2) -> Bool, if eH p1 0 = i1 /\ h2 0 = i2 /\ eH p1 (Fin.last (C + 1)) = o1 /\ h2 (Fin.last (C + 1)) = o2 then
+      rw [𝒯                 eH.symm _ (fun p1 => ∑ h2 : Fin (C + 2) -> Bool, if eH p1 0 = i1 /\ h2 0 = i2 /\ eH p1 (Fin.last (C + 1)) = o1 /\ h2 (Fin.last (C + 1)) = o2 then
           ∏ j : Fin (C + 1), W x1 (y j) (eH p1 j.castSucc) (eH p1 j.succ) (eV (mv0, mvR) j) (vB j) * W x2 (y j) (h2 j.castSucc) (h2 j.succ) (vT j) (eV (mv0, mvR) j)
         else 0) (fun f => by simp)]
-      rw [Fintype.sum_prod_type]
+      rw [𝒣                    ]
     conv_lhs =>
       arg 2; ext mv0; arg 2; ext mvR; arg 2; ext h10; arg 2; ext h1R
-      rw [Fintype.sum_equiv eH.symm _ (fun p2 =>
+      rw [𝒯                 eH.symm _ (fun p2 =>
         if eH (h10, h1R) 0 = i1 /\ eH p2 0 = i2 /\ eH (h10, h1R) (Fin.last (C + 1)) = o1 ∧
             eH p2 (Fin.last (C + 1)) = o2 then
           ∏ j : Fin (C + 1),
             W x1 (y j) (eH (h10, h1R) j.castSucc) (eH (h10, h1R) j.succ) (eV (mv0, mvR) j) (vB j) * W x2 (y j) (eH p2 j.castSucc) (eH p2 j.succ) (vT j) (eV (mv0, mvR) j)
         else 0) (fun f => by simp)]
-      rw [Fintype.sum_prod_type]
+      rw [𝒣                    ]
     have heV0 : ∀ a b, eV (a, b) 0 = a := fun a b => by simp [eV, Bg]
     have heVs : ∀ a b (j : Fin C), eV (a, b) j.succ = b j := fun a b j => by
       simp [eV, Bg]
@@ -1823,16 +1834,16 @@ lemma F1 {C : ℕ} (x1 x2 : QOmega) (y : Fin C -> QOmega)
         have : j.succ.castSucc = j.castSucc.succ := rfl
         rw [this, heHs]
       simp_rw [hcs]
-      rw [Finset.sum_eq_single i1]
-      . refine Finset.sum_congr rfl fun h1R _ => ?_
-        rw [Finset.sum_eq_single i2]
-        . refine Finset.sum_congr rfl fun h2R _ => by simp
-        . intro b _ hb; refine Finset.sum_eq_zero fun _ _ => by simp [hb]
-        . intro h; exact absurd (Finset.mem_univ _) h
+      rw [𝒶                    i1]
+      . refine 𝒝                rfl fun h1R _ => ?_
+        rw [𝒶                    i2]
+        . refine 𝒝                rfl fun h2R _ => by simp
+        . intro b _ hb; refine 𝒡                  fun _ _ => by simp [hb]
+        . intro h; exact absurd (𝒠               _) h
       . intro b _ hb
-        refine Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-          Finset.sum_eq_zero fun _ _ => by simp [hb]
-      . intro h; exact absurd (Finset.mem_univ _) h
+        refine 𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+          𝒡                  fun _ _ => by simp [hb]
+      . intro h; exact absurd (𝒠               _) h
     simp_rw [hkill1]
     simp_rw [ih]
     have hsplit : ∀ mv0 : Bool,
@@ -1849,17 +1860,17 @@ lemma F1 {C : ℕ} (x1 x2 : QOmega) (y : Fin C -> QOmega)
             else 0) := by
       intro mv0
       symm
-      simp_rw [Finset.mul_sum, mul_ite, mul_zero]
-      simp only [Fintype.sum_bool, <- Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun mvR _ => Finset.sum_congr rfl fun h1R _ =>
-        Finset.sum_congr rfl fun h2R _ => ?_
+      simp_rw [𝒳             , mul_ite, mul_zero]
+      simp only [𝒭               , <- 𝔝                     ]
+      refine 𝒝                rfl fun mvR _ => 𝒝                rfl fun h1R _ =>
+        𝒝                rfl fun h2R _ => ?_
       cases h1R 0 <;> cases h2R 0 <;> simp
     simp_rw [hsplit]
-    simp only [Fintype.sum_bool, Function.comp_apply]; ring
+    simp only [𝒭               , 𝒵                  ]; ring
 def A0 (b : Bool) : ℤ := if b then 1 else 0
 lemma Ci (b : Bool) : A0 (!b) = 1 - A0 b := by
   cases b <;> rfl
-lemma Cm : Function.Injective A0 := by
+lemma Cm : 𝓆                  A0 := by
   intro a b h; cases a <;> cases b <;> simp [A0] at h ⊢
 lemma Be (w e n s : Bool) :
     Bq w e n s ↔ A0 e - A0 w = A0 s - A0 n := by
@@ -1868,23 +1879,23 @@ lemma C0 (a b : Bool) :
     A0 a - A0 b = -1 \/ A0 a - A0 b = 0 \/ A0 a - A0 b = 1 := by
   cases a <;> cases b <;> simp [A0]
 lemma A9 {n : ℕ} (b : Fin (n + 1) -> Bool) (r : Fin (n + 1)) :
-    (∑ k ∈ Finset.univ.filter (fun k : Fin n => k.1 < r.1),
+    (∑ k ∈ 𝒜.filter           (fun k : Fin n => k.1 < r.1),
       (A0 (b k.succ) - A0 (b k.castSucc))) =
     A0 (b r) - A0 (b 0) := by
   rcases r with ⟨r, hr⟩
   induction r with
   | zero =>
-    have hempty : Finset.univ.filter (fun k : Fin n => k.1 < 0) = ∅ := by
+    have hempty : 𝒜.filter           (fun k : Fin n => k.1 < 0) = ∅ := by
       ext k; simp
-    rw [hempty, Finset.sum_empty]
+    rw [hempty, 𝕠               ]
     change (0 : ℤ) = A0 (b 0) - A0 (b 0)
     ring
   | succ r ih =>
     let lastK : Fin n := ⟨r, by omega⟩
-    have hsplit : Finset.univ.filter (fun k : Fin n => k.1 < r + 1) =
-        insert lastK (Finset.univ.filter (fun k : Fin n => k.1 < r)) := by
+    have hsplit : 𝒜.filter           (fun k : Fin n => k.1 < r + 1) =
+        insert lastK (𝒜.filter           (fun k : Fin n => k.1 < r)) := by
       ext k
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, lastK]
+      simp only [𝒞                , 𝒠              , true_and, 𝒻                , lastK]
       constructor
       . intro hk
         by_cases heq : k.1 = r
@@ -1893,53 +1904,53 @@ lemma A9 {n : ℕ} (b : Fin (n + 1) -> Bool) (r : Fin (n + 1)) :
       . rintro (rfl | hk)
         . dsimp [lastK]; omega
         . omega
-    have hnotmem : lastK ∉ Finset.univ.filter (fun k : Fin n => k.1 < r) := by
+    have hnotmem : lastK ∉ 𝒜.filter           (fun k : Fin n => k.1 < r) := by
       simp [lastK]
-    rw [hsplit, Finset.sum_insert hnotmem, ih (by omega)]
+    rw [hsplit, 𝓰                 hnotmem, ih (by omega)]
     have h1 : lastK.succ = ⟨r + 1, hr⟩ := by ext; rfl
     have h2 : lastK.castSucc = ⟨r, by omega⟩ := by ext; rfl
     rw [h1, h2]
     ring
 lemma Ah {n : ℕ} (k : Fin n) :
-    Finset.univ.filter (· <= k) = Finset.univ.filter (fun j : Fin n => j.1 < k.succ.1) := by
+    𝒜.filter           (· <= k) = 𝒜.filter           (fun j : Fin n => j.1 < k.succ.1) := by
   ext j
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.le_iff_val_le_val, Fin.val_succ]
+  simp only [𝒞                , 𝒠              , true_and, Fin.le_iff_val_le_val, Fin.val_succ]
   omega
 lemma B1 {n : ℕ} :
-    Finset.univ.filter (fun j : Fin n => j.1 < (Fin.last n).1) = Finset.univ := by
+    𝒜.filter           (fun j : Fin n => j.1 < (Fin.last n).1) = 𝒜           := by
   ext j; simp [j.2]
 lemma Bl {n : ℕ} (f : Fin n -> ℤ) (r : Fin (n + 1)) :
-    (∑ k ∈ Finset.univ.filter (fun k : Fin n => k.1 < r.1), f k.rev) + (∑ k ∈ Finset.univ.filter (fun k : Fin n => k.1 < r.rev.1), f k) =
+    (∑ k ∈ 𝒜.filter           (fun k : Fin n => k.1 < r.1), f k.rev) + (∑ k ∈ 𝒜.filter           (fun k : Fin n => k.1 < r.rev.1), f k) =
     ∑ k : Fin n, f k := by
-  have h1 : (∑ k ∈ Finset.univ.filter (fun k : Fin n => k.1 < r.1), f k.rev) =
-      ∑ k ∈ Finset.univ.filter (fun k : Fin n => ¬ (k.1 < r.rev.1)), f k := by
-    refine Finset.sum_bij (fun k _ => k.rev) ?_ ?_ ?_ ?_
+  have h1 : (∑ k ∈ 𝒜.filter           (fun k : Fin n => k.1 < r.1), f k.rev) =
+      ∑ k ∈ 𝒜.filter           (fun k : Fin n => ¬ (k.1 < r.rev.1)), f k := by
+    refine 𝓈              (fun k _ => k.rev) ?_ ?_ ?_ ?_
     . intro k hk
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_rev] at hk ⊢
+      simp only [𝒞                , 𝒠              , true_and, Fin.val_rev] at hk ⊢
       omega
     . intro a _ b _ h; exact Fin.rev_injective h
     . intro k hk
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_rev] at hk
+      simp only [𝒞                , 𝒠              , true_and, Fin.val_rev] at hk
       refine ⟨k.rev, ?_, Fin.rev_rev k⟩
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_rev]
+      simp only [𝒞                , 𝒠              , true_and, Fin.val_rev]
       omega
     . intro k _; rfl
   rw [h1, add_comm]
-  exact Finset.sum_filter_add_sum_filter_not Finset.univ (fun k : Fin n => k.1 < r.rev.1) f
+  exact 𝓖                                    𝒜           (fun k : Fin n => k.1 < r.rev.1) f
 lemma Ai {n : ℕ} (f : Fin n -> ℤ) (j : Fin n) :
-    (∑ k ∈ Finset.univ.filter (fun k : Fin n => k.1 < j.succ.1), f k) - (∑ k ∈ Finset.univ.filter (fun k : Fin n => k.1 < j.castSucc.1), f k) = f j := by
-  have hsplit : Finset.univ.filter (fun k : Fin n => k.1 < j.succ.1) =
-      insert j (Finset.univ.filter (fun k : Fin n => k.1 < j.castSucc.1)) := by
+    (∑ k ∈ 𝒜.filter           (fun k : Fin n => k.1 < j.succ.1), f k) - (∑ k ∈ 𝒜.filter           (fun k : Fin n => k.1 < j.castSucc.1), f k) = f j := by
+  have hsplit : 𝒜.filter           (fun k : Fin n => k.1 < j.succ.1) =
+      insert j (𝒜.filter           (fun k : Fin n => k.1 < j.castSucc.1)) := by
     ext k
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Fin.val_succ, Fin.val_castSucc]
+    simp only [𝒞                , 𝒠              , true_and, 𝒻                , Fin.val_succ, Fin.val_castSucc]
     constructor
     . intro hk
       by_cases heq : k.1 = j.1
       . left; exact Fin.ext heq
       . right; omega
     . rintro (rfl | hk) <;> omega
-  have hnot : j ∉ Finset.univ.filter (fun k : Fin n => k.1 < j.castSucc.1) := by simp
-  rw [hsplit, Finset.sum_insert hnot]
+  have hnot : j ∉ 𝒜.filter           (fun k : Fin n => k.1 < j.castSucc.1) := by simp
+  rw [hsplit, 𝓰                 hnot]
   ring
 def Ab {m : ℕ} (y : Fin m -> QOmega) (j : Fin (2 * m)) : QOmega :=
   if h : j.1 < m then y ⟨j.1, h⟩ else y ⟨2 * m - 1 - j.1, by omega⟩
@@ -1985,32 +1996,32 @@ def Fi (m : ℕ) :
       Bf p.1 p.2 /\ D2 p.1 p.2 } where
   toFun M :=
     let h : Fin m -> Fin (2 * m + 1) -> Bool := fun i j =>
-      decide ((∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < j.1),
+      decide ((∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < j.1),
         M.1 ⟨i.1, by omega⟩ k) = 1)
     let v : Fin (m + 1) -> Fin (2 * m) -> Bool := fun i j =>
-      decide ((∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < i.1),
+      decide ((∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < i.1),
         M.1 k j) = 1)
     have hpref_row : ∀ (i : Fin (2 * m)) (j : Fin (2 * m + 1)),
-        let s := ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < j.1), M.1 i k
+        let s := ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < j.1), M.1 i k
         s = 0 \/ s = 1 := by
       intro i j
       rcases j with ⟨j, hj⟩
       cases j with
       | zero =>
         left
-        have : Finset.univ.filter (fun k : Fin (2 * m) => k.1 < 0) = ∅ := by ext k; simp
+        have : 𝒜.filter           (fun k : Fin (2 * m) => k.1 < 0) = ∅ := by ext k; simp
         simp
       | succ j' =>
         have hlt : j' < 2 * m := by omega
         have heq := Ah (⟨j', hlt⟩ : Fin (2 * m))
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < (⟨j', hlt⟩ : Fin (2 * m)).succ.1),
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < (⟨j', hlt⟩ : Fin (2 * m)).succ.1),
           M.1 i k) = 0 ∨
-          (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < (⟨j', hlt⟩ : Fin (2 * m)).succ.1),
+          (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < (⟨j', hlt⟩ : Fin (2 * m)).succ.1),
           M.1 i k) = 1
         rw [<- heq]
         exact M.2.2.2.2.1 i ⟨j', hlt⟩
     have hpref_col : ∀ (i : Fin (2 * m + 1)) (j : Fin (2 * m)),
-        let s := ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < i.1), M.1 k j
+        let s := ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < i.1), M.1 k j
         s = 0 \/ s = 1 := by
       intro i j
       rcases i with ⟨i, hi⟩
@@ -2021,22 +2032,22 @@ def Fi (m : ℕ) :
       | succ i' =>
         have hlt : i' < 2 * m := by omega
         have heq := Ah (⟨i', hlt⟩ : Fin (2 * m))
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < (⟨i', hlt⟩ : Fin (2 * m)).succ.1),
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < (⟨i', hlt⟩ : Fin (2 * m)).succ.1),
           M.1 k j) = 0 ∨
-          (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < (⟨i', hlt⟩ : Fin (2 * m)).succ.1),
+          (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < (⟨i', hlt⟩ : Fin (2 * m)).succ.1),
           M.1 k j) = 1
         rw [<- heq]
         exact M.2.2.2.2.2.1 j ⟨i', hlt⟩
     have hh_int : ∀ (i : Fin m) (j : Fin (2 * m + 1)),
         A0 (h i j) =
-          ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < j.1), M.1 ⟨i.1, by omega⟩ k := by
+          ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < j.1), M.1 ⟨i.1, by omega⟩ k := by
       intro i j
       rcases hpref_row ⟨i.1, by omega⟩ j with h0 | h1
       . simp [h, A0, h0]
       . simp [h, A0, h1]
     have hv_int : ∀ (i : Fin (m + 1)) (j : Fin (2 * m)),
         A0 (v i j) =
-          ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < i.1), M.1 k j := by
+          ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < i.1), M.1 k j := by
       intro i j
       rcases hpref_col ⟨i.1, by omega⟩ j with h0 | h1
       . simp [v, A0, h0]
@@ -2045,40 +2056,40 @@ def Fi (m : ℕ) :
       refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
       . intro i
         constructor
-        . have he : Finset.univ.filter (fun k : Fin (2 * m) => k.1 < 0) = ∅ := by ext k; simp
+        . have he : 𝒜.filter           (fun k : Fin (2 * m) => k.1 < 0) = ∅ := by ext k; simp
           simp [h, he]
-        . have hf : Finset.univ.filter (fun k : Fin (2 * m) => k.1 < (Fin.last (2 * m)).1) =
-              Finset.univ := B1
+        . have hf : 𝒜.filter           (fun k : Fin (2 * m) => k.1 < (Fin.last (2 * m)).1) =
+              𝒜           := B1
           simp [h, hf, M.2.2.1]
       . intro j
-        have he : Finset.univ.filter (fun k : Fin (2 * m) => k.1 < 0) = ∅ := by ext k; simp
+        have he : 𝒜.filter           (fun k : Fin (2 * m) => k.1 < 0) = ∅ := by ext k; simp
         simp [v, he]
       . intro j
         apply Cm
         rw [Ci, hv_int, hv_int]
-        have hrev_eq : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < (Fin.last m).1),
+        have hrev_eq : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < (Fin.last m).1),
             M.1 k j.rev) =
-            ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < (Fin.last m).1),
+            ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < (Fin.last m).1),
               M.1 k.rev j := by
-          refine Finset.sum_congr rfl fun k _ => ?_
+          refine 𝒝                rfl fun k _ => ?_
           simpa [Fin.rev_rev] using M.2.2.2.2.2.2 k.rev j
         rw [hrev_eq]
         have hmid : (⟨m, by omega⟩ : Fin (2 * m + 1)).rev = ⟨m, by omega⟩ := by
           ext; simp [Fin.val_rev]; omega
         have hadd := Bl (fun k : Fin (2 * m) => M.1 k j) ⟨m, by omega⟩
         rw [hmid, M.2.2.2.1 j] at hadd
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < m), M.1 k.rev j) =
-          1 - ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < m), M.1 k j
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < m), M.1 k.rev j) =
+          1 - ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < m), M.1 k j
         linarith
       . intro i j
         rw [Be, hh_int, hh_int, hv_int, hv_int]
         have hrow := Ai (fun k : Fin (2 * m) => M.1 ⟨i.1, by omega⟩ k) j
         have hcol := Ai (fun k : Fin (2 * m) => M.1 k j) ⟨i.1, by omega⟩
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < j.succ.1),
-            M.1 ⟨i.1, by omega⟩ k) - (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < j.castSucc.1),
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < j.succ.1),
+            M.1 ⟨i.1, by omega⟩ k) - (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < j.castSucc.1),
             M.1 ⟨i.1, by omega⟩ k) =
-          (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < (⟨i.1, by omega⟩ : Fin (2 * m)).succ.1),
-            M.1 k j) - (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < (⟨i.1, by omega⟩ : Fin (2 * m)).castSucc.1),
+          (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < (⟨i.1, by omega⟩ : Fin (2 * m)).succ.1),
+            M.1 k j) - (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < (⟨i.1, by omega⟩ : Fin (2 * m)).castSucc.1),
             M.1 k j)
         rw [hrow, hcol]⟩
   invFun p :=
@@ -2088,14 +2099,14 @@ def Fi (m : ℕ) :
     have hhl : ∀ i : Fin m, h i (Fin.last (2 * m)) = true := fun i => (p.2.1.1 i).2
     have hv0 : ∀ j : Fin (2 * m), v 0 j = false := p.2.1.2.1
     have hvr : ∀ j : Fin (2 * m), v (Fin.last m) j.rev = !(v (Fin.last m) j) := p.2.1.2.2
-    let M : Matrix (Fin (2 * m)) (Fin (2 * m)) ℤ := Matrix.of fun i j =>
+    let M : Matrix (Fin (2 * m)) (Fin (2 * m)) ℤ := 𝓮         fun i j =>
       if hi : i.1 < m then
         A0 (h ⟨i.1, hi⟩ j.succ) - A0 (h ⟨i.1, hi⟩ j.castSucc)
       else
         A0 (h ⟨2 * m - 1 - i.1, by omega⟩ j.rev.succ) - A0 (h ⟨2 * m - 1 - i.1, by omega⟩ j.rev.castSucc)
     have hM_ht : ∀ i j : Fin (2 * m), M i.rev j.rev = M i j := by
       intro i j
-      simp only [M, Matrix.of_apply, Fin.val_rev, Fin.rev_rev]
+      simp only [M, 𝒰              , Fin.val_rev, Fin.rev_rev]
       by_cases hi : i.1 < m
       . have hnot : ¬ (2 * m - (i.1 + 1) < m) := by omega
         rw [dif_pos hi, dif_neg hnot]
@@ -2111,82 +2122,82 @@ def Fi (m : ℕ) :
         M ⟨i.1, by omega⟩ j = A0 (v i.succ j) - A0 (v i.castSucc j) := by
       intro i j
       have hi : i.1 < m := i.2
-      simp only [M, Matrix.of_apply, hi, ↓reduceDIte]
+      simp only [M, 𝒰              , hi, ↓reduceDIte]
       exact (Be _ _ _ _).mp (p.2.2 i j)
     have hcol_pref : ∀ (j : Fin (2 * m)) (r : Fin (2 * m + 1)),
-        (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m) => i.1 < r.1), M i j) =
+        (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m) => i.1 < r.1), M i j) =
           if hr : r.1 <= m then A0 (v ⟨r.1, by omega⟩ j)
           else 1 - A0 (v ⟨2 * m - r.1, by omega⟩ j.rev) := by
       intro j r
       by_cases hr : r.1 <= m
       . rw [dif_pos hr]
-        have hsub : (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m) => i.1 < r.1), M i j) =
-            ∑ i ∈ Finset.univ.filter (fun i : Fin m => i.1 < r.1),
+        have hsub : (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m) => i.1 < r.1), M i j) =
+            ∑ i ∈ 𝒜.filter           (fun i : Fin m => i.1 < r.1),
               (A0 (v i.succ j) - A0 (v i.castSucc j)) := by
-          refine Finset.sum_bij (fun i hi => ⟨i.1, by
-            have := (Finset.mem_filter.mp hi).2; omega⟩) ?_ ?_ ?_ ?_
-          . intro i hi; simp [(Finset.mem_filter.mp hi).2]
+          refine 𝓈              (fun i hi => ⟨i.1, by
+            have := (𝒞.mp                 hi).2; omega⟩) ?_ ?_ ?_ ?_
+          . intro i hi; simp [(𝒞.mp                 hi).2]
           . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
           . intro i hi
             refine ⟨⟨i.1, by omega⟩, ?_, by ext; rfl⟩
-            simp [(Finset.mem_filter.mp hi).2]
+            simp [(𝒞.mp                 hi).2]
           . intro i hi
-            have := hM_col_top ⟨i.1, by have := (Finset.mem_filter.mp hi).2; omega⟩ j
+            have := hM_col_top ⟨i.1, by have := (𝒞.mp                 hi).2; omega⟩ j
             exact this
         rw [hsub]
         have htel := A9 (fun k : Fin (m + 1) => v k j) ⟨r.1, by omega⟩
         rw [htel, hv0 j]
         simp [A0]
       . rw [dif_neg hr]
-        have hpart : (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m) => i.1 < r.1), M i j) =
-            (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m) => i.1 < m), M i j) + (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m) => m <= i.1 /\ i.1 < r.1), M i j) := by
-          rw [<- Finset.sum_union]
-          . congr 1; ext i; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]; omega
-          . rw [Finset.disjoint_left]; intro i h1 h2
-            simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2; omega
+        have hpart : (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m) => i.1 < r.1), M i j) =
+            (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m) => i.1 < m), M i j) + (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m) => m <= i.1 /\ i.1 < r.1), M i j) := by
+          rw [<- 𝔕               ]
+          . congr 1; ext i; simp only [𝒞                , 𝒠              , true_and, 𝓌               ]; omega
+          . rw [𝓹                   ]; intro i h1 h2
+            simp only [𝒞                , 𝒠              , true_and] at h1 h2; omega
         rw [hpart]
-        have hp1 : (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m) => i.1 < m), M i j) =
+        have hp1 : (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m) => i.1 < m), M i j) =
             A0 (v (Fin.last m) j) := by
-          have hsub : (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m) => i.1 < m), M i j) =
-              ∑ i ∈ Finset.univ.filter (fun i : Fin m => i.1 < (Fin.last m).1),
+          have hsub : (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m) => i.1 < m), M i j) =
+              ∑ i ∈ 𝒜.filter           (fun i : Fin m => i.1 < (Fin.last m).1),
                 (A0 (v i.succ j) - A0 (v i.castSucc j)) := by
-            refine Finset.sum_bij (fun i hi => ⟨i.1, (Finset.mem_filter.mp hi).2⟩) ?_ ?_ ?_ ?_
+            refine 𝓈              (fun i hi => ⟨i.1, (𝒞.mp                 hi).2⟩) ?_ ?_ ?_ ?_
             . intro i hi; simp
             . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
             . intro i hi; exact ⟨⟨i.1, by omega⟩, by simp [i.2], by ext; rfl⟩
-            . intro i hi; exact hM_col_top ⟨i.1, (Finset.mem_filter.mp hi).2⟩ j
+            . intro i hi; exact hM_col_top ⟨i.1, (𝒞.mp                 hi).2⟩ j
           rw [hsub, A9 (fun k : Fin (m + 1) => v k j) (Fin.last m), hv0 j]
           simp [A0]
-        have hp2 : (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m) => m <= i.1 /\ i.1 < r.1), M i j) =
+        have hp2 : (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m) => m <= i.1 /\ i.1 < r.1), M i j) =
             A0 (v (Fin.last m) j.rev) - A0 (v ⟨2 * m - r.1, by omega⟩ j.rev) := by
-          have hbij : (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m) => m <= i.1 /\ i.1 < r.1), M i j) =
-              ∑ k ∈ Finset.univ.filter (fun k : Fin m => 2 * m - r.1 <= k.1),
+          have hbij : (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m) => m <= i.1 /\ i.1 < r.1), M i j) =
+              ∑ k ∈ 𝒜.filter           (fun k : Fin m => 2 * m - r.1 <= k.1),
                 (A0 (v k.succ j.rev) - A0 (v k.castSucc j.rev)) := by
-            refine Finset.sum_bij (fun i hi => ⟨2 * m - 1 - i.1, by
-              have := (Finset.mem_filter.mp hi).2; omega⟩) ?_ ?_ ?_ ?_
+            refine 𝓈              (fun i hi => ⟨2 * m - 1 - i.1, by
+              have := (𝒞.mp                 hi).2; omega⟩) ?_ ?_ ?_ ?_
             . intro i hi
-              have := (Finset.mem_filter.mp hi).2
-              simp only [Finset.mem_filter, Finset.mem_univ, true_and]; omega
+              have := (𝒞.mp                 hi).2
+              simp only [𝒞                , 𝒠              , true_and]; omega
             . intro a ha b hb hab
               have hval := congrArg Fin.val hab; dsimp at hval
-              have := (Finset.mem_filter.mp ha).2; have := (Finset.mem_filter.mp hb).2
+              have := (𝒞.mp                 ha).2; have := (𝒞.mp                 hb).2
               exact Fin.ext (by omega)
             . intro k hk
-              have hk' := (Finset.mem_filter.mp hk).2
+              have hk' := (𝒞.mp                 hk).2
               refine ⟨⟨2 * m - 1 - k.1, by omega⟩, ?_, by ext; dsimp; omega⟩
-              simp only [Finset.mem_filter, Finset.mem_univ, true_and]; omega
+              simp only [𝒞                , 𝒠              , true_and]; omega
             . intro i hi
-              have hi' := (Finset.mem_filter.mp hi).2
+              have hi' := (𝒞.mp                 hi).2
               have hrev : i.rev = ⟨2 * m - 1 - i.1, by omega⟩ := by
                 ext; simp [Fin.val_rev]; omega
               rw [<- hM_ht i j, hrev]
               exact hM_col_top ⟨2 * m - 1 - i.1, by omega⟩ j.rev
           rw [hbij]
-          have hadd := Finset.sum_filter_add_sum_filter_not Finset.univ
+          have hadd := 𝓖                                    𝒜          
             (fun k : Fin m => k.1 < 2 * m - r.1)
             (fun k : Fin m => A0 (v k.succ j.rev) - A0 (v k.castSucc j.rev))
-          have hcompl : Finset.univ.filter (fun k : Fin m => ¬ (k.1 < 2 * m - r.1)) =
-              Finset.univ.filter (fun k : Fin m => 2 * m - r.1 <= k.1) := by
+          have hcompl : 𝒜.filter           (fun k : Fin m => ¬ (k.1 < 2 * m - r.1)) =
+              𝒜.filter           (fun k : Fin m => 2 * m - r.1 <= k.1) := by
             ext k; simp
           rw [hcompl] at hadd
           have htot : (∑ k : Fin m,
@@ -2201,7 +2212,7 @@ def Fi (m : ℕ) :
     ⟨M, by
       refine ⟨?_, ?_, ?_, ?_, ?_, hM_ht⟩
       . intro i j
-        simp only [M, Matrix.of_apply]
+        simp only [M, 𝒰              ]
         split_ifs <;> exact C0 _ _
       . intro i
         by_cases hi : i.1 < m
@@ -2213,13 +2224,13 @@ def Fi (m : ℕ) :
           simp [A0]
         . have hrev : i.rev.1 < m := by simp [Fin.val_rev]; omega
           have hsum : (∑ j : Fin (2 * m), M i j) = ∑ j : Fin (2 * m), M i.rev j := by
-            refine Finset.sum_bij (fun j _ => j.rev) (fun _ _ => Finset.mem_univ _)
+            refine 𝓈              (fun j _ => j.rev) (fun _ _ => 𝒠               _)
               (fun _ _ _ _ h => Fin.rev_injective h)
-              (fun j _ => ⟨j.rev, Finset.mem_univ _, Fin.rev_rev j⟩) (fun j _ => (hM_ht i j).symm)
+              (fun j _ => ⟨j.rev, 𝒠               _, Fin.rev_rev j⟩) (fun j _ => (hM_ht i j).symm)
           rw [hsum]
           have hrow : ∀ j : Fin (2 * m), M i.rev j =
               A0 (h ⟨i.rev.1, hrev⟩ j.succ) - A0 (h ⟨i.rev.1, hrev⟩ j.castSucc) :=
-            fun j => by simp only [M, Matrix.of_apply, hrev, ↓reduceDIte]
+            fun j => by simp only [M, 𝒰              , hrev, ↓reduceDIte]
           simp_rw [hrow]
           rw [<- B1, A9, hh0 ⟨i.rev.1, hrev⟩, hhl ⟨i.rev.1, hrev⟩]
           simp [A0]
@@ -2249,15 +2260,15 @@ def Fi (m : ℕ) :
           have htot : ∑ j : Fin (2 * m), M i.rev j = 1 := by
             have hrow' : ∀ j : Fin (2 * m), M i.rev j =
                 A0 (h ⟨i.rev.1, hrev⟩ j.succ) - A0 (h ⟨i.rev.1, hrev⟩ j.castSucc) :=
-              fun j => by simp only [M, Matrix.of_apply, hrev, ↓reduceDIte]
+              fun j => by simp only [M, 𝒰              , hrev, ↓reduceDIte]
             simp_rw [hrow']
             rw [<- B1, A9, hh0 ⟨i.rev.1, hrev⟩, hhl ⟨i.rev.1, hrev⟩]
             simp [A0]
-          have hother : (∑ j ∈ Finset.univ.filter (fun j : Fin (2 * m) => j.1 < k.succ.rev.1),
+          have hother : (∑ j ∈ 𝒜.filter           (fun j : Fin (2 * m) => j.1 < k.succ.rev.1),
               M i.rev j) = A0 (h ⟨i.rev.1, hrev⟩ k.succ.rev) := by
             have hrow' : ∀ j : Fin (2 * m), M i.rev j =
                 A0 (h ⟨i.rev.1, hrev⟩ j.succ) - A0 (h ⟨i.rev.1, hrev⟩ j.castSucc) :=
-              fun j => by simp only [M, Matrix.of_apply, hrev, ↓reduceDIte]
+              fun j => by simp only [M, 𝒰              , hrev, ↓reduceDIte]
             simp_rw [hrow']
             rw [A9, hh0 ⟨i.rev.1, hrev⟩]
             simp [A0]
@@ -2271,7 +2282,7 @@ def Fi (m : ℕ) :
   left_inv M := by
     ext i j
     have hpref_row : ∀ (r : Fin (2 * m)) (c : Fin (2 * m + 1)),
-        let s := ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < c.1), M.1 r k
+        let s := ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < c.1), M.1 r k
         s = 0 \/ s = 1 := by
       intro r c; rcases c with ⟨c, hc⟩
       cases c with
@@ -2280,21 +2291,21 @@ def Fi (m : ℕ) :
       | succ c' =>
         have hlt : c' < 2 * m := by omega
         have heq := Ah (⟨c', hlt⟩ : Fin (2 * m))
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < (⟨c', hlt⟩ : Fin (2 * m)).succ.1),
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < (⟨c', hlt⟩ : Fin (2 * m)).succ.1),
           M.1 r k) = 0 ∨
-          (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < (⟨c', hlt⟩ : Fin (2 * m)).succ.1),
+          (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < (⟨c', hlt⟩ : Fin (2 * m)).succ.1),
           M.1 r k) = 1
         rw [<- heq]
         exact M.2.2.2.2.1 r ⟨c', hlt⟩
     have hh_int : ∀ (r : Fin (2 * m)) (c : Fin (2 * m + 1)),
-        A0 (decide ((∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < c.1),
+        A0 (decide ((∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < c.1),
           M.1 r k) = 1)) =
-        ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < c.1), M.1 r k := by
+        ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < c.1), M.1 r k := by
       intro r c
       rcases hpref_row r c with h0 | h1
       . simp [A0, h0]
       . simp [A0, h1]
-    simp only [Matrix.of_apply]
+    simp only [𝒰              ]
     by_cases hi : i.1 < m
     . rw [dif_pos hi, hh_int, hh_int, Ai]
     . rw [dif_neg hi, hh_int, hh_int, Ai]
@@ -2304,7 +2315,7 @@ def Fi (m : ℕ) :
   right_inv p := by
     ext i j
     . dsimp only
-      simp only [Matrix.of_apply]
+      simp only [𝒰              ]
       have hrow : ∀ k : Fin (2 * m),
           (if hi : i.1 < m then
             A0 (p.1.1 ⟨i.1, hi⟩ k.succ) - A0 (p.1.1 ⟨i.1, hi⟩ k.castSucc)
@@ -2315,24 +2326,24 @@ def Fi (m : ℕ) :
       simp_rw [hrow, A9, (p.2.1.1 i).1]
       cases p.1.1 i j <;> simp [A0]
     . dsimp only
-      simp only [Matrix.of_apply]
-      have hsum : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < i.1),
+      simp only [𝒰              ]
+      have hsum : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < i.1),
           (if hk : k.1 < m then
             A0 (p.1.1 ⟨k.1, hk⟩ j.succ) - A0 (p.1.1 ⟨k.1, hk⟩ j.castSucc)
           else
             A0 (p.1.1 ⟨2 * m - 1 - k.1, by omega⟩ j.rev.succ) - A0 (p.1.1 ⟨2 * m - 1 - k.1, by omega⟩ j.rev.castSucc))) =
-          ∑ k ∈ Finset.univ.filter (fun k : Fin m => k.1 < i.1),
+          ∑ k ∈ 𝒜.filter           (fun k : Fin m => k.1 < i.1),
             (A0 (p.1.2 k.succ j) - A0 (p.1.2 k.castSucc j)) := by
-        refine Finset.sum_bij (fun k hk => ⟨k.1, by
-          have := (Finset.mem_filter.mp hk).2; omega⟩) ?_ ?_ ?_ ?_
-        . intro k hk; simp [(Finset.mem_filter.mp hk).2]
+        refine 𝓈              (fun k hk => ⟨k.1, by
+          have := (𝒞.mp                 hk).2; omega⟩) ?_ ?_ ?_ ?_
+        . intro k hk; simp [(𝒞.mp                 hk).2]
         . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
-        . intro k hk; exact ⟨⟨k.1, by omega⟩, by simp [(Finset.mem_filter.mp hk).2], by ext; rfl⟩
+        . intro k hk; exact ⟨⟨k.1, by omega⟩, by simp [(𝒞.mp                 hk).2], by ext; rfl⟩
         . intro k hk
-          have hkm : k.1 < m := by have := (Finset.mem_filter.mp hk).2; omega
+          have hkm : k.1 < m := by have := (𝒞.mp                 hk).2; omega
           rw [dif_pos hkm]
           exact (Be _ _ _ _).mp (p.2.2 ⟨k.1, hkm⟩ j)
-      have hval : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m) => k.1 < i.1),
+      have hval : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m) => k.1 < i.1),
           (if hk : k.1 < m then
             A0 (p.1.1 ⟨k.1, hk⟩ j.succ) - A0 (p.1.1 ⟨k.1, hk⟩ j.castSucc)
           else
@@ -2359,32 +2370,32 @@ lemma G1 (m : ℕ) :
         have h1 : ∀ (i : Fin m) (j : Fin (2 * m)),
             (if Bq (h i j.castSucc) (h i j.succ) (v i.castSucc j) (v i.succ j) then
               ω - 1 else 0) = ω - 1 := fun i j => if_pos (hi i j)
-        simp_rw [h1, Finset.prod_const, Finset.card_univ, Fintype.card_fin, <- pow_mul]
+        simp_rw [h1, 𝓜                , 𝓥               , 𝓡               , <- pow_mul]
         congr 1; ring
       . rw [if_neg (fun hc => hi hc.2)]
         unfold D2 at hi
         push Not at hi
         rcases hi with ⟨i0, j0, hnot⟩
-        refine Finset.prod_eq_zero (Finset.mem_univ i0) ?_
-        exact Finset.prod_eq_zero (Finset.mem_univ j0) (if_neg hnot)
+        refine 𝒪                   (𝒠               i0) ?_
+        exact 𝒪                   (𝒠               j0) (if_neg hnot)
     . rw [if_neg hb, if_neg (fun hc => hb hc.1)]
   unfold Ba
   simp_rw [hwt]
-  rw [<- Fintype.sum_prod_type']
-  simp only [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
+  rw [<- 𝓐                     ]
+  simp only [𝔶             , 𝔇                    , add_zero, 𝔲               , nsmul_eq_mul]
   rw [mul_comm]
   congr 1
-  have hcard_sub : (Finset.univ.filter (fun p : (Fin m -> Fin (2 * m + 1) -> Bool) ×
+  have hcard_sub : (𝒜.filter           (fun p : (Fin m -> Fin (2 * m + 1) -> Bool) ×
       (Fin (m + 1) -> Fin (2 * m) -> Bool) => Bf p.1 p.2 /\ D2 p.1 p.2)).card =
-      Fintype.card { p : (Fin m -> Fin (2 * m + 1) -> Bool) × (Fin (m + 1) -> Fin (2 * m) -> Bool) //
+      𝔐            { p : (Fin m -> Fin (2 * m + 1) -> Bool) × (Fin (m + 1) -> Fin (2 * m) -> Bool) //
         Bf p.1 p.2 /\ D2 p.1 p.2 } :=
-    (Fintype.card_subtype _).symm
-  have hcard_eq : Fintype.card { p : (Fin m -> Fin (2 * m + 1) -> Bool) ×
+    (𝔢                    _).symm
+  have hcard_eq : 𝔐            { p : (Fin m -> Fin (2 * m + 1) -> Bool) ×
       (Fin (m + 1) -> Fin (2 * m) -> Bool) // Bf p.1 p.2 /\ D2 p.1 p.2 } =
       a (2 * m) := by
     unfold a
-    rw [<- Nat.card_eq_fintype_card, <- Nat.card_congr (Fi m)]
-    exact Nat.card_coe_set_eq { M : Matrix (Fin (2 * m)) (Fin (2 * m)) ℤ | IsHalfTurnASM M }
+    rw [<- 𝔡                       , <- 𝔹              (Fi m)]
+    exact 𝔯                   { M : Matrix (Fin (2 * m)) (Fin (2 * m)) ℤ | IsHalfTurnASM M }
   rw [hcard_sub, hcard_eq]
 def Ck {α β : Type*} [DecidableEq α] (a : α) :
     (α -> β) ≃ β × ({x : α // x ≠ a} -> β) where
@@ -2460,16 +2471,16 @@ lemma Bd {A B : Type*} [Fintype A] [Fintype B] [DecidableEq A]
     (hsupp : ∀ p, f p ≠ 0 -> emb (proj p) = p)
     (heval : ∀ q, f (emb q) = c * f' q) :
     ∑ p : A, f p = c * ∑ q : B, f' q := by
-  have hemb_inj : Function.Injective emb := fun q1 q2 h => by
+  have hemb_inj : 𝓆                  emb := fun q1 q2 h => by
     have := congrArg proj h; rwa [hleft, hleft] at this
-  have hzero_out : ∀ p : A, p ∉ Finset.univ.image emb -> f p = 0 := by
+  have hzero_out : ∀ p : A, p ∉ 𝒜.image           emb -> f p = 0 := by
     intro p hp
     by_contra hne
-    exact hp (Finset.mem_image.mpr ⟨proj p, Finset.mem_univ _, hsupp p hne⟩)
-  rw [<- Finset.sum_subset (Finset.subset_univ (Finset.univ.image emb))
+    exact hp (𝒹.mpr                ⟨proj p, 𝒠               _, hsupp p hne⟩)
+  rw [<- 𝕝                 (𝓭                  (𝒜.image           emb))
       (fun p _ hp => hzero_out p hp)]
-  rw [Finset.sum_image (fun q1 _ q2 _ h => hemb_inj h)]
-  simp_rw [heval, <- Finset.mul_sum]
+  rw [𝕞                (fun q1 _ q2 _ h => hemb_inj h)]
+  simp_rw [heval, <- 𝒳             ]
 lemma ω_mul_nat_sub_ω_sq_mul_nat_ne_zero (a b : ℕ) :
     ω * ((a + 1 : ℕ) : QOmega) - ω ^ 2 * ((b + 1 : ℕ) : QOmega) ≠ 0 := by
   intro h
@@ -2522,16 +2533,16 @@ lemma Dy {R1 R2 : ℕ}
       intro s1 s2
       symm
       dsimp only [P1, P2]
-      simp_rw [<- Finset.mul_sum, <- Finset.sum_mul, Fintype.sum_prod_type]
+      simp_rw [<- 𝒳             , <- 𝓯             , 𝒣                    ]
     simp_rw [hpack]
-    rw [Finset.mul_sum]
-    simp_rw [Finset.mul_sum]
-    rw [<- Fintype.sum_prod_type' (f := fun s1 s2 : Bool => _)]
-    conv_lhs => arg 2; ext s; rw [<- Fintype.sum_prod_type' (f := fun (p1 : P1) (p2 : P2) => _)]
-    rw [Finset.sum_comm]
-    rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun p1 _ => Finset.sum_congr rfl fun p2 _ => ?_
-    rw [Fintype.sum_prod_type]
+    rw [𝒳             ]
+    simp_rw [𝒳             ]
+    rw [<- 𝓐                      (f := fun s1 s2 : Bool => _)]
+    conv_lhs => arg 2; ext s; rw [<- 𝓐                      (f := fun (p1 : P1) (p2 : P2) => _)]
+    rw [𝒩              ]
+    rw [𝒣                    ]
+    refine 𝒝                rfl fun p1 _ => 𝒝                rfl fun p2 _ => ?_
+    rw [𝒣                    ]
   rw [hRHS]
   have hinner : ∀ (p1 : P1) (p2 : P2),
       c * (∑ s1 : Bool, ∑ s2 : Bool,
@@ -2548,7 +2559,7 @@ lemma Dy {R1 R2 : ℕ}
     intro ⟨mh1, v1, v2⟩ ⟨mh2, v3, v4⟩
     by_cases h0 : v1 0 = false /\ v2 0 = false /\ v3 0 = false /\ v4 0 = false
     . rcases h0 with ⟨h1, h2, h3, h4⟩
-      simp only [h1, h2, h3, h4, true_and, Fintype.sum_bool]
+      simp only [h1, h2, h3, h4, true_and, 𝒭               ]
       cases v1 (Fin.last R1) <;> cases v2 (Fin.last R1) <;>
         cases v3 (Fin.last R2) <;> cases v4 (Fin.last R2) <;>
         simp [mul_assoc]
@@ -2571,20 +2582,20 @@ lemma Dy {R1 R2 : ℕ}
       simp [hz]
   simp_rw [hinner]
   dsimp only [P1, P2]
-  simp_rw [Fintype.sum_prod_type]
+  simp_rw [𝒣                    ]
   symm
-  rw [Finset.sum_comm]
-  conv_lhs => arg 2; ext v1; rw [Finset.sum_comm]
-  conv_lhs => arg 2; ext v1; arg 2; ext v2; rw [Finset.sum_comm]
+  rw [𝒩              ]
+  conv_lhs => arg 2; ext v1; rw [𝒩              ]
+  conv_lhs => arg 2; ext v1; arg 2; ext v2; rw [𝒩              ]
   conv_lhs =>
     arg 2; ext v1; arg 2; ext v2; arg 2; ext mh2
-    rw [Finset.sum_comm]
-    arg 2; ext v3; rw [Finset.sum_comm]
+    rw [𝒩              ]
+    arg 2; ext v3; rw [𝒩              ]
   conv_lhs =>
     arg 2; ext v1; arg 2; ext v2
-    rw [Finset.sum_comm]
-    arg 2; ext v3; rw [Finset.sum_comm]
-    arg 2; ext v4; rw [Finset.sum_comm]
+    rw [𝒩              ]
+    arg 2; ext v3; rw [𝒩              ]
+    arg 2; ext v4; rw [𝒩              ]
 lemma F7 {m : ℕ} (x y : Fin m -> QOmega)
     (k : Fin m) (hk : k.1 + 1 < m) :
     (ω * y k - ω ^ 2 * y ⟨k.1 + 1, hk⟩) * Ba m x y =
@@ -2650,7 +2661,7 @@ lemma F7 {m : ℕ} (x y : Fin m -> QOmega)
     ⟨fun hc => hj.1 (Fin.ext (by have hv := congrArg Fin.val hc; simp [j1, c1] at hv ⊢; omega)),
      fun hc => hj.2.2.1 (Fin.ext (by have hv := congrArg Fin.val hc; simp [j3, c2] at hv ⊢; omega))⟩
   let restProd (y0 : Fin m -> QOmega) (hR : HRestTy) (vR : VRestTy) : QOmega :=
-    ∏ j ∈ (Finset.univ : Finset (Fin (2 * m))) \ S4, ∏ i : Fin m,
+    ∏ j ∈ (𝒜           : Finset (Fin (2 * m))) \ S4, ∏ i : Fin m,
         if hj : j ≠ j1 /\ j ≠ j2 /\ j ≠ j3 /\ j ≠ j4 then
           W (x i) (Ab y0 j) (hR ⟨j.castSucc, hcw_of hj⟩ i) (hR ⟨j.succ, hce_of hj⟩ i)
             (vR ⟨j, hj⟩ i.castSucc) (vR ⟨j, hj⟩ i.succ)
@@ -2674,16 +2685,16 @@ lemma F7 {m : ℕ} (x y : Fin m -> QOmega)
     have hy4 : Ab y0 j4 = y0 k := by
       rw [<- hj1_rev, Dr, hy1]
     unfold Ba
-    rw [Fintype.sum_equiv eH _ (fun pH => ∑ v, Aj x y0 (eH.symm pH) v)
+    rw [𝒯                 eH _ (fun pH => ∑ v, Aj x y0 (eH.symm pH) v)
       (fun h => by simp)]
-    rw [Fintype.sum_prod_type, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun hR _ => ?_
+    rw [𝒣                    , 𝒩              ]
+    refine 𝒝                rfl fun hR _ => ?_
     trans (∑ pV, ∑ pM : (Fin m -> Bool) × (Fin m -> Bool),
         Aj x y0 (eH.symm (pM, hR)) (eV.symm pV))
-    . rw [Finset.sum_comm]
-      refine Fintype.sum_equiv eV _ _ (fun v => by simp)
-    rw [Fintype.sum_prod_type, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun vR _ => ?_
+    . rw [𝒩              ]
+      refine 𝒯                 eV _ _ (fun v => by simp)
+    rw [𝒣                    , 𝒩              ]
+    refine 𝒝                rfl fun vR _ => ?_
     have hH_c1 : ∀ mh1 mh2 i, eH.symm ((mh1, mh2), hR) i c1 = mh1 i := fun mh1 mh2 i => by
       simp [eH, B8, B9]
     have hH_c2 : ∀ mh1 mh2 i, eH.symm ((mh1, mh2), hR) i c2 = mh2 i := fun mh1 mh2 i => by
@@ -2745,9 +2756,9 @@ lemma F7 {m : ℕ} (x y : Fin m -> QOmega)
           by_cases h1 : j = j1; · subst h1; rw [hj1_rev, hV_4, hV_1]; exact hv4r
           by_cases h2 : j = j2; · subst h2; rw [hj2_rev, hV_3, hV_2]; exact hv3r
           by_cases h3 : j = j3
-          . subst h3; rw [hj3_rev, hV_2, hV_3, hv3r, Bool.not_not]
+          . subst h3; rw [hj3_rev, hV_2, hV_3, hv3r, 𝔤           ]
           by_cases h4 : j = j4
-          . subst h4; rw [hj4_rev, hV_1, hV_4, hv4r, Bool.not_not]
+          . subst h4; rw [hj4_rev, hV_1, hV_4, hv4r, 𝔤           ]
           have hjrev_prop : j.rev ≠ j1 /\ j.rev ≠ j2 /\ j.rev ≠ j3 /\ j.rev ≠ j4 :=
             ⟨fun h => h4 (by rw [<- Fin.rev_rev j, h, hj1_rev]),
              fun h => h3 (by rw [<- Fin.rev_rev j, h, hj2_rev]),
@@ -2767,16 +2778,16 @@ lemma F7 {m : ℕ} (x y : Fin m -> QOmega)
               W (x i) (y0 k) (hR ⟨j1.castSucc, hj1w⟩ i) (mh1 i) (v1 i.castSucc) (v1 i.succ) * W (x i) (y0 k') (mh1 i) (hR ⟨j2.succ, hj2e⟩ i) (v2 i.castSucc) (v2 i.succ)) * (∏ i : Fin m,
               W (x i) (y0 k') (hR ⟨j3.castSucc, hj3w⟩ i) (mh2 i) (v3 i.castSucc) (v3 i.succ) * W (x i) (y0 k) (mh2 i) (hR ⟨j4.succ, hj4e⟩ i) (v4 i.castSucc) (v4 i.succ)) := by
         intro mh1 mh2 v1 v2 v3 v4
-        rw [Finset.prod_comm]
-        rw [<- Finset.prod_sdiff (Finset.subset_univ S4)]
-        have hrest_eq : (∏ j ∈ Finset.univ \ S4, ∏ i : Fin m,
+        rw [𝔳               ]
+        rw [<- 𝓼                 (𝓭                  S4)]
+        have hrest_eq : (∏ j ∈ 𝒜           \ S4, ∏ i : Fin m,
             W (x i) (Ab y0 j)
               (eH.symm ((mh1, mh2), hR) i j.castSucc) (eH.symm ((mh1, mh2), hR) i j.succ)
               (eV.symm (((v1, v2), (v3, v4)), vR) i.castSucc j)
               (eV.symm (((v1, v2), (v3, v4)), vR) i.succ j)) = restProd y0 hR vR := by
-          refine Finset.prod_congr rfl fun j hj => Finset.prod_congr rfl fun i _ => ?_
+          refine 𝒤                 rfl fun j hj => 𝒤                 rfl fun i _ => ?_
           have hnot : j ≠ j1 /\ j ≠ j2 /\ j ≠ j3 /\ j ≠ j4 := by
-            simp only [Finset.mem_sdiff, Finset.mem_univ, true_and, S4, Finset.mem_insert, Finset.mem_singleton, not_or] at hj
+            simp only [𝔄               , 𝒠              , true_and, S4, 𝒻                , 𝓸                   , not_or] at hj
             exact ⟨hj.1, hj.2.1, hj.2.2.1, hj.2.2.2⟩
           rw [dif_pos hnot]
           rw [hH_R mh1 mh2 ⟨j.castSucc, _⟩ i, hH_R mh1 mh2 ⟨j.succ, _⟩ i, hV_R v1 v2 v3 v4 ⟨j, hnot⟩ i.castSucc, hV_R v1 v2 v3 v4 ⟨j, hnot⟩ i.succ]
@@ -2790,16 +2801,16 @@ lemma F7 {m : ℕ} (x y : Fin m -> QOmega)
               W (x i) (y0 k) (hR ⟨j1.castSucc, hj1w⟩ i) (mh1 i) (v1 i.castSucc) (v1 i.succ) * W (x i) (y0 k') (mh1 i) (hR ⟨j2.succ, hj2e⟩ i) (v2 i.castSucc) (v2 i.succ)) * (∏ i : Fin m,
               W (x i) (y0 k') (hR ⟨j3.castSucc, hj3w⟩ i) (mh2 i) (v3 i.castSucc) (v3 i.succ) * W (x i) (y0 k) (mh2 i) (hR ⟨j4.succ, hj4e⟩ i) (v4 i.castSucc) (v4 i.succ)) := by
           dsimp only [S4]
-          rw [Finset.prod_insert (by simp [hj12, hj13, hj14]),
-              Finset.prod_insert (by simp [hj23, hj24]),
-              Finset.prod_insert (by simp [hj34]),
-              Finset.prod_singleton]
-          simp_rw [Finset.prod_mul_distrib]
+          rw [𝓁                  (by simp [hj12, hj13, hj14]),
+              𝓁                  (by simp [hj23, hj24]),
+              𝓁                  (by simp [hj34]),
+              𝓴                    ]
+          simp_rw [𝒬                      ]
           simp only [hy1, hy2, hy3, hy4, hj1e, hj2w, hj3e, hj4w, hH_c1, hH_c2, hV_1, hV_2, hV_3, hV_4]
           simp_rw [hH_R mh1 mh2 ⟨j1.castSucc, hj1w⟩, hH_R mh1 mh2 ⟨j2.succ, hj2e⟩, hH_R mh1 mh2 ⟨j3.castSucc, hj3w⟩, hH_R mh1 mh2 ⟨j4.succ, hj4e⟩]
           ring
         rw [hS4_prod, mul_assoc]
-      simp_rw [Fintype.sum_prod_type]
+      simp_rw [𝒣                    ]
       simp only [Aj, hbdry_iff, hRB, true_and]
       simp_rw [hprod_split, Dl]
       exact Dy (restProd y0 hR vR)
@@ -2808,17 +2819,17 @@ lemma F7 {m : ℕ} (x y : Fin m -> QOmega)
         (fun mh2 v3 v4 => ∏ i : Fin m,
           W (x i) (y0 k') (hR ⟨j3.castSucc, hj3w⟩ i) (mh2 i) (v3 i.castSucc) (v3 i.succ) * W (x i) (y0 k) (mh2 i) (hR ⟨j4.succ, hj4e⟩ i) (v4 i.castSucc) (v4 i.succ))
     . rw [if_neg hRB]
-      simp_rw [Fintype.sum_prod_type]
-      refine Finset.sum_eq_zero fun v1 _ => Finset.sum_eq_zero fun v2 _ =>
-        Finset.sum_eq_zero fun v3 _ => Finset.sum_eq_zero fun v4 _ =>
-        Finset.sum_eq_zero fun mh1 _ => Finset.sum_eq_zero fun mh2 _ => ?_
+      simp_rw [𝒣                    ]
+      refine 𝒡                  fun v1 _ => 𝒡                  fun v2 _ =>
+        𝒡                  fun v3 _ => 𝒡                  fun v4 _ =>
+        𝒡                  fun mh1 _ => 𝒡                  fun mh2 _ => ?_
       simp [Aj, hbdry_iff, hRB]
   let y' : Fin m -> QOmega := y ∘ Equiv.swap k k'
   have hy'_k : y' k = y k' := by simp [y']
   have hy'_k' : y' k' = y k := by simp [y']
   have hrest_eq : ∀ hR vR, restProd y' hR vR = restProd y hR vR := by
     intro hR vR
-    refine Finset.prod_congr rfl fun j hj => Finset.prod_congr rfl fun i _ => ?_
+    refine 𝒤                 rfl fun j hj => 𝒤                 rfl fun i _ => ?_
     split_ifs with hnot
     . have hcol : Ab y' j = Ab y j := by
         unfold Ab
@@ -2837,10 +2848,10 @@ lemma F7 {m : ℕ} (x y : Fin m -> QOmega)
           simp [y', Equiv.swap_apply_of_ne_of_ne hne1 hne2]
       rw [hcol]
     . rfl
-  rw [hdecomp y, hdecomp y', Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun hR _ => ?_
-  rw [Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun vR _ => ?_
+  rw [hdecomp y, hdecomp y', 𝒳             , 𝒳             ]
+  refine 𝒝                rfl fun hR _ => ?_
+  rw [𝒳             , 𝒳             ]
+  refine 𝒝                rfl fun vR _ => ?_
   split_ifs
   . rw [hrest_eq, hy'_k, hy'_k']
     have hsw := Dt x x (y k) (y k')
@@ -2944,7 +2955,7 @@ lemma C4 {m : ℕ} (y : Fin (m + 1) -> QOmega) (j : Fin (2 * m)) :
     rw [dif_pos h1, dif_pos hj]; rfl
   . have h1 : ¬ (j.1 + 1 < m + 1) := by omega
     rw [dif_neg h1, dif_neg hj]
-    simp only [Function.comp_apply]
+    simp only [𝒵                  ]
     congr 1; ext; dsimp; omega
 lemma C7 {m : ℕ} (y : Fin (m + 1) -> QOmega) :
     Ab y 0 = y 0 := by
@@ -3020,32 +3031,32 @@ lemma Ak (m : ℕ) (side : Bool) (h' v') (i : Fin (m + 1))
 lemma Eh {m : ℕ} (y : Fin m -> QOmega) (f : QOmega -> QOmega) :
     (∏ j : Fin (2 * m), f (Ab y j)) = (∏ k : Fin m, f (y k)) ^ 2 := by
   have hsplit : (∏ j : Fin (2 * m), f (Ab y j)) =
-      (∏ j ∈ Finset.univ.filter (fun j : Fin (2 * m) => j.1 < m), f (Ab y j)) * (∏ j ∈ Finset.univ.filter (fun j : Fin (2 * m) => ¬ (j.1 < m)), f (Ab y j)) :=
-    (Finset.prod_filter_mul_prod_filter_not Finset.univ (fun j : Fin (2 * m) => j.1 < m) _).symm
+      (∏ j ∈ 𝒜.filter           (fun j : Fin (2 * m) => j.1 < m), f (Ab y j)) * (∏ j ∈ 𝒜.filter           (fun j : Fin (2 * m) => ¬ (j.1 < m)), f (Ab y j)) :=
+    (𝓒                                      𝒜           (fun j : Fin (2 * m) => j.1 < m) _).symm
   rw [hsplit, sq]
   congr 1
-  . refine Finset.prod_bij (fun j hj => ⟨j.1, (Finset.mem_filter.mp hj).2⟩) ?_ ?_ ?_ ?_
-    . intro _ _; exact Finset.mem_univ _
+  . refine 𝓔               (fun j hj => ⟨j.1, (𝒞.mp                 hj).2⟩) ?_ ?_ ?_ ?_
+    . intro _ _; exact 𝒠               _
     . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
     . intro k _; exact ⟨⟨k.1, by omega⟩, by simp [k.2], by ext; rfl⟩
-    . intro j hj; unfold Ab; rw [dif_pos (Finset.mem_filter.mp hj).2]
-  . refine Finset.prod_bij (fun j hj => ⟨2 * m - 1 - j.1, by
-        have := (Finset.mem_filter.mp hj).2; omega⟩) ?_ ?_ ?_ ?_
-    . intro _ _; exact Finset.mem_univ _
+    . intro j hj; unfold Ab; rw [dif_pos (𝒞.mp                 hj).2]
+  . refine 𝓔               (fun j hj => ⟨2 * m - 1 - j.1, by
+        have := (𝒞.mp                 hj).2; omega⟩) ?_ ?_ ?_ ?_
+    . intro _ _; exact 𝒠               _
     . intro a ha b hb hab
-      have h1 := (Finset.mem_filter.mp ha).2
-      have h2 := (Finset.mem_filter.mp hb).2
+      have h1 := (𝒞.mp                 ha).2
+      have h2 := (𝒞.mp                 hb).2
       have hv := congrArg Fin.val hab; dsimp at hv
       exact Fin.ext (by omega)
     . intro k _; exact ⟨⟨2 * m - 1 - k.1, by omega⟩, by simp; omega, by ext; dsimp; omega⟩
-    . intro j hj; unfold Ab; rw [dif_neg (Finset.mem_filter.mp hj).2]
+    . intro j hj; unfold Ab; rw [dif_neg (𝒞.mp                 hj).2]
 lemma Cs {n : ℕ} (f : Fin (n + 2) -> QOmega) :
     (∏ j : Fin (n + 2), f j) =
       f 0 * f (Fin.last (n + 1)) * ∏ j : Fin n, f ⟨j.1 + 1, by omega⟩ := by
   rw [Fin.prod_univ_succ, Fin.prod_univ_castSucc]
   have hl : (Fin.last n).succ = Fin.last (n + 1) := rfl
   have hmid : (∏ j : Fin n, f j.castSucc.succ) = ∏ j : Fin n, f ⟨j.1 + 1, by omega⟩ := by
-    refine Finset.prod_congr rfl fun j _ => ?_; rfl
+    refine 𝒤                 rfl fun j _ => ?_; rfl
   rw [hl, hmid]; ring
 lemma Cb {m : ℕ} (f : Fin (2 * (m + 1)) -> QOmega) :
     (∏ j : Fin (2 * (m + 1)), f j) =
@@ -3074,7 +3085,7 @@ lemma D7 (m : ℕ) (side : Bool)
     . by_cases hjL : j.1 = 2 * m + 1
       . have hj : j = Fin.last (2 * m + 1) := Fin.ext hjL
         have hrev : j.rev = 0 := by ext; simp [hj]
-        rw [hrev, hj, As, Ar, Bool.not_not]
+        rw [hrev, hj, As, Ar, 𝔤           ]
       . let k : Fin (2 * m) := ⟨j.1 - 1, by omega⟩
         have hj : j = ⟨k.1 + 1, by omega⟩ := by ext; dsimp [k]; omega
         have hrev : j.rev = ⟨k.rev.1 + 1, by omega⟩ := by ext; simp [Fin.val_rev, k]; omega
@@ -3108,8 +3119,8 @@ lemma C5 (m : ℕ) (side : Bool)
       . push Not at hV0
         rcases hV0 with ⟨j0, hj0⟩
         have hv1 : v' 0 j0 = true := by cases hv : v' 0 j0 <;> simp [hv] at hj0 ⊢
-        refine Finset.prod_eq_zero (Finset.mem_univ (0 : Fin (m + 1))) ?_
-        refine Finset.prod_eq_zero (Finset.mem_univ (⟨j0.1 + 1, by omega⟩ : Fin (2 * (m + 1)))) ?_
+        refine 𝒪                   (𝒠               (0 : Fin (m + 1))) ?_
+        refine 𝒪                   (𝒠               (⟨j0.1 + 1, by omega⟩ : Fin (2 * (m + 1)))) ?_
         have hcs : (0 : Fin (m + 1)).castSucc = 0 := Fin.castSucc_zero
         have hsc : (0 : Fin (m + 1)).succ = (0 : Fin (m + 1)).succ := rfl
         rw [hcs, Ae, Ae, B7, Ak, hv1]
@@ -3121,8 +3132,8 @@ lemma C5 (m : ℕ) (side : Bool)
       by_cases h0 : h' i0 0 = false
       . have hL : h' i0 (Fin.last (2 * m)) = false := by
           cases hval : h' i0 (Fin.last (2 * m)) <;> simp [h0, hval] at hi0 ⊢
-        refine Finset.prod_eq_zero (Finset.mem_univ i0.succ) ?_
-        refine Finset.prod_eq_zero (Finset.mem_univ (Fin.last (2 * m + 1))) ?_
+        refine 𝒪                   (𝒠               i0.succ) ?_
+        refine 𝒪                   (𝒠               (Fin.last (2 * m + 1))) ?_
         have hlc : (Fin.last (2 * m + 1) : Fin (2 * (m + 1))).castSucc =
             ⟨(Fin.last (2 * m)).1 + 1, by omega⟩ := by ext; simp
         have hls : (Fin.last (2 * m + 1) : Fin (2 * (m + 1))).succ = Fin.last (2 * (m + 1)) := by
@@ -3131,8 +3142,8 @@ lemma C5 (m : ℕ) (side : Bool)
         rw [hlc, hls, hics, Ap, Bw, Ar, Ar, hL]
         cases side <;> simp [W]
       . have h0t : h' i0 0 = true := by cases hval : h' i0 0 <;> simp [hval] at h0 ⊢
-        refine Finset.prod_eq_zero (Finset.mem_univ i0.succ) ?_
-        refine Finset.prod_eq_zero (Finset.mem_univ (0 : Fin (2 * (m + 1)))) ?_
+        refine 𝒪                   (𝒠               i0.succ) ?_
+        refine 𝒪                   (𝒠               (0 : Fin (2 * (m + 1)))) ?_
         have h0c : (0 : Fin (2 * (m + 1))).castSucc = 0 := Fin.castSucc_zero
         have h0s : (0 : Fin (2 * (m + 1))).succ = ⟨(0 : Fin (2 * m + 1)).1 + 1, by omega⟩ := by
           ext; simp
@@ -3145,7 +3156,7 @@ lemma ZEven_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega)
     Ba (m + 1) x y =
       ((ω - 1) * x 0 * (ω * y 0 - x 0) * (∏ j : Fin m, (ω * y j.succ - x 0) ^ 2) * (∏ i : Fin m, (ω * y 0 - x i.succ) ^ 2)) * Ba m (x ∘ Fin.succ) (y ∘ Fin.succ) := by
   unfold Ba
-  rw [<- Fintype.sum_prod_type', <- Fintype.sum_prod_type']
+  rw [<- 𝓐                     , <- 𝓐                     ]
   refine Bd
     (fun p => Aj x y p.1 p.2)
     (fun q => Aj (x ∘ Fin.succ) (y ∘ Fin.succ) q.1 q.2)
@@ -3159,8 +3170,8 @@ lemma ZEven_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega)
       intro i j h0
       apply hne
       simp only [Aj, hbdry, ↓reduceIte]
-      exact Finset.prod_eq_zero (Finset.mem_univ i)
-        (Finset.prod_eq_zero (Finset.mem_univ j) h0)
+      exact 𝒪                   (𝒠               i)
+        (𝒪                   (𝒠               j) h0)
     have hcorner : h 0 ⟨1, by omega⟩ = true /\ v ⟨1, by omega⟩ ⟨0, by omega⟩ = true := by
       have hw := hW_ne 0 0
       rw [Fin.castSucc_zero, Fin.castSucc_zero, hx0, C7, (hbdry.1 0).1, hbdry.2.1 0] at hw
@@ -3305,7 +3316,7 @@ lemma ZEven_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega)
             ((A5 m true (h', v')).2 (0 : Fin (m + 1)).castSucc 0)
             ((A5 m true (h', v')).2 (0 : Fin (m + 1)).succ 0) = (ω - 1) * x 0 := by
           rw [Fin.castSucc_zero, Fin.castSucc_zero, C7, Ae, Ae, B7, As]
-          simp [Nat.mod_eq_of_lt (show 1 < 2 * (m + 1) + 1 by omega), W]
+          simp [𝒾                (show 1 < 2 * (m + 1) + 1 by omega), W]
         have hL : W (x 0) (Ab y (Fin.last (2 * m + 1)))
             ((A5 m true (h', v')).1 0 (Fin.last (2 * m + 1)).castSucc)
             ((A5 m true (h', v')).1 0 (Fin.last (2 * m + 1)).succ)
@@ -3332,7 +3343,7 @@ lemma ZEven_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega)
             rw [Fin.castSucc_zero, C4, Ae, Ae, B7, Ak, hB'.2.1 j]
             simp [W]
           simp_rw [hterm]
-          rw [Eh (y ∘ Fin.succ) (fun t => ω * t - x 0), <- Finset.prod_pow]
+          rw [Eh (y ∘ Fin.succ) (fun t => ω * t - x 0), <- 𝓚              ]
           rfl
         rw [h0, hL, hM]
       have hrows : (∏ i : Fin m, ∏ j : Fin (2 * (m + 1)),
@@ -3344,8 +3355,8 @@ lemma ZEven_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega)
           (∏ i : Fin m, (ω * y 0 - x i.succ) ^ 2) * (∏ i : Fin m, ∏ j : Fin (2 * m),
             W ((x ∘ Fin.succ) i) (Ab (y ∘ Fin.succ) j)
               (h' i j.castSucc) (h' i j.succ) (v' i.castSucc j) (v' i.succ j)) := by
-        rw [<- Finset.prod_mul_distrib]
-        refine Finset.prod_congr rfl fun i _ => ?_
+        rw [<- 𝒬                      ]
+        refine 𝒤                 rfl fun i _ => ?_
         rw [Cb]
         have hics : i.succ.castSucc = i.castSucc.succ := rfl
         have h0c : (0 : Fin (2 * (m + 1))).castSucc = 0 := Fin.castSucc_zero
@@ -3379,7 +3390,7 @@ lemma ZEven_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega)
             ∏ j : Fin (2 * m),
               W ((x ∘ Fin.succ) i) (Ab (y ∘ Fin.succ) j)
                 (h' i j.castSucc) (h' i j.succ) (v' i.castSucc j) (v' i.succ j) := by
-          refine Finset.prod_congr rfl fun j _ => ?_
+          refine 𝒤                 rfl fun j _ => ?_
           have h1 : (⟨j.1 + 1, by omega⟩ : Fin (2 * (m + 1))).castSucc =
               ⟨j.castSucc.1 + 1, by omega⟩ := rfl
           have h2 : (⟨j.1 + 1, by omega⟩ : Fin (2 * (m + 1))).succ =
@@ -3395,7 +3406,7 @@ lemma ZEven_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega)
     Ba (m + 1) x y =
       ((ω - 1) * x 0 * (ω * x 0 - y 0) * (∏ j : Fin m, (ω * x 0 - y j.succ) ^ 2) * (∏ i : Fin m, (ω * x i.succ - y 0) ^ 2)) * Ba m (x ∘ Fin.succ) (y ∘ Fin.succ) := by
   unfold Ba
-  rw [<- Fintype.sum_prod_type', <- Fintype.sum_prod_type']
+  rw [<- 𝓐                     , <- 𝓐                     ]
   refine Bd
     (fun p => Aj x y p.1 p.2)
     (fun q => Aj (x ∘ Fin.succ) (y ∘ Fin.succ) q.1 q.2)
@@ -3409,8 +3420,8 @@ lemma ZEven_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega)
       intro i j h0
       apply hne
       simp only [Aj, hbdry, ↓reduceIte]
-      exact Finset.prod_eq_zero (Finset.mem_univ i)
-        (Finset.prod_eq_zero (Finset.mem_univ j) h0)
+      exact 𝒪                   (𝒠               i)
+        (𝒪                   (𝒠               j) h0)
     have hcorner : h 0 ⟨2 * m + 1, by omega⟩ = false ∧
         v ⟨1, by omega⟩ (Fin.last (2 * m + 1)) = true := by
       have hw := hW_ne 0 (Fin.last (2 * m + 1))
@@ -3570,7 +3581,7 @@ lemma ZEven_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega)
             ((A5 m false (h', v')).2 (0 : Fin (m + 1)).succ 0) = ω * x 0 - y 0 := by
           rw [Fin.castSucc_zero, Fin.castSucc_zero, C7, Ae, Ae, B7, As]
           have hne : ¬ (1 = 2 * m + 2) := by omega
-          simp [Nat.mod_eq_of_lt (show 1 < 2 * (m + 1) + 1 by omega), hne, W]
+          simp [𝒾                (show 1 < 2 * (m + 1) + 1 by omega), hne, W]
         have hL : W (x 0) (Ab y (Fin.last (2 * m + 1)))
             ((A5 m false (h', v')).1 0 (Fin.last (2 * m + 1)).castSucc)
             ((A5 m false (h', v')).1 0 (Fin.last (2 * m + 1)).succ)
@@ -3600,7 +3611,7 @@ lemma ZEven_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega)
             have hj2 : ¬ (j.1 = 2 * m) := by omega
             simp [hj1, hj2, W]
           simp_rw [hterm]
-          rw [Eh (y ∘ Fin.succ) (fun t => ω * x 0 - t), <- Finset.prod_pow]
+          rw [Eh (y ∘ Fin.succ) (fun t => ω * x 0 - t), <- 𝓚              ]
           rfl
         rw [h0, hL, hM]; ring
       have hrows : (∏ i : Fin m, ∏ j : Fin (2 * (m + 1)),
@@ -3612,8 +3623,8 @@ lemma ZEven_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega)
           (∏ i : Fin m, (ω * x i.succ - y 0) ^ 2) * (∏ i : Fin m, ∏ j : Fin (2 * m),
             W ((x ∘ Fin.succ) i) (Ab (y ∘ Fin.succ) j)
               (h' i j.castSucc) (h' i j.succ) (v' i.castSucc j) (v' i.succ j)) := by
-        rw [<- Finset.prod_mul_distrib]
-        refine Finset.prod_congr rfl fun i _ => ?_
+        rw [<- 𝒬                      ]
+        refine 𝒤                 rfl fun i _ => ?_
         rw [Cb]
         have hics : i.succ.castSucc = i.castSucc.succ := rfl
         have h0c : (0 : Fin (2 * (m + 1))).castSucc = 0 := Fin.castSucc_zero
@@ -3647,7 +3658,7 @@ lemma ZEven_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega)
             ∏ j : Fin (2 * m),
               W ((x ∘ Fin.succ) i) (Ab (y ∘ Fin.succ) j)
                 (h' i j.castSucc) (h' i j.succ) (v' i.castSucc j) (v' i.succ j) := by
-          refine Finset.prod_congr rfl fun j _ => ?_
+          refine 𝒤                 rfl fun j _ => ?_
           have h1 : (⟨j.1 + 1, by omega⟩ : Fin (2 * (m + 1))).castSucc =
               ⟨j.castSucc.1 + 1, by omega⟩ := rfl
           have h2 : (⟨j.1 + 1, by omega⟩ : Fin (2 * (m + 1))).succ =
@@ -3676,89 +3687,89 @@ lemma Cw {n : ℕ} (b : Fin (n + 1) -> Bool)
       . exact absurd hval hstep
   have := hall n (le_refl n)
   rw [show (⟨n, by omega⟩ : Fin (n + 1)) = Fin.last n from rfl, hL] at this
-  exact Bool.noConfusion this
+  exact 𝕧                this
 lemma Fs {m : ℕ} (x y : Fin (m + 1) -> QOmega) (hx0 : x 0 = 0) :
     Ba (m + 1) x y = 0 := by
   unfold Ba
-  refine Finset.sum_eq_zero fun h _ => Finset.sum_eq_zero fun v _ => ?_
+  refine 𝒡                  fun h _ => 𝒡                  fun v _ => ?_
   unfold Aj
   split_ifs with hB
   . obtain ⟨j0, hjw, hje⟩ := Cw (h 0) (hB.1 0).1 (hB.1 0).2
-    refine Finset.prod_eq_zero (Finset.mem_univ (0 : Fin (m + 1))) ?_
-    refine Finset.prod_eq_zero (Finset.mem_univ j0) ?_
+    refine 𝒪                   (𝒠               (0 : Fin (m + 1))) ?_
+    refine 𝒪                   (𝒠               j0) ?_
     rw [Fin.castSucc_zero, hx0, hjw, hje, hB.2.1 j0]
     cases v (0 : Fin (m + 1)).succ j0 <;> simp [W]
   . rfl
 lemma Ef (m : ℕ) (x y : Fin (m + 1) -> QOmega) :
     ∃ p : Polynomial QOmega, p.natDegree <= 2 * (m + 1) ∧
-      ∀ t : QOmega, Ba (m + 1) (Function.update x 0 t) y = p.eval t := by
+      ∀ t : QOmega, Ba (m + 1) (𝒢               x 0 t) y = p.eval t := by
   let termPoly (h : Fin (m + 1) -> Fin (2 * (m + 1) + 1) -> Bool)
       (v : Fin (m + 2) -> Fin (2 * (m + 1)) -> Bool) : Polynomial QOmega :=
     if Bf h v then
       (∏ j : Fin (2 * (m + 1)),
-        Dg (Ab y j) (h 0 j.castSucc) (h 0 j.succ) (v 0 j) (v (0 : Fin (m + 1)).succ j)) * Polynomial.C (∏ i : Fin m, ∏ j : Fin (2 * (m + 1)),
+        Dg (Ab y j) (h 0 j.castSucc) (h 0 j.succ) (v 0 j) (v (0 : Fin (m + 1)).succ j)) * 𝒥            (∏ i : Fin m, ∏ j : Fin (2 * (m + 1)),
         W (x i.succ) (Ab y j) (h i.succ j.castSucc) (h i.succ j.succ)
           (v i.succ.castSucc j) (v i.succ.succ j))
     else 0
   refine ⟨∑ h, ∑ v, termPoly h v, ?_, ?_⟩
-  . refine Polynomial.natDegree_sum_le_of_forall_le _ _ fun h _ =>
-      Polynomial.natDegree_sum_le_of_forall_le _ _ fun v _ => ?_
+  . refine 𝒼                                        _ _ fun h _ =>
+      𝒼                                        _ _ fun v _ => ?_
     dsimp only [termPoly]
     split_ifs
-    . refine le_trans Polynomial.natDegree_mul_le ?_
-      rw [Polynomial.natDegree_C, add_zero]
-      refine le_trans (Polynomial.natDegree_prod_le _ _) ?_
+    . refine le_trans 𝒿                           ?_
+      rw [𝓅                     , add_zero]
+      refine le_trans (𝔓                            _ _) ?_
       have hle : (∑ j : Fin (2 * (m + 1)),
           (Dg (Ab y j) (h 0 j.castSucc) (h 0 j.succ) (v 0 j)
             (v (0 : Fin (m + 1)).succ j)).natDegree) ≤
           ∑ _j : Fin (2 * (m + 1)), 1 :=
-        Finset.sum_le_sum fun j _ => Dd _ _ _ _ _
+        𝔮                 fun j _ => Dd _ _ _ _ _
       simpa using hle
     . simp
   . intro t
     unfold Ba
-    simp only [Polynomial.eval_finsetSum]
-    refine Finset.sum_congr rfl fun h _ => Finset.sum_congr rfl fun v _ => ?_
+    simp only [𝓩                        ]
+    refine 𝒝                rfl fun h _ => 𝒝                rfl fun v _ => ?_
     dsimp only [Aj, termPoly]
     split_ifs
-    . rw [Fin.prod_univ_succ, Polynomial.eval_mul, Polynomial.eval_prod, Polynomial.eval_C]
+    . rw [Fin.prod_univ_succ, 𝒱                  , 𝓋                   , 𝒴                ]
       refine congrArg₂ (· * ·) ?_ ?_
-      . refine Finset.prod_congr rfl fun j _ => ?_
-        rw [Fin.castSucc_zero, Function.update_self, E1]
-      . refine Finset.prod_congr rfl fun i _ => Finset.prod_congr rfl fun j _ => ?_
-        rw [Function.update_of_ne (Fin.succ_ne_zero i)]
+      . refine 𝒤                 rfl fun j _ => ?_
+        rw [Fin.castSucc_zero, 𝒲                   , E1]
+      . refine 𝒤                 rfl fun i _ => 𝒤                 rfl fun j _ => ?_
+        rw [𝒦                     (Fin.succ_ne_zero i)]
     . simp
 lemma Em (m : ℕ) (x y : Fin m -> QOmega) (k : Fin m) :
     ∃ p : Polynomial QOmega, ∀ t : QOmega,
-      Ba m x (Function.update y k t) = p.eval t := by
+      Ba m x (𝒢               y k t) = p.eval t := by
   let colPoly (i : Fin m) (j : Fin (2 * m)) (w e n s : Bool) : Polynomial QOmega :=
     if hjm : j.1 < m then
       if (⟨j.1, hjm⟩ : Fin m) = k then Df (x i) w e n s
-      else Polynomial.C (W (x i) (y ⟨j.1, hjm⟩) w e n s)
+      else 𝒥            (W (x i) (y ⟨j.1, hjm⟩) w e n s)
     else
       if (⟨2 * m - 1 - j.1, by omega⟩ : Fin m) = k then Df (x i) w e n s
-      else Polynomial.C (W (x i) (y ⟨2 * m - 1 - j.1, by omega⟩) w e n s)
+      else 𝒥            (W (x i) (y ⟨2 * m - 1 - j.1, by omega⟩) w e n s)
   refine ⟨∑ h, ∑ v, if Bf h v then
       ∏ i : Fin m, ∏ j : Fin (2 * m),
         colPoly i j (h i j.castSucc) (h i j.succ) (v i.castSucc j) (v i.succ j)
     else 0, fun t => ?_⟩
   unfold Ba
-  simp only [Polynomial.eval_finset_sum]
-  refine Finset.sum_congr rfl fun h _ => Finset.sum_congr rfl fun v _ => ?_
+  simp only [𝕉                         ]
+  refine 𝒝                rfl fun h _ => 𝒝                rfl fun v _ => ?_
   dsimp only [Aj]
   split_ifs
-  . simp only [Polynomial.eval_prod]
-    refine Finset.prod_congr rfl fun i _ => Finset.prod_congr rfl fun j _ => ?_
+  . simp only [𝓋                   ]
+    refine 𝒤                 rfl fun i _ => 𝒤                 rfl fun j _ => ?_
     dsimp only [colPoly, Ab]
     by_cases hjm : j.1 < m
     . rw [dif_pos hjm, dif_pos hjm]
       by_cases hjk : (⟨j.1, hjm⟩ : Fin m) = k
-      . rw [if_pos hjk, hjk, Function.update_self, Cl]
-      . rw [if_neg hjk, Function.update_of_ne hjk, Polynomial.eval_C]
+      . rw [if_pos hjk, hjk, 𝒲                   , Cl]
+      . rw [if_neg hjk, 𝒦                     hjk, 𝒴                ]
     . rw [dif_neg hjm, dif_neg hjm]
       by_cases hjk : (⟨2 * m - 1 - j.1, by omega⟩ : Fin m) = k
-      . rw [if_pos hjk, hjk, Function.update_self, Cl]
-      . rw [if_neg hjk, Function.update_of_ne hjk, Polynomial.eval_C]
+      . rw [if_pos hjk, hjk, 𝒲                   , Cl]
+      . rw [if_neg hjk, 𝒦                     hjk, 𝒴                ]
   . simp
 def Aa {m : ℕ} (x y : Fin m -> QOmega) : Fin (2 * m) -> QOmega :=
   fun k => if h : k.1 < m then x ⟨k.1, h⟩ else y ⟨k.1 - m, by omega⟩
@@ -3796,7 +3807,7 @@ lemma Fe {m : ℕ} (x y : Fin m -> QOmega) (σ : Equiv.Perm (Fin m)) :
   by_cases h : k.1 < m
   . simp [Aa, τ, h]
   . have hnot : ¬ ((σ ⟨k.1 - m, by omega⟩).1 + m < m) := by omega
-    simp only [Aa, Function.comp_apply, τ, Equiv.coe_fn_mk, dif_neg h, dif_neg hnot]
+    simp only [Aa, 𝒵                  , τ, Equiv.coe_fn_mk, dif_neg h, dif_neg hnot]
     congr 1; ext; dsimp; omega
 lemma Db {m : ℕ} (x y : Fin m -> QOmega) (σ : Equiv.Perm (Fin m)) :
     Bc m x (y ∘ σ) = Bc m x y := by
@@ -3823,7 +3834,7 @@ lemma Da {m : ℕ} (x y : Fin (m + 1) -> QOmega) :
       by_cases h0 : k.1 = 0
       . simp [h0]
       . by_cases h1 : k.1 = 1
-        . simp [h1, Nat.mod_eq_of_lt (show 1 < 2 * (m + 1) by omega)]
+        . simp [h1, 𝒾                (show 1 < 2 * (m + 1) by omega)]
         . by_cases h2 : k.1 < m + 2
           . simp only [h0, h1, h2, ↓reduceIte]
             split_ifs <;> dsimp only at * <;> omega
@@ -3838,13 +3849,13 @@ lemma Da {m : ℕ} (x y : Fin (m + 1) -> QOmega) :
         . simp only [h0, h1, ↓reduceIte, ↓reduceDIte]
           split_ifs <;> dsimp only at * <;> omega
         . by_cases h2 : k.1 = m + 1
-          . simp [h2, Nat.mod_eq_of_lt (show 1 < 2 * (m + 1) by omega)]
+          . simp [h2, 𝒾                (show 1 < 2 * (m + 1) by omega)]
           . simp only [h0, h1, h2, ↓reduceIte, ↓reduceDIte]
             split_ifs <;> dsimp only at * <;> omega
   }
   refine ⟨τ, ?_⟩
   funext k
-  dsimp only [Ax, Aa, Function.comp_apply, τ, Equiv.coe_fn_mk]
+  dsimp only [Ax, Aa, 𝒵                  , τ, Equiv.coe_fn_mk]
   by_cases h0 : k.1 = 0
   . simp [h0]
   . by_cases h1 : k.1 = 1
@@ -3864,24 +3875,24 @@ lemma Da {m : ℕ} (x y : Fin (m + 1) -> QOmega) :
 lemma Eg {m : ℕ} (x y : Fin m -> QOmega) (f : QOmega -> QOmega) :
     (∏ k : Fin (2 * m), f (Aa x y k)) =
       (∏ i : Fin m, f (x i)) * (∏ j : Fin m, f (y j)) := by
-  have hsplit := (Finset.prod_filter_mul_prod_filter_not Finset.univ
+  have hsplit := (𝓒                                      𝒜          
     (fun k : Fin (2 * m) => k.1 < m) (fun k => f (Aa x y k))).symm
   rw [hsplit]
   congr 1
-  . refine Finset.prod_bij (fun k hk => ⟨k.1, (Finset.mem_filter.mp hk).2⟩) ?_ ?_ ?_ ?_
-    . intro _ _; exact Finset.mem_univ _
+  . refine 𝓔               (fun k hk => ⟨k.1, (𝒞.mp                 hk).2⟩) ?_ ?_ ?_ ?_
+    . intro _ _; exact 𝒠               _
     . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
     . intro i _; exact ⟨⟨i.1, by omega⟩, by simp [i.2], by ext; rfl⟩
-    . intro k hk; unfold Aa; rw [dif_pos (Finset.mem_filter.mp hk).2]
-  . refine Finset.prod_bij (fun k hk => ⟨k.1 - m, by omega⟩) ?_ ?_ ?_ ?_
-    . intro _ _; exact Finset.mem_univ _
+    . intro k hk; unfold Aa; rw [dif_pos (𝒞.mp                 hk).2]
+  . refine 𝓔               (fun k hk => ⟨k.1 - m, by omega⟩) ?_ ?_ ?_ ?_
+    . intro _ _; exact 𝒠               _
     . intro a ha b hb hab
-      have h1 := (Finset.mem_filter.mp ha).2
-      have h2 := (Finset.mem_filter.mp hb).2
+      have h1 := (𝒞.mp                 ha).2
+      have h2 := (𝒞.mp                 hb).2
       have hv := congrArg Fin.val hab; dsimp at hv
       exact Fin.ext (by omega)
     . intro j _; exact ⟨⟨j.1 + m, by omega⟩, by simp, by ext; dsimp; omega⟩
-    . intro k hk; unfold Aa; rw [dif_neg (Finset.mem_filter.mp hk).2]
+    . intro k hk; unfold Aa; rw [dif_neg (𝒞.mp                 hk).2]
 lemma evenRHS_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega)
     (hx0 : x 0 = ω ^ 2 * y 0) :
     Bc (m + 1) x y =
@@ -3892,25 +3903,25 @@ lemma evenRHS_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega)
     rw [<- Af _ _ τ, <- hτ, hx0]
     have hred := Av (N := 2 * m) (r := 1) (a := 2)
       (Or.inl rfl) (Or.inr rfl) (y 0) (Aa (x ∘ Fin.succ) (y ∘ Fin.succ))
-    simpa [Nat.mul_succ, show 2 * 2 = 4 from rfl, ω_pow_four] using hred
+    simpa [𝓬           , show 2 * 2 = 4 from rfl, ω_pow_four] using hred
   have hs2 : A6 (A4 (2 * (m + 1)) 2) (Aa x y) =
       (-ω * y 0) * (∏ k : Fin (2 * m), (Aa (x ∘ Fin.succ) (y ∘ Fin.succ) k - ω * y 0)) * A6 (A4 (2 * m) 2) (Aa (x ∘ Fin.succ) (y ∘ Fin.succ)) := by
     rw [<- Af _ _ τ, <- hτ, hx0]
     have hred := Av (N := 2 * m) (r := 2) (a := 2)
       (Or.inr rfl) (Or.inr rfl) (y 0) (Aa (x ∘ Fin.succ) (y ∘ Fin.succ))
-    simpa [Nat.mul_succ, show 2 * 2 = 4 from rfl, ω_pow_four] using hred
+    simpa [𝓬           , show 2 * 2 = 4 from rfl, ω_pow_four] using hred
   unfold Bc
   rw [hs1, hs2, Fin.prod_univ_succ]
   have hprod_sq : (∏ k : Fin (2 * m), (Aa (x ∘ Fin.succ) (y ∘ Fin.succ) k - ω * y 0)) * (∏ k : Fin (2 * m), (Aa (x ∘ Fin.succ) (y ∘ Fin.succ) k - ω * y 0)) =
       (∏ i : Fin m, (ω * y 0 - x i.succ) ^ 2) * (∏ j : Fin m, (y j.succ - ω * y 0) ^ 2) := by
-    rw [<- sq, <- Finset.prod_pow, Eg (x ∘ Fin.succ) (y ∘ Fin.succ) (fun t => (t - ω * y 0) ^ 2)]
+    rw [<- sq, <- 𝓚              , Eg (x ∘ Fin.succ) (y ∘ Fin.succ) (fun t => (t - ω * y 0) ^ 2)]
     congr 1
-    refine Finset.prod_congr rfl fun i _ => ?_; dsimp; ring
+    refine 𝒤                 rfl fun i _ => ?_; dsimp; ring
   have hy_prod : (∏ j : Fin m, (ω * y j.succ - x 0) ^ 2) =
       ω ^ (2 * m) * ∏ j : Fin m, (y j.succ - ω * y 0) ^ 2 := by
     have hterm : ∀ j : Fin m, (ω * y j.succ - x 0) ^ 2 = ω ^ 2 * (y j.succ - ω * y 0) ^ 2 := by
       intro j; rw [hx0]; ring
-    simp_rw [hterm, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, <- pow_mul]
+    simp_rw [hterm, 𝒬                      , 𝓜                , 𝓥               , 𝓡               , <- pow_mul]
   have hscalar : (-ω) ^ ((m + 1) ^ 2) * (3 : QOmega) ^ (m + 1) * x 0 * (-ω * y 0) =
       ((ω - 1) * x 0 * (ω * y 0 - x 0) * ω ^ (2 * m)) * ((-ω) ^ (m ^ 2) * (3 : QOmega) ^ m) := by
     have hodd : (-ω) ^ (2 * m + 1) = -(ω ^ (2 * m) * ω) := by
@@ -3931,7 +3942,7 @@ lemma evenRHS_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega)
     _ = ((ω - 1) * x 0 * (ω * y 0 - x 0) * ω ^ (2 * m)) *
         ((-ω) ^ (m ^ 2) * 3 ^ m) * ((∏ i : Fin m, (ω * y 0 - x i.succ) ^ 2) * ∏ j : Fin m, (y j.succ - ω * y 0) ^ 2) * ((∏ i : Fin m, x i.succ) * A6 (A4 (2 * m) 1) (Aa (x ∘ Fin.succ) (y ∘ Fin.succ)) * A6 (A4 (2 * m) 2) (Aa (x ∘ Fin.succ) (y ∘ Fin.succ))) := by
         rw [hscalar, hprod_sq]
-    _ = _ := by dsimp [Function.comp_apply]; ring
+    _ = _ := by dsimp [𝒵                  ]; ring
 lemma evenRHS_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega)
     (hx0 : x 0 = ω * y 0) :
     Bc (m + 1) x y =
@@ -3942,26 +3953,26 @@ lemma evenRHS_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega)
     rw [<- Af _ _ τ, <- hτ, hx0]
     have hred := Av (N := 2 * m) (r := 1) (a := 1)
       (Or.inl rfl) (Or.inl rfl) (y 0) (Aa (x ∘ Fin.succ) (y ∘ Fin.succ))
-    simpa [Nat.mul_succ, pow_one] using hred
+    simpa [𝓬           , pow_one] using hred
   have hs2 : A6 (A4 (2 * (m + 1)) 2) (Aa x y) =
       (-(ω ^ 2) * y 0) * (∏ k : Fin (2 * m), (Aa (x ∘ Fin.succ) (y ∘ Fin.succ) k - ω ^ 2 * y 0)) * A6 (A4 (2 * m) 2) (Aa (x ∘ Fin.succ) (y ∘ Fin.succ)) := by
     rw [<- Af _ _ τ, <- hτ, hx0]
     have hred := Av (N := 2 * m) (r := 2) (a := 1)
       (Or.inr rfl) (Or.inl rfl) (y 0) (Aa (x ∘ Fin.succ) (y ∘ Fin.succ))
-    simpa [Nat.mul_succ, pow_one] using hred
+    simpa [𝓬           , pow_one] using hred
   unfold Bc
   rw [hs1, hs2, Fin.prod_univ_succ]
   have hprod_sq : (∏ k : Fin (2 * m), (Aa (x ∘ Fin.succ) (y ∘ Fin.succ) k - ω ^ 2 * y 0)) * (∏ k : Fin (2 * m), (Aa (x ∘ Fin.succ) (y ∘ Fin.succ) k - ω ^ 2 * y 0)) =
       (∏ i : Fin m, (x i.succ - ω ^ 2 * y 0) ^ 2) * (∏ j : Fin m, (ω * x 0 - y j.succ) ^ 2) := by
-    rw [<- sq, <- Finset.prod_pow, Eg (x ∘ Fin.succ) (y ∘ Fin.succ) (fun t => (t - ω ^ 2 * y 0) ^ 2)]
+    rw [<- sq, <- 𝓚              , Eg (x ∘ Fin.succ) (y ∘ Fin.succ) (fun t => (t - ω ^ 2 * y 0) ^ 2)]
     congr 1
-    refine Finset.prod_congr rfl fun j _ => ?_; dsimp; rw [hx0]; ring
+    refine 𝒤                 rfl fun j _ => ?_; dsimp; rw [hx0]; ring
   have hx_prod : (∏ i : Fin m, (ω * x i.succ - y 0) ^ 2) =
       ω ^ (2 * m) * ∏ i : Fin m, (x i.succ - ω ^ 2 * y 0) ^ 2 := by
     have hterm : ∀ i : Fin m, (ω * x i.succ - y 0) ^ 2 = ω ^ 2 * (x i.succ - ω ^ 2 * y 0) ^ 2 := by
       intro i
       ring_nf; simp only [ω_sq, ω_pow_four, ω_pow_six]; ring
-    simp_rw [hterm, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, <- pow_mul]
+    simp_rw [hterm, 𝒬                      , 𝓜                , 𝓥               , 𝓡               , <- pow_mul]
   have hscalar : (-ω) ^ ((m + 1) ^ 2) * (3 : QOmega) ^ (m + 1) * x 0 * (-(ω ^ 2) * y 0) =
       ((ω - 1) * x 0 * (ω * x 0 - y 0) * ω ^ (2 * m)) * ((-ω) ^ (m ^ 2) * (3 : QOmega) ^ m) := by
     have hodd : (-ω) ^ (2 * m + 1) = -(ω ^ (2 * m) * ω) := by
@@ -3986,21 +3997,21 @@ lemma evenRHS_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega)
     _ = ((ω - 1) * x 0 * (ω * x 0 - y 0) * ω ^ (2 * m)) *
         ((-ω) ^ (m ^ 2) * 3 ^ m) * ((∏ i : Fin m, (x i.succ - ω ^ 2 * y 0) ^ 2) * ∏ j : Fin m, (ω * x 0 - y j.succ) ^ 2) * ((∏ i : Fin m, x i.succ) * A6 (A4 (2 * m) 1) (Aa (x ∘ Fin.succ) (y ∘ Fin.succ)) * A6 (A4 (2 * m) 2) (Aa (x ∘ Fin.succ) (y ∘ Fin.succ))) := by
         rw [hscalar, hprod_sq]
-    _ = _ := by dsimp [Function.comp_apply]; ring
+    _ = _ := by dsimp [𝒵                  ]; ring
 lemma E3 (m : ℕ) (x y : Fin (m + 1) -> QOmega) :
     ∃ p : Polynomial QOmega, p.natDegree <= 2 * (m + 1) ∧
-      ∀ t : QOmega, Bc (m + 1) (Function.update x 0 t) y = p.eval t := by
+      ∀ t : QOmega, Bc (m + 1) (𝒢               x 0 t) y = p.eval t := by
   have hjoin : ∀ t : QOmega,
-      Aa (Function.update x 0 t) y = Function.update (Aa x y) ⟨0, by omega⟩ t := by
+      Aa (𝒢               x 0 t) y = 𝒢               (Aa x y) ⟨0, by omega⟩ t := by
     intro t; funext k; unfold Aa
     by_cases h0 : k.1 = 0
     . have hk : k = ⟨0, Nat.zero_lt_succ _⟩ := Fin.ext h0; rw [hk]; simp
     . have hne : k ≠ ⟨0, by omega⟩ := fun h => h0 (congrArg Fin.val h)
-      rw [Function.update_of_ne hne]
+      rw [𝒦                     hne]
       by_cases hk : k.1 < m + 1
       . rw [dif_pos hk, dif_pos hk]
         have hne' : (⟨k.1, hk⟩ : Fin (m + 1)) ≠ 0 := fun h => h0 (congrArg Fin.val h)
-        rw [Function.update_of_ne hne']
+        rw [𝒦                     hne']
       . rw [dif_neg hk, dif_neg hk]
   have h1 : ∀ j : Fin (2 * (m + 1)), A4 (2 * (m + 1)) 1 j <= 3 * m + 1 := fun j => by
     unfold A4; split_ifs <;> omega
@@ -4011,48 +4022,48 @@ lemma E3 (m : ℕ) (x y : Fin (m + 1) -> QOmega) :
   obtain ⟨q2, hq2_deg, hq2_ev⟩ :=
     Bn (A4 (2 * (m + 1)) 2) (3 * m + 2) h2 (Aa x y) ⟨0, by omega⟩
   let c : QOmega := (-ω) ^ ((m + 1) ^ 2) * (3 : QOmega) ^ (m + 1) * ∏ i : Fin m, x i.succ
-  refine ⟨Polynomial.C c * Polynomial.X * q1 * q2, ?_, ?_⟩
-  . refine le_trans Polynomial.natDegree_mul_le ?_
-    refine le_trans (Nat.add_le_add_right Polynomial.natDegree_mul_le _) ?_
-    refine le_trans (Nat.add_le_add_right (Nat.add_le_add_right (C1 c) _) _) ?_
+  refine ⟨𝒥            c * 𝒨            * q1 * q2, ?_, ?_⟩
+  . refine le_trans 𝒿                           ?_
+    refine le_trans (𝓠                    𝒿                           _) ?_
+    refine le_trans (𝓠                    (𝓠                    (C1 c) _) _) ?_
     omega
   . intro t
     unfold Bc
     rw [hjoin t, hq1_ev t, hq2_ev t, Fin.prod_univ_succ]
-    simp only [Function.update_self, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X, c]
-    have htail : (∏ i : Fin m, Function.update x 0 t i.succ) = ∏ i : Fin m, x i.succ := by
-      refine Finset.prod_congr rfl fun i _ => Function.update_of_ne (Fin.succ_ne_zero i) _ _
+    simp only [𝒲                   , 𝒱                  , 𝒴                , 𝓘                , c]
+    have htail : (∏ i : Fin m, 𝒢               x 0 t i.succ) = ∏ i : Fin m, x i.succ := by
+      refine 𝒤                 rfl fun i _ => 𝒦                     (Fin.succ_ne_zero i) _ _
     rw [htail]; ring
 lemma E6 (m : ℕ) (x y : Fin m -> QOmega) (k : Fin m) :
     ∃ p : Polynomial QOmega, ∀ t : QOmega,
-      Bc m x (Function.update y k t) = p.eval t := by
+      Bc m x (𝒢               y k t) = p.eval t := by
   have hjoin : ∀ t : QOmega,
-      Aa x (Function.update y k t) =
-        Function.update (Aa x y) ⟨k.1 + m, by omega⟩ t := by
+      Aa x (𝒢               y k t) =
+        𝒢               (Aa x y) ⟨k.1 + m, by omega⟩ t := by
     intro t; funext j; unfold Aa
     by_cases hjm : j.1 < m
     . have hne : j ≠ ⟨k.1 + m, by omega⟩ := fun h => by
         have := congrArg Fin.val h; dsimp at this; omega
-      rw [dif_pos hjm, Function.update_of_ne hne, dif_pos hjm]
+      rw [dif_pos hjm, 𝒦                     hne, dif_pos hjm]
     . by_cases hjk : j.1 = k.1 + m
       . have hj : j = ⟨k.1 + m, by omega⟩ := Fin.ext hjk
         rw [hj]; simp
       . have hne : j ≠ ⟨k.1 + m, by omega⟩ := fun h => hjk (congrArg Fin.val h)
         have hne' : (⟨j.1 - m, by omega⟩ : Fin m) ≠ k := fun h => by
           have := congrArg Fin.val h; dsimp at this; omega
-        rw [dif_neg hjm, Function.update_of_ne hne, dif_neg hjm, Function.update_of_ne hne']
+        rw [dif_neg hjm, 𝒦                     hne, dif_neg hjm, 𝒦                     hne']
   obtain ⟨q1, hq1⟩ := An (B5 (A4 (2 * m) 1))
     (Aa x y) ⟨k.1 + m, by omega⟩
   obtain ⟨q2, hq2⟩ := An (B5 (A4 (2 * m) 2))
     (Aa x y) ⟨k.1 + m, by omega⟩
-  refine ⟨Polynomial.C ((-ω) ^ (m ^ 2) * (3 : QOmega) ^ m * ∏ i : Fin m, x i) * q1 * q2, fun t => ?_⟩
+  refine ⟨𝒥            ((-ω) ^ (m ^ 2) * (3 : QOmega) ^ m * ∏ i : Fin m, x i) * q1 * q2, fun t => ?_⟩
   unfold Bc A6
   rw [hjoin t, hq1 t, hq2 t]
-  simp only [Polynomial.eval_mul, Polynomial.eval_C]
-lemma card_rootSet_ω {n : ℕ} (f : Fin n -> ℕ) (hf : Function.Injective f) :
+  simp only [𝒱                  , 𝒴                ]
+lemma card_rootSet_ω {n : ℕ} (f : Fin n -> ℕ) (hf : 𝓆                  f) :
     let y : Fin n -> QOmega := fun j => ((f j + 1 : ℕ) : QOmega)
-    let S1 : Finset QOmega := Finset.univ.image (fun j => ω * y j)
-    let S2 : Finset QOmega := Finset.univ.image (fun j => ω ^ 2 * y j)
+    let S1 : Finset QOmega := 𝒜.image           (fun j => ω * y j)
+    let S2 : Finset QOmega := 𝒜.image           (fun j => ω ^ 2 * y j)
     (insert (0 : QOmega) (S1 ∪ S2)).card = 2 * n + 1 := by
   intro y S1 S2
   have hre_y : ∀ j, (y j).re = ((f j + 1 : ℕ) : ℚ) /\ (y j).im = 0 := fun j => by
@@ -4063,44 +4074,44 @@ lemma card_rootSet_ω {n : ℕ} (f : Fin n -> ℕ) (hf : Function.Injective f) :
       (ω ^ 2 * y j).im = -((f j + 1 : ℕ) : ℚ) := fun j => by
     simp [ω, pow_two, y]
   have h01 : (0 : QOmega) ∉ S1 := by
-    intro h0; rcases Finset.mem_image.mp h0 with ⟨j, _, hj⟩
+    intro h0; rcases 𝒹.mp                h0 with ⟨j, _, hj⟩
     have him := congrArg QOmega.im hj
     rw [(hre1 j).2] at him; simp only [QOmega.zero_im] at him
     have : ((f j + 1 : ℕ) : ℚ) > 0 := by positivity
     linarith
   have h02 : (0 : QOmega) ∉ S2 := by
-    intro h0; rcases Finset.mem_image.mp h0 with ⟨j, _, hj⟩
+    intro h0; rcases 𝒹.mp                h0 with ⟨j, _, hj⟩
     have hre := congrArg QOmega.re hj
     rw [(hre2 j).1] at hre; simp only [QOmega.zero_re] at hre
     have : ((f j + 1 : ℕ) : ℚ) > 0 := by positivity
     linarith
   have hdisj : Disjoint S1 S2 := by
-    rw [Finset.disjoint_left]
+    rw [𝓹                   ]
     intro z h1 h2
-    rcases Finset.mem_image.mp h1 with ⟨j1, _, rfl⟩
-    rcases Finset.mem_image.mp h2 with ⟨j2, _, hj⟩
+    rcases 𝒹.mp                h1 with ⟨j1, _, rfl⟩
+    rcases 𝒹.mp                h2 with ⟨j2, _, hj⟩
     have hre := congrArg QOmega.re hj
     rw [(hre1 j1).1, (hre2 j2).1] at hre
     have : ((f j2 + 1 : ℕ) : ℚ) > 0 := by positivity
     linarith
   have hc1 : S1.card = n := by
-    rw [Finset.card_image_of_injective]
+    rw [𝓵                             ]
     . simp
     . intro a b hab
       have him := congrArg QOmega.im hab
       rw [(hre1 a).2, (hre1 b).2] at him
-      have hnat : f a + 1 = f b + 1 := Nat.cast_injective him
+      have hnat : f a + 1 = f b + 1 := 𝓇                  him
       exact hf (by omega)
   have hc2 : S2.card = n := by
-    rw [Finset.card_image_of_injective]
+    rw [𝓵                             ]
     . simp
     . intro a b hab
       have hre := congrArg QOmega.re hab
       rw [(hre2 a).1, (hre2 b).1] at hre
-      have hnat : f a + 1 = f b + 1 := Nat.cast_injective (neg_inj.mp hre)
+      have hnat : f a + 1 = f b + 1 := 𝓇                  (neg_inj.mp hre)
       exact hf (by omega)
-  rw [Finset.card_insert_of_notMem (by simp [h01, h02]),
-      Finset.card_union_of_disjoint hdisj, hc1, hc2]
+  rw [𝕦                            (by simp [h01, h02]),
+      𝕤                             hdisj, hc1, hc2]
   omega
 theorem Fl (m : ℕ) :
     ∀ x y : Fin m -> QOmega, Ba m x y = Bc m x y := by
@@ -4109,16 +4120,16 @@ theorem Fl (m : ℕ) :
     intro x y
     unfold Ba Bc
     have h1 : (∑ h : Fin 0 -> Fin 1 -> Bool, ∑ v : Fin 1 -> Fin 0 -> Bool, Aj x y h v) = 1 := by
-      rw [Fintype.sum_unique, Fintype.sum_unique]
+      rw [𝓦                 , 𝓦                 ]
       unfold Aj
       split_ifs with h
       . simp
       . exact absurd ⟨fun i => Fin.elim0 i, fun j => Fin.elim0 j, fun j => Fin.elim0 j⟩ h
     have hs : ∀ r, A6 (A4 0 r) (Aa x y) = 1 := fun r => by
-      have hv : (Matrix.vandermonde (Aa x y)).det = 1 := by
-        simp [Matrix.det_isEmpty]
+      have hv : (𝒺                  (Aa x y)).det = 1 := by
+        simp [𝔫                 ]
       have hdet : (B4 (A4 0 r) (Aa x y)).det = 1 := by
-        simp [Matrix.det_isEmpty]
+        simp [𝔫                 ]
       have hmul := B3 (A4 0 r) (Aa x y)
       rw [hv, hdet, one_mul] at hmul
       exact hmul
@@ -4139,51 +4150,51 @@ theorem Fl (m : ℕ) :
       obtain ⟨pR, hpR_deg, hpR_ev⟩ := E3 m x y0
       let p : Polynomial QOmega := pL - pR
       have hp_ev : ∀ t : QOmega,
-          Ba (m + 1) (Function.update x 0 t) y0 - Bc (m + 1) (Function.update x 0 t) y0 = p.eval t := fun t => by
+          Ba (m + 1) (𝒢               x 0 t) y0 - Bc (m + 1) (𝒢               x 0 t) y0 = p.eval t := fun t => by
         simp [p, hpL_ev t, hpR_ev t]
       have hp_deg : p.natDegree <= 2 * (m + 1) :=
-        le_trans (Polynomial.natDegree_sub_le _ _) (max_le hpL_deg hpR_deg)
-      let S1 : Finset QOmega := Finset.univ.image (fun j => ω * y0 j)
-      let S2 : Finset QOmega := Finset.univ.image (fun j => ω ^ 2 * y0 j)
+        le_trans (𝓧                           _ _) (max_le hpL_deg hpR_deg)
+      let S1 : Finset QOmega := 𝒜.image           (fun j => ω * y0 j)
+      let S2 : Finset QOmega := 𝒜.image           (fun j => ω ^ 2 * y0 j)
       let S : Finset QOmega := insert (0 : QOmega) (S1 ∪ S2)
       have hcard : S.card = 2 * (m + 1) + 1 := card_rootSet_ω f hf
       have hp0 : p = 0 := by
         apply D8 p S (by omega)
         intro r hr
         rw [<- hp_ev r]
-        rcases Finset.mem_insert.mp hr with rfl | h12
-        . rw [Fs _ _ (Function.update_self 0 0 x)]
+        rcases 𝒻.mp                 hr with rfl | h12
+        . rw [Fs _ _ (𝒲                    0 0 x)]
           unfold Bc
-          rw [Fin.prod_univ_succ, Function.update_self]; ring
-        . rcases Finset.mem_union.mp h12 with h1 | h2
-          . rcases Finset.mem_image.mp h1 with ⟨j, _, rfl⟩
+          rw [Fin.prod_univ_succ, 𝒲                   ]; ring
+        . rcases 𝓌.mp                h12 with h1 | h2
+          . rcases 𝒹.mp                h1 with ⟨j, _, rfl⟩
             let σ := Equiv.swap (0 : Fin (m + 1)) j
             let y1 : Fin (m + 1) -> QOmega := y0 ∘ σ
-            have hswL : Ba (m + 1) (Function.update x 0 (ω * y0 j)) y0 =
-                Ba (m + 1) (Function.update x 0 (ω * y0 j)) y1 :=
-              (Do (Function.update x 0 (ω * y0 j)) f j).symm
-            have hswR : Bc (m + 1) (Function.update x 0 (ω * y0 j)) y0 =
-                Bc (m + 1) (Function.update x 0 (ω * y0 j)) y1 :=
+            have hswL : Ba (m + 1) (𝒢               x 0 (ω * y0 j)) y0 =
+                Ba (m + 1) (𝒢               x 0 (ω * y0 j)) y1 :=
+              (Do (𝒢               x 0 (ω * y0 j)) f j).symm
+            have hswR : Bc (m + 1) (𝒢               x 0 (ω * y0 j)) y0 =
+                Bc (m + 1) (𝒢               x 0 (ω * y0 j)) y1 :=
               (Db _ y0 σ).symm
             have hy10 : y1 0 = y0 j := by simp [y1, σ]
-            have hx0 : Function.update x 0 (ω * y0 j) 0 = ω * y1 0 := by simp [hy10]
+            have hx0 : 𝒢               x 0 (ω * y0 j) 0 = ω * y1 0 := by simp [hy10]
             rw [hswL, hswR, ZEven_freeze_ω _ y1 hx0, evenRHS_freeze_ω _ y1 hx0, ih]
             ring
-          . rcases Finset.mem_image.mp h2 with ⟨j, _, rfl⟩
+          . rcases 𝒹.mp                h2 with ⟨j, _, rfl⟩
             let σ := Equiv.swap (0 : Fin (m + 1)) j
             let y1 : Fin (m + 1) -> QOmega := y0 ∘ σ
-            have hswL : Ba (m + 1) (Function.update x 0 (ω ^ 2 * y0 j)) y0 =
-                Ba (m + 1) (Function.update x 0 (ω ^ 2 * y0 j)) y1 :=
-              (Do (Function.update x 0 (ω ^ 2 * y0 j)) f j).symm
-            have hswR : Bc (m + 1) (Function.update x 0 (ω ^ 2 * y0 j)) y0 =
-                Bc (m + 1) (Function.update x 0 (ω ^ 2 * y0 j)) y1 :=
+            have hswL : Ba (m + 1) (𝒢               x 0 (ω ^ 2 * y0 j)) y0 =
+                Ba (m + 1) (𝒢               x 0 (ω ^ 2 * y0 j)) y1 :=
+              (Do (𝒢               x 0 (ω ^ 2 * y0 j)) f j).symm
+            have hswR : Bc (m + 1) (𝒢               x 0 (ω ^ 2 * y0 j)) y0 =
+                Bc (m + 1) (𝒢               x 0 (ω ^ 2 * y0 j)) y1 :=
               (Db _ y0 σ).symm
             have hy10 : y1 0 = y0 j := by simp [y1, σ]
-            have hx0 : Function.update x 0 (ω ^ 2 * y0 j) 0 = ω ^ 2 * y1 0 := by simp [hy10]
+            have hx0 : 𝒢               x 0 (ω ^ 2 * y0 j) 0 = ω ^ 2 * y1 0 := by simp [hy10]
             rw [hswL, hswR, ZEven_freeze_ω_sq _ y1 hx0, evenRHS_freeze_ω_sq _ y1 hx0, ih]
             ring
-      have hupd : Function.update x 0 (x 0) = x := Function.update_eq_self 0 x
-      rw [<- hupd, hp_ev, hp0, Polynomial.eval_zero]
+      have hupd : 𝒢               x 0 (x 0) = x := 𝓾                       0 x
+      rw [<- hupd, hp_ev, hp0, 𝔆                   ]
 theorem Cr (m : ℕ) :
     (3 : QOmega) ^ (m * (m - 1)) * (a (2 * m) : QOmega) =
       A6 (A4 (2 * m) 1) (fun _ => 1) * A6 (A4 (2 * m) 2) (fun _ => 1) := by
@@ -4193,7 +4204,7 @@ theorem Cr (m : ℕ) :
   have hjoin : Aa (fun _ : Fin m => (1 : QOmega)) (fun _ : Fin m => (1 : QOmega)) =
       fun _ => 1 := by
     funext k; unfold Aa; split_ifs <;> rfl
-  rw [hjoin, Finset.prod_const_one, mul_one] at h1
+  rw [hjoin, 𝔣                    , mul_one] at h1
   have hpow : (ω - 1) ^ (2 * m ^ 2) = (-ω) ^ (m ^ 2) * (3 : QOmega) ^ (m ^ 2) := by
     rw [pow_mul, ω_sub_one_sq, show -(3 : QOmega) * ω = (-ω) * (3 : QOmega) by ring, mul_pow]
   rw [hpow] at h1
@@ -4256,49 +4267,49 @@ lemma C8 {m : ℕ} (y : Fin (m + 1) -> QOmega) (z : QOmega)
     . have h1' : ¬ (j.1 + 1 < m + 1) := by omega
       have h2' : ¬ (j.1 + 1 = m + 1) := by omega
       rw [dif_neg h1', dif_neg h2', dif_neg h1, dif_neg h2]
-      simp only [Function.comp_apply]
+      simp only [𝒵                  ]
       congr 1; ext; dsimp; omega
 lemma Eq {m : ℕ} (y : Fin m -> QOmega) (z : QOmega) (f : QOmega -> QOmega) :
     (∏ j : Fin (2 * m + 1), f (A7 y z j)) = f z * (∏ k : Fin m, f (y k)) ^ 2 := by
-  have hmid : (⟨m, by omega⟩ : Fin (2 * m + 1)) ∈ (Finset.univ : Finset (Fin (2 * m + 1))) :=
-    Finset.mem_univ _
-  rw [<- Finset.mul_prod_erase _ _ hmid]
+  have hmid : (⟨m, by omega⟩ : Fin (2 * m + 1)) ∈ (𝒜           : Finset (Fin (2 * m + 1))) :=
+    𝒠               _
+  rw [<- 𝔈                     _ _ hmid]
   have hfmid : f (A7 y z ⟨m, by omega⟩) = f z := by
     unfold A7; simp
   rw [hfmid, sq]
   congr 1
-  have hsplit := (Finset.prod_filter_mul_prod_filter_not
-    (Finset.univ.erase (⟨m, by omega⟩ : Fin (2 * m + 1)))
+  have hsplit := (𝓒                                     
+    (𝒜.erase           (⟨m, by omega⟩ : Fin (2 * m + 1)))
     (fun j : Fin (2 * m + 1) => j.1 < m) (fun j => f (A7 y z j))).symm
   rw [hsplit]
   congr 1
-  . refine Finset.prod_bij (fun j hj => ⟨j.1, (Finset.mem_filter.mp hj).2⟩) ?_ ?_ ?_ ?_
-    . intro _ _; exact Finset.mem_univ _
+  . refine 𝓔               (fun j hj => ⟨j.1, (𝒞.mp                 hj).2⟩) ?_ ?_ ?_ ?_
+    . intro _ _; exact 𝒠               _
     . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
     . intro k _
       refine ⟨⟨k.1, by omega⟩, ?_, by ext; rfl⟩
-      simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_univ, and_true]
+      simp only [𝒞                , 𝔅               , 𝒠              , and_true]
       exact ⟨fun h => by have := congrArg Fin.val h; dsimp at this; omega, k.2⟩
-    . intro j hj; unfold A7; rw [dif_pos (Finset.mem_filter.mp hj).2]
-  . refine Finset.prod_bij (fun j hj => ⟨2 * m - j.1, by
-        have h1 := (Finset.mem_filter.mp hj).1
-        have h2 := (Finset.mem_filter.mp hj).2
-        have hne : j.1 ≠ m := fun h => (Finset.mem_erase.mp h1).1 (Fin.ext h)
+    . intro j hj; unfold A7; rw [dif_pos (𝒞.mp                 hj).2]
+  . refine 𝓔               (fun j hj => ⟨2 * m - j.1, by
+        have h1 := (𝒞.mp                 hj).1
+        have h2 := (𝒞.mp                 hj).2
+        have hne : j.1 ≠ m := fun h => (𝔅.mp                h1).1 (Fin.ext h)
         omega⟩) ?_ ?_ ?_ ?_
-    . intro _ _; exact Finset.mem_univ _
+    . intro _ _; exact 𝒠               _
     . intro a ha b hb hab
-      have h1 := (Finset.mem_filter.mp ha).2
-      have h2 := (Finset.mem_filter.mp hb).2
+      have h1 := (𝒞.mp                 ha).2
+      have h2 := (𝒞.mp                 hb).2
       have hv := congrArg Fin.val hab; dsimp at hv
       exact Fin.ext (by omega)
     . intro k _
       refine ⟨⟨2 * m - k.1, by omega⟩, ?_, by ext; dsimp; omega⟩
-      simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_univ, and_true]
+      simp only [𝒞                , 𝔅               , 𝒠              , and_true]
       exact ⟨fun h => by have := congrArg Fin.val h; dsimp at this; omega, by omega⟩
     . intro j hj
-      have h1 := (Finset.mem_filter.mp hj).1
-      have h2 := (Finset.mem_filter.mp hj).2
-      have hne : j.1 ≠ m := fun h => (Finset.mem_erase.mp h1).1 (Fin.ext h)
+      have h1 := (𝒞.mp                 hj).1
+      have h2 := (𝒞.mp                 hj).2
+      have hne : j.1 ≠ m := fun h => (𝔅.mp                h1).1 (Fin.ext h)
       unfold A7; rw [dif_neg h2, dif_neg hne]
 def Aq {m : ℕ}
     (hT : Fin m -> Fin (2 * m + 2) -> Bool)
@@ -4343,19 +4354,19 @@ def Cg (m : ℕ)
           ((Fin (m + 1) -> Fin (2 * m + 1) -> Bool) × (Fin m -> Bool)) //
       Aq p.1.1 p.1.2 p.2.1 p.2.2 /\ Cd p.1.1 p.1.2 p.2.1 p.2.2 } :=
     let hT : Fin m -> Fin (2 * m + 2) -> Bool := fun i j =>
-      decide ((∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < j.1),
+      decide ((∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < j.1),
         M.1 ⟨i.1, by omega⟩ k) = 1)
     let hM : Fin (m + 1) -> Bool := fun j =>
-      decide ((∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < j.1),
+      decide ((∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < j.1),
         M.1 ⟨m, by omega⟩ k) = 1)
     let vT : Fin (m + 1) -> Fin (2 * m + 1) -> Bool := fun i j =>
-      decide ((∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < i.1),
+      decide ((∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < i.1),
         M.1 k j) = 1)
     let vM : Fin m -> Bool := fun j =>
-      decide ((∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m + 1),
+      decide ((∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m + 1),
         M.1 k ⟨j.1, by omega⟩) = 1)
     have hpref_row : ∀ (i : Fin (2 * m + 1)) (j : Fin (2 * m + 2)),
-        let s := ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < j.1), M.1 i k
+        let s := ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < j.1), M.1 i k
         s = 0 \/ s = 1 := by
       intro i j; rcases j with ⟨j, hj⟩
       cases j with
@@ -4363,13 +4374,13 @@ def Cg (m : ℕ)
       | succ j' =>
         have hlt : j' < 2 * m + 1 := by omega
         have heq := Ah (⟨j', hlt⟩ : Fin (2 * m + 1))
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
             k.1 < (⟨j', hlt⟩ : Fin (2 * m + 1)).succ.1), M.1 i k) = 0 ∨
-          (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
+          (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
             k.1 < (⟨j', hlt⟩ : Fin (2 * m + 1)).succ.1), M.1 i k) = 1
         rw [<- heq]; exact M.2.2.2.2.1 i ⟨j', hlt⟩
     have hpref_col : ∀ (i : Fin (2 * m + 2)) (j : Fin (2 * m + 1)),
-        let s := ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < i.1), M.1 k j
+        let s := ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < i.1), M.1 k j
         s = 0 \/ s = 1 := by
       intro i j; rcases i with ⟨i, hi⟩
       cases i with
@@ -4377,32 +4388,32 @@ def Cg (m : ℕ)
       | succ i' =>
         have hlt : i' < 2 * m + 1 := by omega
         have heq := Ah (⟨i', hlt⟩ : Fin (2 * m + 1))
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
             k.1 < (⟨i', hlt⟩ : Fin (2 * m + 1)).succ.1), M.1 k j) = 0 ∨
-          (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
+          (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
             k.1 < (⟨i', hlt⟩ : Fin (2 * m + 1)).succ.1), M.1 k j) = 1
         rw [<- heq]; exact M.2.2.2.2.2.1 j ⟨i', hlt⟩
     have hhT_int : ∀ (i : Fin m) (j : Fin (2 * m + 2)),
         A0 (hT i j) =
-          ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < j.1), M.1 ⟨i.1, by omega⟩ k := by
+          ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < j.1), M.1 ⟨i.1, by omega⟩ k := by
       intro i j; rcases hpref_row ⟨i.1, by omega⟩ j with h0 | h1
       . simp [hT, A0, h0]
       . simp [hT, A0, h1]
     have hhM_int : ∀ (j : Fin (m + 1)),
         A0 (hM j) =
-          ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < j.1), M.1 ⟨m, by omega⟩ k := by
+          ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < j.1), M.1 ⟨m, by omega⟩ k := by
       intro j; rcases hpref_row ⟨m, by omega⟩ ⟨j.1, by omega⟩ with h0 | h1
       . simp [hM, A0, h0]
       . simp [hM, A0, h1]
     have hvT_int : ∀ (i : Fin (m + 1)) (j : Fin (2 * m + 1)),
         A0 (vT i j) =
-          ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < i.1), M.1 k j := by
+          ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < i.1), M.1 k j := by
       intro i j; rcases hpref_col ⟨i.1, by omega⟩ j with h0 | h1
       . simp [vT, A0, h0]
       . simp [vT, A0, h1]
     have hvM_int : ∀ (j : Fin m),
         A0 (vM j) =
-          ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m + 1),
+          ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m + 1),
             M.1 k ⟨j.1, by omega⟩ := by
       intro j; rcases hpref_col ⟨m + 1, by omega⟩ ⟨j.1, by omega⟩ with h0 | h1
       . dsimp only at h0; dsimp only [vM]; rw [h0]; rfl
@@ -4412,8 +4423,8 @@ def Cg (m : ℕ)
       . intro i
         constructor
         . simp [hT]
-        . have hf : Finset.univ.filter (fun k : Fin (2 * m + 1) =>
-              k.1 < (Fin.last (2 * m + 1)).1) = Finset.univ := B1
+        . have hf : 𝒜.filter           (fun k : Fin (2 * m + 1) =>
+              k.1 < (Fin.last (2 * m + 1)).1) = 𝒜           := B1
           dsimp only [hT]; rw [hf, M.2.2.1]; rfl
       . simp [hM]
       . intro j; simp [vT]
@@ -4422,18 +4433,18 @@ def Cg (m : ℕ)
         rw [hhM_int, hvT_int]
         have hmrev : (⟨m, by omega⟩ : Fin (2 * m + 1)).rev = ⟨m, by omega⟩ := by
           ext; simp [Fin.val_rev]; omega
-        have hrow_eq : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+        have hrow_eq : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
             M.1 ⟨m, by omega⟩ k.rev) =
-            ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+            ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
               M.1 ⟨m, by omega⟩ k := by
-          refine Finset.sum_congr rfl fun k _ => ?_
+          refine 𝒝                rfl fun k _ => ?_
           have hsym := M.2.2.2.2.2.2 ⟨m, by omega⟩ k
           rwa [hmrev] at hsym
-        have hcol_eq : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+        have hcol_eq : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
             M.1 k.rev ⟨m, by omega⟩) =
-            ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+            ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
               M.1 k ⟨m, by omega⟩ := by
-          refine Finset.sum_congr rfl fun k _ => ?_
+          refine 𝒝                rfl fun k _ => ?_
           have hsym := M.2.2.2.2.2.2 k ⟨m, by omega⟩
           rwa [hmrev] at hsym
         have haddR := Bl (fun k : Fin (2 * m + 1) => M.1 ⟨m, by omega⟩ k)
@@ -4449,9 +4460,9 @@ def Cg (m : ℕ)
         have hstepC := Ai (fun k : Fin (2 * m + 1) => M.1 k ⟨m, by omega⟩)
           ⟨m, by omega⟩
         dsimp only [Fin.val_succ, Fin.val_castSucc] at haddR haddC hstepR hstepC
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
             M.1 ⟨m, by omega⟩ k) =
-          ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m), M.1 k ⟨m, by omega⟩
+          ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m), M.1 k ⟨m, by omega⟩
         linarith
       ·
         intro j
@@ -4459,11 +4470,11 @@ def Cg (m : ℕ)
         rw [Ci, hvT_int, hvM_int]
         have hjrev : (⟨j.1, by omega⟩ : Fin (2 * m + 1)).rev = ⟨2 * m - j.1, by omega⟩ := by
           ext; simp [Fin.val_rev]
-        have hrev_eq : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+        have hrev_eq : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
             M.1 k ⟨2 * m - j.1, by omega⟩) =
-            ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+            ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
               M.1 k.rev ⟨j.1, by omega⟩ := by
-          refine Finset.sum_congr rfl fun k _ => ?_
+          refine 𝒝                rfl fun k _ => ?_
           rw [<- hjrev]
           simpa [Fin.rev_rev] using M.2.2.2.2.2.2 k.rev ⟨j.1, by omega⟩
         have hadd := Bl (fun k : Fin (2 * m + 1) => M.1 k ⟨j.1, by omega⟩)
@@ -4471,9 +4482,9 @@ def Cg (m : ℕ)
         have hrev_m : (⟨m, by omega⟩ : Fin (2 * m + 2)).rev = ⟨m + 1, by omega⟩ := by
           ext; simp [Fin.val_rev]; omega
         rw [hrev_m, M.2.2.2.1 ⟨j.1, by omega⟩] at hadd
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
             M.1 k ⟨2 * m - j.1, by omega⟩) =
-          1 - ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m + 1),
+          1 - ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m + 1),
             M.1 k ⟨j.1, by omega⟩
         rw [hrev_eq]
         linarith
@@ -4481,11 +4492,11 @@ def Cg (m : ℕ)
         rw [Be, hhT_int, hhT_int, hvT_int, hvT_int]
         have hrow := Ai (fun k : Fin (2 * m + 1) => M.1 ⟨i.1, by omega⟩ k) j
         have hcol := Ai (fun k : Fin (2 * m + 1) => M.1 k j) ⟨i.1, by omega⟩
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < j.succ.1),
-            M.1 ⟨i.1, by omega⟩ k) - (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < j.castSucc.1),
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < j.succ.1),
+            M.1 ⟨i.1, by omega⟩ k) - (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < j.castSucc.1),
             M.1 ⟨i.1, by omega⟩ k) =
-          (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
-            k.1 < (⟨i.1, by omega⟩ : Fin (2 * m + 1)).succ.1), M.1 k j) - (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
+          (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
+            k.1 < (⟨i.1, by omega⟩ : Fin (2 * m + 1)).succ.1), M.1 k j) - (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
             k.1 < (⟨i.1, by omega⟩ : Fin (2 * m + 1)).castSucc.1), M.1 k j)
         rw [hrow, hcol]
       . intro j
@@ -4494,11 +4505,11 @@ def Cg (m : ℕ)
           ⟨j.1, by omega⟩
         have hcol := Ai (fun k : Fin (2 * m + 1) => M.1 k ⟨j.1, by omega⟩)
           ⟨m, by omega⟩
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
-            k.1 < (⟨j.1, by omega⟩ : Fin (2 * m + 1)).succ.1), M.1 ⟨m, by omega⟩ k) - (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
+            k.1 < (⟨j.1, by omega⟩ : Fin (2 * m + 1)).succ.1), M.1 ⟨m, by omega⟩ k) - (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
             k.1 < (⟨j.1, by omega⟩ : Fin (2 * m + 1)).castSucc.1), M.1 ⟨m, by omega⟩ k) =
-          (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
-            k.1 < (⟨m, by omega⟩ : Fin (2 * m + 1)).succ.1), M.1 k ⟨j.1, by omega⟩) - (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
+          (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
+            k.1 < (⟨m, by omega⟩ : Fin (2 * m + 1)).succ.1), M.1 k ⟨j.1, by omega⟩) - (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
             k.1 < (⟨m, by omega⟩ : Fin (2 * m + 1)).castSucc.1), M.1 k ⟨j.1, by omega⟩)
         rw [hrow, hcol]⟩
 def Cf (m : ℕ)
@@ -4516,7 +4527,7 @@ def Cf (m : ℕ)
     have hvT0 : ∀ j : Fin (2 * m + 1), vT 0 j = false := p.2.1.2.2.1
     have hturn : hM (Fin.last m) = vT (Fin.last m) ⟨m, by omega⟩ := p.2.1.2.2.2.1
     have hseam : ∀ j : Fin m, vT (Fin.last m) ⟨2 * m - j.1, by omega⟩ = !(vM j) := p.2.1.2.2.2.2
-    let M : Matrix (Fin (2 * m + 1)) (Fin (2 * m + 1)) ℤ := Matrix.of fun i j =>
+    let M : Matrix (Fin (2 * m + 1)) (Fin (2 * m + 1)) ℤ := 𝓮         fun i j =>
       if hi : i.1 < m then
         A0 (hT ⟨i.1, hi⟩ j.succ) - A0 (hT ⟨i.1, hi⟩ j.castSucc)
       else if hi' : i.1 = m then
@@ -4530,7 +4541,7 @@ def Cf (m : ℕ)
         A0 (hT ⟨2 * m - i.1, by omega⟩ j.rev.succ) - A0 (hT ⟨2 * m - i.1, by omega⟩ j.rev.castSucc)
     have hM_ht : ∀ i j : Fin (2 * m + 1), M i.rev j.rev = M i j := by
       intro i j
-      simp only [M, Matrix.of_apply, Fin.val_rev, Fin.rev_rev]
+      simp only [M, 𝒰              , Fin.val_rev, Fin.rev_rev]
       by_cases hi : i.1 < m
       . have h1 : ¬ (2 * m + 1 - (i.1 + 1) < m) := by omega
         have h2 : ¬ (2 * m + 1 - (i.1 + 1) = m) := by omega
@@ -4562,94 +4573,94 @@ def Cf (m : ℕ)
     have hM_col_top : ∀ (i : Fin m) (j : Fin (2 * m + 1)),
         M ⟨i.1, by omega⟩ j = A0 (vT i.succ j) - A0 (vT i.castSucc j) := by
       intro i j
-      simp only [M, Matrix.of_apply, i.2, ↓reduceDIte]
+      simp only [M, 𝒰              , i.2, ↓reduceDIte]
       exact (Be _ _ _ _).mp (p.2.2.1 i j)
     have hM_mid_left : ∀ j : Fin m,
         M ⟨m, by omega⟩ ⟨j.1, by omega⟩ =
           A0 (vM j) - A0 (vT (Fin.last m) ⟨j.1, by omega⟩) := by
       intro j
       have h1 : ¬ (m < m) := lt_irrefl m
-      simp only [M, Matrix.of_apply, h1, ↓reduceDIte, j.2]
+      simp only [M, 𝒰              , h1, ↓reduceDIte, j.2]
       exact (Be _ _ _ _).mp (p.2.2.2 j)
     have hmid_row_pref : ∀ r : Fin (2 * m + 2),
-        (∑ j ∈ Finset.univ.filter (fun j : Fin (2 * m + 1) => j.1 < r.1),
+        (∑ j ∈ 𝒜.filter           (fun j : Fin (2 * m + 1) => j.1 < r.1),
           M ⟨m, by omega⟩ j) =
           if hr : r.1 <= m then A0 (hM ⟨r.1, by omega⟩)
           else 1 - A0 (hM ⟨2 * m + 1 - r.1, by omega⟩) := by
       intro r
       have htop_seg : ∀ (u : Fin (m + 1)),
-          (∑ j ∈ Finset.univ.filter (fun j : Fin (2 * m + 1) => j.1 < u.1),
+          (∑ j ∈ 𝒜.filter           (fun j : Fin (2 * m + 1) => j.1 < u.1),
             M ⟨m, by omega⟩ j) = A0 (hM u) := by
         intro u
-        have hsub : (∑ j ∈ Finset.univ.filter (fun j : Fin (2 * m + 1) => j.1 < u.1),
+        have hsub : (∑ j ∈ 𝒜.filter           (fun j : Fin (2 * m + 1) => j.1 < u.1),
             M ⟨m, by omega⟩ j) =
-            ∑ j ∈ Finset.univ.filter (fun j : Fin m => j.1 < u.1),
+            ∑ j ∈ 𝒜.filter           (fun j : Fin m => j.1 < u.1),
               (A0 (hM j.succ) - A0 (hM j.castSucc)) := by
-          refine Finset.sum_bij (fun j hj => ⟨j.1, by
-            have := (Finset.mem_filter.mp hj).2; omega⟩) ?_ ?_ ?_ ?_
-          . intro j hj; simp [(Finset.mem_filter.mp hj).2]
+          refine 𝓈              (fun j hj => ⟨j.1, by
+            have := (𝒞.mp                 hj).2; omega⟩) ?_ ?_ ?_ ?_
+          . intro j hj; simp [(𝒞.mp                 hj).2]
           . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
-          . intro j hj; exact ⟨⟨j.1, by omega⟩, by simp [(Finset.mem_filter.mp hj).2], by ext; rfl⟩
+          . intro j hj; exact ⟨⟨j.1, by omega⟩, by simp [(𝒞.mp                 hj).2], by ext; rfl⟩
           . intro j hj
-            have hjm : j.1 < m := by have := (Finset.mem_filter.mp hj).2; omega
+            have hjm : j.1 < m := by have := (𝒞.mp                 hj).2; omega
             have hnm : ¬ (m < m) := lt_irrefl m
-            simp only [M, Matrix.of_apply, hnm, ↓reduceDIte, hjm]; rfl
+            simp only [M, 𝒰              , hnm, ↓reduceDIte, hjm]; rfl
         rw [hsub, A9 hM u, hhM0]; simp [A0]
       by_cases hr : r.1 <= m
       . rw [dif_pos hr]; exact htop_seg ⟨r.1, by omega⟩
       . rw [dif_neg hr]
-        have hpart : (∑ j ∈ Finset.univ.filter (fun j : Fin (2 * m + 1) => j.1 < r.1),
+        have hpart : (∑ j ∈ 𝒜.filter           (fun j : Fin (2 * m + 1) => j.1 < r.1),
             M ⟨m, by omega⟩ j) =
-            (∑ j ∈ Finset.univ.filter (fun j : Fin (2 * m + 1) => j.1 < m), M ⟨m, by omega⟩ j) + M ⟨m, by omega⟩ ⟨m, by omega⟩ + (∑ j ∈ Finset.univ.filter (fun j : Fin (2 * m + 1) => m < j.1 /\ j.1 < r.1),
+            (∑ j ∈ 𝒜.filter           (fun j : Fin (2 * m + 1) => j.1 < m), M ⟨m, by omega⟩ j) + M ⟨m, by omega⟩ ⟨m, by omega⟩ + (∑ j ∈ 𝒜.filter           (fun j : Fin (2 * m + 1) => m < j.1 /\ j.1 < r.1),
               M ⟨m, by omega⟩ j) := by
-          have h1 : Finset.univ.filter (fun j : Fin (2 * m + 1) => j.1 < r.1) =
+          have h1 : 𝒜.filter           (fun j : Fin (2 * m + 1) => j.1 < r.1) =
               insert ⟨m, by omega⟩
-                ((Finset.univ.filter (fun j : Fin (2 * m + 1) => j.1 < m)) ∪
-                 (Finset.univ.filter (fun j : Fin (2 * m + 1) => m < j.1 /\ j.1 < r.1))) := by
-            ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_union]
+                ((𝒜.filter           (fun j : Fin (2 * m + 1) => j.1 < m)) ∪
+                 (𝒜.filter           (fun j : Fin (2 * m + 1) => m < j.1 /\ j.1 < r.1))) := by
+            ext j; simp only [𝒞                , 𝒠              , true_and, 𝒻                , 𝓌               ]
             constructor
             . intro h; by_cases hm : j.1 = m
               . left; exact Fin.ext hm
               . right; omega
             . rintro (rfl | h | h) <;> (try dsimp) <;> omega
-          rw [h1, Finset.sum_insert (by simp), Finset.sum_union]
+          rw [h1, 𝓰                 (by simp), 𝔕               ]
           . ring
-          . rw [Finset.disjoint_left]; intro j h1 h2
-            simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2; omega
+          . rw [𝓹                   ]; intro j h1 h2
+            simp only [𝒞                , 𝒠              , true_and] at h1 h2; omega
         have htop_m := htop_seg (Fin.last m)
         simp only [Fin.val_last] at htop_m
         rw [hpart, htop_m]
         have hcenter : M ⟨m, by omega⟩ ⟨m, by omega⟩ = 1 - 2 * A0 (hM (Fin.last m)) := by
           simp [M]
-        have hright : (∑ j ∈ Finset.univ.filter (fun j : Fin (2 * m + 1) => m < j.1 /\ j.1 < r.1),
+        have hright : (∑ j ∈ 𝒜.filter           (fun j : Fin (2 * m + 1) => m < j.1 /\ j.1 < r.1),
             M ⟨m, by omega⟩ j) =
             A0 (hM (Fin.last m)) - A0 (hM ⟨2 * m + 1 - r.1, by omega⟩) := by
-          have hbij : (∑ j ∈ Finset.univ.filter (fun j : Fin (2 * m + 1) => m < j.1 /\ j.1 < r.1),
+          have hbij : (∑ j ∈ 𝒜.filter           (fun j : Fin (2 * m + 1) => m < j.1 /\ j.1 < r.1),
               M ⟨m, by omega⟩ j) =
-              ∑ k ∈ Finset.univ.filter (fun k : Fin m => 2 * m + 1 - r.1 <= k.1),
+              ∑ k ∈ 𝒜.filter           (fun k : Fin m => 2 * m + 1 - r.1 <= k.1),
                 (A0 (hM k.succ) - A0 (hM k.castSucc)) := by
-            refine Finset.sum_bij (fun j hj => ⟨2 * m - j.1, by
-              have := (Finset.mem_filter.mp hj).2; omega⟩) ?_ ?_ ?_ ?_
-            . intro j hj; have := (Finset.mem_filter.mp hj).2; simp; omega
+            refine 𝓈              (fun j hj => ⟨2 * m - j.1, by
+              have := (𝒞.mp                 hj).2; omega⟩) ?_ ?_ ?_ ?_
+            . intro j hj; have := (𝒞.mp                 hj).2; simp; omega
             . intro a ha b hb hab
-              have := (Finset.mem_filter.mp ha).2; have := (Finset.mem_filter.mp hb).2
+              have := (𝒞.mp                 ha).2; have := (𝒞.mp                 hb).2
               have hv := congrArg Fin.val hab; dsimp at hv; exact Fin.ext (by omega)
             . intro k hk
-              have hk' := (Finset.mem_filter.mp hk).2
+              have hk' := (𝒞.mp                 hk).2
               refine ⟨⟨2 * m - k.1, by omega⟩, ?_, by ext; dsimp; omega⟩
               simp; omega
             . intro j hj
-              have hj' := (Finset.mem_filter.mp hj).2
+              have hj' := (𝒞.mp                 hj).2
               have hnm : ¬ (m < m) := lt_irrefl m
               have hnj : ¬ (j.1 < m) := by omega
               have hnej : ¬ (j.1 = m) := by omega
-              simp only [M, Matrix.of_apply, hnm, ↓reduceDIte, hnj, hnej]; rfl
+              simp only [M, 𝒰              , hnm, ↓reduceDIte, hnj, hnej]; rfl
           rw [hbij]
-          have hadd := Finset.sum_filter_add_sum_filter_not Finset.univ
+          have hadd := 𝓖                                    𝒜          
             (fun k : Fin m => k.1 < 2 * m + 1 - r.1)
             (fun k : Fin m => A0 (hM k.succ) - A0 (hM k.castSucc))
-          have hcompl : Finset.univ.filter (fun k : Fin m => ¬ (k.1 < 2 * m + 1 - r.1)) =
-              Finset.univ.filter (fun k : Fin m => 2 * m + 1 - r.1 <= k.1) := by ext k; simp
+          have hcompl : 𝒜.filter           (fun k : Fin m => ¬ (k.1 < 2 * m + 1 - r.1)) =
+              𝒜.filter           (fun k : Fin m => 2 * m + 1 - r.1 <= k.1) := by ext k; simp
           rw [hcompl] at hadd
           have htot : (∑ k : Fin m, (A0 (hM k.succ) - A0 (hM k.castSucc))) =
               A0 (hM (Fin.last m)) - A0 (hM 0) := by
@@ -4658,72 +4669,72 @@ def Cf (m : ℕ)
           linarith
         rw [hcenter, hright]; ring
     have hcol_pref : ∀ (j : Fin (2 * m + 1)) (r : Fin (2 * m + 2)),
-        (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m + 1) => i.1 < r.1), M i j) =
+        (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m + 1) => i.1 < r.1), M i j) =
           if hr : r.1 <= m then A0 (vT ⟨r.1, by omega⟩ j)
           else 1 - A0 (vT ⟨2 * m + 1 - r.1, by omega⟩ j.rev) := by
       intro j r
       have htop_seg : ∀ (j' : Fin (2 * m + 1)) (u : Fin (m + 1)),
-          (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m + 1) => i.1 < u.1), M i j') =
+          (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m + 1) => i.1 < u.1), M i j') =
             A0 (vT u j') := by
         intro j' u
-        have hsub : (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m + 1) => i.1 < u.1), M i j') =
-            ∑ i ∈ Finset.univ.filter (fun i : Fin m => i.1 < u.1),
+        have hsub : (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m + 1) => i.1 < u.1), M i j') =
+            ∑ i ∈ 𝒜.filter           (fun i : Fin m => i.1 < u.1),
               (A0 (vT i.succ j') - A0 (vT i.castSucc j')) := by
-          refine Finset.sum_bij (fun i hi => ⟨i.1, by
-            have := (Finset.mem_filter.mp hi).2; omega⟩) ?_ ?_ ?_ ?_
-          . intro i hi; simp [(Finset.mem_filter.mp hi).2]
+          refine 𝓈              (fun i hi => ⟨i.1, by
+            have := (𝒞.mp                 hi).2; omega⟩) ?_ ?_ ?_ ?_
+          . intro i hi; simp [(𝒞.mp                 hi).2]
           . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
-          . intro i hi; exact ⟨⟨i.1, by omega⟩, by simp [(Finset.mem_filter.mp hi).2], by ext; rfl⟩
-          . intro i hi; exact hM_col_top ⟨i.1, by have := (Finset.mem_filter.mp hi).2; omega⟩ j'
+          . intro i hi; exact ⟨⟨i.1, by omega⟩, by simp [(𝒞.mp                 hi).2], by ext; rfl⟩
+          . intro i hi; exact hM_col_top ⟨i.1, by have := (𝒞.mp                 hi).2; omega⟩ j'
         rw [hsub, A9 (fun k : Fin (m + 1) => vT k j') u, hvT0 j']
         simp [A0]
       by_cases hr : r.1 <= m
       . rw [dif_pos hr]; exact htop_seg j ⟨r.1, by omega⟩
       . rw [dif_neg hr]
-        have hpart : (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m + 1) => i.1 < r.1), M i j) =
-            (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m + 1) => i.1 < m), M i j) + M ⟨m, by omega⟩ j + (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m + 1) => m < i.1 /\ i.1 < r.1), M i j) := by
-          have h1 : Finset.univ.filter (fun i : Fin (2 * m + 1) => i.1 < r.1) =
+        have hpart : (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m + 1) => i.1 < r.1), M i j) =
+            (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m + 1) => i.1 < m), M i j) + M ⟨m, by omega⟩ j + (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m + 1) => m < i.1 /\ i.1 < r.1), M i j) := by
+          have h1 : 𝒜.filter           (fun i : Fin (2 * m + 1) => i.1 < r.1) =
               insert ⟨m, by omega⟩
-                ((Finset.univ.filter (fun i : Fin (2 * m + 1) => i.1 < m)) ∪
-                 (Finset.univ.filter (fun i : Fin (2 * m + 1) => m < i.1 /\ i.1 < r.1))) := by
-            ext i; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_union]
+                ((𝒜.filter           (fun i : Fin (2 * m + 1) => i.1 < m)) ∪
+                 (𝒜.filter           (fun i : Fin (2 * m + 1) => m < i.1 /\ i.1 < r.1))) := by
+            ext i; simp only [𝒞                , 𝒠              , true_and, 𝒻                , 𝓌               ]
             constructor
             . intro h; by_cases hm : i.1 = m
               . left; exact Fin.ext hm
               . right; omega
             . rintro (rfl | h | h) <;> (try dsimp) <;> omega
-          rw [h1, Finset.sum_insert (by simp), Finset.sum_union]
+          rw [h1, 𝓰                 (by simp), 𝔕               ]
           . ring
-          . rw [Finset.disjoint_left]; intro i h1 h2
-            simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2; omega
-        have hbot : (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m + 1) => m < i.1 /\ i.1 < r.1),
+          . rw [𝓹                   ]; intro i h1 h2
+            simp only [𝒞                , 𝒠              , true_and] at h1 h2; omega
+        have hbot : (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m + 1) => m < i.1 /\ i.1 < r.1),
             M i j) =
             A0 (vT (Fin.last m) j.rev) - A0 (vT ⟨2 * m + 1 - r.1, by omega⟩ j.rev) := by
-          have hbij : (∑ i ∈ Finset.univ.filter (fun i : Fin (2 * m + 1) => m < i.1 /\ i.1 < r.1),
+          have hbij : (∑ i ∈ 𝒜.filter           (fun i : Fin (2 * m + 1) => m < i.1 /\ i.1 < r.1),
               M i j) =
-              ∑ k ∈ Finset.univ.filter (fun k : Fin m => 2 * m + 1 - r.1 <= k.1),
+              ∑ k ∈ 𝒜.filter           (fun k : Fin m => 2 * m + 1 - r.1 <= k.1),
                 (A0 (vT k.succ j.rev) - A0 (vT k.castSucc j.rev)) := by
-            refine Finset.sum_bij (fun i hi => ⟨2 * m - i.1, by
-              have := (Finset.mem_filter.mp hi).2; omega⟩) ?_ ?_ ?_ ?_
-            . intro i hi; have := (Finset.mem_filter.mp hi).2; simp; omega
+            refine 𝓈              (fun i hi => ⟨2 * m - i.1, by
+              have := (𝒞.mp                 hi).2; omega⟩) ?_ ?_ ?_ ?_
+            . intro i hi; have := (𝒞.mp                 hi).2; simp; omega
             . intro a ha b hb hab
-              have := (Finset.mem_filter.mp ha).2; have := (Finset.mem_filter.mp hb).2
+              have := (𝒞.mp                 ha).2; have := (𝒞.mp                 hb).2
               have hv := congrArg Fin.val hab; dsimp at hv; exact Fin.ext (by omega)
             . intro k hk
-              have hk' := (Finset.mem_filter.mp hk).2
+              have hk' := (𝒞.mp                 hk).2
               refine ⟨⟨2 * m - k.1, by omega⟩, ?_, by ext; dsimp; omega⟩
               simp; omega
             . intro i hi
-              have hi' := (Finset.mem_filter.mp hi).2
+              have hi' := (𝒞.mp                 hi).2
               have hrev : i.rev = ⟨2 * m - i.1, by omega⟩ := by ext; simp [Fin.val_rev]
               rw [<- hM_ht i j, hrev]
               exact hM_col_top ⟨2 * m - i.1, by omega⟩ j.rev
           rw [hbij]
-          have hadd := Finset.sum_filter_add_sum_filter_not Finset.univ
+          have hadd := 𝓖                                    𝒜          
             (fun k : Fin m => k.1 < 2 * m + 1 - r.1)
             (fun k : Fin m => A0 (vT k.succ j.rev) - A0 (vT k.castSucc j.rev))
-          have hcompl : Finset.univ.filter (fun k : Fin m => ¬ (k.1 < 2 * m + 1 - r.1)) =
-              Finset.univ.filter (fun k : Fin m => 2 * m + 1 - r.1 <= k.1) := by ext k; simp
+          have hcompl : 𝒜.filter           (fun k : Fin m => ¬ (k.1 < 2 * m + 1 - r.1)) =
+              𝒜.filter           (fun k : Fin m => 2 * m + 1 - r.1 <= k.1) := by ext k; simp
           rw [hcompl] at hadd
           have htot : (∑ k : Fin m, (A0 (vT k.succ j.rev) - A0 (vT k.castSucc j.rev))) =
               A0 (vT (Fin.last m) j.rev) - A0 (vT 0 j.rev) := by
@@ -4769,7 +4780,7 @@ def Cf (m : ℕ)
     ⟨M, by
       refine ⟨?_, ?_, ?_, ?_, ?_, hM_ht⟩
       . intro i j
-        simp only [M, Matrix.of_apply]
+        simp only [M, 𝒰              ]
         split_ifs
         . exact C0 _ _
         . exact C0 _ _
@@ -4780,7 +4791,7 @@ def Cf (m : ℕ)
         by_cases hi : i.1 < m
         . have hrow : ∀ j : Fin (2 * m + 1), M i j =
               A0 (hT ⟨i.1, hi⟩ j.succ) - A0 (hT ⟨i.1, hi⟩ j.castSucc) := fun j => by
-            simp only [M, Matrix.of_apply, hi, ↓reduceDIte]
+            simp only [M, 𝒰              , hi, ↓reduceDIte]
           simp_rw [hrow]
           rw [<- B1, A9, hhT0 ⟨i.1, hi⟩, hhTL ⟨i.1, hi⟩]
           simp [A0]
@@ -4794,14 +4805,14 @@ def Cf (m : ℕ)
             rw [hz, hhM0]; simp [A0]
           . have hrev : i.rev.1 < m := by simp [Fin.val_rev]; omega
             have hsum : (∑ j : Fin (2 * m + 1), M i j) = ∑ j : Fin (2 * m + 1), M i.rev j := by
-              refine Finset.sum_bij (fun j _ => j.rev) (fun _ _ => Finset.mem_univ _)
+              refine 𝓈              (fun j _ => j.rev) (fun _ _ => 𝒠               _)
                 (fun _ _ _ _ h => Fin.rev_injective h)
-                (fun j _ => ⟨j.rev, Finset.mem_univ _, Fin.rev_rev j⟩)
+                (fun j _ => ⟨j.rev, 𝒠               _, Fin.rev_rev j⟩)
                 (fun j _ => (hM_ht i j).symm)
             rw [hsum]
             have hrow : ∀ j : Fin (2 * m + 1), M i.rev j =
                 A0 (hT ⟨i.rev.1, hrev⟩ j.succ) - A0 (hT ⟨i.rev.1, hrev⟩ j.castSucc) :=
-              fun j => by simp only [M, Matrix.of_apply, hrev, ↓reduceDIte]
+              fun j => by simp only [M, 𝒰              , hrev, ↓reduceDIte]
             simp_rw [hrow]
             rw [<- B1, A9, hhT0 ⟨i.rev.1, hrev⟩, hhTL ⟨i.rev.1, hrev⟩]
             simp [A0]
@@ -4817,7 +4828,7 @@ def Cf (m : ℕ)
         by_cases hi : i.1 < m
         . have hrow : ∀ j : Fin (2 * m + 1), M i j =
               A0 (hT ⟨i.1, hi⟩ j.succ) - A0 (hT ⟨i.1, hi⟩ j.castSucc) := fun j => by
-            simp only [M, Matrix.of_apply, hi, ↓reduceDIte]
+            simp only [M, 𝒰              , hi, ↓reduceDIte]
           simp_rw [hrow]
           rw [A9, hhT0 ⟨i.1, hi⟩]
           cases hT ⟨i.1, hi⟩ k.succ <;> simp [A0]
@@ -4834,15 +4845,15 @@ def Cf (m : ℕ)
             have htot : ∑ j : Fin (2 * m + 1), M i.rev j = 1 := by
               have hrow' : ∀ j : Fin (2 * m + 1), M i.rev j =
                   A0 (hT ⟨i.rev.1, hrev⟩ j.succ) - A0 (hT ⟨i.rev.1, hrev⟩ j.castSucc) :=
-                fun j => by simp only [M, Matrix.of_apply, hrev, ↓reduceDIte]
+                fun j => by simp only [M, 𝒰              , hrev, ↓reduceDIte]
               simp_rw [hrow']
               rw [<- B1, A9, hhT0 ⟨i.rev.1, hrev⟩, hhTL ⟨i.rev.1, hrev⟩]
               simp [A0]
-            have hother : (∑ j ∈ Finset.univ.filter (fun j : Fin (2 * m + 1) => j.1 < k.succ.rev.1),
+            have hother : (∑ j ∈ 𝒜.filter           (fun j : Fin (2 * m + 1) => j.1 < k.succ.rev.1),
                 M i.rev j) = A0 (hT ⟨i.rev.1, hrev⟩ k.succ.rev) := by
               have hrow' : ∀ j : Fin (2 * m + 1), M i.rev j =
                   A0 (hT ⟨i.rev.1, hrev⟩ j.succ) - A0 (hT ⟨i.rev.1, hrev⟩ j.castSucc) :=
-                fun j => by simp only [M, Matrix.of_apply, hrev, ↓reduceDIte]
+                fun j => by simp only [M, 𝒰              , hrev, ↓reduceDIte]
               simp_rw [hrow']
               rw [A9, hhT0 ⟨i.rev.1, hrev⟩]
               simp [A0]
@@ -4859,7 +4870,7 @@ lemma E2 (m : ℕ)
     ext i j
     dsimp only [Cf, Cg]
     have hpref_row : ∀ (r : Fin (2 * m + 1)) (c : Fin (2 * m + 2)),
-        let s := ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < c.1), M.1 r k
+        let s := ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < c.1), M.1 r k
         s = 0 \/ s = 1 := by
       intro r c; rcases c with ⟨c, hc⟩
       cases c with
@@ -4867,19 +4878,19 @@ lemma E2 (m : ℕ)
       | succ c' =>
         have hlt : c' < 2 * m + 1 := by omega
         have heq := Ah (⟨c', hlt⟩ : Fin (2 * m + 1))
-        change (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
+        change (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
             k.1 < (⟨c', hlt⟩ : Fin (2 * m + 1)).succ.1), M.1 r k) = 0 ∨
-          (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) =>
+          (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) =>
             k.1 < (⟨c', hlt⟩ : Fin (2 * m + 1)).succ.1), M.1 r k) = 1
         rw [<- heq]; exact M.2.2.2.2.1 r ⟨c', hlt⟩
     have hh_int : ∀ (r : Fin (2 * m + 1)) (c : Fin (2 * m + 2)),
-        A0 (decide ((∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < c.1),
+        A0 (decide ((∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < c.1),
           M.1 r k) = 1)) =
-        ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < c.1), M.1 r k := by
+        ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < c.1), M.1 r k := by
       intro r c; rcases hpref_row r c with h0 | h1
       . simp [A0, h0]
       . simp [A0, h1]
-    simp only [Matrix.of_apply]
+    simp only [𝒰              ]
     by_cases hi : i.1 < m
     . rw [dif_pos hi, hh_int, hh_int, Ai]
     . by_cases hi' : i.1 = m
@@ -4901,11 +4912,11 @@ lemma E2 (m : ℕ)
             rw [hMj]
             have hmrev : (⟨m, by omega⟩ : Fin (2 * m + 1)).rev = ⟨m, by omega⟩ := by
               ext; simp [Fin.val_rev]; omega
-            have hrow_eq : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+            have hrow_eq : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
                 M.1 ⟨m, by omega⟩ k.rev) =
-                ∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+                ∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
                   M.1 ⟨m, by omega⟩ k := by
-              refine Finset.sum_congr rfl fun k _ => ?_
+              refine 𝒝                rfl fun k _ => ?_
               have hsym := M.2.2.2.2.2.2 ⟨m, by omega⟩ k; rwa [hmrev] at hsym
             have hadd := Bl (fun k : Fin (2 * m + 1) => M.1 ⟨m, by omega⟩ k)
               ⟨m, by omega⟩
@@ -4939,7 +4950,7 @@ lemma Dw (m : ℕ)
     . apply Prod.ext
       . funext i j
         dsimp only
-        simp only [Matrix.of_apply]
+        simp only [𝒰              ]
         have hrow : ∀ k : Fin (2 * m + 1),
             (if hi : i.1 < m then
               A0 (p.1.1.1 ⟨i.1, hi⟩ k.succ) - A0 (p.1.1.1 ⟨i.1, hi⟩ k.castSucc)
@@ -4952,7 +4963,7 @@ lemma Dw (m : ℕ)
               A0 (p.1.1.1 ⟨2 * m - i.1, by omega⟩ k.rev.succ) - A0 (p.1.1.1 ⟨2 * m - i.1, by omega⟩ k.rev.castSucc)) =
             A0 (p.1.1.1 i k.succ) - A0 (p.1.1.1 i k.castSucc) := fun k => by
           rw [dif_pos i.2]
-        have hval : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < j.1),
+        have hval : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < j.1),
             (if hi : i.1 < m then
               A0 (p.1.1.1 ⟨i.1, hi⟩ k.succ) - A0 (p.1.1.1 ⟨i.1, hi⟩ k.castSucc)
             else if hi' : i.1 = m then
@@ -4967,27 +4978,27 @@ lemma Dw (m : ℕ)
         simp only [hval]; cases p.1.1.1 i j <;> simp [A0]
       . funext j
         dsimp only
-        simp only [Matrix.of_apply, lt_irrefl, ↓reduceDIte]
-        have hsum : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < j.1),
+        simp only [𝒰              , lt_irrefl, ↓reduceDIte]
+        have hsum : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < j.1),
             (if hj : k.1 < m then
               A0 (p.1.1.2 ⟨k.1 + 1, by omega⟩) - A0 (p.1.1.2 ⟨k.1, by omega⟩)
             else if hj' : k.1 = m then 1 - 2 * A0 (p.1.1.2 (Fin.last m))
             else A0 (p.1.1.2 ⟨2 * m - k.1 + 1, by omega⟩) - A0 (p.1.1.2 ⟨2 * m - k.1, by omega⟩))) =
             A0 (p.1.1.2 j) := by
-          have hbij : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < j.1),
+          have hbij : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < j.1),
               (if hj : k.1 < m then
                 A0 (p.1.1.2 ⟨k.1 + 1, by omega⟩) - A0 (p.1.1.2 ⟨k.1, by omega⟩)
               else if hj' : k.1 = m then 1 - 2 * A0 (p.1.1.2 (Fin.last m))
               else A0 (p.1.1.2 ⟨2 * m - k.1 + 1, by omega⟩) - A0 (p.1.1.2 ⟨2 * m - k.1, by omega⟩))) =
-              ∑ k ∈ Finset.univ.filter (fun k : Fin m => k.1 < j.1),
+              ∑ k ∈ 𝒜.filter           (fun k : Fin m => k.1 < j.1),
                 (A0 (p.1.1.2 k.succ) - A0 (p.1.1.2 k.castSucc)) := by
-            refine Finset.sum_bij (fun k hk => ⟨k.1, by
-              have := (Finset.mem_filter.mp hk).2; omega⟩) ?_ ?_ ?_ ?_
-            . intro k hk; simp [(Finset.mem_filter.mp hk).2]
+            refine 𝓈              (fun k hk => ⟨k.1, by
+              have := (𝒞.mp                 hk).2; omega⟩) ?_ ?_ ?_ ?_
+            . intro k hk; simp [(𝒞.mp                 hk).2]
             . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
-            . intro k hk; exact ⟨⟨k.1, by omega⟩, by simp [(Finset.mem_filter.mp hk).2], by ext; rfl⟩
+            . intro k hk; exact ⟨⟨k.1, by omega⟩, by simp [(𝒞.mp                 hk).2], by ext; rfl⟩
             . intro k hk
-              have hkm : k.1 < m := by have := (Finset.mem_filter.mp hk).2; omega
+              have hkm : k.1 < m := by have := (𝒞.mp                 hk).2; omega
               rw [dif_pos hkm]; rfl
           rw [hbij, A9 p.1.1.2 j, p.2.1.2.1]; simp [A0]
         have hdec : ∀ (n : ℤ) (b : Bool), n = A0 b -> decide (n = 1) = b := by
@@ -4996,8 +5007,8 @@ lemma Dw (m : ℕ)
     . apply Prod.ext
       . funext i j
         dsimp only
-        simp only [Matrix.of_apply]
-        have hsum : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < i.1),
+        simp only [𝒰              ]
+        have hsum : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < i.1),
             (if hi : k.1 < m then
               A0 (p.1.1.1 ⟨k.1, hi⟩ j.succ) - A0 (p.1.1.1 ⟨k.1, hi⟩ j.castSucc)
             else if hi' : k.1 = m then
@@ -5008,7 +5019,7 @@ lemma Dw (m : ℕ)
             else
               A0 (p.1.1.1 ⟨2 * m - k.1, by omega⟩ j.rev.succ) - A0 (p.1.1.1 ⟨2 * m - k.1, by omega⟩ j.rev.castSucc))) =
             A0 (p.1.2.1 i j) := by
-          have hbij : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < i.1),
+          have hbij : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < i.1),
               (if hi : k.1 < m then
                 A0 (p.1.1.1 ⟨k.1, hi⟩ j.succ) - A0 (p.1.1.1 ⟨k.1, hi⟩ j.castSucc)
               else if hi' : k.1 = m then
@@ -5018,15 +5029,15 @@ lemma Dw (m : ℕ)
                 else A0 (p.1.1.2 ⟨2 * m - j.1 + 1, by omega⟩) - A0 (p.1.1.2 ⟨2 * m - j.1, by omega⟩)
               else
                 A0 (p.1.1.1 ⟨2 * m - k.1, by omega⟩ j.rev.succ) - A0 (p.1.1.1 ⟨2 * m - k.1, by omega⟩ j.rev.castSucc))) =
-              ∑ k ∈ Finset.univ.filter (fun k : Fin m => k.1 < i.1),
+              ∑ k ∈ 𝒜.filter           (fun k : Fin m => k.1 < i.1),
                 (A0 (p.1.2.1 k.succ j) - A0 (p.1.2.1 k.castSucc j)) := by
-            refine Finset.sum_bij (fun k hk => ⟨k.1, by
-              have := (Finset.mem_filter.mp hk).2; omega⟩) ?_ ?_ ?_ ?_
-            . intro k hk; simp [(Finset.mem_filter.mp hk).2]
+            refine 𝓈              (fun k hk => ⟨k.1, by
+              have := (𝒞.mp                 hk).2; omega⟩) ?_ ?_ ?_ ?_
+            . intro k hk; simp [(𝒞.mp                 hk).2]
             . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
-            . intro k hk; exact ⟨⟨k.1, by omega⟩, by simp [(Finset.mem_filter.mp hk).2], by ext; rfl⟩
+            . intro k hk; exact ⟨⟨k.1, by omega⟩, by simp [(𝒞.mp                 hk).2], by ext; rfl⟩
             . intro k hk
-              have hkm : k.1 < m := by have := (Finset.mem_filter.mp hk).2; omega
+              have hkm : k.1 < m := by have := (𝒞.mp                 hk).2; omega
               rw [dif_pos hkm]
               exact (Be _ _ _ _).mp (p.2.2.1 ⟨k.1, hkm⟩ j)
           rw [hbij, A9 (fun k : Fin (m + 1) => p.1.2.1 k j) i, p.2.1.2.2.1 j]
@@ -5034,8 +5045,8 @@ lemma Dw (m : ℕ)
         simp only [hsum]; cases p.1.2.1 i j <;> simp [A0]
       . funext j
         dsimp only
-        simp only [Matrix.of_apply]
-        have hsum : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m + 1),
+        simp only [𝒰              ]
+        have hsum : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m + 1),
             (if hi : k.1 < m then
               A0 (p.1.1.1 ⟨k.1, hi⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).succ) - A0 (p.1.1.1 ⟨k.1, hi⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).castSucc)
             else if hi' : k.1 = m then
@@ -5046,17 +5057,17 @@ lemma Dw (m : ℕ)
             else
               A0 (p.1.1.1 ⟨2 * m - k.1, by omega⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).rev.succ) - A0 (p.1.1.1 ⟨2 * m - k.1, by omega⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).rev.castSucc))) =
             A0 (p.1.2.2 j) := by
-          have hsplit : Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m + 1) =
+          have hsplit : 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m + 1) =
               insert ⟨m, by omega⟩
-                (Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m)) := by
-            ext k; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert]
+                (𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m)) := by
+            ext k; simp only [𝒞                , 𝒠              , true_and, 𝒻                ]
             constructor
             . intro hk; by_cases hm : k.1 = m
               . left; exact Fin.ext hm
               . right; omega
             . rintro (rfl | hk) <;> (try dsimp) <;> omega
-          rw [hsplit, Finset.sum_insert (by simp)]
-          have htop : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+          rw [hsplit, 𝓰                 (by simp)]
+          have htop : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
               (if hi : k.1 < m then
                 A0 (p.1.1.1 ⟨k.1, hi⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).succ) - A0 (p.1.1.1 ⟨k.1, hi⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).castSucc)
               else if hi' : k.1 = m then
@@ -5067,7 +5078,7 @@ lemma Dw (m : ℕ)
               else
                 A0 (p.1.1.1 ⟨2 * m - k.1, by omega⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).rev.succ) - A0 (p.1.1.1 ⟨2 * m - k.1, by omega⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).rev.castSucc))) =
               A0 (p.1.2.1 (Fin.last m) ⟨j.1, by omega⟩) := by
-            have hbij : (∑ k ∈ Finset.univ.filter (fun k : Fin (2 * m + 1) => k.1 < m),
+            have hbij : (∑ k ∈ 𝒜.filter           (fun k : Fin (2 * m + 1) => k.1 < m),
                 (if hi : k.1 < m then
                   A0 (p.1.1.1 ⟨k.1, hi⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).succ) - A0 (p.1.1.1 ⟨k.1, hi⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).castSucc)
                 else if hi' : k.1 = m then
@@ -5077,14 +5088,14 @@ lemma Dw (m : ℕ)
                   else A0 (p.1.1.2 ⟨2 * m - j.1 + 1, by omega⟩) - A0 (p.1.1.2 ⟨2 * m - j.1, by omega⟩)
                 else
                   A0 (p.1.1.1 ⟨2 * m - k.1, by omega⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).rev.succ) - A0 (p.1.1.1 ⟨2 * m - k.1, by omega⟩ (⟨j.1, by omega⟩ : Fin (2 * m + 1)).rev.castSucc))) =
-                ∑ k ∈ Finset.univ.filter (fun k : Fin m => k.1 < (Fin.last m).1),
+                ∑ k ∈ 𝒜.filter           (fun k : Fin m => k.1 < (Fin.last m).1),
                   (A0 (p.1.2.1 k.succ ⟨j.1, by omega⟩) - A0 (p.1.2.1 k.castSucc ⟨j.1, by omega⟩)) := by
-              refine Finset.sum_bij (fun k hk => ⟨k.1, (Finset.mem_filter.mp hk).2⟩) ?_ ?_ ?_ ?_
+              refine 𝓈              (fun k hk => ⟨k.1, (𝒞.mp                 hk).2⟩) ?_ ?_ ?_ ?_
               . intro _ _; simp
               . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
               . intro k _; exact ⟨⟨k.1, by omega⟩, by simp [k.2], by ext; rfl⟩
               . intro k hk
-                have hkm : k.1 < m := (Finset.mem_filter.mp hk).2
+                have hkm : k.1 < m := (𝒞.mp                 hk).2
                 rw [dif_pos hkm]
                 exact (Be _ _ _ _).mp (p.2.2.1 ⟨k.1, hkm⟩ ⟨j.1, by omega⟩)
             rw [hbij, A9 (fun k : Fin (m + 1) =>
@@ -5125,7 +5136,7 @@ lemma G4 (m : ℕ) :
         have h2 : ∀ j : Fin m,
             (if Bq (hM j.castSucc) (hM j.succ) (vT (Fin.last m) ⟨j.1, by omega⟩) (vM j) then
               ω - 1 else 0) = ω - 1 := fun j => if_pos (hi.2 j)
-        simp_rw [h1, h2, Finset.prod_const, Finset.card_univ, Fintype.card_fin, <- pow_mul, <- pow_add]
+        simp_rw [h1, h2, 𝓜                , 𝓥               , 𝓡               , <- pow_mul, <- pow_add]
         congr 1; ring
       . rw [if_neg (fun hc => hi hc.2)]
         unfold Cd at hi
@@ -5135,12 +5146,12 @@ lemma G4 (m : ℕ) :
         . rcases hi h1 with ⟨j0, hj0⟩
           have hz : (∏ j : Fin m, if Bq (hM j.castSucc) (hM j.succ)
               (vT (Fin.last m) ⟨j.1, by omega⟩) (vM j) then ω - 1 else 0) = 0 :=
-            Finset.prod_eq_zero (Finset.mem_univ j0) (if_neg hj0)
+            𝒪                   (𝒠               j0) (if_neg hj0)
           rw [hz, mul_zero]
         . push Not at h1
           rcases h1 with ⟨i0, j0, hij0⟩
-          rw [Finset.prod_eq_zero (Finset.mem_univ i0)
-            (Finset.prod_eq_zero (Finset.mem_univ j0) (if_neg hij0)), zero_mul]
+          rw [𝒪                   (𝒠               i0)
+            (𝒪                   (𝒠               j0) (if_neg hij0)), zero_mul]
     . rw [if_neg hb, if_neg (fun hc => hb hc.1)]
   unfold At
   simp_rw [hwt]
@@ -5153,139 +5164,139 @@ lemma G4 (m : ℕ) :
           (ω - 1) ^ (2 * m * (m + 1)) else 0 := by
     symm
     dsimp only [A, B]
-    simp_rw [Fintype.sum_prod_type]
+    simp_rw [𝒣                    ]
   rw [hpack]
-  simp only [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
+  simp only [𝔶             , 𝔇                    , add_zero, 𝔲               , nsmul_eq_mul]
   rw [mul_comm]
   congr 1
-  have hcard_sub : (Finset.univ.filter (fun p : A × B =>
+  have hcard_sub : (𝒜.filter           (fun p : A × B =>
       Aq p.1.1 p.1.2 p.2.1 p.2.2 /\ Cd p.1.1 p.1.2 p.2.1 p.2.2)).card =
-      Fintype.card { p : A × B //
+      𝔐            { p : A × B //
         Aq p.1.1 p.1.2 p.2.1 p.2.2 /\ Cd p.1.1 p.1.2 p.2.1 p.2.2 } :=
-    (Fintype.card_subtype _).symm
-  have hcard_eq : Fintype.card { p : A × B //
+    (𝔢                    _).symm
+  have hcard_eq : 𝔐            { p : A × B //
       Aq p.1.1 p.1.2 p.2.1 p.2.2 /\ Cd p.1.1 p.1.2 p.2.1 p.2.2 } =
       a (2 * m + 1) := by
     unfold a
-    rw [<- Nat.card_eq_fintype_card, <- Nat.card_congr (Fq m)]
-    exact Nat.card_coe_set_eq
+    rw [<- 𝔡                       , <- 𝔹              (Fq m)]
+    exact 𝔯                  
       { M : Matrix (Fin (2 * m + 1)) (Fin (2 * m + 1)) ℤ | IsHalfTurnASM M }
   rw [hcard_sub, hcard_eq]
 lemma Cq (m : ℕ) (x y : Fin m -> QOmega) (z : QOmega) (k : Fin m) :
     ∃ p : Polynomial QOmega, p.natDegree <= 2 * m + 1 ∧
-      ∀ t : QOmega, At m (Function.update x k t) y z = p.eval t := by
+      ∀ t : QOmega, At m (𝒢               x k t) y z = p.eval t := by
   let termPoly (hT : Fin m -> Fin (2 * m + 2) -> Bool) (hM : Fin (m + 1) -> Bool)
       (vT : Fin (m + 1) -> Fin (2 * m + 1) -> Bool) (vM : Fin m -> Bool) : Polynomial QOmega :=
     if Aq hT hM vT vM then
       (∏ j : Fin (2 * m + 1),
-        Dg (A7 y z j) (hT k j.castSucc) (hT k j.succ) (vT k.castSucc j) (vT k.succ j)) * Polynomial.C
-        ((∏ i ∈ Finset.univ.erase k, ∏ j : Fin (2 * m + 1),
+        Dg (A7 y z j) (hT k j.castSucc) (hT k j.succ) (vT k.castSucc j) (vT k.succ j)) * 𝒥           
+        ((∏ i ∈ 𝒜.erase           k, ∏ j : Fin (2 * m + 1),
           W (x i) (A7 y z j) (hT i j.castSucc) (hT i j.succ) (vT i.castSucc j) (vT i.succ j)) * (∏ j : Fin m,
           W z (y j) (hM j.castSucc) (hM j.succ) (vT (Fin.last m) ⟨j.1, by omega⟩) (vM j)))
     else 0
   refine ⟨∑ hT, ∑ hM, ∑ vT, ∑ vM, termPoly hT hM vT vM, ?_, ?_⟩
-  . refine Polynomial.natDegree_sum_le_of_forall_le _ _ fun hT _ =>
-      Polynomial.natDegree_sum_le_of_forall_le _ _ fun hM _ =>
-      Polynomial.natDegree_sum_le_of_forall_le _ _ fun vT _ =>
-      Polynomial.natDegree_sum_le_of_forall_le _ _ fun vM _ => ?_
+  . refine 𝒼                                        _ _ fun hT _ =>
+      𝒼                                        _ _ fun hM _ =>
+      𝒼                                        _ _ fun vT _ =>
+      𝒼                                        _ _ fun vM _ => ?_
     dsimp only [termPoly]
     split_ifs
-    . refine le_trans Polynomial.natDegree_mul_le ?_
-      rw [Polynomial.natDegree_C, add_zero]
-      refine le_trans (Polynomial.natDegree_prod_le _ _) ?_
+    . refine le_trans 𝒿                           ?_
+      rw [𝓅                     , add_zero]
+      refine le_trans (𝔓                            _ _) ?_
       have hle : (∑ j : Fin (2 * m + 1),
           (Dg (A7 y z j) (hT k j.castSucc) (hT k j.succ)
             (vT k.castSucc j) (vT k.succ j)).natDegree) <= ∑ _j : Fin (2 * m + 1), 1 :=
-        Finset.sum_le_sum fun j _ => Dd _ _ _ _ _
+        𝔮                 fun j _ => Dd _ _ _ _ _
       simpa using hle
     . simp
   . intro t
     unfold At
-    simp only [Polynomial.eval_finsetSum]
-    refine Finset.sum_congr rfl fun hT _ => Finset.sum_congr rfl fun hM _ =>
-      Finset.sum_congr rfl fun vT _ => Finset.sum_congr rfl fun vM _ => ?_
+    simp only [𝓩                        ]
+    refine 𝒝                rfl fun hT _ => 𝒝                rfl fun hM _ =>
+      𝒝                rfl fun vT _ => 𝒝                rfl fun vM _ => ?_
     dsimp only [Ac, termPoly]
     split_ifs
-    . rw [<- Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ k), Polynomial.eval_mul, Polynomial.eval_prod, Polynomial.eval_C, mul_assoc]
+    . rw [<- 𝔈                     𝒜           _ (𝒠               k), 𝒱                  , 𝓋                   , 𝒴                , mul_assoc]
       refine congrArg₂ (· * ·) ?_ ?_
-      . refine Finset.prod_congr rfl fun j _ => ?_
-        rw [Function.update_self, E1]
+      . refine 𝒤                 rfl fun j _ => ?_
+        rw [𝒲                   , E1]
       . refine congrArg₂ (· * ·) ?_ rfl
-        refine Finset.prod_congr rfl fun i hi => Finset.prod_congr rfl fun j _ => ?_
-        rw [Function.update_of_ne (Finset.ne_of_mem_erase hi)]
+        refine 𝒤                 rfl fun i hi => 𝒤                 rfl fun j _ => ?_
+        rw [𝒦                     (𝔞                      hi)]
     . simp
 lemma Eu (m : ℕ) (x y : Fin m -> QOmega) (z : QOmega) (k : Fin m) :
     ∃ p : Polynomial QOmega, ∀ t : QOmega,
-      At m x (Function.update y k t) z = p.eval t := by
+      At m x (𝒢               y k t) z = p.eval t := by
   let colPoly (i : Fin m) (j : Fin (2 * m + 1)) (w e n s : Bool) : Polynomial QOmega :=
     if h1 : j.1 < m then
       if (⟨j.1, h1⟩ : Fin m) = k then Df (x i) w e n s
-      else Polynomial.C (W (x i) (y ⟨j.1, h1⟩) w e n s)
-    else if h2 : j.1 = m then Polynomial.C (W (x i) z w e n s)
+      else 𝒥            (W (x i) (y ⟨j.1, h1⟩) w e n s)
+    else if h2 : j.1 = m then 𝒥            (W (x i) z w e n s)
     else
       if (⟨2 * m - j.1, by omega⟩ : Fin m) = k then Df (x i) w e n s
-      else Polynomial.C (W (x i) (y ⟨2 * m - j.1, by omega⟩) w e n s)
+      else 𝒥            (W (x i) (y ⟨2 * m - j.1, by omega⟩) w e n s)
   let midPoly (j : Fin m) (w e n s : Bool) : Polynomial QOmega :=
-    if j = k then Df z w e n s else Polynomial.C (W z (y j) w e n s)
+    if j = k then Df z w e n s else 𝒥            (W z (y j) w e n s)
   refine ⟨∑ hT, ∑ hM, ∑ vT, ∑ vM, if Aq hT hM vT vM then
       (∏ i : Fin m, ∏ j : Fin (2 * m + 1),
         colPoly i j (hT i j.castSucc) (hT i j.succ) (vT i.castSucc j) (vT i.succ j)) * (∏ j : Fin m,
         midPoly j (hM j.castSucc) (hM j.succ) (vT (Fin.last m) ⟨j.1, by omega⟩) (vM j))
     else 0, fun t => ?_⟩
   unfold At
-  simp only [Polynomial.eval_finsetSum]
-  refine Finset.sum_congr rfl fun hT _ => Finset.sum_congr rfl fun hM _ =>
-    Finset.sum_congr rfl fun vT _ => Finset.sum_congr rfl fun vM _ => ?_
+  simp only [𝓩                        ]
+  refine 𝒝                rfl fun hT _ => 𝒝                rfl fun hM _ =>
+    𝒝                rfl fun vT _ => 𝒝                rfl fun vM _ => ?_
   dsimp only [Ac]
   split_ifs
-  . simp only [Polynomial.eval_mul, Polynomial.eval_prod]
+  . simp only [𝒱                  , 𝓋                   ]
     refine congrArg₂ (· * ·) ?_ ?_
-    . refine Finset.prod_congr rfl fun i _ => Finset.prod_congr rfl fun j _ => ?_
+    . refine 𝒤                 rfl fun i _ => 𝒤                 rfl fun j _ => ?_
       dsimp only [colPoly, A7]
       by_cases h1 : j.1 < m
       . rw [dif_pos h1, dif_pos h1]
         by_cases hjk : (⟨j.1, h1⟩ : Fin m) = k
-        . rw [if_pos hjk, hjk, Function.update_self, Cl]
-        . rw [if_neg hjk, Function.update_of_ne hjk, Polynomial.eval_C]
+        . rw [if_pos hjk, hjk, 𝒲                   , Cl]
+        . rw [if_neg hjk, 𝒦                     hjk, 𝒴                ]
       . by_cases h2 : j.1 = m
-        . rw [dif_neg h1, dif_pos h2, dif_neg h1, dif_pos h2, Polynomial.eval_C]
+        . rw [dif_neg h1, dif_pos h2, dif_neg h1, dif_pos h2, 𝒴                ]
         . rw [dif_neg h1, dif_neg h2, dif_neg h1, dif_neg h2]
           by_cases hjk : (⟨2 * m - j.1, by omega⟩ : Fin m) = k
-          . rw [if_pos hjk, hjk, Function.update_self, Cl]
-          . rw [if_neg hjk, Function.update_of_ne hjk, Polynomial.eval_C]
-    . refine Finset.prod_congr rfl fun j _ => ?_
+          . rw [if_pos hjk, hjk, 𝒲                   , Cl]
+          . rw [if_neg hjk, 𝒦                     hjk, 𝒴                ]
+    . refine 𝒤                 rfl fun j _ => ?_
       dsimp only [midPoly]
       by_cases hjk : j = k
-      . rw [if_pos hjk, hjk, Function.update_self, Cl]
-      . rw [if_neg hjk, Function.update_of_ne hjk, Polynomial.eval_C]
+      . rw [if_pos hjk, hjk, 𝒲                   , Cl]
+      . rw [if_neg hjk, 𝒦                     hjk, 𝒴                ]
   . simp
 lemma Et (m : ℕ) (x y : Fin m -> QOmega) :
     ∃ p : Polynomial QOmega, ∀ t : QOmega, At m x y t = p.eval t := by
   let colPoly (i : Fin m) (j : Fin (2 * m + 1)) (w e n s : Bool) : Polynomial QOmega :=
-    if h1 : j.1 < m then Polynomial.C (W (x i) (y ⟨j.1, h1⟩) w e n s)
+    if h1 : j.1 < m then 𝒥            (W (x i) (y ⟨j.1, h1⟩) w e n s)
     else if h2 : j.1 = m then Df (x i) w e n s
-    else Polynomial.C (W (x i) (y ⟨2 * m - j.1, by omega⟩) w e n s)
+    else 𝒥            (W (x i) (y ⟨2 * m - j.1, by omega⟩) w e n s)
   refine ⟨∑ hT, ∑ hM, ∑ vT, ∑ vM, if Aq hT hM vT vM then
       (∏ i : Fin m, ∏ j : Fin (2 * m + 1),
         colPoly i j (hT i j.castSucc) (hT i j.succ) (vT i.castSucc j) (vT i.succ j)) * (∏ j : Fin m,
         Dg (y j) (hM j.castSucc) (hM j.succ) (vT (Fin.last m) ⟨j.1, by omega⟩) (vM j))
     else 0, fun t => ?_⟩
   unfold At
-  simp only [Polynomial.eval_finsetSum]
-  refine Finset.sum_congr rfl fun hT _ => Finset.sum_congr rfl fun hM _ =>
-    Finset.sum_congr rfl fun vT _ => Finset.sum_congr rfl fun vM _ => ?_
+  simp only [𝓩                        ]
+  refine 𝒝                rfl fun hT _ => 𝒝                rfl fun hM _ =>
+    𝒝                rfl fun vT _ => 𝒝                rfl fun vM _ => ?_
   dsimp only [Ac]
   split_ifs
-  . simp only [Polynomial.eval_mul, Polynomial.eval_prod]
+  . simp only [𝒱                  , 𝓋                   ]
     refine congrArg₂ (· * ·) ?_ ?_
-    . refine Finset.prod_congr rfl fun i _ => Finset.prod_congr rfl fun j _ => ?_
+    . refine 𝒤                 rfl fun i _ => 𝒤                 rfl fun j _ => ?_
       dsimp only [colPoly, A7]
       by_cases h1 : j.1 < m
-      . rw [dif_pos h1, dif_pos h1, Polynomial.eval_C]
+      . rw [dif_pos h1, dif_pos h1, 𝒴                ]
       . by_cases h2 : j.1 = m
         . rw [dif_neg h1, dif_pos h2, dif_neg h1, dif_pos h2, Cl]
-        . rw [dif_neg h1, dif_neg h2, dif_neg h1, dif_neg h2, Polynomial.eval_C]
-    . refine Finset.prod_congr rfl fun j _ => by rw [E1]
+        . rw [dif_neg h1, dif_neg h2, dif_neg h1, dif_neg h2, 𝒴                ]
+    . refine 𝒤                 rfl fun j _ => by rw [E1]
   . simp
 lemma El {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
     (k : Fin m) (hk : k.1 + 1 < m) :
@@ -5325,7 +5336,7 @@ lemma El {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
     hi.1 (Fin.ext (by have := congrArg Fin.val h; dsimp [r1] at this; simp at this; omega))
   let restProd (x0 : Fin m -> QOmega) (hTR : HTRest) (hM : Fin (m + 1) -> Bool)
       (vTR : VTRest) (vM : Fin m -> Bool) : QOmega :=
-    (∏ i ∈ (Finset.univ : Finset (Fin m)) \ S2,
+    (∏ i ∈ (𝒜           : Finset (Fin m)) \ S2,
       if hi : i ≠ k /\ i ≠ k' then
         ∏ j : Fin (2 * m + 1),
           W (x0 i) (A7 y z j) (hTR ⟨i, hi⟩ j.castSucc) (hTR ⟨i, hi⟩ j.succ)
@@ -5341,21 +5352,21 @@ lemma El {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
           else 0 := by
     intro x0
     unfold At
-    rw [Fintype.sum_equiv eH _ (fun pH => ∑ hM, ∑ vT, ∑ vM, Ac x0 y z (eH.symm pH) hM vT vM)
+    rw [𝒯                 eH _ (fun pH => ∑ hM, ∑ vT, ∑ vM, Ac x0 y z (eH.symm pH) hM vT vM)
       (fun hT => by simp)]
-    rw [Fintype.sum_prod_type, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun hTR _ => ?_
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun hM _ => ?_
+    rw [𝒣                    , 𝒩              ]
+    refine 𝒝                rfl fun hTR _ => ?_
+    rw [𝒩              ]
+    refine 𝒝                rfl fun hM _ => ?_
     trans (∑ pV, ∑ pM : (Fin (2 * m + 2) -> Bool) × (Fin (2 * m + 2) -> Bool), ∑ vM,
         Ac x0 y z (eH.symm (pM, hTR)) hM (eV.symm pV) vM)
-    . rw [Finset.sum_comm]
-      refine Fintype.sum_equiv eV _ _ (fun vT => by simp)
-    rw [Fintype.sum_prod_type, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun vTR _ => ?_
-    conv_lhs => arg 2; ext mv; rw [Finset.sum_comm]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun vM _ => ?_
+    . rw [𝒩              ]
+      refine 𝒯                 eV _ _ (fun vT => by simp)
+    rw [𝒣                    , 𝒩              ]
+    refine 𝒝                rfl fun vTR _ => ?_
+    conv_lhs => arg 2; ext mv; rw [𝒩              ]
+    rw [𝒩              ]
+    refine 𝒝                rfl fun vM _ => ?_
     have hHk : ∀ h2 h1, eH.symm ((h2, h1), hTR) k = h2 := fun _ _ => by simp [eH, B9]
     have hHk' : ∀ h2 h1, eH.symm ((h2, h1), hTR) k' = h1 := fun _ _ => by
       simp [eH, B9, hkk'.symm]
@@ -5391,14 +5402,14 @@ lemma El {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
         . rw [hVR mv ⟨Fin.last m, hr1_neL.symm⟩]; exact hrT
         . intro j; rw [hVR mv ⟨Fin.last m, hr1_neL.symm⟩]; exact hrS j
     by_cases hRB : RestBdry hTR hM vTR vM
-    . rw [if_pos hRB, F1, Finset.mul_sum]
-      simp_rw [Finset.mul_sum, mul_ite, mul_zero, Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun mv _ => ?_
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun h1 _ => Finset.sum_congr rfl fun h2 _ => ?_
+    . rw [if_pos hRB, F1, 𝒳             ]
+      simp_rw [𝒳             , mul_ite, mul_zero, 𝒣                    ]
+      refine 𝒝                rfl fun mv _ => ?_
+      rw [𝒩              ]
+      refine 𝒝                rfl fun h1 _ => 𝒝                rfl fun h2 _ => ?_
       simp only [Ac, hbdry_iff, hRB, true_and]
       split_ifs
-      . rw [<- Finset.prod_sdiff (Finset.subset_univ S2)]
+      . rw [<- 𝓼                 (𝓭                  S2)]
         have hS2 : (∏ i ∈ S2, ∏ j : Fin (2 * m + 1),
             W (x0 i) (A7 y z j)
               (eH.symm ((h2, h1), hTR) i j.castSucc) (eH.symm ((h2, h1), hTR) i j.succ)
@@ -5408,10 +5419,10 @@ lemma El {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
                 (vTR ⟨k'.succ, hk'_sc_ne⟩ j) * W (x0 k) (A7 y z j) (h2 j.castSucc) (h2 j.succ)
                 (vTR ⟨k.castSucc, hk_cs_ne⟩ j) (mv j) := by
           dsimp only [S2]
-          rw [Finset.prod_insert (by simp [hkk']), Finset.prod_singleton,
-              Finset.prod_mul_distrib, mul_comm]
+          rw [𝓁                  (by simp [hkk']), 𝓴                    ,
+              𝒬                      , mul_comm]
           simp only [hHk, hHk', hk_sc, hk'_cs, hVr1, hVR mv ⟨k.castSucc, hk_cs_ne⟩, hVR mv ⟨k'.succ, hk'_sc_ne⟩]
-        have hRest : (∏ i ∈ Finset.univ \ S2, ∏ j : Fin (2 * m + 1),
+        have hRest : (∏ i ∈ 𝒜           \ S2, ∏ j : Fin (2 * m + 1),
             W (x0 i) (A7 y z j)
               (eH.symm ((h2, h1), hTR) i j.castSucc) (eH.symm ((h2, h1), hTR) i j.succ)
               (eV.symm (mv, vTR) i.castSucc j) (eV.symm (mv, vTR) i.succ j)) * (∏ j : Fin m, W z (y j) (hM j.castSucc) (hM j.succ)
@@ -5419,21 +5430,21 @@ lemma El {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
             restProd x0 hTR hM vTR vM := by
           dsimp only [restProd]
           refine congrArg₂ (· * ·) ?_ ?_
-          . refine Finset.prod_congr rfl fun i hi => ?_
+          . refine 𝒤                 rfl fun i hi => ?_
             have hnot : i ≠ k /\ i ≠ k' := by
-              simp only [Finset.mem_sdiff, Finset.mem_univ, true_and, S2, Finset.mem_insert, Finset.mem_singleton, not_or] at hi
+              simp only [𝔄               , 𝒠              , true_and, S2, 𝒻                , 𝓸                   , not_or] at hi
               exact hi
             rw [dif_pos hnot]
-            refine Finset.prod_congr rfl fun j _ => ?_
+            refine 𝒤                 rfl fun j _ => ?_
             rw [hHR h2 h1 ⟨i, hnot⟩, hVR mv ⟨i.castSucc, hcs_ne hnot⟩, hVR mv ⟨i.succ, hsc_ne hnot⟩]
-          . refine Finset.prod_congr rfl fun j _ => ?_
+          . refine 𝒤                 rfl fun j _ => ?_
             rw [hVR mv ⟨Fin.last m, hr1_neL.symm⟩]
         rw [mul_assoc, mul_comm (∏ i ∈ S2, _), <- mul_assoc, hRest, hS2]
       . rfl
     . rw [if_neg hRB]
-      simp_rw [Fintype.sum_prod_type]
-      refine Finset.sum_eq_zero fun mv _ => Finset.sum_eq_zero fun h2 _ =>
-        Finset.sum_eq_zero fun h1 _ => ?_
+      simp_rw [𝒣                    ]
+      refine 𝒡                  fun mv _ => 𝒡                  fun h2 _ =>
+        𝒡                  fun h1 _ => ?_
       simp [Ac, hbdry_iff, hRB]
   let x' : Fin m -> QOmega := x ∘ Equiv.swap k k'
   have hx'_k : x' k = x k' := by simp [x']
@@ -5441,19 +5452,19 @@ lemma El {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
   have hrest_eq : ∀ hTR hM vTR vM, restProd x' hTR hM vTR vM = restProd x hTR hM vTR vM := by
     intro hTR hM vTR vM
     dsimp only [restProd]
-    refine congrArg₂ (· * ·) (Finset.prod_congr rfl fun i _ => ?_) rfl
+    refine congrArg₂ (· * ·) (𝒤                 rfl fun i _ => ?_) rfl
     split_ifs with hnot
-    . refine Finset.prod_congr rfl fun j _ => ?_
+    . refine 𝒤                 rfl fun j _ => ?_
       simp [x', Equiv.swap_apply_of_ne_of_ne hnot.1 hnot.2]
     . rfl
-  rw [hdecomp x, hdecomp x', Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun hTR _ => ?_
-  rw [Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun hM _ => ?_
-  rw [Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun vTR _ => ?_
-  rw [Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun vM _ => ?_
+  rw [hdecomp x, hdecomp x', 𝒳             , 𝒳             ]
+  refine 𝒝                rfl fun hTR _ => ?_
+  rw [𝒳             , 𝒳             ]
+  refine 𝒝                rfl fun hM _ => ?_
+  rw [𝒳             , 𝒳             ]
+  refine 𝒝                rfl fun vTR _ => ?_
+  rw [𝒳             , 𝒳             ]
+  refine 𝒝                rfl fun vM _ => ?_
   split_ifs
   . rw [hrest_eq, hx'_k, hx'_k']
     have hsw := Fh (x k') (x k) (A7 y z)
@@ -5466,8 +5477,8 @@ lemma D4 {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
   let k' : Fin m := ⟨k.1 + 1, hk⟩
   obtain ⟨p1, _, hp1⟩ := Cq m x y z k
   have hupd_swap : ∀ t : QOmega,
-      (Function.update x k t) ∘ Equiv.swap k k' =
-        Function.update (x ∘ Equiv.swap k k') k' t := by
+      (𝒢               x k t) ∘ Equiv.swap k k' =
+        𝒢               (x ∘ Equiv.swap k k') k' t := by
     intro t; funext i
     by_cases hi : i = k'
     . subst hi; simp
@@ -5477,32 +5488,32 @@ lemma D4 {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
   obtain ⟨p2, _, hp2⟩ := Cq m (x ∘ Equiv.swap k k') y z k'
   let p : Polynomial QOmega := p2 - p1
   have hp_ev : ∀ t : QOmega,
-      At m ((Function.update x k t) ∘ Equiv.swap k k') y z - At m (Function.update x k t) y z = p.eval t := fun t => by
+      At m ((𝒢               x k t) ∘ Equiv.swap k k') y z - At m (𝒢               x k t) y z = p.eval t := fun t => by
     rw [hupd_swap t, hp2 t, hp1 t]; simp [p]
-  let N : ℕ := Nat.ceil (ω ^ 2 * x k').re + 1
+  let N : ℕ := 𝔭        (ω ^ 2 * x k').re + 1
   have hp0 : p = 0 := by
     apply Ca p N
     intro n hn
     rw [<- hp_ev ((n : ℕ) : QOmega)]
     have hkk' : k' ≠ k := fun h => by have := congrArg Fin.val h; dsimp [k'] at this; omega
-    have hupd_k' : Function.update x k ((n : ℕ) : QOmega) k' = x k' :=
-      Function.update_of_ne hkk' _ _
+    have hupd_k' : 𝒢               x k ((n : ℕ) : QOmega) k' = x k' :=
+      𝒦                     hkk' _ _
     have hfac_ne : ω * x k' - ω ^ 2 * ((n : ℕ) : QOmega) ≠ 0 := by
       intro h0
       have hmul := congrArg (ω * ·) (sub_eq_zero.mp h0)
       rw [<- mul_assoc, <- mul_assoc, <- sq, <- pow_succ', show 1 + 2 = 3 by rfl, ω_cube, one_mul] at hmul
       have hre := congrArg QOmega.re hmul
       simp only [QOmega.natCast_re] at hre
-      have hle : (ω ^ 2 * x k').re <= (Nat.ceil (ω ^ 2 * x k').re : ℚ) := Nat.le_ceil _
-      have hlt : (Nat.ceil (ω ^ 2 * x k').re : ℚ) < (n : ℚ) := by
-        exact_mod_cast (show Nat.ceil (ω ^ 2 * x k').re < n by omega)
+      have hle : (ω ^ 2 * x k').re <= (𝔭        (ω ^ 2 * x k').re : ℚ) := Nat.le_ceil _
+      have hlt : (𝔭        (ω ^ 2 * x k').re : ℚ) < (n : ℚ) := by
+        exact_mod_cast (show 𝔭        (ω ^ 2 * x k').re < n by omega)
       linarith
-    have heq := El (Function.update x k ((n : ℕ) : QOmega)) y z k hk
-    rw [hupd_k', Function.update_self] at heq
+    have heq := El (𝒢               x k ((n : ℕ) : QOmega)) y z k hk
+    rw [hupd_k', 𝒲                   ] at heq
     exact sub_eq_zero.mpr (mul_left_cancel₀ hfac_ne heq).symm
-  have hself : Function.update x k (x k) = x := Function.update_eq_self k x
+  have hself : 𝒢               x k (x k) = x := 𝓾                       k x
   have h0 := hp_ev (x k)
-  rw [hself, hp0, Polynomial.eval_zero] at h0
+  rw [hself, hp0, 𝔆                   ] at h0
   exact sub_eq_zero.mp h0
 lemma F6 {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
     (i : Fin (m + 1)) :
@@ -5523,7 +5534,7 @@ lemma F6 {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
       let x2 : Fin (m + 1) -> QOmega := x1 ∘ Equiv.swap 0 j'
       have hcomp : x ∘ Equiv.swap 0 ⟨d + 1, hd⟩ = x2 ∘ Equiv.swap j' j1 := by
         funext a
-        dsimp only [x2, x1, Function.comp_apply]
+        dsimp only [x2, x1, 𝒵                  ]
         congr 1
         have h0j' : (0 : Fin (m + 1)) ≠ j' := fun h => hd0 (congrArg Fin.val h).symm
         have h0j1 : (0 : Fin (m + 1)) ≠ j1 := fun h => by
@@ -5658,11 +5669,11 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
     fun _ _ _ _ => inferInstanceAs (Decidable (_ /\ _ /\ _ /\ _ /\ _))
   let restProd (y0 : Fin m -> QOmega) (hTR : HTRest) (hMR : HMRest)
       (vTR : VTRest) (vMR : VMRest) : QOmega :=
-    (∏ j ∈ (Finset.univ : Finset (Fin (2 * m + 1))) \ S4, ∏ i : Fin m,
+    (∏ j ∈ (𝒜           : Finset (Fin (2 * m + 1))) \ S4, ∏ i : Fin m,
         if hj : j ≠ j1 /\ j ≠ j2 /\ j ≠ j3 /\ j ≠ j4 then
           W (x i) (A7 y0 z j) (hTR ⟨j.castSucc, hcw_of hj⟩ i) (hTR ⟨j.succ, hce_of hj⟩ i)
             (vTR ⟨j, hj⟩ i.castSucc) (vTR ⟨j, hj⟩ i.succ)
-        else 1) * (∏ j ∈ (Finset.univ : Finset (Fin m)) \ S2m,
+        else 1) * (∏ j ∈ (𝒜           : Finset (Fin m)) \ S2m,
       if hj : j ≠ k /\ j ≠ k' then
         W z (y0 j) (hMR ⟨j.castSucc, hcmw_of hj⟩) (hMR ⟨j.succ, hcme_of hj⟩)
           (vTR ⟨⟨j.1, by omega⟩, hj_to_left hj⟩ (Fin.last m)) (vMR ⟨j, hj⟩)
@@ -5690,30 +5701,30 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
       have hrev : j1.rev = j4 := by ext; simp [Fin.val_rev, j1, j4]
       rw [<- hrev, E0, hy1]
     unfold At
-    rw [Fintype.sum_equiv eHT _ (fun pHT => ∑ hM, ∑ vT, ∑ vM, Ac x y0 z (eHT.symm pHT) hM vT vM) (fun _ => by simp)]
-    rw [Fintype.sum_prod_type, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun hTR _ => ?_
+    rw [𝒯                 eHT _ (fun pHT => ∑ hM, ∑ vT, ∑ vM, Ac x y0 z (eHT.symm pHT) hM vT vM) (fun _ => by simp)]
+    rw [𝒣                    , 𝒩              ]
+    refine 𝒝                rfl fun hTR _ => ?_
     trans (∑ pHM, ∑ pM, ∑ vT, ∑ vM,
         Ac x y0 z (eHT.symm (pM, hTR)) (eHM.symm pHM) vT vM)
-    . rw [Finset.sum_comm]; refine Fintype.sum_equiv eHM _ _ (fun _ => by simp)
-    rw [Fintype.sum_prod_type, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun hMR _ => ?_
+    . rw [𝒩              ]; refine 𝒯                 eHM _ _ (fun _ => by simp)
+    rw [𝒣                    , 𝒩              ]
+    refine 𝒝                rfl fun hMR _ => ?_
     trans (∑ pVT, ∑ mhM, ∑ pM, ∑ vM,
         Ac x y0 z (eHT.symm (pM, hTR)) (eHM.symm (mhM, hMR)) (eVT.symm pVT) vM)
-    . conv_lhs => arg 2; ext mhM; rw [Finset.sum_comm]
-      rw [Finset.sum_comm]
-      refine Fintype.sum_equiv eVT _ _ (fun _ => by simp)
-    rw [Fintype.sum_prod_type, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun vTR _ => ?_
+    . conv_lhs => arg 2; ext mhM; rw [𝒩              ]
+      rw [𝒩              ]
+      refine 𝒯                 eVT _ _ (fun _ => by simp)
+    rw [𝒣                    , 𝒩              ]
+    refine 𝒝                rfl fun vTR _ => ?_
     trans (∑ pVM, ∑ pV4, ∑ mhM, ∑ pM,
         Ac x y0 z (eHT.symm (pM, hTR)) (eHM.symm (mhM, hMR))
           (eVT.symm (pV4, vTR)) (eVM.symm pVM))
-    . conv_lhs => arg 2; ext pV4; arg 2; ext mhM; rw [Finset.sum_comm]
-      conv_lhs => arg 2; ext pV4; rw [Finset.sum_comm]
-      rw [Finset.sum_comm]
-      refine Fintype.sum_equiv eVM _ _ (fun _ => by simp)
-    rw [Fintype.sum_prod_type, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun vMR _ => ?_
+    . conv_lhs => arg 2; ext pV4; arg 2; ext mhM; rw [𝒩              ]
+      conv_lhs => arg 2; ext pV4; rw [𝒩              ]
+      rw [𝒩              ]
+      refine 𝒯                 eVM _ _ (fun _ => by simp)
+    rw [𝒣                    , 𝒩              ]
+    refine 𝒝                rfl fun vMR _ => ?_
     have hHT_c1 : ∀ mh1t mh2 i, eHT.symm ((mh1t, mh2), hTR) i c1 = mh1t i := fun _ _ _ => by
       simp [eHT, B8, B9]
     have hHT_c2 : ∀ mh1t mh2 i, eHT.symm ((mh1t, mh2), hTR) i c2 = mh2 i := fun _ _ _ => by
@@ -5823,35 +5834,35 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
                 (Fin.snoc (α := fun _ => Bool) v2t v2b i.succ)) * (∏ i : Fin m,
               W (x i) (y0 k') (hTR ⟨j3.castSucc, hj3w⟩ i) (mh2 i) (v3 i.castSucc) (v3 i.succ) * W (x i) (y0 k) (mh2 i) (hTR ⟨j4.succ, hj4e⟩ i) (v4 i.castSucc) (v4 i.succ)) := by
         intro v1t v2t v3 v4 v1b v2b mh1t mh2 mhM
-        rw [Finset.prod_comm, <- Finset.prod_sdiff (Finset.subset_univ S4), <- Finset.prod_sdiff (Finset.subset_univ S2m)]
-        have htop_rest : (∏ j ∈ Finset.univ \ S4, ∏ i : Fin m,
+        rw [𝔳               , <- 𝓼                 (𝓭                  S4), <- 𝓼                 (𝓭                  S2m)]
+        have htop_rest : (∏ j ∈ 𝒜           \ S4, ∏ i : Fin m,
             W (x i) (A7 y0 z j)
               (eHT.symm ((mh1t, mh2), hTR) i j.castSucc) (eHT.symm ((mh1t, mh2), hTR) i j.succ)
               (eVT.symm (((v1t, v2t), (v3, v4)), vTR) i.castSucc j)
               (eVT.symm (((v1t, v2t), (v3, v4)), vTR) i.succ j)) =
-            ∏ j ∈ Finset.univ \ S4, ∏ i : Fin m,
+            ∏ j ∈ 𝒜           \ S4, ∏ i : Fin m,
               if hj : j ≠ j1 /\ j ≠ j2 /\ j ≠ j3 /\ j ≠ j4 then
                 W (x i) (A7 y0 z j)
                   (hTR ⟨j.castSucc, hcw_of hj⟩ i) (hTR ⟨j.succ, hce_of hj⟩ i)
                   (vTR ⟨j, hj⟩ i.castSucc) (vTR ⟨j, hj⟩ i.succ)
               else 1 := by
-          refine Finset.prod_congr rfl fun j hj => Finset.prod_congr rfl fun i _ => ?_
+          refine 𝒤                 rfl fun j hj => 𝒤                 rfl fun i _ => ?_
           have hnot : j ≠ j1 /\ j ≠ j2 /\ j ≠ j3 /\ j ≠ j4 := by
-            simp only [Finset.mem_sdiff, Finset.mem_univ, true_and, S4, Finset.mem_insert, Finset.mem_singleton, not_or] at hj
+            simp only [𝔄               , 𝒠              , true_and, S4, 𝒻                , 𝓸                   , not_or] at hj
             exact ⟨hj.1, hj.2.1, hj.2.2.1, hj.2.2.2⟩
           rw [dif_pos hnot, hHT_R mh1t mh2 ⟨j.castSucc, hcw_of hnot⟩ i, hHT_R mh1t mh2 ⟨j.succ, hce_of hnot⟩ i, hVT_R v1t v2t v3 v4 ⟨j, hnot⟩ i.castSucc, hVT_R v1t v2t v3 v4 ⟨j, hnot⟩ i.succ]
-        have hmid_rest : (∏ j ∈ Finset.univ \ S2m,
+        have hmid_rest : (∏ j ∈ 𝒜           \ S2m,
             W z (y0 j) (eHM.symm (mhM, hMR) j.castSucc) (eHM.symm (mhM, hMR) j.succ)
               (eVT.symm (((v1t, v2t), (v3, v4)), vTR) (Fin.last m) ⟨j.1, by omega⟩)
               (eVM.symm ((v1b, v2b), vMR) j)) =
-            ∏ j ∈ Finset.univ \ S2m,
+            ∏ j ∈ 𝒜           \ S2m,
               if hj : j ≠ k /\ j ≠ k' then
                 W z (y0 j) (hMR ⟨j.castSucc, hcmw_of hj⟩) (hMR ⟨j.succ, hcme_of hj⟩)
                   (vTR ⟨⟨j.1, by omega⟩, hj_to_left hj⟩ (Fin.last m)) (vMR ⟨j, hj⟩)
               else 1 := by
-          refine Finset.prod_congr rfl fun j hj => ?_
+          refine 𝒤                 rfl fun j hj => ?_
           have hnot : j ≠ k /\ j ≠ k' := by
-            simp only [Finset.mem_sdiff, Finset.mem_univ, true_and, S2m, Finset.mem_insert, Finset.mem_singleton, not_or] at hj
+            simp only [𝔄               , 𝒠              , true_and, S2m, 𝒻                , 𝓸                   , not_or] at hj
             exact hj
           rw [dif_pos hnot, hHM_R mhM ⟨j.castSucc, hcmw_of hnot⟩, hHM_R mhM ⟨j.succ, hcme_of hnot⟩, hVT_R v1t v2t v3 v4 ⟨⟨j.1, by omega⟩, hj_to_left hnot⟩ (Fin.last m), hVM_R v1b v2b ⟨j, hnot⟩]
         have hS4 : (∏ j ∈ S4, ∏ i : Fin m,
@@ -5863,11 +5874,11 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
               W (x i) (y0 k) (hTR ⟨j1.castSucc, hj1w⟩ i) (mh1t i) (v1t i.castSucc) (v1t i.succ) * W (x i) (y0 k') (mh1t i) (hTR ⟨j2.succ, hj2e⟩ i) (v2t i.castSucc) (v2t i.succ)) * (∏ i : Fin m,
               W (x i) (y0 k') (hTR ⟨j3.castSucc, hj3w⟩ i) (mh2 i) (v3 i.castSucc) (v3 i.succ) * W (x i) (y0 k) (mh2 i) (hTR ⟨j4.succ, hj4e⟩ i) (v4 i.castSucc) (v4 i.succ)) := by
           dsimp only [S4]
-          rw [Finset.prod_insert (by simp [hj12, hj13, hj14]),
-              Finset.prod_insert (by simp [hj23, hj24]),
-              Finset.prod_insert (by simp [hj34]),
-              Finset.prod_singleton]
-          simp_rw [Finset.prod_mul_distrib]
+          rw [𝓁                  (by simp [hj12, hj13, hj14]),
+              𝓁                  (by simp [hj23, hj24]),
+              𝓁                  (by simp [hj34]),
+              𝓴                    ]
+          simp_rw [𝒬                      ]
           simp only [hy1, hy2, hy3, hy4, hj1e, hj2w, hj3e, hj4w, hHT_c1, hHT_c2, hVT_1, hVT_2, hVT_3, hVT_4]
           simp_rw [hHT_R mh1t mh2 ⟨j1.castSucc, hj1w⟩, hHT_R mh1t mh2 ⟨j2.succ, hj2e⟩, hHT_R mh1t mh2 ⟨j3.castSucc, hj3w⟩, hHT_R mh1t mh2 ⟨j4.succ, hj4e⟩]
           ring
@@ -5877,7 +5888,7 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
               (eVM.symm ((v1b, v2b), vMR) j)) =
             W z (y0 k) (hMR ⟨k.castSucc, hk_cs_ne⟩) mhM (v1t (Fin.last m)) v1b * W z (y0 k') mhM (hMR ⟨k'.succ, hk'_sc_ne⟩) (v2t (Fin.last m)) v2b := by
           dsimp only [S2m]
-          rw [Finset.prod_insert (by simp [hkk']), Finset.prod_singleton]
+          rw [𝓁                  (by simp [hkk']), 𝓴                    ]
           have hj1eq : (⟨k.1, by omega⟩ : Fin (2 * m + 1)) = j1 := rfl
           have hj2eq : (⟨k'.1, by omega⟩ : Fin (2 * m + 1)) = j2 := rfl
           rw [hj1eq, hj2eq, hk_sc, hk'_cs, hHM_cM, hHM_R mhM ⟨k.castSucc, hk_cs_ne⟩, hHM_R mhM ⟨k'.succ, hk'_sc_ne⟩, hVT_1, hVT_2, hVM_k, hVM_k']
@@ -5895,7 +5906,7 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
               W (x i) (y0 k) (hTR ⟨j1.castSucc, hj1w⟩ i) (mh1t i) (v1t i.castSucc) (v1t i.succ) * W (x i) (y0 k') (mh1t i) (hTR ⟨j2.succ, hj2e⟩ i) (v2t i.castSucc) (v2t i.succ)) * (W z (y0 k) (hMR ⟨k.castSucc, hk_cs_ne⟩) mhM (v1t (Fin.last m)) v1b * W z (y0 k') mhM (hMR ⟨k'.succ, hk'_sc_ne⟩) (v2t (Fin.last m)) v2b) := by
           rw [Fin.prod_univ_castSucc]
           congr 1
-          . refine Finset.prod_congr rfl fun i _ => ?_
+          . refine 𝒤                 rfl fun i _ => ?_
             have h2 : i.castSucc.succ = i.succ.castSucc := rfl
             simp only [xL, Fin.snoc_castSucc, h2]
           . have hscL : (Fin.last m).succ = Fin.last (m + 1) := rfl
@@ -5933,7 +5944,7 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
               (eVT.symm (((v1t, v2t), (v3, v4)), vTR)) (eVM.symm ((v1b, v2b), vMR)) :=
             fun h => hcond ((hbdry_iff mh1t mh2 mhM v1t v2t v3 v4 v1b v2b).mp h).2
           rw [if_neg hNB, if_neg hcond]
-      simp_rw [Fintype.sum_prod_type, hterm]
+      simp_rw [𝒣                    , hterm]
       have hstrip : (∑ s1 : Bool, ∑ s2 : Bool,
           Au xL (y0 k) (y0 k')
             (Fin.snoc (hTR ⟨j1.castSucc, hj1w⟩) (hMR ⟨k.castSucc, hk_cs_ne⟩))
@@ -5955,7 +5966,7 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
                 ∏ i : Fin m,
                   W (x i) (y0 k') (hTR ⟨j3.castSucc, hj3w⟩ i) (mh2 i) (v3 i.castSucc) (v3 i.succ) * W (x i) (y0 k) (mh2 i) (hTR ⟨j4.succ, hj4e⟩ i) (v4 i.castSucc) (v4 i.succ)
               else 0) := by
-        refine Finset.sum_congr rfl fun s1 _ => Finset.sum_congr rfl fun s2 _ => ?_
+        refine 𝒝                rfl fun s1 _ => 𝒝                rfl fun s2 _ => ?_
         rw [Dl, Dl]
       rw [hstrip]
       have hreidx : (∑ v1b : Bool, ∑ v2b : Bool, ∑ v1t : Fin (m + 1) -> Bool, ∑ v2t : Fin (m + 1) -> Bool, ∑ v3 : Fin (m + 1) -> Bool, ∑ v4 : Fin (m + 1) -> Bool, ∑ mhM : Bool, ∑ mh1t : Fin m -> Bool, ∑ mh2 : Fin m -> Bool,
@@ -6003,35 +6014,35 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
             ∑ v1b : Bool, ∑ v2b : Bool, ∑ v1t : Fin (m + 1) -> Bool, ∑ v2t : Fin (m + 1) -> Bool, ∑ v3 : Fin (m + 1) -> Bool, ∑ v4 : Fin (m + 1) -> Bool, ∑ mhM : Bool, ∑ mh1t : Fin m -> Bool, ∑ mh2 : Fin m -> Bool,
               G6 (Al (m + 1) (v1t, v1b)) (Al (m + 1) (v2t, v2b))
                 v3 v4 (Al m (mh1t, mhM)) mh2 := by
-          rw [Fintype.sum_equiv (Al (m + 1)).symm _
+          rw [𝒯                 (Al (m + 1)).symm _
               (fun p1 => ∑ v2, ∑ v3, ∑ v4, ∑ mh1, ∑ mh2,
                 G6 (Al (m + 1) p1) v2 v3 v4 mh1 mh2) (fun _ => by simp)]
-          rw [Fintype.sum_prod_type, Finset.sum_comm]
-          refine Finset.sum_congr rfl fun v1b _ => ?_
+          rw [𝒣                    , 𝒩              ]
+          refine 𝒝                rfl fun v1b _ => ?_
           trans (∑ v1t : Fin (m + 1) -> Bool, ∑ v2b : Bool, ∑ v2t : Fin (m + 1) -> Bool, ∑ v3, ∑ v4, ∑ mh1, ∑ mh2,
                 G6 (Al (m + 1) (v1t, v1b)) (Al (m + 1) (v2t, v2b))
                   v3 v4 mh1 mh2)
-          . refine Finset.sum_congr rfl fun v1t _ => ?_
-            rw [Fintype.sum_equiv (Al (m + 1)).symm _
+          . refine 𝒝                rfl fun v1t _ => ?_
+            rw [𝒯                 (Al (m + 1)).symm _
                 (fun p2 => ∑ v3, ∑ v4, ∑ mh1, ∑ mh2,
                   G6 (Al (m + 1) (v1t, v1b)) (Al (m + 1) p2)
                     v3 v4 mh1 mh2) (fun _ => by simp)]
-            rw [Fintype.sum_prod_type, Finset.sum_comm]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun v2b _ =>
-            Finset.sum_congr rfl fun v1t _ => Finset.sum_congr rfl fun v2t _ =>
-            Finset.sum_congr rfl fun v3 _ => Finset.sum_congr rfl fun v4 _ => ?_
-          rw [Fintype.sum_equiv (Al m).symm _
+            rw [𝒣                    , 𝒩              ]
+          rw [𝒩              ]
+          refine 𝒝                rfl fun v2b _ =>
+            𝒝                rfl fun v1t _ => 𝒝                rfl fun v2t _ =>
+            𝒝                rfl fun v3 _ => 𝒝                rfl fun v4 _ => ?_
+          rw [𝒯                 (Al m).symm _
               (fun pm => ∑ mh2, G6 (Al (m + 1) (v1t, v1b))
                 (Al (m + 1) (v2t, v2b)) v3 v4 (Al m pm) mh2) (fun _ => by simp)]
-          rw [Fintype.sum_prod_type, Finset.sum_comm]
+          rw [𝒣                    , 𝒩              ]
         change (∑ v1, ∑ v2, ∑ v3, ∑ v4, ∑ mh1, ∑ mh2, G6 v1 v2 v3 v4 mh1 mh2) = _
         rw [hstep]
-        refine Finset.sum_congr rfl fun v1b _ => Finset.sum_congr rfl fun v2b _ =>
-          Finset.sum_congr rfl fun v1t _ => Finset.sum_congr rfl fun v2t _ =>
-          Finset.sum_congr rfl fun v3 _ => Finset.sum_congr rfl fun v4 _ =>
-          Finset.sum_congr rfl fun mhM _ => Finset.sum_congr rfl fun mh1t _ =>
-          Finset.sum_congr rfl fun mh2 _ => ?_
+        refine 𝒝                rfl fun v1b _ => 𝒝                rfl fun v2b _ =>
+          𝒝                rfl fun v1t _ => 𝒝                rfl fun v2t _ =>
+          𝒝                rfl fun v3 _ => 𝒝                rfl fun v4 _ =>
+          𝒝                rfl fun mhM _ => 𝒝                rfl fun mh1t _ =>
+          𝒝                rfl fun mh2 _ => ?_
         have h0 : ∀ (vt : Fin (m + 1) -> Bool) (vb : Bool),
             Fin.snoc (α := fun _ => Bool) vt vb (0 : Fin (m + 2)) = vt 0 := fun vt vb => by
           rw [show (0 : Fin (m + 2)) = (0 : Fin (m + 1)).castSucc from rfl, Fin.snoc_castSucc]
@@ -6048,12 +6059,12 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
         (fun mh2 v3 v4 => ∏ i : Fin m,
           W (x i) (y0 k') (hTR ⟨j3.castSucc, hj3w⟩ i) (mh2 i) (v3 i.castSucc) (v3 i.succ) * W (x i) (y0 k) (mh2 i) (hTR ⟨j4.succ, hj4e⟩ i) (v4 i.castSucc) (v4 i.succ))
     . rw [if_neg hRB]
-      simp_rw [Fintype.sum_prod_type]
-      refine Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-        Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-        Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-        Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-        Finset.sum_eq_zero fun _ _ => ?_
+      simp_rw [𝒣                    ]
+      refine 𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+        𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+        𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+        𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+        𝒡                  fun _ _ => ?_
       simp [Ac, hbdry_iff, hRB]
   let y' : Fin m -> QOmega := y ∘ Equiv.swap k k'
   have hy'_k : y' k = y k' := by simp [y']
@@ -6063,7 +6074,7 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
     intro hTR hMR vTR vMR
     dsimp only [restProd]
     refine congrArg₂ (· * ·) ?_ ?_
-    . refine Finset.prod_congr rfl fun j _ => Finset.prod_congr rfl fun i _ => ?_
+    . refine 𝒤                 rfl fun j _ => 𝒤                 rfl fun i _ => ?_
       split_ifs with hnot
       . have hcol : A7 y' z j = A7 y z j := by
           unfold A7
@@ -6084,18 +6095,18 @@ lemma Fg {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
               simp [y', Equiv.swap_apply_of_ne_of_ne hne1 hne2]
         rw [hcol]
       . rfl
-    . refine Finset.prod_congr rfl fun j _ => ?_
+    . refine 𝒤                 rfl fun j _ => ?_
       split_ifs with hnot
       . simp [y', Equiv.swap_apply_of_ne_of_ne hnot.1 hnot.2]
       . rfl
-  rw [hdecomp y, hdecomp y', Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun hTR _ => ?_
-  rw [Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun hMR _ => ?_
-  rw [Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun vTR _ => ?_
-  rw [Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun vMR _ => ?_
+  rw [hdecomp y, hdecomp y', 𝒳             , 𝒳             ]
+  refine 𝒝                rfl fun hTR _ => ?_
+  rw [𝒳             , 𝒳             ]
+  refine 𝒝                rfl fun hMR _ => ?_
+  rw [𝒳             , 𝒳             ]
+  refine 𝒝                rfl fun vTR _ => ?_
+  rw [𝒳             , 𝒳             ]
+  refine 𝒝                rfl fun vMR _ => ?_
   split_ifs
   . rw [hrest_eq, hy'_k, hy'_k']
     have hsw := Dt xL x (y k) (y k')
@@ -6157,15 +6168,15 @@ lemma Dv {m : ℕ} (x : Fin (m + 1) -> QOmega) (z : QOmega)
 lemma Fu {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega) (hx0 : x 0 = 0) :
     At (m + 1) x y z = 0 := by
   unfold At
-  refine Finset.sum_eq_zero fun hT _ => Finset.sum_eq_zero fun hM _ =>
-    Finset.sum_eq_zero fun vT _ => Finset.sum_eq_zero fun vM _ => ?_
+  refine 𝒡                  fun hT _ => 𝒡                  fun hM _ =>
+    𝒡                  fun vT _ => 𝒡                  fun vM _ => ?_
   unfold Ac
   split_ifs with hB
   . obtain ⟨j0, hjw, hje⟩ := Cw (hT 0) (hB.1 0).1 (hB.1 0).2
     have hzero : (∏ i : Fin (m + 1), ∏ j : Fin (2 * (m + 1) + 1),
         W (x i) (A7 y z j) (hT i j.castSucc) (hT i j.succ) (vT i.castSucc j) (vT i.succ j)) = 0 := by
-      refine Finset.prod_eq_zero (Finset.mem_univ (0 : Fin (m + 1))) ?_
-      refine Finset.prod_eq_zero (Finset.mem_univ j0) ?_
+      refine 𝒪                   (𝒠               (0 : Fin (m + 1))) ?_
+      refine 𝒪                   (𝒠               j0) ?_
       rw [Fin.castSucc_zero, hx0, hjw, hje, hB.2.2.1 j0]
       cases vT (0 : Fin (m + 1)).succ j0 <;> simp [W]
     rw [hzero, zero_mul]
@@ -6313,8 +6324,8 @@ lemma C9 (m : ℕ) (side : Bool)
           have hzero : (∏ i : Fin (m + 1), ∏ j : Fin (2 * (m + 1) + 1),
               W (x i) (A7 y z j) (p.1.1 i j.castSucc) (p.1.1 i j.succ)
                 (p.2.1 i.castSucc j) (p.2.1 i.succ j)) = 0 := by
-            refine Finset.prod_eq_zero (Finset.mem_univ (0 : Fin (m + 1))) ?_
-            refine Finset.prod_eq_zero (Finset.mem_univ (⟨j0.1 + 1, by omega⟩ : Fin (2 * (m + 1) + 1))) ?_
+            refine 𝒪                   (𝒠               (0 : Fin (m + 1))) ?_
+            refine 𝒪                   (𝒠               (⟨j0.1 + 1, by omega⟩ : Fin (2 * (m + 1) + 1))) ?_
             rw [Fin.castSucc_zero, Ad, Ad, B6, Ag, hv1]
             have hj1 : ¬ (j0.1 = 2 * m + 2) := by omega
             have hj2 : ¬ (j0.1 = 2 * m + 1) := by omega
@@ -6323,7 +6334,7 @@ lemma C9 (m : ℕ) (side : Bool)
       . have hMt : hM' 0 = true := by cases hm : hM' 0 <;> simp [hm] at hM0 ⊢
         have hzero : (∏ j : Fin (m + 1), W z (y j) (p.1.2 j.castSucc) (p.1.2 j.succ)
             (p.2.1 (Fin.last (m + 1)) ⟨j.1, by omega⟩) (p.2.2 j)) = 0 := by
-          refine Finset.prod_eq_zero (Finset.mem_univ (0 : Fin (m + 1))) ?_
+          refine 𝒪                   (𝒠               (0 : Fin (m + 1))) ?_
           have hl : Fin.last (m + 1) = (Fin.last m).succ := rfl
           have h0 : (⟨(0 : Fin (m + 1)).1, by omega⟩ : Fin (2 * (m + 1) + 1)) = 0 := rfl
           rw [Fin.castSucc_zero, hl, h0, Bv, B0, Am, Br, hMt]
@@ -6337,8 +6348,8 @@ lemma C9 (m : ℕ) (side : Bool)
         by_cases h0 : hT' i0 0 = false
         . have hL : hT' i0 (Fin.last (2 * m + 1)) = false := by
             cases hval : hT' i0 (Fin.last (2 * m + 1)) <;> simp [h0, hval] at hi0 ⊢
-          refine Finset.prod_eq_zero (Finset.mem_univ i0.succ) ?_
-          refine Finset.prod_eq_zero (Finset.mem_univ (Fin.last (2 * (m + 1)))) ?_
+          refine 𝒪                   (𝒠               i0.succ) ?_
+          refine 𝒪                   (𝒠               (Fin.last (2 * (m + 1)))) ?_
           have hlc : (Fin.last (2 * (m + 1)) : Fin (2 * (m + 1) + 1)).castSucc =
               ⟨(Fin.last (2 * m + 1)).1 + 1, by omega⟩ := by ext; simp; omega
           have hls : (Fin.last (2 * (m + 1)) : Fin (2 * (m + 1) + 1)).succ =
@@ -6347,8 +6358,8 @@ lemma C9 (m : ℕ) (side : Bool)
           rw [hlc, hls, hics, Ao, Bt, Az, Az, hL]
           cases side <;> simp [W]
         . have h0t : hT' i0 0 = true := by cases hval : hT' i0 0 <;> simp [hval] at h0 ⊢
-          refine Finset.prod_eq_zero (Finset.mem_univ i0.succ) ?_
-          refine Finset.prod_eq_zero (Finset.mem_univ (0 : Fin (2 * (m + 1) + 1))) ?_
+          refine 𝒪                   (𝒠               i0.succ) ?_
+          refine 𝒪                   (𝒠               (0 : Fin (2 * (m + 1) + 1))) ?_
           have h0c : (0 : Fin (2 * (m + 1) + 1)).castSucc = 0 := Fin.castSucc_zero
           have h0s : (0 : Fin (2 * (m + 1) + 1)).succ =
               ⟨(0 : Fin (2 * m + 2)).1 + 1, by omega⟩ := by ext; simp
@@ -6359,7 +6370,7 @@ lemma C9 (m : ℕ) (side : Bool)
   . rw [if_neg hB]
 lemma Bz (m : ℕ) (x y : Fin m -> QOmega) (z : QOmega) :
     At m x y z = ∑ p : C2 m, Ac x y z p.1.1 p.1.2 p.2.1 p.2.2 := by
-  symm; unfold At C2; simp_rw [Fintype.sum_prod_type]
+  symm; unfold At C2; simp_rw [𝒣                    ]
 lemma ZOdd_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
     (hx0 : x 0 = ω ^ 2 * y 0) :
     At (m + 1) x y z =
@@ -6376,14 +6387,14 @@ lemma ZOdd_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
         W (x i) (A7 y z j) (hT i j.castSucc) (hT i j.succ) (vT i.castSucc j) (vT i.succ j) ≠ 0 := by
       intro i j h0; apply hne
       simp only [Ac, hbdry, ↓reduceIte]
-      rw [Finset.prod_eq_zero (Finset.mem_univ i) (Finset.prod_eq_zero (Finset.mem_univ j) h0), zero_mul]
+      rw [𝒪                   (𝒠               i) (𝒪                   (𝒠               j) h0), zero_mul]
     have hWM_ne : ∀ j : Fin (m + 1),
         W z (y j) (hM j.castSucc) (hM j.succ) (vT (Fin.last (m + 1)) ⟨j.1, by omega⟩) (vM j) ≠ 0 := by
       intro j h0; apply hne
       simp only [Ac, hbdry, ↓reduceIte]
       have hz : (∏ j : Fin (m + 1), W z (y j) (hM j.castSucc) (hM j.succ)
           (vT (Fin.last (m + 1)) ⟨j.1, by omega⟩) (vM j)) = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ j) h0
+        𝒪                   (𝒠               j) h0
       rw [hz, mul_zero]
     have hcorner : hT 0 ⟨1, by omega⟩ = true /\ vT ⟨1, by omega⟩ 0 = true := by
       have hw := hWT_ne 0 0
@@ -6544,7 +6555,7 @@ lemma ZOdd_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
             ((A3 m true ((hT', hM'), (vT', vM'))).2.1 (0 : Fin (m + 1)).succ 0) =
             (ω - 1) * x 0 := by
           rw [Fin.castSucc_zero, Fin.castSucc_zero, Ce, Ad, Ad, B6, Am]
-          simp [Nat.mod_eq_of_lt (show 1 < 2 * (m + 1) + 2 by omega), W]
+          simp [𝒾                (show 1 < 2 * (m + 1) + 2 by omega), W]
         have hL : W (x 0) (A7 y z (Fin.last (2 * (m + 1))))
             ((A3 m true ((hT', hM'), (vT', vM'))).1.1 0 (Fin.last (2 * (m + 1))).castSucc)
             ((A3 m true ((hT', hM'), (vT', vM'))).1.1 0 (Fin.last (2 * (m + 1))).succ)
@@ -6571,7 +6582,7 @@ lemma ZOdd_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
             rw [Fin.castSucc_zero, C8, Ad, Ad, B6, Ag, hB'.2.2.1 j]
             simp [W]
           simp_rw [hterm]
-          rw [Eq (y ∘ Fin.succ) z (fun t => ω * t - x 0), <- Finset.prod_pow]
+          rw [Eq (y ∘ Fin.succ) z (fun t => ω * t - x 0), <- 𝓚              ]
           rfl
         rw [h0, hL, hM]; ring
       have hrows : (∏ i : Fin m, ∏ j : Fin (2 * (m + 1) + 1),
@@ -6583,8 +6594,8 @@ lemma ZOdd_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
           (∏ i : Fin m, (ω * y 0 - x i.succ) ^ 2) * (∏ i : Fin m, ∏ j : Fin (2 * m + 1),
             W ((x ∘ Fin.succ) i) (A7 (y ∘ Fin.succ) z j)
               (hT' i j.castSucc) (hT' i j.succ) (vT' i.castSucc j) (vT' i.succ j)) := by
-        rw [<- Finset.prod_mul_distrib]
-        refine Finset.prod_congr rfl fun i _ => ?_
+        rw [<- 𝒬                      ]
+        refine 𝒤                 rfl fun i _ => ?_
         rw [Cc]
         have hics : i.succ.castSucc = i.castSucc.succ := rfl
         have h0c : (0 : Fin (2 * (m + 1) + 1)).castSucc = 0 := Fin.castSucc_zero
@@ -6619,7 +6630,7 @@ lemma ZOdd_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
             ∏ j : Fin (2 * m + 1),
               W ((x ∘ Fin.succ) i) (A7 (y ∘ Fin.succ) z j)
                 (hT' i j.castSucc) (hT' i j.succ) (vT' i.castSucc j) (vT' i.succ j) := by
-          refine Finset.prod_congr rfl fun j _ => ?_
+          refine 𝒤                 rfl fun j _ => ?_
           have h1 : (⟨j.1 + 1, by omega⟩ : Fin (2 * (m + 1) + 1)).castSucc =
               ⟨j.castSucc.1 + 1, by omega⟩ := rfl
           have h2 : (⟨j.1 + 1, by omega⟩ : Fin (2 * (m + 1) + 1)).succ =
@@ -6643,7 +6654,7 @@ lemma ZOdd_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
           ((A3 m true ((hT', hM'), (vT', vM'))).2.2 j.succ)) =
           ∏ j : Fin m, W z ((y ∘ Fin.succ) j) (hM' j.castSucc) (hM' j.succ)
             (vT' (Fin.last m) ⟨j.1, by omega⟩) (vM' j) := by
-        refine Finset.prod_congr rfl fun j _ => ?_
+        refine 𝒤                 rfl fun j _ => ?_
         have hl : Fin.last (m + 1) = (Fin.last m).succ := rfl
         have hcs : j.succ.castSucc = j.castSucc.succ := rfl
         have hj : (⟨j.succ.1, by omega⟩ : Fin (2 * (m + 1) + 1)) =
@@ -6669,14 +6680,14 @@ lemma ZOdd_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
         W (x i) (A7 y z j) (hT i j.castSucc) (hT i j.succ) (vT i.castSucc j) (vT i.succ j) ≠ 0 := by
       intro i j h0; apply hne
       simp only [Ac, hbdry, ↓reduceIte]
-      rw [Finset.prod_eq_zero (Finset.mem_univ i) (Finset.prod_eq_zero (Finset.mem_univ j) h0), zero_mul]
+      rw [𝒪                   (𝒠               i) (𝒪                   (𝒠               j) h0), zero_mul]
     have hWM_ne : ∀ j : Fin (m + 1),
         W z (y j) (hM j.castSucc) (hM j.succ) (vT (Fin.last (m + 1)) ⟨j.1, by omega⟩) (vM j) ≠ 0 := by
       intro j h0; apply hne
       simp only [Ac, hbdry, ↓reduceIte]
       have hz : (∏ j : Fin (m + 1), W z (y j) (hM j.castSucc) (hM j.succ)
           (vT (Fin.last (m + 1)) ⟨j.1, by omega⟩) (vM j)) = 0 :=
-        Finset.prod_eq_zero (Finset.mem_univ j) h0
+        𝒪                   (𝒠               j) h0
       rw [hz, mul_zero]
     have hcorner : hT 0 ⟨2 * m + 2, by omega⟩ = false ∧
         vT ⟨1, by omega⟩ (Fin.last (2 * (m + 1))) = true := by
@@ -6850,7 +6861,7 @@ lemma ZOdd_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
             ((A3 m false ((hT', hM'), (vT', vM'))).2.1 (0 : Fin (m + 1)).succ 0) =
             ω * x 0 - y 0 := by
           rw [Fin.castSucc_zero, Fin.castSucc_zero, Ce, Ad, Ad, B6, Am]
-          simp [Nat.mod_eq_of_lt (show 1 < 2 * (m + 1) + 2 by omega), W]
+          simp [𝒾                (show 1 < 2 * (m + 1) + 2 by omega), W]
         have hL : W (x 0) (A7 y z (Fin.last (2 * (m + 1))))
             ((A3 m false ((hT', hM'), (vT', vM'))).1.1 0 (Fin.last (2 * (m + 1))).castSucc)
             ((A3 m false ((hT', hM'), (vT', vM'))).1.1 0 (Fin.last (2 * (m + 1))).succ)
@@ -6881,7 +6892,7 @@ lemma ZOdd_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
             have hj2 : ¬ (j.1 = 2 * m + 1) := by omega
             simp [hj1, hj2, W]
           simp_rw [hterm]
-          rw [Eq (y ∘ Fin.succ) z (fun t => ω * x 0 - t), <- Finset.prod_pow]
+          rw [Eq (y ∘ Fin.succ) z (fun t => ω * x 0 - t), <- 𝓚              ]
           rfl
         rw [h0, hL, hM]; ring
       have hrows : (∏ i : Fin m, ∏ j : Fin (2 * (m + 1) + 1),
@@ -6893,8 +6904,8 @@ lemma ZOdd_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
           (∏ i : Fin m, (ω * x i.succ - y 0) ^ 2) * (∏ i : Fin m, ∏ j : Fin (2 * m + 1),
             W ((x ∘ Fin.succ) i) (A7 (y ∘ Fin.succ) z j)
               (hT' i j.castSucc) (hT' i j.succ) (vT' i.castSucc j) (vT' i.succ j)) := by
-        rw [<- Finset.prod_mul_distrib]
-        refine Finset.prod_congr rfl fun i _ => ?_
+        rw [<- 𝒬                      ]
+        refine 𝒤                 rfl fun i _ => ?_
         rw [Cc]
         have hics : i.succ.castSucc = i.castSucc.succ := rfl
         have h0c : (0 : Fin (2 * (m + 1) + 1)).castSucc = 0 := Fin.castSucc_zero
@@ -6929,7 +6940,7 @@ lemma ZOdd_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
             ∏ j : Fin (2 * m + 1),
               W ((x ∘ Fin.succ) i) (A7 (y ∘ Fin.succ) z j)
                 (hT' i j.castSucc) (hT' i j.succ) (vT' i.castSucc j) (vT' i.succ j) := by
-          refine Finset.prod_congr rfl fun j _ => ?_
+          refine 𝒤                 rfl fun j _ => ?_
           have h1 : (⟨j.1 + 1, by omega⟩ : Fin (2 * (m + 1) + 1)).castSucc =
               ⟨j.castSucc.1 + 1, by omega⟩ := rfl
           have h2 : (⟨j.1 + 1, by omega⟩ : Fin (2 * (m + 1) + 1)).succ =
@@ -6953,7 +6964,7 @@ lemma ZOdd_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
           ((A3 m false ((hT', hM'), (vT', vM'))).2.2 j.succ)) =
           ∏ j : Fin m, W z ((y ∘ Fin.succ) j) (hM' j.castSucc) (hM' j.succ)
             (vT' (Fin.last m) ⟨j.1, by omega⟩) (vM' j) := by
-        refine Finset.prod_congr rfl fun j _ => ?_
+        refine 𝒤                 rfl fun j _ => ?_
         have hl : Fin.last (m + 1) = (Fin.last m).succ := rfl
         have hcs : j.succ.castSucc = j.castSucc.succ := rfl
         have hj : (⟨j.succ.1, by omega⟩ : Fin (2 * (m + 1) + 1)) =
@@ -6978,17 +6989,17 @@ lemma Ew (b0 b1 b2 : Bool) (P : QOmega)
     (Q : Bool -> Bool -> Bool -> QOmega) :
     (∑ a0 : Bool, ∑ a1 : Bool, ∑ a2 : Bool,
       (if b0 = a0 /\ b1 = a1 /\ b2 = a2 then P else 0) * Q a0 a1 a2) = P * Q b0 b1 b2 := by
-  rw [Finset.sum_eq_single b0]
-  . rw [Finset.sum_eq_single b1]
-    . rw [Finset.sum_eq_single b2]
+  rw [𝒶                    b0]
+  . rw [𝒶                    b1]
+    . rw [𝒶                    b2]
       . simp
       . intro a2 _ h2; simp [Ne.symm h2]
-      . intro h; exact absurd (Finset.mem_univ _) h
-    . intro a1 _ h1; refine Finset.sum_eq_zero fun a2 _ => by simp [Ne.symm h1]
-    . intro h; exact absurd (Finset.mem_univ _) h
+      . intro h; exact absurd (𝒠               _) h
+    . intro a1 _ h1; refine 𝒡                  fun a2 _ => by simp [Ne.symm h1]
+    . intro h; exact absurd (𝒠               _) h
   . intro a0 _ h0
-    refine Finset.sum_eq_zero fun a1 _ => Finset.sum_eq_zero fun a2 _ => by simp [Ne.symm h0]
-  . intro h; exact absurd (Finset.mem_univ _) h
+    refine 𝒡                  fun a1 _ => 𝒡                  fun a2 _ => by simp [Ne.symm h0]
+  . intro h; exact absurd (𝒠               _) h
 lemma Ff {C : ℕ} (u : QOmega) (y : Fin C -> QOmega) (s : Fin C -> Bool)
     (e0 e1 e2 : Bool) :
     De u y s (fun h => if h = (false, false, false) then 1 else 0) (e0, e1, e2) =
@@ -7009,7 +7020,7 @@ lemma Ff {C : ℕ} (u : QOmega) (y : Fin C -> QOmega) (s : Fin C -> Bool)
           else 0) =
         if (h0 0 = false /\ h1 0 = false /\ h2 0 = false) ∧
             (h0 0 = e0 /\ h1 0 = e1 /\ h2 0 = e2) then 1 else 0 := fun h0 h1 h2 => by
-      rw [Fintype.sum_unique, Fintype.sum_unique]; rfl
+      rw [𝓦                 , 𝓦                 ]; rfl
     simp_rw [huniq]
     have hfin1 : (∑ h0 : Fin 1 -> Bool, ∑ h1 : Fin 1 -> Bool, ∑ h2 : Fin 1 -> Bool,
         if (h0 0 = false /\ h1 0 = false /\ h2 0 = false) /\ (h0 0 = e0 /\ h1 0 = e1 /\ h2 0 = e2) then
@@ -7017,11 +7028,11 @@ lemma Ff {C : ℕ} (u : QOmega) (y : Fin C -> QOmega) (s : Fin C -> Bool)
         ∑ b0 : Bool, ∑ b1 : Bool, ∑ b2 : Bool,
           if (b0 = false /\ b1 = false /\ b2 = false) /\ (b0 = e0 /\ b1 = e1 /\ b2 = e2) then
             (1 : QOmega) else 0 := by
-      refine Fintype.sum_equiv (Equiv.funUnique (Fin 1) Bool) _ _ fun h0 => ?_
-      refine Fintype.sum_equiv (Equiv.funUnique (Fin 1) Bool) _ _ fun h1 => ?_
-      refine Fintype.sum_equiv (Equiv.funUnique (Fin 1) Bool) _ _ fun h2 => rfl
+      refine 𝒯                 (Equiv.funUnique (Fin 1) Bool) _ _ fun h0 => ?_
+      refine 𝒯                 (Equiv.funUnique (Fin 1) Bool) _ _ fun h1 => ?_
+      refine 𝒯                 (Equiv.funUnique (Fin 1) Bool) _ _ fun h2 => rfl
     rw [hfin1]
-    cases e0 <;> cases e1 <;> cases e2 <;> simp only [Fintype.sum_bool] <;> simp
+    cases e0 <;> cases e1 <;> cases e2 <;> simp only [𝒭               ] <;> simp
   | succ C ih =>
     simp only [De, Dz]
     simp_rw [ih]
@@ -7044,21 +7055,21 @@ lemma Ff {C : ℕ} (u : QOmega) (y : Fin C -> QOmega) (s : Fin C -> Bool)
     have hreidx5 : (∑ h0, ∑ h1, ∑ h2, ∑ m1, ∑ m2, G5 h0 h1 h2 m1 m2) =
         ∑ h0I : Fin (C + 1) -> Bool, ∑ h0L : Bool, ∑ h1I : Fin (C + 1) -> Bool, ∑ h1L : Bool, ∑ h2I : Fin (C + 1) -> Bool, ∑ h2L : Bool, ∑ m1I : Fin C -> Bool, ∑ m1L : Bool, ∑ m2I : Fin C -> Bool, ∑ m2L : Bool,
           G5 (eH (h0I, h0L)) (eH (h1I, h1L)) (eH (h2I, h2L)) (eM (m1I, m1L)) (eM (m2I, m2L)) := by
-      rw [Fintype.sum_equiv eH.symm _ (fun p0 => ∑ h1, ∑ h2, ∑ m1, ∑ m2, G5 (eH p0) h1 h2 m1 m2) (fun _ => by simp)]
-      rw [Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun h0I _ => Finset.sum_congr rfl fun h0L _ => ?_
-      rw [Fintype.sum_equiv eH.symm _ (fun p1 => ∑ h2, ∑ m1, ∑ m2, G5 (eH (h0I, h0L)) (eH p1) h2 m1 m2) (fun _ => by simp)]
-      rw [Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun h1I _ => Finset.sum_congr rfl fun h1L _ => ?_
-      rw [Fintype.sum_equiv eH.symm _ (fun p2 => ∑ m1, ∑ m2, G5 (eH (h0I, h0L)) (eH (h1I, h1L)) (eH p2) m1 m2) (fun _ => by simp)]
-      rw [Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun h2I _ => Finset.sum_congr rfl fun h2L _ => ?_
-      rw [Fintype.sum_equiv eM.symm _ (fun q1 => ∑ m2, G5 (eH (h0I, h0L)) (eH (h1I, h1L)) (eH (h2I, h2L)) (eM q1) m2) (fun _ => by simp)]
-      rw [Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun m1I _ => Finset.sum_congr rfl fun m1L _ => ?_
-      rw [Fintype.sum_equiv eM.symm _ (fun q2 =>
+      rw [𝒯                 eH.symm _ (fun p0 => ∑ h1, ∑ h2, ∑ m1, ∑ m2, G5 (eH p0) h1 h2 m1 m2) (fun _ => by simp)]
+      rw [𝒣                    ]
+      refine 𝒝                rfl fun h0I _ => 𝒝                rfl fun h0L _ => ?_
+      rw [𝒯                 eH.symm _ (fun p1 => ∑ h2, ∑ m1, ∑ m2, G5 (eH (h0I, h0L)) (eH p1) h2 m1 m2) (fun _ => by simp)]
+      rw [𝒣                    ]
+      refine 𝒝                rfl fun h1I _ => 𝒝                rfl fun h1L _ => ?_
+      rw [𝒯                 eH.symm _ (fun p2 => ∑ m1, ∑ m2, G5 (eH (h0I, h0L)) (eH (h1I, h1L)) (eH p2) m1 m2) (fun _ => by simp)]
+      rw [𝒣                    ]
+      refine 𝒝                rfl fun h2I _ => 𝒝                rfl fun h2L _ => ?_
+      rw [𝒯                 eM.symm _ (fun q1 => ∑ m2, G5 (eH (h0I, h0L)) (eH (h1I, h1L)) (eH (h2I, h2L)) (eM q1) m2) (fun _ => by simp)]
+      rw [𝒣                    ]
+      refine 𝒝                rfl fun m1I _ => 𝒝                rfl fun m1L _ => ?_
+      rw [𝒯                 eM.symm _ (fun q2 =>
         G5 (eH (h0I, h0L)) (eH (h1I, h1L)) (eH (h2I, h2L)) (eM (m1I, m1L)) (eM q2)) (fun _ => by simp)]
-      rw [Fintype.sum_prod_type]
+      rw [𝒣                    ]
     change (∑ h0, ∑ h1, ∑ h2, ∑ m1, ∑ m2, G5 h0 h1 h2 m1 m2) = _
     rw [hreidx5]
     have hG5 : ∀ h0I h0L h1I h1L h2I h2L m1I m1L m2I m2L,
@@ -7083,13 +7094,13 @@ lemma Ff {C : ℕ} (u : QOmega) (y : Fin C -> QOmega) (s : Fin C -> Bool)
                 W u (y j.castSucc) (h0I j.castSucc) (h0I j.succ) false (m1I j) * W (ω * u) (y j.castSucc) (h1I j.castSucc) (h1I j.succ) (m1I j) (m2I j) * W (ω ^ 2 * u) (y j.castSucc) (h2I j.castSucc) (h2I j.succ) (m2I j) (s j.castSucc)
             else 0) * (W u (y (Fin.last C)) a0 e0 false m1L * W (ω * u) (y (Fin.last C)) a1 e1 m1L m2L * W (ω ^ 2 * u) (y (Fin.last C)) a2 e2 m2L (s (Fin.last C))) := by
       intro h0I
-      rw [Finset.sum_eq_single e0]
-      . refine Finset.sum_congr rfl fun h1I _ => ?_
-        rw [Finset.sum_eq_single e1]
-        . refine Finset.sum_congr rfl fun h2I _ => ?_
-          rw [Finset.sum_eq_single e2]
-          . refine Finset.sum_congr rfl fun m1I _ => Finset.sum_congr rfl fun m1L _ =>
-              Finset.sum_congr rfl fun m2I _ => Finset.sum_congr rfl fun m2L _ => ?_
+      rw [𝒶                    e0]
+      . refine 𝒝                rfl fun h1I _ => ?_
+        rw [𝒶                    e1]
+        . refine 𝒝                rfl fun h2I _ => ?_
+          rw [𝒶                    e2]
+          . refine 𝒝                rfl fun m1I _ => 𝒝                rfl fun m1L _ =>
+              𝒝                rfl fun m2I _ => 𝒝                rfl fun m2L _ => ?_
             rw [hG5]
             have hprod : (∏ j : Fin (C + 1),
                 W u (y j) (eH (h0I, e0) j.castSucc) (eH (h0I, e0) j.succ) false (eM (m1I, m1L) j) * W (ω * u) (y j) (eH (h1I, e1) j.castSucc) (eH (h1I, e1) j.succ)
@@ -7099,7 +7110,7 @@ lemma Ff {C : ℕ} (u : QOmega) (y : Fin C -> QOmega) (s : Fin C -> Bool)
                   W u (y j.castSucc) (h0I j.castSucc) (h0I j.succ) false (m1I j) * W (ω * u) (y j.castSucc) (h1I j.castSucc) (h1I j.succ) (m1I j) (m2I j) * W (ω ^ 2 * u) (y j.castSucc) (h2I j.castSucc) (h2I j.succ) (m2I j) (s j.castSucc)) * (W u (y (Fin.last C)) (h0I (Fin.last C)) e0 false m1L * W (ω * u) (y (Fin.last C)) (h1I (Fin.last C)) e1 m1L m2L * W (ω ^ 2 * u) (y (Fin.last C)) (h2I (Fin.last C)) e2 m2L (s (Fin.last C))) := by
               rw [Fin.prod_univ_castSucc]
               refine congrArg₂ (· * ·) ?_ ?_
-              . refine Finset.prod_congr rfl fun j _ => ?_
+              . refine 𝒤                 rfl fun j _ => ?_
                 have hsc : j.castSucc.succ = j.succ.castSucc := rfl
                 simp only [eH, eM, Al, Equiv.coe_fn_mk, hsc, Fin.snoc_castSucc]
               . have hscL : (Fin.last C).succ = Fin.last (C + 1) := rfl
@@ -7109,29 +7120,29 @@ lemma Ff {C : ℕ} (u : QOmega) (y : Fin C -> QOmega) (s : Fin C -> Bool)
               exact (Ew (h0I (Fin.last C)) (h1I (Fin.last C)) (h2I (Fin.last C)) _
                 (fun a0 a1 a2 =>
                   W u (y (Fin.last C)) a0 e0 false m1L * W (ω * u) (y (Fin.last C)) a1 e1 m1L m2L * W (ω ^ 2 * u) (y (Fin.last C)) a2 e2 m2L (s (Fin.last C)))).symm
-            . simp only [hc, false_and, ↓reduceIte, zero_mul, Finset.sum_const_zero]
+            . simp only [hc, false_and, ↓reduceIte, zero_mul, 𝔇                    ]
           . intro b _ hb
-            refine Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-              Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ => by rw [hG5]; simp [hb]
-          . intro h; exact absurd (Finset.mem_univ _) h
+            refine 𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+              𝒡                  fun _ _ => 𝒡                  fun _ _ => by rw [hG5]; simp [hb]
+          . intro h; exact absurd (𝒠               _) h
         . intro b _ hb
-          refine Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-            Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-            Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ => by rw [hG5]; simp [hb]
-        . intro h; exact absurd (Finset.mem_univ _) h
+          refine 𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+            𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+            𝒡                  fun _ _ => 𝒡                  fun _ _ => by rw [hG5]; simp [hb]
+        . intro h; exact absurd (𝒠               _) h
       . intro b _ hb
-        refine Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-          Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-          Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-          Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ => by rw [hG5]; simp [hb]
-      . intro h; exact absurd (Finset.mem_univ _) h
+        refine 𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+          𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+          𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+          𝒡                  fun _ _ => 𝒡                  fun _ _ => by rw [hG5]; simp [hb]
+      . intro h; exact absurd (𝒠               _) h
     trans (∑ h0I : Fin (C + 1) -> Bool, ∑ h1I : Fin (C + 1) -> Bool, ∑ h2I : Fin (C + 1) -> Bool, ∑ m1I : Fin C -> Bool, ∑ m1L : Bool, ∑ m2I : Fin C -> Bool, ∑ m2L : Bool, ∑ a0 : Bool, ∑ a1 : Bool, ∑ a2 : Bool,
           (if (h0I 0 = false /\ h1I 0 = false /\ h2I 0 = false) ∧
               (h0I (Fin.last C) = a0 /\ h1I (Fin.last C) = a1 /\ h2I (Fin.last C) = a2) then
             ∏ j : Fin C,
               W u (y j.castSucc) (h0I j.castSucc) (h0I j.succ) false (m1I j) * W (ω * u) (y j.castSucc) (h1I j.castSucc) (h1I j.succ) (m1I j) (m2I j) * W (ω ^ 2 * u) (y j.castSucc) (h2I j.castSucc) (h2I j.succ) (m2I j) (s j.castSucc)
           else 0) * (W u (y (Fin.last C)) a0 e0 false m1L * W (ω * u) (y (Fin.last C)) a1 e1 m1L m2L * W (ω ^ 2 * u) (y (Fin.last C)) a2 e2 m2L (s (Fin.last C))))
-    . exact Finset.sum_congr rfl fun h0I _ => hkill h0I
+    . exact 𝒝                rfl fun h0I _ => hkill h0I
     let Inner := (((Fin (C + 1) -> Bool) × (Fin (C + 1) -> Bool)) × (Fin (C + 1) -> Bool)) ×
                  ((Fin C -> Bool) × (Fin C -> Bool))
     let Outer := ((Bool × Bool) × Bool) × (Bool × Bool)
@@ -7151,14 +7162,14 @@ lemma Ff {C : ℕ} (u : QOmega) (y : Fin C -> QOmega) (s : Fin C -> Bool)
             ∑ m1L : Bool, ∑ m2L : Bool, ∑ a0 : Bool, ∑ a1 : Bool, ∑ a2 : Bool,
               F p (((a0, a1), a2), (m1L, m2L)) := fun p => by
         dsimp only [Outer]
-        rw [Fintype.sum_prod_type, Finset.sum_comm]
-        simp_rw [Fintype.sum_prod_type]
+        rw [𝒣                    , 𝒩              ]
+        simp_rw [𝒣                    ]
       simp_rw [hswap]
       dsimp only [Inner]
-      simp_rw [Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun h0I _ => Finset.sum_congr rfl fun h1I _ =>
-        Finset.sum_congr rfl fun h2I _ => Finset.sum_congr rfl fun m1I _ => ?_
-      rw [Finset.sum_comm]
+      simp_rw [𝒣                    ]
+      refine 𝒝                rfl fun h0I _ => 𝒝                rfl fun h1I _ =>
+        𝒝                rfl fun h2I _ => 𝒝                rfl fun m1I _ => ?_
+      rw [𝒩              ]
     have hR : (∑ a0 : Bool, ∑ a1 : Bool, ∑ a2 : Bool, ∑ m1L : Bool, ∑ m2L : Bool,
         (∑ h0I : Fin (C + 1) -> Bool, ∑ h1I : Fin (C + 1) -> Bool, ∑ h2I : Fin (C + 1) -> Bool, ∑ m1I : Fin C -> Bool, ∑ m2I : Fin C -> Bool,
            if (h0I 0 = false /\ h1I 0 = false /\ h2I 0 = false) ∧
@@ -7170,22 +7181,22 @@ lemma Ff {C : ℕ} (u : QOmega) (y : Fin C -> QOmega) (s : Fin C -> Bool)
       symm
       have hOuter : (∑ q : Outer, ∑ p : Inner, F p q) =
           ∑ a0 : Bool, ∑ a1 : Bool, ∑ a2 : Bool, ∑ m1L : Bool, ∑ m2L : Bool, ∑ p : Inner, F p (((a0, a1), a2), (m1L, m2L)) := by
-        dsimp only [Outer]; simp_rw [Fintype.sum_prod_type]
+        dsimp only [Outer]; simp_rw [𝒣                    ]
       rw [hOuter]
-      refine Finset.sum_congr rfl fun a0 _ => Finset.sum_congr rfl fun a1 _ =>
-        Finset.sum_congr rfl fun a2 _ => Finset.sum_congr rfl fun m1L _ =>
-        Finset.sum_congr rfl fun m2L _ => ?_
+      refine 𝒝                rfl fun a0 _ => 𝒝                rfl fun a1 _ =>
+        𝒝                rfl fun a2 _ => 𝒝                rfl fun m1L _ =>
+        𝒝                rfl fun m2L _ => ?_
       have hInner : (∑ p : Inner, F p (((a0, a1), a2), (m1L, m2L))) =
           ∑ h0I : Fin (C + 1) -> Bool, ∑ h1I : Fin (C + 1) -> Bool, ∑ h2I : Fin (C + 1) -> Bool, ∑ m1I : Fin C -> Bool, ∑ m2I : Fin C -> Bool,
             F (((h0I, h1I), h2I), (m1I, m2I)) (((a0, a1), a2), (m1L, m2L)) := by
-        dsimp only [Inner]; simp_rw [Fintype.sum_prod_type]
+        dsimp only [Inner]; simp_rw [𝒣                    ]
       rw [hInner]
       dsimp only [F]
-      simp_rw [<- Finset.sum_mul]
+      simp_rw [<- 𝓯             ]
       ring
     change (∑ h0I, ∑ h1I, ∑ h2I, ∑ m1I, ∑ m1L, ∑ m2I, ∑ m2L, ∑ a0, ∑ a1, ∑ a2,
       F (((h0I, h1I), h2I), (m1I, m2I)) (((a0, a1), a2), (m1L, m2L))) = _
-    rw [hL, hR, Finset.sum_comm]
+    rw [hL, hR, 𝒩              ]
 lemma Fk (m : ℕ) (x y : Fin (m + 3) -> QOmega) (z u : QOmega)
     (hx0 : x 0 = u) (hx1 : x 1 = ω * u) (hx2 : x 2 = ω ^ 2 * u) :
     At (m + 3) x y z = 0 := by
@@ -7198,7 +7209,7 @@ lemma Fk (m : ℕ) (x y : Fin (m + 3) -> QOmega) (z u : QOmega)
       left_inv := fun h => by
         funext i
         have h2eq : (2 : Fin (m + 3)) = (0 : Fin (m + 1)).succ.succ := by
-          ext; simp [Nat.mod_eq_of_lt (show 2 < m + 3 by omega)]
+          ext; simp [𝒾                (show 2 < m + 3 by omega)]
         refine Fin.cases (by simp) (fun i1 => Fin.cases (by simp) (fun i2 =>
           Fin.cases (by dsimp only; rw [Fin.cons_succ, Fin.cons_succ, Fin.cons_zero, <- h2eq])
             (fun i3 => by simp) i2) i1) i
@@ -7206,9 +7217,9 @@ lemma Fk (m : ℕ) (x y : Fin (m + 3) -> QOmega) (z u : QOmega)
         rcases p with ⟨⟨h0, h1, h2⟩, hR⟩
         dsimp only
         have h1eq : (1 : Fin (m + 3)) = (0 : Fin (m + 2)).succ := by
-          ext; simp [Nat.mod_eq_of_lt (show 1 < m + 3 by omega)]
+          ext; simp [𝒾                (show 1 < m + 3 by omega)]
         have h2eq : (2 : Fin (m + 3)) = (0 : Fin (m + 1)).succ.succ := by
-          ext; simp [Nat.mod_eq_of_lt (show 2 < m + 3 by omega)]
+          ext; simp [𝒾                (show 2 < m + 3 by omega)]
         apply Prod.ext
         . dsimp only
           apply Prod.ext
@@ -7225,7 +7236,7 @@ lemma Fk (m : ℕ) (x y : Fin (m + 3) -> QOmega) (z u : QOmega)
       left_inv := fun v => by
         funext i
         have h2eq : (2 : Fin (m + 4)) = (0 : Fin (m + 2)).succ.succ := by
-          ext; simp [Nat.mod_eq_of_lt (show 2 < m + 4 by omega)]
+          ext; simp [𝒾                (show 2 < m + 4 by omega)]
         refine Fin.cases (by simp) (fun i1 => Fin.cases (by simp) (fun i2 =>
           Fin.cases (by dsimp only; rw [Fin.cons_succ, Fin.cons_succ, Fin.cons_zero, <- h2eq])
             (fun i3 => by simp) i2) i1) i
@@ -7233,9 +7244,9 @@ lemma Fk (m : ℕ) (x y : Fin (m + 3) -> QOmega) (z u : QOmega)
         rcases p with ⟨⟨v0, v1, v2⟩, vR⟩
         dsimp only
         have h1eq : (1 : Fin (m + 4)) = (0 : Fin (m + 3)).succ := by
-          ext; simp [Nat.mod_eq_of_lt (show 1 < m + 4 by omega)]
+          ext; simp [𝒾                (show 1 < m + 4 by omega)]
         have h2eq : (2 : Fin (m + 4)) = (0 : Fin (m + 2)).succ.succ := by
-          ext; simp [Nat.mod_eq_of_lt (show 2 < m + 4 by omega)]
+          ext; simp [𝒾                (show 2 < m + 4 by omega)]
         apply Prod.ext
         . dsimp only
           apply Prod.ext
@@ -7246,21 +7257,21 @@ lemma Fk (m : ℕ) (x y : Fin (m + 3) -> QOmega) (z u : QOmega)
             . dsimp only; rw [h2eq, Fin.cons_succ, Fin.cons_succ, Fin.cons_zero]
         . funext i; simp }
   unfold At
-  rw [Fintype.sum_equiv eH _ (fun pH => ∑ hM, ∑ vT, ∑ vM, Ac x y z (eH.symm pH) hM vT vM)
+  rw [𝒯                 eH _ (fun pH => ∑ hM, ∑ vT, ∑ vM, Ac x y z (eH.symm pH) hM vT vM)
     (fun _ => by simp)]
-  rw [Fintype.sum_prod_type, Finset.sum_comm]
-  refine Finset.sum_eq_zero fun hR _ => ?_
-  rw [Finset.sum_comm]
-  refine Finset.sum_eq_zero fun hM _ => ?_
+  rw [𝒣                    , 𝒩              ]
+  refine 𝒡                  fun hR _ => ?_
+  rw [𝒩              ]
+  refine 𝒡                  fun hM _ => ?_
   trans (∑ pV, ∑ pH3, ∑ vM, Ac x y z (eH.symm (pH3, hR)) hM (eV.symm pV) vM)
-  . rw [Finset.sum_comm]; refine Fintype.sum_equiv eV _ _ (fun _ => by simp)
-  rw [Fintype.sum_prod_type, Finset.sum_comm]
-  refine Finset.sum_eq_zero fun vR _ => ?_
-  conv_lhs => arg 2; ext pV3; rw [Finset.sum_comm]
-  rw [Finset.sum_comm]
-  refine Finset.sum_eq_zero fun vM _ => ?_
-  simp_rw [Fintype.sum_prod_type]
-  rw [Finset.sum_eq_single (fun _ : Fin C => false)]
+  . rw [𝒩              ]; refine 𝒯                 eV _ _ (fun _ => by simp)
+  rw [𝒣                    , 𝒩              ]
+  refine 𝒡                  fun vR _ => ?_
+  conv_lhs => arg 2; ext pV3; rw [𝒩              ]
+  rw [𝒩              ]
+  refine 𝒡                  fun vM _ => ?_
+  simp_rw [𝒣                    ]
+  rw [𝒶                    (fun _ : Fin C => false)]
   . let RestBdry : Prop :=
       (∀ i : Fin m, hR i 0 = false /\ hR i (Fin.last C) = true) ∧
       (hM 0 = false) ∧
@@ -7302,11 +7313,11 @@ lemma Fk (m : ℕ) (x y : Fin (m + 3) -> QOmega) (z u : QOmega)
           have htop : (∏ j : Fin C, W (x 0) (A7 y z j) (h0 j.castSucc) (h0 j.succ) false (v1 j)) * ((∏ j : Fin C, W (x 1) (A7 y z j) (h1 j.castSucc) (h1 j.succ) (v1 j) (v2 j)) * (∏ j : Fin C, W (x 2) (A7 y z j) (h2 j.castSucc) (h2 j.succ) (v2 j) (vR 0 j))) =
               ∏ j : Fin C,
                 W u (A7 y z j) (h0 j.castSucc) (h0 j.succ) false (v1 j) * W (ω * u) (A7 y z j) (h1 j.castSucc) (h1 j.succ) (v1 j) (v2 j) * W (ω ^ 2 * u) (A7 y z j) (h2 j.castSucc) (h2 j.succ) (v2 j) (vR 0 j) := by
-            simp_rw [Finset.prod_mul_distrib, hx0, hx1, hx2]; ring
+            simp_rw [𝒬                      , hx0, hx1, hx2]; ring
           have h1eq : (1 : Fin (m + 3)) = (0 : Fin (m + 2)).succ := by
-            ext; simp [Nat.mod_eq_of_lt (show 1 < m + 3 by omega)]
+            ext; simp [𝒾                (show 1 < m + 3 by omega)]
           have h2eq : (2 : Fin (m + 3)) = (0 : Fin (m + 1)).succ.succ := by
-            ext; simp [Nat.mod_eq_of_lt (show 2 < m + 3 by omega)]
+            ext; simp [𝒾                (show 2 < m + 3 by omega)]
           change ((∏ j : Fin C, W (x 0) (A7 y z j) (h0 j.castSucc) (h0 j.succ) false (v1 j)) * ((∏ j : Fin C, W (x (0 : Fin (m + 2)).succ) (A7 y z j) (h1 j.castSucc) (h1 j.succ) (v1 j) (v2 j)) * ((∏ j : Fin C, W (x (0 : Fin (m + 1)).succ.succ) (A7 y z j) (h2 j.castSucc) (h2 j.succ) (v2 j) (vR 0 j)) * (∏ i : Fin m, ∏ j : Fin C, W (x i.succ.succ.succ) (A7 y z j) (hR i j.castSucc) (hR i j.succ)
                   (vR i.castSucc j) (vR i.succ j))))) * (∏ j : Fin (m + 3), W z (y j) (hM j.castSucc) (hM j.succ) (vR (Fin.last m) ⟨j.1, by omega⟩) (vM j)) = _
           rw [<- h1eq, <- h2eq]
@@ -7323,7 +7334,7 @@ lemma Fk (m : ℕ) (x y : Fin (m + 3) -> QOmega) (z u : QOmega)
               (eV.symm (((fun _ => false), v1, v2), vR)) vM) =
           restW * De u (A7 y z) (vR 0)
             (fun h => if h = (false, false, false) then 1 else 0) (true, true, true) := by
-        simp_rw [hterm, <- Finset.mul_sum]
+        simp_rw [hterm, <- 𝒳             ]
         congr 1
         rw [Ff]
         let A := ((Fin (C + 1) -> Bool) × (Fin (C + 1) -> Bool)) × (Fin (C + 1) -> Bool)
@@ -7336,30 +7347,30 @@ lemma Fk (m : ℕ) (x y : Fin (m + 3) -> QOmega) (z u : QOmega)
           else 0
         have h1 : (∑ v1, ∑ v2, ∑ h0, ∑ h1, ∑ h2, G ((h0, h1), h2) (v1, v2)) =
             ∑ b : B, ∑ a : A, G a b := by
-          symm; dsimp only [A, B]; simp_rw [Fintype.sum_prod_type]
+          symm; dsimp only [A, B]; simp_rw [𝒣                    ]
         have h2 : (∑ h0, ∑ h1, ∑ h2, ∑ v1, ∑ v2, G ((h0, h1), h2) (v1, v2)) =
             ∑ a : A, ∑ b : B, G a b := by
-          symm; dsimp only [A, B]; simp_rw [Fintype.sum_prod_type]
+          symm; dsimp only [A, B]; simp_rw [𝒣                    ]
         change (∑ v1, ∑ v2, ∑ h0, ∑ h1, ∑ h2, G ((h0, h1), h2) (v1, v2)) =
           ∑ h0, ∑ h1, ∑ h2, ∑ v1, ∑ v2, G ((h0, h1), h2) (v1, v2)
-        rw [h1, h2, Finset.sum_comm]
+        rw [h1, h2, 𝒩              ]
       rw [hreord, (Ex u (A7 y z) (vR 0) _ Ei).2.2, mul_zero]
-    . refine Finset.sum_eq_zero fun v1 _ => Finset.sum_eq_zero fun v2 _ =>
-        Finset.sum_eq_zero fun h0 _ => Finset.sum_eq_zero fun h1 _ =>
-        Finset.sum_eq_zero fun h2 _ => ?_
+    . refine 𝒡                  fun v1 _ => 𝒡                  fun v2 _ =>
+        𝒡                  fun h0 _ => 𝒡                  fun h1 _ =>
+        𝒡                  fun h2 _ => ?_
       unfold Ac
       rw [if_neg]
       rintro ⟨hbH, hbM, _, hbT, hbS⟩
       exact hRB ⟨fun i => hbH i.succ.succ.succ, hbM, hbT, hbS⟩
   . intro v0 _ hv0
-    refine Finset.sum_eq_zero fun v1 _ => Finset.sum_eq_zero fun v2 _ =>
-      Finset.sum_eq_zero fun h0 _ => Finset.sum_eq_zero fun h1 _ =>
-      Finset.sum_eq_zero fun h2 _ => ?_
+    refine 𝒡                  fun v1 _ => 𝒡                  fun v2 _ =>
+      𝒡                  fun h0 _ => 𝒡                  fun h1 _ =>
+      𝒡                  fun h2 _ => ?_
     unfold Ac
     rw [if_neg]
     rintro ⟨_, _, hbV0, _, _⟩
     exact hv0 (funext hbV0)
-  . intro h; exact absurd (Finset.mem_univ _) h
+  . intro h; exact absurd (𝒠               _) h
 lemma Fj (x y : Fin 2 -> QOmega) (z u : QOmega)
     (hx0 : x 0 = u) (hx1 : x 1 = ω * u) (hz : z = ω ^ 2 * u) :
     At 2 x y z = 0 := by
@@ -7368,10 +7379,10 @@ lemma Fj (x y : Fin 2 -> QOmega) (z u : QOmega)
   have hrepack : (∑ hT : Fin 2 -> Fin 6 -> Bool, ∑ hM : Fin 3 -> Bool, ∑ vT : Fin 3 -> Fin 5 -> Bool, ∑ vM : Fin 2 -> Bool, Ac x y z hT hM vT vM) =
       ∑ vM : Fin 2 -> Bool, ∑ p : A2, Ac x y z p.1 p.2.1 p.2.2 vM := by
     trans (∑ p : A2, ∑ vM : Fin 2 -> Bool, Ac x y z p.1 p.2.1 p.2.2 vM)
-    . symm; dsimp only [A2]; simp_rw [Fintype.sum_prod_type]
-    . exact Finset.sum_comm
+    . symm; dsimp only [A2]; simp_rw [𝒣                    ]
+    . exact 𝒩              
   rw [hrepack]
-  refine Finset.sum_eq_zero fun vM _ => ?_
+  refine 𝒡                  fun vM _ => ?_
   let Free17 :=
     (((Bool × Bool) × (Bool × Bool)) × ((Bool × Bool) × (Bool × Bool))) ×
     ((Bool × Bool) × (((Bool × Bool) × (Bool × Bool)) × Bool) × (Bool × Bool))
@@ -7454,74 +7465,74 @@ lemma Fj (x y : Fin 2 -> QOmega) (z u : QOmega)
       V1 (a0, a1, a2) = ∑ p1 : P1,
         W u (y 0) false a0 false p1.1 * W (ω * u) (y 0) false a1 p1.1 p1.2 * W (ω ^ 2 * u) (y 0) false a2 p1.2 (vM 0) := by
     intro a0 a1 a2
-    rw [Fintype.sum_prod_type]
+    rw [𝒣                    ]
     unfold V1 Dz init
-    rw [Finset.sum_eq_single false]
-    . rw [Finset.sum_eq_single false]
-      . rw [Finset.sum_eq_single false]
-        . refine Finset.sum_congr rfl fun v10 _ => Finset.sum_congr rfl fun v20 _ => by simp
-        . intro b _ hb; refine Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ => by simp [hb]
-        . intro h; exact absurd (Finset.mem_univ _) h
+    rw [𝒶                    false]
+    . rw [𝒶                    false]
+      . rw [𝒶                    false]
+        . refine 𝒝                rfl fun v10 _ => 𝒝                rfl fun v20 _ => by simp
+        . intro b _ hb; refine 𝒡                  fun _ _ => 𝒡                  fun _ _ => by simp [hb]
+        . intro h; exact absurd (𝒠               _) h
       . intro b _ hb
-        refine Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-          Finset.sum_eq_zero fun _ _ => by simp [hb]
-      . intro h; exact absurd (Finset.mem_univ _) h
+        refine 𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+          𝒡                  fun _ _ => by simp [hb]
+      . intro h; exact absurd (𝒠               _) h
     . intro b _ hb
-      refine Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ =>
-        Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ => by simp [hb]
-    . intro h; exact absurd (Finset.mem_univ _) h
+      refine 𝒡                  fun _ _ => 𝒡                  fun _ _ =>
+        𝒡                  fun _ _ => 𝒡                  fun _ _ => by simp [hb]
+    . intro h; exact absurd (𝒠               _) h
   let w2 (b0 b1 b2 : Bool) (p2 : P2) : QOmega :=
     (W u (y 0) false p2.1.1 false p2.2.1 * W (ω * u) (y 0) false p2.1.2.1 p2.2.1 p2.2.2 * W (ω ^ 2 * u) (y 0) false p2.1.2.2.1 p2.2.2 (vM 0)) * (W u (y 1) p2.1.1 b0 false p2.1.2.2.2.1 * W (ω * u) (y 1) p2.1.2.1 b1 p2.1.2.2.2.1 p2.1.2.2.2.2 * W (ω ^ 2 * u) (y 1) p2.1.2.2.1 b2 p2.1.2.2.2.2 (vM 1))
   have hV2 : ∀ b0 b1 b2 : Bool, V2 (b0, b1, b2) = ∑ p2 : P2, w2 b0 b1 b2 p2 := by
     intro b0 b1 b2
     dsimp only [V2, Dz]
-    simp_rw [hV1, Finset.sum_mul]
+    simp_rw [hV1, 𝓯             ]
     symm
     dsimp only [P2]
-    rw [Fintype.sum_prod_type]
-    simp_rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun a0 _ => Finset.sum_congr rfl fun a1 _ =>
-      Finset.sum_congr rfl fun a2 _ => Finset.sum_congr rfl fun v11 _ =>
-      Finset.sum_congr rfl fun v21 _ => Finset.sum_congr rfl fun p1 _ => ?_
+    rw [𝒣                    ]
+    simp_rw [𝒣                    ]
+    refine 𝒝                rfl fun a0 _ => 𝒝                rfl fun a1 _ =>
+      𝒝                rfl fun a2 _ => 𝒝                rfl fun v11 _ =>
+      𝒝                rfl fun v21 _ => 𝒝                rfl fun p1 _ => ?_
     dsimp only [w2]; ring
   let w3 (c0 c1 : Bool) (p3 : P3) : QOmega :=
     w2 p3.1.1 p3.1.2.1 p3.1.2.2.1 p3.2 * (W u (ω ^ 2 * u) p3.1.1 c0 false p3.1.2.2.2 * W (ω * u) (ω ^ 2 * u) p3.1.2.1 c1 p3.1.2.2.2 p3.1.2.2.1)
   have hV3 : ∀ c0 c1 : Bool, V3 (c0, c1) = ∑ p3 : P3, w3 c0 c1 p3 := by
     intro c0 c1
     dsimp only [V3, Dq]
-    simp_rw [hV2, Finset.sum_mul]
+    simp_rw [hV2, 𝓯             ]
     symm
     dsimp only [P3]
-    rw [Fintype.sum_prod_type]
-    simp_rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun b0 _ => Finset.sum_congr rfl fun b1 _ =>
-      Finset.sum_congr rfl fun b2 _ => Finset.sum_congr rfl fun v12 _ =>
-      Finset.sum_congr rfl fun p2 _ => ?_
+    rw [𝒣                    ]
+    simp_rw [𝒣                    ]
+    refine 𝒝                rfl fun b0 _ => 𝒝                rfl fun b1 _ =>
+      𝒝                rfl fun b2 _ => 𝒝                rfl fun v12 _ =>
+      𝒝                rfl fun p2 _ => ?_
     dsimp only [w3]; ring
   let w4 (d0 d1 : Bool) (p4 : P4) : QOmega :=
     w3 p4.1.1 p4.1.2.1 p4.2 * (W u (y 1) p4.1.1 d0 false p4.1.2.2 * W (ω * u) (y 1) p4.1.2.1 d1 p4.1.2.2 (!(vM 1)))
   have hV4 : ∀ d0 d1 : Bool, V4 (d0, d1) = ∑ p4 : P4, w4 d0 d1 p4 := by
     intro d0 d1
     dsimp only [V4, En]
-    simp_rw [hV3, Finset.sum_mul]
+    simp_rw [hV3, 𝓯             ]
     symm
     dsimp only [P4]
-    rw [Fintype.sum_prod_type]
-    simp_rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun c0 _ => Finset.sum_congr rfl fun c1 _ =>
-      Finset.sum_congr rfl fun v13 _ => Finset.sum_congr rfl fun p3 _ => ?_
+    rw [𝒣                    ]
+    simp_rw [𝒣                    ]
+    refine 𝒝                rfl fun c0 _ => 𝒝                rfl fun c1 _ =>
+      𝒝                rfl fun v13 _ => 𝒝                rfl fun p3 _ => ?_
     dsimp only [w4]; ring
   let w5 (p5 : P5) : QOmega :=
     w4 p5.1.1 p5.1.2.1 p5.2 * (W u (y 0) p5.1.1 true false p5.1.2.2 * W (ω * u) (y 0) p5.1.2.1 true p5.1.2.2 (!(vM 0)))
   have hV5 : V5 (true, true) = ∑ p5 : P5, w5 p5 := by
     dsimp only [V5, En]
-    simp_rw [hV4, Finset.sum_mul]
+    simp_rw [hV4, 𝓯             ]
     symm
     dsimp only [P5]
-    rw [Fintype.sum_prod_type]
-    simp_rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun d0 _ => Finset.sum_congr rfl fun d1 _ =>
-      Finset.sum_congr rfl fun v14 _ => Finset.sum_congr rfl fun p4 _ => ?_
+    rw [𝒣                    ]
+    simp_rw [𝒣                    ]
+    refine 𝒝                rfl fun d0 _ => 𝒝                rfl fun d1 _ =>
+      𝒝                rfl fun v14 _ => 𝒝                rfl fun p4 _ => ?_
     dsimp only [w5]; ring
   let e17 : Free17 ≃ P5 :=
     { toFun := fun q =>
@@ -7540,7 +7551,7 @@ lemma Fj (x y : Fin 2 -> QOmega) (z u : QOmega)
       right_inv := fun _ => rfl }
   have hV5_eq : ∑ q : Free17, weight17 q = V5 (true, true) := by
     rw [hV5]
-    refine Fintype.sum_equiv e17 weight17 w5 fun q => ?_
+    refine 𝒯                 e17 weight17 w5 fun q => ?_
     dsimp only [weight17, w5, w4, w3, w2, e17, Equiv.coe_fn_mk]
   rw [hV5_eq, hV5_zero]
 def A8 {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega) (k : Fin (2 * m + 1)) : QOmega :=
@@ -7557,25 +7568,25 @@ lemma Er {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega) (f : QOmega -> QOmega) :
     unfold A8; rw [dif_neg (by simp; omega), dif_neg (by simp)]
   rw [hlast]
   congr 1
-  have hsplit := (Finset.prod_filter_mul_prod_filter_not (Finset.univ : Finset (Fin (2 * m)))
+  have hsplit := (𝓒                                      (𝒜           : Finset (Fin (2 * m)))
     (fun k : Fin (2 * m) => k.1 < m) (fun k => f (A8 x y z k.castSucc))).symm
   rw [hsplit]
   congr 1
-  . refine Finset.prod_bij (fun k hk => ⟨k.1, (Finset.mem_filter.mp hk).2⟩) ?_ ?_ ?_ ?_
-    . intro _ _; exact Finset.mem_univ _
+  . refine 𝓔               (fun k hk => ⟨k.1, (𝒞.mp                 hk).2⟩) ?_ ?_ ?_ ?_
+    . intro _ _; exact 𝒠               _
     . intro a _ b _ hab; exact Fin.ext (by simpa using congrArg Fin.val hab)
     . intro i _; exact ⟨⟨i.1, by omega⟩, by simp [i.2], by ext; rfl⟩
     . intro k hk
-      unfold A8; simp [(Finset.mem_filter.mp hk).2]
-  . refine Finset.prod_bij (fun k hk => ⟨k.1 - m, by
-        have := (Finset.mem_filter.mp hk).2; omega⟩) ?_ ?_ ?_ ?_
-    . intro _ _; exact Finset.mem_univ _
+      unfold A8; simp [(𝒞.mp                 hk).2]
+  . refine 𝓔               (fun k hk => ⟨k.1 - m, by
+        have := (𝒞.mp                 hk).2; omega⟩) ?_ ?_ ?_ ?_
+    . intro _ _; exact 𝒠               _
     . intro a ha b hb hab
-      have h1 := (Finset.mem_filter.mp ha).2; have h2 := (Finset.mem_filter.mp hb).2
+      have h1 := (𝒞.mp                 ha).2; have h2 := (𝒞.mp                 hb).2
       have hv := congrArg Fin.val hab; dsimp at hv; exact Fin.ext (by omega)
     . intro j _; exact ⟨⟨j.1 + m, by omega⟩, by simp, by ext; dsimp; omega⟩
     . intro k hk
-      have h1 : ¬ (k.1 < m) := (Finset.mem_filter.mp hk).2
+      have h1 : ¬ (k.1 < m) := (𝒞.mp                 hk).2
       have h2 : k.1 < 2 * m := k.2
       unfold A8; simp [h1, h2]
 lemma Es {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
@@ -7596,12 +7607,12 @@ lemma Es {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
     fun k h1 => dif_pos h1
   have hτ_ge : ∀ (k : Fin (2 * m + 1)), ¬ (k.1 < m) -> τ k = k := fun k h1 => dif_neg h1
   have hjoin : A8 (x ∘ σ) y z = (A8 x y z) ∘ τ := by
-    funext k; dsimp only [Function.comp_apply]
+    funext k; dsimp only [𝒵                  ]
     by_cases h1 : k.1 < m
     . rw [hτ_lt k h1]; unfold A8; rw [dif_pos h1, dif_pos (σ ⟨k.1, h1⟩).2]; rfl
     . rw [hτ_ge k h1]; unfold A8; rw [dif_neg h1, dif_neg h1]
   have hprod : (∏ i : Fin m, (x ∘ σ) i) = ∏ i : Fin m, x i :=
-    Fintype.prod_equiv σ _ _ (fun _ => rfl)
+    𝕎                  σ _ _ (fun _ => rfl)
   unfold Ay
   rw [hprod, hjoin, Af, Af]
 lemma Dh {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
@@ -7653,7 +7664,7 @@ lemma Dh {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
       else if h2 : k.1 < 2 * m then ⟨(σ ⟨k.1 - m, by omega⟩).1 + m, by omega⟩ else k) = _
     rw [dif_neg h1, dif_neg h2]
   have hjoin : A8 x (y ∘ σ) z = (A8 x y z) ∘ τ := by
-    funext k; dsimp only [Function.comp_apply]
+    funext k; dsimp only [𝒵                  ]
     by_cases h1 : k.1 < m
     . rw [hτ_1 k h1]; unfold A8; rw [dif_pos h1, dif_pos h1]
     . by_cases h2 : k.1 < 2 * m
@@ -7662,7 +7673,7 @@ lemma Dh {m : ℕ} (x y : Fin m -> QOmega) (z : QOmega)
         have hb : (σ ⟨k.1 - m, by omega⟩).1 + m < 2 * m := by
           have := (σ ⟨k.1 - m, by omega⟩).2; omega
         rw [dif_neg h1, dif_pos h2, dif_neg ha, dif_pos hb]
-        dsimp only [Function.comp_apply]
+        dsimp only [𝒵                  ]
         congr 1; ext; dsimp; omega
       . rw [hτ_3 k h1 h2]; unfold A8; rw [dif_neg h1, dif_neg h2, dif_neg h1, dif_neg h2]
   unfold Ay
@@ -7733,7 +7744,7 @@ lemma Dj {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega) :
     fun k h0 h1 h2 => by change f k = _; dsimp only [f]; rw [dif_neg h0, dif_neg h1, dif_neg h2]
   refine ⟨τ, ?_⟩
   funext k
-  dsimp only [Function.comp_apply]
+  dsimp only [𝒵                  ]
   have hk_cast : (k : Fin (2 * (m + 1) + 1)).1 = k.1 := rfl
   by_cases h0 : k.1 = 0
   . rw [hτ0 k h0]; unfold Ax A8; rw [dif_pos h0, dif_pos (by dsimp; omega)]; rfl
@@ -7744,7 +7755,7 @@ lemma Dj {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega) :
     . by_cases h2 : k.1 < m + 2
       . rw [hτ2 k h0 h1 h2]; unfold Ax A8
         rw [dif_neg h0, dif_neg h1, dif_pos (by dsimp; omega), dif_pos (by dsimp; omega)]
-        dsimp only [Function.comp_apply]
+        dsimp only [𝒵                  ]
         congr 1; ext; dsimp; omega
       . rw [hτ3 k h0 h1 h2]; unfold Ax A8
         have ha : ¬ (k.1 - 2 < m) := by omega
@@ -7753,7 +7764,7 @@ lemma Dj {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega) :
         by_cases h3 : k.1 < 2 * (m + 1)
         . have hc : k.1 - 2 < 2 * m := by omega
           rw [dif_pos hc, dif_pos h3]
-          dsimp only [Function.comp_apply]
+          dsimp only [𝒵                  ]
           congr 1; ext; dsimp; omega
         . have hc : ¬ (k.1 - 2 < 2 * m) := by omega
           rw [dif_neg hc, dif_neg h3]
@@ -7767,25 +7778,25 @@ lemma oddRHS_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
     rw [<- Af _ _ τ, <- hτ, hx0]
     have hred := Av (N := 2 * m + 1) (r := 1) (a := 2)
       (Or.inl rfl) (Or.inr rfl) (y 0) (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z)
-    simpa [Nat.mul_succ, ω_pow_four] using hred
+    simpa [𝓬           , ω_pow_four] using hred
   have hs2 : A6 (A4 (2 * (m + 1) + 1) 2) (A8 x y z) =
       (-ω * y 0) * (∏ k : Fin (2 * m + 1), (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z k - ω * y 0)) * A6 (A4 (2 * m + 1) 2) (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z) := by
     rw [<- Af _ _ τ, <- hτ, hx0]
     have hred := Av (N := 2 * m + 1) (r := 2) (a := 2)
       (Or.inr rfl) (Or.inr rfl) (y 0) (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z)
-    simpa [Nat.mul_succ, ω_pow_four] using hred
+    simpa [𝓬           , ω_pow_four] using hred
   unfold Ay
   rw [hs1, hs2, Fin.prod_univ_succ]
   have hprod_sq : (∏ k : Fin (2 * m + 1), (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z k - ω * y 0)) * (∏ k : Fin (2 * m + 1), (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z k - ω * y 0)) =
       (∏ i : Fin m, (ω * y 0 - x i.succ) ^ 2) * (∏ j : Fin m, (y j.succ - ω * y 0) ^ 2) * (z - ω * y 0) ^ 2 := by
-    rw [<- sq, <- Finset.prod_pow, Er (x ∘ Fin.succ) (y ∘ Fin.succ) z (fun t => (t - ω * y 0) ^ 2)]
+    rw [<- sq, <- 𝓚              , Er (x ∘ Fin.succ) (y ∘ Fin.succ) z (fun t => (t - ω * y 0) ^ 2)]
     refine congrArg₂ (· * ·) (congrArg₂ (· * ·) ?_ rfl) rfl
-    refine Finset.prod_congr rfl fun i _ => by dsimp; ring
+    refine 𝒤                 rfl fun i _ => by dsimp; ring
   have hy_prod : (∏ j : Fin m, (ω * y j.succ - x 0) ^ 2) =
       ω ^ (2 * m) * ∏ j : Fin m, (y j.succ - ω * y 0) ^ 2 := by
     have hterm : ∀ j : Fin m, (ω * y j.succ - x 0) ^ 2 = ω ^ 2 * (y j.succ - ω * y 0) ^ 2 := by
       intro j; rw [hx0]; ring
-    simp_rw [hterm, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, <- pow_mul]
+    simp_rw [hterm, 𝒬                      , 𝓜                , 𝓥               , 𝓡               , <- pow_mul]
   have hz_fac : (ω * z - x 0) * (ω * y 0 - z) = -ω * (z - ω * y 0) ^ 2 := by
     rw [hx0]; ring
   have hscalar : (-ω) ^ ((m + 1) * (m + 2)) * (3 : QOmega) ^ (m + 1) * x 0 * (-ω * y 0) =
@@ -7815,7 +7826,7 @@ lemma oddRHS_freeze_ω_sq {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
     _ = ((ω - 1) * x 0 * (ω * y 0 - x 0) * (-ω) * ω ^ (2 * m)) *
         ((-ω) ^ (m * (m + 1)) * 3 ^ m) * ((∏ i : Fin m, (ω * y 0 - x i.succ) ^ 2) * (∏ j : Fin m, (y j.succ - ω * y 0) ^ 2) * (z - ω * y 0) ^ 2) * ((∏ i : Fin m, x i.succ) * A6 (A4 (2 * m + 1) 1) (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z) * A6 (A4 (2 * m + 1) 2) (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z)) := by
         rw [hscalar, hprod_sq]
-    _ = _ := by dsimp [Function.comp_apply]; ring
+    _ = _ := by dsimp [𝒵                  ]; ring
 lemma oddRHS_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
     (hx0 : x 0 = ω * y 0) :
     Ay (m + 1) x y z =
@@ -7826,25 +7837,25 @@ lemma oddRHS_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
     rw [<- Af _ _ τ, <- hτ, hx0]
     have hred := Av (N := 2 * m + 1) (r := 1) (a := 1)
       (Or.inl rfl) (Or.inl rfl) (y 0) (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z)
-    simpa [Nat.mul_succ, pow_one] using hred
+    simpa [𝓬           , pow_one] using hred
   have hs2 : A6 (A4 (2 * (m + 1) + 1) 2) (A8 x y z) =
       (-(ω ^ 2) * y 0) * (∏ k : Fin (2 * m + 1), (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z k - ω ^ 2 * y 0)) * A6 (A4 (2 * m + 1) 2) (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z) := by
     rw [<- Af _ _ τ, <- hτ, hx0]
     have hred := Av (N := 2 * m + 1) (r := 2) (a := 1)
       (Or.inr rfl) (Or.inl rfl) (y 0) (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z)
-    simpa [Nat.mul_succ, pow_one] using hred
+    simpa [𝓬           , pow_one] using hred
   unfold Ay
   rw [hs1, hs2, Fin.prod_univ_succ]
   have hprod_sq : (∏ k : Fin (2 * m + 1), (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z k - ω ^ 2 * y 0)) * (∏ k : Fin (2 * m + 1), (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z k - ω ^ 2 * y 0)) =
       (∏ i : Fin m, (x i.succ - ω ^ 2 * y 0) ^ 2) * (∏ j : Fin m, (ω * x 0 - y j.succ) ^ 2) * (z - ω ^ 2 * y 0) ^ 2 := by
-    rw [<- sq, <- Finset.prod_pow, Er (x ∘ Fin.succ) (y ∘ Fin.succ) z (fun t => (t - ω ^ 2 * y 0) ^ 2)]
+    rw [<- sq, <- 𝓚              , Er (x ∘ Fin.succ) (y ∘ Fin.succ) z (fun t => (t - ω ^ 2 * y 0) ^ 2)]
     refine congrArg₂ (· * ·) (congrArg₂ (· * ·) rfl ?_) rfl
-    refine Finset.prod_congr rfl fun j _ => by dsimp; rw [hx0]; ring
+    refine 𝒤                 rfl fun j _ => by dsimp; rw [hx0]; ring
   have hx_prod : (∏ i : Fin m, (ω * x i.succ - y 0) ^ 2) =
       ω ^ (2 * m) * ∏ i : Fin m, (x i.succ - ω ^ 2 * y 0) ^ 2 := by
     have hterm : ∀ i : Fin m, (ω * x i.succ - y 0) ^ 2 = ω ^ 2 * (x i.succ - ω ^ 2 * y 0) ^ 2 := by
       intro i; ring_nf; simp only [ω_sq, ω_pow_four, ω_pow_six]; ring
-    simp_rw [hterm, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, <- pow_mul]
+    simp_rw [hterm, 𝒬                      , 𝓜                , 𝓥               , 𝓡               , <- pow_mul]
   have hz_fac : (ω * x 0 - z) * (ω * z - y 0) = -ω * (z - ω ^ 2 * y 0) ^ 2 := by
     rw [hx0]; ring_nf; simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five]; ring
   have hscalar : (-ω) ^ ((m + 1) * (m + 2)) * (3 : QOmega) ^ (m + 1) * x 0 * (-(ω ^ 2) * y 0) =
@@ -7876,22 +7887,22 @@ lemma oddRHS_freeze_ω {m : ℕ} (x y : Fin (m + 1) -> QOmega) (z : QOmega)
     _ = ((ω - 1) * x 0 * (ω * x 0 - y 0) * (-ω) * ω ^ (2 * m)) *
         ((-ω) ^ (m * (m + 1)) * 3 ^ m) * ((∏ i : Fin m, (x i.succ - ω ^ 2 * y 0) ^ 2) * (∏ j : Fin m, (ω * x 0 - y j.succ) ^ 2) * (z - ω ^ 2 * y 0) ^ 2) * ((∏ i : Fin m, x i.succ) * A6 (A4 (2 * m + 1) 1) (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z) * A6 (A4 (2 * m + 1) 2) (A8 (x ∘ Fin.succ) (y ∘ Fin.succ) z)) := by
         rw [hscalar, hprod_sq]
-    _ = _ := by dsimp [Function.comp_apply]; ring
+    _ = _ := by dsimp [𝒵                  ]; ring
 lemma Ec (m : ℕ) (x y : Fin m -> QOmega) (z : QOmega) (k : Fin m) :
     ∃ p : Polynomial QOmega, p.natDegree <= 2 * m + 1 ∧
-      ∀ t : QOmega, Ay m (Function.update x k t) y z = p.eval t := by
+      ∀ t : QOmega, Ay m (𝒢               x k t) y z = p.eval t := by
   have hjoin : ∀ t : QOmega,
-      A8 (Function.update x k t) y z = Function.update (A8 x y z) ⟨k.1, by omega⟩ t := by
+      A8 (𝒢               x k t) y z = 𝒢               (A8 x y z) ⟨k.1, by omega⟩ t := by
     intro t; funext j; unfold A8
     by_cases hjk : j.1 = k.1
     . have hj : j = ⟨k.1, by omega⟩ := Fin.ext hjk
-      rw [hj, Function.update_self, dif_pos k.2]; simp
+      rw [hj, 𝒲                   , dif_pos k.2]; simp
     . have hne : j ≠ ⟨k.1, by omega⟩ := fun h => hjk (congrArg Fin.val h)
-      rw [Function.update_of_ne hne]
+      rw [𝒦                     hne]
       by_cases hj1 : j.1 < m
       . rw [dif_pos hj1, dif_pos hj1]
         have hne' : (⟨j.1, hj1⟩ : Fin m) ≠ k := fun h => hjk (congrArg Fin.val h)
-        rw [Function.update_of_ne hne']
+        rw [𝒦                     hne']
       . rw [dif_neg hj1, dif_neg hj1]
   obtain ⟨q1, hq1_deg, hq1_ev⟩ :=
     Bn (A4 (2 * m + 1) 1) (3 * m)
@@ -7899,76 +7910,76 @@ lemma Ec (m : ℕ) (x y : Fin m -> QOmega) (z : QOmega) (k : Fin m) :
   obtain ⟨q2, hq2_deg, hq2_ev⟩ :=
     Bn (A4 (2 * m + 1) 2) (3 * m)
       (Ej m 2 (Or.inr rfl)) (A8 x y z) ⟨k.1, by omega⟩
-  let c : QOmega := (-ω) ^ (m * (m + 1)) * (3 : QOmega) ^ m * ∏ i ∈ Finset.univ.erase k, x i
-  refine ⟨Polynomial.C c * Polynomial.X * q1 * q2, ?_, ?_⟩
-  . refine le_trans Polynomial.natDegree_mul_le ?_
-    refine le_trans (Nat.add_le_add_right Polynomial.natDegree_mul_le _) ?_
-    refine le_trans (Nat.add_le_add_right (Nat.add_le_add_right (C1 c) _) _) ?_
+  let c : QOmega := (-ω) ^ (m * (m + 1)) * (3 : QOmega) ^ m * ∏ i ∈ 𝒜.erase           k, x i
+  refine ⟨𝒥            c * 𝒨            * q1 * q2, ?_, ?_⟩
+  . refine le_trans 𝒿                           ?_
+    refine le_trans (𝓠                    𝒿                           _) ?_
+    refine le_trans (𝓠                    (𝓠                    (C1 c) _) _) ?_
     omega
   . intro t
     unfold Ay
-    rw [hjoin t, hq1_ev t, hq2_ev t, <- Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ k), Function.update_self]
-    have hrest : (∏ i ∈ Finset.univ.erase k, Function.update x k t i) =
-        ∏ i ∈ Finset.univ.erase k, x i :=
-      Finset.prod_congr rfl fun i hi => Function.update_of_ne (Finset.ne_of_mem_erase hi) _ _
+    rw [hjoin t, hq1_ev t, hq2_ev t, <- 𝔈                     𝒜           _ (𝒠               k), 𝒲                   ]
+    have hrest : (∏ i ∈ 𝒜.erase           k, 𝒢               x k t i) =
+        ∏ i ∈ 𝒜.erase           k, x i :=
+      𝒤                 rfl fun i hi => 𝒦                     (𝔞                      hi) _ _
     rw [hrest]
-    simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X, c]; ring
+    simp only [𝒱                  , 𝒴                , 𝓘                , c]; ring
 lemma Eb (m : ℕ) (x y : Fin m -> QOmega) (z : QOmega) (k : Fin m) :
-    ∃ p : Polynomial QOmega, ∀ t : QOmega, Ay m x (Function.update y k t) z = p.eval t := by
+    ∃ p : Polynomial QOmega, ∀ t : QOmega, Ay m x (𝒢               y k t) z = p.eval t := by
   have hjoin : ∀ t : QOmega,
-      A8 x (Function.update y k t) z =
-        Function.update (A8 x y z) ⟨k.1 + m, by omega⟩ t := by
+      A8 x (𝒢               y k t) z =
+        𝒢               (A8 x y z) ⟨k.1 + m, by omega⟩ t := by
     intro t; funext j; unfold A8
     by_cases h1 : j.1 < m
     . have hne : j ≠ ⟨k.1 + m, by omega⟩ := fun h => by
         have := congrArg Fin.val h; dsimp at this; omega
-      rw [dif_pos h1, Function.update_of_ne hne, dif_pos h1]
+      rw [dif_pos h1, 𝒦                     hne, dif_pos h1]
     . by_cases h2 : j.1 < 2 * m
       . by_cases hjk : j.1 = k.1 + m
         . have hj : j = ⟨k.1 + m, by omega⟩ := Fin.ext hjk
-          rw [hj, Function.update_self, dif_neg (by dsimp; omega), dif_pos (by dsimp; omega)]
+          rw [hj, 𝒲                   , dif_neg (by dsimp; omega), dif_pos (by dsimp; omega)]
           have hk : (⟨k.1 + m - m, by omega⟩ : Fin m) = k := by ext; dsimp; omega
-          rw [hk, Function.update_self]
+          rw [hk, 𝒲                   ]
         . have hne : j ≠ ⟨k.1 + m, by omega⟩ := fun h => hjk (congrArg Fin.val h)
           have hne' : (⟨j.1 - m, by omega⟩ : Fin m) ≠ k := fun h => by
             have := congrArg Fin.val h; dsimp at this; omega
-          rw [dif_neg h1, dif_pos h2, Function.update_of_ne hne, dif_neg h1, dif_pos h2, Function.update_of_ne hne']
+          rw [dif_neg h1, dif_pos h2, 𝒦                     hne, dif_neg h1, dif_pos h2, 𝒦                     hne']
       . have hne : j ≠ ⟨k.1 + m, by omega⟩ := fun h => by
           have := congrArg Fin.val h; dsimp at this; omega
-        rw [dif_neg h1, dif_neg h2, Function.update_of_ne hne, dif_neg h1, dif_neg h2]
+        rw [dif_neg h1, dif_neg h2, 𝒦                     hne, dif_neg h1, dif_neg h2]
   obtain ⟨q1, hq1⟩ := An (B5 (A4 (2 * m + 1) 1))
     (A8 x y z) ⟨k.1 + m, by omega⟩
   obtain ⟨q2, hq2⟩ := An (B5 (A4 (2 * m + 1) 2))
     (A8 x y z) ⟨k.1 + m, by omega⟩
-  refine ⟨Polynomial.C ((-ω) ^ (m * (m + 1)) * (3 : QOmega) ^ m * ∏ i : Fin m, x i) * q1 * q2,
+  refine ⟨𝒥            ((-ω) ^ (m * (m + 1)) * (3 : QOmega) ^ m * ∏ i : Fin m, x i) * q1 * q2,
     fun t => ?_⟩
   unfold Ay A6
   rw [hjoin t, hq1 t, hq2 t]
-  simp only [Polynomial.eval_mul, Polynomial.eval_C]
+  simp only [𝒱                  , 𝒴                ]
 lemma Ea (m : ℕ) (x y : Fin m -> QOmega) :
     ∃ p : Polynomial QOmega, ∀ t : QOmega, Ay m x y t = p.eval t := by
   have hjoin : ∀ t : QOmega,
-      A8 x y t = Function.update (A8 x y 0) (Fin.last (2 * m)) t := by
+      A8 x y t = 𝒢               (A8 x y 0) (Fin.last (2 * m)) t := by
     intro t; funext j; unfold A8
     by_cases h1 : j.1 < m
     . have hne : j ≠ Fin.last (2 * m) := fun h => by
         have := congrArg Fin.val h; simp at this; omega
-      rw [dif_pos h1, Function.update_of_ne hne, dif_pos h1]
+      rw [dif_pos h1, 𝒦                     hne, dif_pos h1]
     . by_cases h2 : j.1 < 2 * m
       . have hne : j ≠ Fin.last (2 * m) := fun h => by
           have := congrArg Fin.val h; simp at this; omega
-        rw [dif_neg h1, dif_pos h2, Function.update_of_ne hne, dif_neg h1, dif_pos h2]
+        rw [dif_neg h1, dif_pos h2, 𝒦                     hne, dif_neg h1, dif_pos h2]
       . have hj : j = Fin.last (2 * m) := Fin.ext (by simp; omega)
-        rw [hj, Function.update_self, dif_neg (by simp; omega), dif_neg (by simp)]
+        rw [hj, 𝒲                   , dif_neg (by simp; omega), dif_neg (by simp)]
   obtain ⟨q1, hq1⟩ := An (B5 (A4 (2 * m + 1) 1))
     (A8 x y 0) (Fin.last (2 * m))
   obtain ⟨q2, hq2⟩ := An (B5 (A4 (2 * m + 1) 2))
     (A8 x y 0) (Fin.last (2 * m))
-  refine ⟨Polynomial.C ((-ω) ^ (m * (m + 1)) * (3 : QOmega) ^ m * ∏ i : Fin m, x i) * q1 * q2,
+  refine ⟨𝒥            ((-ω) ^ (m * (m + 1)) * (3 : QOmega) ^ m * ∏ i : Fin m, x i) * q1 * q2,
     fun t => ?_⟩
   unfold Ay A6
   rw [hjoin t, hq1 t, hq2 t]
-  simp only [Polynomial.eval_mul, Polynomial.eval_C]
+  simp only [𝒱                  , 𝒴                ]
 lemma F3 (m : ℕ) (x y : Fin (m + 3) -> QOmega) (z u : QOmega)
     (hx0 : x 0 = u) (hx1 : x 1 = ω * u) (hx2 : x 2 = ω ^ 2 * u) :
     Ay (m + 3) x y z = 0 := by
@@ -7980,7 +7991,7 @@ lemma F3 (m : ℕ) (x y : Fin (m + 3) -> QOmega) (z u : QOmega)
     . unfold A8
       rw [dif_pos (by dsimp; omega)]
       have h2 : (⟨2, by omega⟩ : Fin (m + 3)) = 2 := by
-        ext; simp [Nat.mod_eq_of_lt (show 2 < m + 3 by omega)]
+        ext; simp [𝒾                (show 2 < m + 3 by omega)]
       rw [h2, hx2]
   rw [hs0, mul_zero, zero_mul]
 lemma F2 (x y : Fin 2 -> QOmega) (z u : QOmega)
@@ -8010,26 +8021,26 @@ lemma E9 (v : Fin 3 -> QOmega) :
   . intro w i
     obtain ⟨p, hp⟩ := An (B5 (A4 3 1)) w i
     let lin : Fin 3 -> Polynomial QOmega := fun k =>
-      if k = i then Polynomial.X else Polynomial.C (w k)
+      if k = i then 𝒨            else 𝒥            (w k)
     refine ⟨p - (lin 0 + lin 1 + lin 2), fun t => ?_⟩
-    simp only [A6, Polynomial.eval_sub, Polynomial.eval_add, <- hp t]
+    simp only [A6, 𝓏                  , 𝓪                  , <- hp t]
     congr 1
-    have hlin : ∀ k : Fin 3, (lin k).eval t = Function.update w i t k := fun k => by
+    have hlin : ∀ k : Fin 3, (lin k).eval t = 𝒢               w i t k := fun k => by
       dsimp only [lin]; by_cases h : k = i <;> simp [h]
     rw [hlin 0, hlin 1, hlin 2]
   . intro f hf
     let w : Fin 3 -> QOmega := fun k => ((f k + 1 : ℕ) : QOmega)
-    have hwinj : Function.Injective w := fun a b hab =>
-      hf (by have hnat : f a + 1 = f b + 1 := Nat.cast_injective hab; omega)
-    have hvd_ne : (Matrix.vandermonde w).det ≠ 0 :=
-      Matrix.det_vandermonde_ne_zero_iff.mpr hwinj
+    have hwinj : 𝓆                  w := fun a b hab =>
+      hf (by have hnat : f a + 1 = f b + 1 := 𝓇                  hab; omega)
+    have hvd_ne : (𝒺                  w).det ≠ 0 :=
+      𝓗.mpr                                  hwinj
     rw [sub_eq_zero]
     apply mul_left_cancel₀ hvd_ne
-    rw [B3, Matrix.det_fin_three, Matrix.det_fin_three]
+    rw [B3, 𝓷                   , 𝓷                   ]
     have he0 : A4 3 1 0 = 0 := rfl
     have he1 : A4 3 1 1 = 1 := rfl
     have he2 : A4 3 1 2 = 3 := rfl
-    simp only [B4, Matrix.vandermonde, Matrix.of_apply, he0, he1, he2, Fin.val_zero, Fin.val_one, Fin.val_two]
+    simp only [B4, 𝒺                 , 𝒰              , he0, he1, he2, Fin.val_zero, Fin.val_one, Fin.val_two]
     ring
 lemma E8 (v : Fin 3 -> QOmega) :
     A6 (A4 3 2) v = v 0 * v 1 + v 1 * v 2 + v 2 * v 0 := by
@@ -8041,26 +8052,26 @@ lemma E8 (v : Fin 3 -> QOmega) :
   . intro w i
     obtain ⟨p, hp⟩ := An (B5 (A4 3 2)) w i
     let lin : Fin 3 -> Polynomial QOmega := fun k =>
-      if k = i then Polynomial.X else Polynomial.C (w k)
+      if k = i then 𝒨            else 𝒥            (w k)
     refine ⟨p - (lin 0 * lin 1 + lin 1 * lin 2 + lin 2 * lin 0), fun t => ?_⟩
-    simp only [A6, Polynomial.eval_sub, Polynomial.eval_add, Polynomial.eval_mul, <- hp t]
+    simp only [A6, 𝓏                  , 𝓪                  , 𝒱                  , <- hp t]
     congr 1
-    have hlin : ∀ k : Fin 3, (lin k).eval t = Function.update w i t k := fun k => by
+    have hlin : ∀ k : Fin 3, (lin k).eval t = 𝒢               w i t k := fun k => by
       dsimp only [lin]; by_cases h : k = i <;> simp [h]
     rw [hlin 0, hlin 1, hlin 2]
   . intro f hf
     let w : Fin 3 -> QOmega := fun k => ((f k + 1 : ℕ) : QOmega)
-    have hwinj : Function.Injective w := fun a b hab =>
-      hf (by have hnat : f a + 1 = f b + 1 := Nat.cast_injective hab; omega)
-    have hvd_ne : (Matrix.vandermonde w).det ≠ 0 :=
-      Matrix.det_vandermonde_ne_zero_iff.mpr hwinj
+    have hwinj : 𝓆                  w := fun a b hab =>
+      hf (by have hnat : f a + 1 = f b + 1 := 𝓇                  hab; omega)
+    have hvd_ne : (𝒺                  w).det ≠ 0 :=
+      𝓗.mpr                                  hwinj
     rw [sub_eq_zero]
     apply mul_left_cancel₀ hvd_ne
-    rw [B3, Matrix.det_fin_three, Matrix.det_fin_three]
+    rw [B3, 𝓷                   , 𝓷                   ]
     have he0 : A4 3 2 0 = 0 := rfl
     have he1 : A4 3 2 1 = 2 := rfl
     have he2 : A4 3 2 2 = 3 := rfl
-    simp only [B4, Matrix.vandermonde, Matrix.of_apply, he0, he1, he2, Fin.val_zero, Fin.val_one, Fin.val_two]
+    simp only [B4, 𝒺                 , 𝒰              , he0, he1, he2, Fin.val_zero, Fin.val_one, Fin.val_two]
     ring
 lemma Ev (x y : Fin 0 -> QOmega) (z : QOmega) :
     At 0 x y z = Ay 0 x y z := by
@@ -8068,7 +8079,7 @@ lemma Ev (x y : Fin 0 -> QOmega) (z : QOmega) :
     rw [Bz]
     let p0 : C2 0 :=
       ((fun i => Fin.elim0 i, fun _ => false), (fun _ _ => false, fun i => Fin.elim0 i))
-    rw [Finset.sum_eq_single p0]
+    rw [𝒶                    p0]
     . unfold Ac
       have hB : Aq p0.1.1 p0.1.2 p0.2.1 p0.2.2 :=
         ⟨fun i => Fin.elim0 i, rfl, fun _ => rfl, rfl, fun j => Fin.elim0 j⟩
@@ -8083,12 +8094,12 @@ lemma Ev (x y : Fin 0 -> QOmega) (z : QOmega) :
       . funext j; fin_cases j; exact hB.2.1
       . funext i j; fin_cases i; fin_cases j; exact hB.2.2.1 0
       . funext j; exact Fin.elim0 j
-    . intro h; exact absurd (Finset.mem_univ _) h
+    . intro h; exact absurd (𝒠               _) h
   have hs : ∀ r, A6 (A4 1 r) (A8 x y z) = 1 := fun r => by
-    have hv : (Matrix.vandermonde (A8 x y z)).det = 1 := by
-      rw [Matrix.det_fin_one]; simp [Matrix.vandermonde]
+    have hv : (𝒺                  (A8 x y z)).det = 1 := by
+      rw [𝔬                 ]; simp [𝒺                 ]
     have hdet : (B4 (A4 1 r) (A8 x y z)).det = 1 := by
-      rw [Matrix.det_fin_one]; simp [B4, A4]
+      rw [𝔬                 ]; simp [B4, A4]
     have hmul := B3 (A4 1 r) (A8 x y z)
     rw [hv, hdet, one_mul] at hmul
     exact hmul
@@ -8137,8 +8148,8 @@ lemma Ez (x y : Fin 1 -> QOmega) (z : QOmega) :
   have hL : (∑ q : Free5, w5 q) =
       3 * ω ^ 2 * x 0 * (x 0 + y 0 + z) * (x 0 * y 0 + y 0 * z + z * x 0) := by
     dsimp only [Free5]
-    simp_rw [Fintype.sum_prod_type]
-    simp only [w5, Fintype.sum_bool, Bool.not_false, Bool.not_true, W, zero_mul, mul_zero, add_zero, zero_add]
+    simp_rw [𝒣                    ]
+    simp only [w5, 𝒭               , 𝔋             , 𝔑            , W, zero_mul, mul_zero, add_zero, zero_add]
     ring_nf
     simp only [ω_sq, ω_cube, ω_pow_four, ω_pow_five, ω_pow_six]
     ring
@@ -8153,36 +8164,36 @@ lemma Ez (x y : Fin 1 -> QOmega) (z : QOmega) :
 lemma D1 {n : ℕ}
     (G : (Fin n -> QOmega) -> QOmega) (Q : QOmega -> QOmega) (u0 : QOmega)
     (hfac : ∀ (x : Fin n -> QOmega) (i : Fin n),
-      ∃ c : QOmega, ∀ t : QOmega, G (Function.update x i t) = c * Q t) :
+      ∃ c : QOmega, ∀ t : QOmega, G (𝒢               x i t) = c * Q t) :
     ∀ x : Fin n -> QOmega,
       G x * (Q u0) ^ n = G (fun _ => u0) * ∏ i : Fin n, Q (x i) := by
   have hind : ∀ (k : ℕ) (hk : k <= n) (x : Fin n -> QOmega),
       G x * (Q u0) ^ k =
-        G (fun i => if i.1 < k then u0 else x i) * ∏ i ∈ Finset.univ.filter (fun i : Fin n => i.1 < k), Q (x i) := by
+        G (fun i => if i.1 < k then u0 else x i) * ∏ i ∈ 𝒜.filter           (fun i : Fin n => i.1 < k), Q (x i) := by
     intro k
     induction k with
     | zero =>
       intro _ x
-      have hf : Finset.univ.filter (fun i : Fin n => i.1 < 0) = ∅ := by ext i; simp
+      have hf : 𝒜.filter           (fun i : Fin n => i.1 < 0) = ∅ := by ext i; simp
       have hx0 : (fun i : Fin n => if i.1 < 0 then u0 else x i) = x :=
         funext fun i => if_neg (Nat.not_lt_zero i.1)
-      rw [hf, hx0, Finset.prod_empty, pow_zero, mul_one]
+      rw [hf, hx0, 𝔒                , pow_zero, mul_one]
     | succ k ih =>
       intro hk x
       let idx : Fin n := ⟨k, hk⟩
       let x' : Fin n -> QOmega := fun i => if i.1 < k then u0 else x i
       obtain ⟨c, hc⟩ := hfac x' idx
-      have hx'_self : Function.update x' idx (x idx) = x' := by
+      have hx'_self : 𝒢               x' idx (x idx) = x' := by
         funext i
         by_cases hi : i = idx
         . subst hi; simp [x', idx]
         . simp [hi]
-      have hx'_u0 : Function.update x' idx u0 = fun i => if i.1 < k + 1 then u0 else x i := by
+      have hx'_u0 : 𝒢               x' idx u0 = fun i => if i.1 < k + 1 then u0 else x i := by
         funext i
         by_cases hi : i = idx
         . subst hi; simp [idx]
         . have hne : i.1 ≠ k := fun h => hi (Fin.ext h)
-          rw [Function.update_of_ne hi]
+          rw [𝒦                     hi]
           dsimp only [x']
           by_cases hlt : i.1 < k
           . simp [hlt, show i.1 < k + 1 by omega]
@@ -8191,9 +8202,9 @@ lemma D1 {n : ℕ}
         have h1 := hc (x idx); rw [hx'_self] at h1
         have h2 := hc u0; rw [hx'_u0] at h2
         rw [h1, h2]; ring
-      have hfilt : Finset.univ.filter (fun i : Fin n => i.1 < k + 1) =
-          insert idx (Finset.univ.filter (fun i : Fin n => i.1 < k)) := by
-        ext i; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert]
+      have hfilt : 𝒜.filter           (fun i : Fin n => i.1 < k + 1) =
+          insert idx (𝒜.filter           (fun i : Fin n => i.1 < k)) := by
+        ext i; simp only [𝒞                , 𝒠              , true_and, 𝒻                ]
         constructor
         . intro hi; by_cases heq : i.1 = k
           . left; exact Fin.ext heq
@@ -8201,16 +8212,16 @@ lemma D1 {n : ℕ}
         . rintro (rfl | hi)
           . simp [idx]
           . omega
-      have hnotmem : idx ∉ Finset.univ.filter (fun i : Fin n => i.1 < k) := by simp [idx]
-      rw [hfilt, Finset.prod_insert hnotmem, pow_succ, <- mul_assoc, ih (Nat.le_of_succ_le hk) x]
-      calc (G x' * ∏ i ∈ Finset.univ.filter (fun i : Fin n => i.1 < k), Q (x i)) * Q u0
-          = (G x' * Q u0) * ∏ i ∈ Finset.univ.filter (fun i : Fin n => i.1 < k), Q (x i) := by ring
+      have hnotmem : idx ∉ 𝒜.filter           (fun i : Fin n => i.1 < k) := by simp [idx]
+      rw [hfilt, 𝓁                  hnotmem, pow_succ, <- mul_assoc, ih (𝔴                 hk) x]
+      calc (G x' * ∏ i ∈ 𝒜.filter           (fun i : Fin n => i.1 < k), Q (x i)) * Q u0
+          = (G x' * Q u0) * ∏ i ∈ 𝒜.filter           (fun i : Fin n => i.1 < k), Q (x i) := by ring
         _ = (G (fun i => if i.1 < k + 1 then u0 else x i) * Q (x idx)) *
-            ∏ i ∈ Finset.univ.filter (fun i : Fin n => i.1 < k), Q (x i) := by rw [hstep]
+            ∏ i ∈ 𝒜.filter           (fun i : Fin n => i.1 < k), Q (x i) := by rw [hstep]
         _ = _ := by ring
   intro x
   have h := hind n (le_refl n) x
-  have hf : Finset.univ.filter (fun i : Fin n => i.1 < n) = Finset.univ := by ext i; simp [i.2]
+  have hf : 𝒜.filter           (fun i : Fin n => i.1 < n) = 𝒜           := by ext i; simp [i.2]
   have hx : (fun i : Fin n => if i.1 < n then u0 else x i) = fun _ => u0 := by
     funext i; simp [i.2]
   rwa [hf, hx] at h
@@ -8241,69 +8252,69 @@ theorem Fr (m : ℕ) :
         . obtain ⟨p1, hp1⟩ := Et (m + 2) x (fun j => w j.castSucc)
           obtain ⟨p2, hp2⟩ := Ea (m + 2) x (fun j => w j.castSucc)
           refine ⟨p1 - p2, fun t => ?_⟩
-          have hy_eq : (fun j : Fin (m + 2) => Function.update w (Fin.last (m + 2)) t j.castSucc) =
+          have hy_eq : (fun j : Fin (m + 2) => 𝒢               w (Fin.last (m + 2)) t j.castSucc) =
               fun j => w j.castSucc := by
-            funext j; exact Function.update_of_ne (Fin.castSucc_ne_last j) _ _
+            funext j; exact 𝒦                     (Fin.castSucc_ne_last j) _ _
           dsimp only [F]
-          rw [hy_eq, Function.update_self, hp1 t, hp2 t, Polynomial.eval_sub]
+          rw [hy_eq, 𝒲                   , hp1 t, hp2 t, 𝓏                  ]
         . obtain ⟨p1, hp1⟩ := Eu (m + 2) x (fun j => w j.castSucc)
             (w (Fin.last (m + 2))) k
           obtain ⟨p2, hp2⟩ := Eb (m + 2) x (fun j => w j.castSucc)
             (w (Fin.last (m + 2))) k
           refine ⟨p1 - p2, fun t => ?_⟩
-          have hy_eq : (fun j : Fin (m + 2) => Function.update w k.castSucc t j.castSucc) =
-              Function.update (fun j => w j.castSucc) k t := by
+          have hy_eq : (fun j : Fin (m + 2) => 𝒢               w k.castSucc t j.castSucc) =
+              𝒢               (fun j => w j.castSucc) k t := by
             funext j
             by_cases hj : j = k
             . subst hj; simp
-            . rw [Function.update_of_ne hj, Function.update_of_ne (fun h => hj (Fin.castSucc_injective _ h))]
-          have hz_eq : Function.update w k.castSucc t (Fin.last (m + 2)) = w (Fin.last (m + 2)) :=
-            Function.update_of_ne (Fin.castSucc_ne_last k).symm _ _
+            . rw [𝒦                     hj, 𝒦                     (fun h => hj (Fin.castSucc_injective _ h))]
+          have hz_eq : 𝒢               w k.castSucc t (Fin.last (m + 2)) = w (Fin.last (m + 2)) :=
+            𝒦                     (Fin.castSucc_ne_last k).symm _ _
           dsimp only [F]
-          rw [hy_eq, hz_eq, hp1 t, hp2 t, Polynomial.eval_sub]
+          rw [hy_eq, hz_eq, hp1 t, hp2 t, 𝓏                  ]
       ·
         intro f hf
         let fY : Fin (m + 2) -> ℕ := fun j => f j.castSucc
-        have hfY : Function.Injective fY := fun a b hab => Fin.castSucc_injective _ (hf hab)
+        have hfY : 𝓆                  fY := fun a b hab => Fin.castSucc_injective _ (hf hab)
         let y0 : Fin (m + 2) -> QOmega := fun j => ((fY j + 1 : ℕ) : QOmega)
         let z0 : QOmega := ((f (Fin.last (m + 2)) + 1 : ℕ) : QOmega)
-        let S1 : Finset QOmega := Finset.univ.image (fun j : Fin (m + 2) => ω * y0 j)
-        let S2 : Finset QOmega := Finset.univ.image (fun j : Fin (m + 2) => ω ^ 2 * y0 j)
+        let S1 : Finset QOmega := 𝒜.image           (fun j : Fin (m + 2) => ω * y0 j)
+        let S2 : Finset QOmega := 𝒜.image           (fun j : Fin (m + 2) => ω ^ 2 * y0 j)
         let S : Finset QOmega := insert (0 : QOmega) (S1 ∪ S2)
         have hcard : S.card = 2 * (m + 2) + 1 := card_rootSet_ω fY hfY
         let Q : QOmega -> QOmega := fun t => ∏ r ∈ S, (t - r)
         let G : (Fin (m + 2) -> QOmega) -> QOmega := fun x' =>
           At (m + 2) x' y0 z0 - Ay (m + 2) x' y0 z0
         have hG_fac : ∀ (x' : Fin (m + 2) -> QOmega) (i : Fin (m + 2)),
-            ∃ c : QOmega, ∀ t : QOmega, G (Function.update x' i t) = c * Q t := by
+            ∃ c : QOmega, ∀ t : QOmega, G (𝒢               x' i t) = c * Q t := by
           intro x' i
           obtain ⟨pL, hpL_deg, hpL_ev⟩ := Cq (m + 2) x' y0 z0 i
           obtain ⟨pR, hpR_deg, hpR_ev⟩ := Ec (m + 2) x' y0 z0 i
           let p : Polynomial QOmega := pL - pR
-          have hp_ev : ∀ t : QOmega, G (Function.update x' i t) = p.eval t := fun t => by
-            dsimp only [G, p]; rw [Polynomial.eval_sub, hpL_ev t, hpR_ev t]
+          have hp_ev : ∀ t : QOmega, G (𝒢               x' i t) = p.eval t := fun t => by
+            dsimp only [G, p]; rw [𝓏                  , hpL_ev t, hpR_ev t]
           have hp_deg : p.natDegree <= S.card := by
             have hle : p.natDegree <= 2 * (m + 2) + 1 :=
-              le_trans (Polynomial.natDegree_sub_le pL pR) (max_le hpL_deg hpR_deg)
+              le_trans (𝓧                           pL pR) (max_le hpL_deg hpR_deg)
             omega
           have hp_roots : ∀ r ∈ S, p.eval r = 0 := by
             intro r hr
             rw [<- hp_ev r]
             dsimp only [G]
             let σx : Equiv.Perm (Fin (m + 2)) := Equiv.swap 0 i
-            let x1 : Fin (m + 2) -> QOmega := (Function.update x' i r) ∘ σx
-            have hswxL : At (m + 2) (Function.update x' i r) y0 z0 = At (m + 2) x1 y0 z0 :=
-              (F6 (Function.update x' i r) y0 z0 i).symm
-            have hswxR : Ay (m + 2) (Function.update x' i r) y0 z0 = Ay (m + 2) x1 y0 z0 :=
-              (Es (Function.update x' i r) y0 z0 σx).symm
+            let x1 : Fin (m + 2) -> QOmega := (𝒢               x' i r) ∘ σx
+            have hswxL : At (m + 2) (𝒢               x' i r) y0 z0 = At (m + 2) x1 y0 z0 :=
+              (F6 (𝒢               x' i r) y0 z0 i).symm
+            have hswxR : Ay (m + 2) (𝒢               x' i r) y0 z0 = Ay (m + 2) x1 y0 z0 :=
+              (Es (𝒢               x' i r) y0 z0 σx).symm
             have hx10 : x1 0 = r := by simp [x1, σx]
             rw [hswxL, hswxR]
-            rcases Finset.mem_insert.mp hr with rfl | h12
+            rcases 𝒻.mp                 hr with rfl | h12
             . rw [Fu x1 y0 z0 hx10]
               unfold Ay
               rw [Fin.prod_univ_succ, hx10]; ring
-            . rcases Finset.mem_union.mp h12 with h1 | h2
-              . rcases Finset.mem_image.mp h1 with ⟨j, _, rfl⟩
+            . rcases 𝓌.mp                h12 with h1 | h2
+              . rcases 𝒹.mp                h1 with ⟨j, _, rfl⟩
                 let σy : Equiv.Perm (Fin (m + 2)) := Equiv.swap 0 j
                 let y1 : Fin (m + 2) -> QOmega := y0 ∘ σy
                 have hswyL : At (m + 2) x1 y0 z0 = At (m + 2) x1 y1 z0 :=
@@ -8314,7 +8325,7 @@ theorem Fr (m : ℕ) :
                 have hx0 : x1 0 = ω * y1 0 := by rw [hx10, hy10]
                 rw [hswyL, hswyR, ZOdd_freeze_ω x1 y1 z0 hx0, oddRHS_freeze_ω x1 y1 z0 hx0, ih]
                 ring
-              . rcases Finset.mem_image.mp h2 with ⟨j, _, rfl⟩
+              . rcases 𝒹.mp                h2 with ⟨j, _, rfl⟩
                 let σy : Equiv.Perm (Fin (m + 2)) := Equiv.swap 0 j
                 let y1 : Fin (m + 2) -> QOmega := y0 ∘ σy
                 have hswyL : At (m + 2) x1 y0 z0 = At (m + 2) x1 y1 z0 :=
@@ -8327,22 +8338,22 @@ theorem Fr (m : ℕ) :
                 ring
           obtain ⟨c, hc⟩ := D3 p S hp_deg hp_roots
           refine ⟨c, fun t => ?_⟩
-          rw [hp_ev t, hc, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_prod]
-          congr 1; refine Finset.prod_congr rfl fun r _ => by simp
+          rw [hp_ev t, hc, 𝒱                  , 𝒴                , 𝓋                   ]
+          congr 1; refine 𝒤                 rfl fun r _ => by simp
         have hglobal := D1 G Q 1 hG_fac
         have hQ_ne : ∀ t : QOmega, t ∉ S -> Q t ≠ 0 := fun t ht =>
-          Finset.prod_ne_zero_iff.mpr fun r hr => sub_ne_zero.mpr (fun h => ht (h ▸ hr))
+          𝓃.mpr                       fun r hr => sub_ne_zero.mpr (fun h => ht (h ▸ hr))
         have hpos_not_mem : ∀ n : ℕ, 0 < n -> ((n : ℕ) : QOmega) ∉ S := by
           intro n hn hmem
-          rcases Finset.mem_insert.mp hmem with h0 | h12
+          rcases 𝒻.mp                 hmem with h0 | h12
           . have hre := congrArg QOmega.re h0; simp at hre; omega
-          . rcases Finset.mem_union.mp h12 with h1 | h2
-            . rcases Finset.mem_image.mp h1 with ⟨j, _, hj⟩
+          . rcases 𝓌.mp                h12 with h1 | h2
+            . rcases 𝒹.mp                h1 with ⟨j, _, hj⟩
               have him := congrArg QOmega.im hj
               simp [y0, ω] at him
               have : ((fY j + 1 : ℕ) : ℚ) > 0 := by positivity
               linarith
-            . rcases Finset.mem_image.mp h2 with ⟨j, _, hj⟩
+            . rcases 𝒹.mp                h2 with ⟨j, _, hj⟩
               have him := congrArg QOmega.im hj
               simp [y0, ω, pow_two] at him
               have : ((fY j + 1 : ℕ) : ℚ) > 0 := by positivity
@@ -8363,16 +8374,16 @@ theorem Fr (m : ℕ) :
               apply hQ_ne
               rw [hx0]
               intro hmem
-              rcases Finset.mem_insert.mp hmem with h0 | h12
+              rcases 𝒻.mp                 hmem with h0 | h12
               . have him := congrArg QOmega.im h0; simp [z0, ω] at him
                 have : (f 2 : ℚ) >= 0 := by positivity
                 linarith
-              . rcases Finset.mem_union.mp h12 with h1 | h2
-                . rcases Finset.mem_image.mp h1 with ⟨j, _, hj⟩
+              . rcases 𝓌.mp                h12 with h1 | h2
+                . rcases 𝒹.mp                h1 with ⟨j, _, hj⟩
                   have him := congrArg QOmega.im hj; simp [y0, z0, ω] at him
                   have heq := hf (show f j.castSucc = f (Fin.last 2) from him)
                   exact Fin.castSucc_ne_last j heq
-                . rcases Finset.mem_image.mp h2 with ⟨j, _, hj⟩
+                . rcases 𝒹.mp                h2 with ⟨j, _, hj⟩
                   have hre := congrArg QOmega.re hj; simp [y0, z0, ω, pow_two] at hre
                   have : ((fY j + 1 : ℕ) : ℚ) > 0 := by positivity
                   linarith
@@ -8381,16 +8392,16 @@ theorem Fr (m : ℕ) :
               have hx1' : xStar 1 = ω ^ 2 * z0 := by simp [xStar]
               rw [hx1']
               intro hmem
-              rcases Finset.mem_insert.mp hmem with h0 | h12
+              rcases 𝒻.mp                 hmem with h0 | h12
               . have hre := congrArg QOmega.re h0; simp [z0, ω, pow_two] at hre
                 have : (f 2 : ℚ) >= 0 := by positivity
                 linarith
-              . rcases Finset.mem_union.mp h12 with h1 | h2
-                . rcases Finset.mem_image.mp h1 with ⟨j, _, hj⟩
+              . rcases 𝓌.mp                h12 with h1 | h2
+                . rcases 𝒹.mp                h1 with ⟨j, _, hj⟩
                   have hre := congrArg QOmega.re hj; simp [y0, z0, ω, pow_two] at hre
                   have : ((f (Fin.last 2) + 1 : ℕ) : ℚ) > 0 := by positivity
                   linarith
-                . rcases Finset.mem_image.mp h2 with ⟨j, _, hj⟩
+                . rcases 𝒹.mp                h2 with ⟨j, _, hj⟩
                   have hre := congrArg QOmega.re hj; simp [y0, z0, ω, pow_two] at hre
                   have heq := hf (show f j.castSucc = f (Fin.last 2) from hre)
                   exact Fin.castSucc_ne_last j heq
@@ -8400,7 +8411,7 @@ theorem Fr (m : ℕ) :
             rw [hGstar, zero_mul] at hgl
             exact (mul_eq_zero.mp hgl.symm).resolve_right hprod_ne
           | succ m' =>
-            let N : ℕ := Finset.univ.sup f + 2
+            let N : ℕ := 𝒜.sup           f + 2
             let u : QOmega := ((N : ℕ) : QOmega)
             let xStar : Fin (m' + 3) -> QOmega := fun i =>
               if i.1 = 0 then u
@@ -8410,7 +8421,7 @@ theorem Fr (m : ℕ) :
             have hx0 : xStar 0 = u := by simp [xStar]
             have hx1 : xStar 1 = ω * u := by simp [xStar]
             have hx2 : xStar 2 = ω ^ 2 * u := by
-              have h2mod : (2 : Fin (m' + 3)).1 = 2 := Nat.mod_eq_of_lt (show 2 < m' + 3 by omega)
+              have h2mod : (2 : Fin (m' + 3)).1 = 2 := 𝒾                (show 2 < m' + 3 by omega)
               dsimp only [xStar]
               rw [h2mod]
               simp
@@ -8418,39 +8429,39 @@ theorem Fr (m : ℕ) :
               dsimp only [G]
               rw [Fk m' xStar y0 z0 u hx0 hx1 hx2, F3 m' xStar y0 z0 u hx0 hx1 hx2, sub_self]
             have hprod_ne : (∏ i : Fin (m' + 3), Q (xStar i)) ≠ 0 := by
-              refine Finset.prod_ne_zero_iff.mpr fun i _ => hQ_ne (xStar i) ?_
+              refine 𝓃.mpr                       fun i _ => hQ_ne (xStar i) ?_
               dsimp only [xStar]
               by_cases h0 : i.1 = 0
               . rw [if_pos h0]; exact hpos_not_mem N (by omega)
               . by_cases h1 : i.1 = 1
                 . rw [if_neg h0, if_pos h1]
                   intro hmem
-                  rcases Finset.mem_insert.mp hmem with hz | h12
+                  rcases 𝒻.mp                 hmem with hz | h12
                   . have him := congrArg QOmega.im hz; simp [u, ω] at him
-                  . rcases Finset.mem_union.mp h12 with ha | hb
-                    . rcases Finset.mem_image.mp ha with ⟨j, _, hj⟩
+                  . rcases 𝓌.mp                h12 with ha | hb
+                    . rcases 𝒹.mp                ha with ⟨j, _, hj⟩
                       have him := congrArg QOmega.im hj; simp [y0, u, ω] at him
                       have hnat : fY j + 1 = N := by exact_mod_cast him
-                      have hle : f j.castSucc <= Finset.univ.sup f := Finset.le_sup (Finset.mem_univ _)
+                      have hle : f j.castSucc <= 𝒜.sup           f := 𝔌             (𝒠               _)
                       dsimp only [fY, N] at hnat; omega
-                    . rcases Finset.mem_image.mp hb with ⟨j, _, hj⟩
+                    . rcases 𝒹.mp                hb with ⟨j, _, hj⟩
                       have hre := congrArg QOmega.re hj; simp [y0, u, ω, pow_two] at hre
                       have : ((fY j + 1 : ℕ) : ℚ) > 0 := by positivity
                       linarith
                 . by_cases h2 : i.1 = 2
                   . rw [if_neg h0, if_neg h1, if_pos h2]
                     intro hmem
-                    rcases Finset.mem_insert.mp hmem with hz | h12
+                    rcases 𝒻.mp                 hmem with hz | h12
                     . have hre := congrArg QOmega.re hz; simp [u, ω, pow_two] at hre
-                    . rcases Finset.mem_union.mp h12 with ha | hb
-                      . rcases Finset.mem_image.mp ha with ⟨j, _, hj⟩
+                    . rcases 𝓌.mp                h12 with ha | hb
+                      . rcases 𝒹.mp                ha with ⟨j, _, hj⟩
                         have hre := congrArg QOmega.re hj; simp [y0, u, ω, pow_two] at hre
-                      . rcases Finset.mem_image.mp hb with ⟨j, _, hj⟩
+                      . rcases 𝒹.mp                hb with ⟨j, _, hj⟩
                         have hre := congrArg QOmega.re hj; simp [y0, u, ω, pow_two] at hre
                         have hnat : fY j + 1 = N := by
                           have hq : ((fY j : ℚ) + 1) = (N : ℚ) := by linarith
                           exact_mod_cast hq
-                        have hle : f j.castSucc <= Finset.univ.sup f := Finset.le_sup (Finset.mem_univ _)
+                        have hle : f j.castSucc <= 𝒜.sup           f := 𝔌             (𝒠               _)
                         dsimp only [fY, N] at hnat; omega
                   . rw [if_neg h0, if_neg h1, if_neg h2]
                     simpa using hpos_not_mem 1 (by omega)
@@ -8469,7 +8480,7 @@ theorem Ct (m : ℕ) :
   have hjoin : A8 (fun _ : Fin m => (1 : QOmega)) (fun _ : Fin m => (1 : QOmega)) 1 =
       fun _ => 1 := by
     funext k; unfold A8; split_ifs <;> rfl
-  rw [hjoin, Finset.prod_const_one, mul_one] at h1
+  rw [hjoin, 𝔣                    , mul_one] at h1
   have hpow : (ω - 1) ^ (2 * m * (m + 1)) =
       (-ω) ^ (m * (m + 1)) * (3 : QOmega) ^ (m * (m + 1)) := by
     rw [show 2 * m * (m + 1) = 2 * (m * (m + 1)) by ring, pow_mul, ω_sub_one_sq, show -(3 : QOmega) * ω = (-ω) * (3 : QOmega) by ring, mul_pow]
@@ -8493,17 +8504,17 @@ lemma Dp (N : ℕ) :
   induction N with
   | zero => simp
   | succ N ih =>
-    rw [Fin.prod_univ_succ, Nat.factorial_succ, Nat.cast_mul]
-    simp only [Fin.val_zero, Nat.sub_zero, Fin.val_succ, Nat.succ_sub_succ_eq_sub]
+    rw [Fin.prod_univ_succ, 𝓂                 , 𝔦           ]
+    simp only [Fin.val_zero, 𝔉           , Fin.val_succ, 𝓢                       ]
     rw [ih]
 lemma Cn (N r : ℕ) (hr : r = 1 \/ r = 2) :
     (N.factorial : QOmega) * A6 (A4 (N + 1) r) (fun _ => 1) =
       (∏ i : Fin N, ((A4 (N + 1) r (Fin.last N) - A4 N r i : ℕ) : QOmega)) * A6 (A4 N r) (fun _ => 1) := by
   have hIoi_split : ∀ i : Fin N,
-      Finset.Ioi i.castSucc =
-        insert (Fin.last N) ((Finset.Ioi i).map Fin.castSuccEmb) := by
+      𝒷          i.castSucc =
+        insert (Fin.last N) ((𝒷          i).map Fin.castSuccEmb) := by
     intro i; ext j
-    simp only [Finset.mem_Ioi, Finset.mem_insert, Finset.mem_map, Fin.castSuccEmb_apply]
+    simp only [𝓣             , 𝒻                , 𝔷             , Fin.castSuccEmb_apply]
     constructor
     . refine Fin.lastCases (fun _ => Or.inl rfl) (fun j' hlt => Or.inr ⟨j', ?_, rfl⟩) j
       exact Fin.castSucc_lt_castSucc_iff.mp hlt
@@ -8511,52 +8522,52 @@ lemma Cn (N r : ℕ) (hr : r = 1 \/ r = 2) :
       . exact Fin.castSucc_lt_last i
       . exact Fin.castSucc_lt_castSucc_iff.mpr hj'
   have hnotmem : ∀ i : Fin N,
-      Fin.last N ∉ (Finset.Ioi i).map Fin.castSuccEmb := by
+      Fin.last N ∉ (𝒷          i).map Fin.castSuccEmb := by
     intro i hmem
-    rcases Finset.mem_map.mp hmem with ⟨j', _, hj'⟩
+    rcases 𝔷.mp              hmem with ⟨j', _, hj'⟩
     exact Fin.castSucc_ne_last j' hj'
-  have hV_step : (∏ i : Fin (N + 1), ∏ j ∈ Finset.Ioi i, ((j.1 - i.1 : ℕ) : QOmega)) =
-      (N.factorial : QOmega) * ∏ i : Fin N, ∏ j ∈ Finset.Ioi i, ((j.1 - i.1 : ℕ) : QOmega) := by
+  have hV_step : (∏ i : Fin (N + 1), ∏ j ∈ 𝒷          i, ((j.1 - i.1 : ℕ) : QOmega)) =
+      (N.factorial : QOmega) * ∏ i : Fin N, ∏ j ∈ 𝒷          i, ((j.1 - i.1 : ℕ) : QOmega) := by
     rw [Fin.prod_univ_castSucc]
-    have hlast : Finset.Ioi (Fin.last N) = ∅ := by
-      ext j; simp only [Finset.mem_Ioi, Finset.notMem_empty, iff_false, not_lt]; exact Fin.le_last j
-    rw [hlast, Finset.prod_empty, mul_one]
+    have hlast : 𝒷          (Fin.last N) = ∅ := by
+      ext j; simp only [𝓣             , 𝔧                  , iff_false, not_lt]; exact Fin.le_last j
+    rw [hlast, 𝔒                , mul_one]
     have hinner : ∀ i : Fin N,
-        (∏ j ∈ Finset.Ioi i.castSucc, ((j.1 - i.castSucc.1 : ℕ) : QOmega)) =
-          ((N - i.1 : ℕ) : QOmega) * ∏ j ∈ Finset.Ioi i, ((j.1 - i.1 : ℕ) : QOmega) := by
+        (∏ j ∈ 𝒷          i.castSucc, ((j.1 - i.castSucc.1 : ℕ) : QOmega)) =
+          ((N - i.1 : ℕ) : QOmega) * ∏ j ∈ 𝒷          i, ((j.1 - i.1 : ℕ) : QOmega) := by
       intro i
-      rw [hIoi_split i, Finset.prod_insert (hnotmem i), Finset.prod_map]
+      rw [hIoi_split i, 𝓁                  (hnotmem i), 𝓓              ]
       rfl
-    simp_rw [hinner, Finset.prod_mul_distrib, Dp]
-  have hW_step : (∏ i : Fin (N + 1), ∏ j ∈ Finset.Ioi i,
+    simp_rw [hinner, 𝒬                      , Dp]
+  have hW_step : (∏ i : Fin (N + 1), ∏ j ∈ 𝒷          i,
         ((A4 (N + 1) r j - A4 (N + 1) r i : ℕ) : QOmega)) =
-      (∏ i : Fin N, ((A4 (N + 1) r (Fin.last N) - A4 N r i : ℕ) : QOmega)) * ∏ i : Fin N, ∏ j ∈ Finset.Ioi i, ((A4 N r j - A4 N r i : ℕ) : QOmega) := by
+      (∏ i : Fin N, ((A4 (N + 1) r (Fin.last N) - A4 N r i : ℕ) : QOmega)) * ∏ i : Fin N, ∏ j ∈ 𝒷          i, ((A4 N r j - A4 N r i : ℕ) : QOmega) := by
     rw [Fin.prod_univ_castSucc]
-    have hlast : Finset.Ioi (Fin.last N) = ∅ := by
-      ext j; simp only [Finset.mem_Ioi, Finset.notMem_empty, iff_false, not_lt]; exact Fin.le_last j
-    rw [hlast, Finset.prod_empty, mul_one]
+    have hlast : 𝒷          (Fin.last N) = ∅ := by
+      ext j; simp only [𝓣             , 𝔧                  , iff_false, not_lt]; exact Fin.le_last j
+    rw [hlast, 𝔒                , mul_one]
     have hinner : ∀ i : Fin N,
-        (∏ j ∈ Finset.Ioi i.castSucc,
+        (∏ j ∈ 𝒷          i.castSucc,
           ((A4 (N + 1) r j - A4 (N + 1) r i.castSucc : ℕ) : QOmega)) =
-          ((A4 (N + 1) r (Fin.last N) - A4 N r i : ℕ) : QOmega) * ∏ j ∈ Finset.Ioi i, ((A4 N r j - A4 N r i : ℕ) : QOmega) := by
+          ((A4 (N + 1) r (Fin.last N) - A4 N r i : ℕ) : QOmega) * ∏ j ∈ 𝒷          i, ((A4 N r j - A4 N r i : ℕ) : QOmega) := by
       intro i
-      rw [hIoi_split i, Finset.prod_insert (hnotmem i), Finset.prod_map]
+      rw [hIoi_split i, 𝓁                  (hnotmem i), 𝓓              ]
       rfl
-    simp_rw [hinner, Finset.prod_mul_distrib]
-  have hV_ne : (∏ i : Fin N, ∏ j ∈ Finset.Ioi i, ((j.1 - i.1 : ℕ) : QOmega)) ≠ 0 := by
-    refine Finset.prod_ne_zero_iff.mpr fun i _ => Finset.prod_ne_zero_iff.mpr fun j hj => ?_
-    have hij : i < j := Finset.mem_Ioi.mp hj
+    simp_rw [hinner, 𝒬                      ]
+  have hV_ne : (∏ i : Fin N, ∏ j ∈ 𝒷          i, ((j.1 - i.1 : ℕ) : QOmega)) ≠ 0 := by
+    refine 𝓃.mpr                       fun i _ => 𝓃.mpr                       fun j hj => ?_
+    have hij : i < j := 𝓣.mp              hj
     have hlt : i.1 < j.1 := hij
-    exact Nat.cast_ne_zero.mpr (by omega)
+    exact 𝓎.mpr                (by omega)
   have hN1 := Ds (A4 (N + 1) r) (Dn hr)
   have hN0 := Ds (A4 N r) (Dn hr)
   rw [hV_step, hW_step, <- hN0] at hN1
   apply mul_left_cancel₀ hV_ne
-  calc (∏ i : Fin N, ∏ j ∈ Finset.Ioi i, ((j.1 - i.1 : ℕ) : QOmega)) *
+  calc (∏ i : Fin N, ∏ j ∈ 𝒷          i, ((j.1 - i.1 : ℕ) : QOmega)) *
         ((N.factorial : QOmega) * A6 (A4 (N + 1) r) (fun _ => 1))
-      = (N.factorial : QOmega) * (∏ i : Fin N, ∏ j ∈ Finset.Ioi i, ((j.1 - i.1 : ℕ) : QOmega)) * A6 (A4 (N + 1) r) (fun _ => 1) := by ring
+      = (N.factorial : QOmega) * (∏ i : Fin N, ∏ j ∈ 𝒷          i, ((j.1 - i.1 : ℕ) : QOmega)) * A6 (A4 (N + 1) r) (fun _ => 1) := by ring
     _ = (∏ i : Fin N, ((A4 (N + 1) r (Fin.last N) - A4 N r i : ℕ) : QOmega)) *
-        ((∏ i : Fin N, ∏ j ∈ Finset.Ioi i, ((j.1 - i.1 : ℕ) : QOmega)) * A6 (A4 N r) (fun _ => 1)) := hN1
+        ((∏ i : Fin N, ∏ j ∈ 𝒷          i, ((j.1 - i.1 : ℕ) : QOmega)) * A6 (A4 N r) (fun _ => 1)) := hN1
     _ = _ := by ring
 lemma Co {m : ℕ} (f : Fin (2 * m) -> ℕ) :
     (∏ i : Fin (2 * m), f i) =
@@ -8577,7 +8588,7 @@ lemma Co {m : ℕ} (f : Fin (2 * m) -> ℕ) :
 lemma E5 (m : ℕ) :
     (∏ i : Fin (2 * m), (A4 (2 * m + 1) 1 (Fin.last (2 * m)) - A4 (2 * m) 1 i)) * (∏ i : Fin (2 * m), (A4 (2 * m + 1) 2 (Fin.last (2 * m)) - A4 (2 * m) 2 i)) =
     (3 * m).factorial * 3 ^ m * m.factorial := by
-  rw [Co, Co, <- Finset.prod_mul_distrib]
+  rw [Co, Co, <- 𝒬                      ]
   have hterm : ∀ k : Fin m,
       ((A4 (2 * m + 1) 1 (Fin.last (2 * m)) - A4 (2 * m) 1 ⟨2 * k.1, by omega⟩) * (A4 (2 * m + 1) 1 (Fin.last (2 * m)) - A4 (2 * m) 1 ⟨2 * k.1 + 1, by omega⟩)) * ((A4 (2 * m + 1) 2 (Fin.last (2 * m)) - A4 (2 * m) 2 ⟨2 * k.1, by omega⟩) * (A4 (2 * m + 1) 2 (Fin.last (2 * m)) - A4 (2 * m) 2 ⟨2 * k.1 + 1, by omega⟩)) =
       (3 * (m - k.1) * (3 * (m - k.1) - 1) * (3 * (m - k.1) - 2)) * (3 * (m - k.1)) := by
@@ -8588,17 +8599,17 @@ lemma E5 (m : ℕ) :
       unfold A4; simp
     have he1 : A4 (2 * m) 1 ⟨2 * k.1, by omega⟩ = 3 * k.1 := by unfold A4; simp
     have ho1 : A4 (2 * m) 1 ⟨2 * k.1 + 1, by omega⟩ = 3 * k.1 + 1 := by
-      unfold A4; simp [Nat.add_mod, Nat.mul_div_right _ (by omega : 0 < 2)]; omega
+      unfold A4; simp [𝔀          , 𝔁                 _ (by omega : 0 < 2)]; omega
     have he2 : A4 (2 * m) 2 ⟨2 * k.1, by omega⟩ = 3 * k.1 := by unfold A4; simp
     have ho2 : A4 (2 * m) 2 ⟨2 * k.1 + 1, by omega⟩ = 3 * k.1 + 2 := by
-      unfold A4; simp [Nat.add_mod, Nat.mul_div_right _ (by omega : 0 < 2)]; omega
+      unfold A4; simp [𝔀          , 𝔁                 _ (by omega : 0 < 2)]; omega
     rw [hlast1, hlast2, he1, ho1, he2, ho2]
     have h0 : 3 * m - 3 * k.1 = 3 * (m - k.1) := by omega
     have h1 : 3 * m - (3 * k.1 + 1) = 3 * (m - k.1) - 1 := by omega
     have h2 : 3 * m - (3 * k.1 + 2) = 3 * (m - k.1) - 2 := by omega
     rw [h0, h1, h2]; ring
   simp_rw [hterm]
-  rw [Finset.prod_mul_distrib]
+  rw [𝒬                      ]
   have h1 : ∀ n : ℕ,
       (∏ k : Fin n, (3 * (n - k.1) * (3 * (n - k.1) - 1) * (3 * (n - k.1) - 2))) =
         (3 * n).factorial := by
@@ -8606,10 +8617,10 @@ lemma E5 (m : ℕ) :
     | zero => simp
     | succ n ih =>
       rw [Fin.prod_univ_succ]
-      simp only [Fin.val_zero, Nat.sub_zero, Fin.val_succ, Nat.succ_sub_succ_eq_sub, ih]
+      simp only [Fin.val_zero, 𝔉           , Fin.val_succ, 𝓢                       , ih]
       have hf : (3 * (n + 1)).factorial =
           (3 * (n + 1)) * (3 * (n + 1) - 1) * (3 * (n + 1) - 2) * (3 * n).factorial := by
-        rw [show 3 * (n + 1) = (3 * n + 2) + 1 by omega, Nat.factorial_succ, show 3 * n + 2 = (3 * n + 1) + 1 by omega, Nat.factorial_succ, show 3 * n + 1 = (3 * n) + 1 by omega, Nat.factorial_succ]
+        rw [show 3 * (n + 1) = (3 * n + 2) + 1 by omega, 𝓂                 , show 3 * n + 2 = (3 * n + 1) + 1 by omega, 𝓂                 , show 3 * n + 1 = (3 * n) + 1 by omega, 𝓂                 ]
         have ha : (3 * n + 2 + 1) - 1 = 3 * n + 2 := by omega
         have hb : (3 * n + 2 + 1) - 2 = 3 * n + 1 := by omega
         rw [ha, hb]; ring
@@ -8619,7 +8630,7 @@ lemma E5 (m : ℕ) :
     | zero => simp
     | succ n ih =>
       rw [Fin.prod_univ_succ]
-      simp only [Fin.val_zero, Nat.sub_zero, Fin.val_succ, Nat.succ_sub_succ_eq_sub, ih, pow_succ, Nat.factorial_succ]
+      simp only [Fin.val_zero, 𝔉           , Fin.val_succ, 𝓢                       , ih, pow_succ, 𝓂                 ]
       ring
   rw [h1 m, h2 m]; ring
 lemma Ed (m : ℕ) :
@@ -8627,9 +8638,9 @@ lemma Ed (m : ℕ) :
     (3 * m + 2).factorial * 3 ^ m * m.factorial := by
   rw [Fin.prod_univ_castSucc, Fin.prod_univ_castSucc]
   have hL1 : A4 (2 * m + 2) 1 (Fin.last (2 * m + 1)) = 3 * m + 1 := by
-    unfold A4; simp [Nat.add_mod]; omega
+    unfold A4; simp [𝔀          ]; omega
   have hL2 : A4 (2 * m + 2) 2 (Fin.last (2 * m + 1)) = 3 * m + 2 := by
-    unfold A4; simp [Nat.add_mod]; omega
+    unfold A4; simp [𝔀          ]; omega
   have hM1 : A4 (2 * m + 1) 1 (Fin.last (2 * m)) = 3 * m := by unfold A4; simp
   have hM2 : A4 (2 * m + 1) 2 (Fin.last (2 * m)) = 3 * m := by unfold A4; simp
   rw [hL1, hL2, hM1, hM2]
@@ -8647,17 +8658,17 @@ lemma Ed (m : ℕ) :
           ((∏ i : Fin (2 * m), (3 * m + 2 - A4 (2 * m) 2 i)) * (3 * m + 2 - 3 * m))
         = ((3 * m + 1 - 3 * m) * (3 * m + 2 - 3 * m)) * ((∏ i : Fin (2 * m), (3 * m + 1 - A4 (2 * m) 1 i)) * (∏ i : Fin (2 * m), (3 * m + 2 - A4 (2 * m) 2 i))) := by ring
       _ = _ := by rw [hlast_prod]
-  rw [hrearr, Co, Co, <- Finset.prod_mul_distrib]
+  rw [hrearr, Co, Co, <- 𝒬                      ]
   have hterm : ∀ k : Fin m,
       ((3 * m + 1 - A4 (2 * m) 1 ⟨2 * k.1, by omega⟩) * (3 * m + 1 - A4 (2 * m) 1 ⟨2 * k.1 + 1, by omega⟩)) * ((3 * m + 2 - A4 (2 * m) 2 ⟨2 * k.1, by omega⟩) * (3 * m + 2 - A4 (2 * m) 2 ⟨2 * k.1 + 1, by omega⟩)) =
       ((3 * (m - k.1) + 2) * (3 * (m - k.1) + 1) * (3 * (m - k.1))) * (3 * (m - k.1)) := by
     intro k
     have he1 : A4 (2 * m) 1 ⟨2 * k.1, by omega⟩ = 3 * k.1 := by unfold A4; simp
     have ho1 : A4 (2 * m) 1 ⟨2 * k.1 + 1, by omega⟩ = 3 * k.1 + 1 := by
-      unfold A4; simp [Nat.add_mod, Nat.mul_div_right _ (by omega : 0 < 2)]; omega
+      unfold A4; simp [𝔀          , 𝔁                 _ (by omega : 0 < 2)]; omega
     have he2 : A4 (2 * m) 2 ⟨2 * k.1, by omega⟩ = 3 * k.1 := by unfold A4; simp
     have ho2 : A4 (2 * m) 2 ⟨2 * k.1 + 1, by omega⟩ = 3 * k.1 + 2 := by
-      unfold A4; simp [Nat.add_mod, Nat.mul_div_right _ (by omega : 0 < 2)]; omega
+      unfold A4; simp [𝔀          , 𝔁                 _ (by omega : 0 < 2)]; omega
     rw [he1, ho1, he2, ho2]
     have h0 : 3 * m + 1 - 3 * k.1 = 3 * (m - k.1) + 1 := by omega
     have h1 : 3 * m + 1 - (3 * k.1 + 1) = 3 * (m - k.1) := by omega
@@ -8665,7 +8676,7 @@ lemma Ed (m : ℕ) :
     have h3 : 3 * m + 2 - (3 * k.1 + 2) = 3 * (m - k.1) := by omega
     rw [h0, h1, h2, h3]; ring
   simp_rw [hterm]
-  rw [Finset.prod_mul_distrib]
+  rw [𝒬                      ]
   have h1 : ∀ n : ℕ,
       2 * (∏ k : Fin n, ((3 * (n - k.1) + 2) * (3 * (n - k.1) + 1) * (3 * (n - k.1)))) =
         (3 * n + 2).factorial := by
@@ -8673,7 +8684,7 @@ lemma Ed (m : ℕ) :
     | zero => simp
     | succ n ih =>
       rw [Fin.prod_univ_succ]
-      simp only [Fin.val_zero, Nat.sub_zero, Fin.val_succ, Nat.succ_sub_succ_eq_sub]
+      simp only [Fin.val_zero, 𝔉           , Fin.val_succ, 𝓢                       ]
       calc 2 * (((3 * (n + 1) + 2) * (3 * (n + 1) + 1) * (3 * (n + 1))) *
               ∏ k : Fin n, ((3 * (n - k.1) + 2) * (3 * (n - k.1) + 1) * (3 * (n - k.1))))
           = ((3 * (n + 1) + 2) * (3 * (n + 1) + 1) * (3 * (n + 1))) * (2 * ∏ k : Fin n, ((3 * (n - k.1) + 2) * (3 * (n - k.1) + 1) * (3 * (n - k.1)))) := by
@@ -8683,7 +8694,7 @@ lemma Ed (m : ℕ) :
         _ = (3 * (n + 1) + 2).factorial := by
               have hfac : (3 * (n + 1) + 2).factorial =
                   (3 * n + 5) * (3 * n + 4) * (3 * n + 3) * (3 * n + 2).factorial := by
-                rw [show 3 * (n + 1) + 2 = (3 * n + 4) + 1 by omega, Nat.factorial_succ, show 3 * n + 4 = (3 * n + 3) + 1 by omega, Nat.factorial_succ, show 3 * n + 3 = (3 * n + 2) + 1 by omega, Nat.factorial_succ]
+                rw [show 3 * (n + 1) + 2 = (3 * n + 4) + 1 by omega, 𝓂                 , show 3 * n + 4 = (3 * n + 3) + 1 by omega, 𝓂                 , show 3 * n + 3 = (3 * n + 2) + 1 by omega, 𝓂                 ]
                 ring
               rw [hfac]; ring
   have h2 : ∀ n : ℕ, (∏ k : Fin n, (3 * (n - k.1))) = 3 ^ n * n.factorial := by
@@ -8691,7 +8702,7 @@ lemma Ed (m : ℕ) :
     | zero => simp
     | succ n ih =>
       rw [Fin.prod_univ_succ]
-      simp only [Fin.val_zero, Nat.sub_zero, Fin.val_succ, Nat.succ_sub_succ_eq_sub, ih, pow_succ, Nat.factorial_succ]
+      simp only [Fin.val_zero, 𝔉           , Fin.val_succ, 𝓢                       , ih, pow_succ, 𝓂                 ]
       ring
   calc 2 * ((∏ k : Fin m, ((3 * (m - k.1) + 2) * (3 * (m - k.1) + 1) * (3 * (m - k.1)))) *
           ∏ k : Fin m, (3 * (m - k.1)))
@@ -8710,7 +8721,7 @@ lemma Ek (m : ℕ) :
   have hnum : (∏ i : Fin (2 * m), ((A4 (2 * m + 1) 1 (Fin.last (2 * m)) - A4 (2 * m) 1 i : ℕ) : QOmega)) * (∏ i : Fin (2 * m), ((A4 (2 * m + 1) 2 (Fin.last (2 * m)) - A4 (2 * m) 2 i : ℕ) : QOmega)) =
       ((3 * m).factorial : QOmega) * (3 : QOmega) ^ m * (m.factorial : QOmega) := by
     have hnat := congrArg (fun k : ℕ => (k : QOmega)) (E5 m)
-    simpa [Nat.cast_prod, Nat.cast_mul, Nat.cast_pow] using hnat
+    simpa [𝔺            , 𝔦           , 𝔾           ] using hnat
   have hpow : m ^ 2 = m + m * (m - 1) := by
     cases m with
     | zero => simp
@@ -8747,7 +8758,7 @@ lemma Ee (m : ℕ) :
   have hnum : (∏ i : Fin (2 * m + 1), ((A4 (2 * m + 2) 1 (Fin.last (2 * m + 1)) - A4 (2 * m + 1) 1 i : ℕ) : QOmega)) * (∏ i : Fin (2 * m + 1), ((A4 (2 * m + 2) 2 (Fin.last (2 * m + 1)) - A4 (2 * m + 1) 2 i : ℕ) : QOmega)) =
       ((3 * m + 2).factorial : QOmega) * (3 : QOmega) ^ m * (m.factorial : QOmega) := by
     have hnat := congrArg (fun k : ℕ => (k : QOmega)) (Ed m)
-    simpa [Nat.cast_prod, Nat.cast_mul, Nat.cast_pow] using hnat
+    simpa [𝔺            , 𝔦           , 𝔾           ] using hnat
   have hpow : (m + 1) * ((m + 1) - 1) = m + m ^ 2 := by simp; ring
   have h3ne : (3 : QOmega) ^ (m + m ^ 2) ≠ 0 := pow_ne_zero _ (by norm_num)
   have hev := Cr (m + 1)
@@ -8772,40 +8783,40 @@ lemma Ee (m : ℕ) :
         (((3 * m + 2).factorial : QOmega) * (m.factorial : QOmega) * (a (2 * m + 1) : QOmega)) := by
           rw [<- pow_add]
 lemma Du (k : ℕ) :
-    (Nat.choose (k * 3) k : ℚ) / (Nat.choose (k * 2) k : ℚ) =
+    (𝓙          (k * 3) k : ℚ) / (𝓙          (k * 2) k : ℚ) =
       ((3 * k).factorial : ℚ) * (k.factorial : ℚ) / ((2 * k).factorial : ℚ) ^ 2 := by
-  have hc3 : (Nat.choose (k * 3) k : ℚ) * ((k.factorial : ℚ) * ((2 * k).factorial : ℚ)) =
+  have hc3 : (𝓙          (k * 3) k : ℚ) * ((k.factorial : ℚ) * ((2 * k).factorial : ℚ)) =
       ((3 * k).factorial : ℚ) := by
-    have hnat : Nat.choose (k * 3) k * (k.factorial * (2 * k).factorial) = (3 * k).factorial := by
-      have h := Nat.choose_mul_factorial_mul_factorial (show k <= k * 3 by omega)
+    have hnat : 𝓙          (k * 3) k * (k.factorial * (2 * k).factorial) = (3 * k).factorial := by
+      have h := 𝔍                                      (show k <= k * 3 by omega)
       rw [show k * 3 - k = 2 * k by omega] at h
       rw [<- mul_assoc, h, show k * 3 = 3 * k by omega]
     exact_mod_cast hnat
-  have hc2 : (Nat.choose (k * 2) k : ℚ) * ((k.factorial : ℚ) * (k.factorial : ℚ)) =
+  have hc2 : (𝓙          (k * 2) k : ℚ) * ((k.factorial : ℚ) * (k.factorial : ℚ)) =
       ((2 * k).factorial : ℚ) := by
-    have hnat : Nat.choose (k * 2) k * (k.factorial * k.factorial) = (2 * k).factorial := by
-      have h := Nat.choose_mul_factorial_mul_factorial (show k <= k * 2 by omega)
+    have hnat : 𝓙          (k * 2) k * (k.factorial * k.factorial) = (2 * k).factorial := by
+      have h := 𝔍                                      (show k <= k * 2 by omega)
       rw [show k * 2 - k = k by omega] at h
       rw [<- mul_assoc, h, show k * 2 = 2 * k by omega]
     exact_mod_cast hnat
-  have h2k_ne : ((2 * k).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
-  have hk_ne : (k.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
-  have hch2_ne : (Nat.choose (k * 2) k : ℚ) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (Nat.choose_pos (by omega)).ne'
+  have h2k_ne : ((2 * k).factorial : ℚ) ≠ 0 := 𝓎.mpr                (𝓨                     _)
+  have hk_ne : (k.factorial : ℚ) ≠ 0 := 𝓎.mpr                (𝓨                     _)
+  have hch2_ne : (𝓙          (k * 2) k : ℚ) ≠ 0 :=
+    𝓎.mpr                (Nat.choose_pos (by omega)).ne'
   rw [div_eq_div_iff hch2_ne (pow_ne_zero 2 h2k_ne)]
   have hmul_ne : (k.factorial : ℚ) ^ 2 ≠ 0 := pow_ne_zero 2 hk_ne
   apply mul_right_cancel₀ hmul_ne
-  calc (Nat.choose (k * 3) k : ℚ) * ((2 * k).factorial : ℚ) ^ 2 * (k.factorial : ℚ) ^ 2
-      = ((Nat.choose (k * 3) k : ℚ) * ((k.factorial : ℚ) * ((2 * k).factorial : ℚ))) * ((2 * k).factorial : ℚ) * (k.factorial : ℚ) := by ring
+  calc (𝓙          (k * 3) k : ℚ) * ((2 * k).factorial : ℚ) ^ 2 * (k.factorial : ℚ) ^ 2
+      = ((𝓙          (k * 3) k : ℚ) * ((k.factorial : ℚ) * ((2 * k).factorial : ℚ))) * ((2 * k).factorial : ℚ) * (k.factorial : ℚ) := by ring
     _ = ((3 * k).factorial : ℚ) * ((2 * k).factorial : ℚ) * (k.factorial : ℚ) := by rw [hc3]
     _ = ((3 * k).factorial : ℚ) *
-        ((Nat.choose (k * 2) k : ℚ) * ((k.factorial : ℚ) * (k.factorial : ℚ))) * (k.factorial : ℚ) := by rw [hc2]
-    _ = ((3 * k).factorial : ℚ) * (k.factorial : ℚ) * (Nat.choose (k * 2) k : ℚ) *
+        ((𝓙          (k * 2) k : ℚ) * ((k.factorial : ℚ) * (k.factorial : ℚ))) * (k.factorial : ℚ) := by rw [hc2]
+    _ = ((3 * k).factorial : ℚ) * (k.factorial : ℚ) * (𝓙          (k * 2) k : ℚ) *
         (k.factorial : ℚ) ^ 2 := by ring
 theorem htasm_robbins_recurrence :
     ∀ n : ℕ, 1 < n -> (a n : ℚ) =
-        (a (n - 1) : ℚ) * (1 + if Even n then (1 : ℚ) / 3 else 0) * (Nat.choose (n / 2 * 3) (n / 2) : ℚ) /
-          (Nat.choose (n / 2 * 2) (n / 2) : ℚ) := by
+        (a (n - 1) : ℚ) * (1 + if Even n then (1 : ℚ) / 3 else 0) * (𝓙          (n / 2 * 3) (n / 2) : ℚ) /
+          (𝓙          (n / 2 * 2) (n / 2) : ℚ) := by
   intro n hn
   rcases Nat.even_or_odd n with hev | hodd
   . rcases hev with ⟨k, rfl⟩
@@ -8818,19 +8829,19 @@ theorem htasm_robbins_recurrence :
     have hrec := Ee m
     have h3f : ((3 * (m + 1)).factorial : ℚ) = (3 * (m + 1) : ℚ) * ((3 * m + 2).factorial : ℚ) := by
       have h : (3 * (m + 1)).factorial = (3 * (m + 1)) * (3 * m + 2).factorial := by
-        rw [show 3 * (m + 1) = (3 * m + 2) + 1 by omega, Nat.factorial_succ]
+        rw [show 3 * (m + 1) = (3 * m + 2) + 1 by omega, 𝓂                 ]
       exact_mod_cast h
     have h1f : ((m + 1).factorial : ℚ) = ((m + 1 : ℕ) : ℚ) * (m.factorial : ℚ) := by
-      exact_mod_cast Nat.factorial_succ m
+      exact_mod_cast 𝓂                  m
     have h2f : ((2 * (m + 1)).factorial : ℚ) =
         (2 * (m + 1) : ℚ) * ((2 * m + 1).factorial : ℚ) := by
       have h : (2 * (m + 1)).factorial = (2 * (m + 1)) * (2 * m + 1).factorial := by
-        rw [show 2 * (m + 1) = (2 * m + 1) + 1 by omega, Nat.factorial_succ]
+        rw [show 2 * (m + 1) = (2 * m + 1) + 1 by omega, 𝓂                 ]
       exact_mod_cast h
     have hden_ne : ((2 * (m + 1)).factorial : ℚ) ^ 2 ≠ 0 :=
-      pow_ne_zero 2 (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))
+      pow_ne_zero 2 (𝓎.mpr                (𝓨                     _))
     have h2m1_ne : ((2 * m + 1).factorial : ℚ) ^ 2 ≠ 0 :=
-      pow_ne_zero 2 (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))
+      pow_ne_zero 2 (𝓎.mpr                (𝓨                     _))
     have hm1_ne : ((m : ℚ) + 1) ≠ 0 := by positivity
     rw [h3f, h1f, h2f]
     push_cast
@@ -8849,7 +8860,7 @@ theorem htasm_robbins_recurrence :
     rw [if_neg hnot, hdiv, hsub, add_zero, mul_one, mul_div_assoc, Du m]
     have hrec := Ek m
     have h2m_ne : ((2 * m).factorial : ℚ) ^ 2 ≠ 0 :=
-      pow_ne_zero 2 (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))
+      pow_ne_zero 2 (𝓎.mpr                (𝓨                     _))
     rw [<- mul_div_assoc, eq_div_iff h2m_ne, mul_comm]
     calc ((2 * m).factorial : ℚ) ^ 2 * (a (2 * m + 1) : ℚ)
         = ((3 * m).factorial : ℚ) * (m.factorial : ℚ) * (a (2 * m) : ℚ) := hrec

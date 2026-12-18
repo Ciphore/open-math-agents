@@ -1,4 +1,21 @@
 import OMAStatements.S_mo_341983
+open Algebra renaming algebraMap_self → 𝓫,smul_def → ğ
+open Bool renaming false_eq_true → 𝔃,not_not → 𝕾,true_eq_false → œ,not_true → Ŕ,eq_true_of_not_eq_false → ŕ,eq_false_of_not_eq_true → Ŗ
+open Finset renaming sum_congr → 𝒪,sum_add_distrib → 𝒴,sum_eq_single → 𝒷,univ → 𝓃,mul_sum → 𝓇,mem_range → 𝓉,range → 𝓊,sum_const_zero → 𝓏,mem_univ → 𝓓,sum_mul → 𝓠,sum_range_succ → 𝓨,subset_univ → 𝓰,sum_comm → 𝓲,card_univ → 𝓻,sum_eq_zero → 𝔀,sum_subset → 𝔄,prod_subtype → 𝔎,sum_ite_eq' → 𝔒,sum_const → 𝔞,mem_singleton → 𝔨,sum_pos_iff → 𝔱,sum_filter → 𝔴,prod_const → 𝔵,prod_congr → 𝔶,mem_insert → 𝔷,mem_filter → 𝔸,card_compl → 𝔹,prod_mul_distrib → 𝕕,single_le_sum → 𝕜,sum_subtype → 𝕢,sum_image → 𝕦,piecewise → 𝕧,mem_image → 𝕨,mem_compl → 𝕩,sumEquiv → 𝕰,smul_sum → 𝕱,dvd_sum → 𝕸,toLeft_disjSum_toRight → ĭ,sum_range_succ' → Į,sum_mul_sum → į,sum_map → İ,sum_ite_eq → ı,sum_erase_add → Ĳ,sum_eq_sum_iff_of_le → ĳ,sum_coe_sort → Ĵ,prod_ite → ĵ,prod_eq_one → Ķ,prod_disjSum → ķ,powersetCard_one → ĸ,mem_singleton_self → Ĺ,mem_erase → ĺ,inr_mem_disjSum → Ļ,inl_mem_disjSum → ļ,exists_mem_notMem_of_card_lt_card → Ľ,card_pair → ľ,card_le_univ → Ŀ,card_le_four → ŀ,card_le_card → Ł,card_eq_one → ł
+open Finset.HasAntidiagonal renaming mem_antidiagonal → 𝕣,antidiagonal → 𝕤
+open Fintype renaming card → 𝒦,sum_equiv → 𝓁,sum_prod_type → 𝓘,card_coe → 𝓙,card_pos_iff → 𝓸,card_fin → 𝓺,card_sum → 𝔅,equivFin → 𝔚,card_congr → 𝔭,equivOfCardEq → 𝕗,sum_sum_type → 𝕚,sum_subtype_add_sum_subtype → ė,sum_sigma → Ę,sum_bool → ę,prod_unique → Ě,prod_sum → ě,prod_sigma → Ĝ,card_sigma → ĝ,card_perm → Ğ
+open Function renaming update → 𝒹,Injective → 𝒿,Bijective → 𝓮,comp_apply → 𝔧,comp_def → 𝔰,update_of_ne → 𝕔,ne_iff → 𝕥,update_apply_equiv_apply → Ĕ
+open List renaming mem_cons_self → 𝒯,mem_toFinset → 𝒵,length_erase_of_mem → 𝒸,mem_cons → 𝓋,mem_erase_of_ne → 𝓌,map_congr_left → 𝓐,mem_cons_of_mem → 𝓜,sum_toFinset → 𝓪,length_cons → 𝓭,mem_of_mem_erase → 𝓷,nodup_cons → 𝔁,erase_comm → 𝔏,toFinset_card_of_nodup → 𝔓,pairwise_cons → 𝔗,IsChain → 𝔢,sum_map_mul_left → 𝔦,pairwise_lt_finRange → 𝕓,length_finRange → 𝕠,erase_cons_tail → 𝕡,isChain_cons → 𝕯,sum_cons → 𝕼,map_cons → 𝕽,rel_of_pairwise_cons → Ň,mem_singleton → ň,mem_map → ŉ,map_map → Ŋ,length_nil → ŋ,isChain_cons_cons → Ō,finRange_succ → ō,finRange → Ŏ,exists_mem_of_ne_nil → ŏ,eq_nil_of_length_eq_zero → Ő,count_cons → ő
+open List.Pairwise renaming erase → 𝓡
+open Matrix renaming vecMulVec → 𝒽,cons_val_zero → 𝓒,mul_apply → 𝓚,transpose_apply → 𝓦,mulVec → 𝓧,cons_val_three → 𝓴,vecTail → 𝔐,vecHead → 𝔑,one_apply → 𝔛,mul_assoc → 𝔜,cons_val_two → 𝔪,cons_val_one → 𝔫,ext → 𝔯,map_apply → 𝕂,mul_one → 𝕎,smul_mul → 𝕭,mul_smul → 𝕮,mul_add → 𝕶,add_mul → 𝕷,vecMulVec_mul → Ġ,vecMul → ġ,transpose_mul → Ģ,toBilin'_single → ģ,toBilin' → Ĥ,smul_apply → ĥ,one_mulVec → Ħ,one_mul → ħ,one_apply_eq → Ĩ,mul_vecMulVec → ĩ,mulVec_transpose → Ī,mulVec_mulVec → ī,add_apply → Ĭ
+open MvPolynomial renaming X → 𝒜,coeff → 𝒞,C → 𝒢,eval → 𝒥,IsWeightedHomogeneous → 𝒩,rename → 𝒬,coeff_C_mul → 𝒰,pderiv → 𝒱,monomial → 𝒲,eval_X → 𝒳,funext → 𝒶,induction_on → 𝒻,killCompl → 𝒾,coeff_sum → 𝓆,ringHom_ext → 𝓈,coeff_monomial → 𝓍,eval_assoc → 𝓎,X_ne_zero → 𝓑,isWeightedHomogeneous_X → 𝓔,rename_C → 𝓖,killCompl_C → 𝓗,eval_C → 𝓛,isWeightedHomogeneous_C → 𝓢,eval_mul → 𝓥,pderiv_mul → 𝓩,weightedHomogeneousComponent → 𝓬,rename_X → 𝓯,isWeightedHomogeneous_zero → 𝓱,sumRingEquiv → 𝓵,monomial_mul → 𝓶,coeff_X_mul → 𝓹,coeff_zero → 𝓼,coeff_add → 𝓾,pderiv_X → 𝔂,smul_eq_C_mul → 𝔈,pderiv_C_mul → 𝔉,coeff_mul_X' → 𝔊,coeff_X_mul' → 𝔍,eval_add → 𝔙,isWeightedHomogeneous_one → 𝔟,coeffAddMonoidHom_apply → 𝔡,killCompl_rename_app → 𝔤,X_pow_eq_monomial → 𝔬,mem_support_iff → 𝔲,coeff_killCompl → 𝔳,induction_on' → 𝔾,eval_monomial → 𝕀,pderiv_pow → 𝕄,pderiv_one → 𝕆,coeff_sub → 𝕊,C_ne_zero → 𝕌,lcoeff → 𝕏,as_sum → 𝕐,map → 𝕖,weightedHomogeneousComponent_eq_self → 𝖀,support_sum_monomial_coeff → 𝖁,prod_X_pow → 𝖂,pderiv_monomial → 𝖃,pderiv_C → 𝖄,notMem_support_iff → 𝖅,monomial_zero → 𝖆,monomial_sum_one → 𝖇,monomial_eq → 𝖈,monomial_add_single → 𝖉,killCompl_monomial_eq_zero_of_notMem_range → 𝖊,isWeightedHomogeneous_monomial → 𝖋,isHomogeneous_X → 𝖌,isHomogeneous_C_mul_X → 𝖍,ext → 𝖎,eval_zero' → 𝖏,coeff_sum_X_pow_of_fintype → 𝖐,coeff_rename_mapDomain → 𝖑,coeff_pderiv → 𝖒,coeff_mul → 𝖓,coeff_monomial_mul' → 𝖔,coeff_map → 𝖕,coeff_linearCombination_X_pow_of_fintype → 𝖖,coeff_addMonoidAlgebraMap → 𝖗,aeval_X → 𝖘,X_dvd_mul_iff → 𝖙,C_mul_monomial → 𝖚,C_0 → 𝖛
+open MvPolynomial.IsHomogeneous renaming sum → 𝔔
+open MvPolynomial.IsWeightedHomogeneous renaming sum → 𝓂,C_mul → 𝕃
+open Nat renaming factorial_ne_zero → 𝓀,cast_ne_zero → 𝓅,factorial_succ → 𝓳,cast_one → 𝓽,cast_add → 𝔖,add_sub_cancel → 𝔘,cast_mul → 𝔣,one_ne_zero → 𝔥,choose_mul_factorial_mul_factorial → 𝔮,zero_le → 𝕍,add_sub_cancel_right → 𝕙,add_sub_cancel_left → 𝕛,sub_zero → 𝕝,mul_zero → 𝕞,lt_of_lt_of_le → 𝕫,cast_injective → 𝕬,lt_succ_self → 𝕺,multinomial → 𝕻,ne_of_gt → 𝕿
+open Polynomial renaming C → 𝓣,X → 𝔇,natDegree_pow → 𝖜,natDegree_comp → 𝖝,natDegree_C_mul_X → 𝖞,natDegree → 𝖟,funext → Ā,finsetSum_coeff → ā,eval_pow → Ă,eval_one → ă,eval_mul → Ą,eval_finsetSum → ą,eval_X → Ć,eval_C → ć,evalRingHom → Ĉ,eval → ĉ,eq_C_of_natDegree_eq_zero → Ċ,derivative_mul → ċ,derivative → Č,compRingHom → č,coeff_zero_eq_eval_zero → Ď,coeff_C_mul_X_pow → ď,coeff_C → Đ,C_mul → đ,C_1 → Ē
+open Real renaming sqrt → 𝕴,sq_sqrt → Ń,rpow_one → ń,rpow_natCast → Ņ,rpow_mul → ņ
+open Set renaming mem_singleton_iff → 𝔩,mem_insert → 𝕒,mem_insert_of_mem → 𝕟,mem_insert_iff → 𝕪,mem_singleton → 𝕵,range → 𝕹
+
 
 -- Problem: Combinatorial equation system with exponentially many equations in quadratic many variables
 -- Upstream: formal-conjectures statements/mo-341983.lean:0 (declaration OMA.S_mo_341983.main)
@@ -48,7 +65,7 @@ def pmSumN {α : Type*} [Semiring α] (N D : ℕ)
     (W : qA N D α) (ι : V N → Fin D) : α :=
   qv W ι (qD N)
 def allEqualList {N D : ℕ} (ι : V N → Fin D) (L : List (V N)) : Prop :=
-  List.IsChain (fun v w => ι v = ι w) L
+  𝔢            (fun v w => ι v = ι w) L
 def allEqual {N D : ℕ} (ι : V N → Fin D) : Prop :=
   allEqualList ι (qD N)
 instance {N D : ℕ} (ι : V N → Fin D) (L : List (V N)) :
@@ -68,8 +85,8 @@ variable {α : Type*} [CommSemiring α] {N D : ℕ}
 noncomputable def edgePolynomial (W : qA N D α) (v u : V N) :
     qB N D α :=
   ∑ i : Fin D, ∑ j : Fin D,
-    MvPolynomial.C (W (mkEdge v u i j)) *
-      MvPolynomial.X (v, i) * MvPolynomial.X (u, j)
+    𝒢              (W (mkEdge v u i j)) *
+      𝒜              (v, i) * 𝒜              (u, j)
 noncomputable def matchingPolynomialAux (W : qA N D α) :
     ℕ → List (V N) → qB N D α
   | 0, _ => 1
@@ -87,10 +104,10 @@ noncomputable def selector (ι : V N → Fin D) : qC N D → α :=
   fun z => if z.2 = ι z.1 then 1 else 0
 @[simp]
 theorem eval_edgePolynomial (W : qA N D α) (ι : V N → Fin D) (v u : V N) :
-    MvPolynomial.eval (selector ι) (edgePolynomial W v u) =
+    𝒥                 (selector ι) (edgePolynomial W v u) =
       W (mkEdge v u (ι v) (ι u)) := by
   classical
-  simp [edgePolynomial, selector, MvPolynomial.eval_mul]
+  simp [edgePolynomial, selector, 𝓥                    ]
 @[simp]
 theorem matchingPolynomialList_nil (W : qA N D α) :
     matchingPolynomialList W [] = 1 := rfl
@@ -121,47 +138,47 @@ theorem zS (ι : V N → Fin D) (L : List (V N)) (u : V N)
     · subst v
       simp [wordExponent]
     · have huL : u ∈ L := by simpa [Ne.symm hv] using hu
-      rw [List.erase_cons_tail (by simpa using hv)]
+      rw [𝕡                    (by simpa using hv)]
       simp only [wordExponent]
       rw [ih huL]
       ac_rfl
 private theorem coeff_X_mul_zero (P : qB N D α)
     (m : qC N D →₀ ℕ) (z : qC N D) (hz : m z = 0) :
-    MvPolynomial.coeff m (MvPolynomial.X z * P) = 0 := by
+    𝒞                  m (𝒜              z * P) = 0 := by
   classical
-  simp [MvPolynomial.coeff_X_mul', Finsupp.mem_support_iff, hz]
+  simp [𝔍                        , Finsupp.mem_support_iff, hz]
 theorem coeff_edgePolynomial_mul (W : qA N D α) (ι : V N → Fin D)
     (L : List (V N)) (v u : V N) (P : qB N D α) :
-    MvPolynomial.coeff (wordExponent ι L) (edgePolynomial W v u * P) =
+    𝒞                  (wordExponent ι L) (edgePolynomial W v u * P) =
       W (mkEdge v u (ι v) (ι u)) *
-        MvPolynomial.coeff (wordExponent ι L)
-          (MvPolynomial.X (v, ι v) * MvPolynomial.X (u, ι u) * P) := by
+        𝒞                  (wordExponent ι L)
+          (𝒜              (v, ι v) * 𝒜              (u, ι u) * P) := by
   classical
-  simp only [edgePolynomial, Finset.sum_mul, MvPolynomial.coeff_sum]
-  rw [Finset.sum_eq_single (ι v)]
-  · rw [Finset.sum_eq_single (ι u)]
-    · rw [mul_assoc, mul_assoc, MvPolynomial.coeff_C_mul, mul_assoc]
+  simp only [edgePolynomial, 𝓠             , 𝓆                     ]
+  rw [𝒷                    (ι v)]
+  · rw [𝒷                    (ι u)]
+    · rw [mul_assoc, mul_assoc, 𝒰                       , mul_assoc]
     · intro j _ hj
-      rw [show MvPolynomial.C (W (mkEdge v u (ι v) j)) *
-          MvPolynomial.X (v, ι v) * MvPolynomial.X (u, j) * P =
-          MvPolynomial.X (u, j) *
-            (MvPolynomial.C (W (mkEdge v u (ι v) j)) * MvPolynomial.X (v, ι v) * P)
+      rw [show 𝒢              (W (mkEdge v u (ι v) j)) *
+          𝒜              (v, ι v) * 𝒜              (u, j) * P =
+          𝒜              (u, j) *
+            (𝒢              (W (mkEdge v u (ι v) j)) * 𝒜              (v, ι v) * P)
           by ring]
       exact coeff_X_mul_zero _ _ _ (qR ι L u j hj)
     · simp
   · intro i _ hi
-    apply Finset.sum_eq_zero
+    apply 𝔀                 
     intro j _
-    rw [show MvPolynomial.C (W (mkEdge v u i j)) *
-        MvPolynomial.X (v, i) * MvPolynomial.X (u, j) * P =
-        MvPolynomial.X (v, i) *
-          (MvPolynomial.C (W (mkEdge v u i j)) * MvPolynomial.X (u, j) * P)
+    rw [show 𝒢              (W (mkEdge v u i j)) *
+        𝒜              (v, i) * 𝒜              (u, j) * P =
+        𝒜              (v, i) *
+          (𝒢              (W (mkEdge v u i j)) * 𝒜              (u, j) * P)
         by ring]
     exact coeff_X_mul_zero _ _ _ (qR ι L v i hi)
   · simp
 theorem coeff_matchingPolynomialAux (W : qA N D α) (ι : V N → Fin D) :
     ∀ (n : ℕ) (L : List (V N)), L.length = n →
-      MvPolynomial.coeff (wordExponent ι L) (matchingPolynomialAux W n L) =
+      𝒞                  (wordExponent ι L) (matchingPolynomialAux W n L) =
         qX W ι n L
   | 0, L, h => by
     cases L with
@@ -172,32 +189,32 @@ theorem coeff_matchingPolynomialAux (W : qA N D α) (ι : V N → Fin D) :
   | _ + 2, [_], h => by simp at h
   | n + 2, v :: u :: L, h => by
     simp only [matchingPolynomialAux, qX]
-    rw [← MvPolynomial.coeffAddMonoidHom_apply]
+    rw [← 𝔡                                   ]
     rw [map_list_sum]
     congr 1
-    simp only [List.map_map]
-    apply List.map_congr_left
+    simp only [Ŋ           ]
+    apply 𝓐                  
     intro r hr
-    simp only [Function.comp_apply, MvPolynomial.coeffAddMonoidHom_apply]
+    simp only [𝔧                  , 𝔡                                   ]
     rw [coeff_edgePolynomial_mul]
     have hw : wordExponent ι (v :: u :: L) =
         Finsupp.single (v, ι v) 1 + Finsupp.single (r, ι r) 1 +
           wordExponent ι ((u :: L).erase r) := by
       rw [wordExponent, zS ι (u :: L) r hr]
       ac_rfl
-    rw [hw, mul_assoc, add_assoc, MvPolynomial.coeff_X_mul,
-      MvPolynomial.coeff_X_mul]
+    rw [hw, mul_assoc, add_assoc, 𝓹                       ,
+      𝓹                       ]
     rw [coeff_matchingPolynomialAux W ι n ((u :: L).erase r)]
-    rw [List.length_erase_of_mem hr]
-    simp only [List.length_cons] at h ⊢
+    rw [𝒸                        hr]
+    simp only [𝓭               ] at h ⊢
     omega
 theorem coeff_matchingPolynomialList (W : qA N D α) (ι : V N → Fin D)
     (L : List (V N)) :
-    MvPolynomial.coeff (wordExponent ι L) (matchingPolynomialList W L) =
+    𝒞                  (wordExponent ι L) (matchingPolynomialList W L) =
       qv W ι L :=
   coeff_matchingPolynomialAux W ι L.length L rfl
 theorem coeff_matchingPolynomialN (W : qA N D α) (ι : V N → Fin D) :
-    MvPolynomial.coeff (wordExponent ι (qD N)) (matchingPolynomialN W) =
+    𝒞                  (wordExponent ι (qD N)) (matchingPolynomialN W) =
       pmSumN N D W ι :=
   coeff_matchingPolynomialList W ι _
 noncomputable def siteWeight (z : qC N D) : V N →₀ ℕ :=
@@ -208,7 +225,7 @@ noncomputable def siteProfile : List (V N) → V N →₀ ℕ
 theorem siteWeight_apply (m : qC N D →₀ ℕ) (v : V N) :
     Finsupp.weight siteWeight m v = ∑ i : Fin D, m (v, i) := by
   classical
-  simp [Finsupp.weight_eq_sum, siteWeight, Fintype.sum_prod_type, Finsupp.single_apply]
+  simp [Finsupp.weight_eq_sum, siteWeight, 𝓘                    , Finsupp.single_apply]
 theorem siteProfile_erase (L : List (V N)) (u : V N) (hu : u ∈ L) :
     siteProfile L = Finsupp.single u 1 + siteProfile (L.erase u) := by
   induction L with
@@ -218,7 +235,7 @@ theorem siteProfile_erase (L : List (V N)) (u : V N) (hu : u ∈ L) :
     · subst v
       simp [siteProfile]
     · have huL : u ∈ L := by simpa [Ne.symm hv] using hu
-      rw [List.erase_cons_tail (by simpa using hv)]
+      rw [𝕡                    (by simpa using hv)]
       simp only [siteProfile]
       rw [ih huL]
       ac_rfl
@@ -227,50 +244,50 @@ theorem siteProfile_apply (L : List (V N)) (v : V N) :
   induction L with
   | nil => simp [siteProfile]
   | cons u L ih =>
-    simp [siteProfile, List.count_cons, ih, Finsupp.single_apply, add_comm]
+    simp [siteProfile, ő              , ih, Finsupp.single_apply, add_comm]
 theorem siteProfile_nodup (L : List (V N)) (hL : L.Nodup) (v : V N) :
     siteProfile L v = if v ∈ L then 1 else 0 := by
   rw [siteProfile_apply, hL.count]
 private theorem weighted_list_sum (L : List (qB N D α))
     (s : V N →₀ ℕ)
-    (h : ∀ P ∈ L, MvPolynomial.IsWeightedHomogeneous siteWeight P s) :
-    MvPolynomial.IsWeightedHomogeneous siteWeight L.sum s := by
+    (h : ∀ P ∈ L, 𝒩                                  siteWeight P s) :
+    𝒩                                  siteWeight L.sum s := by
   induction L with
-  | nil => exact MvPolynomial.isWeightedHomogeneous_zero α siteWeight s
+  | nil => exact 𝓱                                       α siteWeight s
   | cons P L ih =>
     exact (h P (by simp)).add (ih fun Q hQ => h Q (by simp [hQ]))
 theorem edgePolynomial_siteHomogeneous (W : qA N D α) (v u : V N) :
-    MvPolynomial.IsWeightedHomogeneous siteWeight (edgePolynomial W v u)
+    𝒩                                  siteWeight (edgePolynomial W v u)
       (Finsupp.single v 1 + Finsupp.single u 1) := by
   classical
   unfold edgePolynomial
-  apply MvPolynomial.IsWeightedHomogeneous.sum
+  apply 𝓂                                     
   intro i _
-  apply MvPolynomial.IsWeightedHomogeneous.sum
+  apply 𝓂                                     
   intro j _
   simpa only [siteWeight, zero_add] using
-    ((MvPolynomial.isWeightedHomogeneous_C siteWeight (W (mkEdge v u i j))).mul
-      (MvPolynomial.isWeightedHomogeneous_X α siteWeight (v, i))).mul
-        (MvPolynomial.isWeightedHomogeneous_X α siteWeight (u, j))
+    ((𝓢                                    siteWeight (W (mkEdge v u i j))).mul
+      (𝓔                                    α siteWeight (v, i))).mul
+        (𝓔                                    α siteWeight (u, j))
 theorem matchingPolynomialAux_siteHomogeneous (W : qA N D α) :
     ∀ (n : ℕ) (L : List (V N)), L.length = n →
-      MvPolynomial.IsWeightedHomogeneous siteWeight (matchingPolynomialAux W n L)
+      𝒩                                  siteWeight (matchingPolynomialAux W n L)
         (siteProfile L)
   | 0, L, h => by
     cases L with
-    | nil => exact MvPolynomial.isWeightedHomogeneous_one α siteWeight
+    | nil => exact 𝔟                                      α siteWeight
     | cons v L => simp at h
-  | 1, L, _ => MvPolynomial.isWeightedHomogeneous_zero α siteWeight (siteProfile L)
+  | 1, L, _ => 𝓱                                       α siteWeight (siteProfile L)
   | _ + 2, [], h => by simp at h
   | _ + 2, [_], h => by simp at h
   | n + 2, v :: u :: L, h => by
     simp only [matchingPolynomialAux]
     apply weighted_list_sum
     intro P hP
-    obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hP
+    obtain ⟨r, hr, rfl⟩ := ŉ.mp            hP
     have hlen : ((u :: L).erase r).length = n := by
-      rw [List.length_erase_of_mem hr]
-      simp only [List.length_cons] at h ⊢
+      rw [𝒸                        hr]
+      simp only [𝓭               ] at h ⊢
       omega
     have hs := (edgePolynomial_siteHomogeneous W v r).mul
       (matchingPolynomialAux_siteHomogeneous W n ((u :: L).erase r) hlen)
@@ -282,25 +299,25 @@ theorem matchingPolynomialAux_siteHomogeneous (W : qA N D α) :
     rw [hp]
     exact hs
 theorem matchingPolynomialList_siteHomogeneous (W : qA N D α) (L : List (V N)) :
-    MvPolynomial.IsWeightedHomogeneous siteWeight (matchingPolynomialList W L)
+    𝒩                                  siteWeight (matchingPolynomialList W L)
       (siteProfile L) :=
   matchingPolynomialAux_siteHomogeneous W L.length L rfl
 @[simp]
-theorem zu (n : ℕ) : qD n = List.finRange n := by
+theorem zu (n : ℕ) : qD n = Ŏ             n := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [qD, ih, List.finRange_succ]
+  | succ n ih => rw [qD, ih, ō                 ]
 theorem qT (n : ℕ) : (qD n).Nodup := by
   rw [zu]
-  exact (List.pairwise_lt_finRange n).imp fun h => ne_of_lt h
+  exact (𝕓                         n).imp fun h => ne_of_lt h
 theorem zt (n : ℕ) :
     (qD n).Pairwise (fun v u => v < u) := by
   rw [zu]
-  exact List.pairwise_lt_finRange n
+  exact 𝕓                         n
 @[simp]
 theorem qf (v : V N) : v ∈ qD N := by simp
 theorem matchingPolynomialN_siteHomogeneous (W : qA N D α) :
-    MvPolynomial.IsWeightedHomogeneous siteWeight (matchingPolynomialN W)
+    𝒩                                  siteWeight (matchingPolynomialN W)
       (siteProfile (qD N)) :=
   matchingPolynomialList_siteHomogeneous W _
 def reverseEdge (e : EdgeN N D) : EdgeN N D := ⟨e.v, e.u, e.j, e.i⟩
@@ -314,7 +331,7 @@ variable [CommRing R]
 def siteRelations (N D : ℕ) (R : Type*) [CommRing R] :
     Set (qB N D R) :=
   {P | ∃ (v : V N) (i j : Fin D),
-    P = MvPolynomial.X (v, i) * MvPolynomial.X (v, j)}
+    P = 𝒜              (v, i) * 𝒜              (v, j)}
 noncomputable def siteIdeal (N D : ℕ) (R : Type*) [CommRing R] :
     Ideal (qB N D R) := Ideal.span (siteRelations N D R)
 abbrev SiteRing (N D : ℕ) (R : Type*) [CommRing R] :=
@@ -322,7 +339,7 @@ abbrev SiteRing (N D : ℕ) (R : Type*) [CommRing R] :=
 noncomputable def project : qB N D R →+* SiteRing N D R :=
   Ideal.Quotient.mk (siteIdeal N D R)
 noncomputable def siteX (v : V N) (i : Fin D) : SiteRing N D R :=
-  project (MvPolynomial.X (v, i))
+  project (𝒜              (v, i))
 @[simp]
 theorem siteX_mul_same (v : V N) (i j : Fin D) :
     siteX (R := R) v i * siteX v j = 0 := by
@@ -354,55 +371,55 @@ section Field
 variable [Field R] [CharZero R]
 noncomputable def symmetricQuadratic (S : qC N D → qC N D → R) :
     qB N D R :=
-  MvPolynomial.C ((2 : R)⁻¹) *
+  𝒢              ((2 : R)⁻¹) *
     ∑ z : qC N D, ∑ t : qC N D,
-      MvPolynomial.C (S z t) * MvPolynomial.X z * MvPolynomial.X t
+      𝒢              (S z t) * 𝒜              z * 𝒜              t
 noncomputable def rowPolynomial (S : qC N D → qC N D → R)
     (z : qC N D) : qB N D R :=
-  ∑ t : qC N D, MvPolynomial.C (S z t) * MvPolynomial.X t
+  ∑ t : qC N D, 𝒢              (S z t) * 𝒜              t
 theorem pderiv_symmetricQuadratic
     (S : qC N D → qC N D → R)
     (hS : ∀ z t, S z t = S t z) (z : qC N D) :
-    MvPolynomial.pderiv z (symmetricQuadratic S) = rowPolynomial S z := by
+    𝒱                   z (symmetricQuadratic S) = rowPolynomial S z := by
   classical
   have hterm (a b : qC N D) :
-      MvPolynomial.pderiv z
-        (MvPolynomial.C (S a b) * MvPolynomial.X a * MvPolynomial.X b) =
-      (if a = z then MvPolynomial.C (S a b) * MvPolynomial.X b else 0) +
-        (if b = z then MvPolynomial.C (S a b) * MvPolynomial.X a else 0) := by
+      𝒱                   z
+        (𝒢              (S a b) * 𝒜              a * 𝒜              b) =
+      (if a = z then 𝒢              (S a b) * 𝒜              b else 0) +
+        (if b = z then 𝒢              (S a b) * 𝒜              a else 0) := by
     by_cases ha : a = z <;> by_cases hb : b = z <;> simp [ha, hb] <;> ring
   have hfirst :
       (∑ a : qC N D, ∑ b : qC N D,
-        if a = z then MvPolynomial.C (S a b) * MvPolynomial.X b else 0) =
+        if a = z then 𝒢              (S a b) * 𝒜              b else 0) =
       rowPolynomial S z := by
-    rw [Finset.sum_comm]
+    rw [𝓲              ]
     simp [rowPolynomial]
   have hsecond :
       (∑ a : qC N D, ∑ b : qC N D,
-        if b = z then MvPolynomial.C (S a b) * MvPolynomial.X a else 0) =
+        if b = z then 𝒢              (S a b) * 𝒜              a else 0) =
       rowPolynomial S z := by simp [rowPolynomial, hS]
-  have hgrad : MvPolynomial.pderiv z
+  have hgrad : 𝒱                   z
       (∑ a : qC N D, ∑ b : qC N D,
-        MvPolynomial.C (S a b) * MvPolynomial.X a * MvPolynomial.X b) =
+        𝒢              (S a b) * 𝒜              a * 𝒜              b) =
       rowPolynomial S z + rowPolynomial S z := by
-    simp_rw [map_sum, hterm, Finset.sum_add_distrib]
+    simp_rw [map_sum, hterm, 𝒴                     ]
     rw [hfirst, hsecond]
-  rw [symmetricQuadratic, MvPolynomial.pderiv_C_mul, hgrad]
+  rw [symmetricQuadratic, 𝔉                        , hgrad]
   have htwo : (2 : R) ≠ 0 := by norm_num
-  have hC : MvPolynomial.C ((2 : R)⁻¹) * MvPolynomial.C (2 : R) =
+  have hC : 𝒢              ((2 : R)⁻¹) * 𝒢              (2 : R) =
       (1 : qB N D R) := by
     rw [← map_mul, inv_mul_cancel₀ htwo, map_one]
   calc
-    MvPolynomial.C ((2 : R)⁻¹) *
+    𝒢              ((2 : R)⁻¹) *
         (rowPolynomial S z + rowPolynomial S z) =
-      (MvPolynomial.C ((2 : R)⁻¹) * MvPolynomial.C (2 : R)) * rowPolynomial S z := by
+      (𝒢              ((2 : R)⁻¹) * 𝒢              (2 : R)) * rowPolynomial S z := by
         simp only [map_ofNat]
         ring
     _ = rowPolynomial S z := by rw [hC, one_mul]
 noncomputable def sourceQuadratic (W : qA N D R) : qB N D R :=
   symmetricQuadratic (edgeMatrix W)
 theorem pderiv_sourceQuadratic (W : qA N D R) (z : qC N D) :
-    MvPolynomial.pderiv z (sourceQuadratic W) = rowPolynomial (edgeMatrix W) z :=
+    𝒱                   z (sourceQuadratic W) = rowPolynomial (edgeMatrix W) z :=
   pderiv_symmetricQuadratic _ (edgeMatrix_symm W) z
 theorem wordExponent_not_mem (ι : V N → Fin D) (L : List (V N))
     (v : V N) (hv : v ∉ L) (i : Fin D) : wordExponent ι L (v, i) = 0 := by
@@ -411,10 +428,10 @@ theorem wordExponent_not_mem (ι : V N → Fin D) (L : List (V N))
   | cons u L ih =>
     have hvu : v ≠ u := by
       intro h
-      exact hv (List.mem_cons.mpr (Or.inl h))
+      exact hv (𝓋.mpr             (Or.inl h))
     have hvL : v ∉ L := by
       intro h
-      exact hv (List.mem_cons.mpr (Or.inr h))
+      exact hv (𝓋.mpr             (Or.inr h))
     have hpair : (u, ι u) ≠ (v, i) := by
       intro h
       exact hvu (congrArg Prod.fst h).symm
@@ -424,67 +441,67 @@ theorem coeff_rowPolynomial_mul
     (S : qC N D → qC N D → R) (z : qC N D)
     (ι : V N → Fin D) (L : List (V N)) (hL : L.Nodup)
     (P : qB N D R) :
-    MvPolynomial.coeff (wordExponent ι L) (rowPolynomial S z * P) =
+    𝒞                  (wordExponent ι L) (rowPolynomial S z * P) =
       (L.map fun u => S z (u, ι u) *
-        MvPolynomial.coeff (wordExponent ι (L.erase u)) P).sum := by
+        𝒞                  (wordExponent ι (L.erase u)) P).sum := by
   classical
-  simp only [rowPolynomial, Finset.sum_mul, MvPolynomial.coeff_sum,
-    Fintype.sum_prod_type, mul_assoc, MvPolynomial.coeff_C_mul]
+  simp only [rowPolynomial, 𝓠             , 𝓆                     ,
+    𝓘                    , mul_assoc, 𝒰                       ]
   have hcolor (u : V N) :
-      (∑ i : Fin D, S z (u, i) * MvPolynomial.coeff (wordExponent ι L)
-        (MvPolynomial.X (u, i) * P)) =
-      S z (u, ι u) * MvPolynomial.coeff (wordExponent ι L)
-        (MvPolynomial.X (u, ι u) * P) := by
-    apply Finset.sum_eq_single (ι u)
+      (∑ i : Fin D, S z (u, i) * 𝒞                  (wordExponent ι L)
+        (𝒜              (u, i) * P)) =
+      S z (u, ι u) * 𝒞                  (wordExponent ι L)
+        (𝒜              (u, ι u) * P) := by
+    apply 𝒷                    (ι u)
     · intro i _ hi
-      simp [MvPolynomial.coeff_X_mul', Finsupp.mem_support_iff,
+      simp [𝔍                        , Finsupp.mem_support_iff,
         qR ι L u i hi]
     · simp
   simp_rw [hcolor]
-  let f := fun u : V N => S z (u, ι u) * MvPolynomial.coeff (wordExponent ι L)
-    (MvPolynomial.X (u, ι u) * P)
+  let f := fun u : V N => S z (u, ι u) * 𝒞                  (wordExponent ι L)
+    (𝒜              (u, ι u) * P)
   change (∑ u, f u) = _
   calc
     (∑ u, f u) = ∑ u ∈ L.toFinset, f u := by
       symm
-      apply Finset.sum_subset (Finset.subset_univ _)
+      apply 𝔄                 (𝓰                  _)
       intro u _ hu
       have huL : u ∉ L := by simpa using hu
-      simp [f, MvPolynomial.coeff_X_mul', Finsupp.mem_support_iff,
+      simp [f, 𝔍                        , Finsupp.mem_support_iff,
         wordExponent_not_mem ι L u huL (ι u)]
     _ = ∑ u ∈ L.toFinset, S z (u, ι u) *
-        MvPolynomial.coeff (wordExponent ι (L.erase u)) P := by
-      apply Finset.sum_congr rfl
+        𝒞                  (wordExponent ι (L.erase u)) P := by
+      apply 𝒪                rfl
       intro u hu
-      have huL : u ∈ L := List.mem_toFinset.mp hu
+      have huL : u ∈ L := 𝒵.mp                 hu
       simp only [f]
-      rw [zS ι L u huL, MvPolynomial.coeff_X_mul]
-    _ = _ := List.sum_toFinset _ hL
+      rw [zS ι L u huL, 𝓹                       ]
+    _ = _ := 𝓪                 _ hL
 theorem coeff_root_pderiv (P : qB N D R) (ι : V N → Fin D)
     (v : V N) (L : List (V N)) (hv : v ∉ L) :
-    MvPolynomial.coeff (wordExponent ι (v :: L)) P =
-      MvPolynomial.coeff (wordExponent ι L) (MvPolynomial.pderiv (v, ι v) P) := by
-  rw [MvPolynomial.coeff_pderiv, wordExponent_not_mem ι L v hv (ι v)]
+    𝒞                  (wordExponent ι (v :: L)) P =
+      𝒞                  (wordExponent ι L) (𝒱                   (v, ι v) P) := by
+  rw [𝖒                        , wordExponent_not_mem ι L v hv (ι v)]
   simp [wordExponent, add_comm]
 theorem zn (W : qA N D R) (ι : V N → Fin D)
     (k : ℕ) (v : V N) (L : List (V N)) (hv : v ∉ L) (hL : L.Nodup) :
-    MvPolynomial.coeff (wordExponent ι (v :: L)) (sourceQuadratic W ^ (k + 1)) =
+    𝒞                  (wordExponent ι (v :: L)) (sourceQuadratic W ^ (k + 1)) =
       (k + 1 : R) * (L.map fun u => edgeMatrix W (v, ι v) (u, ι u) *
-        MvPolynomial.coeff (wordExponent ι (L.erase u)) (sourceQuadratic W ^ k)).sum := by
-  rw [coeff_root_pderiv _ ι v L hv, MvPolynomial.pderiv_pow,
+        𝒞                  (wordExponent ι (L.erase u)) (sourceQuadratic W ^ k)).sum := by
+  rw [coeff_root_pderiv _ ι v L hv, 𝕄                      ,
     pderiv_sourceQuadratic]
-  simp only [Nat.add_sub_cancel]
+  simp only [𝔘                 ]
   rw [show (↑(k + 1) : qB N D R) * sourceQuadratic W ^ k *
       rowPolynomial (edgeMatrix W) (v, ι v) =
-      MvPolynomial.C (k + 1 : R) *
+      𝒢              (k + 1 : R) *
         (rowPolynomial (edgeMatrix W) (v, ι v) * sourceQuadratic W ^ k) by
-      simp only [Nat.cast_add, Nat.cast_one, map_add, map_natCast, map_one]
+      simp only [𝔖           , 𝓽           , map_add, map_natCast, map_one]
       ring]
-  rw [MvPolynomial.coeff_C_mul, coeff_rowPolynomial_mul _ _ ι L hL]
+  rw [𝒰                       , coeff_rowPolynomial_mul _ _ ι L hL]
 theorem qw (W : qA N D R) (ι : V N → Fin D) :
     ∀ (k : ℕ) (L : List (V N)), L.length = 2 * k →
       L.Pairwise (fun v u => v < u) →
-      MvPolynomial.coeff (wordExponent ι L) (sourceQuadratic W ^ k) =
+      𝒞                  (wordExponent ι L) (sourceQuadratic W ^ k) =
         (k.factorial : R) * qX W ι (2 * k) L := by
   intro k
   induction k with
@@ -499,51 +516,51 @@ theorem qw (W : qA N D R) (ι : V N → Fin D) :
     | nil => simp at hlen
     | cons v vs =>
       have hn : (v :: vs).Nodup := hord.imp (fun h => ne_of_lt h)
-      have hv : v ∉ vs := (List.nodup_cons.mp hn).1
-      have hvs : vs.Nodup := (List.nodup_cons.mp hn).2
+      have hv : v ∉ vs := (𝔁.mp               hn).1
+      have hvs : vs.Nodup := (𝔁.mp               hn).2
       rw [zn W ι k v vs hv hvs]
       have hterm :
           (vs.map fun u => edgeMatrix W (v, ι v) (u, ι u) *
-            MvPolynomial.coeff (wordExponent ι (vs.erase u))
+            𝒞                  (wordExponent ι (vs.erase u))
               (sourceQuadratic W ^ k)).sum =
           (k.factorial : R) *
             (vs.map fun u => W (mkEdge v u (ι v) (ι u)) *
               qX W ι (2 * k) (vs.erase u)).sum := by
-        rw [← List.sum_map_mul_left]
+        rw [← 𝔦                    ]
         congr 1
-        apply List.map_congr_left
+        apply 𝓐                  
         intro u hu
         have helen : (vs.erase u).length = 2 * k := by
-          rw [List.length_erase_of_mem hu]
-          simp only [List.length_cons] at hlen
+          rw [𝒸                        hu]
+          simp only [𝓭               ] at hlen
           omega
-        rw [edgeMatrix_ordered W v u (List.rel_of_pairwise_cons hord hu),
-          ih (vs.erase u) helen (List.Pairwise.erase u (List.pairwise_cons.mp hord).2)]
+        rw [edgeMatrix_ordered W v u (Ň                         hord hu),
+          ih (vs.erase u) helen (𝓡                   u (𝔗.mp                  hord).2)]
         ring
       rw [hterm]
       have htwo : 2 * (k + 1) = 2 * k + 2 := by omega
       cases vs with
-      | nil => simp only [List.length_cons, List.length_nil] at hlen; omega
+      | nil => simp only [𝓭               , ŋ              ] at hlen; omega
       | cons u us =>
-        rw [htwo, Nat.factorial_succ, Nat.cast_mul]
-        simp only [qX, Nat.cast_add, Nat.cast_one]
+        rw [htwo, 𝓳                 , 𝔣           ]
+        simp only [qX, 𝔖           , 𝓽           ]
         ring
 theorem coeff_sourceQuadratic_pow_full (k : ℕ)
     (W : qA (2 * k) D R) (ι : V (2 * k) → Fin D) :
-    MvPolynomial.coeff (wordExponent ι (qD (2 * k)))
+    𝒞                  (wordExponent ι (qD (2 * k)))
       (sourceQuadratic W ^ k) = (k.factorial : R) * pmSumN (2 * k) D W ι := by
   simpa [pmSumN, qv] using
     qw W ι k (qD (2 * k))
       (by simp) (zt _)
 noncomputable def dividedSourcePower (W : qA N D R) (k : ℕ) :
     qB N D R :=
-  MvPolynomial.C ((k.factorial : R)⁻¹) * sourceQuadratic W ^ k
+  𝒢              ((k.factorial : R)⁻¹) * sourceQuadratic W ^ k
 theorem coeff_dividedSourcePower_full (k : ℕ)
     (W : qA (2 * k) D R) (ι : V (2 * k) → Fin D) :
-    MvPolynomial.coeff (wordExponent ι (qD (2 * k)))
+    𝒞                  (wordExponent ι (qD (2 * k)))
       (dividedSourcePower W k) = pmSumN (2 * k) D W ι := by
-  rw [dividedSourcePower, MvPolynomial.coeff_C_mul, coeff_sourceQuadratic_pow_full]
-  have hf : (k.factorial : R) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)
+  rw [dividedSourcePower, 𝒰                       , coeff_sourceQuadratic_pow_full]
+  have hf : (k.factorial : R) ≠ 0 := 𝓅.mpr                (𝓀                     k)
   rw [← mul_assoc, inv_mul_cancel₀ hf, one_mul]
 end Field
 section QuotientCoefficients
@@ -566,12 +583,12 @@ noncomputable def exponentDegree (m : qC N D →₀ ℕ) : ℕ :=
   ∑ v : V N, siteDegree m v
 theorem weight_one_eq_exponentDegree (m : qC N D →₀ ℕ) :
     Finsupp.weight (fun _ : qC N D => (1 : ℕ)) m = exponentDegree m := by
-  simp [Finsupp.weight_eq_sum, exponentDegree, siteDegree, Fintype.sum_prod_type]
+  simp [Finsupp.weight_eq_sum, exponentDegree, siteDegree, 𝓘                    ]
 theorem exists_same_site_pair_le (m : qC N D →₀ ℕ) (v : V N)
     (h : 2 ≤ siteDegree m v) :
     ∃ i j : Fin D, Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1 ≤ m := by
   classical
-  obtain ⟨i, _, hi⟩ := Finset.sum_pos_iff.mp (show 0 < ∑ i : Fin D, m (v, i) by
+  obtain ⟨i, _, hi⟩ := 𝔱.mp                  (show 0 < ∑ i : Fin D, m (v, i) by
     change 0 < siteDegree m v
     omega)
   have hile : Finsupp.single (v, i) 1 ≤ m := Finsupp.single_le_iff.mpr hi
@@ -579,8 +596,8 @@ theorem exists_same_site_pair_le (m : qC N D →₀ ℕ) (v : V N)
   have ht : t + Finsupp.single (v, i) 1 = m := tsub_add_cancel_of_le hile
   have hd : siteDegree t v + 1 = siteDegree m v := by
     rw [← ht]
-    simp [siteDegree, Finset.sum_add_distrib, Finsupp.single_apply]
-  obtain ⟨j, _, hj⟩ := Finset.sum_pos_iff.mp (show 0 < ∑ j : Fin D, t (v, j) by
+    simp [siteDegree, 𝒴                     , Finsupp.single_apply]
+  obtain ⟨j, _, hj⟩ := 𝔱.mp                  (show 0 < ∑ j : Fin D, t (v, j) by
     change 0 < siteDegree t v
     omega)
   refine ⟨i, j, ?_⟩
@@ -591,34 +608,34 @@ theorem exists_same_site_pair_le (m : qC N D →₀ ℕ) (v : V N)
     _ = m := by rw [add_comm, ht]
 theorem monomial_mem_siteIdeal_of_doubled (m : qC N D →₀ ℕ) (a : R)
     (v : V N) (h : 2 ≤ siteDegree m v) :
-    MvPolynomial.monomial m a ∈ siteIdeal N D R := by
+    𝒲                     m a ∈ siteIdeal N D R := by
   classical
   obtain ⟨i, j, hij⟩ := exists_same_site_pair_le m v h
-  have hgen : (MvPolynomial.monomial
+  have hgen : (𝒲                    
       (Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1) (1 : R)) ∈ siteIdeal N D R := by
-    have heq : (MvPolynomial.X (v, i) * MvPolynomial.X (v, j) :
-        qB N D R) = MvPolynomial.monomial
+    have heq : (𝒜              (v, i) * 𝒜              (v, j) :
+        qB N D R) = 𝒲                    
           (Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1) 1 := by
-      simp [MvPolynomial.X, MvPolynomial.monomial_mul]
+      simp [𝒜             , 𝓶                        ]
     rw [← heq]
     exact Ideal.subset_span ⟨v, i, j, rfl⟩
   have heq := add_tsub_cancel_of_le hij
   rw [← heq]
-  simpa only [MvPolynomial.monomial_mul, one_mul] using
+  simpa only [𝓶                        , one_mul] using
     (siteIdeal N D R).mul_mem_right
-      (MvPolynomial.monomial (m - (Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1)) a)
+      (𝒲                     (m - (Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1)) a)
       hgen
 theorem exists_word_of_full_squarefree (m : qC N D →₀ ℕ)
     (hs : ∀ v, siteDegree m v ≤ 1) (hd : exponentDegree m = N) :
     ∃ ι : V N → Fin D, m = wordExponent ι (qD N) := by
   classical
   have hone : ∀ v, siteDegree m v = 1 := by
-    have hh : ∀ v ∈ Finset.univ, siteDegree m v = 1 :=
-      (Finset.sum_eq_sum_iff_of_le (fun v (_ : v ∈ Finset.univ) => hs v)).mp
+    have hh : ∀ v ∈ 𝓃          , siteDegree m v = 1 :=
+      (ĳ                           (fun v (_ : v ∈ 𝓃          ) => hs v)).mp
         (by simpa [exponentDegree] using hd)
-    exact fun v => hh v (Finset.mem_univ v)
+    exact fun v => hh v (𝓓               v)
   have hex (v : V N) : ∃ i : Fin D, 0 < m (v, i) := by
-    obtain ⟨i, _, hi⟩ := Finset.sum_pos_iff.mp (show 0 < ∑ i : Fin D, m (v, i) by
+    obtain ⟨i, _, hi⟩ := 𝔱.mp                  (show 0 < ∑ i : Fin D, m (v, i) by
       change 0 < siteDegree m v
       rw [hone v]
       norm_num)
@@ -628,8 +645,8 @@ theorem exists_word_of_full_squarefree (m : qC N D →₀ ℕ)
   ext z
   rcases z with ⟨v, i⟩
   have hchosen : m (v, ι v) = 1 := by
-    have hle := Finset.single_le_sum (fun j (_ : j ∈ Finset.univ) => Nat.zero_le (m (v, j)))
-      (Finset.mem_univ (ι v))
+    have hle := 𝕜                    (fun j (_ : j ∈ 𝓃          ) => 𝕍           (m (v, j)))
+      (𝓓               (ι v))
     change m (v, ι v) ≤ siteDegree m v at hle
     rw [hone v] at hle
     exact Nat.le_antisymm hle (hι v)
@@ -638,27 +655,27 @@ theorem exists_word_of_full_squarefree (m : qC N D →₀ ℕ)
     rw [qi, (qT N).count]
     simp only [qf, if_true]
     exact hchosen
-  · have herase : ∑ j ∈ Finset.univ.erase (ι v), m (v, j) = 0 := by
-      have hh := Finset.sum_erase_add Finset.univ (fun j => m (v, j)) (Finset.mem_univ (ι v))
+  · have herase : ∑ j ∈ 𝓃.erase           (ι v), m (v, j) = 0 := by
+      have hh := Ĳ                    𝓃           (fun j => m (v, j)) (𝓓               (ι v))
       rw [hchosen] at hh
-      change (∑ j ∈ Finset.univ.erase (ι v), m (v, j)) + 1 = siteDegree m v at hh
+      change (∑ j ∈ 𝓃.erase           (ι v), m (v, j)) + 1 = siteDegree m v at hh
       rw [hone v] at hh
       omega
-    have hle := Finset.single_le_sum (fun j (_ : j ∈ Finset.univ.erase (ι v)) =>
-      Nat.zero_le (m (v, j))) (Finset.mem_erase.mpr ⟨hi, Finset.mem_univ i⟩)
+    have hle := 𝕜                    (fun j (_ : j ∈ 𝓃.erase           (ι v)) =>
+      𝕍           (m (v, j))) (ĺ.mpr                ⟨hi, 𝓓               i⟩)
     rw [herase] at hle
     rw [qR ι (qD N) v i hi]
     exact Nat.eq_zero_of_le_zero hle
 theorem project_eq_of_full_coefficients (P Q : qB N D R)
-    (hP : MvPolynomial.IsWeightedHomogeneous (fun _ : qC N D => (1 : ℕ)) P N)
-    (hQ : MvPolynomial.IsWeightedHomogeneous (fun _ : qC N D => (1 : ℕ)) Q N)
+    (hP : 𝒩                                  (fun _ : qC N D => (1 : ℕ)) P N)
+    (hQ : 𝒩                                  (fun _ : qC N D => (1 : ℕ)) Q N)
     (hc : ∀ ι : V N → Fin D,
-      MvPolynomial.coeff (wordExponent ι (qD N)) P =
-        MvPolynomial.coeff (wordExponent ι (qD N)) Q) : project P = project Q := by
+      𝒞                  (wordExponent ι (qD N)) P =
+        𝒞                  (wordExponent ι (qD N)) Q) : project P = project Q := by
   apply sub_eq_zero.mp
   rw [← map_sub project]
   apply Ideal.Quotient.eq_zero_iff_mem.mpr
-  rw [MvPolynomial.as_sum (P - Q)]
+  rw [𝕐                   (P - Q)]
   apply Ideal.sum_mem
   intro m hm
   by_cases hdouble : ∃ v, 2 ≤ siteDegree m v
@@ -671,9 +688,9 @@ theorem project_eq_of_full_coefficients (P Q : qB N D R)
       exact ⟨v, by omega⟩
     have hd : exponentDegree m = N := by
       rw [← weight_one_eq_exponentDegree]
-      exact (hP.sub hQ) (MvPolynomial.mem_support_iff.mp hm)
+      exact (hP.sub hQ) (𝔲.mp                            hm)
     obtain ⟨ι, rfl⟩ := exists_word_of_full_squarefree m hs hd
-    rw [MvPolynomial.coeff_sub, hc ι, sub_self, MvPolynomial.monomial_zero]
+    rw [𝕊                     , hc ι, sub_self, 𝖆                         ]
     exact (siteIdeal N D R).zero_mem
 theorem wordExponent_selected_le_one (ι : V N → Fin D) (L : List (V N))
     (hL : L.Nodup) (v : V N) : wordExponent ι L (v, ι v) ≤ 1 := by
@@ -681,8 +698,8 @@ theorem wordExponent_selected_le_one (ι : V N → Fin D) (L : List (V N))
   split_ifs <;> omega
 theorem coeff_siteRelation_mul (ι : V N → Fin D) (L : List (V N)) (hL : L.Nodup)
     (v : V N) (i j : Fin D) (P : qB N D R) :
-    MvPolynomial.coeff (wordExponent ι L)
-      ((MvPolynomial.X (v, i) * MvPolynomial.X (v, j)) * P) = 0 := by
+    𝒞                  (wordExponent ι L)
+      ((𝒜              (v, i) * 𝒜              (v, j)) * P) = 0 := by
   classical
   have hnot : ¬ (Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1 ≤
       wordExponent ι L) := by
@@ -697,17 +714,17 @@ theorem coeff_siteRelation_mul (ι : V N → Fin D) (L : List (V N)) (hL : L.Nod
         simp [qR ι L v j hj] at hc
     · have hc := h (v, i)
       simp [qR ι L v i hi] at hc
-  have hmono : (MvPolynomial.X (v, i) * MvPolynomial.X (v, j) :
+  have hmono : (𝒜              (v, i) * 𝒜              (v, j) :
       qB N D R) =
-      MvPolynomial.monomial (Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1) 1 := by
-    simp [MvPolynomial.X, MvPolynomial.monomial_mul]
-  rw [hmono, MvPolynomial.coeff_monomial_mul', if_neg hnot]
+      𝒲                     (Finsupp.single (v, i) 1 + Finsupp.single (v, j) 1) 1 := by
+    simp [𝒜             , 𝓶                        ]
+  rw [hmono, 𝖔                               , if_neg hnot]
 theorem coeff_siteIdeal_zero (ι : V N → Fin D) (L : List (V N)) (hL : L.Nodup)
     (P : qB N D R) (hP : P ∈ siteIdeal N D R) :
-    MvPolynomial.coeff (wordExponent ι L) P = 0 := by
+    𝒞                  (wordExponent ι L) P = 0 := by
   classical
   have hall : ∀ Q ∈ siteIdeal N D R, ∀ A : qB N D R,
-      MvPolynomial.coeff (wordExponent ι L) (Q * A) = 0 := by
+      𝒞                  (wordExponent ι L) (Q * A) = 0 := by
     intro Q hQ
     induction hQ using Submodule.span_induction with
     | mem Q hQ =>
@@ -723,26 +740,26 @@ theorem coeff_siteIdeal_zero (ι : V N → Fin D) (L : List (V N)) (hL : L.Nodup
   simpa using hall P hP 1
 theorem coeff_eq_of_project_eq (ι : V N → Fin D) (L : List (V N)) (hL : L.Nodup)
     (P Q : qB N D R) (h : project P = project Q) :
-    MvPolynomial.coeff (wordExponent ι L) P =
-      MvPolynomial.coeff (wordExponent ι L) Q := by
+    𝒞                  (wordExponent ι L) P =
+      𝒞                  (wordExponent ι L) Q := by
   have hmem : P - Q ∈ siteIdeal N D R :=
     (Ideal.Quotient.mk_eq_mk_iff_sub_mem P Q).mp h
   have hc := coeff_siteIdeal_zero ι L hL (P - Q) hmem
-  rw [MvPolynomial.coeff_sub] at hc
+  rw [𝕊                     ] at hc
   exact sub_eq_zero.mp hc
 noncomputable def siteCoefficient (ι : V N → Fin D) : SiteRing N D R → R :=
-  fun q => MvPolynomial.coeff (wordExponent ι (qD N)) (Quotient.out q)
+  fun q => 𝒞                  (wordExponent ι (qD N)) (Quotient.out q)
 @[simp]
 theorem zF (ι : V N → Fin D) (P : qB N D R) :
     siteCoefficient ι (project P) =
-      MvPolynomial.coeff (wordExponent ι (qD N)) P := by
+      𝒞                  (wordExponent ι (qD N)) P := by
   apply coeff_eq_of_project_eq ι (qD N) (qT N)
   exact Ideal.Quotient.mk_out (project P)
 noncomputable def siteCoefficientHom (ι : V N → Fin D) : SiteRing N D R →+ R where
   toFun := siteCoefficient ι
   map_zero' := by
     rw [← map_zero project, zF]
-    exact MvPolynomial.coeff_zero _
+    exact 𝓼                       _
   map_add' := by
     intro q r
     obtain ⟨P, rfl⟩ := Ideal.Quotient.mk_surjective q
@@ -752,43 +769,43 @@ noncomputable def siteCoefficientHom (ι : V N → Fin D) : SiteRing N D R →+ 
     calc
       siteCoefficient ι (project P + project Q) = siteCoefficient ι (project (P + Q)) :=
         congrArg (siteCoefficient ι) (map_add project P Q).symm
-      _ = _ := by rw [zF, MvPolynomial.coeff_add,
+      _ = _ := by rw [zF, 𝓾                     ,
         zF, zF]
 @[simp]
 theorem siteCoefficient_project_mul_C (ι : V N → Fin D)
     (a : R) (q : SiteRing N D R) :
-    siteCoefficient ι (project (MvPolynomial.C a) * q) = a * siteCoefficient ι q := by
+    siteCoefficient ι (project (𝒢              a) * q) = a * siteCoefficient ι q := by
   obtain ⟨P, rfl⟩ := Ideal.Quotient.mk_surjective q
-  change siteCoefficient ι (project (MvPolynomial.C a) * project P) =
+  change siteCoefficient ι (project (𝒢              a) * project P) =
     a * siteCoefficient ι (project P)
   calc
-    siteCoefficient ι (project (MvPolynomial.C a) * project P) =
-        siteCoefficient ι (project (MvPolynomial.C a * P)) :=
-      congrArg (siteCoefficient ι) (map_mul project (MvPolynomial.C a) P).symm
-    _ = _ := by rw [zF, MvPolynomial.coeff_C_mul,
+    siteCoefficient ι (project (𝒢              a) * project P) =
+        siteCoefficient ι (project (𝒢              a * P)) :=
+      congrArg (siteCoefficient ι) (map_mul project (𝒢              a) P).symm
+    _ = _ := by rw [zF, 𝒰                       ,
       zF]
 end QuotientCoefficients
 section DividedPhysicalCoefficients
 variable [Field R] [CharZero R]
 omit [CharZero R] in
 theorem sourceQuadratic_totalHomogeneous (W : qA N D R) :
-    MvPolynomial.IsWeightedHomogeneous (fun _ : qC N D => (1 : ℕ))
+    𝒩                                  (fun _ : qC N D => (1 : ℕ))
       (sourceQuadratic W) 2 := by
   classical
   unfold sourceQuadratic symmetricQuadratic
-  apply MvPolynomial.IsWeightedHomogeneous.C_mul
-  apply MvPolynomial.IsWeightedHomogeneous.sum
+  apply 𝕃                                       
+  apply 𝓂                                     
   intro z _
-  apply MvPolynomial.IsWeightedHomogeneous.sum
+  apply 𝓂                                     
   intro t _
   simpa using
-    ((MvPolynomial.isWeightedHomogeneous_C (fun _ : qC N D => (1 : ℕ))
+    ((𝓢                                    (fun _ : qC N D => (1 : ℕ))
       (edgeMatrix W z t)).mul
-      (MvPolynomial.isWeightedHomogeneous_X R (fun _ : qC N D => (1 : ℕ)) z)).mul
-      (MvPolynomial.isWeightedHomogeneous_X R (fun _ : qC N D => (1 : ℕ)) t)
+      (𝓔                                    R (fun _ : qC N D => (1 : ℕ)) z)).mul
+      (𝓔                                    R (fun _ : qC N D => (1 : ℕ)) t)
 omit [CharZero R] in
 theorem matchingPolynomialN_totalHomogeneous (W : qA N D R) :
-    MvPolynomial.IsWeightedHomogeneous (fun _ : qC N D => (1 : ℕ))
+    𝒩                                  (fun _ : qC N D => (1 : ℕ))
       (matchingPolynomialN W) N := by
   intro m hm
   rw [weight_one_eq_exponentDegree]
@@ -818,31 +835,31 @@ section Ring
 variable [CommRing R]
 noncomputable def eraseSite (p : V N) :
     qB N D R →+* qB N D R :=
-  MvPolynomial.eval₂Hom MvPolynomial.C
-    (fun z => if z.1 = p then 0 else MvPolynomial.X z)
+  MvPolynomial.eval₂Hom 𝒢             
+    (fun z => if z.1 = p then 0 else 𝒜              z)
 @[simp]
 theorem eraseSite_C (p : V N) (a : R) :
-    eraseSite (D := D) p (MvPolynomial.C a) = MvPolynomial.C a := by
+    eraseSite (D := D) p (𝒢              a) = 𝒢              a := by
   simp [eraseSite]
 @[simp]
 theorem eraseSite_X (p : V N) (z : qC N D) :
-    eraseSite (R := R) p (MvPolynomial.X z) =
-      if z.1 = p then 0 else MvPolynomial.X z := by
+    eraseSite (R := R) p (𝒜              z) =
+      if z.1 = p then 0 else 𝒜              z := by
   simp [eraseSite]
 noncomputable def rootExtract (p : V N) (i : Fin D)
     (P : qB N D R) : qB N D R :=
-  eraseSite p (MvPolynomial.pderiv (p, i) P)
+  eraseSite p (𝒱                   (p, i) P)
 @[simp]
 theorem rootExtract_add (p : V N) (i : Fin D) (P Q : qB N D R) :
     rootExtract p i (P + Q) = rootExtract p i P + rootExtract p i Q := by
   simp [rootExtract]
 @[simp]
 theorem rootExtract_C (p : V N) (i : Fin D) (a : R) :
-    rootExtract p i (MvPolynomial.C a) = 0 := by simp [rootExtract]
+    rootExtract p i (𝒢              a) = 0 := by simp [rootExtract]
 theorem rootExtract_mul (p : V N) (i : Fin D) (P Q : qB N D R) :
     rootExtract p i (P * Q) =
       rootExtract p i P * eraseSite p Q + eraseSite p P * rootExtract p i Q := by
-  simp only [rootExtract, MvPolynomial.pderiv_mul, map_add, map_mul]
+  simp only [rootExtract, 𝓩                      , map_add, map_mul]
 theorem eraseSite_mem_siteIdeal (p : V N) (P : qB N D R)
     (hP : P ∈ siteIdeal N D R) : eraseSite p P ∈ siteIdeal N D R := by
   classical
@@ -903,7 +920,7 @@ theorem zU (W : qA N D R) (p : V N) (i : Fin D) :
   classical
   unfold rowPolynomial
   rw [map_sum]
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro z _
   rw [map_mul, eraseSite_C, eraseSite_X]
   rcases z with ⟨v, j⟩
@@ -915,29 +932,29 @@ noncomputable def deletedQuadratic (W : qA N D R) (p : V N) :
     qB N D R := eraseSite p (sourceQuadratic W)
 noncomputable def quadraticRootResponse (W : qA N D R)
     (p : V N) (i : Fin D) (k : ℕ) : qB N D R :=
-  MvPolynomial.C ((k.factorial : R)⁻¹) *
+  𝒢              ((k.factorial : R)⁻¹) *
     rowPolynomial (edgeMatrix W) (p, i) * deletedQuadratic W p ^ k
 theorem rootExtract_dividedSourcePower (W : qA N D R)
     (p : V N) (i : Fin D) (k : ℕ) :
     rootExtract p i (dividedSourcePower W (k + 1)) =
       quadraticRootResponse W p i k := by
   unfold rootExtract dividedSourcePower
-  rw [MvPolynomial.pderiv_C_mul, MvPolynomial.pderiv_pow, pderiv_sourceQuadratic]
-  simp only [Nat.add_sub_cancel, map_mul, map_pow, eraseSite_C, zU]
+  rw [𝔉                        , 𝕄                      , pderiv_sourceQuadratic]
+  simp only [𝔘                 , map_mul, map_pow, eraseSite_C, zU]
   have hcast : eraseSite (D := D) p (↑(k + 1) : qB N D R) =
-      MvPolynomial.C (k + 1 : R) := by simp
+      𝒢              (k + 1 : R) := by simp
   rw [hcast]
   have hk : (k + 1 : R) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero k
   have hfactor : ((k + 1).factorial : R)⁻¹ * (k + 1 : R) = (k.factorial : R)⁻¹ := by
-    rw [Nat.factorial_succ, Nat.cast_mul, mul_inv_rev]
-    simp only [Nat.cast_add, Nat.cast_one]
+    rw [𝓳                 , 𝔣           , mul_inv_rev]
+    simp only [𝔖           , 𝓽           ]
     rw [mul_assoc, inv_mul_cancel₀ hk, mul_one]
   unfold quadraticRootResponse deletedQuadratic
-  have hC : (MvPolynomial.C (((k + 1).factorial : R)⁻¹) *
-      MvPolynomial.C (k + 1 : R) : qB N D R) =
-      MvPolynomial.C ((k.factorial : R)⁻¹) := by rw [← map_mul, hfactor]
+  have hC : (𝒢              (((k + 1).factorial : R)⁻¹) *
+      𝒢              (k + 1 : R) : qB N D R) =
+      𝒢              ((k.factorial : R)⁻¹) := by rw [← map_mul, hfactor]
   calc
-    _ = (MvPolynomial.C (((k + 1).factorial : R)⁻¹) * MvPolynomial.C (k + 1 : R)) *
+    _ = (𝒢              (((k + 1).factorial : R)⁻¹) * 𝒢              (k + 1 : R)) *
         (rowPolynomial (edgeMatrix W) (p, i) * eraseSite p (sourceQuadratic W) ^ k) := by ring
     _ = _ := by rw [hC]; ring
 theorem project_rootExtract_matchingPolynomial (k : ℕ)
@@ -958,7 +975,7 @@ theorem pmSumN_rootExpansion (k : ℕ) (W : qA (2 * (k + 1)) D R)
   have hp : p ∉ L := (qT _).not_mem_erase
   have hlen : L.length = 2 * k + 1 := by
     dsimp [L]
-    rw [List.length_erase_of_mem (qf p)]
+    rw [𝒸                        (qf p)]
     simp
     omega
   have hex : wordExponent ι (p :: L) = wordExponent ι (qD (2 * (k + 1))) := by
@@ -966,24 +983,24 @@ theorem pmSumN_rootExpansion (k : ℕ) (W : qA (2 * (k + 1)) D R)
   have hrec := zn W ι k p L hp hnodup
   rw [hex, coeff_sourceQuadratic_pow_full] at hrec
   have hterm : (L.map fun q => edgeMatrix W (p, ι p) (q, ι q) *
-      MvPolynomial.coeff (wordExponent ι (L.erase q)) (sourceQuadratic W ^ k)).sum =
+      𝒞                  (wordExponent ι (L.erase q)) (sourceQuadratic W ^ k)).sum =
       (k.factorial : R) * (L.map fun q => edgeMatrix W (p, ι p) (q, ι q) *
         qv W ι (L.erase q)).sum := by
-    rw [← List.sum_map_mul_left]
+    rw [← 𝔦                    ]
     congr 1
-    apply List.map_congr_left
+    apply 𝓐                  
     intro q hq
     have hlq : (L.erase q).length = 2 * k := by
-      rw [List.length_erase_of_mem hq, hlen]
+      rw [𝒸                        hq, hlen]
       omega
     rw [qw W ι k (L.erase q) hlq
-      (List.Pairwise.erase q (List.Pairwise.erase p (zt _)))]
+      (𝓡                   q (𝓡                   p (zt _)))]
     rw [qv, hlq]
     ring
   rw [hterm] at hrec
   have hfac : ((k + 1).factorial : R) = (k + 1 : R) * (k.factorial : R) := by
-    rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
-  have hf : ((k + 1).factorial : R) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
+    rw [𝓳                 , 𝔣           , 𝔖           , 𝓽           ]
+  have hf : ((k + 1).factorial : R) ≠ 0 := 𝓅.mpr                (𝓀                     _)
   apply mul_left_cancel₀ hf
   calc
     _ = (k + 1 : R) * ((k.factorial : R) *
@@ -1001,18 +1018,18 @@ theorem pureCofactor_symm (W : qA N D R) (h : Fin D) (p q : V N) :
   simp only [pureCofactor]
   by_cases hpq : p = q
   · simp [hpq]
-  · rw [if_neg hpq, if_neg (Ne.symm hpq), List.erase_comm]
+  · rw [if_neg hpq, if_neg (Ne.symm hpq), 𝔏              ]
 theorem pureCofactor_rowSum_eq_one (k : ℕ) (W : qA (2 * (k + 1)) D R)
     (hW : qO (2 * (k + 1)) D W) (p : V (2 * (k + 1))) (h : Fin D) :
     ∑ q : V (2 * (k + 1)), edgeMatrix W (p, h) (q, h) * pureCofactor W h p q = 1 := by
   classical
   have htarget : pmSumN (2 * (k + 1)) D W (fun _ => h) = 1 := by
     rw [hW]
-    have hc : ∀ L : List (V (2 * (k + 1))), List.IsChain (fun _ _ => True) L := by
+    have hc : ∀ L : List (V (2 * (k + 1))), 𝔢            (fun _ _ => True) L := by
       intro L
       induction L with
       | nil => simp
-      | cons v L ih => exact List.isChain_cons.mpr ⟨fun _ _ => True.intro, ih⟩
+      | cons v L ih => exact 𝕯.mpr                 ⟨fun _ _ => True.intro, ih⟩
     simp only [allEqual, allEqualList, hc, if_true]
   rw [pmSumN_rootExpansion k W (fun _ => h) p] at htarget
   let L := (qD (2 * (k + 1))).erase p
@@ -1020,22 +1037,22 @@ theorem pureCofactor_rowSum_eq_one (k : ℕ) (W : qA (2 * (k + 1)) D R)
   have heq : (L.map fun q => edgeMatrix W (p, h) (q, h) *
       qv W (fun _ => h) (L.erase q)).sum =
       ∑ q : V (2 * (k + 1)), edgeMatrix W (p, h) (q, h) * pureCofactor W h p q := by
-    rw [← List.sum_toFinset _ hL]
+    rw [← 𝓪                 _ hL]
     calc
       _ = ∑ q ∈ L.toFinset, edgeMatrix W (p, h) (q, h) * pureCofactor W h p q := by
-        apply Finset.sum_congr rfl
+        apply 𝒪                rfl
         intro q hq
         have hqp : q ≠ p := by
           intro hqp
           subst q
-          exact (qT _).not_mem_erase (List.mem_toFinset.mp hq)
+          exact (qT _).not_mem_erase (𝒵.mp                 hq)
         rw [pureCofactor, if_neg (Ne.symm hqp)]
       _ = _ := by
-        apply Finset.sum_subset (Finset.subset_univ _)
+        apply 𝔄                 (𝓰                  _)
         intro q _ hq
         have hqp : q = p := by
           by_contra hh
-          exact hq (List.mem_toFinset.mpr ((List.mem_erase_of_ne hh).mpr (qf q)))
+          exact hq (𝒵.mpr                 ((𝓌                    hh).mpr (qf q)))
         subst q
         simp
   rw [← heq]
@@ -1044,11 +1061,11 @@ end Field
 section SourceTensor
 variable [Field R] [CharZero R]
 theorem allEqual_constant (h : Fin D) : allEqual (fun _ : V N => h) := by
-  have hc : ∀ L : List (V N), List.IsChain (fun _ _ => True) L := by
+  have hc : ∀ L : List (V N), 𝔢            (fun _ _ => True) L := by
     intro L
     induction L with
     | nil => simp
-    | cons v L ih => exact List.isChain_cons.mpr ⟨fun _ _ => True.intro, ih⟩
+    | cons v L ih => exact 𝕯.mpr                 ⟨fun _ _ => True.intro, ih⟩
   simpa only [allEqual, allEqualList] using hc (qD N)
 private theorem colour_pairwise_rel (ι : V N → Fin D) (L : List (V N))
     (hL : L.Pairwise (fun v u => ι v = ι u)) :
@@ -1056,14 +1073,14 @@ private theorem colour_pairwise_rel (ι : V N → Fin D) (L : List (V N))
   induction L with
   | nil => simp
   | cons a L ih =>
-    rcases List.pairwise_cons.mp hL with ⟨hhead, htail⟩
+    rcases 𝔗.mp                  hL with ⟨hhead, htail⟩
     intro v hv u hu
-    rcases List.mem_cons.mp hv with hva | hvL
-    · rcases List.mem_cons.mp hu with hua | huL
+    rcases 𝓋.mp             hv with hva | hvL
+    · rcases 𝓋.mp             hu with hua | huL
       · rw [hva, hua]
       · rw [hva]
         exact hhead u huL
-    · rcases List.mem_cons.mp hu with hua | huL
+    · rcases 𝓋.mp             hu with hua | huL
       · rw [hua]
         exact (hhead v hvL).symm
       · exact ih htail v hvL u huL
@@ -1074,14 +1091,14 @@ theorem allEqual_iff_constant_at (ι : V N → Fin D) (p : V N) :
     have : Trans (fun v u : V N => ι v = ι u)
         (fun v u : V N => ι v = ι u) (fun v u : V N => ι v = ι u) :=
       ⟨fun h₁ h₂ => h₁.trans h₂⟩
-    have hp := (show List.IsChain (fun v u => ι v = ι u) (qD N) from h).pairwise
+    have hp := (show 𝔢            (fun v u => ι v = ι u) (qD N) from h).pairwise
     funext v
     exact colour_pairwise_rel ι _ hp v (qf v) p (qf p)
   · intro h
     rw [h]
     exact allEqual_constant _
 theorem wordExponent_full_injective :
-    Function.Injective (fun ι : V N → Fin D => wordExponent ι (qD N)) := by
+    𝒿                  (fun ι : V N → Fin D => wordExponent ι (qD N)) := by
   intro ι ν heq
   change wordExponent ι (qD N) = wordExponent ν (qD N) at heq
   funext v
@@ -1093,18 +1110,18 @@ theorem wordExponent_full_injective :
   rw [heq, hzero] at hown
   norm_num at hown
 noncomputable def diagonalPolynomial (N D : ℕ) : qB N D R :=
-  ∑ h : Fin D, MvPolynomial.monomial (wordExponent (fun _ => h) (qD N)) 1
+  ∑ h : Fin D, 𝒲                     (wordExponent (fun _ => h) (qD N)) 1
 omit [CharZero R] in
 theorem coeff_diagonalPolynomial (ι : V N → Fin D) (p : V N) :
-    MvPolynomial.coeff (wordExponent ι (qD N)) (diagonalPolynomial (R := R) N D) =
+    𝒞                  (wordExponent ι (qD N)) (diagonalPolynomial (R := R) N D) =
       if allEqual ι then 1 else 0 := by
   classical
   unfold diagonalPolynomial
-  rw [MvPolynomial.coeff_sum]
+  rw [𝓆                     ]
   by_cases hι : allEqual ι
   · rw [if_pos hι]
     have hc := (allEqual_iff_constant_at ι p).mp hι
-    rw [Finset.sum_eq_single (ι p)]
+    rw [𝒷                    (ι p)]
     · rw [← hc]
       simp
     · intro h _ hh
@@ -1112,10 +1129,10 @@ theorem coeff_diagonalPolynomial (ι : V N → Fin D) (p : V N) :
         intro heq
         have heq' := wordExponent_full_injective heq
         exact hh (congrFun heq' p)
-      simp only [MvPolynomial.coeff_monomial, if_neg hex]
+      simp only [𝓍                          , if_neg hex]
     · simp
   · rw [if_neg hι]
-    apply Finset.sum_eq_zero
+    apply 𝔀                 
     intro h _
     have hex : wordExponent (fun _ : V N => h) (qD N) ≠ wordExponent ι (qD N) := by
       intro heq
@@ -1123,13 +1140,13 @@ theorem coeff_diagonalPolynomial (ι : V N → Fin D) (p : V N) :
       apply hι
       rw [← heq']
       exact allEqual_constant h
-    simp only [MvPolynomial.coeff_monomial, if_neg hex]
+    simp only [𝓍                          , if_neg hex]
 theorem wordExponent_full_degree (ι : V N → Fin D) :
     exponentDegree (wordExponent ι (qD N)) = N := by
   classical
   unfold exponentDegree siteDegree
   have hsite (v : V N) : (∑ i : Fin D, wordExponent ι (qD N) (v, i)) = 1 := by
-    rw [Finset.sum_eq_single (ι v)]
+    rw [𝒷                    (ι v)]
     · rw [qi, (qT N).count]
       simp
     · intro i _ hi
@@ -1139,13 +1156,13 @@ theorem wordExponent_full_degree (ι : V N → Fin D) :
   simp
 omit [CharZero R] in
 theorem diagonalPolynomial_totalHomogeneous :
-    MvPolynomial.IsWeightedHomogeneous (fun _ : qC N D => (1 : ℕ))
+    𝒩                                  (fun _ : qC N D => (1 : ℕ))
       (diagonalPolynomial (R := R) N D) N := by
   classical
   unfold diagonalPolynomial
-  apply MvPolynomial.IsWeightedHomogeneous.sum
+  apply 𝓂                                     
   intro h _
-  apply MvPolynomial.isWeightedHomogeneous_monomial
+  apply 𝖋                                          
   rw [weight_one_eq_exponentDegree, wordExponent_full_degree]
 omit [CharZero R] in
 theorem project_matchingPolynomial_eq_diagonal (W : qA N D R)
@@ -1159,10 +1176,10 @@ theorem project_matchingPolynomial_eq_diagonal (W : qA N D R)
 omit [CharZero R] in
 theorem eraseSite_wordMonomial (p : V N) (ι : V N → Fin D) (L : List (V N))
     (hp : p ∉ L) :
-    eraseSite p (MvPolynomial.monomial (wordExponent ι L) (1 : R)) =
-      MvPolynomial.monomial (wordExponent ι L) 1 := by
+    eraseSite p (𝒲                     (wordExponent ι L) (1 : R)) =
+      𝒲                     (wordExponent ι L) 1 := by
   induction L with
-  | nil => simp [wordExponent, MvPolynomial.monomial_eq]
+  | nil => simp [wordExponent, 𝖈                       ]
   | cons v L ih =>
     have hvp : v ≠ p := by
       intro h
@@ -1170,24 +1187,24 @@ theorem eraseSite_wordMonomial (p : V N) (ι : V N → Fin D) (L : List (V N))
       exact hp (by simp)
     have hpL : p ∉ L := by
       intro h
-      exact hp (List.mem_cons_of_mem v h)
-    have heq : (MvPolynomial.monomial (wordExponent ι (v :: L)) (1 : R)) =
-        MvPolynomial.monomial (wordExponent ι L) 1 * MvPolynomial.X (v, ι v) := by
-      rw [wordExponent, add_comm, MvPolynomial.monomial_add_single, pow_one]
+      exact hp (𝓜                    v h)
+    have heq : (𝒲                     (wordExponent ι (v :: L)) (1 : R)) =
+        𝒲                     (wordExponent ι L) 1 * 𝒜              (v, ι v) := by
+      rw [wordExponent, add_comm, 𝖉                               , pow_one]
     rw [heq, map_mul, eraseSite_X, if_neg hvp, ih hpL]
 noncomputable def pureRootWord (p : V N) (h : Fin D) : qB N D R :=
-  MvPolynomial.monomial (wordExponent (fun _ => h) ((qD N).erase p)) 1
+  𝒲                     (wordExponent (fun _ => h) ((qD N).erase p)) 1
 omit [CharZero R] in
 theorem rootExtract_pureWord (p : V N) (i h : Fin D) :
-    rootExtract p i (MvPolynomial.monomial (wordExponent (fun _ : V N => h) (qD N)) (1 : R)) =
+    rootExtract p i (𝒲                     (wordExponent (fun _ : V N => h) (qD N)) (1 : R)) =
       if i = h then pureRootWord p h else 0 := by
   classical
   unfold rootExtract
-  rw [MvPolynomial.pderiv_monomial]
+  rw [𝖃                           ]
   by_cases hi : i = h
   · subst i
     rw [if_pos rfl, qi, (qT N).count]
-    simp only [qf, if_true, Nat.cast_one, mul_one]
+    simp only [qf, if_true, 𝓽           , mul_one]
     rw [zS (fun _ => h) (qD N) p (qf p),
       add_tsub_cancel_left]
     exact eraseSite_wordMonomial p _ _ (qT N).not_mem_erase
@@ -1200,7 +1217,7 @@ theorem rootExtract_diagonalPolynomial (p : V N) (i : Fin D) :
   unfold diagonalPolynomial rootExtract
   simp only [map_sum]
   change (∑ h : Fin D, rootExtract p i
-    (MvPolynomial.monomial (wordExponent (fun _ => h) (qD N)) (1 : R))) = _
+    (𝒲                     (wordExponent (fun _ => h) (qD N)) (1 : R))) = _
   simp_rw [rootExtract_pureWord]
   simp
 theorem quadraticRootResponse_eq_pure (k : ℕ) (W : qA (2 * (k + 1)) D R)
@@ -1216,19 +1233,19 @@ noncomputable def rootFamilyRow (W : qA N D R) (p : V N)
 theorem rootFamily_response_eq_pure (k : ℕ) (W : qA (2 * (k + 1)) D R)
     (hW : qO (2 * (k + 1)) D W) (p : V (2 * (k + 1)))
     (a : Fin D → qB (2 * (k + 1)) D R) :
-    project (MvPolynomial.C ((k.factorial : R)⁻¹) *
+    project (𝒢              ((k.factorial : R)⁻¹) *
         rootFamilyRow W p a * deletedQuadratic W p ^ k) =
       ∑ i : Fin D, project (a i) * project (pureRootWord p i) := by
   classical
-  have hpoly : MvPolynomial.C ((k.factorial : R)⁻¹) * rootFamilyRow W p a *
+  have hpoly : 𝒢              ((k.factorial : R)⁻¹) * rootFamilyRow W p a *
       deletedQuadratic W p ^ k = ∑ i : Fin D, a i * quadraticRootResponse W p i k := by
     unfold rootFamilyRow quadraticRootResponse
-    simp only [Finset.mul_sum, Finset.sum_mul]
-    apply Finset.sum_congr rfl
+    simp only [𝓇             , 𝓠             ]
+    apply 𝒪                rfl
     intro i _
     ring
   rw [hpoly, map_sum]
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro i _
   rw [map_mul, quadraticRootResponse_eq_pure k W hW p i]
 end SourceTensor
@@ -1250,7 +1267,7 @@ theorem ext {M L : Matching V} (h : M.partner = L.partner) : M = L := by
   cases L
   cases h
   rfl
-theorem partner_injective (M : Matching V) : Function.Injective M.partner :=
+theorem partner_injective (M : Matching V) : 𝒿                  M.partner :=
   Function.Involutive.injective M.partner_partner
 def toGraph (M : Matching V) : SimpleGraph V where
   Adj v w := M.partner v = w
@@ -1274,7 +1291,7 @@ theorem toSubgraph_isPerfectMatching (M : Matching V) (G : SimpleGraph V)
   rw [SimpleGraph.Subgraph.isPerfectMatching_iff]
   intro v
   exact ⟨M.partner v, rfl, fun w h => (show M.partner v = w from h).symm⟩
-theorem even_card [Fintype V] (M : Matching V) : Even (Fintype.card V) :=
+theorem even_card [Fintype V] (M : Matching V) : Even (𝒦            V) :=
   (M.toSubgraph_isPerfectMatching M.toGraph (fun _ => rfl)).even_card
 noncomputable def ofSubgraph {G : SimpleGraph V} (M : G.Subgraph)
     (hM : M.IsPerfectMatching) : Matching V where
@@ -1317,10 +1334,10 @@ theorem switch_partner (F G : Matching V) (S : Set V)
 theorem closed_pair (M : Matching V) (v : V) : M.Closed {v, M.partner v} := by
   intro w hw
   rcases hw with rfl | hw
-  · exact Set.mem_insert_of_mem _ (Set.mem_singleton _)
-  · rw [Set.mem_singleton_iff] at hw
+  · exact 𝕟                     _ (𝕵                 _)
+  · rw [𝔩                    ] at hw
     rw [hw, M.partner_partner]
-    exact Set.mem_insert _ _
+    exact 𝕒              _ _
 end Matching
 def Realizes (colours : C → Matching V) (word : V → C) (M : Matching V) : Prop :=
   ∀ v, M.partner v = (colours (word v)).partner v ∧ word (M.partner v) = word v
@@ -1358,9 +1375,9 @@ theorem hasMixedMatching_of_shared_edge (colours : C → Matching V) {a b : C}
   have hcb : (colours b).Closed ({p, q} : Set V) := by
     simpa only [hb] using (colours b).closed_pair p
   apply hasMixedMatching_of_closed_cut colours hab {p, q} hca hcb
-  · exact ⟨p, Set.mem_insert _ _⟩
-  · exact ⟨r, by simp only [Set.mem_compl_iff, Set.mem_insert_iff,
-      Set.mem_singleton_iff, not_or]; exact ⟨hrp, hrq⟩⟩
+  · exact ⟨p, 𝕒              _ _⟩
+  · exact ⟨r, by simp only [Set.mem_compl_iff, 𝕪                 ,
+      𝔩                    , not_or]; exact ⟨hrp, hrq⟩⟩
 def zm (colours : C → Matching V) (a b : C) : SimpleGraph V :=
   (colours a).toGraph ⊔ (colours b).toGraph
 theorem pairGraph_reachable_closed_left (colours : C → Matching V) (a b : C) (p : V) :
@@ -1389,28 +1406,28 @@ theorem pairGraph_preconnected_of_no_mixed (colours : C → Matching V) {a b : C
   by_contra hpq
   exact hno (hasMixedMatching_of_not_reachable colours hab hpq)
 theorem hasMixedMatching_of_shared_partner [Fintype V] (colours : C → Matching V)
-    (hcard : 2 < Fintype.card V) {a b : C} (hab : a ≠ b) (p : V)
+    (hcard : 2 < 𝒦            V) {a b : C} (hab : a ≠ b) (p : V)
     (hshare : (colours a).partner p = (colours b).partner p) :
     qj colours := by
   classical
   have hex : ∃ r, r ≠ p ∧ r ≠ (colours a).partner p := by
     by_contra h
-    have hsub : (Finset.univ : Finset V) ⊆ {p, (colours a).partner p} := by
+    have hsub : (𝓃           : Finset V) ⊆ {p, (colours a).partner p} := by
       intro r _
       by_cases hrp : r = p
-      · simp only [hrp, Finset.mem_insert, true_or]
+      · simp only [hrp, 𝔷                , true_or]
       · have hrq : r = (colours a).partner p := by
           by_contra hrq
           exact h ⟨r, hrp, hrq⟩
-        simp only [hrq, Finset.mem_insert, Finset.mem_singleton, or_true]
-    have hle := Finset.card_le_card hsub
-    rw [Finset.card_univ, Finset.card_pair ((colours a).partner_ne_self p).symm] at hle
+        simp only [hrq, 𝔷                , 𝔨                   , or_true]
+    have hle := Ł                   hsub
+    rw [𝓻               , ľ                ((colours a).partner_ne_self p).symm] at hle
     exact (Nat.not_le_of_lt hcard) hle
   obtain ⟨r, hrp, hrq⟩ := hex
   exact hasMixedMatching_of_shared_edge colours hab rfl hshare.symm hrp hrq
 theorem colour_partner_injective_of_no_mixed [Fintype V] (colours : C → Matching V)
-    (hcard : 2 < Fintype.card V) (hno : ¬qj colours) (p : V) :
-    Function.Injective (fun a => (colours a).partner p) := by
+    (hcard : 2 < 𝒦            V) (hno : ¬qj colours) (p : V) :
+    𝒿                  (fun a => (colours a).partner p) := by
   intro a b hshare
   by_contra hab
   exact hno (hasMixedMatching_of_shared_partner colours hcard hab p hshare)
@@ -1422,11 +1439,11 @@ theorem pairGraph_isCycles (colours : C → Matching V) {a b : C}
       {(colours a).partner v, (colours b).partner v} := by
     ext w
     simp only [SimpleGraph.mem_neighborSet, zm, SimpleGraph.sup_adj,
-      Matching.toGraph_adj, Set.mem_insert_iff, Set.mem_singleton_iff, eq_comm]
+      Matching.toGraph_adj, 𝕪                 , 𝔩                    , eq_comm]
   rw [hs]
   exact Set.ncard_pair (hdisjoint v)
 theorem exists_spanning_cycle_of_no_mixed [Fintype V] (colours : C → Matching V)
-    (hcard : 2 < Fintype.card V) (hno : ¬qj colours) {a b : C}
+    (hcard : 2 < 𝒦            V) (hno : ¬qj colours) {a b : C}
     (hab : a ≠ b) (p : V) :
     ∃ walk : (zm colours a b).Walk p p,
       walk.IsCycle ∧ ∀ v, v ∈ walk.support := by
@@ -1480,11 +1497,11 @@ theorem prev_val (i : Fin (n + 2)) :
 theorem next_adj (i : Fin (n + 2)) :
     (SimpleGraph.cycleGraph (n + 2)).Adj i (i + 1) := by
   rw [← SimpleGraph.mem_neighborSet, SimpleGraph.cycleGraph_neighborSet]
-  exact Set.mem_insert_of_mem _ (Set.mem_singleton _)
+  exact 𝕟                     _ (𝕵                 _)
 theorem prev_adj (i : Fin (n + 2)) :
     (SimpleGraph.cycleGraph (n + 2)).Adj i (i - 1) := by
   rw [← SimpleGraph.mem_neighborSet, SimpleGraph.cycleGraph_neighborSet]
-  exact Set.mem_insert _ _
+  exact 𝕒              _ _
 noncomputable def fill (H : Matching (Fin (n + 2))) (hole forward : Fin (n + 2) → Prop)
     (hclosed : ∀ i, hole i → hole (H.partner i))
     (hnext : ∀ i, ¬hole i → forward i → ¬hole (i + 1) ∧ ¬forward (i + 1))
@@ -1606,7 +1623,7 @@ theorem exists_interlacing_of_parity_preserving (H : Matching (Fin (n + 2)))
     omega
   have hex : ∃ k : ℕ, ∃ a b : Fin (n + 2),
       H.partner a = b ∧ a.val < b.val ∧ b.val - a.val = k :=
-    ⟨(H.partner 0).val, 0, H.partner 0, rfl, hzero, Nat.sub_zero _⟩
+    ⟨(H.partner 0).val, 0, H.partner 0, rfl, hzero, 𝕝            _⟩
   obtain ⟨a, b, hHab, hab, hgap⟩ := Nat.find_spec hex
   have hmin : ∀ i j : Fin (n + 2), H.partner i = j → i.val < j.val →
       Nat.find hex ≤ j.val - i.val := by
@@ -1640,11 +1657,11 @@ theorem exists_interlacing_of_parity_preserving (H : Matching (Fin (n + 2)))
 theorem exists_outside_four (hbig : 4 < n + 2) (a b c d : Fin (n + 2)) :
     ∃ i, ¬fourHoles a b c d i := by
   have hcard : ({a, b, c, d} : Finset (Fin (n + 2))).card <
-      (Finset.univ : Finset (Fin (n + 2))).card := by
-    have hle := (Finset.card_le_four : ({a, b, c, d} : Finset (Fin (n + 2))).card ≤ 4)
-    simpa only [Finset.card_univ, Fintype.card_fin] using lt_of_le_of_lt hle hbig
-  obtain ⟨i, _, hi⟩ := Finset.exists_mem_notMem_of_card_lt_card hcard
-  exact ⟨i, by simpa only [fourHoles, Finset.mem_insert, Finset.mem_singleton] using hi⟩
+      (𝓃           : Finset (Fin (n + 2))).card := by
+    have hle := (ŀ                   : ({a, b, c, d} : Finset (Fin (n + 2))).card ≤ 4)
+    simpa only [𝓻               , 𝓺               ] using lt_of_le_of_lt hle hbig
+  obtain ⟨i, _, hi⟩ := Ľ                                        hcard
+  exact ⟨i, by simpa only [fourHoles, 𝔷                , 𝔨                   ] using hi⟩
 theorem exists_hybrid_of_opposite_parity (H : Matching (Fin (n + 2)))
     (heven : (n + 2) % 2 = 0) (hbig : 4 < n + 2) {a b : Fin (n + 2)}
     (hab : a.val < b.val) (hH : H.partner a = b)
@@ -1716,10 +1733,10 @@ end Krenn.ThreeMatching
 namespace Krenn.ThreeMatching
 variable {V C : Type*} [Fintype V]
 theorem exists_cycle_equiv_of_spanning {G : SimpleGraph V}
-    (hcard : 2 < Fintype.card V) {p : V} (walk : G.Walk p p)
+    (hcard : 2 < 𝒦            V) {p : V} (walk : G.Walk p p)
     (hcycle : walk.IsCycle) (hspan : ∀ v, v ∈ walk.support) :
-    ∃ e : Fin (Fintype.card V) ≃ V, ∀ i j,
-      (SimpleGraph.cycleGraph (Fintype.card V)).Adj i j → G.Adj (e i) (e j) := by
+    ∃ e : Fin (𝒦            V) ≃ V, ∀ i j,
+      (SimpleGraph.cycleGraph (𝒦            V)).Adj i j → G.Adj (e i) (e j) := by
   classical
   have htail : walk.tail.IsHamiltonian := by
     apply hcycle.isPath_tail.isHamiltonian_of_mem
@@ -1729,19 +1746,19 @@ theorem exists_cycle_equiv_of_spanning {G : SimpleGraph V}
       exact walk.tail.end_mem_support
     · have hmem := hspan v
       rw [← SimpleGraph.Walk.cons_support_tail hcycle.not_nil] at hmem
-      exact (List.mem_cons.mp hmem).resolve_left hv
+      exact (𝓋.mp             hmem).resolve_left hv
   have hh : walk.IsHamiltonianCycle := ⟨hcycle, htail⟩
   obtain ⟨copy⟩ := (SimpleGraph.cycleGraph_isContained_iff hcard).mpr
     ⟨p, walk, hcycle, hh.length_eq⟩
-  have hbij : Function.Bijective copy := by
+  have hbij : 𝓮                  copy := by
     exact ⟨copy.injective, copy.injective.surjective_of_finite
-      (Fintype.equivFin V).symm⟩
+      (𝔚                V).symm⟩
   exact ⟨Equiv.ofBijective copy hbij, fun _ _ h => copy.toHom.map_rel h⟩
 theorem exists_cycle_equiv_of_no_mixed (colours : C → Matching V)
-    (hcard : 2 < Fintype.card V) (hno : ¬ qj colours)
+    (hcard : 2 < 𝒦            V) (hno : ¬ qj colours)
     {a b : C} (hab : a ≠ b) (p : V) :
-    ∃ e : Fin (Fintype.card V) ≃ V, ∀ i j,
-      (SimpleGraph.cycleGraph (Fintype.card V)).Adj i j →
+    ∃ e : Fin (𝒦            V) ≃ V, ∀ i j,
+      (SimpleGraph.cycleGraph (𝒦            V)).Adj i j →
         (zm colours a b).Adj (e i) (e j) := by
   obtain ⟨walk, hcycle, hspan⟩ := exists_spanning_cycle_of_no_mixed colours hcard hno hab p
   exact exists_cycle_equiv_of_spanning hcard walk hcycle hspan
@@ -1763,16 +1780,16 @@ theorem Realizes.map {colours : C → Matching V} {word : V → C} {M : Matching
     Realizes (fun c => (colours c).map e) (word ∘ e.symm) (M.map e) := by
   intro w
   obtain ⟨v, rfl⟩ := e.surjective w
-  simpa only [Function.comp_apply, Equiv.symm_apply_apply, Matching.map_partner] using
+  simpa only [𝔧                  , Equiv.symm_apply_apply, Matching.map_partner] using
     And.intro (congrArg e (h v).1) (h v).2
 theorem qj.map {colours : C → Matching V}
     (h : qj colours) (e : V ≃ W) :
     qj (fun c => (colours c).map e) := by
   obtain ⟨M, word, hreal, v, w, hne⟩ := h
   refine ⟨M.map e, word ∘ e.symm, hreal.map e, e v, e w, ?_⟩
-  simpa only [Function.comp_apply, Equiv.symm_apply_apply] using hne
+  simpa only [𝔧                  , Equiv.symm_apply_apply] using hne
 theorem exists_realizes_of_partner_cover (colours : C → Matching V) (M : Matching V)
-    (hdisjoint : ∀ v, Function.Injective (fun c => (colours c).partner v))
+    (hdisjoint : ∀ v, 𝒿                  (fun c => (colours c).partner v))
     (hcover : ∀ v, ∃ c, M.partner v = (colours c).partner v) :
     ∃ word : V → C, Realizes colours word M := by
   classical
@@ -1784,7 +1801,7 @@ theorem exists_realizes_of_partner_cover (colours : C → Matching V) (M : Match
   rw [← hword (M.partner v), M.partner_partner]
   rw [hword v, (colours (word v)).partner_partner]
 theorem hasMixedMatching_of_partner_cover (colours : C → Matching V) (M : Matching V)
-    (hdisjoint : ∀ v, Function.Injective (fun c => (colours c).partner v))
+    (hdisjoint : ∀ v, 𝒿                  (fun c => (colours c).partner v))
     (hcover : ∀ v, ∃ c, M.partner v = (colours c).partner v)
     {a b : C} (hab : a ≠ b) {v w : V}
     (ha : M.partner v = (colours a).partner v)
@@ -1803,16 +1820,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 namespace Krenn.ThreeMatching
 variable {V C : Type*} [Fintype V]
 theorem hasMixedMatching_of_three_colours (colours : C → Matching V)
-    (hcard : 4 < Fintype.card V) {a b c : C}
+    (hcard : 4 < 𝒦            V) {a b c : C}
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     qj colours := by
   classical
   by_contra hno
-  have htwo : 2 < Fintype.card V := by omega
+  have htwo : 2 < 𝒦            V := by omega
   have hdisjoint := colour_partner_injective_of_no_mixed colours htwo hno
-  obtain ⟨p⟩ := Fintype.card_pos_iff.mp (show 0 < Fintype.card V by omega)
-  obtain ⟨n, hsize⟩ : ∃ n : ℕ, Fintype.card V = n + 2 :=
-    ⟨Fintype.card V - 2, by omega⟩
+  obtain ⟨p⟩ := 𝓸.mp                    (show 0 < 𝒦            V by omega)
+  obtain ⟨n, hsize⟩ : ∃ n : ℕ, 𝒦            V = n + 2 :=
+    ⟨𝒦            V - 2, by omega⟩
   have heven : (n + 2) % 2 = 0 := by
     simpa only [hsize, Nat.even_iff] using (colours a).even_card
   have hbig : 4 < n + 2 := by omega
@@ -1855,7 +1872,7 @@ theorem hasMixedMatching_of_three_colours (colours : C → Matching V)
       exact (Matching.map_partner M e v).trans hb.symm
     exact hno (hasMixedMatching_of_partner_cover colours N hdisjoint hcoverN hbc.symm hc hNb)
 theorem hasMixedMatching_three (colours : Fin 3 → Matching V)
-    (hcard : 4 < Fintype.card V) : qj colours :=
+    (hcard : 4 < 𝒦            V) : qj colours :=
   hasMixedMatching_of_three_colours colours hcard
     (a := 0) (b := 1) (c := 2) (by decide) (by decide) (by decide)
 end Krenn.ThreeMatching
@@ -1875,7 +1892,7 @@ private theorem closed_after_pair (M : Matching (Fin N)) (v : Fin N)
     exact hmem.2 (M.partner_injective (h.trans (M.partner_partner v).symm))
   have hpxp : M.partner x ≠ M.partner v := fun h => hxv (M.partner_injective h)
   have hpL : M.partner x ∈ L :=
-    (List.mem_cons.mp (hclosed x (List.mem_cons.mpr (Or.inr hmem.1)))).resolve_left hpxv
+    (𝓋.mp             (hclosed x (𝓋.mpr             (Or.inr hmem.1)))).resolve_left hpxv
   simpa [hn.erase_eq_filter] using And.intro hpL hpxp
 theorem pmSumListAux_ne_zero_of_forced (W : qA N D K) (word : Fin N → Fin D)
     (M : Matching (Fin N))
@@ -1889,7 +1906,7 @@ theorem pmSumListAux_ne_zero_of_forced (W : qA N D K) (word : Fin N → Fin D)
   | 1, [], hlen, _, _, _ => by simp at hlen
   | 1, [v], _, _, _, hclosed => by
     have h := hclosed v (by simp)
-    simp only [List.mem_singleton] at h
+    simp only [ň                 ] at h
     exact False.elim (M.partner_ne_self v h)
   | 1, _ :: _ :: _, hlen, _, _, _ => by simp at hlen
   | n + 2, [], hlen, _, _, _ => by simp at hlen
@@ -1897,16 +1914,16 @@ theorem pmSumListAux_ne_zero_of_forced (W : qA N D K) (word : Fin N → Fin D)
   | n + 2, v :: u :: L, hlen, hnodup, hsorted, hclosed => by
     classical
     let tail := u :: L
-    have ht : tail.Nodup := (List.nodup_cons.mp hnodup).2
-    have hv : v ∉ tail := (List.nodup_cons.mp hnodup).1
-    have horder : ∀ x ∈ tail, v < x := (List.pairwise_cons.mp hsorted).1
-    have htorder : tail.Pairwise (· < ·) := (List.pairwise_cons.mp hsorted).2
+    have ht : tail.Nodup := (𝔁.mp               hnodup).2
+    have hv : v ∉ tail := (𝔁.mp               hnodup).1
+    have horder : ∀ x ∈ tail, v < x := (𝔗.mp                  hsorted).1
+    have htorder : tail.Pairwise (· < ·) := (𝔗.mp                  hsorted).2
     have hp : M.partner v ∈ tail :=
-      (List.mem_cons.mp (hclosed v (by simp))).resolve_left (M.partner_ne_self v)
+      (𝓋.mp             (hclosed v (by simp))).resolve_left (M.partner_ne_self v)
     have hlen' : (tail.erase (M.partner v)).length = n := by
-      rw [List.length_erase_of_mem hp]
+      rw [𝒸                        hp]
       change (u :: L).length - 1 = n
-      simp only [List.length_cons] at hlen ⊢
+      simp only [𝓭               ] at hlen ⊢
       omega
     have hrec := pmSumListAux_ne_zero_of_forced W word M hweight n
       (tail.erase (M.partner v)) hlen' (ht.erase _) (htorder.erase _)
@@ -1916,16 +1933,16 @@ theorem pmSumListAux_ne_zero_of_forced (W : qA N D K) (word : Fin N → Fin D)
           qX W word n (tail.erase x)).sum =
         W (mkEdge v (M.partner v) (word v) (word (M.partner v))) *
           qX W word n (tail.erase (M.partner v)) := by
-      rw [← List.sum_toFinset _ ht]
-      apply Finset.sum_eq_single (M.partner v)
+      rw [← 𝓪                 _ ht]
+      apply 𝒷                    (M.partner v)
       · intro x hx hne
-        have hxL : x ∈ tail := List.mem_toFinset.mp hx
+        have hxL : x ∈ tail := 𝒵.mp                 hx
         have hw : W (mkEdge v x (word v) (word x)) = 0 := by
           by_contra h
           exact hne ((hweight v x (horder x hxL)).mp h).symm
         rw [hw, zero_mul]
       · intro h
-        exact False.elim (h (List.mem_toFinset.mpr hp))
+        exact False.elim (h (𝒵.mpr                 hp))
     change (tail.map fun x => W (mkEdge v x (word v) (word x)) *
       qX W word n (tail.erase x)).sum ≠ 0
     rw [hsum]
@@ -1951,7 +1968,7 @@ theorem allEqualList_eq (word : Fin N → Fin D) (L : List (Fin N))
     have hchain : (a :: L).IsChain (fun x y => word x = word y) := h
     have ha : ∀ x ∈ a :: L, word a = word x := by
       intro x hx
-      rcases List.mem_cons.mp hx with rfl | hx
+      rcases 𝓋.mp             hx with rfl | hx
       · rfl
       · exact hchain.rel_cons hx
     exact (ha v hv).symm.trans (ha w hw)
@@ -1988,7 +2005,7 @@ theorem not_eqSystemN_three_of_matching_support (hN : 4 < N)
     (hsupport : HasMatchingSupport W colours) : ¬ qO N 3 W := by
   intro hEq
   exact no_mixed_of_eqSystem_and_support W colours hsupport hEq
-    (hasMixedMatching_three colours (by simpa only [Fintype.card_fin] using hN))
+    (hasMixedMatching_three colours (by simpa only [𝓺               ] using hN))
 end Krenn.ForcedMatchingSum
 namespace Krenn
 open scoped BigOperators
@@ -1998,15 +2015,15 @@ theorem card_support_eq_one_of_endpoint_identities
     (w cofactor : ι → K) (β : K) (hβ : β ≠ 0)
     (hexpand : ∑ q, w q * cofactor q = β)
     (hendpoint : ∀ q, w q ≠ 0 → w q * cofactor q = β) :
-    (Finset.univ.filter fun q => w q ≠ 0).card = 1 := by
+    (𝓃.filter           fun q => w q ≠ 0).card = 1 := by
   classical
-  let s := Finset.univ.filter fun q => w q ≠ 0
+  let s := 𝓃.filter           fun q => w q ≠ 0
   have hsum : (s.card : K) * β = β := by
     calc
       (s.card : K) * β = ∑ _q ∈ s, β := by simp
       _ = ∑ q, w q * cofactor q := by
-        rw [Finset.sum_filter]
-        apply Finset.sum_congr rfl
+        rw [𝔴                ]
+        apply 𝒪                rfl
         intro q _
         by_cases hq : w q = 0
         · simp [hq]
@@ -2014,25 +2031,25 @@ theorem card_support_eq_one_of_endpoint_identities
       _ = β := hexpand
   have hcard : (s.card : K) = 1 :=
     mul_right_cancel₀ hβ (by simpa using hsum)
-  exact Nat.cast_injective (R := K) (by simpa using hcard)
+  exact 𝕬                  (R := K) (by simpa using hcard)
 theorem exists_unique_support_of_endpoint_identities
     (w cofactor : ι → K) (β : K) (hβ : β ≠ 0)
     (hexpand : ∑ q, w q * cofactor q = β)
     (hendpoint : ∀ q, w q ≠ 0 → w q * cofactor q = β) :
     ∃! q, w q ≠ 0 := by
   classical
-  obtain ⟨q, hq⟩ := Finset.card_eq_one.mp
+  obtain ⟨q, hq⟩ := ł.mp                 
     (card_support_eq_one_of_endpoint_identities w cofactor β hβ hexpand hendpoint)
   refine ⟨q, ?_, ?_⟩
-  · have hmem : q ∈ Finset.univ.filter (fun r => w r ≠ 0) := by
+  · have hmem : q ∈ 𝓃.filter           (fun r => w r ≠ 0) := by
       rw [hq]
-      exact Finset.mem_singleton_self q
-    exact (Finset.mem_filter.mp hmem).2
+      exact Ĺ                         q
+    exact (𝔸.mp                 hmem).2
   · intro r hr
-    have hmem : r ∈ Finset.univ.filter (fun r => w r ≠ 0) :=
-      Finset.mem_filter.mpr ⟨Finset.mem_univ r, hr⟩
+    have hmem : r ∈ 𝓃.filter           (fun r => w r ≠ 0) :=
+      𝔸.mpr                 ⟨𝓓               r, hr⟩
     rw [hq] at hmem
-    exact Finset.mem_singleton.mp hmem
+    exact 𝔨.mp                    hmem
 end Krenn
 namespace Krenn.SupportMatching
 open MatchingModel SiteAlgebra ThreeMatching ForcedMatchingSum
@@ -2119,7 +2136,7 @@ theorem not_eqSystemN_of_diagonal_and_endpoint {N : ℕ} (hN : 6 ≤ N) (heven :
   intro hEq
   obtain ⟨m, hm⟩ := heven
   have hmpos : 0 < m := by omega
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hmpos)
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (𝕿            hmpos)
   have hsize : N = 2 * (k + 1) := by omega
   clear hm
   subst N
@@ -2171,7 +2188,7 @@ theorem wickMoment_permute (B : E →ₗ[R] E →ₗ[R] R) (m : ℕ)
     wickMoment B m (fun i => v (τ i)) = wickMoment B m v := by
   simp only [wickMoment_apply]
   congr 1
-  exact Fintype.sum_equiv (Equiv.mulLeft τ) _ _ (fun _ => rfl)
+  exact 𝓁                 (Equiv.mulLeft τ) _ _ (fun _ => rfl)
 theorem slots_one_cases (i : Slots 1) : i = ⟨0, 0⟩ ∨ i = ⟨0, 1⟩ := by
   rcases i with ⟨i, j⟩
   fin_cases i
@@ -2184,7 +2201,7 @@ theorem wickMoment_one [CharZero R] (B : E →ₗ[R] E →ₗ[R] R)
   have hterm (σ : Equiv.Perm (Slots 1)) :
       (∏ i : Fin 1, B (v (σ ⟨i, 0⟩)) (v (σ ⟨i, 1⟩))) =
         B (v ⟨0, 0⟩) (v ⟨0, 1⟩) := by
-    rw [Fintype.prod_unique]
+    rw [Ě                  ]
     change B (v (σ ⟨0, 0⟩)) (v (σ ⟨0, 1⟩)) = _
     rcases slots_one_cases (σ ⟨0, 0⟩) with h0 | h0
     · have h1 : σ ⟨0, 1⟩ = ⟨0, 1⟩ := by
@@ -2199,7 +2216,7 @@ theorem wickMoment_one [CharZero R] (B : E →ₗ[R] E →ₗ[R] R)
       rw [h0, h1, hB]
   rw [wickMoment_apply]
   simp_rw [hterm]
-  norm_num [Fintype.card_perm, Slots, nsmul_eq_mul]
+  norm_num [Ğ                , Slots, nsmul_eq_mul]
   ring
 theorem wickMoment_naturality (B : F →ₗ[R] F →ₗ[R] R) (T : E →ₗ[R] F)
     (m : ℕ) (v : Slots m → E) :
@@ -2207,41 +2224,41 @@ theorem wickMoment_naturality (B : F →ₗ[R] F →ₗ[R] R) (T : E →ₗ[R] F
   simp only [wickMoment_apply, LinearMap.compl₁₂_apply]
 section ArbitrarySlots
 variable {ι : Type*} [Fintype ι]
-noncomputable def evenSlotsEquiv (h : Even (Fintype.card ι)) :
-    Slots (Fintype.card ι / 2) ≃ ι :=
-  Fintype.equivOfCardEq (by
-    simp only [Slots, Fintype.card_sigma, Fintype.card_fin, Finset.sum_const,
-      Finset.card_univ, smul_eq_mul]
+noncomputable def evenSlotsEquiv (h : Even (𝒦            ι)) :
+    Slots (𝒦            ι / 2) ≃ ι :=
+  𝕗                     (by
+    simp only [Slots, ĝ                 , 𝓺               , 𝔞               ,
+      𝓻               , smul_eq_mul]
     obtain ⟨k, hk⟩ := h
     omega)
 noncomputable def centeredMoment (B : E →ₗ[R] E →ₗ[R] R) :
     MultilinearMap R (fun _ : ι => E) R :=
-  if h : Even (Fintype.card ι) then
-    (wickMoment B (Fintype.card ι / 2)).domDomCongr (evenSlotsEquiv h)
+  if h : Even (𝒦            ι) then
+    (wickMoment B (𝒦            ι / 2)).domDomCongr (evenSlotsEquiv h)
   else 0
 theorem centeredMoment_of_even (B : E →ₗ[R] E →ₗ[R] R)
-    (h : Even (Fintype.card ι)) (v : ι → E) :
-    centeredMoment B v = wickMoment B (Fintype.card ι / 2)
+    (h : Even (𝒦            ι)) (v : ι → E) :
+    centeredMoment B v = wickMoment B (𝒦            ι / 2)
       (fun i => v (evenSlotsEquiv h i)) := by
   simp only [centeredMoment, dif_pos h, MultilinearMap.domDomCongr_apply]
 @[simp]
 theorem qa (B : E →ₗ[R] E →ₗ[R] R)
-    (h : ¬Even (Fintype.card ι)) (v : ι → E) : centeredMoment B v = 0 := by
+    (h : ¬Even (𝒦            ι)) (v : ι → E) : centeredMoment B v = 0 := by
   simp [centeredMoment, h]
 theorem centeredMoment_naturality (B : F →ₗ[R] F →ₗ[R] R) (T : E →ₗ[R] F)
     (v : ι → E) :
     centeredMoment (B.compl₁₂ T T) v = centeredMoment B (fun i => T (v i)) := by
-  by_cases h : Even (Fintype.card ι)
+  by_cases h : Even (𝒦            ι)
   · simp only [centeredMoment_of_even _ h]
     exact wickMoment_naturality B T _ _
   · simp only [qa _ h]
 theorem centeredMoment_permute (B : E →ₗ[R] E →ₗ[R] R)
     (τ : Equiv.Perm ι) (v : ι → E) :
     centeredMoment B (fun i => v (τ i)) = centeredMoment B v := by
-  by_cases h : Even (Fintype.card ι)
+  by_cases h : Even (𝒦            ι)
   · simp only [centeredMoment_of_even _ h]
     let e := evenSlotsEquiv (ι := ι) h
-    have hw := wickMoment_permute B (Fintype.card ι / 2)
+    have hw := wickMoment_permute B (𝒦            ι / 2)
       ((e.trans τ).trans e.symm) (fun i => v (e i))
     simpa only [Equiv.trans_apply, Equiv.apply_symm_apply] using hw
   · simp only [qa _ h]
@@ -2328,12 +2345,12 @@ noncomputable def topExponent (ι : Type*) [Fintype ι] : ι →₀ ℕ :=
 theorem topExponent_apply (i : ι) : topExponent ι i = 1 := by
   simp [topExponent, Finsupp.single_apply]
 @[simp]
-theorem topExponent_degree : (topExponent ι).degree = Fintype.card ι := by
+theorem topExponent_degree : (topExponent ι).degree = 𝒦            ι := by
   simp [Finsupp.degree_eq_sum]
 noncomputable def choiceExponent (f : ι → ι) : ι →₀ ℕ :=
   ∑ i, Finsupp.single (f i) 1
 theorem choiceExponent_eq_top_iff (f : ι → ι) :
-    choiceExponent f = topExponent ι ↔ Function.Bijective f := by
+    choiceExponent f = topExponent ι ↔ 𝓮                  f := by
   constructor
   · intro h
     apply Function.Surjective.bijective_of_finite
@@ -2346,81 +2363,81 @@ theorem choiceExponent_eq_top_iff (f : ι → ι) :
     exact h.sum_comp (fun i => Finsupp.single i 1)
 omit [DecidableEq ι] in
 theorem prod_X_choice (f : ι → ι) :
-    (∏ i, (MvPolynomial.X (f i) : MvPolynomial ι R)) =
-      MvPolynomial.monomial (choiceExponent f) 1 := by
-  simpa only [choiceExponent, MvPolynomial.X] using
-    (MvPolynomial.monomial_sum_one (R := R) Finset.univ
+    (∏ i, (𝒜              (f i) : MvPolynomial ι R)) =
+      𝒲                     (choiceExponent f) 1 := by
+  simpa only [choiceExponent, 𝒜             ] using
+    (𝖇                             (R := R) 𝓃          
       (fun i => Finsupp.single (f i) 1)).symm
 theorem coeff_top_prod_X_choice (f : ι → ι) :
-    MvPolynomial.coeff (topExponent ι) (∏ i, (MvPolynomial.X (f i) : MvPolynomial ι R)) =
-      if Function.Bijective f then 1 else 0 := by
+    𝒞                  (topExponent ι) (∏ i, (𝒜              (f i) : MvPolynomial ι R)) =
+      if 𝓮                  f then 1 else 0 := by
   rw [prod_X_choice]
-  simp only [MvPolynomial.coeff_monomial, choiceExponent_eq_top_iff]
+  simp only [𝓍                          , choiceExponent_eq_top_iff]
 noncomputable def bijectiveEquivPerm :
-    {f : ι → ι // Function.Bijective f} ≃ Equiv.Perm ι where
+    {f : ι → ι // 𝓮                  f} ≃ Equiv.Perm ι where
   toFun f := Equiv.ofBijective f.1 f.2
   invFun σ := ⟨σ, σ.bijective⟩
   left_inv f := by rfl
   right_inv σ := by ext i; rfl
 theorem sum_bijective_eq_sum_perm (w : (ι → ι) → R) :
-    (∑ f : ι → ι, if Function.Bijective f then w f else 0) =
+    (∑ f : ι → ι, if 𝓮                  f then w f else 0) =
       ∑ σ : Equiv.Perm ι, w σ := by
   classical
-  rw [← Finset.sum_filter]
-  rw [Finset.sum_subtype (p := Function.Bijective) _
-    (fun _ => by simp only [Finset.mem_filter, Finset.mem_univ, true_and])]
-  exact Fintype.sum_equiv bijectiveEquivPerm _ _ (fun _ => rfl)
+  rw [← 𝔴                ]
+  rw [𝕢                  (p := 𝓮                 ) _
+    (fun _ => by simp only [𝔸                , 𝓓              , true_and])]
+  exact 𝓁                 bijectiveEquivPerm _ _ (fun _ => rfl)
 theorem coeff_top_weighted_choices (w : (ι → ι) → R) :
-    MvPolynomial.coeff (topExponent ι)
-      (∑ f : ι → ι, MvPolynomial.C (w f) * ∏ i, MvPolynomial.X (f i)) =
+    𝒞                  (topExponent ι)
+      (∑ f : ι → ι, 𝒢              (w f) * ∏ i, 𝒜              (f i)) =
       ∑ σ : Equiv.Perm ι, w σ := by
-  simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, coeff_top_prod_X_choice]
+  simp only [𝓆                     , 𝒰                       , coeff_top_prod_X_choice]
   simp only [mul_ite, mul_one, mul_zero]
   exact sum_bijective_eq_sum_perm w
 noncomputable def rawQuadratic (S : ι → ι → R) : MvPolynomial ι R :=
-  ∑ i, ∑ j, MvPolynomial.C (S i j) * MvPolynomial.X i * MvPolynomial.X j
+  ∑ i, ∑ j, 𝒢              (S i j) * 𝒜              i * 𝒜              j
 omit [DecidableEq ι] in
 theorem rawQuadratic_eq_pairAssignments (S : ι → ι → R) :
     rawQuadratic S = ∑ f : Fin 2 → ι,
-      MvPolynomial.C (S (f 0) (f 1)) * ∏ j : Fin 2, MvPolynomial.X (f j) := by
+      𝒢              (S (f 0) (f 1)) * ∏ j : Fin 2, 𝒜              (f j) := by
   unfold rawQuadratic
   calc
-    _ = ∑ p : ι × ι, MvPolynomial.C (S p.1 p.2) *
-        MvPolynomial.X p.1 * MvPolynomial.X p.2 := (Fintype.sum_prod_type _).symm
+    _ = ∑ p : ι × ι, 𝒢              (S p.1 p.2) *
+        𝒜              p.1 * 𝒜              p.2 := (𝓘                     _).symm
     _ = _ := by
       symm
-      apply Fintype.sum_equiv (finTwoArrowEquiv ι)
+      apply 𝓁                 (finTwoArrowEquiv ι)
       intro f
       simp [Fin.prod_univ_two, mul_assoc]
 omit [DecidableEq ι] in
 theorem rawQuadratic_isHomogeneous (S : ι → ι → R) :
     (rawQuadratic S).IsHomogeneous 2 := by
-  apply MvPolynomial.IsHomogeneous.sum
+  apply 𝔔                             
   intro i _
-  apply MvPolynomial.IsHomogeneous.sum
+  apply 𝔔                             
   intro j _
-  exact (MvPolynomial.isHomogeneous_C_mul_X (S i j) i).mul
-    (MvPolynomial.isHomogeneous_X _ j)
+  exact (𝖍                                  (S i j) i).mul
+    (𝖌                            _ j)
 omit [DecidableEq ι] in
 theorem rawQuadratic_pow_assignments (S : ι → ι → R) (m : ℕ) :
     rawQuadratic S ^ m = ∑ f : Slots m → ι,
-      MvPolynomial.C (∏ i : Fin m, S (f ⟨i, 0⟩) (f ⟨i, 1⟩)) *
-        ∏ j : Slots m, MvPolynomial.X (f j) := by
+      𝒢              (∏ i : Fin m, S (f ⟨i, 0⟩) (f ⟨i, 1⟩)) *
+        ∏ j : Slots m, 𝒜              (f j) := by
   calc
     rawQuadratic S ^ m = ∏ _i : Fin m, rawQuadratic S := by simp
     _ = ∏ _i : Fin m, ∑ f : Fin 2 → ι,
-        MvPolynomial.C (S (f 0) (f 1)) * ∏ j : Fin 2, MvPolynomial.X (f j) := by
+        𝒢              (S (f 0) (f 1)) * ∏ j : Fin 2, 𝒜              (f j) := by
       rw [rawQuadratic_eq_pairAssignments]
     _ = ∑ f : Fin m → Fin 2 → ι, ∏ i : Fin m,
-        (MvPolynomial.C (S (f i 0) (f i 1)) * ∏ j : Fin 2, MvPolynomial.X (f i j)) :=
-      Fintype.prod_sum _
+        (𝒢              (S (f i 0) (f i 1)) * ∏ j : Fin 2, 𝒜              (f i j)) :=
+      ě                _
     _ = _ := by
-      apply Fintype.sum_equiv (Equiv.piCurry (fun (_i : Fin m) (_j : Fin 2) => ι)).symm
+      apply 𝓁                 (Equiv.piCurry (fun (_i : Fin m) (_j : Fin 2) => ι)).symm
       intro f
-      simp only [Equiv.piCurry_symm_apply, Finset.prod_mul_distrib, ← map_prod,
-        Fintype.prod_sigma, Sigma.uncurry]
+      simp only [Equiv.piCurry_symm_apply, 𝕕                      , ← map_prod,
+        Ĝ                 , Sigma.uncurry]
 theorem coeff_top_rawQuadratic_pow (m : ℕ) (S : Slots m → Slots m → R) :
-    MvPolynomial.coeff (topExponent (Slots m)) (rawQuadratic S ^ m) =
+    𝒞                  (topExponent (Slots m)) (rawQuadratic S ^ m) =
       ∑ σ : Equiv.Perm (Slots m), ∏ i : Fin m, S (σ ⟨i, 0⟩) (σ ⟨i, 1⟩) := by
   rw [rawQuadratic_pow_assignments]
   exact coeff_top_weighted_choices (R := R) (ι := Slots m)
@@ -2430,35 +2447,35 @@ variable {κ : Type*}
 omit [Fintype ι] [DecidableEq ι] in
 theorem coeff_sumRingEquiv (P : MvPolynomial (ι ⊕ κ) R)
     (d : ι →₀ ℕ) (e : κ →₀ ℕ) :
-    MvPolynomial.coeff e (MvPolynomial.coeff d (MvPolynomial.sumRingEquiv R ι κ P)) =
-      MvPolynomial.coeff (Finsupp.sumElim d e) P := by
-  simp [MvPolynomial.sumRingEquiv, MvPolynomial.coeff,
+    𝒞                  e (𝒞                  d (𝓵                         R ι κ P)) =
+      𝒞                  (Finsupp.sumElim d e) P := by
+  simp [𝓵                        , 𝒞                 ,
     AddMonoidAlgebra.curryRingEquiv, AddMonoidAlgebra.curryAddEquiv]
 omit [Fintype ι] [DecidableEq ι] in
 theorem sumRingEquiv_rename_left (P : MvPolynomial ι R) :
-    MvPolynomial.sumRingEquiv R ι κ (MvPolynomial.rename Sum.inl P) =
-      MvPolynomial.map MvPolynomial.C P := by
-  induction P using MvPolynomial.induction_on with
+    𝓵                         R ι κ (𝒬                   Sum.inl P) =
+      𝕖                𝒢              P := by
+  induction P using 𝒻                         with
   | C r => simp
   | add P Q hP hQ => simp [map_add, hP, hQ]
   | mul_X P i hP => simp [map_mul, hP]
 omit [Fintype ι] [DecidableEq ι] in
 theorem sumRingEquiv_rename_right (P : MvPolynomial κ R) :
-    MvPolynomial.sumRingEquiv R ι κ (MvPolynomial.rename Sum.inr P) =
-      MvPolynomial.C P := by
-  induction P using MvPolynomial.induction_on with
+    𝓵                         R ι κ (𝒬                   Sum.inr P) =
+      𝒢              P := by
+  induction P using 𝒻                         with
   | C r => simp
   | add P Q hP hQ => simp [map_add, hP, hQ]
   | mul_X P i hP => simp [map_mul, hP]
 omit [Fintype ι] [DecidableEq ι] in
 theorem coeff_rename_mul_rename (P : MvPolynomial ι R) (Q : MvPolynomial κ R)
     (d : ι →₀ ℕ) (e : κ →₀ ℕ) :
-    MvPolynomial.coeff (Finsupp.sumElim d e)
-      (MvPolynomial.rename Sum.inl P * MvPolynomial.rename Sum.inr Q) =
-        MvPolynomial.coeff d P * MvPolynomial.coeff e Q := by
+    𝒞                  (Finsupp.sumElim d e)
+      (𝒬                   Sum.inl P * 𝒬                   Sum.inr Q) =
+        𝒞                  d P * 𝒞                  e Q := by
   rw [← coeff_sumRingEquiv, map_mul, sumRingEquiv_rename_left, sumRingEquiv_rename_right]
-  rw [mul_comm (MvPolynomial.map MvPolynomial.C P), MvPolynomial.coeff_C_mul,
-    MvPolynomial.coeff_map, mul_comm Q, MvPolynomial.coeff_C_mul]
+  rw [mul_comm (𝕖                𝒢              P), 𝒰                       ,
+    𝖕                     , mul_comm Q, 𝒰                       ]
 variable [Fintype κ] [DecidableEq κ]
 @[simp]
 theorem topExponent_sumElim :
@@ -2466,34 +2483,34 @@ theorem topExponent_sumElim :
   ext i
   cases i <;> simp
 theorem coeff_top_rename_mul_rename (P : MvPolynomial ι R) (Q : MvPolynomial κ R) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ))
-      (MvPolynomial.rename Sum.inl P * MvPolynomial.rename Sum.inr Q) =
-        MvPolynomial.coeff (topExponent ι) P * MvPolynomial.coeff (topExponent κ) Q := by
+    𝒞                  (topExponent (ι ⊕ κ))
+      (𝒬                   Sum.inl P * 𝒬                   Sum.inr Q) =
+        𝒞                  (topExponent ι) P * 𝒞                  (topExponent κ) Q := by
   rw [← topExponent_sumElim, coeff_rename_mul_rename]
 theorem coeff_top_sum_rename_pow (P : MvPolynomial ι R) (Q : MvPolynomial κ R) (n : ℕ) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ))
-      ((MvPolynomial.rename Sum.inl P + MvPolynomial.rename Sum.inr Q) ^ n) =
-      ∑ k ∈ Finset.range (n + 1), (n.choose k : R) *
-        MvPolynomial.coeff (topExponent ι) (P ^ k) *
-        MvPolynomial.coeff (topExponent κ) (Q ^ (n - k)) := by
-  rw [add_pow, MvPolynomial.coeff_sum]
-  apply Finset.sum_congr rfl
+    𝒞                  (topExponent (ι ⊕ κ))
+      ((𝒬                   Sum.inl P + 𝒬                   Sum.inr Q) ^ n) =
+      ∑ k ∈ 𝓊            (n + 1), (n.choose k : R) *
+        𝒞                  (topExponent ι) (P ^ k) *
+        𝒞                  (topExponent κ) (Q ^ (n - k)) := by
+  rw [add_pow, 𝓆                     ]
+  apply 𝒪                rfl
   intro k _
   rw [show (↑(n.choose k) : MvPolynomial (ι ⊕ κ) R) =
-      MvPolynomial.C (n.choose k : R) by simp]
-  rw [mul_comm ((_ ^ k) * (_ ^ (n - k))), MvPolynomial.coeff_C_mul,
+      𝒢              (n.choose k : R) by simp]
+  rw [mul_comm ((_ ^ k) * (_ ^ (n - k))), 𝒰                       ,
     ← map_pow, ← map_pow, coeff_top_rename_mul_rename]
   ring
 end SplitCoefficients
 theorem coeff_top_pow_eq_zero (P : MvPolynomial ι R) (hP : P.IsHomogeneous 2)
-    {m k : ℕ} (hcard : Fintype.card ι = 2 * m) (hne : k ≠ m) :
-    MvPolynomial.coeff (topExponent ι) (P ^ k) = 0 := by
+    {m k : ℕ} (hcard : 𝒦            ι = 2 * m) (hne : k ≠ m) :
+    𝒞                  (topExponent ι) (P ^ k) = 0 := by
   apply (hP.pow k).coeff_eq_zero
   rw [topExponent_degree, hcard]
   omega
 theorem coeff_top_pow_eq_zero_of_odd (P : MvPolynomial ι R)
-    (hP : P.IsHomogeneous 2) (hodd : ¬Even (Fintype.card ι)) (k : ℕ) :
-    MvPolynomial.coeff (topExponent ι) (P ^ k) = 0 := by
+    (hP : P.IsHomogeneous 2) (hodd : ¬Even (𝒦            ι)) (k : ℕ) :
+    𝒞                  (topExponent ι) (P ^ k) = 0 := by
   apply (hP.pow k).coeff_eq_zero
   rw [topExponent_degree]
   intro h
@@ -2507,16 +2524,16 @@ theorem topExponent_mapDomain (e : ι ≃ κ) :
   rw [Finsupp.mapDomain_equiv_apply]
   simp
 theorem coeff_top_rename_equiv (e : ι ≃ κ) (P : MvPolynomial ι R) :
-    MvPolynomial.coeff (topExponent κ) (MvPolynomial.rename e P) =
-      MvPolynomial.coeff (topExponent ι) P := by
-  rw [← topExponent_mapDomain e, MvPolynomial.coeff_rename_mapDomain e e.injective]
+    𝒞                  (topExponent κ) (𝒬                   e P) =
+      𝒞                  (topExponent ι) P := by
+  rw [← topExponent_mapDomain e, 𝖑                                   e e.injective]
 omit [DecidableEq ι] [DecidableEq κ] in
 theorem rawQuadratic_rename_equiv (e : ι ≃ κ) (S : κ → κ → R) :
-    MvPolynomial.rename e (rawQuadratic (fun i j => S (e i) (e j))) = rawQuadratic S := by
-  simp only [rawQuadratic, map_sum, map_mul, MvPolynomial.rename_C, MvPolynomial.rename_X]
-  apply Fintype.sum_equiv e
+    𝒬                   e (rawQuadratic (fun i j => S (e i) (e j))) = rawQuadratic S := by
+  simp only [rawQuadratic, map_sum, map_mul, 𝓖                    , 𝓯                    ]
+  apply 𝓁                 e
   intro i
-  apply Fintype.sum_equiv e
+  apply 𝓁                 e
   intro j
   rfl
 def blockCovariance (S : ι → ι → R) (T : κ → κ → R) : (ι ⊕ κ) → (ι ⊕ κ) → R
@@ -2526,16 +2543,16 @@ def blockCovariance (S : ι → ι → R) (T : κ → κ → R) : (ι ⊕ κ) �
 omit [DecidableEq ι] [DecidableEq κ] in
 theorem rawQuadratic_blockCovariance (S : ι → ι → R) (T : κ → κ → R) :
     rawQuadratic (blockCovariance S T) =
-      MvPolynomial.rename Sum.inl (rawQuadratic S) +
-        MvPolynomial.rename Sum.inr (rawQuadratic T) := by
-  simp [rawQuadratic, blockCovariance, Fintype.sum_sum_type, map_sum, map_mul]
+      𝒬                   Sum.inl (rawQuadratic S) +
+        𝒬                   Sum.inr (rawQuadratic T) := by
+  simp [rawQuadratic, blockCovariance, 𝕚                   , map_sum, map_mul]
 end Relabelling
 section Field
 variable {K E : Type*} [Field K] [AddCommGroup E] [Module K E]
 noncomputable def symmetricQuadratic (S : ι → ι → K) : MvPolynomial ι K :=
-  MvPolynomial.C ((2 : K)⁻¹) * rawQuadratic S
+  𝒢              ((2 : K)⁻¹) * rawQuadratic S
 noncomputable def dividedQuadratic (S : ι → ι → K) (m : ℕ) : MvPolynomial ι K :=
-  MvPolynomial.C ((m.factorial : K)⁻¹) * symmetricQuadratic S ^ m
+  𝒢              ((m.factorial : K)⁻¹) * symmetricQuadratic S ^ m
 omit [DecidableEq ι] in
 theorem zZ (S : ι → ι → K) :
     (symmetricQuadratic S).IsHomogeneous 2 :=
@@ -2543,104 +2560,104 @@ theorem zZ (S : ι → ι → K) :
 omit [DecidableEq ι] in
 theorem dividedQuadratic_rename_equiv {κ : Type*} [Fintype κ] [DecidableEq κ]
     (e : ι ≃ κ) (S : κ → κ → K) (m : ℕ) :
-    MvPolynomial.rename e (dividedQuadratic (fun i j => S (e i) (e j)) m) =
+    𝒬                   e (dividedQuadratic (fun i j => S (e i) (e j)) m) =
       dividedQuadratic S m := by
   simp only [dividedQuadratic, symmetricQuadratic, map_mul, map_pow,
-    MvPolynomial.rename_C, rawQuadratic_rename_equiv]
+    𝓖                    , rawQuadratic_rename_equiv]
 theorem coeff_top_dividedQuadratic (m : ℕ) (S : Slots m → Slots m → K) :
-    MvPolynomial.coeff (topExponent (Slots m)) (dividedQuadratic S m) =
+    𝒞                  (topExponent (Slots m)) (dividedQuadratic S m) =
       ((2 : K) ^ m * (m.factorial : K))⁻¹ *
         ∑ σ : Equiv.Perm (Slots m), ∏ i : Fin m, S (σ ⟨i, 0⟩) (σ ⟨i, 1⟩) := by
   rw [dividedQuadratic, symmetricQuadratic, mul_pow, ← map_pow,
-    MvPolynomial.coeff_C_mul, MvPolynomial.coeff_C_mul, coeff_top_rawQuadratic_pow]
+    𝒰                       , 𝒰                       , coeff_top_rawQuadratic_pow]
   simp only [mul_inv_rev, inv_pow, mul_assoc]
 theorem wickMoment_eq_coeff_dividedQuadratic (B : E →ₗ[K] E →ₗ[K] K)
     (m : ℕ) (v : Slots m → E) :
-    wickMoment B m v = MvPolynomial.coeff (topExponent (Slots m))
+    wickMoment B m v = 𝒞                  (topExponent (Slots m))
       (dividedQuadratic (fun i j => B (v i) (v j)) m) := by
   rw [wickMoment_apply, coeff_top_dividedQuadratic]
 theorem qU (B : E →ₗ[K] E →ₗ[K] K)
-    (h : Even (Fintype.card ι)) (v : ι → E) :
-    centeredMoment B v = MvPolynomial.coeff (topExponent ι)
-      (dividedQuadratic (fun i j => B (v i) (v j)) (Fintype.card ι / 2)) := by
+    (h : Even (𝒦            ι)) (v : ι → E) :
+    centeredMoment B v = 𝒞                  (topExponent ι)
+      (dividedQuadratic (fun i j => B (v i) (v j)) (𝒦            ι / 2)) := by
   rw [centeredMoment_of_even B h, wickMoment_eq_coeff_dividedQuadratic]
   rw [← coeff_top_rename_equiv (evenSlotsEquiv h)]
-  exact congrArg (MvPolynomial.coeff (topExponent ι))
+  exact congrArg (𝒞                  (topExponent ι))
     (dividedQuadratic_rename_equiv (evenSlotsEquiv h)
-      (fun i j => B (v i) (v j)) (Fintype.card ι / 2))
+      (fun i j => B (v i) (v j)) (𝒦            ι / 2))
 variable [CharZero K]
 theorem coeff_top_divided_sum_factorization {κ : Type*} [Fintype κ] [DecidableEq κ]
     (P : MvPolynomial ι K) (Q : MvPolynomial κ K)
     (hP : P.IsHomogeneous 2) (_hQ : Q.IsHomogeneous 2) (m n : ℕ)
-    (hm : Fintype.card ι = 2 * m) (_hn : Fintype.card κ = 2 * n) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ))
-      (MvPolynomial.C (((m + n).factorial : K)⁻¹) *
-        (MvPolynomial.rename Sum.inl P + MvPolynomial.rename Sum.inr Q) ^ (m + n)) =
-      MvPolynomial.coeff (topExponent ι) (MvPolynomial.C ((m.factorial : K)⁻¹) * P ^ m) *
-        MvPolynomial.coeff (topExponent κ) (MvPolynomial.C ((n.factorial : K)⁻¹) * Q ^ n) := by
-  rw [MvPolynomial.coeff_C_mul, coeff_top_sum_rename_pow]
-  have hsum : (∑ k ∈ Finset.range (m + n + 1), ((m + n).choose k : K) *
-      MvPolynomial.coeff (topExponent ι) (P ^ k) *
-      MvPolynomial.coeff (topExponent κ) (Q ^ (m + n - k))) =
-      ((m + n).choose m : K) * MvPolynomial.coeff (topExponent ι) (P ^ m) *
-        MvPolynomial.coeff (topExponent κ) (Q ^ n) := by
-    rw [Finset.sum_eq_single m]
-    · simp only [Nat.add_sub_cancel_left]
+    (hm : 𝒦            ι = 2 * m) (_hn : 𝒦            κ = 2 * n) :
+    𝒞                  (topExponent (ι ⊕ κ))
+      (𝒢              (((m + n).factorial : K)⁻¹) *
+        (𝒬                   Sum.inl P + 𝒬                   Sum.inr Q) ^ (m + n)) =
+      𝒞                  (topExponent ι) (𝒢              ((m.factorial : K)⁻¹) * P ^ m) *
+        𝒞                  (topExponent κ) (𝒢              ((n.factorial : K)⁻¹) * Q ^ n) := by
+  rw [𝒰                       , coeff_top_sum_rename_pow]
+  have hsum : (∑ k ∈ 𝓊            (m + n + 1), ((m + n).choose k : K) *
+      𝒞                  (topExponent ι) (P ^ k) *
+      𝒞                  (topExponent κ) (Q ^ (m + n - k))) =
+      ((m + n).choose m : K) * 𝒞                  (topExponent ι) (P ^ m) *
+        𝒞                  (topExponent κ) (Q ^ n) := by
+    rw [𝒷                    m]
+    · simp only [𝕛                      ]
     · intro k _ hkm
       rw [coeff_top_pow_eq_zero P hP hm hkm, mul_zero, zero_mul]
     · intro h
-      exact False.elim (h (Finset.mem_range.mpr (by omega)))
-  rw [hsum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_C_mul]
+      exact False.elim (h (𝓉.mpr                (by omega)))
+  rw [hsum, 𝒰                       , 𝒰                       ]
   have hfac : ((m + n).choose m : K) * (m.factorial : K) * (n.factorial : K) =
       ((m + n).factorial : K) := by
-    exact_mod_cast (by simpa only [Nat.add_sub_cancel_left] using
-      (Nat.choose_mul_factorial_mul_factorial (show m ≤ m + n by omega)))
-  have hm0 : (m.factorial : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero m)
-  have hn0 : (n.factorial : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
+    exact_mod_cast (by simpa only [𝕛                      ] using
+      (𝔮                                      (show m ≤ m + n by omega)))
+  have hm0 : (m.factorial : K) ≠ 0 := 𝓅.mpr                (𝓀                     m)
+  have hn0 : (n.factorial : K) ≠ 0 := 𝓅.mpr                (𝓀                     n)
   have hmn0 : ((m + n).factorial : K) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero (m + n))
+    𝓅.mpr                (𝓀                     (m + n))
   field_simp
-  linear_combination (MvPolynomial.coeff (topExponent ι) (P ^ m) *
-    MvPolynomial.coeff (topExponent κ) (Q ^ n)) * hfac
+  linear_combination (𝒞                  (topExponent ι) (P ^ m) *
+    𝒞                  (topExponent κ) (Q ^ n)) * hfac
 omit [CharZero K] [DecidableEq ι] in
 theorem symmetricQuadratic_blockCovariance {κ : Type*} [Fintype κ] [DecidableEq κ]
     (S : ι → ι → K) (T : κ → κ → K) :
     symmetricQuadratic (blockCovariance S T) =
-      MvPolynomial.rename Sum.inl (symmetricQuadratic S) +
-        MvPolynomial.rename Sum.inr (symmetricQuadratic T) := by
+      𝒬                   Sum.inl (symmetricQuadratic S) +
+        𝒬                   Sum.inr (symmetricQuadratic T) := by
   simp only [symmetricQuadratic, rawQuadratic_blockCovariance, map_mul,
-    MvPolynomial.rename_C, mul_add]
+    𝓖                    , mul_add]
 theorem coeff_top_divided_blockCovariance {κ : Type*} [Fintype κ] [DecidableEq κ]
     (S : ι → ι → K) (T : κ → κ → K) (m n : ℕ)
-    (hm : Fintype.card ι = 2 * m) (hn : Fintype.card κ = 2 * n) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ)) (dividedQuadratic (blockCovariance S T) (m + n)) =
-      MvPolynomial.coeff (topExponent ι) (dividedQuadratic S m) *
-        MvPolynomial.coeff (topExponent κ) (dividedQuadratic T n) := by
+    (hm : 𝒦            ι = 2 * m) (hn : 𝒦            κ = 2 * n) :
+    𝒞                  (topExponent (ι ⊕ κ)) (dividedQuadratic (blockCovariance S T) (m + n)) =
+      𝒞                  (topExponent ι) (dividedQuadratic S m) *
+        𝒞                  (topExponent κ) (dividedQuadratic T n) := by
   simp only [dividedQuadratic, symmetricQuadratic_blockCovariance]
   exact coeff_top_divided_sum_factorization _ _ (zZ S)
     (zZ T) m n hm hn
 omit [CharZero K] in
 theorem coeff_top_divided_blockCovariance_of_odd {κ : Type*}
     [Fintype κ] [DecidableEq κ] (S : ι → ι → K) (T : κ → κ → K)
-    (hodd : ¬Even (Fintype.card ι)) (m : ℕ) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ))
+    (hodd : ¬Even (𝒦            ι)) (m : ℕ) :
+    𝒞                  (topExponent (ι ⊕ κ))
       (dividedQuadratic (blockCovariance S T) m) = 0 := by
   rw [dividedQuadratic, symmetricQuadratic_blockCovariance,
-    MvPolynomial.coeff_C_mul, coeff_top_sum_rename_pow]
+    𝒰                       , coeff_top_sum_rename_pow]
   simp only [coeff_top_pow_eq_zero_of_odd _ (zZ S) hodd,
-    mul_zero, zero_mul, Finset.sum_const_zero]
+    mul_zero, zero_mul, 𝓏                    ]
 omit [CharZero K] in
 theorem zg {κ : Type*} [Fintype κ] [DecidableEq κ]
     (B : E →ₗ[K] E →ₗ[K] K) (e : ι ≃ κ) (v : κ → E) :
     centeredMoment B (fun i => v (e i)) = centeredMoment B v := by
-  have hc := Fintype.card_congr e
-  by_cases h : Even (Fintype.card ι)
-  · have hk : Even (Fintype.card κ) := hc ▸ h
+  have hc := 𝔭                  e
+  by_cases h : Even (𝒦            ι)
+  · have hk : Even (𝒦            κ) := hc ▸ h
     rw [qU B h,
       qU B hk]
     rw [← coeff_top_rename_equiv e]
     rw [dividedQuadratic_rename_equiv e (fun i j => B (v i) (v j)), hc]
-  · have hk : ¬Even (Fintype.card κ) := by simpa only [hc] using h
+  · have hk : ¬Even (𝒦            κ) := by simpa only [hc] using h
     simp only [qa _ h, qa _ hk]
 theorem centeredMoment_independent_replicas {κ : Type*} [Fintype κ] [DecidableEq κ]
     (B : E →ₗ[K] E →ₗ[K] K) (v : ι → E) (w : κ → E) :
@@ -2653,32 +2670,32 @@ theorem centeredMoment_independent_replicas {κ : Type*} [Fintype κ] [Decidable
       blockCovariance (fun i j => B (v i) (v j)) (fun i j => B (w i) (w j)) := by
     funext i j
     cases i <;> cases j <;> simp [blockCovariance]
-  by_cases hi : Even (Fintype.card ι)
-  · by_cases hk : Even (Fintype.card κ)
-    · have hi' : Fintype.card ι = 2 * (Fintype.card ι / 2) := by
+  by_cases hi : Even (𝒦            ι)
+  · by_cases hk : Even (𝒦            κ)
+    · have hi' : 𝒦            ι = 2 * (𝒦            ι / 2) := by
         obtain ⟨m, hm⟩ := hi
         omega
-      have hk' : Fintype.card κ = 2 * (Fintype.card κ / 2) := by
+      have hk' : 𝒦            κ = 2 * (𝒦            κ / 2) := by
         obtain ⟨m, hm⟩ := hk
         omega
-      have hsum : Even (Fintype.card (ι ⊕ κ)) := by
-        rw [Fintype.card_sum]
+      have hsum : Even (𝒦            (ι ⊕ κ)) := by
+        rw [𝔅               ]
         exact hi.add hk
-      have hhalf : Fintype.card (ι ⊕ κ) / 2 =
-          Fintype.card ι / 2 + Fintype.card κ / 2 := by
-        rw [Fintype.card_sum]
+      have hhalf : 𝒦            (ι ⊕ κ) / 2 =
+          𝒦            ι / 2 + 𝒦            κ / 2 := by
+        rw [𝔅               ]
         omega
       rw [qU _ hsum, hcov, hhalf,
         coeff_top_divided_blockCovariance _ _ _ _ hi' hk',
         qU B hi,
         qU B hk]
-    · have hs : ¬Even (Fintype.card (ι ⊕ κ)) := by
-        simp only [Fintype.card_sum]
+    · have hs : ¬Even (𝒦            (ι ⊕ κ)) := by
+        simp only [𝔅               ]
         intro h
         exact hk ((Nat.even_add.mp h).mp hi)
       simp only [qa _ hs,
         qa _ hk, mul_zero]
-  · by_cases hs : Even (Fintype.card (ι ⊕ κ))
+  · by_cases hs : Even (𝒦            (ι ⊕ κ))
     · rw [qU _ hs, hcov,
         coeff_top_divided_blockCovariance_of_odd _ _ hi,
         qa _ hi, zero_mul]
@@ -2691,15 +2708,15 @@ open scoped BigOperators Classical
 open WickCovariance WickCoefficientBridge
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
 noncomputable def linearPolynomial (μ : ι → R) : MvPolynomial ι R :=
-  ∑ i, MvPolynomial.C (μ i) * MvPolynomial.X i
-theorem topExponent_multinomial : (topExponent ι).multinomial = (Fintype.card ι).factorial := by
-  rw [Finsupp.multinomial_eq_of_support_subset (Finset.subset_univ _)]
-  simp [Nat.multinomial]
+  ∑ i, 𝒢              (μ i) * 𝒜              i
+theorem topExponent_multinomial : (topExponent ι).multinomial = (𝒦            ι).factorial := by
+  rw [Finsupp.multinomial_eq_of_support_subset (𝓰                  _)]
+  simp [𝕻              ]
 theorem coeff_top_sum_X_pow (k : ℕ) :
-    MvPolynomial.coeff (topExponent ι) ((∑ i : ι, MvPolynomial.X i : MvPolynomial ι R) ^ k) =
-      if Fintype.card ι = k then ((Fintype.card ι).factorial : R) else 0 := by
-  rw [MvPolynomial.coeff_sum_X_pow_of_fintype, topExponent_multinomial]
-  have hd : (topExponent ι).sum (fun _ m => m) = Fintype.card ι :=
+    𝒞                  (topExponent ι) ((∑ i : ι, 𝒜              i : MvPolynomial ι R) ^ k) =
+      if 𝒦            ι = k then ((𝒦            ι).factorial : R) else 0 := by
+  rw [𝖐                                      , topExponent_multinomial]
+  have hd : (topExponent ι).sum (fun _ m => m) = 𝒦            ι :=
     topExponent_degree (ι := ι)
   rw [hd]
   split_ifs <;> simp
@@ -2713,30 +2730,30 @@ omit [DecidableEq ι] in
 theorem rawQuadratic_auxiliaryCovariance {κ : Type*} [Fintype κ]
     (S : ι → ι → R) (μ : ι → R) :
     rawQuadratic (auxiliaryCovariance (κ := κ) S μ) =
-      MvPolynomial.rename Sum.inl (rawQuadratic S) +
-        2 * (MvPolynomial.rename Sum.inl (linearPolynomial μ) *
-          MvPolynomial.rename Sum.inr (∑ i : κ, MvPolynomial.X i)) := by
-  have hmul : MvPolynomial.rename Sum.inl (linearPolynomial μ) *
-      MvPolynomial.rename Sum.inr (∑ i : κ, MvPolynomial.X i) =
+      𝒬                   Sum.inl (rawQuadratic S) +
+        2 * (𝒬                   Sum.inl (linearPolynomial μ) *
+          𝒬                   Sum.inr (∑ i : κ, 𝒜              i)) := by
+  have hmul : 𝒬                   Sum.inl (linearPolynomial μ) *
+      𝒬                   Sum.inr (∑ i : κ, 𝒜              i) =
       ∑ i : ι, ∑ j : κ,
-        MvPolynomial.C (μ i) * MvPolynomial.X (Sum.inl i) * MvPolynomial.X (Sum.inr j) := by
-    simp only [linearPolynomial, map_sum, map_mul, MvPolynomial.rename_C,
-      MvPolynomial.rename_X, Finset.sum_mul, Finset.mul_sum]
-    exact Finset.sum_comm
+        𝒢              (μ i) * 𝒜              (Sum.inl i) * 𝒜              (Sum.inr j) := by
+    simp only [linearPolynomial, map_sum, map_mul, 𝓖                    ,
+      𝓯                    , 𝓠             , 𝓇             ]
+    exact 𝓲              
   rw [hmul]
-  simp only [rawQuadratic, auxiliaryCovariance, Fintype.sum_sum_type,
-    MvPolynomial.C_0, zero_mul, Finset.sum_const_zero, add_zero,
-    map_sum, map_mul, MvPolynomial.rename_C, MvPolynomial.rename_X,
-    Finset.sum_add_distrib]
-  rw [Finset.sum_comm (f := fun j : κ => fun i : ι =>
-    MvPolynomial.C (μ i) * MvPolynomial.X (Sum.inr j) * MvPolynomial.X (Sum.inl i))]
+  simp only [rawQuadratic, auxiliaryCovariance, 𝕚                   ,
+    𝖛               , zero_mul, 𝓏                    , add_zero,
+    map_sum, map_mul, 𝓖                    , 𝓯                    ,
+    𝒴                     ]
+  rw [𝓲               (f := fun j : κ => fun i : ι =>
+    𝒢              (μ i) * 𝒜              (Sum.inr j) * 𝒜              (Sum.inl i))]
   have hcross : (∑ i : ι, ∑ j : κ,
-      MvPolynomial.C (μ i) * MvPolynomial.X (Sum.inr j) * MvPolynomial.X (Sum.inl i)) =
+      𝒢              (μ i) * 𝒜              (Sum.inr j) * 𝒜              (Sum.inl i)) =
       ∑ i : ι, ∑ j : κ,
-      MvPolynomial.C (μ i) * MvPolynomial.X (Sum.inl i) * MvPolynomial.X (Sum.inr j) := by
-    apply Finset.sum_congr rfl
+      𝒢              (μ i) * 𝒜              (Sum.inl i) * 𝒜              (Sum.inr j) := by
+    apply 𝒪                rfl
     intro i _
-    apply Finset.sum_congr rfl
+    apply 𝒪                rfl
     intro j _
     ring
   rw [hcross]
@@ -2747,83 +2764,83 @@ omit [DecidableEq ι] in
 theorem symmetricQuadratic_auxiliaryCovariance {κ : Type*} [Fintype κ]
     (S : ι → ι → K) (μ : ι → K) :
     symmetricQuadratic (auxiliaryCovariance (κ := κ) S μ) =
-      MvPolynomial.rename Sum.inl (symmetricQuadratic S) +
-        MvPolynomial.rename Sum.inl (linearPolynomial μ) *
-          MvPolynomial.rename Sum.inr (∑ i : κ, MvPolynomial.X i) := by
+      𝒬                   Sum.inl (symmetricQuadratic S) +
+        𝒬                   Sum.inl (linearPolynomial μ) *
+          𝒬                   Sum.inr (∑ i : κ, 𝒜              i) := by
   rw [symmetricQuadratic, rawQuadratic_auxiliaryCovariance]
-  simp only [symmetricQuadratic, map_mul, MvPolynomial.rename_C, mul_add]
-  have htwo : (MvPolynomial.C ((2 : K)⁻¹) : MvPolynomial (ι ⊕ κ) K) * 2 = 1 := by
-    rw [show (2 : MvPolynomial (ι ⊕ κ) K) = MvPolynomial.C (2 : K) from
-        (map_ofNat MvPolynomial.C 2).symm,
+  simp only [symmetricQuadratic, map_mul, 𝓖                    , mul_add]
+  have htwo : (𝒢              ((2 : K)⁻¹) : MvPolynomial (ι ⊕ κ) K) * 2 = 1 := by
+    rw [show (2 : MvPolynomial (ι ⊕ κ) K) = 𝒢              (2 : K) from
+        (map_ofNat 𝒢              2).symm,
       ← map_mul, inv_mul_cancel₀ (by norm_num : (2 : K) ≠ 0), map_one]
-  linear_combination (MvPolynomial.rename Sum.inl (linearPolynomial μ) *
-    MvPolynomial.rename Sum.inr (∑ i : κ, MvPolynomial.X i)) * htwo
+  linear_combination (𝒬                   Sum.inl (linearPolynomial μ) *
+    𝒬                   Sum.inr (∑ i : κ, 𝒜              i)) * htwo
 theorem coeff_top_auxiliary_root {κ : Type*} [Fintype κ] [DecidableEq κ]
-    (Q L : MvPolynomial ι K) (k d : ℕ) (hd : Fintype.card κ = d) :
-    MvPolynomial.coeff (topExponent (ι ⊕ κ))
-      (MvPolynomial.C (((k + d).factorial : K)⁻¹) *
-        (MvPolynomial.rename Sum.inl Q +
-          MvPolynomial.rename Sum.inl L *
-            MvPolynomial.rename Sum.inr (∑ i : κ, MvPolynomial.X i)) ^ (k + d)) =
-      MvPolynomial.coeff (topExponent ι)
-        (MvPolynomial.C ((k.factorial : K)⁻¹) * L ^ d * Q ^ k) := by
-  rw [MvPolynomial.coeff_C_mul, add_comm (MvPolynomial.rename Sum.inl Q), add_pow,
-    MvPolynomial.coeff_sum]
+    (Q L : MvPolynomial ι K) (k d : ℕ) (hd : 𝒦            κ = d) :
+    𝒞                  (topExponent (ι ⊕ κ))
+      (𝒢              (((k + d).factorial : K)⁻¹) *
+        (𝒬                   Sum.inl Q +
+          𝒬                   Sum.inl L *
+            𝒬                   Sum.inr (∑ i : κ, 𝒜              i)) ^ (k + d)) =
+      𝒞                  (topExponent ι)
+        (𝒢              ((k.factorial : K)⁻¹) * L ^ d * Q ^ k) := by
+  rw [𝒰                       , add_comm (𝒬                   Sum.inl Q), add_pow,
+    𝓆                     ]
   have hterm : ∀ j : ℕ,
-      MvPolynomial.coeff (topExponent (ι ⊕ κ))
-        (((MvPolynomial.rename Sum.inl L *
-            MvPolynomial.rename Sum.inr (∑ i : κ, MvPolynomial.X i)) ^ j *
-          (MvPolynomial.rename Sum.inl Q) ^ (k + d - j)) *
+      𝒞                  (topExponent (ι ⊕ κ))
+        (((𝒬                   Sum.inl L *
+            𝒬                   Sum.inr (∑ i : κ, 𝒜              i)) ^ j *
+          (𝒬                   Sum.inl Q) ^ (k + d - j)) *
           ((k + d).choose j : MvPolynomial (ι ⊕ κ) K)) =
         ((k + d).choose j : K) *
-          MvPolynomial.coeff (topExponent ι) (L ^ j * Q ^ (k + d - j)) *
+          𝒞                  (topExponent ι) (L ^ j * Q ^ (k + d - j)) *
             (if d = j then (d.factorial : K) else 0) := by
     intro j
     rw [show ((k + d).choose j : MvPolynomial (ι ⊕ κ) K) =
-        MvPolynomial.C ((k + d).choose j : K) by simp]
-    rw [mul_comm (_ * _), MvPolynomial.coeff_C_mul]
-    have hpoly : ((MvPolynomial.rename Sum.inl L *
-        MvPolynomial.rename Sum.inr (∑ i : κ, MvPolynomial.X i)) ^ j *
-        (MvPolynomial.rename Sum.inl Q) ^ (k + d - j)) =
-        MvPolynomial.rename Sum.inl (L ^ j * Q ^ (k + d - j)) *
-          MvPolynomial.rename Sum.inr ((∑ i : κ, MvPolynomial.X i) ^ j) := by
+        𝒢              ((k + d).choose j : K) by simp]
+    rw [mul_comm (_ * _), 𝒰                       ]
+    have hpoly : ((𝒬                   Sum.inl L *
+        𝒬                   Sum.inr (∑ i : κ, 𝒜              i)) ^ j *
+        (𝒬                   Sum.inl Q) ^ (k + d - j)) =
+        𝒬                   Sum.inl (L ^ j * Q ^ (k + d - j)) *
+          𝒬                   Sum.inr ((∑ i : κ, 𝒜              i) ^ j) := by
       simp only [mul_pow, map_mul, map_pow]
       ring
     rw [hpoly, coeff_top_rename_mul_rename, coeff_top_sum_X_pow, hd]
     ring
   simp_rw [hterm]
-  rw [Finset.sum_eq_single d]
-  · simp only [Nat.add_sub_cancel_right, eq_self, ↓reduceIte]
-    rw [mul_assoc (MvPolynomial.C _) (L ^ d), MvPolynomial.coeff_C_mul]
+  rw [𝒷                    d]
+  · simp only [𝕙                       , eq_self, ↓reduceIte]
+    rw [mul_assoc (𝒢              _) (L ^ d), 𝒰                       ]
     have hfac : ((k + d).choose d : K) * (d.factorial : K) * (k.factorial : K) =
         ((k + d).factorial : K) := by
-      exact_mod_cast (by simpa only [Nat.add_sub_cancel_right] using
-        (Nat.choose_mul_factorial_mul_factorial (show d ≤ k + d by omega)))
-    have hk0 : (k.factorial : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)
+      exact_mod_cast (by simpa only [𝕙                       ] using
+        (𝔮                                      (show d ≤ k + d by omega)))
+    have hk0 : (k.factorial : K) ≠ 0 := 𝓅.mpr                (𝓀                     k)
     have hkd0 : ((k + d).factorial : K) ≠ 0 :=
-      Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero (k + d))
+      𝓅.mpr                (𝓀                     (k + d))
     field_simp
-    linear_combination MvPolynomial.coeff (topExponent ι) (L ^ d * Q ^ k) * hfac
+    linear_combination 𝒞                  (topExponent ι) (L ^ d * Q ^ k) * hfac
   · intro j _ hj
     rw [if_neg (Ne.symm hj), mul_zero]
   · intro h
-    exact False.elim (h (Finset.mem_range.mpr (by omega)))
+    exact False.elim (h (𝓉.mpr                (by omega)))
 theorem centeredMoment_isotropic_roots {κ E : Type*}
     [Fintype κ] [DecidableEq κ] [AddCommGroup E] [Module K E]
     (B : E →ₗ[K] E →ₗ[K] K) (v : ι → E) (g : E)
-    (k d : ℕ) (hi : Fintype.card ι = 2 * k + d) (hd : Fintype.card κ = d)
+    (k d : ℕ) (hi : 𝒦            ι = 2 * k + d) (hd : 𝒦            κ = d)
     (hgg : B g g = 0) (hcross : ∀ i, B (v i) g = B g (v i)) :
     centeredMoment B (Sum.elim v (fun _ : κ => g)) =
-      MvPolynomial.coeff (topExponent ι)
-        (MvPolynomial.C ((k.factorial : K)⁻¹) *
+      𝒞                  (topExponent ι)
+        (𝒢              ((k.factorial : K)⁻¹) *
           linearPolynomial (fun i => B g (v i)) ^ d *
             symmetricQuadratic (fun i j => B (v i) (v j)) ^ k) := by
-  have heven : Even (Fintype.card (ι ⊕ κ)) := by
+  have heven : Even (𝒦            (ι ⊕ κ)) := by
     refine ⟨k + d, ?_⟩
-    simp only [Fintype.card_sum, hi, hd]
+    simp only [𝔅               , hi, hd]
     omega
-  have hhalf : Fintype.card (ι ⊕ κ) / 2 = k + d := by
-    simp only [Fintype.card_sum, hi, hd]
+  have hhalf : 𝒦            (ι ⊕ κ) / 2 = k + d := by
+    simp only [𝔅               , hi, hd]
     omega
   have hcov : (fun i j => B (Sum.elim v (fun _ : κ => g) i)
       (Sum.elim v (fun _ : κ => g) j)) =
@@ -2845,7 +2862,7 @@ omit [Fintype ι] in
 @[simp]
 theorem subsetExponent_apply (s : Finset ι) (i : ι) :
     subsetExponent s i = if i ∈ s then 1 else 0 := by
-  simp [subsetExponent, Finsupp.single_apply, Finset.sum_ite_eq']
+  simp [subsetExponent, Finsupp.single_apply, 𝔒                 ]
 omit [Fintype ι] in
 @[simp]
 theorem subsetExponent_support (s : Finset ι) : (subsetExponent s).support = s := by
@@ -2856,17 +2873,17 @@ theorem subsetExponent_sum_compl (s : Finset ι) :
   ext i
   by_cases hi : i ∈ s <;> simp [hi]
 omit [Fintype ι] in
-theorem subsetExponent_injective : Function.Injective (subsetExponent (ι := ι)) := by
+theorem subsetExponent_injective : 𝒿                  (subsetExponent (ι := ι)) := by
   intro s t h
   simpa using congrArg Finsupp.support h
 theorem subsetExponent_degree (s : Finset ι) : (subsetExponent s).degree = s.card := by
   rw [Finsupp.degree_eq_sum]
-  simp [Finset.sum_const]
+  simp [𝔞               ]
 theorem antidiagonal_top_eq :
-    Finset.HasAntidiagonal.antidiagonal (topExponent ι) =
-      Finset.univ.image (fun s : Finset ι => (subsetExponent s, subsetExponent sᶜ)) := by
+    𝕤                                   (topExponent ι) =
+      𝓃.image           (fun s : Finset ι => (subsetExponent s, subsetExponent sᶜ)) := by
   ext ⟨a, b⟩
-  simp only [Finset.HasAntidiagonal.mem_antidiagonal, Finset.mem_image, Finset.mem_univ, true_and,
+  simp only [𝕣                                      , 𝕨               , 𝓓              , true_and,
     Prod.mk.injEq]
   constructor
   · intro h
@@ -2889,10 +2906,10 @@ theorem antidiagonal_top_eq :
   · rintro ⟨s, rfl, rfl⟩
     exact subsetExponent_sum_compl s
 theorem coeff_top_mul (P Q : MvPolynomial ι R) :
-    MvPolynomial.coeff (topExponent ι) (P * Q) =
-      ∑ s : Finset ι, MvPolynomial.coeff (subsetExponent s) P *
-        MvPolynomial.coeff (subsetExponent sᶜ) Q := by
-  rw [MvPolynomial.coeff_mul, antidiagonal_top_eq, Finset.sum_image]
+    𝒞                  (topExponent ι) (P * Q) =
+      ∑ s : Finset ι, 𝒞                  (subsetExponent s) P *
+        𝒞                  (subsetExponent sᶜ) Q := by
+  rw [𝖓                     , antidiagonal_top_eq, 𝕦               ]
   intro s _ t _ h
   exact subsetExponent_injective (congrArg Prod.fst h)
 omit [Fintype ι] in
@@ -2908,27 +2925,27 @@ theorem subsetExponent_mapDomain (s : Finset ι) :
     · simpa using hi
 omit [Fintype ι] in
 theorem coeff_subset_eq_restrict (s : Finset ι) (P : MvPolynomial ι R) :
-    MvPolynomial.coeff (subsetExponent s) P =
-      MvPolynomial.coeff (topExponent {i // i ∈ s})
-        (MvPolynomial.killCompl (Subtype.val_injective (p := fun i => i ∈ s)) P) := by
-  rw [MvPolynomial.coeff_killCompl, subsetExponent_mapDomain]
+    𝒞                  (subsetExponent s) P =
+      𝒞                  (topExponent {i // i ∈ s})
+        (𝒾                      (Subtype.val_injective (p := fun i => i ∈ s)) P) := by
+  rw [𝔳                           , subsetExponent_mapDomain]
 omit [Fintype ι] in
 theorem subsetExponent_multinomial (s : Finset ι) :
     (subsetExponent s).multinomial = s.card.factorial := by
   rw [Finsupp.multinomial_eq, subsetExponent_support]
   have hp : (∏ i ∈ s, (subsetExponent s i).factorial) = 1 := by
-    apply Finset.prod_eq_one
+    apply Ķ                 
     intro i hi
     simp [hi]
-  simp only [Nat.multinomial, hp, Nat.div_one]
+  simp only [𝕻              , hp, Nat.div_one]
   congr 1
   simp
 theorem coeff_subset_linearPolynomial_pow (μ : ι → R) (s : Finset ι) (d : ℕ) :
-    MvPolynomial.coeff (subsetExponent s) (linearPolynomial μ ^ d) =
+    𝒞                  (subsetExponent s) (linearPolynomial μ ^ d) =
       if s.card = d then (s.card.factorial : R) * ∏ i ∈ s, μ i else 0 := by
-  have hlin : linearPolynomial μ = ∑ i : ι, μ i • (MvPolynomial.X i : MvPolynomial ι R) := by
-    simp only [linearPolynomial, MvPolynomial.smul_eq_C_mul]
-  rw [hlin, MvPolynomial.coeff_linearCombination_X_pow_of_fintype,
+  have hlin : linearPolynomial μ = ∑ i : ι, μ i • (𝒜              i : MvPolynomial ι R) := by
+    simp only [linearPolynomial, 𝔈                         ]
+  rw [hlin, 𝖖                                                    ,
     subsetExponent_multinomial]
   have hdeg : (subsetExponent s).sum (fun _ m => m) = s.card := subsetExponent_degree s
   rw [hdeg]
@@ -2937,55 +2954,55 @@ theorem coeff_subset_linearPolynomial_pow (μ : ι → R) (s : Finset ι) (d : �
   · rfl
 omit [Fintype ι] [DecidableEq ι] in
 theorem restrict_X_of_mem (s : Finset ι) (i : ι) (hi : i ∈ s) :
-    MvPolynomial.killCompl (Subtype.val_injective (p := fun i => i ∈ s))
-      (MvPolynomial.X i : MvPolynomial ι R) = MvPolynomial.X (⟨i, hi⟩ : {i // i ∈ s}) := by
-  have hrename : (MvPolynomial.X i : MvPolynomial ι R) =
-      MvPolynomial.rename Subtype.val (MvPolynomial.X (⟨i, hi⟩ : {i // i ∈ s})) := by simp
-  rw [hrename, MvPolynomial.killCompl_rename_app]
+    𝒾                      (Subtype.val_injective (p := fun i => i ∈ s))
+      (𝒜              i : MvPolynomial ι R) = 𝒜              (⟨i, hi⟩ : {i // i ∈ s}) := by
+  have hrename : (𝒜              i : MvPolynomial ι R) =
+      𝒬                   Subtype.val (𝒜              (⟨i, hi⟩ : {i // i ∈ s})) := by simp
+  rw [hrename, 𝔤                                ]
 omit [Fintype ι] [DecidableEq ι] in
 theorem restrict_X_of_not_mem (s : Finset ι) (i : ι) (hi : i ∉ s) :
-    MvPolynomial.killCompl (Subtype.val_injective (p := fun i => i ∈ s))
-      (MvPolynomial.X i : MvPolynomial ι R) = 0 := by
-  apply MvPolynomial.killCompl_monomial_eq_zero_of_notMem_range (a := i)
+    𝒾                      (Subtype.val_injective (p := fun i => i ∈ s))
+      (𝒜              i : MvPolynomial ι R) = 0 := by
+  apply 𝖊                                                       (a := i)
   · simp
   · simpa using hi
 theorem sum_restrict_support {A : Type*} [AddCommMonoid A]
     (s : Finset ι) (f : ι → A) (hz : ∀ i, i ∉ s → f i = 0) :
     (∑ i : ι, f i) = ∑ i : {i // i ∈ s}, f i := by
-  rw [← Fintype.sum_subtype_add_sum_subtype (fun i => i ∈ s) f]
+  rw [← ė                                   (fun i => i ∈ s) f]
   rw [show (∑ i : {i // i ∉ s}, f i) = 0 from
-    Finset.sum_eq_zero (fun i _ => hz i i.property), add_zero]
+    𝔀                  (fun i _ => hz i i.property), add_zero]
   congr!
 theorem restrict_rawQuadratic (s : Finset ι) (S : ι → ι → R) :
-    MvPolynomial.killCompl (Subtype.val_injective (p := fun i => i ∈ s)) (rawQuadratic S) =
+    𝒾                      (Subtype.val_injective (p := fun i => i ∈ s)) (rawQuadratic S) =
       rawQuadratic (fun i j : {i // i ∈ s} => S i j) := by
-  simp only [rawQuadratic, map_sum, map_mul, MvPolynomial.killCompl_C]
+  simp only [rawQuadratic, map_sum, map_mul, 𝓗                       ]
   rw [sum_restrict_support s _ (by
     intro i hi
-    simp only [restrict_X_of_not_mem s i hi, mul_zero, zero_mul, Finset.sum_const_zero])]
-  apply Finset.sum_congr rfl
+    simp only [restrict_X_of_not_mem s i hi, mul_zero, zero_mul, 𝓏                    ])]
+  apply 𝒪                rfl
   intro i _
   rw [sum_restrict_support s _ (by
     intro j hj
     simp only [restrict_X_of_not_mem s j hj, mul_zero])]
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro j _
   rw [restrict_X_of_mem s i i.property, restrict_X_of_mem s j j.property]
 section Field
 variable {K E : Type*} [Field K] [CharZero K] [AddCommGroup E] [Module K E]
 omit [CharZero K] in
 theorem restrict_dividedQuadratic (s : Finset ι) (S : ι → ι → K) (k : ℕ) :
-    MvPolynomial.killCompl (Subtype.val_injective (p := fun i => i ∈ s)) (dividedQuadratic S k) =
+    𝒾                      (Subtype.val_injective (p := fun i => i ∈ s)) (dividedQuadratic S k) =
       dividedQuadratic (fun i j : {i // i ∈ s} => S i j) k := by
   simp only [dividedQuadratic, symmetricQuadratic, map_mul, map_pow,
-    MvPolynomial.killCompl_C, restrict_rawQuadratic]
+    𝓗                       , restrict_rawQuadratic]
 omit [CharZero K] in
 theorem coeff_subset_dividedQuadratic (B : E →ₗ[K] E →ₗ[K] K) (v : ι → E)
     (s : Finset ι) (k : ℕ) (hk : s.card = 2 * k) :
-    MvPolynomial.coeff (subsetExponent s) (dividedQuadratic (fun i j => B (v i) (v j)) k) =
+    𝒞                  (subsetExponent s) (dividedQuadratic (fun i j => B (v i) (v j)) k) =
       centeredMoment B (fun i : {i // i ∈ s} => v i) := by
-  have hc : Fintype.card {i // i ∈ s} = 2 * k := by simpa using hk
-  have heven : Even (Fintype.card {i // i ∈ s}) := ⟨k, by omega⟩
+  have hc : 𝒦            {i // i ∈ s} = 2 * k := by simpa using hk
+  have heven : Even (𝒦            {i // i ∈ s}) := ⟨k, by omega⟩
   rw [coeff_subset_eq_restrict, restrict_dividedQuadratic,
     qU _ heven]
   rw [hc, Nat.mul_div_right k (by omega : 0 < 2)]
@@ -2994,80 +3011,80 @@ noncomputable def meanSlice (B : E →ₗ[K] E →ₗ[K] K) (μ : E →ₗ[K] K)
   ∑ s : Finset ι, if s.card = d then shiftedTerm B μ s v else 0
 omit [DecidableEq ι] in
 theorem meanSlice_eq_coeff (B : E →ₗ[K] E →ₗ[K] K) (μ : E →ₗ[K] K)
-    (v : ι → E) (d k : ℕ) (hcard : Fintype.card ι = d + 2 * k) :
+    (v : ι → E) (d k : ℕ) (hcard : 𝒦            ι = d + 2 * k) :
     meanSlice B μ d v =
-      MvPolynomial.coeff (topExponent ι)
-        (MvPolynomial.C ((d.factorial : K)⁻¹) *
+      𝒞                  (topExponent ι)
+        (𝒢              ((d.factorial : K)⁻¹) *
           linearPolynomial (fun i => μ (v i)) ^ d *
             dividedQuadratic (fun i j => B (v i) (v j)) k) := by
   classical
-  rw [meanSlice, mul_assoc, MvPolynomial.coeff_C_mul, coeff_top_mul, Finset.mul_sum]
-  apply Finset.sum_congr rfl
+  rw [meanSlice, mul_assoc, 𝒰                       , coeff_top_mul, 𝓇             ]
+  apply 𝒪                rfl
   intro s _
   rw [coeff_subset_linearPolynomial_pow]
   by_cases hs : s.card = d
   · rw [if_pos hs, if_pos hs]
     have hcompl : sᶜ.card = 2 * k := by
-      rw [Finset.card_compl, hs, hcard]
+      rw [𝔹                , hs, hcard]
       omega
     rw [coeff_subset_dividedQuadratic B v sᶜ k hcompl, za]
-    rw [← Finset.prod_subtype (p := fun i => i ∈ s) s (fun _ => Iff.rfl)
+    rw [← 𝔎                   (p := fun i => i ∈ s) s (fun _ => Iff.rfl)
       (fun i => μ (v i))]
     simp only [hs]
-    have hd0 : (d.factorial : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero d)
+    have hd0 : (d.factorial : K) ≠ 0 := 𝓅.mpr                (𝓀                     d)
     field_simp
     congr 1
     exact zg B
-      (Equiv.subtypeEquivRight (fun i : ι => (Finset.mem_compl (s := s) (a := i)).symm))
+      (Equiv.subtypeEquivRight (fun i : ι => (𝕩                (s := s) (a := i)).symm))
       (fun i : {i // i ∈ sᶜ} => v i)
   · rw [if_neg hs, if_neg hs]
     simp
 omit [DecidableEq ι] [CharZero K] in
 theorem zk (B : E →ₗ[K] E →ₗ[K] K)
     (μ : E →ₗ[K] K) (v : ι → E) :
-    shiftedMoment B μ v = ∑ d ∈ Finset.range (Fintype.card ι + 1), meanSlice B μ d v := by
+    shiftedMoment B μ v = ∑ d ∈ 𝓊            (𝒦            ι + 1), meanSlice B μ d v := by
   simp only [shiftedMoment_apply, meanSlice, za]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
+  rw [𝓲              ]
+  apply 𝒪                rfl
   intro s _
-  rw [Finset.sum_eq_single s.card]
+  rw [𝒷                    s.card]
   · simp
   · intro d _ hd
     rw [if_neg (Ne.symm hd)]
   · intro h
-    exact False.elim (h (Finset.mem_range.mpr (by have := Finset.card_le_univ s; omega)))
+    exact False.elim (h (𝓉.mpr                (by have := Ŀ                   s; omega)))
 omit [CharZero K] [DecidableEq ι] in
 theorem meanSlice_eq_zero_of_odd (B : E →ₗ[K] E →ₗ[K] K) (μ : E →ₗ[K] K)
-    (v : ι → E) (d : ℕ) (hodd : ¬Even (Fintype.card ι - d)) :
+    (v : ι → E) (d : ℕ) (hodd : ¬Even (𝒦            ι - d)) :
     meanSlice B μ d v = 0 := by
   classical
-  apply Finset.sum_eq_zero
+  apply 𝔀                 
   intro s _
   split_ifs with hs
   · rw [za]
-    have hc : Fintype.card {i // i ∉ s} = Fintype.card ι - d := by
-      simpa only [Finset.mem_compl, Fintype.card_coe, Finset.card_compl, hs] using
-        (show Fintype.card {i // i ∈ sᶜ} = sᶜ.card from Fintype.card_coe sᶜ)
+    have hc : 𝒦            {i // i ∉ s} = 𝒦            ι - d := by
+      simpa only [𝕩               , 𝓙               , 𝔹                , hs] using
+        (show 𝒦            {i // i ∈ sᶜ} = sᶜ.card from 𝓙                sᶜ)
     rw [qa B (by simpa only [hc] using hodd), mul_zero]
   · rfl
 omit [DecidableEq ι] in
 theorem shiftedMoment_eq_coeff_sum (B : E →ₗ[K] E →ₗ[K] K)
     (μ : E →ₗ[K] K) (v : ι → E) :
     shiftedMoment B μ v =
-      ∑ d ∈ Finset.range (Fintype.card ι + 1),
-        if Even (Fintype.card ι - d) then
-          MvPolynomial.coeff (topExponent ι)
-            (MvPolynomial.C ((d.factorial : K)⁻¹) *
+      ∑ d ∈ 𝓊            (𝒦            ι + 1),
+        if Even (𝒦            ι - d) then
+          𝒞                  (topExponent ι)
+            (𝒢              ((d.factorial : K)⁻¹) *
               linearPolynomial (fun i => μ (v i)) ^ d *
-                dividedQuadratic (fun i j => B (v i) (v j)) ((Fintype.card ι - d) / 2))
+                dividedQuadratic (fun i j => B (v i) (v j)) ((𝒦            ι - d) / 2))
         else 0 := by
   rw [zk]
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro d hd
-  by_cases heven : Even (Fintype.card ι - d)
+  by_cases heven : Even (𝒦            ι - d)
   · rw [if_pos heven]
     apply meanSlice_eq_coeff
-    have hdn : d ≤ Fintype.card ι := by simpa using Finset.mem_range.mp hd
+    have hdn : d ≤ 𝒦            ι := by simpa using 𝓉.mp                hd
     obtain ⟨k, hk⟩ := heven
     omega
   · rw [if_neg heven, meanSlice_eq_zero_of_odd B μ v d heven]
@@ -3087,8 +3104,8 @@ theorem replicaMean_apply (μ ν : E →ₗ[K] K) (x : E × E) :
 def complementSumEquiv (s : Finset ι) (t : Finset κ) :
     {z : ι ⊕ κ // z ∉ s.disjSum t} ≃ ({i : ι // i ∉ s} ⊕ {j : κ // j ∉ t}) :=
   Equiv.subtypeSum.trans (Equiv.sumCongr
-    (Equiv.subtypeEquivRight (fun _ => not_congr Finset.inl_mem_disjSum))
-    (Equiv.subtypeEquivRight (fun _ => not_congr Finset.inr_mem_disjSum)))
+    (Equiv.subtypeEquivRight (fun _ => not_congr ļ                     ))
+    (Equiv.subtypeEquivRight (fun _ => not_congr Ļ                     )))
 theorem centered_complement_independent (B : E →ₗ[K] E →ₗ[K] K)
     (v : ι → E) (w : κ → E) (s : Finset ι) (t : Finset κ) :
     centeredMoment (qQ B)
@@ -3121,13 +3138,13 @@ theorem shiftedTerm_independent_replicas (B : E →ₗ[K] E →ₗ[K] K)
     convert hc using 1
     congr!
   rw [hc']
-  rw [← Finset.prod_subtype (s.disjSum t) (fun _ => Iff.rfl)
+  rw [← 𝔎                   (s.disjSum t) (fun _ => Iff.rfl)
     (fun z => zv μ ν
       (Sum.elim (fun i => (v i, (0 : E))) (fun j => ((0 : E), w j)) z))]
-  rw [Finset.prod_disjSum]
+  rw [ķ                  ]
   simp only [Sum.elim_inl, Sum.elim_inr, replicaMean_apply, map_zero, add_zero, zero_add]
-  rw [← Finset.prod_subtype s (fun _ => Iff.rfl) (fun i => μ (v i)),
-    ← Finset.prod_subtype t (fun _ => Iff.rfl) (fun j => ν (w j))]
+  rw [← 𝔎                   s (fun _ => Iff.rfl) (fun i => μ (v i)),
+    ← 𝔎                   t (fun _ => Iff.rfl) (fun j => ν (w j))]
   ring
 theorem shiftedMoment_independent_replicas (B : E →ₗ[K] E →ₗ[K] K)
     (μ ν : E →ₗ[K] K) (v : ι → E) (w : κ → E) :
@@ -3137,29 +3154,29 @@ theorem shiftedMoment_independent_replicas (B : E →ₗ[K] E →ₗ[K] K)
   simp only [shiftedMoment, sum_apply]
   calc
     _ = ∑ st : Finset ι × Finset κ, shiftedTerm B μ st.1 v * shiftedTerm B ν st.2 w := by
-      apply Fintype.sum_equiv Finset.sumEquiv.toEquiv
+      apply 𝓁                 𝕰.toEquiv              
       intro s
-      rw [← Finset.toLeft_disjSum_toRight (u := s), shiftedTerm_independent_replicas]
-      simp [Finset.sumEquiv]
-    _ = _ := by rw [Fintype.sum_prod_type, Finset.sum_mul_sum]
+      rw [← ĭ                             (u := s), shiftedTerm_independent_replicas]
+      simp [𝕰              ]
+    _ = _ := by rw [𝓘                    , į                 ]
 omit [CharZero K] in
 theorem linearPolynomial_rename_equiv (e : ι ≃ κ) (μ : κ → K) :
-    MvPolynomial.rename e (WickRootBridge.linearPolynomial (fun i => μ (e i))) =
+    𝒬                   e (WickRootBridge.linearPolynomial (fun i => μ (e i))) =
       WickRootBridge.linearPolynomial μ := by
   simp only [WickRootBridge.linearPolynomial, map_sum, map_mul,
-    MvPolynomial.rename_C, MvPolynomial.rename_X]
-  exact Fintype.sum_equiv e _ _ (fun _ => rfl)
+    𝓖                    , 𝓯                    ]
+  exact 𝓁                 e _ _ (fun _ => rfl)
 theorem shiftedMoment_relabel (B : E →ₗ[K] E →ₗ[K] K) (μ : E →ₗ[K] K)
     (e : ι ≃ κ) (v : κ → E) :
     shiftedMoment B μ (fun i => v (e i)) = shiftedMoment B μ v := by
-  have hc := Fintype.card_congr e
+  have hc := 𝔭                  e
   rw [shiftedMoment_eq_coeff_sum, shiftedMoment_eq_coeff_sum, hc]
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro d _
   split_ifs
   · rw [← coeff_top_rename_equiv e]
-    apply congrArg (MvPolynomial.coeff (topExponent κ))
-    simp only [map_mul, map_pow, MvPolynomial.rename_C,
+    apply congrArg (𝒞                  (topExponent κ))
+    simp only [map_mul, map_pow, 𝓖                    ,
       linearPolynomial_rename_equiv e (fun i => μ (v i)),
       dividedQuadratic_rename_equiv e (fun i j => B (v i) (v j))]
   · rfl
@@ -3172,19 +3189,19 @@ namespace Krenn.ResponseFactor
 variable {K σ : Type*} [CommRing K] [IsDomain K]
 theorem exists_common_factor (H : σ → MvPolynomial σ K)
     {a b : σ} (hab : a ≠ b)
-    (hcross : ∀ i j, MvPolynomial.X i * H j = MvPolynomial.X j * H i) :
-    ∃ q : MvPolynomial σ K, ∀ i, H i = MvPolynomial.X i * q := by
-  have hd : MvPolynomial.X a ∣ MvPolynomial.X b * H a := by
+    (hcross : ∀ i j, 𝒜              i * H j = 𝒜              j * H i) :
+    ∃ q : MvPolynomial σ K, ∀ i, H i = 𝒜              i * q := by
+  have hd : 𝒜              a ∣ 𝒜              b * H a := by
     rw [← hcross a b]
     exact dvd_mul_right _ _
-  have hda : MvPolynomial.X a ∣ H a :=
-    (MvPolynomial.X_dvd_mul_iff.mp hd).resolve_left (by simpa using hab)
+  have hda : 𝒜              a ∣ H a :=
+    (𝖙.mp                          hd).resolve_left (by simpa using hab)
   obtain ⟨q, hq⟩ := hda
   refine ⟨q, fun i => ?_⟩
-  apply mul_left_cancel₀ (MvPolynomial.X_ne_zero (R := K) a)
+  apply mul_left_cancel₀ (𝓑                      (R := K) a)
   calc
-    MvPolynomial.X a * H i = MvPolynomial.X i * H a := hcross a i
-    _ = MvPolynomial.X a * (MvPolynomial.X i * q) := by rw [hq]; ring
+    𝒜              a * H i = 𝒜              i * H a := hcross a i
+    _ = 𝒜              a * (𝒜              i * q) := by rw [hq]; ring
 theorem mixed_response_eq_zero {H f : MvPolynomial σ K}
     (hf : f ≠ 0) (hreflection : f * H = 0) : H = 0 :=
   (mul_eq_zero.mp hreflection).resolve_left hf
@@ -3193,47 +3210,47 @@ namespace Krenn.FiniteResponseRigidity
 variable {K σ : Type*} [CommRing K] [IsDomain K]
 theorem polynomial_eq_one_of_rescaling_square (p : Polynomial K) (s : K)
     (hs : s ≠ 0) (hzero : p.eval 0 = 1)
-    (h : (p.comp (Polynomial.C s * Polynomial.X)) ^ 2 = p) : p = 1 := by
-  have hd := congrArg Polynomial.natDegree h
-  rw [Polynomial.natDegree_pow, Polynomial.natDegree_comp,
-    Polynomial.natDegree_C_mul_X s hs, mul_one] at hd
-  have hp : p = Polynomial.C (p.coeff 0) :=
-    Polynomial.eq_C_of_natDegree_eq_zero (by omega)
+    (h : (p.comp (𝓣            s * 𝔇           )) ^ 2 = p) : p = 1 := by
+  have hd := congrArg 𝖟                    h
+  rw [𝖜                       , 𝖝                        ,
+    𝖞                            s hs, mul_one] at hd
+  have hp : p = 𝓣            (p.coeff 0) :=
+    Ċ                                    (by omega)
   have hc : p.coeff 0 = 1 := by
-    rw [Polynomial.coeff_zero_eq_eval_zero]
+    rw [Ď                                 ]
     exact hzero
-  simpa only [hc, Polynomial.C_1] using hp
+  simpa only [hc, Ē             ] using hp
 noncomputable def lineMap (x : σ → K) : MvPolynomial σ K →+* Polynomial K :=
-  MvPolynomial.eval₂Hom Polynomial.C (fun i => Polynomial.C (x i) * Polynomial.X)
+  MvPolynomial.eval₂Hom 𝓣            (fun i => 𝓣            (x i) * 𝔇           )
 noncomputable def scaleVariables (s : K) : MvPolynomial σ K →+* MvPolynomial σ K :=
-  MvPolynomial.eval₂Hom MvPolynomial.C (fun i => MvPolynomial.C s * MvPolynomial.X i)
+  MvPolynomial.eval₂Hom 𝒢              (fun i => 𝒢              s * 𝒜              i)
 omit [IsDomain K] in
 theorem lineMap_scaleVariables (x : σ → K) (s : K) (g : MvPolynomial σ K) :
     lineMap x (scaleVariables s g) =
-      (lineMap x g).comp (Polynomial.C s * Polynomial.X) := by
+      (lineMap x g).comp (𝓣            s * 𝔇           ) := by
   have hhom : (lineMap x).comp (scaleVariables s) =
-      (Polynomial.compRingHom (Polynomial.C s * Polynomial.X)).comp (lineMap x) := by
+      (č                      (𝓣            s * 𝔇           )).comp (lineMap x) := by
     ext <;> simp [lineMap, scaleVariables, mul_left_comm]
   exact RingHom.congr_fun hhom g
 omit [IsDomain K] in
 theorem eval_lineMap (x : σ → K) (t : K) (g : MvPolynomial σ K) :
-    (lineMap x g).eval t = MvPolynomial.eval (fun i => x i * t) g := by
-  have hhom : (Polynomial.evalRingHom t).comp (lineMap x) =
-      MvPolynomial.eval (fun i => x i * t) := by
+    (lineMap x g).eval t = 𝒥                 (fun i => x i * t) g := by
+  have hhom : (Ĉ                      t).comp (lineMap x) =
+      𝒥                 (fun i => x i * t) := by
     ext <;> simp [lineMap]
   exact RingHom.congr_fun hhom g
 theorem eq_one_of_rescaling_square [Infinite K] (g : MvPolynomial σ K) (s : K)
-    (hs : s ≠ 0) (hzero : MvPolynomial.eval (fun _ => 0) g = 1)
+    (hs : s ≠ 0) (hzero : 𝒥                 (fun _ => 0) g = 1)
     (h : (scaleVariables s g) ^ 2 = g) : g = 1 := by
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro x
   have hline : lineMap x g = 1 := by
     apply polynomial_eq_one_of_rescaling_square _ s hs
     · simpa only [eval_lineMap, mul_zero] using hzero
     · have hh := congrArg (lineMap x) h
       simpa only [map_pow, lineMap_scaleVariables] using hh
-  have hx := congrArg (Polynomial.eval 1) hline
-  simpa only [eval_lineMap, mul_one, Polynomial.eval_one, map_one] using hx
+  have hx := congrArg (ĉ               1) hline
+  simpa only [eval_lineMap, mul_one, ă                  , map_one] using hx
 end Krenn.FiniteResponseRigidity
 namespace Krenn.OddResponseVanishing
 open scoped BigOperators
@@ -3241,18 +3258,18 @@ open MatchingModel SiteAlgebra RootResponse
 variable {K : Type*} {N D : ℕ}
 section Ring
 variable [CommRing K]
-noncomputable def siteScalar : K →+* SiteRing N D K := project.comp MvPolynomial.C
+noncomputable def siteScalar : K →+* SiteRing N D K := project.comp 𝒢             
 @[simp]
 theorem siteScalar_apply (a : K) :
-    siteScalar (N := N) (D := D) a = project (MvPolynomial.C a) := rfl
+    siteScalar (N := N) (D := D) a = project (𝒢              a) := rfl
 noncomputable def retainedCoefficient (p : V N) (ι : V N → Fin D)
     (q : SiteRing N D K) : K :=
-  MvPolynomial.coeff (wordExponent ι ((qD N).erase p)) (Quotient.out q)
+  𝒞                  (wordExponent ι ((qD N).erase p)) (Quotient.out q)
 @[simp]
 theorem qe (p : V N) (ι : V N → Fin D)
     (P : qB N D K) :
     retainedCoefficient p ι (project P) =
-      MvPolynomial.coeff (wordExponent ι ((qD N).erase p)) P := by
+      𝒞                  (wordExponent ι ((qD N).erase p)) P := by
   apply coeff_eq_of_project_eq ι _ ((qT N).erase p)
   exact Ideal.Quotient.mk_out (project P)
 noncomputable def retainedCoefficientHom (p : V N) (ι : V N → Fin D) :
@@ -3260,7 +3277,7 @@ noncomputable def retainedCoefficientHom (p : V N) (ι : V N → Fin D) :
   toFun := retainedCoefficient p ι
   map_zero' := by
     rw [← map_zero project, qe]
-    exact MvPolynomial.coeff_zero _
+    exact 𝓼                       _
   map_add' := by
     intro q r
     obtain ⟨P, rfl⟩ := Ideal.Quotient.mk_surjective q
@@ -3270,18 +3287,18 @@ noncomputable def retainedCoefficientHom (p : V N) (ι : V N → Fin D) :
     calc
       _ = retainedCoefficient p ι (project (P + Q)) :=
         congrArg (retainedCoefficient p ι) (map_add project P Q).symm
-      _ = _ := by rw [qe, MvPolynomial.coeff_add,
+      _ = _ := by rw [qe, 𝓾                     ,
         qe, qe]
 theorem zl (p : V N) (ι : V N → Fin D)
     (a : K) (q : SiteRing N D K) :
     retainedCoefficient p ι (siteScalar a * q) = a * retainedCoefficient p ι q := by
   obtain ⟨P, rfl⟩ := Ideal.Quotient.mk_surjective q
-  change retainedCoefficient p ι (project (MvPolynomial.C a) * project P) =
+  change retainedCoefficient p ι (project (𝒢              a) * project P) =
     a * retainedCoefficient p ι (project P)
   calc
-    _ = retainedCoefficient p ι (project (MvPolynomial.C a * P)) :=
-      congrArg (retainedCoefficient p ι) (map_mul project (MvPolynomial.C a) P).symm
-    _ = _ := by rw [qe, MvPolynomial.coeff_C_mul,
+    _ = retainedCoefficient p ι (project (𝒢              a * P)) :=
+      congrArg (retainedCoefficient p ι) (map_mul project (𝒢              a) P).symm
+    _ = _ := by rw [qe, 𝒰                       ,
       qe]
 abbrev ParameterTensor (N D : ℕ) (K : Type*) [CommRing K] :=
   MvPolynomial (Fin D) (SiteRing N D K)
@@ -3291,22 +3308,22 @@ noncomputable def coefficientPolynomial (p : V N) (ι : V N → Fin D)
 @[simp]
 theorem coeff_coefficientPolynomial (p : V N) (ι : V N → Fin D)
     (T : ParameterTensor N D K) (s : Fin D →₀ ℕ) :
-    MvPolynomial.coeff s (coefficientPolynomial p ι T) =
-      retainedCoefficient p ι (MvPolynomial.coeff s T) :=
-  MvPolynomial.coeff_addMonoidAlgebraMap _ _ _
+    𝒞                  s (coefficientPolynomial p ι T) =
+      retainedCoefficient p ι (𝒞                  s T) :=
+  𝖗                                      _ _ _
 theorem eval_coefficientPolynomial (p : V N) (ι : V N → Fin D)
     (T : ParameterTensor N D K) (a : Fin D → K) :
-    MvPolynomial.eval a (coefficientPolynomial p ι T) =
-      retainedCoefficient p ι (MvPolynomial.eval (fun i => siteScalar (a i)) T) := by
+    𝒥                 a (coefficientPolynomial p ι T) =
+      retainedCoefficient p ι (𝒥                 (fun i => siteScalar (a i)) T) := by
   classical
-  induction T using MvPolynomial.induction_on' with
+  induction T using 𝔾                          with
   | monomial m c =>
     unfold coefficientPolynomial
     have hmap : AddMonoidAlgebra.map (retainedCoefficientHom p ι)
-        (MvPolynomial.monomial m c) =
-        MvPolynomial.monomial m (retainedCoefficient p ι c) :=
+        (𝒲                     m c) =
+        𝒲                     m (retainedCoefficient p ι c) :=
       AddMonoidAlgebra.map_single _ _ _
-    rw [hmap, MvPolynomial.eval_monomial, MvPolynomial.eval_monomial]
+    rw [hmap, 𝕀                         , 𝕀                         ]
     have hprod : m.prod (fun i n => siteScalar (N := N) (D := D) (a i) ^ n) =
         siteScalar (m.prod (fun i n => a i ^ n)) := by
       rw [map_finsuppProd]
@@ -3315,17 +3332,17 @@ theorem eval_coefficientPolynomial (p : V N) (ι : V N → Fin D)
     ring
   | add P Q ih ih' =>
     have hadd : retainedCoefficient p ι
-        (MvPolynomial.eval (fun i => siteScalar (a i)) P +
-          MvPolynomial.eval (fun i => siteScalar (a i)) Q) =
-        retainedCoefficient p ι (MvPolynomial.eval (fun i => siteScalar (a i)) P) +
-          retainedCoefficient p ι (MvPolynomial.eval (fun i => siteScalar (a i)) Q) :=
+        (𝒥                 (fun i => siteScalar (a i)) P +
+          𝒥                 (fun i => siteScalar (a i)) Q) =
+        retainedCoefficient p ι (𝒥                 (fun i => siteScalar (a i)) P) +
+          retainedCoefficient p ι (𝒥                 (fun i => siteScalar (a i)) Q) :=
       (retainedCoefficientHom p ι).map_add _ _
     simp only [coefficientPolynomial, AddMonoidAlgebra.map_add, map_add] at ih ih' ⊢
     rw [hadd, ih, ih']
 theorem coefficientPolynomial_homogeneous (p : V N) (ι : V N → Fin D)
     (T : ParameterTensor N D K) (n : ℕ)
-    (hT : MvPolynomial.IsWeightedHomogeneous (fun _ : Fin D => (1 : ℕ)) T n) :
-    MvPolynomial.IsWeightedHomogeneous (fun _ : Fin D => (1 : ℕ))
+    (hT : 𝒩                                  (fun _ : Fin D => (1 : ℕ)) T n) :
+    𝒩                                  (fun _ : Fin D => (1 : ℕ))
       (coefficientPolynomial p ι T) n := by
   intro m hm
   rw [coeff_coefficientPolynomial] at hm
@@ -3337,51 +3354,51 @@ end Ring
 section Field
 variable [Field K] [CharZero K]
 noncomputable def rowAt (W : qA N D K) (p : V N) (a : Fin D → K) :
-    qB N D K := rootFamilyRow W p (fun i => MvPolynomial.C (a i))
+    qB N D K := rootFamilyRow W p (fun i => 𝒢              (a i))
 noncomputable def oddResponse (W : qA N D K) (p : V N)
     (k r : ℕ) (a : Fin D → K) : SiteRing N D K :=
-  if r ≤ k then project (MvPolynomial.C (((k - r).factorial : K)⁻¹) *
+  if r ≤ k then project (𝒢              (((k - r).factorial : K)⁻¹) *
     rowAt W p a ^ (2 * r + 1) * deletedQuadratic W p ^ (k - r)) else 0
 noncomputable def parameterRow (W : qA N D K) (p : V N) : ParameterTensor N D K :=
-  ∑ i : Fin D, MvPolynomial.X i *
-    MvPolynomial.C (project (rowPolynomial (edgeMatrix W) (p, i)))
+  ∑ i : Fin D, 𝒜              i *
+    𝒢              (project (rowPolynomial (edgeMatrix W) (p, i)))
 noncomputable def oddResponseTensor (W : qA N D K) (p : V N)
     (k r : ℕ) : ParameterTensor N D K :=
-  if r ≤ k then MvPolynomial.C (siteScalar (((k - r).factorial : K)⁻¹)) *
+  if r ≤ k then 𝒢              (siteScalar (((k - r).factorial : K)⁻¹)) *
     parameterRow W p ^ (2 * r + 1) *
-      MvPolynomial.C (project (deletedQuadratic W p)) ^ (k - r) else 0
+      𝒢              (project (deletedQuadratic W p)) ^ (k - r) else 0
 noncomputable def oddResponsePolynomial (W : qA N D K) (p : V N)
     (k r : ℕ) (ι : V N → Fin D) : MvPolynomial (Fin D) K :=
   coefficientPolynomial p ι (oddResponseTensor W p k r)
 omit [CharZero K] in
 theorem eval_parameterRow (W : qA N D K) (p : V N) (a : Fin D → K) :
-    MvPolynomial.eval (fun i => siteScalar (N := N) (D := D) (a i)) (parameterRow W p) =
+    𝒥                 (fun i => siteScalar (N := N) (D := D) (a i)) (parameterRow W p) =
       project (rowAt W p a) := by
   classical
   unfold parameterRow rowAt rootFamilyRow
-  simp only [map_sum, map_mul, MvPolynomial.eval_X, MvPolynomial.eval_C, siteScalar_apply]
+  simp only [map_sum, map_mul, 𝒳                  , 𝓛                  , siteScalar_apply]
 omit [CharZero K] in
 theorem eval_oddResponseTensor (W : qA N D K) (p : V N)
     (k r : ℕ) (a : Fin D → K) :
-    MvPolynomial.eval (fun i => siteScalar (N := N) (D := D) (a i))
+    𝒥                 (fun i => siteScalar (N := N) (D := D) (a i))
       (oddResponseTensor W p k r) = oddResponse W p k r a := by
   unfold oddResponseTensor oddResponse
   by_cases hr : r ≤ k
   · rw [if_pos hr, if_pos hr]
-    simp only [map_mul, map_pow, MvPolynomial.eval_C]
+    simp only [map_mul, map_pow, 𝓛                  ]
     rw [eval_parameterRow]
     simp only [siteScalar_apply]
   · rw [if_neg hr, if_neg hr, map_zero]
 omit [CharZero K] in
 theorem ze (W : qA N D K) (p : V N)
     (k r : ℕ) (ι : V N → Fin D) (a : Fin D → K) :
-    MvPolynomial.eval a (oddResponsePolynomial W p k r ι) =
+    𝒥                 a (oddResponsePolynomial W p k r ι) =
       retainedCoefficient p ι (oddResponse W p k r a) := by
   rw [oddResponsePolynomial, eval_coefficientPolynomial, eval_oddResponseTensor]
 theorem oddResponse_zero (k : ℕ) (W : qA (2 * (k + 1)) D K)
     (hW : qO (2 * (k + 1)) D W) (p : V (2 * (k + 1))) (a : Fin D → K) :
     oddResponse W p k 0 a = ∑ i : Fin D, siteScalar (a i) * project (pureRootWord p i) := by
-  simp only [oddResponse, Nat.zero_le, if_true, Nat.sub_zero, Nat.mul_zero,
+  simp only [oddResponse, 𝕍          , if_true, 𝕝           , 𝕞           ,
     zero_add, pow_one, rowAt, siteScalar_apply]
   exact rootFamily_response_eq_pure k W hW p _
 omit [CharZero K] in
@@ -3391,18 +3408,18 @@ theorem oddResponse_above_terminal (W : qA N D K) (p : V N)
   simp [oddResponse, Nat.not_le_of_gt hr]
 omit [CharZero K] in
 theorem parameterRow_homogeneous (W : qA N D K) (p : V N) :
-    MvPolynomial.IsWeightedHomogeneous (fun _ : Fin D => (1 : ℕ)) (parameterRow W p) 1 := by
+    𝒩                                  (fun _ : Fin D => (1 : ℕ)) (parameterRow W p) 1 := by
   classical
   unfold parameterRow
-  apply MvPolynomial.IsWeightedHomogeneous.sum
+  apply 𝓂                                     
   intro i _
   simpa using
-    (MvPolynomial.isWeightedHomogeneous_X (SiteRing N D K) (fun _ : Fin D => (1 : ℕ)) i).mul
-      (MvPolynomial.isWeightedHomogeneous_C (fun _ : Fin D => (1 : ℕ))
+    (𝓔                                    (SiteRing N D K) (fun _ : Fin D => (1 : ℕ)) i).mul
+      (𝓢                                    (fun _ : Fin D => (1 : ℕ))
         (project (rowPolynomial (edgeMatrix W) (p, i))))
 omit [CharZero K] in
 theorem oddResponseTensor_homogeneous (W : qA N D K) (p : V N) (k r : ℕ) :
-    MvPolynomial.IsWeightedHomogeneous (fun _ : Fin D => (1 : ℕ))
+    𝒩                                  (fun _ : Fin D => (1 : ℕ))
       (oddResponseTensor W p k r) (2 * r + 1) := by
   unfold oddResponseTensor
   by_cases hr : r ≤ k
@@ -3410,14 +3427,14 @@ theorem oddResponseTensor_homogeneous (W : qA N D K) (p : V N) (k r : ℕ) :
     simpa [nsmul_eq_mul] using
       ((parameterRow_homogeneous W p).pow (2 * r + 1)).C_mul
         (siteScalar (((k - r).factorial : K)⁻¹)) |>.mul
-      ((MvPolynomial.isWeightedHomogeneous_C (fun _ : Fin D => (1 : ℕ))
+      ((𝓢                                    (fun _ : Fin D => (1 : ℕ))
         (project (deletedQuadratic W p))).pow (k - r))
   · rw [if_neg hr]
-    exact MvPolynomial.isWeightedHomogeneous_zero _ _ _
+    exact 𝓱                                       _ _ _
 omit [CharZero K] in
 theorem oddResponsePolynomial_homogeneous (W : qA N D K) (p : V N)
     (k r : ℕ) (ι : V N → Fin D) :
-    MvPolynomial.IsWeightedHomogeneous (fun _ : Fin D => (1 : ℕ))
+    𝒩                                  (fun _ : Fin D => (1 : ℕ))
       (oddResponsePolynomial W p k r ι) (2 * r + 1) :=
   coefficientPolynomial_homogeneous p ι _ _ (oddResponseTensor_homogeneous W p k r)
 omit [CharZero K] in
@@ -3425,11 +3442,11 @@ theorem retainedCoefficient_pureRootWord (p q : V N) (hqp : q ≠ p) (h i : Fin 
     retainedCoefficient (K := K) p (fun _ => h) (project (pureRootWord (R := K) p i)) =
       if h = i then 1 else 0 := by
   classical
-  rw [pureRootWord, qe, MvPolynomial.coeff_monomial]
+  rw [pureRootWord, qe, 𝓍                          ]
   by_cases hi : h = i
   · simp [hi]
   · have hq : q ∈ (qD N).erase p :=
-      (List.mem_erase_of_ne hqp).mpr (qf q)
+      (𝓌                    hqp).mpr (qf q)
     have hone : wordExponent (fun _ : V N => i) ((qD N).erase p) (q, i) = 1 := by
       rw [qi, ((qT N).erase p).count, if_pos hq]
     have hzero := qR (fun _ : V N => h) ((qD N).erase p)
@@ -3442,24 +3459,24 @@ theorem retainedCoefficient_pureRootWord (p q : V N) (hqp : q ≠ p) (h i : Fin 
     rw [if_neg hex, if_neg hi]
 theorem zj (k : ℕ) (W : qA (2 * (k + 1)) D K)
     (hW : qO (2 * (k + 1)) D W) (p : V (2 * (k + 1))) (h : Fin D) :
-    oddResponsePolynomial W p k 0 (fun _ => h) = MvPolynomial.X h := by
+    oddResponsePolynomial W p k 0 (fun _ => h) = 𝒜              h := by
   classical
   have hlen : ((qD (2 * (k + 1))).erase p).length = 2 * k + 1 := by
-    rw [List.length_erase_of_mem (qf p)]
+    rw [𝒸                        (qf p)]
     simp
     omega
   have hne : (qD (2 * (k + 1))).erase p ≠ [] := by
     intro hh
     rw [hh] at hlen
     simp at hlen
-  obtain ⟨q, hq⟩ := List.exists_mem_of_ne_nil _ hne
+  obtain ⟨q, hq⟩ := ŏ                         _ hne
   have hqp : q ≠ p := by
     intro hh
     subst q
     exact (qT _).not_mem_erase hq
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
-  rw [ze, oddResponse_zero k W hW p a, MvPolynomial.eval_X]
+  rw [ze, oddResponse_zero k W hW p a, 𝒳                  ]
   have hsum : retainedCoefficient p (fun _ => h)
       (∑ i : Fin D, siteScalar (a i) * project (pureRootWord p i)) =
       ∑ i : Fin D, retainedCoefficient p (fun _ => h)
@@ -3472,21 +3489,21 @@ omit [CharZero K] in
 theorem pure_response_common_factor (W : qA N D K) (p : V N) (k r : ℕ)
     {a b : Fin D} (hab : a ≠ b)
     (hreflection : ∀ i j : Fin D,
-      MvPolynomial.X i * oddResponsePolynomial W p k r (fun _ => j) =
-        MvPolynomial.X j * oddResponsePolynomial W p k r (fun _ => i)) :
+      𝒜              i * oddResponsePolynomial W p k r (fun _ => j) =
+        𝒜              j * oddResponsePolynomial W p k r (fun _ => i)) :
     ∃ q : MvPolynomial (Fin D) K, ∀ i : Fin D,
-      oddResponsePolynomial W p k r (fun _ => i) = MvPolynomial.X i * q :=
+      oddResponsePolynomial W p k r (fun _ => i) = 𝒜              i * q :=
   ResponseFactor.exists_common_factor _ hab hreflection
 omit [CharZero K] in
 theorem pure_response_factor_homogeneous (W : qA N D K) (p : V N) (k r : ℕ)
     (i : Fin D) (q : MvPolynomial (Fin D) K)
-    (hq : oddResponsePolynomial W p k r (fun _ => i) = MvPolynomial.X i * q) :
-    MvPolynomial.IsWeightedHomogeneous (fun _ : Fin D => (1 : ℕ)) q (2 * r) := by
+    (hq : oddResponsePolynomial W p k r (fun _ => i) = 𝒜              i * q) :
+    𝒩                                  (fun _ : Fin D => (1 : ℕ)) q (2 * r) := by
   intro m hm
   have hpoly := oddResponsePolynomial_homogeneous W p k r (fun _ => i)
   rw [hq] at hpoly
-  have hc : MvPolynomial.coeff (Finsupp.single i 1 + m) (MvPolynomial.X i * q) ≠ 0 := by
-    rw [MvPolynomial.coeff_X_mul]
+  have hc : 𝒞                  (Finsupp.single i 1 + m) (𝒜              i * q) ≠ 0 := by
+    rw [𝓹                       ]
     exact hm
   have hd := hpoly hc
   rw [map_add, Finsupp.weight_single] at hd
@@ -3494,66 +3511,66 @@ theorem pure_response_factor_homogeneous (W : qA N D K) (p : V N) (k r : ℕ)
   omega
 theorem mixed_response_zero_of_reflection (W : qA N D K) (p : V N)
     (k r : ℕ) (ι : V N → Fin D) (h : Fin D)
-    (hreflection : MvPolynomial.X h * oddResponsePolynomial W p k r ι = 0) :
+    (hreflection : 𝒜              h * oddResponsePolynomial W p k r ι = 0) :
     oddResponsePolynomial W p k r ι = 0 :=
-  ResponseFactor.mixed_response_eq_zero (MvPolynomial.X_ne_zero h) hreflection
+  ResponseFactor.mixed_response_eq_zero (𝓑                      h) hreflection
 noncomputable def finiteScalarFactor (k : ℕ) (q : ℕ → MvPolynomial (Fin D) K) :
     MvPolynomial (Fin D) K :=
-  ∑ r ∈ Finset.range (k + 1), MvPolynomial.C (((2 * r + 1).factorial : K)⁻¹) * q r
+  ∑ r ∈ 𝓊            (k + 1), 𝒢              (((2 * r + 1).factorial : K)⁻¹) * q r
 omit [CharZero K] in
 theorem finiteScalarFactor_eval_zero (k : ℕ) (q : ℕ → MvPolynomial (Fin D) K)
-    (hq : ∀ r ≤ k, MvPolynomial.IsWeightedHomogeneous (fun _ : Fin D => (1 : ℕ)) (q r) (2 * r))
-    (hzero : q 0 = 1) : MvPolynomial.eval (fun _ => 0) (finiteScalarFactor k q) = 1 := by
+    (hq : ∀ r ≤ k, 𝒩                                  (fun _ : Fin D => (1 : ℕ)) (q r) (2 * r))
+    (hzero : q 0 = 1) : 𝒥                 (fun _ => 0) (finiteScalarFactor k q) = 1 := by
   classical
   unfold finiteScalarFactor
-  rw [map_sum, Finset.sum_eq_single 0]
+  rw [map_sum, 𝒷                    0]
   · simp [hzero]
   · intro r hr hr0
     have hrk : r ≤ k := by
-      have := Finset.mem_range.mp hr
+      have := 𝓉.mp                hr
       omega
-    have heval : MvPolynomial.eval (fun _ => 0) (q r) = 0 := by
-      rw [MvPolynomial.eval_zero']
-      change MvPolynomial.coeff 0 (q r) = 0
+    have heval : 𝒥                 (fun _ => 0) (q r) = 0 := by
+      rw [𝖏                      ]
+      change 𝒞                  0 (q r) = 0
       exact (hq r hrk).coeff_eq_zero 0 (by simp only [map_zero]; omega)
-    rw [map_mul, MvPolynomial.eval_C, heval, mul_zero]
+    rw [map_mul, 𝓛                  , heval, mul_zero]
   · simp
 theorem pure_linear_factor_eq_one (k : ℕ) (W : qA (2 * (k + 1)) D K)
     (hW : qO (2 * (k + 1)) D W) (p : V (2 * (k + 1)))
     (i : Fin D) (q : MvPolynomial (Fin D) K)
-    (hq : oddResponsePolynomial W p k 0 (fun _ => i) = MvPolynomial.X i * q) : q = 1 := by
+    (hq : oddResponsePolynomial W p k 0 (fun _ => i) = 𝒜              i * q) : q = 1 := by
   rw [zj k W hW p i] at hq
-  apply mul_left_cancel₀ (MvPolynomial.X_ne_zero (R := K) i)
+  apply mul_left_cancel₀ (𝓑                      (R := K) i)
   simpa only [mul_one] using hq.symm
 theorem factors_zero_of_finiteScalarFactor_eq_one (k : ℕ)
     (q : ℕ → MvPolynomial (Fin D) K)
-    (hq : ∀ r ≤ k, MvPolynomial.IsWeightedHomogeneous (fun _ : Fin D => (1 : ℕ)) (q r) (2 * r))
+    (hq : ∀ r ≤ k, 𝒩                                  (fun _ : Fin D => (1 : ℕ)) (q r) (2 * r))
     (hsum : finiteScalarFactor k q = 1) (r : ℕ) (hr : r ≤ k) (hpos : 0 < r) : q r = 0 := by
   classical
   let w := fun _ : Fin D => (1 : ℕ)
-  have hh := congrArg (MvPolynomial.weightedHomogeneousComponent w (2 * r)) hsum
+  have hh := congrArg (𝓬                                         w (2 * r)) hsum
   unfold finiteScalarFactor at hh
-  rw [map_sum, Finset.sum_eq_single r] at hh
-  · have hsame : MvPolynomial.weightedHomogeneousComponent w (2 * r)
-        (MvPolynomial.C (((2 * r + 1).factorial : K)⁻¹) * q r) =
-        MvPolynomial.C (((2 * r + 1).factorial : K)⁻¹) * q r :=
-      MvPolynomial.weightedHomogeneousComponent_eq_self ((hq r hr).C_mul _)
-    have hone : MvPolynomial.weightedHomogeneousComponent w (2 * r)
+  rw [map_sum, 𝒷                    r] at hh
+  · have hsame : 𝓬                                         w (2 * r)
+        (𝒢              (((2 * r + 1).factorial : K)⁻¹) * q r) =
+        𝒢              (((2 * r + 1).factorial : K)⁻¹) * q r :=
+      𝖀                                                 ((hq r hr).C_mul _)
+    have hone : 𝓬                                         w (2 * r)
         (1 : MvPolynomial (Fin D) K) = 0 :=
-      (MvPolynomial.isWeightedHomogeneous_one K w).weightedHomogeneousComponent_ne (2 * r) (by omega)
+      (𝔟                                      K w).weightedHomogeneousComponent_ne (2 * r) (by omega)
     rw [hsame, hone] at hh
-    have hnz : (MvPolynomial.C (((2 * r + 1).factorial : K)⁻¹) : MvPolynomial (Fin D) K) ≠ 0 := by
-      apply MvPolynomial.C_ne_zero.mpr
-      exact inv_ne_zero (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))
+    have hnz : (𝒢              (((2 * r + 1).factorial : K)⁻¹) : MvPolynomial (Fin D) K) ≠ 0 := by
+      apply 𝕌.mpr                     
+      exact inv_ne_zero (𝓅.mpr                (𝓀                     _))
     exact (mul_eq_zero.mp hh).resolve_left hnz
   · intro s hs hsr
     have hs' : s ≤ k := by
-      have := Finset.mem_range.mp hs
+      have := 𝓉.mp                hs
       omega
     have hhom := (hq s hs').C_mul (((2 * s + 1).factorial : K)⁻¹)
     exact hhom.weightedHomogeneousComponent_ne (2 * r) (by omega)
   · intro hnot
-    exact False.elim (hnot (Finset.mem_range.mpr (by omega)))
+    exact False.elim (hnot (𝓉.mpr                (by omega)))
 end Field
 end Krenn.OddResponseVanishing
 namespace Krenn.ReflectionResponses
@@ -3573,7 +3590,7 @@ theorem pairValue_smul_left (f : MultilinearMap R (fun _ : Fin 2 => F) U)
 theorem pairValue_add_right (f : MultilinearMap R (fun _ : Fin 2 => F) U)
     (x y z : F) : zG f x (y + z) = zG f x y + zG f x z := by
   have h := (f.curryLeft x).map_update_add (fun _ => (0 : F)) 0 y z
-  have hu (w : F) : Function.update (fun _ : Fin 1 => (0 : F)) 0 w = (fun _ => w) := by
+  have hu (w : F) : 𝒹               (fun _ : Fin 1 => (0 : F)) 0 w = (fun _ => w) := by
     funext i
     fin_cases i
     rfl
@@ -3582,7 +3599,7 @@ theorem pairValue_add_right (f : MultilinearMap R (fun _ : Fin 2 => F) U)
 theorem pairValue_smul_right (f : MultilinearMap R (fun _ : Fin 2 => F) U)
     (a : R) (x y : F) : zG f x (a • y) = a • zG f x y := by
   have h := (f.curryLeft x).map_update_smul (fun _ => (0 : F)) 0 a y
-  have hu (w : F) : Function.update (fun _ : Fin 1 => (0 : F)) 0 w = (fun _ => w) := by
+  have hu (w : F) : 𝒹               (fun _ : Fin 1 => (0 : F)) 0 w = (fun _ => w) := by
     funext i
     fin_cases i
     rfl
@@ -3825,47 +3842,47 @@ theorem reflectedMoment_const_eq_zero [Fintype κ] [CharZero R]
 noncomputable def rootPolynomial [Fintype κ]
     (f : MultilinearMap R (fun _ : κ => F) R) (X Y : F) : MvPolynomial (Fin 2) R :=
   ∑ A : Finset κ,
-    MvPolynomial.C (f (A.piecewise (fun _ => Y) (fun _ => X))) *
-      MvPolynomial.X 0 ^ (Fintype.card κ - A.card) * MvPolynomial.X 1 ^ A.card
+    𝒢              (f (A.piecewise (fun _ => Y) (fun _ => X))) *
+      𝒜              0 ^ (𝒦            κ - A.card) * 𝒜              1 ^ A.card
 theorem eval_rootPolynomial [Fintype κ]
     (f : MultilinearMap R (fun _ : κ => F) R) (X Y : F) (s t : R) :
-    MvPolynomial.eval (fun i => if i = 0 then s else t) (rootPolynomial f X Y) =
+    𝒥                 (fun i => if i = 0 then s else t) (rootPolynomial f X Y) =
       f (fun _ => s • X + t • Y) := by
   classical
   unfold rootPolynomial
-  simp only [map_sum, map_mul, MvPolynomial.eval_C, map_pow, MvPolynomial.eval_X,
+  simp only [map_sum, map_mul, 𝓛                  , map_pow, 𝒳                  ,
     ite_true, show (1 : Fin 2) ≠ 0 by decide, ite_false]
   rw [show (fun _ : κ => s • X + t • Y) =
       (fun _ => t • Y) + (fun _ => s • X) by funext i; simp [add_comm]]
   rw [f.map_add_univ]
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro A _
   have hv : A.piecewise (fun _ => t • Y) (fun _ => s • X) =
       (fun i => (if i ∈ A then t else s) •
         (A.piecewise (fun _ => Y) (fun _ => X) i)) := by
     funext i
-    by_cases hi : i ∈ A <;> simp [Finset.piecewise, hi]
+    by_cases hi : i ∈ A <;> simp [𝕧               , hi]
   rw [hv, f.map_smul_univ]
   have hp : (∏ i : κ, if i ∈ A then t else s) =
-      t ^ A.card * s ^ (Fintype.card κ - A.card) := by
-    rw [Finset.prod_ite]
-    have hA : Finset.univ.filter (fun i : κ => i ∈ A) = A := by ext i; simp
-    have hAc : Finset.univ.filter (fun i : κ => i ∉ A) = Aᶜ := by ext i; simp
-    rw [hA, hAc, Finset.prod_const, Finset.prod_const, Finset.card_compl]
+      t ^ A.card * s ^ (𝒦            κ - A.card) := by
+    rw [ĵ              ]
+    have hA : 𝓃.filter           (fun i : κ => i ∈ A) = A := by ext i; simp
+    have hAc : 𝓃.filter           (fun i : κ => i ∉ A) = Aᶜ := by ext i; simp
+    rw [hA, hAc, 𝔵                , 𝔵                , 𝔹                ]
   rw [hp, smul_eq_mul]
   ring
 theorem rootPolynomial_reflectedMoment_eq_zero [Fintype κ] [CharZero R]
     (B : E →ₗ[R] E →ₗ[R] R) (n : ℕ) (hn : Odd n) (u v : Fin n → E) (L : E) :
     rootPolynomial (reflectedMoment B n u v (κ := κ)) (L, 0) (0, L) = 0 := by
   let P := rootPolynomial (reflectedMoment B n u v (κ := κ)) (L, 0) (0, L)
-  let δ : MvPolynomial (Fin 2) R := MvPolynomial.X 0 ^ 2 + MvPolynomial.X 1 ^ 2
+  let δ : MvPolynomial (Fin 2) R := 𝒜              0 ^ 2 + 𝒜              1 ^ 2
   have hzero : δ * P = 0 := by
-    apply MvPolynomial.funext
+    apply 𝒶                  
     intro z
     have hz : (fun i : Fin 2 => if i = 0 then z 0 else z 1) = z := by
       funext i
       fin_cases i <;> rfl
-    have he : MvPolynomial.eval z P =
+    have he : 𝒥                 z P =
         reflectedMoment B n u v (fun _ : κ => (z 0 • L, z 1 • L)) := by
       rw [← hz]
       rw [eval_rootPolynomial]
@@ -3874,12 +3891,12 @@ theorem rootPolynomial_reflectedMoment_eq_zero [Fintype κ] [CharZero R]
       simp
     simp only [map_mul, map_zero]
     by_cases hh : z 0 ^ 2 + z 1 ^ 2 = 0
-    · have hd : MvPolynomial.eval z δ = 0 := by simpa [δ] using hh
+    · have hd : 𝒥                 z δ = 0 := by simpa [δ] using hh
       rw [hd, zero_mul]
     · rw [he, reflectedMoment_const_eq_zero B n hn u v L (z 0) (z 1) hh, mul_zero]
   have hδ : δ ≠ 0 := by
     intro h
-    have he := congrArg (MvPolynomial.eval (fun i : Fin 2 => if i = 0 then (1 : R) else 0)) h
+    have he := congrArg (𝒥                 (fun i : Fin 2 => if i = 0 then (1 : R) else 0)) h
     norm_num [δ] at he
   exact (mul_eq_zero.mp hzero).resolve_left hδ
 noncomputable def twoExponent (a b : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 a + Finsupp.single 1 b
@@ -3893,69 +3910,69 @@ theorem twoExponent_eq_iff (a b c d : ℕ) :
   · rintro ⟨rfl, rfl⟩
     rfl
 theorem X_pow_mul_X_pow (a b : ℕ) :
-    (MvPolynomial.X 0 ^ a * MvPolynomial.X 1 ^ b : MvPolynomial (Fin 2) R) =
-      MvPolynomial.monomial (twoExponent a b) 1 := by
-  rw [MvPolynomial.X_pow_eq_monomial, MvPolynomial.X_pow_eq_monomial,
-    MvPolynomial.monomial_mul]
+    (𝒜              0 ^ a * 𝒜              1 ^ b : MvPolynomial (Fin 2) R) =
+      𝒲                     (twoExponent a b) 1 := by
+  rw [𝔬                             , 𝔬                             ,
+    𝓶                        ]
   simp only [one_mul]
   rfl
 theorem coeff_rootPolynomial_one [Fintype κ]
     (f : MultilinearMap R (fun _ : κ => F) R) (X Y : F) :
-    MvPolynomial.coeff (twoExponent (Fintype.card κ - 1) 1) (rootPolynomial f X Y) =
-      ∑ i : κ, f (Function.update (fun _ : κ => X) i Y) := by
+    𝒞                  (twoExponent (𝒦            κ - 1) 1) (rootPolynomial f X Y) =
+      ∑ i : κ, f (𝒹               (fun _ : κ => X) i Y) := by
   classical
   unfold rootPolynomial
-  rw [MvPolynomial.coeff_sum]
+  rw [𝓆                     ]
   have heach (A : Finset κ) :
-      MvPolynomial.coeff (twoExponent (Fintype.card κ - 1) 1)
-        (MvPolynomial.C (f (A.piecewise (fun _ => Y) (fun _ => X))) *
-          MvPolynomial.X 0 ^ (Fintype.card κ - A.card) * MvPolynomial.X 1 ^ A.card) =
+      𝒞                  (twoExponent (𝒦            κ - 1) 1)
+        (𝒢              (f (A.piecewise (fun _ => Y) (fun _ => X))) *
+          𝒜              0 ^ (𝒦            κ - A.card) * 𝒜              1 ^ A.card) =
       if A.card = 1 then f (A.piecewise (fun _ => Y) (fun _ => X)) else 0 := by
-    rw [mul_assoc, X_pow_mul_X_pow, MvPolynomial.coeff_C_mul]
-    simp only [MvPolynomial.coeff_monomial, twoExponent_eq_iff]
+    rw [mul_assoc, X_pow_mul_X_pow, 𝒰                       ]
+    simp only [𝓍                          , twoExponent_eq_iff]
     by_cases hA : A.card = 1
     · simp [hA]
     · simp [hA]
   simp_rw [heach]
-  rw [← Finset.sum_filter]
-  have hfilter : Finset.univ.filter (fun A : Finset κ => A.card = 1) =
-      (Finset.univ : Finset κ).powersetCard 1 := by
+  rw [← 𝔴                ]
+  have hfilter : 𝓃.filter           (fun A : Finset κ => A.card = 1) =
+      (𝓃           : Finset κ).powersetCard 1 := by
     ext A
     simp
-  rw [hfilter, Finset.powersetCard_one, Finset.sum_map]
-  apply Finset.sum_congr rfl
+  rw [hfilter, ĸ                      , İ             ]
+  apply 𝒪                rfl
   intro i _
   congr 1
   funext j
-  simp [Finset.piecewise, Function.update, eq_comm]
+  simp [𝕧               , 𝒹              , eq_comm]
 theorem sum_one_root_replacements_eq_zero [Fintype κ] [CharZero R]
     (B : E →ₗ[R] E →ₗ[R] R) (n : ℕ) (hn : Odd n) (u v : Fin n → E) (L : E) :
     (∑ i : κ, reflectedMoment B n u v
-      (Function.update (fun _ : κ => (L, 0)) i (0, L))) = 0 := by
+      (𝒹               (fun _ : κ => (L, 0)) i (0, L))) = 0 := by
   rw [← coeff_rootPolynomial_one]
   rw [rootPolynomial_reflectedMoment_eq_zero B n hn u v L]
-  exact MvPolynomial.coeff_zero _
+  exact 𝓼                       _
 theorem symmetric_one_root_replacements
     (f : MultilinearMap R (fun _ : κ => F) R) (hf : zC f)
     (X Y : F) (i j : κ) :
-    f (Function.update (fun _ : κ => X) i Y) =
-      f (Function.update (fun _ : κ => X) j Y) := by
-  have h := hf (Equiv.swap i j) (Function.update (fun _ : κ => X) i Y)
-  simpa only [Function.update_apply_equiv_apply, Equiv.symm_swap,
-    Equiv.swap_apply_left, Function.comp_def] using h.symm
+    f (𝒹               (fun _ : κ => X) i Y) =
+      f (𝒹               (fun _ : κ => X) j Y) := by
+  have h := hf (Equiv.swap i j) (𝒹               (fun _ : κ => X) i Y)
+  simpa only [Ĕ                                , Equiv.symm_swap,
+    Equiv.swap_apply_left, 𝔰                ] using h.symm
 theorem one_root_replacement_eq_zero [Fintype κ] [CharZero R]
     (B : E →ₗ[R] E →ₗ[R] R) (n : ℕ) (hn : Odd n) (u v : Fin n → E)
     (L : E) (j : κ) :
-    reflectedMoment B n u v (Function.update (fun _ : κ => (L, 0)) j (0, L)) = 0 := by
+    reflectedMoment B n u v (𝒹               (fun _ : κ => (L, 0)) j (0, L)) = 0 := by
   have hs : zC (reflectedMoment B n u v (κ := κ)) :=
     contractSites_symmetric n _ (centeredMoment_slotSymmetric B n) _ _ u v
   have h := sum_one_root_replacements_eq_zero (κ := κ) B n hn u v L
   have he (i : κ) := symmetric_one_root_replacements _ hs (L, 0) (0, L) i j
   simp_rw [he] at h
-  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at h
-  have hc : (Fintype.card κ : R) ≠ 0 := by
-    apply Nat.cast_ne_zero.mpr
-    exact Nat.ne_of_gt (Fintype.card_pos_iff.mpr ⟨j⟩)
+  simp only [𝔞               , 𝓻               , nsmul_eq_mul] at h
+  have hc : (𝒦            κ : R) ≠ 0 := by
+    apply 𝓅.mpr               
+    exact 𝕿            (𝓸.mpr                    ⟨j⟩)
   exact (mul_eq_zero.mp h).resolve_left hc
 end Krenn.ReflectionResponses
 namespace Krenn.BinaryPairing
@@ -3966,7 +3983,7 @@ def zf (w : ι → Bool) : ι → Bool := fun i => !(w i)
 omit [Fintype ι] in
 @[simp] theorem complement_complement (w : ι → Bool) : zf (zf w) = w := by
   funext i
-  exact Bool.not_not (w i)
+  exact 𝕾            (w i)
 def complementEquiv : (ι → Bool) ≃ (ι → Bool) where
   toFun := zf
   invFun := zf
@@ -3976,40 +3993,40 @@ def sign (w : ι → Bool) : R := ∏ i, if w i then (-1 : R) else 1
 noncomputable def pairing (P Q : Tensor ι R) : R :=
   ∑ w : ι → Bool, sign w * P w * Q (zf w)
 @[simp] theorem sign_false : sign (fun _ : ι => false) = (1 : R) := by simp [sign]
-@[simp] theorem sign_true : sign (fun _ : ι => true) = (-1 : R) ^ Fintype.card ι := by
+@[simp] theorem sign_true : sign (fun _ : ι => true) = (-1 : R) ^ 𝒦            ι := by
   simp [sign]
 theorem sign_complement (w : ι → Bool) :
-    sign (zf w) = (-1 : R) ^ Fintype.card ι * sign w := by
+    sign (zf w) = (-1 : R) ^ 𝒦            ι * sign w := by
   have heach (i : ι) : (if zf w i then (-1 : R) else 1) =
       (-1 : R) * (if w i then -1 else 1) := by
     cases h : w i <;> simp [zf, h]
-  simp only [sign, heach, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
+  simp only [sign, heach, 𝕕                      , 𝔵                , 𝓻               ]
 theorem pairing_swap (P Q : Tensor ι R) :
-    pairing Q P = (-1 : R) ^ Fintype.card ι * pairing P Q := by
+    pairing Q P = (-1 : R) ^ 𝒦            ι * pairing P Q := by
   rw [pairing, ← Equiv.sum_comp (complementEquiv (ι := ι))]
   change (∑ w : ι → Bool, sign (zf w) * Q (zf w) *
     P (zf (zf w))) = _
   simp only [sign_complement, complement_complement]
-  rw [pairing, Finset.mul_sum]
-  apply Finset.sum_congr rfl
+  rw [pairing, 𝓇             ]
+  apply 𝒪                rfl
   intro w _
   ring
 theorem pairing_add_left (P Q U : Tensor ι R) :
     pairing (P + Q) U = pairing P U + pairing Q U := by
-  simp only [pairing, Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
+  simp only [pairing, Pi.add_apply, mul_add, add_mul, 𝒴                     ]
 theorem pairing_add_right (P Q U : Tensor ι R) :
     pairing P (Q + U) = pairing P Q + pairing P U := by
-  simp only [pairing, Pi.add_apply, mul_add, Finset.sum_add_distrib]
+  simp only [pairing, Pi.add_apply, mul_add, 𝒴                     ]
 theorem pairing_smul_left (c : R) (P Q : Tensor ι R) :
     pairing (c • P) Q = c * pairing P Q := by
-  simp only [pairing, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-  apply Finset.sum_congr rfl
+  simp only [pairing, Pi.smul_apply, smul_eq_mul, 𝓇             ]
+  apply 𝒪                rfl
   intro w _
   ring
 theorem pairing_smul_right (c : R) (P Q : Tensor ι R) :
     pairing P (c • Q) = c * pairing P Q := by
-  simp only [pairing, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-  apply Finset.sum_congr rfl
+  simp only [pairing, Pi.smul_apply, smul_eq_mul, 𝓇             ]
+  apply 𝒪                rfl
   intro w _
   ring
 noncomputable def pure (b : Bool) : Tensor ι R := fun w => if w = (fun _ => b) then 1 else 0
@@ -4017,7 +4034,7 @@ theorem pairing_pure_left (b : Bool) (P : Tensor ι R) :
     pairing (pure b) P = sign (fun _ : ι => b) * P (fun _ => !b) := by
   classical
   simp only [pairing, pure]
-  rw [Finset.sum_eq_single (fun _ : ι => b)]
+  rw [𝒷                    (fun _ : ι => b)]
   · simp only [ite_true, mul_one]
     rfl
   · intro w _ hw
@@ -4027,7 +4044,7 @@ theorem pairing_pure_false (P : Tensor ι R) : pairing (pure false) P = P (fun _
   rw [pairing_pure_left]
   simp
 theorem pairing_pure_true (P : Tensor ι R) :
-    pairing (pure true) P = (-1 : R) ^ Fintype.card ι * P (fun _ => false) := by
+    pairing (pure true) P = (-1 : R) ^ 𝒦            ι * P (fun _ => false) := by
   rw [pairing_pure_left]
   simp
 omit [Fintype ι] in
@@ -4035,7 +4052,7 @@ theorem complement_eq_constant_iff (w : ι → Bool) (b : Bool) :
     zf w = (fun _ => b) ↔ w = (fun _ => !b) := by
   have h : zf (fun _ : ι => !b) = (fun _ => b) := by
     funext i
-    exact Bool.not_not b
+    exact 𝕾            b
   constructor
   · intro hw
     exact (complementEquiv (ι := ι)).injective (hw.trans h.symm)
@@ -4045,7 +4062,7 @@ theorem pairing_pure_right (P : Tensor ι R) (b : Bool) :
     pairing P (pure b) = sign (fun _ : ι => !b) * P (fun _ => !b) := by
   classical
   simp only [pairing, pure, complement_eq_constant_iff]
-  rw [Finset.sum_eq_single (fun _ : ι => !b)]
+  rw [𝒷                    (fun _ : ι => !b)]
   · simp
   · intro w _ hw
     simp [hw]
@@ -4055,7 +4072,7 @@ theorem pairing_right_pure_true (P : Tensor ι R) :
   rw [pairing_pure_right]
   simp
 theorem pairing_right_pure_false (P : Tensor ι R) :
-    pairing P (pure false) = (-1 : R) ^ Fintype.card ι * P (fun _ => true) := by
+    pairing P (pure false) = (-1 : R) ^ 𝒦            ι * P (fun _ => true) := by
   rw [pairing_pure_right]
   simp
 noncomputable def bilinearPairing : Tensor ι R →ₗ[R] Tensor ι R →ₗ[R] R where
@@ -4073,20 +4090,20 @@ noncomputable def bilinearPairing : Tensor ι R →ₗ[R] Tensor ι R →ₗ[R] 
     exact pairing_smul_left c P Q
 theorem pairing_pure_combinations [Nonempty ι] (a b c d : R) :
     pairing (a • pure false + b • pure true : Tensor ι R)
-      (c • pure false + d • pure true) = a * d + (-1 : R) ^ Fintype.card ι * b * c := by
+      (c • pure false + d • pure true) = a * d + (-1 : R) ^ 𝒦            ι * b * c := by
   rw [pairing_add_left, pairing_smul_left, pairing_smul_left,
     pairing_pure_false, pairing_pure_true]
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-  simp only [pure, funext_iff, Bool.false_eq_true, Bool.true_eq_false,
+  simp only [pure, funext_iff, 𝔃                 , œ                 ,
     forall_const, ite_false, ite_true, mul_zero, mul_one, zero_add, add_zero]
   ring
-theorem pairing_pure_combinations_odd [Nonempty ι] (hodd : Odd (Fintype.card ι))
+theorem pairing_pure_combinations_odd [Nonempty ι] (hodd : Odd (𝒦            ι))
     (a b c d : R) :
     pairing (a • pure false + b • pure true : Tensor ι R)
       (c • pure false + d • pure true) = a * d - b * c := by
   rw [pairing_pure_combinations, hodd.neg_one_pow]
   ring
-theorem pairing_symmetric_of_even (heven : Even (Fintype.card ι)) (P Q : Tensor ι R) :
+theorem pairing_symmetric_of_even (heven : Even (𝒦            ι)) (P Q : Tensor ι R) :
     pairing P Q = pairing Q P := by
   rw [pairing_swap, heven.neg_one_pow, one_mul]
 end Krenn.BinaryPairing
@@ -4122,12 +4139,12 @@ theorem contractSites_expansion (n : ℕ)
   induction n with
   | zero => simp [qg, wordSign, wordInputs]
   | succ n ih =>
-    simp only [qg, ih, Fintype.sum_prod_type, Fintype.sum_bool,
+    simp only [qg, ih, 𝓘                    , ę               ,
       wordSign, wordInputs, zR, zi, pairValue_eq, sub_apply,
-      MultilinearMap.currySum_apply', ite_true, Bool.false_eq_true, ite_false]
+      MultilinearMap.currySum_apply', ite_true, 𝔃                 , ite_false]
     simp only [one_mul, neg_one_mul, smul_sub, neg_smul]
-    rw [← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
+    rw [← 𝒴                     ]
+    apply 𝒪                rfl
     intro w _
     module
 def qo : (n : ℕ) → Words n ≃ (Fin n → Bool)
@@ -4266,7 +4283,7 @@ theorem reflectedMoment_factor_sum [CharZero R] [Fintype κ]
         (centeredMoment B (Sum.elim (leftWord n u v w) z) *
           centeredMoment B (Sum.elim (rightWord n u v w) t)) := by
   rw [reflectedMoment, contractSites_expansion]
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro w _
   rw [centeredMoment_wordInputs_factor, smul_eq_mul]
 noncomputable def momentTensor [Fintype κ] (B : E →ₗ[R] E →ₗ[R] R)
@@ -4280,7 +4297,7 @@ theorem reflectedMoment_eq_pairing [CharZero R] [Fintype κ]
       BinaryPairing.pairing (momentTensor B n u v z) (momentTensor B n u v t) := by
   classical
   rw [reflectedMoment_factor_sum, BinaryPairing.pairing]
-  convert! (Fintype.sum_equiv (qo n)
+  convert! (𝓁                 (qo n)
     (fun w => wordSign (R := R) n w *
       (centeredMoment B (Sum.elim (leftWord n u v w) z) *
         centeredMoment B (Sum.elim (rightWord n u v w) t)))
@@ -4311,7 +4328,7 @@ theorem pairing_momentTensor_roots_eq_zero [CharZero R]
       (momentTensor B n u v (fun _ : Unit => g)) = 0 := by
   rw [← reflectedMoment_eq_pairing]
   have hz : Sum.elim (fun _ : Fin p => (g, 0)) (fun _ : Unit => (0, g)) =
-      Function.update (fun _ : Fin p ⊕ Unit => (g, 0)) (Sum.inr ()) (0, g) := by
+      𝒹               (fun _ : Fin p ⊕ Unit => (g, 0)) (Sum.inr ()) (0, g) := by
     funext i
     cases i with
     | inl i => simp
@@ -4320,7 +4337,7 @@ theorem pairing_momentTensor_roots_eq_zero [CharZero R]
   convert! (one_root_replacement_eq_zero (κ := Fin p ⊕ Unit) B n hn u v g (Sum.inr ())) using 1
   congr 1
   funext i
-  simp [Function.update]
+  simp [𝒹              ]
 end Krenn.ReflectionTensorBridge
 namespace Krenn.WickPairing
 open scoped BigOperators Classical
@@ -4408,7 +4425,7 @@ theorem contractedShifted_eq_pairing {n : ℕ} (B : E →ₗ[K] E →ₗ[K] K)
     contractedShifted B μ ν u v =
       BinaryPairing.pairing (responseTensor B μ u v) (responseTensor B ν u v) := by
   rw [contractedShifted, contractSites_expansion, BinaryPairing.pairing]
-  convert! (Fintype.sum_equiv (qo n)
+  convert! (𝓁                 (qo n)
     (fun w => wordSign (R := K) n w •
       shiftedMoment (qQ B) (zv μ ν)
         (wordInputs n zD qp u v w noAuxValues))
@@ -4482,7 +4499,7 @@ theorem pairing_reindex [CommRing K] (e : ι ≃ κ)
     BinaryPairing.pairing (fun w => P (wordEquiv e w))
       (fun w => Q (wordEquiv e w)) = BinaryPairing.pairing P Q := by
   unfold BinaryPairing.pairing
-  exact Fintype.sum_equiv (wordEquiv e) _ _ (fun w => by simp)
+  exact 𝓁                 (wordEquiv e) _ _ (fun w => by simp)
 variable [Field K] [CharZero K] [AddCommGroup E] [Module K E]
 noncomputable def responseTensor (B : E →ₗ[K] E →ₗ[K] K)
     (μ : E →ₗ[K] K) (u v : ι → E) : BinaryPairing.Tensor ι K :=
@@ -4500,7 +4517,7 @@ theorem response_pairing_rotation (B : E →ₗ[K] E →ₗ[K] K)
     BinaryPairing.pairing (responseTensor B (a • μ - b • ν) u v)
       (responseTensor B (b • μ + a • ν) u v) =
       BinaryPairing.pairing (responseTensor B μ u v) (responseTensor B ν u v) := by
-  let e := (Fintype.equivFin ι).symm
+  let e := (𝔚                ι).symm
   have h := WickPairing.response_pairing_rotation B μ ν
     (fun i => u (e i)) (fun i => v (e i)) a b hab
   have hr (ξ : E →ₗ[K] K) :
@@ -4581,7 +4598,7 @@ theorem cancel_alternating_rotation (g : MvPolynomial σ K) {i j : σ}
         (a i * b j - a j * b i) * (eval a g * eval b g)) :
     rotatedLeft s g * rotatedRight s g = leftCopy g * rightCopy g := by
   apply mul_left_cancel₀ (alternatingFactor_ne_zero hij)
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
   simpa only [map_mul, eval_rotatedLeft, eval_rotatedRight, eval_leftCopy,
     eval_rightCopy, alternatingFactor, map_sub, eval_X] using
@@ -4594,7 +4611,7 @@ theorem rescaling_square_of_alternating_rotation (g : MvPolynomial σ K) {i j : 
         (a i * b j - a j * b i) * (eval a g * eval b g)) :
     (FiniteResponseRigidity.scaleVariables s g) ^ 2 = g := by
   have hpoly := cancel_alternating_rotation g hij s hrotation
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
   have h := congrArg (eval (Sum.elim a (fun _ => 0))) hpoly
   simp only [map_mul, eval_rotatedLeft, eval_rotatedRight, eval_leftCopy,
@@ -4612,7 +4629,7 @@ variable {ι E : Type*} [Fintype ι] [Nonempty ι] [AddCommGroup E] [Module K E]
 omit [CharZero K] in
 theorem pairing_factored_response (B : E →ₗ[K] E →ₗ[K] K)
     (μ : (σ → K) →ₗ[K] (E →ₗ[K] K)) (u v : ι → E)
-    (g : MvPolynomial σ K) (i j : σ) (hodd : Odd (Fintype.card ι))
+    (g : MvPolynomial σ K) (i j : σ) (hodd : Odd (𝒦            ι))
     (hfactor : ∀ a : σ → K, WickFinitePairing.responseTensor B (μ a) u v =
       eval a g • (a i • BinaryPairing.pure false + a j • BinaryPairing.pure true))
     (a b : σ → K) :
@@ -4624,7 +4641,7 @@ theorem pairing_factored_response (B : E →ₗ[K] E →ₗ[K] K)
   ring
 theorem actual_alternating_rotation (B : E →ₗ[K] E →ₗ[K] K)
     (μ : (σ → K) →ₗ[K] (E →ₗ[K] K)) (u v : ι → E)
-    (g : MvPolynomial σ K) (i j : σ) (hodd : Odd (Fintype.card ι))
+    (g : MvPolynomial σ K) (i j : σ) (hodd : Odd (𝒦            ι))
     (hfactor : ∀ a : σ → K, WickFinitePairing.responseTensor B (μ a) u v =
       eval a g • (a i • BinaryPairing.pure false + a j • BinaryPairing.pure true))
     (s : K) (hs : s * s + s * s = 1) (a b : σ → K) :
@@ -4653,7 +4670,7 @@ theorem actual_alternating_rotation (B : E →ₗ[K] E →ₗ[K] K)
 theorem actual_scalar_factor_eq_one (B : E →ₗ[K] E →ₗ[K] K)
     (μ : (σ → K) →ₗ[K] (E →ₗ[K] K)) (u v : ι → E)
     (g : MvPolynomial σ K) {i j : σ} (hij : i ≠ j)
-    (hodd : Odd (Fintype.card ι))
+    (hodd : Odd (𝒦            ι))
     (hfactor : ∀ a : σ → K, WickFinitePairing.responseTensor B (μ a) u v =
       eval a g • (a i • BinaryPairing.pure false + a j • BinaryPairing.pure true))
     (hzero : eval (fun _ => 0) g = 1) (s : K) (hs : s * s + s * s = 1) : g = 1 := by
@@ -4667,7 +4684,7 @@ theorem higher_factors_zero_of_actual_rotation {D : ℕ}
     (k : ℕ) (q : ℕ → MvPolynomial (Fin D) K)
     (hq : ∀ r ≤ k, IsWeightedHomogeneous (fun _ : Fin D => (1 : ℕ)) (q r) (2 * r))
     (hzero : q 0 = 1) {i j : Fin D} (hij : i ≠ j)
-    (hodd : Odd (Fintype.card ι))
+    (hodd : Odd (𝒦            ι))
     (hfactor : ∀ a : Fin D → K, WickFinitePairing.responseTensor B (μ a) u v =
       eval a (OddResponseVanishing.finiteScalarFactor k q) •
         (a i • BinaryPairing.pure false + a j • BinaryPairing.pure true))
@@ -4688,11 +4705,11 @@ abbrev zs (N D : ℕ) (K : Type*) := qC N D → K
 noncomputable def physicalBasis (z : qC N D) : zs N D K := Pi.single z 1
 noncomputable def physicalCovariance (W : qA N D K) :
     zs N D K →ₗ[K] zs N D K →ₗ[K] K :=
-  Matrix.toBilin' (edgeMatrix W)
+  Ĥ               (edgeMatrix W)
 @[simp]
 theorem qz (W : qA N D K) (z t : qC N D) :
     physicalCovariance W (physicalBasis z) (physicalBasis t) = edgeMatrix W z t :=
-  Matrix.toBilin'_single _ _ _
+  ģ                      _ _ _
 noncomputable def physicalRoot (p : V N) (a : Fin D → K) : zs N D K :=
   ∑ i, a i • physicalBasis (p, i)
 theorem physicalCovariance_root_basis (W : qA N D K) (p : V N)
@@ -4706,77 +4723,77 @@ theorem physicalCovariance_basis_root (W : qA N D K) (p : V N)
     physicalCovariance W (physicalBasis z) (physicalRoot p a) =
       ∑ i, a i * edgeMatrix W (p, i) z := by
   simp only [physicalRoot, map_sum, map_smul, smul_eq_mul, qz]
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro i _
   rw [edgeMatrix_symm]
 theorem physicalRoot_isotropic (W : qA N D K) (p : V N) (a : Fin D → K) :
     physicalCovariance W (physicalRoot p a) (physicalRoot p a) = 0 := by
   simp only [physicalRoot, map_sum, map_smul, LinearMap.sum_apply,
     LinearMap.smul_apply, smul_eq_mul, qz,
-    edgeMatrix_same_site, mul_zero, Finset.sum_const_zero]
+    edgeMatrix_same_site, mul_zero, 𝓏                    ]
 section Restriction
 variable {σ τ A : Type*} [Fintype σ] [Fintype τ] [AddCommMonoid A]
-theorem sum_of_supported_injection (f : σ → τ) (hf : Function.Injective f)
-    (g : τ → A) (hg : ∀ j, j ∉ Set.range f → g j = 0) :
+theorem sum_of_supported_injection (f : σ → τ) (hf : 𝒿                  f)
+    (g : τ → A) (hg : ∀ j, j ∉ 𝕹         f → g j = 0) :
     (∑ j : τ, g j) = ∑ i : σ, g (f i) := by
   classical
   calc
-    _ = ∑ j ∈ Finset.univ.image f, g j := by
+    _ = ∑ j ∈ 𝓃.image           f, g j := by
       symm
-      apply Finset.sum_subset (Finset.subset_univ _)
+      apply 𝔄                 (𝓰                  _)
       intro j _ hj
       apply hg
       rintro ⟨i, rfl⟩
-      exact hj (Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩)
-    _ = _ := Finset.sum_image (fun i _ j _ hij => hf hij)
+      exact hj (𝕨.mpr                ⟨i, 𝓓               _, rfl⟩)
+    _ = _ := 𝕦                (fun i _ j _ hij => hf hij)
 end Restriction
 section PolynomialRestriction
 variable {σ τ : Type*} [Fintype σ] [Fintype τ]
 omit [Fintype σ] [Fintype τ] in
-theorem killCompl_X_image (f : σ → τ) (hf : Function.Injective f) (i : σ) :
-    MvPolynomial.killCompl (R := K) hf (MvPolynomial.X (f i)) = MvPolynomial.X i := by
-  simpa only [MvPolynomial.rename_X] using
-    MvPolynomial.killCompl_rename_app hf (MvPolynomial.X i : MvPolynomial σ K)
+theorem killCompl_X_image (f : σ → τ) (hf : 𝒿                  f) (i : σ) :
+    𝒾                      (R := K) hf (𝒜              (f i)) = 𝒜              i := by
+  simpa only [𝓯                    ] using
+    𝔤                                 hf (𝒜              i : MvPolynomial σ K)
 omit [Fintype σ] [Fintype τ] in
-theorem killCompl_X_outside (f : σ → τ) (hf : Function.Injective f) (j : τ)
-    (hj : j ∉ Set.range f) :
-    MvPolynomial.killCompl (R := K) hf (MvPolynomial.X j) = 0 := by
-  simp only [MvPolynomial.killCompl, MvPolynomial.aeval_X, dif_neg hj]
-theorem killCompl_linearPolynomial (f : σ → τ) (hf : Function.Injective f) (μ : τ → K) :
-    MvPolynomial.killCompl hf (linearPolynomial μ) = linearPolynomial (fun i => μ (f i)) := by
-  simp only [linearPolynomial, map_sum, map_mul, MvPolynomial.killCompl_C]
+theorem killCompl_X_outside (f : σ → τ) (hf : 𝒿                  f) (j : τ)
+    (hj : j ∉ 𝕹         f) :
+    𝒾                      (R := K) hf (𝒜              j) = 0 := by
+  simp only [𝒾                     , 𝖘                   , dif_neg hj]
+theorem killCompl_linearPolynomial (f : σ → τ) (hf : 𝒿                  f) (μ : τ → K) :
+    𝒾                      hf (linearPolynomial μ) = linearPolynomial (fun i => μ (f i)) := by
+  simp only [linearPolynomial, map_sum, map_mul, 𝓗                       ]
   rw [sum_of_supported_injection f hf]
   · simp_rw [killCompl_X_image]
   · intro j hj
     rw [killCompl_X_outside f hf j hj, mul_zero]
-theorem killCompl_symmetricQuadratic (f : σ → τ) (hf : Function.Injective f)
+theorem killCompl_symmetricQuadratic (f : σ → τ) (hf : 𝒿                  f)
     (S : τ → τ → K) :
-    MvPolynomial.killCompl hf (WickCoefficientBridge.symmetricQuadratic S) =
+    𝒾                      hf (WickCoefficientBridge.symmetricQuadratic S) =
       WickCoefficientBridge.symmetricQuadratic (fun i j => S (f i) (f j)) := by
   simp only [WickCoefficientBridge.symmetricQuadratic, rawQuadratic,
-    map_mul, map_sum, MvPolynomial.killCompl_C]
+    map_mul, map_sum, 𝓗                       ]
   congr 1
   rw [sum_of_supported_injection f hf]
-  · apply Finset.sum_congr rfl
+  · apply 𝒪                rfl
     intro i _
     rw [sum_of_supported_injection f hf]
     · simp_rw [killCompl_X_image]
     · intro j hj
       rw [killCompl_X_outside f hf j hj, mul_zero]
   · intro j hj
-    simp only [killCompl_X_outside f hf j hj, mul_zero, zero_mul, Finset.sum_const_zero]
+    simp only [killCompl_X_outside f hf j hj, mul_zero, zero_mul, 𝓏                    ]
 end PolynomialRestriction
 section SelectedSites
 def qc (S : Finset (V N)) (ι : V N → Fin D) (q : ↥S) :
     qC N D := (q.1, ι q.1)
 theorem selectedInput_injective (S : Finset (V N)) (ι : V N → Fin D) :
-    Function.Injective (qc S ι) := by
+    𝒿                  (qc S ι) := by
   intro q r h
   apply Subtype.ext
   exact congrArg Prod.fst h
 noncomputable def selectedRestriction (S : Finset (V N)) (ι : V N → Fin D) :
     qB N D K →ₐ[K] MvPolynomial (↥S) K :=
-  MvPolynomial.killCompl (selectedInput_injective S ι)
+  𝒾                      (selectedInput_injective S ι)
 theorem topExponent_map_selectedInput (S : Finset (V N)) (ι : V N → Fin D) :
     (topExponent (↥S)).mapDomain (qc S ι) =
       ∑ q ∈ S, Finsupp.single (q, ι q) 1 := by
@@ -4788,39 +4805,39 @@ theorem topExponent_map_selectedInput (S : Finset (V N)) (ι : V N → Fin D) :
   change (∑ i : ↥S, (Finsupp.single i 1).mapDomain (qc S ι)) = _
   simp only [Finsupp.mapDomain_single, qc]
   symm
-  exact Finset.sum_subtype S (fun q => Iff.rfl) _
+  exact 𝕢                  S (fun q => Iff.rfl) _
 theorem coeff_selectedRestriction (S : Finset (V N)) (ι : V N → Fin D)
     (P : qB N D K) :
-    MvPolynomial.coeff (topExponent (↥S)) (selectedRestriction S ι P) =
-      MvPolynomial.coeff (∑ q ∈ S, Finsupp.single (q, ι q) 1) P := by
-  rw [selectedRestriction, MvPolynomial.coeff_killCompl,
+    𝒞                  (topExponent (↥S)) (selectedRestriction S ι P) =
+      𝒞                  (∑ q ∈ S, Finsupp.single (q, ι q) 1) P := by
+  rw [selectedRestriction, 𝔳                           ,
     topExponent_map_selectedInput]
 theorem wordExponent_eq_list_sum (ι : V N → Fin D) (L : List (V N)) :
     wordExponent ι L = (L.map (fun q => Finsupp.single (q, ι q) 1)).sum := by
   induction L with
   | nil => rfl
-  | cons q L ih => simp only [wordExponent, List.map_cons, List.sum_cons, ih]
+  | cons q L ih => simp only [wordExponent, 𝕽            , 𝕼            , ih]
 theorem wordExponent_eq_finset_sum (ι : V N → Fin D) (L : List (V N))
     (hL : L.Nodup) :
     wordExponent ι L = ∑ q ∈ L.toFinset, Finsupp.single (q, ι q) 1 := by
   rw [wordExponent_eq_list_sum]
-  exact (List.sum_toFinset _ hL).symm
+  exact (𝓪                 _ hL).symm
 theorem selectedRestriction_eraseSite (S : Finset (V N)) (ι : V N → Fin D)
     (p : V N) (hp : p ∉ S) (P : qB N D K) :
     selectedRestriction S ι (eraseSite p P) = selectedRestriction S ι P := by
   classical
-  induction P using MvPolynomial.induction_on with
+  induction P using 𝒻                         with
   | C a => simp only [eraseSite_C]
   | add P Q ihP ihQ => simp only [map_add, ihP, ihQ]
   | mul_X P z ih =>
     simp only [map_mul, ih, eraseSite_X]
     by_cases hz : z.1 = p
     · rw [if_pos hz, map_zero]
-      have hout : z ∉ Set.range (qc S ι) := by
+      have hout : z ∉ 𝕹         (qc S ι) := by
         rintro ⟨q, hq⟩
         have hqp : q.1 = p := (congrArg Prod.fst hq).trans hz
         exact hp (hqp ▸ q.2)
-      rw [show selectedRestriction S ι (MvPolynomial.X z) = 0 from
+      rw [show selectedRestriction S ι (𝒜              z) = 0 from
         killCompl_X_outside _ _ _ hout]
     · rw [if_neg hz]
 theorem selectedRestriction_rowAt (S : Finset (V N)) (ι : V N → Fin D)
@@ -4830,18 +4847,18 @@ theorem selectedRestriction_rowAt (S : Finset (V N)) (ι : V N → Fin D)
         physicalCovariance W (physicalRoot p a) (physicalBasis (qc S ι q))) := by
   classical
   simp only [rowAt, rootFamilyRow, map_sum, map_mul,
-    selectedRestriction, MvPolynomial.killCompl_C]
-  have hrow : ∀ i, MvPolynomial.killCompl (selectedInput_injective S ι)
+    selectedRestriction, 𝓗                       ]
+  have hrow : ∀ i, 𝒾                      (selectedInput_injective S ι)
       (rowPolynomial (edgeMatrix W) (p, i)) =
         linearPolynomial (fun q : ↥S => edgeMatrix W (p, i) (qc S ι q)) :=
     fun i => killCompl_linearPolynomial _ _ _
   simp_rw [hrow]
   simp only [linearPolynomial, physicalCovariance_root_basis, map_sum,
-    Finset.mul_sum, Finset.sum_mul]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
+    𝓇             , 𝓠             ]
+  rw [𝓲              ]
+  apply 𝒪                rfl
   intro q _
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro i _
   rw [map_mul]
   ring
@@ -4852,7 +4869,7 @@ theorem selectedRestriction_deletedQuadratic (S : Finset (V N))
         physicalCovariance W (physicalBasis (qc S ι q))
           (physicalBasis (qc S ι r))) := by
   rw [deletedQuadratic, selectedRestriction_eraseSite S ι p hp]
-  change MvPolynomial.killCompl (selectedInput_injective S ι)
+  change 𝒾                      (selectedInput_injective S ι)
     (WickCoefficientBridge.symmetricQuadratic (edgeMatrix W)) = _
   rw [killCompl_symmetricQuadratic]
   simp only [qz]
@@ -4862,12 +4879,12 @@ variable [CharZero K]
 theorem centeredMoment_selected_roots {κ : Type*} [Fintype κ] [DecidableEq κ]
     (S : Finset (V N)) (ι : V N → Fin D) (W : qA N D K) (p : V N)
     (a : Fin D → K) (k d : ℕ) (hS : S.card = 2 * k + d)
-    (hκ : Fintype.card κ = d) (hp : p ∉ S) :
+    (hκ : 𝒦            κ = d) (hp : p ∉ S) :
     centeredMoment (physicalCovariance W)
       (Sum.elim (fun q : ↥S => physicalBasis (qc S ι q))
         (fun _ : κ => physicalRoot p a)) =
-      MvPolynomial.coeff (∑ q ∈ S, Finsupp.single (q, ι q) 1)
-        (MvPolynomial.C ((k.factorial : K)⁻¹) *
+      𝒞                  (∑ q ∈ S, Finsupp.single (q, ι q) 1)
+        (𝒢              ((k.factorial : K)⁻¹) *
           rowAt W p a ^ d * deletedQuadratic W p ^ k) := by
   classical
   rw [centeredMoment_isotropic_roots (physicalCovariance W) _ (physicalRoot p a)
@@ -4876,16 +4893,16 @@ theorem centeredMoment_selected_roots {κ : Type*} [Fintype κ] [DecidableEq κ]
   rw [← coeff_selectedRestriction S ι]
   simp only [map_mul, map_pow, selectedRestriction_rowAt,
     selectedRestriction_deletedQuadratic S ι W p hp]
-  rw [show selectedRestriction S ι (MvPolynomial.C ((k.factorial : K)⁻¹)) =
-    MvPolynomial.C ((k.factorial : K)⁻¹) from MvPolynomial.killCompl_C _ _]
+  rw [show selectedRestriction S ι (𝒢              ((k.factorial : K)⁻¹)) =
+    𝒢              ((k.factorial : K)⁻¹) from 𝓗                        _ _]
 noncomputable def retainedSites (p : V N) : Finset (V N) :=
   ((qD N).erase p).toFinset
 theorem root_not_mem_retainedSites (p : V N) : p ∉ retainedSites p := by
-  simpa only [retainedSites, List.mem_toFinset] using
+  simpa only [retainedSites, 𝒵                ] using
     (qT N).not_mem_erase (a := p)
 theorem zH (p : V N) : (retainedSites p).card = N - 1 := by
-  rw [retainedSites, List.toFinset_card_of_nodup ((qT N).erase p),
-    List.length_erase_of_mem (qf p)]
+  rw [retainedSites, 𝔓                           ((qT N).erase p),
+    𝒸                        (qf p)]
   simp
 theorem zW (k r : ℕ) (hr : r ≤ k)
     (W : qA (2 * (k + 1)) D K) (p : V (2 * (k + 1)))
@@ -4894,9 +4911,9 @@ theorem zW (k r : ℕ) (hr : r ≤ k)
       (Sum.elim (fun q : ↥(retainedSites p) =>
         physicalBasis (qc (retainedSites p) ι q))
         (fun _ : Fin (2 * r + 1) => physicalRoot p a)) =
-      MvPolynomial.eval a (oddResponsePolynomial W p k r ι) := by
+      𝒥                 a (oddResponsePolynomial W p k r ι) := by
   rw [centeredMoment_selected_roots (retainedSites p) ι W p a (k - r) (2 * r + 1)
-    (by rw [zH]; omega) (Fintype.card_fin _) (root_not_mem_retainedSites p)]
+    (by rw [zH]; omega) (𝓺                _) (root_not_mem_retainedSites p)]
   rw [ze]
   simp only [oddResponse, hr, if_true, qe]
   rw [wordExponent_eq_finset_sum ι _ ((qT _).erase p)]
@@ -4908,83 +4925,83 @@ open MatchingModel SiteAlgebra
 open scoped BigOperators
 variable {K A σ : Type*} [Field K] [CharZero K] [CommRing A] [Algebra K A]
 noncomputable def dividedPower (P : MvPolynomial σ A) (n : ℕ) : MvPolynomial σ A :=
-  MvPolynomial.C (algebraMap K A ((n.factorial : K)⁻¹)) * P ^ n
+  𝒢              (algebraMap K A ((n.factorial : K)⁻¹)) * P ^ n
 omit [CharZero K] in
 @[simp] theorem dividedPower_zero (P : MvPolynomial σ A) :
     dividedPower (K := K) P 0 = 1 := by simp [dividedPower]
 theorem factorial_inverse_succ (n : ℕ) :
     (((n + 1).factorial : K)⁻¹) * (n + 1 : K) = (n.factorial : K)⁻¹ := by
   have hn : (n + 1 : K) ≠ 0 := Nat.cast_add_one_ne_zero n
-  have hf : (n.factorial : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
-  rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
+  have hf : (n.factorial : K) ≠ 0 := 𝓅.mpr                (𝓀                     n)
+  rw [𝓳                 , 𝔣           , 𝔖           , 𝓽           ]
   field_simp
 theorem zq (P : MvPolynomial σ A) (z : σ) (n : ℕ) :
-    MvPolynomial.pderiv z (dividedPower (K := K) P (n + 1)) =
-      dividedPower (K := K) P n * MvPolynomial.pderiv z P := by
+    𝒱                   z (dividedPower (K := K) P (n + 1)) =
+      dividedPower (K := K) P n * 𝒱                   z P := by
   have hscalar : algebraMap K A (((n + 1).factorial : K)⁻¹) * (n + 1 : A) =
       algebraMap K A ((n.factorial : K)⁻¹) := by
     simpa only [map_mul, map_add, map_natCast, map_one] using
       congrArg (algebraMap K A) (factorial_inverse_succ (K := K) n)
-  simp only [dividedPower, MvPolynomial.pderiv_C_mul, Derivation.leibniz_pow,
-    Nat.add_sub_cancel, smul_eq_mul]
-  have hC : MvPolynomial.C (algebraMap K A (((n + 1).factorial : K)⁻¹)) *
-      MvPolynomial.C (n + 1 : A) =
-      (MvPolynomial.C (algebraMap K A ((n.factorial : K)⁻¹)) : MvPolynomial σ A) := by
+  simp only [dividedPower, 𝔉                        , Derivation.leibniz_pow,
+    𝔘                 , smul_eq_mul]
+  have hC : 𝒢              (algebraMap K A (((n + 1).factorial : K)⁻¹)) *
+      𝒢              (n + 1 : A) =
+      (𝒢              (algebraMap K A ((n.factorial : K)⁻¹)) : MvPolynomial σ A) := by
     rw [← map_mul, hscalar]
   calc
-    _ = (MvPolynomial.C (algebraMap K A (((n + 1).factorial : K)⁻¹)) *
-      MvPolynomial.C (n + 1 : A)) * P ^ n * MvPolynomial.pderiv z P := by
+    _ = (𝒢              (algebraMap K A (((n + 1).factorial : K)⁻¹)) *
+      𝒢              (n + 1 : A)) * P ^ n * 𝒱                   z P := by
         simp only [map_add, map_natCast, map_one]
         ring
     _ = _ := by rw [hC]
 noncomputable def oddResponse (m : ℕ) (Q L : MvPolynomial σ A) : MvPolynomial σ A :=
-  ∑ r ∈ Finset.range (m + 1),
+  ∑ r ∈ 𝓊            (m + 1),
     dividedPower (K := K) L (2 * r + 1) * dividedPower (K := K) Q (m - r)
 noncomputable def evenResponse (m : ℕ) (Q L : MvPolynomial σ A) : MvPolynomial σ A :=
-  ∑ r ∈ Finset.range (m + 1),
+  ∑ r ∈ 𝓊            (m + 1),
     dividedPower (K := K) L (2 * r) * dividedPower (K := K) Q (m - r)
 noncomputable def lowerOddResponse (m : ℕ) (Q L : MvPolynomial σ A) : MvPolynomial σ A :=
-  ∑ r ∈ Finset.range m,
+  ∑ r ∈ 𝓊            m,
     dividedPower (K := K) L (2 * r + 1) * dividedPower (K := K) Q (m - 1 - r)
 theorem pderiv_oddResponse (m : ℕ) (Q L : MvPolynomial σ A) (z : σ) :
-    MvPolynomial.pderiv z (oddResponse (K := K) m Q L) =
-      MvPolynomial.pderiv z L * evenResponse (K := K) m Q L +
-      MvPolynomial.pderiv z Q * lowerOddResponse (K := K) m Q L := by
+    𝒱                   z (oddResponse (K := K) m Q L) =
+      𝒱                   z L * evenResponse (K := K) m Q L +
+      𝒱                   z Q * lowerOddResponse (K := K) m Q L := by
   classical
   unfold oddResponse
-  simp only [map_sum, MvPolynomial.pderiv_mul, zq,
-    Finset.sum_add_distrib]
+  simp only [map_sum, 𝓩                      , zq,
+    𝒴                     ]
   congr 1
-  · simp only [evenResponse, Finset.mul_sum]
-    apply Finset.sum_congr rfl
+  · simp only [evenResponse, 𝓇             ]
+    apply 𝒪                rfl
     intro r _
     ring
-  · rw [Finset.sum_range_succ]
-    simp only [Nat.sub_self, dividedPower_zero, MvPolynomial.pderiv_one, mul_zero, add_zero]
-    simp only [lowerOddResponse, Finset.mul_sum]
-    apply Finset.sum_congr rfl
+  · rw [𝓨                    ]
+    simp only [Nat.sub_self, dividedPower_zero, 𝕆                      , mul_zero, add_zero]
+    simp only [lowerOddResponse, 𝓇             ]
+    apply 𝒪                rfl
     intro r hr
-    have hrm : r < m := Finset.mem_range.mp hr
+    have hrm : r < m := 𝓉.mp                hr
     have hpow : m - r = (m - 1 - r) + 1 := by omega
     rw [hpow, zq]
     ring
 theorem pderiv_evenResponse_of_pderiv_quadratic_zero
     (m : ℕ) (Q L : MvPolynomial σ A) (z : σ)
-    (hQ : MvPolynomial.pderiv z Q = 0) :
-    MvPolynomial.pderiv z (evenResponse (K := K) m Q L) =
-      MvPolynomial.pderiv z L * lowerOddResponse (K := K) m Q L := by
+    (hQ : 𝒱                   z Q = 0) :
+    𝒱                   z (evenResponse (K := K) m Q L) =
+      𝒱                   z L * lowerOddResponse (K := K) m Q L := by
   classical
-  have hDQ : ∀ n, MvPolynomial.pderiv z (dividedPower (K := K) Q n) = 0 := by
+  have hDQ : ∀ n, 𝒱                   z (dividedPower (K := K) Q n) = 0 := by
     intro n
     cases n with
     | zero => simp
     | succ n => rw [zq, hQ, mul_zero]
   unfold evenResponse
-  simp only [map_sum, MvPolynomial.pderiv_mul, hDQ, mul_zero, add_zero]
-  rw [Finset.sum_range_succ']
-  simp only [Nat.mul_zero, dividedPower_zero, MvPolynomial.pderiv_one, zero_mul, add_zero]
-  simp only [lowerOddResponse, Finset.mul_sum]
-  apply Finset.sum_congr rfl
+  simp only [map_sum, 𝓩                      , hDQ, mul_zero, add_zero]
+  rw [Į                     ]
+  simp only [𝕞           , dividedPower_zero, 𝕆                      , zero_mul, add_zero]
+  simp only [lowerOddResponse, 𝓇             ]
+  apply 𝒪                rfl
   intro r _
   have heven : 2 * (r + 1) = (2 * r + 1) + 1 := by omega
   have hsub : m - (r + 1) = m - 1 - r := by omega
@@ -4993,8 +5010,8 @@ theorem pderiv_evenResponse_of_pderiv_quadratic_zero
 section Maps
 variable {B τ : Type*} [CommRing B] [Algebra K B]
     (f : MvPolynomial σ A →+* MvPolynomial τ B)
-    (hf : ∀ a : K, f (MvPolynomial.C (algebraMap K A a)) =
-      MvPolynomial.C (algebraMap K B a))
+    (hf : ∀ a : K, f (𝒢              (algebraMap K A a)) =
+      𝒢              (algebraMap K B a))
 include hf
 omit [CharZero K] in
 theorem map_dividedPower (P : MvPolynomial σ A) (n : ℕ) :
@@ -5025,10 +5042,10 @@ section RootAlgebra
 variable {R : Type*} [Field R] {N D : ℕ}
 theorem pderiv_eraseSite_of_ne (P : qB N D R)
     (p q : V N) (h : Fin D) (hpq : p ≠ q) :
-    MvPolynomial.pderiv (q, h) (RootResponse.eraseSite p P) =
-      RootResponse.eraseSite p (MvPolynomial.pderiv (q, h) P) := by
+    𝒱                   (q, h) (RootResponse.eraseSite p P) =
+      RootResponse.eraseSite p (𝒱                   (q, h) P) := by
   classical
-  induction P using MvPolynomial.induction_on with
+  induction P using 𝒻                         with
   | C a => simp
   | add P Q hP hQ => simp only [map_add, hP, hQ]
   | mul_X P z hP =>
@@ -5037,21 +5054,21 @@ theorem pderiv_eraseSite_of_ne (P : qB N D R)
         intro heq
         have := congrArg Prod.fst heq
         exact hpq (hz.symm.trans this.symm)
-      simp [RootResponse.eraseSite_X, hz, MvPolynomial.pderiv_X, hzq]
+      simp [RootResponse.eraseSite_X, hz, 𝔂                    , hzq]
     · simp only [map_mul, RootResponse.eraseSite_X, if_neg hz,
-        MvPolynomial.pderiv_mul, map_add, hP]
+        𝓩                      , map_add, hP]
       by_cases heq : (q, h) = z
-      · simp [MvPolynomial.pderiv_X, heq]
-      · simp [MvPolynomial.pderiv_X, heq]
+      · simp [𝔂                    , heq]
+      · simp [𝔂                    , heq]
 theorem pderiv_rowPolynomial
     (S : qC N D → qC N D → R) (z t : qC N D) :
-    MvPolynomial.pderiv t (rowPolynomial S z) = MvPolynomial.C (S z t) := by
+    𝒱                   t (rowPolynomial S z) = 𝒢              (S z t) := by
   classical
-  simp [rowPolynomial, MvPolynomial.pderiv_X, Pi.single_apply]
+  simp [rowPolynomial, 𝔂                    , Pi.single_apply]
 theorem rootExtract_rowPolynomial
     (S : qC N D → qC N D → R) (z : qC N D)
     (q : V N) (h : Fin D) :
-    RootResponse.rootExtract q h (rowPolynomial S z) = MvPolynomial.C (S z (q, h)) := by
+    RootResponse.rootExtract q h (rowPolynomial S z) = 𝒢              (S z (q, h)) := by
   rw [RootResponse.rootExtract, pderiv_rowPolynomial, RootResponse.eraseSite_C]
 end RootAlgebra
 theorem rootExtract_deletedQuadratic {N D : ℕ} (W : qA N D K)
@@ -5068,18 +5085,18 @@ open WickCovariance WickCoefficientBridge WickRootBridge WickShiftedBridge
 variable {K E ι : Type*} [Field K] [CharZero K]
   [AddCommGroup E] [Module K E] [Fintype ι]
 theorem sum_range_pairs {A : Type*} [AddCommMonoid A] (f : ℕ → A) (m : ℕ) :
-    (∑ d ∈ Finset.range (2 * m), f d) =
-      ∑ r ∈ Finset.range m, (f (2 * r) + f (2 * r + 1)) := by
+    (∑ d ∈ 𝓊            (2 * m), f d) =
+      ∑ r ∈ 𝓊            m, (f (2 * r) + f (2 * r + 1)) := by
   induction m with
   | zero => simp
   | succ m ih =>
     rw [show 2 * (m + 1) = (2 * m + 1) + 1 by omega,
-      Finset.sum_range_succ, Finset.sum_range_succ, ih, Finset.sum_range_succ]
+      𝓨                    , 𝓨                    , ih, 𝓨                    ]
     exact add_assoc _ _ _
 omit [CharZero K] in
 theorem meanSlice_odd_eq_zero (B : E →ₗ[K] E →ₗ[K] K)
     (μ : E →ₗ[K] K) (v : ι → E) (m r : ℕ)
-    (hcard : Fintype.card ι = 2 * m) (hr : r < m) :
+    (hcard : 𝒦            ι = 2 * m) (hr : r < m) :
     meanSlice B μ (2 * r + 1) v = 0 := by
   apply meanSlice_eq_zero_of_odd
   rw [hcard]
@@ -5088,7 +5105,7 @@ theorem meanSlice_odd_eq_zero (B : E →ₗ[K] E →ₗ[K] K)
 omit [CharZero K] in
 theorem meanSlice_even_eq_zero (B : E →ₗ[K] E →ₗ[K] K)
     (μ : E →ₗ[K] K) (v : ι → E) (m r : ℕ)
-    (hcard : Fintype.card ι = 2 * m + 1) (hr : r ≤ m) :
+    (hcard : 𝒦            ι = 2 * m + 1) (hr : r ≤ m) :
     meanSlice B μ (2 * r) v = 0 := by
   apply meanSlice_eq_zero_of_odd
   rw [hcard]
@@ -5096,26 +5113,26 @@ theorem meanSlice_even_eq_zero (B : E →ₗ[K] E →ₗ[K] K)
   omega
 theorem shiftedMoment_eq_evenResponse (B : E →ₗ[K] E →ₗ[K] K)
     (μ : E →ₗ[K] K) (v : ι → E) (m : ℕ)
-    (hcard : Fintype.card ι = 2 * m) :
+    (hcard : 𝒦            ι = 2 * m) :
     shiftedMoment B μ v =
-      MvPolynomial.coeff (topExponent ι)
+      𝒞                  (topExponent ι)
         (EvenResponse.evenResponse (K := K) m
           (symmetricQuadratic (fun i j => B (v i) (v j)))
           (linearPolynomial (fun i => μ (v i)))) := by
-  rw [zk, hcard, Finset.sum_range_succ, sum_range_pairs]
-  have hsum : (∑ r ∈ Finset.range m,
+  rw [zk, hcard, 𝓨                    , sum_range_pairs]
+  have hsum : (∑ r ∈ 𝓊            m,
       (meanSlice B μ (2 * r) v + meanSlice B μ (2 * r + 1) v)) =
-      ∑ r ∈ Finset.range m, meanSlice B μ (2 * r) v := by
-    apply Finset.sum_congr rfl
+      ∑ r ∈ 𝓊            m, meanSlice B μ (2 * r) v := by
+    apply 𝒪                rfl
     intro r hr
-    rw [meanSlice_odd_eq_zero B μ v m r hcard (Finset.mem_range.mp hr), add_zero]
-  rw [hsum, ← Finset.sum_range_succ]
-  simp only [EvenResponse.evenResponse, MvPolynomial.coeff_sum]
-  apply Finset.sum_congr rfl
+    rw [meanSlice_odd_eq_zero B μ v m r hcard (𝓉.mp                hr), add_zero]
+  rw [hsum, ← 𝓨                    ]
+  simp only [EvenResponse.evenResponse, 𝓆                     ]
+  apply 𝒪                rfl
   intro r hr
-  have hrm : r ≤ m := by simpa using Finset.mem_range.mp hr
+  have hrm : r ≤ m := by simpa using 𝓉.mp                hr
   rw [meanSlice_eq_coeff B μ v (2 * r) (m - r) (by omega)]
-  simp only [EvenResponse.dividedPower, dividedQuadratic, Algebra.algebraMap_self,
+  simp only [EvenResponse.dividedPower, dividedQuadratic, 𝓫                      ,
     RingHom.id_apply]
 end Krenn.WickEvenResponse
 namespace Krenn.PhysicalReflection
@@ -5137,7 +5154,7 @@ theorem pairing_reindex (e : ι ≃ κ) (P Q : BinaryPairing.Tensor κ K) :
       (fun w => Q (reindexWord e w)) = BinaryPairing.pairing P Q := by
   classical
   rw [BinaryPairing.pairing, BinaryPairing.pairing]
-  apply Fintype.sum_equiv (reindexWord e)
+  apply 𝓁                 (reindexWord e)
   intro w
   rw [sign_reindexWord]
   rfl
@@ -5158,27 +5175,27 @@ theorem indexedMomentTensor_reindex {η : Type*} [Fintype η]
     (Sum.elim (fun i => if reindexWord e w i then v i else u i) z) using 1
   congr 1
   funext i
-  cases i <;> simp [reindexWord, Function.comp_def]
+  cases i <;> simp [reindexWord, 𝔰                ]
 theorem pairing_indexedMoment_roots_eq_zero (B : E →ₗ[K] E →ₗ[K] K)
-    (u v : ι → E) (g : E) (p : ℕ) (hι : Odd (Fintype.card ι)) :
+    (u v : ι → E) (g : E) (p : ℕ) (hι : Odd (𝒦            ι)) :
     BinaryPairing.pairing
       (indexedMomentTensor B u v (fun _ : Fin p => g))
       (indexedMomentTensor B u v (fun _ : Fin 1 => g)) = 0 := by
   classical
-  let e := Fintype.equivFin ι
+  let e := 𝔚                ι
   let u' := u ∘ e.symm
   let v' := v ∘ e.symm
   have hreindex {η : Type} [Fintype η] (z : η → E) :
       indexedMomentTensor B u v z =
-        fun w => momentTensor B (Fintype.card ι) u' v' z (reindexWord e w) := by
+        fun w => momentTensor B (𝒦            ι) u' v' z (reindexWord e w) := by
     funext w
     convert! indexedMomentTensor_reindex B e u' v' z w using 1
-    simp [u', v', Function.comp_def]
+    simp [u', v', 𝔰                ]
   rw [hreindex (fun _ : Fin p => g), hreindex (fun _ : Fin 1 => g), pairing_reindex e]
-  have hunit : momentTensor B (Fintype.card ι) u' v' (fun _ : Fin 1 => g) =
-      momentTensor B (Fintype.card ι) u' v' (fun _ : Unit => g) := by
+  have hunit : momentTensor B (𝒦            ι) u' v' (fun _ : Fin 1 => g) =
+      momentTensor B (𝒦            ι) u' v' (fun _ : Unit => g) := by
     funext w
-    let t : Fin 1 ≃ Unit := Fintype.equivOfCardEq (by simp)
+    let t : Fin 1 ≃ Unit := 𝕗                     (by simp)
     unfold momentTensor
     convert! zg B (Equiv.sumCongr (Equiv.refl _) t)
       (Sum.elim (fun i => if w i then v' i else u' i) (fun _ : Unit => g)) using 1
@@ -5201,7 +5218,7 @@ noncomputable def originalResponseTensor (k : ℕ)
     (W : qA (2 * (k + 1)) D K) (p : V (2 * (k + 1))) (r : ℕ)
     (ι ρ : V (2 * (k + 1)) → Fin D) (a : Fin D → K) :
     BinaryPairing.Tensor (↥(retainedSites p)) K :=
-  fun w => MvPolynomial.eval a
+  fun w => 𝒥                 a
     (oddResponsePolynomial W p k r (receivingWord (retainedSites p) ι ρ w))
 theorem originalResponseTensor_eq_moments (k r : ℕ) (hr : r ≤ k)
     (W : qA (2 * (k + 1)) D K) (p : V (2 * (k + 1)))
@@ -5228,9 +5245,9 @@ theorem originalResponseTensor_reflection (k r : ℕ) (hr : r ≤ k)
     BinaryPairing.pairing (originalResponseTensor k W p r ι ρ a)
       (originalResponseTensor k W p 0 ι ρ a) = 0 := by
   rw [originalResponseTensor_eq_moments k r hr,
-    originalResponseTensor_eq_moments k 0 (Nat.zero_le k)]
+    originalResponseTensor_eq_moments k 0 (𝕍           k)]
   exact pairing_indexedMoment_roots_eq_zero _ _ _ _ _
-    (by simpa only [Fintype.card_coe, zH] using
+    (by simpa only [𝓙               , zH] using
       (show Odd (2 * (k + 1) - 1) from ⟨k, by omega⟩))
 omit [CharZero K] in
 theorem wordExponent_eq_constant_iff (ι : V N → Fin D) (L : List (V N))
@@ -5242,7 +5259,7 @@ theorem wordExponent_eq_constant_iff (ι : V N → Fin D) (L : List (V N))
     have hone : wordExponent ι L (q, ι q) = 1 := by
       rw [qi, hL.count, if_pos hq]
     rw [heq, qR (fun _ => h) L q (ι q) hne] at hone
-    exact Nat.one_ne_zero hone.symm
+    exact 𝔥               hone.symm
   · intro hagree
     induction L with
     | nil => rfl
@@ -5256,7 +5273,7 @@ theorem retainedCoefficient_pureRootWord_word (p : V N) (ι : V N → Fin D)
     retainedCoefficient (K := K) p ι (project (pureRootWord p h)) =
       if ∀ q ∈ (qD N).erase p, ι q = h then 1 else 0 := by
   classical
-  rw [pureRootWord, qe, MvPolynomial.coeff_monomial]
+  rw [pureRootWord, qe, 𝓍                          ]
   have heq : wordExponent (fun _ => h) ((qD N).erase p) =
       wordExponent ι ((qD N).erase p) ↔
         ∀ q ∈ (qD N).erase p, ι q = h :=
@@ -5265,7 +5282,7 @@ theorem retainedCoefficient_pureRootWord_word (p : V N) (ι : V N → Fin D)
 theorem original_linear_response (k : ℕ) (W : qA (2 * (k + 1)) D K)
     (hW : qO (2 * (k + 1)) D W) (p : V (2 * (k + 1)))
     (a : Fin D → K) (ι : V (2 * (k + 1)) → Fin D) :
-    MvPolynomial.eval a (oddResponsePolynomial W p k 0 ι) =
+    𝒥                 a (oddResponsePolynomial W p k 0 ι) =
       ∑ h, a h * if ∀ q ∈ (qD (2 * (k + 1))).erase p, ι q = h then 1 else 0 := by
   rw [ze, oddResponse_zero k W hW p a]
   change (retainedCoefficientHom p ι) _ = _
@@ -5286,7 +5303,7 @@ theorem zc (W : qA N D K) (p : V N)
     (k r : ℕ) (ι ρ : V N → Fin D)
     (h : ∀ q ∈ (qD N).erase p, ι q = ρ q) :
     oddResponsePolynomial W p k r ι = oddResponsePolynomial W p k r ρ := by
-  apply MvPolynomial.ext
+  apply 𝖎               
   intro m
   simp only [oddResponsePolynomial, coeff_coefficientPolynomial, retainedCoefficient]
   rw [wordExponent_congr_list ι ρ _ h]
@@ -5294,13 +5311,13 @@ theorem original_linear_response_of_constant (k : ℕ)
     (W : qA (2 * (k + 1)) D K) (hW : qO (2 * (k + 1)) D W)
     (p : V (2 * (k + 1))) (a : Fin D → K) (ι : V (2 * (k + 1)) → Fin D)
     (i : Fin D) (hι : ∀ q ∈ (qD (2 * (k + 1))).erase p, ι q = i) :
-    MvPolynomial.eval a (oddResponsePolynomial W p k 0 ι) = a i := by
+    𝒥                 a (oddResponsePolynomial W p k 0 ι) = a i := by
   rw [zc W p k 0 ι (fun _ => i) hι,
-    zj k W hW p i, MvPolynomial.eval_X]
+    zj k W hW p i, 𝒳                  ]
 theorem retainedSites_nonempty (k : ℕ) (p : V (2 * (k + 1))) :
     Nonempty (↥(retainedSites p)) := by
-  apply Fintype.card_pos_iff.mp
-  rw [Fintype.card_coe, zH]
+  apply 𝓸.mp                   
+  rw [𝓙               , zH]
   omega
 theorem originalResponseTensor_linear_pair (k : ℕ)
     (W : qA (2 * (k + 1)) D K) (hW : qO (2 * (k + 1)) D W)
@@ -5315,14 +5332,14 @@ theorem originalResponseTensor_linear_pair (k : ℕ)
     rw [originalResponseTensor, original_linear_response_of_constant k W hW p a _ i]
     · simp [BinaryPairing.pure, funext_iff]
     · intro q hq
-      have hqS : q ∈ retainedSites p := List.mem_toFinset.mpr hq
+      have hqS : q ∈ retainedSites p := 𝒵.mpr                 hq
       simp [receivingWord, hqS]
   · by_cases hwt : w = fun _ => true
     · subst w
       rw [originalResponseTensor, original_linear_response_of_constant k W hW p a _ j]
       · simp [BinaryPairing.pure, funext_iff]
       · intro q hq
-        have hqS : q ∈ retainedSites p := List.mem_toFinset.mpr hq
+        have hqS : q ∈ retainedSites p := 𝒵.mpr                 hq
         simp [receivingWord, hqS]
     · have htrue : ∃ q, w q = true := by
         by_contra h
@@ -5342,12 +5359,12 @@ theorem originalResponseTensor_linear_pair (k : ℕ)
       have hzero : ∀ h : Fin D, ¬∀ z ∈ (qD (2 * (k + 1))).erase p,
           receivingWord (retainedSites p) (fun _ => i) (fun _ => j) w z = h := by
         intro h hc
-        have hq' := hc q.1 (List.mem_toFinset.mp q.2)
-        have ht' := hc t.1 (List.mem_toFinset.mp t.2)
+        have hq' := hc q.1 (𝒵.mp                 q.2)
+        have ht' := hc t.1 (𝒵.mp                 t.2)
         have hj : j = h := by simpa [receivingWord, q.2, hq] using hq'
         have hi : i = h := by simpa [receivingWord, t.2, ht] using ht'
         exact hij (hi.trans hj.symm)
-      simp only [hzero, if_false, mul_zero, Finset.sum_const_zero,
+      simp only [hzero, if_false, mul_zero, 𝓏                    ,
         Pi.add_apply, Pi.smul_apply, smul_eq_mul, BinaryPairing.pure,
         if_neg hwf, if_neg hwt, mul_zero, add_zero]
 omit [CharZero K] in
@@ -5355,34 +5372,34 @@ theorem originalResponseTensor_false (k r : ℕ)
     (W : qA (2 * (k + 1)) D K) (p : V (2 * (k + 1)))
     (ι ρ : V (2 * (k + 1)) → Fin D) (a : Fin D → K) :
     originalResponseTensor k W p r ι ρ a (fun _ => false) =
-      MvPolynomial.eval a (oddResponsePolynomial W p k r ι) := by
+      𝒥                 a (oddResponsePolynomial W p k r ι) := by
   rw [originalResponseTensor]
   congr 1
   apply zc
   intro q hq
-  have hqS : q ∈ retainedSites p := List.mem_toFinset.mpr hq
+  have hqS : q ∈ retainedSites p := 𝒵.mpr                 hq
   simp [receivingWord, hqS]
 omit [CharZero K] in
 theorem originalResponseTensor_true (k r : ℕ)
     (W : qA (2 * (k + 1)) D K) (p : V (2 * (k + 1)))
     (ι ρ : V (2 * (k + 1)) → Fin D) (a : Fin D → K) :
     originalResponseTensor k W p r ι ρ a (fun _ => true) =
-      MvPolynomial.eval a (oddResponsePolynomial W p k r ρ) := by
+      𝒥                 a (oddResponsePolynomial W p k r ρ) := by
   rw [originalResponseTensor]
   congr 1
   apply zc
   intro q hq
-  have hqS : q ∈ retainedSites p := List.mem_toFinset.mpr hq
+  have hqS : q ∈ retainedSites p := 𝒵.mpr                 hq
   simp [receivingWord, hqS]
 theorem pure_response_cross (k r : ℕ) (hr : r ≤ k)
     (W : qA (2 * (k + 1)) D K) (hW : qO (2 * (k + 1)) D W)
     (p : V (2 * (k + 1))) (i j : Fin D) :
-    MvPolynomial.X i * oddResponsePolynomial W p k r (fun _ => j) =
-      MvPolynomial.X j * oddResponsePolynomial W p k r (fun _ => i) := by
+    𝒜              i * oddResponsePolynomial W p k r (fun _ => j) =
+      𝒜              j * oddResponsePolynomial W p k r (fun _ => i) := by
   by_cases hij : i = j
   · subst j
     rfl
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
   have href := originalResponseTensor_reflection k r hr W p (fun _ => i) (fun _ => j) a
   rw [originalResponseTensor_linear_pair k W hW p a i j hij,
@@ -5390,11 +5407,11 @@ theorem pure_response_cross (k r : ℕ) (hr : r ≤ k)
     BinaryPairing.pairing_smul_right, BinaryPairing.pairing_right_pure_false,
     BinaryPairing.pairing_right_pure_true, originalResponseTensor_true,
     originalResponseTensor_false] at href
-  have ho : Odd (Fintype.card (↥(retainedSites p))) := by
-    rw [Fintype.card_coe, zH]
+  have ho : Odd (𝒦            (↥(retainedSites p))) := by
+    rw [𝓙               , zH]
     exact ⟨k, by omega⟩
   rw [ho.neg_one_pow] at href
-  simp only [map_mul, MvPolynomial.eval_X]
+  simp only [map_mul, 𝒳                  ]
   linear_combination -href
 theorem originalResponseTensor_linear_mixed (k : ℕ)
     (W : qA (2 * (k + 1)) D K) (hW : qO (2 * (k + 1)) D W)
@@ -5409,7 +5426,7 @@ theorem originalResponseTensor_linear_mixed (k : ℕ)
   by_cases hwt : w = fun _ => true
   · subst w
     rw [originalResponseTensor_true, zj k W hW p h,
-      MvPolynomial.eval_X]
+      𝒳                  ]
     simp [BinaryPairing.pure]
   · have hfalse : ∃ q, w q = false := by
       by_contra hn
@@ -5423,37 +5440,37 @@ theorem originalResponseTensor_linear_mixed (k : ℕ)
         receivingWord (retainedSites p) ι (fun _ => h) w q = c := by
       intro c hc
       have ht' : ι t.1 = c := by
-        simpa [receivingWord, t.2, ht] using hc t.1 (List.mem_toFinset.mp t.2)
+        simpa [receivingWord, t.2, ht] using hc t.1 (𝒵.mp                 t.2)
       have hch : c ≠ h := by
         rw [← ht']
-        exact havoid t.1 (List.mem_toFinset.mp t.2)
+        exact havoid t.1 (𝒵.mp                 t.2)
       have hwf : ∀ q : ↥(retainedSites p), w q = false := by
         intro q
         by_cases hq : w q = true
         · have hh : h = c := by
-            simpa [receivingWord, q.2, hq] using hc q.1 (List.mem_toFinset.mp q.2)
+            simpa [receivingWord, q.2, hq] using hc q.1 (𝒵.mp                 q.2)
           exact False.elim (hch hh.symm)
         · cases heq : w q <;> simp_all
       apply hnon
       refine ⟨c, ?_⟩
       intro q hq
-      have hqS : q ∈ retainedSites p := List.mem_toFinset.mpr hq
+      have hqS : q ∈ retainedSites p := 𝒵.mpr                 hq
       simpa [receivingWord, hqS, hwf ⟨q, hqS⟩] using hc q hq
-    simp only [hzero, if_false, mul_zero, Finset.sum_const_zero,
+    simp only [hzero, if_false, mul_zero, 𝓏                    ,
       Pi.smul_apply, smul_eq_mul, BinaryPairing.pure, if_neg hwt, mul_zero]
 theorem mixed_response_cross (k r : ℕ) (hr : r ≤ k)
     (W : qA (2 * (k + 1)) D K) (hW : qO (2 * (k + 1)) D W)
     (p : V (2 * (k + 1))) (ι : V (2 * (k + 1)) → Fin D) (h : Fin D)
     (hnon : ¬∃ c, ∀ q ∈ (qD (2 * (k + 1))).erase p, ι q = c)
     (havoid : ∀ q ∈ (qD (2 * (k + 1))).erase p, ι q ≠ h) :
-    MvPolynomial.X h * oddResponsePolynomial W p k r ι = 0 := by
-  apply MvPolynomial.funext
+    𝒜              h * oddResponsePolynomial W p k r ι = 0 := by
+  apply 𝒶                  
   intro a
   have href := originalResponseTensor_reflection k r hr W p ι (fun _ => h) a
   rw [originalResponseTensor_linear_mixed k W hW p a ι h hnon havoid,
     BinaryPairing.pairing_smul_right, BinaryPairing.pairing_right_pure_true,
     originalResponseTensor_false] at href
-  simpa only [map_mul, MvPolynomial.eval_X, map_zero] using href
+  simpa only [map_mul, 𝒳                  , map_zero] using href
 end PhysicalTensors
 end Krenn.PhysicalReflection
 namespace Krenn.WholeBinaryResponse
@@ -5465,10 +5482,10 @@ variable {K : Type*} [Field K] [CharZero K] {N D : ℕ}
 noncomputable def rootVector (p : V N) : (Fin D → K) →ₗ[K] zs N D K where
   toFun := physicalRoot p
   map_add' a b := by
-    simp only [physicalRoot, Pi.add_apply, add_smul, Finset.sum_add_distrib]
+    simp only [physicalRoot, Pi.add_apply, add_smul, 𝒴                     ]
   map_smul' c a := by
     simp only [physicalRoot, Pi.smul_apply, smul_eq_mul, RingHom.id_apply,
-      Finset.smul_sum, smul_smul]
+      𝕱              , smul_smul]
 noncomputable def rootMean (W : qA N D K) (p : V N) :
     (Fin D → K) →ₗ[K] (zs N D K →ₗ[K] K) :=
   (physicalCovariance W).comp (rootVector p)
@@ -5481,28 +5498,28 @@ theorem wordExponent_congr_list (L : List (V N)) (ι ν : V N → Fin D)
   induction L with
   | nil => rfl
   | cons v L ih =>
-    simp only [wordExponent, h v (List.mem_cons_self ..)]
-    rw [ih (fun w hw => h w (List.mem_cons_of_mem _ hw))]
+    simp only [wordExponent, h v (𝒯                  ..)]
+    rw [ih (fun w hw => h w (𝓜                    _ hw))]
 theorem oddResponsePolynomial_congr (W : qA N D K) (p : V N)
     (m r : ℕ) (ι ν : V N → Fin D)
     (h : ∀ v ∈ retainedSites p, ι v = ν v) :
     oddResponsePolynomial W p m r ι = oddResponsePolynomial W p m r ν := by
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
   simp only [ze, retainedCoefficient]
   congr 1
-  exact wordExponent_congr_list _ _ _ (fun v hv => h v (List.mem_toFinset.mpr hv))
+  exact wordExponent_congr_list _ _ _ (fun v hv => h v (𝒵.mpr                 hv))
 theorem meanSlice_eq_isotropic_root_moment {E ι : Type*}
     [AddCommGroup E] [Module K E] [Fintype ι]
     (B : E →ₗ[K] E →ₗ[K] K) (v : ι → E) (g : E) (k d : ℕ)
-    (hcard : Fintype.card ι = 2 * k + d)
+    (hcard : 𝒦            ι = 2 * k + d)
     (hgg : B g g = 0) (hcross : ∀ i, B (v i) g = B g (v i)) :
     meanSlice B (B g) d v = ((d.factorial : K)⁻¹) *
       centeredMoment B (Sum.elim v (fun _ : Fin d => g)) := by
   classical
   rw [meanSlice_eq_coeff B (B g) v d k (by omega),
-    centeredMoment_isotropic_roots B v g k d hcard (Fintype.card_fin _) hgg hcross]
-  rw [← MvPolynomial.coeff_C_mul]
+    centeredMoment_isotropic_roots B v g k d hcard (𝓺                _) hgg hcross]
+  rw [← 𝒰                       ]
   unfold dividedQuadratic
   congr 1
   ring
@@ -5511,17 +5528,17 @@ theorem shiftedMoment_eq_oddResponse_sum (m : ℕ)
     (a : Fin D → K) (ι : V (2 * (m + 1)) → Fin D) :
     shiftedMoment (physicalCovariance W) (rootMean W p a)
       (fun q : ↥(retainedSites p) => physicalBasis (qc (retainedSites p) ι q)) =
-      ∑ r ∈ Finset.range (m + 1), (((2 * r + 1).factorial : K)⁻¹) *
+      ∑ r ∈ 𝓊            (m + 1), (((2 * r + 1).factorial : K)⁻¹) *
         eval a (oddResponsePolynomial W p m r ι) := by
   classical
-  have hcard : Fintype.card ↥(retainedSites p) = 2 * m + 1 := by
-    simp only [Fintype.card_coe, zH]
+  have hcard : 𝒦            ↥(retainedSites p) = 2 * m + 1 := by
+    simp only [𝓙               , zH]
     omega
   rw [zk, hcard,
     show 2 * m + 1 + 1 = 2 * (m + 1) by omega, WickEvenResponse.sum_range_pairs]
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro r hr
-  have hrm : r ≤ m := by simpa using Finset.mem_range.mp hr
+  have hrm : r ≤ m := by simpa using 𝓉.mp                hr
   rw [WickEvenResponse.meanSlice_even_eq_zero _ _ _ m r hcard hrm, zero_add,
     rootMean_apply]
   rw [meanSlice_eq_isotropic_root_moment _ _ _ (m - r) (2 * r + 1)
@@ -5541,7 +5558,7 @@ theorem responseTensor_eq_oddResponse_sum (m : ℕ)
     WickFinitePairing.responseTensor (physicalCovariance W) (rootMean W p a)
       (fun v : ↥(retainedSites p) => physicalBasis (v.1, i))
       (fun v : ↥(retainedSites p) => physicalBasis (v.1, j)) w =
-      ∑ r ∈ Finset.range (m + 1), (((2 * r + 1).factorial : K)⁻¹) *
+      ∑ r ∈ 𝓊            (m + 1), (((2 * r + 1).factorial : K)⁻¹) *
         eval a (oddResponsePolynomial W p m r (binaryWord p i j w)) := by
   rw [← shiftedMoment_eq_oddResponse_sum m W p a (binaryWord p i j w)]
   unfold WickFinitePairing.responseTensor
@@ -5571,42 +5588,42 @@ theorem actual_binary_factorization (m : ℕ)
       eval a (finiteScalarFactor m q) •
         (a i • BinaryPairing.pure false + a j • BinaryPairing.pure true) := by
   classical
-  let : Nonempty ↥(retainedSites p) := Fintype.card_pos_iff.mp (by
-    simp only [Fintype.card_coe, zH]
+  let : Nonempty ↥(retainedSites p) := 𝓸.mp                    (by
+    simp only [𝓙               , zH]
     omega)
   funext w
   rw [responseTensor_eq_oddResponse_sum]
   by_cases hw0 : w = (fun _ => false)
   · subst w
-    simp only [oddResponsePolynomial_binary_const, Bool.false_eq_true, ↓reduceIte]
-    have hsum : (∑ r ∈ Finset.range (m + 1), (((2 * r + 1).factorial : K)⁻¹) *
+    simp only [oddResponsePolynomial_binary_const, 𝔃                 , ↓reduceIte]
+    have hsum : (∑ r ∈ 𝓊            (m + 1), (((2 * r + 1).factorial : K)⁻¹) *
         eval a (oddResponsePolynomial W p m r (fun _ => i))) =
         eval a (finiteScalarFactor m q) * a i := by
-      simp only [finiteScalarFactor, map_sum, map_mul, eval_C, Finset.sum_mul]
-      apply Finset.sum_congr rfl
+      simp only [finiteScalarFactor, map_sum, map_mul, eval_C, 𝓠             ]
+      apply 𝒪                rfl
       intro r hr
-      rw [hpure r (by simpa using Finset.mem_range.mp hr), map_mul, eval_X]
+      rw [hpure r (by simpa using 𝓉.mp                hr), map_mul, eval_X]
       ring
     rw [hsum]
     simp [BinaryPairing.pure, _root_.funext_iff]
   · by_cases hw1 : w = (fun _ => true)
     · subst w
       simp only [oddResponsePolynomial_binary_const, ↓reduceIte]
-      have hsum : (∑ r ∈ Finset.range (m + 1), (((2 * r + 1).factorial : K)⁻¹) *
+      have hsum : (∑ r ∈ 𝓊            (m + 1), (((2 * r + 1).factorial : K)⁻¹) *
           eval a (oddResponsePolynomial W p m r (fun _ => j))) =
           eval a (finiteScalarFactor m q) * a j := by
-        simp only [finiteScalarFactor, map_sum, map_mul, eval_C, Finset.sum_mul]
-        apply Finset.sum_congr rfl
+        simp only [finiteScalarFactor, map_sum, map_mul, eval_C, 𝓠             ]
+        apply 𝒪                rfl
         intro r hr
-        rw [hpure r (by simpa using Finset.mem_range.mp hr), map_mul, eval_X]
+        rw [hpure r (by simpa using 𝓉.mp                hr), map_mul, eval_X]
         ring
       rw [hsum]
       simp [BinaryPairing.pure, _root_.funext_iff]
-    · have hz : (∑ r ∈ Finset.range (m + 1), (((2 * r + 1).factorial : K)⁻¹) *
+    · have hz : (∑ r ∈ 𝓊            (m + 1), (((2 * r + 1).factorial : K)⁻¹) *
           eval a (oddResponsePolynomial W p m r (binaryWord p i j w))) = 0 := by
-        apply Finset.sum_eq_zero
+        apply 𝔀                 
         intro r hr
-        rw [hmixed r (by simpa using Finset.mem_range.mp hr) w hw0 hw1, map_zero, mul_zero]
+        rw [hmixed r (by simpa using 𝓉.mp                hr) w hw0 hw1, map_zero, mul_zero]
       rw [hz]
       simp [BinaryPairing.pure, hw0, hw1]
 theorem exists_third_colour (i j : Fin 3) : ∃ h : Fin 3, h ≠ i ∧ h ≠ j := by
@@ -5631,11 +5648,11 @@ theorem binaryWord_nonconstant (p : V N) {i j : Fin D} (hij : i ≠ j)
   obtain ⟨v, hv⟩ := hf
   obtain ⟨t, ht⟩ := ht
   rintro ⟨c, hc⟩
-  have hv' := hc v (List.mem_toFinset.mp v.property)
-  have ht' := hc t (List.mem_toFinset.mp t.property)
+  have hv' := hc v (𝒵.mp                 v.property)
+  have ht' := hc t (𝒵.mp                 t.property)
   rw [binaryWord_retained, hv] at hv'
   rw [binaryWord_retained, ht] at ht'
-  simp only [Bool.false_eq_true, ↓reduceIte] at hv' ht'
+  simp only [𝔃                 , ↓reduceIte] at hv' ht'
   exact hij (hv'.trans ht'.symm)
 theorem binary_mixed_response_zero (m r : ℕ) (hr : r ≤ m)
     (W : qA (2 * (m + 1)) 3 K) (hW : qO (2 * (m + 1)) 3 W)
@@ -5648,7 +5665,7 @@ theorem binary_mixed_response_zero (m r : ℕ) (hr : r ≤ m)
   apply PhysicalReflection.mixed_response_cross m r hr W hW p _ h
   · exact binaryWord_nonconstant p hij w hw0 hw1
   · intro v hv
-    have hv' : v ∈ retainedSites p := List.mem_toFinset.mpr hv
+    have hv' : v ∈ retainedSites p := 𝒵.mpr                 hv
     simp only [binaryWord, dif_pos hv']
     split_ifs <;> exact Ne.symm ‹h ≠ _›
 theorem exists_actual_pure_factors (m : ℕ)
@@ -5680,11 +5697,11 @@ theorem pure_response_zero_of_rotation (m r : ℕ) (hr : r ≤ m) (hpos : 0 < r)
     oddResponsePolynomial W p m r (fun _ => i) = 0 := by
   classical
   obtain ⟨q, hpure, hhom, hzero⟩ := exists_actual_pure_factors m W hW p
-  let : Nonempty ↥(retainedSites p) := Fintype.card_pos_iff.mp (by
-    simp only [Fintype.card_coe, zH]
+  let : Nonempty ↥(retainedSites p) := 𝓸.mp                    (by
+    simp only [𝓙               , zH]
     omega)
-  have hodd : Odd (Fintype.card ↥(retainedSites p)) := by
-    simp only [Fintype.card_coe, zH]
+  have hodd : Odd (𝒦            ↥(retainedSites p)) := by
+    simp only [𝓙               , zH]
     exact ⟨m, by omega⟩
   have hfactor := actual_binary_factorization m W p q (0 : Fin 3) (1 : Fin 3) hpure
     (fun t ht w hw0 hw1 => binary_mixed_response_zero m t ht W hW p (by decide) w hw0 hw1)
@@ -5712,21 +5729,21 @@ theorem whole_binary_response_zero_of_rotation (m r : ℕ) (hr : r ≤ m) (hpos 
   by_cases hpure : ∃ c, ∀ q ∈ (qD (2 * (m + 1))).erase p, ι q = c
   · obtain ⟨c, hc⟩ := hpure
     rw [oddResponsePolynomial_congr W p m r ι (fun _ => c)
-      (fun v hv => hc v (List.mem_toFinset.mp hv))]
+      (fun v hv => hc v (𝒵.mp                 hv))]
     exact pure_response_zero_of_rotation m r hr hpos W hW p c s hs
   · apply mixed_response_zero m r hr W hW p ι hpure
     obtain ⟨i, j, hij⟩ := hbinary
     obtain ⟨h, hhi, hhj⟩ := exists_third_colour i j
     refine ⟨h, ?_⟩
     intro v hv
-    rcases hij v (List.mem_toFinset.mpr hv) with hvi | hvj
+    rcases hij v (𝒵.mpr                 hv) with hvi | hvj
     · rw [hvi]; exact hhi.symm
     · rw [hvj]; exact hhj.symm
-noncomputable def halfRotation : ℂ := (Real.sqrt 2 : ℂ) / 2
+noncomputable def halfRotation : ℂ := (𝕴         2 : ℂ) / 2
 theorem halfRotation_normalized : halfRotation * halfRotation + halfRotation * halfRotation = 1 := by
-  have hs : (Real.sqrt 2 : ℂ) * (Real.sqrt 2 : ℂ) = 2 := by
+  have hs : (𝕴         2 : ℂ) * (𝕴         2 : ℂ) = 2 := by
     norm_cast
-    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    nlinarith [Ń            (by norm_num : (0 : ℝ) ≤ 2)]
   unfold halfRotation
   field_simp
   linear_combination 2 * hs
@@ -5793,19 +5810,19 @@ theorem normal_form_of_wedges_and_divisibility
     (h₀₁ : M 0 1 = P 0 * Q 1 * b) (h₁₀ : M 1 0 = P 1 * Q 0 * b')
     (hP : cross₂ P (M *ᵥ P) = 0) (hQ : cross₂ Q (Mᵀ *ᵥ Q) = 0) :
     b = b' ∧ ∃ a : R, M = a • (1 : Matrix (Fin 2) (Fin 2) R) +
-      b • Matrix.vecMulVec P Q := by
+      b • 𝒽                P Q := by
   have hP' : P 0 ^ 2 * M 1 0 + P 0 * P 1 * (M 1 1 - M 0 0) -
       P 1 ^ 2 * M 0 1 = 0 := by
     calc
       _ = cross₂ P (M *ᵥ P) := by
-        simp [cross₂, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+        simp [cross₂, 𝓧            , dotProduct, Fin.sum_univ_two]
         ring
       _ = 0 := hP
   have hQ' : Q 0 ^ 2 * M 0 1 + Q 0 * Q 1 * (M 1 1 - M 0 0) -
       Q 1 ^ 2 * M 1 0 = 0 := by
     calc
       _ = cross₂ Q (Mᵀ *ᵥ Q) := by
-        simp [cross₂, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+        simp [cross₂, 𝓧            , dotProduct, Fin.sum_univ_two]
         ring
       _ = 0 := hQ
   obtain ⟨hb, a, h₀₀, h₀₁', h₁₀', h₁₁⟩ :=
@@ -5813,7 +5830,7 @@ theorem normal_form_of_wedges_and_divisibility
   refine ⟨hb, a, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.vecMulVec, h₀₀, h₀₁', h₁₀', h₁₁, mul_assoc]
+    simp [𝒽               , h₀₀, h₀₁', h₁₀', h₁₁, mul_assoc]
 end Domain
 section AdaptedFrames
 variable {K : Type*} [Field K]
@@ -5824,14 +5841,14 @@ theorem adaptedFrame_orthogonal {P : Fin 2 → K} {s : K}
     (qq P s)ᵀ * qq P s = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [qq, Matrix.mul_apply, Fin.sum_univ_two, dot₂] at * <;>
+    simp [qq, 𝓚               , Fin.sum_univ_two, dot₂] at * <;>
     field_simp
   all_goals
     try rw [hsq]
     ring
 theorem adaptedFrame_first_coordinate {P : Fin 2 → K} {s : K} :
     (qq P s *ᵥ P) 0 = 0 := by
-  simp [qq, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [qq, 𝓧            , dotProduct, Fin.sum_univ_two]
   ring
 theorem cross₂_eq_zero_of_adapted_frame
     {M N : Matrix (Fin 2) (Fin 2) K} {P : Fin 2 → K} {s : K}
@@ -5842,7 +5859,7 @@ theorem cross₂_eq_zero_of_adapted_frame
   rw [hzero] at hentry
   have hscaled : cross₂ P (M *ᵥ P) = -s ^ 2 *
       (qq P s * M * (qq P s)ᵀ) 0 1 := by
-    simp [cross₂, Matrix.mulVec, Matrix.vecMul, dotProduct, Matrix.mul_apply, qq,
+    simp [cross₂, 𝓧            , ġ            , dotProduct, 𝓚               , qq,
       Fin.sum_univ_two]
     field_simp
     ring
@@ -5852,33 +5869,33 @@ end AdaptedFrames
 noncomputable section IndependentParameters
 variable {K : Type*} [CommRing K] [IsDomain K]
 def qF : Fin 2 → MvPolynomial (Fin 4) K :=
-  ![MvPolynomial.X 0, MvPolynomial.X 1]
+  ![𝒜              0, 𝒜              1]
 def qG : Fin 2 → MvPolynomial (Fin 4) K :=
-  ![MvPolynomial.X 2, MvPolynomial.X 3]
+  ![𝒜              2, 𝒜              3]
 theorem parameterP_product_ne_zero :
     qF (K := K) 0 * qF (K := K) 1 ≠ 0 := by
-  exact mul_ne_zero (MvPolynomial.X_ne_zero 0) (MvPolynomial.X_ne_zero 1)
+  exact mul_ne_zero (𝓑                      0) (𝓑                      1)
 theorem parameterQ_product_ne_zero :
     qG (K := K) 0 * qG (K := K) 1 ≠ 0 := by
-  exact mul_ne_zero (MvPolynomial.X_ne_zero 2) (MvPolynomial.X_ne_zero 3)
+  exact mul_ne_zero (𝓑                      2) (𝓑                      3)
 theorem parameter_dot_ne_zero :
     dot₂ (qF (K := K)) (qG (K := K)) ≠ 0 := by
   intro h
-  have heval := congrArg (MvPolynomial.eval (![1, 0, 1, 0] : Fin 4 → K)) h
-  simp [dot₂, qF, qG, MvPolynomial.eval_add,
-    MvPolynomial.eval_mul, MvPolynomial.eval_X] at heval
+  have heval := congrArg (𝒥                 (![1, 0, 1, 0] : Fin 4 → K)) h
+  simp [dot₂, qF, qG, 𝔙                    ,
+    𝓥                    , 𝒳                  ] at heval
 theorem parameterP_norm_ne_zero :
     dot₂ (qF (K := K)) (qF (K := K)) ≠ 0 := by
   intro h
-  have heval := congrArg (MvPolynomial.eval (![1, 0, 0, 0] : Fin 4 → K)) h
-  simp [dot₂, qF, MvPolynomial.eval_add,
-    MvPolynomial.eval_mul, MvPolynomial.eval_X] at heval
+  have heval := congrArg (𝒥                 (![1, 0, 0, 0] : Fin 4 → K)) h
+  simp [dot₂, qF, 𝔙                    ,
+    𝓥                    , 𝒳                  ] at heval
 theorem parameterQ_norm_ne_zero :
     dot₂ (qG (K := K)) (qG (K := K)) ≠ 0 := by
   intro h
-  have heval := congrArg (MvPolynomial.eval (![0, 0, 1, 0] : Fin 4 → K)) h
-  simp [dot₂, qG, MvPolynomial.eval_add,
-    MvPolynomial.eval_mul, MvPolynomial.eval_X] at heval
+  have heval := congrArg (𝒥                 (![0, 0, 1, 0] : Fin 4 → K)) h
+  simp [dot₂, qG, 𝔙                    ,
+    𝓥                    , 𝒳                  ] at heval
 theorem polynomial_normal_form
     {M : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)}
     (h₀₁ : qF (K := K) 0 * qG (K := K) 1 ∣ M 0 1)
@@ -5887,7 +5904,7 @@ theorem polynomial_normal_form
     (hQ : cross₂ (qG (K := K)) (Mᵀ *ᵥ qG (K := K)) = 0) :
     ∃ a b : MvPolynomial (Fin 4) K,
       M = a • (1 : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)) +
-        b • Matrix.vecMulVec (qF (K := K)) (qG (K := K)) := by
+        b • 𝒽                (qF (K := K)) (qG (K := K)) := by
   obtain ⟨b, hb⟩ := h₀₁
   obtain ⟨b', hb'⟩ := h₁₀
   obtain ⟨_, a, ha⟩ := normal_form_of_wedges_and_divisibility
@@ -5901,7 +5918,7 @@ def qH (P Q : Fin 2 → K) : Fin 4 → K :=
   ![P 0, P 1, Q 0, Q 1]
 def qW (M : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K))
     (P Q : Fin 2 → K) : Matrix (Fin 2) (Fin 2) K :=
-  fun i j => MvPolynomial.eval (qH P Q) (M i j)
+  fun i j => 𝒥                 (qH P Q) (M i j)
 omit [Field K] in
 theorem columnAssignment_recover (z : Fin 4 → K) :
     qH ![z 0, z 1] ![z 2, z 3] = z := by
@@ -5909,20 +5926,20 @@ theorem columnAssignment_recover (z : Fin 4 → K) :
   fin_cases i <;> rfl
 theorem eval_right_wedge
     (M : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)) (z : Fin 4 → K) :
-    MvPolynomial.eval z (cross₂ (qF (K := K))
+    𝒥                 z (cross₂ (qF (K := K))
       (M *ᵥ qF (K := K))) =
       cross₂ ![z 0, z 1] (qW M ![z 0, z 1] ![z 2, z 3] *ᵥ ![z 0, z 1]) := by
-  simp [cross₂, qF, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
+  simp [cross₂, qF, 𝓧            , dotProduct, Fin.sum_univ_two,
     qW, columnAssignment_recover, map_sub, map_add, map_mul,
-    MvPolynomial.eval_X]
+    𝒳                  ]
 theorem eval_left_wedge
     (M : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)) (z : Fin 4 → K) :
-    MvPolynomial.eval z (cross₂ (qG (K := K))
+    𝒥                 z (cross₂ (qG (K := K))
       (Mᵀ *ᵥ qG (K := K))) =
       cross₂ ![z 2, z 3] ((qW M ![z 0, z 1] ![z 2, z 3])ᵀ *ᵥ ![z 2, z 3]) := by
-  simp [cross₂, qG, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
+  simp [cross₂, qG, 𝓧            , dotProduct, Fin.sum_univ_two,
     qW, columnAssignment_recover, map_sub, map_add, map_mul,
-    MvPolynomial.eval_X]
+    𝒳                  ]
 def qb
     (M : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)) : Prop :=
   ∀ (O : Matrix (Fin 2) (Fin 2) K) (P Q : Fin 2 → K), Oᵀ * O = 1 →
@@ -5933,14 +5950,14 @@ theorem evalAtColumns_transverse_right_zero
     {P Q : Fin 2 → K} (hp : P 0 = 0) : qW M P Q 0 1 = 0 := by
   obtain ⟨b, hb⟩ := h₀₁
   simp [qW, hb, qF, qG, qH, hp,
-    MvPolynomial.eval_mul, MvPolynomial.eval_X]
+    𝓥                    , 𝒳                  ]
 theorem evalAtColumns_transverse_left_zero
     {M : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)}
     (h₁₀ : qF (K := K) 1 * qG (K := K) 0 ∣ M 1 0)
     {P Q : Fin 2 → K} (hq : Q 0 = 0) : qW M P Q 1 0 = 0 := by
   obtain ⟨b, hb⟩ := h₁₀
   simp [qW, hb, qF, qG, qH, hq,
-    MvPolynomial.eval_mul, MvPolynomial.eval_X]
+    𝓥                    , 𝒳                  ]
 variable [IsAlgClosed K]
 theorem evaluated_right_wedge_zero
     {M : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)}
@@ -5974,7 +5991,7 @@ theorem evaluated_left_wedge_zero
       (qq Q s *ᵥ Q))ᵀ =
       qq Q s * (qW M P Q)ᵀ * (qq Q s)ᵀ := by
     rw [hrot]
-    simp [Matrix.transpose_mul, Matrix.mul_assoc]
+    simp [Ģ                   , 𝔜               ]
   apply cross₂_eq_zero_of_adapted_frame hs ht
   exact evalAtColumns_transverse_left_zero h₁₀ adaptedFrame_first_coordinate
 theorem polynomial_right_wedge_zero
@@ -5984,13 +6001,13 @@ theorem polynomial_right_wedge_zero
     cross₂ (qF (K := K)) (M *ᵥ qF (K := K)) = 0 := by
   have hprod : dot₂ (qF (K := K)) (qF (K := K)) *
       cross₂ (qF (K := K)) (M *ᵥ qF (K := K)) = 0 := by
-    apply MvPolynomial.funext
+    apply 𝒶                  
     intro z
     rw [map_zero, map_mul, eval_right_wedge]
-    have hnormeval : MvPolynomial.eval z
+    have hnormeval : 𝒥                 z
         (dot₂ (qF (K := K)) (qF (K := K))) =
         dot₂ ![z 0, z 1] ![z 0, z 1] := by
-      simp [dot₂, qF, map_add, map_mul, MvPolynomial.eval_X]
+      simp [dot₂, qF, map_add, map_mul, 𝒳                  ]
     rw [hnormeval]
     by_cases hn : dot₂ ![z 0, z 1] ![z 0, z 1] = 0
     · rw [hn, zero_mul]
@@ -6003,13 +6020,13 @@ theorem polynomial_left_wedge_zero
     cross₂ (qG (K := K)) (Mᵀ *ᵥ qG (K := K)) = 0 := by
   have hprod : dot₂ (qG (K := K)) (qG (K := K)) *
       cross₂ (qG (K := K)) (Mᵀ *ᵥ qG (K := K)) = 0 := by
-    apply MvPolynomial.funext
+    apply 𝒶                  
     intro z
     rw [map_zero, map_mul, eval_left_wedge]
-    have hnormeval : MvPolynomial.eval z
+    have hnormeval : 𝒥                 z
         (dot₂ (qG (K := K)) (qG (K := K))) =
         dot₂ ![z 2, z 3] ![z 2, z 3] := by
-      simp [dot₂, qG, map_add, map_mul, MvPolynomial.eval_X]
+      simp [dot₂, qG, map_add, map_mul, 𝒳                  ]
     rw [hnormeval]
     by_cases hn : dot₂ ![z 2, z 3] ![z 2, z 3] = 0
     · rw [hn, zero_mul]
@@ -6022,7 +6039,7 @@ theorem polynomial_normal_form_of_covariance
     (h₁₀ : qF (K := K) 1 * qG (K := K) 0 ∣ M 1 0) :
     ∃ a b : MvPolynomial (Fin 4) K,
       M = a • (1 : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)) +
-        b • Matrix.vecMulVec (qF (K := K)) (qG (K := K)) := by
+        b • 𝒽                (qF (K := K)) (qG (K := K)) := by
   exact polynomial_normal_form h₀₁ h₁₀
     (polynomial_right_wedge_zero hcov h₀₁) (polynomial_left_wedge_zero hcov h₁₀)
 end PolynomialCovariance
@@ -6034,8 +6051,8 @@ section MatrixAlgebra
 variable {R : Type*} [CommRing R] [IsDomain R]
 theorem scalar_outer_unique_of_nonzero
     {P Q : Fin 2 → R} {a b a' b' : R} (hp : P ≠ 0) (hq : Q ≠ 0)
-    (h : a • (1 : Matrix (Fin 2) (Fin 2) R) + b • Matrix.vecMulVec P Q =
-      a' • (1 : Matrix (Fin 2) (Fin 2) R) + b' • Matrix.vecMulVec P Q) :
+    (h : a • (1 : Matrix (Fin 2) (Fin 2) R) + b • 𝒽                P Q =
+      a' • (1 : Matrix (Fin 2) (Fin 2) R) + b' • 𝒽                P Q) :
     a = a' ∧ b = b' := by
   have h₀₀ := congrArg (fun M : Matrix (Fin 2) (Fin 2) R => M 0 0) h
   have h₀₁ := congrArg (fun M : Matrix (Fin 2) (Fin 2) R => M 0 1) h
@@ -6061,87 +6078,87 @@ theorem scalar_outer_unique_of_nonzero
         _ = 0 := by rw [hd₀₁, zero_mul]
     have hs' : (a - a') * (a - a') = 0 := by simpa [pow_two] using hs
     exact (mul_eq_zero.mp hs').elim id id
-  obtain ⟨i, hi⟩ := Function.ne_iff.mp hp
-  obtain ⟨j, hj⟩ := Function.ne_iff.mp hq
+  obtain ⟨i, hi⟩ := 𝕥.mp               hp
+  obtain ⟨j, hj⟩ := 𝕥.mp               hq
   have hij := congrArg (fun M : Matrix (Fin 2) (Fin 2) R => M i j) h
   have hb : b = b' := by
     apply mul_right_cancel₀ (mul_ne_zero hi hj)
-    simpa [Matrix.vecMulVec, ← ha] using hij
+    simpa [𝒽               , ← ha] using hij
   exact ⟨ha, hb⟩
 omit [IsDomain R] in
 theorem conjugate_scalar_outer
     {O : Matrix (Fin 2) (Fin 2) R} (ho : Oᵀ * O = 1)
     (P Q : Fin 2 → R) (a b : R) :
     Oᵀ * (a • (1 : Matrix (Fin 2) (Fin 2) R) +
-      b • Matrix.vecMulVec (O *ᵥ P) (O *ᵥ Q)) * O =
-      a • (1 : Matrix (Fin 2) (Fin 2) R) + b • Matrix.vecMulVec P Q := by
-  simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul,
-    Matrix.mul_one, Matrix.mul_vecMulVec, Matrix.vecMulVec_mul,
-    ← Matrix.mulVec_transpose, Matrix.mulVec_mulVec, ho, Matrix.one_mulVec]
+      b • 𝒽                (O *ᵥ P) (O *ᵥ Q)) * O =
+      a • (1 : Matrix (Fin 2) (Fin 2) R) + b • 𝒽                P Q := by
+  simp only [𝕶             , 𝕷             , 𝕮              , 𝕭              ,
+    𝕎             , ĩ                   , Ġ                   ,
+    ← Ī                      , ī                   , ho, Ħ                ]
 end MatrixAlgebra
 noncomputable section ScalarCovariance
 variable {K : Type*} [Field K]
 def zA (O : Matrix (Fin 2) (Fin 2) K) :
     MvPolynomial (Fin 4) K →+* MvPolynomial (Fin 4) K :=
-  MvPolynomial.eval₂Hom MvPolynomial.C
-    (qH ((O.map MvPolynomial.C) *ᵥ qF (K := K))
-      ((O.map MvPolynomial.C) *ᵥ qG (K := K)))
+  MvPolynomial.eval₂Hom 𝒢             
+    (qH ((O.map 𝒢             ) *ᵥ qF (K := K))
+      ((O.map 𝒢             ) *ᵥ qG (K := K)))
 def zN (p : MvPolynomial (Fin 4) K) : Prop :=
   ∀ O : Matrix (Fin 2) (Fin 2) K, Oᵀ * O = 1 → zA O p = p
 theorem eval_framePullback (O : Matrix (Fin 2) (Fin 2) K)
     (p : MvPolynomial (Fin 4) K) (z : Fin 4 → K) :
-    MvPolynomial.eval z (zA O p) =
-      MvPolynomial.eval (qH (O *ᵥ ![z 0, z 1])
+    𝒥                 z (zA O p) =
+      𝒥                 (qH (O *ᵥ ![z 0, z 1])
         (O *ᵥ ![z 2, z 3])) p := by
-  change MvPolynomial.eval z (MvPolynomial.eval₂ MvPolynomial.C _ p) = _
-  rw [← MvPolynomial.eval_assoc]
-  have hassign : MvPolynomial.eval z ∘
-      qH ((O.map MvPolynomial.C) *ᵥ qF (K := K))
-        ((O.map MvPolynomial.C) *ᵥ qG (K := K)) =
+  change 𝒥                 z (MvPolynomial.eval₂ 𝒢              _ p) = _
+  rw [← 𝓎                      ]
+  have hassign : 𝒥                 z ∘
+      qH ((O.map 𝒢             ) *ᵥ qF (K := K))
+        ((O.map 𝒢             ) *ᵥ qG (K := K)) =
       qH (O *ᵥ ![z 0, z 1]) (O *ᵥ ![z 2, z 3]) := by
     ext i
     fin_cases i <;>
-      simp [qH, qF, qG, Matrix.mulVec, dotProduct,
-        Fin.sum_univ_two, map_add, map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X]
+      simp [qH, qF, qG, 𝓧            , dotProduct,
+        Fin.sum_univ_two, map_add, map_mul, 𝓛                  , 𝒳                  ]
   rw [hassign]
 theorem eval_normal_form
     {M : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)}
     {a b : MvPolynomial (Fin 4) K}
     (hm : M = a • (1 : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)) +
-      b • Matrix.vecMulVec (qF (K := K)) (qG (K := K)))
+      b • 𝒽                (qF (K := K)) (qG (K := K)))
     (P Q : Fin 2 → K) :
     qW M P Q =
-      MvPolynomial.eval (qH P Q) a • (1 : Matrix (Fin 2) (Fin 2) K) +
-      MvPolynomial.eval (qH P Q) b • Matrix.vecMulVec P Q := by
+      𝒥                 (qH P Q) a • (1 : Matrix (Fin 2) (Fin 2) K) +
+      𝒥                 (qH P Q) b • 𝒽                P Q := by
   rw [hm]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [qW, qH, qF, qG, Matrix.vecMulVec,
-      map_add, map_mul, MvPolynomial.eval_X]
+    simp [qW, qH, qF, qG, 𝒽               ,
+      map_add, map_mul, 𝒳                  ]
 theorem evaluated_coefficients_invariant
     {M : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)}
     {a b : MvPolynomial (Fin 4) K} (hcov : qb M)
     (hm : M = a • (1 : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)) +
-      b • Matrix.vecMulVec (qF (K := K)) (qG (K := K)))
+      b • 𝒽                (qF (K := K)) (qG (K := K)))
     {O : Matrix (Fin 2) (Fin 2) K} (ho : Oᵀ * O = 1)
     {P Q : Fin 2 → K} (hp : P ≠ 0) (hq : Q ≠ 0) :
-    MvPolynomial.eval (qH (O *ᵥ P) (O *ᵥ Q)) a =
-        MvPolynomial.eval (qH P Q) a ∧
-      MvPolynomial.eval (qH (O *ᵥ P) (O *ᵥ Q)) b =
-        MvPolynomial.eval (qH P Q) b := by
+    𝒥                 (qH (O *ᵥ P) (O *ᵥ Q)) a =
+        𝒥                 (qH P Q) a ∧
+      𝒥                 (qH (O *ᵥ P) (O *ᵥ Q)) b =
+        𝒥                 (qH P Q) b := by
   have hforms :
-      MvPolynomial.eval (qH (O *ᵥ P) (O *ᵥ Q)) a •
+      𝒥                 (qH (O *ᵥ P) (O *ᵥ Q)) a •
           (1 : Matrix (Fin 2) (Fin 2) K) +
-        MvPolynomial.eval (qH (O *ᵥ P) (O *ᵥ Q)) b •
-          Matrix.vecMulVec P Q =
-      MvPolynomial.eval (qH P Q) a • (1 : Matrix (Fin 2) (Fin 2) K) +
-        MvPolynomial.eval (qH P Q) b • Matrix.vecMulVec P Q := by
+        𝒥                 (qH (O *ᵥ P) (O *ᵥ Q)) b •
+          𝒽                P Q =
+      𝒥                 (qH P Q) a • (1 : Matrix (Fin 2) (Fin 2) K) +
+        𝒥                 (qH P Q) b • 𝒽                P Q := by
     calc
       _ = Oᵀ * qW M (O *ᵥ P) (O *ᵥ Q) * O := by
         rw [eval_normal_form hm, conjugate_scalar_outer ho]
       _ = Oᵀ * (O * qW M P Q * Oᵀ) * O := by rw [hcov O P Q ho]
       _ = (Oᵀ * O) * qW M P Q * (Oᵀ * O) := by
-        simp only [Matrix.mul_assoc]
+        simp only [𝔜               ]
       _ = qW M P Q := by rw [ho]; simp
       _ = _ := eval_normal_form hm P Q
   exact scalar_outer_unique_of_nonzero hp hq hforms
@@ -6150,33 +6167,33 @@ theorem normal_form_coefficients_invariant
     {M : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)}
     {a b : MvPolynomial (Fin 4) K} (hcov : qb M)
     (hm : M = a • (1 : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)) +
-      b • Matrix.vecMulVec (qF (K := K)) (qG (K := K))) :
+      b • 𝒽                (qF (K := K)) (qG (K := K))) :
     zN a ∧ zN b := by
   have hext (p : MvPolynomial (Fin 4) K)
       (hp : ∀ (O : Matrix (Fin 2) (Fin 2) K), Oᵀ * O = 1 →
         ∀ (P Q : Fin 2 → K), P ≠ 0 → Q ≠ 0 →
-          MvPolynomial.eval (qH (O *ᵥ P) (O *ᵥ Q)) p =
-            MvPolynomial.eval (qH P Q) p) : zN p := by
+          𝒥                 (qH (O *ᵥ P) (O *ᵥ Q)) p =
+            𝒥                 (qH P Q) p) : zN p := by
     intro O ho
     have hprod :
         (dot₂ (qF (K := K)) (qF (K := K)) *
           dot₂ (qG (K := K)) (qG (K := K))) *
           (zA O p - p) = 0 := by
-      apply MvPolynomial.funext
+      apply 𝒶                  
       intro z
       simp only [map_mul, map_sub, map_zero, eval_framePullback]
-      have hrecover : MvPolynomial.eval z p =
-          MvPolynomial.eval (qH ![z 0, z 1] ![z 2, z 3]) p := by
+      have hrecover : 𝒥                 z p =
+          𝒥                 (qH ![z 0, z 1] ![z 2, z 3]) p := by
         rw [columnAssignment_recover]
       rw [hrecover]
-      have hevalP : MvPolynomial.eval z
+      have hevalP : 𝒥                 z
           (dot₂ (qF (K := K)) (qF (K := K))) =
           dot₂ ![z 0, z 1] ![z 0, z 1] := by
-        simp [dot₂, qF, map_add, map_mul, MvPolynomial.eval_X]
-      have hevalQ : MvPolynomial.eval z
+        simp [dot₂, qF, map_add, map_mul, 𝒳                  ]
+      have hevalQ : 𝒥                 z
           (dot₂ (qG (K := K)) (qG (K := K))) =
           dot₂ ![z 2, z 3] ![z 2, z 3] := by
-        simp [dot₂, qG, map_add, map_mul, MvPolynomial.eval_X]
+        simp [dot₂, qG, map_add, map_mul, 𝒳                  ]
       rw [hevalP, hevalQ]
       by_cases hP : dot₂ ![z 0, z 1] ![z 0, z 1] = 0
       · rw [hP, zero_mul, zero_mul]
@@ -6206,37 +6223,37 @@ end ScalarCovariance
 noncomputable section GramMaps
 variable {K : Type*} [CommRing K]
 def gramMap : MvPolynomial (Fin 3) K →+* MvPolynomial (Fin 4) K :=
-  MvPolynomial.eval₂Hom MvPolynomial.C
+  MvPolynomial.eval₂Hom 𝒢             
     ![dot₂ (qF (K := K)) (qF (K := K)),
       dot₂ (qG (K := K)) (qG (K := K)),
       dot₂ (qF (K := K)) (qG (K := K))]
 def qn : MvPolynomial (Fin 3) K →+* MvPolynomial (Fin 3) K :=
-  MvPolynomial.eval₂Hom MvPolynomial.C
-    ![MvPolynomial.X 0 ^ 2 + MvPolynomial.X 1 ^ 2,
-      MvPolynomial.X 2 ^ 2, MvPolynomial.X 1 * MvPolynomial.X 2]
+  MvPolynomial.eval₂Hom 𝒢             
+    ![𝒜              0 ^ 2 + 𝒜              1 ^ 2,
+      𝒜              2 ^ 2, 𝒜              1 * 𝒜              2]
 def qN : MvPolynomial (Fin 4) K →+* MvPolynomial (Fin 3) K :=
-  MvPolynomial.eval₂Hom MvPolynomial.C
-    ![MvPolynomial.X 0, MvPolynomial.X 1, 0, MvPolynomial.X 2]
+  MvPolynomial.eval₂Hom 𝒢             
+    ![𝒜              0, 𝒜              1, 0, 𝒜              2]
 theorem axisRestriction_comp_gramMap :
     (qN (K := K)).comp gramMap = qn := by
-  apply MvPolynomial.ringHom_ext
+  apply 𝓈                       
   · intro r
     simp [qN, gramMap, qn]
   · intro i
     fin_cases i <;>
       simp [qN, gramMap, qn, dot₂, qF, qG, pow_two]
 theorem eval_axisGramMap (p : MvPolynomial (Fin 3) K) (z : Fin 3 → K) :
-    MvPolynomial.eval z (qn p) =
-      MvPolynomial.eval ![z 0 ^ 2 + z 1 ^ 2, z 2 ^ 2, z 1 * z 2] p := by
-  change MvPolynomial.eval z (MvPolynomial.eval₂ MvPolynomial.C _ p) = _
-  rw [← MvPolynomial.eval_assoc]
-  have hassign : MvPolynomial.eval z ∘
-      (![MvPolynomial.X 0 ^ 2 + MvPolynomial.X 1 ^ 2,
-        MvPolynomial.X 2 ^ 2, MvPolynomial.X 1 * MvPolynomial.X 2] :
+    𝒥                 z (qn p) =
+      𝒥                 ![z 0 ^ 2 + z 1 ^ 2, z 2 ^ 2, z 1 * z 2] p := by
+  change 𝒥                 z (MvPolynomial.eval₂ 𝒢              _ p) = _
+  rw [← 𝓎                      ]
+  have hassign : 𝒥                 z ∘
+      (![𝒜              0 ^ 2 + 𝒜              1 ^ 2,
+        𝒜              2 ^ 2, 𝒜              1 * 𝒜              2] :
           Fin 3 → MvPolynomial (Fin 3) K) =
       ![z 0 ^ 2 + z 1 ^ 2, z 2 ^ 2, z 1 * z 2] := by
     ext i
-    fin_cases i <;> simp [map_add, map_mul, map_pow, MvPolynomial.eval_X]
+    fin_cases i <;> simp [map_add, map_mul, map_pow, 𝒳                  ]
   rw [hassign]
 end GramMaps
 noncomputable section GramInjectivity
@@ -6260,19 +6277,19 @@ theorem exists_axis_gram_preimage (z : Fin 3 → K) (hτ : z 1 ≠ 0) :
   · exact hv
   · change (z 2 / v) * v = z 2
     simp [hv0]
-theorem axisGramMap_injective : Function.Injective (qn (K := K)) := by
+theorem axisGramMap_injective : 𝒿                  (qn (K := K)) := by
   have hker (p : MvPolynomial (Fin 3) K) (hp : qn p = 0) : p = 0 := by
-    have hprod : MvPolynomial.X 1 * p = 0 := by
-      apply MvPolynomial.funext
+    have hprod : 𝒜              1 * p = 0 := by
+      apply 𝒶                  
       intro z
-      rw [map_zero, map_mul, MvPolynomial.eval_X]
+      rw [map_zero, map_mul, 𝒳                  ]
       by_cases hz : z 1 = 0
       · rw [hz, zero_mul]
       obtain ⟨w, hw⟩ := exists_axis_gram_preimage z hz
-      have heval := congrArg (MvPolynomial.eval w) hp
+      have heval := congrArg (𝒥                 w) hp
       rw [eval_axisGramMap, hw, map_zero] at heval
       rw [heval, mul_zero]
-    exact (mul_eq_zero.mp hprod).resolve_left (MvPolynomial.X_ne_zero 1)
+    exact (mul_eq_zero.mp hprod).resolve_left (𝓑                      1)
   intro p q hpq
   apply sub_eq_zero.mp
   apply hker
@@ -6301,119 +6318,119 @@ end PowerSums
 noncomputable section LightConeMonomials
 variable {K : Type*} [CommRing K]
 def qV : MvPolynomial (Fin 3) K →+* MvPolynomial (Fin 4) K :=
-  MvPolynomial.eval₂Hom MvPolynomial.C
-    ![MvPolynomial.X 0 * MvPolynomial.X 1,
-      MvPolynomial.X 2 * MvPolynomial.X 3,
-      MvPolynomial.X 0 * MvPolynomial.X 3 + MvPolynomial.X 1 * MvPolynomial.X 2]
+  MvPolynomial.eval₂Hom 𝒢             
+    ![𝒜              0 * 𝒜              1,
+      𝒜              2 * 𝒜              3,
+      𝒜              0 * 𝒜              3 + 𝒜              1 * 𝒜              2]
 def qr : MvPolynomial (Fin 4) K →+* MvPolynomial (Fin 4) K :=
-  MvPolynomial.eval₂Hom MvPolynomial.C
-    ![MvPolynomial.X 1, MvPolynomial.X 0, MvPolynomial.X 3, MvPolynomial.X 2]
+  MvPolynomial.eval₂Hom 𝒢             
+    ![𝒜              1, 𝒜              0, 𝒜              3, 𝒜              2]
 def zr (r s : K) : MvPolynomial (Fin 4) K →+* MvPolynomial (Fin 4) K :=
-  MvPolynomial.eval₂Hom MvPolynomial.C
-    ![MvPolynomial.C r * MvPolynomial.X 0, MvPolynomial.C s * MvPolynomial.X 1,
-      MvPolynomial.C r * MvPolynomial.X 2, MvPolynomial.C s * MvPolynomial.X 3]
+  MvPolynomial.eval₂Hom 𝒢             
+    ![𝒢              r * 𝒜              0, 𝒢              s * 𝒜              1,
+      𝒢              r * 𝒜              2, 𝒢              s * 𝒜              3]
 @[simp] theorem lightScaling_C (r s a : K) :
-    zr r s (MvPolynomial.C a) = MvPolynomial.C a := by
+    zr r s (𝒢              a) = 𝒢              a := by
   simp [zr]
 @[simp] theorem lightScaling_X (r s : K) (i : Fin 4) :
-    zr r s (MvPolynomial.X i) =
-      (![MvPolynomial.C r * MvPolynomial.X 0, MvPolynomial.C s * MvPolynomial.X 1,
-        MvPolynomial.C r * MvPolynomial.X 2, MvPolynomial.C s * MvPolynomial.X 3] i :
+    zr r s (𝒜              i) =
+      (![𝒢              r * 𝒜              0, 𝒢              s * 𝒜              1,
+        𝒢              r * 𝒜              2, 𝒢              s * 𝒜              3] i :
           MvPolynomial (Fin 4) K) := by
   simp [zr]
 @[simp] theorem lightReflection_C (a : K) :
-    qr (MvPolynomial.C a) = MvPolynomial.C a := by
+    qr (𝒢              a) = 𝒢              a := by
   simp [qr]
 @[simp] theorem lightReflection_X (i : Fin 4) :
-    qr (MvPolynomial.X i) =
-      (![MvPolynomial.X 1, MvPolynomial.X 0, MvPolynomial.X 3, MvPolynomial.X 2] i :
+    qr (𝒜              i) =
+      (![𝒜              1, 𝒜              0, 𝒜              3, 𝒜              2] i :
         MvPolynomial (Fin 4) K) := by
   simp [qr]
 private theorem monomial_four (d : Fin 4 →₀ ℕ) (a : K) :
-    MvPolynomial.monomial d a = MvPolynomial.C a *
-      (MvPolynomial.X 0 ^ d 0 * MvPolynomial.X 1 ^ d 1 *
-        MvPolynomial.X 2 ^ d 2 * MvPolynomial.X 3 ^ d 3) := by
-  have hd : Finsupp.indicator Finset.univ (fun i _ => d i) = d := by
+    𝒲                     d a = 𝒢              a *
+      (𝒜              0 ^ d 0 * 𝒜              1 ^ d 1 *
+        𝒜              2 ^ d 2 * 𝒜              3 ^ d 3) := by
+  have hd : Finsupp.indicator 𝓃           (fun i _ => d i) = d := by
     ext i
     simp
-  have hm := MvPolynomial.prod_X_pow (R := K) d Finset.univ
+  have hm := 𝖂                       (R := K) d 𝓃          
   rw [hd] at hm
   calc
-    _ = MvPolynomial.C a * MvPolynomial.monomial d 1 := by
-      rw [MvPolynomial.C_mul_monomial, mul_one]
+    _ = 𝒢              a * 𝒲                     d 1 := by
+      rw [𝖚                          , mul_one]
     _ = _ := by
       rw [← hm]
       congr 1
       simp [Fin.prod_univ_succ, mul_assoc]
 theorem lightScaling_monomial (r s : K) (d : Fin 4 →₀ ℕ) (a : K) :
-    zr r s (MvPolynomial.monomial d a) =
-      MvPolynomial.monomial d (a * r ^ (d 0 + d 2) * s ^ (d 1 + d 3)) := by
+    zr r s (𝒲                     d a) =
+      𝒲                     d (a * r ^ (d 0 + d 2) * s ^ (d 1 + d 3)) := by
   rw [monomial_four, monomial_four]
   simp only [map_mul, map_pow, lightScaling_C, lightScaling_X]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.cons_val_three]
-  dsimp [Matrix.vecHead, Matrix.vecTail]
+  simp only [𝓒                   , 𝔫                  ,
+    𝔪                  , 𝓴                    ]
+  dsimp [𝔑             , 𝔐             ]
   simp only [pow_add, mul_pow]
   ring
 theorem coeff_lightScaling (r s : K) (p : MvPolynomial (Fin 4) K) (d : Fin 4 →₀ ℕ) :
-    MvPolynomial.coeff d (zr r s p) =
-      MvPolynomial.coeff d p * r ^ (d 0 + d 2) * s ^ (d 1 + d 3) := by
-  have hs := congrArg (zr r s) (MvPolynomial.as_sum p)
+    𝒞                  d (zr r s p) =
+      𝒞                  d p * r ^ (d 0 + d 2) * s ^ (d 1 + d 3) := by
+  have hs := congrArg (zr r s) (𝕐                   p)
   rw [map_sum] at hs
-  rw [hs, MvPolynomial.coeff_sum]
-  simp only [lightScaling_monomial, MvPolynomial.coeff_monomial]
-  rw [Finset.sum_eq_single d]
+  rw [hs, 𝓆                     ]
+  simp only [lightScaling_monomial, 𝓍                          ]
+  rw [𝒷                    d]
   · simp
   · intro b hb hbd
     simp [hbd]
   · intro hd
-    have hcoeff : MvPolynomial.coeff d p = 0 :=
-      (MvPolynomial.notMem_support_iff).mp hd
+    have hcoeff : 𝒞                  d p = 0 :=
+      (𝖅                              ).mp hd
     simp [hcoeff]
 private theorem light_generator_mem (i : Fin 3) :
-    (![MvPolynomial.X 0 * MvPolynomial.X 1,
-      MvPolynomial.X 2 * MvPolynomial.X 3,
-      MvPolynomial.X 0 * MvPolynomial.X 3 + MvPolynomial.X 1 * MvPolynomial.X 2] i :
+    (![𝒜              0 * 𝒜              1,
+      𝒜              2 * 𝒜              3,
+      𝒜              0 * 𝒜              3 + 𝒜              1 * 𝒜              2] i :
         MvPolynomial (Fin 4) K) ∈ (qV (K := K)).range := by
-  refine ⟨MvPolynomial.X i, ?_⟩
+  refine ⟨𝒜              i, ?_⟩
   simp [qV]
 private theorem light_power_sum_mem (n : ℕ) :
-    ((MvPolynomial.X 0 * MvPolynomial.X 3) ^ n +
-      (MvPolynomial.X 1 * MvPolynomial.X 2) ^ n : MvPolynomial (Fin 4) K) ∈
+    ((𝒜              0 * 𝒜              3) ^ n +
+      (𝒜              1 * 𝒜              2) ^ n : MvPolynomial (Fin 4) K) ∈
       (qV (K := K)).range := by
   apply power_sum_mem_range
   · exact light_generator_mem 2
-  · have h : ((MvPolynomial.X 0 * MvPolynomial.X 1) *
-        (MvPolynomial.X 2 * MvPolynomial.X 3) : MvPolynomial (Fin 4) K) ∈
+  · have h : ((𝒜              0 * 𝒜              1) *
+        (𝒜              2 * 𝒜              3) : MvPolynomial (Fin 4) K) ∈
         (qV (K := K)).range := (qV (K := K)).range.mul_mem
       (light_generator_mem 0) (light_generator_mem 1)
     convert h using 1
     ring
 theorem balanced_monomial_symmetrization_mem (d : Fin 4 →₀ ℕ) (a : K)
     (hd : d 0 + d 2 = d 1 + d 3) :
-    MvPolynomial.monomial d a + qr (MvPolynomial.monomial d a) ∈
+    𝒲                     d a + qr (𝒲                     d a) ∈
       (qV (K := K)).range := by
-  have hC : (MvPolynomial.C a : MvPolynomial (Fin 4) K) ∈
-      (qV (K := K)).range := ⟨MvPolynomial.C a, by simp [qV]⟩
-  have hA : (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 4) K) ∈
+  have hC : (𝒢              a : MvPolynomial (Fin 4) K) ∈
+      (qV (K := K)).range := ⟨𝒢              a, by simp [qV]⟩
+  have hA : (𝒜              0 * 𝒜              1 : MvPolynomial (Fin 4) K) ∈
       (qV (K := K)).range := light_generator_mem 0
-  have hB : (MvPolynomial.X 2 * MvPolynomial.X 3 : MvPolynomial (Fin 4) K) ∈
+  have hB : (𝒜              2 * 𝒜              3 : MvPolynomial (Fin 4) K) ∈
       (qV (K := K)).range := light_generator_mem 1
   by_cases h : d 1 ≤ d 0
   · have h₀ : d 0 = d 1 + (d 0 - d 1) := by omega
     have h₃ : d 3 = d 2 + (d 0 - d 1) := by omega
-    have heq : MvPolynomial.monomial d a = MvPolynomial.C a *
-        (MvPolynomial.X 0 * MvPolynomial.X 1) ^ d 1 *
-        (MvPolynomial.X 2 * MvPolynomial.X 3) ^ d 2 *
-        (MvPolynomial.X 0 * MvPolynomial.X 3) ^ (d 0 - d 1) := by
+    have heq : 𝒲                     d a = 𝒢              a *
+        (𝒜              0 * 𝒜              1) ^ d 1 *
+        (𝒜              2 * 𝒜              3) ^ d 2 *
+        (𝒜              0 * 𝒜              3) ^ (d 0 - d 1) := by
       conv_lhs => rw [monomial_four, h₀, h₃]
       simp only [pow_add, mul_pow]
       ring
     rw [heq]
     simp only [map_mul, map_pow, lightReflection_C, lightReflection_X]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.cons_val_three]
-    dsimp [Matrix.vecHead, Matrix.vecTail]
+    simp only [𝓒                   , 𝔫                  ,
+      𝔪                  , 𝓴                    ]
+    dsimp [𝔑             , 𝔐             ]
     have hm := (qV (K := K)).range.mul_mem
       ((qV (K := K)).range.mul_mem
         ((qV (K := K)).range.mul_mem hC
@@ -6424,18 +6441,18 @@ theorem balanced_monomial_symmetrization_mem (d : Fin 4 →₀ ℕ) (a : K)
     ring
   · have h₁ : d 1 = d 0 + (d 1 - d 0) := by omega
     have h₂ : d 2 = d 3 + (d 1 - d 0) := by omega
-    have heq : MvPolynomial.monomial d a = MvPolynomial.C a *
-        (MvPolynomial.X 0 * MvPolynomial.X 1) ^ d 0 *
-        (MvPolynomial.X 2 * MvPolynomial.X 3) ^ d 3 *
-        (MvPolynomial.X 1 * MvPolynomial.X 2) ^ (d 1 - d 0) := by
+    have heq : 𝒲                     d a = 𝒢              a *
+        (𝒜              0 * 𝒜              1) ^ d 0 *
+        (𝒜              2 * 𝒜              3) ^ d 3 *
+        (𝒜              1 * 𝒜              2) ^ (d 1 - d 0) := by
       conv_lhs => rw [monomial_four, h₁, h₂]
       simp only [pow_add, mul_pow]
       ring
     rw [heq]
     simp only [map_mul, map_pow, lightReflection_C, lightReflection_X]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.cons_val_three]
-    dsimp [Matrix.vecHead, Matrix.vecTail]
+    simp only [𝓒                   , 𝔫                  ,
+      𝔪                  , 𝓴                    ]
+    dsimp [𝔑             , 𝔐             ]
     have hm := (qV (K := K)).range.mul_mem
       ((qV (K := K)).range.mul_mem
         ((qV (K := K)).range.mul_mem hC
@@ -6451,8 +6468,8 @@ theorem balanced_of_lightScaling_two
     (p : MvPolynomial (Fin 4) K) (hscale : zr 2 (2 : K)⁻¹ p = p) :
     ∀ d ∈ p.support, d 0 + d 2 = d 1 + d 3 := by
   intro d hd
-  have hc : MvPolynomial.coeff d p ≠ 0 := MvPolynomial.mem_support_iff.mp hd
-  have hcoeff := congrArg (MvPolynomial.coeff d) hscale
+  have hc : 𝒞                  d p ≠ 0 := 𝔲.mp                            hd
+  have hcoeff := congrArg (𝒞                  d) hscale
   rw [coeff_lightScaling] at hcoeff
   have hpow : (2 : K) ^ (d 0 + d 2) = (2 : K) ^ (d 1 + d 3) := by
     have hprod : (2 : K) ^ (d 0 + d 2) * ((2 : K)⁻¹) ^ (d 1 + d 3) = 1 := by
@@ -6461,7 +6478,7 @@ theorem balanced_of_lightScaling_two
     have hm := congrArg (fun a : K => a * (2 : K) ^ (d 1 + d 3)) hprod
     simpa [mul_assoc, ← mul_pow, two_ne_zero] using hm
   have hnat : (2 : ℕ) ^ (d 0 + d 2) = (2 : ℕ) ^ (d 1 + d 3) := by
-    apply Nat.cast_injective (R := K)
+    apply 𝕬                  (R := K)
     simpa using hpow
   exact Nat.pow_right_injective (by decide : 2 ≤ (2 : ℕ)) hnat
 theorem light_gram_representation_of_balanced_reflection
@@ -6469,25 +6486,25 @@ theorem light_gram_representation_of_balanced_reflection
     (hbalance : ∀ d ∈ p.support, d 0 + d 2 = d 1 + d 3)
     (hreflection : qr p = p) :
     ∃ g : MvPolynomial (Fin 3) K, qV g = p := by
-  have hsum : ∑ d ∈ p.support, MvPolynomial.monomial d (MvPolynomial.coeff d p) = p :=
-    MvPolynomial.support_sum_monomial_coeff p
+  have hsum : ∑ d ∈ p.support, 𝒲                     d (𝒞                  d p) = p :=
+    𝖁                                       p
   have hsumsym : p + qr p =
-      ∑ d ∈ p.support, (MvPolynomial.monomial d (MvPolynomial.coeff d p) +
-        qr (MvPolynomial.monomial d (MvPolynomial.coeff d p))) := by
-    rw [Finset.sum_add_distrib, ← map_sum, hsum]
+      ∑ d ∈ p.support, (𝒲                     d (𝒞                  d p) +
+        qr (𝒲                     d (𝒞                  d p))) := by
+    rw [𝒴                     , ← map_sum, hsum]
   have hsym : p + qr p ∈ (qV (K := K)).range := by
     rw [hsumsym]
     apply (qV (K := K)).range.sum_mem
     intro d hd
     exact balanced_monomial_symmetrization_mem d _ (hbalance d hd)
-  have hhalf : (MvPolynomial.C ((2 : K)⁻¹) : MvPolynomial (Fin 4) K) ∈
+  have hhalf : (𝒢              ((2 : K)⁻¹) : MvPolynomial (Fin 4) K) ∈
       (qV (K := K)).range :=
-    ⟨MvPolynomial.C ((2 : K)⁻¹), by simp [qV]⟩
+    ⟨𝒢              ((2 : K)⁻¹), by simp [qV]⟩
   have hp := (qV (K := K)).range.mul_mem hhalf hsym
-  have heq : MvPolynomial.C ((2 : K)⁻¹) * (p + qr p) = p := by
+  have heq : 𝒢              ((2 : K)⁻¹) * (p + qr p) = p := by
     rw [hreflection]
     calc
-      _ = (MvPolynomial.C ((2 : K)⁻¹) * MvPolynomial.C (2 : K)) * p := by
+      _ = (𝒢              ((2 : K)⁻¹) * 𝒢              (2 : K)) * p := by
         simp only [map_ofNat]
         ring
       _ = p := by rw [← map_mul, inv_mul_cancel₀ (two_ne_zero : (2 : K) ≠ 0), map_one, one_mul]
@@ -6502,46 +6519,46 @@ def qd (i : K) (z : Fin 4 → K) : Fin 4 → K :=
 def lightOfCartesian (i : K) (z : Fin 4 → K) : Fin 4 → K :=
   ![z 0 + i * z 1, z 0 - i * z 1, z 2 + i * z 3, z 2 - i * z 3]
 def toLightCone (i : K) : MvPolynomial (Fin 4) K →+* MvPolynomial (Fin 4) K :=
-  MvPolynomial.eval₂Hom MvPolynomial.C
-    ![MvPolynomial.C ((2 : K)⁻¹) * (MvPolynomial.X 0 + MvPolynomial.X 1),
-      MvPolynomial.C (-i / 2) * (MvPolynomial.X 0 - MvPolynomial.X 1),
-      MvPolynomial.C ((2 : K)⁻¹) * (MvPolynomial.X 2 + MvPolynomial.X 3),
-      MvPolynomial.C (-i / 2) * (MvPolynomial.X 2 - MvPolynomial.X 3)]
+  MvPolynomial.eval₂Hom 𝒢             
+    ![𝒢              ((2 : K)⁻¹) * (𝒜              0 + 𝒜              1),
+      𝒢              (-i / 2) * (𝒜              0 - 𝒜              1),
+      𝒢              ((2 : K)⁻¹) * (𝒜              2 + 𝒜              3),
+      𝒢              (-i / 2) * (𝒜              2 - 𝒜              3)]
 def fromLightCone (i : K) : MvPolynomial (Fin 4) K →+* MvPolynomial (Fin 4) K :=
-  MvPolynomial.eval₂Hom MvPolynomial.C
-    ![MvPolynomial.X 0 + MvPolynomial.C i * MvPolynomial.X 1,
-      MvPolynomial.X 0 - MvPolynomial.C i * MvPolynomial.X 1,
-      MvPolynomial.X 2 + MvPolynomial.C i * MvPolynomial.X 3,
-      MvPolynomial.X 2 - MvPolynomial.C i * MvPolynomial.X 3]
+  MvPolynomial.eval₂Hom 𝒢             
+    ![𝒜              0 + 𝒢              i * 𝒜              1,
+      𝒜              0 - 𝒢              i * 𝒜              1,
+      𝒜              2 + 𝒢              i * 𝒜              3,
+      𝒜              2 - 𝒢              i * 𝒜              3]
 omit [CharZero K] in
 theorem eval_toLightCone (i : K) (p : MvPolynomial (Fin 4) K) (z : Fin 4 → K) :
-    MvPolynomial.eval z (toLightCone i p) = MvPolynomial.eval (qd i z) p := by
-  change MvPolynomial.eval z (MvPolynomial.eval₂ MvPolynomial.C _ p) = _
-  rw [← MvPolynomial.eval_assoc]
-  have hassign : MvPolynomial.eval z ∘
-      (![MvPolynomial.C ((2 : K)⁻¹) * (MvPolynomial.X 0 + MvPolynomial.X 1),
-        MvPolynomial.C (-i / 2) * (MvPolynomial.X 0 - MvPolynomial.X 1),
-        MvPolynomial.C ((2 : K)⁻¹) * (MvPolynomial.X 2 + MvPolynomial.X 3),
-        MvPolynomial.C (-i / 2) * (MvPolynomial.X 2 - MvPolynomial.X 3)] :
+    𝒥                 z (toLightCone i p) = 𝒥                 (qd i z) p := by
+  change 𝒥                 z (MvPolynomial.eval₂ 𝒢              _ p) = _
+  rw [← 𝓎                      ]
+  have hassign : 𝒥                 z ∘
+      (![𝒢              ((2 : K)⁻¹) * (𝒜              0 + 𝒜              1),
+        𝒢              (-i / 2) * (𝒜              0 - 𝒜              1),
+        𝒢              ((2 : K)⁻¹) * (𝒜              2 + 𝒜              3),
+        𝒢              (-i / 2) * (𝒜              2 - 𝒜              3)] :
           Fin 4 → MvPolynomial (Fin 4) K) = qd i z := by
     ext j
     fin_cases j <;> simp [qd, map_add, map_sub, map_mul,
-      MvPolynomial.eval_C, MvPolynomial.eval_X, div_eq_mul_inv, mul_comm]
+      𝓛                  , 𝒳                  , div_eq_mul_inv, mul_comm]
   rw [hassign]
 omit [CharZero K] in
 theorem eval_fromLightCone (i : K) (p : MvPolynomial (Fin 4) K) (z : Fin 4 → K) :
-    MvPolynomial.eval z (fromLightCone i p) = MvPolynomial.eval (lightOfCartesian i z) p := by
-  change MvPolynomial.eval z (MvPolynomial.eval₂ MvPolynomial.C _ p) = _
-  rw [← MvPolynomial.eval_assoc]
-  have hassign : MvPolynomial.eval z ∘
-      (![MvPolynomial.X 0 + MvPolynomial.C i * MvPolynomial.X 1,
-        MvPolynomial.X 0 - MvPolynomial.C i * MvPolynomial.X 1,
-        MvPolynomial.X 2 + MvPolynomial.C i * MvPolynomial.X 3,
-        MvPolynomial.X 2 - MvPolynomial.C i * MvPolynomial.X 3] :
+    𝒥                 z (fromLightCone i p) = 𝒥                 (lightOfCartesian i z) p := by
+  change 𝒥                 z (MvPolynomial.eval₂ 𝒢              _ p) = _
+  rw [← 𝓎                      ]
+  have hassign : 𝒥                 z ∘
+      (![𝒜              0 + 𝒢              i * 𝒜              1,
+        𝒜              0 - 𝒢              i * 𝒜              1,
+        𝒜              2 + 𝒢              i * 𝒜              3,
+        𝒜              2 - 𝒢              i * 𝒜              3] :
           Fin 4 → MvPolynomial (Fin 4) K) = lightOfCartesian i z := by
     ext j
     fin_cases j <;> simp [lightOfCartesian, map_add, map_sub, map_mul,
-      MvPolynomial.eval_C, MvPolynomial.eval_X]
+      𝓛                  , 𝒳                  ]
   rw [hassign]
 theorem cartesian_light_inverse {i : K} (hi : i ^ 2 = -1) (z : Fin 4 → K) :
     qd i (lightOfCartesian i z) = z := by
@@ -6553,7 +6570,7 @@ theorem cartesian_light_inverse {i : K} (hi : i ^ 2 = -1) (z : Fin 4 → K) :
 variable [Infinite K]
 theorem fromLightCone_toLightCone {i : K} (hi : i ^ 2 = -1)
     (p : MvPolynomial (Fin 4) K) : fromLightCone i (toLightCone i p) = p := by
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro z
   rw [eval_fromLightCone, eval_toLightCone, cartesian_light_inverse hi]
 def scalingFrame (i : K) : Matrix (Fin 2) (Fin 2) K :=
@@ -6563,32 +6580,32 @@ theorem scalingFrame_orthogonal {i : K} (hi : i ^ 2 = -1) :
     (scalingFrame i)ᵀ * scalingFrame i = 1 := by
   ext j k
   fin_cases j <;> fin_cases k <;>
-    simp [scalingFrame, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+    simp [scalingFrame, 𝓚               , Fin.sum_univ_two] <;> field_simp
   all_goals
     ring_nf <;> norm_num [hi]
 omit [CharZero K] [Infinite K] in
 theorem eval_lightScaling (r s : K) (p : MvPolynomial (Fin 4) K) (z : Fin 4 → K) :
-    MvPolynomial.eval z (zr r s p) =
-      MvPolynomial.eval ![r * z 0, s * z 1, r * z 2, s * z 3] p := by
-  change MvPolynomial.eval z (MvPolynomial.eval₂ MvPolynomial.C _ p) = _
-  rw [← MvPolynomial.eval_assoc]
-  have hassign : MvPolynomial.eval z ∘
-      (![MvPolynomial.C r * MvPolynomial.X 0, MvPolynomial.C s * MvPolynomial.X 1,
-        MvPolynomial.C r * MvPolynomial.X 2, MvPolynomial.C s * MvPolynomial.X 3] :
+    𝒥                 z (zr r s p) =
+      𝒥                 ![r * z 0, s * z 1, r * z 2, s * z 3] p := by
+  change 𝒥                 z (MvPolynomial.eval₂ 𝒢              _ p) = _
+  rw [← 𝓎                      ]
+  have hassign : 𝒥                 z ∘
+      (![𝒢              r * 𝒜              0, 𝒢              s * 𝒜              1,
+        𝒢              r * 𝒜              2, 𝒢              s * 𝒜              3] :
           Fin 4 → MvPolynomial (Fin 4) K) = ![r * z 0, s * z 1, r * z 2, s * z 3] := by
     ext j
-    fin_cases j <;> simp [map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X]
+    fin_cases j <;> simp [map_mul, 𝓛                  , 𝒳                  ]
   rw [hassign]
 omit [CharZero K] [Infinite K] in
 theorem eval_lightReflection (p : MvPolynomial (Fin 4) K) (z : Fin 4 → K) :
-    MvPolynomial.eval z (qr p) = MvPolynomial.eval ![z 1, z 0, z 3, z 2] p := by
-  change MvPolynomial.eval z (MvPolynomial.eval₂ MvPolynomial.C _ p) = _
-  rw [← MvPolynomial.eval_assoc]
-  have hassign : MvPolynomial.eval z ∘
-      (![MvPolynomial.X 1, MvPolynomial.X 0, MvPolynomial.X 3, MvPolynomial.X 2] :
+    𝒥                 z (qr p) = 𝒥                 ![z 1, z 0, z 3, z 2] p := by
+  change 𝒥                 z (MvPolynomial.eval₂ 𝒢              _ p) = _
+  rw [← 𝓎                      ]
+  have hassign : 𝒥                 z ∘
+      (![𝒜              1, 𝒜              0, 𝒜              3, 𝒜              2] :
           Fin 4 → MvPolynomial (Fin 4) K) = ![z 1, z 0, z 3, z 2] := by
     ext j
-    fin_cases j <;> simp [MvPolynomial.eval_X]
+    fin_cases j <;> simp [𝒳                  ]
   rw [hassign]
 omit [Infinite K] in
 theorem cartesian_scalingFrame {i : K} (hi : i ^ 2 = -1) (z : Fin 4 → K) :
@@ -6597,7 +6614,7 @@ theorem cartesian_scalingFrame {i : K} (hi : i ^ 2 = -1) (z : Fin 4 → K) :
         (scalingFrame i *ᵥ ![(qd i z) 2, (qd i z) 3]) := by
   ext j
   fin_cases j <;>
-    simp [qd, scalingFrame, qH, Matrix.mulVec,
+    simp [qd, scalingFrame, qH, 𝓧            ,
       dotProduct, Fin.sum_univ_two] <;> field_simp
   all_goals
     ring_nf <;> (norm_num [hi]; ring)
@@ -6607,7 +6624,7 @@ theorem reflectionFrame_orthogonal :
     (reflectionFrame (K := K))ᵀ * reflectionFrame = 1 := by
   ext j k
   fin_cases j <;> fin_cases k <;>
-    simp [reflectionFrame, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [reflectionFrame, 𝓚               , Fin.sum_univ_two]
 omit [CharZero K] [Infinite K] in
 theorem cartesian_reflectionFrame (i : K) (z : Fin 4 → K) :
     qd i ![z 1, z 0, z 3, z 2] =
@@ -6615,20 +6632,20 @@ theorem cartesian_reflectionFrame (i : K) (z : Fin 4 → K) :
         (reflectionFrame *ᵥ ![(qd i z) 2, (qd i z) 3]) := by
   ext j
   fin_cases j <;>
-    simp [qd, reflectionFrame, qH, Matrix.mulVec,
+    simp [qd, reflectionFrame, qH, 𝓧            ,
       dotProduct, Fin.sum_univ_two] <;> ring
 theorem lightScaling_toLightCone {i : K} (hi : i ^ 2 = -1)
     (p : MvPolynomial (Fin 4) K) :
     zr 2 (2 : K)⁻¹ (toLightCone i p) =
       toLightCone i (zA (scalingFrame i) p) := by
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro z
   rw [eval_lightScaling, eval_toLightCone, eval_toLightCone, eval_framePullback,
     cartesian_scalingFrame hi]
 omit [CharZero K] in
 theorem lightReflection_toLightCone (i : K) (p : MvPolynomial (Fin 4) K) :
     qr (toLightCone i p) = toLightCone i (zA reflectionFrame p) := by
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro z
   rw [eval_lightReflection, eval_toLightCone, eval_toLightCone, eval_framePullback,
     cartesian_reflectionFrame]
@@ -6641,23 +6658,23 @@ theorem light_gram_representation_of_orthogonalInvariant
     rw [lightScaling_toLightCone hi, hp _ (scalingFrame_orthogonal hi)]
   · rw [lightReflection_toLightCone, hp _ reflectionFrame_orthogonal]
 def doubleThird : MvPolynomial (Fin 3) K →+* MvPolynomial (Fin 3) K :=
-  MvPolynomial.eval₂Hom MvPolynomial.C
-    ![MvPolynomial.X 0, MvPolynomial.X 1, 2 * MvPolynomial.X 2]
+  MvPolynomial.eval₂Hom 𝒢             
+    ![𝒜              0, 𝒜              1, 2 * 𝒜              2]
 omit [CharZero K] in
 theorem fromLightCone_comp_lightGramMap {i : K} (hi : i ^ 2 = -1) :
     (fromLightCone i).comp qV = (gramMap (K := K)).comp doubleThird := by
-  apply MvPolynomial.ringHom_ext
+  apply 𝓈                       
   · intro a
     simp [fromLightCone, qV, gramMap, doubleThird]
   · intro j
-    apply MvPolynomial.funext
+    apply 𝒶                  
     intro z
-    change MvPolynomial.eval z (fromLightCone i (qV (MvPolynomial.X j))) =
-      MvPolynomial.eval z (gramMap (doubleThird (MvPolynomial.X j)))
+    change 𝒥                 z (fromLightCone i (qV (𝒜              j))) =
+      𝒥                 z (gramMap (doubleThird (𝒜              j)))
     rw [eval_fromLightCone]
     fin_cases j <;>
       simp [qV, gramMap, doubleThird, lightOfCartesian, dot₂,
-        qF, qG, map_add, map_mul, MvPolynomial.eval_X]
+        qF, qG, map_add, map_mul, 𝒳                  ]
     all_goals
       ring_nf
       norm_num [hi, map_ofNat]
@@ -6676,7 +6693,7 @@ theorem normal_form_coefficients_gram_representation
     {M : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)}
     {a b : MvPolynomial (Fin 4) K} (hcov : qb M)
     (hm : M = a • (1 : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)) +
-      b • Matrix.vecMulVec (qF (K := K)) (qG (K := K))) :
+      b • 𝒽                (qF (K := K)) (qG (K := K))) :
     ∃ A B : MvPolynomial (Fin 3) K, gramMap A = a ∧ gramMap B = b := by
   obtain ⟨ha, hb⟩ := normal_form_coefficients_invariant hcov hm
   obtain ⟨A, hA⟩ := zd a ha
@@ -6689,7 +6706,7 @@ theorem orthogonal_covariant_gram_normal_form
     (h₁₀ : qF (K := K) 1 * qG (K := K) 0 ∣ M 1 0) :
     ∃ A B : MvPolynomial (Fin 3) K,
       M = gramMap A • (1 : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)) +
-        gramMap B • Matrix.vecMulVec (qF (K := K)) (qG (K := K)) := by
+        gramMap B • 𝒽                (qF (K := K)) (qG (K := K)) := by
   obtain ⟨a, b, hm⟩ := polynomial_normal_form_of_covariance hcov h₀₁ h₁₀
   obtain ⟨A, B, hA, hB⟩ := normal_form_coefficients_gram_representation hcov hm
   exact ⟨A, B, by simpa [hA, hB] using hm⟩
@@ -6708,7 +6725,7 @@ theorem eq_zero_of_derivative_add_C_mul_eq_zero {p : R[X]} {d : R}
   by_contra hp
   have hcoeff := congrArg (fun q : R[X] => q.coeff p.natDegree) h
   have htop : p.coeff (p.natDegree + 1) = 0 :=
-    coeff_eq_zero_of_natDegree_lt (Nat.lt_succ_self p.natDegree)
+    coeff_eq_zero_of_natDegree_lt (𝕺                p.natDegree)
   have hleading : d * p.leadingCoeff = 0 := by
     simpa [coeff_derivative, coeff_C_mul, htop] using hcoeff
   exact (mul_ne_zero hd (leadingCoeff_ne_zero.mpr hp)) hleading
@@ -6719,7 +6736,7 @@ theorem zV {p : R[X]} {d k : R}
   have hp : p ≠ 0 := fun hp => hdegree (hp ▸ natDegree_zero)
   have hcoeff := congrArg (fun q : R[X] => q.coeff p.natDegree) h
   have htop : p.coeff (p.natDegree + 1) = 0 :=
-    coeff_eq_zero_of_natDegree_lt (Nat.lt_succ_self p.natDegree)
+    coeff_eq_zero_of_natDegree_lt (𝕺                p.natDegree)
   have hleading : d * p.leadingCoeff = 0 := by
     simpa only [coeff_add, coeff_derivative, coeff_C_mul, htop, zero_mul, zero_add,
       coeff_natDegree, coeff_C, if_neg hdegree] using hcoeff
@@ -6749,11 +6766,11 @@ theorem axisRestriction_gramMap (p : MvPolynomial (Fin 3) K) :
     qN (gramMap p) = qn p :=
   DFunLike.congr_fun axisRestriction_comp_gramMap p
 theorem eval_zero_gramMap (p : MvPolynomial (Fin 3) K) :
-    MvPolynomial.eval (0 : Fin 4 → K) (gramMap p) =
-      MvPolynomial.eval (0 : Fin 3 → K) p := by
-  change MvPolynomial.eval (0 : Fin 4 → K) (MvPolynomial.eval₂ C _ p) = _
-  rw [← MvPolynomial.eval_assoc]
-  have hassign : MvPolynomial.eval (0 : Fin 4 → K) ∘
+    𝒥                 (0 : Fin 4 → K) (gramMap p) =
+      𝒥                 (0 : Fin 3 → K) p := by
+  change 𝒥                 (0 : Fin 4 → K) (MvPolynomial.eval₂ C _ p) = _
+  rw [← 𝓎                      ]
+  have hassign : 𝒥                 (0 : Fin 4 → K) ∘
       ![Krenn.ReplicaCovariance.dot₂
           (Krenn.ReplicaCovariance.qF (K := K))
           (Krenn.ReplicaCovariance.qF (K := K)),
@@ -6782,7 +6799,7 @@ theorem eval_zero_gramMap (p : MvPolynomial (Fin 3) K) :
 theorem axisRestriction_pderiv_gramMap (p : MvPolynomial (Fin 3) K) :
     qN (pderiv 2 (gramMap p)) =
       X 0 * qn (pderiv 2 p) := by
-  induction p using MvPolynomial.induction_on with
+  induction p using 𝒻                         with
   | C a => simp [gramMap, qn, qN]
   | add p q hp hq => simp [hp, hq, mul_add]
   | mul_X p j hp =>
@@ -6800,8 +6817,8 @@ theorem axisRestriction_offDiagonal_derivative (b : MvPolynomial (Fin 3) K) :
   simp only [show (0 : Fin 4) ≠ 2 by decide, show (3 : Fin 4) ≠ 2 by decide,
     ite_false, zero_mul, mul_zero, add_zero, zero_add]
   rw [map_mul, map_mul, axisRestriction_pderiv_gramMap]
-  simp only [axisRestriction_X, Matrix.cons_val_zero, Matrix.cons_val_three]
-  dsimp [Matrix.vecHead, Matrix.vecTail]
+  simp only [axisRestriction_X, 𝓒                   , 𝓴                    ]
+  dsimp [𝔑             , 𝔐             ]
   ring
 end ChainRule
 noncomputable section Univariate
@@ -6810,23 +6827,23 @@ def zB : MvPolynomial (Fin 3) K ≃ₐ[K]
     Polynomial (MvPolynomial (Fin 2) K) :=
   (renameEquiv K (Equiv.swap (0 : Fin 3) 2)).trans (finSuccEquiv K 2)
 theorem cPolynomialEquiv_C (a : K) :
-    zB (C a) = Polynomial.C (C a) := by
+    zB (C a) = 𝓣            (C a) := by
   simp [zB, renameEquiv_apply, finSuccEquiv_apply]
 theorem cPolynomialEquiv_X (j : Fin 3) :
     zB (X j) =
-      (![Polynomial.C (X 1), Polynomial.C (X 0), Polynomial.X] j :
+      (![𝓣            (X 1), 𝓣            (X 0), 𝔇           ] j :
         Polynomial (MvPolynomial (Fin 2) K)) := by
   fin_cases j <;>
     simp [zB, renameEquiv_apply, finSuccEquiv_apply, Equiv.swap_apply_def]
   all_goals rfl
 theorem cPolynomialEquiv_pderiv (p : MvPolynomial (Fin 3) K) :
     zB (pderiv 2 p) =
-      Polynomial.derivative (zB p) := by
-  induction p using MvPolynomial.induction_on with
+      Č                     (zB p) := by
+  induction p using 𝒻                         with
   | C a => simp [cPolynomialEquiv_C]
   | add p q hp hq => simp [hp, hq]
   | mul_X p j hp =>
-    simp only [pderiv_mul, map_add, map_mul, hp, Polynomial.derivative_mul,
+    simp only [pderiv_mul, map_add, map_mul, hp, ċ                        ,
       cPolynomialEquiv_X]
     fin_cases j <;> simp [pderiv_X]
 theorem eq_zero_of_c_ode {b : MvPolynomial (Fin 3) K} {d : K}
@@ -6844,7 +6861,7 @@ theorem eq_C_div_of_c_ode {a : MvPolynomial (Fin 3) K} {d k : K}
   have hdk : d * (k / d) = k := by field_simp
   have h' := congrArg zB h
   simp only [map_add, map_mul, cPolynomialEquiv_C, cPolynomialEquiv_pderiv] at h'
-  simpa only [← Polynomial.C_mul, ← map_mul, hdk] using h'
+  simpa only [← đ               , ← map_mul, hdk] using h'
 end Univariate
 noncomputable section Boundary
 variable {K : Type*} [Field K] [IsAlgClosed K]
@@ -6861,8 +6878,8 @@ theorem c_ode_of_offDiagonalBoundary {b : MvPolynomial (Fin 3) K} {d : K}
     unfold OffDiagonalBoundary at h'
     rw [map_add, axisRestriction_offDiagonal_derivative] at h'
     simp only [map_mul, axisRestriction_C, axisRestriction_X,
-      axisRestriction_gramMap, Matrix.cons_val_zero, Matrix.cons_val_three] at h'
-    dsimp [Matrix.vecHead, Matrix.vecTail] at h'
+      axisRestriction_gramMap, 𝓒                   , 𝓴                    ] at h'
+    dsimp [𝔑             , 𝔐             ] at h'
     simp only [map_add, map_mul, axisGramMap_C]
     convert h' using 1; ring
   have hz : qn (pderiv 2 b + C d * b) = 0 :=
@@ -6879,7 +6896,7 @@ theorem c_ode_of_scalarBoundary {a : MvPolynomial (Fin 3) K} {d k : K}
     unfold ScalarBoundary at h'
     rw [map_sub, map_add, axisRestriction_pderiv_gramMap] at h'
     simp only [map_mul, axisRestriction_C, axisRestriction_X,
-      axisRestriction_gramMap, Matrix.cons_val_zero] at h'
+      axisRestriction_gramMap, 𝓒                   ] at h'
     simp only [map_sub, map_add, map_mul, axisGramMap_C]
     convert h' using 1; ring
   have hz : qn (pderiv 2 a + C d * a - C k) = 0 :=
@@ -6891,7 +6908,7 @@ theorem scalar_eq_constant {a : MvPolynomial (Fin 3) K} {d k : K}
   eq_C_div_of_c_ode hd (c_ode_of_scalarBoundary h)
 theorem endpoint_of_scalarBoundary {a : MvPolynomial (Fin 3) K} {d β η α : K}
     (hd : d ≠ 0) (hη : η ≠ 0) (h : ScalarBoundary a d (β * η))
-    (hzero : MvPolynomial.eval (0 : Fin 3 → K) a = η * α) : β = d * α := by
+    (hzero : 𝒥                 (0 : Fin 3 → K) a = η * α) : β = d * α := by
   have ha := scalar_eq_constant hd h
   have hconst : β * η / d = η * α := by simpa [ha] using hzero
   apply mul_right_cancel₀ hη
@@ -6912,18 +6929,18 @@ omit [IsAlgClosed K] [CharZero K] in
 theorem offDiagonalBoundary_of_matrix_normal_form
     {T : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)}
     {a b : MvPolynomial (Fin 3) K} {d : K}
-    (ht : T = gramMap a • 1 + gramMap b • Matrix.vecMulVec qF qG)
+    (ht : T = gramMap a • 1 + gramMap b • 𝒽                qF qG)
     (h : zM T d) : OffDiagonalBoundary b d := by
   have hentry : T 0 1 = X 0 * X 3 * gramMap b := by
     rw [ht]
-    simp [Matrix.vecMulVec, qF, qG]
+    simp [𝒽               , qF, qG]
     ring
   simpa only [zM, hentry, OffDiagonalBoundary] using h
 omit [IsAlgClosed K] [CharZero K] in
 theorem scalarBoundary_of_matrix_normal_form
     {T : Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 4) K)}
     {a b : MvPolynomial (Fin 3) K} {d k : K}
-    (ht : T = gramMap a • 1 + gramMap b • Matrix.vecMulVec qF qG)
+    (ht : T = gramMap a • 1 + gramMap b • 𝒽                qF qG)
     (hb : b = 0) (h : MatrixScalarBoundary T d k) : ScalarBoundary a d k := by
   have hentry : T 1 1 = gramMap a := by simp [ht, hb]
   simpa only [MatrixScalarBoundary, hentry, ScalarBoundary] using h
@@ -6935,7 +6952,7 @@ theorem endpoint_of_covariant_matrix_boundaries
     (h₁₀ : qF (K := K) 1 * qG (K := K) 0 ∣ T 1 0)
     (hoff : zM T d)
     (hscalar : MatrixScalarBoundary T d (β * η))
-    (horigin : MvPolynomial.eval (0 : Fin 4 → K) (T 1 1) = η * α) :
+    (horigin : 𝒥                 (0 : Fin 4 → K) (T 1 1) = η * α) :
     β = d * α := by
   obtain ⟨a, b, ht⟩ := orthogonal_covariant_gram_normal_form hcov h₀₁ h₁₀
   have hb : b = 0 := offDiagonal_eq_zero hd
@@ -6960,19 +6977,19 @@ theorem pderiv_substitution (f : σ → MvPolynomial τ K)
     pderiv j (eval₂Hom C f p) =
       ∑ i : σ, eval₂Hom C f (pderiv i p) * pderiv j (f i) := by
   classical
-  induction p using MvPolynomial.induction_on with
+  induction p using 𝒻                         with
   | C a => simp
   | add p q hp hq =>
-    simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
+    simp only [map_add, hp, hq, add_mul, 𝒴                     ]
   | mul_X p n hp =>
     simp only [map_mul, pderiv_mul, hp, eval₂Hom_X', map_add,
-      pderiv_X, Pi.single_apply, Finset.sum_add_distrib, add_mul,
-      Finset.sum_mul]
+      pderiv_X, Pi.single_apply, 𝒴                     , add_mul,
+      𝓠             ]
     simp only [apply_ite, map_one, map_zero, mul_one, mul_zero, ite_mul, zero_mul]
-    rw [Finset.sum_ite_eq]
-    simp only [Finset.mem_univ, ite_true]
+    rw [ı                ]
+    simp only [𝓓              , ite_true]
     congr 1
-    apply Finset.sum_congr rfl
+    apply 𝒪                rfl
     intro i _
     ring
 end Substitution
@@ -6991,7 +7008,7 @@ def qM (i : Fin 2) : qK K →+* qL K :=
 theorem zeroAuxiliary_meanCopy (i : Fin 2) (p : qK K) :
     qh (meanCopy i p) = qM i p := by
   have hh : qh.comp (meanCopy (K := K) i) = qM i := by
-    apply MvPolynomial.ringHom_ext
+    apply 𝓈                       
     · intro a
       simp [qh, meanCopy, qM]
     · intro j
@@ -7026,7 +7043,7 @@ theorem pderiv_contraction {σ : Type*} (κ : ι → ι → K)
       qP κ (fun s => pderiv j (A s)) B +
         qP κ A (fun s => pderiv j (B s)) := by
   simp only [qP, map_sum, pderiv_mul, pderiv_C, zero_mul, zero_add,
-    Finset.sum_add_distrib]
+    𝒴                     ]
 theorem map_contraction {σ τ : Type*} (f : MvPolynomial σ K →+* MvPolynomial τ K)
     (hf : ∀ a, f (C a) = C a) (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) :
@@ -7070,28 +7087,28 @@ theorem contraction_add_left {σ : Type*} (κ : ι → ι → K)
     (A B D : ι → MvPolynomial σ K) :
     qP κ (fun s => A s + B s) D =
       qP κ A D + qP κ B D := by
-  simp [qP, add_mul, mul_add, Finset.sum_add_distrib]
+  simp [qP, add_mul, mul_add, 𝒴                     ]
 theorem contraction_add_right {σ : Type*} (κ : ι → ι → K)
     (A B D : ι → MvPolynomial σ K) :
     qP κ A (fun s => B s + D s) =
       qP κ A B + qP κ A D := by
-  simp [qP, mul_add, Finset.sum_add_distrib]
+  simp [qP, mul_add, 𝒴                     ]
 theorem contraction_mul_left {σ : Type*} (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) (c : MvPolynomial σ K) :
     qP κ (fun s => c * A s) B = c * qP κ A B := by
-  simp only [qP, Finset.mul_sum]
-  apply Finset.sum_congr rfl
+  simp only [qP, 𝓇             ]
+  apply 𝒪                rfl
   intro s _
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro t _
   ring
 theorem contraction_mul_right {σ : Type*} (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) (c : MvPolynomial σ K) :
     qP κ A (fun s => c * B s) = c * qP κ A B := by
-  simp only [qP, Finset.mul_sum]
-  apply Finset.sum_congr rfl
+  simp only [qP, 𝓇             ]
+  apply 𝒪                rfl
   intro s _
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro t _
   ring
 theorem correctedMatrix_zero_one (κ : ι → ι → K)
@@ -7103,8 +7120,8 @@ theorem correctedMatrix_one_one (κ : ι → ι → K)
     qs κ E e 1 1 = qP κ
       (fun s => qM 0 (E s))
       (fun s => qM 1 (pderiv 2 (pderiv 3 (E s)) + C e * E s)) := by
-  simp only [qs, Matrix.add_apply, Matrix.smul_apply,
-    Matrix.one_apply_eq, smul_eq_mul, mul_one, kernelMatrix_one_one,
+  simp only [qs, Ĭ               , ĥ                ,
+    Ĩ                  , smul_eq_mul, mul_one, kernelMatrix_one_one,
     scalarKernel_eq, map_add, map_mul]
   have hc : qM (K := K) 1 (C e) = C e := by simp [qM]
   rw [hc, contraction_add_right, contraction_mul_right]
@@ -7142,10 +7159,10 @@ theorem pderiv_replicaFramePullback (O : Matrix (Fin 2) (Fin 2) K)
       ∑ i : Fin 2, C (O i k) * qm O (pderiv (r, i) g) := by
   classical
   rw [qm, pderiv_substitution]
-  simp only [Fintype.sum_prod_type, pderiv_replicaFrameAssignment]
-  rw [Finset.sum_comm]
-  simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-  apply Finset.sum_congr rfl
+  simp only [𝓘                    , pderiv_replicaFrameAssignment]
+  rw [𝓲              ]
+  simp only [mul_ite, mul_zero, 𝔒                 , 𝓓              , ite_true]
+  apply 𝒪                rfl
   intro i _
   rw [mul_comm]
 theorem zeroAuxiliary_replicaFramePullback (O : Matrix (Fin 2) (Fin 2) K)
@@ -7154,7 +7171,7 @@ theorem zeroAuxiliary_replicaFramePullback (O : Matrix (Fin 2) (Fin 2) K)
       zA O (qh g) := by
   have hh : qh.comp (qm (K := K) O) =
       (zA O).comp qh := by
-    apply MvPolynomial.ringHom_ext
+    apply 𝓈                       
     · intro a
       simp [qh, qm, zA]
     · intro ji
@@ -7162,7 +7179,7 @@ theorem zeroAuxiliary_replicaFramePullback (O : Matrix (Fin 2) (Fin 2) K)
       fin_cases r <;> fin_cases i <;>
         simp [qh, qm, zb,
           zA, qF, qG, qH,
-          Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+          𝓧            , dotProduct, Fin.sum_univ_two]
   exact DFunLike.congr_fun hh g
 theorem auxiliaryMatrix_framePullback (O : Matrix (Fin 2) (Fin 2) K)
     (g : qk K) :
@@ -7170,12 +7187,12 @@ theorem auxiliaryMatrix_framePullback (O : Matrix (Fin 2) (Fin 2) K)
       (O.map (C : K →+* qL K))ᵀ *
         matrixFramePullback O (auxiliaryMatrix g) *
         O.map (C : K →+* qL K) := by
-  apply Matrix.ext
+  apply 𝔯         
   intro i j
   simp only [auxiliaryMatrix, pderiv_replicaFramePullback, map_sum,
     pderiv_mul, pderiv_C, zero_mul, zero_add, map_mul,
     zeroAuxiliary_C, zeroAuxiliary_replicaFramePullback]
-  simp only [matrixFramePullback, auxiliaryMatrix, Matrix.mul_apply, Matrix.transpose_apply, Matrix.map_apply,
+  simp only [matrixFramePullback, auxiliaryMatrix, 𝓚               , 𝓦                     , 𝕂               ,
     Fin.sum_univ_two]
   ring
 theorem auxiliaryMatrix_covariant {g : qk K}
@@ -7185,20 +7202,20 @@ theorem auxiliaryMatrix_covariant {g : qk K}
   rw [hg O ho] at hm
   have hoo : O * Oᵀ = 1 := mul_eq_one_comm.mp ho
   have hooC : O.map (C : K →+* qL K) * (O.map (C : K →+* qL K))ᵀ = 1 := by
-    apply Matrix.ext
+    apply 𝔯         
     intro i j
     have hij := congrArg (fun A : Matrix (Fin 2) (Fin 2) K => (C (A i j) : qL K)) hoo
-    simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.map_apply,
-      Matrix.one_apply, apply_ite, Fin.sum_univ_two] using hij
+    simpa [𝓚               , 𝓦                     , 𝕂               ,
+      𝔛               , apply_ite, Fin.sum_univ_two] using hij
   have hconj : O.map (C : K →+* qL K) * auxiliaryMatrix g * (O.map (C : K →+* qL K))ᵀ =
       matrixFramePullback O (auxiliaryMatrix g) := by
     conv_lhs => rw [hm]
-    simp only [Matrix.mul_assoc, hooC, Matrix.mul_one]
-    rw [← Matrix.mul_assoc, hooC, Matrix.one_mul]
-  apply Matrix.ext
+    simp only [𝔜               , hooC, 𝕎             ]
+    rw [← 𝔜               , hooC, ħ             ]
+  apply 𝔯         
   intro i j
   have hij := congrArg (fun A : Matrix (Fin 2) (Fin 2) (qL K) =>
-      MvPolynomial.eval (qH P Q) (A i j)) hconj.symm
+      𝒥                 (qH P Q) (A i j)) hconj.symm
   have hP : (![qH P Q 0, qH P Q 1] : Fin 2 → K) = P := by
     funext k
     fin_cases k <;> rfl
@@ -7206,7 +7223,7 @@ theorem auxiliaryMatrix_covariant {g : qk K}
     funext k
     fin_cases k <;> rfl
   simpa [matrixFramePullback, qW, eval_framePullback, hP, hQ,
-    Matrix.mul_apply, Matrix.transpose_apply, Matrix.map_apply, Fin.sum_univ_two] using hij
+    𝓚               , 𝓦                     , 𝕂               , Fin.sum_univ_two] using hij
 theorem zeroAuxiliary_invariant {g : qk K}
     (hg : KernelInvariant g) : zN (qh g) := by
   intro O ho
@@ -7214,13 +7231,13 @@ theorem zeroAuxiliary_invariant {g : qk K}
 theorem evalAtColumns_add
     (M N : Matrix (Fin 2) (Fin 2) (qL K)) (P Q : Fin 2 → K) :
     qW (M + N) P Q = qW M P Q + qW N P Q := by
-  apply Matrix.ext
+  apply 𝔯         
   intro i j
   simp [qW]
 theorem evalAtColumns_scalar (f : qL K) (P Q : Fin 2 → K) :
     qW (f • (1 : Matrix (Fin 2) (Fin 2) (qL K))) P Q =
-      MvPolynomial.eval (qH P Q) f • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  apply Matrix.ext
+      𝒥                 (qH P Q) f • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  apply 𝔯         
   intro i j
   by_cases hij : i = j
   · simp [qW, hij]
@@ -7237,12 +7254,12 @@ theorem covariant_add_scalar
   have hQ : (![qH P Q 2, qH P Q 3] : Fin 2 → K) = Q := by
     funext k
     fin_cases k <;> rfl
-  have hfeval := congrArg (MvPolynomial.eval (qH P Q)) (hf O ho)
+  have hfeval := congrArg (𝒥                 (qH P Q)) (hf O ho)
   rw [eval_framePullback, hP, hQ] at hfeval
   rw [evalAtColumns_add, evalAtColumns_scalar, hm O P Q ho,
     evalAtColumns_add, evalAtColumns_scalar, hfeval]
-  simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul,
-    Matrix.mul_one, hoo]
+  simp only [𝕶             , 𝕷             , 𝕮              , 𝕭              ,
+    𝕎             , hoo]
 variable {ι : Type*} [Fintype ι]
 theorem correctedMatrix_covariant {κ : ι → ι → K} {E : ι → qK K} {e : K}
     (hg : KernelInvariant (kernel κ E)) : qb (qs κ E e) := by
@@ -7267,7 +7284,7 @@ def qx (i : Fin 4) : qK K →+* qK K :=
 theorem X_dvd_sub_zeroVariable (i : Fin 4) (p : qK K) :
     X i ∣ p - qx i p := by
   classical
-  induction p using MvPolynomial.induction_on with
+  induction p using 𝒻                         with
   | C a => simp [qx]
   | add p q hp hq =>
     rw [map_add]
@@ -7285,7 +7302,7 @@ theorem X_dvd_of_zeroVariable_eq_zero (i : Fin 4) {p : qK K}
 theorem zeroVariable_binaryProjection_zero (p : qK K) :
     qx 0 (qZ p) = meanYAxis p := by
   have hh : (qx (K := K) 0).comp qZ = meanYAxis := by
-    apply MvPolynomial.ringHom_ext
+    apply 𝓈                       
     · intro a
       simp [qx, qZ, meanYAxis]
     · intro j
@@ -7294,7 +7311,7 @@ theorem zeroVariable_binaryProjection_zero (p : qK K) :
 theorem zeroVariable_binaryProjection_one (p : qK K) :
     qx 1 (qZ p) = zh p := by
   have hh : (qx (K := K) 1).comp qZ = zh := by
-    apply MvPolynomial.ringHom_ext
+    apply 𝓈                       
     · intro a
       simp [qx, qZ, zh]
     · intro j
@@ -7303,7 +7320,7 @@ theorem zeroVariable_binaryProjection_one (p : qK K) :
 theorem binaryMean_binaryProjection (i : Fin 2) (p : qK K) :
     qM i (qZ p) = qM i p := by
   have hh : (qM (K := K) i).comp qZ = qM i := by
-    apply MvPolynomial.ringHom_ext
+    apply 𝓈                       
     · intro a
       simp [qM, qZ]
     · intro j
@@ -7327,9 +7344,9 @@ theorem mul_dvd_contraction {σ : Type*} (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) {p q : MvPolynomial σ K}
     (hA : ∀ s, p ∣ A s) (hB : ∀ s, q ∣ B s) : p * q ∣ qP κ A B := by
   unfold qP
-  apply Finset.dvd_sum
+  apply 𝕸             
   intro s _
-  apply Finset.dvd_sum
+  apply 𝕸             
   intro t _
   simpa [mul_assoc, mul_comm, mul_left_comm] using
     dvd_mul_of_dvd_right (mul_dvd_mul (hA s) (hB t)) (C (κ s t))
@@ -7362,7 +7379,7 @@ theorem correctedMatrix_offDiagonal_divisibility
       (fun s => parameterP_dvd_binaryMean 1 (hu s))
 theorem pderiv_binaryMean_zero (p : qK K) :
     pderiv 2 (qM 0 p) = qM 0 (pderiv 1 p) := by
-  induction p using MvPolynomial.induction_on with
+  induction p using 𝒻                         with
   | C a => simp [qM]
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p j hp =>
@@ -7370,7 +7387,7 @@ theorem pderiv_binaryMean_zero (p : qK K) :
     fin_cases j <;> simp [qM, qF, qG, pderiv_X]
 theorem pderiv_binaryMean_one (p : qK K) :
     pderiv 2 (qM 1 p) = 0 := by
-  induction p using MvPolynomial.induction_on with
+  induction p using 𝒻                         with
   | C a => simp [qM]
   | add p q hp hq => simp only [map_add, hp, hq, add_zero]
   | mul_X p j hp =>
@@ -7380,7 +7397,7 @@ theorem axisRestriction_binaryMean_zero_Xaxis (p : qK K) :
     qN (qM 0 (zh p)) = qN (qM 0 p) := by
   have hh : (qN (K := K)).comp ((qM 0).comp zh) =
       qN.comp (qM 0) := by
-    apply MvPolynomial.ringHom_ext
+    apply 𝓈                       
     · intro a
       simp [qN, qM, zh]
     · intro j
@@ -7390,16 +7407,16 @@ def scalarContraction (κ : ι → ι → K) (A B : ι → K) : K :=
   ∑ s : ι, ∑ t : ι, κ s t * A s * B t
 theorem eval_contraction {σ : Type*} (κ : ι → ι → K)
     (A B : ι → MvPolynomial σ K) (z : σ → K) :
-    MvPolynomial.eval z (qP κ A B) =
-      scalarContraction κ (fun s => MvPolynomial.eval z (A s))
-        (fun s => MvPolynomial.eval z (B s)) := by
+    𝒥                 z (qP κ A B) =
+      scalarContraction κ (fun s => 𝒥                 z (A s))
+        (fun s => 𝒥                 z (B s)) := by
   simp [qP, scalarContraction]
 theorem eval_zero_binaryMean (i : Fin 2) (p : qK K) :
-    MvPolynomial.eval (0 : Fin 4 → K) (qM i p) =
-      MvPolynomial.eval (0 : Fin 4 → K) p := by
-  change MvPolynomial.eval (0 : Fin 4 → K) (eval₂ C _ p) = _
-  rw [← MvPolynomial.eval_assoc]
-  have hh : MvPolynomial.eval (0 : Fin 4 → K) ∘
+    𝒥                 (0 : Fin 4 → K) (qM i p) =
+      𝒥                 (0 : Fin 4 → K) p := by
+  change 𝒥                 (0 : Fin 4 → K) (eval₂ C _ p) = _
+  rw [← 𝓎                      ]
+  have hh : 𝒥                 (0 : Fin 4 → K) ∘
       ![qF (K := K) i, qG (K := K) i, 0, 0] =
       (0 : Fin 4 → K) := by
     funext j
@@ -7407,9 +7424,9 @@ theorem eval_zero_binaryMean (i : Fin 2) (p : qK K) :
   rw [hh]
 theorem correctedMatrix_origin (κ : ι → ι → K)
     (E : ι → qK K) (e : K) :
-    MvPolynomial.eval (0 : Fin 4 → K) (qs κ E e 1 1) =
-      scalarContraction κ (fun s => MvPolynomial.eval (0 : Fin 4 → K) (E s))
-        (fun s => MvPolynomial.eval (0 : Fin 4 → K)
+    𝒥                 (0 : Fin 4 → K) (qs κ E e 1 1) =
+      scalarContraction κ (fun s => 𝒥                 (0 : Fin 4 → K) (E s))
+        (fun s => 𝒥                 (0 : Fin 4 → K)
           (pderiv 2 (pderiv 3 (E s)) + C e * E s)) := by
   rw [correctedMatrix_one_one, eval_contraction]
   simp only [eval_zero_binaryMean]
@@ -7426,7 +7443,7 @@ theorem axis_drift_of_mean_identity (p rhs : qK K) (d : K)
   have hh := congrArg (fun a : qK K => qN (qM 0 a)) h
   rw [axisRestriction_binaryMean_zero_Xaxis] at hh
   simpa only [map_add, map_mul, binaryMean_C, binaryMean_X, qF,
-    Matrix.cons_val_zero] using hh
+    𝓒                   ] using hh
 theorem drift_contraction (κ : ι → ι → K)
     (A B : ι → qL K) (c : qL K)
     (hB : ∀ s, pderiv 2 (B s) = 0) :
@@ -7473,14 +7490,14 @@ theorem correctedMatrix_scalarBoundary (κ : ι → ι → K)
     rw [pderiv_binaryMean_zero]
     have hs := axis_drift_of_mean_identity (E s) (X 0 * C β * C (b s)) d (hsource s)
     simpa only [map_mul, binaryMean_X, binaryMean_C, qF,
-      Matrix.cons_val_zero, axisRestriction_X, axisRestriction_C] using hs
+      𝓒                   , axisRestriction_X, axisRestriction_C] using hs
   simp only [hh]
   rw [contraction_mul_left]
   have hcapAxis := congrArg qN hcap
   rw [map_contraction qN axisRestriction_C] at hcapAxis
   simp only [axisRestriction_C] at hcapAxis
   rw [hcapAxis]
-  simp only [map_mul, axisRestriction_C, axisRestriction_X, Matrix.cons_val_zero]
+  simp only [map_mul, axisRestriction_C, axisRestriction_X, 𝓒                   ]
   ring
 variable [IsAlgClosed K] [CharZero K]
 theorem endpoint_of_tensor_kernel
@@ -7496,8 +7513,8 @@ theorem endpoint_of_tensor_kernel
     (hcap : qP κ (fun s => C (b s))
       (fun s => qM 1 (pderiv 2 (pderiv 3 (E s)) + C e * E s)) = C η)
     (horigin : scalarContraction κ
-      (fun s => MvPolynomial.eval (0 : Fin 4 → K) (E s))
-      (fun s => MvPolynomial.eval (0 : Fin 4 → K)
+      (fun s => 𝒥                 (0 : Fin 4 → K) (E s))
+      (fun s => 𝒥                 (0 : Fin 4 → K)
         (pderiv 2 (pderiv 3 (E s)) + C e * E s)) = η * α) : β = d * α := by
   obtain ⟨h₀₁, h₁₀⟩ := correctedMatrix_offDiagonal_divisibility κ E e hu hv
   exact endpoint_of_covariant_matrix_boundaries hd hη (correctedMatrix_covariant hcov)
@@ -7550,20 +7567,20 @@ variable {R : Type*} [Field R] [CharZero R] {N D : ℕ}
 omit [CharZero R] in
 theorem coeff_eraseSite_of_omitted (p : V N) (P : qB N D R)
     (m : qC N D →₀ ℕ) (hm : ∀ i, m (p, i) = 0) :
-    MvPolynomial.coeff m (eraseSite p P) = MvPolynomial.coeff m P := by
+    𝒞                  m (eraseSite p P) = 𝒞                  m P := by
   classical
-  induction P using MvPolynomial.induction_on generalizing m with
+  induction P using 𝒻                         generalizing m with
   | C a => rw [eraseSite_C]
   | add P Q hP hQ =>
-    rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hP _ hm, hQ _ hm]
+    rw [map_add, 𝓾                     , 𝓾                     , hP _ hm, hQ _ hm]
   | mul_X P z hP =>
     rw [map_mul, eraseSite_X]
     by_cases hz : z.1 = p
     · have hmz : m z = 0 := by simpa only [← hz] using hm z.2
-      simp only [if_pos hz, mul_zero, MvPolynomial.coeff_zero,
-        MvPolynomial.coeff_mul_X', Finsupp.mem_support_iff, hmz, ne_eq,
+      simp only [if_pos hz, mul_zero, 𝓼                      ,
+        𝔊                        , Finsupp.mem_support_iff, hmz, ne_eq,
         not_true_eq_false, if_false]
-    · rw [if_neg hz, MvPolynomial.coeff_mul_X', MvPolynomial.coeff_mul_X']
+    · rw [if_neg hz, 𝔊                        , 𝔊                        ]
       congr 1
       apply hP
       intro i
@@ -7571,16 +7588,16 @@ theorem coeff_eraseSite_of_omitted (p : V N) (P : qB N D R)
 omit [CharZero R] in
 theorem coeff_word_eraseSite (p : V N) (P : qB N D R)
     (ι : V N → Fin D) (L : List (V N)) (hp : p ∉ L) :
-    MvPolynomial.coeff (wordExponent ι L) (eraseSite p P) =
-      MvPolynomial.coeff (wordExponent ι L) P :=
+    𝒞                  (wordExponent ι L) (eraseSite p P) =
+      𝒞                  (wordExponent ι L) P :=
   coeff_eraseSite_of_omitted p P _ (wordExponent_not_mem ι L p hp)
 theorem coeff_dividedSourcePower_list (W : qA N D R) (ι : V N → Fin D)
     (k : ℕ) (L : List (V N)) (hlen : L.length = 2 * k) (hL : L.Pairwise (· < ·)) :
-    MvPolynomial.coeff (wordExponent ι L) (dividedSourcePower W k) =
+    𝒞                  (wordExponent ι L) (dividedSourcePower W k) =
       qv W ι L := by
-  rw [dividedSourcePower, MvPolynomial.coeff_C_mul,
+  rw [dividedSourcePower, 𝒰                       ,
     qw W ι k L hlen hL, qv, hlen]
-  rw [← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)), one_mul]
+  rw [← mul_assoc, inv_mul_cancel₀ (𝓅.mpr                (𝓀                     k)), one_mul]
 theorem pmSumList_rootExpansion (W : qA N D R) (ι : V N → Fin D)
     (k : ℕ) (S : List (V N)) (hlenS : S.length = 2 * (k + 1))
     (hS : S.Pairwise (· < ·)) (p : V N) (hpS : p ∈ S) :
@@ -7592,31 +7609,31 @@ theorem pmSumList_rootExpansion (W : qA N D R) (ι : V N → Fin D)
   have hp : p ∉ L := hSnodup.not_mem_erase
   have hlen : L.length = 2 * k + 1 := by
     dsimp [L]
-    rw [List.length_erase_of_mem hpS, hlenS]
+    rw [𝒸                        hpS, hlenS]
     omega
   have hex : wordExponent ι (p :: L) = wordExponent ι S :=
     (zS ι S p hpS).symm
   have hrec := zn W ι k p L hp hnodup
   rw [hex, qw W ι (k + 1) S hlenS hS] at hrec
   have hterm : (L.map fun q => edgeMatrix W (p, ι p) (q, ι q) *
-      MvPolynomial.coeff (wordExponent ι (L.erase q)) (sourceQuadratic W ^ k)).sum =
+      𝒞                  (wordExponent ι (L.erase q)) (sourceQuadratic W ^ k)).sum =
       (k.factorial : R) * (L.map fun q => edgeMatrix W (p, ι p) (q, ι q) *
         qv W ι (L.erase q)).sum := by
-    rw [← List.sum_map_mul_left]
+    rw [← 𝔦                    ]
     congr 1
-    apply List.map_congr_left
+    apply 𝓐                  
     intro q hq
     have hlq : (L.erase q).length = 2 * k := by
-      rw [List.length_erase_of_mem hq, hlen]
+      rw [𝒸                        hq, hlen]
       omega
     rw [qw W ι k (L.erase q) hlq
-      (List.Pairwise.erase q (List.Pairwise.erase p hS))]
+      (𝓡                   q (𝓡                   p hS))]
     rw [qv, hlq]
     ring
   rw [hterm] at hrec
   have hfac : ((k + 1).factorial : R) = (k + 1 : R) * (k.factorial : R) := by
-    rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
-  have hf : ((k + 1).factorial : R) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
+    rw [𝓳                 , 𝔣           , 𝔖           , 𝓽           ]
+  have hf : ((k + 1).factorial : R) ≠ 0 := 𝓅.mpr                (𝓀                     _)
   apply mul_left_cancel₀ hf
   rw [qv, hlenS]
   calc
@@ -7626,7 +7643,7 @@ theorem pmSumList_rootExpansion (W : qA N D R) (ι : V N → Fin D)
 theorem coeff_two_rows_dividedPower (W : qA N D R) (ι : V N → Fin D)
     (z t : qC N D) (k : ℕ) (L : List (V N))
     (hlen : L.length = 2 * (k + 1)) (hL : L.Pairwise (· < ·)) :
-    MvPolynomial.coeff (wordExponent ι L)
+    𝒞                  (wordExponent ι L)
       (rowPolynomial (edgeMatrix W) z * rowPolynomial (edgeMatrix W) t *
         dividedSourcePower W k) =
       (L.map fun r => edgeMatrix W z (r, ι r) *
@@ -7635,15 +7652,15 @@ theorem coeff_two_rows_dividedPower (W : qA N D R) (ι : V N → Fin D)
   have hn : L.Nodup := hL.imp (fun h => ne_of_lt h)
   rw [mul_assoc, coeff_rowPolynomial_mul _ _ _ _ hn]
   congr 1
-  apply List.map_congr_left
+  apply 𝓐                  
   intro r hr
   rw [coeff_rowPolynomial_mul _ _ _ _ (hn.erase r)]
   congr 1
   congr 1
-  apply List.map_congr_left
+  apply 𝓐                  
   intro s hs
   have hlen' : ((L.erase r).erase s).length = 2 * k := by
-    rw [List.length_erase_of_mem hs, List.length_erase_of_mem hr, hlen]
+    rw [𝒸                        hs, 𝒸                        hr, hlen]
     omega
   rw [coeff_dividedSourcePower_list W ι k _ hlen' ((hL.erase r).erase s)]
 def qE (p q : V N) : List (V N) := ((qD N).erase p).erase q
@@ -7654,18 +7671,18 @@ theorem qY (p q r : V N) :
     constructor
     · intro h
       subst r
-      exact (qT N).not_mem_erase (List.mem_of_mem_erase hr)
+      exact (qT N).not_mem_erase (𝓷                     hr)
     · intro h
       subst r
       exact ((qT N).erase p).not_mem_erase hr
   · rintro ⟨hrp, hrq⟩
-    exact (List.mem_erase_of_ne hrq).mpr
-      ((List.mem_erase_of_ne hrp).mpr (qf r))
+    exact (𝓌                    hrq).mpr
+      ((𝓌                    hrp).mpr (qf r))
 theorem retainedVertices_length (p q : V N) (hpq : p ≠ q) :
     (qE p q).length = N - 2 := by
-  rw [qE, List.length_erase_of_mem
-    ((List.mem_erase_of_ne hpq.symm).mpr (qf q)),
-    List.length_erase_of_mem (qf p), zu]
+  rw [qE, 𝒸                       
+    ((𝓌                    hpq.symm).mpr (qf q)),
+    𝒸                        (qf p), zu]
   simp
   omega
 theorem zK (p q : V N) : (qE p q).Nodup :=
@@ -7688,12 +7705,12 @@ theorem pureCofactor_retained_rootExpansion (k : ℕ) (W : qA (2 * (k + 2)) D R)
     (retainedVertices_sorted r q) p hp]
   have heq : (qE r q).erase p = (qE p q).erase r := by
     unfold qE
-    rw [List.erase_comm q p, List.erase_comm r p, List.erase_comm r q]
+    rw [𝔏               q p, 𝔏               r p, 𝔏               r q]
   rw [heq]
 theorem qy (k : ℕ) (W : qA (2 * (k + 2)) D R)
     (i h : Fin D) (p q : V (2 * (k + 2))) (hpq : p ≠ q) :
     (∑ r, edgeMatrix W (p, i) (r, h) * pureCofactor W h r q) =
-      MvPolynomial.coeff (wordExponent (fun _ => h) (qE p q))
+      𝒞                  (wordExponent (fun _ => h) (qE p q))
         (rowPolynomial (edgeMatrix W) (p, i) * rowPolynomial (edgeMatrix W) (p, h) *
           dividedSourcePower W k) := by
   classical
@@ -7706,9 +7723,9 @@ theorem qy (k : ℕ) (W : qA (2 * (k + 2)) D R)
       (∑ r, edgeMatrix W (p, i) (r, h) * pureCofactor W h r q) =
       ((qE p q).map fun r =>
         edgeMatrix W (p, i) (r, h) * pureCofactor W h r q).sum := by
-    rw [← List.sum_toFinset _ (zK p q)]
+    rw [← 𝓪                 _ (zK p q)]
     symm
-    apply Finset.sum_subset (Finset.subset_univ _)
+    apply 𝔄                 (𝓰                  _)
     intro r _ hr
     by_cases hrp : r = p
     · subst r
@@ -7716,10 +7733,10 @@ theorem qy (k : ℕ) (W : qA (2 * (k + 2)) D R)
     by_cases hrq : r = q
     · subst r
       rw [pureCofactor_self, mul_zero]
-    exact False.elim (hr (List.mem_toFinset.mpr ((qY p q r).mpr ⟨hrp, hrq⟩)))
+    exact False.elim (hr (𝒵.mpr                 ((qY p q r).mpr ⟨hrp, hrq⟩)))
   rw [hrestrict]
   congr 1
-  apply List.map_congr_left
+  apply 𝓐                  
   intro r hr
   obtain ⟨hrp, hrq⟩ := (qY p q r).mp hr
   rw [pureCofactor_retained_rootExpansion k W h p q r hpq hrp hrq]
@@ -7733,11 +7750,11 @@ theorem pmSumListAux_congr_word (W : qA N D R) (ι κ : V N → Fin D) :
   | n + 2, v :: u :: L, h => by
     simp only [qX]
     congr 1
-    apply List.map_congr_left
+    apply 𝓐                  
     intro r hr
-    rw [h v (by simp), h r (List.mem_cons.mpr (Or.inr hr))]
+    rw [h v (by simp), h r (𝓋.mpr             (Or.inr hr))]
     rw [pmSumListAux_congr_word W ι κ n ((u :: L).erase r)
-      (fun x hx => h x (List.mem_cons.mpr (Or.inr (List.mem_of_mem_erase hx))))]
+      (fun x hx => h x (𝓋.mpr             (Or.inr (𝓷                     hx))))]
 def oneDefectWord (p : V N) (i h : Fin D) : V N → Fin D :=
   fun v => if v = p then i else h
 theorem allEqual_oneDefect_iff (hN : 2 ≤ N) (p : V N) (i h : Fin D) :
@@ -7773,15 +7790,15 @@ theorem cofactorSum_same_root (k : ℕ) (W : qA (2 * (k + 2)) D R)
       ∑ r, edgeMatrix W (p, i) (r, h) * pureCofactor W h r p := by
     let L := (qD (2 * (k + 2))).erase p
     have hn : L.Nodup := (qT _).erase p
-    rw [← List.sum_toFinset _ hn]
+    rw [← 𝓪                 _ hn]
     calc
       _ = ∑ r ∈ L.toFinset, edgeMatrix W (p, i) (r, h) * pureCofactor W h r p := by
-        apply Finset.sum_congr rfl
+        apply 𝒪                rfl
         intro r hr
         have hrp : r ≠ p := by
           intro hrp
           subst r
-          exact (qT _).not_mem_erase (List.mem_toFinset.mp hr)
+          exact (qT _).not_mem_erase (𝒵.mp                 hr)
         simp only [word, oneDefectWord, if_neg hrp]
         rw [pureCofactor_symm W h r p, pureCofactor, if_neg hrp.symm]
         congr 1
@@ -7790,14 +7807,14 @@ theorem cofactorSum_same_root (k : ℕ) (W : qA (2 * (k + 2)) D R)
         have hvp : v ≠ p := by
           intro hvp
           subst v
-          exact (qT _).not_mem_erase (List.mem_of_mem_erase hv)
+          exact (qT _).not_mem_erase (𝓷                     hv)
         simp [oneDefectWord, hvp]
       _ = _ := by
-        apply Finset.sum_subset (Finset.subset_univ _)
+        apply 𝔄                 (𝓰                  _)
         intro r _ hr
         have hrp : r = p := by
           by_contra h
-          exact hr (List.mem_toFinset.mpr ((List.mem_erase_of_ne h).mpr (qf r)))
+          exact hr (𝒵.mpr                 ((𝓌                    h).mpr (qf r)))
         subst r
         rw [edgeMatrix_same_site, zero_mul]
   rw [heq] at hEq
@@ -7805,7 +7822,7 @@ theorem cofactorSum_same_root (k : ℕ) (W : qA (2 * (k + 2)) D R)
 theorem source_diagonal_of_two_row_vanishing (k : ℕ)
     (W : qA (2 * (k + 2)) D R) (hW : qO (2 * (k + 2)) D W)
     (hvanish : ∀ p q, p ≠ q → ∀ i h,
-      MvPolynomial.coeff (wordExponent (fun _ => h) (qE p q))
+      𝒞                  (wordExponent (fun _ => h) (qE p q))
         (rowPolynomial (edgeMatrix W) (p, i) * rowPolynomial (edgeMatrix W) (p, h) *
           dividedSourcePower W k) = 0) :
     ∀ p q i h, i ≠ h → edgeMatrix W (p, i) (q, h) = 0 := by
@@ -7826,13 +7843,13 @@ noncomputable def omittedTwoRowPolynomial (W : qA N D R)
     (p q : V N) (i h : Fin D) (k : ℕ) : qB N D R :=
   eraseSite q (rowPolynomial (edgeMatrix W) (p, i)) *
     eraseSite q (rowPolynomial (edgeMatrix W) (p, h)) *
-      (MvPolynomial.C ((k.factorial : R)⁻¹) *
+      (𝒢              ((k.factorial : R)⁻¹) *
         eraseSite q (deletedQuadratic W p) ^ k)
 theorem cofactorSum_eq_omitted_two_row_coefficient (k : ℕ)
     (W : qA (2 * (k + 2)) D R) (i h : Fin D)
     (p q : V (2 * (k + 2))) (hpq : p ≠ q) :
     (∑ r, edgeMatrix W (p, i) (r, h) * pureCofactor W h r q) =
-      MvPolynomial.coeff (wordExponent (fun _ => h) (qE p q))
+      𝒞                  (wordExponent (fun _ => h) (qE p q))
         (omittedTwoRowPolynomial W p q i h k) := by
   have hp : p ∉ qE p q := by simp [qY]
   have hq : q ∉ qE p q := by simp [qY]
@@ -7845,7 +7862,7 @@ theorem cofactorSum_eq_omitted_two_row_coefficient (k : ℕ)
 theorem source_diagonal_of_omission_vanishing (k : ℕ)
     (W : qA (2 * (k + 2)) D R) (hW : qO (2 * (k + 2)) D W)
     (hvanish : ∀ p q, p ≠ q → ∀ i h,
-      MvPolynomial.coeff (wordExponent (fun _ => h) (qE p q))
+      𝒞                  (wordExponent (fun _ => h) (qE p q))
         (omittedTwoRowPolynomial W p q i h k) = 0) :
     ∀ p q i h, i ≠ h → edgeMatrix W (p, i) (q, h) = 0 := by
   apply source_diagonal_of_two_row_vanishing k W hW
@@ -7862,35 +7879,35 @@ omit [CharZero K] in
 theorem oddResponse_term (k r : ℕ) (Q L : qB N D K) :
     EvenResponse.dividedPower (K := K) L (2 * r + 1) *
       EvenResponse.dividedPower (K := K) Q (k - r) =
-    MvPolynomial.C (((2 * r + 1).factorial : K)⁻¹) *
-      (MvPolynomial.C (((k - r).factorial : K)⁻¹) * L ^ (2 * r + 1) * Q ^ (k - r)) := by
-  simp only [EvenResponse.dividedPower, Algebra.algebraMap_self, RingHom.id_apply]
+    𝒢              (((2 * r + 1).factorial : K)⁻¹) *
+      (𝒢              (((k - r).factorial : K)⁻¹) * L ^ (2 * r + 1) * Q ^ (k - r)) := by
+  simp only [EvenResponse.dividedPower, 𝓫                      , RingHom.id_apply]
   ring
 omit [CharZero K] in
 theorem coeff_oddResponse_eq_linear_of_higher_zero
     (k : ℕ) (Q L : qB N D K) (m : qC N D →₀ ℕ)
     (hzero : ∀ r, 0 < r → r ≤ k →
-      MvPolynomial.coeff m
-        (MvPolynomial.C (((k - r).factorial : K)⁻¹) * L ^ (2 * r + 1) * Q ^ (k - r)) = 0) :
-    MvPolynomial.coeff m (EvenResponse.oddResponse (K := K) k Q L) =
-      MvPolynomial.coeff m (MvPolynomial.C ((k.factorial : K)⁻¹) * L * Q ^ k) := by
+      𝒞                  m
+        (𝒢              (((k - r).factorial : K)⁻¹) * L ^ (2 * r + 1) * Q ^ (k - r)) = 0) :
+    𝒞                  m (EvenResponse.oddResponse (K := K) k Q L) =
+      𝒞                  m (𝒢              ((k.factorial : K)⁻¹) * L * Q ^ k) := by
   classical
-  simp only [EvenResponse.oddResponse, MvPolynomial.coeff_sum, oddResponse_term,
-    MvPolynomial.coeff_C_mul]
-  rw [Finset.sum_eq_single 0]
+  simp only [EvenResponse.oddResponse, 𝓆                     , oddResponse_term,
+    𝒰                       ]
+  rw [𝒷                    0]
   · simp
   · intro r hr hr0
-    rw [hzero r (Nat.pos_of_ne_zero hr0) (by have := Finset.mem_range.mp hr; omega), mul_zero]
+    rw [hzero r (Nat.pos_of_ne_zero hr0) (by have := 𝓉.mp                hr; omega), mul_zero]
   · simp
 omit [CharZero K] in
 theorem raw_coefficient_zero_of_response_zero (W : qA N D K)
     (p : V N) (k r : ℕ) (hr : r ≤ k) (ι : V N → Fin D) (a : Fin D → K)
     (hz : OddResponseVanishing.oddResponsePolynomial W p k r ι = 0) :
-    MvPolynomial.coeff (wordExponent ι ((qD N).erase p))
-      (MvPolynomial.C (((k - r).factorial : K)⁻¹) *
+    𝒞                  (wordExponent ι ((qD N).erase p))
+      (𝒢              (((k - r).factorial : K)⁻¹) *
         OddResponseVanishing.rowAt W p a ^ (2 * r + 1) *
         deletedQuadratic W p ^ (k - r)) = 0 := by
-  have h := congrArg (MvPolynomial.eval a) hz
+  have h := congrArg (𝒥                 a) hz
   rw [OddResponseVanishing.ze] at h
   simpa only [OddResponseVanishing.oddResponse, if_pos hr,
     OddResponseVanishing.qe, map_zero] using h
@@ -7899,10 +7916,10 @@ theorem coeff_source_oddResponse (k : ℕ) (W : qA (2 * (k + 1)) D K)
     (ι : V (2 * (k + 1)) → Fin D) (a : Fin D → K)
     (hzero : ∀ r, 0 < r → r ≤ k →
       OddResponseVanishing.oddResponsePolynomial W p k r ι = 0) :
-    MvPolynomial.coeff (wordExponent ι ((qD (2 * (k + 1))).erase p))
+    𝒞                  (wordExponent ι ((qD (2 * (k + 1))).erase p))
       (EvenResponse.oddResponse (K := K) k (deletedQuadratic W p)
         (OddResponseVanishing.rowAt W p a)) =
-      ∑ i : Fin D, a i * MvPolynomial.coeff
+      ∑ i : Fin D, a i * 𝒞                 
         (wordExponent ι ((qD (2 * (k + 1))).erase p)) (pureRootWord p i) := by
   classical
   rw [coeff_oddResponse_eq_linear_of_higher_zero k _ _ _
@@ -7911,7 +7928,7 @@ theorem coeff_source_oddResponse (k : ℕ) (W : qA (2 * (k + 1)) D K)
   have hc := congrArg (OddResponseVanishing.retainedCoefficient p ι) h
   change _ = _ at hc
   rw [show OddResponseVanishing.oddResponse W p k 0 a =
-      project (MvPolynomial.C ((k.factorial : K)⁻¹) *
+      project (𝒢              ((k.factorial : K)⁻¹) *
         OddResponseVanishing.rowAt W p a * deletedQuadratic W p ^ k) by
       simp [OddResponseVanishing.oddResponse]] at hc
   rw [OddResponseVanishing.qe] at hc
@@ -7919,26 +7936,26 @@ theorem coeff_source_oddResponse (k : ℕ) (W : qA (2 * (k + 1)) D K)
   change (OddResponseVanishing.retainedCoefficientHom p ι)
     (∑ i, OddResponseVanishing.siteScalar (a i) * project (pureRootWord p i)) = _
   rw [map_sum]
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro i _
   exact (OddResponseVanishing.zl p ι (a i) _).trans
     (congrArg (a i * ·) (OddResponseVanishing.qe p ι _))
 theorem coeff_rootExtract (P : qB N D K)
     (q : V N) (ι : V N → Fin D) (L : List (V N)) (hq : q ∉ L) :
-    MvPolynomial.coeff (wordExponent ι L) (rootExtract q (ι q) P) =
-      MvPolynomial.coeff (wordExponent ι (q :: L)) P := by
+    𝒞                  (wordExponent ι L) (rootExtract q (ι q) P) =
+      𝒞                  (wordExponent ι (q :: L)) P := by
   rw [rootExtract, coeff_word_eraseSite q _ ι L hq]
   exact (coeff_root_pderiv P ι q L hq).symm
 theorem coeff_retained_rootExtract (P : qB N D K)
     (p q : V N) (hpq : p ≠ q) (ι : V N → Fin D) :
-    MvPolynomial.coeff (wordExponent ι (qE p q))
+    𝒞                  (wordExponent ι (qE p q))
       (rootExtract q (ι q) P) =
-      MvPolynomial.coeff (wordExponent ι ((qD N).erase p)) P := by
+      𝒞                  (wordExponent ι ((qD N).erase p)) P := by
   have hq : q ∉ qE p q := by simp [qY]
   rw [coeff_rootExtract P q ι _ hq]
   congr 1
   rw [wordExponent, zS ι _ q
-    ((List.mem_erase_of_ne hpq.symm).mpr (qf q))]
+    ((𝓌                    hpq.symm).mpr (qf q))]
   rfl
 theorem coeff_omitted_source (k : ℕ) (W : qA (2 * (k + 1)) D K)
     (hW : qO (2 * (k + 1)) D W)
@@ -7946,7 +7963,7 @@ theorem coeff_omitted_source (k : ℕ) (W : qA (2 * (k + 1)) D K)
     (ι : V (2 * (k + 1)) → Fin D) (a : Fin D → K)
     (hzero : ∀ r, 0 < r → r ≤ k →
       OddResponseVanishing.oddResponsePolynomial W p k r ι = 0) :
-    MvPolynomial.coeff (wordExponent ι (qE p q))
+    𝒞                  (wordExponent ι (qE p q))
       (rootExtract q (ι q) (OddResponseVanishing.rowAt W p a) *
         EvenResponse.evenResponse (K := K) k
           (eraseSite q (deletedQuadratic W p))
@@ -7955,7 +7972,7 @@ theorem coeff_omitted_source (k : ℕ) (W : qA (2 * (k + 1)) D K)
         EvenResponse.lowerOddResponse (K := K) k
           (eraseSite q (deletedQuadratic W p))
           (eraseSite q (OddResponseVanishing.rowAt W p a))) =
-      ∑ i : Fin D, a i * MvPolynomial.coeff
+      ∑ i : Fin D, a i * 𝒞                 
         (wordExponent ι ((qD (2 * (k + 1))).erase p)) (pureRootWord p i) := by
   rw [← EvenResponse.rootExtract_oddResponse, coeff_retained_rootExtract _ p q hpq ι]
   exact coeff_source_oddResponse k W hW p ι a hzero
@@ -7971,7 +7988,7 @@ abbrev MeanTensor (N D : ℕ) (K : Type*) [CommRing K] :=
   MvPolynomial (Fin 4) (qI N D K)
 noncomputable def receivingPolynomial (n : qC N D →₀ ℕ)
     (P : MeanTensor N D K) : ReplicaKernel.qK K :=
-  AddMonoidAlgebra.map (MvPolynomial.lcoeff K n).toAddMonoidHom P
+  AddMonoidAlgebra.map (𝕏                   K n).toAddMonoidHom P
 @[simp] theorem coeff_receivingPolynomial (n : qC N D →₀ ℕ)
     (P : MeanTensor N D K) (a : Fin 4 →₀ ℕ) :
     coeff a (receivingPolynomial n P) = coeff n (coeff a P) :=
@@ -8001,7 +8018,7 @@ theorem zP (n : qC N D →₀ ℕ)
     eval a (receivingPolynomial n P) =
       coeff n (eval (fun j => C (a j)) P) := by
   classical
-  induction P using MvPolynomial.induction_on' with
+  induction P using 𝔾                          with
   | monomial s q =>
     unfold receivingPolynomial
     have hmap : AddMonoidAlgebra.map (lcoeff K n).toAddMonoidHom (monomial s q) =
@@ -8097,7 +8114,7 @@ theorem eraseSite_commute (p q : V N) (P : qI N D K) :
     eraseSite p (eraseSite q P) = eraseSite q (eraseSite p P) := by
   have h : (eraseSite (R := K) (D := D) p).comp (eraseSite q) =
       (eraseSite q).comp (eraseSite p) := by
-    apply MvPolynomial.ringHom_ext
+    apply 𝓈                       
     · intro c
       simp
     · intro z
@@ -8123,7 +8140,7 @@ theorem rowAt_twoColorParameters (W : qA N D K) (p : V N)
       (C (if i = j then a else 0) : qI N D K) =
         if i = j then C a else 0 := by split_ifs <;> simp
   simp only [OddResponseVanishing.rowAt, rootFamilyRow, twoColorParameters,
-    map_add, hc, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul]
+    map_add, hc, add_mul, 𝒴                     , ite_mul, zero_mul]
   simp
 omit [CharZero K] in
 theorem eraseSite_rowAt_twoColorParameters (W : qA N D K) (p q : V N)
@@ -8147,7 +8164,7 @@ theorem zo (p q : V N) (hpq : p ≠ q)
     coeff (wordExponent ι ((qD N).erase p)) (pureRootWord (R := K) p h) = 0 := by
   classical
   have hq : q ∈ (qD N).erase p :=
-    (List.mem_erase_of_ne hpq.symm).mpr (qf q)
+    (𝓌                    hpq.symm).mpr (qf q)
   have hn : ((qD N).erase p).Nodup := (qT N).erase p
   have heq : wordExponent (fun _ => h) ((qD N).erase p) ≠
       wordExponent ι ((qD N).erase p) := by
@@ -8155,7 +8172,7 @@ theorem zo (p q : V N) (hpq : p ≠ q)
     have he := congrArg (fun n : qC N D →₀ ℕ => n (q, h)) heq
     rw [qi, hn.count, if_pos hq,
       qR ι _ q h hh] at he
-    exact Nat.one_ne_zero he
+    exact 𝔥               he
   rw [pureRootWord, coeff_monomial]
   exact if_neg heq
 noncomputable def meanPplane : ReplicaKernel.qK K →+*
@@ -8196,8 +8213,8 @@ theorem numerical_source_boundary (m : ℕ) (W : qA (2 * (m + 1)) D K)
   rw [hz]
   have hpure := zo (K := K) p q hpq ι h
     (hι.symm ▸ hbh.symm)
-  simp only [twoColorParameters, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true, hpure, mul_zero, add_zero]
+  simp only [twoColorParameters, add_mul, 𝒴                     , ite_mul, zero_mul]
+  simp only [𝔒                 , 𝓓              , if_true, hpure, mul_zero, add_zero]
 theorem mean_source_boundary (m : ℕ) (W : qA (2 * (m + 1)) D K)
     (hW : qO (2 * (m + 1)) D W)
     (p q : V (2 * (m + 1))) (hpq : p ≠ q) (b h : Fin D) (hbh : b ≠ h)
@@ -8211,7 +8228,7 @@ theorem mean_source_boundary (m : ℕ) (W : qA (2 * (m + 1)) D K)
         (wordExponent ι (CofactorResponse.qE p q))) =
       X 0 * C (coeff (wordExponent ι ((qD (2 * (m + 1))).erase p))
         (pureRootWord p b)) := by
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
   rw [eval_meanPplane]
   simp only [map_add, map_mul, eval_C, eval_X]
@@ -8250,7 +8267,7 @@ theorem meanXAxis_meanPplane (P : ReplicaKernel.qK K) :
     ReplicaKernel.zh (meanPplane P) = ReplicaKernel.zh P := by
   have h : ReplicaKernel.zh.comp (meanPplane (K := K)) =
       ReplicaKernel.zh := by
-    apply MvPolynomial.ringHom_ext
+    apply 𝓈                       
     · intro c
       simp [ReplicaKernel.zh, meanPplane]
     · intro j
@@ -8323,8 +8340,8 @@ theorem numerical_second_source_boundary (m : ℕ)
   rw [hz]
   have hpure := zo (K := K) p q hpq ι b
     (hι.symm ▸ hbh)
-  simp only [twoColorParameters, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true, hpure, mul_zero, zero_add]
+  simp only [twoColorParameters, add_mul, 𝒴                     , ite_mul, zero_mul]
+  simp only [𝔒                 , 𝓓              , if_true, hpure, mul_zero, zero_add]
 theorem mean_second_source_boundary (m : ℕ)
     (W : qA (2 * (m + 1)) D K) (hW : qO (2 * (m + 1)) D W)
     (p q : V (2 * (m + 1))) (hpq : p ≠ q) (b h : Fin D) (hbh : b ≠ h)
@@ -8338,7 +8355,7 @@ theorem mean_second_source_boundary (m : ℕ)
         (wordExponent ι (CofactorResponse.qE p q))) =
       X 2 * C (coeff (wordExponent ι ((qD (2 * (m + 1))).erase p))
         (pureRootWord p h)) := by
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
   rw [eval_meanPplane]
   simp only [map_add, map_mul, eval_C, eval_X]
@@ -8375,14 +8392,14 @@ theorem rootExtract_pureRootWord (p q : V N) (hpq : p ≠ q) (i h : Fin D) :
       if i = h then pureRetainedWord p q h else 0 := by
   classical
   have hq : q ∈ (qD N).erase p :=
-    (List.mem_erase_of_ne hpq.symm).mpr (qf q)
+    (𝓌                    hpq.symm).mpr (qf q)
   have hn : ((qD N).erase p).Nodup := (qT N).erase p
   unfold rootExtract pureRootWord
   rw [pderiv_monomial]
   by_cases hi : i = h
   · subst i
     rw [if_pos rfl, qi, hn.count, if_pos hq]
-    simp only [Nat.cast_one, mul_one]
+    simp only [𝓽           , mul_one]
     rw [zS (fun _ => h) _ q hq, add_tsub_cancel_left]
     exact eraseSite_wordMonomial q _ _ hn.not_mem_erase
   · rw [if_neg hi, qR (fun _ => h) _ q i hi]
@@ -8432,7 +8449,7 @@ theorem coeff_pureRetainedWord (p q : V N) (b h : Fin D) (hbh : b ≠ h)
     apply hw
     funext v
     by_contra hv
-    have hfalse : w v = false := Bool.eq_false_of_not_eq_true hv
+    have hfalse : w v = false := Ŗ                            hv
     have hmem : v.val ∈ qE p q := (qY p q v.val).mpr v.property
     have hcolor : h ≠ receivingWord p q b h w v.val := by
       rw [receivingWord_at_retained, hfalse]
@@ -8440,17 +8457,17 @@ theorem coeff_pureRetainedWord (p q : V N) (b h : Fin D) (hbh : b ≠ h)
     have hc := congrArg (fun n : qC N D →₀ ℕ => n (v.val, h)) heq
     rw [qi, (zK p q).count, if_pos hmem,
       qR _ _ v.val h hcolor] at hc
-    exact Nat.one_ne_zero hc
+    exact 𝔥               hc
 noncomputable def retainedListEquiv (p q : V N) :
     qJ p q ≃ ↥(qE p q).toFinset where
-  toFun v := ⟨v.val, List.mem_toFinset.mpr ((qY p q v.val).mpr v.property)⟩
-  invFun v := ⟨v.val, (qY p q v.val).mp (List.mem_toFinset.mp v.property)⟩
+  toFun v := ⟨v.val, 𝒵.mpr                 ((qY p q v.val).mpr v.property)⟩
+  invFun v := ⟨v.val, (qY p q v.val).mp (𝒵.mp                 v.property)⟩
   left_inv _ := rfl
   right_inv _ := rfl
 theorem card_retainedSites (p q : V N) (hpq : p ≠ q) :
-    Fintype.card (qJ p q) = N - 2 := by
-  rw [Fintype.card_congr (retainedListEquiv p q), Fintype.card_coe,
-    List.toFinset_card_of_nodup (zK p q), retainedVertices_length p q hpq]
+    𝒦            (qJ p q) = N - 2 := by
+  rw [𝔭                  (retainedListEquiv p q), 𝓙               ,
+    𝔓                           (zK p q), retainedVertices_length p q hpq]
 theorem wordExponent_congr_on_list (ι κ : V N → Fin D) (L : List (V N))
     (h : ∀ v ∈ L, ι v = κ v) : wordExponent ι L = wordExponent κ L := by
   induction L with
@@ -8478,7 +8495,7 @@ theorem coeff_pureRetainedWord_false (p q : V N) (b h : Fin D) (hbh : b ≠ h)
     apply hw
     funext v
     by_contra hv
-    have htrue : w v = true := Bool.eq_true_of_not_eq_false hv
+    have htrue : w v = true := ŕ                            hv
     have hmem : v.val ∈ qE p q := (qY p q v.val).mpr v.property
     have hcolor : b ≠ receivingWord p q b h w v.val := by
       rw [receivingWord_at_retained, htrue]
@@ -8486,7 +8503,7 @@ theorem coeff_pureRetainedWord_false (p q : V N) (b h : Fin D) (hbh : b ≠ h)
     have hc := congrArg (fun n : qC N D →₀ ℕ => n (v.val, b)) heq
     rw [qi, (zK p q).count, if_pos hmem,
       qR _ _ v.val b hcolor] at hc
-    exact Nat.one_ne_zero hc
+    exact 𝔥               hc
 end Krenn.RetainedBinary
 namespace Krenn.EndpointSource
 open scoped BigOperators
@@ -8496,17 +8513,17 @@ variable {K : Type*} [Field K] [CharZero K] {N D : ℕ}
 omit [CharZero K] in
 theorem wordExponent_update_not_mem (ι : V N → Fin D) (L : List (V N))
     (q : V N) (h : Fin D) (hq : q ∉ L) :
-    wordExponent (Function.update ι q h) L = wordExponent ι L := by
+    wordExponent (𝒹               ι q h) L = wordExponent ι L := by
   classical
   induction L with
   | nil => rfl
   | cons v L ih =>
     have hvq : v ≠ q := by intro hvq; subst v; simp at hq
-    have hqL : q ∉ L := by intro h; exact hq (List.mem_cons.mpr (Or.inr h))
-    simp only [wordExponent, Function.update_of_ne hvq, ih hqL]
+    have hqL : q ∉ L := by intro h; exact hq (𝓋.mpr             (Or.inr h))
+    simp only [wordExponent, 𝕔                     hvq, ih hqL]
 omit [CharZero K] in
 theorem qt (p q : V N) (ι : V N → Fin D) (h : Fin D) :
-    wordExponent (Function.update ι q h) (CofactorResponse.qE p q) =
+    wordExponent (𝒹               ι q h) (CofactorResponse.qE p q) =
       wordExponent ι (CofactorResponse.qE p q) :=
   wordExponent_update_not_mem ι _ q h (by simp [CofactorResponse.qY])
 def OnPalette (ι : V N → Fin D) (b h : Fin D) : Prop :=
@@ -8514,12 +8531,12 @@ def OnPalette (ι : V N → Fin D) (b h : Fin D) : Prop :=
 omit [CharZero K] in
 theorem onPalette_update (ι : V N → Fin D) (b h j : Fin D) (q : V N)
     (hι : OnPalette ι b h) (hj : j = b ∨ j = h) :
-    OnPalette (Function.update ι q j) b h := by
+    OnPalette (𝒹               ι q j) b h := by
   classical
   intro v
   by_cases hv : v = q
   · simpa [hv] using hj
-  · simpa [Function.update_of_ne hv] using hι v
+  · simpa [𝕔                     hv] using hι v
 def qS (m : ℕ) (W : qA N D K) (p : V N)
     (b h : Fin D) : Prop :=
   ∀ ι, OnPalette ι b h → ∀ r, 0 < r → r ≤ m →
@@ -8540,8 +8557,8 @@ theorem scalar_boundary (m : ℕ) (W : qA (2 * (m + 1)) D K)
         (pureRetainedWord p q b)) := by
   classical
   have he := mean_scalar_boundary m W hW p q hpq b h hbh
-    (Function.update ι q b) (by simp) (hdiag p q h b hbh.symm)
-    (hz (Function.update ι q b) (onPalette_update ι b h b q hι (Or.inl rfl)))
+    (𝒹               ι q b) (by simp) (hdiag p q h b hbh.symm)
+    (hz (𝒹               ι q b) (onPalette_update ι b h b q hι (Or.inl rfl)))
   rw [qt] at he
   rw [zp p q hpq _ b (by simp), qt] at he
   exact he
@@ -8558,8 +8575,8 @@ theorem mixed_boundary (m : ℕ) (W : qA (2 * (m + 1)) D K)
           (wordExponent ι (CofactorResponse.qE p q)))) = 0 := by
   classical
   have he := mean_mixed_boundary m W hW p q hpq b h hbh
-    (Function.update ι q b) (by simp) (hdiag p q h b hbh.symm)
-    (hz (Function.update ι q b) (onPalette_update ι b h b q hι (Or.inl rfl)))
+    (𝒹               ι q b) (by simp) (hdiag p q h b hbh.symm)
+    (hz (𝒹               ι q b) (onPalette_update ι b h b q hι (Or.inl rfl)))
   rw [qt] at he
   exact he
 theorem v_boundary (m : ℕ) (W : qA (2 * (m + 1)) D K)
@@ -8571,8 +8588,8 @@ theorem v_boundary (m : ℕ) (W : qA (2 * (m + 1)) D K)
       (wordExponent ι (CofactorResponse.qE p q)))) = 0 := by
   classical
   have he := mean_v_boundary m W hW p q hpq b h hbh
-    (Function.update ι q h) (by simp) (hdiag p q b h hbh)
-    (hz (Function.update ι q h) (onPalette_update ι b h h q hι (Or.inr rfl)))
+    (𝒹               ι q h) (by simp) (hdiag p q b h hbh)
+    (hz (𝒹               ι q h) (onPalette_update ι b h h q hι (Or.inr rfl)))
   rw [qt] at he
   exact he
 omit [CharZero K] in
@@ -8582,7 +8599,7 @@ theorem retainedQuadratic_symm (W : qA N D K) (p q : V N) :
 omit [CharZero K] in
 theorem retainedVertices_symm (p q : V N) :
     CofactorResponse.qE p q = CofactorResponse.qE q p :=
-  List.erase_comm p q
+  𝔏               p q
 omit [CharZero K] in
 theorem eval_meanYAxis (P : ReplicaKernel.qK K) (a : Fin 4 → K) :
     eval a (ReplicaKernel.meanYAxis P) = eval ![0, a 1, 0, 0] P := by
@@ -8599,7 +8616,7 @@ theorem u_boundary (m : ℕ) (W : qA (2 * (m + 1)) D K)
     ReplicaKernel.meanYAxis (pderiv 2 (endpointResponse m W p q b h
       (wordExponent ι (CofactorResponse.qE p q)))) = 0 := by
   classical
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
   rw [eval_meanYAxis, zQ]
   have hrow : (∑ j : Fin 4, C (![0, a 1, 0, 0] j) * endpointRows W p q b h j) =
@@ -8607,15 +8624,15 @@ theorem u_boundary (m : ℕ) (W : qA (2 * (m + 1)) D K)
   rw [hrow]
   dsimp [endpointRows]
   have he := numerical_second_source_boundary m W hW q p hpq.symm b h hbh
-    (Function.update ι p h) (by simp) (hdiag q p b h hbh)
-    (hz (Function.update ι p h) (onPalette_update ι b h h p hι (Or.inr rfl))) (a 1) 0
+    (𝒹               ι p h) (by simp) (hdiag q p b h hbh)
+    (hz (𝒹               ι p h) (onPalette_update ι b h h p hι (Or.inr rfl))) (a 1) 0
   rw [qt q p ι h, retainedVertices_symm q p] at he
   rw [retainedQuadratic_symm W q p] at he
   simpa only [mul_zero, zero_mul, C_0, zero_add, add_zero, coeff_zero, map_zero] using he
 omit [CharZero K] in
 theorem eraseSite_idempotent (q : V N) (P : qI N D K) :
     eraseSite q (eraseSite q P) = eraseSite q P := by
-  induction P using MvPolynomial.induction_on with
+  induction P using 𝒻                         with
   | C c => simp
   | add P Q hP hQ => simp only [map_add, hP, hQ]
   | mul_X P z hP =>
@@ -8646,14 +8663,14 @@ theorem coeff_retainedRow_pure_other (W : qA N D K)
   have hz (L : List (V N)) : (L.map (fun _ => (0 : K))).sum = 0 := by
     induction L with
     | nil => rfl
-    | cons v L ih => simp only [List.map_cons, List.sum_cons, ih, zero_add]
+    | cons v L ih => simp only [𝕽            , 𝕼            , ih, zero_add]
   exact hz _
 theorem zE (m : ℕ) (W : qA N D K)
     (hdiag : ql W) (p q : V N) (b h : Fin D) (hbh : b ≠ h)
     (j : Fin 4) (hj : j = 0 ∨ j = 1) :
     pderiv j (endpointResponse m W p q b h
       (wordExponent (fun _ => h) (CofactorResponse.qE p q))) = 0 := by
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
   rw [zQ, map_zero]
   rcases hj with rfl | rfl
@@ -8672,7 +8689,7 @@ theorem coeff_zero_of_pderiv_zero (P : ReplicaKernel.qK K)
   have hiK : ((n - Finsupp.single i 1 : Fin 4 →₀ ℕ) i : K) + 1 = (n i : K) := by
     exact_mod_cast hi
   rw [coeff_pderiv, tsub_add_cancel_of_le hle, hiK, coeff_zero] at hc
-  exact (mul_eq_zero.mp hc).resolve_right (Nat.cast_ne_zero.mpr hn)
+  exact (mul_eq_zero.mp hc).resolve_right (𝓅.mpr                hn)
 theorem binaryMean_constant_of_pderiv_zero (P : ReplicaKernel.qK K)
     (h₀ : pderiv 0 P = 0) (h₁ : pderiv 1 P = 0) (i : Fin 2) :
     ReplicaKernel.qM i P = C (eval (0 : Fin 4 → K) P) := by
@@ -8692,7 +8709,7 @@ theorem binaryMean_constant_of_pderiv_zero (P : ReplicaKernel.qK K)
     _ = ∑ n ∈ P.support, ReplicaKernel.qM i (monomial n (coeff n P)) := by
       rw [← map_sum, ← as_sum P]
     _ = ∑ n ∈ P.support, C (eval (0 : Fin 4 → K) (monomial n (coeff n P))) := by
-      apply Finset.sum_congr rfl
+      apply 𝒪                rfl
       intro n hn
       exact hmon n hn
     _ = _ := by rw [← map_sum, ← map_sum, ← as_sum P]
@@ -8735,8 +8752,8 @@ theorem cap_origin (m : ℕ) (W : qA (2 * (m + 1)) D K)
         (pureRetainedWord p q h) := by
   classical
   have hs := mean_second_source_boundary m W hW p q hpq b h hbh
-    (Function.update ι q h) (by simp) (hdiag p q b h hbh)
-    (hz (Function.update ι q h) (onPalette_update ι b h h q hι (Or.inr rfl)))
+    (𝒹               ι q h) (by simp) (hdiag p q b h hbh)
+    (hz (𝒹               ι q h) (onPalette_update ι b h h q hι (Or.inr rfl)))
   rw [qt, zp p q hpq _ h (by simp),
     qt] at hs
   have hd := congrArg (pderiv (R := K) (σ := Fin 4) 2) hs
@@ -8768,7 +8785,7 @@ theorem evenResponse_zero_mean (m : ℕ) (Q : qI N D K) :
       EvenResponse.dividedPower (K := K) Q m := by
   classical
   unfold EvenResponse.evenResponse
-  rw [Finset.sum_eq_single 0]
+  rw [𝒷                    0]
   · simp
   · intro r _ hr
     have hp : 2 * r ≠ 0 := by omega
@@ -8782,7 +8799,7 @@ theorem response_origin_eq_pureCofactor (m : ℕ)
       RootResponse.pureCofactor W b p q := by
   classical
   rw [eval_endpointResponse]
-  simp only [Pi.zero_apply, C_0, zero_mul, Finset.sum_const_zero]
+  simp only [Pi.zero_apply, C_0, zero_mul, 𝓏                    ]
   rw [evenResponse_zero_mean]
   have hp : p ∉ CofactorResponse.qE p q := by
     simp [CofactorResponse.qY]
@@ -8799,14 +8816,14 @@ theorem response_origin_eq_pureCofactor (m : ℕ)
     omega
   rw [dividedSourcePower, coeff_C_mul,
     qw W (fun _ => b) m _ hlen
-      (List.Pairwise.erase q (List.Pairwise.erase p (zt _))),
+      (𝓡                   q (𝓡                   p (zt _))),
     RootResponse.pureCofactor, if_neg hpq, qv]
   change (m.factorial : K)⁻¹ * ((m.factorial : K) *
       qX W (fun _ => b) (2 * m) (CofactorResponse.qE p q)) =
     qX W (fun _ => b) (CofactorResponse.qE p q).length
       (CofactorResponse.qE p q)
   rw [hlen]
-  have hf : (m.factorial : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero m)
+  have hf : (m.factorial : K) ≠ 0 := 𝓅.mpr                (𝓀                     m)
   rw [← mul_assoc, inv_mul_cancel₀ hf, one_mul]
 open RetainedBinary
 noncomputable def endpointTensor (m : ℕ) (W : qA N D K)
@@ -8828,9 +8845,9 @@ theorem C_binarySign (p q : V N) (w : qJ p q → Bool) :
       BinaryPairing.sign w := by
   classical
   rw [BinaryPairing.sign, map_prod]
-  apply Finset.prod_congr rfl
+  apply 𝔶                 rfl
   intro v _
-  cases w v <;> simp only [Bool.false_eq_true, if_false, if_true, map_one, map_neg]
+  cases w v <;> simp only [𝔃                 , if_false, if_true, map_one, map_neg]
 omit [CharZero K] in
 theorem contraction_eq_binaryPairing (p q : V N)
     (A B : (qJ p q → Bool) → ReplicaKernel.qK K) :
@@ -8838,9 +8855,9 @@ theorem contraction_eq_binaryPairing (p q : V N)
       BinaryPairing.pairing A B := by
   classical
   unfold ReplicaKernel.qP BinaryPairing.pairing
-  refine Finset.sum_congr (by ext w; simp) ?_
+  refine 𝒪                (by ext w; simp) ?_
   intro w _
-  rw [Finset.sum_eq_single (BinaryPairing.zf w)]
+  rw [𝒷                    (BinaryPairing.zf w)]
   · simp only [binaryKernel, if_true, C_binarySign]
   · intro z _ hz
     simp only [binaryKernel, if_neg hz, map_zero, zero_mul]
@@ -8852,9 +8869,9 @@ theorem scalarContraction_eq_binaryPairing (p q : V N)
       BinaryPairing.pairing A B := by
   classical
   unfold ReplicaKernel.scalarContraction BinaryPairing.pairing
-  refine Finset.sum_congr (by ext w; simp) ?_
+  refine 𝒪                (by ext w; simp) ?_
   intro w _
-  rw [Finset.sum_eq_single (BinaryPairing.zf w)]
+  rw [𝒷                    (BinaryPairing.zf w)]
   · simp only [binaryKernel, if_true]
   · intro z _ hz
     simp only [binaryKernel, if_neg hz, zero_mul]
@@ -8922,7 +8939,7 @@ theorem tensor_origin (m : ℕ) (W : qA (2 * (m + 1)) D K)
     funext w
     exact tensor_cap_origin m W hW hdiag p q hpq b h hbh hz w
   rw [hcap, BinaryPairing.pairing_pure_right]
-  simp only [Bool.not_true, BinaryPairing.sign_false, one_mul]
+  simp only [Ŕ            , BinaryPairing.sign_false, one_mul]
   rw [endpointTensor, receivingExponent_false]
   exact response_origin_eq_pureCofactor m W p q hpq b h
 variable [IsAlgClosed K]
@@ -8983,14 +9000,14 @@ theorem selectedRestriction_meanRow (W : qA N D K)
   have hrow : ∀ j, selectedRestriction S ι (rowPolynomial (edgeMatrix W) (z j)) =
       linearPolynomial (fun v : ↥S => edgeMatrix W (z j) (qc S ι v)) :=
     fun j => killCompl_linearPolynomial _ _ _
-  simp only [selectedRestriction, MvPolynomial.killCompl_C] at hrow ⊢
+  simp only [selectedRestriction, 𝓗                       ] at hrow ⊢
   simp_rw [hrow]
-  simp only [linearPolynomial, meanFunctional_basis, map_sum, map_mul, Finset.sum_mul,
-    Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
+  simp only [linearPolynomial, meanFunctional_basis, map_sum, map_mul, 𝓠             ,
+    𝓇             ]
+  rw [𝓲              ]
+  apply 𝒪                rfl
   intro v _
-  apply Finset.sum_congr rfl
+  apply 𝒪                rfl
   intro j _
   ring
 omit [CharZero K] in
@@ -9000,7 +9017,7 @@ theorem selectedRestriction_sourceQuadratic (W : qA N D K)
       WickCoefficientBridge.symmetricQuadratic (fun u v : ↥S =>
         physicalCovariance W (physicalBasis (qc S ι u))
           (physicalBasis (qc S ι v))) := by
-  change MvPolynomial.killCompl (selectedInput_injective S ι)
+  change 𝒾                      (selectedInput_injective S ι)
     (WickCoefficientBridge.symmetricQuadratic (edgeMatrix W)) = _
   rw [killCompl_symmetricQuadratic]
   simp only [qz]
@@ -9027,10 +9044,10 @@ noncomputable def meanFunctionalLinear (W : qA N D K) (z : τ → qC N D) :
   toFun := meanFunctional W z
   map_add' := by
     intro a b
-    simp [meanFunctional, add_smul, Finset.sum_add_distrib]
+    simp [meanFunctional, add_smul, 𝒴                     ]
   map_smul' := by
     intro t a
-    simp [meanFunctional, mul_smul, Finset.smul_sum]
+    simp [meanFunctional, mul_smul, 𝕱              ]
 end Krenn.PhysicalMeanWick
 namespace Krenn.RetainedMeanWick
 open scoped BigOperators
@@ -9084,7 +9101,7 @@ theorem shiftedMoment_retained_even (m : ℕ) (W : qA (2 * (m + 1)) D K)
       fun v => vals (retainedListEquiv p q v) := rfl
   rw [hv, WickReplicaBridge.shiftedMoment_relabel _ _ (retainedListEquiv p q)]
   have hcard : L.toFinset.card = 2 * m := by
-    rw [List.toFinset_card_of_nodup (zK p q), retainedVertices_length p q hpq]
+    rw [𝔓                           (zK p q), retainedVertices_length p q hpq]
     omega
   rw [shiftedMoment_even_selected W L.toFinset ι z a m hcard,
     ← wordExponent_eq_finset_sum ι L (zK p q)]
@@ -9121,9 +9138,9 @@ theorem response_pairing_linear (B : E →ₗ[K] E →ₗ[K] K)
     (h12 : a * b + c * d = 0) :
     BinaryPairing.pairing (responseTensor B (a • μ + c • ν) u v)
       (responseTensor B (b • μ + d • ν) u v) =
-      (a * d - b * c) ^ Fintype.card ι *
+      (a * d - b * c) ^ 𝒦            ι *
         BinaryPairing.pairing (responseTensor B μ u v) (responseTensor B ν u v) := by
-  let e := (Fintype.equivFin ι).symm
+  let e := (𝔚                ι).symm
   have h := WickPairing.contractedShifted_linear B μ ν
     (fun i => u (e i)) (fun i => v (e i)) a b c d h1 h2 h12
   simp only [WickPairing.contractedShifted_eq_pairing] at h
@@ -9137,7 +9154,7 @@ theorem response_pairing_linear (B : E →ₗ[K] E →ₗ[K] K)
 theorem response_pairing_orthogonal_even (B : E →ₗ[K] E →ₗ[K] K)
     (μ ν : E →ₗ[K] K) (u v : ι → E) (a b c d : K)
     (h1 : a * a + c * c = 1) (h2 : b * b + d * d = 1)
-    (h12 : a * b + c * d = 0) (heven : Even (Fintype.card ι)) :
+    (h12 : a * b + c * d = 0) (heven : Even (𝒦            ι)) :
     BinaryPairing.pairing (responseTensor B (a • μ + c • ν) u v)
       (responseTensor B (b • μ + d • ν) u v) =
       BinaryPairing.pairing (responseTensor B μ u v) (responseTensor B ν u v) := by
@@ -9145,7 +9162,7 @@ theorem response_pairing_orthogonal_even (B : E →ₗ[K] E →ₗ[K] K)
     calc
       _ = (a * a + c * c) * (b * b + d * d) - (a * b + c * d) ^ 2 := by ring
       _ = 1 := by rw [h1, h2, h12]; ring
-  have hpow : (a * d - b * c) ^ Fintype.card ι = 1 := by
+  have hpow : (a * d - b * c) ^ 𝒦            ι = 1 := by
     obtain ⟨k, hk⟩ := heven
     rw [hk, ← two_mul, pow_mul, hdet, one_pow]
   rw [response_pairing_linear B μ ν u v a b c d h1 h2 h12, hpow, one_mul]
@@ -9224,7 +9241,7 @@ theorem endpoint_kernel_invariant (m : ℕ)
     ReplicaKernel.KernelInvariant
       (ReplicaKernel.kernel (binaryKernel (K := K) p q) (endpointTensor m W p q b h)) := by
   intro O hO
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
   rw [eval_replicaFramePullback, eval_endpointKernel, eval_endpointKernel]
   have ht (v : Fin 4 → K) :
@@ -9241,17 +9258,17 @@ theorem endpoint_kernel_invariant (m : ℕ)
   have hoo : O * Oᵀ = 1 := mul_eq_one_comm.mp hO
   have h₀ : O 0 0 * O 0 0 + O 0 1 * O 0 1 = 1 := by
     have hh := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 0 0) hoo
-    simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply,
+    simpa only [𝓚               , 𝓦                     , 𝔛               ,
       Fin.sum_univ_two, if_true] using hh
   have h₁ : O 1 0 * O 1 0 + O 1 1 * O 1 1 = 1 := by
     have hh := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 1 1) hoo
-    simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply,
+    simpa only [𝓚               , 𝓦                     , 𝔛               ,
       Fin.sum_univ_two, if_true] using hh
   have h₀₁ : O 0 0 * O 1 0 + O 0 1 * O 1 1 = 0 := by
     have hh := congrArg (fun M : Matrix (Fin 2) (Fin 2) K => M 0 1) hoo
-    simpa only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply,
+    simpa only [𝓚               , 𝓦                     , 𝔛               ,
       Fin.sum_univ_two, if_neg (by decide : (0 : Fin 2) ≠ 1)] using hh
-  have heven : Even (Fintype.card (qJ p q)) := by
+  have heven : Even (𝒦            (qJ p q)) := by
     rw [card_retainedSites p q hpq]
     exact ⟨m, by omega⟩
   exact WickFiniteOrthogonal.response_pairing_orthogonal_even (physicalCovariance W)
@@ -9305,41 +9322,41 @@ variable {ι R S σ : Type*} [Fintype ι] [CommRing R] [CommRing S]
 theorem map_sign (f : R →+* S) (w : ι → Bool) :
     f (sign w) = sign w := by
   simp only [sign, map_prod]
-  apply Finset.prod_congr rfl
+  apply 𝔶                 rfl
   intro i _
   split_ifs <;> simp
 theorem map_pairing (f : R →+* S) (E F : Tensor ι R) :
     f (pairing E F) = pairing (fun w => f (E w)) (fun w => f (F w)) := by
   simp only [pairing, map_sum, map_mul, map_sign]
 theorem pderiv_pairing (z : σ) (E F : Tensor ι (MvPolynomial σ R)) :
-    MvPolynomial.pderiv z (pairing E F) =
-      pairing (fun w => MvPolynomial.pderiv z (E w)) F +
-      pairing E (fun w => MvPolynomial.pderiv z (F w)) := by
+    𝒱                   z (pairing E F) =
+      pairing (fun w => 𝒱                   z (E w)) F +
+      pairing E (fun w => 𝒱                   z (F w)) := by
   classical
-  have hsign (w : ι → Bool) : (sign w : MvPolynomial σ R) = MvPolynomial.C (sign w : R) :=
-    (map_sign MvPolynomial.C w).symm
-  simp only [pairing, hsign, map_sum, MvPolynomial.pderiv_mul,
-    MvPolynomial.pderiv_C, zero_mul, zero_add, Finset.sum_add_distrib]
-theorem pderiv_pairing_self_even (heven : Even (Fintype.card ι))
+  have hsign (w : ι → Bool) : (sign w : MvPolynomial σ R) = 𝒢              (sign w : R) :=
+    (map_sign 𝒢              w).symm
+  simp only [pairing, hsign, map_sum, 𝓩                      ,
+    𝖄                    , zero_mul, zero_add, 𝒴                     ]
+theorem pderiv_pairing_self_even (heven : Even (𝒦            ι))
     (z : σ) (E : Tensor ι (MvPolynomial σ R)) :
-    MvPolynomial.pderiv z (pairing E E) =
-      2 * pairing E (fun w => MvPolynomial.pderiv z (E w)) := by
+    𝒱                   z (pairing E E) =
+      2 * pairing E (fun w => 𝒱                   z (E w)) := by
   rw [pderiv_pairing, pairing_symmetric_of_even heven
-    (fun w => MvPolynomial.pderiv z (E w)) E]
+    (fun w => 𝒱                   z (E w)) E]
   ring
 theorem differentiated_norm_two_rotation {K : Type*} [Field K] [CharZero K]
-    (heven : Even (Fintype.card ι)) (z : σ) (s : K) (hsq : s * s = 2)
+    (heven : Even (𝒦            ι)) (z : σ) (s : K) (hsq : s * s = 2)
     (E F Es V Vs : Tensor ι (MvPolynomial σ K))
-    (hE : ∀ w, MvPolynomial.pderiv z (E w) = V w)
-    (hF : ∀ w, MvPolynomial.pderiv z (F w) = 0)
-    (hEs : ∀ w, MvPolynomial.pderiv z (Es w) = MvPolynomial.C s * Vs w)
+    (hE : ∀ w, 𝒱                   z (E w) = V w)
+    (hF : ∀ w, 𝒱                   z (F w) = 0)
+    (hEs : ∀ w, 𝒱                   z (Es w) = 𝒢              s * Vs w)
     (hrotation : pairing E E = pairing F Es) :
-    MvPolynomial.C s * pairing E V = pairing F Vs := by
-  have h := congrArg (MvPolynomial.pderiv z) hrotation
+    𝒢              s * pairing E V = pairing F Vs := by
+  have h := congrArg (𝒱                   z) hrotation
   rw [pderiv_pairing_self_even heven, pderiv_pairing] at h
-  have he : (fun w => MvPolynomial.pderiv z (E w)) = V := funext hE
-  have hf : (fun w => MvPolynomial.pderiv z (F w)) = 0 := funext hF
-  have hes : (fun w => MvPolynomial.pderiv z (Es w)) = (MvPolynomial.C s : MvPolynomial σ K) • Vs := by
+  have he : (fun w => 𝒱                   z (E w)) = V := funext hE
+  have hf : (fun w => 𝒱                   z (F w)) = 0 := funext hF
+  have hes : (fun w => 𝒱                   z (Es w)) = (𝒢              s : MvPolynomial σ K) • Vs := by
     funext w
     simpa only [Pi.smul_apply, smul_eq_mul] using hEs w
   rw [he, hf, hes, pairing_smul_right] at h
@@ -9348,10 +9365,10 @@ theorem differentiated_norm_two_rotation {K : Type*} [Field K] [CharZero K]
   have hs : s ≠ 0 := by
     intro hs
     simp [hs] at hsq
-  have hCs : (MvPolynomial.C s : MvPolynomial σ K) ≠ 0 := MvPolynomial.C_ne_zero.mpr hs
+  have hCs : (𝒢              s : MvPolynomial σ K) ≠ 0 := 𝕌.mpr                      hs
   apply mul_left_cancel₀ hCs
   calc
-    MvPolynomial.C s * (MvPolynomial.C s * pairing E V) = 2 * pairing E V := by
+    𝒢              s * (𝒢              s * pairing E V) = 2 * pairing E V := by
       rw [← mul_assoc, ← map_mul, hsq, map_ofNat]
     _ = _ := h
 end Krenn.PairingDerivative
@@ -9392,7 +9409,7 @@ theorem polarized_quadratic_coefficient_eq_zero
   have hexpand : L (v + w) ^ 2 * Q =
       L v ^ 2 * Q + L w ^ 2 * Q + (2 : K) • (L v * L w * Q) := by
     rw [map_add]
-    simp only [Algebra.smul_def, map_ofNat]
+    simp only [ğ               , map_ofNat]
     ring
   have h := hzero (v + w)
   rw [hexpand, map_add, map_add, map_smul, hzero v, hzero w] at h
@@ -9405,77 +9422,77 @@ open MatchingModel SiteAlgebra EvenResponse
 variable {K : Type*} [Field K] [CharZero K]
 theorem quadratic_coefficient_zero_of_constant_even_series
     (k : ℕ) (c : ℕ → K)
-    (hconstant : ∀ t : K, (∑ r ∈ Finset.range (k + 2), c r * t ^ (2 * r)) = c 0) :
+    (hconstant : ∀ t : K, (∑ r ∈ 𝓊            (k + 2), c r * t ^ (2 * r)) = c 0) :
     c 1 = 0 := by
   classical
-  let P : Polynomial K := ∑ r ∈ Finset.range (k + 2),
-    Polynomial.C (c r) * Polynomial.X ^ (2 * r)
-  have hP : P = Polynomial.C (c 0) := by
-    apply Polynomial.funext
+  let P : Polynomial K := ∑ r ∈ 𝓊            (k + 2),
+    𝓣            (c r) * 𝔇            ^ (2 * r)
+  have hP : P = 𝓣            (c 0) := by
+    apply Ā                
     intro t
-    simpa only [P, Polynomial.eval_finsetSum, Polynomial.eval_mul,
-      Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X] using hconstant t
+    simpa only [P, ą                        , Ą                  ,
+      ć                , Ă                  , Ć                ] using hconstant t
   have hc := congrArg (fun p : Polynomial K => p.coeff 2) hP
-  simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow,
-    Polynomial.coeff_C] at hc
-  rw [Finset.sum_eq_single 1] at hc
+  simp only [P, ā                         , ď                           ,
+    Đ                 ] at hc
+  rw [𝒷                    1] at hc
   · simpa using hc
   · intro r _ hr
     simp [hr]
   · simp
 omit [CharZero K] in
 theorem dividedPower_C_mul {σ : Type*} (P : MvPolynomial σ K) (a : K) (n : ℕ) :
-    dividedPower (K := K) (MvPolynomial.C a * P) n =
-      MvPolynomial.C (a ^ n) * dividedPower (K := K) P n := by
-  simp only [dividedPower, Algebra.algebraMap_self, RingHom.id_apply,
+    dividedPower (K := K) (𝒢              a * P) n =
+      𝒢              (a ^ n) * dividedPower (K := K) P n := by
+  simp only [dividedPower, 𝓫                      , RingHom.id_apply,
     mul_pow, map_pow]
   ring
 theorem squared_row_coefficient_zero {σ : Type*}
     (k : ℕ) (Q L : MvPolynomial σ K) (m : σ →₀ ℕ)
     (hconstant : ∀ t : K,
-      MvPolynomial.coeff m (evenResponse (K := K) (k + 1) Q (MvPolynomial.C t * L)) =
-        MvPolynomial.coeff m (dividedPower (K := K) Q (k + 1))) :
-    MvPolynomial.coeff m (L ^ 2 * dividedPower (K := K) Q k) = 0 := by
+      𝒞                  m (evenResponse (K := K) (k + 1) Q (𝒢              t * L)) =
+        𝒞                  m (dividedPower (K := K) Q (k + 1))) :
+    𝒞                  m (L ^ 2 * dividedPower (K := K) Q k) = 0 := by
   classical
-  let c : ℕ → K := fun r => MvPolynomial.coeff m
+  let c : ℕ → K := fun r => 𝒞                  m
     (dividedPower (K := K) L (2 * r) * dividedPower (K := K) Q (k + 1 - r))
   have hc : c 1 = 0 := by
     apply quadratic_coefficient_zero_of_constant_even_series k c
     intro t
     have ht := hconstant t
-    simp only [evenResponse, MvPolynomial.coeff_sum, dividedPower_C_mul,
-      mul_assoc, MvPolynomial.coeff_C_mul] at ht
-    simp only [c, Nat.mul_zero, dividedPower_zero, Nat.sub_zero, one_mul]
+    simp only [evenResponse, 𝓆                     , dividedPower_C_mul,
+      mul_assoc, 𝒰                       ] at ht
+    simp only [c, 𝕞           , dividedPower_zero, 𝕝           , one_mul]
     simpa only [Nat.add_assoc, show (1 + 1 : ℕ) = 2 from rfl, mul_comm] using ht
   have hfac : ((2 : ℕ).factorial : K)⁻¹ ≠ 0 := inv_ne_zero (by norm_num)
   apply (mul_eq_zero.mp (show ((2 : ℕ).factorial : K)⁻¹ *
-    MvPolynomial.coeff m (L ^ 2 * dividedPower (K := K) Q k) = 0 from ?_)).resolve_left hfac
-  simpa only [c, Nat.mul_one, Nat.add_sub_cancel, dividedPower, Algebra.algebraMap_self,
-    RingHom.id_apply, mul_assoc, MvPolynomial.coeff_C_mul] using hc
+    𝒞                  m (L ^ 2 * dividedPower (K := K) Q k) = 0 from ?_)).resolve_left hfac
+  simpa only [c, Nat.mul_one, 𝔘                 , dividedPower, 𝓫                      ,
+    RingHom.id_apply, mul_assoc, 𝒰                       ] using hc
 theorem two_row_coefficient_zero {σ E : Type*} [AddCommGroup E] [Module K E]
     (k : ℕ) (Q : MvPolynomial σ K) (L : E →ₗ[K] MvPolynomial σ K)
     (m : σ →₀ ℕ)
-    (hconstant : ∀ v, MvPolynomial.coeff m (evenResponse (K := K) (k + 1) Q (L v)) =
-      MvPolynomial.coeff m (dividedPower (K := K) Q (k + 1))) (v w : E) :
-    MvPolynomial.coeff m (L v * L w * dividedPower (K := K) Q k) = 0 := by
+    (hconstant : ∀ v, 𝒞                  m (evenResponse (K := K) (k + 1) Q (L v)) =
+      𝒞                  m (dividedPower (K := K) Q (k + 1))) (v w : E) :
+    𝒞                  m (L v * L w * dividedPower (K := K) Q k) = 0 := by
   apply OmissionCancellation.polarized_quadratic_coefficient_eq_zero
-    (MvPolynomial.lcoeff K m) L (dividedPower (K := K) Q k) _ v w
+    (𝕏                   K m) L (dividedPower (K := K) Q k) _ v w
   intro u
   apply squared_row_coefficient_zero k Q (L u) m
   intro t
   have ht := hconstant (t • u)
-  simpa only [map_smul, MvPolynomial.smul_eq_C_mul] using ht
+  simpa only [map_smul, 𝔈                         ] using ht
 noncomputable def omittedRowLinear {N D : ℕ} (W : qA N D K)
     (p q : V N) : (Fin D → K) →ₗ[K] qB N D K where
   toFun a := RootResponse.eraseSite q (OddResponseVanishing.rowAt W p a)
   map_add' := by
     intro a b
     simp [OddResponseVanishing.rowAt, RootResponse.rootFamilyRow,
-      add_mul, Finset.sum_add_distrib]
+      add_mul, 𝒴                     ]
   map_smul' := by
     intro t a
     simp [OddResponseVanishing.rowAt, RootResponse.rootFamilyRow,
-      MvPolynomial.smul_eq_C_mul, mul_assoc, Finset.mul_sum]
+      𝔈                         , mul_assoc, 𝓇             ]
 omit [CharZero K] in
 @[simp]
 theorem omittedRowLinear_single {N D : ℕ} (W : qA N D K)
@@ -9488,19 +9505,19 @@ theorem omittedRowLinear_single {N D : ℕ} (W : qA N D K)
 theorem omitted_two_row_zero_of_pure_even_constancy {N D : ℕ}
     (k : ℕ) (W : qA N D K) (p q : V N) (i h : Fin D)
     (hconstant : ∀ a : Fin D → K,
-      MvPolynomial.coeff (wordExponent (fun _ => h) (CofactorResponse.qE p q))
+      𝒞                  (wordExponent (fun _ => h) (CofactorResponse.qE p q))
         (evenResponse (K := K) (k + 1)
           (RootResponse.eraseSite q (RootResponse.deletedQuadratic W p))
           (omittedRowLinear W p q a)) =
-      MvPolynomial.coeff (wordExponent (fun _ => h) (CofactorResponse.qE p q))
+      𝒞                  (wordExponent (fun _ => h) (CofactorResponse.qE p q))
         (dividedPower (K := K)
           (RootResponse.eraseSite q (RootResponse.deletedQuadratic W p)) (k + 1))) :
-    MvPolynomial.coeff (wordExponent (fun _ => h) (CofactorResponse.qE p q))
+    𝒞                  (wordExponent (fun _ => h) (CofactorResponse.qE p q))
       (CofactorResponse.omittedTwoRowPolynomial W p q i h k) = 0 := by
   have hz := two_row_coefficient_zero k _ (omittedRowLinear W p q) _ hconstant
     (Pi.single i 1) (Pi.single h 1)
   simpa only [omittedRowLinear_single, CofactorResponse.omittedTwoRowPolynomial,
-    dividedPower, Algebra.algebraMap_self, RingHom.id_apply] using hz
+    dividedPower, 𝓫                      , RingHom.id_apply] using hz
 end Krenn.OmissionDegree
 namespace Krenn.OmissionTensor
 open scoped BigOperators
@@ -9590,7 +9607,7 @@ theorem omitted_source_polynomial (m : ℕ) (W : qA (2 * (m + 1)) 3 K)
       X h.castSucc * C (BinaryPairing.pure true w : K) -
         directPolynomial W p q h * directionZero (responseTensor m W p q b h w) := by
   classical
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
   rw [eval_directionZero_pderiv_responseTensor]
   simp only [map_sub, map_mul, eval_X, eval_C, eval_directPolynomial,
@@ -9602,7 +9619,7 @@ theorem omitted_source_polynomial (m : ℕ) (W : qA (2 * (m + 1)) 3 K)
   have hrhs : (∑ i : Fin 3, a i.castSucc *
       coeff (wordExponent (receivingWord p q b h w) ((qD (2 * (m + 1))).erase p))
         (pureRootWord p i)) = a h.castSucc * (BinaryPairing.pure true w : K) := by
-    rw [Finset.sum_eq_single h]
+    rw [𝒷                    h]
     · rw [zp p q hpq _ h (receivingWord_at_q p q b h w),
         coeff_pureRetainedWord p q b h hbh w]
     · intro i _ hi
@@ -9637,7 +9654,7 @@ theorem coefficientTensor_rotation (m : ℕ) (W : qA (2 * (m + 1)) D K)
       pairing (constantTensor (coefficientTensor m W p q b h z))
         (fun w => scaleVariables s (coefficientTensor m W p q b h z w)) := by
   classical
-  apply MvPolynomial.funext
+  apply 𝒶                  
   intro a
   simp only [PairingDerivative.map_pairing, constantTensor, eval_C, eval_scaleVariables]
   have hE : (fun w => eval a (coefficientTensor m W p q b h z w)) =
@@ -9703,7 +9720,7 @@ theorem pderiv_scaleVariables {σ : Type*} (j : σ) (s : K)
     (P : MvPolynomial σ K) :
     pderiv j (scaleVariables s P) = C s * scaleVariables s (pderiv j P) := by
   classical
-  induction P using MvPolynomial.induction_on with
+  induction P using 𝒻                         with
   | C a => simp
   | add P Q hP hQ => simp [hP, hQ, mul_add]
   | mul_X P i hP =>
@@ -9728,8 +9745,8 @@ theorem scale_directPolynomial {N : ℕ} (s : K) (W : qA N 3 K)
     (p q : V N) (h : Fin 3) :
     scaleVariables s (directPolynomial W p q h) = C s * directPolynomial W p q h := by
   simp only [directPolynomial, map_sum, map_mul, scaleVariables_X,
-    scaleVariables_C, Finset.mul_sum]
-  apply Finset.sum_congr rfl
+    scaleVariables_C, 𝓇             ]
+  apply 𝒪                rfl
   intro i _
   ring
 omit [CharZero K] in
@@ -9754,7 +9771,7 @@ theorem pure_tensor_constancy (m : ℕ) (W : qA (2 * (m + 1)) 3 K)
   let Es := fun w => scaleVariables s (E w)
   let Vt := fun w => pderiv 3 (E w)
   let Vst := fun w => scaleVariables s (Vt w)
-  have heven : Even (Fintype.card (qJ p q)) := by
+  have heven : Even (𝒦            (qJ p q)) := by
     rw [card_retainedSites p q hpq]
     exact ⟨m, by omega⟩
   have hrot := omitted_tensor_rotation m W p q hpq b h s hsq
@@ -9783,7 +9800,7 @@ theorem pure_tensor_constancy (m : ℕ) (W : qA (2 * (m + 1)) 3 K)
       X h.castSucc * BinaryPairing.pure true w -
         directPolynomial W p q h * directionZero (responseTensor m W p q b h w)
     rw [omitted_source_polynomial m W hW p q hpq b h hbh w (hzero w),
-      map_pure (MvPolynomial.C (σ := Fin 4) (R := K)) true w]
+      map_pure (𝒢              (σ := Fin 4) (R := K)) true w]
   have hVs0 : Vs0 = (C s * X h.castSucc) • BinaryPairing.pure true -
       (C s * directPolynomial W p q h) • Es0 := by
     funext w
@@ -9831,7 +9848,7 @@ theorem pure_even_constancy (m : ℕ) (W : qA (2 * (m + 1)) 3 K)
   rw [← hc0] at hca
   simpa only [OmissionDegree.omittedRowLinear, LinearMap.coe_mk, AddHom.coe_mk,
     OddResponseVanishing.rowAt, rootFamilyRow, zero_mul,
-    Finset.sum_const_zero, map_zero, EndpointSource.evenResponse_zero_mean] using hca
+    𝓏                    , map_zero, EndpointSource.evenResponse_zero_mean] using hca
 end Krenn.OmissionConstancy
 namespace Krenn.ql
 open MatchingModel SiteAlgebra
@@ -9937,20 +9954,20 @@ def sCod {α : Type*} [DecidableEq α] (v : α) (vs : List α)
     (hv : v ∉ vs) (hvs : vs.Nodup) (u : {x // x ∈ vs}) :
     Bool ⊕ {x // x ∈ vs.erase u.1} ≃ {x // x ∈ v :: vs} where
   toFun
-    | Sum.inl false => ⟨v, List.mem_cons_self⟩
-    | Sum.inl true => ⟨u.1, List.mem_cons_of_mem v u.2⟩
-    | Sum.inr y => ⟨y.1, List.mem_cons_of_mem v (List.mem_of_mem_erase y.2)⟩
+    | Sum.inl false => ⟨v, 𝒯                 ⟩
+    | Sum.inl true => ⟨u.1, 𝓜                    v u.2⟩
+    | Sum.inr y => ⟨y.1, 𝓜                    v (𝓷                     y.2)⟩
   invFun x :=
     if hx : x.1 = v then Sum.inl false
     else if hxu : x.1 = u.1 then Sum.inl true
-    else Sum.inr ⟨x.1, (List.mem_erase_of_ne hxu).mpr ((List.mem_cons.mp x.2).resolve_left hx)⟩
+    else Sum.inr ⟨x.1, (𝓌                    hxu).mpr ((𝓋.mp             x.2).resolve_left hx)⟩
   left_inv x := by
     rcases x with (b | ⟨y, hy⟩)
     · cases b
       · simp
       · have huv : u.1 ≠ v := fun h => hv (h ▸ u.2)
         simp [huv]
-    · have hyv : y ≠ v := fun h => hv (h ▸ List.mem_of_mem_erase hy)
+    · have hyv : y ≠ v := fun h => hv (h ▸ 𝓷                     hy)
       have hyu : y ≠ u.1 := neErase hvs hy
       simp [hyv, hyu]
   right_inv x := by
@@ -10008,24 +10025,24 @@ lemma eSR_app {A B C : Type*} (e : A ⊕ B ≃ A ⊕ C)
   eSRTo_eq e hA b
 noncomputable def dU {α : Type*} {m : ℕ} (v : α) (vs : List α)
     (σ : (Fin (m + 1) × Fin 2) ≃ {x // x ∈ v :: vs}) : {x // x ∈ vs} :=
-  let _j₀ := (σ.symm ⟨v, List.mem_cons_self⟩).1
-  let _b₀ := (σ.symm ⟨v, List.mem_cons_self⟩).2
+  let _j₀ := (σ.symm ⟨v, 𝒯                 ⟩).1
+  let _b₀ := (σ.symm ⟨v, 𝒯                 ⟩).2
   have huv : (σ (_j₀, flip2 _b₀)).1 ≠ v := by
     intro h
-    have hvσ : σ (_j₀, _b₀) = ⟨v, List.mem_cons_self⟩ := σ.apply_symm_apply _
+    have hvσ : σ (_j₀, _b₀) = ⟨v, 𝒯                 ⟩ := σ.apply_symm_apply _
     have h1 : σ (_j₀, flip2 _b₀) = σ (_j₀, _b₀) := Subtype.ext (h.trans (congrArg Subtype.val hvσ).symm)
     exact flip2_ne _b₀ (congrArg Prod.snd (σ.injective h1))
-  ⟨(σ (_j₀, flip2 _b₀)).1, (List.mem_cons.mp (σ (_j₀, flip2 _b₀)).2).resolve_left huv⟩
+  ⟨(σ (_j₀, flip2 _b₀)).1, (𝓋.mp             (σ (_j₀, flip2 _b₀)).2).resolve_left huv⟩
 lemma dMid {α : Type*} [DecidableEq α] {m : ℕ} (v : α) (vs : List α)
     (hv : v ∉ vs) (hvs : vs.Nodup)
     (σ : (Fin (m + 1) × Fin 2) ≃ {x // x ∈ v :: vs}) (a : Bool) :
-    ((sPair (σ.symm ⟨v, List.mem_cons_self⟩).1 (σ.symm ⟨v, List.mem_cons_self⟩).2).trans
+    ((sPair (σ.symm ⟨v, 𝒯                 ⟩).1 (σ.symm ⟨v, 𝒯                 ⟩).2).trans
       (σ.trans (sCod v vs hv hvs (dU v vs σ)).symm)) (Sum.inl a) = Sum.inl a := by
   cases a
-  · change (sCod v vs hv hvs (dU v vs σ)).symm (σ (σ.symm ⟨v, List.mem_cons_self⟩)) = Sum.inl false
+  · change (sCod v vs hv hvs (dU v vs σ)).symm (σ (σ.symm ⟨v, 𝒯                 ⟩)) = Sum.inl false
     rw [σ.apply_symm_apply, Equiv.symm_apply_eq]; rfl
   · change (sCod v vs hv hvs (dU v vs σ)).symm
-      (σ ((σ.symm ⟨v, List.mem_cons_self⟩).1, flip2 (σ.symm ⟨v, List.mem_cons_self⟩).2)) = Sum.inl true
+      (σ ((σ.symm ⟨v, 𝒯                 ⟩).1, flip2 (σ.symm ⟨v, 𝒯                 ⟩).2)) = Sum.inl true
     rw [Equiv.symm_apply_eq]; exact Subtype.ext rfl
 noncomputable def dEquiv {α : Type*} [DecidableEq α] {m : ℕ}
     (v : α) (vs : List α) (hv : v ∉ vs) (hvs : vs.Nodup) :
@@ -10033,7 +10050,7 @@ noncomputable def dEquiv {α : Type*} [DecidableEq α] {m : ℕ}
       Fin (m + 1) × Fin 2 × (u : {x // x ∈ vs}) ×
         ((Fin m × Fin 2) ≃ {x // x ∈ vs.erase u.1}) where
   toFun σ :=
-    ⟨(σ.symm ⟨v, List.mem_cons_self⟩).1, (σ.symm ⟨v, List.mem_cons_self⟩).2, dU v vs σ,
+    ⟨(σ.symm ⟨v, 𝒯                 ⟩).1, (σ.symm ⟨v, 𝒯                 ⟩).2, dU v vs σ,
       eSR _ (dMid v vs hv hvs σ)⟩
   invFun d :=
     let ⟨j₀, b₀, u, τ⟩ := d
@@ -10041,9 +10058,9 @@ noncomputable def dEquiv {α : Type*} [DecidableEq α] {m : ℕ}
   left_inv σ := by
     ext ⟨i, b⟩
     dsimp only [Equiv.trans_apply, Equiv.sumCongr_apply, Equiv.refl_apply]
-    set j₀ := (σ.symm ⟨v, List.mem_cons_self⟩).1
-    set b₀ := (σ.symm ⟨v, List.mem_cons_self⟩).2
-    have hvσ : σ (j₀, b₀) = ⟨v, List.mem_cons_self⟩ := σ.apply_symm_apply _
+    set j₀ := (σ.symm ⟨v, 𝒯                 ⟩).1
+    set b₀ := (σ.symm ⟨v, 𝒯                 ⟩).2
+    have hvσ : σ (j₀, b₀) = ⟨v, 𝒯                 ⟩ := σ.apply_symm_apply _
     by_cases h : i = j₀
     · rw [h]
       by_cases hb : b = b₀
@@ -10067,8 +10084,8 @@ noncomputable def dEquiv {α : Type*} [DecidableEq α] {m : ℕ}
       have h1 := congrArg (sCod v vs hv hvs (dU v vs σ)) hsr
       dsimp only [Equiv.trans_apply] at h1
       rw [(sCod v vs hv hvs (dU v vs σ)).apply_symm_apply] at h1
-      have h2 : (sPair (σ.symm ⟨v, List.mem_cons_self⟩).1
-          (σ.symm ⟨v, List.mem_cons_self⟩).2) (Sum.inr (j, b)) =
+      have h2 : (sPair (σ.symm ⟨v, 𝒯                 ⟩).1
+          (σ.symm ⟨v, 𝒯                 ⟩).2) (Sum.inr (j, b)) =
           (j₀.succAbove j, b) := rfl
       rw [h2] at h1
       change ((sCod v vs hv hvs (dU v vs σ))
@@ -10078,19 +10095,19 @@ noncomputable def dEquiv {α : Type*} [DecidableEq α] {m : ℕ}
     rcases d with ⟨j₀, b₀, u, τ⟩
     set σ := (sPair j₀ b₀).symm.trans
       ((Equiv.sumCongr (Equiv.refl Bool) τ).trans (sCod v vs hv hvs u))
-    have hσ0 : σ (j₀, b₀) = ⟨v, List.mem_cons_self⟩ := by
+    have hσ0 : σ (j₀, b₀) = ⟨v, 𝒯                 ⟩ := by
       change (sCod v vs hv hvs u) ((Equiv.sumCongr (Equiv.refl Bool) τ) ((sPair j₀ b₀).symm (j₀, b₀))) = _
       have hsp : (sPair j₀ b₀).symm (j₀, b₀) = Sum.inl false := by rw [Equiv.symm_apply_eq]; rfl
       rw [hsp]; rfl
-    have hsymm : σ.symm ⟨v, List.mem_cons_self⟩ = (j₀, b₀) := by
+    have hsymm : σ.symm ⟨v, 𝒯                 ⟩ = (j₀, b₀) := by
       rw [Equiv.symm_apply_eq, hσ0]
-    have hσ1 : σ (j₀, flip2 b₀) = ⟨u.1, List.mem_cons_of_mem v u.2⟩ := by
+    have hσ1 : σ (j₀, flip2 b₀) = ⟨u.1, 𝓜                    v u.2⟩ := by
       change (sCod v vs hv hvs u) ((Equiv.sumCongr (Equiv.refl Bool) τ) ((sPair j₀ b₀).symm (j₀, flip2 b₀))) = _
       have hsp : (sPair j₀ b₀).symm (j₀, flip2 b₀) = Sum.inl true := by rw [Equiv.symm_apply_eq]; rfl
       rw [hsp]; rfl
     have hdu : dU v vs σ = u := by
       apply Subtype.ext
-      change (σ ((σ.symm ⟨v, List.mem_cons_self⟩).1, flip2 (σ.symm ⟨v, List.mem_cons_self⟩).2)).1 = u.1
+      change (σ ((σ.symm ⟨v, 𝒯                 ⟩).1, flip2 (σ.symm ⟨v, 𝒯                 ⟩).2)).1 = u.1
       rw [hsymm]
       exact congrArg Subtype.val hσ1
     have hsigma : ∀ {a₁ a₂ : Fin (m + 1)} {b₁ b₂ : Fin 2} {c₁ c₂ : {x // x ∈ vs}}
@@ -10104,8 +10121,8 @@ noncomputable def dEquiv {α : Type*} [DecidableEq α] {m : ℕ}
       ext p; exact h p
     apply hsigma (congrArg Prod.fst hsymm) (congrArg Prod.snd hsymm) hdu
     intro p
-    change (eSR ((sPair (σ.symm ⟨v, List.mem_cons_self⟩).1
-      (σ.symm ⟨v, List.mem_cons_self⟩).2).trans
+    change (eSR ((sPair (σ.symm ⟨v, 𝒯                 ⟩).1
+      (σ.symm ⟨v, 𝒯                 ⟩).2).trans
       (σ.trans (sCod v vs hv hvs (dU v vs σ)).symm))
       (dMid v vs hv hvs σ) p).1 = (τ p).1
     have hsr := eSR_app _ (dMid v vs hv hvs σ) p
@@ -10116,8 +10133,8 @@ noncomputable def dEquiv {α : Type*} [DecidableEq α] {m : ℕ}
         (Sum.inr (eSR _ (dMid v vs hv hvs σ) p))).1 =
         (eSR _ (dMid v vs hv hvs σ) p).1 := rfl
     rw [← h2, h1]
-    have h3 : (sPair (σ.symm ⟨v, List.mem_cons_self⟩).1
-        (σ.symm ⟨v, List.mem_cons_self⟩).2) (Sum.inr p) =
+    have h3 : (sPair (σ.symm ⟨v, 𝒯                 ⟩).1
+        (σ.symm ⟨v, 𝒯                 ⟩).2) (Sum.inr p) =
         (j₀.succAbove p.1, p.2) := by
       rw [hsymm]; rfl
     rw [h3]
@@ -10144,16 +10161,16 @@ lemma pairSum_eq_pmSumListAux {N D : ℕ} (W : qA N D ℂ) (ι : V N → Fin D) 
   | n + 2, v :: w :: ws => by
     simp only [pairSum, qX]
     congr 1
-    refine List.map_congr_left fun u _ => ?_
+    refine 𝓐                   fun u _ => ?_
     rw [pairSum_eq_pmSumListAux W ι n ((w :: ws).erase u)]
 lemma sumSub {α : Type*} [DecidableEq α]
     (L : List α) (hL : L.Nodup) (g : α → ℂ) :
     ∑ u : {x // x ∈ L}, g u.1 = (L.map g).sum := by
   let e : {x // x ∈ L} ≃ {x // x ∈ L.toFinset} :=
-    Equiv.subtypeEquivRight (fun _ => List.mem_toFinset.symm)
-  rw [Fintype.sum_equiv e (fun u => g u.1) (fun u => g u.1) (fun _ => rfl)]
-  rw [Finset.sum_coe_sort L.toFinset g]
-  exact List.sum_toFinset g hL
+    Equiv.subtypeEquivRight (fun _ => 𝒵.symm                )
+  rw [𝓁                 e (fun u => g u.1) (fun u => g u.1) (fun _ => rfl)]
+  rw [Ĵ                   L.toFinset g]
+  exact 𝓪                 g hL
 lemma ePairSum {α : Type*} [DecidableEq α] (f : α → α → ℂ)
     (hf : ∀ a b, f b a = f a b) :
     ∀ (m : ℕ) (L : List α), L.Nodup → L.length = m * 2 →
@@ -10161,7 +10178,7 @@ lemma ePairSum {α : Type*} [DecidableEq α] (f : α → α → ℂ)
           ∏ j : Fin m, f (σ (j, 0)).1 (σ (j, 1)).1) =
         ((2 ^ m * m.factorial : ℕ) : ℂ) * pairSum f (m * 2) L
   | 0, L, _, hlen => by
-    have hL : L = [] := List.eq_nil_of_length_eq_zero hlen
+    have hL : L = [] := Ő                             hlen
     subst hL
     have : IsEmpty {x // x ∈ ([] : List α)} := ⟨fun x => by simpa using x.2⟩
     have : Unique ((Fin 0 × Fin 2) ≃ {x // x ∈ ([] : List α)}) :=
@@ -10175,27 +10192,27 @@ lemma ePairSum {α : Type*} [DecidableEq α] (f : α → α → ℂ)
       | nil => simp at hlen; omega
       | cons w ws =>
         set vs' := w :: ws
-        have hv : v ∉ vs' := (List.nodup_cons.mp hnd).1
-        have hvs : vs'.Nodup := (List.nodup_cons.mp hnd).2
+        have hv : v ∉ vs' := (𝔁.mp               hnd).1
+        have hvs : vs'.Nodup := (𝔁.mp               hnd).2
         have hvs_len : vs'.length = m * 2 + 1 := by
-          simp only [List.length_cons] at hlen; omega
-        rw [Fintype.sum_equiv (dEquiv v vs' hv hvs) _
+          simp only [𝓭               ] at hlen; omega
+        rw [𝓁                 (dEquiv v vs' hv hvs) _
           (fun d => f v d.2.2.1.1 * ∏ j : Fin m, f (d.2.2.2 (j, 0)).1 (d.2.2.2 (j, 1)).1)]
-        · simp only [Fintype.sum_prod_type, Fintype.sum_sigma]
+        · simp only [𝓘                    , Ę                ]
           have hinner : ∀ u : {x // x ∈ vs'},
               (∑ τ : (Fin m × Fin 2) ≃ {x // x ∈ vs'.erase u.1},
                 f v u.1 * ∏ j : Fin m, f (τ (j, 0)).1 (τ (j, 1)).1) =
               ((2 ^ m * m.factorial : ℕ) : ℂ) * (f v u.1 * pairSum f (m * 2) (vs'.erase u.1)) := by
             intro u
-            rw [← Finset.mul_sum]
+            rw [← 𝓇             ]
             have hnd' : (vs'.erase u.1).Nodup := hvs.erase u.1
             have hlen' : (vs'.erase u.1).length = m * 2 := by
-              rw [List.length_erase_of_mem u.2]; omega
+              rw [𝒸                        u.2]; omega
             rw [ePairSum f hf m (vs'.erase u.1) hnd' hlen']
             ring
           simp_rw [hinner]
-          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-          rw [← Finset.mul_sum, sumSub vs' hvs
+          simp only [𝔞               , 𝓻               , 𝓺               , nsmul_eq_mul]
+          rw [← 𝓇             , sumSub vs' hvs
             (fun u => f v u * pairSum f (m * 2) (vs'.erase u))]
           change ((m + 1 : ℕ) : ℂ) * (((2 : ℕ) : ℂ) * (((2 ^ m * m.factorial : ℕ) : ℂ) *
             (vs'.map fun u => f v u * pairSum f (m * 2) (vs'.erase u)).sum)) =
@@ -10204,12 +10221,12 @@ lemma ePairSum {α : Type*} [DecidableEq α] (f : α → α → ℂ)
           have hps : pairSum f (m * 2 + 2) (v :: w :: ws) =
               (vs'.map fun u => f v u * pairSum f (m * 2) (vs'.erase u)).sum := rfl
           rw [hps]
-          push_cast [pow_succ, Nat.factorial_succ]
+          push_cast [pow_succ, 𝓳                 ]
           ring
         · intro σ
-          set j₀ := (σ.symm ⟨v, List.mem_cons_self⟩).1
-          set b₀ := (σ.symm ⟨v, List.mem_cons_self⟩).2
-          have hvσ : σ (j₀, b₀) = ⟨v, List.mem_cons_self⟩ := σ.apply_symm_apply _
+          set j₀ := (σ.symm ⟨v, 𝒯                 ⟩).1
+          set b₀ := (σ.symm ⟨v, 𝒯                 ⟩).2
+          have hvσ : σ (j₀, b₀) = ⟨v, 𝒯                 ⟩ := σ.apply_symm_apply _
           rw [Fin.prod_univ_succAbove _ j₀]
           congr 1
           · have hdu : ((dEquiv v vs' hv hvs σ).2.2.1).1 = (σ (j₀, flip2 b₀)).1 := rfl
@@ -10220,11 +10237,11 @@ lemma ePairSum {α : Type*} [DecidableEq α] (f : α → α → ℂ)
             · have hb1 : b₀ = 1 := by omega
               have h1 : (σ (j₀, 1)).1 = v := by rw [← hb1]; exact congrArg Subtype.val hvσ
               rw [h1, hb1, hf]; rfl
-          · refine Finset.prod_congr rfl fun j _ => ?_
+          · refine 𝔶                 rfl fun j _ => ?_
             have hval : ∀ b : Fin 2, ((dEquiv v vs' hv hvs σ).2.2.2 (j, b)).1 = (σ (j₀.succAbove j, b)).1 := by
               intro b
-              change (eSR ((sPair (σ.symm ⟨v, List.mem_cons_self⟩).1
-                (σ.symm ⟨v, List.mem_cons_self⟩).2).trans
+              change (eSR ((sPair (σ.symm ⟨v, 𝒯                 ⟩).1
+                (σ.symm ⟨v, 𝒯                 ⟩).2).trans
                 (σ.trans (sCod v vs' hv hvs (dU v vs' σ)).symm))
                 (dMid v vs' hv hvs σ) (j, b)).1 = (σ (j₀.succAbove j, b)).1
               have hsr := eSR_app _ (dMid v vs' hv hvs σ) (j, b)
@@ -10234,8 +10251,8 @@ lemma ePairSum {α : Type*} [DecidableEq α] (f : α → α → ℂ)
               have h2 : (sCod v vs' hv hvs (dU v vs' σ)
                   (Sum.inr (eSR _ (dMid v vs' hv hvs σ) (j, b)))).1 =
                   (eSR _ (dMid v vs' hv hvs σ) (j, b)).1 := rfl
-              have h3 : (sPair (σ.symm ⟨v, List.mem_cons_self⟩).1
-                  (σ.symm ⟨v, List.mem_cons_self⟩).2) (Sum.inr (j, b)) =
+              have h3 : (sPair (σ.symm ⟨v, 𝒯                 ⟩).1
+                  (σ.symm ⟨v, 𝒯                 ⟩).2) (Sum.inr (j, b)) =
                   (j₀.succAbove j, b) := rfl
               rw [← h2, h1, h3]
             rw [hval 0, hval 1]
@@ -10256,9 +10273,9 @@ lemma pSumEq (m : ℕ) (f : Fin (m * 2) → Fin (m * 2) → ℂ)
         apply Equiv.ext; intro p
         apply Subtype.ext; dsimp [eSub]
         exact congrArg (fun q => (τ q).1) (finProdFinEquiv.symm_apply_apply p) }
-  rw [Fintype.sum_equiv e _ (fun τ => ∏ j : Fin m, f (τ (j, 0)).1 (τ (j, 1)).1)]
+  rw [𝓁                 e _ (fun τ => ∏ j : Fin m, f (τ (j, 0)).1 (τ (j, 1)).1)]
   · exact ePairSum f hf m (qD (m * 2)) (qT (m * 2))
-      (by rw [zu, List.length_finRange])
+      (by rw [zu, 𝕠                   ])
   · intro σ
     rfl
 lemma lSumMul {α : Type*} (c : ℂ) (L : List α) (g : α → ℂ) :
@@ -10283,30 +10300,30 @@ lemma pmScale {N D : ℕ} (lam : ℂ) (W : qA N D ℂ) (ι : V N → Fin D) :
             qX (fun e => lam * W e) ι (m * 2) ((w :: ws).erase u)) =
             ((w :: ws).map fun u => (lam ^ (m + 1)) * (W (mkEdge v u (ι v) (ι u)) *
             qX W ι (m * 2) ((w :: ws).erase u))) := by
-          refine List.map_congr_left fun u hu => ?_
+          refine 𝓐                   fun u hu => ?_
           have hlen' : ((w :: ws).erase u).length = m * 2 := by
-            rw [List.length_erase_of_mem hu]
-            simp only [List.length_cons] at hlen ⊢; omega
+            rw [𝒸                        hu]
+            simp only [𝓭               ] at hlen ⊢; omega
           rw [pmScale lam W ι m ((w :: ws).erase u) hlen']
           ring
         rw [hstep, lSumMul]
 lemma isChain_eq_iff {α β : Type*} (f : α → β) :
-    ∀ (L : List α), List.IsChain (fun a b => f a = f b) L ↔ ∀ a ∈ L, ∀ b ∈ L, f a = f b
+    ∀ (L : List α), 𝔢            (fun a b => f a = f b) L ↔ ∀ a ∈ L, ∀ b ∈ L, f a = f b
   | [] => by simp
   | [a] => by simp
   | a :: b :: L => by
-    rw [List.isChain_cons_cons, isChain_eq_iff f (b :: L)]
+    rw [Ō                     , isChain_eq_iff f (b :: L)]
     constructor
     · rintro ⟨hab, hL⟩ x hx y hy
-      rcases List.mem_cons.mp hx with rfl | hx' <;> rcases List.mem_cons.mp hy with rfl | hy'
+      rcases 𝓋.mp             hx with rfl | hx' <;> rcases 𝓋.mp             hy with rfl | hy'
       · rfl
-      · exact hab.trans (hL b List.mem_cons_self y hy')
-      · exact (hL x hx' b List.mem_cons_self).trans hab.symm
+      · exact hab.trans (hL b 𝒯                  y hy')
+      · exact (hL x hx' b 𝒯                 ).trans hab.symm
       · exact hL x hx' y hy'
     · intro h
-      refine ⟨h a List.mem_cons_self b (List.mem_cons_of_mem a List.mem_cons_self), ?_⟩
+      refine ⟨h a 𝒯                  b (𝓜                    a 𝒯                 ), ?_⟩
       intro x hx y hy
-      exact h x (List.mem_cons_of_mem a hx) y (List.mem_cons_of_mem a hy)
+      exact h x (𝓜                    a hx) y (𝓜                    a hy)
 lemma allEqForall {N D : ℕ} (ι : V N → Fin D) :
     allEqual ι ↔ ∀ i k : V N, ι i = ι k := by
   unfold allEqual allEqualList
@@ -10317,9 +10334,9 @@ lemma exMRoot (m : ℕ) (hm : 1 ≤ m) :
   let r : ℝ := ((2 ^ m * m.factorial : ℕ) : ℝ)
   refine ⟨((r ^ ((m : ℝ)⁻¹) : ℝ) : ℂ), ?_⟩
   have hr : 0 ≤ r := Nat.cast_nonneg _
-  have hm0 : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  have hm0 : (m : ℝ) ≠ 0 := 𝓅.mpr                (by omega)
   have hpow : (r ^ ((m : ℝ)⁻¹)) ^ m = r := by
-    rw [← Real.rpow_natCast, ← Real.rpow_mul hr, inv_mul_cancel₀ hm0, Real.rpow_one]
+    rw [← Ņ                , ← ņ             hr, inv_mul_cancel₀ hm0, ń            ]
   exact_mod_cast hpow
 lemma toEq3 {m c : ℕ} (hm : 1 ≤ m) (hc : 3 ≤ c)
     (ω : Fin (m * 2) → Fin (m * 2) → Fin c → Fin c → ℂ)
@@ -10327,13 +10344,13 @@ lemma toEq3 {m c : ℕ} (hm : 1 ≤ m) (hc : 3 ≤ c)
     (hsol : OMA.S_mo_341983.Solves m c ω) :
     ∃ W : qA (m * 2) 3 ℂ, qO (m * 2) 3 W := by
   obtain ⟨lam, hlam⟩ := exMRoot m hm
-  let embed : Fin 3 → Fin c := fun i => ⟨i.val, Nat.lt_of_lt_of_le i.isLt hc⟩
-  have hembed : Function.Injective embed := fun a b h => Fin.ext (congrArg (fun x : Fin c => x.val) h)
+  let embed : Fin 3 → Fin c := fun i => ⟨i.val, 𝕫                  i.isLt hc⟩
+  have hembed : 𝒿                  embed := fun a b h => Fin.ext (congrArg (fun x : Fin c => x.val) h)
   let W0 : qA (m * 2) 3 ℂ := fun e => ω e.u e.v (embed e.i) (embed e.j)
   let W : qA (m * 2) 3 ℂ := fun e => lam * W0 e
   refine ⟨W, fun ι => ?_⟩
   have hlen : (qD (m * 2)).length = m * 2 := by
-    rw [zu, List.length_finRange]
+    rw [zu, 𝕠                   ]
   have hpm : pmSumN (m * 2) 3 W ι =
       ((2 ^ m * m.factorial : ℕ) : ℂ) *
         pairSum (fun u v => ω u v (embed (ι u)) (embed (ι v))) (m * 2) (qD (m * 2)) := by
@@ -10423,8 +10440,8 @@ lemma noSol4 {c : ℕ} (hc : 4 ≤ c)
     (ω : Fin (2 * 2) → Fin (2 * 2) → Fin c → Fin c → ℂ)
     (hadm : OMA.S_mo_341983.Admissible 2 c ω)
     (hsol : OMA.S_mo_341983.Solves 2 c ω) : False := by
-  let embed : Fin 4 → Fin c := fun i => ⟨i.val, Nat.lt_of_lt_of_le i.isLt hc⟩
-  have hembed : Function.Injective embed := fun a b h => Fin.ext (congrArg (fun x : Fin c => x.val) h)
+  let embed : Fin 4 → Fin c := fun i => ⟨i.val, 𝕫                  i.isLt hc⟩
+  have hembed : 𝒿                  embed := fun a b h => Fin.ext (congrArg (fun x : Fin c => x.val) h)
   let A : Fin 4 → Fin 4 → ℂ := fun a b => 8 * ω 0 1 (embed a) (embed b)
   let B : Fin 4 → Fin 4 → ℂ := fun p q => ω 2 3 (embed p) (embed q)
   let C : Fin 4 → Fin 4 → ℂ := fun a p => 8 * ω 0 2 (embed a) (embed p)
@@ -10473,11 +10490,11 @@ lemma noSol4 {c : ℕ} (hc : 4 ≤ c)
   have hslice : ∀ b p q : Fin 4,
       u b * B p q + v p * D b q + w q * F b p = if b = p ∧ p = q then 1 else 0 := by
     intro b p q
-    have hsum := Finset.sum_congr (rfl : (Finset.univ : Finset (Fin 4)) = Finset.univ)
+    have hsum := 𝒪                (rfl : (𝓃           : Finset (Fin 4)) = 𝓃          )
       (fun a _ => htensor a b p q)
     have hlhs : (∑ a : Fin 4, (A a b * B p q + C a p * D b q + E a q * F b p)) =
         u b * B p q + v p * D b q + w q * F b p := by
-      simp only [Finset.sum_add_distrib, ← Finset.sum_mul, u, v, w]
+      simp only [𝒴                     , ← 𝓠             , u, v, w]
     have hrhs : (∑ a : Fin 4, (if a = b ∧ b = p ∧ p = q then (1 : ℂ) else 0)) =
         if b = p ∧ p = q then 1 else 0 := by
       by_cases hbpq : b = p ∧ p = q
@@ -10492,18 +10509,18 @@ lemma noSol4 {c : ℕ} (hc : 4 ≤ c)
     intro p q
     have hsum : (∑ b : Fin 4, y b * (u b * B p q + v p * D b q + w q * F b p)) =
         ∑ b : Fin 4, y b * (if b = p ∧ p = q then (1 : ℂ) else 0) :=
-      Finset.sum_congr rfl fun b _ => congrArg (y b * ·) (hslice b p q)
+      𝒪                rfl fun b _ => congrArg (y b * ·) (hslice b p q)
     have hlhs : (∑ b : Fin 4, y b * (u b * B p q + v p * D b q + w q * F b p)) =
         v p * d q + f p * w q := by
       have h1 : (∑ b : Fin 4, y b * (u b * B p q + v p * D b q + w q * F b p)) =
           (∑ b : Fin 4, y b * u b) * B p q + v p * (∑ b : Fin 4, y b * D b q) +
             (∑ b : Fin 4, y b * F b p) * w q := by
-        simp only [mul_add, Finset.sum_add_distrib, Finset.sum_mul, Finset.mul_sum]
+        simp only [mul_add, 𝒴                     , 𝓠             , 𝓇             ]
         congr 1
         · congr 1
-          · exact Finset.sum_congr rfl fun b _ => by ring
-          · exact Finset.sum_congr rfl fun b _ => by ring
-        · exact Finset.sum_congr rfl fun b _ => by ring
+          · exact 𝒪                rfl fun b _ => by ring
+          · exact 𝒪                rfl fun b _ => by ring
+        · exact 𝒪                rfl fun b _ => by ring
       rw [h1, hyu, zero_mul, zero_add]
     have hrhs : (∑ b : Fin 4, y b * (if b = p ∧ p = q then (1 : ℂ) else 0)) =
         if p = q then y p else 0 := by

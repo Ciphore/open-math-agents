@@ -4,6 +4,18 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Calculus.Monotone
 import Mathlib.Tactic
+open Bool renaming and_eq_true → 𝓇,eq_false_iff → 𝓮,or_eq_true → 𝕨,true_and → 𝕭,xor_false → 𝖖,true_xor → 𝖗,not_eq_true → 𝖘,false_eq_true → 𝖙
+open Finset renaming sum_le_sum → 𝒯,mem_sigma → 𝒽,mem_filter → 𝓉,disjoint_left → 𝓌,card_le_card → 𝓦,mem_Ioc → 𝓧,sum_sub_distrib → 𝓨,inr_mem_disjSum → 𝓩,mul_sum → 𝓯,mem_sdiff → 𝓰,card → 𝔁,sum_insert → 𝔏,inter_subset_left → 𝔐,card_pair → 𝔒,inl_mem_disjSum → 𝔔,sum_nonneg → 𝔤,card_sigma → 𝔥,card_sdiff → 𝔦,card_image_of_injOn → 𝔲,sup_le → 𝔴,sum_range_zero → 𝕄,sum_range_succ → 𝕆,sum_sigma' → 𝕖,sup_union → 𝕙,sum_congr → 𝕚,mem_image → 𝕛,sum_mul → 𝕝,mem_Icc → 𝕞,sup_singleton → 𝕺,sum_sigma → 𝕻,mem_union → 𝕼,le_sup → 𝕽,filter_subset_filter → 𝕾,filter_insert → 𝕿,card_union_of_disjoint → 𝖀,card_range → 𝖁,card_map → 𝖂,card_le_card_of_injOn → 𝖃,card_disjSum → 𝖄,Icc_subset_Icc_right → 𝖅
+open Function renaming comp_apply → 𝓱
+open Int renaming cast_add → 𝔗,cast_natCast → 𝕧,cast_mul → 𝕳
+open List renaming mem_cons_of_mem → 𝒦,map_map → 𝒴,sum_cons → 𝒹,map_cons → 𝒻,all_eq_true → 𝒾,mem_toFinset → 𝓀,isChain_cons_cons → 𝓈,range → 𝓍,mem_cons_self → 𝓑,mem_range → 𝓒,mem_cons → 𝓬,pairwise_map → 𝓭,mem_map → 𝓳,exists_mem_of_ne_nil → 𝓴,getLast?_cons_cons → 𝓼,not_mem_nil → 𝔂,nodup_cons → 𝔘,toFinset_cons → 𝔣,head?_cons → 𝔯,isChain_iff_pairwise → 𝔹,getLast?_singleton → 𝕃,sum_nil → 𝕊,map_nil → 𝕌,pairwise_cons → 𝕘,mem_filter → 𝕤,foldr_cons → 𝕥,foldl_cons → 𝕦,toFinset_card_of_nodup → 𝖌,sum_append → 𝖍,pairwise_append → 𝖎,mem_of_getLast? → 𝖏,mem_append → 𝖐,map_append → 𝖑,isChain_singleton → 𝖒,isChain_nil → 𝖓,getElem_range → 𝖔,getElem_map → 𝖕
+open List.Pairwise renaming nodup → 𝔱,nil → 𝕴
+open Nat renaming monotone_primeCounting → 𝒞,primeCounting → 𝒢,cast_nonneg → 𝒥,primeCounting' → 𝒰,le_div_iff_mul_le → 𝒲,Prime → 𝒵,mul_pos → 𝒶,mem_primesLE → 𝒷,primesLE_card_eq_primeCounting → 𝒸,mul_comm → 𝒿,cast_pos → 𝓂,pow_le_pow_right → 𝓆,mul_le_mul_left → 𝓊,sqrt → 𝓋,cast_one → 𝓏,Coprime → 𝓓,testBit_shiftRight → 𝓔,dvd_of_mod_eq_zero → 𝓖,shiftLeft_eq → 𝓘,div_lt_iff_lt_mul → 𝓚,div_add_mod → 𝓛,mul_succ → 𝓢,cast_list_sum → 𝓣,le_floor → 𝓪,floor_le → 𝓫,lt_floor_add_one → 𝓲,div_mul_le_self → 𝓹,le_of_dvd → 𝓺,mod_lt → 𝓻,testBit_mod_two_pow → 𝓽,primesLE → 𝓾,mul_le_mul → 𝓿,testBit_lt_two_pow → 𝔀,testBit_shiftLeft → 𝔃,div_eq_of_lt → 𝔄,div_le_self → 𝔇,mul_div_cancel' → 𝔈,add_le_add → 𝔊,mul_div_cancel → 𝔍,add_sub_cancel → 𝔎,floor_natCast → 𝔑,add_assoc → 𝔓,mod_eq_of_lt → 𝔖,testBit_and → 𝔚,mul_add_div → 𝔛,testBit_one_eq_true_iff_self_eq_zero → 𝔜,cast_ofNat → 𝔟,eq_of_testBit_eq → 𝔡,sub_le_sub_left → 𝔢,pos_of_ne_zero → 𝔧,floor_le_of_le → 𝔨,cast_sub → 𝔪,add_comm → 𝔫,mem_divisors → 𝔬,mul_add → 𝔭,div_pos → 𝔮,shiftLeft_add_eq_or_of_lt → 𝔰,testBit_xor → 𝔳,dvd_of_mem_primeFactors → 𝔵,testBit_or → 𝔶,geomSum_eq → 𝔷,eq_of_mul_eq_mul_right → 𝔸,shiftRight_eq_div_pow → 𝕀,cast_zero → 𝕂,mul_div_cancel_left → 𝕍,mod_eq_zero_of_dvd → 𝕎,sub_eq_zero_of_le → 𝕏,minFac_sq_le_self → 𝕐,zero_le → 𝕒,pow_mul → 𝕓,primeFactors_mul → 𝕔,mul_le_mul_right → 𝕕,div_le_div_left → 𝕗,div_mul_cancel → 𝕜,ModEq → 𝕟,succ_ne_zero → 𝕡,minFac_prime → 𝕢,add_pos_left → 𝕣,mul_add_mod → 𝕩,count_succ → 𝕬,factorial → 𝕯,pow_succ → 𝕰,cast_mul → 𝕱,cast_add → 𝕲,div_one → 𝕵
+open Nat.Coprime renaming card_divisors_mul → 𝓐,coprime_dvd_left → 𝕶
+open Option.some renaming injEq → 𝓸
+open Real renaming log → 𝒜,log_pos → 𝒩,log_div → 𝒪,log_le_log → 𝒬,log_pow → 𝒱,log_mul → 𝒳,log_two_lt_d9 → 𝓁,log_two_gt_d9 → 𝓃,log_nonneg → 𝓅,log_le_sub_one_of_pos → 𝓎,log_four_eq → 𝓗,rpow_le_rpow → 𝓜,log_three_gt_d9 → 𝓠,rpow_mul → 𝓥,log_five_lt_d9 → 𝓵,log_five_gt_d9 → 𝓶,hasDerivAt_log → 𝓷,log_three_lt_d9 → 𝔅,abs_log_sub_add_sum_range_le → 𝔩,sqrt → 𝕁,log_ten_eq → 𝕠,rpow_add → 𝕪,log_rpow → 𝕫,log_one → 𝕮,sqrt_nonneg → 𝖇,sqrt_le_sqrt → 𝖈,sqrt_eq_rpow → 𝖉,rpow_natCast → 𝖊,one_le_rpow → 𝖋
+open Set renaming uIcc_of_le → 𝓙,uIcc → 𝔉,mem_Ici → 𝔞,InjOn → 𝕷
+
 
 /-!
 # Proof of Colton's Conjecture (`OeisA111291.colton_conjecture`)
@@ -39,41 +51,41 @@ open Finset Real Chebyshev ArithmeticFunction
 /- ### Part 1: Elementary logarithm bounds (`log 2, log 3, log 5, log 7, log 50`) -/
 
 private lemma log_seven_bounds :
-    (1.945910148 : ℝ) < Real.log 7 ∧ Real.log 7 < 1.945910150 := by
-  have h1 := Real.abs_log_sub_add_sum_range_le (x := (1 / 8 : ℝ)) (by norm_num) 10
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero] at h1
+    (1.945910148 : ℝ) < 𝒜        7 ∧ 𝒜        7 < 1.945910150 := by
+  have h1 := 𝔩                                 (x := (1 / 8 : ℝ)) (by norm_num) 10
+  simp only [𝕆                    , 𝕄                    ] at h1
   norm_num at h1
-  have hlog7 : Real.log 7 = 3 * Real.log 2 + Real.log (7 / 8) := by
+  have hlog7 : 𝒜        7 = 3 * 𝒜        2 + 𝒜        (7 / 8) := by
     have hmul : (7 : ℝ) = (2 : ℝ) ^ (3 : ℕ) * (7 / 8) := by norm_num
-    rw [hmul, Real.log_mul (by positivity) (by norm_num), Real.log_pow]
+    rw [hmul, 𝒳            (by positivity) (by norm_num), 𝒱           ]
     norm_num
   rw [abs_le] at h1
-  have h2lo := Real.log_two_gt_d9
-  have h2hi := Real.log_two_lt_d9
+  have h2lo := 𝓃                 
+  have h2hi := 𝓁                 
   constructor <;> linarith
 
 private lemma log_le_quarter_rpow {x : ℝ} (hx : 0 < x) :
-    Real.log x ≤ (4 / 50 : ℝ) * x ^ ((1 : ℝ) / 4) + 11.65 := by
-  have h50 : Real.log 50 < 3.9125 := by
+    𝒜        x ≤ (4 / 50 : ℝ) * x ^ ((1 : ℝ) / 4) + 11.65 := by
+  have h50 : 𝒜        50 < 3.9125 := by
     have hmul : (50 : ℝ) = 2 * 5 ^ (2 : ℕ) := by norm_num
-    rw [hmul, Real.log_mul (by norm_num) (by positivity), Real.log_pow]
-    have := Real.log_two_lt_d9
-    have := Real.log_five_lt_d9
+    rw [hmul, 𝒳            (by norm_num) (by positivity), 𝒱           ]
+    have := 𝓁                 
+    have := 𝓵                  
     norm_num at *
     linarith
   have hy : 0 < x ^ ((1 : ℝ) / 4) / 50 := by positivity
-  have hsub := Real.log_le_sub_one_of_pos hy
-  rw [Real.log_div (by positivity) (by norm_num), Real.log_rpow hx] at hsub
+  have hsub := 𝓎                          hy
+  rw [𝒪            (by positivity) (by norm_num), 𝕫             hx] at hsub
   linarith
 
 /- ### Part 2: Stirling's elementary bound for `T(x) = ∑_{1 ≤ m ≤ ⌊x⌋} log m` -/
 
-noncomputable def T (x : ℝ) : ℝ := ∑ m ∈ Icc 1 ⌊x⌋₊, Real.log m
+noncomputable def T (x : ℝ) : ℝ := ∑ m ∈ Icc 1 ⌊x⌋₊, 𝒜        m
 
 private lemma T_nat_bounds {n : ℕ} (hn : 1 ≤ n) :
-    (n : ℝ) * Real.log n - n + 1 ≤ T n ∧
-    T n ≤ (n : ℝ) * Real.log n - n + 1 + Real.log n := by
-  have hT (k : ℕ) : T k = ∑ m ∈ Icc 1 k, Real.log m := by
+    (n : ℝ) * 𝒜        n - n + 1 ≤ T n ∧
+    T n ≤ (n : ℝ) * 𝒜        n - n + 1 + 𝒜        n := by
+  have hT (k : ℕ) : T k = ∑ m ∈ Icc 1 k, 𝒜        m := by
     simp [T]
   rw [hT]
   induction n, hn using Nat.le_induction with
@@ -85,56 +97,56 @@ private lemma T_nat_bounds {n : ℕ} (hn : 1 ≤ n) :
     rw [sum_Icc_succ_top (by omega : 1 ≤ k + 1)]
     push_cast
     constructor
-    · have h1 : Real.log (((k : ℝ) + 1) / k) ≤ ((k : ℝ) + 1) / k - 1 :=
-        Real.log_le_sub_one_of_pos (by positivity)
-      rw [Real.log_div hk1_pos.ne' hk_pos.ne'] at h1
-      have h2 : (k : ℝ) * (Real.log ((k : ℝ) + 1) - Real.log k) ≤ 1 := by
+    · have h1 : 𝒜        (((k : ℝ) + 1) / k) ≤ ((k : ℝ) + 1) / k - 1 :=
+        𝓎                          (by positivity)
+      rw [𝒪            hk1_pos.ne' hk_pos.ne'] at h1
+      have h2 : (k : ℝ) * (𝒜        ((k : ℝ) + 1) - 𝒜        k) ≤ 1 := by
         have hmul := mul_le_mul_of_nonneg_left h1 hk_pos.le
         have : (k : ℝ) * (((k : ℝ) + 1) / k - 1) = 1 := by field_simp; ring
         linarith
       linarith [ih.1]
-    · have h1 : Real.log ((k : ℝ) / ((k : ℝ) + 1)) ≤ (k : ℝ) / ((k : ℝ) + 1) - 1 :=
-        Real.log_le_sub_one_of_pos (by positivity)
-      rw [Real.log_div hk_pos.ne' hk1_pos.ne'] at h1
-      have h2 : ((k : ℝ) + 1) * (Real.log k - Real.log ((k : ℝ) + 1)) ≤ -1 := by
+    · have h1 : 𝒜        ((k : ℝ) / ((k : ℝ) + 1)) ≤ (k : ℝ) / ((k : ℝ) + 1) - 1 :=
+        𝓎                          (by positivity)
+      rw [𝒪            hk_pos.ne' hk1_pos.ne'] at h1
+      have h2 : ((k : ℝ) + 1) * (𝒜        k - 𝒜        ((k : ℝ) + 1)) ≤ -1 := by
         have hmul := mul_le_mul_of_nonneg_left h1 hk1_pos.le
         have : ((k : ℝ) + 1) * ((k : ℝ) / ((k : ℝ) + 1) - 1) = -1 := by field_simp; ring
         linarith
       linarith [ih.2]
 
 private lemma T_stirling {x : ℝ} (hx : 1 ≤ x) :
-    |T x - (x * Real.log x - x + 1)| ≤ Real.log x := by
+    |T x - (x * 𝒜        x - x + 1)| ≤ 𝒜        x := by
   set n : ℕ := ⌊x⌋₊
   have hn1 : 1 ≤ n := (Nat.one_le_floor_iff x).mpr hx
   have hn_pos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
   have hx_pos : (0 : ℝ) < x := by linarith
-  have hnx : (n : ℝ) ≤ x := Nat.floor_le (by linarith)
-  have hxn1 : x < (n : ℝ) + 1 := Nat.lt_floor_add_one x
+  have hnx : (n : ℝ) ≤ x := 𝓫            (by linarith)
+  have hxn1 : x < (n : ℝ) + 1 := 𝓲                    x
   have hTn : T x = T n := by simp [T, n]
   obtain ⟨hlo, hhi⟩ := T_nat_bounds hn1
   rw [hTn]
-  have hlogN_nonneg : 0 ≤ Real.log n := Real.log_nonneg (by exact_mod_cast hn1)
-  have hlogx_nonneg : 0 ≤ Real.log x := Real.log_nonneg hx
-  have hlogN_le : Real.log n ≤ Real.log x := Real.log_le_log hn_pos hnx
+  have hlogN_nonneg : 0 ≤ 𝒜        n := 𝓅               (by exact_mod_cast hn1)
+  have hlogx_nonneg : 0 ≤ 𝒜        x := 𝓅               hx
+  have hlogN_le : 𝒜        n ≤ 𝒜        x := 𝒬               hn_pos hnx
   -- f(n) ≤ f(x) via log(n/x) ≤ n/x - 1
-  have hf_le : (n : ℝ) * Real.log n - n + 1 ≤ x * Real.log x - x + 1 := by
-    have h1 := Real.log_le_sub_one_of_pos (show 0 < (n : ℝ) / x by positivity)
-    rw [Real.log_div hn_pos.ne' hx_pos.ne'] at h1
-    have h2 : x * (Real.log n - Real.log x) ≤ (n : ℝ) - x := by
+  have hf_le : (n : ℝ) * 𝒜        n - n + 1 ≤ x * 𝒜        x - x + 1 := by
+    have h1 := 𝓎                          (show 0 < (n : ℝ) / x by positivity)
+    rw [𝒪            hn_pos.ne' hx_pos.ne'] at h1
+    have h2 : x * (𝒜        n - 𝒜        x) ≤ (n : ℝ) - x := by
       have hmul := mul_le_mul_of_nonneg_left h1 hx_pos.le
       have : x * ((n : ℝ) / x - 1) = (n : ℝ) - x := by field_simp
       linarith
-    have h3 : (x - n) * Real.log n ≥ 0 := mul_nonneg (by linarith) hlogN_nonneg
+    have h3 : (x - n) * 𝒜        n ≥ 0 := mul_nonneg (by linarith) hlogN_nonneg
     nlinarith
   -- f(x) - f(n) ≤ log x via log(x/n) ≤ x/n - 1
-  have hf_diff : (x * Real.log x - x + 1) - ((n : ℝ) * Real.log n - n + 1) ≤ Real.log x := by
-    have h1 := Real.log_le_sub_one_of_pos (show 0 < x / n by positivity)
-    rw [Real.log_div hx_pos.ne' hn_pos.ne'] at h1
-    have h2 : (n : ℝ) * (Real.log x - Real.log n) ≤ x - n := by
+  have hf_diff : (x * 𝒜        x - x + 1) - ((n : ℝ) * 𝒜        n - n + 1) ≤ 𝒜        x := by
+    have h1 := 𝓎                          (show 0 < x / n by positivity)
+    rw [𝒪            hx_pos.ne' hn_pos.ne'] at h1
+    have h2 : (n : ℝ) * (𝒜        x - 𝒜        n) ≤ x - n := by
       have hmul := mul_le_mul_of_nonneg_left h1 hn_pos.le
       have : (n : ℝ) * (x / n - 1) = x - n := by field_simp
       linarith
-    have h3 : (x - n) * Real.log x ≤ 1 * Real.log x :=
+    have h3 : (x - n) * 𝒜        x ≤ 1 * 𝒜        x :=
       mul_le_mul_of_nonneg_right (by linarith) hlogx_nonneg
     nlinarith
   rw [abs_le]
@@ -146,20 +158,20 @@ private lemma floor_div_natCast_eq {x : ℝ} (hx : 0 ≤ x) (k : ℕ) :
     ⌊x / (k : ℝ)⌋₊ = ⌊x⌋₊ / k := by
   rcases eq_or_ne k 0 with rfl | hk
   · simp
-  have hk_pos : 0 < k := Nat.pos_of_ne_zero hk
+  have hk_pos : 0 < k := 𝔧                  hk
   have hk_posR : (0 : ℝ) < k := by exact_mod_cast hk_pos
   apply le_antisymm
-  · rw [Nat.le_div_iff_mul_le hk_pos]
-    have h1 : (⌊x / (k : ℝ)⌋₊ : ℝ) ≤ x / k := Nat.floor_le (by positivity)
+  · rw [𝒲                     hk_pos]
+    have h1 : (⌊x / (k : ℝ)⌋₊ : ℝ) ≤ x / k := 𝓫            (by positivity)
     have h2 : ((⌊x / (k : ℝ)⌋₊ * k : ℕ) : ℝ) ≤ x := by
       push_cast
       exact (le_div_iff₀ hk_posR).mp h1
-    exact Nat.le_floor h2
-  · apply Nat.le_floor
+    exact 𝓪            h2
+  · apply 𝓪           
     rw [le_div_iff₀ hk_posR]
     calc ((⌊x⌋₊ / k : ℕ) : ℝ) * k = ((⌊x⌋₊ / k * k : ℕ) : ℝ) := by push_cast; rfl
-      _ ≤ (⌊x⌋₊ : ℝ) := by exact_mod_cast Nat.div_mul_le_self ⌊x⌋₊ k
-      _ ≤ x := Nat.floor_le hx
+      _ ≤ (⌊x⌋₊ : ℝ) := by exact_mod_cast 𝓹                   ⌊x⌋₊ k
+      _ ≤ x := 𝓫            hx
 
 private lemma T_eq_sum_psi {x : ℝ} (hx : 0 ≤ x) :
     T x = ∑ k ∈ Icc 1 ⌊x⌋₊, ψ (x / k) := by
@@ -170,39 +182,39 @@ private lemma T_eq_sum_psi {x : ℝ} (hx : 0 ≤ x) :
     exact vonMangoldt_sum.symm
   have h2 : ∑ m ∈ Icc 1 N, ∑ d ∈ m.divisors, Λ d =
       ∑ k ∈ Icc 1 N, ∑ d ∈ Icc 1 (N / k), Λ d := by
-    rw [Finset.sum_sigma' (Icc 1 N) (fun m => m.divisors) (fun _ d => Λ d),
-        Finset.sum_sigma' (Icc 1 N) (fun k => Icc 1 (N / k)) (fun _ d => Λ d)]
+    rw [𝕖                 (Icc 1 N) (fun m => m.divisors) (fun _ d => Λ d),
+        𝕖                 (Icc 1 N) (fun k => Icc 1 (N / k)) (fun _ d => Λ d)]
     refine sum_bij (fun p _ => ⟨p.1 / p.2, p.2⟩) ?_ ?_ ?_ ?_
     · rintro ⟨m, d⟩ hp
-      simp only [mem_sigma, mem_Icc, Nat.mem_divisors] at hp ⊢
+      simp only [mem_sigma, mem_Icc, 𝔬               ] at hp ⊢
       obtain ⟨⟨hm1, hmN⟩, hdvd, hm0⟩ := hp
       have hd_pos : 0 < d := Nat.pos_of_dvd_of_pos hdvd (by omega)
-      have hq_pos : 0 < m / d := Nat.div_pos (Nat.le_of_dvd (by omega) hdvd) hd_pos
-      have hqN : m / d ≤ N := (Nat.div_le_self m d).trans hmN
+      have hq_pos : 0 < m / d := 𝔮           (𝓺             (by omega) hdvd) hd_pos
+      have hqN : m / d ≤ N := (𝔇               m d).trans hmN
       have hdq : d ≤ N / (m / d) := by
-        rw [Nat.le_div_iff_mul_le hq_pos]
-        have : d * (m / d) = m := Nat.mul_div_cancel' hdvd
+        rw [𝒲                     hq_pos]
+        have : d * (m / d) = m := 𝔈                   hdvd
         omega
       exact ⟨⟨hq_pos, hqN⟩, ⟨hd_pos, hdq⟩⟩
     · rintro ⟨m₁, d₁⟩ hp₁ ⟨m₂, d₂⟩ hp₂ heq
       simp only [Sigma.mk.inj_iff, heq_eq_eq] at heq
       obtain ⟨hq, rfl⟩ := heq
-      simp only [mem_sigma, mem_Icc, Nat.mem_divisors] at hp₁ hp₂
-      have hm1 : m₁ = d₁ * (m₁ / d₁) := (Nat.mul_div_cancel' hp₁.2.1).symm
-      have hm2 : m₂ = d₁ * (m₂ / d₁) := (Nat.mul_div_cancel' hp₂.2.1).symm
+      simp only [mem_sigma, mem_Icc, 𝔬               ] at hp₁ hp₂
+      have hm1 : m₁ = d₁ * (m₁ / d₁) := (𝔈                   hp₁.2.1).symm
+      have hm2 : m₂ = d₁ * (m₂ / d₁) := (𝔈                   hp₂.2.1).symm
       have hm : m₁ = m₂ := by rw [hm1, hm2, hq]
       subst hm; rfl
     · rintro ⟨k, d⟩ hp
       simp only [mem_sigma, mem_Icc] at hp
       obtain ⟨⟨hk1, hkN⟩, ⟨hd1, hdk⟩⟩ := hp
       have hkdN : k * d ≤ N := by
-        have := (Nat.le_div_iff_mul_le (by omega : 0 < k)).mp hdk
+        have := (𝒲                     (by omega : 0 < k)).mp hdk
         linarith
       have hkd1 : 1 ≤ k * d := Nat.one_le_iff_ne_zero.mpr (by positivity)
       refine ⟨⟨k * d, d⟩, ?_, ?_⟩
-      · simp only [mem_sigma, mem_Icc, Nat.mem_divisors]
+      · simp only [mem_sigma, mem_Icc, 𝔬               ]
         exact ⟨⟨hkd1, hkdN⟩, dvd_mul_left d k, by omega⟩
-      · simp [Nat.mul_div_cancel _ (by omega : 0 < d)]
+      · simp [𝔍                  _ (by omega : 0 < d)]
     · rintro ⟨m, d⟩ _
       rfl
   rw [h1, h2]
@@ -210,9 +222,9 @@ private lemma T_eq_sum_psi {x : ℝ} (hx : 0 ≤ x) :
   rw [psi_eq_sum_Icc, floor_div_natCast_eq hx k]
   have hIcc : Icc 0 (N / k) = insert 0 (Icc 1 (N / k)) := by
     ext n; simp only [mem_Icc, mem_insert]
-    have : 0 ≤ N / k := Nat.zero_le _
+    have : 0 ≤ N / k := 𝕒           _
     omega
-  rw [hIcc, Finset.sum_insert (by simp)]
+  rw [hIcc, 𝔏                 (by simp)]
   simp
 
 private lemma T_div_eq_sum_dvd {x : ℝ} (hx : 0 ≤ x) {d : ℕ} (hd : 0 < d) :
@@ -222,7 +234,7 @@ private lemma T_div_eq_sum_dvd {x : ℝ} (hx : 0 ≤ x) {d : ℕ} (hd : 0 < d) :
   · intro m hm
     simp only [mem_Icc, mem_filter] at hm ⊢
     have hdm : d * m ≤ ⌊x⌋₊ := by
-      have := (Nat.le_div_iff_mul_le hd).mp hm.2
+      have := (𝒲                     hd).mp hm.2
       linarith
     exact ⟨⟨by nlinarith, hdm⟩, dvd_mul_right d m⟩
   · intro m₁ _ m₂ _ h
@@ -234,7 +246,7 @@ private lemma T_div_eq_sum_dvd {x : ℝ} (hx : 0 ≤ x) {d : ℕ} (hd : 0 < d) :
       by_contra h
       have : m = 0 := by omega
       subst this; omega
-    have hmN : m ≤ ⌊x⌋₊ / d := (Nat.le_div_iff_mul_le hd).mpr (by linarith)
+    have hmN : m ≤ ⌊x⌋₊ / d := (𝒲                     hd).mpr (by linarith)
     exact ⟨m, mem_Icc.mpr ⟨hm1, hmN⟩, rfl⟩
   · intro m _
     push_cast
@@ -251,7 +263,7 @@ private lemma abel_sum_Icc (h a : ℕ → ℝ) (N : ℕ) (h0 : h 0 = 0) (ha : a 
     | succ M ih =>
       rw [sum_Icc_succ_top (by omega : 1 ≤ M + 1),
           sum_Icc_succ_top (by omega : 1 ≤ M + 1), ih]
-      simp only [Nat.add_sub_cancel]
+      simp only [𝔎                 ]
       ring
   rw [aux N, ha]
   ring
@@ -267,7 +279,7 @@ private lemma evalH_cons_aux (L : List (ℕ × ℤ)) (k : ℕ) (init : ℤ) :
   induction L generalizing init with
   | nil => simp
   | cons x xs ih =>
-    simp only [List.foldl_cons, zero_add]
+    simp only [𝕦              , zero_add]
     rw [ih (init + x.2 * ((k / x.1 : ℕ) : ℤ)), ih (x.2 * ((k / x.1 : ℕ) : ℤ))]
     ring
 
@@ -277,7 +289,7 @@ private lemma evalH_eq_sum (L : List (ℕ × ℤ)) (k : ℕ) :
   induction L with
   | nil => simp
   | cons x xs ih =>
-    simp only [List.foldl_cons, List.map_cons, List.sum_cons, zero_add]
+    simp only [𝕦              , 𝒻            , 𝒹            , zero_add]
     rw [evalH_cons_aux, ih]
 
 private lemma evalH_zero (L : List (ℕ × ℤ)) : evalH L 0 = 0 := by
@@ -294,9 +306,9 @@ private lemma evalH_sub_pred (L : List (ℕ × ℤ)) (hpos : ∀ p ∈ L, 0 < p.
   induction L with
   | nil => simp
   | cons x xs ih =>
-    simp only [List.map_cons, List.sum_cons]
-    have hxpos : 0 < x.1 := hpos x (List.mem_cons_self ..)
-    have hxs := ih (fun p hp => hpos p (List.mem_cons_of_mem _ hp))
+    simp only [𝒻            , 𝒹            ]
+    have hxpos : 0 < x.1 := hpos x (𝓑                  ..)
+    have hxs := ih (fun p hp => hpos p (𝒦                    _ hp))
     have hdiv : ((k / x.1 : ℕ) : ℤ) - (((k - 1) / x.1 : ℕ) : ℤ) =
         if x.1 ∣ k then 1 else 0 := by
       split_ifs with hd
@@ -305,20 +317,20 @@ private lemma evalH_sub_pred (L : List (ℕ × ℤ)) (hpos : ∀ p ∈ L, 0 < p.
           cases q with
           | zero => simp at hk
           | succ q' =>
-            have h1 : (x.1 * (q' + 1)) / x.1 = q' + 1 := Nat.mul_div_cancel_left (q' + 1) hxpos
+            have h1 : (x.1 * (q' + 1)) / x.1 = q' + 1 := 𝕍                       (q' + 1) hxpos
             have heq : x.1 * (q' + 1) - 1 = x.1 * q' + (x.1 - 1) := by
-              rw [Nat.mul_succ]; omega
+              rw [𝓢           ]; omega
             have h2 : (x.1 * (q' + 1) - 1) / x.1 = q' := by
-              rw [heq, Nat.mul_add_div hxpos, Nat.div_eq_of_lt (by omega : x.1 - 1 < x.1)]
+              rw [heq, 𝔛               hxpos, 𝔄                (by omega : x.1 - 1 < x.1)]
               omega
             rw [h1, h2]
         omega
       · have hstep : k / x.1 = (k - 1) / x.1 := by
-          have hmod : k % x.1 ≠ 0 := fun h => hd (Nat.dvd_of_mod_eq_zero h)
-          have hlt : k % x.1 < x.1 := Nat.mod_lt k hxpos
-          have h1 : k = x.1 * (k / x.1) + k % x.1 := (Nat.div_add_mod k x.1).symm
+          have hmod : k % x.1 ≠ 0 := fun h => hd (𝓖                      h)
+          have hlt : k % x.1 < x.1 := 𝓻          k hxpos
+          have h1 : k = x.1 * (k / x.1) + k % x.1 := (𝓛               k x.1).symm
           have h2 : k - 1 = x.1 * (k / x.1) + (k % x.1 - 1) := by omega
-          rw [h2, Nat.mul_add_div hxpos, Nat.div_eq_of_lt (by omega : k % x.1 - 1 < x.1)]
+          rw [h2, 𝔛               hxpos, 𝔄                (by omega : k % x.1 - 1 < x.1)]
           omega
         omega
     have hmul : x.2 * ((k / x.1 : ℕ) : ℤ) - x.2 * (((k - 1) / x.1 : ℕ) : ℤ) =
@@ -336,12 +348,12 @@ private lemma evalH_add (L : List (ℕ × ℤ)) (D : ℕ)
   induction L with
   | nil => simp
   | cons x xs ih =>
-    simp only [List.map_cons, List.sum_cons]
-    obtain ⟨hxpos, hxd⟩ := hdvd x (List.mem_cons_self ..)
+    simp only [𝒻            , 𝒹            ]
+    obtain ⟨hxpos, hxd⟩ := hdvd x (𝓑                  ..)
     have hdiv : (k + D) / x.1 = k / x.1 + D / x.1 := by
       obtain ⟨q, rfl⟩ := hxd
-      rw [Nat.add_mul_div_left k q hxpos, Nat.mul_div_cancel_left q hxpos]
-    have hxs := ih (fun p hp => hdvd p (List.mem_cons_of_mem _ hp))
+      rw [Nat.add_mul_div_left k q hxpos, 𝕍                       q hxpos]
+    have hxs := ih (fun p hp => hdvd p (𝒦                    _ hp))
     rw [hdiv, hxs]
     push_cast
     ring
@@ -359,9 +371,9 @@ private lemma evalH_mod (L : List (ℕ × ℤ)) (D : ℕ) (_hD : 0 < D)
     induction q with
     | zero => simp
     | succ q ih =>
-      rw [Nat.mul_succ, ← Nat.add_assoc, evalH_periodic L D hdvd hbal, ih]
+      rw [𝓢           , ← 𝔓            , evalH_periodic L D hdvd hbal, ih]
   have hdiv : k = k % D + D * (k / D) := by
-    have := Nat.div_add_mod k D
+    have := 𝓛               k D
     omega
   conv_lhs => rw [hdiv]
   exact h1 (k / D)
@@ -376,9 +388,9 @@ private lemma list_sum_T_eq_abel (L : List (ℕ × ℤ)) (hpos : ∀ p ∈ L, 0 
     induction L with
     | nil => simp
     | cons y ys ih =>
-      simp only [List.map_cons, List.sum_cons]
-      have hypos : 0 < y.1 := hpos y (List.mem_cons_self ..)
-      have hys := ih (fun p hp => hpos p (List.mem_cons_of_mem _ hp))
+      simp only [𝒻            , 𝒹            ]
+      have hypos : 0 < y.1 := hpos y (𝓑                  ..)
+      have hys := ih (fun p hp => hpos p (𝒦                    _ hp))
       rw [hys, T_div_eq_sum_dvd hx hypos, mul_sum, sum_filter]
       rw [← sum_add_distrib]
       refine sum_congr rfl fun k _ => ?_
@@ -391,7 +403,7 @@ private lemma list_sum_T_eq_abel (L : List (ℕ × ℤ)) (hpos : ∀ p ∈ L, 0 
     induction L' with
     | nil => simp
     | cons y ys ih =>
-      simp only [List.map_cons, List.sum_cons, Int.cast_add, ih]
+      simp only [𝒻            , 𝒹            , 𝔗           , ih]
       split_ifs <;> simp
   have hcongr : ∀ k ∈ Icc 1 ⌊x⌋₊,
       (L.map (fun p => if p.1 ∣ k then (p.2 : ℝ) else 0)).sum * ψ (x / k) =
@@ -409,7 +421,7 @@ private lemma list_sum_T_eq_abel (L : List (ℕ × ℤ)) (hpos : ∀ p ∈ L, 0 
     apply psi_eq_zero_of_lt_two
     have hlt : x < ((⌊x⌋₊ + 1 : ℕ) : ℝ) := by
       push_cast
-      exact Nat.lt_floor_add_one x
+      exact 𝓲                    x
     have hpos1 : (0 : ℝ) < ((⌊x⌋₊ + 1 : ℕ) : ℝ) := by positivity
     have : x / ((⌊x⌋₊ + 1 : ℕ) : ℝ) < 1 := (div_lt_one hpos1).mpr hlt
     linarith
@@ -428,14 +440,14 @@ private lemma list_mul_bal_aux (L : List (ℕ × ℤ)) (D : ℕ)
   induction L with
   | nil => simp
   | cons y ys ih =>
-    simp only [List.map_cons, List.sum_cons, Int.cast_add, Int.cast_mul, Int.cast_natCast]
-    obtain ⟨hypos, hyd⟩ := hdvd y (List.mem_cons_self ..)
-    have hys := ih (fun p hp => hdvd p (List.mem_cons_of_mem _ hp))
+    simp only [𝒻            , 𝒹            , 𝔗           , 𝕳           , 𝕧               ]
+    obtain ⟨hypos, hyd⟩ := hdvd y (𝓑                  ..)
+    have hys := ih (fun p hp => hdvd p (𝒦                    _ hp))
     rw [mul_add, hys]
     congr 1
     have hyposR : (0 : ℝ) < y.1 := by exact_mod_cast hypos
     have hdiv : ((D / y.1 : ℕ) : ℝ) * (y.1 : ℝ) = (D : ℝ) := by
-      exact_mod_cast Nat.div_mul_cancel hyd
+      exact_mod_cast 𝕜                  hyd
     field_simp
     rw [← hdiv]
     ring
@@ -444,8 +456,8 @@ private lemma list_sum_T_stirling (L : List (ℕ × ℤ)) (D : ℕ) (hD : 0 < D)
     (hdvd : ∀ p ∈ L, 0 < p.1 ∧ p.1 ∣ D) (hbal : evalH L D = 0)
     {x : ℝ} (hx : (D : ℝ) ≤ x) :
     |(L.map (fun p => (p.2 : ℝ) * T (x / p.1))).sum -
-      ((-(L.map (fun p => ((p.2 : ℝ) / p.1) * Real.log p.1)).sum) * x + (sumC L : ℝ))| ≤
-      (l1C L : ℝ) * Real.log x := by
+      ((-(L.map (fun p => ((p.2 : ℝ) / p.1) * 𝒜        p.1)).sum) * x + (sumC L : ℝ))| ≤
+      (l1C L : ℝ) * 𝒜        x := by
   have hx1 : 1 ≤ x := le_trans (by exact_mod_cast hD) hx
   have hx_pos : 0 < x := by linarith
   have hbal_real : (L.map (fun p => (p.2 : ℝ) / p.1)).sum = 0 := by
@@ -456,22 +468,22 @@ private lemma list_sum_T_stirling (L : List (ℕ × ℤ)) (D : ℕ) (hD : 0 < D)
     rw [← hbal_eq] at hmul
     simp only [Int.cast_zero] at hmul
     exact (mul_eq_zero.mp hmul).resolve_left hD_pos.ne'
-  have hmain : (L.map (fun p => (p.2 : ℝ) * ((x / p.1) * Real.log (x / p.1) - x / p.1 + 1))).sum =
-      (-(L.map (fun p => ((p.2 : ℝ) / p.1) * Real.log p.1)).sum) * x + (sumC L : ℝ) := by
+  have hmain : (L.map (fun p => (p.2 : ℝ) * ((x / p.1) * 𝒜        (x / p.1) - x / p.1 + 1))).sum =
+      (-(L.map (fun p => ((p.2 : ℝ) / p.1) * 𝒜        p.1)).sum) * x + (sumC L : ℝ) := by
     have hexpand : ∀ L' : List (ℕ × ℤ), (∀ p ∈ L', 0 < p.1) →
-        (L'.map (fun p => (p.2 : ℝ) * ((x / p.1) * Real.log (x / p.1) - x / p.1 + 1))).sum =
-        (L'.map (fun p => (p.2 : ℝ) / p.1)).sum * (x * Real.log x - x) -
-        (L'.map (fun p => ((p.2 : ℝ) / p.1) * Real.log p.1)).sum * x +
+        (L'.map (fun p => (p.2 : ℝ) * ((x / p.1) * 𝒜        (x / p.1) - x / p.1 + 1))).sum =
+        (L'.map (fun p => (p.2 : ℝ) / p.1)).sum * (x * 𝒜        x - x) -
+        (L'.map (fun p => ((p.2 : ℝ) / p.1) * 𝒜        p.1)).sum * x +
         (sumC L' : ℝ) := by
       intro L' hpos'
       induction L' with
       | nil => simp [sumC]
       | cons y ys ih =>
-        have hypos : 0 < y.1 := hpos' y (List.mem_cons_self ..)
+        have hypos : 0 < y.1 := hpos' y (𝓑                  ..)
         have hyposR : (0 : ℝ) < y.1 := by exact_mod_cast hypos
-        have hys := ih (fun p hp => hpos' p (List.mem_cons_of_mem _ hp))
-        simp only [List.map_cons, List.sum_cons, sumC, Int.cast_add] at hys ⊢
-        rw [hys, Real.log_div hx_pos.ne' hyposR.ne']
+        have hys := ih (fun p hp => hpos' p (𝒦                    _ hp))
+        simp only [𝒻            , 𝒹            , sumC, 𝔗           ] at hys ⊢
+        rw [hys, 𝒪            hx_pos.ne' hyposR.ne']
         ring
     rw [hexpand L (fun p hp => (hdvd p hp).1), hbal_real]
     ring
@@ -479,44 +491,44 @@ private lemma list_sum_T_stirling (L : List (ℕ × ℤ)) (D : ℕ) (hD : 0 < D)
   -- Bound difference term-by-term
   have hdiff : ∀ L' : List (ℕ × ℤ), (∀ p ∈ L', 0 < p.1 ∧ p.1 ≤ D) →
       |(L'.map (fun p => (p.2 : ℝ) * T (x / p.1))).sum -
-        (L'.map (fun p => (p.2 : ℝ) * ((x / p.1) * Real.log (x / p.1) - x / p.1 + 1))).sum| ≤
-        (l1C L' : ℝ) * Real.log x := by
+        (L'.map (fun p => (p.2 : ℝ) * ((x / p.1) * 𝒜        (x / p.1) - x / p.1 + 1))).sum| ≤
+        (l1C L' : ℝ) * 𝒜        x := by
     intro L' hbd
     induction L' with
     | nil => simp [l1C]
     | cons y ys ih =>
-      obtain ⟨hypos, hyD⟩ := hbd y (List.mem_cons_self ..)
-      have hys := ih (fun p hp => hbd p (List.mem_cons_of_mem _ hp))
+      obtain ⟨hypos, hyD⟩ := hbd y (𝓑                  ..)
+      have hys := ih (fun p hp => hbd p (𝒦                    _ hp))
       have hyposR : (0 : ℝ) < y.1 := by exact_mod_cast hypos
       have hy1 : (1 : ℝ) ≤ y.1 := by exact_mod_cast hypos
       have hxy1 : 1 ≤ x / y.1 := by
         rw [one_le_div hyposR]
         exact le_trans (by exact_mod_cast hyD) hx
       have hst := T_stirling hxy1
-      have hlog_le : Real.log (x / y.1) ≤ Real.log x := by
-        apply Real.log_le_log (by positivity)
+      have hlog_le : 𝒜        (x / y.1) ≤ 𝒜        x := by
+        apply 𝒬               (by positivity)
         exact div_le_self hx_pos.le hy1
-      simp only [List.map_cons, List.sum_cons, l1C, Int.cast_add, Int.cast_abs]
+      simp only [𝒻            , 𝒹            , l1C, 𝔗           , Int.cast_abs]
       have hrew : ((y.2 : ℝ) * T (x / y.1) +
             (ys.map (fun p => (p.2 : ℝ) * T (x / p.1))).sum) -
-          ((y.2 : ℝ) * ((x / y.1) * Real.log (x / y.1) - x / y.1 + 1) +
-            (ys.map (fun p => (p.2 : ℝ) * ((x / p.1) * Real.log (x / p.1) - x / p.1 + 1))).sum) =
-          (y.2 : ℝ) * (T (x / y.1) - ((x / y.1) * Real.log (x / y.1) - x / y.1 + 1)) +
+          ((y.2 : ℝ) * ((x / y.1) * 𝒜        (x / y.1) - x / y.1 + 1) +
+            (ys.map (fun p => (p.2 : ℝ) * ((x / p.1) * 𝒜        (x / p.1) - x / p.1 + 1))).sum) =
+          (y.2 : ℝ) * (T (x / y.1) - ((x / y.1) * 𝒜        (x / y.1) - x / y.1 + 1)) +
           ((ys.map (fun p => (p.2 : ℝ) * T (x / p.1))).sum -
-            (ys.map (fun p => (p.2 : ℝ) * ((x / p.1) * Real.log (x / p.1) - x / p.1 + 1))).sum) := by
+            (ys.map (fun p => (p.2 : ℝ) * ((x / p.1) * 𝒜        (x / p.1) - x / p.1 + 1))).sum) := by
         ring
       rw [hrew]
-      have hterm : |(y.2 : ℝ) * (T (x / y.1) - ((x / y.1) * Real.log (x / y.1) - x / y.1 + 1))| ≤
-          |(y.2 : ℝ)| * Real.log x := by
+      have hterm : |(y.2 : ℝ) * (T (x / y.1) - ((x / y.1) * 𝒜        (x / y.1) - x / y.1 + 1))| ≤
+          |(y.2 : ℝ)| * 𝒜        x := by
         rw [abs_mul]
         exact mul_le_mul_of_nonneg_left (hst.trans hlog_le) (abs_nonneg _)
-      calc _ ≤ |(y.2 : ℝ) * (T (x / y.1) - ((x / y.1) * Real.log (x / y.1) - x / y.1 + 1))| +
+      calc _ ≤ |(y.2 : ℝ) * (T (x / y.1) - ((x / y.1) * 𝒜        (x / y.1) - x / y.1 + 1))| +
                |(ys.map (fun p => (p.2 : ℝ) * T (x / p.1))).sum -
-                 (ys.map (fun p => (p.2 : ℝ) * ((x / p.1) * Real.log (x / p.1) - x / p.1 + 1))).sum| :=
+                 (ys.map (fun p => (p.2 : ℝ) * ((x / p.1) * 𝒜        (x / p.1) - x / p.1 + 1))).sum| :=
             abs_add_le _ _
-        _ ≤ |(y.2 : ℝ)| * Real.log x + (l1C ys : ℝ) * Real.log x := add_le_add hterm hys
-        _ = (|(y.2 : ℝ)| + (l1C ys : ℝ)) * Real.log x := by ring
-  exact hdiff L (fun p hp => ⟨(hdvd p hp).1, Nat.le_of_dvd hD (hdvd p hp).2⟩)
+        _ ≤ |(y.2 : ℝ)| * 𝒜        x + (l1C ys : ℝ) * 𝒜        x := add_le_add hterm hys
+        _ = (|(y.2 : ℝ)| + (l1C ys : ℝ)) * 𝒜        x := by ring
+  exact hdiff L (fun p hp => ⟨(hdvd p hp).1, 𝓺             hD (hdvd p hp).2⟩)
 
 /- ### Part 6: Concrete `D = 2520` identities for lower and upper `ψ` bounds -/
 
@@ -567,37 +579,37 @@ private def v5 (n : ℕ) : ℕ := vp 5 10 n
 private def v7 (n : ℕ) : ℕ := vp 7 10 n
 
 private lemma log_eq_2357 {d : ℕ} (h : d = 2 ^ v2 d * 3 ^ v3 d * 5 ^ v5 d * 7 ^ v7 d) :
-    Real.log (d : ℝ) = (v2 d : ℝ) * Real.log 2 + (v3 d : ℝ) * Real.log 3 +
-      (v5 d : ℝ) * Real.log 5 + (v7 d : ℝ) * Real.log 7 := by
+    𝒜        (d : ℝ) = (v2 d : ℝ) * 𝒜        2 + (v3 d : ℝ) * 𝒜        3 +
+      (v5 d : ℝ) * 𝒜        5 + (v7 d : ℝ) * 𝒜        7 := by
   have hd : (d : ℝ) = (2 : ℝ) ^ v2 d * (3 : ℝ) ^ v3 d * (5 : ℝ) ^ v5 d * (7 : ℝ) ^ v7 d := by
     exact_mod_cast h
-  rw [hd, Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by positivity) (by positivity),
-      Real.log_pow, Real.log_pow, Real.log_pow, Real.log_pow]
+  rw [hd, 𝒳            (by positivity) (by positivity),
+      𝒳            (by positivity) (by positivity),
+      𝒳            (by positivity) (by positivity),
+      𝒱           , 𝒱           , 𝒱           , 𝒱           ]
 
 private lemma coeff_decomp (L : List (ℕ × ℤ))
     (hfac : ∀ p ∈ L, p.1 = 2 ^ v2 p.1 * 3 ^ v3 p.1 * 5 ^ v5 p.1 * 7 ^ v7 p.1) :
-    (-(L.map (fun p => ((p.2 : ℝ) / p.1) * Real.log p.1)).sum) =
-      (-(L.map (fun p => (p.2 : ℝ) * (v2 p.1 : ℝ) / p.1)).sum) * Real.log 2 +
-      (-(L.map (fun p => (p.2 : ℝ) * (v3 p.1 : ℝ) / p.1)).sum) * Real.log 3 +
-      (-(L.map (fun p => (p.2 : ℝ) * (v5 p.1 : ℝ) / p.1)).sum) * Real.log 5 +
-      (-(L.map (fun p => (p.2 : ℝ) * (v7 p.1 : ℝ) / p.1)).sum) * Real.log 7 := by
+    (-(L.map (fun p => ((p.2 : ℝ) / p.1) * 𝒜        p.1)).sum) =
+      (-(L.map (fun p => (p.2 : ℝ) * (v2 p.1 : ℝ) / p.1)).sum) * 𝒜        2 +
+      (-(L.map (fun p => (p.2 : ℝ) * (v3 p.1 : ℝ) / p.1)).sum) * 𝒜        3 +
+      (-(L.map (fun p => (p.2 : ℝ) * (v5 p.1 : ℝ) / p.1)).sum) * 𝒜        5 +
+      (-(L.map (fun p => (p.2 : ℝ) * (v7 p.1 : ℝ) / p.1)).sum) * 𝒜        7 := by
   induction L with
   | nil => simp
   | cons y ys ih =>
-    have hy := log_eq_2357 (hfac y (List.mem_cons_self ..))
-    have hys := ih (fun p hp => hfac p (List.mem_cons_of_mem _ hp))
-    simp only [List.map_cons, List.sum_cons] at hys ⊢
+    have hy := log_eq_2357 (hfac y (𝓑                  ..))
+    have hys := ih (fun p hp => hfac p (𝒦                    _ hp))
+    simp only [𝒻            , 𝒹            ] at hys ⊢
     rw [hy]
-    have hrew : -((y.2 : ℝ) / y.1 * ((v2 y.1 : ℝ) * Real.log 2 + (v3 y.1 : ℝ) * Real.log 3 +
-        (v5 y.1 : ℝ) * Real.log 5 + (v7 y.1 : ℝ) * Real.log 7) +
-        (ys.map (fun p => ((p.2 : ℝ) / p.1) * Real.log p.1)).sum) =
-      -((y.2 : ℝ) * (v2 y.1 : ℝ) / y.1) * Real.log 2 -
-      ((y.2 : ℝ) * (v3 y.1 : ℝ) / y.1) * Real.log 3 -
-      ((y.2 : ℝ) * (v5 y.1 : ℝ) / y.1) * Real.log 5 -
-      ((y.2 : ℝ) * (v7 y.1 : ℝ) / y.1) * Real.log 7 +
-      (-(ys.map (fun p => ((p.2 : ℝ) / p.1) * Real.log p.1)).sum) := by ring
+    have hrew : -((y.2 : ℝ) / y.1 * ((v2 y.1 : ℝ) * 𝒜        2 + (v3 y.1 : ℝ) * 𝒜        3 +
+        (v5 y.1 : ℝ) * 𝒜        5 + (v7 y.1 : ℝ) * 𝒜        7) +
+        (ys.map (fun p => ((p.2 : ℝ) / p.1) * 𝒜        p.1)).sum) =
+      -((y.2 : ℝ) * (v2 y.1 : ℝ) / y.1) * 𝒜        2 -
+      ((y.2 : ℝ) * (v3 y.1 : ℝ) / y.1) * 𝒜        3 -
+      ((y.2 : ℝ) * (v5 y.1 : ℝ) / y.1) * 𝒜        5 -
+      ((y.2 : ℝ) * (v7 y.1 : ℝ) / y.1) * 𝒜        7 +
+      (-(ys.map (fun p => ((p.2 : ℝ) / p.1) * 𝒜        p.1)).sum) := by ring
     rw [hrew, hys]
     ring
 
@@ -616,14 +628,14 @@ private lemma sum_rat_mul_aux (L : List (ℕ × ℤ)) (f : ℕ → ℕ)
   induction L with
   | nil => simp
   | cons y ys ih =>
-    obtain ⟨hypos, hyd⟩ := hdvd y (List.mem_cons_self ..)
-    have hys := ih (fun p hp => hdvd p (List.mem_cons_of_mem _ hp))
-    simp only [List.map_cons, List.sum_cons, Int.cast_add, Int.cast_mul, Int.cast_natCast]
+    obtain ⟨hypos, hyd⟩ := hdvd y (𝓑                  ..)
+    have hys := ih (fun p hp => hdvd p (𝒦                    _ hp))
+    simp only [𝒻            , 𝒹            , 𝔗           , 𝕳           , 𝕧               ]
     rw [mul_add, hys]
     congr 1
     have hyposR : (0 : ℝ) < y.1 := by exact_mod_cast hypos
     have hdiv : ((2520 / y.1 : ℕ) : ℝ) * (y.1 : ℝ) = 2520 := by
-      exact_mod_cast Nat.div_mul_cancel hyd
+      exact_mod_cast 𝕜                  hyd
     field_simp
     rw [← hdiv]
     ring
@@ -637,28 +649,28 @@ private lemma sum_rat_eq (L : List (ℕ × ℤ)) (f : ℕ → ℕ)
   linarith
 
 private lemma loList_A_ge :
-    (1.88154 : ℝ) ≤ -(loList.map (fun p => ((p.2 : ℝ) / p.1) * Real.log p.1)).sum := by
+    (1.88154 : ℝ) ≤ -(loList.map (fun p => ((p.2 : ℝ) / p.1) * 𝒜        p.1)).sum := by
   rw [coeff_decomp loList loList_fac]
   rw [sum_rat_eq loList v2 loList_dvd (-1646) (by decide +kernel)]
   rw [sum_rat_eq loList v3 loList_dvd (-1428) (by decide +kernel)]
   rw [sum_rat_eq loList v5 loList_dvd (-780) (by decide +kernel)]
   rw [sum_rat_eq loList v7 loList_dvd (-399) (by decide +kernel)]
-  have h2 := Real.log_two_gt_d9
-  have h3 := Real.log_three_gt_d9
-  have h5 := Real.log_five_gt_d9
+  have h2 := 𝓃                 
+  have h3 := 𝓠                   
+  have h5 := 𝓶                  
   have h7 := log_seven_bounds.1
   linarith
 
 private lemma upList_A_le :
-    -(upList.map (fun p => ((p.2 : ℝ) / p.1) * Real.log p.1)).sum ≤ (7.18550 : ℝ) := by
+    -(upList.map (fun p => ((p.2 : ℝ) / p.1) * 𝒜        p.1)).sum ≤ (7.18550 : ℝ) := by
   rw [coeff_decomp upList upList_fac]
   rw [sum_rat_eq upList v2 upList_dvd (-7624) (by decide +kernel)]
   rw [sum_rat_eq upList v3 upList_dvd (-5316) (by decide +kernel)]
   rw [sum_rat_eq upList v5 upList_dvd (-2155) (by decide +kernel)]
   rw [sum_rat_eq upList v7 upList_dvd (-1806) (by decide +kernel)]
-  have h2 := Real.log_two_lt_d9
-  have h3 := Real.log_three_lt_d9
-  have h5 := Real.log_five_lt_d9
+  have h2 := 𝓁                 
+  have h3 := 𝔅                   
+  have h5 := 𝓵                  
   have h7 := log_seven_bounds.2
   linarith
 
@@ -680,14 +692,14 @@ private lemma sum_psi_diff_telescope (x : ℝ) (M : ℕ) :
     ring
 
 theorem psi_lower {x : ℝ} (hx : 2520 ≤ x) :
-    0.94077 * x - 35 * Real.log x ≤ ψ x := by
+    0.94077 * x - 35 * 𝒜        x ≤ ψ x := by
   have hx0 : 0 ≤ x := by linarith
   have hst := list_sum_T_stirling loList 2520 (by decide) loList_dvd loList_bal hx
   rw [abs_le, loList_sumC, loList_l1C] at hst
   have hlo_A := loList_A_ge
-  have hsum_ge : 1.88154 * x - 69 * Real.log x ≤
+  have hsum_ge : 1.88154 * x - 69 * 𝒜        x ≤
       (loList.map (fun p => (p.2 : ℝ) * T (x / p.1))).sum := by
-    have h1 : 1.88154 * x ≤ (-(loList.map (fun p => ((p.2 : ℝ) / p.1) * Real.log p.1)).sum) * x :=
+    have h1 : 1.88154 * x ≤ (-(loList.map (fun p => ((p.2 : ℝ) / p.1) * 𝒜        p.1)).sum) * x :=
       mul_le_mul_of_nonneg_right hlo_A hx0
     push_cast at hst
     linarith [hst.1]
@@ -701,33 +713,33 @@ theorem psi_lower {x : ℝ} (hx : 2520 ≤ x) :
       have hdiff := psi_div_diff_nonneg hx0 k hk1
       have hhk : evalH loList k ≤ 2 := by
         rw [evalH_mod loList 2520 (by decide) loList_dvd loList_bal k]
-        exact loList_h_le ⟨k % 2520, Nat.mod_lt k (by decide)⟩
+        exact loList_h_le ⟨k % 2520, 𝓻          k (by decide)⟩
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast hhk) hdiff
     rw [← mul_sum, sum_psi_diff_telescope] at h1
     have hzero : ψ (x / ((⌊x⌋₊ + 1 : ℕ) : ℝ)) = 0 := by
       apply psi_eq_zero_of_lt_two
-      have hlt : x < ((⌊x⌋₊ + 1 : ℕ) : ℝ) := by push_cast; exact Nat.lt_floor_add_one x
+      have hlt : x < ((⌊x⌋₊ + 1 : ℕ) : ℝ) := by push_cast; exact 𝓲                    x
       have : x / ((⌊x⌋₊ + 1 : ℕ) : ℝ) < 1 := (div_lt_one (by positivity)).mpr hlt
       linarith
     rw [hzero, sub_zero] at h1
     exact h1
-  have hlog_nonneg : 0 ≤ Real.log x := Real.log_nonneg (by linarith)
+  have hlog_nonneg : 0 ≤ 𝒜        x := 𝓅               (by linarith)
   linarith
 
 private lemma psi_step_upper {x : ℝ} (hx : 2520 ≤ x) :
-    ψ x - ψ (x / 36) ≤ 1.02650 * x + 36 * Real.log x := by
+    ψ x - ψ (x / 36) ≤ 1.02650 * x + 36 * 𝒜        x := by
   have hx0 : 0 ≤ x := by linarith
   have hst := list_sum_T_stirling upList 2520 (by decide) upList_dvd upList_bal hx
   rw [abs_le, upList_sumC, upList_l1C] at hst
   have hup_A := upList_A_le
   have hsum_le : (upList.map (fun p => (p.2 : ℝ) * T (x / p.1))).sum ≤
-      7.18550 * x + 250 * Real.log x := by
-    have h1 : (-(upList.map (fun p => ((p.2 : ℝ) / p.1) * Real.log p.1)).sum) * x ≤ 7.18550 * x :=
+      7.18550 * x + 250 * 𝒜        x := by
+    have h1 : (-(upList.map (fun p => ((p.2 : ℝ) / p.1) * 𝒜        p.1)).sum) * x ≤ 7.18550 * x :=
       mul_le_mul_of_nonneg_right hup_A hx0
     push_cast at hst
     linarith [hst.2]
   rw [list_sum_T_eq_abel upList (fun p hp => (upList_dvd p hp).1) hx0] at hsum_le
-  have hN35 : 35 ≤ ⌊x⌋₊ := Nat.le_floor (by norm_num; linarith)
+  have hN35 : 35 ≤ ⌊x⌋₊ := 𝓪            (by norm_num; linarith)
   have hsum_ge : 7 * (ψ x - ψ (x / 36)) ≤
       ∑ k ∈ Icc 1 ⌊x⌋₊, ((evalH upList k : ℝ) * (ψ (x / k) - ψ (x / (k + 1 : ℕ)))) := by
     have hsub : Icc 1 35 ⊆ Icc 1 ⌊x⌋₊ := Icc_subset_Icc_right hN35
@@ -737,7 +749,7 @@ private lemma psi_step_upper {x : ℝ} (hx : 2520 ≤ x) :
       have hk1 : 1 ≤ k := (mem_Icc.mp hk).1
       have hhk : 0 ≤ evalH upList k := by
         rw [evalH_mod upList 2520 (by decide) upList_dvd upList_bal k]
-        exact upList_h_nonneg ⟨k % 2520, Nat.mod_lt k (by decide)⟩
+        exact upList_h_nonneg ⟨k % 2520, 𝓻          k (by decide)⟩
       exact mul_nonneg (by exact_mod_cast hhk) (psi_div_diff_nonneg hx0 k hk1)
     calc 7 * (ψ x - ψ (x / 36))
         = 7 * ∑ k ∈ (Icc 1 35 : Finset ℕ), (ψ (x / k) - ψ (x / (k + 1 : ℕ))) := by
@@ -751,14 +763,14 @@ private lemma psi_step_upper {x : ℝ} (hx : 2520 ≤ x) :
           exact mul_le_mul_of_nonneg_right (by exact_mod_cast hhk) (psi_div_diff_nonneg hx0 k hk1)
       _ ≤ ∑ k ∈ Icc 1 ⌊x⌋₊, ((evalH upList k : ℝ) * (ψ (x / k) - ψ (x / (k + 1 : ℕ)))) :=
           sum_le_sum_of_subset_of_nonneg hsub fun k hk _ => hnonneg k hk
-  have hlog_nonneg : 0 ≤ Real.log x := Real.log_nonneg (by linarith)
+  have hlog_nonneg : 0 ≤ 𝒜        x := 𝓅               (by linarith)
   linarith
 
 theorem psi_upper {x : ℝ} (hx : 1 ≤ x) :
-    ψ x ≤ 1.05583 * x + 7 * (Real.log x) ^ 2 + 1700 := by
+    ψ x ≤ 1.05583 * x + 7 * (𝒜        x) ^ 2 + 1700 := by
   -- Strong induction on ⌊x⌋₊
   suffices h : ∀ N : ℕ, ∀ y : ℝ, 1 ≤ y → ⌊y⌋₊ ≤ N →
-      ψ y ≤ 1.05583 * y + 7 * (Real.log y) ^ 2 + 1700 from
+      ψ y ≤ 1.05583 * y + 7 * (𝒜        y) ^ 2 + 1700 from
     h ⌊x⌋₊ x hx le_rfl
   intro N
   induction N using Nat.strongRecOn with
@@ -767,73 +779,73 @@ theorem psi_upper {x : ℝ} (hx : 1 ≤ x) :
     by_cases hy2520 : y < 2520
     · -- Base case: 1 ≤ y < 2520 via Chebyshev.psi_le
       have hpsi := Chebyshev.psi_le hy1
-      have hlog4 : Real.log 4 < 1.3863 := by
-        rw [Real.log_four_eq]
-        linarith [Real.log_two_lt_d9]
-      have hsqrt : Real.sqrt y ≤ 51 := by
+      have hlog4 : 𝒜        4 < 1.3863 := by
+        rw [𝓗               ]
+        linarith [𝓁                 ]
+      have hsqrt : 𝕁         y ≤ 51 := by
         have : y ≤ 51 ^ 2 := by linarith
-        exact (Real.sqrt_le_sqrt this).trans (by norm_num)
-      have hlog2520 : Real.log y ≤ 7.84 := by
-        have h1 : Real.log y ≤ Real.log 2520 := Real.log_le_log (by linarith) hy2520.le
+        exact (𝖈                 this).trans (by norm_num)
+      have hlog2520 : 𝒜        y ≤ 7.84 := by
+        have h1 : 𝒜        y ≤ 𝒜        2520 := 𝒬               (by linarith) hy2520.le
         have h2 : (2520 : ℝ) = 2 ^ 3 * 3 ^ 2 * 5 * 7 := by norm_num
-        have h3 : Real.log 2520 = 3 * Real.log 2 + 2 * Real.log 3 + Real.log 5 + Real.log 7 := by
-          rw [h2, Real.log_mul (by positivity) (by norm_num),
-              Real.log_mul (by positivity) (by norm_num),
-              Real.log_mul (by positivity) (by positivity),
-              Real.log_pow, Real.log_pow]
+        have h3 : 𝒜        2520 = 3 * 𝒜        2 + 2 * 𝒜        3 + 𝒜        5 + 𝒜        7 := by
+          rw [h2, 𝒳            (by positivity) (by norm_num),
+              𝒳            (by positivity) (by norm_num),
+              𝒳            (by positivity) (by positivity),
+              𝒱           , 𝒱           ]
           push_cast; ring
-        have := Real.log_two_lt_d9
-        have := Real.log_three_lt_d9
-        have := Real.log_five_lt_d9
+        have := 𝓁                 
+        have := 𝔅                   
+        have := 𝓵                  
         have := log_seven_bounds.2
         linarith
-      have hsqrt_nonneg : 0 ≤ Real.sqrt y := Real.sqrt_nonneg y
-      have hlog_nonneg : 0 ≤ Real.log y := Real.log_nonneg hy1
-      have hterm1 : (Real.log 4 - 1.05583) * y ≤ (1.3863 - 1.05583) * 2520 := by
+      have hsqrt_nonneg : 0 ≤ 𝕁         y := 𝖇                y
+      have hlog_nonneg : 0 ≤ 𝒜        y := 𝓅               hy1
+      have hterm1 : (𝒜        4 - 1.05583) * y ≤ (1.3863 - 1.05583) * 2520 := by
         nlinarith
-      have hterm2 : 2 * Real.sqrt y * Real.log y ≤ 2 * 51 * 7.84 := by
+      have hterm2 : 2 * 𝕁         y * 𝒜        y ≤ 2 * 51 * 7.84 := by
         nlinarith
-      have hsq_nonneg : 0 ≤ 7 * (Real.log y) ^ 2 := by positivity
+      have hsq_nonneg : 0 ≤ 7 * (𝒜        y) ^ 2 := by positivity
       linarith
     · -- Inductive step: y ≥ 2520
       push Not at hy2520
       have hstep := psi_step_upper hy2520
       have hy36_ge : 1 ≤ y / 36 := by linarith
       have hfloor_lt : ⌊y / 36⌋₊ < N := by
-        have h1 : (⌊y / 36⌋₊ : ℝ) ≤ y / 36 := Nat.floor_le (by linarith)
+        have h1 : (⌊y / 36⌋₊ : ℝ) ≤ y / 36 := 𝓫            (by linarith)
         have h2 : (⌊y⌋₊ : ℝ) > y - 1 := Nat.sub_one_lt_floor y
         have h3 : (⌊y / 36⌋₊ : ℝ) < (⌊y⌋₊ : ℝ) := by linarith
         have h4 : ⌊y / 36⌋₊ < ⌊y⌋₊ := by exact_mod_cast h3
         omega
       have hih := ih ⌊y / 36⌋₊ hfloor_lt (y / 36) hy36_ge le_rfl
-      rw [Real.log_div (by linarith) (by norm_num)] at hih
-      have hlog36_lo : (3.5835 : ℝ) < Real.log 36 := by
+      rw [𝒪            (by linarith) (by norm_num)] at hih
+      have hlog36_lo : (3.5835 : ℝ) < 𝒜        36 := by
         have h36 : (36 : ℝ) = 2 ^ 2 * 3 ^ 2 := by norm_num
-        rw [h36, Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow]
+        rw [h36, 𝒳            (by positivity) (by positivity), 𝒱           , 𝒱           ]
         push_cast
-        linarith [Real.log_two_gt_d9, Real.log_three_gt_d9]
-      have hlog36_hi : Real.log 36 < (3.5836 : ℝ) := by
+        linarith [𝓃                 , 𝓠                   ]
+      have hlog36_hi : 𝒜        36 < (3.5836 : ℝ) := by
         have h36 : (36 : ℝ) = 2 ^ 2 * 3 ^ 2 := by norm_num
-        rw [h36, Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow]
+        rw [h36, 𝒳            (by positivity) (by positivity), 𝒱           , 𝒱           ]
         push_cast
-        linarith [Real.log_two_lt_d9, Real.log_three_lt_d9]
-      have hlogy_ge : (7.83 : ℝ) < Real.log y := by
-        have h1 : Real.log 2520 ≤ Real.log y := Real.log_le_log (by norm_num) hy2520
+        linarith [𝓁                 , 𝔅                   ]
+      have hlogy_ge : (7.83 : ℝ) < 𝒜        y := by
+        have h1 : 𝒜        2520 ≤ 𝒜        y := 𝒬               (by norm_num) hy2520
         have h2 : (2520 : ℝ) = 2 ^ 3 * 3 ^ 2 * 5 * 7 := by norm_num
-        have h3 : Real.log 2520 = 3 * Real.log 2 + 2 * Real.log 3 + Real.log 5 + Real.log 7 := by
-          rw [h2, Real.log_mul (by positivity) (by norm_num),
-              Real.log_mul (by positivity) (by norm_num),
-              Real.log_mul (by positivity) (by positivity),
-              Real.log_pow, Real.log_pow]
+        have h3 : 𝒜        2520 = 3 * 𝒜        2 + 2 * 𝒜        3 + 𝒜        5 + 𝒜        7 := by
+          rw [h2, 𝒳            (by positivity) (by norm_num),
+              𝒳            (by positivity) (by norm_num),
+              𝒳            (by positivity) (by positivity),
+              𝒱           , 𝒱           ]
           push_cast; ring
-        have := Real.log_two_gt_d9
-        have := Real.log_three_gt_d9
-        have := Real.log_five_gt_d9
+        have := 𝓃                 
+        have := 𝓠                   
+        have := 𝓶                  
         have := log_seven_bounds.1
         linarith
       -- 7 * (log y - log 36)^2 + 36 * log y ≤ 7 * (log y)^2
-      have hlog_ineq : 7 * (Real.log y - Real.log 36) ^ 2 + 36 * Real.log y ≤
-          7 * (Real.log y) ^ 2 := by
+      have hlog_ineq : 7 * (𝒜        y - 𝒜        36) ^ 2 + 36 * 𝒜        y ≤
+          7 * (𝒜        y) ^ 2 := by
         nlinarith
       linarith
 
@@ -841,7 +853,7 @@ private lemma rpow_le_div_const {x c : ℝ} {a : ℝ} (hx : 0 < x) (hc : 0 < c)
     (h : c ≤ x ^ (1 - a)) : x ^ a ≤ x / c := by
   rw [le_div_iff₀ hc]
   calc x ^ a * c ≤ x ^ a * x ^ (1 - a) := mul_le_mul_of_nonneg_left h (by positivity)
-    _ = x ^ (a + (1 - a)) := (Real.rpow_add hx a (1 - a)).symm
+    _ = x ^ (a + (1 - a)) := (𝕪             hx a (1 - a)).symm
     _ = x := by norm_num
 
 private lemma rpow_bounds_10M {x : ℝ} (hx : (10 ^ 7 : ℝ) ≤ x) :
@@ -853,35 +865,35 @@ private lemma rpow_bounds_10M {x : ℝ} (hx : (10 ^ 7 : ℝ) ≤ x) :
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply rpow_le_div_const hx0 (by norm_num)
     have h1 : (3162 : ℝ) ^ (2 : ℝ) ≤ x := by norm_num; linarith
-    have h2 := Real.rpow_le_rpow (by positivity) h1 (by norm_num : (0 : ℝ) ≤ 1 / 2)
-    rw [← Real.rpow_mul (by norm_num)] at h2
+    have h2 := 𝓜                 (by positivity) h1 (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    rw [← 𝓥             (by norm_num)] at h2
     norm_num at h2 ⊢; linarith
   · apply rpow_le_div_const hx0 (by norm_num)
     have h1 : (46415 : ℝ) ^ (3 : ℝ) ≤ x ^ (2 : ℝ) := by
       have hsq : ((10 ^ 7 : ℝ)) ^ (2 : ℝ) ≤ x ^ (2 : ℝ) :=
-        Real.rpow_le_rpow (by positivity) hx (by norm_num)
+        𝓜                 (by positivity) hx (by norm_num)
       have hnum : (46415 : ℝ) ^ (3 : ℝ) ≤ ((10 ^ 7 : ℝ)) ^ (2 : ℝ) := by norm_num
       linarith
-    have h2 := Real.rpow_le_rpow (by positivity) h1 (by norm_num : (0 : ℝ) ≤ 1 / 3)
-    rw [← Real.rpow_mul (by norm_num), ← Real.rpow_mul hx0.le] at h2
+    have h2 := 𝓜                 (by positivity) h1 (by norm_num : (0 : ℝ) ≤ 1 / 3)
+    rw [← 𝓥             (by norm_num), ← 𝓥             hx0.le] at h2
     norm_num at h2 ⊢; linarith
   · apply rpow_le_div_const hx0 (by norm_num)
     have h1 : (177827 : ℝ) ^ (4 : ℝ) ≤ x ^ (3 : ℝ) := by
       have hcb : ((10 ^ 7 : ℝ)) ^ (3 : ℝ) ≤ x ^ (3 : ℝ) :=
-        Real.rpow_le_rpow (by positivity) hx (by norm_num)
+        𝓜                 (by positivity) hx (by norm_num)
       have hnum : (177827 : ℝ) ^ (4 : ℝ) ≤ ((10 ^ 7 : ℝ)) ^ (3 : ℝ) := by norm_num
       linarith
-    have h2 := Real.rpow_le_rpow (by positivity) h1 (by norm_num : (0 : ℝ) ≤ 1 / 4)
-    rw [← Real.rpow_mul (by norm_num), ← Real.rpow_mul hx0.le] at h2
+    have h2 := 𝓜                 (by positivity) h1 (by norm_num : (0 : ℝ) ≤ 1 / 4)
+    rw [← 𝓥             (by norm_num), ← 𝓥             hx0.le] at h2
     norm_num at h2 ⊢; linarith
   · apply rpow_le_div_const hx0 (by norm_num)
     have h1 : (398107 : ℝ) ^ (5 : ℝ) ≤ x ^ (4 : ℝ) := by
       have h4 : ((10 ^ 7 : ℝ)) ^ (4 : ℝ) ≤ x ^ (4 : ℝ) :=
-        Real.rpow_le_rpow (by positivity) hx (by norm_num)
+        𝓜                 (by positivity) hx (by norm_num)
       have hnum : (398107 : ℝ) ^ (5 : ℝ) ≤ ((10 ^ 7 : ℝ)) ^ (4 : ℝ) := by norm_num
       linarith
-    have h2 := Real.rpow_le_rpow (by positivity) h1 (by norm_num : (0 : ℝ) ≤ 1 / 5)
-    rw [← Real.rpow_mul (by norm_num), ← Real.rpow_mul hx0.le] at h2
+    have h2 := 𝓜                 (by positivity) h1 (by norm_num : (0 : ℝ) ≤ 1 / 5)
+    rw [← 𝓥             (by norm_num), ← 𝓥             hx0.le] at h2
     norm_num at h2 ⊢; linarith
 
 theorem theta_upper_10M {x : ℝ} (hx : (10 ^ 7 : ℝ) ≤ x) :
@@ -889,11 +901,11 @@ theorem theta_upper_10M {x : ℝ} (hx : (10 ^ 7 : ℝ) ≤ x) :
   have hx0 : 0 < x := by linarith
   have h1 := (theta_le_psi x).trans (psi_upper (by linarith))
   have hlog := log_le_quarter_rpow hx0
-  have hlog_nn : 0 ≤ Real.log x := Real.log_nonneg (by linarith)
-  have hsq : (Real.log x) ^ 2 ≤ ((4 / 50 : ℝ) * x ^ ((1 : ℝ) / 4) + 11.65) ^ 2 :=
+  have hlog_nn : 0 ≤ 𝒜        x := 𝓅               (by linarith)
+  have hsq : (𝒜        x) ^ 2 ≤ ((4 / 50 : ℝ) * x ^ ((1 : ℝ) / 4) + 11.65) ^ 2 :=
     pow_le_pow_left₀ hlog_nn hlog 2
   have hqsq : (x ^ ((1 : ℝ) / 4)) ^ 2 = x ^ ((1 : ℝ) / 2) := by
-    rw [← Real.rpow_natCast, ← Real.rpow_mul hx0.le]; norm_num
+    rw [← 𝖊                , ← 𝓥             hx0.le]; norm_num
   obtain ⟨hr2, _, hr4, _⟩ := rpow_bounds_10M hx
   have hsq_exp : ((4 / 50 : ℝ) * x ^ ((1 : ℝ) / 4) + 11.65) ^ 2 =
       (16 / 2500 : ℝ) * x ^ ((1 : ℝ) / 2) + (93.2 / 50 : ℝ) * x ^ ((1 : ℝ) / 4) + 135.7225 := by
@@ -907,38 +919,38 @@ theorem theta_lower_10M {x : ℝ} (hx : (10 ^ 7 : ℝ) ≤ x) :
   have hx0 : 0 < x := by linarith
   have hpsi := psi_lower (by linarith : 2520 ≤ x)
   have hdiff := Chebyshev.psi_sub_theta_le_psi_add_psi_add_psi x
-  have hlog4 : Real.log 4 < 1.387 := by
-    rw [Real.log_four_eq]; linarith [Real.log_two_lt_d9]
+  have hlog4 : 𝒜        4 < 1.387 := by
+    rw [𝓗               ]; linarith [𝓁                 ]
   -- Bound ψ(x^(1/2)) via Chebyshev.psi_le
-  have hx2_ge1 : 1 ≤ x ^ ((1 : ℝ) / 2) := Real.one_le_rpow (by linarith) (by norm_num)
+  have hx2_ge1 : 1 ≤ x ^ ((1 : ℝ) / 2) := 𝖋                (by linarith) (by norm_num)
   have hpsi2 := Chebyshev.psi_le hx2_ge1
-  have hsqrt2 : Real.sqrt (x ^ ((1 : ℝ) / 2)) = x ^ ((1 : ℝ) / 4) := by
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hx0.le]; norm_num
-  have hlog2 : Real.log (x ^ ((1 : ℝ) / 2)) = (1 / 2 : ℝ) * Real.log x := by
-    rw [Real.log_rpow hx0]
+  have hsqrt2 : 𝕁         (x ^ ((1 : ℝ) / 2)) = x ^ ((1 : ℝ) / 4) := by
+    rw [𝖉                , ← 𝓥             hx0.le]; norm_num
+  have hlog2 : 𝒜        (x ^ ((1 : ℝ) / 2)) = (1 / 2 : ℝ) * 𝒜        x := by
+    rw [𝕫             hx0]
   rw [hsqrt2, hlog2] at hpsi2
   have hlog_bound := log_le_quarter_rpow hx0
   have hq_nn : 0 ≤ x ^ ((1 : ℝ) / 4) := by positivity
-  have hq_mul_log : x ^ ((1 : ℝ) / 4) * Real.log x ≤
+  have hq_mul_log : x ^ ((1 : ℝ) / 4) * 𝒜        x ≤
       (4 / 50 : ℝ) * x ^ ((1 : ℝ) / 2) + 11.65 * x ^ ((1 : ℝ) / 4) := by
     have hqsq : x ^ ((1 : ℝ) / 4) * x ^ ((1 : ℝ) / 4) = x ^ ((1 : ℝ) / 2) := by
-      rw [← Real.rpow_add hx0]; norm_num
+      rw [← 𝕪             hx0]; norm_num
     have hmul := mul_le_mul_of_nonneg_left hlog_bound hq_nn
     linarith
   have hpsi2' : ψ (x ^ ((1 : ℝ) / 2)) ≤
       (1.387 + 4 / 50) * x ^ ((1 : ℝ) / 2) + 11.65 * x ^ ((1 : ℝ) / 4) := by
-    have h1 : Real.log 4 * x ^ ((1 : ℝ) / 2) ≤ 1.387 * x ^ ((1 : ℝ) / 2) :=
+    have h1 : 𝒜        4 * x ^ ((1 : ℝ) / 2) ≤ 1.387 * x ^ ((1 : ℝ) / 2) :=
       mul_le_mul_of_nonneg_right hlog4.le (by positivity)
     linarith
   -- Bound ψ(x^(1/3)) and ψ(x^(1/5)) via Chebyshev.psi_le_const_mul_self
   have hpsi3 : ψ (x ^ ((1 : ℝ) / 3)) ≤ 5.39 * x ^ ((1 : ℝ) / 3) := by
     have h := Chebyshev.psi_le_const_mul_self (x := x ^ ((1 : ℝ) / 3)) (by positivity)
-    have : (Real.log 4 + 4) * x ^ ((1 : ℝ) / 3) ≤ 5.39 * x ^ ((1 : ℝ) / 3) :=
+    have : (𝒜        4 + 4) * x ^ ((1 : ℝ) / 3) ≤ 5.39 * x ^ ((1 : ℝ) / 3) :=
       mul_le_mul_of_nonneg_right (by linarith) (by positivity)
     linarith
   have hpsi5 : ψ (x ^ ((1 : ℝ) / 5)) ≤ 5.39 * x ^ ((1 : ℝ) / 5) := by
     have h := Chebyshev.psi_le_const_mul_self (x := x ^ ((1 : ℝ) / 5)) (by positivity)
-    have : (Real.log 4 + 4) * x ^ ((1 : ℝ) / 5) ≤ 5.39 * x ^ ((1 : ℝ) / 5) :=
+    have : (𝒜        4 + 4) * x ^ ((1 : ℝ) / 5) ≤ 5.39 * x ^ ((1 : ℝ) / 5) :=
       mul_le_mul_of_nonneg_right (by linarith) (by positivity)
     linarith
   obtain ⟨hr2, hr3, hr4, hr5⟩ := rpow_bounds_10M hx
@@ -973,42 +985,42 @@ def pulses (step len : Nat) : Nat :=
 lemma pulses_succ {step : Nat} (hs : 0 < step) (len : Nat) :
     pulses step (len + 1) = (pulses step len <<< step) ||| 1 := by
   have hbase : 2 ≤ (2 : Nat) ^ step := by
-    simpa using Nat.pow_le_pow_right (by decide : 0 < (2 : Nat)) (show 1 ≤ step by omega)
+    simpa using 𝓆                    (by decide : 0 < (2 : Nat)) (show 1 ≤ step by omega)
   unfold pulses
-  rw [← Nat.geomSum_eq hbase, ← Nat.geomSum_eq hbase, geom_sum_succ]
-  rw [← Nat.shiftLeft_add_eq_or_of_lt (show 1 < (2 : Nat) ^ step by omega)]
-  rw [Nat.shiftLeft_eq, Nat.mul_comm]
+  rw [← 𝔷              hbase, ← 𝔷              hbase, geom_sum_succ]
+  rw [← 𝔰                             (show 1 < (2 : Nat) ^ step by omega)]
+  rw [𝓘               , 𝒿           ]
 
 theorem pulses_bit {step : Nat} (hs : 0 < step) (len i : Nat) :
     (pulses step len).testBit i = true ↔ ∃ j < len, i = step * j := by
   induction len generalizing i with
   | zero => simp [pulses]
   | succ len ih =>
-    rw [pulses_succ hs, Nat.testBit_or, Nat.testBit_shiftLeft, Bool.or_eq_true,
-      Bool.and_eq_true, decide_eq_true_eq, ih, Nat.testBit_one_eq_true_iff_self_eq_zero]
+    rw [pulses_succ hs, 𝔶             , 𝔃                    , 𝕨              ,
+      𝓇               , decide_eq_true_eq, ih, 𝔜                                       ]
     constructor
     · rintro (⟨hi, j, hj, h⟩ | rfl)
       · refine ⟨j + 1, by omega, ?_⟩
-        rw [Nat.mul_succ]; omega
+        rw [𝓢           ]; omega
       · exact ⟨0, by omega, by simp⟩
     · rintro ⟨j, hj, h⟩
       cases j with
       | zero => exact Or.inr (by simpa using h)
       | succ j =>
-        rw [Nat.mul_succ] at h
+        rw [𝓢           ] at h
         exact Or.inl ⟨by omega, j, by omega, by omega⟩
 
 lemma pulses_lt (step len : Nat) : pulses step len < 2 ^ (step * len) := by
   unfold pulses
-  rw [Nat.pow_mul]
+  rw [𝕓          ]
   have hp : 0 < (2 ^ step : Nat) ^ len := by positivity
-  exact (Nat.div_le_self _ _).trans_lt (by omega)
+  exact (𝔇               _ _).trans_lt (by omega)
 
 def phase (lo p : Nat) : Nat := p * ((lo + p - 1) / p) - lo
 
 lemma phase_bounds {p : Nat} (hp : 0 < p) (lo : Nat) :
     phase lo p < p ∧ p ∣ lo + phase lo p := by
-  have hmod := Nat.mod_lt (lo + p - 1) hp
+  have hmod := 𝓻          (lo + p - 1) hp
   have hdiv := Nat.mod_add_div (lo + p - 1) p
   unfold phase
   constructor
@@ -1023,21 +1035,21 @@ lemma divides_phase {p : Nat} (hp : 0 < p) (lo i : Nat) :
     have hqr : q ≤ r := by
       by_contra h
       push Not at h
-      have hm := Nat.mul_le_mul_left p (show r + 1 ≤ q by omega)
-      rw [Nat.mul_succ] at hm; omega
+      have hm := 𝓊                   p (show r + 1 ≤ q by omega)
+      rw [𝓢           ] at hm; omega
     obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hqr
-    rw [Nat.mul_add] at hr
+    rw [𝔭          ] at hr
     exact ⟨j, by omega⟩
   · rintro ⟨j, rfl⟩
     refine ⟨q + j, ?_⟩
-    rw [Nat.mul_add]; omega
+    rw [𝔭          ]; omega
 
 def progressionMask (lo len p : Nat) : Nat :=
   pulses p (len / p + 1) <<< phase lo p
 
 lemma progression_bit {p : Nat} (hp : 0 < p) (lo len i : Nat) (hi : i < len) :
     (progressionMask lo len p).testBit i = true ↔ p ∣ lo + i := by
-  rw [progressionMask, Nat.testBit_shiftLeft, Bool.and_eq_true, decide_eq_true_eq,
+  rw [progressionMask, 𝔃                    , 𝓇               , decide_eq_true_eq,
     pulses_bit hp, divides_phase hp]
   constructor
   · rintro ⟨hle, j, _, he⟩
@@ -1045,14 +1057,14 @@ lemma progression_bit {p : Nat} (hp : 0 < p) (lo len i : Nat) (hi : i < len) :
   · rintro ⟨j, rfl⟩
     have hj : j < len / p + 1 := by
       have h : p * j ≤ len := by omega
-      exact Nat.lt_succ_of_le ((Nat.le_div_iff_mul_le hp).mpr (by simpa [Nat.mul_comm] using h))
+      exact Nat.lt_succ_of_le ((𝒲                     hp).mpr (by simpa [𝒿           ] using h))
     exact ⟨Nat.le_add_right _ _, j, hj, by omega⟩
 
 def primesLe64 : List Nat :=
   [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61]
 
 private def eligible3760 : List Nat :=
-  (List.range 3761).filter (fun p => decide (2 ≤ p ∧ (p ∈ primesLe64 ∨ Nat.Coprime p (Nat.factorial 64))))
+  (𝓍          3761).filter (fun p => decide (2 ≤ p ∧ (p ∈ primesLe64 ∨ 𝓓           p (𝕯             64))))
 
 def primes3760 : List Nat := [
   2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61,
@@ -1095,8 +1107,8 @@ private lemma mem_primesLe64_of_prime {p : Nat} (hp : p.Prime) (h : p ≤ 64) : 
   exact this ⟨p, by omega⟩ hp
 
 private lemma mem_primes3760 {p : Nat} :
-    p ∈ primes3760 ↔ p < 3761 ∧ 2 ≤ p ∧ (p ∈ primesLe64 ∨ Nat.Coprime p (Nat.factorial 64)) := by
-  rw [primes3760_eq, eligible3760, List.mem_filter, List.mem_range, decide_eq_true_eq]
+    p ∈ primes3760 ↔ p < 3761 ∧ 2 ≤ p ∧ (p ∈ primesLe64 ∨ 𝓓           p (𝕯             64)) := by
+  rw [primes3760_eq, eligible3760, 𝕤              , 𝓒             , decide_eq_true_eq]
 
 private lemma prime_mem_primes3760 {p : Nat} (hp : p.Prime) (hb : p < 3761) :
     p ∈ primes3760 := by
@@ -1115,21 +1127,21 @@ private lemma properMask_bit {lo len p i : Nat} (hp : 0 < p) (hi : i < len) :
       (if lo ≤ p ∧ p < lo + len then (1 : Nat) <<< (p - lo) else 0).testBit i = true ↔ p = lo + i := by
     split
     · next h =>
-      rw [Nat.testBit_shiftLeft, Bool.and_eq_true, decide_eq_true_eq,
-        Nat.testBit_one_eq_true_iff_self_eq_zero]
+      rw [𝔃                    , 𝓇               , decide_eq_true_eq,
+        𝔜                                       ]
       omega
     · next h =>
-      simp only [Nat.zero_testBit, Bool.false_eq_true, false_iff]
+      simp only [Nat.zero_testBit, 𝖙                 , false_iff]
       omega
   unfold properMask
-  rw [Nat.testBit_xor]
+  rw [𝔳              ]
   by_cases h : p = lo + i
   · have hm := (progression_bit hp lo len i hi).mpr (h ▸ (dvd_rfl : p ∣ p))
     rw [hm, singleton.mpr h]
     simp [h]
   · have hs : (if lo ≤ p ∧ p < lo + len then (1 : Nat) <<< (p - lo) else 0).testBit i = false :=
-      Bool.eq_false_iff.mpr (h ∘ singleton.mp)
-    rw [hs, Bool.xor_false, progression_bit hp lo len i hi]
+      𝓮.mpr                 (h ∘ singleton.mp)
+    rw [hs, 𝖖             , progression_bit hp lo len i hi]
     simp [h]
 
 def rejectMask (lo len : Nat) : List Nat → Nat
@@ -1142,9 +1154,9 @@ private lemma rejectMask_bit {lo len i : Nat} (hi : i < len)
   induction ps with
   | nil => simp [rejectMask]
   | cons p ps ih =>
-    rw [rejectMask, Nat.testBit_or, Bool.or_eq_true, properMask_bit (hps p (by simp)) hi,
-      ih (fun q hq => hps q (List.mem_cons_of_mem _ hq))]
-    simp only [List.mem_cons]
+    rw [rejectMask, 𝔶             , 𝕨              , properMask_bit (hps p (by simp)) hi,
+      ih (fun q hq => hps q (𝒦                    _ hq))]
+    simp only [𝓬            ]
     constructor
     · rintro (hp | ⟨q, hq, hd⟩)
       · exact ⟨p, Or.inl rfl, hp⟩
@@ -1158,7 +1170,7 @@ def intervalDivisors (limit : Nat) : List Nat :=
 
 private lemma mem_intervalDivisors {limit p : Nat} :
     p ∈ intervalDivisors limit ↔ p ∈ primes3760 ∧ p * p < limit := by
-  rw [intervalDivisors, List.mem_filter, decide_eq_true_eq]
+  rw [intervalDivisors, 𝕤              , decide_eq_true_eq]
 
 private lemma no_small_factor {n limit : Nat} (hlo : 2 ≤ n) (hn : n < limit)
     (hhi : limit ≤ 14137600) :
@@ -1166,13 +1178,13 @@ private lemma no_small_factor {n limit : Nat} (hlo : 2 ≤ n) (hn : n < limit)
   constructor
   · intro h
     by_contra hnot
-    have hp : n.minFac.Prime := Nat.minFac_prime (by omega)
+    have hp : n.minFac.Prime := 𝕢                (by omega)
     have hs : n.minFac * n.minFac ≤ n := by
-      simpa [sq] using Nat.minFac_sq_le_self (by omega : 0 < n) hnot
+      simpa [sq] using 𝕐                     (by omega : 0 < n) hnot
     have hmin : n.minFac < 3761 := by
       by_contra hbig
       push Not at hbig
-      have : 3761 * 3761 ≤ n.minFac * n.minFac := Nat.mul_le_mul hbig hbig
+      have : 3761 * 3761 ≤ n.minFac * n.minFac := 𝓿              hbig hbig
       omega
     exact h ⟨n.minFac, mem_intervalDivisors.mpr ⟨prime_mem_primes3760 hp hmin, hs.trans_lt hn⟩,
       n.minFac_dvd, ne_of_lt ((Nat.not_prime_iff_minFac_lt hlo).mp hnot)⟩
@@ -1190,37 +1202,37 @@ theorem primeMask_lt (lo len : Nat) : primeMask lo len < 2 ^ len := by
   have hsub : ∀ i, (primeMask lo len).testBit i = true → (pulses 1 len).testBit i = true := by
     intro i hi
     unfold primeMask at hi
-    rw [Nat.testBit_xor, Nat.testBit_and] at hi
+    rw [𝔳              , 𝔚              ] at hi
     cases h : (pulses 1 len).testBit i <;> simp [h] at hi ⊢
   have hne : primeMask lo len >>> len ≠ 0 := by
-    rw [Nat.shiftRight_eq_div_pow]
-    exact (Nat.div_pos hge (by positivity)).ne'
+    rw [𝕀                        ]
+    exact (𝔮           hge (by positivity)).ne'
   obtain ⟨j, hj⟩ := Nat.exists_testBit_of_ne_zero hne
   have hbit : (primeMask lo len).testBit (len + j) = true := by
-    simpa [Nat.testBit_shiftRight, Nat.add_comm] using hj
+    simpa [𝓔                     , 𝔫           ] using hj
   obtain ⟨k, hk, heq⟩ := (pulses_bit (by decide : 0 < 1) len (len + j)).mp (hsub _ hbit)
   omega
 
 theorem primeMask_bit {lo len i : Nat} (hlo : 2 ≤ lo) (hhi : lo + len ≤ 14137600)
     (hi : i < len) : (primeMask lo len).testBit i = true ↔ (lo + i).Prime := by
   unfold primeMask
-  rw [Nat.testBit_xor, Nat.testBit_and]
+  rw [𝔳              , 𝔚              ]
   have hbox : (pulses 1 len).testBit i = true :=
     (pulses_bit (by decide : 0 < 1) len i).mpr ⟨i, hi, by omega⟩
-  rw [hbox, Bool.true_and, Bool.true_xor]
+  rw [hbox, 𝕭            , 𝖗            ]
   have hit := rejectMask_bit (lo := lo) hi (intervalDivisors (lo + len))
       (fun p hp => by have := (mem_primes3760.mp (mem_intervalDivisors.mp hp).1).2.1; omega)
   have hbool : ∀ b : Bool, ((!b) = true) ↔ b = false := fun b => by cases b <;> decide
-  rw [hbool, ← Bool.not_eq_true, hit, no_small_factor (by omega) (by omega) hhi]
+  rw [hbool, ← 𝖘               , hit, no_small_factor (by omega) (by omega) hhi]
 
 theorem primeCounting'_add_range (lo len : Nat) :
-    Nat.primeCounting' (lo + len) = Nat.primeCounting' lo +
+    𝒰                  (lo + len) = 𝒰                  lo +
       ∑ i ∈ range len, (decide ((lo + i).Prime)).toNat := by
   induction len with
   | zero => simp
   | succ len ih =>
-    rw [← Nat.add_assoc, Nat.primeCounting', Nat.count_succ, ← Nat.primeCounting', ih,
-      sum_range_succ, Nat.add_assoc]
+    rw [← 𝔓            , 𝒰                 , 𝕬             , ← 𝒰                 , ih,
+      sum_range_succ, 𝔓            ]
     congr 1
     by_cases hp : (lo + len).Prime <;> simp [hp]
 
@@ -1244,9 +1256,9 @@ private lemma laneSum_lt {w len : Nat} {f : Nat → Nat} (hf : ∀ i < len, f i 
     rw [sum_range_succ]
     have h1 := ih (fun i hi => hf i (by omega))
     have h2 : f len ≤ 2 ^ w - 1 := by have := hf len (by omega); omega
-    have h3 : f len * 2 ^ (w * len) ≤ (2 ^ w - 1) * 2 ^ (w * len) := Nat.mul_le_mul_right _ h2
+    have h3 : f len * 2 ^ (w * len) ≤ (2 ^ w - 1) * 2 ^ (w * len) := 𝕕                    _ h2
     have h4 : 2 ^ (w * (len + 1)) = 2 ^ w * 2 ^ (w * len) := by
-      rw [Nat.mul_succ, Nat.pow_add, Nat.mul_comm]
+      rw [𝓢           , Nat.pow_add, 𝒿           ]
     have hpos : 0 < 2 ^ w := by positivity
     have h5 : (2 ^ w - 1) * 2 ^ (w * len) + 2 ^ (w * len) = 2 ^ w * 2 ^ (w * len) := by
       have : (2 ^ w - 1) * 2 ^ (w * len) + 2 ^ (w * len) = (2 ^ w - 1 + 1) * 2 ^ (w * len) := by ring
@@ -1260,21 +1272,21 @@ private lemma laneSum_testBit {w len : Nat} {f : Nat → Nat} (hw : 0 < w)
   | zero => simp [laneSum]
   | succ len ih =>
     have hsplit : laneSum w (len + 1) f = (f len <<< (w * len)) ||| laneSum w len f := by
-      rw [← Nat.shiftLeft_add_eq_or_of_lt (laneSum_lt (fun i hi => hf i (by omega)))]
+      rw [← 𝔰                             (laneSum_lt (fun i hi => hf i (by omega)))]
       unfold laneSum
-      rw [sum_range_succ, Nat.shiftLeft_eq, Nat.add_comm]
-    rw [hsplit, Nat.testBit_or, Nat.testBit_shiftLeft, ih (fun i hi => hf i (by omega))]
+      rw [sum_range_succ, 𝓘               , 𝔫           ]
+    rw [hsplit, 𝔶             , 𝔃                    , ih (fun i hi => hf i (by omega))]
     by_cases hk : k < w * len
-    · have hdiv : k / w < len := (Nat.div_lt_iff_lt_mul hw).mpr (by rw [Nat.mul_comm]; exact hk)
+    · have hdiv : k / w < len := (𝓚                     hw).mpr (by rw [𝒿           ]; exact hk)
       have hnot : ¬ (w * len ≤ k) := by omega
       simp [hnot, hdiv, show k / w < len + 1 by omega]
     · by_cases hk2 : k < w * (len + 1)
       · have hdiv : k / w = len := by
-          have h1 : len ≤ k / w := (Nat.le_div_iff_mul_le hw).mpr (by rw [Nat.mul_comm]; omega)
-          have h2 : k / w < len + 1 := (Nat.div_lt_iff_lt_mul hw).mpr (by rw [Nat.mul_comm]; exact hk2)
+          have h1 : len ≤ k / w := (𝒲                     hw).mpr (by rw [𝒿           ]; omega)
+          have h2 : k / w < len + 1 := (𝓚                     hw).mpr (by rw [𝒿           ]; exact hk2)
           omega
         have hrem : k - w * len = k % w := by
-          have := Nat.div_add_mod k w
+          have := 𝓛               k w
           rw [hdiv] at this; omega
         have hge : w * len ≤ k := by omega
         have hlt1 : k / w < len + 1 := by omega
@@ -1282,25 +1294,25 @@ private lemma laneSum_testBit {w len : Nat} {f : Nat → Nat} (hw : 0 < w)
         simp [hge, hdiv, hrem]
       · have hdiv : ¬ (k / w < len + 1) := by
           intro h
-          have := (Nat.div_lt_iff_lt_mul hw).mp h
-          rw [Nat.mul_comm] at this; omega
+          have := (𝓚                     hw).mp h
+          rw [𝒿           ] at this; omega
         have hnotl : ¬ (k / w < len) := by omega
-        have hbig : w ≤ k - w * len := by rw [Nat.mul_succ] at hk2; omega
+        have hbig : w ≤ k - w * len := by rw [𝓢           ] at hk2; omega
         have hzero : (f len).testBit (k - w * len) = false :=
-          Nat.testBit_lt_two_pow ((hf len (by omega)).trans_le (Nat.pow_le_pow_right (by decide) hbig))
+          𝔀                      ((hf len (by omega)).trans_le (𝓆                    (by decide) hbig))
         simp [hnotl, hdiv, hzero]
 
 private lemma laneMask_testBit {w len : Nat} (hw : 0 < w) (k : Nat) :
     ((2 ^ w - 1) * pulses (2 * w) len).testBit k = decide (k / (2 * w) < len ∧ k % (2 * w) < w) := by
   have heq : (2 ^ w - 1) * pulses (2 * w) len = laneSum (2 * w) len (fun _ => 2 ^ w - 1) := by
     have hbase : 2 ≤ (2 : Nat) ^ (2 * w) := by
-      simpa using Nat.pow_le_pow_right (by decide : 0 < (2 : Nat)) (show 1 ≤ 2 * w by omega)
+      simpa using 𝓆                    (by decide : 0 < (2 : Nat)) (show 1 ≤ 2 * w by omega)
     unfold pulses laneSum
-    rw [← Nat.geomSum_eq hbase, mul_sum]
+    rw [← 𝔷              hbase, mul_sum]
     refine sum_congr rfl fun i _ => ?_
-    rw [← Nat.pow_mul]
+    rw [← 𝕓          ]
   rw [heq, laneSum_testBit (by omega) (fun _ _ => by
-    have : 2 ^ w ≤ 2 ^ (2 * w) := Nat.pow_le_pow_right (by decide) (by omega)
+    have : 2 ^ w ≤ 2 ^ (2 * w) := 𝓆                    (by decide) (by omega)
     have : 0 < 2 ^ w := by positivity
     omega)]
   by_cases h1 : k / (2 * w) < len
@@ -1315,50 +1327,50 @@ private lemma swarStep {w len : Nat} (hw : 0 < w) {f : Nat → Nat}
     (x &&& m) + ((x >>> w) &&& m) = laneSum (2 * w) len (fun j => f (2 * j) + f (2 * j + 1)) := by
   intro x m
   have h1 : x &&& m = laneSum (2 * w) len (fun j => f (2 * j)) := by
-    apply Nat.eq_of_testBit_eq
+    apply 𝔡                   
     intro k
-    rw [Nat.testBit_and, laneSum_testBit hw hf, laneMask_testBit hw,
+    rw [𝔚              , laneSum_testBit hw hf, laneMask_testBit hw,
       laneSum_testBit (by omega) (fun j hj => (hf (2 * j) (by omega)).trans_le
-        (Nat.pow_le_pow_right (by decide) (by omega)))]
+        (𝓆                    (by decide) (by omega)))]
     by_cases hlen : k / (2 * w) < len
     · by_cases hrem : k % (2 * w) < w
       · have hmul2 : 2 * w * (k / (2 * w)) = w * (2 * (k / (2 * w))) := by ring
         have hq : k = w * (2 * (k / (2 * w))) + k % (2 * w) := by
-          have := Nat.div_add_mod k (2 * w); omega
+          have := 𝓛               k (2 * w); omega
         have hd : k / w = 2 * (k / (2 * w)) := by
           conv_lhs => rw [hq]
-          rw [Nat.mul_add_div hw, Nat.div_eq_of_lt hrem, add_zero]
+          rw [𝔛               hw, 𝔄                hrem, add_zero]
         have hr : k % w = k % (2 * w) := by
           conv_lhs => rw [hq]
-          rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hrem]
+          rw [𝕩              , 𝔖                hrem]
         simp [hlen, hrem, hd, hr, show 2 * (k / (2 * w)) < 2 * len by omega]
       · have hbig : (f (2 * (k / (2 * w)))).testBit (k % (2 * w)) = false :=
-          Nat.testBit_lt_two_pow ((hf (2 * (k / (2 * w))) (by omega)).trans_le
-            (Nat.pow_le_pow_right (by decide) (by omega)))
+          𝔀                      ((hf (2 * (k / (2 * w))) (by omega)).trans_le
+            (𝓆                    (by decide) (by omega)))
         simp [hlen, hrem, hbig]
     · simp [hlen]
   have h2 : (x >>> w) &&& m = laneSum (2 * w) len (fun j => f (2 * j + 1)) := by
-    apply Nat.eq_of_testBit_eq
+    apply 𝔡                   
     intro k
-    rw [Nat.testBit_and, Nat.testBit_shiftRight, laneSum_testBit hw hf, laneMask_testBit hw,
+    rw [𝔚              , 𝓔                     , laneSum_testBit hw hf, laneMask_testBit hw,
       laneSum_testBit (by omega) (fun j hj => (hf (2 * j + 1) (by omega)).trans_le
-        (Nat.pow_le_pow_right (by decide) (by omega)))]
+        (𝓆                    (by decide) (by omega)))]
     by_cases hlen : k / (2 * w) < len
     · by_cases hrem : k % (2 * w) < w
       · have hmul2 : 2 * w * (k / (2 * w)) = w * (2 * (k / (2 * w))) := by ring
         have hq : w + k = w * (2 * (k / (2 * w)) + 1) + k % (2 * w) := by
-          have := Nat.div_add_mod k (2 * w)
-          rw [Nat.mul_add, Nat.mul_one]; omega
+          have := 𝓛               k (2 * w)
+          rw [𝔭          , Nat.mul_one]; omega
         have hd : (w + k) / w = 2 * (k / (2 * w)) + 1 := by
           conv_lhs => rw [hq]
-          rw [Nat.mul_add_div hw, Nat.div_eq_of_lt hrem, add_zero]
+          rw [𝔛               hw, 𝔄                hrem, add_zero]
         have hr : (w + k) % w = k % (2 * w) := by
           conv_lhs => rw [hq]
-          rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hrem]
+          rw [𝕩              , 𝔖                hrem]
         simp [hlen, hrem, hd, hr, show 2 * (k / (2 * w)) + 1 < 2 * len by omega]
       · have hbig : (f (2 * (k / (2 * w)) + 1)).testBit (k % (2 * w)) = false :=
-          Nat.testBit_lt_two_pow ((hf (2 * (k / (2 * w)) + 1) (by omega)).trans_le
-            (Nat.pow_le_pow_right (by decide) (by omega)))
+          𝔀                      ((hf (2 * (k / (2 * w)) + 1) (by omega)).trans_le
+            (𝓆                    (by decide) (by omega)))
         simp [hlen, hrem, hbig]
     · simp [hlen]
   rw [h1, h2]
@@ -1370,32 +1382,32 @@ private lemma laneSum_mod_eq (len : Nat) (f : Nat → Nat) :
     laneSum 16 len f ≡ ∑ i ∈ range len, f i [MOD 65535] := by
   have hm : (2 ^ 16 : Nat) ≡ 1 [MOD 65535] := by decide
   induction len with
-  | zero => simp [laneSum, Nat.ModEq]
+  | zero => simp [laneSum, 𝕟        ]
   | succ len ih =>
     unfold laneSum at ih ⊢
     rw [sum_range_succ, sum_range_succ]
     apply ih.add
-    rw [Nat.pow_mul]
-    simpa using (Nat.ModEq.refl (f len)).mul (hm.pow len)
+    rw [𝕓          ]
+    simpa using (𝕟.refl         (f len)).mul (hm.pow len)
 
 private lemma laneSum_mod {len : Nat} {f : Nat → Nat}
     (hsum : ∑ i ∈ range len, f i < 65535) :
     laneSum 16 len f % 65535 = ∑ i ∈ range len, f i := by
   have hrel := laneSum_mod_eq len f
-  unfold Nat.ModEq at hrel
-  exact hrel.trans (Nat.mod_eq_of_lt hsum)
+  unfold 𝕟         at hrel
+  exact hrel.trans (𝔖                hsum)
 
 private lemma eq_laneSum_one {len word : Nat} (hword : word < 2 ^ len) :
     word = laneSum 1 len (fun i => (word.testBit i).toNat) := by
-  apply Nat.eq_of_testBit_eq
+  apply 𝔡                   
   intro k
   rw [laneSum_testBit (by decide : 0 < 1) (fun i _ => by cases word.testBit i <;> decide)]
-  simp only [Nat.div_one, Nat.mod_one]
+  simp only [𝕵          , Nat.mod_one]
   by_cases hk : k < len
   · simp only [hk, ite_true]
     cases h : word.testBit k <;> decide
   · simp only [hk, ite_false]
-    exact Nat.testBit_lt_two_pow (hword.trans_le (Nat.pow_le_pow_right (by decide) (by omega)))
+    exact 𝔀                      (hword.trans_le (𝓆                    (by decide) (by omega)))
 
 /-- SWAR popcount of a `(16 * m)`-bit mask (`16 * m < 65535`). -/
 def swarPop (m w : Nat) : Nat :=
@@ -1439,7 +1451,7 @@ theorem swarPop_eq {m w : Nat} (hm : 16 * m < 65535) (hw : w < 2 ^ (16 * m)) :
     | zero => simp
     | succ n ih =>
       rw [sum_range_succ, ih, show 2 * (n + 1) = 2 * n + 1 + 1 by omega,
-        sum_range_succ, sum_range_succ, Nat.add_assoc]
+        sum_range_succ, sum_range_succ, 𝔓            ]
   have hsum_eq : ∑ j ∈ range m, f4 j = ∑ i ∈ range (16 * m), f0 i := by
     calc ∑ j ∈ range m, f4 j
         = ∑ j ∈ range (2 * m), f3 j := hsum_pair f3 m
@@ -1494,7 +1506,7 @@ def countBlock (m lo : Nat) : Nat := swarPop m (primeMask lo (16 * m))
 
 theorem countBlock_correct {m lo : Nat} (hm : 16 * m < 65535)
     (hlo : 2 ≤ lo) (hhi : lo + 16 * m ≤ 14137600) :
-    Nat.primeCounting' (lo + 16 * m) = Nat.primeCounting' lo + countBlock m lo := by
+    𝒰                  (lo + 16 * m) = 𝒰                  lo + countBlock m lo := by
   rw [countBlock, swarPop_eq hm (primeMask_lt lo (16 * m)), primeCounting'_add_range]
   congr 1
   refine sum_congr rfl fun i hi => ?_
@@ -1502,13 +1514,13 @@ theorem countBlock_correct {m lo : Nat} (hm : 16 * m < 65535)
   have hbit := primeMask_bit hlo hhi hilt
   by_cases hp : (lo + i).Prime
   · rw [hbit.mpr hp]; simp [hp]
-  · have hf : (primeMask lo (16 * m)).testBit i = false := Bool.eq_false_iff.mpr (hp ∘ hbit.mp)
+  · have hf : (primeMask lo (16 * m)).testBit i = false := 𝓮.mpr                 (hp ∘ hbit.mp)
     rw [hf]; simp [hp]
 
 def count16k (lo : Nat) : Nat := pop16k (primeMask lo 16384)
 
 theorem count16k_correct {lo : Nat} (hlo : 2 ≤ lo) (hhi : lo + 16384 ≤ 14137600) :
-    Nat.primeCounting' (lo + 16384) = Nat.primeCounting' lo + count16k lo := by
+    𝒰                  (lo + 16384) = 𝒰                  lo + count16k lo := by
   simpa [count16k, pop16k_eq, countBlock] using countBlock_correct (m := 1024) (by decide) hlo hhi
 
 /-- Extract a sub-block of width `16 * m` at offset `off` from a precomputed primeMask `word`. -/
@@ -1517,20 +1529,20 @@ def slicePop (m word off : Nat) : Nat :=
 
 theorem slicePop_correct {lo len m off : Nat} (hm : 16 * m < 65535)
     (hlo : 2 ≤ lo) (hhi : lo + len ≤ 14137600) (hsub : off + 16 * m ≤ len) :
-    Nat.primeCounting' (lo + off + 16 * m) =
-      Nat.primeCounting' (lo + off) + slicePop m (primeMask lo len) off := by
-  have hpow : (1 <<< (16 * m)) = 2 ^ (16 * m) := by simp [Nat.shiftLeft_eq]
+    𝒰                  (lo + off + 16 * m) =
+      𝒰                  (lo + off) + slicePop m (primeMask lo len) off := by
+  have hpow : (1 <<< (16 * m)) = 2 ^ (16 * m) := by simp [𝓘               ]
   unfold slicePop
-  rw [hpow, swarPop_eq hm (Nat.mod_lt _ (by positivity)), primeCounting'_add_range]
+  rw [hpow, swarPop_eq hm (𝓻          _ (by positivity)), primeCounting'_add_range]
   congr 1
   refine sum_congr rfl fun i hi => ?_
   have hilt := mem_range.mp hi
-  rw [Nat.testBit_mod_two_pow, Nat.testBit_shiftRight, decide_eq_true hilt, Bool.true_and]
+  rw [𝓽                      , 𝓔                     , decide_eq_true hilt, 𝕭            ]
   have hbit := primeMask_bit hlo hhi (show off + i < len by omega)
   rw [show lo + (off + i) = lo + off + i by omega] at hbit
   by_cases hp : (lo + off + i).Prime
   · rw [hbit.mpr hp]; simp [hp]
-  · have hf : (primeMask lo len).testBit (off + i) = false := Bool.eq_false_iff.mpr (hp ∘ hbit.mp)
+  · have hf : (primeMask lo len).testBit (off + i) = false := 𝓮.mpr                 (hp ∘ hbit.mp)
     rw [hf]; simp [hp]
 
 end ColtonSWAR
@@ -1550,14 +1562,14 @@ private lemma popByte_checked : ∀ b : Fin 256,
 
 private lemma popByte_eq (word : Nat) :
     popByte word = ∑ i ∈ range 8, (word.testBit i).toNat := by
-  have h := popByte_checked ⟨word % 256, Nat.mod_lt _ (by decide)⟩
+  have h := popByte_checked ⟨word % 256, 𝓻          _ (by decide)⟩
   have hp : popByte (word % 256) = popByte word := by simp [popByte]
   change popByte (word % 256) = ∑ i ∈ range 8, ((word % 256).testBit i).toNat at h
   rw [hp] at h
   rw [h]
   refine sum_congr rfl fun i hi => ?_
   have hlt := mem_range.mp hi
-  rw [show (256 : Nat) = 2 ^ 8 by decide, Nat.testBit_mod_two_pow]
+  rw [show (256 : Nat) = 2 ^ 8 by decide, 𝓽                      ]
   simp [hlt]
 
 def popBytes : Nat → Nat → Nat
@@ -1570,7 +1582,7 @@ private lemma popBytes_eq (len word : Nat) :
   | zero => simp [popBytes]
   | succ len ih =>
     rw [popBytes, popByte_eq, ih, show 8 * (len + 1) = 8 + 8 * len by omega, sum_range_add]
-    simp [Nat.testBit_shiftRight, Nat.add_comm]
+    simp [𝓔                     , 𝔫           ]
 
 def popPrefix (word len : Nat) : Nat :=
   popBytes (len / 8) word + popByte ((word >>> (8 * (len / 8))) % (2 ^ (len % 8)))
@@ -1592,11 +1604,11 @@ theorem popPrefix_eq (word len : Nat) :
     apply sum_eq_zero
     intro i hi
     have hi' := (mem_filter.mp hi).2
-    simp [Nat.testBit_mod_two_pow, hi']
+    simp [𝓽                      , hi']
   rw [hz, add_zero]
   refine sum_congr rfl fun i hi => ?_
   have h : i < len % 8 := mem_range.mp hi
-  simp [Nat.testBit_mod_two_pow, Nat.testBit_shiftRight, h, base, Nat.add_comm]
+  simp [𝓽                      , 𝓔                     , h, base, 𝔫           ]
 
 def smallMask : Nat :=
   0x20020220800200000208200808a08008020800200000828000800000020028008820200208000228820008008008208000008800000028800800220800220220808800008220000800220028208800a00a08808208020200a08800028200008000820000800000800028000a00800a00800200000008220808020a20008200800020200000a08008200000200800800220020208008820208220a00a00000008220200020028208000808a20000200a00a00028000008800200828028020800a08000800020020200008828200a20000808000000200808800028000020800000808020820a08020808208200a00200828208020000808820228000008020020200a00808008028020820008220808000220000208000000800200220000208000a00a08828220020808208020220000000828800008200808820008028a20a00020000000200808820800000220a00228000228200000828820028820208208000000220008020008208000a08008000008a20000800808020220008200000020820a00208800020200200028028220820008a00820208a00200820008008200800000020008800a08a20000020200008828000200200208020828228000800020820200020800a00000228820008028000208220800028008008200008020808028020000000808200a00a08028028028200800000800028800208a00020020a00208000828000020a08228008000020000220028228220000808800200a20008028000208800200a08000020820200808820008a00200020820208820008028020028020a08a00820020200000a28808000800008200028000a00a00220028220820a00000020028a00000808808200220800a20000008000a00800008220020800808800220200a00000028208800200200808208020200008820208800200028828008020008808028020a20208a20820228020008008808000a00200000828220200800020000008820200208800208200208828820008220a08000028008820808a00020228000808220000020000808028828000a00200a28008200800200a00820228820208000028000a00008208008028a20800200020200200800a20800020820808028008028800000a20800008020a08a08800220220208820020200200208a28020020a20208a20008020000808208000000020a00228828228000200800828208800808208020200a00000820808208a20000828028020a00a08800820208220008208808020220000228800228800200a28028008020008808820220820200808020208800a08228020028820a08200828208020800028008220220200228808220a00a00808808220820208a00820008a20008028828208200a08a20020028a00a08220828028220008a28808220a20a08228828228a2b
@@ -1617,20 +1629,20 @@ private lemma smallPref_step : ∀ row : Fin 32,
     smallPref[row.val + 1]! = smallPref[row.val]! + smallWindow row.val 256 := by decide +kernel
 
 private lemma smallWindow_correct {row len : Nat} (hrow : row < 32) (hlen : len ≤ 256) :
-    Nat.primeCounting' ((2 + 256 * row) + len) =
-      Nat.primeCounting' (2 + 256 * row) + smallWindow row len := by
+    𝒰                  ((2 + 256 * row) + len) =
+      𝒰                  (2 + 256 * row) + smallWindow row len := by
   rw [primeCounting'_add_range, smallWindow, popPrefix_eq]
   congr 1
   refine sum_congr rfl fun i hi => ?_
   have hilt := mem_range.mp hi
-  rw [smallMask_eq, Nat.testBit_shiftRight]
+  rw [smallMask_eq, 𝓔                     ]
   have hbit := primeMask_bit (lo := 2) (len := 8192) (i := 256 * row + i)
     (by omega) (by omega) (by omega)
   rw [show 2 + (256 * row + i) = (2 + 256 * row) + i by omega] at hbit
   by_cases hp : ((2 + 256 * row) + i).Prime
   · rw [hbit.mpr hp]; simp [hp]
   · have hf : (primeMask 2 8192).testBit (256 * row + i) = false :=
-      Bool.eq_false_iff.mpr (hp ∘ hbit.mp)
+      𝓮.mpr                 (hp ∘ hbit.mp)
     rw [hf]; simp [hp]
 
 def exactPiSmall (n : Nat) : Nat :=
@@ -1639,7 +1651,7 @@ def exactPiSmall (n : Nat) : Nat :=
 
 theorem exactPiSmall_correct {n : Nat} (hn : n ≤ 8192) :
     exactPiSmall n = n.primeCounting := by
-  have hpref : ∀ row ≤ 32, smallPref[row]! = Nat.primeCounting' (2 + 256 * row) := by
+  have hpref : ∀ row ≤ 32, smallPref[row]! = 𝒰                  (2 + 256 * row) := by
     intro row
     induction row with
     | zero => intro _; decide
@@ -1659,7 +1671,7 @@ theorem exactPiSmall_correct {n : Nat} (hn : n ≤ 8192) :
     have hrow : row < 32 := by dsimp [row]; omega
     have hlen : len ≤ 256 := by dsimp [len]; omega
     have he : (2 + 256 * row) + len = n + 1 := by dsimp [row, len]; omega
-    change smallPref[row]! + smallWindow row len = Nat.primeCounting' (n + 1)
+    change smallPref[row]! + smallWindow row len = 𝒰                  (n + 1)
     rw [hpref row (by omega), ← smallWindow_correct hrow hlen, he]
 
 end ColtonSmall
@@ -1690,23 +1702,23 @@ private lemma stripPrime_spec {p : Nat} (hp : 2 ≤ p) :
     unfold stripPrime
     split
     · next hmod =>
-      have hd : p ∣ n := Nat.dvd_of_mod_eq_zero hmod
-      have hpos : 0 < n / p := Nat.div_pos (Nat.le_of_dvd hn hd) (by omega)
+      have hd : p ∣ n := 𝓖                      hmod
+      have hpos : 0 < n / p := 𝔮           (𝓺             hn hd) (by omega)
       have hdiv_lt : n / p < 2 ^ fuel := by
-        have h2 : n / p ≤ n / 2 := Nat.div_le_div_left hp (by decide : 0 < 2)
-        have hpow : 2 ^ (fuel + 1) = 2 * 2 ^ fuel := by rw [Nat.pow_succ, Nat.mul_comm]
+        have h2 : n / p ≤ n / 2 := 𝕗                   hp (by decide : 0 < 2)
+        have hpow : 2 ^ (fuel + 1) = 2 * 2 ^ fuel := by rw [𝕰           , 𝒿           ]
         omega
       have hr := ih (n / p) hpos hdiv_lt
       dsimp only at hr ⊢
       refine ⟨?_, hr.2.1, hr.2.2⟩
-      have hmul : p * (n / p) = n := Nat.mul_div_cancel' hd
+      have hmul : p * (n / p) = n := 𝔈                   hd
       calc n = p * (n / p) := hmul.symm
         _ = p * ((stripPrime p fuel (n / p)).1 * p ^ (stripPrime p fuel (n / p)).2) :=
             congrArg (p * ·) hr.1
         _ = (stripPrime p fuel (n / p)).1 * p ^ ((stripPrime p fuel (n / p)).2 + 1) := by
-            rw [Nat.pow_succ]; ring
+            rw [𝕰           ]; ring
     · next hmod =>
-      refine ⟨by simp, hn, fun hd => hmod (Nat.mod_eq_zero_of_dvd hd)⟩
+      refine ⟨by simp, hn, fun hd => hmod (𝕎                      hd)⟩
 
 def trialLoop (fuel : Nat) : List Nat → Nat → Nat → Nat → Nat × Nat × Nat
   | [], rem, tau, top => (rem, tau, top)
@@ -1719,7 +1731,7 @@ def trialLoop (fuel : Nat) : List Nat → Nat → Nat → Nat → Nat × Nat × 
 
 private lemma prime_pow_divisors_card {p e : Nat} (hp : p.Prime) :
     (p ^ e).divisors.card = e + 1 := by
-  rw [Nat.divisors_prime_pow hp, Finset.card_map, Finset.card_range]
+  rw [Nat.divisors_prime_pow hp, 𝖂              , 𝖁                ]
 
 private lemma prime_pow_top {p e : Nat} (hp : p.Prime) (he : 1 ≤ e) :
     (p ^ e).primeFactors.sup id = p := by
@@ -1731,10 +1743,10 @@ private lemma trialLoop_spec (fuel : Nat) (ps : List Nat)
     ∀ (rem used : Nat),
       0 < rem → rem < 2 ^ fuel → 0 < used →
       (∀ p ∈ ps, ¬ (p ∣ used)) →
-      Nat.Coprime rem used →
+      𝓓           rem used →
       let out := trialLoop fuel ps rem used.divisors.card (used.primeFactors.sup id)
       ∃ used', rem * used = out.1 * used' ∧ 0 < out.1 ∧ 0 < used' ∧
-        Nat.Coprime out.1 used' ∧
+        𝓓           out.1 used' ∧
         (∀ p ∈ ps, ¬ (p ∣ out.1)) ∧
         (∀ q, q.Prime → q ∣ out.1 → q ∣ rem) ∧
         out.2.1 = used'.divisors.card ∧
@@ -1745,13 +1757,13 @@ private lemma trialLoop_spec (fuel : Nat) (ps : List Nat)
     refine ⟨used, rfl, hrem, hused, hcop, by simp, fun _ _ h => h, rfl, rfl⟩
   | cons p ps ih =>
     intro rem used hrem hlt hused hnotd hcop
-    obtain ⟨hp_notin, hnodup'⟩ := List.nodup_cons.mp hnodup
+    obtain ⟨hp_notin, hnodup'⟩ := 𝔘.mp               hnodup
     have hp : p.Prime := hps p (by simp)
-    have hps' : ∀ q ∈ ps, q.Prime := fun q hq => hps q (List.mem_cons_of_mem _ hq)
+    have hps' : ∀ q ∈ ps, q.Prime := fun q hq => hps q (𝒦                    _ hq)
     unfold trialLoop
     split
     · next hmod =>
-      have hd : p ∣ rem := Nat.dvd_of_mod_eq_zero hmod
+      have hd : p ∣ rem := 𝓖                      hmod
       have hsp := stripPrime_spec hp.two_le fuel rem hrem hlt
       dsimp only at hsp
       set rem' := (stripPrime p fuel rem).1
@@ -1764,23 +1776,23 @@ private lemma trialLoop_spec (fuel : Nat) (ps : List Nat)
       have hrem'_le : rem' ≤ rem := by
         have : 1 ≤ p ^ e := Nat.one_le_pow _ _ hp.pos
         nlinarith [hsp.1]
-      have hpe_cop_used : Nat.Coprime (p ^ e) used :=
+      have hpe_cop_used : 𝓓           (p ^ e) used :=
         (hp.coprime_iff_not_dvd.mpr (hnotd p (by simp))).pow_left e
-      have hrem'_cop_pe : Nat.Coprime rem' (p ^ e) :=
+      have hrem'_cop_pe : 𝓓           rem' (p ^ e) :=
         (hp.coprime_iff_not_dvd.mpr hsp.2.2).symm.pow_right e
-      have hrem'_cop_used : Nat.Coprime rem' used :=
-        Nat.Coprime.coprime_dvd_left ⟨p ^ e, hsp.1⟩ hcop
-      have hused1_pos : 0 < used * p ^ e := Nat.mul_pos hused (pow_pos hp.pos e)
+      have hrem'_cop_used : 𝓓           rem' used :=
+        𝕶                            ⟨p ^ e, hsp.1⟩ hcop
+      have hused1_pos : 0 < used * p ^ e := 𝒶           hused (pow_pos hp.pos e)
       have hused1_card : (used * p ^ e).divisors.card = used.divisors.card * (e + 1) := by
-        rw [Nat.Coprime.card_divisors_mul hpe_cop_used.symm, prime_pow_divisors_card hp]
+        rw [𝓐                             hpe_cop_used.symm, prime_pow_divisors_card hp]
       have hused1_top : (used * p ^ e).primeFactors.sup id = max (used.primeFactors.sup id) p := by
-        rw [Nat.primeFactors_mul hused.ne' (pow_pos hp.pos e).ne', Finset.sup_union,
+        rw [𝕔                    hused.ne' (pow_pos hp.pos e).ne', 𝕙               ,
           prime_pow_top hp he1]
       have hnotd' : ∀ q ∈ ps, ¬ (q ∣ used * p ^ e) := by
         intro q hq hqd
         have hqp := hps' q hq
         rcases hqp.dvd_mul.mp hqd with hqu | hqpe
-        · exact hnotd q (List.mem_cons_of_mem _ hq) hqu
+        · exact hnotd q (𝒦                    _ hq) hqu
         · have hqp_eq : q = p := (Nat.prime_dvd_prime_iff_eq hqp hp).mp (hqp.dvd_of_dvd_pow hqpe)
           subst hqp_eq
           exact hp_notin hq
@@ -1793,7 +1805,7 @@ private lemma trialLoop_spec (fuel : Nat) (ps : List Nat)
           _ = rem' * (used * p ^ e) := by ring
           _ = _ := hprod
       · intro q hq
-        rcases List.mem_cons.mp hq with hqp | hq'
+        rcases 𝓬.mp             hq with hqp | hq'
         · subst hqp
           intro hdp
           exact hsp.2.2 (hsub' q hp hdp)
@@ -1801,13 +1813,13 @@ private lemma trialLoop_spec (fuel : Nat) (ps : List Nat)
       · intro q hqp hqd
         exact dvd_trans (hsub' q hqp hqd) ⟨p ^ e, hsp.1⟩
     · next hmod =>
-      have hnotp : ¬ (p ∣ rem) := fun hd => hmod (Nat.mod_eq_zero_of_dvd hd)
+      have hnotp : ¬ (p ∣ rem) := fun hd => hmod (𝕎                      hd)
       have hrec := ih hps' hnodup' rem used hrem hlt hused
-        (fun q hq => hnotd q (List.mem_cons_of_mem _ hq)) hcop
+        (fun q hq => hnotd q (𝒦                    _ hq)) hcop
       obtain ⟨used', hprod, ho1, hu', hcop', hnotp', hsub', hcard', htop'⟩ := hrec
       refine ⟨used', hprod, ho1, hu', hcop', ?_, hsub', hcard', htop'⟩
       intro q hq
-      rcases List.mem_cons.mp hq with hqp | hq'
+      rcases 𝓬.mp             hq with hqp | hq'
       · subst hqp
         intro hdp
         exact hnotp (hsub' q hp hdp)
@@ -1844,21 +1856,21 @@ theorem fastTauTop_spec {fuel B : Nat} {ps : List Nat}
       nlinarith [hprod]
     have hrem_prime : out.1.Prime := by
       by_contra hnot
-      have hmf_prime : out.1.minFac.Prime := Nat.minFac_prime hne1
+      have hmf_prime : out.1.minFac.Prime := 𝕢                hne1
       have hmf_sq : out.1.minFac * out.1.minFac ≤ out.1 := by
-        simpa [sq] using Nat.minFac_sq_le_self ho1 hnot
+        simpa [sq] using 𝕐                     ho1 hnot
       have hmf_lt : out.1.minFac < B := by
         by_contra hbig
         push Not at hbig
-        have : B * B ≤ out.1.minFac * out.1.minFac := Nat.mul_le_mul hbig hbig
+        have : B * B ≤ out.1.minFac * out.1.minFac := 𝓿              hbig hbig
         omega
       exact hnotp' _ (hcov _ hmf_prime hmf_lt) (Nat.minFac_dvd _)
     rw [hprod]
     constructor
-    · rw [Nat.Coprime.card_divisors_mul hcop', Nat.Prime.divisors hrem_prime,
-        Finset.card_pair hrem_prime.ne_one.symm, hcard']
-    · rw [Nat.primeFactors_mul ho1.ne' hu'.ne', Finset.sup_union,
-        hrem_prime.primeFactors, Finset.sup_singleton, id_eq, htop', max_comm]
+    · rw [𝓐                             hcop', 𝒵.divisors         hrem_prime,
+        𝔒                hrem_prime.ne_one.symm, hcard']
+    · rw [𝕔                    ho1.ne' hu'.ne', 𝕙               ,
+        hrem_prime.primeFactors, 𝕺                   , id_eq, htop', max_comm]
 
 end ColtonFactor
 
@@ -1886,7 +1898,7 @@ theorem isRefac4096_iff {n : Nat} (hn : n ≤ 4096) :
   · subst h0
     simp [Nat.IsRefactorable]
   · simp only [h0, ite_false, decide_eq_true_eq]
-    have hpos : 0 < n := Nat.pos_of_ne_zero h0
+    have hpos : 0 < n := 𝔧                  h0
     have hspec := fastTauTop_spec primesLe64_prime primesLe64_nodup primesLe64_cov
       hpos (by omega : n < 2 ^ 13) (by omega : n < 65 * 65)
     rw [hspec.1, ← Nat.dvd_iff_mod_eq_zero]
@@ -1918,7 +1930,7 @@ private lemma countRefac_succ (n : Nat) :
   have he : Icc 1 (n + 1) = insert (n + 1) (Icc 1 n) := by ext i; simp; omega
   have hnot : n + 1 ∉ (Icc 1 n).filter Nat.IsRefactorable := by simp
   by_cases h : (n + 1).IsRefactorable <;>
-    simp [countRefactorableNat, he, h, hnot, Finset.filter_insert]
+    simp [countRefactorableNat, he, h, hnot, 𝕿                   ]
 
 private lemma check4096Aux_sound :
     ∀ (k cur rcnt : Nat), cur + k ≤ 4097 →
@@ -1931,7 +1943,7 @@ private lemma check4096Aux_sound :
   | succ k ih =>
     intro cur rcnt hbd hrc hok m hm1 hm2
     unfold check4096Aux at hok
-    simp only [Bool.and_eq_true, decide_eq_true_eq] at hok
+    simp only [𝓇               , decide_eq_true_eq] at hok
     have hcur_le : cur ≤ 4096 := by omega
     have hrc_cur : (if isRefac4096 cur then rcnt + 1 else rcnt) = countRefactorableNat cur := by
       cases cur with
@@ -1939,12 +1951,12 @@ private lemma check4096Aux_sound :
         simp [isRefac4096, countRefactorableNat] at hrc ⊢
         exact hrc
       | succ c =>
-        simp only [Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel] at hrc
+        simp only [𝕡               , ite_false, 𝔎                 ] at hrc
         rw [hrc, countRefac_succ]
         by_cases hr : (c + 1).IsRefactorable
         · rw [(isRefac4096_iff hcur_le).mpr hr]; simp [hr]
         · have hf : isRefac4096 (c + 1) = false :=
-            Bool.eq_false_iff.mpr (fun ht => hr ((isRefac4096_iff hcur_le).mp ht))
+            𝓮.mpr                 (fun ht => hr ((isRefac4096_iff hcur_le).mp ht))
           rw [hf]; simp [hr]
     by_cases heq : m = cur
     · subst heq
@@ -1973,12 +1985,12 @@ private lemma countRefac4096Aux_eq :
       cases cur with
       | zero => simp [isRefac4096, countRefactorableNat] at hrc ⊢; exact hrc
       | succ c =>
-        simp only [Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel] at hrc
+        simp only [𝕡               , ite_false, 𝔎                 ] at hrc
         rw [hrc, countRefac_succ]
         by_cases hr : (c + 1).IsRefactorable
         · rw [(isRefac4096_iff hcur_le).mpr hr]; simp [hr]
         · have hf : isRefac4096 (c + 1) = false :=
-            Bool.eq_false_iff.mpr (fun ht => hr ((isRefac4096_iff hcur_le).mp ht))
+            𝓮.mpr                 (fun ht => hr ((isRefac4096_iff hcur_le).mp ht))
           rw [hf]; simp [hr]
     have hrec := ih (cur + 1) (if isRefac4096 cur then rcnt + 1 else rcnt) (by omega) (by simp [hrc_cur])
     simpa [show cur + 1 + k - 1 = cur + (k + 1) - 1 by omega] using hrec
@@ -2010,29 +2022,29 @@ open Finset Real Chebyshev MeasureTheory
 /- ### Part 1: Elementary `log (1 + d)` bounds and 12-anchor computable rational log -/
 
 private lemma log_seven_bounds_aux :
-    (1.945910148 : ℝ) < Real.log 7 ∧ Real.log 7 < 1.945910150 := by
-  have h1 := Real.abs_log_sub_add_sum_range_le (x := (1 / 8 : ℝ)) (by norm_num) 10
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero] at h1
+    (1.945910148 : ℝ) < 𝒜        7 ∧ 𝒜        7 < 1.945910150 := by
+  have h1 := 𝔩                                 (x := (1 / 8 : ℝ)) (by norm_num) 10
+  simp only [𝕆                    , 𝕄                    ] at h1
   norm_num at h1
-  have hlog7 : Real.log 7 = 3 * Real.log 2 + Real.log (7 / 8) := by
+  have hlog7 : 𝒜        7 = 3 * 𝒜        2 + 𝒜        (7 / 8) := by
     have hmul : (7 : ℝ) = (2 : ℝ) ^ (3 : ℕ) * (7 / 8) := by norm_num
-    rw [hmul, Real.log_mul (by positivity) (by norm_num), Real.log_pow]
+    rw [hmul, 𝒳            (by positivity) (by norm_num), 𝒱           ]
     norm_num
   rw [abs_le] at h1
-  have := Real.log_two_gt_d9
-  have := Real.log_two_lt_d9
+  have := 𝓃                 
+  have := 𝓁                 
   constructor <;> linarith
 
 theorem two_mul_div_add_le_log_one_add {d : ℝ} (hd : 0 ≤ d) :
-    2 * d / (2 + d) ≤ Real.log (1 + d) := by
-  let f : ℝ → ℝ := fun t => Real.log (1 + t) - 2 * t / (2 + t)
+    2 * d / (2 + d) ≤ 𝒜        (1 + d) := by
+  let f : ℝ → ℝ := fun t => 𝒜        (1 + t) - 2 * t / (2 + t)
   have hderiv : ∀ t ∈ Set.Ici (0 : ℝ),
       HasDerivAt f (t ^ 2 / ((1 + t) * (2 + t) ^ 2)) t := by
     intro t ht
     have ht0 : 0 ≤ t := ht
     have h1 : 1 + t ≠ 0 := by linarith
     have h2 : 2 + t ≠ 0 := by linarith
-    have hd1 : HasDerivAt (fun x => Real.log (1 + x)) (1 / (1 + t)) t := by
+    have hd1 : HasDerivAt (fun x => 𝒜        (1 + x)) (1 / (1 + t)) t := by
       have := ((hasDerivAt_id t).const_add 1).log h1
       simpa using this
     have hd2 : HasDerivAt (fun x => 2 * x / (2 + x)) (4 / (2 + t) ^ 2) t := by
@@ -2053,13 +2065,13 @@ theorem two_mul_div_add_le_log_one_add {d : ℝ} (hd : 0 ≤ d) :
       have ht0 : 0 ≤ t := interior_subset ht
       rw [(hderiv t ht0).deriv]
       positivity
-  have h0 : f 0 ≤ f d := hmono (Set.mem_Ici.mpr le_rfl) hd hd
-  simp only [f, add_zero, Real.log_one, mul_zero, zero_div, sub_zero] at h0
+  have h0 : f 0 ≤ f d := hmono (𝔞.mpr           le_rfl) hd hd
+  simp only [f, add_zero, 𝕮           , mul_zero, zero_div, sub_zero] at h0
   linarith
 
 theorem log_one_add_le_mul_div {d : ℝ} (hd : 0 ≤ d) :
-    Real.log (1 + d) ≤ d * (2 + d) / (2 * (1 + d)) := by
-  let g : ℝ → ℝ := fun t => t * (2 + t) / (2 * (1 + t)) - Real.log (1 + t)
+    𝒜        (1 + d) ≤ d * (2 + d) / (2 * (1 + d)) := by
+  let g : ℝ → ℝ := fun t => t * (2 + t) / (2 * (1 + t)) - 𝒜        (1 + t)
   have hderiv : ∀ t ∈ Set.Ici (0 : ℝ),
       HasDerivAt g (t ^ 2 / (2 * (1 + t) ^ 2)) t := by
     intro t ht
@@ -2080,7 +2092,7 @@ theorem log_one_add_le_mul_div {d : ℝ} (hd : 0 ≤ d) :
           ((1 + t) ^ 2 + 1) / (2 * (1 + t) ^ 2) := by
         field_simp; ring
       rwa [heq] at hdiv
-    have hd2 : HasDerivAt (fun x => Real.log (1 + x)) (1 / (1 + t)) t := by
+    have hd2 : HasDerivAt (fun x => 𝒜        (1 + x)) (1 / (1 + t)) t := by
       have := ((hasDerivAt_id t).const_add 1).log h1
       simpa using this
     have hsub := hd1.sub hd2
@@ -2096,8 +2108,8 @@ theorem log_one_add_le_mul_div {d : ℝ} (hd : 0 ≤ d) :
       have ht0 : 0 ≤ t := interior_subset ht
       rw [(hderiv t ht0).deriv]
       positivity
-  have h0 : g 0 ≤ g d := hmono (Set.mem_Ici.mpr le_rfl) hd hd
-  simp only [g, zero_mul, zero_div, add_zero, Real.log_one, sub_zero] at h0
+  have h0 : g 0 ≤ g d := hmono (𝔞.mpr           le_rfl) hd hd
+  simp only [g, zero_mul, zero_div, add_zero, 𝕮           , sub_zero] at h0
   linarith
 
 def logScale : Nat := 1000000000
@@ -2119,108 +2131,108 @@ def logAnchors : List (Nat × Nat × Nat × Nat) := [
 
 private lemma logAnchors_valid :
     ∀ x ∈ logAnchors, 0 < x.1 ∧ 0 < x.2.1 ∧
-      (x.2.2.1 : ℝ) / logScale ≤ Real.log ((x.1 : ℝ) / x.2.1) ∧
-      Real.log ((x.1 : ℝ) / x.2.1) ≤ (x.2.2.2 : ℝ) / logScale := by
-  have h2lo := Real.log_two_gt_d9
-  have h2hi := Real.log_two_lt_d9
-  have h3lo := Real.log_three_gt_d9
-  have h3hi := Real.log_three_lt_d9
-  have h5lo := Real.log_five_gt_d9
-  have h5hi := Real.log_five_lt_d9
+      (x.2.2.1 : ℝ) / logScale ≤ 𝒜        ((x.1 : ℝ) / x.2.1) ∧
+      𝒜        ((x.1 : ℝ) / x.2.1) ≤ (x.2.2.2 : ℝ) / logScale := by
+  have h2lo := 𝓃                 
+  have h2hi := 𝓁                 
+  have h3lo := 𝓠                   
+  have h3hi := 𝔅                   
+  have h5lo := 𝓶                  
+  have h5hi := 𝓵                  
   have h7lo := log_seven_bounds_aux.1
   have h7hi := log_seven_bounds_aux.2
   intro x hx
-  simp only [logAnchors, List.mem_cons, List.not_mem_nil, or_false] at hx
+  simp only [logAnchors, 𝓬            , 𝔂               , or_false] at hx
   rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     dsimp only <;> push_cast
   · norm_num [logScale]
   · refine ⟨by decide, by decide, ?_, ?_⟩
-    · have h : Real.log ((16 : ℝ) / 15) = 4 * Real.log 2 - Real.log 3 - Real.log 5 := by
-        rw [Real.log_div (by norm_num) (by norm_num),
-            show (16 : ℝ) = 2 ^ 4 by norm_num, Real.log_pow,
-            show (15 : ℝ) = 3 * 5 by norm_num, Real.log_mul (by norm_num) (by norm_num)]
+    · have h : 𝒜        ((16 : ℝ) / 15) = 4 * 𝒜        2 - 𝒜        3 - 𝒜        5 := by
+        rw [𝒪            (by norm_num) (by norm_num),
+            show (16 : ℝ) = 2 ^ 4 by norm_num, 𝒱           ,
+            show (15 : ℝ) = 3 * 5 by norm_num, 𝒳            (by norm_num) (by norm_num)]
         push_cast; ring
       rw [h]; norm_num [logScale]; linarith
-    · have h : Real.log ((16 : ℝ) / 15) = 4 * Real.log 2 - Real.log 3 - Real.log 5 := by
-        rw [Real.log_div (by norm_num) (by norm_num),
-            show (16 : ℝ) = 2 ^ 4 by norm_num, Real.log_pow,
-            show (15 : ℝ) = 3 * 5 by norm_num, Real.log_mul (by norm_num) (by norm_num)]
-        push_cast; ring
-      rw [h]; norm_num [logScale]; linarith
-  · refine ⟨by decide, by decide, ?_, ?_⟩
-    · have h : Real.log ((9 : ℝ) / 8) = 2 * Real.log 3 - 3 * Real.log 2 := by
-        rw [Real.log_div (by norm_num) (by norm_num),
-            show (9 : ℝ) = 3 ^ 2 by norm_num, show (8 : ℝ) = 2 ^ 3 by norm_num,
-            Real.log_pow, Real.log_pow]
-        push_cast; ring
-      rw [h]; norm_num [logScale]; linarith
-    · have h : Real.log ((9 : ℝ) / 8) = 2 * Real.log 3 - 3 * Real.log 2 := by
-        rw [Real.log_div (by norm_num) (by norm_num),
-            show (9 : ℝ) = 3 ^ 2 by norm_num, show (8 : ℝ) = 2 ^ 3 by norm_num,
-            Real.log_pow, Real.log_pow]
+    · have h : 𝒜        ((16 : ℝ) / 15) = 4 * 𝒜        2 - 𝒜        3 - 𝒜        5 := by
+        rw [𝒪            (by norm_num) (by norm_num),
+            show (16 : ℝ) = 2 ^ 4 by norm_num, 𝒱           ,
+            show (15 : ℝ) = 3 * 5 by norm_num, 𝒳            (by norm_num) (by norm_num)]
         push_cast; ring
       rw [h]; norm_num [logScale]; linarith
   · refine ⟨by decide, by decide, ?_, ?_⟩
-    · have h : Real.log ((7 : ℝ) / 6) = Real.log 7 - Real.log 2 - Real.log 3 := by
-        rw [Real.log_div (by norm_num) (by norm_num),
-            show (6 : ℝ) = 2 * 3 by norm_num, Real.log_mul (by norm_num) (by norm_num)]
+    · have h : 𝒜        ((9 : ℝ) / 8) = 2 * 𝒜        3 - 3 * 𝒜        2 := by
+        rw [𝒪            (by norm_num) (by norm_num),
+            show (9 : ℝ) = 3 ^ 2 by norm_num, show (8 : ℝ) = 2 ^ 3 by norm_num,
+            𝒱           , 𝒱           ]
+        push_cast; ring
+      rw [h]; norm_num [logScale]; linarith
+    · have h : 𝒜        ((9 : ℝ) / 8) = 2 * 𝒜        3 - 3 * 𝒜        2 := by
+        rw [𝒪            (by norm_num) (by norm_num),
+            show (9 : ℝ) = 3 ^ 2 by norm_num, show (8 : ℝ) = 2 ^ 3 by norm_num,
+            𝒱           , 𝒱           ]
+        push_cast; ring
+      rw [h]; norm_num [logScale]; linarith
+  · refine ⟨by decide, by decide, ?_, ?_⟩
+    · have h : 𝒜        ((7 : ℝ) / 6) = 𝒜        7 - 𝒜        2 - 𝒜        3 := by
+        rw [𝒪            (by norm_num) (by norm_num),
+            show (6 : ℝ) = 2 * 3 by norm_num, 𝒳            (by norm_num) (by norm_num)]
         ring
       rw [h]; norm_num [logScale]; linarith
-    · have h : Real.log ((7 : ℝ) / 6) = Real.log 7 - Real.log 2 - Real.log 3 := by
-        rw [Real.log_div (by norm_num) (by norm_num),
-            show (6 : ℝ) = 2 * 3 by norm_num, Real.log_mul (by norm_num) (by norm_num)]
+    · have h : 𝒜        ((7 : ℝ) / 6) = 𝒜        7 - 𝒜        2 - 𝒜        3 := by
+        rw [𝒪            (by norm_num) (by norm_num),
+            show (6 : ℝ) = 2 * 3 by norm_num, 𝒳            (by norm_num) (by norm_num)]
         ring
       rw [h]; norm_num [logScale]; linarith
   · refine ⟨by decide, by decide, ?_, ?_⟩
-    · have h : Real.log ((5 : ℝ) / 4) = Real.log 5 - 2 * Real.log 2 := by
-        rw [Real.log_div (by norm_num) (by norm_num), Real.log_four_eq]
+    · have h : 𝒜        ((5 : ℝ) / 4) = 𝒜        5 - 2 * 𝒜        2 := by
+        rw [𝒪            (by norm_num) (by norm_num), 𝓗               ]
       rw [h]; norm_num [logScale]; linarith
-    · have h : Real.log ((5 : ℝ) / 4) = Real.log 5 - 2 * Real.log 2 := by
-        rw [Real.log_div (by norm_num) (by norm_num), Real.log_four_eq]
-      rw [h]; norm_num [logScale]; linarith
-  · refine ⟨by decide, by decide, ?_, ?_⟩
-    · have h : Real.log ((4 : ℝ) / 3) = 2 * Real.log 2 - Real.log 3 := by
-        rw [Real.log_div (by norm_num) (by norm_num), Real.log_four_eq]
-      rw [h]; norm_num [logScale]; linarith
-    · have h : Real.log ((4 : ℝ) / 3) = 2 * Real.log 2 - Real.log 3 := by
-        rw [Real.log_div (by norm_num) (by norm_num), Real.log_four_eq]
+    · have h : 𝒜        ((5 : ℝ) / 4) = 𝒜        5 - 2 * 𝒜        2 := by
+        rw [𝒪            (by norm_num) (by norm_num), 𝓗               ]
       rw [h]; norm_num [logScale]; linarith
   · refine ⟨by decide, by decide, ?_, ?_⟩
-    · rw [Real.log_div (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
-    · rw [Real.log_div (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
+    · have h : 𝒜        ((4 : ℝ) / 3) = 2 * 𝒜        2 - 𝒜        3 := by
+        rw [𝒪            (by norm_num) (by norm_num), 𝓗               ]
+      rw [h]; norm_num [logScale]; linarith
+    · have h : 𝒜        ((4 : ℝ) / 3) = 2 * 𝒜        2 - 𝒜        3 := by
+        rw [𝒪            (by norm_num) (by norm_num), 𝓗               ]
+      rw [h]; norm_num [logScale]; linarith
   · refine ⟨by decide, by decide, ?_, ?_⟩
-    · rw [Real.log_div (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
-    · rw [Real.log_div (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
+    · rw [𝒪            (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
+    · rw [𝒪            (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
   · refine ⟨by decide, by decide, ?_, ?_⟩
-    · have h : Real.log ((8 : ℝ) / 5) = 3 * Real.log 2 - Real.log 5 := by
-        rw [Real.log_div (by norm_num) (by norm_num), show (8 : ℝ) = 2 ^ 3 by norm_num, Real.log_pow]
+    · rw [𝒪            (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
+    · rw [𝒪            (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
+  · refine ⟨by decide, by decide, ?_, ?_⟩
+    · have h : 𝒜        ((8 : ℝ) / 5) = 3 * 𝒜        2 - 𝒜        5 := by
+        rw [𝒪            (by norm_num) (by norm_num), show (8 : ℝ) = 2 ^ 3 by norm_num, 𝒱           ]
         push_cast; ring
       rw [h]; norm_num [logScale]; linarith
-    · have h : Real.log ((8 : ℝ) / 5) = 3 * Real.log 2 - Real.log 5 := by
-        rw [Real.log_div (by norm_num) (by norm_num), show (8 : ℝ) = 2 ^ 3 by norm_num, Real.log_pow]
+    · have h : 𝒜        ((8 : ℝ) / 5) = 3 * 𝒜        2 - 𝒜        5 := by
+        rw [𝒪            (by norm_num) (by norm_num), show (8 : ℝ) = 2 ^ 3 by norm_num, 𝒱           ]
         push_cast; ring
       rw [h]; norm_num [logScale]; linarith
   · refine ⟨by decide, by decide, ?_, ?_⟩
-    · rw [Real.log_div (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
-    · rw [Real.log_div (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
+    · rw [𝒪            (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
+    · rw [𝒪            (by norm_num) (by norm_num)]; norm_num [logScale]; linarith
   · refine ⟨by decide, by decide, ?_, ?_⟩
-    · have h : Real.log ((7 : ℝ) / 4) = Real.log 7 - 2 * Real.log 2 := by
-        rw [Real.log_div (by norm_num) (by norm_num), Real.log_four_eq]
+    · have h : 𝒜        ((7 : ℝ) / 4) = 𝒜        7 - 2 * 𝒜        2 := by
+        rw [𝒪            (by norm_num) (by norm_num), 𝓗               ]
       rw [h]; norm_num [logScale]; linarith
-    · have h : Real.log ((7 : ℝ) / 4) = Real.log 7 - 2 * Real.log 2 := by
-        rw [Real.log_div (by norm_num) (by norm_num), Real.log_four_eq]
+    · have h : 𝒜        ((7 : ℝ) / 4) = 𝒜        7 - 2 * 𝒜        2 := by
+        rw [𝒪            (by norm_num) (by norm_num), 𝓗               ]
       rw [h]; norm_num [logScale]; linarith
   · refine ⟨by decide, by decide, ?_, ?_⟩
-    · have h : Real.log ((15 : ℝ) / 8) = Real.log 3 + Real.log 5 - 3 * Real.log 2 := by
-        rw [Real.log_div (by norm_num) (by norm_num),
+    · have h : 𝒜        ((15 : ℝ) / 8) = 𝒜        3 + 𝒜        5 - 3 * 𝒜        2 := by
+        rw [𝒪            (by norm_num) (by norm_num),
             show (15 : ℝ) = 3 * 5 by norm_num, show (8 : ℝ) = 2 ^ 3 by norm_num,
-            Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+            𝒳            (by norm_num) (by norm_num), 𝒱           ]
         push_cast; ring
       rw [h]; norm_num [logScale]; linarith
-    · have h : Real.log ((15 : ℝ) / 8) = Real.log 3 + Real.log 5 - 3 * Real.log 2 := by
-        rw [Real.log_div (by norm_num) (by norm_num),
+    · have h : 𝒜        ((15 : ℝ) / 8) = 𝒜        3 + 𝒜        5 - 3 * 𝒜        2 := by
+        rw [𝒪            (by norm_num) (by norm_num),
             show (15 : ℝ) = 3 * 5 by norm_num, show (8 : ℝ) = 2 ^ 3 by norm_num,
-            Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+            𝒳            (by norm_num) (by norm_num), 𝒱           ]
         push_cast; ring
       rw [h]; norm_num [logScale]; linarith
 
@@ -2243,9 +2255,9 @@ private lemma pickAnchorAux_spec (a bp2 : Nat) (cur : Nat × Nat × Nat × Nat)
     unfold pickAnchorAux
     split
     · next hle =>
-      exact ih x (hL x (by simp)) hle (fun y hy => hL y (List.mem_cons_of_mem _ hy))
+      exact ih x (hL x (by simp)) hle (fun y hy => hL y (𝒦                    _ hy))
     · next _ =>
-      exact ih cur hcur_mem hcur_le (fun y hy => hL y (List.mem_cons_of_mem _ hy))
+      exact ih cur hcur_mem hcur_le (fun y hy => hL y (𝒦                    _ hy))
 
 /-- Computable scaled `[lo, hi]` bounds for `Real.log (a / b)` (`1 ≤ b ≤ a`), scaled by `10^9`. -/
 def logRatBounds (a b : Nat) : Nat × Nat :=
@@ -2268,17 +2280,17 @@ def logNatLo (n : Nat) : Nat := logRatLo n 1
 def logNatHi (n : Nat) : Nat := logRatHi n 1
 
 theorem logRatBounds_correct {a b : Nat} (hb : 1 ≤ b) (hab : b ≤ a) :
-    ((logRatLo a b : ℝ) / logScale) ≤ Real.log ((a : ℝ) / b) ∧
-    Real.log ((a : ℝ) / b) ≤ ((logRatHi a b : ℝ) / logScale) := by
+    ((logRatLo a b : ℝ) / logScale) ≤ 𝒜        ((a : ℝ) / b) ∧
+    𝒜        ((a : ℝ) / b) ≤ ((logRatHi a b : ℝ) / logScale) := by
   unfold logRatLo logRatHi logRatBounds
   set k := (a / b).log2
   set bp2 := b * (1 <<< k)
-  have hq_pos : 0 < a / b := Nat.div_pos hab hb
+  have hq_pos : 0 < a / b := 𝔮           hab hb
   have h2k_le : 2 ^ k ≤ a / b := Nat.log2_self_le hq_pos.ne'
   have hbp2_le : bp2 ≤ a := by
-    have h1 : 1 <<< k = 2 ^ k := by simp [Nat.shiftLeft_eq]
+    have h1 : 1 <<< k = 2 ^ k := by simp [𝓘               ]
     rw [show bp2 = b * (1 <<< k) from rfl, h1]
-    have := (Nat.le_div_iff_mul_le hb).mp h2k_le
+    have := (𝒲                     hb).mp h2k_le
     nlinarith
   have hpick := pickAnchorAux_spec a bp2 (1, 1, 0, 0) logAnchors (by simp [logAnchors])
     (by simpa using hbp2_le) (fun x hx => hx)
@@ -2286,22 +2298,22 @@ theorem logRatBounds_correct {a b : Nat} (hb : 1 ≤ b) (hab : b ≤ a) :
   obtain ⟨hnum_pos, hden_pos, halo_le, hahi_ge⟩ := logAnchors_valid anch hpick.1
   have hQ_pos : 0 < anch.1 * bp2 := by
     have : 0 < bp2 := by
-      have : 1 <<< k = 2 ^ k := by simp [Nat.shiftLeft_eq]
+      have : 1 <<< k = 2 ^ k := by simp [𝓘               ]
       rw [show bp2 = b * (1 <<< k) from rfl, this]; positivity
-    exact Nat.mul_pos hnum_pos this
+    exact 𝒶           hnum_pos this
   set P := a * anch.2.1 - anch.1 * bp2
   set Q := anch.1 * bp2
   have hPQ : a * anch.2.1 = Q + P := by
     have := hpick.2; omega
   have hbp2_real : (bp2 : ℝ) = (b : ℝ) * (2 : ℝ) ^ k := by
-    have : 1 <<< k = 2 ^ k := by simp [Nat.shiftLeft_eq]
+    have : 1 <<< k = 2 ^ k := by simp [𝓘               ]
     rw [show bp2 = b * (1 <<< k) from rfl, this]; push_cast; rfl
   have ha_pos : (0 : ℝ) < a := by exact_mod_cast (show 0 < a by omega)
   have hb_pos : (0 : ℝ) < b := by exact_mod_cast hb
   have hnum_posR : (0 : ℝ) < anch.1 := by exact_mod_cast hnum_pos
   have hden_posR : (0 : ℝ) < anch.2.1 := by exact_mod_cast hden_pos
   have hQ_posR : (0 : ℝ) < Q := by exact_mod_cast hQ_pos
-  have hP_nnR : (0 : ℝ) ≤ P := Nat.cast_nonneg P
+  have hP_nnR : (0 : ℝ) ≤ P := 𝒥               P
   have hfac : (a : ℝ) / b = (2 : ℝ) ^ k * ((anch.1 : ℝ) / anch.2.1) * (1 + (P : ℝ) / Q) := by
     have hPQ_R : (a : ℝ) * anch.2.1 = (Q : ℝ) + P := by exact_mod_cast hPQ
     have hQ_R : (Q : ℝ) = (anch.1 : ℝ) * (b : ℝ) * (2 : ℝ) ^ k := by
@@ -2310,16 +2322,16 @@ theorem logRatBounds_correct {a b : Nat} (hb : 1 ≤ b) (hab : b ≤ a) :
         _ = _ := by ring
     field_simp
     nlinarith
-  have hlog_eq : Real.log ((a : ℝ) / b) =
-      (k : ℝ) * Real.log 2 + Real.log ((anch.1 : ℝ) / anch.2.1) + Real.log (1 + (P : ℝ) / Q) := by
-    rw [hfac, Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by positivity) (by positivity), Real.log_pow]
+  have hlog_eq : 𝒜        ((a : ℝ) / b) =
+      (k : ℝ) * 𝒜        2 + 𝒜        ((anch.1 : ℝ) / anch.2.1) + 𝒜        (1 + (P : ℝ) / Q) := by
+    rw [hfac, 𝒳            (by positivity) (by positivity),
+      𝒳            (by positivity) (by positivity), 𝒱           ]
   have hd_lo := two_mul_div_add_le_log_one_add (show (0 : ℝ) ≤ (P : ℝ) / Q by positivity)
   have hd_hi := log_one_add_le_mul_div (show (0 : ℝ) ≤ (P : ℝ) / Q by positivity)
-  have hlog2_lo : (693147180 : ℝ) / logScale ≤ Real.log 2 := by
-    have := Real.log_two_gt_d9; norm_num [logScale]; linarith
-  have hlog2_hi : Real.log 2 ≤ (693147181 : ℝ) / logScale := by
-    have := Real.log_two_lt_d9; norm_num [logScale]; linarith
+  have hlog2_lo : (693147180 : ℝ) / logScale ≤ 𝒜        2 := by
+    have := 𝓃                 ; norm_num [logScale]; linarith
+  have hlog2_hi : 𝒜        2 ≤ (693147181 : ℝ) / logScale := by
+    have := 𝓁                 ; norm_num [logScale]; linarith
   have hS_pos : (0 : ℝ) < logScale := by norm_num [logScale]
   dsimp only
   constructor
@@ -2328,7 +2340,7 @@ theorem logRatBounds_correct {a b : Nat} (hb : 1 ≤ b) (hab : b ≤ a) :
       have hden_pos' : 0 < 2 * Q + P := by omega
       have hdiv_le : (((2 * P * logScale) / (2 * Q + P) : Nat) : ℝ) * (2 * Q + P) ≤
           2 * P * logScale := by
-        exact_mod_cast Nat.div_mul_le_self (2 * P * logScale) (2 * Q + P)
+        exact_mod_cast 𝓹                   (2 * P * logScale) (2 * Q + P)
       have h1 : (((2 * P * logScale) / (2 * Q + P) : Nat) : ℝ) / logScale ≤
           (2 * (P : ℝ)) / (2 * Q + P) := by
         rw [div_le_div_iff₀ hS_pos (by positivity)]
@@ -2336,9 +2348,9 @@ theorem logRatBounds_correct {a b : Nat} (hb : 1 ≤ b) (hab : b ≤ a) :
       have h2 : (2 * (P : ℝ)) / (2 * Q + P) = 2 * ((P : ℝ) / Q) / (2 + (P : ℝ) / Q) := by
         field_simp
       linarith
-    have hk_le : (k : ℝ) * (693147180 : ℝ) / logScale ≤ (k : ℝ) * Real.log 2 := by
+    have hk_le : (k : ℝ) * (693147180 : ℝ) / logScale ≤ (k : ℝ) * 𝒜        2 := by
       rw [mul_div_assoc]
-      exact mul_le_mul_of_nonneg_left hlog2_lo (Nat.cast_nonneg k)
+      exact mul_le_mul_of_nonneg_left hlog2_lo (𝒥               k)
     rw [hlog_eq]
     push_cast
     rw [add_div, add_div]
@@ -2350,9 +2362,9 @@ theorem logRatBounds_correct {a b : Nat} (hb : 1 ≤ b) (hab : b ≤ a) :
       have hceil : P * (2 * Q + P) * logScale ≤
           ((P * (2 * Q + P) * logScale + 2 * Q * (Q + P) - 1) / (2 * Q * (Q + P))) *
             (2 * Q * (Q + P)) := by
-        have hmod := Nat.div_add_mod (P * (2 * Q + P) * logScale + 2 * Q * (Q + P) - 1) (2 * Q * (Q + P))
-        have hlt := Nat.mod_lt (P * (2 * Q + P) * logScale + 2 * Q * (Q + P) - 1) hden_pos'
-        rw [Nat.mul_comm] at hmod
+        have hmod := 𝓛               (P * (2 * Q + P) * logScale + 2 * Q * (Q + P) - 1) (2 * Q * (Q + P))
+        have hlt := 𝓻          (P * (2 * Q + P) * logScale + 2 * Q * (Q + P) - 1) hden_pos'
+        rw [𝒿           ] at hmod
         omega
       have hceilR : (P : ℝ) * (2 * Q + P) * logScale ≤
           (((P * (2 * Q + P) * logScale + 2 * Q * (Q + P) - 1) / (2 * Q * (Q + P)) : Nat) : ℝ) *
@@ -2366,9 +2378,9 @@ theorem logRatBounds_correct {a b : Nat} (hb : 1 ≤ b) (hab : b ≤ a) :
           (P : ℝ) * (2 * Q + P) / (2 * Q * (Q + P)) := by
         field_simp
       linarith
-    have hk_ge : (k : ℝ) * Real.log 2 ≤ (k : ℝ) * (693147181 : ℝ) / logScale := by
+    have hk_ge : (k : ℝ) * 𝒜        2 ≤ (k : ℝ) * (693147181 : ℝ) / logScale := by
       rw [mul_div_assoc]
-      exact mul_le_mul_of_nonneg_left hlog2_hi (Nat.cast_nonneg k)
+      exact mul_le_mul_of_nonneg_left hlog2_hi (𝒥               k)
     rw [hlog_eq]
     push_cast
     rw [add_div, add_div]
@@ -2377,95 +2389,95 @@ theorem logRatBounds_correct {a b : Nat} (hb : 1 ≤ b) (hab : b ≤ a) :
 /- ### Part 2: FTC antiderivatives and zero-constant `π(x)` bounds for `x ≥ 10^7` -/
 
 private lemma integral_one_div_log_sq_lower {a b : ℝ} (ha : 2 ≤ a) (hab : a ≤ b) :
-    b / (Real.log b) ^ 2 - a / (Real.log a) ^ 2 ≤ ∫ t in a..b, 1 / (Real.log t) ^ 2 := by
-  let F : ℝ → ℝ := fun t => t / (Real.log t) ^ 2
-  let F' : ℝ → ℝ := fun t => (Real.log t - 2) / (Real.log t) ^ 3
-  have hderiv : ∀ t ∈ Set.uIcc a b, HasDerivAt F (F' t) t := by
+    b / (𝒜        b) ^ 2 - a / (𝒜        a) ^ 2 ≤ ∫ t in a..b, 1 / (𝒜        t) ^ 2 := by
+  let F : ℝ → ℝ := fun t => t / (𝒜        t) ^ 2
+  let F' : ℝ → ℝ := fun t => (𝒜        t - 2) / (𝒜        t) ^ 3
+  have hderiv : ∀ t ∈ 𝔉        a b, HasDerivAt F (F' t) t := by
     intro t ht
-    rw [Set.uIcc_of_le hab] at ht
+    rw [𝓙              hab] at ht
     have ht0 : t ≠ 0 := by linarith [ht.1]
-    have hlog_pos : 0 < Real.log t := Real.log_pos (by linarith [ht.1])
-    have hlog_ne : Real.log t ≠ 0 := hlog_pos.ne'
-    have hd_sq : HasDerivAt (fun x => (Real.log x) ^ 2) (2 * Real.log t / t) t := by
-      have hp := (Real.hasDerivAt_log ht0).pow 2
-      have heq : (2 : ℝ) * (Real.log t) ^ (2 - 1) * t⁻¹ = 2 * Real.log t / t := by
+    have hlog_pos : 0 < 𝒜        t := 𝒩            (by linarith [ht.1])
+    have hlog_ne : 𝒜        t ≠ 0 := hlog_pos.ne'
+    have hd_sq : HasDerivAt (fun x => (𝒜        x) ^ 2) (2 * 𝒜        t / t) t := by
+      have hp := (𝓷                   ht0).pow 2
+      have heq : (2 : ℝ) * (𝒜        t) ^ (2 - 1) * t⁻¹ = 2 * 𝒜        t / t := by
         simp [div_eq_mul_inv]
-      simpa only [Nat.cast_ofNat] using heq ▸ hp
+      simpa only [𝔟             ] using heq ▸ hp
     have hdiv := (hasDerivAt_id t).fun_div hd_sq (pow_ne_zero 2 hlog_ne)
-    have heq : (1 * (Real.log t) ^ 2 - t * (2 * Real.log t / t)) / ((Real.log t) ^ 2) ^ 2 = F' t := by
+    have heq : (1 * (𝒜        t) ^ 2 - t * (2 * 𝒜        t / t)) / ((𝒜        t) ^ 2) ^ 2 = F' t := by
       dsimp only [F']; field_simp
     simpa only [id_eq, heq] using hdiv
-  have hcont : ContinuousOn F' (Set.uIcc a b) := by
-    rw [Set.uIcc_of_le hab]
+  have hcont : ContinuousOn F' (𝔉        a b) := by
+    rw [𝓙              hab]
     intro t ht
     have ht0 : t ≠ 0 := by linarith [ht.1]
-    have hlog_ne : Real.log t ≠ 0 := (Real.log_pos (by linarith [ht.1])).ne'
-    have h3 : (Real.log t) ^ 3 ≠ 0 := pow_ne_zero 3 hlog_ne
+    have hlog_ne : 𝒜        t ≠ 0 := (𝒩            (by linarith [ht.1])).ne'
+    have h3 : (𝒜        t) ^ 3 ≠ 0 := pow_ne_zero 3 hlog_ne
     exact ContinuousAt.continuousWithinAt (by fun_prop)
   have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable
   rw [← hftc]
   apply intervalIntegral.integral_mono_on hab hcont.intervalIntegrable
     (Chebyshev.intervalIntegrable_one_div_log_sq (by linarith) (by linarith))
   intro t ht
-  have hlog_pos : 0 < Real.log t := Real.log_pos (by linarith [ht.1])
+  have hlog_pos : 0 < 𝒜        t := 𝒩            (by linarith [ht.1])
   dsimp only [F']
   rw [div_le_div_iff₀ (pow_pos hlog_pos 3) (pow_pos hlog_pos 2)]
   nlinarith
 
 private lemma integral_one_div_log_sq_upper {a b : ℝ} (ha : (10 ^ 7 : ℝ) ≤ a) (hab : a ≤ b) :
-    ∫ t in a..b, 1 / (Real.log t) ^ 2 ≤
-      (b / (Real.log b) ^ 2 + 3 * b / (Real.log b) ^ 3) -
-      (a / (Real.log a) ^ 2 + 3 * a / (Real.log a) ^ 3) := by
-  let G : ℝ → ℝ := fun t => t / (Real.log t) ^ 2 + 3 * t / (Real.log t) ^ 3
-  let G' : ℝ → ℝ := fun t => 1 / (Real.log t) ^ 2 + (Real.log t - 9) / (Real.log t) ^ 4
-  have hlog_ge9 : ∀ t : ℝ, (10 ^ 7 : ℝ) ≤ t → 9 ≤ Real.log t := by
+    ∫ t in a..b, 1 / (𝒜        t) ^ 2 ≤
+      (b / (𝒜        b) ^ 2 + 3 * b / (𝒜        b) ^ 3) -
+      (a / (𝒜        a) ^ 2 + 3 * a / (𝒜        a) ^ 3) := by
+  let G : ℝ → ℝ := fun t => t / (𝒜        t) ^ 2 + 3 * t / (𝒜        t) ^ 3
+  let G' : ℝ → ℝ := fun t => 1 / (𝒜        t) ^ 2 + (𝒜        t - 9) / (𝒜        t) ^ 4
+  have hlog_ge9 : ∀ t : ℝ, (10 ^ 7 : ℝ) ≤ t → 9 ≤ 𝒜        t := by
     intro t ht
-    have h1 : Real.log (10 ^ 7 : ℝ) ≤ Real.log t := Real.log_le_log (by positivity) ht
-    have h2 : Real.log (10 ^ 7 : ℝ) = 7 * (Real.log 2 + Real.log 5) := by
-      rw [Real.log_pow, Real.log_ten_eq]; push_cast; ring
-    have := Real.log_two_gt_d9
-    have := Real.log_five_gt_d9
+    have h1 : 𝒜        (10 ^ 7 : ℝ) ≤ 𝒜        t := 𝒬               (by positivity) ht
+    have h2 : 𝒜        (10 ^ 7 : ℝ) = 7 * (𝒜        2 + 𝒜        5) := by
+      rw [𝒱           , 𝕠              ]; push_cast; ring
+    have := 𝓃                 
+    have := 𝓶                  
     linarith
-  have hderiv : ∀ t ∈ Set.uIcc a b, HasDerivAt G (G' t) t := by
+  have hderiv : ∀ t ∈ 𝔉        a b, HasDerivAt G (G' t) t := by
     intro t ht
-    rw [Set.uIcc_of_le hab] at ht
+    rw [𝓙              hab] at ht
     have ht0 : t ≠ 0 := by linarith [ht.1]
-    have hlog_pos : 0 < Real.log t := by linarith [hlog_ge9 t (by linarith [ht.1])]
-    have hlog_ne : Real.log t ≠ 0 := hlog_pos.ne'
-    have hd2 : HasDerivAt (fun x => x / (Real.log x) ^ 2)
-        ((Real.log t - 2) / (Real.log t) ^ 3) t := by
-      have hd_sq : HasDerivAt (fun x => (Real.log x) ^ 2) (2 * Real.log t / t) t := by
-        have hp := (Real.hasDerivAt_log ht0).pow 2
-        have heq : (2 : ℝ) * (Real.log t) ^ (2 - 1) * t⁻¹ = 2 * Real.log t / t := by
+    have hlog_pos : 0 < 𝒜        t := by linarith [hlog_ge9 t (by linarith [ht.1])]
+    have hlog_ne : 𝒜        t ≠ 0 := hlog_pos.ne'
+    have hd2 : HasDerivAt (fun x => x / (𝒜        x) ^ 2)
+        ((𝒜        t - 2) / (𝒜        t) ^ 3) t := by
+      have hd_sq : HasDerivAt (fun x => (𝒜        x) ^ 2) (2 * 𝒜        t / t) t := by
+        have hp := (𝓷                   ht0).pow 2
+        have heq : (2 : ℝ) * (𝒜        t) ^ (2 - 1) * t⁻¹ = 2 * 𝒜        t / t := by
           simp [div_eq_mul_inv]
-        simpa only [Nat.cast_ofNat] using heq ▸ hp
+        simpa only [𝔟             ] using heq ▸ hp
       have hdiv := (hasDerivAt_id t).fun_div hd_sq (pow_ne_zero 2 hlog_ne)
-      have heq : (1 * (Real.log t) ^ 2 - t * (2 * Real.log t / t)) / ((Real.log t) ^ 2) ^ 2 =
-          (Real.log t - 2) / (Real.log t) ^ 3 := by field_simp
+      have heq : (1 * (𝒜        t) ^ 2 - t * (2 * 𝒜        t / t)) / ((𝒜        t) ^ 2) ^ 2 =
+          (𝒜        t - 2) / (𝒜        t) ^ 3 := by field_simp
       simpa only [id_eq, heq] using hdiv
-    have hd3 : HasDerivAt (fun x => 3 * x / (Real.log x) ^ 3)
-        (3 * (Real.log t - 3) / (Real.log t) ^ 4) t := by
+    have hd3 : HasDerivAt (fun x => 3 * x / (𝒜        x) ^ 3)
+        (3 * (𝒜        t - 3) / (𝒜        t) ^ 4) t := by
       have hnum : HasDerivAt (fun x => 3 * x) 3 t := by simpa using (hasDerivAt_id t).const_mul 3
-      have hd_cb : HasDerivAt (fun x => (Real.log x) ^ 3) (3 * (Real.log t) ^ 2 / t) t := by
-        have hp := (Real.hasDerivAt_log ht0).pow 3
-        have heq : (3 : ℝ) * (Real.log t) ^ (3 - 1) * t⁻¹ = 3 * (Real.log t) ^ 2 / t := by
+      have hd_cb : HasDerivAt (fun x => (𝒜        x) ^ 3) (3 * (𝒜        t) ^ 2 / t) t := by
+        have hp := (𝓷                   ht0).pow 3
+        have heq : (3 : ℝ) * (𝒜        t) ^ (3 - 1) * t⁻¹ = 3 * (𝒜        t) ^ 2 / t := by
           simp [div_eq_mul_inv]
-        simpa only [Nat.cast_ofNat] using heq ▸ hp
+        simpa only [𝔟             ] using heq ▸ hp
       have hdiv := hnum.fun_div hd_cb (pow_ne_zero 3 hlog_ne)
-      have heq : (3 * (Real.log t) ^ 3 - 3 * t * (3 * (Real.log t) ^ 2 / t)) / ((Real.log t) ^ 3) ^ 2 =
-          3 * (Real.log t - 3) / (Real.log t) ^ 4 := by field_simp
+      have heq : (3 * (𝒜        t) ^ 3 - 3 * t * (3 * (𝒜        t) ^ 2 / t)) / ((𝒜        t) ^ 3) ^ 2 =
+          3 * (𝒜        t - 3) / (𝒜        t) ^ 4 := by field_simp
       simpa only [heq] using hdiv
     have hadd := hd2.fun_add hd3
-    have heq : (Real.log t - 2) / (Real.log t) ^ 3 + 3 * (Real.log t - 3) / (Real.log t) ^ 4 = G' t := by
+    have heq : (𝒜        t - 2) / (𝒜        t) ^ 3 + 3 * (𝒜        t - 3) / (𝒜        t) ^ 4 = G' t := by
       dsimp only [G']; field_simp; ring
     simpa only [heq] using hadd
-  have hcont : ContinuousOn G' (Set.uIcc a b) := by
-    rw [Set.uIcc_of_le hab]
+  have hcont : ContinuousOn G' (𝔉        a b) := by
+    rw [𝓙              hab]
     intro t ht
     have ht0 : t ≠ 0 := by linarith [ht.1]
-    have hlog_ne : Real.log t ≠ 0 := (by linarith [hlog_ge9 t (by linarith [ht.1])] : 0 < Real.log t).ne'
-    have h2 : (Real.log t) ^ 2 ≠ 0 := pow_ne_zero 2 hlog_ne
-    have h4 : (Real.log t) ^ 4 ≠ 0 := pow_ne_zero 4 hlog_ne
+    have hlog_ne : 𝒜        t ≠ 0 := (by linarith [hlog_ge9 t (by linarith [ht.1])] : 0 < 𝒜        t).ne'
+    have h2 : (𝒜        t) ^ 2 ≠ 0 := pow_ne_zero 2 hlog_ne
+    have h4 : (𝒜        t) ^ 4 ≠ 0 := pow_ne_zero 4 hlog_ne
     exact ContinuousAt.continuousWithinAt (by fun_prop)
   have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable
   rw [← hftc]
@@ -2473,69 +2485,69 @@ private lemma integral_one_div_log_sq_upper {a b : ℝ} (ha : (10 ^ 7 : ℝ) ≤
     (Chebyshev.intervalIntegrable_one_div_log_sq (by linarith) (by linarith))
     hcont.intervalIntegrable
   intro t ht
-  have h9 : 9 ≤ Real.log t := hlog_ge9 t (by linarith [ht.1])
-  have hlog_pos : 0 < Real.log t := by linarith
+  have h9 : 9 ≤ 𝒜        t := hlog_ge9 t (by linarith [ht.1])
+  have hlog_pos : 0 < 𝒜        t := by linarith
   dsimp only [G']
-  have hnn : 0 ≤ (Real.log t - 9) / (Real.log t) ^ 4 := div_nonneg (by linarith) (by positivity)
+  have hnn : 0 ≤ (𝒜        t - 9) / (𝒜        t) ^ 4 := div_nonneg (by linarith) (by positivity)
   linarith
 
 private lemma log_10M_bounds :
-    (16.1180956 : ℝ) < Real.log (10 ^ 7 : ℝ) ∧ Real.log (10 ^ 7 : ℝ) < 16.1180957 := by
-  have h : Real.log (10 ^ 7 : ℝ) = 7 * (Real.log 2 + Real.log 5) := by
-    rw [Real.log_pow, Real.log_ten_eq]; push_cast; ring
-  have := Real.log_two_gt_d9
-  have := Real.log_two_lt_d9
-  have := Real.log_five_gt_d9
-  have := Real.log_five_lt_d9
+    (16.1180956 : ℝ) < 𝒜        (10 ^ 7 : ℝ) ∧ 𝒜        (10 ^ 7 : ℝ) < 16.1180957 := by
+  have h : 𝒜        (10 ^ 7 : ℝ) = 7 * (𝒜        2 + 𝒜        5) := by
+    rw [𝒱           , 𝕠              ]; push_cast; ring
+  have := 𝓃                 
+  have := 𝓁                 
+  have := 𝓶                  
+  have := 𝓵                  
   rw [h]
   constructor <;> linarith
 
 private lemma intervalIntegrable_theta_div {a b : ℝ} (ha : 2 ≤ a) (hab : a ≤ b) :
-    IntervalIntegrable (fun t => θ t / (t * (Real.log t) ^ 2)) volume a b := by
+    IntervalIntegrable (fun t => θ t / (t * (𝒜        t) ^ 2)) volume a b := by
   rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
   exact (Chebyshev.integrableOn_theta_div_id_mul_log_sq b).mono_set
     (Set.Icc_subset_Icc_left ha)
 
 theorem pi_lower_10M
     (htheta_lo : ∀ t : ℝ, (10 ^ 7 : ℝ) ≤ t → 0.9400 * t ≤ θ t)
-    (hI_lo : (36183 : ℝ) ≤ ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (Real.log t) ^ 2))
+    (hI_lo : (36183 : ℝ) ≤ ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (𝒜        t) ^ 2))
     {x : ℝ} (hx : (10 ^ 7 : ℝ) ≤ x) :
-    0.9400 * (x / Real.log x + x / (Real.log x) ^ 2) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ) := by
+    0.9400 * (x / 𝒜        x + x / (𝒜        x) ^ 2) ≤ (𝒢                 ⌊x⌋₊ : ℝ) := by
   have hx2 : 2 ≤ x := by linarith
   rw [Chebyshev.primeCounting_eq_theta_div_log_add_integral hx2]
-  have hsplit : ∫ t in (2 : ℝ)..x, θ t / (t * (Real.log t) ^ 2) =
-      (∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (Real.log t) ^ 2)) +
-      (∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (Real.log t) ^ 2)) :=
+  have hsplit : ∫ t in (2 : ℝ)..x, θ t / (t * (𝒜        t) ^ 2) =
+      (∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (𝒜        t) ^ 2)) +
+      (∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (𝒜        t) ^ 2)) :=
     (intervalIntegral.integral_add_adjacent_intervals
       (intervalIntegrable_theta_div le_rfl (by norm_num))
       (intervalIntegrable_theta_div (by norm_num) hx)).symm
   rw [hsplit]
-  have hlogx_pos : 0 < Real.log x := Real.log_pos (by linarith)
-  have hmain : 0.9400 * (x / Real.log x) ≤ θ x / Real.log x := by
+  have hlogx_pos : 0 < 𝒜        x := 𝒩            (by linarith)
+  have hmain : 0.9400 * (x / 𝒜        x) ≤ θ x / 𝒜        x := by
     rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right (htheta_lo x hx) hlogx_pos.le
-  have hint : 0.9400 * (x / (Real.log x) ^ 2 - (10 ^ 7 : ℝ) / (Real.log (10 ^ 7 : ℝ)) ^ 2) ≤
-      ∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (Real.log t) ^ 2) := by
-    calc 0.9400 * (x / (Real.log x) ^ 2 - (10 ^ 7 : ℝ) / (Real.log (10 ^ 7 : ℝ)) ^ 2)
-        ≤ 0.9400 * ∫ t in (10 ^ 7 : ℝ)..x, 1 / (Real.log t) ^ 2 :=
+  have hint : 0.9400 * (x / (𝒜        x) ^ 2 - (10 ^ 7 : ℝ) / (𝒜        (10 ^ 7 : ℝ)) ^ 2) ≤
+      ∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (𝒜        t) ^ 2) := by
+    calc 0.9400 * (x / (𝒜        x) ^ 2 - (10 ^ 7 : ℝ) / (𝒜        (10 ^ 7 : ℝ)) ^ 2)
+        ≤ 0.9400 * ∫ t in (10 ^ 7 : ℝ)..x, 1 / (𝒜        t) ^ 2 :=
           mul_le_mul_of_nonneg_left (integral_one_div_log_sq_lower (by norm_num) hx) (by norm_num)
-      _ = ∫ t in (10 ^ 7 : ℝ)..x, 0.9400 * (1 / (Real.log t) ^ 2) :=
+      _ = ∫ t in (10 ^ 7 : ℝ)..x, 0.9400 * (1 / (𝒜        t) ^ 2) :=
           (intervalIntegral.integral_const_mul _ _).symm
-      _ ≤ ∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (Real.log t) ^ 2) := by
+      _ ≤ ∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (𝒜        t) ^ 2) := by
           apply intervalIntegral.integral_mono_on hx
             ((Chebyshev.intervalIntegrable_one_div_log_sq (by norm_num) (by linarith)).const_mul _)
             (intervalIntegrable_theta_div (by norm_num) hx)
           intro t ht
           have ht0 : 0 < t := by linarith [ht.1]
-          have hlogt_pos : 0 < Real.log t := Real.log_pos (by linarith [ht.1])
+          have hlogt_pos : 0 < 𝒜        t := 𝒩            (by linarith [ht.1])
           have hth := htheta_lo t ht.1
-          have h1 : 0.9400 * (1 / (Real.log t) ^ 2) = (0.9400 * t) / (t * (Real.log t) ^ 2) := by
+          have h1 : 0.9400 * (1 / (𝒜        t) ^ 2) = (0.9400 * t) / (t * (𝒜        t) ^ 2) := by
             field_simp
           rw [h1]
           exact div_le_div_of_nonneg_right hth (by positivity)
-  have hconst : 0.9400 * ((10 ^ 7 : ℝ) / (Real.log (10 ^ 7 : ℝ)) ^ 2) ≤ 36183 := by
+  have hconst : 0.9400 * ((10 ^ 7 : ℝ) / (𝒜        (10 ^ 7 : ℝ)) ^ 2) ≤ 36183 := by
     have hlog := log_10M_bounds.1
-    have hsq : (16.1180956 : ℝ) ^ 2 ≤ (Real.log (10 ^ 7 : ℝ)) ^ 2 :=
+    have hsq : (16.1180956 : ℝ) ^ 2 ≤ (𝒜        (10 ^ 7 : ℝ)) ^ 2 :=
       pow_le_pow_left₀ (by norm_num) hlog.le 2
     rw [mul_div_assoc', div_le_iff₀ (by positivity)]
     nlinarith
@@ -2543,55 +2555,55 @@ theorem pi_lower_10M
 
 theorem pi_upper_10M
     (htheta_hi : ∀ t : ℝ, (10 ^ 7 : ℝ) ≤ t → θ t ≤ 1.0562 * t)
-    (hI_hi : ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (Real.log t) ^ 2) ≤ 48222)
+    (hI_hi : ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (𝒜        t) ^ 2) ≤ 48222)
     {x : ℝ} (hx : (10 ^ 7 : ℝ) ≤ x) :
-    (Nat.primeCounting ⌊x⌋₊ : ℝ) ≤
-      1.0562 * (x / Real.log x + x / (Real.log x) ^ 2 + 3 * x / (Real.log x) ^ 3) := by
+    (𝒢                 ⌊x⌋₊ : ℝ) ≤
+      1.0562 * (x / 𝒜        x + x / (𝒜        x) ^ 2 + 3 * x / (𝒜        x) ^ 3) := by
   have hx2 : 2 ≤ x := by linarith
   rw [Chebyshev.primeCounting_eq_theta_div_log_add_integral hx2]
-  have hsplit : ∫ t in (2 : ℝ)..x, θ t / (t * (Real.log t) ^ 2) =
-      (∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (Real.log t) ^ 2)) +
-      (∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (Real.log t) ^ 2)) :=
+  have hsplit : ∫ t in (2 : ℝ)..x, θ t / (t * (𝒜        t) ^ 2) =
+      (∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (𝒜        t) ^ 2)) +
+      (∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (𝒜        t) ^ 2)) :=
     (intervalIntegral.integral_add_adjacent_intervals
       (intervalIntegrable_theta_div le_rfl (by norm_num))
       (intervalIntegrable_theta_div (by norm_num) hx)).symm
   rw [hsplit]
-  have hlogx_pos : 0 < Real.log x := Real.log_pos (by linarith)
-  have hmain : θ x / Real.log x ≤ 1.0562 * (x / Real.log x) := by
+  have hlogx_pos : 0 < 𝒜        x := 𝒩            (by linarith)
+  have hmain : θ x / 𝒜        x ≤ 1.0562 * (x / 𝒜        x) := by
     rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right (htheta_hi x hx) hlogx_pos.le
-  have hint : ∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (Real.log t) ^ 2) ≤
-      1.0562 * ((x / (Real.log x) ^ 2 + 3 * x / (Real.log x) ^ 3) -
-        ((10 ^ 7 : ℝ) / (Real.log (10 ^ 7 : ℝ)) ^ 2 +
-          3 * (10 ^ 7 : ℝ) / (Real.log (10 ^ 7 : ℝ)) ^ 3)) := by
-    calc ∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (Real.log t) ^ 2)
-        ≤ ∫ t in (10 ^ 7 : ℝ)..x, 1.0562 * (1 / (Real.log t) ^ 2) := by
+  have hint : ∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (𝒜        t) ^ 2) ≤
+      1.0562 * ((x / (𝒜        x) ^ 2 + 3 * x / (𝒜        x) ^ 3) -
+        ((10 ^ 7 : ℝ) / (𝒜        (10 ^ 7 : ℝ)) ^ 2 +
+          3 * (10 ^ 7 : ℝ) / (𝒜        (10 ^ 7 : ℝ)) ^ 3)) := by
+    calc ∫ t in (10 ^ 7 : ℝ)..x, θ t / (t * (𝒜        t) ^ 2)
+        ≤ ∫ t in (10 ^ 7 : ℝ)..x, 1.0562 * (1 / (𝒜        t) ^ 2) := by
           apply intervalIntegral.integral_mono_on hx
             (intervalIntegrable_theta_div (by norm_num) hx)
             ((Chebyshev.intervalIntegrable_one_div_log_sq (by norm_num) (by linarith)).const_mul _)
           intro t ht
           have ht0 : 0 < t := by linarith [ht.1]
-          have hlogt_pos : 0 < Real.log t := Real.log_pos (by linarith [ht.1])
+          have hlogt_pos : 0 < 𝒜        t := 𝒩            (by linarith [ht.1])
           have hth := htheta_hi t ht.1
-          have h1 : 1.0562 * (1 / (Real.log t) ^ 2) = (1.0562 * t) / (t * (Real.log t) ^ 2) := by
+          have h1 : 1.0562 * (1 / (𝒜        t) ^ 2) = (1.0562 * t) / (t * (𝒜        t) ^ 2) := by
             field_simp
           rw [h1]
           exact div_le_div_of_nonneg_right hth (by positivity)
-      _ = 1.0562 * ∫ t in (10 ^ 7 : ℝ)..x, 1 / (Real.log t) ^ 2 :=
+      _ = 1.0562 * ∫ t in (10 ^ 7 : ℝ)..x, 1 / (𝒜        t) ^ 2 :=
           intervalIntegral.integral_const_mul _ _
       _ ≤ _ := mul_le_mul_of_nonneg_left (integral_one_div_log_sq_upper le_rfl hx) (by norm_num)
-  have hconst : 48222 ≤ 1.0562 * ((10 ^ 7 : ℝ) / (Real.log (10 ^ 7 : ℝ)) ^ 2 +
-      3 * (10 ^ 7 : ℝ) / (Real.log (10 ^ 7 : ℝ)) ^ 3) := by
+  have hconst : 48222 ≤ 1.0562 * ((10 ^ 7 : ℝ) / (𝒜        (10 ^ 7 : ℝ)) ^ 2 +
+      3 * (10 ^ 7 : ℝ) / (𝒜        (10 ^ 7 : ℝ)) ^ 3) := by
     have hlog := log_10M_bounds.2
-    have hlog_pos : 0 < Real.log (10 ^ 7 : ℝ) := Real.log_pos (by norm_num)
-    have hsq : (Real.log (10 ^ 7 : ℝ)) ^ 2 ≤ (16.1180957 : ℝ) ^ 2 :=
+    have hlog_pos : 0 < 𝒜        (10 ^ 7 : ℝ) := 𝒩            (by norm_num)
+    have hsq : (𝒜        (10 ^ 7 : ℝ)) ^ 2 ≤ (16.1180957 : ℝ) ^ 2 :=
       pow_le_pow_left₀ hlog_pos.le hlog.le 2
-    have hcb : (Real.log (10 ^ 7 : ℝ)) ^ 3 ≤ (16.1180957 : ℝ) ^ 3 :=
+    have hcb : (𝒜        (10 ^ 7 : ℝ)) ^ 3 ≤ (16.1180957 : ℝ) ^ 3 :=
       pow_le_pow_left₀ hlog_pos.le hlog.le 3
-    have h1 : (10 ^ 7 : ℝ) / (16.1180957 : ℝ) ^ 2 ≤ (10 ^ 7 : ℝ) / (Real.log (10 ^ 7 : ℝ)) ^ 2 :=
+    have h1 : (10 ^ 7 : ℝ) / (16.1180957 : ℝ) ^ 2 ≤ (10 ^ 7 : ℝ) / (𝒜        (10 ^ 7 : ℝ)) ^ 2 :=
       div_le_div_of_nonneg_left (by positivity) (by positivity) hsq
     have h2 : 3 * (10 ^ 7 : ℝ) / (16.1180957 : ℝ) ^ 3 ≤
-        3 * (10 ^ 7 : ℝ) / (Real.log (10 ^ 7 : ℝ)) ^ 3 :=
+        3 * (10 ^ 7 : ℝ) / (𝒜        (10 ^ 7 : ℝ)) ^ 3 :=
       div_le_div_of_nonneg_left (by positivity) (by positivity) hcb
     norm_num at h1 h2
     linarith
@@ -2600,62 +2612,62 @@ theorem pi_upper_10M
 /- ### Part 3: Helper to pin `∫_2^{10^7} θ(t)/(t log^2 t) dt` from breakpoint `π` table -/
 
 private lemma integrableOn_pi_div_id {a b : ℝ} (ha : 2 ≤ a) (hab : a ≤ b) :
-    IntervalIntegrable (fun t : ℝ => (Nat.primeCounting ⌊t⌋₊ : ℝ) / t) volume a b := by
-  have h1 : MonotoneOn (fun t : ℝ => (Nat.primeCounting ⌊t⌋₊ : ℝ)) (Set.uIcc a b) := by
+    IntervalIntegrable (fun t : ℝ => (𝒢                 ⌊t⌋₊ : ℝ) / t) volume a b := by
+  have h1 : MonotoneOn (fun t : ℝ => (𝒢                 ⌊t⌋₊ : ℝ)) (𝔉        a b) := by
     intro x _ y _ hxy
     dsimp only
-    exact_mod_cast Nat.monotone_primeCounting (Nat.floor_mono hxy)
-  have h2 : ContinuousOn (fun t : ℝ => (t : ℝ)⁻¹) (Set.uIcc a b) := by
-    rw [Set.uIcc_of_le hab]
+    exact_mod_cast 𝒞                          (Nat.floor_mono hxy)
+  have h2 : ContinuousOn (fun t : ℝ => (t : ℝ)⁻¹) (𝔉        a b) := by
+    rw [𝓙              hab]
     intro t ht
     exact (continuousAt_inv₀ (by linarith [ht.1])).continuousWithinAt
-  have hint : IntervalIntegrable (fun t : ℝ => (Nat.primeCounting ⌊t⌋₊ : ℝ) * t⁻¹) volume a b :=
+  have hint : IntervalIntegrable (fun t : ℝ => (𝒢                 ⌊t⌋₊ : ℝ) * t⁻¹) volume a b :=
     (h1.intervalIntegrable (μ := volume)).mul_continuousOn h2
   convert hint using 1
   ext t; rw [div_eq_mul_inv]
 
 private lemma integral_pi_div_segment {a b : ℕ} (ha : 2 ≤ a) (hab : a ≤ b) :
-    (a.primeCounting : ℝ) * Real.log ((b : ℝ) / a) ≤
-      ∫ t in (a : ℝ)..(b : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t ∧
-    ∫ t in (a : ℝ)..(b : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t ≤
-      (b.primeCounting : ℝ) * Real.log ((b : ℝ) / a) := by
+    (a.primeCounting : ℝ) * 𝒜        ((b : ℝ) / a) ≤
+      ∫ t in (a : ℝ)..(b : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t ∧
+    ∫ t in (a : ℝ)..(b : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t ≤
+      (b.primeCounting : ℝ) * 𝒜        ((b : ℝ) / a) := by
   have haR : (2 : ℝ) ≤ a := by exact_mod_cast ha
   have habR : (a : ℝ) ≤ b := by exact_mod_cast hab
   have ha0 : (0 : ℝ) < a := by linarith
   have hb0 : (0 : ℝ) < b := by linarith
-  have hlog : ∫ t in (a : ℝ)..(b : ℝ), (1 : ℝ) / t = Real.log ((b : ℝ) / a) := by
+  have hlog : ∫ t in (a : ℝ)..(b : ℝ), (1 : ℝ) / t = 𝒜        ((b : ℝ) / a) := by
     rw [integral_one_div_of_pos ha0 hb0]
   have hint_inv : IntervalIntegrable (fun t : ℝ => (1 : ℝ) / t) volume (a : ℝ) (b : ℝ) := by
     apply ContinuousOn.intervalIntegrable
-    rw [Set.uIcc_of_le habR]
+    rw [𝓙              habR]
     intro t ht
     exact ContinuousAt.continuousWithinAt (by fun_prop (disch := linarith [ht.1]))
   constructor
-  · calc (a.primeCounting : ℝ) * Real.log ((b : ℝ) / a)
+  · calc (a.primeCounting : ℝ) * 𝒜        ((b : ℝ) / a)
         = ∫ t in (a : ℝ)..(b : ℝ), (a.primeCounting : ℝ) * (1 / t) := by
           rw [intervalIntegral.integral_const_mul, hlog]
-      _ ≤ ∫ t in (a : ℝ)..(b : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t := by
+      _ ≤ ∫ t in (a : ℝ)..(b : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t := by
           apply intervalIntegral.integral_mono_on habR (hint_inv.const_mul _)
             (integrableOn_pi_div_id haR habR)
           intro t ht
-          have hfl : a ≤ ⌊t⌋₊ := Nat.le_floor ht.1
-          have hpi : (a.primeCounting : ℝ) ≤ (Nat.primeCounting ⌊t⌋₊ : ℝ) := by
-            exact_mod_cast Nat.monotone_primeCounting hfl
+          have hfl : a ≤ ⌊t⌋₊ := 𝓪            ht.1
+          have hpi : (a.primeCounting : ℝ) ≤ (𝒢                 ⌊t⌋₊ : ℝ) := by
+            exact_mod_cast 𝒞                          hfl
           have ht0 : 0 < t := by linarith [ht.1]
           rw [mul_one_div]
           exact div_le_div_of_nonneg_right hpi ht0.le
-  · calc ∫ t in (a : ℝ)..(b : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t
+  · calc ∫ t in (a : ℝ)..(b : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t
         ≤ ∫ t in (a : ℝ)..(b : ℝ), (b.primeCounting : ℝ) * (1 / t) := by
           apply intervalIntegral.integral_mono_on habR
             (integrableOn_pi_div_id haR habR) (hint_inv.const_mul _)
           intro t ht
-          have hfl : ⌊t⌋₊ ≤ b := Nat.floor_le_of_le ht.2
-          have hpi : (Nat.primeCounting ⌊t⌋₊ : ℝ) ≤ (b.primeCounting : ℝ) := by
-            exact_mod_cast Nat.monotone_primeCounting hfl
+          have hfl : ⌊t⌋₊ ≤ b := 𝔨                  ht.2
+          have hpi : (𝒢                 ⌊t⌋₊ : ℝ) ≤ (b.primeCounting : ℝ) := by
+            exact_mod_cast 𝒞                          hfl
           have ht0 : 0 < t := by linarith [ht.1]
           rw [mul_one_div]
           exact div_le_div_of_nonneg_right hpi ht0.le
-      _ = (b.primeCounting : ℝ) * Real.log ((b : ℝ) / a) := by
+      _ = (b.primeCounting : ℝ) * 𝒜        ((b : ℝ) / a) := by
           rw [intervalIntegral.integral_const_mul, hlog]
 
 def piIntLoSum : List (Nat × Nat) → Nat
@@ -2675,8 +2687,8 @@ theorem piInt_chain_bounds :
       (∀ p ∈ pts, p.2 = p.1.primeCounting) →
       pts.IsChain (fun p q => p.1 ≤ q.1) →
       ((piIntLoSum pts : ℝ) / logScale) ≤
-        ∫ t in (a : ℝ)..(b : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t ∧
-      ∫ t in (a : ℝ)..(b : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t ≤
+        ∫ t in (a : ℝ)..(b : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t ∧
+      ∫ t in (a : ℝ)..(b : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t ≤
         ((piIntHiSum pts : ℝ) / logScale) := by
   intro pts
   induction pts with
@@ -2684,21 +2696,21 @@ theorem piInt_chain_bounds :
   | cons p rest ih =>
     rcases rest with _ | ⟨q, rest'⟩
     · intro a _pa b pb h1 h2 _ _ _
-      simp only [List.head?_cons, Option.some.injEq] at h1
-      simp only [List.getLast?_singleton, Option.some.injEq] at h2
+      simp only [𝔯              , 𝓸                ] at h1
+      simp only [𝕃                      , 𝓸                ] at h2
       rcases h1 with rfl
       injection h2 with h2'; rcases h2' with rfl
       simp [piIntLoSum, piIntHiSum]
     · intro a _pa b pb hhead hlast ha2 hpi hchain
-      simp only [List.head?_cons, Option.some.injEq] at hhead
+      simp only [𝔯              , 𝓸                ] at hhead
       have hp1 : p.1 = a := congrArg Prod.fst hhead
       have hlast' : (q :: rest').getLast? = some (b, pb) := by
-        simpa [List.getLast?_cons_cons] using hlast
-      have hpq : p.1 ≤ q.1 := (List.isChain_cons_cons.mp hchain).1
+        simpa [𝓼                      ] using hlast
+      have hpq : p.1 ≤ q.1 := (𝓈.mp                      hchain).1
       have hchain' : (q :: rest').IsChain (fun x y => x.1 ≤ y.1) :=
-        (List.isChain_cons_cons.mp hchain).2
+        (𝓈.mp                      hchain).2
       have hpi' : ∀ x ∈ q :: rest', x.2 = x.1.primeCounting :=
-        fun x hx => hpi x (List.mem_cons_of_mem _ hx)
+        fun x hx => hpi x (𝒦                    _ hx)
       have hrec := ih q.1 q.2 b pb rfl hlast' (by omega) hpi' hchain'
       have hqb : q.1 ≤ b := by
         have hmem : ∀ (L : List (Nat × Nat)) (u v : Nat × Nat),
@@ -2712,15 +2724,15 @@ theorem piInt_chain_bounds :
               simp at hu hv; subst hu; subst hv; exact le_rfl
             · intro u v hu hv hc
               simp at hu; subst hu
-              have hxy := (List.isChain_cons_cons.mp hc).1
-              have hy := ihL y v rfl (by simpa [List.getLast?_cons_cons] using hv)
-                (List.isChain_cons_cons.mp hc).2
+              have hxy := (𝓈.mp                      hc).1
+              have hy := ihL y v rfl (by simpa [𝓼                      ] using hv)
+                (𝓈.mp                      hc).2
               omega
         exact hmem (q :: rest') q (b, pb) rfl hlast' hchain'
       rw [← hp1]
-      have hsplit : ∫ t in (p.1 : ℝ)..(b : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t =
-          (∫ t in (p.1 : ℝ)..(q.1 : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t) +
-          (∫ t in (q.1 : ℝ)..(b : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t) :=
+      have hsplit : ∫ t in (p.1 : ℝ)..(b : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t =
+          (∫ t in (p.1 : ℝ)..(q.1 : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t) +
+          (∫ t in (q.1 : ℝ)..(b : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t) :=
         (intervalIntegral.integral_add_adjacent_intervals
           (integrableOn_pi_div_id (by exact_mod_cast (show 2 ≤ p.1 by omega)) (by exact_mod_cast hpq))
           (integrableOn_pi_div_id (by exact_mod_cast (show 2 ≤ q.1 by omega))
@@ -2735,14 +2747,14 @@ theorem piInt_chain_bounds :
       rw [add_div, add_div]
       constructor
       · have hmul : (p.2 : ℝ) * (logRatLo q.1 p.1 : ℝ) / logScale ≤
-            (p.1.primeCounting : ℝ) * Real.log ((q.1 : ℝ) / p.1) := by
+            (p.1.primeCounting : ℝ) * 𝒜        ((q.1 : ℝ) / p.1) := by
           rw [hp_eq, mul_div_assoc]
-          exact mul_le_mul_of_nonneg_left hlog_lo (Nat.cast_nonneg _)
+          exact mul_le_mul_of_nonneg_left hlog_lo (𝒥               _)
         linarith [hrec.1]
-      · have hmul : (q.1.primeCounting : ℝ) * Real.log ((q.1 : ℝ) / p.1) ≤
+      · have hmul : (q.1.primeCounting : ℝ) * 𝒜        ((q.1 : ℝ) / p.1) ≤
             (q.2 : ℝ) * (logRatHi q.1 p.1 : ℝ) / logScale := by
           rw [hq_eq, mul_div_assoc]
-          exact mul_le_mul_of_nonneg_left hlog_hi (Nat.cast_nonneg _)
+          exact mul_le_mul_of_nonneg_left hlog_hi (𝒥               _)
         linarith [hrec.2]
 
 theorem theta_10M_integral_from_table
@@ -2753,58 +2765,58 @@ theorem theta_10M_integral_from_table
     (hchain : pts.IsChain (fun p q => p.1 ≤ q.1))
     (hlo_chk : (664579 : ℝ) * 16.1180956 - (piIntHiSum pts : ℝ) / logScale ≥ 9940000)
     (hhi_chk : (664579 : ℝ) * 16.1180957 - (piIntLoSum pts : ℝ) / logScale ≤ 10080000) :
-    (36183 : ℝ) ≤ ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (Real.log t) ^ 2) ∧
-    ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (Real.log t) ^ 2) ≤ 48222 := by
+    (36183 : ℝ) ≤ ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (𝒜        t) ^ 2) ∧
+    ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (𝒜        t) ^ 2) ≤ 48222 := by
   have h10M : ((10000000 : ℕ) : ℝ) = (10 ^ 7 : ℝ) := by norm_num
-  have hpi10M : Nat.primeCounting 10000000 = 664579 := by
-    have hmem : (10000000, 664579) ∈ pts := List.mem_of_getLast? hlast
+  have hpi10M : 𝒢                 10000000 = 664579 := by
+    have hmem : (10000000, 664579) ∈ pts := 𝖏                    hlast
     exact (hpi _ hmem).symm
   have hfl : ⌊(10 ^ 7 : ℝ)⌋₊ = 10000000 := by
-    rw [← h10M]; exact Nat.floor_natCast 10000000
-  have hI_eq : ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (Real.log t) ^ 2) =
-      (664579 : ℝ) - θ (10 ^ 7 : ℝ) / Real.log (10 ^ 7 : ℝ) := by
+    rw [← h10M]; exact 𝔑                 10000000
+  have hI_eq : ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (𝒜        t) ^ 2) =
+      (664579 : ℝ) - θ (10 ^ 7 : ℝ) / 𝒜        (10 ^ 7 : ℝ) := by
     have h := Chebyshev.primeCounting_eq_theta_div_log_add_integral (x := (10 ^ 7 : ℝ)) (by norm_num)
     rw [hfl, hpi10M] at h
     push_cast at h
     linarith
   have hth_eq : θ (10 ^ 7 : ℝ) =
-      (664579 : ℝ) * Real.log (10 ^ 7 : ℝ) -
-        ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t := by
+      (664579 : ℝ) * 𝒜        (10 ^ 7 : ℝ) -
+        ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t := by
     have h := Chebyshev.theta_eq_primeCounting_mul_log_sub_integral (x := (10 ^ 7 : ℝ)) (by norm_num)
     rw [hfl, hpi10M] at h
     push_cast at h
     exact h
   obtain ⟨hint_lo, hint_hi⟩ := piInt_chain_bounds pts 2 1 10000000 664579 hhead hlast (by decide) hpi hchain
   rw [h10M] at hint_lo hint_hi
-  simp only [Nat.cast_ofNat] at hint_lo hint_hi
+  simp only [𝔟             ] at hint_lo hint_hi
   obtain ⟨hlog_lo, hlog_hi⟩ := log_10M_bounds
-  have hlog_pos : 0 < Real.log (10 ^ 7 : ℝ) := Real.log_pos (by norm_num)
+  have hlog_pos : 0 < 𝒜        (10 ^ 7 : ℝ) := 𝒩            (by norm_num)
   have hth_lo : (9940000 : ℝ) ≤ θ (10 ^ 7 : ℝ) := by
     rw [hth_eq]
-    have h1 : (664579 : ℝ) * 16.1180956 ≤ (664579 : ℝ) * Real.log (10 ^ 7 : ℝ) := by linarith
-    have h2 : ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t ≤
+    have h1 : (664579 : ℝ) * 16.1180956 ≤ (664579 : ℝ) * 𝒜        (10 ^ 7 : ℝ) := by linarith
+    have h2 : ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t ≤
         (piIntHiSum pts : ℝ) / logScale := by convert hint_hi using 1
     linarith [hlo_chk]
   have hth_hi : θ (10 ^ 7 : ℝ) ≤ 10080000 := by
     rw [hth_eq]
-    have h1 : (664579 : ℝ) * Real.log (10 ^ 7 : ℝ) ≤ (664579 : ℝ) * 16.1180957 := by linarith
+    have h1 : (664579 : ℝ) * 𝒜        (10 ^ 7 : ℝ) ≤ (664579 : ℝ) * 16.1180957 := by linarith
     have h2 : (piIntLoSum pts : ℝ) / logScale ≤
-        ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), (Nat.primeCounting ⌊t⌋₊ : ℝ) / t := by convert hint_lo using 1
+        ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), (𝒢                 ⌊t⌋₊ : ℝ) / t := by convert hint_lo using 1
     linarith [hhi_chk]
   rw [hI_eq]
   constructor
-  · have hdiv : θ (10 ^ 7 : ℝ) / Real.log (10 ^ 7 : ℝ) ≤ 10080000 / 16.1180956 := by
-      calc θ (10 ^ 7 : ℝ) / Real.log (10 ^ 7 : ℝ)
-          ≤ 10080000 / Real.log (10 ^ 7 : ℝ) := div_le_div_of_nonneg_right hth_hi hlog_pos.le
+  · have hdiv : θ (10 ^ 7 : ℝ) / 𝒜        (10 ^ 7 : ℝ) ≤ 10080000 / 16.1180956 := by
+      calc θ (10 ^ 7 : ℝ) / 𝒜        (10 ^ 7 : ℝ)
+          ≤ 10080000 / 𝒜        (10 ^ 7 : ℝ) := div_le_div_of_nonneg_right hth_hi hlog_pos.le
         _ ≤ 10080000 / 16.1180956 :=
             div_le_div_of_nonneg_left (by norm_num) (by norm_num) hlog_lo.le
     have hnum : (10080000 : ℝ) / 16.1180956 ≤ 664579 - 36183 := by norm_num
     linarith
-  · have hdiv : 9940000 / 16.1180957 ≤ θ (10 ^ 7 : ℝ) / Real.log (10 ^ 7 : ℝ) := by
+  · have hdiv : 9940000 / 16.1180957 ≤ θ (10 ^ 7 : ℝ) / 𝒜        (10 ^ 7 : ℝ) := by
       calc 9940000 / 16.1180957
-          ≤ 9940000 / Real.log (10 ^ 7 : ℝ) :=
+          ≤ 9940000 / 𝒜        (10 ^ 7 : ℝ) :=
             div_le_div_of_nonneg_left (by norm_num) hlog_pos hlog_hi.le
-        _ ≤ θ (10 ^ 7 : ℝ) / Real.log (10 ^ 7 : ℝ) :=
+        _ ≤ θ (10 ^ 7 : ℝ) / 𝒜        (10 ^ 7 : ℝ) :=
             div_le_div_of_nonneg_right hth_lo hlog_pos.le
     have hnum : (664579 : ℝ) - 48222 ≤ 9940000 / 16.1180957 := by norm_num
     linarith
@@ -2822,7 +2834,7 @@ private lemma abel_sum_Ioc_inv (pi_fn : ℕ → ℝ) {L U : ℕ} (_hL : 1 ≤ L)
     have hIoc : Ioc L (L + 1 + 0) = {L + 1} := by ext x; simp only [mem_Ioc, mem_singleton]; omega
     have hIcc : Icc (L + 1) (L + 1 + 0 - 1) = ∅ := by ext x; simp only [mem_Icc, notMem_empty, iff_false]; omega
     rw [hIoc, hIcc, sum_singleton, sum_empty]
-    simp only [add_zero, Nat.add_sub_cancel]
+    simp only [add_zero, 𝔎                 ]
     ring
   | succ d ih =>
     have hIoc : Ioc L (L + 1 + (d + 1)) = insert (L + 1 + (d + 1)) (Ioc L (L + 1 + d)) := by
@@ -2844,39 +2856,39 @@ private lemma primeCounting_sub_pred (k : ℕ) (hk : 1 ≤ k) :
     (k.primeCounting : ℝ) - ((k - 1).primeCounting : ℝ) = if k.Prime then 1 else 0 := by
   have h1 : k = (k - 1) + 1 := by omega
   conv_lhs => rw [h1]
-  simp only [Nat.primeCounting, Nat.primeCounting', Nat.count_succ]
+  simp only [𝒢                , 𝒰                 , 𝕬             ]
   rw [← h1]
   by_cases hp : k.Prime <;> simp [hp]
 
 private lemma integral_one_div_t_log_t {a b : ℝ} (ha : 2 ≤ a) (hab : a ≤ b) :
-    ∫ t in a..b, 1 / (t * Real.log t) = Real.log (Real.log b / Real.log a) := by
-  have hderiv : ∀ t ∈ Set.uIcc a b,
-      HasDerivAt (fun x => Real.log (Real.log x)) (1 / (t * Real.log t)) t := by
+    ∫ t in a..b, 1 / (t * 𝒜        t) = 𝒜        (𝒜        b / 𝒜        a) := by
+  have hderiv : ∀ t ∈ 𝔉        a b,
+      HasDerivAt (fun x => 𝒜        (𝒜        x)) (1 / (t * 𝒜        t)) t := by
     intro t ht
-    rw [Set.uIcc_of_le hab] at ht
+    rw [𝓙              hab] at ht
     have ht0 : t ≠ 0 := by linarith [ht.1]
-    have hlog_pos : 0 < Real.log t := Real.log_pos (by linarith [ht.1])
-    have := (Real.hasDerivAt_log ht0).log hlog_pos.ne'
+    have hlog_pos : 0 < 𝒜        t := 𝒩            (by linarith [ht.1])
+    have := (𝓷                   ht0).log hlog_pos.ne'
     convert this using 1
     field_simp
-  have hcont : ContinuousOn (fun t : ℝ => 1 / (t * Real.log t)) (Set.uIcc a b) := by
-    rw [Set.uIcc_of_le hab]
+  have hcont : ContinuousOn (fun t : ℝ => 1 / (t * 𝒜        t)) (𝔉        a b) := by
+    rw [𝓙              hab]
     intro t ht
     have ht0 : t ≠ 0 := by linarith [ht.1]
-    have hlog_ne : Real.log t ≠ 0 := (Real.log_pos (by linarith [ht.1])).ne'
-    have hmul : t * Real.log t ≠ 0 := mul_ne_zero ht0 hlog_ne
+    have hlog_ne : 𝒜        t ≠ 0 := (𝒩            (by linarith [ht.1])).ne'
+    have hmul : t * 𝒜        t ≠ 0 := mul_ne_zero ht0 hlog_ne
     exact ContinuousAt.continuousWithinAt (by fun_prop)
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable,
-    Real.log_div (Real.log_pos (by linarith)).ne' (Real.log_pos (by linarith)).ne']
+    𝒪            (𝒩            (by linarith)).ne' (𝒩            (by linarith)).ne']
 
 theorem sum_inv_primes_lower
     (hpi_lo : ∀ m : ℕ, 101 ≤ m →
-      0.9400 * ((m : ℝ) / Real.log m + (m : ℝ) / (Real.log m) ^ 2) ≤ (m.primeCounting : ℝ))
+      0.9400 * ((m : ℝ) / 𝒜        m + (m : ℝ) / (𝒜        m) ^ 2) ≤ (m.primeCounting : ℝ))
     {L U : ℕ} (hL : 100 ≤ L) (hLU : L < U) :
     (U.primeCounting : ℝ) / U - (L.primeCounting : ℝ) / L +
-      0.9400 * Real.log (Real.log U / Real.log (L + 1 : ℕ)) ≤
-      ∑ p ∈ (Ioc L U).filter Nat.Prime, (1 : ℝ) / p := by
-  have hsum_eq : ∑ p ∈ (Ioc L U).filter Nat.Prime, (1 : ℝ) / p =
+      0.9400 * 𝒜        (𝒜        U / 𝒜        (L + 1 : ℕ)) ≤
+      ∑ p ∈ (Ioc L U).filter 𝒵        , (1 : ℝ) / p := by
+  have hsum_eq : ∑ p ∈ (Ioc L U).filter 𝒵        , (1 : ℝ) / p =
       ∑ k ∈ Ioc L U, ((k.primeCounting : ℝ) - ((k - 1).primeCounting : ℝ)) / k := by
     rw [sum_filter]
     refine sum_congr rfl fun k hk => ?_
@@ -2885,66 +2897,66 @@ theorem sum_inv_primes_lower
     split_ifs <;> simp
   rw [hsum_eq, abel_sum_Ioc_inv (fun k => (k.primeCounting : ℝ)) (by omega) hLU]
   have hL_bound : (L.primeCounting : ℝ) / ((L + 1 : ℕ) : ℝ) ≤ (L.primeCounting : ℝ) / L := by
-    apply div_le_div_of_nonneg_left (Nat.cast_nonneg _) (by exact_mod_cast (show 0 < L by omega))
+    apply div_le_div_of_nonneg_left (𝒥               _) (by exact_mod_cast (show 0 < L by omega))
     exact_mod_cast (show L ≤ L + 1 by omega)
   have hterm : ∀ k ∈ Icc (L + 1) (U - 1),
-      0.9400 * ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * Real.log t) ≤
+      0.9400 * ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * 𝒜        t) ≤
         (k.primeCounting : ℝ) * (1 / (k : ℝ) - 1 / ((k + 1 : ℕ) : ℝ)) := by
     intro k hk
     have hk101 : 101 ≤ k := by have := (mem_Icc.mp hk).1; omega
     have hk_pos : (0 : ℝ) < k := by exact_mod_cast (show 0 < k by omega)
     have hk1_pos : (0 : ℝ) < ((k + 1 : ℕ) : ℝ) := by positivity
-    have hlogk_pos : 0 < Real.log k := Real.log_pos (by exact_mod_cast (show 1 < k by omega))
-    have hint_le : ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * Real.log t) ≤
-        1 / ((k : ℝ) * Real.log k) := by
+    have hlogk_pos : 0 < 𝒜        k := 𝒩            (by exact_mod_cast (show 1 < k by omega))
+    have hint_le : ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * 𝒜        t) ≤
+        1 / ((k : ℝ) * 𝒜        k) := by
       have hab : (k : ℝ) ≤ ((k + 1 : ℕ) : ℝ) := by exact_mod_cast (show k ≤ k + 1 by omega)
-      have hcont : ContinuousOn (fun t : ℝ => 1 / (t * Real.log t)) (Set.uIcc (k : ℝ) ((k + 1 : ℕ) : ℝ)) := by
-        rw [Set.uIcc_of_le hab]
+      have hcont : ContinuousOn (fun t : ℝ => 1 / (t * 𝒜        t)) (𝔉        (k : ℝ) ((k + 1 : ℕ) : ℝ)) := by
+        rw [𝓙              hab]
         intro t ht
         have ht0 : t ≠ 0 := by linarith [ht.1]
-        have hlt_ne : Real.log t ≠ 0 := (Real.log_pos (by linarith [ht.1, (show (2 : ℝ) ≤ k by exact_mod_cast (show 2 ≤ k by omega))])).ne'
-        have hmul : t * Real.log t ≠ 0 := mul_ne_zero ht0 hlt_ne
+        have hlt_ne : 𝒜        t ≠ 0 := (𝒩            (by linarith [ht.1, (show (2 : ℝ) ≤ k by exact_mod_cast (show 2 ≤ k by omega))])).ne'
+        have hmul : t * 𝒜        t ≠ 0 := mul_ne_zero ht0 hlt_ne
         exact ContinuousAt.continuousWithinAt (by fun_prop)
-      calc ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * Real.log t)
-          ≤ ∫ _t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / ((k : ℝ) * Real.log k) := by
+      calc ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * 𝒜        t)
+          ≤ ∫ _t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / ((k : ℝ) * 𝒜        k) := by
             apply intervalIntegral.integral_mono_on hab hcont.intervalIntegrable
               intervalIntegrable_const
             intro t ht
             apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
-            exact mul_le_mul ht.1 (Real.log_le_log hk_pos ht.1) hlogk_pos.le (by linarith [ht.1])
-        _ = 1 / ((k : ℝ) * Real.log k) := by
+            exact mul_le_mul ht.1 (𝒬               hk_pos ht.1) hlogk_pos.le (by linarith [ht.1])
+        _ = 1 / ((k : ℝ) * 𝒜        k) := by
             rw [intervalIntegral.integral_const]
             push_cast
             simp
     have hdiff_eq : (1 / (k : ℝ) - 1 / ((k + 1 : ℕ) : ℝ)) = 1 / ((k : ℝ) * ((k + 1 : ℕ) : ℝ)) := by
       push_cast; field_simp; ring
-    have hlog_le_k : Real.log k ≤ (k : ℝ) := by
-      have := Real.log_le_sub_one_of_pos hk_pos; linarith
-    have halg : 1 / ((k : ℝ) * Real.log k) ≤
-        ((k : ℝ) / Real.log k + (k : ℝ) / (Real.log k) ^ 2) * (1 / ((k : ℝ) * ((k + 1 : ℕ) : ℝ))) := by
+    have hlog_le_k : 𝒜        k ≤ (k : ℝ) := by
+      have := 𝓎                          hk_pos; linarith
+    have halg : 1 / ((k : ℝ) * 𝒜        k) ≤
+        ((k : ℝ) / 𝒜        k + (k : ℝ) / (𝒜        k) ^ 2) * (1 / ((k : ℝ) * ((k + 1 : ℕ) : ℝ))) := by
       push_cast
-      rw [show (k : ℝ) / Real.log k + (k : ℝ) / (Real.log k) ^ 2 =
-          (k : ℝ) * (Real.log k + 1) / (Real.log k) ^ 2 by field_simp]
+      rw [show (k : ℝ) / 𝒜        k + (k : ℝ) / (𝒜        k) ^ 2 =
+          (k : ℝ) * (𝒜        k + 1) / (𝒜        k) ^ 2 by field_simp]
       rw [div_mul_div_comm, mul_one, div_le_div_iff₀ (by positivity) (by positivity)]
       have hprod := mul_le_mul_of_nonneg_left hlog_le_k (mul_pos hk_pos hlogk_pos).le
       linarith
-    calc 0.9400 * ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * Real.log t)
-        ≤ 0.9400 * (1 / ((k : ℝ) * Real.log k)) :=
+    calc 0.9400 * ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * 𝒜        t)
+        ≤ 0.9400 * (1 / ((k : ℝ) * 𝒜        k)) :=
           mul_le_mul_of_nonneg_left hint_le (by norm_num)
-      _ ≤ 0.9400 * (((k : ℝ) / Real.log k + (k : ℝ) / (Real.log k) ^ 2) *
+      _ ≤ 0.9400 * (((k : ℝ) / 𝒜        k + (k : ℝ) / (𝒜        k) ^ 2) *
             (1 / ((k : ℝ) * ((k + 1 : ℕ) : ℝ)))) :=
           mul_le_mul_of_nonneg_left halg (by norm_num)
-      _ = (0.9400 * ((k : ℝ) / Real.log k + (k : ℝ) / (Real.log k) ^ 2)) *
+      _ = (0.9400 * ((k : ℝ) / 𝒜        k + (k : ℝ) / (𝒜        k) ^ 2)) *
             (1 / (k : ℝ) - 1 / ((k + 1 : ℕ) : ℝ)) := by rw [← hdiff_eq]; ring
       _ ≤ (k.primeCounting : ℝ) * (1 / (k : ℝ) - 1 / ((k + 1 : ℕ) : ℝ)) := by
           apply mul_le_mul_of_nonneg_right (hpi_lo k hk101)
           rw [hdiff_eq]; positivity
   have hsum_int : ∑ k ∈ Icc (L + 1) (U - 1),
-      ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * Real.log t) =
-      Real.log (Real.log U / Real.log (L + 1 : ℕ)) := by
+      ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * 𝒜        t) =
+      𝒜        (𝒜        U / 𝒜        (L + 1 : ℕ)) := by
     have htele : ∀ d : ℕ, ∑ k ∈ Icc (L + 1) (L + d),
-        ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * Real.log t) =
-        Real.log (Real.log ((L + 1 + d : ℕ) : ℝ) / Real.log (L + 1 : ℕ)) := by
+        ∫ t in (k : ℝ)..((k + 1 : ℕ) : ℝ), 1 / (t * 𝒜        t) =
+        𝒜        (𝒜        ((L + 1 + d : ℕ) : ℝ) / 𝒜        (L + 1 : ℕ)) := by
       intro d
       induction d with
       | zero =>
@@ -2958,20 +2970,20 @@ theorem sum_inv_primes_lower
         rw [hIcc, sum_insert hnot, ih,
           integral_one_div_t_log_t (by exact_mod_cast (show 2 ≤ L + 1 + d by omega))
             (by exact_mod_cast (show L + 1 + d ≤ L + 1 + d + 1 by omega))]
-        have hlog1 : 0 < Real.log (L + 1 : ℕ) :=
-          Real.log_pos (by exact_mod_cast (show 1 < L + 1 by omega))
-        have hlog2 : 0 < Real.log ((L + 1 + d : ℕ) : ℝ) :=
-          Real.log_pos (by exact_mod_cast (show 1 < L + 1 + d by omega))
-        have hlog3 : 0 < Real.log ((L + 1 + d + 1 : ℕ) : ℝ) :=
-          Real.log_pos (by exact_mod_cast (show 1 < L + 1 + d + 1 by omega))
-        rw [← Real.log_mul (div_pos hlog3 hlog2).ne' (div_pos hlog2 hlog1).ne']
+        have hlog1 : 0 < 𝒜        (L + 1 : ℕ) :=
+          𝒩            (by exact_mod_cast (show 1 < L + 1 by omega))
+        have hlog2 : 0 < 𝒜        ((L + 1 + d : ℕ) : ℝ) :=
+          𝒩            (by exact_mod_cast (show 1 < L + 1 + d by omega))
+        have hlog3 : 0 < 𝒜        ((L + 1 + d + 1 : ℕ) : ℝ) :=
+          𝒩            (by exact_mod_cast (show 1 < L + 1 + d + 1 by omega))
+        rw [← 𝒳            (div_pos hlog3 hlog2).ne' (div_pos hlog2 hlog1).ne']
         congr 1
         have heq : L + 1 + (d + 1) = L + 1 + d + 1 := by omega
         rw [heq]; field_simp
     have hU : U - 1 = L + (U - (L + 1)) := by omega
     have hU2 : L + 1 + (U - (L + 1)) = U := by omega
     rw [hU, htele (U - (L + 1)), hU2]
-  have hsum_le : 0.9400 * Real.log (Real.log U / Real.log (L + 1 : ℕ)) ≤
+  have hsum_le : 0.9400 * 𝒜        (𝒜        U / 𝒜        (L + 1 : ℕ)) ≤
       ∑ k ∈ Icc (L + 1) (U - 1), (k.primeCounting : ℝ) * (1 / (k : ℝ) - 1 / ((k + 1 : ℕ) : ℝ)) := by
     rw [← hsum_int, mul_sum]
     exact sum_le_sum hterm
@@ -3153,19 +3165,19 @@ def P5 : Array Nat := #[
 
 def checkSeg (arr : Array Nat) (base m perSeg segLen segIdx : Nat) : Bool :=
   let mask := primeMask (base + 1 + segLen * segIdx) segLen
-  (List.range perSeg).all (fun r =>
+  (𝓍          perSeg).all (fun r =>
     let j := perSeg * segIdx + r
     decide (arr[j + 1]! = arr[j]! + slicePop m mask (16 * m * r)))
 
 def checkSegRange (arr : Array Nat) (base m perSeg segLen lo cnt : Nat) : Bool :=
-  (List.range cnt).all (fun i => checkSeg arr base m perSeg segLen (lo + i))
+  (𝓍          cnt).all (fun i => checkSeg arr base m perSeg segLen (lo + i))
 
 private lemma checkSegRange_at {arr : Array Nat} {base m perSeg segLen lo cnt s : Nat}
     (h : checkSegRange arr base m perSeg segLen lo cnt = true) (h1 : lo ≤ s) (h2 : s < lo + cnt) :
     checkSeg arr base m perSeg segLen s = true := by
   unfold checkSegRange at h
-  rw [List.all_eq_true] at h
-  have hmem : s - lo ∈ List.range cnt := List.mem_range.mpr (by omega)
+  rw [𝒾               ] at h
+  have hmem : s - lo ∈ 𝓍          cnt := 𝓒.mpr              (by omega)
   have hres := h (s - lo) hmem
   rwa [show lo + (s - lo) = s by omega] at hres
 
@@ -3175,16 +3187,16 @@ private lemma checkSeg_at {arr : Array Nat} {base m perSeg segLen segIdx r : Nat
       arr[perSeg * segIdx + r]! + slicePop m (primeMask (base + 1 + segLen * segIdx) segLen) (16 * m * r) := by
   unfold checkSeg at h
   dsimp only at h
-  rw [List.all_eq_true] at h
-  have hres := h r (List.mem_range.mpr hr)
+  rw [𝒾               ] at h
+  have hres := h r (𝓒.mpr              hr)
   exact decide_eq_true_eq.mp hres
 
 private theorem tier_correct {arr : Array Nat} {base m perSeg segLen numSegs : Nat}
     (hm : 16 * m < 65535) (hper : 0 < perSeg) (hseg : perSeg * (16 * m) = segLen)
     (hlo : 1 ≤ base) (hhi : base + 1 + segLen * numSegs ≤ 14137600)
-    (h0 : arr[0]! = Nat.primeCounting base)
+    (h0 : arr[0]! = 𝒢                 base)
     (hall : ∀ s < numSegs, checkSeg arr base m perSeg segLen s = true) :
-    ∀ j ≤ perSeg * numSegs, arr[j]! = Nat.primeCounting (base + 16 * m * j) := by
+    ∀ j ≤ perSeg * numSegs, arr[j]! = 𝒢                 (base + 16 * m * j) := by
   intro j
   induction j with
   | zero => intro _; simpa using h0
@@ -3193,20 +3205,20 @@ private theorem tier_correct {arr : Array Nat} {base m perSeg segLen numSegs : N
     have hjlt : j < perSeg * numSegs := by omega
     let s := j / perSeg
     let r := j % perSeg
-    have hs : s < numSegs := (Nat.div_lt_iff_lt_mul hper).mpr (by rw [Nat.mul_comm]; exact hjlt)
-    have hr : r < perSeg := Nat.mod_lt j hper
-    have hj_eq : perSeg * s + r = j := Nat.div_add_mod j perSeg
+    have hs : s < numSegs := (𝓚                     hper).mpr (by rw [𝒿           ]; exact hjlt)
+    have hr : r < perSeg := 𝓻          j hper
+    have hj_eq : perSeg * s + r = j := 𝓛               j perSeg
     have hstep := checkSeg_at (hall s hs) hr
     rw [hj_eq] at hstep
     rw [hstep, ih (by omega)]
     have hsub : 16 * m * r + 16 * m ≤ segLen := by
-      have : 16 * m * (r + 1) ≤ 16 * m * perSeg := Nat.mul_le_mul_left _ (by omega)
-      rw [Nat.mul_comm] at hseg
-      rw [Nat.mul_succ] at this
+      have : 16 * m * (r + 1) ≤ 16 * m * perSeg := 𝓊                   _ (by omega)
+      rw [𝒿           ] at hseg
+      rw [𝓢           ] at this
       omega
     have hseg_hi : base + 1 + segLen * s + segLen ≤ 14137600 := by
-      have : segLen * (s + 1) ≤ segLen * numSegs := Nat.mul_le_mul_left _ (by omega)
-      rw [Nat.mul_succ] at this
+      have : segLen * (s + 1) ≤ segLen * numSegs := 𝓊                   _ (by omega)
+      rw [𝓢           ] at this
       omega
     have hcor := slicePop_correct (lo := base + 1 + segLen * s) (len := segLen)
       (m := m) (off := 16 * m * r) hm (by omega) hseg_hi hsub
@@ -3214,19 +3226,19 @@ private theorem tier_correct {arr : Array Nat} {base m perSeg segLen numSegs : N
       have hmul : segLen * s = 16 * m * (perSeg * s) := by
         rw [← hseg]; ring
       have hmul2 : 16 * m * j = 16 * m * (perSeg * s) + 16 * m * r := by
-        rw [← hj_eq, Nat.mul_add]
+        rw [← hj_eq, 𝔭          ]
       omega
     have hidx2 : base + 16 * m * j + 1 + 16 * m = base + 16 * m * (j + 1) + 1 := by
-      rw [Nat.mul_succ]; omega
+      rw [𝓢           ]; omega
     rw [hidx, hidx2] at hcor
-    simpa only [Nat.primeCounting] using hcor.symm
+    simpa only [𝒢                ] using hcor.symm
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 40000 in
 private def p1Check : PLift (checkSegRange P1 8192 4 128 8192 0 1 = true) := ⟨by decide +kernel⟩
 
-theorem P1_correct : ∀ j ≤ 128, P1[j]! = Nat.primeCounting (8192 + 64 * j) := by
-  have h0 : P1[0]! = Nat.primeCounting 8192 := by
+theorem P1_correct : ∀ j ≤ 128, P1[j]! = 𝒢                 (8192 + 64 * j) := by
+  have h0 : P1[0]! = 𝒢                 8192 := by
     rw [← exactPiSmall_correct (by decide : 8192 ≤ 8192)]; decide +kernel
   exact tier_correct (m := 4) (perSeg := 128) (segLen := 8192) (numSegs := 1)
     (by decide) (by decide) (by decide) (by decide) (by decide) h0
@@ -3236,8 +3248,8 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 40000 in
 private def p2Check : PLift (checkSegRange P2 16384 8 128 16384 0 3 = true) := ⟨by decide +kernel⟩
 
-theorem P2_correct : ∀ j ≤ 384, P2[j]! = Nat.primeCounting (16384 + 128 * j) := by
-  have h0 : P2[0]! = Nat.primeCounting 16384 := by
+theorem P2_correct : ∀ j ≤ 384, P2[j]! = 𝒢                 (16384 + 128 * j) := by
+  have h0 : P2[0]! = 𝒢                 16384 := by
     have h1 := P1_correct 128 le_rfl
     have h2 : P2[0]! = P1[128]! := by decide +kernel
     simpa using h2.trans h1
@@ -3249,8 +3261,8 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 40000 in
 private def p3Check : PLift (checkSegRange P3 65536 32 32 16384 0 16 = true) := ⟨by decide +kernel⟩
 
-theorem P3_correct : ∀ j ≤ 512, P3[j]! = Nat.primeCounting (65536 + 512 * j) := by
-  have h0 : P3[0]! = Nat.primeCounting 65536 := by
+theorem P3_correct : ∀ j ≤ 512, P3[j]! = 𝒢                 (65536 + 512 * j) := by
+  have h0 : P3[0]! = 𝒢                 65536 := by
     have h1 := P2_correct 384 le_rfl
     have h2 : P3[0]! = P2[384]! := by decide +kernel
     simpa using h2.trans h1
@@ -3283,8 +3295,8 @@ set_option maxRecDepth 40000 in
 private def p4Batch5 : PLift (checkSegRange P4 327680 256 4 16384 90 18 = true) := ⟨by decide +kernel⟩
 
 
-theorem P4_correct : ∀ j ≤ 432, P4[j]! = Nat.primeCounting (327680 + 4096 * j) := by
-  have h0 : P4[0]! = Nat.primeCounting 327680 := by
+theorem P4_correct : ∀ j ≤ 432, P4[j]! = 𝒢                 (327680 + 4096 * j) := by
+  have h0 : P4[0]! = 𝒢                 327680 := by
     have h1 := P3_correct 512 le_rfl
     have h2 : P4[0]! = P3[512]! := by decide +kernel
     simpa using h2.trans h1
@@ -3300,7 +3312,7 @@ theorem P4_correct : ∀ j ≤ 432, P4[j]! = Nat.primeCounting (327680 + 4096 * 
   · exact checkSegRange_at p4Batch5.down (by omega) (by omega)
 
 def checkP5Batch (lo cnt : Nat) : Bool :=
-  (List.range cnt).all (fun i =>
+  (𝓍          cnt).all (fun i =>
     let j := lo + i
     decide (P5[j + 1]! = P5[j]! + count16k (2097153 + 16384 * j)))
 
@@ -3308,8 +3320,8 @@ private lemma checkP5Batch_at {lo cnt j : Nat}
     (h : checkP5Batch lo cnt = true) (h1 : lo ≤ j) (h2 : j < lo + cnt) :
     P5[j + 1]! = P5[j]! + count16k (2097153 + 16384 * j) := by
   unfold checkP5Batch at h
-  rw [List.all_eq_true] at h
-  have hres := h (j - lo) (List.mem_range.mpr (by omega))
+  rw [𝒾               ] at h
+  have hres := h (j - lo) (𝓒.mpr              (by omega))
   dsimp only at hres
   rw [show lo + (j - lo) = j by omega] at hres
   exact decide_eq_true_eq.mp hres
@@ -3470,7 +3482,7 @@ private lemma P5_step : ∀ j < 732, P5[j + 1]! = P5[j]! + count16k (2097153 + 1
   · exact checkP5Batch_at p5Batch28.down (by omega) (by omega)
   · exact checkP5Batch_at p5Batch29.down (by omega) (by omega)
 
-theorem P5_correct : ∀ j ≤ 732, P5[j]! = Nat.primeCounting (2097152 + 16384 * j) := by
+theorem P5_correct : ∀ j ≤ 732, P5[j]! = 𝒢                 (2097152 + 16384 * j) := by
   intro j
   induction j with
   | zero =>
@@ -3484,7 +3496,7 @@ theorem P5_correct : ∀ j ≤ 732, P5[j]! = Nat.primeCounting (2097152 + 16384 
     have hcor := count16k_correct (lo := 2097153 + 16384 * j) (by omega) (by omega)
     rw [show 2097153 + 16384 * j + 16384 = 2097152 + 16384 * (j + 1) + 1 by omega] at hcor
     have hlo : (2097153 + 16384 * j).primeCounting' = (2097152 + 16384 * j).primeCounting := by
-      rw [Nat.primeCounting, show 2097153 + 16384 * j = 2097152 + 16384 * j + 1 by omega]
+      rw [𝒢                , show 2097153 + 16384 * j = 2097152 + 16384 * j + 1 by omega]
     rw [hlo] at hcor
     exact hcor.symm
 
@@ -3492,16 +3504,16 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 40000 in
 private def pi10MCheck : PLift (P5[482]! + countBlock 360 9994241 = 664579) := ⟨by decide +kernel⟩
 
-theorem pi_10M_eq : Nat.primeCounting 10000000 = 664579 := by
+theorem pi_10M_eq : 𝒢                 10000000 = 664579 := by
   have h1 := P5_correct 482 (by decide)
   have h2 := countBlock_correct (m := 360) (lo := 9994241) (by decide) (by decide) (by decide)
   have h3 := pi10MCheck.down
   have hidx1 : 2097152 + 16384 * 482 = 9994240 := by decide
   rw [hidx1] at h1
-  have h4 : Nat.primeCounting' 10000001 = Nat.primeCounting' 9994241 + countBlock 360 9994241 := h2
-  change Nat.primeCounting' 10000001 = 664579
+  have h4 : 𝒰                  10000001 = 𝒰                  9994241 + countBlock 360 9994241 := h2
+  change 𝒰                  10000001 = 664579
   rw [h4]
-  change P5[482]! = Nat.primeCounting' 9994241 at h1
+  change P5[482]! = 𝒰                  9994241 at h1
   omega
 
 /- ### Lookup functions `piLoTbl` and `piHiTbl` on `[0, 14090240]` -/
@@ -3527,30 +3539,30 @@ theorem piLoTbl_le {n : Nat} (hn : n ≤ 14090240) : piLoTbl n ≤ n.primeCounti
   split_ifs with h1 h2 h3 h4 h5
   · rw [exactPiSmall_correct h1]
   · rw [P1_correct ((n - 8192) / 64) (by omega)]
-    exact Nat.monotone_primeCounting (by omega)
+    exact 𝒞                          (by omega)
   · rw [P2_correct ((n - 16384) / 128) (by omega)]
-    exact Nat.monotone_primeCounting (by omega)
+    exact 𝒞                          (by omega)
   · rw [P3_correct ((n - 65536) / 512) (by omega)]
-    exact Nat.monotone_primeCounting (by omega)
+    exact 𝒞                          (by omega)
   · rw [P4_correct ((n - 327680) / 4096) (by omega)]
-    exact Nat.monotone_primeCounting (by omega)
+    exact 𝒞                          (by omega)
   · rw [P5_correct ((n - 2097152) / 16384) (by omega)]
-    exact Nat.monotone_primeCounting (by omega)
+    exact 𝒞                          (by omega)
 
 theorem le_piHiTbl {n : Nat} (hn : n ≤ 14090240) : n.primeCounting ≤ piHiTbl n := by
   unfold piHiTbl
   split_ifs with h1 h2 h3 h4 h5
   · rw [exactPiSmall_correct h1]
   · rw [P1_correct ((n - 8192 + 63) / 64) (by omega)]
-    exact Nat.monotone_primeCounting (by omega)
+    exact 𝒞                          (by omega)
   · rw [P2_correct ((n - 16384 + 127) / 128) (by omega)]
-    exact Nat.monotone_primeCounting (by omega)
+    exact 𝒞                          (by omega)
   · rw [P3_correct ((n - 65536 + 511) / 512) (by omega)]
-    exact Nat.monotone_primeCounting (by omega)
+    exact 𝒞                          (by omega)
   · rw [P4_correct ((n - 327680 + 4095) / 4096) (by omega)]
-    exact Nat.monotone_primeCounting (by omega)
+    exact 𝒞                          (by omega)
   · rw [P5_correct ((n - 2097152 + 16383) / 16384) (by omega)]
-    exact Nat.monotone_primeCounting (by omega)
+    exact 𝒞                          (by omega)
 
 
 end ColtonTables
@@ -3584,25 +3596,25 @@ private lemma get20_pack20 : ∀ (xs : List Nat) (i : Nat),
   | cons x xs ih =>
     intro i hlt hi
     have hx : x < 1048576 := hlt x (by simp)
-    have hxs : ∀ y ∈ xs, y < 1048576 := fun y hy => hlt y (List.mem_cons_of_mem _ hy)
+    have hxs : ∀ y ∈ xs, y < 1048576 := fun y hy => hlt y (𝒦                    _ hy)
     cases i with
     | zero =>
       unfold get20 pack20
-      simp only [Nat.mul_zero, Nat.shiftRight_zero, Nat.shiftLeft_eq]
-      rw [show (2 : Nat) ^ 20 = 1048576 by decide, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hx]
+      simp only [Nat.mul_zero, Nat.shiftRight_zero, 𝓘               ]
+      rw [show (2 : Nat) ^ 20 = 1048576 by decide, Nat.add_mul_mod_self_right, 𝔖                hx]
       rfl
     | succ j =>
       have hsh : (x + (pack20 xs <<< 20)) >>> 20 = pack20 xs := by
-        rw [Nat.shiftRight_eq_div_pow, Nat.shiftLeft_eq,
+        rw [𝕀                        , 𝓘               ,
           show (2 : Nat) ^ 20 = 1048576 by decide,
-          Nat.add_mul_div_right _ _ (by decide : 0 < 1048576), Nat.div_eq_of_lt hx, Nat.zero_add]
+          Nat.add_mul_div_right _ _ (by decide : 0 < 1048576), 𝔄                hx, Nat.zero_add]
       have hget : get20 (pack20 (x :: xs)) (j + 1) = get20 (pack20 xs) j := by
         change ((x + (pack20 xs <<< 20)) >>> (20 * (j + 1))) % 1048576 = (pack20 xs >>> (20 * j)) % 1048576
         rw [show 20 * (j + 1) = 20 + 20 * j by omega, Nat.shiftRight_add, hsh]
       rw [hget, ih j hxs (by simpa using hi)]
       rfl
 
-def P0p : Nat := pack20 ((List.range 513).map (fun j => exactPiSmall (16 * j)))
+def P0p : Nat := pack20 ((𝓍          513).map (fun j => exactPiSmall (16 * j)))
 def P1p : Nat := pack20 P1.toList
 def P2p : Nat := pack20 P2.toList
 def P3p : Nat := pack20 P3.toList
@@ -3621,7 +3633,7 @@ private lemma get20_array_eq (arr : Array Nat) (n : Nat)
     (hlen : arr.toList.length = n) (hlt : arr.toList.all (fun x => decide (x < 1048576)) = true)
     {j : Nat} (hj : j < n) : get20 (pack20 arr.toList) j = arr[j]! := by
   have h1 := get20_pack20 arr.toList j
-    (fun x hx => decide_eq_true_eq.mp (List.all_eq_true.mp hlt x hx)) (hlen ▸ hj)
+    (fun x hx => decide_eq_true_eq.mp (𝒾.mp                hlt x hx)) (hlen ▸ hj)
   rw [h1]
   have hlt_a : j < arr.size := by rw [← Array.length_toList, hlen]; exact hj
   have hlt_l : j < arr.toList.length := hlen ▸ hj
@@ -3630,42 +3642,42 @@ private lemma get20_array_eq (arr : Array Nat) (n : Nat)
 
 private lemma get20_pack20_map (f : Nat → Nat) (n : Nat) (hf : ∀ i < n, f i < 1048576)
     {j : Nat} (hj : j < n) :
-    get20 (pack20 ((List.range n).map f)) j = f j := by
-  have hlt : ∀ x ∈ (List.range n).map f, x < 1048576 := by
-    intro x hx; obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hx; exact hf i (List.mem_range.mp hi)
-  have hpos : j < ((List.range n).map f).length := by simp [hj]
-  rw [get20_pack20 ((List.range n).map f) j hlt hpos, getElem!_pos ((List.range n).map f) j hpos]
-  simp [List.getElem_map, List.getElem_range]
+    get20 (pack20 ((𝓍          n).map f)) j = f j := by
+  have hlt : ∀ x ∈ (𝓍          n).map f, x < 1048576 := by
+    intro x hx; obtain ⟨i, hi, rfl⟩ := 𝓳.mp            hx; exact hf i (𝓒.mp              hi)
+  have hpos : j < ((𝓍          n).map f).length := by simp [hj]
+  rw [get20_pack20 ((𝓍          n).map f) j hlt hpos, getElem!_pos ((𝓍          n).map f) j hpos]
+  simp [𝖕               , 𝖔                 ]
 
-lemma P0p_correct {j : Nat} (hj : j ≤ 512) : get20 P0p j = Nat.primeCounting (16 * j) := by
+lemma P0p_correct {j : Nat} (hj : j ≤ 512) : get20 P0p j = 𝒢                 (16 * j) := by
   unfold P0p
   have hf : ∀ i < 513, exactPiSmall (16 * i) < 1048576 := by
     intro i hi
     rw [exactPiSmall_correct (by omega : 16 * i ≤ 8192)]
-    have hle := Nat.monotone_primeCounting (show 16 * i ≤ 8192 by omega)
-    have h8k : Nat.primeCounting 8192 = 1028 := by
+    have hle := 𝒞                          (show 16 * i ≤ 8192 by omega)
+    have h8k : 𝒢                 8192 = 1028 := by
       rw [← exactPiSmall_correct (by decide : 8192 ≤ 8192)]; decide +kernel
     omega
   rw [get20_pack20_map (fun i => exactPiSmall (16 * i)) 513 hf (by omega)]
   exact exactPiSmall_correct (by omega : 16 * j ≤ 8192)
 
-lemma P1p_correct {j : Nat} (hj : j ≤ 128) : get20 P1p j = Nat.primeCounting (8192 + 64 * j) := by
+lemma P1p_correct {j : Nat} (hj : j ≤ 128) : get20 P1p j = 𝒢                 (8192 + 64 * j) := by
   obtain ⟨h1l, h1b, _⟩ := packedBoundsCheck.down
   rw [P1p, get20_array_eq P1 129 h1l h1b (by omega), P1_correct j hj]
 
-lemma P2p_correct {j : Nat} (hj : j ≤ 384) : get20 P2p j = Nat.primeCounting (16384 + 128 * j) := by
+lemma P2p_correct {j : Nat} (hj : j ≤ 384) : get20 P2p j = 𝒢                 (16384 + 128 * j) := by
   obtain ⟨_, _, h2l, h2b, _⟩ := packedBoundsCheck.down
   rw [P2p, get20_array_eq P2 385 h2l h2b (by omega), P2_correct j hj]
 
-lemma P3p_correct {j : Nat} (hj : j ≤ 512) : get20 P3p j = Nat.primeCounting (65536 + 512 * j) := by
+lemma P3p_correct {j : Nat} (hj : j ≤ 512) : get20 P3p j = 𝒢                 (65536 + 512 * j) := by
   obtain ⟨_, _, _, _, h3l, h3b, _⟩ := packedBoundsCheck.down
   rw [P3p, get20_array_eq P3 513 h3l h3b (by omega), P3_correct j hj]
 
-lemma P4p_correct {j : Nat} (hj : j ≤ 432) : get20 P4p j = Nat.primeCounting (327680 + 4096 * j) := by
+lemma P4p_correct {j : Nat} (hj : j ≤ 432) : get20 P4p j = 𝒢                 (327680 + 4096 * j) := by
   obtain ⟨_, _, _, _, _, _, h4l, h4b, _⟩ := packedBoundsCheck.down
   rw [P4p, get20_array_eq P4 433 h4l h4b (by omega), P4_correct j hj]
 
-lemma P5p_correct {j : Nat} (hj : j ≤ 732) : get20 P5p j = Nat.primeCounting (2097152 + 16384 * j) := by
+lemma P5p_correct {j : Nat} (hj : j ≤ 732) : get20 P5p j = 𝒢                 (2097152 + 16384 * j) := by
   obtain ⟨_, _, _, _, _, _, _, _, h5l, h5b⟩ := packedBoundsCheck.down
   rw [P5p, get20_array_eq P5 733 h5l h5b (by omega), P5_correct j hj]
 
@@ -3691,23 +3703,23 @@ theorem piLoFast_le {n : Nat} (hn : n ≤ 14090240) : piLoFast n ≤ n.primeCoun
   unfold piLoFast
   split_ifs with h0 h1 h2 h3 h4 h5
   · rw [exactPiSmall_correct (by omega)]
-  · rw [P0p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P1p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P2p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P3p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P4p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P5p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
+  · rw [P0p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P1p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P2p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P3p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P4p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P5p_correct (by omega)]; exact 𝒞                          (by omega)
 
 theorem le_piHiFast {n : Nat} (hn : n ≤ 14090240) : n.primeCounting ≤ piHiFast n := by
   unfold piHiFast
   split_ifs with h0 h1 h2 h3 h4 h5
   · rw [exactPiSmall_correct (by omega)]
-  · rw [P0p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P1p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P2p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P3p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P4p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P5p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
+  · rw [P0p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P1p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P2p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P3p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P4p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P5p_correct (by omega)]; exact 𝒞                          (by omega)
 
 def piHiTblFast (n : Nat) : Nat :=
   if n ≤ 8192 then exactPiSmall n
@@ -3721,25 +3733,25 @@ theorem le_piHiTblFast {n : Nat} (hn : n ≤ 14090240) : n.primeCounting ≤ piH
   unfold piHiTblFast
   split_ifs with h1 h2 h3 h4 h5
   · rw [exactPiSmall_correct h1]
-  · rw [P1p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P2p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P3p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P4p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
-  · rw [P5p_correct (by omega)]; exact Nat.monotone_primeCounting (by omega)
+  · rw [P1p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P2p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P3p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P4p_correct (by omega)]; exact 𝒞                          (by omega)
+  · rw [P5p_correct (by omega)]; exact 𝒞                          (by omega)
 
 /- ### Zelinsky disjoint generator count + Colton verification on `[0, 14090240]` -/
 
 theorem prime_le_top {p k : Nat} (hp : p.Prime) (hd : p ∣ k) (hk : k ≠ 0) :
     p ≤ k.primeFactors.sup id :=
-  Finset.le_sup (f := id) (hp.mem_primeFactors hd hk)
+  𝕽             (f := id) (hp.mem_primeFactors hd hk)
 
 theorem product_good {k p : Nat} (hk : 0 < k ∧ 2 * k.divisors.card ∣ k) (hp : p.Prime)
     (hlt : k.primeFactors.sup id < p) : (k * p).IsRefactorable := by
   have hnd : ¬ p ∣ k := fun h => hlt.not_ge (prime_le_top hp h hk.1.ne')
   have hc : k.Coprime p := (hp.coprime_iff_not_dvd.mpr hnd).symm
-  refine ⟨Nat.mul_pos hk.1 hp.pos, ?_⟩
-  rw [Nat.Coprime.card_divisors_mul hc, hp.divisors, Finset.card_pair hp.ne_one.symm]
-  simpa [Nat.mul_comm] using dvd_mul_of_dvd_left hk.2 p
+  refine ⟨𝒶           hk.1 hp.pos, ?_⟩
+  rw [𝓐                             hc, hp.divisors, 𝔒                hp.ne_one.symm]
+  simpa [𝒿           ] using dvd_mul_of_dvd_left hk.2 p
 
 theorem maxPrime_inj {k p l q : Nat} (hk : 0 < k) (hl : 0 < l)
     (hp : p.Prime) (hq : q.Prime) (hkp : k.primeFactors.sup id < p) (hlq : l.primeFactors.sup id < q)
@@ -3749,10 +3761,10 @@ theorem maxPrime_inj {k p l q : Nat} (hk : 0 < k) (hl : 0 < l)
     have hd : r ∣ u * s := heq ▸ dvd_mul_left r v
     rcases hr.dvd_mul.mp hd with hdu | hds
     · exact (prime_le_top hr hdu hu.ne').trans hus.le
-    · exact Nat.le_of_dvd hs.pos hds
+    · exact 𝓺             hs.pos hds
   have he := le_antisymm (step hl hp hq hlq h) (step hk hq hp hkp h.symm)
   subst q
-  exact ⟨Nat.eq_of_mul_eq_mul_right hp.pos h, rfl⟩
+  exact ⟨𝔸                          hp.pos h, rfl⟩
 
 theorem seed_add_generated {B n : Nat} (hBn : B ≤ n) (G : Finset Nat)
     (hG : ∀ k ∈ G, 0 < k ∧ 2 * k.divisors.card ∣ k) :
@@ -3761,55 +3773,55 @@ theorem seed_add_generated {B n : Nat} (hBn : B ≤ n) (G : Finset Nat)
       countRefactorableNat n := by
   classical
   let seed := (Icc 1 B).filter Nat.IsRefactorable
-  let choices (k : Nat) := Nat.primesLE (n / k) \ Nat.primesLE (max (k.primeFactors.sup id) (B / k))
+  let choices (k : Nat) := 𝓾            (n / k) \ 𝓾            (max (k.primeFactors.sup id) (B / k))
   have specs {k p : Nat} (hp : p ∈ choices k) :
       p.Prime ∧ max (k.primeFactors.sup id) (B / k) < p ∧ p ≤ n / k := by
     obtain ⟨hp1, hp2⟩ := mem_sdiff.mp hp
-    obtain ⟨hp3, hp4⟩ := Nat.mem_primesLE.mp hp1
-    exact ⟨hp4, lt_of_not_ge (fun h => hp2 (Nat.mem_primesLE.mpr ⟨h, hp4⟩)), hp3⟩
+    obtain ⟨hp3, hp4⟩ := 𝒷.mp                hp1
+    exact ⟨hp4, lt_of_not_ge (fun h => hp2 (𝒷.mpr                ⟨h, hp4⟩)), hp3⟩
   have hs (k : Nat) :
       (n / k).primeCounting - (max (k.primeFactors.sup id) (B / k)).primeCounting ≤ (choices k).card := by
-    rw [← Nat.primesLE_card_eq_primeCounting, ← Nat.primesLE_card_eq_primeCounting,
-      show (choices k).card = _ from Finset.card_sdiff ..]
-    exact Nat.sub_le_sub_left (Finset.card_le_card Finset.inter_subset_left) _
+    rw [← 𝒸                                 , ← 𝒸                                 ,
+      show (choices k).card = _ from 𝔦                 ..]
+    exact 𝔢                   (𝓦                   𝔐                       ) _
   let products := G.sigma choices
   have hpgt {k p : Nat} (hk : 0 < k) (hp : max (k.primeFactors.sup id) (B / k) < p) : B < k * p := by
-    have h := (Nat.div_lt_iff_lt_mul hk).mp ((le_max_right _ _).trans_lt hp)
-    simpa [Nat.mul_comm] using h
+    have h := (𝓚                     hk).mp ((le_max_right _ _).trans_lt hp)
+    simpa [𝒿           ] using h
   let f : Nat ⊕ (Σ _k : Nat, Nat) → Nat := Sum.elim id (fun t => t.1 * t.2)
   calc
     _ ≤ seed.card + products.card := by
       dsimp only [products]
-      rw [Finset.card_sigma]
-      exact Nat.add_le_add_left (Finset.sum_le_sum (fun k _ => hs k)) _
-    _ = (seed.disjSum products).card := (Finset.card_disjSum _ _).symm
+      rw [𝔥                ]
+      exact Nat.add_le_add_left (𝒯                 (fun k _ => hs k)) _
+    _ = (seed.disjSum products).card := (𝖄                   _ _).symm
     _ ≤ _ := by
       unfold countRefactorableNat
-      apply Finset.card_le_card_of_injOn f
+      apply 𝖃                            f
       · rintro (a | ⟨k, p⟩) h
-        · have ha := Finset.mem_filter.mp (Finset.inl_mem_disjSum.mp h)
+        · have ha := 𝓉.mp                 (𝔔.mp                      h)
           exact mem_filter.mpr ⟨mem_Icc.mpr ⟨(mem_Icc.mp ha.1).1, (mem_Icc.mp ha.1).2.trans hBn⟩, ha.2⟩
-        · obtain ⟨hk, hp⟩ := Finset.mem_sigma.mp (Finset.inr_mem_disjSum.mp h)
+        · obtain ⟨hk, hp⟩ := 𝒽.mp                (𝓩.mp                      h)
           obtain ⟨hpp, hpl, hpu⟩ := specs hp
           have hgen := hG k hk
           have hgood := product_good hgen hpp ((le_max_left _ _).trans_lt hpl)
           refine mem_filter.mpr ⟨mem_Icc.mpr ⟨hgood.1, ?_⟩, hgood⟩
           change k * p ≤ n
-          simpa only [Nat.mul_comm p k] using (Nat.le_div_iff_mul_le hgen.1).mp hpu
+          simpa only [𝒿            p k] using (𝒲                     hgen.1).mp hpu
       · rintro (a | ⟨k, p⟩) ha (b | ⟨l, q⟩) hb heq
         · exact congrArg Sum.inl heq
-        · have ha' := (mem_Icc.mp (mem_filter.mp (Finset.inl_mem_disjSum.mp ha)).1).2
-          obtain ⟨hl, hq⟩ := Finset.mem_sigma.mp (Finset.inr_mem_disjSum.mp hb)
+        · have ha' := (mem_Icc.mp (mem_filter.mp (𝔔.mp                      ha)).1).2
+          obtain ⟨hl, hq⟩ := 𝒽.mp                (𝓩.mp                      hb)
           have hgt : B < l * q := hpgt (hG l hl).1 (specs hq).2.1
           change a = l * q at heq
           omega
-        · have hb' := (mem_Icc.mp (mem_filter.mp (Finset.inl_mem_disjSum.mp hb)).1).2
-          obtain ⟨hk, hp⟩ := Finset.mem_sigma.mp (Finset.inr_mem_disjSum.mp ha)
+        · have hb' := (mem_Icc.mp (mem_filter.mp (𝔔.mp                      hb)).1).2
+          obtain ⟨hk, hp⟩ := 𝒽.mp                (𝓩.mp                      ha)
           have hgt : B < k * p := hpgt (hG k hk).1 (specs hp).2.1
           change k * p = b at heq
           omega
-        · obtain ⟨hk, hp⟩ := Finset.mem_sigma.mp (Finset.inr_mem_disjSum.mp ha)
-          obtain ⟨hl, hq⟩ := Finset.mem_sigma.mp (Finset.inr_mem_disjSum.mp hb)
+        · obtain ⟨hk, hp⟩ := 𝒽.mp                (𝓩.mp                      ha)
+          obtain ⟨hl, hq⟩ := 𝒽.mp                (𝓩.mp                      hb)
           obtain ⟨rfl, rfl⟩ := maxPrime_inj (hG k hk).1 (hG l hl).1 (specs hp).1 (specs hq).1
             ((le_max_left _ _).trans_lt (specs hp).2.1) ((le_max_left _ _).trans_lt (specs hq).2.1) heq
           rfl
@@ -3880,7 +3892,7 @@ private lemma gens10kInfo_valid :
   decide +kernel
 
 private lemma nodup_of_isChain_lt {L : List Nat} (h : L.IsChain (· < ·)) : L.Nodup :=
-  List.Pairwise.nodup (List.isChain_iff_pairwise.mp h)
+  𝔱                   (𝔹.mp                         h)
 
 private def checkGridStep (a b : Nat) : Bool :=
   let lb := 307 + (gens10kInfo.map (fun t =>
@@ -3909,11 +3921,11 @@ private lemma info_sum_le_finset_sum {L : List (Nat × Nat × Nat)}
   induction L with
   | nil => simp
   | cons x xs ih =>
-    simp only [List.map_cons] at hnd ⊢
-    obtain ⟨hx, hnd'⟩ := List.nodup_cons.mp hnd
-    simp only [List.sum_cons, List.toFinset_cons]
-    rw [Finset.sum_insert (by simp [hx])]
-    exact Nat.add_le_add (hfg x (by simp)) (ih hnd' (fun t ht => hfg t (List.mem_cons_of_mem _ ht)))
+    simp only [𝒻            ] at hnd ⊢
+    obtain ⟨hx, hnd'⟩ := 𝔘.mp               hnd
+    simp only [𝒹            , 𝔣                 ]
+    rw [𝔏                 (by simp [hx])]
+    exact 𝔊              (hfg x (by simp)) (ih hnd' (fun t ht => hfg t (𝒦                    _ ht)))
 
 private lemma grid_step_sound {a b : Nat} (ha : 4096 ≤ a) (_hab : a ≤ b) (hb : b ≤ 14090240)
     (hchk : checkGridStep a b = true) :
@@ -3922,13 +3934,13 @@ private lemma grid_step_sound {a b : Nat} (ha : 4096 ≤ a) (_hab : a ≤ b) (hb
   have hnd : (gens10kInfo.map Prod.fst).Nodup := nodup_of_isChain_lt gens10kInfo_valid.1
   have hgen : ∀ k ∈ (gens10kInfo.map Prod.fst).toFinset, 0 < k ∧ 2 * k.divisors.card ∣ k := by
     intro k hk
-    obtain ⟨t, htL, rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hk)
-    have hall := List.all_eq_true.mp gens10kInfo_valid.2 t htL
+    obtain ⟨t, htL, rfl⟩ := 𝓳.mp            (𝓀.mp                 hk)
+    have hall := 𝒾.mp                gens10kInfo_valid.2 t htL
     obtain ⟨hk0, hk10k, hmod, _, _⟩ := decide_eq_true_eq.mp hall
     have hspec := fastTauTop_spec primesLe100_prime primesLe100_nodup primesLe100_cov
       hk0 (by omega : t.1 < 2 ^ 14) (by omega : t.1 < 101 * 101)
     rw [hspec.1] at hmod
-    exact ⟨hk0, Nat.dvd_of_mod_eq_zero hmod⟩
+    exact ⟨hk0, 𝓖                      hmod⟩
   have hseed := seed_add_generated (B := 4096) (n := a) ha (gens10kInfo.map Prod.fst).toFinset hgen
   rw [countRefactorableNat_4096] at hseed
   have hsum : (gens10kInfo.map (fun t =>
@@ -3939,24 +3951,24 @@ private lemma grid_step_sound {a b : Nat} (ha : 4096 ≤ a) (_hab : a ≤ b) (hb
     refine info_sum_le_finset_sum hnd _ _ fun t htL => ?_
     dsimp only
     split_ifs with hq
-    · exact Nat.zero_le _
-    · have hall := List.all_eq_true.mp gens10kInfo_valid.2 t htL
+    · exact 𝕒           _
+    · have hall := 𝒾.mp                gens10kInfo_valid.2 t htL
       obtain ⟨hk0, hk10k, _, hcut, hpiCut⟩ := decide_eq_true_eq.mp hall
       have hspec := fastTauTop_spec primesLe100_prime primesLe100_nodup primesLe100_cov
         hk0 (by omega : t.1 < 2 ^ 14) (by omega : t.1 < 101 * 101)
       have htop_le : t.1.primeFactors.sup id ≤ t.1 := by
-        apply Finset.sup_le; intro p hp
-        exact Nat.le_of_dvd hk0 (Nat.dvd_of_mem_primeFactors hp)
+        apply 𝔴            ; intro p hp
+        exact 𝓺             hk0 (𝔵                           hp)
       rw [hpiCut, hspec.2]
-      exact tsub_le_tsub (piLoFast_le (by have := Nat.div_le_self a t.1; omega))
-        (le_piHiFast (by have := Nat.div_le_self 4096 t.1; omega))
+      exact tsub_le_tsub (piLoFast_le (by have := 𝔇               a t.1; omega))
+        (le_piHiFast (by have := 𝔇               4096 t.1; omega))
   unfold checkGridStep at hchk
   have hchk' := decide_eq_true_eq.mp hchk
   have hpi : n.primeCounting ≤ piHiFast b :=
-    (Nat.monotone_primeCounting hnb).trans (le_piHiFast hb)
+    (𝒞                          hnb).trans (le_piHiFast hb)
   have href : countRefactorableNat a ≤ countRefactorableNat n := by
     unfold countRefactorableNat
-    exact Finset.card_le_card (Finset.filter_subset_filter _ (Finset.Icc_subset_Icc_right han))
+    exact 𝓦                   (𝕾                           _ (𝖅                           han))
   omega
 
 private lemma grid_chain_sound :
@@ -3972,12 +3984,12 @@ private lemma grid_chain_sound :
     rcases rest with _ | ⟨y, rest'⟩
     · intro _ _ hlen; simp at hlen
     · intro a b _ h1 h2 ha hb hch hok n hn1 hn2
-      simp only [List.head?_cons, Option.some.injEq] at h1
+      simp only [𝔯              , 𝓸                ] at h1
       subst h1
-      obtain ⟨hxy, hch'⟩ := List.isChain_cons_cons.mp hch
+      obtain ⟨hxy, hch'⟩ := 𝓈.mp                      hch
       unfold checkGridList at hok
-      obtain ⟨hstep, hok'⟩ := Bool.and_eq_true _ _ |>.mp hok
-      have hlast' : (y :: rest').getLast? = some b := by simpa [List.getLast?_cons_cons] using h2
+      obtain ⟨hstep, hok'⟩ := 𝓇                _ _ |>.mp hok
+      have hlast' : (y :: rest').getLast? = some b := by simpa [𝓼                      ] using h2
       have hyb : y ≤ b := by
         have hmem : ∀ (M : List Nat) (u v : Nat),
             M.head? = some u → M.getLast? = some v → M.IsChain (· ≤ ·) → u ≤ v := by
@@ -3989,15 +4001,15 @@ private lemma grid_chain_sound :
             · intro u v hu hv _; simp at hu hv; subst hu; subst hv; exact le_rfl
             · intro u v hu hv hc
               simp at hu; subst hu
-              have h01 := (List.isChain_cons_cons.mp hc).1
-              have h1v := ihM u1 v rfl (by simpa [List.getLast?_cons_cons] using hv)
-                (List.isChain_cons_cons.mp hc).2
+              have h01 := (𝓈.mp                      hc).1
+              have h1v := ihM u1 v rfl (by simpa [𝓼                      ] using hv)
+                (𝓈.mp                      hc).2
               omega
         exact hmem (y :: rest') y b rfl hlast' hch'
       by_cases hny : n ≤ y
       · exact grid_step_sound ha hxy (hyb.trans hb) hstep n hn1 hny
       · rcases rest' with _ | ⟨z, rest''⟩
-        · simp only [List.getLast?_singleton, Option.some.injEq] at hlast'
+        · simp only [𝕃                      , 𝓸                ] at hlast'
           subst hlast'; omega
         · exact ih y b (by simp) rfl hlast' (by omega) hb hch' hok' n (by omega) hn2
 
@@ -4012,10 +4024,10 @@ theorem colton_le_14M : ∀ n ≤ 14090240, n.primeCounting ≤ 2 * countRefacto
 
 private lemma f1_interval_sound {a b : Nat} {x : ℝ} (ha : 101 ≤ a) (hax : (a : ℝ) ≤ x) (hxb : x ≤ b)
     (hchk : 9400 * b * logScale * (logNatLo a + logScale) ≤ 10000 * a.primeCounting * (logNatLo a) ^ 2) :
-    0.9400 * (x / Real.log x + x / (Real.log x) ^ 2) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ) := by
+    0.9400 * (x / 𝒜        x + x / (𝒜        x) ^ 2) ≤ (𝒢                 ⌊x⌋₊ : ℝ) := by
   have ha1 : 1 ≤ a := by omega
   have hlog_lo := (logRatBounds_correct (a := a) (b := 1) le_rfl ha1).1
-  simp only [Nat.cast_one, div_one] at hlog_lo
+  simp only [𝓏           , div_one] at hlog_lo
   have hL_pos : 0 < logNatLo a := by
     by_contra h0
     have hL0 : logNatLo a = 0 := by omega
@@ -4029,20 +4041,20 @@ private lemma f1_interval_sound {a b : Nat} {x : ℝ} (ha : 101 ≤ a) (hax : (a
     omega
   have hS_pos : (0 : ℝ) < logScale := by norm_num [logScale]
   have hLR_pos : (0 : ℝ) < (logNatLo a : ℝ) / logScale := by positivity
-  have hlogx_ge : (logNatLo a : ℝ) / logScale ≤ Real.log x :=
-    hlog_lo.trans (Real.log_le_log (by exact_mod_cast (show 0 < a by omega)) hax)
-  have hlogx_pos : 0 < Real.log x := lt_of_lt_of_le hLR_pos hlogx_ge
-  have h1 : x / Real.log x ≤ (b : ℝ) / ((logNatLo a : ℝ) / logScale) := by
-    calc x / Real.log x ≤ (b : ℝ) / Real.log x := div_le_div_of_nonneg_right hxb hlogx_pos.le
+  have hlogx_ge : (logNatLo a : ℝ) / logScale ≤ 𝒜        x :=
+    hlog_lo.trans (𝒬               (by exact_mod_cast (show 0 < a by omega)) hax)
+  have hlogx_pos : 0 < 𝒜        x := lt_of_lt_of_le hLR_pos hlogx_ge
+  have h1 : x / 𝒜        x ≤ (b : ℝ) / ((logNatLo a : ℝ) / logScale) := by
+    calc x / 𝒜        x ≤ (b : ℝ) / 𝒜        x := div_le_div_of_nonneg_right hxb hlogx_pos.le
       _ ≤ (b : ℝ) / ((logNatLo a : ℝ) / logScale) :=
-          div_le_div_of_nonneg_left (Nat.cast_nonneg b) hLR_pos hlogx_ge
-  have h2 : x / (Real.log x) ^ 2 ≤ (b : ℝ) / ((logNatLo a : ℝ) / logScale) ^ 2 := by
-    have hsq : ((logNatLo a : ℝ) / logScale) ^ 2 ≤ (Real.log x) ^ 2 :=
+          div_le_div_of_nonneg_left (𝒥               b) hLR_pos hlogx_ge
+  have h2 : x / (𝒜        x) ^ 2 ≤ (b : ℝ) / ((logNatLo a : ℝ) / logScale) ^ 2 := by
+    have hsq : ((logNatLo a : ℝ) / logScale) ^ 2 ≤ (𝒜        x) ^ 2 :=
       pow_le_pow_left₀ hLR_pos.le hlogx_ge 2
-    calc x / (Real.log x) ^ 2 ≤ (b : ℝ) / (Real.log x) ^ 2 :=
+    calc x / (𝒜        x) ^ 2 ≤ (b : ℝ) / (𝒜        x) ^ 2 :=
           div_le_div_of_nonneg_right hxb (by positivity)
       _ ≤ (b : ℝ) / ((logNatLo a : ℝ) / logScale) ^ 2 :=
-          div_le_div_of_nonneg_left (Nat.cast_nonneg b) (by positivity) hsq
+          div_le_div_of_nonneg_left (𝒥               b) (by positivity) hsq
   have hchkR : (9400 : ℝ) * b * logScale * ((logNatLo a : ℝ) + logScale) ≤
       10000 * (a.primeCounting : ℝ) * (logNatLo a : ℝ) ^ 2 := by exact_mod_cast hchk
   have h3 : 0.9400 * ((b : ℝ) / ((logNatLo a : ℝ) / logScale) +
@@ -4056,35 +4068,35 @@ private lemma f1_interval_sound {a b : Nat} {x : ℝ} (ha : 101 ≤ a) (hax : (a
       field_simp; ring
     rw [heq, div_le_iff₀ (by positivity)]
     linarith
-  have hpi : (a.primeCounting : ℝ) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ) := by
-    exact_mod_cast Nat.monotone_primeCounting (Nat.le_floor hax)
+  have hpi : (a.primeCounting : ℝ) ≤ (𝒢                 ⌊x⌋₊ : ℝ) := by
+    exact_mod_cast 𝒞                          (𝓪            hax)
   linarith
 
 private lemma f2_interval_sound {a b : Nat} {x : ℝ} (ha : 2000 ≤ a) (hax : (a : ℝ) ≤ x) (hxb : x ≤ b)
     (hgt : logScale < logNatLo a)
     (hchk : 990 * b * logScale ≤ 1000 * a.primeCounting * (logNatLo a - logScale)) :
-    0.990 * (x / (Real.log x - 1)) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ) := by
+    0.990 * (x / (𝒜        x - 1)) ≤ (𝒢                 ⌊x⌋₊ : ℝ) := by
   have ha1 : 1 ≤ a := by omega
   have hlog_lo := (logRatBounds_correct (a := a) (b := 1) le_rfl ha1).1
-  simp only [Nat.cast_one, div_one] at hlog_lo
+  simp only [𝓏           , div_one] at hlog_lo
   have hS_pos : (0 : ℝ) < logScale := by norm_num [logScale]
   have hd_pos : (0 : ℝ) < ((logNatLo a - logScale : Nat) : ℝ) :=
-    Nat.cast_pos.mpr (by omega)
+    𝓂.mpr            (by omega)
   have hL_sub_pos : (0 : ℝ) < ((logNatLo a - logScale : Nat) : ℝ) / logScale :=
     div_pos hd_pos hS_pos
-  have hlogx_ge : ((logNatLo a - logScale : Nat) : ℝ) / logScale ≤ Real.log x - 1 := by
-    have h1 : (logNatLo a : ℝ) / logScale ≤ Real.log x :=
-      hlog_lo.trans (Real.log_le_log (by exact_mod_cast (show 0 < a by omega)) hax)
+  have hlogx_ge : ((logNatLo a - logScale : Nat) : ℝ) / logScale ≤ 𝒜        x - 1 := by
+    have h1 : (logNatLo a : ℝ) / logScale ≤ 𝒜        x :=
+      hlog_lo.trans (𝒬               (by exact_mod_cast (show 0 < a by omega)) hax)
     have hcast : ((logNatLo a - logScale : Nat) : ℝ) = (logNatLo a : ℝ) - logScale := by
-      rw [Nat.cast_sub (by omega)]
+      rw [𝔪            (by omega)]
     rw [hcast, sub_div, div_self hS_pos.ne']
     linarith
-  have hlogx1_pos : 0 < Real.log x - 1 := lt_of_lt_of_le hL_sub_pos hlogx_ge
-  have h1 : x / (Real.log x - 1) ≤ (b : ℝ) / (((logNatLo a - logScale : Nat) : ℝ) / logScale) := by
-    calc x / (Real.log x - 1) ≤ (b : ℝ) / (Real.log x - 1) :=
+  have hlogx1_pos : 0 < 𝒜        x - 1 := lt_of_lt_of_le hL_sub_pos hlogx_ge
+  have h1 : x / (𝒜        x - 1) ≤ (b : ℝ) / (((logNatLo a - logScale : Nat) : ℝ) / logScale) := by
+    calc x / (𝒜        x - 1) ≤ (b : ℝ) / (𝒜        x - 1) :=
           div_le_div_of_nonneg_right hxb hlogx1_pos.le
       _ ≤ (b : ℝ) / (((logNatLo a - logScale : Nat) : ℝ) / logScale) :=
-          div_le_div_of_nonneg_left (Nat.cast_nonneg b) hL_sub_pos hlogx_ge
+          div_le_div_of_nonneg_left (𝒥               b) hL_sub_pos hlogx_ge
   have hchkR : (990 : ℝ) * b * logScale ≤
       1000 * (a.primeCounting : ℝ) * ((logNatLo a - logScale : Nat) : ℝ) := by exact_mod_cast hchk
   have h2 : 0.990 * ((b : ℝ) / (((logNatLo a - logScale : Nat) : ℝ) / logScale)) ≤ (a.primeCounting : ℝ) := by
@@ -4093,33 +4105,33 @@ private lemma f2_interval_sound {a b : Nat} {x : ℝ} (ha : 2000 ≤ a) (hax : (
       field_simp; ring
     rw [heq, div_le_iff₀ (mul_pos (by norm_num) hd_pos)]
     linarith
-  have hpi : (a.primeCounting : ℝ) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ) := by
-    exact_mod_cast Nat.monotone_primeCounting (Nat.le_floor hax)
+  have hpi : (a.primeCounting : ℝ) ≤ (𝒢                 ⌊x⌋₊ : ℝ) := by
+    exact_mod_cast 𝒞                          (𝓪            hax)
   linarith
 
 private def checkF1Step (lo step cnt : Nat) : Bool :=
-  (List.range cnt).all (fun i =>
+  (𝓍          cnt).all (fun i =>
     let a := lo + step * i
     let b := a + step
     let L := logNatLo a
     decide (9400 * b * logScale * (L + logScale) ≤ 10000 * exactPiSmall a * L * L))
 
 private def checkF2Step (lo step cnt : Nat) : Bool :=
-  (List.range cnt).all (fun i =>
+  (𝓍          cnt).all (fun i =>
     let a := lo + step * i
     let b := a + step
     let L := logNatLo a
     decide (logScale < L ∧ 990 * b * logScale ≤ 1000 * exactPiSmall a * (L - logScale)))
 
 private def checkF1Packed (tbl base step cnt : Nat) : Bool :=
-  (List.range cnt).all (fun j =>
+  (𝓍          cnt).all (fun j =>
     let a := base + step * j
     let b := a + step
     let L := logNatLo a
     decide (9400 * b * logScale * (L + logScale) ≤ 10000 * get20 tbl j * L * L))
 
 private def checkF2Packed (tbl base step cnt : Nat) : Bool :=
-  (List.range cnt).all (fun j =>
+  (𝓍          cnt).all (fun j =>
     let a := base + step * j
     let b := a + step
     let L := logNatLo a
@@ -4166,8 +4178,8 @@ private lemma checkF1Step_at {lo step cnt j : Nat}
     9400 * (lo + step * j + step) * logScale * (logNatLo (lo + step * j) + logScale) ≤
       10000 * exactPiSmall (lo + step * j) * (logNatLo (lo + step * j)) ^ 2 := by
   unfold checkF1Step at h
-  rw [List.all_eq_true] at h
-  have hres := decide_eq_true_eq.mp (h j (List.mem_range.mpr hj))
+  rw [𝒾               ] at h
+  have hres := decide_eq_true_eq.mp (h j (𝓒.mpr              hj))
   simpa [sq, mul_assoc] using hres
 
 private lemma checkF2Step_at {lo step cnt j : Nat}
@@ -4176,16 +4188,16 @@ private lemma checkF2Step_at {lo step cnt j : Nat}
     990 * (lo + step * j + step) * logScale ≤
       1000 * exactPiSmall (lo + step * j) * (logNatLo (lo + step * j) - logScale) := by
   unfold checkF2Step at h
-  rw [List.all_eq_true] at h
-  exact decide_eq_true_eq.mp (h j (List.mem_range.mpr hj))
+  rw [𝒾               ] at h
+  exact decide_eq_true_eq.mp (h j (𝓒.mpr              hj))
 
 private lemma checkF1Packed_at {tbl base step cnt j : Nat}
     (h : checkF1Packed tbl base step cnt = true) (hj : j < cnt) :
     9400 * (base + step * j + step) * logScale * (logNatLo (base + step * j) + logScale) ≤
       10000 * get20 tbl j * (logNatLo (base + step * j)) ^ 2 := by
   unfold checkF1Packed at h
-  rw [List.all_eq_true] at h
-  have hres := decide_eq_true_eq.mp (h j (List.mem_range.mpr hj))
+  rw [𝒾               ] at h
+  have hres := decide_eq_true_eq.mp (h j (𝓒.mpr              hj))
   simpa [sq, mul_assoc] using hres
 
 private lemma checkF2Packed_at {tbl base step cnt j : Nat}
@@ -4193,16 +4205,16 @@ private lemma checkF2Packed_at {tbl base step cnt j : Nat}
     logScale < logNatLo (base + step * j) ∧
     990 * (base + step * j + step) * logScale ≤ 1000 * get20 tbl j * (logNatLo (base + step * j) - logScale) := by
   unfold checkF2Packed at h
-  rw [List.all_eq_true] at h
-  exact decide_eq_true_eq.mp (h j (List.mem_range.mpr hj))
+  rw [𝒾               ] at h
+  exact decide_eq_true_eq.mp (h j (𝓒.mpr              hj))
 
 private lemma f1_floor_step {a b : Nat} {x : ℝ} (ha : 101 ≤ a) (hx0 : 0 ≤ x)
     (ham : a ≤ ⌊x⌋₊) (hmb : ⌊x⌋₊ + 1 ≤ b)
     (hchk : 9400 * b * logScale * (logNatLo a + logScale) ≤ 10000 * a.primeCounting * (logNatLo a) ^ 2) :
-    0.9400 * (x / Real.log x + x / (Real.log x) ^ 2) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ) := by
-  have hax : (a : ℝ) ≤ x := le_trans (by exact_mod_cast ham) (Nat.floor_le hx0)
+    0.9400 * (x / 𝒜        x + x / (𝒜        x) ^ 2) ≤ (𝒢                 ⌊x⌋₊ : ℝ) := by
+  have hax : (a : ℝ) ≤ x := le_trans (by exact_mod_cast ham) (𝓫            hx0)
   have hxb : x ≤ (b : ℝ) := by
-    have h1 : x < (⌊x⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one x
+    have h1 : x < (⌊x⌋₊ : ℝ) + 1 := 𝓲                    x
     have h2 : (⌊x⌋₊ : ℝ) + 1 ≤ (b : ℝ) := by exact_mod_cast hmb
     linarith
   exact f1_interval_sound ha hax hxb hchk
@@ -4211,22 +4223,22 @@ private lemma f2_floor_step {a b : Nat} {x : ℝ} (ha : 2000 ≤ a) (hx0 : 0 ≤
     (ham : a ≤ ⌊x⌋₊) (hmb : ⌊x⌋₊ + 1 ≤ b)
     (hgt : logScale < logNatLo a)
     (hchk : 990 * b * logScale ≤ 1000 * a.primeCounting * (logNatLo a - logScale)) :
-    0.990 * (x / (Real.log x - 1)) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ) := by
-  have hax : (a : ℝ) ≤ x := le_trans (by exact_mod_cast ham) (Nat.floor_le hx0)
+    0.990 * (x / (𝒜        x - 1)) ≤ (𝒢                 ⌊x⌋₊ : ℝ) := by
+  have hax : (a : ℝ) ≤ x := le_trans (by exact_mod_cast ham) (𝓫            hx0)
   have hxb : x ≤ (b : ℝ) := by
-    have h1 : x < (⌊x⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one x
+    have h1 : x < (⌊x⌋₊ : ℝ) + 1 := 𝓲                    x
     have h2 : (⌊x⌋₊ : ℝ) + 1 ≤ (b : ℝ) := by exact_mod_cast hmb
     linarith
   exact f2_interval_sound ha hax hxb hgt hchk
 
 theorem pi_lower_101_10M {x : ℝ} (hx1 : 101 ≤ x) (hx2 : x ≤ (10 ^ 7 : ℝ)) :
-    0.9400 * (x / Real.log x + x / (Real.log x) ^ 2) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ) := by
+    0.9400 * (x / 𝒜        x + x / (𝒜        x) ^ 2) ≤ (𝒢                 ⌊x⌋₊ : ℝ) := by
   obtain ⟨hs0, hs1, hs2⟩ := f1SmallCheck.down
   obtain ⟨h1, h2, h3, h4, h5, htail⟩ := f1TiersCheck.down
   have hx0 : 0 ≤ x := by linarith
   set m := ⌊x⌋₊
-  have hm101 : 101 ≤ m := Nat.le_floor (by norm_num; linarith)
-  have hm10M : m ≤ 10000000 := Nat.floor_le_of_le (by norm_num; linarith)
+  have hm101 : 101 ≤ m := 𝓪            (by norm_num; linarith)
+  have hm10M : m ≤ 10000000 := 𝔨                  (by norm_num; linarith)
   by_cases c00 : m < 256
   · let j := m - 101
     have hchk := checkF1Step_at hs0 (show j < 155 by dsimp [j]; omega)
@@ -4272,17 +4284,17 @@ theorem pi_lower_101_10M {x : ℝ} (hx1 : 101 ≤ x) (hx2 : x ≤ (10 ^ 7 : ℝ)
                   rw [hidx] at hp
                   rw [hp] at htail
                   have hax : (9994240 : ℝ) ≤ x :=
-                    le_trans (by exact_mod_cast (show 9994240 ≤ m by omega)) (Nat.floor_le hx0)
+                    le_trans (by exact_mod_cast (show 9994240 ≤ m by omega)) (𝓫            hx0)
                   exact f1_interval_sound (a := 9994240) (b := 10000000) (by decide) hax (by norm_num at hx2 ⊢; linarith) htail
 
 theorem pi_lower_sieve_2000_10M {x : ℝ} (hx1 : 2000 ≤ x) (hx2 : x ≤ (10 ^ 7 : ℝ)) :
-    0.990 * (x / (Real.log x - 1)) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ) := by
+    0.990 * (x / (𝒜        x - 1)) ≤ (𝒢                 ⌊x⌋₊ : ℝ) := by
   obtain ⟨hs0, hs1, hs2⟩ := f2SmallCheck.down
   obtain ⟨h1, h2, h3, h4, h5, hgt_t, htail⟩ := f2TiersCheck.down
   have hx0 : 0 ≤ x := by linarith
   set m := ⌊x⌋₊
-  have hm2000 : 2000 ≤ m := Nat.le_floor (by norm_num; linarith)
-  have hm10M : m ≤ 10000000 := Nat.floor_le_of_le (by norm_num; linarith)
+  have hm2000 : 2000 ≤ m := 𝓪            (by norm_num; linarith)
+  have hm10M : m ≤ 10000000 := 𝔨                  (by norm_num; linarith)
   by_cases c00 : m < 2816
   · let j := (m - 2000) / 4
     have hchk := checkF2Step_at hs0 (show j < 204 by dsimp [j]; omega)
@@ -4328,7 +4340,7 @@ theorem pi_lower_sieve_2000_10M {x : ℝ} (hx1 : 2000 ≤ x) (hx2 : x ≤ (10 ^ 
                   rw [hidx] at hp
                   rw [hp] at htail
                   have hax : (9994240 : ℝ) ≤ x :=
-                    le_trans (by exact_mod_cast (show 9994240 ≤ m by omega)) (Nat.floor_le hx0)
+                    le_trans (by exact_mod_cast (show 9994240 ≤ m by omega)) (𝓫            hx0)
                   exact f2_interval_sound (a := 9994240) (b := 10000000) (by decide) hax (by norm_num at hx2 ⊢; linarith) hgt_t htail
 
 /- ### `θ(10^7)` integral pinning from our verified breakpoint table -/
@@ -4350,7 +4362,7 @@ private lemma bpts10M_pi : ∀ p ∈ bpts10M, p.2 = p.1.primeCounting := by
   have hchk : bpts10M.all (fun q =>
       decide ((q.1 = 10000000 ∧ q.2 = 664579) ∨ (q.1 ≤ 14090240 ∧ piLoFast q.1 = q.2 ∧ piHiFast q.1 = q.2))) = true := by
     decide +kernel
-  have h := decide_eq_true_eq.mp (List.all_eq_true.mp hchk p hp)
+  have h := decide_eq_true_eq.mp (𝒾.mp                hchk p hp)
   rcases h with ⟨h1, h2⟩ | ⟨hle, hlo, hhi⟩
   · rw [h1, h2, pi_10M_eq]
   · have h1 := piLoFast_le hle
@@ -4367,8 +4379,8 @@ private lemma bpts10M_sums :
   decide +kernel
 
 theorem theta_10M_integral_bounds :
-    (36183 : ℝ) ≤ ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (Real.log t) ^ 2) ∧
-    ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (Real.log t) ^ 2) ≤ 48222 := by
+    (36183 : ℝ) ≤ ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (𝒜        t) ^ 2) ∧
+    ∫ t in (2 : ℝ)..(10 ^ 7 : ℝ), θ t / (t * (𝒜        t) ^ 2) ≤ 48222 := by
   obtain ⟨hhead, hlast, hch, hhi, hlo⟩ := bpts10M_sums
   refine theta_10M_integral_from_table bpts10M hhead hlast bpts10M_pi hch ?_ ?_
   · have hhiR : (piIntHiSum bpts10M : ℝ) ≤ 770000000000000 := by exact_mod_cast hhi
@@ -4394,20 +4406,20 @@ open Finset Real Chebyshev OeisA111291 ColtonChebyshev ColtonSieve ColtonSmall C
 /- ### Part 1: Combined `pi_lower_all` (`x ≥ 101`) and `pi_upper_10M_full` (`x ≥ 10^7`) -/
 
 theorem pi_lower_all {x : ℝ} (hx : 101 ≤ x) :
-    0.9400 * (x / Real.log x + x / (Real.log x) ^ 2) ≤ (Nat.primeCounting ⌊x⌋₊ : ℝ) := by
+    0.9400 * (x / 𝒜        x + x / (𝒜        x) ^ 2) ≤ (𝒢                 ⌊x⌋₊ : ℝ) := by
   by_cases h10M : x ≤ (10 ^ 7 : ℝ)
   · exact pi_lower_101_10M hx h10M
   · push Not at h10M
     exact pi_lower_10M (fun _ ht => theta_lower_10M ht) theta_10M_integral_bounds.1 h10M.le
 
 theorem pi_lower_nat {m : Nat} (hm : 101 ≤ m) :
-    0.9400 * ((m : ℝ) / Real.log m + (m : ℝ) / (Real.log m) ^ 2) ≤ (m.primeCounting : ℝ) := by
+    0.9400 * ((m : ℝ) / 𝒜        m + (m : ℝ) / (𝒜        m) ^ 2) ≤ (m.primeCounting : ℝ) := by
   have h := pi_lower_all (x := (m : ℝ)) (by exact_mod_cast hm)
-  rwa [Nat.floor_natCast] at h
+  rwa [𝔑                ] at h
 
 theorem pi_upper_10M_full {x : ℝ} (hx : (10 ^ 7 : ℝ) ≤ x) :
-    (Nat.primeCounting ⌊x⌋₊ : ℝ) ≤
-      1.0562 * (x / Real.log x + x / (Real.log x) ^ 2 + 3 * x / (Real.log x) ^ 3) :=
+    (𝒢                 ⌊x⌋₊ : ℝ) ≤
+      1.0562 * (x / 𝒜        x + x / (𝒜        x) ^ 2 + 3 * x / (𝒜        x) ^ 3) :=
   pi_upper_10M (fun _ ht => theta_upper_10M ht) theta_10M_integral_bounds.2 hx
 
 /- ### Part 2: Verified `G1` (14 buckets, `k ≤ 200,000`) and `G4` (5 groups, `m ≤ 10,000`) -/
@@ -4775,18 +4787,18 @@ private def isStrictSorted : List Nat → Bool
 private lemma isStrictSorted_isChain : ∀ L : List Nat, isStrictSorted L = true → L.IsChain (· < ·) := by
   intro L
   induction L with
-  | nil => intro _; exact List.isChain_nil
+  | nil => intro _; exact 𝖓               
   | cons a rest ih =>
     cases rest with
-    | nil => intro _; exact List.isChain_singleton a
+    | nil => intro _; exact 𝖒                      a
     | cons b rest' =>
       intro h
       unfold isStrictSorted at h
-      obtain ⟨hab, hrest⟩ := Bool.and_eq_true _ _ |>.mp h
-      exact List.isChain_cons_cons.mpr ⟨decide_eq_true_eq.mp hab, ih hrest⟩
+      obtain ⟨hab, hrest⟩ := 𝓇                _ _ |>.mp h
+      exact 𝓈.mpr                      ⟨decide_eq_true_eq.mp hab, ih hrest⟩
 
 private lemma nodup_of_isStrictSorted {L : List Nat} (h : isStrictSorted L = true) : L.Nodup :=
-  List.Pairwise.nodup (List.isChain_iff_pairwise.mp (isStrictSorted_isChain L h))
+  𝔱                   (𝔹.mp                         (isStrictSorted_isChain L h))
 
 private def checkG1Bucket (klo khi S_i E_i : Nat) (ks : List Nat) : Bool :=
   decide (0 < klo ∧ khi ≤ 200000) &&
@@ -4848,15 +4860,15 @@ private lemma list_harmonic_le {L : List Nat} (hnd : L.Nodup) (hpos : ∀ k ∈ 
   induction L with
   | nil => simp
   | cons x xs ih =>
-    obtain ⟨hx, hnd'⟩ := List.nodup_cons.mp hnd
+    obtain ⟨hx, hnd'⟩ := 𝔘.mp               hnd
     have hxpos : 0 < x := hpos x (by simp)
-    have hxs := ih hnd' (fun k hk => hpos k (List.mem_cons_of_mem _ hk))
-    simp only [List.map_cons, List.sum_cons, List.toFinset_cons]
-    rw [Finset.sum_insert (by simp [hx]), Nat.cast_add, add_div]
+    have hxs := ih hnd' (fun k hk => hpos k (𝒦                    _ hk))
+    simp only [𝒻            , 𝒹            , 𝔣                 ]
+    rw [𝔏                 (by simp [hx]), 𝕲           , add_div]
     have h1 : ((harmScale / x : Nat) : ℝ) / harmScale ≤ (1 : ℝ) / x := by
       have hxR : (0 : ℝ) < x := by exact_mod_cast hxpos
       have hdiv : ((harmScale / x : Nat) : ℝ) * x ≤ harmScale := by
-        exact_mod_cast Nat.div_mul_le_self harmScale x
+        exact_mod_cast 𝓹                   harmScale x
       rw [div_le_div_iff₀ hS hxR]
       linarith
     linarith
@@ -4865,14 +4877,14 @@ private lemma list_harmonic_le {L : List Nat} (hnd : L.Nodup) (hpos : ∀ k ∈ 
 
 private lemma top_mul_prime {a q : Nat} (ha : 0 < a) (hq : q.Prime) (hlt : a.primeFactors.sup id < q) :
     (a * q).primeFactors.sup id = q := by
-  have haq : a * q ≠ 0 := (Nat.mul_pos ha hq.pos).ne'
+  have haq : a * q ≠ 0 := (𝒶           ha hq.pos).ne'
   apply le_antisymm
-  · apply Finset.sup_le
+  · apply 𝔴            
     intro r hr
     obtain ⟨hrp, hrd, _⟩ := Nat.mem_primeFactors.mp hr
     rcases hrp.dvd_mul.mp hrd with hra | hrq
     · exact (prime_le_top hrp hra ha.ne').trans hlt.le
-    · exact Nat.le_of_dvd hq.pos hrq
+    · exact 𝓺             hq.pos hrq
   · exact prime_le_top hq (dvd_mul_left q a) haq
 
 private lemma triple_good {m p q : Nat} (hm : 0 < m ∧ 4 * m.divisors.card ∣ m)
@@ -4881,11 +4893,11 @@ private lemma triple_good {m p q : Nat} (hm : 0 < m ∧ 4 * m.divisors.card ∣ 
   have hndp : ¬ p ∣ m := fun h => hmp.not_ge (prime_le_top hp h hm.1.ne')
   have hcm_p : m.Coprime p := (hp.coprime_iff_not_dvd.mpr hndp).symm
   have htop_mp : (m * p).primeFactors.sup id = p := top_mul_prime hm.1 hp hmp
-  have hndq : ¬ q ∣ m * p := fun h => hpq.not_ge (htop_mp ▸ prime_le_top hq h (Nat.mul_pos hm.1 hp.pos).ne')
+  have hndq : ¬ q ∣ m * p := fun h => hpq.not_ge (htop_mp ▸ prime_le_top hq h (𝒶           hm.1 hp.pos).ne')
   have hcmp_q : (m * p).Coprime q := (hq.coprime_iff_not_dvd.mpr hndq).symm
-  refine ⟨Nat.mul_pos (Nat.mul_pos hm.1 hp.pos) hq.pos, ?_⟩
-  rw [Nat.Coprime.card_divisors_mul hcmp_q, Nat.Coprime.card_divisors_mul hcm_p,
-    hp.divisors, hq.divisors, Finset.card_pair hp.ne_one.symm, Finset.card_pair hq.ne_one.symm]
+  refine ⟨𝒶           (𝒶           hm.1 hp.pos) hq.pos, ?_⟩
+  rw [𝓐                             hcmp_q, 𝓐                             hcm_p,
+    hp.divisors, hq.divisors, 𝔒                hp.ne_one.symm, 𝔒                hq.ne_one.symm]
   have hd : m.divisors.card * 2 * 2 = 4 * m.divisors.card := by ring
   rw [hd]
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left hm.2 p) q
@@ -4897,12 +4909,12 @@ private lemma triple_inj {m1 p1 q1 m2 p2 q2 : Nat}
     (hpq1 : p1 < q1) (hpq2 : p2 < q2)
     (heq : m1 * p1 * q1 = m2 * p2 * q2) : m1 = m2 ∧ p1 = p2 ∧ q1 = q2 := by
   have htop1 : (m1 * p1 * q1).primeFactors.sup id = q1 :=
-    top_mul_prime (Nat.mul_pos hm1 hp1.pos) hq1 (by rw [top_mul_prime hm1 hp1 hmp1]; exact hpq1)
+    top_mul_prime (𝒶           hm1 hp1.pos) hq1 (by rw [top_mul_prime hm1 hp1 hmp1]; exact hpq1)
   have htop2 : (m2 * p2 * q2).primeFactors.sup id = q2 :=
-    top_mul_prime (Nat.mul_pos hm2 hp2.pos) hq2 (by rw [top_mul_prime hm2 hp2 hmp2]; exact hpq2)
+    top_mul_prime (𝒶           hm2 hp2.pos) hq2 (by rw [top_mul_prime hm2 hp2 hmp2]; exact hpq2)
   have hq : q1 = q2 := by rw [← htop1, heq, htop2]
   subst hq
-  have hmp_eq : m1 * p1 = m2 * p2 := Nat.eq_of_mul_eq_mul_right hq1.pos heq
+  have hmp_eq : m1 * p1 = m2 * p2 := 𝔸                          hq1.pos heq
   obtain ⟨rfl, rfl⟩ := maxPrime_inj hm1 hm2 hp1 hp2 hmp1 hmp2 hmp_eq
   exact ⟨rfl, rfl, rfl⟩
 
@@ -4910,7 +4922,7 @@ private def f1Count (n : Nat) (B : Finset Nat) : Nat :=
   ∑ k ∈ B, ((n / k).primeCounting - (k.primeFactors.sup id).primeCounting)
 
 private def f2Count (n : Nat) (D : Finset Nat) (L U : Nat) : Nat :=
-  ∑ m ∈ D, ∑ p ∈ (Ioc L U).filter Nat.Prime, ((n / (m * p)).primeCounting - p.primeCounting)
+  ∑ m ∈ D, ∑ p ∈ (Ioc L U).filter 𝒵        , ((n / (m * p)).primeCounting - p.primeCounting)
 
 private theorem disjoint_F1_F2_count (n : Nat)
     (Bsets : List (Finset Nat))
@@ -4923,103 +4935,103 @@ private theorem disjoint_F1_F2_count (n : Nat)
     (Bsets.map (f1Count n)).sum + (Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum ≤
       countRefactorableNat n := by
   classical
-  let choices1 (k : Nat) := Nat.primesLE (n / k) \ Nat.primesLE (k.primeFactors.sup id)
+  let choices1 (k : Nat) := 𝓾            (n / k) \ 𝓾            (k.primeFactors.sup id)
   let F1 (B : Finset Nat) : Finset Nat := (B.sigma choices1).image (fun t => t.1 * t.2)
   have hF1_card : ∀ B ∈ Bsets, f1Count n B ≤ (F1 B).card := by
     intro B hB
-    have hinj : Set.InjOn (fun t : Σ _k : Nat, Nat => t.1 * t.2) ↑(B.sigma choices1) := by
+    have hinj : 𝕷         (fun t : Σ _k : Nat, Nat => t.1 * t.2) ↑(B.sigma choices1) := by
       rintro ⟨k1, q1⟩ h1 ⟨k2, q2⟩ h2 heq
-      obtain ⟨hk1, hq1⟩ := Finset.mem_sigma.mp h1
-      obtain ⟨hk2, hq2⟩ := Finset.mem_sigma.mp h2
-      obtain ⟨hq1a, hq1b⟩ := Finset.mem_sdiff.mp hq1
-      obtain ⟨hq2a, hq2b⟩ := Finset.mem_sdiff.mp hq2
-      obtain ⟨_, hp1⟩ := Nat.mem_primesLE.mp hq1a
-      obtain ⟨_, hp2⟩ := Nat.mem_primesLE.mp hq2a
-      have hlt1 : k1.primeFactors.sup id < q1 := lt_of_not_ge (fun h => hq1b (Nat.mem_primesLE.mpr ⟨h, hp1⟩))
-      have hlt2 : k2.primeFactors.sup id < q2 := lt_of_not_ge (fun h => hq2b (Nat.mem_primesLE.mpr ⟨h, hp2⟩))
+      obtain ⟨hk1, hq1⟩ := 𝒽.mp                h1
+      obtain ⟨hk2, hq2⟩ := 𝒽.mp                h2
+      obtain ⟨hq1a, hq1b⟩ := 𝓰.mp                hq1
+      obtain ⟨hq2a, hq2b⟩ := 𝓰.mp                hq2
+      obtain ⟨_, hp1⟩ := 𝒷.mp                hq1a
+      obtain ⟨_, hp2⟩ := 𝒷.mp                hq2a
+      have hlt1 : k1.primeFactors.sup id < q1 := lt_of_not_ge (fun h => hq1b (𝒷.mpr                ⟨h, hp1⟩))
+      have hlt2 : k2.primeFactors.sup id < q2 := lt_of_not_ge (fun h => hq2b (𝒷.mpr                ⟨h, hp2⟩))
       obtain ⟨rfl, rfl⟩ := maxPrime_inj (hB_good B hB k1 hk1).1 (hB_good B hB k2 hk2).1 hp1 hp2 hlt1 hlt2 heq
       rfl
-    rw [Finset.card_image_of_injOn hinj, Finset.card_sigma]
-    refine Finset.sum_le_sum fun k _ => ?_
-    rw [← Nat.primesLE_card_eq_primeCounting, ← Nat.primesLE_card_eq_primeCounting,
-      show (choices1 k).card = _ from Finset.card_sdiff ..]
-    exact Nat.sub_le_sub_left (Finset.card_le_card Finset.inter_subset_left) _
+    rw [𝔲                          hinj, 𝔥                ]
+    refine 𝒯                 fun k _ => ?_
+    rw [← 𝒸                                 , ← 𝒸                                 ,
+      show (choices1 k).card = _ from 𝔦                 ..]
+    exact 𝔢                   (𝓦                   𝔐                       ) _
   have hF1_mem : ∀ B ∈ Bsets, ∀ x ∈ F1 B,
       1 ≤ x ∧ x ≤ n ∧ x.IsRefactorable ∧ x / x.primeFactors.sup id ∈ B ∧ x / x.primeFactors.sup id ≤ 200000 := by
     intro B hB x hx
-    obtain ⟨⟨k, q⟩, hkq, rfl⟩ := Finset.mem_image.mp hx
-    obtain ⟨hk, hq⟩ := Finset.mem_sigma.mp hkq
-    obtain ⟨hqa, hqb⟩ := Finset.mem_sdiff.mp hq
-    obtain ⟨hqu, hqp⟩ := Nat.mem_primesLE.mp hqa
-    have hlt : k.primeFactors.sup id < q := lt_of_not_ge (fun h => hqb (Nat.mem_primesLE.mpr ⟨h, hqp⟩))
+    obtain ⟨⟨k, q⟩, hkq, rfl⟩ := 𝕛.mp                hx
+    obtain ⟨hk, hq⟩ := 𝒽.mp                hkq
+    obtain ⟨hqa, hqb⟩ := 𝓰.mp                hq
+    obtain ⟨hqu, hqp⟩ := 𝒷.mp                hqa
+    have hlt : k.primeFactors.sup id < q := lt_of_not_ge (fun h => hqb (𝒷.mpr                ⟨h, hqp⟩))
     obtain ⟨hk0, hk200, hkd⟩ := hB_good B hB k hk
     have hgood := product_good ⟨hk0, hkd⟩ hqp hlt
     have hle : k * q ≤ n := by
-      simpa only [Nat.mul_comm q k] using (Nat.le_div_iff_mul_le hk0).mp hqu
+      simpa only [𝒿            q k] using (𝒲                     hk0).mp hqu
     have htop : (k * q).primeFactors.sup id = q := top_mul_prime hk0 hqp hlt
     have hdiv : (k * q) / (k * q).primeFactors.sup id = k := by
-      rw [htop, Nat.mul_div_cancel _ hqp.pos]
+      rw [htop, 𝔍                  _ hqp.pos]
     refine ⟨hgood.1, hle, hgood, ?_, ?_⟩
     · rwa [hdiv]
     · rwa [hdiv]
-  let choices2 (m p : Nat) := Nat.primesLE (n / (m * p)) \ Nat.primesLE p
+  let choices2 (m p : Nat) := 𝓾            (n / (m * p)) \ 𝓾            p
   let F2 (g : Finset Nat × Nat × Nat) : Finset Nat :=
-    ((g.1.sigma (fun _ => (Ioc g.2.1 g.2.2).filter Nat.Prime)).sigma (fun mp => choices2 mp.1 mp.2)).image
+    ((g.1.sigma (fun _ => (Ioc g.2.1 g.2.2).filter 𝒵        )).sigma (fun mp => choices2 mp.1 mp.2)).image
       (fun t => t.1.1 * t.1.2 * t.2)
   have hF2_card : ∀ g ∈ Dgroups, f2Count n g.1 g.2.1 g.2.2 ≤ (F2 g).card := by
     intro g hg
-    have hinj : Set.InjOn (fun t : Σ mp : (Σ _m : Nat, Nat), Nat => t.1.1 * t.1.2 * t.2)
-        ↑((g.1.sigma (fun _ => (Ioc g.2.1 g.2.2).filter Nat.Prime)).sigma (fun mp => choices2 mp.1 mp.2)) := by
+    have hinj : 𝕷         (fun t : Σ mp : (Σ _m : Nat, Nat), Nat => t.1.1 * t.1.2 * t.2)
+        ↑((g.1.sigma (fun _ => (Ioc g.2.1 g.2.2).filter 𝒵        )).sigma (fun mp => choices2 mp.1 mp.2)) := by
       rintro ⟨⟨m1, p1⟩, q1⟩ h1 ⟨⟨m2, p2⟩, q2⟩ h2 heq
-      obtain ⟨hmp1, hq1⟩ := Finset.mem_sigma.mp h1
-      obtain ⟨hmp2, hq2⟩ := Finset.mem_sigma.mp h2
-      obtain ⟨hm1, hp1m⟩ := Finset.mem_sigma.mp hmp1
-      obtain ⟨hm2, hp2m⟩ := Finset.mem_sigma.mp hmp2
-      obtain ⟨hp1I, hp1p⟩ := Finset.mem_filter.mp hp1m
-      obtain ⟨hp2I, hp2p⟩ := Finset.mem_filter.mp hp2m
-      obtain ⟨hq1a, hq1b⟩ := Finset.mem_sdiff.mp hq1
-      obtain ⟨hq2a, hq2b⟩ := Finset.mem_sdiff.mp hq2
-      obtain ⟨_, hq1p⟩ := Nat.mem_primesLE.mp hq1a
-      obtain ⟨_, hq2p⟩ := Nat.mem_primesLE.mp hq2a
-      have hpq1 : p1 < q1 := lt_of_not_ge (fun h => hq1b (Nat.mem_primesLE.mpr ⟨h, hq1p⟩))
-      have hpq2 : p2 < q2 := lt_of_not_ge (fun h => hq2b (Nat.mem_primesLE.mpr ⟨h, hq2p⟩))
+      obtain ⟨hmp1, hq1⟩ := 𝒽.mp                h1
+      obtain ⟨hmp2, hq2⟩ := 𝒽.mp                h2
+      obtain ⟨hm1, hp1m⟩ := 𝒽.mp                hmp1
+      obtain ⟨hm2, hp2m⟩ := 𝒽.mp                hmp2
+      obtain ⟨hp1I, hp1p⟩ := 𝓉.mp                 hp1m
+      obtain ⟨hp2I, hp2p⟩ := 𝓉.mp                 hp2m
+      obtain ⟨hq1a, hq1b⟩ := 𝓰.mp                hq1
+      obtain ⟨hq2a, hq2b⟩ := 𝓰.mp                hq2
+      obtain ⟨_, hq1p⟩ := 𝒷.mp                hq1a
+      obtain ⟨_, hq2p⟩ := 𝒷.mp                hq2a
+      have hpq1 : p1 < q1 := lt_of_not_ge (fun h => hq1b (𝒷.mpr                ⟨h, hq1p⟩))
+      have hpq2 : p2 < q2 := lt_of_not_ge (fun h => hq2b (𝒷.mpr                ⟨h, hq2p⟩))
       have hm1g := hD_good g hg m1 hm1
       have hm2g := hD_good g hg m2 hm2
-      have hlt1 : m1.primeFactors.sup id < p1 := lt_of_le_of_lt hm1g.2.2.1 (Finset.mem_Ioc.mp hp1I).1
-      have hlt2 : m2.primeFactors.sup id < p2 := lt_of_le_of_lt hm2g.2.2.1 (Finset.mem_Ioc.mp hp2I).1
+      have hlt1 : m1.primeFactors.sup id < p1 := lt_of_le_of_lt hm1g.2.2.1 (𝓧.mp              hp1I).1
+      have hlt2 : m2.primeFactors.sup id < p2 := lt_of_le_of_lt hm2g.2.2.1 (𝓧.mp              hp2I).1
       obtain ⟨rfl, rfl, rfl⟩ := triple_inj hm1g.1 hm2g.1 hp1p hp2p hq1p hq2p hlt1 hlt2 hpq1 hpq2 heq
       rfl
-    rw [Finset.card_image_of_injOn hinj, Finset.card_sigma, Finset.sum_sigma]
-    refine Finset.sum_le_sum fun m _ => Finset.sum_le_sum fun p _ => ?_
-    rw [← Nat.primesLE_card_eq_primeCounting, ← Nat.primesLE_card_eq_primeCounting,
-      show (choices2 m p).card = _ from Finset.card_sdiff ..]
-    exact Nat.sub_le_sub_left (Finset.card_le_card Finset.inter_subset_left) _
+    rw [𝔲                          hinj, 𝔥                , 𝕻               ]
+    refine 𝒯                 fun m _ => 𝒯                 fun p _ => ?_
+    rw [← 𝒸                                 , ← 𝒸                                 ,
+      show (choices2 m p).card = _ from 𝔦                 ..]
+    exact 𝔢                   (𝓦                   𝔐                       ) _
   have hF2_mem : ∀ g ∈ Dgroups, ∀ y ∈ F2 g,
       1 ≤ y ∧ y ≤ n ∧ y.IsRefactorable ∧ 200000 < y / y.primeFactors.sup id ∧
       (y / y.primeFactors.sup id) / (y / y.primeFactors.sup id).primeFactors.sup id ∈ g.1 := by
     intro g hg y hy
-    obtain ⟨⟨⟨m, p⟩, q⟩, hmpq, rfl⟩ := Finset.mem_image.mp hy
-    obtain ⟨hmp, hq⟩ := Finset.mem_sigma.mp hmpq
-    obtain ⟨hm, hpm⟩ := Finset.mem_sigma.mp hmp
-    obtain ⟨hpI, hpp⟩ := Finset.mem_filter.mp hpm
-    obtain ⟨hqa, hqb⟩ := Finset.mem_sdiff.mp hq
-    obtain ⟨hqu, hqp⟩ := Nat.mem_primesLE.mp hqa
-    have hpq : p < q := lt_of_not_ge (fun h => hqb (Nat.mem_primesLE.mpr ⟨h, hqp⟩))
+    obtain ⟨⟨⟨m, p⟩, q⟩, hmpq, rfl⟩ := 𝕛.mp                hy
+    obtain ⟨hmp, hq⟩ := 𝒽.mp                hmpq
+    obtain ⟨hm, hpm⟩ := 𝒽.mp                hmp
+    obtain ⟨hpI, hpp⟩ := 𝓉.mp                 hpm
+    obtain ⟨hqa, hqb⟩ := 𝓰.mp                hq
+    obtain ⟨hqu, hqp⟩ := 𝒷.mp                hqa
+    have hpq : p < q := lt_of_not_ge (fun h => hqb (𝒷.mpr                ⟨h, hqp⟩))
     obtain ⟨hm0, hm4, hmtop, hm200⟩ := hD_good g hg m hm
-    have hlt_mp : m.primeFactors.sup id < p := lt_of_le_of_lt hmtop (Finset.mem_Ioc.mp hpI).1
+    have hlt_mp : m.primeFactors.sup id < p := lt_of_le_of_lt hmtop (𝓧.mp              hpI).1
     have hgood := triple_good ⟨hm0, hm4⟩ hpp hqp hlt_mp hpq
     have hle : m * p * q ≤ n := by
-      simpa only [Nat.mul_comm q (m * p)] using (Nat.le_div_iff_mul_le (Nat.mul_pos hm0 hpp.pos)).mp hqu
+      simpa only [𝒿            q (m * p)] using (𝒲                     (𝒶           hm0 hpp.pos)).mp hqu
     have htop_mp : (m * p).primeFactors.sup id = p := top_mul_prime hm0 hpp hlt_mp
     have htop_mpq : (m * p * q).primeFactors.sup id = q :=
-      top_mul_prime (Nat.mul_pos hm0 hpp.pos) hqp (by rw [htop_mp]; exact hpq)
+      top_mul_prime (𝒶           hm0 hpp.pos) hqp (by rw [htop_mp]; exact hpq)
     have hdiv1 : (m * p * q) / (m * p * q).primeFactors.sup id = m * p := by
-      rw [htop_mpq, Nat.mul_div_cancel _ hqp.pos]
+      rw [htop_mpq, 𝔍                  _ hqp.pos]
     have hdiv2 : (m * p) / (m * p).primeFactors.sup id = m := by
-      rw [htop_mp, Nat.mul_div_cancel _ hpp.pos]
+      rw [htop_mp, 𝔍                  _ hpp.pos]
     have hgt200 : 200000 < m * p := by
-      have hp_gt : 200000 / m < p := lt_of_le_of_lt hm200 (Finset.mem_Ioc.mp hpI).1
-      simpa only [Nat.mul_comm p m] using (Nat.div_lt_iff_lt_mul hm0).mp hp_gt
+      have hp_gt : 200000 / m < p := lt_of_le_of_lt hm200 (𝓧.mp              hpI).1
+      simpa only [𝒿            p m] using (𝓚                     hm0).mp hp_gt
     refine ⟨hgood.1, hle, hgood, ?_, ?_⟩
     · rwa [hdiv1]
     · rw [hdiv1, hdiv2]; exact hm
@@ -5027,133 +5039,133 @@ private theorem disjoint_F1_F2_count (n : Nat)
   let allSets : List (Finset Nat) := Bsets.map F1 ++ Dgroups.map F2
   have hsum_card : ∀ (L : List (Finset Nat)), L.Pairwise Disjoint →
       (∀ S ∈ L, S ⊆ (Icc 1 n).filter Nat.IsRefactorable) →
-      (L.map Finset.card).sum ≤ ((Icc 1 n).filter Nat.IsRefactorable).card := by
+      (L.map 𝔁          ).sum ≤ ((Icc 1 n).filter Nat.IsRefactorable).card := by
     intro L hpw hsub
     have hU : ∀ (M : List (Finset Nat)), M.Pairwise Disjoint →
-        (M.map Finset.card).sum = (M.foldr (· ∪ ·) ∅).card ∧
+        (M.map 𝔁          ).sum = (M.foldr (· ∪ ·) ∅).card ∧
         (∀ x ∈ M.foldr (· ∪ ·) ∅, ∃ S ∈ M, x ∈ S) := by
       intro M
       induction M with
       | nil => intro _; simp
       | cons S Ms ih =>
         intro hpw'
-        obtain ⟨hS_disj, hMs_pw⟩ := List.pairwise_cons.mp hpw'
+        obtain ⟨hS_disj, hMs_pw⟩ := 𝕘.mp                  hpw'
         obtain ⟨hcard', hmem'⟩ := ih hMs_pw
         have hdisj : Disjoint S (Ms.foldr (· ∪ ·) ∅) := by
-          rw [Finset.disjoint_left]
+          rw [𝓌                   ]
           intro x hxS hxU
           obtain ⟨T, hT, hxT⟩ := hmem' x hxU
-          exact Finset.disjoint_left.mp (hS_disj T hT) hxS hxT
+          exact 𝓌.mp                    (hS_disj T hT) hxS hxT
         refine ⟨?_, ?_⟩
-        · simp only [List.map_cons, List.sum_cons, List.foldr_cons]
-          rw [Finset.card_union_of_disjoint hdisj, hcard']
+        · simp only [𝒻            , 𝒹            , 𝕥              ]
+          rw [𝖀                             hdisj, hcard']
         · intro x hx
-          simp only [List.foldr_cons, Finset.mem_union] at hx
+          simp only [𝕥              , 𝕼               ] at hx
           rcases hx with hxS | hxU
           · exact ⟨S, by simp, hxS⟩
           · obtain ⟨T, hT, hxT⟩ := hmem' x hxU
-            exact ⟨T, List.mem_cons_of_mem _ hT, hxT⟩
+            exact ⟨T, 𝒦                    _ hT, hxT⟩
     obtain ⟨heq, hmem⟩ := hU L hpw
     rw [heq]
-    apply Finset.card_le_card
+    apply 𝓦                  
     intro x hx
     obtain ⟨S, hS, hxS⟩ := hmem x hx
     exact hsub S hS hxS
   have hall_pw : allSets.Pairwise Disjoint := by
-    rw [List.pairwise_append]
+    rw [𝖎                   ]
     refine ⟨?_, ?_, ?_⟩
-    · rw [List.pairwise_map]
+    · rw [𝓭                ]
       refine hB_disj.imp_of_mem fun {B1 B2} hB1 hB2 hdisj => ?_
-      rw [Finset.disjoint_left]
+      rw [𝓌                   ]
       intro x hx1 hx2
       have h1 := (hF1_mem B1 hB1 x hx1).2.2.2.1
       have h2 := (hF1_mem B2 hB2 x hx2).2.2.2.1
-      exact Finset.disjoint_left.mp hdisj h1 h2
-    · rw [List.pairwise_map]
-      rw [List.pairwise_map] at hD_disj
+      exact 𝓌.mp                    hdisj h1 h2
+    · rw [𝓭                ]
+      rw [𝓭                ] at hD_disj
       refine hD_disj.imp_of_mem fun {g1 g2} hg1 hg2 hdisj => ?_
-      rw [Finset.disjoint_left]
+      rw [𝓌                   ]
       intro y hy1 hy2
       have h1 := (hF2_mem g1 hg1 y hy1).2.2.2.2
       have h2 := (hF2_mem g2 hg2 y hy2).2.2.2.2
-      exact Finset.disjoint_left.mp hdisj h1 h2
+      exact 𝓌.mp                    hdisj h1 h2
     · intro S1 hS1 S2 hS2
-      obtain ⟨B, hB, rfl⟩ := List.mem_map.mp hS1
-      obtain ⟨g, hg, rfl⟩ := List.mem_map.mp hS2
-      rw [Finset.disjoint_left]
+      obtain ⟨B, hB, rfl⟩ := 𝓳.mp            hS1
+      obtain ⟨g, hg, rfl⟩ := 𝓳.mp            hS2
+      rw [𝓌                   ]
       intro x hx1 hx2
       have hle := (hF1_mem B hB x hx1).2.2.2.2
       have hgt := (hF2_mem g hg x hx2).2.2.2.1
       omega
   have hall_sub : ∀ S ∈ allSets, S ⊆ (Icc 1 n).filter Nat.IsRefactorable := by
     intro S hS
-    rcases List.mem_append.mp hS with h1 | h2
-    · obtain ⟨B, hB, rfl⟩ := List.mem_map.mp h1
+    rcases 𝖐.mp               hS with h1 | h2
+    · obtain ⟨B, hB, rfl⟩ := 𝓳.mp            h1
       intro x hx
       obtain ⟨h1, h2, h3, _, _⟩ := hF1_mem B hB x hx
-      exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨h1, h2⟩, h3⟩
-    · obtain ⟨g, hg, rfl⟩ := List.mem_map.mp h2
+      exact 𝓉.mpr                 ⟨𝕞.mpr              ⟨h1, h2⟩, h3⟩
+    · obtain ⟨g, hg, rfl⟩ := 𝓳.mp            h2
       intro y hy
       obtain ⟨h1, h2, h3, _, _⟩ := hF2_mem g hg y hy
-      exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨h1, h2⟩, h3⟩
-  have h1 : (Bsets.map (f1Count n)).sum ≤ ((Bsets.map F1).map Finset.card).sum := by
-    rw [List.map_map]
+      exact 𝓉.mpr                 ⟨𝕞.mpr              ⟨h1, h2⟩, h3⟩
+  have h1 : (Bsets.map (f1Count n)).sum ≤ ((Bsets.map F1).map 𝔁          ).sum := by
+    rw [𝒴           ]
     clear hall_pw hall_sub hsum_card hF2_mem hF2_card hF1_mem hD_good hD_disj hB_good hB_disj
     induction Bsets with
     | nil => simp
     | cons B Bs ih =>
-      simp only [List.map_cons, List.sum_cons, Function.comp_apply]
-      exact Nat.add_le_add (hF1_card B (by simp)) (ih (fun B' hB' => hF1_card B' (List.mem_cons_of_mem _ hB')))
-  have h2 : (Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum ≤ ((Dgroups.map F2).map Finset.card).sum := by
-    rw [List.map_map]
+      simp only [𝒻            , 𝒹            , 𝓱                  ]
+      exact 𝔊              (hF1_card B (by simp)) (ih (fun B' hB' => hF1_card B' (𝒦                    _ hB')))
+  have h2 : (Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum ≤ ((Dgroups.map F2).map 𝔁          ).sum := by
+    rw [𝒴           ]
     clear hall_pw hall_sub hsum_card hF1_mem hF1_card hF2_mem hD_good hD_disj hB_good hB_disj h1
     induction Dgroups with
     | nil => simp
     | cons g gs ih =>
-      simp only [List.map_cons, List.sum_cons, Function.comp_apply]
-      exact Nat.add_le_add (hF2_card g (by simp)) (ih (fun g' hg' => hF2_card g' (List.mem_cons_of_mem _ hg')))
+      simp only [𝒻            , 𝒹            , 𝓱                  ]
+      exact 𝔊              (hF2_card g (by simp)) (ih (fun g' hg' => hF2_card g' (𝒦                    _ hg')))
   have htot := hsum_card allSets hall_pw hall_sub
-  rw [show (allSets.map Finset.card).sum =
-      ((Bsets.map F1).map Finset.card).sum + ((Dgroups.map F2).map Finset.card).sum by
-    simp [allSets, List.map_append, List.sum_append]] at htot
-  exact (Nat.add_le_add h1 h2).trans htot
+  rw [show (allSets.map 𝔁          ).sum =
+      ((Bsets.map F1).map 𝔁          ).sum + ((Dgroups.map F2).map 𝔁          ).sum by
+    simp [allSets, 𝖑              , 𝖍              ]] at htot
+  exact (𝔊              h1 h2).trans htot
 
 /- ### Part 4: Elementary monotonicity helpers and integer evaluators -/
 
 private lemma log_div_log_div_antitone {c a b : ℝ} (hc : 1 ≤ c) (hca : c < a) (hab : a ≤ b) :
-    Real.log b / Real.log (b / c) ≤ Real.log a / Real.log (a / c) := by
+    𝒜        b / 𝒜        (b / c) ≤ 𝒜        a / 𝒜        (a / c) := by
   have hc0 : 0 < c := by linarith
   have ha0 : 0 < a := by linarith
   have hb0 : 0 < b := by linarith
-  have hlogc : 0 ≤ Real.log c := Real.log_nonneg hc
-  have hloga : 0 < Real.log (a / c) := Real.log_pos ((one_lt_div hc0).mpr hca)
-  have hlogb : 0 < Real.log (b / c) := Real.log_pos ((one_lt_div hc0).mpr (lt_of_lt_of_le hca hab))
-  rw [div_le_div_iff₀ hlogb hloga, Real.log_div ha0.ne' hc0.ne', Real.log_div hb0.ne' hc0.ne']
-  have hlog_le : Real.log a ≤ Real.log b := Real.log_le_log ha0 hab
+  have hlogc : 0 ≤ 𝒜        c := 𝓅               hc
+  have hloga : 0 < 𝒜        (a / c) := 𝒩            ((one_lt_div hc0).mpr hca)
+  have hlogb : 0 < 𝒜        (b / c) := 𝒩            ((one_lt_div hc0).mpr (lt_of_lt_of_le hca hab))
+  rw [div_le_div_iff₀ hlogb hloga, 𝒪            ha0.ne' hc0.ne', 𝒪            hb0.ne' hc0.ne']
+  have hlog_le : 𝒜        a ≤ 𝒜        b := 𝒬               ha0 hab
   nlinarith
 
 private lemma log_div_log_div_sub_one_antitone {c a b : ℝ} (hc : 1 ≤ c) (ha0 : 0 < a)
-    (hca : 1 < Real.log (a / c)) (hab : a ≤ b) :
-    Real.log b / (Real.log (b / c) - 1) ≤ Real.log a / (Real.log (a / c) - 1) := by
+    (hca : 1 < 𝒜        (a / c)) (hab : a ≤ b) :
+    𝒜        b / (𝒜        (b / c) - 1) ≤ 𝒜        a / (𝒜        (a / c) - 1) := by
   have hc0 : 0 < c := by linarith
   have hb0 : 0 < b := by linarith
-  have hlogc : 0 ≤ Real.log c := Real.log_nonneg hc
-  have hlogb_gt : 1 < Real.log (b / c) :=
-    lt_of_lt_of_le hca (Real.log_le_log (div_pos ha0 hc0) (div_le_div_of_nonneg_right hab hc0.le))
+  have hlogc : 0 ≤ 𝒜        c := 𝓅               hc
+  have hlogb_gt : 1 < 𝒜        (b / c) :=
+    lt_of_lt_of_le hca (𝒬               (div_pos ha0 hc0) (div_le_div_of_nonneg_right hab hc0.le))
   rw [div_le_div_iff₀ (by linarith) (by linarith),
-    Real.log_div ha0.ne' hc0.ne', Real.log_div hb0.ne' hc0.ne']
-  have hlog_le : Real.log a ≤ Real.log b := Real.log_le_log ha0 hab
+    𝒪            ha0.ne' hc0.ne', 𝒪            hb0.ne' hc0.ne']
+  have hlog_le : 𝒜        a ≤ 𝒜        b := 𝒬               ha0 hab
   nlinarith
 
 private lemma log_div_self_antitone {a b : ℝ} (ha : 3 ≤ a) (hab : a ≤ b) :
-    Real.log b / b ≤ Real.log a / a := by
-  let f : ℝ → ℝ := fun t => -(Real.log t / t)
-  have hderiv : ∀ t ∈ Set.Ici (3 : ℝ), HasDerivAt f ((Real.log t - 1) / t ^ 2) t := by
+    𝒜        b / b ≤ 𝒜        a / a := by
+  let f : ℝ → ℝ := fun t => -(𝒜        t / t)
+  have hderiv : ∀ t ∈ Set.Ici (3 : ℝ), HasDerivAt f ((𝒜        t - 1) / t ^ 2) t := by
     intro t ht
-    have ht0 : t ≠ 0 := by linarith [Set.mem_Ici.mp ht]
-    have hdiv := (Real.hasDerivAt_log ht0).fun_div (hasDerivAt_id t) ht0
+    have ht0 : t ≠ 0 := by linarith [𝔞.mp           ht]
+    have hdiv := (𝓷                   ht0).fun_div (hasDerivAt_id t) ht0
     have hneg := hdiv.fun_neg
-    have heq : -((t⁻¹ * t - Real.log t * 1) / t ^ 2) = (Real.log t - 1) / t ^ 2 := by
+    have heq : -((t⁻¹ * t - 𝒜        t * 1) / t ^ 2) = (𝒜        t - 1) / t ^ 2 := by
       field_simp; ring
     simpa only [id_eq, heq] using hneg
   have hmono : MonotoneOn f (Set.Ici 3) := by
@@ -5163,12 +5175,12 @@ private lemma log_div_self_antitone {a b : ℝ} (ha : 3 ≤ a) (hab : a ≤ b) :
     · intro t ht
       have ht3 : 3 ≤ t := interior_subset ht
       rw [(hderiv t ht3).deriv]
-      have hlog3 : 1 < Real.log t := by
-        have := Real.log_three_gt_d9
-        have := Real.log_le_log (by norm_num : (0 : ℝ) < 3) ht3
+      have hlog3 : 1 < 𝒜        t := by
+        have := 𝓠                   
+        have := 𝒬               (by norm_num : (0 : ℝ) < 3) ht3
         linarith
       exact div_nonneg (by linarith) (by positivity)
-  have hle := hmono (Set.mem_Ici.mpr ha) (Set.mem_Ici.mpr (ha.trans hab)) hab
+  have hle := hmono (𝔞.mpr           ha) (𝔞.mpr           (ha.trans hab)) hab
   dsimp only [f] at hle
   linarith
 
@@ -5214,7 +5226,7 @@ def g4HpLo (L piL U : Nat) : Nat :=
     term_u + term_ll - term_L
 
 def g4GroupTerm (Na Nb mlo mhi cnt S4 L piL : Nat) : Nat :=
-  let U := Nat.sqrt (Na / (20 * mhi))
+  let U := 𝓋        (Na / (20 * mhi))
   if U ≤ L ∨ Na < 101 * mhi * U then 0
   else
     let Hp := g4HpLo L piL U
@@ -5347,7 +5359,7 @@ def intervals430 : Array Nat := #[
 ]
 
 def checkIntRange (lo cnt : Nat) : Bool :=
-  (List.range cnt).all (fun i =>
+  (𝓍          cnt).all (fun i =>
     let j := lo + i
     let Na := intervals430[j]!
     let Nb := intervals430[j + 1]!
@@ -5359,8 +5371,8 @@ private lemma checkIntRange_at {lo cnt j : Nat}
     lhsHi intervals430[j]! ≤ rhs1Int intervals430[j]! intervals430[j + 1]! +
       rhs2Int intervals430[j]! intervals430[j + 1]! := by
   unfold checkIntRange at h
-  rw [List.all_eq_true] at h
-  have hres := decide_eq_true_eq.mp (h (j - lo) (List.mem_range.mpr (by omega)))
+  rw [𝒾               ] at h
+  have hres := decide_eq_true_eq.mp (h (j - lo) (𝓒.mpr              (by omega)))
   rwa [show lo + (j - lo) = j by omega] at hres
 
 set_option maxHeartbeats 0 in
@@ -5398,7 +5410,7 @@ def g1TailSum : Nat :=
     ceilDiv (2 * ratioScale * E_tot * logNatHi Ntail) (logScale * Ntail)
 
 def g4TailTerm (mhi cnt S4 L piL : Nat) : Nat :=
-  let U0 := Nat.sqrt (Ntail / (20 * mhi))
+  let U0 := 𝓋        (Ntail / (20 * mhi))
   let Hp := g4HpLo L piL U0
   let piU := g4PiUHi U0
   (2 * 9400 * S4 * Hp) / (10000 * harmScale) -
@@ -5415,49 +5427,49 @@ private def tailCheck : PLift (lhsHi Ntail ≤ g1TailSum + g4TailSum) := ⟨by d
 private lemma nat_div_cast_le {a b : Nat} (hb : 0 < b) :
     ((a / b : Nat) : ℝ) ≤ (a : ℝ) / b := by
   rw [le_div_iff₀ (by exact_mod_cast hb)]
-  exact_mod_cast Nat.div_mul_le_self a b
+  exact_mod_cast 𝓹                   a b
 
 private lemma ceilDiv_cast_ge {a b : Nat} (hb : 0 < b) :
     (a : ℝ) / b ≤ ((ceilDiv a b : Nat) : ℝ) := by
   rw [div_le_iff₀ (by exact_mod_cast hb)]
   unfold ceilDiv
   have h : a ≤ ((a + b - 1) / b) * b := by
-    have hmod := Nat.div_add_mod (a + b - 1) b
-    have hlt := Nat.mod_lt (a + b - 1) hb
-    rw [Nat.mul_comm] at hmod
+    have hmod := 𝓛               (a + b - 1) b
+    have hlt := 𝓻          (a + b - 1) hb
+    rw [𝒿           ] at hmod
     omega
   exact_mod_cast h
 
 private lemma nat_sub_cast_ge (a b : Nat) : (a : ℝ) - b ≤ ((a - b : Nat) : ℝ) := by
   by_cases h : b ≤ a
-  · rw [Nat.cast_sub h]
+  · rw [𝔪            h]
   · push Not at h
-    have : a - b = 0 := Nat.sub_eq_zero_of_le h.le
-    rw [this, Nat.cast_zero]
+    have : a - b = 0 := 𝕏                     h.le
+    rw [this, 𝕂            ]
     have : (a : ℝ) ≤ b := by exact_mod_cast h.le
     linarith
 
 private lemma nat_sub_cast_le_of_le {a b : Nat} {X : ℝ} (h0 : 0 ≤ X) (h : (a : ℝ) - b ≤ X) :
     ((a - b : Nat) : ℝ) ≤ X := by
   by_cases hle : b ≤ a
-  · rwa [Nat.cast_sub hle]
+  · rwa [𝔪            hle]
   · push Not at hle
-    have : a - b = 0 := Nat.sub_eq_zero_of_le hle.le
-    rw [this, Nat.cast_zero]
+    have : a - b = 0 := 𝕏                     hle.le
+    rw [this, 𝕂            ]
     exact h0
 
 private lemma floor_nat_div_eq (n k : Nat) : ⌊(n : ℝ) / (k : ℝ)⌋₊ = n / k := by
   rcases eq_or_ne k 0 with rfl | hk
   · simp
-  have hk0 : 0 < k := Nat.pos_of_ne_zero hk
+  have hk0 : 0 < k := 𝔧                  hk
   have hkR : (0 : ℝ) < k := by exact_mod_cast hk0
   apply le_antisymm
-  · rw [Nat.le_div_iff_mul_le hk0]
-    have h1 : (⌊(n : ℝ) / k⌋₊ : ℝ) * k ≤ n := (le_div_iff₀ hkR).mp (Nat.floor_le (by positivity))
+  · rw [𝒲                     hk0]
+    have h1 : (⌊(n : ℝ) / k⌋₊ : ℝ) * k ≤ n := (le_div_iff₀ hkR).mp (𝓫            (by positivity))
     exact_mod_cast h1
-  · apply Nat.le_floor
+  · apply 𝓪           
     rw [le_div_iff₀ hkR]
-    exact_mod_cast Nat.div_mul_le_self n k
+    exact_mod_cast 𝓹                   n k
 
 private lemma logNatLo_pos {m : Nat} (hm : 10 ≤ m) : 0 < logNatLo m := by
   have h1 : 3 ≤ m.log2 := by
@@ -5465,35 +5477,35 @@ private lemma logNatLo_pos {m : Nat} (hm : 10 ≤ m) : 0 < logNatLo m := by
     exact (Nat.le_log2 (by omega : m ≠ 0)).mpr h8
   unfold logNatLo logRatLo logRatBounds
   dsimp only
-  rw [Nat.div_one]
-  exact Nat.add_pos_left (Nat.add_pos_left (by omega) _) _
+  rw [𝕵          ]
+  exact 𝕣                (𝕣                (by omega) _) _
 
 private lemma lhsHi_sound {Na n : Nat} (hNa : 10000000 ≤ Na) (hn : Na ≤ n) :
-    (n.primeCounting : ℝ) / ((n : ℝ) / Real.log n) ≤ (lhsHi Na : ℝ) / ratioScale := by
+    (n.primeCounting : ℝ) / ((n : ℝ) / 𝒜        n) ≤ (lhsHi Na : ℝ) / ratioScale := by
   have hn10M : (10 ^ 7 : ℝ) ≤ n := by
     have : (10000000 : ℝ) ≤ n := by exact_mod_cast (hNa.trans hn)
     norm_num; linarith
   have hpi := pi_upper_10M_full hn10M
-  rw [Nat.floor_natCast] at hpi
+  rw [𝔑                ] at hpi
   have hn_pos : (0 : ℝ) < n := by linarith
-  have hlogn_pos : 0 < Real.log n := Real.log_pos (by linarith)
+  have hlogn_pos : 0 < 𝒜        n := 𝒩            (by linarith)
   have hlogNa_lo := (logRatBounds_correct (a := Na) (b := 1) le_rfl (by omega)).1
-  simp only [Nat.cast_one, div_one] at hlogNa_lo
+  simp only [𝓏           , div_one] at hlogNa_lo
   have hla_pos : 0 < logNatLo Na := logNatLo_pos (by omega)
   have hS_pos : (0 : ℝ) < logScale := by norm_num [logScale]
   have hlaR_pos : (0 : ℝ) < (logNatLo Na : ℝ) / logScale := by positivity
-  have hlogn_ge : (logNatLo Na : ℝ) / logScale ≤ Real.log n :=
-    hlogNa_lo.trans (Real.log_le_log (by exact_mod_cast (show 0 < Na by omega)) (by exact_mod_cast hn))
-  have hdiv : (n.primeCounting : ℝ) / ((n : ℝ) / Real.log n) ≤
-      1.0562 * (1 + 1 / Real.log n + 3 / (Real.log n) ^ 2) := by
+  have hlogn_ge : (logNatLo Na : ℝ) / logScale ≤ 𝒜        n :=
+    hlogNa_lo.trans (𝒬               (by exact_mod_cast (show 0 < Na by omega)) (by exact_mod_cast hn))
+  have hdiv : (n.primeCounting : ℝ) / ((n : ℝ) / 𝒜        n) ≤
+      1.0562 * (1 + 1 / 𝒜        n + 3 / (𝒜        n) ^ 2) := by
     rw [div_le_iff₀ (div_pos hn_pos hlogn_pos)]
-    have heq : 1.0562 * (1 + 1 / Real.log n + 3 / (Real.log n) ^ 2) * ((n : ℝ) / Real.log n) =
-        1.0562 * ((n : ℝ) / Real.log n + (n : ℝ) / (Real.log n) ^ 2 + 3 * (n : ℝ) / (Real.log n) ^ 3) := by
+    have heq : 1.0562 * (1 + 1 / 𝒜        n + 3 / (𝒜        n) ^ 2) * ((n : ℝ) / 𝒜        n) =
+        1.0562 * ((n : ℝ) / 𝒜        n + (n : ℝ) / (𝒜        n) ^ 2 + 3 * (n : ℝ) / (𝒜        n) ^ 3) := by
       field_simp
     rw [heq]; exact hpi
-  have hinv1 : 1 / Real.log n ≤ 1 / ((logNatLo Na : ℝ) / logScale) :=
+  have hinv1 : 1 / 𝒜        n ≤ 1 / ((logNatLo Na : ℝ) / logScale) :=
     div_le_div_of_nonneg_left (by norm_num) hlaR_pos hlogn_ge
-  have hinv2 : 3 / (Real.log n) ^ 2 ≤ 3 / ((logNatLo Na : ℝ) / logScale) ^ 2 :=
+  have hinv2 : 3 / (𝒜        n) ^ 2 ≤ 3 / ((logNatLo Na : ℝ) / logScale) ^ 2 :=
     div_le_div_of_nonneg_left (by norm_num) (by positivity) (pow_le_pow_left₀ hlaR_pos.le hlogn_ge 2)
   have hW_pos : (0 : ℝ) < ratioScale := by norm_num [ratioScale]
   have hceil := ceilDiv_cast_ge (a := 10562 * ratioScale * (logNatLo Na * logNatLo Na + logNatLo Na * logScale + 3 * logScale * logScale))
@@ -5523,18 +5535,18 @@ private lemma g1Bucket_valid_props {klo khi S_i E_i : Nat} {ks : List Nat}
     (S_i : ℝ) / harmScale ≤ ∑ k ∈ ks.toFinset, (1 : ℝ) / k ∧
     ∑ k ∈ ks.toFinset, ((k.primeFactors.sup id).primeCounting : ℝ) ≤ (E_i : ℝ) := by
   unfold checkG1Bucket at hchk
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+  simp only [𝓇               , decide_eq_true_eq] at hchk
   obtain ⟨⟨⟨⟨⟨hklo, hkhi⟩, hch⟩, hall⟩, hS⟩, hE⟩ := hchk
   have hnd : ks.Nodup := nodup_of_isStrictSorted hch
   have hmem : ∀ k ∈ ks, klo ≤ k ∧ k ≤ khi ∧ 0 < k ∧ k ≤ 200000 ∧ 2 * k.divisors.card ∣ k ∧
       (fastTauTop 18 primesLe448 k).2 = k.primeFactors.sup id := by
     intro k hk
-    have h1 := decide_eq_true_eq.mp (List.all_eq_true.mp hall k hk)
+    have h1 := decide_eq_true_eq.mp (𝒾.mp                hall k hk)
     have hk0 : 0 < k := by omega
     have hspec := fastTauTop_spec primesLe448_prime primesLe448_nodup primesLe448_cov
       hk0 (by omega : k < 2 ^ 18) (by omega : k < 448 * 448)
     rw [hspec.1] at h1
-    exact ⟨h1.1, h1.2.1, hk0, by omega, Nat.dvd_of_mod_eq_zero h1.2.2, hspec.2⟩
+    exact ⟨h1.1, h1.2.1, hk0, by omega, 𝓖                      h1.2.2, hspec.2⟩
   refine ⟨hklo, hkhi, hnd, fun k hk => ⟨(hmem k hk).1, (hmem k hk).2.1, (hmem k hk).2.2.1,
     (hmem k hk).2.2.2.1, (hmem k hk).2.2.2.2.1⟩, ?_, ?_⟩
   · rw [← hS]
@@ -5551,18 +5563,18 @@ private lemma g1Bucket_valid_props {klo khi S_i E_i : Nat} {ks : List Nat}
         | nil => intros; simp
         | cons x xs ih =>
           intro hnd' hp'
-          obtain ⟨hx, hnd''⟩ := List.nodup_cons.mp hnd'
+          obtain ⟨hx, hnd''⟩ := 𝔘.mp               hnd'
           obtain ⟨hx0, hx200, hxtop⟩ := hp' x (by simp)
-          simp only [List.toFinset_cons, List.map_cons, List.sum_cons]
-          rw [Finset.sum_insert (by simp [hx])]
+          simp only [𝔣                 , 𝒻            , 𝒹            ]
+          rw [𝔏                 (by simp [hx])]
           have htop_le : x.primeFactors.sup id ≤ 14090240 := by
             have : x.primeFactors.sup id ≤ x := by
-              apply Finset.sup_le; intro p hp
-              exact Nat.le_of_dvd hx0 (Nat.dvd_of_mem_primeFactors hp)
+              apply 𝔴            ; intro p hp
+              exact 𝓺             hx0 (𝔵                           hp)
             omega
           have h1 : (x.primeFactors.sup id).primeCounting ≤ piHiTblFast (fastTauTop 18 primesLe448 x).2 := by
             rw [hxtop]; exact le_piHiTblFast htop_le
-          exact Nat.add_le_add h1 (ih hnd'' (fun k hk => hp' k (List.mem_cons_of_mem _ hk)))
+          exact 𝔊              h1 (ih hnd'' (fun k hk => hp' k (𝒦                    _ hk)))
       exact haux ks hnd (fun k hk => ⟨(hmem k hk).2.2.1, (hmem k hk).2.2.2.1, (hmem k hk).2.2.2.2.2⟩)
     exact_mod_cast hsum_nat
 
@@ -5570,14 +5582,14 @@ private lemma g1BucketTerm_sound {Na Nb n klo khi S_i E_i : Nat} {ks : List Nat}
     (hchk : checkG1Bucket klo khi S_i E_i ks = true)
     (hNa : 10000000 ≤ Na) (hn1 : Na ≤ n) (hn2 : n ≤ Nb) :
     (g1BucketTerm Na Nb klo khi S_i E_i : ℝ) / ratioScale ≤
-      2 * (f1Count n ks.toFinset : ℝ) / ((n : ℝ) / Real.log n) := by
+      2 * (f1Count n ks.toFinset : ℝ) / ((n : ℝ) / 𝒜        n) := by
   have hW_pos : (0 : ℝ) < ratioScale := by norm_num [ratioScale]
   have hS_pos : (0 : ℝ) < logScale := by norm_num [logScale]
   have hH_pos : (0 : ℝ) < harmScale := by norm_num [harmScale]
   have hn_pos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
-  have hlogn_pos : 0 < Real.log n := Real.log_pos (by exact_mod_cast (show 1 < n by omega))
-  have hdenom_pos : 0 < (n : ℝ) / Real.log n := div_pos hn_pos hlogn_pos
-  have hrhs_nn : 0 ≤ 2 * (f1Count n ks.toFinset : ℝ) / ((n : ℝ) / Real.log n) := by positivity
+  have hlogn_pos : 0 < 𝒜        n := 𝒩            (by exact_mod_cast (show 1 < n by omega))
+  have hdenom_pos : 0 < (n : ℝ) / 𝒜        n := div_pos hn_pos hlogn_pos
+  have hrhs_nn : 0 ≤ 2 * (f1Count n ks.toFinset : ℝ) / ((n : ℝ) / 𝒜        n) := by positivity
   unfold g1BucketTerm
   dsimp only
   split_ifs with hlt hsieve
@@ -5589,20 +5601,20 @@ private lemma g1BucketTerm_sound {Na Nb n klo khi S_i E_i : Nat} {ks : List Nat}
     · subst hke
       have hS0 : S_i = 0 := by
         unfold checkG1Bucket at hchk
-        simp only [Bool.and_eq_true, decide_eq_true_eq, List.map_nil, List.sum_nil] at hchk
+        simp only [𝓇               , decide_eq_true_eq, 𝕌           , 𝕊           ] at hchk
         exact hchk.1.2.symm
       simp [hS0]; exact hrhs_nn
-    obtain ⟨k0, hk0⟩ := List.exists_mem_of_ne_nil ks hke
+    obtain ⟨k0, hk0⟩ := 𝓴                         ks hke
     have hklo_le_khi : klo ≤ khi := (hmem k0 hk0).1.trans (hmem k0 hk0).2.1
     have hnb_klo : 2000 ≤ Nb / klo := by
       have : 2000 * klo ≤ Nb := by nlinarith
-      exact (Nat.le_div_iff_mul_le hklo).mpr (by linarith)
+      exact (𝒲                     hklo).mpr (by linarith)
     have hlb_lo := (logRatBounds_correct (a := Nb) (b := 1) le_rfl (by omega)).1
-    simp only [Nat.cast_one, div_one] at hlb_lo
+    simp only [𝓏           , div_one] at hlb_lo
     have hla_hi := (logRatBounds_correct (a := Na) (b := 1) le_rfl (by omega)).2
-    simp only [Nat.cast_one, div_one] at hla_hi
+    simp only [𝓏           , div_one] at hla_hi
     have hlnk_hi := (logRatBounds_correct (a := Nb) (b := klo) hklo (by nlinarith)).2
-    have hlog_ge2 : (2 : ℝ) < Real.log ((Nb : ℝ) / klo) := by
+    have hlog_ge2 : (2 : ℝ) < 𝒜        ((Nb : ℝ) / klo) := by
       have h2000 : (8 : ℝ) ≤ (Nb : ℝ) / klo := by
         rw [le_div_iff₀ (by exact_mod_cast hklo)]
         have : 8 * klo ≤ Nb := by
@@ -5610,23 +5622,23 @@ private lemma g1BucketTerm_sound {Na Nb n klo khi S_i E_i : Nat} {ks : List Nat}
             have := Nat.div_le_div_right (show 2000 * klo ≤ Nb by
               by_cases hke : ks = []
               · omega
-              · obtain ⟨k0, hk0⟩ := List.exists_mem_of_ne_nil ks hke
+              · obtain ⟨k0, hk0⟩ := 𝓴                         ks hke
                 have := hmem k0 hk0; nlinarith) (c := 2000)
             omega
           omega
         exact_mod_cast this
-      have hlog8 : Real.log 8 = 3 * Real.log 2 := by
-        rw [show (8 : ℝ) = 2 ^ 3 by norm_num, Real.log_pow]; push_cast; ring
-      have := Real.log_two_gt_d9
-      have := Real.log_le_log (by norm_num : (0 : ℝ) < 8) h2000
+      have hlog8 : 𝒜        8 = 3 * 𝒜        2 := by
+        rw [show (8 : ℝ) = 2 ^ 3 by norm_num, 𝒱           ]; push_cast; ring
+      have := 𝓃                 
+      have := 𝒬               (by norm_num : (0 : ℝ) < 8) h2000
       linarith
     have hlnk_gt_S : logScale < logRatHi Nb klo := by
       have h1 : (2 : ℝ) < (logRatHi Nb klo : ℝ) / logScale := lt_of_lt_of_le hlog_ge2 hlnk_hi
       have h2 : (2 : ℝ) * logScale < logRatHi Nb klo := (lt_div_iff₀ hS_pos).mp h1
       have h3 : 2 * logScale < logRatHi Nb klo := by exact_mod_cast h2
       omega
-    have hlb_lo' : (logNatLo Nb : ℝ) / logScale ≤ Real.log Nb := hlb_lo
-    have hla_hi' : Real.log Na ≤ (logNatHi Na : ℝ) / logScale := hla_hi
+    have hlb_lo' : (logNatLo Nb : ℝ) / logScale ≤ 𝒜        Nb := hlb_lo
+    have hla_hi' : 𝒜        Na ≤ (logNatHi Na : ℝ) / logScale := hla_hi
     clear hlb_lo hla_hi
     generalize hlb_eq : logNatLo Nb = lb at hlb_lo' ⊢
     generalize hla_eq : logNatHi Na = la at hla_hi' ⊢
@@ -5634,99 +5646,99 @@ private lemma g1BucketTerm_sound {Na Nb n klo khi S_i E_i : Nat} {ks : List Nat}
     clear hlb_eq hla_eq hlnk_eq
     generalize hldiff_eq : lnk - logScale = ldiff
     have hldiff_pos : 0 < ldiff := by omega
-    have hldiffR_pos : (0 : ℝ) < ldiff := Nat.cast_pos.mpr hldiff_pos
+    have hldiffR_pos : (0 : ℝ) < ldiff := 𝓂.mpr            hldiff_pos
     have hsub_cast : (ldiff : ℝ) / logScale = (lnk : ℝ) / logScale - 1 := by
-      rw [← hldiff_eq, Nat.cast_sub (by omega), sub_div, div_self hS_pos.ne']
+      rw [← hldiff_eq, 𝔪            (by omega), sub_div, div_self hS_pos.ne']
     clear hldiff_eq
-    have hratio_nn : (0 : ℝ) ≤ (lb : ℝ) / (ldiff : ℝ) := div_nonneg (Nat.cast_nonneg _) hldiffR_pos.le
+    have hratio_nn : (0 : ℝ) ≤ (lb : ℝ) / (ldiff : ℝ) := div_nonneg (𝒥               _) hldiffR_pos.le
     -- Step 1: lower bound f1Count
     have hf1_ge : ∑ k ∈ ks.toFinset, (((n / k).primeCounting : ℝ) - ((k.primeFactors.sup id).primeCounting : ℝ)) ≤
         (f1Count n ks.toFinset : ℝ) := by
       unfold f1Count
       push_cast
-      exact Finset.sum_le_sum fun k _ => nat_sub_cast_ge _ _
-    rw [Finset.sum_sub_distrib] at hf1_ge
+      exact 𝒯                 fun k _ => nat_sub_cast_ge _ _
+    rw [𝓨                     ] at hf1_ge
     -- Step 2: lower bound each (n/k).primeCounting using pi_lower_sieve_2000_10M
-    have hsum_pi : 0.990 * ((n : ℝ) / Real.log n) * ((lb : ℝ) / (ldiff : ℝ)) *
+    have hsum_pi : 0.990 * ((n : ℝ) / 𝒜        n) * ((lb : ℝ) / (ldiff : ℝ)) *
         ((S_i : ℝ) / harmScale) ≤ ∑ k ∈ ks.toFinset, ((n / k).primeCounting : ℝ) := by
       have hterm : ∀ k ∈ ks.toFinset,
-          0.990 * ((n : ℝ) / Real.log n) * ((lb : ℝ) / (ldiff : ℝ)) *
+          0.990 * ((n : ℝ) / 𝒜        n) * ((lb : ℝ) / (ldiff : ℝ)) *
             ((1 : ℝ) / k) ≤ ((n / k).primeCounting : ℝ) := by
         intro k hk
-        obtain ⟨hk1, hk2, hk0, _, _⟩ := hmem k (List.mem_toFinset.mp hk)
+        obtain ⟨hk1, hk2, hk0, _, _⟩ := hmem k (𝓀.mp                 hk)
         have hkR_pos : (0 : ℝ) < k := by exact_mod_cast hk0
         have hxk_lo : (2000 : ℝ) ≤ (n : ℝ) / k := by
           rw [le_div_iff₀ hkR_pos]
           exact_mod_cast (show 2000 * k ≤ n by
-            exact (Nat.mul_le_mul_left 2000 hk2).trans (hs1.trans hn1))
+            exact (𝓊                   2000 hk2).trans (hs1.trans hn1))
         have hxk_hi : (n : ℝ) / k ≤ (10 ^ 7 : ℝ) := by
           rw [div_le_iff₀ hkR_pos]
-          have : n ≤ 10000000 * k := hn2.trans (hs2.trans (Nat.mul_le_mul_left 10000000 hk1))
+          have : n ≤ 10000000 * k := hn2.trans (hs2.trans (𝓊                   10000000 hk1))
           have hR : (n : ℝ) ≤ 10000000 * (k : ℝ) := by exact_mod_cast this
           norm_num; linarith
         have hpi := pi_lower_sieve_2000_10M hxk_lo hxk_hi
         rw [floor_nat_div_eq] at hpi
-        have hlog_nk_gt1 : 1 < Real.log ((n : ℝ) / k) := by
-          have : Real.log 2000 ≤ Real.log ((n : ℝ) / k) := Real.log_le_log (by norm_num) hxk_lo
+        have hlog_nk_gt1 : 1 < 𝒜        ((n : ℝ) / k) := by
+          have : 𝒜        2000 ≤ 𝒜        ((n : ℝ) / k) := 𝒬               (by norm_num) hxk_lo
           have h3 : (3 : ℝ) ≤ 2000 := by norm_num
-          have := Real.log_three_gt_d9
-          have := Real.log_le_log (by norm_num : (0 : ℝ) < 3) h3
+          have := 𝓠                   
+          have := 𝒬               (by norm_num : (0 : ℝ) < 3) h3
           linarith
-        have hkloR_pos : (0 : ℝ) < klo := Nat.cast_pos.mpr hklo
+        have hkloR_pos : (0 : ℝ) < klo := 𝓂.mpr            hklo
         have hk1R : (klo : ℝ) ≤ k := Nat.cast_le.mpr hk1
         have hnk_pos : (0 : ℝ) < (n : ℝ) / k := div_pos hn_pos hkR_pos
-        have hlog_nklo_gt1 : 1 < Real.log ((n : ℝ) / klo) :=
-          lt_of_lt_of_le hlog_nk_gt1 (Real.log_le_log hnk_pos
+        have hlog_nklo_gt1 : 1 < 𝒜        ((n : ℝ) / klo) :=
+          lt_of_lt_of_le hlog_nk_gt1 (𝒬               hnk_pos
             (div_le_div_of_nonneg_left hn_pos.le hkloR_pos hk1R))
         have hanti := log_div_log_div_sub_one_antitone (c := (klo : ℝ)) (a := (n : ℝ)) (b := (Nb : ℝ))
           (by exact_mod_cast hklo) hn_pos hlog_nklo_gt1 (by exact_mod_cast hn2)
-        have hmono_k : Real.log n / (Real.log ((n : ℝ) / klo) - 1) ≤ Real.log n / (Real.log ((n : ℝ) / k) - 1) := by
+        have hmono_k : 𝒜        n / (𝒜        ((n : ℝ) / klo) - 1) ≤ 𝒜        n / (𝒜        ((n : ℝ) / k) - 1) := by
           apply div_le_div_of_nonneg_left hlogn_pos.le (by linarith)
-          linarith [Real.log_le_log hnk_pos
+          linarith [𝒬               hnk_pos
             (div_le_div_of_nonneg_left hn_pos.le hkloR_pos hk1R)]
         have hratio_ge : (lb : ℝ) / (ldiff : ℝ) ≤
-            Real.log Nb / (Real.log ((Nb : ℝ) / klo) - 1) := by
-          have hden_le : Real.log ((Nb : ℝ) / klo) - 1 ≤ (ldiff : ℝ) / logScale := by linarith
+            𝒜        Nb / (𝒜        ((Nb : ℝ) / klo) - 1) := by
+          have hden_le : 𝒜        ((Nb : ℝ) / klo) - 1 ≤ (ldiff : ℝ) / logScale := by linarith
           have h1 : (lb : ℝ) / (ldiff : ℝ) = ((lb : ℝ) / logScale) / ((ldiff : ℝ) / logScale) := by
             have hSne := hS_pos.ne'
             have hne := hldiffR_pos.ne'
             field_simp
           rw [h1]
           calc ((lb : ℝ) / logScale) / ((ldiff : ℝ) / logScale)
-              ≤ Real.log Nb / ((ldiff : ℝ) / logScale) :=
+              ≤ 𝒜        Nb / ((ldiff : ℝ) / logScale) :=
                 div_le_div_of_nonneg_right hlb_lo' (div_pos hldiffR_pos hS_pos).le
-            _ ≤ Real.log Nb / (Real.log ((Nb : ℝ) / klo) - 1) :=
-                div_le_div_of_nonneg_left (Real.log_nonneg (by exact_mod_cast (show 1 ≤ Nb by omega)))
+            _ ≤ 𝒜        Nb / (𝒜        ((Nb : ℝ) / klo) - 1) :=
+                div_le_div_of_nonneg_left (𝓅               (by exact_mod_cast (show 1 ≤ Nb by omega)))
                   (by linarith) hden_le
-        have hcomb : (lb : ℝ) / (ldiff : ℝ) ≤ Real.log n / (Real.log ((n : ℝ) / k) - 1) :=
+        have hcomb : (lb : ℝ) / (ldiff : ℝ) ≤ 𝒜        n / (𝒜        ((n : ℝ) / k) - 1) :=
           hratio_ge.trans (hanti.trans hmono_k)
-        have hrew : 0.990 * ((n : ℝ) / Real.log n) * (Real.log n / (Real.log ((n : ℝ) / k) - 1)) * ((1 : ℝ) / k) =
-            0.990 * (((n : ℝ) / k) / (Real.log ((n : ℝ) / k) - 1)) := by
+        have hrew : 0.990 * ((n : ℝ) / 𝒜        n) * (𝒜        n / (𝒜        ((n : ℝ) / k) - 1)) * ((1 : ℝ) / k) =
+            0.990 * (((n : ℝ) / k) / (𝒜        ((n : ℝ) / k) - 1)) := by
           have hne1 := hlogn_pos.ne'
-          have hne2 : Real.log ((n : ℝ) / k) - 1 ≠ 0 := by linarith
+          have hne2 : 𝒜        ((n : ℝ) / k) - 1 ≠ 0 := by linarith
           have hne3 := hkR_pos.ne'
           field_simp
-        calc 0.990 * ((n : ℝ) / Real.log n) * ((lb : ℝ) / (ldiff : ℝ)) * ((1 : ℝ) / k)
-            ≤ 0.990 * ((n : ℝ) / Real.log n) * (Real.log n / (Real.log ((n : ℝ) / k) - 1)) * ((1 : ℝ) / k) := by
+        calc 0.990 * ((n : ℝ) / 𝒜        n) * ((lb : ℝ) / (ldiff : ℝ)) * ((1 : ℝ) / k)
+            ≤ 0.990 * ((n : ℝ) / 𝒜        n) * (𝒜        n / (𝒜        ((n : ℝ) / k) - 1)) * ((1 : ℝ) / k) := by
               exact mul_le_mul_of_nonneg_right
                 (mul_le_mul_of_nonneg_left hcomb (mul_nonneg (by norm_num) hdenom_pos.le))
                 (div_nonneg (by norm_num) hkR_pos.le)
-          _ = 0.990 * (((n : ℝ) / k) / (Real.log ((n : ℝ) / k) - 1)) := hrew
+          _ = 0.990 * (((n : ℝ) / k) / (𝒜        ((n : ℝ) / k) - 1)) := hrew
           _ ≤ ((n / k).primeCounting : ℝ) := hpi
-      calc _ ≤ 0.990 * ((n : ℝ) / Real.log n) * ((lb : ℝ) / (ldiff : ℝ)) *
+      calc _ ≤ 0.990 * ((n : ℝ) / 𝒜        n) * ((lb : ℝ) / (ldiff : ℝ)) *
               ∑ k ∈ ks.toFinset, (1 : ℝ) / k := by
             exact mul_le_mul_of_nonneg_left hharm (mul_nonneg (mul_nonneg (by norm_num) hdenom_pos.le) hratio_nn)
-        _ = ∑ k ∈ ks.toFinset, (0.990 * ((n : ℝ) / Real.log n) *
+        _ = ∑ k ∈ ks.toFinset, (0.990 * ((n : ℝ) / 𝒜        n) *
               ((lb : ℝ) / (ldiff : ℝ)) * ((1 : ℝ) / k)) := by
-            rw [Finset.mul_sum]
-        _ ≤ _ := Finset.sum_le_sum hterm
+            rw [𝓯             ]
+        _ ≤ _ := 𝒯                 hterm
     -- Step 3: combine main and err bounds!
     apply (div_le_iff₀ hW_pos).mpr
     apply nat_sub_cast_le_of_le (mul_nonneg hrhs_nn hW_pos.le)
     have hmain_le : (((2 * 990 * ratioScale * S_i * lb) / (1000 * harmScale * ldiff) : Nat) : ℝ) ≤
         2 * 0.990 * ((lb : ℝ) / (ldiff : ℝ)) * ((S_i : ℝ) / harmScale) * ratioScale := by
       have hdiv := nat_div_cast_le (a := 2 * 990 * ratioScale * S_i * lb)
-        (b := 1000 * harmScale * ldiff) (Nat.mul_pos (by decide) hldiff_pos)
+        (b := 1000 * harmScale * ldiff) (𝒶           (by decide) hldiff_pos)
       have heq : ((2 * 990 * ratioScale * S_i * lb : Nat) : ℝ) /
           ((1000 * harmScale * ldiff : Nat) : ℝ) =
           2 * 0.990 * ((lb : ℝ) / (ldiff : ℝ)) * ((S_i : ℝ) / harmScale) * ratioScale := by
@@ -5734,18 +5746,18 @@ private lemma g1BucketTerm_sound {Na Nb n klo khi S_i E_i : Nat} {ks : List Nat}
         have hne2 := hldiffR_pos.ne'
         push_cast; field_simp; ring
       linarith
-    have herr_ge : 2 * (E_i : ℝ) / ((n : ℝ) / Real.log n) * ratioScale ≤
+    have herr_ge : 2 * (E_i : ℝ) / ((n : ℝ) / 𝒜        n) * ratioScale ≤
         ((ceilDiv (2 * ratioScale * E_i * la) (logScale * Na) : Nat) : ℝ) := by
       have hceil := ceilDiv_cast_ge (a := 2 * ratioScale * E_i * la)
-        (b := logScale * Na) (Nat.mul_pos (by decide) (by omega))
+        (b := logScale * Na) (𝒶           (by decide) (by omega))
       have hanti := log_div_self_antitone (a := (Na : ℝ)) (b := (n : ℝ))
         (by exact_mod_cast (show 3 ≤ Na by omega)) (by exact_mod_cast hn1)
-      have h1 : 2 * (E_i : ℝ) / ((n : ℝ) / Real.log n) * ratioScale =
-          2 * (ratioScale : ℝ) * E_i * (Real.log n / n) := by field_simp
-      have h2 : 2 * (ratioScale : ℝ) * E_i * (Real.log n / n) ≤
+      have h1 : 2 * (E_i : ℝ) / ((n : ℝ) / 𝒜        n) * ratioScale =
+          2 * (ratioScale : ℝ) * E_i * (𝒜        n / n) := by field_simp
+      have h2 : 2 * (ratioScale : ℝ) * E_i * (𝒜        n / n) ≤
           2 * (ratioScale : ℝ) * E_i * ((la : ℝ) / logScale / Na) := by
-        apply mul_le_mul_of_nonneg_left _ (mul_nonneg (mul_nonneg (by norm_num) hW_pos.le) (Nat.cast_nonneg _))
-        exact hanti.trans (div_le_div_of_nonneg_right hla_hi' (Nat.cast_nonneg _))
+        apply mul_le_mul_of_nonneg_left _ (mul_nonneg (mul_nonneg (by norm_num) hW_pos.le) (𝒥               _))
+        exact hanti.trans (div_le_div_of_nonneg_right hla_hi' (𝒥               _))
       have h3 : 2 * (ratioScale : ℝ) * E_i * ((la : ℝ) / logScale / Na) =
           ((2 * ratioScale * E_i * la : Nat) : ℝ) / ((logScale * Na : Nat) : ℝ) := by
         have hne1 := hS_pos.ne'
@@ -5753,15 +5765,15 @@ private lemma g1BucketTerm_sound {Na Nb n klo khi S_i E_i : Nat} {ks : List Nat}
         push_cast; field_simp
       linarith
     have hdiv_all : 2 * 0.990 * ((lb : ℝ) / (ldiff : ℝ)) * ((S_i : ℝ) / harmScale) -
-        2 * (E_i : ℝ) / ((n : ℝ) / Real.log n) ≤
-        2 * (f1Count n ks.toFinset : ℝ) / ((n : ℝ) / Real.log n) := by
-      have h1 : 2 * (0.990 * ((n : ℝ) / Real.log n) * ((lb : ℝ) / (ldiff : ℝ)) *
+        2 * (E_i : ℝ) / ((n : ℝ) / 𝒜        n) ≤
+        2 * (f1Count n ks.toFinset : ℝ) / ((n : ℝ) / 𝒜        n) := by
+      have h1 : 2 * (0.990 * ((n : ℝ) / 𝒜        n) * ((lb : ℝ) / (ldiff : ℝ)) *
           ((S_i : ℝ) / harmScale) - E_i) ≤ 2 * (f1Count n ks.toFinset : ℝ) := by linarith
       have h2 := div_le_div_of_nonneg_right h1 hdenom_pos.le
-      have heq : 2 * (0.990 * ((n : ℝ) / Real.log n) * ((lb : ℝ) / (ldiff : ℝ)) *
-          ((S_i : ℝ) / harmScale) - E_i) / ((n : ℝ) / Real.log n) =
+      have heq : 2 * (0.990 * ((n : ℝ) / 𝒜        n) * ((lb : ℝ) / (ldiff : ℝ)) *
+          ((S_i : ℝ) / harmScale) - E_i) / ((n : ℝ) / 𝒜        n) =
           2 * 0.990 * ((lb : ℝ) / (ldiff : ℝ)) * ((S_i : ℝ) / harmScale) -
-            2 * (E_i : ℝ) / ((n : ℝ) / Real.log n) := by
+            2 * (E_i : ℝ) / ((n : ℝ) / 𝒜        n) := by
         have hne1 := hn_pos.ne'
         have hne2 := hlogn_pos.ne'
         field_simp
@@ -5775,109 +5787,109 @@ private lemma g1BucketTerm_sound {Na Nb n klo khi S_i E_i : Nat} {ks : List Nat}
     · subst hke
       have hS0 : S_i = 0 := by
         unfold checkG1Bucket at hchk
-        simp only [Bool.and_eq_true, decide_eq_true_eq, List.map_nil, List.sum_nil] at hchk
+        simp only [𝓇               , decide_eq_true_eq, 𝕌           , 𝕊           ] at hchk
         exact hchk.1.2.symm
       simp [hS0]; exact hrhs_nn
-    obtain ⟨k0, hk0⟩ := List.exists_mem_of_ne_nil ks hke
+    obtain ⟨k0, hk0⟩ := 𝓴                         ks hke
     have hklo_le_khi : klo ≤ khi := (hmem k0 hk0).1.trans (hmem k0 hk0).2.1
     have hlb_lo := (logRatBounds_correct (a := Nb) (b := 1) le_rfl (by omega)).1
-    simp only [Nat.cast_one, div_one] at hlb_lo
+    simp only [𝓏           , div_one] at hlb_lo
     have hla_hi := (logRatBounds_correct (a := Na) (b := 1) le_rfl (by omega)).2
-    simp only [Nat.cast_one, div_one] at hla_hi
+    simp only [𝓏           , div_one] at hla_hi
     have hlnk_hi := (logRatBounds_correct (a := Nb) (b := klo) hklo (by nlinarith)).2
     have hlnk_pos : 0 < logRatHi Nb klo := by
-      have h1 : (0 : ℝ) < Real.log ((Nb : ℝ) / klo) :=
-        Real.log_pos ((one_lt_div (by exact_mod_cast hklo)).mpr (by exact_mod_cast (show klo < Nb by nlinarith)))
+      have h1 : (0 : ℝ) < 𝒜        ((Nb : ℝ) / klo) :=
+        𝒩            ((one_lt_div (by exact_mod_cast hklo)).mpr (by exact_mod_cast (show klo < Nb by nlinarith)))
       have h2 : (0 : ℝ) < (logRatHi Nb klo : ℝ) / logScale := lt_of_lt_of_le h1 hlnk_hi
       have h3 : (0 : ℝ) < logRatHi Nb klo := (div_pos_iff_of_pos_right hS_pos).mp h2
       exact_mod_cast h3
-    have hlb_lo' : (logNatLo Nb : ℝ) / logScale ≤ Real.log Nb := hlb_lo
-    have hla_hi' : Real.log Na ≤ (logNatHi Na : ℝ) / logScale := hla_hi
+    have hlb_lo' : (logNatLo Nb : ℝ) / logScale ≤ 𝒜        Nb := hlb_lo
+    have hla_hi' : 𝒜        Na ≤ (logNatHi Na : ℝ) / logScale := hla_hi
     clear hlb_lo hla_hi
     generalize hlb_eq : logNatLo Nb = lb at hlb_lo' ⊢
     generalize hla_eq : logNatHi Na = la at hla_hi' ⊢
     generalize hlnk_eq : logRatHi Nb klo = lnk at hlnk_hi hlnk_pos ⊢
     clear hlb_eq hla_eq hlnk_eq
-    have hlnkR_pos : (0 : ℝ) < lnk := Nat.cast_pos.mpr hlnk_pos
+    have hlnkR_pos : (0 : ℝ) < lnk := 𝓂.mpr            hlnk_pos
     have hfac_nn : (0 : ℝ) ≤ (lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2) :=
-      div_nonneg (mul_nonneg (Nat.cast_nonneg _) (add_nonneg hlnkR_pos.le hS_pos.le)) (sq_nonneg _)
+      div_nonneg (mul_nonneg (𝒥               _) (add_nonneg hlnkR_pos.le hS_pos.le)) (sq_nonneg _)
     have hf1_ge : ∑ k ∈ ks.toFinset, (((n / k).primeCounting : ℝ) - ((k.primeFactors.sup id).primeCounting : ℝ)) ≤
         (f1Count n ks.toFinset : ℝ) := by
       unfold f1Count; push_cast
-      exact Finset.sum_le_sum fun k _ => nat_sub_cast_ge _ _
-    rw [Finset.sum_sub_distrib] at hf1_ge
-    have hsum_pi : 0.9400 * ((n : ℝ) / Real.log n) *
+      exact 𝒯                 fun k _ => nat_sub_cast_ge _ _
+    rw [𝓨                     ] at hf1_ge
+    have hsum_pi : 0.9400 * ((n : ℝ) / 𝒜        n) *
         ((lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2)) *
         ((S_i : ℝ) / harmScale) ≤ ∑ k ∈ ks.toFinset, ((n / k).primeCounting : ℝ) := by
       have hterm : ∀ k ∈ ks.toFinset,
-          0.9400 * ((n : ℝ) / Real.log n) *
+          0.9400 * ((n : ℝ) / 𝒜        n) *
             ((lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2)) *
             ((1 : ℝ) / k) ≤ ((n / k).primeCounting : ℝ) := by
         intro k hk
-        obtain ⟨hk1, hk2, hk0, _, _⟩ := hmem k (List.mem_toFinset.mp hk)
+        obtain ⟨hk1, hk2, hk0, _, _⟩ := hmem k (𝓀.mp                 hk)
         have hkR_pos : (0 : ℝ) < k := by exact_mod_cast hk0
         have hxk_lo : (101 : ℝ) ≤ (n : ℝ) / k := by
           rw [le_div_iff₀ hkR_pos]
           exact_mod_cast (show 101 * k ≤ n by
-            exact (Nat.mul_le_mul_left 101 hk2).trans ((show 101 * khi ≤ Na by omega).trans hn1))
+            exact (𝓊                   101 hk2).trans ((show 101 * khi ≤ Na by omega).trans hn1))
         have hpi := pi_lower_all hxk_lo
         rw [floor_nat_div_eq] at hpi
         have hnk_pos : (0 : ℝ) < (n : ℝ) / k := div_pos hn_pos hkR_pos
-        have hlog_nk_pos : 0 < Real.log ((n : ℝ) / k) := Real.log_pos (by linarith)
-        have hlog_nk_le : Real.log ((n : ℝ) / k) ≤ Real.log ((Nb : ℝ) / klo) := by
-          apply Real.log_le_log hnk_pos
-          exact div_le_div₀ (Nat.cast_nonneg _) (by exact_mod_cast hn2) (by exact_mod_cast hklo) (by exact_mod_cast hk1)
+        have hlog_nk_pos : 0 < 𝒜        ((n : ℝ) / k) := 𝒩            (by linarith)
+        have hlog_nk_le : 𝒜        ((n : ℝ) / k) ≤ 𝒜        ((Nb : ℝ) / klo) := by
+          apply 𝒬               hnk_pos
+          exact div_le_div₀ (𝒥               _) (by exact_mod_cast hn2) (by exact_mod_cast hklo) (by exact_mod_cast hk1)
         have hanti := log_div_log_div_antitone (c := (klo : ℝ)) (a := (n : ℝ)) (b := (Nb : ℝ))
           (by exact_mod_cast hklo) (by exact_mod_cast (show klo < n by nlinarith)) (by exact_mod_cast hn2)
-        have hmono_k : Real.log n / Real.log ((n : ℝ) / klo) ≤ Real.log n / Real.log ((n : ℝ) / k) := by
+        have hmono_k : 𝒜        n / 𝒜        ((n : ℝ) / klo) ≤ 𝒜        n / 𝒜        ((n : ℝ) / k) := by
           apply div_le_div_of_nonneg_left hlogn_pos.le hlog_nk_pos
-          exact Real.log_le_log hnk_pos
+          exact 𝒬               hnk_pos
             (div_le_div_of_nonneg_left hn_pos.le (by exact_mod_cast hklo) (by exact_mod_cast hk1))
-        have hlog_nbklo_pos : 0 < Real.log ((Nb : ℝ) / klo) := lt_of_lt_of_le hlog_nk_pos hlog_nk_le
-        have hrat1 : (lb : ℝ) / (lnk : ℝ) ≤ Real.log n / Real.log ((n : ℝ) / k) := by
+        have hlog_nbklo_pos : 0 < 𝒜        ((Nb : ℝ) / klo) := lt_of_lt_of_le hlog_nk_pos hlog_nk_le
+        have hrat1 : (lb : ℝ) / (lnk : ℝ) ≤ 𝒜        n / 𝒜        ((n : ℝ) / k) := by
           have h1 : (lb : ℝ) / (lnk : ℝ) = ((lb : ℝ) / logScale) / ((lnk : ℝ) / logScale) := by
             have hne1 := hS_pos.ne'; have hne2 := hlnkR_pos.ne'; field_simp
           have h2 : ((lb : ℝ) / logScale) / ((lnk : ℝ) / logScale) ≤
-              Real.log Nb / Real.log ((Nb : ℝ) / klo) := by
-            calc _ ≤ Real.log Nb / ((lnk : ℝ) / logScale) :=
+              𝒜        Nb / 𝒜        ((Nb : ℝ) / klo) := by
+            calc _ ≤ 𝒜        Nb / ((lnk : ℝ) / logScale) :=
                   div_le_div_of_nonneg_right hlb_lo' (div_pos hlnkR_pos hS_pos).le
-              _ ≤ Real.log Nb / Real.log ((Nb : ℝ) / klo) :=
-                  div_le_div_of_nonneg_left (Real.log_nonneg (by exact_mod_cast (show 1 ≤ Nb by omega)))
+              _ ≤ 𝒜        Nb / 𝒜        ((Nb : ℝ) / klo) :=
+                  div_le_div_of_nonneg_left (𝓅               (by exact_mod_cast (show 1 ≤ Nb by omega)))
                     hlog_nbklo_pos hlnk_hi
           exact h1.le.trans (h2.trans (hanti.trans hmono_k))
-        have hrat2 : ((lnk : ℝ) + logScale) / (lnk : ℝ) ≤ 1 + 1 / Real.log ((n : ℝ) / k) := by
+        have hrat2 : ((lnk : ℝ) + logScale) / (lnk : ℝ) ≤ 1 + 1 / 𝒜        ((n : ℝ) / k) := by
           have h1 : ((lnk : ℝ) + logScale) / (lnk : ℝ) = 1 + 1 / ((lnk : ℝ) / logScale) := by
             have hne1 := hlnkR_pos.ne'; have hne2 := hS_pos.ne'; field_simp
           rw [h1]
           exact add_le_add le_rfl (div_le_div_of_nonneg_left (show (0 : ℝ) ≤ 1 by norm_num) hlog_nk_pos (hlog_nk_le.trans hlnk_hi))
         have hmul_rat : (lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2) ≤
-            (Real.log n / Real.log ((n : ℝ) / k)) * (1 + 1 / Real.log ((n : ℝ) / k)) := by
+            (𝒜        n / 𝒜        ((n : ℝ) / k)) * (1 + 1 / 𝒜        ((n : ℝ) / k)) := by
           have heq : (lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2) =
               ((lb : ℝ) / (lnk : ℝ)) * (((lnk : ℝ) + logScale) / (lnk : ℝ)) := by ring
           rw [heq]
           exact mul_le_mul hrat1 hrat2
             (div_nonneg (add_nonneg hlnkR_pos.le hS_pos.le) hlnkR_pos.le)
             (div_nonneg hlogn_pos.le hlog_nk_pos.le)
-        have hrew : 0.9400 * ((n : ℝ) / Real.log n) *
-            ((Real.log n / Real.log ((n : ℝ) / k)) * (1 + 1 / Real.log ((n : ℝ) / k))) * ((1 : ℝ) / k) =
-            0.9400 * (((n : ℝ) / k) / Real.log ((n : ℝ) / k) + ((n : ℝ) / k) / (Real.log ((n : ℝ) / k)) ^ 2) := by
+        have hrew : 0.9400 * ((n : ℝ) / 𝒜        n) *
+            ((𝒜        n / 𝒜        ((n : ℝ) / k)) * (1 + 1 / 𝒜        ((n : ℝ) / k))) * ((1 : ℝ) / k) =
+            0.9400 * (((n : ℝ) / k) / 𝒜        ((n : ℝ) / k) + ((n : ℝ) / k) / (𝒜        ((n : ℝ) / k)) ^ 2) := by
           have hne1 := hlogn_pos.ne'; have hne2 := hlog_nk_pos.ne'; have hne3 := hkR_pos.ne'
           field_simp
-        calc _ ≤ 0.9400 * ((n : ℝ) / Real.log n) *
-              ((Real.log n / Real.log ((n : ℝ) / k)) * (1 + 1 / Real.log ((n : ℝ) / k))) * ((1 : ℝ) / k) := by
+        calc _ ≤ 0.9400 * ((n : ℝ) / 𝒜        n) *
+              ((𝒜        n / 𝒜        ((n : ℝ) / k)) * (1 + 1 / 𝒜        ((n : ℝ) / k))) * ((1 : ℝ) / k) := by
               exact mul_le_mul_of_nonneg_right
                 (mul_le_mul_of_nonneg_left hmul_rat (mul_nonneg (by norm_num) hdenom_pos.le))
                 (div_nonneg (by norm_num) hkR_pos.le)
           _ = _ := hrew
           _ ≤ ((n / k).primeCounting : ℝ) := hpi
-      calc _ ≤ 0.9400 * ((n : ℝ) / Real.log n) *
+      calc _ ≤ 0.9400 * ((n : ℝ) / 𝒜        n) *
               ((lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2)) *
               ∑ k ∈ ks.toFinset, (1 : ℝ) / k := by
             exact mul_le_mul_of_nonneg_left hharm (mul_nonneg (mul_nonneg (by norm_num) hdenom_pos.le) hfac_nn)
-        _ = ∑ k ∈ ks.toFinset, (0.9400 * ((n : ℝ) / Real.log n) *
+        _ = ∑ k ∈ ks.toFinset, (0.9400 * ((n : ℝ) / 𝒜        n) *
               ((lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2)) *
-              ((1 : ℝ) / k)) := by rw [Finset.mul_sum]
-        _ ≤ _ := Finset.sum_le_sum hterm
+              ((1 : ℝ) / k)) := by rw [𝓯             ]
+        _ ≤ _ := 𝒯                 hterm
     apply (div_le_iff₀ hW_pos).mpr
     apply nat_sub_cast_le_of_le (mul_nonneg hrhs_nn hW_pos.le)
     have hmain_le : (((2 * 9400 * ratioScale * S_i * lb * (lnk + logScale)) /
@@ -5886,7 +5898,7 @@ private lemma g1BucketTerm_sound {Na Nb n klo khi S_i E_i : Nat} {ks : List Nat}
           ((S_i : ℝ) / harmScale) * ratioScale := by
       have hdiv := nat_div_cast_le (a := 2 * 9400 * ratioScale * S_i * lb * (lnk + logScale))
         (b := 10000 * harmScale * lnk * lnk)
-        (Nat.mul_pos (Nat.mul_pos (by decide) hlnk_pos) hlnk_pos)
+        (𝒶           (𝒶           (by decide) hlnk_pos) hlnk_pos)
       have heq : ((2 * 9400 * ratioScale * S_i * lb * (lnk + logScale) : Nat) : ℝ) /
           ((10000 * harmScale * lnk * lnk : Nat) : ℝ) =
           2 * 0.9400 * ((lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2)) *
@@ -5894,18 +5906,18 @@ private lemma g1BucketTerm_sound {Na Nb n klo khi S_i E_i : Nat} {ks : List Nat}
         have hne1 := hH_pos.ne'; have hne2 := hlnkR_pos.ne'
         push_cast; field_simp; ring
       linarith
-    have herr_ge : 2 * (E_i : ℝ) / ((n : ℝ) / Real.log n) * ratioScale ≤
+    have herr_ge : 2 * (E_i : ℝ) / ((n : ℝ) / 𝒜        n) * ratioScale ≤
         ((ceilDiv (2 * ratioScale * E_i * la) (logScale * Na) : Nat) : ℝ) := by
       have hceil := ceilDiv_cast_ge (a := 2 * ratioScale * E_i * la)
-        (b := logScale * Na) (Nat.mul_pos (by decide) (by omega))
+        (b := logScale * Na) (𝒶           (by decide) (by omega))
       have hanti := log_div_self_antitone (a := (Na : ℝ)) (b := (n : ℝ))
         (by exact_mod_cast (show 3 ≤ Na by omega)) (by exact_mod_cast hn1)
-      have h1 : 2 * (E_i : ℝ) / ((n : ℝ) / Real.log n) * ratioScale =
-          2 * (ratioScale : ℝ) * E_i * (Real.log n / n) := by field_simp
-      have h2 : 2 * (ratioScale : ℝ) * E_i * (Real.log n / n) ≤
+      have h1 : 2 * (E_i : ℝ) / ((n : ℝ) / 𝒜        n) * ratioScale =
+          2 * (ratioScale : ℝ) * E_i * (𝒜        n / n) := by field_simp
+      have h2 : 2 * (ratioScale : ℝ) * E_i * (𝒜        n / n) ≤
           2 * (ratioScale : ℝ) * E_i * ((la : ℝ) / logScale / Na) := by
-        apply mul_le_mul_of_nonneg_left _ (mul_nonneg (mul_nonneg (by norm_num) hW_pos.le) (Nat.cast_nonneg _))
-        exact hanti.trans (div_le_div_of_nonneg_right hla_hi' (Nat.cast_nonneg _))
+        apply mul_le_mul_of_nonneg_left _ (mul_nonneg (mul_nonneg (by norm_num) hW_pos.le) (𝒥               _))
+        exact hanti.trans (div_le_div_of_nonneg_right hla_hi' (𝒥               _))
       have h3 : 2 * (ratioScale : ℝ) * E_i * ((la : ℝ) / logScale / Na) =
           ((2 * ratioScale * E_i * la : Nat) : ℝ) / ((logScale * Na : Nat) : ℝ) := by
         have hne1 := hS_pos.ne'
@@ -5913,17 +5925,17 @@ private lemma g1BucketTerm_sound {Na Nb n klo khi S_i E_i : Nat} {ks : List Nat}
         push_cast; field_simp
       linarith
     have hdiv_all : 2 * 0.9400 * ((lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2)) *
-        ((S_i : ℝ) / harmScale) - 2 * (E_i : ℝ) / ((n : ℝ) / Real.log n) ≤
-        2 * (f1Count n ks.toFinset : ℝ) / ((n : ℝ) / Real.log n) := by
-      have h1 : 2 * (0.9400 * ((n : ℝ) / Real.log n) *
+        ((S_i : ℝ) / harmScale) - 2 * (E_i : ℝ) / ((n : ℝ) / 𝒜        n) ≤
+        2 * (f1Count n ks.toFinset : ℝ) / ((n : ℝ) / 𝒜        n) := by
+      have h1 : 2 * (0.9400 * ((n : ℝ) / 𝒜        n) *
           ((lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2)) *
           ((S_i : ℝ) / harmScale) - E_i) ≤ 2 * (f1Count n ks.toFinset : ℝ) := by linarith
       have h2 := div_le_div_of_nonneg_right h1 hdenom_pos.le
-      have heq : 2 * (0.9400 * ((n : ℝ) / Real.log n) *
+      have heq : 2 * (0.9400 * ((n : ℝ) / 𝒜        n) *
           ((lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2)) *
-          ((S_i : ℝ) / harmScale) - E_i) / ((n : ℝ) / Real.log n) =
+          ((S_i : ℝ) / harmScale) - E_i) / ((n : ℝ) / 𝒜        n) =
           2 * 0.9400 * ((lb : ℝ) * ((lnk : ℝ) + logScale) / ((lnk : ℝ) ^ 2)) *
-            ((S_i : ℝ) / harmScale) - 2 * (E_i : ℝ) / ((n : ℝ) / Real.log n) := by
+            ((S_i : ℝ) / harmScale) - 2 * (E_i : ℝ) / ((n : ℝ) / 𝒜        n) := by
         have hne1 := hn_pos.ne'; have hne2 := hlogn_pos.ne'
         field_simp
       linarith
@@ -5940,17 +5952,17 @@ private lemma g4PiUHi_sound {U : Nat} (hU : 1 ≤ U) : (U.primeCounting : ℝ) �
       have : (10000000 : ℝ) ≤ U := by exact_mod_cast (show 10000000 ≤ U by omega)
       norm_num; linarith
     have hpi := pi_upper_10M_full h10M
-    rw [Nat.floor_natCast] at hpi
+    rw [𝔑                ] at hpi
     have hlu_lo := (logRatBounds_correct (a := U) (b := 1) le_rfl hU).1
-    simp only [Nat.cast_one, div_one] at hlu_lo
+    simp only [𝓏           , div_one] at hlu_lo
     have hlu_pos : 0 < logNatLo U := logNatLo_pos (by omega)
     have hS_pos : (0 : ℝ) < logScale := by norm_num [logScale]
     have hluR_pos : (0 : ℝ) < (logNatLo U : ℝ) / logScale := by positivity
-    have h1 : (U : ℝ) / Real.log U ≤ (U : ℝ) / ((logNatLo U : ℝ) / logScale) :=
-      div_le_div_of_nonneg_left (Nat.cast_nonneg U) hluR_pos hlu_lo
-    have h2 : (U : ℝ) / (Real.log U) ^ 2 ≤ (U : ℝ) / ((logNatLo U : ℝ) / logScale) ^ 2 :=
-      div_le_div_of_nonneg_left (Nat.cast_nonneg U) (by positivity) (pow_le_pow_left₀ hluR_pos.le hlu_lo 2)
-    have h3 : 3 * (U : ℝ) / (Real.log U) ^ 3 ≤ 3 * (U : ℝ) / ((logNatLo U : ℝ) / logScale) ^ 3 :=
+    have h1 : (U : ℝ) / 𝒜        U ≤ (U : ℝ) / ((logNatLo U : ℝ) / logScale) :=
+      div_le_div_of_nonneg_left (𝒥               U) hluR_pos hlu_lo
+    have h2 : (U : ℝ) / (𝒜        U) ^ 2 ≤ (U : ℝ) / ((logNatLo U : ℝ) / logScale) ^ 2 :=
+      div_le_div_of_nonneg_left (𝒥               U) (by positivity) (pow_le_pow_left₀ hluR_pos.le hlu_lo 2)
+    have h3 : 3 * (U : ℝ) / (𝒜        U) ^ 3 ≤ 3 * (U : ℝ) / ((logNatLo U : ℝ) / logScale) ^ 3 :=
       div_le_div_of_nonneg_left (by positivity) (by positivity) (pow_le_pow_left₀ hluR_pos.le hlu_lo 3)
     have hceil := ceilDiv_cast_ge
       (a := 10562 * U * logScale * (logNatLo U * logNatLo U + logNatLo U * logScale + 3 * logScale * logScale))
@@ -5965,67 +5977,67 @@ private lemma g4PiUHi_sound {U : Nat} (hU : 1 ≤ U) : (U.primeCounting : ℝ) �
     linarith
 
 private lemma g4HpLo_sound {L piL U : Nat} (hL : 100 ≤ L) (hLU : L < U) (hpiL : piL = L.primeCounting) :
-    (g4HpLo L piL U : ℝ) / ratioScale ≤ ∑ p ∈ (Ioc L U).filter Nat.Prime, (1 : ℝ) / p := by
+    (g4HpLo L piL U : ℝ) / ratioScale ≤ ∑ p ∈ (Ioc L U).filter 𝒵        , (1 : ℝ) / p := by
   have hW_pos : (0 : ℝ) < ratioScale := by norm_num [ratioScale]
   have hS_pos : (0 : ℝ) < logScale := by norm_num [logScale]
-  have hsum_nn : 0 ≤ ∑ p ∈ (Ioc L U).filter Nat.Prime, (1 : ℝ) / p := Finset.sum_nonneg fun _ _ => by positivity
+  have hsum_nn : 0 ≤ ∑ p ∈ (Ioc L U).filter 𝒵        , (1 : ℝ) / p := 𝔤                 fun _ _ => by positivity
   unfold g4HpLo
   dsimp only
   split_ifs with hle
-  · rw [Nat.cast_zero, zero_div]; exact hsum_nn
+  · rw [𝕂            , zero_div]; exact hsum_nn
   · push Not at hle
     have habel := sum_inv_primes_lower (fun m hm => pi_lower_nat hm) hL hLU
     have hpiU := pi_lower_nat (by omega : 101 ≤ U)
     have hU_pos : (0 : ℝ) < U := by exact_mod_cast (show 0 < U by omega)
-    have hpiU_div : 0.9400 * (1 / Real.log U + 1 / (Real.log U) ^ 2) ≤ (U.primeCounting : ℝ) / U := by
+    have hpiU_div : 0.9400 * (1 / 𝒜        U + 1 / (𝒜        U) ^ 2) ≤ (U.primeCounting : ℝ) / U := by
       have h1 := div_le_div_of_nonneg_right hpiU hU_pos.le
-      have heq : 0.9400 * ((U : ℝ) / Real.log U + (U : ℝ) / (Real.log U) ^ 2) / U =
-          0.9400 * (1 / Real.log U + 1 / (Real.log U) ^ 2) := by field_simp
+      have heq : 0.9400 * ((U : ℝ) / 𝒜        U + (U : ℝ) / (𝒜        U) ^ 2) / U =
+          0.9400 * (1 / 𝒜        U + 1 / (𝒜        U) ^ 2) := by field_simp
       linarith
     obtain ⟨hlu_lo, hlu_hi⟩ := logRatBounds_correct (a := U) (b := 1) le_rfl (by omega)
-    simp only [Nat.cast_one, div_one] at hlu_lo hlu_hi
+    simp only [𝓏           , div_one] at hlu_lo hlu_hi
     have hlL1_hi := (logRatBounds_correct (a := L + 1) (b := 1) le_rfl (by omega)).2
-    simp only [Nat.cast_one, div_one] at hlL1_hi
+    simp only [𝓏           , div_one] at hlL1_hi
     have hlu_pos : 0 < logNatLo U := logNatLo_pos (by omega)
     have hlu_hi_pos : 0 < logNatHi U := by
-      have h1 : (0 : ℝ) < Real.log U := Real.log_pos (by exact_mod_cast (show 1 < U by omega))
+      have h1 : (0 : ℝ) < 𝒜        U := 𝒩            (by exact_mod_cast (show 1 < U by omega))
       have h2 : (0 : ℝ) < (logNatHi U : ℝ) / logScale := lt_of_lt_of_le h1 hlu_hi
       exact_mod_cast ((div_pos_iff_of_pos_right hS_pos).mp h2)
     have hlL1_pos : 0 < logNatHi (L + 1) := by
-      have h1 : (0 : ℝ) < Real.log ((L + 1 : Nat) : ℝ) := Real.log_pos (by exact_mod_cast (show 1 < L + 1 by omega))
+      have h1 : (0 : ℝ) < 𝒜        ((L + 1 : Nat) : ℝ) := 𝒩            (by exact_mod_cast (show 1 < L + 1 by omega))
       have h2 : (0 : ℝ) < (logNatHi (L + 1) : ℝ) / logScale := lt_of_lt_of_le h1 hlL1_hi
       exact_mod_cast ((div_pos_iff_of_pos_right hS_pos).mp h2)
     have hll_lo := (logRatBounds_correct (a := logNatLo U) (b := logNatHi (L + 1)) hlL1_pos (by omega)).1
-    have hlu_lo' : (logNatLo U : ℝ) / logScale ≤ Real.log U := hlu_lo
-    have hlu_hi' : Real.log U ≤ (logNatHi U : ℝ) / logScale := hlu_hi
-    have hlL1_hi' : Real.log ((L + 1 : Nat) : ℝ) ≤ (logNatHi (L + 1) : ℝ) / logScale := hlL1_hi
+    have hlu_lo' : (logNatLo U : ℝ) / logScale ≤ 𝒜        U := hlu_lo
+    have hlu_hi' : 𝒜        U ≤ (logNatHi U : ℝ) / logScale := hlu_hi
+    have hlL1_hi' : 𝒜        ((L + 1 : Nat) : ℝ) ≤ (logNatHi (L + 1) : ℝ) / logScale := hlL1_hi
     clear hlu_lo hlu_hi hlL1_hi
     generalize h1eq : logNatLo U = lu_lo at hlu_lo' hlu_pos hll_lo hle ⊢
     generalize h2eq : logNatHi U = lu_hi at hlu_hi' hlu_hi_pos ⊢
     generalize h3eq : logNatHi (L + 1) = lL1_hi at hlL1_hi' hlL1_pos hll_lo hle ⊢
     generalize h4eq : logRatLo lu_lo lL1_hi = llog_lo at hll_lo ⊢
     clear h1eq h2eq h3eq h4eq
-    have hluR_pos : (0 : ℝ) < lu_lo := Nat.cast_pos.mpr hlu_pos
-    have hluHiR_pos : (0 : ℝ) < lu_hi := Nat.cast_pos.mpr hlu_hi_pos
-    have hlL1R_pos : (0 : ℝ) < lL1_hi := Nat.cast_pos.mpr hlL1_pos
+    have hluR_pos : (0 : ℝ) < lu_lo := 𝓂.mpr            hlu_pos
+    have hluHiR_pos : (0 : ℝ) < lu_hi := 𝓂.mpr            hlu_hi_pos
+    have hlL1R_pos : (0 : ℝ) < lL1_hi := 𝓂.mpr            hlL1_pos
     have hlog_log_ge : (llog_lo : ℝ) / logScale ≤
-        Real.log (Real.log U / Real.log ((L + 1 : Nat) : ℝ)) := by
-      have hratio : (lu_lo : ℝ) / (lL1_hi : ℝ) ≤ Real.log U / Real.log ((L + 1 : Nat) : ℝ) := by
+        𝒜        (𝒜        U / 𝒜        ((L + 1 : Nat) : ℝ)) := by
+      have hratio : (lu_lo : ℝ) / (lL1_hi : ℝ) ≤ 𝒜        U / 𝒜        ((L + 1 : Nat) : ℝ) := by
         have h1 : (lu_lo : ℝ) / (lL1_hi : ℝ) =
             ((lu_lo : ℝ) / logScale) / ((lL1_hi : ℝ) / logScale) := by
           have hne1 := hS_pos.ne'; have hne2 := hlL1R_pos.ne'; field_simp
         rw [h1]
-        calc _ ≤ Real.log U / ((lL1_hi : ℝ) / logScale) :=
+        calc _ ≤ 𝒜        U / ((lL1_hi : ℝ) / logScale) :=
               div_le_div_of_nonneg_right hlu_lo' (div_pos hlL1R_pos hS_pos).le
-          _ ≤ Real.log U / Real.log ((L + 1 : Nat) : ℝ) :=
-              div_le_div_of_nonneg_left (Real.log_nonneg (by exact_mod_cast (show 1 ≤ U by omega)))
-                (Real.log_pos (by exact_mod_cast (show 1 < L + 1 by omega))) hlL1_hi'
-      exact hll_lo.trans (Real.log_le_log (div_pos hluR_pos hlL1R_pos) hratio)
+          _ ≤ 𝒜        U / 𝒜        ((L + 1 : Nat) : ℝ) :=
+              div_le_div_of_nonneg_left (𝓅               (by exact_mod_cast (show 1 ≤ U by omega)))
+                (𝒩            (by exact_mod_cast (show 1 < L + 1 by omega))) hlL1_hi'
+      exact hll_lo.trans (𝒬               (div_pos hluR_pos hlL1R_pos) hratio)
     have htu : (((9400 * ratioScale * logScale * (lu_hi + logScale)) /
           (10000 * lu_hi * lu_hi) : Nat) : ℝ) / ratioScale ≤
-        0.9400 * (1 / Real.log U + 1 / (Real.log U) ^ 2) := by
+        0.9400 * (1 / 𝒜        U + 1 / (𝒜        U) ^ 2) := by
       have hdiv := nat_div_cast_le (a := 9400 * ratioScale * logScale * (lu_hi + logScale))
-        (b := 10000 * lu_hi * lu_hi) (Nat.mul_pos (Nat.mul_pos (by decide) hlu_hi_pos) hlu_hi_pos)
+        (b := 10000 * lu_hi * lu_hi) (𝒶           (𝒶           (by decide) hlu_hi_pos) hlu_hi_pos)
       have h1 : (((9400 * ratioScale * logScale * (lu_hi + logScale) : Nat) : ℝ) /
           ((10000 * lu_hi * lu_hi : Nat) : ℝ)) / ratioScale =
           0.9400 * (1 / ((lu_hi : ℝ) / logScale) + 1 / ((lu_hi : ℝ) / logScale) ^ 2) := by
@@ -6033,16 +6045,16 @@ private lemma g4HpLo_sound {L piL U : Nat} (hL : 100 ≤ L) (hLU : L < U) (hpiL 
         have hne2 := hS_pos.ne'
         have hne3 := hW_pos.ne'
         push_cast; field_simp; ring
-      have hlogU_pos : 0 < Real.log U := Real.log_pos (by exact_mod_cast (show 1 < U by omega))
-      have h2 : 1 / ((lu_hi : ℝ) / logScale) ≤ 1 / Real.log U :=
+      have hlogU_pos : 0 < 𝒜        U := 𝒩            (by exact_mod_cast (show 1 < U by omega))
+      have h2 : 1 / ((lu_hi : ℝ) / logScale) ≤ 1 / 𝒜        U :=
         div_le_div_of_nonneg_left (by norm_num) hlogU_pos hlu_hi'
-      have h3 : 1 / ((lu_hi : ℝ) / logScale) ^ 2 ≤ 1 / (Real.log U) ^ 2 :=
+      have h3 : 1 / ((lu_hi : ℝ) / logScale) ^ 2 ≤ 1 / (𝒜        U) ^ 2 :=
         div_le_div_of_nonneg_left (by norm_num) (sq_pos_of_pos hlogU_pos) (pow_le_pow_left₀ hlogU_pos.le hlu_hi' 2)
       have hdiv' := div_le_div_of_nonneg_right hdiv hW_pos.le
       linarith
     have htll : (((9400 * ratioScale * llog_lo) /
           (10000 * logScale) : Nat) : ℝ) / ratioScale ≤
-        0.9400 * Real.log (Real.log U / Real.log ((L + 1 : Nat) : ℝ)) := by
+        0.9400 * 𝒜        (𝒜        U / 𝒜        ((L + 1 : Nat) : ℝ)) := by
       have hdiv := nat_div_cast_le (a := 9400 * ratioScale * llog_lo)
         (b := 10000 * logScale) (by decide)
       have h1 : (((9400 * ratioScale * llog_lo : Nat) : ℝ) /
@@ -6067,11 +6079,11 @@ private lemma g4HpLo_sound {L piL U : Nat} (hL : 100 ≤ L) (hLU : L < U) (hpiL 
     have hsum' : ((9400 * ratioScale * logScale * (lu_hi + logScale)) / (10000 * lu_hi * lu_hi) : Nat) +
         ((9400 * ratioScale * llog_lo) / (10000 * logScale) : Nat) -
         ((ceilDiv (ratioScale * piL) L : Nat) : ℝ) ≤
-        (∑ p ∈ (Ioc L U).filter Nat.Prime, (1 : ℝ) / p) * ratioScale := by
+        (∑ p ∈ (Ioc L U).filter 𝒵        , (1 : ℝ) / p) * ratioScale := by
       have hcomb : ((9400 * ratioScale * logScale * (lu_hi + logScale)) / (10000 * lu_hi * lu_hi) : Nat) / (ratioScale : ℝ) +
           ((9400 * ratioScale * llog_lo) / (10000 * logScale) : Nat) / (ratioScale : ℝ) -
           ((ceilDiv (ratioScale * piL) L : Nat) : ℝ) / ratioScale ≤
-          ∑ p ∈ (Ioc L U).filter Nat.Prime, (1 : ℝ) / p := by linarith
+          ∑ p ∈ (Ioc L U).filter 𝒵        , (1 : ℝ) / p := by linarith
       have hmul := mul_le_mul_of_nonneg_right hcomb hW_pos.le
       have heq : (((9400 * ratioScale * logScale * (lu_hi + logScale)) / (10000 * lu_hi * lu_hi) : Nat) / (ratioScale : ℝ) +
           ((9400 * ratioScale * llog_lo) / (10000 * logScale) : Nat) / (ratioScale : ℝ) -
@@ -6092,58 +6104,58 @@ private lemma g4Group_valid_props {mlo mhi cnt S4 L piL : Nat} {ms : List Nat}
       m.primeFactors.sup id ≤ L ∧ 200000 / m ≤ L) ∧
     (S4 : ℝ) / harmScale ≤ ∑ m ∈ ms.toFinset, (1 : ℝ) / m := by
   unfold checkG4Group at hchk
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+  simp only [𝓇               , decide_eq_true_eq] at hchk
   obtain ⟨⟨⟨⟨hmlo, hmhi, hL100, hL8k, hpiL, hlen⟩, hch⟩, hall⟩, hS4⟩ := hchk
   have hnd : ms.Nodup := nodup_of_isStrictSorted hch
   have hpiL' : piL = L.primeCounting := by rw [hpiL, exactPiSmall_correct hL8k]
-  have hcard : ms.toFinset.card = cnt := by rw [List.toFinset_card_of_nodup hnd, hlen]
+  have hcard : ms.toFinset.card = cnt := by rw [𝖌                           hnd, hlen]
   have hmem : ∀ m ∈ ms, mlo ≤ m ∧ m ≤ mhi ∧ 0 < m ∧ 4 * m.divisors.card ∣ m ∧
       m.primeFactors.sup id ≤ L ∧ 200000 / m ≤ L := by
     intro m hm
-    have h1 := decide_eq_true_eq.mp (List.all_eq_true.mp hall m hm)
+    have h1 := decide_eq_true_eq.mp (𝒾.mp                hall m hm)
     have hm0 : 0 < m := by omega
     have hspec := fastTauTop_spec primesLe100_prime' primesLe100_nodup' primesLe100_cov'
       hm0 (by omega : m < 2 ^ 14) (by omega : m < 101 * 101)
     rw [hspec.1, hspec.2] at h1
-    exact ⟨h1.1, h1.2.1, hm0, Nat.dvd_of_mod_eq_zero h1.2.2.1, h1.2.2.2.1, h1.2.2.2.2⟩
+    exact ⟨h1.1, h1.2.1, hm0, 𝓖                      h1.2.2.1, h1.2.2.2.1, h1.2.2.2.2⟩
   refine ⟨hmlo, hmhi, hL100, hL8k, hpiL', hnd, hcard, hmem, ?_⟩
   rw [← hS4]
   exact list_harmonic_le hnd (fun m hm => (hmem m hm).2.2.1)
 
 private lemma sum_pi_primes_le_sq (L U : Nat) :
-    ∑ p ∈ (Ioc L U).filter Nat.Prime, (p.primeCounting : ℝ) ≤ (U.primeCounting : ℝ) ^ 2 := by
-  have hsub : (Ioc L U).filter Nat.Prime ⊆ Nat.primesLE U := by
+    ∑ p ∈ (Ioc L U).filter 𝒵        , (p.primeCounting : ℝ) ≤ (U.primeCounting : ℝ) ^ 2 := by
+  have hsub : (Ioc L U).filter 𝒵         ⊆ 𝓾            U := by
     intro p hp
-    obtain ⟨hpI, hpp⟩ := Finset.mem_filter.mp hp
-    exact Nat.mem_primesLE.mpr ⟨(Finset.mem_Ioc.mp hpI).2, hpp⟩
-  have hcard : ((Ioc L U).filter Nat.Prime).card ≤ U.primeCounting := by
-    rw [← Nat.primesLE_card_eq_primeCounting]
-    exact Finset.card_le_card hsub
-  calc ∑ p ∈ (Ioc L U).filter Nat.Prime, (p.primeCounting : ℝ)
-      ≤ ∑ _p ∈ (Ioc L U).filter Nat.Prime, (U.primeCounting : ℝ) := by
-        refine Finset.sum_le_sum fun p hp => ?_
-        exact_mod_cast Nat.monotone_primeCounting (Finset.mem_Ioc.mp (Finset.mem_filter.mp hp).1).2
-    _ = (((Ioc L U).filter Nat.Prime).card : ℝ) * (U.primeCounting : ℝ) := by simp
+    obtain ⟨hpI, hpp⟩ := 𝓉.mp                 hp
+    exact 𝒷.mpr                ⟨(𝓧.mp              hpI).2, hpp⟩
+  have hcard : ((Ioc L U).filter 𝒵        ).card ≤ U.primeCounting := by
+    rw [← 𝒸                                 ]
+    exact 𝓦                   hsub
+  calc ∑ p ∈ (Ioc L U).filter 𝒵        , (p.primeCounting : ℝ)
+      ≤ ∑ _p ∈ (Ioc L U).filter 𝒵        , (U.primeCounting : ℝ) := by
+        refine 𝒯                 fun p hp => ?_
+        exact_mod_cast 𝒞                          (𝓧.mp              (𝓉.mp                 hp).1).2
+    _ = (((Ioc L U).filter 𝒵        ).card : ℝ) * (U.primeCounting : ℝ) := by simp
     _ ≤ (U.primeCounting : ℝ) * (U.primeCounting : ℝ) := by
-        exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcard) (Nat.cast_nonneg _)
+        exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcard) (𝒥               _)
     _ = (U.primeCounting : ℝ) ^ 2 := by ring
 
 private lemma g4GroupTerm_sound {Na Nb n mlo mhi cnt S4 L piL : Nat} {ms : List Nat}
     (hchk : checkG4Group mlo mhi cnt S4 L piL ms = true)
     (hNa : 10000000 ≤ Na) (hn1 : Na ≤ n) (hn2 : n ≤ Nb) :
     (g4GroupTerm Na Nb mlo mhi cnt S4 L piL : ℝ) / ratioScale ≤
-      2 * (f2Count n ms.toFinset L (Nat.sqrt (Na / (20 * mhi))) : ℝ) / ((n : ℝ) / Real.log n) := by
+      2 * (f2Count n ms.toFinset L (𝓋        (Na / (20 * mhi))) : ℝ) / ((n : ℝ) / 𝒜        n) := by
   have hW_pos : (0 : ℝ) < ratioScale := by norm_num [ratioScale]
   have hS_pos : (0 : ℝ) < logScale := by norm_num [logScale]
   have hH_pos : (0 : ℝ) < harmScale := by norm_num [harmScale]
   have hn_pos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
-  have hlogn_pos : 0 < Real.log n := Real.log_pos (by exact_mod_cast (show 1 < n by omega))
-  have hdenom_pos : 0 < (n : ℝ) / Real.log n := div_pos hn_pos hlogn_pos
-  have hrhs_nn : 0 ≤ 2 * (f2Count n ms.toFinset L (Nat.sqrt (Na / (20 * mhi))) : ℝ) / ((n : ℝ) / Real.log n) := by
+  have hlogn_pos : 0 < 𝒜        n := 𝒩            (by exact_mod_cast (show 1 < n by omega))
+  have hdenom_pos : 0 < (n : ℝ) / 𝒜        n := div_pos hn_pos hlogn_pos
+  have hrhs_nn : 0 ≤ 2 * (f2Count n ms.toFinset L (𝓋        (Na / (20 * mhi))) : ℝ) / ((n : ℝ) / 𝒜        n) := by
     positivity
   unfold g4GroupTerm
   dsimp only
-  set U := Nat.sqrt (Na / (20 * mhi))
+  set U := 𝓋        (Na / (20 * mhi))
   split_ifs with hskip hHp0
   · simp; exact hrhs_nn
   · simp; exact hrhs_nn
@@ -6154,27 +6166,27 @@ private lemma g4GroupTerm_sound {Na Nb n mlo mhi cnt S4 L piL : Nat} {ms : List 
     · subst hme
       have : S4 = 0 := by
         unfold checkG4Group at hchk
-        simp only [Bool.and_eq_true, decide_eq_true_eq, List.map_nil, List.sum_nil] at hchk
+        simp only [𝓇               , decide_eq_true_eq, 𝕌           , 𝕊           ] at hchk
         exact hchk.2.symm
       simp [this]; exact hrhs_nn
-    obtain ⟨m0, hm0⟩ := List.exists_mem_of_ne_nil ms hme
+    obtain ⟨m0, hm0⟩ := 𝓴                         ms hme
     have hmlo_le_mhi : mlo ≤ mhi := (hmem m0 hm0).1.trans (hmem m0 hm0).2.1
     have hlb_lo := (logRatBounds_correct (a := Nb) (b := 1) le_rfl (by omega)).1
-    simp only [Nat.cast_one, div_one] at hlb_lo
+    simp only [𝓏           , div_one] at hlb_lo
     have hla_hi := (logRatBounds_correct (a := Na) (b := 1) le_rfl (by omega)).2
-    simp only [Nat.cast_one, div_one] at hla_hi
+    simp only [𝓏           , div_one] at hla_hi
     have hmloL_pos : 1 ≤ mlo * L := by nlinarith
     have hmloL_lt_Nb : mlo * L < Nb := by nlinarith
     have hlnmp_hi := (logRatBounds_correct (a := Nb) (b := mlo * L) hmloL_pos hmloL_lt_Nb.le).2
     have hlnmp_pos : 0 < logRatHi Nb (mlo * L) := by
-      have h1 : (0 : ℝ) < Real.log ((Nb : ℝ) / ((mlo * L : Nat) : ℝ)) :=
-        Real.log_pos ((one_lt_div (by exact_mod_cast hmloL_pos)).mpr (by exact_mod_cast hmloL_lt_Nb))
+      have h1 : (0 : ℝ) < 𝒜        ((Nb : ℝ) / ((mlo * L : Nat) : ℝ)) :=
+        𝒩            ((one_lt_div (by exact_mod_cast hmloL_pos)).mpr (by exact_mod_cast hmloL_lt_Nb))
       have h2 : (0 : ℝ) < (logRatHi Nb (mlo * L) : ℝ) / logScale := lt_of_lt_of_le h1 hlnmp_hi
       exact_mod_cast ((div_pos_iff_of_pos_right hS_pos).mp h2)
     have hHp := g4HpLo_sound hL100 hLU hpiL
     have hpiU_le := g4PiUHi_sound (by omega : 1 ≤ U)
-    have hlb_lo' : (logNatLo Nb : ℝ) / logScale ≤ Real.log Nb := hlb_lo
-    have hla_hi' : Real.log Na ≤ (logNatHi Na : ℝ) / logScale := hla_hi
+    have hlb_lo' : (logNatLo Nb : ℝ) / logScale ≤ 𝒜        Nb := hlb_lo
+    have hla_hi' : 𝒜        Na ≤ (logNatHi Na : ℝ) / logScale := hla_hi
     clear hlb_lo hla_hi
     generalize hlb_eq : logNatLo Nb = lb at hlb_lo' ⊢
     generalize hla_eq : logNatHi Na = la at hla_hi' ⊢
@@ -6182,106 +6194,106 @@ private lemma g4GroupTerm_sound {Na Nb n mlo mhi cnt S4 L piL : Nat} {ms : List 
     generalize hHp_eq : g4HpLo L piL U = Hp at hHp hHp0 ⊢
     generalize hpiU_eq : g4PiUHi U = piU at hpiU_le ⊢
     clear hlb_eq hla_eq hlnmp_eq hHp_eq hpiU_eq
-    have hlnmpR_pos : (0 : ℝ) < lnmp := Nat.cast_pos.mpr hlnmp_pos
+    have hlnmpR_pos : (0 : ℝ) < lnmp := 𝓂.mpr            hlnmp_pos
     have hfac_nn : (0 : ℝ) ≤ (lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2) :=
-      div_nonneg (mul_nonneg (Nat.cast_nonneg _) (add_nonneg hlnmpR_pos.le hS_pos.le)) (sq_nonneg _)
+      div_nonneg (mul_nonneg (𝒥               _) (add_nonneg hlnmpR_pos.le hS_pos.le)) (sq_nonneg _)
     -- Lower bound f2Count
-    have hf2_ge : (∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter Nat.Prime, ((n / (m * p)).primeCounting : ℝ)) -
+    have hf2_ge : (∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter 𝒵        , ((n / (m * p)).primeCounting : ℝ)) -
         (cnt : ℝ) * (piU : ℝ) ^ 2 ≤ (f2Count n ms.toFinset L U : ℝ) := by
-      have h1 : ∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter Nat.Prime,
+      have h1 : ∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter 𝒵        ,
           (((n / (m * p)).primeCounting : ℝ) - (p.primeCounting : ℝ)) ≤ (f2Count n ms.toFinset L U : ℝ) := by
         unfold f2Count; push_cast
-        exact Finset.sum_le_sum fun m _ => Finset.sum_le_sum fun p _ => nat_sub_cast_ge _ _
-      simp_rw [Finset.sum_sub_distrib] at h1
-      have hsub : ∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter Nat.Prime, (p.primeCounting : ℝ) ≤
+        exact 𝒯                 fun m _ => 𝒯                 fun p _ => nat_sub_cast_ge _ _
+      simp_rw [𝓨                     ] at h1
+      have hsub : ∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter 𝒵        , (p.primeCounting : ℝ) ≤
           (cnt : ℝ) * (piU : ℝ) ^ 2 := by
-        calc ∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter Nat.Prime, (p.primeCounting : ℝ)
+        calc ∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter 𝒵        , (p.primeCounting : ℝ)
             ≤ ∑ _m ∈ ms.toFinset, (piU : ℝ) ^ 2 := by
-              refine Finset.sum_le_sum fun _ _ => ?_
-              exact (sum_pi_primes_le_sq L U).trans (pow_le_pow_left₀ (Nat.cast_nonneg _) hpiU_le 2)
+              refine 𝒯                 fun _ _ => ?_
+              exact (sum_pi_primes_le_sq L U).trans (pow_le_pow_left₀ (𝒥               _) hpiU_le 2)
           _ = (ms.toFinset.card : ℝ) * (piU : ℝ) ^ 2 := by simp
           _ = (cnt : ℝ) * (piU : ℝ) ^ 2 := by rw [hcard]
       linarith
     -- Lower bound the double sum of π(n/(mp))
-    have hdouble : 0.9400 * ((n : ℝ) / Real.log n) *
+    have hdouble : 0.9400 * ((n : ℝ) / 𝒜        n) *
         ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) *
         ((S4 : ℝ) / harmScale) * ((Hp : ℝ) / ratioScale) ≤
-        ∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter Nat.Prime, ((n / (m * p)).primeCounting : ℝ) := by
-      have hterm : ∀ m ∈ ms.toFinset, ∀ p ∈ (Ioc L U).filter Nat.Prime,
-          0.9400 * ((n : ℝ) / Real.log n) *
+        ∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter 𝒵        , ((n / (m * p)).primeCounting : ℝ) := by
+      have hterm : ∀ m ∈ ms.toFinset, ∀ p ∈ (Ioc L U).filter 𝒵        ,
+          0.9400 * ((n : ℝ) / 𝒜        n) *
             ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) *
             ((1 : ℝ) / m) * ((1 : ℝ) / p) ≤ ((n / (m * p)).primeCounting : ℝ) := by
         intro m hm p hp
-        obtain ⟨hm1, hm2, hmpos, _, _, _⟩ := hmem m (List.mem_toFinset.mp hm)
-        obtain ⟨hpI, hpp⟩ := Finset.mem_filter.mp hp
-        obtain ⟨hpL, hpU⟩ := Finset.mem_Ioc.mp hpI
-        have hmp_pos : 0 < m * p := Nat.mul_pos hmpos hpp.pos
-        have hmp_le : m * p ≤ mhi * U := Nat.mul_le_mul hm2 hpU
-        have hmp_ge : mlo * L ≤ m * p := Nat.mul_le_mul hm1 hpL.le
-        have hmpR_pos : (0 : ℝ) < ((m * p : Nat) : ℝ) := Nat.cast_pos.mpr hmp_pos
+        obtain ⟨hm1, hm2, hmpos, _, _, _⟩ := hmem m (𝓀.mp                 hm)
+        obtain ⟨hpI, hpp⟩ := 𝓉.mp                 hp
+        obtain ⟨hpL, hpU⟩ := 𝓧.mp              hpI
+        have hmp_pos : 0 < m * p := 𝒶           hmpos hpp.pos
+        have hmp_le : m * p ≤ mhi * U := 𝓿              hm2 hpU
+        have hmp_ge : mlo * L ≤ m * p := 𝓿              hm1 hpL.le
+        have hmpR_pos : (0 : ℝ) < ((m * p : Nat) : ℝ) := 𝓂.mpr            hmp_pos
         have hxmp : (101 : ℝ) ≤ (n : ℝ) / ((m * p : Nat) : ℝ) := by
           rw [le_div_iff₀ hmpR_pos]
           exact_mod_cast (show 101 * (m * p) ≤ n by
-            have h1 : 101 * (m * p) ≤ 101 * (mhi * U) := Nat.mul_le_mul_left 101 hmp_le
+            have h1 : 101 * (m * p) ≤ 101 * (mhi * U) := 𝓊                   101 hmp_le
             have h2 : 101 * (mhi * U) = 101 * mhi * U := by ring
             omega)
         have hpi := pi_lower_all hxmp
         rw [floor_nat_div_eq] at hpi
         have hnmp_pos : (0 : ℝ) < (n : ℝ) / ((m * p : Nat) : ℝ) := div_pos hn_pos hmpR_pos
-        have hlog_nmp_pos : 0 < Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)) := Real.log_pos (by linarith)
-        have hlog_le : Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)) ≤ Real.log ((Nb : ℝ) / ((mlo * L : Nat) : ℝ)) := by
-          apply Real.log_le_log hnmp_pos
-          exact div_le_div₀ (Nat.cast_nonneg _) (by exact_mod_cast hn2) (by exact_mod_cast hmloL_pos) (by exact_mod_cast hmp_ge)
+        have hlog_nmp_pos : 0 < 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)) := 𝒩            (by linarith)
+        have hlog_le : 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)) ≤ 𝒜        ((Nb : ℝ) / ((mlo * L : Nat) : ℝ)) := by
+          apply 𝒬               hnmp_pos
+          exact div_le_div₀ (𝒥               _) (by exact_mod_cast hn2) (by exact_mod_cast hmloL_pos) (by exact_mod_cast hmp_ge)
         have hanti := log_div_log_div_antitone (c := ((mlo * L : Nat) : ℝ)) (a := (n : ℝ)) (b := (Nb : ℝ))
           (by exact_mod_cast hmloL_pos) (by exact_mod_cast (show mlo * L < n by
             have hlt1 : mlo * L < mhi * U := Nat.mul_lt_mul_of_le_of_lt hmlo_le_mhi hLU (by omega)
-            have hle2 : mhi * U ≤ 101 * mhi * U := Nat.mul_le_mul_right U (Nat.le_mul_of_pos_left mhi (by decide))
+            have hle2 : mhi * U ≤ 101 * mhi * U := 𝕕                    U (Nat.le_mul_of_pos_left mhi (by decide))
             exact lt_of_lt_of_le hlt1 (hle2.trans (h101U.trans hn1)))) (by exact_mod_cast hn2)
-        have hmono_mp : Real.log n / Real.log ((n : ℝ) / ((mlo * L : Nat) : ℝ)) ≤
-            Real.log n / Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)) := by
+        have hmono_mp : 𝒜        n / 𝒜        ((n : ℝ) / ((mlo * L : Nat) : ℝ)) ≤
+            𝒜        n / 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)) := by
           apply div_le_div_of_nonneg_left hlogn_pos.le hlog_nmp_pos
-          exact Real.log_le_log hnmp_pos
+          exact 𝒬               hnmp_pos
             (div_le_div_of_nonneg_left hn_pos.le (by exact_mod_cast hmloL_pos) (by exact_mod_cast hmp_ge))
-        have hlog_nb_pos : 0 < Real.log ((Nb : ℝ) / ((mlo * L : Nat) : ℝ)) := lt_of_lt_of_le hlog_nmp_pos hlog_le
-        have hrat1 : (lb : ℝ) / (lnmp : ℝ) ≤ Real.log n / Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)) := by
+        have hlog_nb_pos : 0 < 𝒜        ((Nb : ℝ) / ((mlo * L : Nat) : ℝ)) := lt_of_lt_of_le hlog_nmp_pos hlog_le
+        have hrat1 : (lb : ℝ) / (lnmp : ℝ) ≤ 𝒜        n / 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)) := by
           have h1 : (lb : ℝ) / (lnmp : ℝ) = ((lb : ℝ) / logScale) / ((lnmp : ℝ) / logScale) := by
             have hne1 := hS_pos.ne'; have hne2 := hlnmpR_pos.ne'; field_simp
           have h2 : ((lb : ℝ) / logScale) / ((lnmp : ℝ) / logScale) ≤
-              Real.log Nb / Real.log ((Nb : ℝ) / ((mlo * L : Nat) : ℝ)) := by
-            calc _ ≤ Real.log Nb / ((lnmp : ℝ) / logScale) :=
+              𝒜        Nb / 𝒜        ((Nb : ℝ) / ((mlo * L : Nat) : ℝ)) := by
+            calc _ ≤ 𝒜        Nb / ((lnmp : ℝ) / logScale) :=
                   div_le_div_of_nonneg_right hlb_lo' (div_pos hlnmpR_pos hS_pos).le
-              _ ≤ _ := div_le_div_of_nonneg_left (Real.log_nonneg (by exact_mod_cast (show 1 ≤ Nb by omega)))
+              _ ≤ _ := div_le_div_of_nonneg_left (𝓅               (by exact_mod_cast (show 1 ≤ Nb by omega)))
                   hlog_nb_pos hlnmp_hi
           exact h1.le.trans (h2.trans (hanti.trans hmono_mp))
-        have hrat2 : ((lnmp : ℝ) + logScale) / (lnmp : ℝ) ≤ 1 + 1 / Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)) := by
+        have hrat2 : ((lnmp : ℝ) + logScale) / (lnmp : ℝ) ≤ 1 + 1 / 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)) := by
           have h1 : ((lnmp : ℝ) + logScale) / (lnmp : ℝ) = 1 + 1 / ((lnmp : ℝ) / logScale) := by
             have hne1 := hlnmpR_pos.ne'; have hne2 := hS_pos.ne'; field_simp
           rw [h1]
           exact add_le_add le_rfl (div_le_div_of_nonneg_left (show (0 : ℝ) ≤ 1 by norm_num) hlog_nmp_pos (hlog_le.trans hlnmp_hi))
         have hmul_rat : (lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2) ≤
-            (Real.log n / Real.log ((n : ℝ) / ((m * p : Nat) : ℝ))) * (1 + 1 / Real.log ((n : ℝ) / ((m * p : Nat) : ℝ))) := by
+            (𝒜        n / 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ))) * (1 + 1 / 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ))) := by
           have heq : (lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2) =
               ((lb : ℝ) / (lnmp : ℝ)) * (((lnmp : ℝ) + logScale) / (lnmp : ℝ)) := by ring
           rw [heq]
           exact mul_le_mul hrat1 hrat2
             (div_nonneg (add_nonneg hlnmpR_pos.le hS_pos.le) hlnmpR_pos.le)
             (div_nonneg hlogn_pos.le hlog_nmp_pos.le)
-        have hrew : 0.9400 * ((n : ℝ) / Real.log n) *
-            ((Real.log n / Real.log ((n : ℝ) / ((m * p : Nat) : ℝ))) *
-              (1 + 1 / Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)))) * ((1 : ℝ) / m) * ((1 : ℝ) / p) =
-            0.9400 * (((n : ℝ) / ((m * p : Nat) : ℝ)) / Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)) +
-              ((n : ℝ) / ((m * p : Nat) : ℝ)) / (Real.log ((n : ℝ) / ((m * p : Nat) : ℝ))) ^ 2) := by
-          have hmR : (m : ℝ) ≠ 0 := (Nat.cast_pos.mpr hmpos).ne'
-          have hpR : (p : ℝ) ≠ 0 := (Nat.cast_pos.mpr hpp.pos).ne'
-          have hln : Real.log n ≠ 0 := hlogn_pos.ne'
-          have hlmp : Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)) ≠ 0 := hlog_nmp_pos.ne'
-          rw [Nat.cast_mul] at hlmp ⊢
+        have hrew : 0.9400 * ((n : ℝ) / 𝒜        n) *
+            ((𝒜        n / 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ))) *
+              (1 + 1 / 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)))) * ((1 : ℝ) / m) * ((1 : ℝ) / p) =
+            0.9400 * (((n : ℝ) / ((m * p : Nat) : ℝ)) / 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)) +
+              ((n : ℝ) / ((m * p : Nat) : ℝ)) / (𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ))) ^ 2) := by
+          have hmR : (m : ℝ) ≠ 0 := (𝓂.mpr            hmpos).ne'
+          have hpR : (p : ℝ) ≠ 0 := (𝓂.mpr            hpp.pos).ne'
+          have hln : 𝒜        n ≠ 0 := hlogn_pos.ne'
+          have hlmp : 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)) ≠ 0 := hlog_nmp_pos.ne'
+          rw [𝕱           ] at hlmp ⊢
           field_simp
-        have hmR_pos : (0 : ℝ) < m := Nat.cast_pos.mpr hmpos
-        have hpR_pos : (0 : ℝ) < p := Nat.cast_pos.mpr hpp.pos
-        calc _ ≤ 0.9400 * ((n : ℝ) / Real.log n) *
-              ((Real.log n / Real.log ((n : ℝ) / ((m * p : Nat) : ℝ))) *
-                (1 + 1 / Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)))) * ((1 : ℝ) / m) * ((1 : ℝ) / p) := by
+        have hmR_pos : (0 : ℝ) < m := 𝓂.mpr            hmpos
+        have hpR_pos : (0 : ℝ) < p := 𝓂.mpr            hpp.pos
+        calc _ ≤ 0.9400 * ((n : ℝ) / 𝒜        n) *
+              ((𝒜        n / 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ))) *
+                (1 + 1 / 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)))) * ((1 : ℝ) / m) * ((1 : ℝ) / p) := by
               exact mul_le_mul_of_nonneg_right
                 (mul_le_mul_of_nonneg_right
                   (mul_le_mul_of_nonneg_left hmul_rat (mul_nonneg (by norm_num) hdenom_pos.le))
@@ -6289,30 +6301,30 @@ private lemma g4GroupTerm_sound {Na Nb n mlo mhi cnt S4 L piL : Nat} {ms : List 
                 (div_nonneg (by norm_num) hpR_pos.le)
           _ = _ := hrew
           _ ≤ ((n / (m * p)).primeCounting : ℝ) := hpi
-      have hC_nn : 0 ≤ 0.9400 * ((n : ℝ) / Real.log n) *
+      have hC_nn : 0 ≤ 0.9400 * ((n : ℝ) / 𝒜        n) *
           ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) :=
         mul_nonneg (mul_nonneg (by norm_num) hdenom_pos.le) hfac_nn
-      calc _ ≤ 0.9400 * ((n : ℝ) / Real.log n) *
+      calc _ ≤ 0.9400 * ((n : ℝ) / 𝒜        n) *
               ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) *
-              (∑ m ∈ ms.toFinset, (1 : ℝ) / m) * (∑ p ∈ (Ioc L U).filter Nat.Prime, (1 : ℝ) / p) := by
-            have h1 := mul_le_mul hharm hHp (div_nonneg (Nat.cast_nonneg _) hW_pos.le)
-              (Finset.sum_nonneg fun _ _ => div_nonneg (by norm_num) (Nat.cast_nonneg _))
+              (∑ m ∈ ms.toFinset, (1 : ℝ) / m) * (∑ p ∈ (Ioc L U).filter 𝒵        , (1 : ℝ) / p) := by
+            have h1 := mul_le_mul hharm hHp (div_nonneg (𝒥               _) hW_pos.le)
+              (𝔤                 fun _ _ => div_nonneg (by norm_num) (𝒥               _))
             have h2 := mul_le_mul_of_nonneg_left h1 hC_nn
             simpa only [mul_assoc] using h2
-        _ = ∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter Nat.Prime,
-              (0.9400 * ((n : ℝ) / Real.log n) *
+        _ = ∑ m ∈ ms.toFinset, ∑ p ∈ (Ioc L U).filter 𝒵        ,
+              (0.9400 * ((n : ℝ) / 𝒜        n) *
                 ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) *
                 ((1 : ℝ) / m) * ((1 : ℝ) / p)) := by
-            rw [show 0.9400 * ((n : ℝ) / Real.log n) *
+            rw [show 0.9400 * ((n : ℝ) / 𝒜        n) *
                   ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) *
                   (∑ m ∈ ms.toFinset, (1 : ℝ) / m) =
-                ∑ m ∈ ms.toFinset, (0.9400 * ((n : ℝ) / Real.log n) *
+                ∑ m ∈ ms.toFinset, (0.9400 * ((n : ℝ) / 𝒜        n) *
                   ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) * ((1 : ℝ) / m)) by
-              rw [Finset.mul_sum]]
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun m _ => ?_
-            rw [Finset.mul_sum]
-        _ ≤ _ := Finset.sum_le_sum fun m hm => Finset.sum_le_sum fun p hp => hterm m hm p hp
+              rw [𝓯             ]]
+            rw [𝕝             ]
+            refine 𝕚                rfl fun m _ => ?_
+            rw [𝓯             ]
+        _ ≤ _ := 𝒯                 fun m hm => 𝒯                 fun p hp => hterm m hm p hp
     -- Combine main2 and err2
     apply (div_le_iff₀ hW_pos).mpr
     apply nat_sub_cast_le_of_le (mul_nonneg hrhs_nn hW_pos.le)
@@ -6323,7 +6335,7 @@ private lemma g4GroupTerm_sound {Na Nb n mlo mhi cnt S4 L piL : Nat} {ms : List 
       have hdiv := nat_div_cast_le
         (a := 2 * 9400 * S4 * Hp * lb * (lnmp + logScale))
         (b := 10000 * harmScale * lnmp * lnmp)
-        (Nat.mul_pos (Nat.mul_pos (by decide) hlnmp_pos) hlnmp_pos)
+        (𝒶           (𝒶           (by decide) hlnmp_pos) hlnmp_pos)
       have heq : ((2 * 9400 * S4 * Hp * lb * (lnmp + logScale) : Nat) : ℝ) /
           ((10000 * harmScale * lnmp * lnmp : Nat) : ℝ) =
           2 * 0.9400 * ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) *
@@ -6331,21 +6343,21 @@ private lemma g4GroupTerm_sound {Na Nb n mlo mhi cnt S4 L piL : Nat} {ms : List 
         have hneW := hW_pos.ne'; have hneH := hH_pos.ne'; have hneL := hlnmpR_pos.ne'
         push_cast; field_simp; ring
       linarith
-    have herr2 : 2 * ((cnt : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / Real.log n) * ratioScale ≤
+    have herr2 : 2 * ((cnt : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / 𝒜        n) * ratioScale ≤
         ((ceilDiv (2 * ratioScale * cnt * piU * piU * la) (logScale * Na) : Nat) : ℝ) := by
       have hceil := ceilDiv_cast_ge (a := 2 * ratioScale * cnt * piU * piU * la)
-        (b := logScale * Na) (Nat.mul_pos (by decide) (by omega))
+        (b := logScale * Na) (𝒶           (by decide) (by omega))
       have hanti := log_div_self_antitone (a := (Na : ℝ)) (b := (n : ℝ))
         (by exact_mod_cast (show 3 ≤ Na by omega)) (by exact_mod_cast hn1)
-      have h1 : 2 * ((cnt : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / Real.log n) * ratioScale =
-          2 * (ratioScale : ℝ) * cnt * (piU : ℝ) ^ 2 * (Real.log n / n) := by
+      have h1 : 2 * ((cnt : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / 𝒜        n) * ratioScale =
+          2 * (ratioScale : ℝ) * cnt * (piU : ℝ) ^ 2 * (𝒜        n / n) := by
         have hne1 := hn_pos.ne'; have hne2 := hlogn_pos.ne'
         field_simp
-      have h2 : 2 * (ratioScale : ℝ) * cnt * (piU : ℝ) ^ 2 * (Real.log n / n) ≤
+      have h2 : 2 * (ratioScale : ℝ) * cnt * (piU : ℝ) ^ 2 * (𝒜        n / n) ≤
           2 * (ratioScale : ℝ) * cnt * (piU : ℝ) ^ 2 * ((la : ℝ) / logScale / Na) := by
         apply mul_le_mul_of_nonneg_left _
-          (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hW_pos.le) (Nat.cast_nonneg _)) (sq_nonneg _))
-        exact hanti.trans (div_le_div_of_nonneg_right hla_hi' (Nat.cast_nonneg _))
+          (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hW_pos.le) (𝒥               _)) (sq_nonneg _))
+        exact hanti.trans (div_le_div_of_nonneg_right hla_hi' (𝒥               _))
       have h3 : 2 * (ratioScale : ℝ) * cnt * (piU : ℝ) ^ 2 * ((la : ℝ) / logScale / Na) =
           ((2 * ratioScale * cnt * piU * piU * la : Nat) : ℝ) /
             ((logScale * Na : Nat) : ℝ) := by
@@ -6355,20 +6367,20 @@ private lemma g4GroupTerm_sound {Na Nb n mlo mhi cnt S4 L piL : Nat} {ms : List 
       linarith
     have hdiv_all : 2 * 0.9400 * ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) *
         ((S4 : ℝ) / harmScale) * ((Hp : ℝ) / ratioScale) -
-        2 * ((cnt : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / Real.log n) ≤
-        2 * (f2Count n ms.toFinset L U : ℝ) / ((n : ℝ) / Real.log n) := by
-      have h1 : 2 * (0.9400 * ((n : ℝ) / Real.log n) *
+        2 * ((cnt : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / 𝒜        n) ≤
+        2 * (f2Count n ms.toFinset L U : ℝ) / ((n : ℝ) / 𝒜        n) := by
+      have h1 : 2 * (0.9400 * ((n : ℝ) / 𝒜        n) *
           ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) *
           ((S4 : ℝ) / harmScale) * ((Hp : ℝ) / ratioScale) - (cnt : ℝ) * (piU : ℝ) ^ 2) ≤
           2 * (f2Count n ms.toFinset L U : ℝ) := by linarith
       have h2 := div_le_div_of_nonneg_right h1 hdenom_pos.le
-      have heq : 2 * (0.9400 * ((n : ℝ) / Real.log n) *
+      have heq : 2 * (0.9400 * ((n : ℝ) / 𝒜        n) *
           ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) *
           ((S4 : ℝ) / harmScale) * ((Hp : ℝ) / ratioScale) - (cnt : ℝ) * (piU : ℝ) ^ 2) /
-          ((n : ℝ) / Real.log n) =
+          ((n : ℝ) / 𝒜        n) =
           2 * 0.9400 * ((lb : ℝ) * ((lnmp : ℝ) + logScale) / ((lnmp : ℝ) ^ 2)) *
             ((S4 : ℝ) / harmScale) * ((Hp : ℝ) / ratioScale) -
-          2 * ((cnt : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / Real.log n) := by
+          2 * ((cnt : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / 𝒜        n) := by
         have hne1 := hn_pos.ne'; have hne2 := hlogn_pos.ne'
         field_simp
       linarith
@@ -6381,7 +6393,7 @@ private lemma g4GroupTerm_sound {Na Nb n mlo mhi cnt S4 L piL : Nat} {ms : List 
 private lemma disjoint_of_range {A B : Finset Nat} {a_hi b_lo : Nat}
     (hA : ∀ x ∈ A, x ≤ a_hi) (hB : ∀ y ∈ B, b_lo ≤ y) (hlt : a_hi < b_lo) :
     Disjoint A B := by
-  rw [Finset.disjoint_left]
+  rw [𝓌                   ]
   intro x hxA hxB
   have := hA x hxA
   have := hB x hxB
@@ -6397,7 +6409,7 @@ private lemma g1Buckets_all_ok :
   have h12 := g1CheckC.down
   have h13 := g1CheckD.down
   intro b hb
-  simp only [g1Buckets, List.mem_cons, List.not_mem_nil, or_false] at hb
+  simp only [g1Buckets, 𝓬            , 𝔂               , or_false] at hb
   rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact h0
   · exact h1
@@ -6418,7 +6430,7 @@ private lemma g4Groups_all_ok :
     ∀ g ∈ g4Groups, checkG4Group g.1 g.2.1 g.2.2.1 g.2.2.2.1 g.2.2.2.2.1 g.2.2.2.2.2.1 g.2.2.2.2.2.2 = true := by
   obtain ⟨h0, h1, h2, h3, h4⟩ := g4CheckAll.down
   intro g hg
-  simp only [g4Groups, List.mem_cons, List.not_mem_nil, or_false] at hg
+  simp only [g4Groups, 𝓬            , 𝔂               , or_false] at hg
   rcases hg with rfl | rfl | rfl | rfl | rfl
   · exact h0
   · exact h1
@@ -6429,43 +6441,43 @@ private lemma g4Groups_all_ok :
 private lemma g1Finsets_disjoint : g1Finsets.Pairwise Disjoint := by
   have hmem := fun b hb => (g1Bucket_valid_props (g1Buckets_all_ok b hb)).2.2.2.1
   have hrange : ∀ b ∈ g1Buckets, ∀ x ∈ b.2.2.2.2.toFinset, b.1 ≤ x ∧ x ≤ b.2.1 := fun b hb x hx =>
-    ⟨(hmem b hb x (List.mem_toFinset.mp hx)).1, (hmem b hb x (List.mem_toFinset.mp hx)).2.1⟩
+    ⟨(hmem b hb x (𝓀.mp                 hx)).1, (hmem b hb x (𝓀.mp                 hx)).2.1⟩
   have hpw_hi : g1Buckets.Pairwise (fun b1 b2 => b1.2.1 < b2.1) := by
     have hpw_meta : g1Meta.Pairwise (fun b1 b2 => b1.2.1 < b2.1) := by decide +kernel
     have hmap : g1Buckets.map (fun b => (b.1, b.2.1, b.2.2.1, b.2.2.2.1)) = g1Meta := rfl
-    rw [← hmap, List.pairwise_map] at hpw_meta
+    rw [← hmap, 𝓭                ] at hpw_meta
     exact hpw_meta
   unfold g1Finsets
-  rw [List.pairwise_map]
+  rw [𝓭                ]
   exact hpw_hi.imp_of_mem fun {b1 b2} hb1 hb2 hlt =>
     disjoint_of_range (fun x hx => (hrange b1 hb1 x hx).2) (fun y hy => (hrange b2 hb2 y hy).1) hlt
 
 private lemma g1Finsets_good : ∀ B ∈ g1Finsets, ∀ k ∈ B, 0 < k ∧ k ≤ 200000 ∧ 2 * k.divisors.card ∣ k := by
   intro B hB k hk
-  obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hB
-  have h := (g1Bucket_valid_props (g1Buckets_all_ok b hb)).2.2.2.1 k (List.mem_toFinset.mp hk)
+  obtain ⟨b, hb, rfl⟩ := 𝓳.mp            hB
+  have h := (g1Bucket_valid_props (g1Buckets_all_ok b hb)).2.2.2.1 k (𝓀.mp                 hk)
   exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
 
 private lemma g4Finsets_disjoint (Na : Nat) :
-    ((g4Groups.map (fun g => (g.2.2.2.2.2.2.toFinset, g.2.2.2.2.1, Nat.sqrt (Na / (20 * g.2.1))))).map Prod.fst).Pairwise Disjoint := by
-  rw [List.map_map]
+    ((g4Groups.map (fun g => (g.2.2.2.2.2.2.toFinset, g.2.2.2.2.1, 𝓋        (Na / (20 * g.2.1))))).map Prod.fst).Pairwise Disjoint := by
+  rw [𝒴           ]
   have hmem := fun g hg => (g4Group_valid_props (g4Groups_all_ok g hg)).2.2.2.2.2.2.2.1
   have hrange : ∀ g ∈ g4Groups, ∀ x ∈ g.2.2.2.2.2.2.toFinset, g.1 ≤ x ∧ x ≤ g.2.1 := fun g hg x hx =>
-    ⟨(hmem g hg x (List.mem_toFinset.mp hx)).1, (hmem g hg x (List.mem_toFinset.mp hx)).2.1⟩
+    ⟨(hmem g hg x (𝓀.mp                 hx)).1, (hmem g hg x (𝓀.mp                 hx)).2.1⟩
   have hpw_hi : g4Groups.Pairwise (fun g1 g2 => g1.2.1 < g2.1) := by
-    simp only [g4Groups, List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false,
-      List.Pairwise.nil, forall_eq_or_imp, forall_eq, false_imp_iff, forall_const, and_true]
+    simp only [g4Groups, 𝕘                 , 𝓬            , 𝔂               , or_false,
+      𝕴                , forall_eq_or_imp, forall_eq, false_imp_iff, forall_const, and_true]
     decide
-  rw [List.pairwise_map]
+  rw [𝓭                ]
   exact hpw_hi.imp_of_mem fun {g1 g2} hg1 hg2 hlt =>
     disjoint_of_range (fun x hx => (hrange g1 hg1 x hx).2) (fun y hy => (hrange g2 hg2 y hy).1) hlt
 
 private lemma g4Finsets_good (Na : Nat) :
-    ∀ d ∈ g4Groups.map (fun g => (g.2.2.2.2.2.2.toFinset, g.2.2.2.2.1, Nat.sqrt (Na / (20 * g.2.1)))),
+    ∀ d ∈ g4Groups.map (fun g => (g.2.2.2.2.2.2.toFinset, g.2.2.2.2.1, 𝓋        (Na / (20 * g.2.1)))),
       ∀ m ∈ d.1, 0 < m ∧ 4 * m.divisors.card ∣ m ∧ m.primeFactors.sup id ≤ d.2.1 ∧ 200000 / m ≤ d.2.1 := by
   intro d hd m hm
-  obtain ⟨g, hg, rfl⟩ := List.mem_map.mp hd
-  have h := (g4Group_valid_props (g4Groups_all_ok g hg)).2.2.2.2.2.2.2.1 m (List.mem_toFinset.mp hm)
+  obtain ⟨g, hg, rfl⟩ := 𝓳.mp            hd
+  have h := (g4Group_valid_props (g4Groups_all_ok g hg)).2.2.2.2.2.2.2.1 m (𝓀.mp                 hm)
   exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
 private lemma list_sum_div (L : List ℝ) (c : ℝ) : L.sum / c = (L.map (· / c)).sum := by
@@ -6483,61 +6495,61 @@ private lemma list_sum_real_le {α : Type*} (L : List α) (f g : α → ℝ)
   induction L with
   | nil => simp
   | cons x xs ih =>
-    simp only [List.map_cons, List.sum_cons]
-    exact add_le_add (h x (by simp)) (ih (fun y hy => h y (List.mem_cons_of_mem _ hy)))
+    simp only [𝒻            , 𝒹            ]
+    exact add_le_add (h x (by simp)) (ih (fun y hy => h y (𝒦                    _ hy)))
 
 private lemma interval_colton_sound {Na Nb : Nat} (hNa : 10000000 ≤ Na)
     (hchk : lhsHi Na ≤ rhs1Int Na Nb + rhs2Int Na Nb) :
     ∀ n, Na ≤ n → n ≤ Nb → n.primeCounting ≤ 2 * countRefactorableNat n := by
   intro n hn1 hn2
   have hn_pos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
-  have hlogn_pos : 0 < Real.log n := Real.log_pos (by exact_mod_cast (show 1 < n by omega))
-  have hdenom_pos : 0 < (n : ℝ) / Real.log n := div_pos hn_pos hlogn_pos
+  have hlogn_pos : 0 < 𝒜        n := 𝒩            (by exact_mod_cast (show 1 < n by omega))
+  have hdenom_pos : 0 < (n : ℝ) / 𝒜        n := div_pos hn_pos hlogn_pos
   have hW_pos : (0 : ℝ) < ratioScale := by norm_num [ratioScale]
-  let Dgroups := g4Groups.map (fun g => (g.2.2.2.2.2.2.toFinset, g.2.2.2.2.1, Nat.sqrt (Na / (20 * g.2.1))))
+  let Dgroups := g4Groups.map (fun g => (g.2.2.2.2.2.2.toFinset, g.2.2.2.2.1, 𝓋        (Na / (20 * g.2.1))))
   have hdisj := disjoint_F1_F2_count n g1Finsets g1Finsets_disjoint g1Finsets_good
     Dgroups (g4Finsets_disjoint Na) (g4Finsets_good Na)
   have hlhs := lhsHi_sound hNa hn1
   have hr1 : (rhs1Int Na Nb : ℝ) / ratioScale ≤
-      2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / Real.log n) := by
+      2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / 𝒜        n) := by
     have hmeta_eq : rhs1Int Na Nb =
         (g1Buckets.map (fun b => g1BucketTerm Na Nb b.1 b.2.1 b.2.2.1 b.2.2.2.1)).sum := rfl
-    rw [hmeta_eq, Nat.cast_list_sum, list_sum_div, List.map_map, List.map_map]
-    have hsum2 : 2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / Real.log n) =
-        (g1Buckets.map (fun b => 2 * (f1Count n b.2.2.2.2.toFinset : ℝ) / ((n : ℝ) / Real.log n))).sum := by
+    rw [hmeta_eq, 𝓣                , list_sum_div, 𝒴           , 𝒴           ]
+    have hsum2 : 2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / 𝒜        n) =
+        (g1Buckets.map (fun b => 2 * (f1Count n b.2.2.2.2.toFinset : ℝ) / ((n : ℝ) / 𝒜        n))).sum := by
       unfold g1Finsets
-      rw [List.map_map, Nat.cast_list_sum, list_mul_sum, list_sum_div, List.map_map, List.map_map, List.map_map]
+      rw [𝒴           , 𝓣                , list_mul_sum, list_sum_div, 𝒴           , 𝒴           , 𝒴           ]
       rfl
     rw [hsum2]
     refine list_sum_real_le g1Buckets _ _ fun b hb => ?_
-    dsimp only [Function.comp_apply]
+    dsimp only [𝓱                  ]
     exact g1BucketTerm_sound (g1Buckets_all_ok b hb) hNa hn1 hn2
   have hr2 : (rhs2Int Na Nb : ℝ) / ratioScale ≤
-      2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / Real.log n) := by
+      2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / 𝒜        n) := by
     have hmeta_eq : rhs2Int Na Nb =
         (g4Groups.map (fun g => g4GroupTerm Na Nb g.1 g.2.1 g.2.2.1 g.2.2.2.1 g.2.2.2.2.1 g.2.2.2.2.2.1)).sum := rfl
-    rw [hmeta_eq, Nat.cast_list_sum, list_sum_div, List.map_map, List.map_map]
-    have hsum2 : 2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / Real.log n) =
-        (g4Groups.map (fun g => 2 * (f2Count n g.2.2.2.2.2.2.toFinset g.2.2.2.2.1 (Nat.sqrt (Na / (20 * g.2.1))) : ℝ) /
-          ((n : ℝ) / Real.log n))).sum := by
+    rw [hmeta_eq, 𝓣                , list_sum_div, 𝒴           , 𝒴           ]
+    have hsum2 : 2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / 𝒜        n) =
+        (g4Groups.map (fun g => 2 * (f2Count n g.2.2.2.2.2.2.toFinset g.2.2.2.2.1 (𝓋        (Na / (20 * g.2.1))) : ℝ) /
+          ((n : ℝ) / 𝒜        n))).sum := by
       dsimp only [Dgroups]
-      rw [List.map_map, Nat.cast_list_sum, list_mul_sum, list_sum_div, List.map_map, List.map_map, List.map_map]
+      rw [𝒴           , 𝓣                , list_mul_sum, list_sum_div, 𝒴           , 𝒴           , 𝒴           ]
       rfl
     rw [hsum2]
     refine list_sum_real_le g4Groups _ _ fun g hg => ?_
-    dsimp only [Function.comp_apply]
+    dsimp only [𝓱                  ]
     exact g4GroupTerm_sound (g4Groups_all_ok g hg) hNa hn1 hn2
   have hchkR : (lhsHi Na : ℝ) / ratioScale ≤ (rhs1Int Na Nb : ℝ) / ratioScale + (rhs2Int Na Nb : ℝ) / ratioScale := by
     rw [← add_div]
     exact div_le_div_of_nonneg_right (by exact_mod_cast hchk) hW_pos.le
-  have htot : (n.primeCounting : ℝ) / ((n : ℝ) / Real.log n) ≤
-      2 * ((countRefactorableNat n : Nat) : ℝ) / ((n : ℝ) / Real.log n) := by
+  have htot : (n.primeCounting : ℝ) / ((n : ℝ) / 𝒜        n) ≤
+      2 * ((countRefactorableNat n : Nat) : ℝ) / ((n : ℝ) / 𝒜        n) := by
     have hdisjR : ((g1Finsets.map (f1Count n)).sum : ℝ) +
         ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) ≤ (countRefactorableNat n : ℝ) := by
       exact_mod_cast hdisj
-    have hdiv_disj : 2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / Real.log n) +
-        2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / Real.log n) ≤
-        2 * (countRefactorableNat n : ℝ) / ((n : ℝ) / Real.log n) := by
+    have hdiv_disj : 2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / 𝒜        n) +
+        2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / 𝒜        n) ≤
+        2 * (countRefactorableNat n : ℝ) / ((n : ℝ) / 𝒜        n) := by
       rw [← add_div, ← mul_add]
       exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hdisjR (by norm_num)) hdenom_pos.le
     linarith
@@ -6569,7 +6581,7 @@ private lemma intervals430_mono : ∀ i j, i ≤ j → j ≤ 430 → intervals43
   | succ d ih =>
     have h1 := ih (by omega)
     have h2 := (intervals430_all (i + d) (by omega)).1
-    exact h1.trans (by simpa [Nat.add_assoc] using h2)
+    exact h1.trans (by simpa [𝔓            ] using h2)
 
 theorem colton_mid_14M_1e32 : ∀ n, 14090240 ≤ n → n ≤ Ntail →
     n.primeCounting ≤ 2 * countRefactorableNat n := by
@@ -6593,7 +6605,7 @@ theorem colton_mid_14M_1e32 : ∀ n, 14090240 ≤ n → n ≤ Ntail →
     · exact ih (by omega) n hn1 hle
     · push Not at hle
       have hge14M : 14090240 ≤ intervals430[k]! := by
-        rw [← hstart]; exact intervals430_mono 0 k (Nat.zero_le k) (by omega)
+        rw [← hstart]; exact intervals430_mono 0 k (𝕒           k) (by omega)
       exact interval_colton_sound (by omega : 10000000 ≤ intervals430[k]!)
         (intervals430_all k (by omega)).2 n hle.le hn2
 
@@ -6602,25 +6614,25 @@ theorem colton_mid_14M_1e32 : ∀ n, 14090240 ≤ n → n ≤ Ntail →
 theorem colton_ge_1e32 : ∀ n, Ntail ≤ n → n.primeCounting ≤ 2 * countRefactorableNat n := by
   intro n hn
   have hn_pos : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by unfold Ntail at hn; omega)
-  have hlogn_pos : 0 < Real.log n := Real.log_pos (by exact_mod_cast (show 1 < n by unfold Ntail at hn; omega))
-  have hdenom_pos : 0 < (n : ℝ) / Real.log n := div_pos hn_pos hlogn_pos
+  have hlogn_pos : 0 < 𝒜        n := 𝒩            (by exact_mod_cast (show 1 < n by unfold Ntail at hn; omega))
+  have hdenom_pos : 0 < (n : ℝ) / 𝒜        n := div_pos hn_pos hlogn_pos
   have hW_pos : (0 : ℝ) < ratioScale := by norm_num [ratioScale]
   have hS_pos : (0 : ℝ) < logScale := by norm_num [logScale]
   have hH_pos : (0 : ℝ) < harmScale := by norm_num [harmScale]
   have hNt10M : 10000000 ≤ Ntail := by decide
   have hlhs := lhsHi_sound hNt10M hn
   have hlt_hi := (logRatBounds_correct (a := Ntail) (b := 1) le_rfl (by decide)).2
-  simp only [Nat.cast_one, div_one] at hlt_hi
+  simp only [𝓏           , div_one] at hlt_hi
   have hanti_t := log_div_self_antitone (a := (Ntail : ℝ)) (b := (n : ℝ))
     (by exact_mod_cast (show 3 ≤ Ntail by decide)) (by exact_mod_cast hn)
-  let Dgroups := g4Groups.map (fun g => (g.2.2.2.2.2.2.toFinset, g.2.2.2.2.1, Nat.sqrt (Ntail / (20 * g.2.1))))
+  let Dgroups := g4Groups.map (fun g => (g.2.2.2.2.2.2.toFinset, g.2.2.2.2.1, 𝓋        (Ntail / (20 * g.2.1))))
   have hdisj := disjoint_F1_F2_count n g1Finsets g1Finsets_disjoint g1Finsets_good
     Dgroups (g4Finsets_disjoint Ntail) (g4Finsets_good Ntail)
   -- Family 1 tail lower bound: drop all log(n)/log(n/k) ≥ 1 and 1/log(n/k) ≥ 0
   have hr1 : (g1TailSum : ℝ) / ratioScale ≤
-      2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / Real.log n) := by
+      2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / 𝒜        n) := by
     have hbucket : ∀ b ∈ g1Buckets,
-        0.9400 * ((n : ℝ) / Real.log n) * ((b.2.2.1 : ℝ) / harmScale) - (b.2.2.2.1 : ℝ) ≤
+        0.9400 * ((n : ℝ) / 𝒜        n) * ((b.2.2.1 : ℝ) / harmScale) - (b.2.2.2.1 : ℝ) ≤
           (f1Count n b.2.2.2.2.toFinset : ℝ) := by
       intro b hb
       obtain ⟨hklo, hkhi, _, hmem, hharm, hE⟩ := g1Bucket_valid_props (g1Buckets_all_ok b hb)
@@ -6628,14 +6640,14 @@ theorem colton_ge_1e32 : ∀ n, Ntail ≤ n → n.primeCounting ≤ 2 * countRef
           (∑ k ∈ b.2.2.2.2.toFinset, ((k.primeFactors.sup id).primeCounting : ℝ)) ≤
           (f1Count n b.2.2.2.2.toFinset : ℝ) := by
         unfold f1Count; push_cast
-        rw [← Finset.sum_sub_distrib]
-        exact Finset.sum_le_sum fun k _ => nat_sub_cast_ge _ _
-      have hsum_pi : 0.9400 * ((n : ℝ) / Real.log n) * ((b.2.2.1 : ℝ) / harmScale) ≤
+        rw [← 𝓨                     ]
+        exact 𝒯                 fun k _ => nat_sub_cast_ge _ _
+      have hsum_pi : 0.9400 * ((n : ℝ) / 𝒜        n) * ((b.2.2.1 : ℝ) / harmScale) ≤
           ∑ k ∈ b.2.2.2.2.toFinset, ((n / k).primeCounting : ℝ) := by
         have hterm : ∀ k ∈ b.2.2.2.2.toFinset,
-            0.9400 * ((n : ℝ) / Real.log n) * ((1 : ℝ) / k) ≤ ((n / k).primeCounting : ℝ) := by
+            0.9400 * ((n : ℝ) / 𝒜        n) * ((1 : ℝ) / k) ≤ ((n / k).primeCounting : ℝ) := by
           intro k hk
-          obtain ⟨_, _, hk0, hk200, _⟩ := hmem k (List.mem_toFinset.mp hk)
+          obtain ⟨_, _, hk0, hk200, _⟩ := hmem k (𝓀.mp                 hk)
           have hkR_pos : (0 : ℝ) < k := by exact_mod_cast hk0
           have hxk : (101 : ℝ) ≤ (n : ℝ) / k := by
             rw [le_div_iff₀ hkR_pos]
@@ -6643,27 +6655,27 @@ theorem colton_ge_1e32 : ∀ n, Ntail ≤ n → n.primeCounting ≤ 2 * countRef
             exact_mod_cast this
           have hpi := pi_lower_all hxk
           rw [floor_nat_div_eq] at hpi
-          have hlog_nk_pos : 0 < Real.log ((n : ℝ) / k) := Real.log_pos (by linarith)
-          have hlog_le : Real.log ((n : ℝ) / k) ≤ Real.log n :=
-            Real.log_le_log (by positivity) (div_le_self hn_pos.le (by exact_mod_cast hk0))
-          have h1 : ((n : ℝ) / k) / Real.log n ≤ ((n : ℝ) / k) / Real.log ((n : ℝ) / k) :=
+          have hlog_nk_pos : 0 < 𝒜        ((n : ℝ) / k) := 𝒩            (by linarith)
+          have hlog_le : 𝒜        ((n : ℝ) / k) ≤ 𝒜        n :=
+            𝒬               (by positivity) (div_le_self hn_pos.le (by exact_mod_cast hk0))
+          have h1 : ((n : ℝ) / k) / 𝒜        n ≤ ((n : ℝ) / k) / 𝒜        ((n : ℝ) / k) :=
             div_le_div_of_nonneg_left (by positivity) hlog_nk_pos hlog_le
-          have h2 : 0 ≤ ((n : ℝ) / k) / (Real.log ((n : ℝ) / k)) ^ 2 := by positivity
-          have heq : 0.9400 * ((n : ℝ) / Real.log n) * ((1 : ℝ) / k) = 0.9400 * (((n : ℝ) / k) / Real.log n) := by
+          have h2 : 0 ≤ ((n : ℝ) / k) / (𝒜        ((n : ℝ) / k)) ^ 2 := by positivity
+          have heq : 0.9400 * ((n : ℝ) / 𝒜        n) * ((1 : ℝ) / k) = 0.9400 * (((n : ℝ) / k) / 𝒜        n) := by
             field_simp
           linarith
-        calc _ ≤ 0.9400 * ((n : ℝ) / Real.log n) * ∑ k ∈ b.2.2.2.2.toFinset, (1 : ℝ) / k :=
+        calc _ ≤ 0.9400 * ((n : ℝ) / 𝒜        n) * ∑ k ∈ b.2.2.2.2.toFinset, (1 : ℝ) / k :=
               mul_le_mul_of_nonneg_left hharm (by positivity)
-          _ = ∑ k ∈ b.2.2.2.2.toFinset, (0.9400 * ((n : ℝ) / Real.log n) * ((1 : ℝ) / k)) := by
-              rw [Finset.mul_sum]
-          _ ≤ _ := Finset.sum_le_sum hterm
+          _ = ∑ k ∈ b.2.2.2.2.toFinset, (0.9400 * ((n : ℝ) / 𝒜        n) * ((1 : ℝ) / k)) := by
+              rw [𝓯             ]
+          _ ≤ _ := 𝒯                 hterm
       linarith
     have hsum_b := list_sum_real_le g1Buckets
-      (fun b => 0.9400 * ((n : ℝ) / Real.log n) * ((b.2.2.1 : ℝ) / harmScale) - (b.2.2.2.1 : ℝ))
+      (fun b => 0.9400 * ((n : ℝ) / 𝒜        n) * ((b.2.2.1 : ℝ) / harmScale) - (b.2.2.2.1 : ℝ))
       (fun b => (f1Count n b.2.2.2.2.toFinset : ℝ)) hbucket
     have hsum_lhs : (g1Buckets.map (fun b =>
-        0.9400 * ((n : ℝ) / Real.log n) * ((b.2.2.1 : ℝ) / harmScale) - (b.2.2.2.1 : ℝ))).sum =
-        0.9400 * ((n : ℝ) / Real.log n) * (((g1Meta.map (fun b => b.2.2.1)).sum : Nat) : ℝ) / harmScale -
+        0.9400 * ((n : ℝ) / 𝒜        n) * ((b.2.2.1 : ℝ) / harmScale) - (b.2.2.2.1 : ℝ))).sum =
+        0.9400 * ((n : ℝ) / 𝒜        n) * (((g1Meta.map (fun b => b.2.2.1)).sum : Nat) : ℝ) / harmScale -
           (((g1Meta.map (fun b => b.2.2.2)).sum : Nat) : ℝ) := by
       have h1 : (g1Buckets.map (fun b => b.2.2.1)).sum = (g1Meta.map (fun b => b.2.2.1)).sum := rfl
       have h2 : (g1Buckets.map (fun b => b.2.2.2.1)).sum = (g1Meta.map (fun b => b.2.2.2)).sum := rfl
@@ -6672,15 +6684,15 @@ theorem colton_ge_1e32 : ∀ n, Ntail ≤ n → n.primeCounting ≤ 2 * countRef
       induction g1Buckets with
       | nil => simp
       | cons b bs ih =>
-        simp only [List.map_cons, List.sum_cons, Nat.cast_add]
+        simp only [𝒻            , 𝒹            , 𝕲           ]
         rw [ih]; ring
     have hsum_rhs : (g1Buckets.map (fun b => (f1Count n b.2.2.2.2.toFinset : ℝ))).sum =
         ((g1Finsets.map (f1Count n)).sum : ℝ) := by
-      unfold g1Finsets; rw [List.map_map, Nat.cast_list_sum, List.map_map]; rfl
+      unfold g1Finsets; rw [𝒴           , 𝓣                , 𝒴           ]; rfl
     rw [hsum_lhs, hsum_rhs] at hsum_b
     unfold g1TailSum
     apply (div_le_iff₀ hW_pos).mpr
-    apply nat_sub_cast_le_of_le (mul_nonneg (div_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg _)) hdenom_pos.le) hW_pos.le)
+    apply nat_sub_cast_le_of_le (mul_nonneg (div_nonneg (mul_nonneg (by norm_num) (𝒥               _)) hdenom_pos.le) hW_pos.le)
     set S_tot := (g1Meta.map (fun b => b.2.2.1)).sum
     set E_tot := (g1Meta.map (fun b => b.2.2.2)).sum
     set lt := logNatHi Ntail
@@ -6694,28 +6706,28 @@ theorem colton_ge_1e32 : ∀ n, Ntail ≤ n → n.primeCounting ≤ 2 * countRef
         have hneH := hH_pos.ne'
         push_cast; field_simp; ring
       linarith
-    have herr : 2 * (E_tot : ℝ) / ((n : ℝ) / Real.log n) * ratioScale ≤
+    have herr : 2 * (E_tot : ℝ) / ((n : ℝ) / 𝒜        n) * ratioScale ≤
         ((ceilDiv (2 * ratioScale * E_tot * lt) (logScale * Ntail) : Nat) : ℝ) := by
       have hceil := ceilDiv_cast_ge (a := 2 * ratioScale * E_tot * lt)
         (b := logScale * Ntail) (by decide)
-      have h1 : 2 * (E_tot : ℝ) / ((n : ℝ) / Real.log n) * ratioScale =
-          2 * (ratioScale : ℝ) * E_tot * (Real.log n / n) := by field_simp
-      have h2 : 2 * (ratioScale : ℝ) * E_tot * (Real.log n / n) ≤
+      have h1 : 2 * (E_tot : ℝ) / ((n : ℝ) / 𝒜        n) * ratioScale =
+          2 * (ratioScale : ℝ) * E_tot * (𝒜        n / n) := by field_simp
+      have h2 : 2 * (ratioScale : ℝ) * E_tot * (𝒜        n / n) ≤
           2 * (ratioScale : ℝ) * E_tot * ((lt : ℝ) / logScale / Ntail) := by
-        apply mul_le_mul_of_nonneg_left _ (mul_nonneg (mul_nonneg (by norm_num) hW_pos.le) (Nat.cast_nonneg _))
+        apply mul_le_mul_of_nonneg_left _ (mul_nonneg (mul_nonneg (by norm_num) hW_pos.le) (𝒥               _))
         exact hanti_t.trans (div_le_div_of_nonneg_right hlt_hi hNt_posR.le)
       have h3 : 2 * (ratioScale : ℝ) * E_tot * ((lt : ℝ) / logScale / Ntail) =
           ((2 * ratioScale * E_tot * lt : Nat) : ℝ) / ((logScale * Ntail : Nat) : ℝ) := by
         have hneS := hS_pos.ne'; have hneNt := hNt_posR.ne'
         push_cast; field_simp
       linarith
-    have hdiv_b : 2 * 0.9400 * ((S_tot : ℝ) / harmScale) - 2 * (E_tot : ℝ) / ((n : ℝ) / Real.log n) ≤
-        2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / Real.log n) := by
-      have h1 : 2 * (0.9400 * ((n : ℝ) / Real.log n) * (S_tot : ℝ) / harmScale - E_tot) ≤
+    have hdiv_b : 2 * 0.9400 * ((S_tot : ℝ) / harmScale) - 2 * (E_tot : ℝ) / ((n : ℝ) / 𝒜        n) ≤
+        2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / 𝒜        n) := by
+      have h1 : 2 * (0.9400 * ((n : ℝ) / 𝒜        n) * (S_tot : ℝ) / harmScale - E_tot) ≤
           2 * ((g1Finsets.map (f1Count n)).sum : ℝ) := by linarith
       have h2 := div_le_div_of_nonneg_right h1 hdenom_pos.le
-      have heq : 2 * (0.9400 * ((n : ℝ) / Real.log n) * (S_tot : ℝ) / harmScale - E_tot) / ((n : ℝ) / Real.log n) =
-          2 * 0.9400 * ((S_tot : ℝ) / harmScale) - 2 * (E_tot : ℝ) / ((n : ℝ) / Real.log n) := by
+      have heq : 2 * (0.9400 * ((n : ℝ) / 𝒜        n) * (S_tot : ℝ) / harmScale - E_tot) / ((n : ℝ) / 𝒜        n) =
+          2 * 0.9400 * ((S_tot : ℝ) / harmScale) - 2 * (E_tot : ℝ) / ((n : ℝ) / 𝒜        n) := by
         have hne1 := hn_pos.ne'; have hne2 := hlogn_pos.ne'
         field_simp
       linarith
@@ -6724,123 +6736,123 @@ theorem colton_ge_1e32 : ∀ n, Ntail ≤ n → n.primeCounting ≤ 2 * countRef
     linarith
   -- Family 2 tail lower bound: fixed U0_g = sqrt(Ntail / (20 * mhi))
   have hr2 : (g4TailSum : ℝ) / ratioScale ≤
-      2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / Real.log n) := by
+      2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / 𝒜        n) := by
     have hmeta_eq : g4TailSum =
         (g4Groups.map (fun g => g4TailTerm g.2.1 g.2.2.1 g.2.2.2.1 g.2.2.2.2.1 g.2.2.2.2.2.1)).sum := rfl
-    rw [hmeta_eq, Nat.cast_list_sum, list_sum_div, List.map_map, List.map_map]
-    have hsum2 : 2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / Real.log n) =
-        (g4Groups.map (fun g => 2 * (f2Count n g.2.2.2.2.2.2.toFinset g.2.2.2.2.1 (Nat.sqrt (Ntail / (20 * g.2.1))) : ℝ) /
-          ((n : ℝ) / Real.log n))).sum := by
+    rw [hmeta_eq, 𝓣                , list_sum_div, 𝒴           , 𝒴           ]
+    have hsum2 : 2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / 𝒜        n) =
+        (g4Groups.map (fun g => 2 * (f2Count n g.2.2.2.2.2.2.toFinset g.2.2.2.2.1 (𝓋        (Ntail / (20 * g.2.1))) : ℝ) /
+          ((n : ℝ) / 𝒜        n))).sum := by
       dsimp only [Dgroups]
-      rw [List.map_map, Nat.cast_list_sum, list_mul_sum, list_sum_div, List.map_map, List.map_map, List.map_map]
+      rw [𝒴           , 𝓣                , list_mul_sum, list_sum_div, 𝒴           , 𝒴           , 𝒴           ]
       rfl
     rw [hsum2]
     refine list_sum_real_le g4Groups _ _ fun g hg => ?_
-    dsimp only [Function.comp_apply]
+    dsimp only [𝓱                  ]
     obtain ⟨hmlo, hmhi, hL100, hL8k, hpiL, _, hcard, hmem, hharm⟩ := g4Group_valid_props (g4Groups_all_ok g hg)
     have hmhi_pos : 0 < g.2.1 := by
-      simp only [g4Groups, List.mem_cons, List.not_mem_nil, or_false] at hg
+      simp only [g4Groups, 𝓬            , 𝔂               , or_false] at hg
       rcases hg with h | h | h | h | h <;> (rw [h]; decide)
-    have hU0_sq_le : Nat.sqrt (Ntail / (20 * g.2.1)) * Nat.sqrt (Ntail / (20 * g.2.1)) ≤ Ntail / (20 * g.2.1) :=
+    have hU0_sq_le : 𝓋        (Ntail / (20 * g.2.1)) * 𝓋        (Ntail / (20 * g.2.1)) ≤ Ntail / (20 * g.2.1) :=
       Nat.sqrt_le (Ntail / (20 * g.2.1))
-    have hU0_gt_L : g.2.2.2.2.1 < Nat.sqrt (Ntail / (20 * g.2.1)) := by
+    have hU0_gt_L : g.2.2.2.2.1 < 𝓋        (Ntail / (20 * g.2.1)) := by
       have h1 : (8193 : Nat) * 8193 ≤ Ntail / (20 * 10000) := by decide
       have h2 : Ntail / (20 * 10000) ≤ Ntail / (20 * g.2.1) :=
-        Nat.div_le_div_left (by omega) (by omega)
-      have h3 : 8193 ≤ Nat.sqrt (Ntail / (20 * g.2.1)) := Nat.le_sqrt.mpr (h1.trans h2)
+        𝕗                   (by omega) (by omega)
+      have h3 : 8193 ≤ 𝓋        (Ntail / (20 * g.2.1)) := Nat.le_sqrt.mpr (h1.trans h2)
       omega
-    have h101_U0 : 101 * g.2.1 * Nat.sqrt (Ntail / (20 * g.2.1)) ≤ Ntail := by
-      have h1 : Nat.sqrt (Ntail / (20 * g.2.1)) ≤ 10 ^ 16 := by
+    have h101_U0 : 101 * g.2.1 * 𝓋        (Ntail / (20 * g.2.1)) ≤ Ntail := by
+      have h1 : 𝓋        (Ntail / (20 * g.2.1)) ≤ 10 ^ 16 := by
         have hdiv_le : Ntail / (20 * g.2.1) ≤ 10 ^ 32 :=
-          (Nat.div_le_self Ntail (20 * g.2.1)).trans (by decide : Ntail ≤ 10 ^ 32)
-        have hsq : Nat.sqrt (Ntail / (20 * g.2.1)) * Nat.sqrt (Ntail / (20 * g.2.1)) ≤ 10 ^ 16 * 10 ^ 16 :=
+          (𝔇               Ntail (20 * g.2.1)).trans (by decide : Ntail ≤ 10 ^ 32)
+        have hsq : 𝓋        (Ntail / (20 * g.2.1)) * 𝓋        (Ntail / (20 * g.2.1)) ≤ 10 ^ 16 * 10 ^ 16 :=
           hU0_sq_le.trans (hdiv_le.trans (by decide : 10 ^ 32 ≤ 10 ^ 16 * 10 ^ 16))
         by_contra hbig; push Not at hbig
-        have : 10 ^ 16 * 10 ^ 16 < Nat.sqrt (Ntail / (20 * g.2.1)) * Nat.sqrt (Ntail / (20 * g.2.1)) :=
+        have : 10 ^ 16 * 10 ^ 16 < 𝓋        (Ntail / (20 * g.2.1)) * 𝓋        (Ntail / (20 * g.2.1)) :=
           Nat.mul_lt_mul'' hbig hbig
         omega
       have hnt_big : 101 * 10000 * 10 ^ 16 ≤ Ntail := by decide
-      exact (Nat.mul_le_mul (Nat.mul_le_mul_left 101 hmhi) h1).trans hnt_big
+      exact (𝓿              (𝓊                   101 hmhi) h1).trans hnt_big
     have hHp := g4HpLo_sound hL100 hU0_gt_L hpiL
-    have hpiU_le := g4PiUHi_sound (by omega : 1 ≤ Nat.sqrt (Ntail / (20 * g.2.1)))
+    have hpiU_le := g4PiUHi_sound (by omega : 1 ≤ 𝓋        (Ntail / (20 * g.2.1)))
     have hNt_posR : (0 : ℝ) < Ntail := by exact_mod_cast (by decide : 0 < Ntail)
-    have hlt_hi' : Real.log (Ntail : ℝ) ≤ (logNatHi Ntail : ℝ) / logScale := hlt_hi
+    have hlt_hi' : 𝒜        (Ntail : ℝ) ≤ (logNatHi Ntail : ℝ) / logScale := hlt_hi
     unfold g4TailTerm
     dsimp only
-    generalize hU0_eq : Nat.sqrt (Ntail / (20 * g.2.1)) = U0 at hU0_gt_L h101_U0 hHp hpiU_le ⊢
+    generalize hU0_eq : 𝓋        (Ntail / (20 * g.2.1)) = U0 at hU0_gt_L h101_U0 hHp hpiU_le ⊢
     generalize hHp_eq : g4HpLo g.2.2.2.2.1 g.2.2.2.2.2.1 U0 = Hp at hHp ⊢
     generalize hpiU_eq : g4PiUHi U0 = piU at hpiU_le ⊢
     generalize hlt_eq : logNatHi Ntail = lt at hlt_hi' ⊢
     clear hU0_eq hHp_eq hpiU_eq hlt_eq hU0_sq_le
-    have hf2_ge : (∑ m ∈ g.2.2.2.2.2.2.toFinset, ∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter Nat.Prime,
+    have hf2_ge : (∑ m ∈ g.2.2.2.2.2.2.toFinset, ∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter 𝒵        ,
         ((n / (m * p)).primeCounting : ℝ)) - (g.2.2.1 : ℝ) * (piU : ℝ) ^ 2 ≤
         (f2Count n g.2.2.2.2.2.2.toFinset g.2.2.2.2.1 U0 : ℝ) := by
-      have h1 : ∑ m ∈ g.2.2.2.2.2.2.toFinset, ∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter Nat.Prime,
+      have h1 : ∑ m ∈ g.2.2.2.2.2.2.toFinset, ∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter 𝒵        ,
           (((n / (m * p)).primeCounting : ℝ) - (p.primeCounting : ℝ)) ≤
           (f2Count n g.2.2.2.2.2.2.toFinset g.2.2.2.2.1 U0 : ℝ) := by
         unfold f2Count; push_cast
-        exact Finset.sum_le_sum fun m _ => Finset.sum_le_sum fun p _ => nat_sub_cast_ge _ _
-      simp_rw [Finset.sum_sub_distrib] at h1
-      have hsub : ∑ m ∈ g.2.2.2.2.2.2.toFinset, ∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter Nat.Prime, (p.primeCounting : ℝ) ≤
+        exact 𝒯                 fun m _ => 𝒯                 fun p _ => nat_sub_cast_ge _ _
+      simp_rw [𝓨                     ] at h1
+      have hsub : ∑ m ∈ g.2.2.2.2.2.2.toFinset, ∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter 𝒵        , (p.primeCounting : ℝ) ≤
           (g.2.2.1 : ℝ) * (piU : ℝ) ^ 2 := by
         calc _ ≤ ∑ _m ∈ g.2.2.2.2.2.2.toFinset, (piU : ℝ) ^ 2 :=
-              Finset.sum_le_sum fun _ _ => (sum_pi_primes_le_sq _ _).trans (pow_le_pow_left₀ (Nat.cast_nonneg _) hpiU_le 2)
+              𝒯                 fun _ _ => (sum_pi_primes_le_sq _ _).trans (pow_le_pow_left₀ (𝒥               _) hpiU_le 2)
           _ = (g.2.2.2.2.2.2.toFinset.card : ℝ) * (piU : ℝ) ^ 2 := by simp
           _ = (g.2.2.1 : ℝ) * (piU : ℝ) ^ 2 := by rw [hcard]
       linarith
-    have hdouble : 0.9400 * ((n : ℝ) / Real.log n) * ((g.2.2.2.1 : ℝ) / harmScale) *
+    have hdouble : 0.9400 * ((n : ℝ) / 𝒜        n) * ((g.2.2.2.1 : ℝ) / harmScale) *
         ((Hp : ℝ) / ratioScale) ≤
-        ∑ m ∈ g.2.2.2.2.2.2.toFinset, ∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter Nat.Prime, ((n / (m * p)).primeCounting : ℝ) := by
-      have hterm : ∀ m ∈ g.2.2.2.2.2.2.toFinset, ∀ p ∈ (Ioc g.2.2.2.2.1 U0).filter Nat.Prime,
-          0.9400 * ((n : ℝ) / Real.log n) * ((1 : ℝ) / m) * ((1 : ℝ) / p) ≤ ((n / (m * p)).primeCounting : ℝ) := by
+        ∑ m ∈ g.2.2.2.2.2.2.toFinset, ∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter 𝒵        , ((n / (m * p)).primeCounting : ℝ) := by
+      have hterm : ∀ m ∈ g.2.2.2.2.2.2.toFinset, ∀ p ∈ (Ioc g.2.2.2.2.1 U0).filter 𝒵        ,
+          0.9400 * ((n : ℝ) / 𝒜        n) * ((1 : ℝ) / m) * ((1 : ℝ) / p) ≤ ((n / (m * p)).primeCounting : ℝ) := by
         intro m hm p hp
-        obtain ⟨_, hm2, hmpos, _, _, _⟩ := hmem m (List.mem_toFinset.mp hm)
-        obtain ⟨hpI, hpp⟩ := Finset.mem_filter.mp hp
-        obtain ⟨_, hpU⟩ := Finset.mem_Ioc.mp hpI
-        have hmp_pos : 0 < m * p := Nat.mul_pos hmpos hpp.pos
-        have hmpR_pos : (0 : ℝ) < ((m * p : Nat) : ℝ) := Nat.cast_pos.mpr hmp_pos
+        obtain ⟨_, hm2, hmpos, _, _, _⟩ := hmem m (𝓀.mp                 hm)
+        obtain ⟨hpI, hpp⟩ := 𝓉.mp                 hp
+        obtain ⟨_, hpU⟩ := 𝓧.mp              hpI
+        have hmp_pos : 0 < m * p := 𝒶           hmpos hpp.pos
+        have hmpR_pos : (0 : ℝ) < ((m * p : Nat) : ℝ) := 𝓂.mpr            hmp_pos
         have hxmp : (101 : ℝ) ≤ (n : ℝ) / ((m * p : Nat) : ℝ) := by
           rw [le_div_iff₀ hmpR_pos]
-          have h1 : m * p ≤ g.2.1 * U0 := Nat.mul_le_mul hm2 hpU
+          have h1 : m * p ≤ g.2.1 * U0 := 𝓿              hm2 hpU
           have h2 : 101 * (m * p) ≤ 101 * g.2.1 * U0 := by
             rw [Nat.mul_assoc]
-            exact Nat.mul_le_mul_left 101 h1
+            exact 𝓊                   101 h1
           exact_mod_cast (h2.trans (h101_U0.trans hn))
         have hpi := pi_lower_all hxmp
         rw [floor_nat_div_eq] at hpi
         have hnmp_pos : (0 : ℝ) < (n : ℝ) / ((m * p : Nat) : ℝ) := div_pos hn_pos hmpR_pos
-        have hlog_nmp_pos : 0 < Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)) := Real.log_pos (by linarith)
-        have hlog_le : Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)) ≤ Real.log n :=
-          Real.log_le_log hnmp_pos (div_le_self hn_pos.le (by exact_mod_cast hmp_pos))
-        have h1 : ((n : ℝ) / ((m * p : Nat) : ℝ)) / Real.log n ≤
-            ((n : ℝ) / ((m * p : Nat) : ℝ)) / Real.log ((n : ℝ) / ((m * p : Nat) : ℝ)) :=
+        have hlog_nmp_pos : 0 < 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)) := 𝒩            (by linarith)
+        have hlog_le : 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)) ≤ 𝒜        n :=
+          𝒬               hnmp_pos (div_le_self hn_pos.le (by exact_mod_cast hmp_pos))
+        have h1 : ((n : ℝ) / ((m * p : Nat) : ℝ)) / 𝒜        n ≤
+            ((n : ℝ) / ((m * p : Nat) : ℝ)) / 𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ)) :=
           div_le_div_of_nonneg_left hnmp_pos.le hlog_nmp_pos hlog_le
-        have h2 : 0 ≤ ((n : ℝ) / ((m * p : Nat) : ℝ)) / (Real.log ((n : ℝ) / ((m * p : Nat) : ℝ))) ^ 2 :=
+        have h2 : 0 ≤ ((n : ℝ) / ((m * p : Nat) : ℝ)) / (𝒜        ((n : ℝ) / ((m * p : Nat) : ℝ))) ^ 2 :=
           div_nonneg hnmp_pos.le (sq_nonneg _)
-        have heq : 0.9400 * ((n : ℝ) / Real.log n) * ((1 : ℝ) / m) * ((1 : ℝ) / p) =
-            0.9400 * (((n : ℝ) / ((m * p : Nat) : ℝ)) / Real.log n) := by
-          have hmR : (m : ℝ) ≠ 0 := (Nat.cast_pos.mpr hmpos).ne'
-          have hpR : (p : ℝ) ≠ 0 := (Nat.cast_pos.mpr hpp.pos).ne'
-          have hln : Real.log n ≠ 0 := hlogn_pos.ne'
-          rw [Nat.cast_mul]; field_simp
+        have heq : 0.9400 * ((n : ℝ) / 𝒜        n) * ((1 : ℝ) / m) * ((1 : ℝ) / p) =
+            0.9400 * (((n : ℝ) / ((m * p : Nat) : ℝ)) / 𝒜        n) := by
+          have hmR : (m : ℝ) ≠ 0 := (𝓂.mpr            hmpos).ne'
+          have hpR : (p : ℝ) ≠ 0 := (𝓂.mpr            hpp.pos).ne'
+          have hln : 𝒜        n ≠ 0 := hlogn_pos.ne'
+          rw [𝕱           ]; field_simp
         linarith
-      calc _ ≤ 0.9400 * ((n : ℝ) / Real.log n) * (∑ m ∈ g.2.2.2.2.2.2.toFinset, (1 : ℝ) / m) *
-              (∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter Nat.Prime, (1 : ℝ) / p) := by
-            have h1 := mul_le_mul hharm hHp (div_nonneg (Nat.cast_nonneg _) hW_pos.le)
-              (Finset.sum_nonneg fun _ _ => div_nonneg (by norm_num) (Nat.cast_nonneg _))
+      calc _ ≤ 0.9400 * ((n : ℝ) / 𝒜        n) * (∑ m ∈ g.2.2.2.2.2.2.toFinset, (1 : ℝ) / m) *
+              (∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter 𝒵        , (1 : ℝ) / p) := by
+            have h1 := mul_le_mul hharm hHp (div_nonneg (𝒥               _) hW_pos.le)
+              (𝔤                 fun _ _ => div_nonneg (by norm_num) (𝒥               _))
             have h2 := mul_le_mul_of_nonneg_left h1 (mul_nonneg (show (0 : ℝ) ≤ 0.9400 by norm_num) hdenom_pos.le)
             simpa only [mul_assoc] using h2
-        _ = ∑ m ∈ g.2.2.2.2.2.2.toFinset, ∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter Nat.Prime,
-              (0.9400 * ((n : ℝ) / Real.log n) * ((1 : ℝ) / m) * ((1 : ℝ) / p)) := by
-            rw [show 0.9400 * ((n : ℝ) / Real.log n) * (∑ m ∈ g.2.2.2.2.2.2.toFinset, (1 : ℝ) / m) =
-                ∑ m ∈ g.2.2.2.2.2.2.toFinset, (0.9400 * ((n : ℝ) / Real.log n) * ((1 : ℝ) / m)) by
-              rw [Finset.mul_sum]]
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun m _ => ?_
-            rw [Finset.mul_sum]
-        _ ≤ _ := Finset.sum_le_sum fun m hm => Finset.sum_le_sum fun p hp => hterm m hm p hp
+        _ = ∑ m ∈ g.2.2.2.2.2.2.toFinset, ∑ p ∈ (Ioc g.2.2.2.2.1 U0).filter 𝒵        ,
+              (0.9400 * ((n : ℝ) / 𝒜        n) * ((1 : ℝ) / m) * ((1 : ℝ) / p)) := by
+            rw [show 0.9400 * ((n : ℝ) / 𝒜        n) * (∑ m ∈ g.2.2.2.2.2.2.toFinset, (1 : ℝ) / m) =
+                ∑ m ∈ g.2.2.2.2.2.2.toFinset, (0.9400 * ((n : ℝ) / 𝒜        n) * ((1 : ℝ) / m)) by
+              rw [𝓯             ]]
+            rw [𝕝             ]
+            refine 𝕚                rfl fun m _ => ?_
+            rw [𝓯             ]
+        _ ≤ _ := 𝒯                 fun m hm => 𝒯                 fun p hp => hterm m hm p hp
     apply (div_le_iff₀ hW_pos).mpr
-    apply nat_sub_cast_le_of_le (mul_nonneg (div_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg _)) hdenom_pos.le) hW_pos.le)
+    apply nat_sub_cast_le_of_le (mul_nonneg (div_nonneg (mul_nonneg (by norm_num) (𝒥               _)) hdenom_pos.le) hW_pos.le)
     have hmain : (((2 * 9400 * g.2.2.2.1 * Hp) / (10000 * harmScale) : Nat) : ℝ) ≤
         2 * 0.9400 * ((g.2.2.2.1 : ℝ) / harmScale) * ((Hp : ℝ) / ratioScale) * ratioScale := by
       have hdiv := nat_div_cast_le (a := 2 * 9400 * g.2.2.2.1 * Hp)
@@ -6850,18 +6862,18 @@ theorem colton_ge_1e32 : ∀ n, Ntail ≤ n → n.primeCounting ≤ 2 * countRef
         have hneW := hW_pos.ne'; have hneH := hH_pos.ne'
         push_cast; field_simp; ring
       linarith
-    have herr : 2 * ((g.2.2.1 : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / Real.log n) * ratioScale ≤
+    have herr : 2 * ((g.2.2.1 : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / 𝒜        n) * ratioScale ≤
         ((ceilDiv (2 * ratioScale * g.2.2.1 * piU * piU * lt) (logScale * Ntail) : Nat) : ℝ) := by
       have hceil := ceilDiv_cast_ge (a := 2 * ratioScale * g.2.2.1 * piU * piU * lt)
         (b := logScale * Ntail) (by decide)
-      have h1 : 2 * ((g.2.2.1 : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / Real.log n) * ratioScale =
-          2 * (ratioScale : ℝ) * g.2.2.1 * (piU : ℝ) ^ 2 * (Real.log n / n) := by
+      have h1 : 2 * ((g.2.2.1 : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / 𝒜        n) * ratioScale =
+          2 * (ratioScale : ℝ) * g.2.2.1 * (piU : ℝ) ^ 2 * (𝒜        n / n) := by
         have hne1 := hn_pos.ne'; have hne2 := hlogn_pos.ne'
         field_simp
-      have h2 : 2 * (ratioScale : ℝ) * g.2.2.1 * (piU : ℝ) ^ 2 * (Real.log n / n) ≤
+      have h2 : 2 * (ratioScale : ℝ) * g.2.2.1 * (piU : ℝ) ^ 2 * (𝒜        n / n) ≤
           2 * (ratioScale : ℝ) * g.2.2.1 * (piU : ℝ) ^ 2 * ((lt : ℝ) / logScale / Ntail) := by
         apply mul_le_mul_of_nonneg_left _
-          (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hW_pos.le) (Nat.cast_nonneg _)) (sq_nonneg _))
+          (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hW_pos.le) (𝒥               _)) (sq_nonneg _))
         exact hanti_t.trans (div_le_div_of_nonneg_right hlt_hi' hNt_posR.le)
       have h3 : 2 * (ratioScale : ℝ) * g.2.2.1 * (piU : ℝ) ^ 2 * ((lt : ℝ) / logScale / Ntail) =
           ((2 * ratioScale * g.2.2.1 * piU * piU * lt : Nat) : ℝ) /
@@ -6870,17 +6882,17 @@ theorem colton_ge_1e32 : ∀ n, Ntail ≤ n → n.primeCounting ≤ 2 * countRef
         push_cast; field_simp
       linarith
     have hdiv_g : 2 * 0.9400 * ((g.2.2.2.1 : ℝ) / harmScale) * ((Hp : ℝ) / ratioScale) -
-        2 * ((g.2.2.1 : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / Real.log n) ≤
-        2 * (f2Count n g.2.2.2.2.2.2.toFinset g.2.2.2.2.1 U0 : ℝ) / ((n : ℝ) / Real.log n) := by
-      have h1 : 2 * (0.9400 * ((n : ℝ) / Real.log n) * ((g.2.2.2.1 : ℝ) / harmScale) *
+        2 * ((g.2.2.1 : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / 𝒜        n) ≤
+        2 * (f2Count n g.2.2.2.2.2.2.toFinset g.2.2.2.2.1 U0 : ℝ) / ((n : ℝ) / 𝒜        n) := by
+      have h1 : 2 * (0.9400 * ((n : ℝ) / 𝒜        n) * ((g.2.2.2.1 : ℝ) / harmScale) *
           ((Hp : ℝ) / ratioScale) - (g.2.2.1 : ℝ) * (piU : ℝ) ^ 2) ≤
           2 * (f2Count n g.2.2.2.2.2.2.toFinset g.2.2.2.2.1 U0 : ℝ) := by linarith
       have h2 := div_le_div_of_nonneg_right h1 hdenom_pos.le
-      have heq : 2 * (0.9400 * ((n : ℝ) / Real.log n) * ((g.2.2.2.1 : ℝ) / harmScale) *
+      have heq : 2 * (0.9400 * ((n : ℝ) / 𝒜        n) * ((g.2.2.2.1 : ℝ) / harmScale) *
           ((Hp : ℝ) / ratioScale) - (g.2.2.1 : ℝ) * (piU : ℝ) ^ 2) /
-          ((n : ℝ) / Real.log n) =
+          ((n : ℝ) / 𝒜        n) =
           2 * 0.9400 * ((g.2.2.2.1 : ℝ) / harmScale) * ((Hp : ℝ) / ratioScale) -
-          2 * ((g.2.2.1 : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / Real.log n) := by
+          2 * ((g.2.2.1 : ℝ) * (piU : ℝ) ^ 2) / ((n : ℝ) / 𝒜        n) := by
         have hne1 := hn_pos.ne'; have hne2 := hlogn_pos.ne'
         field_simp
       linarith
@@ -6890,14 +6902,14 @@ theorem colton_ge_1e32 : ∀ n, Ntail ≤ n → n.primeCounting ≤ 2 * countRef
   have hchkR : (lhsHi Ntail : ℝ) / ratioScale ≤ (g1TailSum : ℝ) / ratioScale + (g4TailSum : ℝ) / ratioScale := by
     rw [← add_div]
     exact div_le_div_of_nonneg_right (by exact_mod_cast tailCheck.down) hW_pos.le
-  have htot : (n.primeCounting : ℝ) / ((n : ℝ) / Real.log n) ≤
-      2 * ((countRefactorableNat n : Nat) : ℝ) / ((n : ℝ) / Real.log n) := by
+  have htot : (n.primeCounting : ℝ) / ((n : ℝ) / 𝒜        n) ≤
+      2 * ((countRefactorableNat n : Nat) : ℝ) / ((n : ℝ) / 𝒜        n) := by
     have hdisjR : ((g1Finsets.map (f1Count n)).sum : ℝ) +
         ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) ≤ (countRefactorableNat n : ℝ) := by
       exact_mod_cast hdisj
-    have hdiv_disj : 2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / Real.log n) +
-        2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / Real.log n) ≤
-        2 * (countRefactorableNat n : ℝ) / ((n : ℝ) / Real.log n) := by
+    have hdiv_disj : 2 * ((g1Finsets.map (f1Count n)).sum : ℝ) / ((n : ℝ) / 𝒜        n) +
+        2 * ((Dgroups.map (fun g => f2Count n g.1 g.2.1 g.2.2)).sum : ℝ) / ((n : ℝ) / 𝒜        n) ≤
+        2 * (countRefactorableNat n : ℝ) / ((n : ℝ) / 𝒜        n) := by
       rw [← add_div, ← mul_add]
       exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hdisjR (by norm_num)) hdenom_pos.le
     linarith

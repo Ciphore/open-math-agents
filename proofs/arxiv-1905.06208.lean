@@ -1,4 +1,16 @@
 import OMAStatements.S_arxiv_1905_06208
+open Bool renaming false_eq_true → 𝓱
+open ENNReal renaming ofReal → 𝒜,ofReal_one → 𝒵,ofReal_mul → 𝓅,ofReal_le_ofReal → 𝓩,ofReal_le_one → 𝓭,ofReal_sub → 𝔀,toReal_one → 𝔣,toReal_ofReal → 𝔤,ofReal_sum_of_nonneg → 𝔥,ofReal_pos → 𝔦,ofReal_ne_top → 𝔧,ofReal_lt_top → 𝔨,ofReal_lt_ofReal_iff → 𝔩,ofReal_add → 𝔪,add_sub_cancel_left → 𝔫
+open Finset renaming sum_congr → 𝒦,measurable_sum → 𝒪,univ → 𝒶,sum_add_distrib → 𝒷,mem_univ → 𝒽,mul_sum → 𝒾,mem_image_of_mem → 𝓃,sum_sub_distrib → 𝓉,sum_ite_eq' → 𝓐,sum_mul → 𝓓,mem_erase → 𝓗,card_erase_of_mem → 𝓪,mem_filter → 𝓰,max'_mem → 𝓵,card_pos → 𝓶,le_max' → 𝓹,sum_const_zero → 𝓼,sum_singleton → 𝓾,univ_unique → 𝔁,sum_eq_zero → 𝔂,prod_nonneg → 𝔃,prod_eq_one → 𝔄,sum_nonneg → 𝔊,sum_lt_sum → 𝔍,sum_le_sum → 𝔎,prod_congr → 𝔏,sum_div → 𝔒,univ_eq_empty → 𝔯,sum_empty → 𝔰,sum_const → 𝔱,sum_comm → 𝔲,single_le_sum → 𝔳,ne_of_mem_erase → 𝔴,mem_of_mem_erase → 𝔵,mem_image → 𝔶,card_univ → 𝔷,card_le_card → 𝔸,card_filter_le → 𝔹
+open Fintype renaming sum_prod_type → 𝓻,sum_bool → 𝔉,sum_empty → 𝔞,prod_empty → 𝔟,card_perm → 𝔡,card_fin → 𝔢
+open Function renaming update → 𝒯,uncurry → 𝒹,update_of_ne → 𝓂,comp_apply → 𝓇,update_self → 𝓋,Injective → 𝓣,onFun → 𝔛
+open List renaming cons_ne_nil → 𝒥,mem_cons → 𝒩,ofFn → 𝒲,finRange → 𝓀,nodup_finRange → 𝓎,mem_ofFn → 𝓏,ofFn_eq_map → 𝓘,mem_cons_of_mem → 𝓜,mem_filter → 𝓢,getElem?_ofFn → 𝓦,perm_ext_iff_of_nodup → 𝓧,mem_finRange → 𝓲,length_ofFn → 𝓴,mem_map → 𝓽,map_congr_left → 𝔈,map_map → 𝔖,perm_append_singleton → 𝕆,pairwise_mergeSort → 𝕊,pairwise_iff_getElem → 𝕌,ofFn_succ' → 𝕍,ofFn_succ → 𝕎,nodup_cons → 𝕏,mergeSort_perm → 𝕐,getElem_ofFn → 𝕒,getElem?_eq_none → 𝕓,filter_eq_self → 𝕔,filter_eq_nil_iff → 𝕕,filter_cons → 𝕖,concat_eq_append → 𝕗
+open List.Perm renaming swap → 𝓊,eq_of_pairwise → 𝓥,of_eq → 𝔚
+open Nat renaming lt_succ_iff → 𝒳,lt_succ_of_le → 𝓁,find_spec → 𝓑,lt_succ_self → 𝓚,find → 𝓠,lt_succ_of_lt → 𝓬,find_min' → 𝓯,le_zero → 𝔇
+open Option renaming getD_some → 𝓫,getD_none → 𝔭
+open Real renaming exp → 𝒞,exp_add → 𝒰,norm_of_nonneg → 𝒱,exp_nonneg → 𝓆,exp_le_one_iff → 𝓈,measurable_exp → 𝓍,exp_zero → 𝓙,rpow_natCast → 𝕀,hasDerivAt_exp → 𝕁,Gamma_nat_eq_factorial → 𝕂,Gamma_eq_integral → 𝕃,GammaIntegral_convergent → 𝕄
+open Set renaming indicator → 𝒢,mem_Ioi → 𝒬,mem_ofPred_eq → 𝒴,indicator_of_mem → 𝒸,indicator_of_notMem → 𝒻,univ → 𝒿,mem_Ioo → 𝓒,mem_univ → 𝓔,mem_inter_iff → 𝓖,mem_union → 𝓛,mem_iUnion → 𝓨,mem_singleton_iff → 𝓮,disjoint_left → 𝓳,mem_preimage → 𝓷,mem_Icc → 𝓸,disjoint_singleton_right → 𝓺,inter_subset_right → 𝓿,mem_Ici → 𝔅,subset_univ → 𝔓,mem_univ_pi → 𝔔,mem_Ico → 𝔘
+
 
 open MeasureTheory Filter Set
 open scoped BigOperators ENNReal NNReal Topology Pointwise
@@ -12,17 +24,17 @@ for `c > 0`, `(1/c) exp(-t/c) 1_{t > 0}`;
 for `c < 0`, `(1/(-c)) exp(t/(-c)) 1_{t < 0}` (the density of `c * E` with `E ~ Exp(1)`). -/
 noncomputable def expDensity (c t : ℝ) : ℝ :=
   if 0 < c then
-    if 0 < t then (1 / c) * Real.exp (-t / c) else 0
+    if 0 < t then (1 / c) * 𝒞        (-t / c) else 0
   else if c < 0 then
-    if t < 0 then (1 / (-c)) * Real.exp (t / (-c)) else 0
+    if t < 0 then (1 / (-c)) * 𝒞        (t / (-c)) else 0
   else 0
 
 lemma expDensity_pos_eq {c t : ℝ} (hc : 0 < c) :
-    expDensity c t = if 0 < t then (1 / c) * Real.exp (-t / c) else 0 := by
+    expDensity c t = if 0 < t then (1 / c) * 𝒞        (-t / c) else 0 := by
   simp [expDensity, hc]
 
 lemma expDensity_neg_eq {c t : ℝ} (hc : c < 0) :
-    expDensity c t = if t < 0 then (1 / (-c)) * Real.exp (t / (-c)) else 0 := by
+    expDensity c t = if t < 0 then (1 / (-c)) * 𝒞        (t / (-c)) else 0 := by
   have hnot : ¬ (0 < c) := not_lt.mpr hc.le
   simp [expDensity, hnot, hc]
 
@@ -65,28 +77,28 @@ lemma expDensity_neg_arg (c t : ℝ) : expDensity (-c) (-t) = expDensity c t := 
       simp [hc0]
 
 lemma integral_exp_neg_Ioi (a : ℝ) (ha : 0 < a) :
-    ∫ t in Ioi (0 : ℝ), Real.exp (-(a * t)) = 1 / a := by
+    ∫ t in Ioi (0 : ℝ), 𝒞        (-(a * t)) = 1 / a := by
   have h := integral_exp_mul_Ioi (a := -a) (neg_lt_zero.mpr ha) 0
-  have heq : (fun t : ℝ => Real.exp (-(a * t))) = fun t : ℝ => Real.exp (-a * t) := by
+  have heq : (fun t : ℝ => 𝒞        (-(a * t))) = fun t : ℝ => 𝒞        (-a * t) := by
     ext t; ring_nf
   rw [heq, h]
-  simp only [mul_zero, Real.exp_zero, neg_div_neg_eq]
+  simp only [mul_zero, 𝓙            , neg_div_neg_eq]
 
 lemma integrableOn_exp_neg_Ioi (a : ℝ) (ha : 0 < a) :
-    IntegrableOn (fun t : ℝ => Real.exp (-(a * t))) (Ioi (0 : ℝ)) volume := by
+    IntegrableOn (fun t : ℝ => 𝒞        (-(a * t))) (Ioi (0 : ℝ)) volume := by
   have h := integrableOn_exp_mul_Ioi (a := -a) (neg_lt_zero.mpr ha) 0
-  have heq : (fun t : ℝ => Real.exp (-(a * t))) = fun t : ℝ => Real.exp (-a * t) := by
+  have heq : (fun t : ℝ => 𝒞        (-(a * t))) = fun t : ℝ => 𝒞        (-a * t) := by
     ext t; ring_nf
   rwa [heq]
 
 lemma expDensity_pos_eq_indicator {c : ℝ} (hc : 0 < c) :
-    expDensity c = Set.indicator (Ioi (0 : ℝ))
-      (fun t : ℝ => (1 / c) * Real.exp (-((1 / c) * t))) := by
+    expDensity c = 𝒢             (Ioi (0 : ℝ))
+      (fun t : ℝ => (1 / c) * 𝒞        (-((1 / c) * t))) := by
   ext t
-  rw [expDensity_pos_eq hc, Set.indicator]
+  rw [expDensity_pos_eq hc, 𝒢            ]
   by_cases ht : 0 < t
-  · simp only [Set.mem_Ioi, ht, ↓reduceIte]; congr 1; ring_nf
-  · simp [Set.mem_Ioi, ht]
+  · simp only [𝒬          , ht, ↓reduceIte]; congr 1; ring_nf
+  · simp [𝒬          , ht]
 
 lemma expDensity_integrable {c : ℝ} (hc : c ≠ 0) :
     Integrable (expDensity c) volume := by
@@ -135,13 +147,13 @@ lemma expDensity_isTransTP2 (c : ℝ) : IsTransTP2 (expDensity c) := by
       have h22 : 0 < x₂ - y₂ := by linarith
       have h21 : 0 < x₂ - y₁ := by linarith
       simp only [h12, h11, h22, h21, ↓reduceIte]
-      have heq : (1 / c) * Real.exp (-(x₁ - y₂) / c) * ((1 / c) * Real.exp (-(x₂ - y₁) / c)) =
-          (1 / c) * Real.exp (-(x₁ - y₁) / c) * ((1 / c) * Real.exp (-(x₂ - y₂) / c)) := by
-        rw [show (1 / c) * Real.exp (-(x₁ - y₂) / c) * ((1 / c) * Real.exp (-(x₂ - y₁) / c)) =
-            (1 / c) ^ 2 * (Real.exp (-(x₁ - y₂) / c) * Real.exp (-(x₂ - y₁) / c)) by ring,
-          show (1 / c) * Real.exp (-(x₁ - y₁) / c) * ((1 / c) * Real.exp (-(x₂ - y₂) / c)) =
-            (1 / c) ^ 2 * (Real.exp (-(x₁ - y₁) / c) * Real.exp (-(x₂ - y₂) / c)) by ring,
-          ← Real.exp_add, ← Real.exp_add]
+      have heq : (1 / c) * 𝒞        (-(x₁ - y₂) / c) * ((1 / c) * 𝒞        (-(x₂ - y₁) / c)) =
+          (1 / c) * 𝒞        (-(x₁ - y₁) / c) * ((1 / c) * 𝒞        (-(x₂ - y₂) / c)) := by
+        rw [show (1 / c) * 𝒞        (-(x₁ - y₂) / c) * ((1 / c) * 𝒞        (-(x₂ - y₁) / c)) =
+            (1 / c) ^ 2 * (𝒞        (-(x₁ - y₂) / c) * 𝒞        (-(x₂ - y₁) / c)) by ring,
+          show (1 / c) * 𝒞        (-(x₁ - y₁) / c) * ((1 / c) * 𝒞        (-(x₂ - y₂) / c)) =
+            (1 / c) ^ 2 * (𝒞        (-(x₁ - y₁) / c) * 𝒞        (-(x₂ - y₂) / c)) by ring,
+          ← 𝒰           , ← 𝒰           ]
         congr 2; ring
       exact heq.le
     · simp only [h12, ↓reduceIte, zero_mul]
@@ -154,13 +166,13 @@ lemma expDensity_isTransTP2 (c : ℝ) : IsTransTP2 (expDensity c) := by
         have h22 : x₂ - y₂ < 0 := by linarith
         have h12 : x₁ - y₂ < 0 := by linarith
         simp only [h12, h11, h22, h21, ↓reduceIte]
-        have heq : (1 / (-c)) * Real.exp ((x₁ - y₂) / (-c)) * ((1 / (-c)) * Real.exp ((x₂ - y₁) / (-c))) =
-            (1 / (-c)) * Real.exp ((x₁ - y₁) / (-c)) * ((1 / (-c)) * Real.exp ((x₂ - y₂) / (-c))) := by
-          rw [show (1 / (-c)) * Real.exp ((x₁ - y₂) / (-c)) * ((1 / (-c)) * Real.exp ((x₂ - y₁) / (-c))) =
-              (1 / (-c)) ^ 2 * (Real.exp ((x₁ - y₂) / (-c)) * Real.exp ((x₂ - y₁) / (-c))) by ring,
-            show (1 / (-c)) * Real.exp ((x₁ - y₁) / (-c)) * ((1 / (-c)) * Real.exp ((x₂ - y₂) / (-c))) =
-              (1 / (-c)) ^ 2 * (Real.exp ((x₁ - y₁) / (-c)) * Real.exp ((x₂ - y₂) / (-c))) by ring,
-            ← Real.exp_add, ← Real.exp_add]
+        have heq : (1 / (-c)) * 𝒞        ((x₁ - y₂) / (-c)) * ((1 / (-c)) * 𝒞        ((x₂ - y₁) / (-c))) =
+            (1 / (-c)) * 𝒞        ((x₁ - y₁) / (-c)) * ((1 / (-c)) * 𝒞        ((x₂ - y₂) / (-c))) := by
+          rw [show (1 / (-c)) * 𝒞        ((x₁ - y₂) / (-c)) * ((1 / (-c)) * 𝒞        ((x₂ - y₁) / (-c))) =
+              (1 / (-c)) ^ 2 * (𝒞        ((x₁ - y₂) / (-c)) * 𝒞        ((x₂ - y₁) / (-c))) by ring,
+            show (1 / (-c)) * 𝒞        ((x₁ - y₁) / (-c)) * ((1 / (-c)) * 𝒞        ((x₂ - y₂) / (-c))) =
+              (1 / (-c)) ^ 2 * (𝒞        ((x₁ - y₁) / (-c)) * 𝒞        ((x₂ - y₂) / (-c))) by ring,
+            ← 𝒰           , ← 𝒰           ]
           congr 2; ring
         exact heq.le
       · simp only [h21, ↓reduceIte, mul_zero]
@@ -204,7 +216,7 @@ lemma integrable_prod_conv {f g : ℝ → ℝ} (hf : Integrable f volume) (hg : 
 lemma rconv_measurable {f g : ℝ → ℝ} (hf : Measurable f) (hg : Measurable g) :
     Measurable (rconv f g) := by
   unfold rconv
-  have hsm : StronglyMeasurable (Function.uncurry fun x y : ℝ => f (x - y) * g y) :=
+  have hsm : StronglyMeasurable (𝒹                fun x y : ℝ => f (x - y) * g y) :=
     ((hf.comp (measurable_fst.sub measurable_snd)).mul (hg.comp measurable_snd)).stronglyMeasurable
   exact hsm.integral_prod_right.measurable
 
@@ -225,7 +237,7 @@ lemma expDensity_bounded (c : ℝ) : ∃ M : ℝ, ∀ t : ℝ, expDensity c t �
     simp only [hc, ↓reduceIte]
     split_ifs with ht
     · have hle : -t / c ≤ 0 := div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr ht.le) hc.le
-      have : Real.exp (-t / c) ≤ 1 := Real.exp_le_one_iff.mpr hle
+      have : 𝒞        (-t / c) ≤ 1 := 𝓈.mpr                   hle
       nlinarith [div_pos one_pos hc]
     · positivity
   · by_cases hc2 : c < 0
@@ -234,7 +246,7 @@ lemma expDensity_bounded (c : ℝ) : ∃ M : ℝ, ∀ t : ℝ, expDensity c t �
       simp only [hc, hc2, ↓reduceIte]
       split_ifs with ht
       · have hle : t / (-c) ≤ 0 := div_nonpos_of_nonpos_of_nonneg ht.le hnc.le
-        have : Real.exp (t / (-c)) ≤ 1 := Real.exp_le_one_iff.mpr hle
+        have : 𝒞        (t / (-c)) ≤ 1 := 𝓈.mpr                   hle
         nlinarith [div_pos one_pos hnc]
       · positivity
     · exact ⟨0, fun t => by simp [hc, hc2]⟩
@@ -259,7 +271,7 @@ lemma rconv_slice_integrable_of_bounded {f g : ℝ → ℝ} {M : ℝ}
     ((hf_m.comp (measurable_const.sub measurable_id)).aestronglyMeasurable.mul
       hgI.aestronglyMeasurable)
     (ae_of_all _ fun y => ?_)
-  rw [Real.norm_of_nonneg (mul_nonneg (hf0 _) (hg0 _))]
+  rw [𝒱                   (mul_nonneg (hf0 _) (hg0 _))]
   exact mul_le_mul_of_nonneg_right (hfM _) (hg0 _)
 
 lemma rconv_assoc {f g h : ℝ → ℝ} {Mf : ℝ}
@@ -275,7 +287,7 @@ lemma rconv_assoc {f g h : ℝ → ℝ} {Mf : ℝ}
     refine (hgh.const_mul Mf).mono' ?_ (ae_of_all _ fun p => ?_)
     · exact ((hf_m.comp ((measurable_const.sub measurable_fst).sub measurable_snd)).aestronglyMeasurable).mul
         hgh.aestronglyMeasurable
-    · rw [Real.norm_of_nonneg (mul_nonneg (hf0 _) (mul_nonneg (hg0 _) (hh0 _)))]
+    · rw [𝒱                   (mul_nonneg (hf0 _) (mul_nonneg (hg0 _) (hh0 _)))]
       exact mul_le_mul_of_nonneg_right (hfM _) (mul_nonneg (hg0 _) (hh0 _))
   have hL : rconv (rconv f g) h x = ∫ u, ∫ v, f (x - u - v) * (g v * h u) := by
     unfold rconv
@@ -290,7 +302,7 @@ lemma rconv_assoc {f g h : ℝ → ℝ} {Mf : ℝ}
     dsimp only
     rw [← integral_const_mul]
   rw [hL, hR]
-  have hprod2 : Integrable (Function.uncurry fun w u : ℝ => f (x - w) * (g (w - u) * h u))
+  have hprod2 : Integrable (𝒹                fun w u : ℝ => f (x - w) * (g (w - u) * h u))
       (volume.prod volume) := by
     let e : MeasurableEquiv (ℝ × ℝ) (ℝ × ℝ) :=
       measurableEquiv_sub_prod.trans MeasurableEquiv.prodComm
@@ -405,11 +417,11 @@ lemma expSumDensity_props : ∀ cs : List ℝ, cs ≠ [] → (∀ c ∈ cs, c �
       expDensity_integrable hc, expDensity_integral hc, expDensity_isTransTP2 c⟩
   | c :: d :: rest, _, hnz => by
     have hc : c ≠ 0 := hnz c (by simp)
-    have hrest := expSumDensity_props (d :: rest) (List.cons_ne_nil _ _)
-      (fun x hx => hnz x (List.mem_cons_of_mem c hx))
+    have hrest := expSumDensity_props (d :: rest) (𝒥                _ _)
+      (fun x hx => hnz x (𝓜                    c hx))
     rcases hrest with ⟨hm, h0, _, hI, hInt, hTP⟩
     rcases expDensity_bounded c with ⟨M1, hM1⟩
-    rw [expSumDensity_cons (List.cons_ne_nil d rest)]
+    rw [expSumDensity_cons (𝒥                d rest)]
     refine ⟨rconv_measurable (expDensity_measurable c) hm,
       rconv_nonneg (expDensity_nonneg c) h0,
       ⟨M1 * ∫ y, expSumDensity (d :: rest) y,
@@ -431,7 +443,7 @@ lemma expSumDensity_perm {cs₁ cs₂ : List ℝ} (hperm : cs₁.Perm cs₂)
       subst h2; rfl
     · have h2 : l₂ ≠ [] := fun h => h1 ((h ▸ hp.symm).nil_eq.symm)
       rw [expSumDensity_cons h1, expSumDensity_cons h2,
-        ih h1 (fun c hc => hnz c (List.mem_cons_of_mem x hc))]
+        ih h1 (fun c hc => hnz c (𝓜                    x hc))]
   | @swap y x l =>
     have hx : x ≠ 0 := hnz x (by simp)
     have hy : y ≠ 0 := hnz y (by simp)
@@ -439,8 +451,8 @@ lemma expSumDensity_perm {cs₁ cs₂ : List ℝ} (hperm : cs₁.Perm cs₂)
     · subst hl
       ext t
       exact rconv_comm t
-    · rw [expSumDensity_cons (List.cons_ne_nil x l), expSumDensity_cons hl,
-        expSumDensity_cons (List.cons_ne_nil y l), expSumDensity_cons hl]
+    · rw [expSumDensity_cons (𝒥                x l), expSumDensity_cons hl,
+        expSumDensity_cons (𝒥                y l), expSumDensity_cons hl]
       rcases expDensity_bounded x with ⟨Mx, hMx⟩
       rcases expDensity_bounded y with ⟨My, hMy⟩
       have hp := expSumDensity_props l hl (fun c hc => hnz c (by simp [hc]))
@@ -468,23 +480,23 @@ lemma rconv_expDensity_pos_pos {b₁ b₂ : ℝ} (hb₁ : 0 < b₁) (hb₂ : 0 <
     by_cases ht : 0 < t
     · simp only [expDensity_pos_eq hb₁, expDensity_pos_eq hb₂, ht, ↓reduceIte]
       have h_eq : (fun y : ℝ =>
-          (if 0 < t - y then 1 / b₁ * Real.exp (-(t - y) / b₁) else 0) *
-          (if 0 < y then 1 / b₂ * Real.exp (-y / b₂) else 0)) =
-          Set.indicator (Ioo (0 : ℝ) t)
-            (fun y => (1 / (b₁ * b₂)) * Real.exp (-t / b₁) *
-              Real.exp ((1 / b₁ - 1 / b₂) * y)) := by
+          (if 0 < t - y then 1 / b₁ * 𝒞        (-(t - y) / b₁) else 0) *
+          (if 0 < y then 1 / b₂ * 𝒞        (-y / b₂) else 0)) =
+          𝒢             (Ioo (0 : ℝ) t)
+            (fun y => (1 / (b₁ * b₂)) * 𝒞        (-t / b₁) *
+              𝒞        ((1 / b₁ - 1 / b₂) * y)) := by
         ext y
-        rw [Set.indicator]
+        rw [𝒢            ]
         by_cases h1 : 0 < y ∧ y < t
         · have hy : 0 < y := h1.1
           have hty : 0 < t - y := sub_pos.mpr h1.2
-          simp only [Set.mem_Ioo, h1, and_self, ↓reduceIte, hty]
-          rw [show (1 / b₁) * Real.exp (-(t - y) / b₁) * ((1 / b₂) * Real.exp (-y / b₂)) =
-              (1 / (b₁ * b₂)) * (Real.exp (-(t - y) / b₁) * Real.exp (-y / b₂)) by ring,
-            ← Real.exp_add, mul_assoc, ← Real.exp_add]
+          simp only [𝓒          , h1, and_self, ↓reduceIte, hty]
+          rw [show (1 / b₁) * 𝒞        (-(t - y) / b₁) * ((1 / b₂) * 𝒞        (-y / b₂)) =
+              (1 / (b₁ * b₂)) * (𝒞        (-(t - y) / b₁) * 𝒞        (-y / b₂)) by ring,
+            ← 𝒰           , mul_assoc, ← 𝒰           ]
           congr 2; ring
         · have hnot : ¬ (0 < t - y ∧ 0 < y) := fun ⟨a, b⟩ => h1 ⟨b, by linarith⟩
-          simp only [Set.mem_Ioo, h1, ↓reduceIte]
+          simp only [𝓒          , h1, ↓reduceIte]
           by_cases hy : 0 < y
           · have hty : ¬ (0 < t - y) := fun h => hnot ⟨h, hy⟩
             simp [hy, hty]
@@ -500,29 +512,29 @@ lemma rconv_expDensity_pos_pos {b₁ b₂ : ℝ} (hb₁ : 0 < b₁) (hb₂ : 0 <
         have h2 : b₁ = b₂ := by field_simp at h1; linarith
         exact heq h2
       have hprim : ∀ y ∈ uIcc (0 : ℝ) t,
-          HasDerivAt (fun z => Real.exp (r * z) / r) (Real.exp (r * y)) y := by
+          HasDerivAt (fun z => 𝒞        (r * z) / r) (𝒞        (r * y)) y := by
         intro y _
         have h1 : HasDerivAt (fun z => r * z) r y := by
           simpa using (hasDerivAt_id y).const_mul r
-        have h2 := (Real.hasDerivAt_exp (r * y)).comp y h1
+        have h2 := (𝕁                   (r * y)).comp y h1
         simpa [hr] using h2.div_const r
       rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hprim
-          ((by fun_prop : Continuous (fun z => Real.exp (r * z))).intervalIntegrable 0 t)]
-      simp only [mul_zero, Real.exp_zero]
-      have hmul : Real.exp (-t / b₁) * Real.exp (r * t) = Real.exp (-t / b₂) := by
-        rw [← Real.exp_add]; congr 1; simp only [r]; field_simp; ring
+          ((by fun_prop : Continuous (fun z => 𝒞        (r * z))).intervalIntegrable 0 t)]
+      simp only [mul_zero, 𝓙            ]
+      have hmul : 𝒞        (-t / b₁) * 𝒞        (r * t) = 𝒞        (-t / b₂) := by
+        rw [← 𝒰           ]; congr 1; simp only [r]; field_simp; ring
       have hfact : (b₁ - b₂) * (1 / (b₁ * b₂)) / r = -1 := by
         simp only [r]; field_simp; ring
-      calc (b₁ - b₂) * (1 / (b₁ * b₂) * Real.exp (-t / b₁) * (Real.exp (r * t) / r - 1 / r))
+      calc (b₁ - b₂) * (1 / (b₁ * b₂) * 𝒞        (-t / b₁) * (𝒞        (r * t) / r - 1 / r))
           = ((b₁ - b₂) * (1 / (b₁ * b₂)) / r) *
-              (Real.exp (-t / b₁) * Real.exp (r * t) - Real.exp (-t / b₁)) := by ring
-        _ = (-1) * (Real.exp (-t / b₂) - Real.exp (-t / b₁)) := by rw [hfact, hmul]
-        _ = b₁ * (1 / b₁ * Real.exp (-t / b₁)) - b₂ * (1 / b₂ * Real.exp (-t / b₂)) := by
+              (𝒞        (-t / b₁) * 𝒞        (r * t) - 𝒞        (-t / b₁)) := by ring
+        _ = (-1) * (𝒞        (-t / b₂) - 𝒞        (-t / b₁)) := by rw [hfact, hmul]
+        _ = b₁ * (1 / b₁ * 𝒞        (-t / b₁)) - b₂ * (1 / b₂ * 𝒞        (-t / b₂)) := by
             field_simp; ring
     · simp only [expDensity_pos_eq hb₁, expDensity_pos_eq hb₂, ht, ↓reduceIte, mul_zero, sub_self]
       have hzero : (fun y : ℝ =>
-          (if 0 < t - y then 1 / b₁ * Real.exp (-(t - y) / b₁) else 0) *
-          (if 0 < y then 1 / b₂ * Real.exp (-y / b₂) else 0)) = fun _ => 0 := by
+          (if 0 < t - y then 1 / b₁ * 𝒞        (-(t - y) / b₁) else 0) *
+          (if 0 < y then 1 / b₂ * 𝒞        (-y / b₂) else 0)) = fun _ => 0 := by
         ext y
         by_cases hy : 0 < y
         · have hty : ¬ (0 < t - y) := by linarith
@@ -555,40 +567,40 @@ lemma rconv_expDensity_pos_neg {b a : ℝ} (hb : 0 < b) (ha : 0 < a) {t : ℝ} (
   have hna : -a < 0 := neg_lt_zero.mpr ha
   simp only [expDensity_pos_eq hb, expDensity_neg_eq hna, neg_neg]
   rw [← integral_comp_neg_real
-    (fun y => (if 0 < t - y then 1 / b * Real.exp (-(t - y) / b) else 0) *
-              (if y < 0 then 1 / a * Real.exp (y / a) else 0))]
+    (fun y => (if 0 < t - y then 1 / b * 𝒞        (-(t - y) / b) else 0) *
+              (if y < 0 then 1 / a * 𝒞        (y / a) else 0))]
   have hr : 0 < 1 / b + 1 / a := by positivity
   rcases lt_or_gt_of_ne ht0 with ht2 | ht
   · have hnt : ¬ (0 < t) := not_lt.mpr ht2.le
     simp only [hnt, ht2, ↓reduceIte, mul_zero, zero_add]
     have h_eq : (fun y : ℝ =>
-        (if 0 < t - -y then 1 / b * Real.exp (-(t - -y) / b) else 0) *
-        (if -y < 0 then 1 / a * Real.exp (-y / a) else 0)) =
-        Set.indicator (Ioi (-t))
-          (fun y => (1 / (b * a)) * Real.exp (-t / b) * Real.exp (-((1 / b + 1 / a) * y))) := by
-      ext y; rw [Set.indicator]
+        (if 0 < t - -y then 1 / b * 𝒞        (-(t - -y) / b) else 0) *
+        (if -y < 0 then 1 / a * 𝒞        (-y / a) else 0)) =
+        𝒢             (Ioi (-t))
+          (fun y => (1 / (b * a)) * 𝒞        (-t / b) * 𝒞        (-((1 / b + 1 / a) * y))) := by
+      ext y; rw [𝒢            ]
       by_cases hy : -t < y
       · have h1 : 0 < t - -y := by linarith
         have h2 : -y < 0 := by linarith
-        simp only [Set.mem_Ioi, hy, h1, h2, ↓reduceIte]
-        rw [show (1 / b) * Real.exp (-(t - -y) / b) * ((1 / a) * Real.exp (-y / a)) =
-            (1 / (b * a)) * (Real.exp (-(t - -y) / b) * Real.exp (-y / a)) by ring,
-          ← Real.exp_add, mul_assoc, ← Real.exp_add]
+        simp only [𝒬          , hy, h1, h2, ↓reduceIte]
+        rw [show (1 / b) * 𝒞        (-(t - -y) / b) * ((1 / a) * 𝒞        (-y / a)) =
+            (1 / (b * a)) * (𝒞        (-(t - -y) / b) * 𝒞        (-y / a)) by ring,
+          ← 𝒰           , mul_assoc, ← 𝒰           ]
         congr 2; ring
       · have h1 : ¬ (0 < t - -y) := by linarith
-        simp only [Set.mem_Ioi, hy, h1, ↓reduceIte, zero_mul]
-    rw [h_eq, ← integral_add_right_eq_self (fun y => Set.indicator (Ioi (-t))
-        (fun z => (1 / (b * a)) * Real.exp (-t / b) * Real.exp (-((1 / b + 1 / a) * z))) y) (-t)]
-    have h_shift : (fun y : ℝ => Set.indicator (Ioi (-t))
-        (fun z => (1 / (b * a)) * Real.exp (-t / b) * Real.exp (-((1 / b + 1 / a) * z)))
+        simp only [𝒬          , hy, h1, ↓reduceIte, zero_mul]
+    rw [h_eq, ← integral_add_right_eq_self (fun y => 𝒢             (Ioi (-t))
+        (fun z => (1 / (b * a)) * 𝒞        (-t / b) * 𝒞        (-((1 / b + 1 / a) * z))) y) (-t)]
+    have h_shift : (fun y : ℝ => 𝒢             (Ioi (-t))
+        (fun z => (1 / (b * a)) * 𝒞        (-t / b) * 𝒞        (-((1 / b + 1 / a) * z)))
         (y + (-t))) =
-        Set.indicator (Ioi (0 : ℝ))
-          (fun y => (1 / (b * a)) * Real.exp (t / a) * Real.exp (-((1 / b + 1 / a) * y))) := by
-      ext y; simp only [Set.indicator, Set.mem_Ioi]
+        𝒢             (Ioi (0 : ℝ))
+          (fun y => (1 / (b * a)) * 𝒞        (t / a) * 𝒞        (-((1 / b + 1 / a) * y))) := by
+      ext y; simp only [𝒢            , 𝒬          ]
       by_cases hy : 0 < y
       · have hy' : -t < y + -t := by linarith
         simp only [hy, hy', ↓reduceIte]
-        rw [mul_assoc, ← Real.exp_add, mul_assoc, ← Real.exp_add]
+        rw [mul_assoc, ← 𝒰           , mul_assoc, ← 𝒰           ]
         congr 2; ring
       · have hy' : ¬ (-t < y + -t) := by linarith
         simp [hy, hy']
@@ -598,21 +610,21 @@ lemma rconv_expDensity_pos_neg {b a : ℝ} (hb : 0 < b) (ha : 0 < a) {t : ℝ} (
   · have hnt : ¬ (t < 0) := not_lt.mpr ht.le
     simp only [ht, hnt, ↓reduceIte, mul_zero, add_zero]
     have h_eq : (fun y : ℝ =>
-        (if 0 < t - -y then 1 / b * Real.exp (-(t - -y) / b) else 0) *
-        (if -y < 0 then 1 / a * Real.exp (-y / a) else 0)) =
-        Set.indicator (Ioi (0 : ℝ))
-          (fun y => (1 / (b * a)) * Real.exp (-t / b) * Real.exp (-((1 / b + 1 / a) * y))) := by
-      ext y; rw [Set.indicator]
+        (if 0 < t - -y then 1 / b * 𝒞        (-(t - -y) / b) else 0) *
+        (if -y < 0 then 1 / a * 𝒞        (-y / a) else 0)) =
+        𝒢             (Ioi (0 : ℝ))
+          (fun y => (1 / (b * a)) * 𝒞        (-t / b) * 𝒞        (-((1 / b + 1 / a) * y))) := by
+      ext y; rw [𝒢            ]
       by_cases hy : 0 < y
       · have h1 : 0 < t - -y := by linarith
         have h2 : -y < 0 := by linarith
-        simp only [Set.mem_Ioi, hy, h1, h2, ↓reduceIte]
-        rw [show (1 / b) * Real.exp (-(t - -y) / b) * ((1 / a) * Real.exp (-y / a)) =
-            (1 / (b * a)) * (Real.exp (-(t - -y) / b) * Real.exp (-y / a)) by ring,
-          ← Real.exp_add, mul_assoc, ← Real.exp_add]
+        simp only [𝒬          , hy, h1, h2, ↓reduceIte]
+        rw [show (1 / b) * 𝒞        (-(t - -y) / b) * ((1 / a) * 𝒞        (-y / a)) =
+            (1 / (b * a)) * (𝒞        (-(t - -y) / b) * 𝒞        (-y / a)) by ring,
+          ← 𝒰           , mul_assoc, ← 𝒰           ]
         congr 2; ring
       · have h2 : ¬ (-y < 0) := by linarith
-        simp only [Set.mem_Ioi, hy, h2, ↓reduceIte, mul_zero]
+        simp only [𝒬          , hy, h2, ↓reduceIte, mul_zero]
     rw [h_eq, integral_indicator measurableSet_Ioi, integral_const_mul,
       integral_exp_neg_Ioi (1 / b + 1 / a) hr]
     field_simp; ring
@@ -627,15 +639,15 @@ lemma rconv_expDensity_pos_neg_ae {b a : ℝ} (hb : 0 < b) (ha : 0 < a) :
 /-! ## Section 2: `Klist`, `Ilist`, Exponential Stein Identities, and Core TP₂ Determinant -/
 
 /-- `fK t = exp(-max t 0) = P(t ≤ E₀)` for `E₀ ~ Exp(1)`. -/
-noncomputable def fK (t : ℝ) : ℝ := Real.exp (-max t 0)
+noncomputable def fK (t : ℝ) : ℝ := 𝒞        (-max t 0)
 
 /-- `fI t = 1_{t > 0} exp(-t) = P(0 < t ≤ E₀)` for `E₀ ~ Exp(1)`. -/
-noncomputable def fI (t : ℝ) : ℝ := if 0 < t then Real.exp (-t) else 0
+noncomputable def fI (t : ℝ) : ℝ := if 0 < t then 𝒞        (-t) else 0
 
-lemma fK_nonneg (t : ℝ) : 0 ≤ fK t := Real.exp_nonneg _
+lemma fK_nonneg (t : ℝ) : 0 ≤ fK t := 𝓆               _
 
 lemma fK_le_one (t : ℝ) : fK t ≤ 1 := by
-  unfold fK; exact Real.exp_le_one_iff.mpr (neg_nonpos.mpr (le_max_right t 0))
+  unfold fK; exact 𝓈.mpr                   (neg_nonpos.mpr (le_max_right t 0))
 
 lemma fK_measurable : Measurable fK := by unfold fK; fun_prop
 
@@ -645,7 +657,7 @@ lemma fI_nonneg (t : ℝ) : 0 ≤ fI t := by
 lemma fI_le_one (t : ℝ) : fI t ≤ 1 := by
   unfold fI
   split_ifs with ht
-  · exact Real.exp_le_one_iff.mpr (by linarith)
+  · exact 𝓈.mpr                   (by linarith)
   · exact zero_le_one
 
 lemma fI_measurable : Measurable fI :=
@@ -678,7 +690,7 @@ lemma integrable_bounded_mul {h f : ℝ → ℝ}
     (hf0 : ∀ t, 0 ≤ f t) (hfI : Integrable f volume) :
     Integrable (fun t => h t * f t) volume := by
   refine hfI.mono' (hm.aestronglyMeasurable.mul hfI.aestronglyMeasurable) (ae_of_all _ fun t => ?_)
-  rw [Real.norm_of_nonneg (mul_nonneg (h0 t) (hf0 t))]
+  rw [𝒱                   (mul_nonneg (h0 t) (hf0 t))]
   exact mul_le_of_le_one_left (hf0 t) (h1 t)
 
 lemma integral_rconv_eq {h g f : ℝ → ℝ}
@@ -687,7 +699,7 @@ lemma integral_rconv_eq {h g f : ℝ → ℝ}
     (hf0 : ∀ t, 0 ≤ f t) (hfI : Integrable f volume) :
     ∫ t : ℝ, h t * rconv g f t =
       ∫ s : ℝ, (∫ y : ℝ, h (s + y) * g y) * f s := by
-  have hprod : Integrable (Function.uncurry fun s y : ℝ => h (s + y) * (g y * f s))
+  have hprod : Integrable (𝒹                fun s y : ℝ => h (s + y) * (g y * f s))
       (volume.prod volume) := by
     have hgf : Integrable (fun p : ℝ × ℝ => g p.2 * f p.1) (volume.prod volume) :=
       ((Measure.measurePreserving_swap (μ := volume) (ν := volume)).integrable_comp_emb
@@ -695,8 +707,8 @@ lemma integral_rconv_eq {h g f : ℝ → ℝ}
     refine hgf.mono' ?_ (ae_of_all _ fun p => ?_)
     · exact ((hm.comp (measurable_fst.add measurable_snd)).aestronglyMeasurable).mul
         hgf.aestronglyMeasurable
-    · dsimp only [Function.uncurry]
-      rw [Real.norm_of_nonneg (mul_nonneg (h0 _) (mul_nonneg (hg0 _) (hf0 _)))]
+    · dsimp only [𝒹               ]
+      rw [𝒱                   (mul_nonneg (h0 _) (mul_nonneg (hg0 _) (hf0 _)))]
       exact mul_le_of_le_one_left (mul_nonneg (hg0 _) (hf0 _)) (h1 _)
   have hL : ∫ t : ℝ, h t * rconv g f t =
       ∫ t : ℝ, ∫ s : ℝ, h t * (g (t - s) * f s) := by
@@ -708,7 +720,7 @@ lemma integral_rconv_eq {h g f : ℝ → ℝ}
     dsimp only; rw [← integral_mul_const]
     refine integral_congr_ae (ae_of_all _ fun y => ?_); ring
   rw [hL, hR]
-  have hprod2 : Integrable (Function.uncurry fun t s : ℝ => h t * (g (t - s) * f s))
+  have hprod2 : Integrable (𝒹                fun t s : ℝ => h t * (g (t - s) * f s))
       (volume.prod volume) := by
     let e : MeasurableEquiv (ℝ × ℝ) (ℝ × ℝ) :=
       measurableEquiv_sub_prod.trans MeasurableEquiv.prodComm
@@ -754,58 +766,58 @@ lemma pointwise_stein_neg {α : ℝ} (hα : 0 < α) (s : ℝ) :
       ← integral_comp_neg_real (fun y => fI (s + y) * expDensity (-α) y)]
   simp only [expDensity_neg_arg α]
   by_cases hs : 0 < s
-  · have hK_s : fK s = Real.exp (-s) := by
+  · have hK_s : fK s = 𝒞        (-s) := by
       unfold fK; rw [max_eq_left hs.le]
     rw [hK_s]
     -- Split fK(s - u) * expDensity α u into Ioo 0 s (where s - u > 0) and Ioi s (where s - u < 0)!
     have hI_eq : (fun u : ℝ => fI (s + -u) * expDensity α u) =
-        Set.indicator (Ioo (0 : ℝ) s)
-          (fun u => (1 / α) * Real.exp (-s + (1 - 1 / α) * u)) := by
-      ext u; rw [Set.indicator, expDensity_pos_eq hα, fI]
+        𝒢             (Ioo (0 : ℝ) s)
+          (fun u => (1 / α) * 𝒞        (-s + (1 - 1 / α) * u)) := by
+      ext u; rw [𝒢            , expDensity_pos_eq hα, fI]
       by_cases hu : 0 < u ∧ u < s
       · have hsu : 0 < s + -u := by linarith
-        simp only [Set.mem_Ioo, hu, and_self, ↓reduceIte, hsu]
-        rw [show Real.exp (-(s + -u)) * (1 / α * Real.exp (-u / α)) =
-            (1 / α) * (Real.exp (-(s + -u)) * Real.exp (-u / α)) by ring,
-          ← Real.exp_add]
+        simp only [𝓒          , hu, and_self, ↓reduceIte, hsu]
+        rw [show 𝒞        (-(s + -u)) * (1 / α * 𝒞        (-u / α)) =
+            (1 / α) * (𝒞        (-(s + -u)) * 𝒞        (-u / α)) by ring,
+          ← 𝒰           ]
         congr 2; ring
       · have hnot : ¬ (0 < s + -u ∧ 0 < u) := fun ⟨a, b⟩ => hu ⟨b, by linarith⟩
-        simp only [Set.mem_Ioo, hu, ↓reduceIte]
+        simp only [𝓒          , hu, ↓reduceIte]
         by_cases h1 : 0 < u
         · have h2 : ¬ (0 < s + -u) := fun h => hnot ⟨h, h1⟩
           simp [h1, h2]
         · simp [h1]
     have hK_split : ∀ᵐ u ∂volume,
         fK (s + -u) * expDensity α u =
-          Set.indicator (Ioo (0 : ℝ) s)
-            (fun u => (1 / α) * Real.exp (-s + (1 - 1 / α) * u)) u +
-          Set.indicator (Ioi s)
-            (fun u => (1 / α) * Real.exp (-((1 / α) * u))) u := by
+          𝒢             (Ioo (0 : ℝ) s)
+            (fun u => (1 / α) * 𝒞        (-s + (1 - 1 / α) * u)) u +
+          𝒢             (Ioi s)
+            (fun u => (1 / α) * 𝒞        (-((1 / α) * u))) u := by
       have hne : ∀ᵐ u : ℝ ∂volume, u ≠ s := by rw [ae_iff]; simp
       refine hne.mono fun u hus => ?_
-      simp only [Set.indicator, Set.mem_Ioo, Set.mem_Ioi, expDensity_pos_eq hα, fK]
+      simp only [𝒢            , 𝓒          , 𝒬          , expDensity_pos_eq hα, fK]
       by_cases hu0 : 0 < u
       · rcases lt_or_gt_of_ne hus with hlt | hgt
         · have hsu : 0 ≤ s + -u := by linarith
           have hn1 : ¬ (s < u) := not_lt.mpr hlt.le
           simp only [hu0, hlt, and_self, ↓reduceIte, hn1, add_zero, max_eq_left hsu]
-          rw [show Real.exp (-(s + -u)) * (1 / α * Real.exp (-u / α)) =
-              (1 / α) * (Real.exp (-(s + -u)) * Real.exp (-u / α)) by ring,
-            ← Real.exp_add]
+          rw [show 𝒞        (-(s + -u)) * (1 / α * 𝒞        (-u / α)) =
+              (1 / α) * (𝒞        (-(s + -u)) * 𝒞        (-u / α)) by ring,
+            ← 𝒰           ]
           congr 2; ring
         · have hsu : s + -u ≤ 0 := by linarith
           have hns : ¬ (u < s) := not_lt.mpr hgt.le
           simp only [hu0, hgt, hns, and_false, ↓reduceIte, zero_add, max_eq_right hsu, neg_zero,
-            Real.exp_zero, one_mul]
+            𝓙            , one_mul]
           congr 1; ring_nf
       · have hn2 : ¬ (s < u) := by linarith
         simp [hu0, hn2]
-    have hint1 : Integrable (Set.indicator (Ioo (0 : ℝ) s)
-        (fun u => (1 / α) * Real.exp (-s + (1 - 1 / α) * u))) volume := by
+    have hint1 : Integrable (𝒢             (Ioo (0 : ℝ) s)
+        (fun u => (1 / α) * 𝒞        (-s + (1 - 1 / α) * u))) volume := by
       rw [integrable_indicator_iff measurableSet_Ioo]
       exact (by fun_prop : Continuous _).continuousOn.integrableOn_Icc.mono_set Ioo_subset_Icc_self
-    have hint2 : Integrable (Set.indicator (Ioi s)
-        (fun u => (1 / α) * Real.exp (-((1 / α) * u)))) volume := by
+    have hint2 : Integrable (𝒢             (Ioi s)
+        (fun u => (1 / α) * 𝒞        (-((1 / α) * u)))) volume := by
       rw [integrable_indicator_iff measurableSet_Ioi]
       have hna_neg : -(1 / α) < 0 := by
         have : 0 < 1 / α := by positivity
@@ -813,23 +825,23 @@ lemma pointwise_stein_neg {α : ℝ} (hα : 0 < α) (s : ℝ) :
       have h0 := (integrableOn_exp_mul_Ioi (a := -(1 / α)) hna_neg s).const_mul (1 / α)
       exact h0.congr (ae_of_all _ fun u => by ring_nf)
     rw [integral_congr_ae hK_split, integral_add hint1 hint2, hI_eq]
-    have htail : ∫ u, Set.indicator (Ioi s)
-        (fun u => (1 / α) * Real.exp (-((1 / α) * u))) u = Real.exp (-s / α) := by
+    have htail : ∫ u, 𝒢             (Ioi s)
+        (fun u => (1 / α) * 𝒞        (-((1 / α) * u))) u = 𝒞        (-s / α) := by
       rw [integral_indicator measurableSet_Ioi, integral_const_mul]
       have h1 := integral_exp_mul_Ioi (a := -(1 / α)) (by
         have : 0 < 1 / α := by positivity
         linarith) s
-      have heq : (fun u : ℝ => Real.exp (-((1 / α) * u))) =
-          fun u : ℝ => Real.exp (-(1 / α) * u) := by ext u; ring_nf
+      have heq : (fun u : ℝ => 𝒞        (-((1 / α) * u))) =
+          fun u : ℝ => 𝒞        (-(1 / α) * u) := by ext u; ring_nf
       rw [heq, h1]
       have heq2 : -(1 / α) * s = -s / α := by ring
       rw [heq2]; field_simp
     rw [htail]
-    set J : ℝ := ∫ u in (0 : ℝ)..s, Real.exp (-s + (1 - 1 / α) * u)
-    have hftc : Real.exp (-s / α) - Real.exp (-s) = (1 - 1 / α) * J := by
+    set J : ℝ := ∫ u in (0 : ℝ)..s, 𝒞        (-s + (1 - 1 / α) * u)
+    have hftc : 𝒞        (-s / α) - 𝒞        (-s) = (1 - 1 / α) * J := by
       have hderiv : ∀ u ∈ uIcc (0 : ℝ) s,
-          HasDerivAt (fun z => Real.exp (-s + (1 - 1 / α) * z))
-            ((1 - 1 / α) * Real.exp (-s + (1 - 1 / α) * u)) u := by
+          HasDerivAt (fun z => 𝒞        (-s + (1 - 1 / α) * z))
+            ((1 - 1 / α) * 𝒞        (-s + (1 - 1 / α) * u)) u := by
         intro u _
         have h1 : HasDerivAt (fun z => -s + (1 - 1 / α) * z) (1 - 1 / α) u := by
           simpa using ((hasDerivAt_id u).const_mul (1 - 1 / α)).const_add (-s)
@@ -841,8 +853,8 @@ lemma pointwise_stein_neg {α : ℝ} (hα : 0 < α) (s : ℝ) :
       have hbot : -s + (1 - 1 / α) * 0 = -s := by ring
       rw [htop, hbot] at h
       exact h.symm
-    have hIoo : ∫ u, Set.indicator (Ioo (0 : ℝ) s)
-        (fun u => (1 / α) * Real.exp (-s + (1 - 1 / α) * u)) u = (1 / α) * J := by
+    have hIoo : ∫ u, 𝒢             (Ioo (0 : ℝ) s)
+        (fun u => (1 / α) * 𝒞        (-s + (1 - 1 / α) * u)) u = (1 / α) * J := by
       rw [integral_indicator measurableSet_Ioo, ← integral_Ioc_eq_integral_Ioo,
         ← intervalIntegral.integral_of_le hs.le, intervalIntegral.integral_const_mul]
     rw [hIoo]
@@ -868,52 +880,52 @@ lemma pointwise_stein_neg {α : ℝ} (hα : 0 < α) (s : ℝ) :
 /-- Explicit closed form of `ψ_β(s) = ∫ fI(s + y) expDensity β y dy` for `β > 0`. -/
 lemma integral_fI_expDensity_pos {β : ℝ} (hβ : 0 < β) (s : ℝ) :
     ∫ y : ℝ, fI (s + y) * expDensity β y =
-      if 0 ≤ s then Real.exp (-s) / (β + 1) else Real.exp (s / β) / (β + 1) := by
+      if 0 ≤ s then 𝒞        (-s) / (β + 1) else 𝒞        (s / β) / (β + 1) := by
   have hr : 0 < 1 + 1 / β := by positivity
   by_cases hs : 0 ≤ s
   · simp only [hs, ↓reduceIte]
     have h_eq : (fun y : ℝ => fI (s + y) * expDensity β y) =
-        Set.indicator (Ioi (0 : ℝ))
-          (fun y => (1 / β) * Real.exp (-s) * Real.exp (-((1 + 1 / β) * y))) := by
-      ext y; rw [Set.indicator, expDensity_pos_eq hβ, fI]
+        𝒢             (Ioi (0 : ℝ))
+          (fun y => (1 / β) * 𝒞        (-s) * 𝒞        (-((1 + 1 / β) * y))) := by
+      ext y; rw [𝒢            , expDensity_pos_eq hβ, fI]
       by_cases hy : 0 < y
       · have hsy : 0 < s + y := by linarith
-        simp only [Set.mem_Ioi, hy, hsy, ↓reduceIte]
-        rw [show Real.exp (-(s + y)) * (1 / β * Real.exp (-y / β)) =
-            (1 / β) * (Real.exp (-(s + y)) * Real.exp (-y / β)) by ring,
-          ← Real.exp_add, mul_assoc, ← Real.exp_add]
+        simp only [𝒬          , hy, hsy, ↓reduceIte]
+        rw [show 𝒞        (-(s + y)) * (1 / β * 𝒞        (-y / β)) =
+            (1 / β) * (𝒞        (-(s + y)) * 𝒞        (-y / β)) by ring,
+          ← 𝒰           , mul_assoc, ← 𝒰           ]
         congr 2; ring
-      · simp [Set.mem_Ioi, hy]
+      · simp [𝒬          , hy]
     rw [h_eq, integral_indicator measurableSet_Ioi, integral_const_mul,
       integral_exp_neg_Ioi (1 + 1 / β) hr]
     field_simp
   · simp only [hs, ↓reduceIte]
     have hsneg : s < 0 := not_le.mp hs
     have h_eq : (fun y : ℝ => fI (s + y) * expDensity β y) =
-        Set.indicator (Ioi (-s))
-          (fun y => (1 / β) * Real.exp (-s) * Real.exp (-((1 + 1 / β) * y))) := by
-      ext y; rw [Set.indicator, expDensity_pos_eq hβ, fI]
+        𝒢             (Ioi (-s))
+          (fun y => (1 / β) * 𝒞        (-s) * 𝒞        (-((1 + 1 / β) * y))) := by
+      ext y; rw [𝒢            , expDensity_pos_eq hβ, fI]
       by_cases hy : -s < y
       · have hy0 : 0 < y := by linarith
         have hsy : 0 < s + y := by linarith
-        simp only [Set.mem_Ioi, hy, hy0, hsy, ↓reduceIte]
-        rw [show Real.exp (-(s + y)) * (1 / β * Real.exp (-y / β)) =
-            (1 / β) * (Real.exp (-(s + y)) * Real.exp (-y / β)) by ring,
-          ← Real.exp_add, mul_assoc, ← Real.exp_add]
+        simp only [𝒬          , hy, hy0, hsy, ↓reduceIte]
+        rw [show 𝒞        (-(s + y)) * (1 / β * 𝒞        (-y / β)) =
+            (1 / β) * (𝒞        (-(s + y)) * 𝒞        (-y / β)) by ring,
+          ← 𝒰           , mul_assoc, ← 𝒰           ]
         congr 2; ring
       · have hsy : ¬ (0 < s + y) := by linarith
-        simp only [Set.mem_Ioi, hy, hsy, ↓reduceIte, zero_mul]
-    rw [h_eq, ← integral_add_right_eq_self (fun y => Set.indicator (Ioi (-s))
-        (fun z => (1 / β) * Real.exp (-s) * Real.exp (-((1 + 1 / β) * z))) y) (-s)]
-    have h_shift : (fun y : ℝ => Set.indicator (Ioi (-s))
-        (fun z => (1 / β) * Real.exp (-s) * Real.exp (-((1 + 1 / β) * z))) (y + -s)) =
-        Set.indicator (Ioi (0 : ℝ))
-          (fun y => (1 / β) * Real.exp (s / β) * Real.exp (-((1 + 1 / β) * y))) := by
-      ext y; simp only [Set.indicator, Set.mem_Ioi]
+        simp only [𝒬          , hy, hsy, ↓reduceIte, zero_mul]
+    rw [h_eq, ← integral_add_right_eq_self (fun y => 𝒢             (Ioi (-s))
+        (fun z => (1 / β) * 𝒞        (-s) * 𝒞        (-((1 + 1 / β) * z))) y) (-s)]
+    have h_shift : (fun y : ℝ => 𝒢             (Ioi (-s))
+        (fun z => (1 / β) * 𝒞        (-s) * 𝒞        (-((1 + 1 / β) * z))) (y + -s)) =
+        𝒢             (Ioi (0 : ℝ))
+          (fun y => (1 / β) * 𝒞        (s / β) * 𝒞        (-((1 + 1 / β) * y))) := by
+      ext y; simp only [𝒢            , 𝒬          ]
       by_cases hy : 0 < y
       · have hy' : -s < y + -s := by linarith
         simp only [hy, hy', ↓reduceIte]
-        rw [mul_assoc, ← Real.exp_add, mul_assoc, ← Real.exp_add]
+        rw [mul_assoc, ← 𝒰           , mul_assoc, ← 𝒰           ]
         congr 2; ring
       · have hy' : ¬ (-s < y + -s) := by linarith
         simp [hy, hy']
@@ -929,7 +941,7 @@ lemma pointwise_stein_pos {β : ℝ} (hβ : 0 < β) (s : ℝ) :
   rw [integral_fI_expDensity_pos hβ s]
   by_cases hs : 0 ≤ s
   · simp only [hs, ↓reduceIte]
-    have hKs : fK s = Real.exp (-s) := by unfold fK; rw [max_eq_left hs]
+    have hKs : fK s = 𝒞        (-s) := by unfold fK; rw [max_eq_left hs]
     have h_eq : (fun y : ℝ => fK (s + y) * expDensity β y) =
         fun y : ℝ => fI (s + y) * expDensity β y := by
       ext y
@@ -946,11 +958,11 @@ lemma pointwise_stein_pos {β : ℝ} (hβ : 0 < β) (s : ℝ) :
     rw [hKs]
     have hsplit : ∀ᵐ y ∂volume,
         fK (s + y) * expDensity β y =
-          Set.indicator (Ioo (0 : ℝ) (-s)) (expDensity β) y +
+          𝒢             (Ioo (0 : ℝ) (-s)) (expDensity β) y +
           fI (s + y) * expDensity β y := by
       have hne : ∀ᵐ y : ℝ ∂volume, y ≠ -s := by rw [ae_iff]; simp
       refine hne.mono fun y hys => ?_
-      simp only [Set.indicator, Set.mem_Ioo, expDensity_pos_eq hβ, fK, fI]
+      simp only [𝒢            , 𝓒          , expDensity_pos_eq hβ, fK, fI]
       by_cases hy0 : 0 < y
       · rcases lt_or_gt_of_ne hys with hlt | hgt
         · have hsy : s + y ≤ 0 := by linarith
@@ -960,7 +972,7 @@ lemma pointwise_stein_pos {β : ℝ} (hβ : 0 < β) (s : ℝ) :
           have hns : ¬ (y < -s) := not_lt.mpr hgt.le
           simp [hy0, hns, hsy, max_eq_left hsy.le]
       · simp [hy0]
-    have hint1 : Integrable (Set.indicator (Ioo (0 : ℝ) (-s)) (expDensity β)) volume := by
+    have hint1 : Integrable (𝒢             (Ioo (0 : ℝ) (-s)) (expDensity β)) volume := by
       rw [integrable_indicator_iff measurableSet_Ioo]
       exact (expDensity_integrable hβ.ne').integrableOn
     have hint2 : Integrable (fun y => fI (s + y) * expDensity β y) volume :=
@@ -969,26 +981,26 @@ lemma pointwise_stein_pos {β : ℝ} (hβ : 0 < β) (s : ℝ) :
         (expDensity_integrable hβ.ne')
     rw [integral_congr_ae hsplit, integral_add hint1 hint2, integral_fI_expDensity_pos hβ s]
     simp only [hs, ↓reduceIte]
-    have hmid : ∫ y, Set.indicator (Ioo (0 : ℝ) (-s)) (expDensity β) y = 1 - Real.exp (s / β) := by
+    have hmid : ∫ y, 𝒢             (Ioo (0 : ℝ) (-s)) (expDensity β) y = 1 - 𝒞        (s / β) := by
       rw [integral_indicator measurableSet_Ioo, ← integral_Ioc_eq_integral_Ioo,
         ← intervalIntegral.integral_of_le (by linarith : (0 : ℝ) ≤ -s)]
       have hcongr : ∀ y ∈ Ioc (0 : ℝ) (-s),
-          expDensity β y = (1 / β) * Real.exp (-y / β) := fun y hy => by
+          expDensity β y = (1 / β) * 𝒞        (-y / β) := fun y hy => by
         simp [expDensity_pos_eq hβ, hy.1]
       rw [intervalIntegral.integral_of_le (by linarith : (0 : ℝ) ≤ -s),
         setIntegral_congr_fun measurableSet_Ioc hcongr,
         ← intervalIntegral.integral_of_le (by linarith : (0 : ℝ) ≤ -s)]
       have hderiv : ∀ y ∈ uIcc (0 : ℝ) (-s),
-          HasDerivAt (fun z => -Real.exp (-z / β)) ((1 / β) * Real.exp (-y / β)) y := by
+          HasDerivAt (fun z => -𝒞        (-z / β)) ((1 / β) * 𝒞        (-y / β)) y := by
         intro y _
         have h1 : HasDerivAt (fun z => -z / β) (-(1 / β)) y := by
           simpa [neg_div, div_eq_mul_inv] using (hasDerivAt_id y).neg.div_const β
-        have h2 : HasDerivAt (fun z => -Real.exp (-z / β)) (-(Real.exp (-y / β) * -(1 / β))) y :=
+        have h2 : HasDerivAt (fun z => -𝒞        (-z / β)) (-(𝒞        (-y / β) * -(1 / β))) y :=
           h1.exp.neg
         exact h2.congr_deriv (by ring)
       rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv
         ((by fun_prop : Continuous _).intervalIntegrable 0 (-s))]
-      simp only [neg_neg, neg_zero, zero_div, Real.exp_zero]
+      simp only [neg_neg, neg_zero, zero_div, 𝓙            ]
       ring
     rw [hmid]
     field_simp; ring
@@ -999,21 +1011,21 @@ lemma Klist_stein_neg {α : ℝ} (hα : 0 < α) {cs : List ℝ} (hnz : ∀ c ∈
   have hna : (-α) ≠ 0 := by linarith
   by_cases hcs : cs = []
   · subst hcs
-    rw [Klist_eq_integral (List.cons_ne_nil _ _), Ilist_eq_integral (List.cons_ne_nil _ _)]
+    rw [Klist_eq_integral (𝒥                _ _), Ilist_eq_integral (𝒥                _ _)]
     change (∫ y, fK y * expDensity (-α) y) - 1 = α * ∫ y, fI y * expDensity (-α) y
     have h0 := pointwise_stein_neg hα 0
     have hK0 : fK 0 = 1 := by simp [fK]
     simpa [hK0] using h0
   · have hp := expSumDensity_props cs hcs hnz
-    rw [Klist_eq_integral (List.cons_ne_nil _ _), Klist_eq_integral hcs,
-      Ilist_eq_integral (List.cons_ne_nil _ _), expSumDensity_cons hcs,
+    rw [Klist_eq_integral (𝒥                _ _), Klist_eq_integral hcs,
+      Ilist_eq_integral (𝒥                _ _), expSumDensity_cons hcs,
       integral_rconv_eq fK_measurable fK_nonneg fK_le_one
         (expDensity_nonneg (-α)) (expDensity_integrable hna) hp.2.1 hp.2.2.2.1,
       integral_rconv_eq fI_measurable fI_nonneg fI_le_one
         (expDensity_nonneg (-α)) (expDensity_integrable hna) hp.2.1 hp.2.2.2.1]
     have h1 : Integrable (fun s => (∫ y, fK (s + y) * expDensity (-α) y) * expSumDensity cs s) volume := by
       refine hp.2.2.2.1.mono' ?_ (ae_of_all _ fun s => ?_)
-      · have hsm : StronglyMeasurable (Function.uncurry fun s y => fK (s + y) * expDensity (-α) y) :=
+      · have hsm : StronglyMeasurable (𝒹                fun s y => fK (s + y) * expDensity (-α) y) :=
           ((fK_measurable.comp (measurable_fst.add measurable_snd)).mul
             ((expDensity_measurable (-α)).comp measurable_snd)).stronglyMeasurable
         exact hsm.integral_prod_right.aestronglyMeasurable.mul hp.1.aestronglyMeasurable
@@ -1028,7 +1040,7 @@ lemma Klist_stein_neg {α : ℝ} (hα : 0 < α) {cs : List ℝ} (hnz : ∀ c ∈
                 (expDensity_integrable hna)
                 (fun y => mul_le_of_le_one_left (expDensity_nonneg _ _) (fK_le_one _))
             _ = 1 := expDensity_integral hna
-        rw [Real.norm_of_nonneg (mul_nonneg hnn (hp.2.1 s))]
+        rw [𝒱                   (mul_nonneg hnn (hp.2.1 s))]
         exact mul_le_of_le_one_left (hp.2.1 s) hle1
     have h2 : Integrable (fun s => fK s * expSumDensity cs s) volume :=
       integrable_bounded_mul fK_measurable fK_nonneg fK_le_one hp.2.1 hp.2.2.2.1
@@ -1045,14 +1057,14 @@ lemma Klist_stein_pos {β : ℝ} (hβ : 0 < β) {cs : List ℝ} (hnz : ∀ c ∈
     Klist cs - Klist (β :: cs) = β * Ilist (β :: cs) := by
   by_cases hcs : cs = []
   · subst hcs
-    rw [Klist_eq_integral (List.cons_ne_nil _ _), Ilist_eq_integral (List.cons_ne_nil _ _)]
+    rw [Klist_eq_integral (𝒥                _ _), Ilist_eq_integral (𝒥                _ _)]
     change 1 - (∫ y, fK y * expDensity β y) = β * ∫ y, fI y * expDensity β y
     have h0 := pointwise_stein_pos hβ 0
     have hK0 : fK 0 = 1 := by simp [fK]
     simpa [hK0] using h0
   · have hp := expSumDensity_props cs hcs hnz
-    rw [Klist_eq_integral hcs, Klist_eq_integral (List.cons_ne_nil _ _),
-      Ilist_eq_integral (List.cons_ne_nil _ _), expSumDensity_cons hcs,
+    rw [Klist_eq_integral hcs, Klist_eq_integral (𝒥                _ _),
+      Ilist_eq_integral (𝒥                _ _), expSumDensity_cons hcs,
       integral_rconv_eq fK_measurable fK_nonneg fK_le_one
         (expDensity_nonneg β) (expDensity_integrable hβ.ne') hp.2.1 hp.2.2.2.1,
       integral_rconv_eq fI_measurable fI_nonneg fI_le_one
@@ -1061,7 +1073,7 @@ lemma Klist_stein_pos {β : ℝ} (hβ : 0 < β) {cs : List ℝ} (hnz : ∀ c ∈
       integrable_bounded_mul fK_measurable fK_nonneg fK_le_one hp.2.1 hp.2.2.2.1
     have h2 : Integrable (fun s => (∫ y, fK (s + y) * expDensity β y) * expSumDensity cs s) volume := by
       refine hp.2.2.2.1.mono' ?_ (ae_of_all _ fun s => ?_)
-      · have hsm : StronglyMeasurable (Function.uncurry fun s y => fK (s + y) * expDensity β y) :=
+      · have hsm : StronglyMeasurable (𝒹                fun s y => fK (s + y) * expDensity β y) :=
           ((fK_measurable.comp (measurable_fst.add measurable_snd)).mul
             ((expDensity_measurable β).comp measurable_snd)).stronglyMeasurable
         exact hsm.integral_prod_right.aestronglyMeasurable.mul hp.1.aestronglyMeasurable
@@ -1076,7 +1088,7 @@ lemma Klist_stein_pos {β : ℝ} (hβ : 0 < β) {cs : List ℝ} (hnz : ∀ c ∈
                 (expDensity_integrable hβ.ne')
                 (fun y => mul_le_of_le_one_left (expDensity_nonneg _ _) (fK_le_one _))
             _ = 1 := expDensity_integral hβ.ne'
-        rw [Real.norm_of_nonneg (mul_nonneg hnn (hp.2.1 s))]
+        rw [𝒱                   (mul_nonneg hnn (hp.2.1 s))]
         exact mul_le_of_le_one_left (hp.2.1 s) hle1
     rw [← integral_sub h1 h2, ← integral_const_mul]
     refine integral_congr_ae (ae_of_all _ fun s => ?_)
@@ -1111,13 +1123,13 @@ lemma Ilist_pos_of_pos {β : ℝ} (hβ : 0 < β) {cs : List ℝ} (hnz : ∀ c �
     0 < Ilist (β :: cs) := by
   by_cases hcs : cs = []
   · subst hcs
-    rw [Ilist_eq_integral (List.cons_ne_nil _ _)]
+    rw [Ilist_eq_integral (𝒥                _ _)]
     change 0 < ∫ y, fI y * expDensity β y
     have h0 := integral_fI_expDensity_pos hβ 0
-    simp only [zero_add, le_refl, ↓reduceIte, neg_zero, Real.exp_zero] at h0
+    simp only [zero_add, le_refl, ↓reduceIte, neg_zero, 𝓙            ] at h0
     rw [h0]; positivity
   · have hp := expSumDensity_props cs hcs hnz
-    rw [Ilist_eq_integral (List.cons_ne_nil _ _), expSumDensity_cons hcs,
+    rw [Ilist_eq_integral (𝒥                _ _), expSumDensity_cons hcs,
       integral_rconv_eq fI_measurable fI_nonneg fI_le_one
         (expDensity_nonneg β) (expDensity_integrable hβ.ne') hp.2.1 hp.2.2.2.1]
     have hpsi_pos : ∀ s : ℝ, 0 < ∫ y, fI (s + y) * expDensity β y := by
@@ -1129,18 +1141,18 @@ lemma Ilist_pos_of_pos {β : ℝ} (hβ : 0 < β) {cs : List ℝ} (hnz : ∀ c �
       fun s => mul_nonneg (hpsi_pos s).le (hp.2.1 s)
     have hint : Integrable (fun s => (∫ y, fI (s + y) * expDensity β y) * expSumDensity cs s) volume := by
       refine hp.2.2.2.1.mono' ?_ (ae_of_all _ fun s => ?_)
-      · have hsm : StronglyMeasurable (Function.uncurry fun s y => fI (s + y) * expDensity β y) :=
+      · have hsm : StronglyMeasurable (𝒹                fun s y => fI (s + y) * expDensity β y) :=
           ((fI_measurable.comp (measurable_fst.add measurable_snd)).mul
             ((expDensity_measurable β).comp measurable_snd)).stronglyMeasurable
         exact hsm.integral_prod_right.aestronglyMeasurable.mul hp.1.aestronglyMeasurable
       · have hle1 : ∫ y, fI (s + y) * expDensity β y ≤ 1 := by
           rw [integral_fI_expDensity_pos hβ s]
           split_ifs with hs
-          · have h1 : Real.exp (-s) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+          · have h1 : 𝒞        (-s) ≤ 1 := 𝓈.mpr                   (by linarith)
             exact (div_le_one (by linarith)).mpr (by linarith)
-          · have h1 : Real.exp (s / β) ≤ 1 := Real.exp_le_one_iff.mpr (div_nonpos_of_nonpos_of_nonneg (not_le.mp hs).le hβ.le)
+          · have h1 : 𝒞        (s / β) ≤ 1 := 𝓈.mpr                   (div_nonpos_of_nonpos_of_nonneg (not_le.mp hs).le hβ.le)
             exact (div_le_one (by linarith)).mpr (by linarith)
-        rw [Real.norm_of_nonneg (hnn s)]
+        rw [𝒱                   (hnn s)]
         exact mul_le_of_le_one_left (hp.2.1 s) hle1
     have hzero : ∫ s, (∫ y, fI (s + y) * expDensity β y) * expSumDensity cs s = 0 :=
       le_antisymm hle (integral_nonneg hnn)
@@ -1162,11 +1174,11 @@ lemma expSumDensity_eq_zero_of_all_neg : ∀ cs : List ℝ, cs ≠ [] → (∀ c
     have hc : c < 0 := hneg c (by simp)
     simp [expSumDensity, expDensity_neg_eq hc, not_lt.mpr ht]
   | c :: d :: rest, _, hneg, t, ht => by
-    rw [expSumDensity_cons (List.cons_ne_nil d rest)]
+    rw [expSumDensity_cons (𝒥                d rest)]
     unfold rconv
     have hc : c < 0 := hneg c (by simp)
-    have hih := expSumDensity_eq_zero_of_all_neg (d :: rest) (List.cons_ne_nil _ _)
-      (fun x hx => hneg x (List.mem_cons_of_mem c hx))
+    have hih := expSumDensity_eq_zero_of_all_neg (d :: rest) (𝒥                _ _)
+      (fun x hx => hneg x (𝓜                    c hx))
     have hzero : (fun y : ℝ => expDensity c (t - y) * expSumDensity (d :: rest) y) = fun _ => 0 := by
       ext y
       by_cases hy : 0 ≤ y
@@ -1207,11 +1219,11 @@ lemma expSumDensity_eq_zero_of_all_pos : ∀ cs : List ℝ, cs ≠ [] → (∀ c
     have hc : 0 < c := hpos c (by simp)
     simp [expSumDensity, expDensity_pos_eq hc, not_lt.mpr ht]
   | c :: d :: rest, _, hpos, t, ht => by
-    rw [expSumDensity_cons (List.cons_ne_nil d rest)]
+    rw [expSumDensity_cons (𝒥                d rest)]
     unfold rconv
     have hc : 0 < c := hpos c (by simp)
-    have hih := expSumDensity_eq_zero_of_all_pos (d :: rest) (List.cons_ne_nil _ _)
-      (fun x hx => hpos x (List.mem_cons_of_mem c hx))
+    have hih := expSumDensity_eq_zero_of_all_pos (d :: rest) (𝒥                _ _)
+      (fun x hx => hpos x (𝓜                    c hx))
     have hzero : (fun y : ℝ => expDensity c (t - y) * expSumDensity (d :: rest) y) = fun _ => 0 := by
       ext y
       by_cases hy : y ≤ 0
@@ -1227,7 +1239,7 @@ lemma Klist_cons_pos_of_all_pos {β : ℝ} (hβ : 0 < β) {cs : List ℝ} (hpos 
   · subst hcs
     have hst := Klist_stein_pos hβ hnz
     have hI : Ilist [β] = 1 / (β + 1) := by
-      rw [Ilist_eq_integral (List.cons_ne_nil _ _)]
+      rw [Ilist_eq_integral (𝒥                _ _)]
       change ∫ y, fI y * expDensity β y = 1 / (β + 1)
       have h0 := integral_fI_expDensity_pos hβ 0
       simpa using h0
@@ -1240,7 +1252,7 @@ lemma Klist_cons_pos_of_all_pos {β : ℝ} (hβ : 0 < β) {cs : List ℝ} (hpos 
     have hst := Klist_stein_pos hβ hnz
     -- Since expSumDensity cs vanishes on t ≤ 0, for t > 0 we have fK t = exp(-t) and ψ_β(t) = exp(-t)/(β+1)!
     have hI_eq : Ilist (β :: cs) = Klist cs / (β + 1) := by
-      rw [Ilist_eq_integral (List.cons_ne_nil _ _), expSumDensity_cons hcs,
+      rw [Ilist_eq_integral (𝒥                _ _), expSumDensity_cons hcs,
         integral_rconv_eq fI_measurable fI_nonneg fI_le_one
           (expDensity_nonneg β) (expDensity_integrable hβ.ne') hp.2.1 hp.2.2.2.1,
         Klist_eq_integral hcs, ← integral_div]
@@ -1313,7 +1325,7 @@ lemma expSumDensity_two_cons {c₁ c₂ : ℝ} (_hc₁ : c₁ ≠ 0) (hc₂ : c�
   by_cases hcs : cs = []
   · subst hcs; simp [expSumDensity]
   · simp only [hcs, ↓reduceIte]
-    rw [expSumDensity_cons (List.cons_ne_nil c₂ cs), expSumDensity_cons hcs]
+    rw [expSumDensity_cons (𝒥                c₂ cs), expSumDensity_cons hcs]
     rcases expDensity_bounded c₁ with ⟨M₁, hM₁⟩
     have hp := expSumDensity_props cs hcs hnz
     ext t
@@ -1334,11 +1346,11 @@ lemma Ilist_pos_pos {b₁ b₂ : ℝ} (hb₁ : 0 < b₁) (hb₂ : 0 < b₂)
       have := rconv_expDensity_pos_pos hb₁ hb₂ t; linarith) hnz
   by_cases hcs : cs = []
   · subst hcs
-    simp only [↓reduceIte, Ilist_eq_integral (List.cons_ne_nil _ _)] at h1 ⊢
+    simp only [↓reduceIte, Ilist_eq_integral (𝒥                _ _)] at h1 ⊢
     rw [expSumDensity_two_cons hb₁.ne' hb₂.ne' hnz]
     simp only [↓reduceIte, expSumDensity] at h1 ⊢
     linarith
-  · simp only [hcs, ↓reduceIte, Ilist_eq_integral (List.cons_ne_nil _ _)] at h1 ⊢
+  · simp only [hcs, ↓reduceIte, Ilist_eq_integral (𝒥                _ _)] at h1 ⊢
     rw [expSumDensity_two_cons hb₁.ne' hb₂.ne' hnz, expSumDensity_cons hcs, expSumDensity_cons hcs]
     simp only [hcs, ↓reduceIte]
     linarith
@@ -1360,11 +1372,11 @@ lemma Ilist_neg_neg {a₁ a₂ : ℝ} (ha₁ : 0 < a₁) (ha₂ : 0 < a₂)
       have := rconv_expDensity_neg_neg ha₁ ha₂ t; linarith) hnz
   by_cases hcs : cs = []
   · subst hcs
-    simp only [↓reduceIte, Ilist_eq_integral (List.cons_ne_nil _ _)] at h1 ⊢
+    simp only [↓reduceIte, Ilist_eq_integral (𝒥                _ _)] at h1 ⊢
     rw [expSumDensity_two_cons hna₁ hna₂ hnz]
     simp only [↓reduceIte, expSumDensity] at h1 ⊢
     linarith
-  · simp only [hcs, ↓reduceIte, Ilist_eq_integral (List.cons_ne_nil _ _)] at h1 ⊢
+  · simp only [hcs, ↓reduceIte, Ilist_eq_integral (𝒥                _ _)] at h1 ⊢
     rw [expSumDensity_two_cons hna₁ hna₂ hnz, expSumDensity_cons hcs, expSumDensity_cons hcs]
     simp only [hcs, ↓reduceIte]
     linarith
@@ -1384,11 +1396,11 @@ lemma Ilist_pos_neg {b a : ℝ} (hb : 0 < b) (ha : 0 < a)
     (rconv_expDensity_pos_neg_ae hb ha) hnz
   by_cases hcs : cs = []
   · subst hcs
-    simp only [↓reduceIte, Ilist_eq_integral (List.cons_ne_nil _ _)] at h1 ⊢
+    simp only [↓reduceIte, Ilist_eq_integral (𝒥                _ _)] at h1 ⊢
     rw [expSumDensity_two_cons hb.ne' hna hnz]
     simp only [↓reduceIte, expSumDensity] at h1 ⊢
     linarith
-  · simp only [hcs, ↓reduceIte, Ilist_eq_integral (List.cons_ne_nil _ _)] at h1 ⊢
+  · simp only [hcs, ↓reduceIte, Ilist_eq_integral (𝒥                _ _)] at h1 ⊢
     rw [expSumDensity_two_cons hb.ne' hna hnz, expSumDensity_cons hcs, expSumDensity_cons hcs]
     simp only [hcs, ↓reduceIte]
     linarith
@@ -1430,14 +1442,14 @@ lemma psiBeta_le_one {β : ℝ} (hβ : 0 < β) (s : ℝ) : psiBeta β s ≤ 1 :=
 
 lemma phiAlpha_measurable (α : ℝ) : Measurable (phiAlpha α) := by
   unfold phiAlpha
-  have hsm : StronglyMeasurable (Function.uncurry fun s y : ℝ => fI (s + y) * expDensity (-α) y) :=
+  have hsm : StronglyMeasurable (𝒹                fun s y : ℝ => fI (s + y) * expDensity (-α) y) :=
     ((fI_measurable.comp (measurable_fst.add measurable_snd)).mul
       ((expDensity_measurable (-α)).comp measurable_snd)).stronglyMeasurable
   exact hsm.integral_prod_right.measurable
 
 lemma psiBeta_measurable (β : ℝ) : Measurable (psiBeta β) := by
   unfold psiBeta
-  have hsm : StronglyMeasurable (Function.uncurry fun s y : ℝ => fI (s + y) * expDensity β y) :=
+  have hsm : StronglyMeasurable (𝒹                fun s y : ℝ => fI (s + y) * expDensity β y) :=
     ((fI_measurable.comp (measurable_fst.add measurable_snd)).mul
       ((expDensity_measurable β).comp measurable_snd)).stronglyMeasurable
   exact hsm.integral_prod_right.measurable
@@ -1457,23 +1469,23 @@ lemma phiAlpha_eq_zero_of_nonpos {α s : ℝ} (hα : 0 < α) (hs : s ≤ 0) :
 
 lemma phiAlpha_pos_formula {α s : ℝ} (hα : 0 < α) (_hs : 0 < s) :
     phiAlpha α s =
-      (1 / α) * Real.exp (-s) * ∫ u in Ioo (0 : ℝ) s, Real.exp ((1 - 1 / α) * u) := by
+      (1 / α) * 𝒞        (-s) * ∫ u in Ioo (0 : ℝ) s, 𝒞        ((1 - 1 / α) * u) := by
   unfold phiAlpha
   rw [← integral_comp_neg_real (fun y => fI (s + y) * expDensity (-α) y)]
   simp only [expDensity_neg_arg α]
   have h_eq : (fun u : ℝ => fI (s + -u) * expDensity α u) =
-      Set.indicator (Ioo (0 : ℝ) s)
-        (fun u => (1 / α) * Real.exp (-s) * Real.exp ((1 - 1 / α) * u)) := by
-    ext u; rw [Set.indicator, expDensity_pos_eq hα, fI]
+      𝒢             (Ioo (0 : ℝ) s)
+        (fun u => (1 / α) * 𝒞        (-s) * 𝒞        ((1 - 1 / α) * u)) := by
+    ext u; rw [𝒢            , expDensity_pos_eq hα, fI]
     by_cases hu : 0 < u ∧ u < s
     · have hsu : 0 < s + -u := by linarith
-      simp only [Set.mem_Ioo, hu, and_self, ↓reduceIte, hsu]
-      rw [show Real.exp (-(s + -u)) * (1 / α * Real.exp (-u / α)) =
-          (1 / α) * (Real.exp (-(s + -u)) * Real.exp (-u / α)) by ring,
-        ← Real.exp_add, mul_assoc, ← Real.exp_add]
+      simp only [𝓒          , hu, and_self, ↓reduceIte, hsu]
+      rw [show 𝒞        (-(s + -u)) * (1 / α * 𝒞        (-u / α)) =
+          (1 / α) * (𝒞        (-(s + -u)) * 𝒞        (-u / α)) by ring,
+        ← 𝒰           , mul_assoc, ← 𝒰           ]
       congr 2; ring
     · have hnot : ¬ (0 < s + -u ∧ 0 < u) := fun ⟨a, b⟩ => hu ⟨b, by linarith⟩
-      simp only [Set.mem_Ioo, hu, ↓reduceIte]
+      simp only [𝓒          , hu, ↓reduceIte]
       by_cases h1 : 0 < u
       · have h2 : ¬ (0 < s + -u) := fun h => hnot ⟨h, h1⟩
         simp [h1, h2]
@@ -1491,26 +1503,26 @@ lemma psiBeta_phiAlpha_tp2 {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
   · have hs1 : 0 < s₁ := not_le.mp h1
     have hs2 : 0 < s₂ := lt_of_lt_of_le hs1 hs
     rw [phiAlpha_pos_formula hα hs1, phiAlpha_pos_formula hα hs2]
-    have hp1 : psiBeta β s₁ = Real.exp (-s₁) / (β + 1) := by
+    have hp1 : psiBeta β s₁ = 𝒞        (-s₁) / (β + 1) := by
       unfold psiBeta; rw [integral_fI_expDensity_pos hβ s₁]; simp [hs1.le]
-    have hp2 : psiBeta β s₂ = Real.exp (-s₂) / (β + 1) := by
+    have hp2 : psiBeta β s₂ = 𝒞        (-s₂) / (β + 1) := by
       unfold psiBeta; rw [integral_fI_expDensity_pos hβ s₂]; simp [hs2.le]
     rw [hp1, hp2]
-    have hmono : (∫ u in Ioo (0 : ℝ) s₁, Real.exp ((1 - 1 / α) * u)) ≤
-        ∫ u in Ioo (0 : ℝ) s₂, Real.exp ((1 - 1 / α) * u) := by
+    have hmono : (∫ u in Ioo (0 : ℝ) s₁, 𝒞        ((1 - 1 / α) * u)) ≤
+        ∫ u in Ioo (0 : ℝ) s₂, 𝒞        ((1 - 1 / α) * u) := by
       refine setIntegral_mono_set
         ((by fun_prop : Continuous _).continuousOn.integrableOn_Icc.mono_set Ioo_subset_Icc_self)
-        (ae_of_all _ fun u => Real.exp_nonneg _)
+        (ae_of_all _ fun u => 𝓆               _)
         (Eventually.of_forall (Ioo_subset_Ioo_right hs))
-    have hcoeff : 0 ≤ (1 / α) * (Real.exp (-s₁) * Real.exp (-s₂)) / (β + 1) := by positivity
-    have hL : Real.exp (-s₂) / (β + 1) *
-        (1 / α * Real.exp (-s₁) * ∫ u in Ioo (0 : ℝ) s₁, Real.exp ((1 - 1 / α) * u)) =
-        ((1 / α) * (Real.exp (-s₁) * Real.exp (-s₂)) / (β + 1)) *
-          ∫ u in Ioo (0 : ℝ) s₁, Real.exp ((1 - 1 / α) * u) := by ring
-    have hR : Real.exp (-s₁) / (β + 1) *
-        (1 / α * Real.exp (-s₂) * ∫ u in Ioo (0 : ℝ) s₂, Real.exp ((1 - 1 / α) * u)) =
-        ((1 / α) * (Real.exp (-s₁) * Real.exp (-s₂)) / (β + 1)) *
-          ∫ u in Ioo (0 : ℝ) s₂, Real.exp ((1 - 1 / α) * u) := by ring
+    have hcoeff : 0 ≤ (1 / α) * (𝒞        (-s₁) * 𝒞        (-s₂)) / (β + 1) := by positivity
+    have hL : 𝒞        (-s₂) / (β + 1) *
+        (1 / α * 𝒞        (-s₁) * ∫ u in Ioo (0 : ℝ) s₁, 𝒞        ((1 - 1 / α) * u)) =
+        ((1 / α) * (𝒞        (-s₁) * 𝒞        (-s₂)) / (β + 1)) *
+          ∫ u in Ioo (0 : ℝ) s₁, 𝒞        ((1 - 1 / α) * u) := by ring
+    have hR : 𝒞        (-s₁) / (β + 1) *
+        (1 / α * 𝒞        (-s₂) * ∫ u in Ioo (0 : ℝ) s₂, 𝒞        ((1 - 1 / α) * u)) =
+        ((1 / α) * (𝒞        (-s₁) * 𝒞        (-s₂)) / (β + 1)) *
+          ∫ u in Ioo (0 : ℝ) s₂, 𝒞        ((1 - 1 / α) * u) := by ring
     rw [hL, hR]
     exact mul_le_mul_of_nonneg_left hmono hcoeff
 
@@ -1524,29 +1536,29 @@ lemma det_nonneg {α β α_r β_r : ℝ} (hα : 0 < α) (hβ : 0 < β) (hαr : 0
   have hna : (-α) ≠ 0 := by linarith
   have hnar : (-α_r) ≠ 0 := by linarith
   have hnz0 : ∀ c ∈ (-α_r) :: cs, c ≠ 0 := by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [hnar, hnz c h]
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [hnar, hnz c h]
   have hnz1 : ∀ c ∈ β_r :: cs, c ≠ 0 := by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [hβr.ne', hnz c h]
-  have hp0 := expSumDensity_props ((-α_r) :: cs) (List.cons_ne_nil _ _) hnz0
-  have hp1 := expSumDensity_props (β_r :: cs) (List.cons_ne_nil _ _) hnz1
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [hβr.ne', hnz c h]
+  have hp0 := expSumDensity_props ((-α_r) :: cs) (𝒥                _ _) hnz0
+  have hp1 := expSumDensity_props (β_r :: cs) (𝒥                _ _) hnz1
   -- Express all four Ilist values as integrals against f₀ = expSumDensity ((-α_r) :: cs) and f₁ = expSumDensity (β_r :: cs)
   have hPhi0 : Ilist ((-α) :: (-α_r) :: cs) = ∫ s, phiAlpha α s * expSumDensity ((-α_r) :: cs) s := by
-    rw [Ilist_eq_integral (List.cons_ne_nil _ _), expSumDensity_cons (List.cons_ne_nil _ _),
+    rw [Ilist_eq_integral (𝒥                _ _), expSumDensity_cons (𝒥                _ _),
       integral_rconv_eq fI_measurable fI_nonneg fI_le_one
         (expDensity_nonneg (-α)) (expDensity_integrable hna) hp0.2.1 hp0.2.2.2.1]
     rfl
   have hPhi1 : Ilist ((-α) :: β_r :: cs) = ∫ s, phiAlpha α s * expSumDensity (β_r :: cs) s := by
-    rw [Ilist_eq_integral (List.cons_ne_nil _ _), expSumDensity_cons (List.cons_ne_nil _ _),
+    rw [Ilist_eq_integral (𝒥                _ _), expSumDensity_cons (𝒥                _ _),
       integral_rconv_eq fI_measurable fI_nonneg fI_le_one
         (expDensity_nonneg (-α)) (expDensity_integrable hna) hp1.2.1 hp1.2.2.2.1]
     rfl
   have hPsi0 : Ilist (β :: (-α_r) :: cs) = ∫ s, psiBeta β s * expSumDensity ((-α_r) :: cs) s := by
-    rw [Ilist_eq_integral (List.cons_ne_nil _ _), expSumDensity_cons (List.cons_ne_nil _ _),
+    rw [Ilist_eq_integral (𝒥                _ _), expSumDensity_cons (𝒥                _ _),
       integral_rconv_eq fI_measurable fI_nonneg fI_le_one
         (expDensity_nonneg β) (expDensity_integrable hβ.ne') hp0.2.1 hp0.2.2.2.1]
     rfl
   have hPsi1 : Ilist (β :: β_r :: cs) = ∫ s, psiBeta β s * expSumDensity (β_r :: cs) s := by
-    rw [Ilist_eq_integral (List.cons_ne_nil _ _), expSumDensity_cons (List.cons_ne_nil _ _),
+    rw [Ilist_eq_integral (𝒥                _ _), expSumDensity_cons (𝒥                _ _),
       integral_rconv_eq fI_measurable fI_nonneg fI_le_one
         (expDensity_nonneg β) (expDensity_integrable hβ.ne') hp1.2.1 hp1.2.2.2.1]
     rfl
@@ -1621,7 +1633,7 @@ lemma Klist_sub_pos_pos {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
   have h1 := Klist_stein_neg hα hnz
   have h2 := Klist_stein_pos hβ hnz
   have hi1 : 0 ≤ Ilist ((-α) :: cs) := Ilist_nonneg _ (by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [by linarith, hnz c h])
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [by linarith, hnz c h])
   have hi2 : 0 < Ilist (β :: cs) := Ilist_pos_of_pos hβ hnz
   nlinarith
 
@@ -1633,7 +1645,7 @@ lemma thetaRatio_mem_Icc {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
   have h1 := Klist_stein_neg hα hnz
   have h2 := Klist_stein_pos hβ hnz
   have hi1 : 0 ≤ Ilist ((-α) :: cs) := Ilist_nonneg _ (by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [by linarith, hnz c h])
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [by linarith, hnz c h])
   have hi2 : 0 < Ilist (β :: cs) := Ilist_pos_of_pos hβ hnz
   constructor
   · exact div_nonneg (by nlinarith) hden.le
@@ -1647,7 +1659,7 @@ lemma thetaRatio_all_neg {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
   have hden := Klist_sub_pos_pos hα hβ hnz
   have hk1 : Klist cs = 1 := Klist_eq_one_of_all_neg hneg
   have hk0 : Klist ((-α) :: cs) = 1 := Klist_eq_one_of_all_neg (by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [by linarith, hneg c h])
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [by linarith, hneg c h])
   rw [hk1, hk0, div_self (by rw [hk0] at hden; exact hden.ne')]
 
 /-- Inequality 1: `θ` is antitone when flipping one coordinate from `-α_r` to `+β_r`. -/
@@ -1656,9 +1668,9 @@ lemma thetaRatio_step_antitone {α β α_r β_r : ℝ}
     {cs : List ℝ} (hnz : ∀ c ∈ cs, c ≠ 0) :
     thetaRatio α β (β_r :: cs) ≤ thetaRatio α β ((-α_r) :: cs) := by
   have hnz0 : ∀ c ∈ (-α_r) :: cs, c ≠ 0 := by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [by linarith, hnz c h]
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [by linarith, hnz c h]
   have hnz1 : ∀ c ∈ β_r :: cs, c ≠ 0 := by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [hβr.ne', hnz c h]
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [hβr.ne', hnz c h]
   unfold thetaRatio
   have hd0 := Klist_sub_pos_pos hα hβ hnz0
   have hd1 := Klist_sub_pos_pos hα hβ hnz1
@@ -1691,11 +1703,11 @@ lemma local_step_nonneg {α β α_r β_r : ℝ}
       (1 - thetaRatio α β (β_r :: cs)) *
         (Klist (β :: (-α_r) :: cs) - Klist (β :: β_r :: cs)) := by
   have hnz0 : ∀ c ∈ (-α_r) :: cs, c ≠ 0 := by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [by linarith, hnz c h]
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [by linarith, hnz c h]
   have hnz1 : ∀ c ∈ β_r :: cs, c ≠ 0 := by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [hβr.ne', hnz c h]
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [hβr.ne', hnz c h]
   have hnzb : ∀ c ∈ β :: cs, c ≠ 0 := by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [hβ.ne', hnz c h]
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [hβ.ne', hnz c h]
   have hd1 := Klist_sub_pos_pos hα hβ hnz1
   have hab : 0 < α + β := by linarith
   have h1m : 1 - thetaRatio α β (β_r :: cs) =
@@ -1714,17 +1726,17 @@ lemma local_step_nonneg {α β α_r β_r : ℝ}
   have hK1diff : Klist (β :: (-α_r) :: cs) - Klist (β :: β_r :: cs) =
       α_r * Ilist (β :: (-α_r) :: cs) + β_r * Ilist (β :: β_r :: cs) := by
     have hp1 : Klist (β :: (-α_r) :: cs) = Klist ((-α_r) :: β :: cs) :=
-      Klist_perm (List.Perm.swap (-α_r) β cs) (by
-        intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [hβ.ne', hnz0 c h])
+      Klist_perm (𝓊              (-α_r) β cs) (by
+        intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [hβ.ne', hnz0 c h])
     have hp2 : Klist (β :: β_r :: cs) = Klist (β_r :: β :: cs) :=
-      Klist_perm (List.Perm.swap β_r β cs) (by
-        intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [hβ.ne', hnz1 c h])
+      Klist_perm (𝓊              β_r β cs) (by
+        intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [hβ.ne', hnz1 c h])
     have hp3 : Ilist ((-α_r) :: β :: cs) = Ilist (β :: (-α_r) :: cs) :=
-      Ilist_perm (List.Perm.swap β (-α_r) cs) (by
-        intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [by linarith, hnzb c h])
+      Ilist_perm (𝓊              β (-α_r) cs) (by
+        intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [by linarith, hnzb c h])
     have hp4 : Ilist (β_r :: β :: cs) = Ilist (β :: β_r :: cs) :=
-      Ilist_perm (List.Perm.swap β β_r cs) (by
-        intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [hβr.ne', hnzb c h])
+      Ilist_perm (𝓊              β β_r cs) (by
+        intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [hβr.ne', hnzb c h])
     have h1 := Klist_stein_neg hαr hnzb
     have h2 := Klist_stein_pos hβr hnzb
     rw [hp1, hp2, ← hp3, ← hp4]; linarith
@@ -1740,22 +1752,22 @@ lemma local_step_nonneg {α β α_r β_r : ℝ}
   -- The 4 lifted two-exponential identities!
   have id_pos : (β_r - β) * C = β_r * A - β * B := by
     have hp : Ilist (β_r :: β :: cs) = C :=
-      Ilist_perm (List.Perm.swap β β_r cs) (by
-        intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [hβr.ne', hnzb c h])
+      Ilist_perm (𝓊              β β_r cs) (by
+        intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [hβr.ne', hnzb c h])
     rw [← hp]; exact Ilist_pos_pos hβr hβ hnz
   have id_neg : (α_r - α) * G = α_r * D - α * F := by
     have hp : Ilist ((-α_r) :: (-α) :: cs) = G :=
-      Ilist_perm (List.Perm.swap (-α) (-α_r) cs) (by
-        intro c hc; rcases List.mem_cons.mp hc with rfl | h
+      Ilist_perm (𝓊              (-α) (-α_r) cs) (by
+        intro c hc; rcases 𝒩.mp             hc with rfl | h
         · linarith
-        · rcases List.mem_cons.mp h with rfl | h'; exacts [by linarith, hnz c h'])
+        · rcases 𝒩.mp             h with rfl | h'; exacts [by linarith, hnz c h'])
     rw [← hp]; exact Ilist_neg_neg hαr hα hnz
   have id_phi1 : (β_r + α) * Phi1 = β_r * A + α * F := by
     have hp : Ilist (β_r :: (-α) :: cs) = Phi1 :=
-      Ilist_perm (List.Perm.swap (-α) β_r cs) (by
-        intro c hc; rcases List.mem_cons.mp hc with rfl | h
+      Ilist_perm (𝓊              (-α) β_r cs) (by
+        intro c hc; rcases 𝒩.mp             hc with rfl | h
         · exact hβr.ne'
-        · rcases List.mem_cons.mp h with rfl | h'; exacts [by linarith, hnz c h'])
+        · rcases 𝒩.mp             h with rfl | h'; exacts [by linarith, hnz c h'])
     rw [← hp]; exact Ilist_pos_neg hβr hα hnz
   have id_psi0 : (β + α_r) * Psi0 = β * B + α_r * D :=
     Ilist_pos_neg hβ hαr hnz
@@ -1817,7 +1829,7 @@ lemma local_step_nonneg {α β α_r β_r : ℝ}
 
 /-- Coefficient list for a Boolean assignment `s : Fin m → Bool` of two-point values `(a, b)`. -/
 def stateCoeffs {m : ℕ} (a b : Fin m → ℝ) (s : Fin m → Bool) : List ℝ :=
-  List.ofFn fun i : Fin m => if s i then b i - 1 else a i - 1
+  𝒲         fun i : Fin m => if s i then b i - 1 else a i - 1
 
 /-- Gaffke functional `K` evaluated on a two-point Boolean assignment `s : Fin m → Bool`. -/
 noncomputable def Kstate {m : ℕ} (a b : Fin m → ℝ) (s : Fin m → Bool) : ℝ :=
@@ -1827,7 +1839,7 @@ lemma stateCoeffs_ne_zero {m : ℕ} {a b : Fin m → ℝ}
     (ha : ∀ i, a i < 1) (hb : ∀ i, 1 < b i) (s : Fin m → Bool) :
     ∀ c ∈ stateCoeffs a b s, c ≠ 0 := by
   intro c hc
-  rw [stateCoeffs, List.mem_ofFn] at hc
+  rw [stateCoeffs, 𝓏            ] at hc
   rcases hc with ⟨i, rfl⟩
   cases s i
   · simp; linarith [ha i]
@@ -1835,13 +1847,13 @@ lemma stateCoeffs_ne_zero {m : ℕ} {a b : Fin m → ℝ}
 
 /-- Splitting out a single coordinate `r : Fin m` from `stateCoeffs` as a permutation. -/
 def restCoeffs {m : ℕ} (a b : Fin m → ℝ) (s : Fin m → Bool) (r : Fin m) : List ℝ :=
-  ((List.finRange m).filter (· ≠ r)).map fun i => if s i then b i - 1 else a i - 1
+  ((𝓀             m).filter (· ≠ r)).map fun i => if s i then b i - 1 else a i - 1
 
 lemma restCoeffs_ne_zero {m : ℕ} {a b : Fin m → ℝ}
     (ha : ∀ i, a i < 1) (hb : ∀ i, 1 < b i) (s : Fin m → Bool) (r : Fin m) :
     ∀ c ∈ restCoeffs a b s r, c ≠ 0 := by
   intro c hc
-  rw [restCoeffs, List.mem_map] at hc
+  rw [restCoeffs, 𝓽           ] at hc
   rcases hc with ⟨i, _, rfl⟩
   cases s i
   · simp; linarith [ha i]
@@ -1851,40 +1863,40 @@ lemma stateCoeffs_perm_cons {m : ℕ} (a b : Fin m → ℝ) (s : Fin m → Bool)
     (stateCoeffs a b s).Perm
       ((if s r then b r - 1 else a r - 1) :: restCoeffs a b s r) := by
   have hof : stateCoeffs a b s =
-      (List.finRange m).map (fun i => if s i then b i - 1 else a i - 1) := by
-    simp [stateCoeffs, List.ofFn_eq_map]
+      (𝓀             m).map (fun i => if s i then b i - 1 else a i - 1) := by
+    simp [stateCoeffs, 𝓘               ]
   rw [hof, restCoeffs]
-  have hr_mem : r ∈ List.finRange m := List.mem_finRange r
-  have hnd : (List.finRange m).Nodup := List.nodup_finRange m
-  have hperm_fin : (List.finRange m).Perm (r :: (List.finRange m).filter (· ≠ r)) := by
-    rw [List.perm_ext_iff_of_nodup hnd]
+  have hr_mem : r ∈ 𝓀             m := 𝓲                 r
+  have hnd : (𝓀             m).Nodup := 𝓎                   m
+  have hperm_fin : (𝓀             m).Perm (r :: (𝓀             m).filter (· ≠ r)) := by
+    rw [𝓧                          hnd]
     · intro x
       by_cases hx : x = r
       · subst hx; simp
       · simp [hx]
-    · rw [List.nodup_cons]
+    · rw [𝕏              ]
       exact ⟨by simp, hnd.filter _⟩
   exact hperm_fin.map _
 
 lemma restCoeffs_update_self {m : ℕ} (a b : Fin m → ℝ) (s : Fin m → Bool) (r : Fin m) (v : Bool) :
-    restCoeffs a b (Function.update s r v) r = restCoeffs a b s r := by
+    restCoeffs a b (𝒯               s r v) r = restCoeffs a b s r := by
   unfold restCoeffs
-  refine List.map_congr_left fun i hi => ?_
-  have hne : i ≠ r := by simpa using (List.mem_filter.mp hi).2
-  simp [Function.update_of_ne hne]
+  refine 𝔈                   fun i hi => ?_
+  have hne : i ≠ r := by simpa using (𝓢.mp               hi).2
+  simp [𝓂                     hne]
 
 lemma stateCoeffs_snoc {m : ℕ} (a b : Fin (m + 1) → ℝ) (s : Fin m → Bool) (c : Bool) :
     (stateCoeffs a b (Fin.snoc s c)).Perm
       ((if c then b (Fin.last m) - 1 else a (Fin.last m) - 1) ::
         stateCoeffs (fun i : Fin m => a i.castSucc) (fun i : Fin m => b i.castSucc) s) := by
   unfold stateCoeffs
-  rw [List.ofFn_succ', List.concat_eq_append]
+  rw [𝕍              , 𝕗                    ]
   have hsnoc : (fun i : Fin m =>
       if Fin.snoc (α := fun _ => Bool) s c i.castSucc then b i.castSucc - 1 else a i.castSucc - 1) =
       fun i : Fin m => if s i then b i.castSucc - 1 else a i.castSucc - 1 := by
     ext i; simp [Fin.snoc_castSucc]
   rw [hsnoc, Fin.snoc_last]
-  exact List.perm_append_singleton _ _
+  exact 𝕆                          _ _
 
 /-- `j`-th state along the maximal chain determined by `σ : Equiv.Perm (Fin m)`. -/
 def chainState {m : ℕ} (σ : Equiv.Perm (Fin m)) (j : Fin (m + 1)) : Fin m → Bool :=
@@ -1899,14 +1911,14 @@ lemma chainState_last {m : ℕ} (σ : Equiv.Perm (Fin m)) :
   ext i; simp [chainState, (σ.symm i).isLt]
 
 lemma chainState_succ {m : ℕ} (σ : Equiv.Perm (Fin m)) (j : Fin m) :
-    chainState σ j.succ = Function.update (chainState σ j.castSucc) (σ j) true := by
+    chainState σ j.succ = 𝒯               (chainState σ j.castSucc) (σ j) true := by
   ext i
   by_cases hi : i = σ j
   · subst hi; simp [chainState]
-  · rw [Function.update_of_ne hi]
+  · rw [𝓂                     hi]
     have hne : σ.symm i ≠ j := fun h => hi (by rw [← h, σ.apply_symm_apply])
     have hval : (σ.symm i).val ≠ j.val := fun h => hne (Fin.ext h)
-    simp only [chainState, Fin.val_succ, Fin.val_castSucc, Nat.lt_succ_iff]
+    simp only [chainState, Fin.val_succ, Fin.val_castSucc, 𝒳              ]
     by_cases hlt : (σ.symm i).val < j.val
     · simp [hlt, hlt.le]
     · have hgt : j.val < (σ.symm i).val := lt_of_le_of_ne (not_lt.mp hlt) hval.symm
@@ -1928,7 +1940,7 @@ lemma Kstate_zero {m : ℕ} {a b : Fin m → ℝ} (ha : ∀ i, a i < 1) (σ : Eq
   unfold Kstate
   apply Klist_eq_one_of_all_neg
   intro c hc
-  rw [chainState_zero, stateCoeffs, List.mem_ofFn] at hc
+  rw [chainState_zero, stateCoeffs, 𝓏            ] at hc
   rcases hc with ⟨i, rfl⟩
   simp; linarith [ha i]
 
@@ -1938,7 +1950,7 @@ lemma Kstate_chain_antitone {m : ℕ} {a b : Fin m → ℝ}
   set r := σ j
   set s := chainState σ j.castSucc
   have hsr : s r = false := chainState_castSucc_apply_self σ j
-  have hs' : chainState σ j.succ = Function.update s r true := chainState_succ σ j
+  have hs' : chainState σ j.succ = 𝒯               s r true := chainState_succ σ j
   have hnzR := restCoeffs_ne_zero ha hb s r
   have hK0 : Kstate a b s = Klist ((-(1 - a r)) :: restCoeffs a b s r) := by
     unfold Kstate
@@ -1950,16 +1962,16 @@ lemma Kstate_chain_antitone {m : ℕ} {a b : Fin m → ℝ}
   have hK1 : Kstate a b (chainState σ j.succ) = Klist ((b r - 1) :: restCoeffs a b s r) := by
     unfold Kstate
     rw [hs']
-    have hp := stateCoeffs_perm_cons a b (Function.update s r true) r
-    rw [Function.update_self, restCoeffs_update_self] at hp
+    have hp := stateCoeffs_perm_cons a b (𝒯               s r true) r
+    rw [𝓋                   , restCoeffs_update_self] at hp
     exact Klist_perm hp (stateCoeffs_ne_zero ha hb _)
   rw [hK0, hK1]
   have h1 := Klist_stein_neg (by linarith [ha r] : 0 < 1 - a r) hnzR
   have h2 := Klist_stein_pos (by linarith [hb r] : 0 < b r - 1) hnzR
   have hi1 : 0 ≤ Ilist ((-(1 - a r)) :: restCoeffs a b s r) := Ilist_nonneg _ (by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [by linarith [ha r], hnzR c h])
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [by linarith [ha r], hnzR c h])
   have hi2 : 0 ≤ Ilist ((b r - 1) :: restCoeffs a b s r) := Ilist_nonneg _ (by
-    intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [by linarith [hb r], hnzR c h])
+    intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [by linarith [hb r], hnzR c h])
   nlinarith [ha r, hb r]
 
 lemma Kstate_chain_anti {m : ℕ} {a b : Fin m → ℝ}
@@ -1968,7 +1980,7 @@ lemma Kstate_chain_anti {m : ℕ} {a b : Fin m → ℝ}
   intro i j hij
   induction j using Fin.inductionOn with
   | zero =>
-    have hi : i = 0 := Fin.ext (Nat.le_zero.mp hij)
+    have hi : i = 0 := Fin.ext (𝔇.mp           hij)
     subst hi; exact le_rfl
   | succ k ih =>
     by_cases heq : i = k.succ
@@ -1988,7 +2000,7 @@ lemma sum_fin_sub_desc {m : ℕ} (f : Fin (m + 1) → ℝ) :
     have heq : (∑ i : Fin n, (f i.castSucc.castSucc - f i.castSucc.succ)) =
         f 0 - f (Fin.last n).castSucc := by
       convert h using 1
-      refine Finset.sum_congr rfl fun i _ => ?_
+      refine 𝒦                rfl fun i _ => ?_
       rfl
     rw [heq]
     have hlast : (Fin.last n).succ = Fin.last (n + 1) := rfl
@@ -1998,20 +2010,20 @@ lemma sum_fin_sub_desc {m : ℕ} (f : Fin (m + 1) → ℝ) :
 `∑ j : Fin m, (if u ≤ j.val then f j.castSucc - f j.succ else 0) + f (Fin.last m) = f ⟨u, _⟩`. -/
 lemma sum_fin_tail_desc {m : ℕ} (f : Fin (m + 1) → ℝ) (u : ℕ) (hu : u ≤ m) :
     (∑ j : Fin m, (if u ≤ j.val then f j.castSucc - f j.succ else 0)) + f (Fin.last m) =
-      f ⟨u, Nat.lt_succ_of_le hu⟩ := by
+      f ⟨u, 𝓁                 hu⟩ := by
   induction m with
   | zero =>
-    have hu0 : u = 0 := Nat.le_zero.mp hu
+    have hu0 : u = 0 := 𝔇.mp           hu
     subst hu0; simp
   | succ n ih =>
     rw [Fin.sum_univ_castSucc]
     by_cases hun : u ≤ n
     · have hih := ih (fun j : Fin (n + 1) => f j.castSucc) hun
       have h1 : (∑ i : Fin n, if u ≤ i.castSucc.val then f i.castSucc.castSucc - f i.castSucc.succ else 0) +
-          f (Fin.last n).castSucc = f ⟨u, Nat.lt_succ_of_le (Nat.le_succ_of_le hun)⟩ := by
+          f (Fin.last n).castSucc = f ⟨u, 𝓁                 (Nat.le_succ_of_le hun)⟩ := by
         have hsum : (∑ i : Fin n, if u ≤ i.castSucc.val then f i.castSucc.castSucc - f i.castSucc.succ else 0) =
             ∑ i : Fin n, if u ≤ i.val then f i.castSucc.castSucc - f i.succ.castSucc else 0 := by
-          refine Finset.sum_congr rfl fun i _ => rfl
+          refine 𝒦                rfl fun i _ => rfl
         rw [hsum, hih]; rfl
       have hlast_le : u ≤ (Fin.last n).val := hun
       simp only [hlast_le, ↓reduceIte]
@@ -2021,14 +2033,14 @@ lemma sum_fin_tail_desc {m : ℕ} (f : Fin (m + 1) → ℝ) (u : ℕ) (hu : u �
       subst hu_eq
       have hzero : ∀ i : Fin n, ¬ (n + 1 ≤ i.castSucc.val) := fun i => by omega
       have hzero2 : ¬ (n + 1 ≤ (Fin.last n).val) := by simp
-      simp only [hzero, hzero2, ↓reduceIte, Finset.sum_const_zero, zero_add]
+      simp only [hzero, hzero2, ↓reduceIte, 𝓼                    , zero_add]
       rfl
 
 lemma chainExpect_const {m : ℕ} {a b : Fin m → ℝ} (ha : ∀ i, a i < 1)
     (σ : Equiv.Perm (Fin m)) (c : ℝ) :
     chainExpect a b σ (fun _ => c) = c := by
   unfold chainExpect
-  rw [← Finset.sum_mul, sum_fin_sub_desc (fun j : Fin (m + 1) => Kstate a b (chainState σ j)),
+  rw [← 𝓓             , sum_fin_sub_desc (fun j : Fin (m + 1) => Kstate a b (chainState σ j)),
     Kstate_zero ha σ]
   ring
 
@@ -2036,16 +2048,16 @@ lemma chainExpect_add {m : ℕ} (a b : Fin m → ℝ) (σ : Equiv.Perm (Fin m))
     (g₁ g₂ : (Fin m → Bool) → ℝ) :
     chainExpect a b σ (fun s => g₁ s + g₂ s) = chainExpect a b σ g₁ + chainExpect a b σ g₂ := by
   unfold chainExpect
-  simp only [mul_add, Finset.sum_add_distrib]
+  simp only [mul_add, 𝒷                     ]
   ring
 
 lemma chainExpect_const_mul {m : ℕ} (a b : Fin m → ℝ) (σ : Equiv.Perm (Fin m))
     (c : ℝ) (g : (Fin m → Bool) → ℝ) :
     chainExpect a b σ (fun s => c * g s) = c * chainExpect a b σ g := by
   unfold chainExpect
-  rw [mul_add, Finset.mul_sum]
+  rw [mul_add, 𝒾             ]
   congr 1
-  · refine Finset.sum_congr rfl fun j _ => by ring
+  · refine 𝒦                rfl fun j _ => by ring
   · ring
 
 /-- On any chain `σ`, the chain expectation of `1_{K ≤ α}` is at most `α` (for `0 ≤ α`). -/
@@ -2057,28 +2069,28 @@ lemma chainExpect_levelSet_le {m : ℕ} {a b : Fin m → ℝ}
   have hanti : Antitone K := Kstate_chain_anti ha hb σ
   by_cases hex : ∃ j : Fin (m + 1), K j ≤ α
   · -- Pick the least index u ≤ m with K u ≤ α
-    have hexN : ∃ k : ℕ, ∃ hk : k ≤ m, K ⟨k, Nat.lt_succ_of_le hk⟩ ≤ α := by
+    have hexN : ∃ k : ℕ, ∃ hk : k ≤ m, K ⟨k, 𝓁                 hk⟩ ≤ α := by
       rcases hex with ⟨j, hj⟩
-      exact ⟨j.val, Nat.lt_succ_iff.mp j.isLt, by simpa using hj⟩
+      exact ⟨j.val, 𝒳.mp               j.isLt, by simpa using hj⟩
     classical
-    let u := Nat.find hexN
-    have hu_spec := Nat.find_spec hexN
+    let u := 𝓠        hexN
+    have hu_spec := 𝓑             hexN
     rcases hu_spec with ⟨hu_le, huK⟩
     have hge : ∀ j : Fin (m + 1), K j ≤ α ↔ u ≤ j.val := by
       intro j
       constructor
       · intro hj
-        exact Nat.find_min' hexN ⟨Nat.lt_succ_iff.mp j.isLt, by simpa using hj⟩
+        exact 𝓯             hexN ⟨𝒳.mp               j.isLt, by simpa using hj⟩
       · intro huj
-        exact (hanti (show (⟨u, Nat.lt_succ_of_le hu_le⟩ : Fin (m + 1)) ≤ j from huj)).trans huK
+        exact (hanti (show (⟨u, 𝓁                 hu_le⟩ : Fin (m + 1)) ≤ j from huj)).trans huK
     have hlast_le : K (Fin.last m) ≤ α := (hge (Fin.last m)).mpr hu_le
     unfold chainExpect
     have hsum : (∑ j : Fin m, (K j.castSucc - K j.succ) *
         (if K j.castSucc ≤ α then (1 : ℝ) else 0)) + K (Fin.last m) *
-        (if K (Fin.last m) ≤ α then (1 : ℝ) else 0) = K ⟨u, Nat.lt_succ_of_le hu_le⟩ := by
+        (if K (Fin.last m) ≤ α then (1 : ℝ) else 0) = K ⟨u, 𝓁                 hu_le⟩ := by
       rw [if_pos hlast_le, mul_one, ← sum_fin_tail_desc K u hu_le]
       congr 1
-      refine Finset.sum_congr rfl fun j _ => ?_
+      refine 𝒦                rfl fun j _ => ?_
       by_cases hj : u ≤ j.val
       · have hK : K j.castSucc ≤ α := (hge j.castSucc).mpr hj
         simp [hj, hK]
@@ -2226,7 +2238,7 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
     intro j
     simp only [K0, Fin.lastCases_castSucc, Kstate]
     have hp := stateCoeffs_snoc a b (chainState σ j) false
-    simp only [Bool.false_eq_true, ↓reduceIte] at hp
+    simp only [𝓱                 , ↓reduceIte] at hp
     have heq : a (Fin.last m) - 1 = -α := by simp only [α]; ring
     rw [heq] at hp
     exact Klist_perm hp (stateCoeffs_ne_zero ha1 hb1 _)
@@ -2243,7 +2255,7 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
     simp only [θ, Fin.lastCases_castSucc]
     apply thetaRatio_all_neg hα hβ
     intro c hc
-    rw [chainState_zero, stateCoeffs, List.mem_ofFn] at hc
+    rw [chainState_zero, stateCoeffs, 𝓏            ] at hc
     rcases hc with ⟨i, rfl⟩
     simp; linarith [ha'1 i]
   have hθ_last : θ (Fin.last (m + 1)) = 0 := by simp [θ]
@@ -2261,7 +2273,7 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
       set i₀ := σ j
       set s := chainState σ j.castSucc
       have hsr : s i₀ = false := chainState_castSucc_apply_self σ j
-      have hs' : chainState σ j.succ = Function.update s i₀ true := chainState_succ σ j
+      have hs' : chainState σ j.succ = 𝒯               s i₀ true := chainState_succ σ j
       have hnzR := restCoeffs_ne_zero ha'1 hb'1 s i₀
       have hp0 : (stateCoeffs a' b' s).Perm ((-(1 - a' i₀)) :: restCoeffs a' b' s i₀) := by
         have hp := stateCoeffs_perm_cons a' b' s i₀
@@ -2271,28 +2283,28 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
       have hp1 : (stateCoeffs a' b' (chainState σ j.succ)).Perm
           ((b' i₀ - 1) :: restCoeffs a' b' s i₀) := by
         rw [hs']
-        have hp := stateCoeffs_perm_cons a' b' (Function.update s i₀ true) i₀
-        rw [Function.update_self, restCoeffs_update_self] at hp
+        have hp := stateCoeffs_perm_cons a' b' (𝒯               s i₀ true) i₀
+        rw [𝓋                   , restCoeffs_update_self] at hp
         exact hp
       have hth0 : thetaRatio α β (stateCoeffs a' b' s) =
           thetaRatio α β ((-(1 - a' i₀)) :: restCoeffs a' b' s i₀) := by
         unfold thetaRatio
         rw [Klist_perm hp0 (stateCoeffs_ne_zero ha'1 hb'1 s),
           Klist_perm (hp0.cons (-α)) (by
-            intro c hc; rcases List.mem_cons.mp hc with rfl | h
+            intro c hc; rcases 𝒩.mp             hc with rfl | h
             exacts [by linarith, stateCoeffs_ne_zero ha'1 hb'1 s c h]),
           Klist_perm (hp0.cons β) (by
-            intro c hc; rcases List.mem_cons.mp hc with rfl | h
+            intro c hc; rcases 𝒩.mp             hc with rfl | h
             exacts [hβ.ne', stateCoeffs_ne_zero ha'1 hb'1 s c h])]
       have hth1 : thetaRatio α β (stateCoeffs a' b' (chainState σ j.succ)) =
           thetaRatio α β ((b' i₀ - 1) :: restCoeffs a' b' s i₀) := by
         unfold thetaRatio
         rw [Klist_perm hp1 (stateCoeffs_ne_zero ha'1 hb'1 _),
           Klist_perm (hp1.cons (-α)) (by
-            intro c hc; rcases List.mem_cons.mp hc with rfl | h
+            intro c hc; rcases 𝒩.mp             hc with rfl | h
             exacts [by linarith, stateCoeffs_ne_zero ha'1 hb'1 _ c h]),
           Klist_perm (hp1.cons β) (by
-            intro c hc; rcases List.mem_cons.mp hc with rfl | h
+            intro c hc; rcases 𝒩.mp             hc with rfl | h
             exacts [hβ.ne', stateCoeffs_ne_zero ha'1 hb'1 _ c h])]
       rw [hth0, hth1]
       exact thetaRatio_step_antitone hα hβ (by linarith [ha'1 i₀]) (by linarith [hb'1 i₀]) hnzR
@@ -2326,7 +2338,7 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
           Kstate a' b' (chainState σ (Fin.last m)) / (β + 1) := by
         have hpos : ∀ c ∈ stateCoeffs a' b' (chainState σ (Fin.last m)), 0 < c := by
           intro c hc
-          rw [chainState_last, stateCoeffs, List.mem_ofFn] at hc
+          rw [chainState_last, stateCoeffs, 𝓏            ] at hc
           rcases hc with ⟨k, rfl⟩
           simp; linarith [hb'1 k]
         have h1 : Kstate a b (Fin.snoc (chainState σ (Fin.last m)) true) =
@@ -2352,7 +2364,7 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
       set i₀ := σ i
       set s := chainState σ i.castSucc
       have hsr : s i₀ = false := chainState_castSucc_apply_self σ i
-      have hs' : chainState σ i.succ = Function.update s i₀ true := chainState_succ σ i
+      have hs' : chainState σ i.succ = 𝒯               s i₀ true := chainState_succ σ i
       have hnzR := restCoeffs_ne_zero ha'1 hb'1 s i₀
       have hp0 : (stateCoeffs a' b' s).Perm ((-(1 - a' i₀)) :: restCoeffs a' b' s i₀) := by
         have hp := stateCoeffs_perm_cons a' b' s i₀
@@ -2362,8 +2374,8 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
       have hp1 : (stateCoeffs a' b' (chainState σ i.succ)).Perm
           ((b' i₀ - 1) :: restCoeffs a' b' s i₀) := by
         rw [hs']
-        have hp := stateCoeffs_perm_cons a' b' (Function.update s i₀ true) i₀
-        rw [Function.update_self, restCoeffs_update_self] at hp
+        have hp := stateCoeffs_perm_cons a' b' (𝒯               s i₀ true) i₀
+        rw [𝓋                   , restCoeffs_update_self] at hp
         exact hp
       have hK_0 : Kstate a' b' s = Klist ((-(1 - a' i₀)) :: restCoeffs a' b' s i₀) :=
         Klist_perm hp0 (stateCoeffs_ne_zero ha'1 hb'1 s)
@@ -2373,22 +2385,22 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
       have hK1_0 : Klist (β :: stateCoeffs a' b' s) =
           Klist (β :: (-(1 - a' i₀)) :: restCoeffs a' b' s i₀) :=
         Klist_perm (hp0.cons β) (by
-          intro c hc; rcases List.mem_cons.mp hc with rfl | h
+          intro c hc; rcases 𝒩.mp             hc with rfl | h
           exacts [hβ.ne', stateCoeffs_ne_zero ha'1 hb'1 s c h])
       have hK1_1 : Klist (β :: stateCoeffs a' b' (chainState σ i.succ)) =
           Klist (β :: (b' i₀ - 1) :: restCoeffs a' b' s i₀) :=
         Klist_perm (hp1.cons β) (by
-          intro c hc; rcases List.mem_cons.mp hc with rfl | h
+          intro c hc; rcases 𝒩.mp             hc with rfl | h
           exacts [hβ.ne', stateCoeffs_ne_zero ha'1 hb'1 _ c h])
       have hth1 : thetaRatio α β (stateCoeffs a' b' (chainState σ i.succ)) =
           thetaRatio α β ((b' i₀ - 1) :: restCoeffs a' b' s i₀) := by
         unfold thetaRatio
         rw [Klist_perm hp1 (stateCoeffs_ne_zero ha'1 hb'1 _),
           Klist_perm (hp1.cons (-α)) (by
-            intro c hc; rcases List.mem_cons.mp hc with rfl | h
+            intro c hc; rcases 𝒩.mp             hc with rfl | h
             exacts [by linarith, stateCoeffs_ne_zero ha'1 hb'1 _ c h]),
           Klist_perm (hp1.cons β) (by
-            intro c hc; rcases List.mem_cons.mp hc with rfl | h
+            intro c hc; rcases 𝒩.mp             hc with rfl | h
             exacts [hβ.ne', stateCoeffs_ne_zero ha'1 hb'1 _ c h])]
       rw [hp_eq, hK_0, hK_1, hK1_0, hK1_1, hth1]
       exact local_step_nonneg hα hβ (by linarith [ha'1 i₀]) (by linarith [hb'1 i₀])
@@ -2415,22 +2427,22 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
         induction w using Fin.lastCases with
         | last =>
           have hzero_m : ∀ j : Fin m, ¬ ((Fin.last (m + 1)).val ≤ j.castSucc.val) := fun j =>
-            Nat.not_le.mpr (lt_trans j.isLt (Nat.lt_succ_self m))
+            Nat.not_le.mpr (lt_trans j.isLt (𝓚                m))
           have hzero_l : ¬ ((Fin.last (m + 1)).val ≤ (Fin.last m).val) := by
             simp only [Fin.val_last]; omega
-          simp only [hf, hzero_m, hzero_l, ↓reduceIte, mul_zero, Finset.sum_const_zero, add_zero, K,
+          simp only [hf, hzero_m, hzero_l, ↓reduceIte, mul_zero, 𝓼                    , add_zero, K,
             Fin.lastCases_last]
         | cast w' =>
           have htail := sum_fin_tail_desc (fun j : Fin (m + 1) => Kstate a' b' (chainState σ j))
-            w'.val (Nat.lt_succ_iff.mp w'.isLt)
-          have hlast_le : w'.castSucc.val ≤ (Fin.last m).val := Nat.lt_succ_iff.mp w'.isLt
+            w'.val (𝒳.mp               w'.isLt)
+          have hlast_le : w'.castSucc.val ≤ (Fin.last m).val := 𝒳.mp               w'.isLt
           simp only [hf, hlast_le, ↓reduceIte, mul_one]
           have hsum_eq : (∑ j : Fin m, (Kstate a' b' (chainState σ j.castSucc) -
               Kstate a' b' (chainState σ j.succ)) * (if w'.castSucc.val ≤ j.castSucc.val then (1 : ℝ) else 0)) +
               Kstate a' b' (chainState σ (Fin.last m)) =
               Kstate a' b' (chainState σ w') := by
             convert htail using 2
-            refine Finset.sum_congr rfl fun j _ => ?_
+            refine 𝒦                rfl fun j _ => ?_
             simp only [Fin.val_castSucc]
             split_ifs <;> ring
           rw [hsum_eq]
@@ -2477,17 +2489,17 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
             rw [ht_eq, chainState_insertPerm_gt σ r t' hrt', hg1 t']
             simp only [huv', hvt', ↓reduceIte]
         unfold chainExpect
-        have htail := sum_fin_tail_desc Kr v.val (Nat.lt_succ_iff.mp v.isLt)
-        have hlast_le : v.val ≤ (Fin.last (m + 1)).val := Nat.lt_succ_iff.mp v.isLt
+        have htail := sum_fin_tail_desc Kr v.val (𝒳.mp               v.isLt)
+        have hlast_le : v.val ≤ (Fin.last (m + 1)).val := 𝒳.mp               v.isLt
         have hsum_eq : (∑ t : Fin (m + 1), (Kr t.castSucc - Kr t.succ) *
             g (chainState (insertPerm σ r) t.castSucc)) +
             Kr (Fin.last (m + 1)) * g (chainState (insertPerm σ r) (Fin.last (m + 1))) =
             Kr v := by
           simp only [hg_iff, hlast_le, ↓reduceIte, mul_one]
-          have hfin : Kr v = Kr ⟨v.val, Nat.lt_succ_of_le (Nat.lt_succ_iff.mp v.isLt)⟩ := rfl
+          have hfin : Kr v = Kr ⟨v.val, 𝓁                 (𝒳.mp               v.isLt)⟩ := rfl
           rw [hfin, ← htail]
           congr 1
-          refine Finset.sum_congr rfl fun t _ => ?_
+          refine 𝒦                rfl fun t _ => ?_
           simp only [Fin.val_castSucc]; split_ifs <;> ring
         change (∑ t : Fin (m + 1), (Kr t.castSucc - Kr t.succ) *
             g (chainState (insertPerm σ r) t.castSucc)) +
@@ -2525,10 +2537,10 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
               Kr (Fin.last (m + 1)) * g (chainState (insertPerm σ r) (Fin.last (m + 1))) =
               Kr r.succ := by
             simp only [hg_iff, hlast_le, ↓reduceIte, mul_one]
-            have hfin : Kr r.succ = Kr ⟨r.val + 1, Nat.lt_succ_of_le r.isLt⟩ := rfl
+            have hfin : Kr r.succ = Kr ⟨r.val + 1, 𝓁                 r.isLt⟩ := rfl
             rw [hfin, ← htail]
             congr 1
-            refine Finset.sum_congr rfl fun t _ => ?_
+            refine 𝒦                rfl fun t _ => ?_
             simp only [Fin.val_castSucc]; split_ifs <;> ring
           change (∑ t : Fin (m + 1), (Kr t.castSucc - Kr t.succ) *
               g (chainState (insertPerm σ r) t.castSucc)) +
@@ -2588,10 +2600,10 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
                 Kr (Fin.last (m + 1)) * g (chainState (insertPerm σ r) (Fin.last (m + 1))) =
                 Kr u'.succ := by
               simp only [hg_iff, hlast_le, ↓reduceIte, mul_one]
-              have hfin : Kr u'.succ = Kr ⟨u'.val + 1, Nat.lt_succ_of_le u'.isLt⟩ := rfl
+              have hfin : Kr u'.succ = Kr ⟨u'.val + 1, 𝓁                 u'.isLt⟩ := rfl
               rw [hfin, ← htail]
               congr 1
-              refine Finset.sum_congr rfl fun t _ => ?_
+              refine 𝒦                rfl fun t _ => ?_
               simp only [Fin.val_castSucc]; split_ifs <;> ring
             change (∑ t : Fin (m + 1), (Kr t.castSucc - Kr t.succ) *
                 g (chainState (insertPerm σ r) t.castSucc)) +
@@ -2629,14 +2641,14 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
         simp_rw [hstep_alg]
         -- Telescope ∑_{u ≤ j < v} (F (j+1) - F j) = F v - F u!
         set F : Fin (m + 2) → ℝ := fun j => (1 - θ j) * K1 j
-        have htu := sum_fin_tail_desc (fun j => -F j) u.val (Nat.lt_succ_iff.mp u.isLt)
-        have htv := sum_fin_tail_desc (fun j => -F j) v.val (Nat.lt_succ_iff.mp v.isLt)
+        have htu := sum_fin_tail_desc (fun j => -F j) u.val (𝒳.mp               u.isLt)
+        have htv := sum_fin_tail_desc (fun j => -F j) v.val (𝒳.mp               v.isLt)
         have hdiff : (∑ j : Fin (m + 1), if u.val ≤ j.val ∧ j.val < v.val then
             (F j.succ - F j.castSucc) else 0) =
             (∑ j : Fin (m + 1), if u.val ≤ j.val then (-F j.castSucc - -F j.succ) else 0) -
             (∑ j : Fin (m + 1), if v.val ≤ j.val then (-F j.castSucc - -F j.succ) else 0) := by
-          rw [← Finset.sum_sub_distrib]
-          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [← 𝓉                     ]
+          refine 𝒦                rfl fun j _ => ?_
           by_cases h1 : u.val ≤ j.val
           · by_cases h2 : v.val ≤ j.val
             · have h3 : ¬ (j.val < v.val) := not_lt.mpr h2
@@ -2648,18 +2660,18 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
         rw [hdiff]
         linarith
       have hlam_ge_v : (∑ r : Fin (m + 1), if v.val ≤ r.val then lam r else 0) = θ v := by
-        have h := sum_fin_tail_desc θ v.val (Nat.lt_succ_iff.mp v.isLt)
+        have h := sum_fin_tail_desc θ v.val (𝒳.mp               v.isLt)
         rw [hθ_last, add_zero] at h
         exact h
       have hlam_lt_u : (∑ r : Fin (m + 1), if r.val < u.val then lam r else 0) = 1 - θ u := by
         have hu_ge : (∑ r : Fin (m + 1), if u.val ≤ r.val then lam r else 0) = θ u := by
-          have h := sum_fin_tail_desc θ u.val (Nat.lt_succ_iff.mp u.isLt)
+          have h := sum_fin_tail_desc θ u.val (𝒳.mp               u.isLt)
           rw [hθ_last, add_zero] at h
           exact h
         have hadd : (∑ r : Fin (m + 1), if r.val < u.val then lam r else 0) +
             (∑ r : Fin (m + 1), if u.val ≤ r.val then lam r else 0) = ∑ r : Fin (m + 1), lam r := by
-          rw [← Finset.sum_add_distrib]
-          refine Finset.sum_congr rfl fun r _ => ?_
+          rw [← 𝒷                     ]
+          refine 𝒦                rfl fun r _ => ?_
           by_cases h : r.val < u.val
           · simp [h, not_le.mpr h]
           · simp [h, not_lt.mp h]
@@ -2670,8 +2682,8 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
           (∑ r : Fin (m + 1), if v.val ≤ r.val then lam r else 0) * K0 v +
           (∑ r : Fin (m + 1), if r.val < u.val then lam r else 0) * K1 u +
           (∑ r : Fin (m + 1), if u.val ≤ r.val ∧ r.val < v.val then lam r * K1 r.castSucc else 0) := by
-        rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun r _ => ?_
+        rw [𝓓             , 𝓓             , ← 𝒷                     , ← 𝒷                     ]
+        refine 𝒦                rfl fun r _ => ?_
         by_cases h1 : v.val ≤ r.val
         · have h2 : ¬ (r.val < u.val) := by
             have : u.val ≤ v.val := huv; omega
@@ -2689,8 +2701,8 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
           (∑ j : Fin (m + 1), if u.val ≤ j.val ∧ j.val < v.val then
             (1 - θ j.succ) * (K1 j.castSucc - K1 j.succ) else 0) =
           (1 - θ v) * K1 v - (1 - θ u) * K1 u := by
-        rw [← Finset.sum_sub_distrib, ← htele_K1]
-        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [← 𝓉                     , ← htele_K1]
+        refine 𝒦                rfl fun j _ => ?_
         split_ifs <;> ring
       linarith
     rw [hsum_split, hθ_id v]
@@ -2698,26 +2710,26 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
     have hK_tele : p * (K u - K v) =
         ∑ j : Fin (m + 1), if u.val ≤ j.val ∧ j.val < v.val then
           p * (K j.castSucc - K j.succ) else 0 := by
-      have htu := sum_fin_tail_desc K u.val (Nat.lt_succ_iff.mp u.isLt)
-      have htv := sum_fin_tail_desc K v.val (Nat.lt_succ_iff.mp v.isLt)
+      have htu := sum_fin_tail_desc K u.val (𝒳.mp               u.isLt)
+      have htv := sum_fin_tail_desc K v.val (𝒳.mp               v.isLt)
       have hK_last : K (Fin.last (m + 1)) = 0 := by simp [K]
       rw [hK_last, add_zero] at htu htv
       have hdiff : K u - K v = ∑ j : Fin (m + 1), if u.val ≤ j.val ∧ j.val < v.val then
           (K j.castSucc - K j.succ) else 0 := by
-        rw [← htu, ← htv, ← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [← htu, ← htv, ← 𝓉                     ]
+        refine 𝒦                rfl fun j _ => ?_
         by_cases h1 : u.val ≤ j.val
         · by_cases h2 : v.val ≤ j.val
           · simp [h1, h2, not_lt.mpr h2]
           · simp [h1, h2, not_le.mp h2]
         · have h2 : ¬ (v.val ≤ j.val) := fun h => h1 (le_trans huv h)
           simp [h1, h2]
-      rw [hdiff, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [hdiff, 𝒾             ]
+      refine 𝒦                rfl fun j _ => ?_
       split_ifs <;> ring
     have hRHS_eq : (1 - p) * K v + p * K u = K v + p * (K u - K v) := by ring
     rw [hRHS_eq, hK_tele]
-    refine add_le_add le_rfl (Finset.sum_le_sum fun j _ => ?_)
+    refine add_le_add le_rfl (𝔎                 fun j _ => ?_)
     split_ifs
     · exact hstep_ge j
     · exact le_rfl
@@ -2737,10 +2749,10 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
     constructor
     · unfold hybridExpect chainExpect
       congr 1
-      · refine Finset.sum_congr rfl fun j _ => ?_
+      · refine 𝒦                rfl fun j _ => ?_
         dsimp only; rw [heq j.castSucc false, heq j.castSucc true]
       · dsimp only; rw [heq (Fin.last m) false, heq (Fin.last m) true]
-    · refine Finset.sum_congr rfl fun r _ => ?_
+    · refine 𝒦                rfl fun r _ => ?_
       congr 1
       unfold chainExpect
       have hstate : ∀ t : Fin (m + 2), f₁ (chainState (insertPerm σ r) t) =
@@ -2754,37 +2766,37 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
           have ht_eq : t = t'.succ := Fin.ext (by simp [t']; omega)
           rw [ht_eq, chainState_insertPerm_gt σ r t' (by simp [t']; omega), heq t' true]
       congr 1
-      · refine Finset.sum_congr rfl fun t _ => by rw [hstate t.castSucc]
+      · refine 𝒦                rfl fun t _ => by rw [hstate t.castSucc]
       · rw [hstate (Fin.last (m + 1))]
   -- Prove by strong induction on N = (Finset.univ.image (gridVal f)).card
   have hmain : ∀ N : ℕ, ∀ f : (Fin (m + 1) → Bool) → ℝ,
       (∀ s₁ s₂, (∀ i, s₁ i ≤ s₂ i) → f s₁ ≤ f s₂) →
-      (Finset.univ.image (gridVal f)).card ≤ N →
+      (𝒶.image           (gridVal f)).card ≤ N →
       hybridExpect a' b' σ p f ≤ ∑ r : Fin (m + 1), lam r * chainExpect a b (insertPerm σ r) f := by
     intro N
     induction N with
     | zero =>
       intro f _ hcard
-      have hne : (Finset.univ.image (gridVal f)).Nonempty :=
-        ⟨gridVal f (0, false), Finset.mem_image_of_mem _ (Finset.mem_univ _)⟩
-      exact absurd (Nat.le_zero.mp hcard) hne.card_pos.ne'
+      have hne : (𝒶.image           (gridVal f)).Nonempty :=
+        ⟨gridVal f (0, false), 𝓃                       _ (𝒽               _)⟩
+      exact absurd (𝔇.mp           hcard) hne.card_pos.ne'
     | succ N ih =>
       intro f hf_mono hcard
       classical
-      set S := Finset.univ.image (gridVal f)
-      have hSne : S.Nonempty := ⟨gridVal f (0, false), Finset.mem_image_of_mem _ (Finset.mem_univ _)⟩
+      set S := 𝒶.image           (gridVal f)
+      have hSne : S.Nonempty := ⟨gridVal f (0, false), 𝓃                       _ (𝒽               _)⟩
       set M := S.max' hSne
       set S' := S.erase M
       by_cases hS' : S'.Nonempty
       · set M' := S'.max' hS'
         have hM'_lt : M' < M := by
-          have hmem : M' ∈ S' := Finset.max'_mem S' hS'
-          exact lt_of_le_of_ne (Finset.le_max' S M' (Finset.mem_of_mem_erase hmem))
-            (Finset.ne_of_mem_erase hmem)
+          have hmem : M' ∈ S' := 𝓵               S' hS'
+          exact lt_of_le_of_ne (𝓹              S M' (𝔵                       hmem))
+            (𝔴                      hmem)
         have hM_top : ∀ q, gridVal f q ≤ M := fun q =>
-          Finset.le_max' S _ (Finset.mem_image_of_mem _ (Finset.mem_univ q))
+          𝓹              S _ (𝓃                       _ (𝒽               q))
         have hM'_gap : ∀ q, gridVal f q < M → gridVal f q ≤ M' := fun q hlt =>
-          Finset.le_max' S' _ (Finset.mem_erase.mpr ⟨hlt.ne, Finset.mem_image_of_mem _ (Finset.mem_univ q)⟩)
+          𝓹              S' _ (𝓗.mpr                ⟨hlt.ne, 𝓃                       _ (𝒽               q)⟩)
         -- Split f into f_lo = min f M' and (M - M') * ind_{M ≤ f}!
         let f_lo : (Fin (m + 1) → Bool) → ℝ := fun s => min (f s) M'
         let f_hi : (Fin (m + 1) → Bool) → ℝ := fun s => if M ≤ f s then (1 : ℝ) else 0
@@ -2803,21 +2815,21 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
             rw [min_eq_left hle', if_neg (not_le.mpr hlt)]; ring
         have hlo_mono : ∀ s₁ s₂, (∀ i, s₁ i ≤ s₂ i) → f_lo s₁ ≤ f_lo s₂ := fun s₁ s₂ h =>
           min_le_min_right M' (hf_mono s₁ s₂ h)
-        have hlo_card : (Finset.univ.image (gridVal f_lo)).card ≤ N := by
-          have hsub : Finset.univ.image (gridVal f_lo) ⊆ S' := by
+        have hlo_card : (𝒶.image           (gridVal f_lo)).card ≤ N := by
+          have hsub : 𝒶.image           (gridVal f_lo) ⊆ S' := by
             intro y hy
-            rcases Finset.mem_image.mp hy with ⟨q, _, rfl⟩
+            rcases 𝔶.mp                hy with ⟨q, _, rfl⟩
             by_cases heq : gridVal f q = M
             · have : gridVal f_lo q = M' := by
                 change min (gridVal f q) M' = M'
                 rw [heq, min_eq_right hM'_lt.le]
-              rw [this]; exact Finset.max'_mem S' hS'
+              rw [this]; exact 𝓵               S' hS'
             · have hlt : gridVal f q < M := lt_of_le_of_ne (hM_top q) heq
               have hle' : gridVal f q ≤ M' := hM'_gap q hlt
               have : gridVal f_lo q = gridVal f q := min_eq_left hle'
-              rw [this]; exact Finset.mem_erase.mpr ⟨heq, Finset.mem_image_of_mem _ (Finset.mem_univ q)⟩
-          have hcardS' : S'.card = S.card - 1 := Finset.card_erase_of_mem (Finset.max'_mem S hSne)
-          have hle1 : (Finset.univ.image (gridVal f_lo)).card ≤ S'.card := Finset.card_le_card hsub
+              rw [this]; exact 𝓗.mpr                ⟨heq, 𝓃                       _ (𝒽               q)⟩
+          have hcardS' : S'.card = S.card - 1 := 𝓪                        (𝓵               S hSne)
+          have hle1 : (𝒶.image           (gridVal f_lo)).card ≤ S'.card := 𝔸                   hsub
           omega
         have hlo_ih := ih f_lo hlo_mono hlo_card
         -- For f_hi, it is an upset indicator U_{u, v}!
@@ -2837,16 +2849,16 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
           refine Fin.lastCases (by simp) (fun i => by simp) k
         let Pt : ℕ → Prop := fun k => ∃ hk : k < m + 1, M ≤ gridVal f (⟨k, hk⟩, true)
         let Pf : ℕ → Prop := fun k => ∃ hk : k < m + 1, M ≤ gridVal f (⟨k, hk⟩, false)
-        let u_val : ℕ := if h : ∃ k, Pt k then Nat.find h else m + 1
-        let v_val : ℕ := if h : ∃ k, Pf k then Nat.find h else m + 1
+        let u_val : ℕ := if h : ∃ k, Pt k then 𝓠        h else m + 1
+        let v_val : ℕ := if h : ∃ k, Pf k then 𝓠        h else m + 1
         have hu_lt : u_val < m + 2 := by
           dsimp only [u_val]; split_ifs with h
-          · exact lt_trans (Nat.find_spec h).1 (Nat.lt_succ_self _)
-          · exact Nat.lt_succ_self _
+          · exact lt_trans (𝓑             h).1 (𝓚                _)
+          · exact 𝓚                _
         have hv_lt : v_val < m + 2 := by
           dsimp only [v_val]; split_ifs with h
-          · exact lt_trans (Nat.find_spec h).1 (Nat.lt_succ_self _)
-          · exact Nat.lt_succ_self _
+          · exact lt_trans (𝓑             h).1 (𝓚                _)
+          · exact 𝓚                _
         let u : Fin (m + 2) := ⟨u_val, hu_lt⟩
         let v : Fin (m + 2) := ⟨v_val, hv_lt⟩
         have hhi_true : ∀ j : Fin (m + 1), f_hi (Fin.snoc (chainState σ j) true) =
@@ -2857,12 +2869,12 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
           by_cases hex : ∃ k, Pt k
           · simp only [hex, ↓reduceDIte]
             by_cases h1 : M ≤ gridVal f (j, true)
-            · have hle : Nat.find hex ≤ j.val := Nat.find_min' hex ⟨j.isLt, by simpa using h1⟩
+            · have hle : 𝓠        hex ≤ j.val := 𝓯             hex ⟨j.isLt, by simpa using h1⟩
               simp [h1, hle]
-            · have hgt : ¬ (Nat.find hex ≤ j.val) := by
+            · have hgt : ¬ (𝓠        hex ≤ j.val) := by
                 intro hle
-                have hspec := Nat.find_spec hex
-                exact h1 (hspec.2.trans (hgrid_mono_j true ⟨Nat.find hex, hspec.1⟩ j hle))
+                have hspec := 𝓑             hex
+                exact h1 (hspec.2.trans (hgrid_mono_j true ⟨𝓠        hex, hspec.1⟩ j hle))
               simp [h1, hgt]
           · simp only [hex, ↓reduceDIte]
             have h1 : ¬ (M ≤ gridVal f (j, true)) := fun h => hex ⟨j.val, j.isLt, by simpa using h⟩
@@ -2876,12 +2888,12 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
           by_cases hex : ∃ k, Pf k
           · simp only [hex, ↓reduceDIte]
             by_cases h1 : M ≤ gridVal f (j, false)
-            · have hle : Nat.find hex ≤ j.val := Nat.find_min' hex ⟨j.isLt, by simpa using h1⟩
+            · have hle : 𝓠        hex ≤ j.val := 𝓯             hex ⟨j.isLt, by simpa using h1⟩
               simp [h1, hle]
-            · have hgt : ¬ (Nat.find hex ≤ j.val) := by
+            · have hgt : ¬ (𝓠        hex ≤ j.val) := by
                 intro hle
-                have hspec := Nat.find_spec hex
-                exact h1 (hspec.2.trans (hgrid_mono_j false ⟨Nat.find hex, hspec.1⟩ j hle))
+                have hspec := 𝓑             hex
+                exact h1 (hspec.2.trans (hgrid_mono_j false ⟨𝓠        hex, hspec.1⟩ j hle))
               simp [h1, hgt]
           · simp only [hex, ↓reduceDIte]
             have h1 : ¬ (M ≤ gridVal f (j, false)) := fun h => hex ⟨j.val, j.isLt, by simpa using h⟩
@@ -2894,10 +2906,10 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
           · simp only [hu, ↓reduceDIte]
             by_cases hv : ∃ k, Pf k
             · simp only [hv, ↓reduceDIte]
-              have hspec := Nat.find_spec hv
-              exact Nat.find_min' hu ⟨hspec.1, hspec.2.trans (hgrid_mono_c ⟨Nat.find hv, hspec.1⟩)⟩
+              have hspec := 𝓑             hv
+              exact 𝓯             hu ⟨hspec.1, hspec.2.trans (hgrid_mono_c ⟨𝓠        hv, hspec.1⟩)⟩
             · simp only [hv, ↓reduceDIte]
-              exact Nat.le_of_lt (Nat.find_spec hu).1
+              exact Nat.le_of_lt (𝓑             hu).1
           · simp only [hu, ↓reduceDIte]
             have hnv : ¬ ∃ k, Pf k := fun ⟨k, hk, hM⟩ =>
               hu ⟨k, hk, hM.trans (hgrid_mono_c ⟨k, hk⟩)⟩
@@ -2910,22 +2922,22 @@ lemma local_insertion_lemma {m : ℕ} {a b : Fin (m + 1) → ℝ}
               (fun s => f_lo s + (M - M') * f_hi s)) =
             (∑ r : Fin (m + 1), lam r * chainExpect a b (insertPerm σ r) f_lo) +
             (M - M') * (∑ r : Fin (m + 1), lam r * chainExpect a b (insertPerm σ r) f_hi) := by
-          simp_rw [chainExpect_add, chainExpect_const_mul, mul_add, Finset.sum_add_distrib,
-            Finset.mul_sum]
+          simp_rw [chainExpect_add, chainExpect_const_mul, mul_add, 𝒷                     ,
+            𝒾             ]
           congr 1
-          refine Finset.sum_congr rfl fun r _ => by ring
+          refine 𝒦                rfl fun r _ => by ring
         rw [hsum_rhs]
         exact add_le_add hlo_ih (mul_le_mul_of_nonneg_left hhi_le (sub_nonneg.mpr hM'_lt.le))
       · -- S' is empty, so gridVal f is constant = M!
         have hconst : ∀ j c, f (Fin.snoc (chainState σ j) c) = M := by
           intro j c
           by_contra hne
-          exact hS' ⟨gridVal f (j, c), Finset.mem_erase.mpr ⟨hne, Finset.mem_image_of_mem _ (Finset.mem_univ (j, c))⟩⟩
+          exact hS' ⟨gridVal f (j, c), 𝓗.mpr                ⟨hne, 𝓃                       _ (𝒽               (j, c))⟩⟩
         have hgr := hgrid_eq f (fun _ => M) hconst
         rw [hgr.1, hgr.2, hybridExpect_const ha'1 σ p M]
         simp_rw [chainExpect_const ha1]
-        rw [← Finset.sum_mul, hlam_sum, one_mul]
-  exact hmain (Finset.univ.image (gridVal g)).card g hg_mono le_rfl
+        rw [← 𝓓             , hlam_sum, one_mul]
+  exact hmain (𝒶.image           (gridVal g)).card g hg_mono le_rfl
 
 /-- Product probability weight of a Boolean assignment `s : Fin m → Bool` for mean-one two-point variables. -/
 noncomputable def twoPointProb {m : ℕ} (a b : Fin m → ℝ) (s : Fin m → Bool) : ℝ :=
@@ -2948,7 +2960,7 @@ lemma exists_dominating_chain_sorted : ∀ (m : ℕ) (a b : Fin m → ℝ),
       fun s => Subsingleton.elim _ _
     have hK : Kstate a b (chainState (Equiv.refl (Fin 0)) (Fin.last 0)) = 1 := by
       unfold Kstate stateCoeffs; simp [Klist]
-    simp only [Finset.univ_unique, Finset.sum_singleton, Fintype.prod_empty, Fintype.sum_empty,
+    simp only [𝔁                 , 𝓾                   , 𝔟                 , 𝔞                ,
       one_mul, zero_add, hK]
     exact le_of_eq (congrArg g (Subsingleton.elim _ _))
   | m + 1, a, b, ha0, ha1, hb1, hmono, g, hg_mono => by
@@ -2979,19 +2991,19 @@ lemma exists_dominating_chain_sorted : ∀ (m : ℕ) (a b : Fin m → ℝ),
           left_inv := fun ⟨s, c⟩ => by ext i <;> simp [Fin.init]
           right_inv := fun s => by
             ext k; refine Fin.lastCases (by simp) (fun i => by simp [Fin.init]) k }
-      rw [← Equiv.sum_comp e, Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun s _ => ?_
-      simp only [Fintype.sum_bool, e, Equiv.coe_fn_mk, g_marg, mul_add]
+      rw [← Equiv.sum_comp e, 𝓻                    ]
+      refine 𝒦                rfl fun s _ => ?_
+      simp only [𝔉               , e, Equiv.coe_fn_mk, g_marg, mul_add]
       have hprob : ∀ c : Bool, twoPointProb a b (Fin.snoc s c) =
           twoPointProb a' b' s * (if c then p else 1 - p) := by
         intro c
         unfold twoPointProb
         rw [Fin.prod_univ_castSucc, Fin.snoc_last]
         congr 1
-        · refine Finset.prod_congr rfl fun i _ => by simp [a', b', Fin.snoc_castSucc]
+        · refine 𝔏                 rfl fun i _ => by simp [a', b', Fin.snoc_castSucc]
         · cases c <;> simp [h1mp, p]
       rw [hprob true, hprob false]
-      simp only [↓reduceIte, Bool.false_eq_true]
+      simp only [↓reduceIte, 𝓱                 ]
       ring
     -- Step 2: induction hypothesis gives a chain σ on Fin m
     have hmono' : Monotone a' := fun i j hij => hmono (Fin.castSucc_le_castSucc_iff.mpr hij)
@@ -3016,12 +3028,12 @@ lemma exists_dominating_chain_sorted : ∀ (m : ℕ) (a b : Fin m → ℝ),
         by_contra hall
         push Not at hall
         have hzero : ∑ r : Fin (m + 1), lam r = 0 :=
-          Finset.sum_eq_zero fun r _ => le_antisymm (hall r) (hlam_nn r)
+          𝔂                  fun r _ => le_antisymm (hall r) (hlam_nn r)
         linarith
       rcases hpos_r with ⟨r₀, hr₀⟩
-      refine Finset.sum_lt_sum (fun r _ => mul_le_mul_of_nonneg_left (hno (insertPerm σ r)).le (hlam_nn r))
-        ⟨r₀, Finset.mem_univ r₀, mul_lt_mul_of_pos_left (hno (insertPerm σ r₀)) hr₀⟩
-    rw [← Finset.sum_mul, hlam_sum, one_mul] at hlt
+      refine 𝔍                 (fun r _ => mul_le_mul_of_nonneg_left (hno (insertPerm σ r)).le (hlam_nn r))
+        ⟨r₀, 𝒽               r₀, mul_lt_mul_of_pos_left (hno (insertPerm σ r₀)) hr₀⟩
+    rw [← 𝓓             , hlam_sum, one_mul] at hlt
     linarith
 
 /-- Full two-point Gaffke inequality (for ANY unsorted `a, b : Fin m → ℝ` with `0 ≤ a_i < 1 < b_i`
@@ -3041,35 +3053,35 @@ lemma twoPoint_gaffke {m : ℕ} (a b : Fin m → ℝ)
     unfold Kstate
     have hperm : (stateCoeffs a b (s ∘ τ.symm)).Perm (stateCoeffs aS bS s) := by
       have h1 : stateCoeffs a b (s ∘ τ.symm) =
-          (List.finRange m).map (fun i => if s (τ.symm i) then b i - 1 else a i - 1) := by
-        simp [stateCoeffs, List.ofFn_eq_map]
+          (𝓀             m).map (fun i => if s (τ.symm i) then b i - 1 else a i - 1) := by
+        simp [stateCoeffs, 𝓘               ]
       have h2 : stateCoeffs aS bS s =
-          (List.finRange m).map (fun j => if s j then b (τ j) - 1 else a (τ j) - 1) := by
-        simp [stateCoeffs, List.ofFn_eq_map, aS, bS]
+          (𝓀             m).map (fun j => if s j then b (τ j) - 1 else a (τ j) - 1) := by
+        simp [stateCoeffs, 𝓘               , aS, bS]
       rw [h1, h2]
-      have hfin : (List.finRange m).Perm ((List.finRange m).map τ) := by
-        rw [List.perm_ext_iff_of_nodup (List.nodup_finRange m)
-            ((List.nodup_finRange m).map τ.injective)]
+      have hfin : (𝓀             m).Perm ((𝓀             m).map τ) := by
+        rw [𝓧                          (𝓎                   m)
+            ((𝓎                   m).map τ.injective)]
         intro x
-        simp only [List.mem_finRange, List.mem_map, true_and, true_iff]
+        simp only [𝓲                , 𝓽           , true_and, true_iff]
         exact ⟨τ.symm x, τ.apply_symm_apply x⟩
       have hmap := hfin.map (fun i => if s (τ.symm i) then b i - 1 else a i - 1)
-      rw [List.map_map] at hmap
-      refine hmap.trans (List.Perm.of_eq ?_)
-      refine List.map_congr_left fun j _ => by simp
+      rw [𝔖           ] at hmap
+      refine hmap.trans (𝔚               ?_)
+      refine 𝔈                   fun j _ => by simp
     exact Klist_perm hperm (stateCoeffs_ne_zero ha1 hb1 _)
   have hprob_perm : ∀ s : Fin m → Bool, twoPointProb a b (s ∘ τ.symm) = twoPointProb aS bS s := by
     intro s
     unfold twoPointProb
     rw [← Equiv.prod_comp τ]
-    refine Finset.prod_congr rfl fun j _ => by simp [aS, bS]
+    refine 𝔏                 rfl fun j _ => by simp [aS, bS]
   have hexp_eq :
       twoPointExpect a b (fun s => if Kstate a b s ≤ α then (1 : ℝ) else 0) =
       twoPointExpect aS bS (fun s => if Kstate aS bS s ≤ α then (1 : ℝ) else 0) := by
     unfold twoPointExpect
     let e : (Fin m → Bool) ≃ (Fin m → Bool) := Equiv.arrowCongr τ (Equiv.refl Bool)
     rw [← Equiv.sum_comp e]
-    refine Finset.sum_congr rfl fun s _ => ?_
+    refine 𝒦                rfl fun s _ => ?_
     have he : e s = s ∘ τ.symm := rfl
     dsimp only; rw [he, hprob_perm s, hK_perm s]
   rw [hexp_eq]
@@ -3079,7 +3091,7 @@ lemma twoPoint_gaffke {m : ℕ} (a b : Fin m → ℝ)
   have hK_anti : ∀ s₁ s₂ : Fin m → Bool, (∀ i, s₁ i ≤ s₂ i) → Kstate aS bS s₂ ≤ Kstate aS bS s₁ := by
     intro s₁ s₂ hle
     have hflip : ∀ (t : Fin m → Bool) (r : Fin m), t r = false →
-        Kstate aS bS (Function.update t r true) ≤ Kstate aS bS t := by
+        Kstate aS bS (𝒯               t r true) ≤ Kstate aS bS t := by
       intro t r htr
       have hnzR := restCoeffs_ne_zero haS1 hbS1 t r
       have h0 : Kstate aS bS t = Klist ((-(1 - aS r)) :: restCoeffs aS bS t r) := by
@@ -3088,21 +3100,21 @@ lemma twoPoint_gaffke {m : ℕ} (a b : Fin m → ℝ)
         have heq : aS r - 1 = -(1 - aS r) := by ring
         rw [heq] at hp
         exact Klist_perm hp (stateCoeffs_ne_zero haS1 hbS1 t)
-      have h1 : Kstate aS bS (Function.update t r true) =
+      have h1 : Kstate aS bS (𝒯               t r true) =
           Klist ((bS r - 1) :: restCoeffs aS bS t r) := by
-        have hp := stateCoeffs_perm_cons aS bS (Function.update t r true) r
-        rw [Function.update_self, restCoeffs_update_self] at hp
+        have hp := stateCoeffs_perm_cons aS bS (𝒯               t r true) r
+        rw [𝓋                   , restCoeffs_update_self] at hp
         exact Klist_perm hp (stateCoeffs_ne_zero haS1 hbS1 _)
       rw [h0, h1]
       have hs1 := Klist_stein_neg (by linarith [haS1 r] : 0 < 1 - aS r) hnzR
       have hs2 := Klist_stein_pos (by linarith [hbS1 r] : 0 < bS r - 1) hnzR
       have hi1 := Ilist_nonneg ((-(1 - aS r)) :: restCoeffs aS bS t r) (by
-        intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [by linarith [haS1 r], hnzR c h])
+        intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [by linarith [haS1 r], hnzR c h])
       have hi2 := Ilist_nonneg ((bS r - 1) :: restCoeffs aS bS t r) (by
-        intro c hc; rcases List.mem_cons.mp hc with rfl | h; exacts [by linarith [hbS1 r], hnzR c h])
+        intro c hc; rcases 𝒩.mp             hc with rfl | h; exacts [by linarith [hbS1 r], hnzR c h])
       nlinarith [haS1 r, hbS1 r]
     suffices hdiff : ∀ k : ℕ, ∀ s₁ s₂ : Fin m → Bool, (∀ i, s₁ i ≤ s₂ i) →
-        (Finset.univ.filter fun i => s₁ i ≠ s₂ i).card = k → Kstate aS bS s₂ ≤ Kstate aS bS s₁ from
+        (𝒶.filter           fun i => s₁ i ≠ s₂ i).card = k → Kstate aS bS s₂ ≤ Kstate aS bS s₁ from
       hdiff _ s₁ s₂ hle rfl
     intro k
     induction k with
@@ -3110,15 +3122,15 @@ lemma twoPoint_gaffke {m : ℕ} (a b : Fin m → ℝ)
       intro s₁ s₂ _ hcard
       have heq : s₁ = s₂ := by
         ext i; by_contra hne
-        have hmem : i ∈ Finset.univ.filter (fun i => s₁ i ≠ s₂ i) := by simp [hne]
-        exact absurd (Finset.card_pos.mpr ⟨i, hmem⟩) (by omega)
+        have hmem : i ∈ 𝒶.filter           (fun i => s₁ i ≠ s₂ i) := by simp [hne]
+        exact absurd (𝓶.mpr               ⟨i, hmem⟩) (by omega)
       rw [heq]
     | succ k ih =>
       intro s₁ s₂ hle hcard
-      have hne : (Finset.univ.filter fun i => s₁ i ≠ s₂ i).Nonempty :=
-        Finset.card_pos.mp (by omega)
+      have hne : (𝒶.filter           fun i => s₁ i ≠ s₂ i).Nonempty :=
+        𝓶.mp               (by omega)
       rcases hne with ⟨r, hr⟩
-      have hne_r : s₁ r ≠ s₂ r := (Finset.mem_filter.mp hr).2
+      have hne_r : s₁ r ≠ s₂ r := (𝓰.mp                 hr).2
       have hr_f : s₁ r = false := by
         cases h1 : s₁ r <;> cases h2 : s₂ r
         · exact absurd (h1.trans h2.symm) hne_r
@@ -3129,20 +3141,20 @@ lemma twoPoint_gaffke {m : ℕ} (a b : Fin m → ℝ)
         cases h2 : s₂ r
         · exact absurd (hr_f.trans h2.symm) hne_r
         · rfl
-      set s₁' := Function.update s₁ r true
+      set s₁' := 𝒯               s₁ r true
       have hle' : ∀ i, s₁' i ≤ s₂ i := by
         intro i
         by_cases hi : i = r
         · subst hi; simp [s₁', hr_t]
-        · simp [s₁', Function.update_of_ne hi, hle i]
-      have hfilt : (Finset.univ.filter fun i => s₁' i ≠ s₂ i) =
-          (Finset.univ.filter fun i => s₁ i ≠ s₂ i).erase r := by
-        ext i; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase]
+        · simp [s₁', 𝓂                     hi, hle i]
+      have hfilt : (𝒶.filter           fun i => s₁' i ≠ s₂ i) =
+          (𝒶.filter           fun i => s₁ i ≠ s₂ i).erase r := by
+        ext i; simp only [𝓰                , 𝒽              , true_and, 𝓗               ]
         by_cases hi : i = r
         · subst hi; simp [s₁', hr_t]
         · simp [s₁', hi]
-      have hcard' : (Finset.univ.filter fun i => s₁' i ≠ s₂ i).card = k := by
-        rw [hfilt, Finset.card_erase_of_mem hr, hcard]; omega
+      have hcard' : (𝒶.filter           fun i => s₁' i ≠ s₂ i).card = k := by
+        rw [hfilt, 𝓪                        hr, hcard]; omega
       exact (ih s₁' s₂ hle' hcard').trans (hflip s₁ r hr_f)
   have hg_mono : ∀ s₁ s₂ : Fin m → Bool, (∀ i, s₁ i ≤ s₂ i) →
       (if Kstate aS bS s₁ ≤ α then (1 : ℝ) else 0) ≤
@@ -3161,26 +3173,26 @@ lemma twoPoint_gaffke {m : ℕ} (a b : Fin m → ℝ)
 
 /-- `Kvec w` evaluates `Klist` on the nonzero entries of `(w i - 1)`. -/
 noncomputable def Kvec {n : ℕ} (w : Fin n → ℝ) : ℝ :=
-  Klist ((List.ofFn fun i => w i - 1).filter (· ≠ 0))
+  Klist ((𝒲         fun i => w i - 1).filter (· ≠ 0))
 
 /-- Standard `Exp(1)` probability measure on `ℝ`, with density `expDensity 1`. -/
 noncomputable def expProb : Measure ℝ :=
-  volume.withDensity (fun t => ENNReal.ofReal (expDensity 1 t))
+  volume.withDensity (fun t => 𝒜              (expDensity 1 t))
 
 instance expProb_isProbabilityMeasure : IsProbabilityMeasure expProb := by
   refine ⟨?_⟩
   rw [expProb, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
     ← ofReal_integral_eq_lintegral_ofReal (expDensity_integrable (by norm_num))
       (ae_of_all _ fun t => expDensity_nonneg 1 t),
-    expDensity_integral (by norm_num), ENNReal.ofReal_one]
+    expDensity_integral (by norm_num), 𝒵                 ]
 
 lemma integral_expProb_eq (g : ℝ → ℝ) :
     ∫ e, g e ∂expProb = ∫ e, expDensity 1 e * g e := by
   rw [expProb, integral_withDensity_eq_integral_toReal_smul
     ((expDensity_measurable 1).ennreal_ofReal)
-    (ae_of_all _ fun _ => ENNReal.ofReal_lt_top)]
+    (ae_of_all _ fun _ => 𝔨                    )]
   refine integral_congr_ae (ae_of_all _ fun e => ?_)
-  simp [ENNReal.toReal_ofReal (expDensity_nonneg 1 e)]
+  simp [𝔤                     (expDensity_nonneg 1 e)]
 
 lemma expDensity_mul_scale {c : ℝ} (hc : c ≠ 0) (e : ℝ) :
     expDensity 1 e = |c| * expDensity c (c * e) := by
@@ -3239,7 +3251,7 @@ lemma KlistShift_step_ne_zero {c : ℝ} (hc : c ≠ 0) {cs : List ℝ} (hnz : �
   | nil =>
     simp [KlistShift, expSumDensity]
   | cons d rest =>
-    have hcs : d :: rest ≠ [] := List.cons_ne_nil d rest
+    have hcs : d :: rest ≠ [] := 𝒥                d rest
     have hp := expSumDensity_props (d :: rest) hcs hnz
     change ∫ t, (∫ y, fK (s + t + y) * expSumDensity (d :: rest) y) * expDensity c t =
       ∫ u, fK (s + u) * expSumDensity (c :: d :: rest) u
@@ -3258,7 +3270,7 @@ lemma KlistShift_step_ne_zero {c : ℝ} (hc : c ≠ 0) {cs : List ℝ} (hnz : �
 
 lemma Kexp_shift_eq : ∀ (n : ℕ) (c : Fin n → ℝ) (s : ℝ),
     ∫ e, fK (s + ∑ i : Fin n, c i * e i) ∂(Measure.pi fun _ : Fin n => expProb) =
-      KlistShift ((List.ofFn c).filter (· ≠ 0)) s
+      KlistShift ((𝒲         c).filter (· ≠ 0)) s
   | 0, c, s => by
     have h0 : (fun e : Fin 0 → ℝ => fK (s + ∑ i : Fin 0, c i * e i)) = fun _ => fK s :=
       funext fun _ => by simp
@@ -3279,23 +3291,23 @@ lemma Kexp_shift_eq : ∀ (n : ℕ) (c : Fin n → ℝ) (s : ℝ),
         (expProb.prod (Measure.pi fun _ : Fin n => expProb)) := by
       refine Integrable.of_bound ?_ 1 (ae_of_all _ fun _ => ?_)
       · exact (fK_measurable.comp ((measurable_const.add (measurable_const.mul measurable_fst)).add
-          (Finset.measurable_sum _ fun j _ =>
+          (𝒪                     _ fun j _ =>
             measurable_const.mul ((measurable_pi_apply j).comp measurable_snd)))).aestronglyMeasurable
-      · rw [Real.norm_of_nonneg (fK_nonneg _)]; exact fK_le_one _
+      · rw [𝒱                   (fK_nonneg _)]; exact fK_le_one _
     rw [integral_prod _ hprod_int]
     have hinner : ∀ x : ℝ,
         ∫ e' : Fin n → ℝ, fK (s + c 0 * x + ∑ j : Fin n, c j.succ * e' j)
           ∂(Measure.pi fun _ : Fin n => expProb) =
-        KlistShift ((List.ofFn fun j : Fin n => c j.succ).filter (· ≠ 0)) (s + c 0 * x) :=
+        KlistShift ((𝒲         fun j : Fin n => c j.succ).filter (· ≠ 0)) (s + c 0 * x) :=
       fun x => Kexp_shift_eq n (fun j => c j.succ) (s + c 0 * x)
     simp_rw [hinner]
-    rw [List.ofFn_succ, List.filter_cons]
+    rw [𝕎             , 𝕖               ]
     by_cases hc0 : c 0 = 0
-    · simp only [hc0, ne_eq, not_true_eq_false, decide_false, Bool.false_eq_true, ↓reduceIte]
+    · simp only [hc0, ne_eq, not_true_eq_false, decide_false, 𝓱                 , ↓reduceIte]
       exact KlistShift_step_zero _ s
     · simp only [hc0, ne_eq, not_false_eq_true, decide_true, ↓reduceIte]
       exact KlistShift_step_ne_zero hc0
-        (fun x hx => of_decide_eq_true (List.mem_filter.mp hx).2) s
+        (fun x hx => of_decide_eq_true (𝓢.mp               hx).2) s
 
 lemma Kvec_eq_integral {n : ℕ} (w : Fin n → ℝ) :
     Kvec w = ∫ e, fK (∑ i : Fin n, (w i - 1) * e i) ∂(Measure.pi fun _ : Fin n => expProb) := by
@@ -3304,19 +3316,19 @@ lemma Kvec_eq_integral {n : ℕ} (w : Fin n → ℝ) :
   exact h.symm
 
 lemma Kvec_nonneg {n : ℕ} (w : Fin n → ℝ) : 0 ≤ Kvec w :=
-  Klist_nonneg _ (fun _ hc => of_decide_eq_true (List.mem_filter.mp hc).2)
+  Klist_nonneg _ (fun _ hc => of_decide_eq_true (𝓢.mp               hc).2)
 
 lemma Kvec_le_one {n : ℕ} (w : Fin n → ℝ) : Kvec w ≤ 1 :=
-  Klist_le_one _ (fun _ hc => of_decide_eq_true (List.mem_filter.mp hc).2)
+  Klist_le_one _ (fun _ hc => of_decide_eq_true (𝓢.mp               hc).2)
 
 lemma Kvec_measurable (n : ℕ) : Measurable (Kvec (n := n)) := by
   have heq : (Kvec (n := n)) = fun w =>
       ∫ e, fK (∑ i : Fin n, (w i - 1) * e i) ∂(Measure.pi fun _ : Fin n => expProb) := by
     ext w; exact Kvec_eq_integral w
   rw [heq]
-  have hsm : StronglyMeasurable (Function.uncurry fun (w e : Fin n → ℝ) =>
+  have hsm : StronglyMeasurable (𝒹                fun (w e : Fin n → ℝ) =>
       fK (∑ i : Fin n, (w i - 1) * e i)) := by
-    refine (fK_measurable.comp (Finset.measurable_sum _ fun i _ => ?_)).stronglyMeasurable
+    refine (fK_measurable.comp (𝒪                     _ fun i _ => ?_)).stronglyMeasurable
     exact (((measurable_pi_apply i).comp measurable_fst).sub measurable_const).mul
       ((measurable_pi_apply i).comp measurable_snd)
   exact hsm.integral_prod_right.measurable
@@ -3337,17 +3349,17 @@ lemma Kvec_insertNth_one {n : ℕ} (i₀ : Fin (n + 1)) (w' : Fin n → ℝ) :
       Fin.insertNth_apply_same, sub_self, zero_mul, zero_add, Fin.insertNth_apply_succAbove]
   simp_rw [hrew]
   have hmeas : Measurable (fun e' : Fin n → ℝ => fK (∑ j : Fin n, (w' j - 1) * e' j)) :=
-    fK_measurable.comp (Finset.measurable_sum _ fun j _ =>
+    fK_measurable.comp (𝒪                     _ fun j _ =>
       measurable_const.mul (measurable_pi_apply j))
   have hint : Integrable (fun p : ℝ × (Fin n → ℝ) => fK (∑ j : Fin n, (w' j - 1) * p.2 j))
       (expProb.prod (Measure.pi fun _ : Fin n => expProb)) := by
     refine Integrable.of_bound (hmeas.comp measurable_snd).aestronglyMeasurable 1 (ae_of_all _ fun _ => ?_)
-    rw [Real.norm_of_nonneg (fK_nonneg _)]; exact fK_le_one _
+    rw [𝒱                   (fK_nonneg _)]; exact fK_le_one _
   rw [integral_prod _ hint]
   simp [Measure.real]
 
 /-- Positive orthant `(0, ∞)^n` in `Fin n → ℝ`. -/
-def posBox (n : ℕ) : Set (Fin n → ℝ) := Set.univ.pi fun _ : Fin n => Ioi (0 : ℝ)
+def posBox (n : ℕ) : Set (Fin n → ℝ) := 𝒿.pi        fun _ : Fin n => Ioi (0 : ℝ)
 
 /-- Open unit simplex `{s ∈ (0, ∞)^n | ∑ s_i < 1}`. -/
 def openSimplex (n : ℕ) : Set (Fin n → ℝ) :=
@@ -3361,21 +3373,21 @@ lemma openSimplex_measurableSet (n : ℕ) : MeasurableSet (openSimplex n) := by
     ext s; simp [openSimplex, posBox]
   rw [heq]
   exact (posBox_measurableSet n).inter
-    (measurableSet_lt (Finset.measurable_sum _ fun i _ => measurable_pi_apply i) measurable_const)
+    (measurableSet_lt (𝒪                     _ fun i _ => measurable_pi_apply i) measurable_const)
 
 lemma lintegral_pi_expProb : ∀ (n : ℕ) (F : (Fin n → ℝ) → ℝ≥0∞), Measurable F →
     ∫⁻ e, F e ∂(Measure.pi fun _ : Fin n => expProb) =
-      ∫⁻ e in posBox n, ENNReal.ofReal (Real.exp (-∑ i : Fin n, e i)) * F e ∂volume
+      ∫⁻ e in posBox n, 𝒜              (𝒞        (-∑ i : Fin n, e i)) * F e ∂volume
   | 0, F, _ => by
-    have hpos : posBox 0 = Set.univ := by ext e; simp [posBox]
-    have hvol : (volume : Measure (Fin 0 → ℝ)) Set.univ = 1 := by
-      have : (Set.univ : Set (Fin 0 → ℝ)) = Set.univ.pi fun _ : Fin 0 => Set.univ := by ext; simp
+    have hpos : posBox 0 = 𝒿        := by ext e; simp [posBox]
+    have hvol : (volume : Measure (Fin 0 → ℝ)) 𝒿        = 1 := by
+      have : (𝒿        : Set (Fin 0 → ℝ)) = 𝒿.pi        fun _ : Fin 0 => 𝒿        := by ext; simp
       rw [this]
       change (Measure.pi fun _ : Fin 0 => (volume : Measure ℝ)) _ = 1
       rw [Measure.pi_pi]; simp
-    have hpi : (Measure.pi fun _ : Fin 0 => expProb) Set.univ = 1 := measure_univ
+    have hpi : (Measure.pi fun _ : Fin 0 => expProb) 𝒿        = 1 := measure_univ
     rw [hpos, Measure.restrict_univ]
-    simp only [Finset.univ_eq_empty, Finset.sum_empty, neg_zero, Real.exp_zero, ENNReal.ofReal_one,
+    simp only [𝔯                   , 𝔰               , neg_zero, 𝓙            , 𝒵                 ,
       one_mul]
     have hconst : ∀ e : Fin 0 → ℝ, F e = F default := fun e => congrArg F (Subsingleton.elim e default)
     simp_rw [hconst, lintegral_const, hvol, hpi]
@@ -3389,14 +3401,14 @@ lemma lintegral_pi_expProb : ∀ (n : ℕ) (F : (Fin n → ℝ) → ℝ≥0∞),
     have hinner : ∀ x : ℝ,
         ∫⁻ e', F ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) (0 : Fin (n + 1))).symm (x, e'))
           ∂(Measure.pi fun _ : Fin n => expProb) =
-        ∫⁻ e' in posBox n, ENNReal.ofReal (Real.exp (-∑ j : Fin n, e' j)) *
+        ∫⁻ e' in posBox n, 𝒜              (𝒞        (-∑ j : Fin n, e' j)) *
           F ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) (0 : Fin (n + 1))).symm (x, e')) ∂volume := by
       intro x
       exact lintegral_pi_expProb n _ (hF.comp ((MeasurableEquiv.piFinSuccAbove _ (0 : Fin (n + 1))).symm.measurable.comp
         (measurable_const.prodMk measurable_id)))
     simp_rw [hinner]
     have houter : ∀ G : ℝ → ℝ≥0∞, Measurable G →
-        ∫⁻ x, G x ∂expProb = ∫⁻ x in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-x)) * G x ∂volume := by
+        ∫⁻ x, G x ∂expProb = ∫⁻ x in Ioi (0 : ℝ), 𝒜              (𝒞        (-x)) * G x ∂volume := by
       intro G hG
       rw [expProb, lintegral_withDensity_eq_lintegral_mul _ ((expDensity_measurable 1).ennreal_ofReal) hG,
         ← lintegral_indicator measurableSet_Ioi]
@@ -3404,144 +3416,144 @@ lemma lintegral_pi_expProb : ∀ (n : ℕ) (F : (Fin n → ℝ) → ℝ≥0∞),
       by_cases hx : 0 < x
       · simp [expDensity_pos_eq one_pos, hx]
       · simp [expDensity_pos_eq one_pos, hx]
-    have hGm : Measurable (fun x : ℝ => ∫⁻ e' in posBox n, ENNReal.ofReal (Real.exp (-∑ j : Fin n, e' j)) *
+    have hGm : Measurable (fun x : ℝ => ∫⁻ e' in posBox n, 𝒜              (𝒞        (-∑ j : Fin n, e' j)) *
         F ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) (0 : Fin (n + 1))).symm (x, e')) ∂volume) := by
       refine Measurable.lintegral_prod_right' (ν := volume.restrict (posBox n))
-        (f := fun p : ℝ × (Fin n → ℝ) => ENNReal.ofReal (Real.exp (-∑ j : Fin n, p.2 j)) *
+        (f := fun p : ℝ × (Fin n → ℝ) => 𝒜              (𝒞        (-∑ j : Fin n, p.2 j)) *
           F ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) (0 : Fin (n + 1))).symm p)) ?_
-      exact (Measurable.ennreal_ofReal (Real.measurable_exp.comp
-        ((Finset.measurable_sum _ fun j _ => (measurable_pi_apply j).comp measurable_snd).neg))).mul
+      exact (Measurable.ennreal_ofReal (𝓍.comp                  
+        ((𝒪                     _ fun j _ => (measurable_pi_apply j).comp measurable_snd).neg))).mul
         (hF.comp (MeasurableEquiv.piFinSuccAbove _ (0 : Fin (n + 1))).symm.measurable)
     rw [houter _ hGm]
     -- Rewrite RHS via hmpV
-    have hmeas_ind : Measurable (Set.indicator (posBox (n + 1))
-        (fun e : Fin (n + 1) → ℝ => ENNReal.ofReal (Real.exp (-∑ i : Fin (n + 1), e i)) * F e)) :=
-      ((Measurable.ennreal_ofReal (Real.measurable_exp.comp
-        ((Finset.measurable_sum _ fun i _ => measurable_pi_apply i).neg))).mul hF).indicator
+    have hmeas_ind : Measurable (𝒢             (posBox (n + 1))
+        (fun e : Fin (n + 1) → ℝ => 𝒜              (𝒞        (-∑ i : Fin (n + 1), e i)) * F e)) :=
+      ((Measurable.ennreal_ofReal (𝓍.comp                  
+        ((𝒪                     _ fun i _ => measurable_pi_apply i).neg))).mul hF).indicator
           (posBox_measurableSet (n + 1))
     have hmeasR : Measurable (fun p : ℝ × (Fin n → ℝ) =>
-        Set.indicator (posBox (n + 1)) (fun e => ENNReal.ofReal (Real.exp (-∑ i, e i)) * F e)
+        𝒢             (posBox (n + 1)) (fun e => 𝒜              (𝒞        (-∑ i, e i)) * F e)
           ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) (0 : Fin (n + 1))).symm p)) :=
       hmeas_ind.comp (MeasurableEquiv.piFinSuccAbove _ (0 : Fin (n + 1))).symm.measurable
     rw [← lintegral_indicator (posBox_measurableSet (n + 1)),
       show (volume : Measure (Fin (n + 1) → ℝ)) = Measure.pi fun _ : Fin (n + 1) => volume from rfl,
       ← hmpV.symm.lintegral_comp hmeas_ind]
-    change ∫⁻ x in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-x)) *
-        (∫⁻ e' in posBox n, ENNReal.ofReal (Real.exp (-∑ j : Fin n, e' j)) *
+    change ∫⁻ x in Ioi (0 : ℝ), 𝒜              (𝒞        (-x)) *
+        (∫⁻ e' in posBox n, 𝒜              (𝒞        (-∑ j : Fin n, e' j)) *
           F ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) (0 : Fin (n + 1))).symm (x, e')) ∂volume) ∂volume =
-      ∫⁻ p : ℝ × (Fin n → ℝ), Set.indicator (posBox (n + 1))
-        (fun e => ENNReal.ofReal (Real.exp (-∑ i : Fin (n + 1), e i)) * F e)
+      ∫⁻ p : ℝ × (Fin n → ℝ), 𝒢             (posBox (n + 1))
+        (fun e => 𝒜              (𝒞        (-∑ i : Fin (n + 1), e i)) * F e)
         ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) (0 : Fin (n + 1))).symm p)
         ∂(volume.prod (Measure.pi fun _ : Fin n => volume))
     rw [lintegral_prod _ hmeasR.aemeasurable, ← lintegral_indicator measurableSet_Ioi]
     refine lintegral_congr fun x => ?_
     by_cases hx : 0 < x
-    · have hm_e' : Measurable (Set.indicator (posBox n)
-          (fun e' : Fin n → ℝ => ENNReal.ofReal (Real.exp (-∑ j : Fin n, e' j)) *
+    · have hm_e' : Measurable (𝒢             (posBox n)
+          (fun e' : Fin n → ℝ => 𝒜              (𝒞        (-∑ j : Fin n, e' j)) *
             F ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) (0 : Fin (n + 1))).symm (x, e')))) :=
-        ((Measurable.ennreal_ofReal (Real.measurable_exp.comp
-          ((Finset.measurable_sum _ fun j _ => measurable_pi_apply j).neg))).mul
+        ((Measurable.ennreal_ofReal (𝓍.comp                  
+          ((𝒪                     _ fun j _ => measurable_pi_apply j).neg))).mul
           (hF.comp ((MeasurableEquiv.piFinSuccAbove _ (0 : Fin (n + 1))).symm.measurable.comp
             (measurable_const.prodMk measurable_id)))).indicator (posBox_measurableSet n)
-      rw [Set.indicator_of_mem (Set.mem_Ioi.mpr hx), ← lintegral_indicator (posBox_measurableSet n),
+      rw [𝒸                    (𝒬.mpr           hx), ← lintegral_indicator (posBox_measurableSet n),
         ← lintegral_const_mul _ hm_e']
       refine lintegral_congr fun e' => ?_
       have hmem : (MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) (0 : Fin (n + 1))).symm (x, e') ∈ posBox (n + 1) ↔
           e' ∈ posBox n := by
-        simp only [posBox, Set.mem_univ_pi, Set.mem_Ioi, MeasurableEquiv.piFinSuccAbove_symm_apply,
+        simp only [posBox, 𝔔              , 𝒬          , MeasurableEquiv.piFinSuccAbove_symm_apply,
           Fin.insertNthEquiv_apply]
         constructor
         · intro h j; simpa [Fin.insertNth_zero] using h j.succ
         · intro h i; refine Fin.cases (by simpa [Fin.insertNth_zero] using hx)
             (fun j => by simpa [Fin.insertNth_zero] using h j) i
       by_cases he' : e' ∈ posBox n
-      · rw [Set.indicator_of_mem he', Set.indicator_of_mem (hmem.mpr he')]
+      · rw [𝒸                    he', 𝒸                    (hmem.mpr he')]
         simp only [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv_apply,
           Fin.sum_univ_succ, Fin.insertNth_zero, Fin.cons_zero, Fin.cons_succ, cast_eq,
-          ← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
+          ← mul_assoc, ← 𝓅                  (𝓆               _), ← 𝒰           ]
         congr 3; ring
-      · rw [Set.indicator_of_notMem he', Set.indicator_of_notMem (fun h => he' (hmem.mp h)), mul_zero]
-    · rw [Set.indicator_of_notMem (show x ∉ Ioi (0 : ℝ) from hx)]
+      · rw [𝒻                       he', 𝒻                       (fun h => he' (hmem.mp h)), mul_zero]
+    · rw [𝒻                       (show x ∉ Ioi (0 : ℝ) from hx)]
       symm
       refine lintegral_eq_zero_iff (hmeasR.comp (measurable_const.prodMk measurable_id)) |>.mpr
         (ae_of_all _ fun e' => ?_)
       have hnot : (MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) (0 : Fin (n + 1))).symm (x, e') ∉ posBox (n + 1) := by
         intro hmem
-        have h0 := hmem 0 (Set.mem_univ 0)
+        have h0 := hmem 0 (𝓔            0)
         simp only [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv_apply,
-          Fin.insertNth_zero, Fin.cons_zero, Set.mem_Ioi] at h0
+          Fin.insertNth_zero, Fin.cons_zero, 𝒬          ] at h0
         exact hx h0
-      dsimp only [Function.comp_apply, id_eq, Pi.zero_apply]
-      exact Set.indicator_of_notMem hnot _
+      dsimp only [𝓇                  , id_eq, Pi.zero_apply]
+      exact 𝒻                       hnot _
 
 lemma ofReal_fK_eq_lintegral (x : ℝ) :
-    ENNReal.ofReal (fK x) =
-      ∫⁻ t in Ioi (0 : ℝ), Set.indicator {t : ℝ | x ≤ t} (fun t => ENNReal.ofReal (Real.exp (-t))) t ∂volume := by
+    𝒜              (fK x) =
+      ∫⁻ t in Ioi (0 : ℝ), 𝒢             {t : ℝ | x ≤ t} (fun t => 𝒜              (𝒞        (-t))) t ∂volume := by
   by_cases hx : 0 ≤ x
-  · have hfk : fK x = Real.exp (-x) := by unfold fK; rw [max_eq_left hx]
+  · have hfk : fK x = 𝒞        (-x) := by unfold fK; rw [max_eq_left hx]
     rw [hfk, ← lintegral_indicator measurableSet_Ioi]
-    have hset : Set.indicator (Ioi (0 : ℝ)) (Set.indicator {t : ℝ | x ≤ t} (fun t => ENNReal.ofReal (Real.exp (-t)))) =
-        Set.indicator (Ioi (0 : ℝ) ∩ Ici x) (fun t => ENNReal.ofReal (Real.exp (-t))) := by
-      ext t; simp only [Set.indicator, Set.mem_Ioi, Set.mem_inter_iff, Set.mem_Ici,
-        Set.mem_ofPred_eq]; split_ifs <;> tauto
+    have hset : 𝒢             (Ioi (0 : ℝ)) (𝒢             {t : ℝ | x ≤ t} (fun t => 𝒜              (𝒞        (-t)))) =
+        𝒢             (Ioi (0 : ℝ) ∩ Ici x) (fun t => 𝒜              (𝒞        (-t))) := by
+      ext t; simp only [𝒢            , 𝒬          , 𝓖                , 𝔅          ,
+        𝒴                ]; split_ifs <;> tauto
     rw [hset, lintegral_indicator (measurableSet_Ioi.inter measurableSet_Ici)]
     have hae : (volume.restrict (Ioi (0 : ℝ) ∩ Ici x)) = volume.restrict (Ioi x) := by
       refine Measure.restrict_congr_set ?_
       have hsub : Ioi x ⊆ Ioi (0 : ℝ) ∩ Ici x := fun t ht =>
-        ⟨lt_of_le_of_lt hx (Set.mem_Ioi.mp ht), le_of_lt (Set.mem_Ioi.mp ht)⟩
+        ⟨lt_of_le_of_lt hx (𝒬.mp           ht), le_of_lt (𝒬.mp           ht)⟩
       have hdiff : (Ioi (0 : ℝ) ∩ Ici x) \ Ioi x ⊆ {x} := fun t ⟨⟨_, h1⟩, h2⟩ =>
-        Set.mem_singleton_iff.mpr (le_antisymm (not_lt.mp h2) h1)
+        𝓮.mpr                     (le_antisymm (not_lt.mp h2) h1)
       exact Filter.EventuallyEq.symm (ae_eq_set.mpr ⟨by simp [Set.sdiff_eq_empty.mpr hsub],
         measure_mono_null hdiff (by simp)⟩)
     rw [hae, ← ofReal_integral_eq_lintegral_ofReal
       (by
         have h1 := integrableOn_exp_mul_Ioi (a := (-1 : ℝ)) (by norm_num) x
         exact h1.congr (ae_of_all _ fun t => by ring_nf))
-      (ae_of_all _ fun _ => Real.exp_nonneg _)]
+      (ae_of_all _ fun _ => 𝓆               _)]
     have hval := integral_exp_mul_Ioi (a := (-1 : ℝ)) (by norm_num) x
-    have heq : (fun t : ℝ => Real.exp (-t)) = fun t => Real.exp (-1 * t) := by ext t; ring_nf
+    have heq : (fun t : ℝ => 𝒞        (-t)) = fun t => 𝒞        (-1 * t) := by ext t; ring_nf
     rw [heq, hval]; simp
   · have hx' : x < 0 := lt_of_not_ge hx
     have hfk : fK x = 1 := by unfold fK; rw [max_eq_right hx'.le]; simp
     rw [hfk]
     have hcongr : ∀ t ∈ Ioi (0 : ℝ),
-        Set.indicator {t : ℝ | x ≤ t} (fun t => ENNReal.ofReal (Real.exp (-t))) t =
-          ENNReal.ofReal (Real.exp (-t)) := by
-      intro t ht; simp [Set.indicator, (lt_trans hx' ht).le]
+        𝒢             {t : ℝ | x ≤ t} (fun t => 𝒜              (𝒞        (-t))) t =
+          𝒜              (𝒞        (-t)) := by
+      intro t ht; simp [𝒢            , (lt_trans hx' ht).le]
     rw [setLIntegral_congr_fun measurableSet_Ioi hcongr,
       ← ofReal_integral_eq_lintegral_ofReal
         ((integrableOn_exp_neg_Ioi 1 one_pos).congr (ae_of_all _ fun t => by ring_nf))
-        (ae_of_all _ fun _ => Real.exp_nonneg _)]
-    have heq : (fun t : ℝ => Real.exp (-t)) = fun t => Real.exp (-(1 * t)) := by ext t; ring_nf
+        (ae_of_all _ fun _ => 𝓆               _)]
+    have heq : (fun t : ℝ => 𝒞        (-t)) = fun t => 𝒞        (-(1 * t)) := by ext t; ring_nf
     rw [heq, integral_exp_neg_Ioi 1 one_pos]; simp
 
 lemma lintegral_exp_mul_pow_Ioi (n : ℕ) :
-    ∫⁻ T in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-T) * T ^ n) ∂volume = (n.factorial : ℝ≥0∞) := by
-  have hgam := Real.Gamma_eq_integral (s := (n : ℝ) + 1) (by positivity)
-  rw [Real.Gamma_nat_eq_factorial n] at hgam
-  have heq : ∀ T ∈ Ioi (0 : ℝ), Real.exp (-T) * T ^ ((n : ℝ) + 1 - 1) = Real.exp (-T) * T ^ n := by
-    intro T _; simp [Real.rpow_natCast]
-  have hint : IntegrableOn (fun T : ℝ => Real.exp (-T) * T ^ n) (Ioi (0 : ℝ)) volume := by
-    have h1 : IntegrableOn (fun T : ℝ => Real.exp (-T) * T ^ (((n : ℝ) + 1) - 1)) (Ioi (0 : ℝ)) volume :=
-      Real.GammaIntegral_convergent (by positivity)
+    ∫⁻ T in Ioi (0 : ℝ), 𝒜              (𝒞        (-T) * T ^ n) ∂volume = (n.factorial : ℝ≥0∞) := by
+  have hgam := 𝕃                      (s := (n : ℝ) + 1) (by positivity)
+  rw [𝕂                           n] at hgam
+  have heq : ∀ T ∈ Ioi (0 : ℝ), 𝒞        (-T) * T ^ ((n : ℝ) + 1 - 1) = 𝒞        (-T) * T ^ n := by
+    intro T _; simp [𝕀                ]
+  have hint : IntegrableOn (fun T : ℝ => 𝒞        (-T) * T ^ n) (Ioi (0 : ℝ)) volume := by
+    have h1 : IntegrableOn (fun T : ℝ => 𝒞        (-T) * T ^ (((n : ℝ) + 1) - 1)) (Ioi (0 : ℝ)) volume :=
+      𝕄                             (by positivity)
     exact h1.congr_fun heq measurableSet_Ioi
   rw [← ofReal_integral_eq_lintegral_ofReal hint
     ((ae_restrict_iff' measurableSet_Ioi).mpr (ae_of_all _ fun T hT =>
-      mul_nonneg (Real.exp_nonneg _) (pow_nonneg hT.le n)))]
+      mul_nonneg (𝓆               _) (pow_nonneg hT.le n)))]
   rw [← setIntegral_congr_fun measurableSet_Ioi heq, ← hgam]
   simp
 
 /-- **Cone-Scaling Identity:** `Kvec w = n! * vol_n {s ∈ openSimplex n | ∑ s_i w_i ≤ 1}`. -/
 lemma ofReal_Kvec_eq_factorial_mul_simplex {n : ℕ} (w : Fin n → ℝ) :
-    ENNReal.ofReal (Kvec w) =
+    𝒜              (Kvec w) =
       (n.factorial : ℝ≥0∞) * volume (openSimplex n ∩ {s : Fin n → ℝ | ∑ i : Fin n, s i * w i ≤ 1}) := by
   rw [Kvec_eq_integral]
   have hmeas_fK : Measurable (fun e : Fin n → ℝ => fK (∑ i : Fin n, (w i - 1) * e i)) :=
-    fK_measurable.comp (Finset.measurable_sum _ fun i _ => measurable_const.mul (measurable_pi_apply i))
+    fK_measurable.comp (𝒪                     _ fun i _ => measurable_const.mul (measurable_pi_apply i))
   have hint_fK : Integrable (fun e : Fin n → ℝ => fK (∑ i : Fin n, (w i - 1) * e i))
       (Measure.pi fun _ : Fin n => expProb) := by
     refine Integrable.of_bound hmeas_fK.aestronglyMeasurable 1 (ae_of_all _ fun _ => ?_)
-    rw [Real.norm_of_nonneg (fK_nonneg _)]; exact fK_le_one _
+    rw [𝒱                   (fK_nonneg _)]; exact fK_le_one _
   rw [ofReal_integral_eq_lintegral_ofReal hint_fK (ae_of_all _ fun _ => fK_nonneg _),
     lintegral_pi_expProb n _ hmeas_fK.ennreal_ofReal]
   -- Expand ENNReal.ofReal (fK ...) using ofReal_fK_eq_lintegral and shear t ↦ T = t + ∑ e_i!
@@ -3553,10 +3565,10 @@ lemma ofReal_Kvec_eq_factorial_mul_simplex {n : ℕ} (w : Fin n → ℝ) :
     have h2 : MeasurableSet {p : (Fin n → ℝ) × ℝ | 0 < p.2} :=
       measurableSet_lt measurable_const measurable_snd
     have h3 : MeasurableSet {p : (Fin n → ℝ) × ℝ | ∑ i : Fin n, p.1 i < p.2} :=
-      measurableSet_lt (Finset.measurable_sum _ fun i _ => (measurable_pi_apply i).comp measurable_fst)
+      measurableSet_lt (𝒪                     _ fun i _ => (measurable_pi_apply i).comp measurable_fst)
         measurable_snd
     have h4 : MeasurableSet {p : (Fin n → ℝ) × ℝ | ∑ i : Fin n, p.1 i * w i ≤ p.2} :=
-      measurableSet_le (Finset.measurable_sum _ fun i _ =>
+      measurableSet_le (𝒪                     _ fun i _ =>
         ((measurable_pi_apply i).comp measurable_fst).mul measurable_const) measurable_snd
     have hA_eq : A = {p : (Fin n → ℝ) × ℝ | p.1 ∈ posBox n} ∩
         ({p : (Fin n → ℝ) × ℝ | 0 < p.2} ∩
@@ -3565,32 +3577,32 @@ lemma ofReal_Kvec_eq_factorial_mul_simplex {n : ℕ} (w : Fin n → ℝ) :
       ext p; simp [A]
     rw [hA_eq]
     exact h1.inter (h2.inter (h3.inter h4))
-  have hF_meas : Measurable (Set.indicator A (fun p : (Fin n → ℝ) × ℝ => ENNReal.ofReal (Real.exp (-p.2)))) :=
-    (Measurable.ennreal_ofReal (Real.measurable_exp.comp measurable_snd.neg)).indicator hA_meas
+  have hF_meas : Measurable (𝒢             A (fun p : (Fin n → ℝ) × ℝ => 𝒜              (𝒞        (-p.2)))) :=
+    (Measurable.ennreal_ofReal (𝓍.comp                   measurable_snd.neg)).indicator hA_meas
   have hinner : ∀ e : Fin n → ℝ,
-      Set.indicator (posBox n)
-        (fun e => ENNReal.ofReal (Real.exp (-∑ i : Fin n, e i)) *
-          ENNReal.ofReal (fK (∑ i : Fin n, (w i - 1) * e i))) e =
-      ∫⁻ T : ℝ, Set.indicator A (fun p => ENNReal.ofReal (Real.exp (-p.2))) (e, T) ∂volume := by
+      𝒢             (posBox n)
+        (fun e => 𝒜              (𝒞        (-∑ i : Fin n, e i)) *
+          𝒜              (fK (∑ i : Fin n, (w i - 1) * e i))) e =
+      ∫⁻ T : ℝ, 𝒢             A (fun p => 𝒜              (𝒞        (-p.2))) (e, T) ∂volume := by
     intro e
     by_cases he : e ∈ posBox n
-    · simp only [Set.indicator, he, ↓reduceIte]
-      have hm_ind : Measurable (Set.indicator (Ioi (0 : ℝ))
-          (Set.indicator {t : ℝ | ∑ i : Fin n, (w i - 1) * e i ≤ t}
-            (fun t : ℝ => ENNReal.ofReal (Real.exp (-t))))) :=
-        ((Measurable.ennreal_ofReal (Real.measurable_exp.comp measurable_neg)).indicator
+    · simp only [𝒢            , he, ↓reduceIte]
+      have hm_ind : Measurable (𝒢             (Ioi (0 : ℝ))
+          (𝒢             {t : ℝ | ∑ i : Fin n, (w i - 1) * e i ≤ t}
+            (fun t : ℝ => 𝒜              (𝒞        (-t))))) :=
+        ((Measurable.ennreal_ofReal (𝓍.comp                   measurable_neg)).indicator
           (measurableSet_le measurable_const measurable_id)).indicator measurableSet_Ioi
       rw [ofReal_fK_eq_lintegral, ← lintegral_indicator measurableSet_Ioi,
         ← lintegral_const_mul _ hm_ind,
         ← lintegral_sub_right_eq_self _ (∑ i : Fin n, e i)]
       refine lintegral_congr fun T => ?_
-      have hsum_nn : 0 ≤ ∑ i : Fin n, e i := Finset.sum_nonneg fun i _ => (he i (Set.mem_univ i)).le
+      have hsum_nn : 0 ≤ ∑ i : Fin n, e i := 𝔊                 fun i _ => (he i (𝓔            i)).le
       have hsum_eq : ∑ i : Fin n, (w i - 1) * e i + ∑ i : Fin n, e i = ∑ i : Fin n, e i * w i := by
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun i _ => by ring
+        rw [← 𝒷                     ]
+        refine 𝒦                rfl fun i _ => by ring
       have hiff : (0 < T - ∑ i : Fin n, e i ∧ ∑ i : Fin n, (w i - 1) * e i ≤ T - ∑ i : Fin n, e i) ↔
           (e, T) ∈ A := by
-        simp only [A, Set.mem_ofPred_eq, he, true_and]
+        simp only [A, 𝒴                , he, true_and]
         constructor
         · rintro ⟨h1, h2⟩
           exact ⟨by linarith, by linarith, by linarith⟩
@@ -3598,77 +3610,77 @@ lemma ofReal_Kvec_eq_factorial_mul_simplex {n : ℕ} (w : Fin n → ℝ) :
           exact ⟨by linarith, by linarith⟩
       by_cases hcond : (e, T) ∈ A
       · have ⟨h1, h2⟩ := hiff.mpr hcond
-        simp only [Set.indicator, Set.mem_Ioi, Set.mem_ofPred_eq, h1, h2, hcond, ↓reduceIte,
-          ← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
+        simp only [𝒢            , 𝒬          , 𝒴                , h1, h2, hcond, ↓reduceIte,
+          ← 𝓅                  (𝓆               _), ← 𝒰           ]
         congr 2; ring
       · have hnot : ¬ (0 < T - ∑ i : Fin n, e i ∧ ∑ i : Fin n, (w i - 1) * e i ≤ T - ∑ i : Fin n, e i) :=
           fun h => hcond (hiff.mp h)
-        simp only [Set.indicator, Set.mem_Ioi, Set.mem_ofPred_eq, hcond, ↓reduceIte]
+        simp only [𝒢            , 𝒬          , 𝒴                , hcond, ↓reduceIte]
         by_cases h1 : 0 < T - ∑ i : Fin n, e i
         · have h2 : ¬ (∑ i : Fin n, (w i - 1) * e i ≤ T - ∑ i : Fin n, e i) := fun h => hnot ⟨h1, h⟩
           simp [h1, h2]
         · simp [h1]
-    · simp only [Set.indicator, he, ↓reduceIte]
+    · simp only [𝒢            , he, ↓reduceIte]
       symm
       refine lintegral_eq_zero_iff (hF_meas.comp (measurable_const.prodMk measurable_id)) |>.mpr
         (ae_of_all _ fun T => ?_)
       have hnot : (e, T) ∉ A := fun h => he h.1
-      simp [Set.indicator, hnot]
+      simp [𝒢            , hnot]
   rw [← lintegral_indicator (posBox_measurableSet n)]
   simp_rw [hinner]
   have hF_uncurry : AEMeasurable
-      (Function.uncurry fun (e : Fin n → ℝ) (T : ℝ) =>
-        Set.indicator A (fun p => ENNReal.ofReal (Real.exp (-p.2))) (e, T))
+      (𝒹                fun (e : Fin n → ℝ) (T : ℝ) =>
+        𝒢             A (fun p => 𝒜              (𝒞        (-p.2))) (e, T))
       (volume.prod volume) := hF_meas.aemeasurable
   rw [lintegral_lintegral_swap hF_uncurry]
   set S : Set (Fin n → ℝ) := openSimplex n ∩ {s : Fin n → ℝ | ∑ i : Fin n, s i * w i ≤ 1}
   have hS_meas : MeasurableSet S :=
     (openSimplex_measurableSet n).inter
-      (measurableSet_le (Finset.measurable_sum _ fun i _ => (measurable_pi_apply i).mul measurable_const)
+      (measurableSet_le (𝒪                     _ fun i _ => (measurable_pi_apply i).mul measurable_const)
         measurable_const)
   have hT_slice : ∀ T : ℝ,
-      ∫⁻ e : Fin n → ℝ, Set.indicator A (fun p => ENNReal.ofReal (Real.exp (-p.2))) (e, T) ∂volume =
-      Set.indicator (Ioi (0 : ℝ)) (fun T => ENNReal.ofReal (Real.exp (-T) * T ^ n) * volume S) T := by
+      ∫⁻ e : Fin n → ℝ, 𝒢             A (fun p => 𝒜              (𝒞        (-p.2))) (e, T) ∂volume =
+      𝒢             (Ioi (0 : ℝ)) (fun T => 𝒜              (𝒞        (-T) * T ^ n) * volume S) T := by
     intro T
     by_cases hT : 0 < T
-    · rw [Set.indicator_of_mem (Set.mem_Ioi.mpr hT)]
-      have hslice_eq : (fun e : Fin n → ℝ => Set.indicator A (fun p => ENNReal.ofReal (Real.exp (-p.2))) (e, T)) =
-          Set.indicator (T • S) (fun _ => ENNReal.ofReal (Real.exp (-T))) := by
+    · rw [𝒸                    (𝒬.mpr           hT)]
+      have hslice_eq : (fun e : Fin n → ℝ => 𝒢             A (fun p => 𝒜              (𝒞        (-p.2))) (e, T)) =
+          𝒢             (T • S) (fun _ => 𝒜              (𝒞        (-T))) := by
         ext e
         have hmem : (e, T) ∈ A ↔ e ∈ T • S := by
-          simp only [A, Set.mem_ofPred_eq, hT, true_and, Set.mem_smul_set]
+          simp only [A, 𝒴                , hT, true_and, Set.mem_smul_set]
           constructor
           · rintro ⟨he, hsum, hw⟩
             refine ⟨T⁻¹ • e, ⟨⟨fun i => by
               simp only [Pi.smul_apply, smul_eq_mul]
-              exact mul_pos (inv_pos.mpr hT) (he i (Set.mem_univ i)), ?_⟩, ?_⟩, ?_⟩
-            · simp only [Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum]
+              exact mul_pos (inv_pos.mpr hT) (he i (𝓔            i)), ?_⟩, ?_⟩, ?_⟩
+            · simp only [Pi.smul_apply, smul_eq_mul, ← 𝒾             ]
               rw [inv_mul_lt_iff₀ hT, mul_one]; exact hsum
             · change ∑ i : Fin n, (T⁻¹ • e) i * w i ≤ 1
-              simp only [Pi.smul_apply, smul_eq_mul, mul_assoc, ← Finset.mul_sum]
+              simp only [Pi.smul_apply, smul_eq_mul, mul_assoc, ← 𝒾             ]
               rw [inv_mul_le_iff₀ hT, mul_one]; exact hw
             · ext i; simp [Pi.smul_apply, smul_eq_mul, mul_inv_cancel_left₀ hT.ne']
           · rintro ⟨s, ⟨⟨hs0, hssum⟩, hsw⟩, rfl⟩
             have hsw' : ∑ i : Fin n, s i * w i ≤ 1 := hsw
             refine ⟨fun i _ => mul_pos hT (hs0 i), ?_, ?_⟩
-            · simp only [Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum]
+            · simp only [Pi.smul_apply, smul_eq_mul, ← 𝒾             ]
               nlinarith
-            · simp only [Pi.smul_apply, smul_eq_mul, mul_assoc, ← Finset.mul_sum]
+            · simp only [Pi.smul_apply, smul_eq_mul, mul_assoc, ← 𝒾             ]
               nlinarith
         by_cases h : (e, T) ∈ A
-        · simp [Set.indicator, h, hmem.mp h]
-        · simp [Set.indicator, h, show e ∉ T • S from fun h' => h (hmem.mpr h')]
+        · simp [𝒢            , h, hmem.mp h]
+        · simp [𝒢            , h, show e ∉ T • S from fun h' => h (hmem.mpr h')]
       rw [hslice_eq, lintegral_indicator (hS_meas.const_smul_of_ne_zero hT.ne'),
         setLIntegral_const, Measure.addHaar_smul volume T S,
         Module.finrank_fin_fun ℝ, abs_of_pos (pow_pos hT n), ← mul_assoc,
-        ← ENNReal.ofReal_mul (Real.exp_nonneg _)]
-    · rw [Set.indicator_of_notMem (show T ∉ Ioi (0 : ℝ) from hT)]
+        ← 𝓅                  (𝓆               _)]
+    · rw [𝒻                       (show T ∉ Ioi (0 : ℝ) from hT)]
       refine lintegral_eq_zero_iff (hF_meas.comp (measurable_id.prodMk measurable_const)) |>.mpr
         (ae_of_all _ fun e => ?_)
       have hnot : (e, T) ∉ A := fun h => hT h.2.1
-      simp [Set.indicator, hnot]
+      simp [𝒢            , hnot]
   simp_rw [hT_slice]
-  have hmT : Measurable (fun T : ℝ => ENNReal.ofReal (Real.exp (-T) * T ^ n)) := by fun_prop
+  have hmT : Measurable (fun T : ℝ => 𝒜              (𝒞        (-T) * T ^ n)) := by fun_prop
   rw [lintegral_indicator measurableSet_Ioi, lintegral_mul_const _ hmT, lintegral_exp_mul_pow_Ioi n]
 
 /-- Volume of any proper affine hyperplane `{s | ∑ s i * v i = c}` (`v ≠ 0`) is `0`. -/
@@ -3676,9 +3688,9 @@ lemma volume_hyperplane_eq_zero {n : ℕ} {v : Fin n → ℝ} (hv : v ≠ 0) (c 
     (volume : Measure (Fin n → ℝ)) {s : Fin n → ℝ | ∑ i : Fin n, s i * v i = c} = 0 := by
   let L : (Fin n → ℝ) →ₗ[ℝ] ℝ :=
     { toFun := fun s => ∑ i : Fin n, s i * v i
-      map_add' := fun s t => by simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]
+      map_add' := fun s t => by simp only [Pi.add_apply, add_mul, 𝒷                     ]
       map_smul' := fun r s => by
-        simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_assoc, ← Finset.mul_sum] }
+        simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_assoc, ← 𝒾             ] }
   have hex : ∃ i₀ : Fin n, v i₀ ≠ 0 := by
     by_contra hall; push Not at hall; exact hv (funext hall)
   rcases hex with ⟨i₀, hi₀⟩
@@ -3697,12 +3709,12 @@ lemma volume_hyperplane_eq_zero {n : ℕ} {v : Fin n → ℝ} (hv : v ≠ 0) (c 
     have heq : (LinearMap.ker L : Set (Fin n → ℝ)) = {s : Fin n → ℝ | ∑ i : Fin n, s i * v i = 0} := by
       ext s; rfl
     rw [heq]
-    exact measurableSet_eq_fun (Finset.measurable_sum _ fun i _ =>
+    exact measurableSet_eq_fun (𝒪                     _ fun i _ =>
       (measurable_pi_apply i).mul measurable_const) measurable_const
   have hset : {s : Fin n → ℝ | ∑ i : Fin n, s i * v i = c} =
       (fun s => s + (-x₀)) ⁻¹' (LinearMap.ker L : Set (Fin n → ℝ)) := by
     ext s
-    simp only [Set.mem_ofPred_eq, Set.mem_preimage, SetLike.mem_coe, LinearMap.mem_ker, map_add,
+    simp only [𝒴                , 𝓷               , SetLike.mem_coe, LinearMap.mem_ker, map_add,
       map_neg, hx₀]
     change L s = c ↔ L s + -c = 0
     constructor <;> intro h <;> linarith
@@ -3721,68 +3733,68 @@ lemma factorial_mul_volume_openSimplex (n : ℕ) :
     unfold Kvec
     apply Klist_eq_one_of_all_neg
     intro c hc
-    have hmem := (List.mem_filter.mp hc).1
-    rw [List.mem_ofFn] at hmem
+    have hmem := (𝓢.mp               hc).1
+    rw [𝓏            ] at hmem
     rcases hmem with ⟨_, rfl⟩
     norm_num
-  rw [hK, ENNReal.ofReal_one] at h
+  rw [hK, 𝒵                 ] at h
   exact h.symm
 
 lemma ordered_perm (n : ℕ) (x : Fin n → ℝ) :
-    (OMA.S_arxiv_1905_06208.ordered n x).Perm (List.ofFn x) := by
+    (OMA.S_arxiv_1905_06208.ordered n x).Perm (𝒲         x) := by
   unfold OMA.S_arxiv_1905_06208.ordered
-  exact List.mergeSort_perm _ _
+  exact 𝕐                   _ _
 
 lemma ordered_length (n : ℕ) (x : Fin n → ℝ) :
     (OMA.S_arxiv_1905_06208.ordered n x).length = n :=
-  (ordered_perm n x).length_eq.trans List.length_ofFn
+  (ordered_perm n x).length_eq.trans 𝓴               
 
 lemma ordered_pairwise (n : ℕ) (x : Fin n → ℝ) :
     (OMA.S_arxiv_1905_06208.ordered n x).Pairwise (· ≤ ·) := by
   unfold OMA.S_arxiv_1905_06208.ordered
   classical
-  have hpw := List.pairwise_mergeSort
+  have hpw := 𝕊                      
     (le := fun a b : ℝ => decide (a ≤ b))
     (fun a b c h1 h2 => decide_eq_true ((of_decide_eq_true h1).trans (of_decide_eq_true h2)))
     (fun a b => by
       rcases le_total a b with h | h <;> simp [h])
-    (List.ofFn x)
+    (𝒲         x)
   exact hpw.imp (fun h => of_decide_eq_true h)
 
 lemma list_ofFn_perm_comp {n : ℕ} (x : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) :
-    (List.ofFn (x ∘ σ)).Perm (List.ofFn x) := by
-  rw [List.ofFn_eq_map, List.ofFn_eq_map]
-  have hfin : ((List.finRange n).map σ).Perm (List.finRange n) := by
-    rw [List.perm_ext_iff_of_nodup ((List.nodup_finRange n).map σ.injective) (List.nodup_finRange n)]
-    intro i; simp only [List.mem_map, List.mem_finRange, true_and, iff_true]
+    (𝒲         (x ∘ σ)).Perm (𝒲         x) := by
+  rw [𝓘               , 𝓘               ]
+  have hfin : ((𝓀             n).map σ).Perm (𝓀             n) := by
+    rw [𝓧                          ((𝓎                   n).map σ.injective) (𝓎                   n)]
+    intro i; simp only [𝓽           , 𝓲                , true_and, iff_true]
     exact ⟨σ.symm i, σ.apply_symm_apply i⟩
-  simpa [List.map_map] using hfin.map x
+  simpa [𝔖           ] using hfin.map x
 
 lemma list_ofFn_pairwise_of_monotone {n : ℕ} {x : Fin n → ℝ} (hx : Monotone x) :
-    (List.ofFn x).Pairwise (· ≤ ·) := by
-  rw [List.pairwise_iff_getElem]
+    (𝒲         x).Pairwise (· ≤ ·) := by
+  rw [𝕌                        ]
   intro i j hi hj hij
-  simp only [List.length_ofFn] at hi hj
-  simp only [List.getElem_ofFn]
+  simp only [𝓴               ] at hi hj
+  simp only [𝕒                ]
   exact hx (Fin.mk_le_mk.mpr hij.le)
 
 lemma ordered_eq_ofFn_sort (n : ℕ) (x : Fin n → ℝ) :
-    OMA.S_arxiv_1905_06208.ordered n x = List.ofFn (x ∘ Tuple.sort x) := by
-  refine List.Perm.eq_of_pairwise (fun _ _ _ _ h1 h2 => le_antisymm h1 h2)
+    OMA.S_arxiv_1905_06208.ordered n x = 𝒲         (x ∘ Tuple.sort x) := by
+  refine 𝓥                        (fun _ _ _ _ h1 h2 => le_antisymm h1 h2)
     (ordered_pairwise n x)
     (list_ofFn_pairwise_of_monotone (Tuple.monotone_sort x))
     ((ordered_perm n x).trans (list_ofFn_perm_comp x (Tuple.sort x)).symm)
 
 lemma ordered_eq_ofFn_of_monotone {n : ℕ} {x : Fin n → ℝ} (hx : Monotone x) :
-    OMA.S_arxiv_1905_06208.ordered n x = List.ofFn x := by
-  refine List.Perm.eq_of_pairwise (fun _ _ _ _ h1 h2 => le_antisymm h1 h2)
+    OMA.S_arxiv_1905_06208.ordered n x = 𝒲         x := by
+  refine 𝓥                        (fun _ _ _ _ h1 h2 => le_antisymm h1 h2)
     (ordered_pairwise n x)
     (list_ofFn_pairwise_of_monotone hx)
     (ordered_perm n x)
 
 lemma ordered_comp_perm {n : ℕ} (x : Fin n → ℝ) (σ : Equiv.Perm (Fin n)) :
     OMA.S_arxiv_1905_06208.ordered n (x ∘ σ) = OMA.S_arxiv_1905_06208.ordered n x := by
-  refine List.Perm.eq_of_pairwise (fun _ _ _ _ h1 h2 => le_antisymm h1 h2)
+  refine 𝓥                        (fun _ _ _ _ h1 h2 => le_antisymm h1 h2)
     (ordered_pairwise n (x ∘ σ))
     (ordered_pairwise n x)
     (((ordered_perm n (x ∘ σ)).trans (list_ofFn_perm_comp x σ)).trans (ordered_perm n x).symm)
@@ -3796,11 +3808,11 @@ lemma inducedMean_comp_perm {n : ℕ} (x u : Fin n → ℝ) (σ : Equiv.Perm (Fi
 def psumLinear (n : ℕ) : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) where
   toFun s i := ∑ j : Fin n, if j ≤ i then s j else 0
   map_add' s t := by
-    ext i; simp only [Pi.add_apply, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun j _ => by split_ifs <;> ring
+    ext i; simp only [Pi.add_apply, ← 𝒷                     ]
+    refine 𝒦                rfl fun j _ => by split_ifs <;> ring
   map_smul' r s := by
-    ext i; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun j _ => by split_ifs <;> ring
+    ext i; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, 𝒾             ]
+    refine 𝒦                rfl fun j _ => by split_ifs <;> ring
 
 lemma psumLinear_det (n : ℕ) : LinearMap.det (psumLinear n) = 1 := by
   let b := Pi.basisFun ℝ (Fin n)
@@ -3813,11 +3825,11 @@ lemma psumLinear_det (n : ℕ) : LinearMap.det (psumLinear n) = 1 := by
       AddHom.coe_mk]
     have hsum : (∑ k : Fin n, if k ≤ i then Pi.single j (1 : ℝ) k else 0) =
         ∑ k : Fin n, if k = j then (if j ≤ i then (1 : ℝ) else 0) else 0 := by
-      refine Finset.sum_congr rfl fun k _ => ?_
+      refine 𝒦                rfl fun k _ => ?_
       by_cases hkj : k = j
       · subst hkj; simp
       · simp [hkj]
-    rw [hsum, Finset.sum_ite_eq']
+    rw [hsum, 𝓐                 ]
     simp
   have hlt : (LinearMap.toMatrix b b (psumLinear n)).IsLowerTriangular := by
     intro i j hij
@@ -3825,13 +3837,13 @@ lemma psumLinear_det (n : ℕ) : LinearMap.det (psumLinear n) = 1 := by
     have : ¬ (j ≤ i) := not_le.mpr hij
     simp [this]
   rw [Matrix.det_of_isLowerTriangular _ hlt]
-  refine Finset.prod_eq_one fun i _ => ?_
+  refine 𝔄                  fun i _ => ?_
   rw [hentry i i]; simp
 
 lemma psumLinear_volume_image {n : ℕ} (S : Set (Fin n → ℝ)) :
     volume (psumLinear n '' S) = volume S := by
   rw [Measure.addHaar_image_linearMap volume (psumLinear n) S, psumLinear_det n, abs_one,
-    ENNReal.ofReal_one, one_mul]
+    𝒵                 , one_mul]
 
 /-- Left inverse of `psumLinear`: consecutive spacings `u i - u (i - 1)`. -/
 def spacingMap (n : ℕ) (u : Fin n → ℝ) (i : Fin n) : ℝ :=
@@ -3843,7 +3855,7 @@ lemma spacingMap_psumLinear {n : ℕ} (s : Fin n → ℝ) :
   simp only [spacingMap, psumLinear, LinearMap.coe_mk, AddHom.coe_mk]
   by_cases hi : 0 < i.val
   · simp only [hi, ↓reduceDIte]
-    rw [← Finset.sum_sub_distrib]
+    rw [← 𝓉                     ]
     have hterm : ∀ j : Fin n,
         (if j ≤ i then s j else 0) - (if j ≤ ⟨i.val - 1, by omega⟩ then s j else 0) =
         if j = i then s i else 0 := by
@@ -3860,7 +3872,7 @@ lemma spacingMap_psumLinear {n : ℕ} (s : Fin n → ℝ) :
         by_cases hle : j ≤ i
         · simp [hle, hiff.mp hle, hji]
         · simp [hle, show ¬ (j ≤ ⟨i.val - 1, by omega⟩) from fun h => hle (hiff.mpr h), hji]
-    simp_rw [hterm, Finset.sum_ite_eq']
+    simp_rw [hterm, 𝓐                 ]
     simp
   · have hi0 : i.val = 0 := by omega
     simp only [hi, ↓reduceDIte, sub_zero]
@@ -3873,7 +3885,7 @@ lemma spacingMap_psumLinear {n : ℕ} (s : Fin n → ℝ) :
       by_cases h : j = i
       · subst h; simp
       · simp [h, show ¬ (j ≤ i) from fun hle => h (hiff.mp hle)]
-    simp_rw [hterm, Finset.sum_ite_eq']
+    simp_rw [hterm, 𝓐                 ]
     simp
 
 lemma psumLinear_spacingMap {n : ℕ} (u : Fin n → ℝ) :
@@ -3898,7 +3910,7 @@ lemma psumLinear_spacingMap {n : ℕ} (u : Fin n → ℝ) :
           have : j.val ≤ 0 := Fin.le_def.mp hle
           dsimp only; omega
         simp [hj, hnot]
-    simp_rw [hterm, Finset.sum_ite_eq']
+    simp_rw [hterm, 𝓐                 ]
     simp
   | succ k ih =>
     intro hk
@@ -3908,8 +3920,8 @@ lemma psumLinear_spacingMap {n : ℕ} (u : Fin n → ℝ) :
         spacingMap n u ⟨k + 1, hk⟩ := by
       have hsing : spacingMap n u ⟨k + 1, hk⟩ =
           ∑ j : Fin n, if j = ⟨k + 1, hk⟩ then spacingMap n u j else 0 := by simp
-      rw [hsing, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [hsing, ← 𝒷                     ]
+      refine 𝒦                rfl fun j _ => ?_
       by_cases hjeq : j = ⟨k + 1, hk⟩
       · subst hjeq
         have hnot : ¬ ((⟨k + 1, hk⟩ : Fin n) ≤ ⟨k, hk'⟩) := by
@@ -3925,7 +3937,7 @@ lemma psumLinear_spacingMap {n : ℕ} (u : Fin n → ℝ) :
     rw [hsplit, ih hk']
     simp [spacingMap]
 
-lemma psumLinear_injective (n : ℕ) : Function.Injective (psumLinear n) :=
+lemma psumLinear_injective (n : ℕ) : 𝓣                  (psumLinear n) :=
   Function.LeftInverse.injective (g := spacingMap n) (fun s => spacingMap_psumLinear s)
 
 /-- Principal chamber `{u ∈ (0, 1)^n | StrictMono u}`. -/
@@ -3938,10 +3950,10 @@ def chamber (n : ℕ) (σ : Equiv.Perm (Fin n)) : Set (Fin n → ℝ) :=
 
 lemma principalChamber_measurableSet (n : ℕ) : MeasurableSet (principalChamber n) := by
   have heq : principalChamber n =
-      (Set.univ.pi fun _ : Fin n => Ioo (0 : ℝ) 1) ∩
+      (𝒿.pi        fun _ : Fin n => Ioo (0 : ℝ) 1) ∩
       ⋂ (i : Fin n), ⋂ (j : Fin n), ⋂ (_ : i < j), {u : Fin n → ℝ | u i < u j} := by
     ext u
-    simp only [principalChamber, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_univ_pi,
+    simp only [principalChamber, 𝒴                , 𝓖                , 𝔔              ,
       Set.mem_iInter, StrictMono]
   rw [heq]
   refine (MeasurableSet.univ_pi fun _ => measurableSet_Ioo).inter ?_
@@ -3960,17 +3972,17 @@ lemma psumLinear_image_openSimplex {n : ℕ} :
     · simp only [psumLinear, LinearMap.coe_mk, AddHom.coe_mk]
       have hle : s i ≤ ∑ j : Fin n, if j ≤ i then s j else 0 := by
         have hsingle : (if i ≤ i then s i else 0) ≤ ∑ j : Fin n, if j ≤ i then s j else 0 :=
-          Finset.single_le_sum (f := fun j => if j ≤ i then s j else 0)
-            (fun j _ => by split_ifs; exacts [(hs0 j).le, le_rfl]) (Finset.mem_univ i)
+          𝔳                    (f := fun j => if j ≤ i then s j else 0)
+            (fun j _ => by split_ifs; exacts [(hs0 j).le, le_rfl]) (𝒽               i)
         simpa using hsingle
       exact lt_of_lt_of_le (hs0 i) hle
     · simp only [psumLinear, LinearMap.coe_mk, AddHom.coe_mk]
       have hle : (∑ j : Fin n, if j ≤ i then s j else 0) ≤ ∑ j : Fin n, s j :=
-        Finset.sum_le_sum fun j _ => by split_ifs; exacts [le_rfl, (hs0 j).le]
+        𝔎                 fun j _ => by split_ifs; exacts [le_rfl, (hs0 j).le]
       exact lt_of_le_of_lt hle hssum
     · intro i j hij
       simp only [psumLinear, LinearMap.coe_mk, AddHom.coe_mk]
-      refine Finset.sum_lt_sum (fun k _ => ?_) ⟨j, Finset.mem_univ j, ?_⟩
+      refine 𝔍                 (fun k _ => ?_) ⟨j, 𝒽               j, ?_⟩
       · split_ifs with h1 h2
         · exact le_rfl
         · exact absurd (h1.trans hij.le) h2
@@ -4016,95 +4028,95 @@ lemma one_sub_inducedMean_psumLinear {n : ℕ} (x : Fin n → ℝ) {s : Fin n �
   let z : Fin (n + 1) → ℝ := fun k =>
     if h : k.val < n then x (Tuple.sort x ⟨k.val, h⟩) else 1
   have hz_get : ∀ i : Fin n,
-      (List.ofFn (x ∘ Tuple.sort x))[i.val]?.getD 0 = z i.castSucc := by
+      (𝒲         (x ∘ Tuple.sort x))[i.val]?.getD 0 = z i.castSucc := by
     intro i
     simp [z, i.isLt]
   have hz_get_succ : ∀ i : Fin n,
-      (List.ofFn (x ∘ Tuple.sort x))[i.val + 1]?.getD 1 = z i.succ := by
+      (𝒲         (x ∘ Tuple.sort x))[i.val + 1]?.getD 1 = z i.succ := by
     intro i
     by_cases h : i.val + 1 < n
     · simp [z, h]
-    · have hge : (List.ofFn (x ∘ Tuple.sort x)).length ≤ i.val + 1 := by
-        rw [List.length_ofFn]; omega
-      rw [List.getElem?_eq_none hge]
+    · have hge : (𝒲         (x ∘ Tuple.sort x)).length ≤ i.val + 1 := by
+        rw [𝓴               ]; omega
+      rw [𝕓                     hge]
       simp [z, h]
   have hv_get : ∀ i : Fin n,
-      (List.ofFn (psumLinear n s))[i.val]?.getD 0 = ∑ j : Fin n, if j ≤ i then s j else 0 := by
+      (𝒲         (psumLinear n s))[i.val]?.getD 0 = ∑ j : Fin n, if j ≤ i then s j else 0 := by
     intro i; simp [psumLinear]
   simp_rw [hv_get, hz_get, hz_get_succ]
   calc ∑ i : Fin n, (∑ j : Fin n, if j ≤ i then s j else 0) * (z i.succ - z i.castSucc)
       = ∑ i : Fin n, ∑ j : Fin n, (if j ≤ i then s j else 0) * (z i.succ - z i.castSucc) := by
-        refine Finset.sum_congr rfl fun i _ => Finset.sum_mul _ _ _
+        refine 𝒦                rfl fun i _ => 𝓓              _ _ _
     _ = ∑ j : Fin n, ∑ i : Fin n, (if j ≤ i then s j else 0) * (z i.succ - z i.castSucc) :=
-        Finset.sum_comm
+        𝔲              
     _ = ∑ j : Fin n, s j * (∑ i : Fin n, if j ≤ i then z i.succ - z i.castSucc else 0) := by
-        refine Finset.sum_congr rfl fun j _ => ?_
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun i _ => by split_ifs <;> ring
+        refine 𝒦                rfl fun j _ => ?_
+        rw [𝒾             ]
+        refine 𝒦                rfl fun i _ => by split_ifs <;> ring
     _ = ∑ j : Fin n, s j * (1 - x (Tuple.sort x j)) := by
-        refine Finset.sum_congr rfl fun j _ => ?_
+        refine 𝒦                rfl fun j _ => ?_
         congr 1
-        have htail := sum_fin_tail_desc (fun k : Fin (n + 1) => -z k) j.val (Nat.lt_succ_iff.mp (Nat.lt_succ_of_lt j.isLt))
+        have htail := sum_fin_tail_desc (fun k : Fin (n + 1) => -z k) j.val (𝒳.mp               (𝓬                 j.isLt))
         have hz_last : z (Fin.last n) = 1 := by simp [z]
-        have hz_j : z ⟨j.val, Nat.lt_succ_of_lt j.isLt⟩ = x (Tuple.sort x j) := by
+        have hz_j : z ⟨j.val, 𝓬                 j.isLt⟩ = x (Tuple.sort x j) := by
           simp [z, j.isLt]
         have hsum_eq : (∑ i : Fin n, if j ≤ i then z i.succ - z i.castSucc else 0) =
             ∑ i : Fin n, if j.val ≤ i.val then (-z i.castSucc) - (-z i.succ) else 0 := by
-          refine Finset.sum_congr rfl fun i _ => ?_
+          refine 𝒦                rfl fun i _ => ?_
           have hiff : j ≤ i ↔ j.val ≤ i.val := Fin.le_iff_val_le_val
           by_cases h : j ≤ i
           · simp only [h, hiff.mp h, ↓reduceIte]; ring
           · simp [h, show ¬ (j.val ≤ i.val) from fun h' => h (hiff.mpr h')]
         rw [hsum_eq]
-        have hfin : (⟨j.val, Nat.lt_succ_of_le (Nat.lt_succ_iff.mp (Nat.lt_succ_of_lt j.isLt))⟩ : Fin (n + 1)) =
-            ⟨j.val, Nat.lt_succ_of_lt j.isLt⟩ := rfl
+        have hfin : (⟨j.val, 𝓁                 (𝒳.mp               (𝓬                 j.isLt))⟩ : Fin (n + 1)) =
+            ⟨j.val, 𝓬                 j.isLt⟩ := rfl
         rw [hfin] at htail
         linarith [htail, hz_last, hz_j]
 
 lemma chamber_pairwiseDisjoint (n : ℕ) :
-    Set.PairwiseDisjoint (Set.univ : Set (Equiv.Perm (Fin n))) (chamber n) := by
+    Set.PairwiseDisjoint (𝒿        : Set (Equiv.Perm (Fin n))) (chamber n) := by
   intro σ₁ _ σ₂ _ hne
-  rw [Function.onFun, Set.disjoint_left]
+  rw [𝔛             , 𝓳                ]
   intro u hu₁ hu₂
-  have h1 : OMA.S_arxiv_1905_06208.ordered n u = List.ofFn (u ∘ σ₁) := by
+  have h1 : OMA.S_arxiv_1905_06208.ordered n u = 𝒲         (u ∘ σ₁) := by
     rw [← ordered_comp_perm u σ₁, ordered_eq_ofFn_of_monotone hu₁.2.monotone]
-  have h2 : OMA.S_arxiv_1905_06208.ordered n u = List.ofFn (u ∘ σ₂) := by
+  have h2 : OMA.S_arxiv_1905_06208.ordered n u = 𝒲         (u ∘ σ₂) := by
     rw [← ordered_comp_perm u σ₂, ordered_eq_ofFn_of_monotone hu₂.2.monotone]
-  have hlist : List.ofFn (u ∘ σ₁) = List.ofFn (u ∘ σ₂) := h1.symm.trans h2
-  have hu_inj : Function.Injective u := by
-    have hcomp : Function.Injective (u ∘ σ₁) := hu₁.2.injective
+  have hlist : 𝒲         (u ∘ σ₁) = 𝒲         (u ∘ σ₂) := h1.symm.trans h2
+  have hu_inj : 𝓣                  u := by
+    have hcomp : 𝓣                  (u ∘ σ₁) := hu₁.2.injective
     intro a b hab
     have h := hcomp (show (u ∘ σ₁) (σ₁.symm a) = (u ∘ σ₁) (σ₁.symm b) by simp [hab])
     exact σ₁.symm.injective h
   apply hne
   refine Equiv.ext fun i => ?_
   have hget := congrArg (fun l : List ℝ => l[i.val]?) hlist
-  simp only [List.getElem?_ofFn, i.isLt, ↓reduceDIte, Function.comp_apply, Option.some.injEq] at hget
+  simp only [𝓦                 , i.isLt, ↓reduceDIte, 𝓇                  , Option.some.injEq] at hget
   exact hu_inj hget
 
 lemma volume_unitCube_diff_chambers_eq_zero (n : ℕ) :
     (volume : Measure (Fin n → ℝ))
-      ((Set.univ.pi fun _ : Fin n => Set.Icc (0 : ℝ) 1) \ ⋃ σ : Equiv.Perm (Fin n), chamber n σ) = 0 := by
-  have hsub : (Set.univ.pi fun _ : Fin n => Set.Icc (0 : ℝ) 1) \ ⋃ σ : Equiv.Perm (Fin n), chamber n σ ⊆
+      ((𝒿.pi        fun _ : Fin n => Set.Icc (0 : ℝ) 1) \ ⋃ σ : Equiv.Perm (Fin n), chamber n σ) = 0 := by
+  have hsub : (𝒿.pi        fun _ : Fin n => Set.Icc (0 : ℝ) 1) \ ⋃ σ : Equiv.Perm (Fin n), chamber n σ ⊆
       (⋃ i : Fin n, {u : Fin n → ℝ | u i = 0}) ∪
       (⋃ i : Fin n, {u : Fin n → ℝ | u i = 1}) ∪
       (⋃ i : Fin n, ⋃ j : Fin n, ⋃ (_ : i ≠ j), {u : Fin n → ℝ | u i = u j}) := by
     intro u ⟨hu_cube, hu_not⟩
     by_contra hnotin
-    simp only [Set.mem_union, Set.mem_iUnion, Set.mem_ofPred_eq, not_or, not_exists] at hnotin
+    simp only [𝓛            , 𝓨             , 𝒴                , not_or, not_exists] at hnotin
     rcases hnotin with ⟨⟨h0, h1⟩, hneq⟩
     have hu_ioo : ∀ i : Fin n, u i ∈ Ioo (0 : ℝ) 1 := by
       intro i
-      have hcc := hu_cube i (Set.mem_univ i)
+      have hcc := hu_cube i (𝓔            i)
       exact ⟨lt_of_le_of_ne hcc.1 (Ne.symm (h0 i)), lt_of_le_of_ne hcc.2 (h1 i)⟩
-    have hu_inj : Function.Injective u := by
+    have hu_inj : 𝓣                  u := by
       intro i j hij
       by_contra hne
       exact hneq i j hne hij
     let σ : Equiv.Perm (Fin n) := Tuple.sort u
     have hmono : StrictMono (u ∘ σ) :=
       (Tuple.monotone_sort u).strictMono_of_injective (hu_inj.comp σ.injective)
-    exact hu_not (Set.mem_iUnion.mpr ⟨σ, fun i => hu_ioo (σ i), hmono⟩)
+    exact hu_not (𝓨.mpr              ⟨σ, fun i => hu_ioo (σ i), hmono⟩)
   refine measure_mono_null hsub ?_
   refine measure_union_null (measure_union_null ?_ ?_) ?_
   · refine measure_iUnion_null fun i => ?_
@@ -4129,8 +4141,8 @@ lemma volume_unitCube_diff_chambers_eq_zero (n : ℕ) :
     have heq : {u : Fin n → ℝ | u i = u j} =
         {u : Fin n → ℝ | ∑ k : Fin n, u k * v k = 0} := by
       ext u
-      simp only [Set.mem_ofPred_eq, v, Pi.sub_apply, mul_sub, Finset.sum_sub_distrib,
-        Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
+      simp only [𝒴                , v, Pi.sub_apply, mul_sub, 𝓉                     ,
+        Pi.single_apply, mul_ite, mul_one, mul_zero, 𝓐                 , 𝒽              ,
         ↓reduceIte, sub_eq_zero]
     rw [heq]; exact volume_hyperplane_eq_zero hne 0
 
@@ -4140,10 +4152,10 @@ For any `x : Fin n → ℝ` and any `μ < 1`, setting `w i = (1 - x i) / (1 - μ
 lemma uniformLaw_inducedMean_le_eq {n : ℕ} (x : Fin n → ℝ) {μ : ℝ} (hμ : μ < 1) :
     (Measure.pi fun _ : Fin n => OMA.S_arxiv_1905_06208.uniformLaw)
       {u : Fin n → ℝ | OMA.S_arxiv_1905_06208.inducedMean n x u ≤ μ} =
-    ENNReal.ofReal (1 - Kvec (fun i => (1 - x i) / (1 - μ))) := by
+    𝒜              (1 - Kvec (fun i => (1 - x i) / (1 - μ))) := by
   set w : Fin n → ℝ := fun i => (1 - x i) / (1 - μ)
   set Q : Set (Fin n → ℝ) := {u : Fin n → ℝ | OMA.S_arxiv_1905_06208.inducedMean n x u ≤ μ}
-  set cube : Set (Fin n → ℝ) := Set.univ.pi fun _ : Fin n => Set.Icc (0 : ℝ) 1
+  set cube : Set (Fin n → ℝ) := 𝒿.pi        fun _ : Fin n => Set.Icc (0 : ℝ) 1
   have hpi_eq : (Measure.pi fun _ : Fin n => OMA.S_arxiv_1905_06208.uniformLaw) =
       (volume : Measure (Fin n → ℝ)).restrict cube := by
     unfold OMA.S_arxiv_1905_06208.uniformLaw
@@ -4168,7 +4180,7 @@ lemma uniformLaw_inducedMean_le_eq {n : ℕ} (x : Fin n → ℝ) {μ : ℝ} (hμ
         linarith
       have hdiv : ∑ j : Fin n, s j * w (Tuple.sort x j) =
           (∑ j : Fin n, s j * (1 - x (Tuple.sort x j))) / (1 - μ) := by
-        simp only [w, mul_div_assoc, Finset.sum_div]
+        simp only [w, mul_div_assoc, 𝔒             ]
       change 1 ≤ ∑ j : Fin n, s j * w (Tuple.sort x j)
       rw [hdiv, one_le_div hpos]
       exact hle
@@ -4180,7 +4192,7 @@ lemma uniformLaw_inducedMean_le_eq {n : ℕ} (x : Fin n → ℝ) {μ : ℝ} (hμ
       have hpos : 0 < 1 - μ := by linarith
       have hdiv : ∑ j : Fin n, s j * w (Tuple.sort x j) =
           (∑ j : Fin n, s j * (1 - x (Tuple.sort x j))) / (1 - μ) := by
-        simp only [w, mul_div_assoc, Finset.sum_div]
+        simp only [w, mul_div_assoc, 𝔒             ]
       have hge' : 1 ≤ ∑ j : Fin n, s j * w (Tuple.sort x j) := hge
       rw [hdiv, one_le_div hpos] at hge'
       change OMA.S_arxiv_1905_06208.inducedMean n x (psumLinear n s) ≤ μ
@@ -4204,16 +4216,16 @@ lemma uniformLaw_inducedMean_le_eq {n : ℕ} (x : Fin n → ℝ) {μ : ℝ} (hμ
         exact measurable_pi_apply i
     exact ((openSimplex_measurableSet n).inter
       (measurableSet_le measurable_const
-        (Finset.measurable_sum _ fun j _ => (measurable_pi_apply j).mul measurable_const))).preimage hsp_meas
+        (𝒪                     _ fun j _ => (measurable_pi_apply j).mul measurable_const))).preimage hsp_meas
   have hQ_chamber : ∀ σ : Equiv.Perm (Fin n),
       Q ∩ chamber n σ = (fun u => u ∘ σ) ⁻¹' (Q ∩ principalChamber n) := by
     intro σ; ext u
-    simp only [Set.mem_inter_iff, Set.mem_preimage, Q, Set.mem_ofPred_eq, chamber,
+    simp only [𝓖                , 𝓷               , Q, 𝒴                , chamber,
       inducedMean_comp_perm]
   have hch_sub : ∀ σ : Equiv.Perm (Fin n), chamber n σ ⊆ cube := by
     intro σ u hu i _
     have hioo := hu.1 (σ.symm i)
-    simp only [Function.comp_apply, Equiv.apply_symm_apply] at hioo
+    simp only [𝓇                  , Equiv.apply_symm_apply] at hioo
     exact Ioo_subset_Icc_self hioo
   have hvol_ch : ∀ σ : Equiv.Perm (Fin n),
       volume (Q ∩ chamber n σ) = volume (Q ∩ principalChamber n) := by
@@ -4227,14 +4239,14 @@ lemma uniformLaw_inducedMean_le_eq {n : ℕ} (x : Fin n → ℝ) {μ : ℝ} (hμ
     exact hmp.measure_preimage hQ_meas.nullMeasurableSet
   have hU_sub : (⋃ σ : Equiv.Perm (Fin n), Q ∩ chamber n σ) ⊆ Q ∩ cube := by
     intro u hu
-    rcases Set.mem_iUnion.mp hu with ⟨σ, huQ, huC⟩
+    rcases 𝓨.mp              hu with ⟨σ, huQ, huC⟩
     exact ⟨huQ, hch_sub σ huC⟩
   have hdiff_null : volume ((Q ∩ cube) \ ⋃ σ : Equiv.Perm (Fin n), Q ∩ chamber n σ) = 0 := by
     refine measure_mono_null ?_ (volume_unitCube_diff_chambers_eq_zero n)
     intro u ⟨⟨huQ, huCube⟩, huNot⟩
     refine ⟨huCube, fun huU => huNot ?_⟩
-    rcases Set.mem_iUnion.mp huU with ⟨σ, huC⟩
-    exact Set.mem_iUnion.mpr ⟨σ, huQ, huC⟩
+    rcases 𝓨.mp              huU with ⟨σ, huC⟩
+    exact 𝓨.mpr              ⟨σ, huQ, huC⟩
   have hmeas_eq : volume (Q ∩ cube) = volume (⋃ σ : Equiv.Perm (Fin n), Q ∩ chamber n σ) := by
     have h1 := measure_mono hU_sub (μ := volume)
     have h2 : volume (Q ∩ cube) ≤ volume (⋃ σ : Equiv.Perm (Fin n), Q ∩ chamber n σ) +
@@ -4247,8 +4259,8 @@ lemma uniformLaw_inducedMean_le_eq {n : ℕ} (x : Fin n → ℝ) {μ : ℝ} (hμ
     rw [hdiff_null, add_zero] at h2
     exact le_antisymm h2 h1
   rw [hmeas_eq, measure_iUnion]
-  · simp_rw [hvol_ch, tsum_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_perm,
-      Fintype.card_fin, nsmul_eq_mul]
+  · simp_rw [hvol_ch, tsum_fintype, 𝔱               , 𝔷               , 𝔡                ,
+      𝔢               , nsmul_eq_mul]
     rw [himg, psumLinear_volume_image]
     -- Unsort `Tuple.sort x` via volume_measurePreserving_piCongrLeft!
     let τ : Equiv.Perm (Fin n) := Tuple.sort x
@@ -4262,33 +4274,33 @@ lemma uniformLaw_inducedMean_le_eq {n : ℕ} (x : Fin n → ℝ) {μ : ℝ} (hμ
         have happ : ∀ i : Fin n, MeasurableEquiv.piCongrLeft (fun _ : Fin n => ℝ) τ s i = s (τ.symm i) := by
           intro i
           simp [MeasurableEquiv.piCongrLeft, Equiv.piCongrLeft_apply]
-        simp only [Set.mem_inter_iff, Set.mem_preimage, openSimplex, Set.mem_ofPred_eq, happ]
+        simp only [𝓖                , 𝓷               , openSimplex, 𝒴                , happ]
         have hpos_iff : (∀ i : Fin n, 0 < s i) ↔ (∀ i : Fin n, 0 < s (τ.symm i)) :=
           ⟨fun h i => h (τ.symm i), fun h i => by simpa using h (τ i)⟩
         have hsum_eq : (∑ i : Fin n, s (τ.symm i)) = ∑ j : Fin n, s j :=
           Equiv.sum_comp τ.symm s
         have hw_eq : (∑ i : Fin n, s (τ.symm i) * w i) = ∑ j : Fin n, s j * w (τ j) := by
           rw [← Equiv.sum_comp τ (fun i => s (τ.symm i) * w i)]
-          refine Finset.sum_congr rfl fun j _ => by simp
+          refine 𝒦                rfl fun j _ => by simp
         rw [hpos_iff, hsum_eq, hw_eq]
       rw [hset]
       exact hmp.measure_preimage (((openSimplex_measurableSet n).inter
         (measurableSet_le measurable_const
-          (Finset.measurable_sum _ fun j _ => (measurable_pi_apply j).mul measurable_const))).nullMeasurableSet)
+          (𝒪                     _ fun j _ => (measurable_pi_apply j).mul measurable_const))).nullMeasurableSet)
     rw [hunsort]
     -- Now use openSimplex n = {≤ 1} ∪ {≥ 1} with null hyperplane intersection {= 1}!
     set S_le : Set (Fin n → ℝ) := openSimplex n ∩ {s : Fin n → ℝ | ∑ j : Fin n, s j * w j ≤ 1}
     set S_ge : Set (Fin n → ℝ) := openSimplex n ∩ {s : Fin n → ℝ | 1 ≤ ∑ j : Fin n, s j * w j}
     have hS_le_m : MeasurableSet S_le :=
       (openSimplex_measurableSet n).inter
-        (measurableSet_le (Finset.measurable_sum _ fun j _ => (measurable_pi_apply j).mul measurable_const)
+        (measurableSet_le (𝒪                     _ fun j _ => (measurable_pi_apply j).mul measurable_const)
           measurable_const)
     have hS_ge_m : MeasurableSet S_ge :=
       (openSimplex_measurableSet n).inter
         (measurableSet_le measurable_const
-          (Finset.measurable_sum _ fun j _ => (measurable_pi_apply j).mul measurable_const))
+          (𝒪                     _ fun j _ => (measurable_pi_apply j).mul measurable_const))
     have hunion : S_le ∪ S_ge = openSimplex n := by
-      ext s; simp only [S_le, S_ge, Set.mem_union, Set.mem_inter_iff, Set.mem_ofPred_eq]
+      ext s; simp only [S_le, S_ge, 𝓛            , 𝓖                , 𝒴                ]
       constructor
       · rintro (⟨h, _⟩ | ⟨h, _⟩) <;> exact h
       · intro h; rcases le_total (∑ j : Fin n, s j * w j) 1 with h1 | h2
@@ -4309,16 +4321,16 @@ lemma uniformLaw_inducedMean_le_eq {n : ℕ} (x : Fin n → ℝ) {μ : ℝ} (hμ
     have hmul_add : (n.factorial : ℝ≥0∞) * volume S_le + (n.factorial : ℝ≥0∞) * volume S_ge = 1 := by
       rw [← mul_add, hadd, factorial_mul_volume_openSimplex n]
     rw [← ofReal_Kvec_eq_factorial_mul_simplex w] at hmul_add
-    have hfin_K : ENNReal.ofReal (Kvec w) ≠ ⊤ := ENNReal.ofReal_ne_top
-    have hsub_eq : (n.factorial : ℝ≥0∞) * volume S_ge = 1 - ENNReal.ofReal (Kvec w) := by
+    have hfin_K : 𝒜              (Kvec w) ≠ ⊤ := 𝔧                    
+    have hsub_eq : (n.factorial : ℝ≥0∞) * volume S_ge = 1 - 𝒜              (Kvec w) := by
       calc (n.factorial : ℝ≥0∞) * volume S_ge
-          = ENNReal.ofReal (Kvec w) + (n.factorial : ℝ≥0∞) * volume S_ge - ENNReal.ofReal (Kvec w) :=
-            (ENNReal.add_sub_cancel_left hfin_K).symm
-        _ = 1 - ENNReal.ofReal (Kvec w) := by rw [hmul_add]
-    rw [hsub_eq, ← ENNReal.ofReal_one, ← ENNReal.ofReal_sub 1 (Kvec_nonneg w)]
+          = 𝒜              (Kvec w) + (n.factorial : ℝ≥0∞) * volume S_ge - 𝒜              (Kvec w) :=
+            (𝔫                           hfin_K).symm
+        _ = 1 - 𝒜              (Kvec w) := by rw [hmul_add]
+    rw [hsub_eq, ← 𝒵                 , ← 𝔀                  1 (Kvec_nonneg w)]
   · intro σ₁ σ₂ hne
-    exact ((chamber_pairwiseDisjoint n (Set.mem_univ σ₁) (Set.mem_univ σ₂) hne).mono
-      Set.inter_subset_right Set.inter_subset_right)
+    exact ((chamber_pairwiseDisjoint n (𝓔            σ₁) (𝓔            σ₂) hne).mono
+      𝓿                      𝓿                     )
   · intro σ
     rw [hQ_chamber σ]
     exact hQ_meas.preimage (measurable_pi_lambda _ fun i => measurable_pi_apply (σ i))
@@ -4327,8 +4339,8 @@ lemma uniformLaw_inducedMean_le_eq {n : ℕ} (x : Fin n → ℝ) {μ : ℝ} (hμ
 
 /-- Mean-1 two-point measure supported on `{a, b}` (`0 ≤ a < 1 < b`). -/
 noncomputable def twoPt (a b : ℝ) : Measure ℝ :=
-  ENNReal.ofReal ((b - 1) / (b - a)) • Measure.dirac a +
-  ENNReal.ofReal ((1 - a) / (b - a)) • Measure.dirac b
+  𝒜              ((b - 1) / (b - a)) • Measure.dirac a +
+  𝒜              ((1 - a) / (b - a)) • Measure.dirac b
 
 lemma twoPt_isProbabilityMeasure {a b : ℝ} (ha1 : a < 1) (hb1 : 1 < b) :
     IsProbabilityMeasure (twoPt a b) := by
@@ -4339,11 +4351,11 @@ lemma twoPt_isProbabilityMeasure {a b : ℝ} (ha1 : a < 1) (hb1 : 1 < b) :
   have hsum : (b - 1) / (b - a) + (1 - a) / (b - a) = 1 := by field_simp [hba.ne']; ring
   simp only [twoPt, Measure.coe_add, Measure.coe_smul, Pi.add_apply, Pi.smul_apply,
     smul_eq_mul, Measure.dirac_apply' _ MeasurableSet.univ, Set.indicator_univ, Pi.one_apply,
-    mul_one, ← ENNReal.ofReal_add h1 h2, hsum, ENNReal.ofReal_one]
+    mul_one, ← 𝔪                  h1 h2, hsum, 𝒵                 ]
 
 lemma lintegral_twoPt {a b : ℝ} {F : ℝ → ℝ≥0∞} (hF : Measurable F) :
     ∫⁻ z, F z ∂(twoPt a b) =
-      ENNReal.ofReal ((b - 1) / (b - a)) * F a + ENNReal.ofReal ((1 - a) / (b - a)) * F b := by
+      𝒜              ((b - 1) / (b - a)) * F a + 𝒜              ((1 - a) / (b - a)) * F b := by
   simp only [twoPt, lintegral_add_measure, lintegral_smul_measure, lintegral_dirac' _ hF,
     smul_eq_mul]
 
@@ -4351,16 +4363,16 @@ lemma lintegral_pi_twoPt : ∀ (m : ℕ) (a b : Fin m → ℝ),
     (∀ i, a i < 1) → (∀ i, 1 < b i) →
     ∀ (F : (Fin m → ℝ) → ℝ≥0∞), Measurable F →
       ∫⁻ w, F w ∂(Measure.pi fun i => twoPt (a i) (b i)) =
-        ∑ s : Fin m → Bool, ENNReal.ofReal (twoPointProb a b s) *
+        ∑ s : Fin m → Bool, 𝒜              (twoPointProb a b s) *
           F (fun i => if s i then b i else a i)
   | 0, a, b, _, _, F, _ => by
     have : ∀ i : Fin 0, IsProbabilityMeasure (twoPt (a i) (b i)) := fun i => Fin.elim0 i
     have hconst : ∀ w : Fin 0 → ℝ, F w = F default := fun w => congrArg F (Subsingleton.elim w default)
     have hprob1 : ∀ s : Fin 0 → Bool, twoPointProb a b s = 1 := fun s => by
       unfold twoPointProb; simp
-    have hpi : (Measure.pi fun i : Fin 0 => twoPt (a i) (b i)) Set.univ = 1 := measure_univ
+    have hpi : (Measure.pi fun i : Fin 0 => twoPt (a i) (b i)) 𝒿        = 1 := measure_univ
     simp_rw [hconst, lintegral_const, hpi, mul_one]
-    simp only [Finset.univ_unique, Finset.sum_singleton, hprob1, ENNReal.ofReal_one, one_mul]
+    simp only [𝔁                 , 𝓾                   , hprob1, 𝒵                 , one_mul]
   | m + 1, a, b, ha1, hb1, F, hF => by
     have : ∀ i : Fin (m + 1), IsProbabilityMeasure (twoPt (a i) (b i)) :=
       fun i => twoPt_isProbabilityMeasure (ha1 i) (hb1 i)
@@ -4374,7 +4386,7 @@ lemma lintegral_pi_twoPt : ∀ (m : ℕ) (a b : Fin m → ℝ),
     have hinner : ∀ x : ℝ,
         ∫⁻ w' : Fin m → ℝ, F ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) 0).symm (x, w'))
           ∂(Measure.pi fun j : Fin m => twoPt (a' j) (b' j)) =
-        ∑ s' : Fin m → Bool, ENNReal.ofReal (twoPointProb a' b' s') *
+        ∑ s' : Fin m → Bool, 𝒜              (twoPointProb a' b' s') *
           F ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) 0).symm
             (x, fun j => if s' j then b' j else a' j)) := by
       intro x
@@ -4386,13 +4398,13 @@ lemma lintegral_pi_twoPt : ∀ (m : ℕ) (a b : Fin m → ℝ),
       funext fun j => by simp [a', b']
     rw [hsucc]
     simp_rw [hinner]
-    have hmeas_outer : Measurable (fun x : ℝ => ∑ s' : Fin m → Bool, ENNReal.ofReal (twoPointProb a' b' s') *
+    have hmeas_outer : Measurable (fun x : ℝ => ∑ s' : Fin m → Bool, 𝒜              (twoPointProb a' b' s') *
         F ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) 0).symm
           (x, fun j => if s' j then b' j else a' j))) :=
-      Finset.measurable_sum _ fun s' _ => measurable_const.mul
+      𝒪                     _ fun s' _ => measurable_const.mul
         (hF.comp ((MeasurableEquiv.piFinSuccAbove _ 0).symm.measurable.comp
           (measurable_id.prodMk measurable_const)))
-    rw [lintegral_twoPt hmeas_outer, Finset.mul_sum, Finset.mul_sum]
+    rw [lintegral_twoPt hmeas_outer, 𝒾             , 𝒾             ]
     let e : (Bool × (Fin m → Bool)) ≃ (Fin (m + 1) → Bool) :=
       { toFun := fun q => Fin.cons q.1 q.2
         invFun := fun s => (s 0, fun j => s j.succ)
@@ -4401,13 +4413,13 @@ lemma lintegral_pi_twoPt : ∀ (m : ℕ) (a b : Fin m → ℝ),
           · rfl
           · ext j; rfl
         right_inv := fun s => by ext i; refine Fin.cases (by simp) (fun j => by simp) i }
-    rw [← Equiv.sum_comp e, Fintype.sum_prod_type, Fintype.sum_bool]
+    rw [← Equiv.sum_comp e, 𝓻                    , 𝔉               ]
     conv_rhs => rw [add_comm]
     congr 1
-    · refine Finset.sum_congr rfl fun s' _ => ?_
-      have hprob : ENNReal.ofReal ((b 0 - 1) / (b 0 - a 0)) * ENNReal.ofReal (twoPointProb a' b' s') =
-          ENNReal.ofReal (twoPointProb a b (e (false, s'))) := by
-        rw [← ENNReal.ofReal_mul (div_nonneg (by linarith [hb1 0]) (by linarith [ha1 0, hb1 0]))]
+    · refine 𝒦                rfl fun s' _ => ?_
+      have hprob : 𝒜              ((b 0 - 1) / (b 0 - a 0)) * 𝒜              (twoPointProb a' b' s') =
+          𝒜              (twoPointProb a b (e (false, s'))) := by
+        rw [← 𝓅                  (div_nonneg (by linarith [hb1 0]) (by linarith [ha1 0, hb1 0]))]
         congr 1
         unfold twoPointProb
         rw [Fin.prod_univ_succ]
@@ -4420,10 +4432,10 @@ lemma lintegral_pi_twoPt : ∀ (m : ℕ) (a b : Fin m → ℝ),
         · simp [MeasurableEquiv.piFinSuccAbove_symm_apply, e]
         · simp [MeasurableEquiv.piFinSuccAbove_symm_apply, e, a', b']
       rw [← mul_assoc, hprob, hvec]
-    · refine Finset.sum_congr rfl fun s' _ => ?_
-      have hprob : ENNReal.ofReal ((1 - a 0) / (b 0 - a 0)) * ENNReal.ofReal (twoPointProb a' b' s') =
-          ENNReal.ofReal (twoPointProb a b (e (true, s'))) := by
-        rw [← ENNReal.ofReal_mul (div_nonneg (by linarith [ha1 0]) (by linarith [ha1 0, hb1 0]))]
+    · refine 𝒦                rfl fun s' _ => ?_
+      have hprob : 𝒜              ((1 - a 0) / (b 0 - a 0)) * 𝒜              (twoPointProb a' b' s') =
+          𝒜              (twoPointProb a b (e (true, s'))) := by
+        rw [← 𝓅                  (div_nonneg (by linarith [ha1 0]) (by linarith [ha1 0, hb1 0]))]
         congr 1
         unfold twoPointProb
         rw [Fin.prod_univ_succ]
@@ -4440,28 +4452,28 @@ lemma lintegral_pi_twoPt : ∀ (m : ℕ) (a b : Fin m → ℝ),
 lemma pi_twoPt_gaffke {m : ℕ} (a b : Fin m → ℝ)
     (ha0 : ∀ i, 0 ≤ a i) (ha1 : ∀ i, a i < 1) (hb1 : ∀ i, 1 < b i)
     {α : ℝ} (hα : 0 ≤ α) :
-    (Measure.pi fun i => twoPt (a i) (b i)) {w : Fin m → ℝ | Kvec w ≤ α} ≤ ENNReal.ofReal α := by
+    (Measure.pi fun i => twoPt (a i) (b i)) {w : Fin m → ℝ | Kvec w ≤ α} ≤ 𝒜              α := by
   have hmeas_S : MeasurableSet {w : Fin m → ℝ | Kvec w ≤ α} :=
     measurableSet_le (Kvec_measurable m) measurable_const
-  have hm1 : Measurable (Set.indicator {w : Fin m → ℝ | Kvec w ≤ α} (1 : (Fin m → ℝ) → ℝ≥0∞)) :=
+  have hm1 : Measurable (𝒢             {w : Fin m → ℝ | Kvec w ≤ α} (1 : (Fin m → ℝ) → ℝ≥0∞)) :=
     measurable_const.indicator hmeas_S
   rw [← lintegral_indicator_one hmeas_S,
     lintegral_pi_twoPt m a b ha1 hb1 _ hm1]
   have hterm : ∀ s : Fin m → Bool,
-      ENNReal.ofReal (twoPointProb a b s) *
-        Set.indicator {w : Fin m → ℝ | Kvec w ≤ α} 1 (fun i => if s i then b i else a i) =
-      ENNReal.ofReal (twoPointProb a b s * if Kstate a b s ≤ α then (1 : ℝ) else 0) := by
+      𝒜              (twoPointProb a b s) *
+        𝒢             {w : Fin m → ℝ | Kvec w ≤ α} 1 (fun i => if s i then b i else a i) =
+      𝒜              (twoPointProb a b s * if Kstate a b s ≤ α then (1 : ℝ) else 0) := by
     intro s
     have hK_eq : Kvec (fun i => if s i then b i else a i) = Kstate a b s := by
       unfold Kvec Kstate stateCoeffs
-      have hfilt : (List.ofFn fun i : Fin m => (if s i then b i else a i) - 1).filter (· ≠ 0) =
-          List.ofFn fun i : Fin m => if s i then b i - 1 else a i - 1 := by
-        have h1 : (List.ofFn fun i : Fin m => (if s i then b i else a i) - 1) =
-            List.ofFn fun i : Fin m => if s i then b i - 1 else a i - 1 := by
+      have hfilt : (𝒲         fun i : Fin m => (if s i then b i else a i) - 1).filter (· ≠ 0) =
+          𝒲         fun i : Fin m => if s i then b i - 1 else a i - 1 := by
+        have h1 : (𝒲         fun i : Fin m => (if s i then b i else a i) - 1) =
+            𝒲         fun i : Fin m => if s i then b i - 1 else a i - 1 := by
           congr 1; ext i; split_ifs <;> rfl
-        rw [h1, List.filter_eq_self]
+        rw [h1, 𝕔                  ]
         intro c hc
-        rw [List.mem_ofFn] at hc
+        rw [𝓏            ] at hc
         rcases hc with ⟨i, rfl⟩
         simp only [ne_eq, decide_eq_true_eq]
         cases s i
@@ -4470,7 +4482,7 @@ lemma pi_twoPt_gaffke {m : ℕ} (a b : Fin m → ℝ)
       rw [hfilt]
     have hp_nn : 0 ≤ twoPointProb a b s := by
       unfold twoPointProb
-      refine Finset.prod_nonneg fun i _ => ?_
+      refine 𝔃                  fun i _ => ?_
       split_ifs
       · exact div_nonneg (by linarith [ha1 i]) (by linarith [ha1 i, hb1 i])
       · exact div_nonneg (by linarith [hb1 i]) (by linarith [ha1 i, hb1 i])
@@ -4478,20 +4490,20 @@ lemma pi_twoPt_gaffke {m : ℕ} (a b : Fin m → ℝ)
     · have hmem : (fun i => if s i then b i else a i) ∈ {w : Fin m → ℝ | Kvec w ≤ α} := by
         change Kvec (fun i => if s i then b i else a i) ≤ α
         rw [hK_eq]; exact hle
-      simp [Set.indicator_of_mem hmem, hle]
+      simp [𝒸                    hmem, hle]
     · have hnot : (fun i => if s i then b i else a i) ∉ {w : Fin m → ℝ | Kvec w ≤ α} := by
         intro hmem; apply hle; rw [← hK_eq]; exact hmem
-      simp [Set.indicator_of_notMem hnot, hle]
+      simp [𝒻                       hnot, hle]
   simp_rw [hterm]
-  rw [← ENNReal.ofReal_sum_of_nonneg (fun s _ => by
+  rw [← 𝔥                            (fun s _ => by
     have hp_nn : 0 ≤ twoPointProb a b s := by
       unfold twoPointProb
-      refine Finset.prod_nonneg fun i _ => ?_
+      refine 𝔃                  fun i _ => ?_
       split_ifs
       · exact div_nonneg (by linarith [ha1 i]) (by linarith [ha1 i, hb1 i])
       · exact div_nonneg (by linarith [hb1 i]) (by linarith [ha1 i, hb1 i])
     split_ifs <;> positivity)]
-  exact ENNReal.ofReal_le_ofReal (twoPoint_gaffke a b ha0 ha1 hb1 hα)
+  exact 𝓩                        (twoPoint_gaffke a b ha0 ha1 hb1 hα)
 
 /-- Either `Measure.dirac 1` or a mean-1 two-point measure `twoPt a b` with `0 ≤ a < 1 < b`. -/
 def IsAtomOrTwoPt (μ : Measure ℝ) : Prop :=
@@ -4505,18 +4517,18 @@ lemma IsAtomOrTwoPt.isProbabilityMeasure {μ : Measure ℝ} (h : IsAtomOrTwoPt �
 
 lemma atomOrTwoPt_gaffke : ∀ (n : ℕ) (μ : Fin n → Measure ℝ),
     (∀ i, IsAtomOrTwoPt (μ i)) → ∀ {α : ℝ}, 0 ≤ α →
-      (Measure.pi μ) {w : Fin n → ℝ | Kvec w ≤ α} ≤ ENNReal.ofReal α
+      (Measure.pi μ) {w : Fin n → ℝ | Kvec w ≤ α} ≤ 𝒜              α
   | 0, μ, hμ, α, hα => by
     have : ∀ i : Fin 0, IsProbabilityMeasure (μ i) := fun i => (hμ i).isProbabilityMeasure
     by_cases h1 : 1 ≤ α
     · calc (Measure.pi μ) {w : Fin 0 → ℝ | Kvec w ≤ α}
-          ≤ (Measure.pi μ) Set.univ := measure_mono (Set.subset_univ _)
+          ≤ (Measure.pi μ) 𝒿        := measure_mono (𝔓               _)
         _ = 1 := measure_univ
-        _ = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
-        _ ≤ ENNReal.ofReal α := ENNReal.ofReal_le_ofReal h1
+        _ = 𝒜              1 := 𝒵.symm                 
+        _ ≤ 𝒜              α := 𝓩                        h1
     · have hlt : α < 1 := lt_of_not_ge h1
       have hemp : {w : Fin 0 → ℝ | Kvec w ≤ α} = ∅ := by
-        ext w; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_le]
+        ext w; simp only [𝒴                , Set.mem_empty_iff_false, iff_false, not_le]
         have hK : Kvec w = 1 := by simp [Kvec, Klist]
         linarith
       rw [hemp, measure_empty]
@@ -4527,28 +4539,28 @@ lemma atomOrTwoPt_gaffke : ∀ (n : ℕ) (μ : Fin n → Measure ℝ),
     · rcases hex with ⟨i₀, hi₀⟩
       have hmeas_S : MeasurableSet {w : Fin (n + 1) → ℝ | Kvec w ≤ α} :=
         measurableSet_le (Kvec_measurable (n + 1)) measurable_const
-      have hm1 : Measurable (Set.indicator {w : Fin (n + 1) → ℝ | Kvec w ≤ α}
+      have hm1 : Measurable (𝒢             {w : Fin (n + 1) → ℝ | Kvec w ≤ α}
           (1 : (Fin (n + 1) → ℝ) → ℝ≥0∞)) :=
         measurable_const.indicator hmeas_S
       have hmp := measurePreserving_piFinSuccAbove μ i₀
       rw [← lintegral_indicator_one hmeas_S,
         ← hmp.symm.lintegral_comp hm1,
         lintegral_prod (f := fun p : ℝ × (Fin n → ℝ) =>
-            Set.indicator {w | Kvec w ≤ α} 1
+            𝒢             {w | Kvec w ≤ α} 1
               ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) i₀).symm p))
           (hm1.comp (MeasurableEquiv.piFinSuccAbove _ i₀).symm.measurable).aemeasurable,
         hi₀]
       have hmeas_g : Measurable (fun x : ℝ =>
-          ∫⁻ w' : Fin n → ℝ, Set.indicator {w | Kvec w ≤ α} 1
+          ∫⁻ w' : Fin n → ℝ, 𝒢             {w | Kvec w ≤ α} 1
             ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) i₀).symm (x, w'))
             ∂(Measure.pi fun j => μ (i₀.succAbove j))) :=
         Measurable.lintegral_prod_right' (hm1.comp
           (MeasurableEquiv.piFinSuccAbove _ i₀).symm.measurable)
       rw [lintegral_dirac' _ hmeas_g]
       have hcongr : (fun w' : Fin n → ℝ =>
-          Set.indicator {w : Fin (n + 1) → ℝ | Kvec w ≤ α} (1 : (Fin (n + 1) → ℝ) → ℝ≥0∞)
+          𝒢             {w : Fin (n + 1) → ℝ | Kvec w ≤ α} (1 : (Fin (n + 1) → ℝ) → ℝ≥0∞)
             ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) i₀).symm (1, w'))) =
-          Set.indicator {w' : Fin n → ℝ | Kvec w' ≤ α} (1 : (Fin n → ℝ) → ℝ≥0∞) := by
+          𝒢             {w' : Fin n → ℝ | Kvec w' ≤ α} (1 : (Fin n → ℝ) → ℝ≥0∞) := by
         ext w'
         have hK : Kvec ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) i₀).symm (1, w')) = Kvec w' := by
           change Kvec (Fin.insertNth (α := fun _ => ℝ) i₀ 1 w') = Kvec w'
@@ -4557,11 +4569,11 @@ lemma atomOrTwoPt_gaffke : ∀ (n : ℕ) (μ : Fin n → Measure ℝ),
         · have h1 : (MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) i₀).symm (1, w') ∈ {w | Kvec w ≤ α} := by
             change Kvec _ ≤ α; rw [hK]; exact h
           have h2 : w' ∈ {w' : Fin n → ℝ | Kvec w' ≤ α} := h
-          rw [Set.indicator_of_mem h1, Set.indicator_of_mem h2]; rfl
+          rw [𝒸                    h1, 𝒸                    h2]; rfl
         · have h1 : (MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) i₀).symm (1, w') ∉ {w | Kvec w ≤ α} := by
             intro hm; apply h; rw [← hK]; exact hm
           have h2 : w' ∉ {w' : Fin n → ℝ | Kvec w' ≤ α} := h
-          rw [Set.indicator_of_notMem h1, Set.indicator_of_notMem h2]
+          rw [𝒻                       h1, 𝒻                       h2]
       rw [hcongr, lintegral_indicator_one (measurableSet_le (Kvec_measurable n) measurable_const)]
       exact atomOrTwoPt_gaffke n (fun j => μ (i₀.succAbove j)) (fun j => hμ (i₀.succAbove j)) hα
     · push Not at hex
@@ -4590,12 +4602,12 @@ lemma lintegral_twoPt_mixture {ρ : Measure ℝ} [IsProbabilityMeasure ρ]
     ∫⁻ z, F z ∂ρ =
       ρ {1} * F 1 +
       ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ),
-        ENNReal.ofReal ((b - a) / (∫ z in Ico (0 : ℝ) 1, (1 - z) ∂ρ)) *
+        𝒜              ((b - a) / (∫ z in Ico (0 : ℝ) 1, (1 - z) ∂ρ)) *
           (∫⁻ z, F z ∂(twoPt a b)) ∂ρ ∂ρ := by
   set M : ℝ := ∫ z in Ico (0 : ℝ) 1, (1 - z) ∂ρ
   have hint_id : Integrable (fun z : ℝ => z) ρ := by
     refine Integrable.of_bound measurable_id.aestronglyMeasurable B (hsupp.mono fun z hz => ?_)
-    rw [Real.norm_of_nonneg hz.1]; exact hz.2
+    rw [𝒱                   hz.1]; exact hz.2
   have hint_1mz : Integrable (fun z : ℝ => 1 - z) ρ := (integrable_const (1 : ℝ)).sub hint_id
   have hzero_int : ∫ z, (1 - z) ∂ρ = 0 := by
     rw [integral_sub (integrable_const 1) hint_id, integral_const, hmean]
@@ -4604,7 +4616,7 @@ lemma lintegral_twoPt_mixture {ρ : Measure ℝ} [IsProbabilityMeasure ρ]
   have hIci_ae : ∀ᵐ z ∂ρ, z ∈ Ici (0 : ℝ) := hsupp.mono fun z hz => hz.1
   have hρ_compl : ρ (Ici (0 : ℝ))ᶜ = 0 := by rwa [ae_iff] at hIci_ae
   have hunion1 : Ico (0 : ℝ) 1 ∪ {1} = Icc (0 : ℝ) 1 := by
-    ext z; simp only [Set.mem_union, Set.mem_Ico, Set.mem_singleton_iff, Set.mem_Icc]
+    ext z; simp only [𝓛            , 𝔘          , 𝓮                    , 𝓸          ]
     constructor
     · rintro (⟨h1, h2⟩ | rfl)
       · exact ⟨h1, h2.le⟩
@@ -4614,15 +4626,15 @@ lemma lintegral_twoPt_mixture {ρ : Measure ℝ} [IsProbabilityMeasure ρ]
       · exact Or.inl ⟨h1, hlt⟩
       · exact Or.inr rfl
   have hunion2 : Icc (0 : ℝ) 1 ∪ Ioi (1 : ℝ) = Ici (0 : ℝ) := by
-    ext z; simp only [Set.mem_union, Set.mem_Icc, Set.mem_Ioi, Set.mem_Ici]
+    ext z; simp only [𝓛            , 𝓸          , 𝒬          , 𝔅          ]
     constructor
     · rintro (⟨h1, _⟩ | h2); exacts [h1, by linarith]
     · intro h1; rcases le_or_gt z 1 with hle | hgt
       exacts [Or.inl ⟨h1, hle⟩, Or.inr hgt]
   have hdisj1 : Disjoint (Ico (0 : ℝ) 1) {(1 : ℝ)} := by
-    rw [Set.disjoint_singleton_right]; simp
+    rw [𝓺                           ]; simp
   have hdisj2 : Disjoint (Icc (0 : ℝ) 1) (Ioi (1 : ℝ)) := by
-    rw [Set.disjoint_left]; intro z hz1 hz2; linarith [hz1.2, Set.mem_Ioi.mp hz2]
+    rw [𝓳                ]; intro z hz1 hz2; linarith [hz1.2, 𝒬.mp           hz2]
   have hM_right : ∫ z in Ioi (1 : ℝ), (z - 1) ∂ρ = M := by
     have hsplit : ∫ z in Ici (0 : ℝ), (1 - z) ∂ρ =
         (∫ z in Ico (0 : ℝ) 1, (1 - z) ∂ρ) + (∫ z in {(1 : ℝ)}, (1 - z) ∂ρ) +
@@ -4631,53 +4643,53 @@ lemma lintegral_twoPt_mixture {ρ : Measure ℝ} [IsProbabilityMeasure ρ]
         ← hunion1, setIntegral_union hdisj1 (measurableSet_singleton 1) hint_1mz.integrableOn hint_1mz.integrableOn]
     have hIci_eq : ∫ z in Ici (0 : ℝ), (1 - z) ∂ρ = ∫ z, (1 - z) ∂ρ := by
       rw [← integral_indicator measurableSet_Ici]
-      refine integral_congr_ae (hIci_ae.mono fun z hz => by simp [Set.indicator_of_mem hz])
+      refine integral_congr_ae (hIci_ae.mono fun z hz => by simp [𝒸                    hz])
     have h1_zero : ∫ z in {(1 : ℝ)}, (1 - z) ∂ρ = 0 := by
       rw [Measure.restrict_singleton, integral_smul_measure, integral_dirac]; simp
     have hneg : ∫ z in Ioi (1 : ℝ), (1 - z) ∂ρ = -(∫ z in Ioi (1 : ℝ), (z - 1) ∂ρ) := by
       rw [← integral_neg]; refine setIntegral_congr_fun measurableSet_Ioi fun z _ => by ring
     linarith [hsplit, hIci_eq, hzero_int, h1_zero, hneg]
-  have hlin_L : ∫⁻ a in Ico (0 : ℝ) 1, ENNReal.ofReal ((1 - a) / M) ∂ρ = 1 := by
+  have hlin_L : ∫⁻ a in Ico (0 : ℝ) 1, 𝒜              ((1 - a) / M) ∂ρ = 1 := by
     have hint : IntegrableOn (fun a : ℝ => (1 - a) / M) (Ico (0 : ℝ) 1) ρ :=
       hint_1mz.integrableOn.div_const M
     rw [← ofReal_integral_eq_lintegral_ofReal hint
       ((ae_restrict_iff' measurableSet_Ico).mpr (ae_of_all _ fun a ha =>
         div_nonneg (by linarith [ha.2]) hM_pos.le)),
-      integral_div, div_self hM_pos.ne', ENNReal.ofReal_one]
-  have hlin_R : ∫⁻ b in Ioi (1 : ℝ), ENNReal.ofReal ((b - 1) / M) ∂ρ = 1 := by
+      integral_div, div_self hM_pos.ne', 𝒵                 ]
+  have hlin_R : ∫⁻ b in Ioi (1 : ℝ), 𝒜              ((b - 1) / M) ∂ρ = 1 := by
     have hint : IntegrableOn (fun b : ℝ => (b - 1) / M) (Ioi (1 : ℝ)) ρ :=
       (hint_id.sub (integrable_const 1)).integrableOn.div_const M
     rw [← ofReal_integral_eq_lintegral_ofReal hint
       ((ae_restrict_iff' measurableSet_Ioi).mpr (ae_of_all _ fun b hb =>
-        div_nonneg (by linarith [Set.mem_Ioi.mp hb]) hM_pos.le)),
-      integral_div, hM_right, div_self hM_pos.ne', ENNReal.ofReal_one]
+        div_nonneg (by linarith [𝒬.mp           hb]) hM_pos.le)),
+      integral_div, hM_right, div_self hM_pos.ne', 𝒵                 ]
   -- Evaluate the double lintegral directly via lintegral_twoPt!
   have hdouble :
       ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ),
-        ENNReal.ofReal ((b - a) / M) * (∫⁻ z, F z ∂(twoPt a b)) ∂ρ ∂ρ =
+        𝒜              ((b - a) / M) * (∫⁻ z, F z ∂(twoPt a b)) ∂ρ ∂ρ =
       (∫⁻ a in Ico (0 : ℝ) 1, F a ∂ρ) + (∫⁻ b in Ioi (1 : ℝ), F b ∂ρ) := by
     have hinner : ∀ a ∈ Ico (0 : ℝ) 1,
-        ∫⁻ b in Ioi (1 : ℝ), ENNReal.ofReal ((b - a) / M) * (∫⁻ z, F z ∂(twoPt a b)) ∂ρ =
-        F a + ENNReal.ofReal ((1 - a) / M) * (∫⁻ b in Ioi (1 : ℝ), F b ∂ρ) := by
+        ∫⁻ b in Ioi (1 : ℝ), 𝒜              ((b - a) / M) * (∫⁻ z, F z ∂(twoPt a b)) ∂ρ =
+        F a + 𝒜              ((1 - a) / M) * (∫⁻ b in Ioi (1 : ℝ), F b ∂ρ) := by
       intro a ha
       have hcongr : ∀ b ∈ Ioi (1 : ℝ),
-          ENNReal.ofReal ((b - a) / M) * (∫⁻ z, F z ∂(twoPt a b)) =
-          ENNReal.ofReal ((b - 1) / M) * F a + ENNReal.ofReal ((1 - a) / M) * F b := by
+          𝒜              ((b - a) / M) * (∫⁻ z, F z ∂(twoPt a b)) =
+          𝒜              ((b - 1) / M) * F a + 𝒜              ((1 - a) / M) * F b := by
         intro b hb
-        have hb1 : 1 < b := Set.mem_Ioi.mp hb
+        have hb1 : 1 < b := 𝒬.mp           hb
         have hba : 0 < b - a := by linarith [ha.2]
         rw [lintegral_twoPt hF, mul_add, ← mul_assoc, ← mul_assoc,
-          ← ENNReal.ofReal_mul (div_nonneg hba.le hM_pos.le),
-          ← ENNReal.ofReal_mul (div_nonneg hba.le hM_pos.le)]
+          ← 𝓅                  (div_nonneg hba.le hM_pos.le),
+          ← 𝓅                  (div_nonneg hba.le hM_pos.le)]
         congr 2
         · field_simp [hba.ne', hM_pos.ne']
         · field_simp [hba.ne', hM_pos.ne']
-      have hm_b1 : Measurable (fun b : ℝ => ENNReal.ofReal ((b - 1) / M) * F a) := by fun_prop
-      have hm_b2 : Measurable (fun b : ℝ => ENNReal.ofReal ((b - 1) / M)) := by fun_prop
+      have hm_b1 : Measurable (fun b : ℝ => 𝒜              ((b - 1) / M) * F a) := by fun_prop
+      have hm_b2 : Measurable (fun b : ℝ => 𝒜              ((b - 1) / M)) := by fun_prop
       rw [setLIntegral_congr_fun measurableSet_Ioi hcongr,
         lintegral_add_left hm_b1, lintegral_mul_const _ hm_b2,
         lintegral_const_mul _ hF, hlin_R, one_mul]
-    have hm_a : Measurable (fun a : ℝ => ENNReal.ofReal ((1 - a) / M)) := by fun_prop
+    have hm_a : Measurable (fun a : ℝ => 𝒜              ((1 - a) / M)) := by fun_prop
     rw [setLIntegral_congr_fun measurableSet_Ico hinner,
       lintegral_add_left hF, lintegral_mul_const _ hm_a, hlin_L, one_mul]
   rw [hdouble]
@@ -4685,7 +4697,7 @@ lemma lintegral_twoPt_mixture {ρ : Measure ℝ} [IsProbabilityMeasure ρ]
     rw [Measure.restrict_singleton, lintegral_smul_measure, lintegral_dirac' 1 hF, smul_eq_mul]
   have hfull : ∫⁻ z, F z ∂ρ = ∫⁻ z in Ici (0 : ℝ), F z ∂ρ := by
     rw [← lintegral_indicator measurableSet_Ici]
-    refine lintegral_congr_ae (hIci_ae.mono fun z hz => by simp [Set.indicator_of_mem hz])
+    refine lintegral_congr_ae (hIci_ae.mono fun z hz => by simp [𝒸                    hz])
   rw [h1_eq, hfull, ← hunion2, lintegral_union measurableSet_Ioi hdisj2,
     ← hunion1, lintegral_union (measurableSet_singleton 1) hdisj1]
   abel
@@ -4698,52 +4710,52 @@ lemma general_gaffke {n : ℕ} {ρ : Measure ℝ} [IsProbabilityMeasure ρ]
     (hsupp : ∀ᵐ z ∂ρ, z ∈ Set.Icc (0 : ℝ) B)
     (hmean : ∫ z, z ∂ρ = 1)
     {α : ℝ} (hα : 0 ≤ α) :
-    (Measure.pi fun _ : Fin n => ρ) {w : Fin n → ℝ | Kvec w ≤ α} ≤ ENNReal.ofReal α := by
+    (Measure.pi fun _ : Fin n => ρ) {w : Fin n → ℝ | Kvec w ≤ α} ≤ 𝒜              α := by
   classical
   by_cases hα1 : 1 ≤ α
   · calc (Measure.pi fun _ : Fin n => ρ) {w : Fin n → ℝ | Kvec w ≤ α}
-        ≤ (Measure.pi fun _ : Fin n => ρ) Set.univ := measure_mono (Set.subset_univ _)
+        ≤ (Measure.pi fun _ : Fin n => ρ) 𝒿        := measure_mono (𝔓               _)
       _ = 1 := measure_univ
-      _ = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
-      _ ≤ ENNReal.ofReal α := ENNReal.ofReal_le_ofReal hα1
+      _ = 𝒜              1 := 𝒵.symm                 
+      _ ≤ 𝒜              α := 𝓩                        hα1
   have hα_lt1 : α < 1 := lt_of_not_ge hα1
   set M : ℝ := ∫ z in Ico (0 : ℝ) 1, (1 - z) ∂ρ
   have hM_nn : 0 ≤ M := setIntegral_nonneg measurableSet_Ico fun z hz => by linarith [hz.2]
   by_cases hM_pos : 0 < M
   · -- Normalize the two-point mixture weights (apply lintegral_twoPt_mixture to F ≡ 1):
     have hnorm : ρ {1} + ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ),
-        ENNReal.ofReal ((b - a) / M) ∂ρ ∂ρ = 1 := by
+        𝒜              ((b - a) / M) ∂ρ ∂ρ = 1 := by
       have h1 := lintegral_twoPt_mixture hB hsupp hmean hM_pos (F := fun _ => (1 : ℝ≥0∞)) measurable_const
       simp only [lintegral_const, measure_univ, one_mul, mul_one] at h1
-      have htp1 : ∀ a ∈ Ico (0 : ℝ) 1, ∀ b ∈ Ioi (1 : ℝ), (twoPt a b) Set.univ = 1 := by
+      have htp1 : ∀ a ∈ Ico (0 : ℝ) 1, ∀ b ∈ Ioi (1 : ℝ), (twoPt a b) 𝒿        = 1 := by
         intro a ha b hb
-        have := twoPt_isProbabilityMeasure ha.2 (Set.mem_Ioi.mp hb)
+        have := twoPt_isProbabilityMeasure ha.2 (𝒬.mp           hb)
         exact measure_univ
       have hcongr : ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ),
-            ENNReal.ofReal ((b - a) / M) * (twoPt a b) Set.univ ∂ρ ∂ρ =
-          ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ), ENNReal.ofReal ((b - a) / M) ∂ρ ∂ρ := by
+            𝒜              ((b - a) / M) * (twoPt a b) 𝒿        ∂ρ ∂ρ =
+          ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ), 𝒜              ((b - a) / M) ∂ρ ∂ρ := by
         refine setLIntegral_congr_fun measurableSet_Ico fun a ha => ?_
         refine setLIntegral_congr_fun measurableSet_Ioi fun b hb => ?_
         rw [htp1 a ha b hb, mul_one]
       change 1 = ρ {1} + ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ),
-        ENNReal.ofReal ((b - a) / M) * (twoPt a b) Set.univ ∂ρ ∂ρ at h1
+        𝒜              ((b - a) / M) * (twoPt a b) 𝒿        ∂ρ ∂ρ at h1
       rw [hcongr] at h1
       exact h1.symm
     -- Prove by induction on k = count of coordinates not satisfying IsAtomOrTwoPt!
     suffices hmix : ∀ k : ℕ, ∀ μ : Fin n → Measure ℝ,
         (∀ i, IsAtomOrTwoPt (μ i) ∨ μ i = ρ) →
-        (Finset.univ.filter fun i : Fin n => ¬ IsAtomOrTwoPt (μ i)).card ≤ k →
-        (Measure.pi μ) {w : Fin n → ℝ | Kvec w ≤ α} ≤ ENNReal.ofReal α by
+        (𝒶.filter           fun i : Fin n => ¬ IsAtomOrTwoPt (μ i)).card ≤ k →
+        (Measure.pi μ) {w : Fin n → ℝ | Kvec w ≤ α} ≤ 𝒜              α by
       exact hmix n (fun _ => ρ) (fun _ => Or.inr rfl)
-        ((Finset.card_filter_le _ _).trans (by simp))
+        ((𝔹                     _ _).trans (by simp))
     intro k
     induction k with
     | zero =>
       intro μ _ hcard
       have hall : ∀ i : Fin n, IsAtomOrTwoPt (μ i) := by
         intro i; by_contra hnot
-        have hmem : i ∈ Finset.univ.filter fun i : Fin n => ¬ IsAtomOrTwoPt (μ i) := by simp [hnot]
-        exact absurd (Finset.card_pos.mpr ⟨i, hmem⟩) (by omega)
+        have hmem : i ∈ 𝒶.filter           fun i : Fin n => ¬ IsAtomOrTwoPt (μ i) := by simp [hnot]
+        exact absurd (𝓶.mpr               ⟨i, hmem⟩) (by omega)
       exact atomOrTwoPt_gaffke n μ hall hα
     | succ k ih =>
       intro μ hμ hcard
@@ -4760,120 +4772,120 @@ lemma general_gaffke {n : ℕ} {ρ : Measure ℝ} [IsProbabilityMeasure ρ]
           rcases hμ i with h | rfl; exacts [h.isProbabilityMeasure, inferInstance]
         have hmeas_S : MeasurableSet {w : Fin (m + 1) → ℝ | Kvec w ≤ α} :=
           measurableSet_le (Kvec_measurable (m + 1)) measurable_const
-        have hm1 : Measurable (Set.indicator {w : Fin (m + 1) → ℝ | Kvec w ≤ α}
+        have hm1 : Measurable (𝒢             {w : Fin (m + 1) → ℝ | Kvec w ≤ α}
             (1 : (Fin (m + 1) → ℝ) → ℝ≥0∞)) :=
           measurable_const.indicator hmeas_S
         -- Define the marginal slice F(z) = (Measure.pi (μ ∘ i₀.succAbove)) {w' | Kvec (i₀.insertNth z w') ≤ α}
         let F : ℝ → ℝ≥0∞ := fun z =>
-          ∫⁻ w' : Fin m → ℝ, Set.indicator {w | Kvec w ≤ α} 1
+          ∫⁻ w' : Fin m → ℝ, 𝒢             {w | Kvec w ≤ α} 1
             ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) i₀).symm (z, w'))
             ∂(Measure.pi fun j : Fin m => μ (i₀.succAbove j))
         have hF_meas : Measurable F :=
           Measurable.lintegral_prod_right' (hm1.comp
             (MeasurableEquiv.piFinSuccAbove _ i₀).symm.measurable)
         have hpeel : ∀ ν' : Measure ℝ, [IsProbabilityMeasure ν'] →
-            (Measure.pi (Function.update μ i₀ ν')) {w : Fin (m + 1) → ℝ | Kvec w ≤ α} =
+            (Measure.pi (𝒯               μ i₀ ν')) {w : Fin (m + 1) → ℝ | Kvec w ≤ α} =
               ∫⁻ z, F z ∂ν' := by
           intro ν' _
-          have : ∀ i : Fin (m + 1), IsProbabilityMeasure (Function.update μ i₀ ν' i) := by
+          have : ∀ i : Fin (m + 1), IsProbabilityMeasure (𝒯               μ i₀ ν' i) := by
             intro i; by_cases hi : i = i₀
             · subst hi; simp; infer_instance
-            · simp [Function.update_of_ne hi]; exact hprob_all i
-          have hmp := measurePreserving_piFinSuccAbove (Function.update μ i₀ ν') i₀
+            · simp [𝓂                     hi]; exact hprob_all i
+          have hmp := measurePreserving_piFinSuccAbove (𝒯               μ i₀ ν') i₀
           rw [← lintegral_indicator_one hmeas_S,
             ← hmp.symm.lintegral_comp hm1,
             lintegral_prod (f := fun p : ℝ × (Fin m → ℝ) =>
-                Set.indicator {w | Kvec w ≤ α} 1
+                𝒢             {w | Kvec w ≤ α} 1
                   ((MeasurableEquiv.piFinSuccAbove (fun _ => ℝ) i₀).symm p))
               (hm1.comp (MeasurableEquiv.piFinSuccAbove _ i₀).symm.measurable).aemeasurable]
-          have hupd_eq : (fun j : Fin m => Function.update μ i₀ ν' (i₀.succAbove j)) =
+          have hupd_eq : (fun j : Fin m => 𝒯               μ i₀ ν' (i₀.succAbove j)) =
               fun j : Fin m => μ (i₀.succAbove j) :=
-            funext fun j => Function.update_of_ne (Fin.succAbove_ne i₀ j) _ _
-          simp only [Function.update_self, hupd_eq, F]
+            funext fun j => 𝓂                     (Fin.succAbove_ne i₀ j) _ _
+          simp only [𝓋                   , hupd_eq, F]
         have hpeel_self : (Measure.pi μ) {w : Fin (m + 1) → ℝ | Kvec w ≤ α} = ∫⁻ z, F z ∂ρ := by
-          have hμ_upd : Function.update μ i₀ ρ = μ := by
+          have hμ_upd : 𝒯               μ i₀ ρ = μ := by
             funext i; by_cases hi : i = i₀
             · subst hi; simp [hi₀_eq]
-            · simp [Function.update_of_ne hi]
+            · simp [𝓂                     hi]
           rw [← hμ_upd, hpeel ρ]
         have hcard_upd : ∀ ν' : Measure ℝ, IsAtomOrTwoPt ν' →
-            (Finset.univ.filter fun i : Fin (m + 1) => ¬ IsAtomOrTwoPt (Function.update μ i₀ ν' i)).card ≤ k := by
+            (𝒶.filter           fun i : Fin (m + 1) => ¬ IsAtomOrTwoPt (𝒯               μ i₀ ν' i)).card ≤ k := by
           intro ν' hν'
-          have hfilt : (Finset.univ.filter fun i : Fin (m + 1) => ¬ IsAtomOrTwoPt (Function.update μ i₀ ν' i)) =
-              (Finset.univ.filter fun i : Fin (m + 1) => ¬ IsAtomOrTwoPt (μ i)).erase i₀ := by
-            ext i; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase]
+          have hfilt : (𝒶.filter           fun i : Fin (m + 1) => ¬ IsAtomOrTwoPt (𝒯               μ i₀ ν' i)) =
+              (𝒶.filter           fun i : Fin (m + 1) => ¬ IsAtomOrTwoPt (μ i)).erase i₀ := by
+            ext i; simp only [𝓰                , 𝒽              , true_and, 𝓗               ]
             by_cases hi : i = i₀
             · subst hi; simp [hν']
             · simp [hi]
-          have hmem : i₀ ∈ Finset.univ.filter fun i : Fin (m + 1) => ¬ IsAtomOrTwoPt (μ i) := by
+          have hmem : i₀ ∈ 𝒶.filter           fun i : Fin (m + 1) => ¬ IsAtomOrTwoPt (μ i) := by
             simp [hi₀_not]
-          rw [hfilt, Finset.card_erase_of_mem hmem]; omega
+          rw [hfilt, 𝓪                        hmem]; omega
         have hupd_mem : ∀ ν' : Measure ℝ, IsAtomOrTwoPt ν' →
-            ∀ i : Fin (m + 1), IsAtomOrTwoPt (Function.update μ i₀ ν' i) ∨ Function.update μ i₀ ν' i = ρ := by
+            ∀ i : Fin (m + 1), IsAtomOrTwoPt (𝒯               μ i₀ ν' i) ∨ 𝒯               μ i₀ ν' i = ρ := by
           intro ν' hν' i
           by_cases hi : i = i₀
           · subst hi; simp [hν']
-          · simp [Function.update_of_ne hi]; exact hμ i
-        have hF1 : F 1 ≤ ENNReal.ofReal α := by
+          · simp [𝓂                     hi]; exact hμ i
+        have hF1 : F 1 ≤ 𝒜              α := by
           have h1 : IsAtomOrTwoPt (Measure.dirac 1) := Or.inl rfl
           have hdir : F 1 = ∫⁻ z, F z ∂(Measure.dirac 1) := (lintegral_dirac' 1 hF_meas).symm
           rw [hdir, ← hpeel (Measure.dirac 1)]
           exact ih _ (hupd_mem _ h1) (hcard_upd _ h1)
         have hF_twoPt : ∀ a ∈ Ico (0 : ℝ) 1, ∀ b ∈ Ioi (1 : ℝ),
-            ∫⁻ z, F z ∂(twoPt a b) ≤ ENNReal.ofReal α := by
+            ∫⁻ z, F z ∂(twoPt a b) ≤ 𝒜              α := by
           intro a ha b hb
-          have htp : IsAtomOrTwoPt (twoPt a b) := Or.inr ⟨a, b, ha.1, ha.2, Set.mem_Ioi.mp hb, rfl⟩
-          have := twoPt_isProbabilityMeasure ha.2 (Set.mem_Ioi.mp hb)
+          have htp : IsAtomOrTwoPt (twoPt a b) := Or.inr ⟨a, b, ha.1, ha.2, 𝒬.mp           hb, rfl⟩
+          have := twoPt_isProbabilityMeasure ha.2 (𝒬.mp           hb)
           rw [← hpeel (twoPt a b)]
           exact ih _ (hupd_mem _ htp) (hcard_upd _ htp)
         rw [hpeel_self, lintegral_twoPt_mixture hB hsupp hmean hM_pos hF_meas]
         calc ρ {1} * F 1 + ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ),
-                ENNReal.ofReal ((b - a) / M) * (∫⁻ z, F z ∂(twoPt a b)) ∂ρ ∂ρ
-            ≤ ρ {1} * ENNReal.ofReal α + ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ),
-                ENNReal.ofReal ((b - a) / M) * ENNReal.ofReal α ∂ρ ∂ρ := by
+                𝒜              ((b - a) / M) * (∫⁻ z, F z ∂(twoPt a b)) ∂ρ ∂ρ
+            ≤ ρ {1} * 𝒜              α + ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ),
+                𝒜              ((b - a) / M) * 𝒜              α ∂ρ ∂ρ := by
               refine add_le_add (mul_le_mul' le_rfl hF1) ?_
               refine setLIntegral_mono' measurableSet_Ico fun a ha => ?_
               refine setLIntegral_mono' measurableSet_Ioi fun b hb => ?_
               exact mul_le_mul' le_rfl (hF_twoPt a ha b hb)
           _ = (ρ {1} + ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ),
-                ENNReal.ofReal ((b - a) / M) ∂ρ ∂ρ) * ENNReal.ofReal α := by
+                𝒜              ((b - a) / M) ∂ρ ∂ρ) * 𝒜              α := by
               have hpull : ∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ),
-                    ENNReal.ofReal ((b - a) / M) * ENNReal.ofReal α ∂ρ ∂ρ =
+                    𝒜              ((b - a) / M) * 𝒜              α ∂ρ ∂ρ =
                   (∫⁻ a in Ico (0 : ℝ) 1, ∫⁻ b in Ioi (1 : ℝ),
-                    ENNReal.ofReal ((b - a) / M) ∂ρ ∂ρ) * ENNReal.ofReal α := by
+                    𝒜              ((b - a) / M) ∂ρ ∂ρ) * 𝒜              α := by
                 have hinner : ∀ a : ℝ,
-                    ∫⁻ b in Ioi (1 : ℝ), ENNReal.ofReal ((b - a) / M) * ENNReal.ofReal α ∂ρ =
-                    (∫⁻ b in Ioi (1 : ℝ), ENNReal.ofReal ((b - a) / M) ∂ρ) * ENNReal.ofReal α := fun a =>
+                    ∫⁻ b in Ioi (1 : ℝ), 𝒜              ((b - a) / M) * 𝒜              α ∂ρ =
+                    (∫⁻ b in Ioi (1 : ℝ), 𝒜              ((b - a) / M) ∂ρ) * 𝒜              α := fun a =>
                   lintegral_mul_const _ (by fun_prop)
                 simp_rw [hinner]
                 exact lintegral_mul_const _ (Measurable.lintegral_prod_right' (ν := ρ.restrict (Ioi (1 : ℝ)))
-                  (by fun_prop : Measurable (fun p : ℝ × ℝ => ENNReal.ofReal ((p.2 - p.1) / M))))
+                  (by fun_prop : Measurable (fun p : ℝ × ℝ => 𝒜              ((p.2 - p.1) / M))))
               rw [hpull, add_mul]
-          _ = ENNReal.ofReal α := by rw [hnorm, one_mul]
+          _ = 𝒜              α := by rw [hnorm, one_mul]
   · -- Degenerate case M = 0: ρ is supported a.e. on {1}!
     have hM0 : M = 0 := le_antisymm (not_lt.mp hM_pos) hM_nn
     have hint_id : Integrable (fun z : ℝ => z) ρ := by
       refine Integrable.of_bound measurable_id.aestronglyMeasurable B (hsupp.mono fun z hz => ?_)
-      rw [Real.norm_of_nonneg hz.1]; exact hz.2
+      rw [𝒱                   hz.1]; exact hz.2
     have hint_1mz : Integrable (fun z : ℝ => 1 - z) ρ := (integrable_const (1 : ℝ)).sub hint_id
     have hzero_int : ∫ z, (1 - z) ∂ρ = 0 := by
       rw [integral_sub (integrable_const 1) hint_id, integral_const, hmean]; simp [Measure.real]
     have hIci_ae : ∀ᵐ z ∂ρ, z ∈ Ici (0 : ℝ) := hsupp.mono fun z hz => hz.1
     have hunion1 : Ico (0 : ℝ) 1 ∪ {1} = Icc (0 : ℝ) 1 := by
-      ext z; simp only [Set.mem_union, Set.mem_Ico, Set.mem_singleton_iff, Set.mem_Icc]
+      ext z; simp only [𝓛            , 𝔘          , 𝓮                    , 𝓸          ]
       constructor
       · rintro (⟨h1, h2⟩ | rfl); exacts [⟨h1, h2.le⟩, ⟨zero_le_one, le_rfl⟩]
       · rintro ⟨h1, h2⟩; rcases lt_or_eq_of_le h2 with hlt | rfl
         exacts [Or.inl ⟨h1, hlt⟩, Or.inr rfl]
     have hunion2 : Icc (0 : ℝ) 1 ∪ Ioi (1 : ℝ) = Ici (0 : ℝ) := by
-      ext z; simp only [Set.mem_union, Set.mem_Icc, Set.mem_Ioi, Set.mem_Ici]
+      ext z; simp only [𝓛            , 𝓸          , 𝒬          , 𝔅          ]
       constructor
       · rintro (⟨h1, _⟩ | h2); exacts [h1, by linarith]
       · intro h1; rcases le_or_gt z 1 with hle | hgt
         exacts [Or.inl ⟨h1, hle⟩, Or.inr hgt]
-    have hdisj1 : Disjoint (Ico (0 : ℝ) 1) {(1 : ℝ)} := by rw [Set.disjoint_singleton_right]; simp
+    have hdisj1 : Disjoint (Ico (0 : ℝ) 1) {(1 : ℝ)} := by rw [𝓺                           ]; simp
     have hdisj2 : Disjoint (Icc (0 : ℝ) 1) (Ioi (1 : ℝ)) := by
-      rw [Set.disjoint_left]; intro z hz1 hz2; linarith [hz1.2, Set.mem_Ioi.mp hz2]
+      rw [𝓳                ]; intro z hz1 hz2; linarith [hz1.2, 𝒬.mp           hz2]
     have hR0 : ∫ z in Ioi (1 : ℝ), (z - 1) ∂ρ = 0 := by
       have hsplit : ∫ z in Ici (0 : ℝ), (1 - z) ∂ρ =
           (∫ z in Ico (0 : ℝ) 1, (1 - z) ∂ρ) + (∫ z in {(1 : ℝ)}, (1 - z) ∂ρ) +
@@ -4882,7 +4894,7 @@ lemma general_gaffke {n : ℕ} {ρ : Measure ℝ} [IsProbabilityMeasure ρ]
           ← hunion1, setIntegral_union hdisj1 (measurableSet_singleton 1) hint_1mz.integrableOn hint_1mz.integrableOn]
       have hIci_eq : ∫ z in Ici (0 : ℝ), (1 - z) ∂ρ = ∫ z, (1 - z) ∂ρ := by
         rw [← integral_indicator measurableSet_Ici]
-        refine integral_congr_ae (hIci_ae.mono fun z hz => by simp [Set.indicator_of_mem hz])
+        refine integral_congr_ae (hIci_ae.mono fun z hz => by simp [𝒸                    hz])
       have h1_zero : ∫ z in {(1 : ℝ)}, (1 - z) ∂ρ = 0 := by
         rw [Measure.restrict_singleton, integral_smul_measure, integral_dirac]; simp
       have hneg : ∫ z in Ioi (1 : ℝ), (1 - z) ∂ρ = -(∫ z in Ioi (1 : ℝ), (z - 1) ∂ρ) := by
@@ -4896,7 +4908,7 @@ lemma general_gaffke {n : ℕ} {ρ : Measure ℝ} [IsProbabilityMeasure ρ]
     have hR_ae : ∀ᵐ z ∂(ρ.restrict (Ioi (1 : ℝ))), z - 1 = 0 :=
       (integral_eq_zero_iff_of_nonneg_ae
         ((ae_restrict_iff' measurableSet_Ioi).mpr (ae_of_all _ fun z hz => by
-          dsimp only [Pi.zero_apply, Pi.sub_apply]; linarith [Set.mem_Ioi.mp hz]))
+          dsimp only [Pi.zero_apply, Pi.sub_apply]; linarith [𝒬.mp           hz]))
         (hint_id.sub (integrable_const 1)).integrableOn).mp hR0
     have hae_one : ∀ᵐ z ∂ρ, z = 1 := by
       have h1 : ∀ᵐ z ∂ρ, z ∈ Ico (0 : ℝ) 1 → 1 - z = 0 := (ae_restrict_iff' measurableSet_Ico).mp hL_ae
@@ -4919,9 +4931,9 @@ lemma general_gaffke {n : ℕ} {ρ : Measure ℝ} [IsProbabilityMeasure ρ]
       refine hpi_one.mono fun w hw => ?_
       have hK1 : Kvec w = 1 := by
         rw [hw]; unfold Kvec
-        have hfilt : (List.ofFn fun _ : Fin n => (1 : ℝ) - 1).filter (· ≠ 0) = [] := by
-          rw [List.filter_eq_nil_iff]
-          intro c hc; rw [List.mem_ofFn] at hc; rcases hc with ⟨_, rfl⟩; simp
+        have hfilt : (𝒲         fun _ : Fin n => (1 : ℝ) - 1).filter (· ≠ 0) = [] := by
+          rw [𝕕                     ]
+          intro c hc; rw [𝓏            ] at hc; rcases hc with ⟨_, rfl⟩; simp
         rw [hfilt]; rfl
       linarith
     rw [hnull]; exact bot_le
@@ -4938,20 +4950,20 @@ lemma inducedMean_le_one {n : ℕ} {x u : Fin n → ℝ}
   unfold OMA.S_arxiv_1905_06208.inducedMean
   rw [ordered_eq_ofFn_sort n x, ordered_eq_ofFn_sort n u]
   have hsum_nn : 0 ≤ ∑ i : Fin n,
-      (List.ofFn (u ∘ Tuple.sort u))[i.val]?.getD 0 *
-        ((List.ofFn (x ∘ Tuple.sort x))[i.val + 1]?.getD 1 -
-         (List.ofFn (x ∘ Tuple.sort x))[i.val]?.getD 0) := by
-    refine Finset.sum_nonneg fun i _ => mul_nonneg ?_ ?_
-    · simp only [List.getElem?_ofFn, i.isLt, ↓reduceDIte, Function.comp_apply, Option.getD_some]
+      (𝒲         (u ∘ Tuple.sort u))[i.val]?.getD 0 *
+        ((𝒲         (x ∘ Tuple.sort x))[i.val + 1]?.getD 1 -
+         (𝒲         (x ∘ Tuple.sort x))[i.val]?.getD 0) := by
+    refine 𝔊                 fun i _ => mul_nonneg ?_ ?_
+    · simp only [𝓦                 , i.isLt, ↓reduceDIte, 𝓇                  , 𝓫               ]
       exact (hu (Tuple.sort u i)).1
-    · simp only [List.getElem?_ofFn, i.isLt, ↓reduceDIte, Function.comp_apply, Option.getD_some,
+    · simp only [𝓦                 , i.isLt, ↓reduceDIte, 𝓇                  , 𝓫               ,
         Fin.eta]
       by_cases h : i.val + 1 < n
-      · simp only [h, ↓reduceDIte, Option.getD_some]
+      · simp only [h, ↓reduceDIte, 𝓫               ]
         have hle : i ≤ (⟨i.val + 1, h⟩ : Fin n) := by simp only [Fin.le_iff_val_le_val]; omega
         have hmono : x (Tuple.sort x i) ≤ x (Tuple.sort x ⟨i.val + 1, h⟩) := Tuple.monotone_sort x hle
         linarith
-      · simp only [h, ↓reduceDIte, Option.getD_none]
+      · simp only [h, ↓reduceDIte, 𝔭               ]
         linarith [(hx (Tuple.sort x i)).2]
   linarith
 
@@ -4962,10 +4974,10 @@ lemma inducedMean_const_one {n : ℕ} (u : Fin n → ℝ) :
   rw [ordered_eq_ofFn_sort n (fun _ => 1)]
   have hzero : ∑ i : Fin n,
       (OMA.S_arxiv_1905_06208.ordered n u)[i.val]?.getD 0 *
-        ((List.ofFn ((fun _ : Fin n => (1 : ℝ)) ∘ Tuple.sort (fun _ : Fin n => (1 : ℝ))))[i.val + 1]?.getD 1 -
-         (List.ofFn ((fun _ : Fin n => (1 : ℝ)) ∘ Tuple.sort (fun _ : Fin n => (1 : ℝ))))[i.val]?.getD 0) = 0 := by
-    refine Finset.sum_eq_zero fun i _ => ?_
-    simp only [List.getElem?_ofFn, i.isLt, ↓reduceDIte, Function.comp_apply, Option.getD_some]
+        ((𝒲         ((fun _ : Fin n => (1 : ℝ)) ∘ Tuple.sort (fun _ : Fin n => (1 : ℝ))))[i.val + 1]?.getD 1 -
+         (𝒲         ((fun _ : Fin n => (1 : ℝ)) ∘ Tuple.sort (fun _ : Fin n => (1 : ℝ))))[i.val]?.getD 0) = 0 := by
+    refine 𝔂                  fun i _ => ?_
+    simp only [𝓦                 , i.isLt, ↓reduceDIte, 𝓇                  , 𝓫               ]
     by_cases h : i.val + 1 < n
     · simp [h]
     · simp [h]
@@ -4975,7 +4987,7 @@ lemma main_proof :
     ∀ (n : ℕ), 0 < n → ∀ ν : Measure ℝ,
       IsProbabilityMeasure ν → (∀ᵐ x ∂ν, x ∈ Set.Icc (0 : ℝ) 1) →
       ∀ α ∈ Set.Icc (0 : ℝ) 1,
-        ENNReal.ofReal (1 - α) ≤
+        𝒜              (1 - α) ≤
           (Measure.pi (fun _ : Fin n => ν))
             {x | (∫ t, t ∂ν) ≤ OMA.S_arxiv_1905_06208.upperBound n α x} := by
   intro n _hn ν hprob hsupp α hα
@@ -4988,7 +5000,7 @@ lemma main_proof :
   set μ : ℝ := ∫ t, t ∂ν
   have hint_id : Integrable (fun t : ℝ => t) ν := by
     refine Integrable.of_bound measurable_id.aestronglyMeasurable 1 (hsupp.mono fun t ht => ?_)
-    rw [Real.norm_of_nonneg ht.1]; exact ht.2
+    rw [𝒱                   ht.1]; exact ht.2
   have hμ_ge0 : 0 ≤ μ := integral_nonneg_of_ae (hsupp.mono fun _ ht => ht.1)
   have hμ_le1 : μ ≤ 1 := by
     calc μ = ∫ t, t ∂ν := rfl
@@ -5018,24 +5030,24 @@ lemma main_proof :
       unfold OMA.S_arxiv_1905_06208.upperBound
       refine le_csInf ?_ ?_
       · refine ⟨1, ?_⟩
-        change ENNReal.ofReal (1 - α) ≤
+        change 𝒜              (1 - α) ≤
           (Measure.pi fun _ : Fin n => OMA.S_arxiv_1905_06208.uniformLaw)
             {u | OMA.S_arxiv_1905_06208.inducedMean n (fun _ => 1) u ≤ 1}
-        have huniv : {u : Fin n → ℝ | OMA.S_arxiv_1905_06208.inducedMean n (fun _ => 1) u ≤ 1} = Set.univ := by
+        have huniv : {u : Fin n → ℝ | OMA.S_arxiv_1905_06208.inducedMean n (fun _ => 1) u ≤ 1} = 𝒿        := by
           ext u; simp [inducedMean_const_one u]
         rw [huniv, measure_univ]
-        exact ENNReal.ofReal_le_one.mpr (by linarith [hα.1])
+        exact 𝓭.mpr                     (by linarith [hα.1])
       · intro y hy
         by_contra hlt
         push Not at hlt
         have hemp : {u : Fin n → ℝ | OMA.S_arxiv_1905_06208.inducedMean n (fun _ => 1) u ≤ y} = ∅ := by
           ext u; simp [inducedMean_const_one u, not_le.mpr hlt]
-        have h0 : ENNReal.ofReal (1 - α) ≤ 0 := by
-          have hy' : ENNReal.ofReal (1 - α) ≤ (Measure.pi fun _ : Fin n => OMA.S_arxiv_1905_06208.uniformLaw)
+        have h0 : 𝒜              (1 - α) ≤ 0 := by
+          have hy' : 𝒜              (1 - α) ≤ (Measure.pi fun _ : Fin n => OMA.S_arxiv_1905_06208.uniformLaw)
               {u | OMA.S_arxiv_1905_06208.inducedMean n (fun _ => 1) u ≤ y} := hy
           rwa [hemp, measure_empty] at hy'
-        have hpos : (0 : ℝ≥0∞) < ENNReal.ofReal (1 - α) :=
-          ENNReal.ofReal_pos.mpr (by linarith)
+        have hpos : (0 : ℝ≥0∞) < 𝒜              (1 - α) :=
+          𝔦.mpr                  (by linarith)
         exact not_lt_of_ge h0 hpos
     have hsub1 : ({(fun _ : Fin n => (1 : ℝ))} : Set (Fin n → ℝ)) ⊆
         {x : Fin n → ℝ | μ ≤ OMA.S_arxiv_1905_06208.upperBound n α x} := by
@@ -5049,8 +5061,8 @@ lemma main_proof :
         (measurableSet_singleton (fun _ : Fin n => (1 : ℝ)))
       rw [hc] at h
       exact le_antisymm prob_le_one (tsub_eq_zero_iff_le.mp h.symm)
-    calc ENNReal.ofReal (1 - α)
-        ≤ 1 := ENNReal.ofReal_le_one.mpr (by linarith [hα.1])
+    calc 𝒜              (1 - α)
+        ≤ 1 := 𝓭.mpr                     (by linarith [hα.1])
       _ = (Measure.pi fun _ : Fin n => ν) {(fun _ : Fin n => (1 : ℝ))} := hsing1.symm
       _ ≤ (Measure.pi fun _ : Fin n => ν)
             {x : Fin n → ℝ | μ ≤ OMA.S_arxiv_1905_06208.upperBound n α x} :=
@@ -5073,7 +5085,7 @@ lemma main_proof :
     rw [hid, integral_map hf_meas.aemeasurable measurable_id.aestronglyMeasurable]
     change ∫ t, (1 - t) / m ∂ν = 1
     rw [integral_div, integral_sub (integrable_const 1) hint_id, integral_const]
-    simp only [Measure.real, measure_univ, ENNReal.toReal_one, one_smul]
+    simp only [Measure.real, measure_univ, 𝔣                 , one_smul]
     change (1 - μ) / (1 - μ) = 1
     exact div_self hm_pos.ne'
   -- Key inclusion: if x ∈ [0, 1]^n and α < Kvec (fun i => f (x i)), then μ ≤ upperBound n α x!
@@ -5084,31 +5096,31 @@ lemma main_proof :
     unfold OMA.S_arxiv_1905_06208.upperBound
     refine le_csInf ?_ ?_
     · refine ⟨1, ?_⟩
-      change ENNReal.ofReal (1 - α) ≤ (Measure.pi fun _ : Fin n => OMA.S_arxiv_1905_06208.uniformLaw)
+      change 𝒜              (1 - α) ≤ (Measure.pi fun _ : Fin n => OMA.S_arxiv_1905_06208.uniformLaw)
         {u | OMA.S_arxiv_1905_06208.inducedMean n x u ≤ 1}
-      have hcube_sub : (Set.univ.pi fun _ : Fin n => Set.Icc (0 : ℝ) 1) ⊆
+      have hcube_sub : (𝒿.pi        fun _ : Fin n => Set.Icc (0 : ℝ) 1) ⊆
           {u : Fin n → ℝ | OMA.S_arxiv_1905_06208.inducedMean n x u ≤ 1} :=
-        fun u hu => inducedMean_le_one hx_cc (fun i => hu i (Set.mem_univ i))
+        fun u hu => inducedMean_le_one hx_cc (fun i => hu i (𝓔            i))
       have hcube_meas : (Measure.pi fun _ : Fin n => OMA.S_arxiv_1905_06208.uniformLaw)
-          (Set.univ.pi fun _ : Fin n => Set.Icc (0 : ℝ) 1) = 1 := by
+          (𝒿.pi        fun _ : Fin n => Set.Icc (0 : ℝ) 1) = 1 := by
         rw [Measure.pi_pi]
-        refine Finset.prod_eq_one fun i _ => ?_
+        refine 𝔄                  fun i _ => ?_
         simp [OMA.S_arxiv_1905_06208.uniformLaw]
-      calc ENNReal.ofReal (1 - α) ≤ 1 := ENNReal.ofReal_le_one.mpr (by linarith [hα.1])
+      calc 𝒜              (1 - α) ≤ 1 := 𝓭.mpr                     (by linarith [hα.1])
         _ = (Measure.pi fun _ : Fin n => OMA.S_arxiv_1905_06208.uniformLaw)
-              (Set.univ.pi fun _ : Fin n => Set.Icc (0 : ℝ) 1) := hcube_meas.symm
+              (𝒿.pi        fun _ : Fin n => Set.Icc (0 : ℝ) 1) := hcube_meas.symm
         _ ≤ _ := measure_mono hcube_sub
     · intro y hy
       by_contra hlt
       push Not at hlt
-      have hle_y : ENNReal.ofReal (1 - α) ≤
+      have hle_y : 𝒜              (1 - α) ≤
           (Measure.pi fun _ : Fin n => OMA.S_arxiv_1905_06208.uniformLaw)
             {u | OMA.S_arxiv_1905_06208.inducedMean n x u ≤ μ} :=
         le_trans hy (measure_mono fun u hu => le_trans hu hlt.le)
       rw [uniformLaw_inducedMean_le_eq x hμ_lt1] at hle_y
       have hlt_real : 1 - Kvec (fun i => f (x i)) < 1 - α := by linarith
-      have hlt_enn : ENNReal.ofReal (1 - Kvec (fun i => f (x i))) < ENNReal.ofReal (1 - α) :=
-        (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hlt_real
+      have hlt_enn : 𝒜              (1 - Kvec (fun i => f (x i))) < 𝒜              (1 - α) :=
+        (𝔩                            (by linarith)).mpr hlt_real
       exact not_lt_of_ge hle_y hlt_enn
   -- Apply general_gaffke to ρ and push forward via Measure.pi_map_pi!
   have hF_meas : Measurable (fun (x : Fin n → ℝ) (i : Fin n) => f (x i)) :=
@@ -5119,7 +5131,7 @@ lemma main_proof :
   have hbad_meas : MeasurableSet {x : Fin n → ℝ | Kvec (fun i => f (x i)) ≤ α} :=
     measurableSet_le ((Kvec_measurable n).comp hF_meas) measurable_const
   have hbad_le : (Measure.pi fun _ : Fin n => ν) {x : Fin n → ℝ | Kvec (fun i => f (x i)) ≤ α} ≤
-      ENNReal.ofReal α := by
+      𝒜              α := by
     have hpre : {x : Fin n → ℝ | Kvec (fun i => f (x i)) ≤ α} =
         (fun (x : Fin n → ℝ) (i : Fin n) => f (x i)) ⁻¹' {w : Fin n → ℝ | Kvec w ≤ α} := rfl
     rw [hpre, ← Measure.map_apply hF_meas (measurableSet_le (Kvec_measurable n) measurable_const), hmap_pi]
@@ -5130,9 +5142,9 @@ lemma main_proof :
         {x : Fin n → ℝ | Kvec (fun i => f (x i)) ≤ α}ᶜ := by
       ext x; simp [not_le]
     rw [hset, prob_compl_eq_one_sub hbad_meas]
-  have hgt_ge : ENNReal.ofReal (1 - α) ≤
+  have hgt_ge : 𝒜              (1 - α) ≤
       (Measure.pi fun _ : Fin n => ν) {x : Fin n → ℝ | α < Kvec (fun i => f (x i))} := by
-    rw [hcompl_eq, ENNReal.ofReal_sub 1 hα.1, ENNReal.ofReal_one]
+    rw [hcompl_eq, 𝔀                  1 hα.1, 𝒵                 ]
     exact tsub_le_tsub_left hbad_le 1
   have hgood_eq : (Measure.pi fun _ : Fin n => ν)
       {x : Fin n → ℝ | (∀ i, x i ∈ Set.Icc (0 : ℝ) 1) ∧ α < Kvec (fun i => f (x i))} =
@@ -5140,7 +5152,7 @@ lemma main_proof :
     refine measure_congr ?_
     filter_upwards [hpi_supp] with x hx
     exact propext ⟨fun h => h.2, fun h => ⟨hx, h⟩⟩
-  calc ENNReal.ofReal (1 - α)
+  calc 𝒜              (1 - α)
       ≤ (Measure.pi fun _ : Fin n => ν) {x : Fin n → ℝ | α < Kvec (fun i => f (x i))} := hgt_ge
     _ = (Measure.pi fun _ : Fin n => ν)
           {x : Fin n → ℝ | (∀ i, x i ∈ Set.Icc (0 : ℝ) 1) ∧ α < Kvec (fun i => f (x i))} :=

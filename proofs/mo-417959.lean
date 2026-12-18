@@ -1,4 +1,10 @@
 import OMAStatements.S_mo_417959
+open Finset renaming sum_congr → 𝒥,univ → 𝒦,mem_univ → 𝒩,mem_erase → 𝒪,mem_filter → 𝒬,mul_sum → 𝒰,sum_add_distrib → 𝒱,sum_sub_distrib → 𝒲,exists_ne_zero_of_sum_ne_zero → 𝒵,add_sum_erase → 𝒶,sum_filter → 𝒷,sum_eq_single → 𝒹,range → 𝒻,sum_const → 𝒽,mem_of_mem_erase → 𝒾,sum_comm → 𝓂,sum_eq_zero → 𝓅,subset_univ → 𝓆,mul_prod_erase → 𝓇,mem_range → 𝓊,sum_le_sum → 𝓌,sum_insert → 𝓍,prod_eq_zero → 𝓎,card_erase_of_mem → 𝓐,Ioo → 𝓑,sum_mul → 𝓓,sum_bij → 𝓔,sum_neg_distrib → 𝓖,card_univ → 𝓙,prod_congr → 𝓛,mem_union → 𝓜,prod_ne_zero_iff → 𝓠,sum_subset → 𝓦,not_nonempty_iff_eq_empty → 𝓧,card_sdiff_add_card_inter → 𝓨,sum_union → 𝓪,sum_image → 𝓫,mem_sdiff → 𝓬,card_image_of_injective → 𝓮,card_bij → 𝓯,card_insert_of_notMem → 𝓰,disjoint_sdiff_inter → 𝓱,Ico → 𝓳,sum_div → 𝓴,mem_Ioo → 𝓵,sdiff_union_inter → 𝓸,sum_range_succ → 𝓹,single_le_sum → 𝓺,card_le_card → 𝓻,Iio → 𝓼,inter_comm → 𝓽,mem_image → 𝓾,induction → 𝓿,card_pos → 𝔁,sum_nonneg → 𝔍,sum_lt_sum → 𝔎,sum_le_sum_of_subset → 𝔏,sum_eq_sum_Ico_succ_bot → 𝔐,sum_empty → 𝔑,sum_Ico_succ_top → 𝔒,subset_union_right → 𝔓,subset_union_left → 𝔔,smul_sum → 𝔖,sdiff_eq_empty_iff_subset → 𝔗,prod_pow → 𝔘,prod_mul_distrib → 𝔙,notMem_empty → 𝔚,mem_insert_self → 𝔛,mem_insert_of_mem → 𝔜,mem_coe → 𝔞,mem_Iio → 𝔟,mem_Iic → 𝔡,mem_Ico → 𝔢,filter_eq_empty_iff → 𝔣,exists_max_image → 𝔤,disjoint_filter → 𝔥,card_range → 𝔦,card_le_card_of_injOn → 𝔧,Iic → 𝔨
+open Fintype renaming card_fin → 𝓘
+open Function renaming Injective → 𝒸
+open MvPolynomial renaming eval → 𝒜,pderiv → 𝒞,monomial → 𝒢,coeff_smul → 𝒯,coeff_sum → 𝒳,mem_support_iff → 𝒴,smul_monomial → 𝒿,rename → 𝓀,coeff_add → 𝓁,eval_monomial → 𝓃,notMem_support_iff → 𝓈,support_monomial → 𝓉,coeff_monomial → 𝓋,pderiv_monomial → 𝓗,smul_eq_C_mul → 𝓚,rename_monomial → 𝓢,aeval_monomial → 𝓣,X → 𝓥,support_add → 𝓭,eval_X → 𝓶,aeval → 𝓷,pderiv_C → 𝔄,funext → 𝔅,eval_C → 𝔇,coeff_rename_mapDomain → 𝔈,aeval_def → 𝔉,X_ne_zero → 𝔊
+open Nat renaming cast_sub → 𝓏,sub_add_cancel → 𝓒,add_sub_cancel → 𝓩,zero_le → 𝓲,pos_of_ne_zero → 𝔀,succ_le_of_lt → 𝔂,le_of_lt_succ → 𝔃
+
 
 open OMA.S_mo_417959
 open scoped BigOperators
@@ -12,7 +18,7 @@ private noncomputable def toFinsupp {N : ℕ} (f : Fin N → ℕ) : Fin N →₀
 private lemma toFinsupp_apply {N : ℕ} (f : Fin N → ℕ) (i : Fin N) :
     toFinsupp f i = f i := rfl
 
-private lemma toFinsupp_injective {N : ℕ} : Function.Injective (@toFinsupp N) :=
+private lemma toFinsupp_injective {N : ℕ} : 𝒸                  (@toFinsupp N) :=
   Finsupp.equivFunOnFinite.symm.injective
 
 private lemma toFinsupp_comp_perm {N : ℕ} (f : Fin N → ℕ) (σ : Equiv.Perm (Fin N)) :
@@ -21,22 +27,22 @@ private lemma toFinsupp_comp_perm {N : ℕ} (f : Fin N → ℕ) (σ : Equiv.Perm
   simp [toFinsupp, Finsupp.equivMapDomain_apply]
 
 private lemma eval_smul_real {N : ℕ} (x : Fin N → ℝ) (c : ℝ) (P : MvPolynomial (Fin N) ℝ) :
-    MvPolynomial.eval x (c • P) = c * MvPolynomial.eval x P := by
-  rw [MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.eval_C]
+    𝒜                 x (c • P) = c * 𝒜                 x P := by
+  rw [𝓚                         , map_mul, 𝔇                  ]
 
 private lemma pderiv_smul_real {N : ℕ} (i : Fin N) (c : ℝ) (P : MvPolynomial (Fin N) ℝ) :
-    MvPolynomial.pderiv i (c • P) = c • MvPolynomial.pderiv i P := by
-  rw [MvPolynomial.smul_eq_C_mul, Derivation.leibniz, MvPolynomial.pderiv_C, smul_zero,
-    add_zero, MvPolynomial.smul_eq_C_mul, smul_eq_mul]
+    𝒞                   i (c • P) = c • 𝒞                   i P := by
+  rw [𝓚                         , Derivation.leibniz, 𝔄                    , smul_zero,
+    add_zero, 𝓚                         , smul_eq_mul]
 
 /-! ### Section 1: Partitions, sorting, orbits, and monomial symmetric polynomials -/
 
 private noncomputable def orbit {N : ℕ} (lam : Fin N → ℕ) : Finset (Fin N →₀ ℕ) :=
-  (Finset.univ : Finset (Equiv.Perm (Fin N))).image
+  (𝒦           : Finset (Equiv.Perm (Fin N))).image
     (fun (σ : Equiv.Perm (Fin N)) => toFinsupp (fun i => lam (σ i)))
 
 private lemma monomialSym_eq_sum_orbit {N : ℕ} (lam : Fin N → ℕ) :
-    monomialSym lam = ∑ β ∈ orbit lam, MvPolynomial.monomial β (1 : ℝ) := rfl
+    monomialSym lam = ∑ β ∈ orbit lam, 𝒢                     β (1 : ℝ) := rfl
 
 private lemma mem_orbit_iff {N : ℕ} (lam : Fin N → ℕ) (β : Fin N →₀ ℕ) :
     β ∈ orbit lam ↔ ∃ σ : Equiv.Perm (Fin N), toFinsupp (fun i => lam (σ i)) = β := by
@@ -71,34 +77,34 @@ private lemma toFinsupp_mem_orbit_sortDesc {N : ℕ} (β : Fin N → ℕ) :
 
 private lemma card_filter_le_iff {N : ℕ} {μ : Fin N → ℕ} (hμ : IsPartition μ)
     (c : ℕ) (i : Fin N) :
-    c ≤ μ i ↔ (i : ℕ) < (Finset.univ.filter (fun j : Fin N => c ≤ μ j)).card := by
+    c ≤ μ i ↔ (i : ℕ) < (𝒦.filter           (fun j : Fin N => c ≤ μ j)).card := by
   constructor
   · intro hi
-    have hsub : Finset.univ.filter (fun j : Fin N => (j : ℕ) ≤ (i : ℕ)) ⊆
-        Finset.univ.filter (fun j : Fin N => c ≤ μ j) := by
+    have hsub : 𝒦.filter           (fun j : Fin N => (j : ℕ) ≤ (i : ℕ)) ⊆
+        𝒦.filter           (fun j : Fin N => c ≤ μ j) := by
       intro j hj
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
+      simp only [𝒬                , 𝒩              , true_and] at hj ⊢
       exact hi.trans (hμ (show j ≤ i from hj))
-    have hcard : (Finset.univ.filter (fun j : Fin N => (j : ℕ) ≤ (i : ℕ))).card = (i : ℕ) + 1 := by
-      have : Finset.univ.filter (fun j : Fin N => (j : ℕ) ≤ (i : ℕ)) = Finset.Iic i := by
-        ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_Iic, Fin.le_def]
+    have hcard : (𝒦.filter           (fun j : Fin N => (j : ℕ) ≤ (i : ℕ))).card = (i : ℕ) + 1 := by
+      have : 𝒦.filter           (fun j : Fin N => (j : ℕ) ≤ (i : ℕ)) = 𝔨          i := by
+        ext j; simp only [𝒬                , 𝒩              , true_and, 𝔡             , Fin.le_def]
       rw [this, Fin.card_Iic]
-    have hle := Finset.card_le_card hsub
+    have hle := 𝓻                   hsub
     omega
   · intro hlt
     by_contra hnot
-    have hsub : Finset.univ.filter (fun j : Fin N => c ≤ μ j) ⊆
-        Finset.univ.filter (fun j : Fin N => (j : ℕ) < (i : ℕ)) := by
+    have hsub : 𝒦.filter           (fun j : Fin N => c ≤ μ j) ⊆
+        𝒦.filter           (fun j : Fin N => (j : ℕ) < (i : ℕ)) := by
       intro j hj
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
+      simp only [𝒬                , 𝒩              , true_and] at hj ⊢
       by_contra hge
       have hij : i ≤ j := Fin.le_def.2 (Nat.le_of_not_lt hge)
       exact hnot (hj.trans (hμ hij))
-    have hcard : (Finset.univ.filter (fun j : Fin N => (j : ℕ) < (i : ℕ))).card = (i : ℕ) := by
-      have : Finset.univ.filter (fun j : Fin N => (j : ℕ) < (i : ℕ)) = Finset.Iio i := by
-        ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_Iio, Fin.lt_def]
+    have hcard : (𝒦.filter           (fun j : Fin N => (j : ℕ) < (i : ℕ))).card = (i : ℕ) := by
+      have : 𝒦.filter           (fun j : Fin N => (j : ℕ) < (i : ℕ)) = 𝓼          i := by
+        ext j; simp only [𝒬                , 𝒩              , true_and, 𝔟             , Fin.lt_def]
       rw [this, Fin.card_Iio]
-    have hle := Finset.card_le_card hsub
+    have hle := 𝓻                   hsub
     omega
 
 private lemma eq_of_isPartition_perm {N : ℕ} {μ ν : Fin N → ℕ}
@@ -106,28 +112,28 @@ private lemma eq_of_isPartition_perm {N : ℕ} {μ ν : Fin N → ℕ}
     (σ : Equiv.Perm (Fin N)) (h : ∀ i, μ i = ν (σ i)) : μ = ν := by
   funext i
   apply le_antisymm
-  · have hcard : (Finset.univ.filter (fun j : Fin N => μ i ≤ μ j)).card =
-        (Finset.univ.filter (fun j : Fin N => μ i ≤ ν j)).card := by
-      refine Finset.card_bij (fun j _ => σ j) ?_ ?_ ?_
+  · have hcard : (𝒦.filter           (fun j : Fin N => μ i ≤ μ j)).card =
+        (𝒦.filter           (fun j : Fin N => μ i ≤ ν j)).card := by
+      refine 𝓯               (fun j _ => σ j) ?_ ?_ ?_
       · intro j hj
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
+        simp only [𝒬                , 𝒩              , true_and] at hj ⊢
         rwa [← h j]
       · intro j₁ _ j₂ _ heq; exact σ.injective heq
       · intro k hk
         refine ⟨σ.symm k, ?_, by simp⟩
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hk ⊢
+        simp only [𝒬                , 𝒩              , true_and] at hk ⊢
         simpa [h] using hk
     rw [card_filter_le_iff hν (μ i) i, ← hcard, ← card_filter_le_iff hμ (μ i) i]
-  · have hcard : (Finset.univ.filter (fun j : Fin N => ν i ≤ μ j)).card =
-        (Finset.univ.filter (fun j : Fin N => ν i ≤ ν j)).card := by
-      refine Finset.card_bij (fun j _ => σ j) ?_ ?_ ?_
+  · have hcard : (𝒦.filter           (fun j : Fin N => ν i ≤ μ j)).card =
+        (𝒦.filter           (fun j : Fin N => ν i ≤ ν j)).card := by
+      refine 𝓯               (fun j _ => σ j) ?_ ?_ ?_
       · intro j hj
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
+        simp only [𝒬                , 𝒩              , true_and] at hj ⊢
         rwa [← h j]
       · intro j₁ _ j₂ _ heq; exact σ.injective heq
       · intro k hk
         refine ⟨σ.symm k, ?_, by simp⟩
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hk ⊢
+        simp only [𝒬                , 𝒩              , true_and] at hk ⊢
         simpa [h] using hk
     rw [card_filter_le_iff hμ (ν i) i, hcard, ← card_filter_le_iff hν (ν i) i]
 
@@ -150,14 +156,14 @@ private lemma mem_orbit_iff_sortDesc_eq {N : ℕ} {μ : Fin N → ℕ} (hμ : Is
 
 private lemma coeff_monomialSym {N : ℕ} (lam : Fin N → ℕ) (β : Fin N →₀ ℕ) :
     (monomialSym lam).coeff β = if β ∈ orbit lam then 1 else 0 := by
-  rw [monomialSym_eq_sum_orbit, MvPolynomial.coeff_sum]
-  simp only [MvPolynomial.coeff_monomial]
+  rw [monomialSym_eq_sum_orbit, 𝒳                     ]
+  simp only [𝓋                          ]
   by_cases h : β ∈ orbit lam
-  · rw [if_pos h, Finset.sum_eq_single β]
+  · rw [if_pos h, 𝒹                    β]
     · simp
     · intro b _ hb; simp [hb]
     · intro hnot; exact absurd h hnot
-  · rw [if_neg h, Finset.sum_eq_zero]
+  · rw [if_neg h, 𝓅                 ]
     intro b hb
     have : b ≠ β := fun heq => h (heq ▸ hb)
     simp [this]
@@ -170,9 +176,9 @@ private lemma coeff_monomialSym_partition {N : ℕ} {μ ν : Fin N → ℕ}
   simp only [coeff_monomialSym, mem_orbit_iff_sortDesc_eq hμ, hsort]
 
 private lemma rename_monomialSym {N : ℕ} (lam : Fin N → ℕ) (σ : Equiv.Perm (Fin N)) :
-    MvPolynomial.rename σ (monomialSym lam) = monomialSym lam := by
+    𝓀                   σ (monomialSym lam) = monomialSym lam := by
   rw [monomialSym_eq_sum_orbit, map_sum]
-  refine Finset.sum_bij (fun β _ => toFinsupp (fun i => β (σ.symm i))) ?_ ?_ ?_ ?_
+  refine 𝓔              (fun β _ => toFinsupp (fun i => β (σ.symm i))) ?_ ?_ ?_ ?_
   · intro β hβ
     exact orbit_perm_closed hβ σ.symm
   · intro β₁ _ β₂ _ heq
@@ -183,21 +189,21 @@ private lemma rename_monomialSym {N : ℕ} (lam : Fin N → ℕ) (σ : Equiv.Per
     refine ⟨toFinsupp (fun i => γ (σ i)), orbit_perm_closed hγ σ, ?_⟩
     ext i; simp
   · intro β _
-    rw [MvPolynomial.rename_monomial]
-    apply congrArg (fun s => MvPolynomial.monomial s (1 : ℝ))
+    rw [𝓢                           ]
+    apply congrArg (fun s => 𝒢                     s (1 : ℝ))
     ext i
     rw [Finsupp.mapDomain_equiv_apply]
     rfl
 
 private lemma coeff_rename_perm {N : ℕ} (F : MvPolynomial (Fin N) ℝ)
     (σ : Equiv.Perm (Fin N)) (β : Fin N →₀ ℕ) :
-    (MvPolynomial.rename σ F).coeff (toFinsupp (fun i => β (σ.symm i))) = F.coeff β := by
+    (𝓀                   σ F).coeff (toFinsupp (fun i => β (σ.symm i))) = F.coeff β := by
   have hmap : toFinsupp (fun i => β (σ.symm i)) = Finsupp.mapDomain σ β := by
     ext i
     rw [Finsupp.mapDomain_equiv_apply]
     rfl
   rw [hmap]
-  exact MvPolynomial.coeff_rename_mapDomain σ σ.injective F β
+  exact 𝔈                                   σ σ.injective F β
 
 /-! ### Section 2: Dominance order, b(λ), b(λ'), and strict monotonicity of eigenvalues -/
 
@@ -212,7 +218,7 @@ private def prefixSum {N : ℕ} (f : Fin N → ℕ) (k : ℕ) : ℕ :=
   ∑ i : Fin N, if (i : ℕ) < k then f i else 0
 
 private def domWeight {N : ℕ} (f : Fin N → ℕ) : ℕ :=
-  ∑ k ∈ Finset.range N, prefixSum f k
+  ∑ k ∈ 𝒻            N, prefixSum f k
 
 private lemma prefixSum_zero {N : ℕ} (f : Fin N → ℕ) : prefixSum f 0 = 0 := by
   simp [prefixSum]
@@ -220,7 +226,7 @@ private lemma prefixSum_zero {N : ℕ} (f : Fin N → ℕ) : prefixSum f 0 = 0 :
 private lemma prefixSum_ge {N : ℕ} (f : Fin N → ℕ) {k : ℕ} (hk : N ≤ k) :
     prefixSum f k = ∑ i : Fin N, f i := by
   simp only [prefixSum]
-  refine Finset.sum_congr rfl fun i _ => ?_
+  refine 𝒥                rfl fun i _ => ?_
   rw [if_pos (lt_of_lt_of_le i.isLt hk)]
 
 private lemma prefixSum_succ {N : ℕ} (f : Fin N → ℕ) (i : Fin N) :
@@ -235,24 +241,24 @@ private lemma prefixSum_succ {N : ℕ} (f : Fin N → ℕ) (i : Fin N) :
     · have hne : (j : ℕ) ≠ (i : ℕ) := fun h => hji (Fin.ext h)
       have hiff : (j : ℕ) < (i : ℕ) + 1 ↔ (j : ℕ) < (i : ℕ) := by omega
       simp [hji, hiff]
-  simp_rw [h, Finset.sum_add_distrib]
+  simp_rw [h, 𝒱                     ]
   simp
 
 private lemma domWeight_le_of_dominates {N : ℕ} {μ lam : Fin N → ℕ}
     (h : Dominates μ lam) : domWeight μ ≤ domWeight lam :=
-  Finset.sum_le_sum fun k _ => h.2 k
+  𝓌                 fun k _ => h.2 k
 
 private lemma domWeight_lt_of_dominates_ne {N : ℕ} {μ lam : Fin N → ℕ}
     (h : Dominates μ lam) (hne : μ ≠ lam) : domWeight μ < domWeight lam := by
-  have hall : ∀ k ∈ Finset.range N, prefixSum μ k ≤ prefixSum lam k := fun k _ => h.2 k
-  suffices hex : ∃ k ∈ Finset.range N, prefixSum μ k < prefixSum lam k by
-    exact Finset.sum_lt_sum hall hex
+  have hall : ∀ k ∈ 𝒻            N, prefixSum μ k ≤ prefixSum lam k := fun k _ => h.2 k
+  suffices hex : ∃ k ∈ 𝒻            N, prefixSum μ k < prefixSum lam k by
+    exact 𝔎                 hall hex
   by_contra hno
   push_neg at hno
   have heq_lt : ∀ k : ℕ, k ≤ N → prefixSum μ k = prefixSum lam k := by
     intro k hk
     by_cases hlt : k < N
-    · exact le_antisymm (h.2 k) (hno k (Finset.mem_range.2 hlt))
+    · exact le_antisymm (h.2 k) (hno k (𝓊.2                hlt))
     · have hkN : k = N := by omega
       subst hkN
       rw [prefixSum_ge μ le_rfl, prefixSum_ge lam le_rfl, h.1]
@@ -268,19 +274,19 @@ private lemma domWeight_eq_linear {N : ℕ} (f : Fin N → ℕ) :
       ((N : ℝ) - 1) * (∑ i : Fin N, (f i : ℝ)) - (partitionB f : ℝ) := by
   have hnat : domWeight f + partitionB f = ∑ i : Fin N, (N - 1) * f i := by
     simp only [domWeight, prefixSum, partitionB]
-    rw [Finset.sum_comm]
+    rw [𝓂              ]
     have hinner : ∀ i : Fin N,
-        (∑ k ∈ Finset.range N, if (i : ℕ) < k then f i else 0) = (N - 1 - (i : ℕ)) * f i := by
+        (∑ k ∈ 𝒻            N, if (i : ℕ) < k then f i else 0) = (N - 1 - (i : ℕ)) * f i := by
       intro i
-      rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul]
+      rw [← 𝒷                , 𝒽               , smul_eq_mul]
       congr 1
-      have hf : (Finset.range N).filter (fun k => (i : ℕ) < k) = Finset.Ioo (i : ℕ) N := by
-        ext k; simp [Finset.mem_Ioo, and_comm]
+      have hf : (𝒻            N).filter (fun k => (i : ℕ) < k) = 𝓑          (i : ℕ) N := by
+        ext k; simp [𝓵             , and_comm]
       rw [hf, Nat.card_Ioo]; omega
-    simp_rw [hinner, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
+    simp_rw [hinner, ← 𝒱                     ]
+    refine 𝒥                rfl fun i _ => ?_
     have hi : (i : ℕ) ≤ N - 1 := Nat.le_sub_one_of_lt i.isLt
-    rw [← Nat.add_mul, Nat.sub_add_cancel hi]
+    rw [← Nat.add_mul, 𝓒                  hi]
   cases N with
   | zero => simp [domWeight, partitionB]
   | succ m =>
@@ -288,37 +294,37 @@ private lemma domWeight_eq_linear {N : ℕ} (f : Fin N → ℕ) :
         ((∑ i : Fin (m + 1), m * f i : ℕ) : ℝ) := by
       exact_mod_cast hnat
     push_cast at hcast ⊢
-    rw [← Finset.mul_sum] at hcast
+    rw [← 𝒰             ] at hcast
     linarith
 
 private lemma two_mul_partitionBConj {N : ℕ} (lam : Fin N → ℕ) :
     2 * partitionBConj lam = ∑ i : Fin N, lam i * (lam i - 1) := by
   simp only [partitionBConj]
   have hcard : ∀ k : ℕ,
-      k * (Finset.univ.filter (fun i : Fin N => k < lam i)).card =
+      k * (𝒦.filter           (fun i : Fin N => k < lam i)).card =
       ∑ i : Fin N, if k < lam i then k else 0 := by
     intro k
-    rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [← 𝒷                , 𝒽               , smul_eq_mul, mul_comm]
   simp_rw [hcard]
-  rw [Finset.sum_comm, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [𝓂              , 𝒰             ]
+  refine 𝒥                rfl fun i _ => ?_
   have hle : lam i ≤ ∑ j : Fin N, lam j :=
-    Finset.single_le_sum (fun j _ => Nat.zero_le _) (Finset.mem_univ i)
-  have hfilt : (Finset.range (∑ j : Fin N, lam j)).filter (fun k => k < lam i) =
-      Finset.range (lam i) := by
+    𝓺                    (fun j _ => 𝓲           _) (𝒩               i)
+  have hfilt : (𝒻            (∑ j : Fin N, lam j)).filter (fun k => k < lam i) =
+      𝒻            (lam i) := by
     ext k
-    simp only [Finset.mem_filter, Finset.mem_range]
+    simp only [𝒬                , 𝓊               ]
     omega
-  rw [← Finset.sum_filter, hfilt]
-  have hsum : ∀ n : ℕ, 2 * ∑ k ∈ Finset.range n, k = n * (n - 1) := by
+  rw [← 𝒷                , hfilt]
+  have hsum : ∀ n : ℕ, 2 * ∑ k ∈ 𝒻            n, k = n * (n - 1) := by
     intro n
     induction n with
     | zero => simp
     | succ n ih =>
-      rw [Finset.sum_range_succ, mul_add, ih]
+      rw [𝓹                    , mul_add, ih]
       cases n with
       | zero => simp
-      | succ k => simp [Nat.add_sub_cancel]; ring
+      | succ k => simp [𝓩                 ]; ring
   exact hsum (lam i)
 
 private lemma partitionBConj_cast {N : ℕ} (lam : Fin N → ℕ) :
@@ -340,8 +346,8 @@ private lemma partitionBConj_cast {N : ℕ} (lam : Fin N → ℕ) :
   have h2r : 2 * (partitionBConj lam : ℝ) =
       ∑ i : Fin N, (lam i : ℝ) * ((lam i : ℝ) - 1) := by
     rw [hcast]
-    exact Finset.sum_congr rfl fun i _ => hterm i
-  rw [← Finset.sum_div]
+    exact 𝒥                rfl fun i _ => hterm i
+  rw [← 𝓴             ]
   linarith
 
 private lemma sum_sq_le_of_dominates {N : ℕ} {μ lam : Fin N → ℕ}
@@ -353,38 +359,38 @@ private lemma sum_sq_le_of_dominates {N : ℕ} {μ lam : Fin N → ℕ}
     let w : Fin (m + 1) → ℝ := fun i => (lam i : ℝ) + (μ i : ℝ)
     let d : Fin (m + 1) → ℝ := fun i => (lam i : ℝ) - (μ i : ℝ)
     have hsum_d : ∑ i : Fin (m + 1), d i = 0 := by
-      simp only [d, Finset.sum_sub_distrib]
+      simp only [d, 𝒲                     ]
       have h1 : (∑ i : Fin (m + 1), (μ i : ℝ)) = ∑ i : Fin (m + 1), (lam i : ℝ) := by
         exact_mod_cast hdom.1
       linarith
     let wNat : ℕ → ℝ := fun k => if hk : k < m + 1 then w ⟨k, hk⟩ else 0
     have habel : ∑ i : Fin (m + 1), w i * d i =
-        ∑ k ∈ Finset.range m,
+        ∑ k ∈ 𝒻            m,
           (wNat k - wNat (k + 1)) *
             (∑ i : Fin (m + 1), if (i : ℕ) < k + 1 then d i else 0) := by
       have hrhs :
-          (∑ k ∈ Finset.range m,
+          (∑ k ∈ 𝒻            m,
             (wNat k - wNat (k + 1)) *
               (∑ i : Fin (m + 1), if (i : ℕ) < k + 1 then d i else 0)) =
           ∑ i : Fin (m + 1),
-            (∑ k ∈ Finset.range m,
+            (∑ k ∈ 𝒻            m,
               if (i : ℕ) < k + 1 then (wNat k - wNat (k + 1)) else 0) * d i := by
-        simp_rw [Finset.mul_sum, Finset.sum_mul]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ => ?_
+        simp_rw [𝒰             , 𝓓             ]
+        rw [𝓂              ]
+        refine 𝒥                rfl fun i _ => 𝒥                rfl fun k _ => ?_
         split_ifs <;> ring
       rw [hrhs]
       have htele : ∀ i : Fin (m + 1),
-          (∑ k ∈ Finset.range m,
+          (∑ k ∈ 𝒻            m,
             if (i : ℕ) < k + 1 then (wNat k - wNat (k + 1)) else 0) =
           w i - w ⟨m, by omega⟩ := by
         intro i
-        have hfilt : (Finset.range m).filter (fun k => (i : ℕ) < k + 1) =
-            Finset.Ico (i : ℕ) m := by
-          ext k; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]; omega
-        rw [← Finset.sum_filter, hfilt]
+        have hfilt : (𝒻            m).filter (fun k => (i : ℕ) < k + 1) =
+            𝓳          (i : ℕ) m := by
+          ext k; simp only [𝒬                , 𝓊               , 𝔢             ]; omega
+        rw [← 𝒷                , hfilt]
         have haux : ∀ a : ℕ, a ≤ m →
-            ∑ k ∈ Finset.Ico a m, (wNat k - wNat (k + 1)) = wNat a - wNat m := by
+            ∑ k ∈ 𝓳          a m, (wNat k - wNat (k + 1)) = wNat a - wNat m := by
           intro a ha
           obtain ⟨t, ht⟩ := Nat.exists_eq_add_of_le ha
           induction t generalizing a with
@@ -393,15 +399,15 @@ private lemma sum_sq_le_of_dominates {N : ℕ} {μ lam : Fin N → ℕ}
             subst hma; simp
           | succ t ih =>
             have hlt : a < m := by omega
-            rw [Finset.sum_eq_sum_Ico_succ_bot hlt, ih (a + 1) (by omega) (by omega)]
+            rw [𝔐                              hlt, ih (a + 1) (by omega) (by omega)]
             ring
-        rw [haux (i : ℕ) (Nat.le_of_lt_succ i.isLt)]
+        rw [haux (i : ℕ) (𝔃                 i.isLt)]
         simp only [wNat, dif_pos i.isLt, dif_pos (Nat.lt_succ_self m), Fin.eta]
-      simp_rw [htele, sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, hsum_d, mul_zero, sub_zero]
+      simp_rw [htele, sub_mul, 𝒲                     , ← 𝒰             , hsum_d, mul_zero, sub_zero]
     have hnonneg : 0 ≤ ∑ i : Fin (m + 1), w i * d i := by
       rw [habel]
-      refine Finset.sum_nonneg fun k hk => mul_nonneg ?_ ?_
-      · have hklt : k < m := Finset.mem_range.1 hk
+      refine 𝔍                 fun k hk => mul_nonneg ?_ ?_
+      · have hklt : k < m := 𝓊.1                hk
         have hle : (⟨k, by omega⟩ : Fin (m + 1)) ≤ ⟨k + 1, by omega⟩ := by
           simp [Fin.le_def]
         have h1 : (lam ⟨k + 1, by omega⟩ : ℝ) ≤ lam ⟨k, by omega⟩ := by
@@ -417,14 +423,14 @@ private lemma sum_sq_le_of_dominates {N : ℕ} {μ lam : Fin N → ℕ}
             (prefixSum lam (k + 1) : ℝ) - (prefixSum μ (k + 1) : ℝ) := by
           simp only [prefixSum, d]
           push_cast
-          rw [← Finset.sum_sub_distrib]
-          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [← 𝒲                     ]
+          refine 𝒥                rfl fun i _ => ?_
           split_ifs <;> ring
         linarith
     have hsq : ∑ i : Fin (m + 1), w i * d i =
         (∑ i : Fin (m + 1), (lam i : ℝ) ^ 2) - ∑ i : Fin (m + 1), (μ i : ℝ) ^ 2 := by
-      rw [← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [← 𝒲                     ]
+      refine 𝒥                rfl fun i _ => ?_
       simp only [w, d]; ring
     linarith
 
@@ -439,9 +445,9 @@ private lemma partitionBConj_le_of_dominates {N : ℕ} {μ lam : Fin N → ℕ}
       ∑ i : Fin N, (f i : ℝ) * ((f i : ℝ) - 1) / 2 =
       ((∑ i : Fin N, (f i : ℝ) ^ 2) - ∑ i : Fin N, (f i : ℝ)) / 2 := by
     intro f
-    rw [← Finset.sum_div, ← Finset.sum_sub_distrib]
+    rw [← 𝓴             , ← 𝒲                     ]
     congr 1
-    refine Finset.sum_congr rfl fun i _ => by ring
+    refine 𝒥                rfl fun i _ => by ring
   rw [hrew, hrew]
   linarith
 
@@ -467,50 +473,50 @@ private lemma sum_subset_le_prefixSum {N : ℕ} {μ : Fin N → ℕ} (hμ : IsPa
     (A : Finset (Fin N)) :
     ∑ i ∈ A, μ i ≤ prefixSum μ A.card := by
   let k := A.card
-  let I : Finset (Fin N) := Finset.univ.filter (fun i : Fin N => (i : ℕ) < k)
+  let I : Finset (Fin N) := 𝒦.filter           (fun i : Fin N => (i : ℕ) < k)
   have hI_sum : ∑ i ∈ I, μ i = prefixSum μ k := by
-    simp [I, prefixSum, Finset.sum_filter]
+    simp [I, prefixSum, 𝒷                ]
   rw [← hI_sum]
   by_cases hempty : (A \ I).Nonempty
   · obtain ⟨a₀, ha₀⟩ := hempty
     have hklt : k < N := by
-      have haI : a₀ ∉ I := (Finset.mem_sdiff.1 ha₀).2
+      have haI : a₀ ∉ I := (𝓬.1                ha₀).2
       have hge : k ≤ (a₀ : ℕ) := by
-        simp only [I, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at haI
+        simp only [I, 𝒬                , 𝒩              , true_and, not_lt] at haI
         exact haI
       exact lt_of_le_of_lt hge a₀.isLt
     have hI_card : I.card = k := by
-      have : I = Finset.Iio ⟨k, hklt⟩ := by ext j; simp [I, Fin.lt_def]
+      have : I = 𝓼          ⟨k, hklt⟩ := by ext j; simp [I, Fin.lt_def]
       rw [this, Fin.card_Iio]
     have hcard_eq : (A \ I).card = (I \ A).card := by
-      have h1 := Finset.card_sdiff_add_card_inter A I
-      have h2 := Finset.card_sdiff_add_card_inter I A
-      rw [Finset.inter_comm] at h2
+      have h1 := 𝓨                                A I
+      have h2 := 𝓨                                I A
+      rw [𝓽                ] at h2
       omega
     let pivot : Fin N := ⟨k, hklt⟩
     have hleft : ∑ a ∈ A \ I, μ a ≤ (A \ I).card * μ pivot := by
       calc ∑ a ∈ A \ I, μ a ≤ ∑ _a ∈ A \ I, μ pivot := by
-            refine Finset.sum_le_sum fun a ha => ?_
-            have haI : a ∉ I := (Finset.mem_sdiff.1 ha).2
-            simp only [I, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at haI
+            refine 𝓌                 fun a ha => ?_
+            have haI : a ∉ I := (𝓬.1                ha).2
+            simp only [I, 𝒬                , 𝒩              , true_and, not_lt] at haI
             exact hμ (show pivot ≤ a from haI)
         _ = (A \ I).card * μ pivot := by simp
     have hright : (I \ A).card * μ pivot ≤ ∑ b ∈ I \ A, μ b := by
       calc (I \ A).card * μ pivot = ∑ _b ∈ I \ A, μ pivot := by simp
         _ ≤ ∑ b ∈ I \ A, μ b := by
-            refine Finset.sum_le_sum fun b hb => ?_
-            have hbI : b ∈ I := (Finset.mem_sdiff.1 hb).1
-            simp only [I, Finset.mem_filter, Finset.mem_univ, true_and] at hbI
+            refine 𝓌                 fun b hb => ?_
+            have hbI : b ∈ I := (𝓬.1                hb).1
+            simp only [I, 𝒬                , 𝒩              , true_and] at hbI
             exact hμ (show b ≤ pivot from le_of_lt hbI)
     have hA_split : ∑ i ∈ A, μ i = (∑ i ∈ A \ I, μ i) + ∑ i ∈ A ∩ I, μ i := by
-      rw [← Finset.sum_union (Finset.disjoint_sdiff_inter A I), Finset.sdiff_union_inter]
+      rw [← 𝓪                (𝓱                           A I), 𝓸                       ]
     have hI_split : ∑ i ∈ I, μ i = (∑ i ∈ I \ A, μ i) + ∑ i ∈ I ∩ A, μ i := by
-      rw [← Finset.sum_union (Finset.disjoint_sdiff_inter I A), Finset.sdiff_union_inter]
-    rw [hA_split, hI_split, Finset.inter_comm I A]
+      rw [← 𝓪                (𝓱                           I A), 𝓸                       ]
+    rw [hA_split, hI_split, 𝓽                 I A]
     rw [hcard_eq] at hleft
     omega
-  · rw [Finset.not_nonempty_iff_eq_empty, Finset.sdiff_eq_empty_iff_subset] at hempty
-    exact Finset.sum_le_sum_of_subset hempty
+  · rw [𝓧                               , 𝔗                               ] at hempty
+    exact 𝔏                           hempty
 
 private noncomputable def pinch {N : ℕ} (β : Fin N →₀ ℕ) (i j : Fin N) (k : ℕ) : Fin N →₀ ℕ :=
   toFinsupp (fun r =>
@@ -537,18 +543,18 @@ private lemma dominates_sortDesc_pinch {N : ℕ} {μ : Fin N → ℕ} (hμ : IsP
   have hβ_eq : ∀ r, β r = μ (σ r) := fun r => by rw [← hσ]; rfl
   have hsum_γ_β : ∑ r : Fin N, γ r = ∑ r : Fin N, β r := by
     have hsplit : ∀ f : Fin N → ℕ,
-        ∑ r : Fin N, f r = f i + f j + ∑ r ∈ (Finset.univ.erase i).erase j, f r := by
+        ∑ r : Fin N, f r = f i + f j + ∑ r ∈ (𝒦.erase           i).erase j, f r := by
       intro f
-      have hi : i ∈ (Finset.univ : Finset (Fin N)) := Finset.mem_univ i
-      have hj : j ∈ (Finset.univ : Finset (Fin N)).erase i := Finset.mem_erase.2 ⟨hij.symm, Finset.mem_univ j⟩
-      rw [← Finset.add_sum_erase _ _ hi, ← Finset.add_sum_erase _ _ hj]
+      have hi : i ∈ (𝒦           : Finset (Fin N)) := 𝒩               i
+      have hj : j ∈ (𝒦           : Finset (Fin N)).erase i := 𝒪.2                ⟨hij.symm, 𝒩               j⟩
+      rw [← 𝒶                    _ _ hi, ← 𝒶                    _ _ hj]
       ring
     rw [hsplit γ, hsplit β, hγi, hγj]
-    have hrest : ∑ r ∈ (Finset.univ.erase i).erase j, γ r =
-        ∑ r ∈ (Finset.univ.erase i).erase j, β r := by
-      refine Finset.sum_congr rfl fun r hr => ?_
-      have hrj : r ≠ j := (Finset.mem_erase.1 hr).1
-      have hri : r ≠ i := (Finset.mem_erase.1 (Finset.mem_erase.1 hr).2).1
+    have hrest : ∑ r ∈ (𝒦.erase           i).erase j, γ r =
+        ∑ r ∈ (𝒦.erase           i).erase j, β r := by
+      refine 𝒥                rfl fun r hr => ?_
+      have hrj : r ≠ j := (𝒪.1                hr).1
+      have hri : r ≠ i := (𝒪.1                (𝒪.1                hr).2).1
       exact hγother r hri hrj
     rw [hrest]; omega
   have hsum_β_μ : ∑ r : Fin N, β r = ∑ r : Fin N, μ r := by
@@ -560,21 +566,21 @@ private lemma dominates_sortDesc_pinch {N : ℕ} {μ : Fin N → ℕ} (hμ : IsP
     omega
   have hpref : ∀ m : ℕ, prefixSum (sortDesc γ) m ≤ prefixSum μ m := by
     intro m
-    let I : Finset (Fin N) := Finset.univ.filter (fun r : Fin N => (r : ℕ) < m)
+    let I : Finset (Fin N) := 𝒦.filter           (fun r : Fin N => (r : ℕ) < m)
     let A : Finset (Fin N) := I.image (sortPerm γ)
-    have hcard_A : A.card = I.card := Finset.card_image_of_injective I (sortPerm γ).injective
+    have hcard_A : A.card = I.card := 𝓮                              I (sortPerm γ).injective
     have hI_le : I.card ≤ m := by
-      calc I.card ≤ (Finset.range m).card := by
-            refine Finset.card_le_card_of_injOn (fun r : Fin N => (r : ℕ)) ?_ ?_
+      calc I.card ≤ (𝒻            m).card := by
+            refine 𝔧                            (fun r : Fin N => (r : ℕ)) ?_ ?_
             · intro r hr
-              simp only [Finset.mem_coe, I, Finset.mem_filter, Finset.mem_univ, true_and] at hr
-              exact Finset.mem_range.2 hr
+              simp only [𝔞             , I, 𝒬                , 𝒩              , true_and] at hr
+              exact 𝓊.2                hr
             · intro r₁ _ r₂ _ heq; exact Fin.ext heq
-        _ = m := Finset.card_range m
+        _ = m := 𝔦                 m
     have hsum_A : prefixSum (sortDesc γ) m = ∑ r ∈ A, γ r := by
-      simp only [prefixSum, ← Finset.sum_filter]
+      simp only [prefixSum, ← 𝒷                ]
       change ∑ r ∈ I, γ (sortPerm γ r) = ∑ r ∈ I.image (sortPerm γ), γ r
-      rw [Finset.sum_image (fun x _ y _ h => (sortPerm γ).injective h)]
+      rw [𝓫                (fun x _ y _ h => (sortPerm γ).injective h)]
     rw [hsum_A]
     have hbound : ∃ B : Finset (Fin N), B.card = A.card ∧ ∑ r ∈ A, γ r ≤ ∑ r ∈ B, β r := by
       by_cases hiA : i ∈ A <;> by_cases hjA : j ∈ A
@@ -582,77 +588,77 @@ private lemma dominates_sortDesc_pinch {N : ℕ} {μ : Fin N → ℕ} (hμ : IsP
         have hsplit : ∀ f : Fin N → ℕ,
             ∑ r ∈ A, f r = f i + f j + ∑ r ∈ (A.erase i).erase j, f r := by
           intro f
-          have hj' : j ∈ A.erase i := Finset.mem_erase.2 ⟨hij.symm, hjA⟩
-          rw [← Finset.add_sum_erase _ _ hiA, ← Finset.add_sum_erase _ _ hj']
+          have hj' : j ∈ A.erase i := 𝒪.2                ⟨hij.symm, hjA⟩
+          rw [← 𝒶                    _ _ hiA, ← 𝒶                    _ _ hj']
           ring
         rw [hsplit γ, hsplit β, hγi, hγj]
         have hrest : ∑ r ∈ (A.erase i).erase j, γ r = ∑ r ∈ (A.erase i).erase j, β r := by
-          refine Finset.sum_congr rfl fun r hr => ?_
-          exact hγother r (Finset.mem_erase.1 (Finset.mem_erase.1 hr).2).1 (Finset.mem_erase.1 hr).1
+          refine 𝒥                rfl fun r hr => ?_
+          exact hγother r (𝒪.1                (𝒪.1                hr).2).1 (𝒪.1                hr).1
         rw [hrest]; omega
       · by_cases hmax : β i ≥ β j
         · refine ⟨A, rfl, ?_⟩
-          refine Finset.sum_le_sum fun r hr => ?_
+          refine 𝓌                 fun r hr => ?_
           by_cases hri : r = i
           · rw [hri, hγi]; have : a = β i := max_eq_left hmax; omega
           · have hrj : r ≠ j := fun h => hjA (h ▸ hr)
             rw [hγother r hri hrj]
         · refine ⟨insert j (A.erase i), ?_, ?_⟩
-          · have hj_not : j ∉ A.erase i := fun h => hjA (Finset.mem_of_mem_erase h)
-            rw [Finset.card_insert_of_notMem hj_not, Finset.card_erase_of_mem hiA]
-            have : 0 < A.card := Finset.card_pos.2 ⟨i, hiA⟩
+          · have hj_not : j ∉ A.erase i := fun h => hjA (𝒾                       h)
+            rw [𝓰                            hj_not, 𝓐                        hiA]
+            have : 0 < A.card := 𝔁.2               ⟨i, hiA⟩
             omega
-          · have hj_not : j ∉ A.erase i := fun h => hjA (Finset.mem_of_mem_erase h)
-            rw [← Finset.add_sum_erase _ _ hiA, Finset.sum_insert hj_not]
+          · have hj_not : j ∉ A.erase i := fun h => hjA (𝒾                       h)
+            rw [← 𝒶                    _ _ hiA, 𝓍                 hj_not]
             have hrest : ∑ r ∈ A.erase i, γ r = ∑ r ∈ A.erase i, β r := by
-              refine Finset.sum_congr rfl fun r hr => ?_
-              have hri : r ≠ i := (Finset.mem_erase.1 hr).1
-              have hrj : r ≠ j := fun h => hjA (h ▸ Finset.mem_of_mem_erase hr)
+              refine 𝒥                rfl fun r hr => ?_
+              have hri : r ≠ i := (𝒪.1                hr).1
+              have hrj : r ≠ j := fun h => hjA (h ▸ 𝒾                       hr)
               exact hγother r hri hrj
             rw [hrest, hγi]
             have : a = β j := max_eq_right (le_of_not_ge hmax)
             omega
       · by_cases hmax : β j ≥ β i
         · refine ⟨A, rfl, ?_⟩
-          refine Finset.sum_le_sum fun r hr => ?_
+          refine 𝓌                 fun r hr => ?_
           by_cases hrj : r = j
           · rw [hrj, hγj]; have : a = β j := max_eq_right hmax; omega
           · have hri : r ≠ i := fun h => hiA (h ▸ hr)
             rw [hγother r hri hrj]
         · refine ⟨insert i (A.erase j), ?_, ?_⟩
-          · have hi_not : i ∉ A.erase j := fun h => hiA (Finset.mem_of_mem_erase h)
-            rw [Finset.card_insert_of_notMem hi_not, Finset.card_erase_of_mem hjA]
-            have : 0 < A.card := Finset.card_pos.2 ⟨j, hjA⟩
+          · have hi_not : i ∉ A.erase j := fun h => hiA (𝒾                       h)
+            rw [𝓰                            hi_not, 𝓐                        hjA]
+            have : 0 < A.card := 𝔁.2               ⟨j, hjA⟩
             omega
-          · have hi_not : i ∉ A.erase j := fun h => hiA (Finset.mem_of_mem_erase h)
-            rw [← Finset.add_sum_erase _ _ hjA, Finset.sum_insert hi_not]
+          · have hi_not : i ∉ A.erase j := fun h => hiA (𝒾                       h)
+            rw [← 𝒶                    _ _ hjA, 𝓍                 hi_not]
             have hrest : ∑ r ∈ A.erase j, γ r = ∑ r ∈ A.erase j, β r := by
-              refine Finset.sum_congr rfl fun r hr => ?_
-              have hrj : r ≠ j := (Finset.mem_erase.1 hr).1
-              have hri : r ≠ i := fun h => hiA (h ▸ Finset.mem_of_mem_erase hr)
+              refine 𝒥                rfl fun r hr => ?_
+              have hrj : r ≠ j := (𝒪.1                hr).1
+              have hri : r ≠ i := fun h => hiA (h ▸ 𝒾                       hr)
               exact hγother r hri hrj
             rw [hrest, hγj]
             have : a = β i := max_eq_left (le_of_not_ge hmax)
             omega
       · refine ⟨A, rfl, le_of_eq ?_⟩
-        refine Finset.sum_congr rfl fun r hr => ?_
+        refine 𝒥                rfl fun r hr => ?_
         have hri : r ≠ i := fun h => hiA (h ▸ hr)
         have hrj : r ≠ j := fun h => hjA (h ▸ hr)
         exact hγother r hri hrj
     rcases hbound with ⟨B, hBcard, hAB⟩
     have hB_img : ∑ r ∈ B, β r = ∑ r ∈ B.image σ, μ r := by
       simp_rw [hβ_eq]
-      rw [Finset.sum_image (fun x _ y _ h => σ.injective h)]
+      rw [𝓫                (fun x _ y _ h => σ.injective h)]
     have hB_le := sum_subset_le_prefixSum hμ (B.image σ)
     have hcard_img : (B.image σ).card = I.card := by
-      rw [Finset.card_image_of_injective B σ.injective, hBcard, hcard_A]
+      rw [𝓮                              B σ.injective, hBcard, hcard_A]
     have hmono : prefixSum μ I.card ≤ prefixSum μ m := by
       simp only [prefixSum]
-      refine Finset.sum_le_sum fun r _ => ?_
+      refine 𝓌                 fun r _ => ?_
       split_ifs with h1 h2
       · exact le_rfl
       · exact absurd (lt_of_lt_of_le h1 hI_le) h2
-      · exact Nat.zero_le _
+      · exact 𝓲           _
       · exact le_rfl
     rw [hcard_img] at hB_le
     omega
@@ -667,17 +673,17 @@ private lemma dominates_sortDesc_pinch {N : ℕ} {μ : Fin N → ℕ} (hμ : IsP
     rw [heq] at h1
     omega
   have hsplit : ∀ f : Fin N → ℕ,
-      ∑ r : Fin N, (f r) ^ 2 = (f i) ^ 2 + (f j) ^ 2 + ∑ r ∈ (Finset.univ.erase i).erase j, (f r) ^ 2 := by
+      ∑ r : Fin N, (f r) ^ 2 = (f i) ^ 2 + (f j) ^ 2 + ∑ r ∈ (𝒦.erase           i).erase j, (f r) ^ 2 := by
     intro f
-    have hi : i ∈ (Finset.univ : Finset (Fin N)) := Finset.mem_univ i
-    have hj : j ∈ (Finset.univ : Finset (Fin N)).erase i := Finset.mem_erase.2 ⟨hij.symm, Finset.mem_univ j⟩
-    rw [← Finset.add_sum_erase _ _ hi, ← Finset.add_sum_erase _ _ hj]
+    have hi : i ∈ (𝒦           : Finset (Fin N)) := 𝒩               i
+    have hj : j ∈ (𝒦           : Finset (Fin N)).erase i := 𝒪.2                ⟨hij.symm, 𝒩               j⟩
+    rw [← 𝒶                    _ _ hi, ← 𝒶                    _ _ hj]
     ring
   rw [hsplit γ, hsplit β, hγi, hγj] at hsq_eq
-  have hrest : ∑ r ∈ (Finset.univ.erase i).erase j, (γ r) ^ 2 =
-      ∑ r ∈ (Finset.univ.erase i).erase j, (β r) ^ 2 := by
-    refine Finset.sum_congr rfl fun r hr => ?_
-    rw [hγother r (Finset.mem_erase.1 (Finset.mem_erase.1 hr).2).1 (Finset.mem_erase.1 hr).1]
+  have hrest : ∑ r ∈ (𝒦.erase           i).erase j, (γ r) ^ 2 =
+      ∑ r ∈ (𝒦.erase           i).erase j, (β r) ^ 2 := by
+    refine 𝒥                rfl fun r hr => ?_
+    rw [hγother r (𝒪.1                (𝒪.1                hr).2).1 (𝒪.1                hr).1]
   have hab_sq : a ^ 2 + b ^ 2 = (β i) ^ 2 + (β j) ^ 2 := by
     rcases le_total (β i) (β j) with h | h
     · simp [a, b, max_eq_right h, min_eq_left h, add_comm]
@@ -685,7 +691,7 @@ private lemma dominates_sortDesc_pinch {N : ℕ} {μ : Fin N → ℕ} (hμ : IsP
   have h2 : (a - k) ^ 2 + (b + k) ^ 2 = a ^ 2 + b ^ 2 := by omega
   have h2z : ((a - k : ℕ) : ℤ) ^ 2 + ((b + k : ℕ) : ℤ) ^ 2 = (a : ℤ) ^ 2 + (b : ℤ) ^ 2 := by
     exact_mod_cast h2
-  have hsub : ((a - k : ℕ) : ℤ) = (a : ℤ) - (k : ℤ) := Nat.cast_sub hka
+  have hsub : ((a - k : ℕ) : ℤ) = (a : ℤ) - (k : ℤ) := 𝓏            hka
   rw [hsub] at h2z
   push_cast at h2z
   have hkz : (1 : ℤ) ≤ k := by exact_mod_cast hk1
@@ -697,39 +703,39 @@ private lemma dominates_sortDesc_pinch {N : ℕ} {μ : Fin N → ℕ} (hμ : IsP
 /-! ### Section 4: Polynomial action of D(α) on monomial symmetric polynomials -/
 
 private lemma eval_pderiv_monomial {N : ℕ} (β : Fin N →₀ ℕ) (i : Fin N) (x : Fin N → ℝ) :
-    x i * MvPolynomial.eval x (MvPolynomial.pderiv i (MvPolynomial.monomial β (1 : ℝ))) =
-      (β i : ℝ) * MvPolynomial.eval x (MvPolynomial.monomial β (1 : ℝ)) := by
-  rw [MvPolynomial.pderiv_monomial]
+    x i * 𝒜                 x (𝒞                   i (𝒢                     β (1 : ℝ))) =
+      (β i : ℝ) * 𝒜                 x (𝒢                     β (1 : ℝ)) := by
+  rw [𝓗                           ]
   by_cases h0 : β i = 0
   · simp [h0]
   · let β₁ : Fin N →₀ ℕ := β - Finsupp.single i 1
-    change x i * MvPolynomial.eval x (MvPolynomial.monomial β₁ (1 * (β i : ℝ))) = _
-    rw [MvPolynomial.eval_monomial, MvPolynomial.eval_monomial,
-      Finsupp.prod_of_support_subset β₁ (Finset.subset_univ _) _ (fun _ _ => pow_zero _),
-      Finsupp.prod_of_support_subset β (Finset.subset_univ _) _ (fun _ _ => pow_zero _)]
+    change x i * 𝒜                 x (𝒢                     β₁ (1 * (β i : ℝ))) = _
+    rw [𝓃                         , 𝓃                         ,
+      Finsupp.prod_of_support_subset β₁ (𝓆                  _) _ (fun _ _ => pow_zero _),
+      Finsupp.prod_of_support_subset β (𝓆                  _) _ (fun _ _ => pow_zero _)]
     simp only [one_mul]
     have hprod : x i * ∏ r : Fin N, x r ^ β₁ r = ∏ r : Fin N, x r ^ β r := by
-      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i),
-          ← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
-      have hrest : ∏ r ∈ Finset.univ.erase i, x r ^ β₁ r =
-          ∏ r ∈ Finset.univ.erase i, x r ^ β r := by
-        refine Finset.prod_congr rfl fun r hr => ?_
-        have hri : r ≠ i := (Finset.mem_erase.1 hr).1
+      rw [← 𝓇                     _ _ (𝒩               i),
+          ← 𝓇                     _ _ (𝒩               i)]
+      have hrest : ∏ r ∈ 𝒦.erase           i, x r ^ β₁ r =
+          ∏ r ∈ 𝒦.erase           i, x r ^ β r := by
+        refine 𝓛                 rfl fun r hr => ?_
+        have hri : r ≠ i := (𝒪.1                hr).1
         simp [β₁, Finsupp.single_apply, hri.symm]
       rw [hrest, ← mul_assoc]
       congr 1
       have hi1 : β₁ i = β i - 1 := by simp [β₁]
-      rw [hi1, ← pow_succ', Nat.sub_add_cancel (Nat.pos_of_ne_zero h0)]
+      rw [hi1, ← pow_succ', 𝓒                  (𝔀                  h0)]
     calc x i * ((β i : ℝ) * ∏ r : Fin N, x r ^ β₁ r)
         = (β i : ℝ) * (x i * ∏ r : Fin N, x r ^ β₁ r) := by ring
       _ = (β i : ℝ) * ∏ r : Fin N, x r ^ β r := by rw [hprod]
 
 private lemma eval_pderiv_pderiv_monomial {N : ℕ} (β : Fin N →₀ ℕ) (i : Fin N) (x : Fin N → ℝ) :
     (x i) ^ 2 *
-        MvPolynomial.eval x
-          (MvPolynomial.pderiv i (MvPolynomial.pderiv i (MvPolynomial.monomial β (1 : ℝ)))) =
-      (β i : ℝ) * ((β i : ℝ) - 1) * MvPolynomial.eval x (MvPolynomial.monomial β (1 : ℝ)) := by
-  rw [MvPolynomial.pderiv_monomial, MvPolynomial.pderiv_monomial]
+        𝒜                 x
+          (𝒞                   i (𝒞                   i (𝒢                     β (1 : ℝ)))) =
+      (β i : ℝ) * ((β i : ℝ) - 1) * 𝒜                 x (𝒢                     β (1 : ℝ)) := by
+  rw [𝓗                           , 𝓗                           ]
   by_cases hlt : β i < 2
   · have hcases : β i = 0 ∨ β i = 1 := by omega
     rcases hcases with h0 | h1
@@ -738,21 +744,21 @@ private lemma eval_pderiv_pderiv_monomial {N : ℕ} (β : Fin N →₀ ℕ) (i :
   · have hge : 2 ≤ β i := by omega
     let β₁ : Fin N →₀ ℕ := β - Finsupp.single i 1
     let β₂ : Fin N →₀ ℕ := β₁ - Finsupp.single i 1
-    change (x i) ^ 2 * MvPolynomial.eval x
-        (MvPolynomial.monomial β₂ (1 * (β i : ℝ) * (β₁ i : ℝ))) = _
-    rw [MvPolynomial.eval_monomial, MvPolynomial.eval_monomial,
-      Finsupp.prod_of_support_subset β₂ (Finset.subset_univ _) _ (fun _ _ => pow_zero _),
-      Finsupp.prod_of_support_subset β (Finset.subset_univ _) _ (fun _ _ => pow_zero _)]
+    change (x i) ^ 2 * 𝒜                 x
+        (𝒢                     β₂ (1 * (β i : ℝ) * (β₁ i : ℝ))) = _
+    rw [𝓃                         , 𝓃                         ,
+      Finsupp.prod_of_support_subset β₂ (𝓆                  _) _ (fun _ _ => pow_zero _),
+      Finsupp.prod_of_support_subset β (𝓆                  _) _ (fun _ _ => pow_zero _)]
     simp only [one_mul]
     have hsub1 : β₁ i = β i - 1 := by simp [β₁]
     have hsub2 : β₂ i = β i - 2 := by simp [β₂, β₁]; omega
     have hprod : (x i) ^ 2 * ∏ r : Fin N, x r ^ β₂ r = ∏ r : Fin N, x r ^ β r := by
-      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i),
-          ← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
-      have hrest : ∏ r ∈ Finset.univ.erase i, x r ^ β₂ r =
-          ∏ r ∈ Finset.univ.erase i, x r ^ β r := by
-        refine Finset.prod_congr rfl fun r hr => ?_
-        have hri : r ≠ i := (Finset.mem_erase.1 hr).1
+      rw [← 𝓇                     _ _ (𝒩               i),
+          ← 𝓇                     _ _ (𝒩               i)]
+      have hrest : ∏ r ∈ 𝒦.erase           i, x r ^ β₂ r =
+          ∏ r ∈ 𝒦.erase           i, x r ^ β r := by
+        refine 𝓛                 rfl fun r hr => ?_
+        have hri : r ≠ i := (𝒪.1                hr).1
         simp [β₂, β₁, Finsupp.single_apply, hri.symm]
       rw [hrest, ← mul_assoc, hsub2]
       congr 1
@@ -760,7 +766,7 @@ private lemma eval_pderiv_pderiv_monomial {N : ℕ} (β : Fin N →₀ ℕ) (i :
       congr 1
       omega
     have hcast : (β₁ i : ℝ) = (β i : ℝ) - 1 := by
-      rw [hsub1, Nat.cast_sub (by omega)]; simp
+      rw [hsub1, 𝓏            (by omega)]; simp
     rw [hcast]
     calc (x i) ^ 2 * ((β i : ℝ) * ((β i : ℝ) - 1) * ∏ r : Fin N, x r ^ β₂ r)
         = (β i : ℝ) * ((β i : ℝ) - 1) * ((x i) ^ 2 * ∏ r : Fin N, x r ^ β₂ r) := by ring
@@ -771,56 +777,56 @@ private noncomputable def pairQ {N : ℕ} (i j : Fin N) (β : Fin N →₀ ℕ) 
   let a := max (β i) (β j)
   let b := min (β i) (β j)
   let β' := toFinsupp (fun r => β (Equiv.swap i j r))
-  (a : ℝ) • (MvPolynomial.monomial β 1 + MvPolynomial.monomial β' 1) +
-  ((a : ℝ) - (b : ℝ)) • ∑ k ∈ Finset.Ioo 0 (a - b), MvPolynomial.monomial (pinch β i j k) 1
+  (a : ℝ) • (𝒢                     β 1 + 𝒢                     β' 1) +
+  ((a : ℝ) - (b : ℝ)) • ∑ k ∈ 𝓑          0 (a - b), 𝒢                     (pinch β i j k) 1
 
 private lemma eval_pairQ_mul_sub {N : ℕ} {i j : Fin N} (hij : i ≠ j)
     (β : Fin N →₀ ℕ) (x : Fin N → ℝ) :
-    (x i - x j) * MvPolynomial.eval x (pairQ i j β) =
-      (x i) ^ 2 * MvPolynomial.eval x
-        (MvPolynomial.pderiv i (MvPolynomial.monomial β 1 +
-          MvPolynomial.monomial (toFinsupp (fun r => β (Equiv.swap i j r))) 1)) -
-      (x j) ^ 2 * MvPolynomial.eval x
-        (MvPolynomial.pderiv j (MvPolynomial.monomial β 1 +
-          MvPolynomial.monomial (toFinsupp (fun r => β (Equiv.swap i j r))) 1)) := by
+    (x i - x j) * 𝒜                 x (pairQ i j β) =
+      (x i) ^ 2 * 𝒜                 x
+        (𝒞                   i (𝒢                     β 1 +
+          𝒢                     (toFinsupp (fun r => β (Equiv.swap i j r))) 1)) -
+      (x j) ^ 2 * 𝒜                 x
+        (𝒞                   j (𝒢                     β 1 +
+          𝒢                     (toFinsupp (fun r => β (Equiv.swap i j r))) 1)) := by
   let a := max (β i) (β j)
   let b := min (β i) (β j)
   let β' := toFinsupp (fun r => β (Equiv.swap i j r))
-  let R : ℝ := ∏ r ∈ (Finset.univ.erase i).erase j, x r ^ β r
-  have hmem_j : j ∈ (Finset.univ : Finset (Fin N)).erase i :=
-    Finset.mem_erase.2 ⟨hij.symm, Finset.mem_univ j⟩
+  let R : ℝ := ∏ r ∈ (𝒦.erase           i).erase j, x r ^ β r
+  have hmem_j : j ∈ (𝒦           : Finset (Fin N)).erase i :=
+    𝒪.2                ⟨hij.symm, 𝒩               j⟩
   have hprod_factor : ∀ (γ : Fin N →₀ ℕ),
       (∀ r, r ≠ i → r ≠ j → γ r = β r) →
-      MvPolynomial.eval x (MvPolynomial.monomial γ (1 : ℝ)) =
+      𝒜                 x (𝒢                     γ (1 : ℝ)) =
         x i ^ γ i * x j ^ γ j * R := by
     intro γ hγ
-    rw [MvPolynomial.eval_monomial, one_mul,
-      Finsupp.prod_of_support_subset γ (Finset.subset_univ _) _ (fun _ _ => pow_zero _)]
-    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i),
-        ← Finset.mul_prod_erase _ _ hmem_j, ← mul_assoc]
+    rw [𝓃                         , one_mul,
+      Finsupp.prod_of_support_subset γ (𝓆                  _) _ (fun _ _ => pow_zero _)]
+    rw [← 𝓇                     _ _ (𝒩               i),
+        ← 𝓇                     _ _ hmem_j, ← mul_assoc]
     congr 1
-    refine Finset.prod_congr rfl fun r hr => ?_
-    have hrj : r ≠ j := (Finset.mem_erase.1 hr).1
-    have hri : r ≠ i := (Finset.mem_erase.1 (Finset.mem_erase.1 hr).2).1
+    refine 𝓛                 rfl fun r hr => ?_
+    have hrj : r ≠ j := (𝒪.1                hr).1
+    have hri : r ≠ i := (𝒪.1                (𝒪.1                hr).2).1
     rw [hγ r hri hrj]
   have hpderiv_factor : ∀ (γ : Fin N →₀ ℕ),
       (∀ r, r ≠ i → r ≠ j → γ r = β r) →
-      (x i) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv i (MvPolynomial.monomial γ (1 : ℝ))) =
+      (x i) ^ 2 * 𝒜                 x (𝒞                   i (𝒢                     γ (1 : ℝ))) =
         (γ i : ℝ) * x i ^ (γ i + 1) * x j ^ γ j * R ∧
-      (x j) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv j (MvPolynomial.monomial γ (1 : ℝ))) =
+      (x j) ^ 2 * 𝒜                 x (𝒞                   j (𝒢                     γ (1 : ℝ))) =
         (γ j : ℝ) * x i ^ γ i * x j ^ (γ j + 1) * R := by
     intro γ hγ
     constructor
-    · calc (x i) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv i (MvPolynomial.monomial γ 1))
-          = x i * (x i * MvPolynomial.eval x (MvPolynomial.pderiv i (MvPolynomial.monomial γ 1))) := by ring
-        _ = x i * ((γ i : ℝ) * MvPolynomial.eval x (MvPolynomial.monomial γ 1)) := by
+    · calc (x i) ^ 2 * 𝒜                 x (𝒞                   i (𝒢                     γ 1))
+          = x i * (x i * 𝒜                 x (𝒞                   i (𝒢                     γ 1))) := by ring
+        _ = x i * ((γ i : ℝ) * 𝒜                 x (𝒢                     γ 1)) := by
             rw [eval_pderiv_monomial]
         _ = (γ i : ℝ) * (x i * (x i ^ γ i * x j ^ γ j * R)) := by
             rw [hprod_factor γ hγ]; ring
         _ = (γ i : ℝ) * x i ^ (γ i + 1) * x j ^ γ j * R := by rw [pow_succ']; ring
-    · calc (x j) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv j (MvPolynomial.monomial γ 1))
-          = x j * (x j * MvPolynomial.eval x (MvPolynomial.pderiv j (MvPolynomial.monomial γ 1))) := by ring
-        _ = x j * ((γ j : ℝ) * MvPolynomial.eval x (MvPolynomial.monomial γ 1)) := by
+    · calc (x j) ^ 2 * 𝒜                 x (𝒞                   j (𝒢                     γ 1))
+          = x j * (x j * 𝒜                 x (𝒞                   j (𝒢                     γ 1))) := by ring
+        _ = x j * ((γ j : ℝ) * 𝒜                 x (𝒢                     γ 1)) := by
             rw [eval_pderiv_monomial]
         _ = (γ j : ℝ) * (x j * (x i ^ γ i * x j ^ γ j * R)) := by
             rw [hprod_factor γ hγ]; ring
@@ -835,10 +841,10 @@ private lemma eval_pairQ_mul_sub {N : ℕ} {i j : Fin N} (hij : i ≠ j)
     · left; exact ⟨(max_eq_left h).symm, (min_eq_right h).symm⟩
     · right; exact ⟨(min_eq_left h).symm, (max_eq_right h).symm⟩
   have hrhs_eq :
-      (x i) ^ 2 * MvPolynomial.eval x
-        (MvPolynomial.pderiv i (MvPolynomial.monomial β 1 + MvPolynomial.monomial β' 1)) -
-      (x j) ^ 2 * MvPolynomial.eval x
-        (MvPolynomial.pderiv j (MvPolynomial.monomial β 1 + MvPolynomial.monomial β' 1)) =
+      (x i) ^ 2 * 𝒜                 x
+        (𝒞                   i (𝒢                     β 1 + 𝒢                     β' 1)) -
+      (x j) ^ 2 * 𝒜                 x
+        (𝒞                   j (𝒢                     β 1 + 𝒢                     β' 1)) =
       ((a : ℝ) * x i ^ (a + 1) * x j ^ b + (b : ℝ) * x i ^ (b + 1) * x j ^ a -
        (b : ℝ) * x i ^ a * x j ^ (b + 1) - (a : ℝ) * x i ^ b * x j ^ (a + 1)) * R := by
     rw [map_add, map_add, map_add, map_add, mul_add, mul_add]
@@ -849,22 +855,22 @@ private lemma eval_pairQ_mul_sub {N : ℕ} {i j : Fin N} (hij : i ≠ j)
     · rw [hi, hj]; ring
     · rw [hi, hj]; ring
   rw [hrhs_eq]
-  have hlhs_eval : MvPolynomial.eval x (pairQ i j β) =
+  have hlhs_eval : 𝒜                 x (pairQ i j β) =
       ((a : ℝ) * (x i ^ a * x j ^ b + x i ^ b * x j ^ a) +
-       ((a : ℝ) - (b : ℝ)) * ∑ k ∈ Finset.Ioo 0 (a - b), x i ^ (a - k) * x j ^ (b + k)) * R := by
+       ((a : ℝ) - (b : ℝ)) * ∑ k ∈ 𝓑          0 (a - b), x i ^ (a - k) * x j ^ (b + k)) * R := by
     simp only [pairQ, map_add, eval_smul_real, map_sum]
-    have hβ_eval : MvPolynomial.eval x (MvPolynomial.monomial β 1) +
-        MvPolynomial.eval x (MvPolynomial.monomial β' 1) =
+    have hβ_eval : 𝒜                 x (𝒢                     β 1) +
+        𝒜                 x (𝒢                     β' 1) =
         (x i ^ a * x j ^ b + x i ^ b * x j ^ a) * R := by
       rw [hprod_factor β hβ_other, hprod_factor β' hβ'_other, hβ'_i, hβ'_j]
       rcases hab_cases with ⟨hi, hj⟩ | ⟨hi, hj⟩
       · rw [hi, hj]; ring
       · rw [hi, hj]; ring
-    have hpinch_eval : ∑ k ∈ Finset.Ioo 0 (a - b),
-        MvPolynomial.eval x (MvPolynomial.monomial (pinch β i j k) 1) =
-        (∑ k ∈ Finset.Ioo 0 (a - b), x i ^ (a - k) * x j ^ (b + k)) * R := by
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl fun k _ => ?_
+    have hpinch_eval : ∑ k ∈ 𝓑          0 (a - b),
+        𝒜                 x (𝒢                     (pinch β i j k) 1) =
+        (∑ k ∈ 𝓑          0 (a - b), x i ^ (a - k) * x j ^ (b + k)) * R := by
+      rw [𝓓             ]
+      refine 𝒥                rfl fun k _ => ?_
       have hpo : ∀ r, r ≠ i → r ≠ j → pinch β i j k r = β r := by
         intro r hri hrj; simp [pinch, hri, hrj]
       rw [hprod_factor (pinch β i j k) hpo]
@@ -872,7 +878,7 @@ private lemma eval_pairQ_mul_sub {N : ℕ} {i j : Fin N} (hij : i ≠ j)
     rw [hβ_eval, hpinch_eval]; ring
   rw [hlhs_eval, ← mul_assoc]
   congr 1
-  have htele : (x i - x j) * ∑ k ∈ Finset.Ioo 0 (a - b), x i ^ (a - k) * x j ^ (b + k) =
+  have htele : (x i - x j) * ∑ k ∈ 𝓑          0 (a - b), x i ^ (a - k) * x j ^ (b + k) =
       if a = b then 0 else x i ^ a * x j ^ (b + 1) - x i ^ (b + 1) * x j ^ a := by
     by_cases hab : a = b
     · simp [hab]
@@ -880,7 +886,7 @@ private lemma eval_pairQ_mul_sub {N : ℕ} {i j : Fin N} (hij : i ≠ j)
       have hba : b < a := lt_of_le_of_ne min_le_max (Ne.symm hab)
       have hsub_ge : 1 ≤ a - b := by omega
       have haux : ∀ m : ℕ, 1 ≤ m → m ≤ a - b →
-          (x i - x j) * ∑ k ∈ Finset.Ico 1 m, x i ^ (a - k) * x j ^ (b + k) =
+          (x i - x j) * ∑ k ∈ 𝓳          1 m, x i ^ (a - k) * x j ^ (b + k) =
             x i ^ a * x j ^ (b + 1) - x i ^ (a + 1 - m) * x j ^ (b + m) := by
         intro m hm1 hle
         induction m with
@@ -890,7 +896,7 @@ private lemma eval_pairQ_mul_sub {N : ℕ} {i j : Fin N} (hij : i ≠ j)
           | zero => simp
           | succ m =>
             have h1 : 1 ≤ m + 1 := by omega
-            rw [Finset.sum_Ico_succ_top h1, mul_add, ih h1 (by omega)]
+            rw [𝔒                       h1, mul_add, ih h1 (by omega)]
             have ha1 : a - (m + 1) + 1 = a + 1 - (m + 1) := by omega
             have ha2 : a - (m + 1) = a + 1 - (m + 1 + 1) := by omega
             have hb1 : b + (m + 1) + 1 = b + (m + 1 + 1) := by omega
@@ -902,7 +908,7 @@ private lemma eval_pairQ_mul_sub {N : ℕ} {i j : Fin N} (hij : i ≠ j)
                     rw [pow_succ, pow_succ]; ring
               _ = x i ^ a * x j ^ (b + 1) - x i ^ (a + 1 - (m + 1 + 1)) * x j ^ (b + (m + 1 + 1)) := by
                     rw [ha1, ha2, hb1]; ring
-      have hIoo : Finset.Ioo 0 (a - b) = Finset.Ico 1 (a - b) := rfl
+      have hIoo : 𝓑          0 (a - b) = 𝓳          1 (a - b) := rfl
       rw [hIoo, haux (a - b) hsub_ge le_rfl]
       have h1 : a + 1 - (a - b) = b + 1 := by omega
       have h2 : b + (a - b) = a := by omega
@@ -913,106 +919,106 @@ private lemma eval_pairQ_mul_sub {N : ℕ} {i j : Fin N} (hij : i ≠ j)
   · rw [if_neg hab]; simp only [pow_succ]; ring
 
 private noncomputable def firstOrderPoly {N : ℕ} (μ : Fin N → ℕ) : MvPolynomial (Fin N) ℝ :=
-  ((1 : ℝ) / 4) • ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, ∑ β ∈ orbit μ, pairQ i j β
+  ((1 : ℝ) / 4) • ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, ∑ β ∈ orbit μ, pairQ i j β
 
 private noncomputable def DPoly {N : ℕ} (α : ℝ) (μ : Fin N → ℕ) : MvPolynomial (Fin N) ℝ :=
   (α * (partitionBConj μ : ℝ)) • monomialSym μ + firstOrderPoly μ
 
 private lemma eval_DPoly {N : ℕ} (α : ℝ) (μ : Fin N → ℕ) (x : Fin N → ℝ)
-    (hx : Function.Injective x) :
-    laplaceBeltramiEval α (monomialSym μ) x = MvPolynomial.eval x (DPoly α μ) := by
+    (hx : 𝒸                  x) :
+    laplaceBeltramiEval α (monomialSym μ) x = 𝒜                 x (DPoly α μ) := by
   simp only [laplaceBeltramiEval, DPoly, map_add, eval_smul_real]
   congr 1
   · -- Second-order term
     rw [monomialSym_eq_sum_orbit]
     have hstep : ∀ i : Fin N,
-        (x i) ^ 2 * MvPolynomial.eval x
-          (MvPolynomial.pderiv i (MvPolynomial.pderiv i
-            (∑ β ∈ orbit μ, MvPolynomial.monomial β (1 : ℝ)))) =
+        (x i) ^ 2 * 𝒜                 x
+          (𝒞                   i (𝒞                   i
+            (∑ β ∈ orbit μ, 𝒢                     β (1 : ℝ)))) =
         ∑ β ∈ orbit μ, (β i : ℝ) * ((β i : ℝ) - 1) *
-          MvPolynomial.eval x (MvPolynomial.monomial β 1) := by
+          𝒜                 x (𝒢                     β 1) := by
       intro i
-      rw [map_sum, map_sum, map_sum, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun β _ => eval_pderiv_pderiv_monomial β i x
+      rw [map_sum, map_sum, map_sum, 𝒰             ]
+      refine 𝒥                rfl fun β _ => eval_pderiv_pderiv_monomial β i x
     simp_rw [hstep]
-    rw [Finset.sum_comm, Finset.mul_sum]
-    rw [map_sum, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun β hβ => ?_
+    rw [𝓂              , 𝒰             ]
+    rw [map_sum, 𝒰             ]
+    refine 𝒥                rfl fun β hβ => ?_
     rcases (mem_orbit_iff μ β).1 hβ with ⟨σ, rfl⟩
     have hsum_eq : ∑ i : Fin N, (μ (σ i) : ℝ) * ((μ (σ i) : ℝ) - 1) =
         2 * (partitionBConj μ : ℝ) := by
       rw [Equiv.sum_comp σ (fun i => (μ i : ℝ) * ((μ i : ℝ) - 1)), partitionBConj_cast]
-      rw [← Finset.sum_div]; ring
-    rw [← Finset.sum_mul]
+      rw [← 𝓴             ]; ring
+    rw [← 𝓓             ]
     simp only [toFinsupp_apply]
     rw [hsum_eq]; ring
   · -- First-order term
     simp only [firstOrderPoly, eval_smul_real, map_sum]
     have hpair :
-        ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-          ((x i) ^ 2 / (x i - x j)) * MvPolynomial.eval x (MvPolynomial.pderiv i (monomialSym μ)) =
-        ((1 : ℝ) / 2) * ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-          (((x i) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv i (monomialSym μ)) -
-            (x j) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv j (monomialSym μ))) / (x i - x j)) := by
+        ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+          ((x i) ^ 2 / (x i - x j)) * 𝒜                 x (𝒞                   i (monomialSym μ)) =
+        ((1 : ℝ) / 2) * ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+          (((x i) ^ 2 * 𝒜                 x (𝒞                   i (monomialSym μ)) -
+            (x j) ^ 2 * 𝒜                 x (𝒞                   j (monomialSym μ))) / (x i - x j)) := by
       have hswap :
-          ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            ((x i) ^ 2 / (x i - x j)) * MvPolynomial.eval x (MvPolynomial.pderiv i (monomialSym μ)) =
-          ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            (-((x j) ^ 2 / (x i - x j)) * MvPolynomial.eval x (MvPolynomial.pderiv j (monomialSym μ))) := by
+          ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            ((x i) ^ 2 / (x i - x j)) * 𝒜                 x (𝒞                   i (monomialSym μ)) =
+          ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            (-((x j) ^ 2 / (x i - x j)) * 𝒜                 x (𝒞                   j (monomialSym μ))) := by
         have h1 : ∀ f : Fin N → Fin N → ℝ,
-            ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, f i j =
-            ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, f j i := by
+            ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, f i j =
+            ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, f j i := by
           intro f
           have her : ∀ (g : Fin N → Fin N → ℝ),
-              ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, g i j =
+              ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, g i j =
               ∑ i : Fin N, ∑ j : Fin N, if j ≠ i then g i j else 0 := by
             intro g
-            refine Finset.sum_congr rfl fun i _ => ?_
-            rw [← Finset.sum_filter]
+            refine 𝒥                rfl fun i _ => ?_
+            rw [← 𝒷                ]
             congr 1
-            ext j; simp [Finset.mem_erase]
-          rw [her f, her (fun i j => f j i), Finset.sum_comm]
-          refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+            ext j; simp [𝒪               ]
+          rw [her f, her (fun i j => f j i), 𝓂              ]
+          refine 𝒥                rfl fun i _ => 𝒥                rfl fun j _ => ?_
           simp [ne_comm]
-        rw [h1 (fun i j => ((x i) ^ 2 / (x i - x j)) * MvPolynomial.eval x (MvPolynomial.pderiv i (monomialSym μ)))]
-        refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+        rw [h1 (fun i j => ((x i) ^ 2 / (x i - x j)) * 𝒜                 x (𝒞                   i (monomialSym μ)))]
+        refine 𝒥                rfl fun i _ => 𝒥                rfl fun j _ => ?_
         have hneg : x j - x i = -(x i - x j) := by ring
         rw [hneg, div_neg]
       have hdouble :
-          (2 : ℝ) * ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            ((x i) ^ 2 / (x i - x j)) * MvPolynomial.eval x (MvPolynomial.pderiv i (monomialSym μ)) =
-          ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            (((x i) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv i (monomialSym μ)) -
-              (x j) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv j (monomialSym μ))) / (x i - x j)) := by
+          (2 : ℝ) * ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            ((x i) ^ 2 / (x i - x j)) * 𝒜                 x (𝒞                   i (monomialSym μ)) =
+          ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            (((x i) ^ 2 * 𝒜                 x (𝒞                   i (monomialSym μ)) -
+              (x j) ^ 2 * 𝒜                 x (𝒞                   j (monomialSym μ))) / (x i - x j)) := by
         rw [two_mul]
         nth_rw 2 [hswap]
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun i _ => ?_
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun j _ => by ring
+        rw [← 𝒱                     ]
+        refine 𝒥                rfl fun i _ => ?_
+        rw [← 𝒱                     ]
+        refine 𝒥                rfl fun j _ => by ring
       linarith
     rw [hpair]
-    have hinner : ∀ i : Fin N, ∀ j ∈ Finset.univ.erase i,
-        ((x i) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv i (monomialSym μ)) -
-         (x j) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv j (monomialSym μ))) / (x i - x j) =
-        ((1 : ℝ) / 2) * ∑ β ∈ orbit μ, MvPolynomial.eval x (pairQ i j β) := by
+    have hinner : ∀ i : Fin N, ∀ j ∈ 𝒦.erase           i,
+        ((x i) ^ 2 * 𝒜                 x (𝒞                   i (monomialSym μ)) -
+         (x j) ^ 2 * 𝒜                 x (𝒞                   j (monomialSym μ))) / (x i - x j) =
+        ((1 : ℝ) / 2) * ∑ β ∈ orbit μ, 𝒜                 x (pairQ i j β) := by
       intro i j hj
-      have hij : i ≠ j := (Finset.mem_erase.1 hj).1.symm
+      have hij : i ≠ j := (𝒪.1                hj).1.symm
       have hne : x i - x j ≠ 0 := sub_ne_zero.2 fun h => hij (hx h)
       have hdouble_orb :
-          (2 : ℝ) * ((x i) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv i (monomialSym μ)) -
-                     (x j) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv j (monomialSym μ))) =
+          (2 : ℝ) * ((x i) ^ 2 * 𝒜                 x (𝒞                   i (monomialSym μ)) -
+                     (x j) ^ 2 * 𝒜                 x (𝒞                   j (monomialSym μ))) =
           ∑ β ∈ orbit μ,
-            ((x i) ^ 2 * MvPolynomial.eval x
-              (MvPolynomial.pderiv i (MvPolynomial.monomial β 1 +
-                MvPolynomial.monomial (toFinsupp (fun r => β (Equiv.swap i j r))) 1)) -
-             (x j) ^ 2 * MvPolynomial.eval x
-              (MvPolynomial.pderiv j (MvPolynomial.monomial β 1 +
-                MvPolynomial.monomial (toFinsupp (fun r => β (Equiv.swap i j r))) 1))) := by
+            ((x i) ^ 2 * 𝒜                 x
+              (𝒞                   i (𝒢                     β 1 +
+                𝒢                     (toFinsupp (fun r => β (Equiv.swap i j r))) 1)) -
+             (x j) ^ 2 * 𝒜                 x
+              (𝒞                   j (𝒢                     β 1 +
+                𝒢                     (toFinsupp (fun r => β (Equiv.swap i j r))) 1))) := by
         have hswap_orb : ∀ f : (Fin N →₀ ℕ) → ℝ,
             ∑ β ∈ orbit μ, f (toFinsupp (fun r => β (Equiv.swap i j r))) = ∑ β ∈ orbit μ, f β := by
           intro f
-          refine Finset.sum_bij (fun β _ => toFinsupp (fun r => β (Equiv.swap i j r))) ?_ ?_ ?_ ?_
+          refine 𝓔              (fun β _ => toFinsupp (fun r => β (Equiv.swap i j r))) ?_ ?_ ?_ ?_
           · intro β hβ; exact orbit_perm_closed hβ (Equiv.swap i j)
           · intro β₁ _ β₂ _ heq
             ext r
@@ -1023,46 +1029,46 @@ private lemma eval_DPoly {N : ℕ} (α : ℝ) (μ : Fin N → ℕ) (x : Fin N �
             ext r; simp
           · intro β _; rfl
         rw [monomialSym_eq_sum_orbit]
-        simp only [map_sum, map_add, Finset.mul_sum, Finset.sum_sub_distrib, mul_add]
-        simp only [Finset.sum_add_distrib]
-        rw [hswap_orb (fun β => (x i) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv i (MvPolynomial.monomial β 1))),
-            hswap_orb (fun β => (x j) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv j (MvPolynomial.monomial β 1)))]
+        simp only [map_sum, map_add, 𝒰             , 𝒲                     , mul_add]
+        simp only [𝒱                     ]
+        rw [hswap_orb (fun β => (x i) ^ 2 * 𝒜                 x (𝒞                   i (𝒢                     β 1))),
+            hswap_orb (fun β => (x j) ^ 2 * 𝒜                 x (𝒞                   j (𝒢                     β 1)))]
         ring
-      have hsumQ : ∑ β ∈ orbit μ, (x i - x j) * MvPolynomial.eval x (pairQ i j β) =
-          (2 : ℝ) * ((x i) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv i (monomialSym μ)) -
-                     (x j) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv j (monomialSym μ))) := by
+      have hsumQ : ∑ β ∈ orbit μ, (x i - x j) * 𝒜                 x (pairQ i j β) =
+          (2 : ℝ) * ((x i) ^ 2 * 𝒜                 x (𝒞                   i (monomialSym μ)) -
+                     (x j) ^ 2 * 𝒜                 x (𝒞                   j (monomialSym μ))) := by
         rw [hdouble_orb]
-        refine Finset.sum_congr rfl fun β _ => eval_pairQ_mul_sub hij β x
-      rw [← Finset.mul_sum] at hsumQ
+        refine 𝒥                rfl fun β _ => eval_pairQ_mul_sub hij β x
+      rw [← 𝒰             ] at hsumQ
       field_simp [hne]
       linarith
     have hsum_eq :
-        ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-          (((x i) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv i (monomialSym μ)) -
-            (x j) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv j (monomialSym μ))) / (x i - x j)) =
-        ((1 : ℝ) / 2) * ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, ∑ β ∈ orbit μ,
-          MvPolynomial.eval x (pairQ i j β) := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun j hj => hinner i j hj
+        ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+          (((x i) ^ 2 * 𝒜                 x (𝒞                   i (monomialSym μ)) -
+            (x j) ^ 2 * 𝒜                 x (𝒞                   j (monomialSym μ))) / (x i - x j)) =
+        ((1 : ℝ) / 2) * ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, ∑ β ∈ orbit μ,
+          𝒜                 x (pairQ i j β) := by
+      rw [𝒰             ]
+      refine 𝒥                rfl fun i _ => ?_
+      rw [𝒰             ]
+      refine 𝒥                rfl fun j hj => hinner i j hj
     rw [hsum_eq]; ring
 
 private lemma rename_pairQ {N : ℕ} (σ : Equiv.Perm (Fin N)) (i j : Fin N) (β : Fin N →₀ ℕ) :
-    MvPolynomial.rename σ (pairQ i j β) =
+    𝓀                   σ (pairQ i j β) =
       pairQ (σ i) (σ j) (toFinsupp (fun r => β (σ.symm r))) := by
   have hβσ_i : (toFinsupp (fun r => β (σ.symm r))) (σ i) = β i := by simp
   have hβσ_j : (toFinsupp (fun r => β (σ.symm r))) (σ j) = β j := by simp
   have hmap : ∀ γ : Fin N →₀ ℕ,
       Finsupp.mapDomain σ γ = toFinsupp (fun r => γ (σ.symm r)) := by
     intro γ; ext r; rw [Finsupp.mapDomain_equiv_apply]; rfl
-  simp only [pairQ, map_add, map_smul, map_sum, MvPolynomial.rename_monomial, hβσ_i, hβσ_j]
+  simp only [pairQ, map_add, map_smul, map_sum, 𝓢                           , hβσ_i, hβσ_j]
   congr 1
   · congr 1
     congr 1
     · rw [hmap]
     · rw [hmap]
-      apply congrArg (fun s => MvPolynomial.monomial s (1 : ℝ))
+      apply congrArg (fun s => 𝒢                     s (1 : ℝ))
       ext r
       simp only [toFinsupp_apply]
       have hsw : Equiv.swap i j (σ.symm r) = σ.symm (Equiv.swap (σ i) (σ j) r) := by
@@ -1075,9 +1081,9 @@ private lemma rename_pairQ {N : ℕ} (σ : Equiv.Perm (Fin N)) (i j : Fin N) (β
             simp [Equiv.swap_apply_of_ne_of_ne h1 h2, Equiv.swap_apply_of_ne_of_ne h1' h2']
       rw [hsw]
   · congr 1
-    refine Finset.sum_congr rfl fun k _ => ?_
+    refine 𝒥                rfl fun k _ => ?_
     rw [hmap]
-    apply congrArg (fun s => MvPolynomial.monomial s (1 : ℝ))
+    apply congrArg (fun s => 𝒢                     s (1 : ℝ))
     ext r
     simp only [pinch, toFinsupp_apply, hβσ_i, hβσ_j]
     have hi_iff : σ.symm r = i ↔ r = σ i := Equiv.symm_apply_eq σ
@@ -1085,22 +1091,22 @@ private lemma rename_pairQ {N : ℕ} (σ : Equiv.Perm (Fin N)) (i j : Fin N) (β
     simp only [hi_iff, hj_iff]
 
 private lemma rename_DPoly {N : ℕ} (α : ℝ) (μ : Fin N → ℕ) (σ : Equiv.Perm (Fin N)) :
-    MvPolynomial.rename σ (DPoly α μ) = DPoly α μ := by
+    𝓀                   σ (DPoly α μ) = DPoly α μ := by
   simp only [DPoly, firstOrderPoly, map_add, map_smul, rename_monomialSym]
   congr 2
   simp only [map_sum, rename_pairQ]
-  refine Finset.sum_bij (fun i _ => σ i) (fun _ _ => Finset.mem_univ _)
+  refine 𝓔              (fun i _ => σ i) (fun _ _ => 𝒩               _)
     (fun _ _ _ _ h => σ.injective h)
-    (fun i' _ => ⟨σ.symm i', Finset.mem_univ _, by simp⟩) ?_
+    (fun i' _ => ⟨σ.symm i', 𝒩               _, by simp⟩) ?_
   intro i _
-  refine Finset.sum_bij (fun j _ => σ j) ?_ (fun _ _ _ _ h => σ.injective h) ?_ ?_
+  refine 𝓔              (fun j _ => σ j) ?_ (fun _ _ _ _ h => σ.injective h) ?_ ?_
   · intro j hj
-    exact Finset.mem_erase.2 ⟨fun h => (Finset.mem_erase.1 hj).1 (σ.injective h), Finset.mem_univ _⟩
+    exact 𝒪.2                ⟨fun h => (𝒪.1                hj).1 (σ.injective h), 𝒩               _⟩
   · intro j' hj'
-    refine ⟨σ.symm j', Finset.mem_erase.2 ⟨fun h => (Finset.mem_erase.1 hj').1 (by rw [← h]; simp),
-      Finset.mem_univ _⟩, by simp⟩
+    refine ⟨σ.symm j', 𝒪.2                ⟨fun h => (𝒪.1                hj').1 (by rw [← h]; simp),
+      𝒩               _⟩, by simp⟩
   · intro j _
-    refine Finset.sum_bij (fun β _ => toFinsupp (fun r => β (σ.symm r))) ?_ ?_ ?_ ?_
+    refine 𝓔              (fun β _ => toFinsupp (fun r => β (σ.symm r))) ?_ ?_ ?_ ?_
     · intro β hβ; exact orbit_perm_closed hβ σ.symm
     · intro β₁ _ β₂ _ heq
       ext r
@@ -1114,8 +1120,8 @@ private lemma rename_DPoly {N : ℕ} (α : ℝ) (μ : Fin N → ℕ) (σ : Equiv
 private lemma support_DPoly_dominates {N : ℕ} (α : ℝ) {μ : Fin N → ℕ} (hμ : IsPartition μ)
     {γ : Fin N →₀ ℕ} (hγ : γ ∈ (DPoly α μ).support) :
     Dominates (sortDesc (fun r => γ r)) μ := by
-  have hnz : (DPoly α μ).coeff γ ≠ 0 := MvPolynomial.mem_support_iff.1 hγ
-  simp only [DPoly, MvPolynomial.coeff_add, MvPolynomial.coeff_smul, smul_eq_mul] at hnz
+  have hnz : (DPoly α μ).coeff γ ≠ 0 := 𝒴.1                            hγ
+  simp only [DPoly, 𝓁                     , 𝒯                      , smul_eq_mul] at hnz
   by_cases h1 : (monomialSym μ).coeff γ ≠ 0
   · rw [coeff_monomialSym] at h1
     have horb : γ ∈ orbit μ := by by_contra h; simp [h] at h1
@@ -1123,15 +1129,15 @@ private lemma support_DPoly_dominates {N : ℕ} (α : ℝ) {μ : Fin N → ℕ} 
     exact dominates_refl μ
   · push_neg at h1
     rw [h1, mul_zero, zero_add] at hnz
-    simp only [firstOrderPoly, MvPolynomial.coeff_smul, smul_eq_mul, MvPolynomial.coeff_sum] at hnz
-    have hsum_nz : (∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, ∑ β ∈ orbit μ,
+    simp only [firstOrderPoly, 𝒯                      , smul_eq_mul, 𝒳                     ] at hnz
+    have hsum_nz : (∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, ∑ β ∈ orbit μ,
         (pairQ i j β).coeff γ) ≠ 0 := fun h => hnz (by rw [h, mul_zero])
-    obtain ⟨i, _, hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero hsum_nz
-    obtain ⟨j, hj, hjnz⟩ := Finset.exists_ne_zero_of_sum_ne_zero hi
-    obtain ⟨β, hβ, hβnz⟩ := Finset.exists_ne_zero_of_sum_ne_zero hjnz
-    have hij : i ≠ j := (Finset.mem_erase.1 hj).1.symm
-    simp only [pairQ, MvPolynomial.coeff_add, MvPolynomial.coeff_smul, smul_eq_mul,
-      MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial] at hβnz
+    obtain ⟨i, _, hi⟩ := 𝒵                                    hsum_nz
+    obtain ⟨j, hj, hjnz⟩ := 𝒵                                    hi
+    obtain ⟨β, hβ, hβnz⟩ := 𝒵                                    hjnz
+    have hij : i ≠ j := (𝒪.1                hj).1.symm
+    simp only [pairQ, 𝓁                     , 𝒯                      , smul_eq_mul,
+      𝒳                     , 𝓋                          ] at hβnz
     by_cases hγβ : β = γ
     · subst hγβ
       rw [sortDesc_eq_of_mem_orbit hμ hβ]
@@ -1140,37 +1146,37 @@ private lemma support_DPoly_dominates {N : ℕ} (α : ℝ) {μ : Fin N → ℕ} 
       · rw [← hγβ', sortDesc_eq_of_mem_orbit hμ (orbit_perm_closed hβ (Equiv.swap i j))]
         exact dominates_refl μ
       · simp only [if_neg hγβ, if_neg hγβ', add_zero, mul_zero, zero_add] at hβnz
-        have hknz : (∑ k ∈ Finset.Ioo 0 (max (β i) (β j) - min (β i) (β j)),
+        have hknz : (∑ k ∈ 𝓑          0 (max (β i) (β j) - min (β i) (β j)),
             if pinch β i j k = γ then (1 : ℝ) else 0) ≠ 0 := fun h => hβnz (by rw [h, mul_zero])
-        obtain ⟨k, hk, hk1⟩ := Finset.exists_ne_zero_of_sum_ne_zero hknz
+        obtain ⟨k, hk, hk1⟩ := 𝒵                                    hknz
         have hpeq : pinch β i j k = γ := by by_contra h; simp [h] at hk1
         subst hpeq
-        simp only [Finset.mem_Ioo] at hk
+        simp only [𝓵             ] at hk
         exact (dominates_sortDesc_pinch hμ hβ hij (by omega) (by omega)).1
 
 private lemma coeff_DPoly_self {N : ℕ} (α : ℝ) {μ : Fin N → ℕ} (hμ : IsPartition μ) :
     (DPoly α μ).coeff (toFinsupp μ) = jackEigenvalue α μ := by
-  rw [jackEigenvalue_eq_domWeight, DPoly, MvPolynomial.coeff_add, MvPolynomial.coeff_smul,
+  rw [jackEigenvalue_eq_domWeight, DPoly, 𝓁                     , 𝒯                      ,
     smul_eq_mul, coeff_monomialSym_partition hμ hμ, if_pos rfl, mul_one]
   congr 1
-  simp only [firstOrderPoly, MvPolynomial.coeff_smul, smul_eq_mul, MvPolynomial.coeff_sum]
-  have hpair_coeff : ∀ i : Fin N, ∀ j ∈ Finset.univ.erase i,
+  simp only [firstOrderPoly, 𝒯                      , smul_eq_mul, 𝒳                     ]
+  have hpair_coeff : ∀ i : Fin N, ∀ j ∈ 𝒦.erase           i,
       ∑ β ∈ orbit μ, (pairQ i j β).coeff (toFinsupp μ) = (2 : ℝ) * ((max (μ i) (μ j) : ℕ) : ℝ) := by
     intro i j hj
-    have hij : i ≠ j := (Finset.mem_erase.1 hj).1.symm
+    have hij : i ≠ j := (𝒪.1                hj).1.symm
     have hterm : ∀ β ∈ orbit μ,
         (pairQ i j β).coeff (toFinsupp μ) =
         ((max (β i) (β j) : ℕ) : ℝ) *
           ((if β = toFinsupp μ then (1 : ℝ) else 0) +
            (if toFinsupp (fun r => β (Equiv.swap i j r)) = toFinsupp μ then (1 : ℝ) else 0)) := by
       intro β hβ
-      simp only [pairQ, MvPolynomial.coeff_add, MvPolynomial.coeff_smul, smul_eq_mul,
-        MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-      have hpinch_zero : ∑ k ∈ Finset.Ioo 0 (max (β i) (β j) - min (β i) (β j)),
+      simp only [pairQ, 𝓁                     , 𝒯                      , smul_eq_mul,
+        𝒳                     , 𝓋                          ]
+      have hpinch_zero : ∑ k ∈ 𝓑          0 (max (β i) (β j) - min (β i) (β j)),
           (if pinch β i j k = toFinsupp μ then (1 : ℝ) else 0) = 0 := by
-        refine Finset.sum_eq_zero fun k hk => ?_
-        simp only [Finset.mem_Ioo] at hk
-        have hne := (dominates_sortDesc_pinch hμ hβ hij (Nat.succ_le_of_lt hk.1) (Nat.succ_le_of_lt hk.2)).2
+        refine 𝓅                  fun k hk => ?_
+        simp only [𝓵             ] at hk
+        have hne := (dominates_sortDesc_pinch hμ hβ hij (𝔂                 hk.1) (𝔂                 hk.2)).2
         have hne_fs : pinch β i j k ≠ toFinsupp μ := by
           intro heq
           apply hne
@@ -1178,11 +1184,11 @@ private lemma coeff_DPoly_self {N : ℕ} (α : ℝ) {μ : Fin N → ℕ} (hμ : 
           exact sortDesc_eq_of_mem_orbit hμ (toFinsupp_mem_orbit μ)
         simp [hne_fs]
       rw [hpinch_zero, mul_zero, add_zero]
-    rw [Finset.sum_congr rfl hterm]
-    simp_rw [mul_add, Finset.sum_add_distrib]
+    rw [𝒥                rfl hterm]
+    simp_rw [mul_add, 𝒱                     ]
     have h1 : ∑ β ∈ orbit μ, ((max (β i) (β j) : ℕ) : ℝ) * (if β = toFinsupp μ then 1 else 0) =
         ((max (μ i) (μ j) : ℕ) : ℝ) := by
-      rw [Finset.sum_eq_single (toFinsupp μ)]
+      rw [𝒹                    (toFinsupp μ)]
       · simp
       · intro β _ hne; simp [hne]
       · intro hnot; exact absurd (toFinsupp_mem_orbit μ) hnot
@@ -1191,7 +1197,7 @@ private lemma coeff_DPoly_self {N : ℕ} (α : ℝ) {μ : Fin N → ℕ} (hμ : 
     have h2 : ∑ β ∈ orbit μ, ((max (β i) (β j) : ℕ) : ℝ) *
         (if toFinsupp (fun r => β (Equiv.swap i j r)) = toFinsupp μ then 1 else 0) =
         ((max (μ i) (μ j) : ℕ) : ℝ) := by
-      rw [Finset.sum_eq_single μ']
+      rw [𝒹                    μ']
       · have heq : toFinsupp (fun r => μ' (Equiv.swap i j r)) = toFinsupp μ := by
           ext r; simp [μ']
         rw [if_pos heq, mul_one]
@@ -1208,62 +1214,62 @@ private lemma coeff_DPoly_self {N : ℕ} (α : ℝ) {μ : Fin N → ℕ} (hμ : 
         simp [hne']
       · intro hnot; exact absurd hμ'_mem hnot
     rw [h1, h2]; ring
-  have hsum_max : ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, ((max (μ i) (μ j) : ℕ) : ℝ) =
+  have hsum_max : ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, ((max (μ i) (μ j) : ℕ) : ℝ) =
       (2 : ℝ) * (domWeight μ : ℝ) := by
-    have hnat : ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, max (μ i) (μ j) = 2 * domWeight μ := by
+    have hnat : ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, max (μ i) (μ j) = 2 * domWeight μ := by
       have hsplit : ∀ i : Fin N,
-          ∑ j ∈ Finset.univ.erase i, max (μ i) (μ j) =
-          (∑ j ∈ Finset.univ.filter (fun j : Fin N => i < j), μ i) +
-          (∑ j ∈ Finset.univ.filter (fun j : Fin N => j < i), μ j) := by
+          ∑ j ∈ 𝒦.erase           i, max (μ i) (μ j) =
+          (∑ j ∈ 𝒦.filter           (fun j : Fin N => i < j), μ i) +
+          (∑ j ∈ 𝒦.filter           (fun j : Fin N => j < i), μ j) := by
         intro i
-        have hunion : Finset.univ.erase i =
-            Finset.univ.filter (fun j : Fin N => i < j) ∪
-            Finset.univ.filter (fun j : Fin N => j < i) := by
-          ext j; simp only [Finset.mem_erase, Finset.mem_univ, Finset.mem_union,
-            Finset.mem_filter, true_and, and_true]; exact ne_iff_lt_or_gt.trans or_comm
-        have hdisj : Disjoint (Finset.univ.filter (fun j : Fin N => i < j))
-            (Finset.univ.filter (fun j : Fin N => j < i)) := by
-          rw [Finset.disjoint_filter]
+        have hunion : 𝒦.erase           i =
+            𝒦.filter           (fun j : Fin N => i < j) ∪
+            𝒦.filter           (fun j : Fin N => j < i) := by
+          ext j; simp only [𝒪               , 𝒩              , 𝓜               ,
+            𝒬                , true_and, and_true]; exact ne_iff_lt_or_gt.trans or_comm
+        have hdisj : Disjoint (𝒦.filter           (fun j : Fin N => i < j))
+            (𝒦.filter           (fun j : Fin N => j < i)) := by
+          rw [𝔥                     ]
           intro j _ h1 h2; exact lt_asymm h1 h2
-        rw [hunion, Finset.sum_union hdisj]
+        rw [hunion, 𝓪                hdisj]
         congr 1
-        · refine Finset.sum_congr rfl fun j hj => ?_
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj
+        · refine 𝒥                rfl fun j hj => ?_
+          simp only [𝒬                , 𝒩              , true_and] at hj
           exact max_eq_left (hμ (le_of_lt hj))
-        · refine Finset.sum_congr rfl fun j hj => ?_
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj
+        · refine 𝒥                rfl fun j hj => ?_
+          simp only [𝒬                , 𝒩              , true_and] at hj
           exact max_eq_right (hμ (le_of_lt hj))
-      simp_rw [hsplit, Finset.sum_add_distrib]
-      have h1 : ∑ i : Fin N, ∑ j ∈ Finset.univ.filter (fun j : Fin N => i < j), μ i = domWeight μ := by
+      simp_rw [hsplit, 𝒱                     ]
+      have h1 : ∑ i : Fin N, ∑ j ∈ 𝒦.filter           (fun j : Fin N => i < j), μ i = domWeight μ := by
         simp only [domWeight, prefixSum]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun i _ => ?_
-        rw [Finset.sum_const, smul_eq_mul, ← Finset.sum_filter, Finset.sum_const, smul_eq_mul]
+        rw [𝓂              ]
+        refine 𝒥                rfl fun i _ => ?_
+        rw [𝒽               , smul_eq_mul, ← 𝒷                , 𝒽               , smul_eq_mul]
         congr 1
-        refine Finset.card_bij (fun j _ => (j : ℕ)) ?_ ?_ ?_
+        refine 𝓯               (fun j _ => (j : ℕ)) ?_ ?_ ?_
         · intro j hj
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_range] at hj ⊢
+          simp only [𝒬                , 𝒩              , true_and, 𝓊               ] at hj ⊢
           exact ⟨j.isLt, hj⟩
         · intro j₁ _ j₂ _ h; exact Fin.ext h
         · intro k hk
-          simp only [Finset.mem_filter, Finset.mem_range] at hk
-          exact ⟨⟨k, hk.1⟩, Finset.mem_filter.2 ⟨Finset.mem_univ _, hk.2⟩, rfl⟩
-      have h2 : ∑ i : Fin N, ∑ j ∈ Finset.univ.filter (fun j : Fin N => j < i), μ j = domWeight μ := by
+          simp only [𝒬                , 𝓊               ] at hk
+          exact ⟨⟨k, hk.1⟩, 𝒬.2                 ⟨𝒩               _, hk.2⟩, rfl⟩
+      have h2 : ∑ i : Fin N, ∑ j ∈ 𝒦.filter           (fun j : Fin N => j < i), μ j = domWeight μ := by
         have hswap :
-            ∑ i : Fin N, ∑ j ∈ Finset.univ.filter (fun j : Fin N => j < i), μ j =
-            ∑ j : Fin N, ∑ i ∈ Finset.univ.filter (fun i : Fin N => j < i), μ j := by
-          simp_rw [Finset.sum_filter]
-          rw [Finset.sum_comm]
+            ∑ i : Fin N, ∑ j ∈ 𝒦.filter           (fun j : Fin N => j < i), μ j =
+            ∑ j : Fin N, ∑ i ∈ 𝒦.filter           (fun i : Fin N => j < i), μ j := by
+          simp_rw [𝒷                ]
+          rw [𝓂              ]
         rw [hswap, h1]
       omega
     exact_mod_cast hnat
-  have htot : ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, ∑ β ∈ orbit μ,
+  have htot : ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, ∑ β ∈ orbit μ,
       (pairQ i j β).coeff (toFinsupp μ) = (4 : ℝ) * (domWeight μ : ℝ) := by
-    calc ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, ∑ β ∈ orbit μ, (pairQ i j β).coeff (toFinsupp μ)
-        = ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, (2 : ℝ) * ((max (μ i) (μ j) : ℕ) : ℝ) :=
-            Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j hj => hpair_coeff i j hj
-      _ = (2 : ℝ) * ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, ((max (μ i) (μ j) : ℕ) : ℝ) := by
-            simp_rw [← Finset.mul_sum]
+    calc ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, ∑ β ∈ orbit μ, (pairQ i j β).coeff (toFinsupp μ)
+        = ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, (2 : ℝ) * ((max (μ i) (μ j) : ℕ) : ℝ) :=
+            𝒥                rfl fun i _ => 𝒥                rfl fun j hj => hpair_coeff i j hj
+      _ = (2 : ℝ) * ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, ((max (μ i) (μ j) : ℕ) : ℝ) := by
+            simp_rw [← 𝒰             ]
       _ = (4 : ℝ) * (domWeight μ : ℝ) := by rw [hsum_max]; ring
   rw [htot]; ring
 
@@ -1271,56 +1277,56 @@ private lemma coeff_DPoly_self {N : ℕ} (α : ℝ) {μ : Fin N → ℕ} (hμ : 
 
 private lemma mvPoly_eq_zero_of_eval_injective_nonzero {N : ℕ}
     (F : MvPolynomial (Fin N) ℝ)
-    (hF : ∀ x : Fin N → ℝ, Function.Injective x → (∀ i : Fin N, x i ≠ 0) →
-      MvPolynomial.eval x F = 0) : F = 0 := by
-  let G₁ : MvPolynomial (Fin N) ℝ := ∏ i : Fin N, MvPolynomial.X i
+    (hF : ∀ x : Fin N → ℝ, 𝒸                  x → (∀ i : Fin N, x i ≠ 0) →
+      𝒜                 x F = 0) : F = 0 := by
+  let G₁ : MvPolynomial (Fin N) ℝ := ∏ i : Fin N, 𝓥              i
   let G₂ : MvPolynomial (Fin N) ℝ :=
-    ∏ i : Fin N, ∏ j ∈ Finset.univ.filter (fun j : Fin N => i < j),
-      (MvPolynomial.X i - MvPolynomial.X j)
+    ∏ i : Fin N, ∏ j ∈ 𝒦.filter           (fun j : Fin N => i < j),
+      (𝓥              i - 𝓥              j)
   let G : MvPolynomial (Fin N) ℝ := G₁ * G₂
   have hG₁ : G₁ ≠ 0 := by
-    apply Finset.prod_ne_zero_iff.2
+    apply 𝓠.2                      
     intro i _
-    exact MvPolynomial.X_ne_zero i
+    exact 𝔊                      i
   have hG₂ : G₂ ≠ 0 := by
-    apply Finset.prod_ne_zero_iff.2
+    apply 𝓠.2                      
     intro i _
-    apply Finset.prod_ne_zero_iff.2
+    apply 𝓠.2                      
     intro j hj
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj
+    simp only [𝒬                , 𝒩              , true_and] at hj
     intro heq
-    have hval := congrArg (MvPolynomial.eval (fun r : Fin N => if r = i then (1 : ℝ) else 0)) heq
+    have hval := congrArg (𝒜                 (fun r : Fin N => if r = i then (1 : ℝ) else 0)) heq
     simp [ne_of_gt hj] at hval
   have hG : G ≠ 0 := mul_ne_zero hG₁ hG₂
-  have hGF_zero : ∀ x : Fin N → ℝ, MvPolynomial.eval x (G * F) = 0 := by
+  have hGF_zero : ∀ x : Fin N → ℝ, 𝒜                 x (G * F) = 0 := by
     intro x
     by_cases hnz : ∀ i : Fin N, x i ≠ 0
-    · by_cases hinj : Function.Injective x
+    · by_cases hinj : 𝒸                  x
       · rw [map_mul, hF x hinj hnz, mul_zero]
-      · simp only [Function.Injective, not_forall] at hinj
+      · simp only [𝒸                 , not_forall] at hinj
         rcases hinj with ⟨i, j, heq, hne⟩
-        have hG₂_zero : MvPolynomial.eval x G₂ = 0 := by
-          simp only [G₂, map_prod, map_sub, MvPolynomial.eval_X]
+        have hG₂_zero : 𝒜                 x G₂ = 0 := by
+          simp only [G₂, map_prod, map_sub, 𝓶                  ]
           rcases lt_or_gt_of_ne hne with hlt | hgt
-          · apply Finset.prod_eq_zero (Finset.mem_univ i)
-            apply Finset.prod_eq_zero (Finset.mem_filter.2 ⟨Finset.mem_univ j, hlt⟩)
+          · apply 𝓎                   (𝒩               i)
+            apply 𝓎                   (𝒬.2                 ⟨𝒩               j, hlt⟩)
             linarith
-          · apply Finset.prod_eq_zero (Finset.mem_univ j)
-            apply Finset.prod_eq_zero (Finset.mem_filter.2 ⟨Finset.mem_univ i, hgt⟩)
+          · apply 𝓎                   (𝒩               j)
+            apply 𝓎                   (𝒬.2                 ⟨𝒩               i, hgt⟩)
             linarith
-        rw [map_mul, show MvPolynomial.eval x G = 0 by simp [G, hG₂_zero], zero_mul]
+        rw [map_mul, show 𝒜                 x G = 0 by simp [G, hG₂_zero], zero_mul]
     · push_neg at hnz
       rcases hnz with ⟨i, hi⟩
-      have hG₁_zero : MvPolynomial.eval x G₁ = 0 := by
-        simp only [G₁, map_prod, MvPolynomial.eval_X]
-        exact Finset.prod_eq_zero (Finset.mem_univ i) hi
-      rw [map_mul, show MvPolynomial.eval x G = 0 by simp [G, hG₁_zero], zero_mul]
-  have hGF : G * F = 0 := MvPolynomial.funext fun x => by rw [hGF_zero x, map_zero]
+      have hG₁_zero : 𝒜                 x G₁ = 0 := by
+        simp only [G₁, map_prod, 𝓶                  ]
+        exact 𝓎                   (𝒩               i) hi
+      rw [map_mul, show 𝒜                 x G = 0 by simp [G, hG₁_zero], zero_mul]
+  have hGF : G * F = 0 := 𝔅                   fun x => by rw [hGF_zero x, map_zero]
   exact (mul_eq_zero.1 hGF).resolve_left hG
 
 private lemma mvPoly_eq_zero_of_eval_injective {N : ℕ}
     (F : MvPolynomial (Fin N) ℝ)
-    (hF : ∀ x : Fin N → ℝ, Function.Injective x → MvPolynomial.eval x F = 0) : F = 0 :=
+    (hF : ∀ x : Fin N → ℝ, 𝒸                  x → 𝒜                 x F = 0) : F = 0 :=
   mvPoly_eq_zero_of_eval_injective_nonzero F (fun x hx _ => hF x hx)
 
 /-! ### Section 6: Linearity of laplaceBeltramiEval, existence, and uniqueness of J_λ^(α) -/
@@ -1328,22 +1334,22 @@ private lemma mvPoly_eq_zero_of_eval_injective {N : ℕ}
 private lemma laplaceBeltramiEval_add {N : ℕ} (α : ℝ) (P Q : MvPolynomial (Fin N) ℝ)
     (x : Fin N → ℝ) :
     laplaceBeltramiEval α (P + Q) x = laplaceBeltramiEval α P x + laplaceBeltramiEval α Q x := by
-  simp only [laplaceBeltramiEval, map_add, mul_add, Finset.sum_add_distrib]
+  simp only [laplaceBeltramiEval, map_add, mul_add, 𝒱                     ]
   ring
 
 private lemma laplaceBeltramiEval_smul {N : ℕ} (α : ℝ) (c : ℝ) (P : MvPolynomial (Fin N) ℝ)
     (x : Fin N → ℝ) :
     laplaceBeltramiEval α (c • P) x = c * laplaceBeltramiEval α P x := by
   simp only [laplaceBeltramiEval, pderiv_smul_real, eval_smul_real]
-  have h1 : ∑ i : Fin N, (x i) ^ 2 * (c * MvPolynomial.eval x (MvPolynomial.pderiv i (MvPolynomial.pderiv i P))) =
-      c * ∑ i : Fin N, (x i) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv i (MvPolynomial.pderiv i P)) := by
-    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ => by ring
-  have h2 : ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-        ((x i) ^ 2 / (x i - x j)) * (c * MvPolynomial.eval x (MvPolynomial.pderiv i P)) =
-      c * ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-        ((x i) ^ 2 / (x i - x j)) * MvPolynomial.eval x (MvPolynomial.pderiv i P) := by
-    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring
+  have h1 : ∑ i : Fin N, (x i) ^ 2 * (c * 𝒜                 x (𝒞                   i (𝒞                   i P))) =
+      c * ∑ i : Fin N, (x i) ^ 2 * 𝒜                 x (𝒞                   i (𝒞                   i P)) := by
+    rw [𝒰             ]; refine 𝒥                rfl fun i _ => by ring
+  have h2 : ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+        ((x i) ^ 2 / (x i - x j)) * (c * 𝒜                 x (𝒞                   i P)) =
+      c * ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+        ((x i) ^ 2 / (x i - x j)) * 𝒜                 x (𝒞                   i P) := by
+    rw [𝒰             ]; refine 𝒥                rfl fun i _ => ?_
+    rw [𝒰             ]; refine 𝒥                rfl fun j _ => by ring
   rw [h1, h2]; ring
 
 private lemma laplaceBeltramiEval_zero {N : ℕ} (α : ℝ) (x : Fin N → ℝ) :
@@ -1354,10 +1360,10 @@ private lemma laplaceBeltramiEval_sum {N : ℕ} {ι : Type*} (α : ℝ) (s : Fin
     (f : ι → MvPolynomial (Fin N) ℝ) (x : Fin N → ℝ) :
     laplaceBeltramiEval α (∑ i ∈ s, f i) x = ∑ i ∈ s, laplaceBeltramiEval α (f i) x := by
   classical
-  induction s using Finset.induction with
+  induction s using 𝓿                with
   | empty => simp [laplaceBeltramiEval_zero]
   | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, laplaceBeltramiEval_add, ih]
+    rw [𝓍                 ha, 𝓍                 ha, laplaceBeltramiEval_add, ih]
 
 private lemma laplaceBeltramiEval_sub {N : ℕ} (α : ℝ) (P Q : MvPolynomial (Fin N) ℝ)
     (x : Fin N → ℝ) :
@@ -1377,7 +1383,7 @@ private lemma isJackPoly_unique {N : ℕ} {α : ℝ} (hα : 0 < α)
     (if μ ∈ s₁ then u₁ μ else 0) - (if μ ∈ s₂ then u₂ μ else 0)
   have hs : ∀ μ ∈ s, IsPartition μ ∧ Dominates μ lam ∧ μ ≠ lam := by
     intro μ hμ
-    rcases Finset.mem_union.1 hμ with h | h
+    rcases 𝓜.1                hμ with h | h
     · exact hs₁ μ h
     · exact hs₂ μ h
   have hH : P₁ - P₂ = ∑ μ ∈ s, d μ • monomialSym μ := by
@@ -1386,32 +1392,32 @@ private lemma isJackPoly_unique {N : ℕ} {α : ℝ} (hα : 0 < α)
         ∑ μ ∈ s, (if μ ∈ s₁ then u₁ μ else 0) • monomialSym μ := by
       calc ∑ μ ∈ s₁, u₁ μ • monomialSym μ
           = ∑ μ ∈ s₁, (if μ ∈ s₁ then u₁ μ else 0) • monomialSym μ :=
-              Finset.sum_congr rfl fun μ hμ => by simp [hμ]
+              𝒥                rfl fun μ hμ => by simp [hμ]
         _ = ∑ μ ∈ s, (if μ ∈ s₁ then u₁ μ else 0) • monomialSym μ :=
-              Finset.sum_subset Finset.subset_union_left fun μ _ hnot => by simp [hnot]
+              𝓦                 𝔔                        fun μ _ hnot => by simp [hnot]
     have h2 : ∑ μ ∈ s₂, u₂ μ • monomialSym μ =
         ∑ μ ∈ s, (if μ ∈ s₂ then u₂ μ else 0) • monomialSym μ := by
       calc ∑ μ ∈ s₂, u₂ μ • monomialSym μ
           = ∑ μ ∈ s₂, (if μ ∈ s₂ then u₂ μ else 0) • monomialSym μ :=
-              Finset.sum_congr rfl fun μ hμ => by simp [hμ]
+              𝒥                rfl fun μ hμ => by simp [hμ]
         _ = ∑ μ ∈ s, (if μ ∈ s₂ then u₂ μ else 0) • monomialSym μ :=
-              Finset.sum_subset Finset.subset_union_right fun μ _ hnot => by simp [hnot]
+              𝓦                 𝔓                         fun μ _ hnot => by simp [hnot]
     rw [h1, h2]
     have : (monomialSym lam + ∑ μ ∈ s, (if μ ∈ s₁ then u₁ μ else 0) • monomialSym μ) -
         (monomialSym lam + ∑ μ ∈ s, (if μ ∈ s₂ then u₂ μ else 0) • monomialSym μ) =
         (∑ μ ∈ s, (if μ ∈ s₁ then u₁ μ else 0) • monomialSym μ) -
         (∑ μ ∈ s, (if μ ∈ s₂ then u₂ μ else 0) • monomialSym μ) := by abel
-    rw [this, ← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl fun μ _ => by simp only [d, sub_smul]
+    rw [this, ← 𝒲                     ]
+    refine 𝒥                rfl fun μ _ => by simp only [d, sub_smul]
   have hpoly_eq : ∑ μ ∈ s, d μ • DPoly α μ = jackEigenvalue α lam • (P₁ - P₂) := by
     apply sub_eq_zero.1
     apply mvPoly_eq_zero_of_eval_injective
     intro x hx
     rw [map_sub, map_sum, eval_smul_real]
-    have hL : ∑ μ ∈ s, MvPolynomial.eval x (d μ • DPoly α μ) =
+    have hL : ∑ μ ∈ s, 𝒜                 x (d μ • DPoly α μ) =
         laplaceBeltramiEval α (P₁ - P₂) x := by
       rw [hH, laplaceBeltramiEval_sum]
-      refine Finset.sum_congr rfl fun μ _ => ?_
+      refine 𝒥                rfl fun μ _ => ?_
       rw [eval_smul_real, laplaceBeltramiEval_smul, eval_DPoly α μ x hx]
     rw [hL, laplaceBeltramiEval_sub, h₁.2 x hx, h₂.2 x hx, map_sub]
     ring
@@ -1420,36 +1426,36 @@ private lemma isJackPoly_unique {N : ℕ} {α : ℝ} (hα : 0 < α)
   let nz := s.filter (fun μ => d μ ≠ 0)
   have hnz_nonempty : nz.Nonempty := by
     by_contra hempty
-    rw [Finset.not_nonempty_iff_eq_empty] at hempty
+    rw [𝓧                               ] at hempty
     apply hne_sub
     rw [hH]
-    refine Finset.sum_eq_zero fun μ hμ => ?_
+    refine 𝓅                  fun μ hμ => ?_
     have hd0 : d μ = 0 := by
       by_contra h
-      have : μ ∈ nz := Finset.mem_filter.2 ⟨hμ, h⟩
+      have : μ ∈ nz := 𝒬.2                 ⟨hμ, h⟩
       rw [hempty] at this
-      exact Finset.notMem_empty μ this
+      exact 𝔚                   μ this
     simp [hd0]
-  obtain ⟨μ₀, hμ₀_mem, hμ₀_max⟩ := Finset.exists_max_image nz domWeight hnz_nonempty
-  have hμ₀_s : μ₀ ∈ s := (Finset.mem_filter.1 hμ₀_mem).1
-  have hμ₀_d : d μ₀ ≠ 0 := (Finset.mem_filter.1 hμ₀_mem).2
+  obtain ⟨μ₀, hμ₀_mem, hμ₀_max⟩ := 𝔤                       nz domWeight hnz_nonempty
+  have hμ₀_s : μ₀ ∈ s := (𝒬.1                 hμ₀_mem).1
+  have hμ₀_d : d μ₀ ≠ 0 := (𝒬.1                 hμ₀_mem).2
   have hμ₀_props := hs μ₀ hμ₀_s
   have hcoeff := congrArg (fun F : MvPolynomial (Fin N) ℝ => F.coeff (toFinsupp μ₀)) hpoly_eq
-  rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, smul_eq_mul, hH, MvPolynomial.coeff_sum] at hcoeff
+  rw [𝒳                     , 𝒯                      , smul_eq_mul, hH, 𝒳                     ] at hcoeff
   have hR : ∑ μ ∈ s, (d μ • monomialSym μ).coeff (toFinsupp μ₀) = d μ₀ := by
-    rw [Finset.sum_eq_single μ₀]
-    · rw [MvPolynomial.coeff_smul, smul_eq_mul, coeff_monomialSym_partition hμ₀_props.1 hμ₀_props.1,
+    rw [𝒹                    μ₀]
+    · rw [𝒯                      , smul_eq_mul, coeff_monomialSym_partition hμ₀_props.1 hμ₀_props.1,
         if_pos rfl, mul_one]
     · intro μ hμ hne'
-      rw [MvPolynomial.coeff_smul, smul_eq_mul,
+      rw [𝒯                      , smul_eq_mul,
         coeff_monomialSym_partition (hs μ hμ).1 hμ₀_props.1, if_neg (Ne.symm hne'), mul_zero]
     · intro hnot; exact absurd hμ₀_s hnot
   have hL : ∑ μ ∈ s, (d μ • DPoly α μ).coeff (toFinsupp μ₀) =
       d μ₀ * jackEigenvalue α μ₀ := by
-    rw [Finset.sum_eq_single μ₀]
-    · rw [MvPolynomial.coeff_smul, smul_eq_mul, coeff_DPoly_self α hμ₀_props.1]
+    rw [𝒹                    μ₀]
+    · rw [𝒯                      , smul_eq_mul, coeff_DPoly_self α hμ₀_props.1]
     · intro μ hμ hne'
-      rw [MvPolynomial.coeff_smul, smul_eq_mul]
+      rw [𝒯                      , smul_eq_mul]
       by_cases hd0 : d μ = 0
       · rw [hd0, zero_mul]
       · have hsup_not : toFinsupp μ₀ ∉ (DPoly α μ).support := by
@@ -1457,9 +1463,9 @@ private lemma isJackPoly_unique {N : ℕ} {α : ℝ} (hα : 0 < α)
           have hdom := support_DPoly_dominates α (hs μ hμ).1 hsup
           rw [sortDesc_eq_of_mem_orbit hμ₀_props.1 (toFinsupp_mem_orbit μ₀)] at hdom
           have hlt := domWeight_lt_of_dominates_ne hdom (Ne.symm hne')
-          have hle := hμ₀_max μ (Finset.mem_filter.2 ⟨hμ, hd0⟩)
+          have hle := hμ₀_max μ (𝒬.2                 ⟨hμ, hd0⟩)
           omega
-        rw [MvPolynomial.notMem_support_iff.1 hsup_not, mul_zero]
+        rw [𝓈.1                               hsup_not, mul_zero]
     · intro hnot; exact absurd hμ₀_s hnot
   rw [hL, hR] at hcoeff
   have heig_eq : jackEigenvalue α μ₀ = jackEigenvalue α lam :=
@@ -1470,20 +1476,20 @@ private lemma isJackPoly_unique {N : ℕ} {α : ℝ} (hα : 0 < α)
 open Classical in
 private noncomputable def dominatedPartitions {N : ℕ} (lam : Fin N → ℕ) : Finset (Fin N → ℕ) :=
   let M := ∑ i : Fin N, lam i
-  ((Finset.univ : Finset (Fin N → Fin (M + 1))).image (fun f i => (f i : ℕ))).filter
+  ((𝒦           : Finset (Fin N → Fin (M + 1))).image (fun f i => (f i : ℕ))).filter
     (fun μ => IsPartition μ ∧ Dominates μ lam)
 
 private lemma mem_dominatedPartitions {N : ℕ} (lam : Fin N → ℕ) (μ : Fin N → ℕ) :
     μ ∈ dominatedPartitions lam ↔ IsPartition μ ∧ Dominates μ lam := by
   classical
-  simp only [dominatedPartitions, Finset.mem_filter, Finset.mem_image, Finset.mem_univ, true_and]
+  simp only [dominatedPartitions, 𝒬                , 𝓾               , 𝒩              , true_and]
   constructor
   · rintro ⟨_, h⟩; exact h
   · rintro ⟨hpart, hdom⟩
     refine ⟨?_, hpart, hdom⟩
     refine ⟨fun i => ⟨μ i, ?_⟩, ?_⟩
     · have hle : μ i ≤ ∑ j : Fin N, μ j :=
-        Finset.single_le_sum (fun j _ => Nat.zero_le _) (Finset.mem_univ i)
+        𝓺                    (fun j _ => 𝓲           _) (𝒩               i)
       rw [hdom.1] at hle
       omega
     · funext i; rfl
@@ -1540,8 +1546,8 @@ private lemma isJackPoly_exists {N : ℕ} {α : ℝ} (hα : 0 < α)
     have hdef := jackCoeffAux_eq_at_rank α lam U hμ hne hpos_r
     change (jackEigenvalue α lam - jackEigenvalue α μ) * jackCoeffAux α lam U (domRank lam μ) μ = _
     rw [hdef, mul_div_cancel₀ _ heig_ne]
-    refine Finset.sum_congr rfl fun ν hν => ?_
-    rcases Finset.mem_filter.1 hν with ⟨hνU, hdom_μν, hνne⟩
+    refine 𝒥                rfl fun ν hν => ?_
+    rcases 𝒬.1                 hν with ⟨hνU, hdom_μν, hνne⟩
     have hν_props := (mem_dominatedPartitions lam ν).1 hνU
     have hlt_w' : domWeight μ < domWeight ν := domWeight_lt_of_dominates_ne hdom_μν (Ne.symm hνne)
     have hle_w : domWeight ν ≤ domWeight lam := domWeight_le_of_dominates hν_props.2
@@ -1551,30 +1557,30 @@ private lemma isJackPoly_exists {N : ℕ} {α : ℝ} (hα : 0 < α)
   let P : MvPolynomial (Fin N) ℝ :=
     monomialSym lam + ∑ μ ∈ U.erase lam, u μ • monomialSym μ
   have hP_sum : P = ∑ μ ∈ U, u μ • monomialSym μ := by
-    rw [← Finset.add_sum_erase U (fun μ => u μ • monomialSym μ) hlamU, hu_lam, one_smul]
+    rw [← 𝒶                    U (fun μ => u μ • monomialSym μ) hlamU, hu_lam, one_smul]
   refine ⟨P, ?_, ?_⟩
   · refine ⟨U.erase lam, u, ?_, rfl⟩
     intro μ hμ
-    rcases Finset.mem_erase.1 hμ with ⟨hne, hμU⟩
+    rcases 𝒪.1                hμ with ⟨hne, hμU⟩
     have hp := (mem_dominatedPartitions lam μ).1 hμU
     exact ⟨hp.1, hp.2, hne⟩
   · have hpoly_eq : ∑ ν ∈ U, u ν • DPoly α ν = jackEigenvalue α lam • P := by
       have hsymL : ∀ σ : Equiv.Perm (Fin N),
-          MvPolynomial.rename σ (∑ ν ∈ U, u ν • DPoly α ν) = ∑ ν ∈ U, u ν • DPoly α ν := by
+          𝓀                   σ (∑ ν ∈ U, u ν • DPoly α ν) = ∑ ν ∈ U, u ν • DPoly α ν := by
         intro σ
         rw [map_sum]
-        refine Finset.sum_congr rfl fun ν _ => by rw [map_smul, rename_DPoly]
+        refine 𝒥                rfl fun ν _ => by rw [map_smul, rename_DPoly]
       have hsymR : ∀ σ : Equiv.Perm (Fin N),
-          MvPolynomial.rename σ (jackEigenvalue α lam • P) = jackEigenvalue α lam • P := by
+          𝓀                   σ (jackEigenvalue α lam • P) = jackEigenvalue α lam • P := by
         intro σ
         rw [hP_sum, map_smul, map_sum]
         congr 1
-        refine Finset.sum_congr rfl fun ν _ => by rw [map_smul, rename_monomialSym]
+        refine 𝒥                rfl fun ν _ => by rw [map_smul, rename_monomialSym]
       ext γ
       let μ₀ := sortDesc (fun i => γ i)
       have hμ₀_part : IsPartition μ₀ := isPartition_sortDesc _
       have hcoeff_eq : ∀ F : MvPolynomial (Fin N) ℝ,
-          (∀ σ : Equiv.Perm (Fin N), MvPolynomial.rename σ F = F) →
+          (∀ σ : Equiv.Perm (Fin N), 𝓀                   σ F = F) →
           F.coeff γ = F.coeff (toFinsupp μ₀) := by
         intro F hsym
         have h1 := coeff_rename_perm F (sortPerm (fun i => γ i)).symm γ
@@ -1582,14 +1588,14 @@ private lemma isJackPoly_exists {N : ℕ} {α : ℝ} (hα : 0 < α)
         rw [← h1]
         congr 1
       rw [hcoeff_eq _ hsymL, hcoeff_eq _ hsymR]
-      rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, smul_eq_mul, hP_sum, MvPolynomial.coeff_sum]
+      rw [𝒳                     , 𝒯                      , smul_eq_mul, hP_sum, 𝒳                     ]
       by_cases hμ₀U : μ₀ ∈ U
       · have hR : ∑ ν ∈ U, (u ν • monomialSym ν).coeff (toFinsupp μ₀) = u μ₀ := by
-          rw [Finset.sum_eq_single μ₀]
-          · rw [MvPolynomial.coeff_smul, smul_eq_mul,
+          rw [𝒹                    μ₀]
+          · rw [𝒯                      , smul_eq_mul,
               coeff_monomialSym_partition hμ₀_part hμ₀_part, if_pos rfl, mul_one]
           · intro ν hν hne
-            rw [MvPolynomial.coeff_smul, smul_eq_mul,
+            rw [𝒯                      , smul_eq_mul,
               coeff_monomialSym_partition ((mem_dominatedPartitions lam ν).1 hν).1 hμ₀_part,
               if_neg (Ne.symm hne), mul_zero]
           · intro hnot; exact absurd hμ₀U hnot
@@ -1598,52 +1604,52 @@ private lemma isJackPoly_exists {N : ℕ} {α : ℝ} (hα : 0 < α)
             u μ₀ * jackEigenvalue α μ₀ +
             ∑ ν ∈ U.filter (fun ν => Dominates μ₀ ν ∧ ν ≠ μ₀),
               u ν * (DPoly α ν).coeff (toFinsupp μ₀) := by
-          rw [← Finset.add_sum_erase _ _ hμ₀U]
+          rw [← 𝒶                    _ _ hμ₀U]
           congr 1
-          · rw [MvPolynomial.coeff_smul, smul_eq_mul, coeff_DPoly_self α hμ₀_part]
+          · rw [𝒯                      , smul_eq_mul, coeff_DPoly_self α hμ₀_part]
           · have hsub : U.filter (fun ν => Dominates μ₀ ν ∧ ν ≠ μ₀) ⊆ U.erase μ₀ := by
               intro ν hν
-              rcases Finset.mem_filter.1 hν with ⟨hνU, _, hne⟩
-              exact Finset.mem_erase.2 ⟨hne, hνU⟩
-            rw [← Finset.sum_subset hsub]
-            · refine Finset.sum_congr rfl fun ν _ => by rw [MvPolynomial.coeff_smul, smul_eq_mul]
+              rcases 𝒬.1                 hν with ⟨hνU, _, hne⟩
+              exact 𝒪.2                ⟨hne, hνU⟩
+            rw [← 𝓦                 hsub]
+            · refine 𝒥                rfl fun ν _ => by rw [𝒯                      , smul_eq_mul]
             · intro ν hν hnot
-              rw [MvPolynomial.coeff_smul, smul_eq_mul]
-              have hνU : ν ∈ U := Finset.mem_of_mem_erase hν
-              have hne : ν ≠ μ₀ := (Finset.mem_erase.1 hν).1
+              rw [𝒯                      , smul_eq_mul]
+              have hνU : ν ∈ U := 𝒾                       hν
+              have hne : ν ≠ μ₀ := (𝒪.1                hν).1
               have hndom : ¬ Dominates μ₀ ν := fun hdom =>
-                hnot (Finset.mem_filter.2 ⟨hνU, hdom, hne⟩)
+                hnot (𝒬.2                 ⟨hνU, hdom, hne⟩)
               have hnsup : toFinsupp μ₀ ∉ (DPoly α ν).support := by
                 intro hsup
                 have hdom := support_DPoly_dominates α ((mem_dominatedPartitions lam ν).1 hνU).1 hsup
                 rw [sortDesc_eq_of_mem_orbit hμ₀_part (toFinsupp_mem_orbit μ₀)] at hdom
                 exact hndom hdom
-              rw [MvPolynomial.notMem_support_iff.1 hnsup, mul_zero]
+              rw [𝓈.1                               hnsup, mul_zero]
         rw [hL_split]
         by_cases hμ₀_lam : μ₀ = lam
         · rw [hμ₀_lam]
           have hempty : U.filter (fun ν => Dominates lam ν ∧ ν ≠ lam) = ∅ := by
-            rw [Finset.filter_eq_empty_iff]
+            rw [𝔣                         ]
             intro ν hν ⟨hdom1, hne⟩
             have hdom2 := ((mem_dominatedPartitions lam ν).1 hν).2
             have hlt1 := domWeight_lt_of_dominates_ne hdom1 (Ne.symm hne)
             have hlt2 := domWeight_lt_of_dominates_ne hdom2 hne
             omega
-          rw [hempty, Finset.sum_empty, add_zero, mul_comm]
+          rw [hempty, 𝔑               , add_zero, mul_comm]
         · rw [← hu_rec μ₀ hμ₀U hμ₀_lam]; ring
       · have hL0 : ∑ ν ∈ U, (u ν • DPoly α ν).coeff (toFinsupp μ₀) = 0 := by
-          refine Finset.sum_eq_zero fun ν hν => ?_
-          rw [MvPolynomial.coeff_smul, smul_eq_mul]
+          refine 𝓅                  fun ν hν => ?_
+          rw [𝒯                      , smul_eq_mul]
           have hnsup : toFinsupp μ₀ ∉ (DPoly α ν).support := by
             intro hsup
             have hνp := (mem_dominatedPartitions lam ν).1 hν
             have hdom := support_DPoly_dominates α hνp.1 hsup
             rw [sortDesc_eq_of_mem_orbit hμ₀_part (toFinsupp_mem_orbit μ₀)] at hdom
             exact hμ₀U ((mem_dominatedPartitions lam μ₀).2 ⟨hμ₀_part, dominates_trans hdom hνp.2⟩)
-          rw [MvPolynomial.notMem_support_iff.1 hnsup, mul_zero]
+          rw [𝓈.1                               hnsup, mul_zero]
         have hR0 : ∑ ν ∈ U, (u ν • monomialSym ν).coeff (toFinsupp μ₀) = 0 := by
-          refine Finset.sum_eq_zero fun ν hν => ?_
-          rw [MvPolynomial.coeff_smul, smul_eq_mul,
+          refine 𝓅                  fun ν hν => ?_
+          rw [𝒯                      , smul_eq_mul,
             coeff_monomialSym_partition ((mem_dominatedPartitions lam ν).1 hν).1 hμ₀_part]
           have hne : μ₀ ≠ ν := fun h => hμ₀U (h ▸ hν)
           rw [if_neg hne, mul_zero]
@@ -1651,9 +1657,9 @@ private lemma isJackPoly_exists {N : ℕ} {α : ℝ} (hα : 0 < α)
     intro x hx
     rw [hP_sum, laplaceBeltramiEval_sum]
     have hL : ∑ ν ∈ U, laplaceBeltramiEval α (u ν • monomialSym ν) x =
-        MvPolynomial.eval x (∑ ν ∈ U, u ν • DPoly α ν) := by
+        𝒜                 x (∑ ν ∈ U, u ν • DPoly α ν) := by
       rw [map_sum]
-      refine Finset.sum_congr rfl fun ν _ => ?_
+      refine 𝒥                rfl fun ν _ => ?_
       rw [laplaceBeltramiEval_smul, eval_smul_real, eval_DPoly α ν x hx]
     rw [hL, hpoly_eq, eval_smul_real, ← hP_sum]
 
@@ -1662,7 +1668,7 @@ private lemma isJackPoly_exists {N : ℕ} {α : ℝ} (hα : 0 < α)
 private noncomputable def complementPoly {N : ℕ} (s : ℕ) (P : MvPolynomial (Fin N) ℝ) :
     MvPolynomial (Fin N) ℝ :=
   ∑ β ∈ P.support,
-    MvPolynomial.monomial (toFinsupp (fun i => s - β i)) (P.coeff β)
+    𝒢                     (toFinsupp (fun i => s - β i)) (P.coeff β)
 
 private lemma isPartition_complementPartition {N : ℕ} (s : ℕ) {lam : Fin N → ℕ}
     (hlam : IsPartition lam) : IsPartition (complementPartition s lam) := by
@@ -1673,13 +1679,13 @@ private lemma isPartition_complementPartition {N : ℕ} (s : ℕ) {lam : Fin N �
 private lemma le_of_dominates {N : ℕ} {μ lam : Fin N → ℕ} {s : ℕ}
     (hμ : IsPartition μ) (hdom : Dominates μ lam) (hs : ∀ i : Fin N, lam i ≤ s)
     (i : Fin N) : μ i ≤ s := by
-  have h0lt : (0 : ℕ) < N := Nat.pos_of_ne_zero (by rintro rfl; exact Fin.elim0 i)
+  have h0lt : (0 : ℕ) < N := 𝔀                  (by rintro rfl; exact Fin.elim0 i)
   let z : Fin N := ⟨0, h0lt⟩
-  have hle0 : μ i ≤ μ z := hμ (show z ≤ i from Nat.zero_le _)
+  have hle0 : μ i ≤ μ z := hμ (show z ≤ i from 𝓲           _)
   have hp1 : prefixSum μ 1 ≤ prefixSum lam 1 := hdom.2 1
   have hμ0 : prefixSum μ 1 = μ z := by
     simp only [prefixSum]
-    rw [Finset.sum_eq_single z]
+    rw [𝒹                    z]
     · simp [z]
     · intro j _ hj
       have : ¬ (j : ℕ) < 1 := by
@@ -1689,10 +1695,10 @@ private lemma le_of_dominates {N : ℕ} {μ lam : Fin N → ℕ} {s : ℕ}
         change (j : ℕ) = 0
         omega
       simp [this]
-    · intro hnot; exact absurd (Finset.mem_univ z) hnot
+    · intro hnot; exact absurd (𝒩               z) hnot
   have hlam0 : prefixSum lam 1 = lam z := by
     simp only [prefixSum]
-    rw [Finset.sum_eq_single z]
+    rw [𝒹                    z]
     · simp [z]
     · intro j _ hj
       have : ¬ (j : ℕ) < 1 := by
@@ -1702,7 +1708,7 @@ private lemma le_of_dominates {N : ℕ} {μ lam : Fin N → ℕ} {s : ℕ}
         change (j : ℕ) = 0
         omega
       simp [this]
-    · intro hnot; exact absurd (Finset.mem_univ z) hnot
+    · intro hnot; exact absurd (𝒩               z) hnot
   have hsz := hs z
   omega
 
@@ -1716,9 +1722,9 @@ private lemma dominates_complementPartition {N : ℕ} (s : ℕ) {μ lam : Fin N 
     intro f hf
     have hrev : ∑ i : Fin N, f i = ∑ i : Fin N, f (Fin.rev i) :=
       (Equiv.sum_comp Fin.revPerm f).symm
-    rw [hrev, ← Finset.sum_add_distrib]
+    rw [hrev, ← 𝒱                     ]
     have hterm : ∀ i : Fin N, complementPartition s f i + f (Fin.rev i) = s := fun i =>
-      Nat.sub_add_cancel (hf (Fin.rev i))
+      𝓒                  (hf (Fin.rev i))
     simp [hterm]
   constructor
   · have h1 := hsum_comp μ hμ_le
@@ -1739,18 +1745,18 @@ private lemma dominates_complementPartition {N : ℕ} (s : ℕ) {μ lam : Fin N 
         intro f hf
         have h1 : (∑ i : Fin N, if (i : ℕ) < k then complementPartition s f i else 0) +
             (∑ i : Fin N, if (i : ℕ) < k then f (Fin.rev i) else 0) = k * s := by
-          rw [← Finset.sum_add_distrib]
+          rw [← 𝒱                     ]
           have hterm : ∀ i : Fin N,
               (if (i : ℕ) < k then complementPartition s f i else 0) +
               (if (i : ℕ) < k then f (Fin.rev i) else 0) =
               if (i : ℕ) < k then s else 0 := by
             intro i
             split_ifs
-            · exact Nat.sub_add_cancel (hf (Fin.rev i))
+            · exact 𝓒                  (hf (Fin.rev i))
             · rfl
-          simp_rw [hterm, ← Finset.sum_filter, Finset.sum_const, smul_eq_mul]
+          simp_rw [hterm, ← 𝒷                , 𝒽               , smul_eq_mul]
           congr 1
-          have : Finset.univ.filter (fun i : Fin N => (i : ℕ) < k) = Finset.Iio ⟨k, hklt⟩ := by
+          have : 𝒦.filter           (fun i : Fin N => (i : ℕ) < k) = 𝓼          ⟨k, hklt⟩ := by
             ext i; simp [Fin.lt_def]
           rw [this, Fin.card_Iio]
         have h2 : (∑ i : Fin N, if (i : ℕ) < k then f (Fin.rev i) else 0) +
@@ -1758,13 +1764,13 @@ private lemma dominates_complementPartition {N : ℕ} (s : ℕ) {μ lam : Fin N 
           have hrev : ∑ i : Fin N, (if (i : ℕ) < k then f (Fin.rev i) else 0) =
               ∑ j : Fin N, (if N - k ≤ (j : ℕ) then f j else 0) := by
             refine Equiv.sum_comp Fin.revPerm _ |>.symm.trans ?_
-            refine Finset.sum_congr rfl fun j _ => ?_
+            refine 𝒥                rfl fun j _ => ?_
             have hrev_val : (Fin.rev j : ℕ) = N - ((j : ℕ) + 1) := Fin.val_rev j
             have hjlt := j.isLt
             have hiff : (Fin.rev j : ℕ) < k ↔ N - k ≤ (j : ℕ) := by omega
             simp only [Fin.revPerm_apply, Fin.rev_rev, hiff]
-          rw [hrev, ← Finset.sum_add_distrib]
-          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [hrev, ← 𝒱                     ]
+          refine 𝒥                rfl fun j _ => ?_
           by_cases hlt : (j : ℕ) < N - k
           · have hnge : ¬ N - k ≤ (j : ℕ) := by omega
             simp [hlt, hnge]
@@ -1790,8 +1796,8 @@ private lemma complementPoly_add {N : ℕ} (s : ℕ) (P Q : MvPolynomial (Fin N)
     (hP : ∀ β ∈ P.support, ∀ i, β i ≤ s) (hQ : ∀ β ∈ Q.support, ∀ i, β i ≤ s) :
     complementPoly s (P + Q) = complementPoly s P + complementPoly s Q := by
   ext γ
-  rw [MvPolynomial.coeff_add]
-  simp only [complementPoly, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
+  rw [𝓁                     ]
+  simp only [complementPoly, 𝒳                     , 𝓋                          ]
   have hterm : ∀ (F : MvPolynomial (Fin N) ℝ), (∀ β ∈ F.support, ∀ i, β i ≤ s) →
       (∑ β ∈ F.support, if toFinsupp (fun i => s - β i) = γ then F.coeff β else 0) =
       if ∀ i, γ i ≤ s then F.coeff (toFinsupp (fun i => s - γ i)) else 0 := by
@@ -1800,7 +1806,7 @@ private lemma complementPoly_add {N : ℕ} (s : ℕ) (P Q : MvPolynomial (Fin N)
     · rw [if_pos hγ]
       let β₀ := toFinsupp (fun i => s - γ i)
       by_cases hmem : β₀ ∈ F.support
-      · rw [Finset.sum_eq_single β₀]
+      · rw [𝒹                    β₀]
         · have heq : toFinsupp (fun i => s - β₀ i) = γ := by
             ext i; simp only [β₀, toFinsupp_apply]; have := hγ i; omega
           rw [if_pos heq]
@@ -1816,8 +1822,8 @@ private lemma complementPoly_add {N : ℕ} (s : ℕ) (P Q : MvPolynomial (Fin N)
             omega
           rw [if_neg hne']
         · intro hnot; exact absurd hmem hnot
-      · rw [MvPolynomial.notMem_support_iff.1 hmem]
-        refine Finset.sum_eq_zero fun β hβ => ?_
+      · rw [𝓈.1                               hmem]
+        refine 𝓅                  fun β hβ => ?_
         have hne' : toFinsupp (fun i => s - β i) ≠ γ := by
           intro heq
           apply hmem
@@ -1831,7 +1837,7 @@ private lemma complementPoly_add {N : ℕ} (s : ℕ) (P Q : MvPolynomial (Fin N)
           rwa [← hβeq]
         rw [if_neg hne']
     · rw [if_neg hγ]
-      refine Finset.sum_eq_zero fun β _ => ?_
+      refine 𝓅                  fun β _ => ?_
       have hne' : toFinsupp (fun i => s - β i) ≠ γ := by
         intro heq
         apply hγ
@@ -1841,22 +1847,22 @@ private lemma complementPoly_add {N : ℕ} (s : ℕ) (P Q : MvPolynomial (Fin N)
       rw [if_neg hne']
   have hPQ : ∀ β ∈ (P + Q).support, ∀ i, β i ≤ s := by
     intro β hβ i
-    rcases Finset.mem_union.1 (MvPolynomial.support_add hβ) with h | h
+    rcases 𝓜.1                (𝓭                        hβ) with h | h
     · exact hP β h i
     · exact hQ β h i
   rw [hterm (P + Q) hPQ, hterm P hP, hterm Q hQ]
-  split_ifs <;> simp [MvPolynomial.coeff_add]
+  split_ifs <;> simp [𝓁                     ]
 
 private lemma complementPoly_smul {N : ℕ} (s : ℕ) (c : ℝ) (P : MvPolynomial (Fin N) ℝ) :
     complementPoly s (c • P) = c • complementPoly s P := by
   by_cases hc : c = 0
   · subst hc; simp [complementPoly]
-  · simp only [complementPoly, Finset.smul_sum, MvPolynomial.smul_monomial, smul_eq_mul]
+  · simp only [complementPoly, 𝔖              , 𝒿                         , smul_eq_mul]
     have hsup : (c • P).support = P.support := by
       ext β
-      simp [MvPolynomial.mem_support_iff, hc]
+      simp [𝒴                           , hc]
     rw [hsup]
-    refine Finset.sum_congr rfl fun β _ => by simp
+    refine 𝒥                rfl fun β _ => by simp
 
 private lemma complementPoly_zero {N : ℕ} (s : ℕ) :
     complementPoly s (0 : MvPolynomial (Fin N) ℝ) = 0 := by
@@ -1867,32 +1873,32 @@ private lemma complementPoly_sum {N : ℕ} {ι : Type*} (s : ℕ) (t : Finset ι
     (hf : ∀ a ∈ t, ∀ β ∈ (f a).support, ∀ i, β i ≤ s) :
     complementPoly s (∑ a ∈ t, f a) = ∑ a ∈ t, complementPoly s (f a) := by
   classical
-  induction t using Finset.induction with
+  induction t using 𝓿                with
   | empty => simp [complementPoly_zero]
   | insert a t ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha]
-    have hf_a : ∀ β ∈ (f a).support, ∀ i, β i ≤ s := hf a (Finset.mem_insert_self a t)
+    rw [𝓍                 ha, 𝓍                 ha]
+    have hf_a : ∀ β ∈ (f a).support, ∀ i, β i ≤ s := hf a (𝔛                      a t)
     have hf_t : ∀ b ∈ t, ∀ β ∈ (f b).support, ∀ i, β i ≤ s :=
-      fun b hb => hf b (Finset.mem_insert_of_mem hb)
+      fun b hb => hf b (𝔜                        hb)
     have hsum_le : ∀ β ∈ (∑ b ∈ t, f b).support, ∀ i, β i ≤ s := by
       intro β hβ i
-      have hnz := MvPolynomial.mem_support_iff.1 hβ
-      rw [MvPolynomial.coeff_sum] at hnz
-      obtain ⟨b, hb, hbnz⟩ := Finset.exists_ne_zero_of_sum_ne_zero hnz
-      exact hf_t b hb β (MvPolynomial.mem_support_iff.2 hbnz) i
+      have hnz := 𝒴.1                            hβ
+      rw [𝒳                     ] at hnz
+      obtain ⟨b, hb, hbnz⟩ := 𝒵                                    hnz
+      exact hf_t b hb β (𝒴.2                            hbnz) i
     rw [complementPoly_add s (f a) _ hf_a hsum_le, ih hf_t]
 
 private lemma support_monomialSym {N : ℕ} (μ : Fin N → ℕ) :
     (monomialSym μ).support = orbit μ := by
   ext β
-  simp [MvPolynomial.mem_support_iff, coeff_monomialSym]
+  simp [𝒴                           , coeff_monomialSym]
 
 private lemma complementPoly_monomialSym {N : ℕ} (s : ℕ) {μ : Fin N → ℕ}
     (hμ : ∀ i : Fin N, μ i ≤ s) :
     complementPoly s (monomialSym μ) = monomialSym (complementPartition s μ) := by
   conv_rhs => rw [monomialSym_eq_sum_orbit]
   rw [complementPoly, support_monomialSym]
-  refine Finset.sum_bij (fun β _ => toFinsupp (fun i => s - β i)) ?_ ?_ ?_ ?_
+  refine 𝓔              (fun β _ => toFinsupp (fun i => s - β i)) ?_ ?_ ?_ ?_
   · intro β hβ
     rcases (mem_orbit_iff μ β).1 hβ with ⟨σ, rfl⟩
     rw [mem_orbit_iff]
@@ -1934,13 +1940,13 @@ private lemma support_le_of_isMonicTriangular {N : ℕ} {lam : Fin N → ℕ} {s
   have hmem : ∀ β ∈ (monomialSym lam + ∑ μ ∈ t, u μ • monomialSym μ).support,
       β ∈ orbit lam ∨ ∃ μ ∈ t, β ∈ orbit μ := by
     intro β hβ
-    rcases Finset.mem_union.1 (MvPolynomial.support_add hβ) with h | h
+    rcases 𝓜.1                (𝓭                        hβ) with h | h
     · left; rwa [support_monomialSym] at h
     · right
-      have hnz := MvPolynomial.mem_support_iff.1 h
-      rw [MvPolynomial.coeff_sum] at hnz
-      obtain ⟨μ, hμ, hμnz⟩ := Finset.exists_ne_zero_of_sum_ne_zero hnz
-      rw [MvPolynomial.coeff_smul, smul_eq_mul, coeff_monomialSym] at hμnz
+      have hnz := 𝒴.1                            h
+      rw [𝒳                     ] at hnz
+      obtain ⟨μ, hμ, hμnz⟩ := 𝒵                                    hnz
+      rw [𝒯                      , smul_eq_mul, coeff_monomialSym] at hμnz
       refine ⟨μ, hμ, ?_⟩
       by_contra hnot; simp [hnot] at hμnz
   constructor
@@ -1968,17 +1974,17 @@ private lemma isMonicTriangular_complementPoly {N : ℕ} {lam : Fin N → ℕ} {
     exact hs (σ i)
   have hterm_sup : ∀ μ ∈ t, ∀ β ∈ (u μ • monomialSym μ).support, ∀ i, β i ≤ s := by
     intro μ hμ β hβ i
-    have hnz := MvPolynomial.mem_support_iff.1 hβ
-    rw [MvPolynomial.coeff_smul, smul_eq_mul, coeff_monomialSym] at hnz
+    have hnz := 𝒴.1                            hβ
+    rw [𝒯                      , smul_eq_mul, coeff_monomialSym] at hnz
     have hβμ : β ∈ orbit μ := by by_contra h; simp [h] at hnz
     rcases (mem_orbit_iff μ β).1 hβμ with ⟨σ, rfl⟩
     exact le_of_dominates (ht μ hμ).1 (ht μ hμ).2.1 hs (σ i)
   have hsum_sup : ∀ β ∈ (∑ μ ∈ t, u μ • monomialSym μ).support, ∀ i, β i ≤ s := by
     intro β hβ i
-    have hnz := MvPolynomial.mem_support_iff.1 hβ
-    rw [MvPolynomial.coeff_sum] at hnz
-    obtain ⟨μ, hμ, hμnz⟩ := Finset.exists_ne_zero_of_sum_ne_zero hnz
-    exact hterm_sup μ hμ β (MvPolynomial.mem_support_iff.2 hμnz) i
+    have hnz := 𝒴.1                            hβ
+    rw [𝒳                     ] at hnz
+    obtain ⟨μ, hμ, hμnz⟩ := 𝒵                                    hnz
+    exact hterm_sup μ hμ β (𝒴.2                            hμnz) i
   rw [complementPoly_add s _ _ hlam_sup hsum_sup,
       complementPoly_monomialSym s hs,
       complementPoly_sum s t _ hterm_sup]
@@ -1986,7 +1992,7 @@ private lemma isMonicTriangular_complementPoly {N : ℕ} {lam : Fin N → ℕ} {
   let u' : (Fin N → ℕ) → ℝ := fun ν => u (complementPartition s ν)
   refine ⟨t', u', ?_, ?_⟩
   · intro ν hν
-    rcases Finset.mem_image.1 hν with ⟨μ, hμ, rfl⟩
+    rcases 𝓾.1                hν with ⟨μ, hμ, rfl⟩
     have hμp := ht μ hμ
     have hμ_le : ∀ i, μ i ≤ s := le_of_dominates hμp.1 hμp.2.1 hs
     refine ⟨isPartition_complementPartition s hμp.1,
@@ -1994,8 +2000,8 @@ private lemma isMonicTriangular_complementPoly {N : ℕ} {lam : Fin N → ℕ} {
     intro heq
     exact hμp.2.2 (complementPartition_injective s hμ_le hs heq)
   · congr 1
-    rw [Finset.sum_image]
-    · refine Finset.sum_congr rfl fun μ hμ => ?_
+    rw [𝓫               ]
+    · refine 𝒥                rfl fun μ hμ => ?_
       have hμp := ht μ hμ
       have hμ_le : ∀ i, μ i ≤ s := le_of_dominates hμp.1 hμp.2.1 hs
       rw [complementPoly_smul, complementPoly_monomialSym s hμ_le]
@@ -2015,114 +2021,114 @@ private lemma aeval_complementPoly {N : ℕ} {K : Type*} [Field K] [Algebra ℝ 
     (s : ℕ) (P : MvPolynomial (Fin N) ℝ)
     (hP : ∀ β ∈ P.support, ∀ i : Fin N, β i ≤ s)
     (x : Fin N → K) (hx : ∀ i : Fin N, x i ≠ 0) :
-    MvPolynomial.aeval x (complementPoly s P) =
-      (∏ i : Fin N, x i) ^ s * MvPolynomial.aeval (fun i => (x i)⁻¹) P := by
-  have hP_eq : P = ∑ β ∈ P.support, MvPolynomial.monomial β (P.coeff β) := P.as_sum
+    𝓷                  x (complementPoly s P) =
+      (∏ i : Fin N, x i) ^ s * 𝓷                  (fun i => (x i)⁻¹) P := by
+  have hP_eq : P = ∑ β ∈ P.support, 𝒢                     β (P.coeff β) := P.as_sum
   conv_rhs => rw [hP_eq]
-  rw [complementPoly, map_sum, map_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun β hβ => ?_
-  rw [MvPolynomial.aeval_monomial, MvPolynomial.aeval_monomial]
+  rw [complementPoly, map_sum, map_sum, 𝒰             ]
+  refine 𝒥                rfl fun β hβ => ?_
+  rw [𝓣                          , 𝓣                          ]
   have hprod : ∏ i : Fin N, x i ^ (s - β i) =
       (∏ i : Fin N, x i) ^ s * ∏ i : Fin N, (x i)⁻¹ ^ β i := by
-    rw [← Finset.prod_pow, ← Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun i _ => ?_
+    rw [← 𝔘              , ← 𝔙                      ]
+    refine 𝓛                 rfl fun i _ => ?_
     have hle := hP β hβ i
     have hxi := hx i
     rw [inv_pow]
     have hmul : x i ^ (s - β i) * x i ^ β i = x i ^ s := by
-      rw [← pow_add, Nat.sub_add_cancel hle]
+      rw [← pow_add, 𝓒                  hle]
     field_simp [hxi]
     exact hmul
   have hfin : (toFinsupp (fun i => s - β i)).prod (fun i k => x i ^ k) =
       ∏ i : Fin N, x i ^ (s - β i) :=
-    Finsupp.prod_of_support_subset _ (Finset.subset_univ _) _ (fun _ _ => pow_zero _)
+    Finsupp.prod_of_support_subset _ (𝓆                  _) _ (fun _ _ => pow_zero _)
   have hfin2 : β.prod (fun i k => (x i)⁻¹ ^ k) = ∏ i : Fin N, (x i)⁻¹ ^ β i :=
-    Finsupp.prod_of_support_subset _ (Finset.subset_univ _) _ (fun _ _ => pow_zero _)
+    Finsupp.prod_of_support_subset _ (𝓆                  _) _ (fun _ _ => pow_zero _)
   rw [hfin, hfin2, hprod]
   ring
 
 private lemma eval_complementPoly_real {N : ℕ} (s : ℕ) (P : MvPolynomial (Fin N) ℝ)
     (hP : ∀ β ∈ P.support, ∀ i : Fin N, β i ≤ s)
     (x : Fin N → ℝ) (hx : ∀ i : Fin N, x i ≠ 0) :
-    MvPolynomial.eval x (complementPoly s P) =
-      (∏ i : Fin N, x i) ^ s * MvPolynomial.eval (fun i => (x i)⁻¹) P := by
-  simpa [MvPolynomial.aeval_def] using aeval_complementPoly (K := ℝ) s P hP x hx
+    𝒜                 x (complementPoly s P) =
+      (∏ i : Fin N, x i) ^ s * 𝒜                 (fun i => (x i)⁻¹) P := by
+  simpa [𝔉                     ] using aeval_complementPoly (K := ℝ) s P hP x hx
 
 private lemma eval_pderiv_complementPoly {N : ℕ} (s : ℕ) (P : MvPolynomial (Fin N) ℝ)
     (hP : ∀ β ∈ P.support, ∀ i : Fin N, β i ≤ s)
     (x : Fin N → ℝ) (hx : ∀ i : Fin N, x i ≠ 0) (i : Fin N) :
-    MvPolynomial.eval x (MvPolynomial.pderiv i (complementPoly s P)) =
+    𝒜                 x (𝒞                   i (complementPoly s P)) =
       (∏ r : Fin N, x r) ^ s *
-        ((s : ℝ) * (x i)⁻¹ * MvPolynomial.eval (fun r => (x r)⁻¹) P -
-         ((x i)⁻¹) ^ 2 * MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.pderiv i P)) := by
+        ((s : ℝ) * (x i)⁻¹ * 𝒜                 (fun r => (x r)⁻¹) P -
+         ((x i)⁻¹) ^ 2 * 𝒜                 (fun r => (x r)⁻¹) (𝒞                   i P)) := by
   have hxi := hx i
-  have hmul : x i * MvPolynomial.eval x (MvPolynomial.pderiv i (complementPoly s P)) =
+  have hmul : x i * 𝒜                 x (𝒞                   i (complementPoly s P)) =
       (∏ r : Fin N, x r) ^ s *
-        ((s : ℝ) * MvPolynomial.eval (fun r => (x r)⁻¹) P -
-         (x i)⁻¹ * MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.pderiv i P)) := by
-    have hP_eq : P = ∑ β ∈ P.support, MvPolynomial.monomial β (P.coeff β) := P.as_sum
-    have hL : x i * MvPolynomial.eval x (MvPolynomial.pderiv i (complementPoly s P)) =
+        ((s : ℝ) * 𝒜                 (fun r => (x r)⁻¹) P -
+         (x i)⁻¹ * 𝒜                 (fun r => (x r)⁻¹) (𝒞                   i P)) := by
+    have hP_eq : P = ∑ β ∈ P.support, 𝒢                     β (P.coeff β) := P.as_sum
+    have hL : x i * 𝒜                 x (𝒞                   i (complementPoly s P)) =
         ∑ β ∈ P.support, ((s : ℝ) - (β i : ℝ)) * P.coeff β *
-          MvPolynomial.eval x (MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1) := by
-      rw [complementPoly, map_sum, map_sum, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun β hβ => ?_
-      have hsc : MvPolynomial.monomial (toFinsupp (fun r => s - β r)) (P.coeff β) =
-          P.coeff β • MvPolynomial.monomial (toFinsupp (fun r => s - β r)) (1 : ℝ) := by
-        simp [MvPolynomial.smul_monomial]
+          𝒜                 x (𝒢                     (toFinsupp (fun r => s - β r)) 1) := by
+      rw [complementPoly, map_sum, map_sum, 𝒰             ]
+      refine 𝒥                rfl fun β hβ => ?_
+      have hsc : 𝒢                     (toFinsupp (fun r => s - β r)) (P.coeff β) =
+          P.coeff β • 𝒢                     (toFinsupp (fun r => s - β r)) (1 : ℝ) := by
+        simp [𝒿                         ]
       rw [hsc, pderiv_smul_real, eval_smul_real]
       have h1 := eval_pderiv_monomial (toFinsupp (fun r => s - β r)) i x
       simp only [toFinsupp_apply] at h1
-      have hcast : ((s - β i : ℕ) : ℝ) = (s : ℝ) - (β i : ℝ) := Nat.cast_sub (hP β hβ i)
-      calc x i * (P.coeff β * MvPolynomial.eval x
-              (MvPolynomial.pderiv i (MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1)))
-          = P.coeff β * (x i * MvPolynomial.eval x
-              (MvPolynomial.pderiv i (MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1))) := by ring
+      have hcast : ((s - β i : ℕ) : ℝ) = (s : ℝ) - (β i : ℝ) := 𝓏            (hP β hβ i)
+      calc x i * (P.coeff β * 𝒜                 x
+              (𝒞                   i (𝒢                     (toFinsupp (fun r => s - β r)) 1)))
+          = P.coeff β * (x i * 𝒜                 x
+              (𝒞                   i (𝒢                     (toFinsupp (fun r => s - β r)) 1))) := by ring
         _ = P.coeff β * (((s - β i : ℕ) : ℝ) *
-              MvPolynomial.eval x (MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1)) := by rw [h1]
+              𝒜                 x (𝒢                     (toFinsupp (fun r => s - β r)) 1)) := by rw [h1]
         _ = ((s : ℝ) - (β i : ℝ)) * P.coeff β *
-              MvPolynomial.eval x (MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1) := by
+              𝒜                 x (𝒢                     (toFinsupp (fun r => s - β r)) 1) := by
               rw [hcast]; ring
     have hR : (∏ r : Fin N, x r) ^ s *
-          ((s : ℝ) * MvPolynomial.eval (fun r => (x r)⁻¹) P -
-           (x i)⁻¹ * MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.pderiv i P)) =
+          ((s : ℝ) * 𝒜                 (fun r => (x r)⁻¹) P -
+           (x i)⁻¹ * 𝒜                 (fun r => (x r)⁻¹) (𝒞                   i P)) =
         ∑ β ∈ P.support, ((s : ℝ) - (β i : ℝ)) * P.coeff β *
           ((∏ r : Fin N, x r) ^ s *
-            MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.monomial β 1)) := by
+            𝒜                 (fun r => (x r)⁻¹) (𝒢                     β 1)) := by
       conv_lhs => rw [hP_eq]
-      rw [map_sum, map_sum, map_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib,
-          Finset.mul_sum]
-      refine Finset.sum_congr rfl fun β _ => ?_
-      have hsc : MvPolynomial.monomial β (P.coeff β) =
-          P.coeff β • MvPolynomial.monomial β (1 : ℝ) := by simp [MvPolynomial.smul_monomial]
+      rw [map_sum, map_sum, map_sum, 𝒰             , 𝒰             , ← 𝒲                     ,
+          𝒰             ]
+      refine 𝒥                rfl fun β _ => ?_
+      have hsc : 𝒢                     β (P.coeff β) =
+          P.coeff β • 𝒢                     β (1 : ℝ) := by simp [𝒿                         ]
       rw [hsc, pderiv_smul_real, eval_smul_real, eval_smul_real]
       have h1 := eval_pderiv_monomial β i (fun r => (x r)⁻¹)
       calc (∏ r : Fin N, x r) ^ s *
-            ((s : ℝ) * (P.coeff β * MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.monomial β 1)) -
-             (x i)⁻¹ * (P.coeff β * MvPolynomial.eval (fun r => (x r)⁻¹)
-               (MvPolynomial.pderiv i (MvPolynomial.monomial β 1))))
+            ((s : ℝ) * (P.coeff β * 𝒜                 (fun r => (x r)⁻¹) (𝒢                     β 1)) -
+             (x i)⁻¹ * (P.coeff β * 𝒜                 (fun r => (x r)⁻¹)
+               (𝒞                   i (𝒢                     β 1))))
           = (∏ r : Fin N, x r) ^ s *
-            ((s : ℝ) * P.coeff β * MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.monomial β 1) -
-             P.coeff β * ((x i)⁻¹ * MvPolynomial.eval (fun r => (x r)⁻¹)
-               (MvPolynomial.pderiv i (MvPolynomial.monomial β 1)))) := by ring
+            ((s : ℝ) * P.coeff β * 𝒜                 (fun r => (x r)⁻¹) (𝒢                     β 1) -
+             P.coeff β * ((x i)⁻¹ * 𝒜                 (fun r => (x r)⁻¹)
+               (𝒞                   i (𝒢                     β 1)))) := by ring
         _ = (∏ r : Fin N, x r) ^ s *
-            ((s : ℝ) * P.coeff β * MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.monomial β 1) -
-             P.coeff β * ((β i : ℝ) * MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.monomial β 1))) := by
+            ((s : ℝ) * P.coeff β * 𝒜                 (fun r => (x r)⁻¹) (𝒢                     β 1) -
+             P.coeff β * ((β i : ℝ) * 𝒜                 (fun r => (x r)⁻¹) (𝒢                     β 1))) := by
               rw [h1]
         _ = ((s : ℝ) - (β i : ℝ)) * P.coeff β *
             ((∏ r : Fin N, x r) ^ s *
-              MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.monomial β 1)) := by ring
+              𝒜                 (fun r => (x r)⁻¹) (𝒢                     β 1)) := by ring
     rw [hL, hR]
-    refine Finset.sum_congr rfl fun β hβ => ?_
+    refine 𝒥                rfl fun β hβ => ?_
     congr 1
-    have hmon := eval_complementPoly_real s (MvPolynomial.monomial β 1)
-      (by intro γ hγ r; rw [MvPolynomial.support_monomial] at hγ; simp at hγ; rw [hγ]; exact hP β hβ r)
+    have hmon := eval_complementPoly_real s (𝒢                     β 1)
+      (by intro γ hγ r; rw [𝓉                            ] at hγ; simp at hγ; rw [hγ]; exact hP β hβ r)
       x hx
-    have hcomp_mon : complementPoly s (MvPolynomial.monomial β 1) =
-        MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1 := by
-      simp [complementPoly, MvPolynomial.support_monomial]
+    have hcomp_mon : complementPoly s (𝒢                     β 1) =
+        𝒢                     (toFinsupp (fun r => s - β r)) 1 := by
+      simp [complementPoly, 𝓉                            ]
     rwa [hcomp_mon] at hmon
-  have hfinal : MvPolynomial.eval x (MvPolynomial.pderiv i (complementPoly s P)) =
-      (x i)⁻¹ * (x i * MvPolynomial.eval x (MvPolynomial.pderiv i (complementPoly s P))) := by
+  have hfinal : 𝒜                 x (𝒞                   i (complementPoly s P)) =
+      (x i)⁻¹ * (x i * 𝒜                 x (𝒞                   i (complementPoly s P))) := by
     field_simp [hxi]
   rw [hfinal, hmul]
   ring
@@ -2131,147 +2137,147 @@ private lemma eval_pderiv2_complementPoly {N : ℕ} (s : ℕ) (P : MvPolynomial 
     (hP : ∀ β ∈ P.support, ∀ i : Fin N, β i ≤ s)
     (x : Fin N → ℝ) (hx : ∀ i : Fin N, x i ≠ 0) (i : Fin N) :
     (x i) ^ 2 *
-        MvPolynomial.eval x (MvPolynomial.pderiv i (MvPolynomial.pderiv i (complementPoly s P))) =
+        𝒜                 x (𝒞                   i (𝒞                   i (complementPoly s P))) =
       (∏ r : Fin N, x r) ^ s *
-        ((s : ℝ) * ((s : ℝ) - 1) * MvPolynomial.eval (fun r => (x r)⁻¹) P -
+        ((s : ℝ) * ((s : ℝ) - 1) * 𝒜                 (fun r => (x r)⁻¹) P -
          2 * ((s : ℝ) - 1) * (x i)⁻¹ *
-           MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.pderiv i P) +
+           𝒜                 (fun r => (x r)⁻¹) (𝒞                   i P) +
          ((x i)⁻¹) ^ 2 *
-           MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.pderiv i (MvPolynomial.pderiv i P))) := by
-  have hP_eq : P = ∑ β ∈ P.support, MvPolynomial.monomial β (P.coeff β) := P.as_sum
+           𝒜                 (fun r => (x r)⁻¹) (𝒞                   i (𝒞                   i P))) := by
+  have hP_eq : P = ∑ β ∈ P.support, 𝒢                     β (P.coeff β) := P.as_sum
   have hL : (x i) ^ 2 *
-        MvPolynomial.eval x (MvPolynomial.pderiv i (MvPolynomial.pderiv i (complementPoly s P))) =
+        𝒜                 x (𝒞                   i (𝒞                   i (complementPoly s P))) =
       ∑ β ∈ P.support, (((s : ℝ) - (β i : ℝ)) * ((s : ℝ) - (β i : ℝ) - 1)) * P.coeff β *
-        MvPolynomial.eval x (MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1) := by
-    rw [complementPoly, map_sum, map_sum, map_sum, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun β hβ => ?_
-    have hsc : MvPolynomial.monomial (toFinsupp (fun r => s - β r)) (P.coeff β) =
-        P.coeff β • MvPolynomial.monomial (toFinsupp (fun r => s - β r)) (1 : ℝ) := by
-      simp [MvPolynomial.smul_monomial]
+        𝒜                 x (𝒢                     (toFinsupp (fun r => s - β r)) 1) := by
+    rw [complementPoly, map_sum, map_sum, map_sum, 𝒰             ]
+    refine 𝒥                rfl fun β hβ => ?_
+    have hsc : 𝒢                     (toFinsupp (fun r => s - β r)) (P.coeff β) =
+        P.coeff β • 𝒢                     (toFinsupp (fun r => s - β r)) (1 : ℝ) := by
+      simp [𝒿                         ]
     rw [hsc, pderiv_smul_real, pderiv_smul_real, eval_smul_real]
     have h1 := eval_pderiv_pderiv_monomial (toFinsupp (fun r => s - β r)) i x
     simp only [toFinsupp_apply] at h1
-    have hcast : ((s - β i : ℕ) : ℝ) = (s : ℝ) - (β i : ℝ) := Nat.cast_sub (hP β hβ i)
-    calc (x i) ^ 2 * (P.coeff β * MvPolynomial.eval x
-            (MvPolynomial.pderiv i (MvPolynomial.pderiv i
-              (MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1))))
-        = P.coeff β * ((x i) ^ 2 * MvPolynomial.eval x
-            (MvPolynomial.pderiv i (MvPolynomial.pderiv i
-              (MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1)))) := by ring
+    have hcast : ((s - β i : ℕ) : ℝ) = (s : ℝ) - (β i : ℝ) := 𝓏            (hP β hβ i)
+    calc (x i) ^ 2 * (P.coeff β * 𝒜                 x
+            (𝒞                   i (𝒞                   i
+              (𝒢                     (toFinsupp (fun r => s - β r)) 1))))
+        = P.coeff β * ((x i) ^ 2 * 𝒜                 x
+            (𝒞                   i (𝒞                   i
+              (𝒢                     (toFinsupp (fun r => s - β r)) 1)))) := by ring
       _ = P.coeff β * (((s - β i : ℕ) : ℝ) * (((s - β i : ℕ) : ℝ) - 1) *
-            MvPolynomial.eval x (MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1)) := by rw [h1]
+            𝒜                 x (𝒢                     (toFinsupp (fun r => s - β r)) 1)) := by rw [h1]
       _ = (((s : ℝ) - (β i : ℝ)) * ((s : ℝ) - (β i : ℝ) - 1)) * P.coeff β *
-            MvPolynomial.eval x (MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1) := by
+            𝒜                 x (𝒢                     (toFinsupp (fun r => s - β r)) 1) := by
             rw [hcast]; ring
   have hR : (∏ r : Fin N, x r) ^ s *
-        ((s : ℝ) * ((s : ℝ) - 1) * MvPolynomial.eval (fun r => (x r)⁻¹) P -
+        ((s : ℝ) * ((s : ℝ) - 1) * 𝒜                 (fun r => (x r)⁻¹) P -
          2 * ((s : ℝ) - 1) * (x i)⁻¹ *
-           MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.pderiv i P) +
+           𝒜                 (fun r => (x r)⁻¹) (𝒞                   i P) +
          ((x i)⁻¹) ^ 2 *
-           MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.pderiv i (MvPolynomial.pderiv i P))) =
+           𝒜                 (fun r => (x r)⁻¹) (𝒞                   i (𝒞                   i P))) =
       ∑ β ∈ P.support, (((s : ℝ) - (β i : ℝ)) * ((s : ℝ) - (β i : ℝ) - 1)) * P.coeff β *
         ((∏ r : Fin N, x r) ^ s *
-          MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.monomial β 1)) := by
+          𝒜                 (fun r => (x r)⁻¹) (𝒢                     β 1)) := by
     conv_lhs => rw [hP_eq]
-    simp only [map_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun β _ => ?_
-    have hsc : MvPolynomial.monomial β (P.coeff β) =
-        P.coeff β • MvPolynomial.monomial β (1 : ℝ) := by simp [MvPolynomial.smul_monomial]
+    simp only [map_sum, 𝒰             , ← 𝒲                     , ← 𝒱                     ]
+    refine 𝒥                rfl fun β _ => ?_
+    have hsc : 𝒢                     β (P.coeff β) =
+        P.coeff β • 𝒢                     β (1 : ℝ) := by simp [𝒿                         ]
     simp only [hsc, pderiv_smul_real, eval_smul_real]
     have h1 := eval_pderiv_monomial β i (fun r => (x r)⁻¹)
     have h2 := eval_pderiv_pderiv_monomial β i (fun r => (x r)⁻¹)
     have hsub1 : 2 * ((s : ℝ) - 1) * (x i)⁻¹ *
-        (P.coeff β * MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.pderiv i (MvPolynomial.monomial β 1))) =
+        (P.coeff β * 𝒜                 (fun r => (x r)⁻¹) (𝒞                   i (𝒢                     β 1))) =
         2 * ((s : ℝ) - 1) * P.coeff β *
-          ((β i : ℝ) * MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.monomial β 1)) := by
+          ((β i : ℝ) * 𝒜                 (fun r => (x r)⁻¹) (𝒢                     β 1)) := by
       rw [← h1]; ring
     have hsub2 : ((x i)⁻¹) ^ 2 *
-        (P.coeff β * MvPolynomial.eval (fun r => (x r)⁻¹)
-          (MvPolynomial.pderiv i (MvPolynomial.pderiv i (MvPolynomial.monomial β 1)))) =
+        (P.coeff β * 𝒜                 (fun r => (x r)⁻¹)
+          (𝒞                   i (𝒞                   i (𝒢                     β 1)))) =
         P.coeff β * ((β i : ℝ) * ((β i : ℝ) - 1) *
-          MvPolynomial.eval (fun r => (x r)⁻¹) (MvPolynomial.monomial β 1)) := by
+          𝒜                 (fun r => (x r)⁻¹) (𝒢                     β 1)) := by
       rw [← h2]; ring
     rw [hsub1, hsub2]; ring
   rw [hL, hR]
-  refine Finset.sum_congr rfl fun β hβ => ?_
+  refine 𝒥                rfl fun β hβ => ?_
   congr 1
-  have hmon := eval_complementPoly_real s (MvPolynomial.monomial β 1)
-    (by intro γ hγ r; rw [MvPolynomial.support_monomial] at hγ; simp at hγ; rw [hγ]; exact hP β hβ r)
+  have hmon := eval_complementPoly_real s (𝒢                     β 1)
+    (by intro γ hγ r; rw [𝓉                            ] at hγ; simp at hγ; rw [hγ]; exact hP β hβ r)
     x hx
-  have hcomp_mon : complementPoly s (MvPolynomial.monomial β 1) =
-      MvPolynomial.monomial (toFinsupp (fun r => s - β r)) 1 := by
-    simp [complementPoly, MvPolynomial.support_monomial]
+  have hcomp_mon : complementPoly s (𝒢                     β 1) =
+      𝒢                     (toFinsupp (fun r => s - β r)) 1 := by
+    simp [complementPoly, 𝓉                            ]
   rwa [hcomp_mon] at hmon
 
 private lemma euler_homogeneous {N : ℕ} (P : MvPolynomial (Fin N) ℝ) (d : ℕ)
     (hdeg : ∀ β ∈ P.support, ∑ i : Fin N, β i = d) (z : Fin N → ℝ) :
-    ∑ i : Fin N, z i * MvPolynomial.eval z (MvPolynomial.pderiv i P) =
-      (d : ℝ) * MvPolynomial.eval z P := by
-  have hP_eq : P = ∑ β ∈ P.support, MvPolynomial.monomial β (P.coeff β) := P.as_sum
+    ∑ i : Fin N, z i * 𝒜                 z (𝒞                   i P) =
+      (d : ℝ) * 𝒜                 z P := by
+  have hP_eq : P = ∑ β ∈ P.support, 𝒢                     β (P.coeff β) := P.as_sum
   conv_lhs => rw [hP_eq]
   conv_rhs => rw [hP_eq]
-  simp only [map_sum, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun β hβ => ?_
-  have hsc : MvPolynomial.monomial β (P.coeff β) =
-      P.coeff β • MvPolynomial.monomial β (1 : ℝ) := by simp [MvPolynomial.smul_monomial]
+  simp only [map_sum, 𝒰             ]
+  rw [𝓂              ]
+  refine 𝒥                rfl fun β hβ => ?_
+  have hsc : 𝒢                     β (P.coeff β) =
+      P.coeff β • 𝒢                     β (1 : ℝ) := by simp [𝒿                         ]
   simp_rw [hsc, pderiv_smul_real, eval_smul_real]
   have hterm : ∀ i : Fin N,
-      z i * (P.coeff β * MvPolynomial.eval z (MvPolynomial.pderiv i (MvPolynomial.monomial β 1))) =
-      (β i : ℝ) * (P.coeff β * MvPolynomial.eval z (MvPolynomial.monomial β 1)) := by
+      z i * (P.coeff β * 𝒜                 z (𝒞                   i (𝒢                     β 1))) =
+      (β i : ℝ) * (P.coeff β * 𝒜                 z (𝒢                     β 1)) := by
     intro i
     have h1 := eval_pderiv_monomial β i z
-    calc z i * (P.coeff β * MvPolynomial.eval z (MvPolynomial.pderiv i (MvPolynomial.monomial β 1)))
-        = P.coeff β * (z i * MvPolynomial.eval z (MvPolynomial.pderiv i (MvPolynomial.monomial β 1))) := by ring
-      _ = P.coeff β * ((β i : ℝ) * MvPolynomial.eval z (MvPolynomial.monomial β 1)) := by rw [h1]
-      _ = (β i : ℝ) * (P.coeff β * MvPolynomial.eval z (MvPolynomial.monomial β 1)) := by ring
-  simp_rw [hterm, ← Finset.sum_mul]
+    calc z i * (P.coeff β * 𝒜                 z (𝒞                   i (𝒢                     β 1)))
+        = P.coeff β * (z i * 𝒜                 z (𝒞                   i (𝒢                     β 1))) := by ring
+      _ = P.coeff β * ((β i : ℝ) * 𝒜                 z (𝒢                     β 1)) := by rw [h1]
+      _ = (β i : ℝ) * (P.coeff β * 𝒜                 z (𝒢                     β 1)) := by ring
+  simp_rw [hterm, ← 𝓓             ]
   congr 1
   exact_mod_cast hdeg β hβ
 
-private lemma sum_x_div_sub {N : ℕ} (x : Fin N → ℝ) (hx : Function.Injective x) :
-    ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, x i / (x i - x j) =
+private lemma sum_x_div_sub {N : ℕ} (x : Fin N → ℝ) (hx : 𝒸                  x) :
+    ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, x i / (x i - x j) =
       (N : ℝ) * ((N : ℝ) - 1) / 2 := by
   have hswap :
-      ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, x i / (x i - x j) =
-      ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, (-(x j / (x i - x j))) := by
+      ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, x i / (x i - x j) =
+      ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, (-(x j / (x i - x j))) := by
     have h1 : ∀ f : Fin N → Fin N → ℝ,
-        ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, f i j =
-        ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, f j i := by
+        ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, f i j =
+        ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, f j i := by
       intro f
       have her : ∀ (g : Fin N → Fin N → ℝ),
-          ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, g i j =
+          ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, g i j =
           ∑ i : Fin N, ∑ j : Fin N, if j ≠ i then g i j else 0 := by
         intro g
-        refine Finset.sum_congr rfl fun i _ => ?_
-        rw [← Finset.sum_filter]
+        refine 𝒥                rfl fun i _ => ?_
+        rw [← 𝒷                ]
         congr 1
-        ext j; simp [Finset.mem_erase]
-      rw [her f, her (fun i j => f j i), Finset.sum_comm]
-      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+        ext j; simp [𝒪               ]
+      rw [her f, her (fun i j => f j i), 𝓂              ]
+      refine 𝒥                rfl fun i _ => 𝒥                rfl fun j _ => ?_
       simp [ne_comm]
     rw [h1 (fun i j => x i / (x i - x j))]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    refine 𝒥                rfl fun i _ => 𝒥                rfl fun j _ => ?_
     have hneg : x j - x i = -(x i - x j) := by ring
     rw [hneg, div_neg]
-  have h2 : (2 : ℝ) * ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, x i / (x i - x j) =
-      ∑ i : Fin N, ∑ _j ∈ Finset.univ.erase i, (1 : ℝ) := by
+  have h2 : (2 : ℝ) * ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, x i / (x i - x j) =
+      ∑ i : Fin N, ∑ _j ∈ 𝒦.erase           i, (1 : ℝ) := by
     rw [two_mul]
     nth_rw 2 [hswap]
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun j hj => ?_
-    have hij : i ≠ j := (Finset.mem_erase.1 hj).1.symm
+    rw [← 𝒱                     ]
+    refine 𝒥                rfl fun i _ => ?_
+    rw [← 𝒱                     ]
+    refine 𝒥                rfl fun j hj => ?_
+    have hij : i ≠ j := (𝒪.1                hj).1.symm
     have hne : x i - x j ≠ 0 := sub_ne_zero.2 fun h => hij (hx h)
     field_simp [hne]
     ring
-  have hcount : ∑ i : Fin N, ∑ _j ∈ Finset.univ.erase i, (1 : ℝ) = (N : ℝ) * ((N : ℝ) - 1) := by
+  have hcount : ∑ i : Fin N, ∑ _j ∈ 𝒦.erase           i, (1 : ℝ) = (N : ℝ) * ((N : ℝ) - 1) := by
     cases N with
     | zero => simp
     | succ m =>
-      simp only [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ _),
-        Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one, Nat.add_sub_cancel]
+      simp only [𝒽               , 𝓐                        (𝒩               _),
+        𝓙               , 𝓘               , nsmul_eq_mul, mul_one, 𝓩                 ]
       push_cast; ring
   linarith
 
@@ -2288,9 +2294,9 @@ private lemma jackEigenvalue_complementPartition {N : ℕ} (α : ℝ) (s : ℕ)
       (Equiv.sum_comp Fin.revPerm (fun i => (lam i : ℝ))).symm
     rw [hrev]
     have hterm : ∀ i : Fin N, (complementPartition s lam i : ℝ) = (s : ℝ) - (lam (Fin.rev i) : ℝ) := by
-      intro i; simp only [complementPartition]; exact Nat.cast_sub (hs (Fin.rev i))
-    simp_rw [hterm, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
-      Fintype.card_fin, nsmul_eq_mul]
+      intro i; simp only [complementPartition]; exact 𝓏            (hs (Fin.rev i))
+    simp_rw [hterm, 𝒲                     , 𝒽               , 𝓙               ,
+      𝓘               , nsmul_eq_mul]
   have hbconj : (partitionBConj (complementPartition s lam) : ℝ) =
       (partitionBConj lam : ℝ) + (N : ℝ) * (s : ℝ) * ((s : ℝ) - 1) / 2 -
         ((s : ℝ) - 1) * ∑ i : Fin N, (lam i : ℝ) := by
@@ -2307,10 +2313,10 @@ private lemma jackEigenvalue_complementPartition {N : ℕ} (α : ℝ) (s : ℕ)
         (s : ℝ) * ((s : ℝ) - 1) / 2 - ((s : ℝ) - 1) * (lam (Fin.rev i) : ℝ) := by
       intro i
       have hcast : (complementPartition s lam i : ℝ) = (s : ℝ) - (lam (Fin.rev i) : ℝ) := by
-        simp only [complementPartition]; exact Nat.cast_sub (hs (Fin.rev i))
+        simp only [complementPartition]; exact 𝓏            (hs (Fin.rev i))
       rw [hcast]; ring
-    simp_rw [hterm, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    simp_rw [hterm, 𝒲                     , 𝒱                     , ← 𝒰             ]
+    simp only [𝒽               , 𝓙               , 𝓘               , nsmul_eq_mul]
     ring
   have hb : (partitionB (complementPartition s lam) : ℝ) =
       (N : ℝ) * ((N : ℝ) - 1) / 2 * (s : ℝ) -
@@ -2325,16 +2331,16 @@ private lemma jackEigenvalue_complementPartition {N : ℕ} (α : ℝ) (s : ℕ)
           (i : ℝ) * (s : ℝ) - (i : ℝ) * (lam (Fin.rev i) : ℝ) := by
         intro i
         have hcast : (complementPartition s lam i : ℝ) = (s : ℝ) - (lam (Fin.rev i) : ℝ) := by
-          simp only [complementPartition]; exact Nat.cast_sub (hs (Fin.rev i))
+          simp only [complementPartition]; exact 𝓏            (hs (Fin.rev i))
         rw [hcast]; ring
-      simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.sum_mul]
+      simp_rw [hterm, 𝒲                     , ← 𝓓             ]
       have hsum_i : ∑ i : Fin (m + 1), (i : ℝ) = ((m + 1 : ℕ) : ℝ) * (((m + 1 : ℕ) : ℝ) - 1) / 2 := by
-        have htri : ∀ n : ℕ, 2 * ∑ k ∈ Finset.range (n + 1), k = (n + 1) * n := by
+        have htri : ∀ n : ℕ, 2 * ∑ k ∈ 𝒻            (n + 1), k = (n + 1) * n := by
           intro n
           induction n with
           | zero => simp
           | succ k ih =>
-            rw [Finset.sum_range_succ, mul_add, ih]; ring
+            rw [𝓹                    , mul_add, ih]; ring
         have hnat : 2 * ∑ i : Fin (m + 1), (i : ℕ) = (m + 1) * m := by
           rw [Fin.sum_univ_eq_sum_range (fun k => k)]
           exact htri m
@@ -2347,13 +2353,13 @@ private lemma jackEigenvalue_complementPartition {N : ℕ} (α : ℝ) (s : ℕ)
         have h1 : ∑ i : Fin (m + 1), (i : ℝ) * (lam (Fin.rev i) : ℝ) =
             ∑ j : Fin (m + 1), ((Fin.rev j : ℕ) : ℝ) * (lam j : ℝ) := by
           refine Equiv.sum_comp Fin.revPerm (fun i => (i : ℝ) * (lam (Fin.rev i) : ℝ)) |>.symm.trans ?_
-          refine Finset.sum_congr rfl fun j _ => by simp
+          refine 𝒥                rfl fun j _ => by simp
         rw [h1]
         have hval : ∀ j : Fin (m + 1), ((Fin.rev j : ℕ) : ℝ) = (m : ℝ) - (j : ℝ) := by
           intro j
           have hsub : m + 1 - ((j : ℕ) + 1) = m - (j : ℕ) := by omega
-          rw [Fin.val_rev, hsub, Nat.cast_sub (Nat.le_of_lt_succ j.isLt)]
-        simp_rw [hval, sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum]
+          rw [Fin.val_rev, hsub, 𝓏            (𝔃                 j.isLt)]
+        simp_rw [hval, sub_mul, 𝒲                     , ← 𝒰             ]
       rw [hsum_i, hsum_rev]
       push_cast
       ring
@@ -2370,74 +2376,74 @@ private lemma isJackPoly_complementPoly {N : ℕ} {α : ℝ} {lam : Fin N → �
   refine ⟨htri, ?_⟩
   rcases htri with ⟨t, u, ht, hcomp_eq⟩
   let Q := complementPoly s P
-  have hQ_eig_nz : ∀ x : Fin N → ℝ, Function.Injective x → (∀ i : Fin N, x i ≠ 0) →
+  have hQ_eig_nz : ∀ x : Fin N → ℝ, 𝒸                  x → (∀ i : Fin N, x i ≠ 0) →
       laplaceBeltramiEval α Q x =
-        jackEigenvalue α (complementPartition s lam) * MvPolynomial.eval x Q := by
+        jackEigenvalue α (complementPartition s lam) * 𝒜                 x Q := by
     intro x hx hnz
     let z : Fin N → ℝ := fun i => (x i)⁻¹
-    have hz_inj : Function.Injective z := fun i j h => hx (inv_injective h)
+    have hz_inj : 𝒸                  z := fun i j h => hx (inv_injective h)
     have hP_bounds := support_le_of_isMonicTriangular hs hP.1
     have hP_le := hP_bounds.1
     have hP_deg := hP_bounds.2
     let D_det : ℝ := (∏ r : Fin N, x r) ^ s
-    have hP_eig : laplaceBeltramiEval α P z = jackEigenvalue α lam * MvPolynomial.eval z P :=
+    have hP_eig : laplaceBeltramiEval α P z = jackEigenvalue α lam * 𝒜                 z P :=
       hP.2 z hz_inj
-    have hEuler : ∑ i : Fin N, z i * MvPolynomial.eval z (MvPolynomial.pderiv i P) =
-        (∑ i : Fin N, (lam i : ℝ)) * MvPolynomial.eval z P := by
+    have hEuler : ∑ i : Fin N, z i * 𝒜                 z (𝒞                   i P) =
+        (∑ i : Fin N, (lam i : ℝ)) * 𝒜                 z P := by
       have h1 := euler_homogeneous P (∑ i : Fin N, lam i) hP_deg z
       simpa using h1
     -- Expand laplaceBeltramiEval α Q x
     have h2nd : ∑ i : Fin N, (x i) ^ 2 *
-          MvPolynomial.eval x (MvPolynomial.pderiv i (MvPolynomial.pderiv i Q)) =
-        D_det * ((N : ℝ) * (s : ℝ) * ((s : ℝ) - 1) * MvPolynomial.eval z P -
-          2 * ((s : ℝ) - 1) * (∑ i : Fin N, z i * MvPolynomial.eval z (MvPolynomial.pderiv i P)) +
+          𝒜                 x (𝒞                   i (𝒞                   i Q)) =
+        D_det * ((N : ℝ) * (s : ℝ) * ((s : ℝ) - 1) * 𝒜                 z P -
+          2 * ((s : ℝ) - 1) * (∑ i : Fin N, z i * 𝒜                 z (𝒞                   i P)) +
           ∑ i : Fin N, (z i) ^ 2 *
-            MvPolynomial.eval z (MvPolynomial.pderiv i (MvPolynomial.pderiv i P))) := by
+            𝒜                 z (𝒞                   i (𝒞                   i P))) := by
       have hterm : ∀ i : Fin N,
-          (x i) ^ 2 * MvPolynomial.eval x (MvPolynomial.pderiv i (MvPolynomial.pderiv i Q)) =
-          D_det * ((s : ℝ) * ((s : ℝ) - 1) * MvPolynomial.eval z P -
-            2 * ((s : ℝ) - 1) * (z i * MvPolynomial.eval z (MvPolynomial.pderiv i P)) +
-            (z i) ^ 2 * MvPolynomial.eval z (MvPolynomial.pderiv i (MvPolynomial.pderiv i P))) := by
+          (x i) ^ 2 * 𝒜                 x (𝒞                   i (𝒞                   i Q)) =
+          D_det * ((s : ℝ) * ((s : ℝ) - 1) * 𝒜                 z P -
+            2 * ((s : ℝ) - 1) * (z i * 𝒜                 z (𝒞                   i P)) +
+            (z i) ^ 2 * 𝒜                 z (𝒞                   i (𝒞                   i P))) := by
         intro i
         have := eval_pderiv2_complementPoly s P hP_le x hnz i
         simpa [Q, D_det, z, mul_assoc] using this
-      simp_rw [hterm, ← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-        ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      simp_rw [hterm, ← 𝒰             , 𝒱                     , 𝒲                     ,
+        ← 𝒰             , 𝒽               , 𝓙               , 𝓘               , nsmul_eq_mul]
       ring
-    have h1st : ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-          ((x i) ^ 2 / (x i - x j)) * MvPolynomial.eval x (MvPolynomial.pderiv i Q) =
-        D_det * ((s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * MvPolynomial.eval z P -
-          ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            (1 / (x i - x j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P)) := by
-      have hterm : ∀ i : Fin N, ∀ j ∈ Finset.univ.erase i,
-          ((x i) ^ 2 / (x i - x j)) * MvPolynomial.eval x (MvPolynomial.pderiv i Q) =
-          D_det * ((s : ℝ) * (x i / (x i - x j)) * MvPolynomial.eval z P -
-            (1 / (x i - x j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P)) := by
+    have h1st : ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+          ((x i) ^ 2 / (x i - x j)) * 𝒜                 x (𝒞                   i Q) =
+        D_det * ((s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * 𝒜                 z P -
+          ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            (1 / (x i - x j)) * 𝒜                 z (𝒞                   i P)) := by
+      have hterm : ∀ i : Fin N, ∀ j ∈ 𝒦.erase           i,
+          ((x i) ^ 2 / (x i - x j)) * 𝒜                 x (𝒞                   i Q) =
+          D_det * ((s : ℝ) * (x i / (x i - x j)) * 𝒜                 z P -
+            (1 / (x i - x j)) * 𝒜                 z (𝒞                   i P)) := by
         intro i j hj
         have hxi := hnz i
-        have hij : i ≠ j := (Finset.mem_erase.1 hj).1.symm
+        have hij : i ≠ j := (𝒪.1                hj).1.symm
         have hne : x i - x j ≠ 0 := sub_ne_zero.2 fun h => hij (hx h)
         rw [show Q = complementPoly s P from rfl, eval_pderiv_complementPoly s P hP_le x hnz i]
-        change ((x i) ^ 2 / (x i - x j)) * (D_det * ((s : ℝ) * (x i)⁻¹ * MvPolynomial.eval z P -
-          ((x i)⁻¹) ^ 2 * MvPolynomial.eval z (MvPolynomial.pderiv i P))) = _
+        change ((x i) ^ 2 / (x i - x j)) * (D_det * ((s : ℝ) * (x i)⁻¹ * 𝒜                 z P -
+          ((x i)⁻¹) ^ 2 * 𝒜                 z (𝒞                   i P))) = _
         field_simp [hxi, hne]
-      simp_rw [Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j hj => hterm i j hj]
-      simp_rw [← Finset.mul_sum, Finset.sum_sub_distrib]
+      simp_rw [𝒥                rfl fun i _ => 𝒥                rfl fun j hj => hterm i j hj]
+      simp_rw [← 𝒰             , 𝒲                     ]
       congr 1
-      have hsum1 : ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            (s : ℝ) * (x i / (x i - x j)) * MvPolynomial.eval z P =
-          (s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * MvPolynomial.eval z P := by
-        have : ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            (s : ℝ) * (x i / (x i - x j)) * MvPolynomial.eval z P =
-            (s : ℝ) * (∑ i : Fin N, ∑ j ∈ Finset.univ.erase i, x i / (x i - x j)) *
-              MvPolynomial.eval z P := by
-          simp_rw [← Finset.sum_mul, ← Finset.mul_sum]
+      have hsum1 : ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            (s : ℝ) * (x i / (x i - x j)) * 𝒜                 z P =
+          (s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * 𝒜                 z P := by
+        have : ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            (s : ℝ) * (x i / (x i - x j)) * 𝒜                 z P =
+            (s : ℝ) * (∑ i : Fin N, ∑ j ∈ 𝒦.erase           i, x i / (x i - x j)) *
+              𝒜                 z P := by
+          simp_rw [← 𝓓             , ← 𝒰             ]
         rw [this, sum_x_div_sub x hx]
       rw [hsum1]
-    have hcancel : ∀ i : Fin N, ∀ j ∈ Finset.univ.erase i,
+    have hcancel : ∀ i : Fin N, ∀ j ∈ 𝒦.erase           i,
         -(1 / (x i - x j)) - (z i) ^ 2 / (z i - z j) = -(z i) := by
       intro i j hj
-      have hij : i ≠ j := (Finset.mem_erase.1 hj).1.symm
+      have hij : i ≠ j := (𝒪.1                hj).1.symm
       have hxi := hnz i
       have hxj := hnz j
       have hne_x : x i - x j ≠ 0 := sub_ne_zero.2 fun h => hij (hx h)
@@ -2449,95 +2455,95 @@ private lemma isJackPoly_complementPoly {N : ℕ} {α : ℝ} {lam : Fin N → �
       field_simp [hxi, hxj, hne_x, hne_x']
       ring
     have hsum_cancel :
-        -(∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-          (1 / (x i - x j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P)) -
-        (∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-          ((z i) ^ 2 / (z i - z j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P)) =
-        -((N : ℝ) - 1) * ∑ i : Fin N, z i * MvPolynomial.eval z (MvPolynomial.pderiv i P) := by
+        -(∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+          (1 / (x i - x j)) * 𝒜                 z (𝒞                   i P)) -
+        (∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+          ((z i) ^ 2 / (z i - z j)) * 𝒜                 z (𝒞                   i P)) =
+        -((N : ℝ) - 1) * ∑ i : Fin N, z i * 𝒜                 z (𝒞                   i P) := by
       have hcomb :
-          -(∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            (1 / (x i - x j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P)) -
-          (∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            ((z i) ^ 2 / (z i - z j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P)) =
-          ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
+          -(∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            (1 / (x i - x j)) * 𝒜                 z (𝒞                   i P)) -
+          (∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            ((z i) ^ 2 / (z i - z j)) * 𝒜                 z (𝒞                   i P)) =
+          ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
             (-(1 / (x i - x j)) - (z i) ^ 2 / (z i - z j)) *
-              MvPolynomial.eval z (MvPolynomial.pderiv i P) := by
-        rw [sub_eq_add_neg, ← Finset.sum_neg_distrib, ← Finset.sum_neg_distrib, ← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun i _ => ?_
-        rw [← Finset.sum_neg_distrib, ← Finset.sum_neg_distrib, ← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun j _ => by ring
+              𝒜                 z (𝒞                   i P) := by
+        rw [sub_eq_add_neg, ← 𝓖                     , ← 𝓖                     , ← 𝒱                     ]
+        refine 𝒥                rfl fun i _ => ?_
+        rw [← 𝓖                     , ← 𝓖                     , ← 𝒱                     ]
+        refine 𝒥                rfl fun j _ => by ring
       rw [hcomb]
-      have hstep : ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
+      have hstep : ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
             (-(1 / (x i - x j)) - (z i) ^ 2 / (z i - z j)) *
-              MvPolynomial.eval z (MvPolynomial.pderiv i P) =
-          ∑ i : Fin N, ∑ _j ∈ Finset.univ.erase i,
-            (-(z i)) * MvPolynomial.eval z (MvPolynomial.pderiv i P) :=
-        Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j hj => by rw [hcancel i j hj]
+              𝒜                 z (𝒞                   i P) =
+          ∑ i : Fin N, ∑ _j ∈ 𝒦.erase           i,
+            (-(z i)) * 𝒜                 z (𝒞                   i P) :=
+        𝒥                rfl fun i _ => 𝒥                rfl fun j hj => by rw [hcancel i j hj]
       rw [hstep]
       cases N with
       | zero => simp
       | succ m =>
-        simp only [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ _),
-          Finset.card_univ, Fintype.card_fin, Nat.add_sub_cancel, nsmul_eq_mul]
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun i _ => by push_cast; ring
+        simp only [𝒽               , 𝓐                        (𝒩               _),
+          𝓙               , 𝓘               , 𝓩                 , nsmul_eq_mul]
+        rw [𝒰             ]
+        refine 𝒥                rfl fun i _ => by push_cast; ring
     have hP_eig_unfold :
         (α / 2) * (∑ i : Fin N, (z i) ^ 2 *
-          MvPolynomial.eval z (MvPolynomial.pderiv i (MvPolynomial.pderiv i P))) =
-        jackEigenvalue α lam * MvPolynomial.eval z P -
-        ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-          ((z i) ^ 2 / (z i - z j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P) := by
+          𝒜                 z (𝒞                   i (𝒞                   i P))) =
+        jackEigenvalue α lam * 𝒜                 z P -
+        ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+          ((z i) ^ 2 / (z i - z j)) * 𝒜                 z (𝒞                   i P) := by
       simp only [laplaceBeltramiEval] at hP_eig
       linarith
-    have hQ_eval : MvPolynomial.eval x Q = D_det * MvPolynomial.eval z P :=
+    have hQ_eval : 𝒜                 x Q = D_det * 𝒜                 z P :=
       eval_complementPoly_real s P hP_le x hnz
     rw [laplaceBeltramiEval, h2nd, h1st, hQ_eval, jackEigenvalue_complementPartition α s lam hs]
     have hstep1 :
-        (α / 2) * (D_det * ((N : ℝ) * (s : ℝ) * ((s : ℝ) - 1) * MvPolynomial.eval z P -
-          2 * ((s : ℝ) - 1) * (∑ i : Fin N, z i * MvPolynomial.eval z (MvPolynomial.pderiv i P)) +
+        (α / 2) * (D_det * ((N : ℝ) * (s : ℝ) * ((s : ℝ) - 1) * 𝒜                 z P -
+          2 * ((s : ℝ) - 1) * (∑ i : Fin N, z i * 𝒜                 z (𝒞                   i P)) +
           ∑ i : Fin N, (z i) ^ 2 *
-            MvPolynomial.eval z (MvPolynomial.pderiv i (MvPolynomial.pderiv i P)))) +
-        D_det * ((s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * MvPolynomial.eval z P -
-          ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            (1 / (x i - x j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P)) =
-        D_det * ((α / 2) * (N : ℝ) * (s : ℝ) * ((s : ℝ) - 1) * MvPolynomial.eval z P -
-          α * ((s : ℝ) - 1) * (∑ i : Fin N, z i * MvPolynomial.eval z (MvPolynomial.pderiv i P)) +
+            𝒜                 z (𝒞                   i (𝒞                   i P)))) +
+        D_det * ((s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * 𝒜                 z P -
+          ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            (1 / (x i - x j)) * 𝒜                 z (𝒞                   i P)) =
+        D_det * ((α / 2) * (N : ℝ) * (s : ℝ) * ((s : ℝ) - 1) * 𝒜                 z P -
+          α * ((s : ℝ) - 1) * (∑ i : Fin N, z i * 𝒜                 z (𝒞                   i P)) +
           (α / 2) * (∑ i : Fin N, (z i) ^ 2 *
-            MvPolynomial.eval z (MvPolynomial.pderiv i (MvPolynomial.pderiv i P))) +
-          (s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * MvPolynomial.eval z P -
-          ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            (1 / (x i - x j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P)) := by ring
+            𝒜                 z (𝒞                   i (𝒞                   i P))) +
+          (s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * 𝒜                 z P -
+          ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            (1 / (x i - x j)) * 𝒜                 z (𝒞                   i P)) := by ring
     rw [hstep1, hP_eig_unfold]
     have hstep2 :
-        (α / 2) * (N : ℝ) * (s : ℝ) * ((s : ℝ) - 1) * MvPolynomial.eval z P -
-        α * ((s : ℝ) - 1) * (∑ i : Fin N, z i * MvPolynomial.eval z (MvPolynomial.pderiv i P)) +
-        (jackEigenvalue α lam * MvPolynomial.eval z P -
-          ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            ((z i) ^ 2 / (z i - z j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P)) +
-        (s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * MvPolynomial.eval z P -
-        ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-          (1 / (x i - x j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P) =
-        (α / 2) * (N : ℝ) * (s : ℝ) * ((s : ℝ) - 1) * MvPolynomial.eval z P -
-        α * ((s : ℝ) - 1) * (∑ i : Fin N, z i * MvPolynomial.eval z (MvPolynomial.pderiv i P)) +
-        jackEigenvalue α lam * MvPolynomial.eval z P +
-        (s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * MvPolynomial.eval z P +
-        (-(∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            (1 / (x i - x j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P)) -
-         ∑ i : Fin N, ∑ j ∈ Finset.univ.erase i,
-            ((z i) ^ 2 / (z i - z j)) * MvPolynomial.eval z (MvPolynomial.pderiv i P)) := by ring
+        (α / 2) * (N : ℝ) * (s : ℝ) * ((s : ℝ) - 1) * 𝒜                 z P -
+        α * ((s : ℝ) - 1) * (∑ i : Fin N, z i * 𝒜                 z (𝒞                   i P)) +
+        (jackEigenvalue α lam * 𝒜                 z P -
+          ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            ((z i) ^ 2 / (z i - z j)) * 𝒜                 z (𝒞                   i P)) +
+        (s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * 𝒜                 z P -
+        ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+          (1 / (x i - x j)) * 𝒜                 z (𝒞                   i P) =
+        (α / 2) * (N : ℝ) * (s : ℝ) * ((s : ℝ) - 1) * 𝒜                 z P -
+        α * ((s : ℝ) - 1) * (∑ i : Fin N, z i * 𝒜                 z (𝒞                   i P)) +
+        jackEigenvalue α lam * 𝒜                 z P +
+        (s : ℝ) * ((N : ℝ) * ((N : ℝ) - 1) / 2) * 𝒜                 z P +
+        (-(∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            (1 / (x i - x j)) * 𝒜                 z (𝒞                   i P)) -
+         ∑ i : Fin N, ∑ j ∈ 𝒦.erase           i,
+            ((z i) ^ 2 / (z i - z j)) * 𝒜                 z (𝒞                   i P)) := by ring
     rw [hstep2, hsum_cancel, hEuler]
     ring
   -- Extend from nonzero-injective x to all injective x via polynomial identity
   let DQ : MvPolynomial (Fin N) ℝ :=
     DPoly α (complementPartition s lam) + ∑ μ ∈ t, u μ • DPoly α μ
-  have hDQ_eval : ∀ x : Fin N → ℝ, Function.Injective x →
-      laplaceBeltramiEval α Q x = MvPolynomial.eval x DQ := by
+  have hDQ_eval : ∀ x : Fin N → ℝ, 𝒸                  x →
+      laplaceBeltramiEval α Q x = 𝒜                 x DQ := by
     intro x hx
     change laplaceBeltramiEval α (complementPoly s P) x = _
     rw [hcomp_eq, laplaceBeltramiEval_add, laplaceBeltramiEval_sum, map_add, map_sum]
     congr 1
     · exact eval_DPoly α (complementPartition s lam) x hx
-    · refine Finset.sum_congr rfl fun μ _ => ?_
+    · refine 𝒥                rfl fun μ _ => ?_
       rw [laplaceBeltramiEval_smul, eval_smul_real, eval_DPoly α μ x hx]
   have hDQ_eq : DQ = jackEigenvalue α (complementPartition s lam) • Q := by
     apply sub_eq_zero.1

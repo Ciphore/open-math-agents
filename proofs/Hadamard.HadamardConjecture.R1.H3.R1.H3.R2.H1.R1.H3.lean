@@ -4,6 +4,15 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Data.Rat.Floor
 import Mathlib.Data.ZMod.Basic
+open Finset renaming sum_congr → 𝒜,mem_univ → 𝒥,sum_sub_distrib → 𝒦,mul_sum → 𝒪,mem_filter → 𝒯,sum_ite_eq' → 𝒰,univ → 𝒲,sum_comm → 𝒴,sum_mul → 𝒵,sum_add_distrib → 𝒶,sum_eq_zero → 𝒷,sum_boole → 𝓁,sum_const → 𝓂,dvd_sum → 𝓃,sum_insert → 𝓊,sum_add_sum_compl → 𝓋,smul_sum → 𝓌,card_fin → 𝓍,add_sum_erase → 𝓐,mem_of_mem_erase → 𝓑,dvd_prod_of_mem → 𝓓,filter_mem_eq_inter → 𝓔,induction_on → 𝓘,ne_of_mem_erase → 𝓚,sum_apply → 𝓜,prod_pos → 𝓦,univ_inter → 𝓧,card_erase_of_mem → 𝓫,card_pos → 𝓬,sum_le_sum → 𝓲,prod_eq_one → 𝓹,prod_pow → 𝔀,card_filter_add_card_filter_not → 𝔃,prod_ite_eq' → 𝔄,card_le_univ → 𝔅,prod_insert → 𝔈,mem_erase → 𝔏,mem_compl → 𝔐,ssubset_iff_subset_ne → 𝔔,sum_div → 𝔗,sum_neg_distrib → 𝔛,gcd_eq_zero_iff → 𝔜,single_le_sum → 𝔤,prod_eq_zero → 𝔪,card_lt_card → 𝔫,card_eq_one → 𝔬,sum_nonneg → 𝔯,gcd_dvd → 𝔴,dvd_gcd → 𝔵,sum_singleton → 𝕞,sum_lt_sum → 𝕟,sum_eq_zero_iff_of_nonneg → 𝕠,sum_eq_single → 𝕡,sum_bij → 𝕢,subset_univ → 𝕣,prod_singleton → 𝕤,prod_mul_distrib → 𝕥,prod_ite → 𝕦,prod_const_one → 𝕧,prod_const → 𝕨,prod_congr → 𝕩,one_lt_card → 𝕪,not_nonempty_iff_eq_empty → 𝕫,mem_singleton_self → 𝕬,mem_singleton → 𝕭,insert_erase → 𝕮,eq_univ_of_card → 𝕯,eq_univ_iff_forall → 𝕰,card_eq_three → 𝕱,card_compl → 𝕲
+open Fintype renaming card → 𝓖,equivFinOfCardEq → 𝓽,card_fin → 𝔍,card_sum → 𝔮,sum_sum_type → 𝕆,sum_prod_type → 𝕊,exists_ne_map_eq_of_card_lt → 𝕌,card_pos_iff → 𝕍
+open Function renaming update_of_ne → 𝓾,update_self → 𝔁,update → 𝕄
+open Int renaming cast → 𝒸,not_odd_iff_even → 𝓀,cast_mul → 𝓅,not_even_iff_odd → 𝓈,eq_one_or_neg_one_of_mul_eq_one → 𝓎,cast_sum → 𝓠,cast_natCast → 𝓣,even_or_odd → 𝓭,castRingHom → 𝓮,ofNat_dvd_left → 𝓼,cast_sub → 𝔂,emod_eq_emod_iff_emod_sub_eq_zero → 𝔉,cast_one → 𝔑,cast_add → 𝔒,cast_zero → 𝔞,emod_eq_zero_of_dvd → 𝔢,dvd_of_emod_eq_zero → 𝔣,cast_neg → 𝔦,cast_ite → 𝔧,natAbs_eq_zero → 𝔳,natCast_pow → 𝔷,cast_ofNat → 𝔸,natAbs_sq → 𝕁
+open Matrix renaming mul_apply → 𝒞,transpose_apply → 𝒢,vecMul → 𝒩,one_apply → 𝒬,of → 𝒱,of_apply → 𝒳,mul_assoc → 𝒹,det_mul → 𝒻,transpose_mul → 𝒽,det_transpose → 𝒾,smul_apply → 𝒿,mulVec → 𝓆,vecMul_vecMul → 𝓇,nonsing_inv_mul → 𝓉,map_apply → 𝓏,submatrix_apply → 𝓒,one_mulVec → 𝓗,mul_nonsing_inv → 𝓙,det_succ_column_zero → 𝓛,sub_apply → 𝓢,smul_mul → 𝓥,mulVec_mulVec → 𝓩,one_mul → 𝓯,det_one → 𝓰,vecMul_one → 𝓱,transpose_one → 𝓴,adjugate_mul → 𝓶,mul_one → 𝓷,zero_vecMul → 𝓸,transpose_transpose → 𝓺,mul_smul → 𝓿,add_apply → 𝔎,det_of_upperTriangular → 𝔓,det → 𝔖,transpose_submatrix → 𝔘,submatrix_mul_equiv → 𝔙,transpose_smul → 𝔟,diagonal_mul → 𝔨,det_diagonal → 𝔩,zero_apply → 𝔭,diagonal → 𝔱,det_smul → 𝔲,zero_mulVec → 𝕎,zero_mul → 𝕏,smul_mulVec → 𝕐,natCast_apply → 𝕒,mul_adjugate → 𝕓,mulVec_zero → 𝕔,map → 𝕕,invertibleOfIsUnitDet → 𝕖,det_succ_row_zero → 𝕗,det_permute → 𝕘,det_of_isLowerTriangular → 𝕙,det_nonsing_inv → 𝕚,det_fin_zero → 𝕛,det_fin_one → 𝕜,det_apply' → 𝕝
+open Nat renaming le_of_succ_le → 𝓨,cast_mul → 𝓪,not_even_iff_odd → 𝓵,cast_ofNat → 𝓻,not_odd_iff_even → 𝔇,add_sub_cancel → 𝔊,strong_induction_on → 𝔡,succ_pos → 𝔥,succ_ne_zero → 𝔶,prime_two → 𝔹,le_of_dvd → 𝔾,find_spec → 𝕀,cast_pow → 𝕂,find → 𝕃
+open Rat renaming num_div_den → 𝔚,den_mul_eq_num → 𝔰
+open ZMod renaming intCast_zmod_eq_zero_iff_dvd → 𝓳,natCast_zmod_val → 𝕳
+
 
 /-!
 # Verheiden (1978) 8- and 9-Row Balanced-Block Completion Theorems (`H3`)
@@ -28,40 +37,40 @@ open scoped BigOperators Matrix
 /- ## Section 1: Basic matrix and dot-product utilities -/
 
 private lemma isHadamard'_of_int_gram {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ℕ}
-    (hcard : Fintype.card ι = n) (H : Matrix ι ι ℤ)
+    (hcard : 𝓖            ι = n) (H : Matrix ι ι ℤ)
     (hpm : ∀ i j : ι, H i j = 1 ∨ H i j = -1)
     (hgram : H * Hᵀ = (n : ℤ) • (1 : Matrix ι ι ℤ)) :
     ∃ M : Matrix (Fin n) (Fin n) ℝ, Hadamard.IsHadamard' M := by
-  let e : Fin n ≃ ι := (Fintype.equivFinOfCardEq hcard).symm
-  let HR : Matrix ι ι ℝ := H.map (Int.cast : ℤ → ℝ)
+  let e : Fin n ≃ ι := (𝓽                        hcard).symm
+  let HR : Matrix ι ι ℝ := H.map (𝒸        : ℤ → ℝ)
   let M : Matrix (Fin n) (Fin n) ℝ := (HR.submatrix e e)ᵀ
   refine ⟨M, ?_, ?_⟩
   · intro i j
     rcases hpm (e j) (e i) with h | h <;> simp [M, HR, h]
   · change (HR.submatrix e e) * (HR.submatrix e e)ᵀ = (n : Matrix (Fin n) (Fin n) ℝ)
-    rw [Matrix.transpose_submatrix, Matrix.submatrix_mul_equiv]
+    rw [𝔘                         , 𝔙                         ]
     have hgramR : HR * HRᵀ = (n : ℝ) • (1 : Matrix ι ι ℝ) := by
       ext i j
       have hij := congrArg (fun X : Matrix ι ι ℤ => (X i j : ℝ)) hgram
-      simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.smul_apply, Matrix.one_apply,
-        smul_eq_mul, Int.cast_sum, Int.cast_mul, Int.cast_natCast, Int.cast_ite, Int.cast_one,
-        Int.cast_zero] at hij ⊢
+      simp only [𝒞               , 𝒢                     , 𝒿                , 𝒬               ,
+        smul_eq_mul, 𝓠           , 𝓅           , 𝓣               , 𝔧           , 𝔑           ,
+        𝔞            ] at hij ⊢
       simpa [HR] using hij
     rw [hgramR]
     ext i j
-    simp [Matrix.one_apply, e.injective.eq_iff, Matrix.natCast_apply]
+    simp [𝒬               , e.injective.eq_iff, 𝕒                   ]
 
 private lemma dot_self_nonneg {N : ℕ} (v : Fin N → ℚ) : 0 ≤ v ⬝ᵥ v := by
   unfold dotProduct
-  exact Finset.sum_nonneg fun i _ => mul_self_nonneg (v i)
+  exact 𝔯                 fun i _ => mul_self_nonneg (v i)
 
 private lemma dot_self_eq_zero {N : ℕ} {v : Fin N → ℚ} : v ⬝ᵥ v = 0 ↔ v = 0 := by
   constructor
   · intro h
     unfold dotProduct at h
-    have h0 := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => mul_self_nonneg (v i))).mp h
+    have h0 := (𝕠                                (fun i _ => mul_self_nonneg (v i))).mp h
     funext i
-    exact mul_self_eq_zero.mp (h0 i (Finset.mem_univ i))
+    exact mul_self_eq_zero.mp (h0 i (𝒥               i))
   · rintro rfl; simp
 
 private lemma dot_self_pos {N : ℕ} {v : Fin N → ℚ} (hv : v ≠ 0) : 0 < v ⬝ᵥ v :=
@@ -69,60 +78,60 @@ private lemma dot_self_pos {N : ℕ} {v : Fin N → ℚ} (hv : v ≠ 0) : 0 < v 
 
 private lemma mul_transpose_apply {m N : ℕ} (A B : Matrix (Fin m) (Fin N) ℚ) (i j : Fin m) :
     (A * Bᵀ) i j = A i ⬝ᵥ B j := by
-  simp [Matrix.mul_apply, dotProduct]
+  simp [𝒞               , dotProduct]
 
-private lemma mat_of_row {ι κ α : Type*} (f : ι → κ → α) (i : ι) : Matrix.of f i = f i := rfl
+private lemma mat_of_row {ι κ α : Type*} (f : ι → κ → α) (i : ι) : 𝒱         f i = f i := rfl
 
 private lemma zero_fun_vecMul {m N : ℕ} (B : Matrix (Fin m) (Fin N) ℚ) :
     (fun _ : Fin m => (0 : ℚ)) ᵥ* B = 0 := by
-  ext j; simp [Matrix.vecMul, dotProduct]
+  ext j; simp [𝒩            , dotProduct]
 
 private lemma mat_map_intCast_mul {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℤ) :
-    (A * B).map (Int.cast : ℤ → ℚ) = A.map (Int.cast : ℤ → ℚ) * B.map (Int.cast : ℤ → ℚ) := by
-  ext i j; rw [Matrix.map_apply, Matrix.mul_apply, Matrix.mul_apply]; simp [Matrix.map_apply]
+    (A * B).map (𝒸        : ℤ → ℚ) = A.map (𝒸        : ℤ → ℚ) * B.map (𝒸        : ℤ → ℚ) := by
+  ext i j; rw [𝓏               , 𝒞               , 𝒞               ]; simp [𝓏               ]
 
 private lemma mulVec_dot_mulVec {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) (u v : Fin n → ℚ) :
     (A *ᵥ u) ⬝ᵥ (A *ᵥ v) = u ⬝ᵥ ((Aᵀ * A) *ᵥ v) := by
   have hL : (A *ᵥ u) ⬝ᵥ (A *ᵥ v) = ∑ j : Fin n, ∑ k : Fin n, ∑ i : Fin m, A i j * u j * (A i k * v k) := by
     calc (A *ᵥ u) ⬝ᵥ (A *ᵥ v)
         = ∑ i : Fin m, ∑ j : Fin n, ∑ k : Fin n, A i j * u j * (A i k * v k) := by
-            simp only [dotProduct, Matrix.mulVec]
-            refine Finset.sum_congr rfl fun i _ => ?_
-            rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun j _ => by rw [Finset.mul_sum]
-      _ = ∑ j : Fin n, ∑ i : Fin m, ∑ k : Fin n, A i j * u j * (A i k * v k) := Finset.sum_comm
+            simp only [dotProduct, 𝓆            ]
+            refine 𝒜                rfl fun i _ => ?_
+            rw [𝒵             ]; refine 𝒜                rfl fun j _ => by rw [𝒪             ]
+      _ = ∑ j : Fin n, ∑ i : Fin m, ∑ k : Fin n, A i j * u j * (A i k * v k) := 𝒴              
       _ = ∑ j : Fin n, ∑ k : Fin n, ∑ i : Fin m, A i j * u j * (A i k * v k) :=
-            Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+            𝒜                rfl fun _ _ => 𝒴              
   have hR : u ⬝ᵥ ((Aᵀ * A) *ᵥ v) = ∑ j : Fin n, ∑ k : Fin n, ∑ i : Fin m, u j * (A i j * A i k * v k) := by
-    simp only [dotProduct, Matrix.mulVec, Matrix.mul_apply, Matrix.transpose_apply]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => ?_
-    rw [Finset.sum_mul, Finset.mul_sum]
+    simp only [dotProduct, 𝓆            , 𝒞               , 𝒢                     ]
+    refine 𝒜                rfl fun j _ => ?_
+    rw [𝒪             ]; refine 𝒜                rfl fun k _ => ?_
+    rw [𝒵             , 𝒪             ]
   rw [hL, hR]
-  refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => by ring
+  refine 𝒜                rfl fun j _ => 𝒜                rfl fun k _ => 𝒜                rfl fun i _ => by ring
 
 private lemma mat_map_intCast_one {n : ℕ} :
-    (1 : Matrix (Fin n) (Fin n) ℤ).map (Int.cast : ℤ → ℚ) = 1 := by
-  ext i j; simp [Matrix.one_apply]
+    (1 : Matrix (Fin n) (Fin n) ℤ).map (𝒸        : ℤ → ℚ) = 1 := by
+  ext i j; simp [𝒬               ]
 
 private lemma mat_map_intCast_det {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) :
-    (A.map (Int.cast : ℤ → ℚ)).det = (A.det : ℚ) :=
-  (RingHom.map_det (Int.castRingHom ℚ) A).symm
+    (A.map (𝒸        : ℤ → ℚ)).det = (A.det : ℚ) :=
+  (RingHom.map_det (𝓮               ℚ) A).symm
 
 
 private lemma vecMul_dot_self_eq {m N : ℕ} (B : Matrix (Fin m) (Fin N) ℚ) (c : Fin m → ℚ) :
     (c ᵥ* B) ⬝ᵥ (c ᵥ* B) = c ⬝ᵥ ((B * Bᵀ) *ᵥ c) := by
-  simp only [dotProduct, Matrix.vecMul, Matrix.mulVec, Matrix.mul_apply, Matrix.transpose_apply]
+  simp only [dotProduct, 𝒩            , 𝓆            , 𝒞               , 𝒢                     ]
   calc ∑ k : Fin N, (∑ i : Fin m, c i * B i k) * (∑ j : Fin m, c j * B j k)
       = ∑ k : Fin N, ∑ i : Fin m, ∑ j : Fin m, c i * B i k * (c j * B j k) := by
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun i _ => Finset.mul_sum ..
+          refine 𝒜                rfl fun k _ => ?_
+          rw [𝒵             ]; refine 𝒜                rfl fun i _ => 𝒪              ..
     _ = ∑ i : Fin m, ∑ j : Fin m, ∑ k : Fin N, c i * B i k * (c j * B j k) := by
-          rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ => Finset.sum_comm
+          rw [𝒴              ]; refine 𝒜                rfl fun i _ => 𝒴              
     _ = ∑ i : Fin m, c i * ∑ j : Fin m, (∑ k : Fin N, B i k * B j k) * c j := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => ?_
-          rw [Finset.sum_mul, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun k _ => by ring
+          refine 𝒜                rfl fun i _ => ?_
+          rw [𝒪             ]; refine 𝒜                rfl fun j _ => ?_
+          rw [𝒵             , 𝒪             ]
+          refine 𝒜                rfl fun k _ => by ring
 
 /- ## Section 2: Rational Witt extension via four squares and Householder reflections -/
 
@@ -136,7 +145,7 @@ private lemma exists_rat_orth_matrix_4k (k : ℕ) (hk : 1 ≤ k) :
   let dQ : ℚ := 2 * (d : ℚ)
   have hsum4 : aQ ^ 2 + bQ ^ 2 + cQ ^ 2 + dQ ^ 2 = ((4 * k : ℕ) : ℚ) := by
     have hq : ((a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 : ℕ) : ℚ) = (k : ℚ) := by exact_mod_cast habcd
-    simp only [aQ, bQ, cQ, dQ, Nat.cast_add, Nat.cast_pow, Nat.cast_mul, Nat.cast_ofNat] at hq ⊢
+    simp only [aQ, bQ, cQ, dQ, Nat.cast_add, 𝕂           , 𝓪           , 𝓻             ] at hq ⊢
     linarith
   let W4 : Matrix (Fin 4) (Fin 4) ℚ :=
     !![aQ, bQ, cQ, dQ;
@@ -146,13 +155,13 @@ private lemma exists_rat_orth_matrix_4k (k : ℕ) (hk : 1 ≤ k) :
   have hW4 : W4 * W4ᵀ = ((4 * k : ℕ) : ℚ) • (1 : Matrix (Fin 4) (Fin 4) ℚ) := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [W4, Matrix.mul_apply, Fin.sum_univ_four, ← hsum4] <;> ring
+      simp [W4, 𝒞               , Fin.sum_univ_four, ← hsum4] <;> ring
   let D : Matrix (Fin k × Fin 4) (Fin k × Fin 4) ℚ :=
-    Matrix.of fun p q => if p.1 = q.1 then W4 p.2 q.2 else 0
+    𝒱         fun p q => if p.1 = q.1 then W4 p.2 q.2 else 0
   have hD : D * Dᵀ = ((4 * k : ℕ) : ℚ) • (1 : Matrix (Fin k × Fin 4) (Fin k × Fin 4) ℚ) := by
     ext ⟨i₁, j₁⟩ ⟨i₂, j₂⟩
-    simp only [Matrix.mul_apply, Matrix.transpose_apply, Fintype.sum_prod_type, D, Matrix.of_apply,
-      Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, Prod.mk.injEq]
+    simp only [𝒞               , 𝒢                     , 𝕊                    , D, 𝒳              ,
+      𝒿                , 𝒬               , smul_eq_mul, Prod.mk.injEq]
     by_cases hi : i₁ = i₂
     · subst hi
       have h1 : ∀ r : Fin k,
@@ -160,21 +169,21 @@ private lemma exists_rat_orth_matrix_4k (k : ℕ) (hk : 1 ≤ k) :
           if r = i₁ then (W4 * W4ᵀ) j₁ j₂ else 0 := by
         intro r
         by_cases hr : r = i₁
-        · subst hr; simp [Matrix.mul_apply]
+        · subst hr; simp [𝒞               ]
         · have hr' : i₁ ≠ r := Ne.symm hr
           simp [hr, hr']
-      simp_rw [h1]; simp [hW4, Matrix.one_apply]
+      simp_rw [h1]; simp [hW4, 𝒬               ]
     · simp only [hi, false_and, ↓reduceIte, mul_zero]
-      refine Finset.sum_eq_zero fun r _ => Finset.sum_eq_zero fun s _ => ?_
+      refine 𝒷                  fun r _ => 𝒷                  fun s _ => ?_
       by_cases h1 : i₁ = r
       · subst h1; simp [Ne.symm hi]
       · simp [h1]
-  have hcard : Fintype.card (Fin k × Fin 4) = 4 * k := by simp; ring
-  let e : Fin (4 * k) ≃ Fin k × Fin 4 := (Fintype.equivFinOfCardEq hcard).symm
+  have hcard : 𝓖            (Fin k × Fin 4) = 4 * k := by simp; ring
+  let e : Fin (4 * k) ≃ Fin k × Fin 4 := (𝓽                        hcard).symm
   refine ⟨D.submatrix e e, ?_⟩
-  rw [Matrix.transpose_submatrix, Matrix.submatrix_mul_equiv, hD]
+  rw [𝔘                         , 𝔙                         , hD]
   ext i j
-  simp [Matrix.one_apply, e.injective.eq_iff]
+  simp [𝒬               , e.injective.eq_iff]
 
 private lemma householder_step {n : ℕ} {c : ℚ} (hc : 0 < c)
     (u v : Fin n → ℚ) (hu : u ⬝ᵥ u = c) (hv : v ⬝ᵥ v = c) :
@@ -218,12 +227,12 @@ private lemma witt_extend_rows {n : ℕ} {c : ℚ} (hc : 0 < c)
     exact ⟨M0, hM0, fun i => Fin.elim0 i⟩
   | succ m ih =>
     intro hm H₁ hH₁
-    let H₁' : Matrix (Fin m) (Fin n) ℚ := Matrix.of fun i => H₁ i.castSucc
+    let H₁' : Matrix (Fin m) (Fin n) ℚ := 𝒱         fun i => H₁ i.castSucc
     have hH₁' : H₁' * H₁'ᵀ = c • (1 : Matrix (Fin m) (Fin m) ℚ) := by
       ext i j
       have hij := congrArg (fun X : Matrix _ _ ℚ => X i.castSucc j.castSucc) hH₁
-      simpa [H₁', Matrix.mul_apply, Matrix.one_apply] using hij
-    obtain ⟨M', hM', hM'_rows⟩ := ih (Nat.le_of_succ_le hm) H₁' hH₁'
+      simpa [H₁', 𝒞               , 𝒬               ] using hij
+    obtain ⟨M', hM', hM'_rows⟩ := ih (𝓨                 hm) H₁' hH₁'
     let idx : Fin n := ⟨m, hm⟩
     let u : Fin n → ℚ := M' idx
     let v : Fin n → ℚ := H₁ (Fin.last m)
@@ -234,7 +243,7 @@ private lemma witt_extend_rows {n : ℕ} {c : ℚ} (hc : 0 < c)
       have h := congrArg (fun X : Matrix _ _ ℚ => X (Fin.last m) (Fin.last m)) hH₁
       simpa [v, mul_transpose_apply] using h
     obtain ⟨R, hR_orth, hRu, hR_fix⟩ := householder_step hc u v hu hv
-    let M : Matrix (Fin n) (Fin n) ℚ := Matrix.of fun i => R (M' i)
+    let M : Matrix (Fin n) (Fin n) ℚ := 𝒱         fun i => R (M' i)
     refine ⟨M, ?_, ?_⟩
     · ext i j
       have hij := congrArg (fun X : Matrix _ _ ℚ => X i j) hM'
@@ -246,21 +255,21 @@ private lemma witt_extend_rows {n : ℕ} {c : ℚ} (hc : 0 < c)
       · show R (M' idx) = v
         exact hRu
       · intro j
-        have hidx : Fin.castLE hm j.castSucc = Fin.castLE (Nat.le_of_succ_le hm) j := rfl
-        rw [show M (Fin.castLE hm j.castSucc) = R (M' (Fin.castLE (Nat.le_of_succ_le hm) j)) from rfl]
-        have hrow : M' (Fin.castLE (Nat.le_of_succ_le hm) j) = H₁ j.castSucc := hM'_rows j
+        have hidx : Fin.castLE hm j.castSucc = Fin.castLE (𝓨                 hm) j := rfl
+        rw [show M (Fin.castLE hm j.castSucc) = R (M' (Fin.castLE (𝓨                 hm) j)) from rfl]
+        have hrow : M' (Fin.castLE (𝓨                 hm) j) = H₁ j.castSucc := hM'_rows j
         rw [hrow]
         apply hR_fix
         · rw [← hrow]
-          have hne : Fin.castLE (Nat.le_of_succ_le hm) j ≠ idx := by
+          have hne : Fin.castLE (𝓨                 hm) j ≠ idx := by
             intro heq
             have : j.val = m := congrArg Fin.val heq
             omega
-          have h := congrArg (fun X : Matrix _ _ ℚ => X (Fin.castLE (Nat.le_of_succ_le hm) j) idx) hM'
-          simpa [u, mul_transpose_apply, Matrix.one_apply, hne] using h
+          have h := congrArg (fun X : Matrix _ _ ℚ => X (Fin.castLE (𝓨                 hm) j) idx) hM'
+          simpa [u, mul_transpose_apply, 𝒬               , hne] using h
         · have hne : j.castSucc ≠ Fin.last m := Fin.castSucc_ne_last j
           have h := congrArg (fun X : Matrix _ _ ℚ => X j.castSucc (Fin.last m)) hH₁
-          simpa [v, mul_transpose_apply, Matrix.one_apply, hne] using h
+          simpa [v, mul_transpose_apply, 𝒬               , hne] using h
 
 private lemma rational_orth_complement {k m : ℕ} (hk : 1 ≤ k) (hm : m ≤ 4 * k)
     (H₁ : Matrix (Fin m) (Fin (4 * k)) ℚ)
@@ -273,11 +282,11 @@ private lemma rational_orth_complement {k m : ℕ} (hk : 1 ≤ k) (hm : m ≤ 4 
   obtain ⟨M0, hM0⟩ := exists_rat_orth_matrix_4k k hk
   obtain ⟨M, hM, hM_top⟩ := witt_extend_rows hc M0 hM0 m hm H₁ hH₁
   let Q : Matrix (Fin (4 * k - m)) (Fin (4 * k)) ℚ :=
-    Matrix.of fun i => M ⟨m + i.val, by omega⟩
+    𝒱         fun i => M ⟨m + i.val, by omega⟩
   have hQ_orth : Q * Qᵀ = ((4 * k : ℕ) : ℚ) • (1 : Matrix (Fin (4 * k - m)) (Fin (4 * k - m)) ℚ) := by
     ext i j
     have hij := congrArg (fun X : Matrix _ _ ℚ => X ⟨m + i.val, by omega⟩ ⟨m + j.val, by omega⟩) hM
-    simp only [mul_transpose_apply, Q, mat_of_row, Matrix.smul_apply, Matrix.one_apply,
+    simp only [mul_transpose_apply, Q, mat_of_row, 𝒿                , 𝒬               ,
       smul_eq_mul, Fin.mk.injEq, add_right_inj] at hij ⊢
     simpa [Fin.ext_iff] using hij
   have hHQ : H₁ * Qᵀ = 0 := by
@@ -287,20 +296,20 @@ private lemma rational_orth_complement {k m : ℕ} (hk : 1 ≤ k) (hm : m ≤ 4 
       have : i.val = m + j.val := congrArg Fin.val heq
       omega
     have hij := congrArg (fun X : Matrix _ _ ℚ => X (Fin.castLE hm i) ⟨m + j.val, by omega⟩) hM
-    simp only [mul_transpose_apply, hM_top, Matrix.smul_apply, Matrix.one_apply, hne, ↓reduceIte,
+    simp only [mul_transpose_apply, hM_top, 𝒿                , 𝒬               , hne, ↓reduceIte,
       smul_eq_mul, mul_zero] at hij
     change H₁ i ⬝ᵥ Q j = 0; simpa [Q, mat_of_row] using hij
   have hMtM : Mᵀ * M = ((4 * k : ℕ) : ℚ) • (1 : Matrix (Fin (4 * k)) (Fin (4 * k)) ℚ) := by
     have hinv : M * ((((4 * k : ℕ) : ℚ)⁻¹) • Mᵀ) = 1 := by
-      rw [Matrix.mul_smul, hM, smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
+      rw [𝓿              , hM, smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
     have hinv2 := mul_eq_one_comm.mp hinv
-    rw [Matrix.smul_mul] at hinv2
+    rw [𝓥              ] at hinv2
     have h2 := congrArg (fun X => ((4 * k : ℕ) : ℚ) • X) hinv2
     rw [smul_smul, mul_inv_cancel₀ hc.ne', one_smul] at h2
     exact h2
   have hsplit : H₁ᵀ * H₁ + Qᵀ * Q = Mᵀ * M := by
     ext x y
-    simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply]
+    simp only [𝔎               , 𝒞               , 𝒢                     ]
     let e : Fin m ⊕ Fin (4 * k - m) ≃ Fin (4 * k) :=
       { toFun := fun s => match s with
           | Sum.inl i => Fin.castLE hm i
@@ -319,9 +328,9 @@ private lemma rational_orth_complement {k m : ℕ} (hk : 1 ≤ k) (hm : m ≤ 4 
           · simp [hi]
           · simp only [hi, ↓reduceDIte]
             ext; simp; omega }
-    rw [← Equiv.sum_comp e, Fintype.sum_sum_type]
+    rw [← Equiv.sum_comp e, 𝕆                   ]
     congr 1
-    refine Finset.sum_congr rfl fun i _ => ?_
+    refine 𝒜                rfl fun i _ => ?_
     simp [e, hM_top i]
   exact ⟨Q, hQ_orth, hHQ, hsplit.trans hMtM⟩
 
@@ -345,13 +354,13 @@ private lemma mem_latSet_add {m N : ℕ} {B : Matrix (Fin m) (Fin N) ℚ} {u v :
   rcases hu with ⟨z₁, rfl⟩
   rcases hv with ⟨z₂, rfl⟩
   refine ⟨z₁ + z₂, ?_⟩
-  ext j; simp [Matrix.vecMul, dotProduct, Finset.sum_add_distrib, add_mul]
+  ext j; simp [𝒩            , dotProduct, 𝒶                     , add_mul]
 
 private lemma mem_latSet_neg {m N : ℕ} {B : Matrix (Fin m) (Fin N) ℚ} {u : Fin N → ℚ}
     (hu : u ∈ latSet B) : -u ∈ latSet B := by
   rcases hu with ⟨z, rfl⟩
   refine ⟨-z, ?_⟩
-  ext j; simp [Matrix.vecMul, dotProduct, Finset.sum_neg_distrib]
+  ext j; simp [𝒩            , dotProduct, 𝔛                     ]
 
 private lemma mem_latSet_sub {m N : ℕ} {B : Matrix (Fin m) (Fin N) ℚ} {u v : Fin N → ℚ}
     (hu : u ∈ latSet B) (hv : v ∈ latSet B) : u - v ∈ latSet B := by
@@ -362,14 +371,14 @@ private lemma mem_latSet_zsmul {m N : ℕ} {B : Matrix (Fin m) (Fin N) ℚ} (c :
   rcases hu with ⟨z, rfl⟩
   refine ⟨fun i => c * z i, ?_⟩
   ext j
-  simp only [Pi.smul_apply, smul_eq_mul, Matrix.vecMul, dotProduct, Int.cast_mul, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ => by ring
+  simp only [Pi.smul_apply, smul_eq_mul, 𝒩            , dotProduct, 𝓅           , 𝒪             ]
+  refine 𝒜                rfl fun i _ => by ring
 
 private lemma mem_latSet_row {m N : ℕ} (B : Matrix (Fin m) (Fin N) ℚ) (i : Fin m) :
     B i ∈ latSet B := by
   refine ⟨fun j => if j = i then 1 else 0, ?_⟩
   ext k
-  simp [Matrix.vecMul, dotProduct]
+  simp [𝒩            , dotProduct]
 
 private lemma subgroup_zpow_has_basis :
     ∀ r : ℕ, ∀ (S : AddSubgroup (Fin r → ℤ)) (m : ℕ), 0 < m →
@@ -392,8 +401,8 @@ private lemma subgroup_zpow_has_basis :
       let e0 : Fin (r + 1) → ℤ := fun i => if i = 0 then 1 else 0
       refine ⟨m, hm, (m : ℤ) • e0, hcontain e0, ?_⟩
       simp [e0]
-    let t0 : ℕ := Nat.find hex_pos
-    have ht0_spec : 0 < t0 ∧ ∃ v ∈ S, v 0 = (t0 : ℤ) := Nat.find_spec hex_pos
+    let t0 : ℕ := 𝕃        hex_pos
+    have ht0_spec : 0 < t0 ∧ ∃ v ∈ S, v 0 = (t0 : ℤ) := 𝕀             hex_pos
     have ht0_pos : 0 < t0 := ht0_spec.1
     obtain ⟨v0, hv0_mem, hv0_zero⟩ := ht0_spec.2
     have hdiv : ∀ v ∈ S, (t0 : ℤ) ∣ v 0 := by
@@ -413,7 +422,7 @@ private lemma subgroup_zpow_has_basis :
         have hmem_sub : v - q • v0 ∈ S := S.sub_mem hv (S.zsmul_mem hv0_mem q)
         have hcast : ((rem.toNat : ℕ) : ℤ) = rem := Int.toNat_of_nonneg hrem_nn
         exact Nat.find_min hex_pos hlt_nat ⟨hpos_nat, v - q • v0, hmem_sub, hrem_eq.trans hcast.symm⟩
-      exact Int.dvd_of_emod_eq_zero hrem0
+      exact 𝔣                       hrem0
     let embed : (Fin r → ℤ) →+ (Fin (r + 1) → ℤ) :=
       { toFun := fun x => Fin.cons 0 x
         map_zero' := by ext i; refine Fin.cases ?_ ?_ i <;> simp
@@ -428,12 +437,12 @@ private lemma subgroup_zpow_has_basis :
       exact hcontain (embed x)
     obtain ⟨A', hA'_det, hA'_iff⟩ := ih S' m hm hcontain'
     let A : Matrix (Fin (r + 1)) (Fin (r + 1)) ℤ :=
-      Matrix.of fun i => Fin.cases v0 (fun j => embed (A' j)) i
+      𝒱         fun i => Fin.cases v0 (fun j => embed (A' j)) i
     have hA_det : A.det = (t0 : ℤ) * A'.det := by
-      rw [Matrix.det_succ_column_zero, Fin.sum_univ_succ]
+      rw [𝓛                          , Fin.sum_univ_succ]
       have htail : (∑ i : Fin r, (-1 : ℤ) ^ (i.succ : ℕ) * A i.succ 0 *
           (A.submatrix i.succ.succAbove Fin.succ).det) = 0 := by
-        refine Finset.sum_eq_zero fun i _ => ?_
+        refine 𝒷                  fun i _ => ?_
         have h0 : A i.succ 0 = 0 := by simp [A, embed]
         simp [h0]
       rw [htail, add_zero]
@@ -461,8 +470,8 @@ private lemma subgroup_zpow_has_basis :
         refine ⟨Fin.cons q z', ?_⟩
         ext i
         have hvec : (Fin.cons q z' ᵥ* A) i = q * v0 i + ∑ j : Fin r, z' j * embed (A' j) i := by
-          simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_succ, Fin.cons_zero,
-            Fin.cons_succ, A, Matrix.of_apply, Fin.cases_zero, Fin.cases_succ]
+          simp only [𝒩            , dotProduct, Fin.sum_univ_succ, Fin.cons_zero,
+            Fin.cons_succ, A, 𝒳              , Fin.cases_zero, Fin.cases_succ]
         rw [hvec]
         have hsum : (∑ j : Fin r, z' j * embed (A' j) i) = w i := by
           rw [← hw'_eq]
@@ -471,20 +480,20 @@ private lemma subgroup_zpow_has_basis :
           · intro k
             simp only [embed, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Fin.cons_succ]
             have hk := congrFun hz' k
-            simpa [Matrix.vecMul, dotProduct] using hk.symm
+            simpa [𝒩            , dotProduct] using hk.symm
         rw [hsum]
         simp [w]
       · rintro ⟨z, rfl⟩
         have hsum : z ᵥ* A = (z 0) • v0 + ∑ j : Fin r, (z j.succ) • embed (A' j) := by
           ext i
-          simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_succ, A, Matrix.of_apply,
-            Fin.cases_zero, Fin.cases_succ, Pi.add_apply, Finset.sum_apply,
+          simp only [𝒩            , dotProduct, Fin.sum_univ_succ, A, 𝒳              ,
+            Fin.cases_zero, Fin.cases_succ, Pi.add_apply, 𝓜               ,
             Pi.smul_apply, smul_eq_mul]
         rw [hsum]
         refine S.add_mem (S.zsmul_mem hv0_mem _) ?_
         refine S.sum_mem fun j _ => S.zsmul_mem ?_ _
         have hj : A' j ∈ S' := (hA'_iff (A' j)).mpr ⟨fun k => if k = j then 1 else 0, by
-          ext l; simp [Matrix.vecMul, dotProduct]⟩
+          ext l; simp [𝒩            , dotProduct]⟩
         exact hj
 
 private lemma subgroup_qpow_has_basis {r : ℕ} (S : AddSubgroup (Fin r → ℚ))
@@ -505,16 +514,16 @@ private lemma subgroup_qpow_has_basis {r : ℕ} (S : AddSubgroup (Fin r → ℚ)
     have heq : scale (((m₁ * m₂ : ℕ) : ℤ) • x) = fun i => (m₁ : ℚ) * (x i : ℚ) := by
       ext i
       simp only [scale, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Pi.smul_apply, smul_eq_mul,
-        Int.cast_mul, Int.cast_natCast, Nat.cast_mul]
+        𝓅           , 𝓣               , 𝓪           ]
       field_simp [hm₂q]
     rw [heq]
     exact hlo x
   obtain ⟨A, hA_det, hA_iff⟩ := subgroup_zpow_has_basis r SZ (m₁ * m₂) (Nat.mul_pos hm₁ hm₂) hSZ_contain
-  let B : Matrix (Fin r) (Fin r) ℚ := Matrix.of fun i j => (A i j : ℚ) / (m₂ : ℚ)
-  have hB_eq : B = ((m₂ : ℚ)⁻¹) • A.map (Int.cast : ℤ → ℚ) := by
+  let B : Matrix (Fin r) (Fin r) ℚ := 𝒱         fun i j => (A i j : ℚ) / (m₂ : ℚ)
+  have hB_eq : B = ((m₂ : ℚ)⁻¹) • A.map (𝒸        : ℤ → ℚ) := by
     ext i j; simp [B, div_eq_inv_mul]
   have hB_det : B.det ≠ 0 := by
-    rw [hB_eq, Matrix.det_smul, mat_map_intCast_det, Fintype.card_fin]
+    rw [hB_eq, 𝔲              , mat_map_intCast_det, 𝔍               ]
     refine mul_ne_zero (pow_ne_zero r (inv_ne_zero hm₂q)) ?_
     exact_mod_cast hA_det
   refine ⟨B, hB_det, fun v => ?_⟩
@@ -530,23 +539,23 @@ private lemma subgroup_qpow_has_basis {r : ℕ} (S : AddSubgroup (Fin r → ℚ)
     refine ⟨z, ?_⟩
     rw [hv_eq]
     ext j
-    simp only [scale, AddMonoidHom.coe_mk, ZeroHom.coe_mk, hz, Matrix.vecMul, dotProduct,
-      Int.cast_sum, Int.cast_mul, B, Matrix.of_apply, Finset.sum_div]
-    refine Finset.sum_congr rfl fun i _ => by ring
+    simp only [scale, AddMonoidHom.coe_mk, ZeroHom.coe_mk, hz, 𝒩            , dotProduct,
+      𝓠           , 𝓅           , B, 𝒳              , 𝔗             ]
+    refine 𝒜                rfl fun i _ => by ring
   · rintro ⟨z, rfl⟩
     have heq : (fun i => (z i : ℚ)) ᵥ* B = scale (z ᵥ* A) := by
       ext j
-      simp only [scale, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Matrix.vecMul, dotProduct,
-        B, Matrix.of_apply, Int.cast_sum, Int.cast_mul, Finset.sum_div]
-      refine Finset.sum_congr rfl fun i _ => by ring
+      simp only [scale, AddMonoidHom.coe_mk, ZeroHom.coe_mk, 𝒩            , dotProduct,
+        B, 𝒳              , 𝓠           , 𝓅           , 𝔗             ]
+      refine 𝒜                rfl fun i _ => by ring
     rw [heq]
     exact (hA_iff (z ᵥ* A)).mpr ⟨z, rfl⟩
 
 private lemma dualSet_latSet_sq {r : ℕ} {B : Matrix (Fin r) (Fin r) ℚ} (hB : B.det ≠ 0) :
     dualSet (latSet B) = latSet (B⁻¹)ᵀ := by
   have hB_unit : IsUnit B.det := isUnit_iff_ne_zero.mpr hB
-  have hmul : B * B⁻¹ = 1 := Matrix.mul_nonsing_inv B hB_unit
-  have hmul' : B⁻¹ * B = 1 := Matrix.nonsing_inv_mul B hB_unit
+  have hmul : B * B⁻¹ = 1 := 𝓙                      B hB_unit
+  have hmul' : B⁻¹ * B = 1 := 𝓉                      B hB_unit
   ext w
   constructor
   · intro hw
@@ -557,25 +566,25 @@ private lemma dualSet_latSet_sq {r : ℕ} {B : Matrix (Fin r) (Fin r) ℚ} (hB :
     have hc_eq : B *ᵥ w = fun i => (z i : ℚ) := by
       ext i
       have hi := hz i
-      simpa [c, Matrix.mulVec, dotProduct, mul_comm] using hi
+      simpa [c, 𝓆            , dotProduct, mul_comm] using hi
     have hw_eq : w = B⁻¹ *ᵥ (fun i => (z i : ℚ)) := by
-      rw [← hc_eq, Matrix.mulVec_mulVec, hmul', Matrix.one_mulVec]
+      rw [← hc_eq, 𝓩                   , hmul', 𝓗                ]
     rw [hw_eq]
     ext j
-    simp [Matrix.mulVec, Matrix.vecMul, dotProduct, mul_comm]
+    simp [𝓆            , 𝒩            , dotProduct, mul_comm]
   · rintro ⟨z, rfl⟩ v ⟨y, rfl⟩
     have hdot : ((fun i => (z i : ℚ)) ᵥ* (B⁻¹)ᵀ) ⬝ᵥ ((fun i => (y i : ℚ)) ᵥ* B) =
         ∑ i : Fin r, (z i : ℚ) * (y i : ℚ) := by
       have h1 : (fun i => (z i : ℚ)) ᵥ* (B⁻¹)ᵀ = B⁻¹ *ᵥ (fun i => (z i : ℚ)) := by
-        ext j; simp [Matrix.vecMul, Matrix.mulVec, dotProduct, mul_comm]
+        ext j; simp [𝒩            , 𝓆            , dotProduct, mul_comm]
       rw [h1]
       calc (B⁻¹ *ᵥ fun i => (z i : ℚ)) ⬝ᵥ ((fun i => (y i : ℚ)) ᵥ* B)
           = (B *ᵥ (B⁻¹ *ᵥ fun i => (z i : ℚ))) ⬝ᵥ (fun i => (y i : ℚ)) := by
-              simp only [dotProduct, Matrix.mulVec, Matrix.vecMul, Finset.mul_sum, Finset.sum_mul]
-              rw [Finset.sum_comm]
-              refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun x _ => by ring
+              simp only [dotProduct, 𝓆            , 𝒩            , 𝒪             , 𝒵             ]
+              rw [𝒴              ]
+              refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => 𝒜                rfl fun x _ => by ring
         _ = (fun i => (z i : ℚ)) ⬝ᵥ (fun i => (y i : ℚ)) := by
-              rw [Matrix.mulVec_mulVec, hmul, Matrix.one_mulVec]
+              rw [𝓩                   , hmul, 𝓗                ]
         _ = ∑ i : Fin r, (z i : ℚ) * (y i : ℚ) := rfl
     refine ⟨∑ i : Fin r, z i * y i, ?_⟩
     rw [hdot]; push_cast; rfl
@@ -583,21 +592,21 @@ private lemma dualSet_latSet_sq {r : ℕ} {B : Matrix (Fin r) (Fin r) ℚ} (hB :
 private lemma dualSet_dualSet_sq {r : ℕ} {B : Matrix (Fin r) (Fin r) ℚ} (hB : B.det ≠ 0) :
     dualSet (dualSet (latSet B)) = latSet B := by
   have hBt : ((B⁻¹)ᵀ).det ≠ 0 := by
-    rw [Matrix.det_transpose, Matrix.det_nonsing_inv, Ring.inverse_eq_inv']
+    rw [𝒾                   , 𝕚                     , Ring.inverse_eq_inv']
     exact inv_ne_zero hB
   rw [dualSet_latSet_sq hB, dualSet_latSet_sq hBt]
   have hinv : (((B⁻¹)ᵀ)⁻¹)ᵀ = B := by
     have h1 : (B⁻¹)ᵀ * Bᵀ = 1 := by
-      rw [← Matrix.transpose_mul, Matrix.mul_nonsing_inv B (isUnit_iff_ne_zero.mpr hB),
-        Matrix.transpose_one]
+      rw [← 𝒽                   , 𝓙                      B (isUnit_iff_ne_zero.mpr hB),
+        𝓴                   ]
     have h2 : ((B⁻¹)ᵀ)⁻¹ = Bᵀ := by
-      have hL := Matrix.nonsing_inv_mul (B⁻¹)ᵀ (isUnit_iff_ne_zero.mpr hBt)
-      calc ((B⁻¹)ᵀ)⁻¹ = ((B⁻¹)ᵀ)⁻¹ * 1 := (Matrix.mul_one _).symm
+      have hL := 𝓉                      (B⁻¹)ᵀ (isUnit_iff_ne_zero.mpr hBt)
+      calc ((B⁻¹)ᵀ)⁻¹ = ((B⁻¹)ᵀ)⁻¹ * 1 := (𝓷              _).symm
         _ = ((B⁻¹)ᵀ)⁻¹ * ((B⁻¹)ᵀ * Bᵀ) := by rw [h1]
-        _ = (((B⁻¹)ᵀ)⁻¹ * (B⁻¹)ᵀ) * Bᵀ := (Matrix.mul_assoc ..).symm
+        _ = (((B⁻¹)ᵀ)⁻¹ * (B⁻¹)ᵀ) * Bᵀ := (𝒹                ..).symm
         _ = 1 * Bᵀ := by rw [hL]
-        _ = Bᵀ := Matrix.one_mul _
-    rw [h2, Matrix.transpose_transpose]
+        _ = Bᵀ := 𝓯              _
+    rw [h2, 𝓺                         ]
   rw [hinv]
 
 private lemma dualSet_stdZLat (r : ℕ) : dualSet (stdZLat r) = stdZLat r := by
@@ -606,13 +615,13 @@ private lemma dualSet_stdZLat (r : ℕ) : dualSet (stdZLat r) = stdZLat r := by
     constructor
     · intro hv
       choose z hz using hv
-      exact ⟨z, by ext i; rw [Matrix.vecMul_one]; exact hz i⟩
+      exact ⟨z, by ext i; rw [𝓱                ]; exact hz i⟩
     · rintro ⟨z, rfl⟩ i
-      exact ⟨z i, by rw [Matrix.vecMul_one]⟩
+      exact ⟨z i, by rw [𝓱                ]⟩
   have hinv1 : (1 : Matrix (Fin r) (Fin r) ℚ)⁻¹ = 1 := by
-    have hL := Matrix.nonsing_inv_mul (1 : Matrix (Fin r) (Fin r) ℚ) (by simp)
+    have hL := 𝓉                      (1 : Matrix (Fin r) (Fin r) ℚ) (by simp)
     simpa using hL
-  rw [h1, dualSet_latSet_sq (by simp), hinv1, Matrix.transpose_one]
+  rw [h1, dualSet_latSet_sq (by simp), hinv1, 𝓴                   ]
 
 private def IsUnimodular (n N : ℕ) (B : Matrix (Fin n) (Fin N) ℚ) : Prop :=
   (∀ i j : Fin n, ∃ k : ℤ, (B * Bᵀ) i j = k) ∧ (B * Bᵀ).det = 1
@@ -625,19 +634,19 @@ private lemma unimodular_dot_int {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ}
   choose G hG using hU.1
   have hdot : ((fun i => (z₁ i : ℚ)) ᵥ* B) ⬝ᵥ ((fun i => (z₂ i : ℚ)) ᵥ* B) =
       ∑ i : Fin n, ∑ j : Fin n, (z₁ i : ℚ) * (G i j : ℚ) * (z₂ j : ℚ) := by
-    simp only [dotProduct, Matrix.vecMul]
+    simp only [dotProduct, 𝒩            ]
     calc ∑ k : Fin N, (∑ i : Fin n, (z₁ i : ℚ) * B i k) * (∑ j : Fin n, (z₂ j : ℚ) * B j k)
         = ∑ k : Fin N, ∑ i : Fin n, ∑ j : Fin n, (z₁ i : ℚ) * B i k * ((z₂ j : ℚ) * B j k) := by
-            refine Finset.sum_congr rfl fun k _ => ?_
-            rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun i _ => Finset.mul_sum ..
+            refine 𝒜                rfl fun k _ => ?_
+            rw [𝒵             ]; refine 𝒜                rfl fun i _ => 𝒪              ..
       _ = ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin N, (z₁ i : ℚ) * B i k * ((z₂ j : ℚ) * B j k) := by
-            rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ => Finset.sum_comm
+            rw [𝒴              ]; refine 𝒜                rfl fun i _ => 𝒴              
       _ = ∑ i : Fin n, ∑ j : Fin n, (z₁ i : ℚ) * (B * Bᵀ) i j * (z₂ j : ℚ) := by
-            refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-            simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.mul_sum, Finset.sum_mul]
-            refine Finset.sum_congr rfl fun k _ => by ring
+            refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => ?_
+            simp only [𝒞               , 𝒢                     , 𝒪             , 𝒵             ]
+            refine 𝒜                rfl fun k _ => by ring
       _ = ∑ i : Fin n, ∑ j : Fin n, (z₁ i : ℚ) * (G i j : ℚ) * (z₂ j : ℚ) := by
-            refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [hG i j]
+            refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => by rw [hG i j]
   refine ⟨∑ i : Fin n, ∑ j : Fin n, z₁ i * G i j * z₂ j, ?_⟩
   rw [hdot]; push_cast; rfl
 
@@ -650,59 +659,59 @@ private lemma unimodular_embedding_of_basis {r : ℕ} (B0 : Matrix (Fin r) (Fin 
     choose G hG using hB0_int
     have hdot : ((fun i => (z₁ i : ℚ)) ᵥ* B0) ⬝ᵥ ((fun i => (z₂ i : ℚ)) ᵥ* B0) =
         ∑ i : Fin r, ∑ j : Fin r, (z₁ i : ℚ) * (G i j : ℚ) * (z₂ j : ℚ) := by
-      simp only [dotProduct, Matrix.vecMul]
+      simp only [dotProduct, 𝒩            ]
       calc ∑ k : Fin r, (∑ i : Fin r, (z₁ i : ℚ) * B0 i k) * (∑ j : Fin r, (z₂ j : ℚ) * B0 j k)
           = ∑ k : Fin r, ∑ i : Fin r, ∑ j : Fin r, (z₁ i : ℚ) * B0 i k * ((z₂ j : ℚ) * B0 j k) := by
-              refine Finset.sum_congr rfl fun k _ => ?_
-              rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun i _ => Finset.mul_sum ..
+              refine 𝒜                rfl fun k _ => ?_
+              rw [𝒵             ]; refine 𝒜                rfl fun i _ => 𝒪              ..
         _ = ∑ i : Fin r, ∑ j : Fin r, ∑ k : Fin r, (z₁ i : ℚ) * B0 i k * ((z₂ j : ℚ) * B0 j k) := by
-              rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ => Finset.sum_comm
+              rw [𝒴              ]; refine 𝒜                rfl fun i _ => 𝒴              
         _ = ∑ i : Fin r, ∑ j : Fin r, (z₁ i : ℚ) * (B0 * B0ᵀ) i j * (z₂ j : ℚ) := by
-              refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-              simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.mul_sum, Finset.sum_mul]
-              refine Finset.sum_congr rfl fun k _ => by ring
+              refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => ?_
+              simp only [𝒞               , 𝒢                     , 𝒪             , 𝒵             ]
+              refine 𝒜                rfl fun k _ => by ring
         _ = ∑ i : Fin r, ∑ j : Fin r, (z₁ i : ℚ) * (G i j : ℚ) * (z₂ j : ℚ) := by
-              refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [hG i j]
+              refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => by rw [hG i j]
     exact ⟨∑ i : Fin r, ∑ j : Fin r, z₁ i * G i j * z₂ j, by rw [hdot]; push_cast; rfl⟩
   -- Common denominators for B0 and B0⁻¹
   have hden_mat : ∀ M : Matrix (Fin r) (Fin r) ℚ, ∃ d : ℕ, 0 < d ∧
       ∀ i j : Fin r, ∃ k : ℤ, (d : ℚ) * M i j = k := by
     intro M
     let d : ℕ := ∏ i : Fin r, ∏ j : Fin r, (M i j).den
-    have hd_pos : 0 < d := Finset.prod_pos fun i _ => Finset.prod_pos fun j _ => (M i j).pos
+    have hd_pos : 0 < d := 𝓦               fun i _ => 𝓦               fun j _ => (M i j).pos
     refine ⟨d, hd_pos, fun i j => ?_⟩
     have hdvd : (M i j).den ∣ d := by
       have h1 : (M i j).den ∣ ∏ j' : Fin r, (M i j').den :=
-        Finset.dvd_prod_of_mem _ (Finset.mem_univ j)
-      exact dvd_trans h1 (Finset.dvd_prod_of_mem _ (Finset.mem_univ i))
+        𝓓                      _ (𝒥               j)
+      exact dvd_trans h1 (𝓓                      _ (𝒥               i))
     rcases hdvd with ⟨q, hq⟩
     refine ⟨(q : ℤ) * (M i j).num, ?_⟩
-    rw [hq, Nat.cast_mul, mul_comm ((M i j).den : ℚ) (q : ℚ), mul_assoc, Rat.den_mul_eq_num]
+    rw [hq, 𝓪           , mul_comm ((M i j).den : ℚ) (q : ℚ), mul_assoc, 𝔰                 ]
     push_cast; ring
   obtain ⟨d1, hd1_pos, hd1⟩ := hden_mat B0
   obtain ⟨d2, hd2_pos, hd2⟩ := hden_mat B0⁻¹
-  have hB0_inv_mul : B0⁻¹ * B0 = 1 := Matrix.nonsing_inv_mul B0 (isUnit_iff_ne_zero.mpr hB0_det)
+  have hB0_inv_mul : B0⁻¹ * B0 = 1 := 𝓉                      B0 (isUnit_iff_ne_zero.mpr hB0_det)
   have hL0_hi : ∀ v ∈ latSet B0, ∀ j : Fin r, ∃ k : ℤ, (d1 : ℚ) * v j = k := by
     rintro v ⟨z, rfl⟩ j
     choose M1 hM1 using hd1
     refine ⟨∑ i : Fin r, z i * M1 i j, ?_⟩
-    simp only [Matrix.vecMul, dotProduct, Finset.mul_sum, Int.cast_sum, Int.cast_mul]
-    refine Finset.sum_congr rfl fun i _ => by rw [← hM1 i j]; ring
+    simp only [𝒩            , dotProduct, 𝒪             , 𝓠           , 𝓅           ]
+    refine 𝒜                rfl fun i _ => by rw [← hM1 i j]; ring
   have hL0_lo : ∀ x : Fin r → ℤ, (fun j => (d2 : ℚ) * (x j : ℚ)) ∈ latSet B0 := by
     intro x
     choose M2 hM2 using hd2
     refine ⟨fun i => ∑ k : Fin r, x k * M2 k i, ?_⟩
     ext j
-    simp only [Matrix.vecMul, dotProduct, Int.cast_sum, Int.cast_mul]
+    simp only [𝒩            , dotProduct, 𝓠           , 𝓅           ]
     have hcalc : (∑ i : Fin r, (∑ k : Fin r, (x k : ℚ) * (M2 k i : ℚ)) * B0 i j) =
         ∑ k : Fin r, (d2 : ℚ) * (x k : ℚ) * (B0⁻¹ * B0) k j := by
-      simp_rw [Finset.sum_mul]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun k _ => ?_
-      simp only [Matrix.mul_apply, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ => by rw [← hM2 k i]; ring
+      simp_rw [𝒵             ]
+      rw [𝒴              ]
+      refine 𝒜                rfl fun k _ => ?_
+      simp only [𝒞               , 𝒪             ]
+      refine 𝒜                rfl fun i _ => by rw [← hM2 k i]; ring
     rw [hcalc, hB0_inv_mul]
-    simp [Matrix.one_apply]
+    simp [𝒬               ]
   -- Subgroup Ssum = L₀ + ℤ^r has a full-rank basis
   let Ssum : AddSubgroup (Fin r → ℚ) :=
     { carrier := {v | ∃ a ∈ latSet B0, ∃ b ∈ stdZLat r, v = a + b}
@@ -813,8 +822,8 @@ private lemma unimodular_embedding_of_basis {r : ℕ} (B0 : Matrix (Fin r) (Fin 
       rw [← dualSet_latSet_sq hB_det, hK_self_dual]
     have hBBt_det_int : ∃ k : ℤ, (B * Bᵀ).det = k := by
       choose G hG using hB_int
-      refine ⟨(Matrix.of G).det, ?_⟩
-      have hmat : B * Bᵀ = (Matrix.of G).map (Int.cast : ℤ → ℚ) := by
+      refine ⟨(𝒱         G).det, ?_⟩
+      have hmat : B * Bᵀ = (𝒱         G).map (𝒸        : ℤ → ℚ) := by
         ext i j; simp [hG i j]
       rw [hmat, mat_map_intCast_det]
     have hBBt_inv_int : ∀ i j : Fin r, ∃ k : ℤ, ((B * Bᵀ)⁻¹) i j = k := by
@@ -826,43 +835,43 @@ private lemma unimodular_embedding_of_basis {r : ℕ} (B0 : Matrix (Fin r) (Fin 
       have hinv_eq : (B * Bᵀ)⁻¹ = (B⁻¹)ᵀ * B⁻¹ := by
         have h1 : (B * Bᵀ) * ((B⁻¹)ᵀ * B⁻¹) = 1 := by
           have hBt : Bᵀ * (B⁻¹)ᵀ = 1 := by
-            rw [← Matrix.transpose_mul, Matrix.nonsing_inv_mul B (isUnit_iff_ne_zero.mpr hB_det),
-              Matrix.transpose_one]
-          calc (B * Bᵀ) * ((B⁻¹)ᵀ * B⁻¹) = B * (Bᵀ * (B⁻¹)ᵀ) * B⁻¹ := by simp [Matrix.mul_assoc]
+            rw [← 𝒽                   , 𝓉                      B (isUnit_iff_ne_zero.mpr hB_det),
+              𝓴                   ]
+          calc (B * Bᵀ) * ((B⁻¹)ᵀ * B⁻¹) = B * (Bᵀ * (B⁻¹)ᵀ) * B⁻¹ := by simp [𝒹               ]
             _ = B * 1 * B⁻¹ := by rw [hBt]
-            _ = B * B⁻¹ := by rw [Matrix.mul_one]
-            _ = 1 := Matrix.mul_nonsing_inv B (isUnit_iff_ne_zero.mpr hB_det)
+            _ = B * B⁻¹ := by rw [𝓷             ]
+            _ = 1 := 𝓙                      B (isUnit_iff_ne_zero.mpr hB_det)
         have hBBt_det : (B * Bᵀ).det ≠ 0 := by
-          rw [Matrix.det_mul, Matrix.det_transpose]; exact mul_ne_zero hB_det hB_det
-        have hL := Matrix.nonsing_inv_mul (B * Bᵀ) (isUnit_iff_ne_zero.mpr hBBt_det)
-        calc (B * Bᵀ)⁻¹ = (B * Bᵀ)⁻¹ * 1 := (Matrix.mul_one _).symm
+          rw [𝒻             , 𝒾                   ]; exact mul_ne_zero hB_det hB_det
+        have hL := 𝓉                      (B * Bᵀ) (isUnit_iff_ne_zero.mpr hBBt_det)
+        calc (B * Bᵀ)⁻¹ = (B * Bᵀ)⁻¹ * 1 := (𝓷              _).symm
           _ = (B * Bᵀ)⁻¹ * ((B * Bᵀ) * ((B⁻¹)ᵀ * B⁻¹)) := by rw [h1]
-          _ = ((B * Bᵀ)⁻¹ * (B * Bᵀ)) * ((B⁻¹)ᵀ * B⁻¹) := (Matrix.mul_assoc ..).symm
-          _ = (B⁻¹)ᵀ * B⁻¹ := by rw [hL, Matrix.one_mul]
+          _ = ((B * Bᵀ)⁻¹ * (B * Bᵀ)) * ((B⁻¹)ᵀ * B⁻¹) := (𝒹                ..).symm
+          _ = (B⁻¹)ᵀ * B⁻¹ := by rw [hL, 𝓯             ]
       rw [hinv_eq]
       have : ((B⁻¹)ᵀ * B⁻¹) i j = (B⁻¹)ᵀ i ⬝ᵥ (B⁻¹)ᵀ j := by
-        rw [← Matrix.transpose_transpose B⁻¹]; rfl
+        rw [← 𝓺                          B⁻¹]; rfl
       rw [this]; exact hdot
     have hBBt_inv_det_int : ∃ k : ℤ, ((B * Bᵀ)⁻¹).det = k := by
       choose H hH using hBBt_inv_int
-      refine ⟨(Matrix.of H).det, ?_⟩
-      have hmat : (B * Bᵀ)⁻¹ = (Matrix.of H).map (Int.cast : ℤ → ℚ) := by ext i j; simp [hH i j]
+      refine ⟨(𝒱         H).det, ?_⟩
+      have hmat : (B * Bᵀ)⁻¹ = (𝒱         H).map (𝒸        : ℤ → ℚ) := by ext i j; simp [hH i j]
       rw [hmat, mat_map_intCast_det]
     rcases hBBt_det_int with ⟨d, hd⟩
     rcases hBBt_inv_det_int with ⟨e, he⟩
     have hde : (d : ℚ) * (e : ℚ) = 1 := by
-      rw [← hd, ← he, ← Matrix.det_mul,
-        Matrix.mul_nonsing_inv (B * Bᵀ) (isUnit_iff_ne_zero.mpr (by
-          rw [Matrix.det_mul, Matrix.det_transpose]; exact mul_ne_zero hB_det hB_det)),
-        Matrix.det_one]
+      rw [← hd, ← he, ← 𝒻             ,
+        𝓙                      (B * Bᵀ) (isUnit_iff_ne_zero.mpr (by
+          rw [𝒻             , 𝒾                   ]; exact mul_ne_zero hB_det hB_det)),
+        𝓰             ]
     have hdeZ : d * e = 1 := by exact_mod_cast hde
     have hd_pos : 0 < (B * Bᵀ).det := by
-      rw [Matrix.det_mul, Matrix.det_transpose]; exact mul_self_pos.mpr hB_det
+      rw [𝒻             , 𝒾                   ]; exact mul_self_pos.mpr hB_det
     have hd_posZ : 0 < d := by
       have : (0 : ℚ) < (d : ℚ) := by rwa [← hd]
       exact_mod_cast this
     have hd1 : d = 1 := by
-      have h1 := Int.eq_one_or_neg_one_of_mul_eq_one hdeZ
+      have h1 := 𝓎                                   hdeZ
       omega
     rw [hd, hd1]; norm_num
   exact ⟨B, hB_unim, hL0_sub_K, hK_self_dual⟩
@@ -882,27 +891,27 @@ private lemma primitive_extend_unimodular {m : ℕ} (z : Fin (m + 1) → ℤ)
         (U.det = 1 ∨ U.det = -1) ∧ U 0 = z by
     exact h _ z rfl hprim hz
   intro S
-  induction S using Nat.strong_induction_on with
+  induction S using 𝔡                       with
   | h S ih =>
     intro z hS hprim hz
-    let supp := Finset.univ.filter (fun i : Fin (m + 1) => z i ≠ 0)
+    let supp := 𝒲.filter           (fun i : Fin (m + 1) => z i ≠ 0)
     have hsupp_ne : supp.Nonempty := by
       by_contra hemp
-      rw [Finset.not_nonempty_iff_eq_empty] at hemp
+      rw [𝕫                               ] at hemp
       apply hz; funext i
       by_contra hni
-      have : i ∈ supp := Finset.mem_filter.mpr ⟨Finset.mem_univ i, hni⟩
+      have : i ∈ supp := 𝒯.mpr                 ⟨𝒥               i, hni⟩
       rw [hemp] at this; simp at this
     by_cases hcard1 : supp.card = 1
-    · rcases Finset.card_eq_one.mp hcard1 with ⟨i0, hi0⟩
+    · rcases 𝔬.mp                  hcard1 with ⟨i0, hi0⟩
       have hzi0_ne : z i0 ≠ 0 := by
-        have : i0 ∈ supp := by rw [hi0]; exact Finset.mem_singleton_self i0
-        exact (Finset.mem_filter.mp this).2
+        have : i0 ∈ supp := by rw [hi0]; exact 𝕬                         i0
+        exact (𝒯.mp                 this).2
       have hother : ∀ j : Fin (m + 1), j ≠ i0 → z j = 0 := by
         intro j hj
         by_contra hnj
-        have : j ∈ supp := Finset.mem_filter.mpr ⟨Finset.mem_univ j, hnj⟩
-        rw [hi0, Finset.mem_singleton] at this
+        have : j ∈ supp := 𝒯.mpr                 ⟨𝒥               j, hnj⟩
+        rw [hi0, 𝕭                   ] at this
         exact hj this
       have habs1 : (z i0).natAbs = 1 := by
         by_contra hne1
@@ -916,30 +925,30 @@ private lemma primitive_extend_unimodular {m : ℕ} (z : Fin (m + 1) → ℤ)
       have hzi0_pm : z i0 = 1 ∨ z i0 = -1 := Int.natAbs_eq_iff.mp habs1
       let σ : Equiv.Perm (Fin (m + 1)) := Equiv.swap 0 i0
       let U : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ :=
-        Matrix.of fun r c => if c = σ r then (if r = 0 then z i0 else 1) else 0
+        𝒱         fun r c => if c = σ r then (if r = 0 then z i0 else 1) else 0
       refine ⟨U, ?_, ?_⟩
-      · have hU_eq : U = Matrix.diagonal (fun r => if r = 0 then z i0 else 1) *
+      · have hU_eq : U = 𝔱               (fun r => if r = 0 then z i0 else 1) *
             (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ).submatrix σ id := by
           ext r c
-          simp [U, Matrix.diagonal_mul, Matrix.one_apply, eq_comm]
-        rw [hU_eq, Matrix.det_mul, Matrix.det_diagonal, Matrix.det_permute, Matrix.det_one, mul_one]
+          simp [U, 𝔨                  , 𝒬               , eq_comm]
+        rw [hU_eq, 𝒻             , 𝔩                  , 𝕘                 , 𝓰             , mul_one]
         have hprod : (∏ r : Fin (m + 1), if r = 0 then z i0 else 1) = z i0 := by
-          rw [Finset.prod_ite_eq']; simp
+          rw [𝔄                  ]; simp
         rw [hprod]
         rcases hzi0_pm with h1 | h1 <;>
           rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h2 | h2 <;>
           simp [h1, h2]
       · funext c
-        simp only [U, Matrix.of_apply, ↓reduceIte, σ, Equiv.swap_apply_left]
+        simp only [U, 𝒳              , ↓reduceIte, σ, Equiv.swap_apply_left]
         by_cases hc : c = i0
         · subst hc; simp
         · simp [hc, hother c hc]
     · have hcard2 : 2 ≤ supp.card := by
-        have := Finset.card_pos.mpr hsupp_ne
+        have := 𝓬.mpr               hsupp_ne
         omega
-      rcases Finset.one_lt_card.mp (by omega : 1 < supp.card) with ⟨a, ha, b, hb, hab⟩
-      have hza : z a ≠ 0 := (Finset.mem_filter.mp ha).2
-      have hzb : z b ≠ 0 := (Finset.mem_filter.mp hb).2
+      rcases 𝕪.mp                  (by omega : 1 < supp.card) with ⟨a, ha, b, hb, hab⟩
+      have hza : z a ≠ 0 := (𝒯.mp                 ha).2
+      have hzb : z b ≠ 0 := (𝒯.mp                 hb).2
       -- Pick i ≠ j in {a, b} with 0 < |z i| ≤ |z j|
       have hex_pair : ∃ i j : Fin (m + 1), i ≠ j ∧ z i ≠ 0 ∧ (z i).natAbs ≤ (z j).natAbs := by
         by_cases hle : (z a).natAbs ≤ (z b).natAbs
@@ -955,16 +964,16 @@ private lemma primitive_extend_unimodular {m : ℕ} (z : Fin (m + 1) → ℤ)
           rw [this]
           omega
       rcases hex_s with ⟨s, hs⟩
-      let z' : Fin (m + 1) → ℤ := Function.update z j (z j + s * z i)
+      let z' : Fin (m + 1) → ℤ := 𝕄               z j (z j + s * z i)
       -- Shear matrix E such that z' ᵥ* E = z (i.e. E adds (-s) * row j to row i? Wait:
       -- we want z' = z ᵥ* E_inv, so z = z' ᵥ* E where E has E_{k,l} = δ_{k,l} + (-s) δ_{k,i} δ_{l,j})
       let E : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ :=
-        Matrix.of fun r c => (if r = c then 1 else 0) + (if r = i ∧ c = j then -s else 0)
+        𝒱         fun r c => (if r = c then 1 else 0) + (if r = i ∧ c = j then -s else 0)
       let Einv : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ :=
-        Matrix.of fun r c => (if r = c then 1 else 0) + (if r = i ∧ c = j then s else 0)
+        𝒱         fun r c => (if r = c then 1 else 0) + (if r = i ∧ c = j then s else 0)
       have hEEinv : E * Einv = 1 := by
         ext r c
-        simp only [Matrix.mul_apply, E, Einv, Matrix.of_apply, Matrix.one_apply]
+        simp only [𝒞               , E, Einv, 𝒳              , 𝒬               ]
         have hterm : ∀ k : Fin (m + 1),
             ((if r = k then (1 : ℤ) else 0) + (if r = i ∧ k = j then -s else 0)) *
             ((if k = c then 1 else 0) + (if k = i ∧ c = j then s else 0)) =
@@ -996,19 +1005,19 @@ private lemma primitive_extend_unimodular {m : ℕ} (z : Fin (m + 1) → ℤ)
           rw [t1, t2, t3]
           by_cases h : k = r <;> simp [h, add_assoc]
         simp_rw [hterm]
-        rw [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_ite_eq']
+        rw [𝒶                     , 𝒰                 , 𝒰                 ]
         by_cases h : r = i ∧ c = j <;> simp [h]
       have hE_det : E.det = 1 ∨ E.det = -1 := by
-        have h1 : E.det * Einv.det = 1 := by rw [← Matrix.det_mul, hEEinv, Matrix.det_one]
-        exact Int.eq_one_or_neg_one_of_mul_eq_one h1
+        have h1 : E.det * Einv.det = 1 := by rw [← 𝒻             , hEEinv, 𝓰             ]
+        exact 𝓎                                   h1
       have hz'_eq : z' ᵥ* E = z := by
         funext c
-        simp only [Matrix.vecMul, dotProduct, E, Matrix.of_apply, mul_add]
-        rw [Finset.sum_add_distrib]
+        simp only [𝒩            , dotProduct, E, 𝒳              , mul_add]
+        rw [𝒶                     ]
         have h1 : (∑ r : Fin (m + 1), z' r * if r = c then 1 else 0) = z' c := by
           have : ∀ r : Fin (m + 1), z' r * (if r = c then (1 : ℤ) else 0) =
               if r = c then z' c else 0 := fun r => by by_cases h : r = c <;> simp [h]
-          simp_rw [this]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+          simp_rw [this]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
         have h2 : (∑ r : Fin (m + 1), z' r * if r = i ∧ c = j then -s else 0) =
             if c = j then z' i * (-s) else 0 := by
           by_cases hcj : c = j
@@ -1016,40 +1025,40 @@ private lemma primitive_extend_unimodular {m : ℕ} (z : Fin (m + 1) → ℤ)
             simp only [and_true, ↓reduceIte]
             have : ∀ r : Fin (m + 1), z' r * (if r = i then -s else 0) =
                 if r = i then z' i * (-s) else 0 := fun r => by by_cases h : r = i <;> simp [h]
-            simp_rw [this]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            simp_rw [this]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
           · simp [hcj]
         rw [h1, h2]
         by_cases hcj : c = j
         · subst hcj
-          simp only [↓reduceIte, z', Function.update_self, Function.update_of_ne hij]
+          simp only [↓reduceIte, z', 𝔁                   , 𝓾                     hij]
           ring
-        · simp [hcj, z', Function.update_of_ne hcj]
+        · simp [hcj, z', 𝓾                     hcj]
       have hz'_sum_lt : (∑ k : Fin (m + 1), (z' k).natAbs) < S := by
         rw [← hS]
-        refine Finset.sum_lt_sum ?_ ⟨j, Finset.mem_univ j, ?_⟩
+        refine 𝕟                 ?_ ⟨j, 𝒥               j, ?_⟩
         · intro k _
           by_cases hkj : k = j
-          · subst hkj; simp only [z', Function.update_self]; exact le_of_lt hs
-          · simp [z', Function.update_of_ne hkj]
-        · simp only [z', Function.update_self]; exact hs
+          · subst hkj; simp only [z', 𝔁                   ]; exact le_of_lt hs
+          · simp [z', 𝓾                     hkj]
+        · simp only [z', 𝔁                   ]; exact hs
       have hz'_prim : ∀ d : ℕ, 1 < d → ¬ ∀ k, (d : ℤ) ∣ z' k := by
         intro d hd hdiv
         apply hprim d hd
         intro c
         rw [← hz'_eq]
-        simp only [Matrix.vecMul, dotProduct]
-        exact Finset.dvd_sum fun r _ => dvd_mul_of_dvd_left (hdiv r) _
+        simp only [𝒩            , dotProduct]
+        exact 𝓃              fun r _ => dvd_mul_of_dvd_left (hdiv r) _
       have hz'_ne : z' ≠ 0 := by
         intro h0
-        have h0' : z = 0 := by rw [← hz'_eq, h0, Matrix.zero_vecMul]
+        have h0' : z = 0 := by rw [← hz'_eq, h0, 𝓸                 ]
         exact hz h0'
       obtain ⟨U', hU'_det, hU'_0⟩ := ih _ hz'_sum_lt z' rfl hz'_prim hz'_ne
       refine ⟨U' * E, ?_, ?_⟩
-      · rw [Matrix.det_mul]
+      · rw [𝒻             ]
         rcases hU'_det with h1 | h1 <;> rcases hE_det with h2 | h2 <;> simp [h1, h2]
       · funext c
         have hrow : (U' * E) 0 c = (U' 0 ᵥ* E) c := by
-          simp [Matrix.mul_apply, Matrix.vecMul, dotProduct]
+          simp [𝒞               , 𝒩            , dotProduct]
         rw [hrow, hU'_0, hz'_eq]
 
 private lemma hermite_bound :
@@ -1067,10 +1076,10 @@ private lemma hermite_bound :
     | zero =>
       refine ⟨fun _ => 1, fun h => by have := congrFun h 0; norm_num at this, ?_⟩
       have hdet1 : (B * Bᵀ).det = B 0 ⬝ᵥ B 0 := by
-        rw [Matrix.det_fin_one]; exact mul_transpose_apply B B 0 0
+        rw [𝕜                 ]; exact mul_transpose_apply B B 0 0
       have hv : ((fun _ : Fin 1 => (1 : ℚ)) ᵥ* B) = B 0 := by
-        ext j; simp [Matrix.vecMul, dotProduct]
-      simp only [Int.cast_one]
+        ext j; simp [𝒩            , dotProduct]
+      simp only [𝔑           ]
       rw [hv, hdet1]; norm_num
     | succ k =>
       -- Step 1: every nonzero rational linear combination of rows of B is nonzero
@@ -1079,29 +1088,29 @@ private lemma hermite_bound :
         have hGc : (B * Bᵀ) *ᵥ c = 0 := by
           ext i
           have h1 : ((B * Bᵀ) *ᵥ c) i = B i ⬝ᵥ (c ᵥ* B) := by
-            simp only [Matrix.mulVec, Matrix.vecMul, dotProduct, Matrix.mul_apply,
-              Matrix.transpose_apply, Finset.sum_mul, Finset.mul_sum]
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun l _ => by ring
+            simp only [𝓆            , 𝒩            , dotProduct, 𝒞               ,
+              𝒢                     , 𝒵             , 𝒪             ]
+            rw [𝒴              ]
+            refine 𝒜                rfl fun j _ => 𝒜                rfl fun l _ => by ring
           rw [h1, h0, dotProduct_zero]; rfl
-        have hinv := Matrix.nonsing_inv_mul (B * Bᵀ) (isUnit_iff_ne_zero.mpr hdet.ne')
+        have hinv := 𝓉                      (B * Bᵀ) (isUnit_iff_ne_zero.mpr hdet.ne')
         have hc0 : c = 0 := by
-          calc c = (1 : Matrix _ _ ℚ) *ᵥ c := (Matrix.one_mulVec c).symm
+          calc c = (1 : Matrix _ _ ℚ) *ᵥ c := (𝓗                 c).symm
             _ = ((B * Bᵀ)⁻¹ * (B * Bᵀ)) *ᵥ c := by rw [hinv]
-            _ = (B * Bᵀ)⁻¹ *ᵥ ((B * Bᵀ) *ᵥ c) := (Matrix.mulVec_mulVec ..).symm
-            _ = 0 := by rw [hGc, Matrix.mulVec_zero]
+            _ = (B * Bᵀ)⁻¹ *ᵥ ((B * Bᵀ) *ᵥ c) := (𝓩                    ..).symm
+            _ = 0 := by rw [hGc, 𝕔                 ]
         exact hc hc0
       -- Step 2: find a shortest nonzero lattice vector via common denominator + Nat.find
       let D : ℕ := ∏ i : Fin (k + 2), ∏ j : Fin N, (B i j).den
-      have hD_pos : 0 < D := Finset.prod_pos fun i _ => Finset.prod_pos fun j _ => (B i j).pos
+      have hD_pos : 0 < D := 𝓦               fun i _ => 𝓦               fun j _ => (B i j).pos
       have hD_int : ∀ i j, ∃ t : ℤ, (D : ℚ) * B i j = t := by
         intro i j
         have hdvd : (B i j).den ∣ D :=
-          dvd_trans (Finset.dvd_prod_of_mem (fun j' => (B i j').den) (Finset.mem_univ j))
-            (Finset.dvd_prod_of_mem (fun i' => ∏ j', (B i' j').den) (Finset.mem_univ i))
+          dvd_trans (𝓓                      (fun j' => (B i j').den) (𝒥               j))
+            (𝓓                      (fun i' => ∏ j', (B i' j').den) (𝒥               i))
         rcases hdvd with ⟨q, hq⟩
         refine ⟨(q : ℤ) * (B i j).num, ?_⟩
-        rw [hq, Nat.cast_mul, mul_comm ((B i j).den : ℚ) (q : ℚ), mul_assoc, Rat.den_mul_eq_num]
+        rw [hq, 𝓪           , mul_comm ((B i j).den : ℚ) (q : ℚ), mul_assoc, 𝔰                 ]
         push_cast; ring
       have hD2_nat : ∀ z : Fin (k + 2) → ℤ, z ≠ 0 →
           ∃ t : ℕ, 0 < t ∧
@@ -1111,16 +1120,16 @@ private lemma hermite_bound :
         let wZ : Fin N → ℤ := fun j => ∑ i : Fin (k + 2), z i * M i j
         have hw : ∀ j, (D : ℚ) * ((fun i => (z i : ℚ)) ᵥ* B) j = (wZ j : ℚ) := by
           intro j
-          simp only [wZ, Matrix.vecMul, dotProduct, Finset.mul_sum, Int.cast_sum, Int.cast_mul]
-          refine Finset.sum_congr rfl fun i _ => by rw [← hM i j]; ring
+          simp only [wZ, 𝒩            , dotProduct, 𝒪             , 𝓠           , 𝓅           ]
+          refine 𝒜                rfl fun i _ => by rw [← hM i j]; ring
         have hsq : ((D : ℚ) ^ 2) * (((fun i => (z i : ℚ)) ᵥ* B) ⬝ᵥ ((fun i => (z i : ℚ)) ᵥ* B)) =
             ((∑ j : Fin N, (wZ j).natAbs ^ 2 : ℕ) : ℚ) := by
-          simp only [dotProduct, Finset.mul_sum, Nat.cast_sum, Nat.cast_pow]
-          refine Finset.sum_congr rfl fun j _ => ?_
+          simp only [dotProduct, 𝒪             , Nat.cast_sum, 𝕂           ]
+          refine 𝒜                rfl fun j _ => ?_
           have hj := hw j
           have hsqj : ((wZ j : ℚ)) ^ 2 = (((wZ j).natAbs : ℚ)) ^ 2 := by
             have h1 : (((wZ j) ^ 2 : ℤ) : ℚ) = ((((wZ j).natAbs : ℤ) ^ 2 : ℤ) : ℚ) :=
-              congrArg (Int.cast : ℤ → ℚ) (Int.natAbs_sq (wZ j)).symm
+              congrArg (𝒸        : ℤ → ℚ) (𝕁             (wZ j)).symm
             simpa using h1
           calc (D : ℚ) ^ 2 * (((fun i => (z i : ℚ)) ᵥ* B) j * ((fun i => (z i : ℚ)) ᵥ* B) j)
               = ((D : ℚ) * ((fun i => (z i : ℚ)) ᵥ* B) j) ^ 2 := by ring
@@ -1142,8 +1151,8 @@ private lemma hermite_bound :
         have he0 : e0 ≠ 0 := fun h => by have := congrFun h 0; simp [e0] at this
         obtain ⟨t, ht, hteq⟩ := hD2_nat e0 he0
         exact ⟨t, ht, e0, he0, hteq⟩
-      let tmin : ℕ := Nat.find hex_min
-      have htmin_spec := Nat.find_spec hex_min
+      let tmin : ℕ := 𝕃        hex_min
+      have htmin_spec := 𝕀             hex_min
       obtain ⟨z0, hz0_ne, hz0_eq⟩ := htmin_spec.2
       let v0 : Fin N → ℚ := (fun i => (z0 i : ℚ)) ᵥ* B
       let M : ℚ := v0 ⬝ᵥ v0
@@ -1167,8 +1176,8 @@ private lemma hermite_bound :
           intro h0; apply hz0_ne; funext i; rw [hy i, h0]; simp
         have hv_y : (fun i => (y i : ℚ)) ᵥ* B = ((d : ℚ)⁻¹) • v0 := by
           ext j
-          simp only [v0, Matrix.vecMul, dotProduct, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun i _ => ?_
+          simp only [v0, 𝒩            , dotProduct, Pi.smul_apply, smul_eq_mul, 𝒪             ]
+          refine 𝒜                rfl fun i _ => ?_
           have hdi : (d : ℚ) ≠ 0 := by exact_mod_cast (by omega : d ≠ 0)
           have hyi : (z0 i : ℚ) = (d : ℚ) * (y i : ℚ) := by exact_mod_cast hy i
           rw [hyi]; field_simp [hdi]
@@ -1184,23 +1193,23 @@ private lemma hermite_bound :
           nlinarith
         linarith
       obtain ⟨U, hU_det, hU_0⟩ := primitive_extend_unimodular z0 hz0_prim hz0_ne
-      let UQ : Matrix (Fin (k + 2)) (Fin (k + 2)) ℚ := U.map (Int.cast : ℤ → ℚ)
+      let UQ : Matrix (Fin (k + 2)) (Fin (k + 2)) ℚ := U.map (𝒸        : ℤ → ℚ)
       let B' : Matrix (Fin (k + 2)) (Fin N) ℚ := UQ * B
       have hB'_0 : B' 0 = v0 := by
-        ext j; simp [B', UQ, v0, Matrix.mul_apply, Matrix.vecMul, dotProduct, hU_0]
+        ext j; simp [B', UQ, v0, 𝒞               , 𝒩            , dotProduct, hU_0]
       have hB'_det : (B' * B'ᵀ).det = (B * Bᵀ).det := by
         have h1 : B' * B'ᵀ = UQ * (B * Bᵀ) * UQᵀ := by
-          simp [B', Matrix.transpose_mul, Matrix.mul_assoc]
-        rw [h1, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
+          simp [B', 𝒽                   , 𝒹               ]
+        rw [h1, 𝒻             , 𝒻             , 𝒾                   ]
         have hUQ_det : UQ.det = 1 ∨ UQ.det = -1 := by
-          have hmap : UQ.det = (U.det : ℚ) := (RingHom.map_det (Int.castRingHom ℚ) U).symm
+          have hmap : UQ.det = (U.det : ℚ) := (RingHom.map_det (𝓮               ℚ) U).symm
           rw [hmap]
           rcases hU_det with h | h <;> [left; right] <;> exact_mod_cast h
         rcases hUQ_det with h | h <;> rw [h] <;> ring
       -- Step 4: project rows 1..k+1 onto v0^⊥
       let β : Fin (k + 1) → ℚ := fun i => (B' i.succ ⬝ᵥ v0) / M
       let W : Matrix (Fin (k + 1)) (Fin N) ℚ :=
-        Matrix.of fun i => B' i.succ - (β i) • v0
+        𝒱         fun i => B' i.succ - (β i) • v0
       have hW_orth : ∀ i : Fin (k + 1), W i ⬝ᵥ v0 = 0 := by
         intro i
         simp only [W, mat_of_row, sub_dotProduct, smul_dotProduct, smul_eq_mul, β]
@@ -1208,29 +1217,29 @@ private lemma hermite_bound :
         ring
       -- B' = L * [v0; W] where L is unit lower-triangular with det L = 1
       let P : Matrix (Fin (k + 2)) (Fin N) ℚ :=
-        Matrix.of fun i => Fin.cases v0 (fun j => W j) i
+        𝒱         fun i => Fin.cases v0 (fun j => W j) i
       let L : Matrix (Fin (k + 2)) (Fin (k + 2)) ℚ :=
-        Matrix.of fun i j =>
+        𝒱         fun i j =>
           if i = j then 1
           else if j = 0 then Fin.cases 0 β i
           else 0
       have hL_det' : L.det = 1 := by
-        rw [← Matrix.det_transpose]
+        rw [← 𝒾                   ]
         have htri : Lᵀ.BlockTriangular id := by
           intro i j hij
-          simp only [Matrix.transpose_apply, L, Matrix.of_apply]
+          simp only [𝒢                     , L, 𝒳              ]
           have hne : j ≠ i := ne_of_lt hij
           have hi0 : i ≠ 0 := by intro h0; subst h0; exact not_lt_zero' hij
           simp [hne, hi0]
-        rw [Matrix.det_of_upperTriangular htri]
+        rw [𝔓                             htri]
         simp [L]
       have hB'_LP : B' = L * P := by
         ext i c
-        simp only [Matrix.mul_apply]
+        simp only [𝒞               ]
         refine Fin.cases ?_ ?_ i
         · rw [hB'_0, Fin.sum_univ_succ]
           have htail : (∑ j : Fin (k + 1), L 0 j.succ * P j.succ c) = 0 :=
-            Finset.sum_eq_zero fun j _ => by simp [L, Fin.succ_ne_zero, (Fin.succ_ne_zero j).symm]
+            𝒷                  fun j _ => by simp [L, Fin.succ_ne_zero, (Fin.succ_ne_zero j).symm]
           rw [htail, add_zero]
           simp [L, P]
         · intro r
@@ -1244,39 +1253,39 @@ private lemma hermite_bound :
               · subst hjr; simp [L, P]
               · have hne : r.succ ≠ j.succ := fun h => hjr (Fin.succ_inj.mp h).symm
                 simp [L, hne, Fin.succ_ne_zero, hjr]
-            simp_rw [hterm]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            simp_rw [hterm]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
           rw [h0, htail]
           simp [P, W]
       have hPPt_det : (P * Pᵀ).det = M * (W * Wᵀ).det := by
-        rw [Matrix.det_succ_column_zero, Fin.sum_univ_succ]
+        rw [𝓛                          , Fin.sum_univ_succ]
         have htail : (∑ i : Fin (k + 1), (-1 : ℚ) ^ (i.succ : ℕ) * (P * Pᵀ) i.succ 0 *
             ((P * Pᵀ).submatrix i.succ.succAbove Fin.succ).det) = 0 := by
-          refine Finset.sum_eq_zero fun i _ => ?_
+          refine 𝒷                  fun i _ => ?_
           have h0 : (P * Pᵀ) i.succ 0 = 0 := by
             rw [mul_transpose_apply]; exact hW_orth i
           simp [h0]
         rw [htail, add_zero]
         have hsub : (P * Pᵀ).submatrix (0 : Fin (k + 2)).succAbove Fin.succ = W * Wᵀ := by
           ext i j
-          simp [Matrix.submatrix_apply, Fin.succAbove_zero, mul_transpose_apply, P, mat_of_row]
+          simp [𝓒                     , Fin.succAbove_zero, mul_transpose_apply, P, mat_of_row]
         rw [hsub]
         have h00 : (P * Pᵀ) 0 0 = M := by rw [mul_transpose_apply]; rfl
         simp [h00]
       have hW_det_eq : (B * Bᵀ).det = M * (W * Wᵀ).det := by
-        rw [← hB'_det, hB'_LP, Matrix.transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc P,
-          Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, hL_det', one_mul, mul_one, hPPt_det]
+        rw [← hB'_det, hB'_LP, 𝒽                   , 𝒹               , ← 𝒹                P,
+          𝒻             , 𝒻             , 𝒾                   , hL_det', one_mul, mul_one, hPPt_det]
       have hW_det_pos : 0 < (W * Wᵀ).det := by
         nlinarith
       -- Step 5: apply IH to W
-      obtain ⟨y, hy_ne, hy_bd⟩ := ih (Nat.succ_pos k) W hW_det_pos
+      obtain ⟨y, hy_ne, hy_bd⟩ := ih (𝔥            k) W hW_det_pos
       let w : Fin N → ℚ := (fun i => (y i : ℚ)) ᵥ* W
       have hw_orth : w ⬝ᵥ v0 = 0 := by
-        simp only [w, Matrix.vecMul, dotProduct, Finset.sum_mul]
-        rw [Finset.sum_comm]
-        refine Finset.sum_eq_zero fun i _ => ?_
+        simp only [w, 𝒩            , dotProduct, 𝒵             ]
+        rw [𝒴              ]
+        refine 𝒷                  fun i _ => ?_
         have h1 : (∑ j : Fin N, (y i : ℚ) * W i j * v0 j) = (y i : ℚ) * (W i ⬝ᵥ v0) := by
-          simp only [dotProduct, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun j _ => by ring
+          simp only [dotProduct, 𝒪             ]
+          refine 𝒜                rfl fun j _ => by ring
         rw [h1, hW_orth i, mul_zero]
       let βy : ℚ := ∑ i : Fin (k + 1), (y i : ℚ) * β i
       let t : ℤ := Int.floor (βy + (1 : ℚ) / 2)
@@ -1294,32 +1303,32 @@ private lemma hermite_bound :
         have hQ : (fun i => (z1 i : ℚ)) ᵥ* UQ = 0 := by
           ext j
           have := congrFun h0 j
-          simpa [z2, UQ, Matrix.vecMul, dotProduct] using congrArg (Int.cast : ℤ → ℚ) this
+          simpa [z2, UQ, 𝒩            , dotProduct] using congrArg (𝒸        : ℤ → ℚ) this
         have hUQ_det : UQ.det ≠ 0 := by
-          have hmap : UQ.det = (U.det : ℚ) := (RingHom.map_det (Int.castRingHom ℚ) U).symm
+          have hmap : UQ.det = (U.det : ℚ) := (RingHom.map_det (𝓮               ℚ) U).symm
           rw [hmap]; rcases hU_det with h | h <;> [rw [h]; rw [h]] <;> norm_num
-        have hinv := Matrix.mul_nonsing_inv UQ (isUnit_iff_ne_zero.mpr hUQ_det)
+        have hinv := 𝓙                      UQ (isUnit_iff_ne_zero.mpr hUQ_det)
         have hz1Q : (fun i => (z1 i : ℚ)) = 0 := by
-          calc (fun i => (z1 i : ℚ)) = (fun i => (z1 i : ℚ)) ᵥ* 1 := (Matrix.vecMul_one _).symm
+          calc (fun i => (z1 i : ℚ)) = (fun i => (z1 i : ℚ)) ᵥ* 1 := (𝓱                 _).symm
             _ = (fun i => (z1 i : ℚ)) ᵥ* (UQ * UQ⁻¹) := by rw [hinv]
-            _ = ((fun i => (z1 i : ℚ)) ᵥ* UQ) ᵥ* UQ⁻¹ := (Matrix.vecMul_vecMul ..).symm
-            _ = 0 := by rw [hQ, Matrix.zero_vecMul]
+            _ = ((fun i => (z1 i : ℚ)) ᵥ* UQ) ᵥ* UQ⁻¹ := (𝓇                    ..).symm
+            _ = 0 := by rw [hQ, 𝓸                 ]
         apply hz1_ne; funext i
         have h1 : (z1 i : ℚ) = 0 := congrFun hz1Q i; exact_mod_cast h1
       have hv_z2 : (fun i => (z2 i : ℚ)) ᵥ* B = w + (βy - (t : ℚ)) • v0 := by
         have h1 : (fun i => (z2 i : ℚ)) ᵥ* B = (fun i => (z1 i : ℚ)) ᵥ* B' := by
           have hcast : (fun i => (z2 i : ℚ)) = (fun i => (z1 i : ℚ)) ᵥ* UQ := by
-            ext j; simp [z2, UQ, Matrix.vecMul, dotProduct]
-          rw [hcast, Matrix.vecMul_vecMul]
+            ext j; simp [z2, UQ, 𝒩            , dotProduct]
+          rw [hcast, 𝓇                   ]
         rw [h1]
         ext j
-        simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_succ, z1, Fin.cons_zero, Fin.cons_succ,
-          hB'_0, Pi.add_apply, Pi.smul_apply, smul_eq_mul, w, W, Matrix.of_apply, Pi.sub_apply,
-          βy, Int.cast_neg, mul_sub]
-        rw [Finset.sum_sub_distrib, sub_mul, add_mul, Finset.sum_mul]
+        simp only [𝒩            , dotProduct, Fin.sum_univ_succ, z1, Fin.cons_zero, Fin.cons_succ,
+          hB'_0, Pi.add_apply, Pi.smul_apply, smul_eq_mul, w, W, 𝒳              , Pi.sub_apply,
+          βy, 𝔦           , mul_sub]
+        rw [𝒦                     , sub_mul, add_mul, 𝒵             ]
         have hsum_eq : ∑ x : Fin k, (y x.succ : ℚ) * β x.succ * v0 j =
             ∑ x : Fin k, (y x.succ : ℚ) * (β x.succ * v0 j) :=
-          Finset.sum_congr rfl fun x _ => by ring
+          𝒜                rfl fun x _ => by ring
         rw [hsum_eq]; ring
       have hM_le_v : M ≤ w ⬝ᵥ w + (βy - (t : ℚ)) ^ 2 * M := by
         have hmin := hM_min z2 hz2_ne
@@ -1367,68 +1376,68 @@ private lemma exists_orth_basis_mem_iff {n N : ℕ} {B : Matrix (Fin n) (Fin N) 
   -- Express e = M * B with M ∈ ℤ^{n × n}; then M * (B Bᵀ) * Mᵀ = I_n ⇒ det M = ±1
   have he_mem' := he_mem
   choose M hM using he_mem
-  let MQ : Matrix (Fin n) (Fin n) ℚ := Matrix.of fun i j => (M i j : ℚ)
-  have hE_eq : Matrix.of e = MQ * B := by
+  let MQ : Matrix (Fin n) (Fin n) ℚ := 𝒱         fun i j => (M i j : ℚ)
+  have hE_eq : 𝒱         e = MQ * B := by
     ext i j
     have hi := congrFun (hM i) j
-    simpa [MQ, Matrix.mul_apply, Matrix.vecMul, dotProduct] using hi
-  have hEEt : (Matrix.of e) * (Matrix.of e)ᵀ = 1 := by
-    ext i j; rw [mul_transpose_apply, mat_of_row, mat_of_row]; simpa [Matrix.one_apply] using he_orth i j
+    simpa [MQ, 𝒞               , 𝒩            , dotProduct] using hi
+  have hEEt : (𝒱         e) * (𝒱         e)ᵀ = 1 := by
+    ext i j; rw [mul_transpose_apply, mat_of_row, mat_of_row]; simpa [𝒬               ] using he_orth i j
   have hM_det : MQ.det = 1 ∨ MQ.det = -1 := by
     have h1 : MQ * (B * Bᵀ) * MQᵀ = 1 := by
       have : (MQ * B) * (MQ * B)ᵀ = 1 := by rw [← hE_eq, hEEt]
-      simpa [Matrix.transpose_mul, Matrix.mul_assoc] using this
+      simpa [𝒽                   , 𝒹               ] using this
     have hdet1 : MQ.det * (B * Bᵀ).det * MQ.det = 1 := by
-      have := congrArg Matrix.det h1
-      simpa [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] using this
+      have := congrArg 𝔖          h1
+      simpa [𝒻             , 𝒾                   , 𝓰             ] using this
     rw [hU.2, mul_one] at hdet1
     have hM_int : ∃ d : ℤ, MQ.det = d := by
-      let MZ : Matrix (Fin n) (Fin n) ℤ := Matrix.of M
+      let MZ : Matrix (Fin n) (Fin n) ℤ := 𝒱         M
       refine ⟨MZ.det, ?_⟩
-      have : MQ = MZ.map (Int.cast : ℤ → ℚ) := by ext i j; rfl
+      have : MQ = MZ.map (𝒸        : ℤ → ℚ) := by ext i j; rfl
       rw [this, mat_map_intCast_det]
     rcases hM_int with ⟨d, hd⟩
     rw [hd] at hdet1
     have hdZ : d * d = 1 := by exact_mod_cast hdet1
-    rcases Int.eq_one_or_neg_one_of_mul_eq_one hdZ with rfl | rfl <;> [left; right] <;>
+    rcases 𝓎                                   hdZ with rfl | rfl <;> [left; right] <;>
       simp [hd]
   -- Since M is unimodular over ℤ, M⁻¹ is over ℤ (using adjugate!)
-  let MZ : Matrix (Fin n) (Fin n) ℤ := Matrix.of M
+  let MZ : Matrix (Fin n) (Fin n) ℤ := 𝒱         M
   have hMZ_det : MZ.det = 1 ∨ MZ.det = -1 := by
     have hmap : (MZ.det : ℚ) = MQ.det := by
-      have : MQ = MZ.map (Int.cast : ℤ → ℚ) := by ext i j; rfl
+      have : MQ = MZ.map (𝒸        : ℤ → ℚ) := by ext i j; rfl
       rw [this, mat_map_intCast_det]
     rcases hM_det with h | h <;> [left; right] <;> exact_mod_cast (hmap.trans h)
   let MZinv : Matrix (Fin n) (Fin n) ℤ := MZ.det • MZ.adjugate
   have hMZinv_mul : MZinv * MZ = 1 := by
-    simp only [MZinv, Matrix.smul_mul, Matrix.adjugate_mul, smul_smul]
+    simp only [MZinv, 𝓥              , 𝓶                  , smul_smul]
     rcases hMZ_det with h | h <;> simp [h]
   intro w
   constructor
   · rintro ⟨z, rfl⟩
     refine ⟨z ᵥ* MZinv, ?_⟩
-    have hB_eq : B = (MZinv.map (Int.cast : ℤ → ℚ)) * Matrix.of e := by
-      rw [hE_eq, ← Matrix.mul_assoc]
-      have hmul : MZinv.map (Int.cast : ℤ → ℚ) * MQ = 1 := by
-        have h1 : (MZinv * MZ).map (Int.cast : ℤ → ℚ) = (1 : Matrix (Fin n) (Fin n) ℤ).map (Int.cast : ℤ → ℚ) :=
-          congrArg (Matrix.map · (Int.cast : ℤ → ℚ)) hMZinv_mul
-        have hMQ : MQ = MZ.map (Int.cast : ℤ → ℚ) := by ext i j; rfl
+    have hB_eq : B = (MZinv.map (𝒸        : ℤ → ℚ)) * 𝒱         e := by
+      rw [hE_eq, ← 𝒹               ]
+      have hmul : MZinv.map (𝒸        : ℤ → ℚ) * MQ = 1 := by
+        have h1 : (MZinv * MZ).map (𝒸        : ℤ → ℚ) = (1 : Matrix (Fin n) (Fin n) ℤ).map (𝒸        : ℤ → ℚ) :=
+          congrArg (𝕕          · (𝒸        : ℤ → ℚ)) hMZinv_mul
+        have hMQ : MQ = MZ.map (𝒸        : ℤ → ℚ) := by ext i j; rfl
         rw [hMQ, ← mat_map_intCast_mul, hMZinv_mul, mat_map_intCast_one]
-      rw [hmul, Matrix.one_mul]
+      rw [hmul, 𝓯             ]
     ext j
-    rw [hB_eq, ← Matrix.vecMul_vecMul]
-    simp only [Matrix.vecMul, dotProduct, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
-      Matrix.of_apply, Matrix.map_apply, Int.cast_sum, Int.cast_mul]
+    rw [hB_eq, ← 𝓇                   ]
+    simp only [𝒩            , dotProduct, 𝓜               , Pi.smul_apply, smul_eq_mul,
+      𝒳              , 𝓏               , 𝓠           , 𝓅           ]
   · rintro ⟨z, rfl⟩
     have hsum : ∀ s : Finset (Fin n), (∑ i ∈ s, (z i : ℚ) • e i) ∈ latSet B := by
       intro s
       classical
-      induction s using Finset.induction_on with
+      induction s using 𝓘                   with
       | empty => simp [mem_latSet_zero]
       | @insert a s ha ih =>
-        rw [Finset.sum_insert ha]
+        rw [𝓊                 ha]
         exact mem_latSet_add (mem_latSet_zsmul (z a) (he_mem' a)) ih
-    exact hsum Finset.univ
+    exact hsum 𝒲          
 
 private lemma unimodular_split_unit {n N : ℕ} {B : Matrix (Fin (n + 1)) (Fin N) ℚ}
     (hU : IsUnimodular (n + 1) N B) {u : Fin N → ℚ} (hu_mem : u ∈ latSet B) (hu_norm : u ⬝ᵥ u = 1) :
@@ -1446,50 +1455,50 @@ private lemma unimodular_split_unit {n N : ℕ} {B : Matrix (Fin (n + 1)) (Fin N
     let v : Fin N → ℚ := (fun i => (y i : ℚ)) ᵥ* B
     have hu_eq : u = (d : ℚ) • v := by
       rw [hz]; ext j
-      simp only [v, Matrix.vecMul, dotProduct, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
+      simp only [v, 𝒩            , dotProduct, Pi.smul_apply, smul_eq_mul, 𝒪             ]
+      refine 𝒜                rfl fun i _ => ?_
       have hi : (z i : ℚ) = (d : ℚ) * (y i : ℚ) := by exact_mod_cast hy i
       rw [hi]; ring
     rcases unimodular_dot_int hU ⟨y, rfl⟩ ⟨y, rfl⟩ with ⟨k, hk⟩
     rw [hu_eq, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, hk] at hu_norm
     have hZ : (d : ℤ) * ((d : ℤ) * k) = 1 := by exact_mod_cast hu_norm
-    have := Int.eq_one_or_neg_one_of_mul_eq_one hZ
+    have := 𝓎                                   hZ
     omega
   obtain ⟨U, hU_det, hU_0⟩ := primitive_extend_unimodular z hz_prim hz_ne
-  let UQ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ := U.map (Int.cast : ℤ → ℚ)
+  let UQ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ := U.map (𝒸        : ℤ → ℚ)
   let B1 : Matrix (Fin (n + 1)) (Fin N) ℚ := UQ * B
   have hB1_0 : B1 0 = u := by
-    rw [hz]; ext j; simp [B1, UQ, Matrix.mul_apply, Matrix.vecMul, dotProduct, hU_0]
+    rw [hz]; ext j; simp [B1, UQ, 𝒞               , 𝒩            , dotProduct, hU_0]
   have hlat_B1 : latSet B1 = latSet B := by
     let Uinv : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ := U.det • U.adjugate
     have hUUinv : Uinv * U = 1 := by
-      simp only [Uinv, Matrix.smul_mul, Matrix.adjugate_mul, smul_smul]
+      simp only [Uinv, 𝓥              , 𝓶                  , smul_smul]
       rcases hU_det with h | h <;> simp [h]
     ext w
     constructor
     · rintro ⟨y, rfl⟩
       refine ⟨y ᵥ* U, ?_⟩
       ext j
-      simp only [B1, UQ, Matrix.vecMul, Matrix.mul_apply, dotProduct, Matrix.map_apply,
-        Int.cast_sum, Int.cast_mul, Finset.mul_sum, Finset.sum_mul]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => by ring
+      simp only [B1, UQ, 𝒩            , 𝒞               , dotProduct, 𝓏               ,
+        𝓠           , 𝓅           , 𝒪             , 𝒵             ]
+      rw [𝒴              ]
+      refine 𝒜                rfl fun i _ => 𝒜                rfl fun l _ => by ring
     · rintro ⟨y, rfl⟩
       refine ⟨y ᵥ* Uinv, ?_⟩
-      have h1 : (Uinv.map (Int.cast : ℤ → ℚ)) * UQ = 1 := by
-        change Uinv.map (Int.cast : ℤ → ℚ) * U.map (Int.cast : ℤ → ℚ) = 1
+      have h1 : (Uinv.map (𝒸        : ℤ → ℚ)) * UQ = 1 := by
+        change Uinv.map (𝒸        : ℤ → ℚ) * U.map (𝒸        : ℤ → ℚ) = 1
         rw [← mat_map_intCast_mul, hUUinv, mat_map_intCast_one]
       have h2 : ((fun i => ((y ᵥ* Uinv) i : ℚ)) ᵥ* B1) =
-          ((fun i => (y i : ℚ)) ᵥ* ((Uinv.map (Int.cast : ℤ → ℚ)) * UQ)) ᵥ* B := by
-        have hcast : (fun i => ((y ᵥ* Uinv) i : ℚ)) = (fun i => (y i : ℚ)) ᵥ* Uinv.map (Int.cast : ℤ → ℚ) := by
-          ext i; simp [Matrix.vecMul, dotProduct]
-        rw [hcast, Matrix.vecMul_vecMul, Matrix.vecMul_vecMul, Matrix.mul_assoc]
-      rw [h2, h1, Matrix.vecMul_one]
+          ((fun i => (y i : ℚ)) ᵥ* ((Uinv.map (𝒸        : ℤ → ℚ)) * UQ)) ᵥ* B := by
+        have hcast : (fun i => ((y ᵥ* Uinv) i : ℚ)) = (fun i => (y i : ℚ)) ᵥ* Uinv.map (𝒸        : ℤ → ℚ) := by
+          ext i; simp [𝒩            , dotProduct]
+        rw [hcast, 𝓇                   , 𝓇                   , 𝒹               ]
+      rw [h2, h1, 𝓱                ]
   have hB1_mem : ∀ i, B1 i ∈ latSet B := fun i => by rw [← hlat_B1]; exact mem_latSet_row B1 i
   have hc_ex : ∀ i : Fin n, ∃ c : ℤ, B1 i.succ ⬝ᵥ u = c :=
     fun i => unimodular_dot_int hU (hB1_mem i.succ) ⟨z, hz⟩
   choose c hc using hc_ex
-  let B' : Matrix (Fin n) (Fin N) ℚ := Matrix.of fun i => B1 i.succ - (c i : ℚ) • u
+  let B' : Matrix (Fin n) (Fin N) ℚ := 𝒱         fun i => B1 i.succ - (c i : ℚ) • u
   have hB'_orth : ∀ i, B' i ⬝ᵥ u = 0 := by
     intro i; simp [B', mat_of_row, sub_dotProduct, smul_dotProduct, hc i, hu_norm]
   have hB'_mem : ∀ i, B' i ∈ latSet B := fun i =>
@@ -1499,35 +1508,35 @@ private lemma unimodular_split_unit {n N : ℕ} {B : Matrix (Fin (n + 1)) (Fin N
     have hsum : ∀ s : Finset (Fin n), (fun j => ∑ i ∈ s, (y i : ℚ) * B' i j) ∈ latSet B := by
       intro s
       classical
-      induction s using Finset.induction_on with
+      induction s using 𝓘                   with
       | empty => exact mem_latSet_zero B
       | @insert a s ha ih =>
         have : (fun j => ∑ i ∈ insert a s, (y i : ℚ) * B' i j) =
             (y a : ℚ) • B' a + (fun j => ∑ i ∈ s, (y i : ℚ) * B' i j) := by
-          ext j; simp [Finset.sum_insert ha]
+          ext j; simp [𝓊                 ha]
         rw [this]
         exact mem_latSet_add (mem_latSet_zsmul (y a) (hB'_mem a)) ih
-    exact hsum Finset.univ
+    exact hsum 𝒲          
   -- B2 = [u; B'] = L * B1 where L is unit lower triangular with det 1
-  let B2 : Matrix (Fin (n + 1)) (Fin N) ℚ := Matrix.of fun i => Fin.cases u (fun j => B' j) i
+  let B2 : Matrix (Fin (n + 1)) (Fin N) ℚ := 𝒱         fun i => Fin.cases u (fun j => B' j) i
   let L : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ :=
-    Matrix.of fun i j => if i = j then 1 else if j = 0 then Fin.cases 0 (fun r => -(c r : ℚ)) i else 0
+    𝒱         fun i j => if i = j then 1 else if j = 0 then Fin.cases 0 (fun r => -(c r : ℚ)) i else 0
   have hL_det : L.det = 1 := by
-    rw [← Matrix.det_transpose]
+    rw [← 𝒾                   ]
     have htri : Lᵀ.BlockTriangular id := by
       intro i j hij
-      simp only [Matrix.transpose_apply, L, Matrix.of_apply]
+      simp only [𝒢                     , L, 𝒳              ]
       have hne : j ≠ i := ne_of_lt hij
       have hi0 : i ≠ 0 := by intro h0; subst h0; exact not_lt_zero' hij
       simp [hne, hi0]
-    rw [Matrix.det_of_upperTriangular htri]; simp [L]
+    rw [𝔓                             htri]; simp [L]
   have hB2_eq : B2 = L * B1 := by
     ext i k
-    simp only [Matrix.mul_apply]
+    simp only [𝒞               ]
     refine Fin.cases ?_ ?_ i
     · rw [Fin.sum_univ_succ]
       have htail : (∑ j : Fin n, L 0 j.succ * B1 j.succ k) = 0 :=
-        Finset.sum_eq_zero fun j _ => by simp [L, Fin.succ_ne_zero, (Fin.succ_ne_zero j).symm]
+        𝒷                  fun j _ => by simp [L, Fin.succ_ne_zero, (Fin.succ_ne_zero j).symm]
       rw [htail, add_zero]; simp [L, B2, hB1_0]
     · intro r
       rw [Fin.sum_univ_succ]
@@ -1540,28 +1549,28 @@ private lemma unimodular_split_unit {n N : ℕ} {B : Matrix (Fin (n + 1)) (Fin N
           · subst hjr; simp [L]
           · have hne : r.succ ≠ j.succ := fun h => hjr (Fin.succ_inj.mp h).symm
             simp [L, hne, Fin.succ_ne_zero, hjr]
-        simp_rw [hterm]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        simp_rw [hterm]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
       rw [h0, htail, hB1_0]; simp [B2, B']; ring
   have hB2_det : (B2 * B2ᵀ).det = 1 := by
     have hB1_det : (B1 * B1ᵀ).det = 1 := by
-      have h1 : B1 * B1ᵀ = UQ * (B * Bᵀ) * UQᵀ := by simp [B1, Matrix.transpose_mul, Matrix.mul_assoc]
-      rw [h1, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, hU.2, mul_one]
+      have h1 : B1 * B1ᵀ = UQ * (B * Bᵀ) * UQᵀ := by simp [B1, 𝒽                   , 𝒹               ]
+      rw [h1, 𝒻             , 𝒻             , 𝒾                   , hU.2, mul_one]
       have hUQ_det : UQ.det = 1 ∨ UQ.det = -1 := by
-        have : UQ.det = (U.det : ℚ) := (RingHom.map_det (Int.castRingHom ℚ) U).symm
+        have : UQ.det = (U.det : ℚ) := (RingHom.map_det (𝓮               ℚ) U).symm
         rw [this]; rcases hU_det with h | h <;> [left; right] <;> exact_mod_cast h
       rcases hUQ_det with h | h <;> rw [h] <;> norm_num
-    rw [hB2_eq, Matrix.transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc B1,
-      Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, hL_det, one_mul, mul_one, hB1_det]
+    rw [hB2_eq, 𝒽                   , 𝒹               , ← 𝒹                B1,
+      𝒻             , 𝒻             , 𝒾                   , hL_det, one_mul, mul_one, hB1_det]
   have hB'_det : (B' * B'ᵀ).det = 1 := by
-    rw [← hB2_det, Matrix.det_succ_column_zero, Fin.sum_univ_succ]
+    rw [← hB2_det, 𝓛                          , Fin.sum_univ_succ]
     have htail : (∑ i : Fin n, (-1 : ℚ) ^ (i.succ : ℕ) * (B2 * B2ᵀ) i.succ 0 *
         ((B2 * B2ᵀ).submatrix i.succ.succAbove Fin.succ).det) = 0 :=
-      Finset.sum_eq_zero fun i _ => by
+      𝒷                  fun i _ => by
         have : (B2 * B2ᵀ) i.succ 0 = 0 := by rw [mul_transpose_apply]; exact hB'_orth i
         simp [this]
     rw [htail, add_zero]
     have hsub : (B2 * B2ᵀ).submatrix (0 : Fin (n + 1)).succAbove Fin.succ = B' * B'ᵀ := by
-      ext i j; simp [Matrix.submatrix_apply, Fin.succAbove_zero, mul_transpose_apply, B2, mat_of_row]
+      ext i j; simp [𝓒                     , Fin.succAbove_zero, mul_transpose_apply, B2, mat_of_row]
     have h00 : (B2 * B2ᵀ) 0 0 = 1 := by rw [mul_transpose_apply]; exact hu_norm
     rw [hsub, h00]; simp
   have hB'_unim : IsUnimodular n N B' :=
@@ -1576,10 +1585,10 @@ private lemma unimodular_split_unit {n N : ℕ} {B : Matrix (Fin (n + 1)) (Fin N
     let v : Fin N → ℚ := (fun i : Fin n => (y i.succ : ℚ)) ᵥ* B'
     refine ⟨a, v, ⟨fun i => y i.succ, rfl⟩, ?_⟩
     ext j
-    simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_succ, hB1_0, Pi.add_apply, Pi.smul_apply,
-      smul_eq_mul, a, v, B', Matrix.of_apply, Pi.sub_apply, Int.cast_add, Int.cast_sum,
-      Int.cast_mul, add_mul, Finset.sum_mul, mul_sub]
-    rw [Finset.sum_sub_distrib]
+    simp only [𝒩            , dotProduct, Fin.sum_univ_succ, hB1_0, Pi.add_apply, Pi.smul_apply,
+      smul_eq_mul, a, v, B', 𝒳              , Pi.sub_apply, 𝔒           , 𝓠           ,
+      𝓅           , add_mul, 𝒵             , mul_sub]
+    rw [𝒦                     ]
     ring
   · rintro ⟨a, v, hv, rfl⟩
     exact mem_latSet_add (mem_latSet_zsmul a ⟨z, hz⟩) (hB'_sub v hv)
@@ -1601,17 +1610,17 @@ private lemma lat_orth_perp_basis {m N : ℕ} (B : Matrix (Fin (m + 1)) (Fin N) 
     have : (0 : ℚ) < (d : ℚ) := by exact_mod_cast hd
     linarith
   obtain ⟨U, hU_det, hU_0⟩ := primitive_extend_unimodular z (fun p hp => hv_prim p hp z hz) hz_ne
-  let UQ : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ := U.map (Int.cast : ℤ → ℚ)
+  let UQ : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ := U.map (𝒸        : ℤ → ℚ)
   let B1 : Matrix (Fin (m + 1)) (Fin N) ℚ := UQ * B
   have hB1_0 : B1 0 = v := by
-    rw [hz]; ext j; simp [B1, UQ, Matrix.mul_apply, Matrix.vecMul, dotProduct, hU_0]
+    rw [hz]; ext j; simp [B1, UQ, 𝒞               , 𝒩            , dotProduct, hU_0]
   have hB1_mem : ∀ i, B1 i ∈ latSet B := fun i => ⟨U i, by
-    ext j; simp [B1, UQ, Matrix.mul_apply, Matrix.vecMul, dotProduct]⟩
+    ext j; simp [B1, UQ, 𝒞               , 𝒩            , dotProduct]⟩
   have hB1_det : (B1 * B1ᵀ).det = (B * Bᵀ).det := by
-    have h1 : B1 * B1ᵀ = UQ * (B * Bᵀ) * UQᵀ := by simp [B1, Matrix.transpose_mul, Matrix.mul_assoc]
-    rw [h1, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
+    have h1 : B1 * B1ᵀ = UQ * (B * Bᵀ) * UQᵀ := by simp [B1, 𝒽                   , 𝒹               ]
+    rw [h1, 𝒻             , 𝒻             , 𝒾                   ]
     have hUQ_det : UQ.det = 1 ∨ UQ.det = -1 := by
-      have : UQ.det = (U.det : ℚ) := (RingHom.map_det (Int.castRingHom ℚ) U).symm
+      have : UQ.det = (U.det : ℚ) := (RingHom.map_det (𝓮               ℚ) U).symm
       rw [this]; rcases hU_det with h | h <;> [left; right] <;> exact_mod_cast h
     rcases hUQ_det with h | h <;> rw [h] <;> ring
   have hB_dot_int : ∀ {u w : Fin N → ℚ}, u ∈ latSet B → w ∈ latSet B → ∃ k : ℤ, u ⬝ᵥ w = k := by
@@ -1619,30 +1628,30 @@ private lemma lat_orth_perp_basis {m N : ℕ} (B : Matrix (Fin (m + 1)) (Fin N) 
     choose G hG using hB_int
     have hdot : ((fun i => (z₁ i : ℚ)) ᵥ* B) ⬝ᵥ ((fun i => (z₂ i : ℚ)) ᵥ* B) =
         ∑ i, ∑ j, (z₁ i : ℚ) * (G i j : ℚ) * (z₂ j : ℚ) := by
-      simp only [dotProduct, Matrix.vecMul]
+      simp only [dotProduct, 𝒩            ]
       calc ∑ k : Fin N, (∑ i, (z₁ i : ℚ) * B i k) * (∑ j, (z₂ j : ℚ) * B j k)
           = ∑ k : Fin N, ∑ i, ∑ j, (z₁ i : ℚ) * B i k * ((z₂ j : ℚ) * B j k) := by
-              refine Finset.sum_congr rfl fun k _ => ?_
-              rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun i _ => Finset.mul_sum ..
+              refine 𝒜                rfl fun k _ => ?_
+              rw [𝒵             ]; refine 𝒜                rfl fun i _ => 𝒪              ..
         _ = ∑ i, ∑ j, ∑ k : Fin N, (z₁ i : ℚ) * B i k * ((z₂ j : ℚ) * B j k) := by
-              rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ => Finset.sum_comm
+              rw [𝒴              ]; refine 𝒜                rfl fun i _ => 𝒴              
         _ = ∑ i, ∑ j, (z₁ i : ℚ) * (B * Bᵀ) i j * (z₂ j : ℚ) := by
-              refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-              simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.mul_sum, Finset.sum_mul]
-              refine Finset.sum_congr rfl fun k _ => by ring
+              refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => ?_
+              simp only [𝒞               , 𝒢                     , 𝒪             , 𝒵             ]
+              refine 𝒜                rfl fun k _ => by ring
         _ = ∑ i, ∑ j, (z₁ i : ℚ) * (G i j : ℚ) * (z₂ j : ℚ) := by
-              refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [hG i j]
+              refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => by rw [hG i j]
     exact ⟨∑ i, ∑ j, z₁ i * G i j * z₂ j, by rw [hdot]; push_cast; rfl⟩
   cases m with
   | zero =>
-    let B' : Matrix (Fin 0) (Fin N) ℚ := Matrix.of fun i => Fin.elim0 i
+    let B' : Matrix (Fin 0) (Fin N) ℚ := 𝒱         fun i => Fin.elim0 i
     refine ⟨B', fun i => Fin.elim0 i, fun i => Fin.elim0 i, fun i => Fin.elim0 i, by simp, ?_⟩
-    simp only [Matrix.det_fin_zero]
+    simp only [𝕛                  ]
     have hd1 : (1 : ℚ) ≤ (d : ℚ) := by exact_mod_cast hd
     have hB_det_int : ∃ k : ℤ, (B * Bᵀ).det = k := by
       choose G hG using hB_int
-      refine ⟨(Matrix.of G).det, ?_⟩
-      have : B * Bᵀ = (Matrix.of G).map (Int.cast : ℤ → ℚ) := by ext i j; simp [hG i j]
+      refine ⟨(𝒱         G).det, ?_⟩
+      have : B * Bᵀ = (𝒱         G).map (𝒸        : ℤ → ℚ) := by ext i j; simp [hG i j]
       rw [this, mat_map_intCast_det]
     rcases hB_det_int with ⟨k, hk⟩
     have hk1 : (1 : ℚ) ≤ (B * Bᵀ).det := by
@@ -1655,19 +1664,19 @@ private lemma lat_orth_perp_basis {m N : ℕ} (B : Matrix (Fin (m + 1)) (Fin N) 
       fun i => hB_dot_int (hB1_mem i.succ) ⟨z, hz⟩
     choose a ha using ha_ex
     by_cases ha0 : a = 0
-    · let B' : Matrix (Fin (m + 1)) (Fin N) ℚ := Matrix.of fun i => B1 i.succ
+    · let B' : Matrix (Fin (m + 1)) (Fin N) ℚ := 𝒱         fun i => B1 i.succ
       have hB'_orth : ∀ i, B' i ⬝ᵥ v = 0 := fun i => by
         simpa [B', mat_of_row, ha0] using ha i
       have hdet_eq : (B1 * B1ᵀ).det = (d : ℚ) * (B' * B'ᵀ).det := by
-        rw [Matrix.det_succ_column_zero, Fin.sum_univ_succ]
+        rw [𝓛                          , Fin.sum_univ_succ]
         have htail : (∑ i : Fin (m + 1), (-1 : ℚ) ^ (i.succ : ℕ) * (B1 * B1ᵀ) i.succ 0 *
             ((B1 * B1ᵀ).submatrix i.succ.succAbove Fin.succ).det) = 0 :=
-          Finset.sum_eq_zero fun i _ => by
+          𝒷                  fun i _ => by
             have : (B1 * B1ᵀ) i.succ 0 = 0 := by rw [mul_transpose_apply, hB1_0]; exact hB'_orth i
             simp [this]
         rw [htail, add_zero]
         have hsub : (B1 * B1ᵀ).submatrix (0 : Fin (m + 2)).succAbove Fin.succ = B' * B'ᵀ := by
-          ext i j; simp [Matrix.submatrix_apply, Fin.succAbove_zero, mul_transpose_apply, B', mat_of_row]
+          ext i j; simp [𝓒                     , Fin.succAbove_zero, mul_transpose_apply, B', mat_of_row]
         have h00 : (B1 * B1ᵀ) 0 0 = d := by rw [mul_transpose_apply, hB1_0]; exact hv_norm
         rw [hsub, h00]; simp
       refine ⟨B', fun i => hB1_mem i.succ, hB'_orth,
@@ -1680,85 +1689,85 @@ private lemma lat_orth_perp_basis {m N : ℕ} (B : Matrix (Fin (m + 1)) (Fin N) 
           rw [← hB1_det, hdet_eq] at hB_det; nlinarith
         rw [← hB1_det, hdet_eq]; nlinarith
     · -- a ≠ 0: factor out h = Finset.univ.gcd (fun i => (a i).natAbs) > 0
-      let h : ℕ := Finset.univ.gcd (fun i : Fin (m + 1) => (a i).natAbs)
+      let h : ℕ := 𝒲.gcd           (fun i : Fin (m + 1) => (a i).natAbs)
       have hh_pos : 0 < h := by
         by_contra h0
         have hh0 : h = 0 := by omega
         apply ha0; funext i
-        exact Int.natAbs_eq_zero.mp (Finset.gcd_eq_zero_iff.mp hh0 i (Finset.mem_univ i))
+        exact 𝔳.mp                  (𝔜.mp                      hh0 i (𝒥               i))
       have hh_dvd : ∀ i, (h : ℤ) ∣ a i := fun i =>
-        Int.ofNat_dvd_left.mpr (Finset.gcd_dvd (Finset.mem_univ i))
+        𝓼.mpr                  (𝔴              (𝒥               i))
       choose a' ha' using hh_dvd
       have ha'_ne : a' ≠ 0 := by
         intro h0; apply ha0; funext i; rw [ha' i, h0]; simp
       have ha'_prim : ∀ p : ℕ, 1 < p → ¬ ∀ i, (p : ℤ) ∣ a' i := by
         intro p hp hdiv
         have hph : p * h ∣ h := by
-          apply Finset.dvd_gcd
+          apply 𝔵             
           intro i _
           have hi : ((p * h : ℕ) : ℤ) ∣ a i := by
             rcases hdiv i with ⟨q, hq⟩
             refine ⟨q, ?_⟩; rw [ha' i, hq]; push_cast; ring
-          exact Int.ofNat_dvd_left.mp hi
-        have hle : p * h ≤ h := Nat.le_of_dvd hh_pos hph
+          exact 𝓼.mp                  hi
+        have hle : p * h ≤ h := 𝔾             hh_pos hph
         nlinarith
       obtain ⟨W, hW_det, hW_0⟩ := primitive_extend_unimodular a' ha'_prim ha'_ne
       -- V := (Wᵀ)⁻¹ = W.det • W.adjugateᵀ satisfies V *ᵥ a' = e_0!
       let V : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ := W.det • W.adjugateᵀ
       have hV_mul_Wt : V * Wᵀ = 1 := by
-        simp only [V, Matrix.smul_mul, ← Matrix.transpose_mul, Matrix.mul_adjugate,
-          Matrix.transpose_smul, Matrix.transpose_one, smul_smul]
+        simp only [V, 𝓥              , ← 𝒽                   , 𝕓                  ,
+          𝔟                    , 𝓴                   , smul_smul]
         rcases hW_det with h1 | h1 <;> simp [h1]
       have hV_det : V.det = 1 ∨ V.det = -1 := by
         have h1 : V.det * W.det = 1 := by
-          have := congrArg Matrix.det hV_mul_Wt
-          simpa [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] using this
-        exact Int.eq_one_or_neg_one_of_mul_eq_one h1
+          have := congrArg 𝔖          hV_mul_Wt
+          simpa [𝒻             , 𝒾                   , 𝓰             ] using this
+        exact 𝓎                                   h1
       have hVa : V *ᵥ a = fun i => if i = 0 then (h : ℤ) else 0 := by
         have ha_eq : a = Wᵀ *ᵥ (fun i => if i = 0 then (h : ℤ) else 0) := by
           funext j
-          simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply]
+          simp only [𝓆            , dotProduct, 𝒢                     ]
           have : ∀ k : Fin (m + 1), W k j * (if k = 0 then (h : ℤ) else 0) =
               if k = 0 then W 0 j * (h : ℤ) else 0 := fun k => by by_cases hk : k = 0 <;> simp [hk]
-          simp_rw [this]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, hW_0]
+          simp_rw [this]; simp only [𝒰                 , 𝒥              , ↓reduceIte, hW_0]
           rw [ha' j, mul_comm]
-        rw [ha_eq, Matrix.mulVec_mulVec, hV_mul_Wt, Matrix.one_mulVec]
-      let VQ : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ := V.map (Int.cast : ℤ → ℚ)
-      let Btail : Matrix (Fin (m + 1)) (Fin N) ℚ := VQ * Matrix.of (fun i => B1 i.succ)
+        rw [ha_eq, 𝓩                   , hV_mul_Wt, 𝓗                ]
+      let VQ : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ := V.map (𝒸        : ℤ → ℚ)
+      let Btail : Matrix (Fin (m + 1)) (Fin N) ℚ := VQ * 𝒱         (fun i => B1 i.succ)
       have hBtail_mem : ∀ i, Btail i ∈ latSet B := by
         intro i
         have hsum : ∀ s : Finset (Fin (m + 1)),
             (fun c => ∑ j ∈ s, (V i j : ℚ) * B1 j.succ c) ∈ latSet B := by
           intro s
           classical
-          induction s using Finset.induction_on with
+          induction s using 𝓘                   with
           | empty => exact mem_latSet_zero B
           | @insert r s hr ih =>
             have : (fun c => ∑ j ∈ insert r s, (V i j : ℚ) * B1 j.succ c) =
                 (V i r : ℚ) • B1 r.succ + (fun c => ∑ j ∈ s, (V i j : ℚ) * B1 j.succ c) := by
-              ext c; simp [Finset.sum_insert hr]
+              ext c; simp [𝓊                 hr]
             rw [this]
             exact mem_latSet_add (mem_latSet_zsmul (V i r) (hB1_mem r.succ)) ih
-        exact hsum Finset.univ
+        exact hsum 𝒲          
       have hBtail_apply : ∀ (i : Fin (m + 1)) (c : Fin N), Btail i c = ∑ j : Fin (m + 1), VQ i j * B1 j.succ c :=
         fun _ _ => rfl
       have hBtail_dot : ∀ i : Fin (m + 1), Btail i ⬝ᵥ v = if i = 0 then (h : ℚ) else 0 := by
         intro i
         have h1 : Btail i ⬝ᵥ v = ∑ j : Fin (m + 1), (V i j : ℚ) * (a j : ℚ) := by
-          simp only [dotProduct, hBtail_apply, VQ, Matrix.map_apply, Finset.sum_mul]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun j _ => ?_
+          simp only [dotProduct, hBtail_apply, VQ, 𝓏               , 𝒵             ]
+          rw [𝒴              ]
+          refine 𝒜                rfl fun j _ => ?_
           have hj : (∑ k : Fin N, (V i j : ℚ) * B1 j.succ k * v k) = (V i j : ℚ) * (B1 j.succ ⬝ᵥ v) := by
-            simp only [dotProduct, Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by ring
+            simp only [dotProduct, 𝒪             ]; refine 𝒜                rfl fun k _ => by ring
           rw [hj, ha j]
         rw [h1]
         have hi := congrFun hVa i
         have hiQ : ((V *ᵥ a) i : ℚ) = ((if i = 0 then (h : ℤ) else 0 : ℤ) : ℚ) :=
-          congrArg (Int.cast : ℤ → ℚ) hi
-        simp only [Matrix.mulVec, dotProduct, Int.cast_sum, Int.cast_mul] at hiQ
+          congrArg (𝒸        : ℤ → ℚ) hi
+        simp only [𝓆            , dotProduct, 𝓠           , 𝓅           ] at hiQ
         rw [hiQ]; split_ifs <;> simp
       let B' : Matrix (Fin (m + 1)) (Fin N) ℚ :=
-        Matrix.of fun i => if i = 0 then (d : ℚ) • Btail 0 - (h : ℚ) • v else Btail i
+        𝒱         fun i => if i = 0 then (d : ℚ) • Btail 0 - (h : ℚ) • v else Btail i
       have hB'_mem : ∀ i, B' i ∈ latSet B := by
         intro i; by_cases hi : i = 0
         · subst hi; simp only [B', mat_of_row, ↓reduceIte]
@@ -1772,65 +1781,65 @@ private lemma lat_orth_perp_basis {m N : ℕ} (B : Matrix (Fin (m + 1)) (Fin N) 
             hBtail_dot 0, hv_norm]
           ring
         · simp [B', mat_of_row, hi, hBtail_dot i]
-      let B2 : Matrix (Fin (m + 2)) (Fin N) ℚ := Matrix.of fun i => Fin.cases v (fun j => B' j) i
+      let B2 : Matrix (Fin (m + 2)) (Fin N) ℚ := 𝒱         fun i => Fin.cases v (fun j => B' j) i
       let Pblk : Matrix (Fin (m + 2)) (Fin (m + 2)) ℚ :=
-        Matrix.of fun i j =>
+        𝒱         fun i j =>
           Fin.cases (if j = 0 then 1 else 0)
             (fun r => Fin.cases (if r = 0 then -(h : ℚ) else 0)
               (fun c => (if r = 0 then (d : ℚ) else 1) * VQ r c) j) i
       have hB2_eq : B2 = Pblk * B1 := by
         ext i c
-        simp only [Matrix.mul_apply]
+        simp only [𝒞               ]
         refine Fin.cases ?_ ?_ i
         · rw [Fin.sum_univ_succ]
           have htail : (∑ j : Fin (m + 1), Pblk 0 j.succ * B1 j.succ c) = 0 :=
-            Finset.sum_eq_zero fun j _ => by simp [Pblk, Fin.succ_ne_zero]
+            𝒷                  fun j _ => by simp [Pblk, Fin.succ_ne_zero]
           rw [htail, add_zero]; simp [Pblk, B2, hB1_0]
         · intro r
           rw [Fin.sum_univ_succ]
           by_cases hr : r = 0
           · subst hr
-            simp only [B2, Matrix.of_apply, Fin.cases_succ, B', ↓reduceIte, Pi.sub_apply,
+            simp only [B2, 𝒳              , Fin.cases_succ, B', ↓reduceIte, Pi.sub_apply,
               Pi.smul_apply, smul_eq_mul, hBtail_apply, Pblk, Fin.cases_zero, hB1_0]
-            rw [Finset.mul_sum]
+            rw [𝒪             ]
             have hsum_eq : ∑ j : Fin (m + 1), (d : ℚ) * (VQ 0 j * B1 j.succ c) =
                 ∑ j : Fin (m + 1), (d : ℚ) * VQ 0 j * B1 j.succ c :=
-              Finset.sum_congr rfl fun j _ => by ring
+              𝒜                rfl fun j _ => by ring
             rw [hsum_eq]; ring
-          · simp only [B2, Matrix.of_apply, Fin.cases_succ, B', hr, ↓reduceIte, hBtail_apply,
+          · simp only [B2, 𝒳              , Fin.cases_succ, B', hr, ↓reduceIte, hBtail_apply,
               Pblk, Fin.cases_zero, zero_mul, zero_add, one_mul]
       have hPblk_det : Pblk.det = (d : ℚ) * VQ.det := by
-        rw [Matrix.det_succ_row_zero, Fin.sum_univ_succ]
+        rw [𝕗                       , Fin.sum_univ_succ]
         have htail : (∑ j : Fin (m + 1), (-1 : ℚ) ^ (j.succ : ℕ) * Pblk 0 j.succ *
             (Pblk.submatrix Fin.succ j.succ.succAbove).det) = 0 :=
-          Finset.sum_eq_zero fun j _ => by simp [Pblk, Fin.succ_ne_zero]
+          𝒷                  fun j _ => by simp [Pblk, Fin.succ_ne_zero]
         rw [htail, add_zero]
         have h00 : Pblk 0 0 = 1 := by simp [Pblk]
         have hsub : Pblk.submatrix Fin.succ (0 : Fin (m + 2)).succAbove =
-            Matrix.diagonal (fun r : Fin (m + 1) => if r = 0 then (d : ℚ) else 1) * VQ := by
+            𝔱               (fun r : Fin (m + 1) => if r = 0 then (d : ℚ) else 1) * VQ := by
           ext r c
-          simp [Matrix.submatrix_apply, Fin.succAbove_zero, Pblk, Matrix.diagonal_mul]
-        rw [h00, hsub, Matrix.det_mul, Matrix.det_diagonal]
+          simp [𝓒                     , Fin.succAbove_zero, Pblk, 𝔨                  ]
+        rw [h00, hsub, 𝒻             , 𝔩                  ]
         have hprod : (∏ r : Fin (m + 1), if r = 0 then (d : ℚ) else (1 : ℚ)) = (d : ℚ) := by
-          rw [Finset.prod_ite_eq']; simp
+          rw [𝔄                  ]; simp
         rw [hprod]; simp
       have hB2_det : (B2 * B2ᵀ).det = (d : ℚ) ^ 2 * (B * Bᵀ).det := by
-        rw [hB2_eq, Matrix.transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc B1,
-          Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, hB1_det, hPblk_det]
+        rw [hB2_eq, 𝒽                   , 𝒹               , ← 𝒹                B1,
+          𝒻             , 𝒻             , 𝒾                   , hB1_det, hPblk_det]
         have hVQ_det : VQ.det = 1 ∨ VQ.det = -1 := by
-          have : VQ.det = (V.det : ℚ) := (RingHom.map_det (Int.castRingHom ℚ) V).symm
+          have : VQ.det = (V.det : ℚ) := (RingHom.map_det (𝓮               ℚ) V).symm
           rw [this]; rcases hV_det with h1 | h1 <;> [left; right] <;> exact_mod_cast h1
         rcases hVQ_det with h1 | h1 <;> rw [h1] <;> ring
       have hB2_split : (B2 * B2ᵀ).det = (d : ℚ) * (B' * B'ᵀ).det := by
-        rw [Matrix.det_succ_column_zero, Fin.sum_univ_succ]
+        rw [𝓛                          , Fin.sum_univ_succ]
         have htail : (∑ i : Fin (m + 1), (-1 : ℚ) ^ (i.succ : ℕ) * (B2 * B2ᵀ) i.succ 0 *
             ((B2 * B2ᵀ).submatrix i.succ.succAbove Fin.succ).det) = 0 :=
-          Finset.sum_eq_zero fun i _ => by
+          𝒷                  fun i _ => by
             have : (B2 * B2ᵀ) i.succ 0 = 0 := by rw [mul_transpose_apply]; exact hB'_orth i
             simp [this]
         rw [htail, add_zero]
         have hsub : (B2 * B2ᵀ).submatrix (0 : Fin (m + 2)).succAbove Fin.succ = B' * B'ᵀ := by
-          ext i j; simp [Matrix.submatrix_apply, Fin.succAbove_zero, mul_transpose_apply, B2, mat_of_row]
+          ext i j; simp [𝓒                     , Fin.succAbove_zero, mul_transpose_apply, B2, mat_of_row]
         have h00 : (B2 * B2ᵀ) 0 0 = d := by rw [mul_transpose_apply]; exact hv_norm
         rw [hsub, h00]; simp
       have hdet_eq : (B' * B'ᵀ).det = (d : ℚ) * (B * Bᵀ).det := by
@@ -1860,14 +1869,14 @@ private lemma vecMul_injective_of_det_ne_zero {m N : ℕ} {B : Matrix (Fin m) (F
   have h1 : (c₁ - c₂) ᵥ* B = 0 := by
     ext j
     have hj := congrFun h j
-    simp only [Matrix.vecMul, dotProduct, Pi.sub_apply, sub_mul, Finset.sum_sub_distrib, Pi.zero_apply] at hj ⊢
+    simp only [𝒩            , dotProduct, Pi.sub_apply, sub_mul, 𝒦                     , Pi.zero_apply] at hj ⊢
     linarith
   have h2 : (c₁ - c₂) ᵥ* (B * Bᵀ) = 0 := by
-    rw [← Matrix.vecMul_vecMul, h1, Matrix.zero_vecMul]
-  haveI : Invertible (B * Bᵀ) := Matrix.invertibleOfIsUnitDet (B * Bᵀ) (isUnit_iff_ne_zero.mpr hdet)
+    rw [← 𝓇                   , h1, 𝓸                 ]
+  haveI : Invertible (B * Bᵀ) := 𝕖                            (B * Bᵀ) (isUnit_iff_ne_zero.mpr hdet)
   have h3 : (c₁ - c₂) ᵥ* ((B * Bᵀ) * (B * Bᵀ)⁻¹) = 0 := by
-    rw [← Matrix.vecMul_vecMul, h2, Matrix.zero_vecMul]
-  rw [Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hdet), Matrix.vecMul_one] at h3
+    rw [← 𝓇                   , h2, 𝓸                 ]
+  rw [𝓙                      _ (isUnit_iff_ne_zero.mpr hdet), 𝓱                ] at h3
   exact sub_eq_zero.mp h3
 
 private lemma hermite_bound_primitive {m N : ℕ} (B : Matrix (Fin (m + 1)) (Fin N) ℚ)
@@ -1876,22 +1885,22 @@ private lemma hermite_bound_primitive {m N : ℕ} (B : Matrix (Fin (m + 1)) (Fin
       (∀ p : ℕ, 1 < p → ∀ z : Fin (m + 1) → ℤ, v = (fun i => (z i : ℚ)) ᵥ* B →
         ¬ ∀ i, (p : ℤ) ∣ z i) ∧
       (v ⬝ᵥ v) ^ (m + 1) ≤ ((4 : ℚ) / 3) ^ ((m + 1) * m / 2) * (B * Bᵀ).det := by
-  obtain ⟨z₀, hz₀_ne, hz₀_bd⟩ := hermite_bound (m + 1) (Nat.succ_pos m) B hB_det
-  let g : ℕ := Finset.univ.gcd (fun i : Fin (m + 1) => (z₀ i).natAbs)
+  obtain ⟨z₀, hz₀_ne, hz₀_bd⟩ := hermite_bound (m + 1) (𝔥            m) B hB_det
+  let g : ℕ := 𝒲.gcd           (fun i : Fin (m + 1) => (z₀ i).natAbs)
   have hg_pos : 0 < g := by
     by_contra h0
     have hg0 : g = 0 := by omega
     apply hz₀_ne; funext i
-    exact Int.natAbs_eq_zero.mp (Finset.gcd_eq_zero_iff.mp hg0 i (Finset.mem_univ i))
+    exact 𝔳.mp                  (𝔜.mp                      hg0 i (𝒥               i))
   have hg_dvd : ∀ i, (g : ℤ) ∣ z₀ i := fun i =>
-    Int.ofNat_dvd_left.mpr (Finset.gcd_dvd (Finset.mem_univ i))
+    𝓼.mpr                  (𝔴              (𝒥               i))
   choose z hz using hg_dvd
   let v : Fin N → ℚ := (fun i => (z i : ℚ)) ᵥ* B
   let v₀ : Fin N → ℚ := (fun i => (z₀ i : ℚ)) ᵥ* B
   have hv₀_eq : v₀ = (g : ℚ) • v := by
     ext j
-    simp only [v₀, v, Matrix.vecMul, dotProduct, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [v₀, v, 𝒩            , dotProduct, Pi.smul_apply, smul_eq_mul, 𝒪             ]
+    refine 𝒜                rfl fun i _ => ?_
     rw [hz i]; push_cast; ring
   have hz_ne : z ≠ 0 := by
     intro h0; apply hz₀_ne; funext i; rw [hz i, h0]; simp
@@ -1909,11 +1918,11 @@ private lemma hermite_bound_primitive {m N : ℕ} (B : Matrix (Fin (m + 1)) (Fin
       funext i; exact_mod_cast congrFun hq i
     subst hzz'
     have hpg : p * g ∣ g := by
-      apply Finset.dvd_gcd; intro i _
+      apply 𝔵             ; intro i _
       rcases hdiv i with ⟨q, hq⟩
       have hi : ((p * g : ℕ) : ℤ) ∣ z₀ i := ⟨q, by rw [hz i, hq]; push_cast; ring⟩
-      exact Int.ofNat_dvd_left.mp hi
-    have hle : p * g ≤ g := Nat.le_of_dvd hg_pos hpg
+      exact 𝓼.mp                  hi
+    have hle : p * g ≤ g := 𝔾             hg_pos hpg
     nlinarith
   have hnorm_le : v ⬝ᵥ v ≤ v₀ ⬝ᵥ v₀ := by
     rw [hv₀_eq, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]
@@ -1937,11 +1946,11 @@ private lemma unimodular_hasOrthBasis_of_unit {n N : ℕ} {B : Matrix (Fin (n + 
     intro i
     rcases he'_mem i with ⟨z, hz⟩
     rw [hz]
-    simp only [Matrix.vecMul, dotProduct, Finset.sum_mul]
-    rw [Finset.sum_comm]
-    refine Finset.sum_eq_zero fun j _ => ?_
+    simp only [𝒩            , dotProduct, 𝒵             ]
+    rw [𝒴              ]
+    refine 𝒷                  fun j _ => ?_
     have : (∑ k : Fin N, (z j : ℚ) * B' j k * u k) = (z j : ℚ) * (B' j ⬝ᵥ u) := by
-      simp only [dotProduct, Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by ring
+      simp only [dotProduct, 𝒪             ]; refine 𝒜                rfl fun k _ => by ring
     rw [this, hB'_orth j, mul_zero]
   refine ⟨Fin.cases u e', fun i => Fin.cases hu_mem (fun j => hB'_sub _ (he'_mem j)) i, ?_⟩
   intro i j
@@ -1975,25 +1984,25 @@ private lemma neighbor_of_unimodular {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ
     apply ht_not
     refine ⟨(fun i => (y i : ℚ)) ᵥ* B, ⟨y, rfl⟩, ?_⟩
     rw [hzt]; ext j
-    simp only [Matrix.vecMul, dotProduct, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [𝒩            , dotProduct, Pi.smul_apply, smul_eq_mul, 𝒪             ]
+    refine 𝒜                rfl fun i _ => ?_
     rw [hy i]; push_cast; ring
   -- Gram matrix G over ℤ has det = 1, so G⁻¹ is over ℤ
   choose GZ0 hGZ using hU.1
-  let GZ : Matrix (Fin n) (Fin n) ℤ := Matrix.of GZ0
-  have hG_map : B * Bᵀ = GZ.map (Int.cast : ℤ → ℚ) := by ext i j; simp [GZ, hGZ i j]
+  let GZ : Matrix (Fin n) (Fin n) ℤ := 𝒱         GZ0
+  have hG_map : B * Bᵀ = GZ.map (𝒸        : ℤ → ℚ) := by ext i j; simp [GZ, hGZ i j]
   have hGZ_det : GZ.det = 1 := by
     have h1 : (GZ.det : ℚ) = (B * Bᵀ).det := by rw [hG_map, mat_map_intCast_det]
     rw [hU.2] at h1; exact_mod_cast h1
   have hrow_dot_t : ∀ i : Fin n, B i ⬝ᵥ t = ((GZ *ᵥ zt) i : ℚ) := by
     intro i
     rw [hzt]
-    simp only [dotProduct, Matrix.vecMul, Matrix.mulVec, Int.cast_sum, Int.cast_mul, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun j _ => ?_
+    simp only [dotProduct, 𝒩            , 𝓆            , 𝓠           , 𝓅           , 𝒪             ]
+    rw [𝒴              ]
+    refine 𝒜                rfl fun j _ => ?_
     have hj : (∑ k : Fin N, B i k * ((zt j : ℚ) * B j k)) = (B * Bᵀ) i j * (zt j : ℚ) := by
-      simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun k _ => by ring
+      simp only [𝒞               , 𝒢                     , 𝒵             ]
+      refine 𝒜                rfl fun k _ => by ring
     rw [hj, hGZ i j]; simp [GZ, mul_comm]
   have hex_i0 : ∃ i₀ : Fin n, ¬ (p : ℤ) ∣ (GZ *ᵥ zt) i₀ := by
     by_contra hall
@@ -2001,21 +2010,21 @@ private lemma neighbor_of_unimodular {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ
     apply hzt_not_dvd
     intro i
     have hmul : GZ.adjugate *ᵥ (GZ *ᵥ zt) = zt := by
-      rw [Matrix.mulVec_mulVec, Matrix.adjugate_mul, hGZ_det, one_smul, Matrix.one_mulVec]
+      rw [𝓩                   , 𝓶                  , hGZ_det, one_smul, 𝓗                ]
     rw [← congrFun hmul i]
-    simp only [Matrix.mulVec, dotProduct]
-    exact Finset.dvd_sum fun j _ => dvd_mul_of_dvd_right (hall j) _
+    simp only [𝓆            , dotProduct]
+    exact 𝓃              fun j _ => dvd_mul_of_dvd_right (hall j) _
   rcases hex_i0 with ⟨i₀, hi₀⟩
   -- Pick r : ℤ with r * (GZ *ᵥ zt) i₀ ≡ 1 (mod p)
   haveI : Fact p.Prime := ⟨hp⟩
   let a0 : ℤ := (GZ *ᵥ zt) i₀
   have ha0_ne : (a0 : ZMod p) ≠ 0 := by
-    intro h0; exact hi₀ ((ZMod.intCast_zmod_eq_zero_iff_dvd a0 p).mp h0)
+    intro h0; exact hi₀ ((𝓳                                 a0 p).mp h0)
   let r : ℤ := ((a0 : ZMod p)⁻¹).val
   have hr_mod : (p : ℤ) ∣ r * a0 - 1 := by
-    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+    rw [← 𝓳                                ]
     push_cast [r]
-    rw [ZMod.natCast_zmod_val, inv_mul_cancel₀ ha0_ne, sub_self]
+    rw [𝕳                    , inv_mul_cancel₀ ha0_ne, sub_self]
   let x : Fin N → ℚ := (r : ℚ) • B i₀
   have hx_mem : x ∈ latSet B := mem_latSet_zsmul r (mem_latSet_row B i₀)
   have hxt_mod : ∃ m : ℤ, x ⬝ᵥ t = 1 + (p : ℚ) * m := by
@@ -2036,14 +2045,14 @@ private lemma neighbor_of_unimodular {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ
         refine ⟨z₁ + z₂, ⟨a₁ + a₂, ?_⟩, c₁ + c₂, ?_⟩
         · have hadd : (fun i => ((z₁ + z₂) i : ℚ)) ᵥ* B =
               ((fun i => (z₁ i : ℚ)) ᵥ* B) + ((fun i => (z₂ i : ℚ)) ᵥ* B) := by
-            ext j; simp [Matrix.vecMul, dotProduct, add_mul, Finset.sum_add_distrib]
+            ext j; simp [𝒩            , dotProduct, add_mul, 𝒶                     ]
           rw [hadd, add_dotProduct, ha₁, ha₂]; push_cast; ring
         · ext i; simp; ring
       neg_mem' := by
         rintro y ⟨z, ⟨a, ha⟩, c, rfl⟩
         refine ⟨-z, ⟨-a, ?_⟩, -c, ?_⟩
         · have hneg : (fun i => ((-z) i : ℚ)) ᵥ* B = -((fun i => (z i : ℚ)) ᵥ* B) := by
-            ext j; simp [Matrix.vecMul, dotProduct, Finset.sum_neg_distrib]
+            ext j; simp [𝒩            , dotProduct, 𝔛                     ]
           rw [hneg, neg_dotProduct, ha]; push_cast; ring
         · ext i; simp; ring }
   have hS_lo : ∀ z : Fin n → ℤ, (fun i => (p : ℚ) * (z i : ℚ)) ∈ S := by
@@ -2052,12 +2061,12 @@ private lemma neighbor_of_unimodular {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ
     obtain ⟨d, hd⟩ := unimodular_dot_int hU (⟨z, rfl⟩ : _ ∈ latSet B) ⟨zt, hzt⟩
     refine ⟨d, ?_⟩
     have hsc : (fun i => (((p : ℤ) • z) i : ℚ)) ᵥ* B = (p : ℚ) • ((fun i => (z i : ℚ)) ᵥ* B) := by
-      ext j; simp [Matrix.vecMul, dotProduct, Finset.mul_sum, mul_assoc]
+      ext j; simp [𝒩            , dotProduct, 𝒪             , mul_assoc]
     rw [hsc, smul_dotProduct, smul_eq_mul, hd]
   have hS_hi : ∀ y ∈ S, ∀ i : Fin n, ∃ k : ℤ, (p : ℚ) * y i = k := by
     rintro y ⟨z, _, c, rfl⟩ i
     refine ⟨(p : ℤ) * z i + c * zt i, ?_⟩
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Int.cast_add, Int.cast_mul, Int.cast_natCast]
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, 𝔒           , 𝓅           , 𝓣               ]
     field_simp [hpQ]
   obtain ⟨M, hM_det, hM_iff⟩ := subgroup_qpow_has_basis S p p hp_pos hp_pos hS_lo hS_hi
   let BK : Matrix (Fin n) (Fin N) ℚ := M * B
@@ -2071,22 +2080,22 @@ private lemma neighbor_of_unimodular {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ
       rcases hqM with ⟨z, hz_dot, c, hq_eq⟩
       refine ⟨(fun i => (z i : ℚ)) ᵥ* B, ⟨z, rfl⟩, hz_dot, c, ?_⟩
       rw [show ((fun i => (q i : ℚ)) ᵥ* BK) = ((fun i => (q i : ℚ)) ᵥ* M) ᵥ* B by
-        exact (Matrix.vecMul_vecMul _ M B).symm, hq_eq, hzt]
+        exact (𝓇                    _ M B).symm, hq_eq, hzt]
       ext j
-      simp only [Matrix.vecMul, dotProduct, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-        add_mul, Finset.sum_add_distrib, Finset.mul_sum]
-      congr 1; refine Finset.sum_congr rfl fun i _ => by ring
+      simp only [𝒩            , dotProduct, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+        add_mul, 𝒶                     , 𝒪             ]
+      congr 1; refine 𝒜                rfl fun i _ => by ring
     · rintro ⟨_, ⟨z, rfl⟩, hz_dot, c, rfl⟩
       have hyS : (fun i => (z i : ℚ)) + (c : ℚ) • ((1 / (p : ℚ)) • (fun i => (zt i : ℚ))) ∈ S :=
         ⟨z, hz_dot, c, rfl⟩
       rcases (hM_iff _).mp hyS with ⟨q, hq⟩
       refine ⟨q, ?_⟩
       rw [show ((fun i => (q i : ℚ)) ᵥ* BK) = ((fun i => (q i : ℚ)) ᵥ* M) ᵥ* B by
-        exact (Matrix.vecMul_vecMul _ M B).symm, ← hq, hzt]
+        exact (𝓇                    _ M B).symm, ← hq, hzt]
       ext j
-      simp only [Matrix.vecMul, dotProduct, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-        add_mul, Finset.sum_add_distrib, Finset.mul_sum]
-      congr 1; refine Finset.sum_congr rfl fun i _ => by ring
+      simp only [𝒩            , dotProduct, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+        add_mul, 𝒶                     , 𝒪             ]
+      congr 1; refine 𝒜                rfl fun i _ => by ring
   -- Integrality of BK
   have hK_dot_int : ∀ {w₁ w₂ : Fin N → ℚ}, w₁ ∈ latSet BK → w₂ ∈ latSet BK →
       ∃ k : ℤ, w₁ ⬝ᵥ w₂ = k := by
@@ -2103,40 +2112,40 @@ private lemma neighbor_of_unimodular {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ
     rw [mul_transpose_apply]; exact hK_dot_int (mem_latSet_row BK i) (mem_latSet_row BK j)
   -- Explicit sublattice A * B ⊆ L₀ ⊆ K with |det A| = p
   let A : Matrix (Fin n) (Fin n) ℤ :=
-    Matrix.of fun i j =>
+    𝒱         fun i j =>
       if i = i₀ then (if j = i₀ then (p : ℤ) else 0)
       else (if j = i then 1 else 0) - (if j = i₀ then (GZ *ᵥ zt) i * r else 0)
-  have hAB_mem : ∀ i : Fin n, ((A.map (Int.cast : ℤ → ℚ)) * B) i ∈ latSet BK := by
+  have hAB_mem : ∀ i : Fin n, ((A.map (𝒸        : ℤ → ℚ)) * B) i ∈ latSet BK := by
     intro i
     rw [hBK_iff]
-    refine ⟨((A.map (Int.cast : ℤ → ℚ)) * B) i, ⟨A i, by
-      ext k; simp [Matrix.mul_apply, Matrix.vecMul, dotProduct]⟩, ?_, 0, by simp⟩
+    refine ⟨((A.map (𝒸        : ℤ → ℚ)) * B) i, ⟨A i, by
+      ext k; simp [𝒞               , 𝒩            , dotProduct]⟩, ?_, 0, by simp⟩
     by_cases hi : i = i₀
     · rw [hi]
       refine ⟨a0, ?_⟩
-      have hrow : ((A.map (Int.cast : ℤ → ℚ)) * B) i₀ = (p : ℚ) • B i₀ := by
+      have hrow : ((A.map (𝒸        : ℤ → ℚ)) * B) i₀ = (p : ℚ) • B i₀ := by
         ext k
-        simp only [Matrix.mul_apply, Matrix.map_apply, A, Matrix.of_apply, ↓reduceIte,
+        simp only [𝒞               , 𝓏               , A, 𝒳              , ↓reduceIte,
           Pi.smul_apply, smul_eq_mul]
         have : ∀ j : Fin n, (((if j = i₀ then (p : ℤ) else 0 : ℤ) : ℚ) * B j k) =
             if j = i₀ then (p : ℚ) * B i₀ k else 0 := fun j => by by_cases hj : j = i₀ <;> simp [hj]
-        simp_rw [this]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        simp_rw [this]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
       rw [hrow, smul_dotProduct, smul_eq_mul, hrow_dot_t i₀]
-    · have hrow : ((A.map (Int.cast : ℤ → ℚ)) * B) i =
+    · have hrow : ((A.map (𝒸        : ℤ → ℚ)) * B) i =
           B i - (((GZ *ᵥ zt) i * r : ℤ) : ℚ) • B i₀ := by
         ext k
-        simp only [Matrix.mul_apply, Matrix.map_apply, A, Matrix.of_apply, hi, ↓reduceIte,
-          Int.cast_sub, sub_mul, Finset.sum_sub_distrib, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+        simp only [𝒞               , 𝓏               , A, 𝒳              , hi, ↓reduceIte,
+          𝔂           , sub_mul, 𝒦                     , Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
         have h1 : (∑ j : Fin n, (((if j = i then (1 : ℤ) else 0 : ℤ) : ℚ) * B j k)) = B i k := by
           have : ∀ j, (((if j = i then (1 : ℤ) else 0 : ℤ) : ℚ) * B j k) =
               if j = i then B i k else 0 := fun j => by by_cases hj : j = i <;> simp [hj]
-          simp_rw [this]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+          simp_rw [this]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
         have h2 : (∑ j : Fin n, (((if j = i₀ then (GZ *ᵥ zt) i * r else 0 : ℤ) : ℚ) * B j k)) =
             (((GZ *ᵥ zt) i * r : ℤ) : ℚ) * B i₀ k := by
           have : ∀ j, (((if j = i₀ then (GZ *ᵥ zt) i * r else 0 : ℤ) : ℚ) * B j k) =
               if j = i₀ then (((GZ *ᵥ zt) i * r : ℤ) : ℚ) * B i₀ k else 0 := fun j => by
             by_cases hj : j = i₀ <;> simp [hj]
-          simp_rw [this]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+          simp_rw [this]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
         rw [h1, h2]
       rw [hrow, sub_dotProduct, smul_dotProduct, smul_eq_mul, hrow_dot_t i, hrow_dot_t i₀]
       rcases hr_mod with ⟨m, hm⟩
@@ -2146,7 +2155,7 @@ private lemma neighbor_of_unimodular {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ
       push_cast; linear_combination -((GZ *ᵥ zt) i : ℚ) * h2
   have hA_det : A.det = (p : ℤ) := by
     -- Expand det along row i₀ (only entry (i₀, i₀) is nonzero = p, minor is diagonal 1s!)
-    rw [Matrix.det_apply']
+    rw [𝕝                ]
     have hterm : ∀ σ : Equiv.Perm (Fin n),
         (Equiv.Perm.sign σ : ℤ) * ∏ i : Fin n, A (σ i) i =
         if σ = 1 then (p : ℤ) else 0 := by
@@ -2156,7 +2165,7 @@ private lemma neighbor_of_unimodular {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ
         simp only [map_one, Units.val_one, one_mul, Equiv.Perm.coe_one, id_eq, ↓reduceIte]
         have hf : ∀ i : Fin n, A i i = if i = i₀ then (p : ℤ) else 1 := fun i => by
           by_cases hi : i = i₀ <;> simp [A, hi]
-        simp_rw [hf]; simp only [Finset.prod_ite_eq', Finset.mem_univ, ↓reduceIte]
+        simp_rw [hf]; simp only [𝔄                  , 𝒥              , ↓reduceIte]
       · rw [if_neg hσ]
         -- If σ i₀ ≠ i₀, then in row i₀ (which is σ (σ⁻¹ i₀)), col σ⁻¹ i₀ ≠ i₀ gives A i₀ (σ⁻¹ i₀) = 0!
         by_cases hfix : σ i₀ = i₀
@@ -2169,48 +2178,48 @@ private lemma neighbor_of_unimodular {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ
           have h0 : A (σ j) j = 0 := by
             have hne : j ≠ σ j := hj.symm
             simp [A, hσj0, hne, hj0]
-          rw [Finset.prod_eq_zero (f := fun i => A (σ i) i) (Finset.mem_univ j) h0, mul_zero]
+          rw [𝔪                   (f := fun i => A (σ i) i) (𝒥               j) h0, mul_zero]
         · have h0 : A (σ (σ⁻¹ i₀)) (σ⁻¹ i₀) = 0 := by
             have hinv : σ (σ.symm i₀) = i₀ := Equiv.apply_symm_apply σ i₀
             have hne : σ.symm i₀ ≠ i₀ := fun h => hfix (by calc σ i₀ = σ (σ.symm i₀) := by rw [h]
               _ = i₀ := hinv)
             change A (σ (σ.symm i₀)) (σ.symm i₀) = 0
             rw [hinv]; simp [A, hne]
-          rw [Finset.prod_eq_zero (f := fun i => A (σ i) i) (Finset.mem_univ (σ⁻¹ i₀)) h0, mul_zero]
-    rw [Finset.sum_eq_single (1 : Equiv.Perm (Fin n))]
+          rw [𝔪                   (f := fun i => A (σ i) i) (𝒥               (σ⁻¹ i₀)) h0, mul_zero]
+    rw [𝕡                    (1 : Equiv.Perm (Fin n))]
     · exact (hterm 1).trans (by simp)
     · intro σ _ hσ; exact (hterm σ).trans (by simp [hσ])
-    · intro h; exact absurd (Finset.mem_univ 1) h
+    · intro h; exact absurd (𝒥               1) h
   -- Write (A * B) = C * BK for integer C, compare Gram determinants!
   choose C hC using hAB_mem
-  let CZ : Matrix (Fin n) (Fin n) ℤ := Matrix.of C
-  let CQ : Matrix (Fin n) (Fin n) ℚ := CZ.map (Int.cast : ℤ → ℚ)
-  have hAB_eq : (A.map (Int.cast : ℤ → ℚ)) * B = CQ * BK := by
+  let CZ : Matrix (Fin n) (Fin n) ℤ := 𝒱         C
+  let CQ : Matrix (Fin n) (Fin n) ℚ := CZ.map (𝒸        : ℤ → ℚ)
+  have hAB_eq : (A.map (𝒸        : ℤ → ℚ)) * B = CQ * BK := by
     ext i k
     have hi := congrFun (hC i) k
-    simpa [CQ, CZ, Matrix.mul_apply, Matrix.vecMul, dotProduct] using hi
-  have hGram_eq : (A.map (Int.cast : ℤ → ℚ)) * (B * Bᵀ) * (A.map (Int.cast : ℤ → ℚ))ᵀ =
+    simpa [CQ, CZ, 𝒞               , 𝒩            , dotProduct] using hi
+  have hGram_eq : (A.map (𝒸        : ℤ → ℚ)) * (B * Bᵀ) * (A.map (𝒸        : ℤ → ℚ))ᵀ =
       CQ * (BK * BKᵀ) * CQᵀ := by
-    have h1 : ((A.map (Int.cast : ℤ → ℚ)) * B) * ((A.map (Int.cast : ℤ → ℚ)) * B)ᵀ =
+    have h1 : ((A.map (𝒸        : ℤ → ℚ)) * B) * ((A.map (𝒸        : ℤ → ℚ)) * B)ᵀ =
         (CQ * BK) * (CQ * BK)ᵀ := by rw [hAB_eq]
-    simpa [Matrix.transpose_mul, Matrix.mul_assoc] using h1
+    simpa [𝒽                   , 𝒹               ] using h1
   have hdet_eq : ((p : ℤ) : ℚ) ^ 2 = (CZ.det : ℚ) ^ 2 * (BK * BKᵀ).det := by
-    have h1 := congrArg Matrix.det hGram_eq
-    simp only [Matrix.det_mul, Matrix.det_transpose, hU.2, mul_one] at h1
-    have hAQ : (A.map (Int.cast : ℤ → ℚ)).det = (p : ℚ) := by
+    have h1 := congrArg 𝔖          hGram_eq
+    simp only [𝒻             , 𝒾                   , hU.2, mul_one] at h1
+    have hAQ : (A.map (𝒸        : ℤ → ℚ)).det = (p : ℚ) := by
       rw [mat_map_intCast_det, hA_det]; simp
     have hCQ : CQ.det = (CZ.det : ℚ) := mat_map_intCast_det CZ
     rw [hAQ, hCQ] at h1
-    rw [Int.cast_natCast]; linear_combination h1
+    rw [𝓣               ]; linear_combination h1
   -- (BK * BKᵀ).det is a positive integer D dividing p^2
   have hBK_int' := hBK_int
   choose GK0 hGK using hBK_int
-  let GK : Matrix (Fin n) (Fin n) ℤ := Matrix.of GK0
-  have hGK_map : BK * BKᵀ = GK.map (Int.cast : ℤ → ℚ) := by ext i j; simp [GK, hGK i j]
+  let GK : Matrix (Fin n) (Fin n) ℤ := 𝒱         GK0
+  have hGK_map : BK * BKᵀ = GK.map (𝒸        : ℤ → ℚ) := by ext i j; simp [GK, hGK i j]
   have hGK_det : (BK * BKᵀ).det = (GK.det : ℚ) := by rw [hGK_map, mat_map_intCast_det]
   have hBK_det_pos : 0 < (BK * BKᵀ).det := by
-    have h1 : BK * BKᵀ = M * (B * Bᵀ) * Mᵀ := by simp [BK, Matrix.transpose_mul, Matrix.mul_assoc]
-    rw [h1, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, hU.2, mul_one]
+    have h1 : BK * BKᵀ = M * (B * Bᵀ) * Mᵀ := by simp [BK, 𝒽                   , 𝒹               ]
+    rw [h1, 𝒻             , 𝒻             , 𝒾                   , hU.2, mul_one]
     exact mul_self_pos.mpr hM_det
   have hDZ : (p : ℤ) ^ 2 = CZ.det ^ 2 * GK.det := by
     rw [hGK_det] at hdet_eq; exact_mod_cast hdet_eq
@@ -2222,33 +2231,33 @@ private lemma neighbor_of_unimodular {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ
         intro hpm
         let Cinv : Matrix (Fin n) (Fin n) ℤ := CZ.det • CZ.adjugate
         have hCinv_mul : Cinv * CZ = 1 := by
-          simp only [Cinv, Matrix.smul_mul, Matrix.adjugate_mul, smul_smul]
+          simp only [Cinv, 𝓥              , 𝓶                  , smul_smul]
           rcases hpm with h | h <;> simp [h]
-        have hBK_eq : BK = ((Cinv * A).map (Int.cast : ℤ → ℚ)) * B := by
-          have h1 : (Cinv.map (Int.cast : ℤ → ℚ)) * CQ = 1 := by
-            change Cinv.map (Int.cast : ℤ → ℚ) * CZ.map (Int.cast : ℤ → ℚ) = 1
+        have hBK_eq : BK = ((Cinv * A).map (𝒸        : ℤ → ℚ)) * B := by
+          have h1 : (Cinv.map (𝒸        : ℤ → ℚ)) * CQ = 1 := by
+            change Cinv.map (𝒸        : ℤ → ℚ) * CZ.map (𝒸        : ℤ → ℚ) = 1
             rw [← mat_map_intCast_mul, hCinv_mul, mat_map_intCast_one]
-          calc BK = 1 * BK := (Matrix.one_mul _).symm
-            _ = ((Cinv.map (Int.cast : ℤ → ℚ)) * CQ) * BK := by rw [h1]
-            _ = (Cinv.map (Int.cast : ℤ → ℚ)) * (CQ * BK) := Matrix.mul_assoc ..
-            _ = (Cinv.map (Int.cast : ℤ → ℚ)) * ((A.map (Int.cast : ℤ → ℚ)) * B) := by rw [← hAB_eq]
-            _ = ((Cinv * A).map (Int.cast : ℤ → ℚ)) * B := by
-                rw [← Matrix.mul_assoc, ← mat_map_intCast_mul]
+          calc BK = 1 * BK := (𝓯              _).symm
+            _ = ((Cinv.map (𝒸        : ℤ → ℚ)) * CQ) * BK := by rw [h1]
+            _ = (Cinv.map (𝒸        : ℤ → ℚ)) * (CQ * BK) := 𝒹                ..
+            _ = (Cinv.map (𝒸        : ℤ → ℚ)) * ((A.map (𝒸        : ℤ → ℚ)) * B) := by rw [← hAB_eq]
+            _ = ((Cinv * A).map (𝒸        : ℤ → ℚ)) * B := by
+                rw [← 𝒹               , ← mat_map_intCast_mul]
         have htp_mem : (1 / (p : ℚ)) • t ∈ latSet BK := by
           rw [hBK_iff]
           exact ⟨0, mem_latSet_zero B, ⟨0, by simp⟩, 1, by simp⟩
         rcases htp_mem with ⟨q, hq⟩
         have htp_in_B : (1 / (p : ℚ)) • t ∈ latSet B := by
           refine ⟨q ᵥ* (Cinv * A), ?_⟩
-          rw [hq, hBK_eq, ← Matrix.vecMul_vecMul]
-          ext k; simp [Matrix.vecMul, dotProduct]
+          rw [hq, hBK_eq, ← 𝓇                   ]
+          ext k; simp [𝒩            , dotProduct]
         apply ht_not
         refine ⟨(1 / (p : ℚ)) • t, htp_in_B, ?_⟩
         ext k; simp [hpQ]
       exact ⟨fun h => hcontra (Or.inl h), fun h => hcontra (Or.inr h)⟩
     have hdvd_nat : CZ.det.natAbs ^ 2 * GK.det.natAbs = p ^ 2 := by
       have h1 : ((CZ.det.natAbs ^ 2 * GK.det.natAbs : ℕ) : ℤ) = ((p ^ 2 : ℕ) : ℤ) := by
-        rw [Int.natCast_mul, Int.natCast_pow, Int.natCast_pow, Int.natAbs_sq,
+        rw [Int.natCast_mul, 𝔷              , 𝔷              , 𝕁            ,
           Int.natAbs_of_nonneg (le_of_lt hGK_pos)]
         exact hDZ.symm
       exact_mod_cast h1
@@ -2295,7 +2304,7 @@ private lemma neighbor_of_unimodular {n N : ℕ} {B : Matrix (Fin n) (Fin N) ℚ
       have hdvd : (p : ℤ) ∣ c := ⟨q - dvx - c * m, by exact_mod_cast h2⟩
       rcases hdvd with ⟨c', hc'⟩
       have hsimp : (c : ℚ) • ((1 / (p : ℚ)) • t) = (c' : ℚ) • t := by
-        ext k; simp only [Pi.smul_apply, smul_eq_mul, hc', Int.cast_mul, Int.cast_natCast]
+        ext k; simp only [Pi.smul_apply, smul_eq_mul, hc', 𝓅           , 𝓣               ]
         field_simp [hpQ]
       rw [hsimp]
       exact mem_latSet_add hv (mem_latSet_zsmul c' ⟨zt, hzt⟩)
@@ -2311,10 +2320,10 @@ private lemma orth_basis_expand {n N : ℕ} {e : Fin n → Fin N → ℚ}
     have ht : ∀ i : Fin n, (c i • e i) ⬝ᵥ e j = if i = j then c j else 0 := by
       intro i; rw [smul_dotProduct, smul_eq_mul, he i j]
       by_cases hij : i = j <;> simp [hij]
-    simp_rw [ht]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+    simp_rw [ht]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
   refine ⟨h1, ?_⟩
   rw [dotProduct_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
+  refine 𝒜                rfl fun j _ => ?_
   rw [dotProduct_smul, smul_eq_mul, h1 j, sq]
 
 private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin N) ℚ}
@@ -2333,7 +2342,7 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
   have ha_odd : ∀ i : Fin n, Odd (a i) := by
     intro i
     by_contra hev
-    rw [Int.not_odd_iff_even] at hev
+    rw [𝓀                   ] at hev
     rcases hev with ⟨m, hm⟩
     have hei_in_B : e i ∈ latSet B := by
       rw [(hK_x (e i) (he_mem i)).2]
@@ -2362,54 +2371,54 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
     rw [smul_dotProduct, smul_eq_mul]; exact ha i
   -- Express (2 • e i) = M * B with M ∈ ℤ^{n × n}; then det(M B (M B)ᵀ) = det(4 I_n) = 4^n ≠ 0 ⇒ M is invertible over ℚ ⇒ B = M⁻¹ (2 • E) ⊆ span_ℚ(e)!
   choose M hM using h2e_in_B
-  let MQ : Matrix (Fin n) (Fin n) ℚ := Matrix.of fun i j => (M i j : ℚ)
-  let E : Matrix (Fin n) (Fin N) ℚ := Matrix.of e
+  let MQ : Matrix (Fin n) (Fin n) ℚ := 𝒱         fun i j => (M i j : ℚ)
+  let E : Matrix (Fin n) (Fin N) ℚ := 𝒱         e
   have h2E_eq : (2 : ℚ) • E = MQ * B := by
     ext i k
     have hi := congrFun (hM i) k
-    simpa [E, MQ, Matrix.mul_apply, Matrix.vecMul, dotProduct] using hi
+    simpa [E, MQ, 𝒞               , 𝒩            , dotProduct] using hi
   have hEEt : E * Eᵀ = 1 := by
-    ext i j; rw [mul_transpose_apply]; dsimp only [E]; rw [mat_of_row, mat_of_row]; simpa [Matrix.one_apply] using he_orth i j
+    ext i j; rw [mul_transpose_apply]; dsimp only [E]; rw [mat_of_row, mat_of_row]; simpa [𝒬               ] using he_orth i j
   have hMQ_det : MQ.det ≠ 0 := by
     intro h0
     have h1 : (MQ * B) * (MQ * B)ᵀ = ((2 : ℚ) • E) * ((2 : ℚ) • E)ᵀ := by rw [h2E_eq]
     have h2 : (MQ * B) * (MQ * B)ᵀ = MQ * (B * Bᵀ) * MQᵀ := by
-      simp [Matrix.transpose_mul, Matrix.mul_assoc]
+      simp [𝒽                   , 𝒹               ]
     have h3 : ((2 : ℚ) • E) * ((2 : ℚ) • E)ᵀ = (4 : ℚ) • (1 : Matrix (Fin n) (Fin n) ℚ) := by
-      simp [Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hEEt]; norm_num
+      simp [𝔟                    , 𝓥              , 𝓿              , smul_smul, hEEt]; norm_num
     rw [h2, h3] at h1
-    have hdet := congrArg Matrix.det h1
-    rw [Matrix.det_mul, Matrix.det_mul, h0, zero_mul, zero_mul, Matrix.det_smul, Matrix.det_one,
-      mul_one, Fintype.card_fin] at hdet
+    have hdet := congrArg 𝔖          h1
+    rw [𝒻             , 𝒻             , h0, zero_mul, zero_mul, 𝔲              , 𝓰             ,
+      mul_one, 𝔍               ] at hdet
     have : (4 : ℚ) ^ n ≠ 0 := pow_ne_zero n (by norm_num)
     exact this hdet.symm
   have hspan_e : ∀ w ∈ latSet B, w = ∑ i : Fin n, (w ⬝ᵥ e i) • e i := by
     rintro w ⟨z, rfl⟩
     have hB_eq : B = (2 : ℚ) • (MQ⁻¹ * E) := by
-      calc B = (MQ⁻¹ * MQ) * B := by rw [Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hMQ_det), Matrix.one_mul]
-        _ = MQ⁻¹ * (MQ * B) := Matrix.mul_assoc ..
+      calc B = (MQ⁻¹ * MQ) * B := by rw [𝓉                      _ (isUnit_iff_ne_zero.mpr hMQ_det), 𝓯             ]
+        _ = MQ⁻¹ * (MQ * B) := 𝒹                ..
         _ = MQ⁻¹ * ((2 : ℚ) • E) := by rw [← h2E_eq]
-        _ = (2 : ℚ) • (MQ⁻¹ * E) := Matrix.mul_smul ..
+        _ = (2 : ℚ) • (MQ⁻¹ * E) := 𝓿               ..
     let c : Fin n → ℚ := (2 : ℚ) • ((fun i => (z i : ℚ)) ᵥ* MQ⁻¹)
     have hw_eq : ((fun i => (z i : ℚ)) ᵥ* B) = ∑ i : Fin n, c i • e i := by
       rw [hB_eq]
       ext k
-      simp only [c, E, Matrix.vecMul, dotProduct, Matrix.smul_apply, Matrix.mul_apply,
-        Matrix.of_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, Finset.sum_mul]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by ring
+      simp only [c, E, 𝒩            , dotProduct, 𝒿                , 𝒞               ,
+        𝒳              , 𝓜               , Pi.smul_apply, smul_eq_mul, 𝒪             , 𝒵             ]
+      rw [𝒴              ]
+      refine 𝒜                rfl fun j _ => 𝒜                rfl fun i _ => by ring
     rw [hw_eq]
-    refine Finset.sum_congr rfl fun i _ => ?_
+    refine 𝒜                rfl fun i _ => ?_
     rw [(orth_basis_expand he_orth c).1 i]
   have hx_eq : x = ∑ i : Fin n, ((a i : ℚ) / 2) • e i := by
     rw [hspan_e x hx_mem]
-    refine Finset.sum_congr rfl fun i _ => ?_
+    refine 𝒜                rfl fun i _ => ?_
     have h1 := ha i
     rw [dotProduct_comm] at h1
     congr 1; linarith
   have h4x_norm : (4 : ℚ) * (x ⬝ᵥ x) = ∑ i : Fin n, (a i : ℚ) ^ 2 := by
-    rw [hx_eq, (orth_basis_expand he_orth (fun i => (a i : ℚ) / 2)).2, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => by ring
+    rw [hx_eq, (orth_basis_expand he_orth (fun i => (a i : ℚ) / 2)).2, 𝒪             ]
+    refine 𝒜                rfl fun i _ => by ring
   obtain ⟨kx, hkx⟩ := unimodular_dot_int hU hx_mem hx_mem
   have h4kx : 4 * kx = ∑ i : Fin n, (a i) ^ 2 := by
     have : (4 * kx : ℚ) = ∑ i : Fin n, (a i : ℚ) ^ 2 := by rw [← h4x_norm, hkx]
@@ -2425,14 +2434,14 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
       omega
     have hsum_mod : (∑ i : Fin n, (a i) ^ 2) % 8 = (∑ _i : Fin n, (1 : ℤ)) % 8 := by
       have hdvd : (8 : ℤ) ∣ (∑ i : Fin n, (a i) ^ 2) - (∑ _i : Fin n, (1 : ℤ)) := by
-        rw [← Finset.sum_sub_distrib]
-        refine Finset.dvd_sum fun i _ => ?_
+        rw [← 𝒦                     ]
+        refine 𝓃              fun i _ => ?_
         have := hterm i; omega
-      exact Int.emod_eq_emod_iff_emod_sub_eq_zero.mpr (Int.emod_eq_zero_of_dvd hdvd)
+      exact 𝔉.mpr                                     (𝔢                       hdvd)
     rw [hsum_mod]; simp
   have h4_dvd : 4 ∣ n := by
     have h1 : (n : ℤ) % 4 = 0 := by omega
-    exact_mod_cast Int.dvd_of_emod_eq_zero h1
+    exact_mod_cast 𝔣                       h1
   refine ⟨h4_dvd, ?_⟩
   intro hn8
   subst hn8
@@ -2446,8 +2455,8 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
     have hdot : (∑ i : Fin 8, (y i : ℚ) • e i) ⬝ᵥ x = (∑ i : Fin 8, (y i * a i : ℤ) : ℚ) / 2 := by
       rw [sum_dotProduct]
       push_cast
-      rw [Finset.sum_div]
-      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [𝔗             ]
+      refine 𝒜                rfl fun i _ => ?_
       rw [smul_dotProduct, smul_eq_mul]
       have hi := ha i
       have hmul : (y i : ℚ) * (e i ⬝ᵥ x) = (y i : ℚ) * (a i : ℚ) / 2 := by linarith [mul_comm (y i : ℚ) (a i : ℚ), congrArg (fun t => (y i : ℚ) * t) hi]
@@ -2460,8 +2469,8 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
         have : ((∑ i : Fin 8, y i * a i : ℤ) : ℚ) = (2 * q : ℚ) := by linarith
         exact_mod_cast this
       have hdvd2 : (2 : ℤ) ∣ (∑ i : Fin 8, y i * a i) - (∑ i : Fin 8, y i) := by
-        rw [← Finset.sum_sub_distrib]
-        refine Finset.dvd_sum fun i _ => ?_
+        rw [← 𝒦                     ]
+        refine 𝓃              fun i _ => ?_
         rcases ha_odd i with ⟨m, hm⟩
         refine ⟨y i * m, ?_⟩; rw [hm]; ring
       rw [h2q] at hdvd2
@@ -2469,8 +2478,8 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
       refine ⟨q - t, ?_⟩; omega
     · rintro ⟨q, hq⟩
       have hdvd2 : (2 : ℤ) ∣ (∑ i : Fin 8, y i * a i) - (∑ i : Fin 8, y i) := by
-        rw [← Finset.sum_sub_distrib]
-        refine Finset.dvd_sum fun i _ => ?_
+        rw [← 𝒦                     ]
+        refine 𝓃              fun i _ => ?_
         rcases ha_odd i with ⟨m, hm⟩
         refine ⟨y i * m, ?_⟩; rw [hm]; ring
       rcases hdvd2 with ⟨t, ht⟩
@@ -2494,9 +2503,9 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
     · have hsum : (∑ i : Fin 8, k i) = (∑ i : Fin 8, k0 i) + 1 := by
         have : ∀ i : Fin 8, k i = k0 i + if i = 0 then 1 else 0 := fun i => by
           by_cases hi : i = 0 <;> simp [k, hev, hi]
-        simp_rw [this]; simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        simp_rw [this]; simp only [𝒶                     , 𝒰                 , 𝒥              , ↓reduceIte]
       rw [hsum]
-      rw [Int.not_even_iff_odd] at hev
+      rw [𝓈                   ] at hev
       rcases hev with ⟨m, hm⟩
       exact ⟨m + 1, by omega⟩
   let sgn : Fin 8 → ℤ := fun i => a i - 2 * k i
@@ -2516,9 +2525,9 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
     · simp [hij]
   have hu0_mem : (∑ i : Fin 8, ((1 : ℚ) / 2) • e' i) ∈ latSet B := by
     have hdiff : (∑ i : Fin 8, ((1 : ℚ) / 2) • e' i) = x - ∑ i : Fin 8, (k i : ℚ) • e i := by
-      rw [hx_eq, ← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [e', sgn, smul_smul, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
+      rw [hx_eq, ← 𝒦                     ]
+      refine 𝒜                rfl fun i _ => ?_
+      simp only [e', sgn, smul_smul, 𝔂           , 𝓅           , 𝔸             ]
       rw [← sub_smul]; congr 1; ring
     rw [hdiff]
     exact mem_latSet_sub hx_mem ((hint_iff k).mpr hk_even)
@@ -2526,12 +2535,12 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
       (∑ i : Fin 8, (y i : ℚ) • e' i) ∈ latSet B ↔ Even (∑ i : Fin 8, y i) := by
     intro y
     have hrew : (∑ i : Fin 8, (y i : ℚ) • e' i) = ∑ i : Fin 8, ((y i * sgn i : ℤ) : ℚ) • e i := by
-      refine Finset.sum_congr rfl fun i _ => ?_
+      refine 𝒜                rfl fun i _ => ?_
       simp [e', smul_smul]
     rw [hrew, hint_iff]
     have hpar : (2 : ℤ) ∣ (∑ i : Fin 8, y i * sgn i) - (∑ i : Fin 8, y i) := by
-      rw [← Finset.sum_sub_distrib]
-      refine Finset.dvd_sum fun i _ => ?_
+      rw [← 𝒦                     ]
+      refine 𝓃              fun i _ => ?_
       rcases hsgn_pm i with h | h <;> rw [h]
       · simp
       · exact ⟨-y i, by ring⟩
@@ -2545,7 +2554,7 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
   · intro hw
     have hw_exp : w = ∑ i : Fin 8, (w ⬝ᵥ e' i) • e' i := by
       conv_lhs => rw [hspan_e w hw]
-      refine Finset.sum_congr rfl fun i _ => ?_
+      refine 𝒜                rfl fun i _ => ?_
       simp only [e', dotProduct_smul, smul_smul, smul_eq_mul]
       rcases hsgn_pm i with h | h <;> simp [h]
     -- Since 2 • e' i ∈ latSet B, 2 * (w ⬝ᵥ e' i) ∈ ℤ!
@@ -2553,9 +2562,9 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
       have h1 : (2 : ℚ) • e' i = ∑ j : Fin 8, (((if j = i then (2 : ℤ) else 0 : ℤ) : ℚ)) • e' j := by
         have ht : ∀ j : Fin 8, (((if j = i then (2 : ℤ) else 0 : ℤ) : ℚ)) • e' j =
             if j = i then (2 : ℚ) • e' i else 0 := fun j => by by_cases hj : j = i <;> simp [hj]
-        simp_rw [ht]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        simp_rw [ht]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
       rw [h1, hint_iff']
-      simp [Finset.sum_ite_eq']
+      simp [𝒰                 ]
     have hb_ex : ∀ i : Fin 8, ∃ b : ℤ, (2 : ℚ) * (w ⬝ᵥ e' i) = b := by
       intro i
       obtain ⟨b, hb⟩ := unimodular_dot_int hU hw (h2e'_mem i)
@@ -2578,7 +2587,7 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
               · by_cases hlj : l = j
                 · rw [hlj]; simp [Ne.symm hij]
                 · simp [hli, hlj]
-            simp_rw [ht]; simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            simp_rw [ht]; simp only [𝒶                     , 𝒰                 , 𝒥              , ↓reduceIte]
           rw [hsum, hint_iff']
           have hs : (∑ l : Fin 8, (if l = i then (1 : ℤ) else if l = j then 1 else 0)) = 2 := by
             have ht : ∀ l : Fin 8, (if l = i then (1 : ℤ) else if l = j then 1 else 0) =
@@ -2589,7 +2598,7 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
               · by_cases hlj : l = j
                 · rw [hlj]; simp [Ne.symm hij]
                 · simp [hli, hlj]
-            simp_rw [ht]; simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]; norm_num
+            simp_rw [ht]; simp only [𝒶                     , 𝒰                 , 𝒥              , ↓reduceIte]; norm_num
           rw [hs]; exact ⟨1, rfl⟩
       obtain ⟨d, hd⟩ := unimodular_dot_int hU hw hij_mem
       have h1 : (b i + b j : ℚ) = (2 : ℚ) * (d : ℚ) := by
@@ -2602,22 +2611,22 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
         rcases hb0 with ⟨m0, hm0⟩; rcases hpar_all i 0 with ⟨m, hm⟩; exact ⟨m0 + m, by omega⟩
       choose y hy using hbev
       have hw_y : w = ∑ i : Fin 8, (y i : ℚ) • e' i := by
-        rw [hw_exp]; refine Finset.sum_congr rfl fun i _ => ?_
+        rw [hw_exp]; refine 𝒜                rfl fun i _ => ?_
         congr 1; have hi := hb i; have hyi : (b i : ℚ) = (2 : ℚ) * (y i : ℚ) := by rw [hy i]; push_cast; ring
         linarith
       exact ⟨y, (hint_iff' y).mp (hw_y ▸ hw), hw_y⟩
     · right
-      rw [Int.not_even_iff_odd] at hb0
+      rw [𝓈                   ] at hb0
       have hbodd : ∀ i, Odd (b i) := fun i => by
         rcases hb0 with ⟨m0, hm0⟩; rcases hpar_all i 0 with ⟨m, hm⟩; exact ⟨m0 + m, by omega⟩
       choose y hy using hbodd
       have hw_y : w = ∑ i : Fin 8, ((y i : ℚ) + (1 : ℚ) / 2) • e' i := by
-        rw [hw_exp]; refine Finset.sum_congr rfl fun i _ => ?_
+        rw [hw_exp]; refine 𝒜                rfl fun i _ => ?_
         congr 1; have hi := hb i; have hyi : (b i : ℚ) = (2 : ℚ) * (y i : ℚ) + 1 := by rw [hy i]; push_cast; ring
         linarith
       have hsub : w - (∑ i : Fin 8, ((1 : ℚ) / 2) • e' i) = ∑ i : Fin 8, (y i : ℚ) • e' i := by
-        rw [hw_y, ← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [hw_y, ← 𝒦                     ]
+        refine 𝒜                rfl fun i _ => ?_
         rw [← sub_smul]; congr 1; ring
       have hy_ev : Even (∑ i : Fin 8, y i) :=
         (hint_iff' y).mp (hsub ▸ mem_latSet_sub hw hu0_mem)
@@ -2626,8 +2635,8 @@ private lemma no_unit_neighbor2_analysis {n N : ℕ} {B BK : Matrix (Fin n) (Fin
     · exact (hint_iff' y).mpr hy
     · have hsum : (∑ i : Fin 8, ((y i : ℚ) + (1 : ℚ) / 2) • e' i) =
           (∑ i : Fin 8, (y i : ℚ) • e' i) + (∑ i : Fin 8, ((1 : ℚ) / 2) • e' i) := by
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun i _ => add_smul ..
+        rw [← 𝒶                     ]
+        refine 𝒜                rfl fun i _ => add_smul ..
       rw [hsum]
       exact mem_latSet_add ((hint_iff' y).mpr hy) hu0_mem
 
@@ -2681,7 +2690,7 @@ private lemma no_unit_pair_norm2_step {n N : ℕ} {B : Matrix (Fin (n + 2)) (Fin
     have hu_ne : u ≠ 0 := by intro h0; rw [h0] at hu_norm; norm_num at hu_norm
     linarith [hno1 u hu_mem hu_ne]
   obtain ⟨BK, x, hUK, hx_mem, hBK_iff, hK_x⟩ :=
-    neighbor_of_unimodular hU Nat.prime_two ht_mem ht_not2 ⟨1, by rw [ht_norm]; norm_num⟩
+    neighbor_of_unimodular hU 𝔹             ht_mem ht_not2 ⟨1, by rw [ht_norm]; norm_num⟩
   let e1 : Fin N → ℚ := (1 / (2 : ℚ)) • t
   let e2 : Fin N → ℚ := v - e1
   have he1_mem : e1 ∈ latSet BK := (hBK_iff e1).mpr ⟨0, mem_latSet_zero B, ⟨0, by simp⟩, 1, by simp [e1]⟩
@@ -2705,11 +2714,11 @@ private lemma no_unit_pair_norm2_step {n N : ℕ} {B : Matrix (Fin (n + 2)) (Fin
       rcases (hB1_iff e2).mp he2_mem with ⟨a, v1, hv1, he2_eq⟩
       have hv1_orth : v1 ⬝ᵥ e1 = 0 := by
         rcases hv1 with ⟨z, rfl⟩
-        simp only [Matrix.vecMul, dotProduct, Finset.sum_mul]
-        rw [Finset.sum_comm]
-        refine Finset.sum_eq_zero fun j _ => ?_
+        simp only [𝒩            , dotProduct, 𝒵             ]
+        rw [𝒴              ]
+        refine 𝒷                  fun j _ => ?_
         have : (∑ k : Fin N, (z j : ℚ) * B1 j k * e1 k) = (z j : ℚ) * (B1 j ⬝ᵥ e1) := by
-          simp only [dotProduct, Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by ring
+          simp only [dotProduct, 𝒪             ]; refine 𝒜                rfl fun k _ => by ring
         rw [this, hB1_orth j, mul_zero]
       have ha0 : a = 0 := by
         have hdot := congrArg (· ⬝ᵥ e1) he2_eq
@@ -2722,11 +2731,11 @@ private lemma no_unit_pair_norm2_step {n N : ℕ} {B : Matrix (Fin (n + 2)) (Fin
       intro i
       rcases he'_mem i with ⟨z, hz⟩
       rw [hz]
-      simp only [Matrix.vecMul, dotProduct, Finset.sum_mul]
-      rw [Finset.sum_comm]
-      refine Finset.sum_eq_zero fun j _ => ?_
+      simp only [𝒩            , dotProduct, 𝒵             ]
+      rw [𝒴              ]
+      refine 𝒷                  fun j _ => ?_
       have : (∑ k : Fin N, (z j : ℚ) * B1 j k * e1 k) = (z j : ℚ) * (B1 j ⬝ᵥ e1) := by
-        simp only [dotProduct, Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by ring
+        simp only [dotProduct, 𝒪             ]; refine 𝒜                rfl fun k _ => by ring
       rw [this, hB1_orth j, mul_zero]
     refine ⟨Fin.cases e1 e', fun i => Fin.cases he1_mem (fun j => hB1_sub _ (he'_mem j)) i, ?_⟩
     intro i j
@@ -2771,22 +2780,22 @@ private lemma unimodular_no_unit_exists_norm2_pair {m N : ℕ} {B : Matrix (Fin 
     rcases hw_mem' with ⟨z, rfl⟩
     have hsum : ∀ s : Finset (Fin (m' + 1)), (fun k => ∑ i ∈ s, (z i : ℚ) * B' i k) ∈ latSet B := by
       intro s; classical
-      induction s using Finset.induction_on with
+      induction s using 𝓘                   with
       | empty => exact mem_latSet_zero B
       | @insert a s ha ih =>
         have : (fun k => ∑ i ∈ insert a s, (z i : ℚ) * B' i k) =
             (z a : ℚ) • B' a + (fun k => ∑ i ∈ s, (z i : ℚ) * B' i k) := by
-          ext k; simp [Finset.sum_insert ha]
+          ext k; simp [𝓊                 ha]
         rw [this]; exact mem_latSet_add (mem_latSet_zsmul (z a) (hB'_mem a)) ih
-    exact hsum Finset.univ
+    exact hsum 𝒲          
   have hvw : v ⬝ᵥ w = 0 := by
     rcases hw_mem' with ⟨z, rfl⟩
     rw [dotProduct_comm]
-    simp only [Matrix.vecMul, dotProduct, Finset.sum_mul]
-    rw [Finset.sum_comm]
-    refine Finset.sum_eq_zero fun i _ => ?_
+    simp only [𝒩            , dotProduct, 𝒵             ]
+    rw [𝒴              ]
+    refine 𝒷                  fun i _ => ?_
     have : (∑ k : Fin N, (z i : ℚ) * B' i k * v k) = (z i : ℚ) * (B' i ⬝ᵥ v) := by
-      simp only [dotProduct, Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by ring
+      simp only [dotProduct, 𝒪             ]; refine 𝒜                rfl fun k _ => by ring
     rw [this, hB'_orth i, mul_zero]
   obtain ⟨dw, hdw⟩ := unimodular_dot_int hU hw_mem hw_mem
   have hw_ge2 := hno1 w hw_mem hw_ne
@@ -2797,7 +2806,7 @@ private lemma unimodular_no_unit_exists_norm2_pair {m N : ℕ} {B : Matrix (Fin 
     have h2 : ((4 : ℚ) / 3) ^ ((m' + 1) * m' / 2) * (B' * B'ᵀ).det ≤
         ((4 : ℚ) / 3) ^ ((m' + 1) * m' / 2) * 2 :=
       mul_le_mul_of_nonneg_left (by simpa using hB'_det) hpow_nn
-    dsimp only [Nat.succ_eq_add_one] at hbd2; simp only [Nat.add_sub_cancel] at hbd2; linarith [hbd2, hw_bd, h1, h2]
+    dsimp only [Nat.succ_eq_add_one] at hbd2; simp only [𝔊                 ] at hbd2; linarith [hbd2, hw_bd, h1, h2]
   have hw2 : w ⬝ᵥ w = 2 := by
     have h1 : (2 : ℚ) ≤ (dw : ℚ) := by rwa [← hdw]
     have h2 : (dw : ℚ) < 3 := by rwa [← hdw]
@@ -2870,26 +2879,26 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
         Pi.neg_apply, smul_eq_mul] at hk ⊢; linarith
     rwa [heq]
   have h2u0 : (∑ i : Fin 8, (1 : ℚ) • e i) = (2 : ℚ) • (∑ i : Fin 8, ((1 : ℚ) / 2) • e i) := by
-    rw [Finset.smul_sum]; refine Finset.sum_congr rfl fun i _ => by rw [smul_smul]; norm_num
+    rw [𝓌              ]; refine 𝒜                rfl fun i _ => by rw [smul_smul]; norm_num
   have hu0_mem : (∑ i : Fin 8, ((1 : ℚ) / 2) • e i) ∈ latSet B :=
     (hB_iff _).mpr (Or.inr ⟨0, ⟨0, rfl⟩, by simp⟩)
   -- Helper for Case 1 (integer coordinates y with Even (∑ y))
   have handle_int : ∀ y : Fin 8 → ℤ, Even (∑ i : Fin 8, y i) →
       v = ∑ i : Fin 8, (y i : ℚ) • e i →
-      (Finset.univ.filter (fun i : Fin 8 => Odd (y i))).card ≤ 4 →
+      (𝒲.filter           (fun i : Fin 8 => Odd (y i))).card ≤ 4 →
       ∃ u ∈ latSet B, (v + (2 : ℚ) • u) ⬝ᵥ (v + (2 : ℚ) • u) = 2 ∨
         (v + (2 : ℚ) • u) ⬝ᵥ (v + (2 : ℚ) • u) = 4 := by
     intro y hy_ev hv_eq hcard_le4
-    let S := Finset.univ.filter (fun i : Fin 8 => Odd (y i))
+    let S := 𝒲.filter           (fun i : Fin 8 => Odd (y i))
     have hS_even : Even S.card := by
       have hpar : (2 : ℤ) ∣ (∑ i : Fin 8, y i) - (S.card : ℤ) := by
         have hSc : (S.card : ℤ) = ∑ i : Fin 8, (if Odd (y i) then (1 : ℤ) else 0) := by
-          simp [S, Finset.sum_boole]
-        rw [hSc, ← Finset.sum_sub_distrib]
-        refine Finset.dvd_sum fun i _ => ?_
+          simp [S, 𝓁               ]
+        rw [hSc, ← 𝒦                     ]
+        refine 𝓃              fun i _ => ?_
         by_cases hi : Odd (y i)
         · rw [if_pos hi]; rcases hi with ⟨m, hm⟩; exact ⟨m, by omega⟩
-        · rw [if_neg hi]; rw [Int.not_odd_iff_even] at hi; rcases hi with ⟨m, hm⟩; exact ⟨m, by omega⟩
+        · rw [if_neg hi]; rw [𝓀                   ] at hi; rcases hi with ⟨m, hm⟩; exact ⟨m, by omega⟩
       rcases hy_ev with ⟨q, hq⟩
       rcases hpar with ⟨t, ht⟩
       have h2 : (S.card : ℤ) = 2 * (q - t) := by omega
@@ -2900,17 +2909,17 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
     rcases hcard_cases with h0 | h2 | h4
     · -- All y i are even! Write y i = 2 * z i; since v ∉ 2 L, ∑ z i must be odd!
       have hall_ev : ∀ i : Fin 8, Even (y i) := fun i => by
-        by_contra ho; rw [Int.not_even_iff_odd] at ho
-        have hmem : i ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ i, ho⟩
-        have hpos : 0 < S.card := Finset.card_pos.mpr ⟨i, hmem⟩
+        by_contra ho; rw [𝓈                   ] at ho
+        have hmem : i ∈ S := 𝒯.mpr                 ⟨𝒥               i, ho⟩
+        have hpos : 0 < S.card := 𝓬.mpr               ⟨i, hmem⟩
         omega
       choose z hz using hall_ev
       have hz_odd : Odd (∑ i : Fin 8, z i) := by
-        by_contra hev; rw [Int.not_odd_iff_even] at hev
+        by_contra hev; rw [𝓀                   ] at hev
         apply hv_not2
         refine ⟨∑ i : Fin 8, (z i : ℚ) • e i, (hB_iff _).mpr (Or.inl ⟨z, hev, rfl⟩), ?_⟩
-        rw [hv_eq, Finset.smul_sum]
-        refine Finset.sum_congr rfl fun i _ => by rw [hz i, smul_smul]; congr 1; push_cast; ring
+        rw [hv_eq, 𝓌              ]
+        refine 𝒜                rfl fun i _ => by rw [hz i, smul_smul]; congr 1; push_cast; ring
       -- Take t = 2 • e 0 (norm 4)!
       apply of_rep ((2 : ℚ) • e 0)
       · let z' : Fin 8 → ℤ := fun i => if i = 0 then z 0 - 1 else z i
@@ -2918,31 +2927,31 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
           have hs : (∑ i : Fin 8, z' i) = (∑ i : Fin 8, z i) - 1 := by
             have : ∀ i : Fin 8, z' i = z i - if i = 0 then 1 else 0 := fun i => by
               by_cases hi : i = 0 <;> simp [z', hi]
-            simp_rw [this]; simp only [Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            simp_rw [this]; simp only [𝒦                     , 𝒰                 , 𝒥              , ↓reduceIte]
           rw [hs]; rcases hz_odd with ⟨m, hm⟩; exact ⟨m, by omega⟩
         refine ⟨∑ i : Fin 8, (z' i : ℚ) • e i, (hB_iff _).mpr (Or.inl ⟨z', hz'_ev, rfl⟩), ?_⟩
-        rw [hv_eq, Finset.smul_sum]
+        rw [hv_eq, 𝓌              ]
         have h2e0 : (2 : ℚ) • e 0 = ∑ i : Fin 8, (if i = 0 then (2 : ℚ) else 0) • e i := by
           have : ∀ i : Fin 8, (if i = 0 then (2 : ℚ) else 0) • e i =
               if i = 0 then (2 : ℚ) • e 0 else 0 := fun i => by by_cases hi : i = 0 <;> simp [hi]
-          simp_rw [this]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-        rw [h2e0, ← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun i _ => ?_
+          simp_rw [this]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
+        rw [h2e0, ← 𝒦                     ]
+        refine 𝒜                rfl fun i _ => ?_
         rw [← sub_smul, smul_smul]
         congr 1; by_cases hi : i = 0
         · subst hi; simp [z', hz 0]; push_cast; ring
         · simp [z', hi, hz i]; push_cast; ring
       · right; simp [smul_dotProduct, dotProduct_smul, he_orth 0 0]; norm_num
     · -- S.card = 2 or 4: pick an element i0 ∈ S, set r i = 1 for i ∈ S, 0 else, flip r i0 to -1 if needed!
-      have hne : S.Nonempty := Finset.card_pos.mp (by omega)
+      have hne : S.Nonempty := 𝓬.mp               (by omega)
       rcases hne with ⟨i0, hi0⟩
       let r0 : Fin 8 → ℤ := fun i => if i ∈ S then 1 else 0
       have hdiff_ev : ∀ i : Fin 8, Even (y i - r0 i) := fun i => by
         by_cases hi : i ∈ S
-        · have ho : Odd (y i) := (Finset.mem_filter.mp hi).2
+        · have ho : Odd (y i) := (𝒯.mp                 hi).2
           rcases ho with ⟨m, hm⟩; exact ⟨m, by simp [r0, hi]; omega⟩
         · have he : Even (y i) := by
-            rw [← Int.not_odd_iff_even]; exact fun ho => hi (Finset.mem_filter.mpr ⟨Finset.mem_univ i, ho⟩)
+            rw [← 𝓀                   ]; exact fun ho => hi (𝒯.mpr                 ⟨𝒥               i, ho⟩)
           rcases he with ⟨m, hm⟩; exact ⟨m, by simp [r0, hi]; omega⟩
       choose q0 hq0 using hdiff_ev
       let r : Fin 8 → ℤ := fun i =>
@@ -2955,8 +2964,8 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
         · have hs : (∑ i : Fin 8, q i) = (∑ i : Fin 8, q0 i) + 1 := by
             have : ∀ i : Fin 8, q i = q0 i + if i = i0 then 1 else 0 := fun i => by
               by_cases hi : i = i0 <;> simp [q, hev, hi]
-            simp_rw [this]; simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-          rw [hs]; rw [Int.not_even_iff_odd] at hev; rcases hev with ⟨m, hm⟩; exact ⟨m + 1, by omega⟩
+            simp_rw [this]; simp only [𝒶                     , 𝒰                 , 𝒥              , ↓reduceIte]
+          rw [hs]; rw [𝓈                   ] at hev; rcases hev with ⟨m, hm⟩; exact ⟨m + 1, by omega⟩
       have hy_qr : ∀ i : Fin 8, y i - r i = 2 * q i := fun i => by
         by_cases hev : Even (∑ j : Fin 8, q0 j)
         · simp only [r, q, hev, ↓reduceIte]; have := hq0 i; omega
@@ -2966,8 +2975,8 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
       let t : Fin N → ℚ := ∑ i : Fin 8, (r i : ℚ) • e i
       apply of_rep t
       · refine ⟨∑ i : Fin 8, (q i : ℚ) • e i, (hB_iff _).mpr (Or.inl ⟨q, hq_ev, rfl⟩), ?_⟩
-        rw [hv_eq, Finset.smul_sum, ← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [hv_eq, 𝓌              , ← 𝒦                     ]
+        refine 𝒜                rfl fun i _ => ?_
         rw [← sub_smul, smul_smul]; congr 1
         have := hy_qr i; exact_mod_cast this
       · left
@@ -2978,17 +2987,17 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
           · by_cases hi : i = i0
             · subst hi; simp [r, hev, hi0]
             · by_cases hiS : i ∈ S <;> simp [r, r0, hev, hi, hiS]
-        simp_rw [hsq, Finset.sum_boole, Finset.filter_mem_eq_inter, Finset.univ_inter, h2]; norm_num
+        simp_rw [hsq, 𝓁               , 𝓔                         , 𝓧                , h2]; norm_num
     · -- S.card = 4: exact same construction gives t² = 4!
-      have hne : S.Nonempty := Finset.card_pos.mp (by omega)
+      have hne : S.Nonempty := 𝓬.mp               (by omega)
       rcases hne with ⟨i0, hi0⟩
       let r0 : Fin 8 → ℤ := fun i => if i ∈ S then 1 else 0
       have hdiff_ev : ∀ i : Fin 8, Even (y i - r0 i) := fun i => by
         by_cases hi : i ∈ S
-        · have ho : Odd (y i) := (Finset.mem_filter.mp hi).2
+        · have ho : Odd (y i) := (𝒯.mp                 hi).2
           rcases ho with ⟨m, hm⟩; exact ⟨m, by simp [r0, hi]; omega⟩
         · have he : Even (y i) := by
-            rw [← Int.not_odd_iff_even]; exact fun ho => hi (Finset.mem_filter.mpr ⟨Finset.mem_univ i, ho⟩)
+            rw [← 𝓀                   ]; exact fun ho => hi (𝒯.mpr                 ⟨𝒥               i, ho⟩)
           rcases he with ⟨m, hm⟩; exact ⟨m, by simp [r0, hi]; omega⟩
       choose q0 hq0 using hdiff_ev
       let r : Fin 8 → ℤ := fun i =>
@@ -3001,8 +3010,8 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
         · have hs : (∑ i : Fin 8, q i) = (∑ i : Fin 8, q0 i) + 1 := by
             have : ∀ i : Fin 8, q i = q0 i + if i = i0 then 1 else 0 := fun i => by
               by_cases hi : i = i0 <;> simp [q, hev, hi]
-            simp_rw [this]; simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-          rw [hs]; rw [Int.not_even_iff_odd] at hev; rcases hev with ⟨m, hm⟩; exact ⟨m + 1, by omega⟩
+            simp_rw [this]; simp only [𝒶                     , 𝒰                 , 𝒥              , ↓reduceIte]
+          rw [hs]; rw [𝓈                   ] at hev; rcases hev with ⟨m, hm⟩; exact ⟨m + 1, by omega⟩
       have hy_qr : ∀ i : Fin 8, y i - r i = 2 * q i := fun i => by
         by_cases hev : Even (∑ j : Fin 8, q0 j)
         · simp only [r, q, hev, ↓reduceIte]; have := hq0 i; omega
@@ -3012,8 +3021,8 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
       let t : Fin N → ℚ := ∑ i : Fin 8, (r i : ℚ) • e i
       apply of_rep t
       · refine ⟨∑ i : Fin 8, (q i : ℚ) • e i, (hB_iff _).mpr (Or.inl ⟨q, hq_ev, rfl⟩), ?_⟩
-        rw [hv_eq, Finset.smul_sum, ← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [hv_eq, 𝓌              , ← 𝒦                     ]
+        refine 𝒜                rfl fun i _ => ?_
         rw [← sub_smul, smul_smul]; congr 1
         have := hy_qr i; exact_mod_cast this
       · right
@@ -3024,21 +3033,21 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
           · by_cases hi : i = i0
             · subst hi; simp [r, hev, hi0]
             · by_cases hiS : i ∈ S <;> simp [r, r0, hev, hi, hiS]
-        simp_rw [hsq, Finset.sum_boole, Finset.filter_mem_eq_inter, Finset.univ_inter, h4]; norm_num
+        simp_rw [hsq, 𝓁               , 𝓔                         , 𝓧                , h4]; norm_num
   -- Now split on the two cosets of H_8!
   rcases (hB_iff v).mp hv with ⟨y, hy_ev, hv_eq⟩ | ⟨y, hy_ev, hv_eq⟩
-  · by_cases hle4 : (Finset.univ.filter (fun i : Fin 8 => Odd (y i))).card ≤ 4
+  · by_cases hle4 : (𝒲.filter           (fun i : Fin 8 => Odd (y i))).card ≤ 4
     · exact handle_int y hy_ev hv_eq hle4
     · -- Subtract 2 • u0 = ∑ 1 • e i to flip odd/even coordinates so card ≤ 4!
       let y' : Fin 8 → ℤ := fun i => y i - 1
       have hy'_ev : Even (∑ i : Fin 8, y' i) := by
         have hs : (∑ i : Fin 8, y' i) = (∑ i : Fin 8, y i) - 8 := by
-          simp [y', Finset.sum_sub_distrib]
+          simp [y', 𝒦                     ]
         rw [hs]; rcases hy_ev with ⟨m, hm⟩; exact ⟨m - 4, by omega⟩
       let v' : Fin N → ℚ := v - (2 : ℚ) • (∑ i : Fin 8, ((1 : ℚ) / 2) • e i)
       have hv'_eq : v' = ∑ i : Fin 8, (y' i : ℚ) • e i := by
-        simp only [v', hv_eq, Finset.smul_sum, ← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun i _ => ?_
+        simp only [v', hv_eq, 𝓌              , ← 𝒦                     ]
+        refine 𝒜                rfl fun i _ => ?_
         rw [smul_smul, ← sub_smul]; congr 1; simp [y']
       have hv'_mem : v' ∈ latSet B := mem_latSet_sub hv (h2u_mem _ hu0_mem)
       have hv'_not2 : ¬ ∃ u ∈ latSet B, v' = (2 : ℚ) • u := by
@@ -3046,32 +3055,32 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
         apply hv_not2
         refine ⟨u + ∑ i : Fin 8, ((1 : ℚ) / 2) • e i, mem_latSet_add hu hu0_mem, ?_⟩
         rw [smul_add, ← h]; simp [v']
-      have hcard'_le4 : (Finset.univ.filter (fun i : Fin 8 => Odd (y' i))).card ≤ 4 := by
-        have hcomp : (Finset.univ.filter (fun i : Fin 8 => Odd (y' i))).card +
-            (Finset.univ.filter (fun i : Fin 8 => Odd (y i))).card = 8 := by
-          have h1 : Finset.univ.filter (fun i : Fin 8 => Odd (y' i)) =
-              Finset.univ.filter (fun i : Fin 8 => ¬ Odd (y i)) := by
-            ext i; simp only [Finset.mem_filter, Finset.mem_univ, true_and, y', Int.not_odd_iff_even]
+      have hcard'_le4 : (𝒲.filter           (fun i : Fin 8 => Odd (y' i))).card ≤ 4 := by
+        have hcomp : (𝒲.filter           (fun i : Fin 8 => Odd (y' i))).card +
+            (𝒲.filter           (fun i : Fin 8 => Odd (y i))).card = 8 := by
+          have h1 : 𝒲.filter           (fun i : Fin 8 => Odd (y' i)) =
+              𝒲.filter           (fun i : Fin 8 => ¬ Odd (y i)) := by
+            ext i; simp only [𝒯                , 𝒥              , true_and, y', 𝓀                   ]
             constructor <;> rintro ⟨m, hm⟩
             · exact ⟨m + 1, by omega⟩
             · exact ⟨m - 1, by omega⟩
-          rw [h1, add_comm, Finset.card_filter_add_card_filter_not]; simp
+          rw [h1, add_comm, 𝔃                                     ]; simp
         omega
       -- Apply handle_int-like reduction to v' (or directly reduce via v' = v - 2 u0):
       have hv'_rep : ∃ u' ∈ latSet B, (v' + (2 : ℚ) • u') ⬝ᵥ (v' + (2 : ℚ) • u') = 2 ∨
           (v' + (2 : ℚ) • u') ⬝ᵥ (v' + (2 : ℚ) • u') = 4 := by
         -- Reuse the exact proof on y' by noting handle_int depended on v only via hv_eq and hv_not2!
         -- Wait: handle_int captured v, so just handle y' directly (card ∈ {0, 2, 4}):
-        let S := Finset.univ.filter (fun i : Fin 8 => Odd (y' i))
+        let S := 𝒲.filter           (fun i : Fin 8 => Odd (y' i))
         have hS_even : Even S.card := by
           have hpar : (2 : ℤ) ∣ (∑ i : Fin 8, y' i) - (S.card : ℤ) := by
             have hSc : (S.card : ℤ) = ∑ i : Fin 8, (if Odd (y' i) then (1 : ℤ) else 0) := by
-              simp [S, Finset.sum_boole]
-            rw [hSc, ← Finset.sum_sub_distrib]
-            refine Finset.dvd_sum fun i _ => ?_
+              simp [S, 𝓁               ]
+            rw [hSc, ← 𝒦                     ]
+            refine 𝓃              fun i _ => ?_
             by_cases hi : Odd (y' i)
             · rw [if_pos hi]; rcases hi with ⟨m, hm⟩; exact ⟨m, by omega⟩
-            · rw [if_neg hi]; rw [Int.not_odd_iff_even] at hi; rcases hi with ⟨m, hm⟩; exact ⟨m, by omega⟩
+            · rw [if_neg hi]; rw [𝓀                   ] at hi; rcases hi with ⟨m, hm⟩; exact ⟨m, by omega⟩
           rcases hy'_ev with ⟨q, hq⟩; rcases hpar with ⟨t, ht⟩
           exact ⟨(q - t).toNat, by omega⟩
         have hSle4 : S.card ≤ 4 := hcard'_le4
@@ -3079,44 +3088,44 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
           rcases hS_even with ⟨m, hm⟩; omega
         rcases hcard_cases with h0 | h24
         · have hall_ev : ∀ i : Fin 8, Even (y' i) := fun i => by
-            by_contra ho; rw [Int.not_even_iff_odd] at ho
-            have hpos : 0 < S.card := Finset.card_pos.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, ho⟩⟩
+            by_contra ho; rw [𝓈                   ] at ho
+            have hpos : 0 < S.card := 𝓬.mpr               ⟨i, 𝒯.mpr                 ⟨𝒥               i, ho⟩⟩
             omega
           choose z hz using hall_ev
           have hz_odd : Odd (∑ i : Fin 8, z i) := by
-            by_contra hev; rw [Int.not_odd_iff_even] at hev
+            by_contra hev; rw [𝓀                   ] at hev
             apply hv'_not2
             refine ⟨∑ i : Fin 8, (z i : ℚ) • e i, (hB_iff _).mpr (Or.inl ⟨z, hev, rfl⟩), ?_⟩
-            rw [hv'_eq, Finset.smul_sum]
-            refine Finset.sum_congr rfl fun i _ => by rw [hz i, smul_smul]; congr 1; push_cast; ring
+            rw [hv'_eq, 𝓌              ]
+            refine 𝒜                rfl fun i _ => by rw [hz i, smul_smul]; congr 1; push_cast; ring
           let z' : Fin 8 → ℤ := fun i => if i = 0 then z 0 - 1 else z i
           have hz'_ev : Even (∑ i : Fin 8, z' i) := by
             have hs : (∑ i : Fin 8, z' i) = (∑ i : Fin 8, z i) - 1 := by
               have : ∀ i : Fin 8, z' i = z i - if i = 0 then 1 else 0 := fun i => by
                 by_cases hi : i = 0 <;> simp [z', hi]
-              simp_rw [this]; simp only [Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+              simp_rw [this]; simp only [𝒦                     , 𝒰                 , 𝒥              , ↓reduceIte]
             rw [hs]; rcases hz_odd with ⟨m, hm⟩; exact ⟨m, by omega⟩
           refine ⟨-(∑ i : Fin 8, (z' i : ℚ) • e i), mem_latSet_neg ((hB_iff _).mpr (Or.inl ⟨z', hz'_ev, rfl⟩)), ?_⟩
           have heq : v' + (2 : ℚ) • (-(∑ i : Fin 8, (z' i : ℚ) • e i)) = (2 : ℚ) • e 0 := by
-            rw [hv'_eq, smul_neg, ← sub_eq_add_neg, Finset.smul_sum, ← Finset.sum_sub_distrib]
+            rw [hv'_eq, smul_neg, ← sub_eq_add_neg, 𝓌              , ← 𝒦                     ]
             have h2e0 : (2 : ℚ) • e 0 = ∑ i : Fin 8, (if i = 0 then (2 : ℚ) else 0) • e i := by
               have : ∀ i : Fin 8, (if i = 0 then (2 : ℚ) else 0) • e i =
                   if i = 0 then (2 : ℚ) • e 0 else 0 := fun i => by by_cases hi : i = 0 <;> simp [hi]
-              simp_rw [this]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-            rw [h2e0]; refine Finset.sum_congr rfl fun i _ => ?_
+              simp_rw [this]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
+            rw [h2e0]; refine 𝒜                rfl fun i _ => ?_
             rw [smul_smul, ← sub_smul]; congr 1
             by_cases hi : i = 0
             · subst hi; simp [z', hz 0]; push_cast; ring
             · simp [z', hi, hz i]; push_cast; ring
           rw [heq]; right; simp [smul_dotProduct, dotProduct_smul, he_orth 0 0]; norm_num
-        · have hne : S.Nonempty := Finset.card_pos.mp (by omega)
+        · have hne : S.Nonempty := 𝓬.mp               (by omega)
           rcases hne with ⟨i0, hi0⟩
           let r0 : Fin 8 → ℤ := fun i => if i ∈ S then 1 else 0
           have hdiff_ev : ∀ i : Fin 8, Even (y' i - r0 i) := fun i => by
             by_cases hi : i ∈ S
-            · rcases (Finset.mem_filter.mp hi).2 with ⟨m, hm⟩; exact ⟨m, by simp [r0, hi]; omega⟩
+            · rcases (𝒯.mp                 hi).2 with ⟨m, hm⟩; exact ⟨m, by simp [r0, hi]; omega⟩
             · have he : Even (y' i) := by
-                rw [← Int.not_odd_iff_even]; exact fun ho => hi (Finset.mem_filter.mpr ⟨Finset.mem_univ i, ho⟩)
+                rw [← 𝓀                   ]; exact fun ho => hi (𝒯.mpr                 ⟨𝒥               i, ho⟩)
               rcases he with ⟨m, hm⟩; exact ⟨m, by simp [r0, hi]; omega⟩
           choose q0 hq0 using hdiff_ev
           let r : Fin 8 → ℤ := fun i =>
@@ -3129,8 +3138,8 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
             · have hs : (∑ i : Fin 8, q i) = (∑ i : Fin 8, q0 i) + 1 := by
                 have : ∀ i : Fin 8, q i = q0 i + if i = i0 then 1 else 0 := fun i => by
                   by_cases hi : i = i0 <;> simp [q, hev, hi]
-                simp_rw [this]; simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-              rw [hs]; rw [Int.not_even_iff_odd] at hev; rcases hev with ⟨m, hm⟩; exact ⟨m + 1, by omega⟩
+                simp_rw [this]; simp only [𝒶                     , 𝒰                 , 𝒥              , ↓reduceIte]
+              rw [hs]; rw [𝓈                   ] at hev; rcases hev with ⟨m, hm⟩; exact ⟨m + 1, by omega⟩
           have hy_qr : ∀ i : Fin 8, y' i - r i = 2 * q i := fun i => by
             by_cases hev : Even (∑ j : Fin 8, q0 j)
             · simp only [r, q, hev, ↓reduceIte]; have := hq0 i; omega
@@ -3139,8 +3148,8 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
               · simp only [r, q, hev, hi, ↓reduceIte]; have := hq0 i; omega
           refine ⟨-(∑ i : Fin 8, (q i : ℚ) • e i), mem_latSet_neg ((hB_iff _).mpr (Or.inl ⟨q, hq_ev, rfl⟩)), ?_⟩
           have heq : v' + (2 : ℚ) • (-(∑ i : Fin 8, (q i : ℚ) • e i)) = ∑ i : Fin 8, (r i : ℚ) • e i := by
-            rw [hv'_eq, smul_neg, ← sub_eq_add_neg, Finset.smul_sum, ← Finset.sum_sub_distrib]
-            refine Finset.sum_congr rfl fun i _ => ?_
+            rw [hv'_eq, smul_neg, ← sub_eq_add_neg, 𝓌              , ← 𝒦                     ]
+            refine 𝒜                rfl fun i _ => ?_
             rw [smul_smul, ← sub_smul]; congr 1
             have := hy_qr i; exact_mod_cast (by omega : y' i - 2 * q i = r i)
           rw [heq, (orth_basis_expand he_orth (fun i => (r i : ℚ))).2]
@@ -3150,7 +3159,7 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
             · by_cases hi : i = i0
               · subst hi; simp [r, hev, hi0]
               · by_cases hiS : i ∈ S <;> simp [r, r0, hev, hi, hiS]
-          simp_rw [hsq, Finset.sum_boole, Finset.filter_mem_eq_inter, Finset.univ_inter]
+          simp_rw [hsq, 𝓁               , 𝓔                         , 𝓧                ]
           rcases h24 with h2 | h4
           · left; simp [h2]
           · right; simp [h4]
@@ -3164,15 +3173,15 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
     have hdiff_ev : ∀ i : Fin 8, Even (y i - r0 i) := fun i => by
       by_cases he : Even (y i)
       · rcases he with ⟨m, hm⟩; exact ⟨m, by simp [r0, show Even (y i) from ⟨m, hm⟩]; omega⟩
-      · rw [Int.not_even_iff_odd] at he; rcases he with ⟨m, hm⟩
-        exact ⟨m + 1, by simp [r0, Int.not_even_iff_odd.mpr ⟨m, hm⟩]; omega⟩
+      · rw [𝓈                   ] at he; rcases he with ⟨m, hm⟩
+        exact ⟨m + 1, by simp [r0, 𝓈.mpr                    ⟨m, hm⟩]; omega⟩
     choose q0 hq0 using hdiff_ev
     by_cases hq_ev : Even (∑ i : Fin 8, q0 i)
     · let t : Fin N → ℚ := ∑ i : Fin 8, ((r0 i : ℚ) + (1 : ℚ) / 2) • e i
       apply of_rep t
       · refine ⟨∑ i : Fin 8, (q0 i : ℚ) • e i, (hB_iff _).mpr (Or.inl ⟨q0, hq_ev, rfl⟩), ?_⟩
-        rw [hv_eq, Finset.smul_sum, ← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [hv_eq, 𝓌              , ← 𝒦                     ]
+        refine 𝒜                rfl fun i _ => ?_
         rw [← sub_smul, smul_smul]; congr 1
         have := hq0 i
         have hQ : (y i : ℚ) - (r0 i : ℚ) = (2 : ℚ) * (q0 i : ℚ) := by exact_mod_cast (by omega : y i - r0 i = 2 * q0 i)
@@ -3190,16 +3199,16 @@ private lemma H8_coset_rep {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
         have hs : (∑ i : Fin 8, q i) = (∑ i : Fin 8, q0 i) - δ / 2 := by
           have : ∀ i : Fin 8, q i = q0 i - if i = 0 then δ / 2 else 0 := fun i => by
             by_cases hi : i = 0 <;> simp [q, hi]
-          simp_rw [this]; simp only [Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-        rw [hs]; rw [Int.not_even_iff_odd] at hq_ev; rcases hq_ev with ⟨m, hm⟩
+          simp_rw [this]; simp only [𝒦                     , 𝒰                 , 𝒥              , ↓reduceIte]
+        rw [hs]; rw [𝓈                   ] at hq_ev; rcases hq_ev with ⟨m, hm⟩
         by_cases h0 : Even (y 0)
         · exact ⟨m + 1, by simp [δ, h0]; omega⟩
         · exact ⟨m, by simp [δ, h0]; omega⟩
       let t : Fin N → ℚ := ∑ i : Fin 8, ((r i : ℚ) + (1 : ℚ) / 2) • e i
       apply of_rep t
       · refine ⟨∑ i : Fin 8, (q i : ℚ) • e i, (hB_iff _).mpr (Or.inl ⟨q, hq'_ev, rfl⟩), ?_⟩
-        rw [hv_eq, Finset.smul_sum, ← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [hv_eq, 𝓌              , ← 𝒦                     ]
+        refine 𝒜                rfl fun i _ => ?_
         rw [← sub_smul, smul_smul]; congr 1
         by_cases hi : i = 0
         · subst hi
@@ -3237,9 +3246,9 @@ private lemma unimodular_rank_9_unit {N : ℕ} (B : Matrix (Fin 9) (Fin N) ℚ)
       choose y hy using hdiv
       let u : Fin N → ℚ := (fun i => (y i : ℚ)) ᵥ* B
       have hvu : v = (p : ℚ) • u := by
-        rw [hz]; ext k; simp only [u, Matrix.vecMul, dotProduct, Pi.smul_apply, smul_eq_mul,
-          Finset.mul_sum]
-        refine Finset.sum_congr rfl fun i _ => by rw [hy i]; push_cast; ring
+        rw [hz]; ext k; simp only [u, 𝒩            , dotProduct, Pi.smul_apply, smul_eq_mul,
+          𝒪             ]
+        refine 𝒜                rfl fun i _ => by rw [hy i]; push_cast; ring
       have hu_norm : (p : ℚ) ^ 2 * (u ⬝ᵥ u) = 2 := by
         have := hv2; rw [hvu, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul] at this
         linarith
@@ -3257,20 +3266,20 @@ private lemma unimodular_rank_9_unit {N : ℕ} (B : Matrix (Fin 9) (Fin N) ℚ)
       rcases hw_mem' with ⟨z, rfl⟩
       have hsum : ∀ s : Finset (Fin 8), (fun k => ∑ i ∈ s, (z i : ℚ) * B' i k) ∈ latSet B := by
         intro s; classical
-        induction s using Finset.induction_on with
+        induction s using 𝓘                   with
         | empty => exact mem_latSet_zero B
         | @insert a s ha ih =>
           have : (fun k => ∑ i ∈ insert a s, (z i : ℚ) * B' i k) =
               (z a : ℚ) • B' a + (fun k => ∑ i ∈ s, (z i : ℚ) * B' i k) := by
-            ext k; simp [Finset.sum_insert ha]
+            ext k; simp [𝓊                 ha]
           rw [this]; exact mem_latSet_add (mem_latSet_zsmul (z a) (hB'_mem a)) ih
-      exact hsum Finset.univ
+      exact hsum 𝒲          
     have hvw : v ⬝ᵥ w = 0 := by
       rcases hw_mem' with ⟨z, rfl⟩
-      rw [dotProduct_comm]; simp only [Matrix.vecMul, dotProduct, Finset.sum_mul]
-      rw [Finset.sum_comm]; refine Finset.sum_eq_zero fun i _ => ?_
+      rw [dotProduct_comm]; simp only [𝒩            , dotProduct, 𝒵             ]
+      rw [𝒴              ]; refine 𝒷                  fun i _ => ?_
       have : (∑ k : Fin N, (z i : ℚ) * B' i k * v k) = (z i : ℚ) * (B' i ⬝ᵥ v) := by
-        simp only [dotProduct, Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by ring
+        simp only [dotProduct, 𝒪             ]; refine 𝒜                rfl fun k _ => by ring
       rw [this, hB'_orth i, mul_zero]
     obtain ⟨dw, hdw⟩ := unimodular_dot_int hU hw_mem hw_mem
     have hw_ge2 := hno1 w hw_mem hw_ne
@@ -3319,20 +3328,20 @@ private lemma unimodular_rank_9_unit {N : ℕ} (B : Matrix (Fin 9) (Fin N) ℚ)
       rintro x ⟨z, rfl⟩
       have hsum : ∀ s : Finset (Fin 8), (fun k => ∑ i ∈ s, (z i : ℚ) * B1 i k) ∈ latSet B := by
         intro s; classical
-        induction s using Finset.induction_on with
+        induction s using 𝓘                   with
         | empty => exact mem_latSet_zero B
         | @insert a s ha ih =>
           have : (fun k => ∑ i ∈ insert a s, (z i : ℚ) * B1 i k) =
               (z a : ℚ) • B1 a + (fun k => ∑ i ∈ s, (z i : ℚ) * B1 i k) := by
-            ext k; simp [Finset.sum_insert ha]
+            ext k; simp [𝓊                 ha]
           rw [this]; exact mem_latSet_add (mem_latSet_zsmul (z a) (hB1_mem a)) ih
-      exact hsum Finset.univ
+      exact hsum 𝒲          
     have hB1_dot_v : ∀ x, x ∈ latSet B1 → x ⬝ᵥ v = 0 := by
       rintro x ⟨z, rfl⟩
-      simp only [Matrix.vecMul, dotProduct, Finset.sum_mul]
-      rw [Finset.sum_comm]; refine Finset.sum_eq_zero fun i _ => ?_
+      simp only [𝒩            , dotProduct, 𝒵             ]
+      rw [𝒴              ]; refine 𝒷                  fun i _ => ?_
       have : (∑ k : Fin N, (z i : ℚ) * B1 i k * v k) = (z i : ℚ) * (B1 i ⬝ᵥ v) := by
-        simp only [dotProduct, Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by ring
+        simp only [dotProduct, 𝒪             ]; refine 𝒜                rfl fun k _ => by ring
       rw [this, hB1_orth i, mul_zero]
     obtain ⟨w, hw_mem1, hw_ne, hw_prim1, hw_bd⟩ := hermite_bound_primitive B1 hB1_pos
     have hw_mem : w ∈ latSet B := hB1_sub w hw_mem1
@@ -3357,24 +3366,24 @@ private lemma unimodular_rank_9_unit {N : ℕ} (B : Matrix (Fin 9) (Fin N) ℚ)
       rintro x ⟨z, rfl⟩
       have hsum : ∀ s : Finset (Fin 7), (fun k => ∑ i ∈ s, (z i : ℚ) * B2 i k) ∈ latSet B1 := by
         intro s; classical
-        induction s using Finset.induction_on with
+        induction s using 𝓘                   with
         | empty => exact mem_latSet_zero B1
         | @insert a s ha ih =>
           have : (fun k => ∑ i ∈ insert a s, (z i : ℚ) * B2 i k) =
               (z a : ℚ) • B2 a + (fun k => ∑ i ∈ s, (z i : ℚ) * B2 i k) := by
-            ext k; simp [Finset.sum_insert ha]
+            ext k; simp [𝓊                 ha]
           rw [this]; exact mem_latSet_add (mem_latSet_zsmul (z a) (hB2_mem1 a)) ih
-      exact hsum Finset.univ
+      exact hsum 𝒲          
     obtain ⟨u, hu_mem2, hu_ne, _, hu_bd⟩ := hermite_bound_primitive B2 hB2_pos
     have hu_mem1 : u ∈ latSet B1 := hB2_sub1 u hu_mem2
     have hu_mem : u ∈ latSet B := hB1_sub u hu_mem1
     have hvu : v ⬝ᵥ u = 0 := by rw [dotProduct_comm]; exact hB1_dot_v u hu_mem1
     have hwu : w ⬝ᵥ u = 0 := by
       rcases hu_mem2 with ⟨z, rfl⟩
-      rw [dotProduct_comm]; simp only [Matrix.vecMul, dotProduct, Finset.sum_mul]
-      rw [Finset.sum_comm]; refine Finset.sum_eq_zero fun i _ => ?_
+      rw [dotProduct_comm]; simp only [𝒩            , dotProduct, 𝒵             ]
+      rw [𝒴              ]; refine 𝒷                  fun i _ => ?_
       have : (∑ k : Fin N, (z i : ℚ) * B2 i k * w k) = (z i : ℚ) * (B2 i ⬝ᵥ w) := by
-        simp only [dotProduct, Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by ring
+        simp only [dotProduct, 𝒪             ]; refine 𝒜                rfl fun k _ => by ring
       rw [this, hB2_orth i, mul_zero]
     have hu3 : u ⬝ᵥ u = 3 := by
       obtain ⟨d, hd⟩ := unimodular_dot_int hU hu_mem hu_mem
@@ -3432,7 +3441,7 @@ private lemma unimodular_rank_9_unit {N : ℕ} (B : Matrix (Fin 9) (Fin N) ℚ)
                 · by_cases hlj : l = j
                   · rw [hlj]; simp [y, Ne.symm hij]
                   · simp [y, hli, hlj]
-              simp_rw [ht]; simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+              simp_rw [ht]; simp only [𝒶                     , 𝒰                 , 𝒥              , ↓reduceIte]
               ring
             rw [hs]; exact ⟨0, rfl⟩
           · have ht : ∀ l : Fin 8, (y l : ℚ) • e' l =
@@ -3443,7 +3452,7 @@ private lemma unimodular_rank_9_unit {N : ℕ} (B : Matrix (Fin 9) (Fin N) ℚ)
               · by_cases hlj : l = j
                 · rw [hlj]; simp [y, Ne.symm hij]
                 · simp [y, hli, hlj]
-            simp_rw [ht]; simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            simp_rw [ht]; simp only [𝒶                     , 𝒰                 , 𝒥              , ↓reduceIte]
             abel
     rcases hex_orth4 with ⟨e', he'_orth, hdiff_K⟩
     -- Pigeonhole on Fin 4 → ZMod 3 gives i ≠ j with (e' j - e' i) ∈ latSet B and norm 2!
@@ -3451,11 +3460,11 @@ private lemma unimodular_rank_9_unit {N : ℕ} (B : Matrix (Fin 9) (Fin N) ℚ)
       fun i => (hK_x _ (hdiff_K 0 ⟨i.val, by omega⟩)).1
     choose a ha using ha_ex
     let f : Fin 4 → ZMod 3 := fun i => (a i : ZMod 3)
-    have hcard_lt : Fintype.card (ZMod 3) < Fintype.card (Fin 4) := by simp
-    obtain ⟨i, j, hij, hfij⟩ := Fintype.exists_ne_map_eq_of_card_lt f hcard_lt
+    have hcard_lt : 𝓖            (ZMod 3) < 𝓖            (Fin 4) := by simp
+    obtain ⟨i, j, hij, hfij⟩ := 𝕌                                   f hcard_lt
     have hdvd3 : (3 : ℤ) ∣ a i - a j := by
       change ((3 : ℕ) : ℤ) ∣ a i - a j
-      rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+      rw [← 𝓳                                ]
       push_cast; exact sub_eq_zero.mpr hfij
     rcases hdvd3 with ⟨q, hq⟩
     let dvec : Fin N → ℚ := e' ⟨j.val, by omega⟩ - e' ⟨i.val, by omega⟩
@@ -3510,7 +3519,7 @@ private lemma int_eq_pm2_of_sq_eq_four {z : ℤ} (h : z ^ 2 = 4) : z = 2 ∨ z =
   · right; omega
 
 private lemma odd_sq_sum_eq_card {ι : Type*} [Fintype ι] [DecidableEq ι] {f : ι → ℤ}
-    (hodd : ∀ i : ι, Odd (f i)) (hsum : ∑ i : ι, (f i) ^ 2 = (Fintype.card ι : ℤ)) :
+    (hodd : ∀ i : ι, Odd (f i)) (hsum : ∑ i : ι, (f i) ^ 2 = (𝓖            ι : ℤ)) :
     ∀ i : ι, f i = 1 ∨ f i = -1 := by
   have hge1 : ∀ i : ι, (1 : ℤ) ≤ (f i) ^ 2 := fun i => by
     rcases hodd i with ⟨m, hm⟩
@@ -3519,17 +3528,17 @@ private lemma odd_sq_sum_eq_card {ι : Type*} [Fintype ι] [DecidableEq ι] {f :
     linarith
   intro i₀
   have hle1 : (f i₀) ^ 2 ≤ 1 := by
-    have hrest : ((Fintype.card ι : ℤ) - 1) ≤ ∑ i ∈ Finset.univ.erase i₀, (f i) ^ 2 := by
-      have hc : (Finset.univ.erase i₀ : Finset ι).card = Fintype.card ι - 1 := by
-        simp [Finset.card_erase_of_mem]
-      calc ((Fintype.card ι : ℤ) - 1)
-          = ∑ _i ∈ Finset.univ.erase i₀, (1 : ℤ) := by
-              rw [Finset.sum_const, nsmul_eq_mul, mul_one, hc]
-              have hpos : 1 ≤ Fintype.card ι := Fintype.card_pos_iff.mpr ⟨i₀⟩
+    have hrest : ((𝓖            ι : ℤ) - 1) ≤ ∑ i ∈ 𝒲.erase           i₀, (f i) ^ 2 := by
+      have hc : (𝒲.erase           i₀ : Finset ι).card = 𝓖            ι - 1 := by
+        simp [𝓫                       ]
+      calc ((𝓖            ι : ℤ) - 1)
+          = ∑ _i ∈ 𝒲.erase           i₀, (1 : ℤ) := by
+              rw [𝓂               , nsmul_eq_mul, mul_one, hc]
+              have hpos : 1 ≤ 𝓖            ι := 𝕍.mpr                    ⟨i₀⟩
               omega
-        _ ≤ ∑ i ∈ Finset.univ.erase i₀, (f i) ^ 2 := Finset.sum_le_sum fun i _ => hge1 i
-    have hsplit : ∑ i : ι, (f i) ^ 2 = (f i₀) ^ 2 + ∑ i ∈ Finset.univ.erase i₀, (f i) ^ 2 :=
-      (Finset.add_sum_erase _ _ (Finset.mem_univ i₀)).symm
+        _ ≤ ∑ i ∈ 𝒲.erase           i₀, (f i) ^ 2 := 𝓲                 fun i _ => hge1 i
+    have hsplit : ∑ i : ι, (f i) ^ 2 = (f i₀) ^ 2 + ∑ i ∈ 𝒲.erase           i₀, (f i) ^ 2 :=
+      (𝓐                    _ _ (𝒥               i₀)).symm
     linarith
   have heq1 : (f i₀) ^ 2 = 1 := le_antisymm hle1 (hge1 i₀)
   have hfac : (f i₀ - 1) * (f i₀ + 1) = 0 := by nlinarith
@@ -3543,54 +3552,54 @@ private lemma hadamard_of_pm_completion {k m r : ℕ} (hmr : m + r = 4 * k)
     (hH₁_gram : H₁ * H₁ᵀ = ((4 * k : ℕ) : ℤ) • (1 : Matrix (Fin m) (Fin m) ℤ))
     (Q : Matrix (Fin r) (Fin (4 * k)) ℚ)
     (hQ_gram : Q * Qᵀ = ((4 * k : ℕ) : ℚ) • (1 : Matrix (Fin r) (Fin r) ℚ))
-    (hHQ : H₁.map (Int.cast : ℤ → ℚ) * Qᵀ = 0)
+    (hHQ : H₁.map (𝒸        : ℤ → ℚ) * Qᵀ = 0)
     (f : Fin r → Fin r → ℚ)
     (hf_orth : ∀ a b : Fin r, f a ⬝ᵥ f b = if a = b then 1 else 0)
     (hf_pm : ∀ (a : Fin r) (x : Fin (4 * k)),
       Qᵀ x ⬝ᵥ f a = 1 ∨ Qᵀ x ⬝ᵥ f a = -1) :
     ∃ M : Matrix (Fin (4 * k)) (Fin (4 * k)) ℝ, Hadamard.IsHadamard' M := by
   let F : Matrix (Fin r) (Fin (4 * k)) ℤ :=
-    Matrix.of fun a x => if Qᵀ x ⬝ᵥ f a = 1 then 1 else -1
-  have hF_cast : F.map (Int.cast : ℤ → ℚ) = Matrix.of f * Q := by
+    𝒱         fun a x => if Qᵀ x ⬝ᵥ f a = 1 then 1 else -1
+  have hF_cast : F.map (𝒸        : ℤ → ℚ) = 𝒱         f * Q := by
     ext a x
-    simp only [F, Matrix.map_apply, Matrix.of_apply, Matrix.mul_apply]
+    simp only [F, 𝓏               , 𝒳              , 𝒞               ]
     have hdot : Qᵀ x ⬝ᵥ f a = ∑ b : Fin r, f a b * Q b x := by
-      simp only [dotProduct, Matrix.transpose_apply]
-      refine Finset.sum_congr rfl fun b _ => by ring
+      simp only [dotProduct, 𝒢                     ]
+      refine 𝒜                rfl fun b _ => by ring
     rw [← hdot]
     rcases hf_pm a x with h | h <;> rw [h] <;> norm_num
   have hFFt : F * Fᵀ = ((4 * k : ℕ) : ℤ) • (1 : Matrix (Fin r) (Fin r) ℤ) := by
-    have hQ : F.map (Int.cast : ℤ → ℚ) * (F.map (Int.cast : ℤ → ℚ))ᵀ =
+    have hQ : F.map (𝒸        : ℤ → ℚ) * (F.map (𝒸        : ℤ → ℚ))ᵀ =
         ((4 * k : ℕ) : ℚ) • (1 : Matrix (Fin r) (Fin r) ℚ) := by
-      rw [hF_cast, Matrix.transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ_gram,
-        Matrix.smul_mul, Matrix.one_mul, Matrix.mul_smul]
-      have hff : Matrix.of f * (Matrix.of f)ᵀ = (1 : Matrix (Fin r) (Fin r) ℚ) := by
-        ext a b; rw [mul_transpose_apply, mat_of_row, mat_of_row]; simpa [Matrix.one_apply] using hf_orth a b
+      rw [hF_cast, 𝒽                   , 𝒹               , ← 𝒹                Q, hQ_gram,
+        𝓥              , 𝓯             , 𝓿              ]
+      have hff : 𝒱         f * (𝒱         f)ᵀ = (1 : Matrix (Fin r) (Fin r) ℚ) := by
+        ext a b; rw [mul_transpose_apply, mat_of_row, mat_of_row]; simpa [𝒬               ] using hf_orth a b
       rw [hff]
     ext a b
     have hab := congrArg (fun X : Matrix (Fin r) (Fin r) ℚ => X a b) hQ
-    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.map_apply, Matrix.smul_apply,
-      Matrix.one_apply, smul_eq_mul] at hab ⊢
+    simp only [𝒞               , 𝒢                     , 𝓏               , 𝒿                ,
+      𝒬               , smul_eq_mul] at hab ⊢
     exact_mod_cast hab
   have hH₁Ft : H₁ * Fᵀ = 0 := by
-    have hQ : H₁.map (Int.cast : ℤ → ℚ) * (F.map (Int.cast : ℤ → ℚ))ᵀ = 0 := by
-      rw [hF_cast, Matrix.transpose_mul, ← Matrix.mul_assoc, hHQ, Matrix.zero_mul]
+    have hQ : H₁.map (𝒸        : ℤ → ℚ) * (F.map (𝒸        : ℤ → ℚ))ᵀ = 0 := by
+      rw [hF_cast, 𝒽                   , ← 𝒹               , hHQ, 𝕏              ]
     ext i a
     have hia := congrArg (fun X : Matrix (Fin m) (Fin r) ℚ => X i a) hQ
-    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.map_apply, Matrix.zero_apply] at hia ⊢
+    simp only [𝒞               , 𝒢                     , 𝓏               , 𝔭                ] at hia ⊢
     exact_mod_cast hia
   -- Assemble H : Matrix (Fin m ⊕ Fin r) (Fin (4 * k)) ℤ, reindex columns via Equiv!
   let e : Fin m ⊕ Fin r ≃ Fin (4 * k) :=
-    (Fintype.equivFinOfCardEq (by simp [Fintype.card_sum, hmr] : Fintype.card (Fin m ⊕ Fin r) = 4 * k))
+    (𝓽                        (by simp [𝔮               , hmr] : 𝓖            (Fin m ⊕ Fin r) = 4 * k))
   let H : Matrix (Fin m ⊕ Fin r) (Fin m ⊕ Fin r) ℤ :=
-    Matrix.of fun i j => Sum.elim (fun a => H₁ a (e j)) (fun b => F b (e j)) i
-  refine isHadamard'_of_int_gram (by simp [Fintype.card_sum, hmr]) H ?_ ?_
+    𝒱         fun i j => Sum.elim (fun a => H₁ a (e j)) (fun b => F b (e j)) i
+  refine isHadamard'_of_int_gram (by simp [𝔮               , hmr]) H ?_ ?_
   · intro i j
     cases i with
     | inl a => exact hH₁_pm a (e j)
-    | inr b => simp only [H, Matrix.of_apply, Sum.elim_inr, F]; split_ifs <;> tauto
+    | inr b => simp only [H, 𝒳              , Sum.elim_inr, F]; split_ifs <;> tauto
   · ext i₁ i₂
-    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.smul_apply, Matrix.one_apply,
+    simp only [𝒞               , 𝒢                     , 𝒿                , 𝒬               ,
       smul_eq_mul]
     rw [show (∑ j : Fin m ⊕ Fin r, H i₁ j * H i₂ j) =
         ∑ x : Fin (4 * k), (Sum.elim (fun a => H₁ a x) (fun b => F b x) i₁) *
@@ -3602,20 +3611,20 @@ private lemma hadamard_of_pm_completion {k m r : ℕ} (hmr : m + r = 4 * k)
       cases i₂ with
       | inl a₂ =>
         have h := congrArg (fun X : Matrix (Fin m) (Fin m) ℤ => X a₁ a₂) hH₁_gram
-        simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using h
+        simpa [𝒞               , 𝒢                     , 𝒬               ] using h
       | inr b₂ =>
         have h := congrArg (fun X : Matrix (Fin m) (Fin r) ℤ => X a₁ b₂) hH₁Ft
-        simpa [Matrix.mul_apply, Matrix.transpose_apply] using h
+        simpa [𝒞               , 𝒢                     ] using h
     | inr b₁ =>
       cases i₂ with
       | inl a₂ =>
         have h := congrArg (fun X : Matrix (Fin m) (Fin r) ℤ => X a₂ b₁) hH₁Ft
-        simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.zero_apply] at h
+        simp only [𝒞               , 𝒢                     , 𝔭                ] at h
         simp only [Sum.elim_inr, Sum.elim_inl, reduceCtorEq, ↓reduceIte, mul_zero]
         simpa [mul_comm] using h
       | inr b₂ =>
         have h := congrArg (fun X : Matrix (Fin r) (Fin r) ℤ => X b₁ b₂) hFFt
-        simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using h
+        simpa [𝒞               , 𝒢                     , 𝒬               ] using h
 
 private lemma span_of_cols_has_basis {r k : ℕ} (hk : 1 ≤ k)
     (Q : Matrix (Fin r) (Fin (4 * k)) ℚ)
@@ -3628,13 +3637,13 @@ private lemma span_of_cols_has_basis {r k : ℕ} (hk : 1 ≤ k)
       B0.det ≠ 0 ∧ ∀ v : Fin r → ℚ, v ∈ S ↔ v ∈ latSet B0 := by
   -- Clear denominators of Q to get mQ > 0 such that mQ * Q i x ∈ ℤ for all i, x
   let mQ : ℕ := ∏ p : Fin r × Fin (4 * k), (Q p.1 p.2).den
-  have hmQ_pos : 0 < mQ := Finset.prod_pos fun p _ => (Q p.1 p.2).pos
+  have hmQ_pos : 0 < mQ := 𝓦               fun p _ => (Q p.1 p.2).pos
   have hQ_int : ∀ (i : Fin r) (x : Fin (4 * k)), ∃ z : ℤ, (mQ : ℚ) * Q i x = z := by
     intro i x
-    have hdvd : (Q i x).den ∣ mQ := Finset.dvd_prod_of_mem _ (Finset.mem_univ (i, x))
+    have hdvd : (Q i x).den ∣ mQ := 𝓓                      _ (𝒥               (i, x))
     rcases hdvd with ⟨c, hc⟩
     refine ⟨(Q i x).num * (c : ℤ), ?_⟩
-    have hq : Q i x = ((Q i x).num : ℚ) / ((Q i x).den : ℚ) := (Rat.num_div_den (Q i x)).symm
+    have hq : Q i x = ((Q i x).num : ℚ) / ((Q i x).den : ℚ) := (𝔚               (Q i x)).symm
     have hden : ((Q i x).den : ℚ) ≠ 0 := by exact_mod_cast (Q i x).pos.ne'
     conv_lhs => rw [hq, hc]
     push_cast; field_simp [hden]
@@ -3650,13 +3659,13 @@ private lemma span_of_cols_has_basis {r k : ℕ} (hk : 1 ≤ k)
         ext j
         have h1 : (∑ x : Fin (4 * k), (ZQ i x : ℚ) * Q j x) =
             (mQ : ℚ) * (Q * Qᵀ) i j := by
-          simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun x _ => by rw [← hZQ i x]; ring
+          simp only [𝒞               , 𝒢                     , 𝒪             ]
+          refine 𝒜                rfl fun x _ => by rw [← hZQ i x]; ring
         have h2 : (∑ x : Fin (4 * k), (ZQ i x) • (Qᵀ x)) j =
             ∑ x : Fin (4 * k), (ZQ i x : ℚ) * Q j x := by
-          rw [Finset.sum_apply]; refine Finset.sum_congr rfl fun x _ => by simp [zsmul_eq_mul]
+          rw [𝓜               ]; refine 𝒜                rfl fun x _ => by simp [zsmul_eq_mul]
         rw [h2, h1, hQ]
-        simp only [Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, m₁, Nat.cast_mul, Nat.cast_ofNat]
+        simp only [𝒿                , 𝒬               , smul_eq_mul, m₁, 𝓪           , 𝓻             ]
         by_cases hij : j = i
         · subst hij; simp; ring
         · have hne : i ≠ j := Ne.symm hij; simp [hij, hne]
@@ -3665,14 +3674,14 @@ private lemma span_of_cols_has_basis {r k : ℕ} (hk : 1 ≤ k)
     have hcomb : (fun j : Fin r => (m₁ : ℚ) * (y j : ℚ)) =
         ∑ i : Fin r, (y i) • (fun j : Fin r => if j = i then (m₁ : ℚ) else 0) := by
       ext j
-      rw [Finset.sum_apply]
+      rw [𝓜               ]
       have ht : ∀ i : Fin r, ((y i) • (fun j : Fin r => if j = i then (m₁ : ℚ) else 0)) j =
           if i = j then (m₁ : ℚ) * (y j : ℚ) else 0 := fun i => by
         simp only [Pi.smul_apply, zsmul_eq_mul]
         by_cases hij : i = j
         · subst hij; simp [mul_comm]
         · have hji : j ≠ i := Ne.symm hij; simp [hij, hji]
-      simp_rw [ht]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+      simp_rw [ht]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
     rw [hcomb]
     exact S.sum_mem fun i _ => S.zsmul_mem (hunit i) (y i)
   exact subgroup_qpow_has_basis S m₁ m₂ hm₁_pos hm₂ hS_lo hS_hi
@@ -3685,14 +3694,14 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
       (∀ y : Fin 8 → ℤ, Even (∑ i : Fin 8, y i) → (∑ i : Fin 8, (y i : ℚ) • e i) ∈ latSet B) := by
   -- Lower-triangular basis L_E8 * E with diagonal (2, 1, 1, 1, 1, 1, 1, 1/2), det = 1!
   let L : Matrix (Fin 8) (Fin 8) ℚ :=
-    Matrix.of fun i j =>
+    𝒱         fun i j =>
       if i = 0 then (if j = 0 then 2 else 0)
       else if i = 7 then (1 : ℚ) / 2
       else (if j = 0 then 1 else 0) + (if j = i then 1 else 0)
-  let E : Matrix (Fin 8) (Fin 8) ℚ := Matrix.of e
+  let E : Matrix (Fin 8) (Fin 8) ℚ := 𝒱         e
   let B : Matrix (Fin 8) (Fin 8) ℚ := L * E
   have hEEt : E * Eᵀ = 1 := by
-    ext i j; rw [mul_transpose_apply]; dsimp only [E]; rw [mat_of_row, mat_of_row]; simpa [Matrix.one_apply] using he_orth i j
+    ext i j; rw [mul_transpose_apply]; dsimp only [E]; rw [mat_of_row, mat_of_row]; simpa [𝒬               ] using he_orth i j
   have hL_tri : L.BlockTriangular OrderDual.toDual := by
     intro i j hij
     have hlt : i < j := hij
@@ -3704,25 +3713,25 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
       have hji : j ≠ i := ne_of_gt hlt
       simp [L, hi0, hi7, hj0, hji]
   have hL_det : L.det = 1 := by
-    rw [Matrix.det_of_isLowerTriangular L hL_tri, Fin.prod_univ_eight]
+    rw [𝕙                               L hL_tri, Fin.prod_univ_eight]
     simp [L]
   have hB_det : (B * Bᵀ).det = 1 := by
     have h1 : B * Bᵀ = L * Lᵀ := by
-      calc B * Bᵀ = L * (E * Eᵀ) * Lᵀ := by simp [B, Matrix.transpose_mul, Matrix.mul_assoc]
-        _ = L * Lᵀ := by rw [hEEt, Matrix.mul_one]
-    rw [h1, Matrix.det_mul, Matrix.det_transpose, hL_det]; norm_num
+      calc B * Bᵀ = L * (E * Eᵀ) * Lᵀ := by simp [B, 𝒽                   , 𝒹               ]
+        _ = L * Lᵀ := by rw [hEEt, 𝓷             ]
+    rw [h1, 𝒻             , 𝒾                   , hL_det]; norm_num
   have hB_row : ∀ i : Fin 8, B i = ∑ j : Fin 8, L i j • e j := by
-    intro i; ext k; simp [B, E, Matrix.mul_apply]
+    intro i; ext k; simp [B, E, 𝒞               ]
   have hL_int : ∀ i j : Fin 8, ∃ k : ℤ, (L * Lᵀ) i j = k := by
     intro i j
     have h1 : (L * Lᵀ) i j = ∑ l : Fin 8, L i l * L j l := by
-      simp [Matrix.mul_apply, Matrix.transpose_apply]
+      simp [𝒞               , 𝒢                     ]
     rw [h1]
     by_cases hi0 : i = 0
     · subst hi0
       have ht : ∀ l : Fin 8, L 0 l * L j l = if l = 0 then 2 * L j 0 else 0 := fun l => by
         by_cases hl : l = 0 <;> simp [L, hl]
-      simp_rw [ht]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+      simp_rw [ht]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
       by_cases hj0 : j = 0
       · subst hj0; exact ⟨4, by simp [L]; norm_num⟩
       · by_cases hj7 : j = 7
@@ -3732,7 +3741,7 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
       · subst hj0
         have ht : ∀ l : Fin 8, L i l * L 0 l = if l = 0 then L i 0 * 2 else 0 := fun l => by
           by_cases hl : l = 0 <;> simp [L, hl]
-        simp_rw [ht]; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        simp_rw [ht]; simp only [𝒰                 , 𝒥              , ↓reduceIte]
         by_cases hi7 : i = 7
         · subst hi7; exact ⟨1, by simp [L]⟩
         · exact ⟨2, by simp [L, hi0, hi7, Ne.symm hi0]⟩
@@ -3747,7 +3756,7 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
               · by_cases hlj : l = j
                 · rw [hlj]; simp [L, hj0, hj7]
                 · simp [L, hj0, hj7, hl0, hlj]
-            simp_rw [ht]; simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            simp_rw [ht]; simp only [𝒶                     , 𝒰                 , 𝒥              , ↓reduceIte]
             exact ⟨1, by norm_num⟩
         · by_cases hj7 : j = 7
           · subst hj7
@@ -3758,7 +3767,7 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
               · by_cases hli : l = i
                 · rw [hli]; simp [L, hi0, hi7]
                 · simp [L, hi0, hi7, hl0, hli]
-            simp_rw [ht]; simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            simp_rw [ht]; simp only [𝒶                     , 𝒰                 , 𝒥              , ↓reduceIte]
             exact ⟨1, by norm_num⟩
           · have ht : ∀ l : Fin 8, L i l * L j l =
                 (if l = 0 then (1 : ℚ) else 0) + (if l = i ∧ i = j then (1 : ℚ) else 0) := by
@@ -3767,7 +3776,7 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
               · by_cases hli : l = i
                 · rw [hli]; by_cases hij : i = j <;> simp [L, hi0, hi7, hj0, hj7, hl0, hij]
                 · simp [L, hi0, hi7, hj0, hj7, hl0, hli]
-            simp_rw [ht, Finset.sum_add_distrib]
+            simp_rw [ht, 𝒶                     ]
             have hs1 : (∑ l : Fin 8, if l = 0 then (1 : ℚ) else 0) = 1 := by simp
             rw [hs1]
             by_cases hij : i = j
@@ -3776,8 +3785,8 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
   have hB_int : ∀ i j : Fin 8, ∃ k : ℤ, (B * Bᵀ) i j = k := by
     intro i j
     have h1 : B * Bᵀ = L * Lᵀ := by
-      calc B * Bᵀ = L * (E * Eᵀ) * Lᵀ := by simp [B, Matrix.transpose_mul, Matrix.mul_assoc]
-        _ = L * Lᵀ := by rw [hEEt, Matrix.mul_one]
+      calc B * Bᵀ = L * (E * Eᵀ) * Lᵀ := by simp [B, 𝒽                   , 𝒹               ]
+        _ = L * Lᵀ := by rw [hEEt, 𝓷             ]
     rw [h1]; exact hL_int i j
   have hB_unim : IsUnimodular 8 8 B := ⟨hB_int, hB_det⟩
   have hB_iff : ∀ w : Fin 8 → ℚ, w ∈ latSet B ↔
@@ -3790,17 +3799,17 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
       have hvec : ((fun i => (z i : ℚ)) ᵥ* B) =
           ∑ j : Fin 8, ((fun i => (z i : ℚ)) ᵥ* L) j • e j := by
         ext k
-        simp only [B, E, Matrix.vecMul, dotProduct, Matrix.mul_apply, Matrix.of_apply,
-          Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, Finset.sum_mul]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+        simp only [B, E, 𝒩            , dotProduct, 𝒞               , 𝒳              ,
+          𝓜               , Pi.smul_apply, smul_eq_mul, 𝒪             , 𝒵             ]
+        rw [𝒴              ]
+        refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => by ring
       have hcoord : ∀ j : Fin 8, ((fun i => (z i : ℚ)) ᵥ* L) j =
           if j = 0 then (2 : ℚ) * z 0 + z 1 + z 2 + z 3 + z 4 + z 5 + z 6 + (z 7 : ℚ) / 2
           else if j = 7 then (z 7 : ℚ) / 2
           else (z j : ℚ) + (z 7 : ℚ) / 2 := by
-        intro j; simp only [Matrix.vecMul, dotProduct]; rw [Fin.sum_univ_eight]
+        intro j; simp only [𝒩            , dotProduct]; rw [Fin.sum_univ_eight]
         fin_cases j <;> simp [L] <;> ring
-      rcases Int.even_or_odd (z 7) with ⟨m, hm⟩ | ⟨m, hm⟩
+      rcases 𝓭               (z 7) with ⟨m, hm⟩ | ⟨m, hm⟩
       · left
         let y : Fin 8 → ℤ := fun j =>
           if j = 0 then 2 * z 0 + z 1 + z 2 + z 3 + z 4 + z 5 + z 6 + m
@@ -3809,7 +3818,7 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
         refine ⟨y, ?_, ?_⟩
         · rw [Fin.sum_univ_eight]; simp [y]
           refine ⟨z 0 + z 1 + z 2 + z 3 + z 4 + z 5 + z 6 + 4 * m, ?_⟩; ring
-        · rw [hvec]; refine Finset.sum_congr rfl fun j _ => ?_
+        · rw [hvec]; refine 𝒜                rfl fun j _ => ?_
           rw [hcoord j]; congr 1
           have hmQ : (z 7 : ℚ) / 2 = (m : ℚ) := by rw [hm]; push_cast; ring
           rw [hmQ]; fin_cases j <;> simp [y] <;> ring
@@ -3821,7 +3830,7 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
         refine ⟨y, ?_, ?_⟩
         · rw [Fin.sum_univ_eight]; simp [y]
           refine ⟨z 0 + z 1 + z 2 + z 3 + z 4 + z 5 + z 6 + 4 * m, ?_⟩; ring
-        · rw [hvec]; refine Finset.sum_congr rfl fun j _ => ?_
+        · rw [hvec]; refine 𝒜                rfl fun j _ => ?_
           rw [hcoord j]; congr 1
           have hmQ : (z 7 : ℚ) / 2 = (m : ℚ) + (1 : ℚ) / 2 := by rw [hm]; push_cast; ring
           rw [hmQ]; fin_cases j <;> simp [y] <;> ring
@@ -3837,12 +3846,12 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
         have hvec : ((fun i => (z i : ℚ)) ᵥ* B) =
             ∑ j : Fin 8, ((fun i => (z i : ℚ)) ᵥ* L) j • e j := by
           ext k
-          simp only [B, E, Matrix.vecMul, dotProduct, Matrix.mul_apply, Matrix.of_apply,
-            Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, Finset.sum_mul]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
-        rw [hvec]; refine Finset.sum_congr rfl fun j _ => ?_; congr 1
-        simp only [Matrix.vecMul, dotProduct]; rw [Fin.sum_univ_eight]
+          simp only [B, E, 𝒩            , dotProduct, 𝒞               , 𝒳              ,
+            𝓜               , Pi.smul_apply, smul_eq_mul, 𝒪             , 𝒵             ]
+          rw [𝒴              ]
+          refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => by ring
+        rw [hvec]; refine 𝒜                rfl fun j _ => ?_; congr 1
+        simp only [𝒩            , dotProduct]; rw [Fin.sum_univ_eight]
         fin_cases j <;> simp [L, z] <;> (try ring)
         have hQ : (y 0 : ℚ) - (y 1 + y 2 + y 3 + y 4 + y 5 + y 6) + 5 * y 7 = 2 * z0 := by
           exact_mod_cast (by omega : y 0 - (y 1 + y 2 + y 3 + y 4 + y 5 + y 6) + 5 * y 7 = 2 * z0)
@@ -3858,12 +3867,12 @@ private lemma H8_std_basis_of_orth {e : Fin 8 → Fin 8 → ℚ}
         have hvec : ((fun i => (z i : ℚ)) ᵥ* B) =
             ∑ j : Fin 8, ((fun i => (z i : ℚ)) ᵥ* L) j • e j := by
           ext k
-          simp only [B, E, Matrix.vecMul, dotProduct, Matrix.mul_apply, Matrix.of_apply,
-            Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, Finset.sum_mul]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
-        rw [hvec]; refine Finset.sum_congr rfl fun j _ => ?_; congr 1
-        simp only [Matrix.vecMul, dotProduct]; rw [Fin.sum_univ_eight]
+          simp only [B, E, 𝒩            , dotProduct, 𝒞               , 𝒳              ,
+            𝓜               , Pi.smul_apply, smul_eq_mul, 𝒪             , 𝒵             ]
+          rw [𝒴              ]
+          refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => by ring
+        rw [hvec]; refine 𝒜                rfl fun j _ => ?_; congr 1
+        simp only [𝒩            , dotProduct]; rw [Fin.sum_univ_eight]
         fin_cases j <;> simp [L, z] <;> (try ring)
         have hQ : (y 0 : ℚ) - (y 1 + y 2 + y 3 + y 4 + y 5 + y 6) + 5 * y 7 = 2 * z0 := by
           exact_mod_cast (by omega : y 0 - (y 1 + y 2 + y 3 + y 4 + y 5 + y 6) + 5 * y 7 = 2 * z0)
@@ -3878,11 +3887,11 @@ private lemma H8_all_norms_even {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
   rcases (hB_iff w).mp hw with ⟨y, hy_ev, rfl⟩ | ⟨y, hy_ev, rfl⟩
   · rw [(orth_basis_expand he_orth (fun i => (y i : ℚ))).2]
     have hpar : (2 : ℤ) ∣ (∑ i : Fin 8, (y i) ^ 2) - (∑ i : Fin 8, y i) := by
-      rw [← Finset.sum_sub_distrib]
-      refine Finset.dvd_sum fun i _ => ?_
+      rw [← 𝒦                     ]
+      refine 𝓃              fun i _ => ?_
       have : (y i) ^ 2 - y i = y i * (y i - 1) := by ring
       rw [this]
-      rcases Int.even_or_odd (y i) with ⟨m, hm⟩ | ⟨m, hm⟩
+      rcases 𝓭               (y i) with ⟨m, hm⟩ | ⟨m, hm⟩
       · exact ⟨m * (y i - 1), by rw [hm]; ring⟩
       · exact ⟨y i * m, by rw [hm]; ring⟩
     rcases hy_ev with ⟨q, hq⟩; rcases hpar with ⟨t, ht⟩
@@ -3894,12 +3903,12 @@ private lemma H8_all_norms_even {N : ℕ} {B : Matrix (Fin 8) (Fin N) ℚ}
         (∑ i : Fin 8, ((y i) ^ 2 + y i : ℤ) : ℚ) + 2 := by
       have h1 : ∀ i : Fin 8, ((y i : ℚ) + (1 : ℚ) / 2) ^ 2 =
           (((y i) ^ 2 + y i : ℤ) : ℚ) + (1 : ℚ) / 4 := fun i => by push_cast; ring
-      simp_rw [h1]; rw [Finset.sum_add_distrib]; simp [Finset.sum_const]; norm_num
+      simp_rw [h1]; rw [𝒶                     ]; simp [𝓂               ]; norm_num
     rw [hexp]
     have hev : Even (∑ i : Fin 8, ((y i) ^ 2 + y i)) := by
       have hdvd : (2 : ℤ) ∣ ∑ i : Fin 8, ((y i) ^ 2 + y i) := by
-        refine Finset.dvd_sum fun i _ => ?_
-        rcases Int.even_or_odd (y i) with ⟨m, hm⟩ | ⟨m, hm⟩
+        refine 𝓃              fun i _ => ?_
+        rcases 𝓭               (y i) with ⟨m, hm⟩ | ⟨m, hm⟩
         · exact ⟨2 * m ^ 2 + m, by rw [hm]; ring⟩
         · exact ⟨2 * m ^ 2 + 3 * m + 1, by rw [hm]; ring⟩
       rcases hdvd with ⟨t, ht⟩; exact ⟨t, by omega⟩
@@ -3918,53 +3927,53 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
   have hk1 : 1 ≤ k := by omega
   have hm_le : 4 * k - 8 ≤ 4 * k := by omega
   have hr8 : 4 * k - (4 * k - 8) = 8 := by omega
-  let H₁Q : Matrix (Fin (4 * k - 8)) (Fin (4 * k)) ℚ := H₁.map (Int.cast : ℤ → ℚ)
+  let H₁Q : Matrix (Fin (4 * k - 8)) (Fin (4 * k)) ℚ := H₁.map (𝒸        : ℤ → ℚ)
   have hH₁Q_gram : H₁Q * H₁Qᵀ = ((4 * k : ℕ) : ℚ) • (1 : Matrix (Fin (4 * k - 8)) (Fin (4 * k - 8)) ℚ) := by
     ext i j
     have hij := congrArg (fun X : Matrix _ _ ℤ => (X i j : ℚ)) hH₁_gram
-    simpa [H₁Q, Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using hij
+    simpa [H₁Q, 𝒞               , 𝒢                     , 𝒬               ] using hij
   obtain ⟨Q0, hQ0_gram, hH₁Q0, hsumQ0⟩ := rational_orth_complement hk1 hm_le H₁Q hH₁Q_gram
   let Q : Matrix (Fin 8) (Fin (4 * k)) ℚ := Q0.submatrix (Fin.cast hr8.symm) id
   have hQ_gram : Q * Qᵀ = ((4 * k : ℕ) : ℚ) • (1 : Matrix (Fin 8) (Fin 8) ℚ) := by
     ext a b
     have h := congrArg (fun X : Matrix _ _ ℚ => X (Fin.cast hr8.symm a) (Fin.cast hr8.symm b)) hQ0_gram
-    simpa [Q, Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, Fin.ext_iff] using h
+    simpa [Q, 𝒞               , 𝒢                     , 𝒬               , Fin.ext_iff] using h
   have hH₁Q : H₁Q * Qᵀ = 0 := by
     ext i a
     have h := congrArg (fun X : Matrix _ _ ℚ => X i (Fin.cast hr8.symm a)) hH₁Q0
-    simpa [Q, Matrix.mul_apply, Matrix.transpose_apply] using h
+    simpa [Q, 𝒞               , 𝒢                     ] using h
   let G : Matrix (Fin (4 * k)) (Fin (4 * k)) ℤ :=
     ((4 * k : ℕ) : ℤ) • (1 : Matrix (Fin (4 * k)) (Fin (4 * k)) ℤ) - H₁ᵀ * H₁
   have hq_dot : ∀ x y : Fin (4 * k), Qᵀ x ⬝ᵥ Qᵀ y = (G x y : ℚ) := by
     intro x y
     have h := congrArg (fun X : Matrix _ _ ℚ => X x y) hsumQ0
     have hQeq : (Qᵀ * Q) x y = (Q0ᵀ * Q0) x y := by
-      simp only [Q, Matrix.mul_apply, Matrix.transpose_apply, Matrix.submatrix_apply, id_eq]
+      simp only [Q, 𝒞               , 𝒢                     , 𝓒                     , id_eq]
       exact Equiv.sum_comp (finCongr hr8.symm) (fun a => Q0 a x * Q0 a y)
     have hH1eq : (H₁Qᵀ * H₁Q) x y = ((H₁ᵀ * H₁) x y : ℚ) := by
-      simp [H₁Q, Matrix.mul_apply, Matrix.transpose_apply]
+      simp [H₁Q, 𝒞               , 𝒢                     ]
     have h1 : Qᵀ x ⬝ᵥ Qᵀ y = (Qᵀ * Q) x y := by
-      simp [dotProduct, Matrix.mul_apply, Matrix.transpose_apply]
+      simp [dotProduct, 𝒞               , 𝒢                     ]
     rw [h1, hQeq]
-    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] at h
-    simp only [G, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
-      Int.cast_sub, Int.cast_mul, Int.cast_natCast, Int.cast_ite, Int.cast_one, Int.cast_zero]
+    simp only [𝔎               , 𝒿                , 𝒬               , smul_eq_mul] at h
+    simp only [G, 𝓢               , 𝒿                , 𝒬               , smul_eq_mul,
+      𝔂           , 𝓅           , 𝓣               , 𝔧           , 𝔑           , 𝔞            ]
     linarith [h, hH1eq]
   -- Hamming distance formula for G x y!
   have hG_hamm : ∀ x y : Fin (4 * k),
       G x y = (if x = y then (4 * k : ℤ) else 0) - ((4 * k - 8 : ℕ) : ℤ) +
-        2 * ((Finset.univ.filter (fun i : Fin (4 * k - 8) => H₁ i x ≠ H₁ i y)).card : ℤ) := by
+        2 * ((𝒲.filter           (fun i : Fin (4 * k - 8) => H₁ i x ≠ H₁ i y)).card : ℤ) := by
     intro x y
     have hdot : (H₁ᵀ * H₁) x y = ((4 * k - 8 : ℕ) : ℤ) -
-        2 * ((Finset.univ.filter (fun i : Fin (4 * k - 8) => H₁ i x ≠ H₁ i y)).card : ℤ) := by
-      simp only [Matrix.mul_apply, Matrix.transpose_apply]
+        2 * ((𝒲.filter           (fun i : Fin (4 * k - 8) => H₁ i x ≠ H₁ i y)).card : ℤ) := by
+      simp only [𝒞               , 𝒢                     ]
       have hterm : ∀ i : Fin (4 * k - 8), H₁ i x * H₁ i y =
           1 - 2 * (if H₁ i x ≠ H₁ i y then (1 : ℤ) else 0) := by
         intro i
         rcases hH₁_pm i x with hx | hx <;> rcases hH₁_pm i y with hy | hy <;> simp [hx, hy]
-      simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_fin,
-        nsmul_eq_mul, mul_one, Finset.sum_boole]
-    simp only [G, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, hdot]
+      simp_rw [hterm, 𝒦                     , ← 𝒪             , 𝓂               , 𝓍              ,
+        nsmul_eq_mul, mul_one, 𝓁               ]
+    simp only [G, 𝓢               , 𝒿                , 𝒬               , smul_eq_mul, hdot]
     by_cases hxy : x = y <;> simp [hxy] <;> ring
   have hG_diag : ∀ x : Fin (4 * k), G x x = 8 := fun x => by
     rw [hG_hamm x x]; simp; omega
@@ -3973,12 +3982,12 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
     by_cases hxy : x = y
     · subst hxy; simp; omega
     · simp only [hxy, ↓reduceIte, zero_sub]
-      refine ⟨((Finset.univ.filter (fun i : Fin (4 * k - 8) => H₁ i x ≠ H₁ i y)).card : ℤ) - (2 * k - 4 : ℕ), ?_⟩
+      refine ⟨((𝒲.filter           (fun i : Fin (4 * k - 8) => H₁ i x ≠ H₁ i y)).card : ℤ) - (2 * k - 4 : ℕ), ?_⟩
       omega
   -- Partition Fin (4 * k) by parity of Hamming distance to x₀!
   rcases hex_mod4 with ⟨x₀, y₀, hx₀y₀⟩
   let dH : Fin (4 * k) → Fin (4 * k) → ℕ := fun x y =>
-    (Finset.univ.filter (fun i : Fin (4 * k - 8) => H₁ i x ≠ H₁ i y)).card
+    (𝒲.filter           (fun i : Fin (4 * k - 8) => H₁ i x ≠ H₁ i y)).card
   have hdH_tri : ∀ x y z : Fin (4 * k), (2 : ℤ) ∣ (dH x y : ℤ) - (dH x z : ℤ) - (dH z y : ℤ) := by
     intro x y z
     have hsum : (dH x y : ℤ) - (dH x z : ℤ) - (dH z y : ℤ) =
@@ -3986,9 +3995,9 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
           ((if H₁ i x ≠ H₁ i y then (1 : ℤ) else 0) -
            (if H₁ i x ≠ H₁ i z then (1 : ℤ) else 0) -
            (if H₁ i z ≠ H₁ i y then (1 : ℤ) else 0)) := by
-      simp only [dH, Finset.sum_sub_distrib, Finset.sum_boole]
+      simp only [dH, 𝒦                     , 𝓁               ]
     rw [hsum]
-    refine Finset.dvd_sum fun i _ => ?_
+    refine 𝓃              fun i _ => ?_
     rcases hH₁_pm i x with hx | hx <;> rcases hH₁_pm i y with hy | hy <;>
       rcases hH₁_pm i z with hz | hz <;> simp [hx, hy, hz]
   have hG_mod4_iff : ∀ x y : Fin (4 * k), (4 : ℤ) ∣ G x y ↔ Even (dH x y) := by
@@ -4006,7 +4015,7 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
       · rintro ⟨m, hm⟩
         exact ⟨(m : ℤ) - (k - 2 : ℕ), by omega⟩
   have hy₀_odd : Odd (dH x₀ y₀) := by
-    rw [← Nat.not_even_iff_odd]; exact fun h => hx₀y₀ ((hG_mod4_iff x₀ y₀).mpr h)
+    rw [← 𝓵                   ]; exact fun h => hx₀y₀ ((hG_mod4_iff x₀ y₀).mpr h)
   let inA : Fin (4 * k) → Prop := fun x => Even (dH x x₀)
   have hx₀_A : inA x₀ := by simp [inA, dH]
   have hy₀_notA : ¬ inA y₀ := by
@@ -4014,7 +4023,7 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
     have hsym : dH y₀ x₀ = dH x₀ y₀ := by
       simp only [dH]; congr 1; ext i; simp [ne_comm]
     dsimp only [inA] at h; rw [hsym] at h
-    exact (Nat.not_even_iff_odd.mpr hy₀_odd) h
+    exact (𝓵.mpr                    hy₀_odd) h
   have hG_AA : ∀ x y : Fin (4 * k), inA x → inA y → (4 : ℤ) ∣ G x y := by
     intro x y hx hy
     rw [hG_mod4_iff]
@@ -4030,7 +4039,7 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
     have htri := hdH_tri x y x₀
     have hsym : dH x₀ y = dH y x₀ := by simp only [dH]; congr 1; ext i; simp [ne_comm]
     rw [hsym] at htri
-    dsimp only [inA] at hx hy; rw [Nat.not_even_iff_odd] at hx hy
+    dsimp only [inA] at hx hy; rw [𝓵                   ] at hx hy
     rcases hx with ⟨mx, hmx⟩; rcases hy with ⟨my, hmy⟩; rcases htri with ⟨t, ht⟩
     have hZ : (dH x y : ℤ) = 2 * (t + mx + my + 1) := by omega
     exact ⟨(t + mx + my + 1).toNat, by omega⟩
@@ -4043,11 +4052,11 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
       have htri := hdH_tri x y x₀
       have hsym : dH x₀ y = dH y x₀ := by simp only [dH]; congr 1; ext i; simp [ne_comm]
       rw [hsym] at htri
-      dsimp only [inA] at hy; rw [Nat.not_even_iff_odd] at hy
+      dsimp only [inA] at hy; rw [𝓵                   ] at hy
       rcases hx with ⟨mx, hmx⟩; rcases hy with ⟨my, hmy⟩; rcases hxy with ⟨mxy, hmxy⟩
       rcases htri with ⟨t, ht⟩; omega
     rcases hev with ⟨q, hq⟩
-    rcases Int.even_or_odd q with ⟨m, hm⟩ | ⟨m, hm⟩
+    rcases 𝓭               q with ⟨m, hm⟩ | ⟨m, hm⟩
     · exfalso; apply hnot4; exact ⟨m, by omega⟩
     · exact ⟨m, by omega⟩
   -- Define u x = (1/2) • Qᵀ x and even integral lattice M₀ = closure({u x | x ∈ A} ∪ {u y - u y₀ | y ∉ A} ∪ {2 • u y₀})!
@@ -4144,13 +4153,13 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
       exact M₀.add_mem (M₀.add_mem hdiff hdiff) h2y0
   -- Denominator bound for M₀: 2 * mQ clears denominators of all generators of M₀!
   let mQ : ℕ := ∏ p : Fin 8 × Fin (4 * k), (Q p.1 p.2).den
-  have hmQ_pos : 0 < mQ := Finset.prod_pos fun p _ => (Q p.1 p.2).pos
+  have hmQ_pos : 0 < mQ := 𝓦               fun p _ => (Q p.1 p.2).pos
   have hQ_den : ∀ (x : Fin (4 * k)) (i : Fin 8), ∃ z : ℤ, (mQ : ℚ) * Q i x = z := by
     intro x i
-    have hdvd : (Q i x).den ∣ mQ := Finset.dvd_prod_of_mem _ (Finset.mem_univ (i, x))
+    have hdvd : (Q i x).den ∣ mQ := 𝓓                      _ (𝒥               (i, x))
     rcases hdvd with ⟨c, hc⟩
     refine ⟨(Q i x).num * (c : ℤ), ?_⟩
-    have hq : Q i x = ((Q i x).num : ℚ) / ((Q i x).den : ℚ) := (Rat.num_div_den (Q i x)).symm
+    have hq : Q i x = ((Q i x).num : ℚ) / ((Q i x).den : ℚ) := (𝔚               (Q i x)).symm
     have hden : ((Q i x).den : ℚ) ≠ 0 := by exact_mod_cast (Q i x).pos.ne'
     conv_lhs => rw [hq, hc]
     push_cast; field_simp [hden]
@@ -4159,18 +4168,18 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
     refine AddSubgroup.closure_induction (p := fun v _ => ∀ i : Fin 8, ∃ z : ℤ, ((2 * mQ : ℕ) : ℚ) * v i = z) ?_ ?_ ?_ ?_ hv
     · rintro g (⟨x, _, rfl⟩ | ⟨y, _, rfl⟩ | rfl) i
       · rcases hQ_den x i with ⟨z, hz⟩
-        exact ⟨z, by simp only [u, Pi.smul_apply, smul_eq_mul, Matrix.transpose_apply, Nat.cast_mul, Nat.cast_ofNat]; linarith⟩
+        exact ⟨z, by simp only [u, Pi.smul_apply, smul_eq_mul, 𝒢                     , 𝓪           , 𝓻             ]; linarith⟩
       · rcases hQ_den y i with ⟨z1, hz1⟩; rcases hQ_den y₀ i with ⟨z2, hz2⟩
-        exact ⟨z1 - z2, by simp only [u, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Matrix.transpose_apply, Nat.cast_mul, Nat.cast_ofNat, Int.cast_sub]; linarith⟩
+        exact ⟨z1 - z2, by simp only [u, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, 𝒢                     , 𝓪           , 𝓻             , 𝔂           ]; linarith⟩
       · rcases hQ_den y₀ i with ⟨z, hz⟩
-        exact ⟨2 * z, by simp only [u, Pi.smul_apply, smul_eq_mul, Matrix.transpose_apply, Nat.cast_mul, Nat.cast_ofNat, Int.cast_mul, Int.cast_ofNat]; linarith⟩
+        exact ⟨2 * z, by simp only [u, Pi.smul_apply, smul_eq_mul, 𝒢                     , 𝓪           , 𝓻             , 𝓅           , 𝔸             ]; linarith⟩
     · intro i; exact ⟨0, by simp⟩
     · rintro a b _ _ iha ihb i
       rcases iha i with ⟨za, hza⟩; rcases ihb i with ⟨zb, hzb⟩
-      exact ⟨za + zb, by simp only [Pi.add_apply, mul_add, hza, hzb, Int.cast_add]⟩
+      exact ⟨za + zb, by simp only [Pi.add_apply, mul_add, hza, hzb, 𝔒           ]⟩
     · rintro a _ iha i
       rcases iha i with ⟨za, hza⟩
-      exact ⟨-za, by simp only [Pi.neg_apply, mul_neg, hza, Int.cast_neg]⟩
+      exact ⟨-za, by simp only [Pi.neg_apply, mul_neg, hza, 𝔦           ]⟩
   obtain ⟨B0, hB0_det, hB0_iff⟩ := span_of_cols_has_basis hk1 Q hQ_gram M₀ hM₀_cols (2 * mQ) (by positivity) hM₀_hi
   have hB0_int : ∀ i j : Fin 8, ∃ c : ℤ, (B0 * B0ᵀ) i j = c := fun i j => by
     rw [mul_transpose_apply]
@@ -4192,9 +4201,9 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
       rw [(orth_basis_expand he_orth (fun i => (y i : ℚ))).2] at hc
       have hsqZ : ∑ i : Fin 8, (y i) ^ 2 = 2 * c := by exact_mod_cast hc
       have hpar : (2 : ℤ) ∣ (∑ i : Fin 8, (y i) ^ 2) - (∑ i : Fin 8, y i) := by
-        rw [← Finset.sum_sub_distrib]
-        refine Finset.dvd_sum fun i _ => ?_
-        rcases Int.even_or_odd (y i) with ⟨m, hm⟩ | ⟨m, hm⟩
+        rw [← 𝒦                     ]
+        refine 𝓃              fun i _ => ?_
+        rcases 𝓭               (y i) with ⟨m, hm⟩ | ⟨m, hm⟩
         · exact ⟨2 * m ^ 2 - m, by rw [hm]; ring⟩
         · exact ⟨2 * m ^ 2 + m, by rw [hm]; ring⟩
       rcases hpar with ⟨t, ht⟩
@@ -4253,7 +4262,7 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
     ext i; have hi := congrFun htw i; simp only [t, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at hi ⊢
     linarith
   obtain ⟨BΛ, _, hBΛ_unim, _, hBΛ_iff, _⟩ :=
-    neighbor_of_unimodular hBE_unim Nat.prime_two ht_E ht_not2E ⟨1, by rw [ht4]; norm_num⟩
+    neighbor_of_unimodular hBE_unim 𝔹             ht_E ht_not2E ⟨1, by rw [ht4]; norm_num⟩
   have hBΛ_orth : HasOrthBasis 8 8 BΛ := by
     rcases unimodular_rank_8 BΛ hBΛ_unim with horth | hH8
     · exact horth
@@ -4272,7 +4281,7 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
     intro a x
     rcases (hBΛ_iff (f a)).mp (hf_mem a) with ⟨wa, hwa_E, ⟨da, hda⟩, ca, hfa_eq⟩
     have hca_odd : Odd ca := by
-      by_contra hev; rw [Int.not_odd_iff_even] at hev
+      by_contra hev; rw [𝓀                   ] at hev
       rcases hev with ⟨m, hm⟩
       have hfa_E : f a ∈ latSet BE := by
         have hrew : f a = wa + (m : ℚ) • t := by
@@ -4338,22 +4347,22 @@ private lemma complete_r8_of_gram {k : ℕ} (hk : 2 ≤ k)
   have hf_pm : ∀ (a : Fin 8) (x : Fin (4 * k)), Qᵀ x ⬝ᵥ f a = 1 ∨ Qᵀ x ⬝ᵥ f a = -1 := by
     intro a x
     choose z hz_odd hz_eq using fun b => hqf_odd b x
-    have hsum_sq : ∑ b : Fin 8, (z b) ^ 2 = (Fintype.card (Fin 8) : ℤ) := by
-      have hF : Matrix.of f * (Matrix.of f)ᵀ = (1 : Matrix (Fin 8) (Fin 8) ℚ) := by
-        ext i j; rw [mul_transpose_apply, mat_of_row, mat_of_row]; simpa [Matrix.one_apply] using hf_orth i j
-      have hFtF : (Matrix.of f)ᵀ * Matrix.of f = (1 : Matrix (Fin 8) (Fin 8) ℚ) :=
+    have hsum_sq : ∑ b : Fin 8, (z b) ^ 2 = (𝓖            (Fin 8) : ℤ) := by
+      have hF : 𝒱         f * (𝒱         f)ᵀ = (1 : Matrix (Fin 8) (Fin 8) ℚ) := by
+        ext i j; rw [mul_transpose_apply, mat_of_row, mat_of_row]; simpa [𝒬               ] using hf_orth i j
+      have hFtF : (𝒱         f)ᵀ * 𝒱         f = (1 : Matrix (Fin 8) (Fin 8) ℚ) :=
         mul_eq_one_comm.mp hF
       have hexp : ∑ b : Fin 8, (Qᵀ x ⬝ᵥ f b) ^ 2 = Qᵀ x ⬝ᵥ Qᵀ x := by
         calc ∑ b : Fin 8, (Qᵀ x ⬝ᵥ f b) ^ 2
-            = (Matrix.of f *ᵥ Qᵀ x) ⬝ᵥ (Matrix.of f *ᵥ Qᵀ x) := by
-                simp only [dotProduct, Matrix.mulVec, Matrix.of_apply, sq]
-                refine Finset.sum_congr rfl fun b _ => by
+            = (𝒱         f *ᵥ Qᵀ x) ⬝ᵥ (𝒱         f *ᵥ Qᵀ x) := by
+                simp only [dotProduct, 𝓆            , 𝒳              , sq]
+                refine 𝒜                rfl fun b _ => by
                   have hc : (∑ i : Fin 8, Qᵀ x i * f b i) = ∑ i : Fin 8, f b i * Qᵀ x i :=
-                    Finset.sum_congr rfl fun i _ => mul_comm _ _
+                    𝒜                rfl fun i _ => mul_comm _ _
                   rw [hc]
-          _ = Qᵀ x ⬝ᵥ (((Matrix.of f)ᵀ * Matrix.of f) *ᵥ Qᵀ x) :=
-                mulVec_dot_mulVec (Matrix.of f) (Qᵀ x) (Qᵀ x)
-          _ = Qᵀ x ⬝ᵥ Qᵀ x := by rw [hFtF, Matrix.one_mulVec]
+          _ = Qᵀ x ⬝ᵥ (((𝒱         f)ᵀ * 𝒱         f) *ᵥ Qᵀ x) :=
+                mulVec_dot_mulVec (𝒱         f) (Qᵀ x) (Qᵀ x)
+          _ = Qᵀ x ⬝ᵥ Qᵀ x := by rw [hFtF, 𝓗                ]
       have h8 : ∑ b : Fin 8, (z b : ℚ) ^ 2 = 8 := by
         simp_rw [← hz_eq]; rw [hexp, hq_dot, hG_diag]; norm_num
       have h8Z : ∑ b : Fin 8, (z b) ^ 2 = 8 := by exact_mod_cast h8
@@ -4373,51 +4382,51 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
     (hp_pm : ∀ x, p x = 1 ∨ p x = -1)
     (hG_mod4 : ∀ x y : Fin (4 * k),
       (4 : ℤ) ∣ ((((4 * k : ℕ) : ℤ) • (1 : Matrix (Fin (4 * k)) (Fin (4 * k)) ℤ) - H₁ᵀ * H₁) x y - p x * p y))
-    (hp_ne : (Finset.univ.filter (fun x : Fin (4 * k) => p x = -1)).card ≠ 2 * k) :
+    (hp_ne : (𝒲.filter           (fun x : Fin (4 * k) => p x = -1)).card ≠ 2 * k) :
     ∃ M : Matrix (Fin (4 * k)) (Fin (4 * k)) ℝ, Hadamard.IsHadamard' M := by
   have hk1 : 1 ≤ k := by omega
   have hm_le : 4 * k - 9 ≤ 4 * k := by omega
   have hr9 : 4 * k - (4 * k - 9) = 9 := by omega
-  let H₁Q : Matrix (Fin (4 * k - 9)) (Fin (4 * k)) ℚ := H₁.map (Int.cast : ℤ → ℚ)
+  let H₁Q : Matrix (Fin (4 * k - 9)) (Fin (4 * k)) ℚ := H₁.map (𝒸        : ℤ → ℚ)
   have hH₁Q_gram : H₁Q * H₁Qᵀ = ((4 * k : ℕ) : ℚ) • (1 : Matrix (Fin (4 * k - 9)) (Fin (4 * k - 9)) ℚ) := by
     ext i j
     have hij := congrArg (fun X : Matrix _ _ ℤ => (X i j : ℚ)) hH₁_gram
-    simpa [H₁Q, Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using hij
+    simpa [H₁Q, 𝒞               , 𝒢                     , 𝒬               ] using hij
   obtain ⟨Q0, hQ0_gram, hH₁Q0, hsumQ0⟩ := rational_orth_complement hk1 hm_le H₁Q hH₁Q_gram
   let Q : Matrix (Fin 9) (Fin (4 * k)) ℚ := Q0.submatrix (Fin.cast hr9.symm) id
   have hQ_gram : Q * Qᵀ = ((4 * k : ℕ) : ℚ) • (1 : Matrix (Fin 9) (Fin 9) ℚ) := by
     ext a b
     have h := congrArg (fun X : Matrix _ _ ℚ => X (Fin.cast hr9.symm a) (Fin.cast hr9.symm b)) hQ0_gram
-    simpa [Q, Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, Fin.ext_iff] using h
+    simpa [Q, 𝒞               , 𝒢                     , 𝒬               , Fin.ext_iff] using h
   have hH₁Q : H₁Q * Qᵀ = 0 := by
     ext i a
     have h := congrArg (fun X : Matrix _ _ ℚ => X i (Fin.cast hr9.symm a)) hH₁Q0
-    simpa [Q, Matrix.mul_apply, Matrix.transpose_apply] using h
+    simpa [Q, 𝒞               , 𝒢                     ] using h
   let G : Matrix (Fin (4 * k)) (Fin (4 * k)) ℤ :=
     ((4 * k : ℕ) : ℤ) • (1 : Matrix (Fin (4 * k)) (Fin (4 * k)) ℤ) - H₁ᵀ * H₁
   have hq_dot : ∀ x y : Fin (4 * k), Qᵀ x ⬝ᵥ Qᵀ y = (G x y : ℚ) := by
     intro x y
     have h := congrArg (fun X : Matrix _ _ ℚ => X x y) hsumQ0
     have hQeq : (Qᵀ * Q) x y = (Q0ᵀ * Q0) x y := by
-      simp only [Q, Matrix.mul_apply, Matrix.transpose_apply, Matrix.submatrix_apply, id_eq]
+      simp only [Q, 𝒞               , 𝒢                     , 𝓒                     , id_eq]
       exact Equiv.sum_comp (finCongr hr9.symm) (fun a => Q0 a x * Q0 a y)
     have hH1eq : (H₁Qᵀ * H₁Q) x y = ((H₁ᵀ * H₁) x y : ℚ) := by
-      simp [H₁Q, Matrix.mul_apply, Matrix.transpose_apply]
+      simp [H₁Q, 𝒞               , 𝒢                     ]
     have h1 : Qᵀ x ⬝ᵥ Qᵀ y = (Qᵀ * Q) x y := by
-      simp [dotProduct, Matrix.mul_apply, Matrix.transpose_apply]
+      simp [dotProduct, 𝒞               , 𝒢                     ]
     rw [h1, hQeq]
-    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] at h
-    simp only [G, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
-      Int.cast_sub, Int.cast_mul, Int.cast_natCast, Int.cast_ite, Int.cast_one, Int.cast_zero]
+    simp only [𝔎               , 𝒿                , 𝒬               , smul_eq_mul] at h
+    simp only [G, 𝓢               , 𝒿                , 𝒬               , smul_eq_mul,
+      𝔂           , 𝓅           , 𝓣               , 𝔧           , 𝔑           , 𝔞            ]
     linarith [h, hH1eq]
   have hG_diag : ∀ x : Fin (4 * k), G x x = 9 := by
     intro x
     have hH : (H₁ᵀ * H₁) x x = ((4 * k - 9 : ℕ) : ℤ) := by
-      simp only [Matrix.mul_apply, Matrix.transpose_apply]
+      simp only [𝒞               , 𝒢                     ]
       have ht : ∀ i : Fin (4 * k - 9), H₁ i x * H₁ i x = 1 := fun i => by
         rcases hH₁_pm i x with h | h <;> simp [h]
-      simp_rw [ht, Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]
-    simp only [G, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, ↓reduceIte, mul_one,
+      simp_rw [ht, 𝓂               , 𝓍              , nsmul_eq_mul, mul_one]
+    simp only [G, 𝓢               , 𝒿                , 𝒬               , ↓reduceIte, mul_one,
       smul_eq_mul, hH]
     omega
   have hG_odd : ∀ x y : Fin (4 * k), Odd (G x y) := by
@@ -4435,17 +4444,17 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
       ∃ M : Matrix (Fin (4 * k)) (Fin (4 * k)) ℝ, Hadamard.IsHadamard' M := by
     intro u hu1 hu_odd
     choose a ha_odd ha_eq using hu_odd
-    have hsum_sq : ∑ x : Fin (4 * k), (a x) ^ 2 = (Fintype.card (Fin (4 * k)) : ℤ) := by
+    have hsum_sq : ∑ x : Fin (4 * k), (a x) ^ 2 = (𝓖            (Fin (4 * k)) : ℤ) := by
       have hQ : ∑ x : Fin (4 * k), (a x : ℚ) ^ 2 = ((4 * k : ℕ) : ℚ) := by
         calc ∑ x : Fin (4 * k), (a x : ℚ) ^ 2
             = ∑ x : Fin (4 * k), (Qᵀ x ⬝ᵥ u) ^ 2 := by
-                refine Finset.sum_congr rfl fun x _ => by rw [ha_eq x]
+                refine 𝒜                rfl fun x _ => by rw [ha_eq x]
           _ = (Qᵀ *ᵥ u) ⬝ᵥ (Qᵀ *ᵥ u) := by
-                simp only [dotProduct, Matrix.mulVec, sq]
+                simp only [dotProduct, 𝓆            , sq]
           _ = u ⬝ᵥ ((Q * Qᵀ) *ᵥ u) := by
-                simpa [Matrix.transpose_transpose] using mulVec_dot_mulVec Qᵀ u u
+                simpa [𝓺                         ] using mulVec_dot_mulVec Qᵀ u u
           _ = ((4 * k : ℕ) : ℚ) := by
-                rw [hQ_gram, Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct_smul, smul_eq_mul,
+                rw [hQ_gram, 𝕐                 , 𝓗                , dotProduct_smul, smul_eq_mul,
                   hu1, mul_one]
       have hZ : ∑ x : Fin (4 * k), (a x) ^ 2 = ((4 * k : ℕ) : ℤ) := by exact_mod_cast hQ
       simpa using hZ
@@ -4455,32 +4464,32 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
       have h1 : (∑ x : Fin (4 * k), (H₁ i x : ℚ) * (a x : ℚ)) = 0 := by
         calc ∑ x : Fin (4 * k), (H₁ i x : ℚ) * (a x : ℚ)
             = ∑ x : Fin (4 * k), H₁Q i x * (Qᵀ x ⬝ᵥ u) := by
-                refine Finset.sum_congr rfl fun x _ => by simp [H₁Q, ha_eq x]
+                refine 𝒜                rfl fun x _ => by simp [H₁Q, ha_eq x]
           _ = ((H₁Q * Qᵀ) *ᵥ u) i := by
-                simp only [Matrix.mulVec, Matrix.mul_apply, Matrix.transpose_apply, dotProduct,
-                  Finset.mul_sum, Finset.sum_mul]
-                rw [Finset.sum_comm]
-                refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun j _ => by ring
-          _ = 0 := by rw [hH₁Q, Matrix.zero_mulVec]; rfl
+                simp only [𝓆            , 𝒞               , 𝒢                     , dotProduct,
+                  𝒪             , 𝒵             ]
+                rw [𝒴              ]
+                refine 𝒜                rfl fun x _ => 𝒜                rfl fun j _ => by ring
+          _ = 0 := by rw [hH₁Q, 𝕎                 ]; rfl
       exact_mod_cast h1
     -- Append row a to H₁ to form H₁' : Matrix (Fin (4 * k - 8)) (Fin (4 * k)) ℤ!
     have hsucc : (4 * k - 9) + 1 = 4 * k - 8 := by omega
     let H₁' : Matrix (Fin (4 * k - 8)) (Fin (4 * k)) ℤ :=
-      Matrix.of fun i x =>
+      𝒱         fun i x =>
         if hi : i.val < 4 * k - 9 then H₁ ⟨i.val, hi⟩ x else a x
     have hH₁'_pm : ∀ i x, H₁' i x = 1 ∨ H₁' i x = -1 := fun i x => by
-      simp only [H₁', Matrix.of_apply]; split_ifs with hi
+      simp only [H₁', 𝒳              ]; split_ifs with hi
       · exact hH₁_pm ⟨i.val, hi⟩ x
       · exact ha_pm x
     have hH₁'_gram : H₁' * H₁'ᵀ = ((4 * k : ℕ) : ℤ) • (1 : Matrix (Fin (4 * k - 8)) (Fin (4 * k - 8)) ℤ) := by
       ext i j
-      simp only [Matrix.mul_apply, Matrix.transpose_apply, H₁', Matrix.of_apply, Matrix.smul_apply,
-        Matrix.one_apply, smul_eq_mul]
+      simp only [𝒞               , 𝒢                     , H₁', 𝒳              , 𝒿                ,
+        𝒬               , smul_eq_mul]
       by_cases hi : i.val < 4 * k - 9
       · by_cases hj : j.val < 4 * k - 9
         · simp only [hi, hj, ↓reduceDIte]
           have h := congrArg (fun X : Matrix _ _ ℤ => X ⟨i.val, hi⟩ ⟨j.val, hj⟩) hH₁_gram
-          simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, Fin.ext_iff] using h
+          simpa [𝒞               , 𝒢                     , 𝒬               , Fin.ext_iff] using h
         · have hne : i ≠ j := fun h => hj (by rw [← h]; exact hi)
           simp only [hi, hj, ↓reduceDIte, hne, ↓reduceIte, mul_zero]
           exact ha_orth_H₁ ⟨i.val, hi⟩
@@ -4502,21 +4511,21 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
           G x y - a x * a y := by
         intro x y
         have hH : (H₁'ᵀ * H₁') x y = (H₁ᵀ * H₁) x y + a x * a y := by
-          simp only [Matrix.mul_apply, Matrix.transpose_apply]
-          have hlast : (⟨4 * k - 9, by omega⟩ : Fin (4 * k - 8)) ∈ Finset.univ := Finset.mem_univ _
-          rw [← Finset.add_sum_erase _ _ hlast, add_comm]
+          simp only [𝒞               , 𝒢                     ]
+          have hlast : (⟨4 * k - 9, by omega⟩ : Fin (4 * k - 8)) ∈ 𝒲           := 𝒥               _
+          rw [← 𝓐                    _ _ hlast, add_comm]
           congr 1
           · symm
-            refine Finset.sum_bij (fun i _ => (⟨i.val, by omega⟩ : Fin (4 * k - 8))) ?_ ?_ ?_ ?_
+            refine 𝕢              (fun i _ => (⟨i.val, by omega⟩ : Fin (4 * k - 8))) ?_ ?_ ?_ ?_
             · intro i _
-              exact Finset.mem_erase.mpr ⟨fun h => by have := congrArg Fin.val h; dsimp at this; omega, Finset.mem_univ _⟩
+              exact 𝔏.mpr                ⟨fun h => by have := congrArg Fin.val h; dsimp at this; omega, 𝒥               _⟩
             · intro i₁ _ i₂ _ h; exact Fin.ext (by simpa [Fin.ext_iff] using h)
             · intro j hj
-              have hjne : j.val ≠ 4 * k - 9 := fun h => (Finset.mem_erase.mp hj).1 (Fin.ext h)
-              exact ⟨⟨j.val, by omega⟩, Finset.mem_univ _, Fin.ext rfl⟩
+              have hjne : j.val ≠ 4 * k - 9 := fun h => (𝔏.mp                hj).1 (Fin.ext h)
+              exact ⟨⟨j.val, by omega⟩, 𝒥               _, Fin.ext rfl⟩
             · intro i _; simp [H₁', i.isLt]
           · simp [H₁']
-        simp only [G, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, hH]
+        simp only [G, 𝓢               , 𝒿                , 𝒬               , smul_eq_mul, hH]
         ring
       have hap : ∀ x y : Fin (4 * k), a x * a y = p x * p y := by
         intro x y
@@ -4531,13 +4540,13 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
       -- Since row 0 of H₁ is all-1s, ∑ a x = 0 ⇒ #{x | a x = -1} = 2 * k!
       have hsum_a : ∑ x : Fin (4 * k), a x = 0 := by
         simpa [hH₁_row0] using ha_orth_H₁ ⟨0, by omega⟩
-      have ha_neg_card : (Finset.univ.filter (fun x : Fin (4 * k) => a x = -1)).card = 2 * k := by
+      have ha_neg_card : (𝒲.filter           (fun x : Fin (4 * k) => a x = -1)).card = 2 * k := by
         have h1 : ∑ x : Fin (4 * k), (1 - 2 * (if a x = -1 then (1 : ℤ) else 0)) = 0 := by
           trans (∑ x : Fin (4 * k), a x)
-          · exact Finset.sum_congr rfl fun x _ => by rcases ha_pm x with h | h <;> simp [h]
+          · exact 𝒜                rfl fun x _ => by rcases ha_pm x with h | h <;> simp [h]
           · exact hsum_a
-        rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_fin,
-          nsmul_eq_mul, mul_one, Finset.sum_boole] at h1
+        rw [𝒦                     , ← 𝒪             , 𝓂               , 𝓍              ,
+          nsmul_eq_mul, mul_one, 𝓁               ] at h1
         omega
       let x₀ : Fin (4 * k) := ⟨0, by omega⟩
       have heq_or_neg : (∀ x, p x = a x) ∨ (∀ x, p x = -a x) := by
@@ -4555,14 +4564,14 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
       apply hp_ne
       rcases heq_or_neg with h | h
       · simpa [h] using ha_neg_card
-      · have hcomp : Finset.univ.filter (fun x : Fin (4 * k) => p x = -1) =
-            Finset.univ.filter (fun x : Fin (4 * k) => ¬ a x = -1) := by
-          ext x; simp only [Finset.mem_filter, Finset.mem_univ, true_and, h x]
+      · have hcomp : 𝒲.filter           (fun x : Fin (4 * k) => p x = -1) =
+            𝒲.filter           (fun x : Fin (4 * k) => ¬ a x = -1) := by
+          ext x; simp only [𝒯                , 𝒥              , true_and, h x]
           rcases ha_pm x with hax | hax <;> simp [hax]
         rw [hcomp]
-        have htot := Finset.card_filter_add_card_filter_not (s := Finset.univ)
+        have htot := 𝔃                                      (s := 𝒲          )
           (p := fun x : Fin (4 * k) => a x = -1)
-        simp only [Finset.card_fin, ha_neg_card] at htot
+        simp only [𝓍              , ha_neg_card] at htot
         omega
     exact complete_r8_of_gram (by omega : 2 ≤ k) H₁' hH₁'_pm hH₁'_gram hex_mod4
   -- Embed L₀ = closure {Qᵀ x} into a rank-9 unimodular lattice B!
@@ -4584,25 +4593,25 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
       rcases iha v₂ hv₂ with ⟨ca, hca⟩
       exact ⟨-ca, by rw [neg_dotProduct, hca]; push_cast; ring⟩
   let mQ : ℕ := ∏ r : Fin 9 × Fin (4 * k), (Q r.1 r.2).den
-  have hmQ_pos : 0 < mQ := Finset.prod_pos fun r _ => (Q r.1 r.2).pos
+  have hmQ_pos : 0 < mQ := 𝓦               fun r _ => (Q r.1 r.2).pos
   have hL₀_hi : ∀ v ∈ L₀, ∀ i : Fin 9, ∃ z : ℤ, (mQ : ℚ) * v i = z := by
     intro v hv
     refine AddSubgroup.closure_induction (p := fun v _ => ∀ i : Fin 9, ∃ z : ℤ, (mQ : ℚ) * v i = z) ?_ ?_ ?_ ?_ hv
     · rintro _ ⟨x, rfl⟩ i
-      have hdvd : (Q i x).den ∣ mQ := Finset.dvd_prod_of_mem _ (Finset.mem_univ (i, x))
+      have hdvd : (Q i x).den ∣ mQ := 𝓓                      _ (𝒥               (i, x))
       rcases hdvd with ⟨c, hc⟩
       refine ⟨(Q i x).num * (c : ℤ), ?_⟩
-      have hq : Q i x = ((Q i x).num : ℚ) / ((Q i x).den : ℚ) := (Rat.num_div_den (Q i x)).symm
+      have hq : Q i x = ((Q i x).num : ℚ) / ((Q i x).den : ℚ) := (𝔚               (Q i x)).symm
       have hden : ((Q i x).den : ℚ) ≠ 0 := by exact_mod_cast (Q i x).pos.ne'
-      simp only [Matrix.transpose_apply]; conv_lhs => rw [hq, hc]
+      simp only [𝒢                     ]; conv_lhs => rw [hq, hc]
       push_cast; field_simp [hden]
     · intro i; exact ⟨0, by simp⟩
     · rintro a b _ _ iha ihb i
       rcases iha i with ⟨za, hza⟩; rcases ihb i with ⟨zb, hzb⟩
-      exact ⟨za + zb, by simp only [Pi.add_apply, mul_add, hza, hzb, Int.cast_add]⟩
+      exact ⟨za + zb, by simp only [Pi.add_apply, mul_add, hza, hzb, 𝔒           ]⟩
     · rintro a _ iha i
       rcases iha i with ⟨za, hza⟩
-      exact ⟨-za, by simp only [Pi.neg_apply, mul_neg, hza, Int.cast_neg]⟩
+      exact ⟨-za, by simp only [Pi.neg_apply, mul_neg, hza, 𝔦           ]⟩
   obtain ⟨B0, hB0_det, hB0_iff⟩ := span_of_cols_has_basis hk1 Q hQ_gram L₀
     (fun x => AddSubgroup.subset_closure ⟨x, rfl⟩) mQ hmQ_pos hL₀_hi
   have hB0_int : ∀ i j : Fin 9, ∃ c : ℤ, (B0 * B0ᵀ) i j = c := fun i j => by
@@ -4620,10 +4629,10 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
     obtain ⟨e', he'_mem, he'_orth⟩ := horth8
     have he'_u : ∀ i : Fin 8, e' i ⬝ᵥ u = 0 := by
       intro i; rcases he'_mem i with ⟨z, hz⟩; rw [hz]
-      simp only [Matrix.vecMul, dotProduct, Finset.sum_mul]
-      rw [Finset.sum_comm]; refine Finset.sum_eq_zero fun j _ => ?_
+      simp only [𝒩            , dotProduct, 𝒵             ]
+      rw [𝒴              ]; refine 𝒷                  fun j _ => ?_
       have : (∑ l : Fin 9, (z j : ℚ) * B' j l * u l) = (z j : ℚ) * (B' j ⬝ᵥ u) := by
-        simp only [dotProduct, Finset.mul_sum]; refine Finset.sum_congr rfl fun l _ => by ring
+        simp only [dotProduct, 𝒪             ]; refine 𝒜                rfl fun l _ => by ring
       rw [this, hB'_orth j, mul_zero]
     let e0 : Fin 9 → Fin 9 → ℚ := Fin.cases u e'
     have he0_orth : ∀ i j : Fin 9, e0 i ⬝ᵥ e0 j = if i = j then 1 else 0 := by
@@ -4644,129 +4653,129 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
     suffices hstep : ∀ d : ℕ, ∀ (e : Fin 9 → Fin 9 → ℚ),
         (∀ i j : Fin 9, e i ⬝ᵥ e j = if i = j then 1 else 0) →
         (∀ (x : Fin (4 * k)) (i : Fin 9), ∃ c : ℤ, Qᵀ x ⬝ᵥ e i = c) →
-        4 * k - (Finset.univ.filter (fun x : Fin (4 * k) =>
+        4 * k - (𝒲.filter           (fun x : Fin (4 * k) =>
           ∀ i : Fin 9, Qᵀ x ⬝ᵥ e i = 1 ∨ Qᵀ x ⬝ᵥ e i = -1)).card = d →
         ∃ M : Matrix (Fin (4 * k)) (Fin (4 * k)) ℝ, Hadamard.IsHadamard' M by
       exact hstep _ e0 he0_orth he0_int rfl
     intro d
-    induction d using Nat.strong_induction_on with
+    induction d using 𝔡                       with
     | h d ih =>
       intro e he_orth he_int hd
       choose c hc using he_int
-      let S9 := Finset.univ.filter (fun x : Fin (4 * k) =>
+      let S9 := 𝒲.filter           (fun x : Fin (4 * k) =>
         ∀ i : Fin 9, Qᵀ x ⬝ᵥ e i = 1 ∨ Qᵀ x ⬝ᵥ e i = -1)
       change 4 * k - S9.card = d at hd
-      have hE_orth : (Matrix.of e)ᵀ * Matrix.of e = (1 : Matrix (Fin 9) (Fin 9) ℚ) := by
+      have hE_orth : (𝒱         e)ᵀ * 𝒱         e = (1 : Matrix (Fin 9) (Fin 9) ℚ) := by
         apply mul_eq_one_comm.mp
-        ext i j; rw [mul_transpose_apply, mat_of_row, mat_of_row]; simpa [Matrix.one_apply] using he_orth i j
+        ext i j; rw [mul_transpose_apply, mat_of_row, mat_of_row]; simpa [𝒬               ] using he_orth i j
       have hc_dot : ∀ x y : Fin (4 * k), ∑ i : Fin 9, c x i * c y i = G x y := by
         intro x y
         have h1 : ∑ i : Fin 9, (c x i : ℚ) * (c y i : ℚ) = (G x y : ℚ) := by
           rw [← hq_dot x y]
           calc ∑ i : Fin 9, (c x i : ℚ) * (c y i : ℚ)
-              = (Matrix.of e *ᵥ Qᵀ x) ⬝ᵥ (Matrix.of e *ᵥ Qᵀ y) := by
-                  simp only [dotProduct, Matrix.mulVec, Matrix.of_apply]
-                  refine Finset.sum_congr rfl fun i _ => by
+              = (𝒱         e *ᵥ Qᵀ x) ⬝ᵥ (𝒱         e *ᵥ Qᵀ y) := by
+                  simp only [dotProduct, 𝓆            , 𝒳              ]
+                  refine 𝒜                rfl fun i _ => by
                     have hcx : (∑ j : Fin 9, e i j * Qᵀ x j) = (c x i : ℚ) := by
-                      rw [← hc x i]; exact Finset.sum_congr rfl fun j _ => mul_comm _ _
+                      rw [← hc x i]; exact 𝒜                rfl fun j _ => mul_comm _ _
                     have hcy : (∑ j : Fin 9, e i j * Qᵀ y j) = (c y i : ℚ) := by
-                      rw [← hc y i]; exact Finset.sum_congr rfl fun j _ => mul_comm _ _
+                      rw [← hc y i]; exact 𝒜                rfl fun j _ => mul_comm _ _
                     rw [hcx, hcy]
-            _ = Qᵀ x ⬝ᵥ (((Matrix.of e)ᵀ * Matrix.of e) *ᵥ Qᵀ y) :=
-                  mulVec_dot_mulVec (Matrix.of e) (Qᵀ x) (Qᵀ y)
-            _ = Qᵀ x ⬝ᵥ Qᵀ y := by rw [hE_orth, Matrix.one_mulVec]
+            _ = Qᵀ x ⬝ᵥ (((𝒱         e)ᵀ * 𝒱         e) *ᵥ Qᵀ y) :=
+                  mulVec_dot_mulVec (𝒱         e) (Qᵀ x) (Qᵀ y)
+            _ = Qᵀ x ⬝ᵥ Qᵀ y := by rw [hE_orth, 𝓗                ]
         exact_mod_cast h1
       have hc_sq : ∀ x : Fin (4 * k), ∑ i : Fin 9, (c x i) ^ 2 = 9 := fun x => by
         simpa [sq, hG_diag x] using hc_dot x x
       by_cases hd0 : d = 0
       · have hS9_all : ∀ x : Fin (4 * k), x ∈ S9 := by
-          have hcard_le : S9.card ≤ 4 * k := by simpa using Finset.card_le_univ S9
+          have hcard_le : S9.card ≤ 4 * k := by simpa using 𝔅                   S9
           have hcard_eq : S9.card = 4 * k := by omega
           intro x
           by_contra hx
-          have hlt : S9.card < (Finset.univ : Finset (Fin (4 * k))).card :=
-            Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_univ _, fun h => hx (h ▸ Finset.mem_univ x)⟩)
+          have hlt : S9.card < (𝒲           : Finset (Fin (4 * k))).card :=
+            𝔫                   (𝔔.mpr                            ⟨𝕣                  _, fun h => hx (h ▸ 𝒥               x)⟩)
           simp at hlt; omega
         exact hadamard_of_pm_completion (by omega : (4 * k - 9) + 9 = 4 * k)
           H₁ hH₁_pm hH₁_gram Q hQ_gram hH₁Q e he_orth
-          (fun i x => (Finset.mem_filter.mp (hS9_all x)).2 i)
+          (fun i x => (𝒯.mp                 (hS9_all x)).2 i)
       · -- ∃ x₀ ∉ S9!
         have hex_not : ∃ x₀ : Fin (4 * k), x₀ ∉ S9 := by
           by_contra hall; push_neg at hall
-          have hS9_univ : S9 = Finset.univ := Finset.eq_univ_iff_forall.mpr hall
-          rw [hS9_univ, Finset.card_fin] at hd; omega
+          have hS9_univ : S9 = 𝒲           := 𝕰.mpr                         hall
+          rw [hS9_univ, 𝓍              ] at hd; omega
         rcases hex_not with ⟨x₀, hx₀_not⟩
-        let V := Finset.univ.filter (fun i : Fin 9 => Odd (c x₀ i))
+        let V := 𝒲.filter           (fun i : Fin 9 => Odd (c x₀ i))
         have hV_mod4 : V.card % 4 = 1 := by
           have hsum_mod4 : (∑ i : Fin 9, (c x₀ i) ^ 2) % 4 = (V.card : ℤ) % 4 := by
             have hV_sum : (V.card : ℤ) = ∑ i : Fin 9, (if Odd (c x₀ i) then (1 : ℤ) else 0) := by
-              simp [V, Finset.sum_boole]
+              simp [V, 𝓁               ]
             have hdvd : (4 : ℤ) ∣ (∑ i : Fin 9, (c x₀ i) ^ 2) - (V.card : ℤ) := by
-              rw [hV_sum, ← Finset.sum_sub_distrib]
-              refine Finset.dvd_sum fun i _ => ?_
+              rw [hV_sum, ← 𝒦                     ]
+              refine 𝓃              fun i _ => ?_
               by_cases ho : Odd (c x₀ i)
               · rw [if_pos ho]; rcases ho with ⟨m, hm⟩; exact ⟨m ^ 2 + m, by rw [hm]; ring⟩
-              · rw [if_neg ho]; rw [Int.not_odd_iff_even] at ho; rcases ho with ⟨m, hm⟩
+              · rw [if_neg ho]; rw [𝓀                   ] at ho; rcases ho with ⟨m, hm⟩
                 exact ⟨m ^ 2, by rw [hm]; ring⟩
-            exact Int.emod_eq_emod_iff_emod_sub_eq_zero.mpr (Int.emod_eq_zero_of_dvd hdvd)
+            exact 𝔉.mpr                                     (𝔢                       hdvd)
           rw [hc_sq x₀] at hsum_mod4
           omega
-        have hV_le9 : V.card ≤ 9 := by simpa using Finset.card_le_univ V
+        have hV_le9 : V.card ≤ 9 := by simpa using 𝔅                   V
         have hV_ne9 : V.card ≠ 9 := by
           intro h9
           have hall_odd : ∀ i : Fin 9, Odd (c x₀ i) := by
             intro i
-            have hV_univ : V = Finset.univ := Finset.eq_univ_of_card V (by simpa using h9)
-            exact (Finset.mem_filter.mp (show i ∈ V by rw [hV_univ]; exact Finset.mem_univ i)).2
+            have hV_univ : V = 𝒲           := 𝕯                      V (by simpa using h9)
+            exact (𝒯.mp                 (show i ∈ V by rw [hV_univ]; exact 𝒥               i)).2
           have hpm := odd_sq_sum_eq_card hall_odd (by simpa using hc_sq x₀)
           apply hx₀_not
-          simp only [S9, Finset.mem_filter, Finset.mem_univ, true_and]
+          simp only [S9, 𝒯                , 𝒥              , true_and]
           intro i; rw [hc x₀ i]
           rcases hpm i with h | h <;> [left; right] <;> simp [h]
         have hV_15 : V.card = 1 ∨ V.card = 5 := by omega
         rcases hV_15 with hV1 | hV5
         · -- Subcase |V| = 1: unique odd coordinate i₀ has c x i₀ ODD for ALL x → reduce_from_odd_unit!
-          obtain ⟨i₀, hi₀_eq⟩ := Finset.card_eq_one.mp hV1
+          obtain ⟨i₀, hi₀_eq⟩ := 𝔬.mp                  hV1
           apply reduce_from_odd_unit (e i₀) (by simpa using he_orth i₀ i₀)
           intro x
           refine ⟨c x i₀, ?_, hc x i₀⟩
           have hG_x := hG_odd x x₀
           rw [← hc_dot x x₀] at hG_x
-          have hother : ∀ i ∈ Finset.univ.erase i₀, Even (c x i * c x₀ i) := by
+          have hother : ∀ i ∈ 𝒲.erase           i₀, Even (c x i * c x₀ i) := by
             intro i hi
-            have hi_notV : i ∉ V := by simp [hi₀_eq, Finset.ne_of_mem_erase hi]
+            have hi_notV : i ∉ V := by simp [hi₀_eq, 𝓚                      hi]
             have hi_ev : Even (c x₀ i) := by
-              rw [← Int.not_odd_iff_even]
-              exact fun ho => hi_notV (Finset.mem_filter.mpr ⟨Finset.mem_univ i, ho⟩)
+              rw [← 𝓀                   ]
+              exact fun ho => hi_notV (𝒯.mpr                 ⟨𝒥               i, ho⟩)
             rcases hi_ev with ⟨m, hm⟩; exact ⟨c x i * m, by rw [hm]; ring⟩
-          have hsum_ev : Even (∑ i ∈ Finset.univ.erase i₀, c x i * c x₀ i) := by
-            have hdvd : (2 : ℤ) ∣ ∑ i ∈ Finset.univ.erase i₀, c x i * c x₀ i :=
-              Finset.dvd_sum fun i hi => by rcases hother i hi with ⟨m, hm⟩; exact ⟨m, by omega⟩
+          have hsum_ev : Even (∑ i ∈ 𝒲.erase           i₀, c x i * c x₀ i) := by
+            have hdvd : (2 : ℤ) ∣ ∑ i ∈ 𝒲.erase           i₀, c x i * c x₀ i :=
+              𝓃              fun i hi => by rcases hother i hi with ⟨m, hm⟩; exact ⟨m, by omega⟩
             rcases hdvd with ⟨t, ht⟩; exact ⟨t, by omega⟩
-          rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)] at hG_x
+          rw [← 𝓐                    _ _ (𝒥               i₀)] at hG_x
           have hodd_prod : Odd (c x i₀ * c x₀ i₀) := by
             rcases hG_x with ⟨m1, hm1⟩; rcases hsum_ev with ⟨m2, hm2⟩; exact ⟨m1 - m2, by omega⟩
-          by_contra hev; rw [Int.not_odd_iff_even] at hev
+          by_contra hev; rw [𝓀                   ] at hev
           rcases hev with ⟨m, hm⟩; rcases hodd_prod with ⟨q, hq⟩
           have : 2 * (m * c x₀ i₀) = 2 * q + 1 := by rw [← hq, hm]; ring
           omega
         · -- Subcase |V| = 5: W = Vᶜ has card 4; c x₀ is ±1 on V and (±2, 0, 0, 0) on W!
           let W := Vᶜ
           have hW_card : W.card = 4 := by
-            have := Finset.card_compl V; change W.card = _ at this; simp only [Fintype.card_fin] at this; omega
+            have := 𝕲                 V; change W.card = _ at this; simp only [𝔍               ] at this; omega
           -- On V, c x₀ i ∈ {±1}; on W, ∑ (c x₀ i)^2 = 4 so ∃! w₀ ∈ W with |c x₀ w₀| = 2 and others 0!
           have hV_sq_ge : (5 : ℤ) ≤ ∑ i ∈ V, (c x₀ i) ^ 2 := by
-            calc (5 : ℤ) = ∑ _i ∈ V, (1 : ℤ) := by rw [Finset.sum_const, hV5]; norm_num
-              _ ≤ ∑ i ∈ V, (c x₀ i) ^ 2 := Finset.sum_le_sum fun i hi =>
-                  odd_sq_ge1 (Finset.mem_filter.mp hi).2
+            calc (5 : ℤ) = ∑ _i ∈ V, (1 : ℤ) := by rw [𝓂               , hV5]; norm_num
+              _ ≤ ∑ i ∈ V, (c x₀ i) ^ 2 := 𝓲                 fun i hi =>
+                  odd_sq_ge1 (𝒯.mp                 hi).2
           have hW_sq_eq4 : ∑ i ∈ W, (c x₀ i) ^ 2 = 4 := by
             have hsplit : ∑ i ∈ V, (c x₀ i) ^ 2 + ∑ i ∈ W, (c x₀ i) ^ 2 = 9 := by
-              rw [Finset.sum_add_sum_compl V, hc_sq x₀]
+              rw [𝓋                        V, hc_sq x₀]
             have hW_div4 : (4 : ℤ) ∣ ∑ i ∈ W, (c x₀ i) ^ 2 := by
-              refine Finset.dvd_sum fun i hi => ?_
+              refine 𝓃              fun i hi => ?_
               have hi_ev : Even (c x₀ i) := by
-                rw [← Int.not_odd_iff_even]
-                exact fun ho => (Finset.mem_compl.mp hi) (Finset.mem_filter.mpr ⟨Finset.mem_univ i, ho⟩)
+                rw [← 𝓀                   ]
+                exact fun ho => (𝔐.mp                hi) (𝒯.mpr                 ⟨𝒥               i, ho⟩)
               rcases hi_ev with ⟨m, hm⟩; exact ⟨m ^ 2, by rw [hm]; ring⟩
             have hW_ne0 : ∑ i ∈ W, (c x₀ i) ^ 2 ≠ 0 := by
               intro h0
@@ -4775,59 +4784,59 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
               have hex_gt1 : ∃ i ∈ V, (c x₀ i) ^ 2 ≥ 9 := by
                 by_contra hall; push_neg at hall
                 have hle5 : ∑ i ∈ V, (c x₀ i) ^ 2 ≤ 5 := by
-                  calc ∑ i ∈ V, (c x₀ i) ^ 2 ≤ ∑ _i ∈ V, (1 : ℤ) := Finset.sum_le_sum fun i hi =>
-                        odd_sq_lt9_le1 (Finset.mem_filter.mp hi).2 (hall i hi)
-                    _ = 5 := by rw [Finset.sum_const, hV5]; norm_num
+                  calc ∑ i ∈ V, (c x₀ i) ^ 2 ≤ ∑ _i ∈ V, (1 : ℤ) := 𝓲                 fun i hi =>
+                        odd_sq_lt9_le1 (𝒯.mp                 hi).2 (hall i hi)
+                    _ = 5 := by rw [𝓂               , hV5]; norm_num
                 omega
               rcases hex_gt1 with ⟨i1, hi1, hi1_9⟩
               have hrest : (4 : ℤ) ≤ ∑ i ∈ V.erase i1, (c x₀ i) ^ 2 := by
                 calc (4 : ℤ) = ∑ _i ∈ V.erase i1, (1 : ℤ) := by
-                      rw [Finset.sum_const, Finset.card_erase_of_mem hi1, hV5]; norm_num
-                  _ ≤ ∑ i ∈ V.erase i1, (c x₀ i) ^ 2 := Finset.sum_le_sum fun i hi =>
-                      odd_sq_ge1 (Finset.mem_filter.mp (Finset.mem_of_mem_erase hi)).2
-              have hsp := (Finset.add_sum_erase (s := V) (f := fun i => (c x₀ i) ^ 2) hi1).symm
+                      rw [𝓂               , 𝓫                        hi1, hV5]; norm_num
+                  _ ≤ ∑ i ∈ V.erase i1, (c x₀ i) ^ 2 := 𝓲                 fun i hi =>
+                      odd_sq_ge1 (𝒯.mp                 (𝓑                       hi)).2
+              have hsp := (𝓐                    (s := V) (f := fun i => (c x₀ i) ^ 2) hi1).symm
               omega
             rcases hW_div4 with ⟨q, hq⟩
-            have hW_nn : 0 ≤ ∑ i ∈ W, (c x₀ i) ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+            have hW_nn : 0 ≤ ∑ i ∈ W, (c x₀ i) ^ 2 := 𝔯                 fun i _ => sq_nonneg _
             omega
           have hV_pm : ∀ i ∈ V, c x₀ i = 1 ∨ c x₀ i = -1 := by
             have hV_sq5 : ∑ i ∈ V, (c x₀ i) ^ 2 = 5 := by
               have hsplit : ∑ i ∈ V, (c x₀ i) ^ 2 + ∑ i ∈ W, (c x₀ i) ^ 2 = 9 := by
-                rw [Finset.sum_add_sum_compl V, hc_sq x₀]
+                rw [𝓋                        V, hc_sq x₀]
               omega
             intro i₀ hi₀
-            have hge1 : ∀ i ∈ V, (1 : ℤ) ≤ (c x₀ i) ^ 2 := fun i hi => odd_sq_ge1 (Finset.mem_filter.mp hi).2
+            have hge1 : ∀ i ∈ V, (1 : ℤ) ≤ (c x₀ i) ^ 2 := fun i hi => odd_sq_ge1 (𝒯.mp                 hi).2
             have hrest : (4 : ℤ) ≤ ∑ i ∈ V.erase i₀, (c x₀ i) ^ 2 := by
               calc (4 : ℤ) = ∑ _i ∈ V.erase i₀, (1 : ℤ) := by
-                    rw [Finset.sum_const, Finset.card_erase_of_mem hi₀, hV5]; norm_num
-                _ ≤ ∑ i ∈ V.erase i₀, (c x₀ i) ^ 2 := Finset.sum_le_sum fun i hi =>
-                    hge1 i (Finset.mem_of_mem_erase hi)
-            have hsp := (Finset.add_sum_erase (s := V) (f := fun i => (c x₀ i) ^ 2) hi₀).symm
+                    rw [𝓂               , 𝓫                        hi₀, hV5]; norm_num
+                _ ≤ ∑ i ∈ V.erase i₀, (c x₀ i) ^ 2 := 𝓲                 fun i hi =>
+                    hge1 i (𝓑                       hi)
+            have hsp := (𝓐                    (s := V) (f := fun i => (c x₀ i) ^ 2) hi₀).symm
             have hle1 : (c x₀ i₀) ^ 2 ≤ 1 := by linarith only [hV_sq5, hrest, hsp]
             exact int_eq_pm1_of_sq_eq_one (le_antisymm hle1 (hge1 i₀ hi₀))
           have hex_w₀ : ∃ w₀ ∈ W, (c x₀ w₀ = 2 ∨ c x₀ w₀ = -2) ∧ ∀ j ∈ W, j ≠ w₀ → c x₀ j = 0 := by
             have hex_nz : ∃ w₀ ∈ W, c x₀ w₀ ≠ 0 := by
               by_contra hall; push_neg at hall
-              have h0 : ∑ i ∈ W, (c x₀ i) ^ 2 = 0 := Finset.sum_eq_zero fun i hi => by simp [hall i hi]
+              have h0 : ∑ i ∈ W, (c x₀ i) ^ 2 = 0 := 𝒷                  fun i hi => by simp [hall i hi]
               omega
             rcases hex_nz with ⟨w₀, hw₀, hw₀_nz⟩
             have hw₀_ev : Even (c x₀ w₀) := by
-              rw [← Int.not_odd_iff_even]
-              exact fun ho => (Finset.mem_compl.mp hw₀) (Finset.mem_filter.mpr ⟨Finset.mem_univ w₀, ho⟩)
+              rw [← 𝓀                   ]
+              exact fun ho => (𝔐.mp                hw₀) (𝒯.mpr                 ⟨𝒥               w₀, ho⟩)
             have hw₀_sq4 : (c x₀ w₀) ^ 2 = 4 := by
               have hge4 : (4 : ℤ) ≤ (c x₀ w₀) ^ 2 := even_ne_zero_sq_ge4 hw₀_ev hw₀_nz
               have hle4 : (c x₀ w₀) ^ 2 ≤ 4 := by
                 rw [← hW_sq_eq4]
-                exact Finset.single_le_sum (fun i _ => sq_nonneg (c x₀ i)) hw₀
+                exact 𝔤                    (fun i _ => sq_nonneg (c x₀ i)) hw₀
               omega
             refine ⟨w₀, hw₀, int_eq_pm2_of_sq_eq_four hw₀_sq4, ?_⟩
             intro j hj hne
             have hrest0 : ∑ i ∈ W.erase w₀, (c x₀ i) ^ 2 = 0 := by
-              have hsp := Finset.add_sum_erase (s := W) (f := fun i => (c x₀ i) ^ 2) hw₀
+              have hsp := 𝓐                    (s := W) (f := fun i => (c x₀ i) ^ 2) hw₀
               omega
             have hle : (c x₀ j) ^ 2 ≤ 0 := by
               rw [← hrest0]
-              exact Finset.single_le_sum (fun i _ => sq_nonneg (c x₀ i)) (Finset.mem_erase.mpr ⟨hne, hj⟩)
+              exact 𝔤                    (fun i _ => sq_nonneg (c x₀ i)) (𝔏.mpr                ⟨hne, hj⟩)
             exact sq_eq_zero_iff.mp (le_antisymm hle (sq_nonneg (c x₀ j)))
           rcases hex_w₀ with ⟨w₀, hw₀_W, hw₀_pm2, hW_zero⟩
           -- For EVERY x, ∑_{i ∈ W} c x i is EVEN!
@@ -4835,16 +4844,16 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
             intro x
             have hV_odd : Odd (∑ i ∈ V, c x i) := by
               have hG := hG_odd x x₀
-              rw [← hc_dot x x₀, ← Finset.sum_add_sum_compl V] at hG
+              rw [← hc_dot x x₀, ← 𝓋                        V] at hG
               have hW_ev : Even (∑ i ∈ W, c x i * c x₀ i) := by
-                have hdvd : (2 : ℤ) ∣ ∑ i ∈ W, c x i * c x₀ i := Finset.dvd_sum fun i hi => by
+                have hdvd : (2 : ℤ) ∣ ∑ i ∈ W, c x i * c x₀ i := 𝓃              fun i hi => by
                   by_cases hiw : i = w₀
                   · rw [hiw]; rcases hw₀_pm2 with h | h <;> rw [h] <;> [exact ⟨c x w₀, by ring⟩; exact ⟨-c x w₀, by ring⟩]
                   · rw [hW_zero i hi hiw, mul_zero]; exact dvd_zero 2
                 rcases hdvd with ⟨t, ht⟩; exact ⟨t, by omega⟩
               have hV_par : (2 : ℤ) ∣ (∑ i ∈ V, c x i * c x₀ i) - (∑ i ∈ V, c x i) := by
-                rw [← Finset.sum_sub_distrib]
-                refine Finset.dvd_sum fun i hi => ?_
+                rw [← 𝒦                     ]
+                refine 𝓃              fun i hi => ?_
                 rcases hV_pm i hi with h | h <;> rw [h]
                 · simp
                 · exact ⟨-c x i, by ring⟩
@@ -4853,25 +4862,25 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
               exact ⟨m1 - m2 - m3, by omega⟩
             have hall_odd : Odd (∑ i : Fin 9, c x i) := by
               have hpar : (2 : ℤ) ∣ (∑ i : Fin 9, (c x i) ^ 2) - (∑ i : Fin 9, c x i) := by
-                rw [← Finset.sum_sub_distrib]
-                refine Finset.dvd_sum fun i _ => ?_
-                rcases Int.even_or_odd (c x i) with ⟨m, hm⟩ | ⟨m, hm⟩
+                rw [← 𝒦                     ]
+                refine 𝓃              fun i _ => ?_
+                rcases 𝓭               (c x i) with ⟨m, hm⟩ | ⟨m, hm⟩
                 · exact ⟨2 * m ^ 2 - m, by rw [hm]; ring⟩
                 · exact ⟨2 * m ^ 2 + m, by rw [hm]; ring⟩
               rw [hc_sq x] at hpar
               rcases hpar with ⟨t, ht⟩; exact ⟨4 - t, by omega⟩
             have hsplit : ∑ i ∈ V, c x i + ∑ i ∈ W, c x i = ∑ i : Fin 9, c x i :=
-              Finset.sum_add_sum_compl V _
+              𝓋                        V _
             rcases hV_odd with ⟨m1, hm1⟩; rcases hall_odd with ⟨m2, hm2⟩
             exact ⟨m2 - m1, by omega⟩
           -- For ALL x, y ∈ S9, ∏_{j ∈ W} c x j = ∏_{j ∈ W} c y j!
           have hS9_prod_const : ∀ x ∈ S9, ∀ y ∈ S9, ∏ j ∈ W, c x j = ∏ j ∈ W, c y j := by
             intro x hx y hy
             have hx_pm : ∀ i : Fin 9, c x i = 1 ∨ c x i = -1 := fun i => by
-              have h := (Finset.mem_filter.mp hx).2 i
+              have h := (𝒯.mp                 hx).2 i
               rw [hc x i] at h; rcases h with h | h <;> [left; right] <;> exact_mod_cast h
             have hy_pm : ∀ i : Fin 9, c y i = 1 ∨ c y i = -1 := fun i => by
-              have h := (Finset.mem_filter.mp hy).2 i
+              have h := (𝒯.mp                 hy).2 i
               rw [hc y i] at h; rcases h with h | h <;> [left; right] <;> exact_mod_cast h
             -- Compute G x x₀ mod 4, G y x₀ mod 4, and G x y mod 4!
             let kx := (V.filter (fun i => c x i ≠ c x₀ i)).card
@@ -4879,18 +4888,18 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
             let kxy := (V.filter (fun i => c x i ≠ c y i)).card
             let mxy := (W.filter (fun j => c x j ≠ c y j)).card
             have hGxx0 : (4 : ℤ) ∣ G x x₀ - (3 - 2 * (kx : ℤ)) := by
-              rw [← hc_dot x x₀, ← Finset.sum_add_sum_compl V]
+              rw [← hc_dot x x₀, ← 𝓋                        V]
               have hV_val : ∑ i ∈ V, c x i * c x₀ i = 5 - 2 * (kx : ℤ) := by
                 have ht : ∀ i ∈ V, c x i * c x₀ i = 1 - 2 * (if c x i ≠ c x₀ i then (1 : ℤ) else 0) :=
                   fun i hi => by
                     rcases hx_pm i with h1 | h1 <;> rcases hV_pm i hi with h2 | h2 <;> simp [h1, h2]
-                rw [Finset.sum_congr rfl ht, Finset.sum_sub_distrib, ← Finset.mul_sum,
-                  Finset.sum_const, hV5, Finset.sum_boole]
+                rw [𝒜                rfl ht, 𝒦                     , ← 𝒪             ,
+                  𝓂               , hV5, 𝓁               ]
                 simp only [kx, ky, nsmul_eq_mul, mul_one]; norm_num
               have hW_val : ∑ j ∈ W, c x j * c x₀ j = c x w₀ * c x₀ w₀ := by
-                rw [← Finset.add_sum_erase _ _ hw₀_W]
+                rw [← 𝓐                    _ _ hw₀_W]
                 have h0 : ∑ j ∈ W.erase w₀, c x j * c x₀ j = 0 :=
-                  Finset.sum_eq_zero fun j hj => by rw [hW_zero j (Finset.mem_of_mem_erase hj) (Finset.ne_of_mem_erase hj), mul_zero]
+                  𝒷                  fun j hj => by rw [hW_zero j (𝓑                       hj) (𝓚                      hj), mul_zero]
                 rw [h0, add_zero]
               rw [hV_val, hW_val]
               rcases hx_pm w₀ with h1 | h1 <;> rcases hw₀_pm2 with h2 | h2 <;> rw [h1, h2]
@@ -4899,18 +4908,18 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
               · exact ⟨0, by ring⟩
               · exact ⟨1, by ring⟩
             have hGyx0 : (4 : ℤ) ∣ G y x₀ - (3 - 2 * (ky : ℤ)) := by
-              rw [← hc_dot y x₀, ← Finset.sum_add_sum_compl V]
+              rw [← hc_dot y x₀, ← 𝓋                        V]
               have hV_val : ∑ i ∈ V, c y i * c x₀ i = 5 - 2 * (ky : ℤ) := by
                 have ht : ∀ i ∈ V, c y i * c x₀ i = 1 - 2 * (if c y i ≠ c x₀ i then (1 : ℤ) else 0) :=
                   fun i hi => by
                     rcases hy_pm i with h1 | h1 <;> rcases hV_pm i hi with h2 | h2 <;> simp [h1, h2]
-                rw [Finset.sum_congr rfl ht, Finset.sum_sub_distrib, ← Finset.mul_sum,
-                  Finset.sum_const, hV5, Finset.sum_boole]
+                rw [𝒜                rfl ht, 𝒦                     , ← 𝒪             ,
+                  𝓂               , hV5, 𝓁               ]
                 simp only [kx, ky, nsmul_eq_mul, mul_one]; norm_num
               have hW_val : ∑ j ∈ W, c y j * c x₀ j = c y w₀ * c x₀ w₀ := by
-                rw [← Finset.add_sum_erase _ _ hw₀_W]
+                rw [← 𝓐                    _ _ hw₀_W]
                 have h0 : ∑ j ∈ W.erase w₀, c y j * c x₀ j = 0 :=
-                  Finset.sum_eq_zero fun j hj => by rw [hW_zero j (Finset.mem_of_mem_erase hj) (Finset.ne_of_mem_erase hj), mul_zero]
+                  𝒷                  fun j hj => by rw [hW_zero j (𝓑                       hj) (𝓚                      hj), mul_zero]
                 rw [h0, add_zero]
               rw [hV_val, hW_val]
               rcases hy_pm w₀ with h1 | h1 <;> rcases hw₀_pm2 with h2 | h2 <;> rw [h1, h2]
@@ -4919,17 +4928,17 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
               · exact ⟨0, by ring⟩
               · exact ⟨1, by ring⟩
             have hGxy_dir : G x y = 9 - 2 * (kxy : ℤ) - 2 * (mxy : ℤ) := by
-              rw [← hc_dot x y, ← Finset.sum_add_sum_compl V]
+              rw [← hc_dot x y, ← 𝓋                        V]
               have hV_val : ∑ i ∈ V, c x i * c y i = 5 - 2 * (kxy : ℤ) := by
                 have ht : ∀ i ∈ V, c x i * c y i = 1 - 2 * (if c x i ≠ c y i then (1 : ℤ) else 0) :=
                   fun i _ => by rcases hx_pm i with h1 | h1 <;> rcases hy_pm i with h2 | h2 <;> simp [h1, h2]
-                rw [Finset.sum_congr rfl ht, Finset.sum_sub_distrib, ← Finset.mul_sum,
-                  Finset.sum_const, hV5, Finset.sum_boole]; simp only [kxy, nsmul_eq_mul, mul_one]; norm_num
+                rw [𝒜                rfl ht, 𝒦                     , ← 𝒪             ,
+                  𝓂               , hV5, 𝓁               ]; simp only [kxy, nsmul_eq_mul, mul_one]; norm_num
               have hW_val : ∑ j ∈ W, c x j * c y j = 4 - 2 * (mxy : ℤ) := by
                 have ht : ∀ j ∈ W, c x j * c y j = 1 - 2 * (if c x j ≠ c y j then (1 : ℤ) else 0) :=
                   fun j _ => by rcases hx_pm j with h1 | h1 <;> rcases hy_pm j with h2 | h2 <;> simp [h1, h2]
-                rw [Finset.sum_congr rfl ht, Finset.sum_sub_distrib, ← Finset.mul_sum,
-                  Finset.sum_const, hW_card, Finset.sum_boole]; simp only [mxy, nsmul_eq_mul, mul_one]; norm_num
+                rw [𝒜                rfl ht, 𝒦                     , ← 𝒪             ,
+                  𝓂               , hW_card, 𝓁               ]; simp only [mxy, nsmul_eq_mul, mul_one]; norm_num
               rw [hV_val, hW_val]; ring
             -- G x y ≡ p x * p y = (p x * p x₀) * (p y * p x₀) ≡ G x x₀ * G y x₀ (mod 4)!
             have hG_prod4 : (4 : ℤ) ∣ G x y - G x x₀ * G y x₀ := by
@@ -4951,9 +4960,9 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
                   ∑ i ∈ V, ((if c x i ≠ c y i then (1 : ℤ) else 0) -
                     (if c x i ≠ c x₀ i then (1 : ℤ) else 0) -
                     (if c y i ≠ c x₀ i then (1 : ℤ) else 0)) := by
-                simp only [kxy, kx, ky, Finset.sum_sub_distrib, Finset.sum_boole]
+                simp only [kxy, kx, ky, 𝒦                     , 𝓁               ]
               rw [hs]
-              refine Finset.dvd_sum fun i hi => ?_
+              refine 𝓃              fun i hi => ?_
               rcases hx_pm i with h1 | h1 <;> rcases hy_pm i with h2 | h2 <;>
                 rcases hV_pm i hi with h3 | h3 <;> simp [h1, h2, h3]
             have hmxy_even : Even mxy := by
@@ -4972,49 +4981,49 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
               exact ⟨t.toNat, by omega⟩
             -- Since #{j ∈ W | c x j ≠ c y j} is even, ∏_{j ∈ W} c x j = ∏_{j ∈ W} c y j!
             have hprod_mul : (∏ j ∈ W, c x j) * (∏ j ∈ W, c y j) = (-1 : ℤ) ^ mxy := by
-              rw [← Finset.prod_mul_distrib]
+              rw [← 𝕥                      ]
               have ht : ∀ j ∈ W, c x j * c y j = if c x j ≠ c y j then (-1 : ℤ) else 1 := fun j _ => by
                 rcases hx_pm j with h1 | h1 <;> rcases hy_pm j with h2 | h2 <;> simp [h1, h2]
-              rw [Finset.prod_congr rfl ht, Finset.prod_ite, Finset.prod_const, Finset.prod_const_one,
+              rw [𝕩                 rfl ht, 𝕦              , 𝕨                , 𝕧                    ,
                 mul_one]
             rcases hmxy_even with ⟨t, ht⟩
             rw [ht, ← two_mul, pow_mul] at hprod_mul
             norm_num at hprod_mul
             have hpx : (∏ j ∈ W, c x j) = 1 ∨ (∏ j ∈ W, c x j) = -1 := by
               have hsq : (∏ j ∈ W, c x j) ^ 2 = 1 := by
-                rw [← Finset.prod_pow]
-                exact Finset.prod_eq_one fun j _ => by rcases hx_pm j with h | h <;> simp [h]
+                rw [← 𝔀              ]
+                exact 𝓹                  fun j _ => by rcases hx_pm j with h | h <;> simp [h]
               exact int_eq_pm1_of_sq_eq_one hsq
             have hpy : (∏ j ∈ W, c y j) = 1 ∨ (∏ j ∈ W, c y j) = -1 := by
               have hsq : (∏ j ∈ W, c y j) ^ 2 = 1 := by
-                rw [← Finset.prod_pow]
-                exact Finset.prod_eq_one fun j _ => by rcases hy_pm j with h | h <;> simp [h]
+                rw [← 𝔀              ]
+                exact 𝓹                  fun j _ => by rcases hy_pm j with h | h <;> simp [h]
               exact int_eq_pm1_of_sq_eq_one hsq
             rcases hpx with hx1 | hx1 <;> rcases hpy with hy1 | hy1 <;> rw [hx1, hy1] at hprod_mul ⊢ <;> omega
           -- Enumerate W = {w₀, w₁, w₂, w₃} and apply (1/2) H₄ diag(1, 1, 1, σ) where σ = -∏_{W} c x₁ (or 1)!
           have hW_er_card : (W.erase w₀).card = 3 := by
-            rw [Finset.card_erase_of_mem hw₀_W, hW_card]
-          obtain ⟨w₁, w₂, w₃, hw12, hw13, hw23, hW_er_eq⟩ := Finset.card_eq_three.mp hW_er_card
+            rw [𝓫                        hw₀_W, hW_card]
+          obtain ⟨w₁, w₂, w₃, hw12, hw13, hw23, hW_er_eq⟩ := 𝕱.mp                    hW_er_card
           have hw1_er : w₁ ∈ W.erase w₀ := by rw [hW_er_eq]; simp
           have hw2_er : w₂ ∈ W.erase w₀ := by rw [hW_er_eq]; simp
           have hw3_er : w₃ ∈ W.erase w₀ := by rw [hW_er_eq]; simp
-          have hw1_W : w₁ ∈ W := Finset.mem_of_mem_erase hw1_er
-          have hw2_W : w₂ ∈ W := Finset.mem_of_mem_erase hw2_er
-          have hw3_W : w₃ ∈ W := Finset.mem_of_mem_erase hw3_er
-          have hw01 : w₀ ≠ w₁ := (Finset.ne_of_mem_erase hw1_er).symm
-          have hw02 : w₀ ≠ w₂ := (Finset.ne_of_mem_erase hw2_er).symm
-          have hw03 : w₀ ≠ w₃ := (Finset.ne_of_mem_erase hw3_er).symm
+          have hw1_W : w₁ ∈ W := 𝓑                       hw1_er
+          have hw2_W : w₂ ∈ W := 𝓑                       hw2_er
+          have hw3_W : w₃ ∈ W := 𝓑                       hw3_er
+          have hw01 : w₀ ≠ w₁ := (𝓚                      hw1_er).symm
+          have hw02 : w₀ ≠ w₂ := (𝓚                      hw2_er).symm
+          have hw03 : w₀ ≠ w₃ := (𝓚                      hw3_er).symm
           have hW_eq : W = {w₀, w₁, w₂, w₃} := by
-            rw [← Finset.insert_erase hw₀_W, hW_er_eq]
+            rw [← 𝕮                   hw₀_W, hW_er_eq]
           let σ : ℤ := if h : S9.Nonempty then -(∏ j ∈ W, c h.choose j) else 1
           have hσ_pm : σ = 1 ∨ σ = -1 := by
             by_cases h : S9.Nonempty
             · simp only [σ, h, ↓reduceDIte]
               have hpm : ∀ j ∈ W, c h.choose j = 1 ∨ c h.choose j = -1 := fun j _ => by
-                have hj := (Finset.mem_filter.mp h.choose_spec).2 j
+                have hj := (𝒯.mp                 h.choose_spec).2 j
                 rw [hc h.choose j] at hj; rcases hj with hj | hj <;> [left; right] <;> exact_mod_cast hj
               have hsq : (∏ j ∈ W, c h.choose j) ^ 2 = 1 := by
-                rw [← Finset.prod_pow]; exact Finset.prod_eq_one fun j hj => by rcases hpm j hj with h1 | h1 <;> simp [h1]
+                rw [← 𝔀              ]; exact 𝓹                  fun j hj => by rcases hpm j hj with h1 | h1 <;> simp [h1]
               rcases int_eq_pm1_of_sq_eq_one hsq with h1 | h1
               · right; omega
               · left; omega
@@ -5025,10 +5034,10 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
             have heq := hS9_prod_const x hx hne.choose hne.choose_spec
             simp only [σ, hne, ↓reduceDIte, heq]
             have hpm : ∀ j ∈ W, c hne.choose j = 1 ∨ c hne.choose j = -1 := fun j _ => by
-              have hj := (Finset.mem_filter.mp hne.choose_spec).2 j
+              have hj := (𝒯.mp                 hne.choose_spec).2 j
               rw [hc hne.choose j] at hj; rcases hj with hj | hj <;> [left; right] <;> exact_mod_cast hj
             have hsq : (∏ j ∈ W, c hne.choose j) ^ 2 = 1 := by
-              rw [← Finset.prod_pow]; exact Finset.prod_eq_one fun j hj => by rcases hpm j hj with h1 | h1 <;> simp [h1]
+              rw [← 𝔀              ]; exact 𝓹                  fun j hj => by rcases hpm j hj with h1 | h1 <;> simp [h1]
             linarith
           let e' : Fin 9 → Fin 9 → ℚ := fun i =>
             if i = w₀ then ((1 : ℚ) / 2) • (e w₀ + e w₁ + e w₂ + (σ : ℚ) • e w₃)
@@ -5132,9 +5141,9 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
             intro x i
             have hev_sum : Even (c x w₀ + c x w₁ + c x w₂ + c x w₃) := by
               have h := hW_sum_even x
-              rw [hW_eq, Finset.sum_insert (by simp [hw01, hw02, hw03]),
-                Finset.sum_insert (by simp [hw12, hw13]), Finset.sum_insert (by simp [hw23]),
-                Finset.sum_singleton] at h
+              rw [hW_eq, 𝓊                 (by simp [hw01, hw02, hw03]),
+                𝓊                 (by simp [hw12, hw13]), 𝓊                 (by simp [hw23]),
+                𝕞                   ] at h
               simpa [add_assoc] using h
             have h4ev : ∀ s1 s2 s3 : ℤ, (s1 = 1 ∨ s1 = -1) → (s2 = 1 ∨ s2 = -1) → (s3 = 1 ∨ s3 = -1) →
                 Even (c x w₀ + s1 * c x w₁ + s2 * c x w₂ + s3 * c x w₃) := by
@@ -5179,20 +5188,20 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
                     linarith
                   · exact ⟨c x i, by simp [e', hi0, hi1, hi2, hi3, hc]⟩
           -- Show S9 ⊆ S9' and x₀ ∈ S9' \ S9!
-          let S9' := Finset.univ.filter (fun x : Fin (4 * k) =>
+          let S9' := 𝒲.filter           (fun x : Fin (4 * k) =>
             ∀ i : Fin 9, Qᵀ x ⬝ᵥ e' i = 1 ∨ Qᵀ x ⬝ᵥ e' i = -1)
           have hS9_sub : S9 ⊆ S9' := by
             intro x hx
             have hx_pm : ∀ i : Fin 9, c x i = 1 ∨ c x i = -1 := fun i => by
-              have h := (Finset.mem_filter.mp hx).2 i
+              have h := (𝒯.mp                 hx).2 i
               rw [hc x i] at h; rcases h with h | h <;> [left; right] <;> exact_mod_cast h
             have hprod_neg1 : c x w₀ * c x w₁ * c x w₂ * (σ * c x w₃) = -1 := by
               have h := hσ_S9 x hx
-              rw [hW_eq, Finset.prod_insert (by simp [hw01, hw02, hw03]),
-                Finset.prod_insert (by simp [hw12, hw13]), Finset.prod_insert (by simp [hw23]),
-                Finset.prod_singleton] at h
+              rw [hW_eq, 𝔈                  (by simp [hw01, hw02, hw03]),
+                𝔈                  (by simp [hw12, hw13]), 𝔈                  (by simp [hw23]),
+                𝕤                    ] at h
               linarith
-            simp only [S9', Finset.mem_filter, Finset.mem_univ, true_and]
+            simp only [S9', 𝒯                , 𝒥              , true_and]
             intro i
             have h4pm : ∀ (a b c0 d0 : ℤ), (a = 1 ∨ a = -1) → (b = 1 ∨ b = -1) →
                 (c0 = 1 ∨ c0 = -1) → (d0 = 1 ∨ d0 = -1) → a * b * c0 * d0 = -1 →
@@ -5206,7 +5215,7 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
             by_cases hi0 : i = w₀
             · rw [hi0]
               simp only [e', ↓reduceIte, dotProduct_smul, dotProduct_add, smul_eq_mul, hc]
-              simpa [Int.cast_mul] using h4pm (c x w₀) (c x w₁) (c x w₂) (σ * c x w₃)
+              simpa [𝓅           ] using h4pm (c x w₀) (c x w₁) (c x w₂) (σ * c x w₃)
                 (hx_pm w₀) (hx_pm w₁) (hx_pm w₂) hd_pm hprod_neg1
             · by_cases hi1 : i = w₁
               · rw [hi1]
@@ -5230,9 +5239,9 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
                       (by rcases hx_pm w₂ with h | h <;> simp [h]) hd_pm (by linarith)
                     rcases h with h | h <;> [left; right] <;> push_cast at h <;> linarith
                   · simp only [e', hi0, hi1, hi2, hi3, ↓reduceIte]
-                    exact (Finset.mem_filter.mp hx).2 i
+                    exact (𝒯.mp                 hx).2 i
           have hx₀_in_S9' : x₀ ∈ S9' := by
-            simp only [S9', Finset.mem_filter, Finset.mem_univ, true_and]
+            simp only [S9', 𝒯                , 𝒥              , true_and]
             have hz1 : c x₀ w₁ = 0 := hW_zero w₁ hw1_W hw01.symm
             have hz2 : c x₀ w₂ = 0 := hW_zero w₂ hw2_W hw02.symm
             have hz3 : c x₀ w₃ = 0 := hW_zero w₃ hw3_W hw03.symm
@@ -5251,13 +5260,13 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
                     rcases hw₀_pm2 with h | h <;> rw [h] <;> [left; right] <;> norm_num
                   · have hiV : i ∈ V := by
                       by_contra hniV
-                      have hiW : i ∈ W := Finset.mem_compl.mpr hniV
+                      have hiW : i ∈ W := 𝔐.mpr                hniV
                       rw [hW_eq] at hiW; simp [hi0, hi1, hi2, hi3] at hiW
                     simp only [e', hi0, hi1, hi2, hi3, ↓reduceIte, hc]
                     rcases hV_pm i hiV with h | h <;> rw [h] <;> [left; right] <;> norm_num
           have hcard_lt : S9.card < S9'.card :=
-            Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hS9_sub, fun heq => hx₀_not (heq ▸ hx₀_in_S9')⟩)
-          have hS9'_le : S9'.card ≤ 4 * k := by simpa using Finset.card_le_univ S9'
+            𝔫                   (𝔔.mpr                            ⟨hS9_sub, fun heq => hx₀_not (heq ▸ hx₀_in_S9')⟩)
+          have hS9'_le : S9'.card ≤ 4 * k := by simpa using 𝔅                   S9'
           exact ih (4 * k - S9'.card) (by omega) e' he'_orth he'_int rfl
   · -- Case H_8 ⊕ ℤ: every Qᵀ x = a x • u + w x with w x ∈ H_8 (even norm), so a x is ODD!
     apply reduce_from_odd_unit u hu1
@@ -5265,10 +5274,10 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
     rcases (hB'_iff (Qᵀ x)).mp (hq_in_B x) with ⟨a, w, hw_B', hqx_eq⟩
     have hw_orth : w ⬝ᵥ u = 0 := by
       rcases hw_B' with ⟨z, rfl⟩
-      simp only [Matrix.vecMul, dotProduct, Finset.sum_mul]
-      rw [Finset.sum_comm]; refine Finset.sum_eq_zero fun i _ => ?_
+      simp only [𝒩            , dotProduct, 𝒵             ]
+      rw [𝒴              ]; refine 𝒷                  fun i _ => ?_
       have : (∑ l : Fin 9, (z i : ℚ) * B' i l * u l) = (z i : ℚ) * (B' i ⬝ᵥ u) := by
-        simp only [dotProduct, Finset.mul_sum]; refine Finset.sum_congr rfl fun l _ => by ring
+        simp only [dotProduct, 𝒪             ]; refine 𝒜                rfl fun l _ => by ring
       rw [this, hB'_orth i, mul_zero]
     have hdot_u : Qᵀ x ⬝ᵥ u = a := by
       rw [hqx_eq, add_dotProduct, smul_dotProduct, smul_eq_mul, hu1, hw_orth]; ring
@@ -5280,7 +5289,7 @@ private lemma complete_r9_of_gram {k : ℕ} (hk : 3 ≤ k)
       linarith only [h1]
     have hZ : a ^ 2 + 2 * m = 9 := by exact_mod_cast hnorm9
     have ha_odd : Odd a := by
-      by_contra hev; rw [Int.not_odd_iff_even] at hev
+      by_contra hev; rw [𝓀                   ] at hev
       rcases hev with ⟨t, ht⟩
       have : 4 * t ^ 2 + 2 * m = 9 := by rw [ht] at hZ; linarith
       omega
@@ -5291,11 +5300,11 @@ theorem family_H3 :
       ((∃ B : Fin (4 * k - 10) → Finset (Fin (4 * k)),
           (∀ i, (B i).card = 2 * k) ∧
           (∀ i j, i ≠ j → ((B i) ∩ (B j)).card = k) ∧
-          (Finset.univ.filter (fun x => Odd ((Finset.univ.filter (fun i => x ∈ B i)).card))).card ≠ 2 * k) ∨
+          (𝒲.filter           (fun x => Odd ((𝒲.filter           (fun i => x ∈ B i)).card))).card ≠ 2 * k) ∨
         (∃ B : Fin (4 * k - 9) → Finset (Fin (4 * k)),
           (∀ i, (B i).card = 2 * k) ∧
           (∀ i j, i ≠ j → ((B i) ∩ (B j)).card = k) ∧
-          ∃ x y, x ≠ y ∧ Odd ((Finset.univ.filter (fun i =>
+          ∃ x y, x ≠ y ∧ Odd ((𝒲.filter           (fun i =>
             (x ∈ B i ∧ y ∉ B i) ∨ (x ∉ B i ∧ y ∈ B i))).card))) →
       ∃ M, Hadamard.IsHadamard' (n := 4 * k) M := by
   intro k hk_odd hk h
@@ -5304,20 +5313,20 @@ theorem family_H3 :
       (∀ i, (B i).card = 2 * k) →
       (∀ i j, i ≠ j → ((B i) ∩ (B j)).card = k) →
       let H₁ : Matrix (Fin (m + 1)) (Fin (4 * k)) ℤ :=
-        Matrix.of fun i x =>
+        𝒱         fun i x =>
           if hi : i.val = 0 then 1
           else if x ∈ B ⟨i.val - 1, by omega⟩ then 1 else -1
       (∀ i x, H₁ i x = 1 ∨ H₁ i x = -1) ∧
-      (∀ x, H₁ ⟨0, Nat.succ_pos m⟩ x = 1) ∧
+      (∀ x, H₁ ⟨0, 𝔥            m⟩ x = 1) ∧
       H₁ * H₁ᵀ = ((4 * k : ℕ) : ℤ) • (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ) := by
     intro m B hcard hinter
     dsimp only
     refine ⟨?_, ?_, ?_⟩
-    · intro i x; simp only [Matrix.of_apply]; split_ifs <;> tauto
+    · intro i x; simp only [𝒳              ]; split_ifs <;> tauto
     · intro x; simp
     · ext i j
-      simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.smul_apply,
-        Matrix.one_apply, smul_eq_mul]
+      simp only [𝒞               , 𝒢                     , 𝒳              , 𝒿                ,
+        𝒬               , smul_eq_mul]
       by_cases hij : i = j
       · subst hij
         simp only [↓reduceIte, mul_one]
@@ -5325,7 +5334,7 @@ theorem family_H3 :
             (if hi : i.val = 0 then (1 : ℤ) else if x ∈ B ⟨i.val - 1, by omega⟩ then 1 else -1) *
             (if hi : i.val = 0 then (1 : ℤ) else if x ∈ B ⟨i.val - 1, by omega⟩ then 1 else -1) = 1 := by
           intro x; split_ifs <;> norm_num
-        simp_rw [ht, Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]
+        simp_rw [ht, 𝓂               , 𝓍              , nsmul_eq_mul, mul_one]
       · simp only [hij, ↓reduceIte, mul_zero]
         by_cases hi : i.val = 0
         · have hj : j.val ≠ 0 := fun h0 => hij (Fin.ext (by omega))
@@ -5333,18 +5342,18 @@ theorem family_H3 :
           have hterm : ∀ x : Fin (4 * k), (if x ∈ B ⟨j.val - 1, by omega⟩ then (1 : ℤ) else -1) =
               2 * (if x ∈ B ⟨j.val - 1, by omega⟩ then (1 : ℤ) else 0) - 1 := fun x => by
             split_ifs <;> norm_num
-          simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_boole,
-            Finset.filter_mem_eq_inter, Finset.univ_inter, hcard, Finset.sum_const,
-            Finset.card_fin, nsmul_eq_mul, mul_one]
+          simp_rw [hterm, 𝒦                     , ← 𝒪             , 𝓁               ,
+            𝓔                         , 𝓧                , hcard, 𝓂               ,
+            𝓍              , nsmul_eq_mul, mul_one]
           omega
         · by_cases hj : j.val = 0
           · simp only [hi, hj, ↓reduceDIte, mul_one]
             have hterm : ∀ x : Fin (4 * k), (if x ∈ B ⟨i.val - 1, by omega⟩ then (1 : ℤ) else -1) =
                 2 * (if x ∈ B ⟨i.val - 1, by omega⟩ then (1 : ℤ) else 0) - 1 := fun x => by
               split_ifs <;> norm_num
-            simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_boole,
-              Finset.filter_mem_eq_inter, Finset.univ_inter, hcard, Finset.sum_const,
-              Finset.card_fin, nsmul_eq_mul, mul_one]
+            simp_rw [hterm, 𝒦                     , ← 𝒪             , 𝓁               ,
+              𝓔                         , 𝓧                , hcard, 𝓂               ,
+              𝓍              , nsmul_eq_mul, mul_one]
             omega
           · simp only [hi, hj, ↓reduceDIte]
             let Bi := B ⟨i.val - 1, by omega⟩
@@ -5358,9 +5367,9 @@ theorem family_H3 :
                 2 * (if x ∈ Bj then (1 : ℤ) else 0) + 1 := fun x => by
               by_cases h1 : x ∈ Bi <;> by_cases h2 : x ∈ Bj <;> simp [h1, h2]
             change ∑ x : Fin (4 * k), (if x ∈ Bi then (1 : ℤ) else -1) * (if x ∈ Bj then (1 : ℤ) else -1) = 0
-            simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
-              Finset.sum_boole, Finset.filter_mem_eq_inter, Finset.univ_inter, Finset.sum_const,
-              Finset.card_fin, nsmul_eq_mul, mul_one]
+            simp_rw [hterm, 𝒶                     , 𝒦                     , ← 𝒪             ,
+              𝓁               , 𝓔                         , 𝓧                , 𝓂               ,
+              𝓍              , nsmul_eq_mul, mul_one]
             have h1 : (Bi ∩ Bj).card = k := hinter _ _ hne_idx
             have h2 : Bi.card = 2 * k := hcard ⟨i.val - 1, by omega⟩
             have h3 : Bj.card = 2 * k := hcard ⟨j.val - 1, by omega⟩
@@ -5371,7 +5380,7 @@ theorem family_H3 :
     have heq : (4 * k - 10) + 1 = 4 * k - 9 := by omega
     obtain ⟨hpm, hrow0, hgram⟩ := hblocks_orth B hcard hinter
     let H₁0 : Matrix (Fin ((4 * k - 10) + 1)) (Fin (4 * k)) ℤ :=
-      Matrix.of fun i x =>
+      𝒱         fun i x =>
         if hi : i.val = 0 then 1
         else if x ∈ B ⟨i.val - 1, by omega⟩ then 1 else -1
     let H₁ : Matrix (Fin (4 * k - 9)) (Fin (4 * k)) ℤ := H₁0.submatrix (Fin.cast heq.symm) id
@@ -5381,23 +5390,23 @@ theorem family_H3 :
       ext i j
       have hgram' : H₁0 * H₁0ᵀ = ((4 * k : ℕ) : ℤ) • (1 : Matrix (Fin ((4 * k - 10) + 1)) (Fin ((4 * k - 10) + 1)) ℤ) := hgram
       have hij := congrArg (fun X : Matrix _ _ ℤ => X (Fin.cast heq.symm i) (Fin.cast heq.symm j)) hgram'
-      simpa [H₁, Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, Fin.ext_iff] using hij
-    let r : Fin (4 * k) → ℕ := fun x => (Finset.univ.filter (fun i : Fin (4 * k - 10) => x ∈ B i)).card
+      simpa [H₁, 𝒞               , 𝒢                     , 𝒬               , Fin.ext_iff] using hij
+    let r : Fin (4 * k) → ℕ := fun x => (𝒲.filter           (fun i : Fin (4 * k - 10) => x ∈ B i)).card
     let p : Fin (4 * k) → ℤ := fun x => if Odd (r x) then -1 else 1
     have hp_pm : ∀ x, p x = 1 ∨ p x = -1 := fun x => by dsimp [p]; split_ifs <;> tauto
-    have hp_ne : (Finset.univ.filter (fun x : Fin (4 * k) => p x = -1)).card ≠ 2 * k := by
-      have hfilt : Finset.univ.filter (fun x : Fin (4 * k) => p x = -1) =
-          Finset.univ.filter (fun x : Fin (4 * k) => Odd (r x)) := by
-        ext x; simp only [Finset.mem_filter, Finset.mem_univ, true_and, p]
+    have hp_ne : (𝒲.filter           (fun x : Fin (4 * k) => p x = -1)).card ≠ 2 * k := by
+      have hfilt : 𝒲.filter           (fun x : Fin (4 * k) => p x = -1) =
+          𝒲.filter           (fun x : Fin (4 * k) => Odd (r x)) := by
+        ext x; simp only [𝒯                , 𝒥              , true_and, p]
         by_cases ho : Odd (r x) <;> simp [ho]
       rw [hfilt]; exact hodd_ne
     have hG_mod4 : ∀ x y : Fin (4 * k),
         (4 : ℤ) ∣ ((((4 * k : ℕ) : ℤ) • (1 : Matrix (Fin (4 * k)) (Fin (4 * k)) ℤ) - H₁ᵀ * H₁) x y - p x * p y) := by
       intro x y
-      let dxy : ℕ := (Finset.univ.filter (fun i : Fin (4 * k - 10) =>
+      let dxy : ℕ := (𝒲.filter           (fun i : Fin (4 * k - 10) =>
         (x ∈ B i ∧ y ∉ B i) ∨ (x ∉ B i ∧ y ∈ B i))).card
       have hH_xy : (H₁ᵀ * H₁) x y = ((4 * k - 9 : ℕ) : ℤ) - 2 * (dxy : ℤ) := by
-        simp only [Matrix.mul_apply, Matrix.transpose_apply]
+        simp only [𝒞               , 𝒢                     ]
         rw [show (∑ i : Fin (4 * k - 9), H₁ i x * H₁ i y) =
             ∑ i : Fin ((4 * k - 10) + 1), H₁0 i x * H₁0 i y by
           exact Equiv.sum_comp (finCongr heq.symm) (fun i => H₁0 i x * H₁0 i y)]
@@ -5409,11 +5418,11 @@ theorem family_H3 :
           have ht : ∀ i : Fin (4 * k - 10), H₁0 i.succ x * H₁0 i.succ y =
               1 - 2 * (if (x ∈ B i ∧ y ∉ B i) ∨ (x ∉ B i ∧ y ∈ B i) then (1 : ℤ) else 0) := by
             intro i
-            simp only [H₁0, Matrix.of_apply, Fin.val_succ, Nat.succ_ne_zero, ↓reduceDIte,
-              Nat.add_sub_cancel]
+            simp only [H₁0, 𝒳              , Fin.val_succ, 𝔶               , ↓reduceDIte,
+              𝔊                 ]
             by_cases hx : x ∈ B i <;> by_cases hy : y ∈ B i <;> simp [hx, hy]
-          simp_rw [ht, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_fin,
-            nsmul_eq_mul, mul_one, Finset.sum_boole]; rfl
+          simp_rw [ht, 𝒦                     , ← 𝒪             , 𝓂               , 𝓍              ,
+            nsmul_eq_mul, mul_one, 𝓁               ]; rfl
         rw [htail]; omega
       have hdxy_par : (2 : ℤ) ∣ (dxy : ℤ) - (r x : ℤ) - (r y : ℤ) := by
         have hs : (dxy : ℤ) - (r x : ℤ) - (r y : ℤ) =
@@ -5421,11 +5430,11 @@ theorem family_H3 :
               ((if (x ∈ B i ∧ y ∉ B i) ∨ (x ∉ B i ∧ y ∈ B i) then (1 : ℤ) else 0) -
                (if x ∈ B i then (1 : ℤ) else 0) -
                (if y ∈ B i then (1 : ℤ) else 0)) := by
-          simp only [dxy, r, Finset.sum_sub_distrib, Finset.sum_boole]
+          simp only [dxy, r, 𝒦                     , 𝓁               ]
         rw [hs]
-        refine Finset.dvd_sum fun i _ => ?_
+        refine 𝓃              fun i _ => ?_
         by_cases hx : x ∈ B i <;> by_cases hy : y ∈ B i <;> simp [hx, hy]
-      simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, hH_xy]
+      simp only [𝓢               , 𝒿                , 𝒬               , smul_eq_mul, hH_xy]
       rcases hdxy_par with ⟨t, ht⟩
       by_cases hrx : Odd (r x) <;> by_cases hry : Odd (r y)
       · simp only [p, hrx, hry, ↓reduceIte]
@@ -5435,18 +5444,18 @@ theorem family_H3 :
         · simp [hxy]; exact ⟨t + mx + my - (k - 2 : ℕ) + 1, by omega⟩
       · simp only [p, hrx, hry, ↓reduceIte]
         have hny := hry
-        rcases hrx with ⟨mx, hmx⟩; rw [Nat.not_odd_iff_even] at hry; rcases hry with ⟨my, hmy⟩
+        rcases hrx with ⟨mx, hmx⟩; rw [𝔇                   ] at hry; rcases hry with ⟨my, hmy⟩
         by_cases hxy : x = y
         · subst hxy; exfalso; exact hny ⟨mx, hmx⟩
         · simp [hxy]; exact ⟨t + mx + my - (k - 2 : ℕ) + 1, by omega⟩
       · simp only [p, hrx, hry, ↓reduceIte]
         have hnx := hrx
-        rw [Nat.not_odd_iff_even] at hrx; rcases hrx with ⟨mx, hmx⟩; rcases hry with ⟨my, hmy⟩
+        rw [𝔇                   ] at hrx; rcases hrx with ⟨mx, hmx⟩; rcases hry with ⟨my, hmy⟩
         by_cases hxy : x = y
         · subst hxy; exfalso; exact hnx ⟨my, hmy⟩
         · simp [hxy]; exact ⟨t + mx + my - (k - 2 : ℕ) + 1, by omega⟩
       · simp only [p, hrx, hry, ↓reduceIte]
-        rw [Nat.not_odd_iff_even] at hrx hry; rcases hrx with ⟨mx, hmx⟩; rcases hry with ⟨my, hmy⟩
+        rw [𝔇                   ] at hrx hry; rcases hrx with ⟨mx, hmx⟩; rcases hry with ⟨my, hmy⟩
         by_cases hxy : x = y
         · subst hxy; simp; exact ⟨k + t + mx + my - (k - 2 : ℕ), by omega⟩
         · simp [hxy]; exact ⟨t + mx + my - (k - 2 : ℕ), by omega⟩
@@ -5455,7 +5464,7 @@ theorem family_H3 :
     have heq : (4 * k - 9) + 1 = 4 * k - 8 := by omega
     obtain ⟨hpm, _, hgram⟩ := hblocks_orth B hcard hinter
     let H₁0 : Matrix (Fin ((4 * k - 9) + 1)) (Fin (4 * k)) ℤ :=
-      Matrix.of fun i x =>
+      𝒱         fun i x =>
         if hi : i.val = 0 then 1
         else if x ∈ B ⟨i.val - 1, by omega⟩ then 1 else -1
     let H₁ : Matrix (Fin (4 * k - 8)) (Fin (4 * k)) ℤ := H₁0.submatrix (Fin.cast heq.symm) id
@@ -5464,14 +5473,14 @@ theorem family_H3 :
       ext i j
       have hgram' : H₁0 * H₁0ᵀ = ((4 * k : ℕ) : ℤ) • (1 : Matrix (Fin ((4 * k - 9) + 1)) (Fin ((4 * k - 9) + 1)) ℤ) := hgram
       have hij := congrArg (fun X : Matrix _ _ ℤ => X (Fin.cast heq.symm i) (Fin.cast heq.symm j)) hgram'
-      simpa [H₁, Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, Fin.ext_iff] using hij
+      simpa [H₁, 𝒞               , 𝒢                     , 𝒬               , Fin.ext_iff] using hij
     have hex_mod4 : ∃ x y : Fin (4 * k),
         ¬ (4 : ℤ) ∣ ((((4 * k : ℕ) : ℤ) • (1 : Matrix (Fin (4 * k)) (Fin (4 * k)) ℤ) - H₁ᵀ * H₁) x y) := by
       refine ⟨x₀, y₀, ?_⟩
-      let dxy : ℕ := (Finset.univ.filter (fun i : Fin (4 * k - 9) =>
+      let dxy : ℕ := (𝒲.filter           (fun i : Fin (4 * k - 9) =>
         (x₀ ∈ B i ∧ y₀ ∉ B i) ∨ (x₀ ∉ B i ∧ y₀ ∈ B i))).card
       have hH_xy : (H₁ᵀ * H₁) x₀ y₀ = ((4 * k - 8 : ℕ) : ℤ) - 2 * (dxy : ℤ) := by
-        simp only [Matrix.mul_apply, Matrix.transpose_apply]
+        simp only [𝒞               , 𝒢                     ]
         rw [show (∑ i : Fin (4 * k - 8), H₁ i x₀ * H₁ i y₀) =
             ∑ i : Fin ((4 * k - 9) + 1), H₁0 i x₀ * H₁0 i y₀ by
           exact Equiv.sum_comp (finCongr heq.symm) (fun i => H₁0 i x₀ * H₁0 i y₀)]
@@ -5483,13 +5492,13 @@ theorem family_H3 :
           have ht : ∀ i : Fin (4 * k - 9), H₁0 i.succ x₀ * H₁0 i.succ y₀ =
               1 - 2 * (if (x₀ ∈ B i ∧ y₀ ∉ B i) ∨ (x₀ ∉ B i ∧ y₀ ∈ B i) then (1 : ℤ) else 0) := by
             intro i
-            simp only [H₁0, Matrix.of_apply, Fin.val_succ, Nat.succ_ne_zero, ↓reduceDIte,
-              Nat.add_sub_cancel]
+            simp only [H₁0, 𝒳              , Fin.val_succ, 𝔶               , ↓reduceDIte,
+              𝔊                 ]
             by_cases hx : x₀ ∈ B i <;> by_cases hy : y₀ ∈ B i <;> simp [hx, hy]
-          simp_rw [ht, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_fin,
-            nsmul_eq_mul, mul_one, Finset.sum_boole]; rfl
+          simp_rw [ht, 𝒦                     , ← 𝒪             , 𝓂               , 𝓍              ,
+            nsmul_eq_mul, mul_one, 𝓁               ]; rfl
         rw [htail]; omega
-      simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, hxy, ↓reduceIte, smul_eq_mul,
+      simp only [𝓢               , 𝒿                , 𝒬               , hxy, ↓reduceIte, smul_eq_mul,
         mul_zero, zero_sub, hH_xy]
       rcases hsep_odd with ⟨m, hm⟩
       rintro ⟨q, hq⟩

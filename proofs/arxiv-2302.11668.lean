@@ -1,4 +1,13 @@
 import OMAStatements.S_arxiv_2302_11668
+open Bool renaming false_eq_true → 𝓮,eq_false_iff → 𝓾,eq_true_of_not_eq_false → 𝔎
+open Finset renaming mem_filter → 𝒜,mem_insert → 𝒞,mem_insert_of_mem → 𝒢,mem_singleton → 𝒥,mem_univ → 𝒦,mem_image → 𝒪,mem_insert_self → 𝒯,mem_map → 𝒲,mem_union_right → 𝒴,univ → 𝒶,mem_union_left → 𝒹,sum_congr → 𝒽,card_erase_of_mem → 𝒾,mul_sum → 𝒿,mem_biUnion → 𝓀,sum_le_sum → 𝓁,card_pos → 𝓂,mem_image_of_mem → 𝓃,disjoint_left → 𝓅,sum_add_distrib → 𝓆,mem_erase → 𝓇,eq_of_subset_of_card_le → 𝓈,card_le_card → 𝓉,sum_pair → 𝓊,sum_ite_eq' → 𝓋,mem_union → 𝓌,mem_coe → 𝓍,card_insert_of_notMem → 𝓐,mem_sdiff → 𝓒,sum_singleton → 𝓔,sum_mul → 𝓗,card_pair → 𝓚,sum_insert → 𝓛,filter_mem_eq_inter → 𝓜,sum_comm → 𝓡,mem_singleton_self → 𝓢,card_map → 𝓥,mem_range → 𝓦,univ_inter → 𝓨,sum_filter → 𝓩,sum_map → 𝓪,mem_inter → 𝓫,prod_insert → 𝓬,card_singleton → 𝓰,sum_filter_add_sum_filter_not → 𝓱,sum_eq_zero → 𝓲,sum_biUnion → 𝓳,sum_nonpos → 𝓴,sum_union → 𝓶,sum_const → 𝓷,prod_pair → 𝔀,sum_subtype → 𝔃,subset_univ → 𝔄,sum_nonneg → 𝔅,sum_image → 𝔇,card_nbij → 𝔈,singleton_subset_iff → 𝔍,image_subset_image → 𝔏,card_eq_sum_ones → 𝔐,sum_sub_distrib → 𝔑,union_eq_left → 𝔒,filter_subset → 𝔓,sum_ite_mem → 𝔖,prod_eq_one → 𝔗,card_eq_one → 𝔘,sum_lt_sum → 𝔜,prod_congr → 𝔞,inter_comm → 𝔟,sum_apply → 𝔡,sum_union_inter → 𝔯,sum_le_sum_of_subset_of_nonneg → 𝔰,sum_const_zero → 𝔱,range → 𝔲,prod_union → 𝔳,prod_nonneg → 𝔴,prod_eq_zero → 𝔵,one_le_card → 𝔶,nonempty_iff_ne_empty → 𝔷,insert_eq_of_mem → 𝔸,induction → 𝔹,exists_min_image → 𝔾,disjoint_singleton_right → 𝕀,centerMass → 𝕁,card_univ → 𝕂,card_union_of_disjoint → 𝕃,card_nbij' → 𝕄,card_lt_card → 𝕆,card_le_two → 𝕊,card_image_of_injective → 𝕌,card_fin → 𝕍,card_eq_zero → 𝕎,biUnion_insert → 𝕏
+open Fintype renaming card → 𝒰,sum_sum_type → 𝓧,card_le_of_injective → 𝓭,bijective_iff_injective_and_card → 𝓯,sum_prod_type → 𝓵,prod_sum → 𝔛,sum_unique → 𝔪,exists_ne_map_eq_of_card_lt → 𝔫,card_unit → 𝔬,card_fin → 𝔭,card_coe → 𝔮
+open Function renaming Injective → 𝒸,comp_apply → 𝓑,Surjective → 𝓻
+open Function.Embedding renaming subtype → 𝒩,coe_subtype → 𝔥
+open List renaming mem_nil_iff → 𝒬,nodup_cons → 𝒱,nodup_nil → 𝒵,mem_cons → 𝒷,mem_map → 𝒻,getElem_mem → 𝓓,sum_eq_zero → 𝓖,sum_append → 𝓘,map_append → 𝓙,map_map → 𝓠,sum_cons → 𝓸,map_cons → 𝓹,sum_nonneg → 𝓼,mem_append → 𝔁,map → 𝔂,mem_cons_of_mem → 𝔔,map_congr_left → 𝕒
+open Nat renaming mod_lt → 𝓏,mod_eq_of_lt → 𝓣,add_mod → 𝓿,lt_trichotomy → 𝔉,add_mod_left → 𝔊,mod_mod → 𝔙,mod_eq_sub_mod → 𝔣,eq_zero_or_pos → 𝔤,cast_sum → 𝔦,cast_one → 𝔧
+open Set renaming mem_singleton_iff → 𝓎,mem_toFinset → 𝓺,range → 𝓽,PairwiseDisjoint → 𝔚,mem_insert_iff → 𝔢
+
 
 /-!
 # Fractional domatic number at least 7/3 when strictly greater than 2
@@ -57,7 +66,7 @@ lemma fdn_eq_zero_of_isEmpty {V : Type} [Fintype V] [DecidableEq V] [IsEmpty V]
     · intro S hS
       exfalso; apply hS; intro v; exact isEmptyElim v
     · intro v; exact isEmptyElim v
-    · simp [Finset.sum_ite_eq']
+    · simp [𝓋                 ]
       intro h; exact absurd rfl h
   have hle := hB hmem
   linarith [le_max_left B 0]
@@ -71,7 +80,7 @@ lemma nonempty_of_two_lt_fdn {V : Type} [Fintype V] [DecidableEq V] (G : SimpleG
 
 lemma fdnSet_bddAbove {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (G : SimpleGraph V) : BddAbove (fdnSet G) := by
-  refine ⟨(Fintype.card V : ℝ), ?_⟩
+  refine ⟨(𝒰            V : ℝ), ?_⟩
   rintro t ⟨w, hw0, hwdom, hcov, rfl⟩
   have hwempty : w ∅ = 0 := by
     apply hwdom
@@ -81,11 +90,11 @@ lemma fdnSet_bddAbove {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     · simp at hv
     · simp at hu
   have h1 : ∑ S : Finset V, w S ≤ ∑ S : Finset V, (S.card : ℝ) * w S := by
-    refine Finset.sum_le_sum ?_
+    refine 𝓁                 ?_
     intro S _
     by_cases hS : S = ∅
     · subst hS; simp [hwempty]
-    · have hpos : 1 ≤ S.card := Finset.one_le_card.mpr (Finset.nonempty_iff_ne_empty.mpr hS)
+    · have hpos : 1 ≤ S.card := 𝔶.mpr                  (𝔷.mpr                            hS)
       have hpos' : (1 : ℝ) ≤ (S.card : ℝ) := by exact_mod_cast hpos
       calc w S = 1 * w S := (one_mul _).symm
         _ ≤ (S.card : ℝ) * w S := mul_le_mul_of_nonneg_right hpos' (hw0 S)
@@ -94,14 +103,14 @@ lemma fdnSet_bddAbove {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     have hterm : ∀ S : Finset V, (S.card : ℝ) * w S =
         ∑ v : V, (if v ∈ S then w S else 0) := by
       intro S
-      rw [Finset.card_eq_sum_ones, Nat.cast_sum, Nat.cast_one, Finset.sum_mul, one_mul]
-      simp [Finset.sum_ite_mem, Finset.univ_inter]
+      rw [𝔐                      , 𝔦           , 𝔧           , 𝓗             , one_mul]
+      simp [𝔖                 , 𝓨                ]
     simp_rw [hterm]
-    exact Finset.sum_comm
-  have h3 : ∑ v : V, ∑ S : Finset V, (if v ∈ S then w S else 0) ≤ (Fintype.card V : ℝ) := by
+    exact 𝓡              
+  have h3 : ∑ v : V, ∑ S : Finset V, (if v ∈ S then w S else 0) ≤ (𝒰            V : ℝ) := by
     calc ∑ v : V, ∑ S : Finset V, (if v ∈ S then w S else 0)
-        ≤ ∑ _v : V, (1 : ℝ) := Finset.sum_le_sum fun v _ => hcov v
-      _ = (Fintype.card V : ℝ) := by simp
+        ≤ ∑ _v : V, (1 : ℝ) := 𝓁                 fun v _ => hcov v
+      _ = (𝒰            V : ℝ) := by simp
   linarith
 
 lemma fdn_le_of_cover {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
@@ -113,7 +122,7 @@ lemma fdn_le_of_cover {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
   rintro t ⟨w, hw0, hwdom, hcov, rfl⟩
   rw [le_div_iff₀ hc]
   have h1 : ∑ S : Finset V, w S * c ≤ ∑ S : Finset V, ((S ∩ A).card : ℝ) * w S := by
-    refine Finset.sum_le_sum ?_
+    refine 𝓁                 ?_
     intro S _
     by_cases hS : IsDominating G S
     · rw [mul_comm (w S) c]
@@ -124,15 +133,15 @@ lemma fdn_le_of_cover {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     have hcard : ∀ S : Finset V, ((S ∩ A).card : ℝ) * w S =
         ∑ v ∈ A, (if v ∈ S then w S else 0) := by
       intro S
-      rw [Finset.inter_comm, Finset.card_eq_sum_ones, Nat.cast_sum, Nat.cast_one, Finset.sum_mul,
-        one_mul, Finset.sum_ite_mem, Finset.inter_comm]
+      rw [𝔟                , 𝔐                      , 𝔦           , 𝔧           , 𝓗             ,
+        one_mul, 𝔖                 , 𝔟                ]
     simp_rw [hcard]
-    exact Finset.sum_comm
+    exact 𝓡              
   have h3 : ∑ v ∈ A, ∑ S : Finset V, (if v ∈ S then w S else 0) ≤ (A.card : ℝ) := by
     calc ∑ v ∈ A, ∑ S : Finset V, (if v ∈ S then w S else 0)
-        ≤ ∑ _v ∈ A, (1 : ℝ) := Finset.sum_le_sum fun v _ => hcov v
+        ≤ ∑ _v ∈ A, (1 : ℝ) := 𝓁                 fun v _ => hcov v
       _ = (A.card : ℝ) := by simp
-  rw [← Finset.sum_mul] at h1
+  rw [← 𝓗             ] at h1
   linarith
 
 lemma two_le_degree_of_two_lt_fdn {V : Type} [Fintype V] [DecidableEq V]
@@ -140,34 +149,34 @@ lemma two_le_degree_of_two_lt_fdn {V : Type} [Fintype V] [DecidableEq V]
   have : Nonempty V := nonempty_of_two_lt_fdn G h
   by_contra hlt
   have hle1 : G.degree v ≤ 1 := by omega
-  rcases Nat.eq_zero_or_pos (G.degree v) with h0 | hpos
+  rcases 𝔤                  (G.degree v) with h0 | hpos
   · have hfdn : fdn G ≤ 1 := by
       have := fdn_le_of_cover G {v} 1 one_pos (fun S hS => by
         rcases hS v with hv | ⟨u, _, hadj⟩
         · simp [hv]
         · have hmem : u ∈ G.neighborFinset v := (G.mem_neighborFinset v u).mpr hadj.symm
-          have hcard : 0 < G.degree v := Finset.card_pos.mpr ⟨u, hmem⟩
+          have hcard : 0 < G.degree v := 𝓂.mpr               ⟨u, hmem⟩
           omega)
       simpa using this
     linarith
   · have hdeg1 : G.degree v = 1 := by omega
-    obtain ⟨u, hu⟩ := Finset.card_eq_one.mp hdeg1
+    obtain ⟨u, hu⟩ := 𝔘.mp                  hdeg1
     have hadj_uv : G.Adj v u := by
       have : u ∈ G.neighborFinset v := by rw [hu]; simp
       exact (G.mem_neighborFinset v u).mp this
     have huv : u ≠ v := (G.ne_of_adj hadj_uv).symm
     have hfdn : fdn G ≤ 2 := by
-      have hcard : ({v, u} : Finset V).card = 2 := Finset.card_pair huv.symm
+      have hcard : ({v, u} : Finset V).card = 2 := 𝓚                huv.symm
       have := fdn_le_of_cover G {v, u} 1 one_pos (fun S hS => by
         rcases hS v with hv | ⟨w, hw, hadjw⟩
-        · have hmem : v ∈ S ∩ {v, u} := Finset.mem_inter.mpr ⟨hv, by simp⟩
-          have hpos' : 1 ≤ (S ∩ {v, u}).card := Finset.card_pos.mpr ⟨v, hmem⟩
+        · have hmem : v ∈ S ∩ {v, u} := 𝓫.mpr                ⟨hv, by simp⟩
+          have hpos' : 1 ≤ (S ∩ {v, u}).card := 𝓂.mpr               ⟨v, hmem⟩
           exact_mod_cast hpos'
         · have hwmem : w ∈ G.neighborFinset v := (G.mem_neighborFinset v w).mpr hadjw.symm
-          rw [hu, Finset.mem_singleton] at hwmem
+          rw [hu, 𝒥                   ] at hwmem
           subst hwmem
-          have hmem : w ∈ S ∩ {v, w} := Finset.mem_inter.mpr ⟨hw, by simp⟩
-          have hpos' : 1 ≤ (S ∩ {v, w}).card := Finset.card_pos.mpr ⟨w, hmem⟩
+          have hmem : w ∈ S ∩ {v, w} := 𝓫.mpr                ⟨hw, by simp⟩
+          have hpos' : 1 ≤ (S ∩ {v, w}).card := 𝓂.mpr               ⟨w, hmem⟩
           exact_mod_cast hpos')
       rw [hcard] at this
       norm_num at this
@@ -183,7 +192,7 @@ lemma not_isC4_component_of_two_lt_fdn {V : Type} [Fintype V] [DecidableEq V]
   have hAcard : A.card = 4 := by
     have hsupp : A = {a.1, b.1, c.1, d.1} := by
       ext x
-      simp only [A, Set.mem_toFinset, Finset.mem_insert, Finset.mem_singleton]
+      simp only [A, 𝓺               , 𝒞                , 𝒥                   ]
       constructor
       · intro hx
         rcases hcov ⟨x, hx⟩ with h1 | h1 | h1 | h1
@@ -199,8 +208,8 @@ lemma not_isC4_component_of_two_lt_fdn {V : Type} [Fintype V] [DecidableEq V]
     have hbc' : b.1 ≠ c.1 := fun e => hbc (Subtype.ext e)
     have hbd' : b.1 ≠ d.1 := fun e => hbd (Subtype.ext e)
     have hcd' : c.1 ≠ d.1 := fun e => hcd (Subtype.ext e)
-    rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-      Finset.card_insert_of_notMem, Finset.card_singleton] <;> simp [hab', hac', had', hbc', hbd', hcd']
+    rw [𝓐                           , 𝓐                           ,
+      𝓐                           , 𝓰                    ] <;> simp [hab', hac', had', hbc', hbd', hcd']
   have hfdn : fdn G ≤ 2 := by
     have h2 : fdn G ≤ (A.card : ℝ) / 2 := by
       apply fdn_le_of_cover G A 2 (by norm_num)
@@ -208,25 +217,25 @@ lemma not_isC4_component_of_two_lt_fdn {V : Type} [Fintype V] [DecidableEq V]
       suffices hle : 2 ≤ (S ∩ A).card by exact_mod_cast hle
       by_contra hlt
       have hle1 : (S ∩ A).card ≤ 1 := by omega
-      rcases Nat.eq_zero_or_pos (S ∩ A).card with h0 | h1
-      · have h0' : S ∩ A = ∅ := Finset.card_eq_zero.mp h0
+      rcases 𝔤                  (S ∩ A).card with h0 | h1
+      · have h0' : S ∩ A = ∅ := 𝕎.mp                   h0
         rcases hS a.1 with ha | ⟨u, hu, hadj_ua⟩
-        · have : a.1 ∈ S ∩ A := Finset.mem_inter.mpr ⟨ha, Set.mem_toFinset.mpr a.2⟩
+        · have : a.1 ∈ S ∩ A := 𝓫.mpr                ⟨ha, 𝓺.mpr                a.2⟩
           rw [h0'] at this; simp at this
         · have huC : u ∈ C.supp := by
             have hu_eq : G.connectedComponentMk u = G.connectedComponentMk a.1 :=
               SimpleGraph.ConnectedComponent.eq.mpr ⟨SimpleGraph.Walk.cons hadj_ua .nil⟩
             rw [C.mem_supp_iff, hu_eq, ← C.mem_supp_iff]; exact a.2
-          have : u ∈ S ∩ A := Finset.mem_inter.mpr ⟨hu, Set.mem_toFinset.mpr huC⟩
+          have : u ∈ S ∩ A := 𝓫.mpr                ⟨hu, 𝓺.mpr                huC⟩
           rw [h0'] at this; simp at this
       · have hcard1 : (S ∩ A).card = 1 := by omega
-        obtain ⟨x, hx⟩ := Finset.card_eq_one.mp hcard1
-        have hxS : x ∈ S := (Finset.mem_inter.mp (by rw [hx]; simp)).1
-        have hxA : x ∈ C.supp := Set.mem_toFinset.mp (Finset.mem_inter.mp (by rw [hx]; simp)).2
+        obtain ⟨x, hx⟩ := 𝔘.mp                  hcard1
+        have hxS : x ∈ S := (𝓫.mp                (by rw [hx]; simp)).1
+        have hxA : x ∈ C.supp := 𝓺.mp                (𝓫.mp                (by rw [hx]; simp)).2
         have honly : ∀ y ∈ S, y ∈ C.supp → y = x := by
           intro y hyS hyC
-          have hy_int : y ∈ S ∩ A := Finset.mem_inter.mpr ⟨hyS, Set.mem_toFinset.mpr hyC⟩
-          rw [hx, Finset.mem_singleton] at hy_int
+          have hy_int : y ∈ S ∩ A := 𝓫.mpr                ⟨hyS, 𝓺.mpr                hyC⟩
+          rw [hx, 𝒥                   ] at hy_int
           exact hy_int
         have hdom_C : ∀ z : C.supp, z.1 = x ∨ (G.induce C.supp).Adj ⟨x, hxA⟩ z := by
           intro z
@@ -294,7 +303,7 @@ lemma seven_thirds_le_fdn_of_good {V : Type} [Fintype V] [DecidableEq V] [Nonemp
     rw [convexHull_eq] at hk
     rcases hk with ⟨ι, t, w0, g, hw0, hsum, hg, rfl⟩
     let w : Finset V → ℝ := fun S => (7 / 3 : ℝ) * ∑ i ∈ t, (if g i = ind S then w0 i else 0)
-    have hind_inj : Function.Injective ind := by
+    have hind_inj : 𝒸                  ind := by
       intro S₁ S₂ hS
       ext v
       have := congr_fun hS v
@@ -304,14 +313,14 @@ lemma seven_thirds_le_fdn_of_good {V : Type} [Fintype V] [DecidableEq V] [Nonemp
       refine ⟨w, ?_, ?_, ?_, ?_⟩
       · intro S
         apply mul_nonneg (by norm_num)
-        refine Finset.sum_nonneg fun i hi => ?_
+        refine 𝔅                 fun i hi => ?_
         split_ifs
         · exact hw0 i hi
         · exact le_rfl
       · intro S hS
         simp only [w]
         suffices h0 : ∑ i ∈ t, (if g i = ind S then w0 i else 0) = 0 by simp [h0]
-        refine Finset.sum_eq_zero fun i hi => ?_
+        refine 𝓲                  fun i hi => ?_
         split_ifs with heq
         · exfalso
           rcases hg i hi with ⟨S', hS', hSg⟩
@@ -321,13 +330,13 @@ lemma seven_thirds_le_fdn_of_good {V : Type} [Fintype V] [DecidableEq V] [Nonemp
       · intro v
         have hsum_v : ∑ S : Finset V, (if v ∈ S then w S else 0) =
             (7 / 3 : ℝ) * (t.centerMass w0 g) v := by
-          simp only [w, Finset.centerMass, hsum, inv_one, Finset.sum_apply, Pi.smul_apply,
+          simp only [w, 𝕁                , hsum, inv_one, 𝔡               , Pi.smul_apply,
             smul_eq_mul, one_mul]
           have hpull : ∀ S : Finset V,
               (if v ∈ S then 7 / 3 * ∑ i ∈ t, (if g i = ind S then w0 i else 0) else 0) =
               7 / 3 * (if v ∈ S then ∑ i ∈ t, (if g i = ind S then w0 i else 0) else 0) := by
             intro S; split_ifs <;> ring
-          simp_rw [hpull, ← Finset.mul_sum]
+          simp_rw [hpull, ← 𝒿             ]
           congr 1
           have hswap : ∀ i ∈ t,
               ∑ S : Finset V, (if v ∈ S then if g i = ind S then w0 i else 0 else 0) =
@@ -343,16 +352,16 @@ lemma seven_thirds_le_fdn_of_good {V : Type} [Fintype V] [DecidableEq V] [Nonemp
               · subst hSS; simp
               · have : ind S₀ ≠ ind S := fun e => hSS (hind_inj e.symm)
                 simp [hSS, this]
-            simp_rw [hsingle, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+            simp_rw [hsingle, 𝓋                 , 𝒦              , if_true]
             simp only [ind]
             split_ifs <;> ring
           calc ∑ S : Finset V, (if v ∈ S then ∑ i ∈ t, (if g i = ind S then w0 i else 0) else 0)
               = ∑ S : Finset V, ∑ i ∈ t, (if v ∈ S then if g i = ind S then w0 i else 0 else 0) := by
-                  refine Finset.sum_congr rfl fun S _ => ?_
+                  refine 𝒽                rfl fun S _ => ?_
                   split_ifs <;> simp
             _ = ∑ i ∈ t, ∑ S : Finset V, (if v ∈ S then if g i = ind S then w0 i else 0 else 0) :=
-                  Finset.sum_comm
-            _ = ∑ i ∈ t, w0 i * g i v := Finset.sum_congr rfl hswap
+                  𝓡              
+            _ = ∑ i ∈ t, w0 i * g i v := 𝒽                rfl hswap
         rw [hsum_v]
         have hle : (t.centerMass w0 g) v ≤ 3 / 7 := by
           have := congr_fun hkz v
@@ -361,8 +370,8 @@ lemma seven_thirds_le_fdn_of_good {V : Type} [Fintype V] [DecidableEq V] [Nonemp
           linarith
         linarith
       · have htot : ∑ S : Finset V, ∑ i ∈ t, (if g i = ind S then w0 i else 0) = 1 := by
-          rw [Finset.sum_comm, ← hsum]
-          refine Finset.sum_congr rfl fun i hi => ?_
+          rw [𝓡              , ← hsum]
+          refine 𝒽                rfl fun i hi => ?_
           rcases hg i hi with ⟨S₀, _, hS₀⟩
           rw [← hS₀]
           have hsingle : ∀ S : Finset V,
@@ -372,8 +381,8 @@ lemma seven_thirds_le_fdn_of_good {V : Type} [Fintype V] [DecidableEq V] [Nonemp
             · subst hSS; simp
             · have : ind S₀ ≠ ind S := fun e => hSS (hind_inj e.symm)
               simp [hSS, this]
-          simp_rw [hsingle, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-        simp only [w, ← Finset.mul_sum, htot, mul_one]
+          simp_rw [hsingle, 𝓋                 , 𝒦              , if_true]
+        simp only [w, ← 𝒿             , htot, mul_one]
     rw [fdn_eq_sSup_fdnSet]
     exact le_csSup (fdnSet_bddAbove G) hfdn_mem
   · exfalso
@@ -383,13 +392,13 @@ lemma seven_thirds_le_fdn_of_good {V : Type} [Fintype V] [DecidableEq V] [Nonemp
       intro x
       have hx : x = ∑ v : V, x v • Pi.single v (1 : ℝ) := by
         ext w
-        simp [Finset.sum_apply, Pi.single_apply]
+        simp [𝔡               , Pi.single_apply]
       conv_lhs => rw [hx]
       simp [map_sum, map_smul, smul_eq_mul, y]
-    have hdom_univ : IsDominating G (Finset.univ : Finset V) := fun v => Or.inl (Finset.mem_univ v)
+    have hdom_univ : IsDominating G (𝒶           : Finset V) := fun v => Or.inl (𝒦               v)
     have hones_K : (fun _ : V => (1 : ℝ)) ∈ K := by
       apply subset_convexHull ℝ _
-      exact ⟨Finset.univ, hdom_univ, by ext v; simp [ind]⟩
+      exact ⟨𝒶          , hdom_univ, by ext v; simp [ind]⟩
     have hy_nonneg : ∀ v : V, 0 ≤ y v := by
       intro v
       by_contra hlt
@@ -423,7 +432,7 @@ lemma seven_thirds_le_fdn_of_good {V : Type} [Fintype V] [DecidableEq V] [Nonemp
       simp [ind]
     have h3 : f target = (3 / 7 : ℝ) * ∑ v : V, y v := by
       rw [hf_eq target]
-      simp [target, Finset.mul_sum]
+      simp [target, 𝒿             ]
     linarith
 
 /-! ## Step 2: `Good` combinators and the Master Reduction Lemma -/
@@ -446,13 +455,13 @@ lemma good_of_equiv {V W : Type} [Fintype V] [Fintype W] {G : SimpleGraph V} {H 
   refine ⟨S'.map e.symm.toEquiv.toEmbedding, ?_, ?_⟩
   · intro v
     rcases hS'dom (e v) with hv | ⟨u, hu, hadj⟩
-    · left; exact Finset.mem_map.mpr ⟨e v, hv, e.symm_apply_apply v⟩
+    · left; exact 𝒲.mpr              ⟨e v, hv, e.symm_apply_apply v⟩
     · right
       refine ⟨e.symm u, ?_, ?_⟩
-      · exact Finset.mem_map.mpr ⟨u, hu, rfl⟩
+      · exact 𝒲.mpr              ⟨u, hu, rfl⟩
       · simpa using e.symm.map_rel_iff.mpr hadj
   · have hsum1 : ∑ v ∈ S'.map e.symm.toEquiv.toEmbedding, y v = ∑ w ∈ S', y' w := by
-      rw [Finset.sum_map]
+      rw [𝓪             ]
       rfl
     have hsum2 : ∑ w : W, y' w = ∑ v : V, y v :=
       Equiv.sum_comp e.symm.toEquiv y
@@ -467,62 +476,62 @@ lemma good_of_components {V : Type} [Fintype V] (G : SimpleGraph V)
         ∑ x ∈ S, y x.1 ≤ (3 / 7 : ℝ) * ∑ x : C.supp, y x.1 :=
     fun C => hcomp C (fun x => y x.1) (fun x => hy x.1)
   choose S_comp hS_dom hS_sum using hchoice
-  let S : Finset V := Finset.univ.biUnion fun C : G.ConnectedComponent =>
-    (S_comp C).map (Function.Embedding.subtype _)
+  let S : Finset V := 𝒶.biUnion           fun C : G.ConnectedComponent =>
+    (S_comp C).map (𝒩                          _)
   refine ⟨S, ?_, ?_⟩
   · intro v
     let C := G.connectedComponentMk v
     have hvC : v ∈ C.supp := SimpleGraph.ConnectedComponent.mem_supp_iff C v |>.mpr rfl
     rcases hS_dom C ⟨v, hvC⟩ with hv | ⟨u, hu, hadj⟩
     · left
-      exact Finset.mem_biUnion.mpr ⟨C, Finset.mem_univ C, Finset.mem_map.mpr ⟨⟨v, hvC⟩, hv, rfl⟩⟩
+      exact 𝓀.mpr                  ⟨C, 𝒦               C, 𝒲.mpr              ⟨⟨v, hvC⟩, hv, rfl⟩⟩
     · right
       refine ⟨u.1, ?_, hadj⟩
-      exact Finset.mem_biUnion.mpr ⟨C, Finset.mem_univ C, Finset.mem_map.mpr ⟨u, hu, rfl⟩⟩
-  · have hdisj : Set.PairwiseDisjoint (Finset.univ : Finset G.ConnectedComponent)
-        (fun C => (S_comp C).map (Function.Embedding.subtype _)) := by
+      exact 𝓀.mpr                  ⟨C, 𝒦               C, 𝒲.mpr              ⟨u, hu, rfl⟩⟩
+  · have hdisj : 𝔚                    (𝒶           : Finset G.ConnectedComponent)
+        (fun C => (S_comp C).map (𝒩                          _)) := by
       intro C₁ _ C₂ _ hne
       change Disjoint ((S_comp C₁).map _) ((S_comp C₂).map _)
-      rw [Finset.disjoint_left]
+      rw [𝓅                   ]
       intro v hv1 hv2
-      rcases Finset.mem_map.mp hv1 with ⟨x1, _, rfl⟩
-      rcases Finset.mem_map.mp hv2 with ⟨x2, _, hx2⟩
+      rcases 𝒲.mp              hv1 with ⟨x1, _, rfl⟩
+      rcases 𝒲.mp              hv2 with ⟨x2, _, hx2⟩
       have h1 : G.connectedComponentMk x1.1 = C₁ := C₁.mem_supp_iff x1.1 |>.mp x1.2
       have hx2' : x2.1 = x1.1 := hx2
       have h2 : G.connectedComponentMk x1.1 = C₂ := C₂.mem_supp_iff x1.1 |>.mp (hx2' ▸ x2.2)
       exact hne (h1.symm.trans h2)
     have hsumS : ∑ v ∈ S, y v = ∑ C : G.ConnectedComponent, ∑ x ∈ S_comp C, y x.1 := by
       dsimp [S]
-      rw [Finset.sum_biUnion hdisj]
-      refine Finset.sum_congr rfl fun C _ => ?_
-      rw [Finset.sum_map]
+      rw [𝓳                  hdisj]
+      refine 𝒽                rfl fun C _ => ?_
+      rw [𝓪             ]
       rfl
     have hsumV : ∑ v : V, y v = ∑ C : G.ConnectedComponent, ∑ x : C.supp, y x.1 := by
-      have hpart : (Finset.univ : Finset V) = Finset.univ.biUnion fun C : G.ConnectedComponent =>
-          (Finset.univ : Finset C.supp).map (Function.Embedding.subtype _) := by
+      have hpart : (𝒶           : Finset V) = 𝒶.biUnion           fun C : G.ConnectedComponent =>
+          (𝒶           : Finset C.supp).map (𝒩                          _) := by
         ext v
-        simp only [Finset.mem_univ, Finset.mem_biUnion, Finset.mem_map, Function.Embedding.coe_subtype,
+        simp only [𝒦              , 𝓀                 , 𝒲             , 𝔥                             ,
           Subtype.exists, true_and, true_iff]
         exact ⟨G.connectedComponentMk v, v, rfl, rfl⟩
-      have hdisjV : Set.PairwiseDisjoint (Finset.univ : Finset G.ConnectedComponent)
+      have hdisjV : 𝔚                    (𝒶           : Finset G.ConnectedComponent)
           (fun C : G.ConnectedComponent =>
-            (Finset.univ : Finset C.supp).map (Function.Embedding.subtype _)) := by
+            (𝒶           : Finset C.supp).map (𝒩                          _)) := by
         intro C₁ _ C₂ _ hne
-        change Disjoint ((Finset.univ : Finset C₁.supp).map _) ((Finset.univ : Finset C₂.supp).map _)
-        rw [Finset.disjoint_left]
+        change Disjoint ((𝒶           : Finset C₁.supp).map _) ((𝒶           : Finset C₂.supp).map _)
+        rw [𝓅                   ]
         intro v hv1 hv2
-        rcases Finset.mem_map.mp hv1 with ⟨x1, _, rfl⟩
-        rcases Finset.mem_map.mp hv2 with ⟨x2, _, hx2⟩
+        rcases 𝒲.mp              hv1 with ⟨x1, _, rfl⟩
+        rcases 𝒲.mp              hv2 with ⟨x2, _, hx2⟩
         have h1 : G.connectedComponentMk x1.1 = C₁ := C₁.mem_supp_iff x1.1 |>.mp x1.2
         have hx2' : x2.1 = x1.1 := hx2
         have h2 : G.connectedComponentMk x1.1 = C₂ := C₂.mem_supp_iff x1.1 |>.mp (hx2' ▸ x2.2)
         exact hne (h1.symm.trans h2)
-      conv_lhs => rw [hpart, Finset.sum_biUnion hdisjV]
-      refine Finset.sum_congr rfl fun C _ => ?_
-      rw [Finset.sum_map]
+      conv_lhs => rw [hpart, 𝓳                  hdisjV]
+      refine 𝒽                rfl fun C _ => ?_
+      rw [𝓪             ]
       rfl
-    rw [hsumS, hsumV, Finset.mul_sum]
-    exact Finset.sum_le_sum fun C _ => hS_sum C
+    rw [hsumS, hsumV, 𝒿             ]
+    exact 𝓁                 fun C _ => hS_sum C
 
 lemma good_of_finDist {V Ω : Type} [Fintype V] [Fintype Ω] (G : SimpleGraph V)
     (μ : Ω → ℝ) (D : Ω → Finset V)
@@ -538,18 +547,18 @@ lemma good_of_finDist {V Ω : Type} [Fintype V] [Fintype Ω] (G : SimpleGraph V)
       have hterm : ∀ ω : Ω, μ ω * (∑ v ∈ D ω, y v) =
           ∑ v : V, y v * (if v ∈ D ω then μ ω else 0) := by
         intro ω
-        rw [Finset.mul_sum]
+        rw [𝒿             ]
         have hsub : ∑ v ∈ D ω, μ ω * y v = ∑ v : V, (if v ∈ D ω then μ ω * y v else 0) := by
-          rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+          rw [← 𝓩                , 𝓜                         , 𝓨                ]
         rw [hsub]
-        refine Finset.sum_congr rfl fun v _ => ?_
+        refine 𝒽                rfl fun v _ => ?_
         split_ifs <;> ring
       simp_rw [hterm]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun v _ => ?_
-      rw [← Finset.mul_sum]
-    rw [hswap, Finset.mul_sum]
-    refine Finset.sum_le_sum fun v _ => ?_
+      rw [𝓡              ]
+      refine 𝒽                rfl fun v _ => ?_
+      rw [← 𝒿             ]
+    rw [hswap, 𝒿             ]
+    refine 𝓁                 fun v _ => ?_
     rw [mul_comm (3 / 7 : ℝ) (y v)]
     exact mul_le_mul_of_nonneg_left (hcov v) (hy v)
   by_contra hnone
@@ -558,7 +567,7 @@ lemma good_of_finDist {V Ω : Type} [Fintype V] [Fintype Ω] (G : SimpleGraph V)
     have hpos_ex : ∃ ω₀ : Ω, 0 < μ ω₀ := by
       by_contra hle0
       push Not at hle0
-      have h0 : ∑ ω : Ω, μ ω ≤ 0 := Finset.sum_nonpos fun ω _ => hle0 ω
+      have h0 : ∑ ω : Ω, μ ω ≤ 0 := 𝓴                 fun ω _ => hle0 ω
       linarith
     obtain ⟨ω₀, hω₀⟩ := hpos_ex
     have hterm_ge : ∀ ω : Ω, μ ω * ((3 / 7 : ℝ) * ∑ v : V, y v) ≤ μ ω * (∑ v ∈ D ω, y v) := by
@@ -570,8 +579,8 @@ lemma good_of_finDist {V Ω : Type} [Fintype V] [Fintype Ω] (G : SimpleGraph V)
       mul_lt_mul_of_pos_left (hnone (D ω₀) (hDdom ω₀ hω₀)) hω₀
     have hsum_lt : ∑ ω : Ω, μ ω * ((3 / 7 : ℝ) * ∑ v : V, y v) <
         ∑ ω : Ω, μ ω * (∑ v ∈ D ω, y v) :=
-      Finset.sum_lt_sum (fun ω _ => hterm_ge ω) ⟨ω₀, Finset.mem_univ _, hterm_gt⟩
-    rw [← Finset.sum_mul, hμ1, one_mul] at hsum_lt
+      𝔜                 (fun ω _ => hterm_ge ω) ⟨ω₀, 𝒦               _, hterm_gt⟩
+    rw [← 𝓗             , hμ1, one_mul] at hsum_lt
     exact hsum_lt
   linarith
 
@@ -630,39 +639,39 @@ lemma good_of_attachment {V : Type} [Fintype V] (G : SimpleGraph V)
     · exact hy x.1
   obtain ⟨S₁, hS₁dom, hS₁sum⟩ := hHgood y₁ hy₁
   let D_pick : Finset V := if vH ∈ S₁ then D₁ else D₀
-  let T₁ : Finset V := S₁.map (Function.Embedding.subtype _) ∪ D_pick
+  let T₁ : Finset V := S₁.map (𝒩                          _) ∪ D_pick
   have hT₁_dom : IsDominating G T₁ := by
     intro x
     by_cases hxS : x ∈ S_sub
     · by_cases hvS : vH ∈ S₁
       · have hdp : D_pick = D₁ := if_pos hvS
         rcases hD₁dom x hxS with hx1 | hadj | ⟨u, hu, hadj⟩
-        · left; exact Finset.mem_union_right _ (hdp ▸ hx1)
-        · right; refine ⟨v, Finset.mem_union_left _ (Finset.mem_map.mpr ⟨vH, hvS, rfl⟩), hadj⟩
-        · right; refine ⟨u, Finset.mem_union_right _ (hdp ▸ hu), hadj⟩
+        · left; exact 𝒴                      _ (hdp ▸ hx1)
+        · right; refine ⟨v, 𝒹                     _ (𝒲.mpr              ⟨vH, hvS, rfl⟩), hadj⟩
+        · right; refine ⟨u, 𝒴                      _ (hdp ▸ hu), hadj⟩
       · have hdp : D_pick = D₀ := if_neg hvS
         rcases hD₀dom x hxS with hx0 | ⟨u, hu, hadj⟩
-        · left; exact Finset.mem_union_right _ (hdp ▸ hx0)
-        · right; refine ⟨u, Finset.mem_union_right _ (hdp ▸ hu), hadj⟩
+        · left; exact 𝒴                      _ (hdp ▸ hx0)
+        · right; refine ⟨u, 𝒴                      _ (hdp ▸ hu), hadj⟩
     · rcases hS₁dom ⟨x, hxS⟩ with hx1 | ⟨u, hu, hadj⟩
-      · left; exact Finset.mem_union_left _ (Finset.mem_map.mpr ⟨⟨x, hxS⟩, hx1, rfl⟩)
-      · right; exact ⟨u.1, Finset.mem_union_left _ (Finset.mem_map.mpr ⟨u, hu, rfl⟩), hadj⟩
-  have hdisj₁ : Disjoint (S₁.map (Function.Embedding.subtype _)) D_pick := by
-    rw [Finset.disjoint_left]
+      · left; exact 𝒹                     _ (𝒲.mpr              ⟨⟨x, hxS⟩, hx1, rfl⟩)
+      · right; exact ⟨u.1, 𝒹                     _ (𝒲.mpr              ⟨u, hu, rfl⟩), hadj⟩
+  have hdisj₁ : Disjoint (S₁.map (𝒩                          _)) D_pick := by
+    rw [𝓅                   ]
     intro x hx1 hx2
-    rcases Finset.mem_map.mp hx1 with ⟨u, _, rfl⟩
+    rcases 𝒲.mp              hx1 with ⟨u, _, rfl⟩
     have hsub : D_pick ⊆ S_sub := by dsimp [D_pick]; split_ifs <;> assumption
     exact u.2 (hsub hx2)
   have hT₁_sum : ∑ x ∈ T₁, y x ≤
       (3 / 7 : ℝ) * (∑ x : H_type, y x.1) + c₀ - (3 / 7 : ℝ) * α := by
     have hsplit : ∑ x ∈ T₁, y x = ∑ x ∈ S₁, y x.1 + ∑ x ∈ D_pick, y x := by
-      exact (Finset.sum_union hdisj₁).trans (by rw [Finset.sum_map]; rfl)
+      exact (𝓶                hdisj₁).trans (by rw [𝓪             ]; rfl)
     have hsum_y₁ : ∑ x : H_type, y₁ x = (∑ x : H_type, y x.1) - α := by
       have hterm : ∀ x : H_type, y₁ x = y x.1 - (if x = vH then α else 0) := by
         intro x; dsimp [y₁]; split_ifs with h
         · subst h; rfl
         · ring
-      simp_rw [hterm, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      simp_rw [hterm, 𝔑                     , 𝓋                 , 𝒦              , if_true]
     have hS₁_y : ∑ x ∈ S₁, y x.1 = ∑ x ∈ S₁, y₁ x + (if vH ∈ S₁ then α else 0) := by
       by_cases hvS : vH ∈ S₁
       · rw [if_pos hvS]
@@ -670,9 +679,9 @@ lemma good_of_attachment {V : Type} [Fintype V] (G : SimpleGraph V)
           intro x _; dsimp [y₁]; split_ifs with h
           · subst h; ring
           · ring
-        rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', if_pos hvS]
+        rw [𝒽                rfl hterm, 𝓆                     , 𝓋                 , if_pos hvS]
       · rw [if_neg hvS, add_zero]
-        refine Finset.sum_congr rfl fun x hx => ?_
+        refine 𝒽                rfl fun x hx => ?_
         dsimp [y₁]
         have hne : x ≠ vH := fun h => hvS (h ▸ hx)
         rw [if_neg hne]
@@ -687,11 +696,11 @@ lemma good_of_attachment {V : Type} [Fintype V] (G : SimpleGraph V)
   · have hαeq : α = Δ := min_eq_right hyΔ
     refine ⟨T₁, hT₁_dom, ?_⟩
     have hpartV : ∑ x : V, y x = ∑ x : H_type, y x.1 + ∑ x ∈ S_sub, y x := by
-      have h1 : ∑ x : H_type, y x.1 = ∑ x ∈ Finset.univ.filter (· ∉ S_sub), y x := by
-        rw [← Finset.sum_subtype (Finset.univ.filter (· ∉ S_sub)) (by simp [H_type])]
+      have h1 : ∑ x : H_type, y x.1 = ∑ x ∈ 𝒶.filter           (· ∉ S_sub), y x := by
+        rw [← 𝔃                  (𝒶.filter           (· ∉ S_sub)) (by simp [H_type])]
       rw [h1, add_comm]
-      have hf := Finset.sum_filter_add_sum_filter_not Finset.univ (· ∈ S_sub) y
-      rw [Finset.filter_mem_eq_inter, Finset.univ_inter] at hf
+      have hf := 𝓱                                    𝒶           (· ∈ S_sub) y
+      rw [𝓜                         , 𝓨                ] at hf
       exact hf.symm
     have hineq' : 7 * c₀ - 3 * Δ ≤ 3 * ∑ x ∈ S_sub, y x := by
       dsimp [Δ]; linarith
@@ -705,55 +714,55 @@ lemma good_of_attachment {V : Type} [Fintype V] (G : SimpleGraph V)
       · exact hy x.1
     obtain ⟨S₂, hS₂dom, hS₂sum⟩ := hHgood y₂ hy₂
     let S₂' : Finset H_type := S₂ ∪ {vH}
-    let T₂ : Finset V := S₂'.map (Function.Embedding.subtype _) ∪ D₁
+    let T₂ : Finset V := S₂'.map (𝒩                          _) ∪ D₁
     have hT₂_dom : IsDominating G T₂ := by
       intro x
       by_cases hxS : x ∈ S_sub
       · rcases hD₁dom x hxS with hx1 | hadj | ⟨u, hu, hadj⟩
-        · left; exact Finset.mem_union_right _ hx1
+        · left; exact 𝒴                      _ hx1
         · right
-          refine ⟨v, Finset.mem_union_left _ (Finset.mem_map.mpr ⟨vH, Finset.mem_union_right _ (Finset.mem_singleton_self vH), rfl⟩), hadj⟩
-        · right; refine ⟨u, Finset.mem_union_right _ hu, hadj⟩
+          refine ⟨v, 𝒹                     _ (𝒲.mpr              ⟨vH, 𝒴                      _ (𝓢                         vH), rfl⟩), hadj⟩
+        · right; refine ⟨u, 𝒴                      _ hu, hadj⟩
       · rcases hS₂dom ⟨x, hxS⟩ with hx2 | ⟨u, hu, hadj⟩
-        · left; exact Finset.mem_union_left _ (Finset.mem_map.mpr ⟨⟨x, hxS⟩, Finset.mem_union_left _ hx2, rfl⟩)
-        · right; exact ⟨u.1, Finset.mem_union_left _ (Finset.mem_map.mpr ⟨u, Finset.mem_union_left _ hu, rfl⟩), hadj⟩
-    have hdisj₂ : Disjoint (S₂'.map (Function.Embedding.subtype _)) D₁ := by
-      rw [Finset.disjoint_left]
+        · left; exact 𝒹                     _ (𝒲.mpr              ⟨⟨x, hxS⟩, 𝒹                     _ hx2, rfl⟩)
+        · right; exact ⟨u.1, 𝒹                     _ (𝒲.mpr              ⟨u, 𝒹                     _ hu, rfl⟩), hadj⟩
+    have hdisj₂ : Disjoint (S₂'.map (𝒩                          _)) D₁ := by
+      rw [𝓅                   ]
       intro x hx1 hx2
-      rcases Finset.mem_map.mp hx1 with ⟨u, _, rfl⟩
+      rcases 𝒲.mp              hx1 with ⟨u, _, rfl⟩
       exact u.2 (hD₁sub hx2)
     have hT₂_sum : ∑ x ∈ T₂, y x ≤
         (3 / 7 : ℝ) * (∑ x : H_type, y x.1) + (4 / 7 : ℝ) * y v + c₁ := by
       have hsplit : ∑ x ∈ T₂, y x = ∑ x ∈ S₂', y x.1 + ∑ x ∈ D₁, y x := by
         dsimp [T₂]
-        rw [Finset.sum_union hdisj₂, Finset.sum_map]
+        rw [𝓶                hdisj₂, 𝓪             ]
         rfl
       have hsum_y₂ : ∑ x : H_type, y₂ x = (∑ x : H_type, y x.1) - y v := by
         have hterm : ∀ x : H_type, y₂ x = y x.1 - (if x = vH then y v else 0) := by
           intro x; dsimp [y₂]; split_ifs with h
           · subst h; simp [vH]
           · ring
-        simp_rw [hterm, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        simp_rw [hterm, 𝔑                     , 𝓋                 , 𝒦              , if_true]
       have hS₂'_y : ∑ x ∈ S₂', y x.1 ≤ ∑ x ∈ S₂, y₂ x + y v := by
         have hsub : ∑ x ∈ S₂', y x.1 ≤ ∑ x ∈ S₂, y x.1 + y v := by
           dsimp [S₂']
           by_cases hv2 : vH ∈ S₂
-          · rw [Finset.union_eq_left.mpr (Finset.singleton_subset_iff.mpr hv2)]
+          · rw [𝔒.mpr                    (𝔍.mpr                           hv2)]
             linarith [hy v]
-          · rw [Finset.sum_union (Finset.disjoint_singleton_right.mpr hv2), Finset.sum_singleton]
+          · rw [𝓶                (𝕀.mpr                               hv2), 𝓔                   ]
         have hS₂_le : ∑ x ∈ S₂, y x.1 ≤ ∑ x ∈ S₂, y₂ x + (if vH ∈ S₂ then y v else 0) := by
           have hterm : ∀ x ∈ S₂, y x.1 = y₂ x + (if x = vH then y v else 0) := by
             intro x _; dsimp [y₂]; split_ifs with h
             · subst h; simp [vH]
             · ring
-          rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib, Finset.sum_ite_eq']
+          rw [𝒽                rfl hterm, 𝓆                     , 𝓋                 ]
         by_cases hv2 : vH ∈ S₂
-        · have hS₂'_eq : S₂' = S₂ := Finset.union_eq_left.mpr (Finset.singleton_subset_iff.mpr hv2)
+        · have hS₂'_eq : S₂' = S₂ := 𝔒.mpr                    (𝔍.mpr                           hv2)
           rw [hS₂'_eq]
           have : (if vH ∈ S₂ then y v else 0) = y v := if_pos hv2
           linarith
         · have hsum_eq : ∑ x ∈ S₂, y x.1 = ∑ x ∈ S₂, y₂ x := by
-            refine Finset.sum_congr rfl fun x hx => ?_
+            refine 𝒽                rfl fun x hx => ?_
             dsimp [y₂]
             have hne : x ≠ vH := fun h => hv2 (h ▸ hx)
             rw [if_neg hne]
@@ -761,11 +770,11 @@ lemma good_of_attachment {V : Type} [Fintype V] (G : SimpleGraph V)
       rw [hsplit]
       linarith [hS₂sum, hsum_y₂, hS₂'_y]
     have hpartV : ∑ x : V, y x = ∑ x : H_type, y x.1 + ∑ x ∈ S_sub, y x := by
-      have h1 : ∑ x : H_type, y x.1 = ∑ x ∈ Finset.univ.filter (· ∉ S_sub), y x := by
-        rw [← Finset.sum_subtype (Finset.univ.filter (· ∉ S_sub)) (by simp [H_type])]
+      have h1 : ∑ x : H_type, y x.1 = ∑ x ∈ 𝒶.filter           (· ∉ S_sub), y x := by
+        rw [← 𝔃                  (𝒶.filter           (· ∉ S_sub)) (by simp [H_type])]
       rw [h1, add_comm]
-      have hf := Finset.sum_filter_add_sum_filter_not Finset.univ (· ∈ S_sub) y
-      rw [Finset.filter_mem_eq_inter, Finset.univ_inter] at hf
+      have hf := 𝓱                                    𝒶           (· ∈ S_sub) y
+      rw [𝓜                         , 𝓨                ] at hf
       exact hf.symm
     have hcomb : 4 * (∑ x ∈ T₁, y x) + 3 * (∑ x ∈ T₂, y x) ≤ 3 * ∑ x : V, y x := by
       rw [hαeq] at hT₁_sum
@@ -855,12 +864,12 @@ lemma good_of_deleteEdge_isC4 {V : Type} [Fintype V] (G : SimpleGraph V) (u v : 
       · left; simp
       · right; exact ⟨v, by simp, hadj_b_c⟩
       · right; exact ⟨v, by simp, huv.symm⟩
-  let S₃ : Finset V := Finset.univ \ {u, v}
+  let S₃ : Finset V := 𝒶           \ {u, v}
   have hdom_3 : IsDominating G S₃ := by
     intro w
     by_cases hw : w ∈ S₃
     · left; exact hw
-    · simp only [S₃, Finset.mem_sdiff, Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton,
+    · simp only [S₃, 𝓒               , 𝒦              , 𝒞                , 𝒥                   ,
         true_and, not_not] at hw
       rcases hdiag with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · rcases hw with rfl | rfl
@@ -917,10 +926,10 @@ lemma cut_C4_attachment {V : Type} (G : SimpleGraph V) (v x y z : V)
   refine ⟨D₀, D₁, ?_, ?_, ?_, ?_, ?_⟩
   · dsimp [D₀]; split_ifs
     · intro w hw; simp_all
-    · intro w hw; simp only [Finset.mem_insert, Finset.mem_singleton] at hw ⊢; tauto
+    · intro w hw; simp only [𝒞                , 𝒥                   ] at hw ⊢; tauto
   · dsimp [D₁]; split_ifs <;> intro w hw <;> simp_all
   · intro w hw
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hw
+    simp only [𝒞                , 𝒥                   ] at hw
     dsimp [D₀]
     split_ifs
     · rcases hw with rfl | rfl | rfl
@@ -932,7 +941,7 @@ lemma cut_C4_attachment {V : Type} (G : SimpleGraph V) (v x y z : V)
       · right; exact ⟨x, by simp, hxy_adj⟩
       · left; simp
   · intro w hw
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hw
+    simp only [𝒞                , 𝒥                   ] at hw
     dsimp [D₁]
     split_ifs
     · rcases hw with rfl | rfl | rfl
@@ -948,17 +957,17 @@ lemma cut_C4_attachment {V : Type} (G : SimpleGraph V) (v x y z : V)
       · right; right; exact ⟨z, by simp, hyz_adj.symm⟩
       · left; simp
   · have hsumS : ∑ w ∈ ({x, y, z} : Finset V), wt w = wt x + wt y + wt z := by
-      rw [Finset.sum_insert (by simp [hxy, hxz]), Finset.sum_pair hyz]; ring
+      rw [𝓛                 (by simp [hxy, hxz]), 𝓊               hyz]; ring
     have hsum0 : ∑ w ∈ D₀, wt w ≤ (1 / 2 : ℝ) * (wt x + wt y + wt z) := by
       dsimp [D₀]
       split_ifs with h
-      · rw [Finset.sum_singleton]; linarith
-      · rw [Finset.sum_pair hxz]; linarith
+      · rw [𝓔                   ]; linarith
+      · rw [𝓊               hxz]; linarith
     have hsum1 : ∑ w ∈ D₁, wt w ≤ (1 / 3 : ℝ) * (wt x + wt y + wt z) := by
       dsimp [D₁]
       split_ifs with h1 h2
-      · rw [Finset.sum_singleton]; linarith [h1.1, h1.2]
-      · rw [Finset.sum_singleton]
+      · rw [𝓔                   ]; linarith [h1.1, h1.2]
+      · rw [𝓔                   ]
         push Not at h1
         have : wt y ≤ wt x := by
           by_contra hlt
@@ -966,7 +975,7 @@ lemma cut_C4_attachment {V : Type} (G : SimpleGraph V) (v x y z : V)
           have hzx : wt z < wt x := h1 (le_of_lt hyx)
           linarith
         linarith
-      · rw [Finset.sum_singleton]
+      · rw [𝓔                   ]
         push Not at h1 h2
         have : wt z ≤ wt x := by
           by_contra hlt
@@ -991,8 +1000,8 @@ lemma good_bowtie_C4 {V : Type} [Fintype V] (G : SimpleGraph V)
       y₁ ≠ z₁ ∧ y₁ ≠ x₂ ∧ y₁ ≠ y₂ ∧ y₁ ≠ z₂ ∧
       z₁ ≠ x₂ ∧ z₁ ≠ y₂ ∧ z₁ ≠ z₂ ∧
       x₂ ≠ y₂ ∧ x₂ ≠ z₂ ∧ y₂ ≠ z₂ := by
-    simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-      List.nodup_nil, and_true] at hnd
+    simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+      𝒵             , and_true] at hnd
     tauto
   rcases hne with ⟨hux1, huy1, huz1, hux2, huy2, huz2, hx1y1, hx1z1, hx1x2, hx1y2, hx1z2,
     hy1z1, hy1x2, hy1y2, hy1z2, hz1x2, hz1y2, hz1z2, hx2y2, hx2z2, hy2z2⟩
@@ -1007,7 +1016,7 @@ lemma good_bowtie_C4 {V : Type} [Fintype V] (G : SimpleGraph V)
   · simp [μ, Fin.sum_univ_succ]; norm_num
   · intro i _ w
     have hw := hcov w
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hw
+    simp only [𝒞                , 𝒥                   ] at hw
     fin_cases i
     · rcases hw with rfl | rfl | rfl | rfl | rfl | rfl | rfl
       · left; simp [D]
@@ -1091,7 +1100,7 @@ lemma good_bowtie_C4 {V : Type} [Fintype V] (G : SimpleGraph V)
       · left; simp [D]
   · intro w
     have hw := hcov w
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hw
+    simp only [𝒞                , 𝒥                   ] at hw
     rcases hw with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       simp [D, μ, Fin.sum_univ_succ, hux1, huy1, huz1, hux2, huy2, huz2, hx1y1, hx1z1,
         hx1x2, hx1y2, hx1z2, hy1z1, hy1x2, hy1y2, hy1z2, hz1x2, hz1y2, hz1z2, hx2y2, hx2z2, hy2z2,
@@ -1114,8 +1123,8 @@ lemma good_barbell_zero {V : Type} [Fintype V] (G : SimpleGraph V)
       z ≠ u' ∧ z ≠ x' ∧ z ≠ y' ∧ z ≠ z' ∧
       u' ≠ x' ∧ u' ≠ y' ∧ u' ≠ z' ∧
       x' ≠ y' ∧ x' ≠ z' ∧ y' ≠ z' := by
-    simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-      List.nodup_nil, and_true] at hnd
+    simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+      𝒵             , and_true] at hnd
     tauto
   rcases hne with ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16,
     h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28⟩
@@ -1127,7 +1136,7 @@ lemma good_barbell_zero {V : Type} [Fintype V] (G : SimpleGraph V)
   · simp [μ]
   · intro i _ w
     have hw := hcov w
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hw
+    simp only [𝒞                , 𝒥                   ] at hw
     fin_cases i
     · rcases hw with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
       · right; exact ⟨u', by simp [D], huu'.symm⟩
@@ -1176,7 +1185,7 @@ lemma good_barbell_zero {V : Type} [Fintype V] (G : SimpleGraph V)
       · left; simp [D]
   · intro w
     have hw := hcov w
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hw
+    simp only [𝒞                , 𝒥                   ] at hw
     rcases hw with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       simp [D, μ, Fin.sum_univ_succ, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
         h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27, h28,
@@ -1192,24 +1201,24 @@ private lemma list_sum_map_mul {α : Type*} (c : ℝ) (L : List α) (f : α → 
     (L.map (fun a => c * f a)).sum = c * (L.map f).sum := by
   induction L with
   | nil => simp
-  | cons a l ih => simp only [List.map_cons, List.sum_cons, ih]; ring
+  | cons a l ih => simp only [𝓹            , 𝓸            , ih]; ring
 
 private lemma list_sum_map_add {α : Type*} (L : List α) (f g : α → ℝ) :
     (L.map (fun a => f a + g a)).sum = (L.map f).sum + (L.map g).sum := by
   induction L with
   | nil => simp
-  | cons a l ih => simp only [List.map_cons, List.sum_cons, ih]; ring
+  | cons a l ih => simp only [𝓹            , 𝓸            , ih]; ring
 
 private lemma list_sum_map_sub {α : Type*} (L : List α) (f g : α → ℝ) :
     (L.map (fun a => f a - g a)).sum = (L.map f).sum - (L.map g).sum := by
   induction L with
   | nil => simp
-  | cons a l ih => simp only [List.map_cons, List.sum_cons, ih]; ring
+  | cons a l ih => simp only [𝓹            , 𝓸            , ih]; ring
 
 private lemma list_sum_map_congr {α : Type*} {L : List α} {f g : α → ℝ}
     (h : ∀ a ∈ L, f a = g a) : (L.map f).sum = (L.map g).sum := by
   congr 1
-  exact List.map_congr_left h
+  exact 𝕒                   h
 
 /-- Graph adjacency on the canonical stem `Fin (r + 4)`:
 `0 - 1 - 2 - 3 - 0` is the `C₄`, and `3 - 4 - ... - (r + 3)` is the path stem. -/
@@ -1249,7 +1258,7 @@ private def liftSet (r : ℕ) (S : Finset (Fin (r + 4))) : Finset (Fin (r + 7)) 
 
 private lemma mem_liftSet_iff {r : ℕ} {S : Finset (Fin (r + 4))} {x : Fin (r + 7)} :
     x ∈ liftSet r S ↔ ∃ i ∈ S, i.1 = x.1 := by
-  simp only [liftSet, Finset.mem_map, Fin.ext_iff]
+  simp only [liftSet, 𝒲             , Fin.ext_iff]
   rfl
 
 private lemma liftSet_domStem {r : ℕ} {S : Finset (Fin (r + 4))} (hS : DomStem r S) :
@@ -1284,9 +1293,9 @@ private lemma lift_list_marg {r : ℕ} (L : List (ℝ × Finset (Fin (r + 4)))) 
       · intro hi; exact ⟨⟨x.1, hx⟩, hi, rfl⟩
     split_ifs with h1 h2 h2 <;> simp_all
   · rw [dif_neg hx]
-    refine List.sum_eq_zero ?_
+    refine 𝓖                ?_
     intro y hy
-    rcases List.mem_map.mp hy with ⟨p, _, rfl⟩
+    rcases 𝒻.mp            hy with ⟨p, _, rfl⟩
     have hnot : x ∉ liftSet r p.2 := by
       intro hm; rw [mem_liftSet_iff] at hm; rcases hm with ⟨i, _, hi⟩; exact hx (hi ▸ i.2)
     rw [if_neg hnot]
@@ -1442,13 +1451,13 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
     linarith
   have hL₀p_pos : ∀ p ∈ L₀_plus, 0 ≤ p.1 := by
     intro p hp
-    rcases List.mem_map.mp hp with ⟨q, hq, rfl⟩
+    rcases 𝒻.mp            hp with ⟨q, hq, rfl⟩
     split_ifs
     · exact div_nonneg (d.hL₀_pos q hq) (le_of_lt hp_pos)
     · exact le_rfl
   have hL₀m_pos : ∀ p ∈ L₀_minus, 0 ≤ p.1 := by
     intro p hp
-    rcases List.mem_map.mp hp with ⟨q, hq, rfl⟩
+    rcases 𝒻.mp            hp with ⟨q, hq, rfl⟩
     split_ifs
     · exact mul_nonneg (d.hL₀_pos q hq) h2m
     · linarith [d.hL₀_pos q hq]
@@ -1456,10 +1465,10 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
     have h1 : (L₀_plus.map Prod.fst).sum =
         (d.L₀.map (fun p => if wr ∈ p.2 then p.1 else 0)).sum / p_plus := by
       dsimp [L₀_plus]
-      rw [List.map_map]
-      have hc : (List.map (Prod.fst ∘ fun p => (if wr ∈ p.2 then p.1 / p_plus else 0, p.2)) d.L₀).sum =
+      rw [𝓠           ]
+      have hc : (𝔂        (Prod.fst ∘ fun p => (if wr ∈ p.2 then p.1 / p_plus else 0, p.2)) d.L₀).sum =
           (d.L₀.map (fun p => (1 / p_plus) * (if wr ∈ p.2 then p.1 else 0))).sum := by
-        apply list_sum_map_congr; intro p _; simp only [Function.comp_apply]
+        apply list_sum_map_congr; intro p _; simp only [𝓑                  ]
         split_ifs <;> ring
       rw [hc, list_sum_map_mul]; ring
     rw [h1]
@@ -1469,10 +1478,10 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
         2 * (d.L₀.map Prod.fst).sum -
           (d.L₀.map (fun p => if wr ∈ p.2 then p.1 else 0)).sum / p_plus := by
       dsimp [L₀_minus]
-      rw [List.map_map]
-      have hc : (List.map (Prod.fst ∘ fun p => (if wr ∈ p.2 then p.1 * (2 - 1 / p_plus) else 2 * p.1, p.2)) d.L₀).sum =
+      rw [𝓠           ]
+      have hc : (𝔂        (Prod.fst ∘ fun p => (if wr ∈ p.2 then p.1 * (2 - 1 / p_plus) else 2 * p.1, p.2)) d.L₀).sum =
           (d.L₀.map (fun p => 2 * p.1 - (1 / p_plus) * (if wr ∈ p.2 then p.1 else 0))).sum := by
-        apply list_sum_map_congr; intro p _; simp only [Function.comp_apply]
+        apply list_sum_map_congr; intro p _; simp only [𝓑                  ]
         split_ifs <;> ring
       rw [hc, list_sum_map_sub, list_sum_map_mul, list_sum_map_mul]; ring
     rw [h1, d.hL₀_sum, div_self hp_ne]
@@ -1483,10 +1492,10 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
         (d.L₀.map (fun p => if q ∈ p.2 then p.1 else 0)).sum := by
     intro q
     dsimp [L₀_plus, L₀_minus]
-    rw [List.map_map, List.map_map, ← list_sum_map_mul, ← list_sum_map_mul, ← list_sum_map_add]
+    rw [𝓠           , 𝓠           , ← list_sum_map_mul, ← list_sum_map_mul, ← list_sum_map_add]
     apply list_sum_map_congr
     intro p _
-    simp only [Function.comp_apply]
+    simp only [𝓑                  ]
     split_ifs <;> ring
   let L₁' : List (ℝ × Finset (Fin (r + 7))) :=
     d.L₁.map (fun p => ((2 / 3 : ℝ) * p.1, insert z₁ (liftSet r p.2))) ++
@@ -1497,57 +1506,57 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
     L₀_minus.map (fun p => ((1 / 4 : ℝ) * p.1, insert z₂ (liftSet r p.2)))
   refine ⟨L₁', L₀', ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro p hp
-    simp only [L₁', List.mem_append, List.mem_map] at hp
+    simp only [L₁', 𝔁              , 𝒻           ] at hp
     rcases hp with ⟨q, hq, rfl⟩ | ⟨q, hq, rfl⟩
     · linarith [d.hL₁_pos q hq]
     · linarith [hL₀m_pos q hq]
   · intro p hp
-    simp only [L₀', List.mem_append, List.mem_map] at hp
+    simp only [L₀', 𝔁              , 𝒻           ] at hp
     rcases hp with (⟨q, hq, rfl⟩ | ⟨q, hq, rfl⟩) | ⟨q, hq, rfl⟩
     · linarith [d.hL₁_pos q hq]
     · linarith [hL₀p_pos q hq]
     · linarith [hL₀m_pos q hq]
-  · simp only [L₁', List.map_append, List.sum_append, List.map_map]
-    have h1 : (List.map (Prod.fst ∘ fun p : ℝ × Finset (Fin (r + 4)) =>
+  · simp only [L₁', 𝓙              , 𝓘              , 𝓠           ]
+    have h1 : (𝔂        (Prod.fst ∘ fun p : ℝ × Finset (Fin (r + 4)) =>
         ((2 / 3 : ℝ) * p.1, insert z₁ (liftSet r p.2))) d.L₁).sum =
         (2 / 3 : ℝ) * (d.L₁.map Prod.fst).sum := by
       rw [← list_sum_map_mul]; apply list_sum_map_congr; intro p _; rfl
-    have h2 : (List.map (Prod.fst ∘ fun p : ℝ × Finset (Fin (r + 4)) =>
+    have h2 : (𝔂        (Prod.fst ∘ fun p : ℝ × Finset (Fin (r + 4)) =>
         ((1 / 3 : ℝ) * p.1, insert z₂ (liftSet r p.2))) L₀_minus).sum =
         (1 / 3 : ℝ) * (L₀_minus.map Prod.fst).sum := by
       rw [← list_sum_map_mul]; apply list_sum_map_congr; intro p _; rfl
     rw [h1, h2, d.hL₁_sum, hL₀m_sum]; norm_num
-  · simp only [L₀', List.map_append, List.sum_append, List.map_map]
-    have h1 : (List.map (Prod.fst ∘ fun p : ℝ × Finset (Fin (r + 4)) =>
+  · simp only [L₀', 𝓙              , 𝓘              , 𝓠           ]
+    have h1 : (𝔂        (Prod.fst ∘ fun p : ℝ × Finset (Fin (r + 4)) =>
         ((1 / 4 : ℝ) * p.1, insert z₃ (insert z₁ (liftSet r p.2)))) d.L₁).sum =
         (1 / 4 : ℝ) * (d.L₁.map Prod.fst).sum := by
       rw [← list_sum_map_mul]; apply list_sum_map_congr; intro p _; rfl
-    have h2 : (List.map (Prod.fst ∘ fun p : ℝ × Finset (Fin (r + 4)) =>
+    have h2 : (𝔂        (Prod.fst ∘ fun p : ℝ × Finset (Fin (r + 4)) =>
         ((1 / 2 : ℝ) * p.1, insert z₃ (liftSet r p.2))) L₀_plus).sum =
         (1 / 2 : ℝ) * (L₀_plus.map Prod.fst).sum := by
       rw [← list_sum_map_mul]; apply list_sum_map_congr; intro p _; rfl
-    have h3 : (List.map (Prod.fst ∘ fun p : ℝ × Finset (Fin (r + 4)) =>
+    have h3 : (𝔂        (Prod.fst ∘ fun p : ℝ × Finset (Fin (r + 4)) =>
         ((1 / 4 : ℝ) * p.1, insert z₂ (liftSet r p.2))) L₀_minus).sum =
         (1 / 4 : ℝ) * (L₀_minus.map Prod.fst).sum := by
       rw [← list_sum_map_mul]; apply list_sum_map_congr; intro p _; rfl
     rw [h1, h2, h3, d.hL₁_sum, hL₀p_sum, hL₀m_sum]; norm_num
   · intro p hp hppos x hx
-    simp only [L₁', List.mem_append, List.mem_map] at hp
+    simp only [L₁', 𝔁              , 𝒻           ] at hp
     rcases hp with ⟨q, hq, rfl⟩ | ⟨q, hq, rfl⟩
     · have hqpos : 0 < q.1 := by linarith
       rcases (by omega : x.1 < r + 3 ∨ x.1 = r + 3 ∨ x.1 = r + 4 ∨ x.1 = r + 5) with
           hx1 | hx1 | hx1 | hx1
       · rcases liftSet_domStem (d.hL₁_dom q hq hqpos) x hx1 with hm | ⟨y, hy, hadj⟩
-        · left; exact Finset.mem_insert_of_mem hm
-        · right; exact ⟨y, Finset.mem_insert_of_mem hy, hadj⟩
-      · right; refine ⟨z₁, Finset.mem_insert_self _ _, ?_⟩
+        · left; exact 𝒢                        hm
+        · right; exact ⟨y, 𝒢                        hy, hadj⟩
+      · right; refine ⟨z₁, 𝒯                      _ _, ?_⟩
         right; right; right; right; right; right; right; right; right
         exact ⟨by omega, by dsimp [z₁]; omega⟩
-      · left; exact Finset.mem_insert.mpr (Or.inl (Fin.ext hx1))
-      · right; refine ⟨z₁, Finset.mem_insert_self _ _, ?_⟩
+      · left; exact 𝒞.mpr                 (Or.inl (Fin.ext hx1))
+      · right; refine ⟨z₁, 𝒯                      _ _, ?_⟩
         right; right; right; right; right; right; right; right; left
         exact ⟨by dsimp [z₁]; omega, by dsimp [z₁]; omega⟩
-    · rcases List.mem_map.mp hq with ⟨q₀, hq₀, rfl⟩
+    · rcases 𝒻.mp            hq with ⟨q₀, hq₀, rfl⟩
       have hq₀pos : 0 < q₀.1 := by
         by_contra hle
         have h0 : q₀.1 = 0 := le_antisymm (not_lt.mp hle) (d.hL₀_pos q₀ hq₀)
@@ -1555,30 +1564,30 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
         split_ifs at hppos <;> simp [h0] at hppos
       rcases (by omega : x.1 < r + 4 ∨ x.1 = r + 4 ∨ x.1 = r + 5) with hx1 | hx1 | hx1
       · rcases liftSet_domFull (d.hL₀_dom q₀ hq₀ hq₀pos) x hx1 with hm | ⟨y, hy, hadj⟩
-        · left; exact Finset.mem_insert_of_mem hm
-        · right; exact ⟨y, Finset.mem_insert_of_mem hy, hadj⟩
-      · right; refine ⟨z₂, Finset.mem_insert_self _ _, ?_⟩
+        · left; exact 𝒢                        hm
+        · right; exact ⟨y, 𝒢                        hy, hadj⟩
+      · right; refine ⟨z₂, 𝒯                      _ _, ?_⟩
         right; right; right; right; right; right; right; right; right
         exact ⟨by omega, by dsimp [z₂]; omega⟩
-      · left; exact Finset.mem_insert.mpr (Or.inl (Fin.ext hx1))
+      · left; exact 𝒞.mpr                 (Or.inl (Fin.ext hx1))
   · intro p hp hppos x
-    simp only [L₀', List.mem_append, List.mem_map] at hp
+    simp only [L₀', 𝔁              , 𝒻           ] at hp
     rcases hp with (⟨q, hq, rfl⟩ | ⟨q, hq, rfl⟩) | ⟨q, hq, rfl⟩
     · have hqpos : 0 < q.1 := by linarith
       rcases (by omega : x.1 < r + 3 ∨ x.1 = r + 3 ∨ x.1 = r + 4 ∨ x.1 = r + 5 ∨ x.1 = r + 6) with
           hx1 | hx1 | hx1 | hx1 | hx1
       · rcases liftSet_domStem (d.hL₁_dom q hq hqpos) x hx1 with hm | ⟨y, hy, hadj⟩
-        · left; exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hm)
-        · right; exact ⟨y, Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hy), hadj⟩
-      · right; refine ⟨z₁, Finset.mem_insert_of_mem (Finset.mem_insert_self _ _), ?_⟩
+        · left; exact 𝒢                        (𝒢                        hm)
+        · right; exact ⟨y, 𝒢                        (𝒢                        hy), hadj⟩
+      · right; refine ⟨z₁, 𝒢                        (𝒯                      _ _), ?_⟩
         right; right; right; right; right; right; right; right; right
         exact ⟨by omega, by dsimp [z₁]; omega⟩
-      · left; exact Finset.mem_insert_of_mem (Finset.mem_insert.mpr (Or.inl (Fin.ext hx1)))
-      · right; refine ⟨z₁, Finset.mem_insert_of_mem (Finset.mem_insert_self _ _), ?_⟩
+      · left; exact 𝒢                        (𝒞.mpr                 (Or.inl (Fin.ext hx1)))
+      · right; refine ⟨z₁, 𝒢                        (𝒯                      _ _), ?_⟩
         right; right; right; right; right; right; right; right; left
         exact ⟨by dsimp [z₁]; omega, by dsimp [z₁]; omega⟩
-      · left; exact Finset.mem_insert.mpr (Or.inl (Fin.ext hx1))
-    · rcases List.mem_map.mp hq with ⟨q₀, hq₀, rfl⟩
+      · left; exact 𝒞.mpr                 (Or.inl (Fin.ext hx1))
+    · rcases 𝒻.mp            hq with ⟨q₀, hq₀, rfl⟩
       have hwr : wr ∈ q₀.2 := by
         by_contra hnot
         dsimp at hppos
@@ -1593,16 +1602,16 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
       rcases (by omega : x.1 < r + 4 ∨ x.1 = r + 4 ∨ x.1 = r + 5 ∨ x.1 = r + 6) with
           hx1 | hx1 | hx1 | hx1
       · rcases liftSet_domFull (d.hL₀_dom q₀ hq₀ hq₀pos) x hx1 with hm | ⟨y, hy, hadj⟩
-        · left; exact Finset.mem_insert_of_mem hm
-        · right; exact ⟨y, Finset.mem_insert_of_mem hy, hadj⟩
-      · right; refine ⟨⟨wr.1, by omega⟩, Finset.mem_insert_of_mem (mem_liftSet_iff.mpr ⟨wr, hwr, rfl⟩), ?_⟩
+        · left; exact 𝒢                        hm
+        · right; exact ⟨y, 𝒢                        hy, hadj⟩
+      · right; refine ⟨⟨wr.1, by omega⟩, 𝒢                        (mem_liftSet_iff.mpr ⟨wr, hwr, rfl⟩), ?_⟩
         right; right; right; right; right; right; right; right; left
         exact ⟨by dsimp [wr]; omega, by dsimp [wr]; omega⟩
-      · right; refine ⟨z₃, Finset.mem_insert_self _ _, ?_⟩
+      · right; refine ⟨z₃, 𝒯                      _ _, ?_⟩
         right; right; right; right; right; right; right; right; right
         exact ⟨by omega, by dsimp [z₃]; omega⟩
-      · left; exact Finset.mem_insert.mpr (Or.inl (Fin.ext hx1))
-    · rcases List.mem_map.mp hq with ⟨q₀, hq₀, rfl⟩
+      · left; exact 𝒞.mpr                 (Or.inl (Fin.ext hx1))
+    · rcases 𝒻.mp            hq with ⟨q₀, hq₀, rfl⟩
       have hq₀pos : 0 < q₀.1 := by
         by_contra hle
         have h0 : q₀.1 = 0 := le_antisymm (not_lt.mp hle) (d.hL₀_pos q₀ hq₀)
@@ -1611,13 +1620,13 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
       rcases (by omega : x.1 < r + 4 ∨ x.1 = r + 4 ∨ x.1 = r + 5 ∨ x.1 = r + 6) with
           hx1 | hx1 | hx1 | hx1
       · rcases liftSet_domFull (d.hL₀_dom q₀ hq₀ hq₀pos) x hx1 with hm | ⟨y, hy, hadj⟩
-        · left; exact Finset.mem_insert_of_mem hm
-        · right; exact ⟨y, Finset.mem_insert_of_mem hy, hadj⟩
-      · right; refine ⟨z₂, Finset.mem_insert_self _ _, ?_⟩
+        · left; exact 𝒢                        hm
+        · right; exact ⟨y, 𝒢                        hy, hadj⟩
+      · right; refine ⟨z₂, 𝒯                      _ _, ?_⟩
         right; right; right; right; right; right; right; right; right
         exact ⟨by omega, by dsimp [z₂]; omega⟩
-      · left; exact Finset.mem_insert.mpr (Or.inl (Fin.ext hx1))
-      · right; refine ⟨z₂, Finset.mem_insert_self _ _, ?_⟩
+      · left; exact 𝒞.mpr                 (Or.inl (Fin.ext hx1))
+      · right; refine ⟨z₂, 𝒯                      _ _, ?_⟩
         right; right; right; right; right; right; right; right; left
         exact ⟨by dsimp [z₂]; omega, by dsimp [z₂]; omega⟩
   · intro x
@@ -1627,9 +1636,9 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
             (fun p => if x ∈ p.2 then p.1 else 0)).sum =
           c * (L.map (fun p => if x ∈ liftSet r p.2 then p.1 else 0)).sum := by
       intro c z L hxz
-      rw [List.map_map, ← list_sum_map_mul]
+      rw [𝓠           , ← list_sum_map_mul]
       apply list_sum_map_congr; intro p _
-      simp only [Function.comp_apply, Finset.mem_insert, hxz, false_or]
+      simp only [𝓑                  , 𝒞                , hxz, false_or]
       split_ifs <;> ring
     have hL₁_const : ∀ (c : ℝ) (z : Fin (r + 7)) (L : List (ℝ × Finset (Fin (r + 4)))),
         x = z →
@@ -1637,9 +1646,9 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
             (fun p => if x ∈ p.2 then p.1 else 0)).sum =
           c * (L.map Prod.fst).sum := by
       intro c z L rfl
-      rw [List.map_map, ← list_sum_map_mul]
+      rw [𝓠           , ← list_sum_map_mul]
       apply list_sum_map_congr; intro p _
-      simp only [Function.comp_apply, Finset.mem_insert, true_or, if_true]
+      simp only [𝓑                  , 𝒞                , true_or, if_true]
     rcases (by omega : x.1 < r + 4 ∨ x.1 = r + 4 ∨ x.1 = r + 5 ∨ x.1 = r + 6) with
         hx1 | hx1 | hx1 | hx1
     · have hnz1 : x ≠ z₁ := fun e => by have := congrArg Fin.val e; dsimp [z₁] at this; omega
@@ -1648,7 +1657,7 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
       have hL₁_m : (L₁'.map (fun p => if x ∈ p.2 then p.1 else 0)).sum =
           (2 / 3 : ℝ) * (d.L₁.map (fun p => if (⟨x.1, hx1⟩ : Fin (r + 4)) ∈ p.2 then p.1 else 0)).sum +
           (1 / 3 : ℝ) * (L₀_minus.map (fun p => if (⟨x.1, hx1⟩ : Fin (r + 4)) ∈ p.2 then p.1 else 0)).sum := by
-        simp only [L₁', List.map_append, List.sum_append]
+        simp only [L₁', 𝓙              , 𝓘              ]
         have ha := hL₁_helper (2 / 3) z₁ d.L₁ hnz1
         have hb := hL₁_helper (1 / 3) z₂ L₀_minus hnz2
         have hlifta := lift_list_marg d.L₁ x
@@ -1659,12 +1668,12 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
           (1 / 4 : ℝ) * (d.L₁.map (fun p => if (⟨x.1, hx1⟩ : Fin (r + 4)) ∈ p.2 then p.1 else 0)).sum +
           (1 / 2 : ℝ) * (L₀_plus.map (fun p => if (⟨x.1, hx1⟩ : Fin (r + 4)) ∈ p.2 then p.1 else 0)).sum +
           (1 / 4 : ℝ) * (L₀_minus.map (fun p => if (⟨x.1, hx1⟩ : Fin (r + 4)) ∈ p.2 then p.1 else 0)).sum := by
-        simp only [L₀', List.map_append, List.sum_append]
+        simp only [L₀', 𝓙              , 𝓘              ]
         have ha : ((d.L₁.map (fun p => ((1 / 4 : ℝ) * p.1, insert z₃ (insert z₁ (liftSet r p.2))))).map
             (fun p => if x ∈ p.2 then p.1 else 0)).sum =
             (1 / 4 : ℝ) * (d.L₁.map (fun p => if x ∈ liftSet r p.2 then p.1 else 0)).sum := by
-          rw [List.map_map, ← list_sum_map_mul]; apply list_sum_map_congr; intro p _
-          simp only [Function.comp_apply, Finset.mem_insert, hnz3, hnz1, false_or]; split_ifs <;> ring
+          rw [𝓠           , ← list_sum_map_mul]; apply list_sum_map_congr; intro p _
+          simp only [𝓑                  , 𝒞                , hnz3, hnz1, false_or]; split_ifs <;> ring
         have hb := hL₁_helper (1 / 2) z₃ L₀_plus hnz3
         have hc := hL₁_helper (1 / 4) z₂ L₀_minus hnz2
         have hlifta := lift_list_marg d.L₁ x
@@ -1685,33 +1694,33 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
       have hnl2 : ∀ p ∈ L₀_plus, z₁ ∉ liftSet r p.2 := by
         intro p _ hm; rw [mem_liftSet_iff] at hm; rcases hm with ⟨i, _, hi⟩; dsimp [z₁] at hi; omega
       have hL₁_m : (L₁'.map (fun p => if z₁ ∈ p.2 then p.1 else 0)).sum = (2 / 3 : ℝ) := by
-        simp only [L₁', List.map_append, List.sum_append]
+        simp only [L₁', 𝓙              , 𝓘              ]
         have ha := hL₁_const (2 / 3) z₁ d.L₁ rfl
         have hb : ((L₀_minus.map (fun p => ((1 / 3 : ℝ) * p.1, insert z₂ (liftSet r p.2)))).map
             (fun p => if z₁ ∈ p.2 then p.1 else 0)).sum = 0 := by
-          refine List.sum_eq_zero ?_
+          refine 𝓖                ?_
           intro y hy
-          rcases List.mem_map.mp hy with ⟨q, hq, rfl⟩
-          rcases List.mem_map.mp hq with ⟨p, hp, rfl⟩
+          rcases 𝒻.mp            hy with ⟨q, hq, rfl⟩
+          rcases 𝒻.mp            hq with ⟨p, hp, rfl⟩
           simp [hnz1, hnl1 p hp]
         rw [ha, hb, d.hL₁_sum]; norm_num
       have hL₀_m : (L₀'.map (fun p => if z₁ ∈ p.2 then p.1 else 0)).sum = (1 / 4 : ℝ) := by
-        simp only [L₀', List.map_append, List.sum_append]
+        simp only [L₀', 𝓙              , 𝓘              ]
         have ha : ((d.L₁.map (fun p => ((1 / 4 : ℝ) * p.1, insert z₃ (insert z₁ (liftSet r p.2))))).map
             (fun p => if z₁ ∈ p.2 then p.1 else 0)).sum = (1 / 4 : ℝ) * (d.L₁.map Prod.fst).sum := by
-          rw [List.map_map, ← list_sum_map_mul]; apply list_sum_map_congr; intro p _
-          simp only [Function.comp_apply, Finset.mem_insert, true_or, or_true, if_true]
+          rw [𝓠           , ← list_sum_map_mul]; apply list_sum_map_congr; intro p _
+          simp only [𝓑                  , 𝒞                , true_or, or_true, if_true]
         have hb : ((L₀_plus.map (fun p => ((1 / 2 : ℝ) * p.1, insert z₃ (liftSet r p.2)))).map
             (fun p => if z₁ ∈ p.2 then p.1 else 0)).sum = 0 := by
-          refine List.sum_eq_zero ?_; intro y hy
-          rcases List.mem_map.mp hy with ⟨q, hq, rfl⟩
-          rcases List.mem_map.mp hq with ⟨p, hp, rfl⟩
+          refine 𝓖                ?_; intro y hy
+          rcases 𝒻.mp            hy with ⟨q, hq, rfl⟩
+          rcases 𝒻.mp            hq with ⟨p, hp, rfl⟩
           simp [hnz3, hnl2 p hp]
         have hc : ((L₀_minus.map (fun p => ((1 / 4 : ℝ) * p.1, insert z₂ (liftSet r p.2)))).map
             (fun p => if z₁ ∈ p.2 then p.1 else 0)).sum = 0 := by
-          refine List.sum_eq_zero ?_; intro y hy
-          rcases List.mem_map.mp hy with ⟨q, hq, rfl⟩
-          rcases List.mem_map.mp hq with ⟨p, hp, rfl⟩
+          refine 𝓖                ?_; intro y hy
+          rcases 𝒻.mp            hy with ⟨q, hq, rfl⟩
+          rcases 𝒻.mp            hq with ⟨p, hp, rfl⟩
           simp [hnz1, hnl1 p hp]
         rw [ha, hb, hc, d.hL₁_sum]; norm_num
       rw [hL₁_m, hL₀_m]; norm_num
@@ -1724,28 +1733,28 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
       have hnl2 : ∀ p ∈ L₀_plus, z₂ ∉ liftSet r p.2 := by
         intro p _ hm; rw [mem_liftSet_iff] at hm; rcases hm with ⟨i, _, hi⟩; dsimp [z₂] at hi; omega
       have hL₁_m : (L₁'.map (fun p => if z₂ ∈ p.2 then p.1 else 0)).sum = (1 / 3 : ℝ) := by
-        simp only [L₁', List.map_append, List.sum_append]
+        simp only [L₁', 𝓙              , 𝓘              ]
         have ha : ((d.L₁.map (fun p => ((2 / 3 : ℝ) * p.1, insert z₁ (liftSet r p.2)))).map
             (fun p => if z₂ ∈ p.2 then p.1 else 0)).sum = 0 := by
-          refine List.sum_eq_zero ?_; intro y hy
-          rcases List.mem_map.mp hy with ⟨q, hq, rfl⟩
-          rcases List.mem_map.mp hq with ⟨p, hp, rfl⟩
+          refine 𝓖                ?_; intro y hy
+          rcases 𝒻.mp            hy with ⟨q, hq, rfl⟩
+          rcases 𝒻.mp            hq with ⟨p, hp, rfl⟩
           simp [hnz1, hnl1 p hp]
         have hb := hL₁_const (1 / 3) z₂ L₀_minus rfl
         rw [ha, hb, hL₀m_sum]; norm_num
       have hL₀_m : (L₀'.map (fun p => if z₂ ∈ p.2 then p.1 else 0)).sum = (1 / 4 : ℝ) := by
-        simp only [L₀', List.map_append, List.sum_append]
+        simp only [L₀', 𝓙              , 𝓘              ]
         have ha : ((d.L₁.map (fun p => ((1 / 4 : ℝ) * p.1, insert z₃ (insert z₁ (liftSet r p.2))))).map
             (fun p => if z₂ ∈ p.2 then p.1 else 0)).sum = 0 := by
-          refine List.sum_eq_zero ?_; intro y hy
-          rcases List.mem_map.mp hy with ⟨q, hq, rfl⟩
-          rcases List.mem_map.mp hq with ⟨p, hp, rfl⟩
+          refine 𝓖                ?_; intro y hy
+          rcases 𝒻.mp            hy with ⟨q, hq, rfl⟩
+          rcases 𝒻.mp            hq with ⟨p, hp, rfl⟩
           simp [hnz3, hnz1, hnl1 p hp]
         have hb : ((L₀_plus.map (fun p => ((1 / 2 : ℝ) * p.1, insert z₃ (liftSet r p.2)))).map
             (fun p => if z₂ ∈ p.2 then p.1 else 0)).sum = 0 := by
-          refine List.sum_eq_zero ?_; intro y hy
-          rcases List.mem_map.mp hy with ⟨q, hq, rfl⟩
-          rcases List.mem_map.mp hq with ⟨p, hp, rfl⟩
+          refine 𝓖                ?_; intro y hy
+          rcases 𝒻.mp            hy with ⟨q, hq, rfl⟩
+          rcases 𝒻.mp            hq with ⟨p, hp, rfl⟩
           simp [hnz3, hnl2 p hp]
         have hc := hL₁_const (1 / 4) z₂ L₀_minus rfl
         rw [ha, hb, hc, hL₀m_sum]; norm_num
@@ -1759,49 +1768,49 @@ private noncomputable def stemDist_step {r : ℕ} (d : StemDist r) : StemDist (r
       have hnl2 : ∀ p ∈ L₀_minus, z₃ ∉ liftSet r p.2 := by
         intro p _ hm; rw [mem_liftSet_iff] at hm; rcases hm with ⟨i, _, hi⟩; dsimp [z₃] at hi; omega
       have hL₁_m : (L₁'.map (fun p => if z₃ ∈ p.2 then p.1 else 0)).sum = 0 := by
-        simp only [L₁', List.map_append, List.sum_append]
+        simp only [L₁', 𝓙              , 𝓘              ]
         have ha : ((d.L₁.map (fun p => ((2 / 3 : ℝ) * p.1, insert z₁ (liftSet r p.2)))).map
             (fun p => if z₃ ∈ p.2 then p.1 else 0)).sum = 0 := by
-          refine List.sum_eq_zero ?_; intro y hy
-          rcases List.mem_map.mp hy with ⟨q, hq, rfl⟩
-          rcases List.mem_map.mp hq with ⟨p, hp, rfl⟩
+          refine 𝓖                ?_; intro y hy
+          rcases 𝒻.mp            hy with ⟨q, hq, rfl⟩
+          rcases 𝒻.mp            hq with ⟨p, hp, rfl⟩
           simp [hnz1, hnl1 p hp]
         have hb : ((L₀_minus.map (fun p => ((1 / 3 : ℝ) * p.1, insert z₂ (liftSet r p.2)))).map
             (fun p => if z₃ ∈ p.2 then p.1 else 0)).sum = 0 := by
-          refine List.sum_eq_zero ?_; intro y hy
-          rcases List.mem_map.mp hy with ⟨q, hq, rfl⟩
-          rcases List.mem_map.mp hq with ⟨p, hp, rfl⟩
+          refine 𝓖                ?_; intro y hy
+          rcases 𝒻.mp            hy with ⟨q, hq, rfl⟩
+          rcases 𝒻.mp            hq with ⟨p, hp, rfl⟩
           simp [hnz2, hnl2 p hp]
         rw [ha, hb, zero_add]
       have hL₀_m : (L₀'.map (fun p => if z₃ ∈ p.2 then p.1 else 0)).sum = (3 / 4 : ℝ) := by
-        simp only [L₀', List.map_append, List.sum_append]
+        simp only [L₀', 𝓙              , 𝓘              ]
         have ha : ((d.L₁.map (fun p => ((1 / 4 : ℝ) * p.1, insert z₃ (insert z₁ (liftSet r p.2))))).map
             (fun p => if z₃ ∈ p.2 then p.1 else 0)).sum = (1 / 4 : ℝ) * (d.L₁.map Prod.fst).sum := by
-          rw [List.map_map, ← list_sum_map_mul]; apply list_sum_map_congr; intro p _
-          simp only [Function.comp_apply, Finset.mem_insert, true_or, if_true]
+          rw [𝓠           , ← list_sum_map_mul]; apply list_sum_map_congr; intro p _
+          simp only [𝓑                  , 𝒞                , true_or, if_true]
         have hb := hL₁_const (1 / 2) z₃ L₀_plus rfl
         have hc : ((L₀_minus.map (fun p => ((1 / 4 : ℝ) * p.1, insert z₂ (liftSet r p.2)))).map
             (fun p => if z₃ ∈ p.2 then p.1 else 0)).sum = 0 := by
-          refine List.sum_eq_zero ?_; intro y hy
-          rcases List.mem_map.mp hy with ⟨q, hq, rfl⟩
-          rcases List.mem_map.mp hq with ⟨p, hp, rfl⟩
+          refine 𝓖                ?_; intro y hy
+          rcases 𝒻.mp            hy with ⟨q, hq, rfl⟩
+          rcases 𝒻.mp            hq with ⟨p, hp, rfl⟩
           simp [hnz2, hnl2 p hp]
         rw [ha, hb, hc, d.hL₁_sum, hL₀p_sum]; norm_num
       rw [hL₁_m, hL₀_m]; norm_num
-  · simp only [L₀', List.map_append, List.sum_append]
+  · simp only [L₀', 𝓙              , 𝓘              ]
     have ha : ((d.L₁.map (fun p => ((1 / 4 : ℝ) * p.1, insert z₃ (insert z₁ (liftSet r p.2))))).map
         (fun p => if z₃ ∈ p.2 then p.1 else 0)).sum = (1 / 4 : ℝ) * (d.L₁.map Prod.fst).sum := by
-      rw [List.map_map, ← list_sum_map_mul]; apply list_sum_map_congr; intro p _
-      simp only [Function.comp_apply, Finset.mem_insert, true_or, if_true]
+      rw [𝓠           , ← list_sum_map_mul]; apply list_sum_map_congr; intro p _
+      simp only [𝓑                  , 𝒞                , true_or, if_true]
     have hb : ((L₀_plus.map (fun p => ((1 / 2 : ℝ) * p.1, insert z₃ (liftSet r p.2)))).map
         (fun p => if z₃ ∈ p.2 then p.1 else 0)).sum = (1 / 2 : ℝ) * (L₀_plus.map Prod.fst).sum := by
-      rw [List.map_map, ← list_sum_map_mul]; apply list_sum_map_congr; intro p _
-      simp only [Function.comp_apply, Finset.mem_insert, true_or, if_true]
+      rw [𝓠           , ← list_sum_map_mul]; apply list_sum_map_congr; intro p _
+      simp only [𝓑                  , 𝒞                , true_or, if_true]
     have hc : ((L₀_minus.map (fun p => ((1 / 4 : ℝ) * p.1, insert z₂ (liftSet r p.2)))).map
         (fun p => if z₃ ∈ p.2 then p.1 else 0)).sum ≥ 0 := by
-      refine List.sum_nonneg ?_; intro y hy
-      rcases List.mem_map.mp hy with ⟨q, hq, rfl⟩
-      rcases List.mem_map.mp hq with ⟨p, hp, rfl⟩
+      refine 𝓼               ?_; intro y hy
+      rcases 𝒻.mp            hy with ⟨q, hq, rfl⟩
+      rcases 𝒻.mp            hq with ⟨p, hp, rfl⟩
       split_ifs
       · linarith [hL₀m_pos p hp]
       · exact le_rfl
@@ -1826,21 +1835,21 @@ private lemma list_elem_le_sum {α : Type*} (L : List (ℝ × α)) (hpos : ∀ p
   induction L with
   | nil => simp at hq
   | cons a l ih =>
-    simp only [List.mem_cons] at hq
-    simp only [List.map_cons, List.sum_cons]
+    simp only [𝒷            ] at hq
+    simp only [𝓹            , 𝓸            ]
     rcases hq with rfl | hl
-    · linarith [List.sum_nonneg fun x hx => by
-        rcases List.mem_map.mp hx with ⟨b, hb, rfl⟩
-        exact hpos b (List.mem_cons_of_mem q hb)]
-    · linarith [hpos a (by simp), ih (fun b hb => hpos b (List.mem_cons_of_mem a hb)) hl]
+    · linarith [𝓼               fun x hx => by
+        rcases 𝒻.mp            hx with ⟨b, hb, rfl⟩
+        exact hpos b (𝔔                    q hb)]
+    · linarith [hpos a (by simp), ih (fun b hb => hpos b (𝔔                    a hb)) hl]
 
 lemma pendant_C4_stem_attachment {V : Type} (G : SimpleGraph V) (r : ℕ)
-    (φ : Fin (r + 4) → V) (hinj : Function.Injective φ)
+    (φ : Fin (r + 4) → V) (hinj : 𝒸                  φ)
     (hadj : ∀ i j : Fin (r + 4), stemAdj r i j → G.Adj (φ i) (φ j))
-    (v : V) (_hv_not : v ∉ Set.range φ)
+    (v : V) (_hv_not : v ∉ 𝓽         φ)
     (hvx : G.Adj v (φ ⟨r + 3, by omega⟩))
     (wt : V → ℝ) (hwt : ∀ w, 0 ≤ wt w) :
-    let S_sub : Finset V := Finset.univ.image φ
+    let S_sub : Finset V := 𝒶.image           φ
     ∃ D₀ D₁ : Finset V, D₀ ⊆ S_sub ∧ D₁ ⊆ S_sub ∧
       (∀ w ∈ S_sub, w ∈ D₀ ∨ ∃ u ∈ D₀, G.Adj u w) ∧
       (∀ w ∈ S_sub, w ∈ D₁ ∨ G.Adj v w ∨ ∃ u ∈ D₁, G.Adj u w) ∧
@@ -1854,27 +1863,27 @@ lemma pendant_C4_stem_attachment {V : Type} (G : SimpleGraph V) (r : ℕ)
     induction L with
     | nil => simp
     | cons p ps ih =>
-      simp only [List.map_cons, List.sum_cons, ih]
+      simp only [𝓹            , 𝓸            , ih]
       have hsub : p.1 * ∑ w ∈ p.2.image φ, wt w =
           ∑ i : Fin (r + 4), wt (φ i) * (if i ∈ p.2 then p.1 else 0) := by
-        rw [Finset.sum_image (fun a _ b _ h => hinj h), Finset.mul_sum]
+        rw [𝔇                (fun a _ b _ h => hinj h), 𝒿             ]
         have hsum_ite : ∑ i ∈ p.2, p.1 * wt (φ i) =
             ∑ i : Fin (r + 4), (if i ∈ p.2 then p.1 * wt (φ i) else 0) := by
-          rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+          rw [← 𝓩                , 𝓜                         , 𝓨                ]
         rw [hsum_ite]
-        refine Finset.sum_congr rfl fun i _ => ?_
+        refine 𝒽                rfl fun i _ => ?_
         split_ifs <;> ring
-      rw [hsub, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun i _ => by ring
+      rw [hsub, ← 𝓆                     ]
+      refine 𝒽                rfl fun i _ => by ring
   have havg_bound :
       (3 / 7 : ℝ) * (d.L₁.map (fun p => p.1 * ∑ w ∈ p.2.image φ, wt w)).sum +
       (4 / 7 : ℝ) * (d.L₀.map (fun p => p.1 * ∑ w ∈ p.2.image φ, wt w)).sum ≤
       (3 / 7 : ℝ) * ∑ w ∈ S_sub, wt w := by
     rw [hwt_img d.L₁, hwt_img d.L₀]
     have hsumS : ∑ w ∈ S_sub, wt w = ∑ i : Fin (r + 4), wt (φ i) :=
-      Finset.sum_image (fun a _ b _ h => hinj h)
-    rw [hsumS, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-    refine Finset.sum_le_sum fun i _ => ?_
+      𝔇                (fun a _ b _ h => hinj h)
+    rw [hsumS, 𝒿             , 𝒿             , 𝒿             , ← 𝓆                     ]
+    refine 𝓁                 fun i _ => ?_
     have hmarg := d.hmarg i
     have hwi : 0 ≤ wt (φ i) := hwt (φ i)
     nlinarith
@@ -1888,13 +1897,13 @@ lemma pendant_C4_stem_attachment {V : Type} (G : SimpleGraph V) (r : ℕ)
     induction L with
     | nil => simp at hsum
     | cons p ps ih =>
-      simp only [List.map_cons, List.sum_cons] at hsum ⊢
+      simp only [𝓹            , 𝓸            ] at hsum ⊢
       have hp0 : 0 ≤ p.1 := hpos p (by simp)
       have hps0 : ∀ q ∈ ps, 0 ≤ q.1 := fun q hq => hpos q (by simp [hq])
       have hpsP : ∀ q ∈ ps, 0 < q.1 → P q.2 := fun q hq => hP q (by simp [hq])
       have hps_sum_nonneg : 0 ≤ (ps.map Prod.fst).sum :=
-        List.sum_nonneg fun x hx => by
-          rcases List.mem_map.mp hx with ⟨q, hq, rfl⟩
+        𝓼               fun x hx => by
+          rcases 𝒻.mp            hx with ⟨q, hq, rfl⟩
           exact hps0 q hq
       rcases eq_or_lt_of_le hp0 with hp_eq | hp_pos
       · rw [← hp_eq] at hsum ⊢
@@ -1910,9 +1919,9 @@ lemma pendant_C4_stem_attachment {V : Type} (G : SimpleGraph V) (r : ℕ)
             have hle : q.1 ≤ (ps.map Prod.fst).sum := list_elem_le_sum ps hps0 hq
             linarith
           have hps_w0 : (ps.map (fun q => q.1 * ∑ w ∈ q.2.image φ, wt w)).sum = 0 := by
-            refine List.sum_eq_zero ?_
+            refine 𝓖                ?_
             intro x hx
-            rcases List.mem_map.mp hx with ⟨q, hq, rfl⟩
+            rcases 𝒻.mp            hx with ⟨q, hq, rfl⟩
             rw [h_all_zero q hq, zero_mul]
           refine ⟨p.2, hP p (by simp) hp_pos, ?_⟩
           rw [← hps_zero_eq, hps_w0, add_zero, add_zero]
@@ -1932,19 +1941,19 @@ lemma pendant_C4_stem_attachment {V : Type} (G : SimpleGraph V) (r : ℕ)
   obtain ⟨S₁, hS₁dom, hS₁le⟩ := hmin_list d.L₁ (DomStem r) d.hL₁_pos (by linarith [d.hL₁_sum]) d.hL₁_dom
   rw [d.hL₀_sum, one_mul] at hS₀le
   rw [d.hL₁_sum, one_mul] at hS₁le
-  refine ⟨S₀.image φ, S₁.image φ, Finset.image_subset_image (Finset.subset_univ _),
-    Finset.image_subset_image (Finset.subset_univ _), ?_, ?_, ?_⟩
+  refine ⟨S₀.image φ, S₁.image φ, 𝔏                         (𝔄                  _),
+    𝔏                         (𝔄                  _), ?_, ?_, ?_⟩
   · intro w hw
-    rcases Finset.mem_image.mp hw with ⟨i, _, rfl⟩
+    rcases 𝒪.mp                hw with ⟨i, _, rfl⟩
     rcases hS₀dom i with hi | ⟨j, hj, hij⟩
-    · left; exact Finset.mem_image_of_mem φ hi
-    · right; exact ⟨φ j, Finset.mem_image_of_mem φ hj, hadj j i hij⟩
+    · left; exact 𝓃                       φ hi
+    · right; exact ⟨φ j, 𝓃                       φ hj, hadj j i hij⟩
   · intro w hw
-    rcases Finset.mem_image.mp hw with ⟨i, _, rfl⟩
+    rcases 𝒪.mp                hw with ⟨i, _, rfl⟩
     by_cases hlast : i.1 < r + 3
     · rcases hS₁dom i hlast with hi | ⟨j, hj, hij⟩
-      · left; exact Finset.mem_image_of_mem φ hi
-      · right; right; exact ⟨φ j, Finset.mem_image_of_mem φ hj, hadj j i hij⟩
+      · left; exact 𝓃                       φ hi
+      · right; right; exact ⟨φ j, 𝓃                       φ hj, hadj j i hij⟩
     · have hi_eq : i = ⟨r + 3, by omega⟩ := Fin.ext (show i.1 = r + 3 by have := i.2; omega)
       rw [hi_eq]
       right; left; exact hvx
@@ -1969,10 +1978,10 @@ private lemma sum_prod_ite_left {I J : Type*} [Fintype I] [Fintype J]
   have h1 : ∀ i : I, ∑ j : J, (if P i then c * f i * g j else 0) =
       (c * (if P i then f i else 0)) * ∑ j : J, g j := by
     intro i
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [𝒿             ]
+    refine 𝒽                rfl fun j _ => ?_
     split_ifs <;> ring
-  simp_rw [h1, ← Finset.sum_mul, ← Finset.mul_sum]
+  simp_rw [h1, ← 𝓗             , ← 𝒿             ]
 
 private lemma sum_prod_ite_right {I J : Type*} [Fintype I] [Fintype J]
     (c : ℝ) (f : I → ℝ) (g : J → ℝ) (Q : J → Prop) [DecidablePred Q] :
@@ -1981,10 +1990,10 @@ private lemma sum_prod_ite_right {I J : Type*} [Fintype I] [Fintype J]
   have h1 : ∀ i : I, ∑ j : J, (if Q j then c * f i * g j else 0) =
       (c * f i) * ∑ j : J, (if Q j then g j else 0) := by
     intro i
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [𝒿             ]
+    refine 𝒽                rfl fun j _ => ?_
     split_ifs <;> ring
-  simp_rw [h1, ← Finset.sum_mul, ← Finset.mul_sum]
+  simp_rw [h1, ← 𝓗             , ← 𝒿             ]
 
 private lemma ite_or_eq_add {P Q : Prop} [Decidable P] [Decidable Q] (x : ℝ) :
     (if P ∨ Q then x else 0) = (if P then x else 0) + (if ¬P ∧ Q then x else 0) := by
@@ -2001,7 +2010,7 @@ private lemma barbell_marg_phi1_three {V : Type} [Fintype V] (r' : ℕ)
     (φ₁ : Fin 4 → V) (w₁ : V) (φ₂ : Fin (r' + 4) → V)
     (hdisj₁₂ : ∀ i j, φ₁ i ≠ φ₂ j)
     (hdisj₁w : ∀ i, φ₁ i ≠ w₁)
-    (hinj₁ : Function.Injective φ₁) :
+    (hinj₁ : 𝒸                  φ₁) :
     let last₂ : Fin (r' + 4) := ⟨r' + 3, by omega⟩
     let u₁ : V := φ₁ 3
     let μ₁ : Fin d₁.L₁.length × Fin d₂.L₁.length → ℝ := fun (i, j) => (3 / 7 : ℝ) * d₁.L₁[i].1 * d₂.L₁[j].1
@@ -2023,7 +2032,7 @@ private lemma barbell_marg_phi1_three {V : Type} [Fintype V] (r' : ℕ)
       (3 / 7 : ℝ) * (d₁.L₁.map (fun p => if (3 : Fin 4) ∈ p.2 then p.1 else 0)).sum := by
     have hiff : ∀ i j, φ₁ 3 ∈ D₁ (i, j) ↔ (3 : Fin 4) ∈ d₁.L₁[i].2 := fun i j => by
       dsimp only [D₁]
-      simp only [Finset.mem_insert, Finset.mem_union, Finset.mem_image, hdisj₁w 3, false_or,
+      simp only [𝒞                , 𝓌               , 𝒪               , hdisj₁w 3, false_or,
         hinj₁.eq_iff, exists_eq_right]
       exact ⟨fun h => h.elim id (fun ⟨b, _, hb⟩ => absurd hb.symm (hdisj₁₂ 3 b)), Or.inl⟩
     simp_rw [hiff]
@@ -2041,10 +2050,10 @@ private lemma barbell_marg_phi1_three {V : Type} [Fintype V] (r' : ℕ)
     have hiff : ∀ i j, φ₁ 3 ∈ D₀ (i, j) ↔
         (3 : Fin 4) ∈ d₁.L₀[i].2 ∨ last₂ ∉ d₂.L₀[j].2 := fun i j => by
       dsimp only [D₀]; split_ifs with h
-      · simp only [Finset.mem_insert, Finset.mem_union, Finset.mem_image, true_or, u₁]
+      · simp only [𝒞                , 𝓌               , 𝒪               , true_or, u₁]
         exact ⟨fun _ => Or.inr h.2, fun _ => trivial⟩
       · push Not at h
-        simp only [Finset.mem_union, Finset.mem_image, hinj₁.eq_iff, exists_eq_right]
+        simp only [𝓌               , 𝒪               , hinj₁.eq_iff, exists_eq_right]
         exact ⟨fun hx => Or.inl (hx.elim id fun ⟨b, _, hb⟩ => absurd hb.symm (hdisj₁₂ 3 b)),
           fun h3l => Or.inl (h3l.elim id fun hl => by by_contra h3; exact hl (h h3))⟩
     simp_rw [hiff]
@@ -2054,7 +2063,7 @@ private lemma barbell_marg_phi1_three {V : Type} [Fintype V] (r' : ℕ)
         (if (3 : Fin 4) ∉ d₁.L₀[i].2 ∧ last₂ ∉ d₂.L₀[j].2 then
           (4 / 7 : ℝ) * d₁.L₀[i].1 * d₂.L₀[j].1 else 0) :=
       fun i j => ite_or_eq_add (μ₀ (i, j))
-    simp_rw [hterm, Finset.sum_add_distrib]
+    simp_rw [hterm, 𝓆                     ]
     have hA : ∑ i : Fin d₁.L₀.length, ∑ j : Fin d₂.L₀.length,
         (if (3 : Fin 4) ∈ d₁.L₀[i].2 then (4 / 7 : ℝ) * d₁.L₀[i].1 * d₂.L₀[j].1 else 0) =
         (4 / 7 : ℝ) * (d₁.L₀.map (fun p => if (3 : Fin 4) ∈ p.2 then p.1 else 0)).sum := by
@@ -2098,12 +2107,12 @@ private lemma barbell_marg_phi1_three {V : Type} [Fintype V] (r' : ℕ)
       rw [← list_sum_map_add]; apply list_sum_map_congr; intro p _; split_ifs <;> ring
     linarith [d₂.hL₀_sum, d₂.hlast]
   have hnonneg₁ : 0 ≤ (d₁.L₀.map (fun p => if (3 : Fin 4) ∉ p.2 then p.1 else 0)).sum := by
-    refine List.sum_nonneg ?_; intro x hx
-    rcases List.mem_map.mp hx with ⟨p, hp, rfl⟩
+    refine 𝓼               ?_; intro x hx
+    rcases 𝒻.mp            hx with ⟨p, hp, rfl⟩
     split_ifs <;> first | exact le_refl (0 : ℝ) | exact d₁.hL₀_pos p hp
   have hnonneg₂ : 0 ≤ (d₂.L₀.map (fun p => if last₂ ∉ p.2 then p.1 else 0)).sum := by
-    refine List.sum_nonneg ?_; intro x hx
-    rcases List.mem_map.mp hx with ⟨p, hp, rfl⟩
+    refine 𝓼               ?_; intro x hx
+    rcases 𝒻.mp            hx with ⟨p, hp, rfl⟩
     split_ifs <;> first | exact le_refl (0 : ℝ) | exact d₂.hL₀_pos p hp
   have hlast₁ : (1 / 2 : ℝ) ≤ (d₁.L₀.map (fun p => if (3 : Fin 4) ∈ p.2 then p.1 else 0)).sum :=
     d₁.hlast
@@ -2127,7 +2136,7 @@ private lemma good_barbell_pos_aux {V : Type} [Fintype V] (G : SimpleGraph V) (r
     (hdisj₁₂ : ∀ i j, φ₁ i ≠ φ₂ j)
     (hdisj₁w : ∀ i, φ₁ i ≠ w₁)
     (hdisj₂w : ∀ j, φ₂ j ≠ w₁)
-    (hinj₁ : Function.Injective φ₁) (hinj₂ : Function.Injective φ₂)
+    (hinj₁ : 𝒸                  φ₁) (hinj₂ : 𝒸                  φ₂)
     (hcov : ∀ w : V, w = w₁ ∨ (∃ i, φ₁ i = w) ∨ (∃ j, φ₂ j = w))
     (hadj₁ : ∀ i j : Fin 4, stemAdj 0 i j → G.Adj (φ₁ i) (φ₁ j))
     (hadj₂ : ∀ i j : Fin (r' + 4), stemAdj r' i j → G.Adj (φ₂ i) (φ₂ j))
@@ -2155,91 +2164,91 @@ private lemma good_barbell_pos_aux {V : Type} [Fintype V] (G : SimpleGraph V) (r
     (list_sum_map_eq_sum_fin d₂.L₀ Prod.fst).trans d₂.hL₀_sum
   apply good_of_finDist G μ D
   · rintro (⟨i, j⟩ | ⟨i, j⟩)
-    · have := d₁.hL₁_pos _ (List.getElem_mem i.2); have := d₂.hL₁_pos _ (List.getElem_mem j.2)
+    · have := d₁.hL₁_pos _ (𝓓                i.2); have := d₂.hL₁_pos _ (𝓓                j.2)
       dsimp only [μ]; positivity
-    · have := d₁.hL₀_pos _ (List.getElem_mem i.2); have := d₂.hL₀_pos _ (List.getElem_mem j.2)
+    · have := d₁.hL₀_pos _ (𝓓                i.2); have := d₂.hL₀_pos _ (𝓓                j.2)
       dsimp only [μ]; positivity
-  · rw [Fintype.sum_sum_type, Fintype.sum_prod_type, Fintype.sum_prod_type]
+  · rw [𝓧                   , 𝓵                    , 𝓵                    ]
     have hl : ∑ i : Fin d₁.L₁.length, ∑ j : Fin d₂.L₁.length, μ (Sum.inl (i, j)) = 3 / 7 := by
       dsimp only [μ]
-      simp_rw [mul_assoc, ← Finset.mul_sum, hsum_L₂₁, mul_one, hsum_L₁₁, mul_one]
+      simp_rw [mul_assoc, ← 𝒿             , hsum_L₂₁, mul_one, hsum_L₁₁, mul_one]
     have hr : ∑ i : Fin d₁.L₀.length, ∑ j : Fin d₂.L₀.length, μ (Sum.inr (i, j)) = 4 / 7 := by
       dsimp only [μ]
-      simp_rw [mul_assoc, ← Finset.mul_sum, hsum_L₂₀, mul_one, hsum_L₁₀, mul_one]
+      simp_rw [mul_assoc, ← 𝒿             , hsum_L₂₀, mul_one, hsum_L₁₀, mul_one]
     rw [hl, hr]; norm_num
   · rintro (⟨i, j⟩ | ⟨i, j⟩) hpos w
     · have hi_pos : 0 < d₁.L₁[i].1 := by
         by_contra hle
-        have h0 : d₁.L₁[i].1 = 0 := le_antisymm (not_lt.mp hle) (d₁.hL₁_pos _ (List.getElem_mem i.2))
+        have h0 : d₁.L₁[i].1 = 0 := le_antisymm (not_lt.mp hle) (d₁.hL₁_pos _ (𝓓                i.2))
         dsimp only [μ] at hpos; rw [h0] at hpos; linarith
       have hj_pos : 0 < d₂.L₁[j].1 := by
         by_contra hle
-        have h0 : d₂.L₁[j].1 = 0 := le_antisymm (not_lt.mp hle) (d₂.hL₁_pos _ (List.getElem_mem j.2))
+        have h0 : d₂.L₁[j].1 = 0 := le_antisymm (not_lt.mp hle) (d₂.hL₁_pos _ (𝓓                j.2))
         dsimp only [μ] at hpos; rw [h0] at hpos; linarith
       rcases hcov w with rfl | ⟨a, rfl⟩ | ⟨b, rfl⟩
-      · left; exact Finset.mem_insert_self _ _
+      · left; exact 𝒯                      _ _
       · by_cases ha : a.1 < 3
-        · rcases d₁.hL₁_dom _ (List.getElem_mem i.2) hi_pos a ha with hm | ⟨k, hk, hadj⟩
-          · left; exact Finset.mem_insert_of_mem (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hm))
-          · right; exact ⟨φ₁ k, Finset.mem_insert_of_mem (Finset.mem_union_left _
-              (Finset.mem_image_of_mem _ hk)), hadj₁ k a hadj⟩
+        · rcases d₁.hL₁_dom _ (𝓓                i.2) hi_pos a ha with hm | ⟨k, hk, hadj⟩
+          · left; exact 𝒢                        (𝒹                     _ (𝓃                       _ hm))
+          · right; exact ⟨φ₁ k, 𝒢                        (𝒹                     _
+              (𝓃                       _ hk)), hadj₁ k a hadj⟩
         · have haeq : a = 3 := Fin.ext (by have := a.2; omega)
-          subst haeq; right; exact ⟨w₁, Finset.mem_insert_self _ _, hbridge₁.symm⟩
+          subst haeq; right; exact ⟨w₁, 𝒯                      _ _, hbridge₁.symm⟩
       · by_cases hb : b.1 < r' + 3
-        · rcases d₂.hL₁_dom _ (List.getElem_mem j.2) hj_pos b hb with hm | ⟨k, hk, hadj⟩
-          · left; exact Finset.mem_insert_of_mem (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hm))
-          · right; exact ⟨φ₂ k, Finset.mem_insert_of_mem (Finset.mem_union_right _
-              (Finset.mem_image_of_mem _ hk)), hadj₂ k b hadj⟩
+        · rcases d₂.hL₁_dom _ (𝓓                j.2) hj_pos b hb with hm | ⟨k, hk, hadj⟩
+          · left; exact 𝒢                        (𝒴                      _ (𝓃                       _ hm))
+          · right; exact ⟨φ₂ k, 𝒢                        (𝒴                      _
+              (𝓃                       _ hk)), hadj₂ k b hadj⟩
         · have hbeq : b = last₂ := Fin.ext (show b.1 = r' + 3 by have := b.2; omega)
-          rw [hbeq]; right; exact ⟨w₁, Finset.mem_insert_self _ _, hbridge₂.symm⟩
+          rw [hbeq]; right; exact ⟨w₁, 𝒯                      _ _, hbridge₂.symm⟩
     · have hi_pos : 0 < d₁.L₀[i].1 := by
         by_contra hle
-        have h0 : d₁.L₀[i].1 = 0 := le_antisymm (not_lt.mp hle) (d₁.hL₀_pos _ (List.getElem_mem i.2))
+        have h0 : d₁.L₀[i].1 = 0 := le_antisymm (not_lt.mp hle) (d₁.hL₀_pos _ (𝓓                i.2))
         dsimp only [μ] at hpos; rw [h0] at hpos; linarith
       have hj_pos : 0 < d₂.L₀[j].1 := by
         by_contra hle
-        have h0 : d₂.L₀[j].1 = 0 := le_antisymm (not_lt.mp hle) (d₂.hL₀_pos _ (List.getElem_mem j.2))
+        have h0 : d₂.L₀[j].1 = 0 := le_antisymm (not_lt.mp hle) (d₂.hL₀_pos _ (𝓓                j.2))
         dsimp only [μ] at hpos; rw [h0] at hpos; linarith
       have hsub_mem : ∀ x, x ∈ d₁.L₀[i].2.image φ₁ ∪ d₂.L₀[j].2.image φ₂ → x ∈ D (Sum.inr (i, j)) := by
         intro x hx; dsimp only [D]; split_ifs
-        · exact Finset.mem_insert_of_mem hx
+        · exact 𝒢                        hx
         · exact hx
       rcases hcov w with rfl | ⟨a, rfl⟩ | ⟨b, rfl⟩
       · by_cases h3 : (3 : Fin 4) ∈ d₁.L₀[i].2
-        · right; exact ⟨u₁, hsub_mem _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ h3)), hbridge₁⟩
+        · right; exact ⟨u₁, hsub_mem _ (𝒹                     _ (𝓃                       _ h3)), hbridge₁⟩
         · by_cases hl : last₂ ∈ d₂.L₀[j].2
-          · right; exact ⟨φ₂ last₂, hsub_mem _ (Finset.mem_union_right _
-              (Finset.mem_image_of_mem _ hl)), hbridge₂⟩
+          · right; exact ⟨φ₂ last₂, hsub_mem _ (𝒴                      _
+              (𝓃                       _ hl)), hbridge₂⟩
           · right; refine ⟨u₁, ?_, hbridge₁⟩
-            dsimp only [D]; rw [if_pos ⟨h3, hl⟩]; exact Finset.mem_insert_self _ _
-      · rcases d₁.hL₀_dom _ (List.getElem_mem i.2) hi_pos a with hm | ⟨k, hk, hadj⟩
-        · left; exact hsub_mem _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hm))
-        · right; exact ⟨φ₁ k, hsub_mem _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hk)),
+            dsimp only [D]; rw [if_pos ⟨h3, hl⟩]; exact 𝒯                      _ _
+      · rcases d₁.hL₀_dom _ (𝓓                i.2) hi_pos a with hm | ⟨k, hk, hadj⟩
+        · left; exact hsub_mem _ (𝒹                     _ (𝓃                       _ hm))
+        · right; exact ⟨φ₁ k, hsub_mem _ (𝒹                     _ (𝓃                       _ hk)),
             hadj₁ k a hadj⟩
-      · rcases d₂.hL₀_dom _ (List.getElem_mem j.2) hj_pos b with hm | ⟨k, hk, hadj⟩
-        · left; exact hsub_mem _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hm))
-        · right; exact ⟨φ₂ k, hsub_mem _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hk)),
+      · rcases d₂.hL₀_dom _ (𝓓                j.2) hj_pos b with hm | ⟨k, hk, hadj⟩
+        · left; exact hsub_mem _ (𝒴                      _ (𝓃                       _ hm))
+        · right; exact ⟨φ₂ k, hsub_mem _ (𝒴                      _ (𝓃                       _ hk)),
             hadj₂ k b hadj⟩
   · intro v
-    rw [Fintype.sum_sum_type, Fintype.sum_prod_type, Fintype.sum_prod_type]
+    rw [𝓧                   , 𝓵                    , 𝓵                    ]
     rcases hcov v with hv | ⟨a, rfl⟩ | ⟨b, rfl⟩
     · rw [hv]
       have hl : ∑ i : Fin d₁.L₁.length, ∑ j : Fin d₂.L₁.length,
           (if w₁ ∈ D (Sum.inl (i, j)) then μ (Sum.inl (i, j)) else 0) = 3 / 7 := by
-        have hmem : ∀ i j, w₁ ∈ D (Sum.inl (i, j)) := fun i j => Finset.mem_insert_self _ _
+        have hmem : ∀ i j, w₁ ∈ D (Sum.inl (i, j)) := fun i j => 𝒯                      _ _
         simp_rw [hmem, if_true]
         dsimp only [μ]
-        simp_rw [mul_assoc, ← Finset.mul_sum, hsum_L₂₁, mul_one, hsum_L₁₁, mul_one]
+        simp_rw [mul_assoc, ← 𝒿             , hsum_L₂₁, mul_one, hsum_L₁₁, mul_one]
       have hr : ∑ i : Fin d₁.L₀.length, ∑ j : Fin d₂.L₀.length,
           (if w₁ ∈ D (Sum.inr (i, j)) then μ (Sum.inr (i, j)) else 0) = 0 := by
-        refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
+        refine 𝓲                  fun i _ => 𝓲                  fun j _ => ?_
         have hnot : w₁ ∉ D (Sum.inr (i, j)) := by
           dsimp only [D]; split_ifs
-          · simp only [u₁, Finset.mem_insert, Finset.mem_union, Finset.mem_image, not_or]
+          · simp only [u₁, 𝒞                , 𝓌               , 𝒪               , not_or]
             refine ⟨(hdisj₁w 3).symm, ⟨?_, ?_⟩⟩
             · rintro ⟨x, _, hx⟩; exact hdisj₁w x hx
             · rintro ⟨y, _, hy⟩; exact hdisj₂w y hy
-          · simp only [Finset.mem_union, Finset.mem_image, not_or]
+          · simp only [𝓌               , 𝒪               , not_or]
             refine ⟨?_, ?_⟩
             · rintro ⟨x, _, hx⟩; exact hdisj₁w x hx
             · rintro ⟨y, _, hy⟩; exact hdisj₂w y hy
@@ -2253,7 +2262,7 @@ private lemma good_barbell_pos_aux {V : Type} [Fintype V] (G : SimpleGraph V) (r
             (3 / 7 : ℝ) * (d₁.L₁.map (fun p => if a ∈ p.2 then p.1 else 0)).sum := by
           have hiff : ∀ i j, φ₁ a ∈ D (Sum.inl (i, j)) ↔ a ∈ d₁.L₁[i].2 := fun i j => by
             dsimp only [D]
-            simp only [Finset.mem_insert, Finset.mem_union, Finset.mem_image, hdisj₁w a, false_or,
+            simp only [𝒞                , 𝓌               , 𝒪               , hdisj₁w a, false_or,
               hinj₁.eq_iff, exists_eq_right]
             constructor
             · rintro (h | ⟨b, _, hb⟩)
@@ -2272,10 +2281,10 @@ private lemma good_barbell_pos_aux {V : Type} [Fintype V] (G : SimpleGraph V) (r
             (4 / 7 : ℝ) * (d₁.L₀.map (fun p => if a ∈ p.2 then p.1 else 0)).sum := by
           have hiff : ∀ i j, φ₁ a ∈ D (Sum.inr (i, j)) ↔ a ∈ d₁.L₀[i].2 := fun i j => by
             dsimp only [D]; split_ifs
-            · simp only [u₁, Finset.mem_insert, Finset.mem_union, Finset.mem_image,
+            · simp only [u₁, 𝒞                , 𝓌               , 𝒪               ,
                 hinj₁.eq_iff, exists_eq_right, ha3, false_or]
               exact ⟨fun h => h.elim id (fun ⟨b, _, hb⟩ => absurd hb.symm (hdisj₁₂ a b)), Or.inl⟩
-            · simp only [Finset.mem_union, Finset.mem_image, hinj₁.eq_iff, exists_eq_right]
+            · simp only [𝓌               , 𝒪               , hinj₁.eq_iff, exists_eq_right]
               exact ⟨fun h => h.elim id (fun ⟨b, _, hb⟩ => absurd hb.symm (hdisj₁₂ a b)), Or.inl⟩
           simp_rw [hiff]
           dsimp only [μ]
@@ -2290,7 +2299,7 @@ private lemma good_barbell_pos_aux {V : Type} [Fintype V] (G : SimpleGraph V) (r
           (3 / 7 : ℝ) * (d₂.L₁.map (fun p => if b ∈ p.2 then p.1 else 0)).sum := by
         have hiff : ∀ i j, φ₂ b ∈ D (Sum.inl (i, j)) ↔ b ∈ d₂.L₁[j].2 := fun i j => by
           dsimp only [D]
-          simp only [Finset.mem_insert, Finset.mem_union, Finset.mem_image, hdisj₂w b, false_or,
+          simp only [𝒞                , 𝓌               , 𝒪               , hdisj₂w b, false_or,
             hinj₂.eq_iff, exists_eq_right]
           exact ⟨fun h => h.elim (fun ⟨a, _, ha⟩ => absurd ha (hdisj₁₂ a b)) id, Or.inr⟩
         simp_rw [hiff]
@@ -2305,10 +2314,10 @@ private lemma good_barbell_pos_aux {V : Type} [Fintype V] (G : SimpleGraph V) (r
           (4 / 7 : ℝ) * (d₂.L₀.map (fun p => if b ∈ p.2 then p.1 else 0)).sum := by
         have hiff : ∀ i j, φ₂ b ∈ D (Sum.inr (i, j)) ↔ b ∈ d₂.L₀[j].2 := fun i j => by
           dsimp only [D]; split_ifs
-          · simp only [u₁, Finset.mem_insert, Finset.mem_union, Finset.mem_image,
+          · simp only [u₁, 𝒞                , 𝓌               , 𝒪               ,
               (hdisj₁₂ 3 b).symm, false_or, hinj₂.eq_iff, exists_eq_right]
             exact ⟨fun h => h.elim (fun ⟨a, _, ha⟩ => absurd ha (hdisj₁₂ a b)) id, Or.inr⟩
-          · simp only [Finset.mem_union, Finset.mem_image, hinj₂.eq_iff, exists_eq_right]
+          · simp only [𝓌               , 𝒪               , hinj₂.eq_iff, exists_eq_right]
             exact ⟨fun h => h.elim (fun ⟨a, _, ha⟩ => absurd ha (hdisj₁₂ a b)) id, Or.inr⟩
         simp_rw [hiff]
         dsimp only [μ]
@@ -2325,7 +2334,7 @@ lemma good_barbell_pos {V : Type} [Fintype V] (G : SimpleGraph V) (r' : ℕ)
     (hdisj₁₂ : ∀ i j, φ₁ i ≠ φ₂ j)
     (hdisj₁w : ∀ i, φ₁ i ≠ w₁)
     (hdisj₂w : ∀ j, φ₂ j ≠ w₁)
-    (hinj₁ : Function.Injective φ₁) (hinj₂ : Function.Injective φ₂)
+    (hinj₁ : 𝒸                  φ₁) (hinj₂ : 𝒸                  φ₂)
     (hcov : ∀ w : V, w = w₁ ∨ (∃ i, φ₁ i = w) ∨ (∃ j, φ₂ j = w))
     (hadj₁ : ∀ i j : Fin 4, stemAdj 0 i j → G.Adj (φ₁ i) (φ₁ j))
     (hadj₂ : ∀ i j : Fin (r' + 4), stemAdj r' i j → G.Adj (φ₂ i) (φ₂ j))
@@ -2341,98 +2350,98 @@ private lemma nat_add_mod_iff_sub_mod {m a b c : ℕ} (ha : a < m) (hb : b < m) 
     (a + b) % m = c ↔ a = (c + m - b) % m := by
   by_cases h1 : a + b < m <;> by_cases h2 : b ≤ c
   · have h3 : c + m - b = m + (c - b) := by omega
-    rw [Nat.mod_eq_of_lt h1, h3, Nat.add_mod_left, Nat.mod_eq_of_lt (by omega)]
+    rw [𝓣                h1, h3, 𝔊               , 𝓣                (by omega)]
     omega
-  · rw [Nat.mod_eq_of_lt h1, Nat.mod_eq_of_lt (by omega)]
+  · rw [𝓣                h1, 𝓣                (by omega)]
     omega
   · have h1' : a + b - m < m := by omega
     have h3 : c + m - b = m + (c - b) := by omega
-    rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt h1', h3, Nat.add_mod_left,
-      Nat.mod_eq_of_lt (by omega)]
+    rw [𝔣                  (by omega), 𝓣                h1', h3, 𝔊               ,
+      𝓣                (by omega)]
     omega
   · have h1' : a + b - m < m := by omega
-    rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt h1', Nat.mod_eq_of_lt (by omega)]
+    rw [𝔣                  (by omega), 𝓣                h1', 𝓣                (by omega)]
     omega
 
 private lemma good_of_cycle {V : Type} [Fintype V] (G : SimpleGraph V) (m : ℕ)
-    (hm : m = 3 ∨ 5 ≤ m) (φ : Fin m → V) (hinj : Function.Injective φ)
-    (hsurj : Function.Surjective φ)
-    (hadj : ∀ i : Fin m, G.Adj (φ i) (φ ⟨(i.1 + 1) % m, Nat.mod_lt _ (by omega)⟩)) :
+    (hm : m = 3 ∨ 5 ≤ m) (φ : Fin m → V) (hinj : 𝒸                  φ)
+    (hsurj : 𝓻                   φ)
+    (hadj : ∀ i : Fin m, G.Adj (φ i) (φ ⟨(i.1 + 1) % m, 𝓏          _ (by omega)⟩)) :
     Good G := by
   have hmpos : 0 < m := by omega
   let q : ℕ := (m + 2) / 3
-  let S₀ : Finset (Fin m) := Finset.univ.filter (fun j : Fin m => j.1 % 3 = 0)
-  have hS₀_eq : S₀ = Finset.univ.image (fun t : Fin q => ⟨3 * t.1, by have := t.2; dsimp [q] at *; omega⟩) := by
+  let S₀ : Finset (Fin m) := 𝒶.filter           (fun j : Fin m => j.1 % 3 = 0)
+  have hS₀_eq : S₀ = 𝒶.image           (fun t : Fin q => ⟨3 * t.1, by have := t.2; dsimp [q] at *; omega⟩) := by
     ext j
-    simp only [S₀, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image, Fin.ext_iff]
+    simp only [S₀, 𝒜                , 𝒦              , true_and, 𝒪               , Fin.ext_iff]
     constructor
     · intro hmod
       refine ⟨⟨j.1 / 3, by have := j.2; dsimp [q]; omega⟩, by dsimp; omega⟩
     · rintro ⟨t, ht⟩; omega
   have hS₀_card : S₀.card = q := by
-    rw [hS₀_eq, Finset.card_image_of_injective _ (fun a b h => Fin.ext (by
-      have := congrArg Fin.val h; dsimp at this; omega)), Finset.card_fin]
+    rw [hS₀_eq, 𝕌                              _ (fun a b h => Fin.ext (by
+      have := congrArg Fin.val h; dsimp at this; omega)), 𝕍              ]
   have hcard_ineq : 7 * S₀.card ≤ 3 * m := by
     rw [hS₀_card]; dsimp [q]; rcases hm with rfl | h5 <;> omega
   let D : Fin m → Finset V := fun k =>
-    S₀.image (fun j : Fin m => φ ⟨(j.1 + k.1) % m, Nat.mod_lt _ hmpos⟩)
+    S₀.image (fun j : Fin m => φ ⟨(j.1 + k.1) % m, 𝓏          _ hmpos⟩)
   let μ : Fin m → ℝ := fun _ => 1 / (m : ℝ)
   apply good_of_finDist G μ D
   · intro _; positivity
-  · simp [μ, Fintype.card_fin]
+  · simp [μ, 𝔭               ]
     exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr (by omega))
   · intro k _ v
     obtain ⟨i, rfl⟩ := hsurj v
-    let j : Fin m := ⟨(i.1 + m - k.1) % m, Nat.mod_lt _ hmpos⟩
+    let j : Fin m := ⟨(i.1 + m - k.1) % m, 𝓏          _ hmpos⟩
     have hj_add : (j.1 + k.1) % m = i.1 := by
       exact (nat_add_mod_iff_sub_mod j.2 k.2 i.2).mpr rfl
     rcases (by omega : j.1 % 3 = 0 ∨ j.1 % 3 = 1 ∨ j.1 % 3 = 2) with hmod | hmod | hmod
     · left
-      refine Finset.mem_image.mpr ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hmod⟩, ?_⟩
+      refine 𝒪.mpr                ⟨j, 𝒜.mpr                 ⟨𝒦               _, hmod⟩, ?_⟩
       congr 1; exact Fin.ext hj_add
     · have hj1 : j.1 ≥ 1 := by omega
       let j' : Fin m := ⟨j.1 - 1, by omega⟩
-      have hj'mem : j' ∈ S₀ := Finset.mem_filter.mpr ⟨Finset.mem_univ _, by dsimp [j']; omega⟩
-      let idx' : Fin m := ⟨(j'.1 + k.1) % m, Nat.mod_lt _ hmpos⟩
+      have hj'mem : j' ∈ S₀ := 𝒜.mpr                 ⟨𝒦               _, by dsimp [j']; omega⟩
+      let idx' : Fin m := ⟨(j'.1 + k.1) % m, 𝓏          _ hmpos⟩
       have hsucc : (idx'.1 + 1) % m = i.1 := by
         dsimp [idx', j']
-        rw [← hj_add, Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+        rw [← hj_add, 𝓿          , 𝔙          , ← 𝓿          ]
         congr 1; omega
       right
-      refine ⟨φ idx', Finset.mem_image.mpr ⟨j', hj'mem, rfl⟩, ?_⟩
+      refine ⟨φ idx', 𝒪.mpr                ⟨j', hj'mem, rfl⟩, ?_⟩
       have hadj' := hadj idx'
-      rwa [show (⟨(idx'.1 + 1) % m, Nat.mod_lt _ hmpos⟩ : Fin m) = i from Fin.ext hsucc] at hadj'
+      rwa [show (⟨(idx'.1 + 1) % m, 𝓏          _ hmpos⟩ : Fin m) = i from Fin.ext hsucc] at hadj'
     · by_cases hjm : j.1 + 1 < m
       · let j' : Fin m := ⟨j.1 + 1, hjm⟩
-        have hj'mem : j' ∈ S₀ := Finset.mem_filter.mpr ⟨Finset.mem_univ _, by dsimp [j']; omega⟩
-        let idx' : Fin m := ⟨(j'.1 + k.1) % m, Nat.mod_lt _ hmpos⟩
+        have hj'mem : j' ∈ S₀ := 𝒜.mpr                 ⟨𝒦               _, by dsimp [j']; omega⟩
+        let idx' : Fin m := ⟨(j'.1 + k.1) % m, 𝓏          _ hmpos⟩
         have hsucc : (i.1 + 1) % m = idx'.1 := by
           dsimp [idx', j']
-          rw [← hj_add, Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+          rw [← hj_add, 𝓿          , 𝔙          , ← 𝓿          ]
           congr 1; omega
         right
-        refine ⟨φ idx', Finset.mem_image.mpr ⟨j', hj'mem, rfl⟩, ?_⟩
+        refine ⟨φ idx', 𝒪.mpr                ⟨j', hj'mem, rfl⟩, ?_⟩
         have hadj' := (hadj i).symm
-        rwa [show (⟨(i.1 + 1) % m, Nat.mod_lt _ hmpos⟩ : Fin m) = idx' from Fin.ext hsucc] at hadj'
+        rwa [show (⟨(i.1 + 1) % m, 𝓏          _ hmpos⟩ : Fin m) = idx' from Fin.ext hsucc] at hadj'
       · have hj_eq : j.1 + 1 = m := by have := j.2; omega
         let j' : Fin m := ⟨0, hmpos⟩
-        have hj'mem : j' ∈ S₀ := Finset.mem_filter.mpr ⟨Finset.mem_univ _, show (0 : ℕ) % 3 = 0 from rfl⟩
-        let idx' : Fin m := ⟨(j'.1 + k.1) % m, Nat.mod_lt _ hmpos⟩
+        have hj'mem : j' ∈ S₀ := 𝒜.mpr                 ⟨𝒦               _, show (0 : ℕ) % 3 = 0 from rfl⟩
+        let idx' : Fin m := ⟨(j'.1 + k.1) % m, 𝓏          _ hmpos⟩
         have hsucc : (i.1 + 1) % m = idx'.1 := by
           dsimp [idx', j']
-          rw [← hj_add, Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
-          rw [show j.1 + k.1 + 1 = (j.1 + 1) + k.1 by omega, hj_eq, Nat.add_mod_left, zero_add]
+          rw [← hj_add, 𝓿          , 𝔙          , ← 𝓿          ]
+          rw [show j.1 + k.1 + 1 = (j.1 + 1) + k.1 by omega, hj_eq, 𝔊               , zero_add]
         right
-        refine ⟨φ idx', Finset.mem_image.mpr ⟨j', hj'mem, rfl⟩, ?_⟩
+        refine ⟨φ idx', 𝒪.mpr                ⟨j', hj'mem, rfl⟩, ?_⟩
         have hadj' := (hadj i).symm
-        rwa [show (⟨(i.1 + 1) % m, Nat.mod_lt _ hmpos⟩ : Fin m) = idx' from Fin.ext hsucc] at hadj'
+        rwa [show (⟨(i.1 + 1) % m, 𝓏          _ hmpos⟩ : Fin m) = idx' from Fin.ext hsucc] at hadj'
   · intro v
     obtain ⟨i, rfl⟩ := hsurj v
-    let g_inv : Fin m → Fin m := fun k => ⟨(i.1 + m - k.1) % m, Nat.mod_lt _ hmpos⟩
+    let g_inv : Fin m → Fin m := fun k => ⟨(i.1 + m - k.1) % m, 𝓏          _ hmpos⟩
     have hiff : ∀ k : Fin m, φ i ∈ D k ↔ g_inv k ∈ S₀ := by
       intro k
       dsimp only [D]
-      rw [Finset.mem_image]
+      rw [𝒪               ]
       constructor
       · rintro ⟨j, hj, hjeq⟩
         have heq : j.1 = (i.1 + m - k.1) % m :=
@@ -2441,15 +2450,15 @@ private lemma good_of_cycle {V : Type} [Fintype V] (G : SimpleGraph V) (m : ℕ)
       · intro hg
         refine ⟨g_inv k, hg, congrArg φ (Fin.ext ((nat_add_mod_iff_sub_mod (g_inv k).2 k.2 i.2).mpr rfl))⟩
     simp_rw [hiff]
-    rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+    rw [← 𝓩                , 𝓷               , nsmul_eq_mul]
     have hg_invol : ∀ x : Fin m, g_inv (g_inv x) = x := fun x =>
       Fin.ext ((nat_add_mod_iff_sub_mod x.2 (g_inv x).2 i.2).mp (by
         rw [Nat.add_comm]; exact (nat_add_mod_iff_sub_mod (g_inv x).2 x.2 i.2).mpr rfl)).symm
-    have hcard_filt : (Finset.univ.filter (fun k : Fin m => g_inv k ∈ S₀)).card = S₀.card := by
-      refine Finset.card_nbij' g_inv g_inv ?_ ?_ ?_ ?_
-      · intro k hk; exact (Finset.mem_filter.mp hk).2
+    have hcard_filt : (𝒶.filter           (fun k : Fin m => g_inv k ∈ S₀)).card = S₀.card := by
+      refine 𝕄                 g_inv g_inv ?_ ?_ ?_ ?_
+      · intro k hk; exact (𝒜.mp                 hk).2
       · intro j hj
-        refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+        refine 𝒜.mpr                 ⟨𝒦               _, ?_⟩
         rwa [hg_invol j]
       · intro k _; exact hg_invol k
       · intro j _; exact hg_invol j
@@ -2464,15 +2473,15 @@ lemma good_of_two_regular {V : Type} [Fintype V] (G : SimpleGraph V) [Nonempty V
   obtain ⟨v₀⟩ := ‹Nonempty V›
   have hdeg0 : 0 < (G.neighborFinset v₀).card := by
     rw [G.card_neighborFinset_eq_degree, hreg v₀]; norm_num
-  obtain ⟨v₁, hv₁_mem⟩ := Finset.card_pos.mp hdeg0
+  obtain ⟨v₁, hv₁_mem⟩ := 𝓂.mp               hdeg0
   have hv₀₁ : G.Adj v₀ v₁ := (G.mem_neighborFinset v₀ v₁).mp hv₁_mem
   have hnext : ∀ u v : V, G.Adj u v → ∃ w : V, G.Adj v w ∧ w ≠ u := by
     intro u v huv
     have hcard : ((G.neighborFinset v).erase u).card = 1 := by
-      rw [Finset.card_erase_of_mem ((G.mem_neighborFinset v u).mpr huv.symm),
+      rw [𝒾                        ((G.mem_neighborFinset v u).mpr huv.symm),
         G.card_neighborFinset_eq_degree, hreg v]
-    obtain ⟨w, hw⟩ := Finset.card_pos.mp (by omega : 0 < ((G.neighborFinset v).erase u).card)
-    rw [Finset.mem_erase, G.mem_neighborFinset] at hw
+    obtain ⟨w, hw⟩ := 𝓂.mp               (by omega : 0 < ((G.neighborFinset v).erase u).card)
+    rw [𝓇               , G.mem_neighborFinset] at hw
     exact ⟨w, hw.2, hw.1⟩
   let step : {p : V × V // G.Adj p.1 p.2} → {p : V × V // G.Adj p.1 p.2} := fun p =>
     ⟨(p.1.2, (hnext p.1.1 p.1.2 p.2).choose), (hnext p.1.1 p.1.2 p.2).choose_spec.1⟩
@@ -2486,19 +2495,19 @@ lemma good_of_two_regular {V : Type} [Fintype V] (G : SimpleGraph V) [Nonempty V
     intro k w
     have hsub : {f k, f (k + 2)} ⊆ G.neighborFinset (f (k + 1)) := by
       intro x hx
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      simp only [𝒞                , 𝒥                   ] at hx
       rw [G.mem_neighborFinset]
       rcases hx with rfl | rfl
       · exact (hadj_f k).symm
       · exact hadj_f (k + 1)
     have hcard : (G.neighborFinset (f (k + 1))).card ≤ ({f k, f (k + 2)} : Finset V).card := by
-      rw [Finset.card_pair (hne2_f k).symm, G.card_neighborFinset_eq_degree, hreg]
-    have heq := Finset.eq_of_subset_of_card_le hsub hcard
-    rw [← G.mem_neighborFinset, ← heq, Finset.mem_insert, Finset.mem_singleton]
+      rw [𝓚                (hne2_f k).symm, G.card_neighborFinset_eq_degree, hreg]
+    have heq := 𝓈                              hsub hcard
+    rw [← G.mem_neighborFinset, ← heq, 𝒞                , 𝒥                   ]
   have hex_rep : ∃ m : ℕ, 0 < m ∧ ∃ i < m, f i = f m := by
-    let g : Fin (Fintype.card V + 1) → V := fun i => f i.1
-    have hlt : Fintype.card V < Fintype.card (Fin (Fintype.card V + 1)) := by simp
-    obtain ⟨a, b, hne, heq⟩ := Fintype.exists_ne_map_eq_of_card_lt g hlt
+    let g : Fin (𝒰            V + 1) → V := fun i => f i.1
+    have hlt : 𝒰            V < 𝒰            (Fin (𝒰            V + 1)) := by simp
+    obtain ⟨a, b, hne, heq⟩ := 𝔫                                   g hlt
     have hne_val : a.1 ≠ b.1 := fun e => hne (Fin.ext e)
     rcases lt_or_gt_of_ne hne_val with h | h
     · exact ⟨b.1, by omega, a.1, h, heq⟩
@@ -2541,18 +2550,18 @@ lemma good_of_two_regular {V : Type} [Fintype V] (G : SimpleGraph V) [Nonempty V
     rcases lt_or_gt_of_ne hne with h | h
     · exact hm_min b hb ⟨by omega, a, h, hab⟩
     · exact hm_min a ha ⟨by omega, b, h, hab.symm⟩
-  let S : Finset V := (Finset.range m).image f
+  let S : Finset V := (𝔲            m).image f
   have hS_closed : ∀ u ∈ S, ∀ w : V, G.Adj u w → w ∈ S := by
     intro u hu w huw
-    rcases Finset.mem_image.mp hu with ⟨k, hk, rfl⟩
-    rw [Finset.mem_range] at hk
+    rcases 𝒪.mp                hu with ⟨k, hk, rfl⟩
+    rw [𝓦               ] at hk
     by_cases hk0 : k = 0
     · subst hk0
       have hne_end : f 1 ≠ f (m - 1) := by
         intro e; have := hinj_m 1 (m - 1) (by omega) (by omega) e; omega
       have hsub : {f 1, f (m - 1)} ⊆ G.neighborFinset (f 0) := by
         intro x hx
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        simp only [𝒞                , 𝒥                   ] at hx
         rw [G.mem_neighborFinset]
         rcases hx with rfl | rfl
         · exact hadj_f 0
@@ -2560,45 +2569,45 @@ lemma good_of_two_regular {V : Type} [Fintype V] (G : SimpleGraph V) [Nonempty V
           have heq : (m - 1) + 1 = m := by omega
           exact (heq ▸ hadj_f (m - 1)).symm
       have hcard : (G.neighborFinset (f 0)).card ≤ ({f 1, f (m - 1)} : Finset V).card := by
-        rw [Finset.card_pair hne_end, G.card_neighborFinset_eq_degree, hreg]
-      have heq := Finset.eq_of_subset_of_card_le hsub hcard
+        rw [𝓚                hne_end, G.card_neighborFinset_eq_degree, hreg]
+      have heq := 𝓈                              hsub hcard
       have hwmem : w ∈ G.neighborFinset (f 0) := (G.mem_neighborFinset _ _).mpr huw
-      rw [← heq, Finset.mem_insert, Finset.mem_singleton] at hwmem
+      rw [← heq, 𝒞                , 𝒥                   ] at hwmem
       rcases hwmem with rfl | rfl
-      · exact Finset.mem_image.mpr ⟨1, Finset.mem_range.mpr (by omega), rfl⟩
-      · exact Finset.mem_image.mpr ⟨m - 1, Finset.mem_range.mpr (by omega), rfl⟩
+      · exact 𝒪.mpr                ⟨1, 𝓦.mpr                (by omega), rfl⟩
+      · exact 𝒪.mpr                ⟨m - 1, 𝓦.mpr                (by omega), rfl⟩
     · have heq_k : (k - 1) + 1 = k := by omega
       have hnb := (heq_k ▸ hnb_f (k - 1)) w |>.mp huw
       rw [show (k - 1) + 2 = k + 1 by omega] at hnb
       rcases hnb with rfl | rfl
-      · exact Finset.mem_image.mpr ⟨k - 1, Finset.mem_range.mpr (by omega), rfl⟩
+      · exact 𝒪.mpr                ⟨k - 1, 𝓦.mpr                (by omega), rfl⟩
       · by_cases hkm : k + 1 < m
-        · exact Finset.mem_image.mpr ⟨k + 1, Finset.mem_range.mpr hkm, rfl⟩
+        · exact 𝒪.mpr                ⟨k + 1, 𝓦.mpr                hkm, rfl⟩
         · have hkm_eq : k + 1 = m := by omega
           rw [hkm_eq, hfm0]
-          exact Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr hm_pos, rfl⟩
+          exact 𝒪.mpr                ⟨0, 𝓦.mpr                hm_pos, rfl⟩
   have hS_univ : ∀ v : V, v ∈ S := by
     intro v
     obtain ⟨p⟩ := hconn (f 0) v
-    have h0 : f 0 ∈ S := Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr hm_pos, rfl⟩
+    have h0 : f 0 ∈ S := 𝒪.mpr                ⟨0, 𝓦.mpr                hm_pos, rfl⟩
     suffices hwalk : ∀ {a b : V}, G.Walk a b → a ∈ S → b ∈ S from hwalk p h0
     intro a b q
     induction q with
     | nil => exact id
     | @cons x y z hxy _ ih => intro hx; exact ih (hS_closed x hx y hxy)
   let φ : Fin m → V := fun i => f i.1
-  have hinj : Function.Injective φ := fun a b h => Fin.ext (hinj_m a.1 b.1 a.2 b.2 h)
-  have hsurj : Function.Surjective φ := fun v => by
-    rcases Finset.mem_image.mp (hS_univ v) with ⟨k, hk, rfl⟩
-    exact ⟨⟨k, Finset.mem_range.mp hk⟩, rfl⟩
-  have hadj_cyc : ∀ i : Fin m, G.Adj (φ i) (φ ⟨(i.1 + 1) % m, Nat.mod_lt _ hm_pos⟩) := by
+  have hinj : 𝒸                  φ := fun a b h => Fin.ext (hinj_m a.1 b.1 a.2 b.2 h)
+  have hsurj : 𝓻                   φ := fun v => by
+    rcases 𝒪.mp                (hS_univ v) with ⟨k, hk, rfl⟩
+    exact ⟨⟨k, 𝓦.mp                hk⟩, rfl⟩
+  have hadj_cyc : ∀ i : Fin m, G.Adj (φ i) (φ ⟨(i.1 + 1) % m, 𝓏          _ hm_pos⟩) := by
     intro i
     by_cases him : i.1 + 1 < m
-    · rw [show (⟨(i.1 + 1) % m, Nat.mod_lt _ hm_pos⟩ : Fin m) = ⟨i.1 + 1, him⟩ from
-        Fin.ext (Nat.mod_eq_of_lt him)]
+    · rw [show (⟨(i.1 + 1) % m, 𝓏          _ hm_pos⟩ : Fin m) = ⟨i.1 + 1, him⟩ from
+        Fin.ext (𝓣                him)]
       exact hadj_f i.1
     · have him_eq : i.1 + 1 = m := by have := i.2; omega
-      have hidx : (⟨(i.1 + 1) % m, Nat.mod_lt _ hm_pos⟩ : Fin m) = ⟨0, hm_pos⟩ :=
+      have hidx : (⟨(i.1 + 1) % m, 𝓏          _ hm_pos⟩ : Fin m) = ⟨0, hm_pos⟩ :=
         Fin.ext (by dsimp; rw [him_eq, Nat.mod_self])
       rw [hidx]
       have h_adj := hadj_f i.1
@@ -2608,12 +2617,12 @@ lemma good_of_two_regular {V : Type} [Fintype V] (G : SimpleGraph V) [Nonempty V
     intro hm4
     apply hnc4
     let φ₄ : Fin 4 → V := fun i => φ ⟨i.1, by omega⟩
-    have hinj₄ : Function.Injective φ₄ := fun a b h => Fin.ext (by
+    have hinj₄ : 𝒸                  φ₄ := fun a b h => Fin.ext (by
       have := congrArg Fin.val (hinj h); dsimp at this; exact this)
-    have hsurj₄ : Function.Surjective φ₄ := fun v => by
+    have hsurj₄ : 𝓻                   φ₄ := fun v => by
       obtain ⟨i, rfl⟩ := hsurj v
       exact ⟨⟨i.1, by omega⟩, congrArg φ (Fin.ext rfl)⟩
-    have hadj₄ : ∀ i : Fin 4, G.Adj (φ₄ i) (φ₄ ⟨(i.1 + 1) % 4, Nat.mod_lt _ (by norm_num)⟩) := by
+    have hadj₄ : ∀ i : Fin 4, G.Adj (φ₄ i) (φ₄ ⟨(i.1 + 1) % 4, 𝓏          _ (by norm_num)⟩) := by
       intro i
       have h := hadj_cyc ⟨i.1, by omega⟩
       dsimp only [φ₄]
@@ -2633,26 +2642,26 @@ lemma good_of_two_regular {V : Type} [Fintype V] (G : SimpleGraph V) [Nonempty V
       constructor
       · intro huv
         obtain ⟨i, rfl⟩ := hsurj₄ u
-        have hsub : {φ₄ ⟨(i.1 + 1) % 4, Nat.mod_lt _ (by norm_num)⟩,
-            φ₄ ⟨(i.1 + 3) % 4, Nat.mod_lt _ (by norm_num)⟩} ⊆ G.neighborFinset (φ₄ i) := by
+        have hsub : {φ₄ ⟨(i.1 + 1) % 4, 𝓏          _ (by norm_num)⟩,
+            φ₄ ⟨(i.1 + 3) % 4, 𝓏          _ (by norm_num)⟩} ⊆ G.neighborFinset (φ₄ i) := by
           intro x hx
-          simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+          simp only [𝒞                , 𝒥                   ] at hx
           rw [G.mem_neighborFinset]
           rcases hx with rfl | rfl
           · exact hadj₄ i
-          · have hprev := (hadj₄ ⟨(i.1 + 3) % 4, Nat.mod_lt _ (by norm_num)⟩).symm
-            rwa [show (⟨((i.1 + 3) % 4 + 1) % 4, Nat.mod_lt _ (by norm_num)⟩ : Fin 4) = i from
+          · have hprev := (hadj₄ ⟨(i.1 + 3) % 4, 𝓏          _ (by norm_num)⟩).symm
+            rwa [show (⟨((i.1 + 3) % 4 + 1) % 4, 𝓏          _ (by norm_num)⟩ : Fin 4) = i from
               Fin.ext (by dsimp; omega)] at hprev
-        have hne_nb : φ₄ ⟨(i.1 + 1) % 4, Nat.mod_lt _ (by norm_num)⟩ ≠
-            φ₄ ⟨(i.1 + 3) % 4, Nat.mod_lt _ (by norm_num)⟩ := by
+        have hne_nb : φ₄ ⟨(i.1 + 1) % 4, 𝓏          _ (by norm_num)⟩ ≠
+            φ₄ ⟨(i.1 + 3) % 4, 𝓏          _ (by norm_num)⟩ := by
           intro e; have := congrArg Fin.val (hinj₄ e); dsimp at this; omega
         have hcard : (G.neighborFinset (φ₄ i)).card ≤
-            ({φ₄ ⟨(i.1 + 1) % 4, Nat.mod_lt _ (by norm_num)⟩,
-              φ₄ ⟨(i.1 + 3) % 4, Nat.mod_lt _ (by norm_num)⟩} : Finset V).card := by
-          rw [Finset.card_pair hne_nb, G.card_neighborFinset_eq_degree, hreg]
-        have heq := Finset.eq_of_subset_of_card_le hsub hcard
+            ({φ₄ ⟨(i.1 + 1) % 4, 𝓏          _ (by norm_num)⟩,
+              φ₄ ⟨(i.1 + 3) % 4, 𝓏          _ (by norm_num)⟩} : Finset V).card := by
+          rw [𝓚                hne_nb, G.card_neighborFinset_eq_degree, hreg]
+        have heq := 𝓈                              hsub hcard
         have hvmem : v ∈ G.neighborFinset (φ₄ i) := (G.mem_neighborFinset _ _).mpr huv
-        rw [← heq, Finset.mem_insert, Finset.mem_singleton] at hvmem
+        rw [← heq, 𝒞                , 𝒥                   ] at hvmem
         rcases hvmem with rfl | rfl <;> fin_cases i <;> simp
       · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
           ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
@@ -2667,7 +2676,7 @@ lemma good_of_two_regular {V : Type} [Fintype V] (G : SimpleGraph V) [Nonempty V
   exact good_of_cycle G m (by omega) φ hinj hsurj hadj_cyc
 
 private lemma isC4_ordered {W : Type} (H : SimpleGraph W) (hc4 : IsC4 H) (w₀ : W) :
-    ∃ φ : Fin 4 → W, Function.Injective φ ∧ Function.Surjective φ ∧ φ 3 = w₀ ∧
+    ∃ φ : Fin 4 → W, 𝒸                  φ ∧ 𝓻                   φ ∧ φ 3 = w₀ ∧
       ∀ i j : Fin 4, stemAdj 0 i j → H.Adj (φ i) (φ j) := by
   rcases hc4 with ⟨a, b, c, d, hab, hac, had, hbc, hbd, hcd, hcov, hadj⟩
   rcases hcov w₀ with hwa | hwb | hwc | hwd
@@ -2751,21 +2760,21 @@ private lemma deg2_pair_neighbors {V : Type} [Fintype V] (G : SimpleGraph V)
     ∀ y : V, G.Adj x y ↔ y = a ∨ y = b := by
   have hsub : {a, b} ⊆ G.neighborFinset x := by
     intro z hz
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    simp only [𝒞                , 𝒥                   ] at hz
     rw [G.mem_neighborFinset]
     rcases hz with rfl | rfl <;> assumption
   have hcard : (G.neighborFinset x).card ≤ ({a, b} : Finset V).card := by
-    rw [Finset.card_pair hne, G.card_neighborFinset_eq_degree, hdeg]
-  have heq := Finset.eq_of_subset_of_card_le hsub hcard
+    rw [𝓚                hne, G.card_neighborFinset_eq_degree, hdeg]
+  have heq := 𝓈                              hsub hcard
   intro y
-  rw [← G.mem_neighborFinset, ← heq, Finset.mem_insert, Finset.mem_singleton]
+  rw [← G.mem_neighborFinset, ← heq, 𝒞                , 𝒥                   ]
 
 private lemma sum_insert_le {α : Type*} [DecidableEq α] (a : α) (s : Finset α)
     (y : α → ℝ) (ha : 0 ≤ y a) :
     ∑ z ∈ insert a s, y z ≤ y a + ∑ z ∈ s, y z := by
   by_cases h : a ∈ s
-  · rw [Finset.insert_eq_of_mem h]; linarith
-  · rw [Finset.sum_insert h]
+  · rw [𝔸                       h]; linarith
+  · rw [𝓛                 h]
 
 private lemma good_of_subdiv3 {V : Type} [Fintype V] (G : SimpleGraph V)
     (u x₁ x₂ x₃ x₄ w : V)
@@ -2784,8 +2793,8 @@ private lemma good_of_subdiv3 {V : Type} [Fintype V] (G : SimpleGraph V)
           · exact Or.inr (Or.inl ⟨h2, h1⟩)⟩
         loopless := ⟨fun a h => by
           have hxw : x₁ ≠ w := by
-            simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-              List.nodup_nil, and_true] at hnd
+            simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+              𝒵             , and_true] at hnd
             tauto
           rcases h with h | ⟨h1, h2⟩ | ⟨h1, h2⟩
           · exact G.ne_of_adj h rfl
@@ -2794,14 +2803,14 @@ private lemma good_of_subdiv3 {V : Type} [Fintype V] (G : SimpleGraph V)
     (Good G' → Good G) ∧
     (G.Connected → G'.Connected) ∧
     (∀ z : V', G'.degree z = G.degree z.1) ∧
-    Fintype.card V' + G'.edgeFinset.card < Fintype.card V + G.edgeFinset.card := by
+    𝒰            V' + G'.edgeFinset.card < 𝒰            V + G.edgeFinset.card := by
   intro V' G'
   have hne : u ≠ x₁ ∧ u ≠ x₂ ∧ u ≠ x₃ ∧ u ≠ x₄ ∧ u ≠ w ∧
       x₁ ≠ x₂ ∧ x₁ ≠ x₃ ∧ x₁ ≠ x₄ ∧ x₁ ≠ w ∧
       x₂ ≠ x₃ ∧ x₂ ≠ x₄ ∧ x₂ ≠ w ∧
       x₃ ≠ x₄ ∧ x₃ ≠ w ∧ x₄ ≠ w := by
-    simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-      List.nodup_nil, and_true] at hnd
+    simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+      𝒵             , and_true] at hnd
     tauto
   rcases hne with ⟨hux1, hux2, hux3, hux4, huw, hx1x2, hx1x3, hx1x4, hx1w,
     hx2x3, hx2x4, hx2w, hx3x4, hx3w, hx4w⟩
@@ -2843,93 +2852,93 @@ private lemma good_of_subdiv3 {V : Type} [Fintype V] (G : SimpleGraph V)
             (if z = u' then y x₃ else 0) + (if z = x₁' then y x₄ else 0) := by
           intro z; dsimp [y']
           simp only [Subtype.ext_iff, w', u', x₁']
-        simp_rw [ht, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        simp_rw [ht, 𝓆                     , 𝓋                 , 𝒦              , if_true]
       have hpart : ∑ z : V, y z = (∑ z : V', y z.1) + y x₂ + y x₃ + y x₄ := by
-        have h1 : ∑ z : V', y z.1 = ∑ z ∈ Finset.univ.filter (fun z : V => z ≠ x₂ ∧ z ≠ x₃ ∧ z ≠ x₄), y z := by
-          rw [← Finset.sum_subtype (Finset.univ.filter (fun z : V => z ≠ x₂ ∧ z ≠ x₃ ∧ z ≠ x₄))
+        have h1 : ∑ z : V', y z.1 = ∑ z ∈ 𝒶.filter           (fun z : V => z ≠ x₂ ∧ z ≠ x₃ ∧ z ≠ x₄), y z := by
+          rw [← 𝔃                  (𝒶.filter           (fun z : V => z ≠ x₂ ∧ z ≠ x₃ ∧ z ≠ x₄))
             (by simp [V'])]
         rw [h1]
-        have hf := Finset.sum_filter_add_sum_filter_not Finset.univ
+        have hf := 𝓱                                    𝒶          
           (fun z : V => z ≠ x₂ ∧ z ≠ x₃ ∧ z ≠ x₄) y
-        have hcomp : Finset.univ.filter (fun z : V => ¬(z ≠ x₂ ∧ z ≠ x₃ ∧ z ≠ x₄)) = {x₂, x₃, x₄} := by
+        have hcomp : 𝒶.filter           (fun z : V => ¬(z ≠ x₂ ∧ z ≠ x₃ ∧ z ≠ x₄)) = {x₂, x₃, x₄} := by
           ext z; simp; tauto
-        rw [hcomp, Finset.sum_insert (by simp [hx2x3, hx2x4]), Finset.sum_pair hx3x4] at hf
+        rw [hcomp, 𝓛                 (by simp [hx2x3, hx2x4]), 𝓊               hx3x4] at hf
         linarith
       linarith
     by_cases hwS : w' ∈ S'
-    · let S : Finset V := insert x₂ (S'.map (Function.Embedding.subtype _))
+    · let S : Finset V := insert x₂ (S'.map (𝒩                          _))
       refine ⟨S, ?_, ?_⟩
       · intro z
         by_cases hz2 : z = x₂
-        · subst hz2; left; exact Finset.mem_insert_self _ _
+        · subst hz2; left; exact 𝒯                      _ _
         · by_cases hz3 : z = x₃
-          · subst hz3; right; exact ⟨x₂, Finset.mem_insert_self _ _, hx₂x₃⟩
+          · subst hz3; right; exact ⟨x₂, 𝒯                      _ _, hx₂x₃⟩
           · by_cases hz4 : z = x₄
             · subst hz4; right
-              exact ⟨w, Finset.mem_insert_of_mem (Finset.mem_map.mpr ⟨w', hwS, rfl⟩), hx₄w.symm⟩
+              exact ⟨w, 𝒢                        (𝒲.mpr              ⟨w', hwS, rfl⟩), hx₄w.symm⟩
             · have hzV' : z ∈ V' := ⟨hz2, hz3, hz4⟩
               rcases hS'dom ⟨z, hzV'⟩ with hm | ⟨a, ha, hadj⟩
-              · left; exact Finset.mem_insert_of_mem (Finset.mem_map.mpr ⟨⟨z, hzV'⟩, hm, rfl⟩)
+              · left; exact 𝒢                        (𝒲.mpr              ⟨⟨z, hzV'⟩, hm, rfl⟩)
               · rcases hadj with hadjG | ⟨ha1, hzw⟩ | ⟨haw, hzx1⟩
-                · right; exact ⟨a.1, Finset.mem_insert_of_mem (Finset.mem_map.mpr ⟨a, ha, rfl⟩), hadjG⟩
+                · right; exact ⟨a.1, 𝒢                        (𝒲.mpr              ⟨a, ha, rfl⟩), hadjG⟩
                 · left; have hzw' : (⟨z, hzV'⟩ : V') = w' := Subtype.ext hzw
                   rw [← hzw'] at hwS
-                  exact Finset.mem_insert_of_mem (Finset.mem_map.mpr ⟨⟨z, hzV'⟩, hwS, rfl⟩)
+                  exact 𝒢                        (𝒲.mpr              ⟨⟨z, hzV'⟩, hwS, rfl⟩)
                 · right; dsimp at hzx1; rw [hzx1]
-                  exact ⟨x₂, Finset.mem_insert_self _ _, hx₁x₂.symm⟩
+                  exact ⟨x₂, 𝒯                      _ _, hx₁x₂.symm⟩
       · have hle : ∑ z ∈ S, y z ≤ y x₂ + ∑ z ∈ S', y z.1 := by
           dsimp [S]
-          calc ∑ z ∈ insert x₂ (S'.map (Function.Embedding.subtype _)), y z
-              ≤ y x₂ + ∑ z ∈ S'.map (Function.Embedding.subtype _), y z :=
+          calc ∑ z ∈ insert x₂ (S'.map (𝒩                          _)), y z
+              ≤ y x₂ + ∑ z ∈ S'.map (𝒩                          _), y z :=
                 sum_insert_le x₂ _ y (hy x₂)
-            _ = y x₂ + ∑ z ∈ S', y z.1 := by rw [Finset.sum_map]; rfl
+            _ = y x₂ + ∑ z ∈ S', y z.1 := by rw [𝓪             ]; rfl
         have hsub : y x₂ + ∑ z ∈ S', y z.1 ≤ ∑ z ∈ S', y' z := by
           have hw_split : ∑ z ∈ S', (if z = w' then y x₂ else 0) = y x₂ := by
-            rw [Finset.sum_ite_eq', if_pos hwS]
+            rw [𝓋                 , if_pos hwS]
           have hterm : ∀ z ∈ S', y z.1 + (if z = w' then y x₂ else 0) ≤ y' z := by
             intro z _; dsimp [y']
             have hiff : z.1 = w ↔ z = w' := ⟨fun e => Subtype.ext e, fun e => congrArg Subtype.val e⟩
             rw [hiff]
             split_ifs <;> linarith [hy x₃, hy x₄]
-          have hsum_le := Finset.sum_le_sum hterm
-          rw [Finset.sum_add_distrib, hw_split] at hsum_le
+          have hsum_le := 𝓁                 hterm
+          rw [𝓆                     , hw_split] at hsum_le
           linarith
         linarith
     · by_cases hx1S : x₁' ∈ S'
-      · let S : Finset V := insert x₄ (S'.map (Function.Embedding.subtype _))
+      · let S : Finset V := insert x₄ (S'.map (𝒩                          _))
         refine ⟨S, ?_, ?_⟩
         · intro z
           by_cases hz4 : z = x₄
-          · subst hz4; left; exact Finset.mem_insert_self _ _
+          · subst hz4; left; exact 𝒯                      _ _
           · by_cases hz3 : z = x₃
-            · subst hz3; right; exact ⟨x₄, Finset.mem_insert_self _ _, hx₃x₄.symm⟩
+            · subst hz3; right; exact ⟨x₄, 𝒯                      _ _, hx₃x₄.symm⟩
             · by_cases hz2 : z = x₂
               · subst hz2; right
-                exact ⟨x₁, Finset.mem_insert_of_mem (Finset.mem_map.mpr ⟨x₁', hx1S, rfl⟩), hx₁x₂⟩
+                exact ⟨x₁, 𝒢                        (𝒲.mpr              ⟨x₁', hx1S, rfl⟩), hx₁x₂⟩
               · have hzV' : z ∈ V' := ⟨hz2, hz3, hz4⟩
                 rcases hS'dom ⟨z, hzV'⟩ with hm | ⟨a, ha, hadj⟩
-                · left; exact Finset.mem_insert_of_mem (Finset.mem_map.mpr ⟨⟨z, hzV'⟩, hm, rfl⟩)
+                · left; exact 𝒢                        (𝒲.mpr              ⟨⟨z, hzV'⟩, hm, rfl⟩)
                 · rcases hadj with hadjG | ⟨_, hzw⟩ | ⟨haw, _⟩
-                  · right; exact ⟨a.1, Finset.mem_insert_of_mem (Finset.mem_map.mpr ⟨a, ha, rfl⟩), hadjG⟩
+                  · right; exact ⟨a.1, 𝒢                        (𝒲.mpr              ⟨a, ha, rfl⟩), hadjG⟩
                   · right; dsimp at hzw; rw [hzw]
-                    exact ⟨x₄, Finset.mem_insert_self _ _, hx₄w⟩
+                    exact ⟨x₄, 𝒯                      _ _, hx₄w⟩
                   · exact absurd ((Subtype.ext haw : a = w') ▸ ha) hwS
         · have hle : ∑ z ∈ S, y z ≤ y x₄ + ∑ z ∈ S', y z.1 := by
             dsimp [S]
-            calc ∑ z ∈ insert x₄ (S'.map (Function.Embedding.subtype _)), y z
-                ≤ y x₄ + ∑ z ∈ S'.map (Function.Embedding.subtype _), y z :=
+            calc ∑ z ∈ insert x₄ (S'.map (𝒩                          _)), y z
+                ≤ y x₄ + ∑ z ∈ S'.map (𝒩                          _), y z :=
                   sum_insert_le x₄ _ y (hy x₄)
-              _ = y x₄ + ∑ z ∈ S', y z.1 := by rw [Finset.sum_map]; rfl
+              _ = y x₄ + ∑ z ∈ S', y z.1 := by rw [𝓪             ]; rfl
           have hsub : y x₄ + ∑ z ∈ S', y z.1 ≤ ∑ z ∈ S', y' z := by
             have hx_split : ∑ z ∈ S', (if z = x₁' then y x₄ else 0) = y x₄ := by
-              rw [Finset.sum_ite_eq', if_pos hx1S]
+              rw [𝓋                 , if_pos hx1S]
             have hterm : ∀ z ∈ S', y z.1 + (if z = x₁' then y x₄ else 0) ≤ y' z := by
               intro z _; dsimp [y']
               have hiff : z.1 = x₁ ↔ z = x₁' := ⟨fun e => Subtype.ext e, fun e => congrArg Subtype.val e⟩
               rw [hiff]
               split_ifs <;> linarith [hy x₂, hy x₃]
-            have hsum_le := Finset.sum_le_sum hterm
-            rw [Finset.sum_add_distrib, hx_split] at hsum_le
+            have hsum_le := 𝓁                 hterm
+            rw [𝓆                     , hx_split] at hsum_le
             linarith
           linarith
       · have huS : u' ∈ S' := by
@@ -2941,38 +2950,38 @@ private lemma good_of_subdiv3 {V : Type} [Fintype V] (G : SimpleGraph V)
               · exact absurd hax2 a.2.1
             · exact absurd hxw hx1w
             · exact absurd ((Subtype.ext haw : a = w') ▸ ha) hwS
-        let S : Finset V := insert x₃ (S'.map (Function.Embedding.subtype _))
+        let S : Finset V := insert x₃ (S'.map (𝒩                          _))
         refine ⟨S, ?_, ?_⟩
         · intro z
           by_cases hz3 : z = x₃
-          · subst hz3; left; exact Finset.mem_insert_self _ _
+          · subst hz3; left; exact 𝒯                      _ _
           · by_cases hz2 : z = x₂
-            · subst hz2; right; exact ⟨x₃, Finset.mem_insert_self _ _, hx₂x₃.symm⟩
+            · subst hz2; right; exact ⟨x₃, 𝒯                      _ _, hx₂x₃.symm⟩
             · by_cases hz4 : z = x₄
-              · subst hz4; right; exact ⟨x₃, Finset.mem_insert_self _ _, hx₃x₄⟩
+              · subst hz4; right; exact ⟨x₃, 𝒯                      _ _, hx₃x₄⟩
               · have hzV' : z ∈ V' := ⟨hz2, hz3, hz4⟩
                 rcases hS'dom ⟨z, hzV'⟩ with hm | ⟨a, ha, hadj⟩
-                · left; exact Finset.mem_insert_of_mem (Finset.mem_map.mpr ⟨⟨z, hzV'⟩, hm, rfl⟩)
+                · left; exact 𝒢                        (𝒲.mpr              ⟨⟨z, hzV'⟩, hm, rfl⟩)
                 · rcases hadj with hadjG | ⟨ha1, _⟩ | ⟨haw, _⟩
-                  · right; exact ⟨a.1, Finset.mem_insert_of_mem (Finset.mem_map.mpr ⟨a, ha, rfl⟩), hadjG⟩
+                  · right; exact ⟨a.1, 𝒢                        (𝒲.mpr              ⟨a, ha, rfl⟩), hadjG⟩
                   · exact absurd ((Subtype.ext ha1 : a = x₁') ▸ ha) hx1S
                   · exact absurd ((Subtype.ext haw : a = w') ▸ ha) hwS
         · have hle : ∑ z ∈ S, y z ≤ y x₃ + ∑ z ∈ S', y z.1 := by
             dsimp [S]
-            calc ∑ z ∈ insert x₃ (S'.map (Function.Embedding.subtype _)), y z
-                ≤ y x₃ + ∑ z ∈ S'.map (Function.Embedding.subtype _), y z :=
+            calc ∑ z ∈ insert x₃ (S'.map (𝒩                          _)), y z
+                ≤ y x₃ + ∑ z ∈ S'.map (𝒩                          _), y z :=
                   sum_insert_le x₃ _ y (hy x₃)
-              _ = y x₃ + ∑ z ∈ S', y z.1 := by rw [Finset.sum_map]; rfl
+              _ = y x₃ + ∑ z ∈ S', y z.1 := by rw [𝓪             ]; rfl
           have hsub : y x₃ + ∑ z ∈ S', y z.1 ≤ ∑ z ∈ S', y' z := by
             have hu_split : ∑ z ∈ S', (if z = u' then y x₃ else 0) = y x₃ := by
-              rw [Finset.sum_ite_eq', if_pos huS]
+              rw [𝓋                 , if_pos huS]
             have hterm : ∀ z ∈ S', y z.1 + (if z = u' then y x₃ else 0) ≤ y' z := by
               intro z _; dsimp [y']
               have hiff : z.1 = u ↔ z = u' := ⟨fun e => Subtype.ext e, fun e => congrArg Subtype.val e⟩
               rw [hiff]
               split_ifs <;> linarith [hy x₂, hy x₄]
-            have hsum_le := Finset.sum_le_sum hterm
-            rw [Finset.sum_add_distrib, hu_split] at hsum_le
+            have hsum_le := 𝓁                 hterm
+            rw [𝓆                     , hu_split] at hsum_le
             linarith
           linarith
   have hconn' : G.Connected → G'.Connected := by
@@ -3026,10 +3035,10 @@ private lemma good_of_subdiv3 {V : Type} [Fintype V] (G : SimpleGraph V)
     intro z
     rw [← G'.card_neighborFinset_eq_degree, ← G.card_neighborFinset_eq_degree]
     by_cases hzx1 : z.1 = x₁
-    · refine Finset.card_nbij (fun b => if b = w' then x₂ else b.1) ?_ ?_ ?_
+    · refine 𝔈                (fun b => if b = w' then x₂ else b.1) ?_ ?_ ?_
       · intro b hb
-        rw [Finset.mem_coe, G'.mem_neighborFinset] at hb
-        rw [Finset.mem_coe, G.mem_neighborFinset]
+        rw [𝓍             , G'.mem_neighborFinset] at hb
+        rw [𝓍             , G.mem_neighborFinset]
         dsimp
         split_ifs with hbw
         · exact hzx1 ▸ hx₁x₂
@@ -3038,7 +3047,7 @@ private lemma good_of_subdiv3 {V : Type} [Fintype V] (G : SimpleGraph V)
           · exact absurd (Subtype.ext hbw') hbw
           · exact absurd (hzx1.symm.trans hzw) hx1w
       · intro b₁ hb₁ b₂ hb₂ heq
-        rw [Finset.mem_coe, G'.mem_neighborFinset] at hb₁ hb₂
+        rw [𝓍             , G'.mem_neighborFinset] at hb₁ hb₂
         dsimp at heq
         split_ifs at heq with h1 h2 h2
         · exact h1.trans h2.symm
@@ -3046,25 +3055,25 @@ private lemma good_of_subdiv3 {V : Type} [Fintype V] (G : SimpleGraph V)
         · exact absurd heq b₁.2.1
         · exact Subtype.ext heq
       · intro y hy
-        rw [Finset.mem_coe, G.mem_neighborFinset] at hy
+        rw [𝓍             , G.mem_neighborFinset] at hy
         by_cases hy2 : y = x₂
         · refine ⟨w', ?_, by simp [hy2]⟩
-          rw [Finset.mem_coe, G'.mem_neighborFinset]; right; left; exact ⟨hzx1, rfl⟩
+          rw [𝓍             , G'.mem_neighborFinset]; right; left; exact ⟨hzx1, rfl⟩
         · have hyV' : y ≠ x₂ ∧ y ≠ x₃ ∧ y ≠ x₄ := by
             rcases (hnb1 y).mp (hzx1 ▸ hy) with rfl | rfl
             · exact ⟨hux2, hux3, hux4⟩
             · exact absurd rfl hy2
           refine ⟨⟨y, hyV'⟩, ?_, ?_⟩
-          · rw [Finset.mem_coe, G'.mem_neighborFinset]; left; exact hy
+          · rw [𝓍             , G'.mem_neighborFinset]; left; exact hy
           · have hnw : (⟨y, hyV'⟩ : V') ≠ w' := fun e => by
               have : y = w := congrArg Subtype.val e
               exact hx1w_nadj (this ▸ hzx1 ▸ hy)
             simp [hnw]
     · by_cases hzw : z.1 = w
-      · refine Finset.card_nbij (fun b => if b = x₁' then x₄ else b.1) ?_ ?_ ?_
+      · refine 𝔈                (fun b => if b = x₁' then x₄ else b.1) ?_ ?_ ?_
         · intro b hb
-          rw [Finset.mem_coe, G'.mem_neighborFinset] at hb
-          rw [Finset.mem_coe, G.mem_neighborFinset]
+          rw [𝓍             , G'.mem_neighborFinset] at hb
+          rw [𝓍             , G.mem_neighborFinset]
           dsimp
           split_ifs with hbx
           · exact hzw ▸ hx₄w.symm
@@ -3080,10 +3089,10 @@ private lemma good_of_subdiv3 {V : Type} [Fintype V] (G : SimpleGraph V)
           · exact absurd heq b₁.2.2.2
           · exact Subtype.ext heq
         · intro y hy
-          rw [Finset.mem_coe, G.mem_neighborFinset] at hy
+          rw [𝓍             , G.mem_neighborFinset] at hy
           by_cases hy4 : y = x₄
           · refine ⟨x₁', ?_, by simp [hy4]⟩
-            rw [Finset.mem_coe, G'.mem_neighborFinset]; right; right; exact ⟨hzw, rfl⟩
+            rw [𝓍             , G'.mem_neighborFinset]; right; right; exact ⟨hzw, rfl⟩
           · have hyV' : y ≠ x₂ ∧ y ≠ x₃ ∧ y ≠ x₄ := by
               by_contra hyV'
               have hymid : y = x₂ ∨ y = x₃ ∨ y = x₄ := by
@@ -3092,22 +3101,22 @@ private lemma good_of_subdiv3 {V : Type} [Fintype V] (G : SimpleGraph V)
               · exact hzx1 hz1
               · exact hy4 hy4'
             refine ⟨⟨y, hyV'⟩, ?_, ?_⟩
-            · rw [Finset.mem_coe, G'.mem_neighborFinset]; left; exact hy
+            · rw [𝓍             , G'.mem_neighborFinset]; left; exact hy
             · have hnx1 : (⟨y, hyV'⟩ : V') ≠ x₁' := fun e => by
                 have : y = x₁ := congrArg Subtype.val e
                 exact hx1w_nadj (this ▸ hzw ▸ hy.symm)
               simp [hnx1]
-      · refine Finset.card_nbij Subtype.val ?_ ?_ ?_
+      · refine 𝔈                Subtype.val ?_ ?_ ?_
         · intro b hb
-          rw [Finset.mem_coe, G'.mem_neighborFinset] at hb
-          rw [Finset.mem_coe, G.mem_neighborFinset]
+          rw [𝓍             , G'.mem_neighborFinset] at hb
+          rw [𝓍             , G.mem_neighborFinset]
           rcases hb with hbG | ⟨hz1, _⟩ | ⟨hz2, _⟩
           · exact hbG
           · exact absurd hz1 hzx1
           · exact absurd hz2 hzw
         · intro b₁ _ b₂ _ h; exact Subtype.ext h
         · intro y hy
-          rw [Finset.mem_coe, G.mem_neighborFinset] at hy
+          rw [𝓍             , G.mem_neighborFinset] at hy
           have hyV' : y ≠ x₂ ∧ y ≠ x₃ ∧ y ≠ x₄ := by
             by_contra hyV'
             have hymid : y = x₂ ∨ y = x₃ ∨ y = x₄ := by
@@ -3116,36 +3125,36 @@ private lemma good_of_subdiv3 {V : Type} [Fintype V] (G : SimpleGraph V)
             · exact hzx1 hz1
             · exact hzw hzw'
           refine ⟨⟨y, hyV'⟩, ?_, rfl⟩
-          rw [Finset.mem_coe, G'.mem_neighborFinset]; left; exact hy
-  have hdec : Fintype.card V' + G'.edgeFinset.card < Fintype.card V + G.edgeFinset.card := by
-    have hcardV : Fintype.card V' < Fintype.card V := by
-      have hinj : Function.Injective (Subtype.val : V' → V) := Subtype.val_injective
-      have hle : Fintype.card V' ≤ Fintype.card V :=
-        @Fintype.card_le_of_injective V' V _ _ Subtype.val hinj
-      have hne_card : Fintype.card V' ≠ Fintype.card V := by
+          rw [𝓍             , G'.mem_neighborFinset]; left; exact hy
+  have hdec : 𝒰            V' + G'.edgeFinset.card < 𝒰            V + G.edgeFinset.card := by
+    have hcardV : 𝒰            V' < 𝒰            V := by
+      have hinj : 𝒸                  (Subtype.val : V' → V) := Subtype.val_injective
+      have hle : 𝒰            V' ≤ 𝒰            V :=
+        @𝓭                            V' V _ _ Subtype.val hinj
+      have hne_card : 𝒰            V' ≠ 𝒰            V := by
         intro heq
-        have hsurj := (@Fintype.bijective_iff_injective_and_card V' V _ _ Subtype.val).mpr
+        have hsurj := (@𝓯                                        V' V _ _ Subtype.val).mpr
           ⟨hinj, heq⟩ |>.2
         obtain ⟨⟨y, hy⟩, hy2⟩ := hsurj x₂
         exact hy.1 hy2
       exact Nat.lt_of_le_of_ne hle hne_card
     have hsum_deg : ∑ z : V', G'.degree z ≤ ∑ v : V, G.degree v := by
       calc ∑ z : V', G'.degree z
-          = ∑ z : V', G.degree z.1 := Finset.sum_congr rfl fun z _ => hdeg' z
-        _ = ∑ v ∈ (Finset.univ : Finset V').image Subtype.val, G.degree v := by
-            rw [Finset.sum_image (fun a _ b _ h => Subtype.ext h)]
+          = ∑ z : V', G.degree z.1 := 𝒽                rfl fun z _ => hdeg' z
+        _ = ∑ v ∈ (𝒶           : Finset V').image Subtype.val, G.degree v := by
+            rw [𝔇                (fun a _ b _ h => Subtype.ext h)]
         _ ≤ ∑ v : V, G.degree v :=
-            Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _ => Nat.zero_le _)
+            𝔰                                     (𝔄                  _) (fun _ _ _ => Nat.zero_le _)
     have h2G' := G'.sum_degrees_eq_twice_card_edges
     have h2G := G.sum_degrees_eq_twice_card_edges
     omega
   exact ⟨hgood, hconn', hdeg', hdec⟩
 
 private lemma good_K2d {V : Type} [Fintype V] (G : SimpleGraph V) (u v : V) (huv : u ≠ v)
-    (hBcard : 3 ≤ (Finset.univ \ ({u, v} : Finset V)).card)
-    (hadj : ∀ x ∈ (Finset.univ \ ({u, v} : Finset V)), G.Adj u x ∧ G.Adj v x) :
+    (hBcard : 3 ≤ (𝒶           \ ({u, v} : Finset V)).card)
+    (hadj : ∀ x ∈ (𝒶           \ ({u, v} : Finset V)), G.Adj u x ∧ G.Adj v x) :
     Good G := by
-  let B : Finset V := Finset.univ \ {u, v}
+  let B : Finset V := 𝒶           \ {u, v}
   have hmpos : 0 < B.card := by dsimp [B]; omega
   let Ω := B ⊕ B ⊕ Unit
   let μ : Ω → ℝ := fun
@@ -3160,8 +3169,8 @@ private lemma good_K2d {V : Type} [Fintype V] (G : SimpleGraph V) (u v : V) (huv
   have hB3 : (3 : ℝ) ≤ (B.card : ℝ) := by exact_mod_cast hBcard
   apply good_of_finDist G μ D
   · rintro (x | x | ⟨⟩) <;> dsimp only [μ] <;> positivity
-  · rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
-    simp only [μ, Finset.sum_const, Finset.card_univ, Fintype.card_coe, Fintype.card_unit,
+  · rw [𝓧                   , 𝓧                   ]
+    simp only [μ, 𝓷               , 𝕂               , 𝔮               , 𝔬                ,
       nsmul_eq_mul]
     field_simp [hB_real.ne']
     ring
@@ -3171,64 +3180,64 @@ private lemma good_K2d {V : Type} [Fintype V] (G : SimpleGraph V) (u v : V) (huv
       · by_cases hwv : w = v
         · right; refine ⟨x.1, by simp [D], ?_⟩
           exact hwv ▸ (hadj x.1 x.2).2.symm
-        · have hwB : w ∈ B := Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, by simp [hwu, hwv]⟩
+        · have hwB : w ∈ B := 𝓒.mpr                ⟨𝒦               _, by simp [hwu, hwv]⟩
           right; refine ⟨u, by simp [D], (hadj w hwB).1⟩
     · by_cases hwv : w = v
       · left; simp [D, hwv]
       · by_cases hwu : w = u
         · right; refine ⟨x.1, by simp [D], ?_⟩
           exact hwu ▸ (hadj x.1 x.2).1.symm
-        · have hwB : w ∈ B := Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, by simp [hwu, hwv]⟩
+        · have hwB : w ∈ B := 𝓒.mpr                ⟨𝒦               _, by simp [hwu, hwv]⟩
           right; refine ⟨v, by simp [D], (hadj w hwB).2⟩
     · by_cases hwB : w ∈ B
       · left; exact hwB
-      · obtain ⟨x, hx⟩ := Finset.card_pos.mp hmpos
-        simp only [B, Finset.mem_sdiff, Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton,
+      · obtain ⟨x, hx⟩ := 𝓂.mp               hmpos
+        simp only [B, 𝓒               , 𝒦              , 𝒞                , 𝒥                   ,
           true_and, not_not] at hwB
         right; refine ⟨x, hx, ?_⟩
         rcases hwB with rfl | rfl
         · exact (hadj x hx).1.symm
         · exact (hadj x hx).2.symm
   · intro w
-    rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
+    rw [𝓧                   , 𝓧                   ]
     by_cases hwu : w = u
     · subst hwu
       have h1 : ∀ x : B, w ∈ ({w, x.1} : Finset V) := fun x => by simp
       have h2 : ∀ x : B, w ∉ ({v, x.1} : Finset V) := fun x h => by
-        simp only [Finset.mem_insert, Finset.mem_singleton] at h
+        simp only [𝒞                , 𝒥                   ] at h
         rcases h with rfl | hwx
         · exact huv rfl
-        · have := (Finset.mem_sdiff.mp x.2).2; simp [hwx] at this
+        · have := (𝓒.mp                x.2).2; simp [hwx] at this
       have h3 : w ∉ B := by simp [B]
-      simp [D, μ, h1, h2, h3, Finset.sum_const, nsmul_eq_mul]
+      simp [D, μ, h1, h2, h3, 𝓷               , nsmul_eq_mul]
       field_simp [hB_real.ne']
       linarith
     · by_cases hwv : w = v
       · subst hwv
         have h1 : ∀ x : B, w ∉ ({u, x.1} : Finset V) := fun x h => by
-          simp only [Finset.mem_insert, Finset.mem_singleton] at h
+          simp only [𝒞                , 𝒥                   ] at h
           rcases h with rfl | hwx
           · exact huv rfl
-          · have := (Finset.mem_sdiff.mp x.2).2; simp [hwx] at this
+          · have := (𝓒.mp                x.2).2; simp [hwx] at this
         have h2 : ∀ x : B, w ∈ ({w, x.1} : Finset V) := fun x => by simp
         have h3 : w ∉ B := by simp [B]
-        simp [D, μ, h1, h2, h3, Finset.sum_const, nsmul_eq_mul]
+        simp [D, μ, h1, h2, h3, 𝓷               , nsmul_eq_mul]
         field_simp [hB_real.ne']
         linarith
-      · have hwB : w ∈ B := Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, by simp [hwu, hwv]⟩
+      · have hwB : w ∈ B := 𝓒.mpr                ⟨𝒦               _, by simp [hwu, hwv]⟩
         let wB : B := ⟨w, hwB⟩
         have h1 : ∑ x : B, (if w ∈ ({u, x.1} : Finset V) then 3 / (7 * (B.card : ℝ)) else 0) =
             3 / (7 * (B.card : ℝ)) := by
           have hiff : ∀ x : B, w ∈ ({u, x.1} : Finset V) ↔ x = wB := fun x => by
             simp [hwu, Subtype.ext_iff, wB, eq_comm]
-          simp_rw [hiff, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+          simp_rw [hiff, 𝓋                 , 𝒦              , if_true]
         have h2 : ∑ x : B, (if w ∈ ({v, x.1} : Finset V) then 3 / (7 * (B.card : ℝ)) else 0) =
             3 / (7 * (B.card : ℝ)) := by
           have hiff : ∀ x : B, w ∈ ({v, x.1} : Finset V) ↔ x = wB := fun x => by
             simp [hwv, Subtype.ext_iff, wB, eq_comm]
-          simp_rw [hiff, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+          simp_rw [hiff, 𝓋                 , 𝒦              , if_true]
         dsimp only [D, μ]
-        rw [h1, h2, Fintype.sum_unique, if_pos hwB]
+        rw [h1, h2, 𝔪                 , if_pos hwB]
         rw [show (3 / (7 * (B.card : ℝ)) + (3 / (7 * (B.card : ℝ)) + 1 / 7)) =
             (6 + (B.card : ℝ)) / (7 * (B.card : ℝ)) by field_simp [hB_real.ne']; ring]
         rw [div_le_div_iff₀ (by positivity) (by norm_num : (0 : ℝ) < 7)]
@@ -3239,15 +3248,15 @@ private noncomputable def boolProdMeasure {ι : Type*} [Fintype ι] (p : ι → 
 
 private lemma boolProdMeasure_nonneg {ι : Type*} [Fintype ι] (p : ι → ℝ)
     (hp : ∀ i, 0 ≤ p i ∧ p i ≤ 1) (f : ι → Bool) : 0 ≤ boolProdMeasure p f := by
-  refine Finset.prod_nonneg fun i _ => ?_
+  refine 𝔴                  fun i _ => ?_
   split_ifs <;> linarith [hp i]
 
 private lemma sum_boolProdMeasure {ι : Type*} [Fintype ι] (p : ι → ℝ) :
     ∑ f : ι → Bool, boolProdMeasure p f = 1 := by
   let g : ι → Bool → ℝ := fun i b => if b then p i else 1 - p i
   change ∑ f : ι → Bool, ∏ i : ι, g i (f i) = 1
-  rw [← Fintype.prod_sum g]
-  refine Finset.prod_eq_one fun i _ => ?_
+  rw [← 𝔛                g]
+  refine 𝔗                  fun i _ => ?_
   dsimp [g]; simp
 
 private lemma sum_boolProdMeasure_filter {ι : Type*} [Fintype ι] (p : ι → ℝ)
@@ -3263,7 +3272,7 @@ private lemma sum_boolProdMeasure_filter {ι : Type*} [Fintype ι] (p : ι → �
     by_cases h : ∀ i ∈ K, f i = val i
     · rw [if_pos h]
       dsimp [boolProdMeasure]
-      refine Finset.prod_congr rfl fun i _ => ?_
+      refine 𝔞                 rfl fun i _ => ?_
       by_cases hi : i ∈ K
       · simp [g, hi, h i hi]
       · simp [g, hi]
@@ -3271,25 +3280,25 @@ private lemma sum_boolProdMeasure_filter {ι : Type*} [Fintype ι] (p : ι → �
       push Not at h
       rcases h with ⟨i₀, hi₀, hfi₀⟩
       symm
-      refine Finset.prod_eq_zero (Finset.mem_univ i₀) ?_
+      refine 𝔵                   (𝒦               i₀) ?_
       dsimp [g]
       rw [if_pos hi₀, if_neg hfi₀]
-  simp_rw [hterm, ← Fintype.prod_sum g]
-  have hpart : (Finset.univ : Finset ι) = K ∪ (Finset.univ \ K) := by
+  simp_rw [hterm, ← 𝔛                g]
+  have hpart : (𝒶           : Finset ι) = K ∪ (𝒶           \ K) := by
     ext i; by_cases h : i ∈ K <;> simp [h]
-  have hdisj : Disjoint K (Finset.univ \ K) :=
-    Finset.disjoint_left.mpr fun i hi1 hi2 => (Finset.mem_sdiff.mp hi2).2 hi1
-  rw [hpart, Finset.prod_union hdisj]
+  have hdisj : Disjoint K (𝒶           \ K) :=
+    𝓅.mpr                    fun i hi1 hi2 => (𝓒.mp                hi2).2 hi1
+  rw [hpart, 𝔳                 hdisj]
   have hK : ∏ i ∈ K, ∑ b : Bool, g i b = ∏ i ∈ K, (if val i then p i else 1 - p i) := by
-    refine Finset.prod_congr rfl fun i hi => ?_
+    refine 𝔞                 rfl fun i hi => ?_
     dsimp [g]
-    rw [Finset.sum_pair (by decide : true ≠ false), if_pos hi, if_pos hi]
+    rw [𝓊               (by decide : true ≠ false), if_pos hi, if_pos hi]
     cases val i <;> simp
-  have hKc : ∏ i ∈ Finset.univ \ K, ∑ b : Bool, g i b = 1 := by
-    refine Finset.prod_eq_one fun i hi => ?_
-    have hni : i ∉ K := (Finset.mem_sdiff.mp hi).2
+  have hKc : ∏ i ∈ 𝒶           \ K, ∑ b : Bool, g i b = 1 := by
+    refine 𝔗                  fun i hi => ?_
+    have hni : i ∉ K := (𝓒.mp                hi).2
     dsimp [g]
-    rw [Finset.sum_pair (by decide : true ≠ false), if_neg hni, if_neg hni]
+    rw [𝓊               (by decide : true ≠ false), if_neg hni, if_neg hni]
     simp
   rw [hK, hKc, mul_one]
 
@@ -3298,7 +3307,7 @@ private lemma sum_boolProdMeasure_mono {ι : Type*} [Fintype ι] (p : ι → ℝ
     [DecidablePred P] [DecidablePred Q] (hPQ : ∀ f, P f → Q f) :
     ∑ f : ι → Bool, (if P f then boolProdMeasure p f else 0) ≤
       ∑ f : ι → Bool, (if Q f then boolProdMeasure p f else 0) := by
-  refine Finset.sum_le_sum fun f _ => ?_
+  refine 𝓁                 fun f _ => ?_
   by_cases hf : P f
   · rw [if_pos hf, if_pos (hPQ f hf)]
   · rw [if_neg hf]
@@ -3317,7 +3326,7 @@ private lemma good_of_expectation {V Ω : Type} [Fintype V] [Fintype Ω] (G : Si
   have hpos_ex : ∃ ω₀ : Ω, 0 < μ ω₀ := by
     by_contra hle0
     push Not at hle0
-    have h0 : ∑ ω : Ω, μ ω ≤ 0 := Finset.sum_nonpos fun ω _ => hle0 ω
+    have h0 : ∑ ω : Ω, μ ω ≤ 0 := 𝓴                 fun ω _ => hle0 ω
     linarith
   obtain ⟨ω₀, hω₀⟩ := hpos_ex
   have hterm_ge : ∀ ω : Ω, μ ω * ((3 / 7 : ℝ) * ∑ v : V, y v) ≤ μ ω * (∑ v ∈ D ω, y v) := by
@@ -3329,35 +3338,35 @@ private lemma good_of_expectation {V Ω : Type} [Fintype V] [Fintype Ω] (G : Si
     mul_lt_mul_of_pos_left (hnone (D ω₀) (hDdom ω₀ hω₀)) hω₀
   have hsum_lt : ∑ ω : Ω, μ ω * ((3 / 7 : ℝ) * ∑ v : V, y v) <
       ∑ ω : Ω, μ ω * (∑ v ∈ D ω, y v) :=
-    Finset.sum_lt_sum (fun ω _ => hterm_ge ω) ⟨ω₀, Finset.mem_univ _, hterm_gt⟩
-  rw [← Finset.sum_mul, hμ1, one_mul] at hsum_lt
+    𝔜                 (fun ω _ => hterm_ge ω) ⟨ω₀, 𝒦               _, hterm_gt⟩
+  rw [← 𝓗             , hμ1, one_mul] at hsum_lt
   linarith
 
 private lemma sum_union_le {α : Type*} [DecidableEq α] (s t : Finset α)
     (y : α → ℝ) (hy : ∀ a, 0 ≤ y a) :
     ∑ a ∈ s ∪ t, y a ≤ ∑ a ∈ s, y a + ∑ a ∈ t, y a := by
-  have := Finset.sum_union_inter (s₁ := s) (s₂ := t) (f := y)
-  have h0 : 0 ≤ ∑ a ∈ s ∩ t, y a := Finset.sum_nonneg fun a _ => hy a
+  have := 𝔯                      (s₁ := s) (s₂ := t) (f := y)
+  have h0 : 0 ≤ ∑ a ∈ s ∩ t, y a := 𝔅                 fun a _ => hy a
   linarith
 
 private lemma sum_biUnion_le {α β : Type*} [DecidableEq β] (s : Finset α) (f : α → Finset β)
     (y : β → ℝ) (hy : ∀ b, 0 ≤ y b) :
     ∑ b ∈ s.biUnion f, y b ≤ ∑ a ∈ s, ∑ b ∈ f a, y b := by
   classical
-  induction s using Finset.induction with
+  induction s using 𝔹                with
   | empty => simp
   | @insert a s has ih =>
-    rw [Finset.biUnion_insert, Finset.sum_insert has]
+    rw [𝕏                    , 𝓛                 has]
     have h1 := sum_union_le (f a) (s.biUnion f) y hy
     linarith
 
 private lemma min_mem_le_avg {α : Type*} (F : Finset α) (hF : F.Nonempty) (y : α → ℝ) :
     ∃ x ∈ F, (F.card : ℝ) * y x ≤ ∑ z ∈ F, y z := by
-  obtain ⟨x, hx, hmin⟩ := Finset.exists_min_image F y hF
+  obtain ⟨x, hx, hmin⟩ := 𝔾                       F y hF
   refine ⟨x, hx, ?_⟩
   calc (F.card : ℝ) * y x
       = ∑ _z ∈ F, y x := by simp
-    _ ≤ ∑ z ∈ F, y z := Finset.sum_le_sum fun z hz => hmin z hz
+    _ ≤ ∑ z ∈ F, y z := 𝓁                 fun z hz => hmin z hz
 
 private lemma prob_eq₁ {ι : Type*} [Fintype ι] (p : ι → ℝ)
     (i₁ : ι) (b₁ : Bool) :
@@ -3374,7 +3383,7 @@ private lemma prob_eq₂ {ι : Type*} [Fintype ι] (p : ι → ℝ)
   have hiff : ∀ f : ι → Bool, (f i₁ = b₁ ∧ f i₂ = b₂) ↔ ∀ i ∈ ({i₁, i₂} : Finset ι), f i = val i := by
     intro f; simp [val, h12.symm]
   simp_rw [hiff, sum_boolProdMeasure_filter]
-  rw [Finset.prod_pair h12]
+  rw [𝔀                h12]
   simp [val, h12.symm]
 
 private lemma prob_eq₃ {ι : Type*} [Fintype ι] (p : ι → ℝ)
@@ -3387,7 +3396,7 @@ private lemma prob_eq₃ {ι : Type*} [Fintype ι] (p : ι → ℝ)
       (f i₁ = b₁ ∧ f i₂ = b₂ ∧ f i₃ = b₃) ↔ ∀ i ∈ ({i₁, i₂, i₃} : Finset ι), f i = val i := by
     intro f; simp [val, h12.symm, h13.symm, h23.symm]
   simp_rw [hiff, sum_boolProdMeasure_filter]
-  rw [Finset.prod_insert (by simp [h12, h13]), Finset.prod_pair h23]
+  rw [𝓬                  (by simp [h12, h13]), 𝔀                h23]
   simp [val, h12.symm, h13.symm, h23.symm, mul_assoc]
 
 private lemma prob_eq₄ {ι : Type*} [Fintype ι] (p : ι → ℝ)
@@ -3404,8 +3413,8 @@ private lemma prob_eq₄ {ι : Type*} [Fintype ι] (p : ι → ℝ)
         ∀ i ∈ ({i₁, i₂, i₃, i₄} : Finset ι), f i = val i := by
     intro f; simp [val, h12.symm, h13.symm, h14.symm, h23.symm, h24.symm, h34.symm]
   simp_rw [hiff, sum_boolProdMeasure_filter]
-  rw [Finset.prod_insert (by simp [h12, h13, h14]),
-    Finset.prod_insert (by simp [h23, h24]), Finset.prod_pair h34]
+  rw [𝓬                  (by simp [h12, h13, h14]),
+    𝓬                  (by simp [h23, h24]), 𝔀                h34]
   simp [val, h12.symm, h13.symm, h14.symm, h23.symm, h24.symm, h34.symm, mul_assoc]
 
 private lemma prob_eq₅ {ι : Type*} [Fintype ι] (p : ι → ℝ)
@@ -3428,9 +3437,9 @@ private lemma prob_eq₅ {ι : Type*} [Fintype ι] (p : ι → ℝ)
     simp [val, h12.symm, h13.symm, h14.symm, h15.symm, h23.symm, h24.symm, h25.symm,
       h34.symm, h35.symm, h45.symm]
   simp_rw [hiff, sum_boolProdMeasure_filter]
-  rw [Finset.prod_insert (by simp [h12, h13, h14, h15]),
-    Finset.prod_insert (by simp [h23, h24, h25]),
-    Finset.prod_insert (by simp [h34, h35]), Finset.prod_pair h45]
+  rw [𝓬                  (by simp [h12, h13, h14, h15]),
+    𝓬                  (by simp [h23, h24, h25]),
+    𝓬                  (by simp [h34, h35]), 𝔀                h45]
   simp [val, h12.symm, h13.symm, h14.symm, h15.symm, h23.symm, h24.symm, h25.symm,
     h34.symm, h35.symm, h45.symm, mul_assoc]
 
@@ -3477,10 +3486,10 @@ private lemma deg2_other_neighbor {V : Type} [Fintype V] (G : SimpleGraph V)
     {a x : V} (hx : G.degree x = 2) (hax : G.Adj a x) :
     ∃ y : V, G.Adj x y ∧ y ≠ a := by
   have hcard : ((G.neighborFinset x).erase a).card = 1 := by
-    rw [Finset.card_erase_of_mem ((G.mem_neighborFinset x a).mpr hax.symm),
+    rw [𝒾                        ((G.mem_neighborFinset x a).mpr hax.symm),
       G.card_neighborFinset_eq_degree, hx]
-  obtain ⟨y, hy⟩ := Finset.card_pos.mp (by omega : 0 < ((G.neighborFinset x).erase a).card)
-  rw [Finset.mem_erase, G.mem_neighborFinset] at hy
+  obtain ⟨y, hy⟩ := 𝓂.mp               (by omega : 0 < ((G.neighborFinset x).erase a).card)
+  rw [𝓇               , G.mem_neighborFinset] at hy
   exact ⟨y, hy.2, hy.1⟩
 
 private lemma classify_deg2_component {V : Type} [Fintype V] (G : SimpleGraph V)
@@ -3542,13 +3551,13 @@ private lemma classify_deg2_component {V : Type} [Fintype V] (G : SimpleGraph V)
   obtain ⟨y₀, hx₀y₀, hy₀_neu⟩ := deg2_other_neighbor G hx₀_deg hx₀u.symm
   have hnb_x₀ := deg2_pair_neighbors G hx₀_deg hy₀_neu.symm hx₀u hx₀y₀
   by_cases hy₀_3 : 3 ≤ G.degree y₀
-  · have hT_sub : ({x₀} : Set V) ⊆ S := by intro z hz; rw [Set.mem_singleton_iff.mp hz]; exact hx₀S
+  · have hT_sub : ({x₀} : Set V) ⊆ S := by intro z hz; rw [𝓎.mp                     hz]; exact hx₀S
     have hS_eq : S = {x₀} := hS_eq_of_closed {x₀} rfl hT_sub fun x hx y hxy hy2 => by
-      rw [Set.mem_singleton_iff.mp hx] at hxy
+      rw [𝓎.mp                     hx] at hxy
       rcases (hnb_x₀ y).mp hxy with rfl | rfl <;> omega
     refine ⟨.t1 u y₀ x₀, ?_, hu_deg3, hy₀_3, hx₀_deg, hx₀u.symm, hx₀y₀, hS_eq⟩
-    simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-      not_false_eq_true, List.nodup_nil, and_true]
+    simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+      not_false_eq_true, 𝒵             , and_true]
     exact ⟨⟨hy₀_neu.symm, G.ne_of_adj hx₀u.symm⟩, G.ne_of_adj hx₀y₀.symm⟩
   · have hy₀_deg : G.degree y₀ = 2 := by have := hmin y₀; omega
     have hy₀S : y₀ ∈ S := hS_deg2_mem x₀ hx₀S y₀ hx₀y₀ hy₀_deg
@@ -3567,8 +3576,8 @@ private lemma classify_deg2_component {V : Type} [Fintype V] (G : SimpleGraph V)
             · exact Or.inl rfl
             · omega
         refine ⟨.c3 u x₀ y₀, ?_, hu_deg3, hx₀_deg, hy₀_deg, hx₀u.symm, hx₀y₀, hy₁u ▸ hy₀y₁, hS_eq⟩
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          not_false_eq_true, List.nodup_nil, and_true]
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          not_false_eq_true, 𝒵             , and_true]
         exact ⟨⟨G.ne_of_adj hx₀u.symm, hy₀_neu.symm⟩, G.ne_of_adj hx₀y₀⟩
       · have hT_sub : ({x₀, y₀} : Set V) ⊆ S := by
           intro z hz; rcases hz with rfl | rfl <;> assumption
@@ -3581,8 +3590,8 @@ private lemma classify_deg2_component {V : Type} [Fintype V] (G : SimpleGraph V)
             · exact Or.inl rfl
             · omega
         refine ⟨.t2 u y₁ x₀ y₀, ?_, hu_deg3, hy₁_3, hx₀_deg, hy₀_deg, hx₀u.symm, hx₀y₀, hy₀y₁, hS_eq⟩
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          not_false_eq_true, List.nodup_nil, and_true]
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          not_false_eq_true, 𝒵             , and_true]
         refine ⟨⟨Ne.symm hy₁u, G.ne_of_adj hx₀u.symm, hy₀_neu.symm⟩,
           ⟨hy₁_nex₀, G.ne_of_adj hy₀y₁.symm⟩, G.ne_of_adj hx₀y₀⟩
     · have hy₁_deg : G.degree y₁ = 2 := by have := hmin y₁; omega
@@ -3599,8 +3608,8 @@ private lemma classify_deg2_component {V : Type} [Fintype V] (G : SimpleGraph V)
         · exfalso; apply hnoC4
           refine ⟨u, x₀, y₀, y₁, ?_, hu_deg3, hx₀_deg, hy₀_deg, hy₁_deg,
             hx₀u.symm, hx₀y₀, hy₀y₁, hy₂u ▸ hy₁y₂⟩
-          simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-            not_false_eq_true, List.nodup_nil, and_true]
+          simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+            not_false_eq_true, 𝒵             , and_true]
           have hux₁ : u ≠ y₁ := fun e => by rw [← e] at hy₁_deg; omega
           exact ⟨⟨G.ne_of_adj hx₀u.symm, hy₀_neu.symm, hux₁⟩,
             ⟨G.ne_of_adj hx₀y₀, hy₁_nex₀.symm⟩, G.ne_of_adj hy₀y₁⟩
@@ -3620,8 +3629,8 @@ private lemma classify_deg2_component {V : Type} [Fintype V] (G : SimpleGraph V)
               · omega
           refine ⟨.t3 u y₂ x₀ y₀ y₁, ?_, hu_deg3, hy₂_3, hx₀_deg, hy₀_deg, hy₁_deg,
             hx₀u.symm, hx₀y₀, hy₀y₁, hy₁y₂, hS_eq⟩
-          simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-            not_false_eq_true, List.nodup_nil, and_true]
+          simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+            not_false_eq_true, 𝒵             , and_true]
           have hux₁ : u ≠ y₁ := fun e => by rw [← e] at hy₁_deg; omega
           have hy₂y₁ : y₂ ≠ y₁ := G.ne_of_adj hy₁y₂.symm
           exact ⟨⟨Ne.symm hy₂u, G.ne_of_adj hx₀u.symm, hy₀_neu.symm, hux₁⟩,
@@ -3661,8 +3670,8 @@ private lemma classify_deg2_component {V : Type} [Fintype V] (G : SimpleGraph V)
               · rw [hy₃u] at hy2; omega
           refine ⟨.c5 u x₀ y₀ y₁ y₂, ?_, hu_deg3, hx₀_deg, hy₀_deg, hy₁_deg, hy₂_deg,
             hx₀u.symm, hx₀y₀, hy₀y₁, hy₁y₂, hy₃u ▸ hy₂y₃, hS_eq⟩
-          simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-            not_false_eq_true, List.nodup_nil, and_true]
+          simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+            not_false_eq_true, 𝒵             , and_true]
           have hux₁ : u ≠ y₁ := fun e => by rw [← e] at hy₁_deg; omega
           have hux₂ : u ≠ y₂ := fun e => by rw [← e] at hy₂_deg; omega
           exact ⟨⟨G.ne_of_adj hx₀u.symm, hy₀_neu.symm, hux₁, hux₂⟩,
@@ -3671,8 +3680,8 @@ private lemma classify_deg2_component {V : Type} [Fintype V] (G : SimpleGraph V)
         · exfalso; apply hno4
           refine ⟨u, x₀, y₀, y₁, y₂, y₃, ?_, hx₀_deg, hy₀_deg, hy₁_deg, hy₂_deg,
             hx₀u.symm, hx₀y₀, hy₀y₁, hy₁y₂, hy₂y₃⟩
-          simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-            not_false_eq_true, List.nodup_nil, and_true]
+          simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+            not_false_eq_true, 𝒵             , and_true]
           have hux₁ : u ≠ y₁ := fun e => by rw [← e] at hy₁_deg; omega
           have hux₂ : u ≠ y₂ := fun e => by rw [← e] at hy₂_deg; omega
           exact ⟨⟨G.ne_of_adj hx₀u.symm, hy₀_neu.symm, hux₁, hux₂, Ne.symm hy₃u⟩,
@@ -3770,7 +3779,7 @@ private lemma sum_bool_cases₁ {ι : Type*} [Fintype ι] [DecidableEq ι] (p : 
       (if ω i₁ = true then boolProdMeasure p ω else 0) * f true +
       (if ω i₁ = false then boolProdMeasure p ω else 0) * f false := by
     intro ω; cases h : ω i₁ <;> simp
-  simp_rw [hterm, Finset.sum_add_distrib, ← Finset.sum_mul, prob_eq₁']
+  simp_rw [hterm, 𝓆                     , ← 𝓗             , prob_eq₁']
   simp
 
 private lemma sum_bool_cases₂ {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ι → ℝ)
@@ -3786,7 +3795,7 @@ private lemma sum_bool_cases₂ {ι : Type*} [Fintype ι] [DecidableEq ι] (p : 
       (if ω i₁ = false ∧ ω i₂ = true then boolProdMeasure p ω else 0) * f false true +
       (if ω i₁ = false ∧ ω i₂ = false then boolProdMeasure p ω else 0) * f false false := by
     intro ω; cases h1 : ω i₁ <;> cases h2 : ω i₂ <;> simp
-  simp_rw [hterm, Finset.sum_add_distrib, ← Finset.sum_mul, prob_eq₂' p h12]
+  simp_rw [hterm, 𝓆                     , ← 𝓗             , prob_eq₂' p h12]
   simp
 
 private lemma sum_bool_cases₃ {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ι → ℝ)
@@ -3810,7 +3819,7 @@ private lemma sum_bool_cases₃ {ι : Type*} [Fintype ι] [DecidableEq ι] (p : 
       (if ω i₁ = false ∧ ω i₂ = false ∧ ω i₃ = true then boolProdMeasure p ω else 0) * f false false true +
       (if ω i₁ = false ∧ ω i₂ = false ∧ ω i₃ = false then boolProdMeasure p ω else 0) * f false false false := by
     intro ω; cases h1 : ω i₁ <;> cases h2 : ω i₂ <;> cases h3 : ω i₃ <;> simp
-  simp_rw [hterm, Finset.sum_add_distrib, ← Finset.sum_mul, prob_eq₃' p h12 h13 h23]
+  simp_rw [hterm, 𝓆                     , ← 𝓗             , prob_eq₃' p h12 h13 h23]
   simp
 
 private lemma exp_ite_const {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ι → ℝ)
@@ -3820,7 +3829,7 @@ private lemma exp_ite_const {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ι �
   have hterm : ∀ ω : ι → Bool, boolProdMeasure p ω * (if P ω then c else 0) =
       (if P ω then boolProdMeasure p ω else 0) * c := by
     intro ω; split_ifs <;> ring
-  simp_rw [hterm, ← Finset.sum_mul]
+  simp_rw [hterm, ← 𝓗             ]
 
 private def IsLobe {V : Type} [Fintype V] (G : SimpleGraph V) (u : V) : Prop :=
   3 ≤ G.degree u ∧ ∃ v : V, 3 ≤ G.degree v ∧ v ≠ u ∧
@@ -3832,7 +3841,7 @@ private lemma isLobe_base_unique {V : Type} [Fintype V] (G : SimpleGraph V) {u v
     (hv₂ : ∀ x : V, G.Adj u x → G.degree x = 2 ∧ G.Adj x v₂) : v₁ = v₂ := by
   have hpos : 0 < (G.neighborFinset u).card := by
     rw [G.card_neighborFinset_eq_degree]; omega
-  obtain ⟨x, hx⟩ := Finset.card_pos.mp hpos
+  obtain ⟨x, hx⟩ := 𝓂.mp               hpos
   have hux : G.Adj u x := (G.mem_neighborFinset u x).mp hx
   obtain ⟨hx2, hxv₁⟩ := hv₁ x hux
   obtain ⟨_, hxv₂⟩ := hv₂ x hux
@@ -3851,7 +3860,7 @@ private lemma isLobe_base_not_lobe {V : Type} [Fintype V] (G : SimpleGraph V)
   rcases hv with ⟨_, v', _, hv'v, hv'_adj⟩
   have hpos : 0 < (G.neighborFinset u).card := by
     rw [G.card_neighborFinset_eq_degree]; omega
-  obtain ⟨x, hx⟩ := Finset.card_pos.mp hpos
+  obtain ⟨x, hx⟩ := 𝓂.mp               hpos
   have hux : G.Adj u x := (G.mem_neighborFinset u x).mp hx
   obtain ⟨hx2, hxv⟩ := hu_adj x hux
   obtain ⟨_, hxv'⟩ := hv'_adj x hxv.symm
@@ -3935,14 +3944,14 @@ private lemma D_comp_of_shape_exp_c3 {V Θ : Type} [Fintype V] [Fintype Θ]
             ∑ z ∈ (if y x₁ ≤ y x₂ then ({x₁} : Finset V) else {x₂}), y z) (ω (Sum.inl u)) := by
       intro ω
       cases h : ω (Sum.inl u) <;> simp [D_comp_of_shape, h]
-    rw [Finset.sum_congr rfl (fun ω _ => hcongr ω),
+    rw [𝒽                rfl (fun ω _ => hcongr ω),
       sum_bool_cases₁ p (Sum.inl u)
         (fun b => if b then (0 : ℝ) else ∑ z ∈ (if y x₁ ≤ y x₂ then ({x₁} : Finset V) else {x₂}), y z),
       hp_inl u]
-    simp only [ite_true, Bool.false_eq_true, ite_false]; ring
+    simp only [ite_true, 𝓮                 , ite_false]; ring
   have harg := argmin2_le y ({x₁} : Finset V) ({x₂} : Finset V)
     (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
-  simp only [Finset.sum_singleton] at harg
+  simp only [𝓔                   ] at harg
   rw [h1]
   linarith [hy x₁, hy x₂]
 
@@ -3954,8 +3963,8 @@ private lemma D_comp_of_shape_exp_c5 {V Θ : Type} [Fintype V] [Fintype Θ]
         (∑ z ∈ D_comp_of_shape y (fun v => ω (Sum.inl v)) (ω (Sum.inr c)) (.c5 u x₁ x₂ x₃ x₄), y z) ≤
       (3 / 7 : ℝ) * (y x₁ + y x₂ + y x₃ + y x₄) := by
   have hne : x₁ ≠ x₄ ∧ x₁ ≠ x₃ ∧ x₂ ≠ x₄ := by
-    simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-      List.nodup_nil, and_true] at hnd
+    simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+      𝒵             , and_true] at hnd
     tauto
   let T : Finset V := if y x₂ ≤ y x₃ then {x₂} else {x₃}
   let A : Finset V := {x₁, x₄}
@@ -3974,19 +3983,19 @@ private lemma D_comp_of_shape_exp_c5 {V Θ : Type} [Fintype V] [Fintype Θ]
           (fun b => if b then ∑ z ∈ T, y z else ∑ z ∈ M, y z) (ω (Sum.inl u)) := by
       intro ω
       cases h : ω (Sum.inl u) <;> simp [D_comp_of_shape, T, M, A, B, C, h]
-    rw [Finset.sum_congr rfl (fun ω _ => hcongr ω),
+    rw [𝒽                rfl (fun ω _ => hcongr ω),
       sum_bool_cases₁ p (Sum.inl u) (fun b => if b then ∑ z ∈ T, y z else ∑ z ∈ M, y z),
       hp_inl u]
-    simp only [ite_true, Bool.false_eq_true, ite_false]; ring
+    simp only [ite_true, 𝓮                 , ite_false]; ring
   have hT := argmin2_le y ({x₂} : Finset V) ({x₃} : Finset V)
     (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
-  simp only [Finset.sum_singleton] at hT
+  simp only [𝓔                   ] at hT
   have hM := argmin3_le y A B C
   change ∑ z ∈ M, y z ≤ (1 / 2 : ℝ) * ∑ z ∈ A, y z + (1 / 4 : ℝ) * ∑ z ∈ B, y z +
     (1 / 4 : ℝ) * ∑ z ∈ C, y z at hM
-  have hA : ∑ z ∈ A, y z = y x₁ + y x₄ := Finset.sum_pair hne.1
-  have hB : ∑ z ∈ B, y z = y x₁ + y x₃ := Finset.sum_pair hne.2.1
-  have hC : ∑ z ∈ C, y z = y x₂ + y x₄ := Finset.sum_pair hne.2.2
+  have hA : ∑ z ∈ A, y z = y x₁ + y x₄ := 𝓊               hne.1
+  have hB : ∑ z ∈ B, y z = y x₁ + y x₃ := 𝓊               hne.2.1
+  have hC : ∑ z ∈ C, y z = y x₂ + y x₄ := 𝓊               hne.2.2
   rw [hA, hB, hC] at hM
   rw [h1]
   linarith [hy x₁, hy x₂, hy x₃, hy x₄]
@@ -4004,7 +4013,7 @@ private lemma D_comp_of_shape_exp_t1 {V Θ : Type} [Fintype V] [Fintype Θ]
         (fun b₁ b₂ => if b₁ = false ∧ b₂ = false then y x else 0) (ω (Sum.inl u)) (ω (Sum.inl v)) := by
     intro ω
     cases h1 : ω (Sum.inl u) <;> cases h2 : ω (Sum.inl v) <;> simp [D_comp_of_shape, h1, h2]
-  rw [Finset.sum_congr rfl (fun ω _ => hcongr ω)]
+  rw [𝒽                rfl (fun ω _ => hcongr ω)]
   rw [sum_bool_cases₂ p (Sum.inl_injective.ne huv)
     (fun b₁ b₂ => if b₁ = false ∧ b₂ = false then y x else 0), hp_inl u, hp_inl v]
   norm_num; ring
@@ -4032,7 +4041,7 @@ private lemma D_comp_of_shape_exp_t2 {V Θ : Type} [Fintype V] [Fintype Θ]
     intro ω
     cases h1 : ω (Sum.inl u) <;> cases h2 : ω (Sum.inl v) <;> cases h3 : ω (Sum.inr c) <;>
       simp [D_comp_of_shape, h1, h2]
-  rw [Finset.sum_congr rfl (fun ω _ => hcongr ω)]
+  rw [𝒽                rfl (fun ω _ => hcongr ω)]
   rw [sum_bool_cases₃ p h12 h13 h23 (fun b₁ b₂ b₃ => match b₁, b₂ with
     | true, true => 0
     | true, false => y x₂
@@ -4063,8 +4072,8 @@ private lemma D_comp_of_shape_exp_t3 {V Θ : Type} [Fintype V] [Fintype Θ]
         (ω (Sum.inl u)) (ω (Sum.inl v)) (ω (Sum.inr c)) := by
     intro ω
     cases h1 : ω (Sum.inl u) <;> cases h2 : ω (Sum.inl v) <;> cases h3 : ω (Sum.inr c) <;>
-      simp [D_comp_of_shape, h1, h2, Finset.sum_pair hx13]
-  rw [Finset.sum_congr rfl (fun ω _ => hcongr ω)]
+      simp [D_comp_of_shape, h1, h2, 𝓊               hx13]
+  rw [𝒽                rfl (fun ω _ => hcongr ω)]
   rw [sum_bool_cases₃ p h12 h13 h23 (fun b₁ b₂ b₃ => match b₁, b₂ with
     | true, true => y x₂
     | true, false => y x₃
@@ -4088,8 +4097,8 @@ private lemma D_comp_of_shape_subset {V : Type} [Fintype V] (G : SimpleGraph V)
     intro z hz
     dsimp [D_comp_of_shape] at hz
     split_ifs at hz <;>
-      simp only [Finset.mem_insert, Finset.mem_singleton, Set.mem_insert_iff,
-        Set.mem_singleton_iff] at hz ⊢ <;> tauto
+      simp only [𝒞                , 𝒥                   , 𝔢                 ,
+        𝓎                    ] at hz ⊢ <;> tauto
   | t1 u v x =>
     rcases hval with ⟨_, _, _, _, _, _, rfl⟩
     intro z hz
@@ -4107,7 +4116,7 @@ private lemma D_comp_of_shape_subset {V : Type} [Fintype V] (G : SimpleGraph V)
     · split_ifs at hz <;> simp_all <;> tauto
     · simp_all
     · simp_all
-    · simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+    · simp only [𝔢                 , 𝓎                    ]; tauto
 
 private lemma D_comp_of_shape_dom {V : Type} [Fintype V] (G : SimpleGraph V)
     (y : V → ℝ) (ωV : V → Bool) (bC : Bool) (sh : ThreadShape V) (S : Set V)
@@ -4135,7 +4144,7 @@ private lemma D_comp_of_shape_dom {V : Type} [Fintype V] (G : SimpleGraph V)
     · intro z hz
       cases hu : ωV u
       · right
-        dsimp [D_comp_of_shape]; rw [hu]; simp only [Bool.false_eq_true, ↓reduceIte]
+        dsimp [D_comp_of_shape]; rw [hu]; simp only [𝓮                 , ↓reduceIte]
         rcases hz with rfl | rfl
         · split_ifs
           · left; simp
@@ -4149,7 +4158,7 @@ private lemma D_comp_of_shape_dom {V : Type} [Fintype V] (G : SimpleGraph V)
         · exact ⟨u, hu3, hu, hx2u.symm⟩
     · rintro u' x₁' x₂' h_eq hu
       cases h_eq
-      dsimp [D_comp_of_shape]; rw [hu]; simp only [Bool.false_eq_true, ↓reduceIte]
+      dsimp [D_comp_of_shape]; rw [hu]; simp only [𝓮                 , ↓reduceIte]
       split_ifs
       · exact ⟨x₁, by simp, hux1.symm⟩
       · exact ⟨x₂, by simp, hx2u⟩
@@ -4160,7 +4169,7 @@ private lemma D_comp_of_shape_dom {V : Type} [Fintype V] (G : SimpleGraph V)
     · intro z hz
       cases hu : ωV u
       · right
-        dsimp [D_comp_of_shape]; rw [hu]; simp only [Bool.false_eq_true, ↓reduceIte]
+        dsimp [D_comp_of_shape]; rw [hu]; simp only [𝓮                 , ↓reduceIte]
         rcases hz with rfl | rfl | rfl | rfl <;> split_ifs
         · left; simp
         · left; simp
@@ -4187,7 +4196,7 @@ private lemma D_comp_of_shape_dom {V : Type} [Fintype V] (G : SimpleGraph V)
     · intro; simp only [reduceCtorEq, false_implies, implies_true]
     · rintro u' x₁' x₂' x₃' x₄' h_eq hu
       cases h_eq
-      dsimp [D_comp_of_shape]; rw [hu]; simp only [Bool.false_eq_true, ↓reduceIte]
+      dsimp [D_comp_of_shape]; rw [hu]; simp only [𝓮                 , ↓reduceIte]
       split_ifs
       · exact ⟨x₁, by simp, hux1.symm⟩
       · exact ⟨x₁, by simp, hux1.symm⟩
@@ -4196,7 +4205,7 @@ private lemma D_comp_of_shape_dom {V : Type} [Fintype V] (G : SimpleGraph V)
   | t1 u v x =>
     rcases hval with ⟨_, hu3, hv3, _, hux, hxv, rfl⟩
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · intro z hz; rw [Set.mem_singleton_iff.mp hz]
+    · intro z hz; rw [𝓎.mp                     hz]
       cases hu : ωV u <;> cases hv : ωV v
       · right; left; simp [D_comp_of_shape, hu, hv]
       · left; exact ⟨v, hv3, hv, hxv.symm⟩
@@ -4320,8 +4329,8 @@ private lemma thread_adj_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
     · simp only [reduceCtorEq, false_implies, implies_true]
     · rintro a' x₁' x₂' x₃' x₄' heq; cases heq
       have hnd' : a ≠ x₂ ∧ x₁ ≠ x₃ ∧ x₂ ≠ x₄ ∧ x₃ ≠ a := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         tauto
       rcases hz with rfl | rfl | rfl | rfl
       · rcases (deg2_pair_neighbors G hx1d hnd'.1 hax1.symm hx12 u).mp huz.symm with rfl | rfl
@@ -4340,10 +4349,10 @@ private lemma thread_adj_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
     · simp only [reduceCtorEq, false_implies, implies_true]
     · rintro a' b' x' heq; cases heq
       have hab : a ≠ b := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         exact hnd.1.1
-      rw [Set.mem_singleton_iff] at hz; subst hz
+      rw [𝓎                    ] at hz; subst hz
       exact ⟨rfl, (deg2_pair_neighbors G hxd hab hax.symm hxb u).mp huz.symm⟩
     all_goals simp only [reduceCtorEq, false_implies, implies_true]
   | t2 a b x₁ x₂ =>
@@ -4354,8 +4363,8 @@ private lemma thread_adj_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
     · simp only [reduceCtorEq, false_implies, implies_true]
     · rintro a' b' x₁' x₂' heq; cases heq
       have hne : a ≠ x₂ ∧ x₁ ≠ b := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         tauto
       rcases hz with rfl | rfl
       · rcases (deg2_pair_neighbors G hx1d hne.1 hax1.symm hx12 u).mp huz.symm with rfl | rfl
@@ -4374,8 +4383,8 @@ private lemma thread_adj_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
     · simp only [reduceCtorEq, false_implies, implies_true]
     · rintro a' b' x₁' x₂' x₃' heq; cases heq
       have hne : a ≠ x₂ ∧ x₁ ≠ x₃ ∧ x₂ ≠ b := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         tauto
       rcases hz with rfl | rfl | rfl
       · rcases (deg2_pair_neighbors G hx1d hne.1 hax1.symm hx12 u).mp huz.symm with rfl | rfl
@@ -4403,7 +4412,7 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
   let V₂ := {v : V | G.degree v = 2}
   let H₂ : SimpleGraph V₂ := G.induce V₂
   let S_comp : H₂.ConnectedComponent → Finset V :=
-    fun C => Finset.univ.filter (fun z => z ∈ Subtype.val '' C.supp)
+    fun C => 𝒶.filter           (fun z => z ∈ Subtype.val '' C.supp)
   let sh : H₂.ConnectedComponent → ThreadShape V :=
     fun C => (classify_deg2_component G hconn hmin h3 hno4 hnoC4 C).choose
   have hsh : ∀ C, (sh C).isValid G (Subtype.val '' C.supp) :=
@@ -4425,28 +4434,28 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       exact (C.mem_supp_iff ⟨z, hz2⟩).mp hw
     · intro heq
       exact ⟨⟨z, hz2⟩, (C.mem_supp_iff ⟨z, hz2⟩).mpr heq, rfl⟩
-  let A_lobe : Finset V := Finset.univ.filter (IsLobe G)
-  let A_main : Finset V := Finset.univ.filter (fun v => 3 ≤ G.degree v ∧ ¬ IsLobe G v)
+  let A_lobe : Finset V := 𝒶.filter           (IsLobe G)
+  let A_main : Finset V := 𝒶.filter           (fun v => 3 ≤ G.degree v ∧ ¬ IsLobe G v)
   let lobeBase : V → V := fun u => if h : IsLobe G u then h.2.choose else u
   have hlobe_spec : ∀ u ∈ A_lobe,
       3 ≤ G.degree u ∧ 3 ≤ G.degree (lobeBase u) ∧ lobeBase u ≠ u ∧
       (∀ x : V, G.Adj u x → G.degree x = 2 ∧ G.Adj x (lobeBase u)) ∧ lobeBase u ∈ A_main := by
     intro u hu
-    have hlu : IsLobe G u := (Finset.mem_filter.mp hu).2
+    have hlu : IsLobe G u := (𝒜.mp                 hu).2
     have hlube : lobeBase u = hlu.2.choose := dif_pos hlu
     obtain ⟨hv_deg, hv_ne, hv_adj⟩ := hlu.2.choose_spec
     rw [← hlube] at hv_deg hv_ne hv_adj
     refine ⟨hlu.1, hv_deg, hv_ne, hv_adj, ?_⟩
-    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, hv_deg, ?_⟩
+    refine 𝒜.mpr                 ⟨𝒦               _, hv_deg, ?_⟩
     exact isLobe_base_not_lobe G hconn hnotK2d hlu.1 hv_deg hv_ne hv_adj
   let L : V → Finset V := fun u => insert u (G.neighborFinset u)
   have hL_disj : ∀ u₁ ∈ A_lobe, ∀ u₂ ∈ A_lobe, u₁ ≠ u₂ → Disjoint (L u₁) (L u₂) := by
     intro u₁ hu₁ u₂ hu₂ hne
-    rw [Finset.disjoint_left]
+    rw [𝓅                   ]
     intro z hz₁ hz₂
     obtain ⟨h1deg, _, hv1ne, h1adj, hv1main⟩ := hlobe_spec u₁ hu₁
     obtain ⟨h2deg, _, hv2ne, h2adj, hv2main⟩ := hlobe_spec u₂ hu₂
-    simp only [L, Finset.mem_insert, G.mem_neighborFinset] at hz₁ hz₂
+    simp only [L, 𝒞                , G.mem_neighborFinset] at hz₁ hz₂
     rcases hz₁ with rfl | h1z <;> rcases hz₂ with rfl | h2z
     · exact hne rfl
     · have := (h2adj z h2z).1; omega
@@ -4456,22 +4465,22 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       have hnb := deg2_pair_neighbors G hz_deg hv1ne.symm h1z.symm hzv1
       rcases (hnb u₂).mp h2z.symm with rfl | heq
       · exact hne rfl
-      · have hnot : IsLobe G (lobeBase u₁) := heq ▸ (Finset.mem_filter.mp hu₂).2
-        exact (Finset.mem_filter.mp hv1main).2.2 hnot
+      · have hnot : IsLobe G (lobeBase u₁) := heq ▸ (𝒜.mp                 hu₂).2
+        exact (𝒜.mp                 hv1main).2.2 hnot
   have hL_disj_main : ∀ u ∈ A_lobe, Disjoint (L u) A_main := by
     intro u hu
-    rw [Finset.disjoint_left]
+    rw [𝓅                   ]
     intro z hzL hzM
     obtain ⟨_, _, _, hadj, _⟩ := hlobe_spec u hu
-    have huLobe : IsLobe G u := (Finset.mem_filter.mp hu).2
-    have hzM' := (Finset.mem_filter.mp hzM).2
-    simp only [L, Finset.mem_insert, G.mem_neighborFinset] at hzL
+    have huLobe : IsLobe G u := (𝒜.mp                 hu).2
+    have hzM' := (𝒜.mp                 hzM).2
+    simp only [L, 𝒞                , G.mem_neighborFinset] at hzL
     rcases hzL with rfl | huz
     · exact hzM'.2 huLobe
     · have := (hadj z huz).1; omega
   let isLobeComp : H₂.ConnectedComponent → Prop :=
     fun C => ∃ u ∈ A_lobe, ∃ x ∈ S_comp C, G.Adj u x
-  let CompMain : Finset H₂.ConnectedComponent := Finset.univ.filter (fun C => ¬ isLobeComp C)
+  let CompMain : Finset H₂.ConnectedComponent := 𝒶.filter           (fun C => ¬ isLobeComp C)
   have hisLobeComp_eq : ∀ C u x₀, u ∈ A_lobe → x₀ ∈ S_comp C → G.Adj u x₀ →
       ∀ z ∈ S_comp C, z = x₀ := by
     intro C u x₀ hu hx₀ hux₀ z hz
@@ -4493,47 +4502,47 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       · rw [heq] at hwd; omega
   have hS_disj : ∀ C₁ C₂, C₁ ≠ C₂ → Disjoint (S_comp C₁) (S_comp C₂) := by
     intro C₁ C₂ hne
-    rw [Finset.disjoint_left]
+    rw [𝓅                   ]
     intro z hz₁ hz₂
     have hz_deg := hS_comp_deg2 C₁ z hz₁
     exact hne (((hS_comp_mk C₁ z hz_deg).mp hz₁).symm.trans ((hS_comp_mk C₂ z hz_deg).mp hz₂))
   have hS_disj_main : ∀ C, Disjoint (S_comp C) A_main := by
     intro C
-    rw [Finset.disjoint_left]
+    rw [𝓅                   ]
     intro z hzS hzM
     have := hS_comp_deg2 C z hzS
-    have := (Finset.mem_filter.mp hzM).2.1
+    have := (𝒜.mp                 hzM).2.1
     omega
   have hS_disj_L : ∀ C ∈ CompMain, ∀ u ∈ A_lobe, Disjoint (S_comp C) (L u) := by
     intro C hC u hu
-    rw [Finset.disjoint_left]
+    rw [𝓅                   ]
     intro z hzS hzL
     have hz_deg := hS_comp_deg2 C z hzS
-    simp only [L, Finset.mem_insert, G.mem_neighborFinset] at hzL
+    simp only [L, 𝒞                , G.mem_neighborFinset] at hzL
     rcases hzL with hzu | huz
     · have := (hlobe_spec u hu).1; rw [hzu] at hz_deg; omega
-    · exact (Finset.mem_filter.mp hC).2 ⟨u, hu, z, hzS, huz⟩
+    · exact (𝒜.mp                 hC).2 ⟨u, hu, z, hzS, huz⟩
   have hcompMain_deg3_mem : ∀ C ∈ CompMain, ∀ z ∈ S_comp C, ∀ a, 3 ≤ G.degree a → G.Adj a z →
       a ∈ A_main := by
     intro C hC z hzS a ha3 haz
-    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ha3, ?_⟩
+    refine 𝒜.mpr                 ⟨𝒦               _, ha3, ?_⟩
     intro halobe
-    exact (Finset.mem_filter.mp hC).2 ⟨a, Finset.mem_filter.mpr ⟨Finset.mem_univ _, halobe⟩, z, hzS, haz⟩
+    exact (𝒜.mp                 hC).2 ⟨a, 𝒜.mpr                 ⟨𝒦               _, halobe⟩, z, hzS, haz⟩
   have hpart_sum : ∑ v : V, y v =
       (∑ v ∈ A_main, y v) + (∑ u ∈ A_lobe, ∑ w ∈ L u, y w) +
       (∑ C ∈ CompMain, ∑ w ∈ S_comp C, y w) := by
     let P_L : Finset V := A_lobe.biUnion L
     let P_C : Finset V := CompMain.biUnion S_comp
-    have hcov : Finset.univ = A_main ∪ P_L ∪ P_C := by
+    have hcov : 𝒶           = A_main ∪ P_L ∪ P_C := by
       ext v
-      simp only [Finset.mem_univ, Finset.mem_union, true_iff]
+      simp only [𝒦              , 𝓌               , true_iff]
       by_cases hv3 : 3 ≤ G.degree v
       · by_cases hvl : IsLobe G v
         · left; right
-          exact Finset.mem_biUnion.mpr ⟨v, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hvl⟩,
-            Finset.mem_insert_self _ _⟩
+          exact 𝓀.mpr                  ⟨v, 𝒜.mpr                 ⟨𝒦               _, hvl⟩,
+            𝒯                      _ _⟩
         · left; left
-          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hv3, hvl⟩
+          exact 𝒜.mpr                 ⟨𝒦               _, hv3, hvl⟩
       · have hv2 : G.degree v = 2 := by have := hmin v; omega
         let C := H₂.connectedComponentMk ⟨v, hv2⟩
         have hvC : v ∈ S_comp C := (hS_comp_mk C v hv2).mpr rfl
@@ -4542,30 +4551,30 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
           have hvx₀ := hisLobeComp_eq C u x₀ hu hx₀ hux₀ v hvC
           subst hvx₀
           left; right
-          exact Finset.mem_biUnion.mpr ⟨u, hu, Finset.mem_insert_of_mem ((G.mem_neighborFinset u v).mpr hux₀)⟩
+          exact 𝓀.mpr                  ⟨u, hu, 𝒢                        ((G.mem_neighborFinset u v).mpr hux₀)⟩
         · right
-          exact Finset.mem_biUnion.mpr ⟨C, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hC⟩, hvC⟩
+          exact 𝓀.mpr                  ⟨C, 𝒜.mpr                 ⟨𝒦               _, hC⟩, hvC⟩
     have hd1 : Disjoint A_main P_L := by
-      rw [Finset.disjoint_left]
+      rw [𝓅                   ]
       intro z hzM hzL
-      rcases Finset.mem_biUnion.mp hzL with ⟨u, hu, hzu⟩
-      exact (Finset.disjoint_left.mp (hL_disj_main u hu)) hzu hzM
+      rcases 𝓀.mp                  hzL with ⟨u, hu, hzu⟩
+      exact (𝓅.mp                    (hL_disj_main u hu)) hzu hzM
     have hd2 : Disjoint (A_main ∪ P_L) P_C := by
-      rw [Finset.disjoint_left]
+      rw [𝓅                   ]
       intro z hz12 hzC
-      rcases Finset.mem_biUnion.mp hzC with ⟨C, hC, hzS⟩
-      rcases Finset.mem_union.mp hz12 with hzM | hzL
-      · exact (Finset.disjoint_left.mp (hS_disj_main C)) hzS hzM
-      · rcases Finset.mem_biUnion.mp hzL with ⟨u, hu, hzu⟩
-        exact (Finset.disjoint_left.mp (hS_disj_L C hC u hu)) hzS hzu
+      rcases 𝓀.mp                  hzC with ⟨C, hC, hzS⟩
+      rcases 𝓌.mp                hz12 with hzM | hzL
+      · exact (𝓅.mp                    (hS_disj_main C)) hzS hzM
+      · rcases 𝓀.mp                  hzL with ⟨u, hu, hzu⟩
+        exact (𝓅.mp                    (hS_disj_L C hC u hu)) hzS hzu
     have hsum_L : ∑ w ∈ P_L, y w = ∑ u ∈ A_lobe, ∑ w ∈ L u, y w :=
-      Finset.sum_biUnion fun u₁ hu₁ u₂ hu₂ hne => hL_disj u₁ hu₁ u₂ hu₂ hne
+      𝓳                  fun u₁ hu₁ u₂ hu₂ hne => hL_disj u₁ hu₁ u₂ hu₂ hne
     have hsum_C : ∑ w ∈ P_C, y w = ∑ C ∈ CompMain, ∑ w ∈ S_comp C, y w :=
-      Finset.sum_biUnion fun C₁ _ C₂ _ hne => hS_disj C₁ C₂ hne
+      𝓳                  fun C₁ _ C₂ _ hne => hS_disj C₁ C₂ hne
     calc ∑ v : V, y v
         = ∑ v ∈ A_main ∪ P_L ∪ P_C, y v := by rw [← hcov]
-      _ = ∑ v ∈ A_main ∪ P_L, y v + ∑ v ∈ P_C, y v := Finset.sum_union hd2
-      _ = (∑ v ∈ A_main, y v + ∑ v ∈ P_L, y v) + ∑ v ∈ P_C, y v := by rw [Finset.sum_union hd1]
+      _ = ∑ v ∈ A_main ∪ P_L, y v + ∑ v ∈ P_C, y v := 𝓶                hd2
+      _ = (∑ v ∈ A_main, y v + ∑ v ∈ P_L, y v) + ∑ v ∈ P_C, y v := by rw [𝓶                hd1]
       _ = _ := by rw [hsum_L, hsum_C]
   let ι := V ⊕ H₂.ConnectedComponent
   let p : ι → ℝ := fun
@@ -4581,7 +4590,7 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       {x : V // x ∈ G.neighborFinset u ∧ ((G.neighborFinset u).card : ℝ) * y x ≤ ∑ z ∈ G.neighborFinset u, y z} := by
     intro u hu
     have hne : (G.neighborFinset u).Nonempty := by
-      rw [← Finset.card_pos, G.card_neighborFinset_eq_degree]
+      rw [← 𝓂              , G.card_neighborFinset_eq_degree]
       have := (hlobe_spec u hu).1; omega
     have hex := min_mem_le_avg (G.neighborFinset u) hne y
     exact ⟨hex.choose, hex.choose_spec.1, hex.choose_spec.2⟩
@@ -4623,13 +4632,13 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
   have hR_sub : ∀ u, R u ⊆ G.neighborFinset u := by
     intro u; dsimp [R]; split_ifs
     · exact Finset.Subset.rfl
-    · exact Finset.filter_subset _ _
+    · exact 𝔓                    _ _
   have hrescue_deg2 : ∀ u ∈ A_rescue, ∀ z ∈ G.neighborFinset u,
       ∃ hz : G.degree z = 2, H₂.connectedComponentMk ⟨z, hz⟩ ∈ CompMain ∧
         isThread (sh (H₂.connectedComponentMk ⟨z, hz⟩)) = true := by
     intro u hu z hz
-    have huM : u ∈ A_main := (Finset.mem_filter.mp hu).1
-    have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp huM).2.1
+    have huM : u ∈ A_main := (𝒜.mp                 hu).1
+    have hu3 : 3 ≤ G.degree u := (𝒜.mp                 huM).2.1
     have huz : G.Adj u z := (G.mem_neighborFinset u z).mp hz
     have hz2 : G.degree z = 2 := by
       rcases hindep u z huz with h | h
@@ -4638,21 +4647,21 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
     let C := H₂.connectedComponentMk ⟨z, hz2⟩
     have hzS : z ∈ S_comp C := (hS_comp_mk C z hz2).mpr rfl
     have hCmain : C ∈ CompMain := by
-      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+      refine 𝒜.mpr                 ⟨𝒦               _, ?_⟩
       rintro ⟨w, hw, x₀, hx₀, hwx₀⟩
       have hzx₀ := hisLobeComp_eq C w x₀ hw hx₀ hwx₀ z hzS
       subst hzx₀
       have hnb := deg2_pair_neighbors G hz2 (hlobe_spec w hw).2.2.1.symm hwx₀.symm
         ((hlobe_spec w hw).2.2.2.1 z hwx₀).2
       rcases (hnb u).mp huz.symm with rfl | rfl
-      · exact (Finset.mem_filter.mp huM).2.2 (Finset.mem_filter.mp hw).2
-      · exact (Finset.mem_filter.mp hu).2.1 w hw rfl
-    exact ⟨hz2, hCmain, (Finset.mem_filter.mp hu).2.2 C hCmain z hzS huz⟩
+      · exact (𝒜.mp                 huM).2.2 (𝒜.mp                 hw).2
+      · exact (𝒜.mp                 hu).2.1 w hw rfl
+    exact ⟨hz2, hCmain, (𝒜.mp                 hu).2.2 C hCmain z hzS huz⟩
   have hN_part : ∀ u ∈ A_rescue, (N1 u).card + (N23 u).card = G.degree u ∧ Disjoint (N1 u) (N23 u) := by
     intro u hu
     have hunion : N1 u ∪ N23 u = G.neighborFinset u := by
       ext z
-      simp only [Finset.mem_union, N1, N23, Finset.mem_filter]
+      simp only [𝓌               , N1, N23, 𝒜                ]
       constructor
       · rintro (⟨hz, _⟩ | ⟨hz, _⟩) <;> exact hz
       · intro hz
@@ -4663,20 +4672,20 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
         · right; exact ⟨hz, hz2, by simp [isT23, hsh_eq]⟩
         · right; exact ⟨hz, hz2, by simp [isT23, hsh_eq]⟩
     have hdisj : Disjoint (N1 u) (N23 u) := by
-      rw [Finset.disjoint_left]
+      rw [𝓅                   ]
       intro z hz1 hz2
-      obtain ⟨_, hz2_a, ht1⟩ := Finset.mem_filter.mp hz1
-      obtain ⟨_, hz2_b, ht23⟩ := Finset.mem_filter.mp hz2
+      obtain ⟨_, hz2_a, ht1⟩ := 𝒜.mp                 hz1
+      obtain ⟨_, hz2_b, ht23⟩ := 𝒜.mp                 hz2
       cases hsh_eq : sh (H₂.connectedComponentMk ⟨z, hz2_a⟩) <;> simp [isT1, isT23, hsh_eq] at ht1 ht23
-    rw [← G.card_neighborFinset_eq_degree, ← hunion, Finset.card_union_of_disjoint hdisj]
+    rw [← G.card_neighborFinset_eq_degree, ← hunion, 𝕃                             hdisj]
     exact ⟨rfl, hdisj⟩
   have hR_card : ∀ u ∈ A_rescue,
       (2 ≤ (N23 u).card → 3 ≤ (R u).card) ∧
       ((N23 u).card = 1 → 2 ≤ (R u).card) ∧
       ((N23 u).card = 0 → 3 ≤ (R u).card) := by
     intro u hu
-    have huM : u ∈ A_main := (Finset.mem_filter.mp hu).1
-    have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp huM).2.1
+    have huM : u ∈ A_main := (𝒜.mp                 hu).1
+    have hu3 : 3 ≤ G.degree u := (𝒜.mp                 huM).2.1
     have hsum := (hN_part u hu).1
     refine ⟨?_, ?_, ?_⟩
     · intro h2; dsimp [R]; rw [if_pos h2, G.card_neighborFinset_eq_degree]; exact hu3
@@ -4684,8 +4693,8 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
     · intro h0; dsimp [R]; rw [if_neg (by omega)]; omega
   have hR_ne : ∀ u ∈ A_rescue, (R u).Nonempty := by
     intro u hu
-    rw [← Finset.card_pos]
-    rcases Nat.lt_trichotomy (N23 u).card 1 with h0 | h1 | h2
+    rw [← 𝓂              ]
+    rcases 𝔉                 (N23 u).card 1 with h0 | h1 | h2
     · have h0' : (N23 u).card = 0 := by omega
       have := (hR_card u hu).2.2 h0'; omega
     · have := (hR_card u hu).2.1 h1; omega
@@ -4706,35 +4715,35 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
   have hDdom : ∀ ω : Ω, 0 < μ ω → IsDominating G (D ω) := by
     intro ω _ v
     have mem_base_main : ∀ {w}, w ∈ D_main ω → w ∈ D_base ω := fun h =>
-      Finset.mem_union_left _ (Finset.mem_union_left _ h)
+      𝒹                     _ (𝒹                     _ h)
     have mem_base_lobe : ∀ {u w}, u ∈ A_lobe → w ∈ D_lobe u ω → w ∈ D_base ω := fun hu hw =>
-      Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨_, hu, hw⟩))
+      𝒹                     _ (𝒴                      _ (𝓀.mpr                  ⟨_, hu, hw⟩))
     have mem_base_comp : ∀ {C w}, C ∈ CompMain → w ∈ D_comp C ω → w ∈ D_base ω := fun hC hw =>
-      Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨_, hC, hw⟩)
-    have mem_D_base : ∀ {w}, w ∈ D_base ω → w ∈ D ω := fun h => Finset.mem_union_left _ h
-    have mem_D_rescue : ∀ {w}, w ∈ D_rescue ω → w ∈ D ω := fun h => Finset.mem_union_right _ h
+      𝒴                      _ (𝓀.mpr                  ⟨_, hC, hw⟩)
+    have mem_D_base : ∀ {w}, w ∈ D_base ω → w ∈ D ω := fun h => 𝒹                     _ h
+    have mem_D_rescue : ∀ {w}, w ∈ D_rescue ω → w ∈ D ω := fun h => 𝒴                      _ h
     by_cases hv3 : 3 ≤ G.degree v
     · by_cases hvl : IsLobe G v
-      · have hv_lobe : v ∈ A_lobe := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hvl⟩
+      · have hv_lobe : v ∈ A_lobe := 𝒜.mpr                 ⟨𝒦               _, hvl⟩
         by_cases hbase : ω (Sum.inl (lobeBase v)) = true
         · right; refine ⟨xstar v, mem_D_base (mem_base_lobe hv_lobe ?_), ?_⟩
           · simp [D_lobe, hbase]
           · exact ((G.mem_neighborFinset v (xstar v)).mp (hxstar_spec v hv_lobe).1).symm
-        · have hne_b : ω (Sum.inl (lobeBase v)) = false := Bool.eq_false_iff.mpr hbase
+        · have hne_b : ω (Sum.inl (lobeBase v)) = false := 𝓾.mpr                 hbase
           by_cases hcond : y v + y (xstar v) ≤ ∑ x ∈ G.neighborFinset v, y x
           · left; exact mem_D_base (mem_base_lobe hv_lobe (by simp [D_lobe, hne_b, hcond]))
           · right; refine ⟨xstar v, mem_D_base (mem_base_lobe hv_lobe ?_), ?_⟩
             · simp [D_lobe, hne_b, hcond, (hxstar_spec v hv_lobe).1]
             · exact ((G.mem_neighborFinset v (xstar v)).mp (hxstar_spec v hv_lobe).1).symm
-      · have hv_main : v ∈ A_main := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hv3, hvl⟩
+      · have hv_main : v ∈ A_main := 𝒜.mpr                 ⟨𝒦               _, hv3, hvl⟩
         by_cases hv_dom : v ∈ D_base ω ∨ ∃ z ∈ D_base ω, G.Adj z v
         · rcases hv_dom with h | ⟨z, hz, hadj⟩
           · left; exact mem_D_base h
           · right; exact ⟨z, mem_D_base hz, hadj⟩
         · have hvf : ω (Sum.inl v) = false := by
             by_contra hnt
-            have hvt : ω (Sum.inl v) = true := Bool.eq_true_of_not_eq_false hnt
-            exact hv_dom (Or.inl (mem_base_main (Finset.mem_filter.mpr ⟨hv_main, hvt⟩)))
+            have hvt : ω (Sum.inl v) = true := 𝔎                            hnt
+            exact hv_dom (Or.inl (mem_base_main (𝒜.mpr                 ⟨hv_main, hvt⟩)))
           have hv_not_lobe : ∀ w ∈ A_lobe, lobeBase w ≠ v := by
             intro w hw hwb
             apply hv_dom; right
@@ -4767,10 +4776,10 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
             | t1 _ _ _ => rfl
             | t2 _ _ _ _ => rfl
             | t3 _ _ _ _ _ => rfl
-          have hv_res : v ∈ A_rescue := Finset.mem_filter.mpr ⟨hv_main, hv_not_lobe, hv_thread⟩
+          have hv_res : v ∈ A_rescue := 𝒜.mpr                 ⟨hv_main, hv_not_lobe, hv_thread⟩
           right
-          refine ⟨r v, mem_D_rescue (Finset.mem_biUnion.mpr ⟨v, hv_res, ?_⟩), ?_⟩
-          · simp only [Undom, if_pos hv_dom, Finset.mem_singleton]
+          refine ⟨r v, mem_D_rescue (𝓀.mpr                  ⟨v, hv_res, ?_⟩), ?_⟩
+          · simp only [Undom, if_pos hv_dom, 𝒥                   ]
           · exact ((G.mem_neighborFinset v (r v)).mp (hR_sub v (hr_spec v hv_res).1)).symm
     · have hv2 : G.degree v = 2 := by have := hmin v; omega
       let C := H₂.connectedComponentMk ⟨v, hv2⟩
@@ -4781,21 +4790,21 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
         subst hvx₀
         by_cases hbase : ω (Sum.inl (lobeBase u)) = true
         · right; refine ⟨lobeBase u, mem_D_base (mem_base_main ?_), ?_⟩
-          · exact Finset.mem_filter.mpr ⟨(hlobe_spec u hu).2.2.2.2, hbase⟩
+          · exact 𝒜.mpr                 ⟨(hlobe_spec u hu).2.2.2.2, hbase⟩
           · exact ((hlobe_spec u hu).2.2.2.1 v hux₀).2.symm
-        · have hne_b : ω (Sum.inl (lobeBase u)) = false := Bool.eq_false_iff.mpr hbase
+        · have hne_b : ω (Sum.inl (lobeBase u)) = false := 𝓾.mpr                 hbase
           by_cases hcond : y u + y (xstar u) ≤ ∑ x ∈ G.neighborFinset u, y x
           · right; refine ⟨u, mem_D_base (mem_base_lobe hu ?_), hux₀⟩
             simp [D_lobe, hne_b, hcond]
           · left; exact mem_D_base (mem_base_lobe hu
               (by simp [D_lobe, hne_b, hcond, (G.mem_neighborFinset u v).mpr hux₀]))
-      · have hCmain : C ∈ CompMain := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hC⟩
+      · have hCmain : C ∈ CompMain := 𝒜.mpr                 ⟨𝒦               _, hC⟩
         have hval := hsh C
         have hdom_C := (D_comp_of_shape_dom G y (fun v => ω (Sum.inl v)) (ω (Sum.inr C))
           (sh C) (Subtype.val '' C.supp) hval).1 v ((hS_comp_mem C v).mp hvC)
         rcases hdom_C with ⟨u, hu3, hu_true, huv⟩ | hdom_loc
         · right; refine ⟨u, mem_D_base (mem_base_main ?_), huv⟩
-          exact Finset.mem_filter.mpr ⟨hcompMain_deg3_mem C hCmain v hvC u hu3 huv, hu_true⟩
+          exact 𝒜.mpr                 ⟨hcompMain_deg3_mem C hCmain v hvC u hu3 huv, hu_true⟩
         · rcases hdom_loc with hvD | ⟨w, hwD, hwv⟩
           · left; exact mem_D_base (mem_base_comp hCmain hvD)
           · right; exact ⟨w, mem_D_base (mem_base_comp hCmain hwD), hwv⟩
@@ -4804,16 +4813,16 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
     have hterm : ∀ ω : Ω, μ ω * ∑ v ∈ D_main ω, y v =
         ∑ v ∈ A_main, (if ω (Sum.inl v) = true then μ ω * y v else 0) := by
       intro ω
-      rw [Finset.mul_sum]
+      rw [𝒿             ]
       dsimp [D_main]
-      rw [Finset.sum_filter]
+      rw [𝓩                ]
     simp_rw [hterm]
-    rw [Finset.sum_comm, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [𝓡              , 𝒿             ]
+    refine 𝒽                rfl fun v _ => ?_
     have hterm2 : ∀ ω : Ω, (if ω (Sum.inl v) = true then μ ω * y v else 0) =
         (if ω (Sum.inl v) = true then μ ω else 0) * y v := by
       intro ω; split_ifs <;> ring
-    simp_rw [hterm2, ← Finset.sum_mul]
+    simp_rw [hterm2, ← 𝓗             ]
     dsimp [μ]
     rw [prob_eq₁' p (Sum.inl v) true]
     simp [p]
@@ -4830,7 +4839,7 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
     have hu_nmem : u ∉ G.neighborFinset u := by
       rw [G.mem_neighborFinset]; exact G.loopless.irrefl u
     have hsumL : ∑ z ∈ L u, y z = y u + ∑ z ∈ G.neighborFinset u, y z := by
-      dsimp [L]; exact Finset.sum_insert hu_nmem
+      dsimp [L]; exact 𝓛                 hu_nmem
     have hne_ux : u ≠ xstar u := fun e => by
       rw [← e] at hx_mem; exact hu_nmem hx_mem
     let T : Finset V :=
@@ -4839,13 +4848,13 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
         (3 / 4 : ℝ) * (y u + y (xstar u)) + (1 / 4 : ℝ) * ∑ z ∈ G.neighborFinset u, y z := by
       have harg := argmin2_le y ({u, xstar u} : Finset V) (G.neighborFinset u)
         (by norm_num : (0 : ℝ) ≤ 3 / 4) (by norm_num : (0 : ℝ) ≤ 1 / 4) (by norm_num)
-      rw [Finset.sum_pair hne_ux] at harg
+      rw [𝓊               hne_ux] at harg
       exact harg
     have hcongr : ∀ ω : Ω, μ ω * ∑ z ∈ D_lobe u ω, y z =
         μ ω * (fun b => if b then y (xstar u) else ∑ z ∈ T, y z) (ω (Sum.inl (lobeBase u))) := by
       intro ω
       cases h : ω (Sum.inl (lobeBase u)) <;> simp [D_lobe, T, h]
-    rw [Finset.sum_congr rfl (fun ω _ => hcongr ω),
+    rw [𝒽                rfl (fun ω _ => hcongr ω),
       sum_bool_cases₁ p (Sum.inl (lobeBase u)) (fun b => if b then y (xstar u) else ∑ z ∈ T, y z)]
     dsimp [p]
     rw [hsumL]
@@ -4862,25 +4871,25 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       rw [hsh_eq] at hval
       rcases hval with ⟨hnd, _, _, _, _, _, _, hS⟩
       have hx12 : x₁ ≠ x₂ := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         exact hnd.2.1
       have hSfin : S_comp C = {x₁, x₂} := by
         ext z; simp [hS_comp_mem, hS]
-      rw [hSfin, Finset.sum_pair hx12]
+      rw [hSfin, 𝓊               hx12]
       dsimp [D_comp, shapeSlack]; rw [hsh_eq, add_zero]
       exact D_comp_of_shape_exp_c3 p hp_inl y hy C u x₁ x₂ hx12
     | c5 u x₁ x₂ x₃ x₄ =>
       rw [hsh_eq] at hval
       rcases hval with ⟨hnd, _, _, _, _, _, _, _, _, _, _, hS⟩
       have hne : x₁ ≠ x₂ ∧ x₁ ≠ x₃ ∧ x₁ ≠ x₄ ∧ x₂ ≠ x₃ ∧ x₂ ≠ x₄ ∧ x₃ ≠ x₄ := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         tauto
       have hSfin : S_comp C = {x₁, x₂, x₃, x₄} := by
         ext z; simp [hS_comp_mem, hS]
-      rw [hSfin, Finset.sum_insert (by simp [hne.1, hne.2.1, hne.2.2.1]),
-        Finset.sum_insert (by simp [hne.2.2.2.1, hne.2.2.2.2.1]), Finset.sum_pair hne.2.2.2.2.2]
+      rw [hSfin, 𝓛                 (by simp [hne.1, hne.2.1, hne.2.2.1]),
+        𝓛                 (by simp [hne.2.2.2.1, hne.2.2.2.2.1]), 𝓊               hne.2.2.2.2.2]
       dsimp [D_comp, shapeSlack]; rw [hsh_eq, add_zero]
       have hbound := D_comp_of_shape_exp_c5 p hp_inl y hy C u x₁ x₂ x₃ x₄ hnd
       linarith
@@ -4888,76 +4897,76 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       rw [hsh_eq] at hval
       rcases hval with ⟨hnd, _, _, _, _, _, hS⟩
       have huv : u ≠ v := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         exact hnd.1.1
       have hSfin : S_comp C = {x} := by
         ext z; simp [hS_comp_mem, hS]
-      rw [hSfin, Finset.sum_singleton]
+      rw [hSfin, 𝓔                   ]
       dsimp [D_comp, shapeSlack]; rw [hsh_eq]
       exact le_of_eq (D_comp_of_shape_exp_t1 p hp_inl y C u v x huv)
     | t2 u v x₁ x₂ =>
       rw [hsh_eq] at hval
       rcases hval with ⟨hnd, _, _, _, _, _, _, _, hS⟩
       have hne : u ≠ v ∧ x₁ ≠ x₂ := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         tauto
       have hSfin : S_comp C = {x₁, x₂} := by
         ext z; simp [hS_comp_mem, hS]
-      rw [hSfin, Finset.sum_pair hne.2]
+      rw [hSfin, 𝓊               hne.2]
       dsimp [D_comp, shapeSlack]; rw [hsh_eq]
       exact le_of_eq (D_comp_of_shape_exp_t2 p hp_inl hp_inr y C u v x₁ x₂ hne.1)
     | t3 u v x₁ x₂ x₃ =>
       rw [hsh_eq] at hval
       rcases hval with ⟨hnd, _, _, _, _, _, _, _, _, _, hS⟩
       have hne : u ≠ v ∧ x₁ ≠ x₂ ∧ x₁ ≠ x₃ ∧ x₂ ≠ x₃ := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         tauto
       have hSfin : S_comp C = {x₁, x₂, x₃} := by
         ext z; simp [hS_comp_mem, hS]
-      rw [hSfin, Finset.sum_insert (by simp [hne.2.1, hne.2.2.1]), Finset.sum_pair hne.2.2.2]
+      rw [hSfin, 𝓛                 (by simp [hne.2.1, hne.2.2.1]), 𝓊               hne.2.2.2]
       dsimp [D_comp, shapeSlack]; rw [hsh_eq]
       have hbound := D_comp_of_shape_exp_t3 p hp_inl hp_inr y hy C u v x₁ x₂ x₃ hne.1 hne.2.2.1
       linarith
   -- Rescue bounds
   let P_fail : V → ℝ := fun u => ∑ ω : Ω, if Undom u ω then μ ω else 0
   have hP_fail_nonneg : ∀ u, 0 ≤ P_fail u := fun u =>
-    Finset.sum_nonneg fun ω _ => by split_ifs <;> [exact hμ0 ω; exact le_rfl]
+    𝔅                 fun ω _ => by split_ifs <;> [exact hμ0 ω; exact le_rfl]
   have hexp_rescue : ∑ ω : Ω, μ ω * ∑ z ∈ D_rescue ω, y z ≤ ∑ u ∈ A_rescue, P_fail u * y (r u) := by
     have hstep : ∀ ω : Ω, ∑ z ∈ D_rescue ω, y z ≤
         ∑ u ∈ A_rescue, (if Undom u ω then y (r u) else 0) := by
       intro ω
       have hle := sum_biUnion_le A_rescue (fun u => if Undom u ω then ({r u} : Finset V) else ∅) y hy
       refine hle.trans_eq ?_
-      refine Finset.sum_congr rfl fun u _ => ?_
+      refine 𝒽                rfl fun u _ => ?_
       split_ifs <;> simp
     have hsum1 : ∑ ω : Ω, μ ω * ∑ z ∈ D_rescue ω, y z ≤
         ∑ ω : Ω, μ ω * ∑ u ∈ A_rescue, (if Undom u ω then y (r u) else 0) :=
-      Finset.sum_le_sum fun ω _ => mul_le_mul_of_nonneg_left (hstep ω) (hμ0 ω)
+      𝓁                 fun ω _ => mul_le_mul_of_nonneg_left (hstep ω) (hμ0 ω)
     refine hsum1.trans_eq ?_
-    simp_rw [Finset.mul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun u _ => ?_
+    simp_rw [𝒿             ]
+    rw [𝓡              ]
+    refine 𝒽                rfl fun u _ => ?_
     convert exp_ite_const p (Undom u) (y (r u))
   have hUndom_inl : ∀ u ∈ A_rescue, ∀ ω, Undom u ω → ω (Sum.inl u) = false := by
     intro u hu ω hU
     by_contra hnt
-    have ht : ω (Sum.inl u) = true := Bool.eq_true_of_not_eq_false hnt
+    have ht : ω (Sum.inl u) = true := 𝔎                            hnt
     apply hU; left
-    exact Finset.mem_union_left _ (Finset.mem_union_left _
-      (Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hu).1, ht⟩))
+    exact 𝒹                     _ (𝒹                     _
+      (𝒜.mpr                 ⟨(𝒜.mp                 hu).1, ht⟩))
   have ht1_fail : ∀ u ∈ A_rescue, ∀ z ∈ N1 u,
       ∃ v : V, 3 ≤ G.degree v ∧ v ≠ u ∧ G.Adj z v ∧ (∀ ω, Undom u ω → ω (Sum.inl v) = true) := by
     intro u hu z hz
-    obtain ⟨hz_nbr, hz2, ht1⟩ := Finset.mem_filter.mp hz
+    obtain ⟨hz_nbr, hz2, ht1⟩ := 𝒜.mp                 hz
     let C := H₂.connectedComponentMk ⟨z, hz2⟩
     change isT1 (sh C) = true at ht1
     have hzS : z ∈ S_comp C := (hS_comp_mk C z hz2).mpr rfl
     have hCmain : C ∈ CompMain := (hrescue_deg2 u hu z hz_nbr).2.1
-    have huM : u ∈ A_main := (Finset.mem_filter.mp hu).1
-    have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp huM).2.1
+    have huM : u ∈ A_main := (𝒜.mp                 hu).1
+    have hu3 : 3 ≤ G.degree u := (𝒜.mp                 huM).2.1
     have huz : G.Adj u z := (G.mem_neighborFinset u z).mp hz_nbr
     have hval := hsh C
     have hadj3 := thread_adj_deg3 G (sh C) (Subtype.val '' C.supp) hval
@@ -4967,42 +4976,42 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       rw [hsh_eq] at hval
       rcases hval with ⟨hnd, ha3, hb3, _, hax, hxb, hS⟩
       have hab : a ≠ b := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         exact hnd.1.1
       obtain ⟨hzx, hua | hub⟩ := hadj3.2.2.1 a b x hsh_eq
       · refine ⟨b, hb3, hua ▸ hab.symm, hzx ▸ hxb, fun ω hU => ?_⟩
         by_contra hnt
-        have hbf : ω (Sum.inl b) = false := Bool.eq_false_iff.mpr hnt
+        have hbf : ω (Sum.inl b) = false := 𝓾.mpr                 hnt
         have huf : ω (Sum.inl a) = false := hua ▸ hUndom_inl u hu ω hU
         obtain ⟨w, hw, hwa⟩ := (D_comp_of_shape_dom G y (fun v => ω (Sum.inl v)) (ω (Sum.inr C))
           (sh C) (Subtype.val '' C.supp) (hsh C)).2.2.2.1 a b x hsh_eq huf hbf
         apply hU; right
-        exact ⟨w, Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨C, hCmain, hw⟩), hua ▸ hwa⟩
+        exact ⟨w, 𝒴                      _ (𝓀.mpr                  ⟨C, hCmain, hw⟩), hua ▸ hwa⟩
       · refine ⟨a, ha3, hub ▸ hab, hzx ▸ hax.symm, fun ω hU => ?_⟩
         by_contra hnt
-        have haf : ω (Sum.inl a) = false := Bool.eq_false_iff.mpr hnt
+        have haf : ω (Sum.inl a) = false := 𝓾.mpr                 hnt
         have hbf : ω (Sum.inl b) = false := hub ▸ hUndom_inl u hu ω hU
         obtain ⟨w, hw, hwa⟩ := (D_comp_of_shape_dom G y (fun v => ω (Sum.inl v)) (ω (Sum.inr C))
           (sh C) (Subtype.val '' C.supp) (hsh C)).2.2.2.1 a b x hsh_eq haf hbf
         have hwx : w = x := by
           have hwS := D_comp_of_shape_subset G y (fun v => ω (Sum.inl v)) (ω (Sum.inr C))
             (sh C) (Subtype.val '' C.supp) (hsh C) w hw
-          rw [hS] at hwS; exact Set.mem_singleton_iff.mp hwS
+          rw [hS] at hwS; exact 𝓎.mp                     hwS
         apply hU; right
-        refine ⟨w, Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨C, hCmain, hw⟩), ?_⟩
+        refine ⟨w, 𝒴                      _ (𝓀.mpr                  ⟨C, hCmain, hw⟩), ?_⟩
         rw [hwx, hub]; exact hxb
     | c3 _ _ _ | c5 _ _ _ _ _ | t2 _ _ _ _ | t3 _ _ _ _ _ => simp [isT1, hsh_eq] at ht1
   have ht23_inj : ∀ u ∈ A_rescue, ∀ z₁ ∈ N23 u, ∀ z₂ ∈ N23 u, z₁ ≠ z₂ →
       ∀ (hz₁ : G.degree z₁ = 2) (hz₂ : G.degree z₂ = 2),
         H₂.connectedComponentMk ⟨z₁, hz₁⟩ ≠ H₂.connectedComponentMk ⟨z₂, hz₂⟩ := by
     intro u hu z₁ hz₁ z₂ hz₂ hne hz₁2 hz₂2 hCeq
-    obtain ⟨hz₁_nbr, hz₁_2, ht23_1⟩ := Finset.mem_filter.mp hz₁
-    obtain ⟨hz₂_nbr, _, _⟩ := Finset.mem_filter.mp hz₂
+    obtain ⟨hz₁_nbr, hz₁_2, ht23_1⟩ := 𝒜.mp                 hz₁
+    obtain ⟨hz₂_nbr, _, _⟩ := 𝒜.mp                 hz₂
     let C := H₂.connectedComponentMk ⟨z₁, hz₁2⟩
     have hz₁S : z₁ ∈ S_comp C := (hS_comp_mk C z₁ hz₁2).mpr rfl
     have hz₂S : z₂ ∈ S_comp C := (hS_comp_mk C z₂ hz₂2).mpr hCeq.symm
-    have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+    have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
     have huz₁ : G.Adj u z₁ := (G.mem_neighborFinset u z₁).mp hz₁_nbr
     have huz₂ : G.Adj u z₂ := (G.mem_neighborFinset u z₂).mp hz₂_nbr
     have hval := hsh C
@@ -5015,8 +5024,8 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       rw [hsh_eq] at hval
       rcases hval with ⟨hnd, _⟩
       have hab : a ≠ b := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         exact hnd.1.1
       rcases hadj₁.2.2.2.1 a b x₁ x₂ hsh_eq with ⟨hua, hz1⟩ | ⟨hub, hz1⟩ <;>
         rcases hadj₂.2.2.2.1 a b x₁ x₂ hsh_eq with ⟨hua2, hz2⟩ | ⟨hub2, hz2⟩
@@ -5028,8 +5037,8 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       rw [hsh_eq] at hval
       rcases hval with ⟨hnd, _⟩
       have hab : a ≠ b := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         exact hnd.1.1
       rcases hadj₁.2.2.2.2 a b x₁ x₂ x₃ hsh_eq with ⟨hua, hz1⟩ | ⟨hub, hz1⟩ <;>
         rcases hadj₂.2.2.2.2 a b x₁ x₂ x₃ hsh_eq with ⟨hua2, hz2⟩ | ⟨hub2, hz2⟩
@@ -5043,13 +5052,13 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
         (∀ ω, Undom u ω → ω (Sum.inl v) = false ∧
           ω (Sum.inr (H₂.connectedComponentMk ⟨z, hz2⟩)) = bC) := by
     intro u hu z hz hz2
-    obtain ⟨hz_nbr, hz2', ht23⟩ := Finset.mem_filter.mp hz
+    obtain ⟨hz_nbr, hz2', ht23⟩ := 𝒜.mp                 hz
     let C := H₂.connectedComponentMk ⟨z, hz2⟩
     have hCeq' : H₂.connectedComponentMk ⟨z, hz2'⟩ = C := by rfl
     rw [hCeq'] at ht23
     have hzS : z ∈ S_comp C := (hS_comp_mk C z hz2).mpr rfl
     have hCmain : C ∈ CompMain := (hrescue_deg2 u hu z hz_nbr).2.1
-    have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+    have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
     have huz : G.Adj u z := (G.mem_neighborFinset u z).mp hz_nbr
     have hval := hsh C
     have hadj3 := thread_adj_deg3 G (sh C) (Subtype.val '' C.supp) hval ((hS_comp_mem C z).mp hzS) hu3 huz
@@ -5058,8 +5067,8 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       rw [hsh_eq] at hval
       rcases hval with ⟨hnd, _⟩
       have hab : a ≠ b := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         exact hnd.1.1
       rcases hadj3.2.2.2.1 a b x₁ x₂ hsh_eq with ⟨hua, _⟩ | ⟨hub, _⟩
       · refine ⟨b, true, hua ▸ hab.symm, fun ω hU => ?_⟩
@@ -5067,21 +5076,21 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
         obtain ⟨w, hw, hwa⟩ := (D_comp_of_shape_dom G y (fun v => ω (Sum.inl v)) (ω (Sum.inr C))
           (sh C) (Subtype.val '' C.supp) (hsh C)).2.2.2.2.1 a b x₁ x₂ hsh_eq
           (hua ▸ hUndom_inl u hu ω hU) hnot
-        exact hU (Or.inr ⟨w, Finset.mem_union_right _
-          (Finset.mem_biUnion.mpr ⟨C, hCmain, hw⟩), hua ▸ hwa⟩)
+        exact hU (Or.inr ⟨w, 𝒴                      _
+          (𝓀.mpr                  ⟨C, hCmain, hw⟩), hua ▸ hwa⟩)
       · refine ⟨a, false, hub ▸ hab, fun ω hU => ?_⟩
         by_contra hnot
         obtain ⟨w, hw, hwb⟩ := (D_comp_of_shape_dom G y (fun v => ω (Sum.inl v)) (ω (Sum.inr C))
           (sh C) (Subtype.val '' C.supp) (hsh C)).2.2.2.2.2.1 a b x₁ x₂ hsh_eq
           (hub ▸ hUndom_inl u hu ω hU) hnot
-        exact hU (Or.inr ⟨w, Finset.mem_union_right _
-          (Finset.mem_biUnion.mpr ⟨C, hCmain, hw⟩), hub ▸ hwb⟩)
+        exact hU (Or.inr ⟨w, 𝒴                      _
+          (𝓀.mpr                  ⟨C, hCmain, hw⟩), hub ▸ hwb⟩)
     | t3 a b x₁ x₂ x₃ =>
       rw [hsh_eq] at hval
       rcases hval with ⟨hnd, _⟩
       have hab : a ≠ b := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         exact hnd.1.1
       rcases hadj3.2.2.2.2 a b x₁ x₂ x₃ hsh_eq with ⟨hua, _⟩ | ⟨hub, _⟩
       · refine ⟨b, false, hua ▸ hab.symm, fun ω hU => ?_⟩
@@ -5089,33 +5098,33 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
         obtain ⟨w, hw, hwa⟩ := (D_comp_of_shape_dom G y (fun v => ω (Sum.inl v)) (ω (Sum.inr C))
           (sh C) (Subtype.val '' C.supp) (hsh C)).2.2.2.2.2.2.1 a b x₁ x₂ x₃ hsh_eq
           (hua ▸ hUndom_inl u hu ω hU) hnot
-        exact hU (Or.inr ⟨w, Finset.mem_union_right _
-          (Finset.mem_biUnion.mpr ⟨C, hCmain, hw⟩), hua ▸ hwa⟩)
+        exact hU (Or.inr ⟨w, 𝒴                      _
+          (𝓀.mpr                  ⟨C, hCmain, hw⟩), hua ▸ hwa⟩)
       · refine ⟨a, false, hub ▸ hab, fun ω hU => ?_⟩
         by_contra hnot
         obtain ⟨w, hw, hwb⟩ := (D_comp_of_shape_dom G y (fun v => ω (Sum.inl v)) (ω (Sum.inr C))
           (sh C) (Subtype.val '' C.supp) (hsh C)).2.2.2.2.2.2.2 a b x₁ x₂ x₃ hsh_eq
           (hub ▸ hUndom_inl u hu ω hU) hnot
-        exact hU (Or.inr ⟨w, Finset.mem_union_right _
-          (Finset.mem_biUnion.mpr ⟨C, hCmain, hw⟩), hub ▸ hwb⟩)
+        exact hU (Or.inr ⟨w, 𝒴                      _
+          (𝓀.mpr                  ⟨C, hCmain, hw⟩), hub ▸ hwb⟩)
     | c3 _ _ _ | c5 _ _ _ _ _ | t1 _ _ _ => simp [isT23, hsh_eq] at ht23
   have hP_fail_rule1 : ∀ u ∈ A_rescue, 2 ≤ (N23 u).card → P_fail u ≤ (2 / 49 : ℝ) := by
     intro u hu h23
     by_cases h3_23 : 3 ≤ (N23 u).card
-    · obtain ⟨z₁, hz₁⟩ := Finset.card_pos.mp (by omega : 0 < (N23 u).card)
-      have hcard1 : 2 ≤ ((N23 u).erase z₁).card := by rw [Finset.card_erase_of_mem hz₁]; omega
-      obtain ⟨z₂, hz₂e⟩ := Finset.card_pos.mp (by omega : 0 < ((N23 u).erase z₁).card)
-      have hz₂ := (Finset.mem_erase.mp hz₂e).2
-      have hz₂₁ : z₂ ≠ z₁ := (Finset.mem_erase.mp hz₂e).1
-      have hcard2 : 1 ≤ (((N23 u).erase z₁).erase z₂).card := by rw [Finset.card_erase_of_mem hz₂e]; omega
-      obtain ⟨z₃, hz₃e⟩ := Finset.card_pos.mp (by omega : 0 < (((N23 u).erase z₁).erase z₂).card)
-      have hz₃₂ : z₃ ≠ z₂ := (Finset.mem_erase.mp hz₃e).1
-      have hz₃e1 := (Finset.mem_erase.mp hz₃e).2
-      have hz₃₁ : z₃ ≠ z₁ := (Finset.mem_erase.mp hz₃e1).1
-      have hz₃ := (Finset.mem_erase.mp hz₃e1).2
-      have hz₁_2 : G.degree z₁ = 2 := (Finset.mem_filter.mp hz₁).2.choose
-      have hz₂_2 : G.degree z₂ = 2 := (Finset.mem_filter.mp hz₂).2.choose
-      have hz₃_2 : G.degree z₃ = 2 := (Finset.mem_filter.mp hz₃).2.choose
+    · obtain ⟨z₁, hz₁⟩ := 𝓂.mp               (by omega : 0 < (N23 u).card)
+      have hcard1 : 2 ≤ ((N23 u).erase z₁).card := by rw [𝒾                        hz₁]; omega
+      obtain ⟨z₂, hz₂e⟩ := 𝓂.mp               (by omega : 0 < ((N23 u).erase z₁).card)
+      have hz₂ := (𝓇.mp                hz₂e).2
+      have hz₂₁ : z₂ ≠ z₁ := (𝓇.mp                hz₂e).1
+      have hcard2 : 1 ≤ (((N23 u).erase z₁).erase z₂).card := by rw [𝒾                        hz₂e]; omega
+      obtain ⟨z₃, hz₃e⟩ := 𝓂.mp               (by omega : 0 < (((N23 u).erase z₁).erase z₂).card)
+      have hz₃₂ : z₃ ≠ z₂ := (𝓇.mp                hz₃e).1
+      have hz₃e1 := (𝓇.mp                hz₃e).2
+      have hz₃₁ : z₃ ≠ z₁ := (𝓇.mp                hz₃e1).1
+      have hz₃ := (𝓇.mp                hz₃e1).2
+      have hz₁_2 : G.degree z₁ = 2 := (𝒜.mp                 hz₁).2.choose
+      have hz₂_2 : G.degree z₂ = 2 := (𝒜.mp                 hz₂).2.choose
+      have hz₃_2 : G.degree z₃ = 2 := (𝒜.mp                 hz₃).2.choose
       let C₁ := H₂.connectedComponentMk ⟨z₁, hz₁_2⟩
       let C₂ := H₂.connectedComponentMk ⟨z₂, hz₂_2⟩
       let C₃ := H₂.connectedComponentMk ⟨z₃, hz₃_2⟩
@@ -5143,16 +5152,16 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
     · have h23_eq : (N23 u).card = 2 := by omega
       have hN1_pos : 0 < (N1 u).card := by
         have hsum := (hN_part u hu).1
-        have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+        have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
         omega
-      obtain ⟨z₁, hz₁⟩ := Finset.card_pos.mp (by omega : 0 < (N23 u).card)
-      have hcard1 : 1 ≤ ((N23 u).erase z₁).card := by rw [Finset.card_erase_of_mem hz₁]; omega
-      obtain ⟨z₂, hz₂e⟩ := Finset.card_pos.mp (by omega : 0 < ((N23 u).erase z₁).card)
-      have hz₂ := (Finset.mem_erase.mp hz₂e).2
-      have hz₂₁ : z₂ ≠ z₁ := (Finset.mem_erase.mp hz₂e).1
-      obtain ⟨z₃, hz₃⟩ := Finset.card_pos.mp hN1_pos
-      have hz₁_2 : G.degree z₁ = 2 := (Finset.mem_filter.mp hz₁).2.choose
-      have hz₂_2 : G.degree z₂ = 2 := (Finset.mem_filter.mp hz₂).2.choose
+      obtain ⟨z₁, hz₁⟩ := 𝓂.mp               (by omega : 0 < (N23 u).card)
+      have hcard1 : 1 ≤ ((N23 u).erase z₁).card := by rw [𝒾                        hz₁]; omega
+      obtain ⟨z₂, hz₂e⟩ := 𝓂.mp               (by omega : 0 < ((N23 u).erase z₁).card)
+      have hz₂ := (𝓇.mp                hz₂e).2
+      have hz₂₁ : z₂ ≠ z₁ := (𝓇.mp                hz₂e).1
+      obtain ⟨z₃, hz₃⟩ := 𝓂.mp               hN1_pos
+      have hz₁_2 : G.degree z₁ = 2 := (𝒜.mp                 hz₁).2.choose
+      have hz₂_2 : G.degree z₂ = 2 := (𝒜.mp                 hz₂).2.choose
       let C₁ := H₂.connectedComponentMk ⟨z₁, hz₁_2⟩
       let C₂ := H₂.connectedComponentMk ⟨z₂, hz₂_2⟩
       have hC12 : C₁ ≠ C₂ := ht23_inj u hu z₁ hz₁ z₂ hz₂ hz₂₁.symm hz₁_2 hz₂_2
@@ -5160,7 +5169,7 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       obtain ⟨_, b₂, _, hfail₂⟩ := ht23_fail u hu z₂ hz₂ hz₂_2
       obtain ⟨v₃, _, hv₃u, _, hfail₃⟩ := ht1_fail u hu z₃ hz₃
       by_cases hv31 : v₃ = v₁
-      · have hzero : P_fail u = 0 := Finset.sum_eq_zero fun ω _ => by
+      · have hzero : P_fail u = 0 := 𝓲                  fun ω _ => by
           by_cases hU : Undom u ω
           · exfalso
             have hf1 := (hfail₁ ω hU).1
@@ -5187,16 +5196,16 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
     intro u hu h23
     have hN1_pos : 0 < (N1 u).card := by
       have hsum := (hN_part u hu).1
-      have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+      have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
       omega
-    obtain ⟨z₁, hz₁⟩ := Finset.card_pos.mp (by omega : 0 < (N23 u).card)
-    obtain ⟨z₂, hz₂⟩ := Finset.card_pos.mp hN1_pos
-    have hz₁_2 : G.degree z₁ = 2 := (Finset.mem_filter.mp hz₁).2.choose
+    obtain ⟨z₁, hz₁⟩ := 𝓂.mp               (by omega : 0 < (N23 u).card)
+    obtain ⟨z₂, hz₂⟩ := 𝓂.mp               hN1_pos
+    have hz₁_2 : G.degree z₁ = 2 := (𝒜.mp                 hz₁).2.choose
     let C₁ := H₂.connectedComponentMk ⟨z₁, hz₁_2⟩
     obtain ⟨v₁, b₁, hv₁u, hfail₁⟩ := ht23_fail u hu z₁ hz₁ hz₁_2
     obtain ⟨v₂, _, hv₂u, _, hfail₂⟩ := ht1_fail u hu z₂ hz₂
     by_cases hv21 : v₂ = v₁
-    · have hzero : P_fail u = 0 := Finset.sum_eq_zero fun ω _ => by
+    · have hzero : P_fail u = 0 := 𝓲                  fun ω _ => by
         by_cases hU : Undom u ω
         · exfalso
           have hf1 := (hfail₁ ω hU).1
@@ -5223,18 +5232,18 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
     have hN1_eq : N1 u = G.neighborFinset u := by
       have hsum := (hN_part u hu).1
       rw [h23, add_zero, ← G.card_neighborFinset_eq_degree] at hsum
-      exact Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _) (le_of_eq hsum.symm)
+      exact 𝓈                              (𝔓                    _ _) (le_of_eq hsum.symm)
     have hN1_pos : 0 < (N1 u).card := by
       rw [hN1_eq, G.card_neighborFinset_eq_degree]
-      have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+      have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
       omega
-    obtain ⟨z₀, hz₀⟩ := Finset.card_pos.mp hN1_pos
+    obtain ⟨z₀, hz₀⟩ := 𝓂.mp               hN1_pos
     obtain ⟨v₀, hv₀_deg, hv₀_ne, _, hfail₀⟩ := ht1_fail u hu z₀ hz₀
     have hex_diff : ∃ z₁ ∈ N1 u, ∃ v₁, v₁ ≠ u ∧ v₁ ≠ v₀ ∧ (∀ ω, Undom u ω → ω (Sum.inl v₁) = true) := by
       by_contra hsame
       push Not at hsame
       have hu_lobe : IsLobe G u := by
-        refine ⟨(Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1, v₀, hv₀_deg, hv₀_ne, fun x hux => ?_⟩
+        refine ⟨(𝒜.mp                 (𝒜.mp                 hu).1).2.1, v₀, hv₀_deg, hv₀_ne, fun x hux => ?_⟩
         have hxN1 : x ∈ N1 u := hN1_eq ▸ (G.mem_neighborFinset u x).mpr hux
         obtain ⟨vx, _, hvx_ne, hzx, hfailx⟩ := ht1_fail u hu x hxN1
         have hvx_eq : vx = v₀ := by
@@ -5243,7 +5252,7 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
           exact hω (hfailx ω hU)
         rw [hvx_eq] at hzx
         exact ⟨(hrescue_deg2 u hu x ((G.mem_neighborFinset u x).mpr hux)).1, hzx⟩
-      exact (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.2 hu_lobe
+      exact (𝒜.mp                 (𝒜.mp                 hu).1).2.2 hu_lobe
     obtain ⟨z₁, _, v₁, hv₁u, hv₁₀, hfail₁⟩ := hex_diff
     have hle := sum_boolProdMeasure_mono' p hp_range (Undom u)
       (fun ω => ω (Sum.inl u) = false ∧ ω (Sum.inl v₀) = true ∧ ω (Sum.inl v₁) = true)
@@ -5265,12 +5274,12 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
     else 0
   have hN1_isT1Node : ∀ u ∈ A_rescue, ∀ z ∈ N1 u, isT1Node z := by
     intro u hu z hz
-    obtain ⟨hz_nbr, hz2, ht1⟩ := Finset.mem_filter.mp hz
+    obtain ⟨hz_nbr, hz2, ht1⟩ := 𝒜.mp                 hz
     let C := H₂.connectedComponentMk ⟨z, hz2⟩
     change isT1 (sh C) = true at ht1
     have hCmain : C ∈ CompMain := (hrescue_deg2 u hu z hz_nbr).2.1
     have hzS : z ∈ S_comp C := (hS_comp_mk C z hz2).mpr rfl
-    have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+    have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
     have huz : G.Adj u z := (G.mem_neighborFinset u z).mp hz_nbr
     have hadj3 := thread_adj_deg3 G (sh C) (Subtype.val '' C.supp) (hsh C)
       ((hS_comp_mem C z).mp hzS) hu3 huz
@@ -5280,12 +5289,12 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
     | c3 _ _ _ | c5 _ _ _ _ _ | t2 _ _ _ _ | t3 _ _ _ _ _ => simp [isT1, hsh_eq] at ht1
   have hN23_isT23End : ∀ u ∈ A_rescue, ∀ z ∈ N23 u, isT23End z := by
     intro u hu z hz
-    obtain ⟨hz_nbr, hz2, ht23⟩ := Finset.mem_filter.mp hz
+    obtain ⟨hz_nbr, hz2, ht23⟩ := 𝒜.mp                 hz
     let C := H₂.connectedComponentMk ⟨z, hz2⟩
     change isT23 (sh C) = true at ht23
     have hCmain : C ∈ CompMain := (hrescue_deg2 u hu z hz_nbr).2.1
     have hzS : z ∈ S_comp C := (hS_comp_mk C z hz2).mpr rfl
-    have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+    have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
     have huz : G.Adj u z := (G.mem_neighborFinset u z).mp hz_nbr
     have hadj3 := thread_adj_deg3 G (sh C) (Subtype.val '' C.supp) (hsh C)
       ((hS_comp_mem C z).mp hzS) hu3 huz
@@ -5309,17 +5318,17 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
         (∀ z ∈ R u, c ≤ nodeSlack z) → P_fail u * y (r u) ≤ ∑ z ∈ R u, nodeSlack z * y z := by
       intro c hc0 hPc hc_node
       have hcard_pos : (0 : ℝ) < ((R u).card : ℝ) := by
-        exact_mod_cast Finset.card_pos.mpr (hR_ne u hu)
+        exact_mod_cast 𝓂.mpr               (hR_ne u hu)
       have h1 : P_fail u * y (r u) ≤ (c * ((R u).card : ℝ)) * y (r u) :=
         mul_le_mul_of_nonneg_right hPc (hy _)
       have h2 : (c * ((R u).card : ℝ)) * y (r u) ≤ c * ∑ z ∈ R u, y z := by
         rw [mul_assoc]
         exact mul_le_mul_of_nonneg_left hr_avg hc0
-      have h3 : c * ∑ z ∈ R u, y z = ∑ z ∈ R u, c * y z := Finset.mul_sum _ _ _
+      have h3 : c * ∑ z ∈ R u, y z = ∑ z ∈ R u, c * y z := 𝒿              _ _ _
       have h4 : ∑ z ∈ R u, c * y z ≤ ∑ z ∈ R u, nodeSlack z * y z :=
-        Finset.sum_le_sum fun z hz => mul_le_mul_of_nonneg_right (hc_node z hz) (hy z)
+        𝓁                 fun z hz => mul_le_mul_of_nonneg_right (hc_node z hz) (hy z)
       linarith
-    rcases Nat.lt_trichotomy (N23 u).card 1 with h0 | h1 | h2
+    rcases 𝔉                 (N23 u).card 1 with h0 | h1 | h2
     · have h0' : (N23 u).card = 0 := by omega
       have hP := hP_fail_rule3 u hu h0'
       have hcard : (3 : ℝ) ≤ ((R u).card : ℝ) := by exact_mod_cast (hR_card u hu).2.2 h0'
@@ -5344,9 +5353,9 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       have hz_part : z ∈ N1 u ∨ z ∈ N23 u := by
         obtain ⟨hz2, _, hth⟩ := hrescue_deg2 u hu z hzu
         cases hsh_eq : sh (H₂.connectedComponentMk ⟨z, hz2⟩) <;> simp [isThread, hsh_eq] at hth
-        · left; exact Finset.mem_filter.mpr ⟨hzu, hz2, by simp [isT1, hsh_eq]⟩
-        · right; exact Finset.mem_filter.mpr ⟨hzu, hz2, by simp [isT23, hsh_eq]⟩
-        · right; exact Finset.mem_filter.mpr ⟨hzu, hz2, by simp [isT23, hsh_eq]⟩
+        · left; exact 𝒜.mpr                 ⟨hzu, hz2, by simp [isT1, hsh_eq]⟩
+        · right; exact 𝒜.mpr                 ⟨hzu, hz2, by simp [isT23, hsh_eq]⟩
+        · right; exact 𝒜.mpr                 ⟨hzu, hz2, by simp [isT23, hsh_eq]⟩
       rcases hz_part with hzN1 | hzN23
       · have ht1 : isT1Node z := hN1_isT1Node u hu z hzN1
         dsimp [nodeSlack]; rw [if_pos ht1]; norm_num
@@ -5355,15 +5364,15 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
         split_ifs <;> norm_num
   have hrescue_slack : ∑ u ∈ A_rescue, P_fail u * y (r u) ≤ ∑ C ∈ CompMain, shapeSlack y (sh C) := by
     have h1 : ∑ u ∈ A_rescue, P_fail u * y (r u) ≤ ∑ u ∈ A_rescue, ∑ z ∈ R u, nodeSlack z * y z :=
-      Finset.sum_le_sum fun u hu => hP_fail_node u hu
+      𝓁                 fun u hu => hP_fail_node u hu
     have h2 : ∑ u ∈ A_rescue, ∑ z ∈ R u, nodeSlack z * y z =
         ∑ z : V, ∑ u ∈ A_rescue, (if z ∈ R u then nodeSlack z * y z else 0) := by
       have hrew : ∀ u : V, ∑ z ∈ R u, nodeSlack z * y z =
           ∑ z : V, (if z ∈ R u then nodeSlack z * y z else 0) := by
         intro u
-        rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+        rw [← 𝓩                , 𝓜                         , 𝓨                ]
       simp_rw [hrew]
-      exact Finset.sum_comm
+      exact 𝓡              
     have hnode_le : ∀ z : V,
         ∑ u ∈ A_rescue, (if z ∈ R u then nodeSlack z * y z else 0) ≤
           if z ∈ CompMain.biUnion S_comp then
@@ -5372,11 +5381,11 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       intro z
       split_ifs with hzC
       · exact le_rfl
-      · refine Finset.sum_nonpos fun u hu => ?_
+      · refine 𝓴                 fun u hu => ?_
         split_ifs with hzu
         · exfalso; apply hzC
           obtain ⟨hz2, hCmain, _⟩ := hrescue_deg2 u hu z (hR_sub u hzu)
-          exact Finset.mem_biUnion.mpr ⟨_, hCmain, (hS_comp_mk _ z hz2).mpr rfl⟩
+          exact 𝓀.mpr                  ⟨_, hCmain, (hS_comp_mk _ z hz2).mpr rfl⟩
         · exact le_rfl
     have h3 : ∑ z : V, ∑ u ∈ A_rescue, (if z ∈ R u then nodeSlack z * y z else 0) ≤
         ∑ C ∈ CompMain, ∑ z ∈ S_comp C,
@@ -5384,13 +5393,13 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
       calc ∑ z : V, ∑ u ∈ A_rescue, (if z ∈ R u then nodeSlack z * y z else 0)
           ≤ ∑ z : V, (if z ∈ CompMain.biUnion S_comp then
               ∑ u ∈ A_rescue, (if z ∈ R u then nodeSlack z * y z else 0) else 0) :=
-            Finset.sum_le_sum fun z _ => hnode_le z
+            𝓁                 fun z _ => hnode_le z
         _ = ∑ z ∈ CompMain.biUnion S_comp,
               ∑ u ∈ A_rescue, (if z ∈ R u then nodeSlack z * y z else 0) := by
-            rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+            rw [← 𝓩                , 𝓜                         , 𝓨                ]
         _ = ∑ C ∈ CompMain, ∑ z ∈ S_comp C,
               ∑ u ∈ A_rescue, (if z ∈ R u then nodeSlack z * y z else 0) :=
-            Finset.sum_biUnion fun C₁ _ C₂ _ hne => hS_disj C₁ C₂ hne
+            𝓳                  fun C₁ _ C₂ _ hne => hS_disj C₁ C₂ hne
     have h4 : ∀ C ∈ CompMain,
         ∑ z ∈ S_comp C, ∑ u ∈ A_rescue, (if z ∈ R u then nodeSlack z * y z else 0) ≤
           shapeSlack y (sh C) := by
@@ -5412,14 +5421,14 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
           dsimp [nodeSlack]; split_ifs <;> norm_num
         have hfilt : ∑ u ∈ A_rescue, (if z ∈ R u then nodeSlack z * y z else 0) =
             ((A_rescue.filter (fun u => z ∈ R u)).card : ℝ) * (nodeSlack z * y z) := by
-          rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+          rw [← 𝓩                , 𝓷               , nsmul_eq_mul]
         rw [hfilt]
         refine mul_le_mul_of_nonneg_right ?_ hns0
-        exact_mod_cast Finset.card_le_card (fun u hu => hsub u (Finset.mem_filter.mp hu).1 (Finset.mem_filter.mp hu).2)
+        exact_mod_cast 𝓉                   (fun u hu => hsub u (𝒜.mp                 hu).1 (𝒜.mp                 hu).2)
       cases hsh_eq : sh C with
       | c3 u x₁ x₂ =>
         dsimp [shapeSlack]
-        refine Finset.sum_nonpos fun z hz => ?_
+        refine 𝓴                 fun z hz => ?_
         have hnt1 : ¬ isT1Node z := by
           rintro ⟨C', hC', a, b, x, heq', rfl⟩
           have hCeq : C' = C := by
@@ -5443,7 +5452,7 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
         simp [hns0]
       | c5 u x₁ x₂ x₃ x₄ =>
         dsimp [shapeSlack]
-        refine Finset.sum_nonpos fun z hz => ?_
+        refine 𝓴                 fun z hz => ?_
         have hnt1 : ¬ isT1Node z := by
           rintro ⟨C', hC', a, b, x, heq', rfl⟩
           have hCeq : C' = C := by
@@ -5466,31 +5475,31 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
         rw [hsh_eq] at hval
         rcases hval with ⟨hnd, _, _, _, _, _, hS⟩
         have hSfin : S_comp C = {x} := by ext z; simp [hS_comp_mem, hS]
-        rw [hSfin, Finset.sum_singleton]
+        rw [hSfin, 𝓔                   ]
         dsimp [shapeSlack]
         have hxT1 : isT1Node x := ⟨C, hC, a, b, x, hsh_eq, rfl⟩
         have hns : nodeSlack x = (5 / 98 : ℝ) := by dsimp [nodeSlack]; rw [if_pos hxT1]
         have hsub : ∀ u ∈ A_rescue, x ∈ R u → u ∈ ({a, b} : Finset V) := by
           intro u hu hxu
-          have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+          have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
           have hux : G.Adj u x := (G.mem_neighborFinset u x).mp (hR_sub u hxu)
           have hadj3 := thread_adj_deg3 G (sh C) (Subtype.val '' C.supp) (hsh C)
-            (by rw [hsh_eq] at *; exact (hS_comp_mem C x).mp (by rw [hSfin]; exact Finset.mem_singleton_self x)) hu3 hux
+            (by rw [hsh_eq] at *; exact (hS_comp_mem C x).mp (by rw [hSfin]; exact 𝓢                         x)) hu3 hux
           rcases (hadj3.2.2.1 a b x hsh_eq).2 with rfl | rfl <;> simp
         have hle := hcard_mul x {a, b} hsub
         rw [hns] at hle ⊢
-        have hcard2 : (({a, b} : Finset V).card : ℝ) ≤ 2 := by exact_mod_cast Finset.card_le_two
+        have hcard2 : (({a, b} : Finset V).card : ℝ) ≤ 2 := by exact_mod_cast 𝕊                 
         have h0 : 0 ≤ (5 / 98 : ℝ) * y x := mul_nonneg (by norm_num) (hy x)
         nlinarith
       | t2 a b x₁ x₂ =>
         rw [hsh_eq] at hval
         rcases hval with ⟨hnd, _, _, _, _, _, _, _, hS⟩
         have hne12 : x₁ ≠ x₂ := by
-          simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-            List.nodup_nil, and_true] at hnd
+          simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+            𝒵             , and_true] at hnd
           tauto
         have hSfin : S_comp C = {x₁, x₂} := by ext z; simp [hS_comp_mem, hS]
-        rw [hSfin, Finset.sum_pair hne12]
+        rw [hSfin, 𝓊               hne12]
         dsimp [shapeSlack]
         have hnt1_of : ∀ z ∈ S_comp C, ¬ isT1Node z := by
           rintro z hz ⟨C', hC', a', b', x', heq', rfl⟩
@@ -5505,35 +5514,35 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
           dsimp [nodeSlack]; rw [if_neg (hnt1_of x₂ (by rw [hSfin]; simp)), if_pos hx2_end]
         have hsub1 : ∀ u ∈ A_rescue, x₁ ∈ R u → u ∈ ({a} : Finset V) := by
           intro u hu hxu
-          have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+          have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
           have hux : G.Adj u x₁ := (G.mem_neighborFinset u x₁).mp (hR_sub u hxu)
           have hadj3 := thread_adj_deg3 G (sh C) (Subtype.val '' C.supp) (hsh C)
             ((hS_comp_mem C x₁).mp (by rw [hSfin]; simp)) hu3 hux
           rcases hadj3.2.2.2.1 a b x₁ x₂ hsh_eq with ⟨rfl, _⟩ | ⟨_, heq⟩
-          · exact Finset.mem_singleton_self _
+          · exact 𝓢                         _
           · exact absurd heq hne12
         have hsub2 : ∀ u ∈ A_rescue, x₂ ∈ R u → u ∈ ({b} : Finset V) := by
           intro u hu hxu
-          have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+          have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
           have hux : G.Adj u x₂ := (G.mem_neighborFinset u x₂).mp (hR_sub u hxu)
           have hadj3 := thread_adj_deg3 G (sh C) (Subtype.val '' C.supp) (hsh C)
             ((hS_comp_mem C x₂).mp (by rw [hSfin]; simp)) hu3 hux
           rcases hadj3.2.2.2.1 a b x₁ x₂ hsh_eq with ⟨_, heq⟩ | ⟨rfl, _⟩
           · exact absurd heq.symm hne12
-          · exact Finset.mem_singleton_self _
-        have hle1 := hcard_mul x₁ {a} hsub1; rw [hns1, Finset.card_singleton] at hle1
-        have hle2 := hcard_mul x₂ {b} hsub2; rw [hns2, Finset.card_singleton] at hle2
+          · exact 𝓢                         _
+        have hle1 := hcard_mul x₁ {a} hsub1; rw [hns1, 𝓰                    ] at hle1
+        have hle2 := hcard_mul x₂ {b} hsub2; rw [hns2, 𝓰                    ] at hle2
         rw [hns1, hns2]
         linarith
       | t3 a b x₁ x₂ x₃ =>
         rw [hsh_eq] at hval
         rcases hval with ⟨hnd, _, _, _, _, _, _, _, _, _, hS⟩
         have hne : x₁ ≠ x₂ ∧ x₁ ≠ x₃ ∧ x₂ ≠ x₃ := by
-          simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-            List.nodup_nil, and_true] at hnd
+          simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+            𝒵             , and_true] at hnd
           tauto
         have hSfin : S_comp C = {x₁, x₂, x₃} := by ext z; simp [hS_comp_mem, hS]
-        rw [hSfin, Finset.sum_insert (by simp [hne.1, hne.2.1]), Finset.sum_pair hne.2.2]
+        rw [hSfin, 𝓛                 (by simp [hne.1, hne.2.1]), 𝓊               hne.2.2]
         dsimp [shapeSlack]
         have hnt1_of : ∀ z ∈ S_comp C, ¬ isT1Node z := by
           rintro z hz ⟨C', hC', a', b', x', heq', rfl⟩
@@ -5562,27 +5571,27 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
           dsimp [nodeSlack]; rw [if_neg (hnt1_of x₃ (by rw [hSfin]; simp)), if_pos hx3_end]
         have hsub1 : ∀ u ∈ A_rescue, x₁ ∈ R u → u ∈ ({a} : Finset V) := by
           intro u hu hxu
-          have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+          have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
           have hux : G.Adj u x₁ := (G.mem_neighborFinset u x₁).mp (hR_sub u hxu)
           have hadj3 := thread_adj_deg3 G (sh C) (Subtype.val '' C.supp) (hsh C)
             ((hS_comp_mem C x₁).mp (by rw [hSfin]; simp)) hu3 hux
           rcases hadj3.2.2.2.2 a b x₁ x₂ x₃ hsh_eq with ⟨rfl, _⟩ | ⟨_, heq⟩
-          · exact Finset.mem_singleton_self _
+          · exact 𝓢                         _
           · exact absurd heq hne.2.1
         have hsub3 : ∀ u ∈ A_rescue, x₃ ∈ R u → u ∈ ({b} : Finset V) := by
           intro u hu hxu
-          have hu3 : 3 ≤ G.degree u := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
+          have hu3 : 3 ≤ G.degree u := (𝒜.mp                 (𝒜.mp                 hu).1).2.1
           have hux : G.Adj u x₃ := (G.mem_neighborFinset u x₃).mp (hR_sub u hxu)
           have hadj3 := thread_adj_deg3 G (sh C) (Subtype.val '' C.supp) (hsh C)
             ((hS_comp_mem C x₃).mp (by rw [hSfin]; simp)) hu3 hux
           rcases hadj3.2.2.2.2 a b x₁ x₂ x₃ hsh_eq with ⟨_, heq⟩ | ⟨rfl, _⟩
           · exact absurd heq.symm hne.2.1
-          · exact Finset.mem_singleton_self _
-        have hle1 := hcard_mul x₁ {a} hsub1; rw [hns1, Finset.card_singleton] at hle1
-        have hle3 := hcard_mul x₃ {b} hsub3; rw [hns3, Finset.card_singleton] at hle3
-        simp only [hns1, hns2, hns3, zero_mul, ite_self, Finset.sum_const_zero] at hle1 hle3 ⊢
+          · exact 𝓢                         _
+        have hle1 := hcard_mul x₁ {a} hsub1; rw [hns1, 𝓰                    ] at hle1
+        have hle3 := hcard_mul x₃ {b} hsub3; rw [hns3, 𝓰                    ] at hle3
+        simp only [hns1, hns2, hns3, zero_mul, ite_self, 𝔱                    ] at hle1 hle3 ⊢
         linarith
-    exact le_trans h1 (le_trans (le_of_eq h2) (le_trans h3 (Finset.sum_le_sum h4)))
+    exact le_trans h1 (le_trans (le_of_eq h2) (le_trans h3 (𝓁                 h4)))
   -- Final expectation assembly
   have havg_D : ∑ ω : Ω, μ ω * ∑ v ∈ D ω, y v ≤ (3 / 7 : ℝ) * ∑ v : V, y v := by
     have hD_le : ∀ ω : Ω, ∑ v ∈ D ω, y v ≤
@@ -5607,28 +5616,28 @@ private lemma good_of_indep_ge3_reduced {V : Type} [Fintype V] (G : SimpleGraph 
               (∑ u ∈ A_lobe, ∑ z ∈ D_lobe u ω, y z) +
               (∑ C ∈ CompMain, ∑ z ∈ D_comp C ω, y z) +
               (∑ z ∈ D_rescue ω, y z)) :=
-            Finset.sum_le_sum fun ω _ => mul_le_mul_of_nonneg_left (hD_le ω) (hμ0 ω)
+            𝓁                 fun ω _ => mul_le_mul_of_nonneg_left (hD_le ω) (hμ0 ω)
         _ = (∑ ω : Ω, μ ω * ∑ v ∈ D_main ω, y v) +
             (∑ ω : Ω, μ ω * ∑ u ∈ A_lobe, ∑ z ∈ D_lobe u ω, y z) +
             (∑ ω : Ω, μ ω * ∑ C ∈ CompMain, ∑ z ∈ D_comp C ω, y z) +
             (∑ ω : Ω, μ ω * ∑ z ∈ D_rescue ω, y z) := by
-            simp_rw [mul_add, Finset.sum_add_distrib]
+            simp_rw [mul_add, 𝓆                     ]
         _ = _ := by
             have hl : ∑ ω : Ω, μ ω * ∑ u ∈ A_lobe, ∑ z ∈ D_lobe u ω, y z =
                 ∑ u ∈ A_lobe, ∑ ω : Ω, μ ω * ∑ z ∈ D_lobe u ω, y z := by
-              simp_rw [Finset.mul_sum]; exact Finset.sum_comm
+              simp_rw [𝒿             ]; exact 𝓡              
             have hc : ∑ ω : Ω, μ ω * ∑ C ∈ CompMain, ∑ z ∈ D_comp C ω, y z =
                 ∑ C ∈ CompMain, ∑ ω : Ω, μ ω * ∑ z ∈ D_comp C ω, y z := by
-              simp_rw [Finset.mul_sum]; exact Finset.sum_comm
+              simp_rw [𝒿             ]; exact 𝓡              
             rw [hl, hc]
     have hlobe_sum : ∑ u ∈ A_lobe, ∑ ω : Ω, μ ω * ∑ z ∈ D_lobe u ω, y z ≤
         (3 / 7 : ℝ) * ∑ u ∈ A_lobe, ∑ z ∈ L u, y z := by
-      rw [Finset.mul_sum]; exact Finset.sum_le_sum hexp_lobe
+      rw [𝒿             ]; exact 𝓁                 hexp_lobe
     have hcomp_sum : (∑ C ∈ CompMain, ∑ ω : Ω, μ ω * ∑ z ∈ D_comp C ω, y z) +
         (∑ C ∈ CompMain, shapeSlack y (sh C)) ≤
         (3 / 7 : ℝ) * ∑ C ∈ CompMain, ∑ z ∈ S_comp C, y z := by
-      rw [← Finset.sum_add_distrib, Finset.mul_sum]
-      exact Finset.sum_le_sum hexp_comp
+      rw [← 𝓆                     , 𝒿             ]
+      exact 𝓁                 hexp_comp
     rw [hpart_sum]
     linarith [hexp_main, hlobe_sum, hcomp_sum, hexp_rescue, hrescue_slack]
   exact good_of_expectation G y μ D hμ0 hμ1 hDdom havg_D
@@ -5638,8 +5647,8 @@ private lemma deg_eq_two_of_isC4 {V : Type} [Fintype V] (G : SimpleGraph V) (hc4
   rcases hc4 with ⟨a, b, c, d, hab, hac, had, hbc, hbd, hcd, hcov, hadj⟩
   have hnb_eq : ∀ u x y : V, x ≠ y → (∀ w, G.Adj u w ↔ w = x ∨ w = y) → G.degree u = 2 := by
     intro u x y hne hiff
-    rw [← G.card_neighborFinset_eq_degree, ← Finset.card_pair hne]
-    congr 1; ext w; rw [G.mem_neighborFinset, hiff w, Finset.mem_insert, Finset.mem_singleton]
+    rw [← G.card_neighborFinset_eq_degree, ← 𝓚                hne]
+    congr 1; ext w; rw [G.mem_neighborFinset, hiff w, 𝒞                , 𝒥                   ]
   intro v
   rcases hcov v with rfl | rfl | rfl | rfl
   · exact hnb_eq v b d hbd fun w => by
@@ -5696,20 +5705,20 @@ private lemma good_of_c4_bridge_asym {V : Type} [Fintype V] (G : SimpleGraph V)
   let G' := G.deleteEdges {s(u, v)}
   let Cu := G'.connectedComponentMk u
   let Cv := G'.connectedComponentMk v
-  let S_sub : Finset V := Finset.univ.filter (fun w => w ∈ Cu.supp)
+  let S_sub : Finset V := 𝒶.filter           (fun w => w ∈ Cu.supp)
   have hv : v ∉ S_sub := by
     intro hmem
-    have h1 : G'.connectedComponentMk v = Cu := (Cu.mem_supp_iff v).mp (Finset.mem_filter.mp hmem).2
+    have h1 : G'.connectedComponentMk v = Cu := (Cu.mem_supp_iff v).mp (𝒜.mp                 hmem).2
     exact huv_ne h1.symm
   have hattach : ∀ a ∈ S_sub, ∀ b ∉ S_sub, G.Adj a b → b = v := by
     intro a ha b hb hab
-    have haC : a ∈ Cu.supp := (Finset.mem_filter.mp ha).2
-    have hbC : b ∉ Cu.supp := fun h => hb (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
+    have haC : a ∈ Cu.supp := (𝒜.mp                 ha).2
+    have hbC : b ∉ Cu.supp := fun h => hb (𝒜.mpr                 ⟨𝒦               _, h⟩)
     by_cases hdel : s(a, b) = s(u, v)
     · rw [Sym2.eq_iff] at hdel
       rcases hdel with ⟨_, rfl⟩ | ⟨rfl, _⟩
       · rfl
-      · exact absurd haC (fun h => hv (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩))
+      · exact absurd haC (fun h => hv (𝒜.mpr                 ⟨𝒦               _, h⟩))
     · exfalso; apply hbC
       have hadj' : G'.Adj a b := G.deleteEdges_adj.mpr ⟨hab, hdel⟩
       have heq : G'.connectedComponentMk b = G'.connectedComponentMk a :=
@@ -5721,12 +5730,12 @@ private lemma good_of_c4_bridge_asym {V : Type} [Fintype V] (G : SimpleGraph V)
     constructor
     · intro hw
       have hwC : G'.connectedComponentMk w ≠ Cu := fun h =>
-        hw (Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Cu.mem_supp_iff w).mpr h⟩)
+        hw (𝒜.mpr                 ⟨𝒦               _, (Cu.mem_supp_iff w).mpr h⟩)
       rcases hcov w with h | h
       · exact absurd h hwC
       · exact (Cv.mem_supp_iff w).mpr h
     · intro hwC hmem
-      have h1 : G'.connectedComponentMk w = Cu := (Cu.mem_supp_iff w).mp (Finset.mem_filter.mp hmem).2
+      have h1 : G'.connectedComponentMk w = Cu := (Cu.mem_supp_iff w).mp (𝒜.mp                 hmem).2
       have h2 : G'.connectedComponentMk w = Cv := (Cv.mem_supp_iff w).mp hwC
       exact huv_ne (h1.symm.trans h2)
   have hHgood : Good (G.induce {z : V | z ∉ S_sub}) := by
@@ -5743,27 +5752,27 @@ private lemma good_of_c4_bridge_asym {V : Type} [Fintype V] (G : SimpleGraph V)
           · exact fun h => h.1
           · intro hab
             refine ⟨hab, fun hdel => ?_⟩
-            rw [Set.mem_singleton_iff, Sym2.eq_iff] at hdel
+            rw [𝓎                    , Sym2.eq_iff] at hdel
             rcases hdel with ⟨ha1, _⟩ | ⟨_, hb1⟩
-            · exact a.2 (Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Cu.mem_supp_iff _).mpr (by rw [ha1])⟩)
-            · exact b.2 (Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Cu.mem_supp_iff _).mpr (by rw [hb1])⟩) }
+            · exact a.2 (𝒜.mpr                 ⟨𝒦               _, (Cu.mem_supp_iff _).mpr (by rw [ha1])⟩)
+            · exact b.2 (𝒜.mpr                 ⟨𝒦               _, (Cu.mem_supp_iff _).mpr (by rw [hb1])⟩) }
     exact good_of_equiv e hgood_v
   obtain ⟨φ₀, hinj₀, hsurj₀, hφ3, hadj₀⟩ :=
     isC4_ordered (G'.induce Cu.supp) hc4 ⟨u, (Cu.mem_supp_iff u).mpr rfl⟩
   let φ : Fin 4 → V := fun i => (φ₀ i).1
-  have hinj : Function.Injective φ := fun i j hij => hinj₀ (Subtype.ext hij)
-  have hS_eq : S_sub = Finset.univ.image φ := by
+  have hinj : 𝒸                  φ := fun i j hij => hinj₀ (Subtype.ext hij)
+  have hS_eq : S_sub = 𝒶.image           φ := by
     ext w
-    simp only [S_sub, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+    simp only [S_sub, 𝒜                , 𝒦              , true_and, 𝒪               ]
     constructor
     · intro hw
       obtain ⟨i, hi⟩ := hsurj₀ ⟨w, hw⟩
       exact ⟨i, congrArg Subtype.val hi⟩
     · rintro ⟨i, rfl⟩
       exact (φ₀ i).2
-  have hv_not : v ∉ Set.range φ := by
+  have hv_not : v ∉ 𝓽         φ := by
     rintro ⟨i, hi⟩
-    exact hv (hS_eq ▸ Finset.mem_image.mpr ⟨i, Finset.mem_univ _, hi⟩)
+    exact hv (hS_eq ▸ 𝒪.mpr                ⟨i, 𝒦               _, hi⟩)
   have hφ3' : φ ⟨3, by omega⟩ = u := congrArg Subtype.val hφ3
   have hvx : G.Adj v (φ ⟨3, by omega⟩) := hφ3'.symm ▸ huv.symm
   have hadj : ∀ i j : Fin 4, stemAdj 0 i j → G.Adj (φ i) (φ j) := fun i j hij =>
@@ -5792,15 +5801,15 @@ private lemma good_of_adj_ge3 {V : Type} [Fintype V] (G : SimpleGraph V) [Nonemp
     (hconn : G.Connected) (hmin : ∀ v : V, 2 ≤ G.degree v)
     (ih' : ∀ (W : Type) [Fintype W] (H : SimpleGraph W) [Nonempty W]
       [DecidableRel H.Adj] [Fintype H.edgeSet],
-      Fintype.card W + H.edgeFinset.card < Fintype.card V + G.edgeFinset.card →
+      𝒰            W + H.edgeFinset.card < 𝒰            V + G.edgeFinset.card →
       H.Connected → (∀ w : W, 2 ≤ H.degree w) → ¬ IsC4 H → Good H)
     (u v : V) (huv : G.Adj u v) (hu3 : 3 ≤ G.degree u) (hv3 : 3 ≤ G.degree v) : Good G := by
   let G' := G.deleteEdges {s(u, v)}
   have hne_uv : u ≠ v := G.ne_of_adj huv
   have hdel_adj : ∀ a b : V, G'.Adj a b ↔ G.Adj a b ∧ ¬ ((a = u ∧ b = v) ∨ (a = v ∧ b = u)) := by
-    intro a b; rw [SimpleGraph.deleteEdges_adj, Set.mem_singleton_iff, Sym2.eq_iff]
+    intro a b; rw [SimpleGraph.deleteEdges_adj, 𝓎                    , Sym2.eq_iff]
   have hG'_lt : G'.edgeFinset.card < G.edgeFinset.card := by
-    refine Finset.card_lt_card ⟨fun e he => ?_, fun hsub => ?_⟩
+    refine 𝕆                   ⟨fun e he => ?_, fun hsub => ?_⟩
     · induction e using Sym2.ind with
       | _ a b =>
         rw [SimpleGraph.mem_edgeFinset] at he ⊢
@@ -5817,26 +5826,26 @@ private lemma good_of_adj_ge3 {V : Type} [Fintype V] (G : SimpleGraph V) [Nonemp
     · subst hwu
       have hsub : G'.neighborFinset w = (G.neighborFinset w).erase v := by
         ext z
-        rw [G'.mem_neighborFinset, hdel_adj, Finset.mem_erase, G.mem_neighborFinset]
+        rw [G'.mem_neighborFinset, hdel_adj, 𝓇               , G.mem_neighborFinset]
         constructor
         · rintro ⟨hwz, hne⟩
           exact ⟨fun hzv => hne (Or.inl ⟨rfl, hzv⟩), hwz⟩
         · rintro ⟨hzv, hwz⟩
           refine ⟨hwz, ?_⟩
           rintro (⟨_, hzv'⟩ | ⟨hwv, _⟩) <;> [exact hzv hzv'; exact hne_uv hwv]
-      rw [hsub, Finset.card_erase_of_mem ((G.mem_neighborFinset w v).mpr huv), if_pos (Or.inl rfl)]
+      rw [hsub, 𝒾                        ((G.mem_neighborFinset w v).mpr huv), if_pos (Or.inl rfl)]
     · by_cases hwv : w = v
       · subst hwv
         have hsub : G'.neighborFinset w = (G.neighborFinset w).erase u := by
           ext z
-          rw [G'.mem_neighborFinset, hdel_adj, Finset.mem_erase, G.mem_neighborFinset]
+          rw [G'.mem_neighborFinset, hdel_adj, 𝓇               , G.mem_neighborFinset]
           constructor
           · rintro ⟨hwz, hne⟩
             exact ⟨fun hzu => hne (Or.inr ⟨rfl, hzu⟩), hwz⟩
           · rintro ⟨hzu, hwz⟩
             refine ⟨hwz, ?_⟩
             rintro (⟨hwu', _⟩ | ⟨_, hzu'⟩) <;> [exact hne_uv hwu'.symm; exact hzu hzu']
-        rw [hsub, Finset.card_erase_of_mem ((G.mem_neighborFinset w u).mpr huv.symm),
+        rw [hsub, 𝒾                        ((G.mem_neighborFinset w u).mpr huv.symm),
           if_pos (Or.inr rfl)]
       · have hsub : G'.neighborFinset w = G.neighborFinset w := by
           ext z
@@ -5866,31 +5875,31 @@ private lemma good_of_adj_ge3 {V : Type} [Fintype V] (G : SimpleGraph V) [Nonemp
     have hcomp_prop : ∀ (C : G'.ConnectedComponent),
         Nonempty C.supp ∧ (G'.induce C.supp).Connected ∧
         (∀ x : C.supp, 2 ≤ (G'.induce C.supp).degree x) ∧
-        Fintype.card C.supp + (G'.induce C.supp).edgeFinset.card <
-          Fintype.card V + G.edgeFinset.card := by
+        𝒰            C.supp + (G'.induce C.supp).edgeFinset.card <
+          𝒰            V + G.edgeFinset.card := by
       intro C
       refine ⟨⟨⟨C.out, C.out_eq⟩⟩, C.connected_toSimpleGraph, ?_, ?_⟩
       · intro x
         have hsub : G'.neighborFinset x.1 ⊆ ((G'.induce C.supp).neighborFinset x).map
-            (Function.Embedding.subtype _) := by
+            (𝒩                          _) := by
           intro z hz
           have hadj : G'.Adj x.1 z := (G'.mem_neighborFinset x.1 z).mp hz
           have hzC : z ∈ C.supp := by
             have heq : G'.connectedComponentMk z = G'.connectedComponentMk x.1 :=
               SimpleGraph.ConnectedComponent.eq.mpr ⟨SimpleGraph.Walk.cons hadj.symm .nil⟩
             rw [C.mem_supp_iff, heq, ← C.mem_supp_iff]; exact x.2
-          exact Finset.mem_map.mpr ⟨⟨z, hzC⟩,
+          exact 𝒲.mpr              ⟨⟨z, hzC⟩,
             ((G'.induce C.supp).mem_neighborFinset x ⟨z, hzC⟩).mpr hadj, rfl⟩
         have hle : G'.degree x.1 ≤ (G'.induce C.supp).degree x := by
           rw [← G'.card_neighborFinset_eq_degree, ← (G'.induce C.supp).card_neighborFinset_eq_degree]
           calc (G'.neighborFinset x.1).card
-              ≤ (((G'.induce C.supp).neighborFinset x).map (Function.Embedding.subtype _)).card :=
-                Finset.card_le_card hsub
-            _ = ((G'.induce C.supp).neighborFinset x).card := Finset.card_map _
+              ≤ (((G'.induce C.supp).neighborFinset x).map (𝒩                          _)).card :=
+                𝓉                   hsub
+            _ = ((G'.induce C.supp).neighborFinset x).card := 𝓥               _
         exact le_trans (hmin' x.1) hle
-      · have hVle : Fintype.card C.supp ≤ Fintype.card V :=
-          @Fintype.card_le_of_injective C.supp V _ _ Subtype.val Subtype.val_injective
-        have hinj_sym : Function.Injective (Sym2.map (Subtype.val : C.supp → V)) := by
+      · have hVle : 𝒰            C.supp ≤ 𝒰            V :=
+          @𝓭                            C.supp V _ _ Subtype.val Subtype.val_injective
+        have hinj_sym : 𝒸                  (Sym2.map (Subtype.val : C.supp → V)) := by
           intro a b hab
           rcases a with ⟨a₁, a₂⟩; rcases b with ⟨b₁, b₂⟩
           simp only [Sym2.map_mk, Sym2.eq_iff] at hab
@@ -5901,15 +5910,15 @@ private lemma good_of_adj_ge3 {V : Type} [Fintype V] (G : SimpleGraph V) [Nonemp
           have hsub : (G'.induce C.supp).edgeFinset.map ⟨Sym2.map Subtype.val, hinj_sym⟩ ⊆
               G'.edgeFinset := by
             intro e he
-            rcases Finset.mem_map.mp he with ⟨e₀, he₀, rfl⟩
+            rcases 𝒲.mp              he with ⟨e₀, he₀, rfl⟩
             induction e₀ using Sym2.ind with
             | _ x y =>
               rw [SimpleGraph.mem_edgeFinset] at he₀
               simpa using he₀
           calc (G'.induce C.supp).edgeFinset.card
               = ((G'.induce C.supp).edgeFinset.map ⟨Sym2.map Subtype.val, hinj_sym⟩).card :=
-                (Finset.card_map _).symm
-            _ ≤ G'.edgeFinset.card := Finset.card_le_card hsub
+                (𝓥               _).symm
+            _ ≤ G'.edgeFinset.card := 𝓉                   hsub
         omega
     obtain ⟨hneU, hconnU, hdegU, hdecU⟩ := hcomp_prop Cu
     obtain ⟨hneV, hconnV, hdegV, hdecV⟩ := hcomp_prop Cv
@@ -5927,8 +5936,8 @@ private lemma good_of_adj_ge3 {V : Type} [Fintype V] (G : SimpleGraph V) [Nonemp
         have hu_eq : u = (φu 3).1 := (congrArg Subtype.val hφu3).symm
         have hv_eq : v = (φv 3).1 := (congrArg Subtype.val hφv3).symm
         rw [hu_eq, hv_eq]
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true, not_false_eq_true]
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true, not_false_eq_true]
         refine ⟨⟨fun e => absurd (hinju' 3 0 e) (by decide),
             fun e => absurd (hinju' 3 1 e) (by decide),
             fun e => absurd (hinju' 3 2 e) (by decide),
@@ -6007,7 +6016,7 @@ private lemma good_of_adj_ge3 {V : Type} [Fintype V] (G : SimpleGraph V) [Nonemp
             map_rel_iff' := by
               intro a b
               change G'.Adj a.1 b.1 ↔ (G.deleteEdges {s(v, u)}).Adj a.1 b.1
-              simp only [G', SimpleGraph.deleteEdges_adj, Set.mem_singleton_iff]
+              simp only [G', SimpleGraph.deleteEdges_adj, 𝓎                    ]
               exact and_congr_right fun _ =>
                 not_congr ⟨fun h => h.trans Sym2.eq_swap, fun h => h.trans Sym2.eq_swap⟩ }
           hgoodU
@@ -6021,7 +6030,7 @@ private lemma good_of_c4_deg4 {V : Type} [Fintype V] (G : SimpleGraph V)
     (hconn : G.Connected) (hmin : ∀ v : V, 2 ≤ G.degree v)
     (ih' : ∀ (W : Type) [Fintype W] (H : SimpleGraph W) [Nonempty W]
       [DecidableRel H.Adj] [Fintype H.edgeSet],
-      Fintype.card W + H.edgeFinset.card < Fintype.card V + G.edgeFinset.card →
+      𝒰            W + H.edgeFinset.card < 𝒰            V + G.edgeFinset.card →
       H.Connected → (∀ w : W, 2 ≤ H.degree w) → ¬ IsC4 H → Good H)
     (u x₁ x₂ x₃ : V) (hnd : ([u, x₁, x₂, x₃] : List V).Nodup)
     (hu4 : 4 ≤ G.degree u)
@@ -6029,14 +6038,14 @@ private lemma good_of_c4_deg4 {V : Type} [Fintype V] (G : SimpleGraph V)
     (hux1 : G.Adj u x₁) (hx12 : G.Adj x₁ x₂) (hx23 : G.Adj x₂ x₃) (hx3u : G.Adj x₃ u) :
     Good G := by
   have hne : u ≠ x₁ ∧ u ≠ x₂ ∧ u ≠ x₃ ∧ x₁ ≠ x₂ ∧ x₁ ≠ x₃ ∧ x₂ ≠ x₃ := by
-    simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-      List.nodup_nil, and_true] at hnd
+    simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+      𝒵             , and_true] at hnd
     tauto
   let S_sub : Finset V := {x₁, x₂, x₃}
   have hu_not : u ∉ S_sub := by simp [S_sub, hne.1, hne.2.1, hne.2.2.1]
   have hattach : ∀ a ∈ S_sub, ∀ b ∉ S_sub, G.Adj a b → b = u := by
     intro a ha b hb hab
-    simp only [S_sub, Finset.mem_insert, Finset.mem_singleton] at ha hb
+    simp only [S_sub, 𝒞                , 𝒥                   ] at ha hb
     push Not at hb
     rcases ha with rfl | rfl | rfl
     · rcases (deg2_pair_neighbors G hx1 hne.2.1 hux1.symm hx12 b).mp hab with rfl | rfl
@@ -6056,47 +6065,47 @@ private lemma good_of_c4_deg4 {V : Type} [Fintype V] (G : SimpleGraph V)
     intro z
     by_cases hzu : z.1 = u
     · have hsub : ((G.neighborFinset u).erase x₁).erase x₃ ⊆
-          (H.neighborFinset z).map (Function.Embedding.subtype _) := by
+          (H.neighborFinset z).map (𝒩                          _) := by
         intro w hw
-        simp only [Finset.mem_erase, G.mem_neighborFinset] at hw
+        simp only [𝓇               , G.mem_neighborFinset] at hw
         have hwx2 : w ≠ x₂ := by
           intro e; subst e
           rcases (deg2_pair_neighbors G hx2 hne.2.2.2.2.1 hx12.symm hx23 u).mp hw.2.2.symm with h | h
           · exact hne.1 h
           · exact hne.2.2.1 h
         have hw' : w ∈ V' := by simp [V', S_sub, hw.2.1, hw.1, hwx2]
-        exact Finset.mem_map.mpr ⟨⟨w, hw'⟩,
+        exact 𝒲.mpr              ⟨⟨w, hw'⟩,
           (H.mem_neighborFinset z ⟨w, hw'⟩).mpr (show G.Adj z.1 w from hzu ▸ hw.2.2), rfl⟩
       have hcard : (((G.neighborFinset u).erase x₁).erase x₃).card = G.degree u - 2 := by
         have hx1m : x₁ ∈ G.neighborFinset u := (G.mem_neighborFinset u x₁).mpr hux1
         have hx3m : x₃ ∈ (G.neighborFinset u).erase x₁ :=
-          Finset.mem_erase.mpr ⟨hne.2.2.2.2.1.symm, (G.mem_neighborFinset u x₃).mpr hx3u.symm⟩
-        rw [Finset.card_erase_of_mem hx3m, Finset.card_erase_of_mem hx1m,
+          𝓇.mpr                ⟨hne.2.2.2.2.1.symm, (G.mem_neighborFinset u x₃).mpr hx3u.symm⟩
+        rw [𝒾                        hx3m, 𝒾                        hx1m,
           G.card_neighborFinset_eq_degree]; omega
-      have hle := Finset.card_le_card hsub
-      rw [hcard, Finset.card_map, H.card_neighborFinset_eq_degree] at hle
+      have hle := 𝓉                   hsub
+      rw [hcard, 𝓥              , H.card_neighborFinset_eq_degree] at hle
       omega
-    · have hsub : G.neighborFinset z.1 ⊆ (H.neighborFinset z).map (Function.Embedding.subtype _) := by
+    · have hsub : G.neighborFinset z.1 ⊆ (H.neighborFinset z).map (𝒩                          _) := by
         intro w hw
         have hw' : w ∈ V' := by
           intro hwS
           exact hzu (hattach w hwS z.1 z.2 ((G.mem_neighborFinset z.1 w).mp hw).symm)
-        exact Finset.mem_map.mpr ⟨⟨w, hw'⟩,
+        exact 𝒲.mpr              ⟨⟨w, hw'⟩,
           (H.mem_neighborFinset z ⟨w, hw'⟩).mpr ((G.mem_neighborFinset z.1 w).mp hw), rfl⟩
-      have hle := Finset.card_le_card hsub
-      rw [Finset.card_map, G.card_neighborFinset_eq_degree, H.card_neighborFinset_eq_degree] at hle
+      have hle := 𝓉                   hsub
+      rw [𝓥              , G.card_neighborFinset_eq_degree, H.card_neighborFinset_eq_degree] at hle
       exact le_trans (hmin z.1) hle
-  have hdecH : Fintype.card V' + H.edgeFinset.card < Fintype.card V + G.edgeFinset.card := by
-    have hinj : Function.Injective (Subtype.val : V' → V) := Subtype.val_injective
-    have hVle : Fintype.card V' ≤ Fintype.card V :=
-      @Fintype.card_le_of_injective V' V _ _ Subtype.val hinj
-    have hVne : Fintype.card V' ≠ Fintype.card V := by
+  have hdecH : 𝒰            V' + H.edgeFinset.card < 𝒰            V + G.edgeFinset.card := by
+    have hinj : 𝒸                  (Subtype.val : V' → V) := Subtype.val_injective
+    have hVle : 𝒰            V' ≤ 𝒰            V :=
+      @𝓭                            V' V _ _ Subtype.val hinj
+    have hVne : 𝒰            V' ≠ 𝒰            V := by
       intro heq
-      have hsurj := (@Fintype.bijective_iff_injective_and_card V' V _ _ Subtype.val).mpr
+      have hsurj := (@𝓯                                        V' V _ _ Subtype.val).mpr
         ⟨hinj, heq⟩ |>.2
       obtain ⟨⟨y, hy⟩, hy1⟩ := hsurj x₁
       exact hy (by change y ∈ S_sub; rw [show y = x₁ from hy1]; simp [S_sub])
-    have hinj_sym : Function.Injective (Sym2.map (Subtype.val : V' → V)) := by
+    have hinj_sym : 𝒸                  (Sym2.map (Subtype.val : V' → V)) := by
       intro a b hab
       rcases a with ⟨a₁, a₂⟩; rcases b with ⟨b₁, b₂⟩
       simp only [Sym2.map_mk, Sym2.eq_iff] at hab
@@ -6106,14 +6115,14 @@ private lemma good_of_c4_deg4 {V : Type} [Fintype V] (G : SimpleGraph V)
     have hEle : H.edgeFinset.card ≤ G.edgeFinset.card := by
       have hsub : H.edgeFinset.map ⟨Sym2.map Subtype.val, hinj_sym⟩ ⊆ G.edgeFinset := by
         intro e he
-        rcases Finset.mem_map.mp he with ⟨e₀, he₀, rfl⟩
+        rcases 𝒲.mp              he with ⟨e₀, he₀, rfl⟩
         induction e₀ using Sym2.ind with
         | _ a b =>
           rw [SimpleGraph.mem_edgeFinset] at he₀ ⊢
           exact he₀
       calc H.edgeFinset.card
-          = (H.edgeFinset.map ⟨Sym2.map Subtype.val, hinj_sym⟩).card := (Finset.card_map _).symm
-        _ ≤ G.edgeFinset.card := Finset.card_le_card hsub
+          = (H.edgeFinset.map ⟨Sym2.map Subtype.val, hinj_sym⟩).card := (𝓥               _).symm
+        _ ≤ G.edgeFinset.card := 𝓉                   hsub
     omega
   by_cases hc4H : IsC4 H
   · obtain ⟨φ, hinj, hsurj, hφ3, hadjH⟩ := isC4_ordered H hc4H ⟨u, hu_not⟩
@@ -6121,12 +6130,12 @@ private lemma good_of_c4_deg4 {V : Type} [Fintype V] (G : SimpleGraph V)
     have hnotS : ∀ i : Fin 4, (φ i).1 ≠ x₁ ∧ (φ i).1 ≠ x₂ ∧ (φ i).1 ≠ x₃ := by
       intro i
       have hmem := (φ i).2
-      simp only [V', S_sub, Set.mem_setOf_eq, Finset.mem_insert, Finset.mem_singleton, not_or] at hmem
+      simp only [V', S_sub, Set.mem_setOf_eq, 𝒞                , 𝒥                   , not_or] at hmem
       exact ⟨hmem.1, hmem.2.1, hmem.2.2⟩
     have hnd7 : ([u, x₁, x₂, x₃, (φ 0).1, (φ 1).1, (φ 2).1] : List V).Nodup := by
       have hu_eq : u = (φ 3).1 := (congrArg Subtype.val hφ3).symm
-      simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-        List.nodup_nil, and_true, not_false_eq_true]
+      simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+        𝒵             , and_true, not_false_eq_true]
       refine ⟨⟨hne.1, hne.2.1, hne.2.2.1, hu_eq ▸ hne_φ 3 0 (by decide),
           hu_eq ▸ hne_φ 3 1 (by decide), hu_eq ▸ hne_φ 3 2 (by decide)⟩,
         ⟨hne.2.2.2.1, hne.2.2.2.2.1, (hnotS 0).1.symm, (hnotS 1).1.symm, (hnotS 2).1.symm⟩,
@@ -6137,7 +6146,7 @@ private lemma good_of_c4_deg4 {V : Type} [Fintype V] (G : SimpleGraph V)
     have hcov7 : ∀ w : V, w ∈ ({u, x₁, x₂, x₃, (φ 0).1, (φ 1).1, (φ 2).1} : Finset V) := by
       intro w
       by_cases hw : w ∈ S_sub
-      · simp only [S_sub, Finset.mem_insert, Finset.mem_singleton] at hw
+      · simp only [S_sub, 𝒞                , 𝒥                   ] at hw
         rcases hw with rfl | rfl | rfl <;> simp
       · obtain ⟨i, hi⟩ := hsurj ⟨w, hw⟩
         have hwi : w = (φ i).1 := (congrArg Subtype.val hi).symm
@@ -6163,21 +6172,21 @@ private lemma good_of_c4_deg3_stem {V : Type} [Fintype V] (G : SimpleGraph V)
     (hconn : G.Connected) (hmin : ∀ v : V, 2 ≤ G.degree v)
     (ih' : ∀ (W : Type) [Fintype W] (H : SimpleGraph W) [Nonempty W]
       [DecidableRel H.Adj] [Fintype H.edgeSet],
-      Fintype.card W + H.edgeFinset.card < Fintype.card V + G.edgeFinset.card →
+      𝒰            W + H.edgeFinset.card < 𝒰            V + G.edgeFinset.card →
       H.Connected → (∀ w : W, 2 ≤ H.degree w) → ¬ IsC4 H → Good H)
     (r' : ℕ) (φ : Fin (r' + 5) → V) (v : V)
-    (hinj : Function.Injective φ)
+    (hinj : 𝒸                  φ)
     (hadj_φ : ∀ i j : Fin (r' + 5), stemAdj (r' + 1) i j → G.Adj (φ i) (φ j))
     (hdeg3_u : G.degree (φ ⟨3, by omega⟩) = 3)
     (hdeg2_i : ∀ i : Fin (r' + 5), i.1 ≠ 3 → G.degree (φ i) = 2)
-    (hv3 : 3 ≤ G.degree v) (hv_not : v ∉ Set.range φ)
+    (hv3 : 3 ≤ G.degree v) (hv_not : v ∉ 𝓽         φ)
     (hvx : G.Adj v (φ ⟨r' + 4, by omega⟩)) : Good G := by
-  let S_sub : Finset V := Finset.univ.image φ
+  let S_sub : Finset V := 𝒶.image           φ
   have hv_mem : v ∉ S_sub := by
-    intro hmem; rcases Finset.mem_image.mp hmem with ⟨i, _, hi⟩
+    intro hmem; rcases 𝒪.mp                hmem with ⟨i, _, hi⟩
     exact hv_not ⟨i, hi⟩
   have hattach_full : ∀ (i : Fin (r' + 5)) (b : V),
-      b ∉ Set.range φ → G.Adj (φ i) b → i.1 = r' + 4 ∧ b = v := by
+      b ∉ 𝓽         φ → G.Adj (φ i) b → i.1 = r' + 4 ∧ b = v := by
     intro i b hb_not hab
     by_cases hi3 : i.1 = 3
     · have hi_eq : i = ⟨3, by omega⟩ := Fin.ext hi3
@@ -6186,7 +6195,7 @@ private lemma good_of_c4_deg3_stem {V : Type} [Fintype V] (G : SimpleGraph V)
           G.neighborFinset (φ ⟨3, by omega⟩) := by
         intro z hz
         rw [G.mem_neighborFinset]
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+        simp only [𝒞                , 𝒥                   ] at hz
         rcases hz with rfl | rfl | rfl
         · exact hadj_φ ⟨3, by omega⟩ ⟨0, by omega⟩ (by simp [stemAdj])
         · exact hadj_φ ⟨3, by omega⟩ ⟨2, by omega⟩ (by simp [stemAdj])
@@ -6196,14 +6205,14 @@ private lemma good_of_c4_deg3_stem {V : Type} [Fintype V] (G : SimpleGraph V)
         have h02 : φ ⟨0, by omega⟩ ≠ φ ⟨2, by omega⟩ := fun e => by simpa using congrArg Fin.val (hinj e)
         have h04 : φ ⟨0, by omega⟩ ≠ φ ⟨4, by omega⟩ := fun e => by simpa using congrArg Fin.val (hinj e)
         have h24 : φ ⟨2, by omega⟩ ≠ φ ⟨4, by omega⟩ := fun e => by simpa using congrArg Fin.val (hinj e)
-        rw [Finset.card_insert_of_notMem (fun hm => by
-            simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+        rw [𝓐                            (fun hm => by
+            simp only [𝒞                , 𝒥                   ] at hm
             rcases hm with h | h <;> [exact h02 h; exact h04 h]),
-          Finset.card_pair h24, G.card_neighborFinset_eq_degree, hdeg3_u]
-      have heq3 := Finset.eq_of_subset_of_card_le hsub3 hcard3
+          𝓚                h24, G.card_neighborFinset_eq_degree, hdeg3_u]
+      have heq3 := 𝓈                              hsub3 hcard3
       have hbm : b ∈ G.neighborFinset (φ ⟨3, by omega⟩) := (G.mem_neighborFinset _ _).mpr hab
       rw [← heq3] at hbm
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hbm
+      simp only [𝒞                , 𝒥                   ] at hbm
       exfalso; apply hb_not
       rcases hbm with rfl | rfl | rfl <;> exact ⟨_, rfl⟩
     · have hi2 : G.degree (φ i) = 2 := hdeg2_i i hi3
@@ -6220,7 +6229,7 @@ private lemma good_of_c4_deg3_stem {V : Type} [Fintype V] (G : SimpleGraph V)
         · exact ⟨hilast, rfl⟩
       · exfalso; apply hb_not
         have htwo : ∃ j₁ j₂ : Fin (r' + 5), j₁ ≠ j₂ ∧ G.Adj (φ i) (φ j₁) ∧ G.Adj (φ i) (φ j₂) := by
-          rcases Nat.lt_trichotomy i.1 1 with h0 | h1 | hgt1
+          rcases 𝔉                 i.1 1 with h0 | h1 | hgt1
           · have hi0 : i.1 = 0 := by omega
             refine ⟨⟨3, by omega⟩, ⟨1, by omega⟩, by simp [Fin.ext_iff], ?_, ?_⟩
             · exact hadj_φ i ⟨3, by omega⟩ (by simp [stemAdj, hi0])
@@ -6244,9 +6253,9 @@ private lemma good_of_c4_deg3_stem {V : Type} [Fintype V] (G : SimpleGraph V)
           exact ⟨_, rfl⟩
   have hattach : ∀ a ∈ S_sub, ∀ b ∉ S_sub, G.Adj a b → b = v := by
     intro a ha b hb hab
-    rcases Finset.mem_image.mp ha with ⟨i, _, rfl⟩
-    have hb_not : b ∉ Set.range φ := fun ⟨j, hj⟩ =>
-      hb (Finset.mem_image.mpr ⟨j, Finset.mem_univ _, hj⟩)
+    rcases 𝒪.mp                ha with ⟨i, _, rfl⟩
+    have hb_not : b ∉ 𝓽         φ := fun ⟨j, hj⟩ =>
+      hb (𝒪.mpr                ⟨j, 𝒦               _, hj⟩)
     exact (hattach_full i b hb_not hab).2
   let V' := {z : V | z ∉ S_sub}
   let H := G.induce V'
@@ -6256,46 +6265,46 @@ private lemma good_of_c4_deg3_stem {V : Type} [Fintype V] (G : SimpleGraph V)
     intro z
     by_cases hzv : z.1 = v
     · have hsub : (G.neighborFinset v).erase (φ ⟨r' + 4, by omega⟩) ⊆
-          (H.neighborFinset z).map (Function.Embedding.subtype _) := by
+          (H.neighborFinset z).map (𝒩                          _) := by
         intro w hw
-        rw [Finset.mem_erase, G.mem_neighborFinset] at hw
+        rw [𝓇               , G.mem_neighborFinset] at hw
         have hw' : w ∈ V' := by
           intro hwS
-          rcases Finset.mem_image.mp hwS with ⟨i, _, rfl⟩
+          rcases 𝒪.mp                hwS with ⟨i, _, rfl⟩
           have hi_eq := (hattach_full i v hv_not hw.2.symm).1
           exact hw.1 (congrArg φ (Fin.ext hi_eq))
-        exact Finset.mem_map.mpr ⟨⟨w, hw'⟩,
+        exact 𝒲.mpr              ⟨⟨w, hw'⟩,
           (H.mem_neighborFinset z ⟨w, hw'⟩).mpr (show G.Adj z.1 w from hzv ▸ hw.2), rfl⟩
       have hcard : ((G.neighborFinset v).erase (φ ⟨r' + 4, by omega⟩)).card = G.degree v - 1 := by
-        rw [Finset.card_erase_of_mem ((G.mem_neighborFinset v _).mpr hvx),
+        rw [𝒾                        ((G.mem_neighborFinset v _).mpr hvx),
           G.card_neighborFinset_eq_degree]
-      have hle := Finset.card_le_card hsub
-      rw [hcard, Finset.card_map, H.card_neighborFinset_eq_degree] at hle
+      have hle := 𝓉                   hsub
+      rw [hcard, 𝓥              , H.card_neighborFinset_eq_degree] at hle
       omega
-    · have hsub : G.neighborFinset z.1 ⊆ (H.neighborFinset z).map (Function.Embedding.subtype _) := by
+    · have hsub : G.neighborFinset z.1 ⊆ (H.neighborFinset z).map (𝒩                          _) := by
         intro w hw
         have hw' : w ∈ V' := by
           intro hwS
           exact hzv (hattach w hwS z.1 z.2 ((G.mem_neighborFinset z.1 w).mp hw).symm)
-        exact Finset.mem_map.mpr ⟨⟨w, hw'⟩,
+        exact 𝒲.mpr              ⟨⟨w, hw'⟩,
           (H.mem_neighborFinset z ⟨w, hw'⟩).mpr ((G.mem_neighborFinset z.1 w).mp hw), rfl⟩
-      have hle := Finset.card_le_card hsub
-      rw [Finset.card_map, G.card_neighborFinset_eq_degree, H.card_neighborFinset_eq_degree] at hle
+      have hle := 𝓉                   hsub
+      rw [𝓥              , G.card_neighborFinset_eq_degree, H.card_neighborFinset_eq_degree] at hle
       exact le_trans (hmin z.1) hle
-  have hdecH : Fintype.card V' + H.edgeFinset.card < Fintype.card V + G.edgeFinset.card := by
-    have hinjV : Function.Injective (Subtype.val : V' → V) := Subtype.val_injective
-    have hVle : Fintype.card V' ≤ Fintype.card V :=
-      @Fintype.card_le_of_injective V' V _ _ Subtype.val hinjV
-    have hVne : Fintype.card V' ≠ Fintype.card V := by
+  have hdecH : 𝒰            V' + H.edgeFinset.card < 𝒰            V + G.edgeFinset.card := by
+    have hinjV : 𝒸                  (Subtype.val : V' → V) := Subtype.val_injective
+    have hVle : 𝒰            V' ≤ 𝒰            V :=
+      @𝓭                            V' V _ _ Subtype.val hinjV
+    have hVne : 𝒰            V' ≠ 𝒰            V := by
       intro heq
-      have hsurj := (@Fintype.bijective_iff_injective_and_card V' V _ _ Subtype.val).mpr
+      have hsurj := (@𝓯                                        V' V _ _ Subtype.val).mpr
         ⟨hinjV, heq⟩ |>.2
       obtain ⟨⟨y, hy⟩, hy0⟩ := hsurj (φ ⟨0, by omega⟩)
       exact hy (by
         change y ∈ S_sub
         rw [show y = φ ⟨0, by omega⟩ from hy0]
-        exact Finset.mem_image.mpr ⟨⟨0, by omega⟩, Finset.mem_univ _, rfl⟩)
-    have hinj_sym : Function.Injective (Sym2.map (Subtype.val : V' → V)) := by
+        exact 𝒪.mpr                ⟨⟨0, by omega⟩, 𝒦               _, rfl⟩)
+    have hinj_sym : 𝒸                  (Sym2.map (Subtype.val : V' → V)) := by
       intro a b hab
       rcases a with ⟨a₁, a₂⟩; rcases b with ⟨b₁, b₂⟩
       simp only [Sym2.map_mk, Sym2.eq_iff] at hab
@@ -6305,14 +6314,14 @@ private lemma good_of_c4_deg3_stem {V : Type} [Fintype V] (G : SimpleGraph V)
     have hEle : H.edgeFinset.card ≤ G.edgeFinset.card := by
       have hsub : H.edgeFinset.map ⟨Sym2.map Subtype.val, hinj_sym⟩ ⊆ G.edgeFinset := by
         intro e he
-        rcases Finset.mem_map.mp he with ⟨e₀, he₀, rfl⟩
+        rcases 𝒲.mp              he with ⟨e₀, he₀, rfl⟩
         induction e₀ using Sym2.ind with
         | _ a b =>
           rw [SimpleGraph.mem_edgeFinset] at he₀ ⊢
           exact he₀
       calc H.edgeFinset.card
-          = (H.edgeFinset.map ⟨Sym2.map Subtype.val, hinj_sym⟩).card := (Finset.card_map _).symm
-        _ ≤ G.edgeFinset.card := Finset.card_le_card hsub
+          = (H.edgeFinset.map ⟨Sym2.map Subtype.val, hinj_sym⟩).card := (𝓥               _).symm
+        _ ≤ G.edgeFinset.card := 𝓉                   hsub
     omega
   by_cases hc4H : IsC4 H
   · obtain ⟨φ₁₀, hinj₁₀, hsurj₁₀, hφ3, hadj₁₀⟩ := isC4_ordered H hc4H ⟨v, hv_mem⟩
@@ -6323,23 +6332,23 @@ private lemma good_of_c4_deg3_stem {V : Type} [Fintype V] (G : SimpleGraph V)
       intro i j heq
       exact (φ₁₀ i).2 (by
         change φ₁ i ∈ S_sub; rw [heq]
-        exact Finset.mem_image.mpr ⟨⟨j.1, by omega⟩, Finset.mem_univ _, rfl⟩)
+        exact 𝒪.mpr                ⟨⟨j.1, by omega⟩, 𝒦               _, rfl⟩)
     have hdisj₁w : ∀ i, φ₁ i ≠ w₁ := by
       intro i heq
       exact (φ₁₀ i).2 (by
         change φ₁ i ∈ S_sub; rw [heq]
-        exact Finset.mem_image.mpr ⟨⟨r' + 4, by omega⟩, Finset.mem_univ _, rfl⟩)
+        exact 𝒪.mpr                ⟨⟨r' + 4, by omega⟩, 𝒦               _, rfl⟩)
     have hdisj₂w : ∀ j, φ₂ j ≠ w₁ := fun j heq => by
       have := hinj heq
       simp only [Fin.mk.injEq] at this
       omega
-    have hinj₁ : Function.Injective φ₁ := fun i j h => hinj₁₀ (Subtype.ext h)
-    have hinj₂ : Function.Injective φ₂ := fun i j h => by
+    have hinj₁ : 𝒸                  φ₁ := fun i j h => hinj₁₀ (Subtype.ext h)
+    have hinj₂ : 𝒸                  φ₂ := fun i j h => by
       have := hinj h; exact Fin.ext (Fin.mk.inj this)
     have hcov : ∀ w : V, w = w₁ ∨ (∃ i, φ₁ i = w) ∨ (∃ j, φ₂ j = w) := by
       intro w
       by_cases hw : w ∈ S_sub
-      · rcases Finset.mem_image.mp hw with ⟨⟨k, hk⟩, _, rfl⟩
+      · rcases 𝒪.mp                hw with ⟨⟨k, hk⟩, _, rfl⟩
         by_cases hklast : k = r' + 4
         · left; exact congrArg φ (Fin.ext hklast)
         · right; right; exact ⟨⟨k, by omega⟩, rfl⟩
@@ -6367,7 +6376,7 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
     (hconn : G.Connected) (hmin : ∀ v : V, 2 ≤ G.degree v)
     (ih' : ∀ (W : Type) [Fintype W] (H : SimpleGraph W) [Nonempty W]
       [DecidableRel H.Adj] [Fintype H.edgeSet],
-      Fintype.card W + H.edgeFinset.card < Fintype.card V + G.edgeFinset.card →
+      𝒰            W + H.edgeFinset.card < 𝒰            V + G.edgeFinset.card →
       H.Connected → (∀ w : W, 2 ≤ H.degree w) → ¬ IsC4 H → Good H)
     (hindep : ∀ u v : V, G.Adj u v → G.degree u = 2 ∨ G.degree v = 2)
     (h4 : ¬ ∃ u x₁ x₂ x₃ x₄ w : V, ([u, x₁, x₂, x₃, x₄, w] : List V).Nodup ∧
@@ -6379,17 +6388,17 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
     (hux1 : G.Adj u x₁) (hx12 : G.Adj x₁ x₂) (hx23 : G.Adj x₂ x₃) (hx3u : G.Adj x₃ u) :
     Good G := by
   have hne : u ≠ x₁ ∧ u ≠ x₂ ∧ u ≠ x₃ ∧ x₁ ≠ x₂ ∧ x₁ ≠ x₃ ∧ x₂ ≠ x₃ := by
-    simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-      List.nodup_nil, and_true] at hnd
+    simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+      𝒵             , and_true] at hnd
     tauto
   have hx1m : x₁ ∈ G.neighborFinset u := (G.mem_neighborFinset u x₁).mpr hux1
   have hx3m : x₃ ∈ (G.neighborFinset u).erase x₁ :=
-    Finset.mem_erase.mpr ⟨hne.2.2.2.2.1.symm, (G.mem_neighborFinset u x₃).mpr hx3u.symm⟩
+    𝓇.mpr                ⟨hne.2.2.2.2.1.symm, (G.mem_neighborFinset u x₃).mpr hx3u.symm⟩
   have hcard_w0 : (((G.neighborFinset u).erase x₁).erase x₃).card = 1 := by
-    rw [Finset.card_erase_of_mem hx3m, Finset.card_erase_of_mem hx1m,
+    rw [𝒾                        hx3m, 𝒾                        hx1m,
       G.card_neighborFinset_eq_degree, hu_eq3]
-  obtain ⟨w₀, hw₀m⟩ := Finset.card_pos.mp (by omega : 0 < (((G.neighborFinset u).erase x₁).erase x₃).card)
-  simp only [Finset.mem_erase, G.mem_neighborFinset] at hw₀m
+  obtain ⟨w₀, hw₀m⟩ := 𝓂.mp               (by omega : 0 < (((G.neighborFinset u).erase x₁).erase x₃).card)
+  simp only [𝓇               , G.mem_neighborFinset] at hw₀m
   rcases hw₀m with ⟨hw₀x3, hw₀x1, huw₀⟩
   have hw₀u : w₀ ≠ u := (G.ne_of_adj huw₀).symm
   have hw₀x2 : w₀ ≠ x₂ := fun e => by
@@ -6416,7 +6425,7 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
       · exact hw₀u h
   by_cases hw₁_3 : 3 ≤ G.degree w₁
   · let φ : Fin 5 → V := ![x₁, x₂, x₃, u, w₀]
-    have hinj : Function.Injective φ := by
+    have hinj : 𝒸                  φ := by
       intro i j h
       fin_cases i <;> fin_cases j <;>
         simp [φ, hne.1, hne.2.1, hne.2.2.1, hne.2.2.2.1, hne.2.2.2.2.1, hne.2.2.2.2.2,
@@ -6428,7 +6437,7 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
       fin_cases i <;> fin_cases j <;> simp [stemAdj] at hij <;>
         simp [φ, hux1, hux1.symm, hx12, hx12.symm, hx23, hx23.symm, hx3u, hx3u.symm,
           huw₀, huw₀.symm]
-    have hv_not : w₁ ∉ Set.range φ := by
+    have hv_not : w₁ ∉ 𝓽         φ := by
       rintro ⟨i, hi⟩
       fin_cases i
       · exact hw₁_notC4.1 hi.symm
@@ -6452,12 +6461,12 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
       have hnb_u : ∀ z, G.Adj u z ↔ z = x₁ ∨ z = x₃ ∨ z = w₀ := by
         have hsub : {x₁, x₃, w₀} ⊆ G.neighborFinset u := by
           intro z hz; rw [G.mem_neighborFinset]
-          simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+          simp only [𝒞                , 𝒥                   ] at hz
           rcases hz with rfl | rfl | rfl <;> [exact hux1; exact hx3u.symm; exact huw₀]
         have hcard : (G.neighborFinset u).card ≤ ({x₁, x₃, w₀} : Finset V).card := by
-          rw [Finset.card_insert_of_notMem (by simp [hne.2.2.2.2.1, hw₀x1.symm]),
-            Finset.card_pair hw₀x3.symm, G.card_neighborFinset_eq_degree, hu_eq3]
-        have heq := Finset.eq_of_subset_of_card_le hsub hcard
+          rw [𝓐                            (by simp [hne.2.2.2.2.1, hw₀x1.symm]),
+            𝓚                hw₀x3.symm, G.card_neighborFinset_eq_degree, hu_eq3]
+        have heq := 𝓈                              hsub hcard
         intro z; rw [← G.mem_neighborFinset, ← heq]; simp
       rcases (hnb_u w₁).mp hw₁w₂.symm with rfl | rfl | rfl
       · exact hw₁_notC4.1 rfl
@@ -6479,7 +6488,7 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
         · exact hw₁_neu rfl
     by_cases hw₂_3 : 3 ≤ G.degree w₂
     · let φ : Fin 6 → V := ![x₁, x₂, x₃, u, w₀, w₁]
-      have hinj : Function.Injective φ := by
+      have hinj : 𝒸                  φ := by
         intro i j h
         fin_cases i <;> fin_cases j <;>
           simp [φ, hne.1, hne.2.1, hne.2.2.1, hne.2.2.2.1, hne.2.2.2.2.1, hne.2.2.2.2.2,
@@ -6493,7 +6502,7 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
         fin_cases i <;> fin_cases j <;> simp [stemAdj] at hij <;>
           simp [φ, hux1, hux1.symm, hx12, hx12.symm, hx23, hx23.symm, hx3u, hx3u.symm,
             huw₀, huw₀.symm, hw₀w₁, hw₀w₁.symm]
-      have hv_not : w₂ ∉ Set.range φ := by
+      have hv_not : w₂ ∉ 𝓽         φ := by
         rintro ⟨i, hi⟩
         fin_cases i
         · exact hw₂_notC4.1 hi.symm
@@ -6524,12 +6533,12 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
         have hnb_u : ∀ z, G.Adj u z ↔ z = x₁ ∨ z = x₃ ∨ z = w₀ := by
           have hsub : {x₁, x₃, w₀} ⊆ G.neighborFinset u := by
             intro z hz; rw [G.mem_neighborFinset]
-            simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+            simp only [𝒞                , 𝒥                   ] at hz
             rcases hz with rfl | rfl | rfl <;> [exact hux1; exact hx3u.symm; exact huw₀]
           have hcard : (G.neighborFinset u).card ≤ ({x₁, x₃, w₀} : Finset V).card := by
-            rw [Finset.card_insert_of_notMem (by simp [hne.2.2.2.2.1, hw₀x1.symm]),
-              Finset.card_pair hw₀x3.symm, G.card_neighborFinset_eq_degree, hu_eq3]
-          have heq := Finset.eq_of_subset_of_card_le hsub hcard
+            rw [𝓐                            (by simp [hne.2.2.2.2.1, hw₀x1.symm]),
+              𝓚                hw₀x3.symm, G.card_neighborFinset_eq_degree, hu_eq3]
+          have heq := 𝓈                              hsub hcard
           intro z; rw [← G.mem_neighborFinset, ← heq]; simp
         rcases (hnb_u w₂).mp hw₂w₃.symm with rfl | rfl | rfl
         · exact hw₂_notC4.1 rfl
@@ -6551,7 +6560,7 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
           · exact hw₂_neu rfl
       by_cases hw₃_3 : 3 ≤ G.degree w₃
       · let φ : Fin 7 → V := ![x₁, x₂, x₃, u, w₀, w₁, w₂]
-        have hinj : Function.Injective φ := by
+        have hinj : 𝒸                  φ := by
           intro i j h
           fin_cases i <;> fin_cases j <;>
             simp [φ, hne.1, hne.2.1, hne.2.2.1, hne.2.2.2.1, hne.2.2.2.2.1, hne.2.2.2.2.2,
@@ -6569,7 +6578,7 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
           fin_cases i <;> fin_cases j <;> simp [stemAdj] at hij <;>
             simp [φ, hux1, hux1.symm, hx12, hx12.symm, hx23, hx23.symm, hx3u, hx3u.symm,
               huw₀, huw₀.symm, hw₀w₁, hw₀w₁.symm, hw₁w₂, hw₁w₂.symm]
-        have hv_not : w₃ ∉ Set.range φ := by
+        have hv_not : w₃ ∉ 𝓽         φ := by
           rintro ⟨i, hi⟩
           fin_cases i
           · exact hw₃_notC4.1 hi.symm
@@ -6608,12 +6617,12 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
           have hnb_u : ∀ z, G.Adj u z ↔ z = x₁ ∨ z = x₃ ∨ z = w₀ := by
             have hsub : {x₁, x₃, w₀} ⊆ G.neighborFinset u := by
               intro z hz; rw [G.mem_neighborFinset]
-              simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+              simp only [𝒞                , 𝒥                   ] at hz
               rcases hz with rfl | rfl | rfl <;> [exact hux1; exact hx3u.symm; exact huw₀]
             have hcard : (G.neighborFinset u).card ≤ ({x₁, x₃, w₀} : Finset V).card := by
-              rw [Finset.card_insert_of_notMem (by simp [hne.2.2.2.2.1, hw₀x1.symm]),
-                Finset.card_pair hw₀x3.symm, G.card_neighborFinset_eq_degree, hu_eq3]
-            have heq := Finset.eq_of_subset_of_card_le hsub hcard
+              rw [𝓐                            (by simp [hne.2.2.2.2.1, hw₀x1.symm]),
+                𝓚                hw₀x3.symm, G.card_neighborFinset_eq_degree, hu_eq3]
+            have heq := 𝓈                              hsub hcard
             intro z; rw [← G.mem_neighborFinset, ← heq]; simp
           rcases (hnb_u w₃).mp hw₃w₄.symm with rfl | rfl | rfl
           · exact hw₃_notC4.1 rfl
@@ -6621,8 +6630,8 @@ private lemma good_of_c4_deg3 {V : Type} [Fintype V] (G : SimpleGraph V)
           · exact hw₃_new0 rfl
         refine ⟨u, w₀, w₁, w₂, w₃, w₄, ?_, hw₀_deg, hw₁_deg, hw₂_deg, hw₃_deg,
           huw₀, hw₀w₁, hw₁w₂, hw₂w₃, hw₃w₄⟩
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true, not_false_eq_true]
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true, not_false_eq_true]
         exact ⟨⟨hw₀u.symm, hw₁_neu.symm, hw₂_neu.symm, hw₃_neu.symm, hw₄_neu.symm⟩,
           ⟨G.ne_of_adj hw₀w₁, hw₂_new0.symm, hw₃_new0.symm, hw₄_new0.symm⟩,
           ⟨G.ne_of_adj hw₁w₂, hw₃_new1.symm, hw₄_new1.symm⟩,
@@ -6643,35 +6652,35 @@ private lemma good_of_K2d_case {V : Type} [Fintype V] (G : SimpleGraph V)
       · omega
       · have hsub2 : (G.neighborFinset u).erase v ⊆ (G.neighborFinset v).erase u := by
           intro w hw
-          rw [Finset.mem_erase, G.mem_neighborFinset] at hw ⊢
+          rw [𝓇               , G.mem_neighborFinset] at hw ⊢
           rcases hcov w with hwu | hwv | ⟨_, _, hvw⟩
           · rw [hwu] at hw; exact absurd hw.2 (G.loopless.irrefl u)
           · exact absurd hwv hw.1
           · exact ⟨fun h => by rw [h] at hw; exact G.loopless.irrefl u hw.2, hvw⟩
-        have hle3 := Finset.card_le_card hsub2
-        rw [Finset.card_erase_of_mem ((G.mem_neighborFinset u v).mpr hadj_uv),
-          Finset.card_erase_of_mem ((G.mem_neighborFinset v u).mpr hadj_uv.symm),
+        have hle3 := 𝓉                   hsub2
+        rw [𝒾                        ((G.mem_neighborFinset u v).mpr hadj_uv),
+          𝒾                        ((G.mem_neighborFinset v u).mpr hadj_uv.symm),
           G.card_neighborFinset_eq_degree, G.card_neighborFinset_eq_degree, hv2] at hle3
         omega
     · rw [hav] at ha3
       rcases hindep u v hadj_uv with hu2 | h
       · have hsub2 : (G.neighborFinset v).erase u ⊆ (G.neighborFinset u).erase v := by
           intro w hw
-          rw [Finset.mem_erase, G.mem_neighborFinset] at hw ⊢
+          rw [𝓇               , G.mem_neighborFinset] at hw ⊢
           rcases hcov w with hwu | hwv | ⟨_, huw, _⟩
           · exact absurd hwu hw.1
           · rw [hwv] at hw; exact absurd hw.2 (G.loopless.irrefl v)
           · exact ⟨fun h => by rw [h] at hw; exact G.loopless.irrefl v hw.2, huw⟩
-        have hle3 := Finset.card_le_card hsub2
-        rw [Finset.card_erase_of_mem ((G.mem_neighborFinset v u).mpr hadj_uv.symm),
-          Finset.card_erase_of_mem ((G.mem_neighborFinset u v).mpr hadj_uv),
+        have hle3 := 𝓉                   hsub2
+        rw [𝒾                        ((G.mem_neighborFinset v u).mpr hadj_uv.symm),
+          𝒾                        ((G.mem_neighborFinset u v).mpr hadj_uv),
           G.card_neighborFinset_eq_degree, G.card_neighborFinset_eq_degree, hu2] at hle3
         omega
       · omega
     · omega
-  have hB3 : 3 ≤ (Finset.univ \ ({u, v} : Finset V)).card := by
+  have hB3 : 3 ≤ (𝒶           \ ({u, v} : Finset V)).card := by
     obtain ⟨a, ha3⟩ := h3
-    have hsub : G.neighborFinset a ⊆ Finset.univ \ ({u, v} : Finset V) := by
+    have hsub : G.neighborFinset a ⊆ 𝒶           \ ({u, v} : Finset V) := by
       intro w hw
       rw [G.mem_neighborFinset] at hw
       rcases hcov a with hau | hav | ⟨ha2, _⟩
@@ -6679,25 +6688,25 @@ private lemma good_of_K2d_case {V : Type} [Fintype V] (G : SimpleGraph V)
         rcases hcov w with hwu | hwv | ⟨_, huw, hvw⟩
         · rw [hwu] at hw; exact absurd hw (G.loopless.irrefl u)
         · rw [hwv] at hw; exact absurd hw hnot_adj
-        · simp only [Finset.mem_sdiff, Finset.mem_univ, Finset.mem_insert,
-            Finset.mem_singleton, true_and, not_or]
+        · simp only [𝓒               , 𝒦              , 𝒞                ,
+            𝒥                   , true_and, not_or]
           exact ⟨fun e => by rw [e] at huw; exact G.loopless.irrefl u huw,
             fun e => by rw [e] at hvw; exact G.loopless.irrefl v hvw⟩
       · rw [hav] at hw
         rcases hcov w with hwu | hwv | ⟨_, huw, hvw⟩
         · rw [hwu] at hw; exact absurd hw.symm hnot_adj
         · rw [hwv] at hw; exact absurd hw (G.loopless.irrefl v)
-        · simp only [Finset.mem_sdiff, Finset.mem_univ, Finset.mem_insert,
-            Finset.mem_singleton, true_and, not_or]
+        · simp only [𝓒               , 𝒦              , 𝒞                ,
+            𝒥                   , true_and, not_or]
           exact ⟨fun e => by rw [e] at huw; exact G.loopless.irrefl u huw,
             fun e => by rw [e] at hvw; exact G.loopless.irrefl v hvw⟩
       · omega
-    have hle := Finset.card_le_card hsub
+    have hle := 𝓉                   hsub
     rw [G.card_neighborFinset_eq_degree] at hle
     omega
   refine good_K2d G u v huv hB3 fun w hw => ?_
-  simp only [Finset.mem_sdiff, Finset.mem_univ, Finset.mem_insert,
-    Finset.mem_singleton, true_and, not_or] at hw
+  simp only [𝓒               , 𝒦              , 𝒞                ,
+    𝒥                   , true_and, not_or] at hw
   rcases hcov w with rfl | rfl | ⟨_, huw, hvw⟩
   · exact absurd rfl hw.1
   · exact absurd rfl hw.2
@@ -6705,7 +6714,7 @@ private lemma good_of_K2d_case {V : Type} [Fintype V] (G : SimpleGraph V)
 
 private lemma good_of_connected_aux :
     ∀ (n : ℕ) (V : Type) [Fintype V] (G : SimpleGraph V) [Nonempty V],
-      Fintype.card V + G.edgeFinset.card = n →
+      𝒰            V + G.edgeFinset.card = n →
       G.Connected → (∀ v : V, 2 ≤ G.degree v) → ¬ IsC4 G → Good G := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -6713,7 +6722,7 @@ private lemma good_of_connected_aux :
     intro V _ G _ hn hconn hmin hnc4
     have ih' : ∀ (W : Type) [Fintype W] (H : SimpleGraph W) [Nonempty W]
         [DecidableRel H.Adj] [Fintype H.edgeSet],
-        Fintype.card W + H.edgeFinset.card < n → H.Connected →
+        𝒰            W + H.edgeFinset.card < n → H.Connected →
         (∀ w : W, 2 ≤ H.degree w) → ¬ IsC4 H → Good H := by
       intro W _ H _ _ _ hlt hconnH hminH hnc4H
       refine ih _ ?_ W H rfl hconnH ?_ hnc4H
@@ -6741,8 +6750,8 @@ private lemma good_of_connected_aux :
       obtain ⟨hgood_sub, hconn', hdeg', hdec⟩ :=
         good_of_subdiv3 G u x₁ x₂ x₃ x₄ w hnd hx1 hx2 hx3 hx4 hux1 hx12 hx23 hx34 hx4w
       have hu_mem : u ≠ x₂ ∧ u ≠ x₃ ∧ u ≠ x₄ := by
-        simp only [List.nodup_cons, List.mem_cons, List.mem_nil_iff, or_false, not_or,
-          List.nodup_nil, and_true] at hnd
+        simp only [𝒱              , 𝒷            , 𝒬               , or_false, not_or,
+          𝒵             , and_true] at hnd
         tauto
       haveI : Nonempty {z : V | z ≠ x₂ ∧ z ≠ x₃ ∧ z ≠ x₄} := ⟨⟨u, hu_mem⟩⟩
       obtain ⟨a, ha3⟩ := h3
@@ -6773,7 +6782,7 @@ private lemma good_of_connected_aux :
 
 lemma good_of_connected {V : Type} [Fintype V] (G : SimpleGraph V) [Nonempty V]
     (hconn : G.Connected) (hmin : ∀ v : V, 2 ≤ G.degree v) (hnc4 : ¬ IsC4 G) : Good G :=
-  good_of_connected_aux (Fintype.card V + G.edgeFinset.card) V G rfl hconn hmin hnc4
+  good_of_connected_aux (𝒰            V + G.edgeFinset.card) V G rfl hconn hmin hnc4
 
 theorem main_proof : ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),
     2 < fdn G → (7 : ℝ) / 3 ≤ fdn G := by
@@ -6790,21 +6799,21 @@ theorem main_proof : ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph
     have hdegC : ∀ x : C.supp, 2 ≤ (G.induce C.supp).degree x := by
       intro x
       have hsub : G.neighborFinset x.1 ⊆ ((G.induce C.supp).neighborFinset x).map
-          (Function.Embedding.subtype _) := by
+          (𝒩                          _) := by
         intro y hy
         have hadj : G.Adj x.1 y := (G.mem_neighborFinset x.1 y).mp hy
         have hyC : y ∈ C.supp := by
           have heq : G.connectedComponentMk y = G.connectedComponentMk x.1 :=
             SimpleGraph.ConnectedComponent.eq.mpr ⟨SimpleGraph.Walk.cons hadj.symm .nil⟩
           rw [C.mem_supp_iff, heq, ← C.mem_supp_iff]; exact x.2
-        exact Finset.mem_map.mpr ⟨⟨y, hyC⟩,
+        exact 𝒲.mpr              ⟨⟨y, hyC⟩,
           ((G.induce C.supp).mem_neighborFinset x ⟨y, hyC⟩).mpr hadj, rfl⟩
       have hle : G.degree x.1 ≤ (G.induce C.supp).degree x := by
         rw [← G.card_neighborFinset_eq_degree, ← (G.induce C.supp).card_neighborFinset_eq_degree]
         calc (G.neighborFinset x.1).card
-            ≤ (((G.induce C.supp).neighborFinset x).map (Function.Embedding.subtype _)).card :=
-              Finset.card_le_card hsub
-          _ = ((G.induce C.supp).neighborFinset x).card := Finset.card_map _
+            ≤ (((G.induce C.supp).neighborFinset x).map (𝒩                          _)).card :=
+              𝓉                   hsub
+          _ = ((G.induce C.supp).neighborFinset x).card := 𝓥               _
       exact le_trans (hdeg x.1) hle
     convert good_of_connected (G.induce C.supp) hconnC hdegC (hc4 C)
   exact seven_thirds_le_fdn_of_good G hgood

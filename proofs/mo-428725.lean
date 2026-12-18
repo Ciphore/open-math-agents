@@ -9,6 +9,21 @@ import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
+open Bool renaming and_eq_true → 𝒬,or_eq_true → 𝖀
+open Complex renaming exp_add → 𝒯,exp → 𝒱,exp_nat_mul → 𝒲,ext → 𝓇,exp_ne_zero → 𝓜,exp_mul_I → 𝓦,ofReal_eq_zero → 𝓪,exp_neg → 𝓬,exp_pi_mul_I → 𝓲,star_def → 𝓼,exp_int_mul → 𝔟,ofReal_sin → 𝔢,ofReal_add → 𝔣,sin_ofReal_re → 𝕙,sin_ofReal_im → 𝕚,sin_neg → 𝕛,re → 𝕜,ofReal_div → 𝕞,ofReal_cos → 𝕟,im → 𝕠,exp_int_mul_two_pi_mul_I → 𝕡,exp_conj → 𝕢,cos_ofReal_re → 𝕣,cos_ofReal_im → 𝕤,cos_neg → 𝕥,conj_ofReal → 𝕦,conj_I → 𝕧
+open Finset renaming card_insert_of_notMem → 𝒰,card_image_of_injective → 𝒸,mem_singleton → 𝒾,mem_insert → 𝓈,image_insert → 𝓏,mem_image → 𝓐,univ → 𝓒,card_singleton → 𝓙,card_le_two → 𝓢,image → 𝓫,mem_insert_self → 𝓮,mem_filter → 𝓻,mem_univ → 𝔃,image_subset_image → 𝔍,mem_insert_of_mem → 𝔐,subset_image_iff → 𝔑,mem_powersetCard → 𝔒,mem_eraseNone → 𝔜,card_eq_three → 𝔞,subset_univ → 𝔦,set_biInter_insert → 𝕨,induction → 𝕩,image_image → 𝕪
+open Function renaming Injective → 𝒵
+open Int renaming cast_natCast → 𝓯,cast_neg → 𝔁,natAbs_eq_zero → 𝔬,cast_sub → 𝕁,cast_add → 𝕂
+open List renaming getD_eq_getElem?_getD → 𝒳,getElem?_eq_getElem → 𝒶,all_eq_true → 𝓀,finRange → 𝓎,mem_map → 𝓔,mem_toFinset → 𝓖,mem_filterMap → 𝓥,mem_finRange → 𝓨,contains_iff_exists_mem_beq → 𝓾,nodup_cons → 𝔅,nodup_iff_injective_get → 𝔈,toFinset_card_of_nodup → 𝔊,mem_range → 𝔎,mem_cons_of_mem → 𝔥,range → 𝔩,mem_flatMap → 𝔰,getElem_mem → 𝔱,mem_iff_getElem → 𝕶,mem_cons_self → 𝕷,mem_cons → 𝕸,mem_append → 𝕹,map_cons → 𝕺,length_map → 𝕻,get_eq_getElem → 𝕼,getElem_map → 𝕽,getElem_cons_zero → 𝕾,filterMap_cons → 𝕿
+open MvPolynomial renaming eval → 𝒜,eval_C → 𝒿,X → 𝓍,C → 𝓩,induction_on → 𝓽,eval_X → 𝔉,aeval → 𝔏,aeval_X → 𝕃
+open Nat renaming cast_mul → 𝒷,cast_add → 𝒻,add_comm → 𝓰,add_assoc → 𝓹,zero_add → 𝓿,cast_sub → 𝔀,mod_lt → 𝔪,mod_eq_of_lt → 𝔸,strongRecOn → 𝔹,prime_three → 𝔾
+open Nat.Prime renaming dvd_mul → 𝔛
+open Option.some renaming inj → 𝓓,injEq → 𝔖
+open Polynomial renaming C → 𝒪,X → 𝒴,coeff_X_pow → 𝓁,coeff_C_mul → 𝓂,coeff_add → 𝓆,coeff_C → 𝓉,coeff_X → 𝓑,aeval → 𝓶,degree_eq_natDegree → 𝓸,eval → 𝓺,aeval_X → 𝔓,aeval_C → 𝔔,natDegree_map_eq_of_injective → 𝕄,natDegree_le_of_dvd → 𝕆,map_sub → 𝕊,map_pow → 𝕌,map_mul → 𝕍,map_add → 𝕎,map_X → 𝕏,map_C → 𝕐,irreducible_of_eisenstein_criterion → 𝕒,finite_setOfPred_isRoot → 𝕓,eval_zero → 𝕔,eval_mul → 𝕕,eval_add → 𝕖,coeff_zero → 𝕗,coeff_sub → 𝕘
+open Real renaming sin → 𝒞,cos → 𝒢,sqrt → 𝒥,arctan → 𝒩,sq_sqrt → 𝒽,sin_pi_div_three → 𝓅,cos_add_int_mul_two_pi → 𝓊,pi_pos → 𝓋,continuous_arctan → 𝓗,cos_pi_div_three → 𝓚,arctan_tan → 𝓠,sin_add_int_mul_two_pi → 𝓣,cos_pos_of_mem_Ioo → 𝓭,sin_pi_sub → 𝓱,tan → 𝓳,cos_pi_div_six → 𝓵,tan_pos_of_pos_of_lt_pi_div_two → 𝓷,sin_pos_of_pos_of_lt_pi → 𝔇,sin_add → 𝔘,cos_add → 𝔙,arctan_strictMono → 𝔚,continuousOn_tan → 𝔡,sin_pi_div_two → 𝔧,sin_pi_div_six → 𝔨,sin_two_mul → 𝔮,cos_two_mul → 𝔯,tan_arctan → 𝔲,sin_add_pi → 𝔳,cos_pi_sub → 𝔴,cos_arctan → 𝔵,cos_add_pi → 𝔶,arctan_pos → 𝔷,dist_eq → 𝕀,tan_eq_sin_div_cos → 𝕫,sqrt_lt' → 𝕬,sin_sub_pi → 𝕭,sin_neg → 𝕮,sin_arctan → 𝕯,mul_self_sqrt → 𝕰,cos_three_mul → 𝕱,cos_sub_pi → 𝕲,cos_sub → 𝕳,cos_pi_div_two_sub → 𝕴,cos_neg → 𝕵
+open Set renaming mem_iInter → 𝓃,subset_union_right → 𝓘,subset_union_left → 𝓛,univ → 𝓴,mem_ofPred_eq → 𝔂
+open ZMod renaming val_natCast_of_lt → 𝒹,natCast_zmod_val → 𝓌,val_lt → 𝔄,val → 𝔤,natCast_self → 𝔫,natCast_mod → 𝔭
+
 
 open OMA.S_mo_428725
 
@@ -21,12 +36,12 @@ def IsEquil (x y z : Point) : Prop :=
   ∃ r : ℝ, 0 < r ∧ sqDist x y = r ∧ sqDist y z = r ∧ sqDist x z = r
 
 noncomputable def thirdPlusR (x y : Point) : Point :=
-  ((x.1 + y.1 - Real.sqrt 3 * (y.2 - x.2)) / 2,
-   (x.2 + y.2 + Real.sqrt 3 * (y.1 - x.1)) / 2)
+  ((x.1 + y.1 - 𝒥         3 * (y.2 - x.2)) / 2,
+   (x.2 + y.2 + 𝒥         3 * (y.1 - x.1)) / 2)
 
 noncomputable def thirdMinusR (x y : Point) : Point :=
-  ((x.1 + y.1 + Real.sqrt 3 * (y.2 - x.2)) / 2,
-   (x.2 + y.2 - Real.sqrt 3 * (y.1 - x.1)) / 2)
+  ((x.1 + y.1 + 𝒥         3 * (y.2 - x.2)) / 2,
+   (x.2 + y.2 - 𝒥         3 * (y.1 - x.1)) / 2)
 
 lemma sqDist_symm (x y : Point) : sqDist x y = sqDist y x := by
   unfold sqDist; ring
@@ -46,14 +61,14 @@ lemma sqDist_pos_iff (x y : Point) : 0 < sqDist x y ↔ x ≠ y := by
 
 lemma sqDist_thirdPlusR (x y : Point) :
     sqDist x (thirdPlusR x y) = sqDist x y ∧ sqDist y (thirdPlusR x y) = sqDist x y := by
-  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
   unfold sqDist thirdPlusR
   constructor <;> dsimp only <;>
     linear_combination ((x.1 - y.1) ^ 2 + (x.2 - y.2) ^ 2) / 4 * hs
 
 lemma sqDist_thirdMinusR (x y : Point) :
     sqDist x (thirdMinusR x y) = sqDist x y ∧ sqDist y (thirdMinusR x y) = sqDist x y := by
-  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
   unfold sqDist thirdMinusR
   constructor <;> dsimp only <;>
     linear_combination ((x.1 - y.1) ^ 2 + (x.2 - y.2) ^ 2) / 4 * hs
@@ -68,7 +83,7 @@ lemma isEquil_iff_third (x y z : Point) :
     set u2 : ℝ := y.2 - x.2
     set v1 : ℝ := z.1 - (x.1 + y.1) / 2
     set v2 : ℝ := z.2 - (x.2 + y.2) / 2
-    have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
     have hu : u1 ^ 2 + u2 ^ 2 = r := by
       unfold sqDist at hxy; dsimp only [u1, u2]; linarith
     have horth : u1 * v1 + u2 * v2 = 0 := by
@@ -80,22 +95,22 @@ lemma isEquil_iff_third (x y z : Point) :
     have h2 : (u1 ^ 2 + u2 ^ 2) * (4 * v2 ^ 2 - 3 * u1 ^ 2) = 0 := by
       linear_combination 4 * (u2 * v2 - u1 * v1) * horth + u1 ^ 2 * hv - 3 * u1 ^ 2 * hu
     have hr0 : u1 ^ 2 + u2 ^ 2 ≠ 0 := by linarith
-    have hv1sq : (2 * v1 - Real.sqrt 3 * u2) * (2 * v1 + Real.sqrt 3 * u2) = 0 := by
+    have hv1sq : (2 * v1 - 𝒥         3 * u2) * (2 * v1 + 𝒥         3 * u2) = 0 := by
       have := (mul_eq_zero.mp h1).resolve_left hr0
       linear_combination this - u2 ^ 2 * hs
-    have hv2sq : (2 * v2 - Real.sqrt 3 * u1) * (2 * v2 + Real.sqrt 3 * u1) = 0 := by
+    have hv2sq : (2 * v2 - 𝒥         3 * u1) * (2 * v2 + 𝒥         3 * u1) = 0 := by
       have := (mul_eq_zero.mp h2).resolve_left hr0
       linear_combination this - u1 ^ 2 * hs
     rcases mul_eq_zero.mp hv1sq with h1m | h1p <;> rcases mul_eq_zero.mp hv2sq with h2m | h2p
-    · have hprod : Real.sqrt 3 * (u1 * u2) = 0 := by
+    · have hprod : 𝒥         3 * (u1 * u2) = 0 := by
         linear_combination horth - (u1 / 2) * h1m - (u2 / 2) * h2m
-      have hs0 : Real.sqrt 3 ≠ 0 := by positivity
+      have hs0 : 𝒥         3 ≠ 0 := by positivity
       rcases mul_eq_zero.mp ((mul_eq_zero.mp hprod).resolve_left hs0) with hu1 | hu2
       · right; apply Prod.ext <;> dsimp only [thirdMinusR]
         · linear_combination (1 / 2 : ℝ) * h1m
-        · linear_combination (1 / 2 : ℝ) * h2m + Real.sqrt 3 * hu1
+        · linear_combination (1 / 2 : ℝ) * h2m + 𝒥         3 * hu1
       · left; apply Prod.ext <;> dsimp only [thirdPlusR]
-        · linear_combination (1 / 2 : ℝ) * h1m + Real.sqrt 3 * hu2
+        · linear_combination (1 / 2 : ℝ) * h1m + 𝒥         3 * hu2
         · linear_combination (1 / 2 : ℝ) * h2m
     · right; apply Prod.ext <;> dsimp only [thirdMinusR]
       · linear_combination (1 / 2 : ℝ) * h1m
@@ -103,15 +118,15 @@ lemma isEquil_iff_third (x y z : Point) :
     · left; apply Prod.ext <;> dsimp only [thirdPlusR]
       · linear_combination (1 / 2 : ℝ) * h1p
       · linear_combination (1 / 2 : ℝ) * h2m
-    · have hprod : Real.sqrt 3 * (u1 * u2) = 0 := by
+    · have hprod : 𝒥         3 * (u1 * u2) = 0 := by
         linear_combination -horth + (u1 / 2) * h1p + (u2 / 2) * h2p
-      have hs0 : Real.sqrt 3 ≠ 0 := by positivity
+      have hs0 : 𝒥         3 ≠ 0 := by positivity
       rcases mul_eq_zero.mp ((mul_eq_zero.mp hprod).resolve_left hs0) with hu1 | hu2
       · left; apply Prod.ext <;> dsimp only [thirdPlusR]
         · linear_combination (1 / 2 : ℝ) * h1p
-        · linear_combination (1 / 2 : ℝ) * h2p - Real.sqrt 3 * hu1
+        · linear_combination (1 / 2 : ℝ) * h2p - 𝒥         3 * hu1
       · right; apply Prod.ext <;> dsimp only [thirdMinusR]
-        · linear_combination (1 / 2 : ℝ) * h1p - Real.sqrt 3 * hu2
+        · linear_combination (1 / 2 : ℝ) * h1p - 𝒥         3 * hu2
         · linear_combination (1 / 2 : ℝ) * h2p
   · rintro ⟨hne, rfl | rfl⟩
     · exact ⟨sqDist x y, (sqDist_pos_iff x y).mpr hne, rfl,
@@ -121,46 +136,46 @@ lemma isEquil_iff_third (x y z : Point) :
 
 def toC (p : Point) : ℂ := ⟨p.1, p.2⟩
 
-lemma toC_injective : Function.Injective toC := by
+lemma toC_injective : 𝒵                  toC := by
   intro a b h
-  exact Prod.ext (congrArg Complex.re h) (congrArg Complex.im h)
+  exact Prod.ext (congrArg 𝕜          h) (congrArg 𝕠          h)
 
-noncomputable def om : ℂ := ⟨1 / 2, Real.sqrt 3 / 2⟩
-noncomputable def om2 : ℂ := ⟨-1 / 2, Real.sqrt 3 / 2⟩
+noncomputable def om : ℂ := ⟨1 / 2, 𝒥         3 / 2⟩
+noncomputable def om2 : ℂ := ⟨-1 / 2, 𝒥         3 / 2⟩
 
 lemma om_sq : om ^ 2 = om2 := by
-  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  apply Complex.ext <;> simp [om, om2, sq] <;> linarith
+  have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
+  apply 𝓇           <;> simp [om, om2, sq] <;> linarith
 
 lemma om2_sq_add : om2 ^ 2 + om2 + 1 = 0 := by
-  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  apply Complex.ext <;> simp [om2, sq] <;> linarith
+  have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
+  apply 𝓇           <;> simp [om2, sq] <;> linarith
 
 lemma om2_cube : om2 ^ 3 = 1 := by
   linear_combination (om2 - 1) * om2_sq_add
 
 lemma om_cube : om ^ 3 = -1 := by
-  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  apply Complex.ext <;> simp [om, pow_succ]
+  have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
+  apply 𝓇           <;> simp [om, pow_succ]
   · linear_combination -(3 / 8 : ℝ) * hs
-  · linear_combination -(1 / 8 : ℝ) * Real.sqrt 3 * hs
+  · linear_combination -(1 / 8 : ℝ) * 𝒥         3 * hs
 
-lemma om_eq_exp : om = Complex.exp (Complex.I * (Real.pi / 3 : ℝ)) := by
-  rw [mul_comm, Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin,
-      Real.cos_pi_div_three, Real.sin_pi_div_three]
-  apply Complex.ext <;> simp [om]
+lemma om_eq_exp : om = 𝒱           (Complex.I * (Real.pi / 3 : ℝ)) := by
+  rw [mul_comm, 𝓦                , ← 𝕟                 , ← 𝔢                 ,
+      𝓚                    , 𝓅                    ]
+  apply 𝓇           <;> simp [om]
 
 lemma toC_thirdPlusR (x y : Point) :
     toC (thirdPlusR x y) = -om2 * toC x - om2 ^ 2 * toC y := by
-  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  apply Complex.ext <;> simp [toC, thirdPlusR, om2, sq]
+  have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
+  apply 𝓇           <;> simp [toC, thirdPlusR, om2, sq]
   · linear_combination -(y.1 / 4) * hs
   · linear_combination -(y.2 / 4) * hs
 
 lemma toC_thirdMinusR (x y : Point) :
     toC (thirdMinusR x y) = -om2 ^ 2 * toC x - om2 * toC y := by
-  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  apply Complex.ext <;> simp [toC, thirdMinusR, om2, sq]
+  have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
+  apply 𝓇           <;> simp [toC, thirdMinusR, om2, sq]
   · linear_combination -(x.1 / 4) * hs
   · linear_combination -(x.2 / 4) * hs
 
@@ -192,7 +207,7 @@ lemma isEquil_card3_iff {x y z : Point} (hxy : x ≠ y) (hyz : y ≠ z) (hxz : x
   · rintro ⟨r, hr, h1, h2, h3⟩
     refine ⟨r, hr, ?_⟩
     intro a ha b hb hab
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ha hb
+    simp only [𝓈                , 𝒾                   ] at ha hb
     rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl
     · exact absurd rfl hab
     · exact h1
@@ -236,22 +251,22 @@ lemma meet_unique {a u b v p : Point} (hdet : det u v ≠ 0)
   · field_simp [hdet]; linear_combination v.1 * h1 - u.1 * h2
   · field_simp [hdet]; linear_combination v.2 * h1 - u.2 * h2
 
-lemma toC_unit (θ : ℝ) : toC (Real.cos θ, Real.sin θ) = Complex.exp (Complex.I * θ) := by
-  rw [mul_comm, Complex.exp_mul_I]
-  apply Complex.ext <;>
-    simp [toC, Complex.cos_ofReal_re, Complex.sin_ofReal_re,
-      Complex.cos_ofReal_im, Complex.sin_ofReal_im]
+lemma toC_unit (θ : ℝ) : toC (𝒢        θ, 𝒞        θ) = 𝒱           (Complex.I * θ) := by
+  rw [mul_comm, 𝓦                ]
+  apply 𝓇           <;>
+    simp [toC, 𝕣                    , 𝕙                    ,
+      𝕤                    , 𝕚                    ]
 
-lemma star_exp_I (θ : ℝ) : star (Complex.exp (Complex.I * θ)) = (Complex.exp (Complex.I * θ))⁻¹ := by
-  rw [Complex.star_def, ← Complex.exp_conj, ← Complex.exp_neg]
+lemma star_exp_I (θ : ℝ) : star (𝒱           (Complex.I * θ)) = (𝒱           (Complex.I * θ))⁻¹ := by
+  rw [𝓼               , ← 𝕢               , ← 𝓬              ]
   congr 1
-  simp [Complex.conj_I]
+  simp [𝕧             ]
 
 lemma det_complex (u v : Point) :
     (det u v : ℂ) = (star (toC u) * toC v - toC u * star (toC v)) / (2 * Complex.I) := by
   have hI : (2 * Complex.I : ℂ) ≠ 0 := by simp [Complex.I_ne_zero]
   rw [eq_div_iff hI]
-  apply Complex.ext
+  apply 𝓇          
   · simp [det, toC]
   · simp [det, toC]; ring
 
@@ -266,19 +281,19 @@ lemma toC_meet {a u b v p : Point} (hmeet : meet a u b v = some p)
   rw [if_neg h0] at hmeet
   dsimp only at hmeet
   have hp : (a.1 + det (b - a) v / det u v * u.1, a.2 + det (b - a) v / det u v * u.2) = p :=
-    Option.some.inj hmeet
+    𝓓               hmeet
   subst hp
   have hI : (2 * Complex.I : ℂ) ≠ 0 := by simp [Complex.I_ne_zero]
   have hdu : (det u v : ℂ) = (star (toC u) * toC v - toC u * star (toC v)) / (2 * Complex.I) :=
     det_complex u v
   have hba : toC (b - a) = toC b - toC a := by
-    apply Complex.ext <;> simp [toC]
+    apply 𝓇           <;> simp [toC]
   have hdba : (det (b - a) v : ℂ) =
       (star (toC b - toC a) * toC v - (toC b - toC a) * star (toC v)) / (2 * Complex.I) := by
     rw [← hba]; exact det_complex (b - a) v
   have hpC : toC (a.1 + det (b - a) v / det u v * u.1, a.2 + det (b - a) v / det u v * u.2) =
       toC a + ((det (b - a) v : ℂ) / (det u v : ℂ)) * toC u := by
-    apply Complex.ext <;> simp [toC]
+    apply 𝓇           <;> simp [toC]
   rw [hpC, hdba, hdu]
   field_simp
 
@@ -286,33 +301,33 @@ lemma toC_meet {a u b v p : Point} (hmeet : meet a u b v = some p)
 
 lemma two_vertex_equilateral_complex (A B : Point) (θ₁ θ₂ : ℝ)
     (P0 P1 P2 : Point)
-    (h0 : meet A (Real.cos θ₁, Real.sin θ₁) B (Real.cos θ₂, Real.sin θ₂) = some P0)
-    (h1 : meet A (Real.cos (θ₁ + Real.pi / 3), Real.sin (θ₁ + Real.pi / 3))
-               B (Real.cos (θ₂ + Real.pi / 3), Real.sin (θ₂ + Real.pi / 3)) = some P1)
-    (h2 : meet A (Real.cos (θ₁ + 2 * Real.pi / 3), Real.sin (θ₁ + 2 * Real.pi / 3))
-               B (Real.cos (θ₂ + 2 * Real.pi / 3), Real.sin (θ₂ + 2 * Real.pi / 3)) = some P2) :
+    (h0 : meet A (𝒢        θ₁, 𝒞        θ₁) B (𝒢        θ₂, 𝒞        θ₂) = some P0)
+    (h1 : meet A (𝒢        (θ₁ + Real.pi / 3), 𝒞        (θ₁ + Real.pi / 3))
+               B (𝒢        (θ₂ + Real.pi / 3), 𝒞        (θ₂ + Real.pi / 3)) = some P1)
+    (h2 : meet A (𝒢        (θ₁ + 2 * Real.pi / 3), 𝒞        (θ₁ + 2 * Real.pi / 3))
+               B (𝒢        (θ₂ + 2 * Real.pi / 3), 𝒞        (θ₂ + 2 * Real.pi / 3)) = some P2) :
     toC P0 + om2 * toC P1 + om2 ^ 2 * toC P2 = 0 := by
-  have hdet0 : det (Real.cos θ₁, Real.sin θ₁) (Real.cos θ₂, Real.sin θ₂) ≠ 0 := by
+  have hdet0 : det (𝒢        θ₁, 𝒞        θ₁) (𝒢        θ₂, 𝒞        θ₂) ≠ 0 := by
     intro hc; unfold meet at h0; rw [if_pos hc] at h0; simp at h0
-  set u : ℂ := Complex.exp (Complex.I * θ₁)
-  set v : ℂ := Complex.exp (Complex.I * θ₂)
-  have hom0 : om ≠ 0 := by rw [om_eq_exp]; exact Complex.exp_ne_zero _
+  set u : ℂ := 𝒱           (Complex.I * θ₁)
+  set v : ℂ := 𝒱           (Complex.I * θ₂)
+  have hom0 : om ≠ 0 := by rw [om_eq_exp]; exact 𝓜                   _
   have hstar_om : star om = om⁻¹ := by rw [om_eq_exp, star_exp_I]
   have hden0 : star u * v - u * star v ≠ 0 := by
     intro hc
-    have := det_complex (Real.cos θ₁, Real.sin θ₁) (Real.cos θ₂, Real.sin θ₂)
+    have := det_complex (𝒢        θ₁, 𝒞        θ₁) (𝒢        θ₂, 𝒞        θ₂)
     rw [toC_unit, toC_unit, hc, zero_div] at this
-    exact hdet0 (Complex.ofReal_eq_zero.mp this)
-  have hU0 : toC (Real.cos θ₁, Real.sin θ₁) = u := toC_unit θ₁
-  have hV0 : toC (Real.cos θ₂, Real.sin θ₂) = v := toC_unit θ₂
-  have hU1 : toC (Real.cos (θ₁ + Real.pi / 3), Real.sin (θ₁ + Real.pi / 3)) = u * om := by
-    rw [toC_unit, om_eq_exp, ← Complex.exp_add]; congr 1; push_cast; ring
-  have hV1 : toC (Real.cos (θ₂ + Real.pi / 3), Real.sin (θ₂ + Real.pi / 3)) = v * om := by
-    rw [toC_unit, om_eq_exp, ← Complex.exp_add]; congr 1; push_cast; ring
-  have hU2 : toC (Real.cos (θ₁ + 2 * Real.pi / 3), Real.sin (θ₁ + 2 * Real.pi / 3)) = u * om ^ 2 := by
-    rw [toC_unit, om_eq_exp, sq, ← Complex.exp_add, ← Complex.exp_add]; congr 1; push_cast; ring
-  have hV2 : toC (Real.cos (θ₂ + 2 * Real.pi / 3), Real.sin (θ₂ + 2 * Real.pi / 3)) = v * om ^ 2 := by
-    rw [toC_unit, om_eq_exp, sq, ← Complex.exp_add, ← Complex.exp_add]; congr 1; push_cast; ring
+    exact hdet0 (𝓪.mp                      this)
+  have hU0 : toC (𝒢        θ₁, 𝒞        θ₁) = u := toC_unit θ₁
+  have hV0 : toC (𝒢        θ₂, 𝒞        θ₂) = v := toC_unit θ₂
+  have hU1 : toC (𝒢        (θ₁ + Real.pi / 3), 𝒞        (θ₁ + Real.pi / 3)) = u * om := by
+    rw [toC_unit, om_eq_exp, ← 𝒯              ]; congr 1; push_cast; ring
+  have hV1 : toC (𝒢        (θ₂ + Real.pi / 3), 𝒞        (θ₂ + Real.pi / 3)) = v * om := by
+    rw [toC_unit, om_eq_exp, ← 𝒯              ]; congr 1; push_cast; ring
+  have hU2 : toC (𝒢        (θ₁ + 2 * Real.pi / 3), 𝒞        (θ₁ + 2 * Real.pi / 3)) = u * om ^ 2 := by
+    rw [toC_unit, om_eq_exp, sq, ← 𝒯              , ← 𝒯              ]; congr 1; push_cast; ring
+  have hV2 : toC (𝒢        (θ₂ + 2 * Real.pi / 3), 𝒞        (θ₂ + 2 * Real.pi / 3)) = v * om ^ 2 := by
+    rw [toC_unit, om_eq_exp, sq, ← 𝒯              , ← 𝒯              ]; congr 1; push_cast; ring
   have hden1 : star (u * om) * (v * om) - (u * om) * star (v * om) = star u * v - u * star v := by
     rw [star_mul, star_mul, hstar_om]; field_simp
   have hden2 : star (u * om ^ 2) * (v * om ^ 2) - (u * om ^ 2) * star (v * om ^ 2) =
@@ -470,10 +485,10 @@ lemma pairOf_idxOf (e : Fin 3) (k1 k2 : Fin 6) :
   simp [h1, h2, h3]
 
 lemma image_pairOf :
-    (Finset.univ : Finset (Fin 108)).image pairOf =
-      (Finset.univ : Finset ((Fin 3 × Fin 6) × (Fin 3 × Fin 6))).filter fun p => p.1.1 < p.2.1 := by
+    (𝓒           : Finset (Fin 108)).image pairOf =
+      (𝓒           : Finset ((Fin 3 × Fin 6) × (Fin 3 × Fin 6))).filter fun p => p.1.1 < p.2.1 := by
   ext ⟨⟨v1, k1⟩, ⟨v2, k2⟩⟩
-  simp only [Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_filter]
+  simp only [𝓐               , 𝔃              , true_and, 𝓻                ]
   constructor
   · rintro ⟨i, hi⟩
     unfold pairOf at hi
@@ -496,11 +511,11 @@ noncomputable def rawMeet (z : Point) (i : Fin 108) : Option Point :=
   meet (vertex z p.1.1) (direction z p.1.1 p.1.2) (vertex z p.2.1) (direction z p.2.1 p.2.2)
 
 lemma crossings_eq_image (z : Point) :
-    crossings z = ((Finset.univ : Finset (Fin 108)).image (rawMeet z)).eraseNone := by
+    crossings z = ((𝓒           : Finset (Fin 108)).image (rawMeet z)).eraseNone := by
   classical
   unfold crossings
   dsimp only
-  rw [← image_pairOf, Finset.image_image]
+  rw [← image_pairOf, 𝕪                 ]
   rfl
 
 /-- Direction angle before adding offset `(k/2)*pi/3`. -/
@@ -511,19 +526,19 @@ noncomputable def baseTheta (z : Point) (v : Fin 3) (m : ℕ) : ℝ :=
 
 lemma direction_eq (z : Point) (v : Fin 3) (k : Fin 6) :
     direction z v k =
-      (Real.cos (baseTheta z v (k.val % 2 + 1) + (k.val / 2 : ℕ) * Real.pi / 3),
-       Real.sin (baseTheta z v (k.val % 2 + 1) + (k.val / 2 : ℕ) * Real.pi / 3)) := by
+      (𝒢        (baseTheta z v (k.val % 2 + 1) + (k.val / 2 : ℕ) * Real.pi / 3),
+       𝒞        (baseTheta z v (k.val % 2 + 1) + (k.val / 2 : ℕ) * Real.pi / 3)) := by
   unfold direction baseTheta
   rfl
 
 lemma direction_shift (z : Point) (v : Fin 3) (m : Fin 2) (d : Fin 3) (j : Fin 3) :
     let k : Fin 6 := ⟨2 * ((d.val + j.val) % 3) + m.val, by omega⟩
     direction z v k =
-      (Real.cos (baseTheta z v (m.val + 1) + (d.val : ℕ) * Real.pi / 3 + (j.val : ℕ) * Real.pi / 3),
-       Real.sin (baseTheta z v (m.val + 1) + (d.val : ℕ) * Real.pi / 3 + (j.val : ℕ) * Real.pi / 3)) ∨
+      (𝒢        (baseTheta z v (m.val + 1) + (d.val : ℕ) * Real.pi / 3 + (j.val : ℕ) * Real.pi / 3),
+       𝒞        (baseTheta z v (m.val + 1) + (d.val : ℕ) * Real.pi / 3 + (j.val : ℕ) * Real.pi / 3)) ∨
     direction z v k =
-      -(Real.cos (baseTheta z v (m.val + 1) + (d.val : ℕ) * Real.pi / 3 + (j.val : ℕ) * Real.pi / 3),
-        Real.sin (baseTheta z v (m.val + 1) + (d.val : ℕ) * Real.pi / 3 + (j.val : ℕ) * Real.pi / 3)) := by
+      -(𝒢        (baseTheta z v (m.val + 1) + (d.val : ℕ) * Real.pi / 3 + (j.val : ℕ) * Real.pi / 3),
+        𝒞        (baseTheta z v (m.val + 1) + (d.val : ℕ) * Real.pi / 3 + (j.val : ℕ) * Real.pi / 3)) := by
   intro k
   rw [direction_eq]
   have hm : k.val % 2 + 1 = m.val + 1 := by dsimp only [k]; omega
@@ -531,7 +546,7 @@ lemma direction_shift (z : Point) (v : Fin 3) (m : Fin 2) (d : Fin 3) (j : Fin 3
   rw [hm, ho]
   by_cases hlt : d.val + j.val < 3
   · left
-    rw [Nat.mod_eq_of_lt hlt]
+    rw [𝔸                hlt]
     push_cast
     congr 1 <;> ring_nf
   · right
@@ -539,17 +554,17 @@ lemma direction_shift (z : Point) (v : Fin 3) (m : Fin 2) (d : Fin 3) (j : Fin 3
     rw [hmod]
     have hcast : ((d.val + j.val - 3 : ℕ) : ℝ) = (d.val : ℝ) + (j.val : ℝ) - 3 := by
       have : 3 ≤ d.val + j.val := by omega
-      rw [Nat.cast_sub this]; push_cast; ring
+      rw [𝔀            this]; push_cast; ring
     rw [hcast]
     have heq : baseTheta z v (m.val + 1) + ((d.val : ℝ) + (j.val : ℝ) - 3) * Real.pi / 3 =
         (baseTheta z v (m.val + 1) + (d.val : ℕ) * Real.pi / 3 + (j.val : ℕ) * Real.pi / 3) - Real.pi := by
       ring
     rw [heq]
-    apply Prod.ext <;> simp [Real.cos_sub_pi, Real.sin_sub_pi]
+    apply Prod.ext <;> simp [𝕲              , 𝕭              ]
 
 lemma two_vertex_triple_equil (z : Point) (e : Fin 3) (m1 m2 : Fin 2) (d : Fin 3)
     (P : Fin 108 → Point) (hP : ∀ i, rawMeet z i = some (P i))
-    (hinj : Function.Injective P) :
+    (hinj : 𝒵                  P) :
     let i0 := idxOf e ⟨m1.val, by omega⟩ ⟨2 * d.val + m2.val, by omega⟩
     let i1 := idxOf e ⟨2 + m1.val, by omega⟩ ⟨2 * ((d.val + 1) % 3) + m2.val, by omega⟩
     let i2 := idxOf e ⟨4 + m1.val, by omega⟩ ⟨2 * ((d.val + 2) % 3) + m2.val, by omega⟩
@@ -560,8 +575,8 @@ lemma two_vertex_triple_equil (z : Point) (e : Fin 3) (m1 m2 : Fin 2) (d : Fin 3
   set θ₁ := baseTheta z v1 (m1.val + 1)
   set θ₂ := baseTheta z v2 (m2.val + 1) + (d.val : ℕ) * Real.pi / 3
   have hmeet_j : ∀ j : Fin 3,
-      meet (vertex z v1) (Real.cos (θ₁ + (j.val : ℕ) * Real.pi / 3), Real.sin (θ₁ + (j.val : ℕ) * Real.pi / 3))
-           (vertex z v2) (Real.cos (θ₂ + (j.val : ℕ) * Real.pi / 3), Real.sin (θ₂ + (j.val : ℕ) * Real.pi / 3)) =
+      meet (vertex z v1) (𝒢        (θ₁ + (j.val : ℕ) * Real.pi / 3), 𝒞        (θ₁ + (j.val : ℕ) * Real.pi / 3))
+           (vertex z v2) (𝒢        (θ₂ + (j.val : ℕ) * Real.pi / 3), 𝒞        (θ₂ + (j.val : ℕ) * Real.pi / 3)) =
         some (P (idxOf e ⟨2 * j.val + m1.val, by omega⟩ ⟨2 * ((d.val + j.val) % 3) + m2.val, by omega⟩)) := by
     intro j
     have hraw := hP (idxOf e ⟨2 * j.val + m1.val, by omega⟩ ⟨2 * ((d.val + j.val) % 3) + m2.val, by omega⟩)
@@ -569,7 +584,7 @@ lemma two_vertex_triple_equil (z : Point) (e : Fin 3) (m1 m2 : Fin 2) (d : Fin 3
     rw [pairOf_idxOf] at hraw
     dsimp only at hraw
     have hd1 : direction z v1 ⟨2 * j.val + m1.val, by omega⟩ =
-        (Real.cos (θ₁ + (j.val : ℕ) * Real.pi / 3), Real.sin (θ₁ + (j.val : ℕ) * Real.pi / 3)) := by
+        (𝒢        (θ₁ + (j.val : ℕ) * Real.pi / 3), 𝒞        (θ₁ + (j.val : ℕ) * Real.pi / 3)) := by
       rw [direction_eq]
       have h1 : (2 * j.val + m1.val) % 2 + 1 = m1.val + 1 := by omega
       have h2 : (2 * j.val + m1.val) / 2 = j.val := by omega
@@ -580,22 +595,22 @@ lemma two_vertex_triple_equil (z : Point) (e : Fin 3) (m1 m2 : Fin 2) (d : Fin 3
     rcases hd2 with hd2 | hd2
     · rw [hd2] at hraw; exact hraw
     · rw [hd2, meet_neg_right] at hraw; exact hraw
-  have hm0 : meet (vertex z v1) (Real.cos θ₁, Real.sin θ₁)
-      (vertex z v2) (Real.cos θ₂, Real.sin θ₂) = some (P i0) := by
+  have hm0 : meet (vertex z v1) (𝒢        θ₁, 𝒞        θ₁)
+      (vertex z v2) (𝒢        θ₂, 𝒞        θ₂) = some (P i0) := by
     have h := hmeet_j 0
     have hi : idxOf e ⟨2 * (0 : Fin 3).val + m1.val, by omega⟩ ⟨2 * ((d.val + (0 : Fin 3).val) % 3) + m2.val, by omega⟩ = i0 := by
-      ext; simp [idxOf, i0, Nat.mod_eq_of_lt d.isLt]
+      ext; simp [idxOf, i0, 𝔸                d.isLt]
     rw [hi] at h
     simpa using h
-  have hm1 : meet (vertex z v1) (Real.cos (θ₁ + Real.pi / 3), Real.sin (θ₁ + Real.pi / 3))
-      (vertex z v2) (Real.cos (θ₂ + Real.pi / 3), Real.sin (θ₂ + Real.pi / 3)) = some (P i1) := by
+  have hm1 : meet (vertex z v1) (𝒢        (θ₁ + Real.pi / 3), 𝒞        (θ₁ + Real.pi / 3))
+      (vertex z v2) (𝒢        (θ₂ + Real.pi / 3), 𝒞        (θ₂ + Real.pi / 3)) = some (P i1) := by
     have h := hmeet_j 1
     have hi : idxOf e ⟨2 * (1 : Fin 3).val + m1.val, by omega⟩ ⟨2 * ((d.val + (1 : Fin 3).val) % 3) + m2.val, by omega⟩ = i1 := by
       ext; simp [idxOf, i1]
     rw [hi] at h
     simpa using h
-  have hm2 : meet (vertex z v1) (Real.cos (θ₁ + 2 * Real.pi / 3), Real.sin (θ₁ + 2 * Real.pi / 3))
-      (vertex z v2) (Real.cos (θ₂ + 2 * Real.pi / 3), Real.sin (θ₂ + 2 * Real.pi / 3)) = some (P i2) := by
+  have hm2 : meet (vertex z v1) (𝒢        (θ₁ + 2 * Real.pi / 3), 𝒞        (θ₁ + 2 * Real.pi / 3))
+      (vertex z v2) (𝒢        (θ₂ + 2 * Real.pi / 3), 𝒞        (θ₂ + 2 * Real.pi / 3)) = some (P i2) := by
     have h := hmeet_j 2
     have hi : idxOf e ⟨2 * (2 : Fin 3).val + m1.val, by omega⟩ ⟨2 * ((d.val + (2 : Fin 3).val) % 3) + m2.val, by omega⟩ = i2 := by
       ext; simp [idxOf, i2]
@@ -609,20 +624,20 @@ lemma two_vertex_triple_equil (z : Point) (e : Fin 3) (m1 m2 : Fin 2) (d : Fin 3
   exact isEquil_of_complex_eq hne (Or.inl rfl) hsum
 
 lemma exp_I_neg_eq_neg {θ φ : ℝ} (h : ∃ k : ℤ, θ = φ + k * Real.pi) :
-    (Real.cos θ, Real.sin θ) = (Real.cos φ, Real.sin φ) ∨
-    (Real.cos θ, Real.sin θ) = -(Real.cos φ, Real.sin φ) := by
+    (𝒢        θ, 𝒞        θ) = (𝒢        φ, 𝒞        φ) ∨
+    (𝒢        θ, 𝒞        θ) = -(𝒢        φ, 𝒞        φ) := by
   rcases h with ⟨k, rfl⟩
   rcases Int.even_or_odd k with ⟨m, rfl⟩ | ⟨m, rfl⟩
   · left
     have : φ + ((m + m : ℤ) : ℝ) * Real.pi = φ + (m : ℤ) * (2 * Real.pi) := by push_cast; ring
     rw [this]
-    apply Prod.ext <;> simp [Real.cos_add_int_mul_two_pi, Real.sin_add_int_mul_two_pi]
+    apply Prod.ext <;> simp [𝓊                          , 𝓣                          ]
   · right
     have : φ + ((2 * m + 1 : ℤ) : ℝ) * Real.pi = (φ + Real.pi) + (m : ℤ) * (2 * Real.pi) := by
       push_cast; ring
     rw [this]
-    apply Prod.ext <;> simp [Real.cos_add_int_mul_two_pi, Real.sin_add_int_mul_two_pi,
-      Real.cos_add_pi, Real.sin_add_pi]
+    apply Prod.ext <;> simp [𝓊                          , 𝓣                          ,
+      𝔶              , 𝔳              ]
 
 lemma meet_of_dir_sign {a u u' b v v' : Point} {p : Point}
     (hu : u = u' ∨ u = -u') (hv : v = v' ∨ v = -v')
@@ -634,16 +649,16 @@ lemma meet_of_dir_sign {a u u' b v v' : Point} {p : Point}
   · rwa [meet_neg_left, meet_neg_right] at h
 
 lemma exp_I_sub_inv (t : ℝ) :
-    Complex.exp (Complex.I * t) - (Complex.exp (Complex.I * t))⁻¹ = 2 * Complex.I * (Real.sin t : ℂ) := by
-  rw [← Complex.exp_neg, mul_comm Complex.I (t : ℂ), ← neg_mul,
-      Complex.exp_mul_I, Complex.exp_mul_I, Complex.cos_neg, Complex.sin_neg,
-      ← Complex.ofReal_sin]
+    𝒱           (Complex.I * t) - (𝒱           (Complex.I * t))⁻¹ = 2 * Complex.I * (𝒞        t : ℂ) := by
+  rw [← 𝓬              , mul_comm Complex.I (t : ℂ), ← neg_mul,
+      𝓦                , 𝓦                , 𝕥              , 𝕛              ,
+      ← 𝔢                 ]
   ring
 
 lemma morley_triple_equil (z : Point) (hz : z ∈ shapes)
     (o0 o1 o2 : Fin 3) (hs : (o0.val + 2 * o1.val + o2.val) % 3 ≠ 2)
     (P : Fin 108 → Point) (hP : ∀ i, rawMeet z i = some (P i))
-    (hinj : Function.Injective P) :
+    (hinj : 𝒵                  P) :
     let i01 := idxOf 0 ⟨2 * o0.val, by omega⟩ ⟨2 * o1.val, by omega⟩
     let i02 := idxOf 1 ⟨2 * ((3 - o0.val) % 3) + 1, by omega⟩ ⟨2 * o2.val, by omega⟩
     let i12 := idxOf 2 ⟨2 * ((3 - o1.val) % 3) + 1, by omega⟩ ⟨2 * ((3 - o2.val) % 3) + 1, by omega⟩
@@ -652,27 +667,27 @@ lemma morley_triple_equil (z : Point) (hz : z ∈ shapes)
   set α : ℝ := z.1 / 3 + (o0.val : ℝ) * Real.pi / 3
   set β : ℝ := z.2 / 3 - (o1.val : ℝ) * Real.pi / 3
   set γ : ℝ := (Real.pi - z.1 - z.2) / 3 + (o2.val : ℝ) * Real.pi / 3
-  set a : ℂ := Complex.exp (Complex.I * α)
-  set b : ℂ := Complex.exp (Complex.I * β)
-  set c : ℂ := Complex.exp (Complex.I * γ)
+  set a : ℂ := 𝒱           (Complex.I * α)
+  set b : ℂ := 𝒱           (Complex.I * β)
+  set c : ℂ := 𝒱           (Complex.I * γ)
   set ζ : ℂ := a * b * c
-  have ha0 : a ≠ 0 := Complex.exp_ne_zero _
-  have hb0 : b ≠ 0 := Complex.exp_ne_zero _
-  have hc0 : c ≠ 0 := Complex.exp_ne_zero _
+  have ha0 : a ≠ 0 := 𝓜                   _
+  have hb0 : b ≠ 0 := 𝓜                   _
+  have hc0 : c ≠ 0 := 𝓜                   _
   have hζ0 : ζ ≠ 0 := mul_ne_zero (mul_ne_zero ha0 hb0) hc0
-  have hζ_eq : ζ = om ^ (1 + o0.val + 2 * o1.val + o2.val) * Complex.exp (Complex.I * ((-o1.val : ℤ) * Real.pi)) := by
+  have hζ_eq : ζ = om ^ (1 + o0.val + 2 * o1.val + o2.val) * 𝒱           (Complex.I * ((-o1.val : ℤ) * Real.pi)) := by
     have hsum_ang : α + β + γ = ((1 + o0.val + 2 * o1.val + o2.val : ℕ) : ℝ) * (Real.pi / 3) + (-o1.val : ℤ) * Real.pi := by
       dsimp only [α, β, γ]; push_cast; ring
     dsimp only [ζ, a, b, c]
-    rw [← Complex.exp_add, ← Complex.exp_add, ← mul_add, ← mul_add, ← Complex.ofReal_add,
-        ← Complex.ofReal_add, hsum_ang, om_eq_exp, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [← 𝒯              , ← 𝒯              , ← mul_add, ← mul_add, ← 𝔣                 ,
+        ← 𝔣                 , hsum_ang, om_eq_exp, ← 𝒲                  , ← 𝒯              ]
     congr 1; push_cast; ring
   have hζ_sq : ζ ^ 2 = om2 ∨ ζ ^ 2 = om2 ^ 2 := by
-    have hexp_sq : Complex.exp (Complex.I * ((-o1.val : ℤ) * Real.pi)) ^ 2 = 1 := by
-      rw [← Complex.exp_nat_mul]
+    have hexp_sq : 𝒱           (Complex.I * ((-o1.val : ℤ) * Real.pi)) ^ 2 = 1 := by
+      rw [← 𝒲                  ]
       have : (2 : ℕ) * (Complex.I * ((-o1.val : ℤ) * Real.pi)) = (-o1.val : ℤ) * (2 * Real.pi * Complex.I) := by
         push_cast; ring
-      rw [this, Complex.exp_int_mul_two_pi_mul_I]
+      rw [this, 𝕡                               ]
     have hsq : ζ ^ 2 = om2 ^ (1 + o0.val + 2 * o1.val + o2.val) := by
       rw [hζ_eq, mul_pow, hexp_sq, mul_one, ← pow_mul, mul_comm, pow_mul, om_sq]
     rw [hsq]
@@ -691,19 +706,19 @@ lemma morley_triple_equil (z : Point) (hz : z ∈ shapes)
     rcases hζ_sq with h | h <;> rw [h]
     · exact om2_sq_add
     · linear_combination om2_sq_add + om2 * om2_cube
-  have hsin_pos : 0 < Real.sin (z.1 + z.2) := Real.sin_pos_of_pos_of_lt_pi (by linarith [hz.1, hz.2.1]) hz.2.2
-  have hsin_ne : Real.sin (z.1 + z.2) ≠ 0 := ne_of_gt hsin_pos
+  have hsin_pos : 0 < 𝒞        (z.1 + z.2) := 𝔇                            (by linarith [hz.1, hz.2.1]) hz.2.2
+  have hsin_ne : 𝒞        (z.1 + z.2) ≠ 0 := ne_of_gt hsin_pos
   have hsign_inv : ∀ n : ℕ, ((-1 : ℂ) ^ n)⁻¹ = (-1 : ℂ) ^ n := by
     intro n; rw [← inv_pow, inv_neg, inv_one]
-  have hab3_eq : (a * b) ^ 3 = (-1 : ℂ) ^ (o0.val + o1.val) * Complex.exp (Complex.I * ((z.1 + z.2 : ℝ) : ℂ)) := by
+  have hab3_eq : (a * b) ^ 3 = (-1 : ℂ) ^ (o0.val + o1.val) * 𝒱           (Complex.I * ((z.1 + z.2 : ℝ) : ℂ)) := by
     dsimp only [a, b]
-    rw [← Complex.exp_add, ← Complex.exp_nat_mul]
+    rw [← 𝒯              , ← 𝒲                  ]
     have hang : (3 : ℕ) * (Complex.I * α + Complex.I * β) =
         Complex.I * ((z.1 + z.2 : ℝ) : ℂ) + ((o0.val - o1.val : ℤ) : ℂ) * (Real.pi * Complex.I) := by
       dsimp only [α, β]; push_cast; ring
-    rw [hang, Complex.exp_add, mul_comm (Complex.exp (Complex.I * ((z.1 + z.2 : ℝ) : ℂ)))]
+    rw [hang, 𝒯              , mul_comm (𝒱           (Complex.I * ((z.1 + z.2 : ℝ) : ℂ)))]
     congr 1
-    rw [Complex.exp_int_mul, Complex.exp_pi_mul_I]
+    rw [𝔟                  , 𝓲                   ]
     rcases Nat.even_or_odd (o0.val + o1.val) with ⟨k, hk⟩ | ⟨k, hk⟩
     · have hev : Even ((o0.val : ℤ) - (o1.val : ℤ)) := ⟨(k : ℤ) - o1.val, by omega⟩
       have hevn : Even (o0.val + o1.val) := ⟨k, hk⟩
@@ -711,33 +726,33 @@ lemma morley_triple_equil (z : Point) (hz : z ∈ shapes)
     · have hodd : Odd ((o0.val : ℤ) - (o1.val : ℤ)) := ⟨(k : ℤ) - o1.val, by omega⟩
       have hoddn : Odd (o0.val + o1.val) := ⟨k, hk⟩
       rw [hodd.neg_one_zpow, hoddn.neg_one_pow]
-  have ha3_eq : a ^ 3 = (-1 : ℂ) ^ o0.val * Complex.exp (Complex.I * z.1) := by
+  have ha3_eq : a ^ 3 = (-1 : ℂ) ^ o0.val * 𝒱           (Complex.I * z.1) := by
     dsimp only [a]
-    rw [← Complex.exp_nat_mul]
+    rw [← 𝒲                  ]
     have hang : (3 : ℕ) * (Complex.I * α) = Complex.I * z.1 + (o0.val : ℕ) * (Real.pi * Complex.I) := by
       dsimp only [α]; push_cast; ring
-    rw [hang, Complex.exp_add, Complex.exp_nat_mul, Complex.exp_pi_mul_I, mul_comm]
-  have hb3_eq : b ^ 3 = (-1 : ℂ) ^ o1.val * Complex.exp (Complex.I * z.2) := by
+    rw [hang, 𝒯              , 𝒲                  , 𝓲                   , mul_comm]
+  have hb3_eq : b ^ 3 = (-1 : ℂ) ^ o1.val * 𝒱           (Complex.I * z.2) := by
     dsimp only [b]
-    rw [← Complex.exp_nat_mul]
+    rw [← 𝒲                  ]
     have hang : (3 : ℕ) * (Complex.I * β) = Complex.I * z.2 + ((-o1.val : ℤ) : ℂ) * (Real.pi * Complex.I) := by
       dsimp only [β]; push_cast; ring
-    rw [hang, Complex.exp_add, Complex.exp_int_mul, Complex.exp_pi_mul_I, mul_comm]
+    rw [hang, 𝒯              , 𝔟                  , 𝓲                   , mul_comm]
     congr 1
     rw [zpow_neg, zpow_natCast, hsign_inv]
-  have hV2_s : ((Real.sin z.2 / Real.sin (z.1 + z.2) : ℝ) : ℂ) * (-1 : ℂ) ^ o0.val =
+  have hV2_s : ((𝒞        z.2 / 𝒞        (z.1 + z.2) : ℝ) : ℂ) * (-1 : ℂ) ^ o0.val =
       (b ^ 3 - (b ^ 3)⁻¹) / ((a * b) ^ 3 - ((a * b) ^ 3)⁻¹) := by
     rw [hb3_eq, hab3_eq, mul_inv, mul_inv, hsign_inv, hsign_inv, ← mul_sub, ← mul_sub,
         exp_I_sub_inv z.2, exp_I_sub_inv (z.1 + z.2)]
     have hI0 : (2 * Complex.I : ℂ) ≠ 0 := by simp [Complex.I_ne_zero]
-    have hs0 : (Real.sin (z.1 + z.2) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hsin_ne
+    have hs0 : (𝒞        (z.1 + z.2) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hsin_ne
     have hpow : (-1 : ℂ) ^ (o0.val + o1.val) = (-1 : ℂ) ^ o0.val * (-1 : ℂ) ^ o1.val := pow_add _ _ _
     have hpm : (-1 : ℂ) ^ o0.val * (-1 : ℂ) ^ o0.val = 1 := by rw [← mul_pow]; simp
     have hpm1 : (-1 : ℂ) ^ o1.val ≠ 0 := pow_ne_zero _ (by norm_num)
     have hpm0 : (-1 : ℂ) ^ o0.val ≠ 0 := pow_ne_zero _ (by norm_num)
-    rw [hpow, Complex.ofReal_div]
+    rw [hpow, 𝕞                 ]
     field_simp [hI0, hs0, hpm0, hpm1]
-    linear_combination (Real.sin z.2 : ℂ) * hpm
+    linear_combination (𝒞        z.2 : ℂ) * hpm
   have hD : a ^ 6 * b ^ 6 - 1 ≠ 0 := by
     intro hc
     have h1 : (a * b) ^ 3 - ((a * b) ^ 3)⁻¹ = 0 := by
@@ -748,24 +763,24 @@ lemma morley_triple_equil (z : Point) (hz : z ∈ shapes)
     have hpm : (-1 : ℂ) ^ (o0.val + o1.val) ≠ 0 := pow_ne_zero _ (by norm_num)
     have h2 := (mul_eq_zero.mp h1).resolve_left hpm
     have hI0 : (2 * Complex.I : ℂ) ≠ 0 := by simp [Complex.I_ne_zero]
-    exact hsin_ne (Complex.ofReal_eq_zero.mp ((mul_eq_zero.mp h2).resolve_left hI0))
+    exact hsin_ne (𝓪.mp                      ((mul_eq_zero.mp h2).resolve_left hI0))
   set s : ℂ := (b ^ 3 - (b ^ 3)⁻¹) / ((a * b) ^ 3 - ((a * b) ^ 3)⁻¹)
-  have htoC_smul : ∀ (r θ : ℝ), toC (r * Real.cos θ, r * Real.sin θ) = (r : ℂ) * Complex.exp (Complex.I * θ) := by
-    intro r θ; rw [← toC_unit θ]; apply Complex.ext <;> simp [toC]
-  have hstar_smul : ∀ (r θ : ℝ), star (toC (r * Real.cos θ, r * Real.sin θ)) = (r : ℂ) * (Complex.exp (Complex.I * θ))⁻¹ := by
-    intro r θ; rw [htoC_smul, star_mul, Complex.star_def, Complex.conj_ofReal, ← Complex.star_def, star_exp_I, mul_comm]
-  have hV2_form : vertex z 2 = (Real.sin z.2 / Real.sin (z.1 + z.2) * Real.cos z.1,
-                                Real.sin z.2 / Real.sin (z.1 + z.2) * Real.sin z.1) := by
+  have htoC_smul : ∀ (r θ : ℝ), toC (r * 𝒢        θ, r * 𝒞        θ) = (r : ℂ) * 𝒱           (Complex.I * θ) := by
+    intro r θ; rw [← toC_unit θ]; apply 𝓇           <;> simp [toC]
+  have hstar_smul : ∀ (r θ : ℝ), star (toC (r * 𝒢        θ, r * 𝒞        θ)) = (r : ℂ) * (𝒱           (Complex.I * θ))⁻¹ := by
+    intro r θ; rw [htoC_smul, star_mul, 𝓼               , 𝕦                  , ← 𝓼               , star_exp_I, mul_comm]
+  have hV2_form : vertex z 2 = (𝒞        z.2 / 𝒞        (z.1 + z.2) * 𝒢        z.1,
+                                𝒞        z.2 / 𝒞        (z.1 + z.2) * 𝒞        z.1) := by
     simp [vertex]
   have htoC_V2 : toC (vertex z 2) = s * a ^ 3 := by
     rw [hV2_form, htoC_smul, ha3_eq, ← hV2_s]
     have hpm : (-1 : ℂ) ^ o0.val * (-1 : ℂ) ^ o0.val = 1 := by rw [← mul_pow]; simp
-    linear_combination ((Real.sin z.2 / Real.sin (z.1 + z.2) : ℝ) : ℂ) * Complex.exp (Complex.I * z.1) * hpm.symm
+    linear_combination ((𝒞        z.2 / 𝒞        (z.1 + z.2) : ℝ) : ℂ) * 𝒱           (Complex.I * z.1) * hpm.symm
   have hstar_V2 : star (toC (vertex z 2)) = s * (a ^ 3)⁻¹ := by
     rw [hV2_form, hstar_smul, ha3_eq, mul_inv, hsign_inv, ← hV2_s]
     have hpm : (-1 : ℂ) ^ o0.val * (-1 : ℂ) ^ o0.val = 1 := by rw [← mul_pow]; simp
-    linear_combination ((Real.sin z.2 / Real.sin (z.1 + z.2) : ℝ) : ℂ) * (Complex.exp (Complex.I * z.1))⁻¹ * hpm.symm
-  have hm01 : meet (vertex z 0) (Real.cos α, Real.sin α) (vertex z 1) (Real.cos (-β), Real.sin (-β)) = some (P i01) := by
+    linear_combination ((𝒞        z.2 / 𝒞        (z.1 + z.2) : ℝ) : ℂ) * (𝒱           (Complex.I * z.1))⁻¹ * hpm.symm
+  have hm01 : meet (vertex z 0) (𝒢        α, 𝒞        α) (vertex z 1) (𝒢        (-β), 𝒞        (-β)) = some (P i01) := by
     have hr := hP i01; unfold rawMeet at hr; rw [pairOf_idxOf] at hr
     change meet (vertex z 0) (direction z 0 ⟨2 * o0.val, by omega⟩) (vertex z 1) (direction z 1 ⟨2 * o1.val, by omega⟩) = some (P i01) at hr
     refine meet_of_dir_sign ?_ ?_ hr
@@ -777,8 +792,8 @@ lemma morley_triple_equil (z : Point) (hz : z ∈ shapes)
       have h1 : (2 * o1.val) % 2 + 1 = 1 := by omega
       have h2 : (2 * o1.val) / 2 = o1.val := by omega
       rw [h1, h2]; simp [baseTheta, β]; ring
-  have hm02 : meet (vertex z 0) (Real.cos (2 * α), Real.sin (2 * α))
-      (vertex z 2) (Real.cos (3 * α + γ), Real.sin (3 * α + γ)) = some (P i02) := by
+  have hm02 : meet (vertex z 0) (𝒢        (2 * α), 𝒞        (2 * α))
+      (vertex z 2) (𝒢        (3 * α + γ), 𝒞        (3 * α + γ)) = some (P i02) := by
     have hr := hP i02; unfold rawMeet at hr; rw [pairOf_idxOf] at hr
     change meet (vertex z 0) (direction z 0 ⟨2 * ((3 - o0.val) % 3) + 1, by omega⟩) (vertex z 2) (direction z 2 ⟨2 * o2.val, by omega⟩) = some (P i02) at hr
     refine meet_of_dir_sign ?_ ?_ hr
@@ -801,8 +816,8 @@ lemma morley_triple_equil (z : Point) (hz : z ∈ shapes)
       rw [h1, h2]
       refine ⟨1 - (o0.val : ℤ), ?_⟩
       simp [baseTheta, α, γ]; ring
-  have hm12 : meet (vertex z 1) (Real.cos (-2 * β), Real.sin (-2 * β))
-      (vertex z 2) (Real.cos (3 * α + 2 * γ), Real.sin (3 * α + 2 * γ)) = some (P i12) := by
+  have hm12 : meet (vertex z 1) (𝒢        (-2 * β), 𝒞        (-2 * β))
+      (vertex z 2) (𝒢        (3 * α + 2 * γ), 𝒞        (3 * α + 2 * γ)) = some (P i12) := by
     have hr := hP i12; unfold rawMeet at hr; rw [pairOf_idxOf] at hr
     change meet (vertex z 1) (direction z 1 ⟨2 * ((3 - o1.val) % 3) + 1, by omega⟩) (vertex z 2) (direction z 2 ⟨2 * ((3 - o2.val) % 3) + 1, by omega⟩) = some (P i12) at hr
     refine meet_of_dir_sign ?_ ?_ hr
@@ -840,26 +855,26 @@ lemma morley_triple_equil (z : Point) (hz : z ∈ shapes)
       intro h0; unfold meet at hm; rw [if_pos h0] at hm; simp at hm
     have := det_complex u v
     rw [hc, zero_div] at this
-    exact hd0 (Complex.ofReal_eq_zero.mp this)
+    exact hd0 (𝓪.mp                      this)
   have hden01_c := det_ne_of_meet hm01
   have hden02_c := det_ne_of_meet hm02
   have hden12_c := det_ne_of_meet hm12
-  have hu_a : toC (Real.cos α, Real.sin α) = a := toC_unit α
-  have hu_a2 : toC (Real.cos (2 * α), Real.sin (2 * α)) = a ^ 2 := by
-    rw [toC_unit, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
-  have hu_bm1 : toC (Real.cos (-β), Real.sin (-β)) = b⁻¹ := by
-    rw [toC_unit, ← Complex.exp_neg]; congr 1; push_cast; ring
-  have hu_bm2 : toC (Real.cos (-2 * β), Real.sin (-2 * β)) = b⁻¹ ^ 2 := by
-    rw [toC_unit, inv_pow, ← Complex.exp_nat_mul, ← Complex.exp_neg]; congr 1; push_cast; ring
-  have hu_a3c : toC (Real.cos (3 * α + γ), Real.sin (3 * α + γ)) = a ^ 3 * c := by
-    rw [toC_unit, ← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; push_cast; ring
-  have hu_a3c2 : toC (Real.cos (3 * α + 2 * γ), Real.sin (3 * α + 2 * γ)) = a ^ 3 * c ^ 2 := by
-    rw [toC_unit, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; push_cast; ring
+  have hu_a : toC (𝒢        α, 𝒞        α) = a := toC_unit α
+  have hu_a2 : toC (𝒢        (2 * α), 𝒞        (2 * α)) = a ^ 2 := by
+    rw [toC_unit, ← 𝒲                  ]; congr 1; push_cast; ring
+  have hu_bm1 : toC (𝒢        (-β), 𝒞        (-β)) = b⁻¹ := by
+    rw [toC_unit, ← 𝓬              ]; congr 1; push_cast; ring
+  have hu_bm2 : toC (𝒢        (-2 * β), 𝒞        (-2 * β)) = b⁻¹ ^ 2 := by
+    rw [toC_unit, inv_pow, ← 𝒲                  , ← 𝓬              ]; congr 1; push_cast; ring
+  have hu_a3c : toC (𝒢        (3 * α + γ), 𝒞        (3 * α + γ)) = a ^ 3 * c := by
+    rw [toC_unit, ← 𝒲                  , ← 𝒯              ]; congr 1; push_cast; ring
+  have hu_a3c2 : toC (𝒢        (3 * α + 2 * γ), 𝒞        (3 * α + 2 * γ)) = a ^ 3 * c ^ 2 := by
+    rw [toC_unit, ← 𝒲                  , ← 𝒲                  , ← 𝒯              ]; congr 1; push_cast; ring
   have hs_a : star a = a⁻¹ := star_exp_I α
   have hs_b : star b = b⁻¹ := star_exp_I β
   have hs_c : star c = c⁻¹ := star_exp_I γ
-  have htoC_V0 : toC (vertex z 0) = 0 := by apply Complex.ext <;> simp [vertex, toC]
-  have htoC_V1 : toC (vertex z 1) = 1 := by apply Complex.ext <;> simp [vertex, toC]
+  have htoC_V0 : toC (vertex z 0) = 0 := by apply 𝓇           <;> simp [vertex, toC]
+  have htoC_V1 : toC (vertex z 1) = 1 := by apply 𝓇           <;> simp [vertex, toC]
   have hc_eq : c = ζ / (a * b) := by dsimp only [ζ]; field_simp
   have hstar_a2 : star (a ^ 2) = (a ^ 2)⁻¹ := by rw [star_pow, hs_a, inv_pow]
   have hstar_bm2 : star (b⁻¹ ^ 2) = (b⁻¹ ^ 2)⁻¹ := by rw [star_pow, star_inv₀, hs_b, inv_inv, inv_pow, inv_inv]
@@ -915,16 +930,16 @@ def sort3 (a b c : Nat) : Nat :=
 def tripleKey (i j k : Fin 108) : Nat := sort3 i.val j.val k.val
 
 def generic54TriplesList : List (Fin 108 × Fin 108 × Fin 108) :=
-  let tv := (List.finRange 3).flatMap fun e =>
-    (List.finRange 2).flatMap fun m1 =>
-      (List.finRange 2).flatMap fun m2 =>
-        (List.finRange 3).map fun d =>
+  let tv := (𝓎             3).flatMap fun e =>
+    (𝓎             2).flatMap fun m1 =>
+      (𝓎             2).flatMap fun m2 =>
+        (𝓎             3).map fun d =>
           (idxOf e ⟨m1.val, by omega⟩ ⟨2 * d.val + m2.val, by omega⟩,
            idxOf e ⟨2 + m1.val, by omega⟩ ⟨2 * ((d.val + 1) % 3) + m2.val, by omega⟩,
            idxOf e ⟨4 + m1.val, by omega⟩ ⟨2 * ((d.val + 2) % 3) + m2.val, by omega⟩)
-  let mo := (List.finRange 3).flatMap fun o0 =>
-    (List.finRange 3).flatMap fun o1 =>
-      (List.finRange 3).filterMap fun o2 =>
+  let mo := (𝓎             3).flatMap fun o0 =>
+    (𝓎             3).flatMap fun o1 =>
+      (𝓎             3).filterMap fun o2 =>
         if (o0.val + 2 * o1.val + o2.val) % 3 ≠ 2 then
           some (idxOf 0 ⟨2 * o0.val, by omega⟩ ⟨2 * o1.val, by omega⟩,
                 idxOf 1 ⟨2 * ((3 - o0.val) % 3) + 1, by omega⟩ ⟨2 * o2.val, by omega⟩,
@@ -974,27 +989,27 @@ lemma finset3_eq_imp_sort3_eq {a b c a' b' c' : Fin 108}
   obtain ⟨p, q, r, hpq, hqr, h1, hk1⟩ := sort3_ord a b c
   obtain ⟨p', q', r', hpq', hqr', h2, hk2⟩ := sort3_ord a' b' c'
   have hc1 : ({p, q, r} : Finset (Fin 108)).card = 3 := by
-    rw [← h1, Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+    rw [← h1, 𝒰                           , 𝒰                           , 𝓙                    ]
     · simp [hd.2.1]
     · simp [hd.1, hd.2.2]
   have hc2 : ({p', q', r'} : Finset (Fin 108)).card = 3 := by
-    rw [← h2, Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+    rw [← h2, 𝒰                           , 𝒰                           , 𝓙                    ]
     · simp [hd'.2.1]
     · simp [hd'.1, hd'.2.2]
   have hpqr_lt : p.val < q.val ∧ q.val < r.val := by
-    have hne1 : p ≠ q := by intro h; subst h; simp at hc1; have := Finset.card_le_two (a := p) (b := r); omega
-    have hne2 : q ≠ r := by intro h; subst h; simp at hc1; have := Finset.card_le_two (a := p) (b := q); omega
+    have hne1 : p ≠ q := by intro h; subst h; simp at hc1; have := 𝓢                  (a := p) (b := r); omega
+    have hne2 : q ≠ r := by intro h; subst h; simp at hc1; have := 𝓢                  (a := p) (b := q); omega
     exact ⟨by omega, by omega⟩
   have hpqr'_lt : p'.val < q'.val ∧ q'.val < r'.val := by
-    have hne1 : p' ≠ q' := by intro h; subst h; simp at hc2; have := Finset.card_le_two (a := p') (b := r'); omega
-    have hne2 : q' ≠ r' := by intro h; subst h; simp at hc2; have := Finset.card_le_two (a := p') (b := q'); omega
+    have hne1 : p' ≠ q' := by intro h; subst h; simp at hc2; have := 𝓢                  (a := p') (b := r'); omega
+    have hne2 : q' ≠ r' := by intro h; subst h; simp at hc2; have := 𝓢                  (a := p') (b := q'); omega
     exact ⟨by omega, by omega⟩
   have hset : ({p, q, r} : Finset (Fin 108)) = {p', q', r'} := by rw [← h1, ← h2, heq]
   have hmem : ∀ x, x ∈ ({p, q, r} : Finset (Fin 108)) ↔ x ∈ ({p', q', r'} : Finset (Fin 108)) := by
     intro x; rw [hset]
   have hp_in := (hmem p).mp (by simp); have hq_in := (hmem q).mp (by simp); have hr_in := (hmem r).mp (by simp)
   have hp'_in := (hmem p').mpr (by simp); have hq'_in := (hmem q').mpr (by simp); have hr'_in := (hmem r').mpr (by simp)
-  simp only [Finset.mem_insert, Finset.mem_singleton] at hp_in hq_in hr_in hp'_in hq'_in hr'_in
+  simp only [𝓈                , 𝒾                   ] at hp_in hq_in hr_in hp'_in hq'_in hr'_in
   have hpeq : p.val = p'.val := by
     have hle1 : p'.val ≤ p.val := by rcases hp_in with rfl | rfl | rfl <;> omega
     have hle2 : p.val ≤ p'.val := by rcases hp'_in with rfl | rfl | rfl <;> omega
@@ -1018,16 +1033,16 @@ lemma generic54_list_props :
 lemma generic54_card : generic54.card = 54 := by
   have ⟨hlen, hnodup, hdist⟩ := generic54_list_props
   have hnodup_sets : (generic54TriplesList.map fun ⟨a, b, c⟩ => ({a, b, c} : Finset (Fin 108))).Nodup := by
-    rw [List.nodup_iff_injective_get]
+    rw [𝔈                           ]
     intro i j hij
-    have hi_mem : generic54TriplesList[i.val] ∈ generic54TriplesList := List.getElem_mem _
-    have hj_mem : generic54TriplesList[j.val] ∈ generic54TriplesList := List.getElem_mem _
-    have hdi := List.all_eq_true.mp hdist _ hi_mem
-    have hdj := List.all_eq_true.mp hdist _ hj_mem
-    simp only [Bool.and_eq_true, bne_iff_ne] at hdi hdj
-    simp only [List.get_eq_getElem, List.getElem_map] at hij
+    have hi_mem : generic54TriplesList[i.val] ∈ generic54TriplesList := 𝔱                _
+    have hj_mem : generic54TriplesList[j.val] ∈ generic54TriplesList := 𝔱                _
+    have hdi := 𝓀.mp                hdist _ hi_mem
+    have hdj := 𝓀.mp                hdist _ hj_mem
+    simp only [𝒬               , bne_iff_ne] at hdi hdj
+    simp only [𝕼                  , 𝕽               ] at hij
     have hkey := finset3_eq_imp_sort3_eq ⟨hdi.1.1, hdi.1.2, hdi.2⟩ ⟨hdj.1.1, hdj.1.2, hdj.2⟩ hij
-    have hnk := List.nodup_iff_injective_get.mp hnodup
+    have hnk := 𝔈.mp                            hnodup
     have hi_lt : i.val < generic54TriplesList.length := by simpa using i.isLt
     have hj_lt : j.val < generic54TriplesList.length := by simpa using j.isLt
     have hi' : (⟨i.val, by simp [generic54Keys, hi_lt]⟩ : Fin generic54Keys.length) =
@@ -1036,32 +1051,32 @@ lemma generic54_card : generic54.card = 54 := by
       simpa [generic54Keys, tripleKey] using hkey
     exact Fin.ext (congrArg Fin.val hi')
   unfold generic54
-  rw [List.toFinset_card_of_nodup hnodup_sets, List.length_map, hlen]
+  rw [𝔊                           hnodup_sets, 𝕻              , hlen]
 
 lemma generic54_card3 : ∀ s ∈ generic54, s.card = 3 := by
   have hdist := generic54_list_props.2.2
   intro s hs
   unfold generic54 at hs
-  rw [List.mem_toFinset, List.mem_map] at hs
+  rw [𝓖                , 𝓔           ] at hs
   rcases hs with ⟨⟨a, b, c⟩, hmem, rfl⟩
-  have hd := List.all_eq_true.mp hdist _ hmem
-  simp only [Bool.and_eq_true, bne_iff_ne] at hd
-  rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+  have hd := 𝓀.mp                hdist _ hmem
+  simp only [𝒬               , bne_iff_ne] at hd
+  rw [𝒰                           , 𝒰                           , 𝓙                    ]
   · simp [hd.1.2]
   · simp [hd.1.1, hd.2]
 
 lemma mem_generic54_of_key {i j k : Fin 108} (h : generic54Keys.contains (tripleKey i j k) = true) :
     ({i, j, k} : Finset (Fin 108)) ∈ generic54 := by
-  rw [List.contains_iff_exists_mem_beq] at h
+  rw [𝓾                               ] at h
   rcases h with ⟨key, hmem, hbeq⟩
   have hkeq : key = tripleKey i j k := (by simpa using hbeq : tripleKey i j k = key).symm
   unfold generic54Keys at hmem
-  rw [List.mem_map] at hmem
+  rw [𝓔           ] at hmem
   rcases hmem with ⟨⟨a, b, c⟩, htmem, htk⟩
   have hset := sort3_eq_iff (htk.trans hkeq).symm
   rw [hset]
   unfold generic54
-  rw [List.mem_toFinset, List.mem_map]
+  rw [𝓖                , 𝓔           ]
   exact ⟨(a, b, c), htmem, rfl⟩
 
 /-! ## Section 3: Polymorphic `meetPoly`, polynomial openness/density, and generic upper bound -/
@@ -1201,39 +1216,39 @@ lemma map_meetPoly {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
 /-! ### Relating `meetPoly` in `ℝ` to `rawMeet z` -/
 
 lemma cpowR_cos_sin (lam θ : ℝ) (n : ℕ) :
-    cpowR (lam * Real.cos θ, lam * Real.sin θ) n =
-      (lam ^ n * Real.cos (n * θ), lam ^ n * Real.sin (n * θ)) := by
+    cpowR (lam * 𝒢        θ, lam * 𝒞        θ) n =
+      (lam ^ n * 𝒢        (n * θ), lam ^ n * 𝒞        (n * θ)) := by
   induction n with
   | zero => simp [cpowR]
   | succ n ih =>
-    simp only [cpowR, ih, cmulR, Nat.cast_add, Nat.cast_one, add_mul, one_mul,
-      Real.cos_add, Real.sin_add, pow_succ]
+    simp only [cpowR, ih, cmulR, 𝒻           , Nat.cast_one, add_mul, one_mul,
+      𝔙           , 𝔘           , pow_succ]
     apply Prod.ext <;> ring
 
 lemma W2R_cos_sin (j : ℕ) (hj : j ≤ 2) :
-    W2R (Real.sqrt 3) j = (2 * Real.cos ((j : ℝ) * Real.pi / 3), 2 * Real.sin ((j : ℝ) * Real.pi / 3)) := by
+    W2R (𝒥         3) j = (2 * 𝒢        ((j : ℝ) * Real.pi / 3), 2 * 𝒞        ((j : ℝ) * Real.pi / 3)) := by
   interval_cases j
   · simp [W2R]
   · apply Prod.ext
-    · simp [W2R, Real.cos_pi_div_three]
-    · simp [W2R, Real.sin_pi_div_three]; ring
-  · have hc : Real.cos (2 * Real.pi / 3) = -1 / 2 := by
+    · simp [W2R, 𝓚                    ]
+    · simp [W2R, 𝓅                    ]; ring
+  · have hc : 𝒢        (2 * Real.pi / 3) = -1 / 2 := by
       have : 2 * Real.pi / 3 = Real.pi - Real.pi / 3 := by ring
-      rw [this, Real.cos_pi_sub, Real.cos_pi_div_three]; ring
-    have hs : Real.sin (2 * Real.pi / 3) = Real.sqrt 3 / 2 := by
+      rw [this, 𝔴              , 𝓚                    ]; ring
+    have hs : 𝒞        (2 * Real.pi / 3) = 𝒥         3 / 2 := by
       have : 2 * Real.pi / 3 = Real.pi - Real.pi / 3 := by ring
-      rw [this, Real.sin_pi_sub, Real.sin_pi_div_three]
+      rw [this, 𝓱              , 𝓅                    ]
     apply Prod.ext <;> simp [W2R, hc, hs] <;> ring
 
 lemma cmulR_cos_sin (r1 θ1 r2 θ2 : ℝ) :
-    cmulR (r1 * Real.cos θ1, r1 * Real.sin θ1) (r2 * Real.cos θ2, r2 * Real.sin θ2) =
-      (r1 * r2 * Real.cos (θ1 + θ2), r1 * r2 * Real.sin (θ1 + θ2)) := by
-  simp only [cmulR, Real.cos_add, Real.sin_add]
+    cmulR (r1 * 𝒢        θ1, r1 * 𝒞        θ1) (r2 * 𝒢        θ2, r2 * 𝒞        θ2) =
+      (r1 * r2 * 𝒢        (θ1 + θ2), r1 * r2 * 𝒞        (θ1 + θ2)) := by
+  simp only [cmulR, 𝔙           , 𝔘           ]
   apply Prod.ext <;> ring
 
 lemma vertPoly_real {z : Point} (hz : z ∈ shapes) {lam1 lam2 : ℝ} (hlam1 : 0 < lam1) (hlam2 : 0 < lam2) (v : Fin 3) :
-    let r := vertPoly (lam1 * Real.cos (z.1 / 3)) (lam1 * Real.sin (z.1 / 3))
-                      (lam2 * Real.cos (z.2 / 3)) (lam2 * Real.sin (z.2 / 3)) v
+    let r := vertPoly (lam1 * 𝒢        (z.1 / 3)) (lam1 * 𝒞        (z.1 / 3))
+                      (lam2 * 𝒢        (z.2 / 3)) (lam2 * 𝒞        (z.2 / 3)) v
     0 < r.2.2 ∧ r.1 = r.2.2 * (vertex z v).1 ∧ r.2.1 = r.2.2 * (vertex z v).2 := by
   fin_cases v
   · simp [vertPoly, vertex]
@@ -1242,26 +1257,26 @@ lemma vertPoly_real {z : Point} (hz : z ∈ shapes) {lam1 lam2 : ℝ} (hlam1 : 0
     have h1 : (3 : ℕ) * (z.1 / 3) = z.1 := by push_cast; ring
     have h2 : (3 : ℕ) * (z.2 / 3) = z.2 := by push_cast; ring
     rw [h1, h2]
-    have hsin : Real.sin (z.1 + z.2) > 0 := Real.sin_pos_of_pos_of_lt_pi (by linarith [hz.1, hz.2.1]) hz.2.2
-    have hden : lam1 ^ 3 * Real.cos z.1 * (lam2 ^ 3 * Real.sin z.2) +
-        lam1 ^ 3 * Real.sin z.1 * (lam2 ^ 3 * Real.cos z.2) =
-        lam1 ^ 3 * lam2 ^ 3 * Real.sin (z.1 + z.2) := by
-      rw [Real.sin_add]; ring
+    have hsin : 𝒞        (z.1 + z.2) > 0 := 𝔇                            (by linarith [hz.1, hz.2.1]) hz.2.2
+    have hden : lam1 ^ 3 * 𝒢        z.1 * (lam2 ^ 3 * 𝒞        z.2) +
+        lam1 ^ 3 * 𝒞        z.1 * (lam2 ^ 3 * 𝒢        z.2) =
+        lam1 ^ 3 * lam2 ^ 3 * 𝒞        (z.1 + z.2) := by
+      rw [𝔘           ]; ring
     rw [hden]
-    have hV2 : vertex z 2 = (Real.sin z.2 / Real.sin (z.1 + z.2) * Real.cos z.1,
-                             Real.sin z.2 / Real.sin (z.1 + z.2) * Real.sin z.1) := by simp [vertex]
+    have hV2 : vertex z 2 = (𝒞        z.2 / 𝒞        (z.1 + z.2) * 𝒢        z.1,
+                             𝒞        z.2 / 𝒞        (z.1 + z.2) * 𝒞        z.1) := by simp [vertex]
     refine ⟨by positivity, ?_, ?_⟩
-    · change lam2 ^ 3 * Real.sin z.2 * (lam1 ^ 3 * Real.cos z.1) =
-        lam1 ^ 3 * lam2 ^ 3 * Real.sin (z.1 + z.2) * (vertex z 2).1
+    · change lam2 ^ 3 * 𝒞        z.2 * (lam1 ^ 3 * 𝒢        z.1) =
+        lam1 ^ 3 * lam2 ^ 3 * 𝒞        (z.1 + z.2) * (vertex z 2).1
       rw [hV2]; dsimp only; field_simp [ne_of_gt hsin]
-    · change lam2 ^ 3 * Real.sin z.2 * (lam1 ^ 3 * Real.sin z.1) =
-        lam1 ^ 3 * lam2 ^ 3 * Real.sin (z.1 + z.2) * (vertex z 2).2
+    · change lam2 ^ 3 * 𝒞        z.2 * (lam1 ^ 3 * 𝒞        z.1) =
+        lam1 ^ 3 * lam2 ^ 3 * 𝒞        (z.1 + z.2) * (vertex z 2).2
       rw [hV2]; dsimp only; field_simp [ne_of_gt hsin]
 
 lemma dirPoly_real (z : Point) {lam1 lam2 : ℝ} (hlam1 : 0 < lam1) (hlam2 : 0 < lam2) (v : Fin 3) (k : Fin 6) :
     ∃ c : ℝ, 0 < c ∧
-      dirPoly (lam1 * Real.cos (z.1 / 3)) (lam1 * Real.sin (z.1 / 3))
-              (lam2 * Real.cos (z.2 / 3)) (lam2 * Real.sin (z.2 / 3)) (Real.sqrt 3) v k =
+      dirPoly (lam1 * 𝒢        (z.1 / 3)) (lam1 * 𝒞        (z.1 / 3))
+              (lam2 * 𝒢        (z.2 / 3)) (lam2 * 𝒞        (z.2 / 3)) (𝒥         3) v k =
         (c * (direction z v k).1, c * (direction z v k).2) := by
   unfold dirPoly direction
   dsimp only
@@ -1271,66 +1286,66 @@ lemma dirPoly_real (z : Point) {lam1 lam2 : ℝ} (hlam1 : 0 < lam1) (hlam2 : 0 <
   rw [W2R_cos_sin (k.val / 2) hoff]
   fin_cases v
   · refine ⟨lam1 ^ m * 2, by positivity, ?_⟩
-    change cmulR (cpowR (lam1 * Real.cos (z.1 / 3), lam1 * Real.sin (z.1 / 3)) m)
-                 (2 * Real.cos ((k.val / 2 : ℕ) * Real.pi / 3), 2 * Real.sin ((k.val / 2 : ℕ) * Real.pi / 3)) =
-           (lam1 ^ m * 2 * Real.cos ((m : ℝ) * z.1 / 3 + (k.val / 2 : ℕ) * Real.pi / 3),
-            lam1 ^ m * 2 * Real.sin ((m : ℝ) * z.1 / 3 + (k.val / 2 : ℕ) * Real.pi / 3))
+    change cmulR (cpowR (lam1 * 𝒢        (z.1 / 3), lam1 * 𝒞        (z.1 / 3)) m)
+                 (2 * 𝒢        ((k.val / 2 : ℕ) * Real.pi / 3), 2 * 𝒞        ((k.val / 2 : ℕ) * Real.pi / 3)) =
+           (lam1 ^ m * 2 * 𝒢        ((m : ℝ) * z.1 / 3 + (k.val / 2 : ℕ) * Real.pi / 3),
+            lam1 ^ m * 2 * 𝒞        ((m : ℝ) * z.1 / 3 + (k.val / 2 : ℕ) * Real.pi / 3))
     rw [cpowR_cos_sin, cmulR_cos_sin]
     have hang : (m : ℝ) * (z.1 / 3) + (k.val / 2 : ℕ) * Real.pi / 3 =
         (m : ℝ) * z.1 / 3 + (k.val / 2 : ℕ) * Real.pi / 3 := by ring
     rw [hang]
   · refine ⟨lam2 ^ m * 2, by positivity, ?_⟩
-    change cmulR (-(cconjR (cpowR (lam2 * Real.cos (z.2 / 3), lam2 * Real.sin (z.2 / 3)) m)).1,
-                  -(cconjR (cpowR (lam2 * Real.cos (z.2 / 3), lam2 * Real.sin (z.2 / 3)) m)).2)
-                 (2 * Real.cos ((k.val / 2 : ℕ) * Real.pi / 3), 2 * Real.sin ((k.val / 2 : ℕ) * Real.pi / 3)) =
-           (lam2 ^ m * 2 * Real.cos (Real.pi - (m : ℝ) * z.2 / 3 + (k.val / 2 : ℕ) * Real.pi / 3),
-            lam2 ^ m * 2 * Real.sin (Real.pi - (m : ℝ) * z.2 / 3 + (k.val / 2 : ℕ) * Real.pi / 3))
+    change cmulR (-(cconjR (cpowR (lam2 * 𝒢        (z.2 / 3), lam2 * 𝒞        (z.2 / 3)) m)).1,
+                  -(cconjR (cpowR (lam2 * 𝒢        (z.2 / 3), lam2 * 𝒞        (z.2 / 3)) m)).2)
+                 (2 * 𝒢        ((k.val / 2 : ℕ) * Real.pi / 3), 2 * 𝒞        ((k.val / 2 : ℕ) * Real.pi / 3)) =
+           (lam2 ^ m * 2 * 𝒢        (Real.pi - (m : ℝ) * z.2 / 3 + (k.val / 2 : ℕ) * Real.pi / 3),
+            lam2 ^ m * 2 * 𝒞        (Real.pi - (m : ℝ) * z.2 / 3 + (k.val / 2 : ℕ) * Real.pi / 3))
     rw [cpowR_cos_sin]
-    have hneg : (-(cconjR (lam2 ^ m * Real.cos ((m : ℝ) * (z.2 / 3)),
-                           lam2 ^ m * Real.sin ((m : ℝ) * (z.2 / 3)))).1,
-                 -(cconjR (lam2 ^ m * Real.cos ((m : ℝ) * (z.2 / 3)),
-                           lam2 ^ m * Real.sin ((m : ℝ) * (z.2 / 3)))).2) =
-        (lam2 ^ m * Real.cos (Real.pi - (m : ℝ) * z.2 / 3),
-         lam2 ^ m * Real.sin (Real.pi - (m : ℝ) * z.2 / 3)) := by
+    have hneg : (-(cconjR (lam2 ^ m * 𝒢        ((m : ℝ) * (z.2 / 3)),
+                           lam2 ^ m * 𝒞        ((m : ℝ) * (z.2 / 3)))).1,
+                 -(cconjR (lam2 ^ m * 𝒢        ((m : ℝ) * (z.2 / 3)),
+                           lam2 ^ m * 𝒞        ((m : ℝ) * (z.2 / 3)))).2) =
+        (lam2 ^ m * 𝒢        (Real.pi - (m : ℝ) * z.2 / 3),
+         lam2 ^ m * 𝒞        (Real.pi - (m : ℝ) * z.2 / 3)) := by
       have : (m : ℝ) * (z.2 / 3) = (m : ℝ) * z.2 / 3 := by ring
-      rw [this]; apply Prod.ext <;> simp [cconjR, Real.cos_pi_sub, Real.sin_pi_sub]
+      rw [this]; apply Prod.ext <;> simp [cconjR, 𝔴              , 𝓱              ]
     rw [hneg, cmulR_cos_sin]
   · refine ⟨2 * (lam1 ^ (3 - m) * lam2 ^ m) * 2, by positivity, ?_⟩
-    change cmulR (-(cmulR (W2R (Real.sqrt 3) m)
-                    (cmulR (cpowR (lam1 * Real.cos (z.1 / 3), lam1 * Real.sin (z.1 / 3)) (3 - m))
-                           (cconjR (cpowR (lam2 * Real.cos (z.2 / 3), lam2 * Real.sin (z.2 / 3)) m)))).1,
-                  -(cmulR (W2R (Real.sqrt 3) m)
-                    (cmulR (cpowR (lam1 * Real.cos (z.1 / 3), lam1 * Real.sin (z.1 / 3)) (3 - m))
-                           (cconjR (cpowR (lam2 * Real.cos (z.2 / 3), lam2 * Real.sin (z.2 / 3)) m)))).2)
-                 (2 * Real.cos ((k.val / 2 : ℕ) * Real.pi / 3), 2 * Real.sin ((k.val / 2 : ℕ) * Real.pi / 3)) =
-           (2 * (lam1 ^ (3 - m) * lam2 ^ m) * 2 * Real.cos (Real.pi + z.1 + (m : ℝ) * (Real.pi - z.1 - z.2) / 3 + (k.val / 2 : ℕ) * Real.pi / 3),
-            2 * (lam1 ^ (3 - m) * lam2 ^ m) * 2 * Real.sin (Real.pi + z.1 + (m : ℝ) * (Real.pi - z.1 - z.2) / 3 + (k.val / 2 : ℕ) * Real.pi / 3))
+    change cmulR (-(cmulR (W2R (𝒥         3) m)
+                    (cmulR (cpowR (lam1 * 𝒢        (z.1 / 3), lam1 * 𝒞        (z.1 / 3)) (3 - m))
+                           (cconjR (cpowR (lam2 * 𝒢        (z.2 / 3), lam2 * 𝒞        (z.2 / 3)) m)))).1,
+                  -(cmulR (W2R (𝒥         3) m)
+                    (cmulR (cpowR (lam1 * 𝒢        (z.1 / 3), lam1 * 𝒞        (z.1 / 3)) (3 - m))
+                           (cconjR (cpowR (lam2 * 𝒢        (z.2 / 3), lam2 * 𝒞        (z.2 / 3)) m)))).2)
+                 (2 * 𝒢        ((k.val / 2 : ℕ) * Real.pi / 3), 2 * 𝒞        ((k.val / 2 : ℕ) * Real.pi / 3)) =
+           (2 * (lam1 ^ (3 - m) * lam2 ^ m) * 2 * 𝒢        (Real.pi + z.1 + (m : ℝ) * (Real.pi - z.1 - z.2) / 3 + (k.val / 2 : ℕ) * Real.pi / 3),
+            2 * (lam1 ^ (3 - m) * lam2 ^ m) * 2 * 𝒞        (Real.pi + z.1 + (m : ℝ) * (Real.pi - z.1 - z.2) / 3 + (k.val / 2 : ℕ) * Real.pi / 3))
     rw [W2R_cos_sin m hm, cpowR_cos_sin, cpowR_cos_sin]
-    have hconj : cconjR (lam2 ^ m * Real.cos ((m : ℝ) * (z.2 / 3)),
-                         lam2 ^ m * Real.sin ((m : ℝ) * (z.2 / 3))) =
-        (lam2 ^ m * Real.cos (-((m : ℝ) * (z.2 / 3))),
-         lam2 ^ m * Real.sin (-((m : ℝ) * (z.2 / 3)))) := by
-      apply Prod.ext <;> simp [cconjR, Real.cos_neg, Real.sin_neg]
+    have hconj : cconjR (lam2 ^ m * 𝒢        ((m : ℝ) * (z.2 / 3)),
+                         lam2 ^ m * 𝒞        ((m : ℝ) * (z.2 / 3))) =
+        (lam2 ^ m * 𝒢        (-((m : ℝ) * (z.2 / 3))),
+         lam2 ^ m * 𝒞        (-((m : ℝ) * (z.2 / 3)))) := by
+      apply Prod.ext <;> simp [cconjR, 𝕵           , 𝕮           ]
     rw [hconj, cmulR_cos_sin, cmulR_cos_sin]
     have hneg : (-(2 * (lam1 ^ (3 - m) * lam2 ^ m) *
-          Real.cos ((m : ℝ) * Real.pi / 3 + (((3 - m : ℕ) : ℝ) * (z.1 / 3) + -((m : ℝ) * (z.2 / 3))))),
+          𝒢        ((m : ℝ) * Real.pi / 3 + (((3 - m : ℕ) : ℝ) * (z.1 / 3) + -((m : ℝ) * (z.2 / 3))))),
         -(2 * (lam1 ^ (3 - m) * lam2 ^ m) *
-          Real.sin ((m : ℝ) * Real.pi / 3 + (((3 - m : ℕ) : ℝ) * (z.1 / 3) + -((m : ℝ) * (z.2 / 3)))))) =
+          𝒞        ((m : ℝ) * Real.pi / 3 + (((3 - m : ℕ) : ℝ) * (z.1 / 3) + -((m : ℝ) * (z.2 / 3)))))) =
         (2 * (lam1 ^ (3 - m) * lam2 ^ m) *
-          Real.cos (Real.pi + z.1 + (m : ℝ) * (Real.pi - z.1 - z.2) / 3),
+          𝒢        (Real.pi + z.1 + (m : ℝ) * (Real.pi - z.1 - z.2) / 3),
          2 * (lam1 ^ (3 - m) * lam2 ^ m) *
-          Real.sin (Real.pi + z.1 + (m : ℝ) * (Real.pi - z.1 - z.2) / 3)) := by
-      have hcast : ((3 - m : ℕ) : ℝ) = 3 - (m : ℝ) := by rw [Nat.cast_sub (by omega)]; norm_num
+          𝒞        (Real.pi + z.1 + (m : ℝ) * (Real.pi - z.1 - z.2) / 3)) := by
+      have hcast : ((3 - m : ℕ) : ℝ) = 3 - (m : ℝ) := by rw [𝔀            (by omega)]; norm_num
       have hang : Real.pi + z.1 + (m : ℝ) * (Real.pi - z.1 - z.2) / 3 =
           ((m : ℝ) * Real.pi / 3 + (((3 - m : ℕ) : ℝ) * (z.1 / 3) + -((m : ℝ) * (z.2 / 3)))) + Real.pi := by
         rw [hcast]; ring
-      rw [hang, Real.cos_add_pi, Real.sin_add_pi]
+      rw [hang, 𝔶              , 𝔳              ]
       apply Prod.ext <;> ring
     rw [hneg, cmulR_cos_sin]
 
 lemma meetPoly_real {z : Point} (hz : z ∈ shapes) {lam1 lam2 : ℝ} (hlam1 : 0 < lam1) (hlam2 : 0 < lam2) (i : Fin 108) :
-    let r := meetPoly (lam1 * Real.cos (z.1 / 3)) (lam1 * Real.sin (z.1 / 3))
-                      (lam2 * Real.cos (z.2 / 3)) (lam2 * Real.sin (z.2 / 3)) (Real.sqrt 3) i
+    let r := meetPoly (lam1 * 𝒢        (z.1 / 3)) (lam1 * 𝒞        (z.1 / 3))
+                      (lam2 * 𝒢        (z.2 / 3)) (lam2 * 𝒞        (z.2 / 3)) (𝒥         3) i
     (r.2.2 ≠ 0 → rawMeet z i = some (r.1 / r.2.2, r.2.1 / r.2.2)) := by
   intro r hr
   unfold rawMeet
@@ -1339,14 +1354,14 @@ lemma meetPoly_real {z : Point} (hz : z ∈ shapes) {lam1 lam2 : ℝ} (hlam1 : 0
   obtain ⟨hb_pos, hb1, hb2⟩ := vertPoly_real hz hlam1 hlam2 p.2.1
   obtain ⟨cu, hcu_pos, hdu⟩ := dirPoly_real z hlam1 hlam2 p.1.1 p.1.2
   obtain ⟨cv, hcv_pos, hdv⟩ := dirPoly_real z hlam1 hlam2 p.2.1 p.2.2
-  have hdt : (dirPoly (lam1 * Real.cos (z.1 / 3)) (lam1 * Real.sin (z.1 / 3))
-                      (lam2 * Real.cos (z.2 / 3)) (lam2 * Real.sin (z.2 / 3)) (Real.sqrt 3) p.1.1 p.1.2).1 *
-             (dirPoly (lam1 * Real.cos (z.1 / 3)) (lam1 * Real.sin (z.1 / 3))
-                      (lam2 * Real.cos (z.2 / 3)) (lam2 * Real.sin (z.2 / 3)) (Real.sqrt 3) p.2.1 p.2.2).2 -
-             (dirPoly (lam1 * Real.cos (z.1 / 3)) (lam1 * Real.sin (z.1 / 3))
-                      (lam2 * Real.cos (z.2 / 3)) (lam2 * Real.sin (z.2 / 3)) (Real.sqrt 3) p.1.1 p.1.2).2 *
-             (dirPoly (lam1 * Real.cos (z.1 / 3)) (lam1 * Real.sin (z.1 / 3))
-                      (lam2 * Real.cos (z.2 / 3)) (lam2 * Real.sin (z.2 / 3)) (Real.sqrt 3) p.2.1 p.2.2).1 =
+  have hdt : (dirPoly (lam1 * 𝒢        (z.1 / 3)) (lam1 * 𝒞        (z.1 / 3))
+                      (lam2 * 𝒢        (z.2 / 3)) (lam2 * 𝒞        (z.2 / 3)) (𝒥         3) p.1.1 p.1.2).1 *
+             (dirPoly (lam1 * 𝒢        (z.1 / 3)) (lam1 * 𝒞        (z.1 / 3))
+                      (lam2 * 𝒢        (z.2 / 3)) (lam2 * 𝒞        (z.2 / 3)) (𝒥         3) p.2.1 p.2.2).2 -
+             (dirPoly (lam1 * 𝒢        (z.1 / 3)) (lam1 * 𝒞        (z.1 / 3))
+                      (lam2 * 𝒢        (z.2 / 3)) (lam2 * 𝒞        (z.2 / 3)) (𝒥         3) p.1.1 p.1.2).2 *
+             (dirPoly (lam1 * 𝒢        (z.1 / 3)) (lam1 * 𝒞        (z.1 / 3))
+                      (lam2 * 𝒢        (z.2 / 3)) (lam2 * 𝒞        (z.2 / 3)) (𝒥         3) p.2.1 p.2.2).1 =
       cu * cv * det (direction z p.1.1 p.1.2) (direction z p.2.1 p.2.2) := by
     rw [hdu, hdv]; unfold det; ring
   have hdet_ne : det (direction z p.1.1 p.1.2) (direction z p.2.1 p.2.2) ≠ 0 := by
@@ -1359,10 +1374,10 @@ lemma meetPoly_real {z : Point} (hz : z ∈ shapes) {lam1 lam2 : ℝ} (hlam1 : 0
   dsimp only
   congr 1
   dsimp only [r, meetPoly]
-  have ha_ne : (vertPoly (lam1 * Real.cos (z.1 / 3)) (lam1 * Real.sin (z.1 / 3))
-                         (lam2 * Real.cos (z.2 / 3)) (lam2 * Real.sin (z.2 / 3)) p.1.1).2.2 ≠ 0 := ne_of_gt ha_pos
-  have hb_ne : (vertPoly (lam1 * Real.cos (z.1 / 3)) (lam1 * Real.sin (z.1 / 3))
-                         (lam2 * Real.cos (z.2 / 3)) (lam2 * Real.sin (z.2 / 3)) p.2.1).2.2 ≠ 0 := ne_of_gt hb_pos
+  have ha_ne : (vertPoly (lam1 * 𝒢        (z.1 / 3)) (lam1 * 𝒞        (z.1 / 3))
+                         (lam2 * 𝒢        (z.2 / 3)) (lam2 * 𝒞        (z.2 / 3)) p.1.1).2.2 ≠ 0 := ne_of_gt ha_pos
+  have hb_ne : (vertPoly (lam1 * 𝒢        (z.1 / 3)) (lam1 * 𝒞        (z.1 / 3))
+                         (lam2 * 𝒢        (z.2 / 3)) (lam2 * 𝒞        (z.2 / 3)) p.2.1).2.2 ≠ 0 := ne_of_gt hb_pos
   have hcu_ne : cu ≠ 0 := ne_of_gt hcu_pos
   have hcv_ne : cv ≠ 0 := ne_of_gt hcv_pos
   have hp_eq : pairOf i = p := rfl
@@ -1376,49 +1391,49 @@ lemma meetPoly_real {z : Point} (hz : z ∈ shapes) {lam1 lam2 : ℝ} (hlam1 : 0
 /-! ### Dense open non-vanishing for 2-variable polynomials -/
 
 lemma mvPoly_continuous (p : MvPolynomial (Fin 2) ℝ) :
-    Continuous (fun x : ℝ × ℝ => MvPolynomial.eval ![x.1, x.2] p) := by
-  induction p using MvPolynomial.induction_on with
+    Continuous (fun x : ℝ × ℝ => 𝒜                 ![x.1, x.2] p) := by
+  induction p using 𝓽                         with
   | C a => simp [continuous_const]
   | add p q hp hq => simp only [map_add]; exact hp.add hq
   | mul_X p i hp =>
-    simp only [map_mul, MvPolynomial.eval_X]
+    simp only [map_mul, 𝔉                  ]
     fin_cases i
     · exact hp.mul continuous_fst
     · exact hp.mul continuous_snd
 
 lemma mvPoly_dense_ne_zero (p : MvPolynomial (Fin 2) ℝ) (x₀ : ℝ × ℝ)
-    (h0 : MvPolynomial.eval ![x₀.1, x₀.2] p ≠ 0) :
-    Dense {x : ℝ × ℝ | MvPolynomial.eval ![x.1, x.2] p ≠ 0} := by
+    (h0 : 𝒜                 ![x₀.1, x₀.2] p ≠ 0) :
+    Dense {x : ℝ × ℝ | 𝒜                 ![x.1, x.2] p ≠ 0} := by
   rw [Metric.dense_iff]
   intro x ε hε
   set q : Polynomial ℝ :=
-    MvPolynomial.aeval (fun i : Fin 2 =>
-      if i = 0 then Polynomial.C x.1 + Polynomial.C (x₀.1 - x.1) * Polynomial.X
-      else Polynomial.C x.2 + Polynomial.C (x₀.2 - x.2) * Polynomial.X) p
+    𝔏                  (fun i : Fin 2 =>
+      if i = 0 then 𝒪            x.1 + 𝒪            (x₀.1 - x.1) * 𝒴           
+      else 𝒪            x.2 + 𝒪            (x₀.2 - x.2) * 𝒴           ) p
   have hq_eval_all : ∀ (r : MvPolynomial (Fin 2) ℝ) (s : ℝ),
-      Polynomial.eval s (MvPolynomial.aeval (fun i : Fin 2 =>
-        if i = 0 then Polynomial.C x.1 + Polynomial.C (x₀.1 - x.1) * Polynomial.X
-        else Polynomial.C x.2 + Polynomial.C (x₀.2 - x.2) * Polynomial.X) r) =
-      MvPolynomial.eval ![x.1 + (x₀.1 - x.1) * s, x.2 + (x₀.2 - x.2) * s] r := by
+      𝓺               s (𝔏                  (fun i : Fin 2 =>
+        if i = 0 then 𝒪            x.1 + 𝒪            (x₀.1 - x.1) * 𝒴           
+        else 𝒪            x.2 + 𝒪            (x₀.2 - x.2) * 𝒴           ) r) =
+      𝒜                 ![x.1 + (x₀.1 - x.1) * s, x.2 + (x₀.2 - x.2) * s] r := by
     intro r s
-    induction r using MvPolynomial.induction_on with
+    induction r using 𝓽                         with
     | C a => simp
-    | add p1 p2 h1 h2 => simp only [map_add, Polynomial.eval_add, h1, h2]
+    | add p1 p2 h1 h2 => simp only [map_add, 𝕖                  , h1, h2]
     | mul_X p1 i h1 =>
-      simp only [map_mul, Polynomial.eval_mul, MvPolynomial.aeval_X, MvPolynomial.eval_X, h1]
+      simp only [map_mul, 𝕕                  , 𝕃                   , 𝔉                  , h1]
       fin_cases i <;> simp
-  have hq_eval : ∀ s : ℝ, Polynomial.eval s q =
-      MvPolynomial.eval ![x.1 + (x₀.1 - x.1) * s, x.2 + (x₀.2 - x.2) * s] p := hq_eval_all p
+  have hq_eval : ∀ s : ℝ, 𝓺               s q =
+      𝒜                 ![x.1 + (x₀.1 - x.1) * s, x.2 + (x₀.2 - x.2) * s] p := hq_eval_all p
   have hq_ne : q ≠ 0 := by
     intro hq0
     have h1 := hq_eval 1
-    rw [hq0, Polynomial.eval_zero] at h1
+    rw [hq0, 𝕔                   ] at h1
     simp only [mul_one, add_sub_cancel] at h1
     exact h0 h1.symm
   set δ : ℝ := ε / (|x₀.1 - x.1| + |x₀.2 - x.2| + 1)
   have hδ : 0 < δ := by positivity
   have hinf : (Set.Ioo (0 : ℝ) δ).Infinite := Set.Ioo_infinite hδ
-  have hfin : {s : ℝ | Polynomial.eval s q = 0}.Finite := Polynomial.finite_setOfPred_isRoot hq_ne
+  have hfin : {s : ℝ | 𝓺               s q = 0}.Finite := 𝕓                                  hq_ne
   obtain ⟨s, hs_mem, hs_ne⟩ := (hinf.sdiff hfin).nonempty
   refine ⟨(x.1 + (x₀.1 - x.1) * s, x.2 + (x₀.2 - x.2) * s), ?_, ?_⟩
   · rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
@@ -1426,36 +1441,36 @@ lemma mvPoly_dense_ne_zero (p : MvPolynomial (Fin 2) ℝ) (x₀ : ℝ × ℝ)
     have hsδ : s < δ := hs_mem.2
     have hden_pos : 0 < |x₀.1 - x.1| + |x₀.2 - x.2| + 1 := by positivity
     constructor
-    · dsimp only; rw [Real.dist_eq, add_sub_cancel_left, abs_mul, abs_of_pos hs0]
+    · dsimp only; rw [𝕀           , add_sub_cancel_left, abs_mul, abs_of_pos hs0]
       calc |x₀.1 - x.1| * s ≤ |x₀.1 - x.1| * δ := mul_le_mul_of_nonneg_left (le_of_lt hsδ) (abs_nonneg _)
         _ < (|x₀.1 - x.1| + |x₀.2 - x.2| + 1) * δ := by
           apply mul_lt_mul_of_pos_right _ hδ; linarith [abs_nonneg (x₀.2 - x.2)]
         _ = ε := mul_div_cancel₀ ε (ne_of_gt hden_pos)
-    · dsimp only; rw [Real.dist_eq, add_sub_cancel_left, abs_mul, abs_of_pos hs0]
+    · dsimp only; rw [𝕀           , add_sub_cancel_left, abs_mul, abs_of_pos hs0]
       calc |x₀.2 - x.2| * s ≤ |x₀.2 - x.2| * δ := mul_le_mul_of_nonneg_left (le_of_lt hsδ) (abs_nonneg _)
         _ < (|x₀.1 - x.1| + |x₀.2 - x.2| + 1) * δ := by
           apply mul_lt_mul_of_pos_right _ hδ; linarith [abs_nonneg (x₀.1 - x.1)]
         _ = ε := mul_div_cancel₀ ε (ne_of_gt hden_pos)
-  · simp only [Set.mem_ofPred_eq] at hs_ne ⊢
+  · simp only [𝔂                ] at hs_ne ⊢
     rw [← hq_eval s]
     exact hs_ne
 
 lemma isOpen_mvPoly_ne_zero (p : MvPolynomial (Fin 2) ℝ) :
-    IsOpen {x : ℝ × ℝ | MvPolynomial.eval ![x.1, x.2] p ≠ 0} :=
+    IsOpen {x : ℝ × ℝ | 𝒜                 ![x.1, x.2] p ≠ 0} :=
   isOpen_ne_fun (mvPoly_continuous p) continuous_const
 
 lemma dense_open_biInter {α : Type*} (s : Finset α) (U : α → Set (ℝ × ℝ))
     (hopen : ∀ a ∈ s, IsOpen (U a)) (hdense : ∀ a ∈ s, Dense (U a)) :
     IsOpen (⋂ a ∈ s, U a) ∧ Dense (⋂ a ∈ s, U a) := by
   classical
-  induction s using Finset.induction with
+  induction s using 𝕩                with
   | empty => simp [dense_univ]
   | @insert a s ha ih =>
-    have h1 := ih (fun b hb => hopen b (Finset.mem_insert_of_mem hb))
-                  (fun b hb => hdense b (Finset.mem_insert_of_mem hb))
-    rw [Finset.set_biInter_insert]
-    exact ⟨(hopen a (Finset.mem_insert_self a s)).inter h1.1,
-      (hdense a (Finset.mem_insert_self a s)).inter_of_isOpen_left h1.2 (hopen a (Finset.mem_insert_self a s))⟩
+    have h1 := ih (fun b hb => hopen b (𝔐                        hb))
+                  (fun b hb => hdense b (𝔐                        hb))
+    rw [𝕨                        ]
+    exact ⟨(hopen a (𝓮                      a s)).inter h1.1,
+      (hdense a (𝓮                      a s)).inter_of_isOpen_left h1.2 (hopen a (𝓮                      a s))⟩
 
 /-! ### Ring `Z3 ≃ ℤ[√3]`, mod-`1000151` homomorphism, and BST exclusion -/
 
@@ -1513,21 +1528,21 @@ instance : CommRing Z3 where
   mul_comm x y := by apply Z3.ext <;> simp <;> ring
 
 noncomputable def Z3.toReal : Z3 →+* ℝ where
-  toFun x := (x.a : ℝ) + (x.b : ℝ) * Real.sqrt 3
+  toFun x := (x.a : ℝ) + (x.b : ℝ) * 𝒥         3
   map_one' := by simp
   map_mul' x y := by
-    have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
     simp only [Z3.mul_a, Z3.mul_b]; push_cast
     linear_combination (x.b : ℝ) * (y.b : ℝ) * hs.symm
   map_zero' := by simp
   map_add' x y := by simp only [Z3.add_a, Z3.add_b]; push_cast; ring
 
-lemma Z3.toReal_injective : Function.Injective Z3.toReal := by
+lemma Z3.toReal_injective : 𝒵                  Z3.toReal := by
   rw [injective_iff_map_eq_zero]
   intro x hx
   have hsq : (x.a : ℝ) ^ 2 = 3 * (x.b : ℝ) ^ 2 := by
-    have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-    have h1 : (x.a : ℝ) = -(x.b : ℝ) * Real.sqrt 3 := by change (x.a : ℝ) + (x.b : ℝ) * Real.sqrt 3 = 0 at hx; linarith
+    have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
+    have h1 : (x.a : ℝ) = -(x.b : ℝ) * 𝒥         3 := by change (x.a : ℝ) + (x.b : ℝ) * 𝒥         3 = 0 at hx; linarith
     rw [h1]; linear_combination (x.b : ℝ) ^ 2 * hs
   have hint : x.a ^ 2 = 3 * x.b ^ 2 := by exact_mod_cast hsq
   have h0 : x.a = 0 ∧ x.b = 0 := by
@@ -1537,22 +1552,22 @@ lemma Z3.toReal_injective : Function.Injective Z3.toReal := by
       exact_mod_cast this
     suffices ∀ n m : ℕ, n ^ 2 = 3 * m ^ 2 → n = 0 ∧ m = 0 by
       obtain ⟨h1, h2⟩ := this x.a.natAbs x.b.natAbs hnat
-      exact ⟨Int.natAbs_eq_zero.mp h1, Int.natAbs_eq_zero.mp h2⟩
+      exact ⟨𝔬.mp                  h1, 𝔬.mp                  h2⟩
     intro n
-    induction n using Nat.strongRecOn with
+    induction n using 𝔹               with
     | ind n ih =>
       intro m hnm
       by_cases hn0 : n = 0
       · subst hn0; exact ⟨rfl, by nlinarith⟩
       · have hd3 : 3 ∣ n := by
           have : 3 ∣ n * n := ⟨m ^ 2, by linarith⟩
-          exact (Nat.Prime.dvd_mul Nat.prime_three).mp this |>.elim id id
+          exact (𝔛                 𝔾              ).mp this |>.elim id id
         rcases hd3 with ⟨n', rfl⟩
         have hm3 : 3 ∣ m := by
           have h9 : 9 * n' ^ 2 = 3 * m ^ 2 := by rw [← hnm]; ring
           have hm2 : m * m = m ^ 2 := by ring
           have : 3 ∣ m * m := ⟨n' ^ 2, by omega⟩
-          exact (Nat.Prime.dvd_mul Nat.prime_three).mp this |>.elim id id
+          exact (𝔛                 𝔾              ).mp this |>.elim id id
         rcases hm3 with ⟨m', rfl⟩
         have hlt : n' < 3 * n' := by omega
         have hrec_eq : n' ^ 2 = 3 * m' ^ 2 := by
@@ -1619,7 +1634,7 @@ lemma NSet.mem_imp {s : NSet} {p : Nat → Bool} (h : s.all p = true) {x : Nat}
   induction s with
   | leaf => simp [NSet.mem] at hx
   | node k l r ihl ihr =>
-    simp only [NSet.all, Bool.and_eq_true] at h
+    simp only [NSet.all, 𝒬               ] at h
     unfold NSet.mem at hx
     split_ifs at hx with h1 h2
     · exact ihl h.1.2 hx
@@ -1637,7 +1652,7 @@ lemma NSet.mem_toListAux_of_acc (s : NSet) :
   | leaf => intro acc y hy; exact hy
   | node k l r ihl ihr =>
     intro acc y hy
-    exact ihl _ _ (List.mem_cons_of_mem _ (ihr _ _ hy))
+    exact ihl _ _ (𝔥                    _ (ihr _ _ hy))
 
 lemma NSet.mem_toListAux {s : NSet} {acc : List Nat} {x : Nat}
     (hx : s.mem x = true) : x ∈ s.toListAux acc := by
@@ -1648,9 +1663,9 @@ lemma NSet.mem_toListAux {s : NSet} {acc : List Nat} {x : Nat}
     unfold NSet.toListAux
     split_ifs at hx with h1 h2
     · exact ihl hx
-    · exact NSet.mem_toListAux_of_acc l _ _ (List.mem_cons_of_mem _ (ihr hx))
+    · exact NSet.mem_toListAux_of_acc l _ _ (𝔥                    _ (ihr hx))
     · have : x = k := by omega
-      subst this; exact NSet.mem_toListAux_of_acc l _ _ (List.mem_cons_self ..)
+      subst this; exact NSet.mem_toListAux_of_acc l _ _ (𝕷                  ..)
 
 def checkHit (bst : BST) : List (Nat × Nat) → Nat → Bool
   | [], _ => true
@@ -1662,13 +1677,13 @@ lemma checkHit_spec (bst : BST) (l : List (Nat × Nat)) (start : Nat)
   induction l generalizing start with
   | nil => intro k hk; simp at hk
   | cons p rest ih =>
-    simp only [checkHit, Bool.and_eq_true, beq_iff_eq] at h
+    simp only [checkHit, 𝒬               , beq_iff_eq] at h
     intro k hk
     cases k with
     | zero => simpa using h.1
     | succ k' =>
       have hk' : k' < rest.length := by simpa using hk
-      simpa [Nat.add_assoc, Nat.add_comm 1 k'] using ih (start + 1) h.2 k' hk'
+      simpa [𝓹            , 𝓰            1 k'] using ih (start + 1) h.2 k' hk'
 
 def checkPairMod (Q INV2 HS3 : Nat) (bst : BST) (eqSet : NSet)
     (i xi yi : Nat) : List (Nat × Nat) → Nat → Bool
@@ -1711,18 +1726,18 @@ lemma checkPairMod_spec (Q INV2 HS3 : Nat) (bst : BST) (eqSet : NSet)
   induction l generalizing start with
   | nil => intro t ht; simp at ht
   | cons p rest ih =>
-    simp only [checkPairMod, Bool.and_eq_true] at h
+    simp only [checkPairMod, 𝒬               ] at h
     intro t ht
     cases t with
     | zero =>
-      dsimp only [List.getElem_cons_zero, Nat.add_zero]
+      dsimp only [𝕾                     , Nat.add_zero]
       constructor
       · intro k hk; have h1 := h.1.1; rw [hk] at h1; exact h1
       · intro k hk; have h2 := h.1.2; rw [hk] at h2; exact h2
     | succ t' =>
       have ht' : t' < rest.length := by simpa using ht
       have hrec := ih (start + 1) h.2 t' ht'
-      simpa [Nat.add_assoc, Nat.add_comm 1 t'] using hrec
+      simpa [𝓹            , 𝓰            1 t'] using hrec
 
 lemma checkAllMod_spec (Q INV2 HS3 : Nat) (bst : BST) (eqSet : NSet)
     (l : List (Nat × Nat)) (start : Nat)
@@ -1739,7 +1754,7 @@ lemma checkAllMod_spec (Q INV2 HS3 : Nat) (bst : BST) (eqSet : NSet)
   induction l generalizing start with
   | nil => intro a _ ha; simp at ha
   | cons p rest ih =>
-    simp only [checkAllMod, Bool.and_eq_true] at h
+    simp only [checkAllMod, 𝒬               ] at h
     intro a b ha hb hab
     cases a with
     | zero =>
@@ -1748,7 +1763,7 @@ lemma checkAllMod_spec (Q INV2 HS3 : Nat) (bst : BST) (eqSet : NSet)
       | succ b' =>
         have hb' : b' < rest.length := by simpa using hb
         have hp := checkPairMod_spec Q INV2 HS3 bst eqSet start p.1 p.2 rest (start + 1) h.1 b' hb'
-        simpa [Nat.add_assoc, Nat.add_comm 1 b'] using hp
+        simpa [𝓹            , 𝓰            1 b'] using hp
     | succ a' =>
       cases b with
       | zero => omega
@@ -1756,7 +1771,7 @@ lemma checkAllMod_spec (Q INV2 HS3 : Nat) (bst : BST) (eqSet : NSet)
         have ha' : a' < rest.length := by simpa using ha
         have hb' : b' < rest.length := by simpa using hb
         have hrec := ih (start + 1) h.2 a' b' ha' hb' (by omega)
-        simpa [Nat.add_assoc, Nat.add_comm 1 a', Nat.add_comm 1 b'] using hrec
+        simpa [𝓹            , 𝓰            1 a', 𝓰            1 b'] using hrec
 
 def genPtsMod : List (Nat × Nat) := [
   (122826, 865628), (212242, 46519), (631760, 3555), (206108, 176601), (357940, 524285), (670709, 224358), (161490, 849518), (193012, 511356), (341202, 819230), (47559, 207562), (210049, 443571), (647968, 437885), (969292, 346242), (29141, 769055), (494900, 8644), (37350, 295706), (222071, 901925), (276115, 783158), (893251, 127888), (205598, 322167), (234609, 693209), (178145, 530303), (130040, 987913), (543076, 197837), (646397, 64052), (17854, 822460), (172996, 360019), (800378, 479377), (882502, 582087), (250485, 136953), (28835, 821445), (909593, 91320), (396928, 5213), (646662, 692564), (103978, 150337), (128920, 288398), (235916, 592559), (175433, 160241), (923722, 425975), (915158, 554761), (480874, 789880), (196939, 638448), (443770, 214248), (805019, 709271), (995663, 161037), (608575, 615223), (481891, 569256), (42663, 746930), (857399, 243832), (193614, 799590), (496153, 703594), (611913, 837905), (539537, 669398), (306812, 15811), (525974, 38887), (295210, 278170), (313388, 968074), (285286, 426527), (757174, 133726), (160272, 684315), (229527, 842867), (800093, 294272), (212694, 595805), (32050, 93767), (446686, 671430), (478257, 50521), (722765, 590242), (528238, 355280), (282459, 583910), (918336, 418604), (977751, 397057), (765956, 357631), (922884, 32195), (677716, 467732), (31396, 737032), (283983, 48366), (153613, 936146), (983219, 423785), (953286, 316208), (326866, 494042), (738277, 255671), (913327, 692688), (906662, 85871), (231652, 1732), (463880, 238679), (734275, 322640), (868640, 792763), (5114, 842455), (404191, 27283), (548263, 349814), (448411, 722150), (573208, 635405), (926121, 630069), (843878, 216071), (445471, 713735), (145634, 911810), (637250, 202620), (218647, 374049), (167461, 360092), (961489, 78812), (4239, 510825), (509882, 214199), (393591, 563543), (407873, 714081), (586048, 76263), (26586, 191280), (502618, 551374), (31509, 799479)
@@ -1779,7 +1794,7 @@ def genMeetMod (i : Fin 108) : ZMod QGen × ZMod QGen × ZMod QGen :=
 
 def genCheckTable : Bool :=
   (genPtsMod.length == 108) && (genInvDen.length == 108) &&
-  (List.finRange 108).all fun i =>
+  (𝓎             108).all fun i =>
     let r := genMeetMod i
     let inv := (genInvDen.getD i.val 0 : ZMod QGen)
     let p := genPtsMod.getD i.val (0, 0)
@@ -1799,7 +1814,7 @@ lemma gen_consts :
 lemma gen_table_len : genPtsMod.length = 108 := by
   have h := gen_checkTable
   unfold genCheckTable at h
-  simp only [Bool.and_eq_true, beq_iff_eq] at h
+  simp only [𝒬               , beq_iff_eq] at h
   exact h.1.1
 
 lemma gen_table_entry (i : Fin 108) :
@@ -1812,28 +1827,28 @@ lemma gen_table_entry (i : Fin 108) :
     r.2.1 * inv = (p.2 : ZMod QGen) := by
   have h := gen_checkTable
   unfold genCheckTable at h
-  simp only [Bool.and_eq_true, List.all_eq_true, List.mem_finRange, true_implies,
+  simp only [𝒬               , 𝓀               , 𝓨                , true_implies,
     beq_iff_eq, decide_eq_true_eq] at h
   have hi := h.2 i
   have hget : genPtsMod.getD i.val (0, 0) = genPtsMod[i.val]'(by rw [gen_table_len]; exact i.isLt) := by
-    rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by rw [gen_table_len]; exact i.isLt)]; rfl
+    rw [𝒳                         , 𝒶                        (by rw [gen_table_len]; exact i.isLt)]; rfl
   rw [hget] at hi
   exact ⟨hi.1.1.1.1, hi.1.1.1.2, hi.1.1.2, hi.1.2, hi.2⟩
 
 /-! ### Generic witness `(1/4, 1/5)` and full theorem for `good` (`numEquilateral z = 54`) -/
 
-noncomputable def phi (t : ℝ × ℝ) : Point := (6 * Real.arctan t.1, 6 * Real.arctan t.2)
-noncomputable def psi (z : Point) : ℝ × ℝ := (Real.tan (z.1 / 6), Real.tan (z.2 / 6))
+noncomputable def phi (t : ℝ × ℝ) : Point := (6 * 𝒩           t.1, 6 * 𝒩           t.2)
+noncomputable def psi (z : Point) : ℝ × ℝ := (𝓳        (z.1 / 6), 𝓳        (z.2 / 6))
 
 def U_t : Set (ℝ × ℝ) :=
-  {t | 0 < t.1 ∧ 0 < t.2 ∧ 6 * Real.arctan t.1 + 6 * Real.arctan t.2 < Real.pi}
+  {t | 0 < t.1 ∧ 0 < t.2 ∧ 6 * 𝒩           t.1 + 6 * 𝒩           t.2 < Real.pi}
 
 lemma isOpen_U_t : IsOpen U_t := by
   unfold U_t
   refine (isOpen_lt continuous_const continuous_fst).inter ?_
   refine (isOpen_lt continuous_const continuous_snd).inter ?_
-  exact isOpen_lt ((continuous_const.mul (Real.continuous_arctan.comp continuous_fst)).add
-    (continuous_const.mul (Real.continuous_arctan.comp continuous_snd))) continuous_const
+  exact isOpen_lt ((continuous_const.mul (𝓗.comp                      continuous_fst)).add
+    (continuous_const.mul (𝓗.comp                      continuous_snd))) continuous_const
 
 lemma isOpen_shapes : IsOpen shapes := by
   unfold shapes
@@ -1843,125 +1858,125 @@ lemma isOpen_shapes : IsOpen shapes := by
 
 lemma phi_mem_shapes {t : ℝ × ℝ} (ht : t ∈ U_t) : phi t ∈ shapes := by
   refine ⟨?_, ?_, ht.2.2⟩
-  · dsimp [phi]; have : 0 < Real.arctan t.1 := Real.arctan_pos.mpr ht.1; linarith
-  · dsimp [phi]; have : 0 < Real.arctan t.2 := Real.arctan_pos.mpr ht.2.1; linarith
+  · dsimp [phi]; have : 0 < 𝒩           t.1 := 𝔷.mpr               ht.1; linarith
+  · dsimp [phi]; have : 0 < 𝒩           t.2 := 𝔷.mpr               ht.2.1; linarith
 
 lemma psi_mem_U_t {z : Point} (hz : z ∈ shapes) : psi z ∈ U_t := by
   have h1 : 0 < z.1 / 6 := by linarith [hz.1]
-  have h1' : z.1 / 6 < Real.pi / 2 := by linarith [hz.2.1, hz.2.2, Real.pi_pos]
+  have h1' : z.1 / 6 < Real.pi / 2 := by linarith [hz.2.1, hz.2.2, 𝓋          ]
   have h2 : 0 < z.2 / 6 := by linarith [hz.2.1]
-  have h2' : z.2 / 6 < Real.pi / 2 := by linarith [hz.1, hz.2.2, Real.pi_pos]
-  refine ⟨Real.tan_pos_of_pos_of_lt_pi_div_two h1 h1',
-          Real.tan_pos_of_pos_of_lt_pi_div_two h2 h2', ?_⟩
+  have h2' : z.2 / 6 < Real.pi / 2 := by linarith [hz.1, hz.2.2, 𝓋          ]
+  refine ⟨𝓷                                    h1 h1',
+          𝓷                                    h2 h2', ?_⟩
   dsimp only [psi]
-  rw [Real.arctan_tan (by linarith) h1', Real.arctan_tan (by linarith) h2']
+  rw [𝓠               (by linarith) h1', 𝓠               (by linarith) h2']
   have : 6 * (z.1 / 6) + 6 * (z.2 / 6) = z.1 + z.2 := by ring
   rw [this]; exact hz.2.2
 
 lemma phi_psi {z : Point} (hz : z ∈ shapes) : phi (psi z) = z := by
-  have h1 : -(Real.pi / 2) < z.1 / 6 := by linarith [hz.1, Real.pi_pos]
-  have h1' : z.1 / 6 < Real.pi / 2 := by linarith [hz.2.1, hz.2.2, Real.pi_pos]
-  have h2 : -(Real.pi / 2) < z.2 / 6 := by linarith [hz.2.1, Real.pi_pos]
-  have h2' : z.2 / 6 < Real.pi / 2 := by linarith [hz.1, hz.2.2, Real.pi_pos]
+  have h1 : -(Real.pi / 2) < z.1 / 6 := by linarith [hz.1, 𝓋          ]
+  have h1' : z.1 / 6 < Real.pi / 2 := by linarith [hz.2.1, hz.2.2, 𝓋          ]
+  have h2 : -(Real.pi / 2) < z.2 / 6 := by linarith [hz.2.1, 𝓋          ]
+  have h2' : z.2 / 6 < Real.pi / 2 := by linarith [hz.1, hz.2.2, 𝓋          ]
   apply Prod.ext <;> dsimp [phi, psi]
-  · rw [Real.arctan_tan h1 h1']; ring
-  · rw [Real.arctan_tan h2 h2']; ring
+  · rw [𝓠               h1 h1']; ring
+  · rw [𝓠               h2 h2']; ring
 
 lemma continuousOn_psi : ContinuousOn psi shapes := by
   refine ContinuousOn.prodMk ?_ ?_
-  · refine (Real.continuousOn_tan.comp (continuous_fst.div_const 6).continuousOn ?_)
+  · refine (𝔡.comp                     (continuous_fst.div_const 6).continuousOn ?_)
     intro z hz
-    simp only [Set.mem_ofPred_eq]
+    simp only [𝔂                ]
     have h1 : 0 < z.1 / 6 := by linarith [hz.1]
-    have h2 : z.1 / 6 < Real.pi / 2 := by linarith [hz.2.1, hz.2.2, Real.pi_pos]
-    exact ne_of_gt (Real.cos_pos_of_mem_Ioo ⟨by linarith, h2⟩)
-  · refine (Real.continuousOn_tan.comp (continuous_snd.div_const 6).continuousOn ?_)
+    have h2 : z.1 / 6 < Real.pi / 2 := by linarith [hz.2.1, hz.2.2, 𝓋          ]
+    exact ne_of_gt (𝓭                       ⟨by linarith, h2⟩)
+  · refine (𝔡.comp                     (continuous_snd.div_const 6).continuousOn ?_)
     intro z hz
-    simp only [Set.mem_ofPred_eq]
+    simp only [𝔂                ]
     have h1 : 0 < z.2 / 6 := by linarith [hz.2.1]
-    have h2 : z.2 / 6 < Real.pi / 2 := by linarith [hz.1, hz.2.2, Real.pi_pos]
-    exact ne_of_gt (Real.cos_pos_of_mem_Ioo ⟨by linarith, h2⟩)
+    have h2 : z.2 / 6 < Real.pi / 2 := by linarith [hz.1, hz.2.2, 𝓋          ]
+    exact ne_of_gt (𝓭                       ⟨by linarith, h2⟩)
 
-lemma cos_two_arctan (t : ℝ) : Real.cos (2 * Real.arctan t) = (1 - t ^ 2) / (1 + t ^ 2) := by
-  rw [Real.cos_two_mul, Real.cos_arctan]
+lemma cos_two_arctan (t : ℝ) : 𝒢        (2 * 𝒩           t) = (1 - t ^ 2) / (1 + t ^ 2) := by
+  rw [𝔯               , 𝔵              ]
   have hpos : 0 < 1 + t ^ 2 := by positivity
-  rw [div_pow, one_pow, Real.sq_sqrt (le_of_lt hpos)]
+  rw [div_pow, one_pow, 𝒽            (le_of_lt hpos)]
   field_simp [ne_of_gt hpos]; ring
 
-lemma sin_two_arctan (t : ℝ) : Real.sin (2 * Real.arctan t) = 2 * t / (1 + t ^ 2) := by
-  rw [Real.sin_two_mul, Real.sin_arctan, Real.cos_arctan]
+lemma sin_two_arctan (t : ℝ) : 𝒞        (2 * 𝒩           t) = 2 * t / (1 + t ^ 2) := by
+  rw [𝔮               , 𝕯              , 𝔵              ]
   have hpos : 0 < 1 + t ^ 2 := by positivity
-  rw [mul_assoc, div_mul_div_comm, mul_one, Real.mul_self_sqrt (le_of_lt hpos)]
+  rw [mul_assoc, div_mul_div_comm, mul_one, 𝕰                  (le_of_lt hpos)]
   ring
 
 noncomputable def PPoly (i : Fin 108) :
     MvPolynomial (Fin 2) ℝ × MvPolynomial (Fin 2) ℝ × MvPolynomial (Fin 2) ℝ :=
-  meetPoly (1 - MvPolynomial.X 0 ^ 2) (2 * MvPolynomial.X 0)
-           (1 - MvPolynomial.X 1 ^ 2) (2 * MvPolynomial.X 1) (MvPolynomial.C (Real.sqrt 3)) i
+  meetPoly (1 - 𝓍              0 ^ 2) (2 * 𝓍              0)
+           (1 - 𝓍              1 ^ 2) (2 * 𝓍              1) (𝓩              (𝒥         3)) i
 
 noncomputable def witT : ℝ × ℝ := (1 / 4, 1 / 5)
 
-lemma tan_pi_div_twelve : Real.tan (Real.pi / 12) = 2 - Real.sqrt 3 := by
-  have hsin : Real.sin (Real.pi / 6) = 2 * Real.sin (Real.pi / 12) * Real.cos (Real.pi / 12) := by
+lemma tan_pi_div_twelve : 𝓳        (Real.pi / 12) = 2 - 𝒥         3 := by
+  have hsin : 𝒞        (Real.pi / 6) = 2 * 𝒞        (Real.pi / 12) * 𝒢        (Real.pi / 12) := by
     have : Real.pi / 6 = 2 * (Real.pi / 12) := by ring
-    rw [this, Real.sin_two_mul]
-  have hcos : Real.cos (Real.pi / 6) = 2 * Real.cos (Real.pi / 12) ^ 2 - 1 := by
+    rw [this, 𝔮               ]
+  have hcos : 𝒢        (Real.pi / 6) = 2 * 𝒢        (Real.pi / 12) ^ 2 - 1 := by
     have : Real.pi / 6 = 2 * (Real.pi / 12) := by ring
-    rw [this, Real.cos_two_mul]
-  have hcp : 0 < Real.cos (Real.pi / 12) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
-  have hcne : Real.cos (Real.pi / 12) ≠ 0 := ne_of_gt hcp
-  have h1 : Real.tan (Real.pi / 12) = Real.sin (Real.pi / 6) / (1 + Real.cos (Real.pi / 6)) := by
-    rw [Real.tan_eq_sin_div_cos, hsin, hcos]
+    rw [this, 𝔯               ]
+  have hcp : 0 < 𝒢        (Real.pi / 12) := 𝓭                       ⟨by linarith [𝓋          ], by linarith [𝓋          ]⟩
+  have hcne : 𝒢        (Real.pi / 12) ≠ 0 := ne_of_gt hcp
+  have h1 : 𝓳        (Real.pi / 12) = 𝒞        (Real.pi / 6) / (1 + 𝒢        (Real.pi / 6)) := by
+    rw [𝕫                      , hsin, hcos]
     field_simp [hcne]; ring
-  rw [h1, Real.sin_pi_div_six, Real.cos_pi_div_six]
-  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  have hden : (1 : ℝ) + Real.sqrt 3 / 2 ≠ 0 := by positivity
+  rw [h1, 𝔨                  , 𝓵                  ]
+  have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
+  have hden : (1 : ℝ) + 𝒥         3 / 2 ≠ 0 := by positivity
   rw [div_eq_iff hden]
   linear_combination (1 / 2 : ℝ) * hs
 
 lemma witT_mem_U_t : witT ∈ U_t := by
   refine ⟨by norm_num [witT], by norm_num [witT], ?_⟩
-  have hs3 : Real.sqrt 3 < 7 / 4 := by
-    rw [Real.sqrt_lt' (by norm_num)]; norm_num
-  have hlt1 : (1 / 4 : ℝ) < Real.tan (Real.pi / 12) := by rw [tan_pi_div_twelve]; linarith
-  have hlt2 : (1 / 5 : ℝ) < Real.tan (Real.pi / 12) := by rw [tan_pi_div_twelve]; linarith
-  have ha_eq : Real.arctan (Real.tan (Real.pi / 12)) = Real.pi / 12 :=
-    Real.arctan_tan (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
-  have h1 : Real.arctan (1 / 4 : ℝ) < Real.pi / 12 := ha_eq ▸ Real.arctan_strictMono hlt1
-  have h2 : Real.arctan (1 / 5 : ℝ) < Real.pi / 12 := ha_eq ▸ Real.arctan_strictMono hlt2
+  have hs3 : 𝒥         3 < 7 / 4 := by
+    rw [𝕬             (by norm_num)]; norm_num
+  have hlt1 : (1 / 4 : ℝ) < 𝓳        (Real.pi / 12) := by rw [tan_pi_div_twelve]; linarith
+  have hlt2 : (1 / 5 : ℝ) < 𝓳        (Real.pi / 12) := by rw [tan_pi_div_twelve]; linarith
+  have ha_eq : 𝒩           (𝓳        (Real.pi / 12)) = Real.pi / 12 :=
+    𝓠               (by linarith [𝓋          ]) (by linarith [𝓋          ])
+  have h1 : 𝒩           (1 / 4 : ℝ) < Real.pi / 12 := ha_eq ▸ 𝔚                      hlt1
+  have h2 : 𝒩           (1 / 5 : ℝ) < Real.pi / 12 := ha_eq ▸ 𝔚                      hlt2
   dsimp only [witT]; linarith
 
 lemma eval_PPoly_eq_meetPoly (t : ℝ × ℝ) (i : Fin 108) :
     let r := PPoly i
-    (MvPolynomial.eval ![t.1, t.2] r.1,
-     MvPolynomial.eval ![t.1, t.2] r.2.1,
-     MvPolynomial.eval ![t.1, t.2] r.2.2) =
-      meetPoly (1 - t.1 ^ 2) (2 * t.1) (1 - t.2 ^ 2) (2 * t.2) (Real.sqrt 3) i := by
-  have h := map_meetPoly (MvPolynomial.eval ![t.1, t.2])
-    (1 - MvPolynomial.X 0 ^ 2) (2 * MvPolynomial.X 0)
-    (1 - MvPolynomial.X 1 ^ 2) (2 * MvPolynomial.X 1) (MvPolynomial.C (Real.sqrt 3)) i
+    (𝒜                 ![t.1, t.2] r.1,
+     𝒜                 ![t.1, t.2] r.2.1,
+     𝒜                 ![t.1, t.2] r.2.2) =
+      meetPoly (1 - t.1 ^ 2) (2 * t.1) (1 - t.2 ^ 2) (2 * t.2) (𝒥         3) i := by
+  have h := map_meetPoly (𝒜                 ![t.1, t.2])
+    (1 - 𝓍              0 ^ 2) (2 * 𝓍              0)
+    (1 - 𝓍              1 ^ 2) (2 * 𝓍              1) (𝓩              (𝒥         3)) i
   dsimp only at h
   simpa [PPoly, map_sub, map_mul, map_pow, map_ofNat] using h
 
 lemma eval_PPoly_rawMeet {t : ℝ × ℝ} (ht : t ∈ U_t) (i : Fin 108) :
     let r := PPoly i
-    MvPolynomial.eval ![t.1, t.2] r.2.2 ≠ 0 →
+    𝒜                 ![t.1, t.2] r.2.2 ≠ 0 →
       rawMeet (phi t) i =
-        some (MvPolynomial.eval ![t.1, t.2] r.1 / MvPolynomial.eval ![t.1, t.2] r.2.2,
-              MvPolynomial.eval ![t.1, t.2] r.2.1 / MvPolynomial.eval ![t.1, t.2] r.2.2) := by
+        some (𝒜                 ![t.1, t.2] r.1 / 𝒜                 ![t.1, t.2] r.2.2,
+              𝒜                 ![t.1, t.2] r.2.1 / 𝒜                 ![t.1, t.2] r.2.2) := by
   intro r hr
   have hev := eval_PPoly_eq_meetPoly t i
-  have h1 : (1 + t.1 ^ 2) * Real.cos ((phi t).1 / 3) = 1 - t.1 ^ 2 := by
-    have : (phi t).1 / 3 = 2 * Real.arctan t.1 := by dsimp [phi]; ring
+  have h1 : (1 + t.1 ^ 2) * 𝒢        ((phi t).1 / 3) = 1 - t.1 ^ 2 := by
+    have : (phi t).1 / 3 = 2 * 𝒩           t.1 := by dsimp [phi]; ring
     rw [this, cos_two_arctan]; field_simp [show (1 + t.1 ^ 2 : ℝ) ≠ 0 by positivity]
-  have h2 : (1 + t.1 ^ 2) * Real.sin ((phi t).1 / 3) = 2 * t.1 := by
-    have : (phi t).1 / 3 = 2 * Real.arctan t.1 := by dsimp [phi]; ring
+  have h2 : (1 + t.1 ^ 2) * 𝒞        ((phi t).1 / 3) = 2 * t.1 := by
+    have : (phi t).1 / 3 = 2 * 𝒩           t.1 := by dsimp [phi]; ring
     rw [this, sin_two_arctan]; field_simp [show (1 + t.1 ^ 2 : ℝ) ≠ 0 by positivity]
-  have h3 : (1 + t.2 ^ 2) * Real.cos ((phi t).2 / 3) = 1 - t.2 ^ 2 := by
-    have : (phi t).2 / 3 = 2 * Real.arctan t.2 := by dsimp [phi]; ring
+  have h3 : (1 + t.2 ^ 2) * 𝒢        ((phi t).2 / 3) = 1 - t.2 ^ 2 := by
+    have : (phi t).2 / 3 = 2 * 𝒩           t.2 := by dsimp [phi]; ring
     rw [this, cos_two_arctan]; field_simp [show (1 + t.2 ^ 2 : ℝ) ≠ 0 by positivity]
-  have h4 : (1 + t.2 ^ 2) * Real.sin ((phi t).2 / 3) = 2 * t.2 := by
-    have : (phi t).2 / 3 = 2 * Real.arctan t.2 := by dsimp [phi]; ring
+  have h4 : (1 + t.2 ^ 2) * 𝒞        ((phi t).2 / 3) = 2 * t.2 := by
+    have : (phi t).2 / 3 = 2 * 𝒩           t.2 := by dsimp [phi]; ring
     rw [this, sin_two_arctan]; field_simp [show (1 + t.2 ^ 2 : ℝ) ≠ 0 by positivity]
   have hm := meetPoly_real (phi_mem_shapes ht) (by positivity : (0 : ℝ) < 1 + t.1 ^ 2)
     (by positivity : (0 : ℝ) < 1 + t.2 ^ 2) i
@@ -1998,18 +2013,18 @@ lemma witZ3_rawMeet (i : Fin 108) :
   have hd_real : Z3.toReal (witZ3 i).2.2 ≠ 0 := Z3.toReal_ne_zero_of_toZMod hd_z3
   refine ⟨hd_real, ?_⟩
   have hmap := map_meetPoly Z3.toReal (15 : Z3) 8 12 5 ⟨0, 1⟩ i
-  have hs3 : Z3.toReal ⟨0, 1⟩ = Real.sqrt 3 := by change ((0 : ℤ) : ℝ) + ((1 : ℤ) : ℝ) * Real.sqrt 3 = Real.sqrt 3; norm_num
-  have h1 : (17 : ℝ) * Real.cos ((phi witT).1 / 3) = 15 := by
-    have : (phi witT).1 / 3 = 2 * Real.arctan (1 / 4) := by dsimp [phi, witT]; ring
+  have hs3 : Z3.toReal ⟨0, 1⟩ = 𝒥         3 := by change ((0 : ℤ) : ℝ) + ((1 : ℤ) : ℝ) * 𝒥         3 = 𝒥         3; norm_num
+  have h1 : (17 : ℝ) * 𝒢        ((phi witT).1 / 3) = 15 := by
+    have : (phi witT).1 / 3 = 2 * 𝒩           (1 / 4) := by dsimp [phi, witT]; ring
     rw [this, cos_two_arctan]; norm_num
-  have h2 : (17 : ℝ) * Real.sin ((phi witT).1 / 3) = 8 := by
-    have : (phi witT).1 / 3 = 2 * Real.arctan (1 / 4) := by dsimp [phi, witT]; ring
+  have h2 : (17 : ℝ) * 𝒞        ((phi witT).1 / 3) = 8 := by
+    have : (phi witT).1 / 3 = 2 * 𝒩           (1 / 4) := by dsimp [phi, witT]; ring
     rw [this, sin_two_arctan]; norm_num
-  have h3 : (13 : ℝ) * Real.cos ((phi witT).2 / 3) = 12 := by
-    have : (phi witT).2 / 3 = 2 * Real.arctan (1 / 5) := by dsimp [phi, witT]; ring
+  have h3 : (13 : ℝ) * 𝒢        ((phi witT).2 / 3) = 12 := by
+    have : (phi witT).2 / 3 = 2 * 𝒩           (1 / 5) := by dsimp [phi, witT]; ring
     rw [this, cos_two_arctan]; norm_num
-  have h4 : (13 : ℝ) * Real.sin ((phi witT).2 / 3) = 5 := by
-    have : (phi witT).2 / 3 = 2 * Real.arctan (1 / 5) := by dsimp [phi, witT]; ring
+  have h4 : (13 : ℝ) * 𝒞        ((phi witT).2 / 3) = 5 := by
+    have : (phi witT).2 / 3 = 2 * 𝒩           (1 / 5) := by dsimp [phi, witT]; ring
     rw [this, sin_two_arctan]; norm_num
   have hm := meetPoly_real (phi_mem_shapes witT_mem_U_t) (by norm_num : (0 : ℝ) < 17)
     (by norm_num : (0 : ℝ) < 13) i
@@ -2024,23 +2039,23 @@ lemma witZ3_rawMeet (i : Fin 108) :
   rw [hmap1, hmap2, hmap3]
   exact hm (hmap3 ▸ hd_real)
 
-lemma witP_ne_den (i : Fin 108) : MvPolynomial.eval ![witT.1, witT.2] (PPoly i).2.2 ≠ 0 := by
+lemma witP_ne_den (i : Fin 108) : 𝒜                 ![witT.1, witT.2] (PPoly i).2.2 ≠ 0 := by
   have ⟨_, hr⟩ := witZ3_rawMeet i
   have hev := eval_PPoly_eq_meetPoly witT i
-  have h1 : (1 + witT.1 ^ 2) * Real.cos ((phi witT).1 / 3) = 1 - witT.1 ^ 2 := by
-    have : (phi witT).1 / 3 = 2 * Real.arctan witT.1 := by dsimp [phi]; ring
+  have h1 : (1 + witT.1 ^ 2) * 𝒢        ((phi witT).1 / 3) = 1 - witT.1 ^ 2 := by
+    have : (phi witT).1 / 3 = 2 * 𝒩           witT.1 := by dsimp [phi]; ring
     rw [this, cos_two_arctan]; field_simp [show (1 + witT.1 ^ 2 : ℝ) ≠ 0 by positivity]
-  have h2 : (1 + witT.1 ^ 2) * Real.sin ((phi witT).1 / 3) = 2 * witT.1 := by
-    have : (phi witT).1 / 3 = 2 * Real.arctan witT.1 := by dsimp [phi]; ring
+  have h2 : (1 + witT.1 ^ 2) * 𝒞        ((phi witT).1 / 3) = 2 * witT.1 := by
+    have : (phi witT).1 / 3 = 2 * 𝒩           witT.1 := by dsimp [phi]; ring
     rw [this, sin_two_arctan]; field_simp [show (1 + witT.1 ^ 2 : ℝ) ≠ 0 by positivity]
-  have h3 : (1 + witT.2 ^ 2) * Real.cos ((phi witT).2 / 3) = 1 - witT.2 ^ 2 := by
-    have : (phi witT).2 / 3 = 2 * Real.arctan witT.2 := by dsimp [phi]; ring
+  have h3 : (1 + witT.2 ^ 2) * 𝒢        ((phi witT).2 / 3) = 1 - witT.2 ^ 2 := by
+    have : (phi witT).2 / 3 = 2 * 𝒩           witT.2 := by dsimp [phi]; ring
     rw [this, cos_two_arctan]; field_simp [show (1 + witT.2 ^ 2 : ℝ) ≠ 0 by positivity]
-  have h4 : (1 + witT.2 ^ 2) * Real.sin ((phi witT).2 / 3) = 2 * witT.2 := by
-    have : (phi witT).2 / 3 = 2 * Real.arctan witT.2 := by dsimp [phi]; ring
+  have h4 : (1 + witT.2 ^ 2) * 𝒞        ((phi witT).2 / 3) = 2 * witT.2 := by
+    have : (phi witT).2 / 3 = 2 * 𝒩           witT.2 := by dsimp [phi]; ring
     rw [this, sin_two_arctan]; field_simp [show (1 + witT.2 ^ 2 : ℝ) ≠ 0 by positivity]
   intro h0
-  have hd_eq : (meetPoly (1 - witT.1 ^ 2) (2 * witT.1) (1 - witT.2 ^ 2) (2 * witT.2) (Real.sqrt 3) i).2.2 = 0 := by
+  have hd_eq : (meetPoly (1 - witT.1 ^ 2) (2 * witT.1) (1 - witT.2 ^ 2) (2 * witT.2) (𝒥         3) i).2.2 = 0 := by
     rw [← congrArg (fun x => x.2.2) hev]; exact h0
   rw [← h1, ← h2, ← h3, ← h4] at hd_eq
   dsimp only [meetPoly] at hd_eq
@@ -2055,10 +2070,10 @@ lemma witP_ne_den (i : Fin 108) : MvPolynomial.eval ![witT.1, witT.2] (PPoly i).
     (by positivity : (0 : ℝ) < 1 + witT.1 ^ 2) (by positivity : (0 : ℝ) < 1 + witT.2 ^ 2) p.2.1 p.2.2
   rw [hdu, hdv] at hd_eq
   have hdt0 : det (direction (phi witT) p.1.1 p.1.2) (direction (phi witT) p.2.1 p.2.2) = 0 := by
-    have : (vertPoly ((1 + witT.1 ^ 2) * Real.cos ((phi witT).1 / 3)) ((1 + witT.1 ^ 2) * Real.sin ((phi witT).1 / 3))
-                      ((1 + witT.2 ^ 2) * Real.cos ((phi witT).2 / 3)) ((1 + witT.2 ^ 2) * Real.sin ((phi witT).2 / 3)) p.1.1).2.2 *
-           (vertPoly ((1 + witT.1 ^ 2) * Real.cos ((phi witT).1 / 3)) ((1 + witT.1 ^ 2) * Real.sin ((phi witT).1 / 3))
-                      ((1 + witT.2 ^ 2) * Real.cos ((phi witT).2 / 3)) ((1 + witT.2 ^ 2) * Real.sin ((phi witT).2 / 3)) p.2.1).2.2 *
+    have : (vertPoly ((1 + witT.1 ^ 2) * 𝒢        ((phi witT).1 / 3)) ((1 + witT.1 ^ 2) * 𝒞        ((phi witT).1 / 3))
+                      ((1 + witT.2 ^ 2) * 𝒢        ((phi witT).2 / 3)) ((1 + witT.2 ^ 2) * 𝒞        ((phi witT).2 / 3)) p.1.1).2.2 *
+           (vertPoly ((1 + witT.1 ^ 2) * 𝒢        ((phi witT).1 / 3)) ((1 + witT.1 ^ 2) * 𝒞        ((phi witT).1 / 3))
+                      ((1 + witT.2 ^ 2) * 𝒢        ((phi witT).2 / 3)) ((1 + witT.2 ^ 2) * 𝒞        ((phi witT).2 / 3)) p.2.1).2.2 *
            (cu * cv) * det (direction (phi witT) p.1.1 p.1.2) (direction (phi witT) p.2.1 p.2.2) = 0 := by
       unfold det; linear_combination hd_eq
     exact (mul_eq_zero.mp this).resolve_left (by positivity)
@@ -2072,14 +2087,14 @@ noncomputable def witPt (i : Fin 108) : Point :=
 
 lemma witPt_eq_PPoly (i : Fin 108) :
     witPt i =
-      (MvPolynomial.eval ![witT.1, witT.2] (PPoly i).1 / MvPolynomial.eval ![witT.1, witT.2] (PPoly i).2.2,
-       MvPolynomial.eval ![witT.1, witT.2] (PPoly i).2.1 / MvPolynomial.eval ![witT.1, witT.2] (PPoly i).2.2) := by
+      (𝒜                 ![witT.1, witT.2] (PPoly i).1 / 𝒜                 ![witT.1, witT.2] (PPoly i).2.2,
+       𝒜                 ![witT.1, witT.2] (PPoly i).2.1 / 𝒜                 ![witT.1, witT.2] (PPoly i).2.2) := by
   have h1 := (witZ3_rawMeet i).2
   have h2 := eval_PPoly_rawMeet witT_mem_U_t i (witP_ne_den i)
   rw [h1] at h2
-  exact Option.some.inj h2
+  exact 𝓓               h2
 
-lemma witPt_injective : Function.Injective witPt := by
+lemma witPt_injective : 𝒵                  witPt := by
   intro i j hij
   have hlen : genPtsMod.length = 108 := gen_table_len
   obtain ⟨hxi_lt, hyi_lt, hii, hxi_e, hyi_e⟩ := gen_table_entry i
@@ -2119,15 +2134,15 @@ lemma witPt_injective : Function.Injective witPt := by
     linear_combination -hyi_e + hyj_e + ii * ij * h0 -
       (genMeetMod i).2.1 * ii * hij_ + (genMeetMod j).2.1 * ij * hii
   have hnat_x : (genPtsMod[i.val]'(by omega)).1 = (genPtsMod[j.val]'(by omega)).1 := by
-    have := congrArg ZMod.val hx_mod
-    rwa [ZMod.val_natCast_of_lt hxi_lt, ZMod.val_natCast_of_lt hxj_lt] at this
+    have := congrArg 𝔤        hx_mod
+    rwa [𝒹                      hxi_lt, 𝒹                      hxj_lt] at this
   have hnat_y : (genPtsMod[i.val]'(by omega)).2 = (genPtsMod[j.val]'(by omega)).2 := by
-    have := congrArg ZMod.val hy_mod
-    rwa [ZMod.val_natCast_of_lt hyi_lt, ZMod.val_natCast_of_lt hyj_lt] at this
+    have := congrArg 𝔤        hy_mod
+    rwa [𝒹                      hyi_lt, 𝒹                      hyj_lt] at this
   have hhit_i := checkHit_spec genBST genPtsMod 0 gen_checkHit i.val (by omega)
   have hhit_j := checkHit_spec genBST genPtsMod 0 gen_checkHit j.val (by omega)
   rw [hnat_x, hnat_y, hhit_j] at hhit_i
-  simp only [Nat.zero_add, Option.some.injEq] at hhit_i
+  simp only [𝓿           , 𝔖                ] at hhit_i
   exact Fin.ext hhit_i.symm
 
 lemma witPt_not_equil_of_not_mem {i j k : Fin 108} (hij : i < j)
@@ -2144,8 +2159,8 @@ lemma witPt_not_equil_of_not_mem {i j k : Fin 108} (hij : i < j)
   have hdj : Z3.toReal (witZ3 j).2.2 ≠ 0 := (witZ3_rawMeet j).1
   have hdk : Z3.toReal (witZ3 k).2.2 ≠ 0 := (witZ3_rawMeet k).1
   have hmod_rel : ∀ (sgn : ℤ),
-      witPt k = (((witPt i).1 + (witPt j).1 - (sgn : ℝ) * Real.sqrt 3 * ((witPt j).2 - (witPt i).2)) / 2,
-                 ((witPt i).2 + (witPt j).2 + (sgn : ℝ) * Real.sqrt 3 * ((witPt j).1 - (witPt i).1)) / 2) →
+      witPt k = (((witPt i).1 + (witPt j).1 - (sgn : ℝ) * 𝒥         3 * ((witPt j).2 - (witPt i).2)) / 2,
+                 ((witPt i).2 + (witPt j).2 + (sgn : ℝ) * 𝒥         3 * ((witPt j).1 - (witPt i).1)) / 2) →
       (2 : ZMod QGen) * (xk : ZMod QGen) = (xi : ZMod QGen) + (xj : ZMod QGen) - (sgn : ZMod QGen) * RGen * ((yj : ZMod QGen) - (yi : ZMod QGen)) ∧
       (2 : ZMod QGen) * (yk : ZMod QGen) = (yi : ZMod QGen) + (yj : ZMod QGen) + (sgn : ZMod QGen) * RGen * ((xj : ZMod QGen) - (xi : ZMod QGen)) := by
     intro sgn heq
@@ -2153,7 +2168,7 @@ lemma witPt_not_equil_of_not_mem {i j k : Fin 108} (hij : i < j)
     dsimp [witPt] at hfst hsnd
     set Ai := witZ3 i; set Aj := witZ3 j; set Ak := witZ3 k
     set S : Z3 := ⟨0, sgn⟩
-    have hSR : Z3.toReal S = (sgn : ℝ) * Real.sqrt 3 := by change ((0 : ℤ) : ℝ) + (sgn : ℝ) * Real.sqrt 3 = _; simp
+    have hSR : Z3.toReal S = (sgn : ℝ) * 𝒥         3 := by change ((0 : ℤ) : ℝ) + (sgn : ℝ) * 𝒥         3 = _; simp
     have hSM : Z3.toZMod S = (sgn : ZMod QGen) * RGen := by change ((0 : ℤ) : ZMod QGen) + (sgn : ZMod QGen) * RGen = _; simp
     have hx0 : Z3.toReal (2 * Ak.1 * Ai.2.2 * Aj.2.2 -
         ((Ai.1 * Aj.2.2 + Aj.1 * Ai.2.2) - S * (Aj.2.1 * Ai.2.2 - Ai.2.1 * Aj.2.2)) * Ak.2.2) = 0 := by
@@ -2217,28 +2232,28 @@ lemma witPt_not_equil_of_not_mem {i j k : Fin 108} (hij : i < j)
   have hall := checkAllMod_spec QGen INV2Gen HS3Gen genBST genEqSet genPtsMod 0 gen_checkAll
     i.val j.val (by omega) (by omega) hij
   have hhit_k := checkHit_spec genBST genPtsMod 0 gen_checkHit k.val (by omega)
-  simp only [Nat.zero_add] at hall hhit_k
+  simp only [𝓿           ] at hall hhit_k
   have h2i : (2 : ZMod QGen) * (INV2Gen : ZMod QGen) = 1 := by simpa using gen_consts.1
   have h2s : (2 : ZMod QGen) * (HS3Gen : ZMod QGen) = RGen := by simpa using gen_consts.2
   have hnat_eq : ∀ (a b : Nat), a < QGen → b < QGen → ((a : ZMod QGen) = (b : ZMod QGen)) → a = b := by
-    intro a b ha hb h; have := congrArg ZMod.val h
-    rwa [ZMod.val_natCast_of_lt ha, ZMod.val_natCast_of_lt hb] at this
-  have hmod_lt : ∀ n : Nat, n % QGen < QGen := fun n => Nat.mod_lt n (by decide)
+    intro a b ha hb h; have := congrArg 𝔤        h
+    rwa [𝒹                      ha, 𝒹                      hb] at this
+  have hmod_lt : ∀ n : Nat, n % QGen < QGen := fun n => 𝔪          n (by decide)
   have hcast_mod : ∀ n : Nat, ((n % QGen : Nat) : ZMod QGen) = (n : ZMod QGen) := by
-    intro n; rw [ZMod.natCast_mod]
+    intro n; rw [𝔭               ]
   have hcast_sub : ∀ a b : Nat, b < QGen → (((a + QGen - b) % QGen : Nat) : ZMod QGen) = (a : ZMod QGen) - (b : ZMod QGen) := by
     intro a b hb
-    rw [hcast_mod, Nat.cast_sub (by omega), Nat.cast_add, ZMod.natCast_self, add_zero]
+    rw [hcast_mod, 𝔀            (by omega), 𝒻           , 𝔫                , add_zero]
   constructor
   · intro heq
     have ⟨hx, hy⟩ := hmod_rel 1 (by simpa [thirdPlusR] using heq)
     have hcx : (((((xi + xj) * INV2Gen) % QGen + QGen - (((yj + QGen - yi) % QGen * HS3Gen) % QGen)) % QGen : Nat) : ZMod QGen) = (xk : ZMod QGen) := by
-      rw [hcast_sub _ _ (hmod_lt _), hcast_mod, hcast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_mul, hcast_sub _ _ hyi_lt]
+      rw [hcast_sub _ _ (hmod_lt _), hcast_mod, hcast_mod, 𝒷           , 𝒻           , 𝒷           , hcast_sub _ _ hyi_lt]
       linear_combination (INV2Gen : ZMod QGen) * hx.symm + (xk : ZMod QGen) * h2i -
         ((yj : ZMod QGen) - (yi : ZMod QGen)) * (INV2Gen : ZMod QGen) * h2s +
         ((yj : ZMod QGen) - (yi : ZMod QGen)) * (HS3Gen : ZMod QGen) * h2i
     have hcy : (((((yi + yj) * INV2Gen) % QGen + (((xj + QGen - xi) % QGen * HS3Gen) % QGen)) % QGen : Nat) : ZMod QGen) = (yk : ZMod QGen) := by
-      rw [hcast_mod, Nat.cast_add, hcast_mod, hcast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_mul, hcast_sub _ _ hxi_lt]
+      rw [hcast_mod, 𝒻           , hcast_mod, hcast_mod, 𝒷           , 𝒻           , 𝒷           , hcast_sub _ _ hxi_lt]
       linear_combination (INV2Gen : ZMod QGen) * hy.symm + (yk : ZMod QGen) * h2i +
         ((xj : ZMod QGen) - (xi : ZMod QGen)) * (INV2Gen : ZMod QGen) * h2s -
         ((xj : ZMod QGen) - (xi : ZMod QGen)) * (HS3Gen : ZMod QGen) * h2i
@@ -2250,12 +2265,12 @@ lemma witPt_not_equil_of_not_mem {i j k : Fin 108} (hij : i < j)
   · intro heq
     have ⟨hx, hy⟩ := hmod_rel (-1) (by simpa [thirdMinusR, sub_eq_add_neg] using heq)
     have hcx : (((((xi + xj) * INV2Gen) % QGen + (((yj + QGen - yi) % QGen * HS3Gen) % QGen)) % QGen : Nat) : ZMod QGen) = (xk : ZMod QGen) := by
-      rw [hcast_mod, Nat.cast_add, hcast_mod, hcast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_mul, hcast_sub _ _ hyi_lt]
+      rw [hcast_mod, 𝒻           , hcast_mod, hcast_mod, 𝒷           , 𝒻           , 𝒷           , hcast_sub _ _ hyi_lt]
       linear_combination (INV2Gen : ZMod QGen) * hx.symm + (xk : ZMod QGen) * h2i +
         ((yj : ZMod QGen) - (yi : ZMod QGen)) * (INV2Gen : ZMod QGen) * h2s -
         ((yj : ZMod QGen) - (yi : ZMod QGen)) * (HS3Gen : ZMod QGen) * h2i
     have hcy : (((((yi + yj) * INV2Gen) % QGen + QGen - (((xj + QGen - xi) % QGen * HS3Gen) % QGen)) % QGen : Nat) : ZMod QGen) = (yk : ZMod QGen) := by
-      rw [hcast_sub _ _ (hmod_lt _), hcast_mod, hcast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_mul, hcast_sub _ _ hxi_lt]
+      rw [hcast_sub _ _ (hmod_lt _), hcast_mod, hcast_mod, 𝒷           , 𝒻           , 𝒷           , hcast_sub _ _ hxi_lt]
       linear_combination (INV2Gen : ZMod QGen) * hy.symm + (yk : ZMod QGen) * h2i -
         ((xj : ZMod QGen) - (xi : ZMod QGen)) * (INV2Gen : ZMod QGen) * h2s +
         ((xj : ZMod QGen) - (xi : ZMod QGen)) * (HS3Gen : ZMod QGen) * h2i
@@ -2281,7 +2296,7 @@ noncomputable def thirdXPoly
     (sgn : ℝ) (i j k : Fin 108) : MvPolynomial (Fin 2) ℝ :=
   2 * (PP k).1 * (PP i).2.2 * (PP j).2.2 -
     ((PP i).1 * (PP j).2.2 + (PP j).1 * (PP i).2.2 -
-      MvPolynomial.C (sgn * Real.sqrt 3) * ((PP j).2.1 * (PP i).2.2 - (PP i).2.1 * (PP j).2.2)) *
+      𝓩              (sgn * 𝒥         3) * ((PP j).2.1 * (PP i).2.2 - (PP i).2.1 * (PP j).2.2)) *
     (PP k).2.2
 
 noncomputable def thirdYPoly
@@ -2289,21 +2304,21 @@ noncomputable def thirdYPoly
     (sgn : ℝ) (i j k : Fin 108) : MvPolynomial (Fin 2) ℝ :=
   2 * (PP k).2.1 * (PP i).2.2 * (PP j).2.2 -
     ((PP i).2.1 * (PP j).2.2 + (PP j).2.1 * (PP i).2.2 +
-      MvPolynomial.C (sgn * Real.sqrt 3) * ((PP j).1 * (PP i).2.2 - (PP i).1 * (PP j).2.2)) *
+      𝓩              (sgn * 𝒥         3) * ((PP j).1 * (PP i).2.2 - (PP i).1 * (PP j).2.2)) *
     (PP k).2.2
 
 
 lemma generic54_equil (z : Point) (hz : z ∈ shapes) (P : Fin 108 → Point)
-    (hP : ∀ i, rawMeet z i = some (P i)) (hinj : Function.Injective P)
+    (hP : ∀ i, rawMeet z i = some (P i)) (hinj : 𝒵                  P)
     (A : Finset (Fin 108)) (hA : A ∈ generic54) :
     ∃ r : ℝ, 0 < r ∧ ∀ x ∈ A.image P, ∀ y ∈ A.image P, x ≠ y → sqDist x y = r := by
   unfold generic54 at hA
-  rw [List.mem_toFinset, List.mem_map] at hA
+  rw [𝓖                , 𝓔           ] at hA
   rcases hA with ⟨⟨a, b, c⟩, htmem, rfl⟩
   unfold generic54TriplesList at htmem
-  rw [List.mem_append] at htmem
+  rw [𝕹              ] at htmem
   rcases htmem with htv | hmo
-  · simp only [List.mem_flatMap, List.mem_map, List.mem_finRange, true_and] at htv
+  · simp only [𝔰               , 𝓔           , 𝓨                , true_and] at htv
     rcases htv with ⟨e, m1, m2, d, htr⟩
     injection htr with ha hbc; injection hbc with hb hc; subst ha hb hc
     have heq := two_vertex_triple_equil z e m1 m2 d P hP hinj
@@ -2313,13 +2328,13 @@ lemma generic54_equil (z : Point) (hz : z ∈ shapes) (P : Fin 108 → Point)
         {P (idxOf e ⟨m1.val, by omega⟩ ⟨2 * d.val + m2.val, by omega⟩),
          P (idxOf e ⟨2 + m1.val, by omega⟩ ⟨2 * ((d.val + 1) % 3) + m2.val, by omega⟩),
          P (idxOf e ⟨4 + m1.val, by omega⟩ ⟨2 * ((d.val + 2) % 3) + m2.val, by omega⟩)} := by
-      simp [Finset.image_insert]
+      simp [𝓏                  ]
     rw [hImg]
     exact (isEquil_card3_iff
       (fun h => by have := congrArg Fin.val (hinj h); simp [idxOf] at this; omega)
       (fun h => by have := congrArg Fin.val (hinj h); simp [idxOf] at this; omega)
       (fun h => by have := congrArg Fin.val (hinj h); simp [idxOf] at this; omega)).mpr heq
-  · simp only [List.mem_flatMap, List.mem_filterMap, List.mem_finRange, true_and] at hmo
+  · simp only [𝔰               , 𝓥                 , 𝓨                , true_and] at hmo
     rcases hmo with ⟨o0, o1, o2, hopt⟩
     split_ifs at hopt with hcond
     · injection hopt with htr
@@ -2331,7 +2346,7 @@ lemma generic54_equil (z : Point) (hz : z ∈ shapes) (P : Fin 108 → Point)
           {P (idxOf 0 ⟨2 * o0.val, by omega⟩ ⟨2 * o1.val, by omega⟩),
            P (idxOf 2 ⟨2 * ((3 - o1.val) % 3) + 1, by omega⟩ ⟨2 * ((3 - o2.val) % 3) + 1, by omega⟩),
            P (idxOf 1 ⟨2 * ((3 - o0.val) % 3) + 1, by omega⟩ ⟨2 * o2.val, by omega⟩)} := by
-        ext x; simp [Finset.image_insert]; tauto
+        ext x; simp [𝓏                  ]; tauto
       rw [hImg]
       exact (isEquil_card3_iff
         (fun h => by have := congrArg Fin.val (hinj h); simp [idxOf] at this; omega)
@@ -2341,49 +2356,49 @@ lemma generic54_equil (z : Point) (hz : z ∈ shapes) (P : Fin 108 → Point)
 lemma dense_open_iInter_fin (n : ℕ) (U : Fin n → Set (ℝ × ℝ))
     (hopen : ∀ i, IsOpen (U i)) (hdense : ∀ i, Dense (U i)) :
     IsOpen (⋂ i, U i) ∧ Dense (⋂ i, U i) := by
-  have h := dense_open_biInter (Finset.univ : Finset (Fin n)) U (fun i _ => hopen i) (fun i _ => hdense i)
+  have h := dense_open_biInter (𝓒           : Finset (Fin n)) U (fun i _ => hopen i) (fun i _ => hdense i)
   simpa using h
 
 lemma generic_clause_aux
     (PP : Fin 108 → MvPolynomial (Fin 2) ℝ × MvPolynomial (Fin 2) ℝ × MvPolynomial (Fin 2) ℝ)
     (G54 : Finset (Finset (Fin 108)))
-    (hwit_ne_den : ∀ i : Fin 108, MvPolynomial.eval ![witT.1, witT.2] (PP i).2.2 ≠ 0)
+    (hwit_ne_den : ∀ i : Fin 108, 𝒜                 ![witT.1, witT.2] (PP i).2.2 ≠ 0)
     (hwit_eq : ∀ i : Fin 108, witPt i =
-      (MvPolynomial.eval ![witT.1, witT.2] (PP i).1 / MvPolynomial.eval ![witT.1, witT.2] (PP i).2.2,
-       MvPolynomial.eval ![witT.1, witT.2] (PP i).2.1 / MvPolynomial.eval ![witT.1, witT.2] (PP i).2.2))
+      (𝒜                 ![witT.1, witT.2] (PP i).1 / 𝒜                 ![witT.1, witT.2] (PP i).2.2,
+       𝒜                 ![witT.1, witT.2] (PP i).2.1 / 𝒜                 ![witT.1, witT.2] (PP i).2.2))
     (hwit_not_eq : ∀ {i j k : Fin 108}, i < j → ({i, j, k} : Finset (Fin 108)) ∉ G54 →
       witPt k ≠ thirdPlusR (witPt i) (witPt j) ∧ witPt k ≠ thirdMinusR (witPt i) (witPt j))
-    (heval : ∀ {t : ℝ × ℝ}, t ∈ U_t → ∀ i : Fin 108, MvPolynomial.eval ![t.1, t.2] (PP i).2.2 ≠ 0 →
+    (heval : ∀ {t : ℝ × ℝ}, t ∈ U_t → ∀ i : Fin 108, 𝒜                 ![t.1, t.2] (PP i).2.2 ≠ 0 →
       rawMeet (phi t) i = some
-        (MvPolynomial.eval ![t.1, t.2] (PP i).1 / MvPolynomial.eval ![t.1, t.2] (PP i).2.2,
-         MvPolynomial.eval ![t.1, t.2] (PP i).2.1 / MvPolynomial.eval ![t.1, t.2] (PP i).2.2))
+        (𝒜                 ![t.1, t.2] (PP i).1 / 𝒜                 ![t.1, t.2] (PP i).2.2,
+         𝒜                 ![t.1, t.2] (PP i).2.1 / 𝒜                 ![t.1, t.2] (PP i).2.2))
     (hG54_card : G54.card = 54)
     (hG54_card3 : ∀ A ∈ G54, A.card = 3)
     (hG54_equil : ∀ (z : Point), z ∈ shapes → ∀ (P : Fin 108 → Point),
-      (∀ i, rawMeet z i = some (P i)) → Function.Injective P → ∀ A ∈ G54,
+      (∀ i, rawMeet z i = some (P i)) → 𝒵                  P → ∀ A ∈ G54,
       ∃ r : ℝ, 0 < r ∧ ∀ x ∈ A.image P, ∀ y ∈ A.image P, x ≠ y → sqDist x y = r) :
     ∃ good : Set Point, IsOpen good ∧ good ⊆ shapes ∧ shapes ⊆ closure good ∧
       ∀ z ∈ good, numEquilateral z = 54 := by
   classical
-  let S_den : Set (ℝ × ℝ) := ⋂ i : Fin 108, {t | MvPolynomial.eval ![t.1, t.2] (PP i).2.2 ≠ 0}
+  let S_den : Set (ℝ × ℝ) := ⋂ i : Fin 108, {t | 𝒜                 ![t.1, t.2] (PP i).2.2 ≠ 0}
   let S_inj : Set (ℝ × ℝ) :=
     ⋂ i : Fin 108, ⋂ j : Fin 108,
       if i < j then
-        {t | MvPolynomial.eval ![t.1, t.2] (diffXPoly PP i j) ≠ 0 ∨
-             MvPolynomial.eval ![t.1, t.2] (diffYPoly PP i j) ≠ 0}
-      else Set.univ
+        {t | 𝒜                 ![t.1, t.2] (diffXPoly PP i j) ≠ 0 ∨
+             𝒜                 ![t.1, t.2] (diffYPoly PP i j) ≠ 0}
+      else 𝓴       
   let S_eqp : Set (ℝ × ℝ) :=
     ⋂ i : Fin 108, ⋂ j : Fin 108, ⋂ k : Fin 108,
       if i < j ∧ j < k ∧ ({i, j, k} : Finset (Fin 108)) ∉ G54 then
-        {t : ℝ × ℝ | MvPolynomial.eval ![t.1, t.2] (thirdXPoly PP 1 i j k) ≠ 0 ∨
-             MvPolynomial.eval ![t.1, t.2] (thirdYPoly PP 1 i j k) ≠ 0}
-      else Set.univ
+        {t : ℝ × ℝ | 𝒜                 ![t.1, t.2] (thirdXPoly PP 1 i j k) ≠ 0 ∨
+             𝒜                 ![t.1, t.2] (thirdYPoly PP 1 i j k) ≠ 0}
+      else 𝓴       
   let S_eqm : Set (ℝ × ℝ) :=
     ⋂ i : Fin 108, ⋂ j : Fin 108, ⋂ k : Fin 108,
       if i < j ∧ j < k ∧ ({i, j, k} : Finset (Fin 108)) ∉ G54 then
-        {t : ℝ × ℝ | MvPolynomial.eval ![t.1, t.2] (thirdXPoly PP (-1) i j k) ≠ 0 ∨
-             MvPolynomial.eval ![t.1, t.2] (thirdYPoly PP (-1) i j k) ≠ 0}
-      else Set.univ
+        {t : ℝ × ℝ | 𝒜                 ![t.1, t.2] (thirdXPoly PP (-1) i j k) ≠ 0 ∨
+             𝒜                 ![t.1, t.2] (thirdYPoly PP (-1) i j k) ≠ 0}
+      else 𝓴       
   let W : Set (ℝ × ℝ) := S_den ∩ S_inj ∩ S_eqp ∩ S_eqm
   have hS_den : IsOpen S_den ∧ Dense S_den :=
     dense_open_iInter_fin 108 _ (fun i => isOpen_mvPoly_ne_zero _)
@@ -2398,15 +2413,15 @@ lemma generic_clause_aux
       · have hne : witPt i ≠ witPt j := fun h => ne_of_lt hlt (witPt_injective h)
         rw [hwit_eq, hwit_eq] at hne
         have hd1 := hwit_ne_den i; have hd2 := hwit_ne_den j
-        have hor : MvPolynomial.eval ![witT.1, witT.2] (diffXPoly PP i j) ≠ 0 ∨
-                   MvPolynomial.eval ![witT.1, witT.2] (diffYPoly PP i j) ≠ 0 := by
+        have hor : 𝒜                 ![witT.1, witT.2] (diffXPoly PP i j) ≠ 0 ∨
+                   𝒜                 ![witT.1, witT.2] (diffYPoly PP i j) ≠ 0 := by
           by_contra hc; push Not at hc
           apply hne; apply Prod.ext <;> rw [div_eq_div_iff hd1 hd2]
           · have := hc.1; simp only [diffXPoly, map_sub, map_mul] at this; linarith
           · have := hc.2; simp only [diffYPoly, map_sub, map_mul] at this; linarith
         rcases hor with hx | hy
-        · exact (mvPoly_dense_ne_zero _ witT hx).mono Set.subset_union_left
-        · exact (mvPoly_dense_ne_zero _ witT hy).mono Set.subset_union_right
+        · exact (mvPoly_dense_ne_zero _ witT hx).mono 𝓛                    
+        · exact (mvPoly_dense_ne_zero _ witT hy).mono 𝓘                     
       · exact dense_univ
     · intro j; split_ifs
       · exact (isOpen_mvPoly_ne_zero _).union (isOpen_mvPoly_ne_zero _)
@@ -2415,67 +2430,67 @@ lemma generic_clause_aux
       · have hne : witPt i ≠ witPt j := fun h => ne_of_lt hlt (witPt_injective h)
         rw [hwit_eq, hwit_eq] at hne
         have hd1 := hwit_ne_den i; have hd2 := hwit_ne_den j
-        have hor : MvPolynomial.eval ![witT.1, witT.2] (diffXPoly PP i j) ≠ 0 ∨
-                   MvPolynomial.eval ![witT.1, witT.2] (diffYPoly PP i j) ≠ 0 := by
+        have hor : 𝒜                 ![witT.1, witT.2] (diffXPoly PP i j) ≠ 0 ∨
+                   𝒜                 ![witT.1, witT.2] (diffYPoly PP i j) ≠ 0 := by
           by_contra hc; push Not at hc
           apply hne; apply Prod.ext <;> rw [div_eq_div_iff hd1 hd2]
           · have := hc.1; simp only [diffXPoly, map_sub, map_mul] at this; linarith
           · have := hc.2; simp only [diffYPoly, map_sub, map_mul] at this; linarith
         rcases hor with hx | hy
-        · exact (mvPoly_dense_ne_zero _ witT hx).mono Set.subset_union_left
-        · exact (mvPoly_dense_ne_zero _ witT hy).mono Set.subset_union_right
+        · exact (mvPoly_dense_ne_zero _ witT hx).mono 𝓛                    
+        · exact (mvPoly_dense_ne_zero _ witT hy).mono 𝓘                     
       · exact dense_univ
   have hS_eqp_ijk : ∀ i j k : Fin 108,
       IsOpen (if i < j ∧ j < k ∧ ({i, j, k} : Finset (Fin 108)) ∉ G54 then
-        {t : ℝ × ℝ | MvPolynomial.eval ![t.1, t.2] (thirdXPoly PP 1 i j k) ≠ 0 ∨
-             MvPolynomial.eval ![t.1, t.2] (thirdYPoly PP 1 i j k) ≠ 0} else Set.univ) ∧
+        {t : ℝ × ℝ | 𝒜                 ![t.1, t.2] (thirdXPoly PP 1 i j k) ≠ 0 ∨
+             𝒜                 ![t.1, t.2] (thirdYPoly PP 1 i j k) ≠ 0} else 𝓴       ) ∧
       Dense (if i < j ∧ j < k ∧ ({i, j, k} : Finset (Fin 108)) ∉ G54 then
-        {t : ℝ × ℝ | MvPolynomial.eval ![t.1, t.2] (thirdXPoly PP 1 i j k) ≠ 0 ∨
-             MvPolynomial.eval ![t.1, t.2] (thirdYPoly PP 1 i j k) ≠ 0} else Set.univ) := by
+        {t : ℝ × ℝ | 𝒜                 ![t.1, t.2] (thirdXPoly PP 1 i j k) ≠ 0 ∨
+             𝒜                 ![t.1, t.2] (thirdYPoly PP 1 i j k) ≠ 0} else 𝓴       ) := by
     intro i j k; split_ifs with hq
     · refine ⟨(isOpen_mvPoly_ne_zero _).union (isOpen_mvPoly_ne_zero _), ?_⟩
       have hne := (hwit_not_eq hq.1 hq.2.2).1
       rw [hwit_eq, hwit_eq, hwit_eq] at hne
       have hd1 := hwit_ne_den i; have hd2 := hwit_ne_den j; have hd3 := hwit_ne_den k
-      have hor : MvPolynomial.eval ![witT.1, witT.2] (thirdXPoly PP 1 i j k) ≠ 0 ∨
-                 MvPolynomial.eval ![witT.1, witT.2] (thirdYPoly PP 1 i j k) ≠ 0 := by
+      have hor : 𝒜                 ![witT.1, witT.2] (thirdXPoly PP 1 i j k) ≠ 0 ∨
+                 𝒜                 ![witT.1, witT.2] (thirdYPoly PP 1 i j k) ≠ 0 := by
         by_contra hc; push Not at hc
         apply hne; apply Prod.ext <;> dsimp only [thirdPlusR]
         · have h1 := hc.1
-          simp only [thirdXPoly, map_sub, map_add, map_mul, map_ofNat, MvPolynomial.eval_C, one_mul] at h1
+          simp only [thirdXPoly, map_sub, map_add, map_mul, map_ofNat, 𝒿                  , one_mul] at h1
           field_simp [hd1, hd2, hd3]; linarith
         · have h2 := hc.2
-          simp only [thirdYPoly, map_sub, map_add, map_mul, map_ofNat, MvPolynomial.eval_C, one_mul] at h2
+          simp only [thirdYPoly, map_sub, map_add, map_mul, map_ofNat, 𝒿                  , one_mul] at h2
           field_simp [hd1, hd2, hd3]; linarith
       rcases hor with hx | hy
-      · exact (mvPoly_dense_ne_zero _ witT hx).mono Set.subset_union_left
-      · exact (mvPoly_dense_ne_zero _ witT hy).mono Set.subset_union_right
+      · exact (mvPoly_dense_ne_zero _ witT hx).mono 𝓛                    
+      · exact (mvPoly_dense_ne_zero _ witT hy).mono 𝓘                     
     · exact ⟨isOpen_univ, dense_univ⟩
   have hS_eqm_ijk : ∀ i j k : Fin 108,
       IsOpen (if i < j ∧ j < k ∧ ({i, j, k} : Finset (Fin 108)) ∉ G54 then
-        {t : ℝ × ℝ | MvPolynomial.eval ![t.1, t.2] (thirdXPoly PP (-1) i j k) ≠ 0 ∨
-             MvPolynomial.eval ![t.1, t.2] (thirdYPoly PP (-1) i j k) ≠ 0} else Set.univ) ∧
+        {t : ℝ × ℝ | 𝒜                 ![t.1, t.2] (thirdXPoly PP (-1) i j k) ≠ 0 ∨
+             𝒜                 ![t.1, t.2] (thirdYPoly PP (-1) i j k) ≠ 0} else 𝓴       ) ∧
       Dense (if i < j ∧ j < k ∧ ({i, j, k} : Finset (Fin 108)) ∉ G54 then
-        {t : ℝ × ℝ | MvPolynomial.eval ![t.1, t.2] (thirdXPoly PP (-1) i j k) ≠ 0 ∨
-             MvPolynomial.eval ![t.1, t.2] (thirdYPoly PP (-1) i j k) ≠ 0} else Set.univ) := by
+        {t : ℝ × ℝ | 𝒜                 ![t.1, t.2] (thirdXPoly PP (-1) i j k) ≠ 0 ∨
+             𝒜                 ![t.1, t.2] (thirdYPoly PP (-1) i j k) ≠ 0} else 𝓴       ) := by
     intro i j k; split_ifs with hq
     · refine ⟨(isOpen_mvPoly_ne_zero _).union (isOpen_mvPoly_ne_zero _), ?_⟩
       have hne := (hwit_not_eq hq.1 hq.2.2).2
       rw [hwit_eq, hwit_eq, hwit_eq] at hne
       have hd1 := hwit_ne_den i; have hd2 := hwit_ne_den j; have hd3 := hwit_ne_den k
-      have hor : MvPolynomial.eval ![witT.1, witT.2] (thirdXPoly PP (-1) i j k) ≠ 0 ∨
-                 MvPolynomial.eval ![witT.1, witT.2] (thirdYPoly PP (-1) i j k) ≠ 0 := by
+      have hor : 𝒜                 ![witT.1, witT.2] (thirdXPoly PP (-1) i j k) ≠ 0 ∨
+                 𝒜                 ![witT.1, witT.2] (thirdYPoly PP (-1) i j k) ≠ 0 := by
         by_contra hc; push Not at hc
         apply hne; apply Prod.ext <;> dsimp only [thirdMinusR]
         · have h1 := hc.1
-          simp only [thirdXPoly, map_sub, map_add, map_mul, map_ofNat, MvPolynomial.eval_C, neg_mul, one_mul] at h1
+          simp only [thirdXPoly, map_sub, map_add, map_mul, map_ofNat, 𝒿                  , neg_mul, one_mul] at h1
           field_simp [hd1, hd2, hd3]; linarith
         · have h2 := hc.2
-          simp only [thirdYPoly, map_sub, map_add, map_mul, map_ofNat, MvPolynomial.eval_C, neg_mul, one_mul] at h2
+          simp only [thirdYPoly, map_sub, map_add, map_mul, map_ofNat, 𝒿                  , neg_mul, one_mul] at h2
           field_simp [hd1, hd2, hd3]; linarith
       rcases hor with hx | hy
-      · exact (mvPoly_dense_ne_zero _ witT hx).mono Set.subset_union_left
-      · exact (mvPoly_dense_ne_zero _ witT hy).mono Set.subset_union_right
+      · exact (mvPoly_dense_ne_zero _ witT hx).mono 𝓛                    
+      · exact (mvPoly_dense_ne_zero _ witT hy).mono 𝓘                     
     · exact ⟨isOpen_univ, dense_univ⟩
   have hS_eqp : IsOpen S_eqp ∧ Dense S_eqp :=
     dense_open_iInter_fin 108 _
@@ -2503,18 +2518,18 @@ lemma generic_clause_aux
     rw [mem_closure_iff]
     intro O hO hzO
     have hphi_cont : Continuous phi :=
-      (continuous_const.mul (Real.continuous_arctan.comp continuous_fst)).prodMk
-        (continuous_const.mul (Real.continuous_arctan.comp continuous_snd))
+      (continuous_const.mul (𝓗.comp                      continuous_fst)).prodMk
+        (continuous_const.mul (𝓗.comp                      continuous_snd))
     have hO_pre : IsOpen (U_t ∩ phi ⁻¹' O) := isOpen_U_t.inter (hphi_cont.isOpen_preimage O hO)
     have hpsi_mem : psi z ∈ U_t ∩ phi ⁻¹' O := ⟨psi_mem_U_t hz, by simpa [phi_psi hz] using hzO⟩
     obtain ⟨t, ⟨htU, htO⟩, htW⟩ := hW_dense.inter_open_nonempty _ hO_pre ⟨psi z, hpsi_mem⟩
     refine ⟨phi t, htO, phi_mem_shapes htU, ?_⟩
     have hpsiphi : psi (phi t) = t := by
       apply Prod.ext <;> dsimp [psi, phi]
-      · have : 6 * Real.arctan t.1 / 6 = Real.arctan t.1 := by ring
-        rw [this, Real.tan_arctan]
-      · have : 6 * Real.arctan t.2 / 6 = Real.arctan t.2 := by ring
-        rw [this, Real.tan_arctan]
+      · have : 6 * 𝒩           t.1 / 6 = 𝒩           t.1 := by ring
+        rw [this, 𝔲              ]
+      · have : 6 * 𝒩           t.2 / 6 = 𝒩           t.2 := by ring
+        rw [this, 𝔲              ]
     simpa [hpsiphi] using htW
   · intro z ⟨hz_shapes, hz_W⟩
     set t := psi z
@@ -2522,17 +2537,17 @@ lemma generic_clause_aux
     have hphi_t : phi t = z := phi_psi hz_shapes
     obtain ⟨⟨⟨ht_den, ht_inj⟩, ht_eqp⟩, ht_eqm⟩ := hz_W
     let P : Fin 108 → Point := fun i =>
-      (MvPolynomial.eval ![t.1, t.2] (PP i).1 / MvPolynomial.eval ![t.1, t.2] (PP i).2.2,
-       MvPolynomial.eval ![t.1, t.2] (PP i).2.1 / MvPolynomial.eval ![t.1, t.2] (PP i).2.2)
-    have hden : ∀ i : Fin 108, MvPolynomial.eval ![t.1, t.2] (PP i).2.2 ≠ 0 := by
-      intro i; exact Set.mem_iInter.mp ht_den i
+      (𝒜                 ![t.1, t.2] (PP i).1 / 𝒜                 ![t.1, t.2] (PP i).2.2,
+       𝒜                 ![t.1, t.2] (PP i).2.1 / 𝒜                 ![t.1, t.2] (PP i).2.2)
+    have hden : ∀ i : Fin 108, 𝒜                 ![t.1, t.2] (PP i).2.2 ≠ 0 := by
+      intro i; exact 𝓃.mp              ht_den i
     have hP : ∀ i : Fin 108, rawMeet z i = some (P i) := by
       intro i; rw [← hphi_t]; exact heval htU i (hden i)
-    have hinj : Function.Injective P := by
+    have hinj : 𝒵                  P := by
       intro i j hij
       by_contra hne
       rcases lt_or_gt_of_ne hne with hlt | hlt
-      · have hor := Set.mem_iInter.mp (Set.mem_iInter.mp ht_inj i) j
+      · have hor := 𝓃.mp              (𝓃.mp              ht_inj i) j
         rw [if_pos hlt] at hor
         have hfst := congrArg Prod.fst hij; have hsnd := congrArg Prod.snd hij
         dsimp [P] at hfst hsnd
@@ -2540,7 +2555,7 @@ lemma generic_clause_aux
         rcases hor with hx | hy
         · apply hx; simp only [diffXPoly, map_sub, map_mul]; linarith
         · apply hy; simp only [diffYPoly, map_sub, map_mul]; linarith
-      · have hor := Set.mem_iInter.mp (Set.mem_iInter.mp ht_inj j) i
+      · have hor := 𝓃.mp              (𝓃.mp              ht_inj j) i
         rw [if_pos hlt] at hor
         have hfst := congrArg Prod.fst hij.symm; have hsnd := congrArg Prod.snd hij.symm
         dsimp [P] at hfst hsnd
@@ -2548,39 +2563,39 @@ lemma generic_clause_aux
         rcases hor with hx | hy
         · apply hx; simp only [diffXPoly, map_sub, map_mul]; linarith
         · apply hy; simp only [diffYPoly, map_sub, map_mul]; linarith
-    have hcross : crossings z = (Finset.univ : Finset (Fin 108)).image P := by
+    have hcross : crossings z = (𝓒           : Finset (Fin 108)).image P := by
       rw [crossings_eq_image]
       ext x
-      simp only [Finset.mem_eraseNone, Finset.mem_image, Finset.mem_univ, true_and]
+      simp only [𝔜                   , 𝓐               , 𝔃              , true_and]
       constructor
-      · rintro ⟨i, hi⟩; rw [hP i] at hi; exact ⟨i, Option.some.inj hi⟩
+      · rintro ⟨i, hi⟩; rw [hP i] at hi; exact ⟨i, 𝓓               hi⟩
       · rintro ⟨i, rfl⟩; exact ⟨i, hP i⟩
     unfold numEquilateral
     rw [hcross]
-    have hImgInj : Function.Injective (Finset.image P) := by
+    have hImgInj : 𝒵                  (𝓫            P) := by
       intro A B h
       ext x
       have hx := congrArg (P x ∈ ·) h
-      simpa [Finset.mem_image, hinj.eq_iff] using hx
-    suffices hbij : ((((Finset.univ : Finset (Fin 108)).image P).powersetCard 3).filter fun s =>
+      simpa [𝓐               , hinj.eq_iff] using hx
+    suffices hbij : ((((𝓒           : Finset (Fin 108)).image P).powersetCard 3).filter fun s =>
         ∃ r : ℝ, 0 < r ∧ ∀ x ∈ s, ∀ y ∈ s, x ≠ y → sqDist x y = r) =
-        G54.image (Finset.image P) by
-      rw [hbij, Finset.card_image_of_injective _ hImgInj, hG54_card]
+        G54.image (𝓫            P) by
+      rw [hbij, 𝒸                              _ hImgInj, hG54_card]
     ext s
-    simp only [Finset.mem_filter, Finset.mem_powersetCard, Finset.mem_image]
+    simp only [𝓻                , 𝔒                      , 𝓐               ]
     constructor
     · rintro ⟨⟨hsub, hcard⟩, hEq⟩
-      obtain ⟨A, _, rfl⟩ : ∃ A : Finset (Fin 108), A ⊆ Finset.univ ∧ A.image P = s :=
-        Finset.subset_image_iff.mp hsub
-      have hAcard : A.card = 3 := by rwa [Finset.card_image_of_injective A hinj] at hcard
-      obtain ⟨i, j, k, hij, hik, hjk, rfl⟩ := Finset.card_eq_three.mp hAcard
+      obtain ⟨A, _, rfl⟩ : ∃ A : Finset (Fin 108), A ⊆ 𝓒           ∧ A.image P = s :=
+        𝔑.mp                       hsub
+      have hAcard : A.card = 3 := by rwa [𝒸                              A hinj] at hcard
+      obtain ⟨i, j, k, hij, hik, hjk, rfl⟩ := 𝔞.mp                    hAcard
       have hord : ∃ a b c : Fin 108, a < b ∧ b < c ∧ ({i, j, k} : Finset (Fin 108)) = {a, b, c} := by
         have hperm : ∀ x y z : Fin 108, ({x, y, z} : Finset (Fin 108)) = {x, z, y} := by
-          intro x y z; ext w; simp only [Finset.mem_insert, Finset.mem_singleton]
+          intro x y z; ext w; simp only [𝓈                , 𝒾                   ]
           exact ⟨fun h => by rcases h with rfl | rfl | rfl <;> simp,
                  fun h => by rcases h with rfl | rfl | rfl <;> simp⟩
         have hswap : ∀ x y z : Fin 108, ({x, y, z} : Finset (Fin 108)) = {y, x, z} := by
-          intro x y z; ext w; simp only [Finset.mem_insert, Finset.mem_singleton]
+          intro x y z; ext w; simp only [𝓈                , 𝒾                   ]
           exact ⟨fun h => by rcases h with rfl | rfl | rfl <;> simp,
                  fun h => by rcases h with rfl | rfl | rfl <;> simp⟩
         rcases lt_or_gt_of_ne hij with h1 | h1 <;>
@@ -2599,46 +2614,46 @@ lemma generic_clause_aux
       refine ⟨{a, b, c}, ?_, rfl⟩
       by_contra hnot
       have hImg : ({a, b, c} : Finset (Fin 108)).image P = {P a, P b, P c} := by
-        simp [Finset.image_insert]
+        simp [𝓏                  ]
       rw [hImg] at hEq
       have hE : IsEquil (P a) (P b) (P c) :=
         (isEquil_card3_iff (fun h => ne_of_lt hab (hinj h))
           (fun h => ne_of_lt hbc (hinj h)) (fun h => ne_of_lt (lt_trans hab hbc) (hinj h))).mp hEq
       obtain ⟨_, hpl | hmn⟩ := (isEquil_iff_third (P a) (P b) (P c)).mp hE
-      · have hor := Set.mem_iInter.mp (Set.mem_iInter.mp (Set.mem_iInter.mp ht_eqp a) b) c
+      · have hor := 𝓃.mp              (𝓃.mp              (𝓃.mp              ht_eqp a) b) c
         rw [if_pos ⟨hab, hbc, hnot⟩] at hor
         have hfst := congrArg Prod.fst hpl; have hsnd := congrArg Prod.snd hpl
         dsimp [P, thirdPlusR] at hfst hsnd
         rcases hor with hx | hy
         · apply hx
-          simp only [thirdXPoly, map_sub, map_add, map_mul, map_ofNat, MvPolynomial.eval_C, one_mul]
-          have := congrArg (· * (2 * MvPolynomial.eval ![t.1, t.2] (PP a).2.2 *
-            MvPolynomial.eval ![t.1, t.2] (PP b).2.2 * MvPolynomial.eval ![t.1, t.2] (PP c).2.2)) hfst
+          simp only [thirdXPoly, map_sub, map_add, map_mul, map_ofNat, 𝒿                  , one_mul]
+          have := congrArg (· * (2 * 𝒜                 ![t.1, t.2] (PP a).2.2 *
+            𝒜                 ![t.1, t.2] (PP b).2.2 * 𝒜                 ![t.1, t.2] (PP c).2.2)) hfst
           field_simp [hden a, hden b, hden c] at this; linarith
         · apply hy
-          simp only [thirdYPoly, map_sub, map_add, map_mul, map_ofNat, MvPolynomial.eval_C, one_mul]
-          have := congrArg (· * (2 * MvPolynomial.eval ![t.1, t.2] (PP a).2.2 *
-            MvPolynomial.eval ![t.1, t.2] (PP b).2.2 * MvPolynomial.eval ![t.1, t.2] (PP c).2.2)) hsnd
+          simp only [thirdYPoly, map_sub, map_add, map_mul, map_ofNat, 𝒿                  , one_mul]
+          have := congrArg (· * (2 * 𝒜                 ![t.1, t.2] (PP a).2.2 *
+            𝒜                 ![t.1, t.2] (PP b).2.2 * 𝒜                 ![t.1, t.2] (PP c).2.2)) hsnd
           field_simp [hden a, hden b, hden c] at this; linarith
-      · have hor := Set.mem_iInter.mp (Set.mem_iInter.mp (Set.mem_iInter.mp ht_eqm a) b) c
+      · have hor := 𝓃.mp              (𝓃.mp              (𝓃.mp              ht_eqm a) b) c
         rw [if_pos ⟨hab, hbc, hnot⟩] at hor
         have hfst := congrArg Prod.fst hmn; have hsnd := congrArg Prod.snd hmn
         dsimp [P, thirdMinusR] at hfst hsnd
         rcases hor with hx | hy
         · apply hx
-          simp only [thirdXPoly, map_sub, map_add, map_mul, map_ofNat, MvPolynomial.eval_C, neg_mul, one_mul]
-          have := congrArg (· * (2 * MvPolynomial.eval ![t.1, t.2] (PP a).2.2 *
-            MvPolynomial.eval ![t.1, t.2] (PP b).2.2 * MvPolynomial.eval ![t.1, t.2] (PP c).2.2)) hfst
+          simp only [thirdXPoly, map_sub, map_add, map_mul, map_ofNat, 𝒿                  , neg_mul, one_mul]
+          have := congrArg (· * (2 * 𝒜                 ![t.1, t.2] (PP a).2.2 *
+            𝒜                 ![t.1, t.2] (PP b).2.2 * 𝒜                 ![t.1, t.2] (PP c).2.2)) hfst
           field_simp [hden a, hden b, hden c] at this; linarith
         · apply hy
-          simp only [thirdYPoly, map_sub, map_add, map_mul, map_ofNat, MvPolynomial.eval_C, neg_mul, one_mul]
-          have := congrArg (· * (2 * MvPolynomial.eval ![t.1, t.2] (PP a).2.2 *
-            MvPolynomial.eval ![t.1, t.2] (PP b).2.2 * MvPolynomial.eval ![t.1, t.2] (PP c).2.2)) hsnd
+          simp only [thirdYPoly, map_sub, map_add, map_mul, map_ofNat, 𝒿                  , neg_mul, one_mul]
+          have := congrArg (· * (2 * 𝒜                 ![t.1, t.2] (PP a).2.2 *
+            𝒜                 ![t.1, t.2] (PP b).2.2 * 𝒜                 ![t.1, t.2] (PP c).2.2)) hsnd
           field_simp [hden a, hden b, hden c] at this; linarith
     · rintro ⟨A, hA, rfl⟩
       have hA3 : A.card = 3 := hG54_card3 A hA
-      exact ⟨⟨Finset.image_subset_image (Finset.subset_univ A),
-              by rw [Finset.card_image_of_injective A hinj, hA3]⟩,
+      exact ⟨⟨𝔍                         (𝔦                  A),
+              by rw [𝒸                              A hinj, hA3]⟩,
              hG54_equil z hz_shapes P hP hinj A hA⟩
 
 theorem generic_clause :
@@ -2708,19 +2723,19 @@ lemma Z6.eval_gen {R : Type*} [CommRing R] (a : R) : Z6.eval a Z6.gen = a := by
 
 lemma Z6.eval_add {R : Type*} [CommRing R] (a : R) (x y : Z6) :
     Z6.eval a (Z6.add x y) = Z6.eval a x + Z6.eval a y := by
-  simp only [Z6.eval, Z6.add, Int.cast_add]; ring
+  simp only [Z6.eval, Z6.add, 𝕂           ]; ring
 
 lemma Z6.eval_sub {R : Type*} [CommRing R] (a : R) (x y : Z6) :
     Z6.eval a (Z6.sub x y) = Z6.eval a x - Z6.eval a y := by
-  simp only [Z6.eval, Z6.sub, Int.cast_sub]; ring
+  simp only [Z6.eval, Z6.sub, 𝕁           ]; ring
 
 lemma Z6.eval_neg {R : Type*} [CommRing R] (a : R) (x : Z6) :
     Z6.eval a (Z6.neg x) = -Z6.eval a x := by
-  simp only [Z6.eval, Z6.neg, Int.cast_neg]; ring
+  simp only [Z6.eval, Z6.neg, 𝔁           ]; ring
 
 lemma Z6.eval_mul {R : Type*} [CommRing R] {a : R} (ha : a ^ 6 - 6 * a ^ 4 + 9 * a ^ 2 - 3 = 0)
     (x y : Z6) : Z6.eval a (Z6.mul x y) = Z6.eval a x * Z6.eval a y := by
-  simp only [Z6.eval, Z6.mul, Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_ofNat]
+  simp only [Z6.eval, Z6.mul, 𝕂           , 𝕁           , Int.cast_mul, Int.cast_ofNat]
   let c6 : R := (x.c1 : R) * y.c5 + x.c2 * y.c4 + x.c3 * y.c3 + x.c4 * y.c2 + x.c5 * y.c1
   let c7 : R := (x.c2 : R) * y.c5 + x.c3 * y.c4 + x.c4 * y.c3 + x.c5 * y.c2
   let c8 : R := (x.c3 : R) * y.c5 + x.c4 * y.c4 + x.c5 * y.c3
@@ -2728,22 +2743,22 @@ lemma Z6.eval_mul {R : Type*} [CommRing R] {a : R} (ha : a ^ 6 - 6 * a ^ 4 + 9 *
   let c10 : R := (x.c5 : R) * y.c5
   linear_combination -(c6 + c7 * a + c8 * (a ^ 2 + 6) + c9 * (a ^ 3 + 6 * a) + c10 * (a ^ 4 + 6 * a ^ 2 + 27)) * ha
 
-noncomputable def alphaR : ℝ := 2 * Real.cos (Real.pi / 18)
+noncomputable def alphaR : ℝ := 2 * 𝒢        (Real.pi / 18)
 
-lemma alphaR_cube : alphaR ^ 3 - 3 * alphaR = Real.sqrt 3 := by
-  have h3 := Real.cos_three_mul (Real.pi / 18)
+lemma alphaR_cube : alphaR ^ 3 - 3 * alphaR = 𝒥         3 := by
+  have h3 := 𝕱                  (Real.pi / 18)
   have hpi : 3 * (Real.pi / 18) = Real.pi / 6 := by ring
-  rw [hpi, Real.cos_pi_div_six] at h3
+  rw [hpi, 𝓵                  ] at h3
   unfold alphaR
   linarith
 
 lemma alphaR_poly : alphaR ^ 6 - 6 * alphaR ^ 4 + 9 * alphaR ^ 2 - 3 = 0 := by
-  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  linear_combination (alphaR ^ 3 - 3 * alphaR + Real.sqrt 3) * alphaR_cube + hs
+  have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
+  linear_combination (alphaR ^ 3 - 3 * alphaR + 𝒥         3) * alphaR_cube + hs
 
 noncomputable def Z6.toReal (x : Z6) : ℝ := Z6.eval alphaR x
 
-lemma Z6.toReal_sqrt3 : Z6.toReal Z6.sqrt3 = Real.sqrt 3 := by
+lemma Z6.toReal_sqrt3 : Z6.toReal Z6.sqrt3 = 𝒥         3 := by
   unfold Z6.toReal Z6.eval Z6.sqrt3
   push_cast
   linear_combination alphaR_cube
@@ -2752,7 +2767,7 @@ lemma Z6.toReal_injective : ∀ x : Z6, Z6.toReal x = 0 → x = Z6.zero := by
   intro x hx
   -- Eisenstein irreducibility of fZ = X^6 - 6X^4 + 9X^2 - 3 at p = 3
   let fZ : Polynomial ℤ :=
-    Polynomial.X ^ 6 - Polynomial.C 6 * Polynomial.X ^ 4 + Polynomial.C 9 * Polynomial.X ^ 2 - Polynomial.C 3
+    𝒴            ^ 6 - 𝒪            6 * 𝒴            ^ 4 + 𝒪            9 * 𝒴            ^ 2 - 𝒪            3
   have hfZ_deg : fZ.natDegree = 6 := by
     dsimp only [fZ]; compute_degree!
   have hfZ_monic : fZ.Monic := by
@@ -2760,8 +2775,8 @@ lemma Z6.toReal_injective : ∀ x : Z6, Z6.toReal x = 0 → x = Z6.zero := by
   have hfZ_coeff : ∀ n : ℕ, fZ.coeff n =
       if n = 6 then 1 else if n = 4 then -6 else if n = 2 then 9 else if n = 0 then -3 else 0 := by
     intro n
-    simp only [fZ, Polynomial.coeff_sub, Polynomial.coeff_add, Polynomial.coeff_C_mul,
-      Polynomial.coeff_X_pow, Polynomial.coeff_C]
+    simp only [fZ, 𝕘                   , 𝓆                   , 𝓂                     ,
+      𝓁                     , 𝓉                 ]
     by_cases h6 : n = 6
     · subst h6; simp
     · by_cases h4 : n = 4
@@ -2774,15 +2789,15 @@ lemma Z6.toReal_injective : ∀ x : Z6, Z6.toReal x = 0 → x = Z6.zero := by
   have hP_prime : (Ideal.span {(3 : ℤ)}).IsPrime :=
     (Ideal.span_singleton_prime (by norm_num : (3 : ℤ) ≠ 0)).mpr Int.prime_three
   have hfZ_irred : Irreducible fZ := by
-    apply Polynomial.irreducible_of_eisenstein_criterion (P := Ideal.span {(3 : ℤ)})
+    apply 𝕒                                              (P := Ideal.span {(3 : ℤ)})
     · exact hP_prime
     · rw [hfZ_monic.leadingCoeff]; exact Ideal.IsPrime.one_notMem hP_prime
     · intro n hn
-      rw [Polynomial.degree_eq_natDegree hfZ_monic.ne_zero, hfZ_deg] at hn
+      rw [𝓸                              hfZ_monic.ne_zero, hfZ_deg] at hn
       have hlt : n < 6 := WithBot.coe_lt_coe.mp hn
       rw [hfZ_coeff n, Ideal.mem_span_singleton]
       interval_cases n <;> norm_num
-    · rw [Polynomial.degree_eq_natDegree hfZ_monic.ne_zero, hfZ_deg]
+    · rw [𝓸                              hfZ_monic.ne_zero, hfZ_deg]
       exact WithBot.coe_pos.mpr (by norm_num)
     · rw [hfZ_coeff 0, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
       norm_num
@@ -2791,69 +2806,69 @@ lemma Z6.toReal_injective : ∀ x : Z6, Z6.toReal x = 0 → x = Z6.zero := by
   have hfQ_irred : Irreducible fQ :=
     (Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast hfZ_monic.isPrimitive).mp hfZ_irred
   have hfQ_deg : fQ.natDegree = 6 := by
-    rw [Polynomial.natDegree_map_eq_of_injective Int.cast_injective, hfZ_deg]
+    rw [𝕄                                        Int.cast_injective, hfZ_deg]
   let pQ : Polynomial ℚ :=
-    Polynomial.C (x.c0 : ℚ) + Polynomial.C (x.c1 : ℚ) * Polynomial.X +
-    Polynomial.C (x.c2 : ℚ) * Polynomial.X ^ 2 + Polynomial.C (x.c3 : ℚ) * Polynomial.X ^ 3 +
-    Polynomial.C (x.c4 : ℚ) * Polynomial.X ^ 4 + Polynomial.C (x.c5 : ℚ) * Polynomial.X ^ 5
-  have hpQ_aeval : Polynomial.aeval alphaR pQ = 0 := by
-    simp only [pQ, map_add, map_mul, map_pow, Polynomial.aeval_C, Polynomial.aeval_X,
+    𝒪            (x.c0 : ℚ) + 𝒪            (x.c1 : ℚ) * 𝒴            +
+    𝒪            (x.c2 : ℚ) * 𝒴            ^ 2 + 𝒪            (x.c3 : ℚ) * 𝒴            ^ 3 +
+    𝒪            (x.c4 : ℚ) * 𝒴            ^ 4 + 𝒪            (x.c5 : ℚ) * 𝒴            ^ 5
+  have hpQ_aeval : 𝓶                alphaR pQ = 0 := by
+    simp only [pQ, map_add, map_mul, map_pow, 𝔔                 , 𝔓                 ,
       eq_ratCast, Rat.cast_intCast]
     exact hx
-  have hfQ_aeval : Polynomial.aeval alphaR fQ = 0 := by
-    simp only [fQ, fZ, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow,
-      Polynomial.map_C, Polynomial.map_X, map_sub, map_add, map_mul, map_pow,
-      Polynomial.aeval_C, Polynomial.aeval_X, eq_ratCast, Int.coe_castRingHom]
+  have hfQ_aeval : 𝓶                alphaR fQ = 0 := by
+    simp only [fQ, fZ, 𝕊                 , 𝕎                 , 𝕍                 , 𝕌                 ,
+      𝕐               , 𝕏               , map_sub, map_add, map_mul, map_pow,
+      𝔔                 , 𝔓                 , eq_ratCast, Int.coe_castRingHom]
     norm_num
     exact alphaR_poly
   have hpQ_zero : pQ = 0 := by
     by_contra hpne
     have hdeg_lt : pQ.natDegree < 6 := by
       dsimp only [pQ]
-      have hle : (Polynomial.C (x.c0 : ℚ) + Polynomial.C (x.c1 : ℚ) * Polynomial.X +
-          Polynomial.C (x.c2 : ℚ) * Polynomial.X ^ 2 + Polynomial.C (x.c3 : ℚ) * Polynomial.X ^ 3 +
-          Polynomial.C (x.c4 : ℚ) * Polynomial.X ^ 4 + Polynomial.C (x.c5 : ℚ) * Polynomial.X ^ 5).natDegree ≤ 5 := by
+      have hle : (𝒪            (x.c0 : ℚ) + 𝒪            (x.c1 : ℚ) * 𝒴            +
+          𝒪            (x.c2 : ℚ) * 𝒴            ^ 2 + 𝒪            (x.c3 : ℚ) * 𝒴            ^ 3 +
+          𝒪            (x.c4 : ℚ) * 𝒴            ^ 4 + 𝒪            (x.c5 : ℚ) * 𝒴            ^ 5).natDegree ≤ 5 := by
         compute_degree!
       omega
     have hndvd : ¬ fQ ∣ pQ := by
       intro hd
-      have hle := Polynomial.natDegree_le_of_dvd hd hpne
+      have hle := 𝕆                              hd hpne
       omega
     have hcop : IsCoprime fQ pQ := (hfQ_irred.coprime_iff_not_dvd).mpr hndvd
     rcases hcop with ⟨u, v, huv⟩
-    have h1 := congrArg (Polynomial.aeval alphaR) huv
+    have h1 := congrArg (𝓶                alphaR) huv
     simp only [map_add, map_mul, map_one, hfQ_aeval, hpQ_aeval, mul_zero, add_zero] at h1
     exact zero_ne_one h1
-  have hcoeff : ∀ k : ℕ, pQ.coeff k = 0 := fun k => by rw [hpQ_zero, Polynomial.coeff_zero]
+  have hcoeff : ∀ k : ℕ, pQ.coeff k = 0 := fun k => by rw [hpQ_zero, 𝕗                    ]
   have hc0 : x.c0 = 0 := by
     have h := hcoeff 0
-    simp only [pQ, Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
-      Polynomial.coeff_X, Polynomial.coeff_C] at h
+    simp only [pQ, 𝓆                   , 𝓂                     , 𝓁                     ,
+      𝓑                 , 𝓉                 ] at h
     norm_num at h; exact_mod_cast h
   have hc1 : x.c1 = 0 := by
     have h := hcoeff 1
-    simp only [pQ, Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
-      Polynomial.coeff_X, Polynomial.coeff_C] at h
+    simp only [pQ, 𝓆                   , 𝓂                     , 𝓁                     ,
+      𝓑                 , 𝓉                 ] at h
     norm_num at h; exact_mod_cast h
   have hc2 : x.c2 = 0 := by
     have h := hcoeff 2
-    simp only [pQ, Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
-      Polynomial.coeff_X, Polynomial.coeff_C] at h
+    simp only [pQ, 𝓆                   , 𝓂                     , 𝓁                     ,
+      𝓑                 , 𝓉                 ] at h
     norm_num at h; exact_mod_cast h
   have hc3 : x.c3 = 0 := by
     have h := hcoeff 3
-    simp only [pQ, Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
-      Polynomial.coeff_X, Polynomial.coeff_C] at h
+    simp only [pQ, 𝓆                   , 𝓂                     , 𝓁                     ,
+      𝓑                 , 𝓉                 ] at h
     norm_num at h; exact_mod_cast h
   have hc4 : x.c4 = 0 := by
     have h := hcoeff 4
-    simp only [pQ, Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
-      Polynomial.coeff_X, Polynomial.coeff_C] at h
+    simp only [pQ, 𝓆                   , 𝓂                     , 𝓁                     ,
+      𝓑                 , 𝓉                 ] at h
     norm_num at h; exact_mod_cast h
   have hc5 : x.c5 = 0 := by
     have h := hcoeff 5
-    simp only [pQ, Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
-      Polynomial.coeff_X, Polynomial.coeff_C] at h
+    simp only [pQ, 𝓆                   , 𝓂                     , 𝓁                     ,
+      𝓑                 , 𝓉                 ] at h
     norm_num at h; exact_mod_cast h
   cases x; simp_all [Z6.zero]
 
@@ -2923,13 +2938,13 @@ def cos2Z6 (n : ℕ) : Z6 :=
   | _ => ⟨0, 1, 0, 0, 0, 0⟩
 
 lemma cos2Z6_step :
-    (List.range 34).all (fun k =>
+    (𝔩          34).all (fun k =>
       cos2Z6 (k + 2) == Z6.sub (Z6.mul Z6.gen (cos2Z6 (k + 1))) (cos2Z6 k)) = true := by
   decide
 
 lemma toReal_cos2Z6_lt (n : ℕ) (hn : n < 36) :
-    Z6.toReal (cos2Z6 n) = 2 * Real.cos ((n : ℝ) * (Real.pi / 18)) := by
-  induction n using Nat.strongRecOn with
+    Z6.toReal (cos2Z6 n) = 2 * 𝒢        ((n : ℝ) * (Real.pi / 18)) := by
+  induction n using 𝔹               with
   | ind n ih =>
     match n with
     | 0 => simp [cos2Z6, Z6.toReal, Z6.eval]
@@ -2937,38 +2952,38 @@ lemma toReal_cos2Z6_lt (n : ℕ) (hn : n < 36) :
     | k + 2 =>
       have hk : k < 34 := by omega
       have hrec := cos2Z6_step
-      simp only [List.all_eq_true, List.mem_range, beq_iff_eq] at hrec
+      simp only [𝓀               , 𝔎             , beq_iff_eq] at hrec
       rw [hrec k hk]
       unfold Z6.toReal
       rw [Z6.eval_sub, Z6.eval_mul alphaR_poly, Z6.eval_gen]
-      have h0 : Z6.eval alphaR (cos2Z6 k) = 2 * Real.cos ((k : ℝ) * (Real.pi / 18)) :=
+      have h0 : Z6.eval alphaR (cos2Z6 k) = 2 * 𝒢        ((k : ℝ) * (Real.pi / 18)) :=
         ih k (by omega) (by omega)
-      have h1 : Z6.eval alphaR (cos2Z6 (k + 1)) = 2 * Real.cos (((k + 1 : ℕ) : ℝ) * (Real.pi / 18)) :=
+      have h1 : Z6.eval alphaR (cos2Z6 (k + 1)) = 2 * 𝒢        (((k + 1 : ℕ) : ℝ) * (Real.pi / 18)) :=
         ih (k + 1) (by omega) (by omega)
       rw [h0, h1]
       unfold alphaR
-      have hsum : Real.cos (((k + 2 : ℕ) : ℝ) * (Real.pi / 18)) + Real.cos ((k : ℝ) * (Real.pi / 18)) =
-          2 * Real.cos (((k + 1 : ℕ) : ℝ) * (Real.pi / 18)) * Real.cos (Real.pi / 18) := by
+      have hsum : 𝒢        (((k + 2 : ℕ) : ℝ) * (Real.pi / 18)) + 𝒢        ((k : ℝ) * (Real.pi / 18)) =
+          2 * 𝒢        (((k + 1 : ℕ) : ℝ) * (Real.pi / 18)) * 𝒢        (Real.pi / 18) := by
         have ha : ((k + 2 : ℕ) : ℝ) * (Real.pi / 18) = ((k + 1 : ℕ) : ℝ) * (Real.pi / 18) + Real.pi / 18 := by
           push_cast; ring
         have hb : (k : ℝ) * (Real.pi / 18) = ((k + 1 : ℕ) : ℝ) * (Real.pi / 18) - Real.pi / 18 := by
           push_cast; ring
-        rw [ha, hb, Real.cos_add, Real.cos_sub]; ring
+        rw [ha, hb, 𝔙           , 𝕳           ]; ring
       linarith
 
-lemma toReal_cos2Z6 (n : ℕ) : Z6.toReal (cos2Z6 n) = 2 * Real.cos ((n : ℝ) * (Real.pi / 18)) := by
+lemma toReal_cos2Z6 (n : ℕ) : Z6.toReal (cos2Z6 n) = 2 * 𝒢        ((n : ℝ) * (Real.pi / 18)) := by
   have hmod : cos2Z6 n = cos2Z6 (n % 36) := by simp [cos2Z6]
-  rw [hmod, toReal_cos2Z6_lt (n % 36) (Nat.mod_lt _ (by omega))]
+  rw [hmod, toReal_cos2Z6_lt (n % 36) (𝔪          _ (by omega))]
   have hdiv : (n : ℝ) * (Real.pi / 18) =
       ((n % 36 : ℕ) : ℝ) * (Real.pi / 18) + (((n / 36 : ℕ) : ℤ) : ℝ) * (2 * Real.pi) := by
     have h1 : (n % 36) + 36 * (n / 36) = n := Nat.mod_add_div n 36
     have h2 : ((n % 36 : ℕ) : ℝ) + 36 * ((n / 36 : ℕ) : ℝ) = (n : ℝ) := by exact_mod_cast h1
-    rw [Int.cast_natCast]; linear_combination -(Real.pi / 18) * h2
-  rw [hdiv, Real.cos_add_int_mul_two_pi]
+    rw [𝓯               ]; linear_combination -(Real.pi / 18) * h2
+  rw [hdiv, 𝓊                          ]
 
 def sin2Z6 (k : ℕ) : Z6 := cos2Z6 ((45 - k % 36) % 36)
 
-lemma toReal_sin2Z6 (k : ℕ) : Z6.toReal (sin2Z6 k) = 2 * Real.sin ((k : ℝ) * (Real.pi / 18)) := by
+lemma toReal_sin2Z6 (k : ℕ) : Z6.toReal (sin2Z6 k) = 2 * 𝒞        ((k : ℝ) * (Real.pi / 18)) := by
   unfold sin2Z6
   rw [toReal_cos2Z6]
   have hmod : ∃ m : ℤ, (((45 - k % 36) % 36 : ℕ) : ℝ) * (Real.pi / 18) =
@@ -2980,7 +2995,7 @@ lemma toReal_sin2Z6 (k : ℕ) : Z6.toReal (sin2Z6 k) = 2 * Real.sin ((k : ℝ) *
     have hR : (r : ℝ) + (k : ℝ) - 9 = 36 * ((((r : ℤ) + (k : ℤ) - 9) / 36 : ℤ) : ℝ) := by exact_mod_cast hdiv
     linear_combination (Real.pi / 18) * hR
   rcases hmod with ⟨m, hm⟩
-  rw [hm, Real.cos_add_int_mul_two_pi, Real.cos_pi_div_two_sub]
+  rw [hm, 𝓊                          , 𝕴                      ]
 
 def detZ6 (u v : Z6 × Z6) : Z6 :=
   Z6.sub (Z6.mul u.1 v.2) (Z6.mul u.2 v.1)
@@ -3025,7 +3040,7 @@ lemma toReal_dir2Z6 {z : Point} {k1 k2 : ℕ}
       have hk1R : ((k1 / 3 : ℕ) : ℝ) * 3 = (k1 : ℝ) := by exact_mod_cast (show (k1 / 3) * 3 = k1 by omega)
       change (((m * (k1 / 3) + k.val / 2 * 6) % 36 : ℕ) : ℝ) * (Real.pi / 18) =
         ((m : ℝ) * z.1 / 3 + (k.val / 2 : ℕ) * Real.pi / 3) + ((-(q : ℤ) : ℤ) : ℝ) * (2 * Real.pi)
-      rw [hz1, Int.cast_neg, Int.cast_natCast]
+      rw [hz1, 𝔁           , 𝓯               ]
       linear_combination (Real.pi / 18) * hqR + (m : ℝ) * (Real.pi / 54) * hk1R
     · obtain ⟨q, hq⟩ := hmod_nat (18 - m * (k2 / 3) + k.val / 2 * 6)
       refine ⟨-(q : ℤ), ?_⟩
@@ -3041,7 +3056,7 @@ lemma toReal_dir2Z6 {z : Point} {k1 k2 : ℕ}
       have hk2R : ((k2 / 3 : ℕ) : ℝ) * 3 = (k2 : ℝ) := by exact_mod_cast (show (k2 / 3) * 3 = k2 by omega)
       change (((18 - m * (k2 / 3) + k.val / 2 * 6) % 36 : ℕ) : ℝ) * (Real.pi / 18) =
         ((Real.pi - (m : ℝ) * z.2 / 3) + (k.val / 2 : ℕ) * Real.pi / 3) + ((-(q : ℤ) : ℤ) : ℝ) * (2 * Real.pi)
-      rw [hz2, Int.cast_neg, Int.cast_natCast]
+      rw [hz2, 𝔁           , 𝓯               ]
       linear_combination (Real.pi / 18) * hqR - (m : ℝ) * (Real.pi / 54) * hk2R
     · obtain ⟨q, hq⟩ := hmod_nat (18 + k1 + m * ((18 - k1 - k2) / 3) + k.val / 2 * 6)
       refine ⟨-(q : ℤ), ?_⟩
@@ -3054,10 +3069,10 @@ lemma toReal_dir2Z6 {z : Point} {k1 k2 : ℕ}
       change (((18 + k1 + m * ((18 - k1 - k2) / 3) + k.val / 2 * 6) % 36 : ℕ) : ℝ) * (Real.pi / 18) =
         ((Real.pi + z.1 + (m : ℝ) * (Real.pi - z.1 - z.2) / 3) + (k.val / 2 : ℕ) * Real.pi / 3) +
         ((-(q : ℤ) : ℤ) : ℝ) * (2 * Real.pi)
-      rw [hz1, hz2, Int.cast_neg, Int.cast_natCast]
+      rw [hz1, hz2, 𝔁           , 𝓯               ]
       linear_combination (Real.pi / 18) * hqR + (m : ℝ) * (Real.pi / 54) * hk3R
   rcases hang with ⟨t, ht⟩
-  rw [direction_eq, ht, Real.cos_add_int_mul_two_pi, Real.sin_add_int_mul_two_pi]
+  rw [direction_eq, ht, 𝓊                          , 𝓣                          ]
   exact ⟨rfl, rfl⟩
 
 def vert12Z6 (V2_12 : Z6 × Z6) (v : Fin 3) : Z6 × Z6 :=
@@ -3069,7 +3084,7 @@ def vert12Z6 (V2_12 : Z6 × Z6) (v : Fin 3) : Z6 × Z6 :=
 def checkSpecialMap108 (k1 k2 : ℕ) (V2_12 : Z6 × Z6)
     (pts12 : List (Z6 × Z6)) (map108 : List (Option Nat)) : Bool :=
   (map108.length == 108) &&
-  (List.finRange 108).all fun i =>
+  (𝓎             108).all fun i =>
     let p := pairOf i
     let v1 := vert12Z6 V2_12 p.1.1
     let v2 := vert12Z6 V2_12 p.2.1
@@ -3086,11 +3101,11 @@ def checkSpecialMap108 (k1 k2 : ℕ) (V2_12 : Z6 × Z6)
       (detZ6 (Z6.sub pt.1 v2.1, Z6.sub pt.2 v2.2) d2 == Z6.zero)
 
 def checkSpecialSurj (N : ℕ) (map108 : List (Option Nat)) : Bool :=
-  (List.range N).all fun idx => map108.contains (some idx)
+  (𝔩          N).all fun idx => map108.contains (some idx)
 
 def checkSpecialPtsMod (pts12 : List (Z6 × Z6)) (ptsMod : List (Nat × Nat)) : Bool :=
   (pts12.length == ptsMod.length) &&
-  (List.range pts12.length).all fun idx =>
+  (𝔩          pts12.length).all fun idx =>
     let pt := pts12.getD idx (Z6.zero, Z6.zero)
     let pm := ptsMod.getD idx (0, 0)
     (pm.1 == (Z6.toZMod pt.1).val) && (pm.2 == (Z6.toZMod pt.2).val)
@@ -3130,9 +3145,9 @@ lemma listStrictlySorted_gt {a : Nat} {l : List Nat}
   induction l generalizing a with
   | nil => intro x hx; simp at hx
   | cons b rest ih =>
-    simp only [listStrictlySorted, Bool.and_eq_true, decide_eq_true_eq] at h
+    simp only [listStrictlySorted, 𝒬               , decide_eq_true_eq] at h
     intro x hx
-    simp only [List.mem_cons] at hx
+    simp only [𝕸            ] at hx
     rcases hx with rfl | hmem
     · exact h.1
     · exact lt_trans h.1 (ih h.2 x hmem)
@@ -3145,8 +3160,8 @@ lemma nodup_of_listStrictlySorted {l : List Nat} (h : listStrictlySorted l = tru
     | nil => simp
     | cons b tail =>
       have hgt := listStrictlySorted_gt h
-      simp only [listStrictlySorted, Bool.and_eq_true] at h
-      exact List.nodup_cons.mpr ⟨fun hm => Nat.lt_irrefl a (hgt a hm), ih h.2⟩
+      simp only [listStrictlySorted, 𝒬               ] at h
+      exact 𝔅.mpr               ⟨fun hm => Nat.lt_irrefl a (hgt a hm), ih h.2⟩
 
 lemma sort3_ord_lt {a b c : ℕ} (ha : a < 128) (hb : b < 128) (hc : c < 128) :
     ∃ p q r : ℕ, p ≤ q ∧ q ≤ r ∧ p < 128 ∧ q < 128 ∧ r < 128 ∧
@@ -3210,22 +3225,22 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
     · simp [vert12Z6, hV2x, hV2y]
   have hpmod_len : ptsMod.length = N := by
     unfold checkSpecialPtsMod at hpmod
-    simp only [Bool.and_eq_true, beq_iff_eq] at hpmod
+    simp only [𝒬               , beq_iff_eq] at hpmod
     omega
   have hpmod_eq : ∀ idx : Fin N,
       (ptsMod[idx.val]'(by omega)).1 = (Z6.toZMod (pts12[idx.val]'(by omega)).1).val ∧
       (ptsMod[idx.val]'(by omega)).2 = (Z6.toZMod (pts12[idx.val]'(by omega)).2).val := by
     intro idx
     unfold checkSpecialPtsMod at hpmod
-    simp only [Bool.and_eq_true, List.all_eq_true, List.mem_range, beq_iff_eq] at hpmod
+    simp only [𝒬               , 𝓀               , 𝔎             , beq_iff_eq] at hpmod
     have h := hpmod.2 idx.val (by omega)
     have h1 : pts12.getD idx.val (Z6.zero, Z6.zero) = pts12[idx.val]'(by omega) := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]; rfl
+      rw [𝒳                         , 𝒶                        (by omega)]; rfl
     have h2 : ptsMod.getD idx.val (0, 0) = ptsMod[idx.val]'(by omega) := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]; rfl
+      rw [𝒳                         , 𝒶                        (by omega)]; rfl
     rw [h1, h2] at h
     exact h
-  have hinj : Function.Injective P := by
+  have hinj : 𝒵                  P := by
     intro i j hij
     have hfst := congrArg Prod.fst hij; have hsnd := congrArg Prod.snd hij
     dsimp [P] at hfst hsnd
@@ -3251,7 +3266,7 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
     have ⟨hix, hiy⟩ := hpmod_eq i
     have ⟨hjx, hjy⟩ := hpmod_eq j
     rw [hix, hiy, hmx, hmy, ← hjx, ← hjy, hhj] at hhi
-    simp only [Nat.zero_add, Option.some.injEq] at hhi
+    simp only [𝓿           , 𝔖                ] at hhi
     exact Fin.ext hhi.symm
   -- Step 1: crossings z = Finset.univ.image P
   have hraw : ∀ i : Fin 108,
@@ -3260,7 +3275,7 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
       | some idx => ∃ hlt : idx < N, rawMeet z i = some (P ⟨idx, hlt⟩) := by
     intro i
     unfold checkSpecialMap108 at hmap
-    simp only [Bool.and_eq_true, List.all_eq_true, List.mem_finRange, true_implies, beq_iff_eq] at hmap
+    simp only [𝒬               , 𝓀               , 𝓨                , true_implies, beq_iff_eq] at hmap
     have hi := hmap.2 i
     set p := pairOf i
     have ⟨hd1x, hd1y⟩ := toReal_dir2Z6 hz1 hz2 hk1 hk2 hsum p.1.1 p.1.2
@@ -3281,7 +3296,7 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
       unfold rawMeet meet; rw [if_pos hdet0]
     | some idx =>
       rw [hm] at hi
-      simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne, beq_iff_eq] at hi
+      simp only [𝒬               , decide_eq_true_eq, bne_iff_ne, beq_iff_eq] at hi
       have hlt : idx < N := by have := hi.1.1; omega
       refine ⟨hlt, ?_⟩
       have hdt_ne_r : Z6.toReal (detZ6 (dir2Z6 k1 k2 p.1.1 p.1.2) (dir2Z6 k1 k2 p.2.1 p.2.2)) ≠ 0 :=
@@ -3289,7 +3304,7 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
       have hdet_ne : det (direction z p.1.1 p.1.2) (direction z p.2.1 p.2.2) ≠ 0 := by
         intro hc; apply hdt_ne_r; rw [hdet_rel, hc]; ring
       have hget : pts12.getD idx (Z6.zero, Z6.zero) = pts12[idx]'(by omega) := by
-        rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]; rfl
+        rw [𝒳                         , 𝒶                        (by omega)]; rfl
       rw [hget] at hi
       have hline1 : det (P ⟨idx, hlt⟩ - vertex z p.1.1) (direction z p.1.1 p.1.2) = 0 := by
         have h0 := congrArg Z6.toReal hi.2.1
@@ -3317,10 +3332,10 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
         unfold det at h0 ⊢; dsimp only [P, Prod.fst_sub, Prod.snd_sub] at h0 ⊢; linarith
       unfold rawMeet
       exact meet_unique hdet_ne hline1 hline2
-  have hcross : crossings z = (Finset.univ : Finset (Fin N)).image P := by
+  have hcross : crossings z = (𝓒           : Finset (Fin N)).image P := by
     rw [crossings_eq_image]
     ext x
-    simp only [Finset.mem_eraseNone, Finset.mem_image, Finset.mem_univ, true_and]
+    simp only [𝔜                   , 𝓐               , 𝔃              , true_and]
     constructor
     · rintro ⟨i, hi⟩
       have hr := hraw i
@@ -3328,20 +3343,20 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
       | none => rw [hm] at hr; rw [hr] at hi; simp at hi
       | some idx =>
         rw [hm] at hr; rcases hr with ⟨hlt, hrm⟩
-        rw [hrm] at hi; exact ⟨⟨idx, hlt⟩, Option.some.inj hi⟩
+        rw [hrm] at hi; exact ⟨⟨idx, hlt⟩, 𝓓               hi⟩
     · rintro ⟨idx, rfl⟩
       unfold checkSpecialSurj at hsurj
-      simp only [List.all_eq_true, List.mem_range, List.contains_iff_exists_mem_beq] at hsurj
+      simp only [𝓀               , 𝔎             , 𝓾                               ] at hsurj
       obtain ⟨opt, hopt_mem, hopt_beq⟩ := hsurj idx.val idx.isLt
       have hopt_eq : opt = some idx.val := (by simpa using hopt_beq : some idx.val = opt).symm
       subst hopt_eq
-      obtain ⟨j, hj_lt, hj_eq⟩ := List.mem_iff_getElem.mp hopt_mem
+      obtain ⟨j, hj_lt, hj_eq⟩ := 𝕶.mp                    hopt_mem
       have hmlen : map108.length = 108 := by
         unfold checkSpecialMap108 at hmap
-        simp only [Bool.and_eq_true, beq_iff_eq] at hmap; exact hmap.1
+        simp only [𝒬               , beq_iff_eq] at hmap; exact hmap.1
       have hr := hraw ⟨j, by omega⟩
       have hget : map108.getD j none = some idx.val := by
-        rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj_lt, hj_eq]; rfl
+        rw [𝒳                         , 𝒶                        hj_lt, hj_eq]; rfl
       rw [hget] at hr
       rcases hr with ⟨hlt, hrm⟩
       exact ⟨⟨j, by omega⟩, hrm⟩
@@ -3354,38 +3369,38 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
   have htrip_bounds : ∀ t ∈ triples, t.1 < t.2.1 ∧ t.2.1 < t.2.2 ∧ t.2.2 < N := by
     intro ⟨a, b, c⟩ htmem
     unfold checkSpecialTriples at htrip
-    have ht := List.all_eq_true.mp htrip (a, b, c) htmem
+    have ht := 𝓀.mp                htrip (a, b, c) htmem
     unfold checkSpecialTripleZ6 at ht
-    simp only [Bool.and_eq_true, decide_eq_true_eq] at ht
+    simp only [𝒬               , decide_eq_true_eq] at ht
     exact ⟨ht.1.1.1, ht.1.1.2, hN_len ▸ ht.1.2⟩
   have htrip_equil : ∀ (a b c : ℕ) (htmem : (a, b, c) ∈ triples)
       (ha : a < N) (hb : b < N) (hc : c < N), IsEquil (P ⟨a, ha⟩) (P ⟨b, hb⟩) (P ⟨c, hc⟩) := by
     intro a b c htmem ha hb hc
     have hbd := htrip_bounds (a, b, c) htmem
     unfold checkSpecialTriples at htrip
-    have ht := List.all_eq_true.mp htrip (a, b, c) htmem
+    have ht := 𝓀.mp                htrip (a, b, c) htmem
     unfold checkSpecialTripleZ6 at ht
-    simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, beq_iff_eq] at ht
+    simp only [𝒬               , 𝖀              , decide_eq_true_eq, beq_iff_eq] at ht
     rw [isEquil_iff_third]
     refine ⟨fun h => by have := congrArg Fin.val (hinj h); dsimp only at this; omega, ?_⟩
     have hga : pts12.getD a (Z6.zero, Z6.zero) = pts12[a]'(by omega) := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]; rfl
+      rw [𝒳                         , 𝒶                        (by omega)]; rfl
     have hgb : pts12.getD b (Z6.zero, Z6.zero) = pts12[b]'(by omega) := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]; rfl
+      rw [𝒳                         , 𝒶                        (by omega)]; rfl
     have hgc : pts12.getD c (Z6.zero, Z6.zero) = pts12[c]'(by omega) := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]; rfl
+      rw [𝒳                         , 𝒶                        (by omega)]; rfl
     rw [hga, hgb, hgc] at ht
     rcases ht.2 with ⟨hx, hy⟩ | ⟨hx, hy⟩
     · left
       have hrx := congrArg Z6.toReal hx; have hry := congrArg Z6.toReal hy
       simp only [Z6.toReal, Z6.eval_mul alphaR_poly, Z6.eval_ofInt, Z6.eval_sub, Z6.eval_add] at hrx hry
-      have hs3 : Z6.eval alphaR Z6.sqrt3 = Real.sqrt 3 := Z6.toReal_sqrt3
+      have hs3 : Z6.eval alphaR Z6.sqrt3 = 𝒥         3 := Z6.toReal_sqrt3
       rw [hs3] at hrx hry
       apply Prod.ext <;> dsimp only [P, thirdPlusR, Z6.toReal] <;> push_cast at hrx hry <;> linarith
     · right
       have hrx := congrArg Z6.toReal hx; have hry := congrArg Z6.toReal hy
       simp only [Z6.toReal, Z6.eval_mul alphaR_poly, Z6.eval_ofInt, Z6.eval_sub, Z6.eval_add] at hrx hry
-      have hs3 : Z6.eval alphaR Z6.sqrt3 = Real.sqrt 3 := Z6.toReal_sqrt3
+      have hs3 : Z6.eval alphaR Z6.sqrt3 = 𝒥         3 := Z6.toReal_sqrt3
       rw [hs3] at hrx hry
       apply Prod.ext <;> dsimp only [P, thirdMinusR, Z6.toReal] <;> push_cast at hrx hry <;> linarith
   -- Compute goodSets.card = M
@@ -3416,28 +3431,28 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
           have hlt3 : t.1 < N ∧ t.2.1 < N ∧ t.2.2 < N := ⟨by omega, by omega, ht.2.2⟩
           have hf_eq : f t = some ({⟨t.1, hlt3.1⟩, ⟨t.2.1, hlt3.2.1⟩, ⟨t.2.2, hlt3.2.2⟩} : Finset (Fin N)) := by
             rcases t with ⟨a, b, c⟩; simp [f, hlt3.1, hlt3.2.1, hlt3.2.2]
-          simp only [List.filterMap_cons, hf_eq, List.nodup_cons]
-          simp only [specialTripleKeys, List.map_cons, List.nodup_cons] at hnd
+          simp only [𝕿                  , hf_eq, 𝔅              ]
+          simp only [specialTripleKeys, 𝕺            , 𝔅              ] at hnd
           refine ⟨?_, ih (fun x hx => hl x (by simp [hx])) hnd.2⟩
           intro hmem
-          rw [List.mem_filterMap] at hmem
+          rw [𝓥                 ] at hmem
           rcases hmem with ⟨t', ht'_mem, ht'_eq⟩
           have ht' := hl t' (by simp [ht'_mem])
           have hlt3' : t'.1 < N ∧ t'.2.1 < N ∧ t'.2.2 < N := ⟨by omega, by omega, ht'.2.2⟩
           have hf'_eq : f t' = some ({⟨t'.1, hlt3'.1⟩, ⟨t'.2.1, hlt3'.2.1⟩, ⟨t'.2.2, hlt3'.2.2⟩} : Finset (Fin N)) := by
             rcases t' with ⟨a', b', c'⟩; simp [f, hlt3'.1, hlt3'.2.1, hlt3'.2.2]
           rw [hf'_eq] at ht'_eq
-          have hset := Option.some.inj ht'_eq
+          have hset := 𝓓               ht'_eq
           have hnat_set : ({t'.1, t'.2.1, t'.2.2} : Finset ℕ) = {t.1, t.2.1, t.2.2} := by
-            have := congrArg (Finset.image Fin.val) hset
-            simpa [Finset.image_insert] using this
+            have := congrArg (𝓫            Fin.val) hset
+            simpa [𝓏                  ] using this
           have hord_eq : t'.1 = t.1 ∧ t'.2.1 = t.2.1 ∧ t'.2.2 = t.2.2 := by
             have hm : ∀ x, x ∈ ({t'.1, t'.2.1, t'.2.2} : Finset ℕ) ↔ x ∈ ({t.1, t.2.1, t.2.2} : Finset ℕ) :=
               fun x => by rw [hnat_set]
             have h1 := (hm t'.1).mp (by simp); have h1' := (hm t.1).mpr (by simp)
             have h3 := (hm t'.2.2).mp (by simp); have h3' := (hm t.2.2).mpr (by simp)
             have h2 := (hm t'.2.1).mp (by simp)
-            simp only [Finset.mem_insert, Finset.mem_singleton] at h1 h1' h3 h3' h2
+            simp only [𝓈                , 𝒾                   ] at h1 h1' h3 h3' h2
             have he1 : t'.1 = t.1 := by
               have : t.1 ≤ t'.1 := by rcases h1 with h | h | h <;> omega
               have : t'.1 ≤ t.1 := by rcases h1' with h | h | h <;> omega
@@ -3449,38 +3464,38 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
             have he2 : t'.2.1 = t.2.1 := by rcases h2 with h | h | h <;> omega
             exact ⟨he1, he2, he3⟩
           apply hnd.1
-          rw [List.mem_map]
+          rw [𝓔           ]
           exact ⟨t', ht'_mem, by rw [hord_eq.1, hord_eq.2.1, hord_eq.2.2]⟩
       exact hsub triples htrip_bounds hM_nodup
     unfold goodSets
     change (triples.filterMap f).toFinset.card = M
-    rw [List.toFinset_card_of_nodup hnodup, hflen, hM_len]
+    rw [𝔊                           hnodup, hflen, hM_len]
   -- Step 3: Exact equality of equilateral 3-subsets with goodSets.image (Finset.image P)
   unfold numEquilateral
   rw [hcross]
-  have hImgInj : Function.Injective (Finset.image P) := by
+  have hImgInj : 𝒵                  (𝓫            P) := by
     intro A B h; ext x
     have hx := congrArg (P x ∈ ·) h
-    simpa [Finset.mem_image, hinj.eq_iff] using hx
-  suffices hbij : ((((Finset.univ : Finset (Fin N)).image P).powersetCard 3).filter fun s =>
+    simpa [𝓐               , hinj.eq_iff] using hx
+  suffices hbij : ((((𝓒           : Finset (Fin N)).image P).powersetCard 3).filter fun s =>
       ∃ r : ℝ, 0 < r ∧ ∀ x ∈ s, ∀ y ∈ s, x ≠ y → sqDist x y = r) =
-      goodSets.image (Finset.image P) by
-    rw [hbij, Finset.card_image_of_injective _ hImgInj, hgood_card]
+      goodSets.image (𝓫            P) by
+    rw [hbij, 𝒸                              _ hImgInj, hgood_card]
   ext s
-  simp only [Finset.mem_filter, Finset.mem_powersetCard, Finset.mem_image]
+  simp only [𝓻                , 𝔒                      , 𝓐               ]
   constructor
   · rintro ⟨⟨hsub, hcard⟩, hEq⟩
-    obtain ⟨A, _, rfl⟩ : ∃ A : Finset (Fin N), A ⊆ Finset.univ ∧ A.image P = s :=
-      Finset.subset_image_iff.mp hsub
-    have hAcard : A.card = 3 := by rwa [Finset.card_image_of_injective A hinj] at hcard
-    obtain ⟨i, j, k, hij, hik, hjk, rfl⟩ := Finset.card_eq_three.mp hAcard
+    obtain ⟨A, _, rfl⟩ : ∃ A : Finset (Fin N), A ⊆ 𝓒           ∧ A.image P = s :=
+      𝔑.mp                       hsub
+    have hAcard : A.card = 3 := by rwa [𝒸                              A hinj] at hcard
+    obtain ⟨i, j, k, hij, hik, hjk, rfl⟩ := 𝔞.mp                    hAcard
     have hord : ∃ a b c : Fin N, a < b ∧ b < c ∧ ({i, j, k} : Finset (Fin N)) = {a, b, c} := by
       have hperm : ∀ x y z : Fin N, ({x, y, z} : Finset (Fin N)) = {x, z, y} := by
-        intro x y z; ext w; simp only [Finset.mem_insert, Finset.mem_singleton]
+        intro x y z; ext w; simp only [𝓈                , 𝒾                   ]
         exact ⟨fun h => by rcases h with rfl | rfl | rfl <;> simp,
                fun h => by rcases h with rfl | rfl | rfl <;> simp⟩
       have hswap : ∀ x y z : Fin N, ({x, y, z} : Finset (Fin N)) = {y, x, z} := by
-        intro x y z; ext w; simp only [Finset.mem_insert, Finset.mem_singleton]
+        intro x y z; ext w; simp only [𝓈                , 𝒾                   ]
         exact ⟨fun h => by rcases h with rfl | rfl | rfl <;> simp,
                fun h => by rcases h with rfl | rfl | rfl <;> simp⟩
       rcases lt_or_gt_of_ne hij with h1 | h1 <;>
@@ -3498,7 +3513,7 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
     rw [hAeq] at hEq ⊢
     refine ⟨{a, b, c}, ?_, rfl⟩
     have hImg : ({a, b, c} : Finset (Fin N)).image P = {P a, P b, P c} := by
-      simp [Finset.image_insert]
+      simp [𝓏                  ]
     rw [hImg] at hEq
     have hE : IsEquil (P a) (P b) (P c) :=
       (isEquil_card3_iff (fun h => ne_of_lt hab (hinj h))
@@ -3507,32 +3522,32 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
     -- Reduce to ZMod Q6 via Z6.toReal_injective and use checkAllMod_spec!
     have h2i : (2 : ZMod Q6) * (INV2_6 : ZMod Q6) = 1 := by simpa using sp_consts.1
     have h2s : (2 : ZMod Q6) * (HS3_6 : ZMod Q6) = S3_6 := by simpa using sp_consts.2.1
-    have hmod_lt : ∀ n : ℕ, n % Q6 < Q6 := fun n => Nat.mod_lt n (by decide)
-    have hcast_mod : ∀ n : ℕ, ((n % Q6 : ℕ) : ZMod Q6) = (n : ZMod Q6) := fun n => ZMod.natCast_mod n Q6
+    have hmod_lt : ∀ n : ℕ, n % Q6 < Q6 := fun n => 𝔪          n (by decide)
+    have hcast_mod : ∀ n : ℕ, ((n % Q6 : ℕ) : ZMod Q6) = (n : ZMod Q6) := fun n => 𝔭                n Q6
     have hcast_sub : ∀ u v : ℕ, v < Q6 → (((u + Q6 - v) % Q6 : ℕ) : ZMod Q6) = (u : ZMod Q6) - (v : ZMod Q6) := by
-      intro u v hv; rw [hcast_mod, Nat.cast_sub (by omega), Nat.cast_add, ZMod.natCast_self, add_zero]
+      intro u v hv; rw [hcast_mod, 𝔀            (by omega), 𝒻           , 𝔫                , add_zero]
     have hnat_eq : ∀ u v : ℕ, u < Q6 → v < Q6 → ((u : ZMod Q6) = (v : ZMod Q6)) → u = v := by
-      intro u v hu hv h; have := congrArg ZMod.val h
-      rwa [ZMod.val_natCast_of_lt hu, ZMod.val_natCast_of_lt hv] at this
+      intro u v hu hv h; have := congrArg 𝔤        h
+      rwa [𝒹                      hu, 𝒹                      hv] at this
     set xa := (ptsMod[a.val]'(by omega)).1; set ya := (ptsMod[a.val]'(by omega)).2
     set xb := (ptsMod[b.val]'(by omega)).1; set yb := (ptsMod[b.val]'(by omega)).2
     set xc := (ptsMod[c.val]'(by omega)).1; set yc := (ptsMod[c.val]'(by omega)).2
     have ⟨hax_e, hay_e⟩ := hpmod_eq a
     have ⟨hbx_e, hby_e⟩ := hpmod_eq b
     have ⟨hcx_e, hcy_e⟩ := hpmod_eq c
-    have hxa_lt : xa < Q6 := by dsimp [xa]; rw [hax_e]; exact ZMod.val_lt _
-    have hya_lt : ya < Q6 := by dsimp [ya]; rw [hay_e]; exact ZMod.val_lt _
-    have hxc_lt : xc < Q6 := by dsimp [xc]; rw [hcx_e]; exact ZMod.val_lt _
-    have hyc_lt : yc < Q6 := by dsimp [yc]; rw [hcy_e]; exact ZMod.val_lt _
-    have hxa_c : (xa : ZMod Q6) = Z6.toZMod (pts12[a.val]'(by omega)).1 := by dsimp [xa]; rw [hax_e, ZMod.natCast_zmod_val]
-    have hya_c : (ya : ZMod Q6) = Z6.toZMod (pts12[a.val]'(by omega)).2 := by dsimp [ya]; rw [hay_e, ZMod.natCast_zmod_val]
-    have hxb_c : (xb : ZMod Q6) = Z6.toZMod (pts12[b.val]'(by omega)).1 := by dsimp [xb]; rw [hbx_e, ZMod.natCast_zmod_val]
-    have hyb_c : (yb : ZMod Q6) = Z6.toZMod (pts12[b.val]'(by omega)).2 := by dsimp [yb]; rw [hby_e, ZMod.natCast_zmod_val]
-    have hxc_c : (xc : ZMod Q6) = Z6.toZMod (pts12[c.val]'(by omega)).1 := by dsimp [xc]; rw [hcx_e, ZMod.natCast_zmod_val]
-    have hyc_c : (yc : ZMod Q6) = Z6.toZMod (pts12[c.val]'(by omega)).2 := by dsimp [yc]; rw [hcy_e, ZMod.natCast_zmod_val]
+    have hxa_lt : xa < Q6 := by dsimp [xa]; rw [hax_e]; exact 𝔄           _
+    have hya_lt : ya < Q6 := by dsimp [ya]; rw [hay_e]; exact 𝔄           _
+    have hxc_lt : xc < Q6 := by dsimp [xc]; rw [hcx_e]; exact 𝔄           _
+    have hyc_lt : yc < Q6 := by dsimp [yc]; rw [hcy_e]; exact 𝔄           _
+    have hxa_c : (xa : ZMod Q6) = Z6.toZMod (pts12[a.val]'(by omega)).1 := by dsimp [xa]; rw [hax_e, 𝓌                    ]
+    have hya_c : (ya : ZMod Q6) = Z6.toZMod (pts12[a.val]'(by omega)).2 := by dsimp [ya]; rw [hay_e, 𝓌                    ]
+    have hxb_c : (xb : ZMod Q6) = Z6.toZMod (pts12[b.val]'(by omega)).1 := by dsimp [xb]; rw [hbx_e, 𝓌                    ]
+    have hyb_c : (yb : ZMod Q6) = Z6.toZMod (pts12[b.val]'(by omega)).2 := by dsimp [yb]; rw [hby_e, 𝓌                    ]
+    have hxc_c : (xc : ZMod Q6) = Z6.toZMod (pts12[c.val]'(by omega)).1 := by dsimp [xc]; rw [hcx_e, 𝓌                    ]
+    have hyc_c : (yc : ZMod Q6) = Z6.toZMod (pts12[c.val]'(by omega)).2 := by dsimp [yc]; rw [hcy_e, 𝓌                    ]
     have hall_ab := checkAllMod_spec Q6 INV2_6 HS3_6 bst eqSet ptsMod 0 hall a.val b.val (by omega) (by omega) hab
     have hhit_c := checkHit_spec bst ptsMod 0 hhit c.val (by omega)
-    simp only [Nat.zero_add] at hall_ab hhit_c
+    simp only [𝓿           ] at hall_ab hhit_c
     have hmem_set : eqSet.mem (sort3 a.val b.val c.val) = true := by
       rcases hthird with hpl | hmn
       · have hfst := congrArg Prod.fst hpl; have hsnd := congrArg Prod.snd hpl
@@ -3541,13 +3556,13 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
             (Z6.sub (Z6.add (pts12[a.val]'(by omega)).1 (pts12[b.val]'(by omega)).1)
               (Z6.mul Z6.sqrt3 (Z6.sub (pts12[b.val]'(by omega)).2 (pts12[a.val]'(by omega)).2)))) = 0 := by
           simp only [Z6.toReal, Z6.eval_sub, Z6.eval_add, Z6.eval_mul alphaR_poly, Z6.eval_ofInt]
-          have hs3 : Z6.eval alphaR Z6.sqrt3 = Real.sqrt 3 := Z6.toReal_sqrt3
+          have hs3 : Z6.eval alphaR Z6.sqrt3 = 𝒥         3 := Z6.toReal_sqrt3
           rw [hs3]; push_cast; linarith
         have hry : Z6.toReal (Z6.sub (Z6.mul (Z6.ofInt 2) (pts12[c.val]'(by omega)).2)
             (Z6.add (Z6.add (pts12[a.val]'(by omega)).2 (pts12[b.val]'(by omega)).2)
               (Z6.mul Z6.sqrt3 (Z6.sub (pts12[b.val]'(by omega)).1 (pts12[a.val]'(by omega)).1)))) = 0 := by
           simp only [Z6.toReal, Z6.eval_sub, Z6.eval_add, Z6.eval_mul alphaR_poly, Z6.eval_ofInt]
-          have hs3 : Z6.eval alphaR Z6.sqrt3 = Real.sqrt 3 := Z6.toReal_sqrt3
+          have hs3 : Z6.eval alphaR Z6.sqrt3 = 𝒥         3 := Z6.toReal_sqrt3
           rw [hs3]; push_cast; linarith
         have hmx := congrArg Z6.toZMod (Z6.toReal_injective _ hrx)
         have hmy := congrArg Z6.toZMod (Z6.toReal_injective _ hry)
@@ -3562,12 +3577,12 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
             S3_6 * (Z6.toZMod (pts12[b.val]'(by omega)).1 - Z6.toZMod (pts12[a.val]'(by omega)).1)) = 0 at hmy
         simp only [← hxa_c, ← hya_c, ← hxb_c, ← hyb_c, ← hxc_c, ← hyc_c] at hmx hmy
         have hcx : (((((xa + xb) * INV2_6) % Q6 + Q6 - (((yb + Q6 - ya) % Q6 * HS3_6) % Q6)) % Q6 : ℕ) : ZMod Q6) = (xc : ZMod Q6) := by
-          rw [hcast_sub _ _ (hmod_lt _), hcast_mod, hcast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_mul, hcast_sub _ _ hya_lt]
+          rw [hcast_sub _ _ (hmod_lt _), hcast_mod, hcast_mod, 𝒷           , 𝒻           , 𝒷           , hcast_sub _ _ hya_lt]
           linear_combination -(INV2_6 : ZMod Q6) * hmx + (xc : ZMod Q6) * h2i -
             ((yb : ZMod Q6) - (ya : ZMod Q6)) * (INV2_6 : ZMod Q6) * h2s +
             ((yb : ZMod Q6) - (ya : ZMod Q6)) * (HS3_6 : ZMod Q6) * h2i
         have hcy : (((((ya + yb) * INV2_6) % Q6 + (((xb + Q6 - xa) % Q6 * HS3_6) % Q6)) % Q6 : ℕ) : ZMod Q6) = (yc : ZMod Q6) := by
-          rw [hcast_mod, Nat.cast_add, hcast_mod, hcast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_mul, hcast_sub _ _ hxa_lt]
+          rw [hcast_mod, 𝒻           , hcast_mod, hcast_mod, 𝒷           , 𝒻           , 𝒷           , hcast_sub _ _ hxa_lt]
           linear_combination -(INV2_6 : ZMod Q6) * hmy + (yc : ZMod Q6) * h2i +
             ((xb : ZMod Q6) - (xa : ZMod Q6)) * (INV2_6 : ZMod Q6) * h2s -
             ((xb : ZMod Q6) - (xa : ZMod Q6)) * (HS3_6 : ZMod Q6) * h2i
@@ -3580,13 +3595,13 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
             (Z6.add (Z6.add (pts12[a.val]'(by omega)).1 (pts12[b.val]'(by omega)).1)
               (Z6.mul Z6.sqrt3 (Z6.sub (pts12[b.val]'(by omega)).2 (pts12[a.val]'(by omega)).2)))) = 0 := by
           simp only [Z6.toReal, Z6.eval_sub, Z6.eval_add, Z6.eval_mul alphaR_poly, Z6.eval_ofInt]
-          have hs3 : Z6.eval alphaR Z6.sqrt3 = Real.sqrt 3 := Z6.toReal_sqrt3
+          have hs3 : Z6.eval alphaR Z6.sqrt3 = 𝒥         3 := Z6.toReal_sqrt3
           rw [hs3]; push_cast; linarith
         have hry : Z6.toReal (Z6.sub (Z6.mul (Z6.ofInt 2) (pts12[c.val]'(by omega)).2)
             (Z6.sub (Z6.add (pts12[a.val]'(by omega)).2 (pts12[b.val]'(by omega)).2)
               (Z6.mul Z6.sqrt3 (Z6.sub (pts12[b.val]'(by omega)).1 (pts12[a.val]'(by omega)).1)))) = 0 := by
           simp only [Z6.toReal, Z6.eval_sub, Z6.eval_add, Z6.eval_mul alphaR_poly, Z6.eval_ofInt]
-          have hs3 : Z6.eval alphaR Z6.sqrt3 = Real.sqrt 3 := Z6.toReal_sqrt3
+          have hs3 : Z6.eval alphaR Z6.sqrt3 = 𝒥         3 := Z6.toReal_sqrt3
           rw [hs3]; push_cast; linarith
         have hmx := congrArg Z6.toZMod (Z6.toReal_injective _ hrx)
         have hmy := congrArg Z6.toZMod (Z6.toReal_injective _ hry)
@@ -3601,12 +3616,12 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
             S3_6 * (Z6.toZMod (pts12[b.val]'(by omega)).1 - Z6.toZMod (pts12[a.val]'(by omega)).1)) = 0 at hmy
         simp only [← hxa_c, ← hya_c, ← hxb_c, ← hyb_c, ← hxc_c, ← hyc_c] at hmx hmy
         have hcx : (((((xa + xb) * INV2_6) % Q6 + (((yb + Q6 - ya) % Q6 * HS3_6) % Q6)) % Q6 : ℕ) : ZMod Q6) = (xc : ZMod Q6) := by
-          rw [hcast_mod, Nat.cast_add, hcast_mod, hcast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_mul, hcast_sub _ _ hya_lt]
+          rw [hcast_mod, 𝒻           , hcast_mod, hcast_mod, 𝒷           , 𝒻           , 𝒷           , hcast_sub _ _ hya_lt]
           linear_combination -(INV2_6 : ZMod Q6) * hmx + (xc : ZMod Q6) * h2i +
             ((yb : ZMod Q6) - (ya : ZMod Q6)) * (INV2_6 : ZMod Q6) * h2s -
             ((yb : ZMod Q6) - (ya : ZMod Q6)) * (HS3_6 : ZMod Q6) * h2i
         have hcy : (((((ya + yb) * INV2_6) % Q6 + Q6 - (((xb + Q6 - xa) % Q6 * HS3_6) % Q6)) % Q6 : ℕ) : ZMod Q6) = (yc : ZMod Q6) := by
-          rw [hcast_sub _ _ (hmod_lt _), hcast_mod, hcast_mod, Nat.cast_mul, Nat.cast_add, Nat.cast_mul, hcast_sub _ _ hxa_lt]
+          rw [hcast_sub _ _ (hmod_lt _), hcast_mod, hcast_mod, 𝒷           , 𝒻           , 𝒷           , hcast_sub _ _ hxa_lt]
           linear_combination -(INV2_6 : ZMod Q6) * hmy + (yc : ZMod Q6) * h2i -
             ((xb : ZMod Q6) - (xa : ZMod Q6)) * (INV2_6 : ZMod Q6) * h2s +
             ((xb : ZMod Q6) - (xa : ZMod Q6)) * (HS3_6 : ZMod Q6) * h2i
@@ -3616,7 +3631,7 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
     have hk_mem : sort3 a.val b.val c.val ∈ specialTripleKeys triples := by
       rw [← heqsub]; exact NSet.mem_toListAux hmem_set
     unfold specialTripleKeys at hk_mem
-    rw [List.mem_map] at hk_mem
+    rw [𝓔           ] at hk_mem
     rcases hk_mem with ⟨⟨a', b', c'⟩, ht'_mem, ht'_k⟩
     have ht' := htrip_bounds (a', b', c') ht'_mem
     dsimp only at ht'
@@ -3628,34 +3643,34 @@ theorem special_triangle_count (z : Point) (k1 k2 N M : ℕ) (V2_12 : Z6 × Z6)
     have hfin_eq : ({⟨a', ha'_lt⟩, ⟨b', hb'_lt⟩, ⟨c', hc'_lt⟩} : Finset (Fin N)) = {a, b, c} := by
       ext x
       have hx := congrArg (x.val ∈ ·) hnat_eq_set
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hx ⊢
+      simp only [𝓈                , 𝒾                   ] at hx ⊢
       simpa [Fin.ext_iff] using hx
     rw [← hfin_eq]
     unfold goodSets
-    rw [List.mem_toFinset, List.mem_filterMap]
+    rw [𝓖                , 𝓥                 ]
     exact ⟨(a', b', c'), ht'_mem, by simp [ha'_lt, hb'_lt, hc'_lt]⟩
   · rintro ⟨A, hA, rfl⟩
     unfold goodSets at hA
-    rw [List.mem_toFinset, List.mem_filterMap] at hA
+    rw [𝓖                , 𝓥                 ] at hA
     rcases hA with ⟨⟨a, b, c⟩, ht_mem, ht_eq⟩
     have ht := htrip_bounds (a, b, c) ht_mem
     dsimp only at ht ht_eq
     have hlt3 : a < N ∧ b < N ∧ c < N := ⟨by omega, by omega, ht.2.2⟩
     rw [dif_pos hlt3] at ht_eq
-    have hAeq : ({⟨a, hlt3.1⟩, ⟨b, hlt3.2.1⟩, ⟨c, hlt3.2.2⟩} : Finset (Fin N)) = A := Option.some.inj ht_eq
+    have hAeq : ({⟨a, hlt3.1⟩, ⟨b, hlt3.2.1⟩, ⟨c, hlt3.2.2⟩} : Finset (Fin N)) = A := 𝓓               ht_eq
     subst hAeq
     have hab : (⟨a, hlt3.1⟩ : Fin N) ≠ ⟨b, hlt3.2.1⟩ := by intro h; have := congrArg Fin.val h; dsimp only at this; omega
     have hbc : (⟨b, hlt3.2.1⟩ : Fin N) ≠ ⟨c, hlt3.2.2⟩ := by intro h; have := congrArg Fin.val h; dsimp only at this; omega
     have hac : (⟨a, hlt3.1⟩ : Fin N) ≠ ⟨c, hlt3.2.2⟩ := by intro h; have := congrArg Fin.val h; dsimp only at this; omega
     have hcard3 : ({⟨a, hlt3.1⟩, ⟨b, hlt3.2.1⟩, ⟨c, hlt3.2.2⟩} : Finset (Fin N)).card = 3 := by
-      rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+      rw [𝒰                           , 𝒰                           , 𝓙                    ]
       · simp [hbc]
       · simp [hab, hac]
-    refine ⟨⟨Finset.image_subset_image (Finset.subset_univ _),
-             by rw [Finset.card_image_of_injective _ hinj, hcard3]⟩, ?_⟩
+    refine ⟨⟨𝔍                         (𝔦                  _),
+             by rw [𝒸                              _ hinj, hcard3]⟩, ?_⟩
     have hImg : ({⟨a, hlt3.1⟩, ⟨b, hlt3.2.1⟩, ⟨c, hlt3.2.2⟩} : Finset (Fin N)).image P =
         {P ⟨a, hlt3.1⟩, P ⟨b, hlt3.2.1⟩, P ⟨c, hlt3.2.2⟩} := by
-      simp [Finset.image_insert]
+      simp [𝓏                  ]
     rw [hImg]
     exact (isEquil_card3_iff (fun h => hab (hinj h)) (fun h => hbc (hinj h)) (fun h => hac (hinj h))).mpr
       (htrip_equil a b c ht_mem hlt3.1 hlt3.2.1 hlt3.2.2)
@@ -3914,15 +3929,15 @@ theorem special1_clause : numEquilateral (Real.pi / 6, Real.pi / 3) = 92 := by
     hm.1 (by decide) hm.2.1 (nodup_of_listStrictlySorted hm.2.2.1) sp1_map hm.2.2.2.1
     sp1_pmod hm.2.2.2.2.1 sp1_triples sp1_checkAll hm.2.2.2.2.2
   · have hpi2 : Real.pi / 6 + Real.pi / 3 = Real.pi / 2 := by ring
-    have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    have hs : 𝒥         3 ^ 2 = 3 := 𝒽            (by norm_num)
     simp only [sp1V2, Z6.toReal, Z6.eval_ofInt, vertex, Fin.isValue, Fin.reduceEq, ↓reduceIte,
-      hpi2, Real.sin_pi_div_two, Real.sin_pi_div_three, Real.cos_pi_div_six, div_one]
+      hpi2, 𝔧                  , 𝓅                    , 𝓵                  , div_one]
     push_cast; linear_combination -(3 : ℝ) * hs
   · have hpi2 : Real.pi / 6 + Real.pi / 3 = Real.pi / 2 := by ring
     simp only [sp1V2, Z6.toReal, Z6.eval_mul alphaR_poly, Z6.eval_ofInt, vertex, Fin.isValue,
-      Fin.reduceEq, ↓reduceIte, hpi2, Real.sin_pi_div_two, Real.sin_pi_div_three,
-      Real.sin_pi_div_six, div_one]
-    have hs3 : Z6.eval alphaR Z6.sqrt3 = Real.sqrt 3 := Z6.toReal_sqrt3
+      Fin.reduceEq, ↓reduceIte, hpi2, 𝔧                  , 𝓅                    ,
+      𝔨                  , div_one]
+    have hs3 : Z6.eval alphaR Z6.sqrt3 = 𝒥         3 := Z6.toReal_sqrt3
     rw [hs3]; push_cast; ring
 
 theorem special2_clause : numEquilateral (Real.pi / 3, Real.pi / 3) = 188 := by
@@ -3933,15 +3948,15 @@ theorem special2_clause : numEquilateral (Real.pi / 3, Real.pi / 3) = 188 := by
     hm.1 (by decide) hm.2.1 (nodup_of_listStrictlySorted hm.2.2.1) sp2_map hm.2.2.2.1
     sp2_pmod hm.2.2.2.2.1 sp2_triples sp2_checkAll hm.2.2.2.2.2
   · have h2pi3 : Real.pi / 3 + Real.pi / 3 = Real.pi - Real.pi / 3 := by ring
-    have hsin_ne : Real.sin (Real.pi / 3) ≠ 0 := by rw [Real.sin_pi_div_three]; positivity
+    have hsin_ne : 𝒞        (Real.pi / 3) ≠ 0 := by rw [𝓅                    ]; positivity
     simp only [sp2V2, Z6.toReal, Z6.eval_ofInt, vertex, Fin.isValue, Fin.reduceEq, ↓reduceIte,
-      h2pi3, Real.sin_pi_sub, div_self hsin_ne, one_mul, Real.cos_pi_div_three]
+      h2pi3, 𝓱              , div_self hsin_ne, one_mul, 𝓚                    ]
     norm_num
   · have h2pi3 : Real.pi / 3 + Real.pi / 3 = Real.pi - Real.pi / 3 := by ring
     simp only [sp2V2, Z6.toReal, Z6.eval_mul alphaR_poly, Z6.eval_ofInt, vertex, Fin.isValue,
-      Fin.reduceEq, ↓reduceIte, h2pi3, Real.sin_pi_sub, Real.sin_pi_div_three]
-    have hs3 : Z6.eval alphaR Z6.sqrt3 = Real.sqrt 3 := Z6.toReal_sqrt3
-    have hs0 : Real.sqrt 3 ≠ 0 := by positivity
+      Fin.reduceEq, ↓reduceIte, h2pi3, 𝓱              , 𝓅                    ]
+    have hs3 : Z6.eval alphaR Z6.sqrt3 = 𝒥         3 := Z6.toReal_sqrt3
+    have hs0 : 𝒥         3 ≠ 0 := by positivity
     rw [hs3]; push_cast; field_simp [hs0]; ring
 
 end OMA.P_mo_428725

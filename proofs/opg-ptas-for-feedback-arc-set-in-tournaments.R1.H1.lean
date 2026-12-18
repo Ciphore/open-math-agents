@@ -1,4 +1,14 @@
 import OMAReductions.R_opg_ptas_for_feedback_arc_set_in_tournaments_R1
+open Bool renaming false_eq_true → 𝓜
+open Finite renaming of_injective → 𝓐,injective_iff_bijective → 𝔒
+open Finset renaming univ → 𝒥,mem_filter → 𝒦,mem_univ → 𝒪,card_union_of_disjoint → 𝓅,disjoint_left → 𝓆,mem_union → 𝓍,mem_singleton → 𝓎,card_filter_le → 𝓔,notMem_empty → 𝓙,ssubset_iff_subset_ne → 𝓢,card_singleton → 𝓫,card_lt_card → 𝓭,card_filter → 𝓯,card_empty → 𝓱,card_bij → 𝓴,sum_union → 𝔅,sum_singleton → 𝔇,sum_empty → 𝔈,sum_const → 𝔉,sum_congr → 𝔊,sum_add_distrib → 𝔍,filter_subset → 𝔎,filter_eq_empty_iff → 𝔏,card_univ → 𝔐,card_eq_zero → 𝔑
+open Fintype renaming ofFinite → 𝓒,card_prod → 𝔃,card_fin → 𝔄
+open Function renaming update → 𝒜,update_of_ne → 𝒞,update_self → 𝒢,update_idem → 𝓪,comp_def → 𝓬,Injective → 𝔂
+open List renaming replicate_zero → 𝒩,append_assoc → 𝒬,ofFn → 𝒯,head?_nil → 𝒲,singleton_append → 𝒵,nil_append → 𝒷,tail_nil → 𝒸,replicate_succ' → 𝒹,replicate_succ → 𝒻,cons_append → 𝒽,reverse_cons → 𝒾,head?_cons → 𝒿,reverse_append → 𝓁,reverse_nil → 𝓂,length_cons → 𝓃,tail_cons → 𝓇,mem_cons_of_mem → 𝓈,length_reverse → 𝓊,mem_ofFn → 𝓋,mem_cons_self → 𝓌,take_append_drop → 𝓖,take_zero → 𝓗,drop_zero → 𝓘,length_append → 𝓛,append_nil → 𝓦,drop_drop → 𝓨,drop_eq_getElem_cons → 𝓩,reverse_reverse → 𝓮,length_flatten → 𝓰,replicate_add → 𝓲,flatMap_cons → 𝓳,length_drop → 𝓵,ext_getElem → 𝓶,length_nil → 𝓷,replicate → 𝓹,take_add → 𝓺,map_ofFn → 𝓻,map_cons → 𝓼,map_nil → 𝓽,map_id → 𝓾,take_succ_cons → 𝔓,take_replicate → 𝔔,sum_replicate → 𝔖,sum_ofFn → 𝔗,reverse_replicate → 𝔘,mem_reverse → 𝔙,mem_of_mem_take → 𝔚,mem_map → 𝔛,mem_flatten → 𝔜,map_take → 𝔞,length_take → 𝔟,length_replicate → 𝔡,length_ofFn → 𝔢,length_map → 𝔣,length → 𝔤,head?_drop → 𝔥,head?_append_of_ne_nil → 𝔦,getElem_ofFn → 𝔧,getElem_append_right → 𝔨,getElem_append_left → 𝔩,getElem?_eq_getElem → 𝔪,flatten_cons → 𝔫,flatten_append → 𝔬,drop_eq_nil_of_le → 𝔭,drop_append_of_le_length → 𝔮,drop_append → 𝔯
+open Nat renaming add_assoc → 𝒱,pow_le_pow_right → 𝒳,add_comm → 𝒴,mul_le_mul_right → 𝒶,zero_add → 𝓀,add_zero → 𝓉,le_succ → 𝓏,mul_le_mul_left → 𝓚,pos_of_ne_zero → 𝓠,strongRecOn → 𝓧,div_lt_self → 𝓸
+open Option renaming isSome_none → 𝒰,isSome_some → 𝓑,getD_some → 𝓓
+open Polynomial renaming X → 𝓣,C → 𝓥,eval_pow → 𝓿,eval_mul → 𝔀,eval_add → 𝔁
+
 
 namespace OMA.P_opg_ptas_for_feedback_arc_set_in_tournaments_R1_H1
 
@@ -9,7 +19,7 @@ open Turing Computability Equiv StateTransition
 /-! ### Section 1: Pure Combinatorial Algorithm (Borda Sort + Greedy Local Search) -/
 
 private def indeg {n : ℕ} (adj : Fin n → Fin n → Bool) (u : Fin n) : ℕ :=
-  (Finset.univ.filter (fun x : Fin n => adj x u = true)).card
+  (𝒥.filter           (fun x : Fin n => adj x u = true)).card
 
 private def bordaLt {n : ℕ} (adj : Fin n → Fin n → Bool) (w u : Fin n) : Prop :=
   indeg adj w < indeg adj u ∨ (indeg adj w = indeg adj u ∧ w < u)
@@ -44,40 +54,40 @@ private lemma bordaLt_trichotomy {n : ℕ} (adj : Fin n → Fin n → Bool) (a b
   · exact Or.inr (Or.inr (Or.inl hgt))
 
 private def bordaRankVal {n : ℕ} (adj : Fin n → Fin n → Bool) (u : Fin n) : ℕ :=
-  (Finset.univ.filter (fun w : Fin n => bordaLt adj w u)).card
+  (𝒥.filter           (fun w : Fin n => bordaLt adj w u)).card
 
 private lemma bordaRankVal_lt {n : ℕ} (adj : Fin n → Fin n → Bool) (u : Fin n) :
     bordaRankVal adj u < n := by
   unfold bordaRankVal
-  have hsub : Finset.univ.filter (fun w : Fin n => bordaLt adj w u) ⊂ Finset.univ := by
-    rw [Finset.ssubset_iff_subset_ne]
-    refine ⟨Finset.filter_subset _ _, ?_⟩
+  have hsub : 𝒥.filter           (fun w : Fin n => bordaLt adj w u) ⊂ 𝒥           := by
+    rw [𝓢                           ]
+    refine ⟨𝔎                    _ _, ?_⟩
     intro heq
-    have hu : u ∈ Finset.univ.filter (fun w : Fin n => bordaLt adj w u) := by
-      rw [heq]; exact Finset.mem_univ u
-    exact bordaLt_irrefl adj u (Finset.mem_filter.mp hu).2
-  simpa using Finset.card_lt_card hsub
+    have hu : u ∈ 𝒥.filter           (fun w : Fin n => bordaLt adj w u) := by
+      rw [heq]; exact 𝒪               u
+    exact bordaLt_irrefl adj u (𝒦.mp                 hu).2
+  simpa using 𝓭                   hsub
 
 private lemma bordaRankVal_strictMono {n : ℕ} (adj : Fin n → Fin n → Bool) {u v : Fin n}
     (huv : bordaLt adj u v) : bordaRankVal adj u < bordaRankVal adj v := by
   unfold bordaRankVal
-  apply Finset.card_lt_card
-  rw [Finset.ssubset_iff_subset_ne]
+  apply 𝓭                  
+  rw [𝓢                           ]
   refine ⟨?_, ?_⟩
   · intro w hw
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw ⊢
+    simp only [𝒦                , 𝒪              , true_and] at hw ⊢
     exact bordaLt_trans adj hw huv
   · intro heq
-    have hu : u ∈ Finset.univ.filter (fun w : Fin n => bordaLt adj w v) := by
+    have hu : u ∈ 𝒥.filter           (fun w : Fin n => bordaLt adj w v) := by
       simp [huv]
     rw [← heq] at hu
-    exact bordaLt_irrefl adj u (Finset.mem_filter.mp hu).2
+    exact bordaLt_irrefl adj u (𝒦.mp                 hu).2
 
 private def bordaRank {n : ℕ} (adj : Fin n → Fin n → Bool) (u : Fin n) : Fin n :=
   ⟨bordaRankVal adj u, bordaRankVal_lt adj u⟩
 
 private lemma bordaRank_injective {n : ℕ} (adj : Fin n → Fin n → Bool) :
-    Function.Injective (bordaRank adj) := by
+    𝔂                  (bordaRank adj) := by
   intro u v huv
   rcases bordaLt_trichotomy adj u v with hlt | heq | hgt
   · have := bordaRankVal_strictMono adj hlt
@@ -90,7 +100,7 @@ private lemma bordaRank_injective {n : ℕ} (adj : Fin n → Fin n → Bool) :
 
 private noncomputable def bordaPerm {n : ℕ} (adj : Fin n → Fin n → Bool) : Perm (Fin n) :=
   Equiv.ofBijective (bordaRank adj)
-    (Finite.injective_iff_bijective.mp (bordaRank_injective adj))
+    (𝔒.mp                              (bordaRank_injective adj))
 
 private lemma bordaPerm_apply {n : ℕ} (adj : Fin n → Fin n → Bool) (u : Fin n) :
     (bordaPerm adj u).val = bordaRankVal adj u := rfl
@@ -174,47 +184,47 @@ private lemma eq_movePerm_of_preserves_rel {n : ℕ} (π π' : Perm (Fin n)) (u 
   · have hrank1 := rank_eq_card_lt π' x
     have hrank2 := rank_eq_card_lt (movePerm π u (π' u)) x
     have hsplit : ∀ (σ : Perm (Fin n)),
-        (Finset.univ.filter (fun y : Fin n => σ y < σ x)).card =
-          (Finset.univ.filter (fun y : Fin n => y ≠ u ∧ σ y < σ x)).card +
+        (𝒥.filter           (fun y : Fin n => σ y < σ x)).card =
+          (𝒥.filter           (fun y : Fin n => y ≠ u ∧ σ y < σ x)).card +
           if σ u < σ x then 1 else 0 := by
       intro σ
       have hdisj : Disjoint
-          (Finset.univ.filter (fun y : Fin n => y ≠ u ∧ σ y < σ x))
-          (Finset.univ.filter (fun y : Fin n => y = u ∧ σ y < σ x)) := by
-        rw [Finset.disjoint_left]
+          (𝒥.filter           (fun y : Fin n => y ≠ u ∧ σ y < σ x))
+          (𝒥.filter           (fun y : Fin n => y = u ∧ σ y < σ x)) := by
+        rw [𝓆                   ]
         intro y hy1 hy2
-        exact (Finset.mem_filter.mp hy1).2.1 (Finset.mem_filter.mp hy2).2.1
+        exact (𝒦.mp                 hy1).2.1 (𝒦.mp                 hy2).2.1
       have hunion :
-          Finset.univ.filter (fun y : Fin n => y ≠ u ∧ σ y < σ x) ∪
-          Finset.univ.filter (fun y : Fin n => y = u ∧ σ y < σ x) =
-          Finset.univ.filter (fun y : Fin n => σ y < σ x) := by
+          𝒥.filter           (fun y : Fin n => y ≠ u ∧ σ y < σ x) ∪
+          𝒥.filter           (fun y : Fin n => y = u ∧ σ y < σ x) =
+          𝒥.filter           (fun y : Fin n => σ y < σ x) := by
         ext y
-        simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
+        simp only [𝓍               , 𝒦                , 𝒪              , true_and]
         tauto
-      rw [← hunion, Finset.card_union_of_disjoint hdisj]
+      rw [← hunion, 𝓅                             hdisj]
       congr 1
       by_cases hu : σ u < σ x
       · rw [if_pos hu]
-        have hsing : Finset.univ.filter (fun y : Fin n => y = u ∧ σ y < σ x) = {u} := by
+        have hsing : 𝒥.filter           (fun y : Fin n => y = u ∧ σ y < σ x) = {u} := by
           ext y
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+          simp only [𝒦                , 𝒪              , true_and, 𝓎                   ]
           constructor
           · exact fun h => h.1
           · intro h; subst h; exact ⟨rfl, hu⟩
-        rw [hsing, Finset.card_singleton]
+        rw [hsing, 𝓫                    ]
       · rw [if_neg hu]
-        have hemp : Finset.univ.filter (fun y : Fin n => y = u ∧ σ y < σ x) = ∅ := by
+        have hemp : 𝒥.filter           (fun y : Fin n => y = u ∧ σ y < σ x) = ∅ := by
           ext y
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+          simp only [𝒦                , 𝒪              , true_and, 𝓙                  , iff_false]
           rintro ⟨rfl, h⟩
           exact hu h
-        rw [hemp, Finset.card_empty]
+        rw [hemp, 𝓱                ]
     have hsame_other :
-        (Finset.univ.filter (fun y : Fin n => y ≠ u ∧ π' y < π' x)).card =
-        (Finset.univ.filter (fun y : Fin n => y ≠ u ∧ movePerm π u (π' u) y < movePerm π u (π' u) x)).card := by
+        (𝒥.filter           (fun y : Fin n => y ≠ u ∧ π' y < π' x)).card =
+        (𝒥.filter           (fun y : Fin n => y ≠ u ∧ movePerm π u (π' u) y < movePerm π u (π' u) x)).card := by
       congr 1
       ext y
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      simp only [𝒦                , 𝒪              , true_and]
       exact ⟨fun ⟨hy, h⟩ => ⟨hy, (hlt_eq y x hy hxu).mp h⟩,
              fun ⟨hy, h⟩ => ⟨hy, (hlt_eq y x hy hxu).mpr h⟩⟩
     have hrank_eq_m :
@@ -255,21 +265,21 @@ private def newCostAt {n : ℕ} (adj : Fin n → Fin n → Bool) (π : Perm (Fin
 private lemma cost_eq_sum_outside_add_at {n : ℕ} (adj : Fin n → Fin n → Bool)
     (π : Perm (Fin n)) (u : Fin n) :
     cost adj π =
-      ((Finset.univ : Finset (Fin n × Fin n)).filter
+      ((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => e.1 ≠ u ∧ e.2 ≠ u ∧ adj e.1 e.2 = true ∧ π e.2 < π e.1)).card +
       oldCostAt adj π u := by
   unfold cost oldCostAt
   have hpart :
-      ((Finset.univ : Finset (Fin n × Fin n)).filter
+      ((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => adj e.1 e.2 = true ∧ π e.2 < π e.1)) =
-      ((Finset.univ : Finset (Fin n × Fin n)).filter
+      ((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => e.1 ≠ u ∧ e.2 ≠ u ∧ adj e.1 e.2 = true ∧ π e.2 < π e.1)) ∪
-      (((Finset.univ : Finset (Fin n × Fin n)).filter
+      (((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => e.1 = u ∧ e.2 ≠ u ∧ adj e.1 e.2 = true ∧ π e.2 < π e.1)) ∪
-       ((Finset.univ : Finset (Fin n × Fin n)).filter
+       ((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => e.1 ≠ u ∧ e.2 = u ∧ adj e.1 e.2 = true ∧ π e.2 < π e.1))) := by
     ext ⟨x, y⟩
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]
+    simp only [𝒦                , 𝒪              , true_and, 𝓍               ]
     constructor
     · rintro ⟨ha, hlt⟩
       by_cases hx : x = u <;> by_cases hy : y = u
@@ -279,54 +289,54 @@ private lemma cost_eq_sum_outside_add_at {n : ℕ} (adj : Fin n → Fin n → Bo
       · exact Or.inl ⟨hx, hy, ha, hlt⟩
     · rintro (⟨_, _, ha, hlt⟩ | ⟨_, _, ha, hlt⟩ | ⟨_, _, ha, hlt⟩) <;> exact ⟨ha, hlt⟩
   have hd1 : Disjoint
-      ((Finset.univ : Finset (Fin n × Fin n)).filter
+      ((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => e.1 ≠ u ∧ e.2 ≠ u ∧ adj e.1 e.2 = true ∧ π e.2 < π e.1))
-      (((Finset.univ : Finset (Fin n × Fin n)).filter
+      (((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => e.1 = u ∧ e.2 ≠ u ∧ adj e.1 e.2 = true ∧ π e.2 < π e.1)) ∪
-       ((Finset.univ : Finset (Fin n × Fin n)).filter
+       ((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => e.1 ≠ u ∧ e.2 = u ∧ adj e.1 e.2 = true ∧ π e.2 < π e.1))) := by
-    rw [Finset.disjoint_left]
+    rw [𝓆                   ]
     intro ⟨x, y⟩ h1 h2
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union] at h1 h2
+    simp only [𝒦                , 𝒪              , true_and, 𝓍               ] at h1 h2
     rcases h2 with ⟨rfl, _⟩ | ⟨_, rfl, _⟩
     · exact h1.1 rfl
     · exact h1.2.1 rfl
   have hd2 : Disjoint
-      ((Finset.univ : Finset (Fin n × Fin n)).filter
+      ((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => e.1 = u ∧ e.2 ≠ u ∧ adj e.1 e.2 = true ∧ π e.2 < π e.1))
-      ((Finset.univ : Finset (Fin n × Fin n)).filter
+      ((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => e.1 ≠ u ∧ e.2 = u ∧ adj e.1 e.2 = true ∧ π e.2 < π e.1)) := by
-    rw [Finset.disjoint_left]
+    rw [𝓆                   ]
     intro ⟨x, y⟩ h1 h2
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2
+    simp only [𝒦                , 𝒪              , true_and] at h1 h2
     exact h2.1 h1.1
-  rw [hpart, Finset.card_union_of_disjoint hd1, Finset.card_union_of_disjoint hd2,
-    Finset.sum_add_distrib]
+  rw [hpart, 𝓅                             hd1, 𝓅                             hd2,
+    𝔍                     ]
   congr 1
   congr 1
-  · rw [← Finset.card_filter]
-    refine Finset.card_bij (fun e _ => e.2) ?_ ?_ ?_
+  · rw [← 𝓯                 ]
+    refine 𝓴               (fun e _ => e.2) ?_ ?_ ?_
     · intro ⟨x, y⟩ h
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h ⊢
+      simp only [𝒦                , 𝒪              , true_and] at h ⊢
       rcases h with ⟨rfl, hy, ha, hlt⟩
       exact ⟨hy, hlt, ha⟩
     · intro ⟨x₁, y₁⟩ h₁ ⟨x₂, y₂⟩ h₂ heq
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h₁ h₂
+      simp only [𝒦                , 𝒪              , true_and] at h₁ h₂
       exact Prod.ext (h₁.1.trans h₂.1.symm) heq
     · intro w hw
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw
+      simp only [𝒦                , 𝒪              , true_and] at hw
       exact ⟨(u, w), by simp [hw.1, hw.2.1, hw.2.2], rfl⟩
-  · rw [← Finset.card_filter]
-    refine Finset.card_bij (fun e _ => e.1) ?_ ?_ ?_
+  · rw [← 𝓯                 ]
+    refine 𝓴               (fun e _ => e.1) ?_ ?_ ?_
     · intro ⟨x, y⟩ h
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h ⊢
+      simp only [𝒦                , 𝒪              , true_and] at h ⊢
       rcases h with ⟨hx, rfl, ha, hlt⟩
       exact ⟨hx, hlt, ha⟩
     · intro ⟨x₁, y₁⟩ h₁ ⟨x₂, y₂⟩ h₂ heq
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h₁ h₂
+      simp only [𝒦                , 𝒪              , true_and] at h₁ h₂
       exact Prod.ext heq (h₁.2.1.trans h₂.2.1.symm)
     · intro w hw
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw
+      simp only [𝒦                , 𝒪              , true_and] at hw
       exact ⟨(w, u), by simp [hw.1, hw.2.1, hw.2.2], rfl⟩
 
 private lemma cost_movePerm_delta {n : ℕ} (adj : Fin n → Fin n → Bool)
@@ -335,18 +345,18 @@ private lemma cost_movePerm_delta {n : ℕ} (adj : Fin n → Fin n → Bool)
   have h1 := cost_eq_sum_outside_add_at adj π u
   have h2 := cost_eq_sum_outside_add_at adj (movePerm π u r) u
   have hsame :
-      ((Finset.univ : Finset (Fin n × Fin n)).filter
+      ((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => e.1 ≠ u ∧ e.2 ≠ u ∧ adj e.1 e.2 = true ∧ movePerm π u r e.2 < movePerm π u r e.1)).card =
-      ((Finset.univ : Finset (Fin n × Fin n)).filter
+      ((𝒥           : Finset (Fin n × Fin n)).filter
         (fun e => e.1 ≠ u ∧ e.2 ≠ u ∧ adj e.1 e.2 = true ∧ π e.2 < π e.1)).card := by
     congr 1
     ext ⟨x, y⟩
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [𝒦                , 𝒪              , true_and]
     exact ⟨fun ⟨hx, hy, ha, hlt⟩ => ⟨hx, hy, ha, (movePerm_preserves_rel π u r y x hy hx).mp hlt⟩,
            fun ⟨hx, hy, ha, hlt⟩ => ⟨hx, hy, ha, (movePerm_preserves_rel π u r y x hy hx).mpr hlt⟩⟩
   have hnew : oldCostAt adj (movePerm π u r) u = newCostAt adj π u r := by
     unfold oldCostAt newCostAt
-    apply Finset.sum_congr rfl
+    apply 𝔊                rfl
     intro w _
     by_cases hwu : w = u
     · subst hwu; simp
@@ -532,23 +542,23 @@ private lemma localOptAux_find_none {n : ℕ} (adj : Fin n → Fin n → Bool)
 private lemma cost_le_sq {n : ℕ} (adj : Fin n → Fin n → Bool) (π : Perm (Fin n)) :
     cost adj π ≤ n * n := by
   unfold cost
-  calc ((Finset.univ : Finset (Fin n × Fin n)).filter _).card
-      ≤ (Finset.univ : Finset (Fin n × Fin n)).card := Finset.card_filter_le _ _
-    _ = n * n := by simp [Fintype.card_prod]
+  calc ((𝒥           : Finset (Fin n × Fin n)).filter _).card
+      ≤ (𝒥           : Finset (Fin n × Fin n)).card := 𝓔                     _ _
+    _ = n * n := by simp [𝔃                ]
 
 private noncomputable def localOpt {n : ℕ} (adj : Fin n → Fin n → Bool) : Perm (Fin n) :=
   localOptAux adj (n * n) (bordaPerm adj)
 
 noncomputable def locRank (input : Input) : List ℕ :=
-  List.ofFn (fun v : Fin input.1 => (localOpt input.2 v).val)
+  𝒯         (fun v : Fin input.1 => (localOpt input.2 v).val)
 
 lemma localOpt_spec (input : Input) :
     ∃ π_loc π_deg : Perm (Fin input.1),
-      locRank input = List.ofFn (fun v : Fin input.1 => (π_loc v).val) ∧
+      locRank input = 𝒯         (fun v : Fin input.1 => (π_loc v).val) ∧
       cost input.2 π_loc ≤ cost input.2 π_deg ∧
       (∀ u v : Fin input.1, π_deg u < π_deg v →
-        (Finset.univ.filter (fun x : Fin input.1 => input.2 x u = true)).card ≤
-        (Finset.univ.filter (fun x : Fin input.1 => input.2 x v = true)).card) ∧
+        (𝒥.filter           (fun x : Fin input.1 => input.2 x u = true)).card ≤
+        (𝒥.filter           (fun x : Fin input.1 => input.2 x v = true)).card) ∧
       ∀ (u : Fin input.1) (π' : Perm (Fin input.1)),
         (∀ x y : Fin input.1, x ≠ u → y ≠ u → (π' x < π' y ↔ π_loc x < π_loc y)) →
         cost input.2 π_loc ≤ cost input.2 π' := by
@@ -576,8 +586,8 @@ private def kToFin : K → Fin 18
   | .kPerm => 6 | .kPermT => 7 | .kU => 8 | .kR => 9 | .kW => 10 | .kP => 11
   | .kQ => 12 | .kC1 => 13 | .kC2 => 14 | .kT1 => 15 | .kT2 => 16 | .kBin => 17
 
-private instance : Finite K := Finite.of_injective kToFin (by intro a b h; cases a <;> cases b <;> simp_all [kToFin])
-private noncomputable instance : Fintype K := Fintype.ofFinite K
+private instance : Finite K := 𝓐                   kToFin (by intro a b h; cases a <;> cases b <;> simp_all [kToFin])
+private noncomputable instance : Fintype K := 𝓒                K
 
 private structure Reg where
   sym : Γ'
@@ -587,12 +597,12 @@ private structure Reg where
   deriving DecidableEq
 
 private instance : Finite Reg :=
-  Finite.of_injective (fun r : Reg => (r.sym, r.bit, r.cmp, r.flag)) (by
+  𝓐                   (fun r : Reg => (r.sym, r.bit, r.cmp, r.flag)) (by
     intro ⟨a1, a2, a3, a4⟩ ⟨b1, b2, b3, b4⟩ h
     simp only [Prod.mk.injEq] at h
     rcases h with ⟨rfl, rfl, rfl, rfl⟩
     rfl)
-private noncomputable instance : Fintype Reg := Fintype.ofFinite Reg
+private noncomputable instance : Fintype Reg := 𝓒                Reg
 
 private def initReg : Reg := ⟨.blank, false, .eq, false⟩
 
@@ -625,8 +635,8 @@ private def retToFin : Ret → Fin 51
   | .p3Restart1 => 40 | .p3Restart2 => 41 | .p3Restart3 => 42
   | .p4HalveRev => 43 | .p4CleanN => 44 | .p4CleanAdj => 45 | .p4Halt => 46
 
-private instance : Finite Ret := Finite.of_injective retToFin (by intro a b h; cases a <;> cases b <;> simp_all [retToFin])
-private noncomputable instance : Fintype Ret := Fintype.ofFinite Ret
+private instance : Finite Ret := 𝓐                   retToFin (by intro a b h; cases a <;> cases b <;> simp_all [retToFin])
+private noncomputable instance : Fintype Ret := 𝓒                Ret
 
 private inductive Lab
   -- Primitives
@@ -724,10 +734,10 @@ private def labKey : Lab → Fin 48 × Option K × Option K × Option Ret
   | .p4Halve => (46, none, none, none)
   | .ret r => (47, none, none, some r)
 
-private instance : Finite Lab := Finite.of_injective labKey (by
+private instance : Finite Lab := 𝓐                   labKey (by
   intro a b h
   cases a <;> cases b <;> simp_all [labKey])
-private noncomputable instance : Fintype Lab := Fintype.ofFinite Lab
+private noncomputable instance : Fintype Lab := 𝓒                Lab
 
 private abbrev StmtT := TM2.Stmt (fun _ : K => Γ') Lab Reg
 
@@ -1161,7 +1171,7 @@ private lemma Reaches.trans {c₁ c₂ c₃ : FastCfg} {t₁ t₂ : ℕ}
     (h₁ : Reaches c₁ c₂ t₁) (h₂ : Reaches c₂ c₃ t₂) : Reaches c₁ c₃ (t₁ + t₂) := by
   rcases h₁ with ⟨e₁⟩
   rcases h₂ with ⟨e₂⟩
-  rw [Nat.add_comm]
+  rw [𝒴           ]
   exact ⟨e₁.trans _ _ _ _ _ _ e₂⟩
 
 private lemma Reaches.mono {c₁ c₂ : FastCfg} {t₁ t₂ : ℕ}
@@ -1177,67 +1187,67 @@ private lemma Reaches.step {c₁ c₂ : FastCfg} (h : TM2.step fastProg c₁ = s
 
 private lemma Reaches.step_trans {c₁ c₂ c₃ : FastCfg} {t : ℕ}
     (h₁ : TM2.step fastProg c₁ = some c₂) (h₂ : Reaches c₂ c₃ t) : Reaches c₁ c₃ (t + 1) := by
-  rw [Nat.add_comm]
+  rw [𝒴           ]
   exact (Reaches.step h₁).trans h₂
 
-private def unary (m : ℕ) : List Γ' := List.replicate m Γ'.blank
+private def unary (m : ℕ) : List Γ' := 𝓹              m Γ'.blank
 
 private def encPermList : List ℕ → List Γ'
   | [] => []
   | x :: xs => unary x ++ [Γ'.comma] ++ encPermList xs
 
 private def encAdj {n : ℕ} (adj : Fin n → Fin n → Bool) : List Γ' :=
-  (List.ofFn fun v : Fin n => List.ofFn fun w : Fin n => Γ'.bit (adj v w)).flatten
+  (𝒯         fun v : Fin n => 𝒯         fun w : Fin n => Γ'.bit (adj v w)).flatten
 
 private lemma unary_zero : unary 0 = [] := rfl
 private lemma unary_succ (m : ℕ) : unary (m + 1) = Γ'.blank :: unary m := rfl
-private lemma unary_length (m : ℕ) : (unary m).length = m := List.length_replicate
-private lemma unary_reverse (m : ℕ) : (unary m).reverse = unary m := List.reverse_replicate
+private lemma unary_length (m : ℕ) : (unary m).length = m := 𝔡                    
+private lemma unary_reverse (m : ℕ) : (unary m).reverse = unary m := 𝔘                     
 
 private lemma encAdj_length {n : ℕ} (adj : Fin n → Fin n → Bool) :
     (encAdj adj).length = n * n := by
   unfold encAdj
-  rw [List.length_flatten, List.map_ofFn]
-  simp only [Function.comp_def, List.length_ofFn, List.sum_ofFn, Finset.sum_const,
-    Finset.card_univ, Fintype.card_fin, smul_eq_mul]
+  rw [𝓰                  , 𝓻            ]
+  simp only [𝓬                , 𝔢               , 𝔗            , 𝔉               ,
+    𝔐               , 𝔄               , smul_eq_mul]
 
 private lemma encAdj_mem_bit {n : ℕ} (adj : Fin n → Fin n → Bool) {x : Γ'}
     (hx : x ∈ encAdj adj) : ∃ b : Bool, x = Γ'.bit b := by
   unfold encAdj at hx
-  rw [List.mem_flatten] at hx
+  rw [𝔜               ] at hx
   rcases hx with ⟨row, hrow, hxr⟩
-  rw [List.mem_ofFn] at hrow
+  rw [𝓋            ] at hrow
   rcases hrow with ⟨v, rfl⟩
-  rw [List.mem_ofFn] at hxr
+  rw [𝓋            ] at hxr
   rcases hxr with ⟨w, rfl⟩
   exact ⟨adj v w, rfl⟩
 
 private lemma encAdj_drop_head {n : ℕ} (adj : Fin n → Fin n → Bool) (u v : Fin n) :
     ((encAdj adj).drop (u.val * n + v.val)).head? = some (Γ'.bit (adj u v)) := by
-  let rows : List (List Γ') := List.ofFn fun i : Fin n => List.ofFn fun j : Fin n => Γ'.bit (adj i j)
-  have hsplit : rows = rows.take u.val ++ (List.ofFn fun j : Fin n => Γ'.bit (adj u j)) :: rows.drop (u.val + 1) := by
-    have h1 := (List.take_append_drop u.val rows).symm
-    have h2 : rows.drop u.val = (List.ofFn fun j : Fin n => Γ'.bit (adj u j)) :: rows.drop (u.val + 1) := by
-      rw [List.drop_eq_getElem_cons (by simp [rows, u.isLt])]
+  let rows : List (List Γ') := 𝒯         fun i : Fin n => 𝒯         fun j : Fin n => Γ'.bit (adj i j)
+  have hsplit : rows = rows.take u.val ++ (𝒯         fun j : Fin n => Γ'.bit (adj u j)) :: rows.drop (u.val + 1) := by
+    have h1 := (𝓖                     u.val rows).symm
+    have h2 : rows.drop u.val = (𝒯         fun j : Fin n => Γ'.bit (adj u j)) :: rows.drop (u.val + 1) := by
+      rw [𝓩                         (by simp [rows, u.isLt])]
       simp [rows]
     rw [← h2]
     exact h1
   have htake_len : (rows.take u.val).flatten.length = u.val * n := by
-    rw [List.length_flatten, List.map_take]
-    have hmap : rows.map List.length = List.replicate n n := by
-      apply List.ext_getElem
+    rw [𝓰                  , 𝔞            ]
+    have hmap : rows.map 𝔤           = 𝓹              n n := by
+      apply 𝓶               
       · simp [rows]
       · intro i hi _; simp [rows]
-    rw [hmap, List.take_replicate, min_eq_left (le_of_lt u.isLt), List.sum_replicate, smul_eq_mul]
+    rw [hmap, 𝔔                  , min_eq_left (le_of_lt u.isLt), 𝔖                 , smul_eq_mul]
   have hdrop : (encAdj adj).drop (u.val * n + v.val) =
-      ((List.ofFn fun j : Fin n => Γ'.bit (adj u j)).drop v.val) ++ (rows.drop (u.val + 1)).flatten := by
+      ((𝒯         fun j : Fin n => Γ'.bit (adj u j)).drop v.val) ++ (rows.drop (u.val + 1)).flatten := by
     change rows.flatten.drop (u.val * n + v.val) = _
     conv_lhs => rw [hsplit]
-    rw [List.flatten_append, List.flatten_cons, List.drop_append, htake_len,
-      List.drop_eq_nil_of_le (by rw [htake_len]; omega), List.nil_append,
-      Nat.add_sub_cancel_left, List.drop_append_of_le_length (by simp [le_of_lt v.isLt])]
-  rw [hdrop, List.head?_append_of_ne_nil]
-  · rw [List.head?_drop, List.getElem?_eq_getElem (by simp [v.isLt])]; simp
+    rw [𝔬                  , 𝔫                , 𝔯               , htake_len,
+      𝔭                      (by rw [htake_len]; omega), 𝒷              ,
+      Nat.add_sub_cancel_left, 𝔮                             (by simp [le_of_lt v.isLt])]
+  rw [hdrop, 𝔦                          ]
+  · rw [𝔥              , 𝔪                        (by simp [v.isLt])]; simp
   · simp [v.isLt]
 
 private lemma encPermList_length_le {L : List ℕ} {B : ℕ} (hB : ∀ x ∈ L, x ≤ B) :
@@ -1245,41 +1255,41 @@ private lemma encPermList_length_le {L : List ℕ} {B : ℕ} (hB : ∀ x ∈ L, 
   induction L with
   | nil => simp [encPermList]
   | cons x xs ih =>
-    simp only [encPermList, List.length_append, unary_length, List.length_cons, List.length_nil]
-    have hx : x ≤ B := hB x (List.mem_cons_self ..)
-    have hxs := ih (fun y hy => hB y (List.mem_cons_of_mem _ hy))
+    simp only [encPermList, 𝓛                 , unary_length, 𝓃               , 𝓷              ]
+    have hx : x ≤ B := hB x (𝓌                  ..)
+    have hxs := ih (fun y hy => hB y (𝓈                    _ hy))
     nlinarith
 
 /-! #### Verified Primitive Subroutines -/
 
 private lemma reaches_clear (k : K) (r : Ret) (v : Reg) (s : K → List Γ') :
     ∃ v', v'.flag = v.flag ∧
-      Reaches ⟨some (.clear k r), v, s⟩ ⟨some (.ret r), v', Function.update s k []⟩
+      Reaches ⟨some (.clear k r), v, s⟩ ⟨some (.ret r), v', 𝒜               s k []⟩
         ((s k).length + 1) := by
   generalize hL : s k = L
   induction L generalizing v s with
   | nil =>
     refine ⟨{ v with bit := false }, rfl, ?_⟩
     have hstep : TM2.step fastProg ⟨some (.clear k r), v, s⟩ =
-        some ⟨some (.ret r), { v with bit := false }, Function.update s k []⟩ := by
+        some ⟨some (.ret r), { v with bit := false }, 𝒜               s k []⟩ := by
       simp [TM2.step, fastProg, TM2.stepAux, hL]
     simpa [hL] using Reaches.step hstep
   | cons c cs ih =>
     have hstep : TM2.step fastProg ⟨some (.clear k r), v, s⟩ =
-        some ⟨some (.clear k r), { v with bit := true }, Function.update s k cs⟩ := by
+        some ⟨some (.clear k r), { v with bit := true }, 𝒜               s k cs⟩ := by
       simp [fastProg, TM2.step, TM2.stepAux, hL]
-    obtain ⟨v', hvf, hreach⟩ := ih { v with bit := true } (Function.update s k cs) (by simp)
+    obtain ⟨v', hvf, hreach⟩ := ih { v with bit := true } (𝒜               s k cs) (by simp)
     refine ⟨v', hvf, ?_⟩
-    have hupd : Function.update (Function.update s k cs) k [] = Function.update s k [] :=
-      Function.update_idem ..
+    have hupd : 𝒜               (𝒜               s k cs) k [] = 𝒜               s k [] :=
+      𝓪                    ..
     rw [hupd] at hreach
-    simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hreach
+    simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hreach
 
 private lemma reaches_revMove {src dst : K} (hne : src ≠ dst) (r : Ret)
     (v : Reg) (s : K → List Γ') :
     ∃ v', v'.flag = v.flag ∧
       Reaches ⟨some (.revMove src dst r), v, s⟩
-        ⟨some (.ret r), v', Function.update (Function.update s src []) dst ((s src).reverse ++ s dst)⟩
+        ⟨some (.ret r), v', 𝒜               (𝒜               s src []) dst ((s src).reverse ++ s dst)⟩
         ((s src).length + 1) := by
   generalize hL : s src = L
   induction L generalizing v s with
@@ -1287,8 +1297,8 @@ private lemma reaches_revMove {src dst : K} (hne : src ≠ dst) (r : Ret)
     refine ⟨{ v with bit := false }, rfl, ?_⟩
     have hstep : TM2.step fastProg ⟨some (.revMove src dst r), v, s⟩ =
         some ⟨some (.ret r), { v with bit := false },
-          Function.update (Function.update s src []) dst (s dst)⟩ := by
-      simp only [TM2.step, fastProg, TM2.stepAux, hL, List.head?_nil, cond_false, List.tail_nil]
+          𝒜               (𝒜               s src []) dst (s dst)⟩ := by
+      simp only [TM2.step, fastProg, TM2.stepAux, hL, 𝒲             , cond_false, 𝒸            ]
       congr 2; funext j
       by_cases hj1 : j = dst
       · subst j; simp [hne.symm]
@@ -1297,15 +1307,15 @@ private lemma reaches_revMove {src dst : K} (hne : src ≠ dst) (r : Ret)
         · simp [hj1, hj2]
     simpa [hL] using Reaches.step hstep
   | cons c cs ih =>
-    let s1 := Function.update (Function.update s src cs) dst (c :: s dst)
+    let s1 := 𝒜               (𝒜               s src cs) dst (c :: s dst)
     have hstep : TM2.step fastProg ⟨some (.revMove src dst r), v, s⟩ =
         some ⟨some (.revMove src dst r), { v with bit := true, sym := c }, s1⟩ := by
       simp [fastProg, TM2.step, TM2.stepAux, hL, s1, hne.symm]
     have hs1_src : s1 src = cs := by simp [s1, hne]
     obtain ⟨v', hvf, hreach⟩ := ih { v with bit := true, sym := c } s1 hs1_src
     refine ⟨v', hvf, ?_⟩
-    have hupd : Function.update (Function.update s1 src []) dst (cs.reverse ++ s1 dst) =
-        Function.update (Function.update s src []) dst ((c :: cs).reverse ++ s dst) := by
+    have hupd : 𝒜               (𝒜               s1 src []) dst (cs.reverse ++ s1 dst) =
+        𝒜               (𝒜               s src []) dst ((c :: cs).reverse ++ s dst) := by
       funext k
       by_cases hk1 : k = dst
       · subst k; simp [s1]
@@ -1313,22 +1323,22 @@ private lemma reaches_revMove {src dst : K} (hne : src ≠ dst) (r : Ret)
         · subst k; simp [s1, hk1]
         · simp [s1, hk1, hk2]
     rw [hupd] at hreach
-    simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hreach
+    simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hreach
 
 private lemma reaches_copyU2 {src : K} (hne : src ≠ .kT1) (r : Ret)
     (v : Reg) (s : K → List Γ') (m : ℕ) (hT1 : s .kT1 = unary m) :
     ∃ v', v'.flag = v.flag ∧
       Reaches ⟨some (.copyU2 src r), v, s⟩
-        ⟨some (.ret r), v', Function.update (Function.update s .kT1 []) src (unary m ++ s src)⟩
+        ⟨some (.ret r), v', 𝒜               (𝒜               s .kT1 []) src (unary m ++ s src)⟩
         (m + 1) := by
   induction m generalizing v s with
   | zero =>
     refine ⟨{ v with bit := false }, rfl, ?_⟩
     have hstep : TM2.step fastProg ⟨some (.copyU2 src r), v, s⟩ =
         some ⟨some (.ret r), { v with bit := false },
-          Function.update (Function.update s .kT1 []) src (unary 0 ++ s src)⟩ := by
-      simp only [TM2.step, fastProg, TM2.stepAux, hT1, unary, List.replicate_zero,
-        List.head?_nil, Option.isSome_none, cond_false, List.tail_nil, List.nil_append]
+          𝒜               (𝒜               s .kT1 []) src (unary 0 ++ s src)⟩ := by
+      simp only [TM2.step, fastProg, TM2.stepAux, hT1, unary, 𝒩                  ,
+        𝒲             , 𝒰                 , cond_false, 𝒸            , 𝒷              ]
       congr 2; funext j
       by_cases hj1 : j = src
       · subst j; simp [hne]
@@ -1337,39 +1347,39 @@ private lemma reaches_copyU2 {src : K} (hne : src ≠ .kT1) (r : Ret)
         · simp [hj1, hj2]
     simpa using Reaches.step hstep
   | succ m ih =>
-    let s1 := Function.update (Function.update s .kT1 (unary m)) src (Γ'.blank :: s src)
+    let s1 := 𝒜               (𝒜               s .kT1 (unary m)) src (Γ'.blank :: s src)
     have hstep : TM2.step fastProg ⟨some (.copyU2 src r), v, s⟩ =
         some ⟨some (.copyU2 src r), { v with bit := true }, s1⟩ := by
       simp [fastProg, TM2.step, TM2.stepAux, hT1, unary_succ, s1, hne]
     have hs1_T1 : s1 .kT1 = unary m := by simp [s1, hne.symm]
     obtain ⟨v', hvf, hreach⟩ := ih { v with bit := true } s1 hs1_T1
     refine ⟨v', hvf, ?_⟩
-    have hupd : Function.update (Function.update s1 .kT1 []) src (unary m ++ s1 src) =
-        Function.update (Function.update s .kT1 []) src (unary (m + 1) ++ s src) := by
+    have hupd : 𝒜               (𝒜               s1 .kT1 []) src (unary m ++ s1 src) =
+        𝒜               (𝒜               s .kT1 []) src (unary (m + 1) ++ s src) := by
       funext k
       by_cases hk1 : k = src
       · subst k
-        simp only [Function.update_self, s1, unary]
-        rw [List.replicate_succ', List.append_assoc, List.singleton_append]
+        simp only [𝒢                   , s1, unary]
+        rw [𝒹                   , 𝒬                , 𝒵                    ]
       · by_cases hk2 : k = .kT1
         · subst k; simp [s1, hk1]
         · simp [s1, hk1, hk2]
     rw [hupd] at hreach
-    simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hreach
+    simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hreach
 
 private lemma reaches_copyU {src dst : K} (h1 : src ≠ dst) (h2 : src ≠ .kT1) (h3 : dst ≠ .kT1)
     (r : Ret) (v : Reg) (s : K → List Γ') (m : ℕ)
     (hsrc : s src = unary m) (hT1 : s .kT1 = []) :
     ∃ v', v'.flag = v.flag ∧
       Reaches ⟨some (.copyU1 src dst r), v, s⟩
-        ⟨some (.ret r), v', Function.update s dst (unary m ++ s dst)⟩
+        ⟨some (.ret r), v', 𝒜               s dst (unary m ++ s dst)⟩
         (2 * m + 2) := by
   have hloop : ∀ (k a : ℕ) (v : Reg) (s : K → List Γ'),
       s src = unary k → s .kT1 = unary a →
       ∃ v', v'.flag = v.flag ∧
         Reaches ⟨some (.copyU1 src dst r), v, s⟩
           ⟨some (.copyU2 src r), v',
-            Function.update (Function.update (Function.update s src []) dst (unary k ++ s dst)) .kT1 (unary (k + a))⟩
+            𝒜               (𝒜               (𝒜               s src []) dst (unary k ++ s dst)) .kT1 (unary (k + a))⟩
           (k + 1) := by
     intro k
     induction k with
@@ -1378,10 +1388,10 @@ private lemma reaches_copyU {src dst : K} (h1 : src ≠ dst) (h2 : src ≠ .kT1)
       refine ⟨{ v with bit := false }, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.copyU1 src dst r), v, s⟩ =
           some ⟨some (.copyU2 src r), { v with bit := false },
-            Function.update (Function.update (Function.update s src []) dst (unary 0 ++ s dst)) .kT1 (unary (0 + a))⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hs, unary, List.replicate_zero,
-          List.head?_nil, Option.isSome_none, cond_false, List.tail_nil,
-          List.nil_append, Nat.zero_add]
+            𝒜               (𝒜               (𝒜               s src []) dst (unary 0 ++ s dst)) .kT1 (unary (0 + a))⟩ := by
+        simp only [TM2.step, fastProg, TM2.stepAux, hs, unary, 𝒩                  ,
+          𝒲             , 𝒰                 , cond_false, 𝒸            ,
+          𝒷              , 𝓀           ]
         congr 2; funext j
         by_cases hj1 : j = .kT1
         · subst j; simp [hta, unary, h2.symm]
@@ -1393,7 +1403,7 @@ private lemma reaches_copyU {src dst : K} (h1 : src ≠ dst) (h2 : src ≠ .kT1)
       simpa using Reaches.step hstep
     | succ k ih =>
       intro a v s hs hta
-      let s1 := Function.update (Function.update (Function.update s src (unary k)) dst (Γ'.blank :: s dst)) .kT1 (Γ'.blank :: s .kT1)
+      let s1 := 𝒜               (𝒜               (𝒜               s src (unary k)) dst (Γ'.blank :: s dst)) .kT1 (Γ'.blank :: s .kT1)
       have hstep : TM2.step fastProg ⟨some (.copyU1 src dst r), v, s⟩ =
           some ⟨some (.copyU1 src dst r), { v with bit := true }, s1⟩ := by
         simp [fastProg, TM2.step, TM2.stepAux, hs, unary_succ, s1, h1.symm, h2.symm, h3.symm]
@@ -1402,26 +1412,26 @@ private lemma reaches_copyU {src dst : K} (h1 : src ≠ dst) (h2 : src ≠ .kT1)
       obtain ⟨v', hvf, hreach⟩ := ih (a + 1) { v with bit := true } s1 hs1_src hs1_T1
       refine ⟨v', hvf, ?_⟩
       have hupd :
-          Function.update (Function.update (Function.update s1 src []) dst (unary k ++ s1 dst)) .kT1 (unary (k + (a + 1))) =
-          Function.update (Function.update (Function.update s src []) dst (unary (k + 1) ++ s dst)) .kT1 (unary (k + 1 + a)) := by
+          𝒜               (𝒜               (𝒜               s1 src []) dst (unary k ++ s1 dst)) .kT1 (unary (k + (a + 1))) =
+          𝒜               (𝒜               (𝒜               s src []) dst (unary (k + 1) ++ s dst)) .kT1 (unary (k + 1 + a)) := by
         funext j
         by_cases hj1 : j = .kT1
-        · subst j; simp only [Function.update_self]; congr 1; omega
+        · subst j; simp only [𝒢                   ]; congr 1; omega
         · by_cases hj2 : j = dst
           · subst j
-            simp only [Function.update_of_ne hj1, Function.update_self, s1, unary]
-            rw [List.replicate_succ', List.append_assoc, List.singleton_append]
+            simp only [𝒞                     hj1, 𝒢                   , s1, unary]
+            rw [𝒹                   , 𝒬                , 𝒵                    ]
           · by_cases hj3 : j = src
             · subst j; simp [hj1, hj2]
             · simp [s1, hj1, hj2, hj3]
       rw [hupd] at hreach
-      simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hreach
+      simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hreach
   obtain ⟨v1, hvf1, hr1⟩ := hloop m 0 v s hsrc hT1
-  let sMid := Function.update (Function.update (Function.update s src []) dst (unary m ++ s dst)) .kT1 (unary (m + 0))
+  let sMid := 𝒜               (𝒜               (𝒜               s src []) dst (unary m ++ s dst)) .kT1 (unary (m + 0))
   obtain ⟨v2, hvf2, hr2⟩ := reaches_copyU2 h2 r v1 sMid m (by simp [sMid])
   refine ⟨v2, hvf2.trans hvf1, ?_⟩
-  have hfin : Function.update (Function.update sMid .kT1 []) src (unary m ++ sMid src) =
-      Function.update s dst (unary m ++ s dst) := by
+  have hfin : 𝒜               (𝒜               sMid .kT1 []) src (unary m ++ sMid src) =
+      𝒜               s dst (unary m ++ s dst) := by
     funext j
     by_cases hj1 : j = src
     · subst j; simp [sMid, h1, h2, hsrc]
@@ -1438,16 +1448,16 @@ private lemma reaches_cmpU2 {a b : K} (hab : a ≠ b) (ha : a ≠ .kT1) (hb : b 
     ∃ v', v'.flag = v.flag ∧ v'.cmp = v.cmp ∧
       Reaches ⟨some (.cmpU2 a b r), v, s⟩
         ⟨some (.ret r), v',
-          Function.update (Function.update (Function.update s .kT1 []) a (unary m ++ s a)) b (unary m ++ s b)⟩
+          𝒜               (𝒜               (𝒜               s .kT1 []) a (unary m ++ s a)) b (unary m ++ s b)⟩
         (m + 1) := by
   induction m generalizing v s with
   | zero =>
     refine ⟨{ v with bit := false }, rfl, rfl, ?_⟩
     have hstep : TM2.step fastProg ⟨some (.cmpU2 a b r), v, s⟩ =
         some ⟨some (.ret r), { v with bit := false },
-          Function.update (Function.update (Function.update s .kT1 []) a (unary 0 ++ s a)) b (unary 0 ++ s b)⟩ := by
-      simp only [TM2.step, fastProg, TM2.stepAux, hT1, unary, List.replicate_zero,
-        List.head?_nil, Option.isSome_none, cond_false, List.tail_nil, List.nil_append]
+          𝒜               (𝒜               (𝒜               s .kT1 []) a (unary 0 ++ s a)) b (unary 0 ++ s b)⟩ := by
+      simp only [TM2.step, fastProg, TM2.stepAux, hT1, unary, 𝒩                  ,
+        𝒲             , 𝒰                 , cond_false, 𝒸            , 𝒷              ]
       congr 2; funext j
       by_cases hj1 : j = b
       · subst j; simp [hb]
@@ -1458,7 +1468,7 @@ private lemma reaches_cmpU2 {a b : K} (hab : a ≠ b) (ha : a ≠ .kT1) (hb : b 
           · simp [hj1, hj2, hj3]
     simpa using Reaches.step hstep
   | succ m ih =>
-    let s1 := Function.update (Function.update (Function.update s .kT1 (unary m)) a (Γ'.blank :: s a)) b (Γ'.blank :: s b)
+    let s1 := 𝒜               (𝒜               (𝒜               s .kT1 (unary m)) a (Γ'.blank :: s a)) b (Γ'.blank :: s b)
     have hstep : TM2.step fastProg ⟨some (.cmpU2 a b r), v, s⟩ =
         some ⟨some (.cmpU2 a b r), { v with bit := true }, s1⟩ := by
       simp [fastProg, TM2.step, TM2.stepAux, hT1, unary_succ, s1, ha, hb, hab.symm]
@@ -1466,22 +1476,22 @@ private lemma reaches_cmpU2 {a b : K} (hab : a ≠ b) (ha : a ≠ .kT1) (hb : b 
     obtain ⟨v', hvf, hvc, hreach⟩ := ih { v with bit := true } s1 hs1_T1
     refine ⟨v', hvf, hvc, ?_⟩
     have hupd :
-        Function.update (Function.update (Function.update s1 .kT1 []) a (unary m ++ s1 a)) b (unary m ++ s1 b) =
-        Function.update (Function.update (Function.update s .kT1 []) a (unary (m + 1) ++ s a)) b (unary (m + 1) ++ s b) := by
+        𝒜               (𝒜               (𝒜               s1 .kT1 []) a (unary m ++ s1 a)) b (unary m ++ s1 b) =
+        𝒜               (𝒜               (𝒜               s .kT1 []) a (unary (m + 1) ++ s a)) b (unary (m + 1) ++ s b) := by
       funext j
       by_cases hj1 : j = b
       · subst j
-        simp only [Function.update_self, s1, unary]
-        rw [List.replicate_succ', List.append_assoc, List.singleton_append]
+        simp only [𝒢                   , s1, unary]
+        rw [𝒹                   , 𝒬                , 𝒵                    ]
       · by_cases hj2 : j = a
         · subst j
-          simp only [Function.update_of_ne hj1, Function.update_self, s1, Function.update_of_ne hab, unary]
-          rw [List.replicate_succ', List.append_assoc, List.singleton_append]
+          simp only [𝒞                     hj1, 𝒢                   , s1, 𝒞                     hab, unary]
+          rw [𝒹                   , 𝒬                , 𝒵                    ]
         · by_cases hj3 : j = .kT1
           · subst j; simp [hj1, hj2]
           · simp [s1, hj1, hj2, hj3]
     rw [hupd] at hreach
-    simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hreach
+    simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hreach
 
 private lemma reaches_cmpU {a b : K} (hab : a ≠ b) (ha : a ≠ .kT1) (hb : b ≠ .kT1)
     (r : Ret) (v : Reg) (s : K → List Γ') (m₁ m₂ : ℕ)
@@ -1494,7 +1504,7 @@ private lemma reaches_cmpU {a b : K} (hab : a ≠ b) (ha : a ≠ .kT1) (hb : b �
       ∃ v', v'.flag = v.flag ∧ v'.cmp = compare k₁ k₂ ∧
         Reaches ⟨some (.cmpU1 a b r), v, s⟩
           ⟨some (.cmpU2 a b r), v',
-            Function.update (Function.update (Function.update s a (unary (k₁ - min k₁ k₂)))
+            𝒜               (𝒜               (𝒜               s a (unary (k₁ - min k₁ k₂)))
               b (unary (k₂ - min k₁ k₂))) .kT1 (unary (c + min k₁ k₂))⟩
           (min k₁ k₂ + 1) := by
     intro k₁
@@ -1506,15 +1516,15 @@ private lemma reaches_cmpU {a b : K} (hab : a ≠ b) (ha : a ≠ .kT1) (hb : b �
         refine ⟨{ v with bit := false, cmp := .eq }, rfl, rfl, ?_⟩
         have hstep : TM2.step fastProg ⟨some (.cmpU1 a b r), v, s⟩ =
             some ⟨some (.cmpU2 a b r), { v with bit := false, cmp := .eq },
-              Function.update (Function.update (Function.update s a (unary 0)) b (unary 0)) .kT1 (unary (c + 0))⟩ := by
-          simp only [TM2.step, fastProg, TM2.stepAux, ha1, unary, List.replicate_zero,
-            List.head?_nil, Option.isSome_none, cond_false, List.tail_nil,
-            Function.update_of_ne hab.symm, hb1, Bool.false_eq_true, ↓reduceIte, Nat.add_zero]
+              𝒜               (𝒜               (𝒜               s a (unary 0)) b (unary 0)) .kT1 (unary (c + 0))⟩ := by
+          simp only [TM2.step, fastProg, TM2.stepAux, ha1, unary, 𝒩                  ,
+            𝒲             , 𝒰                 , cond_false, 𝒸            ,
+            𝒞                     hab.symm, hb1, 𝓜                 , ↓reduceIte, 𝓉           ]
           congr 2; funext j
           by_cases hj1 : j = .kT1
           · subst j; simp [ht1, unary, ha.symm]
           · by_cases hj2 : j = b
-            · subst j; simp [hb1, unary, List.replicate_succ, hj1, hab.symm]
+            · subst j; simp [hb1, unary, 𝒻                  , hj1, hab.symm]
             · by_cases hj3 : j = a
               · subst j; simp [hj1, hj2]
               · simp [hj1, hj2, hj3]
@@ -1523,16 +1533,16 @@ private lemma reaches_cmpU {a b : K} (hab : a ≠ b) (ha : a ≠ .kT1) (hb : b �
         refine ⟨{ v with bit := false, cmp := .lt }, rfl, rfl, ?_⟩
         have hstep : TM2.step fastProg ⟨some (.cmpU1 a b r), v, s⟩ =
             some ⟨some (.cmpU2 a b r), { v with bit := false, cmp := .lt },
-              Function.update (Function.update (Function.update s a (unary 0)) b (unary (k₂ + 1))) .kT1 (unary (c + 0))⟩ := by
-          simp only [TM2.step, fastProg, TM2.stepAux, ha1, unary, List.replicate_zero,
-            List.head?_nil, Option.isSome_none, cond_false, List.tail_nil,
-            Function.update_of_ne hab.symm, hb1, List.replicate_succ, List.head?_cons,
-            Option.isSome_some, ↓reduceIte, Nat.add_zero]
+              𝒜               (𝒜               (𝒜               s a (unary 0)) b (unary (k₂ + 1))) .kT1 (unary (c + 0))⟩ := by
+          simp only [TM2.step, fastProg, TM2.stepAux, ha1, unary, 𝒩                  ,
+            𝒲             , 𝒰                 , cond_false, 𝒸            ,
+            𝒞                     hab.symm, hb1, 𝒻                  , 𝒿              ,
+            𝓑                 , ↓reduceIte, 𝓉           ]
           congr 2; funext j
           by_cases hj1 : j = .kT1
           · subst j; simp [ht1, unary, ha.symm]
           · by_cases hj2 : j = b
-            · subst j; simp [hb1, unary, List.replicate_succ, hj1, hab.symm]
+            · subst j; simp [hb1, unary, 𝒻                  , hj1, hab.symm]
             · by_cases hj3 : j = a
               · subst j; simp [hj1, hj2]
               · simp [hj1, hj2, hj3]
@@ -1544,12 +1554,12 @@ private lemma reaches_cmpU {a b : K} (hab : a ≠ b) (ha : a ≠ .kT1) (hb : b �
         refine ⟨{ v with bit := false, cmp := .gt }, rfl, rfl, ?_⟩
         have hstep : TM2.step fastProg ⟨some (.cmpU1 a b r), v, s⟩ =
             some ⟨some (.cmpU2 a b r), { v with bit := false, cmp := .gt },
-              Function.update (Function.update (Function.update s a (unary (k₁ + 1))) b (unary 0)) .kT1 (unary (c + 0))⟩ := by
-          simp only [TM2.step, fastProg, TM2.stepAux, ha1, unary, List.replicate_succ,
-            List.head?_cons, Option.isSome_some, cond_true, List.tail_cons,
-            Function.update_of_ne hab.symm, hb1, List.replicate_zero, List.head?_nil,
-            Option.isSome_none, cond_false, List.tail_nil, Function.update_of_ne hab,
-            Function.update_self, Nat.add_zero]
+              𝒜               (𝒜               (𝒜               s a (unary (k₁ + 1))) b (unary 0)) .kT1 (unary (c + 0))⟩ := by
+          simp only [TM2.step, fastProg, TM2.stepAux, ha1, unary, 𝒻                  ,
+            𝒿              , 𝓑                 , cond_true, 𝓇             ,
+            𝒞                     hab.symm, hb1, 𝒩                  , 𝒲             ,
+            𝒰                 , cond_false, 𝒸            , 𝒞                     hab,
+            𝒢                   , 𝓉           ]
           congr 2; funext j
           by_cases hj1 : j = .kT1
           · subst j; simp [ht1, unary, ha.symm, hb.symm]
@@ -1560,13 +1570,13 @@ private lemma reaches_cmpU {a b : K} (hab : a ≠ b) (ha : a ≠ .kT1) (hb : b �
               · simp [hj1, hj2, hj3]
         simpa using Reaches.step hstep
       | succ k₂ =>
-        let s1 := Function.update (Function.update (Function.update s a (unary k₁)) b (unary k₂)) .kT1 (unary (c + 1))
+        let s1 := 𝒜               (𝒜               (𝒜               s a (unary k₁)) b (unary k₂)) .kT1 (unary (c + 1))
         have hstep : TM2.step fastProg ⟨some (.cmpU1 a b r), v, s⟩ =
             some ⟨some (.cmpU1 a b r), { v with bit := true }, s1⟩ := by
-          simp only [TM2.step, fastProg, TM2.stepAux, ha1, unary, List.replicate_succ,
-            List.head?_cons, Option.isSome_some, cond_true, List.tail_cons,
-            Function.update_of_ne hab.symm, hb1, Function.update_of_ne hb.symm,
-            Function.update_of_ne ha.symm, ht1, s1]
+          simp only [TM2.step, fastProg, TM2.stepAux, ha1, unary, 𝒻                  ,
+            𝒿              , 𝓑                 , cond_true, 𝓇             ,
+            𝒞                     hab.symm, hb1, 𝒞                     hb.symm,
+            𝒞                     ha.symm, ht1, s1]
         have hs1_a : s1 a = unary k₁ := by simp [s1, hab, ha]
         have hs1_b : s1 b = unary k₂ := by simp [s1, hb]
         have hs1_t : s1 .kT1 = unary (c + 1) := by simp [s1]
@@ -1576,14 +1586,14 @@ private lemma reaches_cmpU {a b : K} (hab : a ≠ b) (ha : a ≠ .kT1) (hb : b �
         refine ⟨v', hvf, hvc.trans hcmp_succ.symm, ?_⟩
         have hmin : min (k₁ + 1) (k₂ + 1) = min k₁ k₂ + 1 := Nat.succ_min_succ k₁ k₂
         have hupd :
-            Function.update (Function.update (Function.update s1 a (unary (k₁ - min k₁ k₂)))
+            𝒜               (𝒜               (𝒜               s1 a (unary (k₁ - min k₁ k₂)))
               b (unary (k₂ - min k₁ k₂))) .kT1 (unary (c + 1 + min k₁ k₂)) =
-            Function.update (Function.update (Function.update s a (unary (k₁ + 1 - min (k₁ + 1) (k₂ + 1))))
+            𝒜               (𝒜               (𝒜               s a (unary (k₁ + 1 - min (k₁ + 1) (k₂ + 1))))
               b (unary (k₂ + 1 - min (k₁ + 1) (k₂ + 1)))) .kT1 (unary (c + min (k₁ + 1) (k₂ + 1))) := by
           rw [hmin]
           funext j
           by_cases hj1 : j = .kT1
-          · subst j; simp only [Function.update_self]; congr 1; omega
+          · subst j; simp only [𝒢                   ]; congr 1; omega
           · by_cases hj2 : j = b
             · subst j; simp [hj1]
             · by_cases hj3 : j = a
@@ -1591,26 +1601,26 @@ private lemma reaches_cmpU {a b : K} (hab : a ≠ b) (ha : a ≠ .kT1) (hb : b �
               · simp [s1, hj1, hj2, hj3]
         rw [hupd] at hreach
         rw [hmin]
-        simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hreach
+        simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hreach
   obtain ⟨v1, hvf1, hvc1, hr1⟩ := hloop m₁ m₂ 0 v s h1 h2 hT1
-  let sMid := Function.update (Function.update (Function.update s a (unary (m₁ - min m₁ m₂)))
+  let sMid := 𝒜               (𝒜               (𝒜               s a (unary (m₁ - min m₁ m₂)))
     b (unary (m₂ - min m₁ m₂))) .kT1 (unary (0 + min m₁ m₂))
   obtain ⟨v2, hvf2, hvc2, hr2⟩ := reaches_cmpU2 hab ha hb r v1 sMid (min m₁ m₂) (by simp [sMid])
   refine ⟨v2, hvf2.trans hvf1, hvc2.trans hvc1, ?_⟩
   have hfin :
-      Function.update (Function.update (Function.update sMid .kT1 []) a (unary (min m₁ m₂) ++ sMid a))
+      𝒜               (𝒜               (𝒜               sMid .kT1 []) a (unary (min m₁ m₂) ++ sMid a))
         b (unary (min m₁ m₂) ++ sMid b) = s := by
     funext j
     by_cases hj1 : j = b
     · subst j
       have hmb : sMid b = unary (m₂ - min m₁ m₂) := by simp [sMid, hb]
-      simp only [Function.update_self, hmb, unary, h2]
-      rw [← List.replicate_add]; congr 1; omega
+      simp only [𝒢                   , hmb, unary, h2]
+      rw [← 𝓲                 ]; congr 1; omega
     · by_cases hj2 : j = a
       · subst j
         have hma : sMid a = unary (m₁ - min m₁ m₂) := by simp [sMid, hab, ha]
-        simp only [Function.update_of_ne hj1, Function.update_self, hma, unary, h1]
-        rw [← List.replicate_add]; congr 1; omega
+        simp only [𝒞                     hj1, 𝒢                   , hma, unary, h1]
+        rw [← 𝓲                 ]; congr 1; omega
       · by_cases hj3 : j = .kT1
         · subst j; simp [hT1, hj1, hj2]
         · simp [sMid, hj1, hj2, hj3]
@@ -1623,16 +1633,16 @@ private lemma reaches_getAdjRestore (r : Ret) (v : Reg) (s : K → List Γ')
     (L : List Γ') (hL : s .kAdjT = L) (hno : ∀ c ∈ L, c ≠ Γ'.comma) :
     ∃ v', v'.flag = v.flag ∧ v'.bit = v.bit ∧
       Reaches ⟨some (.getAdjRestore r), v, s⟩
-        ⟨some (.ret r), v', Function.update (Function.update s .kAdjT []) .kAdj (L.reverse ++ s .kAdj)⟩
+        ⟨some (.ret r), v', 𝒜               (𝒜               s .kAdjT []) .kAdj (L.reverse ++ s .kAdj)⟩
         (L.length + 1) := by
   induction L generalizing v s with
   | nil =>
     refine ⟨{ v with sym := .comma }, rfl, rfl, ?_⟩
     have hstep : TM2.step fastProg ⟨some (.getAdjRestore r), v, s⟩ =
         some ⟨some (.ret r), { v with sym := .comma },
-          Function.update (Function.update s .kAdjT []) .kAdj (s .kAdj)⟩ := by
-      simp only [TM2.step, fastProg, TM2.stepAux, hL, List.head?_nil, bne_self_eq_false,
-        cond_false, List.tail_nil]
+          𝒜               (𝒜               s .kAdjT []) .kAdj (s .kAdj)⟩ := by
+      simp only [TM2.step, fastProg, TM2.stepAux, hL, 𝒲             , bne_self_eq_false,
+        cond_false, 𝒸            ]
       congr 2; funext j
       by_cases hj1 : j = .kAdj
       · subst j; simp
@@ -1641,17 +1651,17 @@ private lemma reaches_getAdjRestore (r : Ret) (v : Reg) (s : K → List Γ')
         · simp [hj1, hj2]
     simpa using Reaches.step hstep
   | cons c cs ih =>
-    have hc : c ≠ Γ'.comma := hno c (List.mem_cons_self ..)
+    have hc : c ≠ Γ'.comma := hno c (𝓌                  ..)
     have hcbne : (c != Γ'.comma) = true := by simp [hc]
-    let s1 := Function.update (Function.update s .kAdjT cs) .kAdj (c :: s .kAdj)
+    let s1 := 𝒜               (𝒜               s .kAdjT cs) .kAdj (c :: s .kAdj)
     have hstep : TM2.step fastProg ⟨some (.getAdjRestore r), v, s⟩ =
         some ⟨some (.getAdjRestore r), { v with sym := c }, s1⟩ := by
       simp [TM2.step, fastProg, TM2.stepAux, hL, hcbne, s1]
     obtain ⟨v', hvf, hvb, hr⟩ := ih { v with sym := c } s1 (by simp [s1])
-      (fun x hx => hno x (List.mem_cons_of_mem _ hx))
+      (fun x hx => hno x (𝓈                    _ hx))
     refine ⟨v', hvf, hvb, ?_⟩
-    have hupd : Function.update (Function.update s1 .kAdjT []) .kAdj (cs.reverse ++ s1 .kAdj) =
-        Function.update (Function.update s .kAdjT []) .kAdj ((c :: cs).reverse ++ s .kAdj) := by
+    have hupd : 𝒜               (𝒜               s1 .kAdjT []) .kAdj (cs.reverse ++ s1 .kAdj) =
+        𝒜               (𝒜               s .kAdjT []) .kAdj ((c :: cs).reverse ++ s .kAdj) := by
       funext j
       by_cases hj1 : j = .kAdj
       · subst j; simp [s1]
@@ -1659,7 +1669,7 @@ private lemma reaches_getAdjRestore (r : Ret) (v : Reg) (s : K → List Γ')
         · subst j; simp [s1, hj1]
         · simp [s1, hj1, hj2]
     rw [hupd] at hr
-    simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+    simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
 
 private lemma reaches_getAdj {row col : K}
     (hrow : row ≠ .kN ∧ row ≠ .kAdj ∧ row ≠ .kAdjT ∧ row ≠ .kT1 ∧ row ≠ .kT2)
@@ -1677,7 +1687,7 @@ private lemma reaches_getAdj {row col : K}
       ∃ vr', vr'.flag = vr.flag ∧
         Reaches ⟨some (.getAdjShiftN row col r), vr, st⟩
           ⟨some (.getAdjRestN row col r), vr',
-            Function.update (Function.update (Function.update (Function.update st .kN [])
+            𝒜               (𝒜               (𝒜               (𝒜               st .kN [])
               .kT2 (unary (k + a))) .kAdj (L.drop k)) .kAdjT ((L.take k).reverse ++ st .kAdjT)⟩
           (k + 1) := by
     intro k
@@ -1687,11 +1697,11 @@ private lemma reaches_getAdj {row col : K}
       refine ⟨{ vr with bit := false }, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.getAdjShiftN row col r), vr, st⟩ =
           some ⟨some (.getAdjRestN row col r), { vr with bit := false },
-            Function.update (Function.update (Function.update (Function.update st .kN [])
+            𝒜               (𝒜               (𝒜               (𝒜               st .kN [])
               .kT2 (unary (0 + a))) .kAdj (L.drop 0)) .kAdjT ((L.take 0).reverse ++ st .kAdjT)⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hNk, unary, List.replicate_zero,
-          List.head?_nil, Option.isSome_none, cond_false, List.tail_nil, Nat.zero_add,
-          List.drop_zero, List.take_zero, List.reverse_nil, List.nil_append]
+        simp only [TM2.step, fastProg, TM2.stepAux, hNk, unary, 𝒩                  ,
+          𝒲             , 𝒰                 , cond_false, 𝒸            , 𝓀           ,
+          𝓘             , 𝓗             , 𝓂               , 𝒷              ]
         congr 2; funext j
         by_cases hj1 : j = .kAdjT
         · subst j; simp
@@ -1708,7 +1718,7 @@ private lemma reaches_getAdj {row col : K}
       cases L with
       | nil => simp at hkle
       | cons c cs =>
-        let st1 := Function.update (Function.update (Function.update (Function.update st .kN (unary k))
+        let st1 := 𝒜               (𝒜               (𝒜               (𝒜               st .kN (unary k))
           .kT2 (unary (a + 1))) .kAdj cs) .kAdjT (c :: st .kAdjT)
         have hstep : TM2.step fastProg ⟨some (.getAdjShiftN row col r), vr, st⟩ =
             some ⟨some (.getAdjShiftN row col r), { vr with bit := true, sym := c }, st1⟩ := by
@@ -1717,9 +1727,9 @@ private lemma reaches_getAdj {row col : K}
           (by simp [st1]) (by simp [st1]) (by simp [st1]) (by simp at hkle; omega)
         refine ⟨vr', hvf, ?_⟩
         have hupd :
-            Function.update (Function.update (Function.update (Function.update st1 .kN [])
+            𝒜               (𝒜               (𝒜               (𝒜               st1 .kN [])
               .kT2 (unary (k + (a + 1)))) .kAdj (cs.drop k)) .kAdjT ((cs.take k).reverse ++ st1 .kAdjT) =
-            Function.update (Function.update (Function.update (Function.update st .kN [])
+            𝒜               (𝒜               (𝒜               (𝒜               st .kN [])
               .kT2 (unary (k + 1 + a))) .kAdj ((c :: cs).drop (k + 1))) .kAdjT (((c :: cs).take (k + 1)).reverse ++ st .kAdjT) := by
           funext j
           by_cases hj1 : j = .kAdjT
@@ -1727,18 +1737,18 @@ private lemma reaches_getAdj {row col : K}
           · by_cases hj2 : j = .kAdj
             · subst j; simp [hj1]
             · by_cases hj3 : j = .kT2
-              · subst j; simp only [Function.update_of_ne hj1, Function.update_of_ne hj2, Function.update_self]; congr 1; omega
+              · subst j; simp only [𝒞                     hj1, 𝒞                     hj2, 𝒢                   ]; congr 1; omega
               · by_cases hj4 : j = .kN
                 · subst j; simp [hj1, hj2, hj3]
                 · simp [st1, hj1, hj2, hj3, hj4]
         rw [hupd] at hr
-        simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+        simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
   have hrestN : ∀ (k : ℕ) (vr : Reg) (st : K → List Γ'),
       st .kT2 = unary k →
       ∃ vr', vr'.flag = vr.flag ∧
         Reaches ⟨some (.getAdjRestN row col r), vr, st⟩
           ⟨some (.getAdjRow row col r), vr',
-            Function.update (Function.update st .kT2 []) .kN (unary k ++ st .kN)⟩
+            𝒜               (𝒜               st .kT2 []) .kN (unary k ++ st .kN)⟩
           (k + 1) := by
     intro k
     induction k with
@@ -1747,9 +1757,9 @@ private lemma reaches_getAdj {row col : K}
       refine ⟨{ vr with bit := false }, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.getAdjRestN row col r), vr, st⟩ =
           some ⟨some (.getAdjRow row col r), { vr with bit := false },
-            Function.update (Function.update st .kT2 []) .kN (unary 0 ++ st .kN)⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hT2k, unary, List.replicate_zero,
-          List.head?_nil, Option.isSome_none, cond_false, List.tail_nil, List.nil_append]
+            𝒜               (𝒜               st .kT2 []) .kN (unary 0 ++ st .kN)⟩ := by
+        simp only [TM2.step, fastProg, TM2.stepAux, hT2k, unary, 𝒩                  ,
+          𝒲             , 𝒰                 , cond_false, 𝒸            , 𝒷              ]
         congr 2; funext j
         by_cases hj1 : j = .kN
         · subst j; simp
@@ -1759,31 +1769,31 @@ private lemma reaches_getAdj {row col : K}
       simpa using Reaches.step hstep
     | succ k ih =>
       intro vr st hT2k
-      let st1 := Function.update (Function.update st .kT2 (unary k)) .kN (Γ'.blank :: st .kN)
+      let st1 := 𝒜               (𝒜               st .kT2 (unary k)) .kN (Γ'.blank :: st .kN)
       have hstep : TM2.step fastProg ⟨some (.getAdjRestN row col r), vr, st⟩ =
           some ⟨some (.getAdjRestN row col r), { vr with bit := true }, st1⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hT2k, unary_succ, st1]
       obtain ⟨vr', hvf, hr⟩ := ih { vr with bit := true } st1 (by simp [st1])
       refine ⟨vr', hvf, ?_⟩
       have hupd :
-          Function.update (Function.update st1 .kT2 []) .kN (unary k ++ st1 .kN) =
-          Function.update (Function.update st .kT2 []) .kN (unary (k + 1) ++ st .kN) := by
+          𝒜               (𝒜               st1 .kT2 []) .kN (unary k ++ st1 .kN) =
+          𝒜               (𝒜               st .kT2 []) .kN (unary (k + 1) ++ st .kN) := by
         funext j
         by_cases hj1 : j = .kN
-        · subst j; simp only [Function.update_self, st1, unary]
-          rw [List.replicate_succ', List.append_assoc, List.singleton_append]
+        · subst j; simp only [𝒢                   , st1, unary]
+          rw [𝒹                   , 𝒬                , 𝒵                    ]
         · by_cases hj2 : j = .kT2
           · subst j; simp [st1, hj1]
           · simp [st1, hj1, hj2]
       rw [hupd] at hr
-      simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+      simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
   have hrowLoop : ∀ (k a : ℕ) (vr : Reg) (st : K → List Γ') (L : List Γ'),
       st row = unary k → st .kT1 = unary a → st .kN = unary n → st .kT2 = [] →
       st .kAdj = L → k * n ≤ L.length →
       ∃ vr', vr'.flag = vr.flag ∧
         Reaches ⟨some (.getAdjRow row col r), vr, st⟩
           ⟨some (.getAdjRestRow row col r), vr',
-            Function.update (Function.update (Function.update (Function.update st row [])
+            𝒜               (𝒜               (𝒜               (𝒜               st row [])
               .kT1 (unary (k + a))) .kAdj (L.drop (k * n))) .kAdjT ((L.take (k * n)).reverse ++ st .kAdjT)⟩
           (k * (2 * n + 3) + 1) := by
     intro k
@@ -1793,11 +1803,11 @@ private lemma reaches_getAdj {row col : K}
       refine ⟨{ vr with bit := false }, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.getAdjRow row col r), vr, st⟩ =
           some ⟨some (.getAdjRestRow row col r), { vr with bit := false },
-            Function.update (Function.update (Function.update (Function.update st row [])
+            𝒜               (𝒜               (𝒜               (𝒜               st row [])
               .kT1 (unary (0 + a))) .kAdj (L.drop (0 * n))) .kAdjT ((L.take (0 * n)).reverse ++ st .kAdjT)⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hRk, unary, List.replicate_zero,
-          List.head?_nil, Option.isSome_none, cond_false, List.tail_nil, Nat.zero_add,
-          Nat.zero_mul, List.drop_zero, List.take_zero, List.reverse_nil, List.nil_append]
+        simp only [TM2.step, fastProg, TM2.stepAux, hRk, unary, 𝒩                  ,
+          𝒲             , 𝒰                 , cond_false, 𝒸            , 𝓀           ,
+          Nat.zero_mul, 𝓘             , 𝓗             , 𝓂               , 𝒷              ]
         congr 2; funext j
         by_cases hj1 : j = .kAdjT
         · subst j; simp [hrow.2.2.1.symm]
@@ -1811,7 +1821,7 @@ private lemma reaches_getAdj {row col : K}
       simpa using Reaches.step hstep
     | succ k ih =>
       intro a vr st L hRk hT1a hNn hT2e hAL hkn
-      let st1 := Function.update (Function.update st row (unary k)) .kT1 (unary (a + 1))
+      let st1 := 𝒜               (𝒜               st row (unary k)) .kT1 (unary (a + 1))
       have hstep1 : TM2.step fastProg ⟨some (.getAdjRow row col r), vr, st⟩ =
           some ⟨some (.getAdjShiftN row col r), { vr with bit := true }, st1⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hRk, hT1a, unary_succ, hrow.2.2.2.1.symm, st1]
@@ -1819,10 +1829,10 @@ private lemma reaches_getAdj {row col : K}
       obtain ⟨vr1, hvf1, hr1⟩ := hshiftN n 0 { vr with bit := true } st1 L
         (by simp [st1, hrow.1.symm, hNn]) (by simp [st1, hrow.2.2.2.2.symm, hT2e, unary])
         (by simp [st1, hrow.2.1.symm, hAL]) hnle
-      let st2 := Function.update (Function.update (Function.update (Function.update st1 .kN [])
+      let st2 := 𝒜               (𝒜               (𝒜               (𝒜               st1 .kN [])
         .kT2 (unary (n + 0))) .kAdj (L.drop n)) .kAdjT ((L.take n).reverse ++ st1 .kAdjT)
       obtain ⟨vr2, hvf2, hr2⟩ := hrestN n vr1 st2 (by simp [st2])
-      let st3 := Function.update (Function.update st2 .kT2 []) .kN (unary n ++ st2 .kN)
+      let st3 := 𝒜               (𝒜               st2 .kT2 []) .kN (unary n ++ st2 .kN)
       have hst3_row : st3 row = unary k := by
         simp [st3, st2, st1, hrow.1, hrow.2.1, hrow.2.2.1, hrow.2.2.2.1, hrow.2.2.2.2]
       have hst3_T1 : st3 .kT1 = unary (a + 1) := by simp [st3, st2, st1]
@@ -1830,17 +1840,17 @@ private lemma reaches_getAdj {row col : K}
       have hst3_T2 : st3 .kT2 = [] := by simp [st3]
       have hst3_Adj : st3 .kAdj = L.drop n := by simp [st3, st2]
       have hkn' : k * n ≤ (L.drop n).length := by
-        rw [List.length_drop]
+        rw [𝓵               ]
         have hmul : (k + 1) * n = k * n + n := by ring
         omega
       obtain ⟨vr3, hvf3, hr3⟩ := ih (a + 1) vr2 st3 (L.drop n)
         hst3_row hst3_T1 hst3_N hst3_T2 hst3_Adj hkn'
       refine ⟨vr3, hvf3.trans (hvf2.trans hvf1), ?_⟩
       have hupd :
-          Function.update (Function.update (Function.update (Function.update st3 row [])
+          𝒜               (𝒜               (𝒜               (𝒜               st3 row [])
             .kT1 (unary (k + (a + 1)))) .kAdj ((L.drop n).drop (k * n)))
             .kAdjT (((L.drop n).take (k * n)).reverse ++ st3 .kAdjT) =
-          Function.update (Function.update (Function.update (Function.update st row [])
+          𝒜               (𝒜               (𝒜               (𝒜               st row [])
             .kT1 (unary (k + 1 + a))) .kAdj (L.drop ((k + 1) * n)))
             .kAdjT ((L.take ((k + 1) * n)).reverse ++ st .kAdjT) := by
         have hmul : (k + 1) * n = n + k * n := by ring
@@ -1849,14 +1859,14 @@ private lemma reaches_getAdj {row col : K}
         · subst j
           have hst3_AT : st3 .kAdjT = (L.take n).reverse ++ st .kAdjT := by
             simp [st3, st2, st1, hrow.2.2.1.symm]
-          rw [Function.update_self, Function.update_self, hst3_AT, hmul,
-            List.take_add, List.reverse_append, List.append_assoc]
+          rw [𝒢                   , 𝒢                   , hst3_AT, hmul,
+            𝓺            , 𝓁                  , 𝒬                ]
         · by_cases hj2 : j = .kAdj
           · subst j
-            simp only [Function.update_of_ne hj1, Function.update_self, List.drop_drop, hmul]
+            simp only [𝒞                     hj1, 𝒢                   , 𝓨             , hmul]
           · by_cases hj3 : j = .kT1
             · subst j
-              simp only [Function.update_of_ne hj1, Function.update_of_ne hj2, Function.update_self]
+              simp only [𝒞                     hj1, 𝒞                     hj2, 𝒢                   ]
               congr 1; omega
             · by_cases hj4 : j = row
               · subst j; simp [hj1, hj2, hj3]
@@ -1872,7 +1882,7 @@ private lemma reaches_getAdj {row col : K}
       ∃ vr', vr'.flag = vr.flag ∧
         Reaches ⟨some (.getAdjRestRow row col r), vr, st⟩
           ⟨some (.getAdjCol col r), vr',
-            Function.update (Function.update st .kT1 []) row (unary k ++ st row)⟩
+            𝒜               (𝒜               st .kT1 []) row (unary k ++ st row)⟩
           (k + 1) := by
     intro k
     induction k with
@@ -1881,9 +1891,9 @@ private lemma reaches_getAdj {row col : K}
       refine ⟨{ vr with bit := false }, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.getAdjRestRow row col r), vr, st⟩ =
           some ⟨some (.getAdjCol col r), { vr with bit := false },
-            Function.update (Function.update st .kT1 []) row (unary 0 ++ st row)⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hT1k, unary, List.replicate_zero,
-          List.head?_nil, Option.isSome_none, cond_false, List.tail_nil, List.nil_append]
+            𝒜               (𝒜               st .kT1 []) row (unary 0 ++ st row)⟩ := by
+        simp only [TM2.step, fastProg, TM2.stepAux, hT1k, unary, 𝒩                  ,
+          𝒲             , 𝒰                 , cond_false, 𝒸            , 𝒷              ]
         congr 2; funext j
         by_cases hj1 : j = row
         · subst j; simp [hrow.2.2.2.1]
@@ -1893,29 +1903,29 @@ private lemma reaches_getAdj {row col : K}
       simpa using Reaches.step hstep
     | succ k ih =>
       intro vr st hT1k
-      let st1 := Function.update (Function.update st .kT1 (unary k)) row (Γ'.blank :: st row)
+      let st1 := 𝒜               (𝒜               st .kT1 (unary k)) row (Γ'.blank :: st row)
       have hstep : TM2.step fastProg ⟨some (.getAdjRestRow row col r), vr, st⟩ =
           some ⟨some (.getAdjRestRow row col r), { vr with bit := true }, st1⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hT1k, unary_succ, hrow.2.2.2.1, st1]
       obtain ⟨vr', hvf, hr⟩ := ih { vr with bit := true } st1 (by simp [st1, hrow.2.2.2.1.symm])
       refine ⟨vr', hvf, ?_⟩
-      have hupd : Function.update (Function.update st1 .kT1 []) row (unary k ++ st1 row) =
-          Function.update (Function.update st .kT1 []) row (unary (k + 1) ++ st row) := by
+      have hupd : 𝒜               (𝒜               st1 .kT1 []) row (unary k ++ st1 row) =
+          𝒜               (𝒜               st .kT1 []) row (unary (k + 1) ++ st row) := by
         funext j
         by_cases hj1 : j = row
-        · subst j; simp only [Function.update_self, st1, unary]
-          rw [List.replicate_succ', List.append_assoc, List.singleton_append]
+        · subst j; simp only [𝒢                   , st1, unary]
+          rw [𝒹                   , 𝒬                , 𝒵                    ]
         · by_cases hj2 : j = .kT1
           · subst j; simp [st1, hj1]
           · simp [st1, hj1, hj2]
       rw [hupd] at hr
-      simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+      simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
   have hcolLoop : ∀ (k a : ℕ) (vr : Reg) (st : K → List Γ') (L : List Γ'),
       st col = unary k → st .kT1 = unary a → st .kAdj = L → k < L.length →
       ∃ vr', vr'.flag = vr.flag ∧ vr'.bit = ((L.drop k).head? == some (.bit true)) ∧
         Reaches ⟨some (.getAdjCol col r), vr, st⟩
           ⟨some (.getAdjRestCol col r), vr',
-            Function.update (Function.update (Function.update (Function.update st col [])
+            𝒜               (𝒜               (𝒜               (𝒜               st col [])
               .kT1 (unary (k + a))) .kAdj (L.drop k)) .kAdjT ((L.take k).reverse ++ st .kAdjT)⟩
           (k + 1) := by
     intro k
@@ -1925,12 +1935,12 @@ private lemma reaches_getAdj {row col : K}
       refine ⟨{ vr with bit := (L.head? == some (.bit true)) }, rfl, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.getAdjCol col r), vr, st⟩ =
           some ⟨some (.getAdjRestCol col r), { vr with bit := (L.head? == some (.bit true)) },
-            Function.update (Function.update (Function.update (Function.update st col [])
+            𝒜               (𝒜               (𝒜               (𝒜               st col [])
               .kT1 (unary (0 + a))) .kAdj (L.drop 0)) .kAdjT ((L.take 0).reverse ++ st .kAdjT)⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hCk, unary, List.replicate_zero,
-          List.head?_nil, Option.isSome_none, cond_false, List.tail_nil,
-          Function.update_of_ne hcol.2.1.symm, hAL, Nat.zero_add, List.drop_zero,
-          List.take_zero, List.reverse_nil, List.nil_append]
+        simp only [TM2.step, fastProg, TM2.stepAux, hCk, unary, 𝒩                  ,
+          𝒲             , 𝒰                 , cond_false, 𝒸            ,
+          𝒞                     hcol.2.1.symm, hAL, 𝓀           , 𝓘             ,
+          𝓗             , 𝓂               , 𝒷              ]
         congr 2; funext j
         by_cases hj1 : j = .kAdjT
         · subst j; simp [hcol.2.2.1.symm]
@@ -1947,7 +1957,7 @@ private lemma reaches_getAdj {row col : K}
       cases L with
       | nil => simp at hklt
       | cons c cs =>
-        let st1 := Function.update (Function.update (Function.update (Function.update st col (unary k))
+        let st1 := 𝒜               (𝒜               (𝒜               (𝒜               st col (unary k))
           .kT1 (unary (a + 1))) .kAdj cs) .kAdjT (c :: st .kAdjT)
         have hstep : TM2.step fastProg ⟨some (.getAdjCol col r), vr, st⟩ =
             some ⟨some (.getAdjCol col r), { vr with bit := true, sym := c }, st1⟩ := by
@@ -1958,9 +1968,9 @@ private lemma reaches_getAdj {row col : K}
           (by simp at hklt; omega)
         refine ⟨vr', hvf, hvb, ?_⟩
         have hupd :
-            Function.update (Function.update (Function.update (Function.update st1 col [])
+            𝒜               (𝒜               (𝒜               (𝒜               st1 col [])
               .kT1 (unary (k + (a + 1)))) .kAdj (cs.drop k)) .kAdjT ((cs.take k).reverse ++ st1 .kAdjT) =
-            Function.update (Function.update (Function.update (Function.update st col [])
+            𝒜               (𝒜               (𝒜               (𝒜               st col [])
               .kT1 (unary (k + 1 + a))) .kAdj ((c :: cs).drop (k + 1))) .kAdjT (((c :: cs).take (k + 1)).reverse ++ st .kAdjT) := by
           funext j
           by_cases hj1 : j = .kAdjT
@@ -1968,18 +1978,18 @@ private lemma reaches_getAdj {row col : K}
           · by_cases hj2 : j = .kAdj
             · subst j; simp [hj1]
             · by_cases hj3 : j = .kT1
-              · subst j; simp only [Function.update_of_ne hj1, Function.update_of_ne hj2, Function.update_self]; congr 1; omega
+              · subst j; simp only [𝒞                     hj1, 𝒞                     hj2, 𝒢                   ]; congr 1; omega
               · by_cases hj4 : j = col
                 · subst j; simp [hj1, hj2, hj3]
                 · simp [st1, hj1, hj2, hj3, hj4]
         rw [hupd] at hr
-        simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+        simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
   have hrestCol : ∀ (k : ℕ) (vr : Reg) (st : K → List Γ'),
       st .kT1 = unary k →
       ∃ vr', vr'.flag = vr.flag ∧ vr'.bit = vr.bit ∧
         Reaches ⟨some (.getAdjRestCol col r), vr, st⟩
           ⟨some (.getAdjRestore r), vr',
-            Function.update (Function.update st .kT1 []) col (unary k ++ st col)⟩
+            𝒜               (𝒜               st .kT1 []) col (unary k ++ st col)⟩
           (k + 1) := by
     intro k
     induction k with
@@ -1988,83 +1998,83 @@ private lemma reaches_getAdj {row col : K}
       refine ⟨{ vr with sym := .comma }, rfl, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.getAdjRestCol col r), vr, st⟩ =
           some ⟨some (.getAdjRestore r), { vr with sym := .comma },
-            Function.update (Function.update st .kT1 []) col (unary 0 ++ st col)⟩ := by
+            𝒜               (𝒜               st .kT1 []) col (unary 0 ++ st col)⟩ := by
         have hcb : (Γ'.comma == Γ'.blank) = false := rfl
         simp [TM2.step, fastProg, TM2.stepAux, hT1k, unary, hcb, hcol.2.2.2.1]
       simpa using Reaches.step hstep
     | succ k ih =>
       intro vr st hT1k
-      let st1 := Function.update (Function.update st .kT1 (unary k)) col (Γ'.blank :: st col)
+      let st1 := 𝒜               (𝒜               st .kT1 (unary k)) col (Γ'.blank :: st col)
       have hstep : TM2.step fastProg ⟨some (.getAdjRestCol col r), vr, st⟩ =
           some ⟨some (.getAdjRestCol col r), { vr with sym := .blank }, st1⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hT1k, unary_succ, hcol.2.2.2.1, st1]
       obtain ⟨vr', hvf, hvb, hr⟩ := ih { vr with sym := .blank } st1 (by simp [st1, hcol.2.2.2.1.symm])
       refine ⟨vr', hvf, hvb, ?_⟩
-      have hupd : Function.update (Function.update st1 .kT1 []) col (unary k ++ st1 col) =
-          Function.update (Function.update st .kT1 []) col (unary (k + 1) ++ st col) := by
+      have hupd : 𝒜               (𝒜               st1 .kT1 []) col (unary k ++ st1 col) =
+          𝒜               (𝒜               st .kT1 []) col (unary (k + 1) ++ st col) := by
         funext j
         by_cases hj1 : j = col
-        · subst j; simp only [Function.update_self, st1, unary]
-          rw [List.replicate_succ', List.append_assoc, List.singleton_append]
+        · subst j; simp only [𝒢                   , st1, unary]
+          rw [𝒹                   , 𝒬                , 𝒵                    ]
         · by_cases hj2 : j = .kT1
           · subst j; simp [st1, hj1]
           · simp [st1, hj1, hj2]
       rw [hupd] at hr
-      simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+      simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
   -- Chain all 5 stages of getAdj:
   have hun : u.val * n ≤ (encAdj adj).length := by
-    rw [encAdj_length]; exact Nat.mul_le_mul_right n (le_of_lt u.isLt)
+    rw [encAdj_length]; exact 𝒶                    n (le_of_lt u.isLt)
   obtain ⟨v1, hvf1, hr1⟩ := hrowLoop u.val 0 v0 s (encAdj adj) hR hT1 hN hT2 hAdj hun
-  let s1 := Function.update (Function.update (Function.update (Function.update s row [])
+  let s1 := 𝒜               (𝒜               (𝒜               (𝒜               s row [])
     .kT1 (unary (u.val + 0))) .kAdj ((encAdj adj).drop (u.val * n)))
     .kAdjT (((encAdj adj).take (u.val * n)).reverse ++ s .kAdjT)
   obtain ⟨v2, hvf2, hr2⟩ := hrestRow u.val v1 s1 (by simp [s1])
-  let s2 := Function.update (Function.update s1 .kT1 []) row (unary u.val ++ s1 row)
+  let s2 := 𝒜               (𝒜               s1 .kT1 []) row (unary u.val ++ s1 row)
   have hs2_col : s2 col = unary v.val := by
     simp [s2, s1, hrc.symm, hcol.2.1, hcol.2.2.1, hcol.2.2.2.1, hC]
   have hs2_T1 : s2 .kT1 = unary 0 := by simp [s2, hrow.2.2.2.1.symm, unary]
   have hs2_Adj : s2 .kAdj = (encAdj adj).drop (u.val * n) := by
     simp [s2, s1, hrow.2.1.symm]
   have hvlt : v.val < ((encAdj adj).drop (u.val * n)).length := by
-    simp only [List.length_drop, encAdj_length]
-    have hmul : (u.val + 1) * n ≤ n * n := Nat.mul_le_mul_right n u.isLt
+    simp only [𝓵               , encAdj_length]
+    have hmul : (u.val + 1) * n ≤ n * n := 𝒶                    n u.isLt
     have hmul2 : (u.val + 1) * n = u.val * n + n := by ring
     have hv := v.isLt
     omega
   obtain ⟨v3, hvf3, hvb3, hr3⟩ := hcolLoop v.val 0 v2 s2 ((encAdj adj).drop (u.val * n))
     hs2_col hs2_T1 hs2_Adj hvlt
-  let s3 := Function.update (Function.update (Function.update (Function.update s2 col [])
+  let s3 := 𝒜               (𝒜               (𝒜               (𝒜               s2 col [])
     .kT1 (unary (v.val + 0))) .kAdj (((encAdj adj).drop (u.val * n)).drop v.val))
     .kAdjT ((((encAdj adj).drop (u.val * n)).take v.val).reverse ++ s2 .kAdjT)
   obtain ⟨v4, hvf4, hvb4, hr4⟩ := hrestCol v.val v3 s3 (by simp [s3])
-  let s4 := Function.update (Function.update s3 .kT1 []) col (unary v.val ++ s3 col)
+  let s4 := 𝒜               (𝒜               s3 .kT1 []) col (unary v.val ++ s3 col)
   have hs4_AdjT : s4 .kAdjT = ((encAdj adj).take (u.val * n + v.val)).reverse := by
-    simp only [s4, s3, s2, s1, Function.update_of_ne hcol.2.2.1.symm,
-      Function.update_of_ne hrow.2.2.1.symm,
-      Function.update_of_ne (by decide : K.kAdjT ≠ K.kT1), Function.update_self, hAdjT,
-      List.append_nil]
-    rw [List.take_add, List.reverse_append]
+    simp only [s4, s3, s2, s1, 𝒞                     hcol.2.2.1.symm,
+      𝒞                     hrow.2.2.1.symm,
+      𝒞                     (by decide : K.kAdjT ≠ K.kT1), 𝒢                   , hAdjT,
+      𝓦              ]
+    rw [𝓺            , 𝓁                  ]
   have hno_comma : ∀ c ∈ ((encAdj adj).take (u.val * n + v.val)).reverse, c ≠ Γ'.comma := by
     intro c hc
-    rw [List.mem_reverse] at hc
-    obtain ⟨b, rfl⟩ := encAdj_mem_bit adj (List.mem_of_mem_take hc)
+    rw [𝔙               ] at hc
+    obtain ⟨b, rfl⟩ := encAdj_mem_bit adj (𝔚                    hc)
     intro h; cases h
   obtain ⟨v5, hvf5, hvb5, hr5⟩ := reaches_getAdjRestore r v4 s4
     ((encAdj adj).take (u.val * n + v.val)).reverse hs4_AdjT hno_comma
   have hbit_eq : v5.bit = adj u v := by
-    rw [hvb5, hvb4, hvb3, List.drop_drop, encAdj_drop_head adj u v]
+    rw [hvb5, hvb4, hvb3, 𝓨             , encAdj_drop_head adj u v]
     cases adj u v <;> rfl
-  have hfin : Function.update (Function.update s4 .kAdjT []) .kAdj
+  have hfin : 𝒜               (𝒜               s4 .kAdjT []) .kAdj
       (((encAdj adj).take (u.val * n + v.val)).reverse.reverse ++ s4 .kAdj) = s := by
     funext j
     by_cases hj1 : j = .kAdj
     · subst j
       have hs4_a : s4 .kAdj = (encAdj adj).drop (u.val * n + v.val) := by
-        simp only [s4, s3, Function.update_of_ne hcol.2.1.symm,
-          Function.update_of_ne (by decide : K.kAdj ≠ K.kT1),
-          Function.update_of_ne (by decide : K.kAdj ≠ K.kAdjT),
-          Function.update_self, List.drop_drop]
-      rw [Function.update_self, hs4_a, List.reverse_reverse, List.take_append_drop, hAdj]
+        simp only [s4, s3, 𝒞                     hcol.2.1.symm,
+          𝒞                     (by decide : K.kAdj ≠ K.kT1),
+          𝒞                     (by decide : K.kAdj ≠ K.kAdjT),
+          𝒢                   , 𝓨             ]
+      rw [𝒢                   , hs4_a, 𝓮                   , 𝓖                    , hAdj]
     · by_cases hj2 : j = .kAdjT
       · subst j; simp [hAdjT, hj1]
       · by_cases hj3 : j = col
@@ -2078,7 +2088,7 @@ private lemma reaches_getAdj {row col : K}
   refine ⟨v5, hvf5.trans (hvf4.trans (hvf3.trans (hvf2.trans hvf1))), hbit_eq, ?_⟩
   have htot := (((hr1.trans hr2).trans hr3).trans hr4).trans hr5
   have htake_le : ((encAdj adj).take (u.val * n + v.val)).reverse.length ≤ n * n := by
-    rw [List.length_reverse, List.length_take, encAdj_length]
+    rw [𝓊                  , 𝔟               , encAdj_length]
     exact min_le_right _ _
   have hu := u.isLt; have hv := v.isLt
   exact htot.mono (by nlinarith)
@@ -2092,14 +2102,14 @@ private lemma reaches_getPerm {idx dst : K}
     (hI : s idx = unary i) (hD : s dst = []) (hT1 : s .kT1 = []) :
     ∃ v', v'.flag = v0.flag ∧
       Reaches ⟨some (.getPermIdx idx dst r), v0, s⟩
-        ⟨some (.ret r), v', Function.update s dst (unary L[i])⟩
+        ⟨some (.ret r), v', 𝒜               s dst (unary L[i])⟩
         (4 * ((encPermList L).length + i + 1)) := by
   have hskipOne : ∀ (x : ℕ) (rest : List Γ') (vr : Reg) (st : K → List Γ'),
       st .kPerm = unary x ++ [Γ'.comma] ++ rest →
       ∃ vr', vr'.flag = vr.flag ∧
         Reaches ⟨some (.getPermSkip idx dst r), vr, st⟩
           ⟨some (.getPermIdx idx dst r), vr',
-            Function.update (Function.update st .kPerm rest) .kPermT
+            𝒜               (𝒜               st .kPerm rest) .kPermT
               ((unary x ++ [Γ'.comma]).reverse ++ st .kPermT)⟩
           (x + 1) := by
     intro x
@@ -2109,13 +2119,13 @@ private lemma reaches_getPerm {idx dst : K}
       refine ⟨{ vr with sym := .comma }, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.getPermSkip idx dst r), vr, st⟩ =
           some ⟨some (.getPermIdx idx dst r), { vr with sym := .comma },
-            Function.update (Function.update st .kPerm rest) .kPermT
+            𝒜               (𝒜               st .kPerm rest) .kPermT
               ((unary 0 ++ [Γ'.comma]).reverse ++ st .kPermT)⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hPm, unary]
       simpa using Reaches.step hstep
     | succ x ih =>
       intro rest vr st hPm
-      let st1 := Function.update (Function.update st .kPerm (unary x ++ [Γ'.comma] ++ rest))
+      let st1 := 𝒜               (𝒜               st .kPerm (unary x ++ [Γ'.comma] ++ rest))
         .kPermT (Γ'.blank :: st .kPermT)
       have hstep : TM2.step fastProg ⟨some (.getPermSkip idx dst r), vr, st⟩ =
           some ⟨some (.getPermSkip idx dst r), { vr with sym := .blank }, st1⟩ := by
@@ -2124,27 +2134,27 @@ private lemma reaches_getPerm {idx dst : K}
       obtain ⟨vr', hvf, hr⟩ := ih rest { vr with sym := .blank } st1 (by simp [st1])
       refine ⟨vr', hvf, ?_⟩
       have hupd :
-          Function.update (Function.update st1 .kPerm rest) .kPermT
+          𝒜               (𝒜               st1 .kPerm rest) .kPermT
             ((unary x ++ [Γ'.comma]).reverse ++ st1 .kPermT) =
-          Function.update (Function.update st .kPerm rest) .kPermT
+          𝒜               (𝒜               st .kPerm rest) .kPermT
             ((unary (x + 1) ++ [Γ'.comma]).reverse ++ st .kPermT) := by
         funext j
         by_cases hj1 : j = .kPermT
         · subst j
-          simp only [Function.update_self, st1, unary]
-          rw [List.replicate_succ, List.cons_append, List.reverse_cons, List.append_assoc,
-            List.singleton_append]
+          simp only [𝒢                   , st1, unary]
+          rw [𝒻                  , 𝒽               , 𝒾                , 𝒬                ,
+            𝒵                    ]
         · by_cases hj2 : j = .kPerm
           · subst j; simp [st1, hj1]
           · simp [st1, hj1, hj2]
       rw [hupd] at hr
-      simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+      simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
   have hskipLoop : ∀ (k a : ℕ) (M : List ℕ) (vr : Reg) (st : K → List Γ'),
       k ≤ M.length → st idx = unary k → st .kT1 = unary a → st .kPerm = encPermList M →
       ∃ vr', vr'.flag = vr.flag ∧
         Reaches ⟨some (.getPermIdx idx dst r), vr, st⟩
           ⟨some (.getPermRestIdx idx dst r), vr',
-            Function.update (Function.update (Function.update (Function.update st idx [])
+            𝒜               (𝒜               (𝒜               (𝒜               st idx [])
               .kT1 (unary (k + a))) .kPerm (encPermList (M.drop k)))
               .kPermT ((encPermList (M.take k)).reverse ++ st .kPermT)⟩
           ((encPermList (M.take k)).length + k + 1) := by
@@ -2155,12 +2165,12 @@ private lemma reaches_getPerm {idx dst : K}
       refine ⟨{ vr with bit := false }, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.getPermIdx idx dst r), vr, st⟩ =
           some ⟨some (.getPermRestIdx idx dst r), { vr with bit := false },
-            Function.update (Function.update (Function.update (Function.update st idx [])
+            𝒜               (𝒜               (𝒜               (𝒜               st idx [])
               .kT1 (unary (0 + a))) .kPerm (encPermList (M.drop 0)))
               .kPermT ((encPermList (M.take 0)).reverse ++ st .kPermT)⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hIk, unary, List.replicate_zero,
-          List.head?_nil, Option.isSome_none, cond_false, List.tail_nil, Nat.zero_add,
-          List.drop_zero, List.take_zero, encPermList, List.reverse_nil, List.nil_append]
+        simp only [TM2.step, fastProg, TM2.stepAux, hIk, unary, 𝒩                  ,
+          𝒲             , 𝒰                 , cond_false, 𝒸            , 𝓀           ,
+          𝓘             , 𝓗             , encPermList, 𝓂               , 𝒷              ]
         congr 2; funext j
         by_cases hj1 : j = .kPermT
         · subst j; simp [hidx.2.1.symm]
@@ -2177,23 +2187,23 @@ private lemma reaches_getPerm {idx dst : K}
       cases M with
       | nil => simp at hkle
       | cons x xs =>
-        let st1 := Function.update (Function.update st idx (unary k)) .kT1 (unary (a + 1))
+        let st1 := 𝒜               (𝒜               st idx (unary k)) .kT1 (unary (a + 1))
         have hstep1 : TM2.step fastProg ⟨some (.getPermIdx idx dst r), vr, st⟩ =
             some ⟨some (.getPermSkip idx dst r), { vr with bit := true }, st1⟩ := by
           simp [TM2.step, fastProg, TM2.stepAux, hIk, hT1a, unary_succ, hidx.2.2.symm, st1]
         have hst1_P : st1 .kPerm = unary x ++ [Γ'.comma] ++ encPermList xs := by
           simpa [st1, hidx.1.symm, encPermList] using hPm
         obtain ⟨vr1, hvf1, hr1⟩ := hskipOne x (encPermList xs) { vr with bit := true } st1 hst1_P
-        let st2 := Function.update (Function.update st1 .kPerm (encPermList xs)) .kPermT
+        let st2 := 𝒜               (𝒜               st1 .kPerm (encPermList xs)) .kPermT
           ((unary x ++ [Γ'.comma]).reverse ++ st1 .kPermT)
         obtain ⟨vr2, hvf2, hr2⟩ := ih (a + 1) xs vr1 st2 (by simp at hkle; omega)
           (by simp [st2, st1, hidx.1, hidx.2.1, hidx.2.2]) (by simp [st2, st1]) (by simp [st2])
         refine ⟨vr2, hvf2.trans hvf1, ?_⟩
         have hupd :
-            Function.update (Function.update (Function.update (Function.update st2 idx [])
+            𝒜               (𝒜               (𝒜               (𝒜               st2 idx [])
               .kT1 (unary (k + (a + 1)))) .kPerm (encPermList (xs.drop k)))
               .kPermT ((encPermList (xs.take k)).reverse ++ st2 .kPermT) =
-            Function.update (Function.update (Function.update (Function.update st idx [])
+            𝒜               (𝒜               (𝒜               (𝒜               st idx [])
               .kT1 (unary (k + 1 + a))) .kPerm (encPermList ((x :: xs).drop (k + 1))))
               .kPermT ((encPermList ((x :: xs).take (k + 1))).reverse ++ st .kPermT) := by
           funext j
@@ -2201,12 +2211,12 @@ private lemma reaches_getPerm {idx dst : K}
           · subst j
             have hst2_PT : st2 .kPermT = (unary x ++ [Γ'.comma]).reverse ++ st .kPermT := by
               simp [st2, st1, hidx.2.1.symm]
-            rw [Function.update_self, Function.update_self, hst2_PT]
-            simp only [List.take_succ_cons, encPermList, List.reverse_append, List.append_assoc]
+            rw [𝒢                   , 𝒢                   , hst2_PT]
+            simp only [𝔓                  , encPermList, 𝓁                  , 𝒬                ]
           · by_cases hj2 : j = .kPerm
             · subst j; simp [hj1]
             · by_cases hj3 : j = .kT1
-              · subst j; simp only [Function.update_of_ne hj1, Function.update_of_ne hj2, Function.update_self]
+              · subst j; simp only [𝒞                     hj1, 𝒞                     hj2, 𝒢                   ]
                 congr 1; omega
               · by_cases hj4 : j = idx
                 · subst j; simp [hj1, hj2, hj3]
@@ -2221,7 +2231,7 @@ private lemma reaches_getPerm {idx dst : K}
       ∃ vr', vr'.flag = vr.flag ∧
         Reaches ⟨some (.getPermRestIdx idx dst r), vr, st⟩
           ⟨some (.getPermRead dst r), vr',
-            Function.update (Function.update st .kT1 []) idx (unary k ++ st idx)⟩
+            𝒜               (𝒜               st .kT1 []) idx (unary k ++ st idx)⟩
           (k + 1) := by
     intro k
     induction k with
@@ -2230,9 +2240,9 @@ private lemma reaches_getPerm {idx dst : K}
       refine ⟨{ vr with bit := false }, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.getPermRestIdx idx dst r), vr, st⟩ =
           some ⟨some (.getPermRead dst r), { vr with bit := false },
-            Function.update (Function.update st .kT1 []) idx (unary 0 ++ st idx)⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hT1k, unary, List.replicate_zero,
-          List.head?_nil, Option.isSome_none, cond_false, List.tail_nil, List.nil_append]
+            𝒜               (𝒜               st .kT1 []) idx (unary 0 ++ st idx)⟩ := by
+        simp only [TM2.step, fastProg, TM2.stepAux, hT1k, unary, 𝒩                  ,
+          𝒲             , 𝒰                 , cond_false, 𝒸            , 𝒷              ]
         congr 2; funext j
         by_cases hj1 : j = idx
         · subst j; simp [hidx.2.2]
@@ -2242,29 +2252,29 @@ private lemma reaches_getPerm {idx dst : K}
       simpa using Reaches.step hstep
     | succ k ih =>
       intro vr st hT1k
-      let st1 := Function.update (Function.update st .kT1 (unary k)) idx (Γ'.blank :: st idx)
+      let st1 := 𝒜               (𝒜               st .kT1 (unary k)) idx (Γ'.blank :: st idx)
       have hstep : TM2.step fastProg ⟨some (.getPermRestIdx idx dst r), vr, st⟩ =
           some ⟨some (.getPermRestIdx idx dst r), { vr with bit := true }, st1⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hT1k, unary_succ, hidx.2.2, st1]
       obtain ⟨vr', hvf, hr⟩ := ih { vr with bit := true } st1 (by simp [st1, hidx.2.2.symm])
       refine ⟨vr', hvf, ?_⟩
-      have hupd : Function.update (Function.update st1 .kT1 []) idx (unary k ++ st1 idx) =
-          Function.update (Function.update st .kT1 []) idx (unary (k + 1) ++ st idx) := by
+      have hupd : 𝒜               (𝒜               st1 .kT1 []) idx (unary k ++ st1 idx) =
+          𝒜               (𝒜               st .kT1 []) idx (unary (k + 1) ++ st idx) := by
         funext j
         by_cases hj1 : j = idx
-        · subst j; simp only [Function.update_self, st1, unary]
-          rw [List.replicate_succ', List.append_assoc, List.singleton_append]
+        · subst j; simp only [𝒢                   , st1, unary]
+          rw [𝒹                   , 𝒬                , 𝒵                    ]
         · by_cases hj2 : j = .kT1
           · subst j; simp [st1, hj1]
           · simp [st1, hj1, hj2]
       rw [hupd] at hr
-      simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+      simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
   have hread : ∀ (x : ℕ) (rest : List Γ') (vr : Reg) (st : K → List Γ'),
       st .kPerm = unary x ++ [Γ'.comma] ++ rest →
       ∃ vr', vr'.flag = vr.flag ∧
         Reaches ⟨some (.getPermRead dst r), vr, st⟩
           ⟨some (.getPermRestore r), vr',
-            Function.update (Function.update (Function.update st .kPerm rest)
+            𝒜               (𝒜               (𝒜               st .kPerm rest)
               .kPermT ((unary x ++ [Γ'.comma]).reverse ++ st .kPermT))
               dst (unary x ++ st dst)⟩
           (x + 1) := by
@@ -2275,13 +2285,13 @@ private lemma reaches_getPerm {idx dst : K}
       refine ⟨{ vr with sym := .comma }, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.getPermRead dst r), vr, st⟩ =
           some ⟨some (.getPermRestore r), { vr with sym := .comma },
-            Function.update (Function.update (Function.update st .kPerm rest)
+            𝒜               (𝒜               (𝒜               st .kPerm rest)
               .kPermT ((unary 0 ++ [Γ'.comma]).reverse ++ st .kPermT))
               dst (unary 0 ++ st dst)⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hPm, unary, List.replicate_zero,
-          List.nil_append, List.cons_append, List.head?_cons, Option.getD_some,
-          Function.update_of_ne (by decide : K.kPermT ≠ K.kPerm), beq_self_eq_true, cond_true,
-          List.tail_cons, List.reverse_cons, List.reverse_nil]
+        simp only [TM2.step, fastProg, TM2.stepAux, hPm, unary, 𝒩                  ,
+          𝒷              , 𝒽               , 𝒿              , 𝓓               ,
+          𝒞                     (by decide : K.kPermT ≠ K.kPerm), beq_self_eq_true, cond_true,
+          𝓇             , 𝒾                , 𝓂               ]
         congr 2; funext j
         by_cases hj1 : j = dst
         · subst j; simp [hdst.1, hdst.2.1]
@@ -2293,7 +2303,7 @@ private lemma reaches_getPerm {idx dst : K}
       simpa using Reaches.step hstep
     | succ x ih =>
       intro rest vr st hPm
-      let st1 := Function.update (Function.update (Function.update st .kPerm
+      let st1 := 𝒜               (𝒜               (𝒜               st .kPerm
         (unary x ++ [Γ'.comma] ++ rest)) .kPermT (Γ'.blank :: st .kPermT))
         dst (Γ'.blank :: st dst)
       have hstep : TM2.step fastProg ⟨some (.getPermRead dst r), vr, st⟩ =
@@ -2303,33 +2313,33 @@ private lemma reaches_getPerm {idx dst : K}
       obtain ⟨vr', hvf, hr⟩ := ih rest { vr with sym := .blank } st1 (by simp [st1, hdst.1.symm])
       refine ⟨vr', hvf, ?_⟩
       have hupd :
-          Function.update (Function.update (Function.update st1 .kPerm rest)
+          𝒜               (𝒜               (𝒜               st1 .kPerm rest)
             .kPermT ((unary x ++ [Γ'.comma]).reverse ++ st1 .kPermT))
             dst (unary x ++ st1 dst) =
-          Function.update (Function.update (Function.update st .kPerm rest)
+          𝒜               (𝒜               (𝒜               st .kPerm rest)
             .kPermT ((unary (x + 1) ++ [Γ'.comma]).reverse ++ st .kPermT))
             dst (unary (x + 1) ++ st dst) := by
         funext j
         by_cases hj1 : j = dst
-        · subst j; simp only [Function.update_self, st1, unary]
-          rw [List.replicate_succ', List.append_assoc, List.singleton_append]
+        · subst j; simp only [𝒢                   , st1, unary]
+          rw [𝒹                   , 𝒬                , 𝒵                    ]
         · by_cases hj2 : j = .kPermT
           · subst j
-            simp only [Function.update_of_ne hj1, Function.update_self, st1,
-              Function.update_of_ne hdst.2.1.symm, unary]
-            rw [List.replicate_succ, List.cons_append, List.reverse_cons, List.append_assoc,
-              List.singleton_append]
+            simp only [𝒞                     hj1, 𝒢                   , st1,
+              𝒞                     hdst.2.1.symm, unary]
+            rw [𝒻                  , 𝒽               , 𝒾                , 𝒬                ,
+              𝒵                    ]
           · by_cases hj3 : j = .kPerm
             · subst j; simp [hj1, hj2]
             · simp [st1, hj1, hj2, hj3]
       rw [hupd] at hr
-      simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+      simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
   have hrestore : ∀ (M : List Γ') (vr : Reg) (st : K → List Γ'),
       st .kPermT = M →
       ∃ vr', vr'.flag = vr.flag ∧
         Reaches ⟨some (.getPermRestore r), vr, st⟩
           ⟨some (.ret r), vr',
-            Function.update (Function.update st .kPermT []) .kPerm (M.reverse ++ st .kPerm)⟩
+            𝒜               (𝒜               st .kPermT []) .kPerm (M.reverse ++ st .kPerm)⟩
           (M.length + 1) := by
     intro M
     induction M with
@@ -2338,8 +2348,8 @@ private lemma reaches_getPerm {idx dst : K}
       refine ⟨{ vr with bit := false }, rfl, ?_⟩
       have hstep : TM2.step fastProg ⟨some (.getPermRestore r), vr, st⟩ =
           some ⟨some (.ret r), { vr with bit := false },
-            Function.update (Function.update st .kPermT []) .kPerm (st .kPerm)⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hPTm, List.head?_nil, cond_false, List.tail_nil]
+            𝒜               (𝒜               st .kPermT []) .kPerm (st .kPerm)⟩ := by
+        simp only [TM2.step, fastProg, TM2.stepAux, hPTm, 𝒲             , cond_false, 𝒸            ]
         congr 2; funext j
         by_cases hj1 : j = .kPerm
         · subst j; simp
@@ -2349,15 +2359,15 @@ private lemma reaches_getPerm {idx dst : K}
       simpa using Reaches.step hstep
     | cons c cs ih =>
       intro vr st hPTm
-      let st1 := Function.update (Function.update st .kPermT cs) .kPerm (c :: st .kPerm)
+      let st1 := 𝒜               (𝒜               st .kPermT cs) .kPerm (c :: st .kPerm)
       have hstep : TM2.step fastProg ⟨some (.getPermRestore r), vr, st⟩ =
           some ⟨some (.getPermRestore r), { vr with bit := true, sym := c }, st1⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hPTm, st1]
       obtain ⟨vr', hvf, hr⟩ := ih { vr with bit := true, sym := c } st1 (by simp [st1])
       refine ⟨vr', hvf, ?_⟩
       have hupd :
-          Function.update (Function.update st1 .kPermT []) .kPerm (cs.reverse ++ st1 .kPerm) =
-          Function.update (Function.update st .kPermT []) .kPerm ((c :: cs).reverse ++ st .kPerm) := by
+          𝒜               (𝒜               st1 .kPermT []) .kPerm (cs.reverse ++ st1 .kPerm) =
+          𝒜               (𝒜               st .kPermT []) .kPerm ((c :: cs).reverse ++ st .kPerm) := by
         funext j
         by_cases hj1 : j = .kPerm
         · subst j; simp [st1]
@@ -2365,50 +2375,50 @@ private lemma reaches_getPerm {idx dst : K}
           · subst j; simp [st1, hj1]
           · simp [st1, hj1, hj2]
       rw [hupd] at hr
-      simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+      simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
   -- Chain all 4 stages of getPerm:
   obtain ⟨v1, hvf1, hr1⟩ := hskipLoop i 0 L v0 s (le_of_lt hi) hI hT1 hP
-  let s1 := Function.update (Function.update (Function.update (Function.update s idx [])
+  let s1 := 𝒜               (𝒜               (𝒜               (𝒜               s idx [])
     .kT1 (unary (i + 0))) .kPerm (encPermList (L.drop i)))
     .kPermT ((encPermList (L.take i)).reverse ++ s .kPermT)
   obtain ⟨v2, hvf2, hr2⟩ := hrestIdx i v1 s1 (by simp [s1])
-  let s2 := Function.update (Function.update s1 .kT1 []) idx (unary i ++ s1 idx)
-  have hdrop_eq : L.drop i = L[i] :: L.drop (i + 1) := List.drop_eq_getElem_cons hi
+  let s2 := 𝒜               (𝒜               s1 .kT1 []) idx (unary i ++ s1 idx)
+  have hdrop_eq : L.drop i = L[i] :: L.drop (i + 1) := 𝓩                         hi
   have hs2_P : s2 .kPerm = unary L[i] ++ [Γ'.comma] ++ encPermList (L.drop (i + 1)) := by
-    simp only [s2, s1, Function.update_of_ne hidx.1.symm,
-      Function.update_of_ne (by decide : K.kPerm ≠ K.kT1),
-      Function.update_of_ne (by decide : K.kPerm ≠ K.kPermT), Function.update_self,
+    simp only [s2, s1, 𝒞                     hidx.1.symm,
+      𝒞                     (by decide : K.kPerm ≠ K.kT1),
+      𝒞                     (by decide : K.kPerm ≠ K.kPermT), 𝒢                   ,
       hdrop_eq, encPermList]
   obtain ⟨v3, hvf3, hr3⟩ := hread L[i] (encPermList (L.drop (i + 1))) v2 s2 hs2_P
-  let s3 := Function.update (Function.update (Function.update s2 .kPerm (encPermList (L.drop (i + 1))))
+  let s3 := 𝒜               (𝒜               (𝒜               s2 .kPerm (encPermList (L.drop (i + 1))))
     .kPermT ((unary L[i] ++ [Γ'.comma]).reverse ++ s2 .kPermT)) dst (unary L[i] ++ s2 dst)
   have henc_split : encPermList L =
       encPermList (L.take i) ++ (unary L[i] ++ [Γ'.comma]) ++ encPermList (L.drop (i + 1)) := by
     have hL : L = L.take i ++ L[i] :: L.drop (i + 1) := by
-      rw [← hdrop_eq, List.take_append_drop]
+      rw [← hdrop_eq, 𝓖                    ]
     have hmap : ∀ A B : List ℕ, encPermList (A ++ B) = encPermList A ++ encPermList B := by
       intro A B; induction A with
       | nil => simp [encPermList]
-      | cons a as ih => simp [encPermList, ih, List.append_assoc]
+      | cons a as ih => simp [encPermList, ih, 𝒬                ]
     conv_lhs => rw [hL]
     rw [hmap, encPermList]
-    simp [List.append_assoc]
+    simp [𝒬                ]
   have hs3_PT : s3 .kPermT = (encPermList (L.take i) ++ (unary L[i] ++ [Γ'.comma])).reverse := by
-    simp only [s3, s2, s1, Function.update_of_ne hdst.2.1.symm,
-      Function.update_of_ne hidx.2.1.symm,
-      Function.update_of_ne (by decide : K.kPermT ≠ K.kT1), Function.update_self, hPT,
-      List.append_nil, List.reverse_append]
+    simp only [s3, s2, s1, 𝒞                     hdst.2.1.symm,
+      𝒞                     hidx.2.1.symm,
+      𝒞                     (by decide : K.kPermT ≠ K.kT1), 𝒢                   , hPT,
+      𝓦              , 𝓁                  ]
   obtain ⟨v4, hvf4, hr4⟩ := hrestore _ v3 s3 hs3_PT
-  have hfin : Function.update (Function.update s3 .kPermT []) .kPerm
+  have hfin : 𝒜               (𝒜               s3 .kPermT []) .kPerm
       ((encPermList (L.take i) ++ (unary L[i] ++ [Γ'.comma])).reverse.reverse ++ s3 .kPerm) =
-      Function.update s dst (unary L[i]) := by
+      𝒜               s dst (unary L[i]) := by
     funext j
     by_cases hj1 : j = .kPerm
     · subst j
       have hs3_P : s3 .kPerm = encPermList (L.drop (i + 1)) := by
         simp [s3, hdst.1.symm]
-      rw [Function.update_self, Function.update_of_ne hdst.1.symm, hs3_P,
-        List.reverse_reverse, hP, henc_split]
+      rw [𝒢                   , 𝒞                     hdst.1.symm, hs3_P,
+        𝓮                   , hP, henc_split]
     · by_cases hj2 : j = .kPermT
       · subst j; simp [hPT, hdst.2.1.symm, hj1]
       · by_cases hj3 : j = dst
@@ -2446,12 +2456,12 @@ private lemma evalBits_posNum (p : PosNum) :
   induction p with
   | one => rfl
   | bit0 p ih =>
-    simp only [encodePosNum, List.reverse_cons, evalBits_append, ih, evalBits,
-      Bool.false_eq_true, ↓reduceIte, Nat.add_zero]
+    simp only [encodePosNum, 𝒾                , evalBits_append, ih, evalBits,
+      𝓜                 , ↓reduceIte, 𝓉           ]
     change 2 * (p : ℕ) = (p : ℕ) + (p : ℕ)
     omega
   | bit1 p ih =>
-    simp only [encodePosNum, List.reverse_cons, evalBits_append, ih, evalBits, ↓reduceIte]
+    simp only [encodePosNum, 𝒾                , evalBits_append, ih, evalBits, ↓reduceIte]
     change 2 * (p : ℕ) + 1 = (p : ℕ) + (p : ℕ) + 1
     omega
 
@@ -2553,12 +2563,12 @@ private lemma encodeNat_pos_eq (m : ℕ) (hm : 0 < m) :
       simp [encodeNum, encodePosNum, hm2]
 
 private lemma encodeNat_length_le (n : ℕ) : (encodeNat n).length ≤ n := by
-  induction n using Nat.strongRecOn with
+  induction n using 𝓧               with
   | ind n ih =>
     by_cases h0 : n = 0
     · subst h0; rfl
-    · rw [encodeNat_pos_eq n (Nat.pos_of_ne_zero h0), List.length_cons]
-      have hsub := ih (n / 2) (Nat.div_lt_self (Nat.pos_of_ne_zero h0) (by decide))
+    · rw [encodeNat_pos_eq n (𝓠                  h0), 𝓃               ]
+      have hsub := ih (n / 2) (𝓸               (𝓠                  h0) (by decide))
       omega
 
 private lemma reaches_skipField (l lNext : Lab)
@@ -2567,40 +2577,40 @@ private lemma reaches_skipField (l lNext : Lab)
         (.branch (fun s => s.sym == .comma) (.goto (fun _ => lNext)) (.goto (fun _ => l))))
     (bs : List Bool) (rest : List Γ') (v : Reg) (s : K → List Γ')
     (hIn : s .kIn = bs.map Γ'.bit ++ [Γ'.comma] ++ rest) :
-    ∃ v', Reaches ⟨some l, v, s⟩ ⟨some lNext, v', Function.update s .kIn rest⟩ (bs.length + 1) := by
+    ∃ v', Reaches ⟨some l, v, s⟩ ⟨some lNext, v', 𝒜               s .kIn rest⟩ (bs.length + 1) := by
   induction bs generalizing v s with
   | nil =>
     refine ⟨{ v with sym := .comma }, ?_⟩
     have hstep : TM2.step fastProg ⟨some l, v, s⟩ =
-        some ⟨some lNext, { v with sym := .comma }, Function.update s .kIn rest⟩ := by
+        some ⟨some lNext, { v with sym := .comma }, 𝒜               s .kIn rest⟩ := by
       simp [TM2.step, hprog, TM2.stepAux, hIn]
     simpa using Reaches.step hstep
   | cons b bs ih =>
     have hbc : (Γ'.bit b == Γ'.comma) = false := rfl
     have hstep : TM2.step fastProg ⟨some l, v, s⟩ =
-        some ⟨some l, { v with sym := .bit b }, Function.update s .kIn (bs.map Γ'.bit ++ [Γ'.comma] ++ rest)⟩ := by
+        some ⟨some l, { v with sym := .bit b }, 𝒜               s .kIn (bs.map Γ'.bit ++ [Γ'.comma] ++ rest)⟩ := by
       simp [TM2.step, hprog, TM2.stepAux, hIn, hbc]
-    obtain ⟨v', hr⟩ := ih { v with sym := .bit b } (Function.update s .kIn (bs.map Γ'.bit ++ [Γ'.comma] ++ rest)) (by simp)
+    obtain ⟨v', hr⟩ := ih { v with sym := .bit b } (𝒜               s .kIn (bs.map Γ'.bit ++ [Γ'.comma] ++ rest)) (by simp)
     refine ⟨v', ?_⟩
-    have hupd : Function.update (Function.update s .kIn (bs.map Γ'.bit ++ [Γ'.comma] ++ rest)) .kIn rest =
-        Function.update s .kIn rest := Function.update_idem ..
+    have hupd : 𝒜               (𝒜               s .kIn (bs.map Γ'.bit ++ [Γ'.comma] ++ rest)) .kIn rest =
+        𝒜               s .kIn rest := 𝓪                    ..
     rw [hupd] at hr
-    simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+    simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
 
 private lemma reaches_p1ReadN (bs : List Bool) (rest : List Γ') (v : Reg) (s : K → List Γ')
     (hIn : s .kIn = bs.map Γ'.bit ++ [Γ'.comma] ++ rest) :
     ∃ v', Reaches ⟨some .p1ReadN, v, s⟩
-      ⟨some .p1DecN, v', Function.update (Function.update s .kIn rest) .kBin (bs.reverse.map Γ'.bit ++ s .kBin)⟩
+      ⟨some .p1DecN, v', 𝒜               (𝒜               s .kIn rest) .kBin (bs.reverse.map Γ'.bit ++ s .kBin)⟩
       (bs.length + 1) := by
   induction bs generalizing v s with
   | nil =>
     refine ⟨{ v with sym := .comma }, ?_⟩
     have hstep : TM2.step fastProg ⟨some .p1ReadN, v, s⟩ =
         some ⟨some .p1DecN, { v with sym := .comma },
-          Function.update (Function.update s .kIn rest) .kBin (s .kBin)⟩ := by
-      simp only [TM2.step, fastProg, TM2.stepAux, hIn, List.map_nil, List.nil_append,
-        List.cons_append, List.head?_cons, Option.getD_some, beq_self_eq_true, cond_true,
-        List.tail_cons]
+          𝒜               (𝒜               s .kIn rest) .kBin (s .kBin)⟩ := by
+      simp only [TM2.step, fastProg, TM2.stepAux, hIn, 𝓽           , 𝒷              ,
+        𝒽               , 𝒿              , 𝓓               , beq_self_eq_true, cond_true,
+        𝓇             ]
       congr 2; funext j
       by_cases hj1 : j = .kBin
       · subst j; simp
@@ -2610,7 +2620,7 @@ private lemma reaches_p1ReadN (bs : List Bool) (rest : List Γ') (v : Reg) (s : 
     simpa using Reaches.step hstep
   | cons b bs ih =>
     have hbc : (Γ'.bit b == Γ'.comma) = false := rfl
-    let s1 := Function.update (Function.update s .kIn (bs.map Γ'.bit ++ [Γ'.comma] ++ rest))
+    let s1 := 𝒜               (𝒜               s .kIn (bs.map Γ'.bit ++ [Γ'.comma] ++ rest))
       .kBin (Γ'.bit b :: s .kBin)
     have hstep : TM2.step fastProg ⟨some .p1ReadN, v, s⟩ =
         some ⟨some .p1ReadN, { v with sym := .bit b }, s1⟩ := by
@@ -2618,8 +2628,8 @@ private lemma reaches_p1ReadN (bs : List Bool) (rest : List Γ') (v : Reg) (s : 
     obtain ⟨v', hr⟩ := ih { v with sym := .bit b } s1 (by simp [s1])
     refine ⟨v', ?_⟩
     have hupd :
-        Function.update (Function.update s1 .kIn rest) .kBin (bs.reverse.map Γ'.bit ++ s1 .kBin) =
-        Function.update (Function.update s .kIn rest) .kBin ((b :: bs).reverse.map Γ'.bit ++ s .kBin) := by
+        𝒜               (𝒜               s1 .kIn rest) .kBin (bs.reverse.map Γ'.bit ++ s1 .kBin) =
+        𝒜               (𝒜               s .kIn rest) .kBin ((b :: bs).reverse.map Γ'.bit ++ s .kBin) := by
       funext j
       by_cases hj1 : j = .kBin
       · subst j; simp [s1]
@@ -2627,19 +2637,19 @@ private lemma reaches_p1ReadN (bs : List Bool) (rest : List Γ') (v : Reg) (s : 
         · subst j; simp [s1, hj1]
         · simp [s1, hj1, hj2]
     rw [hupd] at hr
-    simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+    simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
 
 private lemma reaches_p1DecN (bs : List Bool) (acc : ℕ) (v : Reg) (s : K → List Γ')
     (hBin : s .kBin = bs.map Γ'.bit) (hN : s .kN = unary acc) (hT1 : s .kT1 = []) :
     ∃ v', Reaches ⟨some .p1DecN, v, s⟩
       ⟨some (.revMove .kIn .kAdjT .p1RevAdj1), v',
-        Function.update (Function.update s .kBin []) .kN (unary (evalBits bs acc))⟩
+        𝒜               (𝒜               s .kBin []) .kN (unary (evalBits bs acc))⟩
       ((bs.length + 1) * (4 * evalBits bs acc + 5)) := by
   have hdbl1 : ∀ (k a : ℕ) (vr : Reg) (st : K → List Γ'),
       st .kN = unary k → st .kT1 = unary a →
       ∃ vr', vr'.bit = vr.bit ∧
         Reaches ⟨some .p1Dbl1, vr, st⟩
-          ⟨some .p1Dbl2, vr', Function.update (Function.update st .kN []) .kT1 (unary (2 * k + a))⟩
+          ⟨some .p1Dbl2, vr', 𝒜               (𝒜               st .kN []) .kT1 (unary (2 * k + a))⟩
           (k + 1) := by
     intro k
     induction k with
@@ -2649,32 +2659,32 @@ private lemma reaches_p1DecN (bs : List Bool) (acc : ℕ) (v : Reg) (s : K → L
       have hcb : (Γ'.comma == Γ'.blank) = false := rfl
       have hstep : TM2.step fastProg ⟨some .p1Dbl1, vr, st⟩ =
           some ⟨some .p1Dbl2, { vr with sym := .comma },
-            Function.update (Function.update st .kN []) .kT1 (unary (2 * 0 + a))⟩ := by
+            𝒜               (𝒜               st .kN []) .kT1 (unary (2 * 0 + a))⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hNk, hT1a, unary, hcb]
       simpa using Reaches.step hstep
     | succ k ih =>
       intro a vr st hNk hT1a
-      let st1 := Function.update (Function.update st .kN (unary k)) .kT1 (unary (a + 2))
+      let st1 := 𝒜               (𝒜               st .kN (unary k)) .kT1 (unary (a + 2))
       have hstep : TM2.step fastProg ⟨some .p1Dbl1, vr, st⟩ =
           some ⟨some .p1Dbl1, { vr with sym := .blank }, st1⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hNk, hT1a, unary_succ, st1]
       obtain ⟨vr', hvb, hr⟩ := ih (a + 2) { vr with sym := .blank } st1 (by simp [st1]) (by simp [st1])
       refine ⟨vr', hvb, ?_⟩
-      have hupd : Function.update (Function.update st1 .kN []) .kT1 (unary (2 * k + (a + 2))) =
-          Function.update (Function.update st .kN []) .kT1 (unary (2 * (k + 1) + a)) := by
+      have hupd : 𝒜               (𝒜               st1 .kN []) .kT1 (unary (2 * k + (a + 2))) =
+          𝒜               (𝒜               st .kN []) .kT1 (unary (2 * (k + 1) + a)) := by
         funext j
         by_cases hj1 : j = .kT1
-        · subst j; simp only [Function.update_self]; congr 1; omega
+        · subst j; simp only [𝒢                   ]; congr 1; omega
         · by_cases hj2 : j = .kN
           · subst j; simp [hj1]
           · simp [st1, hj1, hj2]
       rw [hupd] at hr
-      simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+      simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
   have hdbl2 : ∀ (k : ℕ) (vr : Reg) (st : K → List Γ'),
       st .kT1 = unary k →
       ∃ vr', Reaches ⟨some .p1Dbl2, vr, st⟩
         ⟨some .p1DecN, vr',
-          Function.update (Function.update st .kT1 []) .kN
+          𝒜               (𝒜               st .kT1 []) .kN
             (unary (k + if vr.bit then 1 else 0) ++ st .kN)⟩
         (k + 1) := by
     intro k
@@ -2687,39 +2697,39 @@ private lemma reaches_p1DecN (bs : List Bool) (acc : ℕ) (v : Reg) (s : K → L
       | false =>
         have hstep : TM2.step fastProg ⟨some .p1Dbl2, vr, st⟩ =
             some ⟨some .p1DecN, { vr with sym := .comma },
-              Function.update (Function.update st .kT1 []) .kN (unary 0 ++ st .kN)⟩ := by
+              𝒜               (𝒜               st .kT1 []) .kN (unary 0 ++ st .kN)⟩ := by
           simp [TM2.step, fastProg, TM2.stepAux, hT1k, unary, hcb, hb]
         simpa [hb] using Reaches.step hstep
       | true =>
         have hstep : TM2.step fastProg ⟨some .p1Dbl2, vr, st⟩ =
             some ⟨some .p1DecN, { vr with sym := .comma },
-              Function.update (Function.update st .kT1 []) .kN (unary 1 ++ st .kN)⟩ := by
+              𝒜               (𝒜               st .kT1 []) .kN (unary 1 ++ st .kN)⟩ := by
           simp [TM2.step, fastProg, TM2.stepAux, hT1k, unary, hcb, hb]
         simpa [hb] using Reaches.step hstep
     | succ k ih =>
       intro vr st hT1k
-      let st1 := Function.update (Function.update st .kT1 (unary k)) .kN (Γ'.blank :: st .kN)
+      let st1 := 𝒜               (𝒜               st .kT1 (unary k)) .kN (Γ'.blank :: st .kN)
       have hstep : TM2.step fastProg ⟨some .p1Dbl2, vr, st⟩ =
           some ⟨some .p1Dbl2, { vr with sym := .blank }, st1⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hT1k, unary_succ, st1]
       obtain ⟨vr', hr⟩ := ih { vr with sym := .blank } st1 (by simp [st1])
       refine ⟨vr', ?_⟩
       have hupd :
-          Function.update (Function.update st1 .kT1 []) .kN
+          𝒜               (𝒜               st1 .kT1 []) .kN
             (unary (k + if vr.bit then 1 else 0) ++ st1 .kN) =
-          Function.update (Function.update st .kT1 []) .kN
+          𝒜               (𝒜               st .kT1 []) .kN
             (unary (k + 1 + if vr.bit then 1 else 0) ++ st .kN) := by
         funext j
         by_cases hj1 : j = .kN
         · subst j
-          simp only [Function.update_self, st1, unary]
+          simp only [𝒢                   , st1, unary]
           rw [show k + 1 + (if vr.bit then 1 else 0) = (k + if vr.bit then 1 else 0) + 1 by omega,
-            List.replicate_succ', List.append_assoc, List.singleton_append]
+            𝒹                   , 𝒬                , 𝒵                    ]
         · by_cases hj2 : j = .kT1
           · subst j; simp [st1, hj1]
           · simp [st1, hj1, hj2]
       rw [hupd] at hr
-      simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+      simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
   have heval_ge : ∀ (l : List Bool) (a : ℕ), a ≤ evalBits l a := by
     intro l
     induction l with
@@ -2730,21 +2740,21 @@ private lemma reaches_p1DecN (bs : List Bool) (acc : ℕ) (v : Reg) (s : K → L
     refine ⟨{ v with sym := .comma }, ?_⟩
     have hstep : TM2.step fastProg ⟨some .p1DecN, v, s⟩ =
         some ⟨some (.revMove .kIn .kAdjT .p1RevAdj1), { v with sym := .comma },
-          Function.update (Function.update s .kBin []) .kN (unary acc)⟩ := by
+          𝒜               (𝒜               s .kBin []) .kN (unary acc)⟩ := by
       simp [TM2.step, fastProg, TM2.stepAux, hBin, hN]
     exact (Reaches.step hstep).mono (by simp [evalBits])
   | cons b bs ih =>
     have hbc : (Γ'.bit b == Γ'.comma) = false := rfl
     have hbb : (Γ'.bit b == Γ'.bit true) = b := by cases b <;> rfl
-    let s1 := Function.update s .kBin (bs.map Γ'.bit)
+    let s1 := 𝒜               s .kBin (bs.map Γ'.bit)
     have hstep1 : TM2.step fastProg ⟨some .p1DecN, v, s⟩ =
         some ⟨some .p1Dbl1, { v with sym := .bit b, bit := b }, s1⟩ := by
       simp [TM2.step, fastProg, TM2.stepAux, hBin, hbc, hbb, s1]
     obtain ⟨v1, hvb1, hr1⟩ := hdbl1 acc 0 { v with sym := .bit b, bit := b } s1
       (by simp [s1, hN]) (by simp [s1, hT1, unary])
-    let s2 := Function.update (Function.update s1 .kN []) .kT1 (unary (2 * acc + 0))
+    let s2 := 𝒜               (𝒜               s1 .kN []) .kT1 (unary (2 * acc + 0))
     obtain ⟨v2, hr2⟩ := hdbl2 (2 * acc) v1 s2 (by simp [s2])
-    let s3 := Function.update (Function.update s2 .kT1 []) .kN
+    let s3 := 𝒜               (𝒜               s2 .kT1 []) .kN
       (unary (2 * acc + if v1.bit then 1 else 0) ++ s2 .kN)
     have hacc' : 2 * acc + (if v1.bit then 1 else 0) = 2 * acc + if b then 1 else 0 := by rw [hvb1]
     have hs3_Bin : s3 .kBin = bs.map Γ'.bit := by simp [s3, s2, s1]
@@ -2753,9 +2763,9 @@ private lemma reaches_p1DecN (bs : List Bool) (acc : ℕ) (v : Reg) (s : K → L
     have hs3_T1 : s3 .kT1 = [] := by simp [s3]
     obtain ⟨v3, hr3⟩ := ih (2 * acc + if b then 1 else 0) v2 s3 hs3_Bin hs3_N hs3_T1
     refine ⟨v3, ?_⟩
-    have hupd : Function.update (Function.update s3 .kBin []) .kN
+    have hupd : 𝒜               (𝒜               s3 .kBin []) .kN
         (unary (evalBits bs (2 * acc + if b then 1 else 0))) =
-        Function.update (Function.update s .kBin []) .kN
+        𝒜               (𝒜               s .kBin []) .kN
           (unary (evalBits (b :: bs) acc)) := by
       funext j
       by_cases hj1 : j = .kN
@@ -2772,7 +2782,7 @@ private lemma reaches_p1DecN (bs : List Bool) (acc : ℕ) (v : Reg) (s : K → L
     have hacc_le : acc ≤ evalBits bs (2 * acc + if b then 1 else 0) := by omega
     have htot := ((Reaches.step hstep1).trans (hr1.trans hr2)).trans hr3
     rw [hev_cons]
-    exact htot.mono (by simp only [List.length_cons]; nlinarith)
+    exact htot.mono (by simp only [𝓃               ]; nlinarith)
 
 private lemma reaches_phase1 (ε : Tolerance) (input : Input) :
     let w := encodeInput ε input
@@ -2784,39 +2794,39 @@ private lemma reaches_phase1 (ε : Tolerance) (input : Input) :
       (4 * w.length + 10 * (input.1 + 1) ^ 2 + 20) := by
   intro w s0
   have hinit : initList fastTM w =
-      ⟨some .p1Skip1, initReg, Function.update (fun _ => []) .kIn w⟩ := by
+      ⟨some .p1Skip1, initReg, 𝒜               (fun _ => []) .kIn w⟩ := by
     dsimp only [initList, fastTM]
     congr 1; funext k
     by_cases hk : k = .kIn
     · subst k; rfl
     · simp only [hk, ↓reduceDIte]
-      exact (Function.update_of_ne hk w (fun _ => [])).symm
+      exact (𝒞                     hk w (fun _ => [])).symm
   rw [hinit]
   let r2 := (encodeNat input.1).map Γ'.bit ++ [Γ'.comma] ++ encAdj input.2
   let r1 := (encodeNat ε.val.den).map Γ'.bit ++ [Γ'.comma] ++ r2
   have hw_eq : w = (encodeNat ε.val.num.natAbs).map Γ'.bit ++ [Γ'.comma] ++ r1 := by
-    simp only [w, r1, r2, encodeInput, encodeNatural, encAdj, List.append_assoc]
-  let sBase : K → List Γ' := Function.update (fun _ => []) .kIn w
+    simp only [w, r1, r2, encodeInput, encodeNatural, encAdj, 𝒬                ]
+  let sBase : K → List Γ' := 𝒜               (fun _ => []) .kIn w
   obtain ⟨v1, hr1⟩ := reaches_skipField .p1Skip1 .p1Skip2 rfl (encodeNat ε.val.num.natAbs) r1 initReg sBase
     (by simp [sBase, hw_eq])
-  let s1 := Function.update sBase .kIn r1
+  let s1 := 𝒜               sBase .kIn r1
   obtain ⟨v2, hr2⟩ := reaches_skipField .p1Skip2 .p1ReadN rfl (encodeNat ε.val.den) r2 v1 s1 (by simp [s1, r1])
-  let s2 := Function.update s1 .kIn r2
+  let s2 := 𝒜               s1 .kIn r2
   obtain ⟨v3, hr3⟩ := reaches_p1ReadN (encodeNat input.1) (encAdj input.2) v2 s2 (by simp [s2, r2])
-  let s3 := Function.update (Function.update s2 .kIn (encAdj input.2)) .kBin
+  let s3 := 𝒜               (𝒜               s2 .kIn (encAdj input.2)) .kBin
     ((encodeNat input.1).reverse.map Γ'.bit ++ s2 .kBin)
   have hs3_Bin : s3 .kBin = (encodeNat input.1).reverse.map Γ'.bit := by
     simp [s3, s2, s1, sBase]
   obtain ⟨v4, hr4⟩ := reaches_p1DecN (encodeNat input.1).reverse 0 v3 s3 hs3_Bin
     (by simp [s3, s2, s1, sBase, unary]) (by simp [s3, s2, s1, sBase])
-  let s4 := Function.update (Function.update s3 .kBin []) .kN
+  let s4 := 𝒜               (𝒜               s3 .kBin []) .kN
     (unary (evalBits (encodeNat input.1).reverse 0))
   obtain ⟨v5, _, hr5⟩ := reaches_revMove (by decide : K.kIn ≠ K.kAdjT) .p1RevAdj1 v4 s4
-  let s5 := Function.update (Function.update s4 .kIn []) .kAdjT ((s4 .kIn).reverse ++ s4 .kAdjT)
+  let s5 := 𝒜               (𝒜               s4 .kIn []) .kAdjT ((s4 .kIn).reverse ++ s4 .kAdjT)
   have hstep5 : TM2.step fastProg ⟨some (.ret .p1RevAdj1), v5, s5⟩ =
       some ⟨some (.revMove .kAdjT .kAdj .p1RevAdj2), v5, s5⟩ := rfl
   obtain ⟨v6, _, hr6⟩ := reaches_revMove (by decide : K.kAdjT ≠ K.kAdj) .p1RevAdj2 v5 s5
-  let s6 := Function.update (Function.update s5 .kAdjT []) .kAdj ((s5 .kAdjT).reverse ++ s5 .kAdj)
+  let s6 := 𝒜               (𝒜               s5 .kAdjT []) .kAdj ((s5 .kAdjT).reverse ++ s5 .kAdj)
   have hstep6 : TM2.step fastProg ⟨some (.ret .p1RevAdj2), v6, s6⟩ =
       some ⟨some .p2LoopU, v6, s6⟩ := rfl
   have hs6_eq : s6 = s0 := by
@@ -2836,7 +2846,7 @@ private lemma reaches_phase1 (ε : Tolerance) (input : Input) :
     simp [s5, s4, s3, s2, s1, sBase, encAdj_length]
   have hnlen : (encodeNat input.1).length ≤ input.1 := encodeNat_length_le input.1
   have hev : evalBits (encodeNat input.1).reverse 0 = input.1 := evalBits_encodeNat input.1
-  rw [hev, List.length_reverse] at htot
+  rw [hev, 𝓊                  ] at htot
   rw [h4in] at htot
   rw [h5at] at htot
   exact htot.mono (by nlinarith)
@@ -2847,18 +2857,18 @@ private lemma reaches_p4Halve (x : ℕ) (v : Reg) (s : K → List Γ')
     (hT1 : s .kT1 = unary x) (hT2 : s .kT2 = []) :
     ∃ v', Reaches ⟨some .p4Halve, v, s⟩
       ⟨some .p4EncLoop, v',
-        Function.update (Function.update s .kT1 (unary (x / 2))) .kOutRev
+        𝒜               (𝒜               s .kT1 (unary (x / 2))) .kOutRev
           (Γ'.bit (decide (x % 2 = 1)) :: s .kOutRev)⟩
       (x + 3) := by
   have hloop : ∀ (k a : ℕ) (vr : Reg) (st : K → List Γ'),
       st .kT1 = unary k → st .kT2 = unary a →
       ∃ vr', Reaches ⟨some .p4Halve, vr, st⟩
         ⟨some (.revMove .kT2 .kT1 .p4HalveRev), vr',
-          Function.update (Function.update (Function.update st .kT1 []) .kT2 (unary (k / 2 + a)))
+          𝒜               (𝒜               (𝒜               st .kT1 []) .kT2 (unary (k / 2 + a)))
             .kOutRev (Γ'.bit (decide (k % 2 = 1)) :: st .kOutRev)⟩
         (k / 2 + 1) := by
     intro k
-    induction k using Nat.strongRecOn with
+    induction k using 𝓧               with
     | ind k ih =>
       intro a vr st hT1k hT2a
       match k with
@@ -2866,11 +2876,11 @@ private lemma reaches_p4Halve (x : ℕ) (v : Reg) (s : K → List Γ')
         refine ⟨{ vr with bit := false }, ?_⟩
         have hstep : TM2.step fastProg ⟨some .p4Halve, vr, st⟩ =
             some ⟨some (.revMove .kT2 .kT1 .p4HalveRev), { vr with bit := false },
-              Function.update (Function.update (Function.update st .kT1 []) .kT2 (unary (0 / 2 + a)))
+              𝒜               (𝒜               (𝒜               st .kT1 []) .kT2 (unary (0 / 2 + a)))
                 .kOutRev (Γ'.bit false :: st .kOutRev)⟩ := by
-          simp only [TM2.step, fastProg, TM2.stepAux, hT1k, unary, List.replicate_zero,
-            List.head?_nil, Option.isSome_none, cond_false, List.tail_nil,
-            Function.update_of_ne (by decide : K.kOutRev ≠ K.kT1), Nat.zero_div, Nat.zero_add]
+          simp only [TM2.step, fastProg, TM2.stepAux, hT1k, unary, 𝒩                  ,
+            𝒲             , 𝒰                 , cond_false, 𝒸            ,
+            𝒞                     (by decide : K.kOutRev ≠ K.kT1), Nat.zero_div, 𝓀           ]
           congr 2; funext j
           by_cases hj1 : j = .kOutRev
           · subst j; simp
@@ -2884,12 +2894,12 @@ private lemma reaches_p4Halve (x : ℕ) (v : Reg) (s : K → List Γ')
         refine ⟨{ vr with bit := false }, ?_⟩
         have hstep : TM2.step fastProg ⟨some .p4Halve, vr, st⟩ =
             some ⟨some (.revMove .kT2 .kT1 .p4HalveRev), { vr with bit := false },
-              Function.update (Function.update (Function.update st .kT1 []) .kT2 (unary (1 / 2 + a)))
+              𝒜               (𝒜               (𝒜               st .kT1 []) .kT2 (unary (1 / 2 + a)))
                 .kOutRev (Γ'.bit true :: st .kOutRev)⟩ := by
-          simp only [TM2.step, fastProg, TM2.stepAux, hT1k, unary, List.replicate_succ,
-            List.replicate_zero, List.head?_cons, Option.isSome_some, cond_true, List.tail_cons,
-            Function.update_self, List.head?_nil, Option.isSome_none, cond_false, List.tail_nil,
-            Function.update_of_ne (by decide : K.kOutRev ≠ K.kT1), Nat.zero_add]
+          simp only [TM2.step, fastProg, TM2.stepAux, hT1k, unary, 𝒻                  ,
+            𝒩                  , 𝒿              , 𝓑                 , cond_true, 𝓇             ,
+            𝒢                   , 𝒲             , 𝒰                 , cond_false, 𝒸            ,
+            𝒞                     (by decide : K.kOutRev ≠ K.kT1), 𝓀           ]
           congr 2; funext j
           by_cases hj1 : j = .kOutRev
           · subst j; simp
@@ -2900,7 +2910,7 @@ private lemma reaches_p4Halve (x : ℕ) (v : Reg) (s : K → List Γ')
               · simp [hj1, hj2, hj3]
         simpa using Reaches.step hstep
       | k + 2 =>
-        let st1 := Function.update (Function.update st .kT1 (unary k)) .kT2 (unary (a + 1))
+        let st1 := 𝒜               (𝒜               st .kT1 (unary k)) .kT2 (unary (a + 1))
         have hstep : TM2.step fastProg ⟨some .p4Halve, vr, st⟩ =
             some ⟨some .p4Halve, { vr with bit := true }, st1⟩ := by
           simp [TM2.step, fastProg, TM2.stepAux, hT1k, hT2a, unary_succ, st1]
@@ -2909,28 +2919,28 @@ private lemma reaches_p4Halve (x : ℕ) (v : Reg) (s : K → List Γ')
         have hdiv : (k + 2) / 2 = k / 2 + 1 := by omega
         have hmod : (k + 2) % 2 = k % 2 := by omega
         have hupd :
-            Function.update (Function.update (Function.update st1 .kT1 []) .kT2 (unary (k / 2 + (a + 1))))
+            𝒜               (𝒜               (𝒜               st1 .kT1 []) .kT2 (unary (k / 2 + (a + 1))))
               .kOutRev (Γ'.bit (decide (k % 2 = 1)) :: st1 .kOutRev) =
-            Function.update (Function.update (Function.update st .kT1 []) .kT2 (unary ((k + 2) / 2 + a)))
+            𝒜               (𝒜               (𝒜               st .kT1 []) .kT2 (unary ((k + 2) / 2 + a)))
               .kOutRev (Γ'.bit (decide ((k + 2) % 2 = 1)) :: st .kOutRev) := by
           funext j
           by_cases hj1 : j = .kOutRev
           · subst j; simp [st1, hmod]
           · by_cases hj2 : j = .kT2
-            · subst j; simp only [Function.update_of_ne hj1, Function.update_self]; congr 1; omega
+            · subst j; simp only [𝒞                     hj1, 𝒢                   ]; congr 1; omega
             · by_cases hj3 : j = .kT1
               · subst j; simp [hj1, hj2]
               · simp [st1, hj1, hj2, hj3]
         rw [hupd] at hr
         exact (Reaches.step_trans hstep hr).mono (by omega)
   obtain ⟨v1, hr1⟩ := hloop x 0 v s hT1 hT2
-  let s1 := Function.update (Function.update (Function.update s .kT1 []) .kT2 (unary (x / 2 + 0)))
+  let s1 := 𝒜               (𝒜               (𝒜               s .kT1 []) .kT2 (unary (x / 2 + 0)))
     .kOutRev (Γ'.bit (decide (x % 2 = 1)) :: s .kOutRev)
   obtain ⟨v2, _, hr2⟩ := reaches_revMove (by decide : K.kT2 ≠ K.kT1) .p4HalveRev v1 s1
-  let s2 := Function.update (Function.update s1 .kT2 []) .kT1 ((s1 .kT2).reverse ++ s1 .kT1)
+  let s2 := 𝒜               (𝒜               s1 .kT2 []) .kT1 ((s1 .kT2).reverse ++ s1 .kT1)
   have hstep2 : TM2.step fastProg ⟨some (.ret .p4HalveRev), v2, s2⟩ =
       some ⟨some .p4EncLoop, v2, s2⟩ := rfl
-  have hs2_eq : s2 = Function.update (Function.update s .kT1 (unary (x / 2))) .kOutRev
+  have hs2_eq : s2 = 𝒜               (𝒜               s .kT1 (unary (x / 2))) .kOutRev
       (Γ'.bit (decide (x % 2 = 1)) :: s .kOutRev) := by
     funext j
     by_cases hj1 : j = .kOutRev
@@ -2952,32 +2962,32 @@ private lemma flatMap_encodeNatural_length_le {n : ℕ} (M : List ℕ) (hB : ∀
   induction M with
   | nil => simp
   | cons x xs ih =>
-    simp only [List.flatMap_cons, List.length_append, List.length_cons]
+    simp only [𝓳                , 𝓛                 , 𝓃               ]
     have hx : (encodeNatural x).length ≤ n + 1 := by
-      simp only [encodeNatural, List.length_append, List.length_map, List.length_cons, List.length_nil]
+      simp only [encodeNatural, 𝓛                 , 𝔣              , 𝓃               , 𝓷              ]
       have := encodeNat_length_le x
-      have := hB x (List.mem_cons_self ..)
+      have := hB x (𝓌                  ..)
       omega
-    have hxs := ih (fun y hy => hB y (List.mem_cons_of_mem _ hy))
+    have hxs := ih (fun y hy => hB y (𝓈                    _ hy))
     nlinarith
 
 private lemma reaches_p4EncLoop (x : ℕ) (v : Reg) (s : K → List Γ')
     (hT1 : s .kT1 = unary x) (hT2 : s .kT2 = []) :
     ∃ v', Reaches ⟨some .p4EncLoop, v, s⟩
       ⟨some .p4Next, v',
-        Function.update (Function.update s .kT1 []) .kOutRev ((encodeNatural x).reverse ++ s .kOutRev)⟩
+        𝒜               (𝒜               s .kT1 []) .kOutRev ((encodeNatural x).reverse ++ s .kOutRev)⟩
       (8 * x + 2) := by
-  induction x using Nat.strongRecOn generalizing v s with
+  induction x using 𝓧               generalizing v s with
   | ind x ih =>
     by_cases h0 : x = 0
     · subst h0
       refine ⟨{ v with bit := false }, ?_⟩
       have hstep : TM2.step fastProg ⟨some .p4EncLoop, v, s⟩ =
           some ⟨some .p4Next, { v with bit := false },
-            Function.update (Function.update s .kT1 []) .kOutRev ((encodeNatural 0).reverse ++ s .kOutRev)⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hT1, unary, List.replicate_zero,
-          List.head?_nil, Option.isSome_none, cond_false, encodeNatural, encodeNat, encodeNum,
-          List.map_nil, List.nil_append, List.reverse_cons, List.reverse_nil, List.cons_append]
+            𝒜               (𝒜               s .kT1 []) .kOutRev ((encodeNatural 0).reverse ++ s .kOutRev)⟩ := by
+        simp only [TM2.step, fastProg, TM2.stepAux, hT1, unary, 𝒩                  ,
+          𝒲             , 𝒰                 , cond_false, encodeNatural, encodeNat, encodeNum,
+          𝓽           , 𝒷              , 𝒾                , 𝓂               , 𝒽               ]
         congr 2; funext j
         by_cases hj1 : j = .kOutRev
         · subst j; simp
@@ -2985,25 +2995,25 @@ private lemma reaches_p4EncLoop (x : ℕ) (v : Reg) (s : K → List Γ')
           · subst j; simp [hT1, unary, hj1]
           · simp [hj1, hj2]
       exact (Reaches.step hstep).mono (by omega)
-    · have hpos : 0 < x := Nat.pos_of_ne_zero h0
+    · have hpos : 0 < x := 𝓠                  h0
       have hstep1 : TM2.step fastProg ⟨some .p4EncLoop, v, s⟩ =
           some ⟨some .p4Halve, { v with bit := true }, s⟩ := by
         cases x with
         | zero => omega
         | succ k => simp [TM2.step, fastProg, TM2.stepAux, hT1, unary_succ]
       obtain ⟨v1, hr1⟩ := reaches_p4Halve x { v with bit := true } s hT1 hT2
-      let s1 := Function.update (Function.update s .kT1 (unary (x / 2))) .kOutRev
+      let s1 := 𝒜               (𝒜               s .kT1 (unary (x / 2))) .kOutRev
         (Γ'.bit (decide (x % 2 = 1)) :: s .kOutRev)
-      obtain ⟨v2, hr2⟩ := ih (x / 2) (Nat.div_lt_self hpos (by decide)) v1 s1
+      obtain ⟨v2, hr2⟩ := ih (x / 2) (𝓸               hpos (by decide)) v1 s1
         (by simp [s1]) (by simp [s1, hT2])
       refine ⟨v2, ?_⟩
       have henc : (encodeNatural x).reverse =
           (encodeNatural (x / 2)).reverse ++ [Γ'.bit (decide (x % 2 = 1))] := by
-        simp only [encodeNatural, encodeNat_pos_eq x hpos, List.map_cons, List.cons_append,
-          List.reverse_cons]
+        simp only [encodeNatural, encodeNat_pos_eq x hpos, 𝓼            , 𝒽               ,
+          𝒾                ]
       have hupd :
-          Function.update (Function.update s1 .kT1 []) .kOutRev ((encodeNatural (x / 2)).reverse ++ s1 .kOutRev) =
-          Function.update (Function.update s .kT1 []) .kOutRev ((encodeNatural x).reverse ++ s .kOutRev) := by
+          𝒜               (𝒜               s1 .kT1 []) .kOutRev ((encodeNatural (x / 2)).reverse ++ s1 .kOutRev) =
+          𝒜               (𝒜               s .kT1 []) .kOutRev ((encodeNatural x).reverse ++ s .kOutRev) := by
         funext j
         by_cases hj1 : j = .kOutRev
         · subst j; simp [s1, henc]
@@ -3026,13 +3036,13 @@ private lemma reaches_phase4 (n : ℕ) (adj : Fin n → Fin n → Bool) (L : Lis
   have hread : ∀ (x : ℕ) (rest : List Γ') (vr : Reg) (st : K → List Γ'),
       st .kPerm = unary x ++ [Γ'.comma] ++ rest → st .kT1 = [] →
       ∃ vr', Reaches ⟨some .p4Read, vr, st⟩
-        ⟨some .p4EncLoop, vr', Function.update (Function.update st .kPerm rest) .kT1 (unary x)⟩
+        ⟨some .p4EncLoop, vr', 𝒜               (𝒜               st .kPerm rest) .kT1 (unary x)⟩
         (x + 1) := by
     intro x rest vr st hPm hT1e
     have hloop : ∀ (k a : ℕ) (vr : Reg) (st : K → List Γ'),
         st .kPerm = unary k ++ [Γ'.comma] ++ rest → st .kT1 = unary a →
         ∃ vr', Reaches ⟨some .p4Read, vr, st⟩
-          ⟨some .p4EncLoop, vr', Function.update (Function.update st .kPerm rest) .kT1 (unary (k + a))⟩
+          ⟨some .p4EncLoop, vr', 𝒜               (𝒜               st .kPerm rest) .kT1 (unary (k + a))⟩
           (k + 1) := by
       intro k
       induction k with
@@ -3041,10 +3051,10 @@ private lemma reaches_phase4 (n : ℕ) (adj : Fin n → Fin n → Bool) (L : Lis
         refine ⟨{ vr with sym := .comma }, ?_⟩
         have hstep : TM2.step fastProg ⟨some .p4Read, vr, st⟩ =
             some ⟨some .p4EncLoop, { vr with sym := .comma },
-              Function.update (Function.update st .kPerm rest) .kT1 (unary (0 + a))⟩ := by
-          simp only [TM2.step, fastProg, TM2.stepAux, hPk, unary, List.replicate_zero,
-            List.nil_append, List.cons_append, List.head?_cons, Option.getD_some,
-            beq_self_eq_true, cond_true, List.tail_cons, Nat.zero_add]
+              𝒜               (𝒜               st .kPerm rest) .kT1 (unary (0 + a))⟩ := by
+          simp only [TM2.step, fastProg, TM2.stepAux, hPk, unary, 𝒩                  ,
+            𝒷              , 𝒽               , 𝒿              , 𝓓               ,
+            beq_self_eq_true, cond_true, 𝓇             , 𝓀           ]
           congr 2; funext j
           by_cases hj1 : j = .kT1
           · subst j; simp [hT1a, unary]
@@ -3055,29 +3065,29 @@ private lemma reaches_phase4 (n : ℕ) (adj : Fin n → Fin n → Bool) (L : Lis
       | succ k ih =>
         intro a vr st hPk hT1a
         have hbc : (Γ'.blank == Γ'.comma) = false := rfl
-        let st1 := Function.update (Function.update st .kPerm (unary k ++ [Γ'.comma] ++ rest))
+        let st1 := 𝒜               (𝒜               st .kPerm (unary k ++ [Γ'.comma] ++ rest))
           .kT1 (unary (a + 1))
         have hstep : TM2.step fastProg ⟨some .p4Read, vr, st⟩ =
             some ⟨some .p4Read, { vr with sym := .blank }, st1⟩ := by
           simp [TM2.step, fastProg, TM2.stepAux, hPk, hT1a, unary_succ, hbc, st1]
         obtain ⟨vr', hr⟩ := ih (a + 1) { vr with sym := .blank } st1 (by simp [st1]) (by simp [st1])
         refine ⟨vr', ?_⟩
-        have hupd : Function.update (Function.update st1 .kPerm rest) .kT1 (unary (k + (a + 1))) =
-            Function.update (Function.update st .kPerm rest) .kT1 (unary (k + 1 + a)) := by
+        have hupd : 𝒜               (𝒜               st1 .kPerm rest) .kT1 (unary (k + (a + 1))) =
+            𝒜               (𝒜               st .kPerm rest) .kT1 (unary (k + 1 + a)) := by
           funext j
           by_cases hj1 : j = .kT1
-          · subst j; simp only [Function.update_self]; congr 1; omega
+          · subst j; simp only [𝒢                   ]; congr 1; omega
           · by_cases hj2 : j = .kPerm
             · subst j; simp [hj1]
             · simp [st1, hj1, hj2]
         rw [hupd] at hr
-        simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr
+        simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr
     simpa using hloop x 0 vr st hPm hT1e
   have hlist : ∀ (M : List ℕ) (vr : Reg) (st : K → List Γ'),
       (∀ x ∈ M, x ≤ n) → st .kPerm = encPermList M → st .kT1 = [] → st .kT2 = [] →
       ∃ vr', Reaches ⟨some .p4Next, vr, st⟩
         ⟨some (.clear .kN .p4CleanN), vr',
-          Function.update (Function.update st .kPerm []) .kOutRev
+          𝒜               (𝒜               st .kPerm []) .kOutRev
             ((M.flatMap encodeNatural).reverse ++ st .kOutRev)⟩
         (M.length * (9 * n + 4) + 1) := by
     intro M
@@ -3087,9 +3097,9 @@ private lemma reaches_phase4 (n : ℕ) (adj : Fin n → Fin n → Bool) (L : Lis
       refine ⟨{ vr with bit := false }, ?_⟩
       have hstep : TM2.step fastProg ⟨some .p4Next, vr, st⟩ =
           some ⟨some (.clear .kN .p4CleanN), { vr with bit := false },
-            Function.update (Function.update st .kPerm []) .kOutRev (st .kOutRev)⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hPm, encPermList, List.head?_nil,
-          Option.isSome_none, cond_false]
+            𝒜               (𝒜               st .kPerm []) .kOutRev (st .kOutRev)⟩ := by
+        simp only [TM2.step, fastProg, TM2.stepAux, hPm, encPermList, 𝒲             ,
+          𝒰                 , cond_false]
         congr 2; funext j
         by_cases hj1 : j = .kOutRev
         · subst j; simp
@@ -3105,46 +3115,46 @@ private lemma reaches_phase4 (n : ℕ) (adj : Fin n → Fin n → Bool) (L : Lis
           some ⟨some .p4Read, { vr with bit := true }, st⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hPm, hne]
       obtain ⟨v1, hr1⟩ := hread x (encPermList xs) { vr with bit := true } st hPm hT1e
-      let st1 := Function.update (Function.update st .kPerm (encPermList xs)) .kT1 (unary x)
+      let st1 := 𝒜               (𝒜               st .kPerm (encPermList xs)) .kT1 (unary x)
       obtain ⟨v2, hr2⟩ := reaches_p4EncLoop x v1 st1 (by simp [st1]) (by simp [st1, hT2e])
-      let st2 := Function.update (Function.update st1 .kT1 []) .kOutRev
+      let st2 := 𝒜               (𝒜               st1 .kT1 []) .kOutRev
         ((encodeNatural x).reverse ++ st1 .kOutRev)
-      obtain ⟨v3, hr3⟩ := ih v2 st2 (fun y hy => hBM y (List.mem_cons_of_mem _ hy))
+      obtain ⟨v3, hr3⟩ := ih v2 st2 (fun y hy => hBM y (𝓈                    _ hy))
         (by simp [st2, st1]) (by simp [st2]) (by simp [st2, st1, hT2e])
       refine ⟨v3, ?_⟩
       have hupd :
-          Function.update (Function.update st2 .kPerm []) .kOutRev
+          𝒜               (𝒜               st2 .kPerm []) .kOutRev
             ((xs.flatMap encodeNatural).reverse ++ st2 .kOutRev) =
-          Function.update (Function.update st .kPerm []) .kOutRev
+          𝒜               (𝒜               st .kPerm []) .kOutRev
             (((x :: xs).flatMap encodeNatural).reverse ++ st .kOutRev) := by
         funext j
         by_cases hj1 : j = .kOutRev
         · subst j
-          simp only [Function.update_self, st2, st1, List.flatMap_cons, List.reverse_append,
-            List.append_assoc, Function.update_of_ne (by decide : K.kOutRev ≠ K.kT1),
-            Function.update_of_ne (by decide : K.kOutRev ≠ K.kPerm)]
+          simp only [𝒢                   , st2, st1, 𝓳                , 𝓁                  ,
+            𝒬                , 𝒞                     (by decide : K.kOutRev ≠ K.kT1),
+            𝒞                     (by decide : K.kOutRev ≠ K.kPerm)]
         · by_cases hj2 : j = .kPerm
           · subst j; simp [hj1]
           · by_cases hj3 : j = .kT1
             · subst j; simp [st2, hT1e, hj1, hj2]
             · simp [st2, st1, hj1, hj2, hj3]
       rw [hupd] at hr3
-      have hx : x ≤ n := hBM x (List.mem_cons_self ..)
+      have hx : x ≤ n := hBM x (𝓌                  ..)
       have htot := (Reaches.step hstep1).trans ((hr1.trans hr2).trans hr3)
-      exact htot.mono (by simp only [List.length_cons]; nlinarith)
+      exact htot.mono (by simp only [𝓃               ]; nlinarith)
   obtain ⟨v1, hr1⟩ := hlist L v s hB (by simp [hs]) (by simp [hs]) (by simp [hs])
-  let s1 := Function.update (Function.update s .kPerm []) .kOutRev
+  let s1 := 𝒜               (𝒜               s .kPerm []) .kOutRev
     ((L.flatMap encodeNatural).reverse ++ s .kOutRev)
   obtain ⟨v2, _, hr2⟩ := reaches_clear .kN .p4CleanN v1 s1
-  let s2 := Function.update s1 .kN []
+  let s2 := 𝒜               s1 .kN []
   have hstep2 : TM2.step fastProg ⟨some (.ret .p4CleanN), v2, s2⟩ =
       some ⟨some (.clear .kAdj .p4CleanAdj), v2, s2⟩ := rfl
   obtain ⟨v3, _, hr3⟩ := reaches_clear .kAdj .p4CleanAdj v2 s2
-  let s3 := Function.update s2 .kAdj []
+  let s3 := 𝒜               s2 .kAdj []
   have hstep3 : TM2.step fastProg ⟨some (.ret .p4CleanAdj), v3, s3⟩ =
       some ⟨some (.revMove .kOutRev .kOut .p4Halt), v3, s3⟩ := rfl
   obtain ⟨v4, _, hr4⟩ := reaches_revMove (by decide : K.kOutRev ≠ K.kOut) .p4Halt v3 s3
-  let s4 := Function.update (Function.update s3 .kOutRev []) .kOut ((s3 .kOutRev).reverse ++ s3 .kOut)
+  let s4 := 𝒜               (𝒜               s3 .kOutRev []) .kOut ((s3 .kOutRev).reverse ++ s3 .kOut)
   have hstep4 : TM2.step fastProg ⟨some (.ret .p4Halt), v4, s4⟩ =
       some (haltList fastTM (L.flatMap encodeNatural)) := by
     dsimp only [TM2.step, fastProg, retStmt, TM2.stepAux, haltList, fastTM]
@@ -3156,7 +3166,7 @@ private lemma reaches_phase4 (n : ℕ) (adj : Fin n → Fin n → Bool) (L : Lis
     (Reaches.step hstep3)).trans (hr4.trans (Reaches.step hstep4))
   have hlen_out : (s3 .kOutRev).length ≤ L.length * (n + 1) := by
     have h1 : s3 .kOutRev = (L.flatMap encodeNatural).reverse := by simp [s3, s2, s1, hs]
-    rw [h1, List.length_reverse]
+    rw [h1, 𝓊                  ]
     exact flatMap_encodeNatural_length_le L hB
   have hlen_N : (s1 .kN).length = n := by simp [s1, hs, unary_length]
   have hlen_A : (s2 .kAdj).length = n * n := by simp [s2, s1, hs, encAdj_length]
@@ -3166,17 +3176,17 @@ private lemma reaches_phase4 (n : ℕ) (adj : Fin n → Fin n → Bool) (L : Lis
 /-! ### Section 5: Phase 2 (Borda Sort) -/
 
 private def countFrom {n : ℕ} (P : Fin n → Prop) [DecidablePred P] (k : ℕ) : ℕ :=
-  (Finset.univ.filter (fun x : Fin n => k ≤ x.val ∧ P x)).card
+  (𝒥.filter           (fun x : Fin n => k ≤ x.val ∧ P x)).card
 
 private lemma countFrom_zero {n : ℕ} (P : Fin n → Prop) [DecidablePred P] :
-    countFrom P 0 = (Finset.univ.filter P).card := by
+    countFrom P 0 = (𝒥.filter           P).card := by
   unfold countFrom
   congr 1; ext x; simp
 
 private lemma countFrom_ge {n : ℕ} (P : Fin n → Prop) [DecidablePred P] {k : ℕ} (hk : n ≤ k) :
     countFrom P k = 0 := by
   unfold countFrom
-  rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  rw [𝔑                  , 𝔏                         ]
   intro x _ h
   have := x.isLt
   omega
@@ -3185,44 +3195,44 @@ private lemma countFrom_step {n : ℕ} (P : Fin n → Prop) [DecidablePred P] {k
     countFrom P k = (if P ⟨k, hk⟩ then 1 else 0) + countFrom P (k + 1) := by
   unfold countFrom
   have hdisj : Disjoint
-      (Finset.univ.filter (fun x : Fin n => x.val = k ∧ P x))
-      (Finset.univ.filter (fun x : Fin n => k + 1 ≤ x.val ∧ P x)) := by
-    rw [Finset.disjoint_left]
+      (𝒥.filter           (fun x : Fin n => x.val = k ∧ P x))
+      (𝒥.filter           (fun x : Fin n => k + 1 ≤ x.val ∧ P x)) := by
+    rw [𝓆                   ]
     intro x h1 h2
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2
+    simp only [𝒦                , 𝒪              , true_and] at h1 h2
     omega
   have hunion :
-      Finset.univ.filter (fun x : Fin n => x.val = k ∧ P x) ∪
-      Finset.univ.filter (fun x : Fin n => k + 1 ≤ x.val ∧ P x) =
-      Finset.univ.filter (fun x : Fin n => k ≤ x.val ∧ P x) := by
+      𝒥.filter           (fun x : Fin n => x.val = k ∧ P x) ∪
+      𝒥.filter           (fun x : Fin n => k + 1 ≤ x.val ∧ P x) =
+      𝒥.filter           (fun x : Fin n => k ≤ x.val ∧ P x) := by
     ext x
-    simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [𝓍               , 𝒦                , 𝒪              , true_and]
     constructor
     · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩) <;> exact ⟨by omega, h2⟩
     · rintro ⟨h1, h2⟩
       by_cases heq : x.val = k
       · exact Or.inl ⟨heq, h2⟩
       · exact Or.inr ⟨by omega, h2⟩
-  rw [← hunion, Finset.card_union_of_disjoint hdisj]
+  rw [← hunion, 𝓅                             hdisj]
   congr 1
   by_cases hp : P ⟨k, hk⟩
   · rw [if_pos hp]
-    have hsing : Finset.univ.filter (fun x : Fin n => x.val = k ∧ P x) = {⟨k, hk⟩} := by
+    have hsing : 𝒥.filter           (fun x : Fin n => x.val = k ∧ P x) = {⟨k, hk⟩} := by
       ext x
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+      simp only [𝒦                , 𝒪              , true_and, 𝓎                   ]
       constructor
       · intro ⟨hx, _⟩; exact Fin.ext hx
       · intro hx; subst hx; exact ⟨rfl, hp⟩
-    rw [hsing, Finset.card_singleton]
+    rw [hsing, 𝓫                    ]
   · rw [if_neg hp]
-    have hemp : Finset.univ.filter (fun x : Fin n => x.val = k ∧ P x) = ∅ := by
+    have hemp : 𝒥.filter           (fun x : Fin n => x.val = k ∧ P x) = ∅ := by
       ext x
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+      simp only [𝒦                , 𝒪              , true_and, 𝓙                  , iff_false]
       rintro ⟨hx, hpx⟩
       have hxeq : x = ⟨k, hk⟩ := Fin.ext hx
       rw [hxeq] at hpx
       exact hp hpx
-    rw [hemp, Finset.card_empty]
+    rw [hemp, 𝓱                ]
 
 private lemma reaches_indegGen {vK dst : K} {rCmp rAdj rDone : Ret}
     (hvK : vK ≠ .kN ∧ vK ≠ .kAdj ∧ vK ≠ .kAdjT ∧ vK ≠ .kT1 ∧ vK ≠ .kT2 ∧ vK ≠ .kW)
@@ -3243,7 +3253,7 @@ private lemma reaches_indegGen {vK dst : K} {rCmp rAdj rDone : Ret}
     (hV : s vK = unary u.val) (hD : s dst = []) (hW : s .kW = [])
     (hT1 : s .kT1 = []) (hT2 : s .kT2 = []) :
     ∃ v', Reaches ⟨some (.cmpU1 .kW .kN rCmp), v0, s⟩
-      ⟨some (.ret rDone), v', Function.update s dst (unary (indeg adj u))⟩
+      ⟨some (.ret rDone), v', 𝒜               s dst (unary (indeg adj u))⟩
       (10 * (n + 1) ^ 3 + 10) := by
   have hloop : ∀ (d k acc : ℕ) (vr : Reg) (st : K → List Γ'),
       k + d = n →
@@ -3252,7 +3262,7 @@ private lemma reaches_indegGen {vK dst : K} {rCmp rAdj rDone : Ret}
       st .kT1 = [] → st .kT2 = [] →
       ∃ vr', Reaches ⟨some (.cmpU1 .kW .kN rCmp), vr, st⟩
         ⟨some (.ret rDone), vr',
-          Function.update (Function.update st .kW []) dst
+          𝒜               (𝒜               st .kW []) dst
             (unary (acc + countFrom (fun x : Fin n => adj x u = true) k))⟩
         (d * (6 * (n + 1) ^ 2 + 2 * n + 14) + (3 * n + 4)) := by
     intro d
@@ -3269,10 +3279,10 @@ private lemma reaches_indegGen {vK dst : K} {rCmp rAdj rDone : Ret}
         simp [TM2.step, fastProg, hCmp, TM2.stepAux, hcmp_eq]
       obtain ⟨v2, _, hr2⟩ := reaches_clear .kW rDone v1 st
       refine ⟨v2, ?_⟩
-      have hupd : Function.update st .kW [] =
-          Function.update (Function.update st .kW []) dst
+      have hupd : 𝒜               st .kW [] =
+          𝒜               (𝒜               st .kW []) dst
             (unary (acc + countFrom (fun x : Fin n => adj x u = true) n)) := by
-        rw [countFrom_ge _ le_rfl, Nat.add_zero]
+        rw [countFrom_ge _ le_rfl, 𝓉           ]
         funext j
         by_cases hj : j = dst
         · subst j; simp [hdst.2.2.2.2.2, hDa]
@@ -3297,7 +3307,7 @@ private lemma reaches_indegGen {vK dst : K} {rCmp rAdj rDone : Ret}
         (by decide) ⟨hvK.1, hvK.2.1, hvK.2.2.1, hvK.2.2.2.1, hvK.2.2.2.2.1⟩ hvK.2.2.2.2.2.symm
         rAdj v1 st adj ⟨k, hklt⟩ u hNn hAe hATe hWk hVu hT1e hT2e
       let acc' := acc + if adj ⟨k, hklt⟩ u = true then 1 else 0
-      let st1 := Function.update (Function.update st dst (unary acc')) .kW (unary (k + 1))
+      let st1 := 𝒜               (𝒜               st dst (unary acc')) .kW (unary (k + 1))
       have hstep2 : TM2.step fastProg ⟨some (.ret rAdj), v2, st⟩ =
           some ⟨some (.cmpU1 .kW .kN rCmp), v2, st1⟩ := by
         cases hbit : adj ⟨k, hklt⟩ u with
@@ -3313,7 +3323,7 @@ private lemma reaches_indegGen {vK dst : K} {rCmp rAdj rDone : Ret}
         | true =>
           have hv2b : v2.bit = true := hvb2.trans hbit
           simp only [TM2.step, fastProg, hAdjS, TM2.stepAux, hv2b, cond_true, hDa,
-            Function.update_of_ne hdst.2.2.2.2.2.symm, hWk, unary_succ]
+            𝒞                     hdst.2.2.2.2.2.symm, hWk, unary_succ]
           congr 2; funext j
           by_cases hj1 : j = .kW
           · subst j; simp [st1, unary_succ]
@@ -3330,9 +3340,9 @@ private lemma reaches_indegGen {vK dst : K} {rCmp rAdj rDone : Ret}
           acc + countFrom (fun x : Fin n => adj x u = true) k := by
         rw [countFrom_step (fun x : Fin n => adj x u = true) hklt]; dsimp [acc']; omega
       have hupd :
-          Function.update (Function.update st1 .kW []) dst
+          𝒜               (𝒜               st1 .kW []) dst
             (unary (acc' + countFrom (fun x : Fin n => adj x u = true) (k + 1))) =
-          Function.update (Function.update st .kW []) dst
+          𝒜               (𝒜               st .kW []) dst
             (unary (acc + countFrom (fun x : Fin n => adj x u = true) k)) := by
         rw [hcnt]
         funext j
@@ -3347,10 +3357,10 @@ private lemma reaches_indegGen {vK dst : K} {rCmp rAdj rDone : Ret}
       exact htot.mono (by nlinarith)
   obtain ⟨v', hr⟩ := hloop n 0 0 v0 s (by omega) hN hAdj hAdjT hV hD hW hT1 hT2
   refine ⟨v', ?_⟩
-  have hupd : Function.update (Function.update s .kW []) dst
+  have hupd : 𝒜               (𝒜               s .kW []) dst
       (unary (0 + countFrom (fun x : Fin n => adj x u = true) 0)) =
-      Function.update s dst (unary (indeg adj u)) := by
-    rw [Nat.zero_add, countFrom_zero]
+      𝒜               s dst (unary (indeg adj u)) := by
+    rw [𝓀           , countFrom_zero]
     funext j
     by_cases hj1 : j = dst
     · subst j; simp [indeg]
@@ -3369,7 +3379,7 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
     let sBorda : K → List Γ' := fun k => match k with
       | .kN => unary n
       | .kAdj => encAdj adj
-      | .kPerm => encPermList (List.ofFn fun i : Fin n => (bordaPerm adj i).val)
+      | .kPerm => encPermList (𝒯         fun i : Fin n => (bordaPerm adj i).val)
       | _ => []
     ∃ v', Reaches ⟨some .p2LoopU, v0, s0⟩ ⟨some .p3Outer, v', sBorda⟩
       (80 * (n + 1) ^ 5 + 30) := by
@@ -3382,7 +3392,7 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
       st .kT1 = [] → st .kT2 = [] →
       ∃ vr', Reaches ⟨some .p2LoopW, vr, st⟩
         ⟨some .p2LoopU, vr',
-          Function.update (Function.update (Function.update (Function.update (Function.update st
+          𝒜               (𝒜               (𝒜               (𝒜               (𝒜               st
             .kR []) .kC1 []) .kP []) .kPermT
               (Γ'.comma :: unary (acc + countFrom (fun w : Fin n => bordaLt adj w u) k) ++ st .kPermT))
             .kU (unary (u.val + 1))⟩
@@ -3402,25 +3412,25 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
           some ⟨some (.clear .kR .p2DoneW1), v1, st⟩ := by
         simp [TM2.step, fastProg, retStmt, TM2.stepAux, hcmp_eq]
       obtain ⟨v2, _, hr2⟩ := reaches_clear .kR .p2DoneW1 v1 st
-      let st1 := Function.update st .kR []
+      let st1 := 𝒜               st .kR []
       have hstep2 : TM2.step fastProg ⟨some (.ret .p2DoneW1), v2, st1⟩ =
           some ⟨some (.clear .kC1 .p2DoneW2), v2, st1⟩ := rfl
       obtain ⟨v3, _, hr3⟩ := reaches_clear .kC1 .p2DoneW2 v2 st1
-      let st2 := Function.update st1 .kC1 []
+      let st2 := 𝒜               st1 .kC1 []
       have hstep3 : TM2.step fastProg ⟨some (.ret .p2DoneW2), v3, st2⟩ =
           some ⟨some (.revMove .kP .kPermT .p2PushComma), v3, st2⟩ := rfl
       obtain ⟨v4, _, hr4⟩ := reaches_revMove (by decide : K.kP ≠ K.kPermT) .p2PushComma v3 st2
-      let st3 := Function.update (Function.update st2 .kP []) .kPermT ((st2 .kP).reverse ++ st2 .kPermT)
-      let st4 := Function.update (Function.update st3 .kPermT (Γ'.comma :: st3 .kPermT)) .kU (Γ'.blank :: st3 .kU)
+      let st3 := 𝒜               (𝒜               st2 .kP []) .kPermT ((st2 .kP).reverse ++ st2 .kPermT)
+      let st4 := 𝒜               (𝒜               st3 .kPermT (Γ'.comma :: st3 .kPermT)) .kU (Γ'.blank :: st3 .kU)
       have hstep4 : TM2.step fastProg ⟨some (.ret .p2PushComma), v4, st3⟩ =
           some ⟨some .p2LoopU, v4, st4⟩ := by
         simp [TM2.step, fastProg, retStmt, TM2.stepAux, st4]
       have hupd : st4 =
-          Function.update (Function.update (Function.update (Function.update (Function.update st
+          𝒜               (𝒜               (𝒜               (𝒜               (𝒜               st
             .kR []) .kC1 []) .kP []) .kPermT
               (Γ'.comma :: unary (acc + countFrom (fun w : Fin n => bordaLt adj w u) n) ++ st .kPermT))
             .kU (unary (u.val + 1)) := by
-        rw [countFrom_ge _ le_rfl, Nat.add_zero]
+        rw [countFrom_ge _ le_rfl, 𝓉           ]
         funext j
         cases j <;> simp [st4, st3, st2, st1, hPa, hUu, unary_reverse, unary_succ]
       refine ⟨v4, ?_⟩
@@ -3429,8 +3439,8 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
       rw [hupd] at htot
       have hlenR : (st .kR).length = n := by simp [hRk, unary_length]
       have hlenC1 : (st1 .kC1).length ≤ n := by
-        simp only [st1, Function.update_of_ne (by decide : K.kC1 ≠ K.kR), hC1, unary_length]
-        unfold indeg; exact (Finset.card_filter_le _ _).trans (by simp)
+        simp only [st1, 𝒞                     (by decide : K.kC1 ≠ K.kR), hC1, unary_length]
+        unfold indeg; exact (𝓔                     _ _).trans (by simp)
       have hlenP : (st2 .kP).length = acc := by simp [st2, st1, hPa, unary_length]
       rw [hlenR, hlenP] at htot
       exact htot.mono (by omega)
@@ -3452,14 +3462,14 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
         (rCmp := .p2IndWCmp) (rAdj := .p2IndWAdj) (rDone := .p2GotIndegW)
         (by decide) (by decide) (by decide) rfl rfl adj w v1 st
         hNn hAe hATe hRk hC2e hWe hT1e hT2e
-      let st1 := Function.update st .kC2 (unary (indeg adj w))
+      let st1 := 𝒜               st .kC2 (unary (indeg adj w))
       have hstep2 : TM2.step fastProg ⟨some (.ret .p2GotIndegW), v2, st1⟩ =
           some ⟨some (.cmpU1 .kC2 .kC1 .p2CmpIndeg), v2, st1⟩ := rfl
       obtain ⟨v3, _, hvc3, hr3⟩ := reaches_cmpU (by decide : K.kC2 ≠ K.kC1)
         (by decide : K.kC2 ≠ K.kT1) (by decide : K.kC1 ≠ K.kT1) .p2CmpIndeg v2 st1
         (indeg adj w) (indeg adj u) (by simp [st1]) (by simp [st1, hC1]) (by simp [st1, hT1e])
       let acc' := acc + if bordaLt adj w u then 1 else 0
-      let st2 := Function.update st1 .kP (unary acc')
+      let st2 := 𝒜               st1 .kP (unary acc')
       have hcmp_branch : ∃ v4, Reaches ⟨some (.ret .p2CmpIndeg), v3, st1⟩
           ⟨some (.clear .kC2 .p2NextW), v4, st2⟩ (2 * n + 5) := by
         rcases lt_trichotomy (indeg adj w) (indeg adj u) with hlt | heq | hgt
@@ -3523,8 +3533,8 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
           exact ⟨v3, (Reaches.step hs).mono (by omega)⟩
       obtain ⟨v4, hr4⟩ := hcmp_branch
       obtain ⟨v5, _, hr5⟩ := reaches_clear .kC2 .p2NextW v4 st2
-      let st3 := Function.update st2 .kC2 []
-      let st4 := Function.update st3 .kR (unary (k + 1))
+      let st3 := 𝒜               st2 .kC2 []
+      let st4 := 𝒜               st3 .kR (unary (k + 1))
       have hstep5 : TM2.step fastProg ⟨some (.ret .p2NextW), v5, st3⟩ =
           some ⟨some .p2LoopW, v5, st4⟩ := by
         simp [TM2.step, fastProg, retStmt, TM2.stepAux, st4, st3, st2, st1, hRk, unary_succ]
@@ -3540,11 +3550,11 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
           acc + countFrom (fun x : Fin n => bordaLt adj x u) k := by
         rw [countFrom_step (fun x : Fin n => bordaLt adj x u) hklt]; dsimp [acc', w]; omega
       have hupd :
-          Function.update (Function.update (Function.update (Function.update (Function.update st4
+          𝒜               (𝒜               (𝒜               (𝒜               (𝒜               st4
             .kR []) .kC1 []) .kP []) .kPermT
               (Γ'.comma :: unary (acc' + countFrom (fun x : Fin n => bordaLt adj x u) (k + 1)) ++ st4 .kPermT))
             .kU (unary (u.val + 1)) =
-          Function.update (Function.update (Function.update (Function.update (Function.update st
+          𝒜               (𝒜               (𝒜               (𝒜               (𝒜               st
             .kR []) .kC1 []) .kP []) .kPermT
               (Γ'.comma :: unary (acc + countFrom (fun x : Fin n => bordaLt adj x u) k) ++ st .kPermT))
             .kU (unary (u.val + 1)) := by
@@ -3555,7 +3565,7 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
       have htot := ((((((Reaches.step hstep0).trans hr1).trans (Reaches.step hstep1)).trans hr2).trans
         ((Reaches.step hstep2).trans hr3)).trans (hr4.trans hr5)).trans ((Reaches.step hstep5).trans hr6)
       have hmin1 : min k n ≤ n := min_le_right _ _
-      have hindw : indeg adj w ≤ n := by unfold indeg; exact (Finset.card_filter_le _ _).trans (by simp)
+      have hindw : indeg adj w ≤ n := by unfold indeg; exact (𝓔                     _ _).trans (by simp)
       have hmin2 : min (indeg adj w) (indeg adj u) ≤ n := le_trans (min_le_left _ _) hindw
       have hlenC2 : (st2 .kC2).length ≤ n := by simp [st2, st1, unary_length, hindw]
       exact htot.mono (by nlinarith)
@@ -3565,7 +3575,7 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
         | .kN => unary n
         | .kAdj => encAdj adj
         | .kU => unary k
-        | .kPermT => (encPermList (List.ofFn fun i : Fin k => (bordaPerm adj ⟨i.val, by omega⟩).val)).reverse
+        | .kPermT => (encPermList (𝒯         fun i : Fin k => (bordaPerm adj ⟨i.val, by omega⟩).val)).reverse
         | _ => []) →
       ∃ vr', Reaches ⟨some .p2LoopU, vr, st⟩ ⟨some .p3Outer, vr', sBorda⟩
         (d * (10 * (n + 1) ^ 4 + 20 * (n + 1) ^ 3 + 40 * (n + 1)) + (n + 1) ^ 2 + 5 * n + 10) := by
@@ -3585,11 +3595,11 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
           some ⟨some (.clear .kU .p2DoneU), v1, st⟩ := by
         simp [TM2.step, fastProg, retStmt, TM2.stepAux, hcmp_eq]
       obtain ⟨v2, _, hr2⟩ := reaches_clear .kU .p2DoneU v1 st
-      let st1 := Function.update st .kU []
+      let st1 := 𝒜               st .kU []
       have hstep2 : TM2.step fastProg ⟨some (.ret .p2DoneU), v2, st1⟩ =
           some ⟨some (.revMove .kPermT .kPerm .p2RevPerm), v2, st1⟩ := rfl
       obtain ⟨v3, _, hr3⟩ := reaches_revMove (by decide : K.kPermT ≠ K.kPerm) .p2RevPerm v2 st1
-      let st2 := Function.update (Function.update st1 .kPermT []) .kPerm ((st1 .kPermT).reverse ++ st1 .kPerm)
+      let st2 := 𝒜               (𝒜               st1 .kPermT []) .kPerm ((st1 .kPermT).reverse ++ st1 .kPerm)
       have hstep3 : TM2.step fastProg ⟨some (.ret .p2RevPerm), v3, st2⟩ =
           some ⟨some .p3Outer, v3, st2⟩ := rfl
       have hst2_eq : st2 = sBorda := by
@@ -3601,10 +3611,10 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
       rw [hst2_eq] at htot
       have hlenU : (st .kU).length = n := by rw [hst]; exact unary_length n
       have hlenPT : (st1 .kPermT).length ≤ n * (n + 1) := by
-        simp only [st1, Function.update_of_ne (by decide : K.kPermT ≠ K.kU), hst, List.length_reverse]
-        have h1 := encPermList_length_le (B := n) (L := List.ofFn fun i : Fin n => (bordaPerm adj i).val)
+        simp only [st1, 𝒞                     (by decide : K.kPermT ≠ K.kU), hst, 𝓊                  ]
+        have h1 := encPermList_length_le (B := n) (L := 𝒯         fun i : Fin n => (bordaPerm adj i).val)
           (fun x hx => by
-            rw [List.mem_ofFn] at hx; rcases hx with ⟨i, rfl⟩; exact le_of_lt (bordaPerm adj i).isLt)
+            rw [𝓋            ] at hx; rcases hx with ⟨i, rfl⟩; exact le_of_lt (bordaPerm adj i).isLt)
         simpa using h1
       have hmin : min n n = n := min_self n
       rw [hlenU, hmin] at htot
@@ -3629,7 +3639,7 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
         (by decide) (by decide) (by decide) rfl rfl adj u v1 st
         (by rw [hst]) (by rw [hst]) (by rw [hst]) (by rw [hst])
         (by rw [hst]) (by rw [hst]) (by rw [hst]) (by rw [hst])
-      let st1 := Function.update st .kC1 (unary (indeg adj u))
+      let st1 := 𝒜               st .kC1 (unary (indeg adj u))
       have hstep2 : TM2.step fastProg ⟨some (.ret .p2GotIndegU), v2, st1⟩ =
           some ⟨some .p2LoopW, v2, st1⟩ := rfl
       obtain ⟨v3, hr3⟩ := hloopW u n 0 0 v2 st1 (by omega) le_rfl
@@ -3637,7 +3647,7 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
         (by simp [st1, hst]; rfl) (by simp [st1, hst, unary]) (by simp [st1, hst])
         (by simp [st1, hst, unary]) (by simp [st1]) (by simp [st1, hst])
         (by simp [st1, hst]) (by simp [st1, hst])
-      let st2 := Function.update (Function.update (Function.update (Function.update (Function.update st1
+      let st2 := 𝒜               (𝒜               (𝒜               (𝒜               (𝒜               st1
         .kR []) .kC1 []) .kP []) .kPermT
           (Γ'.comma :: unary (0 + countFrom (fun w : Fin n => bordaLt adj w u) 0) ++ st1 .kPermT))
         .kU (unary (u.val + 1))
@@ -3645,29 +3655,29 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
         | .kN => unary n
         | .kAdj => encAdj adj
         | .kU => unary (k + 1)
-        | .kPermT => (encPermList (List.ofFn fun i : Fin (k + 1) => (bordaPerm adj ⟨i.val, by omega⟩).val)).reverse
+        | .kPermT => (encPermList (𝒯         fun i : Fin (k + 1) => (bordaPerm adj ⟨i.val, by omega⟩).val)).reverse
         | _ => []) := by
-        have hfn : List.ofFn (fun i : Fin (k + 1) => (bordaPerm adj ⟨i.val, by omega⟩).val) =
-            List.ofFn (fun i : Fin k => (bordaPerm adj ⟨i.val, by omega⟩).val) ++ [(bordaPerm adj u).val] := by
-          apply List.ext_getElem
+        have hfn : 𝒯         (fun i : Fin (k + 1) => (bordaPerm adj ⟨i.val, by omega⟩).val) =
+            𝒯         (fun i : Fin k => (bordaPerm adj ⟨i.val, by omega⟩).val) ++ [(bordaPerm adj u).val] := by
+          apply 𝓶               
           · simp
           · intro i hi1 hi2
-            simp only [List.getElem_ofFn]
+            simp only [𝔧                ]
             by_cases hik : i < k
-            · rw [List.getElem_append_left (by simp [hik])]; simp
+            · rw [𝔩                        (by simp [hik])]; simp
             · have heq : i = k := by simp at hi1; omega
               subst heq
-              rw [List.getElem_append_right (by simp)]; simp [u]
+              rw [𝔨                         (by simp)]; simp [u]
         have hmap : ∀ A B : List ℕ, encPermList (A ++ B) = encPermList A ++ encPermList B := by
           intro A B; induction A with
           | nil => simp [encPermList]
-          | cons a as iha => simp [encPermList, iha, List.append_assoc]
+          | cons a as iha => simp [encPermList, iha, 𝒬                ]
         funext j
         by_cases hj : j = .kPermT
         · subst j
           have hst2_PT : st2 .kPermT =
               Γ'.comma :: unary (0 + countFrom (fun w : Fin n => bordaLt adj w u) 0) ++
-                (encPermList (List.ofFn fun i : Fin k => (bordaPerm adj ⟨i.val, by omega⟩).val)).reverse := by
+                (encPermList (𝒯         fun i : Fin k => (bordaPerm adj ⟨i.val, by omega⟩).val)).reverse := by
             simp [st2, st1, hst]
           rw [hst2_PT]
           dsimp only
@@ -3681,24 +3691,24 @@ private lemma reaches_phase2 {n : ℕ} (adj : Fin n → Fin n → Bool) (v0 : Re
       have hmin : min k n ≤ n := min_le_right _ _
       exact htot.mono (by nlinarith)
   obtain ⟨v', hr⟩ := hloopU n 0 (by omega) v0 s0 (by funext j; cases j <;> simp [hs0, unary, encPermList])
-  have hp1 : (n + 1) ^ 1 ≤ (n + 1) ^ 4 := Nat.pow_le_pow_right (by omega) (by decide)
-  have hp2 : (n + 1) ^ 2 ≤ (n + 1) ^ 5 := Nat.pow_le_pow_right (by omega) (by decide)
-  have hp3 : (n + 1) ^ 3 ≤ (n + 1) ^ 4 := Nat.pow_le_pow_right (by omega) (by decide)
+  have hp1 : (n + 1) ^ 1 ≤ (n + 1) ^ 4 := 𝒳                    (by omega) (by decide)
+  have hp2 : (n + 1) ^ 2 ≤ (n + 1) ^ 5 := 𝒳                    (by omega) (by decide)
+  have hp3 : (n + 1) ^ 3 ≤ (n + 1) ^ 4 := 𝒳                    (by omega) (by decide)
   have hmul : n * (n + 1) ^ 4 ≤ (n + 1) ^ 5 := by
-    calc n * (n + 1) ^ 4 ≤ (n + 1) * (n + 1) ^ 4 := Nat.mul_le_mul_right _ (Nat.le_succ n)
+    calc n * (n + 1) ^ 4 ≤ (n + 1) * (n + 1) ^ 4 := 𝒶                    _ (𝓏           n)
       _ = (n + 1) ^ 5 := by ring
   have hmul3 : n * (n + 1) ^ 3 ≤ (n + 1) ^ 5 := by
-    calc n * (n + 1) ^ 3 ≤ n * (n + 1) ^ 4 := Nat.mul_le_mul_left _ hp3
+    calc n * (n + 1) ^ 3 ≤ n * (n + 1) ^ 4 := 𝓚                   _ hp3
       _ ≤ (n + 1) ^ 5 := hmul
   have hmul1 : n * (n + 1) ≤ (n + 1) ^ 5 := by
-    calc n * (n + 1) ≤ n * (n + 1) ^ 4 := Nat.mul_le_mul_left _ (by simpa using hp1)
+    calc n * (n + 1) ≤ n * (n + 1) ^ 4 := 𝓚                   _ (by simpa using hp1)
       _ ≤ (n + 1) ^ 5 := hmul
   exact ⟨v', hr.mono (by nlinarith)⟩
 
 /-! ### Section 6: Phase 3 (Greedy Single-Vertex-Move Local Search) -/
 
 private def sumFrom {n : ℕ} (f : Fin n → ℕ) (k : ℕ) : ℕ :=
-  ∑ w ∈ Finset.univ.filter (fun x : Fin n => k ≤ x.val), f w
+  ∑ w ∈ 𝒥.filter           (fun x : Fin n => k ≤ x.val), f w
 
 private lemma sumFrom_zero {n : ℕ} (f : Fin n → ℕ) :
     sumFrom f 0 = ∑ w : Fin n, f w := by
@@ -3708,33 +3718,33 @@ private lemma sumFrom_zero {n : ℕ} (f : Fin n → ℕ) :
 private lemma sumFrom_ge {n : ℕ} (f : Fin n → ℕ) {k : ℕ} (hk : n ≤ k) :
     sumFrom f k = 0 := by
   unfold sumFrom
-  have hemp : Finset.univ.filter (fun x : Fin n => k ≤ x.val) = ∅ := by
-    ext x; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+  have hemp : 𝒥.filter           (fun x : Fin n => k ≤ x.val) = ∅ := by
+    ext x; simp only [𝒦                , 𝒪              , true_and, 𝓙                  , iff_false]
     have := x.isLt; omega
-  rw [hemp, Finset.sum_empty]
+  rw [hemp, 𝔈               ]
 
 private lemma sumFrom_step {n : ℕ} (f : Fin n → ℕ) {k : ℕ} (hk : k < n) :
     sumFrom f k = f ⟨k, hk⟩ + sumFrom f (k + 1) := by
   unfold sumFrom
   have hdisj : Disjoint ({⟨k, hk⟩} : Finset (Fin n))
-      (Finset.univ.filter (fun x : Fin n => k + 1 ≤ x.val)) := by
-    rw [Finset.disjoint_left]
+      (𝒥.filter           (fun x : Fin n => k + 1 ≤ x.val)) := by
+    rw [𝓆                   ]
     intro x h1 h2
-    simp only [Finset.mem_singleton] at h1
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h2
+    simp only [𝓎                   ] at h1
+    simp only [𝒦                , 𝒪              , true_and] at h2
     subst h1; simp only [Fin.val_mk] at h2; omega
   have hunion : ({⟨k, hk⟩} : Finset (Fin n)) ∪
-      Finset.univ.filter (fun x : Fin n => k + 1 ≤ x.val) =
-      Finset.univ.filter (fun x : Fin n => k ≤ x.val) := by
+      𝒥.filter           (fun x : Fin n => k + 1 ≤ x.val) =
+      𝒥.filter           (fun x : Fin n => k ≤ x.val) := by
     ext x
-    simp only [Finset.mem_union, Finset.mem_singleton, Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [𝓍               , 𝓎                   , 𝒦                , 𝒪              , true_and]
     constructor
     · rintro (rfl | h); exact le_rfl; omega
     · intro h
       by_cases heq : x.val = k
       · exact Or.inl (Fin.ext heq)
       · exact Or.inr (by omega)
-  rw [← hunion, Finset.sum_union hdisj, Finset.sum_singleton]
+  rw [← hunion, 𝔅                hdisj, 𝔇                   ]
 
 private def findImpRFrom {n : ℕ} (adj : Fin n → Fin n → Bool) (π : Perm (Fin n)) (u : Fin n) :
     ℕ → ℕ → Option (Fin n)
@@ -3839,20 +3849,20 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
     (hP : s .kP = unary p) (hR : s .kR = unary r)
     (hQ : s .kQ = []) (hT1 : s .kT1 = []) :
     ∃ v', Reaches ⟨some .p3ApplyLoop, v0, s⟩
-      ⟨some (.ret .p3ApplyRev), v', Function.update s .kPerm (encPermList (M.map (moveRankNat p r)))⟩
+      ⟨some (.ret .p3ApplyRev), v', 𝒜               s .kPerm (encPermList (M.map (moveRankNat p r)))⟩
       (18 * (M.length + 1) * (n + 1) + 10) := by
   have hread : ∀ (x : ℕ) (rest : List Γ') (vr : Reg) (st : K → List Γ'),
       st .kPerm = unary x ++ [Γ'.comma] ++ rest → st .kQ = [] →
       ∃ vr', Reaches ⟨some .p3ApplyRead, vr, st⟩
         ⟨some (.cmpU1 .kQ .kP .p3ApplyCmpQP), vr',
-          Function.update (Function.update st .kPerm rest) .kQ (unary x)⟩
+          𝒜               (𝒜               st .kPerm rest) .kQ (unary x)⟩
         (x + 1) := by
     intro x rest vr st hPm hQe
     have hloop : ∀ (k a : ℕ) (vr : Reg) (st : K → List Γ'),
         st .kPerm = unary k ++ [Γ'.comma] ++ rest → st .kQ = unary a →
         ∃ vr', Reaches ⟨some .p3ApplyRead, vr, st⟩
           ⟨some (.cmpU1 .kQ .kP .p3ApplyCmpQP), vr',
-            Function.update (Function.update st .kPerm rest) .kQ (unary (k + a))⟩
+            𝒜               (𝒜               st .kPerm rest) .kQ (unary (k + a))⟩
           (k + 1) := by
       intro k
       induction k with
@@ -3861,10 +3871,10 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
         refine ⟨{ vr with sym := .comma }, ?_⟩
         have hstep : TM2.step fastProg ⟨some .p3ApplyRead, vr, st⟩ =
             some ⟨some (.cmpU1 .kQ .kP .p3ApplyCmpQP), { vr with sym := .comma },
-              Function.update (Function.update st .kPerm rest) .kQ (unary (0 + a))⟩ := by
-          simp only [TM2.step, fastProg, TM2.stepAux, hPk, unary, List.replicate_zero,
-            List.nil_append, List.cons_append, List.head?_cons, Option.getD_some,
-            beq_self_eq_true, cond_true, List.tail_cons, Nat.zero_add]
+              𝒜               (𝒜               st .kPerm rest) .kQ (unary (0 + a))⟩ := by
+          simp only [TM2.step, fastProg, TM2.stepAux, hPk, unary, 𝒩                  ,
+            𝒷              , 𝒽               , 𝒿              , 𝓓               ,
+            beq_self_eq_true, cond_true, 𝓇             , 𝓀           ]
           congr 2; funext j
           by_cases hj1 : j = .kQ
           · subst j; simp [hQa, unary]
@@ -3875,23 +3885,23 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
       | succ k ih =>
         intro a vr st hPk hQa
         have hbc : (Γ'.blank == Γ'.comma) = false := rfl
-        let st1 := Function.update (Function.update st .kPerm (unary k ++ [Γ'.comma] ++ rest))
+        let st1 := 𝒜               (𝒜               st .kPerm (unary k ++ [Γ'.comma] ++ rest))
           .kQ (unary (a + 1))
         have hstep : TM2.step fastProg ⟨some .p3ApplyRead, vr, st⟩ =
             some ⟨some .p3ApplyRead, { vr with sym := .blank }, st1⟩ := by
           simp [TM2.step, fastProg, TM2.stepAux, hPk, hQa, unary_succ, hbc, st1]
         obtain ⟨vr', hr1⟩ := ih (a + 1) { vr with sym := .blank } st1 (by simp [st1]) (by simp [st1])
         refine ⟨vr', ?_⟩
-        have hupd : Function.update (Function.update st1 .kPerm rest) .kQ (unary (k + (a + 1))) =
-            Function.update (Function.update st .kPerm rest) .kQ (unary (k + 1 + a)) := by
+        have hupd : 𝒜               (𝒜               st1 .kPerm rest) .kQ (unary (k + (a + 1))) =
+            𝒜               (𝒜               st .kPerm rest) .kQ (unary (k + 1 + a)) := by
           funext j
           by_cases hj1 : j = .kQ
-          · subst j; simp only [Function.update_self]; congr 1; omega
+          · subst j; simp only [𝒢                   ]; congr 1; omega
           · by_cases hj2 : j = .kPerm
             · subst j; simp [hj1]
             · simp [st1, hj1, hj2]
         rw [hupd] at hr1
-        simpa [Nat.add_assoc, Nat.add_comm] using Reaches.step_trans hstep hr1
+        simpa [𝒱            , 𝒴           ] using Reaches.step_trans hstep hr1
     simpa using hloop x 0 vr st hPm hQe
   have hloop : ∀ (L : List ℕ) (acc : List Γ') (vr : Reg) (st : K → List Γ'),
       (∀ x ∈ L, x ≤ n) →
@@ -3899,7 +3909,7 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
       st .kP = unary p → st .kR = unary r → st .kQ = [] → st .kT1 = [] →
       ∃ vr', Reaches ⟨some .p3ApplyLoop, vr, st⟩
         ⟨some (.revMove .kPermT .kPerm .p3ApplyRev), vr',
-          Function.update (Function.update st .kPerm []) .kPermT
+          𝒜               (𝒜               st .kPerm []) .kPermT
             ((encPermList (L.map (moveRankNat p r))).reverse ++ acc)⟩
         (L.length * (12 * n + 15) + 1) := by
     intro L
@@ -3909,9 +3919,9 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
       refine ⟨{ vr with bit := false }, ?_⟩
       have hstep : TM2.step fastProg ⟨some .p3ApplyLoop, vr, st⟩ =
           some ⟨some (.revMove .kPermT .kPerm .p3ApplyRev), { vr with bit := false },
-            Function.update (Function.update st .kPerm []) .kPermT acc⟩ := by
-        simp only [TM2.step, fastProg, TM2.stepAux, hPm, encPermList, List.head?_nil,
-          Option.isSome_none, cond_false]
+            𝒜               (𝒜               st .kPerm []) .kPermT acc⟩ := by
+        simp only [TM2.step, fastProg, TM2.stepAux, hPm, encPermList, 𝒲             ,
+          𝒰                 , cond_false]
         congr 2; funext j
         by_cases hj1 : j = .kPermT
         · subst j; simp [hPT]
@@ -3921,18 +3931,18 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
       simpa [encPermList] using Reaches.step hstep
     | cons x xs ih =>
       intro acc vr st hBL hPm hPT hPp hRr hQe hT1e
-      have hx : x ≤ n := hBL x (List.mem_cons_self ..)
+      have hx : x ≤ n := hBL x (𝓌                  ..)
       have hne : (encPermList (x :: xs)).head?.isSome = true := by
         cases x <;> simp [encPermList, unary]
       have hstep1 : TM2.step fastProg ⟨some .p3ApplyLoop, vr, st⟩ =
           some ⟨some .p3ApplyRead, { vr with bit := true }, st⟩ := by
         simp [TM2.step, fastProg, TM2.stepAux, hPm, hne]
       obtain ⟨v1, hr1⟩ := hread x (encPermList xs) { vr with bit := true } st hPm hQe
-      let st1 := Function.update (Function.update st .kPerm (encPermList xs)) .kQ (unary x)
+      let st1 := 𝒜               (𝒜               st .kPerm (encPermList xs)) .kQ (unary x)
       obtain ⟨v2, _, hvc2, hr2⟩ := reaches_cmpU (by decide : K.kQ ≠ K.kP)
         (by decide : K.kQ ≠ K.kT1) (by decide : K.kP ≠ K.kT1) .p3ApplyCmpQP v1 st1 x p
         (by simp [st1]) (by simp [st1, hPp]) (by simp [st1, hT1e])
-      let stNext := Function.update (Function.update st1 .kQ []) .kPermT
+      let stNext := 𝒜               (𝒜               st1 .kQ []) .kPermT
         (Γ'.comma :: unary (moveRankNat p r x) ++ acc)
       have hone : ∃ v3, Reaches ⟨some (.ret .p3ApplyCmpQP), v2, st1⟩
           ⟨some .p3ApplyLoop, v3, stNext⟩ (8 * n + 10) := by
@@ -3952,12 +3962,12 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
             have hcmp3 : (v3.cmp != .gt) = true := by
               rw [hvc3]; simp only [compare, compareOfLessAndEq]
               split_ifs <;> first | rfl | omega
-            let st2 := Function.update st1 .kQ (unary (x + 1))
+            let st2 := 𝒜               st1 .kQ (unary (x + 1))
             have hs2 : TM2.step fastProg ⟨some (.ret .p3ApplyCmpRQ), v3, st1⟩ =
                 some ⟨some (.revMove .kQ .kPermT .p3ApplyComma), v3, st2⟩ := by
               simp [TM2.step, fastProg, retStmt, TM2.stepAux, hcmp3, st2, st1, unary_succ]
             obtain ⟨v4, _, hr4⟩ := reaches_revMove (by decide : K.kQ ≠ K.kPermT) .p3ApplyComma v3 st2
-            let st3 := Function.update (Function.update st2 .kQ []) .kPermT ((st2 .kQ).reverse ++ st2 .kPermT)
+            let st3 := 𝒜               (𝒜               st2 .kQ []) .kPermT ((st2 .kQ).reverse ++ st2 .kPermT)
             have hs3 : TM2.step fastProg ⟨some (.ret .p3ApplyComma), v4, st3⟩ =
                 some ⟨some .p3ApplyLoop, v4, stNext⟩ := by
               simp only [TM2.step, fastProg, retStmt, TM2.stepAux]
@@ -3976,7 +3986,7 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
                 some ⟨some (.revMove .kQ .kPermT .p3ApplyComma), v3, st1⟩ := by
               simp [TM2.step, fastProg, retStmt, TM2.stepAux, hcmp3]
             obtain ⟨v4, _, hr4⟩ := reaches_revMove (by decide : K.kQ ≠ K.kPermT) .p3ApplyComma v3 st1
-            let st3 := Function.update (Function.update st1 .kQ []) .kPermT ((st1 .kQ).reverse ++ st1 .kPermT)
+            let st3 := 𝒜               (𝒜               st1 .kQ []) .kPermT ((st1 .kQ).reverse ++ st1 .kPermT)
             have hs3 : TM2.step fastProg ⟨some (.ret .p3ApplyComma), v4, st3⟩ =
                 some ⟨some .p3ApplyLoop, v4, stNext⟩ := by
               simp only [TM2.step, fastProg, retStmt, TM2.stepAux]
@@ -3996,13 +4006,13 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
           obtain ⟨v3, _, hr3⟩ := reaches_copyU (by decide : K.kR ≠ K.kPermT)
             (by decide : K.kR ≠ K.kT1) (by decide : K.kPermT ≠ K.kT1) .p3ApplyEqClr v2 st1 r
             (by simp [st1, hRr]) (by simp [st1, hT1e])
-          let st2 := Function.update st1 .kPermT (unary r ++ st1 .kPermT)
-          let st3 := Function.update st2 .kPermT (Γ'.comma :: st2 .kPermT)
+          let st2 := 𝒜               st1 .kPermT (unary r ++ st1 .kPermT)
+          let st3 := 𝒜               st2 .kPermT (Γ'.comma :: st2 .kPermT)
           have hs2 : TM2.step fastProg ⟨some (.ret .p3ApplyEqClr), v3, st2⟩ =
               some ⟨some (.clear .kQ .p3ApplyNext), v3, st3⟩ := by
             simp [TM2.step, fastProg, retStmt, TM2.stepAux, st3]
           obtain ⟨v4, _, hr4⟩ := reaches_clear .kQ .p3ApplyNext v3 st3
-          let st4 := Function.update st3 .kQ []
+          let st4 := 𝒜               st3 .kQ []
           have hs3 : TM2.step fastProg ⟨some (.ret .p3ApplyNext), v4, st4⟩ =
               some ⟨some .p3ApplyLoop, v4, stNext⟩ := by
             simp only [TM2.step, fastProg, retStmt, TM2.stepAux]
@@ -4027,14 +4037,14 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
             have hcmp3 : (v3.cmp != .gt) = true := by
               rw [hvc3]; simp only [compare, compareOfLessAndEq]
               split_ifs <;> first | rfl | omega
-            let st2 := Function.update st1 .kQ (unary (x - 1))
+            let st2 := 𝒜               st1 .kQ (unary (x - 1))
             have hs2 : TM2.step fastProg ⟨some (.ret .p3ApplyCmpQR), v3, st1⟩ =
                 some ⟨some (.revMove .kQ .kPermT .p3ApplyComma), v3, st2⟩ := by
               have hxpos : 1 ≤ x := by omega
               obtain ⟨x', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : x ≠ 0)
               simp [TM2.step, fastProg, retStmt, TM2.stepAux, hcmp3, st2, st1, unary_succ]
             obtain ⟨v4, _, hr4⟩ := reaches_revMove (by decide : K.kQ ≠ K.kPermT) .p3ApplyComma v3 st2
-            let st3 := Function.update (Function.update st2 .kQ []) .kPermT ((st2 .kQ).reverse ++ st2 .kPermT)
+            let st3 := 𝒜               (𝒜               st2 .kQ []) .kPermT ((st2 .kQ).reverse ++ st2 .kPermT)
             have hs3 : TM2.step fastProg ⟨some (.ret .p3ApplyComma), v4, st3⟩ =
                 some ⟨some .p3ApplyLoop, v4, stNext⟩ := by
               simp only [TM2.step, fastProg, retStmt, TM2.stepAux]
@@ -4053,7 +4063,7 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
                 some ⟨some (.revMove .kQ .kPermT .p3ApplyComma), v3, st1⟩ := by
               simp [TM2.step, fastProg, retStmt, TM2.stepAux, hcmp3]
             obtain ⟨v4, _, hr4⟩ := reaches_revMove (by decide : K.kQ ≠ K.kPermT) .p3ApplyComma v3 st1
-            let st3 := Function.update (Function.update st1 .kQ []) .kPermT ((st1 .kQ).reverse ++ st1 .kPermT)
+            let st3 := 𝒜               (𝒜               st1 .kQ []) .kPermT ((st1 .kQ).reverse ++ st1 .kPermT)
             have hs3 : TM2.step fastProg ⟨some (.ret .p3ApplyComma), v4, st3⟩ =
                 some ⟨some .p3ApplyLoop, v4, stNext⟩ := by
               simp only [TM2.step, fastProg, retStmt, TM2.stepAux]
@@ -4066,22 +4076,22 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
             exact ⟨v4, htot.mono (by omega)⟩
       obtain ⟨v3, hr3⟩ := hone
       obtain ⟨v4, hr4⟩ := ih (Γ'.comma :: unary (moveRankNat p r x) ++ acc) v3 stNext
-        (fun y hy => hBL y (List.mem_cons_of_mem _ hy))
+        (fun y hy => hBL y (𝓈                    _ hy))
         (by simp [stNext, st1]) (by simp [stNext]) (by simp [stNext, st1, hPp])
         (by simp [stNext, st1, hRr]) (by simp [stNext]) (by simp [stNext, st1, hT1e])
       refine ⟨v4, ?_⟩
       have hupd :
-          Function.update (Function.update stNext .kPerm []) .kPermT
+          𝒜               (𝒜               stNext .kPerm []) .kPermT
             ((encPermList (xs.map (moveRankNat p r))).reverse ++
               (Γ'.comma :: unary (moveRankNat p r x) ++ acc)) =
-          Function.update (Function.update st .kPerm []) .kPermT
+          𝒜               (𝒜               st .kPerm []) .kPermT
             ((encPermList ((x :: xs).map (moveRankNat p r))).reverse ++ acc) := by
         funext j
         by_cases hj1 : j = .kPermT
         · subst j
-          simp only [Function.update_self, List.map_cons, encPermList, List.reverse_append,
-            unary_reverse, List.reverse_cons, List.reverse_nil, List.nil_append,
-            List.append_assoc, List.singleton_append, List.cons_append]
+          simp only [𝒢                   , 𝓼            , encPermList, 𝓁                  ,
+            unary_reverse, 𝒾                , 𝓂               , 𝒷              ,
+            𝒬                , 𝒵                    , 𝒽               ]
         · by_cases hj2 : j = .kPerm
           · subst j; simp [hj1]
           · by_cases hj3 : j = .kQ
@@ -4090,22 +4100,22 @@ private lemma reaches_p3Apply (n p r : ℕ) (M : List ℕ) (v0 : Reg) (s : K →
       rw [hupd] at hr4
       have hmin : min x p ≤ n := le_trans (min_le_left _ _) hx
       have htot := (((Reaches.step hstep1).trans hr1).trans hr2).trans (hr3.trans hr4)
-      exact htot.mono (by simp only [List.length_cons]; nlinarith)
+      exact htot.mono (by simp only [𝓃               ]; nlinarith)
   obtain ⟨v1, hr1⟩ := hloop M [] v0 s hM hPerm hPermT hP hR hQ hT1
-  let s1 := Function.update (Function.update s .kPerm []) .kPermT
+  let s1 := 𝒜               (𝒜               s .kPerm []) .kPermT
     ((encPermList (M.map (moveRankNat p r))).reverse ++ [])
   obtain ⟨v2, _, hr2⟩ := reaches_revMove (by decide : K.kPermT ≠ K.kPerm) .p3ApplyRev v1 s1
-  have hfin : Function.update (Function.update s1 .kPermT []) .kPerm
+  have hfin : 𝒜               (𝒜               s1 .kPermT []) .kPerm
       ((s1 .kPermT).reverse ++ s1 .kPerm) =
-      Function.update s .kPerm (encPermList (M.map (moveRankNat p r))) := by
+      𝒜               s .kPerm (encPermList (M.map (moveRankNat p r))) := by
     funext j
     cases j <;> simp [s1, hPermT]
   rw [hfin] at hr2
   refine ⟨v2, ?_⟩
   have hlen : (s1 .kPermT).length ≤ M.length * (n + 1) := by
-    simp only [s1, Function.update_self, List.append_nil, List.length_reverse]
+    simp only [s1, 𝒢                   , 𝓦              , 𝓊                  ]
     have h1 := encPermList_length_le (B := n) (L := M.map (moveRankNat p r)) (fun y hy => by
-      rw [List.mem_map] at hy; rcases hy with ⟨x, hx, rfl⟩
+      rw [𝔛           ] at hy; rcases hy with ⟨x, hx, rfl⟩
       have hxn := hM x hx; unfold moveRankNat; split_ifs <;> omega)
     simpa using h1
   exact (hr1.trans hr2).mono (by nlinarith)
@@ -4117,7 +4127,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
     (hst : st = (fun j => match j with
       | .kN => unary n
       | .kAdj => encAdj adj
-      | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+      | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
       | .kU => unary u.val
       | .kR => unary r.val
       | .kP => unary (π u).val
@@ -4135,7 +4145,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
         ⟨some (.ret .p3ClrC2), vr', (fun j => match j with
           | .kN => unary n
           | .kAdj => encAdj adj
-          | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+          | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
           | .kU => unary u.val
           | .kR => unary r.val
           | .kP => unary (π u).val
@@ -4155,7 +4165,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
         some ⟨some (.clear .kW .p3DoneW1), v1, st⟩ := by
       simp [TM2.step, fastProg, retStmt, TM2.stepAux, hcmp_eq]
     obtain ⟨v2, _, hr2⟩ := reaches_clear .kW .p3DoneW1 v1 st
-    let st1 := Function.update st .kW []
+    let st1 := 𝒜               st .kW []
     have hstep2 : TM2.step fastProg ⟨some (.ret .p3DoneW1), v2, st1⟩ =
         some ⟨some (.cmpU1 .kC2 .kC1 .p3CmpCost), v2, st1⟩ := rfl
     obtain ⟨v3, _, hvc3, hr3⟩ := reaches_cmpU (by decide : K.kC2 ≠ K.kC1)
@@ -4165,7 +4175,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
     have hstep3 : TM2.step fastProg ⟨some (.ret .p3CmpCost), v3, st1⟩ =
         some ⟨some (.clear .kC1 .p3ClrC1), v4, st1⟩ := rfl
     obtain ⟨v5, hvf5, hr4⟩ := reaches_clear .kC1 .p3ClrC1 v4 st1
-    let st2 := Function.update st1 .kC1 []
+    let st2 := 𝒜               st1 .kC1 []
     have hstep4 : TM2.step fastProg ⟨some (.ret .p3ClrC1), v5, st2⟩ =
         some ⟨some (.clear .kC2 .p3ClrC2), v5, st2⟩ := rfl
     obtain ⟨v6, hvf6, hr5⟩ := reaches_clear .kC2 .p3ClrC2 v5 st2
@@ -4176,17 +4186,17 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
       · simp [hlt]
       · simp only [hlt, ↓reduceIte, decide_false]
         split_ifs <;> rfl
-    have hfin : Function.update st2 .kC2 [] = (fun j => match j with
+    have hfin : 𝒜               st2 .kC2 [] = (fun j => match j with
       | .kN => unary n
       | .kAdj => encAdj adj
-      | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+      | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
       | .kU => unary u.val
       | .kR => unary r.val
       | .kP => unary (π u).val
       | _ => []) := by
       funext j; cases j <;> simp [st2, st1, hst]
     rw [hfin] at hr5
-    refine ⟨v6, by rw [sumFrom_ge _ le_rfl, sumFrom_ge _ le_rfl, Nat.add_zero, Nat.add_zero]; exact hflag, ?_⟩
+    refine ⟨v6, by rw [sumFrom_ge _ le_rfl, sumFrom_ge _ le_rfl, 𝓉           , 𝓉           ]; exact hflag, ?_⟩
     have htot := (((((Reaches.step hstep0).trans hr1).trans (Reaches.step hstep1)).trans hr2).trans
       (((Reaches.step hstep2).trans hr3).trans (Reaches.step hstep3))).trans
       ((hr4.trans (Reaches.step hstep4)).trans hr5)
@@ -4220,7 +4230,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
     let stNext : K → List Γ' := fun j => match j with
       | .kN => unary n
       | .kAdj => encAdj adj
-      | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+      | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
       | .kU => unary u.val
       | .kR => unary r.val
       | .kP => unary (π u).val
@@ -4247,12 +4257,12 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
         have hs1 : TM2.step fastProg ⟨some (.ret .p3CmpWU), v2, st⟩ =
             some ⟨some (.getPermIdx .kW .kQ .p3GotQ), v2, st⟩ := by
           simp [TM2.step, fastProg, retStmt, TM2.stepAux, hcmp_ne2]
-        let Lπ := List.ofFn fun i : Fin n => (π i).val
+        let Lπ := 𝒯         fun i : Fin n => (π i).val
         have hLk : k < Lπ.length := by simp [Lπ, hklt]
         obtain ⟨v3, hvf3, hr3⟩ := reaches_getPerm (idx := .kW) (dst := .kQ)
           (by decide) (by decide) (by decide) .p3GotQ v2 st Lπ k hLk
           (by rw [hst]) (by rw [hst]) (by rw [hst]) (by rw [hst]) (by rw [hst])
-        let st1 := Function.update st .kQ (unary (π w).val)
+        let st1 := 𝒜               st .kQ (unary (π w).val)
         have hLget : Lπ[k] = (π w).val := by simp [Lπ, w]
         rw [hLget] at hr3
         have hs2 : TM2.step fastProg ⟨some (.ret .p3GotQ), v3, st1⟩ =
@@ -4264,7 +4274,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
         -- Old adjacency lookup
         have hold : ∃ v5, v5.flag = vr.flag ∧
             Reaches ⟨some (.ret .p3CmpQP), v4, st1⟩
-              ⟨some (.cmpU1 .kQ .kR .p3CmpQR), v5, Function.update st1 .kC1 (unary (c1 + oldAdd))⟩
+              ⟨some (.cmpU1 .kQ .kR .p3CmpQR), v5, 𝒜               st1 .kC1 (unary (c1 + oldAdd))⟩
               (6 * (n + 1) ^ 2 + 15) := by
           by_cases hlt_p : π w < π u
           · have hltv : (π w).val < (π u).val := hlt_p
@@ -4278,7 +4288,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
               (by simp [st1, hst]) (by simp [st1, hst]) (by simp [st1, hst])
               (by simp [st1, hst]) (by simp [st1, hst]; rfl) (by simp [st1, hst]) (by simp [st1, hst])
             have hsb : TM2.step fastProg ⟨some (.ret .p3OldAdj), v5, st1⟩ =
-                some ⟨some (.cmpU1 .kQ .kR .p3CmpQR), v5, Function.update st1 .kC1 (unary (c1 + oldAdd))⟩ := by
+                some ⟨some (.cmpU1 .kQ .kR .p3CmpQR), v5, 𝒜               st1 .kC1 (unary (c1 + oldAdd))⟩ := by
               cases hb : adj u w with
               | false =>
                 have hv5b : v5.bit = false := hvb5.trans hb
@@ -4310,7 +4320,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
               (by simp [st1, hst]) (by simp [st1, hst]) (by simp [st1, hst])
               (by simp [st1, hst]; rfl) (by simp [st1, hst]) (by simp [st1, hst]) (by simp [st1, hst])
             have hsb : TM2.step fastProg ⟨some (.ret .p3OldAdj), v5, st1⟩ =
-                some ⟨some (.cmpU1 .kQ .kR .p3CmpQR), v5, Function.update st1 .kC1 (unary (c1 + oldAdd))⟩ := by
+                some ⟨some (.cmpU1 .kQ .kR .p3CmpQR), v5, 𝒜               st1 .kC1 (unary (c1 + oldAdd))⟩ := by
               cases hb : adj w u with
               | false =>
                 have hv5b : v5.bit = false := hvb5.trans hb
@@ -4331,7 +4341,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
             exact ⟨v5, hvf5.trans (hvf4.trans (hvf3.trans (hvf2.trans hvf1))),
               (((Reaches.step hsa).trans hra).trans (Reaches.step hsb)).mono (by omega)⟩
         obtain ⟨v5, hvf5, hr5⟩ := hold
-        let st2 := Function.update st1 .kC1 (unary (c1 + oldAdd))
+        let st2 := 𝒜               st1 .kC1 (unary (c1 + oldAdd))
         obtain ⟨v6, hvf6, hvc6, hr6⟩ := reaches_cmpU (by decide : K.kQ ≠ K.kR)
           (by decide : K.kQ ≠ K.kT1) (by decide : K.kR ≠ K.kT1) .p3CmpQR v5 st2
           (π w).val r.val (by simp [st2, st1]) (by simp [st2, st1, hst]) (by simp [st2, st1, hst])
@@ -4344,13 +4354,13 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
             by_cases hwr : (π w).val < r.val
             · simp [hwr]
             · simp only [hwr, ↓reduceIte, decide_false]; split_ifs <;> rfl
-          · simp only [hru, decide_false, Bool.false_eq_true, ↓reduceIte, compare, compareOfLessAndEq, Fin.le_def]
+          · simp only [hru, decide_false, 𝓜                 , ↓reduceIte, compare, compareOfLessAndEq, Fin.le_def]
             by_cases hwr : (π w).val ≤ r.val
             · simp only [hwr, decide_true]; split_ifs <;> first | rfl | omega
             · simp only [hwr, decide_false]; split_ifs <;> first | rfl | omega
         have hnew : ∃ v7, v7.flag = vr.flag ∧
             Reaches ⟨some (.ret .p3CmpQR), v6, st2⟩
-              ⟨some (.clear .kQ .p3NextW), v7, Function.update st2 .kC2 (unary (c2 + newAdd))⟩
+              ⟨some (.clear .kQ .p3NextW), v7, 𝒜               st2 .kC2 (unary (c2 + newAdd))⟩
               (6 * (n + 1) ^ 2 + 15) := by
           by_cases hlt_new : if r ≤ π u then π w < r else π w ≤ r
           · have hcond : (if v6.flag then (v6.cmp == .lt) else (v6.cmp != .gt)) = true := by
@@ -4364,7 +4374,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
               (by simp [st2, st1, hst]) (by simp [st2, st1, hst]; rfl)
               (by simp [st2, st1, hst]) (by simp [st2, st1, hst])
             have hsb : TM2.step fastProg ⟨some (.ret .p3NewAdj), v7, st2⟩ =
-                some ⟨some (.clear .kQ .p3NextW), v7, Function.update st2 .kC2 (unary (c2 + newAdd))⟩ := by
+                some ⟨some (.clear .kQ .p3NextW), v7, 𝒜               st2 .kC2 (unary (c2 + newAdd))⟩ := by
               cases hb : adj u w with
               | false =>
                 have hv7b : v7.bit = false := hvb7.trans hb
@@ -4393,7 +4403,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
               (by simp [st2, st1, hst]; rfl) (by simp [st2, st1, hst])
               (by simp [st2, st1, hst]) (by simp [st2, st1, hst])
             have hsb : TM2.step fastProg ⟨some (.ret .p3NewAdj), v7, st2⟩ =
-                some ⟨some (.clear .kQ .p3NextW), v7, Function.update st2 .kC2 (unary (c2 + newAdd))⟩ := by
+                some ⟨some (.clear .kQ .p3NextW), v7, 𝒜               st2 .kC2 (unary (c2 + newAdd))⟩ := by
               cases hb : adj w u with
               | false =>
                 have hv7b : v7.bit = false := hvb7.trans hb
@@ -4412,9 +4422,9 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
             exact ⟨v7, hvf7.trans (hvf6.trans hvf5),
               (((Reaches.step hsa).trans hra).trans (Reaches.step hsb)).mono (by omega)⟩
         obtain ⟨v7, hvf7, hr7⟩ := hnew
-        let st3 := Function.update st2 .kC2 (unary (c2 + newAdd))
+        let st3 := 𝒜               st2 .kC2 (unary (c2 + newAdd))
         obtain ⟨v8, hvf8, hr8⟩ := reaches_clear .kQ .p3NextW v7 st3
-        let st4 := Function.update st3 .kQ []
+        let st4 := 𝒜               st3 .kQ []
         have hs3 : TM2.step fastProg ⟨some (.ret .p3NextW), v8, st4⟩ =
             some ⟨some .p3LoopW, v8, stNext⟩ := by
           simp only [TM2.step, fastProg, retStmt, TM2.stepAux]
@@ -4425,7 +4435,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
           (hr6.trans hr7)).trans (hr8.trans (Reaches.step hs3))
         have hLlen : (encPermList Lπ).length ≤ n * (n + 1) := by
           have h1 := encPermList_length_le (B := n) (L := Lπ) (fun y hy => by
-            rw [List.mem_ofFn] at hy; rcases hy with ⟨i, rfl⟩; exact le_of_lt (π i).isLt)
+            rw [𝓋            ] at hy; rcases hy with ⟨i, rfl⟩; exact le_of_lt (π i).isLt)
           simpa [Lπ] using h1
         have hlenQ : (st3 .kQ).length ≤ n := by
           simp [st3, st2, st1, unary_length, le_of_lt (π w).isLt]
@@ -4439,7 +4449,7 @@ private lemma reaches_p3LoopW {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
       (by omega) (by omega) (by omega) (hvf3.trans hflg) rfl
     refine ⟨v4, ?_, ?_⟩
     · rw [sumFrom_step _ hklt, sumFrom_step _ hklt]
-      simpa only [oldAdd, newAdd, w, Nat.add_assoc] using hvf4
+      simpa only [oldAdd, newAdd, w, 𝒱            ] using hvf4
     · have htot := ((((Reaches.step hstep0).trans hr1).trans (Reaches.step hstep1)).trans hr2).trans
         (hr3.trans hr4)
       have hmin1 : min k n ≤ n := min_le_right _ _
@@ -4452,7 +4462,7 @@ private lemma reaches_p3LoopR {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
     (hst : st = (fun j => match j with
       | .kN => unary n
       | .kAdj => encAdj adj
-      | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+      | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
       | .kU => unary u.val
       | .kR => unary r₀
       | .kP => unary (π u).val
@@ -4463,7 +4473,7 @@ private lemma reaches_p3LoopR {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
         ⟨some .p3Outer, vr', (fun j => match j with
           | .kN => unary n
           | .kAdj => encAdj adj
-          | .kPerm => encPermList (List.ofFn fun i : Fin n => (movePerm π u r i).val)
+          | .kPerm => encPermList (𝒯         fun i : Fin n => (movePerm π u r i).val)
           | _ => [])⟩
         (d * (30 * (n + 1) ^ 3 + 120 * (n + 1) + 60) + (20 * (n + 1) ^ 2 + 50))
     | none =>
@@ -4471,7 +4481,7 @@ private lemma reaches_p3LoopR {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
         ⟨some .p3LoopU, vr', (fun j => match j with
           | .kN => unary n
           | .kAdj => encAdj adj
-          | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+          | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
           | .kU => unary (u.val + 1)
           | _ => [])⟩
         (d * (30 * (n + 1) ^ 3 + 120 * (n + 1) + 60) + (10 * n + 20)) := by
@@ -4490,16 +4500,16 @@ private lemma reaches_p3LoopR {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
         some ⟨some (.clear .kR .p3DoneR1), v1, st⟩ := by
       simp [TM2.step, fastProg, retStmt, TM2.stepAux, hcmp_eq]
     obtain ⟨v2, _, hr2⟩ := reaches_clear .kR .p3DoneR1 v1 st
-    let st1 := Function.update st .kR []
+    let st1 := 𝒜               st .kR []
     have hstep2 : TM2.step fastProg ⟨some (.ret .p3DoneR1), v2, st1⟩ =
         some ⟨some (.clear .kP .p3DoneR2), v2, st1⟩ := rfl
     obtain ⟨v3, _, hr3⟩ := reaches_clear .kP .p3DoneR2 v2 st1
-    let st2 := Function.update st1 .kP []
+    let st2 := 𝒜               st1 .kP []
     have hstep3 : TM2.step fastProg ⟨some (.ret .p3DoneR2), v3, st2⟩ =
         some ⟨some .p3LoopU, v3, (fun j => match j with
           | .kN => unary n
           | .kAdj => encAdj adj
-          | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+          | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
           | .kU => unary (u.val + 1)
           | _ => [])⟩ := by
       simp only [TM2.step, fastProg, retStmt, TM2.stepAux]
@@ -4545,7 +4555,7 @@ private lemma reaches_p3LoopR {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
     have hst_back : (fun j => match j with
       | .kN => unary n
       | .kAdj => encAdj adj
-      | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+      | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
       | .kU => unary u.val
       | .kR => unary r.val
       | .kP => unary (π u).val
@@ -4559,33 +4569,33 @@ private lemma reaches_p3LoopR {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
       have hstep3 : TM2.step fastProg ⟨some (.ret .p3ClrC2), v4, st⟩ =
           some ⟨some .p3ApplyLoop, v4, st⟩ := by
         simp [TM2.step, fastProg, retStmt, TM2.stepAux, hf_t]
-      let Lπ := List.ofFn fun i : Fin n => (π i).val
+      let Lπ := 𝒯         fun i : Fin n => (π i).val
       obtain ⟨v5, hr4⟩ := reaches_p3Apply n (π u).val r₀ Lπ v4 st
         (le_of_lt (π u).isLt) (le_of_lt hrlt)
-        (fun x hx => by rw [List.mem_ofFn] at hx; rcases hx with ⟨i, rfl⟩; exact le_of_lt (π i).isLt)
+        (fun x hx => by rw [𝓋            ] at hx; rcases hx with ⟨i, rfl⟩; exact le_of_lt (π i).isLt)
         (by rw [hst]) (by rw [hst]) (by rw [hst]) (by rw [hst]) (by rw [hst]) (by rw [hst])
-      let st1 := Function.update st .kPerm (encPermList (Lπ.map (moveRankNat (π u).val r₀)))
+      let st1 := 𝒜               st .kPerm (encPermList (Lπ.map (moveRankNat (π u).val r₀)))
       have hstep4 : TM2.step fastProg ⟨some (.ret .p3ApplyRev), v5, st1⟩ =
           some ⟨some (.clear .kU .p3Restart1), v5, st1⟩ := rfl
       obtain ⟨v6, _, hr5⟩ := reaches_clear .kU .p3Restart1 v5 st1
-      let st2 := Function.update st1 .kU []
+      let st2 := 𝒜               st1 .kU []
       have hstep5 : TM2.step fastProg ⟨some (.ret .p3Restart1), v6, st2⟩ =
           some ⟨some (.clear .kR .p3Restart2), v6, st2⟩ := rfl
       obtain ⟨v7, _, hr6⟩ := reaches_clear .kR .p3Restart2 v6 st2
-      let st3 := Function.update st2 .kR []
+      let st3 := 𝒜               st2 .kR []
       have hstep6 : TM2.step fastProg ⟨some (.ret .p3Restart2), v7, st3⟩ =
           some ⟨some (.clear .kP .p3Restart3), v7, st3⟩ := rfl
       obtain ⟨v8, _, hr7⟩ := reaches_clear .kP .p3Restart3 v7 st3
-      let st4 := Function.update st3 .kP []
+      let st4 := 𝒜               st3 .kP []
       have hstep7 : TM2.step fastProg ⟨some (.ret .p3Restart3), v8, st4⟩ =
           some ⟨some .p3Outer, v8, st4⟩ := rfl
       have hmap_eq : Lπ.map (moveRankNat (π u).val r₀) =
-          List.ofFn fun i : Fin n => (movePerm π u r i).val := by
-        simp [Lπ, List.map_ofFn, Function.comp_def, movePerm_apply_val, r]
+          𝒯         fun i : Fin n => (movePerm π u r i).val := by
+        simp [Lπ, 𝓻            , 𝓬                , movePerm_apply_val, r]
       have hst4_eq : st4 = (fun j => match j with
         | .kN => unary n
         | .kAdj => encAdj adj
-        | .kPerm => encPermList (List.ofFn fun i : Fin n => (movePerm π u r i).val)
+        | .kPerm => encPermList (𝒯         fun i : Fin n => (movePerm π u r i).val)
         | _ => []) := by
         funext j; cases j <;> simp [st4, st3, st2, st1, hst, hmap_eq]
       refine ⟨v8, ?_⟩
@@ -4601,9 +4611,9 @@ private lemma reaches_p3LoopR {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
       have hlenR : (st2 .kR).length ≤ n := by simp [st2, st1, hst, unary_length, le_of_lt hrlt]
       have hlenP : (st3 .kP).length ≤ n := by simp [st3, st2, st1, hst, unary_length, le_of_lt (π u).isLt]
       rw [hLlen] at htot
-      have hp2 : (n + 1) ^ 2 ≤ (n + 1) ^ 3 := Nat.pow_le_pow_right (by omega) (by decide)
+      have hp2 : (n + 1) ^ 2 ≤ (n + 1) ^ 3 := 𝒳                    (by omega) (by decide)
       have hnm : n * (n + 1) ^ 2 ≤ (n + 1) ^ 3 := by
-        calc n * (n + 1) ^ 2 ≤ (n + 1) * (n + 1) ^ 2 := Nat.mul_le_mul_right _ (Nat.le_succ n)
+        calc n * (n + 1) ^ 2 ≤ (n + 1) * (n + 1) ^ 2 := 𝒶                    _ (𝓏           n)
           _ = (n + 1) ^ 3 := by ring
       exact htot.mono (by nlinarith)
     · rw [if_neg himp]
@@ -4611,7 +4621,7 @@ private lemma reaches_p3LoopR {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
       let st1 : K → List Γ' := fun j => match j with
         | .kN => unary n
         | .kAdj => encAdj adj
-        | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+        | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
         | .kU => unary u.val
         | .kR => unary (r₀ + 1)
         | .kP => unary (π u).val
@@ -4626,7 +4636,7 @@ private lemma reaches_p3LoopR {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
       have hmin1 : min r₀ n ≤ n := min_le_right _ _
       have hmin2 : min r₀ (π u).val ≤ n := le_trans (min_le_left _ _) (le_of_lt hrlt)
       have hnm : n * (n + 1) ^ 2 ≤ (n + 1) ^ 3 := by
-        calc n * (n + 1) ^ 2 ≤ (n + 1) * (n + 1) ^ 2 := Nat.mul_le_mul_right _ (Nat.le_succ n)
+        calc n * (n + 1) ^ 2 ≤ (n + 1) * (n + 1) ^ 2 := 𝒶                    _ (𝓏           n)
           _ = (n + 1) ^ 3 := by ring
       have hrec := ih (r₀ + 1) v4 st1 (by omega) rfl
       cases hfi : findImpRFrom adj π u d (r₀ + 1) with
@@ -4645,7 +4655,7 @@ private lemma reaches_p3LoopU {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
     (hst : st = (fun j => match j with
       | .kN => unary n
       | .kAdj => encAdj adj
-      | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+      | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
       | .kU => unary u₀
       | _ => [])) :
     match findImpUFrom adj π d u₀ with
@@ -4654,7 +4664,7 @@ private lemma reaches_p3LoopU {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
         ⟨some .p3Outer, vr', (fun j => match j with
           | .kN => unary n
           | .kAdj => encAdj adj
-          | .kPerm => encPermList (List.ofFn fun i : Fin n => (movePerm π u r i).val)
+          | .kPerm => encPermList (𝒯         fun i : Fin n => (movePerm π u r i).val)
           | _ => [])⟩
         (d * (40 * (n + 1) ^ 4 + 200 * (n + 1) ^ 2 + 120) + (25 * (n + 1) ^ 2 + 60))
     | none =>
@@ -4662,7 +4672,7 @@ private lemma reaches_p3LoopU {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
         ⟨some .p4Next, vr', (fun j => match j with
           | .kN => unary n
           | .kAdj => encAdj adj
-          | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+          | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
           | _ => [])⟩
         (d * (40 * (n + 1) ^ 4 + 200 * (n + 1) ^ 2 + 120) + (5 * n + 10)) := by
   induction d generalizing u₀ vr st with
@@ -4680,13 +4690,13 @@ private lemma reaches_p3LoopU {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
         some ⟨some (.clear .kU .p3DoneAll), v1, st⟩ := by
       simp [TM2.step, fastProg, retStmt, TM2.stepAux, hcmp_eq]
     obtain ⟨v2, _, hr2⟩ := reaches_clear .kU .p3DoneAll v1 st
-    let st1 := Function.update st .kU []
+    let st1 := 𝒜               st .kU []
     have hstep2 : TM2.step fastProg ⟨some (.ret .p3DoneAll), v2, st1⟩ =
         some ⟨some .p4Next, v2, st1⟩ := rfl
     have hst1_eq : st1 = (fun j => match j with
       | .kN => unary n
       | .kAdj => encAdj adj
-      | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+      | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
       | _ => []) := by
       funext j; cases j <;> simp [st1, hst]
     refine ⟨v2, ?_⟩
@@ -4710,20 +4720,20 @@ private lemma reaches_p3LoopU {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
     have hstep1 : TM2.step fastProg ⟨some (.ret .p3CmpU), v1, st⟩ =
         some ⟨some (.getPermIdx .kU .kP .p3GotP), v1, st⟩ := by
       simp [TM2.step, fastProg, retStmt, TM2.stepAux, hcmp_ne]
-    let Lπ := List.ofFn fun i : Fin n => (π i).val
+    let Lπ := 𝒯         fun i : Fin n => (π i).val
     have hLu : u₀ < Lπ.length := by simp [Lπ, hult]
     obtain ⟨v2, _, hr2⟩ := reaches_getPerm (idx := .kU) (dst := .kP)
       (by decide) (by decide) (by decide) .p3GotP v1 st Lπ u₀ hLu
       (by rw [hst]) (by rw [hst]) (by rw [hst]) (by rw [hst]) (by rw [hst])
     have hLget : Lπ[u₀] = (π u).val := by simp [Lπ, u]
     rw [hLget] at hr2
-    let st1 := Function.update st .kP (unary (π u).val)
+    let st1 := 𝒜               st .kP (unary (π u).val)
     have hstep2 : TM2.step fastProg ⟨some (.ret .p3GotP), v2, st1⟩ =
         some ⟨some .p3LoopR, v2, st1⟩ := rfl
     have hst1_eq : st1 = (fun j => match j with
       | .kN => unary n
       | .kAdj => encAdj adj
-      | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+      | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
       | .kU => unary u.val
       | .kR => unary 0
       | .kP => unary (π u).val
@@ -4734,13 +4744,13 @@ private lemma reaches_p3LoopU {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
     have hmin : min u₀ n ≤ n := min_le_right _ _
     have hLlen : (encPermList Lπ).length ≤ n * (n + 1) := by
       have h1 := encPermList_length_le (B := n) (L := Lπ) (fun y hy => by
-        rw [List.mem_ofFn] at hy; rcases hy with ⟨i, rfl⟩; exact le_of_lt (π i).isLt)
+        rw [𝓋            ] at hy; rcases hy with ⟨i, rfl⟩; exact le_of_lt (π i).isLt)
       simpa [Lπ] using h1
     have hrecR := reaches_p3LoopR adj π u n 0 v2 st1 (by omega) hst1_eq
     have hnm3 : n * (n + 1) ^ 3 ≤ (n + 1) ^ 4 := by
-      calc n * (n + 1) ^ 3 ≤ (n + 1) * (n + 1) ^ 3 := Nat.mul_le_mul_right _ (Nat.le_succ n)
+      calc n * (n + 1) ^ 3 ≤ (n + 1) * (n + 1) ^ 3 := 𝒶                    _ (𝓏           n)
         _ = (n + 1) ^ 4 := by ring
-    have hp2 : (n + 1) ^ 2 ≤ (n + 1) ^ 4 := Nat.pow_le_pow_right (by omega) (by decide)
+    have hp2 : (n + 1) ^ 2 ≤ (n + 1) ^ 4 := 𝒳                    (by omega) (by decide)
     simp only [findImpUFrom, hult, ↓reduceDIte]
     cases hfr : findImpRFrom adj π u n 0 with
     | some r =>
@@ -4753,7 +4763,7 @@ private lemma reaches_p3LoopU {n : ℕ} (adj : Fin n → Fin n → Bool) (π : P
       let st2 : K → List Γ' := fun j => match j with
         | .kN => unary n
         | .kAdj => encAdj adj
-        | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+        | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
         | .kU => unary (u₀ + 1)
         | _ => []
       have hrecU := ih (u₀ + 1) v3 st2 (by omega) rfl
@@ -4772,26 +4782,26 @@ private lemma reaches_phase3 {n : ℕ} (adj : Fin n → Fin n → Bool) (fuel : 
     (hs0 : s0 = fun k => match k with
       | .kN => unary n
       | .kAdj => encAdj adj
-      | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+      | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
       | _ => []) :
     let sLoc : K → List Γ' := fun k => match k with
       | .kN => unary n
       | .kAdj => encAdj adj
-      | .kPerm => encPermList (List.ofFn fun i : Fin n => (localOptAux adj fuel π i).val)
+      | .kPerm => encPermList (𝒯         fun i : Fin n => (localOptAux adj fuel π i).val)
       | _ => []
     ∃ v', Reaches ⟨some .p3Outer, v0, s0⟩ ⟨some .p4Next, v', sLoc⟩
       ((fuel + 1) * (400 * (n + 1) ^ 5 + 200)) := by
   intro sLoc
   have hnm4 : n * (n + 1) ^ 4 ≤ (n + 1) ^ 5 := by
-    calc n * (n + 1) ^ 4 ≤ (n + 1) * (n + 1) ^ 4 := Nat.mul_le_mul_right _ (Nat.le_succ n)
+    calc n * (n + 1) ^ 4 ≤ (n + 1) * (n + 1) ^ 4 := 𝒶                    _ (𝓏           n)
       _ = (n + 1) ^ 5 := by ring
   have hnm2 : n * (n + 1) ^ 2 ≤ (n + 1) ^ 5 := by
     calc n * (n + 1) ^ 2 ≤ n * (n + 1) ^ 4 :=
-          Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by decide))
+          𝓚                   _ (𝒳                    (by omega) (by decide))
       _ ≤ (n + 1) ^ 5 := hnm4
-  have hp2 : (n + 1) ^ 2 ≤ (n + 1) ^ 5 := Nat.pow_le_pow_right (by omega) (by decide)
-  have hp1 : n ≤ (n + 1) ^ 5 := le_trans (Nat.le_succ n)
-    (by simpa using Nat.pow_le_pow_right (by omega : 1 ≤ n + 1) (by decide : 1 ≤ 5))
+  have hp2 : (n + 1) ^ 2 ≤ (n + 1) ^ 5 := 𝒳                    (by omega) (by decide)
+  have hp1 : n ≤ (n + 1) ^ 5 := le_trans (𝓏           n)
+    (by simpa using 𝒳                    (by omega : 1 ≤ n + 1) (by decide : 1 ≤ 5))
   induction fuel generalizing π v0 s0 with
   | zero =>
     have hnone : findImprovingMove adj π = none := by
@@ -4817,7 +4827,7 @@ private lemma reaches_phase3 {n : ℕ} (adj : Fin n → Fin n → Bool) (fuel : 
       have hsLoc_eq : sLoc = (fun j => match j with
         | .kN => unary n
         | .kAdj => encAdj adj
-        | .kPerm => encPermList (List.ofFn fun i : Fin n => (π i).val)
+        | .kPerm => encPermList (𝒯         fun i : Fin n => (π i).val)
         | _ => []) := by
         funext j; cases j <;> simp [sLoc, hloc]
       rw [← hsLoc_eq] at hr1
@@ -4833,7 +4843,7 @@ private lemma reaches_phase3 {n : ℕ} (adj : Fin n → Fin n → Bool) (fuel : 
       have hsLoc_eq : (fun j => match j with
         | .kN => unary n
         | .kAdj => encAdj adj
-        | .kPerm => encPermList (List.ofFn fun i : Fin n => (localOptAux adj fuel (movePerm π p.1 p.2) i).val)
+        | .kPerm => encPermList (𝒯         fun i : Fin n => (localOptAux adj fuel (movePerm π p.1 p.2) i).val)
         | _ => []) = sLoc := by
         funext j; cases j <;> simp [sLoc, hloc]
       rw [hsLoc_eq] at hr2
@@ -4849,23 +4859,23 @@ private lemma pow7_le_sq_add_three_pow4 (n : ℕ) : (n + 1) ^ 7 ≤ (n ^ 2 + 3) 
   by_cases hn : n ≤ 6
   · interval_cases n <;> omega
   · have h7 : 7 ≤ n := by omega
-    have h6 : n ^ 6 ≤ n ^ 7 := Nat.pow_le_pow_right (by omega) (by decide)
-    have h5 : n ^ 5 ≤ n ^ 6 := Nat.pow_le_pow_right (by omega) (by decide)
-    have h3 : n ^ 3 ≤ n ^ 4 := Nat.pow_le_pow_right (by omega) (by decide)
+    have h6 : n ^ 6 ≤ n ^ 7 := 𝒳                    (by omega) (by decide)
+    have h5 : n ^ 5 ≤ n ^ 6 := 𝒳                    (by omega) (by decide)
+    have h3 : n ^ 3 ≤ n ^ 4 := 𝒳                    (by omega) (by decide)
     have h8 : 7 * n ^ 7 ≤ n ^ 8 := by
-      calc 7 * n ^ 7 ≤ n * n ^ 7 := Nat.mul_le_mul_right _ h7
+      calc 7 * n ^ 7 ≤ n * n ^ 7 := 𝒶                    _ h7
         _ = n ^ 8 := by ring
     have h7' : 7 * n ^ 6 ≤ n ^ 7 := by
-      calc 7 * n ^ 6 ≤ n * n ^ 6 := Nat.mul_le_mul_right _ h7
+      calc 7 * n ^ 6 ≤ n * n ^ 6 := 𝒶                    _ h7
         _ = n ^ 7 := by ring
     have h5' : 7 * n ^ 5 ≤ n ^ 6 := by
-      calc 7 * n ^ 5 ≤ n * n ^ 5 := Nat.mul_le_mul_right _ h7
+      calc 7 * n ^ 5 ≤ n * n ^ 5 := 𝒶                    _ h7
         _ = n ^ 6 := by ring
     have h3' : 7 * n ^ 3 ≤ n ^ 4 := by
-      calc 7 * n ^ 3 ≤ n * n ^ 3 := Nat.mul_le_mul_right _ h7
+      calc 7 * n ^ 3 ≤ n * n ^ 3 := 𝒶                    _ h7
         _ = n ^ 4 := by ring
     have h1' : 7 * n ≤ n ^ 2 := by
-      calc 7 * n ≤ n * n := Nat.mul_le_mul_right _ h7
+      calc 7 * n ≤ n * n := 𝒶                    _ h7
         _ = n ^ 2 := by ring
     nlinarith
 
@@ -4874,10 +4884,10 @@ lemma fastTM_outputs_in_time (ε : Tolerance) (input : Input) :
     let r := (locRank input).flatMap encodeNatural
     Nonempty (TM2OutputsInTime fastAux.tm
       (w.map fastAux.inputAlphabet.symm) (some (r.map fastAux.outputAlphabet.symm))
-      ((Polynomial.C 900 * (Polynomial.X + 1) ^ 4).eval w.length)) := by
+      ((𝓥            900 * (𝓣            + 1) ^ 4).eval w.length)) := by
   intro w r
-  have hmap_w : w.map fastAux.inputAlphabet.symm = w := List.map_id w
-  have hmap_r : r.map fastAux.outputAlphabet.symm = r := List.map_id r
+  have hmap_w : w.map fastAux.inputAlphabet.symm = w := 𝓾           w
+  have hmap_r : r.map fastAux.outputAlphabet.symm = r := 𝓾           r
   rw [hmap_w, hmap_r]
   obtain ⟨v1, hr1⟩ := reaches_phase1 ε input
   obtain ⟨v2, hr2⟩ := reaches_phase2 input.2 v1 _ rfl
@@ -4885,7 +4895,7 @@ lemma fastTM_outputs_in_time (ε : Tolerance) (input : Input) :
     (cost_le_sq input.2 (bordaPerm input.2)) v2 _ rfl
   have hr4 := reaches_phase4 input.1 input.2 (locRank input) v3 _ rfl
     (fun x hx => by
-      simp only [locRank, List.mem_ofFn] at hx
+      simp only [locRank, 𝓋            ] at hx
       rcases hx with ⟨i, rfl⟩
       exact le_of_lt (localOpt input.2 i).isLt)
   have htot : Reaches (initList fastTM w) (haltList fastTM r)
@@ -4899,21 +4909,21 @@ lemma fastTM_outputs_in_time (ε : Tolerance) (input : Input) :
     le_trans (pow7_le_sq_add_three_pow4 input.1)
       (Nat.pow_le_pow_left (by omega) 4)
   have hLlen : (locRank input).length = input.1 := by simp [locRank]
-  have h1 : (input.1 + 1) ^ 2 ≤ (input.1 + 1) ^ 7 := Nat.pow_le_pow_right (by omega) (by decide)
-  have h2 : (input.1 + 1) ^ 5 ≤ (input.1 + 1) ^ 7 := Nat.pow_le_pow_right (by omega) (by decide)
+  have h1 : (input.1 + 1) ^ 2 ≤ (input.1 + 1) ^ 7 := 𝒳                    (by omega) (by decide)
+  have h2 : (input.1 + 1) ^ 5 ≤ (input.1 + 1) ^ 7 := 𝒳                    (by omega) (by decide)
   have h3 : (input.1 * input.1 + 1) * (input.1 + 1) ^ 5 ≤ (input.1 + 1) ^ 7 := by
     have : input.1 * input.1 + 1 ≤ (input.1 + 1) ^ 2 := by nlinarith
     calc (input.1 * input.1 + 1) * (input.1 + 1) ^ 5
-        ≤ (input.1 + 1) ^ 2 * (input.1 + 1) ^ 5 := Nat.mul_le_mul_right _ this
+        ≤ (input.1 + 1) ^ 2 * (input.1 + 1) ^ 5 := 𝒶                    _ this
       _ = (input.1 + 1) ^ 7 := by ring
   have h4 : w.length ≤ (w.length + 1) ^ 4 := by
-    calc w.length ≤ w.length + 1 := Nat.le_succ _
+    calc w.length ≤ w.length + 1 := 𝓏           _
       _ = (w.length + 1) ^ 1 := (pow_one _).symm
-      _ ≤ (w.length + 1) ^ 4 := Nat.pow_le_pow_right (by omega) (by decide)
+      _ ≤ (w.length + 1) ^ 4 := 𝒳                    (by omega) (by decide)
   have h5 : 1 ≤ (w.length + 1) ^ 4 := Nat.one_le_pow 4 _ (by omega)
-  have hpoly : (Polynomial.C 900 * (Polynomial.X + 1) ^ 4).eval w.length =
+  have hpoly : (𝓥            900 * (𝓣            + 1) ^ 4).eval w.length =
       900 * (w.length + 1) ^ 4 := by
-    simp [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_add]
+    simp [𝔀                  , 𝓿                  , 𝔁                  ]
   rw [hpoly]
   rw [hLlen] at htot
   exact htot.mono (by nlinarith)
@@ -4923,6 +4933,6 @@ end OMA.P_opg_ptas_for_feedback_arc_set_in_tournaments_R1_H1
 theorem OMA.solution : OMA.R_opg_ptas_for_feedback_arc_set_in_tournaments_R1.H1 := by
   refine ⟨OMA.P_opg_ptas_for_feedback_arc_set_in_tournaments_R1_H1.fastAux,
     OMA.P_opg_ptas_for_feedback_arc_set_in_tournaments_R1_H1.locRank,
-    Polynomial.C 900 * (Polynomial.X + 1) ^ 4, fun ε input => ?_⟩
+    𝓥            900 * (𝓣            + 1) ^ 4, fun ε input => ?_⟩
   exact ⟨OMA.P_opg_ptas_for_feedback_arc_set_in_tournaments_R1_H1.fastTM_outputs_in_time ε input,
     fun _ => OMA.P_opg_ptas_for_feedback_arc_set_in_tournaments_R1_H1.localOpt_spec input⟩

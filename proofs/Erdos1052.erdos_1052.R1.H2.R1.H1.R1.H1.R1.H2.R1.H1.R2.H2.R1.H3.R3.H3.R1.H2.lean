@@ -1,5 +1,12 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R2_H2_R1_H3_R3_H3_R1
 import Mathlib
+open Bool renaming rec → 𝒢,false_ne_true → 𝒰,and_eq_true → 𝔙
+open Finset renaming mem_filter → 𝒥,mem_singleton → 𝒩,mem_insert → 𝒲,sum_insert → 𝒽,prod_filter_mul_prod_filter_not → 𝓁,prod_nonneg → 𝓈,mem_coe → 𝓍,prod_le_prod → 𝓎,mem_sdiff → 𝓒,sum_le_sum_of_subset → 𝓔,prod_ne_zero_iff → 𝓗,add_sum_erase → 𝓜,prod_union → 𝓧,prod_sdiff → 𝓨,prod_const → 𝓩,mem_erase → 𝓫,prod_pos → 𝓮,sum_singleton → 𝓿,sum_le_sum → 𝔀,single_le_sum → 𝔁,prod_div_distrib → 𝔂,prod_congr → 𝔃,mem_union_right → 𝔄,mem_union_left → 𝔅,mem_union → 𝔇,filter_true_of_mem → 𝔈,dvd_prod_of_mem → 𝔉,disjoint_left → 𝔊,card_le_card_of_injOn → 𝔍,card_eq_sum_ones → 𝔎
+open List renaming forall_mem_cons → 𝒜,not_mem_nil → 𝒞,mem_cons_of_mem → 𝒦,mem_cons_self → 𝒬,mem_cons → 𝒯,mem_nil_iff → 𝒸,rec → 𝒿,mem_filter → 𝓆,prod_cons → 𝓉,prod_toFinset → 𝓐,mem_toFinset → 𝓑,prod_pos → 𝓘,map_cons → 𝓙,mem_singleton → 𝓪,filter_cons → 𝓱,all_eq_true → 𝓲,filter → 𝓶,toFinset_card_le → 𝔏,nodup_nil → 𝔐,nodup_cons → 𝔑,mem_map → 𝔒,map_id' → 𝔓,filter_filter → 𝔔,filter_congr → 𝔖,dvd_prod → 𝔗,all_cons → 𝔘
+open Nat renaming eq_of_beq_eq_true → 𝒪,succ → 𝒱,prime_three → 𝒳,prime_dvd_prime_iff_eq → 𝒴,dvd_of_mod_eq_zero → 𝒵,ble_eq_true_of_le → 𝒶,log2 → 𝒷,le_of_ble_eq_true → 𝒹,factorization_mul → 𝒻,pow_le_pow_right → 𝒾,prime_two → 𝓀,succ_ne_zero → 𝓂,factorization_eq_zero_of_not_dvd → 𝓃,mul_le_mul_right → 𝓅,Prime → 𝓊,succ_pos → 𝓋,cast_nonneg → 𝓌,mul_le_mul_left → 𝓏,exists_eq_pow_mul_and_not_dvd → 𝓓,factorization_prod_apply → 𝓖,le_of_dvd → 𝓚,mod_eq_zero_of_dvd → 𝓠,le_mul_of_pos_left → 𝓡,zero_le → 𝓣,mul_dvd_mul_left → 𝓥,mem_primeFactors → 𝓦,blt_eq → 𝓬,add_sub_cancel → 𝓭,gcd_one_right → 𝓯,dvd_add_right → 𝓰,lt_log2_self → 𝓳,beq_refl → 𝓵,mul_pos → 𝓷,mul_mod → 𝓸,max_def → 𝓹,Coprime → 𝓺,sub_le → 𝓻,ble_eq → 𝓼
+open Nat.Prime renaming dvd_mul → 𝓇,coprime_iff_not_dvd → 𝓽
+open Option renaming rec → 𝓢
+
 
 -- Derived from the merged proof of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H2.R1.H3.R3.H3.
 -- Its proof (below, with OMA.solution renamed to parent_main) contains S19E1052Z.step_false, a
@@ -89,131 +96,131 @@ noncomputable def powModF (v : ℕ) (f b e : ℕ) : ℕ :=
 
 /-- Membership in a list, as a computation on numerals. -/
 noncomputable def memF (v : ℕ) (l : List ℕ) : Bool :=
-  List.rec (motive := fun _ => Bool) false
-    (fun x _ ih => Bool.rec (motive := fun _ => Bool) ih true (Nat.beq v x)) l
+  𝒿        (motive := fun _ => Bool) false
+    (fun x _ ih => 𝒢        (motive := fun _ => Bool) ih true (Nat.beq v x)) l
 
 /-- The number `v` has a proper divisor in the list `L`. -/
 noncomputable def compL (v : ℕ) (L : List ℕ) : Bool :=
-  List.rec (motive := fun _ => Bool) false
-    (fun q _ ih => Bool.rec (motive := fun _ => Bool) ih
-      (Bool.rec (motive := fun _ => Bool) ih true (Nat.blt q v)) (Nat.beq (Nat.mod v q) 0)) L
+  𝒿        (motive := fun _ => Bool) false
+    (fun q _ ih => 𝒢        (motive := fun _ => Bool) ih
+      (𝒢        (motive := fun _ => Bool) ih true (Nat.blt q v)) (Nat.beq (Nat.mod v q) 0)) L
 
 /-- Fermat's test to the base 3 fails for the number `v`. -/
 noncomputable def fermatF (v : ℕ) : Bool :=
-  Bool.rec (motive := fun _ => Bool) true false
-    (Nat.beq (powModF v (Nat.succ (Nat.div (Nat.log2 v) 8)) 3 (Nat.sub v 1)) 1)
+  𝒢        (motive := fun _ => Bool) true false
+    (Nat.beq (powModF v (𝒱        (Nat.div (𝒷        v) 8)) 3 (Nat.sub v 1)) 1)
 
 /-- A certificate that the number `v` is not prime. -/
 noncomputable def compF (v : ℕ) : Bool :=
-  Bool.rec (motive := fun _ => Bool)
-    (Bool.rec (motive := fun _ => Bool) true (fermatF v) (Nat.beq (Nat.gcd v PR) 1))
+  𝒢        (motive := fun _ => Bool)
+    (𝒢        (motive := fun _ => Bool) true (fermatF v) (Nat.beq (Nat.gcd v PR) 1))
     (compL v [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]) (Nat.ble v 997)
 
 /-- A candidate `2` modulo `3` that is not a member: it is none of `5, 11, 23, 29, 47, 71`, and it is below
 `11777` or not `1` modulo `256`. -/
 noncomputable def chgF (v : ℕ) : Bool :=
-  Bool.rec (motive := fun _ => Bool) false
-    (Bool.rec (motive := fun _ => Bool)
-      (Bool.rec (motive := fun _ => Bool) true false (memF v [5, 11, 23, 29, 47, 71]))
-      (Bool.rec (motive := fun _ => Bool) true false (Nat.beq (Nat.mod v 256) 1)) (Nat.ble 11777 v))
+  𝒢        (motive := fun _ => Bool) false
+    (𝒢        (motive := fun _ => Bool)
+      (𝒢        (motive := fun _ => Bool) true false (memF v [5, 11, 23, 29, 47, 71]))
+      (𝒢        (motive := fun _ => Bool) true false (Nat.beq (Nat.mod v 256) 1)) (Nat.ble 11777 v))
     (Nat.beq (Nat.mod v 3) 2)
 
 /-- A candidate that needs no attention: excluded by the rule for `2` modulo `3`, certainly not prime, or one
 of the six stripped primes or `3`. -/
 noncomputable def deadF (v : ℕ) : Bool :=
-  Bool.rec (motive := fun _ => Bool)
-    (Bool.rec (motive := fun _ => Bool)
-      (Bool.rec (motive := fun _ => Bool) false (memF v [3, 7, 17, 67, 83, 331, 661]) (Nat.ble v 661))
+  𝒢        (motive := fun _ => Bool)
+    (𝒢        (motive := fun _ => Bool)
+      (𝒢        (motive := fun _ => Bool) false (memF v [3, 7, 17, 67, 83, 331, 661]) (Nat.ble v 661))
       true (compF v))
     true (chgF v)
 
 /-- The least `2 ^ i * w` with `i ≥ 1` above `lo` (when `0 < w`). -/
 noncomputable def tOf (lo w : ℕ) : ℕ :=
-  Nat.mul (Nat.pow 2 (Nat.succ (Nat.log2 (Nat.div lo w)))) w
+  Nat.mul (Nat.pow 2 (𝒱        (𝒷        (Nat.div lo w)))) w
 
 /-- One family: its candidate `t - 1` is kept when `lo < t < 2 * lo` and the candidate is not dead. -/
 noncomputable def liveT (lo t : ℕ) (ih : List ℕ) : List ℕ :=
-  Bool.rec (motive := fun _ => List ℕ) ih
-    (Bool.rec (motive := fun _ => List ℕ) ih
-      (Bool.rec (motive := fun _ => List ℕ) (Nat.sub t 1 :: ih) ih (deadF (Nat.sub t 1)))
-      (Nat.ble (Nat.succ t) (Nat.mul 2 lo)))
-    (Nat.ble (Nat.succ lo) t)
+  𝒢        (motive := fun _ => List ℕ) ih
+    (𝒢        (motive := fun _ => List ℕ) ih
+      (𝒢        (motive := fun _ => List ℕ) (Nat.sub t 1 :: ih) ih (deadF (Nat.sub t 1)))
+      (Nat.ble (𝒱        t) (Nat.mul 2 lo)))
+    (Nat.ble (𝒱        lo) t)
 
 /-- The candidates `2 ^ i * w - 1` in `[lo, 2 * lo - 1)` with `w` in `F` that are not dead. -/
 noncomputable def liveC (lo : ℕ) (F : List ℕ) : List ℕ :=
-  List.rec (motive := fun _ => List ℕ) []
-    (fun w _ ih => Bool.rec (motive := fun _ => List ℕ) ih (liveT lo (tOf lo w) ih) (Nat.ble w lo)) F
+  𝒿        (motive := fun _ => List ℕ) []
+    (fun w _ ih => 𝒢        (motive := fun _ => List ℕ) ih (liveT lo (tOf lo w) ih) (Nat.ble w lo)) F
 
 /-- The least member of a list, if any. -/
 noncomputable def minF (l : List ℕ) : Option ℕ :=
-  List.rec (motive := fun _ => Option ℕ) none
-    (fun v _ ih => Option.rec (motive := fun _ => Option ℕ) (some v)
-      (fun u => some (Bool.rec (motive := fun _ => ℕ) u v (Nat.ble v u))) ih) l
+  𝒿        (motive := fun _ => Option ℕ) none
+    (fun v _ ih => 𝓢          (motive := fun _ => Option ℕ) (some v)
+      (fun u => some (𝒢        (motive := fun _ => ℕ) u v (Nat.ble v u))) ih) l
 
 /-- The list without the number `y`. -/
 noncomputable def remF (y : ℕ) (l : List ℕ) : List ℕ :=
-  List.rec (motive := fun _ => List ℕ) []
-    (fun v _ ih => Bool.rec (motive := fun _ => List ℕ) (v :: ih) ih (Nat.beq v y)) l
+  𝒿        (motive := fun _ => List ℕ) []
+    (fun v _ ih => 𝒢        (motive := fun _ => List ℕ) (v :: ih) ih (Nat.beq v y)) l
 
 /-- The open members that do not divide `y1`. -/
 noncomputable def keepO (y1 : ℕ) (O : List ℕ) : List ℕ :=
-  List.rec (motive := fun _ => List ℕ) []
-    (fun c _ ih => Bool.rec (motive := fun _ => List ℕ) (c :: ih) ih (Nat.beq (Nat.mod y1 c) 0)) O
+  𝒿        (motive := fun _ => List ℕ) []
+    (fun c _ ih => 𝒢        (motive := fun _ => List ℕ) (c :: ih) ih (Nat.beq (Nat.mod y1 c) 0)) O
 
 /-- The product of the open members that divide `y1`. -/
 noncomputable def closedG (y1 : ℕ) (O : List ℕ) : ℕ :=
-  List.rec (motive := fun _ => ℕ) 1
-    (fun c _ ih => Bool.rec (motive := fun _ => ℕ) ih (Nat.mul c ih) (Nat.beq (Nat.mod y1 c) 0)) O
+  𝒿        (motive := fun _ => ℕ) 1
+    (fun c _ ih => 𝒢        (motive := fun _ => ℕ) ih (Nat.mul c ih) (Nat.beq (Nat.mod y1 c) 0)) O
 
 /-- One family `w` that stays: it is followed by `y * w` when this is at most the cap `cp`. -/
 noncomputable def famK (cp yw w : ℕ) (ih : List ℕ) : List ℕ :=
-  Bool.rec (motive := fun _ => List ℕ) (w :: ih) (w :: yw :: ih) (Nat.ble yw cp)
+  𝒢        (motive := fun _ => List ℕ) (w :: ih) (w :: yw :: ih) (Nat.ble yw cp)
 
 /-- One family `w`: it stays when it is coprime to `G` and not divisible by `t3`. -/
 noncomputable def famT (cp y G t3 w : ℕ) (ih : List ℕ) : List ℕ :=
-  Bool.rec (motive := fun _ => List ℕ) ih
-    (Bool.rec (motive := fun _ => List ℕ) (famK cp (Nat.mul y w) w ih) ih (Nat.beq (Nat.mod w t3) 0))
+  𝒢        (motive := fun _ => List ℕ) ih
+    (𝒢        (motive := fun _ => List ℕ) (famK cp (Nat.mul y w) w ih) ih (Nat.beq (Nat.mod w t3) 0))
     (Nat.beq (Nat.gcd w G) 1)
 
 /-- The families after `y` has entered: those coprime to `G` and not divisible by `t3`, and their multiples
 by `y` up to the cap `cp`. -/
 noncomputable def famUpd (cp y G t3 : ℕ) (F : List ℕ) : List ℕ :=
-  List.rec (motive := fun _ => List ℕ) [] (fun w _ ih => famT cp y G t3 w ih) F
+  𝒿        (motive := fun _ => List ℕ) [] (fun w _ ih => famT cp y G t3 w ih) F
 
 /-- The powers `3 ^ j` with `j ≤ b`. -/
 noncomputable def pow3L (b : ℕ) : List ℕ :=
-  Nat.rec (motive := fun _ => List ℕ) [1] (fun k ih => Nat.pow 3 (Nat.succ k) :: ih) b
+  Nat.rec (motive := fun _ => List ℕ) [1] (fun k ih => Nat.pow 3 (𝒱        k) :: ih) b
 
 /-- All families for the ledger `b` and the open members `O`: the numbers `3 ^ j * e` with `j ≤ b` and `e` a
 product of distinct members of `O`, up to the cap `cp`. -/
 noncomputable def famAll (cp b : ℕ) (O : List ℕ) : List ℕ :=
-  List.rec (motive := fun _ => List ℕ) (pow3L b)
-    (fun c _ ih => famUpd cp c 1 (Nat.pow 3 (Nat.succ b)) ih) O
+  𝒿        (motive := fun _ => List ℕ) (pow3L b)
+    (fun c _ ih => famUpd cp c 1 (Nat.pow 3 (𝒱        b)) ih) O
 
 /-- The length of a list. -/
 noncomputable def lenF (l : List ℕ) : ℕ :=
-  List.rec (motive := fun _ => ℕ) 0 (fun _ _ ih => Nat.succ ih) l
+  𝒿        (motive := fun _ => ℕ) 0 (fun _ _ ih => 𝒱        ih) l
 
 /-- A lower bound for the exponent of `2` in `t` (exact up to 64). -/
-noncomputable def v2F (t : ℕ) : ℕ := Nat.log2 (Nat.gcd t 18446744073709551616)
+noncomputable def v2F (t : ℕ) : ℕ := 𝒷        (Nat.gcd t 18446744073709551616)
 
 /-- A lower bound for the exponent of `3` in `t` (exact up to 3). -/
 noncomputable def v3F (t : ℕ) : ℕ :=
-  Bool.rec (motive := fun _ => ℕ)
-    (Bool.rec (motive := fun _ => ℕ)
-      (Bool.rec (motive := fun _ => ℕ) 0 1 (Nat.beq (Nat.mod t 3) 0)) 2 (Nat.beq (Nat.mod t 9) 0))
+  𝒢        (motive := fun _ => ℕ)
+    (𝒢        (motive := fun _ => ℕ)
+      (𝒢        (motive := fun _ => ℕ) 0 1 (Nat.beq (Nat.mod t 3) 0)) 2 (Nat.beq (Nat.mod t 9) 0))
     3 (Nat.beq (Nat.mod t 27) 0)
 
 /-- Some number of the list `L` is below `lo` and does not divide `Pi`. -/
 noncomputable def knL (lo Pi : ℕ) (L : List ℕ) : Bool :=
-  List.rec (motive := fun _ => Bool) false
-    (fun k _ ih => Bool.rec (motive := fun _ => Bool) ih
-      (Bool.rec (motive := fun _ => Bool) true ih (Nat.beq (Nat.mod Pi k) 0)) (Nat.blt k lo)) L
+  𝒿        (motive := fun _ => Bool) false
+    (fun k _ ih => 𝒢        (motive := fun _ => Bool) ih
+      (𝒢        (motive := fun _ => Bool) true ih (Nat.beq (Nat.mod Pi k) 0)) (Nat.blt k lo)) L
 
 /-- One of the twelve given primes is below the scan position `lo` and is not among the known members. The
 test is only made up to `lo = 1000`; it is not needed above. -/
 noncomputable def knF (lo Pi : ℕ) : Bool :=
-  Bool.rec (motive := fun _ => Bool) false
+  𝒢        (motive := fun _ => Bool) false
     (knL lo Pi [5, 11, 23, 29, 31, 43, 47, 61, 71, 127, 283, 367]) (Nat.ble lo 1000)
 
 /-- The weight of the known members alone is already too large. -/
@@ -221,34 +228,34 @@ noncomputable def upF (K K' Pi S : ℕ) : Bool := Nat.ble (Nat.mul (Nat.mul 2 K)
 
 /-- The comparison of `lowF`, with `p2 = 2 ^ max m m0` and `E` the number of open members plus the ledger. -/
 noncomputable def lowG (K K' S Pi N E p2 : ℕ) : Bool :=
-  Nat.blt (Nat.mul (Nat.mul (Nat.mul (Nat.succ p2) K') S) (Nat.pow (Nat.succ N) (Nat.succ E)))
+  Nat.blt (Nat.mul (Nat.mul (Nat.mul (𝒱        p2) K') S) (Nat.pow (𝒱        N) (𝒱        E)))
     (Nat.mul (Nat.mul (Nat.mul (Nat.mul (Nat.mul 2 p2) K) Pi) (Nat.pow (Nat.sub N 1) E)) (Nat.sub N 3))
 
 /-- The weight of the known members together with everything that can still come above `N` is too small. -/
 noncomputable def lowF (K K' m0 nO S Pi N b m : ℕ) : Bool :=
-  Bool.rec (motive := fun _ => Bool) false
-    (lowG K K' S Pi N (Nat.add nO b) (Nat.pow 2 (Bool.rec (motive := fun _ => ℕ) m m0 (Nat.ble m m0))))
+  𝒢        (motive := fun _ => Bool) false
+    (lowG K K' S Pi N (Nat.add nO b) (Nat.pow 2 (𝒢        (motive := fun _ => ℕ) m m0 (Nat.ble m m0))))
     (Nat.ble 5 N)
 
 /-- Equality of two lists of numbers, as a computation on numerals. -/
 noncomputable def eqF (s : List ℕ) : List ℕ → Bool :=
-  List.rec (motive := fun _ => List ℕ → Bool)
-    (fun t => List.rec (motive := fun _ => Bool) true (fun _ _ _ => false) t)
-    (fun a _ ih t => List.rec (motive := fun _ => Bool) false
-      (fun b t' _ => Bool.rec (motive := fun _ => Bool) false (ih t') (Nat.beq a b)) t) s
+  𝒿        (motive := fun _ => List ℕ → Bool)
+    (fun t => 𝒿        (motive := fun _ => Bool) true (fun _ _ _ => false) t)
+    (fun a _ ih t => 𝒿        (motive := fun _ => Bool) false
+      (fun b t' _ => 𝒢        (motive := fun _ => Bool) false (ih t') (Nat.beq a b)) t) s
 
 /-- The lists of a listed state are those of the current state. -/
 noncomputable def inChL (s : List ℕ × List ℕ) (O l : List ℕ) : Bool :=
-  Bool.rec (motive := fun _ => Bool) false (eqF s.2 l) (eqF s.1 O)
+  𝒢        (motive := fun _ => Bool) false (eqF s.2 l) (eqF s.1 O)
 
 /-- The numbers of a listed state are those of the current state. A listed state is
 `(lo, hi, b, m, S, Pi, O, l)`. -/
 noncomputable def inChN (s : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × List ℕ × List ℕ) (S Pi lo hi b m : ℕ) : Bool :=
-  Bool.rec (motive := fun _ => Bool) false
-    (Bool.rec (motive := fun _ => Bool) false
-      (Bool.rec (motive := fun _ => Bool) false
-        (Bool.rec (motive := fun _ => Bool) false
-          (Bool.rec (motive := fun _ => Bool) false (Nat.beq s.2.2.2.2.2.1 Pi) (Nat.beq s.2.2.2.2.1 S))
+  𝒢        (motive := fun _ => Bool) false
+    (𝒢        (motive := fun _ => Bool) false
+      (𝒢        (motive := fun _ => Bool) false
+        (𝒢        (motive := fun _ => Bool) false
+          (𝒢        (motive := fun _ => Bool) false (Nat.beq s.2.2.2.2.2.1 Pi) (Nat.beq s.2.2.2.2.1 S))
           (Nat.beq s.2.2.2.1 m))
         (Nat.beq s.2.2.1 b))
       (Nat.beq s.2.1 hi))
@@ -257,34 +264,34 @@ noncomputable def inChN (s : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × List ℕ 
 /-- The state is one of the listed states. The families are not compared: a listed state has none. -/
 noncomputable def inChF (Ch : List (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × List ℕ × List ℕ))
     (O : List ℕ) (S Pi lo hi b m : ℕ) (l : List ℕ) : Bool :=
-  List.rec (motive := fun _ => Bool) false
-    (fun s _ ih => Bool.rec (motive := fun _ => Bool) ih
-      (Bool.rec (motive := fun _ => Bool) ih true (inChL s.2.2.2.2.2.2 O l)) (inChN s S Pi lo hi b m)) Ch
+  𝒿        (motive := fun _ => Bool) false
+    (fun s _ ih => 𝒢        (motive := fun _ => Bool) ih
+      (𝒢        (motive := fun _ => Bool) ih true (inChL s.2.2.2.2.2.2 O l)) (inChN s S Pi lo hi b m)) Ch
 
 /-- The branch in which `y` is a member: the last step, with the new families `F'`. -/
 noncomputable def inB3 (ih : List ℕ → List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ → Bool)
     (O F' : List ℕ) (S Pi m y y1 b' : ℕ) : Bool :=
-  ih (y :: keepO y1 O) F' (Nat.mul y1 S) (Nat.mul y Pi) y1 (Nat.succ (Nat.mul 2 y)) b' (Nat.add m (v2F y1))
+  ih (y :: keepO y1 O) F' (Nat.mul y1 S) (Nat.mul y Pi) y1 (𝒱        (Nat.mul 2 y)) b' (Nat.add m (v2F y1))
     (liveC y1 F')
 
 /-- The branch in which `y` is a member, with `y1 = y + 1` and the new ledger `b'`. -/
 noncomputable def inB2 (cp : ℕ) (ih : List ℕ → List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ → Bool)
     (O F : List ℕ) (S Pi m y y1 b' : ℕ) : Bool :=
-  inB3 ih O (famUpd cp y (closedG y1 O) (Nat.pow 3 (Nat.succ b')) F) S Pi m y y1 b'
+  inB3 ih O (famUpd cp y (closedG y1 O) (Nat.pow 3 (𝒱        b')) F) S Pi m y y1 b'
 
 /-- The two branches for the least live candidate `y`. -/
 noncomputable def splitB (cp : ℕ) (ih : List ℕ → List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ → Bool)
     (O F : List ℕ) (S Pi hi b m : ℕ) (l : List ℕ) (y y1 : ℕ) : Bool :=
-  Bool.rec (motive := fun _ => Bool) false (ih O F S Pi y1 hi b m (remF y l))
+  𝒢        (motive := fun _ => Bool) false (ih O F S Pi y1 hi b m (remF y l))
     (inB2 cp ih O F S Pi m y y1 (Nat.sub b (v3F y1)))
 
 /-- The step of the search after the kills: a new window, or the two branches. -/
 noncomputable def stepB (cp : ℕ) (ih : List ℕ → List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ → Bool)
     (O F : List ℕ) (S Pi hi b m : ℕ) (l : List ℕ) : Bool :=
-  Bool.rec (motive := fun _ => Bool) false
-    (Option.rec (motive := fun _ => Bool)
+  𝒢        (motive := fun _ => Bool) false
+    (𝓢          (motive := fun _ => Bool)
       (ih O F S Pi hi (Nat.sub (Nat.mul 2 hi) 1) b m (liveC hi F))
-      (fun y => splitB cp ih O F S Pi hi b m l y (Nat.succ y)) (minF l))
+      (fun y => splitB cp ih O F S Pi hi b m l y (𝒱        y)) (minF l))
     (Nat.ble hi cp)
 
 /-- The search with fuel `f` from the state `(O, F, S, Pi, lo, hi, b, m, l)`. `O` holds the open members,
@@ -296,10 +303,10 @@ noncomputable def searchF (K K' m0 cp : ℕ) (Ch : List (ℕ × ℕ × ℕ × �
   Nat.rec (motive := fun _ => List ℕ → List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ → Bool)
     (fun _ _ _ _ _ _ _ _ _ => false)
     (fun _ ih O F S Pi lo hi b m l =>
-      Bool.rec (motive := fun _ => Bool)
-        (Bool.rec (motive := fun _ => Bool)
-          (Bool.rec (motive := fun _ => Bool)
-            (Bool.rec (motive := fun _ => Bool) (stepB cp ih O F S Pi hi b m l) true
+      𝒢        (motive := fun _ => Bool)
+        (𝒢        (motive := fun _ => Bool)
+          (𝒢        (motive := fun _ => Bool)
+            (𝒢        (motive := fun _ => Bool) (stepB cp ih O F S Pi hi b m l) true
               (lowF K K' m0 (lenF O) S Pi lo b m))
             true (upF K K' Pi S))
           true (knF lo Pi))
@@ -316,33 +323,33 @@ noncomputable def runF (cp : ℕ) (Ch : List (ℕ × ℕ × ℕ × ℕ × ℕ ×
 
 theorem beq_of_eq {a b : ℕ} (h : a = b) : Nat.beq a b = true := by
   rw [h]
-  exact Nat.beq_refl b
+  exact 𝓵            b
 
 theorem beq_false_of_ne {a b : ℕ} (h : a ≠ b) : Nat.beq a b = false := by
   cases hb : Nat.beq a b
   · rfl
-  · exact absurd (Nat.eq_of_beq_eq_true hb) h
+  · exact absurd (𝒪                     hb) h
 
 theorem rec_false {α : Type} (a b : α) {c : Bool} (h : c = false) :
-    Bool.rec (motive := fun _ => α) a b c = a := by
+    𝒢        (motive := fun _ => α) a b c = a := by
   subst h
   rfl
 
 theorem rec_true {α : Type} (a b : α) {c : Bool} (h : c = true) :
-    Bool.rec (motive := fun _ => α) a b c = b := by
+    𝒢        (motive := fun _ => α) a b c = b := by
   subst h
   rfl
 
-theorem rec_tt {c a b : Bool} (h : Bool.rec (motive := fun _ => Bool) b a c = true) :
+theorem rec_tt {c a b : Bool} (h : 𝒢        (motive := fun _ => Bool) b a c = true) :
     (c = true ∧ a = true) ∨ (c = false ∧ b = true) := by
   cases c
   · exact Or.inr ⟨rfl, h⟩
   · exact Or.inl ⟨rfl, h⟩
 
-theorem rec_ff {c a : Bool} (h : Bool.rec (motive := fun _ => Bool) false a c = true) :
+theorem rec_ff {c a : Bool} (h : 𝒢        (motive := fun _ => Bool) false a c = true) :
     c = true ∧ a = true := by
   cases c
-  · exact absurd h Bool.false_ne_true
+  · exact absurd h 𝒰                 
   · exact ⟨rfl, h⟩
 
 theorem powModF_succ (v f b e : ℕ) :
@@ -361,14 +368,14 @@ theorem powModF_eq (v : ℕ) : ∀ (f b e : ℕ), e < 256 ^ f → powModF v f b 
       omega
     rw [powModF_succ, powModF_eq v f b (e / 256) hlt]
     conv_rhs => rw [← Nat.div_add_mod e 256, pow_add, pow_mul']
-    rw [Nat.mul_mod, ← Nat.pow_mod, ← Nat.mul_mod]
+    rw [𝓸          , ← Nat.pow_mod, ← 𝓸          ]
 
 theorem memF_iff (v : ℕ) : ∀ l : List ℕ, memF v l = true ↔ v ∈ l
-  | [] => ⟨fun h => absurd h Bool.false_ne_true, fun h => absurd h List.not_mem_nil⟩
+  | [] => ⟨fun h => absurd h 𝒰                 , fun h => absurd h 𝒞               ⟩
   | x :: t => by
     have ih := memF_iff v t
-    show Bool.rec (motive := fun _ => Bool) (memF v t) true (Nat.beq v x) = true ↔ v ∈ x :: t
-    rw [List.mem_cons]
+    show 𝒢        (motive := fun _ => Bool) (memF v t) true (Nat.beq v x) = true ↔ v ∈ x :: t
+    rw [𝒯            ]
     cases hb : Nat.beq v x
     · show memF v t = true ↔ _
       rw [ih]
@@ -376,21 +383,21 @@ theorem memF_iff (v : ℕ) : ∀ l : List ℕ, memF v l = true ↔ v ∈ l
       · exact Or.inr
       · rintro (h | h)
         · rw [beq_of_eq h] at hb
-          exact absurd hb.symm Bool.false_ne_true
+          exact absurd hb.symm 𝒰                 
         · exact h
-    · exact ⟨fun _ => Or.inl (Nat.eq_of_beq_eq_true hb), fun _ => rfl⟩
+    · exact ⟨fun _ => Or.inl (𝒪                     hb), fun _ => rfl⟩
 
 theorem compL_prime {p : ℕ} (hp : p.Prime) : ∀ L : List ℕ, (∀ q ∈ L, 1 < q) → compL p L = false
   | [], _ => rfl
   | q :: t, hL => by
-    have ih := compL_prime hp t (fun x hx => hL x (List.mem_cons_of_mem _ hx))
-    show Bool.rec (motive := fun _ => Bool) (compL p t)
-      (Bool.rec (motive := fun _ => Bool) (compL p t) true (Nat.blt q p)) (Nat.beq (Nat.mod p q) 0) = false
+    have ih := compL_prime hp t (fun x hx => hL x (𝒦                    _ hx))
+    show 𝒢        (motive := fun _ => Bool) (compL p t)
+      (𝒢        (motive := fun _ => Bool) (compL p t) true (Nat.blt q p)) (Nat.beq (Nat.mod p q) 0) = false
     rw [ih]
     cases hb : Nat.beq (Nat.mod p q) 0
     · rfl
-    · have hq1 : 1 < q := hL q List.mem_cons_self
-      have hdvd : q ∣ p := Nat.dvd_of_mod_eq_zero (Nat.eq_of_beq_eq_true hb)
+    · have hq1 : 1 < q := hL q 𝒬                 
+      have hdvd : q ∣ p := 𝒵                      (𝒪                     hb)
       have hqp : q = p := by
         rcases (Nat.dvd_prime hp).mp hdvd with h | h
         · omega
@@ -398,9 +405,9 @@ theorem compL_prime {p : ℕ} (hp : p.Prime) : ∀ L : List ℕ, (∀ q ∈ L, 1
       have hbl : Nat.blt q p = false := by
         cases h : Nat.blt q p
         · rfl
-        · rw [Nat.blt_eq] at h
+        · rw [𝓬         ] at h
           omega
-      show Bool.rec (motive := fun _ => Bool) false true (Nat.blt q p) = false
+      show 𝒢        (motive := fun _ => Bool) false true (Nat.blt q p) = false
       exact rec_false _ _ hbl
 
 theorem PR_eq : PR = PL.prod := by
@@ -413,47 +420,47 @@ theorem PL_pos : ∀ q ∈ PL, 0 < q := by
   decide +kernel
 
 theorem not_compF {p : ℕ} (hp : p.Prime) : compF p = false := by
-  show Bool.rec (motive := fun _ => Bool)
-    (Bool.rec (motive := fun _ => Bool) true (fermatF p) (Nat.beq (Nat.gcd p PR) 1))
+  show 𝒢        (motive := fun _ => Bool)
+    (𝒢        (motive := fun _ => Bool) true (fermatF p) (Nat.beq (Nat.gcd p PR) 1))
     (compL p [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]) (Nat.ble p 997) = false
   cases hle : Nat.ble p 997
   · have hgt : 997 < p := by
       by_contra hc
-      have hb : Nat.ble p 997 = true := Nat.ble_eq_true_of_le (by omega)
+      have hb : Nat.ble p 997 = true := 𝒶                     (by omega)
       rw [hb] at hle
-      exact absurd hle.symm Bool.false_ne_true
+      exact absurd hle.symm 𝒰                 
     have hcop : Nat.gcd p PR = 1 := by
-      have hc : Nat.Coprime p PR := by
-        rw [Nat.Prime.coprime_iff_not_dvd hp, PR_eq]
+      have hc : 𝓺           p PR := by
+        rw [𝓽                             hp, PR_eq]
         intro hd
         obtain ⟨q, hq, hpq⟩ := (Prime.dvd_prod_iff hp.prime).mp hd
-        have h1 := Nat.le_of_dvd (PL_pos q hq) hpq
+        have h1 := 𝓚             (PL_pos q hq) hpq
         have h2 := PL_le q hq
         omega
       exact hc
-    have hfuel : p - 1 < 256 ^ (Nat.log2 p / 8 + 1) := by
-      have h1 : p < 2 ^ (Nat.log2 p + 1) := Nat.lt_log2_self
-      have h2 : (256 : ℕ) ^ (Nat.log2 p / 8 + 1) = 2 ^ (8 * (Nat.log2 p / 8 + 1)) := by
+    have hfuel : p - 1 < 256 ^ (𝒷        p / 8 + 1) := by
+      have h1 : p < 2 ^ (𝒷        p + 1) := 𝓳               
+      have h2 : (256 : ℕ) ^ (𝒷        p / 8 + 1) = 2 ^ (8 * (𝒷        p / 8 + 1)) := by
         rw [pow_mul]
         norm_num
-      have h3 : 2 ^ (Nat.log2 p + 1) ≤ 2 ^ (8 * (Nat.log2 p / 8 + 1)) :=
-        Nat.pow_le_pow_right (by norm_num) (by omega)
+      have h3 : 2 ^ (𝒷        p + 1) ≤ 2 ^ (8 * (𝒷        p / 8 + 1)) :=
+        𝒾                    (by norm_num) (by omega)
       rw [h2]
-      exact lt_of_lt_of_le (lt_of_le_of_lt (Nat.sub_le p 1) h1) h3
+      exact lt_of_lt_of_le (lt_of_le_of_lt (𝓻          p 1) h1) h3
     have hfer : 3 ^ (p - 1) % p = 1 := by
-      have hcop3 : Nat.Coprime 3 p := (Nat.coprime_primes Nat.prime_three hp).mpr (by omega)
+      have hcop3 : 𝓺           3 p := (Nat.coprime_primes 𝒳               hp).mpr (by omega)
       have h := Nat.ModEq.pow_totient hcop3
       rw [Nat.totient_prime hp] at h
       have h1 : 1 % p = 1 := Nat.mod_eq_of_lt hp.one_lt
       have h' : 3 ^ (p - 1) % p = 1 % p := h
       rw [h', h1]
-    have hpm : powModF p (Nat.succ (Nat.div (Nat.log2 p) 8)) 3 (Nat.sub p 1) = 1 := by
-      show powModF p (Nat.log2 p / 8 + 1) 3 (p - 1) = 1
+    have hpm : powModF p (𝒱        (Nat.div (𝒷        p) 8)) 3 (Nat.sub p 1) = 1 := by
+      show powModF p (𝒷        p / 8 + 1) 3 (p - 1) = 1
       rw [powModF_eq p _ 3 (p - 1) hfuel, hfer]
-    show Bool.rec (motive := fun _ => Bool) true (fermatF p) (Nat.beq (Nat.gcd p PR) 1) = false
+    show 𝒢        (motive := fun _ => Bool) true (fermatF p) (Nat.beq (Nat.gcd p PR) 1) = false
     rw [rec_true _ _ (beq_of_eq hcop)]
-    show Bool.rec (motive := fun _ => Bool) true false
-      (Nat.beq (powModF p (Nat.succ (Nat.div (Nat.log2 p) 8)) 3 (Nat.sub p 1)) 1) = false
+    show 𝒢        (motive := fun _ => Bool) true false
+      (Nat.beq (powModF p (𝒱        (Nat.div (𝒷        p) 8)) 3 (Nat.sub p 1)) 1) = false
     exact rec_true _ _ (beq_of_eq hpm)
   · show compL p [3, 5, 7, 11, 13, 17, 19, 23, 29, 31] = false
     exact compL_prime hp _ (by decide)
@@ -461,36 +468,36 @@ theorem not_compF {p : ℕ} (hp : p.Prime) : compF p = false := by
 theorem not_chgF {p : ℕ}
     (hc : p % 3 = 2 → p ∈ ([5, 11, 23, 29, 47, 71] : List ℕ) ∨ (11777 ≤ p ∧ p % 256 = 1)) :
     chgF p = false := by
-  show Bool.rec (motive := fun _ => Bool) false
-    (Bool.rec (motive := fun _ => Bool)
-      (Bool.rec (motive := fun _ => Bool) true false (memF p [5, 11, 23, 29, 47, 71]))
-      (Bool.rec (motive := fun _ => Bool) true false (Nat.beq (Nat.mod p 256) 1)) (Nat.ble 11777 p))
+  show 𝒢        (motive := fun _ => Bool) false
+    (𝒢        (motive := fun _ => Bool)
+      (𝒢        (motive := fun _ => Bool) true false (memF p [5, 11, 23, 29, 47, 71]))
+      (𝒢        (motive := fun _ => Bool) true false (Nat.beq (Nat.mod p 256) 1)) (Nat.ble 11777 p))
     (Nat.beq (Nat.mod p 3) 2) = false
   cases h3 : Nat.beq (Nat.mod p 3) 2
   · rfl
-  · have hmod : p % 3 = 2 := Nat.eq_of_beq_eq_true h3
-    show Bool.rec (motive := fun _ => Bool)
-      (Bool.rec (motive := fun _ => Bool) true false (memF p [5, 11, 23, 29, 47, 71]))
-      (Bool.rec (motive := fun _ => Bool) true false (Nat.beq (Nat.mod p 256) 1)) (Nat.ble 11777 p) = false
+  · have hmod : p % 3 = 2 := 𝒪                     h3
+    show 𝒢        (motive := fun _ => Bool)
+      (𝒢        (motive := fun _ => Bool) true false (memF p [5, 11, 23, 29, 47, 71]))
+      (𝒢        (motive := fun _ => Bool) true false (Nat.beq (Nat.mod p 256) 1)) (Nat.ble 11777 p) = false
     cases hbig : Nat.ble 11777 p
-    · show Bool.rec (motive := fun _ => Bool) true false (memF p [5, 11, 23, 29, 47, 71]) = false
+    · show 𝒢        (motive := fun _ => Bool) true false (memF p [5, 11, 23, 29, 47, 71]) = false
       rcases hc hmod with h | ⟨h, -⟩
       · exact rec_true _ _ ((memF_iff p _).mpr h)
-      · rw [Nat.ble_eq_true_of_le h] at hbig
-        exact absurd hbig.symm Bool.false_ne_true
-    · show Bool.rec (motive := fun _ => Bool) true false (Nat.beq (Nat.mod p 256) 1) = false
-      have hle : 11777 ≤ p := Nat.le_of_ble_eq_true hbig
+      · rw [𝒶                     h] at hbig
+        exact absurd hbig.symm 𝒰                 
+    · show 𝒢        (motive := fun _ => Bool) true false (Nat.beq (Nat.mod p 256) 1) = false
+      have hle : 11777 ≤ p := 𝒹                     hbig
       rcases hc hmod with h | ⟨-, h⟩
-      · simp only [List.mem_cons, List.mem_nil_iff, or_false] at h
+      · simp only [𝒯            , 𝒸               , or_false] at h
         omega
       · exact rec_true _ _ (beq_of_eq (show Nat.mod p 256 = 1 from h))
 
 theorem not_deadF {p : ℕ} (hp : p.Prime) (hY : p ∉ ([3, 7, 17, 67, 83, 331, 661] : List ℕ))
     (hc : p % 3 = 2 → p ∈ ([5, 11, 23, 29, 47, 71] : List ℕ) ∨ (11777 ≤ p ∧ p % 256 = 1)) :
     deadF p = false := by
-  show Bool.rec (motive := fun _ => Bool)
-    (Bool.rec (motive := fun _ => Bool)
-      (Bool.rec (motive := fun _ => Bool) false (memF p [3, 7, 17, 67, 83, 331, 661]) (Nat.ble p 661))
+  show 𝒢        (motive := fun _ => Bool)
+    (𝒢        (motive := fun _ => Bool)
+      (𝒢        (motive := fun _ => Bool) false (memF p [3, 7, 17, 67, 83, 331, 661]) (Nat.ble p 661))
       true (compF p))
     true (chgF p) = false
   rw [rec_false _ _ (not_chgF hc), rec_false _ _ (not_compF hp)]
@@ -503,21 +510,21 @@ theorem not_deadF {p : ℕ} (hp : p.Prime) (hY : p ∉ ([3, 7, 17, 67, 83, 331, 
 
 /-- The only `2 ^ i * w` in `(N, 2 * N)` is the one given by the binary logarithm of `N / w`. -/
 theorem pow_window {N w i t : ℕ} (hw : 0 < w) (hwN : w ≤ N) (ht : t = 2 ^ i * w) (h1 : N < t) (h2 : t < 2 * N) :
-    2 ^ (Nat.log2 (N / w) + 1) * w = t := by
+    2 ^ (𝒷        (N / w) + 1) * w = t := by
   have hq0 : N / w ≠ 0 := Nat.pos_iff_ne_zero.mp (Nat.div_pos hwN hw)
-  have hk1 : 2 ^ Nat.log2 (N / w) * w ≤ N :=
-    (Nat.mul_le_mul_right _ (Nat.log2_self_le hq0)).trans (Nat.div_mul_le_self _ _)
-  have hk2 : N < 2 ^ (Nat.log2 (N / w) + 1) * w := (Nat.div_lt_iff_lt_mul hw).mp Nat.lt_log2_self
-  have hgt : Nat.log2 (N / w) < i := by
+  have hk1 : 2 ^ 𝒷        (N / w) * w ≤ N :=
+    (𝓅                    _ (Nat.log2_self_le hq0)).trans (Nat.div_mul_le_self _ _)
+  have hk2 : N < 2 ^ (𝒷        (N / w) + 1) * w := (Nat.div_lt_iff_lt_mul hw).mp 𝓳               
+  have hgt : 𝒷        (N / w) < i := by
     by_contra hle
-    have h3 := Nat.mul_le_mul_right w (Nat.pow_le_pow_right (by norm_num : 0 < 2) (not_lt.mp hle))
+    have h3 := 𝓅                    w (𝒾                    (by norm_num : 0 < 2) (not_lt.mp hle))
     omega
-  have hlt : i < Nat.log2 (N / w) + 2 := by
+  have hlt : i < 𝒷        (N / w) + 2 := by
     by_contra hge
-    have h3 := Nat.mul_le_mul_right w (Nat.pow_le_pow_right (by norm_num : 0 < 2) (not_lt.mp hge))
-    have e : 2 ^ (Nat.log2 (N / w) + 2) * w = 2 * (2 ^ (Nat.log2 (N / w) + 1) * w) := by ring
+    have h3 := 𝓅                    w (𝒾                    (by norm_num : 0 < 2) (not_lt.mp hge))
+    have e : 2 ^ (𝒷        (N / w) + 2) * w = 2 * (2 ^ (𝒷        (N / w) + 1) * w) := by ring
     omega
-  have hi : i = Nat.log2 (N / w) + 1 := by omega
+  have hi : i = 𝒷        (N / w) + 1 := by omega
   rw [ht, hi]
 
 theorem tOf_eq {lo w i t : ℕ} (hw : 0 < w) (hwN : w ≤ lo) (ht : t = 2 ^ i * w) (h1 : lo < t) (h2 : t < 2 * lo) :
@@ -527,54 +534,54 @@ theorem tOf_eq {lo w i t : ℕ} (hw : 0 < w) (hwN : w ≤ lo) (ht : t = 2 ^ i * 
 theorem liveT_sub {lo t v : ℕ} {ih : List ℕ} (h : v ∈ liveT lo t ih) :
     v ∈ ih ∨ (v = t - 1 ∧ lo < t ∧ t < 2 * lo) := by
   unfold liveT at h
-  cases h1 : Nat.ble (Nat.succ lo) t
+  cases h1 : Nat.ble (𝒱        lo) t
   · rw [h1] at h
     exact Or.inl h
   · rw [h1] at h
-    cases h2 : Nat.ble (Nat.succ t) (Nat.mul 2 lo)
+    cases h2 : Nat.ble (𝒱        t) (Nat.mul 2 lo)
     · rw [h2] at h
       exact Or.inl h
     · rw [h2] at h
       cases h3 : deadF (Nat.sub t 1)
       · rw [h3] at h
         have h' : v ∈ Nat.sub t 1 :: ih := h
-        rcases List.mem_cons.mp h' with h4 | h4
-        · exact Or.inr ⟨h4, Nat.le_of_ble_eq_true h1, Nat.le_of_ble_eq_true h2⟩
+        rcases 𝒯.mp             h' with h4 | h4
+        · exact Or.inr ⟨h4, 𝒹                     h1, 𝒹                     h2⟩
         · exact Or.inl h4
       · rw [h3] at h
         exact Or.inl h
 
 theorem liveT_mem {lo t : ℕ} {ih : List ℕ} (h1 : lo < t) (h2 : t < 2 * lo) (h3 : deadF (t - 1) = false) :
     t - 1 ∈ liveT lo t ih := by
-  have e1 : Nat.ble (Nat.succ lo) t = true := Nat.ble_eq_true_of_le h1
-  have e2 : Nat.ble (Nat.succ t) (Nat.mul 2 lo) = true := Nat.ble_eq_true_of_le h2
+  have e1 : Nat.ble (𝒱        lo) t = true := 𝒶                     h1
+  have e2 : Nat.ble (𝒱        t) (Nat.mul 2 lo) = true := 𝒶                     h2
   have e3 : deadF (Nat.sub t 1) = false := h3
   unfold liveT
   rw [rec_true _ _ e1, rec_true _ _ e2, rec_false _ _ e3]
-  exact List.mem_cons_self
+  exact 𝒬                 
 
 theorem liveT_mono {lo t v : ℕ} {ih : List ℕ} (h : v ∈ ih) : v ∈ liveT lo t ih := by
   unfold liveT
-  cases Nat.ble (Nat.succ lo) t
+  cases Nat.ble (𝒱        lo) t
   · exact h
-  · cases Nat.ble (Nat.succ t) (Nat.mul 2 lo)
+  · cases Nat.ble (𝒱        t) (Nat.mul 2 lo)
     · exact h
     · cases deadF (Nat.sub t 1)
       · show v ∈ Nat.sub t 1 :: ih
-        exact List.mem_cons_of_mem _ h
+        exact 𝒦                    _ h
       · exact h
 
 theorem liveC_cons (lo w : ℕ) (t : List ℕ) :
     liveC lo (w :: t) =
-      Bool.rec (motive := fun _ => List ℕ) (liveC lo t) (liveT lo (tOf lo w) (liveC lo t)) (Nat.ble w lo) := rfl
+      𝒢        (motive := fun _ => List ℕ) (liveC lo t) (liveT lo (tOf lo w) (liveC lo t)) (Nat.ble w lo) := rfl
 
 theorem liveC_mem {lo : ℕ} : ∀ (F : List ℕ) {w : ℕ}, w ∈ F → w ≤ lo → lo < tOf lo w → tOf lo w < 2 * lo →
     deadF (tOf lo w - 1) = false → tOf lo w - 1 ∈ liveC lo F
-  | [], _, h, _, _, _, _ => absurd h List.not_mem_nil
+  | [], _, h, _, _, _, _ => absurd h 𝒞               
   | x :: t, w, h, hw, h1, h2, h3 => by
     rw [liveC_cons]
-    rcases List.mem_cons.mp h with h | h
-    · rw [← h, rec_true _ _ (Nat.ble_eq_true_of_le hw)]
+    rcases 𝒯.mp             h with h | h
+    · rw [← h, rec_true _ _ (𝒶                     hw)]
       exact liveT_mem h1 h2 h3
     · have ih := liveC_mem t h hw h1 h2 h3
       cases Nat.ble x lo
@@ -583,7 +590,7 @@ theorem liveC_mem {lo : ℕ} : ∀ (F : List ℕ) {w : ℕ}, w ∈ F → w ≤ l
         exact liveT_mono ih
 
 theorem liveC_sub {lo : ℕ} : ∀ (F : List ℕ) {v : ℕ}, v ∈ liveC lo F → lo ≤ v ∧ v + 1 < 2 * lo
-  | [], _, h => absurd h List.not_mem_nil
+  | [], _, h => absurd h 𝒞               
   | x :: t, v, h => by
     rw [liveC_cons] at h
     cases hx : Nat.ble x lo
@@ -597,8 +604,8 @@ theorem liveC_sub {lo : ℕ} : ∀ (F : List ℕ) {v : ℕ}, v ∈ liveC lo F �
       · omega
 
 theorem minF_cons (v : ℕ) (t : List ℕ) : minF (v :: t) =
-    Option.rec (motive := fun _ => Option ℕ) (some v)
-      (fun u => some (Bool.rec (motive := fun _ => ℕ) u v (Nat.ble v u))) (minF t) := rfl
+    𝓢          (motive := fun _ => Option ℕ) (some v)
+      (fun u => some (𝒢        (motive := fun _ => ℕ) u v (Nat.ble v u))) (minF t) := rfl
 
 theorem minF_none : ∀ l : List ℕ, minF l = none → l = []
   | [], _ => rfl
@@ -611,7 +618,7 @@ theorem minF_none : ∀ l : List ℕ, minF l = none → l = []
       exact absurd h' (by simp)
     | some u =>
       rw [hm] at h
-      have h' : some (Bool.rec (motive := fun _ => ℕ) u v (Nat.ble v u)) = none := h
+      have h' : some (𝒢        (motive := fun _ => ℕ) u v (Nat.ble v u)) = none := h
       exact absurd h' (by simp)
 
 theorem minF_some : ∀ (l : List ℕ) (y : ℕ), minF l = some y → y ∈ l ∧ ∀ v ∈ l, y ≤ v
@@ -626,76 +633,76 @@ theorem minF_some : ∀ (l : List ℕ) (y : ℕ), minF l = some y → y ∈ l �
       have ht := minF_none t hm
       have e : v = y := Option.some.inj h
       rw [← e, ht]
-      exact ⟨List.mem_cons_self, fun w hw => by rw [List.mem_singleton.mp hw]⟩
+      exact ⟨𝒬                 , fun w hw => by rw [𝓪.mp                  hw]⟩
     | some u =>
       rw [hm] at h
       obtain ⟨hut, hmin⟩ := minF_some t u hm
-      have e : Bool.rec (motive := fun _ => ℕ) u v (Nat.ble v u) = y := Option.some.inj h
+      have e : 𝒢        (motive := fun _ => ℕ) u v (Nat.ble v u) = y := Option.some.inj h
       cases hb : Nat.ble v u
       · rw [hb] at e
         have e' : u = y := e
         have huv : ¬ v ≤ u := fun hle => by
-          rw [Nat.ble_eq_true_of_le hle] at hb
-          exact absurd hb Bool.false_ne_true.symm
+          rw [𝒶                     hle] at hb
+          exact absurd hb 𝒰.symm                 
         rw [← e']
-        refine ⟨List.mem_cons_of_mem _ hut, fun w hw => ?_⟩
-        rcases List.mem_cons.mp hw with h1 | h1
+        refine ⟨𝒦                    _ hut, fun w hw => ?_⟩
+        rcases 𝒯.mp             hw with h1 | h1
         · omega
         · exact hmin w h1
       · rw [hb] at e
         have e' : v = y := e
-        have hvu : v ≤ u := Nat.le_of_ble_eq_true hb
+        have hvu : v ≤ u := 𝒹                     hb
         rw [← e']
-        refine ⟨List.mem_cons_self, fun w hw => ?_⟩
-        rcases List.mem_cons.mp hw with h1 | h1
+        refine ⟨𝒬                 , fun w hw => ?_⟩
+        rcases 𝒯.mp             hw with h1 | h1
         · omega
         · exact hvu.trans (hmin w h1)
 
 theorem remF_cons (y v : ℕ) (t : List ℕ) :
-    remF y (v :: t) = Bool.rec (motive := fun _ => List ℕ) (v :: remF y t) (remF y t) (Nat.beq v y) := rfl
+    remF y (v :: t) = 𝒢        (motive := fun _ => List ℕ) (v :: remF y t) (remF y t) (Nat.beq v y) := rfl
 
 theorem mem_remF {y : ℕ} : ∀ (l : List ℕ) {v : ℕ}, v ∈ l → v ≠ y → v ∈ remF y l
-  | [], _, h, _ => absurd h List.not_mem_nil
+  | [], _, h, _ => absurd h 𝒞               
   | x :: t, v, h, hne => by
     rw [remF_cons]
-    rcases List.mem_cons.mp h with h | h
+    rcases 𝒯.mp             h with h | h
     · rw [← h, rec_false _ _ (beq_false_of_ne hne)]
-      exact List.mem_cons_self
+      exact 𝒬                 
     · have ih := mem_remF t h hne
       cases Nat.beq x y
       · show v ∈ x :: remF y t
-        exact List.mem_cons_of_mem _ ih
+        exact 𝒦                    _ ih
       · exact ih
 
 theorem remF_sub {y : ℕ} : ∀ (l : List ℕ) {v : ℕ}, v ∈ remF y l → v ∈ l ∧ v ≠ y
-  | [], _, h => absurd h List.not_mem_nil
+  | [], _, h => absurd h 𝒞               
   | x :: t, v, h => by
     rw [remF_cons] at h
     cases hb : Nat.beq x y
     · rw [hb] at h
       have h' : v ∈ x :: remF y t := h
-      rcases List.mem_cons.mp h' with h1 | h1
-      · refine ⟨by rw [h1]; exact List.mem_cons_self, fun e => ?_⟩
-        rw [← h1, e, Nat.beq_refl] at hb
-        exact absurd hb Bool.false_ne_true.symm
-      · exact ⟨List.mem_cons_of_mem _ (remF_sub t h1).1, (remF_sub t h1).2⟩
+      rcases 𝒯.mp             h' with h1 | h1
+      · refine ⟨by rw [h1]; exact 𝒬                 , fun e => ?_⟩
+        rw [← h1, e, 𝓵           ] at hb
+        exact absurd hb 𝒰.symm                 
+      · exact ⟨𝒦                    _ (remF_sub t h1).1, (remF_sub t h1).2⟩
     · rw [hb] at h
       have h' : v ∈ remF y t := h
-      exact ⟨List.mem_cons_of_mem _ (remF_sub t h').1, (remF_sub t h').2⟩
+      exact ⟨𝒦                    _ (remF_sub t h').1, (remF_sub t h').2⟩
 
 theorem keepO_eq (y1 : ℕ) : ∀ O : List ℕ, keepO y1 O = O.filter (fun c => (y1 % c != 0))
   | [] => rfl
   | c :: t => by
-    show Bool.rec (motive := fun _ => List ℕ) (c :: keepO y1 t) (keepO y1 t) (Nat.beq (Nat.mod y1 c) 0) = _
-    rw [keepO_eq y1 t, List.filter_cons]
+    show 𝒢        (motive := fun _ => List ℕ) (c :: keepO y1 t) (keepO y1 t) (Nat.beq (Nat.mod y1 c) 0) = _
+    rw [keepO_eq y1 t, 𝓱               ]
     cases hb : Nat.beq (Nat.mod y1 c) 0
     · have hne : (y1 % c != 0) = true := by
         rw [bne_iff_ne]
         intro h0
         rw [beq_of_eq (show Nat.mod y1 c = 0 from h0)] at hb
-        exact absurd hb Bool.false_ne_true.symm
+        exact absurd hb 𝒰.symm                 
       exact (if_pos hne).symm
-    · have h0 : y1 % c = 0 := Nat.eq_of_beq_eq_true hb
+    · have h0 : y1 % c = 0 := 𝒪                     hb
       have hne : ¬ ((y1 % c != 0) = true) := by
         rw [bne_iff_ne]
         exact fun h => h h0
@@ -705,23 +712,23 @@ theorem closedG_dvd {y1 c : ℕ} (hc : c.Prime) : ∀ O : List ℕ, (∀ x ∈ O
     c ∈ O ∧ c ∣ y1
   | [], _, h => absurd (show c ∣ 1 from h) hc.not_dvd_one
   | x :: t, hO, h => by
-    have hx : x.Prime := hO x List.mem_cons_self
-    have ht : ∀ z ∈ t, z.Prime := fun z hz => hO z (List.mem_cons_of_mem _ hz)
-    have h' : c ∣ Bool.rec (motive := fun _ => ℕ) (closedG y1 t) (Nat.mul x (closedG y1 t))
+    have hx : x.Prime := hO x 𝒬                 
+    have ht : ∀ z ∈ t, z.Prime := fun z hz => hO z (𝒦                    _ hz)
+    have h' : c ∣ 𝒢        (motive := fun _ => ℕ) (closedG y1 t) (Nat.mul x (closedG y1 t))
         (Nat.beq (Nat.mod y1 x) 0) := h
     cases hb : Nat.beq (Nat.mod y1 x) 0
     · rw [hb] at h'
       have h'' : c ∣ closedG y1 t := h'
       obtain ⟨h1, h2⟩ := closedG_dvd hc t ht h''
-      exact ⟨List.mem_cons_of_mem _ h1, h2⟩
+      exact ⟨𝒦                    _ h1, h2⟩
     · rw [hb] at h'
-      have hx0 : y1 % x = 0 := Nat.eq_of_beq_eq_true hb
-      rcases (Nat.Prime.dvd_mul hc).mp (show c ∣ x * closedG y1 t from h') with h1 | h1
-      · have e := (Nat.prime_dvd_prime_iff_eq hc hx).mp h1
+      have hx0 : y1 % x = 0 := 𝒪                     hb
+      rcases (𝓇                 hc).mp (show c ∣ x * closedG y1 t from h') with h1 | h1
+      · have e := (𝒴                          hc hx).mp h1
         rw [e]
-        exact ⟨List.mem_cons_self, Nat.dvd_of_mod_eq_zero hx0⟩
+        exact ⟨𝒬                 , 𝒵                      hx0⟩
       · obtain ⟨h2, h3⟩ := closedG_dvd hc t ht h1
-        exact ⟨List.mem_cons_of_mem _ h2, h3⟩
+        exact ⟨𝒦                    _ h2, h3⟩
 
 theorem famT_mono {cp y G t3 w v : ℕ} {ih : List ℕ} (h : v ∈ ih) : v ∈ famT cp y G t3 w ih := by
   unfold famT
@@ -731,9 +738,9 @@ theorem famT_mono {cp y G t3 w v : ℕ} {ih : List ℕ} (h : v ∈ ih) : v ∈ f
     · unfold famK
       cases Nat.ble (Nat.mul y w) cp
       · show v ∈ w :: ih
-        exact List.mem_cons_of_mem _ h
+        exact 𝒦                    _ h
       · show v ∈ w :: Nat.mul y w :: ih
-        exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ h)
+        exact 𝒦                    _ (𝒦                    _ h)
     · exact h
 
 theorem famT_mem {cp y G t3 w : ℕ} {ih : List ℕ} (h1 : Nat.gcd w G = 1) (h2 : w % t3 ≠ 0) :
@@ -743,22 +750,22 @@ theorem famT_mem {cp y G t3 w : ℕ} {ih : List ℕ} (h1 : Nat.gcd w G = 1) (h2 
   unfold famK
   cases hb : Nat.ble (Nat.mul y w) cp
   · show w ∈ w :: ih ∧ (y * w ≤ cp → y * w ∈ w :: ih)
-    refine ⟨List.mem_cons_self, fun hle => ?_⟩
-    have hb' : Nat.ble (Nat.mul y w) cp = true := Nat.ble_eq_true_of_le hle
+    refine ⟨𝒬                 , fun hle => ?_⟩
+    have hb' : Nat.ble (Nat.mul y w) cp = true := 𝒶                     hle
     rw [hb'] at hb
-    exact absurd hb Bool.false_ne_true.symm
+    exact absurd hb 𝒰.symm                 
   · show w ∈ w :: Nat.mul y w :: ih ∧ (y * w ≤ cp → y * w ∈ w :: Nat.mul y w :: ih)
-    exact ⟨List.mem_cons_self, fun _ => List.mem_cons_of_mem _ List.mem_cons_self⟩
+    exact ⟨𝒬                 , fun _ => 𝒦                    _ 𝒬                 ⟩
 
 theorem famUpd_cons (cp y G t3 w : ℕ) (t : List ℕ) :
     famUpd cp y G t3 (w :: t) = famT cp y G t3 w (famUpd cp y G t3 t) := rfl
 
 theorem famUpd_mem {cp y G t3 : ℕ} : ∀ (F : List ℕ) {w : ℕ}, w ∈ F → Nat.gcd w G = 1 → w % t3 ≠ 0 →
     w ∈ famUpd cp y G t3 F ∧ (y * w ≤ cp → y * w ∈ famUpd cp y G t3 F)
-  | [], _, h, _, _ => absurd h List.not_mem_nil
+  | [], _, h, _, _ => absurd h 𝒞               
   | x :: t, w, h, h1, h2 => by
     rw [famUpd_cons]
-    rcases List.mem_cons.mp h with h | h
+    rcases 𝒯.mp             h with h | h
     · rw [← h]
       exact famT_mem h1 h2
     · obtain ⟨a, b⟩ := famUpd_mem t h h1 h2
@@ -771,15 +778,15 @@ theorem pow3L_mem : ∀ (b j : ℕ), j ≤ b → 3 ^ j ∈ pow3L b
     show (3 : ℕ) ^ 0 ∈ [1]
     simp
   | b + 1, j, h => by
-    show 3 ^ j ∈ Nat.pow 3 (Nat.succ b) :: pow3L b
+    show 3 ^ j ∈ Nat.pow 3 (𝒱        b) :: pow3L b
     by_cases e : j = b + 1
     · rw [e]
-      exact List.mem_cons_self
-    · exact List.mem_cons_of_mem _ (pow3L_mem b j (by omega))
+      exact 𝒬                 
+    · exact 𝒦                    _ (pow3L_mem b j (by omega))
 
 theorem not_pow3_dvd {b j e : ℕ} (hj : j ≤ b) (h3 : ¬ 3 ∣ e) : (3 ^ j * e) % 3 ^ (b + 1) ≠ 0 := by
   intro hmod
-  have hdvd : 3 ^ (b + 1) ∣ 3 ^ j * e := Nat.dvd_of_mod_eq_zero hmod
+  have hdvd : 3 ^ (b + 1) ∣ 3 ^ j * e := 𝒵                      hmod
   have h1 : 3 ^ (j + 1) ∣ 3 ^ j * e := (pow_dvd_pow 3 (by omega)).trans hdvd
   rw [pow_succ] at h1
   exact h3 (Nat.dvd_of_mul_dvd_mul_left (by positivity) h1)
@@ -793,125 +800,125 @@ theorem fcomp_all (cp b : ℕ) : ∀ (O : List ℕ) (j e : ℕ), j ≤ b → (�
     have he : e = 1 := by
       by_contra hne
       obtain ⟨c, hc, hce⟩ := Nat.exists_prime_and_dvd hne
-      exact absurd (hopen c hc hce) List.not_mem_nil
+      exact absurd (hopen c hc hce) 𝒞               
     rw [he, mul_one]
     exact pow3L_mem b j hj
   | c0 :: t, j, e, hj, hO, hopen, hsq, hcap => by
-    show 3 ^ j * e ∈ famUpd cp c0 1 (Nat.pow 3 (Nat.succ b)) (famAll cp b t)
-    have hc0 := (hO c0 List.mem_cons_self).1
-    have hOt : ∀ c ∈ t, c.Prime ∧ c ≠ 3 := fun c hc => hO c (List.mem_cons_of_mem _ hc)
+    show 3 ^ j * e ∈ famUpd cp c0 1 (Nat.pow 3 (𝒱        b)) (famAll cp b t)
+    have hc0 := (hO c0 𝒬                 ).1
+    have hOt : ∀ c ∈ t, c.Prime ∧ c ≠ 3 := fun c hc => hO c (𝒦                    _ hc)
     have h3e : ∀ e' : ℕ, (∀ c : ℕ, c.Prime → c ∣ e' → c ∈ t) → ¬ 3 ∣ e' := fun e' h hd =>
-      (hOt 3 (h 3 Nat.prime_three hd)).2 rfl
+      (hOt 3 (h 3 𝒳               hd)).2 rfl
     by_cases hye : c0 ∣ e
     · obtain ⟨e0, rfl⟩ := hye
-      have hyne : ¬ c0 ∣ e0 := fun hd => hsq c0 hc0 (Nat.mul_dvd_mul_left c0 hd)
+      have hyne : ¬ c0 ∣ e0 := fun hd => hsq c0 hc0 (𝓥                    c0 hd)
       have h0 : ∀ c : ℕ, c.Prime → c ∣ e0 → c ∈ t := by
         intro c hc hce
-        rcases List.mem_cons.mp (hopen c hc (hce.mul_left c0)) with h | h
+        rcases 𝒯.mp             (hopen c hc (hce.mul_left c0)) with h | h
         · rw [h] at hce
           exact absurd hce hyne
         · exact h
       have hs0 : ∀ c : ℕ, c.Prime → ¬ c * c ∣ e0 := fun c hc hcc => hsq c hc (hcc.mul_left c0)
-      have hle : 3 ^ j * e0 ≤ 3 ^ j * (c0 * e0) := Nat.mul_le_mul_left _ (Nat.le_mul_of_pos_left _ hc0.pos)
+      have hle : 3 ^ j * e0 ≤ 3 ^ j * (c0 * e0) := 𝓏                   _ (𝓡                      _ hc0.pos)
       have hmem := fcomp_all cp b t j e0 hj hOt h0 hs0 (hle.trans hcap)
       have e' : 3 ^ j * (c0 * e0) = c0 * (3 ^ j * e0) := by ring
       rw [e'] at hcap ⊢
-      exact (famUpd_mem (famAll cp b t) hmem (Nat.gcd_one_right _) (not_pow3_dvd hj (h3e e0 h0))).2 hcap
+      exact (famUpd_mem (famAll cp b t) hmem (𝓯                 _) (not_pow3_dvd hj (h3e e0 h0))).2 hcap
     · have h0 : ∀ c : ℕ, c.Prime → c ∣ e → c ∈ t := by
         intro c hc hce
-        rcases List.mem_cons.mp (hopen c hc hce) with h | h
+        rcases 𝒯.mp             (hopen c hc hce) with h | h
         · rw [h] at hce
           exact absurd hce hye
         · exact h
       have hmem := fcomp_all cp b t j e hj hOt h0 hsq hcap
-      exact (famUpd_mem (famAll cp b t) hmem (Nat.gcd_one_right _) (not_pow3_dvd hj (h3e e h0))).1
+      exact (famUpd_mem (famAll cp b t) hmem (𝓯                 _) (not_pow3_dvd hj (h3e e h0))).1
 
 theorem lenF_eq : ∀ l : List ℕ, lenF l = l.length
   | [] => rfl
-  | _ :: t => congrArg Nat.succ (lenF_eq t)
+  | _ :: t => congrArg 𝒱        (lenF_eq t)
 
 theorem v2F_le {t : ℕ} (ht : t ≠ 0) : v2F t ≤ t.factorization 2 := by
   have hg : Nat.gcd t 18446744073709551616 ∣ 2 ^ 64 := by
     have e : (2 : ℕ) ^ 64 = 18446744073709551616 := by norm_num
     rw [e]
     exact Nat.gcd_dvd_right _ _
-  obtain ⟨k, -, hk⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hg
+  obtain ⟨k, -, hk⟩ := (Nat.dvd_prime_pow 𝓀            ).mp hg
   have hv : v2F t = k := by
-    show Nat.log2 (Nat.gcd t 18446744073709551616) = k
+    show 𝒷        (Nat.gcd t 18446744073709551616) = k
     rw [hk, Nat.log2_two_pow]
   rw [hv]
-  refine (Nat.prime_two.pow_dvd_iff_le_factorization ht).mp ?_
+  refine (𝓀.pow_dvd_iff_le_factorization             ht).mp ?_
   rw [← hk]
   exact Nat.gcd_dvd_left _ _
 
 theorem v3F_le {t : ℕ} (ht : t ≠ 0) : v3F t ≤ t.factorization 3 := by
   have key : ∀ k : ℕ, 3 ^ k ∣ t → k ≤ t.factorization 3 := fun k h =>
-    (Nat.prime_three.pow_dvd_iff_le_factorization ht).mp h
-  show Bool.rec (motive := fun _ => ℕ)
-    (Bool.rec (motive := fun _ => ℕ)
-      (Bool.rec (motive := fun _ => ℕ) 0 1 (Nat.beq (Nat.mod t 3) 0)) 2 (Nat.beq (Nat.mod t 9) 0))
+    (𝒳.pow_dvd_iff_le_factorization               ht).mp h
+  show 𝒢        (motive := fun _ => ℕ)
+    (𝒢        (motive := fun _ => ℕ)
+      (𝒢        (motive := fun _ => ℕ) 0 1 (Nat.beq (Nat.mod t 3) 0)) 2 (Nat.beq (Nat.mod t 9) 0))
     3 (Nat.beq (Nat.mod t 27) 0) ≤ _
   cases h27 : Nat.beq (Nat.mod t 27) 0
   · cases h9 : Nat.beq (Nat.mod t 9) 0
     · cases h3 : Nat.beq (Nat.mod t 3) 0
-      · exact Nat.zero_le _
-      · have hd : 3 ∣ t := Nat.dvd_of_mod_eq_zero (Nat.eq_of_beq_eq_true h3)
+      · exact 𝓣           _
+      · have hd : 3 ∣ t := 𝒵                      (𝒪                     h3)
         exact key 1 (by rw [pow_one]; exact hd)
-    · have hd : 9 ∣ t := Nat.dvd_of_mod_eq_zero (Nat.eq_of_beq_eq_true h9)
+    · have hd : 9 ∣ t := 𝒵                      (𝒪                     h9)
       exact key 2 (by rw [show (3 : ℕ) ^ 2 = 9 by norm_num]; exact hd)
-  · have hd : 27 ∣ t := Nat.dvd_of_mod_eq_zero (Nat.eq_of_beq_eq_true h27)
+  · have hd : 27 ∣ t := 𝒵                      (𝒪                     h27)
     exact key 3 (by rw [show (3 : ℕ) ^ 3 = 27 by norm_num]; exact hd)
 
 theorem knL_true {lo Pi : ℕ} : ∀ L : List ℕ, knL lo Pi L = true → ∃ k ∈ L, k < lo ∧ ¬ k ∣ Pi
-  | [], h => absurd h Bool.false_ne_true
+  | [], h => absurd h 𝒰                 
   | k :: t, h => by
-    have h' : Bool.rec (motive := fun _ => Bool) (knL lo Pi t)
-        (Bool.rec (motive := fun _ => Bool) true (knL lo Pi t) (Nat.beq (Nat.mod Pi k) 0))
+    have h' : 𝒢        (motive := fun _ => Bool) (knL lo Pi t)
+        (𝒢        (motive := fun _ => Bool) true (knL lo Pi t) (Nat.beq (Nat.mod Pi k) 0))
         (Nat.blt k lo) = true := h
     rcases rec_tt h' with ⟨hlt, h2⟩ | ⟨-, h2⟩
     · cases hb : Nat.beq (Nat.mod Pi k) 0
-      · refine ⟨k, List.mem_cons_self, ?_, fun hd => ?_⟩
-        · rw [Nat.blt_eq] at hlt
+      · refine ⟨k, 𝒬                 , ?_, fun hd => ?_⟩
+        · rw [𝓬         ] at hlt
           exact hlt
-        · rw [beq_of_eq (show Nat.mod Pi k = 0 from Nat.mod_eq_zero_of_dvd hd)] at hb
-          exact absurd hb Bool.false_ne_true.symm
+        · rw [beq_of_eq (show Nat.mod Pi k = 0 from 𝓠                      hd)] at hb
+          exact absurd hb 𝒰.symm                 
       · rw [hb] at h2
         have h2' : knL lo Pi t = true := h2
         obtain ⟨k', hk', h3⟩ := knL_true t h2'
-        exact ⟨k', List.mem_cons_of_mem _ hk', h3⟩
+        exact ⟨k', 𝒦                    _ hk', h3⟩
     · obtain ⟨k', hk', h3⟩ := knL_true t h2
-      exact ⟨k', List.mem_cons_of_mem _ hk', h3⟩
+      exact ⟨k', 𝒦                    _ hk', h3⟩
 
 theorem knF_true {lo Pi : ℕ} (h : knF lo Pi = true) :
     ∃ k ∈ ([5, 11, 23, 29, 31, 43, 47, 61, 71, 127, 283, 367] : List ℕ), k < lo ∧ ¬ k ∣ Pi := by
-  have h' : Bool.rec (motive := fun _ => Bool) false
+  have h' : 𝒢        (motive := fun _ => Bool) false
       (knL lo Pi [5, 11, 23, 29, 31, 43, 47, 61, 71, 127, 283, 367]) (Nat.ble lo 1000) = true := h
   exact knL_true _ (rec_ff h').2
 
 theorem eqF_eq : ∀ (s t : List ℕ), eqF s t = true → s = t
   | [], [], _ => rfl
-  | [], _ :: _, h => absurd h Bool.false_ne_true
-  | _ :: _, [], h => absurd h Bool.false_ne_true
+  | [], _ :: _, h => absurd h 𝒰                 
+  | _ :: _, [], h => absurd h 𝒰                 
   | a :: s, b :: t, h => by
-    have h' : Bool.rec (motive := fun _ => Bool) false (eqF s t) (Nat.beq a b) = true := h
+    have h' : 𝒢        (motive := fun _ => Bool) false (eqF s t) (Nat.beq a b) = true := h
     obtain ⟨hb, hr⟩ := rec_ff h'
-    rw [Nat.eq_of_beq_eq_true hb, eqF_eq s t hr]
+    rw [𝒪                     hb, eqF_eq s t hr]
 
 theorem inChF_mem : ∀ (Ch : List (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × List ℕ × List ℕ))
     {O : List ℕ} {S Pi lo hi b m : ℕ} {l : List ℕ},
     inChF Ch O S Pi lo hi b m l = true → (lo, hi, b, m, S, Pi, O, l) ∈ Ch
-  | [], _, _, _, _, _, _, _, _, h => absurd h Bool.false_ne_true
+  | [], _, _, _, _, _, _, _, _, h => absurd h 𝒰                 
   | (s1, s2, s3, s4, s5, s6, s7, s8) :: t, O, S, Pi, lo, hi, b, m, l, h => by
-    have h' : Bool.rec (motive := fun _ => Bool) (inChF t O S Pi lo hi b m l)
-        (Bool.rec (motive := fun _ => Bool) (inChF t O S Pi lo hi b m l) true (inChL (s7, s8) O l))
+    have h' : 𝒢        (motive := fun _ => Bool) (inChF t O S Pi lo hi b m l)
+        (𝒢        (motive := fun _ => Bool) (inChF t O S Pi lo hi b m l) true (inChL (s7, s8) O l))
         (inChN (s1, s2, s3, s4, s5, s6, s7, s8) S Pi lo hi b m) = true := h
     rcases rec_tt h' with ⟨hn, h2⟩ | ⟨-, h2⟩
     · rcases rec_tt h2 with ⟨hl, -⟩ | ⟨-, h3⟩
-      · have hn' : Bool.rec (motive := fun _ => Bool) false
-            (Bool.rec (motive := fun _ => Bool) false
-              (Bool.rec (motive := fun _ => Bool) false
-                (Bool.rec (motive := fun _ => Bool) false
-                  (Bool.rec (motive := fun _ => Bool) false (Nat.beq s6 Pi) (Nat.beq s5 S))
+      · have hn' : 𝒢        (motive := fun _ => Bool) false
+            (𝒢        (motive := fun _ => Bool) false
+              (𝒢        (motive := fun _ => Bool) false
+                (𝒢        (motive := fun _ => Bool) false
+                  (𝒢        (motive := fun _ => Bool) false (Nat.beq s6 Pi) (Nat.beq s5 S))
                   (Nat.beq s4 m))
                 (Nat.beq s3 b))
               (Nat.beq s2 hi))
@@ -921,22 +928,22 @@ theorem inChF_mem : ∀ (Ch : List (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × Li
         obtain ⟨e3, hn'⟩ := rec_ff hn'
         obtain ⟨e4, hn'⟩ := rec_ff hn'
         obtain ⟨e5, e6⟩ := rec_ff hn'
-        have hl' : Bool.rec (motive := fun _ => Bool) false (eqF s8 l) (eqF s7 O) = true := hl
+        have hl' : 𝒢        (motive := fun _ => Bool) false (eqF s8 l) (eqF s7 O) = true := hl
         obtain ⟨f1, f3⟩ := rec_ff hl'
-        rw [Nat.eq_of_beq_eq_true e1, Nat.eq_of_beq_eq_true e2, Nat.eq_of_beq_eq_true e3,
-          Nat.eq_of_beq_eq_true e4, Nat.eq_of_beq_eq_true e5, Nat.eq_of_beq_eq_true e6,
+        rw [𝒪                     e1, 𝒪                     e2, 𝒪                     e3,
+          𝒪                     e4, 𝒪                     e5, 𝒪                     e6,
           eqF_eq _ _ f1, eqF_eq _ _ f3]
-        exact List.mem_cons_self
-      · exact List.mem_cons_of_mem _ (inChF_mem t h3)
-    · exact List.mem_cons_of_mem _ (inChF_mem t h2)
+        exact 𝒬                 
+      · exact 𝒦                    _ (inChF_mem t h3)
+    · exact 𝒦                    _ (inChF_mem t h2)
 
 theorem searchF_succ (K K' m0 cp : ℕ) (Ch : List (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × List ℕ × List ℕ)) (f : ℕ)
     (O F : List ℕ) (S Pi lo hi b m : ℕ) (l : List ℕ) :
     searchF K K' m0 cp Ch (f + 1) O F S Pi lo hi b m l =
-      Bool.rec (motive := fun _ => Bool)
-        (Bool.rec (motive := fun _ => Bool)
-          (Bool.rec (motive := fun _ => Bool)
-            (Bool.rec (motive := fun _ => Bool) (stepB cp (searchF K K' m0 cp Ch f) O F S Pi hi b m l) true
+      𝒢        (motive := fun _ => Bool)
+        (𝒢        (motive := fun _ => Bool)
+          (𝒢        (motive := fun _ => Bool)
+            (𝒢        (motive := fun _ => Bool) (stepB cp (searchF K K' m0 cp Ch f) O F S Pi hi b m l) true
               (lowF K K' m0 (lenF O) S Pi lo b m))
             true (upF K K' Pi S))
           true (knF lo Pi))
@@ -993,24 +1000,24 @@ theorem st_incl {P : Finset ℕ} {d : ℕ} {X : List ℕ} {b m y : ℕ} (h : St 
     (hyX : y ∉ X) : St P d (y :: X) (y + 1) (b - v3F (y + 1)) (m + v2F (y + 1)) := by
   classical
   obtain ⟨hXP, hXn, hcl, hb, hm⟩ := h
-  have hmem : y ∈ P.filter (fun p => p ∉ X) := Finset.mem_filter.mpr ⟨hy, hyX⟩
+  have hmem : y ∈ P.filter (fun p => p ∉ X) := 𝒥.mpr                 ⟨hy, hyX⟩
   have hset : P.filter (fun p => p ∉ y :: X) = (P.filter (fun p => p ∉ X)).erase y := by
     ext p
-    simp only [Finset.mem_filter, Finset.mem_erase, List.mem_cons, not_or]
+    simp only [𝒥                , 𝓫               , 𝒯            , not_or]
     tauto
-  have hsum3 := Finset.add_sum_erase (P.filter (fun p => p ∉ X)) (fun p => (p + 1).factorization 3) hmem
-  have hsum2 := Finset.add_sum_erase (P.filter (fun p => p ∉ X)) (fun p => (p + 1).factorization 2) hmem
+  have hsum3 := 𝓜                    (P.filter (fun p => p ∉ X)) (fun p => (p + 1).factorization 3) hmem
+  have hsum2 := 𝓜                    (P.filter (fun p => p ∉ X)) (fun p => (p + 1).factorization 2) hmem
   have hv3 : v3F (y + 1) ≤ (y + 1).factorization 3 := v3F_le (by omega)
   have hv2 : v2F (y + 1) ≤ (y + 1).factorization 2 := v2F_le (by omega)
-  refine ⟨fun x hx => ?_, List.nodup_cons.mpr ⟨hyX, hXn⟩, fun p hp hpN => ?_, ?_, ?_⟩
-  · rcases List.mem_cons.mp hx with h1 | h1
+  refine ⟨fun x hx => ?_, 𝔑.mpr               ⟨hyX, hXn⟩, fun p hp hpN => ?_, ?_, ?_⟩
+  · rcases 𝒯.mp             hx with h1 | h1
     · rw [h1]
       exact hy
     · exact hXP x h1
   · by_cases hpy : p = y
     · rw [hpy]
-      exact List.mem_cons_self
-    · exact List.mem_cons_of_mem _ (hcl p hp (by omega))
+      exact 𝒬                 
+    · exact 𝒦                    _ (hcl p hp (by omega))
   · rw [hset]
     omega
   · rw [hset]
@@ -1034,32 +1041,32 @@ theorem dvd_of_primes {d D : ℕ} (hsq : ∀ c : ℕ, c.Prime → ¬ c * c ∣ d
   · exact absurd ((Dvd.intro (c ^ k) (by ring) : c * c ∣ c ^ (k + 1 + 1)).trans hck) (hsq c hc)
 
 theorem mem_opens {X : List ℕ} {c : ℕ} (hc : c ∈ X) (h : ∀ x ∈ X, ¬ c ∣ x + 1) : c ∈ opens X := by
-  refine List.mem_filter.mpr ⟨hc, ?_⟩
-  simp only [bne_iff_ne, ne_eq, List.all_eq_true]
-  exact fun x hx hmod => h x hx (Nat.dvd_of_mod_eq_zero hmod)
+  refine 𝓆.mpr               ⟨hc, ?_⟩
+  simp only [bne_iff_ne, ne_eq, 𝓲               ]
+  exact fun x hx hmod => h x hx (𝒵                      hmod)
 
 theorem opens_cons (y : ℕ) (X : List ℕ) : opens (y :: X) = opensCons y X (opens X) := by
   unfold opens opensCons
-  rw [List.filter_cons, List.filter_filter]
-  have hrest : List.filter (fun c => (y :: X).all (fun x => (x + 1) % c != 0)) X =
-      List.filter (fun c => ((y + 1) % c != 0) && X.all (fun x => (x + 1) % c != 0)) X := by
-    refine List.filter_congr fun c _ => ?_
-    rw [List.all_cons]
+  rw [𝓱               , 𝔔                 ]
+  have hrest : 𝓶           (fun c => (y :: X).all (fun x => (x + 1) % c != 0)) X =
+      𝓶           (fun c => ((y + 1) % c != 0) && X.all (fun x => (x + 1) % c != 0)) X := by
+    refine 𝔖                 fun c _ => ?_
+    rw [𝔘            ]
   rw [hrest]
   split_ifs <;> rfl
 
 theorem opens_cons_keep {X : List ℕ} {y : ℕ} (hy : 2 ≤ y) (hX : ∀ x ∈ X, ¬ y ∣ x + 1) :
     opens (y :: X) = y :: keepO (y + 1) (opens X) := by
   have hall : ((y :: X).all (fun x => (x + 1) % y != 0)) = true := by
-    rw [List.all_eq_true]
+    rw [𝓲               ]
     intro x hx
     rw [bne_iff_ne]
     intro h0
-    have hd : y ∣ x + 1 := Nat.dvd_of_mod_eq_zero h0
-    rcases List.mem_cons.mp hx with h1 | h1
+    have hd : y ∣ x + 1 := 𝒵                      h0
+    rcases 𝒯.mp             hx with h1 | h1
     · rw [h1] at hd
-      have h2 := (Nat.dvd_add_right (dvd_refl y)).mp hd
-      have h3 := Nat.le_of_dvd (by norm_num) h2
+      have h2 := (𝓰                 (dvd_refl y)).mp hd
+      have h3 := 𝓚             (by norm_num) h2
       omega
     · exact hX x h1 hd
   rw [opens_cons, keepO_eq]
@@ -1068,24 +1075,24 @@ theorem opens_cons_keep {X : List ℕ} {y : ℕ} (hy : 2 ≤ y) (hX : ∀ x ∈ 
   rfl
 
 theorem succProd_eq {X : List ℕ} (hn : X.Nodup) : ∏ x ∈ X.toFinset, (x + 1) = succProd X :=
-  List.prod_toFinset _ hn
+  𝓐                  _ hn
 
 theorem prod_eq {X : List ℕ} (hn : X.Nodup) : ∏ x ∈ X.toFinset, x = X.prod := by
-  rw [List.prod_toFinset _ hn, List.map_id']
+  rw [𝓐                  _ hn, 𝔓           ]
 
 theorem upF_eq (K K' Pi S : ℕ) : upF K K' Pi S = upOkA K K' Pi S := rfl
 
 theorem lowF_eq (K K' m0 : ℕ) (O : List ℕ) (S Pi N b m : ℕ) :
     lowF K K' m0 (lenF O) S Pi N b m = lowOkA K K' m0 O S Pi N b m := by
-  have hmax : Bool.rec (motive := fun _ => ℕ) m m0 (Nat.ble m m0) = max m m0 := by
+  have hmax : 𝒢        (motive := fun _ => ℕ) m m0 (Nat.ble m m0) = max m m0 := by
     cases h : Nat.ble m m0
     · have hn : ¬ m ≤ m0 := fun hle => by
-        rw [Nat.ble_eq_true_of_le hle] at h
-        exact absurd h Bool.false_ne_true.symm
+        rw [𝒶                     hle] at h
+        exact absurd h 𝒰.symm                 
       show m = max m m0
-      rw [Nat.max_def, if_neg hn]
+      rw [𝓹          , if_neg hn]
     · show m0 = max m m0
-      rw [Nat.max_def, if_pos (Nat.le_of_ble_eq_true h)]
+      rw [𝓹          , if_pos (𝒹                     h)]
   unfold lowF lowOkA lowG
   rw [hmax, lenF_eq]
   cases Nat.ble 5 N <;> rfl
@@ -1102,8 +1109,8 @@ theorem fcomp_incl {cp : ℕ} {X F : List ℕ} {b b' y : ℕ} (hF : Fcomp cp F X
     Fcomp cp (famUpd cp y (closedG (y + 1) (opens X)) (3 ^ (b' + 1)) F) (y :: X) b' := by
   intro j e hj hopen hsq hcap
   rw [hO] at hopen
-  have hOp : ∀ c ∈ opens X, c.Prime := fun c hc => hXp c (List.mem_filter.mp hc).1
-  have hO3 : ∀ c ∈ opens X, c ≠ 3 := fun c hc => h3 c (List.mem_filter.mp hc).1
+  have hOp : ∀ c ∈ opens X, c.Prime := fun c hc => hXp c (𝓆.mp               hc).1
+  have hO3 : ∀ c ∈ opens X, c ≠ 3 := fun c hc => h3 c (𝓆.mp               hc).1
   have key : ∀ e0 : ℕ, (∀ c : ℕ, c.Prime → c ∣ e0 → c ∈ keepO (y + 1) (opens X)) →
       (∀ c : ℕ, c.Prime → ¬ c * c ∣ e0) → 3 ^ j * e0 ≤ cp →
       3 ^ j * e0 ∈ F ∧ Nat.gcd (3 ^ j * e0) (closedG (y + 1) (opens X)) = 1 ∧
@@ -1112,33 +1119,33 @@ theorem fcomp_incl {cp : ℕ} {X F : List ℕ} {b b' y : ℕ} (hF : Fcomp cp F X
     have hk : ∀ c : ℕ, c.Prime → c ∣ e0 → c ∈ opens X ∧ ¬ c ∣ y + 1 := by
       intro c hc hce
       have hm := h0 c hc hce
-      rw [keepO_eq, List.mem_filter, bne_iff_ne] at hm
-      exact ⟨hm.1, fun hd => hm.2 (Nat.mod_eq_zero_of_dvd hd)⟩
+      rw [keepO_eq, 𝓆              , bne_iff_ne] at hm
+      exact ⟨hm.1, fun hd => hm.2 (𝓠                      hd)⟩
     refine ⟨hF j e0 (hj.trans hb) (fun c hc hce => (hk c hc hce).1) hs0 hc0, ?_,
-      not_pow3_dvd hj fun h3e => hO3 3 (hk 3 Nat.prime_three h3e).1 rfl⟩
+      not_pow3_dvd hj fun h3e => hO3 3 (hk 3 𝒳               h3e).1 rfl⟩
     refine Nat.coprime_of_dvd fun c hc hcw hcG => ?_
     obtain ⟨hcO, hcy⟩ := closedG_dvd hc (opens X) hOp hcG
-    rcases (Nat.Prime.dvd_mul hc).mp hcw with h | h
-    · exact hO3 c hcO ((Nat.prime_dvd_prime_iff_eq hc Nat.prime_three).mp (hc.dvd_of_dvd_pow h))
+    rcases (𝓇                 hc).mp hcw with h | h
+    · exact hO3 c hcO ((𝒴                          hc 𝒳              ).mp (hc.dvd_of_dvd_pow h))
     · exact (hk c hc h).2 hcy
   by_cases hye : y ∣ e
   · obtain ⟨e0, rfl⟩ := hye
-    have hyne : ¬ y ∣ e0 := fun hd => hsq y hyp (Nat.mul_dvd_mul_left y hd)
+    have hyne : ¬ y ∣ e0 := fun hd => hsq y hyp (𝓥                    y hd)
     have h0 : ∀ c : ℕ, c.Prime → c ∣ e0 → c ∈ keepO (y + 1) (opens X) := by
       intro c hc hce
-      rcases List.mem_cons.mp (hopen c hc (hce.mul_left y)) with h | h
+      rcases 𝒯.mp             (hopen c hc (hce.mul_left y)) with h | h
       · rw [h] at hce
         exact absurd hce hyne
       · exact h
     have hs0 : ∀ c : ℕ, c.Prime → ¬ c * c ∣ e0 := fun c hc hcc => hsq c hc (hcc.mul_left y)
-    have hle : 3 ^ j * e0 ≤ 3 ^ j * (y * e0) := Nat.mul_le_mul_left _ (Nat.le_mul_of_pos_left _ hyp.pos)
+    have hle : 3 ^ j * e0 ≤ 3 ^ j * (y * e0) := 𝓏                   _ (𝓡                      _ hyp.pos)
     obtain ⟨hmem, hg, hm⟩ := key e0 h0 hs0 (hle.trans hcap)
     have e' : 3 ^ j * (y * e0) = y * (3 ^ j * e0) := by ring
     rw [e'] at hcap ⊢
     exact (famUpd_mem F hmem hg hm).2 hcap
   · have h0 : ∀ c : ℕ, c.Prime → c ∣ e → c ∈ keepO (y + 1) (opens X) := by
       intro c hc hce
-      rcases List.mem_cons.mp (hopen c hc hce) with h | h
+      rcases 𝒯.mp             (hopen c hc hce) with h | h
       · rw [h] at hce
         exact absurd hce hye
       · exact h
@@ -1158,12 +1165,12 @@ theorem cand_mem {d K K' m0 cp : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) {X 
     rcases hpp.eq_two_or_odd with h2 | h2
     · exact absurd h2 hp2
     · exact h2
-  obtain ⟨i, u, hu, hiu⟩ := Nat.exists_eq_pow_mul_and_not_dvd (n := p + 1) (by omega) 2 (by norm_num)
+  obtain ⟨i, u, hu, hiu⟩ := 𝓓                                 (n := p + 1) (by omega) 2 (by norm_num)
   have hu0 : u ≠ 0 := by
     rintro rfl
     rw [mul_zero] at hiu
     omega
-  obtain ⟨j, e, he, hje⟩ := Nat.exists_eq_pow_mul_and_not_dvd (n := u) hu0 3 (by norm_num)
+  obtain ⟨j, e, he, hje⟩ := 𝓓                                 (n := u) hu0 3 (by norm_num)
   have hdvd : e ∣ p + 1 := ⟨2 ^ i * 3 ^ j, by rw [hiu, hje]; ring⟩
   have hprime : ∀ c : ℕ, c.Prime → c ∣ e → c ≠ 2 ∧ c ≠ 3 := fun c _ hce =>
     ⟨fun h2 => hu (by rw [hje]; exact (h2 ▸ hce).mul_left _), fun hz => he (hz ▸ hce)⟩
@@ -1189,21 +1196,21 @@ theorem cand_mem {d K K' m0 cp : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) {X 
   have hwN : 3 ^ j * e ≤ N := by
     by_contra hNw
     have h2 : 2 ^ 1 * (3 ^ j * e) ≤ 2 ^ i * (3 ^ j * e) :=
-      Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by norm_num) hi1)
+      𝓅                    _ (𝒾                    (by norm_num) hi1)
     omega
   have hjb : j ≤ b := by
     have h1 : j ≤ (p + 1).factorization 3 :=
-      (Nat.prime_three.pow_dvd_iff_le_factorization (Nat.succ_ne_zero p)).mp hjdvd
+      (𝒳.pow_dvd_iff_le_factorization               (𝓂                p)).mp hjdvd
     have h2 : (p + 1).factorization 3 ≤ ∑ q ∈ P.filter (fun q => q ∉ X), (q + 1).factorization 3 :=
-      Finset.single_le_sum (f := fun q => (q + 1).factorization 3) (fun _ _ => Nat.zero_le _)
-        (Finset.mem_filter.mpr ⟨hp, hpX⟩)
+      𝔁                    (f := fun q => (q + 1).factorization 3) (fun _ _ => 𝓣           _)
+        (𝒥.mpr                 ⟨hp, hpX⟩)
     omega
   have hwF : 3 ^ j * e ∈ F := hF j e hjb hopen hsq (hwN.trans hNcap)
   have ht : tOf N (3 ^ j * e) = p + 1 := tOf_eq hw0 hwN hpw (by omega) hpN'
   have hdead : deadF p = false := not_deadF hpp (fun hm => C.hY0 p hm hp) (C.hS p hp)
   have hres := liveC_mem F hwF hwN (by rw [ht]; omega) (by rw [ht]; exact hpN')
-    (by rw [ht, Nat.add_sub_cancel]; exact hdead)
-  rw [ht, Nat.add_sub_cancel] at hres
+    (by rw [ht, 𝓭                 ]; exact hdead)
+  rw [ht, 𝓭                 ] at hres
   exact hres
 
 -- Section 5. The three contradictions.
@@ -1211,25 +1218,25 @@ theorem cand_mem {d K K' m0 cp : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) {X 
 theorem kn_kill {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) {X : List ℕ} {N b m : ℕ}
     (h : St P d X N b m) (hchk : knF N X.prod = true) : False := by
   obtain ⟨k, hk, hlt, hnd⟩ := knF_true hchk
-  exact hnd (List.dvd_prod (h.2.2.1 k (C.hKN k hk) hlt))
+  exact hnd (𝔗             (h.2.2.1 k (C.hKN k hk) hlt))
 
 theorem up_kill {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) {X : List ℕ} {N b m : ℕ}
     (h : St P d X N b m) (hchk : upOkA K K' X.prod (succProd X) = true) : False := by
   obtain ⟨hXP, hXn, -, -, -⟩ := h
-  simp only [upOkA, Nat.ble_eq] at hchk
-  have hF : X.toFinset ⊆ P := fun x hx => hXP x (List.mem_toFinset.mp hx)
-  have h1 := Finset.prod_sdiff hF (f := fun p => p + 1)
-  have h2 := Finset.prod_sdiff hF (f := fun p => p)
+  simp only [upOkA, 𝓼         ] at hchk
+  have hF : X.toFinset ⊆ P := fun x hx => hXP x (𝓑.mp                 hx)
+  have h1 := 𝓨                 hF (f := fun p => p + 1)
+  have h2 := 𝓨                 hF (f := fun p => p)
   rw [succProd_eq hXn] at h1
   rw [prod_eq hXn] at h2
   have hQ : ∏ p ∈ P \ X.toFinset, p ≤ ∏ p ∈ P \ X.toFinset, (p + 1) :=
-    Finset.prod_le_prod (fun i _ => Nat.zero_le _) (fun i _ => Nat.le_succ i)
-  have hpos : 0 < ∏ p ∈ P \ X.toFinset, (p + 1) := Finset.prod_pos fun p _ => Nat.succ_pos p
+    𝓎                   (fun i _ => 𝓣           _) (fun i _ => Nat.le_succ i)
+  have hpos : 0 < ∏ p ∈ P \ X.toFinset, (p + 1) := 𝓮               fun p _ => 𝓋            p
   have hSpos : 0 < succProd X := by
     unfold succProd
-    exact List.prod_pos (fun a ha => by
-      obtain ⟨x, -, rfl⟩ := List.mem_map.mp ha
-      exact Nat.succ_pos x)
+    exact 𝓘             (fun a ha => by
+      obtain ⟨x, -, rfl⟩ := 𝔒.mp            ha
+      exact 𝓋            x)
   have E := C.E
   rw [← h1, ← h2] at E
   have key : 2 ^ (d + 1) * K * ((∏ p ∈ P \ X.toFinset, p) * X.prod) <
@@ -1237,24 +1244,24 @@ theorem up_kill {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) {X : Li
     calc 2 ^ (d + 1) * K * ((∏ p ∈ P \ X.toFinset, p) * X.prod)
         = 2 ^ d * ((∏ p ∈ P \ X.toFinset, p) * (2 * K * X.prod)) := by ring
       _ ≤ 2 ^ d * ((∏ p ∈ P \ X.toFinset, (p + 1)) * (K' * succProd X)) :=
-          Nat.mul_le_mul_left _ (Nat.mul_le_mul hQ hchk)
+          𝓏                   _ (Nat.mul_le_mul hQ hchk)
       _ < (2 ^ d + 1) * ((∏ p ∈ P \ X.toFinset, (p + 1)) * (K' * succProd X)) :=
-          Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self _) (Nat.mul_pos hpos (Nat.mul_pos C.hK'0 hSpos))
+          Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self _) (𝓷           hpos (𝓷           C.hK'0 hSpos))
       _ = (2 ^ d + 1) * K' * ((∏ p ∈ P \ X.toFinset, (p + 1)) * succProd X) := by ring
   exact absurd E.symm (Nat.ne_of_lt key)
 
 theorem balance_q {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) :
     (1 + 1 / (2 : ℚ) ^ d) * ((K' : ℚ) / K) * ∏ p ∈ P, (1 + 1 / (p : ℚ)) = 2 := by
   have hpos : ∀ p ∈ P, 0 < p := fun p hp => (C.hP p hp).1.pos
-  have hY : (0 : ℚ) < ∏ p ∈ P, (p : ℚ) := Finset.prod_pos fun p hp => by exact_mod_cast hpos p hp
+  have hY : (0 : ℚ) < ∏ p ∈ P, (p : ℚ) := 𝓮               fun p hp => by exact_mod_cast hpos p hp
   have hKq : (0 : ℚ) < K := by exact_mod_cast C.hK0
   have hcast : ((2 : ℚ) ^ d + 1) * K' * ∏ p ∈ P, ((p : ℚ) + 1) = 2 ^ (d + 1) * K * ∏ p ∈ P, (p : ℚ) := by
     have h := congrArg (Nat.cast : ℕ → ℚ) C.E
     push_cast at h
     exact h
   have e : ∏ p ∈ P, (1 + 1 / (p : ℚ)) = (∏ p ∈ P, ((p : ℚ) + 1)) / ∏ p ∈ P, (p : ℚ) := by
-    rw [← Finset.prod_div_distrib]
-    refine Finset.prod_congr rfl fun p hp => ?_
+    rw [← 𝔂                      ]
+    refine 𝔃                 rfl fun p hp => ?_
     have : (0 : ℚ) < p := by exact_mod_cast hpos p hp
     field_simp
   have h2 : (0 : ℚ) < (2 : ℚ) ^ d := by positivity
@@ -1267,12 +1274,12 @@ theorem weight_list : ∀ X : List ℕ, (∀ x ∈ X, 0 < x) →
     (X.map (fun x : ℕ => 1 + 1 / (x : ℚ))).prod = (succProd X : ℚ) / (X.prod : ℚ)
   | [], _ => by simp [succProd]
   | x :: t, h => by
-    have hx : (0 : ℚ) < x := by exact_mod_cast h x List.mem_cons_self
+    have hx : (0 : ℚ) < x := by exact_mod_cast h x 𝒬                 
     have ht : (0 : ℚ) < (t.prod : ℚ) := by
-      exact_mod_cast List.prod_pos (fun a ha => h a (List.mem_cons_of_mem _ ha))
-    have ih := weight_list t (fun a ha => h a (List.mem_cons_of_mem _ ha))
+      exact_mod_cast 𝓘             (fun a ha => h a (𝒦                    _ ha))
+    have ih := weight_list t (fun a ha => h a (𝒦                    _ ha))
     unfold succProd at ih ⊢
-    rw [List.map_cons, List.prod_cons, ih, List.map_cons, List.prod_cons, List.prod_cons]
+    rw [𝓙            , 𝓉             , ih, 𝓙            , 𝓉             , 𝓉             ]
     push_cast
     field_simp
 
@@ -1308,13 +1315,13 @@ theorem final_ineq {K K' mm S Pi N E : ℕ} (hN : 5 ≤ N) (hPi : 0 < Pi) (hK : 
 theorem low_kill {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) {X : List ℕ} {N b m : ℕ}
     (h : St P d X N b m) (hchk : lowOkA K K' m0 (opens X) (succProd X) X.prod N b m = true) : False := by
   obtain ⟨hXP, hXn, hcl, hb, hm2⟩ := h
-  simp only [lowOkA, Bool.and_eq_true, Nat.ble_eq, Nat.blt_eq] at hchk
+  simp only [lowOkA, 𝔙               , 𝓼         , 𝓬         ] at hchk
   obtain ⟨hN5, hnum⟩ := hchk
   classical
   obtain ⟨g, hg⟩ := exists_child ({3} : Finset ℕ)
-  have hnz : ∀ {c : ℕ}, c ∉ ({3} : Finset ℕ) → c ≠ 3 := fun h h' => h (Finset.mem_singleton.mpr h')
-  have hQP : ∀ q ∈ P.filter (fun p => p ∉ X), q ∈ P := fun q hq => (Finset.mem_filter.mp hq).1
-  have hQX : ∀ q ∈ P.filter (fun p => p ∉ X), q ∉ X := fun q hq => (Finset.mem_filter.mp hq).2
+  have hnz : ∀ {c : ℕ}, c ∉ ({3} : Finset ℕ) → c ≠ 3 := fun h h' => h (𝒩.mpr                    h')
+  have hQP : ∀ q ∈ P.filter (fun p => p ∉ X), q ∈ P := fun q hq => (𝒥.mp                 hq).1
+  have hQX : ∀ q ∈ P.filter (fun p => p ∉ X), q ∉ X := fun q hq => (𝒥.mp                 hq).2
   have hQN : ∀ q ∈ P.filter (fun p => p ∉ X), N ≤ q := fun q hq => by
     by_contra hlt
     exact hQX q hq (hcl q (hQP q hq) (by omega))
@@ -1345,17 +1352,17 @@ theorem low_kill {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) {X : L
   generalize hRdef : (P.filter (fun p => p ∉ X)).filter (fun q => g q ∉ P.filter (fun p => p ∉ X)) = R at hpath
   have hRQ : ∀ q ∈ R, q ∈ P.filter (fun p => p ∉ X) := fun q hq => by
     rw [← hRdef] at hq
-    exact (Finset.mem_filter.mp hq).1
+    exact (𝒥.mp                 hq).1
   have hRg : ∀ q ∈ R, g q ∉ P.filter (fun p => p ∉ X) := fun q hq => by
     rw [← hRdef] at hq
-    exact (Finset.mem_filter.mp hq).2
+    exact (𝒥.mp                 hq).2
   have hRP : ∀ q ∈ R, q ∈ P := fun q hq => hQP q (hRQ q hq)
   have hA : ∀ q ∈ R, g q ≠ 1 → g q ∈ opens X := fun q hq h1 => by
     have hqP := hRP q hq
     obtain ⟨hc, hc2, hcz, hcP, -⟩ := hgp q hqP h1
     have hcX : g q ∈ X := by
       by_contra hcX
-      exact hRg q hq (Finset.mem_filter.mpr ⟨hcP, hcX⟩)
+      exact hRg q hq (𝒥.mpr                 ⟨hcP, hcX⟩)
     refine mem_opens hcX fun x hx hcx => ?_
     exact hQX q (hRQ q hq) ((C.s3 _ hc hc2 hcz q hqP x (hXP x hx) (hg q).1 hcx) ▸ hx)
   have hβN : ∀ q ∈ R, ((q : ℚ) + 1) / ((q : ℚ) - 1) ≤ ((N : ℚ) + 1) / ((N : ℚ) - 1) := fun q hq =>
@@ -1367,65 +1374,65 @@ theorem low_kill {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) {X : L
     rw [le_div_iff₀ (by linarith)]
     linarith
   have hcardA : (R.filter (fun q => g q ≠ 1)).card ≤ (opens X).length := by
-    refine (Finset.card_le_card_of_injOn g (t := (opens X).toFinset) ?_ ?_).trans (List.toFinset_card_le _)
+    refine (𝔍                            g (t := (opens X).toFinset) ?_ ?_).trans (𝔏                     _)
     · intro q hq
-      obtain ⟨hqR, h1⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp hq)
-      exact Finset.mem_coe.mpr (List.mem_toFinset.mpr (hA q hqR h1))
+      obtain ⟨hqR, h1⟩ := 𝒥.mp                 (𝓍.mp              hq)
+      exact 𝓍.mpr              (𝓑.mpr                 (hA q hqR h1))
     · intro q hq q' hq' he
-      obtain ⟨hqR, h1⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp hq)
-      obtain ⟨hqR', -⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp hq')
+      obtain ⟨hqR, h1⟩ := 𝒥.mp                 (𝓍.mp              hq)
+      obtain ⟨hqR', -⟩ := 𝒥.mp                 (𝓍.mp              hq')
       obtain ⟨hc, hc2, hcz, -, -⟩ := hgp q (hRP q hqR) h1
       exact C.s3 _ hc hc2 hcz q (hRP q hqR) q' (hRP q' hqR') (hg q).1 (he ▸ (hg q').1)
   -- the leaves with 3 | q + 1: at most b of them, by the ledger
   have hcardB : ((R.filter (fun q => ¬ g q ≠ 1)).filter (fun q => 3 ∣ q + 1)).card ≤ b := by
     have hsub : (R.filter (fun q => ¬ g q ≠ 1)).filter (fun q => 3 ∣ q + 1) ⊆ P.filter (fun p => p ∉ X) :=
-      fun q hq => hRQ q (Finset.mem_filter.mp (Finset.mem_filter.mp hq).1).1
+      fun q hq => hRQ q (𝒥.mp                 (𝒥.mp                 hq).1).1
     calc ((R.filter (fun q => ¬ g q ≠ 1)).filter (fun q => 3 ∣ q + 1)).card
-        = ∑ _q ∈ (R.filter (fun q => ¬ g q ≠ 1)).filter (fun q => 3 ∣ q + 1), 1 := Finset.card_eq_sum_ones _
+        = ∑ _q ∈ (R.filter (fun q => ¬ g q ≠ 1)).filter (fun q => 3 ∣ q + 1), 1 := 𝔎                       _
       _ ≤ ∑ q ∈ (R.filter (fun q => ¬ g q ≠ 1)).filter (fun q => 3 ∣ q + 1), (q + 1).factorization 3 :=
-          Finset.sum_le_sum fun q hq => Nat.one_le_of_lt
-            (Nat.prime_three.factorization_pos_of_dvd (Nat.succ_ne_zero q) (Finset.mem_filter.mp hq).2)
+          𝔀                 fun q hq => Nat.one_le_of_lt
+            (𝒳.factorization_pos_of_dvd               (𝓂                q) (𝒥.mp                 hq).2)
       _ ≤ ∑ q ∈ P.filter (fun p => p ∉ X), (q + 1).factorization 3 :=
-          Finset.sum_le_sum_of_subset hsub
+          𝓔                           hsub
       _ ≤ b := hb
   have hprodB : ∏ q ∈ (R.filter (fun q => ¬ g q ≠ 1)).filter (fun q => 3 ∣ q + 1),
       (((q : ℚ) + 1) / ((q : ℚ) - 1)) ≤ (((N : ℚ) + 1) / ((N : ℚ) - 1)) ^ b := by
     refine le_trans ?_ (pow_le_pow_right₀ hBN1 hcardB)
-    rw [← Finset.prod_const]
-    exact Finset.prod_le_prod
-      (fun q hq => hβ0 q (Finset.mem_filter.mp (Finset.mem_filter.mp hq).1).1)
-      (fun q hq => hβN q (Finset.mem_filter.mp (Finset.mem_filter.mp hq).1).1)
+    rw [← 𝓩                ]
+    exact 𝓎                  
+      (fun q hq => hβ0 q (𝒥.mp                 (𝒥.mp                 hq).1).1)
+      (fun q hq => hβN q (𝒥.mp                 (𝒥.mp                 hq).1).1)
   have hpow : ∀ q ∈ (R.filter (fun q => ¬ g q ≠ 1)).filter (fun q => ¬ 3 ∣ q + 1), ∃ k, q + 1 = 2 ^ k :=
     fun q hq => by
-      obtain ⟨hq1, hzq⟩ := Finset.mem_filter.mp hq
-      obtain ⟨-, hg1'⟩ := Finset.mem_filter.mp hq1
+      obtain ⟨hq1, hzq⟩ := 𝒥.mp                 hq
+      obtain ⟨-, hg1'⟩ := 𝒥.mp                 hq1
       refine two_pow_of_no_odd_prime fun c hc hc2 hcd => ?_
       have := (hg q).2.1 (not_not.mp hg1') c hc hc2 hcd
-      rw [Finset.mem_singleton] at this
+      rw [𝒩                   ] at this
       exact hzq (this ▸ hcd)
   have hprodC : ∏ q ∈ (R.filter (fun q => ¬ g q ≠ 1)).filter (fun q => ¬ 3 ∣ q + 1),
       (((q : ℚ) + 1) / ((q : ℚ) - 1)) ≤ ((N : ℚ) + 1) / ((N : ℚ) - 3) := by
     refine tail_bound _ _ N rfl (by omega)
-      (fun q hq => hQN q (hRQ q (Finset.mem_filter.mp (Finset.mem_filter.mp hq).1).1))
+      (fun q hq => hQN q (hRQ q (𝒥.mp                 (𝒥.mp                 hq).1).1))
       (fun q hq q' hq' hlt => ?_)
     obtain ⟨k, hk⟩ := hpow q hq
     obtain ⟨k', hk'⟩ := hpow q' hq'
     have hkk : k < k' := by
       by_contra hge
-      have := Nat.pow_le_pow_right (by norm_num : 0 < 2) (not_lt.mp hge)
+      have := 𝒾                    (by norm_num : 0 < 2) (not_lt.mp hge)
       omega
-    have := Nat.pow_le_pow_right (by norm_num : 0 < 2) (Nat.succ_le_of_lt hkk)
+    have := 𝒾                    (by norm_num : 0 < 2) (Nat.succ_le_of_lt hkk)
     rw [pow_succ] at this
     omega
   have hprodA : ∏ q ∈ R.filter (fun q => g q ≠ 1), (((q : ℚ) + 1) / ((q : ℚ) - 1)) ≤
       (((N : ℚ) + 1) / ((N : ℚ) - 1)) ^ (opens X).length := by
     refine le_trans ?_ (pow_le_pow_right₀ hBN1 hcardA)
-    rw [← Finset.prod_const]
-    exact Finset.prod_le_prod (fun q hq => hβ0 q (Finset.mem_filter.mp hq).1)
-      (fun q hq => hβN q (Finset.mem_filter.mp hq).1)
-  have hsplit1 := Finset.prod_filter_mul_prod_filter_not R (fun q => g q ≠ 1)
+    rw [← 𝓩                ]
+    exact 𝓎                   (fun q hq => hβ0 q (𝒥.mp                 hq).1)
+      (fun q hq => hβN q (𝒥.mp                 hq).1)
+  have hsplit1 := 𝓁                                      R (fun q => g q ≠ 1)
     (fun q => ((q : ℚ) + 1) / ((q : ℚ) - 1))
-  have hsplit2 := Finset.prod_filter_mul_prod_filter_not (R.filter (fun q => ¬ g q ≠ 1)) (fun q => 3 ∣ q + 1)
+  have hsplit2 := 𝓁                                      (R.filter (fun q => ¬ g q ≠ 1)) (fun q => 3 ∣ q + 1)
     (fun q => ((q : ℚ) + 1) / ((q : ℚ) - 1))
   have hT0 : (0 : ℚ) ≤ ((N : ℚ) + 1) / ((N : ℚ) - 3) := div_nonneg (by linarith) (by linarith)
   have hB0 : (0 : ℚ) ≤ ((N : ℚ) + 1) / ((N : ℚ) - 1) := le_trans zero_le_one hBN1
@@ -1434,31 +1441,31 @@ theorem low_kill {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) {X : L
     rw [← hsplit1, ← hsplit2, pow_add, mul_assoc]
     exact mul_le_mul hprodA
       (mul_le_mul hprodB hprodC
-        (Finset.prod_nonneg fun q hq => hβ0 q (Finset.mem_filter.mp (Finset.mem_filter.mp hq).1).1)
+        (𝓈                  fun q hq => hβ0 q (𝒥.mp                 (𝒥.mp                 hq).1).1)
         (pow_nonneg hB0 _))
       (mul_nonneg
-        (Finset.prod_nonneg fun q hq => hβ0 q (Finset.mem_filter.mp (Finset.mem_filter.mp hq).1).1)
-        (Finset.prod_nonneg fun q hq => hβ0 q (Finset.mem_filter.mp (Finset.mem_filter.mp hq).1).1))
+        (𝓈                  fun q hq => hβ0 q (𝒥.mp                 (𝒥.mp                 hq).1).1)
+        (𝓈                  fun q hq => hβ0 q (𝒥.mp                 (𝒥.mp                 hq).1).1))
       (pow_nonneg hB0 _)
   have hXpos : ∀ x ∈ X, 0 < x := fun x hx => (C.hP x (hXP x hx)).1.pos
   have hfil : P.filter (fun p => p ∈ X) = X.toFinset := by
     ext x
-    rw [Finset.mem_filter, List.mem_toFinset]
+    rw [𝒥                , 𝓑                ]
     exact ⟨fun h => h.2, fun h => ⟨hXP x h, h⟩⟩
-  have hsplitP := Finset.prod_filter_mul_prod_filter_not P (fun p => p ∈ X) (fun p => 1 + 1 / (p : ℚ))
-  rw [hfil, List.prod_toFinset _ hXn, weight_list X hXpos] at hsplitP
+  have hsplitP := 𝓁                                      P (fun p => p ∈ X) (fun p => 1 + 1 / (p : ℚ))
+  rw [hfil, 𝓐                  _ hXn, weight_list X hXpos] at hsplitP
   have hbal := balance_q C
   rw [← hsplitP] at hbal
-  have hPipos : 0 < X.prod := List.prod_pos hXpos
+  have hPipos : 0 < X.prod := 𝓘             hXpos
   have hfin := final_ineq (K := K) (K' := K') (mm := max m m0) (E := (opens X).length + b) hN5 hPipos C.hK0 hnum
   have hmd : max m m0 ≤ d := max_le (by omega) C.hm
   have hm16 : (1 : ℚ) / 2 ^ d ≤ 1 / 2 ^ (max m m0) :=
     one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ (by norm_num) hmd)
-  have hSq : (0 : ℚ) ≤ (succProd X : ℚ) / (X.prod : ℚ) := div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+  have hSq : (0 : ℚ) ≤ (succProd X : ℚ) / (X.prod : ℚ) := div_nonneg (𝓌               _) (𝓌               _)
   have hQle := hpath.trans hRbound
   have hQ0 : (0 : ℚ) ≤ ∏ p ∈ P.filter (fun p => p ∉ X), (1 + 1 / (p : ℚ)) :=
-    Finset.prod_nonneg fun p _ => by positivity
-  have hKq0 : (0 : ℚ) ≤ (K' : ℚ) / K := div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+    𝓈                  fun p _ => by positivity
+  have hKq0 : (0 : ℚ) ≤ (K' : ℚ) / K := div_nonneg (𝓌               _) (𝓌               _)
   have hchain : (1 + 1 / (2 : ℚ) ^ d) * ((K' : ℚ) / K) *
       ((succProd X : ℚ) / (X.prod : ℚ) * ∏ p ∈ P.filter (fun p => p ∉ X), (1 + 1 / (p : ℚ))) ≤
       (1 + 1 / (2 : ℚ) ^ (max m m0)) * ((K' : ℚ) / K) * ((succProd X : ℚ) / (X.prod : ℚ)) *
@@ -1503,7 +1510,7 @@ theorem sound {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) (cp : ℕ
     ∀ (f : ℕ) (X O F : List ℕ) (S Pi lo hi b m : ℕ) (l : List ℕ),
       Link cp P X O F S Pi lo hi b l → searchF K K' m0 cp Ch f O F S Pi lo hi b m l = true →
       St P d X lo b m → False
-  | 0, _, _, _, _, _, _, _, _, _, _, _, h, _ => absurd h Bool.false_ne_true
+  | 0, _, _, _, _, _, _, _, _, _, _, _, h, _ => absurd h 𝒰                 
   | f + 1, X, O, F, S, Pi, lo, hi, b, m, l, hL, h, hs => by
     rw [searchF_succ] at h
     obtain ⟨hO, hS, hPi, hXlo, hF, hI, hII, hlo1, hlohi⟩ := hL
@@ -1518,7 +1525,7 @@ theorem sound {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) (cp : ℕ
     · exact low_kill C hs (by rw [← lowF_eq]; exact hc)
     unfold stepB at h
     obtain ⟨hcap, h⟩ := rec_ff h
-    have hhi : hi ≤ cp := Nat.le_of_ble_eq_true hcap
+    have hhi : hi ≤ cp := 𝒹                     hcap
     cases hmin : minF l with
     | none =>
       rw [hmin] at h
@@ -1527,7 +1534,7 @@ theorem sound {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) (cp : ℕ
         by_contra hpX
         have hpl := hI p hp h1 h2 hpX
         rw [hl] at hpl
-        exact absurd hpl List.not_mem_nil
+        exact absurd hpl 𝒞               
       refine sound C cp Ch hCh f X (opens X) F (succProd X) X.prod hi (Nat.sub (Nat.mul 2 hi) 1) b m
         (liveC hi F)
         ⟨rfl, rfl, rfl, fun x hx => lt_of_lt_of_le (hXlo x hx) hlohi, hF, fun p hp h1 h2 hpX => ?_,
@@ -1542,7 +1549,7 @@ theorem sound {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) (cp : ℕ
         omega
     | some y =>
       rw [hmin] at h
-      have h' : splitB cp (searchF K K' m0 cp Ch f) (opens X) F (succProd X) X.prod hi b m l y (Nat.succ y) =
+      have h' : splitB cp (searchF K K' m0 cp Ch f) (opens X) F (succProd X) X.prod hi b m l y (𝒱        y) =
           true := h
       unfold splitB at h'
       obtain ⟨hin, hout⟩ := rec_ff h'
@@ -1564,7 +1571,7 @@ theorem sound {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) (cp : ℕ
           opens_cons_keep hyp.two_le (fun x hx hd => by
             have hxlt := hXlo x hx
             have hxp := C.hP x (hs.1 x hx)
-            have hle := Nat.le_of_dvd (Nat.succ_pos x) hd
+            have hle := 𝓚             (𝓋            x) hd
             rcases hxp.1.eq_two_or_odd with h2 | h2
             · exact hxp.2 h2
             · rcases hyp.eq_two_or_odd with h3 | h3
@@ -1572,24 +1579,24 @@ theorem sound {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) (cp : ℕ
               · omega)
         have hs2 : St P d (y :: X) (y + 1) (b - v3F (y + 1)) (m + v2F (y + 1)) := st_incl hsy hy hyX
         have hF2 : Fcomp cp (famUpd cp y (closedG (y + 1) (opens X)) (3 ^ (b - v3F (y + 1) + 1)) F) (y :: X)
-            (b - v3F (y + 1)) := fcomp_incl hF (Nat.sub_le b (v3F (y + 1))) hXp hX3 hOc hyp
+            (b - v3F (y + 1)) := fcomp_incl hF (𝓻          b (v3F (y + 1))) hXp hX3 hOc hyp
         unfold inB2 inB3 at hin
-        refine sound C cp Ch hCh f (y :: X) (y :: keepO (Nat.succ y) (opens X))
-          (famUpd cp y (closedG (Nat.succ y) (opens X)) (Nat.pow 3 (Nat.succ (Nat.sub b (v3F (Nat.succ y))))) F)
-          (Nat.mul (Nat.succ y) (succProd X)) (Nat.mul y X.prod) (Nat.succ y) (Nat.succ (Nat.mul 2 y))
-          (Nat.sub b (v3F (Nat.succ y))) (Nat.add m (v2F (Nat.succ y)))
-          (liveC (Nat.succ y)
-            (famUpd cp y (closedG (Nat.succ y) (opens X)) (Nat.pow 3 (Nat.succ (Nat.sub b (v3F (Nat.succ y)))))
+        refine sound C cp Ch hCh f (y :: X) (y :: keepO (𝒱        y) (opens X))
+          (famUpd cp y (closedG (𝒱        y) (opens X)) (Nat.pow 3 (𝒱        (Nat.sub b (v3F (𝒱        y))))) F)
+          (Nat.mul (𝒱        y) (succProd X)) (Nat.mul y X.prod) (𝒱        y) (𝒱        (Nat.mul 2 y))
+          (Nat.sub b (v3F (𝒱        y))) (Nat.add m (v2F (𝒱        y)))
+          (liveC (𝒱        y)
+            (famUpd cp y (closedG (𝒱        y) (opens X)) (Nat.pow 3 (𝒱        (Nat.sub b (v3F (𝒱        y)))))
               F))
           ⟨hOc.symm, ?_, ?_, fun x hx => ?_, hF2, fun p hp h1 h2 hpX => ?_, fun v hv => ?_,
-            Nat.succ_pos y, ?_⟩ hin hs2
+            𝓋            y, ?_⟩ hin hs2
         · unfold succProd
-          rw [List.map_cons, List.prod_cons]
+          rw [𝓙            , 𝓉             ]
           rfl
-        · rw [List.prod_cons]
+        · rw [𝓉             ]
           rfl
         · show x < y + 1
-          rcases List.mem_cons.mp hx with h1 | h1
+          rcases 𝒯.mp             hx with h1 | h1
           · omega
           · have := hXlo x h1
             omega
@@ -1607,9 +1614,9 @@ theorem sound {d K K' m0 : ℕ} {P : Finset ℕ} (C : Ctx P d K K' m0) (cp : ℕ
           have e : p = y := by omega
           rw [e] at hp
           exact absurd hp hy
-        refine sound C cp Ch hCh f X (opens X) F (succProd X) X.prod (Nat.succ y) hi b m (remF y l)
+        refine sound C cp Ch hCh f X (opens X) F (succProd X) X.prod (𝒱        y) hi b m (remF y l)
           ⟨rfl, rfl, rfl, fun x hx => ?_, hF, fun p hp h1 h2 hpX => ?_, fun v hv => ?_,
-            Nat.succ_pos y, ?_⟩ hout hs3
+            𝓋            y, ?_⟩ hout hs3
         · show x < y + 1
           have := hXlo x hx
           omega
@@ -1634,7 +1641,7 @@ theorem dead_of_run {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) (cp :
     intro j e hj hopen hsq hcap
     refine fcomp_all cp s.2.2.1 s.2.2.2.2.2.2.1 j e hj (fun c hc => ?_) (fun c hc hce => ?_) hsq hcap
     · rw [hO] at hc
-      have hcX := (List.mem_filter.mp hc).1
+      have hcX := (𝓆.mp               hc).1
       exact ⟨(C.hP c (hs.1 c hcX)).1, fun e3 => C.hY0 3 (by decide) (e3 ▸ hs.1 c hcX)⟩
     · rw [hO]
       exact hopen c hc hce
@@ -3387,1984 +3394,1984 @@ theorem evalAll :
 
 theorem d0 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c0 :=
   dead_of_run C 65525 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c0 evalAll.1
 
 theorem d1 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c1 :=
   dead_of_run C 14260474216445 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c1 evalAll.2.1
 
 theorem d2 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c2 :=
   dead_of_run C 393397274405 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c2 evalAll.2.2.1
 
 theorem d3 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c3 :=
   dead_of_run C 424750452609 [c1, c2]
-    (List.forall_mem_cons.mpr ⟨d1 C, List.forall_mem_cons.mpr ⟨d2 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d1 C, 𝒜.mpr                    ⟨d2 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c3 evalAll.2.2.2.1
 
 theorem d4 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c4 :=
   dead_of_run C 26755049946348545 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c4 evalAll.2.2.2.2.1
 
 theorem d5 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c5 :=
   dead_of_run C 4398012891135 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c5 evalAll.2.2.2.2.2.1
 
 theorem d6 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c6 :=
   dead_of_run C 2046820083 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c6 evalAll.2.2.2.2.2.2.1
 
 theorem d7 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c7 :=
   dead_of_run C 549751619577 [c5, c6]
-    (List.forall_mem_cons.mpr ⟨d5 C, List.forall_mem_cons.mpr ⟨d6 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d5 C, 𝒜.mpr                    ⟨d6 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c7 evalAll.2.2.2.2.2.2.2.1
 
 theorem d8 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c8 :=
   dead_of_run C 68719476705 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c8 evalAll.2.2.2.2.2.2.2.2.1
 
 theorem d9 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c9 :=
   dead_of_run C 1611961954013 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c9 evalAll.2.2.2.2.2.2.2.2.2.1
 
 theorem d10 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c10 :=
   dead_of_run C 111409922033 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c10 evalAll.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d11 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c11 :=
   dead_of_run C 88966166273 [c9, c10]
-    (List.forall_mem_cons.mpr ⟨d9 C, List.forall_mem_cons.mpr ⟨d10 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d9 C, 𝒜.mpr                    ⟨d10 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c11 evalAll.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d12 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c12 :=
   dead_of_run C 46162509809 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c12 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d13 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c13 :=
   dead_of_run C 268433337 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c13 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d14 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c14 :=
   dead_of_run C 17179869177 [c12, c13]
-    (List.forall_mem_cons.mpr ⟨d12 C, List.forall_mem_cons.mpr ⟨d13 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d12 C, 𝒜.mpr                    ⟨d13 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c14 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d15 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c15 :=
   dead_of_run C 1477200313857 [c4, c7, c8, c11, c14]
-    (List.forall_mem_cons.mpr ⟨d4 C, List.forall_mem_cons.mpr ⟨d7 C, List.forall_mem_cons.mpr ⟨d8 C, List.forall_mem_cons.mpr ⟨d11 C, List.forall_mem_cons.mpr ⟨d14 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d4 C, 𝒜.mpr                    ⟨d7 C, 𝒜.mpr                    ⟨d8 C, 𝒜.mpr                    ⟨d11 C, 𝒜.mpr                    ⟨d14 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩)
     c15 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d16 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c16 :=
   dead_of_run C 1550747337053 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c16 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d17 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c17 :=
   dead_of_run C 34359738353 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c17 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d18 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c18 :=
   dead_of_run C 11540627453 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c18 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d19 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c19 :=
   dead_of_run C 8589934589 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c19 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d20 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c20 :=
   dead_of_run C 1023408113 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c20 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d21 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c21 :=
   dead_of_run C 750442433 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c21 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d22 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c22 :=
   dead_of_run C 15990783 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c22 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d23 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c23 :=
   dead_of_run C 196837373 [c3, c15, c16, c17, c18, c19, c20, c21, c22]
-    (List.forall_mem_cons.mpr ⟨d3 C, List.forall_mem_cons.mpr ⟨d15 C, List.forall_mem_cons.mpr ⟨d16 C, List.forall_mem_cons.mpr ⟨d17 C, List.forall_mem_cons.mpr ⟨d18 C, List.forall_mem_cons.mpr ⟨d19 C, List.forall_mem_cons.mpr ⟨d20 C, List.forall_mem_cons.mpr ⟨d21 C, List.forall_mem_cons.mpr ⟨d22 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d3 C, 𝒜.mpr                    ⟨d15 C, 𝒜.mpr                    ⟨d16 C, 𝒜.mpr                    ⟨d17 C, 𝒜.mpr                    ⟨d18 C, 𝒜.mpr                    ⟨d19 C, 𝒜.mpr                    ⟨d20 C, 𝒜.mpr                    ⟨d21 C, 𝒜.mpr                    ⟨d22 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩⟩⟩⟩)
     c23 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d24 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c24 :=
   dead_of_run C 75967086465 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c24 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d25 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c25 :=
   dead_of_run C 8589934589 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c25 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d26 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c26 :=
   dead_of_run C 31812696997377 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c26 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d27 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c27 :=
   dead_of_run C 127266073104449 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c27 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d28 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c28 :=
   dead_of_run C 22350594555005 [c26, c27]
-    (List.forall_mem_cons.mpr ⟨d26 C, List.forall_mem_cons.mpr ⟨d27 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d26 C, 𝒜.mpr                    ⟨d27 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c28 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d29 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c29 :=
   dead_of_run C 768606207 [c25, c28]
-    (List.forall_mem_cons.mpr ⟨d25 C, List.forall_mem_cons.mpr ⟨d28 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d25 C, 𝒜.mpr                    ⟨d28 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c29 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d30 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c30 :=
   dead_of_run C 588857213 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c30 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d31 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c31 :=
   dead_of_run C 67108733 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c31 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d32 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c32 :=
   dead_of_run C 4294967295 [c30, c31]
-    (List.forall_mem_cons.mpr ⟨d30 C, List.forall_mem_cons.mpr ⟨d31 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d30 C, 𝒜.mpr                    ⟨d31 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c32 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d33 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c33 :=
   dead_of_run C 787480425 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c33 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d34 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c34 :=
   dead_of_run C 6451040874465 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c34 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d35 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c35 :=
   dead_of_run C 1741070265 [c24, c29, c32, c33, c34]
-    (List.forall_mem_cons.mpr ⟨d24 C, List.forall_mem_cons.mpr ⟨d29 C, List.forall_mem_cons.mpr ⟨d32 C, List.forall_mem_cons.mpr ⟨d33 C, List.forall_mem_cons.mpr ⟨d34 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d24 C, 𝒜.mpr                    ⟨d29 C, 𝒜.mpr                    ⟨d32 C, 𝒜.mpr                    ⟨d33 C, 𝒜.mpr                    ⟨d34 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩)
     c35 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d36 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c36 :=
   dead_of_run C 144807903225 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c36 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d37 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c37 :=
   dead_of_run C 536866809 [c36]
-    (List.forall_mem_cons.mpr ⟨d36 C, fun _ h => absurd h List.not_mem_nil⟩)
+    (𝒜.mpr                    ⟨d36 C, fun _ h => absurd h 𝒞               ⟩)
     c37 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d38 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c38 :=
   dead_of_run C 353274555 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c38 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d39 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c39 :=
   dead_of_run C 536866673 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c39 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d40 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c40 :=
   dead_of_run C 18546653 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c40 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d41 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c41 :=
   dead_of_run C 296746433 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c41 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d42 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c42 :=
   dead_of_run C 274875744255 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c42 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d43 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c43 :=
   dead_of_run C 4397484474353 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c43 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d44 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c44 :=
   dead_of_run C 1073733615 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c44 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d45 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c45 :=
   dead_of_run C 77790313381377 [c43, c44]
-    (List.forall_mem_cons.mpr ⟨d43 C, List.forall_mem_cons.mpr ⟨d44 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d43 C, 𝒜.mpr                    ⟨d44 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c45 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d46 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c46 :=
   dead_of_run C 393740223 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c46 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d47 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c47 :=
   dead_of_run C 98435057 [c41, c42, c45, c46]
-    (List.forall_mem_cons.mpr ⟨d41 C, List.forall_mem_cons.mpr ⟨d42 C, List.forall_mem_cons.mpr ⟨d45 C, List.forall_mem_cons.mpr ⟨d46 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d41 C, 𝒜.mpr                    ⟨d42 C, 𝒜.mpr                    ⟨d45 C, 𝒜.mpr                    ⟨d46 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c47 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d48 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c48 :=
   dead_of_run C 49217529 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c48 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d49 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c49 :=
   dead_of_run C 24608765 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c49 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d50 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c50 :=
   dead_of_run C 67108335 [c48, c49]
-    (List.forall_mem_cons.mpr ⟨d48 C, List.forall_mem_cons.mpr ⟨d49 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d48 C, 𝒜.mpr                    ⟨d49 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c50 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d51 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c51 :=
   dead_of_run C 67108335 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c51 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d52 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c52 :=
   dead_of_run C 16777085 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c52 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d53 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c53 :=
   dead_of_run C 67108335 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c53 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d54 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c54 :=
   dead_of_run C 24608765 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c54 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d55 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c55 :=
   dead_of_run C 12304383 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c55 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d56 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c56 :=
   dead_of_run C 12304383 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c56 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d57 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c57 :=
   dead_of_run C 12304383 [c53, c54, c55, c56]
-    (List.forall_mem_cons.mpr ⟨d53 C, List.forall_mem_cons.mpr ⟨d54 C, List.forall_mem_cons.mpr ⟨d55 C, List.forall_mem_cons.mpr ⟨d56 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d53 C, 𝒜.mpr                    ⟨d54 C, 𝒜.mpr                    ⟨d55 C, 𝒜.mpr                    ⟨d56 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c57 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d58 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c58 :=
   dead_of_run C 9273327 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c58 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d59 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c59 :=
   dead_of_run C 24608765 [c47, c50, c51, c52, c57, c58]
-    (List.forall_mem_cons.mpr ⟨d47 C, List.forall_mem_cons.mpr ⟨d50 C, List.forall_mem_cons.mpr ⟨d51 C, List.forall_mem_cons.mpr ⟨d52 C, List.forall_mem_cons.mpr ⟨d57 C, List.forall_mem_cons.mpr ⟨d58 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d47 C, 𝒜.mpr                    ⟨d50 C, 𝒜.mpr                    ⟨d51 C, 𝒜.mpr                    ⟨d52 C, 𝒜.mpr                    ⟨d57 C, 𝒜.mpr                    ⟨d58 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩)
     c59 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d60 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c60 :=
   dead_of_run C 12304383 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c60 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d61 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c61 :=
   dead_of_run C 8388543 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c61 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d62 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c62 :=
   dead_of_run C 5591045 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c62 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d63 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c63 :=
   dead_of_run C 5591043 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c63 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d64 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c64 :=
   dead_of_run C 5591043 [c60, c61, c62, c63]
-    (List.forall_mem_cons.mpr ⟨d60 C, List.forall_mem_cons.mpr ⟨d61 C, List.forall_mem_cons.mpr ⟨d62 C, List.forall_mem_cons.mpr ⟨d63 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d60 C, 𝒜.mpr                    ⟨d61 C, 𝒜.mpr                    ⟨d62 C, 𝒜.mpr                    ⟨d63 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c64 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d65 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c65 :=
   dead_of_run C 33554169 [c37, c38, c39, c40, c59, c64]
-    (List.forall_mem_cons.mpr ⟨d37 C, List.forall_mem_cons.mpr ⟨d38 C, List.forall_mem_cons.mpr ⟨d39 C, List.forall_mem_cons.mpr ⟨d40 C, List.forall_mem_cons.mpr ⟨d59 C, List.forall_mem_cons.mpr ⟨d64 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d37 C, 𝒜.mpr                    ⟨d38 C, 𝒜.mpr                    ⟨d39 C, 𝒜.mpr                    ⟨d40 C, 𝒜.mpr                    ⟨d59 C, 𝒜.mpr                    ⟨d64 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩)
     c65 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d66 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c66 :=
   dead_of_run C 4194293 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c66 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d67 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c67 :=
   dead_of_run C 2795523 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c67 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d68 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c68 :=
   dead_of_run C 10860105 [c66, c67]
-    (List.forall_mem_cons.mpr ⟨d66 C, List.forall_mem_cons.mpr ⟨d67 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d66 C, 𝒜.mpr                    ⟨d67 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c68 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d69 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c69 :=
   dead_of_run C 347524089 [c65, c68]
-    (List.forall_mem_cons.mpr ⟨d65 C, List.forall_mem_cons.mpr ⟨d68 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d65 C, 𝒜.mpr                    ⟨d68 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c69 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d70 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c70 :=
   dead_of_run C 16777085 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c70 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d71 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c71 :=
   dead_of_run C 2097149 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c71 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d72 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c72 :=
   dead_of_run C 3074424825 [c70, c71]
-    (List.forall_mem_cons.mpr ⟨d70 C, List.forall_mem_cons.mpr ⟨d71 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d70 C, 𝒜.mpr                    ⟨d71 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c72 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d73 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c73 :=
   dead_of_run C 9273327 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c73 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d74 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c74 :=
   dead_of_run C 5957817 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c74 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d75 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c75 :=
   dead_of_run C 4194293 [c73, c74]
-    (List.forall_mem_cons.mpr ⟨d73 C, List.forall_mem_cons.mpr ⟨d74 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d73 C, 𝒜.mpr                    ⟨d74 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c75 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d76 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c76 :=
   dead_of_run C 2978909 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c76 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d77 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c77 :=
   dead_of_run C 2978909 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c77 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d78 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c78 :=
   dead_of_run C 2318333 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c78 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d79 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c79 :=
   dead_of_run C 2795523 [c77, c78]
-    (List.forall_mem_cons.mpr ⟨d77 C, List.forall_mem_cons.mpr ⟨d78 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d77 C, 𝒜.mpr                    ⟨d78 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c79 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d80 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c80 :=
   dead_of_run C 2097149 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c80 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d81 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c81 :=
   dead_of_run C 2097147 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c81 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d82 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c82 :=
   dead_of_run C 1489455 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c82 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d83 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c83 :=
   dead_of_run C 4194293 [c75, c76, c79, c80, c81, c82]
-    (List.forall_mem_cons.mpr ⟨d75 C, List.forall_mem_cons.mpr ⟨d76 C, List.forall_mem_cons.mpr ⟨d79 C, List.forall_mem_cons.mpr ⟨d80 C, List.forall_mem_cons.mpr ⟨d81 C, List.forall_mem_cons.mpr ⟨d82 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d75 C, 𝒜.mpr                    ⟨d76 C, 𝒜.mpr                    ⟨d79 C, 𝒜.mpr                    ⟨d80 C, 𝒜.mpr                    ⟨d81 C, 𝒜.mpr                    ⟨d82 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩)
     c83 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d84 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c84 :=
   dead_of_run C 4194293 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c84 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d85 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c85 :=
   dead_of_run C 2097149 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c85 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d86 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c86 :=
   dead_of_run C 2097147 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c86 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d87 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c87 :=
   dead_of_run C 1159167 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c87 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d88 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c88 :=
   dead_of_run C 1357515 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c88 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d89 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c89 :=
   dead_of_run C 1357515 [c87, c88]
-    (List.forall_mem_cons.mpr ⟨d87 C, List.forall_mem_cons.mpr ⟨d88 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d87 C, 𝒜.mpr                    ⟨d88 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c89 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d90 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c90 :=
   dead_of_run C 287525 [c35, c69, c72, c83, c84, c85, c86, c89]
-    (List.forall_mem_cons.mpr ⟨d35 C, List.forall_mem_cons.mpr ⟨d69 C, List.forall_mem_cons.mpr ⟨d72 C, List.forall_mem_cons.mpr ⟨d83 C, List.forall_mem_cons.mpr ⟨d84 C, List.forall_mem_cons.mpr ⟨d85 C, List.forall_mem_cons.mpr ⟨d86 C, List.forall_mem_cons.mpr ⟨d89 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d35 C, 𝒜.mpr                    ⟨d69 C, 𝒜.mpr                    ⟨d72 C, 𝒜.mpr                    ⟨d83 C, 𝒜.mpr                    ⟨d84 C, 𝒜.mpr                    ⟨d85 C, 𝒜.mpr                    ⟨d86 C, 𝒜.mpr                    ⟨d89 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩⟩⟩)
     c90 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d91 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c91 :=
   dead_of_run C 8979490383 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c91 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d92 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c92 :=
   dead_of_run C 1099376361465 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c92 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d93 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c93 :=
   dead_of_run C 274877906817 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c93 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d94 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c94 :=
   dead_of_run C 4294967295 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c94 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d95 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c95 :=
   dead_of_run C 2780192697 [c92, c93, c94]
-    (List.forall_mem_cons.mpr ⟨d92 C, List.forall_mem_cons.mpr ⟨d93 C, List.forall_mem_cons.mpr ⟨d94 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩)
+    (𝒜.mpr                    ⟨d92 C, 𝒜.mpr                    ⟨d93 C, 𝒜.mpr                    ⟨d94 C, fun _ h => absurd h 𝒞               ⟩⟩⟩)
     c95 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d96 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c96 :=
   dead_of_run C 1215473383425 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c96 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d97 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c97 :=
   dead_of_run C 68719476705 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c97 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d98 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c98 :=
   dead_of_run C 9646072139769 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c98 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem d99 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c99 :=
   dead_of_run C 1090721939393 [c98]
-    (List.forall_mem_cons.mpr ⟨d98 C, fun _ h => absurd h List.not_mem_nil⟩)
+    (𝒜.mpr                    ⟨d98 C, fun _ h => absurd h 𝒞               ⟩)
     c99 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d100 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c100 :=
   dead_of_run C 272730423233 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c100 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d101 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c101 :=
   dead_of_run C 399973531617 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c101 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d102 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c102 :=
   dead_of_run C 59229569009 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c102 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d103 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c103 :=
   dead_of_run C 3790694514687 [c99, c100, c101, c102]
-    (List.forall_mem_cons.mpr ⟨d99 C, List.forall_mem_cons.mpr ⟨d100 C, List.forall_mem_cons.mpr ⟨d101 C, List.forall_mem_cons.mpr ⟨d102 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d99 C, 𝒜.mpr                    ⟨d100 C, 𝒜.mpr                    ⟨d101 C, 𝒜.mpr                    ⟨d102 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c103 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d104 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c104 :=
   dead_of_run C 236918276033 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c104 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d105 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c105 :=
   dead_of_run C 2147090369 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c105 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d106 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c106 :=
   dead_of_run C 1057597938689 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c106 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d107 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c107 :=
   dead_of_run C 2095943763905 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c107 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d108 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c108 :=
   dead_of_run C 8793207341009 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c108 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d109 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c109 :=
   dead_of_run C 562948342546425 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c109 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d110 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c110 :=
   dead_of_run C 6449967136767 [c108, c109]
-    (List.forall_mem_cons.mpr ⟨d108 C, List.forall_mem_cons.mpr ⟨d109 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d108 C, 𝒜.mpr                    ⟨d109 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c110 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d111 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c111 :=
   dead_of_run C 51599737094129 [c107, c110]
-    (List.forall_mem_cons.mpr ⟨d107 C, List.forall_mem_cons.mpr ⟨d110 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d107 C, 𝒜.mpr                    ⟨d110 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c111 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d112 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c112 :=
   dead_of_run C 8589934589 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c112 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d113 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c113 :=
   dead_of_run C 574724758685 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c113 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d114 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c114 :=
   dead_of_run C 2355429369 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c114 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d115 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c115 :=
   dead_of_run C 1099150917377 [c111, c112, c113, c114]
-    (List.forall_mem_cons.mpr ⟨d111 C, List.forall_mem_cons.mpr ⟨d112 C, List.forall_mem_cons.mpr ⟨d113 C, List.forall_mem_cons.mpr ⟨d114 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d111 C, 𝒜.mpr                    ⟨d112 C, 𝒜.mpr                    ⟨d113 C, 𝒜.mpr                    ⟨d114 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c115 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d116 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c116 :=
   dead_of_run C 493258276833 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c116 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d117 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c117 :=
   dead_of_run C 261992970495 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c117 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d118 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c118 :=
   dead_of_run C 787349489 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c118 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d119 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c119 :=
   dead_of_run C 196837373 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c119 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d120 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c120 :=
   dead_of_run C 268434929 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c120 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d121 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c121 :=
   dead_of_run C 67108733 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c121 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d122 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c122 :=
   dead_of_run C 123314569089 [c116, c117, c118, c119, c120, c121]
-    (List.forall_mem_cons.mpr ⟨d116 C, List.forall_mem_cons.mpr ⟨d117 C, List.forall_mem_cons.mpr ⟨d118 C, List.forall_mem_cons.mpr ⟨d119 C, List.forall_mem_cons.mpr ⟨d120 C, List.forall_mem_cons.mpr ⟨d121 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d116 C, 𝒜.mpr                    ⟨d117 C, 𝒜.mpr                    ⟨d118 C, 𝒜.mpr                    ⟨d119 C, 𝒜.mpr                    ⟨d120 C, 𝒜.mpr                    ⟨d121 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩)
     c122 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d123 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c123 :=
   dead_of_run C 393674745 [c115, c122]
-    (List.forall_mem_cons.mpr ⟨d115 C, List.forall_mem_cons.mpr ⟨d122 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d115 C, 𝒜.mpr                    ⟨d122 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c123 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d124 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c124 :=
   dead_of_run C 34359738353 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c124 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d125 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c125 :=
   dead_of_run C 173762045 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c125 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d126 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c126 :=
   dead_of_run C 17179869177 [c124, c125]
-    (List.forall_mem_cons.mpr ⟨d124 C, List.forall_mem_cons.mpr ⟨d125 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d124 C, 𝒜.mpr                    ⟨d125 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c126 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d127 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c127 :=
   dead_of_run C 1215473646585 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c127 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d128 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c128 :=
   dead_of_run C 8589934589 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c128 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d129 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c129 :=
   dead_of_run C 393674745 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c129 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d130 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c130 :=
   dead_of_run C 3946066198013 [c128, c129]
-    (List.forall_mem_cons.mpr ⟨d128 C, List.forall_mem_cons.mpr ⟨d129 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d128 C, 𝒜.mpr                    ⟨d129 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c130 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d131 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c131 :=
   dead_of_run C 549755813633 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c131 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d132 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c132 :=
   dead_of_run C 134193149 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c132 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d133 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c133 :=
   dead_of_run C 1782558490097 [c131, c132]
-    (List.forall_mem_cons.mpr ⟨d131 C, List.forall_mem_cons.mpr ⟨d132 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d131 C, 𝒜.mpr                    ⟨d132 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c133 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d134 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c134 :=
   dead_of_run C 2181443878785 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c134 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d135 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c135 :=
   dead_of_run C 1049338585017 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c135 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d136 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c136 :=
   dead_of_run C 261992474609 [c134, c135]
-    (List.forall_mem_cons.mpr ⟨d134 C, List.forall_mem_cons.mpr ⟨d135 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d134 C, 𝒜.mpr                    ⟨d135 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c136 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d137 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c137 :=
   dead_of_run C 196837373 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c137 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d138 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c138 :=
   dead_of_run C 17894322345 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c138 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d139 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c139 :=
   dead_of_run C 130996237305 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c139 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d140 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c140 :=
   dead_of_run C 45550547942457 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c140 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d141 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c141 :=
   dead_of_run C 288563591153 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c141 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d142 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c142 :=
   dead_of_run C 177932333049 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c142 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d143 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c143 :=
   dead_of_run C 261992474609 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c143 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d144 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c144 :=
   dead_of_run C 511704057 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c144 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d145 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c145 :=
   dead_of_run C 381300735 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c145 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d146 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c146 :=
   dead_of_run C 9495885809 [c138, c139, c140, c141, c142, c143, c144, c145]
-    (List.forall_mem_cons.mpr ⟨d138 C, List.forall_mem_cons.mpr ⟨d139 C, List.forall_mem_cons.mpr ⟨d140 C, List.forall_mem_cons.mpr ⟨d141 C, List.forall_mem_cons.mpr ⟨d142 C, List.forall_mem_cons.mpr ⟨d143 C, List.forall_mem_cons.mpr ⟨d144 C, List.forall_mem_cons.mpr ⟨d145 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d138 C, 𝒜.mpr                    ⟨d139 C, 𝒜.mpr                    ⟨d140 C, 𝒜.mpr                    ⟨d141 C, 𝒜.mpr                    ⟨d142 C, 𝒜.mpr                    ⟨d143 C, 𝒜.mpr                    ⟨d144 C, 𝒜.mpr                    ⟨d145 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩⟩⟩)
     c146 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d147 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c147 :=
   dead_of_run C 268386297 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c147 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d148 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c148 :=
   dead_of_run C 134193149 [c136, c137, c146, c147]
-    (List.forall_mem_cons.mpr ⟨d136 C, List.forall_mem_cons.mpr ⟨d137 C, List.forall_mem_cons.mpr ⟨d146 C, List.forall_mem_cons.mpr ⟨d147 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d136 C, 𝒜.mpr                    ⟨d137 C, 𝒜.mpr                    ⟨d146 C, 𝒜.mpr                    ⟨d147 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c148 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d149 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c149 :=
   dead_of_run C 45810120689 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c149 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d150 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c150 :=
   dead_of_run C 8589934589 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c150 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d151 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c151 :=
   dead_of_run C 7130233438193 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c151 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d152 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c152 :=
   dead_of_run C 30106095 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c152 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d153 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c153 :=
   dead_of_run C 695048175 [c149, c150, c151, c152]
-    (List.forall_mem_cons.mpr ⟨d149 C, List.forall_mem_cons.mpr ⟨d150 C, List.forall_mem_cons.mpr ⟨d151 C, List.forall_mem_cons.mpr ⟨d152 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d149 C, 𝒜.mpr                    ⟨d150 C, 𝒜.mpr                    ⟨d151 C, 𝒜.mpr                    ⟨d152 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c153 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d154 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c154 :=
   dead_of_run C 22905060345 [c148, c153]
-    (List.forall_mem_cons.mpr ⟨d148 C, List.forall_mem_cons.mpr ⟨d153 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d148 C, 𝒜.mpr                    ⟨d153 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c154 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d155 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c155 :=
   dead_of_run C 6553166610955257 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c155 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d156 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c156 :=
   dead_of_run C 17045651453 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c156 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d157 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c157 :=
   dead_of_run C 70368542851065 [c155, c156]
-    (List.forall_mem_cons.mpr ⟨d155 C, List.forall_mem_cons.mpr ⟨d156 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d155 C, 𝒜.mpr                    ⟨d156 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c157 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d158 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c158 :=
   dead_of_run C 34359738353 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c158 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d159 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c159 :=
   dead_of_run C 1215473646585 [c157, c158]
-    (List.forall_mem_cons.mpr ⟨d157 C, List.forall_mem_cons.mpr ⟨d158 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d157 C, 𝒜.mpr                    ⟨d158 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c159 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d160 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c160 :=
   dead_of_run C 9723789172673 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c160 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d161 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c161 :=
   dead_of_run C 98418687 [c159, c160]
-    (List.forall_mem_cons.mpr ⟨d159 C, List.forall_mem_cons.mpr ⟨d160 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d159 C, 𝒜.mpr                    ⟨d160 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c161 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d162 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c162 :=
   dead_of_run C 67108733 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c162 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d163 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c163 :=
   dead_of_run C 34359738353 [c161, c162]
-    (List.forall_mem_cons.mpr ⟨d161 C, List.forall_mem_cons.mpr ⟨d162 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d161 C, 𝒜.mpr                    ⟨d162 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c163 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d164 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c164 :=
   dead_of_run C 134193149 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c164 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d165 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c165 :=
   dead_of_run C 30106095 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c165 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d166 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c166 :=
   dead_of_run C 98418687 [c164, c165]
-    (List.forall_mem_cons.mpr ⟨d164 C, List.forall_mem_cons.mpr ⟨d165 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d164 C, 𝒜.mpr                    ⟨d165 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c166 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d167 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c167 :=
   dead_of_run C 27852480509 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c167 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d168 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c168 :=
   dead_of_run C 31981563 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c168 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d169 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c169 :=
   dead_of_run C 17677305 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c169 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d170 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c170 :=
   dead_of_run C 15990783 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c170 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d171 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c171 :=
   dead_of_run C 23451327 [c163, c166, c167, c168, c169, c170]
-    (List.forall_mem_cons.mpr ⟨d163 C, List.forall_mem_cons.mpr ⟨d166 C, List.forall_mem_cons.mpr ⟨d167 C, List.forall_mem_cons.mpr ⟨d168 C, List.forall_mem_cons.mpr ⟨d169 C, List.forall_mem_cons.mpr ⟨d170 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d163 C, 𝒜.mpr                    ⟨d166 C, 𝒜.mpr                    ⟨d167 C, 𝒜.mpr                    ⟨d168 C, 𝒜.mpr                    ⟨d169 C, 𝒜.mpr                    ⟨d170 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩)
     c171 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d172 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c172 :=
   dead_of_run C 4457156782337 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c172 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d173 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c173 :=
   dead_of_run C 323433399859455 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c173 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d174 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c174 :=
   dead_of_run C 8589934589 [c172, c173]
-    (List.forall_mem_cons.mpr ⟨d172 C, List.forall_mem_cons.mpr ⟨d173 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d172 C, 𝒜.mpr                    ⟨d173 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c174 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d175 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c175 :=
   dead_of_run C 17179869177 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c175 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d176 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c176 :=
   dead_of_run C 85945853 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c176 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d177 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c177 :=
   dead_of_run C 31568529717233 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c177 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d178 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c178 :=
   dead_of_run C 2750267249 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c178 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d179 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c179 :=
   dead_of_run C 173762045 [c177, c178]
-    (List.forall_mem_cons.mpr ⟨d177 C, List.forall_mem_cons.mpr ⟨d178 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d177 C, 𝒜.mpr                    ⟨d178 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c179 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d180 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c180 :=
   dead_of_run C 1125758172921855 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c180 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d181 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c181 :=
   dead_of_run C 5693834641407 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c181 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d182 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c182 :=
   dead_of_run C 8589934589 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c182 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d183 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c183 :=
   dead_of_run C 35184271425533 [c181, c182]
-    (List.forall_mem_cons.mpr ⟨d181 C, List.forall_mem_cons.mpr ⟨d182 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d181 C, 𝒜.mpr                    ⟨d182 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c183 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d184 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c184 :=
   dead_of_run C 11265094647807 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c184 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d185 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c185 :=
   dead_of_run C 18843435005 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c185 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d186 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c186 :=
   dead_of_run C 274877906817 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c186 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d187 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c187 :=
   dead_of_run C 18843434943 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c187 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d188 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c188 :=
   dead_of_run C 1099373215743 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c188 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d189 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c189 :=
   dead_of_run C 4294967295 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c189 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d190 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c190 :=
   dead_of_run C 2199023254529 [c184, c185, c186, c187, c188, c189]
-    (List.forall_mem_cons.mpr ⟨d184 C, List.forall_mem_cons.mpr ⟨d185 C, List.forall_mem_cons.mpr ⟨d186 C, List.forall_mem_cons.mpr ⟨d187 C, List.forall_mem_cons.mpr ⟨d188 C, List.forall_mem_cons.mpr ⟨d189 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d184 C, 𝒜.mpr                    ⟨d185 C, 𝒜.mpr                    ⟨d186 C, 𝒜.mpr                    ⟨d187 C, 𝒜.mpr                    ⟨d188 C, 𝒜.mpr                    ⟨d189 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩)
     c190 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d191 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c191 :=
   dead_of_run C 17179869177 [c183, c190]
-    (List.forall_mem_cons.mpr ⟨d183 C, List.forall_mem_cons.mpr ⟨d190 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d183 C, 𝒜.mpr                    ⟨d190 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c191 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d192 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c192 :=
   dead_of_run C 5457561725 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c192 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d193 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c193 :=
   dead_of_run C 1177714685 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c193 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d194 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c194 :=
   dead_of_run C 549685559427 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c194 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d195 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c195 :=
   dead_of_run C 17179869177 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c195 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d196 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c196 :=
   dead_of_run C 481697535 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c196 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d197 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c197 :=
   dead_of_run C 8589934589 [c195, c196]
-    (List.forall_mem_cons.mpr ⟨d195 C, List.forall_mem_cons.mpr ⟨d196 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d195 C, 𝒜.mpr                    ⟨d196 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c197 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d198 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c198 :=
   dead_of_run C 268433337 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c198 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d199 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c199 :=
   dead_of_run C 98418687 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c199 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d200 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c200 :=
   dead_of_run C 68718934017 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c200 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d201 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c201 :=
   dead_of_run C 2750267249 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c201 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d202 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c202 :=
   dead_of_run C 8589934589 [c180, c191, c192, c193, c194, c197, c198, c199, c200, c201]
-    (List.forall_mem_cons.mpr ⟨d180 C, List.forall_mem_cons.mpr ⟨d191 C, List.forall_mem_cons.mpr ⟨d192 C, List.forall_mem_cons.mpr ⟨d193 C, List.forall_mem_cons.mpr ⟨d194 C, List.forall_mem_cons.mpr ⟨d197 C, List.forall_mem_cons.mpr ⟨d198 C, List.forall_mem_cons.mpr ⟨d199 C, List.forall_mem_cons.mpr ⟨d200 C, List.forall_mem_cons.mpr ⟨d201 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d180 C, 𝒜.mpr                    ⟨d191 C, 𝒜.mpr                    ⟨d192 C, 𝒜.mpr                    ⟨d193 C, 𝒜.mpr                    ⟨d194 C, 𝒜.mpr                    ⟨d197 C, 𝒜.mpr                    ⟨d198 C, 𝒜.mpr                    ⟨d199 C, 𝒜.mpr                    ⟨d200 C, 𝒜.mpr                    ⟨d201 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩)
     c202 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d203 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c203 :=
   dead_of_run C 516276756977 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c203 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d204 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c204 :=
   dead_of_run C 393674745 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c204 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d205 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c205 :=
   dead_of_run C 268433337 [c203, c204]
-    (List.forall_mem_cons.mpr ⟨d203 C, List.forall_mem_cons.mpr ⟨d204 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d203 C, 𝒜.mpr                    ⟨d204 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c205 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d206 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c206 :=
   dead_of_run C 8589934589 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c206 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d207 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c207 :=
   dead_of_run C 311122758017885 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c207 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d208 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c208 :=
   dead_of_run C 180219263825405 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c208 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d209 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c209 :=
   dead_of_run C 4747943933 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c209 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d210 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c210 :=
   dead_of_run C 343783407 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c210 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d211 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c211 :=
   dead_of_run C 67108335 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c211 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d212 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c212 :=
   dead_of_run C 137438953409 [c208, c209, c210, c211]
-    (List.forall_mem_cons.mpr ⟨d208 C, List.forall_mem_cons.mpr ⟨d209 C, List.forall_mem_cons.mpr ⟨d210 C, List.forall_mem_cons.mpr ⟨d211 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d208 C, 𝒜.mpr                    ⟨d209 C, 𝒜.mpr                    ⟨d210 C, 𝒜.mpr                    ⟨d211 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c212 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d213 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c213 :=
   dead_of_run C 85945853 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c213 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d214 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c214 :=
   dead_of_run C 134217465 [c206, c207, c212, c213]
-    (List.forall_mem_cons.mpr ⟨d206 C, List.forall_mem_cons.mpr ⟨d207 C, List.forall_mem_cons.mpr ⟨d212 C, List.forall_mem_cons.mpr ⟨d213 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d206 C, 𝒜.mpr                    ⟨d207 C, 𝒜.mpr                    ⟨d212 C, 𝒜.mpr                    ⟨d213 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c214 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d215 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c215 :=
   dead_of_run C 10915123445 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c215 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d216 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c216 :=
   dead_of_run C 171891705 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c216 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d217 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c217 :=
   dead_of_run C 85945853 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c217 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d218 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c218 :=
   dead_of_run C 30106095 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c218 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d219 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c219 :=
   dead_of_run C 85945853 [c205, c214, c215, c216, c217, c218]
-    (List.forall_mem_cons.mpr ⟨d205 C, List.forall_mem_cons.mpr ⟨d214 C, List.forall_mem_cons.mpr ⟨d215 C, List.forall_mem_cons.mpr ⟨d216 C, List.forall_mem_cons.mpr ⟨d217 C, List.forall_mem_cons.mpr ⟨d218 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d205 C, 𝒜.mpr                    ⟨d214 C, 𝒜.mpr                    ⟨d215 C, 𝒜.mpr                    ⟨d216 C, 𝒜.mpr                    ⟨d217 C, 𝒜.mpr                    ⟨d218 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩)
     c219 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d220 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c220 :=
   dead_of_run C 42972927 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c220 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d221 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c221 :=
   dead_of_run C 268433405 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c221 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d222 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c222 :=
   dead_of_run C 27199685 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c222 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d223 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c223 :=
   dead_of_run C 10860105 [c221, c222]
-    (List.forall_mem_cons.mpr ⟨d221 C, List.forall_mem_cons.mpr ⟨d222 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d221 C, 𝒜.mpr                    ⟨d222 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c223 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d224 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c224 :=
   dead_of_run C 18546653 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c224 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d225 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c225 :=
   dead_of_run C 9273327 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c225 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d226 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c226 :=
   dead_of_run C 4193789 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c226 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d227 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c227 :=
   dead_of_run C 18546653 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c227 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d228 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c228 :=
   dead_of_run C 5430053 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c228 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d229 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c229 :=
   dead_of_run C 4194293 [c179, c202, c219, c220, c223, c224, c225, c226, c227, c228]
-    (List.forall_mem_cons.mpr ⟨d179 C, List.forall_mem_cons.mpr ⟨d202 C, List.forall_mem_cons.mpr ⟨d219 C, List.forall_mem_cons.mpr ⟨d220 C, List.forall_mem_cons.mpr ⟨d223 C, List.forall_mem_cons.mpr ⟨d224 C, List.forall_mem_cons.mpr ⟨d225 C, List.forall_mem_cons.mpr ⟨d226 C, List.forall_mem_cons.mpr ⟨d227 C, List.forall_mem_cons.mpr ⟨d228 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d179 C, 𝒜.mpr                    ⟨d202 C, 𝒜.mpr                    ⟨d219 C, 𝒜.mpr                    ⟨d220 C, 𝒜.mpr                    ⟨d223 C, 𝒜.mpr                    ⟨d224 C, 𝒜.mpr                    ⟨d225 C, 𝒜.mpr                    ⟨d226 C, 𝒜.mpr                    ⟨d227 C, 𝒜.mpr                    ⟨d228 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩)
     c229 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d230 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c230 :=
   dead_of_run C 24998345727 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c230 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d231 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c231 :=
   dead_of_run C 261992474609 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c231 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d232 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c232 :=
   dead_of_run C 246629138429 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c232 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d233 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c233 :=
   dead_of_run C 134217465 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c233 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d234 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c234 :=
   dead_of_run C 68719476705 [c232, c233]
-    (List.forall_mem_cons.mpr ⟨d232 C, List.forall_mem_cons.mpr ⟨d233 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d232 C, 𝒜.mpr                    ⟨d233 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c234 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d235 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c235 :=
   dead_of_run C 353083959293 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c235 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d236 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c236 :=
   dead_of_run C 17179869177 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c236 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d237 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c237 :=
   dead_of_run C 13065558949887 [c236]
-    (List.forall_mem_cons.mpr ⟨d236 C, fun _ h => absurd h List.not_mem_nil⟩)
+    (𝒜.mpr                    ⟨d236 C, fun _ h => absurd h 𝒞               ⟩)
     c237 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d238 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c238 :=
   dead_of_run C 127926015 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c238 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d239 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c239 :=
   dead_of_run C 511704057 [c237, c238]
-    (List.forall_mem_cons.mpr ⟨d237 C, List.forall_mem_cons.mpr ⟨d238 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d237 C, 𝒜.mpr                    ⟨d238 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c239 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d240 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c240 :=
   dead_of_run C 197807069 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c240 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d241 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c241 :=
   dead_of_run C 63963129 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c241 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d242 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c242 :=
   dead_of_run C 4294967295 [c231, c234, c235, c239, c240, c241]
-    (List.forall_mem_cons.mpr ⟨d231 C, List.forall_mem_cons.mpr ⟨d234 C, List.forall_mem_cons.mpr ⟨d235 C, List.forall_mem_cons.mpr ⟨d239 C, List.forall_mem_cons.mpr ⟨d240 C, List.forall_mem_cons.mpr ⟨d241 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d231 C, 𝒜.mpr                    ⟨d234 C, 𝒜.mpr                    ⟨d235 C, 𝒜.mpr                    ⟨d239 C, 𝒜.mpr                    ⟨d240 C, 𝒜.mpr                    ⟨d241 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩)
     c242 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d243 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c243 :=
   dead_of_run C 68719476705 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c243 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d244 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c244 :=
   dead_of_run C 134216703 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c244 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d245 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c245 :=
   dead_of_run C 523985944545 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c245 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d246 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c246 :=
   dead_of_run C 9133578729 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c246 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d247 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c247 :=
   dead_of_run C 17179869177 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c247 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d248 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c248 :=
   dead_of_run C 4566789363 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c248 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d249 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c249 :=
   dead_of_run C 1047971883005 [c245, c246, c247, c248]
-    (List.forall_mem_cons.mpr ⟨d245 C, List.forall_mem_cons.mpr ⟨d246 C, List.forall_mem_cons.mpr ⟨d247 C, List.forall_mem_cons.mpr ⟨d248 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d245 C, 𝒜.mpr                    ⟨d246 C, 𝒜.mpr                    ⟨d247 C, 𝒜.mpr                    ⟨d248 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c249 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d250 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c250 :=
   dead_of_run C 2283394685 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c250 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d251 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c251 :=
   dead_of_run C 281800383 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c251 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d252 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c252 :=
   dead_of_run C 4400594421233 [c250, c251]
-    (List.forall_mem_cons.mpr ⟨d250 C, List.forall_mem_cons.mpr ⟨d251 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d250 C, 𝒜.mpr                    ⟨d251 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c252 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d253 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c253 :=
   dead_of_run C 1073733617 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c253 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d254 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c254 :=
   dead_of_run C 134217465 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c254 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d255 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c255 :=
   dead_of_run C 1525200893 [c249, c252, c253, c254]
-    (List.forall_mem_cons.mpr ⟨d249 C, List.forall_mem_cons.mpr ⟨d252 C, List.forall_mem_cons.mpr ⟨d253 C, List.forall_mem_cons.mpr ⟨d254 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d249 C, 𝒜.mpr                    ⟨d252 C, 𝒜.mpr                    ⟨d253 C, 𝒜.mpr                    ⟨d254 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c255 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d256 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c256 :=
   dead_of_run C 481689609 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c256 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d257 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c257 :=
   dead_of_run C 17179869177 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c257 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d258 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c258 :=
   dead_of_run C 11446493 [c243, c244, c255, c256, c257]
-    (List.forall_mem_cons.mpr ⟨d243 C, List.forall_mem_cons.mpr ⟨d244 C, List.forall_mem_cons.mpr ⟨d255 C, List.forall_mem_cons.mpr ⟨d256 C, List.forall_mem_cons.mpr ⟨d257 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d243 C, 𝒜.mpr                    ⟨d244 C, 𝒜.mpr                    ⟨d255 C, 𝒜.mpr                    ⟨d256 C, 𝒜.mpr                    ⟨d257 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩)
     c258 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d259 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c259 :=
   dead_of_run C 5723247 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c259 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d260 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c260 :=
   dead_of_run C 2978909 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c260 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d261 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c261 :=
   dead_of_run C 8388543 [c259, c260]
-    (List.forall_mem_cons.mpr ⟨d259 C, List.forall_mem_cons.mpr ⟨d260 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d259 C, 𝒜.mpr                    ⟨d260 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c261 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d262 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c262 :=
   dead_of_run C 77790313381373 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c262 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d263 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c263 :=
   dead_of_run C 16764904736697 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c263 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d264 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c264 :=
   dead_of_run C 272730423233 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c264 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d265 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c265 :=
   dead_of_run C 2147466689 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c265 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d266 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c266 :=
   dead_of_run C 196837373 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c266 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d267 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c267 :=
   dead_of_run C 33554367 [c263, c264, c265, c266]
-    (List.forall_mem_cons.mpr ⟨d263 C, List.forall_mem_cons.mpr ⟨d264 C, List.forall_mem_cons.mpr ⟨d265 C, List.forall_mem_cons.mpr ⟨d266 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d263 C, 𝒜.mpr                    ⟨d264 C, 𝒜.mpr                    ⟨d265 C, 𝒜.mpr                    ⟨d266 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c267 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d268 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c268 :=
   dead_of_run C 48824895 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c268 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d269 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c269 :=
   dead_of_run C 16137663 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c269 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d270 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c270 :=
   dead_of_run C 2198742237177 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c270 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d271 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c271 :=
   dead_of_run C 8589934589 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c271 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d272 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c272 :=
   dead_of_run C 89473013 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c272 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d273 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c273 :=
   dead_of_run C 196837373 [c271, c272]
-    (List.forall_mem_cons.mpr ⟨d271 C, List.forall_mem_cons.mpr ⟨d272 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d271 C, 𝒜.mpr                    ⟨d272 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c273 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d274 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c274 :=
   dead_of_run C 67108335 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c274 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d275 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c275 :=
   dead_of_run C 33554169 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c275 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d276 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c276 :=
   dead_of_run C 37093305 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c276 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d277 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c277 :=
   dead_of_run C 13599845 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c277 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d278 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c278 :=
   dead_of_run C 18546653 [c270, c273, c274, c275, c276, c277]
-    (List.forall_mem_cons.mpr ⟨d270 C, List.forall_mem_cons.mpr ⟨d273 C, List.forall_mem_cons.mpr ⟨d274 C, List.forall_mem_cons.mpr ⟨d275 C, List.forall_mem_cons.mpr ⟨d276 C, List.forall_mem_cons.mpr ⟨d277 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d270 C, 𝒜.mpr                    ⟨d273 C, 𝒜.mpr                    ⟨d274 C, 𝒜.mpr                    ⟨d275 C, 𝒜.mpr                    ⟨d276 C, 𝒜.mpr                    ⟨d277 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩)
     c278 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d279 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c279 :=
   dead_of_run C 9273327 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c279 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d280 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c280 :=
   dead_of_run C 8388543 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c280 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d281 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c281 :=
   dead_of_run C 4636665 [c279, c280]
-    (List.forall_mem_cons.mpr ⟨d279 C, List.forall_mem_cons.mpr ⟨d280 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d279 C, 𝒜.mpr                    ⟨d280 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c281 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d282 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c282 :=
   dead_of_run C 4636665 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c282 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d283 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c283 :=
   dead_of_run C 2978909 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c283 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d284 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c284 :=
   dead_of_run C 16777169 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c284 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d285 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c285 :=
   dead_of_run C 10860105 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c285 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d286 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c286 :=
   dead_of_run C 4194293 [c284, c285]
-    (List.forall_mem_cons.mpr ⟨d284 C, List.forall_mem_cons.mpr ⟨d285 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d284 C, 𝒜.mpr                    ⟨d285 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c286 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d287 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c287 :=
   dead_of_run C 2318333 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c287 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d288 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c288 :=
   dead_of_run C 2715029 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c288 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d289 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c289 :=
   dead_of_run C 2318333 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c289 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d290 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c290 :=
   dead_of_run C 2097147 [c288, c289]
-    (List.forall_mem_cons.mpr ⟨d288 C, List.forall_mem_cons.mpr ⟨d289 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d288 C, 𝒜.mpr                    ⟨d289 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c290 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d291 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c291 :=
   dead_of_run C 1489455 [c287, c290]
-    (List.forall_mem_cons.mpr ⟨d287 C, List.forall_mem_cons.mpr ⟨d290 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d287 C, 𝒜.mpr                    ⟨d290 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c291 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d292 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c292 :=
   dead_of_run C 196837373 [c262, c267, c268, c269, c278, c281, c282, c283, c286, c291]
-    (List.forall_mem_cons.mpr ⟨d262 C, List.forall_mem_cons.mpr ⟨d267 C, List.forall_mem_cons.mpr ⟨d268 C, List.forall_mem_cons.mpr ⟨d269 C, List.forall_mem_cons.mpr ⟨d278 C, List.forall_mem_cons.mpr ⟨d281 C, List.forall_mem_cons.mpr ⟨d282 C, List.forall_mem_cons.mpr ⟨d283 C, List.forall_mem_cons.mpr ⟨d286 C, List.forall_mem_cons.mpr ⟨d291 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d262 C, 𝒜.mpr                    ⟨d267 C, 𝒜.mpr                    ⟨d268 C, 𝒜.mpr                    ⟨d269 C, 𝒜.mpr                    ⟨d278 C, 𝒜.mpr                    ⟨d281 C, 𝒜.mpr                    ⟨d282 C, 𝒜.mpr                    ⟨d283 C, 𝒜.mpr                    ⟨d286 C, 𝒜.mpr                    ⟨d291 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩)
     c292 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d293 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c293 :=
   dead_of_run C 2097149 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c293 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d294 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c294 :=
   dead_of_run C 1489455 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c294 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d295 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c295 :=
   dead_of_run C 1159167 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c295 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d296 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c296 :=
   dead_of_run C 1159167 [c294, c295]
-    (List.forall_mem_cons.mpr ⟨d294 C, List.forall_mem_cons.mpr ⟨d295 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d294 C, 𝒜.mpr                    ⟨d295 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c296 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d297 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c297 :=
   dead_of_run C 1048575 [c293, c296]
-    (List.forall_mem_cons.mpr ⟨d293 C, List.forall_mem_cons.mpr ⟨d296 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d293 C, 𝒜.mpr                    ⟨d296 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c297 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d298 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c298 :=
   dead_of_run C 4489747455 [c91, c95, c96, c97, c103, c104, c105, c106, c123, c126, c127, c130, c133, c154, c171, c174, c175, c176, c229, c230, c242, c258, c261, c292, c297]
-    (List.forall_mem_cons.mpr ⟨d91 C, List.forall_mem_cons.mpr ⟨d95 C, List.forall_mem_cons.mpr ⟨d96 C, List.forall_mem_cons.mpr ⟨d97 C, List.forall_mem_cons.mpr ⟨d103 C, List.forall_mem_cons.mpr ⟨d104 C, List.forall_mem_cons.mpr ⟨d105 C, List.forall_mem_cons.mpr ⟨d106 C, List.forall_mem_cons.mpr ⟨d123 C, List.forall_mem_cons.mpr ⟨d126 C, List.forall_mem_cons.mpr ⟨d127 C, List.forall_mem_cons.mpr ⟨d130 C, List.forall_mem_cons.mpr ⟨d133 C, List.forall_mem_cons.mpr ⟨d154 C, List.forall_mem_cons.mpr ⟨d171 C, List.forall_mem_cons.mpr ⟨d174 C, List.forall_mem_cons.mpr ⟨d175 C, List.forall_mem_cons.mpr ⟨d176 C, List.forall_mem_cons.mpr ⟨d229 C, List.forall_mem_cons.mpr ⟨d230 C, List.forall_mem_cons.mpr ⟨d242 C, List.forall_mem_cons.mpr ⟨d258 C, List.forall_mem_cons.mpr ⟨d261 C, List.forall_mem_cons.mpr ⟨d292 C, List.forall_mem_cons.mpr ⟨d297 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d91 C, 𝒜.mpr                    ⟨d95 C, 𝒜.mpr                    ⟨d96 C, 𝒜.mpr                    ⟨d97 C, 𝒜.mpr                    ⟨d103 C, 𝒜.mpr                    ⟨d104 C, 𝒜.mpr                    ⟨d105 C, 𝒜.mpr                    ⟨d106 C, 𝒜.mpr                    ⟨d123 C, 𝒜.mpr                    ⟨d126 C, 𝒜.mpr                    ⟨d127 C, 𝒜.mpr                    ⟨d130 C, 𝒜.mpr                    ⟨d133 C, 𝒜.mpr                    ⟨d154 C, 𝒜.mpr                    ⟨d171 C, 𝒜.mpr                    ⟨d174 C, 𝒜.mpr                    ⟨d175 C, 𝒜.mpr                    ⟨d176 C, 𝒜.mpr                    ⟨d229 C, 𝒜.mpr                    ⟨d230 C, 𝒜.mpr                    ⟨d242 C, 𝒜.mpr                    ⟨d258 C, 𝒜.mpr                    ⟨d261 C, 𝒜.mpr                    ⟨d292 C, 𝒜.mpr                    ⟨d297 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩)
     c298 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d299 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c299 :=
   dead_of_run C 524285 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c299 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d300 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c300 :=
   dead_of_run C 763013 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c300 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d301 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c301 :=
   dead_of_run C 262143 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c301 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d302 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c302 :=
   dead_of_run C 65525 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c302 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d303 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c303 :=
   dead_of_run C 32765 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c303 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d304 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c304 :=
   dead_of_run C 2097149 [c23, c90, c298, c299, c300, c301, c302, c303]
-    (List.forall_mem_cons.mpr ⟨d23 C, List.forall_mem_cons.mpr ⟨d90 C, List.forall_mem_cons.mpr ⟨d298 C, List.forall_mem_cons.mpr ⟨d299 C, List.forall_mem_cons.mpr ⟨d300 C, List.forall_mem_cons.mpr ⟨d301 C, List.forall_mem_cons.mpr ⟨d302 C, List.forall_mem_cons.mpr ⟨d303 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d23 C, 𝒜.mpr                    ⟨d90 C, 𝒜.mpr                    ⟨d298 C, 𝒜.mpr                    ⟨d299 C, 𝒜.mpr                    ⟨d300 C, 𝒜.mpr                    ⟨d301 C, 𝒜.mpr                    ⟨d302 C, 𝒜.mpr                    ⟨d303 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩⟩⟩)
     c304 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d305 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c305 :=
   dead_of_run C 2553087 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c305 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d306 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c306 :=
   dead_of_run C 2205125 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c306 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d307 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c307 :=
   dead_of_run C 5106173 [c305, c306]
-    (List.forall_mem_cons.mpr ⟨d305 C, List.forall_mem_cons.mpr ⟨d306 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d305 C, 𝒜.mpr                    ⟨d306 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c307 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d308 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c308 :=
   dead_of_run C 147974659243889 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c308 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d309 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c309 :=
   dead_of_run C 196870109 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c309 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d310 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c310 :=
   dead_of_run C 24608765 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c310 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d311 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c311 :=
   dead_of_run C 16777085 [c309, c310]
-    (List.forall_mem_cons.mpr ⟨d309 C, List.forall_mem_cons.mpr ⟨d310 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d309 C, 𝒜.mpr                    ⟨d310 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c311 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d312 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c312 :=
   dead_of_run C 98435055 [c308, c311]
-    (List.forall_mem_cons.mpr ⟨d308 C, List.forall_mem_cons.mpr ⟨d311 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d308 C, 𝒜.mpr                    ⟨d311 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c312 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d313 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c313 :=
   dead_of_run C 4194297 [c307, c312]
-    (List.forall_mem_cons.mpr ⟨d307 C, List.forall_mem_cons.mpr ⟨d312 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d307 C, 𝒜.mpr                    ⟨d312 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c313 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d314 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c314 :=
   dead_of_run C 2097149 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c314 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d315 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c315 :=
   dead_of_run C 4636665 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c315 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d316 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c316 :=
   dead_of_run C 4193787 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c316 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d317 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c317 :=
   dead_of_run C 2318333 [c315, c316]
-    (List.forall_mem_cons.mpr ⟨d315 C, List.forall_mem_cons.mpr ⟨d316 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d315 C, 𝒜.mpr                    ⟨d316 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c317 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d318 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c318 :=
   dead_of_run C 2855765 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c318 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d319 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c319 :=
   dead_of_run C 140736376733693 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c319 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d320 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c320 :=
   dead_of_run C 255421107 [c319]
-    (List.forall_mem_cons.mpr ⟨d319 C, fun _ h => absurd h List.not_mem_nil⟩)
+    (𝒜.mpr                    ⟨d319 C, fun _ h => absurd h 𝒞               ⟩)
     c320 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d321 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c321 :=
   dead_of_run C 2553389 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c321 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d322 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c322 :=
   dead_of_run C 2318333 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c322 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d323 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c323 :=
   dead_of_run C 8388585 [c321, c322]
-    (List.forall_mem_cons.mpr ⟨d321 C, List.forall_mem_cons.mpr ⟨d322 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d321 C, 𝒜.mpr                    ⟨d322 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c323 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d324 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c324 :=
   dead_of_run C 2100969 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c324 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d325 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c325 :=
   dead_of_run C 9273327 [c323, c324]
-    (List.forall_mem_cons.mpr ⟨d323 C, List.forall_mem_cons.mpr ⟨d324 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d323 C, 𝒜.mpr                    ⟨d324 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c325 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d326 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c326 :=
   dead_of_run C 525245 [c317, c318, c320, c325]
-    (List.forall_mem_cons.mpr ⟨d317 C, List.forall_mem_cons.mpr ⟨d318 C, List.forall_mem_cons.mpr ⟨d320 C, List.forall_mem_cons.mpr ⟨d325 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d317 C, 𝒜.mpr                    ⟨d318 C, 𝒜.mpr                    ⟨d320 C, 𝒜.mpr                    ⟨d325 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c326 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d327 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c327 :=
   dead_of_run C 1127201409 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c327 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d328 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c328 :=
   dead_of_run C 2097149 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c328 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d329 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c329 :=
   dead_of_run C 17179869177 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c329 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d330 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c330 :=
   dead_of_run C 1427883 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c330 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d331 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c331 :=
   dead_of_run C 549751488509 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c331 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d332 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c332 :=
   dead_of_run C 5920453033469 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c332 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d333 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c333 :=
   dead_of_run C 91784366847 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c333 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d334 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c334 :=
   dead_of_run C 356633276415 [c332, c333]
-    (List.forall_mem_cons.mpr ⟨d332 C, List.forall_mem_cons.mpr ⟨d333 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d332 C, 𝒜.mpr                    ⟨d333 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c334 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d335 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c335 :=
   dead_of_run C 584549038593 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c335 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d336 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c336 :=
   dead_of_run C 9133578725 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c336 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d337 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c337 :=
   dead_of_run C 24998345727 [c331, c334, c335, c336]
-    (List.forall_mem_cons.mpr ⟨d331 C, List.forall_mem_cons.mpr ⟨d334 C, List.forall_mem_cons.mpr ⟨d335 C, List.forall_mem_cons.mpr ⟨d336 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d331 C, 𝒜.mpr                    ⟨d334 C, 𝒜.mpr                    ⟨d335 C, 𝒜.mpr                    ⟨d336 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c337 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d338 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c338 :=
   dead_of_run C 16777169 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c338 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d339 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c339 :=
   dead_of_run C 2097149 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c339 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d340 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c340 :=
   dead_of_run C 1489455 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c340 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d341 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c341 :=
   dead_of_run C 2097147 [c337, c338, c339, c340]
-    (List.forall_mem_cons.mpr ⟨d337 C, List.forall_mem_cons.mpr ⟨d338 C, List.forall_mem_cons.mpr ⟨d339 C, List.forall_mem_cons.mpr ⟨d340 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d337 C, 𝒜.mpr                    ⟨d338 C, 𝒜.mpr                    ⟨d339 C, 𝒜.mpr                    ⟨d340 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     c341 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d342 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c342 :=
   dead_of_run C 1048575 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c342 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d343 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c343 :=
   dead_of_run C 389385 [c314, c326, c327, c328, c329, c330, c341, c342]
-    (List.forall_mem_cons.mpr ⟨d314 C, List.forall_mem_cons.mpr ⟨d326 C, List.forall_mem_cons.mpr ⟨d327 C, List.forall_mem_cons.mpr ⟨d328 C, List.forall_mem_cons.mpr ⟨d329 C, List.forall_mem_cons.mpr ⟨d330 C, List.forall_mem_cons.mpr ⟨d341 C, List.forall_mem_cons.mpr ⟨d342 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d314 C, 𝒜.mpr                    ⟨d326 C, 𝒜.mpr                    ⟨d327 C, 𝒜.mpr                    ⟨d328 C, 𝒜.mpr                    ⟨d329 C, 𝒜.mpr                    ⟨d330 C, 𝒜.mpr                    ⟨d341 C, 𝒜.mpr                    ⟨d342 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩⟩⟩⟩⟩)
     c343 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d344 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c344 :=
   dead_of_run C 32763 [c313, c343]
-    (List.forall_mem_cons.mpr ⟨d313 C, List.forall_mem_cons.mpr ⟨d343 C, fun _ h => absurd h List.not_mem_nil⟩⟩)
+    (𝒜.mpr                    ⟨d313 C, 𝒜.mpr                    ⟨d343 C, fun _ h => absurd h 𝒞               ⟩⟩)
     c344 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem d345 {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d c345 :=
   dead_of_run C 24029 []
-    (fun _ h => absurd h List.not_mem_nil)
+    (fun _ h => absurd h 𝒞               )
     c345 evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 set_option maxRecDepth 20000 in
 theorem dRoot {d : ℕ} {P : Finset ℕ} (C : Ctx P d 6561 8192 100) : Dead P d cRoot :=
   dead_of_run C 927 [c0, c304, c344, c345]
-    (List.forall_mem_cons.mpr ⟨d0 C, List.forall_mem_cons.mpr ⟨d304 C, List.forall_mem_cons.mpr ⟨d344 C, List.forall_mem_cons.mpr ⟨d345 C, fun _ h => absurd h List.not_mem_nil⟩⟩⟩⟩)
+    (𝒜.mpr                    ⟨d0 C, 𝒜.mpr                    ⟨d304 C, 𝒜.mpr                    ⟨d344 C, 𝒜.mpr                    ⟨d345 C, fun _ h => absurd h 𝒞               ⟩⟩⟩⟩)
     cRoot evalAll.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
 
 
@@ -5375,18 +5382,18 @@ theorem vals {d u v : ℕ} {T : Finset ℕ} (hd : 1 ≤ d) (hT : ∀ r ∈ T, r.
     (E : (2 ^ d + 1) * (∏ r ∈ T, (r + 1)) = 2 ^ u * 3 ^ v * (∏ r ∈ T, r)) :
     ∑ r ∈ T, (r + 1).factorization 2 = u ∧
       (2 ^ d + 1).factorization 3 + ∑ r ∈ T, (r + 1).factorization 3 = v := by
-  have num : (∏ r ∈ T, (r + 1)) ≠ 0 := Finset.prod_ne_zero_iff.mpr (fun _ _ => Nat.succ_ne_zero _)
-  have den : (∏ r ∈ T, r) ≠ 0 := Finset.prod_ne_zero_iff.mpr (fun r hr => (hT r hr).1.ne_zero)
+  have num : (∏ r ∈ T, (r + 1)) ≠ 0 := 𝓗.mpr                       (fun _ _ => 𝓂                _)
+  have den : (∏ r ∈ T, r) ≠ 0 := 𝓗.mpr                       (fun r hr => (hT r hr).1.ne_zero)
   have den2 : ¬ 2 ∣ ∏ r ∈ T, r := by
     intro h
-    obtain ⟨q, mq, dv⟩ := (Nat.prime_two.prime.dvd_finsetProd_iff _).mp h
-    have h1 := (Nat.prime_dvd_prime_iff_eq Nat.prime_two (hT q mq).1).mp dv
+    obtain ⟨q, mq, dv⟩ := (𝓀.prime.dvd_finsetProd_iff             _).mp h
+    have h1 := (𝒴                          𝓀             (hT q mq).1).mp dv
     have h2 := (hT q mq).2
     omega
   have den3 : ¬ 3 ∣ ∏ r ∈ T, r := by
     intro h
-    obtain ⟨q, mq, dv⟩ := (Nat.prime_three.prime.dvd_finsetProd_iff _).mp h
-    have h1 := (Nat.prime_dvd_prime_iff_eq Nat.prime_three (hT q mq).1).mp dv
+    obtain ⟨q, mq, dv⟩ := (𝒳.prime.dvd_finsetProd_iff               _).mp h
+    have h1 := (𝒴                          𝒳               (hT q mq).1).mp dv
     have h2 := (hT q mq).2
     omega
   have odd2 : ¬ 2 ∣ 2 ^ d + 1 := by
@@ -5395,18 +5402,18 @@ theorem vals {d u v : ℕ} {T : Finset ℕ} (hd : 1 ≤ d) (hT : ∀ r ∈ T, r.
   have val2 := congrArg (fun x : ℕ => x.factorization 2) E
   have val3 := congrArg (fun x : ℕ => x.factorization 3) E
   constructor
-  · simpa [Nat.factorization_mul (by positivity : 2 ^ d + 1 ≠ 0) num,
-      Nat.factorization_mul (by positivity : 2 ^ u * 3 ^ v ≠ 0) den,
-      Nat.factorization_mul (by positivity : (2 : ℕ) ^ u ≠ 0) (by positivity : (3 : ℕ) ^ v ≠ 0),
-      Finsupp.add_apply, Nat.factorization_prod_apply (fun q (_ : q ∈ T) => Nat.succ_ne_zero q),
-      Nat.factorization_eq_zero_of_not_dvd odd2, Nat.factorization_eq_zero_of_not_dvd den2,
-      Nat.prime_two.factorization_pow, Nat.prime_three.factorization_pow] using val2
-  · simpa [Nat.factorization_mul (by positivity : 2 ^ d + 1 ≠ 0) num,
-      Nat.factorization_mul (by positivity : 2 ^ u * 3 ^ v ≠ 0) den,
-      Nat.factorization_mul (by positivity : (2 : ℕ) ^ u ≠ 0) (by positivity : (3 : ℕ) ^ v ≠ 0),
-      Finsupp.add_apply, Nat.factorization_prod_apply (fun q (_ : q ∈ T) => Nat.succ_ne_zero q),
-      Nat.factorization_eq_zero_of_not_dvd den3,
-      Nat.prime_two.factorization_pow, Nat.prime_three.factorization_pow] using val3
+  · simpa [𝒻                     (by positivity : 2 ^ d + 1 ≠ 0) num,
+      𝒻                     (by positivity : 2 ^ u * 3 ^ v ≠ 0) den,
+      𝒻                     (by positivity : (2 : ℕ) ^ u ≠ 0) (by positivity : (3 : ℕ) ^ v ≠ 0),
+      Finsupp.add_apply, 𝓖                            (fun q (_ : q ∈ T) => 𝓂                q),
+      𝓃                                    odd2, 𝓃                                    den2,
+      𝓀.factorization_pow            , 𝒳.factorization_pow              ] using val2
+  · simpa [𝒻                     (by positivity : 2 ^ d + 1 ≠ 0) num,
+      𝒻                     (by positivity : 2 ^ u * 3 ^ v ≠ 0) den,
+      𝒻                     (by positivity : (2 : ℕ) ^ u ≠ 0) (by positivity : (3 : ℕ) ^ v ≠ 0),
+      Finsupp.add_apply, 𝓖                            (fun q (_ : q ∈ T) => 𝓂                q),
+      𝓃                                    den3,
+      𝓀.factorization_pow            , 𝒳.factorization_pow              ] using val3
 
 /-- A prime factor of `2 ^ a + 1` is `1` modulo `256` when `128` divides `a`. -/
 theorem mod256 {a s : ℕ} (ha : 128 ∣ a) (hpos : 0 < a) (hs : s.Prime) (hsd : s ∣ 2 ^ a + 1) :
@@ -5416,7 +5423,7 @@ theorem mod256 {a s : ℕ} (ha : 128 ∣ a) (hpos : 0 < a) (hs : s.Prime) (hsd :
     intro h
     rw [h] at hsd
     have hpow : 2 ∣ (2 : ℕ) ^ (128 * k) := dvd_pow_self _ (by omega)
-    have h1 : 2 ∣ 1 := (Nat.dvd_add_right hpow).mp hsd
+    have h1 : 2 ∣ 1 := (𝓰                 hpow).mp hsd
     omega
   have hd' : s ∣ (2 ^ k) ^ (2 ^ 7) + 1 := by
     have e : (2 : ℕ) ^ (128 * k) = (2 ^ k) ^ (2 ^ 7) := by
@@ -5440,9 +5447,9 @@ theorem step_false {a s : ℕ} {T : Finset ℕ} (ha : 100 ≤ a) (h128 : 128 ∣
   have hK : ∀ c : ℕ, c.Prime → c ∣ 6561 → c ∈ ({3} : Finset ℕ) := fun c hc hcd => by
     have h6561 : (6561 : ℕ) = 3 ^ 8 := by norm_num
     rw [h6561] at hcd
-    exact Finset.mem_singleton.mpr
-      ((Nat.prime_dvd_prime_iff_eq hc Nat.prime_three).mp (hc.dvd_of_dvd_pow hcd))
-  have hn3 : ∀ {c : ℕ}, c ≠ 3 → c ∉ ({3} : Finset ℕ) := fun h h' => h (Finset.mem_singleton.mp h')
+    exact 𝒩.mpr                   
+      ((𝒴                          hc 𝒳              ).mp (hc.dvd_of_dvd_pow hcd))
+  have hn3 : ∀ {c : ℕ}, c ≠ 3 → c ∉ ({3} : Finset ℕ) := fun h h' => h (𝒩.mp                    h')
   obtain ⟨S1, -, S3, -, -, S6, -, -⟩ := facts hP hK E
   have E' : (2 ^ a + 1) * (∏ r ∈ T, (r + 1)) = 2 ^ (a - 12) * 3 ^ 8 * (∏ r ∈ T, r) := by
     have pw : 2 ^ (a + 1) = 8192 * 2 ^ (a - 12) := by
@@ -5457,19 +5464,19 @@ theorem step_false {a s : ℕ} {T : Finset ℕ} (ha : 100 ≤ a) (h128 : 128 ∣
   obtain ⟨h2sum, h3sum⟩ := vals (by omega) (fun r hr => ⟨(hT r hr).1, (hT r hr).2.1⟩) E'
   have hs256 : s % 256 = 1 := mod256 h128 (by omega) (hT s hsT).1 hsd
   have hf : ∀ x : ℕ, 3 ∣ x + 1 → 1 ≤ (x + 1).factorization 3 := fun x hx =>
-    Nat.prime_three.factorization_pos_of_dvd (Nat.succ_ne_zero x) hx
+    𝒳.factorization_pos_of_dvd               (𝓂                x) hx
   have h71 : 2 ≤ ((71 : ℕ) + 1).factorization 3 :=
-    (Nat.prime_three.pow_dvd_iff_le_factorization (by norm_num)).mp (by norm_num)
+    (𝒳.pow_dvd_iff_le_factorization               (by norm_num)).mp (by norm_num)
   have hS : ∀ p ∈ T, p % 3 = 2 → p ∈ ([5, 11, 23, 29, 47, 71] : List ℕ) ∨ (11777 ≤ p ∧ p % 256 = 1) := by
     intro p hp hp3
     by_contra hcon
     rw [not_or] at hcon
     obtain ⟨hnl, hns⟩ := hcon
-    simp only [List.mem_cons, List.mem_nil_iff, or_false, not_or] at hnl
+    simp only [𝒯            , 𝒸               , or_false, not_or] at hnl
     have hps : p ≠ s := fun e => hns (e ▸ ⟨hsbig, hs256⟩)
     have hsub : ({5, 11, 23, 29, 47, 71, s, p} : Finset ℕ) ⊆ T := by
       intro x hx
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      simp only [𝒲                , 𝒩                   ] at hx
       rcases hx with h | h | h | h | h | h | h | h
       · rw [h]
         exact h12 5 (by simp)
@@ -5487,14 +5494,14 @@ theorem step_false {a s : ℕ} {T : Finset ℕ} (ha : 100 ≤ a) (h128 : 128 ∣
         exact hsT
       · rw [h]
         exact hp
-    have hle := Finset.sum_le_sum_of_subset (f := fun q => (q + 1).factorization 3) hsub
-    rw [Finset.sum_insert (by simp only [Finset.mem_insert, Finset.mem_singleton]; omega),
-      Finset.sum_insert (by simp only [Finset.mem_insert, Finset.mem_singleton]; omega),
-      Finset.sum_insert (by simp only [Finset.mem_insert, Finset.mem_singleton]; omega),
-      Finset.sum_insert (by simp only [Finset.mem_insert, Finset.mem_singleton]; omega),
-      Finset.sum_insert (by simp only [Finset.mem_insert, Finset.mem_singleton]; omega),
-      Finset.sum_insert (by simp only [Finset.mem_insert, Finset.mem_singleton]; omega),
-      Finset.sum_insert (by simp only [Finset.mem_singleton]; omega), Finset.sum_singleton] at hle
+    have hle := 𝓔                           (f := fun q => (q + 1).factorization 3) hsub
+    rw [𝒽                 (by simp only [𝒲                , 𝒩                   ]; omega),
+      𝒽                 (by simp only [𝒲                , 𝒩                   ]; omega),
+      𝒽                 (by simp only [𝒲                , 𝒩                   ]; omega),
+      𝒽                 (by simp only [𝒲                , 𝒩                   ]; omega),
+      𝒽                 (by simp only [𝒲                , 𝒩                   ]; omega),
+      𝒽                 (by simp only [𝒲                , 𝒩                   ]; omega),
+      𝒽                 (by simp only [𝒩                   ]; omega), 𝓿                   ] at hle
     have h5 := hf 5 (by norm_num)
     have h11 := hf 11 (by norm_num)
     have h23 := hf 23 (by norm_num)
@@ -5514,16 +5521,16 @@ theorem step_false {a s : ℕ} {T : Finset ℕ} (ha : 100 ≤ a) (h128 : 128 ∣
       hY0 := by
         intro y hy hyT
         obtain ⟨-, h3, hnot⟩ := hT y hyT
-        simp only [List.mem_cons, List.mem_nil_iff, or_false] at hy
-        simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hnot
+        simp only [𝒯            , 𝒸               , or_false] at hy
+        simp only [𝒲                , 𝒩                   , not_or] at hnot
         omega
       hKN := h12
       hS := hS
       hm := ha }
   have hfil : T.filter (fun p => p ∉ ([] : List ℕ)) = T :=
-    Finset.filter_true_of_mem fun p _ => List.not_mem_nil
+    𝔈                         fun p _ => 𝒞               
   have hSt : St T a [] 4 8 12 := by
-    refine ⟨fun x hx => absurd hx List.not_mem_nil, List.nodup_nil, fun p hp hp4 => ?_, ?_, ?_⟩
+    refine ⟨fun x hx => absurd hx 𝒞               , 𝔐             , fun p hp hp4 => ?_, ?_, ?_⟩
     · have h3 := (hT p hp).2.1
       exact absurd hp4 (by omega)
     · rw [hfil]
@@ -5531,14 +5538,14 @@ theorem step_false {a s : ℕ} {T : Finset ℕ} (ha : 100 ≤ a) (h128 : 128 ∣
     · rw [hfil]
       omega
   have hL : Link0 T [] [] 1 1 4 7 [5] := by
-    refine ⟨rfl, rfl, rfl, fun x hx => absurd hx List.not_mem_nil,
+    refine ⟨rfl, rfl, rfl, fun x hx => absurd hx 𝒞               ,
       fun p hp h1 h2 _ => ?_, fun v hv => ?_, by norm_num, by norm_num⟩
     · have hpp := (hT p hp).1
       interval_cases p
       · exact absurd hpp (by norm_num)
-      · exact List.mem_cons_self
+      · exact 𝒬                 
       · exact absurd hpp (by norm_num)
-    · rw [List.mem_singleton] at hv
+    · rw [𝓪                 ] at hv
       omega
   exact dRoot C [] hL hSt
 
@@ -5549,7 +5556,7 @@ theorem step_main {a : ℕ} {P : Finset ℕ} (hbig : 1000 ^ 6 < a) (h128 : 128 �
     (E : (2 ^ a + 1) * (1 + 3 ^ 11) * (∏ p ∈ P, (p + 1)) = 2 ^ (a + 1) * 3 ^ 11 * (∏ p ∈ P, p))
     (h12 : ∀ k ∈ ([5, 11, 23, 29, 31, 43, 47, 61, 71, 127, 283, 367] : List ℕ), k ∈ P) : False := by
   obtain ⟨advance, seed, -, -, -, -, from3, -⟩ := OMA.R_Erdos1052_erdos_1052_R1_H2_R1.facts hP
-    (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.prime_dvd_prime_pow (e := 11) (by decide : Nat.Prime 3)) E
+    (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.prime_dvd_prime_pow (e := 11) (by decide : 𝓊         3)) E
   have fixed := E1052Strip.forced_fixed advance from3
   have stripped := E1052Strip.strip_eleven fixed E
   have ha : 100 ≤ a := by
@@ -5561,19 +5568,19 @@ theorem step_main {a : ℕ} {P : Finset ℕ} (hbig : 1000 ^ 6 < a) (h128 : 128 �
   have hsP : s ∈ P := seed s hsp (by omega) (by simpa using (show s ≠ 3 by omega)) hsd
   refine step_false (T := P \ {7, 17, 67, 83, 331, 661}) (s := s) ha h128 (fun r hr => ?_) (fun k hk => ?_) ?_
     hs3 hsbig hsd stripped
-  · obtain ⟨hrP, hrn⟩ := Finset.mem_sdiff.mp hr
+  · obtain ⟨hrP, hrn⟩ := 𝓒.mp                hr
     have hr2 := hP r hrP
     refine ⟨hr2.1, ?_, hrn⟩
     have h2 := hr2.1.two_le
     have hne3 : r ≠ 3 := fun e => h3P (e ▸ hrP)
     have hne2 := hr2.2
     omega
-  · refine Finset.mem_sdiff.mpr ⟨h12 k hk, ?_⟩
-    simp only [List.mem_cons, List.mem_nil_iff, or_false] at hk
-    simp only [Finset.mem_insert, Finset.mem_singleton]
+  · refine 𝓒.mpr                ⟨h12 k hk, ?_⟩
+    simp only [𝒯            , 𝒸               , or_false] at hk
+    simp only [𝒲                , 𝒩                   ]
     omega
-  · refine Finset.mem_sdiff.mpr ⟨hsP, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton]
+  · refine 𝓒.mpr                ⟨hsP, ?_⟩
+    simp only [𝒲                , 𝒩                   ]
     omega
 
 end S19E1052Z
@@ -5591,23 +5598,23 @@ theorem parent_main : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R
       hr3 ((unique r).mp ⟨hp, hr2, (hp.pow_dvd_iff_le_factorization hn0).mpr h⟩)
     omega
   have h3n : 3 ∣ n := Nat.dvd_of_factorization_pos (by omega)
-  have h3pf : 3 ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨Nat.prime_three, h3n, hn0⟩
+  have h3pf : 3 ∈ n.primeFactors := 𝓦.mpr                    ⟨𝒳              , h3n, hn0⟩
   obtain ⟨hP, E⟩ := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.kernel_balance_one hperfect h3pf (by decide) hs
-  rw [he, Nat.factorization_def n Nat.prime_two] at E
+  rw [he, Nat.factorization_def n 𝓀            ] at E
   refine S19E1052Z.step_main lower even hP ?_ E (fun k hk => ?_)
   · simp
   · have hkmem : k ∈ ({5, 11, 23, 29, 31, 43, 47, 61, 71, 127, 283, 367} : Finset ℕ) := by
-      simp only [List.mem_cons, List.mem_nil_iff, or_false] at hk
-      simp only [Finset.mem_insert, Finset.mem_singleton]
+      simp only [𝒯            , 𝒸               , or_false] at hk
+      simp only [𝒲                , 𝒩                   ]
       exact hk
     have hkn : k ∣ n := twelve k hkmem
     have hk23 : k ≠ 2 ∧ k ≠ 3 := by
-      simp only [List.mem_cons, List.mem_nil_iff, or_false] at hk
+      simp only [𝒯            , 𝒸               , or_false] at hk
       omega
     have hkp : k.Prime := by
-      simp only [List.mem_cons, List.mem_nil_iff, or_false] at hk
+      simp only [𝒯            , 𝒸               , or_false] at hk
       rcases hk with h | h | h | h | h | h | h | h | h | h | h | h <;> rw [h] <;> norm_num
-    simp only [Finset.mem_filter, Finset.mem_erase, Nat.mem_primeFactors, Finset.mem_singleton]
+    simp only [𝒥                , 𝓫               , 𝓦                   , 𝒩                   ]
     exact ⟨⟨hk23.1, hkp, hkn, hn0⟩, hk23.2⟩
 
 namespace StepH2E1052
@@ -5616,18 +5623,18 @@ theorem no_661 {a : ℕ} {R : Finset ℕ} (hR : ∀ p ∈ R, p.Prime ∧ 463 ≤
     (balance : (2^a+1)*2^48*(∏ p ∈ R, (p+1)) = 2^(a+1)*(141472367660109 : ℕ)*(∏ p ∈ R,p)) :
     661 ∉ R := by
   intro h661
-  have h331 : Nat.Prime 331 := by norm_num
+  have h331 : 𝓊         331 := by norm_num
   have hd : 331 ∣ (2^a+1)*2^48*(∏ p ∈ R, (p+1)) :=
     Dvd.dvd.mul_left ((show (331:ℕ) ∣ 661+1 by norm_num).trans
-      (Finset.dvd_prod_of_mem (fun p => p+1) h661)) _
+      (𝔉                      (fun p => p+1) h661)) _
   rw [balance] at hd
-  rcases (Nat.Prime.dvd_mul h331).mp hd with h | h
-  · rcases (Nat.Prime.dvd_mul h331).mp h with h | h
-    · have := (Nat.prime_dvd_prime_iff_eq h331 Nat.prime_two).mp (h331.dvd_of_dvd_pow h)
+  rcases (𝓇                 h331).mp hd with h | h
+  · rcases (𝓇                 h331).mp h with h | h
+    · have := (𝒴                          h331 𝓀            ).mp (h331.dvd_of_dvd_pow h)
       omega
     · exact absurd h (by norm_num)
   · obtain ⟨q, hq, hqd⟩ := (Prime.dvd_finset_prod_iff h331.prime (fun p => p)).mp h
-    have := (Nat.prime_dvd_prime_iff_eq h331 (hR q hq).1).mp hqd
+    have := (𝒴                          h331 (hR q hq).1).mp hqd
     have := (hR q hq).2
     omega
 
@@ -5645,25 +5652,25 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_
   have h661 := StepH2E1052.no_661 hR balance
   let F : Finset ℕ := {5, 11, 23, 29, 31, 43, 47, 61, 71, 127, 283, 367}
   have hdisj : Disjoint F R := by
-    rw [Finset.disjoint_left]
+    rw [𝔊                   ]
     intro p hpF hpR
     have := (hR p hpR).2
     have hle : p ≤ 367 := by
-      simp only [F, Finset.mem_insert, Finset.mem_singleton] at hpF
+      simp only [F, 𝒲                , 𝒩                   ] at hpF
       omega
     omega
   have hN : (∏ p ∈ F, (p+1)) = 209222891263481610240 := by decide
   have hD : (∏ p ∈ F, p) = 131298853914391128295 := by decide
   refine S19E1052Z.step_false (T := F ∪ R) (s := s) ha h128 (fun r hr => ?_) (fun k hk => ?_)
-    (Finset.mem_union_right _ hsR) hs3 hsbig hsd ?_
-  · rcases Finset.mem_union.mp hr with h | h
+    (𝔄                      _ hsR) hs3 hsbig hsd ?_
+  · rcases 𝔇.mp                hr with h | h
     · have hF : ∀ x ∈ F, x.Prime ∧ 3 < x ∧ x ∉ ({7, 17, 67, 83, 331, 661} : Finset ℕ) := by
         decide +kernel
       exact hF r h
     · have := hR r h
       refine ⟨this.1, by omega, ?_⟩
       intro hm
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+      simp only [𝒲                , 𝒩                   ] at hm
       rcases hm with hm | hm | hm | hm | hm | hm
       · omega
       · omega
@@ -5671,11 +5678,11 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_
       · omega
       · omega
       · exact h661 (by rw [← hm]; exact h)
-  · apply Finset.mem_union_left
-    simp only [List.mem_cons, List.mem_nil_iff, or_false] at hk
-    simp only [F, Finset.mem_insert, Finset.mem_singleton]
+  · apply 𝔅                    
+    simp only [𝒯            , 𝒸               , or_false] at hk
+    simp only [F, 𝒲                , 𝒩                   ]
     exact hk
-  · rw [Finset.prod_union hdisj, Finset.prod_union hdisj, hN, hD]
+  · rw [𝓧                 hdisj, 𝓧                 hdisj, hN, hD]
     calc (2 ^ a + 1) * 8192 * (209222891263481610240 * ∏ p ∈ R, (p + 1))
         = 6089187555 * ((2^a+1)*2^48*(∏ p ∈ R, (p+1))) := by ring
       _ = 6089187555 * (2^(a+1)*(141472367660109 : ℕ)*(∏ p ∈ R,p)) := by rw [balance]

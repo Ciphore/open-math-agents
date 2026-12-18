@@ -1,4 +1,18 @@
 import OMAReductions.R_Erdos267_erdos_267_variants_generalisation_ratio_limit_to_infinity_R1
+open Bool renaming eq_false_of_not_eq_true → 𝓗,false_eq_true → 𝔲,eq_true_of_not_eq_false → ĝ
+open Filter renaming tendsto_add_atTop_nat → 𝓎,tendsto_pow_atTop → 𝓲,eventually_atTop → 𝔘,eventually_ge_atTop → Ē,atTop → ē
+open Finset renaming mem_filter → 𝒜,range → 𝒞,mem_range → 𝒢,mem_product → 𝒥,Ico → 𝒬,sum_congr → 𝒳,mem_sdiff → 𝒽,mem_image → 𝓀,card_le_card → 𝓁,sum_le_sum → 𝓊,sum_le_sum_of_subset → 𝓌,univ → 𝓑,sum_add_distrib → 𝓙,mul_sum → 𝓚,card_image_le → 𝓡,mem_union → 𝓧,sum_product → 𝓨,sum_eq_single → 𝓭,mem_singleton → 𝓮,sum_sdiff → 𝓯,mem_univ → 𝓳,prod_le_pow_card → 𝓶,sum_union_inter → 𝓹,prod_coe_sort → 𝔀,filter_subset → 𝔁,union_sdiff_of_subset → 𝔂,card_le_card_of_injOn → 𝔃,sum_filter → 𝔒,card_range → 𝔓,card_image_iff → 𝔜,card_union_le → 𝔡,card_filter_add_card_filter_not → 𝔢,sum_insert → 𝔱,prod_pos → 𝔸,sum_Ico_eq_sum_range → 𝕁,mem_Ico → 𝕂,card_image_of_injOn → 𝕄,abs_sum_le_sum_abs → 𝕆,mem_of_mem_erase → 𝕌,ne_of_mem_erase → 𝕍,dvd_prod_of_mem → 𝕎,sum_range_succ → 𝕓,prod_erase_mul → 𝕔,sum_erase_add → 𝕖,single_le_sum → 𝕗,prod_le_prod → 𝕜,card_le_one → 𝕠,mem_insert → 𝕨,sum_image → 𝕭,filter_or → 𝕮,max'_mem → 𝕳,min'_le → 𝕶,le_max' → 𝕷,image → 𝖂,univ_nonempty → 𝖒,sum_subset → 𝖓,sum_sub_distrib → 𝖔,sum_range_zero → 𝖕,sum_range_sub' → 𝖖,sum_range_reflect → 𝖗,sum_pos → 𝖘,sum_neg_distrib → 𝖙,sum_mul → 𝖚,sum_le_sum_of_subset_of_nonneg → 𝖛,sum_eq_zero → 𝖜,sum_const → 𝖝,sdiff_union_of_subset → 𝖞,range_mono → 𝖟,prod_range_succ → Ā,not_subset → ā,not_nonempty_iff_eq_empty → Ă,nonempty_iff_ne_empty → ă,min'_mem → Ą,mem_insert_self → ą,mem_insert_of_mem → Ć,mem_biUnion → ć,mem_Icc → Ĉ,induction_on → ĉ,filter_congr → Ċ,card_pos → ċ,card_ne_zero → Č,card_insert_le → č,card_filter_le → Ď,card_erase_of_mem → ď,card_biUnion_le → Đ,Icc → đ
+open Fintype renaming card_coe → 𝔖,sum_ite_eq' → 𝔣,card_le_of_injective → 𝔷,equivFin → 𝕧,card_pi → 𝕬,card → 𝕾,sum_option → 𝖑
+open Function renaming comp_def → 𝓛,Injective → 𝓱,uncurry → 𝕟,iterate_succ_apply' → 𝖏,Surjective → 𝖐
+open Int renaming cast_zero → 𝓴,one_le_abs → 𝕊,cast_one → 𝖈,cast_ite → 𝖉
+open List renaming pairwise_iff_get → 𝓿,get_mem → 𝔉,pairwise_cons → Ě,mem_cons → ě,get_of_mem → Ĝ
+open Nat renaming mul_le_mul_left → 𝒦,gcd_pos_of_pos_left → 𝒪,mul_div_cancel' → 𝒰,mul_le_mul_right → 𝒱,dist_eq_sub_of_le_right → 𝒲,mod_eq_of_lt → 𝒴,clog → 𝒵,ne_of_gt → 𝒶,add_le_add_right → 𝒷,gcd_dvd_left → 𝒸,gcd_dvd_right → 𝒹,dist_eq_sub_of_le → 𝒻,le_of_dvd → 𝒿,mul_le_mul → 𝓂,pow_le_pow_left → 𝓃,coprime_div_gcd_div_gcd → 𝓅,add_le_add → 𝓆,not_even_iff_odd → 𝓇,add_mul_mod_self_left → 𝓈,mul_lt_mul_left → 𝓋,gcd_le_left → 𝓏,chineseRemainderOfFinset → 𝓐,le_mul_of_pos_right → 𝓒,mod_add_div → 𝓓,le_mul_self → 𝓔,two_mul_sq_add_one_le_two_pow_two_mul → 𝓖,factorization_le_iff_dvd → 𝓘,factorization_mul → 𝓜,coprime_two_right → 𝓠,div_pos → 𝓢,factorization → 𝓣,ordProj_mul_ordCompl_eq_self → 𝓥,mul_dvd_mul_iff_left → 𝓦,dvd_sub → 𝓩,dist_pos_of_ne → 𝓪,div_le_self → 𝓫,dvd_add_iff_right → 𝓬,div_le_div_right → 𝓰,eq_zero_of_dvd_of_lt → 𝓵,mod_mod_of_dvd → 𝓷,dvd_gcd → 𝓸,dist_mul_left → 𝓺,modEq_zero_iff_dvd → 𝓻,le_mul_of_pos_left → 𝓼,clog_le_iff_le_pow → 𝓽,exists_mul_mod_eq_of_coprime → 𝓾,zero_le → 𝔄,dvd_add_iff_left → 𝔇,cast_div_le → 𝔈,mul_left_cancel → 𝔊,le_of_lt → 𝔍,add_comm → 𝔎,mod_lt → 𝔐,pos_of_ne_zero → 𝔑,mul_lt_mul_of_pos_left → 𝔔,gcd_mul_left → 𝔙,exists_eq_add_of_le → 𝔚,dvd_div_iff_mul_dvd → 𝔛,dvd_of_mod_eq_zero → 𝔞,le_pow_clog → 𝔟,mul_pos → 𝔥,minFac_dvd → 𝔦,pow_lt_pow_right → 𝔧,mul_mod_mul_left → 𝔨,lt_floor_add_one → 𝔩,coprime_two_left → 𝔪,add_le_add_left → 𝔬,factorization_eq_zero_of_not_dvd → 𝔭,chineseRemainderOfFinset_lt_prod → 𝔮,find_spec → 𝔯,clog_mono → 𝔰,coprime_primes → 𝔳,find → 𝔴,mul_comm → 𝔵,lt_of_not_ge → 𝕀,exists_eq_succ_of_ne_zero → 𝕃,minFac_le → 𝕏,find_min' → 𝕐,mul_sub_left_distrib → 𝕒,gcd_comm → 𝕙,floor_le → 𝕚,clog_pow → 𝕛,mul_add_mod_of_lt → 𝕝,factorization_pow → 𝕞,fib_pos → 𝕡,not_odd_iff_even → 𝕥,add_mul_div_left → 𝕦,succ_eq_add_one → 𝕩,lt_mul_div_succ → 𝕪,add_left_cancel → 𝕫,mod_le → 𝕰,mod_eq_sub_mod → 𝕱,div_mul_cancel → 𝕲,mul_div_assoc → 𝕴,lt_succ_of_le → 𝕵,Prime → 𝕸,succ_le_succ → 𝕺,lt_succ_self → 𝕻,gcd_le_right → 𝕼,div_eq_of_lt → 𝕽,succ_le_iff → 𝕿,pow_dvd_pow → 𝖀,divModEquiv → 𝖁,mul_div_le → 𝖃,prime_two → 𝖄,mod_modEq → 𝖅,mod_self → 𝖇,le_pow → 𝖊
+open Nat.Coprime renaming of_dvd_left → 𝔹
+open Nat.ModEq renaming refl → 𝔅,cancel_left_of_coprime → 𝖍,cancel_left_div_gcd → 𝖎
+open Rat renaming cast_def → 𝕘
+open Real renaming one_lt_goldenRatio → 𝒩,goldenRatio_pos → 𝒯,goldenRatio_ne_zero → 𝓉,norm_eq_abs → 𝓍,inv_goldenRatio → 𝔤,goldenRatio_mul_fib_succ_add_fib → 𝔫,goldenRatio_mul_goldenConj → 𝔶,sq_sqrt → 𝕕,goldenRatio_sq → 𝕣,goldenConj_neg → 𝕤,coe_fib_eq → 𝕹,neg_one_lt_goldenConj → Ĕ,goldenRatio_irrational → ĕ,goldenRatio_add_goldenConj → Ė,goldenConj_sq → ė,goldenConj_mul_fib_succ_add_fib → Ę,goldenConj_irrational → ę
+open Set renaming range → 𝒾,disjoint_left → 𝔗,InjOn → 𝔾,MapsTo → 𝕯,Pairwise → 𝖆
+
 
 -- Step Erdos267.erdos_267.variants.generalisation_ratio_limit_to_infinity.R1.H1: hypothesis H1 of reduction Erdos267.erdos_267.variants.generalisation_ratio_limit_to_infinity.R1
 -- Credit: @qu1r0ra
@@ -35,21 +49,21 @@ open Real goldenRatio
 open scoped BigOperators
 theorem Q354 (n : ℕ) (hn : 0 < n) :
     φ ^ n ≤ φ ^ 2 * (Nat.fib n : ℝ) := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn)
-  have h := Real.goldenRatio_mul_fib_succ_add_fib k
+  obtain ⟨k, rfl⟩ := 𝕃 (𝒶 hn)
+  have h := 𝔫 k
   have hmono : (Nat.fib k : ℝ) ≤ Nat.fib (k + 1) := by
     exact_mod_cast Nat.fib_le_fib_succ
   calc
     φ ^ (k + 1) = φ * (Nat.fib (k + 1) : ℝ) + Nat.fib k := h.symm
     _ ≤ φ * (Nat.fib (k + 1) : ℝ) + Nat.fib (k + 1) := by gcongr
-    _ = φ ^ 2 * (Nat.fib (k + 1) : ℝ) := by rw [Real.goldenRatio_sq]; ring
+    _ = φ ^ 2 * (Nat.fib (k + 1) : ℝ) := by rw [𝕣]; ring
 theorem Q372 (n : ℕ → ℕ) (hmono : StrictMono n)
     (N j : ℕ) : n N + j ≤ n (N + j) := by
   simpa [add_comm] using hmono.add_le_nat j N
 theorem Q360 (m : ℕ) (hm : 0 < m) :
     (Nat.fib m : ℝ)⁻¹ ≤ φ ^ 2 * (φ⁻¹) ^ m := by
-  have hf : (0 : ℝ) < Nat.fib m := by exact_mod_cast Nat.fib_pos.mpr hm
-  have hp : 0 < φ ^ m := pow_pos Real.goldenRatio_pos _
+  have hf : (0 : ℝ) < Nat.fib m := by exact_mod_cast 𝕡.mpr hm
+  have hp : 0 < φ ^ m := pow_pos 𝒯 _
   have h := Q354 m hm
   rw [inv_pow]
   have hdiv : (1 : ℝ) / Nat.fib m ≤ φ ^ 2 / φ ^ m :=
@@ -62,8 +76,8 @@ theorem Q296
         (φ ^ 2 * (φ⁻¹) ^ (n N)) * φ ^ 2 := by
   let r : ℝ := φ⁻¹
   let C : ℝ := φ ^ 2 * r ^ (n N)
-  have hr0 : 0 ≤ r := by dsimp [r]; exact (inv_pos.mpr Real.goldenRatio_pos).le
-  have hr1 : r < 1 := by dsimp [r]; exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+  have hr0 : 0 ≤ r := by dsimp [r]; exact (inv_pos.mpr 𝒯).le
+  have hr1 : r < 1 := by dsimp [r]; exact inv_lt_one_of_one_lt₀ 𝒩
   have habs : |r| < 1 := by simpa [abs_of_nonneg hr0] using hr1
   have hg : Summable (fun j : ℕ => C * r ^ j) := by
     have h := (summable_geometric_of_abs_lt_one habs).const_smul C
@@ -86,8 +100,8 @@ theorem Q296
   have hgeom : (1 - r)⁻¹ = φ ^ 2 := by
     apply inv_eq_of_mul_eq_one_right
     dsimp [r]
-    field_simp [Real.goldenRatio_ne_zero]
-    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+    field_simp [𝓉]
+    nlinarith [𝕕 (by norm_num : (0 : ℝ) ≤ 5)]
   have hsumg : (∑' j : ℕ, C * r ^ j) = C * (1 - r)⁻¹ := by
     have h := (hasSum_geometric_of_abs_lt_one habs).const_smul C
     simpa only [smul_eq_mul] using h.tsum_eq
@@ -120,7 +134,7 @@ end OMAH1Research
 namespace OMAH1Research
 open scoped BigOperators
 def Q70 (n : ℕ → ℕ) (K m : ℕ) : ℤ :=
-  ∑ k ∈ Finset.range K, Q5 (n k) m
+  ∑ k ∈ 𝒞 K, Q5 (n k) m
 theorem Q244 (n m t : ℕ) :
     Q5 n (m + t * (4 * n)) = Q5 n m := by
   induction t with
@@ -137,11 +151,11 @@ theorem Q179
     n ≤ m := by
   unfold Q5 at h
   split_ifs at h with he h₂ h₄ h₄' <;> try contradiction
-  · have hm := Nat.mod_le m (2 * n)
+  · have hm := 𝕰 m (2 * n)
     omega
-  · have hm := Nat.mod_le m (4 * n)
+  · have hm := 𝕰 m (4 * n)
     omega
-  · have hm := Nat.mod_le m (4 * n)
+  · have hm := 𝕰 m (4 * n)
     omega
 theorem Q215
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k) (hmono : StrictMono n) (k : ℕ) :
@@ -159,16 +173,16 @@ theorem Q69
   have hposition := Q215 n hpos hmono k
   omega
 def Q1 (n : ℕ → ℕ) (m : ℕ) : ℤ :=
-  ∑ k ∈ Finset.range m, Q5 (n k) m
+  ∑ k ∈ 𝒞 m, Q5 (n k) m
 theorem Q35
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k) (hmono : StrictMono n)
     {m K : ℕ} (hmK : m ≤ K) :
     Q70 n K m = Q1 n m := by
   rw [Q70, Q1]
-  rw [← Finset.sum_subset (Finset.range_mono hmK)]
+  rw [← 𝖓 (𝖟 hmK)]
   intro k hkK hkm
   have hmk : m ≤ k := by
-    simpa only [Finset.mem_range, not_lt] using hkm
+    simpa only [𝒢, not_lt] using hkm
   exact Q69 n hpos hmono hmk
 end OMAH1Research
 namespace OMAH1Research
@@ -178,10 +192,10 @@ theorem Q336 (A B : ℤ)
     (A : ℝ) + (B : ℝ) * φ ≠ 0 := by
   by_cases hB : B = 0
   · subst B
-    simp only [Int.cast_zero, zero_mul, add_zero]
+    simp only [𝓴, zero_mul, add_zero]
     exact_mod_cast hAB.resolve_right (by simp)
   · intro h
-    have hrat := (irrational_iff_ne_rational φ).mp Real.goldenRatio_irrational
+    have hrat := (irrational_iff_ne_rational φ).mp ĕ
       (-A) B hB
     have hB0 : (B : ℝ) ≠ 0 := by exact_mod_cast hB
     apply hrat
@@ -193,10 +207,10 @@ theorem Q350 (A B : ℤ)
     (A : ℝ) + (B : ℝ) * ψ ≠ 0 := by
   by_cases hB : B = 0
   · subst B
-    simp only [Int.cast_zero, zero_mul, add_zero]
+    simp only [𝓴, zero_mul, add_zero]
     exact_mod_cast hAB.resolve_right (by simp)
   · intro h
-    have hrat := (irrational_iff_ne_rational ψ).mp Real.goldenConj_irrational
+    have hrat := (irrational_iff_ne_rational ψ).mp ę
       (-A) B hB
     have hB0 : (B : ℝ) ≠ 0 := by exact_mod_cast hB
     apply hrat
@@ -211,8 +225,7 @@ theorem Q337 (A B : ℤ) :
         (A : ℝ) ^ 2 + (A : ℝ) * B * (φ + ψ) +
           (B : ℝ) ^ 2 * (φ * ψ) := by ring
     _ = ((A * A + A * B - B * B : ℤ) : ℝ) := by
-      rw [Real.goldenRatio_add_goldenConj,
-        Real.goldenRatio_mul_goldenConj]
+      rw [Ė, 𝔶]
       push_cast
       ring
 theorem Q347 (A B : ℤ)
@@ -224,10 +237,10 @@ theorem Q347 (A B : ℤ)
   have hnorm : A * A + A * B - B * B ≠ 0 := by
     intro h
     have hprod := Q337 A B
-    rw [h, Int.cast_zero] at hprod
+    rw [h, 𝓴] at hprod
     exact mul_ne_zero hφ hψ hprod
   have hone : (1 : ℝ) ≤ |((A * A + A * B - B * B : ℤ) : ℝ)| := by
-    exact_mod_cast Int.one_le_abs hnorm
+    exact_mod_cast 𝕊 hnorm
   rw [← Q337, abs_mul] at hone
   exact hone
 theorem Q276
@@ -263,14 +276,13 @@ private theorem Q363
   have hnlt : n < 2 * n := by omega
   let y : Fin (2 * n) := ⟨n, hnlt⟩
   have hmod (x : Fin (2 * n)) :
-      (j * (2 * n) + (x : ℕ)) % (2 * n) = x :=
-    Nat.mul_add_mod_of_lt x.isLt
+      (j * (2 * n) + (x : ℕ)) % (2 * n) = x := 𝕝 x.isLt
   have hcond (x : Fin (2 * n)) : ((x : ℕ) = n) ↔ x = y := by
     simp [y, Fin.ext_iff]
   simp only [Q5, if_pos he]
   simp_rw [hmod, hcond]
-  simp only [Int.cast_ite, Int.cast_one, Int.cast_zero, ite_mul, one_mul, zero_mul]
-  rw [Fintype.sum_ite_eq' y]
+  simp only [𝖉, 𝖈, 𝓴, ite_mul, one_mul, zero_mul]
+  rw [𝔣 y]
 set_option maxHeartbeats 800000 in
 private theorem Q366
     (n : ℕ) (hn : 0 < n) (ho : ¬ Even n) (j : ℕ) (r : ℝ) :
@@ -283,15 +295,14 @@ private theorem Q366
   let y : Fin (4 * n) := ⟨n, hnlt⟩
   let z : Fin (4 * n) := ⟨3 * n, h3nlt⟩
   have hmod (x : Fin (4 * n)) :
-      (j * (4 * n) + (x : ℕ)) % (4 * n) = x :=
-    Nat.mul_add_mod_of_lt x.isLt
+      (j * (4 * n) + (x : ℕ)) % (4 * n) = x := 𝕝 x.isLt
   have hcond (x : Fin (4 * n)) : ((x : ℕ) = n) ↔ x = y := by
     simp [y, Fin.ext_iff]
   have hcond3 (x : Fin (4 * n)) : ((x : ℕ) = 3 * n) ↔ x = z := by
     simp [z, Fin.ext_iff]
   simp only [Q5, if_neg ho]
   simp_rw [hmod, hcond, hcond3]
-  simp only [Int.cast_ite, Int.cast_one, Int.cast_zero, Int.cast_neg, ite_mul,
+  simp only [𝖉, 𝖈, 𝓴, Int.cast_neg, ite_mul,
     one_mul, zero_mul, neg_mul]
   have hyz : y ≠ z := by
     intro h
@@ -303,14 +314,14 @@ private theorem Q366
       else if x = z then -r ^ (j * (4 * n) + (x : ℕ)) else 0) =
         (∑ x, if x = y then r ^ (j * (4 * n) + (x : ℕ)) else 0) +
         (∑ x, if x = z then -r ^ (j * (4 * n) + (x : ℕ)) else 0) := by
-          rw [← Finset.sum_add_distrib]
-          apply Finset.sum_congr rfl
+          rw [← 𝓙]
+          apply 𝒳 rfl
           intro x hx
           by_cases hxy : x = y
           · simp [hxy, hyz]
           · by_cases hxz : x = z <;> simp [hxy, hxz, Ne.symm hyz]
     _ = r ^ (j * (4 * n) + n) - r ^ (j * (4 * n) + 3 * n) := by
-      rw [Fintype.sum_ite_eq' y, Fintype.sum_ite_eq' z]
+      rw [𝔣 y, 𝔣 z]
       rfl
 set_option maxHeartbeats 800000 in
 theorem Q283 (n : ℕ) :
@@ -319,20 +330,20 @@ theorem Q283 (n : ℕ) :
   let r : ℝ := φ⁻¹
   have hr0 : 0 ≤ r := by
     dsimp [r]
-    exact (inv_pos.mpr Real.goldenRatio_pos).le
+    exact (inv_pos.mpr 𝒯).le
   have hr1 : r < 1 := by
     dsimp [r]
-    exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact inv_lt_one_of_one_lt₀ 𝒩
   change Summable (fun m : ℕ =>
     (Q5 n m : ℝ) * r ^ m)
   have hgeom : Summable (fun m : ℕ => r ^ m) :=
     summable_geometric_of_norm_lt_one (by
-      simpa [Real.norm_eq_abs, abs_of_nonneg hr0] using hr1)
+      simpa [𝓍, abs_of_nonneg hr0] using hr1)
   apply Summable.of_norm_bounded hgeom
   intro m
   have hc : |(Q5 n m : ℝ)| ≤ 1 := by
     exact_mod_cast Q205 n m
-  rw [Real.norm_eq_abs, abs_mul, abs_pow, abs_of_nonneg hr0]
+  rw [𝓍, abs_mul, abs_pow, abs_of_nonneg hr0]
   simpa [r] using mul_le_mul_of_nonneg_right hc (pow_nonneg hr0 m)
 set_option maxHeartbeats 800000 in
 theorem Q299
@@ -344,10 +355,10 @@ theorem Q299
   let r : ℝ := φ⁻¹
   have hr0 : 0 ≤ r := by
     dsimp [r]
-    exact (inv_pos.mpr Real.goldenRatio_pos).le
+    exact (inv_pos.mpr 𝒯).le
   have hr1 : r < 1 := by
     dsimp [r]
-    exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact inv_lt_one_of_one_lt₀ 𝒩
   have hf : Summable (fun m : ℕ =>
       (Q5 n m : ℝ) * r ^ m) := by
     simpa [r] using Q283 n
@@ -358,7 +369,7 @@ theorem Q299
           (Q5 n (p.1 * (2 * n) + p.2) : ℝ) *
             r ^ (p.1 * (2 * n) + p.2))
         (∑' m : ℕ, (Q5 n m : ℝ) * r ^ m) := by
-      exact (Nat.divModEquiv (2 * n)).symm.hasSum_iff.mpr hf.hasSum
+      exact (𝖁 (2 * n)).symm.hasSum_iff.mpr hf.hasSum
     have hrows : HasSum (fun j : ℕ => r ^ (j * (2 * n) + n))
         (∑' m : ℕ, (Q5 n m : ℝ) * r ^ m) := by
       apply hprod.prod_fiberwise
@@ -373,19 +384,19 @@ theorem Q299
         (show |r ^ (2 * n)| < 1 by
           rw [abs_pow, abs_of_nonneg hr0]
           exact pow_lt_one₀ hr0 hr1 (by omega))).mul_left (r ^ n)
-      simpa only [← pow_mul, ← pow_add, Nat.mul_comm, Nat.add_comm] using hg
+      simpa only [← pow_mul, ← pow_add, 𝔵, 𝔎] using hg
     have hv := hrows.unique hgeom
     rw [Even.neg_one_pow he, one_mul]
     rw [← hv]
     simpa [r] using hf.hasSum
-  · have ho : Odd n := Nat.not_even_iff_odd.mp he
+  · have ho : Odd n := 𝓇.mp he
     letI : NeZero (4 * n) := ⟨by omega⟩
     have hprod : HasSum
         (fun p : ℕ × Fin (4 * n) =>
           (Q5 n (p.1 * (4 * n) + p.2) : ℝ) *
             r ^ (p.1 * (4 * n) + p.2))
         (∑' m : ℕ, (Q5 n m : ℝ) * r ^ m) := by
-      exact (Nat.divModEquiv (4 * n)).symm.hasSum_iff.mpr hf.hasSum
+      exact (𝖁 (4 * n)).symm.hasSum_iff.mpr hf.hasSum
     have hrows : HasSum
         (fun j : ℕ => r ^ (j * (4 * n) + n) -
           r ^ (j * (4 * n) + 3 * n))
@@ -405,8 +416,7 @@ theorem Q299
           rw [abs_pow, abs_of_nonneg hr0]
           exact pow_lt_one₀ hr0 hr1 (by omega))).mul_left
             (r ^ n - r ^ (3 * n))
-      simpa only [sub_mul, ← pow_mul, ← pow_add, Nat.mul_comm,
-        Nat.add_comm] using hg
+      simpa only [sub_mul, ← pow_mul, ← pow_add, 𝔵, 𝔎] using hg
     have hv := hrows.unique hgeom
     have h2lt : r ^ (2 * n) < 1 := pow_lt_one₀ hr0 hr1 (by omega)
     have hplus : 1 + r ^ (2 * n) ≠ 0 := by positivity
@@ -443,18 +453,18 @@ theorem Q190
   have hcoeff := Q299 n hn
   have hpsi : ψ = -r := by
     dsimp [r]
-    linarith [Real.inv_goldenRatio]
+    linarith [𝔤]
   have hpsi_pow : ψ ^ n = (-1 : ℝ) ^ n * r ^ n := by
     rw [hpsi, neg_pow]
   have hunit : φ ^ n * r ^ n = 1 := by
     dsimp [r]
-    rw [inv_pow, mul_inv_cancel₀ (pow_ne_zero _ Real.goldenRatio_ne_zero)]
+    rw [inv_pow, mul_inv_cancel₀ (pow_ne_zero _ 𝓉)]
   have hr0 : 0 ≤ r := by
     dsimp [r]
-    exact (inv_pos.mpr Real.goldenRatio_pos).le
+    exact (inv_pos.mpr 𝒯).le
   have hr1 : r < 1 := by
     dsimp [r]
-    exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact inv_lt_one_of_one_lt₀ 𝒩
   have hqabs : |q| < 1 := by
     dsimp [q]
     rw [abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
@@ -477,7 +487,7 @@ theorem Q190
         (Nat.fib n : ℝ)⁻¹ := by
     symm
     apply inv_eq_of_mul_eq_one_right
-    rw [Real.coe_fib_eq, hpsi_pow]
+    rw [𝕹, hpsi_pow]
     field_simp [hden, hsqrt]
     rw [mul_sub, show r ^ n * φ ^ n = 1 by
       simpa [mul_comm] using hunit,
@@ -500,15 +510,15 @@ open scoped BigOperators
 set_option maxHeartbeats 800000 in
 private theorem Q334
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k) (hmono : StrictMono n) :
-    Summable (Function.uncurry fun k m : ℕ =>
+    Summable (𝕟 fun k m : ℕ =>
       (Q5 (n k) m : ℝ) * (φ⁻¹) ^ m) := by
   let r : ℝ := φ⁻¹
   have hr0 : 0 ≤ r := by
     dsimp [r]
-    exact (inv_pos.mpr Real.goldenRatio_pos).le
+    exact (inv_pos.mpr 𝒯).le
   have hr1 : r < 1 := by
     dsimp [r]
-    exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact inv_lt_one_of_one_lt₀ 𝒩
   let g : ℕ × ℕ → ℝ := fun p => if p.2 < p.1 then r ^ p.1 else 0
   have hg : Summable g := by
     have hg0 : ∀ p, 0 ≤ g p := by
@@ -518,28 +528,28 @@ private theorem Q334
     rw [summable_prod_of_nonneg hg0]
     constructor
     · intro m
-      apply summable_of_ne_finset_zero (s := Finset.range m)
+      apply summable_of_ne_finset_zero (s := 𝒞 m)
       intro k hk
-      simp only [Finset.mem_range, not_lt] at hk
+      simp only [𝒢, not_lt] at hk
       simp [g, hk]
     · have hrow : (fun m : ℕ => ∑' k : ℕ, g (m, k)) =
           (fun m : ℕ => (m : ℝ) * r ^ m) := by
         funext m
-        rw [tsum_eq_sum (s := Finset.range m)]
+        rw [tsum_eq_sum (s := 𝒞 m)]
         · calc
-            (∑ k ∈ Finset.range m, g (m, k)) =
-                ∑ _k ∈ Finset.range m, r ^ m := by
-                  apply Finset.sum_congr rfl
+            (∑ k ∈ 𝒞 m, g (m, k)) =
+                ∑ _k ∈ 𝒞 m, r ^ m := by
+                  apply 𝒳 rfl
                   intro k hk
-                  simp [g, Finset.mem_range.mp hk]
+                  simp [g, 𝒢.mp hk]
             _ = (m : ℝ) * r ^ m := by simp
         · intro k hk
-          simp only [Finset.mem_range, not_lt] at hk
+          simp only [𝒢, not_lt] at hk
           simp [g, hk]
       rw [hrow]
       simpa only [pow_one] using
         (summable_pow_mul_geometric_of_norm_lt_one (R := ℝ) 1
-          (by simpa [Real.norm_eq_abs, abs_of_nonneg hr0] using hr1))
+          (by simpa [𝓍, abs_of_nonneg hr0] using hr1))
   have hswap : Summable (fun p : ℕ × ℕ =>
       (Q5 (n p.2) p.1 : ℝ) * r ^ p.1) := by
     apply Summable.of_norm_bounded hg
@@ -547,7 +557,7 @@ private theorem Q334
     by_cases hkm : p.2 < p.1
     · have hc : |(Q5 (n p.2) p.1 : ℝ)| ≤ 1 := by
         exact_mod_cast Q205 (n p.2) p.1
-      rw [Real.norm_eq_abs, abs_mul, abs_pow, abs_of_nonneg hr0]
+      rw [𝓍, abs_mul, abs_pow, abs_of_nonneg hr0]
       simp only [g, if_pos hkm]
       simpa using mul_le_mul_of_nonneg_right hc (pow_nonneg hr0 p.1)
     · have hmk : p.1 ≤ p.2 := by omega
@@ -557,7 +567,7 @@ private theorem Q334
   have horig : Summable (fun p : ℕ × ℕ =>
       (Q5 (n p.1) p.2 : ℝ) * r ^ p.2) := by
     exact ((Equiv.prodComm ℕ ℕ).summable_iff).mp (by
-      simpa [Function.comp_def] using hswap)
+      simpa [𝓛] using hswap)
   change Summable (fun p : ℕ × ℕ =>
     (Q5 (n p.1) p.2 : ℝ) * (φ⁻¹) ^ p.2)
   simpa [r] using horig
@@ -568,13 +578,13 @@ private theorem Q232
     (∑' k : ℕ,
       (Q5 (n k) m : ℝ) * (φ⁻¹) ^ m) =
       (Q1 n m : ℝ) * (φ⁻¹) ^ m := by
-  rw [tsum_eq_sum (s := Finset.range m)]
+  rw [tsum_eq_sum (s := 𝒞 m)]
   · rw [Q1]
     push_cast
-    rw [Finset.sum_mul]
+    rw [𝖚]
   · intro k hk
     have hmk : m ≤ k := by
-      simpa only [Finset.mem_range, not_lt] using hk
+      simpa only [𝒢, not_lt] using hk
     rw [Q69 n hpos hmono hmk]
     simp
 set_option maxHeartbeats 800000 in
@@ -614,7 +624,7 @@ theorem Q54
       (Q1 n m : ℝ) * (φ⁻¹) ^ m) := by
     have hdswap : Summable (fun p : ℕ × ℕ =>
         (Q5 (n p.2) p.1 : ℝ) * (φ⁻¹) ^ p.1) := by
-      change Summable ((Function.uncurry fun k m : ℕ =>
+      change Summable ((𝕟 fun k m : ℕ =>
         (Q5 (n k) m : ℝ) * (φ⁻¹) ^ m) ∘
           (Equiv.prodComm ℕ ℕ))
       exact ((Equiv.prodComm ℕ ℕ).summable_iff).mpr hd
@@ -672,7 +682,7 @@ theorem InScaledGoldenLattice.change_one_to_denominator
   field_simp
 noncomputable def Q159 (C : ℕ → ℤ) (T : ℝ) (N : ℕ) : ℝ :=
   φ ^ N * T -
-    ∑ m ∈ Finset.range N, (C m : ℝ) * φ ^ (N - m)
+    ∑ m ∈ 𝒞 N, (C m : ℝ) * φ ^ (N - m)
 end OMAH1Research
 namespace OMAH1Research
 open Real goldenRatio
@@ -683,13 +693,13 @@ private theorem Q234 (N t : ℕ) :
     φ ^ N * (φ⁻¹) ^ (t + N) = (φ⁻¹) ^ t := by
   rw [pow_add]
   have hu : φ ^ N * (φ⁻¹) ^ N = 1 := by
-    rw [inv_pow, mul_inv_cancel₀ (pow_ne_zero _ Real.goldenRatio_ne_zero)]
+    rw [inv_pow, mul_inv_cancel₀ (pow_ne_zero _ 𝓉)]
   rw [show φ ^ N * ((φ⁻¹) ^ t * (φ⁻¹) ^ N) =
     (φ⁻¹) ^ t * (φ ^ N * (φ⁻¹) ^ N) by ring, hu, mul_one]
 private theorem Q326
     {N m : ℕ} (hmN : m ≤ N) :
     φ ^ N * (φ⁻¹) ^ m = φ ^ (N - m) := by
-  rw [inv_pow, pow_sub₀ φ Real.goldenRatio_ne_zero hmN]
+  rw [inv_pow, pow_sub₀ φ 𝓉 hmN]
 theorem Q378
     (C : ℕ → ℤ)
     (hsum : Summable (fun m : ℕ => (C m : ℝ) * (φ⁻¹) ^ m))
@@ -701,10 +711,10 @@ theorem Q378
   have hmul := hshift.mul_left (φ ^ N)
   apply hmul.congr
   intro t
-  rw [Nat.add_comm t N]
+  rw [𝔎 t N]
   rw [show φ ^ N * ((C (N + t) : ℝ) * (φ⁻¹) ^ (N + t)) =
     (C (N + t) : ℝ) * (φ ^ N * (φ⁻¹) ^ (t + N)) by
-      rw [Nat.add_comm N t]
+      rw [𝔎 N t]
       ring,
     Q234]
 theorem Q95
@@ -716,13 +726,13 @@ theorem Q95
   have hdecomp := hs.sum_add_tsum_nat_add N
   rw [hsum.tsum_eq] at hdecomp
   have hprefix :
-      φ ^ N * (∑ m ∈ Finset.range N,
+      φ ^ N * (∑ m ∈ 𝒞 N,
         (C m : ℝ) * (φ⁻¹) ^ m) =
-      ∑ m ∈ Finset.range N, (C m : ℝ) * φ ^ (N - m) := by
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
+      ∑ m ∈ 𝒞 N, (C m : ℝ) * φ ^ (N - m) := by
+    rw [𝓚]
+    apply 𝒳 rfl
     intro m hm
-    have hmN : m ≤ N := (Finset.mem_range.mp hm).le
+    have hmN : m ≤ N := (𝒢.mp hm).le
     rw [show φ ^ N * ((C m : ℝ) * (φ⁻¹) ^ m) =
       (C m : ℝ) * (φ ^ N * (φ⁻¹) ^ m) by ring,
       Q326 hmN]
@@ -733,10 +743,10 @@ theorem Q95
     rw [← tsum_mul_left]
     apply tsum_congr
     intro t
-    rw [Nat.add_comm t N]
+    rw [𝔎 t N]
     rw [show φ ^ N * ((C (N + t) : ℝ) * (φ⁻¹) ^ (N + t)) =
       (C (N + t) : ℝ) * (φ ^ N * (φ⁻¹) ^ (t + N)) by
-        rw [Nat.add_comm N t]
+        rw [𝔎 N t]
         ring,
       Q234]
   unfold Q159
@@ -749,7 +759,7 @@ theorem Q72
     (hsum : Summable (fun m : ℕ => (C m : ℝ) * (φ⁻¹) ^ m))
     (N L : ℕ) :
     Q17 C N =
-      (∑ t ∈ Finset.range L, (C (N + t) : ℝ) * (φ⁻¹) ^ t) +
+      (∑ t ∈ 𝒞 L, (C (N + t) : ℝ) * (φ⁻¹) ^ t) +
         (φ⁻¹) ^ L * Q17 C (N + L) := by
   have htailSum := Q378 C hsum N
   have hdecomp := htailSum.sum_add_tsum_nat_add L
@@ -772,11 +782,11 @@ theorem Q47
   rw [Q72 C hsum N L,
     Q72 C hsum M L]
   have hfinite :
-      (∑ t ∈ Finset.range L, (C (N + t) : ℝ) * (φ⁻¹) ^ t) =
-      ∑ t ∈ Finset.range L, (C (M + t) : ℝ) * (φ⁻¹) ^ t := by
-    apply Finset.sum_congr rfl
+      (∑ t ∈ 𝒞 L, (C (N + t) : ℝ) * (φ⁻¹) ^ t) =
+      ∑ t ∈ 𝒞 L, (C (M + t) : ℝ) * (φ⁻¹) ^ t := by
+    apply 𝒳 rfl
     intro t ht
-    rw [hblock t (Finset.mem_range.mp ht)]
+    rw [hblock t (𝒢.mp ht)]
   rw [hfinite]
   ring
 end OMAH1Research
@@ -845,8 +855,7 @@ theorem InScaledGoldenPair.powers_mul {q : ℕ}
         congr 1
         push_cast
         rw [show φ * ((A : ℝ) + (B : ℝ) * φ) =
-          (A : ℝ) * φ + (B : ℝ) * φ ^ 2 by ring,
-          Real.goldenRatio_sq]
+          (A : ℝ) * φ + (B : ℝ) * φ ^ 2 by ring, 𝕣]
         ring
       · rw [show ψ ^ (p + 1) * y = ψ * (ψ ^ p * y) by
           rw [pow_succ]
@@ -855,8 +864,7 @@ theorem InScaledGoldenPair.powers_mul {q : ℕ}
         congr 1
         push_cast
         rw [show ψ * ((A : ℝ) + (B : ℝ) * ψ) =
-          (A : ℝ) * ψ + (B : ℝ) * ψ ^ 2 by ring,
-          Real.goldenConj_sq]
+          (A : ℝ) * ψ + (B : ℝ) * ψ ^ 2 by ring, ė]
         ring
 theorem Q385 (p : ℕ) :
     InScaledGoldenPair 1 (φ ^ p) (ψ ^ p) := by
@@ -884,12 +892,12 @@ theorem Q338
     (f g : ι → ℝ) (hfg : ∀ i ∈ s, InScaledGoldenPair q (f i) (g i)) :
     InScaledGoldenPair q (∑ i ∈ s, f i) (∑ i ∈ s, g i) := by
   classical
-  induction s using Finset.induction_on with
+  induction s using ĉ with
   | empty => exact ⟨0, 0, by simp, by simp⟩
   | @insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha]
-      exact (hfg a (Finset.mem_insert_self a s)).add hq
-        (ih fun i hi => hfg i (Finset.mem_insert_of_mem hi))
+      rw [𝔱 ha, 𝔱 ha]
+      exact (hfg a (ą a s)).add hq
+        (ih fun i hi => hfg i (Ć hi))
 theorem Q345
     (a : ℤ) (b : ℕ) (hb : 0 < b) :
     InScaledGoldenPair (5 * b)
@@ -902,21 +910,19 @@ theorem Q345
     push_cast
     field_simp
     rw [show (-1 : ℝ) + (1 + √5) = √5 by ring,
-      show √5 * (a : ℝ) * √5 = (a : ℝ) * √5 ^ 2 by ring,
-      Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+      show √5 * (a : ℝ) * √5 = (a : ℝ) * √5 ^ 2 by ring, 𝕕 (by norm_num : (0 : ℝ) ≤ 5)]
   · have hs : √(5 : ℝ) ≠ 0 := by positivity
     have hb0 : (b : ℝ) ≠ 0 := by exact_mod_cast ne_of_gt hb
     rw [show ψ = (1 - √5) / 2 by rfl]
     push_cast
     field_simp
     rw [show (-1 : ℝ) + (1 - √5) = -√5 by ring,
-      show √5 * (a : ℝ) * (-√5) = -(a : ℝ) * √5 ^ 2 by ring,
-      Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+      show √5 * (a : ℝ) * (-√5) = -(a : ℝ) * √5 ^ 2 by ring, 𝕕 (by norm_num : (0 : ℝ) ≤ 5)]
     ring
 noncomputable def Q60 (C : ℕ → ℤ)
     (Tconj : ℝ) (N : ℕ) : ℝ :=
   ψ ^ N * Tconj -
-    ∑ m ∈ Finset.range N, (C m : ℝ) * ψ ^ (N - m)
+    ∑ m ∈ 𝒞 N, (C m : ℝ) * ψ ^ (N - m)
 theorem InScaledGoldenPair.norm_lower {q : ℕ} (hq : 0 < q)
     {x y : ℝ} (h : InScaledGoldenPair q x y) (hx : x ≠ 0) :
     ((q : ℝ)⁻¹) ^ 2 ≤ |x| * |y| := by
@@ -934,19 +940,18 @@ namespace OMAH1Research
 open Real goldenRatio
 open scoped BigOperators
 def Q49 (n : ℕ → ℕ) (m : ℕ) : Finset ℕ :=
-  (Finset.range m).filter fun k => n k ≤ m
+  (𝒞 m).filter fun k => n k ≤ m
 def Q41 (n : ℕ → ℕ) (m : ℕ) : ℕ :=
   (Q49 n m).card
 theorem Q312
     (n : ℕ → ℕ) {a b : ℕ} (hab : a ≤ b) :
     Q49 n a ⊆ Q49 n b := by
   intro k hk
-  simp only [Q49, Finset.mem_filter, Finset.mem_range] at hk ⊢
+  simp only [Q49, 𝒜, 𝒢] at hk ⊢
   exact ⟨lt_of_lt_of_le hk.1 hab, hk.2.trans hab⟩
 theorem Q383
     (n : ℕ → ℕ) {a b : ℕ} (hab : a ≤ b) :
-    Q41 n a ≤ Q41 n b :=
-  Finset.card_le_card (Q312 n hab)
+    Q41 n a ≤ Q41 n b := 𝓁 (Q312 n hab)
 theorem Q365
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k) (hmono : StrictMono n) (m : ℕ) :
     Q41 n (m + 1) ≤ Q41 n m + 1 := by
@@ -954,12 +959,12 @@ theorem Q365
   let T := Q49 n (m + 1)
   have hST : S ⊆ T := Q312 n (by omega)
   have hdiff : (T \ S).card ≤ 1 := by
-    rw [Finset.card_le_one]
+    rw [𝕠]
     intro i hi j hj
-    have hiT := (Finset.mem_sdiff.mp hi).1
-    have hiS := (Finset.mem_sdiff.mp hi).2
-    have hjT := (Finset.mem_sdiff.mp hj).1
-    have hjS := (Finset.mem_sdiff.mp hj).2
+    have hiT := (𝒽.mp hi).1
+    have hiS := (𝒽.mp hi).2
+    have hjT := (𝒽.mp hj).1
+    have hjS := (𝒽.mp hj).2
     have hiData : i < m + 1 ∧ n i ≤ m + 1 := by
       simpa [T, Q49] using hiT
     have hjData : j < m + 1 ∧ n j ≤ m + 1 := by
@@ -969,7 +974,7 @@ theorem Q365
       have hle : n i ≤ m := by omega
       have hipos := Q215 n hpos hmono i
       have hiMem : i ∈ S := by
-        simp only [S, Q49, Finset.mem_filter, Finset.mem_range]
+        simp only [S, Q49, 𝒜, 𝒢]
         exact ⟨by omega, hle⟩
       exact hiS hiMem
     have hnj : n j = m + 1 := by
@@ -977,12 +982,12 @@ theorem Q365
       have hle : n j ≤ m := by omega
       have hjpos := Q215 n hpos hmono j
       have hjMem : j ∈ S := by
-        simp only [S, Q49, Finset.mem_filter, Finset.mem_range]
+        simp only [S, Q49, 𝒜, 𝒢]
         exact ⟨by omega, hle⟩
       exact hjS hjMem
     exact hmono.injective (hni.trans hnj.symm)
-  have hunion := Finset.card_union_le (T \ S) S
-  rw [Finset.sdiff_union_of_subset hST] at hunion
+  have hunion := 𝔡 (T \ S) S
+  rw [𝖞 hST] at hunion
   change T.card ≤ S.card + 1
   omega
 theorem Q373
@@ -1000,12 +1005,11 @@ theorem Q126
     |Q1 n m| ≤ (Q41 n m : ℤ) := by
   rw [Q1]
   calc
-    |∑ k ∈ Finset.range m, Q5 (n k) m| ≤
-        ∑ k ∈ Finset.range m, |Q5 (n k) m| :=
-      Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ k ∈ Finset.range m,
+    |∑ k ∈ 𝒞 m, Q5 (n k) m| ≤
+        ∑ k ∈ 𝒞 m, |Q5 (n k) m| := 𝕆 _ _
+    _ ≤ ∑ k ∈ 𝒞 m,
         if n k ≤ m then (1 : ℤ) else 0 := by
-      apply Finset.sum_le_sum
+      apply 𝓊
       intro k hk
       by_cases hkm : n k ≤ m
       · simp only [if_pos hkm]
@@ -1035,10 +1039,10 @@ theorem Q42
   let r : ℝ := φ⁻¹
   have hr0 : 0 ≤ r := by
     dsimp [r]
-    exact (inv_pos.mpr Real.goldenRatio_pos).le
+    exact (inv_pos.mpr 𝒯).le
   have hr1 : r < 1 := by
     dsimp [r]
-    exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact inv_lt_one_of_one_lt₀ 𝒩
   have hrabs : |r| < 1 := by simpa [abs_of_nonneg hr0] using hr1
   let A : ℕ := Q41 n N
   let g : ℕ → ℝ := fun t => (A + t : ℕ) * r ^ t
@@ -1047,7 +1051,7 @@ theorem Q42
   have hlin : Summable (fun t : ℕ => (t : ℝ) * r ^ t) := by
     simpa only [pow_one] using
       (summable_pow_mul_geometric_of_norm_lt_one (R := ℝ) 1
-        (by simpa [Real.norm_eq_abs] using hrabs))
+        (by simpa [𝓍] using hrabs))
   have hconst : Summable (fun t : ℕ => (A : ℝ) * r ^ t) :=
     hgeom.mul_left (A : ℝ)
   have hg : Summable g := by
@@ -1065,7 +1069,7 @@ theorem Q42
       have hcR : |(Q1 n (N + t) : ℝ)| ≤
           (Q41 n (N + t) : ℝ) := by exact_mod_cast hcZ
       exact hcR.trans (by exact_mod_cast hcount)
-    rw [Real.norm_eq_abs, abs_mul, abs_pow, abs_of_nonneg hr0]
+    rw [𝓍, abs_mul, abs_pow, abs_of_nonneg hr0]
     exact mul_le_mul_of_nonneg_right hc (pow_nonneg hr0 t)
   have hf : Summable (fun t : ℕ =>
       (Q1 n (N + t) : ℝ) * r ^ t) :=
@@ -1088,45 +1092,45 @@ theorem Q42
       _ = (A : ℝ) * (1 - r)⁻¹ + r / (1 - r) ^ 2 := by
         rw [tsum_mul_left, tsum_geometric_of_abs_lt_one hrabs,
           tsum_coe_mul_geometric_of_norm_lt_one
-            (by simpa [Real.norm_eq_abs] using hrabs)]
+            (by simpa [𝓍] using hrabs)]
   have hfinal := hnorm.trans hle
   rw [hgvalue] at hfinal
   change |∑' t : ℕ,
     (Q1 n (N + t) : ℝ) * r ^ t| ≤
       (A : ℝ) * (1 - r)⁻¹ + r / (1 - r) ^ 2
-  rw [← Real.norm_eq_abs]
+  rw [← 𝓍]
   exact hfinal
 private theorem Q352 (N : ℕ) :
-    (∑ m ∈ Finset.range N, |ψ| ^ (N - m)) ≤
+    (∑ m ∈ 𝒞 N, |ψ| ^ (N - m)) ≤
       (1 - φ⁻¹)⁻¹ := by
   let r : ℝ := φ⁻¹
   have hr0 : 0 ≤ r := by
     dsimp [r]
-    exact (inv_pos.mpr Real.goldenRatio_pos).le
+    exact (inv_pos.mpr 𝒯).le
   have hr1 : r < 1 := by
     dsimp [r]
-    exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact inv_lt_one_of_one_lt₀ 𝒩
   have hrabs : |r| < 1 := by simpa [abs_of_nonneg hr0] using hr1
   have hψ : |ψ| = r := by
     dsimp [r]
-    rw [Real.inv_goldenRatio, abs_of_neg Real.goldenConj_neg]
+    rw [𝔤, abs_of_neg 𝕤]
   rw [hψ]
   calc
-    (∑ m ∈ Finset.range N, r ^ (N - m)) =
-        ∑ j ∈ Finset.range N, r ^ (j + 1) := by
-      rw [← Finset.sum_range_reflect (fun j => r ^ (j + 1)) N]
-      apply Finset.sum_congr rfl
+    (∑ m ∈ 𝒞 N, r ^ (N - m)) =
+        ∑ j ∈ 𝒞 N, r ^ (j + 1) := by
+      rw [← 𝖗 (fun j => r ^ (j + 1)) N]
+      apply 𝒳 rfl
       intro m hm
       congr 1
-      have hmN := Finset.mem_range.mp hm
+      have hmN := 𝒢.mp hm
       omega
-    _ ≤ ∑ j ∈ Finset.range N, r ^ j := by
-      apply Finset.sum_le_sum
+    _ ≤ ∑ j ∈ 𝒞 N, r ^ j := by
+      apply 𝓊
       intro j hj
       exact pow_le_pow_of_le_one hr0 hr1.le (by omega)
     _ ≤ ∑' j : ℕ, r ^ j := by
       exact (summable_geometric_of_abs_lt_one hrabs).sum_le_tsum
-        (Finset.range N) (fun _ _ => pow_nonneg hr0 _)
+        (𝒞 N) (fun _ _ => pow_nonneg hr0 _)
     _ = (1 - φ⁻¹)⁻¹ := by
       simpa [r] using tsum_geometric_of_abs_lt_one hrabs
 theorem Q118
@@ -1136,18 +1140,18 @@ theorem Q118
       Q6 n Tconj N := by
   let A : ℕ := Q41 n N
   have hψabs1 : |ψ| ≤ 1 := by
-    rw [abs_of_neg Real.goldenConj_neg]
-    linarith [Real.neg_one_lt_goldenConj]
+    rw [abs_of_neg 𝕤]
+    linarith [Ĕ]
   have hfirst : |ψ ^ N * Tconj| ≤ |Tconj| := by
     rw [abs_mul, abs_pow]
     simpa only [one_mul] using mul_le_mul_of_nonneg_right
       (pow_le_one₀ (abs_nonneg _) hψabs1) (abs_nonneg Tconj)
-  have hterm : ∀ m ∈ Finset.range N,
+  have hterm : ∀ m ∈ 𝒞 N,
       |(Q1 n m : ℝ) * ψ ^ (N - m)| ≤
         (A : ℝ) * |ψ| ^ (N - m) := by
     intro m hm
     have hcZ := Q126 n hpos m
-    have hcount := Q383 n (Finset.mem_range.mp hm).le
+    have hcount := Q383 n (𝒢.mp hm).le
     have hc : |(Q1 n m : ℝ)| ≤ (A : ℝ) := by
       have hcR : |(Q1 n m : ℝ)| ≤
           (Q41 n m : ℝ) := by exact_mod_cast hcZ
@@ -1155,20 +1159,19 @@ theorem Q118
     rw [abs_mul, abs_pow]
     exact mul_le_mul_of_nonneg_right hc (pow_nonneg (abs_nonneg _) _)
   have hprefix :
-      |∑ m ∈ Finset.range N,
+      |∑ m ∈ 𝒞 N,
         (Q1 n m : ℝ) * ψ ^ (N - m)| ≤
       (A : ℝ) * (1 - φ⁻¹)⁻¹ := by
     calc
-      |∑ m ∈ Finset.range N,
+      |∑ m ∈ 𝒞 N,
         (Q1 n m : ℝ) * ψ ^ (N - m)| ≤
-          ∑ m ∈ Finset.range N,
-            |(Q1 n m : ℝ) * ψ ^ (N - m)| :=
-        Finset.abs_sum_le_sum_abs _ _
-      _ ≤ ∑ m ∈ Finset.range N, (A : ℝ) * |ψ| ^ (N - m) := by
-        apply Finset.sum_le_sum
+          ∑ m ∈ 𝒞 N,
+            |(Q1 n m : ℝ) * ψ ^ (N - m)| := 𝕆 _ _
+      _ ≤ ∑ m ∈ 𝒞 N, (A : ℝ) * |ψ| ^ (N - m) := by
+        apply 𝓊
         exact hterm
-      _ = (A : ℝ) * ∑ m ∈ Finset.range N, |ψ| ^ (N - m) := by
-        rw [Finset.mul_sum]
+      _ = (A : ℝ) * ∑ m ∈ 𝒞 N, |ψ| ^ (N - m) := by
+        rw [𝓚]
       _ ≤ (A : ℝ) * (1 - φ⁻¹)⁻¹ := by
         exact mul_le_mul_of_nonneg_left (Q352 N)
           (by positivity)
@@ -1191,9 +1194,9 @@ theorem Q224
   have hsum := (Q54 n hpos hmono).summable
   rw [Q47
       (Q1 n) hsum N M L hblock,
-    abs_mul, abs_pow, abs_of_nonneg (inv_nonneg.mpr Real.goldenRatio_pos.le)]
+    abs_mul, abs_pow, abs_of_nonneg (inv_nonneg.mpr 𝒯.le)]
   apply mul_le_mul_of_nonneg_left _
-    (pow_nonneg (inv_nonneg.mpr Real.goldenRatio_pos.le) _)
+    (pow_nonneg (inv_nonneg.mpr 𝒯.le) _)
   exact (abs_sub _ _).trans <| add_le_add
     (Q42 n hpos hmono (N + L))
     (Q42 n hpos hmono (M + L))
@@ -1213,15 +1216,15 @@ theorem Q290
     (n : ℕ → ℕ) (_hpos : ∀ k, 0 < n k) (hmono : StrictMono n)
     {x K : ℕ} (hx : x < n K) :
     Q41 n x ≤ K := by
-  have hsubset : Q49 n x ⊆ Finset.range K := by
+  have hsubset : Q49 n x ⊆ 𝒞 K := by
     intro k hk
-    simp only [Q49, Finset.mem_filter, Finset.mem_range] at hk
-    simp only [Finset.mem_range]
+    simp only [Q49, 𝒜, 𝒢] at hk
+    simp only [𝒢]
     by_contra hnot
     have hKk : K ≤ k := by omega
     have hindex : n K ≤ n k := hmono.monotone hKk
     omega
-  simpa [Q41] using Finset.card_le_card hsubset
+  simpa [Q41] using 𝓁 hsubset
 end OMAH1Research
 namespace OMAH1Research
 open Real goldenRatio
@@ -1243,7 +1246,7 @@ theorem Q199
   have hsum := (Q54 n hpos hmono).summable
   have hsplitN := Q72 C hsum (N + L) 1
   have hsplitM := Q72 C hsum (M + L) 1
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
+  simp only [𝕓, 𝖕, zero_add,
     pow_zero, mul_one, pow_one] at hsplitN hsplitM
   have hpostFactor := Q47 C hsum
     (N + L + 1) (M + L + 1) J hpost
@@ -1278,7 +1281,7 @@ theorem Q199
         (N + L + 1 + J))
       (Q42 n hpos hmono
         (M + L + 1 + J))
-  have hr0 : 0 ≤ φ⁻¹ := inv_nonneg.mpr Real.goldenRatio_pos.le
+  have hr0 : 0 ≤ φ⁻¹ := inv_nonneg.mpr 𝒯.le
   have hrem :
       |(φ⁻¹) ^ (J + 1) *
         (Q17 C (N + L + 1 + J) -
@@ -1287,7 +1290,7 @@ theorem Q199
     exact (mul_le_mul_of_nonneg_left hlater (pow_nonneg hr0 _)).trans_lt hsmallPost
   have hdZ : C (N + L) - C (M + L) ≠ 0 := sub_ne_zero.mpr hmismatch
   have hdLower : (1 : ℝ) ≤ |((C (N + L) - C (M + L) : ℤ) : ℝ)| := by
-    exact_mod_cast Int.one_le_abs hdZ
+    exact_mod_cast 𝕊 hdZ
   intro heq
   have hzero : Q17 C (N + L) - Q17 C (M + L) = 0 :=
     sub_eq_zero.mpr heq
@@ -1329,7 +1332,7 @@ theorem Q182
       Q17 (Q1 n) M = 0 := sub_eq_zero.mpr heq
   rw [hz] at hfactor
   have hpne : (φ⁻¹ : ℝ) ^ L ≠ 0 :=
-    pow_ne_zero _ (inv_ne_zero Real.goldenRatio_ne_zero)
+    pow_ne_zero _ (inv_ne_zero 𝓉)
   exact hlater (sub_eq_zero.mp
     (mul_eq_zero.mp hfactor.symm |>.resolve_left hpne))
 end OMAH1Research
@@ -1341,19 +1344,19 @@ theorem Q305
   unfold Q5 at h
   split_ifs at h with he h₂ h₄ h₄' <;> try contradiction
   · have hd : n ∣ 2 * n := ⟨2, by ring⟩
-    have hm := Nat.mod_mod_of_dvd m hd
-    rw [h₂, Nat.mod_self] at hm
-    exact Nat.dvd_of_mod_eq_zero hm.symm
+    have hm := 𝓷 m hd
+    rw [h₂, 𝖇] at hm
+    exact 𝔞 hm.symm
   · have hd : n ∣ 4 * n := ⟨4, by ring⟩
-    have hm := Nat.mod_mod_of_dvd m hd
-    rw [h₄, Nat.mod_self] at hm
-    exact Nat.dvd_of_mod_eq_zero hm.symm
+    have hm := 𝓷 m hd
+    rw [h₄, 𝖇] at hm
+    exact 𝔞 hm.symm
   · have hd : n ∣ 4 * n := ⟨4, by ring⟩
-    have hm := Nat.mod_mod_of_dvd m hd
+    have hm := 𝓷 m hd
     rw [h₄'] at hm
     have hz : 3 * n % n = 0 := by simp
     rw [hz] at hm
-    exact Nat.dvd_of_mod_eq_zero hm.symm
+    exact 𝔞 hm.symm
 theorem Q32
     (n m : ℕ) (hndvd : ¬ n ∣ m) :
     Q5 n m = 0 := by
@@ -1370,7 +1373,7 @@ theorem Q100
   rw [← Q35 n hpos hmono haQ,
     ← Q35 n hpos hmono hbQ]
   unfold Q70
-  apply Finset.sum_congr rfl
+  apply 𝒳 rfl
   intro k hk
   exact hcomp k
 theorem Q214
@@ -1388,16 +1391,16 @@ theorem Q214
     ← Q35 n hpos hmono hbQ]
   unfold Q70
   intro hsum
-  have hmem : K ∈ Finset.range Q := Finset.mem_range.mpr hKQ
+  have hmem : K ∈ 𝒞 Q := 𝒢.mpr hKQ
   have hrest :
-      (∑ k ∈ (Finset.range Q).erase K, Q5 (n k) a) =
-      ∑ k ∈ (Finset.range Q).erase K, Q5 (n k) b := by
-    apply Finset.sum_congr rfl
+      (∑ k ∈ (𝒞 Q).erase K, Q5 (n k) a) =
+      ∑ k ∈ (𝒞 Q).erase K, Q5 (n k) b := by
+    apply 𝒳 rfl
     intro k hk
-    exact hother k (Finset.ne_of_mem_erase hk)
-  have haSplit := Finset.sum_erase_add (Finset.range Q)
+    exact hother k (𝕍 hk)
+  have haSplit := 𝕖 (𝒞 Q)
     (fun k => Q5 (n k) a) hmem
-  have hbSplit := Finset.sum_erase_add (Finset.range Q)
+  have hbSplit := 𝕖 (𝒞 Q)
     (fun k => Q5 (n k) b) hmem
   apply hK
   omega
@@ -1405,72 +1408,71 @@ end OMAH1Research
 namespace OMAH1Research
 theorem Q371
     (a p q R : ℕ) (hq : 0 < q) :
-    ((Finset.range R).filter fun t => q ∣ a + p * t).card ≤
+    ((𝒞 R).filter fun t => q ∣ a + p * t).card ≤
       R / (q / q.gcd p) + 1 := by
-  let S := (Finset.range R).filter fun t => q ∣ a + p * t
+  let S := (𝒞 R).filter fun t => q ∣ a + p * t
   let Q := q / q.gcd p
-  have hQ : 0 < Q := Nat.div_pos (Nat.gcd_le_left p hq)
-    (Nat.gcd_pos_of_pos_left p hq)
-  have hinj : Set.InjOn (fun t : ℕ => t / Q) (S : Set ℕ) := by
+  have hQ : 0 < Q := 𝓢 (𝓏 p hq)
+    (𝒪 p hq)
+  have hinj : 𝔾 (fun t : ℕ => t / Q) (S : Set ℕ) := by
     intro x hx y hy hdiv
     have hxData : x < R ∧ q ∣ a + p * x := by
       simpa [S] using hx
     have hyData : y < R ∧ q ∣ a + p * y := by
       simpa [S] using hy
     have hxmod : a + p * x ≡ 0 [MOD q] :=
-      Nat.modEq_zero_iff_dvd.mpr hxData.2
+      𝓻.mpr hxData.2
     have hymod : a + p * y ≡ 0 [MOD q] :=
-      Nat.modEq_zero_iff_dvd.mpr hyData.2
+      𝓻.mpr hyData.2
     have hadd : a + p * x ≡ a + p * y [MOD q] := hxmod.trans hymod.symm
     have hmul : p * x ≡ p * y [MOD q] :=
-      (Nat.ModEq.refl a).add_left_cancel hadd
+      (𝔅 a).add_left_cancel hadd
     have hxy : x ≡ y [MOD Q] := by
-      simpa [Q, Nat.gcd_comm] using
-        (Nat.ModEq.cancel_left_div_gcd hq hmul)
+      simpa [Q, 𝕙] using
+        (𝖎 hq hmul)
     have hrem : x % Q = y % Q := hxy
     change x / Q = y / Q at hdiv
     calc
-      x = x % Q + Q * (x / Q) := (Nat.mod_add_div x Q).symm
+      x = x % Q + Q * (x / Q) := (𝓓 x Q).symm
       _ = y % Q + Q * (y / Q) := by rw [hrem, hdiv]
-      _ = y := Nat.mod_add_div y Q
-  have himage : Finset.image (fun t : ℕ => t / Q) S ⊆
-      Finset.range (R / Q + 1) := by
+      _ = y := 𝓓 y Q
+  have himage : 𝖂 (fun t : ℕ => t / Q) S ⊆
+      𝒞 (R / Q + 1) := by
     intro z hz
-    obtain ⟨t, htS, rfl⟩ := Finset.mem_image.mp hz
+    obtain ⟨t, htS, rfl⟩ := 𝓀.mp hz
     have htR : t < R := by
-      have := (Finset.mem_filter.mp htS).1
-      exact Finset.mem_range.mp this
-    apply Finset.mem_range.mpr
-    exact Nat.lt_succ_of_le (Nat.div_le_div_right (Nat.le_of_lt htR))
-  have hcardImage : (Finset.image (fun t : ℕ => t / Q) S).card = S.card :=
-    Finset.card_image_iff.mpr hinj
+      have := (𝒜.mp htS).1
+      exact 𝒢.mp this
+    apply 𝒢.mpr
+    exact 𝕵 (𝓰 (𝔍 htR))
+  have hcardImage : (𝖂 (fun t : ℕ => t / Q) S).card = S.card :=
+    𝔜.mpr hinj
   rw [← hcardImage]
-  simpa [Q] using Finset.card_le_card himage
+  simpa [Q] using 𝓁 himage
 end OMAH1Research
 namespace OMAH1Research
 theorem Q252
     {ι : Type*} (I : Finset ι) (a q : ι → ℕ) (p R : ℕ)
     (hq : ∀ i ∈ I, 0 < q i) :
     (I.biUnion fun i =>
-      (Finset.range R).filter fun t => q i ∣ a i + p * t).card ≤
+      (𝒞 R).filter fun t => q i ∣ a i + p * t).card ≤
       ∑ i ∈ I, (R / (q i / (q i).gcd p) + 1) := by
   classical
   calc
     (I.biUnion fun i =>
-      (Finset.range R).filter fun t => q i ∣ a i + p * t).card ≤
+      (𝒞 R).filter fun t => q i ∣ a i + p * t).card ≤
         ∑ i ∈ I,
-          ((Finset.range R).filter fun t => q i ∣ a i + p * t).card :=
-      Finset.card_biUnion_le
+          ((𝒞 R).filter fun t => q i ∣ a i + p * t).card := Đ
     _ ≤ ∑ i ∈ I, (R / (q i / (q i).gcd p) + 1) := by
-      apply Finset.sum_le_sum
+      apply 𝓊
       intro i hi
       exact Q371 (a i) p (q i) R (hq i hi)
 end OMAH1Research
 namespace OMAH1Research
 def Q0 (K H : ℕ) : Finset ℕ :=
-  (Finset.range H).filter fun j => K < j
+  (𝒞 H).filter fun j => K < j
 def Q56 (K H W : ℕ) : Finset ((ℕ × ℕ) × Bool) :=
-  ((Q0 K H).product (Finset.range W)).product Finset.univ
+  ((Q0 K H).product (𝒞 W)).product 𝓑
 def Q16 (A X : ℕ) (u : (ℕ × ℕ) × Bool) : ℕ :=
   A + u.1.2 + if u.2 then X else 0
 def Q2 (n : ℕ → ℕ) (u : (ℕ × ℕ) × Bool) : ℕ :=
@@ -1479,9 +1481,8 @@ end OMAH1Research
 namespace OMAH1Research
 theorem Q198 (R q p : ℕ) (hq : 0 < q) :
     R / (q / q.gcd p) = (R * q.gcd p) / q := by
-  have hg : 0 < q.gcd p := Nat.gcd_pos_of_pos_left p hq
-  have hfactor : q / q.gcd p * q.gcd p = q :=
-    Nat.div_mul_cancel (Nat.gcd_dvd_left q p)
+  have hg : 0 < q.gcd p := 𝒪 p hq
+  have hfactor : q / q.gcd p * q.gcd p = q := 𝕲 (𝒸 q p)
   symm
   calc
     (R * q.gcd p) / q =
@@ -1497,15 +1498,15 @@ theorem Q263
   split_ifs at h with he h₂ h₄ h₄' <;> try contradiction
   · exact h₂
   · have hd : 2 * n ∣ 4 * n := ⟨2, by ring⟩
-    have hm := Nat.mod_mod_of_dvd m hd
-    rw [h₄, Nat.mod_eq_of_lt (by omega : n < 2 * n)] at hm
+    have hm := 𝓷 m hd
+    rw [h₄, 𝒴 (by omega                : n < 2 * n)] at hm
     exact hm.symm
   · have hd : 2 * n ∣ 4 * n := ⟨2, by ring⟩
-    have hm := Nat.mod_mod_of_dvd m hd
+    have hm := 𝓷 m hd
     rw [h₄'] at hm
     have h3 : 3 * n % (2 * n) = n := by
       rw [show 3 * n = 2 * n + n by ring]
-      simp [Nat.mod_eq_of_lt (by omega : n < 2 * n)]
+      simp [𝒴 (by omega                : n < 2 * n)]
     rw [h3] at hm
     exact hm.symm
 theorem Q43
@@ -1518,27 +1519,27 @@ theorem Q308 (n : ℕ) (hn : 0 < n) :
   unfold Q5
   by_cases he : Even n
   · rw [if_pos he, if_pos]
-    exact Nat.mod_eq_of_lt (by omega)
+    exact 𝒴 (by omega)
   · rw [if_neg he, if_pos]
-    exact Nat.mod_eq_of_lt (by omega)
+    exact 𝒴 (by omega)
 private theorem Q242
     (n m X r : ℕ) (hn : 0 < n) (hm : m < 2 * n)
     (hr : r = X % (2 * n))
     (hne₁ : m + r ≠ n) (hne₃ : m + r ≠ 3 * n) :
     (m + X) % (2 * n) ≠ n := by
   have hreduce : (m + X) % (2 * n) = (m + r) % (2 * n) := by
-    rw [Nat.add_mod, Nat.mod_eq_of_lt hm, ← hr]
+    rw [Nat.add_mod, 𝒴 hm, ← hr]
   rw [hreduce]
   by_cases hsmall : m + r < 2 * n
-  · rw [Nat.mod_eq_of_lt hsmall]
+  · rw [𝒴 hsmall]
     exact hne₁
-  · rw [Nat.mod_eq_sub_mod (by omega)]
+  · rw [𝕱 (by omega)]
     have hlt : m + r - 2 * n < 2 * n := by
       have hrlt : r < 2 * n := by
         rw [hr]
-        exact Nat.mod_lt X (by omega)
+        exact 𝔐 X (by omega)
       omega
-    rw [Nat.mod_eq_of_lt hlt]
+    rw [𝒴 hlt]
     intro heq
     apply hne₃
     omega
@@ -1559,14 +1560,14 @@ theorem Q177
   · intro s hs
     have hm : A + s < 2 * n := by dsimp [A]; omega
     have hbase : (A + s) % (2 * n) ≠ n := by
-      rw [Nat.mod_eq_of_lt hm]
+      rw [𝒴 hm]
       dsimp [A]
       omega
     have hshift : (A + s + X) % (2 * n) ≠ n := by
       apply Q242 n (A + s) X r hn hm hr
       · dsimp [A]
         omega
-      · have hrlt : r < 2 * n := by rw [hr]; exact Nat.mod_lt X (by omega)
+      · have hrlt : r < 2 * n := by rw [hr]; exact 𝔐 X (by omega)
         dsimp [A]
         omega
     rw [Q43 n _ hn hshift,
@@ -1576,14 +1577,14 @@ theorem Q177
     have hshift : (n + X) % (2 * n) ≠ n := by
       apply Q242 n n X r hn hm hr
       · omega
-      · have hrlt : r < 2 * n := by rw [hr]; exact Nat.mod_lt X (by omega)
+      · have hrlt : r < 2 * n := by rw [hr]; exact 𝔐 X (by omega)
         omega
     rw [Q43 n _ hn hshift]
     norm_num
   · intro s hs
     have hm : A + L + 1 + s < 2 * n := by rw [hA]; omega
     have hbase : (A + L + 1 + s) % (2 * n) ≠ n := by
-      rw [Nat.mod_eq_of_lt hm, hA]
+      rw [𝒴 hm, hA]
       omega
     have hshift : (A + L + 1 + s + X) % (2 * n) ≠ n := by
       apply Q242 n (A + L + 1 + s) X r hn hm hr
@@ -1599,10 +1600,10 @@ theorem Q257
     (a p q t : ℕ) (h : q ∣ a + p * t) :
     q.gcd p ∣ a := by
   have hsum : q.gcd p ∣ a + p * t :=
-    dvd_trans (Nat.gcd_dvd_left q p) h
+    dvd_trans (𝒸 q p) h
   have hpt : q.gcd p ∣ p * t :=
-    dvd_mul_of_dvd_left (Nat.gcd_dvd_right q p) t
-  exact (Nat.dvd_add_iff_left hpt).mpr hsum
+    dvd_mul_of_dvd_left (𝒹 q p) t
+  exact (𝔇 hpt).mpr hsum
 def Q18
     (n : ℕ → ℕ) (K H W A X p : ℕ) : Finset ((ℕ × ℕ) × Bool) :=
   (Q56 K H W).filter fun u =>
@@ -1763,7 +1764,7 @@ theorem Q358
   have hPpos : 0 < P := Q82 n hpos (B + 1)
   have hperiodLe : Q11 (n K) ≤ P := by
     rw [← hPK]
-    exact Nat.le_of_dvd (Q82 n hpos K) habs
+    exact 𝒿 (Q82 n hpos K) habs
   have hKn : K ≤ n K := hmono.le_apply
   have hPKidx : P < K := by dsimp [K]; omega
   have hnP : P < n K := lt_of_lt_of_le hPKidx hKn
@@ -1777,10 +1778,10 @@ theorem Q387
     (d x y : ℕ) (hx : d ∣ x) (hy : d ∣ y) :
     d ∣ x.dist y := by
   rcases le_total x y with hxy | hyx
-  · rw [Nat.dist_eq_sub_of_le hxy]
-    exact Nat.dvd_sub hy hx
-  · rw [Nat.dist_eq_sub_of_le_right hyx]
-    exact Nat.dvd_sub hx hy
+  · rw [𝒻 hxy]
+    exact 𝓩 hy hx
+  · rw [𝒲 hyx]
+    exact 𝓩 hx hy
 theorem Q256
     (q p z A X s s₀ : ℕ) (_hq : 0 < q) (hz : 0 < z)
     (hcompat : q.gcd p ∣ A + s + X)
@@ -1792,19 +1793,19 @@ theorem Q256
     have hgCurrent : q.gcd p ∣ z * (A + s + X) :=
       dvd_mul_of_dvd_right hcompat z
     have hgSpecial : q.gcd p ∣ z * (A + s₀ + X) :=
-      dvd_trans (Nat.gcd_dvd_right q p) hspecial
+      dvd_trans (𝒹 q p) hspecial
     have hd := Q387 (q.gcd p)
       (z * (A + s + X)) (z * (A + s₀ + X)) hgCurrent hgSpecial
     have hdist :
         (z * (A + s + X)).dist (z * (A + s₀ + X)) =
           z * s.dist s₀ := by
-      rw [Nat.dist_mul_left]
+      rw [𝓺]
       congr 1
       rw [show A + s + X = (A + X) + s by omega,
         show A + s₀ + X = (A + X) + s₀ by omega,
         Nat.dist_add_add_left]
     rw [hdist] at hd
-    exact Nat.le_of_dvd (mul_pos hz (Nat.dist_pos_of_ne heq)) hd
+    exact 𝒿 (mul_pos hz (𝓪 heq)) hd
 theorem Q353
     (q n L s : ℕ) (hq : 0 < q) (hL : L ≤ n)
     (hcompat : q.gcd (4 * n) ∣ n - L + s) :
@@ -1826,7 +1827,7 @@ namespace OMAH1Research
 theorem Q103
     (g Q u x : ℕ) (hg : 0 < g) (hcop : Q.Coprime u) :
     g * Q ∣ g * (u * x) ↔ Q ∣ x := by
-  rw [Nat.mul_dvd_mul_iff_left hg]
+  rw [𝓦 hg]
   exact hcop.dvd_mul_left
 theorem Q167
     (q n g Q u t : ℕ) (hg : 0 < g)
@@ -1873,7 +1874,7 @@ theorem Q311
   have hρlt : ρ < 1 := by
     dsimp [ρ]
     exact (inv_lt_one₀ hcpos).2 hc
-  have hρnorm : ‖ρ‖ < 1 := by simpa [Real.norm_eq_abs, abs_of_pos hρpos]
+  have hρnorm : ‖ρ‖ < 1 := by simpa [𝓍, abs_of_pos hρpos]
   have hgeom : Summable (fun r : ℕ => ρ ^ r) :=
     summable_geometric_of_norm_lt_one hρnorm
   have hmajor : Summable
@@ -1909,7 +1910,7 @@ theorem Q377
   have hρlt : ρ < 1 := by
     dsimp [ρ]
     exact (inv_lt_one₀ hcpos).2 hc
-  have hρnorm : ‖ρ‖ < 1 := by simpa [Real.norm_eq_abs, abs_of_pos hρpos]
+  have hρnorm : ‖ρ‖ < 1 := by simpa [𝓍, abs_of_pos hρpos]
   have hgeom : Summable (fun r : ℕ => ρ ^ r) :=
     summable_geometric_of_norm_lt_one hρnorm
   have hmajor : Summable
@@ -1944,7 +1945,7 @@ end OMAH1Research
 namespace OMAH1Research
 def Q23
     {ι : Type*} (C : Finset ι) (a q : ι → ℕ) (p R : ℕ) : Finset ℕ :=
-  (Finset.range R).filter fun t => ∀ i ∈ C, ¬ q i ∣ a i + p * t
+  (𝒞 R).filter fun t => ∀ i ∈ C, ¬ q i ∣ a i + p * t
 theorem Q154
     {ι : Type*} (C O : Finset ι) (a q : ι → ℕ) (p R : ℕ)
     (hq : ∀ i ∈ O, 0 < q i)
@@ -1957,51 +1958,50 @@ theorem Q154
   classical
   let T := Q23 C a q p R
   let badO : Finset ℕ := O.biUnion fun i =>
-    (Finset.range R).filter fun t => q i ∣ a i + p * t
+    (𝒞 R).filter fun t => q i ∣ a i + p * t
   have hbadO : badO.card < T.card :=
     (Q252 O a q p R hq).trans_lt hbudget
   have hnsubset : ¬ T ⊆ badO := by
     intro hsub
-    have hc := Finset.card_le_card hsub
+    have hc := 𝓁 hsub
     exact (not_le_of_gt hbadO) hc
-  obtain ⟨t, htT, htbad⟩ := Finset.not_subset.mp hnsubset
-  have htData := Finset.mem_filter.mp htT
-  refine ⟨t, Finset.mem_range.mp htData.1, htData.2, ?_⟩
+  obtain ⟨t, htT, htbad⟩ := ā.mp hnsubset
+  have htData := 𝒜.mp htT
+  refine ⟨t, 𝒢.mp htData.1, htData.2, ?_⟩
   intro i hi hdiv
   apply htbad
-  apply Finset.mem_biUnion.mpr
+  apply ć.mpr
   refine ⟨i, hi, ?_⟩
-  exact Finset.mem_filter.mpr ⟨htData.1, hdiv⟩
+  exact 𝒜.mpr ⟨htData.1, hdiv⟩
 end OMAH1Research
 namespace OMAH1Research
 theorem Q91
     (a p q : ℕ) (_hq : 0 < q) (hcop : q.gcd p = 1) :
-    ((Finset.range q).filter fun t => q ∣ a + p * t).card ≤ 1 := by
-  rw [Finset.card_le_one]
+    ((𝒞 q).filter fun t => q ∣ a + p * t).card ≤ 1 := by
+  rw [𝕠]
   intro x hx y hy
-  have hxData := Finset.mem_filter.mp hx
-  have hyData := Finset.mem_filter.mp hy
+  have hxData := 𝒜.mp hx
+  have hyData := 𝒜.mp hy
   have hxmod : a + p * x ≡ 0 [MOD q] :=
-    Nat.modEq_zero_iff_dvd.mpr hxData.2
+    𝓻.mpr hxData.2
   have hymod : a + p * y ≡ 0 [MOD q] :=
-    Nat.modEq_zero_iff_dvd.mpr hyData.2
+    𝓻.mpr hyData.2
   have hadd : a + p * x ≡ a + p * y [MOD q] := hxmod.trans hymod.symm
   have hmul : p * x ≡ p * y [MOD q] :=
-    (Nat.ModEq.refl a).add_left_cancel hadd
-  have hxy : x ≡ y [MOD q] := Nat.ModEq.cancel_left_of_coprime hcop hmul
-  exact hxy.eq_of_lt_of_lt (Finset.mem_range.mp hxData.1)
-    (Finset.mem_range.mp hyData.1)
+    (𝔅 a).add_left_cancel hadd
+  have hxy : x ≡ y [MOD q] := 𝖍 hcop hmul
+  exact hxy.eq_of_lt_of_lt (𝒢.mp hxData.1)
+    (𝒢.mp hyData.1)
 end OMAH1Research
 namespace OMAH1Research
 theorem Q80
     (g n M : ℕ) (hM : Odd M)
     (hfour : g ∣ 4 * n) (htwo : g ∣ 2 * n * M) :
     g ∣ 2 * n := by
-  have hgcd : g ∣ (4 * n).gcd (2 * n * M) := Nat.dvd_gcd hfour htwo
-  have hcop : Nat.Coprime 2 M := Nat.coprime_two_left.mpr hM
+  have hgcd : g ∣ (4 * n).gcd (2 * n * M) := 𝓸 hfour htwo
+  have hcop : Nat.Coprime 2 M := 𝔪.mpr hM
   have heq : (4 * n).gcd (2 * n * M) = 2 * n := by
-    rw [show 4 * n = (2 * n) * 2 by ring,
-      Nat.gcd_mul_left, hcop.gcd_eq_one, mul_one]
+    rw [show 4 * n = (2 * n) * 2 by ring, 𝔙, hcop.gcd_eq_one, mul_one]
   rwa [heq] at hgcd
 theorem Q178
     (q n M : ℕ) (hq : 0 < q) (hn : 0 < n) (hnq : n < q)
@@ -2010,25 +2010,23 @@ theorem Q178
       (q / q.gcd (4 * n) = 1 → q = 2 * n) := by
   let g := q.gcd (4 * n)
   let Q := q / g
-  have hg : 0 < g := Nat.gcd_pos_of_pos_left (4 * n) hq
-  have hgq : g ∣ q := Nat.gcd_dvd_left q (4 * n)
-  have hgp : g ∣ 4 * n := Nat.gcd_dvd_right q (4 * n)
+  have hg : 0 < g := 𝒪 (4 * n) hq
+  have hgq : g ∣ q := 𝒸 q (4 * n)
+  have hgp : g ∣ 4 * n := 𝒹 q (4 * n)
   have hg2n : g ∣ 2 * n :=
     Q80 g n M hM hgp hcompat
   have hqFactor : g * Q = q := by
     dsimp [Q]
-    exact Nat.mul_div_cancel' hgq
-  have hcopFull : Q.Coprime ((4 * n) / g) :=
-    Nat.coprime_div_gcd_div_gcd hg
+    exact 𝒰 hgq
+  have hcopFull : Q.Coprime ((4 * n) / g) := 𝓅 hg
   have htwoFactor : 2 * ((2 * n) / g) = (4 * n) / g := by
-    rw [show 4 * n = 2 * (2 * n) by ring,
-      Nat.mul_div_assoc 2 hg2n]
+    rw [show 4 * n = 2 * (2 * n) by ring, 𝕴 2 hg2n]
   have htwoDvd : 2 ∣ (4 * n) / g := by
     rw [← htwoFactor]
     exact dvd_mul_right 2 ((2 * n) / g)
   have hcopTwo : Q.Coprime 2 :=
     hcopFull.of_dvd_right htwoDvd
-  refine ⟨Nat.coprime_two_right.mp hcopTwo, ?_⟩
+  refine ⟨𝓠.mp hcopTwo, ?_⟩
   intro hQ
   have hQ' : Q = 1 := by simpa [Q, g] using hQ
   have hqg : q = g := by
@@ -2056,29 +2054,28 @@ theorem Q218
     Odd (q / q.gcd (4 * n)) ∧ 3 ≤ q / q.gcd (4 * n) := by
   let g := q.gcd (4 * n)
   let Q := q / g
-  have hg : 0 < g := Nat.gcd_pos_of_pos_left (4 * n) hq
-  have hgq : g ∣ q := Nat.gcd_dvd_left q (4 * n)
+  have hg : 0 < g := 𝒪 (4 * n) hq
+  have hgq : g ∣ q := 𝒸 q (4 * n)
   have hgn : g ∣ n := by simpa [g] using hcompat
   have hqFactor : g * Q = q := by
     dsimp [Q]
-    exact Nat.mul_div_cancel' hgq
-  have hcopFull : Q.Coprime ((4 * n) / g) :=
-    Nat.coprime_div_gcd_div_gcd hg
+    exact 𝒰 hgq
+  have hcopFull : Q.Coprime ((4 * n) / g) := 𝓅 hg
   have hfourFactor : 4 * (n / g) = (4 * n) / g := by
-    rw [Nat.mul_div_assoc 4 hgn]
+    rw [𝕴 4 hgn]
   have htwoDvd : 2 ∣ (4 * n) / g := by
     rw [← hfourFactor]
     exact ⟨2 * (n / g), by ring⟩
-  have hoddQ : Odd Q := Nat.coprime_two_right.mp
+  have hoddQ : Odd Q := 𝓠.mp
     (hcopFull.of_dvd_right htwoDvd)
   have hQne : Q ≠ 1 := by
     intro hQ
     have hqg : q = g := by rw [← hqFactor, hQ, mul_one]
     have hqn : q ∣ n := by simpa [hqg] using hgn
-    have hle := Nat.le_of_dvd hn hqn
+    have hle := 𝒿 hn hqn
     omega
   refine ⟨by simpa [Q, g] using hoddQ, ?_⟩
-  have hQpos : 0 < Q := Nat.pos_of_ne_zero (by
+  have hQpos : 0 < Q := 𝔑 (by
     intro hQ0
     rw [hQ0, mul_zero] at hqFactor
     omega)
@@ -2092,17 +2089,17 @@ theorem Q218
 end OMAH1Research
 namespace OMAH1Research
 def Q26 (n R m : ℕ) : ℤ :=
-  ∑ j ∈ Finset.range R, Q5 (n * 2 ^ j) m
+  ∑ j ∈ 𝒞 R, Q5 (n * 2 ^ j) m
 theorem Q381
     (n R : ℕ) (hn : 0 < n) (hR : 0 < R) :
     Q26 n R n = 1 := by
   unfold Q26
-  rw [Finset.sum_eq_single 0]
+  rw [𝓭 0]
   · simpa using Q308 n hn
   · intro j hj hj0
     apply Q32
     intro hdvd
-    have hle := Nat.le_of_dvd hn hdvd
+    have hle := 𝒿 hn hdvd
     have hpow : 2 ≤ 2 ^ j := Nat.one_lt_two_pow hj0
     nlinarith
   · intro hnot
@@ -2113,7 +2110,7 @@ theorem Q81
     (n R m : ℕ) (hndvd : ¬ n ∣ m) :
     Q26 n R m = 0 := by
   unfold Q26
-  apply Finset.sum_eq_zero
+  apply 𝖜
   intro j _
   apply Q32
   intro hdvd
@@ -2122,15 +2119,15 @@ theorem Q81
 end OMAH1Research
 namespace OMAH1Research
 def Q102 (q v : ℕ) : Finset ℕ :=
-  (Finset.range q).filter fun t =>
+  (𝒞 q).filter fun t =>
     (¬ q ∣ 4 * t + 1) ∧ (¬ q ∣ v + 1 + 2 * t)
 theorem Q323
     (q v : ℕ) (hq : 0 < q) (hodd : q.gcd 2 = 1) :
     q ≤ (Q102 q v).card + 2 := by
   classical
-  let B₁ := (Finset.range q).filter fun t => q ∣ 1 + 4 * t
-  let B₂ := (Finset.range q).filter fun t => q ∣ v + 1 + 2 * t
-  let B := (Finset.range q).filter fun t =>
+  let B₁ := (𝒞 q).filter fun t => q ∣ 1 + 4 * t
+  let B₂ := (𝒞 q).filter fun t => q ∣ v + 1 + 2 * t
+  let B := (𝒞 q).filter fun t =>
     q ∣ 4 * t + 1 ∨ q ∣ v + 1 + 2 * t
   have hcop4 : q.gcd 4 = 1 := by
     have hc2 : q.Coprime 2 := hodd
@@ -2143,20 +2140,20 @@ theorem Q323
     exact Q91 (v + 1) 2 q hq hodd
   have hBunion : B = B₁ ∪ B₂ := by
     dsimp [B, B₁, B₂]
-    rw [← Finset.filter_or]
-    apply Finset.filter_congr
+    rw [← 𝕮]
+    apply Ċ
     intro t _
     simp [add_comm]
   have hB : B.card ≤ 2 := by
     rw [hBunion]
     calc
-      (B₁ ∪ B₂).card ≤ B₁.card + B₂.card := Finset.card_union_le _ _
+      (B₁ ∪ B₂).card ≤ B₁.card + B₂.card := 𝔡 _ _
       _ ≤ 2 := by omega
-  have hpartition := Finset.card_filter_add_card_filter_not
-    (s := Finset.range q)
+  have hpartition := 𝔢
+    (s := 𝒞 q)
     (fun t => q ∣ 4 * t + 1 ∨ q ∣ v + 1 + 2 * t)
   have hsafe :
-      ((Finset.range q).filter fun t =>
+      ((𝒞 q).filter fun t =>
         ¬(q ∣ 4 * t + 1 ∨ q ∣ v + 1 + 2 * t)) =
         Q102 q v := by
     ext t
@@ -2175,7 +2172,7 @@ namespace OMAH1Research
 open scoped BigOperators
 def Q46
     {r : ℕ} (p : Fin r → ℕ) (v : ℕ) : Finset ℕ :=
-  (Finset.range (∏ i, p i)).filter fun t =>
+  (𝒞 (∏ i, p i)).filter fun t =>
     ∀ i, (¬ p i ∣ 4 * t + 1) ∧ (¬ p i ∣ v + 1 + 2 * t)
 theorem Q292
     {r : ℕ} (p : Fin r → ℕ) (v : ℕ)
@@ -2184,61 +2181,60 @@ theorem Q292
     (∏ i, (Q102 (p i) v).card) ≤
       (Q46 p v).card := by
   classical
-  let S : Finset (Fin r) := Finset.univ
+  let S : Finset (Fin r) := 𝓑
   have hpne : ∀ i ∈ S, p i ≠ 0 := by
     intro i _
-    exact Nat.ne_of_gt (hp i)
-  have hpairS : Set.Pairwise S (fun i j => (p i).Coprime (p j)) := by
+    exact 𝒶 (hp i)
+  have hpairS : 𝖆 S (fun i j => (p i).Coprime (p j)) := by
     intro i _ j _ hij
     exact hpair i j hij
   let α := ∀ i : Fin r, {x // x ∈ Q102 (p i) v}
-  let crt (x : α) : ℕ :=
-    Nat.chineseRemainderOfFinset (fun i => (x i : ℕ)) p S hpne hpairS
+  let crt (x : α) : ℕ := 𝓐 (fun i => (x i : ℕ)) p S hpne hpairS
   have hcrt_lt (x : α) : crt x < ∏ i, p i := by
-    have h := Nat.chineseRemainderOfFinset_lt_prod
+    have h := 𝔮
       (fun i => (x i : ℕ)) p hpne hpairS
     simpa [crt, S] using h
   have hcrt_safe (x : α) (i : Fin r) :
       (¬ p i ∣ 4 * crt x + 1) ∧
       (¬ p i ∣ v + 1 + 2 * crt x) := by
     have hz : crt x ≡ (x i : ℕ) [MOD p i] := by
-      exact (Nat.chineseRemainderOfFinset
+      exact (𝓐
         (fun j => (x j : ℕ)) p S hpne hpairS).property i (by simp [S])
-    have hx := Finset.mem_filter.mp (x i).property
+    have hx := 𝒜.mp (x i).property
     have hlin₁ : 4 * crt x + 1 ≡ 4 * (x i : ℕ) + 1 [MOD p i] :=
       (hz.mul_left 4).add_right 1
     have hlin₂ : v + 1 + 2 * crt x ≡
         v + 1 + 2 * (x i : ℕ) [MOD p i] :=
-      (Nat.ModEq.refl (v + 1)).add (hz.mul_left 2)
+      (𝔅 (v + 1)).add (hz.mul_left 2)
     constructor
     · intro hd
       exact hx.2.1 ((hlin₁.dvd_iff dvd_rfl).mp hd)
     · intro hd
       exact hx.2.2 ((hlin₂.dvd_iff dvd_rfl).mp hd)
   let f : α → {t // t ∈ Q46 p v} := fun x =>
-    ⟨crt x, Finset.mem_filter.mpr
-      ⟨Finset.mem_range.mpr (hcrt_lt x), fun i => hcrt_safe x i⟩⟩
-  have hf : Function.Injective f := by
+    ⟨crt x, 𝒜.mpr
+      ⟨𝒢.mpr (hcrt_lt x), fun i => hcrt_safe x i⟩⟩
+  have hf : 𝓱 f := by
     intro x y hxy
     funext i
     apply Subtype.ext
     have hzx : (crt x) ≡ (x i : ℕ) [MOD p i] :=
-      (Nat.chineseRemainderOfFinset
+      (𝓐
         (fun j => (x j : ℕ)) p S hpne hpairS).property i (by simp [S])
     have hzy : (crt y) ≡ (y i : ℕ) [MOD p i] :=
-      (Nat.chineseRemainderOfFinset
+      (𝓐
         (fun j => (y j : ℕ)) p S hpne hpairS).property i (by simp [S])
     have hcrt : crt x = crt y := congrArg Subtype.val hxy
     have hmod : (x i : ℕ) ≡ (y i : ℕ) [MOD p i] := by
       exact hzx.symm.trans (by simpa [hcrt] using hzy)
     have hxlt : (x i : ℕ) < p i :=
-      Finset.mem_range.mp (Finset.mem_filter.mp (x i).property).1
+      𝒢.mp (𝒜.mp (x i).property).1
     have hylt : (y i : ℕ) < p i :=
-      Finset.mem_range.mp (Finset.mem_filter.mp (y i).property).1
+      𝒢.mp (𝒜.mp (y i).property).1
     exact hmod.eq_of_lt_of_lt hxlt hylt
-  have hcard := Fintype.card_le_of_injective f hf
-  simp only [Fintype.card_coe] at hcard
-  simpa [α, Fintype.card_pi, Q46] using hcard
+  have hcard := 𝔷 f hf
+  simp only [𝔖] at hcard
+  simpa [α, 𝕬, Q46] using hcard
 theorem Q273
     {r : ℕ} (p : Fin r → ℕ) (v : ℕ)
     (hp3 : ∀ i, 3 ≤ p i)
@@ -2247,9 +2243,9 @@ theorem Q273
     (∏ i, (p i - 2)) ≤ (Q46 p v).card := by
   calc
     (∏ i, (p i - 2)) ≤ ∏ i, (Q102 (p i) v).card := by
-      apply Finset.prod_le_prod
+      apply 𝕜
       · intro i hi
-        exact Nat.zero_le _
+        exact 𝔄 _
       · intro i hi
         exact Q320 (p i) v (hp3 i) (hodd i)
     _ ≤ (Q46 p v).card :=
@@ -2277,12 +2273,12 @@ theorem Q163
   have hpprime : q.minFac.Prime := Nat.minFac_prime hqne
   have hpne2 : q.minFac ≠ 2 := by
     intro heq
-    have htwo : 2 ∣ q := by simpa [← heq] using Nat.minFac_dvd q
+    have htwo : 2 ∣ q := by simpa [← heq] using 𝔦 q
     have heven : Even q := even_iff_two_dvd.mpr htwo
-    exact (Nat.not_even_iff_odd.mpr (hQodd q hqQ)) heven
+    exact (𝓇.mpr (hQodd q hqQ)) heven
   have hpodd : Odd q.minFac := by
-    exact Nat.coprime_two_right.mp
-      ((Nat.coprime_primes hpprime Nat.prime_two).mpr hpne2)
+    exact 𝓠.mp
+      ((𝔳 hpprime 𝖄).mpr hpne2)
   exact ⟨hpprime, hpodd, by
     have := hpprime.two_le
     omega⟩
@@ -2305,43 +2301,43 @@ theorem Q111
         by_cases hT : T.Nonempty
         · let m := T.max' hT
           let U := T.erase m
-          have hmT : m ∈ T := Finset.max'_mem T hT
+          have hmT : m ∈ T := 𝕳 T hT
           have hUcard : U.card = k - 1 := by
             dsimp [U]
-            rw [Finset.card_erase_of_mem hmT, hcard]
+            rw [ď hmT, hcard]
           have hkpos : 0 < k := by
             rw [← hcard]
-            exact Finset.card_pos.mpr hT
+            exact ċ.mpr hT
           have hUcardlt : U.card < k := by omega
           have hUmin : ∀ p ∈ U, 3 ≤ p := by
             intro p hp
-            exact hTmin p (Finset.mem_of_mem_erase hp)
+            exact hTmin p (𝕌 hp)
           have hIH := ih U.card hUcardlt U rfl hUmin
-          have hUsub : U ⊆ Finset.Ico 3 m := by
+          have hUsub : U ⊆ 𝒬 3 m := by
             intro p hp
-            have hpT := Finset.mem_of_mem_erase hp
-            have hpmle : p ≤ m := Finset.le_max' T p hpT
-            have hpne : p ≠ m := Finset.ne_of_mem_erase hp
-            exact Finset.mem_Ico.mpr ⟨hTmin p hpT, lt_of_le_of_ne hpmle hpne⟩
+            have hpT := 𝕌 hp
+            have hpmle : p ≤ m := 𝕷 T p hpT
+            have hpne : p ≠ m := 𝕍 hp
+            exact 𝕂.mpr ⟨hTmin p hpT, lt_of_le_of_ne hpmle hpne⟩
           have hUbound : U.card ≤ m - 3 := by
-            have hc := Finset.card_le_card hUsub
+            have hc := 𝓁 hUsub
             simpa using hc
           have hm3 : 3 ≤ m := hTmin m hmT
           have hmrank : U.card + 3 ≤ m := by omega
           have hfactor : (U.card + 1) * m ≤
               (U.card + 3) * (m - 2) := by
-            obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hmrank
+            obtain ⟨d, hd⟩ := 𝔚 hmrank
             rw [hd]
             have hsub : U.card + 3 + d - 2 = U.card + 1 + d := by omega
             rw [hsub]
             nlinarith
           have hprod : (∏ p ∈ T, p) = (∏ p ∈ U, p) * m := by
             symm
-            exact Finset.prod_erase_mul T (fun p => p) hmT
+            exact 𝕔 T (fun p => p) hmT
           have hprodSub : (∏ p ∈ T, (p - 2)) =
               (∏ p ∈ U, (p - 2)) * (m - 2) := by
             symm
-            exact Finset.prod_erase_mul T (fun p => p - 2) hmT
+            exact 𝕔 T (fun p => p - 2) hmT
           rw [hprod, hprodSub]
           have hkcard : T.card = U.card + 1 := by omega
           rw [hkcard]
@@ -2349,16 +2345,14 @@ theorem Q111
             2 * ((∏ p ∈ U, p) * m) =
                 (2 * (∏ p ∈ U, p)) * m := by ring
             _ ≤ ((U.card + 1) * (U.card + 2) *
-                  (∏ p ∈ U, (p - 2))) * m :=
-              Nat.mul_le_mul_right m hIH
+                  (∏ p ∈ U, (p - 2))) * m := 𝒱 m hIH
             _ = (U.card + 2) * (∏ p ∈ U, (p - 2)) *
                   ((U.card + 1) * m) := by ring
             _ ≤ (U.card + 2) * (∏ p ∈ U, (p - 2)) *
-                  ((U.card + 3) * (m - 2)) :=
-              Nat.mul_le_mul_left _ hfactor
+                  ((U.card + 3) * (m - 2)) := 𝒦 _ hfactor
             _ = (U.card + 1 + 1) * (U.card + 1 + 2) *
                   ((∏ p ∈ U, (p - 2)) * (m - 2)) := by ring
-        · have hEmpty : T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hT
+        · have hEmpty : T = ∅ := Ă.mp hT
           subst T
           norm_num
   exact main S.card S rfl hmin
@@ -2380,8 +2374,8 @@ theorem Q168
           (Q46 p v).card := by
   classical
   let e : Fin S.card ≃ {x // x ∈ S} :=
-    (Fin.castOrderIso (Fintype.card_coe S).symm).toEquiv.trans
-      (Fintype.equivFin {x // x ∈ S}).symm
+    (Fin.castOrderIso (𝔖 S).symm).toEquiv.trans
+      (𝕧 {x // x ∈ S}).symm
   let p : Fin S.card → ℕ := fun i => (e i : ℕ)
   have hpMem (i : Fin S.card) : p i ∈ S := (e i).property
   have hpPrime (i : Fin S.card) : (p i).Prime := hprime (p i) (hpMem i)
@@ -2391,11 +2385,11 @@ theorem Q168
     have hne : p i ≠ 2 := by
       intro heq
       have heven : Even (p i) := by rw [heq]; norm_num
-      exact (Nat.not_even_iff_odd.mpr (hpOdd i)) heven
+      exact (𝓇.mpr (hpOdd i)) heven
     omega
   have hpPair : ∀ i j, i ≠ j → (p i).Coprime (p j) := by
     intro i j hij
-    apply (Nat.coprime_primes (hpPrime i) (hpPrime j)).mpr
+    apply (𝔳 (hpPrime i) (hpPrime j)).mpr
     intro hpij
     apply hij
     exact e.injective (Subtype.ext hpij)
@@ -2403,23 +2397,23 @@ theorem Q168
     calc
       (∏ i, p i) = ∏ x : {x // x ∈ S}, (x : ℕ) :=
         Equiv.prod_comp e (fun x : {x // x ∈ S} => (x : ℕ))
-      _ = ∏ q ∈ S, q := Finset.prod_coe_sort S (fun q => q)
+      _ = ∏ q ∈ S, q := 𝔀 S (fun q => q)
   have hprodSub : (∏ i, (p i - 2)) = ∏ q ∈ S, (q - 2) := by
     calc
       (∏ i, (p i - 2)) = ∏ x : {x // x ∈ S}, ((x : ℕ) - 2) :=
         Equiv.prod_comp e (fun x : {x // x ∈ S} => ((x : ℕ) - 2))
-      _ = ∏ q ∈ S, (q - 2) := Finset.prod_coe_sort S (fun q => q - 2)
+      _ = ∏ q ∈ S, (q - 2) := 𝔀 S (fun q => q - 2)
   have hglobal : (∏ i, (p i - 2)) ≤
       (Q46 p v).card :=
     Q273 p v hp3
-      (fun i => Nat.coprime_two_right.mpr (hpOdd i) |>.gcd_eq_one) hpPair
+      (fun i => 𝓠.mpr (hpOdd i) |>.gcd_eq_one) hpPair
   have hS3 : ∀ q ∈ S, 3 ≤ q := by
     intro q hq
     have hq2 := (hprime q hq).two_le
     have hqne : q ≠ 2 := by
       intro heq
       have heven : Even q := by rw [heq]; norm_num
-      exact (Nat.not_even_iff_odd.mpr (hodd q hq)) heven
+      exact (𝓇.mpr (hodd q hq)) heven
     omega
   have hdensity := Q111 S hS3
   have honto : ∀ q ∈ S, ∃ i, p i = q := by
@@ -2428,7 +2422,7 @@ theorem Q168
     exact ⟨i, congrArg Subtype.val hi⟩
   refine ⟨p, hprod, hpPrime, hp3, ?_, hpPair, honto, ?_⟩
   · intro i
-    exact (Nat.coprime_two_right.mpr (hpOdd i)).gcd_eq_one
+    exact (𝓠.mpr (hpOdd i)).gcd_eq_one
   · calc
       2 * (∏ i, p i) = 2 * (∏ q ∈ S, q) := by rw [hprod]
       _ ≤ (S.card + 1) * (S.card + 2) * (∏ q ∈ S, (q - 2)) :=
@@ -2436,14 +2430,13 @@ theorem Q168
       _ = (S.card + 1) * (S.card + 2) * (∏ i, (p i - 2)) := by
         rw [hprodSub]
       _ ≤ (S.card + 1) * (S.card + 2) *
-          (Q46 p v).card :=
-        Nat.mul_le_mul_left _ hglobal
+          (Q46 p v).card := 𝒦 _ hglobal
 end OMAH1Research
 namespace OMAH1Research
 open scoped BigOperators
 def Q84
     {r : ℕ} (p : Fin r → ℕ) (v T : ℕ) : Finset ℕ :=
-  ((Finset.range T).product (Q46 p v)).image fun z =>
+  ((𝒞 T).product (Q46 p v)).image fun z =>
     z.2 + (∏ i, p i) * z.1
 lemma Q288
     {r : ℕ} (p : Fin r → ℕ) (v T : ℕ)
@@ -2452,23 +2445,22 @@ lemma Q288
       T * (Q46 p v).card := by
   classical
   unfold Q84
-  rw [Finset.card_image_of_injOn]
+  rw [𝕄]
   · simp
   · intro z hz w hw hzw
     have hzlt : z.2 < ∏ i, p i :=
-      Finset.mem_range.mp (Finset.mem_filter.mp
-        (Finset.mem_product.mp hz).2).1
+      𝒢.mp (𝒜.mp
+        (𝒥.mp hz).2).1
     have hwlt : w.2 < ∏ i, p i :=
-      Finset.mem_range.mp (Finset.mem_filter.mp
-        (Finset.mem_product.mp hw).2).1
+      𝒢.mp (𝒜.mp
+        (𝒥.mp hw).2).1
     have hrem := congrArg (fun x => x % (∏ i, p i)) hzw
-    simp only [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hzlt,
-      Nat.mod_eq_of_lt hwlt] at hrem
+    simp only [𝓈, 𝒴 hzlt, 𝒴 hwlt] at hrem
     have hblock : z.1 = w.1 := by
       change z.2 + (∏ i, p i) * z.1 =
         w.2 + (∏ i, p i) * w.1 at hzw
       rw [hrem] at hzw
-      exact Nat.mul_left_cancel hM (Nat.add_left_cancel hzw)
+      exact 𝔊 hM (𝕫 hzw)
     cases z
     cases w
     simp_all
@@ -2492,12 +2484,11 @@ lemma Q65
     (q p d : ℕ) (hq : 0 < q) (hd : q.gcd p ∣ d) (hdp : d ∣ p) :
     (q / q.gcd p).Coprime (d / q.gcd p) := by
   let g := q.gcd p
-  have hg : 0 < g := Nat.gcd_pos_of_pos_left p hq
-  have hcop : (q / g).Coprime (p / g) :=
-    Nat.coprime_div_gcd_div_gcd hg
+  have hg : 0 < g := 𝒪 p hq
+  have hcop : (q / g).Coprime (p / g) := 𝓅 hg
   apply hcop.of_dvd_right
-  apply (Nat.dvd_div_iff_mul_dvd (Nat.gcd_dvd_right q p)).mpr
-  rw [Nat.mul_div_cancel' hd]
+  apply (𝔛 (𝒹 q p)).mpr
+  rw [𝒰 hd]
   exact hdp
 theorem Q357
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k)
@@ -2537,83 +2528,82 @@ theorem Q357
     exact ⟨v + 1, by ring⟩
   have hOsub : O ⊆ Q56 K H W := by
     intro u hu
-    have huI : u ∈ I := (Finset.mem_sdiff.mp hu).1
-    exact (Finset.mem_filter.mp huI).1
+    have huI : u ∈ I := (𝒽.mp hu).1
+    exact (𝒜.mp huI).1
   have hgcd : ∀ u ∈ O,
       (Q2 n u).gcd p ≤ 4 * W := by
     intro u huO
-    have huData := Finset.mem_sdiff.mp huO
+    have huData := 𝒽.mp huO
     have huI := huData.1
     have huNotC := huData.2
-    have huBase := (Finset.mem_filter.mp huI).1
-    have huComp := (Finset.mem_filter.mp huI).2
-    have huInner := (Finset.mem_product.mp huBase).1
-    have huPair := Finset.mem_product.mp huInner
-    have hsW := Finset.mem_range.mp huPair.2
+    have huBase := (𝒜.mp huI).1
+    have huComp := (𝒜.mp huI).2
+    have huInner := (𝒥.mp huBase).1
+    have huPair := 𝒥.mp huInner
+    have hsW := 𝒢.mp huPair.2
     by_cases hside : u.2 = false
     · have hcomp : (n u.1.1).gcd (4 * n K) ∣ n K - L + u.1.2 := by
         simpa [Q2, Q16, p, A, hside] using huComp
       have hne : u.1.2 ≠ L := by
         intro heq
         apply huNotC
-        apply Finset.mem_filter.mpr
+        apply 𝒜.mpr
         exact ⟨huI, Or.inl ⟨hside, heq⟩⟩
       have hbound := (Q353
         (n u.1.1) (n K) L u.1.2 (hpos u.1.1) hL.le hcomp).resolve_left hne
       have hdist : u.1.2.dist L ≤ W := by
         have hLW : L < W := by dsimp [W]; omega
         rcases le_total u.1.2 L with hle | hge
-        · rw [Nat.dist_eq_sub_of_le hle]
+        · rw [𝒻 hle]
           omega
-        · rw [Nat.dist_eq_sub_of_le_right hge]
+        · rw [𝒲 hge]
           omega
       dsimp [Q2, p]
-      exact hbound.trans (Nat.mul_le_mul_left 4 hdist)
-    · have hsideTrue : u.2 = true := Bool.eq_true_of_not_eq_false hside
+      exact hbound.trans (𝒦 4 hdist)
+    · have hsideTrue : u.2 = true := ĝ hside
       have hcomp : (n u.1.1).gcd (4 * n K) ∣
           A + u.1.2 + X := by
         simpa [Q2, Q16, p, hsideTrue] using huComp
       have hne : u.1.2 ≠ sR := by
         intro heq
         apply huNotC
-        apply Finset.mem_filter.mpr
+        apply 𝒜.mpr
         exact ⟨huI, Or.inr ⟨hsideTrue, heq⟩⟩
       have hbound := (Q344
         (n u.1.1) (n K) A X u.1.2 sR (hpos u.1.1)
           hcomp hspecialRight).resolve_left hne
       have hdist : u.1.2.dist sR ≤ W := by
         rcases le_total u.1.2 sR with hle | hge
-        · rw [Nat.dist_eq_sub_of_le hle]
+        · rw [𝒻 hle]
           omega
-        · rw [Nat.dist_eq_sub_of_le_right hge]
+        · rw [𝒲 hge]
           omega
       dsimp [Q2, p]
       exact hbound.trans <| calc
-        2 * u.1.2.dist sR ≤ 2 * W := Nat.mul_le_mul_left 2 hdist
+        2 * u.1.2.dist sR ≤ 2 * W := 𝒦 2 hdist
         _ ≤ 4 * W := by omega
   calc
     (∑ u ∈ O, (R / (Q2 n u /
         (Q2 n u).gcd p) + 1)) =
         ∑ u ∈ O, ((R * (Q2 n u).gcd p) /
           Q2 n u + 1) := by
-            apply Finset.sum_congr rfl
+            apply 𝒳 rfl
             intro u hu
             rw [Q198 R (Q2 n u) p]
             exact hpos u.1.1
     _ ≤ ∑ u ∈ O, ((R * (4 * W)) / Q2 n u + 1) := by
-      apply Finset.sum_le_sum
+      apply 𝓊
       intro u hu
-      apply Nat.add_le_add_right
-      apply Nat.div_le_div_right
-      exact Nat.mul_le_mul_left R (hgcd u hu)
+      apply 𝒷
+      apply 𝓰
+      exact 𝒦 R (hgcd u hu)
     _ ≤ ∑ u ∈ Q56 K H W,
-        ((R * (4 * W)) / Q2 n u + 1) :=
-      Finset.sum_le_sum_of_subset hOsub
+        ((R * (4 * W)) / Q2 n u + 1) := 𝓌 hOsub
     _ = 2 * W * ∑ j ∈ Q0 K H,
         ((R * (4 * W)) / n j + 1) := by
-      simp [Q56, Q2, Finset.sum_product]
-      rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl
+      simp [Q56, Q2, 𝓨]
+      rw [𝓚]
+      apply 𝒳 rfl
       intro j hj
       ring
 end OMAH1Research
@@ -2621,7 +2611,7 @@ namespace OMAH1Research
 open scoped BigOperators
 def Q248 (G H W : ℕ) :
     Finset ((ℕ × ℕ) × Bool) :=
-  ((Finset.Ico G H).product (Finset.range W)).product Finset.univ
+  ((𝒬 G H).product (𝒞 W)).product 𝓑
 theorem Q298
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k)
     (K G H L J X r v R : ℕ) (_hKG : K < G) (_hGH : G ≤ H)
@@ -2638,7 +2628,7 @@ theorem Q298
       (Q2 n u).gcd p) + 1)) ≤
       2 * W * ∑ j ∈ Q0 K H,
         ((R * (4 * W)) / n j + 1) +
-      2 * W * ∑ j ∈ Finset.Ico G H,
+      2 * W * ∑ j ∈ 𝒬 G H,
         ((R * (4 * n K)) / n j + 1) := by
   classical
   let A := n K - L
@@ -2652,81 +2642,79 @@ theorem Q298
   let Late := Q248 G H W
   have hOsub : O ⊆ Oall ∪ Late := by
     intro u huO
-    have huData := Finset.mem_sdiff.mp huO
+    have huData := 𝒽.mp huO
     have huI := huData.1
     have huNotC0 := huData.2
     by_cases huCH : u ∈ Q28 n K H W A X p L sR
-    · apply Finset.mem_union.mpr
+    · apply 𝓧.mpr
       right
-      have huCompat := (Finset.mem_filter.mp huCH).1
-      have huCenter := (Finset.mem_filter.mp huCH).2
-      have huBase := (Finset.mem_filter.mp huCompat).1
-      have huOuter := Finset.mem_product.mp huBase
-      have huInner := Finset.mem_product.mp huOuter.1
-      have hjRange := Finset.mem_filter.mp huInner.1
-      have hjH := Finset.mem_range.mp hjRange.1
+      have huCompat := (𝒜.mp huCH).1
+      have huCenter := (𝒜.mp huCH).2
+      have huBase := (𝒜.mp huCompat).1
+      have huOuter := 𝒥.mp huBase
+      have huInner := 𝒥.mp huOuter.1
+      have hjRange := 𝒜.mp huInner.1
+      have hjH := 𝒢.mp hjRange.1
       have hKGj := hjRange.2
       have hGj : G ≤ u.1.1 := by
         by_contra hnot
         have hjG : u.1.1 < G := by omega
         apply huNotC0
-        apply Finset.mem_filter.mpr
+        apply 𝒜.mpr
         refine ⟨?_, huCenter⟩
-        apply Finset.mem_filter.mpr
-        refine ⟨?_, (Finset.mem_filter.mp huCompat).2⟩
+        apply 𝒜.mpr
+        refine ⟨?_, (𝒜.mp huCompat).2⟩
         simp [Q56, Q0, hjG, hKGj,
-          Finset.mem_range.mp huInner.2]
+          𝒢.mp huInner.2]
       simp [Late, Q248, hGj, hjH,
-        Finset.mem_range.mp huInner.2]
-    · apply Finset.mem_union.mpr
+        𝒢.mp huInner.2]
+    · apply 𝓧.mpr
       left
-      exact Finset.mem_sdiff.mpr ⟨huI, huCH⟩
+      exact 𝒽.mpr ⟨huI, huCH⟩
   let cost : ((ℕ × ℕ) × Bool) → ℕ := fun u =>
     R / (Q2 n u / (Q2 n u).gcd p) + 1
   have hsplit : (∑ u ∈ O, cost u) ≤
       (∑ u ∈ Oall, cost u) + ∑ u ∈ Late, cost u := by
     calc
-      (∑ u ∈ O, cost u) ≤ ∑ u ∈ Oall ∪ Late, cost u :=
-        Finset.sum_le_sum_of_subset hOsub
+      (∑ u ∈ O, cost u) ≤ ∑ u ∈ Oall ∪ Late, cost u := 𝓌 hOsub
       _ ≤ (∑ u ∈ Oall, cost u) + ∑ u ∈ Late, cost u := by
-        have hu := Finset.sum_union_inter (s₁ := Oall) (s₂ := Late)
+        have hu := 𝓹 (s₁ := Oall) (s₂ := Late)
           (f := cost)
         omega
   have hoff := Q357
     n hpos K H L J X r v R hL hX hrUpper hsRWindow
   have hlate : (∑ u ∈ Late, cost u) ≤
-      2 * W * ∑ j ∈ Finset.Ico G H,
+      2 * W * ∑ j ∈ 𝒬 G H,
         ((R * (4 * n K)) / n j + 1) := by
     have hgcd (u : (ℕ × ℕ) × Bool) :
         (Q2 n u).gcd p ≤ 4 * n K := by
       dsimp [p]
-      exact Nat.gcd_le_right _ (mul_pos (by norm_num) (hpos K))
+      exact 𝕼 _ (mul_pos (by norm_num) (hpos K))
     calc
       (∑ u ∈ Late, cost u) =
           ∑ u ∈ Late, ((R * (Q2 n u).gcd p) /
             Q2 n u + 1) := by
-              apply Finset.sum_congr rfl
+              apply 𝒳 rfl
               intro u hu
               dsimp [cost]
               rw [Q198 R (Q2 n u) p]
               exact hpos u.1.1
       _ ≤ ∑ u ∈ Late, ((R * (4 * n K)) /
           Q2 n u + 1) := by
-            apply Finset.sum_le_sum
+            apply 𝓊
             intro u hu
-            apply Nat.add_le_add_right
-            apply Nat.div_le_div_right
-            exact Nat.mul_le_mul_left R (hgcd u)
-      _ = 2 * W * ∑ j ∈ Finset.Ico G H,
+            apply 𝒷
+            apply 𝓰
+            exact 𝒦 R (hgcd u)
+      _ = 2 * W * ∑ j ∈ 𝒬 G H,
           ((R * (4 * n K)) / n j + 1) := by
-            simp [Late, Q248, Q2,
-              Finset.sum_product]
-            rw [Finset.mul_sum]
-            apply Finset.sum_congr rfl
+            simp [Late, Q248, Q2, 𝓨]
+            rw [𝓚]
+            apply 𝒳 rfl
             intro j hj
             ring
   dsimp [O, I, C0, cost] at hsplit ⊢
-  exact hsplit.trans (Nat.add_le_add hoff hlate)
+  exact hsplit.trans (𝓆 hoff hlate)
 end OMAH1Research
 namespace OMAH1Research
 open scoped BigOperators
@@ -2740,15 +2728,15 @@ lemma Q88
   calc
     (∑ i ∈ I, (((A / q i + 1 : ℕ) : ℝ))) ≤
         ∑ i ∈ I, ((A : ℝ) * (q i : ℝ)⁻¹ + 1) := by
-          apply Finset.sum_le_sum
+          apply 𝓊
           intro i hi
-          have hc := Nat.cast_div_le (α := ℝ) (m := A) (n := q i)
+          have hc := 𝔈 (α := ℝ) (m := A) (n := q i)
           push_cast at hc ⊢
           rw [div_eq_mul_inv] at hc
           linarith
     _ = (A : ℝ) * (∑ i ∈ I, ((q i : ℝ)⁻¹)) + I.card := by
-      rw [Finset.sum_add_distrib]
-      simp [Finset.mul_sum]
+      rw [𝓙]
+      simp [𝓚]
 end OMAH1Research
 namespace OMAH1Research
 theorem Q217
@@ -2757,19 +2745,19 @@ theorem Q217
       2 * (Q0 K G).card := by
   classical
   let C := Q28 n K G W A X p L sR
-  let T := (Q0 K G).product (Finset.univ : Finset Bool)
+  let T := (Q0 K G).product (𝓑 : Finset Bool)
   let f : ((ℕ × ℕ) × Bool) → ℕ × Bool := fun u => (u.1.1, u.2)
-  have hmap : Set.MapsTo f (C : Set ((ℕ × ℕ) × Bool)) (T : Set (ℕ × Bool)) := by
+  have hmap : 𝕯 f (C : Set ((ℕ × ℕ) × Bool)) (T : Set (ℕ × Bool)) := by
     intro u huC
-    have huCompat := (Finset.mem_filter.mp huC).1
-    have huBase := (Finset.mem_filter.mp huCompat).1
-    have huOuter := Finset.mem_product.mp huBase
-    have huInner := Finset.mem_product.mp huOuter.1
-    exact Finset.mem_product.mpr ⟨huInner.1, by simp⟩
-  have hinj : Set.InjOn f (C : Set ((ℕ × ℕ) × Bool)) := by
+    have huCompat := (𝒜.mp huC).1
+    have huBase := (𝒜.mp huCompat).1
+    have huOuter := 𝒥.mp huBase
+    have huInner := 𝒥.mp huOuter.1
+    exact 𝒥.mpr ⟨huInner.1, by simp⟩
+  have hinj : 𝔾 f (C : Set ((ℕ × ℕ) × Bool)) := by
     intro u hu v hv huv
-    have huCenter := (Finset.mem_filter.mp hu).2
-    have hvCenter := (Finset.mem_filter.mp hv).2
+    have huCenter := (𝒜.mp hu).2
+    have hvCenter := (𝒜.mp hv).2
     change (u.1.1, u.2) = (v.1.1, v.2) at huv
     have hj : u.1.1 = v.1.1 :=
       congrArg (fun z : ℕ × Bool => z.1) huv
@@ -2792,7 +2780,7 @@ theorem Q217
     apply Prod.ext
     · exact Prod.ext hj hs
     · exact hb
-  have hc := Finset.card_le_card_of_injOn f hmap hinj
+  have hc := 𝔃 f hmap hinj
   dsimp [C, T] at hc ⊢
   simpa [mul_comm] using hc
 theorem Q107
@@ -2803,17 +2791,15 @@ theorem Q107
   calc
     (Q20
       (Q29 n K G W A X p L sR)).card ≤
-        (Q29 n K G W A X p L sR).card :=
-      Finset.card_image_le
-    _ ≤ (Q28 n K G W A X p L sR).card :=
-      Finset.card_image_le
+        (Q29 n K G W A X p L sR).card := 𝓡
+    _ ≤ (Q28 n K G W A X p L sR).card := 𝓡
     _ ≤ 2 * (Q0 K G).card :=
       Q217 n K G W A X p L sR
 end OMAH1Research
 namespace OMAH1Research
 open scoped BigOperators
 lemma Q348 (K H : ℕ) :
-    Q0 K H = Finset.Ico (K + 1) H := by
+    Q0 K H = 𝒬 (K + 1) H := by
   ext j
   simp [Q0]
   omega
@@ -2826,16 +2812,15 @@ theorem Q157
       c⁻¹ * (1 - c⁻¹)⁻¹ * (n K : ℝ)⁻¹ := by
   have hsummable := Q311 n hpos c hc hratio K
   have hfinite :
-      (∑ r ∈ Finset.range (H - (K + 1)),
+      (∑ r ∈ 𝒞 (H - (K + 1)),
         ((n (K + 1 + r) : ℝ)⁻¹)) ≤
       ∑' r : ℕ, ((n (K + 1 + r) : ℝ)⁻¹) :=
     hsummable.sum_le_tsum _ (fun r hr => by positivity)
   calc
     (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) =
-        ∑ r ∈ Finset.range (H - (K + 1)),
+        ∑ r ∈ 𝒞 (H - (K + 1)),
           ((n (K + 1 + r) : ℝ)⁻¹) := by
-            rw [Q348,
-              Finset.sum_Ico_eq_sum_range]
+            rw [Q348, 𝕁]
     _ ≤ ∑' r : ℕ, ((n (K + 1 + r) : ℝ)⁻¹) := hfinite
     _ ≤ c⁻¹ * (1 - c⁻¹)⁻¹ * (n K : ℝ)⁻¹ :=
       Q377 n hpos c hc hratio K
@@ -2866,7 +2851,7 @@ theorem Q62
   let M := ∏ i, p i
   have hMpos : 0 < M := by
     dsimp [M]
-    apply Finset.prod_pos
+    apply 𝔸
     intro i hi
     exact lt_of_lt_of_le (by norm_num) (hp3 i)
   refine ⟨M, hMpos, hprod, ?_⟩
@@ -2874,13 +2859,13 @@ theorem Q62
   have hsubset : Q84 p v T ⊆
       Q23 C a qmod step (T * M) := by
     intro t htRep
-    obtain ⟨z, hzProd, rfl⟩ := Finset.mem_image.mp htRep
-    have hzT := Finset.mem_range.mp (Finset.mem_product.mp hzProd).1
-    have hzSafe := (Finset.mem_product.mp hzProd).2
-    have hzData := Finset.mem_filter.mp hzSafe
-    apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_range.mpr ?_, ?_⟩
-    · have hzlt := Finset.mem_range.mp hzData.1
+    obtain ⟨z, hzProd, rfl⟩ := 𝓀.mp htRep
+    have hzT := 𝒢.mp (𝒥.mp hzProd).1
+    have hzSafe := (𝒥.mp hzProd).2
+    have hzData := 𝒜.mp hzSafe
+    apply 𝒜.mpr
+    refine ⟨𝒢.mpr ?_, ?_⟩
+    · have hzlt := 𝒢.mp hzData.1
       dsimp [M]
       nlinarith
     · intro u huC hbad
@@ -2895,7 +2880,7 @@ theorem Q62
       have hsafeI := hzData.2 i
       have hpM : p i ∣ M := by
         dsimp [M]
-        exact Finset.dvd_prod_of_mem p (by simp)
+        exact 𝕎 p (by simp)
       have hformReduceLeft : p i ∣ 4 * z.2 + 1 ↔
           p i ∣ 4 * (z.2 + M * z.1) + 1 := by
         have hd : p i ∣ 4 * M * z.1 := by
@@ -2903,7 +2888,7 @@ theorem Q62
             dvd_mul_of_dvd_left (dvd_mul_of_dvd_left hpM 4) z.1
         rw [show 4 * (z.2 + M * z.1) + 1 =
           4 * M * z.1 + (4 * z.2 + 1) by ring]
-        exact Nat.dvd_add_iff_right hd
+        exact 𝓬 hd
       have hformReduceRight : p i ∣ v + 1 + 2 * z.2 ↔
           p i ∣ v + 1 + 2 * (z.2 + M * z.1) := by
         have hd : p i ∣ 2 * M * z.1 := by
@@ -2911,8 +2896,8 @@ theorem Q62
             dvd_mul_of_dvd_left (dvd_mul_of_dvd_left hpM 2) z.1
         rw [show v + 1 + 2 * (z.2 + M * z.1) =
           2 * M * z.1 + (v + 1 + 2 * z.2) by ring]
-        exact Nat.dvd_add_iff_right hd
-      have hprimeDvd : prime ∣ q := Nat.minFac_dvd q
+        exact 𝓬 hd
+      have hprimeDvd : prime ∣ q := 𝔦 q
       split at hform
       · apply hsafeI.2
         rw [hformReduceRight]
@@ -2920,9 +2905,9 @@ theorem Q62
       · apply hsafeI.1
         rw [hformReduceLeft]
         simpa [hpi] using dvd_trans hprimeDvd hform
-  have hcard := Finset.card_le_card hsubset
+  have hcard := 𝓁 hsubset
   have hrepCard := Q288 p v T hMpos
-  have hbaseScaled := Nat.mul_le_mul_left T hsafeBound
+  have hbaseScaled := 𝒦 T hsafeBound
   calc
     2 * (T * M) = T * (2 * (∏ i, p i)) := by dsimp [M]; ring
     _ ≤ T * ((S.card + 1) * (S.card + 2) *
@@ -2932,8 +2917,7 @@ theorem Q62
       rw [hrepCard]
       ring
     _ ≤ (S.card + 1) * (S.card + 2) *
-        (Q23 C a qmod step (T * M)).card :=
-      Nat.mul_le_mul_left _ hcard
+        (Q23 C a qmod step (T * M)).card := 𝒦 _ hcard
 end OMAH1Research
 namespace OMAH1Research
 theorem Q116
@@ -2977,14 +2961,14 @@ theorem Q116
       _ = 2 * n K * (v + 1) := by ring
   have hQdata : ∀ q ∈ Q, Odd q ∧ 3 ≤ q := by
     intro q hqQ
-    obtain ⟨u, huC, rfl⟩ := Finset.mem_image.mp hqQ
-    have huCompat := (Finset.mem_filter.mp huC).1
-    have huCenter := (Finset.mem_filter.mp huC).2
-    have huBase := (Finset.mem_filter.mp huCompat).1
-    have huComp := (Finset.mem_filter.mp huCompat).2
-    have huPair := Finset.mem_product.mp (Finset.mem_product.mp huBase).1
-    have hjData := Finset.mem_filter.mp huPair.1
-    have hjH := Finset.mem_range.mp hjData.1
+    obtain ⟨u, huC, rfl⟩ := 𝓀.mp hqQ
+    have huCompat := (𝒜.mp huC).1
+    have huCenter := (𝒜.mp huC).2
+    have huBase := (𝒜.mp huCompat).1
+    have huComp := (𝒜.mp huCompat).2
+    have huPair := 𝒥.mp (𝒥.mp huBase).1
+    have hjData := 𝒜.mp huPair.1
+    have hjH := 𝒢.mp hjData.1
     have hKj := hjData.2
     have hnj := hpos u.1.1
     have hnlt : n K < n u.1.1 := hmono hKj
@@ -3025,17 +3009,17 @@ theorem Q116
     let q0 := Q2 n u /
       (Q2 n u).gcd p
     refine ⟨q0, ?_, ?_⟩
-    · apply Finset.mem_image.mpr
+    · apply 𝓀.mpr
       exact ⟨u, huC, rfl⟩
     · intro t hbad
-      have huCompat := (Finset.mem_filter.mp huC).1
-      have huCenter := (Finset.mem_filter.mp huC).2
-      have huComp := (Finset.mem_filter.mp huCompat).2
+      have huCompat := (𝒜.mp huC).1
+      have huCenter := (𝒜.mp huC).2
+      have huComp := (𝒜.mp huCompat).2
       let g := (n u.1.1).gcd (4 * n K)
-      have hg : 0 < g := Nat.gcd_pos_of_pos_left (4 * n K) (hpos u.1.1)
+      have hg : 0 < g := 𝒪 (4 * n K) (hpos u.1.1)
       have hqFactor : n u.1.1 = g * q0 := by
         dsimp [g, q0, p]
-        exact (Nat.mul_div_cancel' (Nat.gcd_dvd_left _ _)).symm
+        exact (𝒰 (𝒸 _ _)).symm
       rcases huCenter with hleft | hright
       · have hside : u.2 = false := hleft.1
         have hoff : u.1.2 = L := hleft.2
@@ -3045,13 +3029,13 @@ theorem Q116
         let u0 := n K / g
         have hnFactor : n K = g * u0 := by
           dsimp [u0]
-          exact (Nat.mul_div_cancel' hgN).symm
+          exact (𝒰 hgN).symm
         have hcop : q0.Coprime u0 := by
           dsimp [q0, u0, g, p]
           exact Q65
             (n u.1.1) (4 * n K) (n K) (hpos u.1.1)
               hgN (by exact ⟨4, by ring⟩)
-        simp only [hside, Bool.false_eq_true, ↓reduceIte]
+        simp only [hside, 𝔲, ↓reduceIte]
         apply (Q167
           (n u.1.1) (n K) g q0 u0 t hg hqFactor hnFactor hcop).mp
         simpa [Q2, Q16, p, A,
@@ -3064,11 +3048,11 @@ theorem Q116
         have hgTwo : g ∣ 2 * n K :=
           Q80
             g (n K) (v + 1) hvOdd
-            (by dsimp [g]; exact Nat.gcd_dvd_right _ _) hgAligned
+            (by dsimp [g]; exact 𝒹 _ _) hgAligned
         let u0 := (2 * n K) / g
         have htwoFactor : 2 * n K = g * u0 := by
           dsimp [u0]
-          exact (Nat.mul_div_cancel' hgTwo).symm
+          exact (𝒰 hgTwo).symm
         have hcop : q0.Coprime u0 := by
           dsimp [q0, u0, g, p]
           exact Q65
@@ -3106,7 +3090,7 @@ theorem Q231
       let D := (S.card + 1) * (S.card + 2)
       (8 : ℝ) * D *
         (W ^ 2 * (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) +
-          W * n K * (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹))) < 1) :
+          W * n K * (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹))) < 1) :
     let A := n K - L
     let W := L + 1 + J
     let p := 4 * n K
@@ -3117,7 +3101,7 @@ theorem Q231
     let S := Q20 Q
     let D := (S.card + 1) * (S.card + 2)
     let Z₁ := (Q0 K H).card
-    let Z₂ := (Finset.Ico G H).card
+    let Z₂ := (𝒬 G H).card
     ∃ M R : ℕ,
       0 < M ∧ M = ∏ z ∈ S, z ∧ 0 < R ∧
       (∑ u ∈ O, (R / (Q2 n u /
@@ -3136,9 +3120,9 @@ theorem Q231
   let S := Q20 Q
   let D := (S.card + 1) * (S.card + 2)
   let Z₁ := (Q0 K H).card
-  let Z₂ := (Finset.Ico G H).card
+  let Z₂ := (𝒬 G H).card
   let sigma₁ : ℝ := ∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)
-  let sigma₂ : ℝ := ∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)
+  let sigma₂ : ℝ := ∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)
   have hdensity' : (8 : ℝ) * D *
       (W ^ 2 * sigma₁ + W * n K * sigma₂) < 1 := by
     simpa [A, W, p, sR, Q, S, D, sigma₁, sigma₂] using hdensity
@@ -3163,7 +3147,7 @@ theorem Q231
     exact div_nonneg (by positivity) hden.le
   have hqT : q < (T : ℝ) := by
     dsimp [T]
-    simpa using (Nat.lt_floor_add_one q)
+    simpa using (𝔩 q)
   have hTpos : 0 < T := by dsimp [T]; omega
   let R := T * M
   have hRpos : 0 < R := mul_pos hTpos hM
@@ -3178,7 +3162,7 @@ theorem Q231
         push_cast
         ring
   have hRbound : R ≤ M + E := by
-    have hfloor : ((⌊q⌋₊ : ℕ) : ℝ) ≤ q := Nat.floor_le hqnonneg
+    have hfloor : ((⌊q⌋₊ : ℕ) : ℝ) ≤ q := 𝕚 hqnonneg
     have hTle : (T : ℝ) ≤ q + 1 := by
       dsimp [T]
       push_cast
@@ -3204,7 +3188,7 @@ theorem Q231
   have hBnat : B ≤
       2 * W * ∑ j ∈ Q0 K H,
         ((R * (4 * W)) / n j + 1) +
-      2 * W * ∑ j ∈ Finset.Ico G H,
+      2 * W * ∑ j ∈ 𝒬 G H,
         ((R * (4 * n K)) / n j + 1) := by
     dsimp [B]
     exact Q298 n hpos K G H L J X r v R
@@ -3212,7 +3196,7 @@ theorem Q231
   have hsum₁ := Q88
     (Q0 K H) n (fun j hj => hpos j) (R * (4 * W))
   have hsum₂ := Q88
-    (Finset.Ico G H) n (fun j hj => hpos j) (R * (4 * n K))
+    (𝒬 G H) n (fun j hj => hpos j) (R * (4 * n K))
   have hBreal : (B : ℝ) ≤
       8 * (R : ℝ) *
           (W ^ 2 * sigma₁ + W * n K * sigma₂) +
@@ -3220,7 +3204,7 @@ theorem Q231
     have hc : (B : ℝ) ≤
         ((2 * W * ∑ j ∈ Q0 K H,
             ((R * (4 * W)) / n j + 1) +
-          2 * W * ∑ j ∈ Finset.Ico G H,
+          2 * W * ∑ j ∈ 𝒬 G H,
             ((R * (4 * n K)) / n j + 1) : ℕ) : ℝ) := by
       exact_mod_cast hBnat
     push_cast at hc
@@ -3230,7 +3214,7 @@ theorem Q231
           (R * (4 * W) : ℕ) * sigma₁ + Z₁ := by
       simpa [sigma₁, Z₁] using hsum₁
     have hsum₂' :
-        ((∑ j ∈ Finset.Ico G H,
+        ((∑ j ∈ 𝒬 G H,
           ((R * (4 * n K)) / n j + 1) : ℕ) : ℝ) ≤
           (R * (4 * n K) : ℕ) * sigma₂ + Z₂ := by
       simpa [sigma₂, Z₂] using hsum₂
@@ -3244,7 +3228,7 @@ theorem Q231
           push_cast
           ring
     have hs2 :
-        ((∑ j ∈ Finset.Ico G H,
+        ((∑ j ∈ 𝒬 G H,
           ((R * (4 * n K)) / n j + 1) : ℕ) : ℝ) ≤
           (R : ℝ) * (4 * n K : ℕ) * sigma₂ + Z₂ := by
       calc
@@ -3258,7 +3242,7 @@ theorem Q231
             ((∑ j ∈ Q0 K H,
               ((R * (4 * W)) / n j + 1) : ℕ) : ℝ) +
           (2 * W : ℕ) *
-            ((∑ j ∈ Finset.Ico G H,
+            ((∑ j ∈ 𝒬 G H,
               ((R * (4 * n K)) / n j + 1) : ℕ) : ℝ) := by
         simpa using hc
       _ ≤ (2 * W : ℕ) *
@@ -3292,7 +3276,7 @@ theorem Q231
         _ ≤ D * (Q23 C0 (Q16 A X)
           (Q2 n) p R).card := by
             simpa [D, R, S, Q, C0, A, W, p, sR] using hprot
-    exact (Nat.mul_lt_mul_left hDpos).mp hchain
+    exact (𝓋 hDpos).mp hchain
   refine ⟨M, R, hM, ?_, hRpos, hBcard, ?_⟩
   · simpa [S, Q, A, W, p, sR] using hMeq
   · simpa [E, D, W, Z₁, Z₂, S, Q, A, p, sR] using hRbound
@@ -3304,7 +3288,7 @@ theorem Q319
     (c : ℝ) (hc : 1 < c)
     (hratio : ∀ k, c * (n k : ℝ) ≤ n (k + 1))
     (G H : ℕ) :
-    (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)) ≤
+    (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)) ≤
       (1 - c⁻¹)⁻¹ * (n G : ℝ)⁻¹ := by
   let ρ : ℝ := c⁻¹
   have hcpos : 0 < c := lt_trans (by norm_num) hc
@@ -3313,7 +3297,7 @@ theorem Q319
     dsimp [ρ]
     exact (inv_lt_one₀ hcpos).2 hc
   have hρnorm : ‖ρ‖ < 1 := by
-    simpa [Real.norm_eq_abs, abs_of_pos hρpos]
+    simpa [𝓍, abs_of_pos hρpos]
   have hmajor : Summable (fun r : ℕ => ρ ^ r * (n G : ℝ)⁻¹) :=
     (summable_geometric_of_norm_lt_one hρnorm).mul_right _
   have hterm (r : ℕ) : (n (G + r) : ℝ)⁻¹ ≤
@@ -3330,13 +3314,13 @@ theorem Q319
   have hsum : Summable (fun r : ℕ => (n (G + r) : ℝ)⁻¹) :=
     hmajor.of_nonneg_of_le (fun r => by positivity) hterm
   have hfinite :
-      (∑ r ∈ Finset.range (H - G), ((n (G + r) : ℝ)⁻¹)) ≤
+      (∑ r ∈ 𝒞 (H - G), ((n (G + r) : ℝ)⁻¹)) ≤
         ∑' r : ℕ, ((n (G + r) : ℝ)⁻¹) :=
     hsum.sum_le_tsum _ (fun r hr => by positivity)
   calc
-    (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)) =
-        ∑ r ∈ Finset.range (H - G), ((n (G + r) : ℝ)⁻¹) := by
-      rw [Finset.sum_Ico_eq_sum_range]
+    (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)) =
+        ∑ r ∈ 𝒞 (H - G), ((n (G + r) : ℝ)⁻¹) := by
+      rw [𝕁]
     _ ≤ ∑' r : ℕ, ((n (G + r) : ℝ)⁻¹) := hfinite
     _ ≤ ∑' r : ℕ, ρ ^ r * (n G : ℝ)⁻¹ :=
       hsum.tsum_le_tsum hterm hmajor
@@ -3349,14 +3333,14 @@ theorem Q379
       ∀ j, K < j → j < G → n j ≤ B := by
   have hex : ∃ G : ℕ, K < G ∧ B < n G := by
     refine ⟨B + 1, by omega, ?_⟩
-    exact lt_of_lt_of_le (Nat.lt_succ_self B) hmono.le_apply
-  let G := Nat.find hex
-  have hG := Nat.find_spec hex
+    exact lt_of_lt_of_le (𝕻 B) hmono.le_apply
+  let G := 𝔴 hex
+  have hG := 𝔯 hex
   refine ⟨G, hG.1, hG.2, ?_⟩
   intro j hKj hjG
   by_contra hnot
   have hjCandidate : K < j ∧ B < n j := ⟨hKj, by omega⟩
-  have hGj := Nat.find_min' hex hjCandidate
+  have hGj := 𝕐 hex hjCandidate
   omega
 theorem Q324
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k)
@@ -3368,21 +3352,21 @@ theorem Q324
   obtain ⟨q, hqQ, hqz⟩ :=
     (Q66
       (Q29 n K G W A X p L sR) z).mp hz
-  obtain ⟨u, huC, hqu⟩ := Finset.mem_image.mp hqQ
+  obtain ⟨u, huC, hqu⟩ := 𝓀.mp hqQ
   rw [← hqz, ← hqu]
-  have huCompat := (Finset.mem_filter.mp huC).1
-  have huBase := (Finset.mem_filter.mp huCompat).1
-  have huOuter := Finset.mem_product.mp huBase
-  have huInner := Finset.mem_product.mp huOuter.1
-  have huPos := Finset.mem_filter.mp huInner.1
-  have hjG := Finset.mem_range.mp huPos.1
+  have huCompat := (𝒜.mp huC).1
+  have huBase := (𝒜.mp huCompat).1
+  have huOuter := 𝒥.mp huBase
+  have huInner := 𝒥.mp huOuter.1
+  have huPos := 𝒜.mp huInner.1
+  have hjG := 𝒢.mp huPos.1
   have hKj := huPos.2
   have hqpos : 0 < n u.1.1 / (n u.1.1).gcd p := by
-    apply Nat.div_pos
-    · exact Nat.gcd_le_left p (hpos u.1.1)
-    · exact Nat.gcd_pos_of_pos_left p (hpos u.1.1)
-  exact (Nat.minFac_le hqpos).trans <|
-    (Nat.div_le_self _ _).trans (hbound u.1.1 hKj hjG)
+    apply 𝓢
+    · exact 𝓏 p (hpos u.1.1)
+    · exact 𝒪 p (hpos u.1.1)
+  exact (𝕏 hqpos).trans <|
+    (𝓫 _ _).trans (hbound u.1.1 hKj hjG)
 theorem Q228
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k)
     (K G W A X p L sR B : ℕ) (hB : 0 < B)
@@ -3395,7 +3379,7 @@ theorem Q228
     (Q29 n K G W A X p L sR)
   let d := (Q0 K G).card
   have hprod : (∏ z ∈ S, z) ≤ B ^ S.card := by
-    apply Finset.prod_le_pow_card
+    apply 𝓶
     intro z hz
     exact Q324
       n hpos K G W A X p L sR B z hbound hz
@@ -3423,7 +3407,7 @@ theorem Q216
     let D := (S.card + 1) * (S.card + 2)
     (8 : ℝ) * D *
       (W ^ 2 * (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) +
-        W * n K * (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹))) < 1 := by
+        W * n K * (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹))) < 1 := by
   let Q := Q29 n K G W A X p L sR
   let S := Q20 Q
   let d := (Q0 K G).card
@@ -3433,14 +3417,14 @@ theorem Q216
     Q107 n K G W A X p L sR
   have hD : D ≤ Dmax := by
     dsimp [D, Dmax]
-    exact Nat.mul_le_mul (Nat.add_le_add_right hScard 1)
-      (Nat.add_le_add_right hScard 2)
+    exact 𝓂 (𝒷 hScard 1)
+      (𝒷 hScard 2)
   have htail₁ := Q157
     n hpos c hc hratio K H
   have htail₂ := Q319 n hpos c hc hratio G H
   have hinner :
       W ^ 2 * (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) +
-        W * n K * (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)) ≤
+        W * n K * (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)) ≤
       W ^ 2 * (c⁻¹ * (1 - c⁻¹)⁻¹ * (n K : ℝ)⁻¹) +
         W * n K * ((1 - c⁻¹)⁻¹ * (n G : ℝ)⁻¹) := by
     gcongr
@@ -3448,7 +3432,7 @@ theorem Q216
   calc
     (8 : ℝ) * D *
       (W ^ 2 * (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) +
-        W * n K * (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹))) ≤
+        W * n K * (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹))) ≤
       8 * (Dmax : ℝ) *
       (W ^ 2 * (c⁻¹ * (1 - c⁻¹)⁻¹ * (n K : ℝ)⁻¹) +
         W * n K * ((1 - c⁻¹)⁻¹ * (n G : ℝ)⁻¹)) := by
@@ -3485,17 +3469,16 @@ theorem Q115
     have hle := hfirst (K + Q) hKQ (by omega)
     omega
   have hcard : (Q0 K G).card ≤ Q := by
-    have hsub : Q0 K G ⊆ Finset.Ico (K + 1) (K + Q + 1) := by
+    have hsub : Q0 K G ⊆ 𝒬 (K + 1) (K + Q + 1) := by
       intro j hj
-      have hd := Finset.mem_filter.mp hj
-      have hjG := Finset.mem_range.mp hd.1
+      have hd := 𝒜.mp hj
+      have hjG := 𝒢.mp hd.1
       have hKj := hd.2
-      simp only [Finset.mem_Ico]
+      simp only [𝕂]
       omega
     calc
       (Q0 K G).card ≤
-          (Finset.Ico (K + 1) (K + Q + 1)).card :=
-        Finset.card_le_card hsub
+          (𝒬 (K + 1) (K + Q + 1)).card := 𝓁 hsub
       _ = Q := by simp
   exact ⟨G, hKG, hBG, hfirst, hGQ, hcard⟩
 end OMAH1Research
@@ -3513,7 +3496,7 @@ lemma Q27
   unfold Q7 Q8
   have hfactor : 0 ≤ (1 - φ⁻¹)⁻¹ := by
     exact inv_nonneg.mpr (sub_nonneg.mpr
-      ((inv_le_one₀ Real.goldenRatio_pos).mpr Real.one_lt_goldenRatio.le))
+      ((inv_le_one₀ 𝒯).mpr 𝒩.le))
   have hcast : (Q41 n x : ℝ) ≤ H := by exact_mod_cast hc
   have hm := mul_le_mul_of_nonneg_right hcast hfactor
   linarith
@@ -3525,7 +3508,7 @@ lemma Q39
   unfold Q6 Q10
   have hfactor : 0 ≤ (1 - φ⁻¹)⁻¹ := by
     exact inv_nonneg.mpr (sub_nonneg.mpr
-      ((inv_le_one₀ Real.goldenRatio_pos).mpr Real.one_lt_goldenRatio.le))
+      ((inv_le_one₀ 𝒯).mpr 𝒩.le))
   have hcast : (Q41 n x : ℝ) ≤ H := by exact_mod_cast hc
   have hm := mul_le_mul_of_nonneg_right hcast hfactor
   linarith
@@ -3594,7 +3577,7 @@ theorem Q223
       let D' := (S'.card + 1) * (S'.card + 2)
       (8 : ℝ) * D' *
         (W ^ 2 * (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) +
-          W * n K * (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹))) < 1 := by
+          W * n K * (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹))) < 1 := by
     apply Q216
       n hpos c hc hratio K G H W A X p L sR
     simpa [W, d] using hdensity
@@ -3611,33 +3594,31 @@ theorem Q223
     have hScard : S.card ≤ 2 * d :=
       Q107 n K G W A X p L sR
     dsimp [D, Dmax]
-    exact Nat.mul_le_mul (Nat.add_le_add_right hScard 1)
-      (Nat.add_le_add_right hScard 2)
+    exact 𝓂 (𝒷 hScard 1)
+      (𝒷 hScard 2)
   have hZ₁ : (Q0 K H).card ≤ H := by
     calc
-      (Q0 K H).card ≤ (Finset.range H).card :=
-        Finset.card_le_card (Finset.filter_subset _ _)
-      _ = H := Finset.card_range H
-  have hZ₂ : (Finset.Ico G H).card ≤ H := by
-    have hcard : (Finset.Ico G H).card = H - G := by simp
+      (Q0 K H).card ≤ (𝒞 H).card := 𝓁 (𝔁 _ _)
+      _ = H := 𝔓 H
+  have hZ₂ : (𝒬 G H).card ≤ H := by
+    have hcard : (𝒬 G H).card = H - G := by simp
     omega
   have hZsum : (Q0 K H).card +
-      (Finset.Ico G H).card ≤ 2 * H := by omega
+      (𝒬 G H).card ≤ 2 * H := by omega
   have hendpointCost :
       2 * D * W * ((Q0 K H).card +
-        (Finset.Ico G H).card) ≤ 4 * Dmax * W * H := by
+        (𝒬 G H).card) ≤ 4 * Dmax * W * H := by
     calc
       2 * D * W * ((Q0 K H).card +
-          (Finset.Ico G H).card) ≤
+          (𝒬 G H).card) ≤
           2 * Dmax * W * (2 * H) := by gcongr
       _ = 4 * Dmax * W * H := by ring
   have hRcoarse : R ≤ Mmax + 4 * Dmax * W * H := by
     calc
       R ≤ M + 2 * D * W * ((Q0 K H).card +
-          (Finset.Ico G H).card) := by
+          (𝒬 G H).card) := by
             simpa [D, S, Q, A, W, p, sR] using hRbound
-      _ ≤ Mmax + 4 * Dmax * W * H :=
-        Nat.add_le_add hMle hendpointCost
+      _ ≤ Mmax + 4 * Dmax * W * H := 𝓆 hMle hendpointCost
   have hcut : A + p * R + X + W < n H := by
     have hcost : A + p * R + X + W ≤ U + V * H := by
       calc
@@ -3683,9 +3664,9 @@ theorem Q153
     intro u hu
     by_cases hc : (q u).gcd p ∣ a u
     · have huComp : u ∈ Q18 n K H W A X p := by
-        exact Finset.mem_filter.mpr ⟨hu, hc⟩
+        exact 𝒜.mpr ⟨hu, hc⟩
       have huUnion : u ∈ C ∪ O := by rw [hpartition]; exact huComp
-      rcases Finset.mem_union.mp huUnion with huC | huO
+      rcases 𝓧.mp huUnion with huC | huO
       · exact hC u huC
       · exact hO u huO
     · intro hdvd
@@ -3695,7 +3676,7 @@ theorem Q153
   by_cases hjH : j < H
   · have hjI : j ∈ Q0 K H := by
       simp [Q0, hjH, hKj]
-    have hsI : s ∈ Finset.range W := Finset.mem_range.mpr hsW
+    have hsI : s ∈ 𝒞 W := 𝒢.mpr hsW
     have hleft := havI ((j, s), false) (by
       simp [Q56, hjI, hsI])
     have hright := havI ((j, s), true) (by
@@ -3708,16 +3689,15 @@ theorem Q153
     have hnHj : n H ≤ n j := hmono.monotone hHj
     have hleftPos : 0 < A + p * t + s := by omega
     have hrightPos : 0 < A + p * t + s + X := by omega
-    have hpt : p * t ≤ p * R :=
-      Nat.mul_le_mul_left p (Nat.le_of_lt htR)
+    have hpt : p * t ≤ p * R := 𝒦 p (𝔍 htR)
     have hleftLt : A + p * t + s < n H := by omega
     have hrightLt : A + p * t + s + X < n H := by omega
     constructor
     · intro hdvd
-      have hle := Nat.le_of_dvd hleftPos hdvd
+      have hle := 𝒿 hleftPos hdvd
       omega
     · intro hdvd
-      have hle := Nat.le_of_dvd hrightPos hdvd
+      have hle := 𝒿 hrightPos hdvd
       omega
 end OMAH1Research
 namespace OMAH1Research
@@ -3730,44 +3710,42 @@ theorem Q83
     let A := U + V * G
     let B := V * q
     let N := A + B + 1
-    let t := Nat.clog 2 N
+    let t := 𝒵 2 N
     let s := 4 * t + 4
     let H := G + q * s
     G ≤ H ∧ U + V * H < n H := by
   let A := U + V * G
   let B := V * q
   let N := A + B + 1
-  let t := Nat.clog 2 N
+  let t := 𝒵 2 N
   let s := 4 * t + 4
   let H := G + q * s
   have hNpos : 0 < N := by dsimp [N]; omega
   have hNpow : N ≤ 2 ^ t := by
-    exact Nat.le_pow_clog (by norm_num) N
+    exact 𝔟 (by norm_num) N
   have hNpowSelf : N ≤ 2 ^ (2 * N) := by
     exact (show N ≤ 2 * N ^ 2 + 1 by nlinarith).trans
-      (Nat.two_mul_sq_add_one_le_two_pow_two_mul N)
+      (𝓖 N)
   have htN : t ≤ 2 * N := by
     calc
-      t = Nat.clog 2 N := rfl
-      _ ≤ Nat.clog 2 (2 ^ (2 * N)) :=
-        Nat.clog_mono (by norm_num) le_rfl hNpowSelf
-      _ = 2 * N := Nat.clog_pow 2 (2 * N) (by norm_num)
+      t = 𝒵 2 N := rfl
+      _ ≤ 𝒵 2 (2 ^ (2 * N)) := 𝔰 (by norm_num) le_rfl hNpowSelf
+      _ = 2 * N := 𝕛 2 (2 * N) (by norm_num)
   have htarget : U + V * H = A + B * s := by
     dsimp [H, A, B]
     ring
   have hAle : A ≤ N := by dsimp [N]; omega
   have hBle : B ≤ N := by dsimp [N]; omega
   have hsle : s ≤ 8 * N + 4 := by dsimp [s]; omega
-  have hBs : B * s ≤ N * (8 * N + 4) :=
-    Nat.mul_le_mul hBle hsle
+  have hBs : B * s ≤ N * (8 * N + 4) := 𝓂 hBle hsle
   have hNleN2 : N ≤ N ^ 2 := by
-    simpa using (Nat.le_pow (a := N) (by norm_num : 0 < 2))
+    simpa using (𝖊 (a := N) (by norm_num : 0 < 2))
   have hN2leN4 : N ^ 2 ≤ N ^ 4 :=
     pow_le_pow_right₀ (by omega) (by omega)
   have htargetPoly : A + B * s < 16 * N ^ 4 := by
     nlinarith
   have hpowLower : 16 * N ^ 4 ≤ 2 ^ s := by
-    have hp := Nat.mul_le_mul_left 16 (Nat.pow_le_pow_left hNpow 4)
+    have hp := 𝒦 16 (𝓃 hNpow 4)
     calc
       16 * N ^ 4 ≤ 16 * (2 ^ t) ^ 4 := hp
       _ = 2 ^ s := by
@@ -3831,7 +3809,7 @@ theorem Q204
     let A₀ := U + V * G
     let B₀ := V * q
     let N := A₀ + B₀ + 1
-    let t := Nat.clog 2 N
+    let t := 𝒵 2 N
     let H := G + q * (4 * t + 4)
     let C0 := Q28 n K G W A X p L sR
     ∃ R : ℕ, 0 < R ∧
@@ -3853,7 +3831,7 @@ theorem Q204
   let A₀ := U + V * G
   let B₀ := V * q
   let N := A₀ + B₀ + 1
-  let t := Nat.clog 2 N
+  let t := 𝒵 2 N
   let H := G + q * (4 * t + 4)
   have hAff := Q83
     n hpos c hc hratio q hq G U V
@@ -3878,18 +3856,18 @@ theorem Q144
   let q := M / g
   let P' := P / g
   have hM : 0 < M := by dsimp [M]; omega
-  have hg : 0 < g := Nat.gcd_pos_of_pos_left P hM
-  have hgM : g ∣ M := Nat.gcd_dvd_left M P
-  have hgP : g ∣ P := Nat.gcd_dvd_right M P
+  have hg : 0 < g := 𝒪 P hM
+  have hgM : g ∣ M := 𝒸 M P
+  have hgP : g ∣ P := 𝒹 M P
   have hMFactor : g * q = M := by
     dsimp [q]
-    exact Nat.mul_div_cancel' hgM
+    exact 𝒰 hgM
   have hPFactor : g * P' = P := by
     dsimp [P']
-    exact Nat.mul_div_cancel' hgP
+    exact 𝒰 hgP
   have hqpos : 0 < q := by
     dsimp [q]
-    exact Nat.div_pos (Nat.gcd_le_left P hM) hg
+    exact 𝓢 (𝓏 P hM) hg
   have hq : 3 ≤ q := by
     by_contra hnot
     have hq12 : q = 1 ∨ q = 2 := by omega
@@ -3909,7 +3887,7 @@ theorem Q144
       rw [← hg2n]
       exact hgP
   have hcop : P'.Coprime q := by
-    have hc := Nat.coprime_div_gcd_div_gcd (m := M) (n := P) hg
+    have hc := 𝓅 (m := M) (n := P) hg
     exact hc.symm
   let k := (q + 1) / 4
   have hkpos : 0 < k := by dsimp [k]; omega
@@ -3917,20 +3895,18 @@ theorem Q144
     dsimp [k]
     omega
   have hklt : k < q := by omega
-  obtain ⟨u, huq, hu⟩ :=
-    Nat.exists_mul_mod_eq_of_coprime k hcop (Nat.ne_of_gt hqpos)
-  have hkmod : k % q = k := Nat.mod_eq_of_lt hklt
+  obtain ⟨u, huq, hu⟩ := 𝓾 k hcop (𝒶 hqpos)
+  have hkmod : k % q = k := 𝒴 hklt
   rw [hkmod] at hu
   let r := g * k
   let X := P * u
   have hrmod : r = X % M := by
     dsimp [r, X]
-    rw [← hPFactor, ← hMFactor, mul_assoc, Nat.mul_mod_mul_left, hu]
+    rw [← hPFactor, ← hMFactor, mul_assoc, 𝔨, hu]
   have hrpos : 0 < r := mul_pos hg hkpos
   have hrlt : r < 2 * n := by
     have : 2 * (g * k) < g * q := by
-      simpa [mul_assoc, mul_left_comm, mul_comm] using
-        Nat.mul_lt_mul_of_pos_left hkltHalf hg
+      simpa [mul_assoc, mul_left_comm, mul_comm] using 𝔔 hkltHalf hg
     dsimp [r, M] at this ⊢
     omega
   have hnear : 2 * r.dist n ≤ g := by
@@ -3938,38 +3914,37 @@ theorem Q144
     have hkUpper : 4 * k ≤ q + 2 := by dsimp [k]; omega
     have hdistK : (4 * k).dist q ≤ 2 := by
       rcases le_total (4 * k) q with hle | hge
-      · rw [Nat.dist_eq_sub_of_le hle]
+      · rw [𝒻 hle]
         omega
-      · rw [Nat.dist_eq_sub_of_le_right hge]
+      · rw [𝒲 hge]
         omega
     have hr4 : 4 * r = g * (4 * k) := by
       dsimp [r]
       ring
     have hn4 : 4 * n = g * q := by simpa [M] using hMFactor.symm
     have hdistScale : 4 * r.dist n = g * (4 * k).dist q := by
-      rw [← Nat.dist_mul_left, hr4, hn4, Nat.dist_mul_left]
-    have hscaled := Nat.mul_le_mul_left g hdistK
+      rw [← 𝓺, hr4, hn4, 𝓺]
+    have hscaled := 𝒦 g hdistK
     omega
   let w := X / M
   let v := X / (2 * n)
   have hdecomp : X = r + (2 * n) * (w * 2) := by
-    have hx := Nat.mod_add_div X M
+    have hx := 𝓓 X M
     rw [← hrmod] at hx
     calc
       X = r + M * (X / M) := hx.symm
       _ = r + (2 * n) * (w * 2) := by dsimp [M, w]; ring
   have hv : v = w * 2 := by
     dsimp [v]
-    rw [hdecomp, Nat.add_mul_div_left r (w * 2) (by omega : 0 < 2 * n),
-      Nat.div_eq_of_lt hrlt]
+    rw [hdecomp, 𝕦 r (w * 2) (by omega : 0 < 2 * n), 𝕽 hrlt]
     simp
   have hPne : P ≠ 0 := by
     intro hP0
     apply hndvd
     rw [hP0]
     exact dvd_zero (2 * n)
-  have hPpos : 0 < P := Nat.pos_of_ne_zero hPne
-  have hqM : q ≤ M := Nat.div_le_self M g
+  have hPpos : 0 < P := 𝔑 hPne
+  have hqM : q ≤ M := 𝓫 M g
   have hXbound : X < (4 * n) * P := by
     dsimp [X, M] at hqM ⊢
     nlinarith
@@ -3984,7 +3959,7 @@ theorem Q346 (W : ℕ) :
   have hsq : W ^ 2 < 2 ^ (2 * W) := by
     calc
       W ^ 2 < 2 * W ^ 2 + 1 := by nlinarith
-      _ ≤ 2 ^ (2 * W) := Nat.two_mul_sq_add_one_le_two_pow_two_mul W
+      _ ≤ 2 ^ (2 * W) := 𝓖 W
   have hp := Nat.pow_lt_pow_left hsq (by norm_num : (4 : ℕ) ≠ 0)
   calc
     W ^ 8 = (W ^ 2) ^ 4 := by rw [← pow_mul]
@@ -4086,9 +4061,9 @@ namespace OMAH1Research
 theorem Q362 (c : ℝ) (hc : 1 < c) :
     ∃ q : ℕ, 0 < q ∧ (2 : ℝ) ≤ c ^ q := by
   have ht := tendsto_pow_atTop_atTop_of_one_lt hc
-  have hev : ∀ᶠ q : ℕ in Filter.atTop, (2 : ℝ) ≤ c ^ q :=
-    ht.eventually (Filter.eventually_ge_atTop 2)
-  rw [Filter.eventually_atTop] at hev
+  have hev : ∀ᶠ q : ℕ in ē, (2 : ℝ) ≤ c ^ q :=
+    ht.eventually (Ē 2)
+  rw [𝔘] at hev
   obtain ⟨Q, hQ⟩ := hev
   let q := max Q 1
   exact ⟨q, by dsimp [q]; omega, hQ q (le_max_left _ _)⟩
@@ -4123,7 +4098,7 @@ theorem Q109
     have h₂ : 2 * Q + 2 ≤ 18 * q * W := by dsimp [Q]; nlinarith
     calc
       (2 * Q + 1) * (2 * Q + 2) ≤
-          (18 * q * W) * (18 * q * W) := Nat.mul_le_mul h₁ h₂
+          (18 * q * W) * (18 * q * W) := 𝓂 h₁ h₂
       _ = 324 * q ^ 2 * W ^ 2 := by ring
   have hDreal : (((2 * Q + 1) * (2 * Q + 2) : ℕ) : ℝ) ≤
       ((324 * q ^ 2 * W ^ 2 : ℕ) : ℝ) := by exact_mod_cast hD
@@ -4186,7 +4161,7 @@ def Q21
   let U := A + p * Mmax + X + W
   let V := 4 * p * Dmax * W
   let N := U + V * G + V * q + 1
-  G + q * (4 * Nat.clog 2 N + 4)
+  G + q * (4 * 𝒵 2 N + 4)
 end OMAH1Research
 namespace OMAH1Research
 open Real goldenRatio
@@ -4202,7 +4177,7 @@ def Q59
   let U := m + (4 * m) * M + (4 * m) * P + W
   let V := 4 * (4 * m) * D * W
   let N := U + V * (K + Q) + V * q + 1
-  K + Q + q * (4 * Nat.clog 2 N + 4)
+  K + Q + q * (4 * 𝒵 2 N + 4)
 theorem Q92
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k)
     (K w q X G : ℕ) (hw : 0 < w)
@@ -4255,19 +4230,18 @@ theorem Q92
   have hNa : Na ≤ N := by
     dsimp [Na, N]
     gcongr
-  have hclog : Nat.clog 2 Na ≤ Nat.clog 2 N :=
-    Nat.clog_mono (by norm_num) le_rfl hNa
+  have hclog : 𝒵 2 Na ≤ 𝒵 2 N := 𝔰 (by norm_num) le_rfl hNa
   unfold Q21 Q59
   dsimp only
-  change G + q * (4 * Nat.clog 2 Na + 4) ≤
-    K + Q + q * (4 * Nat.clog 2 N + 4)
+  change G + q * (4 * 𝒵 2 Na + 4) ≤
+    K + Q + q * (4 * 𝒵 2 N + 4)
   gcongr
 lemma Q332 {H H' : ℕ} (hHH : H ≤ H') :
     Q8 H ≤ Q8 H' := by
   unfold Q8
   have hfactor : 0 ≤ (1 - φ⁻¹)⁻¹ := by
     exact inv_nonneg.mpr (sub_nonneg.mpr
-      ((inv_le_one₀ Real.goldenRatio_pos).mpr Real.one_lt_goldenRatio.le))
+      ((inv_le_one₀ 𝒯).mpr 𝒩.le))
   have hcast : (H : ℝ) ≤ H' := by exact_mod_cast hHH
   nlinarith [mul_le_mul_of_nonneg_right hcast hfactor]
 lemma Q251 (T : ℝ) {H H' : ℕ} (hHH : H ≤ H') :
@@ -4275,19 +4249,19 @@ lemma Q251 (T : ℝ) {H H' : ℕ} (hHH : H ≤ H') :
   unfold Q10
   have hfactor : 0 ≤ (1 - φ⁻¹)⁻¹ := by
     exact inv_nonneg.mpr (sub_nonneg.mpr
-      ((inv_le_one₀ Real.goldenRatio_pos).mpr Real.one_lt_goldenRatio.le))
+      ((inv_le_one₀ 𝒯).mpr 𝒩.le))
   have hcast : (H : ℝ) ≤ H' := by exact_mod_cast hHH
   nlinarith [mul_le_mul_of_nonneg_right hcast hfactor]
 end OMAH1Research
 namespace OMAH1Research
 theorem Q74 (x : ℕ) : x ≤ 2 ^ (2 * x) := by
   exact (show x ≤ 2 * x ^ 2 + 1 by nlinarith).trans
-    (Nat.two_mul_sq_add_one_le_two_pow_two_mul x)
+    (𝓖 x)
 theorem Q37
     {x y a b : ℕ} (hx : x ≤ 2 ^ a) (hy : y ≤ 2 ^ b) :
     x * y ≤ 2 ^ (a + b) := by
   calc
-    x * y ≤ 2 ^ a * 2 ^ b := Nat.mul_le_mul hx hy
+    x * y ≤ 2 ^ a * 2 ^ b := 𝓂 hx hy
     _ = 2 ^ (a + b) := (pow_add 2 a b).symm
 theorem Q40
     {x y a b : ℕ} (hx : x ≤ 2 ^ a) (hy : y ≤ 2 ^ b) :
@@ -4297,14 +4271,14 @@ theorem Q40
   have hb : 2 ^ b ≤ 2 ^ (a + b) :=
     pow_le_pow_right₀ (by norm_num) (by omega)
   calc
-    x + y ≤ 2 ^ a + 2 ^ b := Nat.add_le_add hx hy
-    _ ≤ 2 ^ (a + b) + 2 ^ (a + b) := Nat.add_le_add ha hb
+    x + y ≤ 2 ^ a + 2 ^ b := 𝓆 hx hy
+    _ ≤ 2 ^ (a + b) + 2 ^ (a + b) := 𝓆 ha hb
     _ = 2 ^ (a + b + 1) := by rw [pow_succ]; ring
 theorem Q164
     {x a : ℕ} (hx : x ≤ 2 ^ a) (k : ℕ) :
     x ^ k ≤ 2 ^ (a * k) := by
   calc
-    x ^ k ≤ (2 ^ a) ^ k := Nat.pow_le_pow_left hx k
+    x ^ k ≤ (2 ^ a) ^ k := 𝓃 hx k
     _ = 2 ^ (a * k) := (pow_mul 2 a k).symm
 end OMAH1Research
 namespace OMAH1Research
@@ -4312,11 +4286,11 @@ open scoped BigOperators
 theorem Q304
     (n : ℕ → ℕ) (K : ℕ) :
     Q12 n K ∣
-      ∏ k ∈ Finset.range K, Q11 (n k) := by
+      ∏ k ∈ 𝒞 K, Q11 (n k) := by
   induction K with
   | zero => simp [Q12]
   | succ K ih =>
-      simp only [Q12, Finset.prod_range_succ]
+      simp only [Q12, Ā]
       apply Nat.lcm_dvd
       · exact dvd_trans ih (dvd_mul_right _ _)
       · exact dvd_mul_left _ _
@@ -4325,28 +4299,28 @@ theorem Q233
     (K : ℕ) :
     Q12 n K ≤ (4 * n K) ^ K := by
   have hprod :
-      (∏ k ∈ Finset.range K, Q11 (n k)) ≤
+      (∏ k ∈ 𝒞 K, Q11 (n k)) ≤
         (4 * n K) ^ K := by
     calc
-      (∏ k ∈ Finset.range K, Q11 (n k)) ≤
-          (4 * n K) ^ (Finset.range K).card := by
-        apply Finset.prod_le_pow_card
+      (∏ k ∈ 𝒞 K, Q11 (n k)) ≤
+          (4 * n K) ^ (𝒞 K).card := by
+        apply 𝓶
         intro k hk
         have hkK : k ≤ K := by
-          have := Finset.mem_range.mp hk
+          have := 𝒢.mp hk
           omega
         have hnk : n k ≤ n K := hmono.monotone hkK
         unfold Q11
         split <;> omega
       _ = (4 * n K) ^ K := by simp
   have hPpos := Q82 n hpos K
-  exact (Nat.le_of_dvd (by
-    have hfactorPos : ∀ k ∈ Finset.range K,
+  exact (𝒿 (by
+    have hfactorPos : ∀ k ∈ 𝒞 K,
         0 < Q11 (n k) := by
       intro k _
       unfold Q11
       split <;> nlinarith [hpos k]
-    exact Finset.prod_pos hfactorPos)
+    exact 𝔸 hfactorPos)
     (Q304 n K)).trans hprod
 end OMAH1Research
 namespace OMAH1Research
@@ -4470,14 +4444,13 @@ theorem Q322
       (a := eU + (eV + eG) + 1 + (eV + eQ) + 1) (b := 0) hN₂ h1
     dsimp [N, E]
     simpa using hh
-  have hclog : Nat.clog 2 N ≤ E := by
+  have hclog : 𝒵 2 N ≤ E := by
     calc
-      Nat.clog 2 N ≤ Nat.clog 2 (2 ^ E) :=
-        Nat.clog_mono (by norm_num) le_rfl hN
-      _ = E := Nat.clog_pow 2 E (by norm_num)
+      𝒵 2 N ≤ 𝒵 2 (2 ^ E) := 𝔰 (by norm_num) le_rfl hN
+      _ = E := 𝕛 2 E (by norm_num)
   unfold Q59 Q143
   dsimp only
-  change K + Q + q * (4 * Nat.clog 2 N + 4) ≤
+  change K + Q + q * (4 * 𝒵 2 N + 4) ≤
     K + Q + q * (4 * E + 4)
   gcongr
 end OMAH1Research
@@ -4510,16 +4483,16 @@ theorem Q314
   have hs3 : 1 ≤ s ^ 3 := one_le_pow₀ hs1
   have hs4 : 1 ≤ s ^ 4 := one_le_pow₀ hs1
   have hs_le_sq : s ≤ s ^ 2 := by
-    simpa [pow_two] using Nat.mul_le_mul_left s hs1
+    simpa [pow_two] using 𝒦 s hs1
   have hs2_le_s3 : s ^ 2 ≤ s ^ 3 := by
     rw [pow_succ]
-    exact Nat.le_mul_of_pos_right _ (by omega)
+    exact 𝓒 _ (by omega)
   have hs3_le_s4 : s ^ 3 ≤ s ^ 4 := by
     rw [pow_succ]
-    exact Nat.le_mul_of_pos_right _ (by omega)
+    exact 𝓒 _ (by omega)
   have hs4_le_s5 : s ^ 4 ≤ s ^ 5 := by
     rw [pow_succ]
-    exact Nat.le_mul_of_pos_right _ (by omega)
+    exact 𝓒 _ (by omega)
   have hW : W ≤ 3 * s := by
     dsimp [W]
     omega
@@ -4533,7 +4506,7 @@ theorem Q314
   have hD : D ≤ 2450 * s ^ 4 := by
     calc
       D = (2 * Q + 1) * (2 * Q + 2) := rfl
-      _ ≤ (49 * s ^ 2) * (50 * s ^ 2) := Nat.mul_le_mul h2Q1 h2Q2
+      _ ≤ (49 * s ^ 2) * (50 * s ^ 2) := 𝓂 h2Q1 h2Q2
       _ = 2450 * s ^ 4 := by ring
   have heB : eB ≤ 50 * s := by
     dsimp [eB]
@@ -4541,13 +4514,13 @@ theorem Q314
   have heM : eM ≤ 2400 * s ^ 3 := by
     calc
       eM = eB * (2 * Q) := rfl
-      _ ≤ (50 * s) * (2 * (24 * s ^ 2)) := Nat.mul_le_mul heB (Nat.mul_le_mul_left 2 hQ)
+      _ ≤ (50 * s) * (2 * (24 * s ^ 2)) := 𝓂 heB (𝒦 2 hQ)
       _ = 2400 * s ^ 3 := by ring
   have heP : eP ≤ 4 * s ^ 2 := by
     calc
       eP = (2 + 2 * m) * K := rfl
       _ ≤ (4 * s) * s := by
-        apply Nat.mul_le_mul
+        apply 𝓂
         · omega
         · exact hK
       _ = 4 * s ^ 2 := by ring
@@ -4604,11 +4577,11 @@ theorem Q125
   have hwR : w ≤ R := by
     calc
       w ≤ w + 1 := by omega
-      _ ≤ (w + 1) ^ 8 := Nat.le_pow (by norm_num)
+      _ ≤ (w + 1) ^ 8 := 𝖊 (by norm_num)
       _ = R := rfl
-  have hqR : q ≤ q * R := Nat.le_mul_of_pos_right q hRpos
+  have hqR : q ≤ q * R := 𝓒 q hRpos
   have hRone : 1 ≤ R := by omega
-  have h2R : 2 ≤ 2 * R := Nat.mul_le_mul_left 2 hRone
+  have h2R : 2 ≤ 2 * R := 𝒦 2 hRone
   have hs : s ≤ (q + 5) * R := by
     dsimp [s]
     calc
@@ -4631,27 +4604,27 @@ noncomputable def Q19 (T : ℝ) : ℝ :=
   |T| + (1 - φ⁻¹)⁻¹
 lemma Q63 : 0 ≤ Q13 := by
   unfold Q13
-  have hr : 0 < φ⁻¹ := inv_pos.mpr Real.goldenRatio_pos
+  have hr : 0 < φ⁻¹ := inv_pos.mpr 𝒯
   have hd : 0 < 1 - φ⁻¹ := sub_pos.mpr
-    (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+    (inv_lt_one_of_one_lt₀ 𝒩)
   positivity
 lemma Q101 (T : ℝ) :
     0 ≤ Q19 T := by
   unfold Q19
   have hd : 0 < 1 - φ⁻¹ := sub_pos.mpr
-    (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+    (inv_lt_one_of_one_lt₀ 𝒩)
   positivity
 lemma Q34 (H : ℕ) : 0 ≤ Q8 H := by
   unfold Q8
-  have hr : 0 < φ⁻¹ := inv_pos.mpr Real.goldenRatio_pos
+  have hr : 0 < φ⁻¹ := inv_pos.mpr 𝒯
   have hd : 0 < 1 - φ⁻¹ := sub_pos.mpr
-    (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+    (inv_lt_one_of_one_lt₀ 𝒩)
   positivity
 lemma Q36 (T : ℝ) (H : ℕ) :
     0 ≤ Q10 T H := by
   unfold Q10
   have hd : 0 < 1 - φ⁻¹ := sub_pos.mpr
-    (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+    (inv_lt_one_of_one_lt₀ 𝒩)
   positivity
 lemma Q93 (H : ℕ) :
     Q8 H ≤ Q13 * ((H : ℝ) + 1) := by
@@ -4659,12 +4632,12 @@ lemma Q93 (H : ℕ) :
   have hH : 0 ≤ (H : ℝ) := by positivity
   have hA : 0 ≤ (1 - φ⁻¹)⁻¹ := by
     have hd : 0 < 1 - φ⁻¹ := sub_pos.mpr
-      (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+      (inv_lt_one_of_one_lt₀ 𝒩)
     positivity
   have hB : 0 ≤ φ⁻¹ / (1 - φ⁻¹) ^ 2 := by
-    have hr : 0 < φ⁻¹ := inv_pos.mpr Real.goldenRatio_pos
+    have hr : 0 < φ⁻¹ := inv_pos.mpr 𝒯
     have hd : 0 < 1 - φ⁻¹ := sub_pos.mpr
-      (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+      (inv_lt_one_of_one_lt₀ 𝒩)
     positivity
   nlinarith
 lemma Q170 (T : ℝ) (H : ℕ) :
@@ -4674,7 +4647,7 @@ lemma Q170 (T : ℝ) (H : ℕ) :
   have hH : 0 ≤ (H : ℝ) := by positivity
   have hA : 0 ≤ (1 - φ⁻¹)⁻¹ := by
     have hd : 0 < 1 - φ⁻¹ := sub_pos.mpr
-      (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+      (inv_lt_one_of_one_lt₀ 𝒩)
     positivity
   have hT : 0 ≤ |T| := abs_nonneg T
   nlinarith
@@ -4698,12 +4671,12 @@ theorem Q333 :
       (60000 * (q + 5) ^ 5 + 1 : ℕ)
   let g : ℕ → ℝ := fun w =>
     C * ((w + 1 : ℕ) : ℝ) ^ 40 * (φ⁻¹) ^ (w + 1)
-  have hr0 : 0 ≤ (φ⁻¹ : ℝ) := (inv_pos.mpr Real.goldenRatio_pos).le
+  have hr0 : 0 ≤ (φ⁻¹ : ℝ) := (inv_pos.mpr 𝒯).le
   have hr1 : (φ⁻¹ : ℝ) < 1 :=
-    inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    inv_lt_one_of_one_lt₀ 𝒩
   have hg : Tendsto g atTop (𝓝 0) := by
     have hbase := tendsto_pow_const_mul_const_pow_of_lt_one 40 hr0 hr1
-    have hshift := hbase.comp (Filter.tendsto_add_atTop_nat 1)
+    have hshift := hbase.comp (𝓎 1)
     have hconst := hshift.const_mul C
     simpa [g, mul_assoc] using hconst
   apply squeeze_zero
@@ -4750,14 +4723,14 @@ theorem Q313 (T : ℝ) :
       A ^ 2 * r⁻¹
   let g : ℕ → ℝ := fun w =>
     C * ((w + 1 : ℕ) : ℝ) ^ 80 * r ^ (w + 1)
-  have hrpos : 0 < r := by dsimp [r]; exact inv_pos.mpr Real.goldenRatio_pos
+  have hrpos : 0 < r := by dsimp [r]; exact inv_pos.mpr 𝒯
   have hr0 : 0 ≤ r := hrpos.le
   have hr1 : r < 1 := by
     dsimp [r]
-    exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact inv_lt_one_of_one_lt₀ 𝒩
   have hg : Tendsto g atTop (𝓝 0) := by
     have hbase := tendsto_pow_const_mul_const_pow_of_lt_one 80 hr0 hr1
-    have hshift := hbase.comp (Filter.tendsto_add_atTop_nat 1)
+    have hshift := hbase.comp (𝓎 1)
     have hconst := hshift.const_mul C
     simpa [g, mul_assoc] using hconst
   apply squeeze_zero
@@ -4862,10 +4835,10 @@ theorem Q339 (A B : ℝ) (hA : 0 ≤ A) :
       A * (((w + 1 + w : ℕ) : ℝ) ^ 4) < (w : ℝ) ^ 8 ∧
       B < (((w + 1 + w : ℕ) : ℝ) ^ 5) := by
   have hpow4 : Tendsto (fun w : ℕ => (w : ℝ) ^ 4) atTop atTop :=
-    (Filter.tendsto_pow_atTop (α := ℝ) (by norm_num)).comp
+    (𝓲 (α := ℝ) (by norm_num)).comp
       (tendsto_natCast_atTop_atTop (R := ℝ))
   have hpow5 : Tendsto (fun w : ℕ => (w : ℝ) ^ 5) atTop atTop :=
-    (Filter.tendsto_pow_atTop (α := ℝ) (by norm_num)).comp
+    (𝓲 (α := ℝ) (by norm_num)).comp
       (tendsto_natCast_atTop_atTop (R := ℝ))
   filter_upwards [eventually_ge_atTop 1,
     hpow4.eventually_gt_atTop (81 * A),
@@ -5002,38 +4975,38 @@ theorem Q280
       P ∣ X ∧ X < (4 * n) * P ∧
       X = n + (2 * n) * v ∧ Even v := by
   let g := (4 * n).gcd P
-  have hgpos : 0 < g := Nat.gcd_pos_of_pos_left P (by omega)
+  have hgpos : 0 < g := 𝒪 P (by omega)
   have hndvd : ¬ 2 * n ∣ P := by
     intro htwoP
     have htwoFour : 2 * n ∣ 4 * n := ⟨2, by ring⟩
     have htwoG : 2 * n ∣ g := by
       dsimp [g]
-      exact Nat.dvd_gcd htwoFour htwoP
-    have hgn : g ≤ n := Nat.le_of_dvd hn (by simpa [g] using hgdiv)
-    have htwoLe : 2 * n ≤ g := Nat.le_of_dvd hgpos htwoG
+      exact 𝓸 htwoFour htwoP
+    have hgn : g ≤ n := 𝒿 hn (by simpa [g] using hgdiv)
+    have htwoLe : 2 * n ≤ g := 𝒿 hgpos htwoG
     omega
   obtain ⟨X, r, v, hPX, hXbound, hX, hv, _hrpos, _hrlt, hnear⟩ :=
     Q144 P n hn hndvd
   have hgP : g ∣ P := by
     dsimp [g]
-    exact Nat.gcd_dvd_right _ _
+    exact 𝒹 _ _
   have hgX : g ∣ X := dvd_trans hgP hPX
   have hgTwoNv : g ∣ (2 * n) * v := by
     exact dvd_mul_of_dvd_left (dvd_trans (by simpa [g] using hgdiv)
       (show n ∣ 2 * n by exact ⟨2, by ring⟩)) v
   have hgr : g ∣ r := by
-    apply (Nat.dvd_add_iff_left hgTwoNv).mpr
+    apply (𝔇 hgTwoNv).mpr
     rw [← hX]
     exact hgX
   have hrn : r = n := by
     by_contra hne
-    have hdistpos : 0 < r.dist n := Nat.dist_pos_of_ne hne
+    have hdistpos : 0 < r.dist n := 𝓪 hne
     obtain ⟨r0, hr0⟩ := hgr
     obtain ⟨n0, hn0⟩ := hgdiv
     have hgdist : g ∣ r.dist n := by
       refine ⟨r0.dist n0, ?_⟩
-      rw [hr0, hn0, Nat.dist_mul_left]
-    have hg_le_dist : g ≤ r.dist n := Nat.le_of_dvd hdistpos hgdist
+      rw [hr0, hn0, 𝓺]
+    have hg_le_dist : g ≤ r.dist n := 𝒿 hdistpos hgdist
     omega
   refine ⟨X, v, hPX, hXbound, ?_, hv⟩
   simpa [hrn] using hX
@@ -5059,9 +5032,9 @@ theorem Q306
   let d := n.gcd P
   have hdpos : 0 < d := by
     dsimp [d]
-    exact Nat.gcd_pos_of_pos_left P hn
-  have hdn : d ∣ n := by dsimp [d]; exact Nat.gcd_dvd_left _ _
-  have hdP : d ∣ P := by dsimp [d]; exact Nat.gcd_dvd_right _ _
+    exact 𝒪 P hn
+  have hdn : d ∣ n := by dsimp [d]; exact 𝒸 _ _
+  have hdP : d ∣ P := by dsimp [d]; exact 𝒹 _ _
   constructor
   · contrapose!
     intro hnot
@@ -5069,24 +5042,24 @@ theorem Q306
     let b := P / d
     have hnFactor : d * a = n := by
       dsimp [a]
-      exact Nat.mul_div_cancel' hdn
+      exact 𝒰 hdn
     have hPFactor : d * b = P := by
       dsimp [b]
-      exact Nat.mul_div_cancel' hdP
+      exact 𝒰 hdP
     have htwoNot : ¬2 ∣ b := by
       intro htwo
       have hmul : d * 2 ∣ P :=
-        (Nat.dvd_div_iff_mul_dvd hdP).mp (by simpa [b] using htwo)
+        (𝔛 hdP).mp (by simpa [b] using htwo)
       exact hnot (by simpa [mul_comm] using hmul)
     have hbOdd : Odd b := by
-      rw [← Nat.not_even_iff_odd]
+      rw [← 𝓇]
       simpa [even_iff_two_dvd] using htwoNot
     have hcopAB : a.Coprime b := by
       dsimp [a, b, d]
-      exact Nat.coprime_div_gcd_div_gcd
-        (Nat.gcd_pos_of_pos_left P hn)
+      exact 𝓅
+        (𝒪 P hn)
     have hcop4B : (4 * a).Coprime b := by
-      have htwo : (2 : ℕ).Coprime b := Nat.coprime_two_left.mpr hbOdd
+      have htwo : (2 : ℕ).Coprime b := 𝔪.mpr hbOdd
       have hfour : (4 : ℕ).Coprime b := by
         simpa using htwo.mul_left htwo
       exact hfour.mul_left hcopAB
@@ -5094,7 +5067,7 @@ theorem Q306
       rw [← hnFactor, ← hPFactor]
       calc
         (4 * (d * a)).gcd (d * b) = (d * (4 * a)).gcd (d * b) := by ring_nf
-        _ = d * (4 * a).gcd b := Nat.gcd_mul_left d (4 * a) b
+        _ = d * (4 * a).gcd b := 𝔙 d (4 * a) b
         _ = d := by rw [hcop4B.gcd_eq_one, mul_one]
     rw [hgcd]
     exact hdn
@@ -5103,84 +5076,83 @@ theorem Q306
       exact dvd_trans (Nat.mul_dvd_mul_left 2 hdn)
         (show 2 * n ∣ 4 * n by exact ⟨2, by ring⟩)
     have htwoG : 2 * d ∣ (4 * n).gcd P := by
-      apply Nat.dvd_gcd htwoN
+      apply 𝓸 htwoN
       simpa [d] using htwo
     have htwoDn : 2 * d ∣ n := dvd_trans htwoG hgdiv
     have htwoDd : 2 * d ∣ d := by
-      have := Nat.dvd_gcd htwoDn (by simpa [d] using htwo)
+      have := 𝓸 htwoDn (by simpa [d] using htwo)
       simpa [d] using this
-    have hle : 2 * d ≤ d := Nat.le_of_dvd hdpos htwoDd
+    have hle : 2 * d ≤ d := 𝒿 hdpos htwoDd
     omega
 end OMAH1Research
 namespace OMAH1Research
 def Q15 (m : ℕ) : ℕ := m.factorization 2
-lemma Q114 : Nat.factorization 2 2 = 1 := by
-  norm_num [Nat.factorization]
-lemma Q376 : Nat.factorization 4 2 = 2 := by
-  change Nat.factorization (2 ^ 2) 2 = 2
-  rw [Nat.factorization_pow]
-  norm_num [Nat.factorization]
+lemma Q114 : 𝓣 2 2 = 1 := by
+  norm_num [𝓣]
+lemma Q376 : 𝓣 4 2 = 2 := by
+  change 𝓣 (2 ^ 2) 2 = 2
+  rw [𝕞]
+  norm_num [𝓣]
 theorem Q104
     (n P : ℕ) (hn : 0 < n) (hP : 0 < P) :
     2 * n.gcd P ∣ P ↔ Q15 n < Q15 P := by
   let d := n.gcd P
   have hdpos : 0 < d := by
     dsimp [d]
-    exact Nat.gcd_pos_of_pos_left P hn
-  have hdP : d ∣ P := by dsimp [d]; exact Nat.gcd_dvd_right _ _
+    exact 𝒪 P hn
+  have hdP : d ∣ P := by dsimp [d]; exact 𝒹 _ _
   have hfacD : d.factorization 2 =
       min (n.factorization 2) (P.factorization 2) := by
     dsimp [d]
-    rw [Nat.factorization_gcd (Nat.ne_of_gt hn) (Nat.ne_of_gt hP),
+    rw [Nat.factorization_gcd (𝒶 hn) (𝒶 hP),
       Finsupp.inf_apply]
   constructor
   · intro hdvd
-    have hfac := (Nat.factorization_le_iff_dvd
-      (mul_ne_zero (by norm_num) (Nat.ne_of_gt hdpos))
-      (Nat.ne_of_gt hP)).mpr hdvd
+    have hfac := (𝓘
+      (mul_ne_zero (by norm_num) (𝒶 hdpos))
+      (𝒶 hP)).mpr hdvd
     have htwo := hfac 2
-    rw [Nat.factorization_mul (by norm_num) (Nat.ne_of_gt hdpos),
+    rw [𝓜 (by norm_num) (𝒶 hdpos),
       Finsupp.add_apply, Q114, hfacD] at htwo
     dsimp [Q15]
     omega
   · intro hlt
-    apply (Nat.factorization_le_iff_dvd
-      (mul_ne_zero (by norm_num) (Nat.ne_of_gt hdpos))
-      (Nat.ne_of_gt hP)).mp
+    apply (𝓘
+      (mul_ne_zero (by norm_num) (𝒶 hdpos))
+      (𝒶 hP)).mp
     intro p
-    rw [Nat.factorization_mul (by norm_num) (Nat.ne_of_gt hdpos),
+    rw [𝓜 (by norm_num) (𝒶 hdpos),
       Finsupp.add_apply]
     by_cases hp : p = 2
     · subst p
       rw [Q114, hfacD]
       dsimp [Q15] at hlt
       omega
-    · have htwoZero : Nat.factorization 2 p = 0 := by
-        by_cases hprime : Nat.Prime p
-        · apply Nat.factorization_eq_zero_of_not_dvd
+    · have htwoZero : 𝓣 2 p = 0 := by
+        by_cases hprime : 𝕸 p
+        · apply 𝔭
           intro hpdvd
-          have hp12 := (Nat.dvd_prime Nat.prime_two).mp hpdvd
+          have hp12 := (Nat.dvd_prime 𝖄).mp hpdvd
           rcases hp12 with hp1 | hp2
           · exact hprime.ne_one hp1
           · exact hp hp2
         · exact Nat.factorization_eq_zero_of_not_prime 2 hprime
       rw [htwoZero, zero_add]
-      exact ((Nat.factorization_le_iff_dvd
-        (Nat.ne_of_gt hdpos) (Nat.ne_of_gt hP)).mpr hdP) p
+      exact ((𝓘
+        (𝒶 hdpos) (𝒶 hP)).mpr hdP) p
 theorem Q258
     (m : ℕ) (hm : 0 < m) :
     Q15 (Q11 m) =
       if Even m then Q15 m + 1 else 2 := by
   unfold Q11 Q15
   split_ifs with he
-  · rw [Nat.factorization_mul (by norm_num) (Nat.ne_of_gt hm),
+  · rw [𝓜 (by norm_num) (𝒶 hm),
       Finsupp.add_apply, Q114]
     omega
   · have htwoNot : ¬2 ∣ m := by
       simpa [even_iff_two_dvd] using he
-    have hmzero : m.factorization 2 = 0 :=
-      Nat.factorization_eq_zero_of_not_dvd htwoNot
-    rw [Nat.factorization_mul (by norm_num) (Nat.ne_of_gt hm),
+    have hmzero : m.factorization 2 = 0 := 𝔭 htwoNot
+    rw [𝓜 (by norm_num) (𝒶 hm),
       Finsupp.add_apply, Q376, hmzero]
 theorem Q315
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k) {K v : ℕ}
@@ -5188,7 +5160,7 @@ theorem Q315
     ∃ i < K, v < Q15 (Q11 (n i)) := by
   induction K with
   | zero =>
-      simp [Q12, Q15, Nat.factorization] at h
+      simp [Q12, Q15, 𝓣] at h
   | succ K ih =>
       have hPpos := Q82 n hpos K
       have hpPos : 0 < Q11 (n K) := by
@@ -5198,7 +5170,7 @@ theorem Q315
           (Q15 (Q12 n K))
           (Q15 (Q11 (n K))) := by
         simpa [Q12, Q15,
-          Nat.factorization_lcm (Nat.ne_of_gt hPpos) (Nat.ne_of_gt hpPos),
+          Nat.factorization_lcm (𝒶 hPpos) (𝒶 hpPos),
           Finsupp.sup_apply] using h
       rcases (lt_max_iff.mp hmax) with hprev | hlast
       · obtain ⟨i, hiK, hi⟩ := ih hprev
@@ -5237,13 +5209,13 @@ theorem Q274
   let ox := ordCompl[2] x
   let oy := ordCompl[2] y
   have hxdec : 2 ^ vx * ox = x := by
-    simpa [vx, ox, Q15] using Nat.ordProj_mul_ordCompl_eq_self x 2
+    simpa [vx, ox, Q15] using 𝓥 x 2
   have hydec : 2 ^ vy * oy = y := by
-    simpa [vy, oy, Q15] using Nat.ordProj_mul_ordCompl_eq_self y 2
+    simpa [vy, oy, Q15] using 𝓥 y 2
   have hv' : vx < vy := by simpa [vx, vy] using hv
-  obtain ⟨d, hvd0⟩ := Nat.exists_eq_add_of_le (Nat.succ_le_iff.mpr hv')
+  obtain ⟨d, hvd0⟩ := 𝔚 (𝕿.mpr hv')
   have hvd : vy = vx + 1 + d := by
-    simpa [Nat.succ_eq_add_one] using hvd0
+    simpa [𝕩] using hvd0
   have hfactor : 0 < 2 ^ (vx + 1) := pow_pos (by norm_num) _
   have hcancel : 2 ^ d * oy ≤ ox := by
     apply Nat.le_of_mul_le_mul_left (c := 2 ^ (vx + 1))
@@ -5255,8 +5227,7 @@ theorem Q274
         _ ≤ 2 * x := hxy
         _ = 2 ^ (vx + 1) * ox := by rw [← hxdec, pow_succ]; ring
     · exact hfactor
-  have hoy : oy ≤ 2 ^ d * oy :=
-    Nat.le_mul_of_pos_left oy (pow_pos (by norm_num) _)
+  have hoy : oy ≤ 2 ^ d * oy := 𝓼 oy (pow_pos (by norm_num) _)
   exact hoy.trans hcancel
 theorem Q191
     {x y : ℕ} (hv : Q15 x < Q15 y)
@@ -5267,20 +5238,19 @@ theorem Q191
   let vy := Q15 y
   let o := ordCompl[2] x
   have hxdec : 2 ^ vx * o = x := by
-    simpa [vx, o, Q15] using Nat.ordProj_mul_ordCompl_eq_self x 2
+    simpa [vx, o, Q15] using 𝓥 x 2
   have hydec : 2 ^ vy * o = y := by
-    simpa [vy, o, Q15, hodd] using
-      Nat.ordProj_mul_ordCompl_eq_self y 2
+    simpa [vy, o, Q15, hodd] using 𝓥 y 2
   have hv' : vx < vy := by simpa [vx, vy] using hv
-  obtain ⟨d, hvd0⟩ := Nat.exists_eq_add_of_le (Nat.succ_le_iff.mpr hv')
+  obtain ⟨d, hvd0⟩ := 𝔚 (𝕿.mpr hv')
   have hvd : vy = vx + 1 + d := by
-    simpa [Nat.succ_eq_add_one] using hvd0
+    simpa [𝕩] using hvd0
   apply le_antisymm hxy
   calc
     2 * x = 2 ^ (vx + 1) * o := by rw [← hxdec, pow_succ]; ring
     _ ≤ 2 ^ (vx + 1) * (2 ^ d * o) := by
       gcongr
-      exact Nat.le_mul_of_pos_left o (pow_pos (by norm_num) _)
+      exact 𝓼 o (pow_pos (by norm_num) _)
     _ = 2 ^ vy * o := by rw [hvd, pow_add]; ring
     _ = y := hydec
 theorem Q141
@@ -5303,27 +5273,27 @@ namespace OMAH1Research
 theorem Q302 (m : ℕ) (hm : 0 < m) :
     Q15 (2 * m) = Q15 m + 1 := by
   unfold Q15
-  rw [Nat.factorization_mul (by norm_num) (Nat.ne_of_gt hm),
+  rw [𝓜 (by norm_num) (𝒶 hm),
     Finsupp.add_apply, Q114]
   omega
 noncomputable def Q96 (n : ℕ → ℕ) (K : ℕ) : ℕ := by
   classical
   exact if h : ∃ i, K < i ∧ Q15 (n K) < Q15 (n i)
-    then Nat.find h else K
+    then 𝔴 h else K
 lemma Q386 (n : ℕ → ℕ) (K : ℕ)
     (h : ∃ i, K < i ∧ Q15 (n K) < Q15 (n i)) :
     K < Q96 n K ∧
       Q15 (n K) < Q15 (n (Q96 n K)) := by
   classical
   rw [Q96, dif_pos h]
-  exact Nat.find_spec h
+  exact 𝔯 h
 lemma Q364 (n : ℕ → ℕ) (K j : ℕ)
     (h : ∃ i, K < i ∧ Q15 (n K) < Q15 (n i))
     (hj : K < j ∧ Q15 (n K) < Q15 (n j)) :
     Q96 n K ≤ j := by
   classical
   rw [Q96, dif_pos h]
-  exact Nat.find_min' h hj
+  exact 𝕐 h hj
 theorem Q78
     (n : ℕ → ℕ) (hmono : StrictMono n) (K j : ℕ)
     (hrec : Q57 n K)
@@ -5419,19 +5389,19 @@ theorem Q279
     (n : ℕ → ℕ) (hunb : Q156 n) (K₀ : ℕ) :
     ∃ K, K₀ ≤ K ∧ Q57 n K := by
   classical
-  let S := ∑ i ∈ Finset.range K₀, Q15 (n i)
+  let S := ∑ i ∈ 𝒞 K₀, Q15 (n i)
   let V := S + 2
-  let K := Nat.find (hunb V)
-  have hKspec : V < Q15 (n K) := Nat.find_spec (hunb V)
+  let K := 𝔴 (hunb V)
+  have hKspec : V < Q15 (n K) := 𝔯 (hunb V)
   have hK₀ : K₀ ≤ K := by
     by_contra hnot
     have hKK₀ : K < K₀ := by omega
-    have hmem : K ∈ Finset.range K₀ := Finset.mem_range.mpr hKK₀
+    have hmem : K ∈ 𝒞 K₀ := 𝒢.mpr hKK₀
     have hleS : Q15 (n K) ≤ S := by
       dsimp [S]
-      exact Finset.single_le_sum
-        (s := Finset.range K₀) (f := fun i => Q15 (n i))
-        (fun i _ => Nat.zero_le _) hmem
+      exact 𝕗
+        (s := 𝒞 K₀) (f := fun i => Q15 (n i))
+        (fun i _ => 𝔄 _) hmem
     dsimp [V] at hKspec
     omega
   have hrecord : Q57 n K := by
@@ -5441,7 +5411,7 @@ theorem Q279
     · intro i hiK
       have hnot : ¬V < Q15 (n i) := by
         intro hi
-        have hKi : K ≤ i := Nat.find_min' (hunb V) hi
+        have hKi : K ≤ i := 𝕐 (hunb V) hi
         omega
       omega
   exact ⟨K, hK₀, hrecord⟩
@@ -5673,7 +5643,7 @@ theorem Q236
   · intro t ht
     let N := A + (4 * n K) * t
     have hpt : (4 * n K) * t < (4 * n K) * R :=
-      (Nat.mul_lt_mul_left hp).mpr ht
+      (𝓋 hp).mpr ht
     have hx₁ : N + L + 1 + J < n H := by dsimp [N]; omega
     have hx₂ : N + X + L + 1 + J < n H := by dsimp [N]; omega
     have hb₁ := Q27 n hpos hmono hx₁
@@ -5689,7 +5659,7 @@ theorem Q236
   · intro t ht
     let N := A + (4 * n K) * t
     have hpt : (4 * n K) * t < (4 * n K) * R :=
-      (Nat.mul_lt_mul_left hp).mpr ht
+      (𝓋 hp).mpr ht
     have hxN : N < n H := by dsimp [N]; omega
     have hxNX : N + X < n H := by dsimp [N]; omega
     have hxL : N + L < n H := by dsimp [N]; omega
@@ -5713,7 +5683,7 @@ theorem Q236
           Q6 n Tconj (N + X) := by
       unfold Q6
       have hden : 0 < 1 - φ⁻¹ := sub_pos.mpr
-        (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+        (inv_lt_one_of_one_lt₀ 𝒩)
       positivity
     have hfirstNonneg : 0 ≤
         (φ⁻¹) ^ L * (2 * Q8 H) := by positivity
@@ -5773,7 +5743,7 @@ theorem Q195
       let A₀ := U + V * G
       let B₀ := V * q
       let N := A₀ + B₀ + 1
-      let t := Nat.clog 2 N
+      let t := 𝒵 2 N
       let H := G + q * (4 * t + 4)
       (φ⁻¹) ^ (J + 1) * (2 * Q8 H) < 1)
     (hpreCap :
@@ -5788,7 +5758,7 @@ theorem Q195
       let A₀ := U + V * G
       let B₀ := V * q
       let N := A₀ + B₀ + 1
-      let t := Nat.clog 2 N
+      let t := 𝒵 2 N
       let H := G + q * (4 * t + 4)
       (φ⁻¹) ^ L * (2 * Q8 H) *
         (2 * Q10 Tconj H) <
@@ -5807,7 +5777,7 @@ theorem Q195
   let A₀ := U + V * G
   let B₀ := V * q
   let N := A₀ + B₀ + 1
-  let t := Nat.clog 2 N
+  let t := 𝒵 2 N
   let H := G + q * (4 * t + 4)
   let C0 := Q28 n K G W A X p L sR
   let O := Q18 n K H W A X p \ C0
@@ -5825,7 +5795,7 @@ theorem Q195
   have hGH : G ≤ H := by dsimp [H]; omega
   have hKH : K < H := lt_of_lt_of_le hKG hGH
   have hrmod : r = X % (2 * n K) := by
-    rw [hX, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hrlt]
+    rw [hX, 𝓈, 𝒴 hrlt]
   have htarget := Q177
     (n K) L J X r (hpos K) hL hJ hrmod hrLeft hrRight
   have hperiod : ∀ k < K, Q11 (n k) ∣ X := by
@@ -5833,21 +5803,20 @@ theorem Q195
     exact dvd_trans (Q71 n hk) hprefix
   have hCsub : C0 ⊆ Q18 n K H W A X p := by
     intro u hu
-    have huG := (Finset.mem_filter.mp hu).1
-    have huGdata := Finset.mem_filter.mp huG
-    apply Finset.mem_filter.mpr
+    have huG := (𝒜.mp hu).1
+    have huGdata := 𝒜.mp huG
+    apply 𝒜.mpr
     refine ⟨?_, huGdata.2⟩
-    have huOuter := Finset.mem_product.mp huGdata.1
-    have huInner := Finset.mem_product.mp huOuter.1
-    have hjData := Finset.mem_filter.mp huInner.1
-    apply Finset.mem_product.mpr
-    refine ⟨Finset.mem_product.mpr ⟨?_, huInner.2⟩, huOuter.2⟩
-    apply Finset.mem_filter.mpr
-    exact ⟨Finset.mem_range.mpr (lt_of_lt_of_le
-      (Finset.mem_range.mp hjData.1) hGH), hjData.2⟩
+    have huOuter := 𝒥.mp huGdata.1
+    have huInner := 𝒥.mp huOuter.1
+    have hjData := 𝒜.mp huInner.1
+    apply 𝒥.mpr
+    refine ⟨𝒥.mpr ⟨?_, huInner.2⟩, huOuter.2⟩
+    apply 𝒜.mpr
+    exact ⟨𝒢.mpr (lt_of_lt_of_le
+      (𝒢.mp hjData.1) hGH), hjData.2⟩
   have hpartition : C0 ∪ O =
-      Q18 n K H W A X p :=
-    Finset.union_sdiff_of_subset hCsub
+      Q18 n K H W A X p := 𝔂 hCsub
   have hnorm := Q236
     n hpos hmono qden Tconj K H L J A X R
     (by simpa [p, W] using hcut)
@@ -5994,8 +5963,7 @@ theorem Q161
   have hupp : n K ≤ (w + 1) ^ 8 :=
     (Q122 n K).le
   have h2w_sq : 2 * w ≤ w ^ 2 := by nlinarith
-  have hsquare_eighth : w ^ 2 < w ^ 8 :=
-    Nat.pow_lt_pow_right (by omega) (by norm_num)
+  have hsquare_eighth : w ^ 2 < w ^ 8 := 𝔧 (by omega) (by norm_num)
   have hwindow : 2 * w < n K :=
     (h2w_sq.trans_lt hsquare_eighth).trans_le hlow
   obtain ⟨hfirst, hsecond⟩ := Q297
@@ -6110,33 +6078,33 @@ end OMAH1Research
 namespace OMAH1Research
 open Filter Topology
 noncomputable def Q38 (k : ℕ → ℕ) : ℕ → ℕ :=
-  Nat.nth (fun i => i ∉ Set.range k)
+  Nat.nth (fun i => i ∉ 𝒾 k)
 noncomputable def Q221
     (n k : ℕ → ℕ) : ℕ → ℕ :=
   fun t => n (Q38 k t)
 lemma Q301
     (k : ℕ → ℕ)
-    (hinf : {i : ℕ | i ∉ Set.range k}.Infinite) :
+    (hinf : {i : ℕ | i ∉ 𝒾 k}.Infinite) :
     StrictMono (Q38 k) := by
   exact Nat.nth_strictMono hinf
 lemma Q281
     (k : ℕ → ℕ)
-    (hinf : {i : ℕ | i ∉ Set.range k}.Infinite) (t : ℕ) :
-    Q38 k t ∉ Set.range k := by
+    (hinf : {i : ℕ | i ∉ 𝒾 k}.Infinite) (t : ℕ) :
+    Q38 k t ∉ 𝒾 k := by
   exact Nat.nth_mem_of_infinite hinf t
 lemma Q330
     (k : ℕ → ℕ)
-    (hinf : {i : ℕ | i ∉ Set.range k}.Infinite) :
-    Set.range (Q38 k) = (Set.range k)ᶜ := by
+    (hinf : {i : ℕ | i ∉ 𝒾 k}.Infinite) :
+    𝒾 (Q38 k) = (𝒾 k)ᶜ := by
   exact Nat.range_nth_of_infinite hinf
 theorem Q342
     (f : ℕ → ℝ) (hf : Summable f)
     (k : ℕ → ℕ) (hk : StrictMono k)
-    (hinf : {i : ℕ | i ∉ Set.range k}.Infinite) :
+    (hinf : {i : ℕ | i ∉ 𝒾 k}.Infinite) :
     (∑' s : ℕ, f (k s)) +
       (∑' t : ℕ, f (Q38 k t)) =
         ∑' i : ℕ, f i := by
-  let S : Set ℕ := Set.range k
+  let S : Set ℕ := 𝒾 k
   have hsplit := hf.tsum_subtype_add_tsum_subtype_compl S
   have htail : (∑' s : ℕ, f (k s)) = ∑' x : S, f x := by
     let e : ℕ ≃ S := Equiv.ofInjective k hk.injective
@@ -6147,7 +6115,7 @@ theorem Q342
         change f (k s) = f ((Equiv.ofInjective k hk.injective s : S).val)
         congr 1
       _ = ∑' x : S, f x := e.tsum_eq (fun x : S => f x)
-  let C : Set ℕ := {i : ℕ | i ∉ Set.range k}
+  let C : Set ℕ := {i : ℕ | i ∉ 𝒾 k}
   have hCinf : C.Infinite := by simpa [C] using hinf
   have hcomp : (∑' t : ℕ, f (Q38 k t)) =
       ∑' x : C, f x := by
@@ -6205,13 +6173,13 @@ theorem Q375 (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x < 1) :
     exact div_nonneg (pow_nonneg hx0 _) (le_of_lt (hden_pos (j + 1)))
   rw [hasSum_iff_tendsto_nat_of_nonneg hnonneg]
   have htel (N : ℕ) :
-      (∑ j ∈ Finset.range N, x ^ (2 ^ j) / (1 - x ^ (2 ^ (j + 1)))) = u 0 - u N := by
+      (∑ j ∈ 𝒞 N, x ^ (2 ^ j) / (1 - x ^ (2 ^ (j + 1)))) = u 0 - u N := by
     calc
-      _ = ∑ j ∈ Finset.range N, (u j - u (j + 1)) := by
-        apply Finset.sum_congr rfl
+      _ = ∑ j ∈ 𝒞 N, (u j - u (j + 1)) := by
+        apply 𝒳 rfl
         intro j hj
         exact hterm j
-      _ = u 0 - u N := Finset.sum_range_sub' u N
+      _ = u 0 - u N := 𝖖 u N
   have hlim : Tendsto (fun N : ℕ => u 0 - u N) atTop (𝓝 (u 0 - 0)) :=
     tendsto_const_nhds.sub hu
   simpa [htel, u] using hlim
@@ -6220,26 +6188,26 @@ theorem Q388 (r : ℕ) (hr : 0 < r) :
     (Nat.fib (2 * r) : ℝ)⁻¹ =
       √5 * (φ⁻¹) ^ (2 * r) / (1 - ((φ⁻¹) ^ (2 * r)) ^ 2) := by
   have hpsi : ψ = -φ⁻¹ := by
-    linarith [Real.inv_goldenRatio]
+    linarith [𝔤]
   have hpsi_pow : ψ ^ (2 * r) = (φ⁻¹) ^ (2 * r) := by
     rw [hpsi, pow_mul, pow_mul]
     congr 1
     ring
-  have hphi_ne : φ ≠ 0 := Real.goldenRatio_ne_zero
+  have hphi_ne : φ ≠ 0 := 𝓉
   have hunit : φ ^ (2 * r) * (φ⁻¹) ^ (2 * r) = 1 := by
     rw [inv_pow, mul_inv_cancel₀ (pow_ne_zero _ hphi_ne)]
-  have hinv0 : 0 ≤ φ⁻¹ := le_of_lt (inv_pos.mpr Real.goldenRatio_pos)
-  have hinv1 : φ⁻¹ < 1 := inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+  have hinv0 : 0 ≤ φ⁻¹ := le_of_lt (inv_pos.mpr 𝒯)
+  have hinv1 : φ⁻¹ < 1 := inv_lt_one_of_one_lt₀ 𝒩
   have hy1 : (φ⁻¹) ^ (2 * r) < 1 :=
     pow_lt_one₀ hinv0 hinv1
-      (Nat.ne_of_gt (Nat.mul_pos (by norm_num : 0 < (2 : ℕ)) hr))
+      (𝒶 (𝔥 (by norm_num : 0 < (2 : ℕ)) hr))
   have hy0 : 0 ≤ (φ⁻¹) ^ (2 * r) := pow_nonneg hinv0 _
   have hden : 1 - ((φ⁻¹) ^ (2 * r)) ^ 2 ≠ 0 := by
     have hsquare : ((φ⁻¹) ^ (2 * r)) ^ 2 < 1 :=
       pow_lt_one₀ hy0 hy1 (by norm_num : (2 : ℕ) ≠ 0)
     linarith
   apply inv_eq_of_mul_eq_one_right
-  rw [Real.coe_fib_eq, hpsi_pow]
+  rw [𝕹, hpsi_pow]
   have hsqrt : √5 ≠ 0 := by positivity
   calc
     ((φ ^ (2 * r) - (φ⁻¹) ^ (2 * r)) / √5) *
@@ -6252,12 +6220,12 @@ theorem Q325 (r : ℕ) (hr : 0 < r) :
     HasSum (fun j : ℕ => (Nat.fib (2 * (r * 2 ^ j)) : ℝ)⁻¹)
       (√5 * ((φ⁻¹) ^ (2 * r) / (1 - (φ⁻¹) ^ (2 * r)))) := by
   let x : ℝ := (φ⁻¹) ^ (2 * r)
-  have hinv0 : 0 ≤ φ⁻¹ := le_of_lt (inv_pos.mpr Real.goldenRatio_pos)
-  have hinv1 : φ⁻¹ < 1 := inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+  have hinv0 : 0 ≤ φ⁻¹ := le_of_lt (inv_pos.mpr 𝒯)
+  have hinv1 : φ⁻¹ < 1 := inv_lt_one_of_one_lt₀ 𝒩
   have hx0 : 0 ≤ x := pow_nonneg hinv0 _
   have hx1 : x < 1 := by
     exact pow_lt_one₀ hinv0 hinv1
-      (Nat.ne_of_gt (Nat.mul_pos (by norm_num : 0 < (2 : ℕ)) hr))
+      (𝒶 (𝔥 (by norm_num : 0 < (2 : ℕ)) hr))
   have hscaled := (Q375 x hx0 hx1).const_smul √5
   have hscaled' :
       HasSum (fun j : ℕ => √5 * (x ^ (2 ^ j) / (1 - x ^ (2 ^ (j + 1)))))
@@ -6265,7 +6233,7 @@ theorem Q325 (r : ℕ) (hr : 0 < r) :
     simpa only [smul_eq_mul] using hscaled
   apply hscaled'.congr_fun
   intro j
-  rw [Q388 (r * 2 ^ j) (Nat.mul_pos hr (by positivity))]
+  rw [Q388 (r * 2 ^ j) (𝔥 hr (by positivity))]
   have hexp : 2 * (r * 2 ^ j) = (2 * r) * 2 ^ j := by ring
   have hnext : x ^ (2 ^ (j + 1)) = (x ^ (2 ^ j)) ^ 2 := by
     rw [pow_succ, pow_mul]
@@ -6280,7 +6248,7 @@ theorem Q361 (r : ℕ) (hr : 0 < r) :
   calc
     φ ^ (2 * r) = φ ^ ((2 * r - 1) + 1) := by rw [hn]
     _ = φ * Nat.fib ((2 * r - 1) + 1) + Nat.fib (2 * r - 1) :=
-      (Real.goldenRatio_mul_fib_succ_add_fib (2 * r - 1)).symm
+      (𝔫 (2 * r - 1)).symm
     _ = _ := by rw [hn]; change ((1 + √5) / 2) * _ + _ = _; ring
 theorem Q368 (r : ℕ) (hr : 0 < r) :
     ψ ^ (2 * r) =
@@ -6290,7 +6258,7 @@ theorem Q368 (r : ℕ) (hr : 0 < r) :
   calc
     ψ ^ (2 * r) = ψ ^ ((2 * r - 1) + 1) := by rw [hn]
     _ = ψ * Nat.fib ((2 * r - 1) + 1) + Nat.fib (2 * r - 1) :=
-      (Real.goldenConj_mul_fib_succ_add_fib (2 * r - 1)).symm
+      (Ę (2 * r - 1)).symm
     _ = _ := by rw [hn]; change ((1 - √5) / 2) * _ + _ = _; ring
 theorem Q340 (r : ℕ) (hr : 0 < r) :
     √5 / (φ ^ (2 * r) - 1) =
@@ -6309,26 +6277,26 @@ theorem Q340 (r : ℕ) (hr : 0 < r) :
     dsimp [A, B, F, G]
     ring
   have hprod : φ ^ (2 * r) * ψ ^ (2 * r) = 1 := by
-    rw [← mul_pow, Real.goldenRatio_mul_goldenConj, pow_mul]
+    rw [← mul_pow, 𝔶, pow_mul]
     norm_num
   rw [hp, hc] at hprod
   have hsqrt_sq : (√5) ^ 2 = (5 : ℝ) := by norm_num
   have hnorm : A ^ 2 - 5 * B ^ 2 = -2 * A := by
     nlinarith
-  have hn : 0 < 2 * r := Nat.mul_pos (by norm_num) hr
+  have hn : 0 < 2 * r := 𝔥 (by norm_num) hr
   have hnprev : 0 < 2 * r - 1 := by omega
   have hFpos : 0 < F := by
     dsimp [F]
-    exact_mod_cast (Nat.fib_pos.mpr hn)
+    exact_mod_cast (𝕡.mpr hn)
   have hGone : 1 ≤ G := by
     dsimp [G]
     exact_mod_cast (show 1 ≤ Nat.fib (2 * r - 1) by
-      have := Nat.fib_pos.mpr hnprev
+      have := 𝕡.mpr hnprev
       omega)
   have hA : 0 < A := by dsimp [A]; linarith
   have heq : φ ^ (2 * r) - 1 = A + B * √5 := by rw [hp]; ring
   have hpgt : 1 < φ ^ (2 * r) :=
-    one_lt_pow₀ Real.one_lt_goldenRatio (Nat.ne_of_gt hn)
+    one_lt_pow₀ 𝒩 (𝒶 hn)
   have hden : A + B * √5 ≠ 0 := by rw [← heq]; linarith
   have hden' : A + √5 * B ≠ 0 := by
     have he : A + √5 * B = A + B * √5 := by ring
@@ -6344,19 +6312,19 @@ theorem Q380 (r : ℕ) (hr : 0 < r) :
       √5 / (φ ^ (2 * r) - 1) := by
   let a : ℝ := φ ^ (2 * r)
   let y : ℝ := (φ⁻¹) ^ (2 * r)
-  have hphi_ne : φ ≠ 0 := Real.goldenRatio_ne_zero
+  have hphi_ne : φ ≠ 0 := 𝓉
   have hunit : a * y = 1 := by
     dsimp [a, y]
     rw [inv_pow, mul_inv_cancel₀ (pow_ne_zero _ hphi_ne)]
-  have hn : 0 < 2 * r := Nat.mul_pos (by norm_num) hr
+  have hn : 0 < 2 * r := 𝔥 (by norm_num) hr
   have ha1 : 1 < a := by
     dsimp [a]
-    exact one_lt_pow₀ Real.one_lt_goldenRatio (Nat.ne_of_gt hn)
-  have hinv0 : 0 ≤ φ⁻¹ := le_of_lt (inv_pos.mpr Real.goldenRatio_pos)
-  have hinv1 : φ⁻¹ < 1 := inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact one_lt_pow₀ 𝒩 (𝒶 hn)
+  have hinv0 : 0 ≤ φ⁻¹ := le_of_lt (inv_pos.mpr 𝒯)
+  have hinv1 : φ⁻¹ < 1 := inv_lt_one_of_one_lt₀ 𝒩
   have hy1 : y < 1 := by
     dsimp [y]
-    exact pow_lt_one₀ hinv0 hinv1 (Nat.ne_of_gt hn)
+    exact pow_lt_one₀ hinv0 hinv1 (𝒶 hn)
   have hya : 1 - y ≠ 0 := by linarith
   have hay : a - 1 ≠ 0 := by linarith
   have hfrac : y / (1 - y) = 1 / (a - 1) := by
@@ -6408,18 +6376,18 @@ theorem Q240
         (Q : ℝ) - (C : ℝ) * √5 := by
     calc
       _ = ∑ m ∈ s, ((p m : ℝ) - √5 / 2) := by
-        apply Finset.sum_congr rfl
+        apply 𝒳 rfl
         intro m hm
         exact hterm m hm
       _ = (Q : ℝ) - (C : ℝ) * √5 := by
         simp [Q, C]
         ring
-  have hcard : s.card ≠ 0 := Finset.card_ne_zero.mpr hs
+  have hcard : s.card ≠ 0 := Č.mpr hs
   have hC : C ≠ 0 := by
     dsimp [C]
     exact div_ne_zero (by exact_mod_cast hcard) (by norm_num)
   have hsqrt : Irrational (√5) :=
-    Nat.Prime.irrational_sqrt (show Nat.Prime 5 by norm_num)
+    𝕸.irrational_sqrt (show 𝕸 5 by norm_num)
   have hscaled : Irrational ((C : ℝ) * √5) := hsqrt.ratCast_mul hC
   have hirr : Irrational ((Q : ℝ) - (C : ℝ) * √5) := hscaled.ratCast_sub Q
   rw [hsum]
@@ -6460,15 +6428,15 @@ theorem InGoldenPair.add {x y x' y' : ℝ}
 theorem Q384 (p : ℚ) :
     InGoldenPair (p : ℝ) (p : ℝ) := by
   refine ⟨p.den, p.den_pos, p.num, 0, ?_, ?_⟩
-  · simp only [Int.cast_zero, zero_mul, add_zero]
-    rw [Rat.cast_def]
-  · simp only [Int.cast_zero, zero_mul, add_zero]
-    rw [Rat.cast_def]
+  · simp only [𝓴, zero_mul, add_zero]
+    rw [𝕘]
+  · simp only [𝓴, zero_mul, add_zero]
+    rw [𝕘]
 theorem Q165 (p : ℚ) :
     InGoldenPair ((√5)⁻¹ * (p : ℝ)) (-((√5)⁻¹ * (p : ℝ))) := by
   refine ⟨5 * p.den, by positivity, ?_⟩
   have h := Q345 p.num p.den p.den_pos
-  simpa only [Rat.cast_def] using h
+  simpa only [𝕘] using h
 def Q129 (m : ℕ) : ℚ :=
   (Nat.fib m : ℚ)⁻¹ +
     5 * ((Nat.fib (2 * m) : ℚ) / 2) /
@@ -6501,7 +6469,7 @@ theorem Q268
     ring
 theorem Q250
     (n k : ℕ → ℕ) (hpos : ∀ i, 0 < n i) (hmono : StrictMono n)
-    (hinf : {i : ℕ | i ∉ Set.range k}.Infinite)
+    (hinf : {i : ℕ | i ∉ 𝒾 k}.Infinite)
     (m : ℕ) (hm : 0 < m) (hk : StrictMono k)
     (htail : ∀ s, n (k s) = m * 2 ^ s)
     (Tconj : ℝ)
@@ -6540,21 +6508,21 @@ theorem Q310
   by_contra hcard
   have hqcard : q < J.card := by omega
   have hJne : J.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [ă]
     intro he
     rw [he] at hqcard
     simp at hqcard
   let lo := J.min' hJne
   let hi := J.max' hJne
-  have hloMem : lo ∈ J := Finset.min'_mem J hJne
-  have hhiMem : hi ∈ J := Finset.max'_mem J hJne
-  have hsubset : J ⊆ Finset.Icc lo hi := by
+  have hloMem : lo ∈ J := Ą J hJne
+  have hhiMem : hi ∈ J := 𝕳 J hJne
+  have hsubset : J ⊆ đ lo hi := by
     intro i hiJ
-    exact Finset.mem_Icc.mpr
-      ⟨Finset.min'_le J i hiJ, Finset.le_max' J i hiJ⟩
-  have hcardInterval := Finset.card_le_card hsubset
+    exact Ĉ.mpr
+      ⟨𝕶 J i hiJ, 𝕷 J i hiJ⟩
+  have hcardInterval := 𝓁 hsubset
   have hqspan : lo + q ≤ hi := by
-    have hlohi : lo ≤ hi := Finset.min'_le J hi hhiMem
+    have hlohi : lo ≤ hi := 𝕶 J hi hhiMem
     rw [Nat.card_Icc] at hcardInterval
     omega
   have hgrowth := Q51
@@ -6581,23 +6549,23 @@ theorem Q327
       pow_unbounded_of_one_lt M (by norm_num : (1 : ℕ) < 2)
     refine ⟨s, ?_⟩
     have hpow : 2 ^ s ≤ m * 2 ^ s := by
-      simpa using Nat.mul_le_mul_right (2 ^ s) hm
+      simpa using 𝒱 (2 ^ s) hm
     exact hs.le.trans hpow
-  let s := Nat.find hex
-  have hsLower : M ≤ m * 2 ^ s := Nat.find_spec hex
+  let s := 𝔴 hex
+  have hsLower : M ≤ m * 2 ^ s := 𝔯 hex
   refine ⟨s, hsLower, ?_⟩
-  rcases hsval : Nat.find hex with _ | t
+  rcases hsval : 𝔴 hex with _ | t
   · have hs0 : s = 0 := by simpa [s] using hsval
     simp only [hs0, pow_zero, mul_one] at hsLower ⊢
     omega
   · have hsSucc : s = t + 1 := by simpa [s] using hsval
-    have htlt : t < Nat.find hex := by rw [hsval]; omega
+    have htlt : t < 𝔴 hex := by rw [hsval]; omega
     have hprev : ¬ M ≤ m * 2 ^ t := Nat.find_min hex htlt
-    have hprev' : m * 2 ^ t < M := Nat.lt_of_not_ge hprev
+    have hprev' : m * 2 ^ t < M := 𝕀 hprev
     rw [hsSucc, pow_succ]
     calc
       m * (2 ^ t * 2) = 2 * (m * 2 ^ t) := by ring
-      _ < 2 * M := Nat.mul_lt_mul_of_pos_left hprev' (by omega)
+      _ < 2 * M := 𝔔 hprev' (by omega)
 theorem Q211
     {ι : Type*} [Fintype ι]
     (n : ℕ → ℕ) (hmono : StrictMono n)
@@ -6608,8 +6576,8 @@ theorem Q211
     (k : ι → ℕ → ℕ)
     (htail : ∀ a s, n (k a s) = m a * 2 ^ s)
     (hdisj : Pairwise fun a b =>
-      Disjoint (Set.range (k a)) (Set.range (k b))) :
-    Fintype.card ι ≤ q := by
+      Disjoint (𝒾 (k a)) (𝒾 (k b))) :
+    𝕾 ι ≤ q := by
   classical
   cases isEmpty_or_nonempty ι with
   | inl hempty =>
@@ -6620,34 +6588,34 @@ theorem Q211
       let M : ℕ := ∑ a : ι, m a
       have hM : 0 < M := by
         dsimp [M]
-        exact Finset.sum_pos (fun a _ => hm a) Finset.univ_nonempty
+        exact 𝖘 (fun a _ => hm a) 𝖒
       have hroot_le : ∀ a : ι, m a ≤ M := by
         intro a
         dsimp [M]
-        exact Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ a)
+        exact 𝕗 (fun _ _ => 𝔄 _) (𝓳 a)
       have hscale : ∀ a : ι, ∃ s : ℕ,
           M ≤ m a * 2 ^ s ∧ m a * 2 ^ s < 2 * M := by
         intro a
         exact Q327 (m a) M (hm a) (hroot_le a)
       choose s hs using hscale
       let pos : ι → ℕ := fun a => k a (s a)
-      have hposinj : Function.Injective pos := by
+      have hposinj : 𝓱 pos := by
         intro a b hab
         by_contra hne
         have hd := hdisj hne
-        change Disjoint (Set.range (k a)) (Set.range (k b)) at hd
+        change Disjoint (𝒾 (k a)) (𝒾 (k b)) at hd
         change k a (s a) = k b (s b) at hab
-        have ha : k a (s a) ∈ Set.range (k a) := ⟨s a, rfl⟩
-        have hb : k a (s a) ∈ Set.range (k b) := ⟨s b, hab.symm⟩
-        exact (Set.disjoint_left.mp hd ha) hb
-      let J : Finset ℕ := Finset.univ.image pos
-      have hcardJ : J.card = Fintype.card ι := by
+        have ha : k a (s a) ∈ 𝒾 (k a) := ⟨s a, rfl⟩
+        have hb : k a (s a) ∈ 𝒾 (k b) := ⟨s b, hab.symm⟩
+        exact (𝔗.mp hd ha) hb
+      let J : Finset ℕ := 𝓑.image pos
+      have hcardJ : J.card = 𝕾 ι := by
         dsimp [J]
-        rw [Finset.card_image_iff.mpr hposinj.injOn]
+        rw [𝔜.mpr hposinj.injOn]
         simp
       have hJ : ∀ i ∈ J, M ≤ n i ∧ n i < 2 * M := by
         intro i hi
-        rw [Finset.mem_image] at hi
+        rw [𝓀] at hi
         obtain ⟨a, -, rfl⟩ := hi
         dsimp [pos]
         rw [htail]
@@ -6669,9 +6637,9 @@ structure DyadicDeletionConfig (n : ℕ → ℕ) where
   remaining_strictMono : StrictMono remainingPositions
   tails : List (EmbeddedCompleteDyadicTail n)
   tails_pairwise : tails.Pairwise fun A B =>
-    Disjoint (Set.range A.positions) (Set.range B.positions)
+    Disjoint (𝒾 A.positions) (𝒾 B.positions)
   remaining_avoids : ∀ t A, A ∈ tails →
-    remainingPositions t ∉ Set.range A.positions
+    remainingPositions t ∉ 𝒾 A.positions
   conjugate : ℝ
   total_pair : InGoldenPair
     ((√5)⁻¹ * (∑' t : ℕ,
@@ -6698,7 +6666,7 @@ lemma DyadicDeletionConfig.sequence_ratioGap
   intro t
   have he : cfg.remainingPositions t + 1 ≤
       cfg.remainingPositions (t + 1) :=
-    cfg.remaining_strictMono (Nat.lt_succ_self t)
+    cfg.remaining_strictMono (𝕻 t)
   have hnle : n (cfg.remainingPositions t + 1) ≤
       n (cfg.remainingPositions (t + 1)) := hmono.monotone he
   have hnleR : (n (cfg.remainingPositions t + 1) : ℝ) ≤
@@ -6721,7 +6689,7 @@ def DyadicDeletionConfig.Terminal {n : ℕ → ℕ}
   ¬ Q156 cfg.sequence ∨
     ∃ m : ℕ, 0 < m ∧ ∃ k : ℕ → ℕ, StrictMono k ∧
       (∀ s, cfg.sequence (k s) = m * 2 ^ s) ∧
-      {i : ℕ | i ∉ Set.range k}.Finite
+      {i : ℕ | i ∉ 𝒾 k}.Finite
 theorem DyadicDeletionConfig.tails_length_le
     {n : ℕ → ℕ} (cfg : DyadicDeletionConfig n)
     (hmono : StrictMono n)
@@ -6733,12 +6701,12 @@ theorem DyadicDeletionConfig.tails_length_le
   let getTail : Fin cfg.tails.length → EmbeddedCompleteDyadicTail n :=
     fun a => cfg.tails.get a
   have hdisj : Pairwise fun a b : Fin cfg.tails.length =>
-      Disjoint (Set.range (getTail a).positions)
-        (Set.range (getTail b).positions) := by
+      Disjoint (𝒾 (getTail a).positions)
+        (𝒾 (getTail b).positions) := by
     intro a b hab
     rcases lt_or_gt_of_ne hab with hablt | hbalt
-    · exact (List.pairwise_iff_get.mp cfg.tails_pairwise) a b hablt
-    · exact ((List.pairwise_iff_get.mp cfg.tails_pairwise) b a hbalt).symm
+    · exact (𝓿.mp cfg.tails_pairwise) a b hablt
+    · exact ((𝓿.mp cfg.tails_pairwise) b a hbalt).symm
   have hpack := Q211
     n hmono c hc hratio q hq
     (fun a => (getTail a).root)
@@ -6752,8 +6720,8 @@ open Real goldenRatio
 def DyadicDeletionConfig.CoversOriginal
     {n : ℕ → ℕ} (cfg : DyadicDeletionConfig n) : Prop :=
   ∀ i : ℕ,
-    i ∈ Set.range cfg.remainingPositions ∨
-      ∃ A ∈ cfg.tails, i ∈ Set.range A.positions
+    i ∈ 𝒾 cfg.remainingPositions ∨
+      ∃ A ∈ cfg.tails, i ∈ 𝒾 A.positions
 lemma Q249
     (n : ℕ → ℕ) (Tconj : ℝ)
     (htotal : InGoldenPair
@@ -6768,7 +6736,7 @@ theorem DyadicDeletionConfig.extend_by_complete_tail
     (hpos : ∀ i, 0 < n i) (hmono : StrictMono n)
     (m : ℕ) (hm : 0 < m) (k : ℕ → ℕ) (hk : StrictMono k)
     (htail : ∀ s, cfg.sequence (k s) = m * 2 ^ s)
-    (hinf : {i : ℕ | i ∉ Set.range k}.Infinite) :
+    (hinf : {i : ℕ | i ∉ 𝒾 k}.Infinite) :
     ∃ cfg' : DyadicDeletionConfig n,
       cfg'.tails.length = cfg.tails.length + 1 ∧
       cfg'.CoversOriginal := by
@@ -6782,7 +6750,7 @@ theorem DyadicDeletionConfig.extend_by_complete_tail
       positions_strictMono := cfg.remaining_strictMono.comp hk
       values := by
         intro s
-        simpa [DyadicDeletionConfig.sequence, Function.comp_def] using htail s }
+        simpa [DyadicDeletionConfig.sequence, 𝓛] using htail s }
   let newRemaining : ℕ → ℕ :=
     cfg.remainingPositions ∘ Q38 k
   have hnewRemainingMono : StrictMono newRemaining :=
@@ -6797,28 +6765,28 @@ theorem DyadicDeletionConfig.extend_by_complete_tail
         (Nat.fib (n (newRemaining t)) : ℝ)⁻¹))
       (cfg.conjugate - Q67 m) := by
     simpa [newRemaining, Q221,
-      DyadicDeletionConfig.sequence, Function.comp_def] using hnewPair
+      DyadicDeletionConfig.sequence, 𝓛] using hnewPair
   let cfg' : DyadicDeletionConfig n :=
     { remainingPositions := newRemaining
       remaining_strictMono := hnewRemainingMono
       tails := newTail :: cfg.tails
       tails_pairwise := by
-        rw [List.pairwise_cons]
+        rw [Ě]
         refine ⟨?_, cfg.tails_pairwise⟩
         intro A hA
-        rw [Set.disjoint_left]
+        rw [𝔗]
         intro x hx
         rcases hx with ⟨s, rfl⟩
         exact cfg.remaining_avoids (k s) A hA
       remaining_avoids := by
         intro t A hA
-        rw [List.mem_cons] at hA
+        rw [ě] at hA
         rcases hA with rfl | hA
         · intro hmem
           rcases hmem with ⟨s, hs⟩
           have heq : k s = Q38 k t :=
             cfg.remaining_strictMono.injective (by
-              simpa [newTail, newRemaining, Function.comp_def] using hs)
+              simpa [newTail, newRemaining, 𝓛] using hs)
           exact (Q281 k hinf t)
             ⟨s, heq⟩
         · exact cfg.remaining_avoids
@@ -6829,17 +6797,17 @@ theorem DyadicDeletionConfig.extend_by_complete_tail
   intro i
   rcases hcovers i with hi | ⟨A, hA, hiA⟩
   · rcases hi with ⟨j, rfl⟩
-    by_cases hj : j ∈ Set.range k
+    by_cases hj : j ∈ 𝒾 k
     · right
       refine ⟨newTail, by simp [cfg'], ?_⟩
       rcases hj with ⟨s, rfl⟩
       exact ⟨s, by simp [newTail]⟩
     · left
-      have hj' : j ∈ Set.range (Q38 k) := by
+      have hj' : j ∈ 𝒾 (Q38 k) := by
         rw [Q330 k hinf]
         exact hj
       rcases hj' with ⟨t, rfl⟩
-      exact ⟨t, by simp [cfg', newRemaining, Function.comp_def]⟩
+      exact ⟨t, by simp [cfg', newRemaining, 𝓛]⟩
   · right
     exact ⟨A, by simp [cfg', hA], hiA⟩
 theorem DyadicDeletionConfig.covered_terminal_or_extend
@@ -6868,7 +6836,7 @@ theorem DyadicDeletionConfig.covered_terminal_or_extend
           (Nat.fib (cfg.sequence t) : ℝ)⁻¹)) cfg.conjugate
         hsum (by simpa [DyadicDeletionConfig.sequence] using hpair)
         q hqpos hq hunb
-    by_cases hinf : {i : ℕ | i ∉ Set.range k}.Infinite
+    by_cases hinf : {i : ℕ | i ∉ 𝒾 k}.Infinite
     · right
       exact cfg.extend_by_complete_tail hcovers hpos hmono
         m hm k hk htail hinf
@@ -6927,7 +6895,7 @@ theorem Q219
         exact ⟨by simp [cfgAt, init, Q189], hinitCover⟩
     | succ r ihr =>
         have heq : cfgAt (r + 1) = next (cfgAt r) := by
-          simp [cfgAt, Function.iterate_succ_apply']
+          simp [cfgAt, 𝖏]
         rw [heq]
         have hn := hnext (cfgAt r) ihr.2
         constructor
@@ -6946,10 +6914,10 @@ theorem Q230
     (cfg : DyadicDeletionConfig n) (hcovers : cfg.CoversOriginal)
     (m : ℕ) (hm : 0 < m) (k : ℕ → ℕ) (hk : StrictMono k)
     (htail : ∀ s, cfg.sequence (k s) = m * 2 ^ s)
-    (hfinite : {i : ℕ | i ∉ Set.range k}.Finite) :
+    (hfinite : {i : ℕ | i ∉ 𝒾 k}.Finite) :
     Irrational (∑' i : ℕ, (Nat.fib (n i) : ℝ)⁻¹) := by
   classical
-  let C : Set ℕ := {i : ℕ | i ∉ Set.range k}
+  let C : Set ℕ := {i : ℕ | i ∉ 𝒾 k}
   letI : Fintype C := hfinite.fintype
   let getTail : Fin cfg.tails.length → EmbeddedCompleteDyadicTail n :=
     fun a => cfg.tails.get a
@@ -6960,13 +6928,13 @@ theorem Q230
     | Sum.inl (Sum.inr s) => cfg.remainingPositions (k s)
     | Sum.inr p => (getTail p.1).positions p.2
   have hstoredDisjoint : ∀ a b : Fin cfg.tails.length, a ≠ b →
-      Disjoint (Set.range (getTail a).positions)
-        (Set.range (getTail b).positions) := by
+      Disjoint (𝒾 (getTail a).positions)
+        (𝒾 (getTail b).positions) := by
     intro a b hab
     rcases lt_or_gt_of_ne hab with hablt | hbalt
-    · exact (List.pairwise_iff_get.mp cfg.tails_pairwise) a b hablt
-    · exact ((List.pairwise_iff_get.mp cfg.tails_pairwise) b a hbalt).symm
-  have hmapInj : Function.Injective positionMap := by
+    · exact (𝓿.mp cfg.tails_pairwise) a b hablt
+    · exact ((𝓿.mp cfg.tails_pairwise) b a hbalt).symm
+  have hmapInj : 𝓱 positionMap := by
     intro x y hxy
     rcases x with xL | xS
     · rcases xL with xE | xF
@@ -6982,7 +6950,7 @@ theorem Q230
             exact xE.property ⟨yF, heq.symm⟩
         · exfalso
           exact (cfg.remaining_avoids xE (getTail yS.1)
-            (List.get_mem cfg.tails yS.1)) ⟨yS.2, hxy.symm⟩
+            (𝔉 cfg.tails yS.1)) ⟨yS.2, hxy.symm⟩
       · rcases y with yL | yS
         · rcases yL with yE | yF
           · exfalso
@@ -6994,15 +6962,15 @@ theorem Q230
             exact hk.injective (cfg.remaining_strictMono.injective hxy)
         · exfalso
           exact (cfg.remaining_avoids (k xF) (getTail yS.1)
-            (List.get_mem cfg.tails yS.1)) ⟨yS.2, hxy.symm⟩
+            (𝔉 cfg.tails yS.1)) ⟨yS.2, hxy.symm⟩
     · rcases y with yL | yS
       · rcases yL with yE | yF
         · exfalso
           exact (cfg.remaining_avoids yE (getTail xS.1)
-            (List.get_mem cfg.tails xS.1)) ⟨xS.2, hxy⟩
+            (𝔉 cfg.tails xS.1)) ⟨xS.2, hxy⟩
         · exfalso
           exact (cfg.remaining_avoids (k yF) (getTail xS.1)
-            (List.get_mem cfg.tails xS.1)) ⟨xS.2, hxy⟩
+            (𝔉 cfg.tails xS.1)) ⟨xS.2, hxy⟩
       · rcases xS with ⟨a, s⟩
         rcases yS with ⟨b, t⟩
         by_cases hab : a = b
@@ -7012,19 +6980,19 @@ theorem Q230
           rfl
         · exfalso
           have hd := hstoredDisjoint a b hab
-          exact (Set.disjoint_left.mp hd
-            (show (getTail a).positions s ∈ Set.range (getTail a).positions
+          exact (𝔗.mp hd
+            (show (getTail a).positions s ∈ 𝒾 (getTail a).positions
               from ⟨s, rfl⟩)) ⟨t, hxy.symm⟩
-  have hmapSurj : Function.Surjective positionMap := by
+  have hmapSurj : 𝖐 positionMap := by
     intro i
     rcases hcovers i with hi | ⟨A, hA, hiA⟩
     · rcases hi with ⟨j, rfl⟩
-      by_cases hj : j ∈ Set.range k
+      by_cases hj : j ∈ 𝒾 k
       · rcases hj with ⟨s, rfl⟩
         exact ⟨Sum.inl (Sum.inr s), rfl⟩
       · let jC : C := ⟨j, hj⟩
         exact ⟨Sum.inl (Sum.inl jC), rfl⟩
-    · obtain ⟨a, ha⟩ := List.get_of_mem hA
+    · obtain ⟨a, ha⟩ := Ĝ hA
       rcases hiA with ⟨s, hs⟩
       refine ⟨Sum.inr (a, s), ?_⟩
       change (getTail a).positions s = i
@@ -7052,7 +7020,7 @@ theorem Q230
           f ((getTail p.1).positions p.2)) := by
     have hinner := hgExceptional.hasSum.sum hgFinal.hasSum
     have houter := hinner.sum hgStored.hasSum
-    simpa [g, positionMap, Function.comp_def] using houter.tsum_eq
+    simpa [g, positionMap, 𝓛] using houter.tsum_eq
   have horiginal :
       (∑' i : ℕ, f i) =
         (∑' j : C, f (cfg.remainingPositions j)) +
@@ -7076,13 +7044,13 @@ theorem Q230
     exact (Q97 m hm).tsum_eq
   have hgStored' : Summable (fun p : Fin cfg.tails.length × ℕ =>
       f ((getTail p.1).positions p.2)) := by
-    simpa [g, positionMap, Function.comp_def] using hgStored
+    simpa [g, positionMap, 𝓛] using hgStored
   have hstoredValue :
       (∑' p : Fin cfg.tails.length × ℕ,
         f ((getTail p.1).positions p.2)) =
       ∑ a : Fin cfg.tails.length, orbitValue (getTail a).root := by
     rw [hgStored'.tsum_prod, tsum_fintype]
-    apply Finset.sum_congr rfl
+    apply 𝒳 rfl
     intro a _
     have heq : (∑' s : ℕ, f ((getTail a).positions s)) =
         ∑' s : ℕ, (Nat.fib ((getTail a).root * 2 ^ s) : ℝ)⁻¹ := by
@@ -7100,7 +7068,7 @@ theorem Q230
     cases a with
     | none => exact hm
     | some a => exact (getTail a).root_pos
-  have hrootInj : Function.Injective root := by
+  have hrootInj : 𝓱 root := by
     intro a b hab
     cases a with
     | none =>
@@ -7116,7 +7084,7 @@ theorem Q230
                 (getTail b).positions 0 := hmono.injective
               (hvFinal.trans (hab.trans hvStored.symm))
             exact (cfg.remaining_avoids (k 0) (getTail b)
-              (List.get_mem cfg.tails b)) ⟨0, hpEq.symm⟩
+              (𝔉 cfg.tails b)) ⟨0, hpEq.symm⟩
     | some a =>
         cases b with
         | none =>
@@ -7129,7 +7097,7 @@ theorem Q230
                 (getTail a).positions 0 := hmono.injective
               (hvFinal.trans (hab.symm.trans hvStored.symm))
             exact (cfg.remaining_avoids (k 0) (getTail a)
-              (List.get_mem cfg.tails a)) ⟨0, hpEq.symm⟩
+              (𝔉 cfg.tails a)) ⟨0, hpEq.symm⟩
         | some b =>
             apply congrArg some
             by_contra hne
@@ -7141,15 +7109,15 @@ theorem Q230
                 (getTail b).positions 0 := hmono.injective
               (hvA.trans (hab.trans hvB.symm))
             have hd := hstoredDisjoint a b hne
-            exact (Set.disjoint_left.mp hd
-              (show (getTail a).positions 0 ∈ Set.range (getTail a).positions
+            exact (𝔗.mp hd
+              (show (getTail a).positions 0 ∈ 𝒾 (getTail a).positions
                 from ⟨0, rfl⟩)) ⟨0, hpEq.symm⟩
-  let roots : Finset ℕ := Finset.univ.image root
+  let roots : Finset ℕ := 𝓑.image root
   have hrootsNonempty : roots.Nonempty := by
-    exact ⟨root none, Finset.mem_image.mpr ⟨none, Finset.mem_univ _, rfl⟩⟩
+    exact ⟨root none, 𝓀.mpr ⟨none, 𝓳 _, rfl⟩⟩
   have hrootsPos : ∀ r ∈ roots, 0 < r := by
     intro r hr
-    obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hr
+    obtain ⟨a, -, rfl⟩ := 𝓀.mp hr
     exact hrootPos a
   have hirrRoots := Q240
     roots hrootsNonempty hrootsPos
@@ -7158,8 +7126,8 @@ theorem Q230
         orbitValue m +
           ∑ a : Fin cfg.tails.length, orbitValue (getTail a).root := by
     dsimp [roots]
-    rw [Finset.sum_image hrootInj.injOn]
-    rw [Fintype.sum_option]
+    rw [𝕭 hrootInj.injOn]
+    rw [𝖑]
   have hirrTail : Irrational
       (orbitValue m +
         ∑ a : Fin cfg.tails.length, orbitValue (getTail a).root) := by
@@ -7215,20 +7183,19 @@ theorem Q148
     (a b : ℕ) (ha : 0 < a) (hb : 0 < b)
     (hle : Q15 a ≤ Q15 b) :
     Odd (a / a.gcd b) := by
-  rw [← Nat.not_even_iff_odd]
+  rw [← 𝓇]
   intro heven
   have htwo : 2 ∣ a / a.gcd b := even_iff_two_dvd.mp heven
   obtain ⟨z, hz⟩ := htwo
-  have hgcdA : a.gcd b ∣ a := Nat.gcd_dvd_left _ _
-  have haFactor : a.gcd b * (a / a.gcd b) = a :=
-    Nat.mul_div_cancel' hgcdA
+  have hgcdA : a.gcd b ∣ a := 𝒸 _ _
+  have haFactor : a.gcd b * (a / a.gcd b) = a := 𝒰 hgcdA
   have htwoGcd : 2 * b.gcd a ∣ a := by
     refine ⟨z, ?_⟩
     calc
       a = a.gcd b * (a / a.gcd b) := haFactor.symm
       _ = a.gcd b * (2 * z) := by rw [hz]
       _ = 2 * b.gcd a * z := by
-        rw [Nat.gcd_comm b a]
+        rw [𝕙 b a]
         ring
   have hlt : Q15 b < Q15 a :=
     (Q104 b a hb ha).mp htwoGcd
@@ -7248,16 +7215,16 @@ theorem Q241
     split_ifs
     · omega
     · omega
-  have hbdd : BddAbove (Set.range ord) := by
+  have hbdd : BddAbove (𝒾 ord) := by
     refine ⟨V + 2, ?_⟩
     rintro x ⟨k, rfl⟩
     exact hordBound k
-  have hnonempty : (Set.range ord).Nonempty := Set.range_nonempty ord
+  have hnonempty : (𝒾 ord).Nonempty := Set.range_nonempty ord
   have hmaxMem := Nat.sSup_mem hnonempty hbdd
   obtain ⟨K₀, hK₀⟩ := hmaxMem
   refine ⟨K₀, ?_⟩
   intro K hK
-  have hKleMax : ord K ≤ sSup (Set.range ord) :=
+  have hKleMax : ord K ≤ sSup (𝒾 ord) :=
     le_csSup hbdd ⟨K, rfl⟩
   have hperiodDvd : Q11 (n K₀) ∣
       Q12 n K :=
@@ -7269,12 +7236,12 @@ theorem Q241
     Q82 n hpos K
   have horderDvd : Q15 (Q11 (n K₀)) ≤
       Q15 (Q12 n K) := by
-    have hfac := (Nat.factorization_le_iff_dvd
-      (Nat.ne_of_gt hperiodPos) (Nat.ne_of_gt hprefixPos)).mpr hperiodDvd
+    have hfac := (𝓘
+      (𝒶 hperiodPos) (𝒶 hprefixPos)).mpr hperiodDvd
     exact hfac 2
   change ord K ≤ Q15 (Q12 n K)
   calc
-    ord K ≤ sSup (Set.range ord) := hKleMax
+    ord K ≤ sSup (𝒾 ord) := hKleMax
     _ = ord K₀ := hK₀.symm
     _ ≤ Q15 (Q12 n K) := horderDvd
 theorem Q266
@@ -7311,21 +7278,21 @@ theorem Q112
   have haQ : a ≤ Q := le_trans (le_max_left _ _) (le_max_left _ _)
   have hbQ : b ≤ Q := le_trans (le_max_right _ _) (le_max_left _ _)
   have hHQ : H ≤ Q := le_max_right _ _
-  have hBsub : B ⊆ Finset.range Q := by
+  have hBsub : B ⊆ 𝒞 Q := by
     intro k hk
-    exact Finset.mem_range.mpr ((hBH k hk).trans_le hHQ)
+    exact 𝒢.mpr ((hBH k hk).trans_le hHQ)
   rw [← Q35 n hpos hmono haQ,
     ← Q35 n hpos hmono hbQ]
   unfold Q70
   have houtsum :
-      (∑ k ∈ Finset.range Q \ B, Q5 (n k) a) =
-        ∑ k ∈ Finset.range Q \ B, Q5 (n k) b := by
-    apply Finset.sum_congr rfl
+      (∑ k ∈ 𝒞 Q \ B, Q5 (n k) a) =
+        ∑ k ∈ 𝒞 Q \ B, Q5 (n k) b := by
+    apply 𝒳 rfl
     intro k hk
-    exact hout k (Finset.mem_sdiff.mp hk).2
-  have hsplitA := Finset.sum_sdiff
+    exact hout k (𝒽.mp hk).2
+  have hsplitA := 𝓯
     (f := fun k => Q5 (n k) a) hBsub
-  have hsplitB := Finset.sum_sdiff
+  have hsplitB := 𝓯
     (f := fun k => Q5 (n k) b) hBsub
   unfold Q4 at hblock
   omega
@@ -7344,9 +7311,9 @@ theorem Q238
   have haQ : a ≤ Q := le_trans (le_max_left _ _) (le_max_left _ _)
   have hbQ : b ≤ Q := le_trans (le_max_right _ _) (le_max_left _ _)
   have hHQ : H ≤ Q := le_max_right _ _
-  have hBsub : B ⊆ Finset.range Q := by
+  have hBsub : B ⊆ 𝒞 Q := by
     intro k hk
-    exact Finset.mem_range.mpr ((hBH k hk).trans_le hHQ)
+    exact 𝒢.mpr ((hBH k hk).trans_le hHQ)
   have heq' : Q70 n Q a =
       Q70 n Q b := by
     rw [Q35 n hpos hmono haQ,
@@ -7354,14 +7321,14 @@ theorem Q238
     exact heq
   unfold Q70 at heq'
   have houtsum :
-      (∑ k ∈ Finset.range Q \ B, Q5 (n k) a) =
-        ∑ k ∈ Finset.range Q \ B, Q5 (n k) b := by
-    apply Finset.sum_congr rfl
+      (∑ k ∈ 𝒞 Q \ B, Q5 (n k) a) =
+        ∑ k ∈ 𝒞 Q \ B, Q5 (n k) b := by
+    apply 𝒳 rfl
     intro k hk
-    exact hout k (Finset.mem_sdiff.mp hk).2
-  have hsplitA := Finset.sum_sdiff
+    exact hout k (𝒽.mp hk).2
+  have hsplitA := 𝓯
     (f := fun k => Q5 (n k) a) hBsub
-  have hsplitB := Finset.sum_sdiff
+  have hsplitB := 𝓯
     (f := fun k => Q5 (n k) b) hBsub
   unfold Q4
   omega
@@ -7379,7 +7346,7 @@ theorem Q61
     Q4 n B (m + p * t) =
       Q4 n B m := by
   unfold Q4
-  apply Finset.sum_congr rfl
+  apply 𝒳 rfl
   intro k hk
   obtain ⟨z, hz⟩ := hperiod k hk
   have hp := Q89 (n k) m (z * t)
@@ -7420,11 +7387,11 @@ theorem Q87
     by_cases hc : (q u).gcd p ∣ a u
     · have huComp :
           u ∈ Q14 n K H W A X p B := by
-        exact Finset.mem_filter.mpr ⟨hu, hc⟩
+        exact 𝒜.mpr ⟨hu, hc⟩
       have huUnion : u ∈ C ∪ O := by
         rw [hpartition]
         exact huComp
-      rcases Finset.mem_union.mp huUnion with huC | huO
+      rcases 𝓧.mp huUnion with huC | huO
       · exact hC u huC
       · exact hO u huO
     · intro hdvd
@@ -7434,7 +7401,7 @@ theorem Q87
   by_cases hjH : j < H
   · have hjI : j ∈ Q0 K H := by
       simp [Q0, hjH, hKj]
-    have hsI : s ∈ Finset.range W := Finset.mem_range.mpr hsW
+    have hsI : s ∈ 𝒞 W := 𝒢.mpr hsW
     have hleft := havI ((j, s), false) (by
       simp [I, Q127, Q56,
         hjI, hsI, hjB])
@@ -7449,16 +7416,15 @@ theorem Q87
     have hnHj : n H ≤ n j := hmono.monotone hHj
     have hleftPos : 0 < A + p * t + s := by omega
     have hrightPos : 0 < A + p * t + s + X := by omega
-    have hpt : p * t ≤ p * R :=
-      Nat.mul_le_mul_left p (Nat.le_of_lt htR)
+    have hpt : p * t ≤ p * R := 𝒦 p (𝔍 htR)
     have hleftLt : A + p * t + s < n H := by omega
     have hrightLt : A + p * t + s + X < n H := by omega
     constructor
     · intro hdvd
-      have hle := Nat.le_of_dvd hleftPos hdvd
+      have hle := 𝒿 hleftPos hdvd
       omega
     · intro hdvd
-      have hle := Nat.le_of_dvd hrightPos hdvd
+      have hle := 𝒿 hrightPos hdvd
       omega
 theorem Q150
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k) (hmono : StrictMono n)
@@ -7637,7 +7603,7 @@ theorem Q146
   constructor
   · intro t ht
     let N := A + p * t
-    have hpt : p * t < p * R := (Nat.mul_lt_mul_left hp).mpr ht
+    have hpt : p * t < p * R := (𝓋 hp).mpr ht
     have hx₁ : N + L + 1 + J < n H := by dsimp [N]; omega
     have hx₂ : N + X + L + 1 + J < n H := by dsimp [N]; omega
     have hb₁ := Q27 n hpos hmono hx₁
@@ -7652,7 +7618,7 @@ theorem Q146
       _ < 1 := hpostCap
   · intro t ht
     let N := A + p * t
-    have hpt : p * t < p * R := (Nat.mul_lt_mul_left hp).mpr ht
+    have hpt : p * t < p * R := (𝓋 hp).mpr ht
     have hxN : N < n H := by dsimp [N]; omega
     have hxNX : N + X < n H := by dsimp [N]; omega
     have hxL : N + L < n H := by dsimp [N]; omega
@@ -7677,7 +7643,7 @@ theorem Q146
           Q6 n Tconj (N + X) := by
       unfold Q6
       have hden : 0 < 1 - φ⁻¹ := sub_pos.mpr
-        (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+        (inv_lt_one_of_one_lt₀ 𝒩)
       positivity
     have hfirstNonneg : 0 ≤
         (φ⁻¹) ^ L * (2 * Q8 H) := by positivity
@@ -7754,16 +7720,16 @@ theorem Q99
       _ = 2 * n K * (v + 1) := by ring
   have hQdata : ∀ q ∈ Q, Odd q ∧ 3 ≤ q := by
     intro q hqQ
-    obtain ⟨u, huC, rfl⟩ := Finset.mem_image.mp hqQ
-    have huOldC := (Finset.mem_filter.mp huC).1
-    have huNotB := (Finset.mem_filter.mp huC).2
-    have huCompat := (Finset.mem_filter.mp huOldC).1
-    have huCenter := (Finset.mem_filter.mp huOldC).2
-    have huBase := (Finset.mem_filter.mp huCompat).1
-    have huComp := (Finset.mem_filter.mp huCompat).2
-    have huPair := Finset.mem_product.mp (Finset.mem_product.mp huBase).1
-    have hjData := Finset.mem_filter.mp huPair.1
-    have hjH := Finset.mem_range.mp hjData.1
+    obtain ⟨u, huC, rfl⟩ := 𝓀.mp hqQ
+    have huOldC := (𝒜.mp huC).1
+    have huNotB := (𝒜.mp huC).2
+    have huCompat := (𝒜.mp huOldC).1
+    have huCenter := (𝒜.mp huOldC).2
+    have huBase := (𝒜.mp huCompat).1
+    have huComp := (𝒜.mp huCompat).2
+    have huPair := 𝒥.mp (𝒥.mp huBase).1
+    have hjData := 𝒜.mp huPair.1
+    have hjH := 𝒢.mp hjData.1
     have hKj := hjData.2
     have hnj := hpos u.1.1
     have hnlt : n K < n u.1.1 := hmono hKj
@@ -7801,21 +7767,21 @@ theorem Q99
   · exact fun q hq => (hQdata q hq).2
   · exact fun q hq => (hQdata q hq).1
   · intro u huC
-    have huOldC := (Finset.mem_filter.mp huC).1
+    have huOldC := (𝒜.mp huC).1
     let q0 := Q2 n u /
       (Q2 n u).gcd p
     refine ⟨q0, ?_, ?_⟩
-    · apply Finset.mem_image.mpr
+    · apply 𝓀.mpr
       exact ⟨u, huC, rfl⟩
     · intro t hbad
-      have huCompat := (Finset.mem_filter.mp huOldC).1
-      have huCenter := (Finset.mem_filter.mp huOldC).2
-      have huComp := (Finset.mem_filter.mp huCompat).2
+      have huCompat := (𝒜.mp huOldC).1
+      have huCenter := (𝒜.mp huOldC).2
+      have huComp := (𝒜.mp huCompat).2
       let g := (n u.1.1).gcd (4 * n K)
-      have hg : 0 < g := Nat.gcd_pos_of_pos_left (4 * n K) (hpos u.1.1)
+      have hg : 0 < g := 𝒪 (4 * n K) (hpos u.1.1)
       have hqFactor : n u.1.1 = g * q0 := by
         dsimp [g, q0, p]
-        exact (Nat.mul_div_cancel' (Nat.gcd_dvd_left _ _)).symm
+        exact (𝒰 (𝒸 _ _)).symm
       rcases huCenter with hleft | hright
       · have hside : u.2 = false := hleft.1
         have hoff : u.1.2 = L := hleft.2
@@ -7825,13 +7791,13 @@ theorem Q99
         let u0 := n K / g
         have hnFactor : n K = g * u0 := by
           dsimp [u0]
-          exact (Nat.mul_div_cancel' hgN).symm
+          exact (𝒰 hgN).symm
         have hcop : q0.Coprime u0 := by
           dsimp [q0, u0, g, p]
           exact Q65
             (n u.1.1) (4 * n K) (n K) (hpos u.1.1)
               hgN (by exact ⟨4, by ring⟩)
-        simp only [hside, Bool.false_eq_true, ↓reduceIte]
+        simp only [hside, 𝔲, ↓reduceIte]
         apply (Q167
           (n u.1.1) (n K) g q0 u0 t hg hqFactor hnFactor hcop).mp
         simpa [Q2, Q16, p, A,
@@ -7844,11 +7810,11 @@ theorem Q99
         have hgTwo : g ∣ 2 * n K :=
           Q80
             g (n K) (v + 1) hvOdd
-            (by dsimp [g]; exact Nat.gcd_dvd_right _ _) hgAligned
+            (by dsimp [g]; exact 𝒹 _ _) hgAligned
         let u0 := (2 * n K) / g
         have htwoFactor : 2 * n K = g * u0 := by
           dsimp [u0]
-          exact (Nat.mul_div_cancel' hgTwo).symm
+          exact (𝒰 hgTwo).symm
         have hcop : q0.Coprime u0 := by
           dsimp [q0, u0, g, p]
           exact Q65
@@ -7883,20 +7849,20 @@ theorem Q187
     have hdpos : 0 < d := by rw [hd]; omega
     have hgpos : 0 < g := by
       dsimp [g]
-      exact Nat.gcd_pos_of_pos_left P hdpos
+      exact 𝒪 P hdpos
     have hgd : g ∣ d := by
       dsimp [g]
-      exact Nat.gcd_dvd_left _ _
+      exact 𝒸 _ _
     have hgP : g ∣ P := by
       dsimp [g]
-      exact Nat.gcd_dvd_right _ _
+      exact 𝒹 _ _
     have htwoD : 2 * n ∣ d := by rw [hd]; exact ⟨2, by ring⟩
     have htwoG : 2 * n ∣ g := by
       dsimp [g]
-      exact Nat.dvd_gcd htwoD htwoP
+      exact 𝓸 htwoD htwoP
     have hfac : g * Q = d := by
       dsimp [Q]
-      exact Nat.mul_div_cancel' hgd
+      exact 𝒰 hgd
     have hoddQ : Odd Q := by simpa [Q, d, g] using hodd
     obtain ⟨a, ha⟩ := hoddQ
     have hQone : Q = 1 := by
@@ -7904,8 +7870,8 @@ theorem Q187
       have hQthree : 3 ≤ Q := by omega
       have hlarge : 3 * (2 * n) ≤ g * Q := by
         calc
-          3 * (2 * n) ≤ 3 * g := Nat.mul_le_mul_left 3
-            (Nat.le_of_dvd hgpos htwoG)
+          3 * (2 * n) ≤ 3 * g := 𝒦 3
+            (𝒿 hgpos htwoG)
           _ ≤ g * Q := by nlinarith
       rw [hfac, hd] at hlarge
       omega
@@ -7924,7 +7890,7 @@ theorem Q183
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k) (hmono : StrictMono n)
     (N M B J : ℕ) (η : ℝ)
     (hblockLower : η ≤
-      |∑ t ∈ Finset.range B,
+      |∑ t ∈ 𝒞 B,
         ((Q1 n (N + t) -
           Q1 n (M + t) : ℤ) : ℝ) * (φ⁻¹) ^ t|)
     (hpost : ∀ t < J,
@@ -7938,7 +7904,7 @@ theorem Q183
       Q17 (Q1 n) M := by
   let C := Q1 n
   let r : ℝ := φ⁻¹
-  let D : ℝ := ∑ t ∈ Finset.range B,
+  let D : ℝ := ∑ t ∈ 𝒞 B,
     ((C (N + t) - C (M + t) : ℤ) : ℝ) * r ^ t
   have hsum := (Q54 n hpos hmono).summable
   have hsplitN := Q72 C hsum N B
@@ -7952,12 +7918,12 @@ theorem Q183
             Q17 C (M + B + J)) := by
     rw [hsplitN, hsplitM]
     calc
-      (∑ t ∈ Finset.range B, (C (N + t) : ℝ) * φ⁻¹ ^ t) +
+      (∑ t ∈ 𝒞 B, (C (N + t) : ℝ) * φ⁻¹ ^ t) +
             φ⁻¹ ^ B * Q17 C (N + B) -
-          ((∑ t ∈ Finset.range B, (C (M + t) : ℝ) * φ⁻¹ ^ t) +
+          ((∑ t ∈ 𝒞 B, (C (M + t) : ℝ) * φ⁻¹ ^ t) +
             φ⁻¹ ^ B * Q17 C (M + B)) =
-          ((∑ t ∈ Finset.range B, (C (N + t) : ℝ) * φ⁻¹ ^ t) -
-            ∑ t ∈ Finset.range B, (C (M + t) : ℝ) * φ⁻¹ ^ t) +
+          ((∑ t ∈ 𝒞 B, (C (N + t) : ℝ) * φ⁻¹ ^ t) -
+            ∑ t ∈ 𝒞 B, (C (M + t) : ℝ) * φ⁻¹ ^ t) +
             φ⁻¹ ^ B * (Q17 C (N + B) -
               Q17 C (M + B)) := by ring
       _ = D + φ⁻¹ ^ B * (Q17 C (N + B) -
@@ -7965,8 +7931,8 @@ theorem Q183
         apply congrArg₂ (· + ·)
         · dsimp [D, r]
           push_cast
-          rw [← Finset.sum_sub_distrib]
-          apply Finset.sum_congr rfl
+          rw [← 𝖔]
+          apply 𝒳 rfl
           intro t ht
           ring
         · rfl
@@ -7986,7 +7952,7 @@ theorem Q183
       (Q42 n hpos hmono (M + B + J))
   have hr0 : 0 ≤ r := by
     dsimp [r]
-    exact inv_nonneg.mpr Real.goldenRatio_pos.le
+    exact inv_nonneg.mpr 𝒯.le
   have hrem :
       |r ^ (B + J) *
         (Q17 C (N + B + J) -
@@ -8020,7 +7986,7 @@ theorem Q225
       Q1 n (N + t) =
         Q1 n (M + t))
     (hblockLower : η ≤
-      |∑ t ∈ Finset.range B,
+      |∑ t ∈ 𝒞 B,
         ((Q1 n (N + L + t) -
           Q1 n (M + L + t) : ℤ) : ℝ) * (φ⁻¹) ^ t|)
     (hpost : ∀ t < J,
@@ -8055,7 +8021,7 @@ theorem Q225
       sub_eq_zero.mpr heq
     rw [hz] at hfactor
     have hpne : (φ⁻¹ : ℝ) ^ L ≠ 0 :=
-      pow_ne_zero _ (inv_ne_zero Real.goldenRatio_ne_zero)
+      pow_ne_zero _ (inv_ne_zero 𝓉)
     exact hne (sub_eq_zero.mp
       (mul_eq_zero.mp hfactor.symm |>.resolve_left hpne))
   · exact hsmallPre
@@ -8069,15 +8035,15 @@ lemma Q166
     ¬n ∣ x := by
   rw [Nat.dvd_iff_mod_eq_zero]
   rcases lt_or_gt_of_ne hxne with hxn | hnx
-  · rw [Nat.mod_eq_of_lt hxn]
+  · rw [𝒴 hxn]
     omega
-  · rw [Nat.mod_eq_sub_mod hnx.le, Nat.mod_eq_of_lt (by omega)]
+  · rw [𝕱 hnx.le, 𝒴 (by omega)]
     omega
 theorem Q287
     (n R z : ℕ) (hn : 0 < n) (hR : 2 ≤ R) :
     Q26 n R (2 * n + 4 * n * z) = 1 := by
   unfold Q26
-  rw [Finset.sum_eq_single 1]
+  rw [𝓭 1]
   · have heven : Even (2 * n) := ⟨n, by omega⟩
     have hp := Q89
       (2 * n) (2 * n) z
@@ -8086,7 +8052,7 @@ theorem Q287
     simpa [Q11, heven, pow_one, mul_assoc, mul_comm,
       mul_left_comm] using hp
   · intro j hj hjne
-    have hjR : j < R := Finset.mem_range.mp hj
+    have hjR : j < R := 𝒢.mp hj
     by_cases hj0 : j = 0
     · subst j
       simp only [pow_zero, mul_one]
@@ -8102,16 +8068,16 @@ theorem Q287
       have hfactor : 2 * n + 4 * n * z = n * (2 * (1 + 2 * z)) := by
         ring
       have hpowDvd : 2 ^ j ∣ 2 * (1 + 2 * z) := by
-        apply (Nat.mul_dvd_mul_iff_left hn).mp
+        apply (𝓦 hn).mp
         simpa [hfactor] using hdvd
       have hpowEq : 2 ^ j = 2 * 2 ^ (j - 1) := by
-        obtain ⟨s, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hj0
+        obtain ⟨s, rfl⟩ := 𝕃 hj0
         simp [pow_succ, mul_comm]
       have hrest : 2 ^ (j - 1) ∣ 1 + 2 * z := by
-        apply (Nat.mul_dvd_mul_iff_left (by omega : 0 < 2)).mp
+        apply (𝓦 (by omega : 0 < 2)).mp
         simpa [hpowEq] using hpowDvd
       have htwoPow : 2 ∣ 2 ^ (j - 1) := by
-        simpa using Nat.pow_dvd_pow 2 (show 1 ≤ j - 1 by omega)
+        simpa using 𝖀 2 (show 1 ≤ j - 1 by omega)
       have htwoOdd : 2 ∣ 1 + 2 * z := htwoPow.trans hrest
       obtain ⟨a, ha⟩ := htwoOdd
       omega
@@ -8169,26 +8135,26 @@ theorem Q169
         ring
       intro hdvd
       exact (Q166 n _ hztpos hztlt hztne)
-        ((Nat.dvd_add_iff_right hknown).mpr hdvd)
+        ((𝓬 hknown).mpr hdvd)
     rw [Q81 n R _ hnot]
     simp [hte]
 private theorem Q328
     (D : ℕ) (hD : 0 < D) :
-    (∑ t ∈ Finset.range (D + 1),
+    (∑ t ∈ 𝒞 (D + 1),
       (if t = 0 then (-1 : ℝ) else if t = D then 1 else 0) *
         (φ⁻¹) ^ t) = -(1 - (φ⁻¹) ^ D) := by
   let f₀ : ℕ → ℝ := fun t => if t = 0 then -(φ⁻¹) ^ t else 0
   let fD : ℕ → ℝ := fun t => if t = D then (φ⁻¹) ^ t else 0
-  have hD0 : D ≠ 0 := Nat.ne_of_gt hD
+  have hD0 : D ≠ 0 := 𝒶 hD
   have h0D : (0 : ℕ) ≠ D := Ne.symm hD0
   have hsplit :
-      (∑ t ∈ Finset.range (D + 1),
+      (∑ t ∈ 𝒞 (D + 1),
         (if t = 0 then (-1 : ℝ) else if t = D then 1 else 0) *
           (φ⁻¹) ^ t) =
-      (∑ t ∈ Finset.range (D + 1), f₀ t) +
-        ∑ t ∈ Finset.range (D + 1), fD t := by
-    rw [← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
+      (∑ t ∈ 𝒞 (D + 1), f₀ t) +
+        ∑ t ∈ 𝒞 (D + 1), fD t := by
+    rw [← 𝓙]
+    apply 𝒳 rfl
     intro t ht
     by_cases ht0 : t = 0
     · subst t
@@ -8197,18 +8163,18 @@ private theorem Q328
       · subst t
         simp [f₀, fD, hD0]
       · simp [f₀, fD, ht0, htD]
-  have hs0 : (∑ t ∈ Finset.range (D + 1), f₀ t) = -(φ⁻¹) ^ 0 := by
+  have hs0 : (∑ t ∈ 𝒞 (D + 1), f₀ t) = -(φ⁻¹) ^ 0 := by
     calc
-      (∑ t ∈ Finset.range (D + 1), f₀ t) = f₀ 0 := by
-        apply Finset.sum_eq_single 0
+      (∑ t ∈ 𝒞 (D + 1), f₀ t) = f₀ 0 := by
+        apply 𝓭 0
         · intro b hb hb0
           simp [f₀, hb0]
         · simp [f₀]
       _ = -(φ⁻¹) ^ 0 := by simp [f₀]
-  have hsD : (∑ t ∈ Finset.range (D + 1), fD t) = (φ⁻¹) ^ D := by
+  have hsD : (∑ t ∈ 𝒞 (D + 1), fD t) = (φ⁻¹) ^ D := by
     calc
-      (∑ t ∈ Finset.range (D + 1), fD t) = fD D := by
-        apply Finset.sum_eq_single D
+      (∑ t ∈ 𝒞 (D + 1), fD t) = fD D := by
+        apply 𝓭 D
         · intro b hb hbD
           simp [fD, hbD]
         · intro hnot
@@ -8221,20 +8187,20 @@ private theorem Q328
   ring
 private theorem Q382
     (D : ℕ) (hD : 0 < D) :
-    (∑ t ∈ Finset.range (D + 1),
+    (∑ t ∈ 𝒞 (D + 1),
       (if t = 0 then (1 : ℝ) else if t = D then -1 else 0) *
         (φ⁻¹) ^ t) = 1 - (φ⁻¹) ^ D := by
   have hneg := Q328 D hD
-  have hD0 : D ≠ 0 := Nat.ne_of_gt hD
+  have hD0 : D ≠ 0 := 𝒶 hD
   calc
-    (∑ t ∈ Finset.range (D + 1),
+    (∑ t ∈ 𝒞 (D + 1),
       (if t = 0 then (1 : ℝ) else if t = D then -1 else 0) *
         (φ⁻¹) ^ t) =
-      -∑ t ∈ Finset.range (D + 1),
+      -∑ t ∈ 𝒞 (D + 1),
         (if t = 0 then (-1 : ℝ) else if t = D then 1 else 0) *
           (φ⁻¹) ^ t := by
-            rw [← Finset.sum_neg_distrib]
-            apply Finset.sum_congr rfl
+            rw [← 𝖙]
+            apply 𝒳 rfl
             intro t ht
             by_cases ht0 : t = 0
             · subst t
@@ -8247,28 +8213,28 @@ private theorem Q382
 theorem Q194
     (D : ℕ) (hD : 0 < D) (positiveFirst : Bool) :
     1 - φ⁻¹ ≤
-      |∑ t ∈ Finset.range (D + 1),
+      |∑ t ∈ 𝒞 (D + 1),
         (if positiveFirst then
           (if t = 0 then (1 : ℝ) else if t = D then -1 else 0)
         else
           (if t = 0 then (-1 : ℝ) else if t = D then 1 else 0)) *
           (φ⁻¹) ^ t| := by
-  have hr0 : 0 ≤ (φ⁻¹ : ℝ) := inv_nonneg.mpr Real.goldenRatio_pos.le
+  have hr0 : 0 ≤ (φ⁻¹ : ℝ) := inv_nonneg.mpr 𝒯.le
   have hrle : (φ⁻¹ : ℝ) ≤ 1 :=
-    (inv_le_one₀ Real.goldenRatio_pos).mpr Real.one_lt_goldenRatio.le
+    (inv_le_one₀ 𝒯).mpr 𝒩.le
   have hpow : (φ⁻¹ : ℝ) ^ D ≤ φ⁻¹ := by
     simpa using pow_le_pow_of_le_one hr0 hrle (show 1 ≤ D by omega)
   have hpowOne : (φ⁻¹ : ℝ) ^ D ≤ 1 := hpow.trans hrle
   cases positiveFirst
   · change 1 - φ⁻¹ ≤
-      |∑ t ∈ Finset.range (D + 1),
+      |∑ t ∈ 𝒞 (D + 1),
         (if t = 0 then (-1 : ℝ) else if t = D then 1 else 0) *
           (φ⁻¹) ^ t|
     rw [Q328 D hD, abs_neg,
       abs_of_nonneg (sub_nonneg.mpr hpowOne)]
     linarith
   · change 1 - φ⁻¹ ≤
-      |∑ t ∈ Finset.range (D + 1),
+      |∑ t ∈ 𝒞 (D + 1),
         (if t = 0 then (1 : ℝ) else if t = D then -1 else 0) *
           (φ⁻¹) ^ t|
     rw [Q382 D hD,
@@ -8291,7 +8257,7 @@ theorem Q151
         Q26 n R (n - W + t + X) =
           Q26 n R (n - W + t)) ∧
       1 - φ⁻¹ ≤
-        |∑ t ∈ Finset.range B,
+        |∑ t ∈ 𝒞 B,
           ((Q26 n R (n - W + L + t + X) -
             Q26 n R (n - W + L + t) : ℤ) : ℝ) *
               (φ⁻¹) ^ t| ∧
@@ -8299,12 +8265,12 @@ theorem Q151
         Q26 n R (n - W + L + B + t + X) =
           Q26 n R (n - W + L + B + t)) := by
   let δ := r.dist n
-  have hδpos : 0 < δ := Nat.dist_pos_of_ne hrne
+  have hδpos : 0 < δ := 𝓪 hrne
   have hroot (t : ℕ) (ht : t < 2 * W + 1) :
       Q26 n R (n - W + t) = if t = W then 1 else 0 :=
     Q318 n R W t hn (by omega) hWn ht
   rcases lt_or_gt_of_ne hrne with hrn | hnr
-  · have hδ : δ = n - r := Nat.dist_eq_sub_of_le hrn.le
+  · have hδ : δ = n - r := 𝒻 hrn.le
     let e := W + δ
     have he : r - W + e = n := by dsimp [e]; rw [hδ]; omega
     have heRange : e < 2 * W + 1 := by dsimp [e]; omega
@@ -8322,18 +8288,18 @@ theorem Q151
       simp [hte, htw]
     · calc
         1 - φ⁻¹ ≤
-          |∑ t ∈ Finset.range (δ + 1),
+          |∑ t ∈ 𝒞 (δ + 1),
             (if t = 0 then (-1 : ℝ) else if t = δ then 1 else 0) *
               (φ⁻¹) ^ t| :=
                 Q194 δ hδpos false
-        _ = |∑ t ∈ Finset.range (δ + 1),
+        _ = |∑ t ∈ 𝒞 (δ + 1),
           ((Q26 n R (n - W + W + t + X) -
             Q26 n R (n - W + W + t) : ℤ) : ℝ) *
               (φ⁻¹) ^ t| := by
           congr 1
-          apply Finset.sum_congr rfl
+          apply 𝒳 rfl
           intro t ht
-          have htδ : t < δ + 1 := Finset.mem_range.mp ht
+          have htδ : t < δ + 1 := 𝒢.mp ht
           have hglobal : W + t < 2 * W + 1 := by omega
           rw [show n - W + W + t + X = n - W + (W + t) + X by omega,
             show n - W + W + t = n - W + (W + t) by omega,
@@ -8357,7 +8323,7 @@ theorem Q151
       have hge : g ≠ e := by dsimp [g, e]; omega
       have hgw : g ≠ W := by dsimp [g]; omega
       simp [hge, hgw]
-  · have hδ : δ = r - n := Nat.dist_eq_sub_of_le_right hnr.le
+  · have hδ : δ = r - n := 𝒲 hnr.le
     let e := W - δ
     have he : r - W + e = n := by dsimp [e]; rw [hδ]; omega
     have heRange : e < 2 * W + 1 := by dsimp [e]; omega
@@ -8375,18 +8341,18 @@ theorem Q151
       simp [hte, htw]
     · calc
         1 - φ⁻¹ ≤
-          |∑ t ∈ Finset.range (δ + 1),
+          |∑ t ∈ 𝒞 (δ + 1),
             (if t = 0 then (1 : ℝ) else if t = δ then -1 else 0) *
               (φ⁻¹) ^ t| :=
                 Q194 δ hδpos true
-        _ = |∑ t ∈ Finset.range (δ + 1),
+        _ = |∑ t ∈ 𝒞 (δ + 1),
           ((Q26 n R (n - W + (W - δ) + t + X) -
             Q26 n R (n - W + (W - δ) + t) : ℤ) : ℝ) *
               (φ⁻¹) ^ t| := by
           congr 1
-          apply Finset.sum_congr rfl
+          apply 𝒳 rfl
           intro t ht
-          have htδ : t < δ + 1 := Finset.mem_range.mp ht
+          have htδ : t < δ + 1 := 𝒢.mp ht
           have hglobal : W - δ + t < 2 * W + 1 := by omega
           rw [show n - W + (W - δ) + t + X =
               n - W + (W - δ + t) + X by omega,
@@ -8433,21 +8399,21 @@ theorem Q213
   have haQ : a ≤ Q := le_trans (le_max_left _ _) (le_max_left _ _)
   have hbQ : b ≤ Q := le_trans (le_max_right _ _) (le_max_left _ _)
   have hHQ : H ≤ Q := le_max_right _ _
-  have hBsub : B ⊆ Finset.range Q := by
+  have hBsub : B ⊆ 𝒞 Q := by
     intro k hk
-    exact Finset.mem_range.mpr ((hBH k hk).trans_le hHQ)
+    exact 𝒢.mpr ((hBH k hk).trans_le hHQ)
   rw [← Q35 n hpos hmono haQ,
     ← Q35 n hpos hmono hbQ]
   unfold Q70
   have houtsum :
-      (∑ k ∈ Finset.range Q \ B, Q5 (n k) a) =
-        ∑ k ∈ Finset.range Q \ B, Q5 (n k) b := by
-    apply Finset.sum_congr rfl
+      (∑ k ∈ 𝒞 Q \ B, Q5 (n k) a) =
+        ∑ k ∈ 𝒞 Q \ B, Q5 (n k) b := by
+    apply 𝒳 rfl
     intro k hk
-    exact hout k (Finset.mem_sdiff.mp hk).2
-  have hsplitA := Finset.sum_sdiff
+    exact hout k (𝒽.mp hk).2
+  have hsplitA := 𝓯
     (f := fun k => Q5 (n k) a) hBsub
-  have hsplitB := Finset.sum_sdiff
+  have hsplitB := 𝓯
     (f := fun k => Q5 (n k) b) hBsub
   unfold Q4
   omega
@@ -8526,7 +8492,7 @@ theorem Q124
       Q4 n B (A + s + X) =
         Q4 n B (A + s))
     (htargetBlockLower : η ≤
-      |∑ s ∈ Finset.range Bword,
+      |∑ s ∈ 𝒞 Bword,
         ((Q4 n B (A + L + s + X) -
           Q4 n B (A + L + s) : ℤ) : ℝ) *
             (φ⁻¹) ^ s|)
@@ -8575,18 +8541,18 @@ theorem Q124
             simpa [N, add_assoc, add_comm, add_left_comm] using hd
       _ = 0 := sub_eq_zero.mpr (htargetPre s hs)
   · calc
-      η ≤ |∑ s ∈ Finset.range Bword,
+      η ≤ |∑ s ∈ 𝒞 Bword,
         ((Q4 n B (A + L + s + X) -
           Q4 n B (A + L + s) : ℤ) : ℝ) *
             (φ⁻¹) ^ s| := htargetBlockLower
-      _ = |∑ s ∈ Finset.range Bword,
+      _ = |∑ s ∈ 𝒞 Bword,
         ((Q1 n (N + X + L + s) -
           Q1 n (N + L + s) : ℤ) : ℝ) *
             (φ⁻¹) ^ s| := by
         congr 1
-        apply Finset.sum_congr rfl
+        apply 𝒳 rfl
         intro s hs
-        have hsB : s < Bword := Finset.mem_range.mp hs
+        have hsB : s < Bword := 𝒢.mp hs
         have hd := hword (L + s) (by omega)
         congr 1
         exact_mod_cast (by
@@ -8632,7 +8598,7 @@ theorem Q121
   constructor
   · intro t ht
     let N := A + p * t
-    have hpt : p * t < p * R := (Nat.mul_lt_mul_left hp).mpr ht
+    have hpt : p * t < p * R := (𝓋 hp).mpr ht
     have hx₁ : N + X + L + Bword + J < n H := by dsimp [N]; omega
     have hx₂ : N + L + Bword + J < n H := by dsimp [N]; omega
     have hb₁ := Q27 n hpos hmono hx₁
@@ -8647,7 +8613,7 @@ theorem Q121
       _ < η := hpostCap
   · intro t ht
     let N := A + p * t
-    have hpt : p * t < p * R := (Nat.mul_lt_mul_left hp).mpr ht
+    have hpt : p * t < p * R := (𝓋 hp).mpr ht
     have hxN : N < n H := by dsimp [N]; omega
     have hxNX : N + X < n H := by dsimp [N]; omega
     have hxL : N + L < n H := by dsimp [N]; omega
@@ -8672,7 +8638,7 @@ theorem Q121
           Q6 n Tconj N := by
       unfold Q6
       have hden : 0 < 1 - φ⁻¹ := sub_pos.mpr
-        (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+        (inv_lt_one_of_one_lt₀ 𝒩)
       positivity
     have hfirstNonneg : 0 ≤
         (φ⁻¹) ^ L * (2 * Q8 H) := by positivity
@@ -8704,11 +8670,10 @@ theorem Q68
       (Q24
         n K G W A X p L sR B)).card ≤
       (Q24
-        n K G W A X p L sR B).card := Finset.card_image_le
+        n K G W A X p L sR B).card := 𝓡
     _ ≤ (Q30
-        n K G W A X p L sR B).card := Finset.card_image_le
-    _ ≤ (Q28 n K G W A X p L sR).card :=
-      Finset.card_filter_le _ _
+        n K G W A X p L sR B).card := 𝓡
+    _ ≤ (Q28 n K G W A X p L sR).card := Ď _ _
     _ ≤ 2 * (Q0 K G).card :=
       Q217 n K G W A X p L sR
 theorem Q229
@@ -8723,21 +8688,21 @@ theorem Q229
     (Q66
       (Q24
         n K G W A X p L sR Block) z).mp hz
-  obtain ⟨u, huC, hqu⟩ := Finset.mem_image.mp hqQ
+  obtain ⟨u, huC, hqu⟩ := 𝓀.mp hqQ
   rw [← hqz, ← hqu]
-  have huOld := (Finset.mem_filter.mp huC).1
-  have huCompat := (Finset.mem_filter.mp huOld).1
-  have huBase := (Finset.mem_filter.mp huCompat).1
-  have huOuter := Finset.mem_product.mp huBase
-  have huInner := Finset.mem_product.mp huOuter.1
-  have huPos := Finset.mem_filter.mp huInner.1
-  have hjG := Finset.mem_range.mp huPos.1
+  have huOld := (𝒜.mp huC).1
+  have huCompat := (𝒜.mp huOld).1
+  have huBase := (𝒜.mp huCompat).1
+  have huOuter := 𝒥.mp huBase
+  have huInner := 𝒥.mp huOuter.1
+  have huPos := 𝒜.mp huInner.1
+  have hjG := 𝒢.mp huPos.1
   have hqpos : 0 < n u.1.1 / (n u.1.1).gcd p := by
-    apply Nat.div_pos
-    · exact Nat.gcd_le_left p (hpos u.1.1)
-    · exact Nat.gcd_pos_of_pos_left p (hpos u.1.1)
-  exact (Nat.minFac_le hqpos).trans <|
-    (Nat.div_le_self _ _).trans (hbound u.1.1 huPos.2 hjG)
+    apply 𝓢
+    · exact 𝓏 p (hpos u.1.1)
+    · exact 𝒪 p (hpos u.1.1)
+  exact (𝕏 hqpos).trans <|
+    (𝓫 _ _).trans (hbound u.1.1 huPos.2 hjG)
 theorem Q137
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k)
     (K G W A X p L sR Bval : ℕ) (Block : Finset ℕ)
@@ -8753,7 +8718,7 @@ theorem Q137
       n K G W A X p L sR Block)
   let d := (Q0 K G).card
   have hprod : (∏ z ∈ S, z) ≤ Bval ^ S.card := by
-    apply Finset.prod_le_pow_card
+    apply 𝓶
     intro z hz
     exact Q229
       n hpos K G W A X p L sR Bval z Block hbound hz
@@ -8780,7 +8745,7 @@ theorem Q295
       (Q2 n u).gcd p) + 1)) ≤
       2 * W * ∑ j ∈ Q0 K H,
         ((R * (4 * W)) / n j + 1) +
-      2 * W * ∑ j ∈ Finset.Ico G H,
+      2 * W * ∑ j ∈ 𝒬 G H,
         ((R * (4 * n K)) / n j + 1) := by
   classical
   let A := n K - L
@@ -8795,27 +8760,26 @@ theorem Q295
   let Oold := Q18 n K H W A X p \ Cold
   have hsub : O ⊆ Oold := by
     intro u hu
-    have huData := Finset.mem_sdiff.mp hu
-    have huOutside := Finset.mem_filter.mp huData.1
-    have huBaseOutside := Finset.mem_filter.mp huOutside.1
+    have huData := 𝒽.mp hu
+    have huOutside := 𝒜.mp huData.1
+    have huBaseOutside := 𝒜.mp huOutside.1
     have huOldCompat : u ∈ Q18 n K H W A X p :=
-      Finset.mem_filter.mpr ⟨huBaseOutside.1, huOutside.2⟩
-    apply Finset.mem_sdiff.mpr
+      𝒜.mpr ⟨huBaseOutside.1, huOutside.2⟩
+    apply 𝒽.mpr
     refine ⟨huOldCompat, ?_⟩
     intro huCold
     apply huData.2
-    apply Finset.mem_filter.mpr
+    apply 𝒜.mpr
     refine ⟨huCold, ?_⟩
     exact huBaseOutside.2
   calc
     (∑ u ∈ O, (R / (Q2 n u /
         (Q2 n u).gcd p) + 1)) ≤
       ∑ u ∈ Oold, (R / (Q2 n u /
-        (Q2 n u).gcd p) + 1) :=
-          Finset.sum_le_sum_of_subset hsub
+        (Q2 n u).gcd p) + 1) := 𝓌 hsub
     _ ≤ 2 * W * ∑ j ∈ Q0 K H,
         ((R * (4 * W)) / n j + 1) +
-      2 * W * ∑ j ∈ Finset.Ico G H,
+      2 * W * ∑ j ∈ 𝒬 G H,
         ((R * (4 * n K)) / n j + 1) := by
       exact Q298 n hpos K G H L J X r v R
         hKG hGH hL hX hrUpper hsRWindow
@@ -8837,7 +8801,7 @@ theorem Q133
     let D := (S.card + 1) * (S.card + 2)
     (8 : ℝ) * D *
       (W ^ 2 * (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) +
-        W * n K * (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹))) < 1 := by
+        W * n K * (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹))) < 1 := by
   let Q := Q24
     n K G W A X p L sR Block
   let S := Q20 Q
@@ -8849,14 +8813,14 @@ theorem Q133
       n K G W A X p L sR Block
   have hD : D ≤ Dmax := by
     dsimp [D, Dmax]
-    exact Nat.mul_le_mul (Nat.add_le_add_right hScard 1)
-      (Nat.add_le_add_right hScard 2)
+    exact 𝓂 (𝒷 hScard 1)
+      (𝒷 hScard 2)
   have htail₁ := Q157
     n hpos c hc hratio K H
   have htail₂ := Q319 n hpos c hc hratio G H
   have hinner :
       W ^ 2 * (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) +
-        W * n K * (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)) ≤
+        W * n K * (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)) ≤
       W ^ 2 * (c⁻¹ * (1 - c⁻¹)⁻¹ * (n K : ℝ)⁻¹) +
         W * n K * ((1 - c⁻¹)⁻¹ * (n G : ℝ)⁻¹) := by
     gcongr
@@ -8864,7 +8828,7 @@ theorem Q133
   calc
     (8 : ℝ) * D *
       (W ^ 2 * (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) +
-        W * n K * (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹))) ≤
+        W * n K * (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹))) ≤
       8 * (Dmax : ℝ) *
       (W ^ 2 * (c⁻¹ * (1 - c⁻¹)⁻¹ * (n K : ℝ)⁻¹) +
         W * n K * ((1 - c⁻¹)⁻¹ * (n G : ℝ)⁻¹)) := by
@@ -8893,7 +8857,7 @@ theorem Q140
       let D := (S.card + 1) * (S.card + 2)
       (8 : ℝ) * D *
         (W ^ 2 * (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) +
-          W * n K * (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹))) < 1) :
+          W * n K * (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹))) < 1) :
     let A := n K - L
     let W := L + 1 + J
     let p := 4 * n K
@@ -8904,7 +8868,7 @@ theorem Q140
     let S := Q20 Q
     let D := (S.card + 1) * (S.card + 2)
     let Z₁ := (Q0 K H).card
-    let Z₂ := (Finset.Ico G H).card
+    let Z₂ := (𝒬 G H).card
     ∃ M R : ℕ,
       0 < M ∧ M = ∏ z ∈ S, z ∧ 0 < R ∧
       (∑ u ∈ O, (R / (Q2 n u /
@@ -8923,9 +8887,9 @@ theorem Q140
   let S := Q20 Q
   let D := (S.card + 1) * (S.card + 2)
   let Z₁ := (Q0 K H).card
-  let Z₂ := (Finset.Ico G H).card
+  let Z₂ := (𝒬 G H).card
   let sigma₁ : ℝ := ∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)
-  let sigma₂ : ℝ := ∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)
+  let sigma₂ : ℝ := ∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)
   have hdensity' : (8 : ℝ) * D *
       (W ^ 2 * sigma₁ + W * n K * sigma₂) < 1 := by
     simpa [A, W, p, sR, Q, S, D, sigma₁, sigma₂] using hdensity
@@ -8950,7 +8914,7 @@ theorem Q140
     exact div_nonneg (by positivity) hden.le
   have hqT : q < (T : ℝ) := by
     dsimp [T]
-    simpa using (Nat.lt_floor_add_one q)
+    simpa using (𝔩 q)
   have hTpos : 0 < T := by dsimp [T]; omega
   let R := T * M
   have hRpos : 0 < R := mul_pos hTpos hM
@@ -8965,7 +8929,7 @@ theorem Q140
         push_cast
         ring
   have hRbound : R ≤ M + E := by
-    have hfloor : ((⌊q⌋₊ : ℕ) : ℝ) ≤ q := Nat.floor_le hqnonneg
+    have hfloor : ((⌊q⌋₊ : ℕ) : ℝ) ≤ q := 𝕚 hqnonneg
     have hTle : (T : ℝ) ≤ q + 1 := by
       dsimp [T]
       push_cast
@@ -8991,7 +8955,7 @@ theorem Q140
   have hBnat : B ≤
       2 * W * ∑ j ∈ Q0 K H,
         ((R * (4 * W)) / n j + 1) +
-      2 * W * ∑ j ∈ Finset.Ico G H,
+      2 * W * ∑ j ∈ 𝒬 G H,
         ((R * (4 * n K)) / n j + 1) := by
     dsimp [B]
     exact Q295 n hpos K G H L J X r v R Block
@@ -8999,7 +8963,7 @@ theorem Q140
   have hsum₁ := Q88
     (Q0 K H) n (fun j hj => hpos j) (R * (4 * W))
   have hsum₂ := Q88
-    (Finset.Ico G H) n (fun j hj => hpos j) (R * (4 * n K))
+    (𝒬 G H) n (fun j hj => hpos j) (R * (4 * n K))
   have hBreal : (B : ℝ) ≤
       8 * (R : ℝ) *
           (W ^ 2 * sigma₁ + W * n K * sigma₂) +
@@ -9007,7 +8971,7 @@ theorem Q140
     have hc : (B : ℝ) ≤
         ((2 * W * ∑ j ∈ Q0 K H,
             ((R * (4 * W)) / n j + 1) +
-          2 * W * ∑ j ∈ Finset.Ico G H,
+          2 * W * ∑ j ∈ 𝒬 G H,
             ((R * (4 * n K)) / n j + 1) : ℕ) : ℝ) := by
       exact_mod_cast hBnat
     push_cast at hc
@@ -9017,7 +8981,7 @@ theorem Q140
           (R * (4 * W) : ℕ) * sigma₁ + Z₁ := by
       simpa [sigma₁, Z₁] using hsum₁
     have hsum₂' :
-        ((∑ j ∈ Finset.Ico G H,
+        ((∑ j ∈ 𝒬 G H,
           ((R * (4 * n K)) / n j + 1) : ℕ) : ℝ) ≤
           (R * (4 * n K) : ℕ) * sigma₂ + Z₂ := by
       simpa [sigma₂, Z₂] using hsum₂
@@ -9031,7 +8995,7 @@ theorem Q140
           push_cast
           ring
     have hs2 :
-        ((∑ j ∈ Finset.Ico G H,
+        ((∑ j ∈ 𝒬 G H,
           ((R * (4 * n K)) / n j + 1) : ℕ) : ℝ) ≤
           (R : ℝ) * (4 * n K : ℕ) * sigma₂ + Z₂ := by
       calc
@@ -9045,7 +9009,7 @@ theorem Q140
             ((∑ j ∈ Q0 K H,
               ((R * (4 * W)) / n j + 1) : ℕ) : ℝ) +
           (2 * W : ℕ) *
-            ((∑ j ∈ Finset.Ico G H,
+            ((∑ j ∈ 𝒬 G H,
               ((R * (4 * n K)) / n j + 1) : ℕ) : ℝ) := by
         simpa using hc
       _ ≤ (2 * W : ℕ) *
@@ -9079,7 +9043,7 @@ theorem Q140
         _ ≤ D * (Q23 C0 (Q16 A X)
           (Q2 n) p R).card := by
             simpa [D, R, S, Q, C0, A, W, p, sR] using hprot
-    exact (Nat.mul_lt_mul_left hDpos).mp hchain
+    exact (𝓋 hDpos).mp hchain
   refine ⟨M, R, hM, ?_, hRpos, hBcard, ?_⟩
   · simpa [S, Q, A, W, p, sR] using hMeq
   · simpa [E, D, W, Z₁, Z₂, S, Q, A, p, sR] using hRbound
@@ -9149,7 +9113,7 @@ theorem Q196
       let D' := (S'.card + 1) * (S'.card + 2)
       (8 : ℝ) * D' *
         (W ^ 2 * (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) +
-          W * n K * (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹))) < 1 := by
+          W * n K * (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹))) < 1 := by
     apply Q133
       n hpos c hc hratio K G H W A X p L sR Block
     simpa [W, d] using hdensity
@@ -9167,33 +9131,31 @@ theorem Q196
       Q68
         n K G W A X p L sR Block
     dsimp [D, Dmax]
-    exact Nat.mul_le_mul (Nat.add_le_add_right hScard 1)
-      (Nat.add_le_add_right hScard 2)
+    exact 𝓂 (𝒷 hScard 1)
+      (𝒷 hScard 2)
   have hZ₁ : (Q0 K H).card ≤ H := by
     calc
-      (Q0 K H).card ≤ (Finset.range H).card :=
-        Finset.card_le_card (Finset.filter_subset _ _)
-      _ = H := Finset.card_range H
-  have hZ₂ : (Finset.Ico G H).card ≤ H := by
-    have hcard : (Finset.Ico G H).card = H - G := by simp
+      (Q0 K H).card ≤ (𝒞 H).card := 𝓁 (𝔁 _ _)
+      _ = H := 𝔓 H
+  have hZ₂ : (𝒬 G H).card ≤ H := by
+    have hcard : (𝒬 G H).card = H - G := by simp
     omega
   have hZsum : (Q0 K H).card +
-      (Finset.Ico G H).card ≤ 2 * H := by omega
+      (𝒬 G H).card ≤ 2 * H := by omega
   have hendpointCost :
       2 * D * W * ((Q0 K H).card +
-        (Finset.Ico G H).card) ≤ 4 * Dmax * W * H := by
+        (𝒬 G H).card) ≤ 4 * Dmax * W * H := by
     calc
       2 * D * W * ((Q0 K H).card +
-          (Finset.Ico G H).card) ≤
+          (𝒬 G H).card) ≤
           2 * Dmax * W * (2 * H) := by gcongr
       _ = 4 * Dmax * W * H := by ring
   have hRcoarse : R ≤ Mmax + 4 * Dmax * W * H := by
     calc
       R ≤ M + 2 * D * W * ((Q0 K H).card +
-          (Finset.Ico G H).card) := by
+          (𝒬 G H).card) := by
             simpa [D, S, Q, A, W, p, sR] using hRbound
-      _ ≤ Mmax + 4 * Dmax * W * H :=
-        Nat.add_le_add hMle hendpointCost
+      _ ≤ Mmax + 4 * Dmax * W * H := 𝓆 hMle hendpointCost
   have hcut : A + p * R + X + W < n H := by
     have hcost : A + p * R + X + W ≤ U + V * H := by
       calc
@@ -9241,7 +9203,7 @@ theorem Q176
     let A₀ := U + V * G
     let B₀ := V * q
     let N := A₀ + B₀ + 1
-    let t := Nat.clog 2 N
+    let t := 𝒵 2 N
     let H := G + q * (4 * t + 4)
     let C0 := Q30 n K G W A X p L sR Block
     ∃ R : ℕ, 0 < R ∧
@@ -9263,7 +9225,7 @@ theorem Q176
   let A₀ := U + V * G
   let B₀ := V * q
   let N := A₀ + B₀ + 1
-  let t := Nat.clog 2 N
+  let t := 𝒵 2 N
   let H := G + q * (4 * t + 4)
   have hAff := Q83
     n hpos c hc hratio q hq G U V
@@ -9305,7 +9267,7 @@ theorem Q86
       Q4 n Block (n K - w + s + X) =
         Q4 n Block (n K - w + s))
     (htargetBlockLower : η ≤
-      |∑ s ∈ Finset.range Bword,
+      |∑ s ∈ 𝒞 Bword,
         ((Q4 n Block
               (n K - w + L + s + X) -
           Q4 n Block
@@ -9335,7 +9297,7 @@ theorem Q86
       let A₀ := U + V * G
       let B₀ := V * q
       let N := A₀ + B₀ + 1
-      let t := Nat.clog 2 N
+      let t := 𝒵 2 N
       let H := G + q * (4 * t + 4)
       (φ⁻¹) ^ (Bword + J) * (2 * Q8 H) < η)
     (hpreCap :
@@ -9350,7 +9312,7 @@ theorem Q86
       let A₀ := U + V * G
       let B₀ := V * q
       let N := A₀ + B₀ + 1
-      let t := Nat.clog 2 N
+      let t := 𝒵 2 N
       let H := G + q * (4 * t + 4)
       (φ⁻¹) ^ L * (2 * Q8 H) *
         (2 * Q10 Tconj H) <
@@ -9369,7 +9331,7 @@ theorem Q86
   let A₀ := U + V * G
   let B₀ := V * q
   let N := A₀ + B₀ + 1
-  let t := Nat.clog 2 N
+  let t := 𝒵 2 N
   let H := G + q * (4 * t + 4)
   let C0 := Q30
     n K G W A X p w sR Block
@@ -9398,26 +9360,25 @@ theorem Q86
   have hCsub : C0 ⊆
       Q14 n K H W A X p Block := by
     intro u hu
-    have huOld := (Finset.mem_filter.mp hu).1
-    have huNotBlock := (Finset.mem_filter.mp hu).2
-    have huG := (Finset.mem_filter.mp huOld).1
-    have huCenter := (Finset.mem_filter.mp huOld).2
-    have huGdata := Finset.mem_filter.mp huG
-    apply Finset.mem_filter.mpr
+    have huOld := (𝒜.mp hu).1
+    have huNotBlock := (𝒜.mp hu).2
+    have huG := (𝒜.mp huOld).1
+    have huCenter := (𝒜.mp huOld).2
+    have huGdata := 𝒜.mp huG
+    apply 𝒜.mpr
     refine ⟨?_, huGdata.2⟩
-    apply Finset.mem_filter.mpr
+    apply 𝒜.mpr
     refine ⟨?_, huNotBlock⟩
-    have huOuter := Finset.mem_product.mp huGdata.1
-    have huInner := Finset.mem_product.mp huOuter.1
-    have hjData := Finset.mem_filter.mp huInner.1
-    apply Finset.mem_product.mpr
-    refine ⟨Finset.mem_product.mpr ⟨?_, huInner.2⟩, huOuter.2⟩
-    apply Finset.mem_filter.mpr
-    exact ⟨Finset.mem_range.mpr (lt_of_lt_of_le
-      (Finset.mem_range.mp hjData.1) hGH), hjData.2⟩
+    have huOuter := 𝒥.mp huGdata.1
+    have huInner := 𝒥.mp huOuter.1
+    have hjData := 𝒜.mp huInner.1
+    apply 𝒥.mpr
+    refine ⟨𝒥.mpr ⟨?_, huInner.2⟩, huOuter.2⟩
+    apply 𝒜.mpr
+    exact ⟨𝒢.mpr (lt_of_lt_of_le
+      (𝒢.mp hjData.1) hGH), hjData.2⟩
   have hpartition : C0 ∪ O =
-      Q14 n K H W A X p Block :=
-    Finset.union_sdiff_of_subset hCsub
+      Q14 n K H W A X p Block := 𝔂 hCsub
   have hnorm := Q121
     n hpos hmono qden Tconj η H L Bword J A X p R
       (by dsimp [p]; omega)
@@ -9455,8 +9416,8 @@ lemma Q172
       Q26 (n K) 2 m := by
   have hKne : K ∉ ({j} : Finset ℕ) := by simp [ne_of_lt hKj]
   unfold Q4 Q26
-  rw [Finset.sum_insert hKne]
-  simp [hj, Finset.sum_range_succ]
+  rw [𝔱 hKne]
+  simp [hj, 𝕓]
   congr 1
   omega
 lemma Q343
@@ -9464,7 +9425,7 @@ lemma Q343
     ∀ k ∈ ({K} : Finset ℕ),
       Q11 (n k) ∣ 4 * n K := by
   intro k hk
-  have hkEq : k = K := Finset.mem_singleton.mp hk
+  have hkEq : k = K := 𝓮.mp hk
   subst k
   exact Q160 (n K)
 lemma Q374
@@ -9472,10 +9433,10 @@ lemma Q374
     ∀ k ∈ ({K, j} : Finset ℕ),
       Q11 (n k) ∣ 4 * n K := by
   intro k hk
-  rcases Finset.mem_insert.mp hk with hkEq | hk
+  rcases 𝕨.mp hk with hkEq | hk
   · subst k
     exact Q160 (n K)
-  · have hkEq : k = j := Finset.mem_singleton.mp hk
+  · have hkEq : k = j := 𝓮.mp hk
     subst k
     rw [hj]
     have heven : Even (2 * n K) := ⟨n K, by ring⟩
@@ -9499,9 +9460,9 @@ theorem Q203
     have htwoM : 2 * n ∣ M := by dsimp [M]; exact ⟨2, by ring⟩
     have htwoG : 2 * n ∣ g := by
       dsimp [g]
-      exact Nat.dvd_gcd htwoM hd
-    have hgpos : 0 < g := Nat.gcd_pos_of_pos_left P (by dsimp [M]; omega)
-    have := Nat.le_of_dvd hgpos htwoG
+      exact 𝓸 htwoM hd
+    have hgpos : 0 < g := 𝒪 P (by dsimp [M]; omega)
+    have := 𝒿 hgpos htwoG
     change g < n at hglt
     omega
   obtain ⟨X, r, v, hPX, hXbound, hX, hv, hrpos, hrlt, hnear⟩ :=
@@ -9510,41 +9471,40 @@ theorem Q203
   · refine ⟨X, r, v, hPX, hXbound, hX, hv, hrpos, hrlt, hrne, ?_⟩
     omega
   · have hrEq : r = n := not_ne_iff.mp hrne
-    have hgpos : 0 < g := Nat.gcd_pos_of_pos_left P (by dsimp [g, M]; omega)
-    have hgM : g ∣ M := Nat.gcd_dvd_left M P
-    have hgP : g ∣ P := Nat.gcd_dvd_right M P
+    have hgpos : 0 < g := 𝒪 P (by dsimp [g, M]; omega)
+    have hgM : g ∣ M := 𝒸 M P
+    have hgP : g ∣ P := 𝒹 M P
     have hgn : g ∣ n := by
       rw [← hrEq]
       have hrmod : r = X % M := by
         obtain ⟨z, hz⟩ := hv
         rw [hX, hz, show 2 * n * (z + z) = M * z by
-          dsimp [M]; ring,
-          Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt]
+          dsimp [M]; ring, 𝓈, 𝒴]
         exact hrlt.trans (by dsimp [M]; omega)
       rw [hrmod]
       have hgX : g ∣ X := dvd_trans hgP hPX
       have hgTerm : g ∣ M * (X / M) := dvd_mul_of_dvd_left hgM _
-      have hx := Nat.mod_add_div X M
+      have hx := 𝓓 X M
       rw [← hx] at hgX
-      exact (Nat.dvd_add_iff_left hgTerm).mpr hgX
+      exact (𝔇 hgTerm).mpr hgX
     let q := M / g
     let P' := P / g
     let a := n / g
     let k := a + 1
     have hMFactor : g * q = M := by
       dsimp [q]
-      exact Nat.mul_div_cancel' hgM
+      exact 𝒰 hgM
     have hPFactor : g * P' = P := by
       dsimp [P']
-      exact Nat.mul_div_cancel' hgP
+      exact 𝒰 hgP
     have hnFactor : g * a = n := by
       dsimp [a]
-      exact Nat.mul_div_cancel' hgn
+      exact 𝒰 hgn
     have hqpos : 0 < q := by
       dsimp [q]
-      exact Nat.div_pos (Nat.gcd_le_left P (by dsimp [M]; omega)) hgpos
+      exact 𝓢 (𝓏 P (by dsimp [M]; omega)) hgpos
     have hcop : P'.Coprime q := by
-      have hc := Nat.coprime_div_gcd_div_gcd (m := M) (n := P) hgpos
+      have hc := 𝓅 (m := M) (n := P) hgpos
       exact hc.symm
     have hkpos : 0 < k := by dsimp [k]; exact Nat.succ_pos a
     have hklt : k < q := by
@@ -9554,18 +9514,17 @@ theorem Q203
           _ = 4 * n := rfl
           _ = 4 * (g * a) := by rw [hnFactor]
           _ = g * (4 * a) := by ring
-      have hqeq' : q = 4 * a := Nat.mul_left_cancel hgpos hqeq
+      have hqeq' : q = 4 * a := 𝔊 hgpos hqeq
       dsimp [k]
       omega
-    obtain ⟨u, huq, hu⟩ :=
-      Nat.exists_mul_mod_eq_of_coprime k hcop (Nat.ne_of_gt hqpos)
-    have hkmod : k % q = k := Nat.mod_eq_of_lt hklt
+    obtain ⟨u, huq, hu⟩ := 𝓾 k hcop (𝒶 hqpos)
+    have hkmod : k % q = k := 𝒴 hklt
     rw [hkmod] at hu
     let r' := g * k
     let X' := P * u
     have hr'mod : r' = X' % M := by
       dsimp [r', X']
-      rw [← hPFactor, ← hMFactor, mul_assoc, Nat.mul_mod_mul_left, hu]
+      rw [← hPFactor, ← hMFactor, mul_assoc, 𝔨, hu]
     have hr'eq : r' = n + g := by dsimp [r', k]; rw [← hnFactor]; ring
     have hr'pos : 0 < r' := by rw [hr'eq]; omega
     have hr'lt : r' < 2 * n := by
@@ -9575,23 +9534,22 @@ theorem Q203
     let z := X' / M
     let v' := X' / (2 * n)
     have hdecomp : X' = r' + (2 * n) * (z * 2) := by
-      have hx := Nat.mod_add_div X' M
+      have hx := 𝓓 X' M
       rw [← hr'mod] at hx
       calc
         X' = r' + M * (X' / M) := hx.symm
         _ = r' + (2 * n) * (z * 2) := by dsimp [M, z]; ring
     have hv' : v' = z * 2 := by
       dsimp [v']
-      rw [hdecomp, Nat.add_mul_div_left r' (z * 2) (by omega : 0 < 2 * n),
-        Nat.div_eq_of_lt hr'lt]
+      rw [hdecomp, 𝕦 r' (z * 2) (by omega : 0 < 2 * n), 𝕽 hr'lt]
       simp
     have hPne : P ≠ 0 := by
       intro hP0
       apply hndvd
       rw [hP0]
       exact dvd_zero _
-    have hPpos : 0 < P := Nat.pos_of_ne_zero hPne
-    have hqM : q ≤ M := Nat.div_le_self M g
+    have hPpos : 0 < P := 𝔑 hPne
+    have hqM : q ≤ M := 𝓫 M g
     have hX'bound : X' < (4 * n) * P := by
       dsimp [X', M] at hqM ⊢
       nlinarith
@@ -9603,7 +9561,7 @@ theorem Q203
     · rw [hr'eq]
       omega
     · have hdist : r'.dist n = g := by
-        rw [hr'eq, Nat.dist_eq_sub_of_le_right (by omega)]
+        rw [hr'eq, 𝒲 (by omega)]
         omega
       rw [hdist]
 end OMAH1Research
@@ -9612,9 +9570,9 @@ open Real goldenRatio
 open scoped BigOperators
 private lemma Q255 {a b : ℕ} (hab : a ≤ b) :
     (φ⁻¹ : ℝ) ^ b ≤ (φ⁻¹ : ℝ) ^ a := by
-  have hr0 : 0 ≤ (φ⁻¹ : ℝ) := inv_nonneg.mpr Real.goldenRatio_pos.le
+  have hr0 : 0 ≤ (φ⁻¹ : ℝ) := inv_nonneg.mpr 𝒯.le
   have hrle : (φ⁻¹ : ℝ) ≤ 1 :=
-    (inv_le_one₀ Real.goldenRatio_pos).mpr Real.one_lt_goldenRatio.le
+    (inv_le_one₀ 𝒯).mpr 𝒩.le
   exact pow_le_pow_of_le_one hr0 hrle hab
 theorem Q202
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k) (hmono : StrictMono n)
@@ -9667,11 +9625,11 @@ theorem Q202
   have hWpos : 0 < W := by dsimp [W]; omega
   have hηpos : 0 < η := by
     dsimp [η]
-    exact sub_pos.mpr (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+    exact sub_pos.mpr (inv_lt_one_of_one_lt₀ 𝒩)
   have haN : a < n K := by dsimp [a]; omega
   have hWr : a < r := by
     rcases lt_or_gt_of_ne hrne with hrn | hnr
-    · rw [Nat.dist_eq_sub_of_le hrn.le] at hdist
+    · rw [𝒻 hrn.le] at hdist
       dsimp [a]
       omega
     · dsimp [a]
@@ -9680,19 +9638,19 @@ theorem Q202
     rcases lt_or_gt_of_ne hrne with hrn | hnr
     · dsimp [a]
       omega
-    · rw [Nat.dist_eq_sub_of_le_right hnr.le] at hdist
+    · rw [𝒲 hnr.le] at hdist
       dsimp [a]
       omega
   have hrUpper : r ≤ n K + a := by
     rcases le_total r (n K) with hrn | hnr
     · omega
-    · rw [Nat.dist_eq_sub_of_le_right hnr] at hdist
+    · rw [𝒲 hnr] at hdist
       dsimp [a]
       omega
   have hsRWindow : n K + a - r < a + 1 + a := by
     rcases le_total r (n K) with hrn | hnr
     · rw [show n K + a - r = a + (n K - r) by omega]
-      rw [Nat.dist_eq_sub_of_le hrn] at hdist
+      rw [𝒻 hrn] at hdist
       dsimp [a]
       omega
     · have : n K + a - r ≤ a := by omega
@@ -9720,9 +9678,9 @@ theorem Q202
   have htwoB : 2 * n K ≤ Bval := by
     have hWge : 2 ≤ W := by dsimp [W, a]; omega
     have hWtwo : 2 ≤ W ^ 8 :=
-      (show 2 ≤ 2 ^ 8 by norm_num).trans (Nat.pow_le_pow_left hWge 8)
+      (show 2 ≤ 2 ^ 8 by norm_num).trans (𝓃 hWge 8)
     dsimp [Bval]
-    simpa [mul_comm] using Nat.mul_le_mul_left (n K) hWtwo
+    simpa [mul_comm] using 𝒦 (n K) hWtwo
   by_cases hdouble : ∃ j, K < j ∧ n j = 2 * n K
   · obtain ⟨j, hKj, hj⟩ := hdouble
     have hjG : j < G := by
@@ -9733,7 +9691,7 @@ theorem Q202
     have hKB : K ∈ Block := by simp [Block]
     have hBlockUpper : ∀ k ∈ Block, k < G := by
       intro k hk
-      simp only [Block, Finset.mem_insert, Finset.mem_singleton] at hk
+      simp only [Block, 𝕨, 𝓮] at hk
       rcases hk with rfl | rfl
       · exact hKG
       · exact hjG
@@ -9826,7 +9784,7 @@ theorem Q202
       intro j hKj hjG hjB hj
       exact hdouble ⟨j, hKj, hj⟩
     have hrmod : r = X % (2 * n K) := by
-      rw [hX, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hrlt]
+      rw [hX, 𝓈, 𝒴 hrlt]
     have htarget := Q177
       (n K) a a X r (hpos K) haN haN hrmod hWr hrW
     have hcoeff (m : ℕ) :
@@ -9840,14 +9798,14 @@ theorem Q202
       dsimp [z]
       exact sub_ne_zero.mpr (by simpa [hcoeff] using htarget.2.1)
     have hzone : (1 : ℝ) ≤ |(z : ℝ)| := by
-      have hi := Int.one_le_abs hz
+      have hi := 𝕊 hz
       exact_mod_cast hi
     have hηone : η ≤ 1 := by
       dsimp [η]
-      have : 0 ≤ (φ⁻¹ : ℝ) := inv_nonneg.mpr Real.goldenRatio_pos.le
+      have : 0 ≤ (φ⁻¹ : ℝ) := inv_nonneg.mpr 𝒯.le
       linarith
     have hsingleLower : η ≤
-        |∑ s ∈ Finset.range 1,
+        |∑ s ∈ 𝒞 1,
           ((Q4 n Block
                 (n K - a + a + s + X) -
             Q4 n Block
@@ -9928,14 +9886,14 @@ theorem Q355 (q : ℕ) :
   let C : ℝ := 2 * Q13 * A * r⁻¹
   let g : ℕ → ℝ := fun w =>
     C * ((w + 1 : ℕ) : ℝ) ^ 40 * r ^ (w + 1)
-  have hrpos : 0 < r := by dsimp [r]; exact inv_pos.mpr Real.goldenRatio_pos
+  have hrpos : 0 < r := by dsimp [r]; exact inv_pos.mpr 𝒯
   have hr0 : 0 ≤ r := hrpos.le
   have hr1 : r < 1 := by
     dsimp [r]
-    exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact inv_lt_one_of_one_lt₀ 𝒩
   have hg : Tendsto g atTop (𝓝 0) := by
     have hbase := tendsto_pow_const_mul_const_pow_of_lt_one 40 hr0 hr1
-    have hshift := hbase.comp (Filter.tendsto_add_atTop_nat 1)
+    have hshift := hbase.comp (𝓎 1)
     have hconst := hshift.const_mul C
     simpa [g, mul_assoc] using hconst
   apply squeeze_zero
@@ -9984,14 +9942,14 @@ theorem Q329 (q : ℕ) (T : ℝ) :
     Q19 T * A ^ 2 * r⁻¹
   let g : ℕ → ℝ := fun w =>
     C * ((w + 1 : ℕ) : ℝ) ^ 80 * r ^ (w + 1)
-  have hrpos : 0 < r := by dsimp [r]; exact inv_pos.mpr Real.goldenRatio_pos
+  have hrpos : 0 < r := by dsimp [r]; exact inv_pos.mpr 𝒯
   have hr0 : 0 ≤ r := hrpos.le
   have hr1 : r < 1 := by
     dsimp [r]
-    exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact inv_lt_one_of_one_lt₀ 𝒩
   have hg : Tendsto g atTop (𝓝 0) := by
     have hbase := tendsto_pow_const_mul_const_pow_of_lt_one 80 hr0 hr1
-    have hshift := hbase.comp (Filter.tendsto_add_atTop_nat 1)
+    have hshift := hbase.comp (𝓎 1)
     have hconst := hshift.const_mul C
     simpa [g, mul_assoc] using hconst
   apply squeeze_zero
@@ -10066,10 +10024,10 @@ theorem Q267
   let B : ℝ := (5184 : ℝ) * q ^ 2 * (1 - c⁻¹)⁻¹
   have hA : 0 ≤ A := by dsimp [A]; positivity
   have hp4 : Tendsto (fun w : ℕ => (w : ℝ) ^ 4) atTop atTop :=
-    (Filter.tendsto_pow_atTop (α := ℝ) (by norm_num)).comp
+    (𝓲 (α := ℝ) (by norm_num)).comp
       (tendsto_natCast_atTop_atTop (R := ℝ))
   have hp5 : Tendsto (fun w : ℕ => (w : ℝ) ^ 5) atTop atTop :=
-    (Filter.tendsto_pow_atTop (α := ℝ) (by norm_num)).comp
+    (𝓲 (α := ℝ) (by norm_num)).comp
       (tendsto_natCast_atTop_atTop (R := ℝ))
   filter_upwards [eventually_ge_atTop 1,
     hp4.eventually_gt_atTop (7 ^ 4 * A),
@@ -10113,7 +10071,7 @@ theorem Q220
   have hε : 0 < ε := by dsimp [ε]; positivity
   have hη : 0 < η := by
     dsimp [η]
-    exact sub_pos.mpr (inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio)
+    exact sub_pos.mpr (inv_lt_one_of_one_lt₀ 𝒩)
   have hevent : ∀ᶠ w : ℕ in atTop,
       2 ≤ w ∧
       (let a := 3 * w
@@ -10150,13 +10108,12 @@ theorem Q220
   have h6cube : 6 ≤ w ^ 3 := by
     calc
       6 ≤ 2 ^ 3 := by norm_num
-      _ ≤ w ^ 3 := Nat.pow_le_pow_left hw 3
+      _ ≤ w ^ 3 := 𝓃 hw 3
   have h6four : 6 * w ≤ w ^ 4 := by
     calc
-      6 * w ≤ w ^ 3 * w := Nat.mul_le_mul_right w h6cube
+      6 * w ≤ w ^ 3 * w := 𝒱 w h6cube
       _ = w ^ 4 := by ring
-  have hfourEight : w ^ 4 < w ^ 8 :=
-    Nat.pow_lt_pow_right (by omega) (by norm_num)
+  have hfourEight : w ^ 4 < w ^ 8 := 𝔧 (by omega) (by norm_num)
   have hsmall : 6 * w < n K :=
     (h6four.trans_lt hfourEight).trans_le hlow
   have hgltN : (4 * n K).gcd (Q12 n K) < n K :=
@@ -10188,7 +10145,7 @@ theorem Q220
           (by simpa [Qpos, W] using hdG)
     have huppA : n K ≤ (a + 1) ^ 8 := by
       have hwa : w + 1 ≤ a + 1 := by dsimp [a]; omega
-      exact hupp.trans (Nat.pow_le_pow_left hwa 8)
+      exact hupp.trans (𝓃 hwa 8)
     have hUpperWindow : Q59 n K a q ≤
         Q3 q a :=
       Q125
@@ -10233,52 +10190,51 @@ end OMAH1Research
 namespace OMAH1Research
 theorem Q359
     (g A W : ℕ) (hg : 0 < g) :
-    ((Finset.range W).filter fun s => g ∣ A + s).card ≤ W / g + 1 := by
+    ((𝒞 W).filter fun s => g ∣ A + s).card ≤ W / g + 1 := by
   classical
-  let S := (Finset.range W).filter fun s => g ∣ A + s
+  let S := (𝒞 W).filter fun s => g ∣ A + s
   let f : ℕ → ℕ := fun s => s / g
-  have hmap : Set.MapsTo f (S : Set ℕ) (Finset.range (W / g + 1) : Set ℕ) := by
+  have hmap : 𝕯 f (S : Set ℕ) (𝒞 (W / g + 1) : Set ℕ) := by
     intro s hs
-    have hsW : s < W := Finset.mem_range.mp (Finset.mem_filter.mp hs).1
-    apply Finset.mem_range.mpr
+    have hsW : s < W := 𝒢.mp (𝒜.mp hs).1
+    apply 𝒢.mpr
     change s / g < W / g + 1
-    have hdiv : s / g ≤ W / g :=
-      Nat.div_le_div_right (Nat.le_of_lt hsW)
-    exact Nat.lt_succ_of_le hdiv
-  have hinj : Set.InjOn f (S : Set ℕ) := by
+    have hdiv : s / g ≤ W / g := 𝓰 (𝔍 hsW)
+    exact 𝕵 hdiv
+  have hinj : 𝔾 f (S : Set ℕ) := by
     intro s hs t ht heq
-    have hsD : g ∣ A + s := (Finset.mem_filter.mp hs).2
-    have htD : g ∣ A + t := (Finset.mem_filter.mp ht).2
+    have hsD : g ∣ A + s := (𝒜.mp hs).2
+    have htD : g ∣ A + t := (𝒜.mp ht).2
     rcases le_total s t with hst | hts
     · have hdiffD : g ∣ t - s := by
         have hsub : (A + t) - (A + s) = t - s := by omega
         rw [← hsub]
-        exact Nat.dvd_sub htD hsD
-      have hsmod : s % g < g := Nat.mod_lt s hg
-      have htmod : t % g < g := Nat.mod_lt t hg
-      have hsdecomp := Nat.mod_add_div s g
-      have htdecomp := Nat.mod_add_div t g
+        exact 𝓩 htD hsD
+      have hsmod : s % g < g := 𝔐 s hg
+      have htmod : t % g < g := 𝔐 t hg
+      have hsdecomp := 𝓓 s g
+      have htdecomp := 𝓓 t g
       have hdiffLt : t - s < g := by
         dsimp [f] at heq
         rw [heq] at hsdecomp
         omega
-      have hzero := Nat.eq_zero_of_dvd_of_lt hdiffD hdiffLt
+      have hzero := 𝓵 hdiffD hdiffLt
       omega
     · have hdiffD : g ∣ s - t := by
         have hsub : (A + s) - (A + t) = s - t := by omega
         rw [← hsub]
-        exact Nat.dvd_sub hsD htD
-      have hsmod : s % g < g := Nat.mod_lt s hg
-      have htmod : t % g < g := Nat.mod_lt t hg
-      have hsdecomp := Nat.mod_add_div s g
-      have htdecomp := Nat.mod_add_div t g
+        exact 𝓩 hsD htD
+      have hsmod : s % g < g := 𝔐 s hg
+      have htmod : t % g < g := 𝔐 t hg
+      have hsdecomp := 𝓓 s g
+      have htdecomp := 𝓓 t g
       have hdiffLt : s - t < g := by
         dsimp [f] at heq
         rw [heq] at hsdecomp
         omega
-      have hzero := Nat.eq_zero_of_dvd_of_lt hdiffD hdiffLt
+      have hzero := 𝓵 hdiffD hdiffLt
       omega
-  have hc := Finset.card_le_card_of_injOn f hmap hinj
+  have hc := 𝔃 f hmap hinj
   simpa [S] using hc
 end OMAH1Research
 namespace OMAH1Research
@@ -10286,33 +10242,32 @@ open scoped BigOperators
 theorem Q370
     (m p A W R : ℕ) (hm : 0 < m) :
     let g := m.gcd p
-    (∑ _s ∈ (Finset.range W).filter fun s => g ∣ A + s,
+    (∑ _s ∈ (𝒞 W).filter fun s => g ∣ A + s,
       (R / (m / g) + 1)) ≤
       (W / g + 1) * (R / (m / g) + 1) := by
   let g := m.gcd p
-  have hg : 0 < g := Nat.gcd_pos_of_pos_left p hm
+  have hg : 0 < g := 𝒪 p hm
   have hc := Q359 g A W hg
   calc
-    (∑ _s ∈ (Finset.range W).filter fun s => g ∣ A + s,
+    (∑ _s ∈ (𝒞 W).filter fun s => g ∣ A + s,
       (R / (m / g) + 1)) =
-        ((Finset.range W).filter fun s => g ∣ A + s).card *
+        ((𝒞 W).filter fun s => g ∣ A + s).card *
           (R / (m / g) + 1) := by simp
-    _ ≤ (W / g + 1) * (R / (m / g) + 1) :=
-      Nat.mul_le_mul_right _ hc
+    _ ≤ (W / g + 1) * (R / (m / g) + 1) := 𝒱 _ hc
 theorem Q235
     (m p A W R : ℕ) (hm : 0 < m)
     (hgW : m.gcd p ≤ W) :
-    ((∑ _s ∈ (Finset.range W).filter fun s => m.gcd p ∣ A + s,
+    ((∑ _s ∈ (𝒞 W).filter fun s => m.gcd p ∣ A + s,
       (R / (m / m.gcd p) + 1) : ℕ) : ℝ) ≤
       2 * (R : ℝ) * W / m + 2 * (W : ℝ) / m.gcd p := by
   let g := m.gcd p
   let q := m / g
-  have hg : 0 < g := Nat.gcd_pos_of_pos_left p hm
-  have hgm : g ∣ m := Nat.gcd_dvd_left m p
-  have hq : 0 < q := Nat.div_pos (Nat.gcd_le_left p hm) hg
+  have hg : 0 < g := 𝒪 p hm
+  have hgm : g ∣ m := 𝒸 m p
+  have hq : 0 < q := 𝓢 (𝓏 p hm) hg
   have hsumNat := Q370 m p A W R hm
   have hsumCast :
-      ((∑ s ∈ (Finset.range W).filter fun s => g ∣ A + s,
+      ((∑ s ∈ (𝒞 W).filter fun s => g ∣ A + s,
         (R / q + 1) : ℕ) : ℝ) ≤
       ((W / g + 1) * (R / q + 1) : ℕ) := by
     exact_mod_cast hsumNat
@@ -10320,15 +10275,15 @@ theorem Q235
       (W : ℝ) / g + 1 := by
     push_cast
     gcongr
-    exact Nat.cast_div_le
+    exact 𝔈
   have htermCast : ((R / q + 1 : ℕ) : ℝ) ≤
       (R : ℝ) * g / m + 1 := by
     push_cast
-    have hdiv : ((R / q : ℕ) : ℝ) ≤ (R : ℝ) / q := Nat.cast_div_le
+    have hdiv : ((R / q : ℕ) : ℝ) ≤ (R : ℝ) / q := 𝔈
     have hqcast : (q : ℝ) = (m : ℝ) / g := by
       dsimp [q, g]
       rw [Nat.cast_div hgm]
-      exact_mod_cast (Nat.ne_of_gt hg)
+      exact_mod_cast (𝒶 hg)
     rw [hqcast] at hdiv
     have hmg : (0 : ℝ) < g := by exact_mod_cast hg
     have hmm : (0 : ℝ) < m := by exact_mod_cast hm
@@ -10348,7 +10303,7 @@ theorem Q235
   have htermNonneg : 0 ≤ (R : ℝ) * g / m + 1 := by positivity
   have hcountNonneg : 0 ≤ ((W / g + 1 : ℕ) : ℝ) := by positivity
   calc
-    ((∑ _s ∈ (Finset.range W).filter fun s => m.gcd p ∣ A + s,
+    ((∑ _s ∈ (𝒞 W).filter fun s => m.gcd p ∣ A + s,
       (R / (m / m.gcd p) + 1) : ℕ) : ℝ) ≤
         ((W / g + 1) * (R / q + 1) : ℕ) := by
           simpa [g, q] using hsumCast
@@ -10361,8 +10316,8 @@ theorem Q235
     _ ≤ (2 * (W : ℝ) / g) * ((R : ℝ) * g / m + 1) :=
       mul_le_mul_of_nonneg_right hcountTwo htermNonneg
     _ = 2 * (R : ℝ) * W / m + 2 * (W : ℝ) / g := by
-      have hgreal : (g : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hg)
-      have hmreal : (m : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
+      have hgreal : (g : ℝ) ≠ 0 := by exact_mod_cast (𝒶 hg)
+      have hmreal : (m : ℝ) ≠ 0 := by exact_mod_cast (𝒶 hm)
       field_simp [hgreal, hmreal]
 end OMAH1Research
 namespace OMAH1Research
@@ -10377,18 +10332,18 @@ theorem Q264
       (R / (Q2 n u /
         (Q2 n u).gcd p) + 1)) =
     ∑ j ∈ Q0 K H,
-      ((∑ _s ∈ (Finset.range W).filter fun s =>
+      ((∑ _s ∈ (𝒞 W).filter fun s =>
           (n j).gcd p ∣ A + s,
           (R / (n j / (n j).gcd p) + 1)) +
-       (∑ _s ∈ (Finset.range W).filter fun s =>
+       (∑ _s ∈ (𝒞 W).filter fun s =>
           (n j).gcd p ∣ A + X + s,
           (R / (n j / (n j).gcd p) + 1))) *
         (if (n j).gcd p ≤ W then 1 else 0) := by
   classical
   unfold Q50
-  rw [Finset.sum_filter]
+  rw [𝔒]
   unfold Q18
-  rw [Finset.sum_filter]
+  rw [𝔒]
   unfold Q56
   let F : ((ℕ × ℕ) × Bool) → ℕ := fun u =>
     if (Q2 n u).gcd p ∣ Q16 A X u then
@@ -10397,28 +10352,26 @@ theorem Q264
       else 0
     else 0
   change (∑ u ∈ ((Q0 K H).product
-      (Finset.range W)).product Finset.univ, F u) = _
+      (𝒞 W)).product 𝓑, F u) = _
   calc
     (∑ u ∈ ((Q0 K H).product
-        (Finset.range W)).product Finset.univ, F u) =
-      ∑ js ∈ (Q0 K H).product (Finset.range W),
-        ∑ b ∈ (Finset.univ : Finset Bool), F (js, b) :=
-          Finset.sum_product _ _ F
+        (𝒞 W)).product 𝓑, F u) =
+      ∑ js ∈ (Q0 K H).product (𝒞 W),
+        ∑ b ∈ (𝓑 : Finset Bool), F (js, b) := 𝓨 _ _ F
     _ = ∑ j ∈ Q0 K H,
-        ∑ s ∈ Finset.range W,
-          ∑ b ∈ (Finset.univ : Finset Bool), F ((j, s), b) :=
-      Finset.sum_product _ _ _
+        ∑ s ∈ 𝒞 W,
+          ∑ b ∈ (𝓑 : Finset Bool), F ((j, s), b) := 𝓨 _ _ _
     _ = _ := by
-      apply Finset.sum_congr rfl
+      apply 𝒳 rfl
       intro j hj
       by_cases hg : (n j).gcd p ≤ W
       · simp [F, hg, Q2, Q16,
           add_assoc, add_comm, add_left_comm]
-        rw [Finset.sum_add_distrib]
+        rw [𝓙]
         congr 1
-        · rw [← Finset.sum_filter]
+        · rw [← 𝔒]
           simp
-        · rw [← Finset.sum_filter]
+        · rw [← 𝔒]
           simp
       · simp [F, hg, Q2]
 theorem Q335
@@ -10435,15 +10388,14 @@ theorem Q335
   calc
     _ ≤ ∑ j ∈ Q0 K H,
         (4 * (R : ℝ) * W / n j + 4 * W) := by
-      apply Finset.sum_le_sum
+      apply 𝓊
       intro j hj
       by_cases hgW : (n j).gcd p ≤ W
       · have hleft := Q235
           (n j) p A W R (hpos j) hgW
         have hright := Q235
           (n j) p (A + X) W R (hpos j) hgW
-        have hgpos : 0 < (n j).gcd p :=
-          Nat.gcd_pos_of_pos_left p (hpos j)
+        have hgpos : 0 < (n j).gcd p := 𝒪 p (hpos j)
         have hWg : (W : ℝ) / (n j).gcd p ≤ W := by
           have hgOne : (1 : ℝ) ≤ (n j).gcd p := by exact_mod_cast hgpos
           have hWnonneg : (0 : ℝ) ≤ W := by positivity
@@ -10472,7 +10424,7 @@ theorem Q335
     _ = 4 * (R : ℝ) * W *
           (∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)) +
         4 * W * (Q0 K H).card := by
-      rw [Finset.sum_add_distrib, Finset.mul_sum]
+      rw [𝓙, 𝓚]
       simp
       ring_nf
 end OMAH1Research
@@ -10480,8 +10432,8 @@ namespace OMAH1Research
 open scoped BigOperators
 def Q53 (G H L sR : ℕ) :
     Finset ((ℕ × ℕ) × Bool) :=
-  (((Finset.Ico G H).product ({L, sR} : Finset ℕ)).product
-    (Finset.univ : Finset Bool))
+  (((𝒬 G H).product ({L, sR} : Finset ℕ)).product
+    (𝓑 : Finset Bool))
 theorem Q275
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k)
     (G H L sR p R : ℕ) (hp : 0 < p) :
@@ -10489,8 +10441,8 @@ theorem Q275
       (R / (Q2 n u /
         (Q2 n u).gcd p) + 1) : ℕ) : ℝ) ≤
       4 * ((R : ℝ) * p *
-        (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)) +
-        (Finset.Ico G H).card) := by
+        (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)) +
+        (𝒬 G H).card) := by
   classical
   let cost : ((ℕ × ℕ) × Bool) → ℕ := fun u =>
     R / (Q2 n u /
@@ -10500,52 +10452,52 @@ theorem Q275
     intro u
     dsimp [cost, upper]
     rw [Q198 R (Q2 n u) p]
-    · apply Nat.add_le_add_right
-      apply Nat.div_le_div_right
-      exact Nat.mul_le_mul_left R (Nat.gcd_le_right _ hp)
+    · apply 𝒷
+      apply 𝓰
+      exact 𝒦 R (𝕼 _ hp)
     · exact hpos u.1.1
   have hnat : (∑ u ∈ Q53 G H L sR, cost u) ≤
-      4 * ∑ j ∈ Finset.Ico G H, upper j := by
+      4 * ∑ j ∈ 𝒬 G H, upper j := by
     calc
       (∑ u ∈ Q53 G H L sR, cost u) ≤
           ∑ u ∈ Q53 G H L sR, upper u.1.1 := by
-            apply Finset.sum_le_sum
+            apply 𝓊
             intro u hu
             exact hpoint u
       _ = ({L, sR} : Finset ℕ).card * 2 *
-          ∑ j ∈ Finset.Ico G H, upper j := by
-            simp [Q53, Finset.sum_product]
+          ∑ j ∈ 𝒬 G H, upper j := by
+            simp [Q53, 𝓨]
             simp_rw [← mul_assoc]
-            rw [← Finset.mul_sum]
-      _ ≤ 4 * ∑ j ∈ Finset.Ico G H, upper j := by
+            rw [← 𝓚]
+      _ ≤ 4 * ∑ j ∈ 𝒬 G H, upper j := by
         have hc : ({L, sR} : Finset ℕ).card ≤ 2 := by
-          simpa using Finset.card_insert_le L ({sR} : Finset ℕ)
+          simpa using č L ({sR} : Finset ℕ)
         have hc2 : ({L, sR} : Finset ℕ).card * 2 ≤ 4 := by omega
-        exact Nat.mul_le_mul_right _ hc2
+        exact 𝒱 _ hc2
   have hcast :
       (((∑ u ∈ Q53 G H L sR, cost u) : ℕ) : ℝ) ≤
-        (4 * ∑ j ∈ Finset.Ico G H, upper j : ℕ) := by
+        (4 * ∑ j ∈ 𝒬 G H, upper j : ℕ) := by
     exact_mod_cast hnat
   have hsum := Q88
-    (Finset.Ico G H) n (fun j hj => hpos j) (R * p)
+    (𝒬 G H) n (fun j hj => hpos j) (R * p)
   dsimp [cost] at hcast
   calc
     ((∑ u ∈ Q53 G H L sR,
       (R / (Q2 n u /
         (Q2 n u).gcd p) + 1) : ℕ) : ℝ) ≤
-        ((4 * ∑ j ∈ Finset.Ico G H, upper j : ℕ) : ℝ) := hcast
-    _ = 4 * (((∑ j ∈ Finset.Ico G H, upper j) : ℕ) : ℝ) := by
+        ((4 * ∑ j ∈ 𝒬 G H, upper j : ℕ) : ℝ) := hcast
+    _ = 4 * (((∑ j ∈ 𝒬 G H, upper j) : ℕ) : ℝ) := by
       push_cast
       ring
     _ ≤ 4 * (((R * p : ℕ) : ℝ) *
-        (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)) +
-        (Finset.Ico G H).card) := by
+        (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)) +
+        (𝒬 G H).card) := by
       apply mul_le_mul_of_nonneg_left
       · simpa [upper] using hsum
       · norm_num
     _ = 4 * ((R : ℝ) * p *
-        (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)) +
-        (Finset.Ico G H).card) := by
+        (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)) +
+        (𝒬 G H).card) := by
       push_cast
       ring
 end OMAH1Research
@@ -10556,9 +10508,9 @@ lemma Q145
     (hz : Odd z) :
     g ∣ A := by
   have hcop : (2 ^ s).Coprime z :=
-    (Nat.coprime_two_left.mpr hz).pow_left s
-  have hgd : g ∣ (A * 2 ^ s).gcd (A * z) := Nat.dvd_gcd hgp hgz
-  rw [Nat.gcd_mul_left, hcop.gcd_eq_one, mul_one] at hgd
+    (𝔪.mpr hz).pow_left s
+  have hgd : g ∣ (A * 2 ^ s).gcd (A * z) := 𝓸 hgp hgz
+  rw [𝔙, hcop.gcd_eq_one, mul_one] at hgd
   exact hgd
 end OMAH1Research
 namespace OMAH1Research
@@ -10567,39 +10519,38 @@ theorem Q309
     Q26 n R (n + (2 * n) * v) =
       if Even n ∨ Even v then 1 else -1 := by
   unfold Q26
-  rw [Finset.sum_eq_single 0]
+  rw [𝓭 0]
   · simp only [pow_zero, mul_one]
     unfold Q5
     by_cases hen : Even n
     · simp only [hen, if_pos, true_or]
-      rw [show n + 2 * n * v = n + (2 * n) * v by rfl,
-        Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (by omega)]
+      rw [show n + 2 * n * v = n + (2 * n) * v by rfl, 𝓈, 𝒴 (by omega)]
       simp
     · simp only [hen, false_or]
       by_cases hev : Even v
       · obtain ⟨z, hz⟩ := hev
         have hev' : Even v := ⟨z, hz⟩
         have heq : n + 2 * n * v = n + (4 * n) * z := by rw [hz]; ring
-        rw [heq, Nat.add_mul_mod_self_left]
-        rw [Nat.mod_eq_of_lt (show n < 4 * n by omega)]
+        rw [heq, 𝓈]
+        rw [𝒴 (show n < 4 * n by omega)]
         simp [hev']
-      · have hov : Odd v := Nat.not_even_iff_odd.mp hev
+      · have hov : Odd v := 𝓇.mp hev
         obtain ⟨z, hz⟩ := hov
         have heq : n + 2 * n * v = 3 * n + (4 * n) * z := by
           rw [hz]
           ring
-        rw [heq, Nat.add_mul_mod_self_left]
-        rw [Nat.mod_eq_of_lt (show 3 * n < 4 * n by omega)]
+        rw [heq, 𝓈]
+        rw [𝒴 (show 3 * n < 4 * n by omega)]
         simp [hev, show 3 * n ≠ n by omega]
   · intro j hj hjne
     apply Q32
     intro hdvd
-    have hjpos : 0 < j := Nat.pos_of_ne_zero hjne
+    have hjpos : 0 < j := 𝔑 hjne
     have htwoPow : 2 ∣ 2 ^ j := by
-      simpa using Nat.pow_dvd_pow 2 hjpos
+      simpa using 𝖀 2 hjpos
     have hfactor : n + (2 * n) * v = n * (1 + 2 * v) := by ring
     have hpowDvd : 2 ^ j ∣ 1 + 2 * v := by
-      apply (Nat.mul_dvd_mul_iff_left hn).mp
+      apply (𝓦 hn).mp
       rw [hfactor] at hdvd
       exact hdvd
     have htwoOdd : 2 ∣ 1 + 2 * v := htwoPow.trans hpowDvd
@@ -10626,7 +10577,7 @@ theorem Q210
     have hdvd' : n ∣ (n - W + t) + (2 * n) * v := by
       simpa [add_assoc] using hdvd
     have hnBase : n ∣ n - W + t :=
-      (Nat.dvd_add_iff_left hnPeriod).mpr hdvd'
+      (𝔇 hnPeriod).mpr hdvd'
     exact Q166 n _ (by omega) (by omega)
       (by omega) hnBase
 theorem Q130
@@ -10692,20 +10643,20 @@ theorem Q134
   have htwo : 0 < 2 * n := by omega
   have hdpos : 0 < d := by
     dsimp [d]
-    exact Nat.gcd_pos_of_pos_left P htwo
-  have hdTwo : d ∣ 2 * n := by dsimp [d]; exact Nat.gcd_dvd_left _ _
-  have hdP : d ∣ P := by dsimp [d]; exact Nat.gcd_dvd_right _ _
+    exact 𝒪 P htwo
+  have hdTwo : d ∣ 2 * n := by dsimp [d]; exact 𝒸 _ _
+  have hdP : d ∣ P := by dsimp [d]; exact 𝒹 _ _
   have hfac : d * q = 2 * n := by
     dsimp [q]
-    exact Nat.mul_div_cancel' hdTwo
+    exact 𝒰 hdTwo
   have hqodd : Odd q := by simpa [q, d] using hodd
   have hqthree : 3 ≤ q := by simpa [q, d] using hthree
   have hdEven : Even d := by
-    apply Nat.not_odd_iff_even.mp
+    apply 𝕥.mp
     intro hdOdd
     have hprodOdd : Odd (d * q) := hdOdd.mul hqodd
     rw [hfac] at hprodOdd
-    exact (Nat.not_odd_iff_even.mpr ⟨n, by ring⟩) hprodOdd
+    exact (𝕥.mpr ⟨n, by ring⟩) hprodOdd
   obtain ⟨d0, hd0⟩ := hdEven
   let k := (q - 1) / 2
   have hkpos : 0 < k := by dsimp [k]; omega
@@ -10714,19 +10665,18 @@ theorem Q134
   let P' := P / d
   have hPfac : d * P' = P := by
     dsimp [P']
-    exact Nat.mul_div_cancel' hdP
+    exact 𝒰 hdP
   have hcop : P'.Coprime q := by
-    have hc := Nat.coprime_div_gcd_div_gcd (m := 2 * n) (n := P) hdpos
+    have hc := 𝓅 (m := 2 * n) (n := P) hdpos
     exact hc.symm
-  obtain ⟨u, huq, hu⟩ :=
-    Nat.exists_mul_mod_eq_of_coprime k hcop (Nat.ne_of_gt hqpos)
-  have hkmod : k % q = k := Nat.mod_eq_of_lt hklt
+  obtain ⟨u, huq, hu⟩ := 𝓾 k hcop (𝒶 hqpos)
+  have hkmod : k % q = k := 𝒴 hklt
   rw [hkmod] at hu
   let r := d * k
   let X := P * u
   have hrmod : r = X % (2 * n) := by
     dsimp [r, X]
-    rw [← hPfac, ← hfac, mul_assoc, Nat.mul_mod_mul_left, hu]
+    rw [← hPfac, ← hfac, mul_assoc, 𝔨, hu]
   have hrpos : 0 < r := mul_pos hdpos hkpos
   have hqform : q = 2 * k + 1 := by
     obtain ⟨a, ha⟩ := hqodd
@@ -10739,7 +10689,7 @@ theorem Q134
   have hrn : r < n := by omega
   let v := X / (2 * n)
   have hdecomp : X = r + (2 * n) * v := by
-    have hx := Nat.mod_add_div X (2 * n)
+    have hx := 𝓓 X (2 * n)
     rw [← hrmod] at hx
     simpa [v] using hx.symm
   have hPpos : 0 < P := by
@@ -10749,12 +10699,12 @@ theorem Q134
     simp only [hPzero, Nat.gcd_zero_right] at hqthree
     rw [Nat.div_self htwo] at hqthree
     omega
-  have hqle : q ≤ 2 * n := Nat.div_le_self _ _
+  have hqle : q ≤ 2 * n := 𝓫 _ _
   have hXbound : X < (2 * n) * P := by
     dsimp [X]
     calc
-      P * u < P * q := Nat.mul_lt_mul_of_pos_left huq hPpos
-      _ ≤ P * (2 * n) := Nat.mul_le_mul_left P hqle
+      P * u < P * q := 𝔔 huq hPpos
+      _ ≤ P * (2 * n) := 𝒦 P hqle
       _ = (2 * n) * P := by ring
   have hdist : 2 * (n - r) = d := by omega
   exact ⟨X, r, v, ⟨u, rfl⟩, hXbound, hdecomp,
@@ -10773,21 +10723,21 @@ theorem Q341
   let q := a / g
   have hgpos : 0 < g := by
     dsimp [g]
-    exact Nat.gcd_pos_of_pos_left b ha
-  have hga : g ∣ a := by dsimp [g]; exact Nat.gcd_dvd_left _ _
+    exact 𝒪 b ha
+  have hga : g ∣ a := by dsimp [g]; exact 𝒸 _ _
   have hfac : g * q = a := by
     dsimp [q]
-    exact Nat.mul_div_cancel' hga
+    exact 𝒰 hga
   obtain ⟨z, hz⟩ := htwoG
   have hqeven : q = 2 * z := by
     have heq : g * q = g * (2 * z) := by
       calc
         g * q = a := hfac
         _ = 2 * b.gcd a * z := hz
-        _ = g * (2 * z) := by dsimp [g]; rw [Nat.gcd_comm b a]; ring
-    exact Nat.mul_left_cancel hgpos heq
+        _ = g * (2 * z) := by dsimp [g]; rw [𝕙 b a]; ring
+    exact 𝔊 hgpos heq
   have : Even q := ⟨z, by rw [hqeven]; ring⟩
-  exact (Nat.not_even_iff_odd.mpr (by simpa [q, g] using hodd)) this
+  exact (𝓇.mpr (by simpa [q, g] using hodd)) this
 theorem Q201
     (P n : ℕ) (hP : 0 < P) (hn : 0 < n)
     (hodd : Odd (Q11 n /
@@ -10807,8 +10757,8 @@ theorem Q201
     · exact ⟨2, by ring⟩
   have horderTwo : Q15 (2 * n) ≤
       Q15 (Q11 n) := by
-    have hfac := (Nat.factorization_le_iff_dvd
-      (by omega : 2 * n ≠ 0) (Nat.ne_of_gt hsharpPos)).mpr htwoDvd
+    have hfac := (𝓘
+      (by omega : 2 * n ≠ 0) (𝒶 hsharpPos)).mpr htwoDvd
     exact hfac 2
   apply Q148 (2 * n) P (by omega) hP
   exact horderTwo.trans horderSharp
@@ -10822,19 +10772,18 @@ theorem Q132
   have hoddTwo := Q201
     P n hP hn hodd
   refine ⟨hoddTwo, ?_⟩
-  have hqpos : 0 < (2 * n) / (2 * n).gcd P :=
-    Nat.div_pos (Nat.gcd_le_left P (by omega))
-      (Nat.gcd_pos_of_pos_left P (by omega))
+  have hqpos : 0 < (2 * n) / (2 * n).gcd P := 𝓢 (𝓏 P (by omega))
+      (𝒪 P (by omega))
   have hqne : (2 * n) / (2 * n).gcd P ≠ 1 := by
     intro heq
     have hgEq : (2 * n).gcd P = 2 * n := by
-      have hgd : (2 * n).gcd P ∣ 2 * n := Nat.gcd_dvd_left _ _
-      have hfac := Nat.mul_div_cancel' hgd
+      have hgd : (2 * n).gcd P ∣ 2 * n := 𝒸 _ _
+      have hfac := 𝒰 hgd
       rw [heq, mul_one] at hfac
       exact hfac
     have htwoP : 2 * n ∣ P := by
       rw [← hgEq]
-      exact Nat.gcd_dvd_right _ _
+      exact 𝒹 _ _
     exact Q187
       P n hn hnew hodd htwoP
   obtain ⟨z, hz⟩ := hoddTwo
@@ -10844,26 +10793,26 @@ theorem Q307
     (4 * n).gcd P ∣ 2 * (2 * n).gcd P := by
   have hleft : (4 * n).gcd P ∣ 2 * (2 * n) := by
     rw [show 2 * (2 * n) = 4 * n by ring]
-    exact Nat.gcd_dvd_left _ _
+    exact 𝒸 _ _
   have hright : (4 * n).gcd P ∣ 2 * P :=
-    dvd_mul_of_dvd_right (Nat.gcd_dvd_right (4 * n) P) 2
-  have hg := Nat.dvd_gcd hleft hright
-  simpa [Nat.gcd_mul_left, mul_assoc] using hg
+    dvd_mul_of_dvd_right (𝒹 (4 * n) P) 2
+  have hg := 𝓸 hleft hright
+  simpa [𝔙, mul_assoc] using hg
 end OMAH1Research
 namespace OMAH1Research
 open scoped BigOperators
 def Q75
     (q a b c d : ℕ) : Finset ℕ :=
-  (Finset.range q).filter fun t =>
+  (𝒞 q).filter fun t =>
     (¬q ∣ b + a * t) ∧ (¬q ∣ d + c * t)
 theorem Q152
     (q a b c d : ℕ) (hq : 3 ≤ q)
     (ha : q.gcd a = 1) (hc : q.gcd c = 1) :
     q - 2 ≤ (Q75 q a b c d).card := by
   classical
-  let B₁ := (Finset.range q).filter fun t => q ∣ b + a * t
-  let B₂ := (Finset.range q).filter fun t => q ∣ d + c * t
-  let B := (Finset.range q).filter fun t =>
+  let B₁ := (𝒞 q).filter fun t => q ∣ b + a * t
+  let B₂ := (𝒞 q).filter fun t => q ∣ d + c * t
+  let B := (𝒞 q).filter fun t =>
     q ∣ b + a * t ∨ q ∣ d + c * t
   have hB₁ : B₁.card ≤ 1 := by
     dsimp [B₁]
@@ -10873,15 +10822,15 @@ theorem Q152
     exact Q91 d c q (by omega) hc
   have hBunion : B = B₁ ∪ B₂ := by
     dsimp [B, B₁, B₂]
-    rw [← Finset.filter_or]
+    rw [← 𝕮]
   have hB : B.card ≤ 2 := by
     rw [hBunion]
-    exact (Finset.card_union_le _ _).trans (by omega)
-  have hpartition := Finset.card_filter_add_card_filter_not
-    (s := Finset.range q)
+    exact (𝔡 _ _).trans (by omega)
+  have hpartition := 𝔢
+    (s := 𝒞 q)
     (fun t => q ∣ b + a * t ∨ q ∣ d + c * t)
   have hsafe :
-      ((Finset.range q).filter fun t =>
+      ((𝒞 q).filter fun t =>
         ¬(q ∣ b + a * t ∨ q ∣ d + c * t)) =
         Q75 q a b c d := by
     ext t
@@ -10899,9 +10848,8 @@ theorem Q85
   have hp : 0 < (4 * n) * 2 ^ V := by positivity
   have horderP : V ≤ Q15 ((4 * n) * 2 ^ V) := by
     unfold Q15
-    rw [Nat.factorization_mul (by positivity : 4 * n ≠ 0)
-      (by positivity : 2 ^ V ≠ 0), Finsupp.add_apply,
-      Nat.factorization_pow]
+    rw [𝓜 (by positivity : 4 * n ≠ 0)
+      (by positivity : 2 ^ V ≠ 0), Finsupp.add_apply, 𝕞]
     simp only [Finsupp.smul_apply, smul_eq_mul, Q114]
     omega
   exact Q148 m ((4 * n) * 2 ^ V)
@@ -10919,10 +10867,10 @@ def Q44
 lemma Q389 {g a b : ℕ} (ha : g ∣ a) (hb : g ∣ b) :
     g ∣ a.dist b := by
   rcases le_total a b with hab | hba
-  · rw [Nat.dist_eq_sub_of_le hab]
-    exact Nat.dvd_sub hb ha
-  · rw [Nat.dist_eq_sub_of_le_right hba]
-    exact Nat.dvd_sub ha hb
+  · rw [𝒻 hab]
+    exact 𝓩 hb ha
+  · rw [𝒲 hba]
+    exact 𝓩 ha hb
 theorem Q136
     (m n D w s X scale v : ℕ)
     (_hn : 0 < n) (hD : w < D) (hs : s < 2 * w + 1)
@@ -10935,7 +10883,7 @@ theorem Q136
   let g := m.gcd (scale * n)
   have hgStep : g ∣ scale * n := by
     dsimp [g]
-    exact Nat.gcd_dvd_right _ _
+    exact 𝒹 _ _
   have hgScaleCenter : g ∣ scale * (D + X) := by
     rw [hX, show scale * (n * (2 * v + 1)) =
       (scale * n) * (2 * v + 1) by ring]
@@ -10945,27 +10893,24 @@ theorem Q136
     dvd_mul_of_dvd_right hcomp' scale
   have hdiff : (D - w + s + X).dist (D + X) = s.dist w := by
     rcases le_total s w with hsw | hws
-    · rw [Nat.dist_eq_sub_of_le (by omega : D - w + s + X ≤ D + X),
-        Nat.dist_eq_sub_of_le hsw]
+    · rw [𝒻 (by omega : D - w + s + X ≤ D + X), 𝒻 hsw]
       omega
-    · rw [Nat.dist_eq_sub_of_le_right (by omega : D + X ≤ D - w + s + X),
-        Nat.dist_eq_sub_of_le_right hws]
+    · rw [𝒲 (by omega : D + X ≤ D - w + s + X), 𝒲 hws]
       omega
   have hgScaleDist : g ∣ scale * (s.dist w) := by
     have hd := Q389 hgScaleComp hgScaleCenter
-    rw [Nat.dist_mul_left, hdiff] at hd
+    rw [𝓺, hdiff] at hd
     exact hd
-  have hdistPos : 0 < s.dist w := Nat.dist_pos_of_ne hoff
-  have hgLe : g ≤ scale * (s.dist w) :=
-    Nat.le_of_dvd (mul_pos hscale hdistPos) hgScaleDist
+  have hdistPos : 0 < s.dist w := 𝓪 hoff
+  have hgLe : g ≤ scale * (s.dist w) := 𝒿 (mul_pos hscale hdistPos) hgScaleDist
   have hdistLe : s.dist w ≤ w := by
     rcases le_total s w with hsw | hws
-    · rw [Nat.dist_eq_sub_of_le hsw]
+    · rw [𝒻 hsw]
       omega
-    · rw [Nat.dist_eq_sub_of_le_right hws]
+    · rw [𝒲 hws]
       omega
   have : g ≤ scale * w :=
-    hgLe.trans (Nat.mul_le_mul_left scale hdistLe)
+    hgLe.trans (𝒦 scale hdistLe)
   dsimp [g] at this
   omega
 theorem Q321
@@ -10983,7 +10928,7 @@ theorem Q321
     exfalso
     exact Q136
       m n D w s X scale v hn hD hs hroot hscale hcomp hoff hlarge
-  · have hsideFalse : side = false := Bool.eq_false_of_not_eq_true hside
+  · have hsideFalse : side = false := 𝓗 hside
     refine ⟨hsideFalse, ?_⟩
     intro hgD
     let g := m.gcd (scale * n)
@@ -10992,20 +10937,17 @@ theorem Q321
     have hgDist : g ∣ s.dist w := by
       have hEq : (D - w + s).dist D = s.dist w := by
         rcases le_total s w with hsw | hws
-        · rw [Nat.dist_eq_sub_of_le (by omega : D - w + s ≤ D),
-            Nat.dist_eq_sub_of_le hsw]
+        · rw [𝒻 (by omega : D - w + s ≤ D), 𝒻 hsw]
           omega
-        · rw [Nat.dist_eq_sub_of_le_right (by omega : D ≤ D - w + s),
-            Nat.dist_eq_sub_of_le_right hws]
+        · rw [𝒲 (by omega : D ≤ D - w + s), 𝒲 hws]
           omega
       rw [← hEq]
       exact Q389 hcomp' hgD
-    have hgLe : g ≤ s.dist w :=
-      Nat.le_of_dvd (Nat.dist_pos_of_ne hoff) hgDist
+    have hgLe : g ≤ s.dist w := 𝒿 (𝓪 hoff) hgDist
     have hdistLe : s.dist w ≤ w := by
       rcases le_total s w with hsw | hws
-      · rw [Nat.dist_eq_sub_of_le hsw]; omega
-      · rw [Nat.dist_eq_sub_of_le_right hws]; omega
+      · rw [𝒻 hsw]; omega
+      · rw [𝒲 hws]; omega
     have : g ≤ w := hgLe.trans hdistLe
     dsimp [g] at this
     nlinarith
@@ -11022,32 +10964,32 @@ theorem Q185
   let E := D - w + s
   have hgpos : 0 < g := by
     dsimp [g]
-    exact Nat.gcd_pos_of_pos_left (scale * n) (by omega)
-  have hgM : g ∣ m := by dsimp [g]; exact Nat.gcd_dvd_left _ _
+    exact 𝒪 (scale * n) (by omega)
+  have hgM : g ∣ m := by dsimp [g]; exact 𝒸 _ _
   have hfac : m = g * q := by
     dsimp [q]
-    exact (Nat.mul_div_cancel' hgM).symm
+    exact (𝒰 hgM).symm
   have hEpos : 0 < E := by dsimp [E]; omega
   have hcompE : g ∣ E := by simpa [g, E] using hcomp
   have hEle : E ≤ D + w := by dsimp [E]; omega
   have hgLtTwoD : g < 2 * D := by
-    have hgE := Nat.le_of_dvd hEpos hcompE
+    have hgE := 𝒿 hEpos hcompE
     omega
   have hEneD : E ≠ D := by
     intro heq
     apply hincompat
     simpa [g, E, heq] using hcompE
-  have hdistPos : 0 < E.dist D := Nat.dist_pos_of_ne hEneD
+  have hdistPos : 0 < E.dist D := 𝓪 hEneD
   have hdistLe : E.dist D ≤ w := by
     dsimp [E]
     rcases le_total s w with hsw | hws
-    · rw [Nat.dist_eq_sub_of_le (by omega : D - w + s ≤ D)]
+    · rw [𝒻 (by omega : D - w + s ≤ D)]
       omega
-    · rw [Nat.dist_eq_sub_of_le_right (by omega : D ≤ D - w + s)]
+    · rw [𝒲 (by omega : D ≤ D - w + s)]
       omega
   have hgScaleN : g ∣ scale * n := by
     dsimp [g]
-    exact Nat.gcd_dvd_right _ _
+    exact 𝒹 _ _
   have hQpos : 0 < Q := by
     rw [hQ] at hn
     exact Nat.pos_of_mul_pos_right hn
@@ -11058,14 +11000,14 @@ theorem Q185
       (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right hcompE Q) scale)
   have hgDist : g ∣ scale * Q * (E.dist D) := by
     rcases le_total E D with hED | hDE
-    · rw [Nat.dist_eq_sub_of_le hED, Nat.mul_sub_left_distrib]
-      exact Nat.dvd_sub hgScaleQD hgScaleQE
-    · rw [Nat.dist_eq_sub_of_le_right hDE, Nat.mul_sub_left_distrib]
-      exact Nat.dvd_sub hgScaleQE hgScaleQD
+    · rw [𝒻 hED, 𝕒]
+      exact 𝓩 hgScaleQD hgScaleQE
+    · rw [𝒲 hDE, 𝕒]
+      exact 𝓩 hgScaleQE hgScaleQD
   have hgBound : g ≤ scale * Q * w := by
-    have hle := Nat.le_of_dvd
+    have hle := 𝒿
       (mul_pos (mul_pos hscale hQpos) hdistPos) hgDist
-    exact hle.trans (Nat.mul_le_mul_left (scale * Q) hdistLe)
+    exact hle.trans (𝒦 (scale * Q) hdistLe)
   by_contra hnot
   have hqB : q ≤ B := by simpa [q, g] using Nat.not_lt.mp hnot
   have hQlt : Q < 2 * q := by
@@ -11074,18 +11016,17 @@ theorem Q185
       exact Nat.mul_lt_mul_of_pos_right hgLtTwoD (by
         have hqpos : 0 < q := by
           dsimp [q, g]
-          exact Nat.div_pos (Nat.gcd_le_left (scale * n) (by omega)) hgpos
+          exact 𝓢 (𝓏 (scale * n) (by omega)) hgpos
         exact hqpos)
     rw [hQ] at hm
     nlinarith
   have hQle : Q ≤ 2 * B := by omega
   have hmBound : m ≤ 2 * scale * B ^ 2 * w := calc
     m = g * q := hfac
-    _ ≤ (scale * Q * w) * B :=
-      Nat.mul_le_mul hgBound hqB
+    _ ≤ (scale * Q * w) * B := 𝓂 hgBound hqB
     _ ≤ (scale * (2 * B) * w) * B := by
-      exact Nat.mul_le_mul_right B
-        (Nat.mul_le_mul_right w (Nat.mul_le_mul_left scale hQle))
+      exact 𝒱 B
+        (𝒱 w (𝒦 scale hQle))
     _ = 2 * scale * B ^ 2 * w := by ring
   omega
 theorem Q270
@@ -11104,14 +11045,14 @@ theorem Q270
         m n V (by omega) hn horder
   have hgpos : 0 < g := by
     dsimp [g, p]
-    exact Nat.gcd_pos_of_pos_left _ (by omega)
-  have hgM : g ∣ m := by dsimp [g]; exact Nat.gcd_dvd_left _ _
+    exact 𝒪 _ (by omega)
+  have hgM : g ∣ m := by dsimp [g]; exact 𝒸 _ _
   have hfac : m = g * q := by
     dsimp [q]
-    exact (Nat.mul_div_cancel' hgM).symm
+    exact (𝒰 hgM).symm
   have hqne : q ≠ 1 := by
     intro hq
-    have hgleD : g ≤ D := Nat.le_of_dvd hDpos (by simpa [g, p] using hcomp)
+    have hgleD : g ≤ D := 𝒿 hDpos (by simpa [g, p] using hcomp)
     rw [hfac, hq, mul_one] at hm
     omega
   refine ⟨by simpa [q, g, p] using hodd, ?_⟩
@@ -11119,7 +11060,7 @@ theorem Q270
   change 3 ≤ q
   have hqpos : 0 < q := by
     dsimp [q, g, p]
-    exact Nat.div_pos (Nat.gcd_le_left _ (by omega)) hgpos
+    exact 𝓢 (𝓏 _ (by omega)) hgpos
   omega
 theorem Q261
     (m n V v : ℕ) (hm : n < m) (hn : 0 < n)
@@ -11136,15 +11077,15 @@ theorem Q261
         m n V (by omega) hn horder
   have hgpos : 0 < g := by
     dsimp [g, p]
-    exact Nat.gcd_pos_of_pos_left _ (by omega)
-  have hgM : g ∣ m := by dsimp [g]; exact Nat.gcd_dvd_left _ _
+    exact 𝒪 _ (by omega)
+  have hgM : g ∣ m := by dsimp [g]; exact 𝒸 _ _
   have hfac : m = g * q := by
     dsimp [q]
-    exact (Nat.mul_div_cancel' hgM).symm
+    exact (𝒰 hgM).symm
   have hqne : q ≠ 1 := by
     intro hq
     have hgp : g ∣ n * 2 ^ (V + 2) := by
-      have hg := Nat.gcd_dvd_right m p
+      have hg := 𝒹 m p
       have hpEq : p = n * 2 ^ (V + 2) := by
         dsimp [p]
         rw [pow_succ, pow_succ]
@@ -11156,13 +11097,13 @@ theorem Q261
       Q145
         g n (V + 2) (2 * v + 1) hgp hgo hOdd
     rw [hfac, hq, mul_one] at hm
-    exact (not_le_of_gt hm) (Nat.le_of_dvd hn hgn)
+    exact (not_le_of_gt hm) (𝒿 hn hgn)
   refine ⟨by simpa [q, g, p] using hodd, ?_⟩
   obtain ⟨z, hz⟩ := hodd
   change 3 ≤ q
   have hqpos : 0 < q := by
     dsimp [q, g, p]
-    exact Nat.div_pos (Nat.gcd_le_left _ (by omega)) hgpos
+    exact 𝓢 (𝓏 _ (by omega)) hgpos
   omega
 theorem Q239
     (m n D Q V t : ℕ) (hm : 0 < m) (hnD : n = Q * D)
@@ -11176,14 +11117,14 @@ theorem Q239
   let u := D / g
   have hgpos : 0 < g := by
     dsimp [g, p]
-    exact Nat.gcd_pos_of_pos_left _ hm
+    exact 𝒪 _ hm
   have hgm : m = g * q := by
     dsimp [q]
-    exact (Nat.mul_div_cancel' (by dsimp [g]; exact Nat.gcd_dvd_left _ _)).symm
+    exact (𝒰 (by dsimp [g]; exact 𝒸 _ _)).symm
   have hgD : g ∣ D := by simpa [g, p] using hcomp
   have hD : D = g * u := by
     dsimp [u]
-    exact (Nat.mul_div_cancel' hgD).symm
+    exact (𝒰 hgD).symm
   have hDp : D ∣ p := by
     dsimp [p]
     rw [hnD]
@@ -11212,12 +11153,12 @@ theorem Q226
   let q := m / g
   have hgpos : 0 < g := by
     dsimp [g, p]
-    exact Nat.gcd_pos_of_pos_left _ hm
+    exact 𝒪 _ hm
   have hgm : m = g * q := by
     dsimp [q]
-    exact (Nat.mul_div_cancel' (by dsimp [g]; exact Nat.gcd_dvd_left _ _)).symm
+    exact (𝒰 (by dsimp [g]; exact 𝒸 _ _)).symm
   have hgp : g ∣ n * 2 ^ (V + 2) := by
-    have hg := Nat.gcd_dvd_right m p
+    have hg := 𝒹 m p
     have hpEq : p = n * 2 ^ (V + 2) := by
       dsimp [p]
       rw [pow_succ, pow_succ]
@@ -11231,7 +11172,7 @@ theorem Q226
   let u := n / g
   have hn : n = g * u := by
     dsimp [u]
-    exact (Nat.mul_div_cancel' hgn).symm
+    exact (𝒰 hgn).symm
   have hnp : n ∣ p := ⟨4 * 2 ^ V, by dsimp [p]; ring⟩
   have hcop : q.Coprime u := by
     dsimp [q, u, g, p]
@@ -11253,7 +11194,7 @@ namespace OMAH1Research
 open scoped BigOperators
 def Q52
     (z Q scale root : ℕ) : Finset ℕ :=
-  (Finset.range z).filter fun t =>
+  (𝒞 z).filter fun t =>
     (¬z ∣ root + scale * t) ∧
       (z.gcd Q = 1 → ¬z ∣ 1 + (scale * Q) * t)
 theorem Q260
@@ -11282,7 +11223,7 @@ theorem Q260
       z scale root scale root hz hscale hscale
 def Q33
     {r : ℕ} (p : Fin r → ℕ) (Q scale root : ℕ) : Finset ℕ :=
-  (Finset.range (∏ i, p i)).filter fun t =>
+  (𝒞 (∏ i, p i)).filter fun t =>
     ∀ i, t % p i ∈ Q52 (p i) Q scale root
 theorem Q227
     {r : ℕ} (p : Fin r → ℕ) (Q scale root : ℕ)
@@ -11291,35 +11232,34 @@ theorem Q227
     (∏ i, (Q52 (p i) Q scale root).card) ≤
       (Q33 p Q scale root).card := by
   classical
-  let S : Finset (Fin r) := Finset.univ
+  let S : Finset (Fin r) := 𝓑
   have hpne : ∀ i ∈ S, p i ≠ 0 := by
     intro i _
-    exact Nat.ne_of_gt (hp i)
-  have hpairS : Set.Pairwise S (fun i j => (p i).Coprime (p j)) := by
+    exact 𝒶 (hp i)
+  have hpairS : 𝖆 S (fun i j => (p i).Coprime (p j)) := by
     intro i _ j _ hij
     exact hpair i j hij
   let α := ∀ i : Fin r,
     {x // x ∈ Q52 (p i) Q scale root}
-  let crt (x : α) : ℕ :=
-    Nat.chineseRemainderOfFinset (fun i => (x i : ℕ)) p S hpne hpairS
+  let crt (x : α) : ℕ := 𝓐 (fun i => (x i : ℕ)) p S hpne hpairS
   have hcrt_lt (x : α) : crt x < ∏ i, p i := by
-    have h := Nat.chineseRemainderOfFinset_lt_prod
+    have h := 𝔮
       (fun i => (x i : ℕ)) p hpne hpairS
     simpa [crt, S] using h
   have hcrt_mod (x : α) (i : Fin r) : crt x % p i = (x i : ℕ) := by
     have hz : crt x ≡ (x i : ℕ) [MOD p i] :=
-      (Nat.chineseRemainderOfFinset
+      (𝓐
         (fun j => (x j : ℕ)) p S hpne hpairS).property i (by simp [S])
     have hxlt : (x i : ℕ) < p i :=
-      Finset.mem_range.mp (Finset.mem_filter.mp (x i).property).1
+      𝒢.mp (𝒜.mp (x i).property).1
     rw [Nat.ModEq] at hz
-    simpa [Nat.mod_eq_of_lt hxlt] using hz
+    simpa [𝒴 hxlt] using hz
   let f : α → {t // t ∈ Q33 p Q scale root} :=
-    fun x => ⟨crt x, Finset.mem_filter.mpr
-      ⟨Finset.mem_range.mpr (hcrt_lt x), fun i => by
+    fun x => ⟨crt x, 𝒜.mpr
+      ⟨𝒢.mpr (hcrt_lt x), fun i => by
         rw [hcrt_mod x i]
         exact (x i).property⟩⟩
-  have hf : Function.Injective f := by
+  have hf : 𝓱 f := by
     intro x y hxy
     funext i
     apply Subtype.ext
@@ -11330,9 +11270,9 @@ theorem Q227
       (x i : ℕ) = crt x % p i := hx.symm
       _ = crt y % p i := by rw [hcrt]
       _ = (y i : ℕ) := hy
-  have hcard := Fintype.card_le_of_injective f hf
-  simp only [Fintype.card_coe] at hcard
-  simpa [α, Fintype.card_pi, Q33] using hcard
+  have hcard := 𝔷 f hf
+  simp only [𝔖] at hcard
+  simpa [α, 𝕬, Q33] using hcard
 theorem Q207
     {r : ℕ} (p : Fin r → ℕ) (Q scale root : ℕ)
     (hp3 : ∀ i, 3 ≤ p i)
@@ -11343,9 +11283,9 @@ theorem Q207
   calc
     (∏ i, (p i - 2)) ≤
         ∏ i, (Q52 (p i) Q scale root).card := by
-      apply Finset.prod_le_prod
+      apply 𝕜
       · intro i hi
-        exact Nat.zero_le _
+        exact 𝔄 _
       · intro i hi
         exact Q260
           (p i) Q scale root (hp3 i) (hscale i)
@@ -11367,8 +11307,8 @@ theorem Q128
           (Q33 p Q scale root).card := by
   classical
   let e : Fin S.card ≃ {x // x ∈ S} :=
-    (Fin.castOrderIso (Fintype.card_coe S).symm).toEquiv.trans
-      (Fintype.equivFin {x // x ∈ S}).symm
+    (Fin.castOrderIso (𝔖 S).symm).toEquiv.trans
+      (𝕧 {x // x ∈ S}).symm
   let p : Fin S.card → ℕ := fun i => (e i : ℕ)
   have hpMem (i : Fin S.card) : p i ∈ S := (e i).property
   have hpPrime (i : Fin S.card) : (p i).Prime :=
@@ -11379,11 +11319,11 @@ theorem Q128
     have hne : p i ≠ 2 := by
       intro heq
       have heven : Even (p i) := by rw [heq]; norm_num
-      exact (Nat.not_even_iff_odd.mpr (hpOdd i)) heven
+      exact (𝓇.mpr (hpOdd i)) heven
     omega
   have hpPair : ∀ i j, i ≠ j → (p i).Coprime (p j) := by
     intro i j hij
-    apply (Nat.coprime_primes (hpPrime i) (hpPrime j)).mpr
+    apply (𝔳 (hpPrime i) (hpPrime j)).mpr
     intro hpij
     apply hij
     exact e.injective (Subtype.ext hpij)
@@ -11391,14 +11331,13 @@ theorem Q128
     calc
       (∏ i, p i) = ∏ x : {x // x ∈ S}, (x : ℕ) :=
         Equiv.prod_comp e (fun x : {x // x ∈ S} => (x : ℕ))
-      _ = ∏ z ∈ S, z := Finset.prod_coe_sort S (fun z => z)
+      _ = ∏ z ∈ S, z := 𝔀 S (fun z => z)
   have hprodSub : (∏ i, (p i - 2)) = ∏ z ∈ S, (z - 2) := by
     calc
       (∏ i, (p i - 2)) =
           ∏ x : {x // x ∈ S}, ((x : ℕ) - 2) :=
         Equiv.prod_comp e (fun x : {x // x ∈ S} => ((x : ℕ) - 2))
-      _ = ∏ z ∈ S, (z - 2) :=
-        Finset.prod_coe_sort S (fun z => z - 2)
+      _ = ∏ z ∈ S, (z - 2) := 𝔀 S (fun z => z - 2)
   have hsafe : (∏ i, (p i - 2)) ≤
       (Q33 p Q scale root).card :=
     Q207 p Q scale root hp3
@@ -11413,7 +11352,7 @@ theorem Q128
     have hne : z ≠ 2 := by
       intro heq
       have heven : Even z := by rw [heq]; norm_num
-      exact (Nat.not_even_iff_odd.mpr (hodd z hz)) heven
+      exact (𝓇.mpr (hodd z hz)) heven
     omega
   have hdensity := Q111 S hS3
   refine ⟨p, hprod, hp3, hpPair, honto, ?_⟩
@@ -11424,11 +11363,10 @@ theorem Q128
     _ = (S.card + 1) * (S.card + 2) *
         (∏ i, (p i - 2)) := by rw [hprodSub]
     _ ≤ (S.card + 1) * (S.card + 2) *
-        (Q33 p Q scale root).card :=
-      Nat.mul_le_mul_left _ hsafe
+        (Q33 p Q scale root).card := 𝒦 _ hsafe
 def Q64
     {r : ℕ} (p : Fin r → ℕ) (Q scale root T : ℕ) : Finset ℕ :=
-  ((Finset.range T).product
+  ((𝒞 T).product
     (Q33 p Q scale root)).image fun z =>
       z.2 + (∏ i, p i) * z.1
 lemma Q222
@@ -11438,23 +11376,22 @@ lemma Q222
       T * (Q33 p Q scale root).card := by
   classical
   unfold Q64
-  rw [Finset.card_image_of_injOn]
+  rw [𝕄]
   · simp
   · intro z hz w hw hzw
     have hzlt : z.2 < ∏ i, p i :=
-      Finset.mem_range.mp (Finset.mem_filter.mp
-        (Finset.mem_product.mp hz).2).1
+      𝒢.mp (𝒜.mp
+        (𝒥.mp hz).2).1
     have hwlt : w.2 < ∏ i, p i :=
-      Finset.mem_range.mp (Finset.mem_filter.mp
-        (Finset.mem_product.mp hw).2).1
+      𝒢.mp (𝒜.mp
+        (𝒥.mp hw).2).1
     have hrem := congrArg (fun x => x % (∏ i, p i)) hzw
-    simp only [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hzlt,
-      Nat.mod_eq_of_lt hwlt] at hrem
+    simp only [𝓈, 𝒴 hzlt, 𝒴 hwlt] at hrem
     have hblock : z.1 = w.1 := by
       change z.2 + (∏ i, p i) * z.1 =
         w.2 + (∏ i, p i) * w.1 at hzw
       rw [hrem] at hzw
-      exact Nat.mul_left_cancel hM (Nat.add_left_cancel hzw)
+      exact 𝔊 hM (𝕫 hzw)
     cases z
     cases w
     simp_all
@@ -11482,15 +11419,15 @@ theorem Q110
   have hSscale : ∀ z ∈ S, z.gcd scale = 1 := by
     intro z hz
     obtain ⟨q, hqQ, hqz⟩ := (Q66 Qmods z).mp hz
-    have hzd : z ∣ q := by simpa [hqz] using Nat.minFac_dvd q
-    exact (Nat.Coprime.of_dvd_left hzd (hQscale q hqQ)).gcd_eq_one
+    have hzd : z ∣ q := by simpa [hqz] using 𝔦 q
+    exact (𝔹 hzd (hQscale q hqQ)).gcd_eq_one
   obtain ⟨p, hprod, hp3, hpPair, honto, hsafeBound⟩ :=
     Q128
       S targetQ scale root hSprime hSodd hSscale
   let M := ∏ i, p i
   have hMpos : 0 < M := by
     dsimp [M]
-    apply Finset.prod_pos
+    apply 𝔸
     intro i hi
     exact lt_of_lt_of_le (by norm_num) (hp3 i)
   refine ⟨M, hMpos, hprod, ?_⟩
@@ -11499,13 +11436,13 @@ theorem Q110
       Q64 p targetQ scale root T ⊆
         Q23 C offset qmod step (T * M) := by
     intro t htRep
-    obtain ⟨z, hzProd, rfl⟩ := Finset.mem_image.mp htRep
-    have hzT := Finset.mem_range.mp (Finset.mem_product.mp hzProd).1
-    have hzSafe := (Finset.mem_product.mp hzProd).2
-    have hzData := Finset.mem_filter.mp hzSafe
-    apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_range.mpr ?_, ?_⟩
-    · have hzlt := Finset.mem_range.mp hzData.1
+    obtain ⟨z, hzProd, rfl⟩ := 𝓀.mp htRep
+    have hzT := 𝒢.mp (𝒥.mp hzProd).1
+    have hzSafe := (𝒥.mp hzProd).2
+    have hzData := 𝒜.mp hzSafe
+    apply 𝒜.mpr
+    refine ⟨𝒢.mpr ?_, ?_⟩
+    · have hzlt := 𝒢.mp hzData.1
       dsimp [M]
       nlinarith
     · intro u huC hbad
@@ -11516,11 +11453,11 @@ theorem Q110
       have hprimeS : prime ∈ S :=
         (Q66 Qmods prime).mpr ⟨q, hqQ, rfl⟩
       obtain ⟨i, hpi⟩ := honto prime hprimeS
-      have hsafeI := Finset.mem_filter.mp (hzData.2 i)
+      have hsafeI := 𝒜.mp (hzData.2 i)
       have hpM : p i ∣ M := by
         dsimp [M]
-        exact Finset.dvd_prod_of_mem p (by simp)
-      have hprimeDvd : prime ∣ q := Nat.minFac_dvd q
+        exact 𝕎 p (by simp)
+      have hprimeDvd : prime ∣ q := 𝔦 q
       by_cases hside : side u = true
       · have hform' : q ∣ root + scale * (z.2 + M * z.1) := by
           simpa [hside] using hform
@@ -11531,19 +11468,19 @@ theorem Q110
             scale * M * z.1 + (root + scale * z.2) by ring] at hd
           have htail : p i ∣ scale * M * z.1 :=
             dvd_mul_of_dvd_left (dvd_mul_of_dvd_right hpM scale) z.1
-          exact (Nat.dvd_add_iff_right htail).mpr hd
+          exact (𝓬 htail).mpr hd
         apply hsafeI.2.1
         have hzmod : z.2 ≡ z.2 % p i [MOD p i] :=
-          (Nat.mod_modEq z.2 (p i)).symm
+          (𝖅 z.2 (p i)).symm
         have hlin : root + scale * z.2 ≡
             root + scale * (z.2 % p i) [MOD p i] :=
-          (Nat.ModEq.refl root).add (hzmod.mul_left scale)
+          (𝔅 root).add (hzmod.mul_left scale)
         exact (hlin.dvd_iff dvd_rfl).mp hpbad
-      · have hsideFalse : side u = false := Bool.eq_false_of_not_eq_true hside
+      · have hsideFalse : side u = false := 𝓗 hside
         have hqCop : q.gcd targetQ = 1 := hlowCop hsideFalse
         have hpCop : (p i).gcd targetQ = 1 := by
           have hpq : p i ∣ q := by simpa [hpi] using hprimeDvd
-          exact (Nat.Coprime.of_dvd_left hpq hqCop).gcd_eq_one
+          exact (𝔹 hpq hqCop).gcd_eq_one
         have hform' : q ∣ 1 + (scale * targetQ) *
             (z.2 + M * z.1) := by simpa [hsideFalse] using hform
         have hpbad : p i ∣ 1 + (scale * targetQ) * z.2 := by
@@ -11556,18 +11493,18 @@ theorem Q110
           have htail : p i ∣ (scale * targetQ) * M * z.1 :=
             dvd_mul_of_dvd_left
               (dvd_mul_of_dvd_right hpM (scale * targetQ)) z.1
-          exact (Nat.dvd_add_iff_right htail).mpr hd
+          exact (𝓬 htail).mpr hd
         apply hsafeI.2.2 hpCop
         have hzmod : z.2 ≡ z.2 % p i [MOD p i] :=
-          (Nat.mod_modEq z.2 (p i)).symm
+          (𝖅 z.2 (p i)).symm
         have hlin : 1 + (scale * targetQ) * z.2 ≡
             1 + (scale * targetQ) * (z.2 % p i) [MOD p i] :=
-          (Nat.ModEq.refl 1).add (hzmod.mul_left (scale * targetQ))
+          (𝔅 1).add (hzmod.mul_left (scale * targetQ))
         exact (hlin.dvd_iff dvd_rfl).mp hpbad
-  have hcard := Finset.card_le_card hsubset
+  have hcard := 𝓁 hsubset
   have hrepCard := Q222
     p targetQ scale root T hMpos
-  have hbaseScaled := Nat.mul_le_mul_left T hsafeBound
+  have hbaseScaled := 𝒦 T hsafeBound
   calc
     2 * (T * M) = T * (2 * (∏ i, p i)) := by dsimp [M]; ring
     _ ≤ T * ((S.card + 1) * (S.card + 2) *
@@ -11579,8 +11516,7 @@ theorem Q110
       rw [hrepCard]
       ring
     _ ≤ (S.card + 1) * (S.card + 2) *
-        (Q23 C offset qmod step (T * M)).card :=
-      Nat.mul_le_mul_left _ hcard
+        (Q23 C offset qmod step (T * M)).card := 𝒦 _ hcard
 end OMAH1Research
 namespace OMAH1Research
 open scoped BigOperators
@@ -11588,20 +11524,20 @@ theorem Q131
     (n : ℕ → ℕ) (K H W A X p : ℕ) (S : Finset ((ℕ × ℕ) × Bool))
     (hsub : S ⊆ Q18 n K H W A X p)
     (hhigh : ∀ u ∈ S, W < (n u.1.1).gcd p) :
-    Set.InjOn (fun u : ((ℕ × ℕ) × Bool) => (u.1.1, u.2)) S := by
+    𝔾 (fun u : ((ℕ × ℕ) × Bool) => (u.1.1, u.2)) S := by
   intro u hu v hv huv
   have huComp := hsub hu
   have hvComp := hsub hv
-  have huBase := (Finset.mem_filter.mp huComp).1
-  have hvBase := (Finset.mem_filter.mp hvComp).1
-  have huSol := (Finset.mem_filter.mp huComp).2
-  have hvSol := (Finset.mem_filter.mp hvComp).2
+  have huBase := (𝒜.mp huComp).1
+  have hvBase := (𝒜.mp hvComp).1
+  have huSol := (𝒜.mp huComp).2
+  have hvSol := (𝒜.mp hvComp).2
   have hsu : u.1.2 < W :=
-    Finset.mem_range.mp
-      (Finset.mem_product.mp (Finset.mem_product.mp huBase).1).2
+    𝒢.mp
+      (𝒥.mp (𝒥.mp huBase).1).2
   have hsv : v.1.2 < W :=
-    Finset.mem_range.mp
-      (Finset.mem_product.mp (Finset.mem_product.mp hvBase).1).2
+    𝒢.mp
+      (𝒥.mp (𝒥.mp hvBase).1).2
   have hju : u.1.1 = v.1.1 :=
     congrArg (fun z : ℕ × Bool => z.1) huv
   have hbu : u.2 = v.2 :=
@@ -11620,8 +11556,8 @@ theorem Q131
               (A + u.1.2 + (if u.2 = true then X else 0)) =
                 v.1.2 - u.1.2 := by omega
         rw [← heq]
-        exact Nat.dvd_sub hvD huD
-      have hz := Nat.eq_zero_of_dvd_of_lt hd (by omega)
+        exact 𝓩 hvD huD
+      have hz := 𝓵 hd (by omega)
       omega
     · have hd : g ∣ u.1.2 - v.1.2 := by
         have heq :
@@ -11629,8 +11565,8 @@ theorem Q131
               (A + v.1.2 + (if u.2 = true then X else 0)) =
                 u.1.2 - v.1.2 := by omega
         rw [← heq]
-        exact Nat.dvd_sub huD hvD
-      have hz := Nat.eq_zero_of_dvd_of_lt hd (by omega)
+        exact 𝓩 huD hvD
+      have hz := 𝓵 hd (by omega)
       omega
   rcases u with ⟨⟨uj, us⟩, ub⟩
   rcases v with ⟨⟨vj, vs⟩, vb⟩
@@ -11651,14 +11587,14 @@ theorem Q284
         ((R : ℝ) * Z / n j + 1)) := by
   classical
   let f : ((ℕ × ℕ) × Bool) → ℕ × Bool := fun u => (u.1.1, u.2)
-  let T := (Q0 K H).product (Finset.univ : Finset Bool)
+  let T := (Q0 K H).product (𝓑 : Finset Bool)
   let upper : ℕ × Bool → ℝ := fun y => (R : ℝ) * Z / n y.1 + 1
   have hmap : S.image f ⊆ T := by
     intro y hy
-    obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hy
-    have huBase := (Finset.mem_filter.mp (hsub hu)).1
-    have hj := (Finset.mem_product.mp (Finset.mem_product.mp huBase).1).1
-    exact Finset.mem_product.mpr ⟨hj, Finset.mem_univ _⟩
+    obtain ⟨u, hu, rfl⟩ := 𝓀.mp hy
+    have huBase := (𝒜.mp (hsub hu)).1
+    have hj := (𝒥.mp (𝒥.mp huBase).1).1
+    exact 𝒥.mpr ⟨hj, 𝓳 _⟩
   have hinj := Q131
     n K H W A X p S hsub hhigh
   have hpoint : ∀ u ∈ S,
@@ -11670,8 +11606,7 @@ theorem Q284
     have hm : 0 < m := hpos u.1.1
     have hdiv := Q198 R m p hm
     have hcast : (((R * g) / m : ℕ) : ℝ) ≤ (R : ℝ) * g / m := by
-      have hc : (((R * g) / m : ℕ) : ℝ) ≤ ((R * g : ℕ) : ℝ) / m :=
-        Nat.cast_div_le
+      have hc : (((R * g) / m : ℕ) : ℝ) ≤ ((R * g : ℕ) : ℝ) / m := 𝔈
       push_cast at hc
       exact hc
     have hgZreal : (g : ℝ) ≤ Z := by exact_mod_cast hle u hu
@@ -11693,22 +11628,21 @@ theorem Q284
         ∑ u ∈ S, (((R / (Q2 n u /
           (Q2 n u).gcd p) + 1 : ℕ) : ℝ)) := by push_cast; rfl
     _ ≤ ∑ u ∈ S, upper (f u) := by
-      apply Finset.sum_le_sum
+      apply 𝓊
       intro u hu
       exact hpoint u hu
     _ = ∑ y ∈ S.image f, upper y := by
       symm
-      exact Finset.sum_image hinj
-    _ ≤ ∑ y ∈ T, upper y :=
-      Finset.sum_le_sum_of_subset_of_nonneg hmap (by
+      exact 𝕭 hinj
+    _ ≤ ∑ y ∈ T, upper y := 𝖛 hmap (by
         intro y hyT hyS
         dsimp [upper]
         positivity)
     _ = 2 * (∑ j ∈ Q0 K H,
         ((R : ℝ) * Z / n j + 1)) := by
-      simp [T, upper, Finset.sum_product]
-      rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl
+      simp [T, upper, 𝓨]
+      rw [𝓚]
+      apply 𝒳 rfl
       intro j hj
       ring
 theorem Q243
@@ -11723,13 +11657,13 @@ theorem Q243
       2 * (Q0 K H).card * ((R : ℝ) / B + 1) := by
   classical
   let f : ((ℕ × ℕ) × Bool) → ℕ × Bool := fun u => (u.1.1, u.2)
-  let T := (Q0 K H).product (Finset.univ : Finset Bool)
+  let T := (Q0 K H).product (𝓑 : Finset Bool)
   have hmap : S.image f ⊆ T := by
     intro y hy
-    obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hy
-    have huBase := (Finset.mem_filter.mp (hsub hu)).1
-    have hj := (Finset.mem_product.mp (Finset.mem_product.mp huBase).1).1
-    exact Finset.mem_product.mpr ⟨hj, Finset.mem_univ _⟩
+    obtain ⟨u, hu, rfl⟩ := 𝓀.mp hy
+    have huBase := (𝒜.mp (hsub hu)).1
+    have hj := (𝒥.mp (𝒥.mp huBase).1).1
+    exact 𝒥.mpr ⟨hj, 𝓳 _⟩
   have hinj := Q131
     n K H W A X p S hsub hhigh
   have hpoint : ∀ u ∈ S,
@@ -11741,7 +11675,7 @@ theorem Q243
     have hq : B < q := by simpa [q] using hred u hu
     have hqpos : (0 : ℝ) < q := by exact_mod_cast (lt_of_lt_of_le hB hq.le)
     have hBreal : (0 : ℝ) < B := by exact_mod_cast hB
-    have hc : (((R / q : ℕ) : ℝ)) ≤ (R : ℝ) / q := Nat.cast_div_le
+    have hc : (((R / q : ℕ) : ℝ)) ≤ (R : ℝ) / q := 𝔈
     have hmain : (((R / q + 1 : ℕ) : ℝ)) ≤ (R : ℝ) / B + 1 := by
       push_cast
       calc
@@ -11754,16 +11688,16 @@ theorem Q243
     simpa [q, Q2] using hmain
   have hcard : S.card ≤ 2 * (Q0 K H).card := by
     calc
-      S.card = (S.image f).card := (Finset.card_image_iff.mpr hinj).symm
-      _ ≤ T.card := Finset.card_le_card hmap
-      _ = 2 * (Q0 K H).card := by simp [T, Nat.mul_comm]
+      S.card = (S.image f).card := (𝔜.mpr hinj).symm
+      _ ≤ T.card := 𝓁 hmap
+      _ = 2 * (Q0 K H).card := by simp [T, 𝔵]
   calc
     ((∑ u ∈ S, (R / (Q2 n u /
       (Q2 n u).gcd p) + 1) : ℕ) : ℝ) =
         ∑ u ∈ S, (((R / (Q2 n u /
           (Q2 n u).gcd p) + 1 : ℕ) : ℝ)) := by push_cast; rfl
     _ ≤ ∑ _u ∈ S, ((R : ℝ) / B + 1) := by
-      apply Finset.sum_le_sum
+      apply 𝓊
       intro u hu
       exact hpoint u hu
     _ = S.card * ((R : ℝ) / B + 1) := by simp; ring
@@ -11795,13 +11729,12 @@ theorem Q246
           Q113 n K H W A X p w Z := by
   intro u hu
   simp only [Q106,
-    Q105, Q113,
-    Finset.mem_union, Finset.mem_filter]
+    Q105, Q113, 𝓧, 𝒜]
   by_cases hlo : (n u.1.1).gcd p ≤ W
   · exact Or.inl (Or.inl ⟨hu, hlo⟩)
   · by_cases hmid : (n u.1.1).gcd p ≤ Z
-    · exact Or.inl (Or.inr ⟨hu, Nat.lt_of_not_ge hlo, hmid⟩)
-    · exact Or.inr ⟨hu, Nat.lt_of_not_ge hmid⟩
+    · exact Or.inl (Or.inr ⟨hu, 𝕀 hlo, hmid⟩)
+    · exact Or.inr ⟨hu, 𝕀 hmid⟩
 theorem Q291
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k) (hmono : StrictMono n)
     (K H w D Q X V v R B : ℕ)
@@ -11846,13 +11779,12 @@ theorem Q291
       (∑ u ∈ Low, cost u) + (∑ u ∈ Mid, cost u) +
         ∑ u ∈ Exc, cost u := by
     calc
-      (∑ u ∈ O, cost u) ≤ ∑ u ∈ Low ∪ Mid ∪ Exc, cost u :=
-        Finset.sum_le_sum_of_subset hcover
+      (∑ u ∈ O, cost u) ≤ ∑ u ∈ Low ∪ Mid ∪ Exc, cost u := 𝓌 hcover
       _ ≤ (∑ u ∈ Low, cost u) + (∑ u ∈ Mid, cost u) +
           ∑ u ∈ Exc, cost u := by
-        have h1 := Finset.sum_union_inter (s₁ := Low ∪ Mid) (s₂ := Exc)
+        have h1 := 𝓹 (s₁ := Low ∪ Mid) (s₂ := Exc)
           (f := cost)
-        have h2 := Finset.sum_union_inter (s₁ := Low) (s₂ := Mid)
+        have h2 := 𝓹 (s₁ := Low) (s₂ := Mid)
           (f := cost)
         omega
   have hsplit : (((∑ u ∈ O, cost u) : ℕ) : ℝ) ≤
@@ -11863,13 +11795,13 @@ theorem Q291
   have hLowSub : Low ⊆ Q50
       n K H W A X p := by
     intro u hu
-    have huData := Finset.mem_filter.mp hu
+    have huData := 𝒜.mp hu
     have huOff := huData.1
-    have huComp := (Finset.mem_sdiff.mp huOff).1
-    exact Finset.mem_filter.mpr ⟨huComp, huData.2⟩
+    have huComp := (𝒽.mp huOff).1
+    exact 𝒜.mpr ⟨huComp, huData.2⟩
   have hLowNat : (∑ u ∈ Low, cost u) ≤
       ∑ u ∈ Q50 n K H W A X p,
-        cost u := Finset.sum_le_sum_of_subset hLowSub
+        cost u := 𝓌 hLowSub
   have hLowCast : (((∑ u ∈ Low, cost u) : ℕ) : ℝ) ≤
       ((∑ u ∈ Q50 n K H W A X p,
         cost u : ℕ) : ℝ) := by exact_mod_cast hLowNat
@@ -11882,13 +11814,13 @@ theorem Q291
     exact hLowCast.trans (by simpa [cost] using hLowBound)
   have hMidSub : Mid ⊆ Q18 n K H W A X p := by
     intro u hu
-    exact (Finset.mem_sdiff.mp (Finset.mem_filter.mp hu).1).1
+    exact (𝒽.mp (𝒜.mp hu).1).1
   have hMidHigh : ∀ u ∈ Mid, W < (n u.1.1).gcd p := by
     intro u hu
-    exact (Finset.mem_filter.mp hu).2.1
+    exact (𝒜.mp hu).2.1
   have hMidLe : ∀ u ∈ Mid, (n u.1.1).gcd p ≤ Z := by
     intro u hu
-    exact (Finset.mem_filter.mp hu).2.2
+    exact (𝒜.mp hu).2.2
   have hMidBound := Q284
     n hpos K H W A X p R Z Mid hMidSub hMidHigh hMidLe
   have hMid : (((∑ u ∈ Mid, cost u) : ℕ) : ℝ) ≤
@@ -11897,24 +11829,24 @@ theorem Q291
     simpa [cost] using hMidBound
   have hExcSub : Exc ⊆ Q18 n K H W A X p := by
     intro u hu
-    exact (Finset.mem_sdiff.mp (Finset.mem_filter.mp hu).1).1
+    exact (𝒽.mp (𝒜.mp hu).1).1
   have hExcHigh : ∀ u ∈ Exc, W < (n u.1.1).gcd p := by
     intro u hu
-    have hz := (Finset.mem_filter.mp hu).2
+    have hz := (𝒜.mp hu).2
     exact lt_of_le_of_lt hWZ hz
   have hExcRed : ∀ u ∈ Exc,
       B < n u.1.1 / (n u.1.1).gcd p := by
     intro u hu
-    have huData := Finset.mem_filter.mp hu
-    have huOffData := Finset.mem_sdiff.mp huData.1
-    have huComp := (Finset.mem_filter.mp huOffData.1).2
-    have huBase := (Finset.mem_filter.mp huOffData.1).1
-    have huPair := Finset.mem_product.mp (Finset.mem_product.mp huBase).1
-    have hsW := Finset.mem_range.mp huPair.2
+    have huData := 𝒜.mp hu
+    have huOffData := 𝒽.mp huData.1
+    have huComp := (𝒜.mp huOffData.1).2
+    have huBase := (𝒜.mp huOffData.1).1
+    have huPair := 𝒥.mp (𝒥.mp huBase).1
+    have hsW := 𝒢.mp huPair.2
     have hoff : u.1.2 ≠ w := by
       intro heq
       apply huOffData.2
-      exact Finset.mem_filter.mpr ⟨huOffData.1, heq⟩
+      exact 𝒜.mpr ⟨huOffData.1, heq⟩
     have hlarge : scale * w < (n u.1.1).gcd (scale * n K) := by
       simpa [Z, p, scale, mul_assoc, mul_comm, mul_left_comm] using huData.2
     have hcomp : (n u.1.1).gcd (scale * n K) ∣
@@ -11922,14 +11854,14 @@ theorem Q291
       by_cases hside : u.2 = true
       · simpa [Q2, Q16, p, A, scale, hside,
           mul_assoc, mul_comm, mul_left_comm] using huComp
-      · have hsideFalse : u.2 = false := Bool.eq_false_of_not_eq_true hside
+      · have hsideFalse : u.2 = false := 𝓗 hside
         simpa [Q2, Q16, p, A, scale, hsideFalse,
           mul_assoc, mul_comm, mul_left_comm] using huComp
     obtain ⟨hside, hincompat⟩ := Q321
       (n u.1.1) (n K) D w u.1.2 X scale v (hpos K) hD hsW
         hX hscale u.2 hcomp hoff hlarge
     have hm : n K < n u.1.1 := by
-      have hj := (Finset.mem_filter.mp huPair.1).2
+      have hj := (𝒜.mp huPair.1).2
       exact hmono hj
     have hleftComp : (n u.1.1).gcd (scale * n K) ∣
         D - w + u.1.2 := by simpa [hside] using hcomp
@@ -11968,20 +11900,20 @@ theorem Q193
   classical
   let C := Q25
     n K G W A X p w Block
-  let T := (Q0 K G).product (Finset.univ : Finset Bool)
+  let T := (Q0 K G).product (𝓑 : Finset Bool)
   let f : ((ℕ × ℕ) × Bool) → ℕ × Bool := fun u => (u.1.1, u.2)
-  have hmap : Set.MapsTo f C T := by
+  have hmap : 𝕯 f C T := by
     intro u hu
-    have huOld := (Finset.mem_filter.mp hu).1
-    have huCompat := (Finset.mem_filter.mp huOld).1
-    have huBase := (Finset.mem_filter.mp huCompat).1
-    have huInner := (Finset.mem_product.mp
-      (Finset.mem_product.mp huBase).1)
-    exact Finset.mem_product.mpr ⟨huInner.1, Finset.mem_univ _⟩
-  have hinj : Set.InjOn f C := by
+    have huOld := (𝒜.mp hu).1
+    have huCompat := (𝒜.mp huOld).1
+    have huBase := (𝒜.mp huCompat).1
+    have huInner := (𝒥.mp
+      (𝒥.mp huBase).1)
+    exact 𝒥.mpr ⟨huInner.1, 𝓳 _⟩
+  have hinj : 𝔾 f C := by
     intro u hu v hv huv
-    have huCenter := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2
-    have hvCenter := (Finset.mem_filter.mp (Finset.mem_filter.mp hv).1).2
+    have huCenter := (𝒜.mp (𝒜.mp hu).1).2
+    have hvCenter := (𝒜.mp (𝒜.mp hv).1).2
     have hj : u.1.1 = v.1.1 :=
       congrArg (fun z : ℕ × Bool => z.1) huv
     have hb : u.2 = v.2 :=
@@ -11994,8 +11926,8 @@ theorem Q193
     subst vs
     subst vb
     rfl
-  have hc := Finset.card_le_card_of_injOn f hmap hinj
-  simpa [C, T, Nat.mul_comm] using hc
+  have hc := 𝔃 f hmap hinj
+  simpa [C, T, 𝔵] using hc
 theorem Q58
     (n : ℕ → ℕ) (K G W A X p w : ℕ) (Block : Finset ℕ) :
     (Q20
@@ -12004,9 +11936,9 @@ theorem Q58
       2 * (Q0 K G).card := by
   calc
     _ ≤ (Q22
-        n K G W A X p w Block).card := Finset.card_image_le
+        n K G W A X p w Block).card := 𝓡
     _ ≤ (Q25
-        n K G W A X p w Block).card := Finset.card_image_le
+        n K G W A X p w Block).card := 𝓡
     _ ≤ _ := Q193
       n K G W A X p w Block
 theorem Q186
@@ -12021,27 +11953,27 @@ theorem Q186
     (Q66
       (Q22
         n K G W A X p w Block) z).mp hz
-  obtain ⟨u, huC, hqu⟩ := Finset.mem_image.mp hqQ
-  have huOld := (Finset.mem_filter.mp huC).1
-  have huCompat := (Finset.mem_filter.mp huOld).1
-  have huBase := (Finset.mem_filter.mp huCompat).1
-  have huPair := Finset.mem_product.mp (Finset.mem_product.mp huBase).1
-  have hjData := Finset.mem_filter.mp huPair.1
-  have hjG := Finset.mem_range.mp hjData.1
+  obtain ⟨u, huC, hqu⟩ := 𝓀.mp hqQ
+  have huOld := (𝒜.mp huC).1
+  have huCompat := (𝒜.mp huOld).1
+  have huBase := (𝒜.mp huCompat).1
+  have huPair := 𝒥.mp (𝒥.mp huBase).1
+  have hjData := 𝒜.mp huPair.1
+  have hjG := 𝒢.mp hjData.1
   have hqLe : q ≤ n u.1.1 := by
     calc
       q = Q2 n u /
           (Q2 n u).gcd p := hqu.symm
-      _ ≤ Q2 n u := Nat.div_le_self _ _
+      _ ≤ Q2 n u := 𝓫 _ _
       _ = n u.1.1 := rfl
   have hzLe : z ≤ q := by
     rw [← hqz]
-    exact Nat.minFac_le (by
+    exact 𝕏 (by
       have hqpos : 0 < q := by
         rw [← hqu]
-        exact Nat.div_pos
-          (Nat.gcd_le_left p (hpos u.1.1))
-          (Nat.gcd_pos_of_pos_left p (hpos u.1.1))
+        exact 𝓢
+          (𝓏 p (hpos u.1.1))
+          (𝒪 p (hpos u.1.1))
       exact hqpos)
   exact hzLe.trans (hqLe.trans (hvalues u.1.1 hjData.2 hjG))
 theorem Q119
@@ -12058,7 +11990,7 @@ theorem Q119
       n K G W A X p w Block)
   let d := (Q0 K G).card
   have hprod : (∏ z ∈ S, z) ≤ B ^ S.card := by
-    apply Finset.prod_le_pow_card
+    apply 𝓶
     intro z hz
     exact Q186
       n hpos K G W A X p w B z Block hvalues hz
@@ -12099,16 +12031,16 @@ theorem Q90
     exact hX
   have hQdata : ∀ q ∈ Qmods, Odd q ∧ 3 ≤ q := by
     intro q hqQ
-    obtain ⟨u, huC, rfl⟩ := Finset.mem_image.mp hqQ
-    have huOld := (Finset.mem_filter.mp huC).1
-    have huNot := (Finset.mem_filter.mp huC).2
-    have huCompat := (Finset.mem_filter.mp huOld).1
-    have huCenter := (Finset.mem_filter.mp huOld).2
-    have huBase := (Finset.mem_filter.mp huCompat).1
-    have huComp := (Finset.mem_filter.mp huCompat).2
-    have huPair := Finset.mem_product.mp (Finset.mem_product.mp huBase).1
-    have hjData := Finset.mem_filter.mp huPair.1
-    have hjG := Finset.mem_range.mp hjData.1
+    obtain ⟨u, huC, rfl⟩ := 𝓀.mp hqQ
+    have huOld := (𝒜.mp huC).1
+    have huNot := (𝒜.mp huC).2
+    have huCompat := (𝒜.mp huOld).1
+    have huCenter := (𝒜.mp huOld).2
+    have huBase := (𝒜.mp huCompat).1
+    have huComp := (𝒜.mp huCompat).2
+    have huPair := 𝒥.mp (𝒥.mp huBase).1
+    have hjData := 𝒜.mp huPair.1
+    have hjG := 𝒢.mp hjData.1
     have hKj := hjData.2
     have hm := hmono hKj
     have hord := horder u.1.1 hKj hjG huNot
@@ -12119,7 +12051,7 @@ theorem Q90
       simpa [Q2, p] using
         Q261
           (n u.1.1) (n K) V v hm (hpos K) hord (by simpa [p] using hc)
-    · have hsideFalse : u.2 = false := Bool.eq_false_of_not_eq_true hside
+    · have hsideFalse : u.2 = false := 𝓗 hside
       have hc : (n u.1.1).gcd p ∣ D := by
         simpa [Q2, Q16, hsideFalse, huCenter,
           A, hcenterLow] using huComp
@@ -12131,7 +12063,7 @@ theorem Q90
     intro q hq
     have ho := (hQdata q hq).1
     have hc : q.Coprime (2 ^ (V + 2)) :=
-      (Nat.coprime_two_right.mpr ho).pow_right (V + 2)
+      (𝓠.mpr ho).pow_right (V + 2)
     have hs : scale = 2 ^ (V + 2) := by
       dsimp [scale]
       rw [pow_succ, pow_succ]
@@ -12145,24 +12077,24 @@ theorem Q90
   · exact fun q hq => (hQdata q hq).1
   · exact hQscale
   · intro u huC
-    have huOld := (Finset.mem_filter.mp huC).1
-    have huCompat := (Finset.mem_filter.mp huOld).1
-    have huCenter := (Finset.mem_filter.mp huOld).2
-    have huComp := (Finset.mem_filter.mp huCompat).2
+    have huOld := (𝒜.mp huC).1
+    have huCompat := (𝒜.mp huOld).1
+    have huCenter := (𝒜.mp huOld).2
+    have huComp := (𝒜.mp huCompat).2
     let m := n u.1.1
     let g := m.gcd p
     let q := m / g
-    refine ⟨q, Finset.mem_image.mpr ⟨u, huC, rfl⟩, ?_, ?_⟩
+    refine ⟨q, 𝓀.mpr ⟨u, huC, rfl⟩, ?_, ?_⟩
     · intro hsideFalse
       have hcompLow : g ∣ D := by
         simpa [g, m, Q2, Q16, hsideFalse,
           huCenter, A, hcenterLow] using huComp
       have hgpos : 0 < g := by
         dsimp [g, m, p]
-        exact Nat.gcd_pos_of_pos_left _ (hpos u.1.1)
+        exact 𝒪 _ (hpos u.1.1)
       have hcopFull : q.Coprime (p / g) := by
         dsimp [q, g, m]
-        exact Nat.coprime_div_gcd_div_gcd hgpos
+        exact 𝓅 hgpos
       have hgQp : g * Q ∣ p := by
         obtain ⟨z, hz⟩ := hcompLow
         refine ⟨scale * z, ?_⟩
@@ -12170,8 +12102,8 @@ theorem Q90
         rw [hQ, hz]
         ring
       have hQdiv : Q ∣ p / g := by
-        apply (Nat.dvd_div_iff_mul_dvd
-          (by dsimp [g]; exact Nat.gcd_dvd_right _ _)).mpr
+        apply (𝔛
+          (by dsimp [g]; exact 𝒹 _ _)).mpr
         simpa [mul_comm] using hgQp
       exact (hcopFull.of_dvd_right hQdiv).gcd_eq_one
     · intro t hbad
@@ -12184,11 +12116,11 @@ theorem Q90
           m (n K) V v t (hpos u.1.1) (by simpa [g, m, p] using hc)).mp
         simpa [m, p, Q2, Q16, hside,
           huCenter, A, hcenterHigh] using hbad
-      · have hsideFalse : u.2 = false := Bool.eq_false_of_not_eq_true hside
+      · have hsideFalse : u.2 = false := 𝓗 hside
         have hc : g ∣ D := by
           simpa [g, m, Q2, Q16, hsideFalse,
             huCenter, A, hcenterLow] using huComp
-        simp only [hsideFalse, Bool.false_eq_true, ↓reduceIte]
+        simp only [hsideFalse, 𝔲, ↓reduceIte]
         apply (Q239
           m (n K) D Q V t (hpos u.1.1) hQ
             (by simpa [g, m, p] using hc)).mp
@@ -12202,19 +12134,19 @@ theorem Q262
     Q76 n K H W A X p w Block ⊆
       Q44 n K H W A X p w := by
   intro u hu
-  have huData := Finset.mem_sdiff.mp hu
+  have huData := 𝒽.mp hu
   have huOutside := huData.1
   have huNotCenter := huData.2
-  have huOutsideData := Finset.mem_filter.mp huOutside
+  have huOutsideData := 𝒜.mp huOutside
   have huOldCompat : u ∈ Q18 n K H W A X p :=
-    Finset.mem_filter.mpr
-      ⟨(Finset.mem_filter.mp huOutsideData.1).1, huOutsideData.2⟩
-  apply Finset.mem_sdiff.mpr
+    𝒜.mpr
+      ⟨(𝒜.mp huOutsideData.1).1, huOutsideData.2⟩
+  apply 𝒽.mpr
   refine ⟨huOldCompat, ?_⟩
   intro huOldCenter
   apply huNotCenter
-  exact Finset.mem_filter.mpr
-    ⟨huOldCenter, (Finset.mem_filter.mp huOutsideData.1).2⟩
+  exact 𝒜.mpr
+    ⟨huOldCenter, (𝒜.mp huOutsideData.1).2⟩
 theorem Q271
     (n : ℕ → ℕ) (K G H W A X p w : ℕ) (Block : Finset ℕ) :
     let C0 := Q25
@@ -12226,41 +12158,41 @@ theorem Q271
   classical
   dsimp only
   intro u huO
-  have huData := Finset.mem_sdiff.mp huO
+  have huData := 𝒽.mp huO
   have huCompatH := huData.1
   have huNotC0 := huData.2
   by_cases huCH : u ∈ Q25
       n K H W A X p w Block
-  · apply Finset.mem_union.mpr
+  · apply 𝓧.mpr
     right
-    have huOldCenter := (Finset.mem_filter.mp huCH).1
-    have huCenter := (Finset.mem_filter.mp huOldCenter).2
-    have huCompat := (Finset.mem_filter.mp huOldCenter).1
-    have huBase := (Finset.mem_filter.mp huCompat).1
-    have huOuter := Finset.mem_product.mp huBase
-    have huInner := Finset.mem_product.mp huOuter.1
-    have hjRange := Finset.mem_filter.mp huInner.1
-    have hjH := Finset.mem_range.mp hjRange.1
+    have huOldCenter := (𝒜.mp huCH).1
+    have huCenter := (𝒜.mp huOldCenter).2
+    have huCompat := (𝒜.mp huOldCenter).1
+    have huBase := (𝒜.mp huCompat).1
+    have huOuter := 𝒥.mp huBase
+    have huInner := 𝒥.mp huOuter.1
+    have hjRange := 𝒜.mp huInner.1
+    have hjH := 𝒢.mp hjRange.1
     have hKj := hjRange.2
     have hGj : G ≤ u.1.1 := by
       by_contra hnot
       have hjG : u.1.1 < G := by omega
       apply huNotC0
-      apply Finset.mem_filter.mpr
-      refine ⟨?_, (Finset.mem_filter.mp huCH).2⟩
-      apply Finset.mem_filter.mpr
+      apply 𝒜.mpr
+      refine ⟨?_, (𝒜.mp huCH).2⟩
+      apply 𝒜.mpr
       refine ⟨?_, huCenter⟩
-      apply Finset.mem_filter.mpr
-      refine ⟨?_, (Finset.mem_filter.mp huCompat).2⟩
-      apply Finset.mem_product.mpr
-      refine ⟨Finset.mem_product.mpr ⟨?_, huInner.2⟩, huOuter.2⟩
-      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hjG, hKj⟩
-    apply Finset.mem_product.mpr
-    refine ⟨Finset.mem_product.mpr ⟨Finset.mem_Ico.mpr ⟨hGj, hjH⟩,
-      ?_⟩, Finset.mem_univ _⟩
+      apply 𝒜.mpr
+      refine ⟨?_, (𝒜.mp huCompat).2⟩
+      apply 𝒥.mpr
+      refine ⟨𝒥.mpr ⟨?_, huInner.2⟩, huOuter.2⟩
+      exact 𝒜.mpr ⟨𝒢.mpr hjG, hKj⟩
+    apply 𝒥.mpr
+    refine ⟨𝒥.mpr ⟨𝕂.mpr ⟨hGj, hjH⟩,
+      ?_⟩, 𝓳 _⟩
     simp [huCenter]
-  · exact Finset.mem_union.mpr (Or.inl
-      (Finset.mem_sdiff.mpr ⟨huCompatH, huCH⟩))
+  · exact 𝓧.mpr (Or.inl
+      (𝒽.mpr ⟨huCompatH, huCH⟩))
 theorem Q158
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k) (hmono : StrictMono n)
     (K G H w D Q X V v R B : ℕ) (Block : Finset ℕ)
@@ -12283,8 +12215,8 @@ theorem Q158
         ((R : ℝ) * Z / n j + 1)) +
       2 * (Q0 K H).card * ((R : ℝ) / B + 1) +
       4 * ((R : ℝ) * p *
-        (∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)) +
-        (Finset.Ico G H).card) := by
+        (∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)) +
+        (𝒬 G H).card) := by
   classical
   let W := 2 * w + 1
   let A := D - w
@@ -12305,9 +12237,9 @@ theorem Q158
   have hsplitNat : (∑ u ∈ O, cost u) ≤
       (∑ u ∈ Oall, cost u) + ∑ u ∈ Late, cost u := by
     calc
-      _ ≤ ∑ u ∈ Oall ∪ Late, cost u := Finset.sum_le_sum_of_subset hsub
+      _ ≤ ∑ u ∈ Oall ∪ Late, cost u := 𝓌 hsub
       _ ≤ _ := by
-        have hu := Finset.sum_union_inter (s₁ := Oall) (s₂ := Late)
+        have hu := 𝓹 (s₁ := Oall) (s₂ := Late)
           (f := cost)
         omega
   have hsplit : (((∑ u ∈ O, cost u) : ℕ) : ℝ) ≤
@@ -12315,8 +12247,7 @@ theorem Q158
         (((∑ u ∈ Late, cost u) : ℕ) : ℝ) := by exact_mod_cast hsplitNat
   have hOsub : Oall ⊆ Full :=
     Q262 n K H W A X p w Block
-  have hOnat : (∑ u ∈ Oall, cost u) ≤ ∑ u ∈ Full, cost u :=
-    Finset.sum_le_sum_of_subset hOsub
+  have hOnat : (∑ u ∈ Oall, cost u) ≤ ∑ u ∈ Full, cost u := 𝓌 hOsub
   have hOcast : (((∑ u ∈ Oall, cost u) : ℕ) : ℝ) ≤
       (((∑ u ∈ Full, cost u) : ℕ) : ℝ) := by exact_mod_cast hOnat
   have hfull := Q291
@@ -12361,7 +12292,7 @@ theorem Q139
       let D := (S.card + 1) * (S.card + 2)
       let Z₁ := (Q0 K H).card
       let sigma₁ := ∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)
-      let sigma₂ := ∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)
+      let sigma₂ := ∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)
       (D : ℝ) *
         (4 * W * sigma₁ + 2 * Z * sigma₁ +
           2 * Z₁ / B + 4 * p * sigma₂) < 1) :
@@ -12376,7 +12307,7 @@ theorem Q139
     let S := Q20 Qmods
     let D := (S.card + 1) * (S.card + 2)
     let Z₁ := (Q0 K H).card
-    let Z₂ := (Finset.Ico G H).card
+    let Z₂ := (𝒬 G H).card
     ∃ M R : ℕ,
       0 < M ∧ M = ∏ z ∈ S, z ∧ 0 < R ∧
       (∑ u ∈ O, (R / (Q2 n u /
@@ -12397,9 +12328,9 @@ theorem Q139
   let S := Q20 Qmods
   let D := (S.card + 1) * (S.card + 2)
   let Z₁ := (Q0 K H).card
-  let Z₂ := (Finset.Ico G H).card
+  let Z₂ := (𝒬 G H).card
   let sigma₁ : ℝ := ∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)
-  let sigma₂ : ℝ := ∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)
+  let sigma₂ : ℝ := ∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)
   let alpha : ℝ := 4 * W * sigma₁ + 2 * Z * sigma₁ +
     2 * Z₁ / B + 4 * p * sigma₂
   let endpoint : ℕ := 4 * W * Z₁ + 4 * Z₁ + 4 * Z₂
@@ -12424,7 +12355,7 @@ theorem Q139
     exact div_nonneg (by positivity) hden.le
   have hqT : q < (T : ℝ) := by
     dsimp [T]
-    simpa using Nat.lt_floor_add_one q
+    simpa using 𝔩 q
   have hTpos : 0 < T := by dsimp [T]; omega
   let R := T * M
   have hRpos : 0 < R := mul_pos hTpos hM
@@ -12436,7 +12367,7 @@ theorem Q139
       (E : ℝ) < (T : ℝ) * (delta * (M : ℝ)) := hm
       _ = delta * (R : ℝ) := by dsimp [R]; push_cast; ring
   have hRbound : R ≤ M + E := by
-    have hfloor : ((⌊q⌋₊ : ℕ) : ℝ) ≤ q := Nat.floor_le hqnonneg
+    have hfloor : ((⌊q⌋₊ : ℕ) : ℝ) ≤ q := 𝕚 hqnonneg
     have hTle : (T : ℝ) ≤ q + 1 := by
       dsimp [T]
       push_cast
@@ -12481,13 +12412,13 @@ theorem Q139
       _ = (R : ℝ) * alpha + endpoint := by
         dsimp [alpha, endpoint]
         push_cast
-        rw [Finset.sum_add_distrib]
-        simp only [Finset.sum_const, nsmul_eq_mul]
+        rw [𝓙]
+        simp only [𝖝, nsmul_eq_mul]
         have hsum : ∑ j ∈ Q0 K H,
             ((R : ℝ) * Z / n j) = (R : ℝ) * Z * sigma₁ := by
           dsimp [sigma₁]
-          rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl
+          rw [𝓚]
+          apply 𝒳 rfl
           intro j hj
           ring
         rw [hsum]
@@ -12512,7 +12443,7 @@ theorem Q139
         _ ≤ D * (Q23 C0 (Q16 A X)
           (Q2 n) p R).card := by
             simpa [R, D, S, Qmods, C0, W, A, p] using hprot
-    exact (Nat.mul_lt_mul_left hDpos).mp hchain
+    exact (𝓋 hDpos).mp hchain
   refine ⟨M, R, hM, ?_, hRpos, hBudgetCard, ?_⟩
   · simpa [S, Qmods, W, A, p] using hMeq
   · simpa [E, endpoint, D, Z₁, Z₂, S, Qmods, W, A, p] using hRbound
@@ -12525,23 +12456,23 @@ theorem Q208
     (q : ℕ) (hq : (2 : ℝ) ≤ c ^ q)
     (K W : ℕ) (hW : 0 < W) :
     let B := n K * W ^ 8
-    let l := Nat.clog 2 W
+    let l := 𝒵 2 W
     let Q := q * (8 * l + 1)
     ∃ G : ℕ, K < G ∧ B < n G ∧
       (∀ j, K < j → j < G → n j ≤ B) ∧
       G ≤ K + Q ∧ (Q0 K G).card ≤ Q := by
   let B := n K * W ^ 8
-  let l := Nat.clog 2 W
+  let l := 𝒵 2 W
   let Q := q * (8 * l + 1)
   have hWle : W ≤ 2 ^ l := by
     dsimp [l]
-    exact Nat.le_pow_clog (by norm_num) W
+    exact 𝔟 (by norm_num) W
   have hWpow : W ^ 8 < 2 ^ (8 * l + 1) := by
-    have hp : W ^ 8 ≤ (2 ^ l) ^ 8 := Nat.pow_le_pow_left hWle 8
+    have hp : W ^ 8 ≤ (2 ^ l) ^ 8 := 𝓃 hWle 8
     calc
       W ^ 8 ≤ (2 ^ l) ^ 8 := hp
       _ = 2 ^ (8 * l) := by rw [← pow_mul]; congr 1; omega
-      _ < 2 ^ (8 * l + 1) := Nat.pow_lt_pow_right (by norm_num) (by omega)
+      _ < 2 ^ (8 * l + 1) := 𝔧 (by norm_num) (by omega)
   have hbase : (2 : ℝ) ^ (8 * l + 1) ≤
       (c ^ q) ^ (8 * l + 1) :=
     pow_le_pow_left₀ (by norm_num) hq (8 * l + 1)
@@ -12592,7 +12523,7 @@ theorem Q272
     let D := (S.card + 1) * (S.card + 2)
     let Z₁ := (Q0 K H).card
     let sigma₁ := ∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)
-    let sigma₂ := ∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)
+    let sigma₂ := ∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)
     (D : ℝ) *
       (4 * W * sigma₁ + 2 * Z * sigma₁ +
         2 * Z₁ / B + 4 * p * sigma₂) < 1 := by
@@ -12608,23 +12539,22 @@ theorem Q272
   let Dmax := (2 * d + 1) * (2 * d + 2)
   let Z₁ := (Q0 K H).card
   let sigma₁ : ℝ := ∑ j ∈ Q0 K H, ((n j : ℝ)⁻¹)
-  let sigma₂ : ℝ := ∑ j ∈ Finset.Ico G H, ((n j : ℝ)⁻¹)
+  let sigma₂ : ℝ := ∑ j ∈ 𝒬 G H, ((n j : ℝ)⁻¹)
   have hScard : S.card ≤ 2 * d :=
     Q58
       n K G W A X p w Block
   have hD : D ≤ Dmax := by
     dsimp [D, Dmax]
-    exact Nat.mul_le_mul (Nat.add_le_add_right hScard 1)
-      (Nat.add_le_add_right hScard 2)
+    exact 𝓂 (𝒷 hScard 1)
+      (𝒷 hScard 2)
   have htail₁ := Q157
     n hpos c hc hratio K H
   have htail₂ := Q319 n hpos c hc hratio G H
   have hZ₁ : Z₁ ≤ H := by
     dsimp [Z₁]
     calc
-      (Q0 K H).card ≤ (Finset.range H).card :=
-        Finset.card_le_card (Finset.filter_subset _ _)
-      _ = H := Finset.card_range H
+      (Q0 K H).card ≤ (𝒞 H).card := 𝓁 (𝔁 _ _)
+      _ = H := 𝔓 H
   have hinner :
       4 * (W : ℝ) * sigma₁ + 2 * (Z : ℝ) * sigma₁ +
           2 * (Z₁ : ℝ) / B + 4 * (p : ℝ) * sigma₂ ≤
@@ -12670,7 +12600,7 @@ def Q31
   let A₀ := U + Vaff * G
   let B₀ := Vaff * q
   let N := A₀ + B₀ + 1
-  let t := Nat.clog 2 N
+  let t := 𝒵 2 N
   G + q * (4 * t + 4)
 theorem Q175
     (n : ℕ → ℕ) (hpos : ∀ k, 0 < n k) (hmono : StrictMono n)
@@ -12725,7 +12655,7 @@ theorem Q175
   let A₀ := U + Vaff * G
   let B₀ := Vaff * qratio
   let N := A₀ + B₀ + 1
-  let t := Nat.clog 2 N
+  let t := 𝒵 2 N
   let H := G + qratio * (4 * t + 4)
   have hAff := Q83
     n hpos c hc hratio qratio hq G U Vaff
@@ -12756,18 +12686,17 @@ theorem Q175
       Q58
         n K G W A X p w Block
     dsimp [Dfac, Dmax]
-    exact Nat.mul_le_mul (Nat.add_le_add_right hScard 1)
-      (Nat.add_le_add_right hScard 2)
+    exact 𝓂 (𝒷 hScard 1)
+      (𝒷 hScard 2)
   have hZ₁ : (Q0 K H).card ≤ H := by
     calc
-      _ ≤ (Finset.range H).card :=
-        Finset.card_le_card (Finset.filter_subset _ _)
-      _ = H := Finset.card_range H
-  have hZ₂ : (Finset.Ico G H).card ≤ H := by simp
+      _ ≤ (𝒞 H).card := 𝓁 (𝔁 _ _)
+      _ = H := 𝔓 H
+  have hZ₂ : (𝒬 G H).card ≤ H := by simp
   have hendpoint : Dfac *
       (4 * W * (Q0 K H).card +
         4 * (Q0 K H).card +
-        4 * (Finset.Ico G H).card) ≤
+        4 * (𝒬 G H).card) ≤
       12 * Dmax * W * H := by
     calc
       _ ≤ Dmax * (4 * W * H + 4 * H + 4 * H) := by gcongr
@@ -12781,10 +12710,9 @@ theorem Q175
       R ≤ M + Dfac *
           (4 * W * (Q0 K H).card +
             4 * (Q0 K H).card +
-            4 * (Finset.Ico G H).card) := by
+            4 * (𝒬 G H).card) := by
         simpa [Dfac, S, Qmods, W, A, p] using hRbound
-      _ ≤ Mmax + 12 * Dmax * W * H :=
-        Nat.add_le_add hMle hendpoint
+      _ ≤ Mmax + 12 * Dmax * W * H := 𝓆 hMle hendpoint
   have hcut : A + p * R + X + W < n H := by
     have hcost : A + p * R + X + W ≤ U + Vaff * H := by
       calc
@@ -12878,26 +12806,25 @@ theorem Q149
   have hCsub : C0 ⊆
       Q14 n K H W A X p Block := by
     intro u hu
-    have huOldG := (Finset.mem_filter.mp hu).1
-    have huNot := (Finset.mem_filter.mp hu).2
-    have huCompatG := (Finset.mem_filter.mp huOldG).1
-    have huCenter := (Finset.mem_filter.mp huOldG).2
-    have huData := Finset.mem_filter.mp huCompatG
-    have huOuter := Finset.mem_product.mp huData.1
-    have huInner := Finset.mem_product.mp huOuter.1
-    have hjData := Finset.mem_filter.mp huInner.1
-    apply Finset.mem_filter.mpr
+    have huOldG := (𝒜.mp hu).1
+    have huNot := (𝒜.mp hu).2
+    have huCompatG := (𝒜.mp huOldG).1
+    have huCenter := (𝒜.mp huOldG).2
+    have huData := 𝒜.mp huCompatG
+    have huOuter := 𝒥.mp huData.1
+    have huInner := 𝒥.mp huOuter.1
+    have hjData := 𝒜.mp huInner.1
+    apply 𝒜.mpr
     refine ⟨?_, huData.2⟩
-    apply Finset.mem_filter.mpr
+    apply 𝒜.mpr
     refine ⟨?_, huNot⟩
-    apply Finset.mem_product.mpr
-    refine ⟨Finset.mem_product.mpr ⟨?_, huInner.2⟩, huOuter.2⟩
-    exact Finset.mem_filter.mpr
-      ⟨Finset.mem_range.mpr ((Finset.mem_range.mp hjData.1).trans_le hGH),
+    apply 𝒥.mpr
+    refine ⟨𝒥.mpr ⟨?_, huInner.2⟩, huOuter.2⟩
+    exact 𝒜.mpr
+      ⟨𝒢.mpr ((𝒢.mp hjData.1).trans_le hGH),
         hjData.2⟩
   have hpartition : C0 ∪ O =
-      Q14 n K H W A X p Block :=
-    Finset.union_sdiff_of_subset hCsub
+      Q14 n K H W A X p Block := 𝔂 hCsub
   have hperiod : ∀ k < K, Q11 (n k) ∣ X := by
     intro k hk
     exact dvd_trans (Q71 n hk) hprefix
@@ -12929,7 +12856,7 @@ theorem Q294
     (c : ℝ) (hc : 1 < c)
     (hratio : ∀ k, c * (n k : ℝ) ≤ n (k + 1))
     (q K : ℕ) (hq : (2 : ℝ) ≤ c ^ q) :
-    K ≤ q * (Nat.clog 2 (n K) + 1) := by
+    K ≤ q * (𝒵 2 (n K) + 1) := by
   have hqpos : 0 < q := by
     by_contra hnot
     have hq0 : q = 0 := by omega
@@ -12955,29 +12882,29 @@ theorem Q294
       _ ≤ n (q * a) := by simpa using hgrowth
       _ ≤ n K := by exact_mod_cast hmono.monotone hqa
   have htwoNat : 2 ^ a ≤ n K := by exact_mod_cast htwoReal
-  have haclog : a ≤ Nat.clog 2 (n K) := by
-    rw [← Nat.clog_pow 2 a (by norm_num)]
-    exact Nat.clog_mono (by norm_num) (by norm_num) htwoNat
+  have haclog : a ≤ 𝒵 2 (n K) := by
+    rw [← 𝕛 2 a (by norm_num)]
+    exact 𝔰 (by norm_num) (by norm_num) htwoNat
   have hKlt : K < q * (a + 1) := by
-    simpa [a] using Nat.lt_mul_div_succ K hqpos
-  exact (Nat.le_of_lt hKlt).trans
-    (Nat.mul_le_mul_left q (Nat.add_le_add_right haclog 1))
+    simpa [a] using 𝕪 K hqpos
+  exact (𝔍 hKlt).trans
+    (𝒦 q (𝒷 haclog 1))
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 10000 in
 theorem Q117
     (m W : ℕ) (hm : m ≤ (4 * W) ^ 8) :
-    Nat.clog 2 m ≤ 8 * (Nat.clog 2 W + 2) := by
-  let l := Nat.clog 2 W
-  have hW : W ≤ 2 ^ l := Nat.le_pow_clog (by norm_num) W
+    𝒵 2 m ≤ 8 * (𝒵 2 W + 2) := by
+  let l := 𝒵 2 W
+  have hW : W ≤ 2 ^ l := 𝔟 (by norm_num) W
   have h4W : 4 * W ≤ 2 ^ (l + 2) := by
     calc
-      4 * W ≤ 4 * 2 ^ l := Nat.mul_le_mul_left 4 hW
+      4 * W ≤ 4 * 2 ^ l := 𝒦 4 hW
       _ = 2 ^ (l + 2) := by rw [pow_add]; norm_num; ring
   have hp : (4 * W) ^ 8 ≤ 2 ^ (8 * (l + 2)) := by
     calc
-      _ ≤ (2 ^ (l + 2)) ^ 8 := Nat.pow_le_pow_left h4W 8
+      _ ≤ (2 ^ (l + 2)) ^ 8 := 𝓃 h4W 8
       _ = 2 ^ (8 * (l + 2)) := by rw [← pow_mul]; congr 1; omega
-  apply (Nat.clog_le_iff_le_pow (by norm_num)).mpr
+  apply (𝓽 (by norm_num)).mpr
   exact hm.trans hp
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 10000 in
@@ -12987,14 +12914,14 @@ theorem Q293
     (hratio : ∀ k, c * (n k : ℝ) ≤ n (k + 1))
     (q K W : ℕ) (hq : (2 : ℝ) ≤ c ^ q)
     (hn : n K ≤ (4 * W) ^ 8) :
-    K ≤ 17 * q * (Nat.clog 2 W + 1) := by
+    K ≤ 17 * q * (𝒵 2 W + 1) := by
   have hK := Q294
     n hpos hmono c hc hratio q K hq
   have hclog := Q117 (n K) W hn
   calc
-    K ≤ q * (Nat.clog 2 (n K) + 1) := hK
-    _ ≤ q * (8 * (Nat.clog 2 W + 2) + 1) := by gcongr
-    _ ≤ 17 * q * (Nat.clog 2 W + 1) := by
+    K ≤ q * (𝒵 2 (n K) + 1) := hK
+    _ ≤ q * (8 * (𝒵 2 W + 2) + 1) := by gcongr
+    _ ≤ 17 * q * (𝒵 2 W + 1) := by
       nlinarith
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 10000 in
@@ -13005,16 +12932,16 @@ theorem Q174
     (q K G w Dtarget X V : ℕ) (hq : (2 : ℝ) ≤ c ^ q)
     (hDlt : Dtarget < n K)
     (hn : n K ≤ (4 * (2 * w + 1)) ^ 8)
-    (hG : G ≤ K + q * (8 * Nat.clog 2 (2 * w + 1) + 1))
+    (hG : G ≤ K + q * (8 * 𝒵 2 (2 * w + 1) + 1))
     (hd : (Q0 K G).card ≤
-      q * (8 * Nat.clog 2 (2 * w + 1) + 1))
+      q * (8 * 𝒵 2 (2 * w + 1) + 1))
     (hX : X < (2 * n K) * Q12 n K) :
     Q31
       n K G (n K * (2 * w + 1) ^ 8) w Dtarget X V q ≤
       50000 * (q + V + 2) ^ 3 *
-        (Nat.clog 2 (2 * w + 1) + 1) ^ 2 := by
+        (𝒵 2 (2 * w + 1) + 1) ^ 2 := by
   let W := 2 * w + 1
-  let l := Nat.clog 2 W
+  let l := 𝒵 2 W
   let L := l + 1
   let C := q + V + 2
   let d := (Q0 K G).card
@@ -13033,13 +12960,13 @@ theorem Q174
   have hCpos : 0 < C := by dsimp [C]; omega
   have hWpow : W ≤ 2 ^ l := by
     dsimp [l]
-    exact Nat.le_pow_clog (by norm_num) W
+    exact 𝔟 (by norm_num) W
   have hnPow : n K ≤ 2 ^ (24 * L) := by
     have hclog := Q117
       (n K) W (by simpa [W] using hn)
-    apply (Nat.clog_le_iff_le_pow (by norm_num)).mp
+    apply (𝓽 (by norm_num)).mp
     calc
-      Nat.clog 2 (n K) ≤ 8 * (l + 2) := by simpa [l] using hclog
+      𝒵 2 (n K) ≤ 8 * (l + 2) := by simpa [l] using hclog
       _ ≤ 24 * L := by dsimp [L]; nlinarith
   have hK : K ≤ 17 * q * L := by
     simpa [W, l, L] using Q293
@@ -13047,14 +12974,14 @@ theorem Q174
   have hQpos : q * (8 * l + 1) ≤ 9 * q * L := by
     calc
       q * (8 * l + 1) ≤ q * (9 * L) := by
-        apply Nat.mul_le_mul_left
+        apply 𝒦
         dsimp [L]
         omega
       _ = 9 * q * L := by ring
   have hG' : G ≤ 26 * q * L := by
     calc
       G ≤ K + q * (8 * l + 1) := by simpa [W, l] using hG
-      _ ≤ 17 * q * L + 9 * q * L := Nat.add_le_add hK hQpos
+      _ ≤ 17 * q * L + 9 * q * L := 𝓆 hK hQpos
       _ = 26 * q * L := by ring
   have hd' : d ≤ 9 * q * L := by
     have hd0 : d ≤ q * (8 * l + 1) := by
@@ -13073,8 +13000,7 @@ theorem Q174
       _ ≤ 2 ^ (442 * q * L ^ 2) :=
         pow_le_pow_right₀ (by norm_num) (by
           calc
-            (26 * L) * K ≤ (26 * L) * (17 * q * L) :=
-              Nat.mul_le_mul_left (26 * L) hK
+            (26 * L) * K ≤ (26 * L) * (17 * q * L) := 𝒦 (26 * L) hK
             _ = 442 * q * L ^ 2 := by ring)
   have hTwoN : 2 * n K ≤ 2 ^ (25 * L) := by
     have h2 : 2 ≤ 2 ^ 1 := by norm_num
@@ -13087,21 +13013,20 @@ theorem Q174
       (pow_le_pow_right₀ (by norm_num) (by
         have hLL : L ≤ (q + 1) * L ^ 2 := by
           calc
-            L ≤ L ^ 2 := by simpa [pow_two] using Nat.le_mul_self L
+            L ≤ L ^ 2 := by simpa [pow_two] using 𝓔 L
             _ ≤ (q + 1) * L ^ 2 := by
               have hq1 : 1 ≤ q + 1 := by omega
-              simpa using Nat.mul_le_mul_right (L ^ 2) hq1
-        have hfirst : 25 * L ≤ 25 * ((q + 1) * L ^ 2) :=
-          Nat.mul_le_mul_left 25 hLL
+              simpa using 𝒱 (L ^ 2) hq1
+        have hfirst : 25 * L ≤ 25 * ((q + 1) * L ^ 2) := 𝒦 25 hLL
         have hsecond : 442 * q * L ^ 2 ≤
             442 * ((q + 1) * L ^ 2) := by
           have hq1 : q ≤ q + 1 := by omega
-          have hm2 := Nat.mul_le_mul_right (442 * L ^ 2) hq1
+          have hm2 := 𝒱 (442 * L ^ 2) hq1
           simpa [mul_assoc, mul_comm, mul_left_comm] using hm2
         calc
           25 * L + 442 * q * L ^ 2 ≤
               25 * ((q + 1) * L ^ 2) +
-                442 * ((q + 1) * L ^ 2) := Nat.add_le_add hfirst hsecond
+                442 * ((q + 1) * L ^ 2) := 𝓆 hfirst hsecond
           _ = 467 * (q + 1) * L ^ 2 := by ring)))
   have hpPow : p ≤ 2 ^ ((V + 26) * L ^ 2) := by
     have htwoV : 2 ^ V ≤ 2 ^ V := le_rfl
@@ -13110,13 +13035,12 @@ theorem Q174
     exact hm.trans (pow_le_pow_right₀ (by norm_num) (by
       have hLsq : 1 ≤ L ^ 2 := one_le_pow₀ (by omega)
       have hLLsq : L ≤ L ^ 2 := by
-        simpa [pow_two] using Nat.le_mul_self L
+        simpa [pow_two] using 𝓔 L
       have hVmul : V ≤ V * L ^ 2 := by
-        have hmV := Nat.mul_le_mul_left V hLsq
+        have hmV := 𝒦 V hLsq
         simpa using hmV
       calc
-        26 * L + V ≤ 26 * L ^ 2 + V * L ^ 2 :=
-          Nat.add_le_add (Nat.mul_le_mul_left 26 hLLsq) hVmul
+        26 * L + V ≤ 26 * L ^ 2 + V * L ^ 2 := 𝓆 (𝒦 26 hLLsq) hVmul
         _ = (V + 26) * L ^ 2 := by ring))
   have hBvalPow : Bval ≤ 2 ^ (32 * L) := by
     have hW8 := Q164 hWpow 8
@@ -13129,11 +13053,10 @@ theorem Q174
     exact hm.trans (pow_le_pow_right₀ (by norm_num) (by
       calc
         32 * L * (2 * d) = 64 * L * d := by ring
-        _ ≤ 64 * L * (9 * q * L) :=
-          Nat.mul_le_mul_left (64 * L) hd'
+        _ ≤ 64 * L * (9 * q * L) := 𝒦 (64 * L) hd'
         _ = 576 * q * L ^ 2 := by ring))
   have hA : A ≤ 2 ^ (24 * L) := by
-    exact (Nat.sub_le _ _).trans (Nat.le_of_lt hDlt) |>.trans hnPow
+    exact (Nat.sub_le _ _).trans (𝔍 hDlt) |>.trans hnPow
   have hpM : p * Mmax ≤
       2 ^ (((V + 26) * L ^ 2) + 576 * q * L ^ 2) :=
     Q37 hpPow hMpow
@@ -13150,29 +13073,28 @@ theorem Q174
     have hU3 := Q40 hU2 hWpow
     let Z0 := C ^ 2 * L ^ 2
     have hCself : C ≤ C ^ 2 := by
-      simpa [pow_two] using Nat.le_mul_self C
+      simpa [pow_two] using 𝓔 C
     have hLL : L ≤ L ^ 2 := by
-      simpa [pow_two] using Nat.le_mul_self L
+      simpa [pow_two] using 𝓔 L
     have hLZ : L ≤ Z0 := by
       dsimp [Z0]
       have hC2 : 1 ≤ C ^ 2 := by exact pow_pos hCpos 2
-      exact hLL.trans (by simpa using Nat.mul_le_mul_right (L ^ 2) hC2)
+      exact hLL.trans (by simpa using 𝒱 (L ^ 2) hC2)
     have hlZ : l ≤ Z0 := (by dsimp [L]; omega : l ≤ L).trans hLZ
     have hqZ : q * L ^ 2 ≤ Z0 := by
       dsimp [Z0]
-      apply Nat.mul_le_mul_right
+      apply 𝒱
       exact (show q ≤ C by dsimp [C]; omega).trans hCself
     have hq1Z : (q + 1) * L ^ 2 ≤ Z0 := by
       dsimp [Z0]
-      apply Nat.mul_le_mul_right
+      apply 𝒱
       exact (show q + 1 ≤ C by dsimp [C]; omega).trans hCself
     have hVZ : (V + 26) * L ^ 2 ≤ 13 * Z0 := by
       have hVC : V + 26 ≤ 13 * C := by dsimp [C]; omega
       calc
-        (V + 26) * L ^ 2 ≤ (13 * C) * L ^ 2 :=
-          Nat.mul_le_mul_right _ hVC
+        (V + 26) * L ^ 2 ≤ (13 * C) * L ^ 2 := 𝒱 _ hVC
         _ ≤ 13 * (C ^ 2 * L ^ 2) := by
-          have := Nat.mul_le_mul_right (13 * L ^ 2) hCself
+          have := 𝒱 (13 * L ^ 2) hCself
           simpa [mul_assoc, mul_comm, mul_left_comm] using this
         _ = 13 * Z0 := rfl
     have hExp :
@@ -13181,11 +13103,11 @@ theorem Q174
       have hZpos : 1 ≤ Z0 := by
         dsimp [Z0]
         exact mul_pos (pow_pos hCpos 2) (pow_pos hLpos 2)
-      have h24 : 24 * L ≤ 24 * Z0 := Nat.mul_le_mul_left 24 hLZ
+      have h24 : 24 * L ≤ 24 * Z0 := 𝒦 24 hLZ
       have h576 : 576 * q * L ^ 2 ≤ 576 * Z0 := by
-        simpa [mul_assoc] using Nat.mul_le_mul_left 576 hqZ
+        simpa [mul_assoc] using 𝒦 576 hqZ
       have h467 : 467 * (q + 1) * L ^ 2 ≤ 467 * Z0 := by
-        simpa [mul_assoc] using Nat.mul_le_mul_left 467 hq1Z
+        simpa [mul_assoc] using 𝒦 467 hq1Z
       omega
     dsimp [U]
     have hExp' :
@@ -13197,40 +13119,36 @@ theorem Q174
         _ = 1200 * C ^ 2 * L ^ 2 := by dsimp [Z0]; ring
     exact hU3.trans (pow_le_pow_right₀ (by norm_num) hExp')
   have hDmax : Dmax ≤ 400 * (q + 1) ^ 2 * L ^ 2 := by
-    have hab : q * L ≤ (q + 1) * L :=
-      Nat.mul_le_mul_right L (by omega)
+    have hab : q * L ≤ (q + 1) * L := 𝒱 L (by omega)
     have hbase : 2 ≤ 2 * ((q + 1) * L) := by
       have : 1 ≤ (q + 1) * L := mul_pos (by omega) hLpos
       omega
     have h18 : 18 * q * L ≤ 18 * (q + 1) * L := by
-      have hh := Nat.mul_le_mul_left 18 hab
+      have hh := 𝒦 18 hab
       simpa [mul_assoc] using hh
     have h2 : 2 ≤ 2 * (q + 1) * L := by
       simpa [mul_assoc] using hbase
     have h2d2 : 2 * d + 2 ≤ 20 * (q + 1) * L := by
       calc
         2 * d + 2 ≤ 18 * q * L + 2 := by
-          have hh := Nat.add_le_add_right (Nat.mul_le_mul_left 2 hd') 2
+          have hh := 𝒷 (𝒦 2 hd') 2
           calc
             2 * d + 2 ≤ 2 * (9 * q * L) + 2 := hh
             _ = 18 * q * L + 2 := by ring
-        _ ≤ 18 * (q + 1) * L + 2 * (q + 1) * L :=
-          Nat.add_le_add h18 h2
+        _ ≤ 18 * (q + 1) * L + 2 * (q + 1) * L := 𝓆 h18 h2
         _ = 20 * (q + 1) * L := by ring
     have h2d1 : 2 * d + 1 ≤ 20 * (q + 1) * L := by omega
     dsimp [Dmax]
     calc
       (2 * d + 1) * (2 * d + 2) ≤
-          (20 * (q + 1) * L) * (20 * (q + 1) * L) :=
-        Nat.mul_le_mul h2d1 h2d2
+          (20 * (q + 1) * L) * (20 * (q + 1) * L) := 𝓂 h2d1 h2d2
       _ = 400 * (q + 1) ^ 2 * L ^ 2 := by ring
   have hDpow : Dmax ≤ 2 ^ (800 * C ^ 2 * L ^ 2) := by
     have hraw := Q74 Dmax
     have hqC : q + 1 ≤ C := by dsimp [C]; omega
-    have hsq : (q + 1) ^ 2 ≤ C ^ 2 := Nat.pow_le_pow_left hqC 2
+    have hsq : (q + 1) ^ 2 ≤ C ^ 2 := 𝓃 hqC 2
     have hbound : 2 * Dmax ≤ 800 * C ^ 2 * L ^ 2 := calc
-      2 * Dmax ≤ 2 * (400 * (q + 1) ^ 2 * L ^ 2) :=
-        Nat.mul_le_mul_left 2 hDmax
+      2 * Dmax ≤ 2 * (400 * (q + 1) ^ 2 * L ^ 2) := 𝒦 2 hDmax
       _ ≤ 2 * (400 * C ^ 2 * L ^ 2) := by gcongr
       _ = 800 * C ^ 2 * L ^ 2 := by ring
     exact hraw.trans (pow_le_pow_right₀ (by norm_num) hbound)
@@ -13240,18 +13158,18 @@ theorem Q174
     have h2 := Q37 h1 hDpow
     have h3 := Q37 h2 hWpow
     have hCL : C * L ^ 2 ≤ C ^ 2 * L ^ 2 := by
-      have hc2 : C ≤ C ^ 2 := by simpa [pow_two] using Nat.le_mul_self C
-      exact Nat.mul_le_mul_right (L ^ 2) hc2
+      have hc2 : C ≤ C ^ 2 := by simpa [pow_two] using 𝓔 C
+      exact 𝒱 (L ^ 2) hc2
     have hLCL : L ≤ C ^ 2 * L ^ 2 := by
-      have hLL : L ≤ L ^ 2 := by simpa [pow_two] using Nat.le_mul_self L
+      have hLL : L ≤ L ^ 2 := by simpa [pow_two] using 𝓔 L
       have hC2 : 1 ≤ C ^ 2 := by exact pow_pos hCpos 2
-      exact hLL.trans (by simpa using Nat.mul_le_mul_right (L ^ 2) hC2)
+      exact hLL.trans (by simpa using 𝒱 (L ^ 2) hC2)
     have hVC : V + 26 ≤ 13 * C := by dsimp [C]; omega
     have hvterm : (V + 26) * L ^ 2 ≤ 13 * (C ^ 2 * L ^ 2) := by
       calc
-        _ ≤ (13 * C) * L ^ 2 := Nat.mul_le_mul_right _ hVC
+        _ ≤ (13 * C) * L ^ 2 := 𝒱 _ hVC
         _ ≤ 13 * (C ^ 2 * L ^ 2) := by
-          simpa [mul_assoc] using Nat.mul_le_mul_left 13 hCL
+          simpa [mul_assoc] using 𝒦 13 hCL
     have hexp : 4 + (V + 26) * L ^ 2 +
         800 * C ^ 2 * L ^ 2 + l ≤ 850 * C ^ 2 * L ^ 2 := by
       let Z0 := C ^ 2 * L ^ 2
@@ -13261,7 +13179,7 @@ theorem Q174
       have hl : l ≤ Z0 := by
         dsimp [Z0]
         exact (by dsimp [L]; omega : l ≤ L).trans hLCL
-      have h4 : 4 ≤ 4 * Z0 := Nat.mul_le_mul_left 4 hZpos
+      have h4 : 4 ≤ 4 * Z0 := 𝒦 4 hZpos
       have hv : (V + 26) * L ^ 2 ≤ 13 * Z0 := by
         simpa [Z0] using hvterm
       calc
@@ -13271,10 +13189,10 @@ theorem Q174
           have h800 : 800 * C ^ 2 * L ^ 2 ≤ 800 * Z0 := by
             dsimp [Z0]
             simp [mul_assoc]
-          exact Nat.add_le_add
-            (Nat.add_le_add (Nat.add_le_add h4 hv) h800) hl
+          exact 𝓆
+            (𝓆 (𝓆 h4 hv) h800) hl
         _ = 818 * Z0 := by ring
-        _ ≤ 850 * Z0 := Nat.mul_le_mul_right Z0 (by norm_num)
+        _ ≤ 850 * Z0 := 𝒱 Z0 (by norm_num)
         _ = 850 * C ^ 2 * L ^ 2 := by dsimp [Z0]; ring
     dsimp [Vaff]
     exact h3.trans (pow_le_pow_right₀ (by norm_num) hexp)
@@ -13286,9 +13204,9 @@ theorem Q174
   have hqLZ : q * L ≤ C ^ 2 * L ^ 2 := by
     have hqC2 : q ≤ C ^ 2 := by
       exact (show q ≤ C by dsimp [C]; omega).trans
-        (by simpa [pow_two] using Nat.le_mul_self C)
-    have hLL : L ≤ L ^ 2 := by simpa [pow_two] using Nat.le_mul_self L
-    exact Nat.mul_le_mul hqC2 hLL
+        (by simpa [pow_two] using 𝓔 C)
+    have hLL : L ≤ L ^ 2 := by simpa [pow_two] using 𝓔 L
+    exact 𝓂 hqC2 hLL
   have hVG : Vaff * G ≤
       2 ^ (902 * C ^ 2 * L ^ 2) := by
     have hm := Q37 hVaffPow hGpow
@@ -13297,8 +13215,7 @@ theorem Q174
       calc
         _ ≤ 850 * C ^ 2 * L ^ 2 +
             52 * (C ^ 2 * L ^ 2) := by
-          simpa [mul_assoc] using
-            Nat.add_le_add_left (Nat.mul_le_mul_left 52 hqLZ)
+          simpa [mul_assoc] using 𝔬 (𝒦 52 hqLZ)
               (850 * C ^ 2 * L ^ 2)
         _ = 902 * C ^ 2 * L ^ 2 := by ring
     exact hm.trans (pow_le_pow_right₀ (by norm_num) hexp)
@@ -13307,14 +13224,14 @@ theorem Q174
     have hm := Q37 hVaffPow hqPow
     have hqZ : q ≤ C ^ 2 * L ^ 2 := by
       calc
-        q ≤ q * L := Nat.le_mul_of_pos_right q hLpos
+        q ≤ q * L := 𝓒 q hLpos
         _ ≤ C ^ 2 * L ^ 2 := hqLZ
     have hexp : 850 * C ^ 2 * L ^ 2 + 2 * q ≤
         852 * C ^ 2 * L ^ 2 := by
       calc
         _ ≤ 850 * C ^ 2 * L ^ 2 +
             2 * (C ^ 2 * L ^ 2) := by
-          exact Nat.add_le_add_left (Nat.mul_le_mul_left 2 hqZ) _
+          exact 𝔬 (𝒦 2 hqZ) _
         _ = 852 * C ^ 2 * L ^ 2 := by ring
     exact hm.trans (pow_le_pow_right₀ (by norm_num) hexp)
   have hZpos : 1 ≤ C ^ 2 * L ^ 2 :=
@@ -13348,88 +13265,82 @@ theorem Q174
       calc
         2956 * C ^ 2 * L ^ 2 + 0 + 1 =
             2956 * (C ^ 2 * L ^ 2) + 1 := by ring
-        _ ≤ 2956 * (C ^ 2 * L ^ 2) + (C ^ 2 * L ^ 2) :=
-          Nat.add_le_add_left hZpos _
+        _ ≤ 2956 * (C ^ 2 * L ^ 2) + (C ^ 2 * L ^ 2) := 𝔬 hZpos _
         _ = 2957 * (C ^ 2 * L ^ 2) := by ring
-        _ ≤ 10000 * (C ^ 2 * L ^ 2) :=
-          Nat.mul_le_mul_right _ (by norm_num)
+        _ ≤ 10000 * (C ^ 2 * L ^ 2) := 𝒱 _ (by norm_num)
         _ = 10000 * C ^ 2 * L ^ 2 := by ring
     dsimp [N, E]
     exact hs.trans (pow_le_pow_right₀ (by norm_num) hexp)
-  have hclogN : Nat.clog 2 N ≤ E :=
-    (Nat.clog_le_iff_le_pow (by norm_num)).mpr hNpow
-  have hH : G + q * (4 * Nat.clog 2 N + 4) ≤
+  have hclogN : 𝒵 2 N ≤ E :=
+    (𝓽 (by norm_num)).mpr hNpow
+  have hH : G + q * (4 * 𝒵 2 N + 4) ≤
       50000 * C ^ 3 * L ^ 2 := by
     let Z3 := C ^ 3 * L ^ 2
     have hqC : q ≤ C := by dsimp [C]; omega
     have hC3 : C ^ 2 ≤ C ^ 3 := by
       rw [pow_succ]
-      exact Nat.le_mul_of_pos_right (C ^ 2) hCpos
+      exact 𝓒 (C ^ 2) hCpos
     have hqLZ3 : q * L ≤ Z3 := by
       calc
-        q * L ≤ C * L := Nat.mul_le_mul_right L hqC
-        _ ≤ C ^ 3 * L ^ 2 := Nat.mul_le_mul
+        q * L ≤ C * L := 𝒱 L hqC
+        _ ≤ C ^ 3 * L ^ 2 := 𝓂
           (by
             calc
-              C ≤ C ^ 2 := by simpa [pow_two] using Nat.le_mul_self C
+              C ≤ C ^ 2 := by simpa [pow_two] using 𝓔 C
               _ ≤ C ^ 3 := hC3)
-          (by simpa [pow_two] using Nat.le_mul_self L)
+          (by simpa [pow_two] using 𝓔 L)
         _ = Z3 := rfl
     have hqE : q * E ≤ 10000 * Z3 := by
-      have hh := Nat.mul_le_mul_right (C ^ 2 * L ^ 2) hqC
+      have hh := 𝒱 (C ^ 2 * L ^ 2) hqC
       dsimp [E, Z3]
       calc
         q * (10000 * C ^ 2 * L ^ 2) =
             10000 * (q * (C ^ 2 * L ^ 2)) := by ring
-        _ ≤ 10000 * (C * (C ^ 2 * L ^ 2)) :=
-          Nat.mul_le_mul_left 10000 (by
+        _ ≤ 10000 * (C * (C ^ 2 * L ^ 2)) := 𝒦 10000 (by
             simpa [mul_assoc] using hh)
         _ = 10000 * (C ^ 3 * L ^ 2) := by ring
     have hqZ3 : q ≤ Z3 := by
       calc
-        q ≤ q * L := Nat.le_mul_of_pos_right q hLpos
+        q ≤ q * L := 𝓒 q hLpos
         _ ≤ Z3 := hqLZ3
     have hGZ : G ≤ 26 * Z3 := by
-      have hh := Nat.mul_le_mul_left 26 hqLZ3
+      have hh := 𝒦 26 hqLZ3
       exact hG'.trans (by simpa [mul_assoc] using hh)
-    have hsecond : q * (4 * Nat.clog 2 N + 4) ≤
+    have hsecond : q * (4 * 𝒵 2 N + 4) ≤
         4 * (q * E) + 4 * q := by
-      have hh := Nat.mul_le_mul_left 4 hclogN
+      have hh := 𝒦 4 hclogN
       calc
-        q * (4 * Nat.clog 2 N + 4) ≤ q * (4 * E + 4) := by gcongr
+        q * (4 * 𝒵 2 N + 4) ≤ q * (4 * E + 4) := by gcongr
         _ = 4 * (q * E) + 4 * q := by ring
     calc
-      _ ≤ 26 * Z3 + (4 * (q * E) + 4 * q) :=
-        Nat.add_le_add hGZ hsecond
+      _ ≤ 26 * Z3 + (4 * (q * E) + 4 * q) := 𝓆 hGZ hsecond
       _ ≤ 26 * Z3 + 4 * (10000 * Z3) + 4 * Z3 := by
-        have he : 4 * (q * E) ≤ 4 * (10000 * Z3) :=
-          Nat.mul_le_mul_left 4 hqE
-        have hq' : 4 * q ≤ 4 * Z3 := Nat.mul_le_mul_left 4 hqZ3
+        have he : 4 * (q * E) ≤ 4 * (10000 * Z3) := 𝒦 4 hqE
+        have hq' : 4 * q ≤ 4 * Z3 := 𝒦 4 hqZ3
         omega
       _ = 40030 * Z3 := by ring
-      _ ≤ 50000 * Z3 := Nat.mul_le_mul_right Z3 (by norm_num)
+      _ ≤ 50000 * Z3 := 𝒱 Z3 (by norm_num)
       _ = 50000 * C ^ 3 * L ^ 2 := by dsimp [Z3]; ring
   simpa [Q31, W, l, L, C, d, Bval,
     A, p, Dmax, Mmax, U, Vaff, A₀, B₀, N] using hH
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 10000 in
 theorem Q282 (w : ℕ) :
-    (Nat.clog 2 (2 * w + 1) + 1) ^ 2 ≤ 25 * (w + 1) := by
+    (𝒵 2 (2 * w + 1) + 1) ^ 2 ≤ 25 * (w + 1) := by
   let s := Nat.sqrt w
   let x := s + 1
   have hwlt : w < x ^ 2 := by
     simpa [x, pow_two] using Nat.lt_succ_sqrt w
   have hW : 2 * w + 1 ≤ 2 * x ^ 2 + 1 := by omega
   have hpow : 2 * x ^ 2 + 1 ≤ 2 ^ (2 * x) := by
-    simpa using Nat.two_mul_sq_add_one_le_two_pow_two_mul x
-  have hclog : Nat.clog 2 (2 * w + 1) ≤ 2 * x :=
-    (Nat.clog_le_iff_le_pow (by norm_num)).mpr (hW.trans hpow)
+    simpa using 𝓖 x
+  have hclog : 𝒵 2 (2 * w + 1) ≤ 2 * x :=
+    (𝓽 (by norm_num)).mpr (hW.trans hpow)
   have hsSq : s ^ 2 ≤ w := by
     simpa [pow_two] using Nat.sqrt_le w
   have hs : s ≤ w := Nat.sqrt_le_self w
   calc
-    (Nat.clog 2 (2 * w + 1) + 1) ^ 2 ≤ (2 * x + 1) ^ 2 :=
-      Nat.pow_le_pow_left (Nat.add_le_add_right hclog 1) 2
+    (𝒵 2 (2 * w + 1) + 1) ^ 2 ≤ (2 * x + 1) ^ 2 := 𝓃 (𝒷 hclog 1) 2
     _ ≤ 25 * (w + 1) := by
       dsimp [x]
       nlinarith
@@ -13442,9 +13353,9 @@ theorem Q173
     (q K G w Dtarget X V : ℕ) (hq : (2 : ℝ) ≤ c ^ q)
     (hDlt : Dtarget < n K)
     (hn : n K ≤ (4 * (2 * w + 1)) ^ 8)
-    (hG : G ≤ K + q * (8 * Nat.clog 2 (2 * w + 1) + 1))
+    (hG : G ≤ K + q * (8 * 𝒵 2 (2 * w + 1) + 1))
     (hd : (Q0 K G).card ≤
-      q * (8 * Nat.clog 2 (2 * w + 1) + 1))
+      q * (8 * 𝒵 2 (2 * w + 1) + 1))
     (hX : X < (2 * n K) * Q12 n K) :
     Q31
       n K G (n K * (2 * w + 1) ^ 8) w Dtarget X V q ≤
@@ -13453,7 +13364,7 @@ theorem Q173
     n hpos hmono c hc hratio q K G w Dtarget X V hq hDlt hn hG hd hX
   calc
     _ ≤ 50000 * (q + V + 2) ^ 3 *
-        (Nat.clog 2 (2 * w + 1) + 1) ^ 2 := hbin
+        (𝒵 2 (2 * w + 1) + 1) ^ 2 := hbin
     _ ≤ 50000 * (q + V + 2) ^ 3 * (25 * (w + 1)) := by
       gcongr
       exact Q282 w
@@ -13474,14 +13385,14 @@ theorem Q269 (q V : ℕ) :
   let A : ℝ := (1250000 * (q + V + 2) ^ 3 : ℕ)
   let C : ℝ := 4 * Q13 * A * r⁻¹
   let g : ℕ → ℝ := fun w => C * ((w + 1 : ℕ) : ℝ) * r ^ (w + 1)
-  have hrpos : 0 < r := by dsimp [r]; exact inv_pos.mpr Real.goldenRatio_pos
+  have hrpos : 0 < r := by dsimp [r]; exact inv_pos.mpr 𝒯
   have hr0 : 0 ≤ r := hrpos.le
   have hr1 : r < 1 := by
     dsimp [r]
-    exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact inv_lt_one_of_one_lt₀ 𝒩
   have hg : Tendsto g atTop (𝓝 0) := by
     have hbase := tendsto_pow_const_mul_const_pow_of_lt_one 1 hr0 hr1
-    have hshift := hbase.comp (Filter.tendsto_add_atTop_nat 1)
+    have hshift := hbase.comp (𝓎 1)
     have hconst := hshift.const_mul C
     simpa [g, mul_assoc] using hconst
   apply squeeze_zero
@@ -13494,12 +13405,12 @@ theorem Q269 (q V : ℕ) :
         2 * A * ((w + 1 : ℕ) : ℝ) := by
       have hAnat : 1 ≤ 1250000 * (q + V + 2) ^ 3 := by
         have hp : 1 ≤ (q + V + 2) ^ 3 := one_le_pow₀ (by omega)
-        exact hp.trans (Nat.le_mul_of_pos_left _ (by norm_num))
+        exact hp.trans (𝓼 _ (by norm_num))
       have hA : (1 : ℝ) ≤ A := by
         dsimp [A]
         exact_mod_cast hAnat
       have hw : (1 : ℝ) ≤ ((w + 1 : ℕ) : ℝ) := by
-        exact_mod_cast Nat.succ_le_succ (Nat.zero_le w)
+        exact_mod_cast 𝕺 (𝔄 w)
       have hAw : (1 : ℝ) ≤ A * ((w + 1 : ℕ) : ℝ) := by
         calc
           (1 : ℝ) = 1 * 1 := by ring
@@ -13545,14 +13456,14 @@ theorem Q237
     Q19 T * A ^ 2 * r⁻¹
   let g : ℕ → ℝ := fun w =>
     C * ((w + 1 : ℕ) : ℝ) ^ 2 * r ^ (w + 1)
-  have hrpos : 0 < r := by dsimp [r]; exact inv_pos.mpr Real.goldenRatio_pos
+  have hrpos : 0 < r := by dsimp [r]; exact inv_pos.mpr 𝒯
   have hr0 : 0 ≤ r := hrpos.le
   have hr1 : r < 1 := by
     dsimp [r]
-    exact inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio
+    exact inv_lt_one_of_one_lt₀ 𝒩
   have hg : Tendsto g atTop (𝓝 0) := by
     have hbase := tendsto_pow_const_mul_const_pow_of_lt_one 2 hr0 hr1
-    have hshift := hbase.comp (Filter.tendsto_add_atTop_nat 1)
+    have hshift := hbase.comp (𝓎 1)
     have hconst := hshift.const_mul C
     simpa [g, mul_assoc] using hconst
   apply squeeze_zero
@@ -13568,12 +13479,12 @@ theorem Q237
         2 * A * ((w + 1 : ℕ) : ℝ) := by
       have hAnat : 1 ≤ 1250000 * (q + V + 2) ^ 3 := by
         have hp : 1 ≤ (q + V + 2) ^ 3 := one_le_pow₀ (by omega)
-        exact hp.trans (Nat.le_mul_of_pos_left _ (by norm_num))
+        exact hp.trans (𝓼 _ (by norm_num))
       have hA : (1 : ℝ) ≤ A := by
         dsimp [A]
         exact_mod_cast hAnat
       have hw : (1 : ℝ) ≤ ((w + 1 : ℕ) : ℝ) := by
-        exact_mod_cast Nat.succ_le_succ (Nat.zero_le w)
+        exact_mod_cast 𝕺 (𝔄 w)
       have hAw : (1 : ℝ) ≤ A * ((w + 1 : ℕ) : ℝ) := by
         calc
           (1 : ℝ) = 1 * 1 := by ring
@@ -13628,43 +13539,41 @@ theorem Q237
 set_option maxRecDepth 10000 in
 theorem Q356
     (q w d : ℕ)
-    (hd : d ≤ q * (8 * Nat.clog 2 (2 * w + 1) + 1)) :
+    (hd : d ≤ q * (8 * 𝒵 2 (2 * w + 1) + 1)) :
     (2 * d + 1) * (2 * d + 2) ≤
       10000 * (q + 1) ^ 2 * (w + 1) := by
-  let l := Nat.clog 2 (2 * w + 1)
+  let l := 𝒵 2 (2 * w + 1)
   let L := l + 1
   have hqpos : q * (8 * l + 1) ≤ 9 * q * L := by
     calc
       _ ≤ q * (9 * L) := by
-        apply Nat.mul_le_mul_left
+        apply 𝒦
         dsimp [L]
         omega
       _ = _ := by ring
   have hd0 : d ≤ q * (8 * l + 1) := by simpa [l] using hd
   have hd' : d ≤ 9 * q * L := hd0.trans hqpos
-  have hab : q * L ≤ (q + 1) * L := Nat.mul_le_mul_right L (by omega)
+  have hab : q * L ≤ (q + 1) * L := 𝒱 L (by omega)
   have hbase : 2 ≤ 2 * ((q + 1) * L) := by
     have : 0 < (q + 1) * L := mul_pos (by omega) (by dsimp [L]; omega)
     omega
   have h18 : 18 * q * L ≤ 18 * (q + 1) * L := by
-    simpa [mul_assoc] using Nat.mul_le_mul_left 18 hab
+    simpa [mul_assoc] using 𝒦 18 hab
   have h2 : 2 ≤ 2 * (q + 1) * L := by simpa [mul_assoc] using hbase
   have h2d2 : 2 * d + 2 ≤ 20 * (q + 1) * L := by
     calc
       2 * d + 2 ≤ 18 * q * L + 2 := by
-        have hh := Nat.add_le_add_right (Nat.mul_le_mul_left 2 hd') 2
+        have hh := 𝒷 (𝒦 2 hd') 2
         calc
           _ ≤ 2 * (9 * q * L) + 2 := hh
           _ = 18 * q * L + 2 := by ring
-      _ ≤ 18 * (q + 1) * L + 2 * (q + 1) * L :=
-        Nat.add_le_add h18 h2
+      _ ≤ 18 * (q + 1) * L + 2 * (q + 1) * L := 𝓆 h18 h2
       _ = _ := by ring
   have h2d1 : 2 * d + 1 ≤ 20 * (q + 1) * L := by omega
   have hprod : (2 * d + 1) * (2 * d + 2) ≤
       400 * (q + 1) ^ 2 * L ^ 2 := by
     calc
-      _ ≤ (20 * (q + 1) * L) * (20 * (q + 1) * L) :=
-        Nat.mul_le_mul h2d1 h2d2
+      _ ≤ (20 * (q + 1) * L) * (20 * (q + 1) * L) := 𝓂 h2d1 h2d2
       _ = _ := by ring
   calc
     _ ≤ 400 * (q + 1) ^ 2 * L ^ 2 := hprod
@@ -13696,7 +13605,7 @@ theorem Q331
       ∀ nval nG d H : ℕ,
         w ^ 8 ≤ nval →
         nval * (2 * w + 1) ^ 8 < nG →
-        d ≤ q * (8 * Nat.clog 2 (2 * w + 1) + 1) →
+        d ≤ q * (8 * 𝒵 2 (2 * w + 1) + 1) →
         H ≤ Q9 q V w →
         let W : ℕ := 2 * w + 1
         let p : ℕ := (4 * nval) * 2 ^ V
@@ -13933,15 +13842,15 @@ theorem Q285
   let w := Q48 n K
   have hwle : w ≤ e := by
     dsimp [w, Q48, e]
-    exact Nat.div_le_self _ _
+    exact 𝓫 _ _
   have hrootUpper : n K ≤ (e + 1) ^ 8 :=
     (Q122 n K).le
   have heLt : e < 4 * (w + 1) := by
     dsimp [w, Q48, e]
-    simpa using Nat.lt_mul_div_succ e (by norm_num : 0 < 4)
+    simpa using 𝕪 e (by norm_num : 0 < 4)
   have heOne : e + 1 ≤ 4 * (2 * w + 1) := by omega
-  refine ⟨?_, hrootUpper.trans (Nat.pow_le_pow_left heOne 8)⟩
-  exact (Nat.pow_le_pow_left hwle 8).trans
+  refine ⟨?_, hrootUpper.trans (𝓃 heOne 8)⟩
+  exact (𝓃 hwle 8).trans
     (Q171 n K)
 theorem Q300
     (n : ℕ → ℕ) (K : ℕ)
@@ -13952,7 +13861,7 @@ theorem Q300
       (4 * n K).gcd (Q12 n K) := by
   have hfour : 4 * Q48 n K ≤ Q55 n K := by
     dsimp [Q48]
-    simpa [mul_comm] using Nat.mul_div_le (Q55 n K) 4
+    simpa [mul_comm] using 𝖃 (Q55 n K) 4
   omega
 theorem Q209
     (n : ℕ → ℕ) (hmono : StrictMono n) (V : ℕ) :
@@ -13967,16 +13876,15 @@ theorem Q209
   have hsucc : w + 1 ≤ 2 * w := by omega
   have hfour : 4 * w ≤ Q55 n K := by
     dsimp [w, Q48]
-    simpa [mul_comm] using Nat.mul_div_le (Q55 n K) 4
+    simpa [mul_comm] using 𝖃 (Q55 n K) 4
   calc
     2 * (4 * 2 ^ V) * ((w + 1) ^ 3) ^ 2 * w
         ≤ 2 * (4 * w) * (((2 * w) ^ 3) ^ 2) * w := by
           gcongr
     _ = 512 * w ^ 8 := by ring
-    _ ≤ 65536 * w ^ 8 :=
-      Nat.mul_le_mul_right (w ^ 8) (by norm_num)
+    _ ≤ 65536 * w ^ 8 := 𝒱 (w ^ 8) (by norm_num)
     _ = (4 * w) ^ 8 := by ring
-    _ ≤ Q55 n K ^ 8 := Nat.pow_le_pow_left hfour 8
+    _ ≤ Q55 n K ^ 8 := 𝓃 hfour 8
     _ ≤ n K := Q171 n K
 end OMAH1Research
 namespace OMAH1Research
@@ -14017,7 +13925,7 @@ theorem Q289
         ∀ nval nG d H : ℕ,
           w ^ 8 ≤ nval →
           nval * (2 * w + 1) ^ 8 < nG →
-          d ≤ q * (8 * Nat.clog 2 (2 * w + 1) + 1) →
+          d ≤ q * (8 * 𝒵 2 (2 * w + 1) + 1) →
           H ≤ Q9 q V w →
           let W : ℕ := 2 * w + 1
           let p : ℕ := (4 * nval) * 2 ^ V
@@ -14044,12 +13952,12 @@ theorem Q289
   have hodd : ∀ᶠ K : ℕ in atTop,
       Odd (Q11 (n K) /
         (Q11 (n K)).gcd (Q12 n K)) := by
-    apply Filter.eventually_atTop.mpr
+    apply 𝔘.mpr
     refine ⟨Kodd + 1, ?_⟩
     intro K hK
     exact hKodd K (by omega)
   have hall := hgcd.and (hsize.and (hodd.and hnumerical))
-  obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hall
+  obtain ⟨N, hN⟩ := 𝔘.mp hall
   obtain ⟨K, hNK, hnew⟩ :=
     Q358 n hpos hmono N
   have hdata := hN K hNK.le
@@ -14076,8 +13984,7 @@ theorem Q289
   have hDlt : Dtarget < n K := by dsimp [Dtarget]; omega
   have hg4dvd : (4 * n K).gcd P ∣ 2 * (2 * n K).gcd P := by
     exact Q307 (n K) P
-  have hg4le : (4 * n K).gcd P ≤ 2 * (2 * n K).gcd P :=
-    Nat.le_of_dvd (by positivity) hg4dvd
+  have hg4le : (4 * n K).gcd P ≤ 2 * (2 * n K).gcd P := 𝒿 (by positivity) hg4dvd
   have hwD : w < Dtarget := by
     have : 4 * w < 4 * Dtarget := by
       calc
@@ -14092,10 +13999,9 @@ theorem Q289
     let d := (2 * n K).gcd P
     have hdpos : 0 < d := by
       dsimp [d]
-      exact Nat.gcd_pos_of_pos_left P (by omega)
-    have hfac : d * ((2 * n K) / d) = 2 * n K :=
-      Nat.mul_div_cancel' (by dsimp [d]; exact Nat.gcd_dvd_left _ _)
-    have hmul := Nat.mul_le_mul_left d htwoQuot.2
+      exact 𝒪 P (by omega)
+    have hfac : d * ((2 * n K) / d) = 2 * n K := 𝒰 (by dsimp [d]; exact 𝒸 _ _)
+    have hmul := 𝒦 d htwoQuot.2
     have hthreeD : 3 * Dtarget ≤ n K := by
       rw [hfac] at hmul
       have hdEq : d = 2 * Dtarget := by
@@ -14104,22 +14010,22 @@ theorem Q289
       rw [hdEq] at hmul
       nlinarith
     have hfourD : 4 * w < 4 * Dtarget := by
-      exact (Nat.mul_lt_mul_left (by norm_num : 0 < 4)).2 hwD
+      exact (𝓋 (by norm_num : 0 < 4)).2 hwD
     dsimp [Dtarget] at hthreeD ⊢
     omega
   obtain ⟨hA, hpre, hmid, hpost⟩ :=
     Q130
       (n K) 1 w X r v (hpos K) (by norm_num) hX hrpos hrn hwr hwD
   have hDdvd : Dtarget ∣ n K := by
-    apply (Nat.mul_dvd_mul_iff_left (by norm_num : 0 < 2)).mp
+    apply (𝓦 (by norm_num : 0 < 2)).mp
     rw [show 2 * Dtarget = (2 * n K).gcd P by
       dsimp [Dtarget]
       omega]
-    exact Nat.gcd_dvd_left _ _
+    exact 𝒸 _ _
   let Q := n K / Dtarget
   have hQ : n K = Q * Dtarget := by
     dsimp [Q]
-    exact (Nat.div_mul_cancel hDdvd).symm
+    exact (𝕲 hDdvd).symm
   have hXcenter : Dtarget + X = n K * (2 * v + 1) := by
     have hDr : Dtarget + r = n K := by
       dsimp [Dtarget]
@@ -14169,7 +14075,7 @@ theorem Q289
       (φ⁻¹) ^ (w + 1) * (2 * Q8 H) < 1 := by
     have hr : 0 ≤ (φ⁻¹ : ℝ) := by positivity
     have hrle : φ⁻¹ ≤ (1 : ℝ) :=
-      (inv_le_one₀ Real.goldenRatio_pos).2 Real.one_lt_goldenRatio.le
+      (inv_le_one₀ 𝒯).2 𝒩.le
     have hpow : (φ⁻¹) ^ (w + 1) ≤ (φ⁻¹) ^ w := by
       rw [pow_succ]
       exact mul_le_of_le_one_right (pow_nonneg hr w) hrle
@@ -14238,12 +14144,12 @@ theorem Q289
   · simpa [w] using hsizeK
   · simp
   · intro k hk
-    have hkEq : k = K := Finset.mem_singleton.mp hk
+    have hkEq : k = K := 𝓮.mp hk
     subst k
     exact hKG
   · exact hPX
   · intro k hk
-    have hkEq : k = K := Finset.mem_singleton.mp hk
+    have hkEq : k = K := 𝓮.mp hk
     subst k
     exact dvd_trans (Q160 (n K))
       ⟨2 ^ V, by ring⟩
@@ -14307,7 +14213,7 @@ theorem h1_of_uniform_gap :
   obtain ⟨c, hc, hev⟩ := hgap
   obtain ⟨K0, hK0⟩ := eventually_atTop.mp hev
   have hpos : ∀ k, 0 < n (k + (K0 + 1)) := fun k =>
-    lt_of_le_of_lt (Nat.zero_le _) (hn (show 0 < k + (K0 + 1) by omega))
+    lt_of_le_of_lt (𝔄 _) (hn (show 0 < k + (K0 + 1) by omega))
   have hmono : StrictMono (fun k => n (k + (K0 + 1))) := fun a b hab => hn (by omega)
   have hratio : ∀ k, c * (n (k + (K0 + 1)) : ℝ) ≤ n (k + 1 + (K0 + 1)) := by
     intro k

@@ -1,4 +1,14 @@
 import OMAStatements.S_mo_43679
+open Bool renaming or_eq_true → 𝒸,and_eq_true → 𝒻,false_eq_true → 𝔁,not_eq_true' → 𝔅,not_true → 𝔹,false_or → 𝕞,and_eq_false_iff → 𝕺,false_ne_true → 𝖃,eq_false_iff → 𝖉,cond_false → 𝖔,cond_true → 𝖚,or_true → Ā,not → Ą
+open Finset renaming mem_filter → 𝒢,mem_univ → 𝒰,mem_singleton → 𝒲,mem_insert → 𝓀,univ → 𝓈,mem_image → 𝓫,min'_le → 𝓶,card_insert_of_notMem → 𝓸,eq_of_subset_of_card_le → 𝔉,mem_biUnion → 𝔍,sum_congr → 𝔓,mem_of_mem_erase → 𝔡,mem_toList → 𝔤,sum_const → 𝔨,le_sup → 𝔩,min'_mem → 𝔭,range → 𝔮,card_erase_of_mem → 𝔷,mem_erase → 𝔾,card_pair → 𝕀,max'_mem → 𝕆,le_max' → 𝕎,disjoint_left → 𝕓,card_le_card → 𝕗,card_biUnion → 𝕘,mem_range → 𝕤,le_min' → 𝕮,sum_range_succ → 𝕲,length_toList → 𝕴,filter_congr → 𝕹,card_filter → 𝕼,card_eq_one → 𝕽,mem_union → 𝖂,card_pos → 𝖈,max'_le → 𝖑,card → 𝖜,sum_range_succ' → ę,sum_range_add_sum_Ico → Ě,sum_pair → ě,sum_map_toList → Ĝ,sum_le_sum_of_subset → ĝ,sum_le_sum → Ğ,sum_insert → ğ,sum_image → Ġ,sum_eq_zero → ġ,sum_eq_sum_iff_of_le → Ģ,range_val → ģ,notMem_empty → Ĥ,nodup_toList → ĥ,mem_Ico → Ħ,filter_val → ħ,filter_subset → Ĩ,eq_univ_of_card → ĩ,disjoint_filter → Ī,coe_filter → ī,card_univ → Ĭ,card_singleton → ĭ,card_le_univ → Į,card_le_three → į,card_image_of_injective → İ,card_filter_le → ı,card_equiv → Ĳ,card_eq_zero → ĳ,card_eq_two → Ĵ,card_eq_three → ĵ,card_eq_sum_card_fiberwise → Ķ,card_bij' → ķ,Ico → ĸ
+open Fintype renaming card → 𝒵,equivFin → 𝓐,ofEquiv → 𝓠,ofFinite → 𝓡,card_prod → Ē,card_fin → ē,card_congr → Ĕ
+open Function renaming update → 𝒜,update_of_ne → 𝒥,comp_apply → 𝒩,iterate_succ_apply → 𝓃,update_self → 𝓅,Injective → 𝓊,comp_def → 𝓑,iterate_succ_apply' → 𝔎,iterate_add_apply → 𝔱,update_idem → Đ,iterate_zero_apply → đ
+open List renaming range → 𝒞,finRange → 𝒦,length_append → 𝒪,length_cons → 𝒬,replicate_succ → 𝒯,getD_eq_getElem?_getD → 𝒳,append_assoc → 𝒴,mem_range → 𝒷,replicate → 𝒹,singleton_append → 𝒿,length_finRange → 𝓁,getElem?_eq_getElem → 𝓂,length_map → 𝓆,all_eq_true → 𝓇,getElem?_append_right → 𝓍,range_succ → 𝓎,append_nil → 𝓏,getD_eq_getElem → 𝓒,map_append → 𝓓,mem_finRange → 𝓔,length_reverse → 𝓖,getElem?_append_left → 𝓗,flatMap_cons → 𝓘,mem_cons_of_mem → 𝓙,filter_append → 𝓜,ext_getElem → 𝓢,reverse_cons → 𝓥,map_id → 𝓦,length_replicate → 𝓨,reverse_reverse → 𝓩,mem_append → 𝓪,mem_map → 𝓭,filterMap_append → 𝓯,mem_cons → 𝓰,mem_cons_self → 𝓱,mem_flatMap → 𝓲,filter_cons → 𝓳,length_range → 𝓹,head?_eq_getElem? → 𝓻,cons_append → 𝓽,mem_singleton → 𝓿,getElem_range → 𝔀,getElem?_eq_none → 𝔂,map → 𝔃,map_map → 𝔄,filterMap_cons_some → 𝔈,getElem_mem → 𝔊,ofFn → 𝔖,getElem_map → 𝔗,getElem?_eq_some_iff → 𝔘,mem_pmap → 𝔙,map_cons → 𝔚,any_cons → 𝔛,length_filterMap_le → 𝔜,head?_cons → 𝔟,map_nil → 𝔥,filter_congr → 𝔦,length_singleton → 𝔪,any_eq_true → 𝔫,length_nil → 𝔯,mem_zipIdx_iff_getElem? → 𝔰,filterMap_nil → 𝔴,filterMap_map → 𝔵,flatten_cons → 𝔸,map_reverse → 𝕁,length_tail → 𝕂,flatMap_map → 𝕃,length_eq_zero_iff → 𝕄,flatMap_singleton → 𝕊,filter_eq_nil_iff → 𝕌,filter_map → 𝕍,zipIdx_singleton → 𝕏,take_append_drop → 𝕐,filter_replicate → 𝕒,getD_eq_default → 𝕖,length_flatMap → 𝕚,flatMap_append → 𝕛,filter_eq_self → 𝕜,filterMap_cons → 𝕝,sum_replicate → 𝕟,mem_filterMap → 𝕠,flatMap_congr → 𝕡,reverse_nil → 𝕧,not_mem_nil → 𝕨,getElem?_replicate_of_lt → 𝕪,nil_append → 𝕫,map_const' → 𝕬,append_inj → 𝕭,filterMap_cons_none → 𝕯,getElem?_cons_succ → 𝕱,mem_append_right → 𝕷,length_filter_le → 𝕸,mem_append_left → 𝕻,getD_cons_succ → 𝖀,getElem_take → 𝖄,getElem_drop → 𝖅,getElem?_map → 𝖆,any_eq_false → 𝖇,zipIdx_cons → 𝖊,mem_iff_get → 𝖋,mem_flatten → 𝖌,length_take → 𝖍,length_pmap → 𝖎,length_drop → 𝖏,flatMap_def → 𝖐,drop_left' → 𝖓,range_add → 𝖗,ofFn_succ → 𝖘,filterMap → 𝖙,reverse → 𝖞,get_mem → 𝖟,zipIdx_append → Ĺ,take_range → ĺ,tail → Ļ,sum_ofFn → ļ,sum_cons → Ľ,replicate_succ' → ľ,pmap → Ŀ,mem_of_mem_tail → ŀ,mem_of_mem_drop → Ł,mem_of_getElem? → ł,map_singleton → Ń,map_ofFn → ń,map_congr_left → Ņ,length_flatten → ņ,head?_nil → Ň,get_eq_getElem → ň,getLast_eq_getElem → ŉ,getLast_drop → Ŋ,getLast_cons → ŋ,getI_eq_getElem?_getD → Ō,getI_eq_getElem → ō,getElem_pmap → Ŏ,getElem_of_mem → ŏ,getElem_finRange → Ő,getElem?_replicate → ő,getElem?_ofFn → Œ,getElem?_nil → œ,getElem?_eq_none_iff → Ŕ,getD_cons_zero → ŕ,flatten_nil → Ŗ,flatten_append → ŗ,flatMap_nil → Ř,flatMap_assoc → ř,findIdx_lt_length_of_exists → Ś,findIdx_le_length → ś,findIdx_getElem → Ŝ,finRange_succ → ŝ,filter_nil → Ş,filterMap_eq_nil_iff → ş
+open Nat renaming zero_le → 𝒱,add_right_comm → 𝒶,le_of_lt → 𝒽,mod_eq_of_lt → 𝓋,add_lt_add_left → 𝓌,zero_add → 𝓚,mul_le_mul_right → 𝓛,le_add_right → 𝓣,mul_comm → 𝓧,div_eq_of_lt → 𝓵,div_add_mod → 𝓺,succ_mul → 𝔇,mod_lt → 𝔏,add_zero → 𝔐,add_comm → 𝔑,add_one_mul → 𝔒,testBit → 𝔔,mul_add_mod → 𝔢,mul_add_div → 𝔣,lt_succ_self → 𝔬,testBit_eq_inth → 𝔲,add_le_add_left → 𝔳,add_mul_mod_self_right → 𝔶,le_div_iff_mul_le → 𝕔,add_mul_div_right → 𝕕,size_eq_bits_len → 𝕙,pos_of_ne_zero → 𝕢,testBit_eq_decide_div_mod_eq → 𝕥,succ_le_succ → 𝕩,add_assoc → 𝕰,exists_eq_add_of_le → 𝕳,zero_mul → 𝕵,lt_or_ge → 𝕶,le_succ → 𝕾,div_lt_of_lt_mul → 𝕿,mul_le_mul_left → 𝖁,zero_lt_succ → 𝖒,not_lt_zero → 𝖕,div_le_self → 𝖖,add_le_add → 𝖛,size_pos → ā,mul_add → Ă,lt_size → ă,log2 → ċ
+open Option renaming isSome → 𝓮,bind_some → 𝕣,map_some → 𝕦,map → 𝖝,map_none → ĕ,isSome_some → Ė,isSome_none → ė,getD_some → Ę
+open Option.some renaming inj → 𝓼
+open Polynomial renaming C → 𝒾,X → 𝓉,eval_add → 𝓬,eval_X → 𝓴,eval_mul → 𝓷,eval_C → 𝓾,eval_comp → 𝔧,induction_on' → ą,eval_pow → Ć,eval_one → ć,eval_monomial → Ĉ,eval_eq_sum_range → ĉ
+
 
 -- Credit: @jonradoff
 
@@ -32,12 +42,12 @@ section PLM32
 section
 namespace Polynomial
 theorem q51 (p : Polynomial ℕ) : Monotone (fun n : ℕ ↦ p.eval n) := by
- induction p using Polynomial.induction_on' with
+ induction p using ą with
  | add r s hr hs =>
-   intro a b hab; simp only [Polynomial.eval_add]; exact Nat.add_le_add (hr hab) (hs hab)
+   intro a b hab; simp only [𝓬]; exact 𝖛 (hr hab) (hs hab)
  | monomial k c =>
-   intro a b hab; simp only [Polynomial.eval_monomial]
-   exact Nat.mul_le_mul_left c (Nat.pow_le_pow_left hab k)
+   intro a b hab; simp only [Ĉ]
+   exact 𝖁 c (Nat.pow_le_pow_left hab k)
 end Polynomial
 namespace Turing
 open Computability StateTransition
@@ -49,10 +59,10 @@ lemma q7s {σ : Type*} (f : σ → Option σ) (n : ℕ) :
    (flip bind f)^[n] none = none := by
  induction n with
  | zero => rfl
- | succ n ih => rw [Function.iterate_succ_apply]; exact ih
+ | succ n ih => rw [𝓃]; exact ih
 lemma q3q {σ : Type*} (f : σ → Option σ) (n : ℕ) {c c' : σ}
    (h : f c = some c') : (flip bind f)^[n + 1] (some c) = (flip bind f)^[n] (some c') := by
- rw [Function.iterate_succ_apply]; change (flip bind f)^[n] (f c) = _; rw [h]
+ rw [𝓃]; change (flip bind f)^[n] (f c) = _; rw [h]
 lemma q8 {σ : Type*} {f : σ → Option σ} {c c' : σ} {d : Option σ}
    {m : ℕ} (hstep : f c = some c') (h : ∃ s ≤ m, (flip bind f)^[s] (some c') = d) :
    ∃ s ≤ m + 1, (flip bind f)^[s] (some c) = d := by
@@ -63,7 +73,7 @@ lemma qe {σ : Type*} {f : σ → Option σ} {a b : σ} {c : Option σ}
    (h₂ : ∃ s ≤ m₂, (flip bind f)^[s] (some b) = c) :
    ∃ s ≤ m₁ + m₂, (flip bind f)^[s] (some a) = c := by
  rcases h₁ with ⟨s₁, hs₁, hev₁⟩; rcases h₂ with ⟨s₂, hs₂, hev₂⟩
- exact ⟨s₂ + s₁, by omega, by rw [Function.iterate_add_apply, hev₁, hev₂]⟩
+ exact ⟨s₂ + s₁, by omega, by rw [𝔱, hev₁, hev₂]⟩
 noncomputable def q1v {K : Type} [DecidableEq K] [Fintype K]
    (k₀ k₁ : K) (Γ : K → Type) [Fintype (Γ k₀)] (Λ : Type) [Fintype Λ] (main : Λ)
    (σ : Type) [Fintype σ] (v₀ : σ) (m : Λ → TM2.Stmt Γ Λ σ)
@@ -117,53 +127,53 @@ theorem qb8 {K : Type*} [DecidableEq K] {Γ : K → Type*} {Λ σ : Type*}
  induction s generalizing v S with
  | push k' f q ih =>
    simp only [TM2.stepAux, qf9]
-   have h := ih v (Function.update S k' (f v :: S k'))
+   have h := ih v (𝒜 S k' (f v :: S k'))
    by_cases hk : k = k'
-   · subst hk; simp only [Function.update_self, List.length_cons] at h; omega
-   · simp only [Function.update_of_ne hk] at h; omega
+   · subst hk; simp only [𝓅, 𝒬] at h; omega
+   · simp only [𝒥 hk] at h; omega
  | peek k' f q ih => simpa only [TM2.stepAux, qf2] using ih (f v (S k').head?) S
  | pop k' f q ih =>
    simp only [TM2.stepAux, qfm]
-   have h := ih (f v (S k').head?) (Function.update S k' (S k').tail)
+   have h := ih (f v (S k').head?) (𝒜 S k' (S k').tail)
    by_cases hk : k = k'
-   · subst hk; simp only [Function.update_self, List.length_tail] at h; omega
-   · simpa only [Function.update_of_ne hk] using h
+   · subst hk; simp only [𝓅, 𝕂] at h; omega
+   · simpa only [𝒥 hk] using h
  | load a q ih => simpa only [TM2.stepAux, qf1] using ih (a v) S
  | branch c q₁ q₂ ih₁ ih₂ =>
    simp only [TM2.stepAux, qdw]; cases c v
-   · exact (ih₂ v S).trans (Nat.add_le_add_left (le_max_right _ _) _)
-   · exact (ih₁ v S).trans (Nat.add_le_add_left (le_max_left _ _) _)
+   · exact (ih₂ v S).trans (𝔳 (le_max_right _ _) _)
+   · exact (ih₁ v S).trans (𝔳 (le_max_left _ _) _)
  | goto _ | halt => simp [TM2.stepAux]
 end TM2.Stmt
 namespace FinTM2
 def q5l (tm : FinTM2) : ℕ :=
- let _ := tm.ΛFin; Finset.univ.sup fun l ↦ (tm.m l).q2b
+ let _ := tm.ΛFin; 𝓈.sup fun l ↦ (tm.m l).q2b
 theorem qa3 (tm : FinTM2) (l : tm.Λ) :
    (tm.m l).q2b ≤ tm.q5l := by
- let _ := tm.ΛFin; exact Finset.le_sup (f := fun l' ↦ (tm.m l').q2b) (Finset.mem_univ l)
+ let _ := tm.ΛFin; exact 𝔩 (f := fun l' ↦ (tm.m l').q2b) (𝒰 l)
 theorem qcf (tm : FinTM2) {c c' : tm.Cfg} (h : tm.step c = some c') (k : tm.K) :
    ((c' : TM2.Cfg tm.Γ tm.Λ tm.σ).stk k).length ≤
      ((c : TM2.Cfg tm.Γ tm.Λ tm.σ).stk k).length + tm.q5l := by
  rcases c with ⟨_ | l, v, S⟩
  · simp [FinTM2.step, TM2.step] at h
- · rw [← Option.some.inj h]
+ · rw [← 𝓼 h]
    exact (TM2.Stmt.qb8 (tm.m l) v S k).trans
-     (Nat.add_le_add_left (tm.qa3 l) _)
+     (𝔳 (tm.qa3 l) _)
 theorem q9z (tm : FinTM2) (t : ℕ) {c c' : tm.Cfg}
    (h : (flip bind tm.step)^[t] (some c) = some c') (k : tm.K) :
    ((c' : TM2.Cfg tm.Γ tm.Λ tm.σ).stk k).length ≤
      ((c : TM2.Cfg tm.Γ tm.Λ tm.σ).stk k).length + t * tm.q5l := by
  induction t generalizing c with
- | zero => obtain rfl : c = c' := Option.some.inj h; simp
+ | zero => obtain rfl : c = c' := 𝓼 h; simp
  | succ t ih =>
    rcases hstep : tm.step c with _ | c₁
-   · rw [Function.iterate_succ_apply] at h
+   · rw [𝓃] at h
      change (flip bind tm.step)^[t] (tm.step c) = some c' at h
      rw [hstep, q7s] at h; cases h
    · rw [q3q tm.step t hstep] at h
      have h₁ := tm.qcf hstep k
      have h₂ := ih h
-     rw [Nat.succ_mul]; omega
+     rw [𝔇]; omega
 end FinTM2
 lemma qb3 (tm : FinTM2) (L : List (tm.Γ tm.k₀)) (k : tm.K) :
    ((initList tm L).stk k).length ≤ L.length := by
@@ -174,8 +184,8 @@ theorem TM2OutputsInTime.length_le {tm : FinTM2} {L : List (tm.Γ tm.k₀)}
  have hiter := tm.q9z h.steps h.evals_in_steps tm.k₁
  have hk₁ : ((haltList tm L' : TM2.Cfg tm.Γ tm.Λ tm.σ).stk tm.k₁) = L' := by simp [haltList]
  rw [hk₁] at hiter
- exact hiter.trans (Nat.add_le_add (qb3 tm L tm.k₁)
-   (Nat.mul_le_mul_right _ h.steps_le_m))
+ exact hiter.trans (𝖛 (qb3 tm L tm.k₁)
+   (𝓛 _ h.steps_le_m))
 def TM2OutputsInTime.mono {tm : FinTM2} {L : List (tm.Γ tm.k₀)}
    {L' : Option (List (tm.Γ tm.k₁))} {m₁ m₂ : ℕ}
    (h : TM2OutputsInTime tm L L' m₁) (hm : m₁ ≤ m₂) : TM2OutputsInTime tm L L' m₂ where
@@ -183,8 +193,7 @@ def TM2OutputsInTime.mono {tm : FinTM2} {L : List (tm.Γ tm.k₀)}
  steps_le_m := h.steps_le_m.trans hm
 noncomputable def TM2ComputableInPolyTime.q45 {α β αΓ βΓ : Type}
    {ea : α → List αΓ} {eb : β → List βΓ} {f : α → β}
-   (h : TM2ComputableInPolyTime ea eb f) : Polynomial ℕ :=
- Polynomial.X + Polynomial.C h.tm.q5l * h.time
+   (h : TM2ComputableInPolyTime ea eb f) : Polynomial ℕ := 𝓉 + 𝒾 h.tm.q5l * h.time
 @[simp]
 lemma TM2ComputableInPolyTime.qbs {α β αΓ βΓ : Type}
    {ea : α → List αΓ} {eb : β → List βΓ} {f : α → β}
@@ -195,7 +204,7 @@ theorem TM2ComputableInPolyTime.q6m {α β αΓ βΓ : Type}
    (h : TM2ComputableInPolyTime ea eb f) (a : α) :
    (eb (f a)).length ≤ h.q45.eval (ea a).length := by
  have hout := (h.outputsFun a).length_le
- simp only [List.length_map] at hout
+ simp only [𝓆] at hout
  rw [qbs, mul_comm]; exact hout
 end Turing
 namespace Computability
@@ -246,12 +255,11 @@ def q5v {K : Type*} {Γ : K → Type*} {Λ σ : Type*} (k : K) :
 lemma qar {K : Type*} [DecidableEq K] {Γ : K → Type*} {Λ σ : Type*}
    (k : K) (L : List (Γ k)) (q : TM2.Stmt Γ Λ σ) (v : σ) (S : ∀ j, List (Γ j)) :
    TM2.stepAux (q5v k L q) v S =
-     TM2.stepAux q v (Function.update S k (L.reverse ++ S k)) := by
+     TM2.stepAux q v (𝒜 S k (L.reverse ++ S k)) := by
  induction L generalizing S with
  | nil => simp [q5v]
  | cons x xs ih =>
-   simp only [q5v, TM2.stepAux, ih, Function.update_idem, Function.update_self,
-     List.reverse_cons, List.append_assoc, List.singleton_append]
+   simp only [q5v, TM2.stepAux, ih, Đ, 𝓅, 𝓥, 𝒴, 𝒿]
 abbrev qcp (αΓ βΓ : Type) : Bool → Type | false => αΓ | true => βΓ
 def q9t (αΓ βΓ : Type) (w₀ : List βΓ) :
    Bool → TM2.Stmt (qcp αΓ βΓ) Bool Bool
@@ -271,7 +279,7 @@ noncomputable def q3y {α β αΓ βΓ : Type} [Fintype αΓ]
      σ := Bool, initialState := false, m := q9t αΓ βΓ (eb b₀) }
  inputAlphabet := Equiv.refl αΓ
  outputAlphabet := Equiv.refl βΓ
- time := Polynomial.X + Polynomial.C 2
+ time := 𝓉 + 𝒾 2
  outputsFun a := by
    let w₀ := eb b₀
    let L := (ea a).map (Equiv.refl αΓ).invFun
@@ -281,19 +289,19 @@ noncomputable def q3y {α β αΓ βΓ : Type} [Fintype αΓ]
          some (q8a αΓ βΓ (some true) [] []) := fun u ↦ by
      induction u with
      | nil =>
-       refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+       refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
        exact congrArg some (qg rfl rfl fun b ↦ by cases b <;> rfl)
      | cons _ _ ih =>
-       rw [List.length_cons, Nat.add_right_comm]
+       rw [𝒬, 𝒶]
        refine q8 ?_ ih
        exact congrArg some (qg rfl rfl fun b ↦ by cases b <;> rfl)
    have hwrite : ∃ s ≤ 1,
        (flip bind (TM2.step (q9t αΓ βΓ w₀)))^[s]
          (some (q8a αΓ βΓ (some true) [] [])) =
          some (q8a αΓ βΓ none [] (w₀.map (Equiv.refl βΓ).invFun)) := by
-     refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+     refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
      dsimp only [TM2.step, q9t, q8a]
-     rw [qar, List.reverse_reverse]
+     rw [qar, 𝓩]
      exact congrArg some (qg rfl rfl fun b ↦ by cases b <;> simp [Equiv.refl])
    refine TM2OutputsInTime.mono
      (q1v false true (qcp αΓ βΓ) Bool false Bool false
@@ -303,12 +311,12 @@ noncomputable def q3y {α β αΓ βΓ : Type} [Fintype αΓ]
        ⟨rfl, rfl, rfl, fun k hk ↦ by cases k <;> [exact (hk rfl).elim; rfl]⟩
        ⟨rfl, rfl, rfl, fun k hk ↦ by cases k <;> [rfl; exact (hk rfl).elim]⟩
        (qe (hclear L) hwrite)) ?_
-   simp only [L, List.length_map, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C]
+   simp only [L, 𝓆, 𝓬, 𝓴, 𝓾]
    omega
 @[simp]
 lemma qer {α β αΓ βΓ : Type} [Fintype αΓ]
    (ea : α → List αΓ) (eb : β → List βΓ) (b₀ : β) :
-   (q3y ea eb b₀).time = Polynomial.X + Polynomial.C 2 := by rfl
+   (q3y ea eb b₀).time = 𝓉 + 𝒾 2 := by rfl
 def q2u {K K' : Type} {Γ' : K' → Type} {Λ Λ' σ σ' : Type}
    (injK : K → K') (injΛ : Λ → Λ') (onHalt : Option Λ')
    (getσ : σ' → σ) (setσ : σ' → σ → σ') :
@@ -336,7 +344,7 @@ lemma qe0 {K K' : Type} [DecidableEq K] [DecidableEq K']
    (hget : ∀ v, getσ (mkσ v) = v) (hset : ∀ v w, setσ (mkσ v) w = mkσ w)
    (mkStk : (∀ k, List (Γ' (injK k))) → ∀ k', List (Γ' k'))
    (hgetStk : ∀ S k, mkStk S (injK k) = S k)
-   (hupdStk : ∀ S k u, Function.update (mkStk S) (injK k) u = mkStk (Function.update S k u))
+   (hupdStk : ∀ S k u, 𝒜 (mkStk S) (injK k) u = mkStk (𝒜 S k u))
    (s : TM2.Stmt (fun k ↦ Γ' (injK k)) Λ σ) (v : σ) (S : ∀ k, List (Γ' (injK k))) :
    TM2.stepAux (q2u injK injΛ onHalt getσ setσ s) (mkσ v) (mkStk S) =
      q14 injK injΛ onHalt mkσ mkStk (TM2.stepAux s v S) := by
@@ -356,7 +364,7 @@ lemma q5d {K K' : Type} [DecidableEq K] [DecidableEq K']
    (hget : ∀ v, getσ (mkσ v) = v) (hset : ∀ v w, setσ (mkσ v) w = mkσ w)
    (mkStk : (∀ k, List (Γ' (injK k))) → ∀ k', List (Γ' k'))
    (hgetStk : ∀ S k, mkStk S (injK k) = S k)
-   (hupdStk : ∀ S k u, Function.update (mkStk S) (injK k) u = mkStk (Function.update S k u))
+   (hupdStk : ∀ S k u, 𝒜 (mkStk S) (injK k) u = mkStk (𝒜 S k u))
    (M₀ : Λ → TM2.Stmt (fun k ↦ Γ' (injK k)) Λ σ) (M' : Λ' → TM2.Stmt Γ' Λ' σ')
    (hM : ∀ l, M' (injΛ l) = q2u injK injΛ onHalt getσ setσ (M₀ l))
    (t : ℕ) {c c' : TM2.Cfg (fun k ↦ Γ' (injK k)) Λ σ}
@@ -364,10 +372,10 @@ lemma q5d {K K' : Type} [DecidableEq K] [DecidableEq K']
    (flip bind (TM2.step M'))^[t] (some (q14 injK injΛ onHalt mkσ mkStk c)) =
      some (q14 injK injΛ onHalt mkσ mkStk c') := by
  induction t generalizing c with
- | zero => obtain rfl : c = c' := Option.some.inj ht; rfl
+ | zero => obtain rfl : c = c' := 𝓼 ht; rfl
  | succ t ih =>
    rcases c with ⟨_ | l, v, S⟩
-   · rw [Function.iterate_succ_apply] at ht
+   · rw [𝓃] at ht
      change (flip bind (TM2.step M₀))^[t] none = some c' at ht
      rw [q7s] at ht; cases ht
    · have hstep₀ : TM2.step M₀ ⟨some l, v, S⟩ = some (TM2.stepAux (M₀ l) v S) := rfl
@@ -399,12 +407,9 @@ lemma qy {K' : Type} [DecidableEq K'] {Γ' : K' → Type}
    (S₀ : ∀ k, List (Γ' k)) (u : List (Γ' kSrc)) (acc : List (Γ' kDst)) :
    ∃ s ≤ u.length + 1,
      (flip bind (TM2.step M))^[s]
-       (some ⟨some lLoop, v₀, Function.update (Function.update S₀ kSrc u) kDst acc⟩) =
-       some ⟨onEmpty, v₀,
-         Function.update (Function.update S₀ kSrc []) kDst ((u.reverse.map tr) ++ acc)⟩ := by
- have hstk_eq : ∀ (a : List (Γ' kSrc)) (b : List (Γ' kDst)) (k : K'),
-     Function.update (Function.update (Function.update S₀ kSrc a) kDst b) kSrc a.tail k =
-       Function.update (Function.update S₀ kSrc a.tail) kDst b k := fun a b k ↦ by
+       (some ⟨some lLoop, v₀, 𝒜 (𝒜 S₀ kSrc u) kDst acc⟩) =
+       some ⟨onEmpty, v₀, 𝒜 (𝒜 S₀ kSrc []) kDst ((u.reverse.map tr) ++ acc)⟩ := by
+ have hstk_eq : ∀ (a : List (Γ' kSrc)) (b : List (Γ' kDst)) (k : K'), 𝒜 (𝒜 (𝒜 S₀ kSrc a) kDst b) kSrc a.tail k = 𝒜 (𝒜 S₀ kSrc a.tail) kDst b k := fun a b k ↦ by
    by_cases hk1 : k = kSrc
    · subst hk1; simp [hne]
    · by_cases hk2 : k = kDst <;> [ (subst hk2; simp [hk1]); simp [hk1, hk2] ]
@@ -413,36 +418,31 @@ lemma qy {K' : Type} [DecidableEq K'] {Γ' : K' → Type}
    | nil =>
      cases acc with
      | nil =>
-       refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+       refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
        change some (TM2.stepAux (M lLoop) v₀ _) = _; rw [hM, hd]; cases onEmpty <;> rfl
      | cons y _ => have h := hdOpt y; rw [hd] at h; cases h
    | cons x _ => have h := hdOpt (tr x); rw [hd] at h; cases h
  · induction u generalizing acc with
    | nil =>
-     refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+     refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
      change some (TM2.stepAux (M lLoop) v₀ _) = _
      rw [hM, hd]; dsimp only [q23, TM2.stepAux]
-     rw [Function.update_of_ne hne, Function.update_self]
-     simp only [List.head?_nil, Option.map_none, hget_none, Option.isSome_none, Bool.cond_false,
-       List.reverse_nil, List.map_nil, List.nil_append]
+     rw [𝒥 hne, 𝓅]
+     simp only [Ň, ĕ, hget_none, ė, 𝖔, 𝕧, 𝔥, 𝕫]
      cases onEmpty <;> exact congrArg some (qg rfl rfl (hstk_eq [] acc))
    | cons x xs ih =>
-     rw [List.length_cons, Nat.add_right_comm, List.reverse_cons, List.map_append,
-       List.append_assoc, List.map_cons, List.map_nil, List.singleton_append]
+     rw [𝒬, 𝒶, 𝓥, 𝓓, 𝒴, 𝔚, 𝔥, 𝒿]
      refine q8 ?_ (ih (tr x :: acc))
      change some (TM2.stepAux (M lLoop) v₀ _) = _
      rw [hM, hd]; dsimp only [q23, TM2.stepAux]
-     rw [Function.update_of_ne hne, Function.update_self]
-     simp only [List.head?_cons, Option.map_some, hget_some, Option.isSome_some, Bool.cond_true,
-       Option.getD_some]
+     rw [𝒥 hne, 𝓅]
+     simp only [𝔟, 𝕦, hget_some, Ė, 𝖚, Ę]
      refine congrArg some (qg rfl rfl fun k ↦ ?_)
      dsimp only
      by_cases hk : k = kDst
      · subst hk
-       rw [Function.update_self, Function.update_self, hstk_eq (x :: xs) acc k,
-         Function.update_self]
-     · rw [Function.update_of_ne hk, Function.update_of_ne hk, hstk_eq (x :: xs) acc k,
-         Function.update_of_ne hk]; rfl
+       rw [𝓅, 𝓅, hstk_eq (x :: xs) acc k, 𝓅]
+     · rw [𝒥 hk, 𝒥 hk, hstk_eq (x :: xs) acc k, 𝒥 hk]; rfl
 abbrev q56 (αΓ βΓ : Type) : Fin 3 → Type | 0 => αΓ | 1 | 2 => βΓ
 def q4z (αΓ βΓ : Type) (bOpt : Option βΓ) (p : αΓ → Option βΓ) :
    Bool → TM2.Stmt (q56 αΓ βΓ) Bool (Option (Option βΓ))
@@ -450,11 +450,11 @@ def q4z (αΓ βΓ : Type) (bOpt : Option βΓ) (p : αΓ → Option βΓ) :
    match bOpt with
    | none =>
      .pop 0 (fun _ o ↦ o.map fun _ ↦ none)
-       (.branch Option.isSome (.load (fun _ ↦ none) (.goto fun _ ↦ false))
+       (.branch 𝓮 (.load (fun _ ↦ none) (.goto fun _ ↦ false))
          (.load (fun _ ↦ none) .halt))
    | some b₀ =>
      .pop 0 (fun _ o ↦ o.map p)
-       (.branch Option.isSome
+       (.branch 𝓮
          (.branch (fun v ↦ (v.getD none).isSome)
            (.push 1 (fun v ↦ (v.getD none).getD b₀) (.load (fun _ ↦ none) (.goto fun _ ↦ false)))
            (.load (fun _ ↦ none) (.goto fun _ ↦ false)))
@@ -466,14 +466,14 @@ def q24 (αΓ βΓ : Type) (l : Option Bool) (u₀ : List αΓ) (u₁ u₂ : Lis
 noncomputable def q1z (αΓ βΓ : Type)
    [Fintype αΓ] [Fintype βΓ] (p : αΓ → Option βΓ) :
    TM2ComputableInPolyTime (id : List αΓ → List αΓ) (id : List βΓ → List βΓ)
-     (List.filterMap p) where
+     (𝖙 p) where
  tm :=
    { K := Fin 3, k₀ := 0, k₁ := 2, Γ := q56 αΓ βΓ, Λ := Bool, main := false,
      σ := Option (Option βΓ), initialState := none,
      Γk₀Fin := inferInstanceAs (Fintype αΓ), m := q4z αΓ βΓ (q17 βΓ) p }
  inputAlphabet := Equiv.refl αΓ
  outputAlphabet := Equiv.refl βΓ
- time := Polynomial.C 2 * Polynomial.X + Polynomial.C 2
+ time := 𝒾 2 * 𝓉 + 𝒾 2
  outputsFun L := by
    let bOpt := q17 βΓ
    let qb := q4z αΓ βΓ bOpt p
@@ -492,12 +492,12 @@ noncomputable def q1z (αΓ βΓ : Type)
              some (q24 αΓ βΓ none [] [] []) := fun u ↦ by
          induction u with
          | nil =>
-           refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+           refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
            change some (TM2.stepAux (qb false) none _) = _
            simp only [qb, q4z, hb, TM2.stepAux, q24]
            exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
          | cons _ _ ih =>
-           rw [List.length_cons, Nat.add_right_comm]
+           rw [𝒬, 𝒶]
            refine q8 ?_ ih
            change some (TM2.stepAux (qb false) none _) = _
            simp only [qb, q4z, hb, TM2.stepAux, q24]
@@ -508,54 +508,50 @@ noncomputable def q1z (αΓ βΓ : Type)
              some (q24 αΓ βΓ (some true) [] ((u.filterMap p).reverse ++ acc) []) := by
          intro u; induction u with
          | nil =>
-           intro acc; refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+           intro acc; refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
            change some (TM2.stepAux (qb false) none _) = _
-           simp only [qb, q4z, hb, TM2.stepAux, q24, List.filterMap_nil,
-             List.reverse_nil, List.nil_append]
+           simp only [qb, q4z, hb, TM2.stepAux, q24, 𝔴, 𝕧, 𝕫]
            exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
          | cons a as ih =>
-           intro acc; rw [List.length_cons, Nat.add_right_comm]
+           intro acc; rw [𝒬, 𝒶]
            rcases hpa : p a with _ | b
-           · simp only [List.filterMap_cons_none hpa]
+           · simp only [𝕯 hpa]
              refine q8 ?_ (ih acc)
              change some (TM2.stepAux (qb false) none _) = _
              dsimp only [qb, q4z]
              rw [hb]
-             dsimp only [TM2.stepAux, q24, List.head?_cons, Option.map_some]
+             dsimp only [TM2.stepAux, q24, 𝔟, 𝕦]
              rw [hpa]
              exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
-           · simp only [List.filterMap_cons_some hpa, List.reverse_cons, List.append_assoc,
-               List.singleton_append]
+           · simp only [𝔈 hpa, 𝓥, 𝒴, 𝒿]
              refine q8 ?_ (ih (b :: acc))
              change some (TM2.stepAux (qb false) none _) = _
              dsimp only [qb, q4z]
              rw [hb]
-             dsimp only [TM2.stepAux, q24, List.head?_cons, Option.map_some]
+             dsimp only [TM2.stepAux, q24, 𝔟, 𝕦]
              rw [hpa]
              exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
-       have h1L := h1 L []; rw [List.append_nil] at h1L
+       have h1L := h1 L []; rw [𝓏] at h1L
        let emptyStk : ∀ k : Fin 3, List (q56 αΓ βΓ k) := fun _ ↦ []
        have hcfg_mid : q24 αΓ βΓ (some true) [] (L.filterMap p).reverse [] =
-           ⟨some true, none,
-             Function.update (Function.update emptyStk 1 (L.filterMap p).reverse) 2 []⟩ :=
+           ⟨some true, none, 𝒜 (𝒜 emptyStk 1 (L.filterMap p).reverse) 2 []⟩ :=
          qg rfl rfl fun i ↦ by fin_cases i <;> rfl
        rw [hcfg_mid] at h1L
        have h2 := qy qb 1 2 (by decide) id
          (fun v ↦ v.getD none) (fun o ↦ o.map some) none (fun _ ↦ rfl) rfl
          true none bOpt q1d rfl emptyStk (L.filterMap p).reverse []
-       rw [List.reverse_reverse, List.map_id, List.append_nil, List.length_reverse] at h2
+       rw [𝓩, 𝓦, 𝓏, 𝓖] at h2
        have hcfg_end :
-           (⟨none, none, Function.update (Function.update emptyStk 1 []) 2 (L.filterMap p)⟩ :
+           (⟨none, none, 𝒜 (𝒜 emptyStk 1 []) 2 (L.filterMap p)⟩ :
              TM2.Cfg (q56 αΓ βΓ) Bool (Option (Option βΓ))) =
            q24 αΓ βΓ none [] [] (L.filterMap p) :=
          qg rfl rfl fun i ↦ by fin_cases i <;> rfl
        rw [hcfg_end] at h2
        rcases qe h1L h2 with ⟨s, hs, htot⟩
-       exact ⟨s, hs.trans (by have := List.length_filterMap_le p L; omega), htot⟩
+       exact ⟨s, hs.trans (by have := 𝔜 p L; omega), htot⟩
    let instΓ0 : Fintype (q56 αΓ βΓ 0) := inferInstanceAs (Fintype αΓ)
-   have hmapL : List.map (Equiv.refl αΓ).invFun L = L := List.map_id L
-   have hmapOut : List.map (Equiv.refl βΓ).invFun (L.filterMap p) = L.filterMap p :=
-     List.map_id (L.filterMap p)
+   have hmapL : 𝔃 (Equiv.refl αΓ).invFun L = L := 𝓦 L
+   have hmapOut : 𝔃 (Equiv.refl βΓ).invFun (L.filterMap p) = L.filterMap p := 𝓦 (L.filterMap p)
    dsimp only [id_eq]
    rw [hmapL, hmapOut]
    refine TM2OutputsInTime.mono
@@ -570,8 +566,7 @@ noncomputable def q1z (αΓ βΓ : Type)
 @[simp]
 lemma qc3 (αΓ βΓ : Type)
    [Fintype αΓ] [Fintype βΓ] (p : αΓ → Option βΓ) :
-   (q1z αΓ βΓ p).time =
-     Polynomial.C 2 * Polynomial.X + Polynomial.C 2 := by rfl
+   (q1z αΓ βΓ p).time = 𝒾 2 * 𝓉 + 𝒾 2 := by rfl
 noncomputable def q7g {α β αΓ βΓ : Type} [Fintype αΓ] [Fintype βΓ]
    (ea : α → List αΓ) (eb : β → List βΓ) :
    TM2ComputableInPolyTime (q6 ea eb) ea Prod.fst :=
@@ -579,13 +574,12 @@ noncomputable def q7g {α β αΓ βΓ : Type} [Fintype αΓ] [Fintype βΓ]
  { tm := M.tm, inputAlphabet := M.inputAlphabet, outputAlphabet := M.outputAlphabet, time := M.time
    outputsFun := fun p ↦ by
      have hflt : (q6 ea eb p).filterMap Sum.getLeft? = ea p.1 := by
-       simp [q9q, Function.comp_def]
+       simp [q9q, 𝓑]
      simpa only [id_eq, hflt] using M.outputsFun (q6 ea eb p) }
 @[simp]
 lemma qf8 {α β αΓ βΓ : Type} [Fintype αΓ] [Fintype βΓ]
    (ea : α → List αΓ) (eb : β → List βΓ) :
-   (q7g ea eb).time =
-     Polynomial.C 2 * Polynomial.X + Polynomial.C 2 := by rfl
+   (q7g ea eb).time = 𝒾 2 * 𝓉 + 𝒾 2 := by rfl
 noncomputable def q7j {α β αΓ βΓ : Type} [Fintype αΓ] [Fintype βΓ]
    (ea : α → List αΓ) (eb : β → List βΓ) :
    TM2ComputableInPolyTime (q6 ea eb) eb Prod.snd :=
@@ -593,36 +587,35 @@ noncomputable def q7j {α β αΓ βΓ : Type} [Fintype αΓ] [Fintype βΓ]
  { tm := M.tm, inputAlphabet := M.inputAlphabet, outputAlphabet := M.outputAlphabet, time := M.time
    outputsFun := fun p ↦ by
      have hflt : (q6 ea eb p).filterMap Sum.getRight? = eb p.2 := by
-       simp [q9q, Function.comp_def]
+       simp [q9q, 𝓑]
      simpa only [id_eq, hflt] using M.outputsFun (q6 ea eb p) }
 @[simp]
 lemma qev {α β αΓ βΓ : Type} [Fintype αΓ] [Fintype βΓ]
    (ea : α → List αΓ) (eb : β → List βΓ) :
-   (q7j ea eb).time =
-     Polynomial.C 2 * Polynomial.X + Polynomial.C 2 := by rfl
+   (q7j ea eb).time = 𝒾 2 * 𝓉 + 𝒾 2 := by rfl
 end Turing
 namespace Computability
 open Turing
 theorem q1f {α αΓ : Type} [Finite αΓ] (ea : α → List αΓ) :
    q1 ea ea id := by
- let _ := Fintype.ofFinite αΓ
+ let _ := 𝓡 αΓ
  exact ⟨idComputableInPolyTime ea⟩
 theorem q2z {α β αΓ βΓ : Type} [Finite αΓ]
    (ea : α → List αΓ) (eb : β → List βΓ) (b₀ : β) :
    q1 ea eb (fun _ ↦ b₀) := by
- let _ := Fintype.ofFinite αΓ
+ let _ := 𝓡 αΓ
  exact ⟨q3y ea eb b₀⟩
 theorem q3f {α β αΓ βΓ : Type} [Finite αΓ] [Finite βΓ]
    (ea : α → List αΓ) (eb : β → List βΓ) :
    q1 (q6 ea eb) ea Prod.fst := by
- let _ := Fintype.ofFinite αΓ
- let _ := Fintype.ofFinite βΓ
+ let _ := 𝓡 αΓ
+ let _ := 𝓡 βΓ
  exact ⟨q7g ea eb⟩
 theorem q3b {α β αΓ βΓ : Type} [Finite αΓ] [Finite βΓ]
    (ea : α → List αΓ) (eb : β → List βΓ) :
    q1 (q6 ea eb) eb Prod.snd := by
- let _ := Fintype.ofFinite αΓ
- let _ := Fintype.ofFinite βΓ
+ let _ := 𝓡 αΓ
+ let _ := 𝓡 βΓ
  exact ⟨q7j ea eb⟩
 end Computability
 end
@@ -645,7 +638,7 @@ noncomputable def TM2ComputableInPolyTime.comp {α β γ αΓ βΓ γΓ : Type}
  let _ := h₁.tm.ΛFin; let _ := h₂.tm.ΛFin
  let _ := h₁.tm.σFin; let _ := h₂.tm.σFin
  let _ := h₁.tm.Γk₀Fin; let _ := h₂.tm.Γk₀Fin
- let _ : Fintype βΓ := Fintype.ofEquiv _ h₂.inputAlphabet
+ let _ : Fintype βΓ := 𝓠 _ h₂.inputAlphabet
  let K' := qjv h₁.tm.K h₂.tm.K
  let Γ' := qlr h₁.tm.Γ h₂.tm.Γ βΓ
  let Λ' := qme h₁.tm.Λ h₂.tm.Λ
@@ -669,7 +662,7 @@ noncomputable def TM2ComputableInPolyTime.comp {α β γ αΓ βΓ γΓ : Type}
    | .inl (.inr l) =>
      q2u injK₂ injΛ₂ none (fun s ↦ s.2.1) (fun s v ↦ (s.1, v, s.2.2)) (h₂.tm.m l)
  let B₁ := h₁.q45
- let pTime : Polynomial ℕ := h₁.time + Polynomial.C 2 * B₁ + Polynomial.C 2 + h₂.time.comp B₁
+ let pTime : Polynomial ℕ := h₁.time + 𝒾 2 * B₁ + 𝒾 2 + h₂.time.comp B₁
  let instΓk₀ : Fintype (Γ' (injK₁ h₁.tm.k₀)) := h₁.tm.Γk₀Fin
  refine
    { tm := { K := K', k₀ := injK₁ h₁.tm.k₀, k₁ := injK₂ h₂.tm.k₁, Γ := Γ',
@@ -705,7 +698,7 @@ noncomputable def TM2ComputableInPolyTime.comp {α β γ αΓ βΓ γΓ : Type}
        funext j; rcases j with ((k' | _) | ⟨⟩)
        · by_cases hk : k' = k
          · subst hk; simp [mkStk₁, injK₁]
-         · rw [Function.update_of_ne (a := Sum.inl (Sum.inl k')) (a' := injK₁ k)
+         · rw [𝒥 (a := Sum.inl (Sum.inl k')) (a' := injK₁ k)
              (fun h ↦ hk (Sum.inl.inj (Sum.inl.inj h)))]
            simp [mkStk₁, hk]
        · rfl
@@ -715,15 +708,14 @@ noncomputable def TM2ComputableInPolyTime.comp {α β γ αΓ βΓ γΓ : Type}
      (by exact hout₁.evals_in_steps)⟩
  have hcfg₁_end : q14 injK₁ injΛ₁ (some (.inr false))
      (fun v ↦ (v, h₂.tm.initialState, none, none)) mkStk₁ halt₁ =
-     ⟨some (.inr false), v₀,
-       Function.update (Function.update emptyStk (injK₁ h₁.tm.k₁) out₁) (.inr ()) []⟩ :=
+     ⟨some (.inr false), v₀, 𝒜 (𝒜 emptyStk (injK₁ h₁.tm.k₁) out₁) (.inr ()) []⟩ :=
    qg rfl rfl fun
      | .inl (.inl k) => by
        dsimp only [q14, mkStk₁, halt₁, haltList, emptyStk]
-       rw [Function.update_of_ne (fun h : Sum.inl (Sum.inl k) = Sum.inr () ↦ nomatch h)]
+       rw [𝒥 (fun h : Sum.inl (Sum.inl k) = Sum.inr () ↦ nomatch h)]
        by_cases hk : k = h₁.tm.k₁
        · subst hk; simp [injK₁]
-       · rw [Function.update_of_ne (fun h : Sum.inl (Sum.inl k) = injK₁ h₁.tm.k₁ ↦
+       · rw [𝒥 (fun h : Sum.inl (Sum.inl k) = injK₁ h₁.tm.k₁ ↦
            hk (Sum.inl.inj (Sum.inl.inj h)))]; simp [hk]
      | .inl (.inr _) | .inr () => rfl
  rw [hcfg₁_end] at hp₁
@@ -732,30 +724,24 @@ noncomputable def TM2ComputableInPolyTime.comp {α β γ αΓ βΓ γΓ : Type}
    v₀ (fun _ ↦ rfl) rfl (.inr false) (some (.inr true)) (q17 βΓ) q1d rfl
    emptyStk (out₁ : List (Γ' (injK₁ h₁.tm.k₁))) ([] : List (Γ' (.inr ())))
  have hout₁_map : out₁.reverse.map h₁.outputAlphabet ++ [] = mid.reverse := by
-   simp [out₁, ← List.map_reverse]
+   simp [out₁, ← 𝕁]
  rw [hout₁_map] at hp_rev₁
  have hstk_mid :
-     Function.update (Function.update emptyStk (injK₁ h₁.tm.k₁) []) (.inr ()) mid.reverse =
-     Function.update (Function.update emptyStk (.inr ()) mid.reverse) (injK₂ h₂.tm.k₀) [] := by
+     𝒜 (𝒜 emptyStk (injK₁ h₁.tm.k₁) []) (.inr ()) mid.reverse = 𝒜 (𝒜 emptyStk (.inr ()) mid.reverse) (injK₂ h₂.tm.k₀) [] := by
    funext j; rcases j with ((k | k) | u)
-   · rw [Function.update_of_ne (fun h : Sum.inl (Sum.inl k) = Sum.inr () ↦ nomatch h),
-       Function.update_of_ne (fun h : Sum.inl (Sum.inl k) = injK₂ h₂.tm.k₀ ↦ nomatch h),
-       Function.update_of_ne (fun h : Sum.inl (Sum.inl k) = Sum.inr () ↦ nomatch h)]
+   · rw [𝒥 (fun h : Sum.inl (Sum.inl k) = Sum.inr () ↦ nomatch h), 𝒥 (fun h : Sum.inl (Sum.inl k) = injK₂ h₂.tm.k₀ ↦ nomatch h), 𝒥 (fun h : Sum.inl (Sum.inl k) = Sum.inr () ↦ nomatch h)]
      by_cases hk : k = h₁.tm.k₁
      · subst hk; simp [emptyStk, injK₁]
-     · rw [Function.update_of_ne (fun h : Sum.inl (Sum.inl k) = injK₁ h₁.tm.k₁ ↦
+     · rw [𝒥 (fun h : Sum.inl (Sum.inl k) = injK₁ h₁.tm.k₁ ↦
          hk (Sum.inl.inj (Sum.inl.inj h)))]
-   · rw [Function.update_of_ne (fun h : Sum.inl (Sum.inr k) = Sum.inr () ↦ nomatch h),
-       Function.update_of_ne (fun h : Sum.inl (Sum.inr k) = injK₁ h₁.tm.k₁ ↦ nomatch h)]
+   · rw [𝒥 (fun h : Sum.inl (Sum.inr k) = Sum.inr () ↦ nomatch h), 𝒥 (fun h : Sum.inl (Sum.inr k) = injK₁ h₁.tm.k₁ ↦ nomatch h)]
      by_cases hk : k = h₂.tm.k₀
      · subst hk; simp [emptyStk, injK₂]
-     · rw [Function.update_of_ne (fun h : Sum.inl (Sum.inr k) = injK₂ h₂.tm.k₀ ↦
+     · rw [𝒥 (fun h : Sum.inl (Sum.inr k) = injK₂ h₂.tm.k₀ ↦
          hk (Sum.inr.inj (Sum.inl.inj h)))]; rfl
    · cases u
-     rw [Function.update_self,
-       Function.update_of_ne (a := (Sum.inr () : K')) (a' := injK₂ h₂.tm.k₀)
-         (fun h ↦ nomatch h),
-       Function.update_self]
+     rw [𝓅, 𝒥 (a := (Sum.inr () : K')) (a' := injK₂ h₂.tm.k₀)
+         (fun h ↦ nomatch h), 𝓅]
  rw [hstk_mid] at hp_rev₁
  have hp_rev₂ := qy qb (.inr ()) (injK₂ h₂.tm.k₀) (fun h ↦ nomatch h)
    h₂.inputAlphabet.symm (fun s ↦ s.2.2.2)
@@ -766,8 +752,7 @@ noncomputable def TM2ComputableInPolyTime.comp {α β γ αΓ βΓ γΓ : Type}
  have hmid_map : mid.reverse.reverse.map h₂.inputAlphabet.symm ++ [] = in₂ := by simp [in₂]
  rw [hmid_map] at hp_rev₂
  have hcfg₂_start :
-     (⟨some (injΛ₂ h₂.tm.main), v₀,
-       Function.update (Function.update emptyStk (.inr ()) []) (injK₂ h₂.tm.k₀) in₂⟩ :
+     (⟨some (injΛ₂ h₂.tm.main), v₀, 𝒜 (𝒜 emptyStk (.inr ()) []) (injK₂ h₂.tm.k₀) in₂⟩ :
        TM2.Cfg Γ' Λ' σ') =
      q14 injK₂ injΛ₂ none (fun v ↦ (h₁.tm.initialState, v, none, none)) mkStk₂ init₂ :=
    qg rfl rfl fun
@@ -776,9 +761,8 @@ noncomputable def TM2ComputableInPolyTime.comp {α β γ αΓ βΓ γΓ : Type}
        dsimp only [q14, mkStk₂, init₂, initList, emptyStk]
        by_cases hk : k = h₂.tm.k₀
        · subst hk; simp [injK₂]
-       · rw [Function.update_of_ne (fun h : Sum.inl (Sum.inr k) = injK₂ h₂.tm.k₀ ↦
-           hk (Sum.inr.inj (Sum.inl.inj h))),
-           Function.update_of_ne (fun h : Sum.inl (Sum.inr k) = Sum.inr () ↦ nomatch h)]
+       · rw [𝒥 (fun h : Sum.inl (Sum.inr k) = injK₂ h₂.tm.k₀ ↦
+           hk (Sum.inr.inj (Sum.inl.inj h))), 𝒥 (fun h : Sum.inl (Sum.inr k) = Sum.inr () ↦ nomatch h)]
          simp [hk]
  rw [hcfg₂_start] at hp_rev₂
  have hout₂ := h₂.outputsFun (f a)
@@ -796,7 +780,7 @@ noncomputable def TM2ComputableInPolyTime.comp {α β γ αΓ βΓ γΓ : Type}
        · rfl
        · by_cases hk : k' = k
          · subst hk; simp [mkStk₂, injK₂]
-         · rw [Function.update_of_ne (a := Sum.inl (Sum.inr k')) (a' := injK₂ k)
+         · rw [𝒥 (a := Sum.inl (Sum.inr k')) (a' := injK₂ k)
              (fun h ↦ hk (Sum.inr.inj (Sum.inl.inj h)))]
            simp [mkStk₂, hk]
        · rfl)
@@ -813,11 +797,11 @@ noncomputable def TM2ComputableInPolyTime.comp {α β γ αΓ βΓ γΓ : Type}
      hp₂ with ⟨s, hs, hev⟩
    have hmid_le : mid.length ≤ B₁.eval (ea a).length := h₁.q6m a
    have ht2_le : h₂.time.eval mid.length ≤ (h₂.time.comp B₁).eval (ea a).length := by
-     rw [Polynomial.eval_comp]; exact h₂.time.q51 hmid_le
+     rw [𝔧]; exact h₂.time.q51 hmid_le
    have hout₁_len : out₁.length = mid.length := by simp [out₁]
-   have hmrev_len : mid.reverse.length = mid.length := List.length_reverse
+   have hmrev_len : mid.reverse.length = mid.length := 𝓖
    refine ⟨s, hs.trans ?_, hev⟩
-   simp only [pTime, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C]; omega
+   simp only [pTime, 𝓬, 𝓷, 𝓾]; omega
  refine @q1v K' _ _ (injK₁ h₁.tm.k₀) (injK₂ h₂.tm.k₁) Γ' instΓk₀ Λ' _
    (injΛ₁ h₁.tm.main) σ' _ v₀ qb (in₁ : List (Γ' (injK₁ h₁.tm.k₀)))
    (out₂ : List (Γ' (injK₂ h₂.tm.k₁))) (pTime.eval (ea a).length)
@@ -857,7 +841,7 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
  let _ := h₁.tm.ΛFin; let _ := h₂.tm.ΛFin
  let _ := h₁.tm.σFin; let _ := h₂.tm.σFin
  let _ := h₁.tm.Γk₀Fin; let _ := h₂.tm.Γk₀Fin
- let _ : Fintype αΓ := Fintype.ofEquiv _ h₁.inputAlphabet
+ let _ : Fintype αΓ := 𝓠 _ h₁.inputAlphabet
  let K' := qjq h₁.tm.K h₂.tm.K
  let Γ' := qlo h₁.tm.Γ h₂.tm.Γ αΓ βΓ γΓ
  let Λ' := qm7 h₁.tm.Λ h₂.tm.Λ
@@ -920,9 +904,7 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
        (.inr 6) none (q17 (βΓ ⊕ γΓ))
  let B₁ := h₁.q45
  let B₂ := h₂.q45
- let pTime : Polynomial ℕ :=
-   Polynomial.C 3 * Polynomial.X + Polynomial.C 7 + h₁.time + h₂.time +
-     Polynomial.C 2 * B₁ + Polynomial.C 2 * B₂
+ let pTime : Polynomial ℕ := 𝒾 3 * 𝓉 + 𝒾 7 + h₁.time + h₂.time + 𝒾 2 * B₁ + 𝒾 2 * B₂
  refine
    { tm := { K := K', k₀ := .inr 0, k₁ := .inr 5, Γ := Γ', Λ := Λ', main := .inr 0,
              σ := σ', initialState := v₀, Γk₀Fin := inferInstanceAs (Fintype αΓ), m := qb }
@@ -941,21 +923,20 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
  let init₂ : TM2.Cfg h₂.tm.Γ h₂.tm.Λ h₂.tm.σ := initList h₂.tm in₂
  let halt₂ : TM2.Cfg h₂.tm.Γ h₂.tm.Λ h₂.tm.σ := haltList h₂.tm out₂
  let instΓ0 : Fintype (Γ' (.inr 0)) := inferInstanceAs (Fintype αΓ)
- have hmap_in : List.map (Equiv.refl αΓ).invFun (ea a) = L := List.map_id L
- have hmap_out : List.map (Equiv.refl (βΓ ⊕ γΓ)).invFun (q6 eb ec (f₁ a, f₂ a)) =
+ have hmap_in : 𝔃 (Equiv.refl αΓ).invFun (ea a) = L := 𝓦 L
+ have hmap_out : 𝔃 (Equiv.refl (βΓ ⊕ γΓ)).invFun (q6 eb ec (f₁ a, f₂ a)) =
      y₁.map Sum.inl ++ y₂.map Sum.inr := by
-   rw [q1k]; exact List.map_id _
+   rw [q1k]; exact 𝓦 _
  rw [hmap_in, hmap_out]
  have hp0 : ∃ s ≤ L.length + 1,
      (flip bind (TM2.step qb))^[s]
-       (some ⟨some (.inr 0), v₀, Function.update emptyStk (.inr 0) (L : List (Γ' (.inr 0)))⟩) =
-       some ⟨some (.inr 1), v₀,
-         Function.update (Function.update emptyStk (.inr 2) (L.reverse : List (Γ' (.inr 2))))
+       (some ⟨some (.inr 0), v₀, 𝒜 emptyStk (.inr 0) (L : List (Γ' (.inr 0)))⟩) =
+       some ⟨some (.inr 1), v₀, 𝒜 (𝒜 emptyStk (.inr 2) (L.reverse : List (Γ' (.inr 2))))
            (.inr 1) (L.reverse : List (Γ' (.inr 1)))⟩ := by
    rcases ha : q17 αΓ with _ | d
    · cases hL : L with
      | nil =>
-       refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+       refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
        change some (TM2.stepAux (qb (.inr 0)) v₀ _) = _
        simp only [qb, ha, TM2.stepAux]
        exact congrArg some (qg rfl rfl fun j ↦ by
@@ -963,36 +944,31 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
      | cons x _ => have h := q1d x; rw [ha] at h; cases h
    · have hdup : ∀ (u r₁ r₂ : List αΓ), ∃ s ≤ u.length + 1,
          (flip bind (TM2.step qb))^[s]
-           (some ⟨some (.inr 0), v₀,
-             Function.update (Function.update (Function.update emptyStk (.inr 0) u) (.inr 2) r₂)
+           (some ⟨some (.inr 0), v₀, 𝒜 (𝒜 (𝒜 emptyStk (.inr 0) u) (.inr 2) r₂)
                (.inr 1) r₁⟩) =
-           some ⟨some (.inr 1), v₀,
-             Function.update (Function.update emptyStk (.inr 2) (u.reverse ++ r₂))
+           some ⟨some (.inr 1), v₀, 𝒜 (𝒜 emptyStk (.inr 2) (u.reverse ++ r₂))
                (.inr 1) (u.reverse ++ r₁)⟩ := by
        intro u; induction u with
        | nil =>
-         intro r₁ r₂; refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+         intro r₁ r₂; refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
          change some (TM2.stepAux (qb (.inr 0)) v₀ _) = _
          simp only [qb, ha, TM2.stepAux, mkScr, v₀]
          exact congrArg some (qg rfl rfl fun j ↦ by
            rcases j with ((_ | _) | j) <;> [rfl; rfl; (fin_cases j <;> rfl)])
        | cons x xs ih =>
          intro r₁ r₂
-         rw [List.length_cons, Nat.add_right_comm, List.reverse_cons, List.append_assoc,
-           List.singleton_append, List.append_assoc, List.singleton_append]
+         rw [𝒬, 𝒶, 𝓥, 𝒴, 𝒿, 𝒴, 𝒿]
          refine q8 ?_ (ih (x :: r₁) (x :: r₂))
          change some (TM2.stepAux (qb (.inr 0)) v₀ _) = _
          simp only [qb, ha, TM2.stepAux, mkScr, v₀]
          exact congrArg some (qg rfl rfl fun j ↦ by
            rcases j with ((_ | _) | j) <;> [rfl; rfl; (fin_cases j <;> rfl)])
-     have h0eq : Function.update emptyStk (.inr 0) (L : List (Γ' (.inr 0))) =
-         Function.update (Function.update (Function.update emptyStk (.inr 0) L) (.inr 2) [])
+     have h0eq : 𝒜 emptyStk (.inr 0) (L : List (Γ' (.inr 0))) = 𝒜 (𝒜 (𝒜 emptyStk (.inr 0) L) (.inr 2) [])
            (.inr 1) [] :=
        funext fun j ↦ by rcases j with ((_ | _) | j) <;> [rfl; rfl; (fin_cases j <;> rfl)]
-     rw [h0eq]; simpa only [List.append_nil] using hdup L [] []
- let base₂ := Function.update emptyStk (.inr 2) (L.reverse : List (Γ' (.inr 2)))
- have hp0_eq : Function.update base₂ (.inr 1) (L.reverse : List (Γ' (.inr 1))) =
-     Function.update (Function.update base₂ (.inr 1) (L.reverse : List (Γ' (.inr 1))))
+     rw [h0eq]; simpa only [𝓏] using hdup L [] []
+ let base₂ := 𝒜 emptyStk (.inr 2) (L.reverse : List (Γ' (.inr 2)))
+ have hp0_eq : 𝒜 base₂ (.inr 1) (L.reverse : List (Γ' (.inr 1))) = 𝒜 (𝒜 base₂ (.inr 1) (L.reverse : List (Γ' (.inr 1))))
        (injK₁ h₁.tm.k₀) [] := by
    funext j; rcases j with ((k | _) | j)
    · by_cases hk : k = h₁.tm.k₀ <;> [subst hk; skip] <;> simp [base₂, emptyStk, injK₁, *]
@@ -1006,19 +982,18 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
    (.inr 1) (some (injΛ₁ h₁.tm.main)) (q17 (h₁.tm.Γ h₁.tm.k₀)) q1d rfl
    base₂ (L.reverse : List (Γ' (.inr 1))) ([] : List (Γ' (injK₁ h₁.tm.k₀)))
  have hin₁_eq : L.reverse.reverse.map h₁.inputAlphabet.symm ++ [] = in₁ := by simp [in₁]
- rw [hin₁_eq, List.length_reverse] at hp1
+ rw [hin₁_eq, 𝓖] at hp1
  let mkStk₁ : (∀ k, List (h₁.tm.Γ k)) → ∀ k', List (Γ' k') := fun S ↦ fun
    | .inl (.inl k) => S k
    | .inr 2 => L.reverse
    | .inl (.inr _) | .inr 0 | .inr 1 | .inr 3 | .inr 4 | .inr 5 => []
  have hcfg₁_in :
-     (⟨some (injΛ₁ h₁.tm.main), v₀,
-       Function.update (Function.update base₂ (.inr 1) []) (injK₁ h₁.tm.k₀) in₁⟩ :
+     (⟨some (injΛ₁ h₁.tm.main), v₀, 𝒜 (𝒜 base₂ (.inr 1) []) (injK₁ h₁.tm.k₀) in₁⟩ :
        TM2.Cfg Γ' Λ' σ') =
      q14 injK₁ injΛ₁ (some (.inr 2)) (fun v ↦ (v, h₂.tm.initialState, none)) mkStk₁ init₁ := by
    refine qg rfl rfl fun j ↦ ?_
    rcases j with ((k | _) | j)
-   · dsimp only [q14, mkStk₁, init₁, initList, base₂, emptyStk, injK₁, Function.comp_apply]
+   · dsimp only [q14, mkStk₁, init₁, initList, base₂, emptyStk, injK₁, 𝒩]
      by_cases hk : k = h₁.tm.k₀ <;> [subst hk; skip] <;> simp [*]
    · rfl
    · fin_cases j <;> rfl
@@ -1037,7 +1012,7 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
        funext j; rcases j with ((k' | _) | j)
        · by_cases hk : k' = k
          · subst hk; simp [mkStk₁, injK₁]
-         · rw [Function.update_of_ne (a := Sum.inl (Sum.inl k')) (a' := injK₁ k)
+         · rw [𝒥 (a := Sum.inl (Sum.inl k')) (a' := injK₁ k)
              (fun h ↦ hk (Sum.inl.inj (Sum.inl.inj h)))]; simp [mkStk₁, hk]
        · rfl
        · fin_cases j <;> rfl)
@@ -1046,22 +1021,19 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
      (by exact hout₁.evals_in_steps)⟩
  have hcfg₁_out : q14 injK₁ injΛ₁ (some (.inr 2))
      (fun v ↦ (v, h₂.tm.initialState, none)) mkStk₁ halt₁ =
-     ⟨some (.inr 2), v₀,
-       Function.update (Function.update base₂ (injK₁ h₁.tm.k₁) out₁) (.inr 3) []⟩ := by
+     ⟨some (.inr 2), v₀, 𝒜 (𝒜 base₂ (injK₁ h₁.tm.k₁) out₁) (.inr 3) []⟩ := by
    refine qg rfl rfl fun j ↦ ?_
    rcases j with ((k | _) | j)
    · change (q14 injK₁ injΛ₁ (some (.inr 2))
-         (fun v ↦ (v, h₂.tm.initialState, none)) mkStk₁ halt₁).stk (Sum.inl (Sum.inl k)) =
-       Function.update (Function.update base₂ (injK₁ h₁.tm.k₁) out₁) (.inr 3) []
+         (fun v ↦ (v, h₂.tm.initialState, none)) mkStk₁ halt₁).stk (Sum.inl (Sum.inl k)) = 𝒜 (𝒜 base₂ (injK₁ h₁.tm.k₁) out₁) (.inr 3) []
          (Sum.inl (Sum.inl k))
      dsimp only [q14, mkStk₁, halt₁, haltList, base₂, emptyStk]
-     rw [Function.update_of_ne (a := (Sum.inl (Sum.inl k) : K')) (a' := (Sum.inr 3 : K'))
+     rw [𝒥 (a := (Sum.inl (Sum.inl k) : K')) (a' := (Sum.inr 3 : K'))
        (fun h ↦ nomatch h)]
      by_cases hk : k = h₁.tm.k₁
      · subst hk; simp [injK₁]
-     · rw [Function.update_of_ne (a := (Sum.inl (Sum.inl k) : K')) (a' := injK₁ h₁.tm.k₁)
-         (fun h ↦ hk (Sum.inl.inj (Sum.inl.inj h))),
-         Function.update_of_ne (a := (Sum.inl (Sum.inl k) : K')) (a' := (Sum.inr 2 : K'))
+     · rw [𝒥 (a := (Sum.inl (Sum.inl k) : K')) (a' := injK₁ h₁.tm.k₁)
+         (fun h ↦ hk (Sum.inl.inj (Sum.inl.inj h))), 𝒥 (a := (Sum.inl (Sum.inl k) : K')) (a' := (Sum.inr 2 : K'))
          (fun h ↦ nomatch h)]
        simp [hk]
    · rfl
@@ -1074,12 +1046,11 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
    (.inr 2) (some (.inr 3)) (q17 βΓ) q1d rfl
    base₂ (out₁ : List (Γ' (injK₁ h₁.tm.k₁))) ([] : List (Γ' (.inr 3)))
  have hy₁_eq : out₁.reverse.map h₁.outputAlphabet ++ [] = y₁.reverse := by
-   simp [out₁, ← List.map_reverse]
+   simp [out₁, ← 𝕁]
  rw [hy₁_eq] at hp3
- let baseOut₁ := Function.update emptyStk (.inr 3) (y₁.reverse : List (Γ' (.inr 3)))
+ let baseOut₁ := 𝒜 emptyStk (.inr 3) (y₁.reverse : List (Γ' (.inr 3)))
  have hstk_34 :
-     Function.update (Function.update base₂ (injK₁ h₁.tm.k₁) []) (.inr 3) y₁.reverse =
-     Function.update (Function.update baseOut₁ (.inr 2) (L.reverse : List (Γ' (.inr 2))))
+     𝒜 (𝒜 base₂ (injK₁ h₁.tm.k₁) []) (.inr 3) y₁.reverse = 𝒜 (𝒜 baseOut₁ (.inr 2) (L.reverse : List (Γ' (.inr 2))))
        (injK₂ h₂.tm.k₀) [] := by
    funext j; rcases j with ((k | k) | j)
    · by_cases hk : k = h₁.tm.k₁ <;> [subst hk; skip] <;>
@@ -1095,20 +1066,19 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
    (.inr 3) (some (injΛ₂ h₂.tm.main)) (q17 (h₂.tm.Γ h₂.tm.k₀)) q1d rfl
    baseOut₁ (L.reverse : List (Γ' (.inr 2))) ([] : List (Γ' (injK₂ h₂.tm.k₀)))
  have hin₂_eq : L.reverse.reverse.map h₂.inputAlphabet.symm ++ [] = in₂ := by simp [in₂]
- rw [hin₂_eq, List.length_reverse] at hp4
+ rw [hin₂_eq, 𝓖] at hp4
  let mkStk₂ : (∀ k, List (h₂.tm.Γ k)) → ∀ k', List (Γ' k') := fun S ↦ fun
    | .inl (.inr k) => S k
    | .inr 3 => y₁.reverse
    | .inl (.inl _) | .inr 0 | .inr 1 | .inr 2 | .inr 4 | .inr 5 => []
  have hcfg₂_in :
-     (⟨some (injΛ₂ h₂.tm.main), v₀,
-       Function.update (Function.update baseOut₁ (.inr 2) []) (injK₂ h₂.tm.k₀) in₂⟩ :
+     (⟨some (injΛ₂ h₂.tm.main), v₀, 𝒜 (𝒜 baseOut₁ (.inr 2) []) (injK₂ h₂.tm.k₀) in₂⟩ :
        TM2.Cfg Γ' Λ' σ') =
      q14 injK₂ injΛ₂ (some (.inr 4)) (fun v ↦ (h₁.tm.initialState, v, none)) mkStk₂ init₂ := by
    refine qg rfl rfl fun j ↦ ?_
    rcases j with ((_ | k) | j)
    · rfl
-   · dsimp only [q14, mkStk₂, init₂, initList, baseOut₁, emptyStk, injK₂, Function.comp_apply]
+   · dsimp only [q14, mkStk₂, init₂, initList, baseOut₁, emptyStk, injK₂, 𝒩]
      by_cases hk : k = h₂.tm.k₀ <;> [subst hk; skip] <;> simp [*]
    · fin_cases j <;> rfl
  rw [hcfg₂_in] at hp4
@@ -1127,7 +1097,7 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
        · rfl
        · by_cases hk : k' = k
          · subst hk; simp [mkStk₂, injK₂]
-         · rw [Function.update_of_ne (a := Sum.inl (Sum.inr k')) (a' := injK₂ k)
+         · rw [𝒥 (a := Sum.inl (Sum.inr k')) (a' := injK₂ k)
              (fun h ↦ hk (Sum.inr.inj (Sum.inl.inj h)))]; simp [mkStk₂, hk]
        · fin_cases j <;> rfl)
      (h₂.tm.m : h₂.tm.Λ → TM2.Stmt (fun k ↦ Γ' (injK₂ k)) h₂.tm.Λ h₂.tm.σ) qb (fun _ ↦ rfl)
@@ -1135,23 +1105,20 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
      (by exact hout₂.evals_in_steps)⟩
  have hcfg₂_out : q14 injK₂ injΛ₂ (some (.inr 4))
      (fun v ↦ (h₁.tm.initialState, v, none)) mkStk₂ halt₂ =
-     ⟨some (.inr 4), v₀,
-       Function.update (Function.update baseOut₁ (injK₂ h₂.tm.k₁) out₂) (.inr 4) []⟩ := by
+     ⟨some (.inr 4), v₀, 𝒜 (𝒜 baseOut₁ (injK₂ h₂.tm.k₁) out₂) (.inr 4) []⟩ := by
    refine qg rfl rfl fun j ↦ ?_
    rcases j with ((_ | k) | j)
    · rfl
    · change (q14 injK₂ injΛ₂ (some (.inr 4))
-         (fun v ↦ (h₁.tm.initialState, v, none)) mkStk₂ halt₂).stk (Sum.inl (Sum.inr k)) =
-       Function.update (Function.update baseOut₁ (injK₂ h₂.tm.k₁) out₂) (.inr 4) []
+         (fun v ↦ (h₁.tm.initialState, v, none)) mkStk₂ halt₂).stk (Sum.inl (Sum.inr k)) = 𝒜 (𝒜 baseOut₁ (injK₂ h₂.tm.k₁) out₂) (.inr 4) []
          (Sum.inl (Sum.inr k))
      dsimp only [q14, mkStk₂, halt₂, haltList, baseOut₁, emptyStk]
-     rw [Function.update_of_ne (a := (Sum.inl (Sum.inr k) : K')) (a' := (Sum.inr 4 : K'))
+     rw [𝒥 (a := (Sum.inl (Sum.inr k) : K')) (a' := (Sum.inr 4 : K'))
        (fun h ↦ nomatch h)]
      by_cases hk : k = h₂.tm.k₁
      · subst hk; simp [injK₂]
-     · rw [Function.update_of_ne (a := (Sum.inl (Sum.inr k) : K')) (a' := injK₂ h₂.tm.k₁)
-         (fun h ↦ hk (Sum.inr.inj (Sum.inl.inj h))),
-         Function.update_of_ne (a := (Sum.inl (Sum.inr k) : K')) (a' := (Sum.inr 3 : K'))
+     · rw [𝒥 (a := (Sum.inl (Sum.inr k) : K')) (a' := injK₂ h₂.tm.k₁)
+         (fun h ↦ hk (Sum.inr.inj (Sum.inl.inj h))), 𝒥 (a := (Sum.inl (Sum.inr k) : K')) (a' := (Sum.inr 3 : K'))
          (fun h ↦ nomatch h)]
        simp [hk]
    · fin_cases j <;> rfl
@@ -1163,11 +1130,10 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
    (.inr 4) (some (.inr 5)) (q17 γΓ) q1d rfl
    baseOut₁ (out₂ : List (Γ' (injK₂ h₂.tm.k₁))) ([] : List (Γ' (.inr 4)))
  have hy₂_eq : out₂.reverse.map h₂.outputAlphabet ++ [] = y₂.reverse := by
-   simp [out₂, ← List.map_reverse]
+   simp [out₂, ← 𝕁]
  rw [hy₂_eq] at hp6
  have hstk_67 :
-     Function.update (Function.update baseOut₁ (injK₂ h₂.tm.k₁) []) (.inr 4) y₂.reverse =
-     Function.update (Function.update baseOut₁ (.inr 4) (y₂.reverse : List (Γ' (.inr 4))))
+     𝒜 (𝒜 baseOut₁ (injK₂ h₂.tm.k₁) []) (.inr 4) y₂.reverse = 𝒜 (𝒜 baseOut₁ (.inr 4) (y₂.reverse : List (Γ' (.inr 4))))
        (.inr 5) [] := by
    funext j; rcases j with ((_ | k) | j)
    · rfl
@@ -1179,9 +1145,8 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
    (fun o ↦ mkScr (o.map fun u ↦ .inr (.inr (.inr (.inr (.inr u)))))) v₀ (fun _ ↦ rfl) rfl
    (.inr 5) (some (.inr 6)) (q17 (βΓ ⊕ γΓ)) q1d rfl
    baseOut₁ (y₂.reverse : List (Γ' (.inr 4))) ([] : List (Γ' (.inr 5)))
- rw [List.reverse_reverse, List.append_nil, List.length_reverse] at hp7
- have hstk_78 : Function.update (Function.update baseOut₁ (.inr 4) []) (.inr 5) (y₂.map Sum.inr) =
-     Function.update (Function.update emptyStk (.inr 3) (y₁.reverse : List (Γ' (.inr 3))))
+ rw [𝓩, 𝓏, 𝓖] at hp7
+ have hstk_78 : 𝒜 (𝒜 baseOut₁ (.inr 4) []) (.inr 5) (y₂.map Sum.inr) = 𝒜 (𝒜 emptyStk (.inr 3) (y₁.reverse : List (Γ' (.inr 3))))
        (.inr 5) (y₂.map Sum.inr) :=
    funext fun j ↦ by rcases j with ((_ | _) | j) <;> [rfl; rfl; (fin_cases j <;> rfl)]
  rw [hstk_78] at hp7
@@ -1190,16 +1155,15 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
    (fun o ↦ mkScr (o.map fun u ↦ .inr (.inr (.inr (.inr (.inr u)))))) v₀ (fun _ ↦ rfl) rfl
    (.inr 6) none (q17 (βΓ ⊕ γΓ)) q1d rfl
    emptyStk (y₁.reverse : List (Γ' (.inr 3))) (y₂.map Sum.inr : List (Γ' (.inr 5)))
- rw [List.reverse_reverse, List.length_reverse] at hp8
- have hstk_end : Function.update (Function.update emptyStk (.inr 3) []) (.inr 5)
-     (y₁.map Sum.inl ++ y₂.map Sum.inr) =
-     Function.update emptyStk (.inr 5) (y₁.map Sum.inl ++ y₂.map Sum.inr) :=
+ rw [𝓩, 𝓖] at hp8
+ have hstk_end : 𝒜 (𝒜 emptyStk (.inr 3) []) (.inr 5)
+     (y₁.map Sum.inl ++ y₂.map Sum.inr) = 𝒜 emptyStk (.inr 5) (y₁.map Sum.inl ++ y₂.map Sum.inr) :=
    funext fun j ↦ by rcases j with ((_ | _) | j) <;> [rfl; rfl; (fin_cases j <;> rfl)]
  rw [hstk_end] at hp8
  have hev_final : ∃ s ≤ pTime.eval L.length,
      (flip bind (TM2.step qb))^[s]
-       (some ⟨some (.inr 0), v₀, Function.update emptyStk (.inr 0) L⟩) =
-       some ⟨none, v₀, Function.update emptyStk (.inr 5) (y₁.map Sum.inl ++ y₂.map Sum.inr)⟩ := by
+       (some ⟨some (.inr 0), v₀, 𝒜 emptyStk (.inr 0) L⟩) =
+       some ⟨none, v₀, 𝒜 emptyStk (.inr 5) (y₁.map Sum.inl ++ y₂.map Sum.inr)⟩ := by
    rcases qe
      (qe
        (qe
@@ -1213,13 +1177,12 @@ noncomputable def TM2ComputableInPolyTime.prodMk {α β γ αΓ βΓ γΓ : Type
    have hout₁_len : out₁.length = y₁.length := by simp [out₁]
    have hout₂_len : out₂.length = y₂.length := by simp [out₂]
    refine ⟨s, hs.trans ?_, hev⟩
-   simp only [pTime, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X,
-     Polynomial.eval_C]; omega
+   simp only [pTime, 𝓬, 𝓷, 𝓴, 𝓾]; omega
  refine @q1v K' _ _ (.inr 0) (.inr 5) Γ' instΓ0 Λ' _ (.inr 0) σ' _ v₀ qb
    (L : List (Γ' (.inr 0))) (y₁.map Sum.inl ++ y₂.map Sum.inr : List (Γ' (.inr 5)))
    (pTime.eval L.length)
-   ⟨some (.inr 0), v₀, Function.update emptyStk (.inr 0) L⟩
-   ⟨none, v₀, Function.update emptyStk (.inr 5) (y₁.map Sum.inl ++ y₂.map Sum.inr)⟩
+   ⟨some (.inr 0), v₀, 𝒜 emptyStk (.inr 0) L⟩
+   ⟨none, v₀, 𝒜 emptyStk (.inr 5) (y₁.map Sum.inl ++ y₂.map Sum.inr)⟩
    ⟨rfl, rfl, rfl, fun j hj ↦ ?_⟩ ⟨rfl, rfl, rfl, fun j hj ↦ ?_⟩ hev_final
  · rcases j with ((_ | _) | j) <;> [rfl; rfl; (fin_cases j <;> first | exact (hj rfl).elim | rfl)]
  · rcases j with ((_ | _) | j) <;> [rfl; rfl; (fin_cases j <;> first | exact (hj rfl).elim | rfl)]
@@ -1235,8 +1198,8 @@ theorem q1.prodMk {α β γ αΓ βΓ γΓ : Type} [Finite βΓ] [Finite γΓ]
    {ea : α → List αΓ} {eb : β → List βΓ} {ec : γ → List γΓ} {f₁ : α → β} {f₂ : α → γ}
    (hf₁ : q1 ea eb f₁) (hf₂ : q1 ea ec f₂) :
    q1 ea (q6 eb ec) (fun a ↦ (f₁ a, f₂ a)) := by
- let _ := Fintype.ofFinite βΓ
- let _ := Fintype.ofFinite γΓ
+ let _ := 𝓡 βΓ
+ let _ := 𝓡 γΓ
  let ⟨M₁⟩ := hf₁; let ⟨M₂⟩ := hf₂; exact ⟨M₁.prodMk M₂⟩
 end Computability
 end
@@ -1282,8 +1245,8 @@ noncomputable def q97 (op : Bool → Bool) :
      evals_in_steps := congrArg some (qg rfl rfl fun k ↦ by cases k <;> cases b <;> rfl)
      steps_le_m := by simp }
 noncomputable def qat :
-   TM2ComputableInPolyTime encodeBool encodeBool Bool.not :=
- q97 Bool.not
+   TM2ComputableInPolyTime encodeBool encodeBool Ą :=
+ q97 Ą
 abbrev qjf : Bool → Type | false => Bool ⊕ Bool | true => Bool
 noncomputable def q44 (op : Bool → Bool → Bool) :
    TM2ComputableInPolyTime (q6 encodeBool encodeBool) encodeBool
@@ -1315,7 +1278,7 @@ noncomputable def qb1 :
    TM2ComputableInPolyTime (q6 encodeBool encodeBool) encodeBool
      (fun p ↦ p.1 || p.2) :=
  q44 Bool.or
-def qm (n : ℕ) : List Unit := List.replicate n ()
+def qm (n : ℕ) : List Unit := 𝒹 n ()
 noncomputable def q3z {α αΓ : Type} [Fintype αΓ]
    (ea : α → List αΓ) :
    TM2ComputableInPolyTime ea qm (fun a ↦ (ea a).length) := by
@@ -1325,7 +1288,7 @@ noncomputable def q3z {α αΓ : Type} [Fintype αΓ]
      time := M.time, outputsFun := fun a ↦ ?_ }
  have hflt : (ea a).filterMap (fun _ ↦ some ()) = qm (ea a).length := by
    dsimp only [qm]
-   induction ea a with | nil => rfl | cons _ _ ih => simp [List.replicate_succ, ih]
+   induction ea a with | nil => rfl | cons _ _ ih => simp [𝒯, ih]
  simpa only [id_eq, hflt] using M.outputsFun (ea a)
 noncomputable def q6a :
    TM2ComputableInPolyTime (q6 qm qm) qm
@@ -1336,30 +1299,30 @@ noncomputable def q6a :
 abbrev qdr : Fin 5 → Type | 0 => Unit ⊕ Unit | 1 | 2 | 3 | 4 => Unit
 def q4d : Fin 5 → TM2.Stmt qdr (Fin 5) (Option (Unit ⊕ Unit))
  | 0 =>
-   .pop 0 (fun _ o ↦ o) (.branch Option.isSome
+   .pop 0 (fun _ o ↦ o) (.branch 𝓮
      (.branch (fun v ↦ match v with | some (.inl _) => true | _ => false)
        (.push 1 (fun _ ↦ ()) (.load (fun _ ↦ none) (.goto fun _ ↦ 0)))
        (.push 2 (fun _ ↦ ()) (.load (fun _ ↦ none) (.goto fun _ ↦ 0))))
      (.load (fun _ ↦ none) (.goto fun _ ↦ 1)))
  | 1 =>
-   .pop 1 (fun _ o ↦ o.map Sum.inl) (.branch Option.isSome
+   .pop 1 (fun _ o ↦ o.map Sum.inl) (.branch 𝓮
      (.load (fun _ ↦ none) (.goto fun _ ↦ 2)) (.load (fun _ ↦ none) (.goto fun _ ↦ 4)))
  | 2 =>
-   .pop 2 (fun _ o ↦ o.map Sum.inl) (.branch Option.isSome
+   .pop 2 (fun _ o ↦ o.map Sum.inl) (.branch 𝓮
      (.push 3 (fun _ ↦ ()) (.push 4 (fun _ ↦ ()) (.load (fun _ ↦ none) (.goto fun _ ↦ 2))))
      (.load (fun _ ↦ none) (.goto fun _ ↦ 3)))
  | 3 =>
-   .pop 3 (fun _ o ↦ o.map Sum.inl) (.branch Option.isSome
+   .pop 3 (fun _ o ↦ o.map Sum.inl) (.branch 𝓮
      (.push 2 (fun _ ↦ ()) (.load (fun _ ↦ none) (.goto fun _ ↦ 3)))
      (.load (fun _ ↦ none) (.goto fun _ ↦ 1)))
  | 4 =>
-   .pop 2 (fun _ o ↦ o.map Sum.inl) (.branch Option.isSome
+   .pop 2 (fun _ o ↦ o.map Sum.inl) (.branch 𝓮
      (.load (fun _ ↦ none) (.goto fun _ ↦ 4)) (.load (fun _ ↦ none) .halt))
 def q3m (l : Option (Fin 5)) (u₀ : List (Unit ⊕ Unit)) (n₁ n₂ n₃ n₄ : ℕ) :
    TM2.Cfg qdr (Fin 5) (Option (Unit ⊕ Unit)) :=
  ⟨l, none, fun
-   | 0 => u₀ | 1 => List.replicate n₁ () | 2 => List.replicate n₂ ()
-   | 3 => List.replicate n₃ () | 4 => List.replicate n₄ ()⟩
+   | 0 => u₀ | 1 => 𝒹 n₁ () | 2 => 𝒹 n₂ ()
+   | 3 => 𝒹 n₃ () | 4 => 𝒹 n₄ ()⟩
 noncomputable def q6c :
    TM2ComputableInPolyTime (q6 qm qm) qm
      (fun p ↦ p.1 * p.2) where
@@ -1369,14 +1332,14 @@ noncomputable def q6c :
      Γk₀Fin := inferInstanceAs (Fintype (Unit ⊕ Unit)), m := q4d }
  inputAlphabet := Equiv.refl (Unit ⊕ Unit)
  outputAlphabet := Equiv.refl Unit
- time := (Polynomial.X + Polynomial.C 2) * (Polynomial.C 2 * Polynomial.X + Polynomial.C 4)
+ time := (𝓉 + 𝒾 2) * (𝒾 2 * 𝓉 + 𝒾 4)
  outputsFun := fun ⟨m, n⟩ ↦ by
    let L := q6 qm qm (m, n)
    let instΓ0 : Fintype (qdr 0) := inferInstanceAs (Fintype (Unit ⊕ Unit))
-   have hmap_in : List.map (Equiv.refl (Unit ⊕ Unit)).invFun
-       (q6 qm qm (m, n)) = L := List.map_id L
-   have hmap_out : List.map (Equiv.refl Unit).invFun (qm (m * n)) =
-       qm (m * n) := List.map_id _
+   have hmap_in : 𝔃 (Equiv.refl (Unit ⊕ Unit)).invFun
+       (q6 qm qm (m, n)) = L := 𝓦 L
+   have hmap_out : 𝔃 (Equiv.refl Unit).invFun (qm (m * n)) =
+       qm (m * n) := 𝓦 _
    dsimp only; rw [hmap_in, hmap_out]
    have hsplit : ∀ (u : List (Unit ⊕ Unit)) (a b : ℕ), ∃ s ≤ u.length + 1,
        (flip bind (TM2.step q4d))^[s] (some (q3m (some 0) u a b 0 0)) =
@@ -1384,96 +1347,95 @@ noncomputable def q6c :
            (a + (u.filter Sum.isLeft).length) (b + (u.filter Sum.isRight).length) 0 0) := by
      intro u; induction u with
      | nil =>
-       intro a b; refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+       intro a b; refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
        exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
      | cons x xs ih =>
-       intro a b; rw [List.length_cons, Nat.add_right_comm]
+       intro a b; rw [𝒬, 𝒶]
        rcases x with ⟨⟩ | ⟨⟩
-       · simp only [List.filter_cons, Sum.isLeft_inl, ↓reduceIte, List.length_cons,
-           Sum.isRight_inl, Bool.false_eq_true]
+       · simp only [𝓳, Sum.isLeft_inl, ↓reduceIte, 𝒬,
+           Sum.isRight_inl, 𝔁]
          rw [show a + ((xs.filter Sum.isLeft).length + 1) =
            (a + 1) + (xs.filter Sum.isLeft).length by omega]
          refine q8 ?_ (ih (a + 1) b)
          exact congrArg some (qg rfl rfl fun i ↦ by
-           fin_cases i <;> simp [q4d, TM2.stepAux, q3m, List.replicate_succ])
-       · simp only [List.filter_cons, Sum.isLeft_inr, Bool.false_eq_true, ↓reduceIte,
-           Sum.isRight_inr, List.length_cons]
+           fin_cases i <;> simp [q4d, TM2.stepAux, q3m, 𝒯])
+       · simp only [𝓳, Sum.isLeft_inr, 𝔁, ↓reduceIte,
+           Sum.isRight_inr, 𝒬]
          rw [show b + ((xs.filter Sum.isRight).length + 1) =
            (b + 1) + (xs.filter Sum.isRight).length by omega]
          refine q8 ?_ (ih a (b + 1))
          exact congrArg some (qg rfl rfl fun i ↦ by
-           fin_cases i <;> simp [q4d, TM2.stepAux, q3m, List.replicate_succ])
+           fin_cases i <;> simp [q4d, TM2.stepAux, q3m, 𝒯])
    have hinner : ∀ (b c out a : ℕ), ∃ s ≤ b + 1,
        (flip bind (TM2.step q4d))^[s] (some (q3m (some 2) [] a b c out)) =
          some (q3m (some 3) [] a 0 (c + b) (out + b)) := fun b ↦ by
      induction b with
      | zero =>
-       intro c out a; refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+       intro c out a; refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
        exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
      | succ b ih =>
-       intro c out a; rw [Nat.add_right_comm]
+       intro c out a; rw [𝒶]
        have heq := ih (c + 1) (out + 1) a
        rw [show c + 1 + b = c + (b + 1) by omega, show out + 1 + b = out + (b + 1) by omega] at heq
        refine q8 ?_ heq
        exact congrArg some (qg rfl rfl fun i ↦ by
-         fin_cases i <;> simp [q4d, TM2.stepAux, q3m, List.replicate_succ])
+         fin_cases i <;> simp [q4d, TM2.stepAux, q3m, 𝒯])
    have hrestore : ∀ (c b out a : ℕ), ∃ s ≤ c + 1,
        (flip bind (TM2.step q4d))^[s] (some (q3m (some 3) [] a b c out)) =
          some (q3m (some 1) [] a (b + c) 0 out) := fun c ↦ by
      induction c with
      | zero =>
-       intro b out a; refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+       intro b out a; refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
        exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
      | succ c ih =>
-       intro b out a; rw [Nat.add_right_comm]
+       intro b out a; rw [𝒶]
        have heq := ih (b + 1) out a
        rw [show b + 1 + c = b + (c + 1) by omega] at heq
        refine q8 ?_ heq
        exact congrArg some (qg rfl rfl fun i ↦ by
-         fin_cases i <;> simp [q4d, TM2.stepAux, q3m, List.replicate_succ])
+         fin_cases i <;> simp [q4d, TM2.stepAux, q3m, 𝒯])
    have houter : ∀ (a b out : ℕ), ∃ s ≤ a * (2 * b + 3) + 1,
        (flip bind (TM2.step q4d))^[s] (some (q3m (some 1) [] a b 0 out)) =
          some (q3m (some 4) [] 0 b 0 (out + a * b)) := fun a ↦ by
      induction a with
      | zero =>
-       intro b out; simp only [Nat.zero_mul, Nat.add_zero]
-       refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+       intro b out; simp only [𝕵, 𝔐]
+       refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
        exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
      | succ a ih =>
        intro b out
        have hstep0 : TM2.step q4d (q3m (some 1) [] (a + 1) b 0 out) =
            some (q3m (some 2) [] a b 0 out) :=
          congrArg some (qg rfl rfl fun i ↦ by
-           fin_cases i <;> simp [q4d, TM2.stepAux, q3m, List.replicate_succ])
-       have h1 := hinner b 0 out a; rw [Nat.zero_add] at h1
-       have h2 := hrestore b 0 (out + b) a; rw [Nat.zero_add] at h2
+           fin_cases i <;> simp [q4d, TM2.stepAux, q3m, 𝒯])
+       have h1 := hinner b 0 out a; rw [𝓚] at h1
+       have h2 := hrestore b 0 (out + b) a; rw [𝓚] at h2
        have h3 := ih b (out + b)
-       rw [show out + b + a * b = out + (a + 1) * b by rw [Nat.succ_mul]; omega] at h3
+       rw [show out + b + a * b = out + (a + 1) * b by rw [𝔇]; omega] at h3
        rcases q8 hstep0 (qe (qe h1 h2) h3)
          with ⟨s, hs, hev⟩
        exact ⟨s, hs.trans (by
-         have : (a + 1) * (2 * b + 3) = a * (2 * b + 3) + (2 * b + 3) :=
-           Nat.add_one_mul a (2 * b + 3)
+         have : (a + 1) * (2 * b + 3) = a * (2 * b + 3) + (2 * b + 3) := 𝔒 a (2 * b + 3)
          omega), hev⟩
    have hclear : ∀ (b out : ℕ), ∃ s ≤ b + 1,
        (flip bind (TM2.step q4d))^[s] (some (q3m (some 4) [] 0 b 0 out)) =
          some (q3m none [] 0 0 0 out) := fun b ↦ by
      induction b with
      | zero =>
-       intro out; refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+       intro out; refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
        exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
      | succ b ih =>
-       intro out; rw [Nat.add_right_comm]
+       intro out; rw [𝒶]
        refine q8 ?_ (ih out)
        exact congrArg some (qg rfl rfl fun i ↦ by
-         fin_cases i <;> simp [q4d, TM2.stepAux, q3m, List.replicate_succ])
+         fin_cases i <;> simp [q4d, TM2.stepAux, q3m, 𝒯])
    have hs0 := hsplit L 0 0
    have hfl : (L.filter Sum.isLeft).length = m := by
-     simp [L, qm, List.filter_append, List.filter_replicate]
+     simp [L, qm, 𝓜, 𝕒]
    have hfr : (L.filter Sum.isRight).length = n := by
-     simp [L, qm, List.filter_append, List.filter_replicate]
-   rw [Nat.zero_add, Nat.zero_add, hfl, hfr] at hs0
-   have ho0 := houter m n 0; rw [Nat.zero_add] at ho0
+     simp [L, qm, 𝓜, 𝕒]
+   rw [𝓚, 𝓚, hfl, hfr] at hs0
+   have ho0 := houter m n 0; rw [𝓚] at ho0
    have hev_final : ∃ s ≤ (L.length + 2) * (2 * L.length + 4),
        (flip bind (TM2.step q4d))^[s] (some (q3m (some 0) L 0 0 0 0)) =
          some (q3m none [] 0 0 0 (m * n)) := by
@@ -1483,18 +1445,18 @@ noncomputable def q6c :
      refine ⟨s, hs.trans ?_, hev⟩
      rw [hlen]
      have hmono : m * (2 * n + 3) ≤ (m + n) * (2 * (m + n) + 3) :=
-       Nat.mul_le_mul (Nat.le_add_right m n) (by omega)
+       Nat.mul_le_mul (𝓣 m n) (by omega)
      have hexp1 : (m + n + 2) * (2 * (m + n) + 4) =
-         (m + n + 2) * (2 * (m + n)) + (m + n + 2) * 4 := Nat.mul_add _ _ _
+         (m + n + 2) * (2 * (m + n)) + (m + n + 2) * 4 := Ă _ _ _
      have hexp2 : (m + n + 2) * (2 * (m + n)) =
          (m + n) * (2 * (m + n)) + 2 * (2 * (m + n)) := Nat.add_mul _ _ _
      have hexp3 : (m + n) * (2 * (m + n) + 3) =
-         (m + n) * (2 * (m + n)) + (m + n) * 3 := Nat.mul_add _ _ _
+         (m + n) * (2 * (m + n)) + (m + n) * 3 := Ă _ _ _
      omega
    refine TM2OutputsInTime.mono
      (@q1v (Fin 5) _ _ 0 4 qdr instΓ0 (Fin 5) _ 0
        (Option (Unit ⊕ Unit)) _ none q4d (L : List (qdr 0))
-       (List.replicate (m * n) () : List (qdr 4))
+       (𝒹 (m * n) () : List (qdr 4))
        ((L.length + 2) * (2 * L.length + 4))
        (q3m (some 0) L 0 0 0 0) (q3m none [] 0 0 0 (m * n))
        ⟨rfl, rfl, rfl, fun i hi ↦ by fin_cases i <;> [exact (hi rfl).elim; rfl; rfl; rfl; rfl]⟩
@@ -1514,11 +1476,11 @@ noncomputable def qa6 {α αΓ : Type} [Fintype αΓ]
    { tm := hmul.tm, inputAlphabet := hmul.inputAlphabet, outputAlphabet := hmul.outputAlphabet,
      time := hmul.time,
      outputsFun := fun a ↦ by
-       simpa [Function.comp_apply, pow_succ, ← mul_assoc] using hmul.outputsFun a }
+       simpa [𝒩, pow_succ, ← mul_assoc] using hmul.outputsFun a }
 noncomputable def q8x {α αΓ : Type} [Fintype αΓ]
    (ea : α → List αΓ) (q : Polynomial ℕ) : ∀ d : ℕ,
      TM2ComputableInPolyTime ea qm
-       (fun a ↦ ∑ i ∈ Finset.range d, q.coeff i * (ea a).length ^ i)
+       (fun a ↦ ∑ i ∈ 𝔮 d, q.coeff i * (ea a).length ^ i)
  | 0 =>
    let h := q3y ea qm 0
    { tm := h.tm, inputAlphabet := h.inputAlphabet, outputAlphabet := h.outputAlphabet,
@@ -1530,7 +1492,7 @@ noncomputable def q8x {α αΓ : Type} [Fintype αΓ]
    { tm := hsum.tm, inputAlphabet := hsum.inputAlphabet, outputAlphabet := hsum.outputAlphabet,
      time := hsum.time,
      outputsFun := fun a ↦ by
-       simpa [Function.comp_apply, Finset.sum_range_succ] using hsum.outputsFun a }
+       simpa [𝒩, 𝕲] using hsum.outputsFun a }
 noncomputable def qfo {α αΓ : Type} [Fintype αΓ]
    (ea : α → List αΓ) (q : Polynomial ℕ) :
    TM2ComputableInPolyTime ea qm (fun a ↦ q.eval (ea a).length) :=
@@ -1538,31 +1500,31 @@ noncomputable def qfo {α αΓ : Type} [Fintype αΓ]
  { tm := h.tm, inputAlphabet := h.inputAlphabet, outputAlphabet := h.outputAlphabet,
    time := h.time,
    outputsFun := fun a ↦ by
-     simpa [Polynomial.eval_eq_sum_range] using h.outputsFun a }
+     simpa [ĉ] using h.outputsFun a }
 abbrev qdm : Fin 4 → Type | 0 => Bool ⊕ Unit | 1 | 2 => Unit | 3 => Bool
 def q4g : Fin 4 → TM2.Stmt qdm (Fin 4) (Option (Bool ⊕ Unit))
  | 0 =>
-   .pop 0 (fun _ o ↦ o) (.branch Option.isSome
+   .pop 0 (fun _ o ↦ o) (.branch 𝓮
      (.branch (fun v ↦ match v with | some (.inl _) => true | _ => false)
        (.push 1 (fun _ ↦ ()) (.load (fun _ ↦ none) (.goto fun _ ↦ 0)))
        (.push 2 (fun _ ↦ ()) (.load (fun _ ↦ none) (.goto fun _ ↦ 0))))
      (.load (fun _ ↦ none) (.goto fun _ ↦ 1)))
  | 1 =>
-   .pop 1 (fun _ o ↦ o.map Sum.inr) (.branch Option.isSome
-     (.pop 2 (fun _ o ↦ o.map Sum.inr) (.branch Option.isSome
+   .pop 1 (fun _ o ↦ o.map Sum.inr) (.branch 𝓮
+     (.pop 2 (fun _ o ↦ o.map Sum.inr) (.branch 𝓮
        (.load (fun _ ↦ none) (.goto fun _ ↦ 1)) (.load (fun _ ↦ none) (.goto fun _ ↦ 3))))
      (.load (fun _ ↦ none) (.goto fun _ ↦ 2)))
  | 2 =>
-   .pop 2 (fun _ o ↦ o.map Sum.inr) (.branch Option.isSome
+   .pop 2 (fun _ o ↦ o.map Sum.inr) (.branch 𝓮
      (.load (fun _ ↦ none) (.goto fun _ ↦ 2))
      (.push 3 (fun _ ↦ true) (.load (fun _ ↦ none) .halt)))
  | 3 =>
-   .pop 1 (fun _ o ↦ o.map Sum.inr) (.branch Option.isSome
+   .pop 1 (fun _ o ↦ o.map Sum.inr) (.branch 𝓮
      (.load (fun _ ↦ none) (.goto fun _ ↦ 3))
      (.push 3 (fun _ ↦ false) (.load (fun _ ↦ none) .halt)))
 def q3l (l : Option (Fin 4)) (u₀ : List (Bool ⊕ Unit)) (n₁ n₂ : ℕ) (out : List Bool) :
    TM2.Cfg qdm (Fin 4) (Option (Bool ⊕ Unit)) :=
- ⟨l, none, fun | 0 => u₀ | 1 => List.replicate n₁ () | 2 => List.replicate n₂ () | 3 => out⟩
+ ⟨l, none, fun | 0 => u₀ | 1 => 𝒹 n₁ () | 2 => 𝒹 n₂ () | 3 => out⟩
 noncomputable def q7q :
    TM2ComputableInPolyTime (q6 (id : List Bool → List Bool) qm) encodeBool
      (fun p ↦ decide (p.1.length ≤ p.2)) where
@@ -1572,14 +1534,14 @@ noncomputable def q7q :
      Γk₀Fin := inferInstanceAs (Fintype (Bool ⊕ Unit)), m := q4g }
  inputAlphabet := Equiv.refl (Bool ⊕ Unit)
  outputAlphabet := Equiv.refl Bool
- time := Polynomial.C 2 * Polynomial.X + Polynomial.C 3
+ time := 𝒾 2 * 𝓉 + 𝒾 3
  outputsFun := fun ⟨w, B⟩ ↦ by
    let L := q6 (id : List Bool → List Bool) qm (w, B)
    let instΓ0 : Fintype (qdm 0) := inferInstanceAs (Fintype (Bool ⊕ Unit))
-   have hmap_in : List.map (Equiv.refl (Bool ⊕ Unit)).invFun
-       (q6 (id : List Bool → List Bool) qm (w, B)) = L := List.map_id L
-   have hmap_out : List.map (Equiv.refl Bool).invFun (encodeBool (decide (w.length ≤ B))) =
-       [decide (w.length ≤ B)] := List.map_id _
+   have hmap_in : 𝔃 (Equiv.refl (Bool ⊕ Unit)).invFun
+       (q6 (id : List Bool → List Bool) qm (w, B)) = L := 𝓦 L
+   have hmap_out : 𝔃 (Equiv.refl Bool).invFun (encodeBool (decide (w.length ≤ B))) =
+       [decide (w.length ≤ B)] := 𝓦 _
    dsimp only; rw [hmap_in, hmap_out]
    have hsplit : ∀ (u : List (Bool ⊕ Unit)) (a b : ℕ), ∃ s ≤ u.length + 1,
        (flip bind (TM2.step q4g))^[s] (some (q3l (some 0) u a b [])) =
@@ -1587,65 +1549,65 @@ noncomputable def q7q :
            (a + (u.filter Sum.isLeft).length) (b + (u.filter Sum.isRight).length) []) := by
      intro u; induction u with
      | nil =>
-       intro a b; refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+       intro a b; refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
        exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
      | cons x xs ih =>
-       intro a b; rw [List.length_cons, Nat.add_right_comm]
+       intro a b; rw [𝒬, 𝒶]
        rcases x with bit | ⟨⟩
-       · simp only [List.filter_cons, Sum.isLeft_inl, ↓reduceIte, List.length_cons,
-           Sum.isRight_inl, Bool.false_eq_true]
+       · simp only [𝓳, Sum.isLeft_inl, ↓reduceIte, 𝒬,
+           Sum.isRight_inl, 𝔁]
          rw [show a + ((xs.filter Sum.isLeft).length + 1) =
            (a + 1) + (xs.filter Sum.isLeft).length by omega]
          refine q8 ?_ (ih (a + 1) b)
          exact congrArg some (qg rfl rfl fun i ↦ by
-           fin_cases i <;> simp [q4g, TM2.stepAux, q3l, List.replicate_succ])
-       · simp only [List.filter_cons, Sum.isLeft_inr, Bool.false_eq_true, ↓reduceIte,
-           Sum.isRight_inr, List.length_cons]
+           fin_cases i <;> simp [q4g, TM2.stepAux, q3l, 𝒯])
+       · simp only [𝓳, Sum.isLeft_inr, 𝔁, ↓reduceIte,
+           Sum.isRight_inr, 𝒬]
          rw [show b + ((xs.filter Sum.isRight).length + 1) =
            (b + 1) + (xs.filter Sum.isRight).length by omega]
          refine q8 ?_ (ih a (b + 1))
          exact congrArg some (qg rfl rfl fun i ↦ by
-           fin_cases i <;> simp [q4g, TM2.stepAux, q3l, List.replicate_succ])
+           fin_cases i <;> simp [q4g, TM2.stepAux, q3l, 𝒯])
    have hclearT : ∀ b : ℕ, ∃ s ≤ b + 1,
        (flip bind (TM2.step q4g))^[s] (some (q3l (some 2) [] 0 b [])) =
          some (q3l none [] 0 0 [true]) := fun b ↦ by
      induction b with
      | zero =>
-       refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+       refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
        exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
      | succ b ih =>
-       rw [Nat.add_right_comm]
+       rw [𝒶]
        refine q8 ?_ ih
        exact congrArg some (qg rfl rfl fun i ↦ by
-         fin_cases i <;> simp [q4g, TM2.stepAux, q3l, List.replicate_succ])
+         fin_cases i <;> simp [q4g, TM2.stepAux, q3l, 𝒯])
    have hclearF : ∀ a : ℕ, ∃ s ≤ a + 1,
        (flip bind (TM2.step q4g))^[s] (some (q3l (some 3) [] a 0 [])) =
          some (q3l none [] 0 0 [false]) := fun a ↦ by
      induction a with
      | zero =>
-       refine q8 ?_ ⟨0, Nat.zero_le _, rfl⟩
+       refine q8 ?_ ⟨0, 𝒱 _, rfl⟩
        exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
      | succ a ih =>
-       rw [Nat.add_right_comm]
+       rw [𝒶]
        refine q8 ?_ ih
        exact congrArg some (qg rfl rfl fun i ↦ by
-         fin_cases i <;> simp [q4g, TM2.stepAux, q3l, List.replicate_succ])
+         fin_cases i <;> simp [q4g, TM2.stepAux, q3l, 𝒯])
    have hcmp : ∀ (a b : ℕ), ∃ s ≤ a + b + 2,
        (flip bind (TM2.step q4g))^[s] (some (q3l (some 1) [] a b [])) =
          some (q3l none [] 0 0 [decide (a ≤ b)]) := fun a ↦ by
      induction a with
      | zero =>
-       intro b; simp only [Nat.zero_le, decide_true, Nat.zero_add]
+       intro b; simp only [𝒱, decide_true, 𝓚]
        refine q8 ?_ (hclearT b)
        exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
      | succ a ih =>
        intro b; cases b with
        | zero =>
-         rw [show decide (a + 1 ≤ 0) = false by simp, Nat.add_zero]
+         rw [show decide (a + 1 ≤ 0) = false by simp, 𝔐]
          have hst : TM2.step q4g (q3l (some 1) [] (a + 1) 0 []) =
              some (q3l (some 3) [] a 0 []) :=
            congrArg some (qg rfl rfl fun i ↦ by
-             fin_cases i <;> simp [q4g, TM2.stepAux, q3l, List.replicate_succ])
+             fin_cases i <;> simp [q4g, TM2.stepAux, q3l, 𝒯])
          rcases q8 hst (hclearF a) with ⟨s, hs, hev⟩
          exact ⟨s, hs.trans (by omega), hev⟩
        | succ b =>
@@ -1653,19 +1615,19 @@ noncomputable def q7q :
          have hst : TM2.step q4g (q3l (some 1) [] (a + 1) (b + 1) []) =
              some (q3l (some 1) [] a b []) :=
            congrArg some (qg rfl rfl fun i ↦ by
-             fin_cases i <;> simp [q4g, TM2.stepAux, q3l, List.replicate_succ])
+             fin_cases i <;> simp [q4g, TM2.stepAux, q3l, 𝒯])
          rcases q8 hst (ih b) with ⟨s, hs, hev⟩
          exact ⟨s, hs.trans (by omega), hev⟩
    have hs0 := hsplit L 0 0
    have hfl : (L.filter Sum.isLeft).length = w.length := by
      have h1 : (w.map (Sum.inl (β := Unit))).filter Sum.isLeft = w.map Sum.inl := by
        induction w with | nil => rfl | cons _ _ _ => simp_all
-     simp [L, qm, List.filter_append, h1]
+     simp [L, qm, 𝓜, h1]
    have hfr : (L.filter Sum.isRight).length = B := by
      have h1 : (w.map (Sum.inl (β := Unit))).filter Sum.isRight = [] := by
        induction w with | nil => rfl | cons _ _ _ => simp_all
-     simp [L, qm, List.filter_append, h1, List.filter_replicate]
-   rw [Nat.zero_add, Nat.zero_add, hfl, hfr] at hs0
+     simp [L, qm, 𝓜, h1, 𝕒]
+   rw [𝓚, 𝓚, hfl, hfr] at hs0
    have hev_final : ∃ s ≤ 2 * L.length + 3,
        (flip bind (TM2.step q4g))^[s] (some (q3l (some 0) L 0 0 [])) =
          some (q3l none [] 0 0 [decide (w.length ≤ B)]) := by
@@ -1701,7 +1663,7 @@ end PLM35
 section PLM36
 section
 namespace Computability
-def q3 (n : ℕ) : List Unit := List.replicate n ()
+def q3 (n : ℕ) : List Unit := 𝒹 n ()
 @[simp] lemma q2d (n : ℕ) : (q3 n).length = n := by simp [q3]
 @[simp] lemma qf6 : q3 0 = [] := by rfl
 @[simp] lemma qex (n : ℕ) : q3 (n + 1) = () :: q3 n := by rfl
@@ -1720,7 +1682,7 @@ open Computability StateTransition
 lemma q47 {K Λ σ : Type} [DecidableEq K] {Γ : K → Type} {p : Λ → TM2.Stmt Γ Λ σ}
    {a b : TM2.Cfg Γ Λ σ} (h : TM2.step p a = some b) :
    ∃ s ≤ 1, (flip bind (TM2.step p))^[s] (some a) = some b :=
- q8 h ⟨0, Nat.zero_le _, rfl⟩
+ q8 h ⟨0, 𝒱 _, rfl⟩
 lemma q3u {K Λ σ : Type} [DecidableEq K] {Γ : K → Type} {p : Λ → TM2.Stmt Γ Λ σ}
    {a b c : TM2.Cfg Γ Λ σ} {n : ℕ}
    (ht : ∃ s ≤ n, (flip bind (TM2.step p))^[s] (some b) = some c)
@@ -1761,7 +1723,7 @@ noncomputable def q8u (βΓ : Type) [Fintype βΓ] :
      Γk₀Fin := inferInstanceAs (Fintype (Bool ⊕ (βΓ ⊕ βΓ))), m := q6l βΓ (q17 βΓ) }
  inputAlphabet := Equiv.refl _
  outputAlphabet := Equiv.refl _
- time := Polynomial.C 2 * Polynomial.X + Polynomial.C 3
+ time := 𝒾 2 * 𝓉 + 𝒾 3
  outputsFun := fun ⟨b, y₁, y₂⟩ ↦ by
    let bOpt := q17 βΓ; let qb := q6l βΓ bOpt
    let rest : List (Bool ⊕ (βΓ ⊕ βΓ)) := (y₁.map Sum.inl ++ y₂.map Sum.inr).map Sum.inr
@@ -1772,8 +1734,8 @@ noncomputable def q8u (βΓ : Type) [Fintype βΓ] :
        some (q2r βΓ (some 1) b rest [] []) :=
      congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
    have hpick : rest.filterMap (q6h b) = if b then y₁ else y₂ := by
-     cases b <;> simp [rest, List.map_append, List.filterMap_append, List.filterMap_map,
-       q6h, Function.comp_def]
+     cases b <;> simp [rest, 𝓓, 𝓯, 𝔵,
+       q6h, 𝓑]
    have hev : ∃ s ≤ 2 * L.length + 3,
        (flip bind (TM2.step qb))^[s] (some (q2r βΓ (some 0) false L [] [])) =
          some (q2r βΓ none false [] [] (if b then y₁ else y₂)) := by
@@ -1794,7 +1756,7 @@ noncomputable def q8u (βΓ : Type) [Fintype βΓ] :
            simp only [qb, q6l, hb, TM2.stepAux, q2r]
            exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
          | cons _ _ ih =>
-           intro fl; rw [List.length_cons, Nat.add_right_comm]
+           intro fl; rw [𝒬, 𝒶]
            refine q3u (ih false) ?_; change some (TM2.stepAux (qb 1) (fl, none) _) = _
            simp only [qb, q6l, hb, TM2.stepAux, q2r]
            exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
@@ -1807,47 +1769,44 @@ noncomputable def q8u (βΓ : Type) [Fintype βΓ] :
          induction u with
          | nil =>
            intro acc; refine q47 ?_; change some (TM2.stepAux (qb 1) (b, none) _) = _
-           simp only [qb, q6l, hb, TM2.stepAux, q2r, List.filterMap_nil,
-             List.reverse_nil, List.nil_append]
+           simp only [qb, q6l, hb, TM2.stepAux, q2r, 𝔴, 𝕧, 𝕫]
            exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
          | cons x _ ih =>
-           intro acc; rw [List.length_cons, Nat.add_right_comm]
+           intro acc; rw [𝒬, 𝒶]
            rcases hpx : q6h b x with _ | y
-           · simp only [List.filterMap_cons_none hpx]; refine q3u (ih acc) ?_
+           · simp only [𝕯 hpx]; refine q3u (ih acc) ?_
              change some (TM2.stepAux (qb 1) (b, none) _) = _
              dsimp only [qb, q6l]; rw [hb]
-             dsimp only [TM2.stepAux, q2r, List.head?_cons, Option.bind_some]; rw [hpx]
+             dsimp only [TM2.stepAux, q2r, 𝔟, 𝕣]; rw [hpx]
              exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
-           · simp only [List.filterMap_cons_some hpx, List.reverse_cons, List.append_assoc,
-               List.singleton_append]; refine q3u (ih (y :: acc)) ?_
+           · simp only [𝔈 hpx, 𝓥, 𝒴, 𝒿]; refine q3u (ih (y :: acc)) ?_
              change some (TM2.stepAux (qb 1) (b, none) _) = _
              dsimp only [qb, q6l]; rw [hb]
-             dsimp only [TM2.stepAux, q2r, List.head?_cons, Option.bind_some]; rw [hpx]
+             dsimp only [TM2.stepAux, q2r, 𝔟, 𝕣]; rw [hpx]
              exact congrArg some (qg rfl rfl fun i ↦ by fin_cases i <;> rfl)
-       have h1 := hflt rest []; rw [List.append_nil, hpick] at h1
+       have h1 := hflt rest []; rw [𝓏, hpick] at h1
        let emptyStk : ∀ k : Fin 3, List (q9k βΓ k) := fun _ ↦ []
        rw [show q2r βΓ (some 2) false [] (if b then y₁ else y₂).reverse [] =
-           ⟨some 2, (false, none),
-             Function.update (Function.update emptyStk 1 (if b then y₁ else y₂).reverse) 2 []⟩
+           ⟨some 2, (false, none), 𝒜 (𝒜 emptyStk 1 (if b then y₁ else y₂).reverse) 2 []⟩
            from qg rfl rfl fun i ↦ by fin_cases i <;> rfl] at h1
        have h2 := qy qb 1 2 (by decide) id
          (fun s ↦ match s.2 with | some (.inr (.inl x)) => some x | _ => none)
          (fun o ↦ (false, o.map (Sum.inr ∘ Sum.inl))) (false, none) (fun _ ↦ rfl) rfl
          2 none bOpt q1d rfl emptyStk (if b then y₁ else y₂).reverse []
-       rw [List.reverse_reverse, List.map_id, List.append_nil, List.length_reverse] at h2
-       rw [show (⟨none, (false, none), Function.update (Function.update emptyStk 1 []) 2
+       rw [𝓩, 𝓦, 𝓏, 𝓖] at h2
+       rw [show (⟨none, (false, none), 𝒜 (𝒜 emptyStk 1 []) 2
              (if b then y₁ else y₂)⟩ :
              TM2.Cfg (q9k βΓ) (Fin 3) (Bool × Option (Bool ⊕ (βΓ ⊕ βΓ)))) =
            q2r βΓ none false [] [] (if b then y₁ else y₂)
            from qg rfl rfl fun i ↦ by fin_cases i <;> rfl] at h2
        rcases q8 hstep0 (qe h1 h2) with ⟨s, hs, htot⟩
        have hlen : (if b then y₁ else y₂).length ≤ rest.length := by
-         rw [← hpick]; exact List.length_filterMap_le (q6h b) rest
+         rw [← hpick]; exact 𝔜 (q6h b) rest
        exact ⟨s, hs.trans (by simp [L]; omega), htot⟩
    let instΓ0 : Fintype (q9k βΓ 0) := inferInstanceAs (Fintype (Bool ⊕ (βΓ ⊕ βΓ)))
-   have hmi : List.map (Equiv.refl (Bool ⊕ (βΓ ⊕ βΓ))).invFun L = L := List.map_id L
-   have hmo : List.map (Equiv.refl βΓ).invFun (if b then y₁ else y₂) =
-       if b then y₁ else y₂ := List.map_id _
+   have hmi : 𝔃 (Equiv.refl (Bool ⊕ (βΓ ⊕ βΓ))).invFun L = L := 𝓦 L
+   have hmo : 𝔃 (Equiv.refl βΓ).invFun (if b then y₁ else y₂) =
+       if b then y₁ else y₂ := 𝓦 _
    dsimp only [id_eq]; rw [hL, hmi, hmo]
    exact TM2OutputsInTime.mono (@q1v (Fin 3) _ _ 0 2 (q9k βΓ) instΓ0
      (Fin 3) _ 0 (Bool × Option (Bool ⊕ (βΓ ⊕ βΓ))) _ (false, none) qb L (if b then y₁ else y₂)
@@ -1867,10 +1826,10 @@ noncomputable def qcn {β : Type} {eb : β → List Bool} {f : List Bool → β}
          σ := Option Bool, initialState := none, m := qb }
  inputAlphabet := Equiv.refl Bool
  outputAlphabet := Equiv.refl Bool
- time := Polynomial.X + Polynomial.C c
+ time := 𝓉 + 𝒾 c
  outputsFun L := by
-   have hmi : List.map (Equiv.refl Bool).invFun L = L := List.map_id L
-   have hmo : List.map (Equiv.refl Bool).invFun (eb (f L)) = eb (f L) := List.map_id _
+   have hmi : 𝔃 (Equiv.refl Bool).invFun L = L := 𝓦 L
+   have hmo : 𝔃 (Equiv.refl Bool).invFun (eb (f L)) = eb (f L) := 𝓦 _
    dsimp only [id_eq]; rw [hmi, hmo]
    exact TM2OutputsInTime.mono
      (q1v false true (fun _ ↦ Bool) Λ main (Option Bool) none qb L (eb (f L))
@@ -1881,7 +1840,7 @@ noncomputable def qcn {β : Type} {eb : β → List Bool} {f : List Bool → β}
 def qa1 : Bool → TM2.Stmt (fun _ : Bool ↦ Bool) Bool (Option Bool)
  | false => .pop false (fun _ o ↦ o)
      (.push true (fun o ↦ o.getD false) (.load (fun _ ↦ none) (.goto fun _ ↦ true)))
- | true => .pop false (fun _ o ↦ o) (.branch Option.isSome
+ | true => .pop false (fun _ o ↦ o) (.branch 𝓮
      (.load (fun _ ↦ none) (.goto fun _ ↦ true)) (.load (fun _ ↦ none) .halt))
 noncomputable def q96 :
    TM2ComputableInPolyTime (id : List Bool → List Bool) encodeBool (fun L ↦ L.headD false) :=
@@ -1894,26 +1853,26 @@ noncomputable def q96 :
      induction u with
      | nil => exact q47 (congrArg some (qg rfl rfl fun k ↦ by cases k <;> rfl))
      | cons _ _ ih =>
-       rw [List.length_cons, Nat.add_right_comm]
+       rw [𝒬, 𝒶]
        exact q3u ih (congrArg some (qg rfl rfl fun k ↦ by cases k <;> rfl))
    have h0 : TM2.step qa1 (cfg (some false) L []) =
        some (cfg (some true) L.tail [L.headD false]) :=
      congrArg some (qg rfl rfl fun k ↦ by cases L <;> cases k <;> rfl)
    rcases q8 h0 (hdrain L.tail) with ⟨s, hs, hev⟩
-   exact ⟨s, hs.trans (by have := List.length_tail (l := L); omega), hev⟩
+   exact ⟨s, hs.trans (by have := 𝕂 (l := L); omega), hev⟩
 def qd8 : Unit → TM2.Stmt (fun _ : Bool ↦ Bool) Unit (Option Bool)
  | () => q23 false true id id id none () none (some false)
 noncomputable def q8r :
    TM2ComputableInPolyTime (id : List Bool → List Bool) (id : List Bool → List Bool)
-     List.reverse :=
+     𝖞 :=
  qcn () qd8 1 fun L ↦ by
    let e : ∀ _ : Bool, List Bool := fun _ ↦ []
    have htr := qy qd8 false true (by decide) id id id none
      (fun _ ↦ rfl) rfl () none (some false) (fun _ ↦ rfl) rfl e L []
-   rw [List.map_id, List.append_nil] at htr
-   rw [show (Function.update (Function.update e false L) true []) = (fun | false => L | true => [])
+   rw [𝓦, 𝓏] at htr
+   rw [show (𝒜 (𝒜 e false L) true []) = (fun | false => L | true => [])
      from funext fun | false => rfl | true => rfl,
-     show (Function.update (Function.update e false []) true L.reverse) =
+     show (𝒜 (𝒜 e false []) true L.reverse) =
        (fun | false => [] | true => L.reverse) from funext fun | false => rfl | true => rfl] at htr
    exact htr
 def q8w : Bool → TM2.Stmt (fun _ : Bool ↦ Bool) Bool (Option Bool)
@@ -1925,16 +1884,16 @@ noncomputable def q8t :
  qcn false q8w 2 fun L ↦ by
    let e : ∀ _ : Bool, List Bool := fun _ ↦ []
    have h0 : TM2.step q8w ⟨some false, none, fun | false => L | true => []⟩ =
-       some ⟨some true, none, Function.update (Function.update e false L.tail) true []⟩ :=
+       some ⟨some true, none, 𝒜 (𝒜 e false L.tail) true []⟩ :=
      congrArg some (qg rfl rfl fun k ↦ by cases k <;> rfl)
    have h1 := qy q8w false true (by decide) id id id none
      (fun _ ↦ rfl) rfl true none (some false) (fun _ ↦ rfl) rfl e L.tail []
-   rw [List.map_id, List.append_nil,
-     show (Function.update (Function.update e false []) true L.tail.reverse) =
+   rw [𝓦, 𝓏,
+     show (𝒜 (𝒜 e false []) true L.tail.reverse) =
        (fun | false => [] | true => L.tail.reverse)
        from funext fun | false => rfl | true => rfl] at h1
    rcases q8 h0 h1 with ⟨s, hs, hev⟩
-   exact ⟨s, hs.trans (by have := List.length_tail (l := L); omega), hev⟩
+   exact ⟨s, hs.trans (by have := 𝕂 (l := L); omega), hev⟩
 abbrev qe7 (K : Type) := K ⊕ Fin 8
 abbrev q9l (Λ : Type) := Λ ⊕ Fin 11
 abbrev q9o {K : Type} (Γ : K → Type) (αΓ : Type) : qe7 K → Type
@@ -1945,8 +1904,8 @@ def q39 {K : Type} {Γ : K → Type} {αΓ : Type}
    (ms : ∀ k : K, List (Γ k)) (u₀ : List ((αΓ ⊕ Unit) ⊕ Bool)) (xRev xFwd : List αΓ)
    (nRem nIdx nTmp : ℕ) (stRev out : List Bool) : ∀ k' : qe7 K, List (q9o Γ αΓ k')
  | .inl k => ms k | .inr 0 => u₀ | .inr 1 => xRev | .inr 2 => xFwd
- | .inr 3 => List.replicate nRem () | .inr 4 => List.replicate nIdx ()
- | .inr 5 => List.replicate nTmp () | .inr 6 => stRev | .inr 7 => out
+ | .inr 3 => 𝒹 nRem () | .inr 4 => 𝒹 nIdx ()
+ | .inr 5 => 𝒹 nTmp () | .inr 6 => stRev | .inr 7 => out
 def q10 {K : Type} {Γ : K → Type} {Λ σ αΓ : Type} (k₀ : K) (v₀ : σ)
    (l : Option (q9l Λ)) (ms : ∀ k : K, List (Γ k)) (u₀ : List ((αΓ ⊕ Unit) ⊕ Bool))
    (xRev xFwd : List αΓ) (nRem nIdx nTmp : ℕ) (stRev out : List Bool) :
@@ -2039,8 +1998,7 @@ lemma qf4 (u₀ : List ((αΓ ⊕ Unit) ⊕ Bool)) (xr : List αΓ) (nr : ℕ)
      some (c (some (.inr 0)) cs x (n + 1) s) := fun _ _ _ _ ↦ by
    cases aOpt <;> exact congrArg some (qg rfl rfl fun
      | .inl _ => rfl
-     | .inr j => by fin_cases j <;> simp [c, q1i, q10, q39, TM2.stepAux,
-         List.replicate_succ])
+     | .inr j => by fin_cases j <;> simp [c, q1i, q10, q39, TM2.stepAux, 𝒯])
  have hbo : ∀ b cs x n s, TM2.step (q1i k₀ k₁ main v₀ progM αΓ inA outA aOpt)
      (c (some (.inr 0)) (.inr b :: cs) x n s) =
      some (c (some (.inr 0)) cs x n (b :: s)) := fun _ _ _ _ _ ↦ by
@@ -2055,62 +2013,55 @@ lemma qf4 (u₀ : List ((αΓ ⊕ Unit) ⊕ Bool)) (xr : List αΓ) (nr : ℕ)
  induction u₀ generalizing xr nr sr with
  | nil => exact q47 (hnil xr nr sr)
  | cons ch cs ih =>
-   rw [List.length_cons, Nat.add_right_comm]
+   rw [𝒬, 𝒶]
    rcases ch with (a | ⟨⟩) | b
-   · simp only [List.filterMap_cons, List.reverse_cons, List.append_assoc, List.singleton_append,
-       List.filter_cons, Bool.false_eq_true, ↓reduceIte]
+   · simp only [𝕝, 𝓥, 𝒴, 𝒿, 𝓳, 𝔁, ↓reduceIte]
      exact q8 (hal a cs xr nr sr) (ih (a :: xr) nr sr)
-   · simp only [List.filterMap_cons, List.filter_cons, ↓reduceIte, List.length_cons]
+   · simp only [𝕝, 𝓳, ↓reduceIte, 𝒬]
      rw [show nr + ((cs.filter fun | .inl (.inr _) => true | _ => false).length + 1) =
        (nr + 1) + (cs.filter fun | .inl (.inr _) => true | _ => false).length by omega]
      exact q8 (hun cs xr nr sr) (ih xr (nr + 1) sr)
-   · simp only [List.filterMap_cons, List.reverse_cons, List.append_assoc, List.singleton_append,
-       List.filter_cons, Bool.false_eq_true, ↓reduceIte]
+   · simp only [𝕝, 𝓥, 𝒴, 𝒿, 𝓳, 𝔁, ↓reduceIte]
      exact q8 (hbo b cs xr nr sr) (ih xr nr (b :: sr))
 lemma qby (xr : List αΓ) (m k : ℕ) (st : List Bool) (acc : List (Γ k₀)) :
    ∃ s ≤ st.length + 1,
      (flip bind (TM2.step (q1i k₀ k₁ main v₀ progM αΓ inA outA aOpt)))^[s]
-       (some (q10 k₀ v₀ (some (.inr 2)) (Function.update (fun _ ↦ []) k₀ acc)
+       (some (q10 k₀ v₀ (some (.inr 2)) (𝒜 (fun _ ↦ []) k₀ acc)
          [] xr [] m k 0 st [])) =
        some (q10 k₀ v₀ (some (.inr 3))
-         (Function.update (fun _ ↦ []) k₀ (st.reverse.map (inA.symm ∘ Sum.inr) ++ acc))
+         (𝒜 (fun _ ↦ []) k₀ (st.reverse.map (inA.symm ∘ Sum.inr) ++ acc))
          [] xr [] m k 0 [] []) := by
  induction st generalizing acc with
  | nil => exact q47 (congrArg some (qg rfl rfl fun
      | .inl _ => rfl | .inr j => by fin_cases j <;> rfl))
  | cons b _ ih =>
-   rw [List.length_cons, Nat.add_right_comm, List.reverse_cons, List.map_append,
-     List.append_assoc, List.map_cons, List.map_nil, List.singleton_append]
+   rw [𝒬, 𝒶, 𝓥, 𝓓, 𝒴, 𝔚, 𝔥, 𝒿]
    exact q3u (ih (inA.symm (.inr b) :: acc)) (congrArg some (qg rfl rfl fun
      | .inl j => by by_cases hj : j = k₀ <;> [subst hj; skip] <;>
-         simp [q1i, q10, q39, TM2.stepAux, List.replicate_succ, *]
+         simp [q1i, q10, q39, TM2.stepAux, 𝒯, *]
      | .inr j => by fin_cases j <;> rfl))
 lemma qdz (xr : List αΓ) (m k t : ℕ) (acc : List (Γ k₀)) :
    ∃ s ≤ k + 1,
      (flip bind (TM2.step (q1i k₀ k₁ main v₀ progM αΓ inA outA aOpt)))^[s]
-       (some (q10 k₀ v₀ (some (.inr 3)) (Function.update (fun _ ↦ []) k₀ acc)
+       (some (q10 k₀ v₀ (some (.inr 3)) (𝒜 (fun _ ↦ []) k₀ acc)
          [] xr [] m k t [] [])) =
        some (q10 k₀ v₀ (some (.inr 4))
-         (Function.update (fun _ ↦ []) k₀
-           (List.replicate k (inA.symm (.inl (.inr ()))) ++ acc))
+         (𝒜 (fun _ ↦ []) k₀
+           (𝒹 k (inA.symm (.inl (.inr ()))) ++ acc))
          [] xr [] m 0 (t + k + 1) [] []) := by
  induction k generalizing t acc with
  | zero => exact q47 (congrArg some (qg rfl rfl fun
      | .inl _ => rfl
-     | .inr j => by fin_cases j <;> simp [q1i, q10, q39, TM2.stepAux,
-         List.replicate_succ]))
+     | .inr j => by fin_cases j <;> simp [q1i, q10, q39, TM2.stepAux, 𝒯]))
  | succ k ih =>
-   rw [Nat.add_right_comm, show t + (k + 1) + 1 = (t + 1) + k + 1 by omega]
+   rw [𝒶, show t + (k + 1) + 1 = (t + 1) + k + 1 by omega]
    have hrec := ih (t + 1) (inA.symm (.inl (.inr ())) :: acc)
-   rw [show List.replicate k (inA.symm (.inl (.inr ()))) ++ inA.symm (.inl (.inr ())) :: acc =
-       List.replicate (k + 1) (inA.symm (.inl (.inr ()))) ++ acc by
-     rw [← List.singleton_append, ← List.append_assoc, ← List.replicate_succ',
-       List.replicate_succ]] at hrec
+   rw [show 𝒹 k (inA.symm (.inl (.inr ()))) ++ inA.symm (.inl (.inr ())) :: acc = 𝒹 (k + 1) (inA.symm (.inl (.inr ()))) ++ acc by
+     rw [← 𝒿, ← 𝒴, ← ľ, 𝒯]] at hrec
    exact q3u hrec (congrArg some (qg rfl rfl fun
      | .inl j => by by_cases hj : j = k₀ <;> [subst hj; skip] <;>
-         simp [q1i, q10, q39, TM2.stepAux, List.replicate_succ, *]
-     | .inr j => by fin_cases j <;> simp [q1i, q10, q39, TM2.stepAux,
-         List.replicate_succ]))
+         simp [q1i, q10, q39, TM2.stepAux, 𝒯, *]
+     | .inr j => by fin_cases j <;> simp [q1i, q10, q39, TM2.stepAux, 𝒯]))
 lemma qd5 (ms : ∀ k : K, List (Γ k)) (xr : List αΓ) (m t i : ℕ) :
    ∃ s ≤ t + 1,
      (flip bind (TM2.step (q1i k₀ k₁ main v₀ progM αΓ inA outA aOpt)))^[s]
@@ -2120,19 +2071,18 @@ lemma qd5 (ms : ∀ k : K, List (Γ k)) (xr : List αΓ) (m t i : ℕ) :
  | zero => exact q47 (congrArg some (qg rfl rfl fun
      | .inl _ => rfl | .inr j => by fin_cases j <;> rfl))
  | succ t ih =>
-   rw [Nat.add_right_comm, show i + (t + 1) = (i + 1) + t by omega]
+   rw [𝒶, show i + (t + 1) = (i + 1) + t by omega]
    exact q3u (ih (i + 1)) (congrArg some (qg rfl rfl fun
      | .inl _ => rfl
-     | .inr j => by fin_cases j <;> simp [q1i, q10, q39, TM2.stepAux,
-         List.replicate_succ]))
+     | .inr j => by fin_cases j <;> simp [q1i, q10, q39, TM2.stepAux, 𝒯]))
 lemma qez (haOpt : ∀ _ : αΓ, aOpt.isSome)
    (xr xf : List αΓ) (m k : ℕ) (acc : List (Γ k₀)) :
    ∃ s ≤ xr.length + 1,
      (flip bind (TM2.step (q1i k₀ k₁ main v₀ progM αΓ inA outA aOpt)))^[s]
-       (some (q10 k₀ v₀ (some (.inr 5)) (Function.update (fun _ ↦ []) k₀ acc)
+       (some (q10 k₀ v₀ (some (.inr 5)) (𝒜 (fun _ ↦ []) k₀ acc)
          [] xr xf m k 0 [] [])) =
        some (q10 k₀ v₀ (some (.inr 6))
-         (Function.update (fun _ ↦ []) k₀
+         (𝒜 (fun _ ↦ []) k₀
            (xr.reverse.map (inA.symm ∘ Sum.inl ∘ Sum.inl) ++ acc))
          [] [] (xr.reverse ++ xf) m k 0 [] []) := by
  rcases ha : aOpt with _ | d
@@ -2144,9 +2094,7 @@ lemma qez (haOpt : ∀ _ : αΓ, aOpt.isSome)
    | nil => exact q47 (congrArg some (qg rfl rfl fun
        | .inl _ => rfl | .inr j => by fin_cases j <;> rfl))
    | cons a _ ih =>
-     rw [List.length_cons, Nat.add_right_comm, List.reverse_cons, List.append_assoc,
-       List.singleton_append, List.map_append, List.append_assoc, List.map_cons, List.map_nil,
-       List.singleton_append]
+     rw [𝒬, 𝒶, 𝓥, 𝒴, 𝒿, 𝓓, 𝒴, 𝔚, 𝔥, 𝒿]
      exact q3u (ih (a :: xf) (inA.symm (.inl (.inl a)) :: acc))
        (congrArg some (qg rfl rfl fun
          | .inl j => by by_cases hj : j = k₀ <;> [subst hj; skip] <;>
@@ -2167,14 +2115,13 @@ lemma qe6 (haOpt : ∀ _ : αΓ, aOpt.isSome)
    | nil => exact q47 (congrArg some (qg rfl rfl fun
        | .inl _ => rfl | .inr j => by fin_cases j <;> rfl))
    | cons a _ ih =>
-     rw [List.length_cons, Nat.add_right_comm, List.reverse_cons, List.append_assoc,
-       List.singleton_append]
+     rw [𝒬, 𝒶, 𝓥, 𝒴, 𝒿]
      exact q3u (ih (a :: xr)) (congrArg some (qg rfl rfl fun
        | .inl _ => rfl | .inr j => by fin_cases j <;> rfl))
 lemma qbi (xr : List αΓ) (m k : ℕ) (u : List (Γ k₁)) (acc : List Bool) :
    ∃ s ≤ u.length + 1,
      (flip bind (TM2.step (q1i k₀ k₁ main v₀ progM αΓ inA outA aOpt)))^[s]
-       (some (q10 k₀ v₀ (some (.inr 7)) (Function.update (fun _ ↦ []) k₁ u)
+       (some (q10 k₀ v₀ (some (.inr 7)) (𝒜 (fun _ ↦ []) k₁ u)
          [] xr [] m k 0 acc [])) =
        some (q10 k₀ v₀ (some (.inr 1)) (fun _ ↦ [])
          [] xr [] m k 0 (u.reverse.map outA ++ acc) []) := by
@@ -2182,16 +2129,15 @@ lemma qbi (xr : List αΓ) (m k : ℕ) (u : List (Γ k₁)) (acc : List Bool) :
  | nil =>
    refine q47 ?_
    change some (TM2.stepAux (q1i k₀ k₁ main v₀ progM αΓ inA outA aOpt (.inr 7)) _ _) = _
-   dsimp only [q1i, q10, q39, TM2.stepAux]; rw [Function.update_self]
+   dsimp only [q1i, q10, q39, TM2.stepAux]; rw [𝓅]
    exact congrArg some (qg rfl rfl fun
      | .inl j => by by_cases hj : j = k₁ <;> [subst hj; skip] <;> simp [q39, *]
      | .inr j => by fin_cases j <;> rfl)
  | cons z _ ih =>
-   rw [List.length_cons, Nat.add_right_comm, List.reverse_cons, List.map_append,
-     List.append_assoc, List.map_cons, List.map_nil, List.singleton_append]
+   rw [𝒬, 𝒶, 𝓥, 𝓓, 𝒴, 𝔚, 𝔥, 𝒿]
    refine q3u (ih (outA z :: acc)) ?_
    change some (TM2.stepAux (q1i k₀ k₁ main v₀ progM αΓ inA outA aOpt (.inr 7)) _ _) = _
-   dsimp only [q1i, q10, q39, TM2.stepAux]; rw [Function.update_self]
+   dsimp only [q1i, q10, q39, TM2.stepAux]; rw [𝓅]
    exact congrArg some (qg rfl rfl fun
      | .inl j => by by_cases hj : j = k₁ <;> [subst hj; skip] <;> simp [q39, *]
      | .inr j => by fin_cases j <;> rfl)
@@ -2211,7 +2157,7 @@ lemma qde (xr : List αΓ) (k : ℕ) (st : List Bool) :
    | nil => exact q47 (congrArg some (qg rfl rfl fun
        | .inl _ => rfl | .inr j => by fin_cases j <;> rfl))
    | cons _ _ ih =>
-     rw [List.length_cons, Nat.add_right_comm]
+     rw [𝒬, 𝒶]
      exact q3u ih (congrArg some (qg rfl rfl fun
        | .inl _ => rfl | .inr j => by fin_cases j <;> rfl))
  have h9 : ∀ n : ℕ, ∃ s ≤ n + 1,
@@ -2221,11 +2167,10 @@ lemma qde (xr : List αΓ) (k : ℕ) (st : List Bool) :
    | zero => exact q47 (congrArg some (qg rfl rfl fun
        | .inl _ => rfl | .inr j => by fin_cases j <;> rfl))
    | succ _ ih =>
-     rw [Nat.add_right_comm]
+     rw [𝒶]
      exact q3u ih (congrArg some (qg rfl rfl fun
        | .inl _ => rfl
-       | .inr j => by fin_cases j <;> simp [p, c, q1i, q10, q39, TM2.stepAux,
-           List.replicate_succ]))
+       | .inr j => by fin_cases j <;> simp [p, c, q1i, q10, q39, TM2.stepAux, 𝒯]))
  have h10 : ∀ u acc : List Bool, ∃ s ≤ u.length + 1,
      (flip bind (TM2.step p))^[s] (some (c (some (.inr 10)) [] 0 u acc)) =
        some (c none [] 0 [] (u.reverse ++ acc)) := fun u ↦ by
@@ -2233,50 +2178,48 @@ lemma qde (xr : List αΓ) (k : ℕ) (st : List Bool) :
    | nil => intro _; exact q47 (congrArg some (qg rfl rfl fun
        | .inl _ => rfl | .inr j => by fin_cases j <;> rfl))
    | cons b _ ih =>
-     intro acc; rw [List.length_cons, Nat.add_right_comm, List.reverse_cons, List.append_assoc,
-       List.singleton_append]
+     intro acc; rw [𝒬, 𝒶, 𝓥, 𝒴, 𝒿]
      exact q3u (ih (b :: acc)) (congrArg some (qg rfl rfl fun
        | .inl _ => rfl | .inr j => by fin_cases j <;> rfl))
- have h10s := h10 st []; rw [List.append_nil] at h10s
+ have h10s := h10 st []; rw [𝓏] at h10s
  rcases qe (qe (h8 xr) (h9 k)) h10s with ⟨s, hs, h⟩
  exact ⟨s, hs.trans (by omega), h⟩
 lemma qco (haOpt : ∀ _ : αΓ, aOpt.isSome)
    (L : List αΓ) (m k : ℕ) (sk : List Bool) :
    let inStep :=
-     (L.map (Sum.inl ∘ Sum.inl) ++ (List.replicate k ()).map (Sum.inl ∘ Sum.inr) ++
+     (L.map (Sum.inl ∘ Sum.inl) ++ (𝒹 k ()).map (Sum.inl ∘ Sum.inr) ++
        sk.map Sum.inr).map inA.symm
    ∃ s ≤ 2 * L.length + 2 * k + sk.length + 7,
      (flip bind (TM2.step (q1i k₀ k₁ main v₀ progM αΓ inA outA aOpt)))^[s]
        (some (q10 k₀ v₀ (some (.inr 1)) (fun _ ↦ []) [] L.reverse [] (m + 1) k 0
          sk.reverse [])) =
-       some (q10 k₀ v₀ (some (.inl main)) (Function.update (fun _ ↦ []) k₀ inStep)
+       some (q10 k₀ v₀ (some (.inl main)) (𝒜 (fun _ ↦ []) k₀ inStep)
          [] L.reverse [] m (k + 1) 0 [] []) := by
  intro inStep
  have hs1 : TM2.step (q1i k₀ k₁ main v₀ progM αΓ inA outA aOpt)
      (q10 k₀ v₀ (some (.inr 1)) (fun _ ↦ []) [] L.reverse [] (m + 1) k 0 sk.reverse []) =
-     some (q10 k₀ v₀ (some (.inr 2)) (Function.update (fun _ ↦ []) k₀ [])
+     some (q10 k₀ v₀ (some (.inr 2)) (𝒜 (fun _ ↦ []) k₀ [])
        [] L.reverse [] m k 0 sk.reverse []) :=
    congrArg some (qg rfl rfl fun
      | .inl j => by by_cases hj : j = k₀ <;> [subst hj; skip] <;>
-         simp [q1i, q10, q39, TM2.stepAux, List.replicate_succ, *]
-     | .inr j => by fin_cases j <;> simp [q1i, q10, q39, TM2.stepAux,
-         List.replicate_succ])
+         simp [q1i, q10, q39, TM2.stepAux, 𝒯, *]
+     | .inr j => by fin_cases j <;> simp [q1i, q10, q39, TM2.stepAux, 𝒯])
  have hp2 := qby k₀ k₁ main v₀ progM inA outA aOpt L.reverse m k sk.reverse []
- rw [List.reverse_reverse, List.append_nil, List.length_reverse] at hp2
+ rw [𝓩, 𝓏, 𝓖] at hp2
  have hp3 := qdz k₀ k₁ main v₀ progM inA outA aOpt L.reverse m k 0
    (sk.map (inA.symm ∘ Sum.inr))
- rw [Nat.zero_add] at hp3
- let acc3 := List.replicate k (inA.symm (.inl (.inr ()))) ++ sk.map (inA.symm ∘ Sum.inr)
+ rw [𝓚] at hp3
+ let acc3 := 𝒹 k (inA.symm (.inl (.inr ()))) ++ sk.map (inA.symm ∘ Sum.inr)
  have hp4 := qd5 k₀ k₁ main v₀ progM inA outA aOpt
-   (Function.update (fun _ ↦ []) k₀ acc3) L.reverse m (k + 1) 0
- rw [Nat.zero_add] at hp4
+   (𝒜 (fun _ ↦ []) k₀ acc3) L.reverse m (k + 1) 0
+ rw [𝓚] at hp4
  have hp5 := qez k₀ k₁ main v₀ progM inA outA aOpt haOpt L.reverse [] m (k + 1) acc3
  have hin : L.reverse.reverse.map (inA.symm ∘ Sum.inl ∘ Sum.inl) ++ acc3 = inStep := by
-   simp [inStep, acc3, List.map_append, List.map_map, List.append_assoc, Function.comp_def]
- rw [hin, List.reverse_reverse, List.append_nil, List.length_reverse] at hp5
+   simp [inStep, acc3, 𝓓, 𝔄, 𝒴, 𝓑]
+ rw [hin, 𝓩, 𝓏, 𝓖] at hp5
  have hp6 := qe6 k₀ k₁ main v₀ progM inA outA aOpt haOpt
-   (Function.update (fun _ ↦ []) k₀ inStep) [] L m (k + 1)
- rw [List.append_nil] at hp6
+   (𝒜 (fun _ ↦ []) k₀ inStep) [] L m (k + 1)
+ rw [𝓏] at hp6
  rcases q8 hs1 (qe (qe (qe
    (qe hp2 hp3) hp4) hp5) hp6) with ⟨s, hs, h⟩
  exact ⟨s, hs.trans (by omega), h⟩
@@ -2299,10 +2242,10 @@ noncomputable def q9c {α αΓ : Type} [Fintype αΓ]
  let v₀ := Mstep.tm.initialState; let pm := Mstep.tm.m
  let inA := Mstep.inputAlphabet; let outA := Mstep.outputAlphabet
  let qb := q1i k₀ k₁ main v₀ pm αΓ inA outA (q17 αΓ)
- let pIter : Polynomial ℕ := Polynomial.C 4 * Polynomial.X + Polynomial.C 2 * S + Polynomial.C 9 +
-   Mstep.time.comp (Polynomial.C 2 * Polynomial.X + S)
- let pTime : Polynomial ℕ := (Polynomial.X + Polynomial.C 1) + Polynomial.X * pIter +
-   (Polynomial.C 2 * Polynomial.X + S + Polynomial.C 4)
+ let pIter : Polynomial ℕ := 𝒾 4 * 𝓉 + 𝒾 2 * S + 𝒾 9 +
+   Mstep.time.comp (𝒾 2 * 𝓉 + S)
+ let pTime : Polynomial ℕ := (𝓉 + 𝒾 1) + 𝓉 * pIter +
+   (𝒾 2 * 𝓉 + S + 𝒾 4)
  refine
    { tm := { K := qe7 Mstep.tm.K, k₀ := .inr 0, k₁ := .inr 7, Γ := q9o Mstep.tm.Γ αΓ,
              Λ := q9l Mstep.tm.Λ, main := .inr 0,
@@ -2319,15 +2262,12 @@ noncomputable def q9c {α αΓ : Type} [Fintype αΓ]
    (hS x j hj).trans (S.q51 (by change L.length ≤ W.length; omega))
  have hp0 := qf4 k₀ k₁ main v₀ pm inA outA (q17 αΓ) W [] 0 [] q1d
  have hW_x : (W.filterMap fun | .inl (.inl a) => some a | _ => none) = L := by
-   simp [W, L, q1k, Computability.q3, List.map_append, List.map_map,
-     List.filterMap_append, List.filterMap_map, Function.comp_def]
+   simp [W, L, q1k, Computability.q3, 𝓓, 𝔄, 𝓯, 𝔵, 𝓑]
  have hW_b : (W.filter fun | .inl (.inr _) => true | _ => false).length = B := by
-   simp [W, q1k, Computability.q3, List.map_append, List.map_map,
-     List.filter_append, List.filter_map, Function.comp_def]
+   simp [W, q1k, Computability.q3, 𝓓, 𝔄, 𝓜, 𝕍, 𝓑]
  have hW_s : (W.filterMap fun | .inr b => some b | _ => none) = s₀ := by
-   simp [W, q1k, Computability.q3, List.map_append, List.map_map,
-     List.filterMap_append, List.filterMap_map, Function.comp_def]
- rw [List.append_nil, List.append_nil, Nat.zero_add, hW_x, hW_b, hW_s] at hp0
+   simp [W, q1k, Computability.q3, 𝓓, 𝔄, 𝓯, 𝔵, 𝓑]
+ rw [𝓏, 𝓏, 𝓚, hW_x, hW_b, hW_s] at hp0
  have hOneIter : ∀ (k m : ℕ), k + (m + 1) = B →
      ∃ s ≤ pIter.eval W.length,
        (flip bind (TM2.step qb))^[s]
@@ -2344,17 +2284,16 @@ noncomputable def q9c {α αΓ : Type} [Fintype αΓ]
    have hprep := qco k₀ k₁ main v₀ pm inA outA (q17 αΓ)
      q1d L m k sk
    have hin_eq :
-       (L.map (Sum.inl ∘ Sum.inl) ++ (List.replicate k ()).map (Sum.inl ∘ Sum.inr) ++
+       (L.map (Sum.inl ∘ Sum.inl) ++ (𝒹 k ()).map (Sum.inl ∘ Sum.inr) ++
          sk.map Sum.inr).map inA.symm = inStep := by
-     simp [inStep, L, q1k, Computability.q3, List.map_append,
-       List.map_map, Function.comp_def]
+     simp [inStep, L, q1k, Computability.q3, 𝓓, 𝔄, 𝓑]
    dsimp only at hprep; rw [hin_eq] at hprep
    let mkStk : (∀ j, List (Mstep.tm.Γ j)) → ∀ k', List (q9o Mstep.tm.Γ αΓ k') :=
      fun S ↦ q39 S [] L.reverse [] m (k + 1) 0 [] []
    let initM : TM2.Cfg Mstep.tm.Γ Mstep.tm.Λ Mstep.tm.σ := initList Mstep.tm inStep
    let haltM : TM2.Cfg Mstep.tm.Γ Mstep.tm.Λ Mstep.tm.σ := haltList Mstep.tm outStep
    rw [show q10 k₀ v₀ (some (.inl main))
-         (Function.update (fun _ ↦ []) k₀ inStep) [] L.reverse [] m (k + 1) 0 [] [] =
+         (𝒜 (fun _ ↦ []) k₀ inStep) [] L.reverse [] m (k + 1) 0 [] [] =
        q14 Sum.inl Sum.inl (some (.inr 7)) (fun v ↦ (v, none)) mkStk initM from
      qg rfl rfl fun
        | .inl j => by by_cases hj : j = k₀ <;> [subst hj; skip] <;>
@@ -2374,14 +2313,14 @@ noncomputable def q9c {α αΓ : Type} [Fintype αΓ]
          | .inl j' => by
            by_cases hj : j' = j
            · subst hj; simp [mkStk, q39]
-           · rw [Function.update_of_ne (a := (Sum.inl j' : qe7 Mstep.tm.K))
+           · rw [𝒥 (a := (Sum.inl j' : qe7 Mstep.tm.K))
                (a' := Sum.inl j) (fun h ↦ hj (Sum.inl.inj h))]; simp [mkStk, q39, hj]
          | .inr j' => by fin_cases j' <;> rfl)
        (pm : Mstep.tm.Λ → TM2.Stmt (fun j ↦ q9o Mstep.tm.Γ αΓ (.inl j)) Mstep.tm.Λ Mstep.tm.σ)
        qb (fun _ ↦ rfl) hout.steps (by exact hout.evals_in_steps)⟩
    rw [show q14 Sum.inl Sum.inl (some (.inr 7)) (fun v ↦ (v, none)) mkStk haltM =
        q10 k₀ v₀ (some (.inr 7))
-         (Function.update (fun _ ↦ []) k₁ outStep) [] L.reverse [] m (k + 1) 0 [] [] from
+         (𝒜 (fun _ ↦ []) k₁ outStep) [] L.reverse [] m (k + 1) 0 [] [] from
      qg rfl rfl fun
        | .inl j => by by_cases hj : j = k₁ <;> [subst hj; skip] <;>
            simp [q14, mkStk, haltM, haltList, q10, q39, k₁, *]
@@ -2389,21 +2328,19 @@ noncomputable def q9c {α αΓ : Type} [Fintype αΓ]
    have hp7 := qbi k₀ k₁ main v₀ pm inA outA (q17 αΓ)
      L.reverse m (k + 1) outStep []
    rw [show outStep.reverse.map outA ++ [] = sk1.reverse by
-     simp [outStep, ← List.map_reverse]] at hp7
+     simp [outStep, ← 𝕁]] at hp7
    rcases qe (qe hprep hrun) hp7 with ⟨s, hs, h⟩
    have hsk_le : sk.length ≤ S.eval W.length := hS_mono k (by omega)
    have hsk1_le : sk1.length ≤ S.eval W.length := hS_mono (k + 1) (by omega)
    have hout_len : outStep.length = sk1.length := by simp [outStep]
    have hMstep_time : Mstep.time.eval (q6 (q6 ea Computability.q3)
          (id : List Bool → List Bool) ((x, k), sk)).length ≤
-       (Mstep.time.comp (Polynomial.C 2 * Polynomial.X + S)).eval W.length := by
-     rw [Polynomial.eval_comp]; refine Mstep.time.q51 ?_
-     simp only [q4r, Computability.q2d, id_eq, Polynomial.eval_add,
-       Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X]
+       (Mstep.time.comp (𝒾 2 * 𝓉 + S)).eval W.length := by
+     rw [𝔧]; refine Mstep.time.q51 ?_
+     simp only [q4r, Computability.q2d, id_eq, 𝓬, 𝓷, 𝓾, 𝓴]
      change L.length + k + sk.length ≤ 2 * W.length + S.eval W.length; omega
    refine ⟨s, hs.trans ?_, h⟩
-   simp only [pIter, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
-     Polynomial.eval_X]; omega
+   simp only [pIter, 𝓬, 𝓷, 𝓾, 𝓴]; omega
  have hLoop : ∀ (m k : ℕ), k + m = B →
      ∃ s ≤ m * pIter.eval W.length + 1,
        (flip bind (TM2.step qb))^[s]
@@ -2414,34 +2351,32 @@ noncomputable def q9c {α αΓ : Type} [Fintype αΓ]
    intro m; induction m with
    | zero =>
      intro k hkm; obtain rfl : k = B := by omega
-     rw [Nat.zero_mul, Nat.zero_add]
+     rw [𝕵, 𝓚]
      refine q47 (congrArg some (qg rfl rfl fun
        | .inl _ => rfl | .inr j => by fin_cases j <;> rfl))
    | succ m ih =>
      intro k hkm
      rcases qe (hOneIter k m hkm) (ih (k + 1) (by omega)) with ⟨s, hs, h⟩
-     exact ⟨s, hs.trans (by rw [Nat.add_one_mul]; omega), h⟩
+     exact ⟨s, hs.trans (by rw [𝔒]; omega), h⟩
  have hpClean := qde k₀ k₁ main v₀ pm inA outA (q17 αΓ)
    L.reverse B (q19 step init x B).reverse
- rw [List.reverse_reverse, List.length_reverse, List.length_reverse] at hpClean
+ rw [𝓩, 𝓖, 𝓖] at hpClean
  have hev : ∃ s ≤ pTime.eval W.length,
      (flip bind (TM2.step qb))^[s]
        (some (q10 k₀ v₀ (some (.inr 0)) (fun _ ↦ []) W [] [] 0 0 0 [] [])) =
        some (q10 k₀ v₀ none (fun _ ↦ []) [] [] [] 0 0 0 [] (q19 step init x B)) := by
    rcases qe (qe hp0 (hLoop B 0 (by omega))) hpClean
      with ⟨s, hs, h⟩
-   have hmul : B * pIter.eval W.length ≤ W.length * pIter.eval W.length :=
-     Nat.mul_le_mul_right _ (by omega)
+   have hmul : B * pIter.eval W.length ≤ W.length * pIter.eval W.length := 𝓛 _ (by omega)
    have hfin : (q19 step init x B).length ≤ S.eval W.length := hS_mono B le_rfl
    refine ⟨s, hs.trans ?_, h⟩
-   simp only [pTime, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
-     Polynomial.eval_X]; omega
+   simp only [pTime, 𝓬, 𝓷, 𝓾, 𝓴]; omega
  let instΓ0 : Fintype (q9o Mstep.tm.Γ αΓ (.inr 0)) :=
    inferInstanceAs (Fintype ((αΓ ⊕ Unit) ⊕ Bool))
- have hmi : List.map (Equiv.refl ((αΓ ⊕ Unit) ⊕ Bool)).invFun W = W := List.map_id W
- have hmo : List.map (Equiv.refl Bool).invFun (q19 step init x B) =
-     q19 step init x B := List.map_id _
- dsimp only [id_eq]; change TM2OutputsInTime _ (List.map _ W) _ _; rw [hmi, hmo]
+ have hmi : 𝔃 (Equiv.refl ((αΓ ⊕ Unit) ⊕ Bool)).invFun W = W := 𝓦 W
+ have hmo : 𝔃 (Equiv.refl Bool).invFun (q19 step init x B) =
+     q19 step init x B := 𝓦 _
+ dsimp only [id_eq]; change TM2OutputsInTime _ (𝔃 _ W) _ _; rw [hmi, hmo]
  exact @q1v (qe7 Mstep.tm.K) _ _ (.inr 0) (.inr 7)
    (q9o Mstep.tm.Γ αΓ) instΓ0 (q9l Mstep.tm.Λ) _ (.inr 0)
    (Mstep.tm.σ × q6u αΓ (Mstep.tm.Γ k₀)) _ (v₀, none) qb
@@ -2474,11 +2409,11 @@ theorem q1.q73 {α β αΓ βΓ : Type} {ea : α → List αΓ} {eb : β → Lis
    ⟨{ M with outputsFun := fun a ↦ by simpa [heq a] using M.outputsFun (ea a) }⟩
 theorem q5q {αΓ βΓ : Type} [Finite αΓ] [Finite βΓ]
    (p : αΓ → Option βΓ) :
-   q1 (id : List αΓ → List αΓ) (id : List βΓ → List βΓ) (List.filterMap p) := by
- let _ := Fintype.ofFinite αΓ; let _ := Fintype.ofFinite βΓ
+   q1 (id : List αΓ → List αΓ) (id : List βΓ → List βΓ) (𝖙 p) := by
+ let _ := 𝓡 αΓ; let _ := 𝓡 βΓ
  exact ⟨Turing.q1z αΓ βΓ p⟩
 theorem q42 {αΓ βΓ : Type} [Finite αΓ] [Finite βΓ] (g : αΓ → βΓ) :
-   q1 (id : List αΓ → List αΓ) (id : List βΓ → List βΓ) (List.map g) :=
+   q1 (id : List αΓ → List αΓ) (id : List βΓ → List βΓ) (𝔃 g) :=
  (q5q (some ∘ g)).of_eq fun L ↦ by
    induction L with | nil => rfl | cons _ _ _ => simp
 theorem q1.not {α αΓ : Type} {ea : α → List αΓ} {f : α → Bool}
@@ -2501,7 +2436,7 @@ theorem q1.ite {α β αΓ βΓ : Type} [Finite βΓ]
    (hc : q1 ea encodeBool c) (hf : q1 ea eb f)
    (hg : q1 ea eb g) :
    q1 ea eb (fun x ↦ if c x then f x else g x) := by
- let _ := Fintype.ofFinite βΓ
+ let _ := 𝓡 βΓ
  rcases qt.mp (hc.prodMk (hf.prodMk hg)) with ⟨Mp⟩
  let Ms := Turing.q8u βΓ
  let Msel : Turing.TM2ComputableInPolyTime (q6 encodeBool (q6 eb eb)) eb
@@ -2515,7 +2450,7 @@ theorem q1.ite {α β αΓ βΓ : Type} [Finite βΓ]
  exact qt.mpr ⟨Mp.comp Msel⟩
 theorem q1u {α αΓ : Type} [Finite αΓ] (ea : α → List αΓ) :
    q1 ea q3 (fun x ↦ (ea x).length) := by
- let _ := Fintype.ofFinite αΓ; exact ⟨Turing.q3z ea⟩
+ let _ := 𝓡 αΓ; exact ⟨Turing.q3z ea⟩
 theorem q38 :
    q1 (q6 q3 q3) q3 (fun p ↦ p.1 + p.2) :=
  ⟨Turing.q6a⟩
@@ -2527,9 +2462,9 @@ theorem q5h : q1 q3 q3 Nat.succ :=
    q38).of_eq fun _ ↦ rfl
 theorem q4s {α αΓ : Type} [Finite αΓ] (ea : α → List αΓ)
    (q : Polynomial ℕ) : q1 ea q3 (fun x ↦ q.eval (ea x).length) := by
- let _ := Fintype.ofFinite αΓ; exact ⟨Turing.qfo ea q⟩
+ let _ := 𝓡 αΓ; exact ⟨Turing.qfo ea q⟩
 lemma q6w (b : Bool) :
-   q1 q3 (id : List Bool → List Bool) (fun n ↦ List.replicate n b) :=
+   q1 q3 (id : List Bool → List Bool) (fun n ↦ 𝒹 n b) :=
  (q42 (fun _ : Unit ↦ b)).q73 fun n ↦ by simp [q3]
 theorem q2h :
    q1 (q6 q3 q3) encodeBool
@@ -2548,7 +2483,7 @@ theorem q3a :
    ((q33.prodMk q34).comp q2h)).of_eq fun ⟨a, b⟩ ↦ ?_
  by_cases h : a = b
  · simp [h]
- · simp only [Function.comp_apply, decide_eq_false h, Bool.and_eq_false_iff,
+ · simp only [𝒩, decide_eq_false h, 𝕺,
      decide_eq_false_iff_not]; omega
 theorem q63 :
    q1 encodeBool (id : List Bool → List Bool) (fun b ↦ [b]) :=
@@ -2557,26 +2492,26 @@ theorem q21 :
    q1 (q6 (id : List Bool → List Bool) (id : List Bool → List Bool))
      (id : List Bool → List Bool) (fun p ↦ p.1 ++ p.2) :=
  (q42 (Sum.elim id id : Bool ⊕ Bool → Bool)).q73 fun ⟨_, _⟩ ↦ by
-   simp [q1k, Function.comp_def]
+   simp [q1k, 𝓑]
 theorem q5y :
    q1 (q6 encodeBool (id : List Bool → List Bool))
      (id : List Bool → List Bool) (fun p ↦ p.1 :: p.2) :=
  (q42 (Sum.elim id id : Bool ⊕ Bool → Bool)).q73 fun ⟨_, _⟩ ↦ by
-   simp [q1k, encodeBool, Function.comp_def]
+   simp [q1k, encodeBool, 𝓑]
 theorem q40 :
    q1 (id : List Bool → List Bool) encodeBool (fun L ↦ L.headD false) :=
  ⟨Turing.q96⟩
 theorem q57 :
-   q1 (id : List Bool → List Bool) (id : List Bool → List Bool) List.reverse :=
+   q1 (id : List Bool → List Bool) (id : List Bool → List Bool) 𝖞 :=
  ⟨Turing.q8r⟩
 theorem q5x :
-   q1 (id : List Bool → List Bool) (id : List Bool → List Bool) List.tail := by
+   q1 (id : List Bool → List Bool) (id : List Bool → List Bool) Ļ := by
  have hrt : q1 (id : List Bool → List Bool) (id : List Bool → List Bool)
      (fun L ↦ L.tail.reverse) := ⟨Turing.q8t⟩
  exact (hrt.comp q57).of_eq fun L ↦ by simp
 theorem q4o :
    q1 (q6 q3 encodeBool) (id : List Bool → List Bool)
-     (fun p ↦ List.replicate p.1 p.2) :=
+     (fun p ↦ 𝒹 p.1 p.2) :=
  (q1.ite q33 (q34.comp (q6w true))
    (q34.comp (q6w false))).of_eq fun ⟨_, b⟩ ↦ by cases b <;> rfl
 theorem q1.q50 {α αΓ : Type} {ea : α → List αΓ}
@@ -2592,7 +2527,7 @@ theorem q1.q50 {α αΓ : Type} {ea : α → List αΓ}
      (fun x ↦ q19 step init x (bound x)) := by
  rcases qt.mp hbound with ⟨Mb⟩
  rcases qt.mp hstep with ⟨Mstep⟩
- let _ := Mb.tm.Γk₀Fin; let _ : Fintype αΓ := Fintype.ofEquiv _ Mb.inputAlphabet
+ let _ := Mb.tm.Γk₀Fin; let _ : Fintype αΓ := 𝓠 _ Mb.inputAlphabet
  let ea' : α → List ((αΓ ⊕ Unit) ⊕ Bool) := fun x ↦
    q6 (q6 ea q3) (id : List Bool → List Bool) ((x, bound x), init x)
  have hprep : q1 ea ea' id := by
@@ -2604,49 +2539,49 @@ theorem q1.exists_lt {α αΓ : Type} {ea : α → List αΓ}
    {bound : α → ℕ} {P : α × ℕ → Bool}
    (hbound : q1 ea q3 bound)
    (hP : q1 (q6 ea q3) encodeBool P) :
-   q1 ea encodeBool (fun x ↦ (List.range (bound x)).any (fun i ↦ P (x, i))) := by
+   q1 ea encodeBool (fun x ↦ (𝒞 (bound x)).any (fun i ↦ P (x, i))) := by
  rcases qt.mp hbound with ⟨Mb⟩
- let _ := Mb.tm.Γk₀Fin; let _ : Fintype αΓ := Fintype.ofEquiv _ Mb.inputAlphabet
+ let _ := Mb.tm.Γk₀Fin; let _ : Fintype αΓ := 𝓠 _ Mb.inputAlphabet
  let step : (α × ℕ) × List Bool → List Bool := fun p ↦ [p.2.headD false || P p.1]
  have hinv : ∀ x k, q19 step (fun _ ↦ [false]) x k =
-     [(List.range k).any (fun i ↦ P (x, i))] := fun x k ↦ by
+     [(𝒞 k).any (fun i ↦ P (x, i))] := fun x k ↦ by
    induction k with
    | zero => rfl
-   | succ k ih => rw [q4h, ih]; simp [step, List.range_succ]
+   | succ k ih => rw [q4h, ih]; simp [step, 𝓎]
  have hiter := hbound.q50 (q62 [false]) (step := step)
    (((q33.comp q40).or (q34.comp hP)).comp
      q63)
-   (Polynomial.C 1) fun x j _ ↦ by rw [hinv x j]; simp
+   (𝒾 1) fun x j _ ↦ by rw [hinv x j]; simp
  exact (hiter.comp q40).of_eq fun x ↦ by
-   dsimp only [Function.comp_apply]; rw [hinv x (bound x)]; rfl
+   dsimp only [𝒩]; rw [hinv x (bound x)]; rfl
 theorem q1.forall_lt {α αΓ : Type} {ea : α → List αΓ}
    {bound : α → ℕ} {P : α × ℕ → Bool}
    (hbound : q1 ea q3 bound)
    (hP : q1 (q6 ea q3) encodeBool P) :
-   q1 ea encodeBool (fun x ↦ (List.range (bound x)).all (fun i ↦ P (x, i))) :=
+   q1 ea encodeBool (fun x ↦ (𝒞 (bound x)).all (fun i ↦ P (x, i))) :=
  (hbound.exists_lt hP.not).not.of_eq fun x ↦ by
-   induction bound x with | zero => rfl | succ k ih => simp [List.range_succ, ih]
+   induction bound x with | zero => rfl | succ k ih => simp [𝓎, ih]
 theorem q1.q6k {α αΓ : Type} {ea : α → List αΓ}
    {bound : α → ℕ} {P : α × ℕ → Bool}
    (hbound : q1 ea q3 bound)
    (hP : q1 (q6 ea q3) encodeBool P) :
    q1 ea q3
-     (fun x ↦ ((List.range (bound x)).filter (fun i ↦ P (x, i))).length) := by
+     (fun x ↦ ((𝒞 (bound x)).filter (fun i ↦ P (x, i))).length) := by
  rcases qt.mp hbound with ⟨Mb⟩
- let _ := Mb.tm.Γk₀Fin; let _ : Fintype αΓ := Fintype.ofEquiv _ Mb.inputAlphabet
+ let _ := Mb.tm.Γk₀Fin; let _ : Fintype αΓ := 𝓠 _ Mb.inputAlphabet
  let step : (α × ℕ) × List Bool → List Bool := fun p ↦ if P p.1 then true :: p.2 else p.2
  have hinv : ∀ x k, (q19 step (fun _ ↦ []) x k).length =
-     ((List.range k).filter (fun i ↦ P (x, i))).length := fun x k ↦ by
+     ((𝒞 k).filter (fun i ↦ P (x, i))).length := fun x k ↦ by
    induction k with
    | zero => rfl
    | succ k ih =>
-     rw [q4h]; cases h : P (x, k) <;> simp [step, h, ih, List.range_succ]
+     rw [q4h]; cases h : P (x, k) <;> simp [step, h, ih, 𝓎]
  rcases hbound.q36 with ⟨B, hB⟩
  have hiter := hbound.q50 (q62 []) (step := step)
    (q1.ite (q34.comp hP)
      (((q62 true).prodMk q33).comp q5y) q33) B fun x j hj ↦ by
-   rw [hinv x j]; exact (List.length_filter_le _ _).trans (by
-     simp only [List.length_range]; exact hj.trans (by simpa [q2d] using hB x))
+   rw [hinv x j]; exact (𝕸 _ _).trans (by
+     simp only [𝓹]; exact hj.trans (by simpa [q2d] using hB x))
  exact (hiter.comp (q1u (id : List Bool → List Bool))).of_eq
    fun x ↦ hinv x (bound x)
 theorem q1.q8y {α αΓ : Type} {ea : α → List αΓ}
@@ -2654,79 +2589,78 @@ theorem q1.q8y {α αΓ : Type} {ea : α → List αΓ}
    (hbound : q1 ea q3 bound)
    (hf : q1 (q6 ea q3) encodeBool f) :
    q1 ea (id : List Bool → List Bool)
-     (fun x ↦ (List.range (bound x)).map (fun i ↦ f (x, i))) := by
+     (fun x ↦ (𝒞 (bound x)).map (fun i ↦ f (x, i))) := by
  rcases qt.mp hbound with ⟨Mb⟩
- let _ := Mb.tm.Γk₀Fin; let _ : Fintype αΓ := Fintype.ofEquiv _ Mb.inputAlphabet
+ let _ := Mb.tm.Γk₀Fin; let _ : Fintype αΓ := 𝓠 _ Mb.inputAlphabet
  let step : (α × ℕ) × List Bool → List Bool := fun p ↦ f p.1 :: p.2
  have hinv : ∀ x k, q19 step (fun _ ↦ []) x k =
-     ((List.range k).map (fun i ↦ f (x, i))).reverse := fun x k ↦ by
+     ((𝒞 k).map (fun i ↦ f (x, i))).reverse := fun x k ↦ by
    induction k with
    | zero => rfl
-   | succ k ih => rw [q4h, ih]; simp [step, List.range_succ]
+   | succ k ih => rw [q4h, ih]; simp [step, 𝓎]
  rcases hbound.q36 with ⟨B, hB⟩
  have hiter := hbound.q50 (q62 []) (step := step)
    (((q34.comp hf).prodMk q33).comp q5y) B fun x j hj ↦ by
-   rw [hinv x j]; simp only [List.length_reverse, List.length_map, List.length_range]
+   rw [hinv x j]; simp only [𝓖, 𝓆, 𝓹]
    exact hj.trans (by simpa [q2d] using hB x)
  exact (hiter.comp q57).of_eq fun x ↦ by
-   dsimp only [Function.comp_apply]; rw [hinv x (bound x), List.reverse_reverse]
+   dsimp only [𝒩]; rw [hinv x (bound x), 𝓩]
 theorem q1.q5p {α αΓ : Type} {ea : α → List αΓ}
    {bound : α → ℕ} {f : α × ℕ → List Bool}
    (hbound : q1 ea q3 bound)
    (hf : q1 (q6 ea q3) (id : List Bool → List Bool) f) :
    q1 ea (id : List Bool → List Bool)
-     (fun x ↦ (List.range (bound x)).flatMap (fun i ↦ f (x, i))) := by
+     (fun x ↦ (𝒞 (bound x)).flatMap (fun i ↦ f (x, i))) := by
  rcases qt.mp hbound with ⟨Mb⟩
- let _ := Mb.tm.Γk₀Fin; let _ : Fintype αΓ := Fintype.ofEquiv _ Mb.inputAlphabet
+ let _ := Mb.tm.Γk₀Fin; let _ : Fintype αΓ := 𝓠 _ Mb.inputAlphabet
  let step : (α × ℕ) × List Bool → List Bool := fun p ↦ p.2 ++ f p.1
  have hinv : ∀ x k, q19 step (fun _ ↦ []) x k =
-     (List.range k).flatMap (fun i ↦ f (x, i)) := fun x k ↦ by
+     (𝒞 k).flatMap (fun i ↦ f (x, i)) := fun x k ↦ by
    induction k with
    | zero => rfl
-   | succ k ih => rw [q4h, ih]; simp [step, List.range_succ]
+   | succ k ih => rw [q4h, ih]; simp [step, 𝓎]
  rcases hbound.q36 with ⟨Bb, hBb⟩
  rcases hf.q36 with ⟨Bf, hBf⟩
- let C : Polynomial ℕ := Bf.comp (Polynomial.X + Bb)
+ let C : Polynomial ℕ := Bf.comp (𝓉 + Bb)
  have hlen : ∀ x j, j ≤ bound x →
-     ((List.range j).flatMap (fun i ↦ f (x, i))).length ≤ j * C.eval (ea x).length := fun x j ↦ by
+     ((𝒞 j).flatMap (fun i ↦ f (x, i))).length ≤ j * C.eval (ea x).length := fun x j ↦ by
    induction j with
    | zero => intro _; simp
    | succ j ih =>
-     intro hj; simp only [List.range_succ, List.flatMap_append, List.flatMap_cons,
-       List.flatMap_nil, List.append_nil, List.length_append]
+     intro hj; simp only [𝓎, 𝕛, 𝓘, Ř, 𝓏, 𝒪]
      have h1 := ih (by omega)
      have hbf := hBf (x, j); simp only [id_eq, q4r, q2d] at hbf
      have hbi : j ≤ Bb.eval (ea x).length :=
        (by omega : j ≤ bound x).trans (by simpa [q2d] using hBb x)
      have h2 : (f (x, j)).length ≤ C.eval (ea x).length := hbf.trans (by
-       simp only [C, Polynomial.eval_comp, Polynomial.eval_add, Polynomial.eval_X]
+       simp only [C, 𝔧, 𝓬, 𝓴]
        exact Bf.q51 (by omega))
-     rw [Nat.add_one_mul]; omega
+     rw [𝔒]; omega
  exact (hbound.q50 (q62 []) (step := step)
    ((q33.prodMk (q34.comp hf)).comp q21) (Bb * C) fun x j hj ↦ by
-     rw [hinv x j, Polynomial.eval_mul]
-     exact (hlen x j hj).trans (Nat.mul_le_mul_right _
+     rw [hinv x j, 𝓷]
+     exact (hlen x j hj).trans (𝓛 _
        (hj.trans (by simpa [q2d] using hBb x)))).of_eq fun x ↦ hinv x (bound x)
 theorem q37 :
    q1 (q6 q3 q3) q3 (fun p ↦ p.1 - p.2) := by
  let enc := q6 q3 q3
- let init : ℕ × ℕ → List Bool := fun p ↦ List.replicate p.1 true
+ let init : ℕ × ℕ → List Bool := fun p ↦ 𝒹 p.1 true
  let step : ((ℕ × ℕ) × ℕ) × List Bool → List Bool := fun p ↦ p.2.tail
- have hinv : ∀ p k, q19 step init p k = List.replicate (p.1 - k) true := fun ⟨a, _⟩ k ↦ by
+ have hinv : ∀ p k, q19 step init p k = 𝒹 (p.1 - k) true := fun ⟨a, _⟩ k ↦ by
    induction k with
    | zero => simp [init]
    | succ k ih =>
      rw [q4h, ih]; dsimp only [step]
      cases h : a - k with
      | zero => simp [show a - (k + 1) = 0 by omega]
-     | succ m => simp [show a - (k + 1) = m by omega, List.replicate_succ]
+     | succ m => simp [show a - (k + 1) = m by omega, 𝒯]
  have hiter := q33.q50 (ea := enc) (init := init) (step := step)
-   (q34.comp (q6w true)) (q33.comp q5x) Polynomial.X
+   (q34.comp (q6w true)) (q33.comp q5x) 𝓉
    fun ⟨a, b⟩ j _ ↦ by
-     rw [hinv (a, b) j]; simp only [enc, List.length_replicate, Polynomial.eval_X,
+     rw [hinv (a, b) j]; simp only [enc, 𝓨, 𝓴,
        q4r, q2d]; omega
  exact (hiter.comp (q1u (id : List Bool → List Bool))).of_eq
-   fun ⟨a, b⟩ ↦ by dsimp only [Function.comp_apply]; rw [hinv (a, b) b]; simp
+   fun ⟨a, b⟩ ↦ by dsimp only [𝒩]; rw [hinv (a, b) b]; simp
 theorem q43 :
    q1 (q6 (id : List Bool → List Bool) q3) encodeBool
      (fun p ↦ p.1.getD p.2 false) := by
@@ -2743,22 +2677,20 @@ theorem q43 :
    | zero => intro L; cases L <;> rfl
    | succ _ ih => intro L; cases L with | nil => rfl | cons _ xs => exact ih xs
  have hiter := q33.q50 (ea := enc) (step := step) q34
-   (q33.comp q5x) Polynomial.X fun ⟨L, i⟩ j _ ↦ by
-     rw [hinv (L, i) j]; simp only [enc, List.length_drop, Polynomial.eval_X,
+   (q33.comp q5x) 𝓉 fun ⟨L, i⟩ j _ ↦ by
+     rw [hinv (L, i) j]; simp only [enc, 𝖏, 𝓴,
        q4r, id_eq, q2d]; omega
  exact (hiter.comp q40).of_eq fun ⟨L, i⟩ ↦ by
-   dsimp only [Function.comp_apply]; rw [hinv (L, i) i]; exact hdrop_head i L
+   dsimp only [𝒩]; rw [hinv (L, i) i]; exact hdrop_head i L
 lemma qd3 (n k : ℕ) (hkn : k ≤ n) :
-   ((List.range n).filter (fun i ↦ decide (i < k))).length = k := by
+   ((𝒞 n).filter (fun i ↦ decide (i < k))).length = k := by
  induction n with
  | zero => simp [show k = 0 by omega]
  | succ n ih =>
    by_cases h : k ≤ n
-   · simp only [List.range_succ, List.filter_append, List.length_append, List.filter_cons,
-       List.filter_nil, show decide (n < k) = false by simp; omega]; simpa using ih h
+   · simp only [𝓎, 𝓜, 𝒪, 𝓳, Ş, show decide (n < k) = false by simp; omega]; simpa using ih h
    · obtain rfl : k = n + 1 := by omega
-     rw [List.filter_eq_self.mpr fun i hi ↦ by simp only [List.mem_range] at hi; simp [hi],
-       List.length_range]
+     rw [𝕜.mpr fun i hi ↦ by simp only [𝒷] at hi; simp [hi], 𝓹]
 theorem q46 :
    q1 (q6 q3 q3) q3 (fun p ↦ p.1 / p.2) := by
  let enc := q6 (q6 q3 q3) q3
@@ -2773,18 +2705,18 @@ theorem q46 :
  refine (q34.q6k (hpos.and hle)).of_eq fun ⟨a, b⟩ ↦ ?_
  by_cases hb0 : b = 0
  · subst hb0; simp
- · have hbp : 0 < b := Nat.pos_of_ne_zero hb0
+ · have hbp : 0 < b := 𝕢 hb0
    have hpred : (fun i ↦ decide (0 < b) && decide ((i + 1) * b ≤ a)) =
        (fun i ↦ decide (i < a / b)) := funext fun i ↦ by
      simp only [hbp, decide_true, Bool.true_and, decide_eq_decide]
-     exact ⟨fun h ↦ by have := (Nat.le_div_iff_mul_le hbp).mpr h; omega,
-       fun h ↦ (Nat.le_div_iff_mul_le hbp).mp (by omega)⟩
-   rw [hpred]; exact qd3 a (a / b) (Nat.div_le_self a b)
+     exact ⟨fun h ↦ by have := (𝕔 hbp).mpr h; omega,
+       fun h ↦ (𝕔 hbp).mp (by omega)⟩
+   rw [hpred]; exact qd3 a (a / b) (𝖖 a b)
 theorem q91 :
    q1 (q6 q3 q3) q3 (fun p ↦ p.1 % p.2) :=
  ((q34.prodMk ((q33.prodMk q46).comp
    q28)).comp q37).of_eq fun ⟨a, b⟩ ↦ by
-     dsimp only [Function.comp_apply]; have h := Nat.div_add_mod a b; omega
+     dsimp only [𝒩]; have h := 𝓺 a b; omega
 end Computability
 end
 end PLM36
@@ -2813,8 +2745,8 @@ variable {α β αΓ βΓ : Type} {ea : α → List αΓ} {eb : β → List βΓ
 section PLM44
 section
 namespace Computability
-def qa (k : ℕ) : List Bool := List.replicate k true ++ [false]
-lemma q7a (k : ℕ) : qa k = List.replicate k true ++ [false] := rfl
+def qa (k : ℕ) : List Bool := 𝒹 k true ++ [false]
+lemma q7a (k : ℕ) : qa k = 𝒹 k true ++ [false] := rfl
 @[simp] lemma qbc (k : ℕ) : (qa k).length = k + 1 := by
  simp [qa]
 end Computability
@@ -2853,101 +2785,94 @@ lemma qed {f : α → List Bool} {g : α → ℕ} (hf : q1 ea id f)
  (hf.prodMk hg).comp q43
 end LocalCombinators
 def q2p (L : List Bool) (p : ℕ) : ℕ :=
- ((List.range p).filter (fun q ↦ !(L.getD q false))).length
+ ((𝒞 p).filter (fun q ↦ !(L.getD q false))).length
 lemma q95 (L : List Bool) (p : ℕ) :
-   q2p L p = ((List.range p).filter (fun q ↦ !(L.getD q false))).length := rfl
+   q2p L p = ((𝒞 p).filter (fun q ↦ !(L.getD q false))).length := rfl
 def q3h (L : List Bool) (r : ℕ) : ℕ :=
- ((List.range L.length).filter (fun p ↦ L.getD p false && decide (q2p L p = r))).length
+ ((𝒞 L.length).filter (fun p ↦ L.getD p false && decide (q2p L p = r))).length
 lemma qab (L : List Bool) (r : ℕ) :
    q3h L r =
-     ((List.range L.length).filter
+     ((𝒞 L.length).filter
        (fun p ↦ L.getD p false && decide (q2p L p = r))).length := rfl
 lemma q98 (a b : ℕ) :
-   List.range (a + b) = List.range a ++ (List.range b).map (a + ·) := by
+   𝒞 (a + b) = 𝒞 a ++ (𝒞 b).map (a + ·) := by
  induction b with
  | zero => simp
  | succ b ih =>
-   rw [show a + (b + 1) = (a + b) + 1 by omega, List.range_succ, ih, List.range_succ,
-     List.map_append, List.map_cons, List.map_nil, List.append_assoc]
+   rw [show a + (b + 1) = (a + b) + 1 by omega, 𝓎, ih, 𝓎, 𝓓, 𝔚, 𝔥, 𝒴]
 lemma q64 (k : ℕ) (rest : List Bool) {q : ℕ} (hq : q < k) :
    (qa k ++ rest).getD q false = true := by
- rw [q7a, List.append_assoc, List.getD_eq_getElem?_getD,
-   List.getElem?_append_left (by simp [hq]), List.getElem?_replicate]
+ rw [q7a, 𝒴, 𝒳, 𝓗 (by simp [hq]), ő]
  simp [hq]
 lemma q65 (k : ℕ) (rest : List Bool) :
    (qa k ++ rest).getD k false = false := by
- rw [q7a, List.append_assoc, List.singleton_append, List.getD_eq_getElem?_getD,
-   List.getElem?_append_right (by simp)]
+ rw [q7a, 𝒴, 𝒿, 𝒳, 𝓍 (by simp)]
  simp
 lemma q5w (k : ℕ) (rest : List Bool) (q : ℕ) :
    (qa k ++ rest).getD (k + 1 + q) false = rest.getD q false := by
- rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD,
-   List.getElem?_append_right (by simp)]
+ rw [𝒳, 𝒳, 𝓍 (by simp)]
  simp [show k + 1 + q - (k + 1) = q by omega]
 lemma q3g (k : ℕ) (rest : List Bool) {p : ℕ}
    (hp : p ≤ k) : q2p (qa k ++ rest) p = 0 := by
- rw [q95, List.length_eq_zero_iff, List.filter_eq_nil_iff]
+ rw [q95, 𝕄, 𝕌]
  intro q hq
- have hqk : q < k := (List.mem_range.mp hq).trans_le hp
+ have hqk : q < k := (𝒷.mp hq).trans_le hp
  rw [q64 k rest hqk]
  simp
 lemma q4j (k : ℕ) (rest : List Bool) (q : ℕ) :
    q2p (qa k ++ rest) (k + 1 + q) = q2p rest q + 1 := by
- rw [q95, q98 (k + 1) q, List.range_succ, List.filter_append,
-   List.filter_append, List.length_append, List.length_append]
- have h1 : ((List.range k).filter fun i ↦ !((qa k ++ rest).getD i false)).length =
+ rw [q95, q98 (k + 1) q, 𝓎, 𝓜, 𝓜, 𝒪, 𝒪]
+ have h1 : ((𝒞 k).filter fun i ↦ !((qa k ++ rest).getD i false)).length =
      0 := q3g k rest le_rfl
  have h2 : ([k].filter fun i ↦ !((qa k ++ rest).getD i false)).length = 1 := by
-   rw [List.filter_cons, q65]
+   rw [𝓳, q65]
    simp
- have h3 : (((List.range q).map (k + 1 + ·)).filter
+ have h3 : (((𝒞 q).map (k + 1 + ·)).filter
      fun i ↦ !((qa k ++ rest).getD i false)).length = q2p rest q := by
-   rw [List.filter_map, List.length_map, q95]
-   congr 1; refine List.filter_congr fun i _ ↦ ?_
-   dsimp only [Function.comp_def]
+   rw [𝕍, 𝓆, q95]
+   congr 1; refine 𝔦 fun i _ ↦ ?_
+   dsimp only [𝓑]
    rw [q5w]
  omega
 theorem q7f (k : ℕ) (rest : List Bool) (r : ℕ) :
    q3h (qa k ++ rest) r =
      match r with | 0 => k | r' + 1 => q3h rest r' := by
- rw [qab, List.length_append, qbc, q98 (k + 1),
-   List.range_succ, List.filter_append, List.filter_append, List.length_append,
-   List.length_append]
+ rw [qab, 𝒪, qbc, q98 (k + 1), 𝓎, 𝓜, 𝓜, 𝒪, 𝒪]
  have hmid : ([k].filter fun p ↦ (qa k ++ rest).getD p false &&
      decide (q2p (qa k ++ rest) p = r)).length = 0 := by
-   rw [List.filter_cons, q65]
+   rw [𝓳, q65]
    simp
  cases r with
  | zero =>
-   have hpre : ((List.range k).filter fun p ↦ (qa k ++ rest).getD p false &&
+   have hpre : ((𝒞 k).filter fun p ↦ (qa k ++ rest).getD p false &&
        decide (q2p (qa k ++ rest) p = 0)).length = k := by
-     rw [List.filter_eq_self.mpr fun p hp ↦ ?_, List.length_range]
-     have hpk : p < k := List.mem_range.mp hp
+     rw [𝕜.mpr fun p hp ↦ ?_, 𝓹]
+     have hpk : p < k := 𝒷.mp hp
      rw [q64 k rest hpk,
        q3g k rest hpk.le]
      rfl
-   have hpost : (((List.range rest.length).map (k + 1 + ·)).filter fun p ↦
+   have hpost : (((𝒞 rest.length).map (k + 1 + ·)).filter fun p ↦
        (qa k ++ rest).getD p false &&
          decide (q2p (qa k ++ rest) p = 0)).length = 0 := by
-     rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
+     rw [𝕄, 𝕌]
      intro p hp
-     rcases List.mem_map.mp hp with ⟨q, _, rfl⟩
+     rcases 𝓭.mp hp with ⟨q, _, rfl⟩
      simp [q4j]
    dsimp only; omega
  | succ r' =>
-   have hpre : ((List.range k).filter fun p ↦ (qa k ++ rest).getD p false &&
+   have hpre : ((𝒞 k).filter fun p ↦ (qa k ++ rest).getD p false &&
        decide (q2p (qa k ++ rest) p = r' + 1)).length = 0 := by
-     rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
+     rw [𝕄, 𝕌]
      intro p hp
-     have hpk : p < k := List.mem_range.mp hp
+     have hpk : p < k := 𝒷.mp hp
      simp [q3g k rest hpk.le]
-   have hpost : (((List.range rest.length).map (k + 1 + ·)).filter fun p ↦
+   have hpost : (((𝒞 rest.length).map (k + 1 + ·)).filter fun p ↦
        (qa k ++ rest).getD p false &&
          decide (q2p (qa k ++ rest) p = r' + 1)).length =
        q3h rest r' := by
-     rw [List.filter_map, List.length_map, qab]
-     congr 1; refine List.filter_congr fun q _ ↦ ?_
-     dsimp only [Function.comp_def]
+     rw [𝕍, 𝓆, qab]
+     congr 1; refine 𝔦 fun q _ ↦ ?_
+     dsimp only [𝓑]
      rw [q5w, q4j]
      simp
    dsimp only; omega
@@ -2956,7 +2881,7 @@ theorem q7f (k : ℕ) (rest : List Bool) (r : ℕ) :
  induction ts generalizing r with
  | nil => simp [q3h]
  | cons k ts ih =>
-   rw [List.flatMap_cons, q7f]
+   rw [𝓘, q7f]
    cases r with
    | zero => rfl
    | succ r' => exact ih r'
@@ -3033,39 +2958,38 @@ def q68 (Φ : q7) : List ℕ :=
  Φ.numVars :: Φ.clauses.flatMap q8m
 lemma q5c (Φ : q7) :
    qi Φ = (q68 Φ).flatMap qa := by
- rw [q9w, q68, List.flatMap_cons, List.flatMap_assoc]
- congr 1; exact List.flatMap_congr fun _ _ ↦ by simp [q8m, List.append_assoc]
+ rw [q9w, q68, 𝓘, ř]
+ congr 1; exact 𝕡 fun _ _ ↦ by simp [q8m, 𝒴]
 lemma q66 (ts : List ℕ) :
    (ts.flatMap qa).filterMap (fun b ↦ if b then none else some ()) =
      q3 ts.length := by
  induction ts with
  | nil => simp [qf6]
  | cons k ts ih =>
-   have hrep : (List.replicate k true).filterMap (fun b ↦ if b then none else some ()) = [] := by
-     induction k with | zero => rfl | succ k ihk => simp [List.replicate_succ, ihk]
-   rw [List.flatMap_cons, List.filterMap_append, q7a, List.filterMap_append, hrep,
-     ih, List.length_cons, qex]; rfl
+   have hrep : (𝒹 k true).filterMap (fun b ↦ if b then none else some ()) = [] := by
+     induction k with | zero => rfl | succ k ihk => simp [𝒯, ihk]
+   rw [𝓘, 𝓯, q7a, 𝓯, hrep,
+     ih, 𝒬, qex]; rfl
 lemma q92 (Φ : q7) :
    (qi Φ).filterMap (fun b ↦ if b then none else some ()) =
      q3 (1 + 6 * Φ.clauses.length) := by
  rw [q5c, q66]
- congr 1; simp [q68, q8m, List.length_flatMap, List.map_const',
-   List.sum_replicate, Nat.add_comm, Nat.mul_comm]
+ congr 1; simp [q68, q8m, 𝕚, 𝕬, 𝕟, 𝔑, 𝓧]
 lemma qdk {α : Type*} (f : α → List ℕ) (hf : ∀ a, (f a).length = 6)
    (L : List α) (j r : ℕ) (hr : r < 6) :
    (L.flatMap f).getD (6 * j + r) 0 = (L[j]?.map fun a ↦ (f a).getD r 0).getD 0 := by
  induction L generalizing j with
  | nil => simp
  | cons a as ih =>
-   rw [List.flatMap_cons, List.getD_eq_getElem?_getD]
+   rw [𝓘, 𝒳]
    cases j with
    | zero =>
-     rw [Nat.mul_zero, Nat.zero_add, List.getElem?_append_left (by rw [hf]; omega)]
-     simp [List.getD_eq_getElem?_getD]
+     rw [Nat.mul_zero, 𝓚, 𝓗 (by rw [hf]; omega)]
+     simp [𝒳]
    | succ j' =>
-     rw [List.getElem?_append_right (by rw [hf]; omega),
+     rw [𝓍 (by rw [hf]; omega),
        show 6 * (j' + 1) + r - (f a).length = 6 * j' + r by rw [hf]; omega,
-       ← List.getD_eq_getElem?_getD, ih j']; rfl
+       ← 𝒳, ih j']; rfl
 lemma q6b (Φ : q7) (r : ℕ) :
    q3h (qi Φ) r = (q68 Φ).getD r 0 := by
  rw [q5c, q74]
@@ -3075,7 +2999,7 @@ lemma q7h (Φ : q7) (j r : ℕ) (hr : r < 6) :
    q3h (qi Φ) (6 * j + (r + 1)) =
      (Φ.clauses[j]?.map fun c ↦ (q8m c).getD r 0).getD 0 := by
  rw [show 6 * j + (r + 1) = (6 * j + r) + 1 by omega, q6b,
-   q68, List.getD_cons_succ, qdk _ (fun _ ↦ rfl) Φ.clauses j r hr]
+   q68, 𝖀, qdk _ (fun _ ↦ rfl) Φ.clauses j r hr]
 section LocalCombinators
 variable {α β αΓ βΓ : Type} {ea : α → List αΓ} {eb : β → List βΓ}
 lemma qih [Finite αΓ] [Finite βΓ] :
@@ -3144,22 +3068,22 @@ lemma qcy (Φ : q7) (j : ℕ) :
    q4y Φ j = (Φ.clauses[j]?.map fun c ↦ c.2.2.2).getD false := rfl
 @[simp] lemma qc4 {Φ : q7} {j : ℕ}
    (hj : j < Φ.clauses.length) : q5m Φ j = (Φ.clauses[j]'hj).1.1.val := by
- simp [q5m, List.getElem?_eq_getElem hj]
+ simp [q5m, 𝓂 hj]
 @[simp] lemma qbz {Φ : q7} {j : ℕ}
    (hj : j < Φ.clauses.length) : q4w Φ j = (Φ.clauses[j]'hj).1.2 := by
- simp [q4w, List.getElem?_eq_getElem hj]
+ simp [q4w, 𝓂 hj]
 @[simp] lemma qc1 {Φ : q7} {j : ℕ}
    (hj : j < Φ.clauses.length) : q5n Φ j = (Φ.clauses[j]'hj).2.1.1.val := by
- simp [q5n, List.getElem?_eq_getElem hj]
+ simp [q5n, 𝓂 hj]
 @[simp] lemma qc2 {Φ : q7} {j : ℕ}
    (hj : j < Φ.clauses.length) : q4x Φ j = (Φ.clauses[j]'hj).2.1.2 := by
- simp [q4x, List.getElem?_eq_getElem hj]
+ simp [q4x, 𝓂 hj]
 @[simp] lemma qc6 {Φ : q7} {j : ℕ}
    (hj : j < Φ.clauses.length) : q5o Φ j = (Φ.clauses[j]'hj).2.2.1.val := by
- simp [q5o, List.getElem?_eq_getElem hj]
+ simp [q5o, 𝓂 hj]
 @[simp] lemma qc0 {Φ : q7} {j : ℕ}
    (hj : j < Φ.clauses.length) : q4y Φ j = (Φ.clauses[j]'hj).2.2.2 := by
- simp [q4y, List.getElem?_eq_getElem hj]
+ simp [q4y, 𝓂 hj]
 lemma q9g (r : ℕ) (hr : r < 6) (f : q7 → ℕ → ℕ)
    (hf : ∀ Φ j, f Φ j = (Φ.clauses[j]?.map fun c ↦ (q8m c).getD r 0).getD 0) :
    q1 (q6 qi q3) q3
@@ -3236,8 +3160,8 @@ lemma q5f {M : ℕ} {w : Fin M → Bool} {a₁ a₂ : ℕ → Bool} {k : ℕ}
  induction ls with
  | nil => rfl
  | cons l ls ih =>
-   simp only [q13, List.any_cons, q2i h (hls l (List.mem_cons_self ..))]
-   exact congrArg _ (ih fun l' hl' ↦ hls l' (List.mem_cons_of_mem _ hl'))
+   simp only [q13, 𝔛, q2i h (hls l (𝓱 ..))]
+   exact congrArg _ (ih fun l' hl' ↦ hls l' (𝓙 _ hl'))
 def q27 {M : ℕ} (ls : List (q20 M)) (nxt : ℕ) : List (q2c M) × ℕ :=
  match ls with
  | [] => ([((.inr nxt, true), (.inr nxt, true), (.inr nxt, true)),
@@ -3256,11 +3180,11 @@ lemma q8c {M : ℕ} {ls : List (q20 M)} {c₀ : q2c M} {nxt : ℕ}
    ∀ (w : Fin M → Bool) (aux : ℕ → Bool),
      (∃ aux', (∀ j < nxt, aux' j = aux j) ∧ ∀ c ∈ [c₀], q18 w aux' c = true) ↔
        q13 w aux ls = true :=
- ⟨le_rfl, fun _ hc ↦ by rcases List.mem_singleton.mp hc with rfl; exact hc₀,
+ ⟨le_rfl, fun _ hc ↦ by rcases 𝓿.mp hc with rfl; exact hc₀,
    fun w aux ↦ ⟨fun ⟨aux', hpre, hall⟩ ↦ by
-       have h := hall c₀ (List.mem_cons_self ..); rwa [q5z hpre hc₀, hev] at h,
+       have h := hall c₀ (𝓱 ..); rwa [q5z hpre hc₀, hev] at h,
      fun h ↦ ⟨aux, fun _ _ ↦ rfl, fun _ hc ↦ by
-       rcases List.mem_singleton.mp hc with rfl; rwa [hev]⟩⟩⟩
+       rcases 𝓿.mp hc with rfl; rwa [hev]⟩⟩⟩
 lemma q99 {M : ℕ} :
    ∀ (ls : List (q20 M)) (nxt : ℕ), (∀ l ∈ ls, q2f nxt l) →
      nxt ≤ (q27 ls nxt).2 ∧
@@ -3270,12 +3194,12 @@ lemma q99 {M : ℕ} :
          ∀ c ∈ (q27 ls nxt).1, q18 w aux' c = true) ↔
        q13 w aux ls = true
  | [], nxt, _ => by
-   rw [q27]; dsimp only; have hs := Nat.lt_succ_self nxt
-   refine ⟨by omega, fun c hc ↦ (List.mem_cons.mp hc).elim (· ▸ ⟨hs, hs, hs⟩)
-     (fun h ↦ (List.mem_singleton.mp h) ▸ ⟨hs, hs, hs⟩),
+   rw [q27]; dsimp only; have hs := 𝔬 nxt
+   refine ⟨by omega, fun c hc ↦ (𝓰.mp hc).elim (· ▸ ⟨hs, hs, hs⟩)
+     (fun h ↦ (𝓿.mp h) ▸ ⟨hs, hs, hs⟩),
      fun w aux ↦ ⟨fun ⟨aux', _, h⟩ ↦ ?_, fun h ↦ by simp [q13] at h⟩⟩
-   have h1 := h _ (List.mem_cons_self ..)
-   have h2 := h _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))
+   have h1 := h _ (𝓱 ..)
+   have h2 := h _ (𝓙 _ (𝓱 ..))
    simp only [q18, qw, Bool.or_self, beq_iff_eq] at h1 h2
    exact Bool.noConfusion (h1.symm.trans h2)
  | [l], nxt, hl => by
@@ -3291,22 +3215,22 @@ lemma q99 {M : ℕ} :
      simp [q18, q13, Bool.or_assoc]
  | l₁ :: l₂ :: l₃ :: l₄ :: rest, nxt, hl => by
    have hlt : ∀ l ∈ (.inr nxt, false) :: l₃ :: l₄ :: rest, q2f (nxt + 1) l := fun l h ↦
-     (List.mem_cons.mp h).elim (· ▸ Nat.lt_succ_self nxt) fun hm ↦
-       q4u (Nat.le_succ nxt) (hl l (by simp [hm]))
+     (𝓰.mp h).elim (· ▸ 𝔬 nxt) fun hm ↦
+       q4u (𝕾 nxt) (hl l (by simp [hm]))
    have ⟨hle, hbound, hiff⟩ :=
      q99 ((.inr nxt, false) :: l₃ :: l₄ :: rest) (nxt + 1) hlt
    have h1 := hl l₁ (by simp); have h2 := hl l₂ (by simp)
    have hfirst : q31 (nxt + 1) (l₁, l₂, (.inr nxt, true)) :=
-     ⟨q4u (Nat.le_succ nxt) h1, q4u (Nat.le_succ nxt) h2, Nat.lt_succ_self nxt⟩
+     ⟨q4u (𝕾 nxt) h1, q4u (𝕾 nxt) h2, 𝔬 nxt⟩
    have htl_lt : ∀ l ∈ l₃ :: l₄ :: rest, q2f nxt l := fun l hm ↦ hl l (by simp [hm])
    rw [q27]; dsimp only
-   refine ⟨by omega, fun c hc ↦ (List.mem_cons.mp hc).elim (· ▸ qal hle hfirst)
+   refine ⟨by omega, fun c hc ↦ (𝓰.mp hc).elim (· ▸ qal hle hfirst)
      (hbound c), fun w aux ↦ ⟨fun ⟨aux', hpre, hall⟩ ↦ ?_, fun hev ↦ ?_⟩⟩
-   · have hhd := hall _ (List.mem_cons_self ..)
+   · have hhd := hall _ (𝓱 ..)
      have htl := (hiff w aux').mp ⟨aux', fun _ _ ↦ rfl,
-       fun c hc ↦ hall c (List.mem_cons_of_mem _ hc)⟩
-     rw [q13, List.any_cons] at htl
-     rw [q13, List.any_cons, List.any_cons,
+       fun c hc ↦ hall c (𝓙 _ hc)⟩
+     rw [q13, 𝔛] at htl
+     rw [q13, 𝔛, 𝔛,
        q2i (fun j hj ↦ (hpre j hj).symm) h1,
        q2i (fun j hj ↦ (hpre j hj).symm) h2, ← q13,
        ← q5f (w := w) hpre htl_lt]
@@ -3322,17 +3246,17 @@ lemma q99 {M : ℕ} :
        · simp
      · rw [hax] at htl
        have htl' : q13 w aux' (l₃ :: l₄ :: rest) = true := htl
-       rw [htl', Bool.or_true, Bool.or_true]
+       rw [htl', Ā, Ā]
    · let y : Bool := !(qw w aux l₁ || qw w aux l₂)
-     let aux1 : ℕ → Bool := Function.update aux nxt y
+     let aux1 : ℕ → Bool := 𝒜 aux nxt y
      have h1pre : ∀ j < nxt, aux1 j = aux j := fun j hj ↦
-       Function.update_of_ne (Nat.ne_of_lt hj) _ _
+       𝒥 (Nat.ne_of_lt hj) _ _
      have hsub_ev : q13 w aux1 ((.inr nxt, false) :: l₃ :: l₄ :: rest) = true := by
-       rw [q13, List.any_cons, ← q13,
+       rw [q13, 𝔛, ← q13,
          q5f (w := w) h1pre htl_lt]
        change ((aux1 nxt == false) || q13 w aux (l₃ :: l₄ :: rest)) = true
-       rw [show aux1 nxt = y from Function.update_self nxt y aux]
-       rw [q13, List.any_cons, List.any_cons, ← q13] at hev; dsimp only [y]
+       rw [show aux1 nxt = y from 𝓅 nxt y aux]
+       rw [q13, 𝔛, 𝔛, ← q13] at hev; dsimp only [y]
        cases h1v : qw w aux l₁
        · cases h2v : qw w aux l₂
          · rw [h1v, h2v] at hev; exact hev
@@ -3340,11 +3264,11 @@ lemma q99 {M : ℕ} :
        · cases qw w aux l₂ <;> rfl
      obtain ⟨aux', hpre', hall'⟩ := (hiff w aux1).mpr hsub_ev
      refine ⟨aux', fun j hj ↦ (hpre' j (by omega)).trans (h1pre j hj), fun c hc ↦ ?_⟩
-     rcases List.mem_cons.mp hc with rfl | hc
+     rcases 𝓰.mp hc with rfl | hc
      · rw [q5z hpre' hfirst, q18,
          q2i h1pre h1, q2i h1pre h2]
        change (_ || _ || (aux1 nxt == true)) = true
-       rw [show aux1 nxt = y from Function.update_self nxt y aux]; dsimp only [y]
+       rw [show aux1 nxt = y from 𝓅 nxt y aux]; dsimp only [y]
        cases qw w aux l₁ <;> cases qw w aux l₂ <;> rfl
      · exact hall' c hc
 termination_by ls => ls.length
@@ -3362,29 +3286,29 @@ lemma qdo {M : ℕ} (cls : List (List (q20 M))) :
        ∀ cl ∈ cls, q13 w aux cl = true := by
  induction cls with
  | nil =>
-   exact fun _ _ ↦ ⟨le_rfl, fun _ h ↦ (List.not_mem_nil h).elim, fun _ aux ↦
-     ⟨fun _ _ h ↦ (List.not_mem_nil h).elim,
-      fun _ ↦ ⟨aux, fun _ _ ↦ rfl, fun _ h ↦ (List.not_mem_nil h).elim⟩⟩⟩
+   exact fun _ _ ↦ ⟨le_rfl, fun _ h ↦ (𝕨 h).elim, fun _ aux ↦
+     ⟨fun _ _ h ↦ (𝕨 h).elim,
+      fun _ ↦ ⟨aux, fun _ _ ↦ rfl, fun _ h ↦ (𝕨 h).elim⟩⟩⟩
  | cons cl cls ih =>
    intro nxt hlt
-   have ⟨hle1, hb1, hiff1⟩ := q99 cl nxt (hlt cl (List.mem_cons_self ..))
+   have ⟨hle1, hb1, hiff1⟩ := q99 cl nxt (hlt cl (𝓱 ..))
    have ⟨hle2, hb2, hiff2⟩ := ih (q27 cl nxt).2 fun c hc l hl ↦
-     q4u hle1 (hlt c (List.mem_cons_of_mem _ hc) l hl)
-   refine ⟨le_trans hle1 hle2, fun c hc ↦ (List.mem_append.mp hc).elim
+     q4u hle1 (hlt c (𝓙 _ hc) l hl)
+   refine ⟨le_trans hle1 hle2, fun c hc ↦ (𝓪.mp hc).elim
      (fun h ↦ qal hle2 (hb1 c h)) (hb2 c), fun w aux ↦ ⟨?_, ?_⟩⟩
    · rintro ⟨aux', hpre, hall⟩ c hc
-     rcases List.mem_cons.mp hc with rfl | hc
-     · exact (hiff1 w aux).mp ⟨aux', hpre, fun g hg ↦ hall g (List.mem_append_left _ hg)⟩
+     rcases 𝓰.mp hc with rfl | hc
+     · exact (hiff1 w aux).mp ⟨aux', hpre, fun g hg ↦ hall g (𝕻 _ hg)⟩
      · have hsub := (hiff2 w aux').mp
-         ⟨aux', fun _ _ ↦ rfl, fun g hg ↦ hall g (List.mem_append_right _ hg)⟩ c hc
-       rwa [q5f hpre (hlt c (List.mem_cons_of_mem _ hc))] at hsub
+         ⟨aux', fun _ _ ↦ rfl, fun g hg ↦ hall g (𝕷 _ hg)⟩ c hc
+       rwa [q5f hpre (hlt c (𝓙 _ hc))] at hsub
    · intro hall
-     obtain ⟨aux1, hpre1, hall1⟩ := (hiff1 w aux).mpr (hall cl (List.mem_cons_self ..))
+     obtain ⟨aux1, hpre1, hall1⟩ := (hiff1 w aux).mpr (hall cl (𝓱 ..))
      obtain ⟨aux2, hpre2, hall2⟩ := (hiff2 w aux1).mpr fun c hc ↦ by
-       rw [q5f hpre1 (hlt c (List.mem_cons_of_mem _ hc))]
-       exact hall c (List.mem_cons_of_mem _ hc)
+       rw [q5f hpre1 (hlt c (𝓙 _ hc))]
+       exact hall c (𝓙 _ hc)
      refine ⟨aux2, fun j hj ↦ (hpre2 j (lt_of_lt_of_le hj hle1)).trans (hpre1 j hj), fun c hc ↦ ?_⟩
-     rcases List.mem_append.mp hc with hc | hc
+     rcases 𝓪.mp hc with hc | hc
      · rw [q5z hpre2 (hb1 c hc)]; exact hall1 c hc
      · exact hall2 c hc
 def q5a : (M : ℕ) → List (Fin M → Bool)
@@ -3393,50 +3317,50 @@ def q5a : (M : ℕ) → List (Fin M → Bool)
 lemma q9p : ∀ {M : ℕ} (w : Fin M → Bool), w ∈ q5a M
  | 0, w => by simp [q5a, show w = Fin.elim0 from funext fun i ↦ Fin.elim0 i]
  | M + 1, w => by
-   rw [q5a, List.mem_flatMap]
+   rw [q5a, 𝓲]
    refine ⟨w ∘ Fin.succ, q9p (w ∘ Fin.succ), ?_⟩
    have hw : Fin.cons (w 0) (w ∘ Fin.succ) = w := funext fun i ↦ Fin.cases rfl (fun _ ↦ rfl) i
    cases h0 : w 0 <;> rw [h0] at hw
-   · exact List.mem_cons.mpr (Or.inl hw.symm)
-   · exact List.mem_cons_of_mem _ (List.mem_singleton.mpr hw.symm)
+   · exact 𝓰.mpr (Or.inl hw.symm)
+   · exact 𝓙 _ (𝓿.mpr hw.symm)
 def qd {M : ℕ} (R : (Fin M → Bool) → Bool) : List (q2c M) × ℕ :=
  q58 ((q5a M).filterMap fun a ↦
-   if R a then none else some ((List.finRange M).map fun i ↦ (Sum.inl i, !(a i)))) 0
+   if R a then none else some ((𝒦 M).map fun i ↦ (Sum.inl i, !(a i)))) 0
 theorem q4c {M : ℕ} (R : (Fin M → Bool) → Bool) :
    (∀ c ∈ (qd R).1, q31 (qd R).2 c) ∧
    ∀ w : Fin M → Bool, R w = true ↔
      ∃ aux : ℕ → Bool, ∀ c ∈ (qd R).1, q18 w aux c = true := by
  let raw : List (List (q20 M)) := (q5a M).filterMap fun a ↦
-   if R a then none else some ((List.finRange M).map fun i ↦ (Sum.inl i, !(a i)))
+   if R a then none else some ((𝒦 M).map fun i ↦ (Sum.inl i, !(a i)))
  have hdef : qd R = q58 raw 0 := rfl
  have hlt : ∀ cl ∈ raw, ∀ l ∈ cl, q2f 0 l := fun cl hcl l hl ↦ by
-   rcases List.mem_filterMap.mp hcl with ⟨a, _, ha⟩; split_ifs at ha
-   have hcl' := Option.some.inj ha; subst hcl'
-   rcases List.mem_map.mp hl with ⟨_, _, rfl⟩; trivial
+   rcases 𝕠.mp hcl with ⟨a, _, ha⟩; split_ifs at ha
+   have hcl' := 𝓼 ha; subst hcl'
+   rcases 𝓭.mp hl with ⟨_, _, rfl⟩; trivial
  have ⟨_, hb, hiff⟩ := qdo raw 0 hlt
  rw [hdef]; refine ⟨hb, fun w ↦ ?_⟩
  have h0 := hiff w (fun _ ↦ false)
  rw [show (∃ aux, ∀ c ∈ (q58 raw 0).1, q18 w aux c = true) ↔
      ∀ cl ∈ raw, q13 w (fun _ ↦ false) cl = true from
-   ⟨fun ⟨aux, h⟩ ↦ h0.mp ⟨aux, fun _ hj ↦ (Nat.not_lt_zero _ hj).elim, h⟩,
+   ⟨fun ⟨aux, h⟩ ↦ h0.mp ⟨aux, fun _ hj ↦ (𝖕 _ hj).elim, h⟩,
      fun h ↦ let ⟨aux, _, hc⟩ := h0.mpr h; ⟨aux, hc⟩⟩]
  constructor
  · intro hRw cl hcl
-   rcases List.mem_filterMap.mp hcl with ⟨a, _, ha⟩; split_ifs at ha with hRa
-   have hcl' := Option.some.inj ha; subst hcl'
+   rcases 𝕠.mp hcl with ⟨a, _, ha⟩; split_ifs at ha with hRa
+   have hcl' := 𝓼 ha; subst hcl'
    have hne : w ≠ a := fun h ↦ by subst h; exact hRa hRw
    obtain ⟨i, hi⟩ : ∃ i, w i ≠ a i := by
      by_contra hall; exact hne (funext fun j ↦ Classical.not_not.mp fun hnj ↦ hall ⟨j, hnj⟩)
-   refine List.any_eq_true.mpr
-     ⟨(Sum.inl i, !(a i)), List.mem_map.mpr ⟨i, List.mem_finRange i, rfl⟩, ?_⟩
+   refine 𝔫.mpr
+     ⟨(Sum.inl i, !(a i)), 𝓭.mpr ⟨i, 𝓔 i, rfl⟩, ?_⟩
    change (w i == !(a i)) = true
    cases hwi : w i <;> cases hai : a i <;>
      (rw [hwi, hai] at hi; first | exact (hi rfl).elim | rfl)
  · intro hall; by_contra hRw
-   have hmem : ((List.finRange M).map fun i ↦ (Sum.inl i, !(w i))) ∈ raw :=
-     List.mem_filterMap.mpr ⟨w, q9p w, by simp [Bool.eq_false_iff.mpr hRw]⟩
-   rcases List.any_eq_true.mp (hall _ hmem) with ⟨l, hl, hlt'⟩
-   rcases List.mem_map.mp hl with ⟨i, _, rfl⟩
+   have hmem : ((𝒦 M).map fun i ↦ (Sum.inl i, !(w i))) ∈ raw :=
+     𝕠.mpr ⟨w, q9p w, by simp [𝖉.mpr hRw]⟩
+   rcases 𝔫.mp (hall _ hmem) with ⟨l, hl, hlt'⟩
+   rcases 𝓭.mp hl with ⟨i, _, rfl⟩
    change (w i == !(w i)) = true at hlt'; cases hwi : w i <;> simp [hwi] at hlt'
 def q1c {M N : ℕ} (wires : Fin M → ℕ) (hw : ∀ i, wires i < N)
    (auxBase k : ℕ) (hk : auxBase + k ≤ N) (l : q20 M) (hl : q2f k l) :
@@ -3468,8 +3392,8 @@ lemma qao {M N : ℕ} (cs : List (q2c M)) (k : ℕ)
  induction cs with
  | nil => rfl
  | cons c cs ih =>
-   have hc := hcs c (List.mem_cons_self ..)
-   have hcs' : ∀ c' ∈ cs, q31 k c' := fun c' m ↦ hcs c' (List.mem_cons_of_mem _ m)
+   have hc := hcs c (𝓱 ..)
+   have hcs' : ∀ c' ∈ cs, q31 k c' := fun c' m ↦ hcs c' (𝓙 _ m)
    have hlit : ∀ (l : q20 M) (hl : q2f k l),
        qa (q1c wires hw auxBase k hk l hl).1.1 ++
          qa (cond (q1c wires hw auxBase k hk l hl).2 1 0) =
@@ -3478,7 +3402,7 @@ lemma qao {M N : ℕ} (cs : List (q2c M)) (k : ℕ)
      (q3n wires auxBase c.1 ++ q3n wires auxBase c.2.1 ++
        q3n wires auxBase c.2.2) ++ q11 cs wires auxBase
    rw [ih hcs']
-   simp only [List.append_assoc, ← hlit c.1 hc.1, ← hlit c.2.1 hc.2.1, ← hlit c.2.2 hc.2.2]
+   simp only [𝒴, ← hlit c.1 hc.1, ← hlit c.2.1 hc.2.1, ← hlit c.2.2 hc.2.2]
 lemma q8s {M N : ℕ} (R : (Fin M → Bool) → Bool)
    (wires : Fin M → ℕ) (hw : ∀ i, wires i < N) (auxBase : ℕ)
    (hk : auxBase + (qd R).2 ≤ N) (τ : Fin N → Bool) :
@@ -3497,25 +3421,25 @@ lemma q8s {M N : ℕ} (R : (Fin M → Bool) → Bool)
    · have haN : auxBase + a < N := by have : a < (qd R).2 := hl; omega
      simpa [q1c, qw, haN] using heq
  dsimp only [q18]
- rcases q2o.qbv.mp (hsat _ (List.mem_pmap.mpr ⟨c, hc, rfl⟩)) with
+ rcases q2o.qbv.mp (hsat _ (𝔙.mpr ⟨c, hc, rfl⟩)) with
    h1 | h2 | h3 <;> [simp [hlit c.1 _ h1]; simp [hlit c.2.1 _ h2]; simp [hlit c.2.2 _ h3]]
 abbrev q3x (N₀ : ℕ) : Type := Σ M : ℕ, ((Fin M → Bool) → Bool) × (Fin M → Fin N₀)
 lemma q9b {N₀ B s len k : ℕ} (hk : k ≤ B) (hs : s < len) :
    N₀ + s * B + k ≤ N₀ + len * B := by
- have := le_trans (Nat.add_le_add_left hk (s * B))
-   ((Nat.succ_mul s B).symm ▸ Nat.mul_le_mul_right B hs)
+ have := le_trans (𝔳 hk (s * B))
+   ((𝔇 s B).symm ▸ 𝓛 B hs)
  omega
 lemma q5b {α : Type*} {gs : List α} {p : α × ℕ}
    (hm : p ∈ gs.zipIdx) : p.1 ∈ gs ∧ p.2 < gs.length := by
- have hget : gs[p.2]? = some p.1 := by simpa using List.mem_zipIdx_iff_getElem?.mp hm
+ have hget : gs[p.2]? = some p.1 := by simpa using 𝔰.mp hm
  have hlt : p.2 < gs.length := by
-   by_contra hge; rw [List.getElem?_eq_none (by omega)] at hget; cases hget
- exact ⟨List.mem_of_getElem? hget, hlt⟩
+   by_contra hge; rw [𝔂 (by omega)] at hget; cases hget
+ exact ⟨ł hget, hlt⟩
 def qds {N₀ : ℕ} (B len : ℕ) (g : q3x N₀) (s : ℕ)
    (hb : (qd g.2.1).2 ≤ B) (hs : s < len) : List (q2o (N₀ + len * B)) :=
  q67 (qd g.2.1).1 (qd g.2.1).2
    (q4c g.2.1).1 (fun i ↦ (g.2.2 i).1)
-   (fun i ↦ lt_of_lt_of_le (g.2.2 i).2 (Nat.le_add_right _ _)) (N₀ + s * B) (q9b hb hs)
+   (fun i ↦ lt_of_lt_of_le (g.2.2 i).2 (𝓣 _ _)) (N₀ + s * B) (q9b hb hs)
 def q59 {N₀ : ℕ} (B : ℕ) (gs : List (q3x N₀))
    (hB : ∀ g ∈ gs, (qd g.2.1).2 ≤ B) : q7 :=
  ⟨N₀ + gs.length * B, (gs.zipIdx.pmap (fun p (h : p.1 ∈ gs ∧ p.2 < gs.length) ↦
@@ -3538,8 +3462,8 @@ theorem qb9 {N₀ : ℕ} (B : ℕ) (gs : List (q3x N₀))
    intro L; induction L with
    | nil => intro _; rfl
    | cons p ps ih =>
-     intro hL; simp only [List.pmap, List.flatten_cons, List.flatMap_append, List.flatMap_cons]
-     rw [qds, qao, ih (fun q hq ↦ hL q (List.mem_cons_of_mem _ hq))]
+     intro hL; simp only [Ŀ, 𝔸, 𝕛, 𝓘]
+     rw [qds, qao, ih (fun q hq ↦ hL q (𝓙 _ hq))]
  exact haux gs.zipIdx (fun _ hm ↦ q5b hm)
 theorem q8e {N₀ : ℕ} (B : ℕ)
    (gs : List (q3x N₀)) (hB : ∀ g ∈ gs, (qd g.2.1).2 ≤ B) :
@@ -3547,35 +3471,35 @@ theorem q8e {N₀ : ℕ} (B : ℕ)
      ∃ base : Fin N₀ → Bool, ∀ g ∈ gs, g.2.1 (base ∘ g.2.2) = true := by
  rw [q7.qd0]; dsimp only [q59]; constructor
  · rintro ⟨τ, hτ⟩
-   refine ⟨fun u ↦ τ ⟨u.1, lt_of_lt_of_le u.2 (Nat.le_add_right _ _)⟩, fun g hg ↦ ?_⟩
-   obtain ⟨s, hs, rfl⟩ := List.getElem_of_mem hg
+   refine ⟨fun u ↦ τ ⟨u.1, lt_of_lt_of_le u.2 (𝓣 _ _)⟩, fun g hg ↦ ?_⟩
+   obtain ⟨s, hs, rfl⟩ := ŏ hg
    have hzip : (gs[s], s) ∈ gs.zipIdx :=
-     List.mem_zipIdx_iff_getElem?.mpr (by simp [List.getElem?_eq_getElem hs])
+     𝔰.mpr (by simp [𝓂 hs])
    exact q8s (gs[s]).2.1 (fun i ↦ ((gs[s]).2.2 i).1)
-     (fun i ↦ lt_of_lt_of_le ((gs[s]).2.2 i).2 (Nat.le_add_right _ _)) (N₀ + s * B)
-     (q9b (hB gs[s] (List.getElem_mem hs)) hs) τ
-     fun c hc ↦ hτ c (List.mem_flatten.mpr ⟨_, List.mem_pmap.mpr ⟨(gs[s], s), hzip, rfl⟩, hc⟩)
+     (fun i ↦ lt_of_lt_of_le ((gs[s]).2.2 i).2 (𝓣 _ _)) (N₀ + s * B)
+     (q9b (hB gs[s] (𝔊 hs)) hs) τ
+     fun c hc ↦ hτ c (𝖌.mpr ⟨_, 𝔙.mpr ⟨(gs[s], s), hzip, rfl⟩, hc⟩)
  · rintro ⟨base, hbase⟩; classical
    let chs (s : ℕ) (hs : s < gs.length) :=
      ((q4c (gs[s]).2.1).2 (base ∘ (gs[s]).2.2)).mp
-       (hbase gs[s] (List.getElem_mem hs))
+       (hbase gs[s] (𝔊 hs))
    let slotAux (s : ℕ) : ℕ → Bool := if hs : s < gs.length then Classical.choose (chs s hs)
      else fun _ ↦ false
    let τ : Fin (N₀ + gs.length * B) → Bool := fun v ↦
      if hv : v.1 < N₀ then base ⟨v.1, hv⟩ else slotAux ((v.1 - N₀) / B) ((v.1 - N₀) % B)
    refine ⟨τ, fun c hc ↦ ?_⟩
-   rcases List.mem_flatten.mp hc with ⟨sub, hsub, hc⟩
-   rcases List.mem_pmap.mp hsub with ⟨⟨g, s⟩, hzip, rfl⟩
+   rcases 𝖌.mp hc with ⟨sub, hsub, hc⟩
+   rcases 𝔙.mp hsub with ⟨⟨g, s⟩, hzip, rfl⟩
    have hs : s < gs.length := (q5b hzip).2
-   have hget : gs[s]? = some g := by simpa using List.mem_zipIdx_iff_getElem?.mp hzip
-   have hgs := Option.some.inj ((List.getElem?_eq_getElem hs).symm.trans hget); subst hgs
-   rcases List.mem_pmap.mp hc with ⟨gc, hgc, rfl⟩
+   have hget : gs[s]? = some g := by simpa using 𝔰.mp hzip
+   have hgs := 𝓼 ((𝓂 hs).symm.trans hget); subst hgs
+   rcases 𝔙.mp hc with ⟨gc, hgc, rfl⟩
    have hspec := Classical.choose_spec (chs s hs) gc hgc
    have hbnd := (q4c (gs[s]).2.1).1 gc hgc
-   have hB_s := hB gs[s] (List.getElem_mem hs)
+   have hB_s := hB gs[s] (𝔊 hs)
    rw [show Classical.choose (chs s hs) = slotAux s by simp [slotAux, hs]] at hspec
    let litInst := q1c (fun i ↦ ((gs[s]).2.2 i).1)
-     (fun i ↦ lt_of_lt_of_le ((gs[s]).2.2 i).2 (Nat.le_add_right _ _))
+     (fun i ↦ lt_of_lt_of_le ((gs[s]).2.2 i).2 (𝓣 _ _))
      (N₀ + s * B) (qd (gs[s]).2.1).2 (q9b hB_s hs)
    have hlit : ∀ (l : q20 (gs[s]).1) (hl : q2f (qd (gs[s]).2.1).2 l),
        qw (base ∘ (gs[s]).2.2) (slotAux s) l = true →
@@ -3584,16 +3508,16 @@ theorem q8e {N₀ : ℕ} (B : ℕ)
      · dsimp only [litInst, q1c, τ]
        simp only [((gs[s]).2.2 i).2, ↓reduceDIte, Fin.eta]; simpa [qw] using hev
      · have haB : a < B := lt_of_lt_of_le hl hB_s
-       have hB_pos : 0 < B := lt_of_le_of_lt (Nat.zero_le a) haB
+       have hB_pos : 0 < B := lt_of_le_of_lt (𝒱 a) haB
        dsimp only [litInst, q1c, τ]
        simp only [show ¬ (N₀ + s * B + a < N₀) by omega, ↓reduceDIte,
          show N₀ + s * B + a - N₀ = s * B + a by omega,
          show (s * B + a) / B = s by
-           rw [Nat.mul_comm, Nat.mul_add_div hB_pos, Nat.div_eq_of_lt haB, Nat.add_zero],
-         show (s * B + a) % B = a by rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt haB]]
+           rw [𝓧, 𝔣 hB_pos, 𝓵 haB, 𝔐],
+         show (s * B + a) % B = a by rw [𝓧, 𝔢, 𝓋 haB]]
        simpa [qw] using hev
    rw [q2o.qbv]
-   dsimp only [q18] at hspec; simp only [Bool.or_eq_true] at hspec
+   dsimp only [q18] at hspec; simp only [𝒸] at hspec
    exact hspec.elim (fun h12 ↦ h12.elim (Or.inl ∘ hlit gc.1 hbnd.1)
      (Or.inr ∘ Or.inl ∘ hlit gc.2.1 hbnd.2.1)) (Or.inr ∘ Or.inr ∘ hlit gc.2.2 hbnd.2.2)
 lemma q78 {α αΓ : Type} [Finite αΓ] {ea : α → List αΓ}
@@ -3618,7 +3542,7 @@ theorem q80 {α αΓ : Type} [Finite αΓ] {ea : α → List αΓ}
  | nil => exact q4k []
  | cons c cs ih =>
    exact (qaz (qaz (qaz (pl c.1) (pl c.2.1)) (pl c.2.2)) ih).of_eq fun _ ↦ by
-     simp [q11, List.append_assoc]
+     simp [q11, 𝒴]
 end Computability
 end
 end PLM46
@@ -3713,7 +3637,7 @@ lemma q82 {K PC σ Sym : Type} [DecidableEq K] (qb : PC → q3i K PC σ Sym)
    (qs qb)^[t] (none, v, S) = (none, v, S) := by
  induction t with
  | zero => rfl
- | succ t ih => rw [Function.iterate_succ_apply, qf0, ih]
+ | succ t ih => rw [𝓃, qf0, ih]
 theorem qb6 {K PC σ Sym : Type} [DecidableEq K]
    (qb : PC → q3i K PC σ Sym) (k : K) (opc : Option PC) (v : σ) (L : List Sym) :
    (q1x qb k opc v L).length ≤ L.length + 1 := by
@@ -3725,7 +3649,7 @@ theorem qb6 {K PC σ Sym : Type} [DecidableEq K]
    | push k' f _ => by_cases h : k' = k <;> simp [h]
    | pop k' _ _ =>
      by_cases h : k' = k
-     · simp [h]; have := List.length_tail (l := L); omega
+     · simp [h]; have := 𝕂 (l := L); omega
      · simp [h]
    | peek _ _ _ | load _ _ | branch _ _ _ | goto _ | halt => simp
 theorem q6e {K PC σ Sym : Type} [DecidableEq K]
@@ -3734,7 +3658,7 @@ theorem q6e {K PC σ Sym : Type} [DecidableEq K]
  induction t with
  | zero => simp
  | succ t ih =>
-   rw [Function.iterate_succ_apply']
+   rw [𝔎]
    exact (qb6 qb k _ _ _).trans (by omega)
 inductive q1j {K : Type} {Γ : K → Type} {Λ σ : Type} : TM2.Stmt Γ Λ σ → Type
  | q1m (q : TM2.Stmt Γ Λ σ) : q1j q
@@ -3753,28 +3677,28 @@ noncomputable instance qia {K : Type} {Γ : K → Type} {Λ σ : Type}
        invFun := fun | .inl () => .q1m _ | .inr p => .push p
        left_inv := fun | .q1m _ => rfl | .push _ => rfl
        right_inv := fun | .inl () => rfl | .inr _ => rfl }
-   exact Fintype.ofEquiv _ e.symm
+   exact 𝓠 _ e.symm
  | peek k f q ih =>
    let e : q1j (.peek k f q) ≃ Unit ⊕ q1j q :=
      { toFun := fun | .q1m _ => .inl () | .peek p => .inr p
        invFun := fun | .inl () => .q1m _ | .inr p => .peek p
        left_inv := fun | .q1m _ => rfl | .peek _ => rfl
        right_inv := fun | .inl () => rfl | .inr _ => rfl }
-   exact Fintype.ofEquiv _ e.symm
+   exact 𝓠 _ e.symm
  | pop k f q ih =>
    let e : q1j (.pop k f q) ≃ Unit ⊕ q1j q :=
      { toFun := fun | .q1m _ => .inl () | .pop p => .inr p
        invFun := fun | .inl () => .q1m _ | .inr p => .pop p
        left_inv := fun | .q1m _ => rfl | .pop _ => rfl
        right_inv := fun | .inl () => rfl | .inr _ => rfl }
-   exact Fintype.ofEquiv _ e.symm
+   exact 𝓠 _ e.symm
  | load a q ih =>
    let e : q1j (.load a q) ≃ Unit ⊕ q1j q :=
      { toFun := fun | .q1m _ => .inl () | .load p => .inr p
        invFun := fun | .inl () => .q1m _ | .inr p => .load p
        left_inv := fun | .q1m _ => rfl | .load _ => rfl
        right_inv := fun | .inl () => rfl | .inr _ => rfl }
-   exact Fintype.ofEquiv _ e.symm
+   exact 𝓠 _ e.symm
  | branch c q₁ q₂ ih₁ ih₂ =>
    let e : q1j (.branch c q₁ q₂) ≃ Unit ⊕ (q1j q₁ ⊕ q1j q₂) :=
      { toFun := fun
@@ -3787,21 +3711,21 @@ noncomputable instance qia {K : Type} {Γ : K → Type} {Λ σ : Type}
          | .inr (.inr p) => .q7c p
        left_inv := fun | .q1m _ => rfl | .q7e _ => rfl | .q7c _ => rfl
        right_inv := fun | .inl () => rfl | .inr (.inl _) => rfl | .inr (.inr _) => rfl }
-   exact Fintype.ofEquiv _ e.symm
+   exact 𝓠 _ e.symm
  | goto l =>
    let e : q1j (.goto (Γ := Γ) l) ≃ Unit :=
      { toFun := fun _ ↦ ()
        invFun := fun _ ↦ .q1m _
        left_inv := fun | .q1m _ => rfl
        right_inv := fun () ↦ rfl }
-   exact Fintype.ofEquiv _ e.symm
+   exact 𝓠 _ e.symm
  | halt =>
    let e : q1j (TM2.Stmt.halt (Γ := Γ) (Λ := Λ) (σ := σ)) ≃ Unit :=
      { toFun := fun _ ↦ ()
        invFun := fun _ ↦ .q1m _
        left_inv := fun | .q1m _ => rfl
        right_inv := fun () ↦ rfl }
-   exact Fintype.ofEquiv _ e.symm
+   exact 𝓠 _ e.symm
 def q2a {K : Type} {Γ : K → Type} {Λ σ : Type} : TM2.Stmt Γ Λ σ → ℕ
  | .push _ _ q | .peek _ _ q | .pop _ _ q | .load _ q => q2a q + 1
  | .branch _ q₁ q₂ => max (q2a q₁) (q2a q₂) + 1
@@ -3836,27 +3760,27 @@ lemma qbk {K Λ σ Sym PC : Type} [DecidableEq K]
  induction q generalizing v S with
  | push k f q ih =>
    have h0 : qs qb (some (emb (.q1m (.push k f q))), v, S) =
-       (some (emb (.push (.q1m q))), v, Function.update S k (f v :: S k)) := by
+       (some (emb (.push (.q1m q))), v, 𝒜 S k (f v :: S k)) := by
      simp only [qs, q1q, hprog (.q1m _), q1s]
      congr 1; congr 1; funext k'
      simp only [q1x, hprog (.q1m _), q1s]
      by_cases hk : k = k'
      · subst hk; simp
      · simp [hk, Ne.symm hk]
-   rcases ih (emb ∘ .push) (fun p ↦ hprog (.push p)) v (Function.update S k (f v :: S k))
+   rcases ih (emb ∘ .push) (fun p ↦ hprog (.push p)) v (𝒜 S k (f v :: S k))
      with ⟨d, hd1, hdd, hrun⟩
    refine ⟨d + 1, by omega, by simp [q2a]; omega, ?_⟩
-   rw [Function.iterate_succ_apply, h0]; exact hrun
+   rw [𝓃, h0]; exact hrun
  | peek k f q ih =>
    have h0 : qs qb (some (emb (.q1m (.peek k f q))), v, S) =
        (some (emb (.peek (.q1m q))), f v (S k).head?, S) := by
      simp [qs, q1q, q48, q1x, hprog (.q1m _), q1s]
    rcases ih (emb ∘ .peek) (fun p ↦ hprog (.peek p)) (f v (S k).head?) S with ⟨d, hd1, hdd, hrun⟩
    refine ⟨d + 1, by omega, by simp [q2a]; omega, ?_⟩
-   rw [Function.iterate_succ_apply, h0]; exact hrun
+   rw [𝓃, h0]; exact hrun
  | pop k f q ih =>
    have h0 : qs qb (some (emb (.q1m (.pop k f q))), v, S) =
-       (some (emb (.pop (.q1m q))), f v (S k).head?, Function.update S k (S k).tail) := by
+       (some (emb (.pop (.q1m q))), f v (S k).head?, 𝒜 S k (S k).tail) := by
      simp only [qs, q1q, q48, hprog (.q1m _), q1s]
      congr 1; congr 1; funext k'
      simp only [q1x, hprog (.q1m _), q1s]
@@ -3864,16 +3788,16 @@ lemma qbk {K Λ σ Sym PC : Type} [DecidableEq K]
      · subst hk; simp
      · simp [hk, Ne.symm hk]
    rcases ih (emb ∘ .pop) (fun p ↦ hprog (.pop p)) (f v (S k).head?)
-     (Function.update S k (S k).tail) with ⟨d, hd1, hdd, hrun⟩
+     (𝒜 S k (S k).tail) with ⟨d, hd1, hdd, hrun⟩
    refine ⟨d + 1, by omega, by simp [q2a]; omega, ?_⟩
-   rw [Function.iterate_succ_apply, h0]; exact hrun
+   rw [𝓃, h0]; exact hrun
  | load a q ih =>
    have h0 : qs qb (some (emb (.q1m (.load a q))), v, S) =
        (some (emb (.load (.q1m q))), a v, S) := by
      simp [qs, q1q, q1x, hprog (.q1m _), q1s]
    rcases ih (emb ∘ .load) (fun p ↦ hprog (.load p)) (a v) S with ⟨d, hd1, hdd, hrun⟩
    refine ⟨d + 1, by omega, by simp [q2a]; omega, ?_⟩
-   rw [Function.iterate_succ_apply, h0]; exact hrun
+   rw [𝓃, h0]; exact hrun
  | branch c q₁ q₂ ih₁ ih₂ =>
    cases hcv : c v
    · have h0 : qs qb (some (emb (.q1m (.branch c q₁ q₂))), v, S) =
@@ -3881,13 +3805,13 @@ lemma qbk {K Λ σ Sym PC : Type} [DecidableEq K]
        simp [qs, q1q, q1x, hprog (.q1m _), q1s, hcv]
      rcases ih₂ (emb ∘ .q7c) (fun p ↦ hprog (.q7c p)) v S with ⟨d, hd1, hdd, hrun⟩
      refine ⟨d + 1, by omega, by simp [q2a]; omega, ?_⟩
-     rw [Function.iterate_succ_apply, h0]; simpa [TM2.stepAux, hcv] using hrun
+     rw [𝓃, h0]; simpa [TM2.stepAux, hcv] using hrun
    · have h0 : qs qb (some (emb (.q1m (.branch c q₁ q₂))), v, S) =
          (some (emb (.q7e (.q1m q₁))), v, S) := by
        simp [qs, q1q, q1x, hprog (.q1m _), q1s, hcv]
      rcases ih₁ (emb ∘ .q7e) (fun p ↦ hprog (.q7e p)) v S with ⟨d, hd1, hdd, hrun⟩
      refine ⟨d + 1, by omega, by simp [q2a]; omega, ?_⟩
-     rw [Function.iterate_succ_apply, h0]; simpa [TM2.stepAux, hcv] using hrun
+     rw [𝓃, h0]; simpa [TM2.stepAux, hcv] using hrun
  | goto l =>
    refine ⟨1, le_rfl, le_rfl, ?_⟩
    simp [qs, q1q, q1x, hprog (.q1m _), q1s, TM2.stepAux]
@@ -3963,12 +3887,12 @@ lemma qb2 {K : Type} [DecidableEq K] {Γ : K → Type} {Λ σ : Type}
    have hev_last : ev k (mkC (Fin.last _, eσ.symm v)) = some (f (eσ.symm v)) := by
      simpa [q25] using hmk (Fin.last (q1w q)) (eσ.symm v) k
    have hS' : ∀ k' c,
-       c ∈ Function.update S (eK k) (mkC (Fin.last _, eσ.symm v) :: S (eK k)) (eK k') →
+       c ∈ 𝒜 S (eK k) (mkC (Fin.last _, eσ.symm v) :: S (eK k)) (eK k') →
        (ev k' c).isSome := fun k' c hc ↦ by
      by_cases hk : k' = k
-     · subst hk; rw [Function.update_self] at hc
-       rcases List.mem_cons.mp hc with rfl | hc <;> [simp [hev_last]; exact hS _ c hc]
-     · rw [Function.update_of_ne (eK.injective.ne hk)] at hc; exact hS _ c hc
+     · subst hk; rw [𝓅] at hc
+       rcases 𝓰.mp hc with rfl | hc <;> [simp [hev_last]; exact hS _ c hc]
+     · rw [𝒥 (eK.injective.ne hk)] at hc; exact hS _ c hc
    have hmk' : ∀ (j : Fin (q1w q)) (s : σ) (k' : K),
        ev k' ((fun p : Fin (q1w q) × σ ↦ mkC (p.1.castSucc, p.2)) (j, s)) =
          q25 k' q j s := fun j s k' ↦ by
@@ -3995,11 +3919,11 @@ lemma qb2 {K : Type} [DecidableEq K] {Γ : K → Type} {Λ σ : Type}
      rcases hSk : S (eK k) with _ | ⟨c, cs⟩; · rfl
      have hc : (ev k c).isSome := hS k c (by simp [hSk])
      rcases hev : ev k c with _ | x <;> [ (rw [hev] at hc; cases hc); simp [hev] ]
-   have hS' : ∀ k' c, c ∈ Function.update S (eK k) (S (eK k)).tail (eK k') → (ev k' c).isSome := by
+   have hS' : ∀ k' c, c ∈ 𝒜 S (eK k) (S (eK k)).tail (eK k') → (ev k' c).isSome := by
      intro k' c hc
      by_cases hk : k' = k
-     · subst hk; rw [Function.update_self] at hc; exact hS _ c (List.mem_of_mem_tail hc)
-     · rw [Function.update_of_ne (eK.injective.ne hk)] at hc; exact hS _ c hc
+     · subst hk; rw [𝓅] at hc; exact hS _ c (ŀ hc)
+     · rw [𝒥 (eK.injective.ne hk)] at hc; exact hS _ c hc
    have ⟨hinv, hdec⟩ :=
      ih mkC hmk (eσ (f (eσ.symm v) ((S (eK k)).head?.bind (ev k)))) _ hS'
    refine ⟨hinv, hdec.trans ?_⟩
@@ -4012,10 +3936,10 @@ lemma qb2 {K : Type} [DecidableEq K] {Γ : K → Type} {Λ σ : Type}
  | branch c q₁ q₂ ih₁ ih₂ =>
    dsimp only [q1h, TM2.stepAux]
    cases hc : c (eσ.symm v)
-   · try dsimp only [Bool.cond_false]
+   · try dsimp only [𝖔]
      refine ih₂ (fun p ↦ mkC (Fin.natAdd _ p.1, p.2)) (fun j s k' ↦ ?_) v S hS
      simpa [q25] using hmk (Fin.natAdd (q1w q₁) j) s k'
-   · try dsimp only [Bool.cond_true]
+   · try dsimp only [𝖚]
      refine ih₁ (fun p ↦ mkC (Fin.castAdd _ p.1, p.2)) (fun j s k' ↦ ?_) v S hS
      simpa [q25] using hmk (Fin.castAdd (q1w q₂) j) s k'
  | goto _ | halt => exact ⟨hS, by simp [q1h, TM2.stepAux, q29]⟩
@@ -4028,7 +3952,7 @@ structure qj (tm : FinTM2) where
  ev : ∀ k : tm.K, Fin C → Option (tm.Γ k)
  q54 : tm.Γ tm.k₀ → Fin C
  qiz : ∀ a, ev tm.k₀ (q54 a) = some a
- qav : Function.Injective q54
+ qav : 𝓊 q54
  q76 : Fin nPC
  q8z : Fin nσ
  qb : Fin nPC → q3i (Fin nK) (Fin nPC) (Fin nσ) (Fin C)
@@ -4045,52 +3969,52 @@ lemma qd2 {tm : FinTM2} {L : List (tm.Γ tm.k₀)} {L' : List (tm.Γ tm.k₁)}
    {T : ℕ} (hout : TM2OutputsInTime tm L (some L') T) :
    let _ := tm.kDecidableEq; let _ := tm.kFin; let _ := tm.ΛFin
    let _ := tm.σFin; let _ := tm.Γk₀Fin
-   let eK : tm.K ≃ Fin (Fintype.card tm.K) := Fintype.equivFin tm.K
-   let eΛ : tm.Λ ≃ Fin (Fintype.card tm.Λ) := Fintype.equivFin tm.Λ
-   let eσ : tm.σ ≃ Fin (Fintype.card tm.σ) := Fintype.equivFin tm.σ
-   let eC : q5u tm ≃ Fin (Fintype.card (q5u tm)) := Fintype.equivFin (q5u tm)
-   let nK := Fintype.card tm.K; let nΛ := Fintype.card tm.Λ
-   let nσ := Fintype.card tm.σ; let C := Fintype.card (q5u tm)
+   let eK : tm.K ≃ Fin (𝒵 tm.K) := 𝓐 tm.K
+   let eΛ : tm.Λ ≃ Fin (𝒵 tm.Λ) := 𝓐 tm.Λ
+   let eσ : tm.σ ≃ Fin (𝒵 tm.σ) := 𝓐 tm.σ
+   let eC : q5u tm ≃ Fin (𝒵 (q5u tm)) := 𝓐 (q5u tm)
+   let nK := 𝒵 tm.K; let nΛ := 𝒵 tm.Λ
+   let nσ := 𝒵 tm.σ; let C := 𝒵 (q5u tm)
    let ev : ∀ k, Fin C → Option (tm.Γ k) := fun k c ↦ q7b tm k (eC.symm c)
    let mUni : Fin nΛ → TM2.Stmt (fun _ : Fin nK ↦ Fin C) (Fin nΛ) (Fin nσ) :=
      fun l ↦ q1h eK eΛ eσ ev (tm.m (eΛ.symm l))
        (fun p ↦ eC (.inr ⟨eΛ.symm l, p.1, p.2⟩))
    let PC := Σ l : Fin nΛ, q1j (mUni l)
-   let ePC : PC ≃ Fin (Fintype.card PC) := Fintype.equivFin PC
-   let entry : Fin nΛ → Fin (Fintype.card PC) := fun l ↦ ePC ⟨l, .q1m (mUni l)⟩
-   let qb : Fin (Fintype.card PC) → q3i (Fin nK) (Fin (Fintype.card PC)) (Fin nσ) (Fin C) :=
+   let ePC : PC ≃ Fin (𝒵 PC) := 𝓐 PC
+   let entry : Fin nΛ → Fin (𝒵 PC) := fun l ↦ ePC ⟨l, .q1m (mUni l)⟩
+   let qb : Fin (𝒵 PC) → q3i (Fin nK) (Fin (𝒵 PC)) (Fin nσ) (Fin C) :=
      fun pc ↦
        let node := ePC.symm pc
        q1s entry (mUni node.1) (fun p ↦ ePC ⟨node.1, p⟩) node.2
-   let maxDepth : ℕ := Finset.univ.sup (fun l : Fin nΛ ↦ q2a (mUni l))
+   let maxDepth : ℕ := 𝓈.sup (fun l : Fin nΛ ↦ q2a (mUni l))
    let q54 : tm.Γ tm.k₀ → Fin C := fun a ↦ eC (.inl a)
-   let initCfg : q2v (Fin nK) (Fin (Fintype.card PC)) (Fin nσ) (Fin C) :=
+   let initCfg : q2v (Fin nK) (Fin (𝒵 PC)) (Fin nσ) (Fin C) :=
      (some (entry (eΛ tm.main)), eσ tm.initialState,
        fun k ↦ if k = eK tm.k₀ then L.map q54 else [])
    let res := (qs qb)^[maxDepth * T] initCfg
    res.1 = none ∧ (res.2.2 (eK tm.k₁)).head?.bind (ev tm.k₁) = L'.head? := by
  let _ := tm.kDecidableEq; let _ := tm.kFin; let _ := tm.ΛFin
  let _ := tm.σFin; let _ := tm.Γk₀Fin
- let eK : tm.K ≃ Fin (Fintype.card tm.K) := Fintype.equivFin tm.K
- let eΛ : tm.Λ ≃ Fin (Fintype.card tm.Λ) := Fintype.equivFin tm.Λ
- let eσ : tm.σ ≃ Fin (Fintype.card tm.σ) := Fintype.equivFin tm.σ
- let eC : q5u tm ≃ Fin (Fintype.card (q5u tm)) := Fintype.equivFin (q5u tm)
- let nK := Fintype.card tm.K; let nΛ := Fintype.card tm.Λ
- let nσ := Fintype.card tm.σ; let C := Fintype.card (q5u tm)
+ let eK : tm.K ≃ Fin (𝒵 tm.K) := 𝓐 tm.K
+ let eΛ : tm.Λ ≃ Fin (𝒵 tm.Λ) := 𝓐 tm.Λ
+ let eσ : tm.σ ≃ Fin (𝒵 tm.σ) := 𝓐 tm.σ
+ let eC : q5u tm ≃ Fin (𝒵 (q5u tm)) := 𝓐 (q5u tm)
+ let nK := 𝒵 tm.K; let nΛ := 𝒵 tm.Λ
+ let nσ := 𝒵 tm.σ; let C := 𝒵 (q5u tm)
  let ev : ∀ k, Fin C → Option (tm.Γ k) := fun k c ↦ q7b tm k (eC.symm c)
  let mUni : Fin nΛ → TM2.Stmt (fun _ : Fin nK ↦ Fin C) (Fin nΛ) (Fin nσ) :=
    fun l ↦ q1h eK eΛ eσ ev (tm.m (eΛ.symm l))
      (fun p ↦ eC (.inr ⟨eΛ.symm l, p.1, p.2⟩))
  let PC := Σ l : Fin nΛ, q1j (mUni l)
- let ePC : PC ≃ Fin (Fintype.card PC) := Fintype.equivFin PC
- let entry : Fin nΛ → Fin (Fintype.card PC) := fun l ↦ ePC ⟨l, .q1m (mUni l)⟩
- let qb : Fin (Fintype.card PC) → q3i (Fin nK) (Fin (Fintype.card PC)) (Fin nσ) (Fin C) :=
+ let ePC : PC ≃ Fin (𝒵 PC) := 𝓐 PC
+ let entry : Fin nΛ → Fin (𝒵 PC) := fun l ↦ ePC ⟨l, .q1m (mUni l)⟩
+ let qb : Fin (𝒵 PC) → q3i (Fin nK) (Fin (𝒵 PC)) (Fin nσ) (Fin C) :=
    fun pc ↦
      let node := ePC.symm pc
      q1s entry (mUni node.1) (fun p ↦ ePC ⟨node.1, p⟩) node.2
- let maxDepth : ℕ := Finset.univ.sup (fun l : Fin nΛ ↦ q2a (mUni l))
+ let maxDepth : ℕ := 𝓈.sup (fun l : Fin nΛ ↦ q2a (mUni l))
  have hDepth_ge : ∀ l : Fin nΛ, q2a (mUni l) ≤ maxDepth := fun l ↦
-   Finset.le_sup (f := fun l' : Fin nΛ ↦ q2a (mUni l')) (Finset.mem_univ l)
+   𝔩 (f := fun l' : Fin nΛ ↦ q2a (mUni l')) (𝒰 l)
  let q54 : tm.Γ tm.k₀ → Fin C := fun a ↦ eC (.inl a)
  have hinSym_ev : ∀ a, ev tm.k₀ (q54 a) = some a := fun a ↦ by simp [ev, q54, q7b]
  have hsim : ∀ (s : ℕ) (ol : Option (Fin nΛ)) (v : Fin nσ) (S : Fin nK → List (Fin C)),
@@ -4104,10 +4028,10 @@ lemma qd2 {tm : FinTM2} {L : List (tm.Γ tm.k₀)} {L' : List (tm.Γ tm.k₁)}
    intro s; induction s with
    | zero =>
      intro ol v S hS h0
-     have hcfg : q29 eK eΛ eσ ev ⟨ol, v, S⟩ = haltList tm L' := Option.some.inj h0
+     have hcfg : q29 eK eΛ eσ ev ⟨ol, v, S⟩ = haltList tm L' := 𝓼 h0
      cases ol with
      | none =>
-       refine ⟨0, Nat.zero_le _, rfl, hS, ?_⟩
+       refine ⟨0, 𝒱 _, rfl, hS, ?_⟩
        simpa [q29, haltList] using
          congrArg (fun c : TM2.Cfg tm.Γ tm.Λ tm.σ ↦ c.stk tm.k₁) hcfg
      | some l =>
@@ -4117,7 +4041,7 @@ lemma qd2 {tm : FinTM2} {L : List (tm.Γ tm.k₀)} {L' : List (tm.Γ tm.k₁)}
      intro ol v S hS hst
      cases ol with
      | none =>
-       rw [Function.iterate_succ_apply] at hst
+       rw [𝓃] at hst
        have hs0 : flip bind tm.step (some (q29 eK eΛ eσ ev ⟨none, v, S⟩)) = none := rfl
        rw [hs0, q7s] at hst; cases hst
      | some l =>
@@ -4142,32 +4066,32 @@ lemma qd2 {tm : FinTM2} {L : List (tm.Γ tm.k₀)} {L' : List (tm.Γ tm.k₁)}
        refine ⟨d₁ + d₂, ?_, ?_⟩
        · have hd₁' : d₁ ≤ maxDepth := hd₁.trans (hDepth_ge l)
          rw [Nat.mul_succ]; omega
-       · rw [Nat.add_comm d₁ d₂, Function.iterate_add_apply]
+       · rw [𝔑 d₁ d₂, 𝔱]
          have hmicro₁' :
-             (qs qb)^[d₁] (Option.map entry (some l), v, S) =
-               (Option.map entry nxt.l, nxt.var, nxt.stk) := hmicro₁
+             (qs qb)^[d₁] (𝖝 entry (some l), v, S) =
+               (𝖝 entry nxt.l, nxt.var, nxt.stk) := hmicro₁
          dsimp only; rw [hmicro₁']; exact hres
  let initS : Fin nK → List (Fin C) := fun k ↦ if k = eK tm.k₀ then L.map q54 else []
  have hinit_inv : ∀ k c, c ∈ initS (eK k) → (ev k c).isSome := fun k c hc ↦ by
    dsimp only [initS] at hc
    by_cases hk : k = tm.k₀
    · subst hk; rw [if_pos rfl] at hc
-     rcases List.mem_map.mp hc with ⟨a, _, rfl⟩; simp [hinSym_ev]
+     rcases 𝓭.mp hc with ⟨a, _, rfl⟩; simp [hinSym_ev]
    · rw [if_neg (eK.injective.ne hk)] at hc; cases hc
  have hinit_dec : q29 eK eΛ eσ ev ⟨some (eΛ tm.main), eσ tm.initialState, initS⟩ =
      initList tm L := by
    refine qg (by simp [q29, initList]) (by simp [q29, initList]) fun k ↦ ?_
    dsimp only [q29, initS]
    by_cases hk : k = tm.k₀
-   · subst hk; rw [if_pos rfl, List.filterMap_map]
+   · subst hk; rw [if_pos rfl, 𝔵]
      have hflt : L.filterMap (ev tm.k₀ ∘ q54) = L := by
        have hgo : ∀ xs : List (tm.Γ tm.k₀), xs.filterMap (ev tm.k₀ ∘ q54) = xs := by
          intro xs; induction xs with
          | nil => rfl
-         | cons a as ih => rw [List.filterMap_cons_some (by simpa using hinSym_ev a), ih]
+         | cons a as ih => rw [𝔈 (by simpa using hinSym_ev a), ih]
        exact hgo L
      rw [hflt]; simp [initList]
-   · rw [if_neg (eK.injective.ne hk), List.filterMap_nil]; simp [initList, hk]
+   · rw [if_neg (eK.injective.ne hk), 𝔴]; simp [initList, hk]
  have hout_eq : (flip bind tm.step)^[hout.steps]
      (some (q29 eK eΛ eσ ev ⟨some (eΛ tm.main), eσ tm.initialState, initS⟩)) =
      some (haltList tm L') := by
@@ -4182,13 +4106,13 @@ lemma qd2 {tm : FinTM2} {L : List (tm.Γ tm.k₀)} {L' : List (tm.Γ tm.k₁)}
  change (((qs qb)^[d]
    (some (entry (eΛ tm.main)), eσ tm.initialState, initS)).2.2 (eK tm.k₁)).filterMap (ev tm.k₁) =
    L' at hres_flt
- have hdT : d ≤ maxDepth * T := hd.trans (Nat.mul_le_mul_left maxDepth hout.steps_le_m)
- obtain ⟨rem, hrem⟩ := Nat.exists_eq_add_of_le hdT
+ have hdT : d ≤ maxDepth * T := hd.trans (𝖁 maxDepth hout.steps_le_m)
+ obtain ⟨rem, hrem⟩ := 𝕳 hdT
  dsimp only
  have hres_eq :
      (qs qb)^[maxDepth * T] (some (entry (eΛ tm.main)), eσ tm.initialState, initS) =
        (qs qb)^[d] (some (entry (eΛ tm.main)), eσ tm.initialState, initS) := by
-   rw [hrem, Nat.add_comm d rem, Function.iterate_add_apply]
+   rw [hrem, 𝔑 d rem, 𝔱]
    rcases hr : (qs qb)^[d] (some (entry (eΛ tm.main)), eσ tm.initialState, initS)
      with ⟨opc, v, S⟩
    rw [hr] at hpc_none; dsimp only at hpc_none; subst hpc_none
@@ -4202,36 +4126,36 @@ lemma qd2 {tm : FinTM2} {L : List (tm.Γ tm.k₀)} {L' : List (tm.Γ tm.k₁)}
  · have hc : (ev tm.k₁ c).isSome := hres_inv tm.k₁ c (by simp [hSk])
    rcases hev : ev tm.k₁ c with _ | x
    · rw [hev] at hc; cases hc
-   · simp only [List.head?_cons, Option.bind_some, List.filterMap_cons_some hev]
+   · simp only [𝔟, 𝕣, 𝔈 hev]
      exact hev
 noncomputable def qfk (tm : FinTM2) : qj tm :=
  let _ := tm.kDecidableEq; let _ := tm.kFin; let _ := tm.ΛFin
  let _ := tm.σFin; let _ := tm.Γk₀Fin
- let eK : tm.K ≃ Fin (Fintype.card tm.K) := Fintype.equivFin tm.K
- let eΛ : tm.Λ ≃ Fin (Fintype.card tm.Λ) := Fintype.equivFin tm.Λ
- let eσ : tm.σ ≃ Fin (Fintype.card tm.σ) := Fintype.equivFin tm.σ
- let eC : q5u tm ≃ Fin (Fintype.card (q5u tm)) := Fintype.equivFin (q5u tm)
- let nK := Fintype.card tm.K; let nΛ := Fintype.card tm.Λ
- let nσ := Fintype.card tm.σ; let C := Fintype.card (q5u tm)
+ let eK : tm.K ≃ Fin (𝒵 tm.K) := 𝓐 tm.K
+ let eΛ : tm.Λ ≃ Fin (𝒵 tm.Λ) := 𝓐 tm.Λ
+ let eσ : tm.σ ≃ Fin (𝒵 tm.σ) := 𝓐 tm.σ
+ let eC : q5u tm ≃ Fin (𝒵 (q5u tm)) := 𝓐 (q5u tm)
+ let nK := 𝒵 tm.K; let nΛ := 𝒵 tm.Λ
+ let nσ := 𝒵 tm.σ; let C := 𝒵 (q5u tm)
  let ev : ∀ k, Fin C → Option (tm.Γ k) := fun k c ↦ q7b tm k (eC.symm c)
  let mUni : Fin nΛ → TM2.Stmt (fun _ : Fin nK ↦ Fin C) (Fin nΛ) (Fin nσ) :=
    fun l ↦ q1h eK eΛ eσ ev (tm.m (eΛ.symm l))
      (fun p ↦ eC (.inr ⟨eΛ.symm l, p.1, p.2⟩))
  let PC := Σ l : Fin nΛ, q1j (mUni l)
- let ePC : PC ≃ Fin (Fintype.card PC) := Fintype.equivFin PC
- let entry : Fin nΛ → Fin (Fintype.card PC) := fun l ↦ ePC ⟨l, .q1m (mUni l)⟩
- let qb : Fin (Fintype.card PC) → q3i (Fin nK) (Fin (Fintype.card PC)) (Fin nσ) (Fin C) :=
+ let ePC : PC ≃ Fin (𝒵 PC) := 𝓐 PC
+ let entry : Fin nΛ → Fin (𝒵 PC) := fun l ↦ ePC ⟨l, .q1m (mUni l)⟩
+ let qb : Fin (𝒵 PC) → q3i (Fin nK) (Fin (𝒵 PC)) (Fin nσ) (Fin C) :=
    fun pc ↦
      let node := ePC.symm pc
      q1s entry (mUni node.1) (fun p ↦ ePC ⟨node.1, p⟩) node.2
- let maxDepth : ℕ := Finset.univ.sup (fun l : Fin nΛ ↦ q2a (mUni l))
+ let maxDepth : ℕ := 𝓈.sup (fun l : Fin nΛ ↦ q2a (mUni l))
  have hDepth_ge : ∀ l : Fin nΛ, q2a (mUni l) ≤ maxDepth := fun l ↦
-   Finset.le_sup (f := fun l' : Fin nΛ ↦ q2a (mUni l')) (Finset.mem_univ l)
+   𝔩 (f := fun l' : Fin nΛ ↦ q2a (mUni l')) (𝒰 l)
  have hDepth_pos : 0 < maxDepth := by
    have h1 := qdp (mUni (eΛ tm.main))
    have h2 := hDepth_ge (eΛ tm.main); omega
  let q54 : tm.Γ tm.k₀ → Fin C := fun a ↦ eC (.inl a)
- { nK := nK, nPC := Fintype.card PC, nσ := nσ, C := C, eK := eK, ev := ev,
+ { nK := nK, nPC := 𝒵 PC, nσ := nσ, C := C, eK := eK, ev := ev,
    q54 := q54,
    qiz := fun a ↦ by simp [ev, q54, q7b],
    qav := fun a b h ↦ by have h' := eC.injective h; cases h'; rfl,
@@ -4248,7 +4172,7 @@ open Turing
 def q1e : ℕ → ℕ
  | 0 => 1
  | 1 => 1
- | n + 2 => Nat.log2 (n + 1) + 1
+ | n + 2 => ċ (n + 1) + 1
 lemma qaj (N : ℕ) : 0 < q1e N := by
  cases N with
  | zero => decide
@@ -4263,7 +4187,7 @@ theorem q6v {N x : ℕ} (hx : x < N) : x < 2 ^ q1e N := by
      decide
    | succ n =>
      dsimp only [q1e]
-     have hlt : n + 1 < 2 ^ (Nat.log2 (n + 1) + 1) := Nat.lt_log2_self
+     have hlt : n + 1 < 2 ^ (ċ (n + 1) + 1) := Nat.lt_log2_self
      omega
 def q2l : {w : ℕ} → (Fin w → Bool) → ℕ
  | 0, _ => 0
@@ -4272,28 +4196,27 @@ def q2l : {w : ℕ} → (Fin w → Bool) → ℕ
 @[simp] lemma qcl {w : ℕ} (f : Fin (w + 1) → Bool) :
    q2l f = (if f 0 then 1 else 0) + 2 * q2l (f ∘ Fin.succ) := rfl
 lemma q6f {w x : ℕ} (hx : x < 2 ^ w) :
-   q2l (fun i : Fin w ↦ Nat.testBit x i.1) = x := by
+   q2l (fun i : Fin w ↦ 𝔔 x i.1) = x := by
  induction w generalizing x with
  | zero =>
    obtain rfl : x = 0 := by omega
    rfl
  | succ w ih =>
    rw [qcl]
-   have htl : ((fun i : Fin (w + 1) ↦ Nat.testBit x i.1) ∘ Fin.succ) =
-       (fun i : Fin w ↦ Nat.testBit (x / 2) i.1) := by
-     funext i; simp [Function.comp_apply, Nat.testBit_div_two]
+   have htl : ((fun i : Fin (w + 1) ↦ 𝔔 x i.1) ∘ Fin.succ) =
+       (fun i : Fin w ↦ 𝔔 (x / 2) i.1) := by
+     funext i; simp [𝒩, Nat.testBit_div_two]
    rw [htl, ih (by rw [pow_succ'] at hx; omega)]
-   have h0 : Nat.testBit x 0 = (x % 2 == 1) := by
-     simp [Nat.testBit, Nat.shiftRight_zero, Nat.one_and_eq_mod_two]
-   change (if Nat.testBit x 0 = true then 1 else 0) + 2 * (x / 2) = x
+   have h0 : 𝔔 x 0 = (x % 2 == 1) := by
+     simp [𝔔, Nat.shiftRight_zero, Nat.one_and_eq_mod_two]
+   change (if 𝔔 x 0 = true then 1 else 0) + 2 * (x / 2) = x
    rw [h0]
    cases hmod : x % 2 with
    | zero => simp; omega
    | succ r =>
      have : r = 0 := by omega
      subst this; simp; omega
-def q2e (N : ℕ) (o : Option (Fin N)) (i : Fin (q1e (N + 1))) : Bool :=
- Nat.testBit (match o with | none => 0 | some x => x.1 + 1) i.1
+def q2e (N : ℕ) (o : Option (Fin N)) (i : Fin (q1e (N + 1))) : Bool := 𝔔 (match o with | none => 0 | some x => x.1 + 1) i.1
 def q9 (N : ℕ) (f : Fin (q1e (N + 1)) → Bool) : Option (Fin N) :=
  match q2l f with
  | 0 => none
@@ -4308,7 +4231,7 @@ lemma q94 (N : ℕ) (f : Fin (q1e (N + 1)) → Bool) :
  cases o with
  | none =>
    have hd : q2l (q2e N none) = 0 :=
-     q6f (q6v (Nat.zero_lt_succ N))
+     q6f (q6v (𝖒 N))
    rw [q94, hd]
  | some x =>
    have hd : q2l (q2e N (some x)) = x.1 + 1 :=
@@ -4317,31 +4240,31 @@ lemma q94 (N : ℕ) (f : Fin (q1e (N + 1)) → Bool) :
 def q3w (nPC nσ : ℕ) (opc : Option (Fin nPC)) (v : Fin nσ)
    (i : Fin (q1e (nPC + 1) + q1e nσ)) : Bool :=
  if h : i.1 < q1e (nPC + 1) then q2e nPC opc ⟨i.1, h⟩
- else Nat.testBit v.1 (i.1 - q1e (nPC + 1))
+ else 𝔔 v.1 (i.1 - q1e (nPC + 1))
 def qn (nPC nσ : ℕ) (f : Fin (q1e (nPC + 1) + q1e nσ) → Bool) :
    Option (Fin nPC) × Option (Fin nσ) :=
- let opc := q9 nPC (fun i ↦ f ⟨i.1, lt_of_lt_of_le i.2 (Nat.le_add_right _ _)⟩)
+ let opc := q9 nPC (fun i ↦ f ⟨i.1, lt_of_lt_of_le i.2 (𝓣 _ _)⟩)
  let vn := q2l (fun i : Fin (q1e nσ) ↦
-   f ⟨q1e (nPC + 1) + i.1, Nat.add_lt_add_left i.2 _⟩)
+   f ⟨q1e (nPC + 1) + i.1, 𝓌 i.2 _⟩)
  (opc, if hv : vn < nσ then some ⟨vn, hv⟩ else none)
 lemma qcj (nPC nσ : ℕ) (f : Fin (q1e (nPC + 1) + q1e nσ) → Bool) :
    qn nPC nσ f =
-     let opc := q9 nPC (fun i ↦ f ⟨i.1, lt_of_lt_of_le i.2 (Nat.le_add_right _ _)⟩)
+     let opc := q9 nPC (fun i ↦ f ⟨i.1, lt_of_lt_of_le i.2 (𝓣 _ _)⟩)
      let vn := q2l (fun i : Fin (q1e nσ) ↦
-       f ⟨q1e (nPC + 1) + i.1, Nat.add_lt_add_left i.2 _⟩)
+       f ⟨q1e (nPC + 1) + i.1, 𝓌 i.2 _⟩)
      (opc, if hv : vn < nσ then some ⟨vn, hv⟩ else none) := rfl
 @[simp] theorem q1y {nPC nσ : ℕ}
    (opc : Option (Fin nPC)) (v : Fin nσ) :
    qn nPC nσ (q3w nPC nσ opc v) = (opc, some v) := by
  have h1 : (fun i : Fin (q1e (nPC + 1)) ↦
-     q3w nPC nσ opc v ⟨i.1, lt_of_lt_of_le i.2 (Nat.le_add_right _ _)⟩) =
+     q3w nPC nσ opc v ⟨i.1, lt_of_lt_of_le i.2 (𝓣 _ _)⟩) =
      q2e nPC opc := by
    funext i; simp [q3w, i.2]
  have h2 : q2l (fun i : Fin (q1e nσ) ↦
-     q3w nPC nσ opc v ⟨q1e (nPC + 1) + i.1, Nat.add_lt_add_left i.2 _⟩) = v.1 := by
+     q3w nPC nσ opc v ⟨q1e (nPC + 1) + i.1, 𝓌 i.2 _⟩) = v.1 := by
    have hf : (fun i : Fin (q1e nσ) ↦
-       q3w nPC nσ opc v ⟨q1e (nPC + 1) + i.1, Nat.add_lt_add_left i.2 _⟩) =
-       (fun i : Fin (q1e nσ) ↦ Nat.testBit v.1 i.1) := by
+       q3w nPC nσ opc v ⟨q1e (nPC + 1) + i.1, 𝓌 i.2 _⟩) =
+       (fun i : Fin (q1e nσ) ↦ 𝔔 v.1 i.1) := by
      funext i
      simp [q3w, show ¬ (q1e (nPC + 1) + i.1 < q1e (nPC + 1)) by omega]
    rw [hf]; exact q6f (q6v v.2)
@@ -4497,9 +4420,9 @@ lemma q7i {tm : FinTM2} (M : qj tm) (inR : Bool → Fin M.C)
 def q2x {tm : FinTM2} (M : qj tm) :
    (Fin (q5 M + q5 M) → Bool) → Bool := fun w ↦
  let prev := q9 M.C
-   fun i ↦ w ⟨i.1, lt_of_lt_of_le i.2 (Nat.le_add_right _ _)⟩
+   fun i ↦ w ⟨i.1, lt_of_lt_of_le i.2 (𝓣 _ _)⟩
  let cur := q9 M.C
-   fun i ↦ w ⟨q5 M + i.1, Nat.add_lt_add_left i.2 _⟩
+   fun i ↦ w ⟨q5 M + i.1, 𝓌 i.2 _⟩
  match prev with
  | none => decide (cur = none)
  | some _ => true
@@ -4507,9 +4430,9 @@ lemma qak {tm : FinTM2} (M : qj tm)
    (w : Fin (q5 M + q5 M) → Bool) :
    q2x M w =
      let prev := q9 M.C
-       fun i ↦ w ⟨i.1, lt_of_lt_of_le i.2 (Nat.le_add_right _ _)⟩
+       fun i ↦ w ⟨i.1, lt_of_lt_of_le i.2 (𝓣 _ _)⟩
      let cur := q9 M.C
-       fun i ↦ w ⟨q5 M + i.1, Nat.add_lt_add_left i.2 _⟩
+       fun i ↦ w ⟨q5 M + i.1, 𝓌 i.2 _⟩
      match prev with
      | none => decide (cur = none)
      | some _ => true := rfl
@@ -4539,9 +4462,9 @@ def q16 {tm : FinTM2} (M : qj tm) (inR : Bool → Fin M.C)
    (max (qd (q35 M inR)).2
      (max (qd (q2x M)).2
        (qd (q30 M q2)).2))
- let b3 := Finset.univ.sup fun k : Fin M.nK ↦ (qd (q22 M k)).2
- let b4 := Finset.univ.sup fun c : Fin M.C ↦ (qd (q1b M (some c))).2
- let b5 := Finset.univ.sup fun p : Fin M.nK × Bool × Bool ↦
+ let b3 := 𝓈.sup fun k : Fin M.nK ↦ (qd (q22 M k)).2
+ let b4 := 𝓈.sup fun c : Fin M.C ↦ (qd (q1b M (some c))).2
+ let b5 := 𝓈.sup fun p : Fin M.nK × Bool × Bool ↦
    (qd (q1o M p.1 p.2.1 p.2.2)).2
  max 1 (max b1 (max b2 (max b3 (max b4 b5))))
 lemma qc5 {tm : FinTM2} (M : qj tm) (inR : Bool → Fin M.C)
@@ -4575,29 +4498,29 @@ lemma qcx {tm : FinTM2} (M : qj tm) (inR : Bool → Fin M.C)
 lemma qes {tm : FinTM2} (M : qj tm) (inR : Bool → Fin M.C)
    (acc : Fin M.C → Bool) (k : Fin M.nK) :
    (qd (q22 M k)).2 ≤ q16 M inR acc :=
- le_trans (Finset.le_sup (f := fun k' ↦ (qd (q22 M k')).2)
-   (Finset.mem_univ k))
+ le_trans (𝔩 (f := fun k' ↦ (qd (q22 M k')).2)
+   (𝒰 k))
    (le_trans (le_max_left _ _) (le_trans (le_max_right _ _)
      (le_trans (le_max_right _ _) (le_max_right _ _))))
 lemma qch {tm : FinTM2} (M : qj tm) (inR : Bool → Fin M.C)
    (acc : Fin M.C → Bool) (c : Fin M.C) :
    (qd (q1b M (some c))).2 ≤ q16 M inR acc :=
- le_trans (Finset.le_sup (f := fun c' ↦ (qd (q1b M (some c'))).2)
-   (Finset.mem_univ c))
+ le_trans (𝔩 (f := fun c' ↦ (qd (q1b M (some c'))).2)
+   (𝒰 c))
    (le_trans (le_max_left _ _) (le_trans (le_max_right _ _)
      (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _)))))
 lemma qeo {tm : FinTM2} (M : qj tm) (inR : Bool → Fin M.C)
    (acc : Fin M.C → Bool) (k : Fin M.nK) (z l : Bool) :
    (qd (q1o M k z l)).2 ≤ q16 M inR acc :=
- le_trans (Finset.le_sup
+ le_trans (𝔩
    (f := fun p : Fin M.nK × Bool × Bool ↦ (qd (q1o M p.1 p.2.1 p.2.2)).2)
-   (Finset.mem_univ (k, z, l)))
+   (𝒰 (k, z, l)))
    (le_trans (le_max_right _ _) (le_trans (le_max_right _ _)
      (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _)))))
 structure qc (tm : FinTM2) where
  M : qj tm
  inR : Bool → Fin M.C
- qbu : Function.Injective inR
+ qbu : 𝓊 inR
  q2 : Fin M.C → Bool
  qx : List (Fin M.C)
  Q : ℕ
@@ -4624,31 +4547,31 @@ lemma q7w (t k j b : ℕ) :
 lemma qhs {t b : ℕ} (ht : t ≤ P.T) (hb : b < q4 P.M) :
    P.q4e t b < P.qf := by
  have h1 : q4 P.M ≤ P.qo := by dsimp only [qo]; omega
- have h2 : t * P.qo + b < (t + 1) * P.qo := by rw [Nat.add_one_mul]; omega
- exact lt_of_lt_of_le h2 (Nat.mul_le_mul_right _ (Nat.succ_le_succ ht))
+ have h2 : t * P.qo + b < (t + 1) * P.qo := by rw [𝔒]; omega
+ exact lt_of_lt_of_le h2 (𝓛 _ (𝕩 ht))
 lemma qhh {t b : ℕ} (ht : t ≤ P.T) (hb : b < q5 P.M) :
    P.q8g t b < P.qf := by
  have h1 : q4 P.M + q5 P.M ≤ P.qo := by dsimp only [qo]; omega
  have h2 : t * P.qo + q4 P.M + b < (t + 1) * P.qo := by
-   rw [Nat.add_one_mul]; omega
- exact lt_of_lt_of_le h2 (Nat.mul_le_mul_right _ (Nat.succ_le_succ ht))
+   rw [𝔒]; omega
+ exact lt_of_lt_of_le h2 (𝓛 _ (𝕩 ht))
 lemma qeh {t k j b : ℕ} (ht : t ≤ P.T) (hk : k < P.M.nK) (hj : j < P.S)
    (hb : b < q5 P.M) : P.q2m t k j b < P.qf := by
  have hkj : k * P.S + j < P.M.nK * P.S := by
-   calc k * P.S + j < k * P.S + P.S := Nat.add_lt_add_left hj _
-     _ = (k + 1) * P.S := by rw [Nat.succ_mul]
-     _ ≤ P.M.nK * P.S := Nat.mul_le_mul_right _ hk
+   calc k * P.S + j < k * P.S + P.S := 𝓌 hj _
+     _ = (k + 1) * P.S := by rw [𝔇]
+     _ ≤ P.M.nK * P.S := 𝓛 _ hk
  have hkjb : (k * P.S + j) * q5 P.M + b < P.M.nK * P.S * q5 P.M := by
    calc (k * P.S + j) * q5 P.M + b
-       < (k * P.S + j) * q5 P.M + q5 P.M := Nat.add_lt_add_left hb _
-     _ = (k * P.S + j + 1) * q5 P.M := by rw [Nat.succ_mul]
-     _ ≤ P.M.nK * P.S * q5 P.M := Nat.mul_le_mul_right _ hkj
+       < (k * P.S + j) * q5 P.M + q5 P.M := 𝓌 hb _
+     _ = (k * P.S + j + 1) * q5 P.M := by rw [𝔇]
+     _ ≤ P.M.nK * P.S * q5 P.M := 𝓛 _ hkj
  have hrow : q4 P.M + q5 P.M + ((k * P.S + j) * q5 P.M + b) <
      P.qo := by
    dsimp only [qo]; omega
  have h2 : P.q2m t k j b < (t + 1) * P.qo := by
-   dsimp only [q2m]; rw [Nat.add_one_mul]; omega
- exact lt_of_lt_of_le h2 (Nat.mul_le_mul_right _ (Nat.succ_le_succ ht))
+   dsimp only [q2m]; rw [𝔒]; omega
+ exact lt_of_lt_of_le h2 (𝓛 _ (𝕩 ht))
 def qz (t : ℕ) (ht : t ≤ P.T) (i : Fin (q4 P.M)) : Fin P.qf :=
  ⟨P.q4e t i.1, P.qhs ht i.2⟩
 @[simp]
@@ -4683,23 +4606,23 @@ lemma qjp {m₁ m₂ N : ℕ} (u : Fin m₁ → Fin N) (v : Fin m₂ → Fin N)
  dsimp only [q1t]; split_ifs <;> rfl
 lemma q8h {α : Type*} {m₁ m₂ N : ℕ} (base : Fin N → α)
    (u : Fin m₁ → Fin N) (v : Fin m₂ → Fin N) (i : Fin m₁) :
-   (base ∘ q1t u v) ⟨i.1, lt_of_lt_of_le i.2 (Nat.le_add_right _ _)⟩ = base (u i) := by
- simp [Function.comp_apply, q1t, i.2]
+   (base ∘ q1t u v) ⟨i.1, lt_of_lt_of_le i.2 (𝓣 _ _)⟩ = base (u i) := by
+ simp [𝒩, q1t, i.2]
 lemma q7z {α : Type*} {m₁ m₂ N : ℕ} (base : Fin N → α)
    (u : Fin m₁ → Fin N) (v : Fin m₂ → Fin N) (i : Fin m₂) :
-   (base ∘ q1t u v) ⟨m₁ + i.1, Nat.add_lt_add_left i.2 _⟩ = base (v i) := by
- simp [Function.comp_apply, q1t, show ¬ (m₁ + i.1 < m₁) by omega]
+   (base ∘ q1t u v) ⟨m₁ + i.1, 𝓌 i.2 _⟩ = base (v i) := by
+ simp [𝒩, q1t, show ¬ (m₁ + i.1 < m₁) by omega]
 def q2k (t : ℕ) (ht : t < P.T) :
    Fin (2 * q4 P.M + q5 P.M) → Fin P.qf := fun i ↦
- if h1 : i.1 < q4 P.M then P.qz t (Nat.le_of_lt ht) ⟨i.1, h1⟩
+ if h1 : i.1 < q4 P.M then P.qz t (𝒽 ht) ⟨i.1, h1⟩
  else if h2 : i.1 < q4 P.M + q5 P.M then
-   P.q3d t (Nat.le_of_lt ht) ⟨i.1 - q4 P.M, by omega⟩
+   P.q3d t (𝒽 ht) ⟨i.1 - q4 P.M, by omega⟩
  else P.qz (t + 1) ht ⟨i.1 - (q4 P.M + q5 P.M), by omega⟩
 lemma q7v (t : ℕ) (ht : t < P.T) (i : Fin (2 * q4 P.M + q5 P.M)) :
    P.q2k t ht i =
-     if h1 : i.1 < q4 P.M then P.qz t (Nat.le_of_lt ht) ⟨i.1, h1⟩
+     if h1 : i.1 < q4 P.M then P.qz t (𝒽 ht) ⟨i.1, h1⟩
      else if h2 : i.1 < q4 P.M + q5 P.M then
-       P.q3d t (Nat.le_of_lt ht) ⟨i.1 - q4 P.M, by omega⟩
+       P.q3d t (𝒽 ht) ⟨i.1 - q4 P.M, by omega⟩
      else P.qz (t + 1) ht ⟨i.1 - (q4 P.M + q5 P.M), by omega⟩ := rfl
 @[simp]
 lemma qd4 (t : ℕ) (ht : t < P.T) (i : Fin (2 * q4 P.M + q5 P.M)) :
@@ -4731,7 +4654,7 @@ lemma qcb (t : ℕ) (ht : t ≤ P.T) (k : Fin P.M.nK)
  dsimp only [q26, qz, q3d, ql]; split_ifs <;> rfl
 def q1r (t : ℕ) (ht : t < P.T) (k : Fin P.M.nK) (j : ℕ) (hj : j < P.S) :
    Fin (q4 P.M + 4 * q5 P.M) → Fin P.qf := fun i ↦
- let ht0 := Nat.le_of_lt ht
+ let ht0 := 𝒽 ht
  let jLeft := j - 1
  let jRight := if j + 1 < P.S then j + 1 else j
  have hjL : jLeft < P.S := by omega
@@ -4747,7 +4670,7 @@ def q1r (t : ℕ) (ht : t < P.T) (k : Fin P.M.nK) (j : ℕ) (hj : j < P.S) :
 lemma q52 (t : ℕ) (ht : t < P.T) (k : Fin P.M.nK) (j : ℕ) (hj : j < P.S)
    (i : Fin (q4 P.M + 4 * q5 P.M)) :
    P.q1r t ht k j hj i =
-     let ht0 := Nat.le_of_lt ht
+     let ht0 := 𝒽 ht
      let jLeft := j - 1
      let jRight := if j + 1 < P.S then j + 1 else j
      have hjL : jLeft < P.S := by omega
@@ -4776,7 +4699,7 @@ lemma qd1 (t : ℕ) (ht : t < P.T) (k : Fin P.M.nK) (j : ℕ) (hj : j < P.S)
      else P.q2m (t + 1) k.1 j (i.1 - (q4 P.M + 3 * q5 P.M)) := by
  dsimp only [q1r, qz, ql]; split_ifs <;> rfl
 def q1g (k : Fin P.M.nK) (j : ℕ) (hj : j < P.S) : q3x P.qf :=
- let w := P.ql 0 (Nat.zero_le _) k j hj
+ let w := P.ql 0 (𝒱 _) k j hj
  if k = P.M.eK tm.k₀ then
    if hj_in : j < P.qx.length then
      ⟨q5 P.M, q1b P.M (some (P.qx[j]'hj_in)), w⟩
@@ -4788,7 +4711,7 @@ def q1g (k : Fin P.M.nK) (j : ℕ) (hj : j < P.S) : q3x P.qf :=
    ⟨q5 P.M, q1b P.M none, w⟩
 lemma q3e (k : Fin P.M.nK) (j : ℕ) (hj : j < P.S) :
    P.q1g k j hj =
-     let w := P.ql 0 (Nat.zero_le _) k j hj
+     let w := P.ql 0 (𝒱 _) k j hj
      if k = P.M.eK tm.k₀ then
        if hj_in : j < P.qx.length then
          ⟨q5 P.M, q1b P.M (some (P.qx[j]'hj_in)), w⟩
@@ -4802,53 +4725,53 @@ def q3c (r : ℕ) (hr : r + 1 < P.Q) : q3x P.qf :=
  have hj0 : P.qx.length + r < P.S := by have := P.hS; omega
  have hj1 : P.qx.length + (r + 1) < P.S := by have := P.hS; omega
  ⟨q5 P.M + q5 P.M, q2x P.M,
-   q1t (P.ql 0 (Nat.zero_le _) (P.M.eK tm.k₀) (P.qx.length + r) hj0)
-     (P.ql 0 (Nat.zero_le _) (P.M.eK tm.k₀) (P.qx.length + (r + 1)) hj1)⟩
+   q1t (P.ql 0 (𝒱 _) (P.M.eK tm.k₀) (P.qx.length + r) hj0)
+     (P.ql 0 (𝒱 _) (P.M.eK tm.k₀) (P.qx.length + (r + 1)) hj1)⟩
 lemma q60 (r : ℕ) (hr : r + 1 < P.Q) :
    P.q3c r hr =
      ⟨q5 P.M + q5 P.M, q2x P.M,
-       q1t (P.ql 0 (Nat.zero_le _) (P.M.eK tm.k₀) (P.qx.length + r)
+       q1t (P.ql 0 (𝒱 _) (P.M.eK tm.k₀) (P.qx.length + r)
          (by have := P.hS; omega))
-         (P.ql 0 (Nat.zero_le _) (P.M.eK tm.k₀) (P.qx.length + (r + 1))
+         (P.ql 0 (𝒱 _) (P.M.eK tm.k₀) (P.qx.length + (r + 1))
            (by have := P.hS; omega))⟩ := rfl
 def q32 (t : ℕ) (ht : t < P.T) : List (q3x P.qf) :=
  (⟨2 * q4 P.M + q5 P.M, q3s P.M,
      P.q2k t ht⟩ : q3x P.qf) ::
-   ((List.finRange P.M.nK).map fun k ↦
+   ((𝒦 P.M.nK).map fun k ↦
      (⟨q4 P.M + 2 * q5 P.M, q22 P.M k,
-       P.q26 t (Nat.le_of_lt ht) k⟩ : q3x P.qf)) ++
-   ((List.finRange P.M.nK).flatMap fun k ↦
-     (List.finRange P.S).map fun j ↦
+       P.q26 t (𝒽 ht) k⟩ : q3x P.qf)) ++
+   ((𝒦 P.M.nK).flatMap fun k ↦
+     (𝒦 P.S).map fun j ↦
        (⟨q4 P.M + 4 * q5 P.M, q1o P.M k (j.1 == 0) (j.1 + 1 == P.S),
          P.q1r t ht k j.1 j.2⟩ : q3x P.qf))
 lemma q3p (t : ℕ) (ht : t < P.T) :
    P.q32 t ht =
      (⟨2 * q4 P.M + q5 P.M, q3s P.M,
          P.q2k t ht⟩ : q3x P.qf) ::
-       ((List.finRange P.M.nK).map fun k ↦
+       ((𝒦 P.M.nK).map fun k ↦
          (⟨q4 P.M + 2 * q5 P.M, q22 P.M k,
-           P.q26 t (Nat.le_of_lt ht) k⟩ : q3x P.qf)) ++
-       ((List.finRange P.M.nK).flatMap fun k ↦
-         (List.finRange P.S).map fun j ↦
+           P.q26 t (𝒽 ht) k⟩ : q3x P.qf)) ++
+       ((𝒦 P.M.nK).flatMap fun k ↦
+         (𝒦 P.S).map fun j ↦
            (⟨q4 P.M + 4 * q5 P.M, q1o P.M k (j.1 == 0) (j.1 + 1 == P.S),
              P.q1r t ht k j.1 j.2⟩ : q3x P.qf)) := rfl
 def q3k : List (q3x P.qf) :=
- [⟨q4 P.M, q2y P.M, P.qz 0 (Nat.zero_le _)⟩] ++
- ((List.finRange P.M.nK).flatMap fun k ↦
-   (List.finRange P.S).map fun j ↦ P.q1g k j.1 j.2) ++
- ((List.finRange (P.Q - 1)).pmap (fun r hr ↦ P.q3c r.1 hr)
+ [⟨q4 P.M, q2y P.M, P.qz 0 (𝒱 _)⟩] ++
+ ((𝒦 P.M.nK).flatMap fun k ↦
+   (𝒦 P.S).map fun j ↦ P.q1g k j.1 j.2) ++
+ ((𝒦 (P.Q - 1)).pmap (fun r hr ↦ P.q3c r.1 hr)
    fun r _ ↦ by have := r.2; omega) ++
- ((List.finRange P.T).flatMap fun t ↦ P.q32 t.1 t.2) ++
+ ((𝒦 P.T).flatMap fun t ↦ P.q32 t.1 t.2) ++
  [⟨q4 P.M + q5 P.M, q30 P.M P.q2,
    q1t (P.qz P.T le_rfl) (P.ql P.T le_rfl (P.M.eK tm.k₁) 0 P.q83)⟩]
 lemma q2q :
    P.q3k =
-     [⟨q4 P.M, q2y P.M, P.qz 0 (Nat.zero_le _)⟩] ++
-     ((List.finRange P.M.nK).flatMap fun k ↦
-       (List.finRange P.S).map fun j ↦ P.q1g k j.1 j.2) ++
-     ((List.finRange (P.Q - 1)).pmap (fun r hr ↦ P.q3c r.1 hr)
+     [⟨q4 P.M, q2y P.M, P.qz 0 (𝒱 _)⟩] ++
+     ((𝒦 P.M.nK).flatMap fun k ↦
+       (𝒦 P.S).map fun j ↦ P.q1g k j.1 j.2) ++
+     ((𝒦 (P.Q - 1)).pmap (fun r hr ↦ P.q3c r.1 hr)
        fun r _ ↦ by have := r.2; omega) ++
-     ((List.finRange P.T).flatMap fun t ↦ P.q32 t.1 t.2) ++
+     ((𝒦 P.T).flatMap fun t ↦ P.q32 t.1 t.2) ++
      [⟨q4 P.M + q5 P.M, q30 P.M P.q2,
        q1t (P.qz P.T le_rfl)
          (P.ql P.T le_rfl (P.M.eK tm.k₁) 0 P.q83)⟩] := rfl
@@ -4856,8 +4779,7 @@ theorem q8n :
    ∀ g ∈ P.q3k,
      (qd g.2.1).2 ≤ q16 P.M P.inR P.q2 := by
  intro g hg
- simp only [q3k, List.mem_append, List.mem_singleton, List.mem_flatMap,
-   List.mem_finRange, true_and, List.mem_map, List.mem_pmap] at hg
+ simp only [q3k, 𝓪, 𝓿, 𝓲, 𝓔, true_and, 𝓭, 𝔙] at hg
  rcases hg with (((rfl | ⟨k, j, rfl⟩) | ⟨r, hr, rfl⟩) | ⟨t, hg⟩) | rfl
  · exact qc5 P.M P.inR P.q2
  · dsimp only [q1g]
@@ -4871,8 +4793,7 @@ theorem q8n :
        · rw [if_neg h2]; exact q9r P.M P.inR P.q2
    · rw [if_neg hk]; exact q9r P.M P.inR P.q2
  · exact qaq P.M P.inR P.q2
- · simp only [q32, List.cons_append, List.mem_cons, List.mem_append, List.mem_map,
-     List.mem_finRange, true_and, List.mem_flatMap] at hg
+ · simp only [q32, 𝓽, 𝓰, 𝓪, 𝓭, 𝓔, true_and, 𝓲] at hg
    rcases hg with rfl | ⟨k, rfl⟩ | ⟨k, j, rfl⟩
    · exact qel P.M P.inR P.q2
    · exact qes P.M P.inR P.q2 k
@@ -4924,7 +4845,7 @@ lemma q8q {K PC σ Sym : Type} [DecidableEq K]
        have htail : L.tail[j]? = L[j + 1]? := by cases L <;> simp
        rw [htail]
        by_cases hjS : j + 1 = S
-       · rw [if_pos hjS]; exact List.getElem?_eq_none (by omega)
+       · rw [if_pos hjS]; exact 𝔂 (by omega)
        · rw [if_neg hjS]
      · simp [hk]
    | peek _ _ _ | load _ _ | branch _ _ _ | goto _ | halt => rfl
@@ -4935,10 +4856,10 @@ lemma q4i (base : Fin P.qf → Bool)
      | none => decide (q9 P.M.C (base ∘ v) = none)
      | some _ => true := by
  have h0 : (fun i : Fin (q5 P.M) ↦
-     (base ∘ q1t u v) ⟨i.1, lt_of_lt_of_le i.2 (Nat.le_add_right _ _)⟩) = base ∘ u :=
+     (base ∘ q1t u v) ⟨i.1, lt_of_lt_of_le i.2 (𝓣 _ _)⟩) = base ∘ u :=
    funext fun i ↦ q8h base u v i
  have h1 : (fun i : Fin (q5 P.M) ↦
-     (base ∘ q1t u v) ⟨q5 P.M + i.1, Nat.add_lt_add_left i.2 _⟩) = base ∘ v :=
+     (base ∘ q1t u v) ⟨q5 P.M + i.1, 𝓌 i.2 _⟩) = base ∘ v :=
    funext fun i ↦ q7z base u v i
  rw [qak, h0, h1]; simp only
  cases q9 P.M.C (base ∘ u) <;> rfl
@@ -4952,10 +4873,10 @@ lemma q5g (base : Fin P.qf → Bool)
      | none, some _, some sym => P.q2 sym
      | _, _, _ => false := by
  have h0 : (fun i : Fin (q4 P.M) ↦
-     (base ∘ q1t u v) ⟨i.1, lt_of_lt_of_le i.2 (Nat.le_add_right _ _)⟩) = base ∘ u :=
+     (base ∘ q1t u v) ⟨i.1, lt_of_lt_of_le i.2 (𝓣 _ _)⟩) = base ∘ u :=
    funext fun i ↦ q8h base u v i
  have h1 : (fun i : Fin (q5 P.M) ↦
-     (base ∘ q1t u v) ⟨q4 P.M + i.1, Nat.add_lt_add_left i.2 _⟩) = base ∘ v :=
+     (base ∘ q1t u v) ⟨q4 P.M + i.1, 𝓌 i.2 _⟩) = base ∘ v :=
    funext fun i ↦ q7z base u v i
  rw [qci, h0, h1]; simp only
  rcases qn P.M.nPC P.M.nσ (base ∘ u) with ⟨_ | _, _ | _⟩ <;>
@@ -4963,8 +4884,8 @@ lemma q5g (base : Fin P.qf → Bool)
 lemma q5i (base : Fin P.qf → Bool)
    (t : ℕ) (ht : t < P.T) :
    q3s P.M (base ∘ P.q2k t ht) =
-     let c0 := qn P.M.nPC P.M.nσ (base ∘ P.qz t (Nat.le_of_lt ht))
-     let hs := q9 P.M.C (base ∘ P.q3d t (Nat.le_of_lt ht))
+     let c0 := qn P.M.nPC P.M.nσ (base ∘ P.qz t (𝒽 ht))
+     let hs := q9 P.M.C (base ∘ P.q3d t (𝒽 ht))
      let c1 := qn P.M.nPC P.M.nσ (base ∘ P.qz (t + 1) ht)
      match c0.2, c1.2 with
      | some v0, some v1 =>
@@ -4973,23 +4894,23 @@ lemma q5i (base : Fin P.qf → Bool)
      | _, _ => false := by
  have h0 : (fun i : Fin (q4 P.M) ↦
      (base ∘ P.q2k t ht) ⟨i.1, by have := i.2; omega⟩) =
-     base ∘ P.qz t (Nat.le_of_lt ht) := by
-   funext i; simp only [Function.comp_apply, q7v]; rw [dif_pos i.2]
+     base ∘ P.qz t (𝒽 ht) := by
+   funext i; simp only [𝒩, q7v]; rw [dif_pos i.2]
  have h1 : (fun i : Fin (q5 P.M) ↦
      (base ∘ P.q2k t ht) ⟨q4 P.M + i.1, by have := i.2; omega⟩) =
-     base ∘ P.q3d t (Nat.le_of_lt ht) := by
-   funext i; simp only [Function.comp_apply, q7v]
+     base ∘ P.q3d t (𝒽 ht) := by
+   funext i; simp only [𝒩, q7v]
    rw [dif_neg (by omega), dif_pos (by omega)]
    exact congrArg (base ∘ P.q3d t _) (Fin.ext (by simp))
  have h2 : (fun i : Fin (q4 P.M) ↦
      (base ∘ P.q2k t ht)
        ⟨q4 P.M + q5 P.M + i.1, by have := i.2; omega⟩) =
      base ∘ P.qz (t + 1) ht := by
-   funext i; simp only [Function.comp_apply, q7v]
+   funext i; simp only [𝒩, q7v]
    rw [dif_neg (by omega), dif_neg (by omega)]
    exact congrArg (base ∘ P.qz (t + 1) ht) (Fin.ext (by dsimp only; omega))
  rw [qdf, h0, h1, h2]; simp only
- rcases qn P.M.nPC P.M.nσ (base ∘ P.qz t (Nat.le_of_lt ht)) with ⟨_, _ | _⟩ <;>
+ rcases qn P.M.nPC P.M.nσ (base ∘ P.qz t (𝒽 ht)) with ⟨_, _ | _⟩ <;>
    rcases qn P.M.nPC P.M.nσ (base ∘ P.qz (t + 1) ht) with ⟨_, _ | _⟩ <;> rfl
 lemma q5e (base : Fin P.qf → Bool)
    (t : ℕ) (ht : t ≤ P.T) (k : Fin P.M.nK) :
@@ -5007,18 +4928,18 @@ lemma q5e (base : Fin P.qf → Bool)
  have h0 : (fun i : Fin (q4 P.M) ↦
      (base ∘ P.q26 t ht k) ⟨i.1, by have := i.2; omega⟩) =
      base ∘ P.qz t ht := by
-   funext i; simp only [Function.comp_apply, q75]; rw [dif_pos i.2]
+   funext i; simp only [𝒩, q75]; rw [dif_pos i.2]
  have h1 : (fun i : Fin (q5 P.M) ↦
      (base ∘ P.q26 t ht k) ⟨q4 P.M + i.1, by have := i.2; omega⟩) =
      base ∘ P.q3d t ht := by
-   funext i; simp only [Function.comp_apply, q75]
+   funext i; simp only [𝒩, q75]
    rw [dif_neg (by omega), dif_pos (by omega)]
    exact congrArg (base ∘ P.q3d t ht) (Fin.ext (by simp))
  have h2 : (fun i : Fin (q5 P.M) ↦
      (base ∘ P.q26 t ht k)
        ⟨q4 P.M + q5 P.M + i.1, by have := i.2; omega⟩) =
      base ∘ P.ql t ht k 0 P.q83 := by
-   funext i; simp only [Function.comp_apply, q75]
+   funext i; simp only [𝒩, q75]
    rw [dif_neg (by omega), dif_neg (by omega)]
    exact congrArg (base ∘ P.ql t ht k 0 P.q83) (Fin.ext (by dsimp only; omega))
  rw [qe2, h0, h1, h2]; simp only
@@ -5030,12 +4951,12 @@ lemma q5e (base : Fin P.qf → Bool)
 lemma q5j (base : Fin P.qf → Bool)
    (t : ℕ) (ht : t < P.T) (k : Fin P.M.nK) (j : ℕ) (hj : j < P.S) :
    q1o P.M k (j == 0) (j + 1 == P.S) (base ∘ P.q1r t ht k j hj) =
-     let c0 := qn P.M.nPC P.M.nσ (base ∘ P.qz t (Nat.le_of_lt ht))
+     let c0 := qn P.M.nPC P.M.nσ (base ∘ P.qz t (𝒽 ht))
      let left := q9 P.M.C
-       (base ∘ P.ql t (Nat.le_of_lt ht) k (j - 1) (by omega))
-     let cur := q9 P.M.C (base ∘ P.ql t (Nat.le_of_lt ht) k j hj)
+       (base ∘ P.ql t (𝒽 ht) k (j - 1) (by omega))
+     let cur := q9 P.M.C (base ∘ P.ql t (𝒽 ht) k j hj)
      let right := q9 P.M.C
-       (base ∘ P.ql t (Nat.le_of_lt ht) k
+       (base ∘ P.ql t (𝒽 ht) k
          (if j + 1 < P.S then j + 1 else j) (by split_ifs <;> omega))
      let next := q9 P.M.C (base ∘ P.ql (t + 1) ht k j hj)
      match c0.1, c0.2 with
@@ -5052,27 +4973,27 @@ lemma q5j (base : Fin P.qf → Bool)
      | _, _ => false := by
  have h0 : (fun i : Fin (q4 P.M) ↦
      (base ∘ P.q1r t ht k j hj) ⟨i.1, by have := i.2; omega⟩) =
-     base ∘ P.qz t (Nat.le_of_lt ht) := by
-   funext i; simp only [Function.comp_apply, q52]; rw [dif_pos i.2]
+     base ∘ P.qz t (𝒽 ht) := by
+   funext i; simp only [𝒩, q52]; rw [dif_pos i.2]
  have h1 : (fun i : Fin (q5 P.M) ↦
      (base ∘ P.q1r t ht k j hj) ⟨q4 P.M + i.1, by have := i.2; omega⟩) =
-     base ∘ P.ql t (Nat.le_of_lt ht) k (j - 1) (by omega) := by
-   funext i; simp only [Function.comp_apply, q52]
+     base ∘ P.ql t (𝒽 ht) k (j - 1) (by omega) := by
+   funext i; simp only [𝒩, q52]
    rw [dif_neg (by omega), dif_pos (by omega)]
    exact congrArg (base ∘ P.ql t _ k (j - 1) _) (Fin.ext (by simp))
  have h2 : (fun i : Fin (q5 P.M) ↦
      (base ∘ P.q1r t ht k j hj)
        ⟨q4 P.M + q5 P.M + i.1, by have := i.2; omega⟩) =
-     base ∘ P.ql t (Nat.le_of_lt ht) k j hj := by
-   funext i; simp only [Function.comp_apply, q52]
+     base ∘ P.ql t (𝒽 ht) k j hj := by
+   funext i; simp only [𝒩, q52]
    rw [dif_neg (by omega), dif_neg (by omega), dif_pos (by omega)]
    exact congrArg (base ∘ P.ql t _ k j hj) (Fin.ext (by dsimp only; omega))
  have h3 : (fun i : Fin (q5 P.M) ↦
      (base ∘ P.q1r t ht k j hj)
        ⟨q4 P.M + 2 * q5 P.M + i.1, by have := i.2; omega⟩) =
-     base ∘ P.ql t (Nat.le_of_lt ht) k (if j + 1 < P.S then j + 1 else j)
+     base ∘ P.ql t (𝒽 ht) k (if j + 1 < P.S then j + 1 else j)
        (by split_ifs <;> omega) := by
-   funext i; simp only [Function.comp_apply, q52]
+   funext i; simp only [𝒩, q52]
    rw [dif_neg (by omega), dif_neg (by omega), dif_neg (by omega),
      dif_pos (by omega)]
    exact congrArg (base ∘ P.ql t _ k _ _) (Fin.ext (by dsimp only; omega))
@@ -5080,51 +5001,51 @@ lemma q5j (base : Fin P.qf → Bool)
      (base ∘ P.q1r t ht k j hj)
        ⟨q4 P.M + 3 * q5 P.M + i.1, by have := i.2; omega⟩) =
      base ∘ P.ql (t + 1) ht k j hj := by
-   funext i; simp only [Function.comp_apply, q52]
+   funext i; simp only [𝒩, q52]
    rw [dif_neg (by omega), dif_neg (by omega), dif_neg (by omega),
      dif_neg (by omega)]
    exact congrArg (base ∘ P.ql (t + 1) ht k j hj) (Fin.ext (by simp))
  rw [qdq, h0, h1, h2, h3, h4]; simp only
- rcases qn P.M.nPC P.M.nσ (base ∘ P.qz t (Nat.le_of_lt ht)) with ⟨_ | pc, _ | _⟩
+ rcases qn P.M.nPC P.M.nσ (base ∘ P.qz t (𝒽 ht)) with ⟨_ | pc, _ | _⟩
  · rfl
  · rfl
  · rfl
  · dsimp only; cases P.M.qb pc <;> rfl
 lemma q8b {Q : ℕ} (f : ℕ → Option Bool)
    (hmono : ∀ r, r + 1 < Q → f r = none → f (r + 1) = none) :
-   ∀ r < Q, ((List.range Q).filterMap f)[r]? = f r := by
+   ∀ r < Q, ((𝒞 Q).filterMap f)[r]? = f r := by
  have hall_none : ∀ a b, a ≤ b → b < Q → f a = none → f b = none := by
    intro a b hab hb ha
-   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab; clear hab
+   obtain ⟨d, rfl⟩ := 𝕳 hab; clear hab
    induction d with
    | zero => exact ha
    | succ d ih => exact hmono (a + d) (by omega) (ih (by omega))
  have hflt_len : ∀ m, (∀ i < m, (f i).isSome = true) →
-     ((List.range m).filterMap f).length = m := by
+     ((𝒞 m).filterMap f).length = m := by
    intro m; induction m with
    | zero => intro _; rfl
    | succ m' ihm =>
      intro hm'
-     rw [List.range_succ, List.filterMap_append]
-     have hs' := hm' m' (Nat.lt_succ_self m')
+     rw [𝓎, 𝓯]
+     have hs' := hm' m' (𝔬 m')
      rcases hfm' : f m' with _ | bm'
      · rw [hfm'] at hs'; cases hs'
      · simp [hfm', ihm (fun i hi ↦ hm' i (by omega))]
  have hflt_prefix : ∀ m ≤ Q, (∀ i < m, (f i).isSome = true) →
-     ∀ r < m, ((List.range m).filterMap f)[r]? = f r := by
+     ∀ r < m, ((𝒞 m).filterMap f)[r]? = f r := by
    intro m _ hall; induction m with
    | zero => intro r hr; omega
    | succ m ih =>
-     intro r hr; rw [List.range_succ, List.filterMap_append]
+     intro r hr; rw [𝓎, 𝓯]
      rcases hfm : f m with _ | bm
-     · have hs := hall m (Nat.lt_succ_self m); rw [hfm] at hs; cases hs
+     · have hs := hall m (𝔬 m); rw [hfm] at hs; cases hs
      · have hlen_m := hflt_len m (fun i hi ↦ hall i (by omega))
-       simp only [List.filterMap_cons_some hfm, List.filterMap_nil]
+       simp only [𝔈 hfm, 𝔴]
        by_cases hrm : r < m
-       · rw [List.getElem?_append_left (by omega)]
+       · rw [𝓗 (by omega)]
          exact ih (by omega) (fun i hi ↦ hall i (by omega)) r hrm
        · obtain rfl : r = m := by omega
-         rw [List.getElem?_append_right (by omega), hlen_m, Nat.sub_self, hfm]; rfl
+         rw [𝓍 (by omega), hlen_m, Nat.sub_self, hfm]; rfl
  by_cases hall : ∀ i < Q, (f i).isSome = true
  · exact hflt_prefix Q le_rfl hall
  · push Not at hall
@@ -5141,49 +5062,47 @@ lemma q8b {Q : ℕ} (f : ℕ → Option Bool)
      rcases hfi : f i with _ | _
      · exact (Nat.find_min hex hi ⟨lt_trans hi hm_spec.1, hfi⟩).elim
      · rfl
-   have hpost_nil : ((List.range Q).drop m).filterMap f = [] := by
-     rw [List.filterMap_eq_nil_iff]
+   have hpost_nil : ((𝒞 Q).drop m).filterMap f = [] := by
+     rw [ş]
      intro x hx
-     have hlt : x < Q := List.mem_range.mp (List.mem_of_mem_drop hx)
+     have hlt : x < Q := 𝒷.mp (Ł hx)
      by_cases hxm : m ≤ x
      · exact hall_none m x hxm hlt hm_spec.2
      · exfalso
-       have hdrop : List.drop m (List.range Q) = (List.range (Q - m)).map (m + ·) := by
-         have hsplit : List.range Q = List.range m ++ (List.range (Q - m)).map (m + ·) := by
+       have hdrop : List.drop m (𝒞 Q) = (𝒞 (Q - m)).map (m + ·) := by
+         have hsplit : 𝒞 Q = 𝒞 m ++ (𝒞 (Q - m)).map (m + ·) := by
            have h1 : m + (Q - m) = Q := by omega
            conv_lhs => rw [← h1]
            clear h1
            induction (Q - m) with
            | zero => simp
            | succ d ih =>
-             rw [Nat.add_succ, List.range_succ, ih, List.range_succ,
-               List.map_append, List.map_singleton, List.append_assoc]
-         rw [hsplit, List.drop_left' (List.length_range (n := m))]
+             rw [Nat.add_succ, 𝓎, ih, 𝓎, 𝓓, Ń, 𝒴]
+         rw [hsplit, 𝖓 (𝓹 (n := m))]
        rw [hdrop] at hx
-       rcases List.mem_map.mp hx with ⟨_, _, rfl⟩; omega
-   have hw_split : (List.range Q).filterMap f = (List.range m).filterMap f := by
-     rw [← List.take_append_drop m (List.range Q), List.filterMap_append, hpost_nil,
-       List.append_nil, List.take_range, min_eq_left (by omega)]
+       rcases 𝓭.mp hx with ⟨_, _, rfl⟩; omega
+   have hw_split : (𝒞 Q).filterMap f = (𝒞 m).filterMap f := by
+     rw [← 𝕐 m (𝒞 Q), 𝓯, hpost_nil, 𝓏, ĺ, min_eq_left (by omega)]
    intro r hr; rw [hw_split]
    by_cases hrm : r < m
    · exact hflt_prefix m (by omega) hm_min r hrm
    · rw [hall_none m r (by omega) hr hm_spec.2]
-     exact List.getElem?_eq_none ((List.length_filterMap_le _ _).trans (by simp; omega))
+     exact 𝔂 ((𝔜 _ _).trans (by simp; omega))
 lemma qcd (base : Fin P.qf → Bool)
    (t : ℕ) (ht0 : t < P.T)
    (h_step : ∀ g ∈ P.q32 t ht0, g.2.1 (base ∘ g.2.2) = true)
    (cfg : q2v (Fin P.M.nK) (Fin P.M.nPC) (Fin P.M.nσ) (Fin P.M.C))
    (hlen_t : ∀ k : Fin P.M.nK, (cfg.2.2 k).length < P.S)
-   (hctrl_t : qn P.M.nPC P.M.nσ (base ∘ P.qz t (Nat.le_of_lt ht0)) =
+   (hctrl_t : qn P.M.nPC P.M.nσ (base ∘ P.qz t (𝒽 ht0)) =
      (cfg.1, some cfg.2.1))
    (hcell_t : ∀ (k : Fin P.M.nK) (j : ℕ) (hj : j < P.S),
-     q9 P.M.C (base ∘ P.ql t (Nat.le_of_lt ht0) k j hj) =
+     q9 P.M.C (base ∘ P.ql t (𝒽 ht0) k j hj) =
        (cfg.2.2 k)[j]?) :
    let cfg' := qs P.M.qb cfg
    qn P.M.nPC P.M.nσ (base ∘ P.qz (t + 1) ht0) = (cfg'.1, some cfg'.2.1) ∧
    ∀ (k : Fin P.M.nK) (j : ℕ) (hj : j < P.S),
      q9 P.M.C (base ∘ P.ql (t + 1) ht0 k j hj) = (cfg'.2.2 k)[j]? := by
- let hs_t := q9 P.M.C (base ∘ P.q3d t (Nat.le_of_lt ht0))
+ let hs_t := q9 P.M.C (base ∘ P.q3d t (𝒽 ht0))
  have hctrl_sat : q3s P.M (base ∘ P.q2k t ht0) = true :=
    h_step ⟨2 * q4 P.M + q5 P.M, q3s P.M, P.q2k t ht0⟩
      (by simp [q3p])
@@ -5199,11 +5118,10 @@ lemma qcd (base : Fin P.qf → Bool)
           | _ => true) = true := fun k ↦ by
        have hhd := h_step
          ⟨q4 P.M + 2 * q5 P.M, q22 P.M k,
-           P.q26 t (Nat.le_of_lt ht0) k⟩
-         (by simp only [q3p, List.cons_append, List.mem_cons, List.mem_append,
-               List.mem_map, List.mem_finRange, true_and]; exact Or.inr (Or.inl ⟨k, rfl⟩))
+           P.q26 t (𝒽 ht0) k⟩
+         (by simp only [q3p, 𝓽, 𝓰, 𝓪, 𝓭, 𝓔, true_and]; exact Or.inr (Or.inl ⟨k, rfl⟩))
        dsimp only at hhd
-       rw [P.q5e base t (Nat.le_of_lt ht0) k,
+       rw [P.q5e base t (𝒽 ht0) k,
          hctrl_t, hcfg1, hcell_t k 0 P.q83] at hhd
        exact hhd
      rw [qa9, qa9, qa7]; dsimp only
@@ -5211,9 +5129,9 @@ lemma qcd (base : Fin P.qf → Bool)
        ⟨k, _, _⟩ | ⟨k, _, _⟩ | ⟨k, _, _⟩ | ⟨_, _⟩ | ⟨_, _, _⟩ | ⟨_⟩ | _
      · rfl
      · have hhd := hhead_pc k; rw [hprog] at hhd; dsimp only at hhd ⊢
-       rw [if_pos rfl] at hhd; rw [of_decide_eq_true hhd, List.head?_eq_getElem?]
+       rw [if_pos rfl] at hhd; rw [of_decide_eq_true hhd, 𝓻]
      · have hhd := hhead_pc k; rw [hprog] at hhd; dsimp only at hhd ⊢
-       rw [if_pos rfl] at hhd; rw [of_decide_eq_true hhd, List.head?_eq_getElem?]
+       rw [if_pos rfl] at hhd; rw [of_decide_eq_true hhd, 𝓻]
      · rfl
      · rfl
      · rfl
@@ -5228,8 +5146,7 @@ lemma qcd (base : Fin P.qf → Bool)
  · have hcs := h_step
      ⟨q4 P.M + 4 * q5 P.M, q1o P.M k (j == 0) (j + 1 == P.S),
        P.q1r t ht0 k j hj⟩
-     (by simp only [q3p, List.cons_append, List.mem_cons, List.mem_append,
-           List.mem_flatMap, List.mem_finRange, true_and, List.mem_map]
+     (by simp only [q3p, 𝓽, 𝓰, 𝓪, 𝓲, 𝓔, true_and, 𝓭]
          exact Or.inr (Or.inr ⟨k, ⟨j, hj⟩, rfl⟩))
    dsimp only at hcs
    rw [P.q5j base t ht0 k j hj, hctrl_t] at hcs
@@ -5249,7 +5166,7 @@ lemma qcd (base : Fin P.qf → Bool)
          · simpa [hj0] using hnx
          · have hnx' : q9 P.M.C (base ∘ P.ql (t + 1) ht0 k j hj) =
                q9 P.M.C
-                 (base ∘ P.ql t (Nat.le_of_lt ht0) k (j - 1) (by omega)) := by
+                 (base ∘ P.ql t (𝒽 ht0) k (j - 1) (by omega)) := by
              simpa [hj0] using hnx
            simpa [hj0] using hnx'.trans (hcell_t k (j - 1) (by omega))
        · rw [if_neg hk'] at hcs ⊢; exact (of_decide_eq_true hcs).trans (hcell_t k j hj)
@@ -5262,7 +5179,7 @@ lemma qcd (base : Fin P.qf → Bool)
          · simpa [hjS] using hnx
          · have hjlt : j + 1 < P.S := by omega
            have hnx' : q9 P.M.C (base ∘ P.ql (t + 1) ht0 k j hj) =
-               q9 P.M.C (base ∘ P.ql t (Nat.le_of_lt ht0) k
+               q9 P.M.C (base ∘ P.ql t (𝒽 ht0) k
                  (if j + 1 < P.S then j + 1 else j) (by rw [if_pos hjlt]; exact hjlt)) := by
              simpa [hjS] using hnx
            simpa [hjS] using hnx'.trans ((hcell_t k (if j + 1 < P.S then j + 1 else j)
@@ -5281,25 +5198,25 @@ lemma qba (base : Fin P.qf → Bool)
      let res := (qs P.M.qb)^[P.T] initCfg
      res.1 = none ∧ ∃ sym, (res.2.2 (P.M.eK tm.k₁)).head? = some sym ∧
        P.q2 sym = true := by
- have h_initCtrl : q2y P.M (base ∘ P.qz 0 (Nat.zero_le _)) = true :=
-   hg_mem ⟨q4 P.M, q2y P.M, P.qz 0 (Nat.zero_le _)⟩
+ have h_initCtrl : q2y P.M (base ∘ P.qz 0 (𝒱 _)) = true :=
+   hg_mem ⟨q4 P.M, q2y P.M, P.qz 0 (𝒱 _)⟩
      (by simp [q2q])
  have h_initCell : ∀ (k : Fin P.M.nK) (j : Fin P.S),
      (P.q1g k j.1 j.2).2.1 (base ∘ (P.q1g k j.1 j.2).2.2) = true :=
    fun k j ↦ hg_mem _ (by
-     simp only [q2q, List.mem_append, List.mem_flatMap, List.mem_finRange,
-       true_and, List.mem_map]
+     simp only [q2q, 𝓪, 𝓲, 𝓔,
+       true_and, 𝓭]
      exact Or.inl (Or.inl (Or.inl (Or.inr ⟨k, j, rfl⟩))))
  have h_wblank : ∀ (r : ℕ) (hr : r + 1 < P.Q),
      (P.q3c r hr).2.1 (base ∘ (P.q3c r hr).2.2) = true :=
    fun r hr ↦ hg_mem _ (by
-     have hrm : (⟨r, by omega⟩ : Fin (P.Q - 1)) ∈ List.finRange (P.Q - 1) := List.mem_finRange _
-     simp only [q2q, List.mem_append, List.mem_pmap]
+     have hrm : (⟨r, by omega⟩ : Fin (P.Q - 1)) ∈ 𝒦 (P.Q - 1) := 𝓔 _
+     simp only [q2q, 𝓪, 𝔙]
      exact Or.inl (Or.inl (Or.inr ⟨⟨r, by omega⟩, hrm, rfl⟩)))
  have h_step : ∀ (t : Fin P.T) (g : q3x P.qf), g ∈ P.q32 t.1 t.2 →
      g.2.1 (base ∘ g.2.2) = true := fun t g hg ↦
    hg_mem _ (by
-     simp only [q2q, List.mem_append, List.mem_flatMap, List.mem_finRange, true_and]
+     simp only [q2q, 𝓪, 𝓲, 𝓔, true_and]
      exact Or.inl (Or.inr ⟨t, hg⟩))
  have h_acc : q30 P.M P.q2
      (base ∘ q1t (P.qz P.T le_rfl)
@@ -5310,13 +5227,13 @@ lemma qba (base : Fin P.qf → Bool)
  let witOpt (r : ℕ) : Option Bool :=
    if hr : r < P.Q then
      match q9 P.M.C
-         (base ∘ P.ql 0 (Nat.zero_le _) (P.M.eK tm.k₀) (P.qx.length + r)
+         (base ∘ P.ql 0 (𝒱 _) (P.M.eK tm.k₀) (P.qx.length + r)
            (by have := P.hS; omega)) with
      | none => none
      | some c => some (decide (c = P.inR true))
    else none
- let w : List Bool := (List.range P.Q).filterMap witOpt
- have hw_len : w.length ≤ P.Q := (List.length_filterMap_le _ _).trans (by simp)
+ let w : List Bool := (𝒞 P.Q).filterMap witOpt
+ have hw_len : w.length ≤ P.Q := (𝔜 _ _).trans (by simp)
  have hwit_mono : ∀ r, r + 1 < P.Q → witOpt r = none → witOpt (r + 1) = none := by
    intro r hr h0
    have hwb := h_wblank r hr
@@ -5326,28 +5243,28 @@ lemma qba (base : Fin P.qf → Bool)
    rw [dif_pos (by omega : r < P.Q)] at h0
    rw [dif_pos hr]
    rcases hcell0 : q9 P.M.C
-       (base ∘ P.ql 0 (Nat.zero_le _) (P.M.eK tm.k₀) (P.qx.length + r)
+       (base ∘ P.ql 0 (𝒱 _) (P.M.eK tm.k₀) (P.qx.length + r)
          (by have := P.hS; omega)) with _ | _
    · rw [hcell0] at hwb
      rw [of_decide_eq_true hwb]
    · rw [hcell0] at h0; cases h0
  have hwit_cell : ∀ (r : ℕ) (hr : r < P.Q) (hj : P.qx.length + r < P.S),
      (w.map P.inR)[r]? =
-       q9 P.M.C (base ∘ P.ql 0 (Nat.zero_le _) (P.M.eK tm.k₀)
+       q9 P.M.C (base ∘ P.ql 0 (𝒱 _) (P.M.eK tm.k₀)
          (P.qx.length + r) hj) := by
    intro r hr hj
-   rw [List.getElem?_map, q8b witOpt hwit_mono r hr]
+   rw [𝖆, q8b witOpt hwit_mono r hr]
    have hwc := h_initCell (P.M.eK tm.k₀) ⟨P.qx.length + r, hj⟩
    rw [q3e] at hwc; dsimp only at hwc
    rw [if_pos rfl, dif_neg (by omega), if_pos (by omega)] at hwc
    dsimp only at hwc; rw [q7i] at hwc
    dsimp only [witOpt]; rw [dif_pos hr]
    rcases hcell : q9 P.M.C
-       (base ∘ P.ql 0 (Nat.zero_le _) (P.M.eK tm.k₀) (P.qx.length + r) hj) with _ | c
+       (base ∘ P.ql 0 (𝒱 _) (P.M.eK tm.k₀) (P.qx.length + r) hj) with _ | c
    · rfl
    · rw [hcell] at hwc
      rcases of_decide_eq_true hwc with rfl | rfl
-     · simp [P.qbu.ne Bool.false_ne_true]
+     · simp [P.qbu.ne 𝖃]
      · simp
  let initCfg : q2v (Fin P.M.nK) (Fin P.M.nPC) (Fin P.M.nσ) (Fin P.M.C) :=
    (some P.M.q76, P.M.q8z,
@@ -5363,42 +5280,42 @@ lemma qba (base : Fin P.qf → Bool)
      rw [q93] at h_initCtrl
      refine ⟨of_decide_eq_true h_initCtrl, fun k j hj ↦ ?_⟩
      have hic := h_initCell k ⟨j, hj⟩
-     rw [q3e] at hic; dsimp only [initCfg, Function.iterate_zero_apply] at hic ⊢
+     rw [q3e] at hic; dsimp only [initCfg, đ] at hic ⊢
      by_cases hk : k = P.M.eK tm.k₀
      · subst hk
        rw [if_pos rfl] at hic ⊢
        by_cases h1 : j < P.qx.length
        · rw [dif_pos h1] at hic; dsimp only at hic; rw [q3v] at hic
-         rw [List.getElem?_append_left h1, List.getElem?_eq_getElem h1]
+         rw [𝓗 h1, 𝓂 h1]
          exact of_decide_eq_true hic
        · rw [dif_neg h1] at hic
          by_cases h2 : j < P.qx.length + P.Q
-         · rw [List.getElem?_append_right (by omega)]
+         · rw [𝓍 (by omega)]
            have hr : j - P.qx.length < P.Q := by omega
            have hjeq : P.qx.length + (j - P.qx.length) = j := by omega
            have hw' := hwit_cell (j - P.qx.length) hr (by omega)
-           have hwires : P.ql 0 (Nat.zero_le P.T) (P.M.eK tm.k₀)
+           have hwires : P.ql 0 (𝒱 P.T) (P.M.eK tm.k₀)
                (P.qx.length + (j - P.qx.length)) (by omega) =
                P.ql 0 ht0 (P.M.eK tm.k₀) j hj := by
              funext i; exact Fin.ext (by simp [qfi, hjeq])
            rw [hwires] at hw'
            exact hw'.symm
          · rw [if_neg h2] at hic; dsimp only at hic; rw [q3v] at hic
-           rw [List.getElem?_eq_none (by simp; omega)]
+           rw [𝔂 (by simp; omega)]
            exact of_decide_eq_true hic
      · rw [if_neg hk] at hic ⊢; dsimp only at hic; rw [q3v] at hic
-       simp only [List.getElem?_nil]
+       simp only [œ]
        exact of_decide_eq_true hic
    | succ t ih =>
      intro ht
-     obtain ⟨hctrl_t, hcell_t⟩ := ih (Nat.le_of_lt ht)
+     obtain ⟨hctrl_t, hcell_t⟩ := ih (𝒽 ht)
      have hlen_t : ∀ k : Fin P.M.nK, (((qs P.M.qb)^[t] initCfg).2.2 k).length < P.S :=
        fun k ↦ by
          have h1 := q6e P.M.qb initCfg t k
          have h0 : (initCfg.2.2 k).length ≤ P.qx.length + P.Q := by
            dsimp only [initCfg]; split_ifs <;> simp; omega
          have := P.hS; omega
-     simpa only [Function.iterate_succ_apply'] using
+     simpa only [𝔎] using
        P.qcd base t ht (h_step ⟨t, ht⟩)
          ((qs P.M.qb)^[t] initCfg) hlen_t hctrl_t hcell_t
  obtain ⟨hctrl_T, hcell_T⟩ := hsim P.T le_rfl
@@ -5410,7 +5327,7 @@ lemma qba (base : Fin P.qf → Bool)
    rcases hhd : (((qs P.M.qb)^[P.T] initCfg).2.2 (P.M.eK tm.k₁))[0]? with _ | sym
    · rw [hhd] at h_acc; cases h_acc
    · rw [hhd] at h_acc
-     exact ⟨rfl, sym, by rwa [List.head?_eq_getElem?], h_acc⟩
+     exact ⟨rfl, sym, by rwa [𝓻], h_acc⟩
  · rw [hres1] at h_acc; cases h_acc
 def q3t
    (cfgAt : ℕ → q2v (Fin P.M.nK) (Fin P.M.nPC) (Fin P.M.nσ) (Fin P.M.C))
@@ -5430,7 +5347,7 @@ def q3t
    let k := kj / P.S
    let j := kj % P.S
    if hk : k < P.M.nK then
-     q2e P.M.C ((cfg.2.2 ⟨k, hk⟩)[j]?) ⟨b, Nat.mod_lt _ (qaj _)⟩
+     q2e P.M.C ((cfg.2.2 ⟨k, hk⟩)[j]?) ⟨b, 𝔏 _ (qaj _)⟩
    else false
 def q6r
    (cfgAt : ℕ → q2v (Fin P.M.nK) (Fin P.M.nPC) (Fin P.M.nσ) (Fin P.M.C))
@@ -5450,9 +5367,9 @@ lemma q2s
  change P.q3t cfgAt (t * P.qo + i.1) = _
  dsimp only [q3t]
  have hdiv : (t * P.qo + i.1) / P.qo = t := by
-   rw [Nat.mul_comm, Nat.mul_add_div P.qa0, Nat.div_eq_of_lt hi_rs, Nat.add_zero]
+   rw [𝓧, 𝔣 P.qa0, 𝓵 hi_rs, 𝔐]
  have hmod : (t * P.qo + i.1) % P.qo = i.1 := by
-   rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt hi_rs]
+   rw [𝓧, 𝔢, 𝓋 hi_rs]
  simp only [hdiv, hmod, i.2, ↓reduceDIte]
 lemma q7k
    (cfgAt : ℕ → q2v (Fin P.M.nK) (Fin P.M.nPC) (Fin P.M.nσ) (Fin P.M.C))
@@ -5464,12 +5381,10 @@ lemma q7k
  change P.q3t cfgAt (t * P.qo + q4 P.M + i.1) = _
  dsimp only [q3t]
  have hdiv : (t * P.qo + q4 P.M + i.1) / P.qo = t := by
-   rw [Nat.add_assoc, Nat.mul_comm, Nat.mul_add_div P.qa0, Nat.div_eq_of_lt hi_rs,
-     Nat.add_zero]
+   rw [𝕰, 𝓧, 𝔣 P.qa0, 𝓵 hi_rs, 𝔐]
  have hmod : (t * P.qo + q4 P.M + i.1) % P.qo = q4 P.M + i.1 := by
-   rw [Nat.add_assoc, Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt hi_rs]
- simp only [hdiv, hmod, show ¬ (q4 P.M + i.1 < q4 P.M) by omega,
-   Nat.add_lt_add_left i.2 (q4 P.M), ↓reduceDIte]
+   rw [𝕰, 𝓧, 𝔢, 𝓋 hi_rs]
+ simp only [hdiv, hmod, show ¬ (q4 P.M + i.1 < q4 P.M) by omega, 𝓌 i.2 (q4 P.M), ↓reduceDIte]
  exact congrArg (q2e P.M.C _) (Fin.ext (by simp))
 lemma q15
    (cfgAt : ℕ → q2v (Fin P.M.nK) (Fin P.M.nPC) (Fin P.M.nσ) (Fin P.M.C))
@@ -5478,14 +5393,14 @@ lemma q15
      q2e P.M.C (((cfgAt t).2.2 k)[j]?) := by
  funext i
  have hkj : k.1 * P.S + j < P.M.nK * P.S := by
-   calc k.1 * P.S + j < k.1 * P.S + P.S := Nat.add_lt_add_left hj _
-     _ = (k.1 + 1) * P.S := by rw [Nat.succ_mul]
-     _ ≤ P.M.nK * P.S := Nat.mul_le_mul_right _ k.2
+   calc k.1 * P.S + j < k.1 * P.S + P.S := 𝓌 hj _
+     _ = (k.1 + 1) * P.S := by rw [𝔇]
+     _ ≤ P.M.nK * P.S := 𝓛 _ k.2
  have hkjb : (k.1 * P.S + j) * q5 P.M + i.1 < P.M.nK * P.S * q5 P.M := by
    calc (k.1 * P.S + j) * q5 P.M + i.1
-       < (k.1 * P.S + j) * q5 P.M + q5 P.M := Nat.add_lt_add_left i.2 _
-     _ = (k.1 * P.S + j + 1) * q5 P.M := by rw [Nat.succ_mul]
-     _ ≤ P.M.nK * P.S * q5 P.M := Nat.mul_le_mul_right _ hkj
+       < (k.1 * P.S + j) * q5 P.M + q5 P.M := 𝓌 i.2 _
+     _ = (k.1 * P.S + j + 1) * q5 P.M := by rw [𝔇]
+     _ ≤ P.M.nK * P.S * q5 P.M := 𝓛 _ hkj
  let off := q4 P.M + q5 P.M + ((k.1 * P.S + j) * q5 P.M + i.1)
  have hoff_rs : off < P.qo := by dsimp only [off]; rw [q6o]; omega
  change P.q3t cfgAt
@@ -5495,21 +5410,20 @@ lemma q15
  rw [hval]
  dsimp only [q3t]
  have hdiv : (t * P.qo + off) / P.qo = t := by
-   rw [Nat.mul_comm, Nat.mul_add_div P.qa0, Nat.div_eq_of_lt hoff_rs, Nat.add_zero]
+   rw [𝓧, 𝔣 P.qa0, 𝓵 hoff_rs, 𝔐]
  have hmod : (t * P.qo + off) % P.qo = off := by
-   rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt hoff_rs]
+   rw [𝓧, 𝔢, 𝓋 hoff_rs]
  have hrem : off - (q4 P.M + q5 P.M) = (k.1 * P.S + j) * q5 P.M + i.1 := by
    dsimp only [off]; omega
  have hbSym_pos : 0 < q5 P.M := qaj _
  have hdiv1 : ((k.1 * P.S + j) * q5 P.M + i.1) / q5 P.M = k.1 * P.S + j := by
-   rw [Nat.mul_comm _ (q5 P.M), Nat.mul_add_div hbSym_pos, Nat.div_eq_of_lt i.2,
-     Nat.add_zero]
+   rw [𝓧 _ (q5 P.M), 𝔣 hbSym_pos, 𝓵 i.2, 𝔐]
  have hmod1 : ((k.1 * P.S + j) * q5 P.M + i.1) % q5 P.M = i.1 := by
-   rw [Nat.mul_comm _ (q5 P.M), Nat.mul_add_mod, Nat.mod_eq_of_lt i.2]
+   rw [𝓧 _ (q5 P.M), 𝔢, 𝓋 i.2]
  have hdiv2 : (k.1 * P.S + j) / P.S = k.1 := by
-   rw [Nat.mul_comm k.1 P.S, Nat.mul_add_div P.q83, Nat.div_eq_of_lt hj, Nat.add_zero]
+   rw [𝓧 k.1 P.S, 𝔣 P.q83, 𝓵 hj, 𝔐]
  have hmod2 : (k.1 * P.S + j) % P.S = j := by
-   rw [Nat.mul_comm k.1 P.S, Nat.mul_add_mod, Nat.mod_eq_of_lt hj]
+   rw [𝓧 k.1 P.S, 𝔢, 𝓋 hj]
  have hk_eq : (⟨k.1, k.2⟩ : Fin P.M.nK) = k := Fin.ext rfl
  simp only [hdiv, hmod, show ¬ (off < q4 P.M) by dsimp only [off]; omega,
    show ¬ (off < q4 P.M + q5 P.M) by dsimp only [off]; omega, ↓reduceDIte,
@@ -5522,15 +5436,13 @@ lemma qbe (w : List Bool) (hw_len : w.length ≤ P.Q)
    let cfgAt := fun s ↦ (qs P.M.qb)^[s] initCfg
    g.2.1 (P.q6r cfgAt ∘ g.2.2) = true := by
  intro initCfg cfgAt
- simp only [q3p, List.cons_append, List.mem_cons, List.mem_append, List.mem_map,
-   List.mem_finRange, true_and, List.mem_flatMap] at hg
+ simp only [q3p, 𝓽, 𝓰, 𝓪, 𝓭, 𝓔, true_and, 𝓲] at hg
  rcases hg with rfl | ⟨k, rfl⟩ | ⟨k, j, rfl⟩
  · dsimp only
    rw [P.q5i, P.q2s, P.q7k,
      P.q2s, q1y, qk,
      q1y]
-   have hstep : cfgAt (t.1 + 1) = qs P.M.qb (cfgAt t.1) :=
-     Function.iterate_succ_apply' _ t.1 initCfg
+   have hstep : cfgAt (t.1 + 1) = qs P.M.qb (cfgAt t.1) := 𝔎 _ t.1 initCfg
    rw [hstep, q82]; simp
  · dsimp only
    rw [P.q5e, P.q2s, P.q7k,
@@ -5541,8 +5453,8 @@ lemma qbe (w : List Bool) (hw_len : w.length ≤ P.Q)
    · dsimp only
      rcases P.M.qb pc with ⟨k', _, _⟩ | ⟨k', _, _⟩ | ⟨k', _, _⟩ | ⟨_, _⟩ | ⟨_, _, _⟩ | ⟨_⟩ | _
      · rfl
-     · by_cases hk' : k' = k <;> simp [hk', List.head?_eq_getElem?]
-     · by_cases hk' : k' = k <;> simp [hk', List.head?_eq_getElem?]
+     · by_cases hk' : k' = k <;> simp [hk', 𝓻]
+     · by_cases hk' : k' = k <;> simp [hk', 𝓻]
      · rfl
      · rfl
      · rfl
@@ -5562,7 +5474,7 @@ lemma qbe (w : List Bool) (hw_len : w.length ≤ P.Q)
    have hstep : (cfgAt (t.1 + 1)).2.2 k =
        q1x P.M.qb k (cfgAt t.1).1 (cfgAt t.1).2.1 ((cfgAt t.1).2.2 k) := by
      dsimp only [cfgAt]
-     rw [Function.iterate_succ_apply', q82]
+     rw [𝔎, q82]
    rw [hstep, q8q P.M.qb k (cfgAt t.1).1 (cfgAt t.1).2.1
      ((cfgAt t.1).2.2 k) hlen_t j.1 j.2]
    rcases hpc : (cfgAt t.1).1 with _ | pc
@@ -5598,11 +5510,10 @@ theorem q7y :
      fun k ↦ if k = P.M.eK tm.k₀ then P.qx ++ w.map P.inR else [])
  let cfgAt (t : ℕ) := (qs P.M.qb)^[t] initCfg
  refine ⟨P.q6r cfgAt, fun g hg ↦ ?_⟩
- simp only [q2q, List.mem_append, List.mem_singleton, List.mem_flatMap,
-   List.mem_finRange, true_and, List.mem_map, List.mem_pmap] at hg
+ simp only [q2q, 𝓪, 𝓿, 𝓲, 𝓔, true_and, 𝓭, 𝔙] at hg
  rcases hg with (((rfl | ⟨k, j, rfl⟩) | ⟨r, hr, rfl⟩) | ⟨t, hg⟩) | rfl
  · dsimp only; rw [q93]
-   rw [P.q2s cfgAt 0 (Nat.zero_le _), q1y]
+   rw [P.q2s cfgAt 0 (𝒱 _), q1y]
    simp [cfgAt, initCfg]
  · rw [q3e]; dsimp only
    by_cases hk : k = P.M.eK tm.k₀
@@ -5610,23 +5521,21 @@ theorem q7y :
      have hstk0 : (cfgAt 0).2.2 k = P.qx ++ w.map P.inR := by simp [cfgAt, initCfg, hk]
      by_cases hj_in : j.1 < P.qx.length
      · rw [dif_pos hj_in]; dsimp only; rw [q3v]
-       rw [P.q15 cfgAt 0 (Nat.zero_le _) k j.1 j.2,
-         qk, hstk0,
-         List.getElem?_append_left hj_in, List.getElem?_eq_getElem hj_in]
+       rw [P.q15 cfgAt 0 (𝒱 _) k j.1 j.2,
+         qk, hstk0, 𝓗 hj_in, 𝓂 hj_in]
        simp
      · rw [dif_neg hj_in]
        by_cases hj_w : j.1 < P.qx.length + P.Q
        · rw [if_pos hj_w]; dsimp only; rw [q7i]
-         rw [P.q15 cfgAt 0 (Nat.zero_le _) k j.1 j.2,
-           qk, hstk0,
-           List.getElem?_append_right (by omega), List.getElem?_map]
+         rw [P.q15 cfgAt 0 (𝒱 _) k j.1 j.2,
+           qk, hstk0, 𝓍 (by omega), 𝖆]
          rcases w[j.1 - P.qx.length]? with _ | (_ | _) <;> simp
        · rw [if_neg hj_w]; dsimp only; rw [q3v]
-         rw [P.q15 cfgAt 0 (Nat.zero_le _) k j.1 j.2,
-           qk, hstk0, List.getElem?_eq_none (by simp; omega)]
+         rw [P.q15 cfgAt 0 (𝒱 _) k j.1 j.2,
+           qk, hstk0, 𝔂 (by simp; omega)]
          simp
    · rw [if_neg hk]; dsimp only; rw [q3v]
-     rw [P.q15 cfgAt 0 (Nat.zero_le _) k j.1 j.2,
+     rw [P.q15 cfgAt 0 (𝒱 _) k j.1 j.2,
        qk]
      simp [cfgAt, initCfg, hk]
  · rw [q60]; dsimp only
@@ -5637,16 +5546,15 @@ theorem q7y :
      simp [cfgAt, initCfg]
    rw [hstk0]
    rcases hprev : (P.qx ++ w.map P.inR)[P.qx.length + r.1]? with _ | _
-   · have hlen_le := List.getElem?_eq_none_iff.mp hprev
-     have hnext : (P.qx ++ w.map P.inR)[P.qx.length + (r.1 + 1)]? = none :=
-       List.getElem?_eq_none (by omega)
+   · have hlen_le := Ŕ.mp hprev
+     have hnext : (P.qx ++ w.map P.inR)[P.qx.length + (r.1 + 1)]? = none := 𝔂 (by omega)
      rw [hnext]; rfl
    · rfl
  · exact P.qbe w hw_len t g hg
  · dsimp only
    rw [P.q5g, P.q2s, P.q15,
      q1y, qk]
-   rw [List.head?_eq_getElem?] at hhead_T
+   rw [𝓻] at hhead_T
    dsimp only [cfgAt]
    rw [hpc_T, hhead_T]; exact hacc_sym
 end qc
@@ -5661,58 +5569,56 @@ lemma q2n {α β : Type*} (L₁ L₂ : List α) (k : ℕ)
    (f : α × ℕ → List β) :
    ((L₁ ++ L₂).zipIdx k).flatMap f =
      (L₁.zipIdx k).flatMap f ++ (L₂.zipIdx (k + L₁.length)).flatMap f := by
- rw [List.zipIdx_append, List.flatMap_append]
+ rw [Ĺ, 𝕛]
 lemma qdx {α : Type*} (g : ℕ → α) (m s k : ℕ) :
-   (((List.range m).map (fun i ↦ g (s + i))).zipIdx k) =
-     (List.range m).map (fun i ↦ (g (s + i), k + i)) := by
- refine List.ext_getElem (by simp) fun i h1 _ ↦ ?_
+   (((𝒞 m).map (fun i ↦ g (s + i))).zipIdx k) =
+     (𝒞 m).map (fun i ↦ (g (s + i), k + i)) := by
+ refine 𝓢 (by simp) fun i h1 _ ↦ ?_
  simp
 lemma q71 {α β : Type*} {n : ℕ} (f : (i : ℕ) → i < n → α)
-   (hmem : ∀ i ∈ List.range n, i < n) (k : ℕ) (F : α × ℕ → List β)
+   (hmem : ∀ i ∈ 𝒞 n, i < n) (k : ℕ) (F : α × ℕ → List β)
    (G : ℕ → List β) (hFG : ∀ (i : ℕ) (hi : i < n), F (f i hi, k + i) = G i) :
-   (((List.range n).pmap f hmem).zipIdx k).flatMap F = (List.range n).flatMap G := by
+   (((𝒞 n).pmap f hmem).zipIdx k).flatMap F = (𝒞 n).flatMap G := by
  cases n with
  | zero => rfl
  | succ m =>
    let fTot (i : ℕ) : α :=
-     if hi : i < m + 1 then f i hi else f 0 (Nat.zero_lt_succ m)
-   have hpmap : (List.range (m + 1)).pmap f hmem =
-       (List.range (m + 1)).map (fun i ↦ fTot (0 + i)) := by
-     refine List.ext_getElem (by simp) fun i h1 _ ↦ ?_
+     if hi : i < m + 1 then f i hi else f 0 (𝖒 m)
+   have hpmap : (𝒞 (m + 1)).pmap f hmem =
+       (𝒞 (m + 1)).map (fun i ↦ fTot (0 + i)) := by
+     refine 𝓢 (by simp) fun i h1 _ ↦ ?_
      have hi : i < m + 1 := by simpa using h1
-     simp only [List.getElem_pmap, List.getElem_map, List.getElem_range, Nat.zero_add,
+     simp only [Ŏ, 𝔗, 𝔀, 𝓚,
        fTot, dif_pos hi]
-   rw [hpmap, qdx fTot (m + 1) 0 k, List.flatMap_map]
-   refine List.flatMap_congr fun i hi ↦ ?_
-   have hi' : i < m + 1 := List.mem_range.mp hi
-   simp only [Nat.zero_add, fTot, dif_pos hi']
+   rw [hpmap, qdx fTot (m + 1) 0 k, 𝕃]
+   refine 𝕡 fun i hi ↦ ?_
+   have hi' : i < m + 1 := 𝒷.mp hi
+   simp only [𝓚, fTot, dif_pos hi']
    exact hFG i hi'
 lemma q3o {α β : Type*} {n : ℕ} (f : Fin n → α)
    (k : ℕ) (F : α × ℕ → List β) (G : ℕ → List β)
    (hFG : ∀ (i : ℕ) (hi : i < n), F (f ⟨i, hi⟩, k + i) = G i) :
-   (((List.finRange n).map f).zipIdx k).flatMap F = (List.range n).flatMap G := by
- have heq : (List.finRange n).map f =
-     (List.range n).pmap (fun i hi ↦ f ⟨i, hi⟩) (fun _ h ↦ List.mem_range.mp h) :=
-   List.ext_getElem (by simp) fun i _ _ ↦ by simp
+   (((𝒦 n).map f).zipIdx k).flatMap F = (𝒞 n).flatMap G := by
+ have heq : (𝒦 n).map f =
+     (𝒞 n).pmap (fun i hi ↦ f ⟨i, hi⟩) (fun _ h ↦ 𝒷.mp h) := 𝓢 (by simp) fun i _ _ ↦ by simp
  rw [heq]
  exact q71 (fun i hi ↦ f ⟨i, hi⟩) _ k F G hFG
 lemma q9e {α β : Type*} {n : ℕ} {P : Fin n → Prop}
-   (f : (r : Fin n) → P r → α) (hmem : ∀ r ∈ List.finRange n, P r)
+   (f : (r : Fin n) → P r → α) (hmem : ∀ r ∈ 𝒦 n, P r)
    (k : ℕ) (F : α × ℕ → List β) (G : ℕ → List β)
-   (hFG : ∀ (i : ℕ) (hi : i < n), F (f ⟨i, hi⟩ (hmem ⟨i, hi⟩ (List.mem_finRange _)), k + i) =
+   (hFG : ∀ (i : ℕ) (hi : i < n), F (f ⟨i, hi⟩ (hmem ⟨i, hi⟩ (𝓔 _)), k + i) =
      G i) :
-   (((List.finRange n).pmap f hmem).zipIdx k).flatMap F = (List.range n).flatMap G := by
- have heq : (List.finRange n).pmap f hmem =
-     (List.range n).pmap (fun i hi ↦ f ⟨i, hi⟩ (hmem ⟨i, hi⟩ (List.mem_finRange _)))
-       (fun _ h ↦ List.mem_range.mp h) :=
-   List.ext_getElem (by simp) fun i _ _ ↦ by simp
+   (((𝒦 n).pmap f hmem).zipIdx k).flatMap F = (𝒞 n).flatMap G := by
+ have heq : (𝒦 n).pmap f hmem =
+     (𝒞 n).pmap (fun i hi ↦ f ⟨i, hi⟩ (hmem ⟨i, hi⟩ (𝓔 _)))
+       (fun _ h ↦ 𝒷.mp h) := 𝓢 (by simp) fun i _ _ ↦ by simp
  rw [heq]
  exact q71 _ _ k F G hFG
 lemma q3j {α β : Type*} {n c : ℕ}
    (f : Fin n → List α) (hlen : ∀ t : Fin n, (f t).length = c)
    (k : ℕ) (F : α × ℕ → List β) :
-   (((List.finRange n).flatMap f).zipIdx k).flatMap F =
-     (List.finRange n).flatMap fun t ↦ ((f t).zipIdx (k + t.1 * c)).flatMap F := by
+   (((𝒦 n).flatMap f).zipIdx k).flatMap F =
+     (𝒦 n).flatMap fun t ↦ ((f t).zipIdx (k + t.1 * c)).flatMap F := by
  have hgen : ∀ (L : List (Fin n)) (k₀ : ℕ),
      ((L.flatMap f).zipIdx k₀).flatMap F =
        (L.zipIdx 0).flatMap fun p ↦ ((f p.1).zipIdx (k₀ + p.2 * c)).flatMap F := by
@@ -5720,8 +5626,7 @@ lemma q3j {α β : Type*} {n c : ℕ}
    | nil => intro _; rfl
    | cons x xs ih =>
      intro k₀
-     rw [List.flatMap_cons, q2n, hlen x, ih (k₀ + c),
-       List.zipIdx_cons, List.flatMap_cons, Nat.zero_mul, Nat.add_zero]
+     rw [𝓘, q2n, hlen x, ih (k₀ + c), 𝖊, 𝓘, 𝕵, 𝔐]
      congr 1
      have hshift : ∀ (xs' : List (Fin n)) (m : ℕ),
          ((xs'.zipIdx (m + 1)).flatMap fun p ↦
@@ -5732,36 +5637,35 @@ lemma q3j {α β : Type*} {n c : ℕ}
        | nil => intro _; rfl
        | cons _ ys ihy =>
          intro m
-         simp only [List.zipIdx_cons, List.flatMap_cons, ihy (m + 1)]
-         have : k₀ + (m + 1) * c = k₀ + c + m * c := by rw [Nat.add_one_mul]; omega
+         simp only [𝖊, 𝓘, ihy (m + 1)]
+         have : k₀ + (m + 1) * c = k₀ + c + m * c := by rw [𝔒]; omega
          rw [this]
      exact (hshift xs 0).symm
- rw [hgen (List.finRange n) k]
- have hfin : (List.finRange n).zipIdx 0 = (List.finRange n).map fun t ↦ (t, t.1) :=
-   List.ext_getElem (by simp) fun i _ _ ↦ by simp
- rw [hfin, List.flatMap_map]
+ rw [hgen (𝒦 n) k]
+ have hfin : (𝒦 n).zipIdx 0 = (𝒦 n).map fun t ↦ (t, t.1) := 𝓢 (by simp) fun i _ _ ↦ by simp
+ rw [hfin, 𝕃]
 lemma q81 {α β : Type*} {n c : ℕ}
    (f : Fin n → List α) (hlen : ∀ t : Fin n, (f t).length = c)
    (k : ℕ) (F : α × ℕ → List β) (G : ℕ → List β)
    (hG : ∀ (t : ℕ) (ht : t < n), ((f ⟨t, ht⟩).zipIdx (k + t * c)).flatMap F = G t) :
-   (((List.finRange n).flatMap f).zipIdx k).flatMap F = (List.range n).flatMap G := by
- rw [q3j f hlen k F, List.flatMap_def, List.flatMap_def]
+   (((𝒦 n).flatMap f).zipIdx k).flatMap F = (𝒞 n).flatMap G := by
+ rw [q3j f hlen k F, 𝖐, 𝖐]
  congr 1
- exact List.ext_getElem (by simp) fun t h1 _ ↦ by
+ exact 𝓢 (by simp) fun t h1 _ ↦ by
    have ht : t < n := by simpa using h1
-   simp only [List.getElem_map, List.getElem_finRange, List.getElem_range]
+   simp only [𝔗, Ő, 𝔀]
    exact hG t ht
 lemma q2t {α β : Type*} (L : List α) (f : α → List β) (c : ℕ)
    (hf : ∀ a ∈ L, (f a).length = c) : (L.flatMap f).length = L.length * c := by
  induction L with
  | nil => simp
  | cons a as ih =>
-   rw [List.flatMap_cons, List.length_append, hf a (List.mem_cons_self ..),
-     ih (fun x hx ↦ hf x (List.mem_cons_of_mem _ hx)), List.length_cons, Nat.succ_mul]
+   rw [𝓘, 𝒪, hf a (𝓱 ..),
+     ih (fun x hx ↦ hf x (𝓙 _ hx)), 𝒬, 𝔇]
    omega
 def q12 {α αΓ : Type} (ea : α → List αΓ) {tm : FinTM2}
    (M : qj tm) (inL : αΓ → Fin M.C) (inR : Bool → Fin M.C)
-   (hinR : Function.Injective inR) (q2 : Fin M.C → Bool)
+   (hinR : 𝓊 inR) (q2 : Fin M.C → Bool)
    (q pTime : Polynomial ℕ) (x : α) : qc tm where
  M := M
  inR := inR
@@ -5772,41 +5676,41 @@ def q12 {α αΓ : Type} (ea : α → List αΓ) {tm : FinTM2}
  T := M.maxDepth * pTime.eval ((ea x).length + q.eval (ea x).length)
  S := (ea x).length + q.eval (ea x).length +
    M.maxDepth * pTime.eval ((ea x).length + q.eval (ea x).length) + 1
- hS := by simp only [List.length_map]; exact le_rfl
+ hS := by simp only [𝓆]; exact le_rfl
 @[simp] lemma q4b {α αΓ : Type} (ea : α → List αΓ) {tm : FinTM2}
    (M : qj tm) (inL : αΓ → Fin M.C) (inR : Bool → Fin M.C)
-   (hinR : Function.Injective inR) (q2 : Fin M.C → Bool)
+   (hinR : 𝓊 inR) (q2 : Fin M.C → Bool)
    (q pTime : Polynomial ℕ) (x : α) :
    (q12 ea M inL inR hinR q2 q pTime x).M = M := rfl
 @[simp] lemma qfr {α αΓ : Type} (ea : α → List αΓ) {tm : FinTM2}
    (M : qj tm) (inL : αΓ → Fin M.C) (inR : Bool → Fin M.C)
-   (hinR : Function.Injective inR) (q2 : Fin M.C → Bool)
+   (hinR : 𝓊 inR) (q2 : Fin M.C → Bool)
    (q pTime : Polynomial ℕ) (x : α) :
    (q12 ea M inL inR hinR q2 q pTime x).inR = inR := rfl
 @[simp] lemma qd9 {α αΓ : Type} (ea : α → List αΓ) {tm : FinTM2}
    (M : qj tm) (inL : αΓ → Fin M.C) (inR : Bool → Fin M.C)
-   (hinR : Function.Injective inR) (q2 : Fin M.C → Bool)
+   (hinR : 𝓊 inR) (q2 : Fin M.C → Bool)
    (q pTime : Polynomial ℕ) (x : α) :
    (q12 ea M inL inR hinR q2 q pTime x).q2 = q2 := rfl
 @[simp] lemma q69 {α αΓ : Type} (ea : α → List αΓ) {tm : FinTM2}
    (M : qj tm) (inL : αΓ → Fin M.C) (inR : Bool → Fin M.C)
-   (hinR : Function.Injective inR) (q2 : Fin M.C → Bool)
+   (hinR : 𝓊 inR) (q2 : Fin M.C → Bool)
    (q pTime : Polynomial ℕ) (x : α) :
    (q12 ea M inL inR hinR q2 q pTime x).qx = (ea x).map inL := rfl
 @[simp] lemma qgk {α αΓ : Type} (ea : α → List αΓ) {tm : FinTM2}
    (M : qj tm) (inL : αΓ → Fin M.C) (inR : Bool → Fin M.C)
-   (hinR : Function.Injective inR) (q2 : Fin M.C → Bool)
+   (hinR : 𝓊 inR) (q2 : Fin M.C → Bool)
    (q pTime : Polynomial ℕ) (x : α) :
    (q12 ea M inL inR hinR q2 q pTime x).Q = q.eval (ea x).length := rfl
 @[simp] lemma qgl {α αΓ : Type} (ea : α → List αΓ) {tm : FinTM2}
    (M : qj tm) (inL : αΓ → Fin M.C) (inR : Bool → Fin M.C)
-   (hinR : Function.Injective inR) (q2 : Fin M.C → Bool)
+   (hinR : 𝓊 inR) (q2 : Fin M.C → Bool)
    (q pTime : Polynomial ℕ) (x : α) :
    (q12 ea M inL inR hinR q2 q pTime x).T =
      M.maxDepth * pTime.eval ((ea x).length + q.eval (ea x).length) := rfl
 @[simp] lemma qgj {α αΓ : Type} (ea : α → List αΓ) {tm : FinTM2}
    (M : qj tm) (inL : αΓ → Fin M.C) (inR : Bool → Fin M.C)
-   (hinR : Function.Injective inR) (q2 : Fin M.C → Bool)
+   (hinR : 𝓊 inR) (q2 : Fin M.C → Bool)
    (q pTime : Polynomial ℕ) (x : α) :
    (q12 ea M inL inR hinR q2 q pTime x).S =
      (ea x).length + q.eval (ea x).length +
@@ -5859,28 +5763,28 @@ lemma q9m [Finite αΓ] :
    ∀ {m : ℕ} (f : Fin m → α → List Bool),
      (∀ k, q1 ea (id : List Bool → List Bool) (f k)) →
      q1 ea (id : List Bool → List Bool)
-       (fun x ↦ (List.finRange m).flatMap fun k ↦ f k x)
+       (fun x ↦ (𝒦 m).flatMap fun k ↦ f k x)
  | 0, _, _ => qh []
  | _ + 1, f, hf =>
    (qaw (hf 0) (q9m (fun k ↦ f k.succ) (fun k ↦ hf k.succ))).of_eq fun _ ↦ by
-     rw [List.finRange_succ, List.flatMap_cons, List.flatMap_map]
+     rw [ŝ, 𝓘, 𝕃]
 def q90 {C : ℕ} (pred : Fin C → α → Bool) (branch : Fin C → α → List Bool) :
    (r : ℕ) → r ≤ C → α → List Bool
  | 0, _, _ => []
  | r + 1, hr, x =>
-   if pred ⟨r, hr⟩ x then branch ⟨r, hr⟩ x else q90 pred branch r (Nat.le_of_lt hr) x
+   if pred ⟨r, hr⟩ x then branch ⟨r, hr⟩ x else q90 pred branch r (𝒽 hr) x
 lemma qbw {C : ℕ} (pred : Fin C → α → Bool) (branch : Fin C → α → List Bool) :
    ∀ (r : ℕ) (hr : r ≤ C) (x : α) (c : Fin C),
      c.1 < r → (∀ c' : Fin C, pred c' x = decide (c = c')) →
      q90 pred branch r hr x = branch c x
- | 0, _, _, _, hc, _ => absurd hc (Nat.not_lt_zero _)
+ | 0, _, _, _, hc, _ => absurd hc (𝖕 _)
  | r + 1, hr, x, c, hc, hpred => by
    dsimp only [q90]; rw [hpred ⟨r, hr⟩]
    by_cases hcr : c = ⟨r, hr⟩
    · subst hcr; simp
    · have hne : c.1 ≠ r := fun hv ↦ hcr (Fin.ext hv)
      rw [if_neg (by simp [hcr])]
-     exact qbw pred branch r (Nat.le_of_lt hr) x c (by omega) hpred
+     exact qbw pred branch r (𝒽 hr) x c (by omega) hpred
 lemma qdb [Finite αΓ] {C : ℕ} (pred : Fin C → α → Bool)
    (branch : Fin C → α → List Bool)
    (hpred : ∀ c, q1 ea encodeBool (pred c))
@@ -5890,31 +5794,27 @@ lemma qdb [Finite αΓ] {C : ℕ} (pred : Fin C → α → Bool)
  | 0, _ => qh []
  | r + 1, hr =>
    q1.ite (hpred ⟨r, hr⟩) (hbr ⟨r, hr⟩)
-     (qdb pred branch hpred hbr r (Nat.le_of_lt hr))
+     (qdb pred branch hpred hbr r (𝒽 hr))
 end LocalCombinators
 section TableauPolyTime
 lemma qap {tm : FinTM2} (P : qc tm) :
    P.q3k.length =
      1 + P.M.nK * P.S + (P.Q - 1) + P.T * (1 + P.M.nK + P.M.nK * P.S) + 1 := by
  have hcell : ∀ k : Fin P.M.nK,
-     ((List.finRange P.S).map fun j ↦ P.q1g k j.1 j.2).length = P.S := by simp
+     ((𝒦 P.S).map fun j ↦ P.q1g k j.1 j.2).length = P.S := by simp
  have hstep : ∀ t : Fin P.T, (P.q32 t.1 t.2).length = 1 + P.M.nK + P.M.nK * P.S := by
    intro t
-   rw [qc.q3p, List.cons_append, List.length_cons, List.length_append,
-     List.length_map, List.length_finRange,
-     q2t _ _ P.S (fun _ _ ↦ by simp), List.length_finRange]
+   rw [qc.q3p, 𝓽, 𝒬, 𝒪, 𝓆, 𝓁,
+     q2t _ _ P.S (fun _ _ ↦ by simp), 𝓁]
    omega
- rw [qc.q2q, List.length_append, List.length_append,
-   List.length_append, List.length_append, List.length_singleton, List.length_singleton,
-   q2t _ _ P.S (fun k _ ↦ hcell k), List.length_finRange,
-   List.length_pmap, List.length_finRange,
-   q2t _ _ (1 + P.M.nK + P.M.nK * P.S) (fun t _ ↦ hstep t),
-   List.length_finRange]
+ rw [qc.q2q, 𝒪, 𝒪, 𝒪, 𝒪, 𝔪, 𝔪,
+   q2t _ _ P.S (fun k _ ↦ hcell k), 𝓁, 𝖎, 𝓁,
+   q2t _ _ (1 + P.M.nK + P.M.nK * P.S) (fun t _ ↦ hstep t), 𝓁]
 noncomputable def q2g {N₀ : ℕ} (B : ℕ) (p : q3x N₀ × ℕ) : List Bool :=
  q11 (q1a p.1.2.1) (fun i ↦ (p.1.2.2 i).1) (N₀ + p.2 * B)
 variable {α αΓ : Type} [Finite αΓ] (ea : α → List αΓ) {tm : FinTM2}
  (M : qj tm) (inL : αΓ → Fin M.C) (inR : Bool → Fin M.C)
- (hinR : Function.Injective inR) (q2 : Fin M.C → Bool)
+ (hinR : 𝓊 inR) (q2 : Fin M.C → Bool)
  (q pTime : Polynomial ℕ)
 abbrev vP (x : α) : qc tm :=
  q12 ea M inL inR hinR q2 q pTime x
@@ -5924,8 +5824,8 @@ lemma q6n :
 lemma q85 :
    q1 ea q3 (fun x ↦ (vP ea M inL inR hinR q2 q pTime x).T) :=
  (q1n (qh M.maxDepth)
-   (q4s ea (pTime.comp (Polynomial.X + q)))).of_eq fun x ↦ by
-     simp [vP, Polynomial.eval_comp]
+   (q4s ea (pTime.comp (𝓉 + q)))).of_eq fun x ↦ by
+     simp [vP, 𝔧]
 lemma q6q :
    q1 ea q3 (fun x ↦ (vP ea M inL inR hinR q2 q pTime x).S) :=
  qv (qv (qv (q1u ea)
@@ -5949,7 +5849,7 @@ lemma qbj {tm : FinTM2} (P : qc tm)
    (hk : k = P.M.eK tm.k₀) (hj1 : j < P.qx.length) :
    P.q1g k j hj =
      ⟨q5 P.M, q1b P.M (some (P.qx[j]'hj1)),
-       P.ql 0 (Nat.zero_le _) k j hj⟩ := by
+       P.ql 0 (𝒱 _) k j hj⟩ := by
  rw [qc.q3e]; dsimp only
  rw [if_pos hk, dif_pos hj1]
 lemma qbf {tm : FinTM2} (P : qc tm)
@@ -5958,7 +5858,7 @@ lemma qbf {tm : FinTM2} (P : qc tm)
    (hj2 : j < P.qx.length + P.Q) :
    P.q1g k j hj =
      ⟨q5 P.M, q35 P.M P.inR,
-       P.ql 0 (Nat.zero_le _) k j hj⟩ := by
+       P.ql 0 (𝒱 _) k j hj⟩ := by
  rw [qc.q3e]; dsimp only
  rw [if_pos hk, dif_neg hj1, if_pos hj2]
 lemma qae {tm : FinTM2} (P : qc tm)
@@ -5967,20 +5867,20 @@ lemma qae {tm : FinTM2} (P : qc tm)
    (hj2 : ¬ j < P.qx.length + P.Q) :
    P.q1g k j hj =
      ⟨q5 P.M, q1b P.M none,
-       P.ql 0 (Nat.zero_le _) k j hj⟩ := by
+       P.ql 0 (𝒱 _) k j hj⟩ := by
  rw [qc.q3e]; dsimp only
  rw [if_pos hk, dif_neg hj1, if_neg hj2]
 lemma qac {tm : FinTM2} (P : qc tm)
    (k : Fin P.M.nK) (j : ℕ) (hj : j < P.S) (hk : k ≠ P.M.eK tm.k₀) :
    P.q1g k j hj =
      ⟨q5 P.M, q1b P.M none,
-       P.ql 0 (Nat.zero_le _) k j hj⟩ := by
+       P.ql 0 (𝒱 _) k j hj⟩ := by
  rw [qc.q3e]; dsimp only
  rw [if_neg hk]
 lemma qet :
    q1 ea (id : List Bool → List Bool) fun x ↦
-     ((((List.finRange M.nK).flatMap fun k ↦
-       (List.finRange (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
+     ((((𝒦 M.nK).flatMap fun k ↦
+       (𝒦 (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
          (vP ea M inL inR hinR q2 q pTime x).q1g k j.1 j.2).zipIdx 1).flatMap
        (q2g (q16 M inR q2))) := by
  let B := q16 M inR q2
@@ -5990,15 +5890,15 @@ lemma qet :
  have hS := q6q ea M inL inR hinR q2 q pTime
  have hN0 := q4a ea M inL inR hinR q2 q pTime
  refine (q9m (m := M.nK)
-   (fun k x ↦ (((List.finRange (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
+   (fun k x ↦ (((𝒦 (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
      (vP ea M inL inR hinR q2 q pTime x).q1g k j.1 j.2).zipIdx
      (1 + k.1 * (vP ea M inL inR hinR q2 q pTime x).S)).flatMap (q2g B))
    fun k ↦ ?_).of_eq fun x ↦
    (q3j (n := M.nK)
      (c := (vP ea M inL inR hinR q2 q pTime x).S)
-     (fun k : Fin M.nK ↦ (List.finRange (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
+     (fun k : Fin M.nK ↦ (𝒦 (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
        (vP ea M inL inR hinR q2 q pTime x).q1g k j.1 j.2)
-     (fun _ ↦ by rw [List.length_map, List.length_finRange]) 1 (q2g B)).symm
+     (fun _ ↦ by rw [𝓆, 𝓁]) 1 (q2g B)).symm
  let eaJ := q6 ea q3
  have hx : q1 eaJ ea Prod.fst := qeb
  have hj : q1 eaJ q3 Prod.snd := qea
@@ -6051,41 +5951,41 @@ lemma qet :
    by_cases hj1 : j < (ea x).length
    · have hj1' : j < P.qx.length := by simp [P, vP, hj1]
      rw [qbj P kP j hj_lt hk' hj1']
-     dsimp only [q2g, cellWire, auxSlot, Function.comp_apply]
+     dsimp only [q2g, cellWire, auxSlot, 𝒩]
      rw [if_pos (decide_eq_true hk), if_pos (decide_eq_true hj1)]
      symm
      refine (qbw _ _ M.C le_rfl (x, j) (inL ((ea x)[j]'hj1)) (inL ((ea x)[j]'hj1)).2
        fun c' ↦ ?_).trans ?_
-     · simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj1, eq_comm]
+     · simp [𝒳, 𝓂 hj1, eq_comm]
      · have hsym : P.qx[j]'hj1' = inL ((ea x)[j]'hj1) := by simp [P, vP]
        rw [hsym]
        exact congrArg (fun w ↦ q11 _ w _)
-         (funext fun i ↦ (qc.q4v P 0 (Nat.zero_le _) kP j hj_lt i).symm)
+         (funext fun i ↦ (qc.q4v P 0 (𝒱 _) kP j hj_lt i).symm)
    · have hj1' : ¬ (j < P.qx.length) := by simp [P, vP, hj1]
      by_cases hj2 : j < (ea x).length + q.eval (ea x).length
      · have hj2' : j < P.qx.length + P.Q := by simp [P, vP, hj2]
        rw [qbf P kP j hj_lt hk' hj1' hj2']
-       dsimp only [q2g, cellWire, auxSlot, Function.comp_apply]
+       dsimp only [q2g, cellWire, auxSlot, 𝒩]
        have hnd1 : ¬ (decide (j < (ea x).length) = true) := by simp [hj1]
        have hd2 : decide (j < (ea x).length + P.Q) = true := by simp [P, vP, hj2]
        rw [if_pos (decide_eq_true hk), if_neg hnd1, if_pos hd2]
        exact congrArg (fun w ↦ q11 _ w _)
-         (funext fun i ↦ qc.q4v P 0 (Nat.zero_le _) kP j hj_lt i)
+         (funext fun i ↦ qc.q4v P 0 (𝒱 _) kP j hj_lt i)
      · have hj2' : ¬ (j < P.qx.length + P.Q) := by simp [P, vP, hj2]
        rw [qae P kP j hj_lt hk' hj1' hj2']
-       dsimp only [q2g, cellWire, auxSlot, Function.comp_apply]
+       dsimp only [q2g, cellWire, auxSlot, 𝒩]
        have hnd1 : ¬ (decide (j < (ea x).length) = true) := by simp [hj1]
        have hnd2 : ¬ (decide (j < (ea x).length + P.Q) = true) := by simp [P, vP, hj2]
        rw [if_pos (decide_eq_true hk), if_neg hnd1, if_neg hnd2]
        exact congrArg (fun w ↦ q11 _ w _)
-         (funext fun i ↦ qc.q4v P 0 (Nat.zero_le _) kP j hj_lt i)
+         (funext fun i ↦ qc.q4v P 0 (𝒱 _) kP j hj_lt i)
  · have hk' : kP ≠ P.M.eK tm.k₀ := hk
    rw [qac P kP j hj_lt hk']
-   dsimp only [q2g, cellWire, auxSlot, Function.comp_apply]
+   dsimp only [q2g, cellWire, auxSlot, 𝒩]
    have hnd : ¬ (decide (k = M.eK tm.k₀) = true) := by simp [hk]
    rw [if_neg hnd]
    exact congrArg (fun w ↦ q11 _ w _)
-     (funext fun i ↦ qc.q4v P 0 (Nat.zero_le _) kP j hj_lt i)
+     (funext fun i ↦ qc.q4v P 0 (𝒱 _) kP j hj_lt i)
 def q1p (x : α) : ℕ :=
  1 + M.nK * (vP ea M inL inR hinR q2 q pTime x).S +
    ((vP ea M inL inR hinR q2 q pTime x).Q - 1)
@@ -6118,8 +6018,8 @@ noncomputable def q6y (k : Fin M.nK) (p : α × ℕ) (j : ℕ) : List Bool :=
    else q11 (q1a (q1o M k false false)) w aux
 lemma qbb :
    q1 (q6 ea q3) (id : List Bool → List Bool)
-     (fun p : α × ℕ ↦ (List.finRange M.nK).flatMap fun k ↦
-       (List.range (vP ea M inL inR hinR q2 q pTime p.1).S).flatMap fun j ↦
+     (fun p : α × ℕ ↦ (𝒦 M.nK).flatMap fun k ↦
+       (𝒞 (vP ea M inL inR hinR q2 q pTime p.1).S).flatMap fun j ↦
          q6y ea M inL inR hinR q2 q pTime k p j) := by
  let B := q16 M inR q2
  have hQ := q6n ea M inL inR hinR q2 q pTime
@@ -6204,7 +6104,7 @@ lemma qbb :
  exact hSP.q5p hCellBody
 lemma qej :
    q1 ea (id : List Bool → List Bool) fun x ↦
-     ((((List.finRange (vP ea M inL inR hinR q2 q pTime x).T).flatMap fun t ↦
+     ((((𝒦 (vP ea M inL inR hinR q2 q pTime x).T).flatMap fun t ↦
        (vP ea M inL inR hinR q2 q pTime x).q32 t.1 t.2).zipIdx
        (q1p ea M inL inR hinR q2 q pTime x)).flatMap
        (q2g (q16 M inR q2))) := by
@@ -6255,7 +6155,7 @@ lemma qej :
    else if i.1 < q4 M + q5 M then P.q8g p.2 (i.1 - q4 M)
    else P.q2m p.2 k.1 0 (i.1 - (q4 M + q5 M))
  have hHeadPart : q1 eaT (id : List Bool → List Bool)
-     (fun p : α × ℕ ↦ (List.finRange M.nK).flatMap fun k ↦
+     (fun p : α × ℕ ↦ (𝒦 M.nK).flatMap fun k ↦
        q11 (q1a (q22 M k)) (fun i ↦ wHeadVal k p i)
          ((vP ea M inL inR hinR q2 q pTime p.1).qf +
            (q1p ea M inL inR hinR q2 q pTime p.1 +
@@ -6283,10 +6183,8 @@ lemma qej :
      ((vP ea M inL inR hinR q2 q pTime x).q32 t.1 t.2).length =
        1 + M.nK + M.nK * (vP ea M inL inR hinR q2 q pTime x).S := by
    intro t
-   rw [qc.q3p, List.cons_append, List.length_cons, List.length_append,
-     List.length_map, List.length_finRange,
-     q2t _ _ (vP ea M inL inR hinR q2 q pTime x).S (fun _ _ ↦ by simp),
-     List.length_finRange]
+   rw [qc.q3p, 𝓽, 𝒬, 𝒪, 𝓆, 𝓁,
+     q2t _ _ (vP ea M inL inR hinR q2 q pTime x).S (fun _ _ ↦ by simp), 𝓁]
    simp only [vP, q4b]
    omega
  refine q81
@@ -6296,22 +6194,22 @@ lemma qej :
  have hsplit : (vP ea M inL inR hinR q2 q pTime x).q32 t ht =
      [⟨2 * q4 M + q5 M, q3s M,
        (vP ea M inL inR hinR q2 q pTime x).q2k t ht⟩] ++
-     ((List.finRange M.nK).map fun k ↦
+     ((𝒦 M.nK).map fun k ↦
        (⟨q4 M + 2 * q5 M, q22 M k,
-         (vP ea M inL inR hinR q2 q pTime x).q26 t (Nat.le_of_lt ht) k⟩ :
+         (vP ea M inL inR hinR q2 q pTime x).q26 t (𝒽 ht) k⟩ :
            q3x (vP ea M inL inR hinR q2 q pTime x).qf)) ++
-     ((List.finRange M.nK).flatMap fun k ↦
-       (List.finRange (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
+     ((𝒦 M.nK).flatMap fun k ↦
+       (𝒦 (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
          (⟨q4 M + 4 * q5 M, q1o M k (j.1 == 0)
            (j.1 + 1 == (vP ea M inL inR hinR q2 q pTime x).S),
            (vP ea M inL inR hinR q2 q pTime x).q1r t ht k j.1 j.2⟩ :
              q3x (vP ea M inL inR hinR q2 q pTime x).qf)) := by
    rw [qc.q3p]; rfl
  rw [hsplit, q2n, q2n]
- simp only [List.length_append, List.length_singleton, List.length_map, List.length_finRange]
+ simp only [𝒪, 𝔪, 𝓆, 𝓁]
  congr 1
  · congr 1
-   · simp only [List.zipIdx_singleton, List.flatMap_singleton, q2g]
+   · simp only [𝕏, 𝕊, q2g]
      congr 2; funext i
      refine (qc.qd4 (vP ea M inL inR hinR q2 q pTime x)
        t ht i).trans ?_
@@ -6322,7 +6220,7 @@ lemma qej :
        by_cases h2 : i.1 < q4 M + q5 M <;> simp only [h2, ↓reduceIte]
    · have hhd := q3o
        (fun k : Fin M.nK ↦ (⟨q4 M + 2 * q5 M, q22 M k,
-         (vP ea M inL inR hinR q2 q pTime x).q26 t (Nat.le_of_lt ht) k⟩ :
+         (vP ea M inL inR hinR q2 q pTime x).q26 t (𝒽 ht) k⟩ :
            q3x (vP ea M inL inR hinR q2 q pTime x).qf))
        (q1p ea M inL inR hinR q2 q pTime x +
          t * (1 + M.nK + M.nK * (vP ea M inL inR hinR q2 q pTime x).S) + 1) (q2g B)
@@ -6337,44 +6235,43 @@ lemma qej :
          simp only [hk, ↓reduceDIte, q2g]
          congr 2; funext i
          refine (qc.qcb (vP ea M inL inR hinR q2 q pTime x)
-           t (Nat.le_of_lt ht) ⟨k, hk⟩ i).trans ?_
+           t (𝒽 ht) ⟨k, hk⟩ i).trans ?_
          dsimp only [wHeadVal, vP, q12]
          by_cases h1 : i.1 < q4 M
          · simp only [h1, ↓reduceIte]
          · simp only [h1, ↓reduceIte]
            by_cases h2 : i.1 < q4 M + q5 M <;> simp only [h2, ↓reduceIte]
      rw [hhd]
-     have hz : (List.finRange M.nK).zipIdx 0 = (List.finRange M.nK).map fun k ↦ (k, k.1) :=
-       List.ext_getElem (by simp) fun i _ _ ↦ by simp
-     have hfin : (List.finRange M.nK).flatMap (fun k ↦
+     have hz : (𝒦 M.nK).zipIdx 0 = (𝒦 M.nK).map fun k ↦ (k, k.1) := 𝓢 (by simp) fun i _ _ ↦ by simp
+     have hfin : (𝒦 M.nK).flatMap (fun k ↦
          q11 (q1a (q22 M k)) (fun i ↦ wHeadVal k (x, t) i)
            ((vP ea M inL inR hinR q2 q pTime x).qf +
              (q1p ea M inL inR hinR q2 q pTime x +
                t * (1 + M.nK + M.nK * (vP ea M inL inR hinR q2 q pTime x).S) +
                1 + k.1) * B)) =
-         (((List.finRange M.nK).map id).zipIdx 0).flatMap fun q0 ↦
+         (((𝒦 M.nK).map id).zipIdx 0).flatMap fun q0 ↦
            q11 (q1a (q22 M q0.1)) (fun i ↦ wHeadVal q0.1 (x, t) i)
              ((vP ea M inL inR hinR q2 q pTime x).qf +
                (q1p ea M inL inR hinR q2 q pTime x +
                  t * (1 + M.nK + M.nK * (vP ea M inL inR hinR q2 q pTime x).S) +
                  1 + q0.1.1) * B) := by
-       rw [List.map_id, hz, List.flatMap_map]
+       rw [𝓦, hz, 𝕃]
      rw [hfin]
      symm
      exact q3o id 0 _ _ fun k hk ↦ by simp [hk]
  · rw [q3j (n := M.nK)
      (c := (vP ea M inL inR hinR q2 q pTime x).S)
      (fun k : Fin M.nK ↦
-       (List.finRange (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
+       (𝒦 (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
          (⟨q4 M + 4 * q5 M, q1o M k (j.1 == 0)
            (j.1 + 1 == (vP ea M inL inR hinR q2 q pTime x).S),
            (vP ea M inL inR hinR q2 q pTime x).q1r t ht k j.1 j.2⟩ :
              q3x (vP ea M inL inR hinR q2 q pTime x).qf))
-     (fun _ ↦ by rw [List.length_map, List.length_finRange])
+     (fun _ ↦ by rw [𝓆, 𝓁])
      (q1p ea M inL inR hinR q2 q pTime x +
        t * (1 + M.nK + M.nK * (vP ea M inL inR hinR q2 q pTime x).S) + (1 + M.nK))
      (q2g B)]
-   refine List.flatMap_congr fun k _ ↦ ?_
+   refine 𝕡 fun k _ ↦ ?_
    refine q3o
      (fun j : Fin (vP ea M inL inR hinR q2 q pTime x).S ↦
        (⟨q4 M + 4 * q5 M, q1o M k (j.1 == 0)
@@ -6407,7 +6304,7 @@ lemma qej :
      by_cases hjr : j + 1 < (ea x).length + q.eval (ea x).length +
          M.maxDepth * pTime.eval ((ea x).length + q.eval (ea x).length) + 1
      · simp only [hjr, ↓reduceIte, decide_true]
-     · simp only [hjr, ↓reduceIte, decide_false, Bool.false_eq_true]
+     · simp only [hjr, ↓reduceIte, decide_false, 𝔁]
    have hc1 : ∀ (z l : Bool) (w1 w2 : Fin (q4 M + 4 * q5 M) → ℕ) (a1 a2 : ℕ),
        w1 = w2 → a1 = a2 →
        q11 (q1a (q1o M k z l)) w1 a1 =
@@ -6473,7 +6370,7 @@ theorem q61 :
      (hN0.of_eq fun _ ↦ by simp)
  have hBlk1 := qet ea M inL inR hinR q2 q pTime
  have hBlk2 : q1 ea (id : List Bool → List Bool) fun x ↦
-     ((((List.finRange ((vP ea M inL inR hinR q2 q pTime x).Q - 1)).pmap
+     ((((𝒦 ((vP ea M inL inR hinR q2 q pTime x).Q - 1)).pmap
        (fun r hr ↦ (vP ea M inL inR hinR q2 q pTime x).q3c r.1 hr)
        fun r _ ↦ by have := r.2; omega).zipIdx
        (1 + M.nK * (vP ea M inL inR hinR q2 q pTime x).S)).flatMap (q2g B)) := by
@@ -6518,13 +6415,13 @@ theorem q61 :
    · have hi' : i.1 < q5 (vP ea M inL inR hinR q2 q pTime x).M := hi
      rw [dif_pos hi', if_pos hi]
      refine (qc.q4v (vP ea M inL inR hinR q2 q pTime x)
-       0 (Nat.zero_le _) _ _ _ _).trans ?_
-     simp only [vP, q4b, q69, List.length_map]; rfl
+       0 (𝒱 _) _ _ _ _).trans ?_
+     simp only [vP, q4b, q69, 𝓆]; rfl
    · have hi' : ¬ (i.1 < q5 (vP ea M inL inR hinR q2 q pTime x).M) := hi
      rw [dif_neg hi', if_neg hi]
      refine (qc.q4v (vP ea M inL inR hinR q2 q pTime x)
-       0 (Nat.zero_le _) _ _ _ _).trans ?_
-     simp only [vP, q4b, q69, List.length_map]; rfl
+       0 (𝒱 _) _ _ _ _).trans ?_
+     simp only [vP, q4b, q69, 𝓆]; rfl
  have hBlk3 := qej ea M inL inR hinR q2 q pTime
  let s4 (x : α) :=
    let P := vP ea M inL inR hinR q2 q pTime x
@@ -6563,33 +6460,29 @@ theorem q61 :
    funext p; dsimp only [q2g]; rw [qcc]; rfl
  rw [hslot_fn, qc.q2q, q2n, q2n,
    q2n, q2n]
- have hcell_len : ((List.finRange (vP ea M inL inR hinR q2 q pTime x).M.nK).flatMap
-     fun k ↦ (List.finRange (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
+ have hcell_len : ((𝒦 (vP ea M inL inR hinR q2 q pTime x).M.nK).flatMap
+     fun k ↦ (𝒦 (vP ea M inL inR hinR q2 q pTime x).S).map fun j ↦
        (vP ea M inL inR hinR q2 q pTime x).q1g k j.1 j.2).length =
      M.nK * (vP ea M inL inR hinR q2 q pTime x).S := by
-   rw [q2t _ _ (vP ea M inL inR hinR q2 q pTime x).S (fun _ _ ↦ by simp),
-     List.length_finRange]; rfl
- have hstep_len : ((List.finRange (vP ea M inL inR hinR q2 q pTime x).T).flatMap fun t ↦
+   rw [q2t _ _ (vP ea M inL inR hinR q2 q pTime x).S (fun _ _ ↦ by simp), 𝓁]; rfl
+ have hstep_len : ((𝒦 (vP ea M inL inR hinR q2 q pTime x).T).flatMap fun t ↦
      (vP ea M inL inR hinR q2 q pTime x).q32 t.1 t.2).length =
      (vP ea M inL inR hinR q2 q pTime x).T *
        (1 + M.nK + M.nK * (vP ea M inL inR hinR q2 q pTime x).S) := by
    refine (q2t _ _
      (1 + M.nK + M.nK * (vP ea M inL inR hinR q2 q pTime x).S) fun t _ ↦ ?_).trans
-     (by rw [List.length_finRange])
-   rw [qc.q3p, List.cons_append, List.length_cons, List.length_append,
-     List.length_map, List.length_finRange,
-     q2t _ _ (vP ea M inL inR hinR q2 q pTime x).S (fun _ _ ↦ by simp),
-     List.length_finRange]
+     (by rw [𝓁])
+   rw [qc.q3p, 𝓽, 𝒬, 𝒪, 𝓆, 𝓁,
+     q2t _ _ (vP ea M inL inR hinR q2 q pTime x).S (fun _ _ ↦ by simp), 𝓁]
    simp only [vP, q4b]
    omega
- simp only [List.length_append, List.length_singleton, hcell_len, List.length_pmap,
-   List.length_finRange, hstep_len, Nat.zero_add]
+ simp only [𝒪, 𝔪, hcell_len, 𝖎, 𝓁, hstep_len, 𝓚]
  congr 1
  · congr 1
    · congr 1
-     simp only [List.zipIdx_singleton, List.flatMap_singleton, q2g]
+     simp only [𝕏, 𝕊, q2g]
      congr 2
- · simp only [List.zipIdx_singleton, List.flatMap_singleton, q2g]
+ · simp only [𝕏, 𝕊, q2g]
    congr 2
    funext i
    rw [qc.qau]
@@ -6619,7 +6512,7 @@ theorem q6d {α αΓ : Type} [Finite αΓ]
  let M : qj MV.tm := qfk MV.tm
  let inL : αΓ → Fin M.C := fun a ↦ M.q54 (MV.inputAlphabet.symm (.inl a))
  let inR : Bool → Fin M.C := fun b ↦ M.q54 (MV.inputAlphabet.symm (.inr b))
- have hinR : Function.Injective inR :=
+ have hinR : 𝓊 inR :=
    M.qav.comp (MV.inputAlphabet.symm.injective.comp Sum.inr_injective)
  let q2 : Fin M.C → Bool := fun c ↦
    match M.ev MV.tm.k₁ c with
@@ -6641,7 +6534,7 @@ theorem q6d {α αΓ : Type} [Finite αΓ]
    intro x w hw initCfg res
    have hlen_le :
        (q6 ea id (x, w)).length ≤ (ea x).length + q.eval (ea x).length := by
-     simp only [q1k, id_eq, List.length_append, List.length_map]
+     simp only [q1k, id_eq, 𝒪, 𝓆]
      omega
    have hout_t : TM2OutputsInTime MV.tm
        ((q6 ea id (x, w)).map MV.inputAlphabet.invFun)
@@ -6650,9 +6543,8 @@ theorem q6d {α αΓ : Type} [Finite αΓ]
      (MV.outputsFun (x, w)).mono (MV.time.q51 hlen_le)
    have hmap : ((q6 ea id (x, w)).map MV.inputAlphabet.invFun).map M.q54 =
        (ea x).map inL ++ w.map inR := by
-     rw [q1k, id_eq, List.map_append, List.map_append, List.map_map,
-       List.map_map, List.map_map, List.map_map]
-     simp [inL, inR, Function.comp_def]
+     rw [q1k, id_eq, 𝓓, 𝓓, 𝔄, 𝔄, 𝔄, 𝔄]
+     simp [inL, inR, 𝓑]
    let initCfg0 : q2v (Fin M.nK) (Fin M.nPC) (Fin M.nσ) (Fin M.C) :=
      (some M.q76, M.q8z, fun k ↦ if k = M.eK MV.tm.k₀ then
        ((q6 ea id (x, w)).map MV.inputAlphabet.invFun).map M.q54 else [])
@@ -6689,7 +6581,7 @@ theorem q6d {α αΓ : Type} [Finite αΓ]
    exact ⟨w, hw, hpc, sym, hhd, hacc.mpr hV⟩
  · rintro ⟨w, hw, hpc, sym, hhd, hacc⟩
    obtain ⟨_, sym', hhd', hacc'⟩ := hrun x w hw
-   have hsym : sym = sym' := Option.some.inj (hhd.symm.trans hhd')
+   have hsym : sym = sym' := 𝓼 (hhd.symm.trans hhd')
    exact ⟨w, hw, hacc'.mp (hsym ▸ hacc)⟩
 end Computability
 end
@@ -6712,7 +6604,7 @@ structure PG (V : Type) where
  nb : V → Fin 3 → V
  rp : V → Fin 3 → Fin 3
  q84 : ∀ v k, nb (nb v k) (rp v k) = v
- inj : ∀ v, Function.Injective (nb v)
+ inj : ∀ v, 𝓊 (nb v)
  irr : ∀ v k, nb v k ≠ v
  tf : ∀ v k k1 k2, nb (nb v k) k1 ≠ nb v k2
 variable {V : Type} [Fintype V] [DecidableEq V] {N : ℕ}
@@ -6720,7 +6612,7 @@ namespace PG
 def qfv (G : PG V) (l : V → Fin 3 → Lab) : Prop :=
  (∀ v k, l (G.nb v k) (G.rp v k) = (l v k).flip) ∧ ∀ v, okv (l v 0) (l v 1) (l v 2)
 def edges (G : PG V) (e : V ≃ Fin N) : Finset (Edge N) :=
- Finset.univ.filter (fun x => x.1 < x.2 ∧ ∃ k, e (G.nb (e.symm x.1) k) = x.2)
+ 𝓈.filter (fun x => x.1 < x.2 ∧ ∃ k, e (G.nb (e.symm x.1) k) = x.2)
 theorem qma (G : PG V) (v : V) (k : Fin 3) : G.rp (G.nb v k) (G.rp v k) = k := by
  apply G.inj v
  have h := G.q84 (G.nb v k) (G.rp v k)
@@ -6732,9 +6624,9 @@ theorem q8v (G : PG V) (e : V ≃ Fin N) (v : V) (k : Fin 3) : G.he e v k ∈ G.
  have hne : e v ≠ e (G.nb v k) := fun h => G.irr v k (e.injective h).symm
  unfold he edges
  split_ifs with h
- · simp only [Finset.mem_filter, Finset.mem_univ, true_and, Equiv.symm_apply_apply]
+ · simp only [𝒢, 𝒰, true_and, Equiv.symm_apply_apply]
    exact ⟨h, k, rfl⟩
- · simp only [Finset.mem_filter, Finset.mem_univ, true_and, Equiv.symm_apply_apply]
+ · simp only [𝒢, 𝒰, true_and, Equiv.symm_apply_apply]
    refine ⟨lt_of_le_of_ne (not_lt.mp h) (Ne.symm hne), G.rp v k, by rw [G.q84]⟩
 theorem q6t (G : PG V) (e : V ≃ Fin N) (v : V) (k : Fin 3) :
    G.he e (G.nb v k) (G.rp v k) = G.he e v k := by
@@ -6750,7 +6642,7 @@ theorem mem_edges (G : PG V) (e : V ≃ Fin N) (x : Edge N) :
    x ∈ G.edges e ↔ ∃ v k, G.he e v k = x ∧ e v < e (G.nb v k) := by
  constructor
  · intro hx
-   simp only [edges, Finset.mem_filter, Finset.mem_univ, true_and] at hx
+   simp only [edges, 𝒢, 𝒰, true_and] at hx
    obtain ⟨hlt, k, hk⟩ := hx
    refine ⟨e.symm x.1, k, ?_, ?_⟩
    · unfold he
@@ -6788,7 +6680,7 @@ theorem qft (G : PG V) (e : V ≃ Fin N) (v : V) :
    (G.edges e).filter (fun x => x.1 = e v ∨ x.2 = e v) =
      {G.he e v 0, G.he e v 1, G.he e v 2} := by
  ext x
- simp only [Finset.mem_filter]
+ simp only [𝒢]
  constructor
  · rintro ⟨hx, hv⟩
    obtain ⟨w, j, rfl, -⟩ := (G.mem_edges e x).mp hx
@@ -6799,18 +6691,18 @@ theorem qft (G : PG V) (e : V ≃ Fin N) (v : V) :
      exact qhc (G.he e v) _
  · intro hx
    have : ∃ i, x = G.he e v i := by
-     simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+     simp only [𝓀, 𝒲] at hx
      rcases hx with h | h | h <;> exact ⟨_, h⟩
    obtain ⟨i, rfl⟩ := this
    exact ⟨G.q8v e v i, (G.q8o e v i (e v)).mpr (Or.inl rfl)⟩
-theorem q6p (G : PG V) (e : V ≃ Fin N) (v : V) : Function.Injective (G.he e v) := by
+theorem q6p (G : PG V) (e : V ≃ Fin N) (v : V) : 𝓊 (G.he e v) := by
  intro k j h
  rcases (G.q8i e v v k j).mp h with ⟨-, h1⟩ | ⟨h1, -⟩
  · exact h1.symm
  · exact absurd h1.symm (G.irr v k)
 theorem qgu (G : PG V) (e : V ≃ Fin N) : cubic (G.edges e) := by
  refine ⟨fun x hx => ?_, fun a => ?_⟩
- · simp only [edges, Finset.mem_filter] at hx
+ · simp only [edges, 𝒢] at hx
    exact hx.2.1
  · have := G.qft e (e.symm a)
    simp only [Equiv.apply_symm_apply] at this
@@ -6821,29 +6713,29 @@ theorem qgu (G : PG V) (e : V ≃ Fin N) : cubic (G.edges e) := by
      have := G.q6p e _ h; exact absurd this (by decide)
    have h12 : G.he e (e.symm a) 1 ≠ G.he e (e.symm a) 2 := fun h => by
      have := G.q6p e _ h; exact absurd this (by decide)
-   rw [Finset.card_insert_of_notMem (by simp [h01, h02]), Finset.card_pair h12]
+   rw [𝓸 (by simp [h01, h02]), 𝕀 h12]
 theorem qbd (G : PG V) (e : V ≃ Fin N) : 2 * (G.edges e).card = 3 * N := by
- have hV : Fintype.card V = N := by simpa using Fintype.card_congr e
- have h1 : (Finset.univ : Finset (V × Fin 3)).card = 3 * N := by
-   simp [Finset.card_univ, Fintype.card_prod, hV, mul_comm]
- have hmap : ((Finset.univ : Finset (V × Fin 3)) : Set (V × Fin 3)).MapsTo (fun p => G.he e p.1 p.2)
+ have hV : 𝒵 V = N := by simpa using Ĕ e
+ have h1 : (𝓈 : Finset (V × Fin 3)).card = 3 * N := by
+   simp [Ĭ, Ē, hV, mul_comm]
+ have hmap : ((𝓈 : Finset (V × Fin 3)) : Set (V × Fin 3)).MapsTo (fun p => G.he e p.1 p.2)
      (G.edges e) := fun p _ => G.q8v e p.1 p.2
- rw [Finset.card_eq_sum_card_fiberwise hmap] at h1
+ rw [Ķ hmap] at h1
  have hfib : ∀ x ∈ G.edges e,
-     (Finset.univ.filter (fun p : V × Fin 3 => G.he e p.1 p.2 = x)).card = 2 := by
+     (𝓈.filter (fun p : V × Fin 3 => G.he e p.1 p.2 = x)).card = 2 := by
    intro x hx
    obtain ⟨v, k, rfl, -⟩ := (G.mem_edges e x).mp hx
-   have : Finset.univ.filter (fun p : V × Fin 3 => G.he e p.1 p.2 = G.he e v k) =
+   have : 𝓈.filter (fun p : V × Fin 3 => G.he e p.1 p.2 = G.he e v k) =
        {(v, k), (G.nb v k, G.rp v k)} := by
      ext ⟨w, j⟩
-     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton,
+     simp only [𝒢, 𝒰, true_and, 𝓀, 𝒲,
        Prod.mk.injEq]
      rw [eq_comm, G.q8i]
-   rw [this, Finset.card_pair]
+   rw [this, 𝕀]
    intro h
    simp only [Prod.mk.injEq] at h
    exact G.irr v k h.1.symm
- rw [Finset.sum_congr rfl hfib, Finset.sum_const, smul_eq_mul] at h1
+ rw [𝔓 rfl hfib, 𝔨, smul_eq_mul] at h1
  linarith
 def oP (a b c : Lab) : Fin 3 := if a = .O then 0 else if b = .O then 1 else 2
 def mP (a b c : Lab) : Fin 3 := if a = .M then 0 else if b = .M then 1 else 2
@@ -6854,7 +6746,7 @@ theorem vfO : ∀ a b c : Lab, okv a b c → ∀ k : Fin 3, tri a b c k = .O →
    mP a b c ≠ k ∧ tri a b c (mP a b c) = .M ∧ oP a b c = k := by decide
 theorem qe8 (f : Fin 3 → Lab) (k : Fin 3) : tri (f 0) (f 1) (f 2) k = f k := by fin_cases k <;> rfl
 theorem qb7 (p : Finset (Edge N)) (a : Fin N) : a ∈ incidentVertices p ↔ ∃ x ∈ p, x.1 = a ∨ x.2 = a := by
- simp only [incidentVertices, Finset.mem_union, Finset.mem_image]
+ simp only [incidentVertices, 𝖂, 𝓫]
  constructor
  · rintro (⟨x, hx, rfl⟩ | ⟨x, hx, rfl⟩)
    · exact ⟨x, hx, Or.inl rfl⟩
@@ -6864,11 +6756,10 @@ theorem qb7 (p : Finset (Edge N)) (a : Fin N) : a ∈ incidentVertices p ↔ ∃
    · exact Or.inr ⟨x, hx, h⟩
 theorem qfp {α : Type} [DecidableEq α] {a b c d : α} (h1 : a ≠ b) (h2 : a ≠ c) (h3 : a ≠ d) (h4 : b ≠ c)
    (h5 : b ≠ d) (h6 : c ≠ d) : ({a, b, c, d} : Finset α).card = 4 := by
- rw [Finset.card_insert_of_notMem (by simp [h1, h2, h3]), Finset.card_insert_of_notMem (by simp [h4, h5]),
-   Finset.card_pair h6]
+ rw [𝓸 (by simp [h1, h2, h3]), 𝓸 (by simp [h4, h5]), 𝕀 h6]
 theorem qcv {α : Type} [DecidableEq α] {a b c : α} (h1 : a ≠ b) (h2 : a ≠ c) (h4 : b ≠ c) :
    ({a, b, c} : Finset α).card = 3 := by
- rw [Finset.card_insert_of_notMem (by simp [h1, h2]), Finset.card_pair h4]
+ rw [𝓸 (by simp [h1, h2]), 𝕀 h4]
 section Part
 variable (G : PG V) (e : V ≃ Fin N) (l : V → Fin 3 → Lab)
 def qa4 (v : V) : Fin 3 := oP (l v 0) (l v 1) (l v 2)
@@ -6893,7 +6784,7 @@ theorem qhi {u : V} :
    star G e u ⊆ G.edges e ∧ (star G e u).card = 3 ∧ (incidentVertices (star G e u)).card = 4 := by
  refine ⟨?_, ?_, ?_⟩
  · intro x hx
-   simp only [star, Finset.mem_insert, Finset.mem_singleton] at hx
+   simp only [star, 𝓀, 𝒲] at hx
    rcases hx with rfl | rfl | rfl <;> exact G.q8v e _ _
  · unfold star
    exact qcv (fun h => absurd (G.q6p e u h) (by decide)) (fun h => absurd (G.q6p e u h) (by decide))
@@ -6901,7 +6792,7 @@ theorem qhi {u : V} :
  · have hiv : incidentVertices (star G e u) = {e u, e (G.nb u 0), e (G.nb u 1), e (G.nb u 2)} := by
      ext a
      rw [qb7]
-     simp only [star, Finset.mem_insert, Finset.mem_singleton, exists_eq_or_imp, exists_eq_left, G.q8o]
+     simp only [star, 𝓀, 𝒲, exists_eq_or_imp, exists_eq_left, G.q8o]
      constructor
      · rintro ((h | h) | (h | h) | (h | h)) <;> simp [← h]
      · rintro (h | h | h | h) <;> simp [h]
@@ -6948,7 +6839,7 @@ theorem qh9 {u : V} {m : Fin 3} (h : l u m = .M) :
  unfold p4
  rw [G.q6t, G.q84]
  ext x
- simp only [Finset.mem_insert, Finset.mem_singleton]
+ simp only [𝓀, 𝒲]
  tauto
 theorem part_mem (v : V) (k : Fin 3) : G.he e v k ∈ part G e l v k := by
  unfold part
@@ -6957,7 +6848,7 @@ theorem part_mem (v : V) (k : Fin 3) : G.he e v k ∈ part G e l v k := by
  · next h =>
    split_ifs with hs
    · exact qhc (G.he e v) k
-   · simp only [p4, (atO hl h hs).2.2, Finset.mem_insert, Finset.mem_singleton]
+   · simp only [p4, (atO hl h hs).2.2, 𝓀, 𝒲]
      tauto
  · next h =>
    have hO : l (G.nb v k) (G.rp v k) = .O := by rw [hl.1 v k, h]; rfl
@@ -6965,7 +6856,7 @@ theorem part_mem (v : V) (k : Fin 3) : G.he e v k ∈ part G e l v k := by
    · rw [← G.q6t e v k]
      exact qhc (G.he e (G.nb v k)) (G.rp v k)
    · rw [← G.q6t e v k]
-     simp only [p4, (atO hl hO hs).2.2, Finset.mem_insert, Finset.mem_singleton]
+     simp only [p4, (atO hl hO hs).2.2, 𝓀, 𝒲]
      tauto
 theorem qjj {u : V} {m : Fin 3} (h : l u m = .M) :
    p4 G e l u m ⊆ G.edges e ∧ (p4 G e l u m).card = 3 ∧ (incidentVertices (p4 G e l u m)).card = 4 := by
@@ -6987,7 +6878,7 @@ theorem qjj {u : V} {m : Fin 3} (h : l u m = .M) :
  have yz : y ≠ z := fun h' => G.tf u m (qa4 l w) (qa4 l u) (by rw [← hwdef, ← hzdef, ← hydef, h'])
  refine ⟨?_, ?_, ?_⟩
  · intro x hx
-   simp only [p4, Finset.mem_insert, Finset.mem_singleton] at hx
+   simp only [p4, 𝓀, 𝒲] at hx
    rcases hx with rfl | rfl | rfl <;> exact G.q8v e _ _
  · unfold p4
    refine qcv ?_ ?_ ?_
@@ -7003,7 +6894,7 @@ theorem qjj {u : V} {m : Fin 3} (h : l u m = .M) :
  · have hiv : incidentVertices (p4 G e l u m) = {e u, e w, e y, e z} := by
      ext a
      rw [qb7]
-     simp only [p4, Finset.mem_insert, Finset.mem_singleton, exists_eq_or_imp, exists_eq_left, G.q8o,
+     simp only [p4, 𝓀, 𝒲, exists_eq_or_imp, exists_eq_left, G.q8o,
        ← hwdef, ← hydef, ← hzdef]
      constructor
      · rintro ((h | h) | (h | h) | (h | h)) <;> simp [← h]
@@ -7038,13 +6929,13 @@ theorem qfg (v : V) (k : Fin 3) (w : V) (j : Fin 3) (hw : G.he e w j ∈ part G 
  obtain ⟨u, ⟨hs, hp⟩ | ⟨m, hm, hp⟩⟩ := qe3 hl v k
  · rw [hp] at hw ⊢
    have hsu : ∀ i, part G e l u i = star G e u := fun i => by rw [qe9 (qhb hl hs i), if_pos hs]
-   simp only [star, Finset.mem_insert, Finset.mem_singleton] at hw
+   simp only [star, 𝓀, 𝒲] at hw
    rcases hw with h | h | h <;> rw [qcw hl h, hsu]
  · rw [hp] at hw ⊢
    obtain ⟨hu1, hu2, hu3⟩ := atM hl hm
    have hw' : l (G.nb u m) (G.rp u m) = .M := by rw [hl.1 u m, hm]; rfl
    obtain ⟨hw1, hw2, hw3⟩ := atM hl hw'
-   simp only [p4, Finset.mem_insert, Finset.mem_singleton] at hw
+   simp only [p4, 𝓀, 𝒲] at hw
    rcases hw with h | h | h
    · rw [qcw hl h, qg3 hm]
    · rw [qcw hl h, qe9 hu2, if_neg (qc8 hl hm), hu3]
@@ -7053,22 +6944,22 @@ end Part
 theorem qg0 (G : PG V) (e : V ≃ Fin N) (l : V → Fin 3 → Lab) (hl : G.qfv l) :
    admitsPartition (G.edges e) (2 * N) := by
  classical
- set parts := Finset.univ.image (fun p : V × Fin 3 => part G e l p.1 p.2) with hpdef
+ set parts := 𝓈.image (fun p : V × Fin 3 => part G e l p.1 p.2) with hpdef
  have props : ∀ P ∈ parts, P ⊆ G.edges e ∧ P.card = 3 ∧ (incidentVertices P).card = 4 := by
    intro P hP
-   obtain ⟨⟨v, k⟩, -, rfl⟩ := Finset.mem_image.mp hP
+   obtain ⟨⟨v, k⟩, -, rfl⟩ := 𝓫.mp hP
    exact qbm hl v k
  have hdisj : ∀ P ∈ parts, ∀ Q ∈ parts, P ≠ Q → Disjoint P Q := by
    intro P hP Q hQ hne
-   obtain ⟨⟨v, k⟩, -, rfl⟩ := Finset.mem_image.mp hP
-   obtain ⟨⟨w, j⟩, -, rfl⟩ := Finset.mem_image.mp hQ
-   rw [Finset.disjoint_left]
+   obtain ⟨⟨v, k⟩, -, rfl⟩ := 𝓫.mp hP
+   obtain ⟨⟨w, j⟩, -, rfl⟩ := 𝓫.mp hQ
+   rw [𝕓]
    intro x hx hx'
    obtain ⟨y, i, rfl, -⟩ := (G.mem_edges e x).mp ((qbm hl v k).1 hx)
    exact hne ((qfg hl v k y i hx).symm.trans (qfg hl w j y i hx'))
  have hU : parts.biUnion id = G.edges e := by
    ext x
-   simp only [hpdef, Finset.mem_biUnion, Finset.mem_image, Finset.mem_univ, true_and, id]
+   simp only [hpdef, 𝔍, 𝓫, 𝒰, true_and, id]
    constructor
    · rintro ⟨P, ⟨⟨v, k⟩, rfl⟩, hx⟩
      exact (qbm hl v k).1 hx
@@ -7077,51 +6968,51 @@ theorem qg0 (G : PG V) (e : V ≃ Fin N) (l : V → Fin 3 → Lab) (hl : G.qfv l
      exact ⟨_, ⟨⟨y, i⟩, rfl⟩, part_mem hl y i⟩
  refine ⟨parts, fun P hP => (props P hP).2.1, hdisj, hU, ?_⟩
  have hsum : ∑ P ∈ parts, (incidentVertices P).card = 4 * parts.card := by
-   rw [Finset.sum_congr rfl (fun P hP => (props P hP).2.2), Finset.sum_const, smul_eq_mul, mul_comm]
+   rw [𝔓 rfl (fun P hP => (props P hP).2.2), 𝔨, smul_eq_mul, mul_comm]
  have hcard : (G.edges e).card = 3 * parts.card := by
-   rw [← hU, Finset.card_biUnion (s := parts) (t := id) (fun P hP Q hQ hne => hdisj P hP Q hQ hne)]
+   rw [← hU, 𝕘 (s := parts) (t := id) (fun P hP Q hQ hne => hdisj P hP Q hQ hne)]
    simp only [id]
-   rw [Finset.sum_congr rfl (fun P hP => (props P hP).2.1), Finset.sum_const, smul_eq_mul, mul_comm]
+   rw [𝔓 rfl (fun P hP => (props P hP).2.1), 𝔨, smul_eq_mul, mul_comm]
  have h2 := G.qbd e
  omega
 def deg (p : Finset (Edge N)) (a : Fin N) : ℕ := (p.filter (fun x => x.1 = a ∨ x.2 = a)).card
 section Ext
 variable (G : PG V) (e : V ≃ Fin N)
 theorem q8l {x : Edge N} (hx : x ∈ G.edges e) : x.1 < x.2 := by
- simp only [edges, Finset.mem_filter] at hx
+ simp only [edges, 𝒢] at hx
  exact hx.2.1
 theorem qe5 {v : V} {x : Edge N} (hx : x ∈ G.edges e) (hv : x.1 = e v ∨ x.2 = e v) : ∃ k, x = G.he e v k := by
- have : x ∈ (G.edges e).filter (fun x => x.1 = e v ∨ x.2 = e v) := Finset.mem_filter.mpr ⟨hx, hv⟩
+ have : x ∈ (G.edges e).filter (fun x => x.1 = e v ∨ x.2 = e v) := 𝒢.mpr ⟨hx, hv⟩
  rw [G.qft e v] at this
- simp only [Finset.mem_insert, Finset.mem_singleton] at this
+ simp only [𝓀, 𝒲] at this
  rcases this with h | h | h <;> exact ⟨_, h⟩
 theorem qce {p : Finset (Edge N)} (hp : p ⊆ G.edges e) (v : V) :
-   deg p (e v) = (Finset.univ.filter (fun k : Fin 3 => G.he e v k ∈ p)).card := by
+   deg p (e v) = (𝓈.filter (fun k : Fin 3 => G.he e v k ∈ p)).card := by
  have : p.filter (fun x => x.1 = e v ∨ x.2 = e v) =
-     (Finset.univ.filter (fun k => G.he e v k ∈ p)).image (G.he e v) := by
+     (𝓈.filter (fun k => G.he e v k ∈ p)).image (G.he e v) := by
    ext x
-   simp only [Finset.mem_filter, Finset.mem_image, Finset.mem_univ, true_and]
+   simp only [𝒢, 𝓫, 𝒰, true_and]
    constructor
    · rintro ⟨hx, hi⟩
      obtain ⟨k, rfl⟩ := G.qe5 e (hp hx) hi
      exact ⟨k, hx, rfl⟩
    · rintro ⟨k, hk, rfl⟩
      exact ⟨hk, (G.q8o e v k (e v)).mpr (Or.inl rfl)⟩
- rw [deg, this, Finset.card_image_of_injective _ (G.q6p e v)]
+ rw [deg, this, İ _ (G.q6p e v)]
 structure GP (p : Finset (Edge N)) : Prop where
  sub : p ⊆ G.edges e
  c3 : p.card = 3
  iv4 : (incidentVertices p).card = 4
 theorem qgb {p : Finset (Edge N)} (hp : G.GP e p) (a : Fin N) : deg p a ≤ 3 := by
- rw [← hp.c3]; exact Finset.card_filter_le _ _
+ rw [← hp.c3]; exact ı _ _
 theorem deg_pos {p : Finset (Edge N)} {v : V} {k : Fin 3} (hk : G.he e v k ∈ p) :
    1 ≤ deg p (e v) := by
- apply Finset.card_pos.mpr
- exact ⟨_, Finset.mem_filter.mpr ⟨hk, (G.q8o e v k (e v)).mpr (Or.inl rfl)⟩⟩
+ apply 𝖈.mpr
+ exact ⟨_, 𝒢.mpr ⟨hk, (G.q8o e v k (e v)).mpr (Or.inl rfl)⟩⟩
 theorem qgi {p : Finset (Edge N)} {v : V} {k : Fin 3} (hk : G.he e v k ∈ p) :
    1 ≤ deg p (e (G.nb v k)) := by
- apply Finset.card_pos.mpr
- exact ⟨_, Finset.mem_filter.mpr ⟨hk, (G.q8o e v k _).mpr (Or.inr rfl)⟩⟩
+ apply 𝖈.mpr
+ exact ⟨_, 𝒢.mpr ⟨hk, (G.q8o e v k _).mpr (Or.inr rfl)⟩⟩
 theorem qfa {y z : Edge N} (hy : y ∈ G.edges e) (hz : z ∈ G.edges e) (h1 : y.1 = z.1 ∨ y.1 = z.2)
    (h2 : y.2 = z.1 ∨ y.2 = z.2) : y = z := by
  have ly := G.q8l e hy
@@ -7191,7 +7082,7 @@ theorem qdi {q : Edge N} (hq : q ∈ G.edges e) {c s : Fin N} (hqc : cont q c) (
 theorem qlg {p : Finset (Edge N)} (hp : p ⊆ G.edges e) (hc : p.card = 3) : 4 ≤ (incidentVertices p).card := by
  by_contra hlt
  push Not at hlt
- obtain ⟨x, y, z, hxy, hxz, hyz, rfl⟩ := Finset.card_eq_three.mp hc
+ obtain ⟨x, y, z, hxy, hxz, hyz, rfl⟩ := ĵ.mp hc
  have hx : x ∈ G.edges e := hp (by simp)
  have hy : y ∈ G.edges e := hp (by simp)
  have hz : z ∈ G.edges e := hp (by simp)
@@ -7200,9 +7091,9 @@ theorem qlg {p : Finset (Edge N)} (hp : p ⊆ G.edges e) (hc : p.card = 3) : 4 �
  have c1 : c ≠ x.1 := fun h => hcx (Or.inl h.symm)
  have c2 : c ≠ x.2 := fun h => hcx (Or.inr h.symm)
  have hS : ({x.1, x.2, c} : Finset (Fin N)) = incidentVertices {x, y, z} := by
-   apply Finset.eq_of_subset_of_card_le
+   apply 𝔉
    · intro t ht
-     simp only [Finset.mem_insert, Finset.mem_singleton] at ht
+     simp only [𝓀, 𝒲] at ht
      rcases ht with rfl | rfl | rfl
      · exact qcu (Or.inl (Or.inl rfl))
      · exact qcu (Or.inl (Or.inr rfl))
@@ -7253,39 +7144,39 @@ theorem q7d (v : V) (k : Fin 3) (t : Fin N) : cont (G.he e v k) t ↔ (e v = t �
 theorem qem {p : Finset (Edge N)} (hp : G.GP e p) {v : V} {k : Fin 3} (hk : G.he e v k ∈ p)
    (h1 : deg p (e v) = 1) : ∀ i, G.he e v i ∈ p → i = k := by
  rw [G.qce e hp.sub] at h1
- obtain ⟨a, ha⟩ := Finset.card_eq_one.mp h1
- have hk' : k ∈ Finset.univ.filter (fun i => G.he e v i ∈ p) := by simp [hk]
- rw [ha, Finset.mem_singleton] at hk'
+ obtain ⟨a, ha⟩ := 𝕽.mp h1
+ have hk' : k ∈ 𝓈.filter (fun i => G.he e v i ∈ p) := by simp [hk]
+ rw [ha, 𝒲] at hk'
  intro i hi
- have : i ∈ Finset.univ.filter (fun i => G.he e v i ∈ p) := by simp [hi]
- rw [ha, Finset.mem_singleton] at this
+ have : i ∈ 𝓈.filter (fun i => G.he e v i ∈ p) := by simp [hi]
+ rw [ha, 𝒲] at this
  rw [this, hk']
 theorem f3 {p : Finset (Edge N)} (hp : G.GP e p) {v : V} (h : deg p (e v) = 3) (k : Fin 3) :
    deg p (e (G.nb v k)) = 1 := by
  rw [G.qce e hp.sub] at h
  have hall : ∀ i, G.he e v i ∈ p := by
-   have := Finset.eq_univ_of_card _ (by rw [Fintype.card_fin]; exact h)
+   have := ĩ _ (by rw [ē]; exact h)
    intro i
-   have hi : i ∈ Finset.univ.filter (fun i => G.he e v i ∈ p) := by rw [this]; simp
+   have hi : i ∈ 𝓈.filter (fun i => G.he e v i ∈ p) := by rw [this]; simp
    simpa using hi
  have hpe : p = {G.he e v 0, G.he e v 1, G.he e v 2} := by
    symm
-   apply Finset.eq_of_subset_of_card_le
+   apply 𝔉
    · intro x hx
-     simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+     simp only [𝓀, 𝒲] at hx
      rcases hx with rfl | rfl | rfl <;> exact hall _
    · rw [hp.c3]
      exact le_of_eq (qcv (fun h => absurd (G.q6p e v h) (by decide))
        (fun h => absurd (G.q6p e v h) (by decide)) (fun h => absurd (G.q6p e v h) (by decide))).symm
  rw [G.qce e hp.sub]
- have : Finset.univ.filter (fun j => G.he e (G.nb v k) j ∈ p) = {G.rp v k} := by
+ have : 𝓈.filter (fun j => G.he e (G.nb v k) j ∈ p) = {G.rp v k} := by
    ext j
-   simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+   simp only [𝒢, 𝒰, true_and, 𝒲]
    constructor
    · intro hj
      rw [hpe] at hj
      have : ∃ i, G.he e (G.nb v k) j = G.he e v i := by
-       simp only [Finset.mem_insert, Finset.mem_singleton] at hj
+       simp only [𝓀, 𝒲] at hj
        rcases hj with h | h | h <;> exact ⟨_, h⟩
      obtain ⟨i, hi⟩ := this
      rcases (G.q8i e v (G.nb v k) i j).mp hi.symm with ⟨h1, -⟩ | ⟨h1, h2⟩
@@ -7294,19 +7185,19 @@ theorem f3 {p : Finset (Edge N)} (hp : G.GP e p) {v : V} (h : deg p (e v) = 3) (
    · rintro rfl
      rw [G.q6t]
      exact hall k
- rw [this, Finset.card_singleton]
+ rw [this, ĭ]
 theorem fi {p : Finset (Edge N)} (hp : G.GP e p) {v : V} {k : Fin 3} (hk : G.he e v k ∈ p)
    (h1 : deg p (e v) = 1) (h2 : deg p (e (G.nb v k)) = 1) : False := by
  have ov := G.qem e hp hk h1
  have hk' : G.he e (G.nb v k) (G.rp v k) ∈ p := by rw [G.q6t]; exact hk
  have ow := G.qem e hp hk' h2
- have hq : (p.erase (G.he e v k)).card = 2 := by rw [Finset.card_erase_of_mem hk, hp.c3]
- obtain ⟨y, z, hyz, hq'⟩ := Finset.card_eq_two.mp hq
+ have hq : (p.erase (G.he e v k)).card = 2 := by rw [𝔷 hk, hp.c3]
+ obtain ⟨y, z, hyz, hq'⟩ := Ĵ.mp hq
  have hyp : y ∈ p.erase (G.he e v k) := by rw [hq']; simp
  have hzp : z ∈ p.erase (G.he e v k) := by rw [hq']; simp
  have noc : ∀ t ∈ p.erase (G.he e v k), ¬ cont t (e v) ∧ ¬ cont t (e (G.nb v k)) := by
    intro t ht
-   obtain ⟨htne, htp⟩ := Finset.mem_erase.mp ht
+   obtain ⟨htne, htp⟩ := 𝔾.mp ht
    constructor
    · intro hc
      obtain ⟨i, rfl⟩ := G.qe5 e (hp.sub htp) hc
@@ -7314,8 +7205,8 @@ theorem fi {p : Finset (Edge N)} (hp : G.GP e p) {v : V} {k : Fin 3} (hk : G.he 
    · intro hc
      obtain ⟨j, rfl⟩ := G.qe5 e (hp.sub htp) hc
      exact htne (by rw [ow j htp, G.q6t])
- have hy := hp.sub (Finset.mem_of_mem_erase hyp)
- have hz := hp.sub (Finset.mem_of_mem_erase hzp)
+ have hy := hp.sub (𝔡 hyp)
+ have hz := hp.sub (𝔡 hzp)
  have ly := G.q8l e hy
  obtain ⟨y1, y2⟩ := noc y hyp
  obtain ⟨z1, z2⟩ := noc z hzp
@@ -7325,12 +7216,12 @@ theorem fi {p : Finset (Edge N)} (hp : G.GP e p) {v : V} {k : Fin 3} (hk : G.he 
    rw [qb7]
    rcases ht with ht | ht | ht
    · exact ⟨_, hk, ht⟩
-   · exact ⟨y, Finset.mem_of_mem_erase hyp, ht⟩
-   · exact ⟨z, Finset.mem_of_mem_erase hzp, ht⟩
+   · exact ⟨y, 𝔡 hyp, ht⟩
+   · exact ⟨z, 𝔡 hzp, ht⟩
  have hS : ({e v, e (G.nb v k), y.1, y.2} : Finset (Fin N)) = incidentVertices p := by
-   apply Finset.eq_of_subset_of_card_le
+   apply 𝔉
    · intro t ht
-     simp only [Finset.mem_insert, Finset.mem_singleton] at ht
+     simp only [𝓀, 𝒲] at ht
      rcases ht with rfl | rfl | rfl | rfl
      · exact mem _ (Or.inl ((G.q7d e v k _).mpr (Or.inl rfl)))
      · exact mem _ (Or.inl ((G.q7d e v k _).mpr (Or.inr rfl)))
@@ -7342,7 +7233,7 @@ theorem fi {p : Finset (Edge N)} (hp : G.GP e p) {v : V} {k : Fin 3} (hk : G.he 
    intro t ht
    have := mem t (Or.inr (Or.inr ht))
    rw [← hS] at this
-   simp only [Finset.mem_insert, Finset.mem_singleton] at this
+   simp only [𝓀, 𝒲] at this
    rcases this with h | h | h | h
    · exact absurd (h ▸ ht) z1
    · exact absurd (h ▸ ht) z2
@@ -7360,7 +7251,7 @@ theorem fi {p : Finset (Edge N)} (hp : G.GP e p) {v : V} {k : Fin 3} (hk : G.he 
 theorem qlb {x y z : Edge N} (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) (t : Fin N) :
    deg {x, y, z} t = (if cont x t then 1 else 0) + (if cont y t then 1 else 0) + (if cont z t then 1 else 0) := by
  unfold deg
- rw [Finset.card_filter, Finset.sum_insert (by simp [hxy, hxz]), Finset.sum_pair hyz]
+ rw [𝕼, ğ (by simp [hxy, hxz]), ě hyz]
  simp only [cont]
  ring
 theorem f2 {p : Finset (Edge N)} (hp : G.GP e p) {v : V} (h : deg p (e v) = 2) {i j : Fin 3} (hij : i ≠ j)
@@ -7372,27 +7263,27 @@ theorem f2 {p : Finset (Edge N)} (hp : G.GP e p) {v : V} (h : deg p (e v) = 2) {
    by_contra hc
    push Not at hc
    rw [G.qce e hp.sub] at h
-   have hsub : ({i, j, t} : Finset (Fin 3)) ⊆ Finset.univ.filter (fun k => G.he e v k ∈ p) := by
+   have hsub : ({i, j, t} : Finset (Fin 3)) ⊆ 𝓈.filter (fun k => G.he e v k ∈ p) := by
      intro k hk
-     simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+     simp only [𝓀, 𝒲] at hk
      rcases hk with rfl | rfl | rfl <;> simp [hi, hj, ht]
-   have := Finset.card_le_card hsub
+   have := 𝕗 hsub
    rw [qcv hij (Ne.symm hc.1) (Ne.symm hc.2), h] at this
    omega
  set x := G.he e v i with hxdef
  set y := G.he e v j with hydef
  have hxy : x ≠ y := fun h' => hij (G.q6p e v h')
  have hq : ((p.erase x).erase y).card = 1 := by
-   rw [Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨Ne.symm hxy, hj⟩), Finset.card_erase_of_mem hi, hp.c3]
- obtain ⟨g, hg⟩ := Finset.card_eq_one.mp hq
+   rw [𝔷 (𝔾.mpr ⟨Ne.symm hxy, hj⟩), 𝔷 hi, hp.c3]
+ obtain ⟨g, hg⟩ := 𝕽.mp hq
  have hgm : g ∈ (p.erase x).erase y := by rw [hg]; simp
- obtain ⟨hgy, hgm'⟩ := Finset.mem_erase.mp hgm
- obtain ⟨hgx, hgp⟩ := Finset.mem_erase.mp hgm'
+ obtain ⟨hgy, hgm'⟩ := 𝔾.mp hgm
+ obtain ⟨hgx, hgp⟩ := 𝔾.mp hgm'
  have hpe : p = {x, y, g} := by
    symm
-   apply Finset.eq_of_subset_of_card_le
+   apply 𝔉
    · intro w hw
-     simp only [Finset.mem_insert, Finset.mem_singleton] at hw
+     simp only [𝓀, 𝒲] at hw
      rcases hw with rfl | rfl | rfl
      · exact hi
      · exact hj
@@ -7433,7 +7324,7 @@ theorem f2 {p : Finset (Edge N)} (hp : G.GP e p) {v : V} (h : deg p (e v) = 2) {
      rw [qb7] at ht
      obtain ⟨w, hw, hwt⟩ := ht
      rw [hpe] at hw
-     simp only [Finset.mem_insert, Finset.mem_singleton] at hw ⊢
+     simp only [𝓀, 𝒲] at hw ⊢
      rcases hw with rfl | rfl | rfl
      · rcases (G.q7d e v i t).mp hwt with h' | h' <;> simp [← h', hadef]
      · rcases (G.q7d e v j t).mp hwt with h' | h' <;> simp [← h', hbdef]
@@ -7447,9 +7338,9 @@ theorem f2 {p : Finset (Edge N)} (hp : G.GP e p) {v : V} (h : deg p (e v) = 2) {
        · exact Or.inr (Or.inr (h'.symm.trans h2))
        · exact Or.inr (Or.inl (h'.symm.trans h1))
        · exact absurd (h1.symm.trans h2) hab
-   have := Finset.card_le_card hsub
+   have := 𝕗 hsub
    rw [hp.iv4] at this
-   have := (Finset.card_le_three : ({e v, a, b} : Finset (Fin N)).card ≤ 3)
+   have := (į : ({e v, a, b} : Finset (Fin N)).card ≤ 3)
    omega
  · right; rw [da, db, if_pos ga, if_neg gb]; norm_num
  · left; rw [da, db, if_neg ga, if_pos gb]; norm_num
@@ -7459,14 +7350,14 @@ theorem f2 {p : Finset (Edge N)} (hp : G.GP e p) {v : V} (h : deg p (e v) = 2) {
    have hsub : ({e v, a, b, g.1, g.2} : Finset (Fin N)) ⊆ incidentVertices p := by
      intro t ht
      rw [qb7]
-     simp only [Finset.mem_insert, Finset.mem_singleton] at ht
+     simp only [𝓀, 𝒲] at ht
      rcases ht with rfl | rfl | rfl | rfl | rfl
      · exact ⟨x, hi, (G.q7d e v i _).mpr (Or.inl rfl)⟩
      · exact ⟨x, hi, xa⟩
      · exact ⟨y, hj, yb⟩
      · exact ⟨g, hgp, Or.inl rfl⟩
      · exact ⟨g, hgp, Or.inr rfl⟩
-   have := Finset.card_le_card hsub
+   have := 𝕗 hsub
    rw [hp.iv4] at this
    have g1v : g.1 ≠ e v := fun h' => gv (Or.inl h')
    have g2v : g.2 ≠ e v := fun h' => gv (Or.inr h')
@@ -7474,7 +7365,7 @@ theorem f2 {p : Finset (Edge N)} (hp : G.GP e p) {v : V} (h : deg p (e v) = 2) {
    have g2a : g.2 ≠ a := fun h' => ga (Or.inr h')
    have g1b : g.1 ≠ b := fun h' => gb (Or.inl h')
    have g2b : g.2 ≠ b := fun h' => gb (Or.inr h')
-   rw [Finset.card_insert_of_notMem (by simp [hva, hvb, Ne.symm g1v, Ne.symm g2v]),
+   rw [𝓸 (by simp [hva, hvb, Ne.symm g1v, Ne.symm g2v]),
      qfp hab (Ne.symm g1a) (Ne.symm g2a) (Ne.symm g1b) (Ne.symm g2b) h1] at this
    omega
 theorem fne {p : Finset (Edge N)} (hp : G.GP e p) {v : V} {k : Fin 3} (hk : G.he e v k ∈ p) :
@@ -7513,33 +7404,33 @@ theorem qlq {b0 b1 b2 : ℕ} (h02 : (b0 = 1 ∧ b2 = 2) ∨ (b0 = 2 ∧ b2 = 1))
    okv (q5k 2 b0) (q5k 1 b1) (q5k 2 b2) := by
  rcases h02 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> interval_cases b1 <;> decide
 theorem qmy {α : Type} [DecidableEq α] (P : Fin 3 → α) (k : Fin 3) :
-   (Finset.univ.filter (fun i => P i = P k)).card =
+   (𝓈.filter (fun i => P i = P k)).card =
      (if P 0 = P k then 1 else 0) + (if P 1 = P k then 1 else 0) + (if P 2 = P k then 1 else 0) := by
- rw [Finset.card_filter, Fin.sum_univ_three]
+ rw [𝕼, Fin.sum_univ_three]
 theorem qgh (G : PG V) (e : V ≃ Fin N) (h : admitsPartition (G.edges e) (2 * N)) :
    ∃ l, G.qfv l := by
  classical
  obtain ⟨parts, hc3, hdisj, hU, hsum⟩ := h
  have hsub : ∀ p ∈ parts, p ⊆ G.edges e := fun p hp x hx => by
-   rw [← hU]; exact Finset.mem_biUnion.mpr ⟨p, hp, hx⟩
+   rw [← hU]; exact 𝔍.mpr ⟨p, hp, hx⟩
  have hcard : (G.edges e).card = 3 * parts.card := by
-   rw [← hU, Finset.card_biUnion (s := parts) (t := id) (fun P hP Q hQ hne => hdisj P hP Q hQ hne)]
+   rw [← hU, 𝕘 (s := parts) (t := id) (fun P hP Q hQ hne => hdisj P hP Q hQ hne)]
    simp only [id]
-   rw [Finset.sum_congr rfl (fun P hP => hc3 P hP), Finset.sum_const, smul_eq_mul, mul_comm]
+   rw [𝔓 rfl (fun P hP => hc3 P hP), 𝔨, smul_eq_mul, mul_comm]
  have h2 := G.qbd e
  have hge : ∀ p ∈ parts, 4 ≤ (incidentVertices p).card := fun p hp => G.qlg e (hsub p hp) (hc3 p hp)
  have h4 : ∀ p ∈ parts, (incidentVertices p).card = 4 := by
-   have hle : ∑ p ∈ parts, (4 : ℕ) ≤ ∑ p ∈ parts, (incidentVertices p).card := Finset.sum_le_sum hge
+   have hle : ∑ p ∈ parts, (4 : ℕ) ≤ ∑ p ∈ parts, (incidentVertices p).card := Ğ hge
    have heq : ∑ p ∈ parts, (4 : ℕ) = ∑ p ∈ parts, (incidentVertices p).card := by
      apply le_antisymm hle
-     rw [Finset.sum_const, smul_eq_mul]
+     rw [𝔨, smul_eq_mul]
      omega
    intro p hp
-   exact ((Finset.sum_eq_sum_iff_of_le hge).mp heq p hp).symm
+   exact ((Ģ hge).mp heq p hp).symm
  have hgp : ∀ p ∈ parts, G.GP e p := fun p hp => ⟨hsub p hp, hc3 p hp, h4 p hp⟩
  have hex : ∀ x ∈ G.edges e, ∃ p ∈ parts, x ∈ p := fun x hx => by
    rw [← hU] at hx
-   obtain ⟨p, hp, hx⟩ := Finset.mem_biUnion.mp hx
+   obtain ⟨p, hp, hx⟩ := 𝔍.mp hx
    exact ⟨p, hp, hx⟩
  let pof : Edge N → Finset (Edge N) := fun x => if hx : ∃ p ∈ parts, x ∈ p then hx.choose else ∅
  have pof_spec : ∀ x ∈ G.edges e, pof x ∈ parts ∧ x ∈ pof x := by
@@ -7551,7 +7442,7 @@ theorem qgh (G : PG V) (e : V ≃ Fin N) (h : admitsPartition (G.edges e) (2 * N
    intro x hx p hp hxp
    obtain ⟨h1, h2⟩ := pof_spec x hx
    by_contra hne
-   exact Finset.disjoint_left.mp (hdisj _ h1 _ hp hne) h2 hxp
+   exact 𝕓.mp (hdisj _ h1 _ hp hne) h2 hxp
  let l : V → Fin 3 → Lab := fun v k =>
    q5k (deg (pof (G.he e v k)) (e v)) (deg (pof (G.he e v k)) (e (G.nb v k)))
  refine ⟨l, ?_, ?_⟩
@@ -7574,7 +7465,7 @@ theorem qgh (G : PG V) (e : V ≃ Fin N) (h : admitsPartition (G.edges e) (2 * N
      rw [G.qce e (hsub _ (hPp k)) v, ← qmy P k]
      congr 1
      ext i
-     simp only [Finset.mem_filter, Finset.mem_univ, true_and, hmemP]
+     simp only [𝒢, 𝒰, true_and, hmemP]
    have hb3 : ∀ k, deg (P k) (e (G.nb v k)) ≤ 3 := fun k => G.qgb e (hgp _ (hPp k)) _
    have hb1 : ∀ k, 1 ≤ deg (P k) (e (G.nb v k)) := fun k => G.qgi e (hPm k)
    have hfi : ∀ k, deg (P k) (e v) = 1 → 2 ≤ deg (P k) (e (G.nb v k)) := by
@@ -7676,15 +7567,15 @@ def tn (i k : ℕ) : ℕ :=
 def lrp (i k : ℕ) : ℕ :=
  if tn (tn i k) 0 = i then 0 else if tn (tn i k) 1 = i then 1 else 2
 def dng (i : ℕ) : Bool := (i == 8 || i == 11 || i == 14 || i == U 3 || i == U 9 || i == U 15)
-def qan (p : ℕ → ℕ → Bool) : Bool := (List.range 176).all fun i => (List.range 3).all fun k => p i k
+def qan (p : ℕ → ℕ → Bool) : Bool := (𝒞 176).all fun i => (𝒞 3).all fun k => p i k
 theorem q5r {p : ℕ → ℕ → Bool} (h : qan p = true) : ∀ i < 176, ∀ k < 3, p i k = true := by
  intro i hi k hk
- simp only [qan, List.all_eq_true, List.mem_range] at h
+ simp only [qan, 𝓇, 𝒷] at h
  exact h i hi k hk
 def c3 (p : ℕ → Bool) : Bool := p 0 && p 1 && p 2
 theorem qah {p : ℕ → Bool} (h : c3 p = true) : ∀ k < 3, p k = true := by
  intro k hk
- simp only [c3, Bool.and_eq_true] at h
+ simp only [c3, 𝒻] at h
  interval_cases k <;> simp_all
 def qj5 : Bool := qan fun i k => decide (tn i k ≤ 176)
 def qld : Bool := qan fun i k => (tn i k == 176) == (dng i && k == 2)
@@ -7704,14 +7595,14 @@ theorem qjd : qly = true := by decide +kernel
 def qdn (t : ℕ) : Bool := t == 40 || t == 88 || t == 136
 def qdt (t : ℕ) : Bool := t == 8 || t == 11 || t == 14
 def qbl (i t : ℕ) : Bool := if i < 16 then !qdn t else !qdt t
-def qic : Bool := (List.range 176).all fun i => !dng i ||
+def qic : Bool := (𝒞 176).all fun i => !dng i ||
  (if i < 16 then (i - 8) / 3 < 3 && i == 8 + 3 * ((i - 8) / 3)
   else (i - 40) / 48 < 3 && i == 40 + 48 * ((i - 40) / 48))
-def qm3 : Bool := (List.range 176).all fun i => !dng i || (qbl i (tn i 0) && qbl i (tn i 1))
+def qm3 : Bool := (𝒞 176).all fun i => !dng i || (qbl i (tn i 0) && qbl i (tn i 1))
 def ql8 : Bool := qan fun i k => decide (176 ≤ tn i k) || !dng (tn i k) ||
  c3 (fun k2 => tn i k2 == 176 || qbl (tn i k) (tn i k2))
-def ql6 : Bool := (List.range 176).all fun i => !dng i ||
- ((List.range 176).all fun X => !(if i < 16 then qdn X else qdt X) ||
+def ql6 : Bool := (𝒞 176).all fun i => !dng i ||
+ ((𝒞 176).all fun X => !(if i < 16 then qdn X else qdt X) ||
    (c3 fun k1 => c3 fun k2 => k1 == 2 || k2 == 2 || tn X k1 != tn i k2))
 theorem qfw : qic = true := by decide +kernel
 theorem qix : qm3 = true := by decide +kernel
@@ -7728,10 +7619,10 @@ def var (o : Fin (nc Φ * 3)) : Fin Φ.numVars :=
  let c := Φ.clauses.get p.1
  ![c.1, c.2.1, c.2.2] p.2
 def aft (x : Fin Φ.numVars) (o : Fin (nc Φ * 3)) : Finset (Fin (nc Φ * 3)) :=
- Finset.univ.filter (fun o' => o < o' ∧ var Φ o' = x)
+ 𝓈.filter (fun o' => o < o' ∧ var Φ o' = x)
 def bef (x : Fin Φ.numVars) (o : Fin (nc Φ * 3)) : Finset (Fin (nc Φ * 3)) :=
- Finset.univ.filter (fun o' => o' < o ∧ var Φ o' = x)
-def occ (x : Fin Φ.numVars) : Finset (Fin (nc Φ * 3)) := Finset.univ.filter (fun o' => var Φ o' = x)
+ 𝓈.filter (fun o' => o' < o ∧ var Φ o' = x)
+def occ (x : Fin Φ.numVars) : Finset (Fin (nc Φ * 3)) := 𝓈.filter (fun o' => var Φ o' = x)
 def q70 (x : Fin Φ.numVars) (o : Fin (nc Φ * 3)) : Fin (nc Φ * 3) :=
  if h : (aft Φ x o).Nonempty then (aft Φ x o).min' h
  else if h' : (occ Φ x).Nonempty then (occ Φ x).min' h' else o
@@ -7744,14 +7635,14 @@ theorem qeu (o : Fin (nc Φ * 3)) : o ∈ occ Φ (var Φ o) := by simp [occ]
 theorem qib (x) (o : Fin (nc Φ * 3)) (hx : var Φ o = x) : var Φ (q70 Φ x o) = x := by
  unfold q70
  split_ifs with h h'
- · exact (Finset.mem_filter.mp (Finset.min'_mem (aft Φ x o) h)).2.2
- · exact (Finset.mem_filter.mp (Finset.min'_mem (occ Φ x) h')).2
+ · exact (𝒢.mp (𝔭 (aft Φ x o) h)).2.2
+ · exact (𝒢.mp (𝔭 (occ Φ x) h')).2
  · exact hx
 theorem qij (x) (o : Fin (nc Φ * 3)) (hx : var Φ o = x) : var Φ (q6z Φ x o) = x := by
  unfold q6z
  split_ifs with h h'
- · exact (Finset.mem_filter.mp (Finset.max'_mem (bef Φ x o) h)).2.2
- · exact (Finset.mem_filter.mp (Finset.max'_mem (occ Φ x) h')).2
+ · exact (𝒢.mp (𝕆 (bef Φ x o) h)).2.2
+ · exact (𝒢.mp (𝕆 (occ Φ x) h')).2
  · exact hx
 theorem qfy (o : Fin (nc Φ * 3)) : var Φ (succ Φ o) = var Φ o := qib Φ _ o rfl
 theorem qdj (o : Fin (nc Φ * 3)) : var Φ (pred Φ o) = var Φ o := qij Φ _ o rfl
@@ -7760,71 +7651,71 @@ theorem qgp (x) (o : Fin (nc Φ * 3)) (hx : var Φ o = x) : q6z Φ x (q70 Φ x o
  have hne : (occ Φ x).Nonempty := ⟨o, ho⟩
  by_cases h1 : (aft Φ x o).Nonempty
  · have hs : q70 Φ x o = (aft Φ x o).min' h1 := by simp [q70, h1]
-   have hm := Finset.mem_filter.mp ((Finset.min'_mem (aft Φ x o) h1))
+   have hm := 𝒢.mp ((𝔭 (aft Φ x o) h1))
    have hb : (bef Φ x (q70 Φ x o)).Nonempty := ⟨o, by
-     simp only [bef, Finset.mem_filter, Finset.mem_univ, true_and]; rw [hs]; exact ⟨hm.2.1, hx⟩⟩
+     simp only [bef, 𝒢, 𝒰, true_and]; rw [hs]; exact ⟨hm.2.1, hx⟩⟩
    simp only [q6z, hb, dif_pos]
    apply le_antisymm
-   · apply Finset.max'_le
+   · apply 𝖑
      intro y hy
-     simp only [bef, Finset.mem_filter, Finset.mem_univ, true_and] at hy
+     simp only [bef, 𝒢, 𝒰, true_and] at hy
      by_contra hc
      push Not at hc
-     have := Finset.min'_le (aft Φ x o) y (by simp [aft, hc, hy.2])
+     have := 𝓶 (aft Φ x o) y (by simp [aft, hc, hy.2])
      rw [← hs] at this
      exact absurd (lt_of_lt_of_le hy.1 this) (lt_irrefl _)
-   · apply Finset.le_max'
-     simp only [bef, Finset.mem_filter, Finset.mem_univ, true_and]; rw [hs]; exact ⟨hm.2.1, hx⟩
+   · apply 𝕎
+     simp only [bef, 𝒢, 𝒰, true_and]; rw [hs]; exact ⟨hm.2.1, hx⟩
  · have hs : q70 Φ x o = (occ Φ x).min' hne := by simp [q70, h1, hne]
    have hb : ¬ (bef Φ x (q70 Φ x o)).Nonempty := by
      rintro ⟨y, hy⟩
-     simp only [bef, Finset.mem_filter, Finset.mem_univ, true_and] at hy
-     have := Finset.min'_le (occ Φ x) y (by simp [occ, hy.2])
+     simp only [bef, 𝒢, 𝒰, true_and] at hy
+     have := 𝓶 (occ Φ x) y (by simp [occ, hy.2])
      rw [← hs] at this
      exact absurd (lt_of_lt_of_le hy.1 this) (lt_irrefl _)
    simp only [q6z, hb, hne, dif_neg, dif_pos, not_false_eq_true]
    apply le_antisymm
-   · apply Finset.max'_le
+   · apply 𝖑
      intro y hy
      by_contra hc
      push Not at hc
-     exact h1 ⟨y, by simp only [aft, Finset.mem_filter, Finset.mem_univ, true_and]; exact ⟨hc, by simpa [occ] using hy⟩⟩
-   · exact Finset.le_max' _ _ ho
+     exact h1 ⟨y, by simp only [aft, 𝒢, 𝒰, true_and]; exact ⟨hc, by simpa [occ] using hy⟩⟩
+   · exact 𝕎 _ _ ho
 theorem qgn (x) (o : Fin (nc Φ * 3)) (hx : var Φ o = x) : q70 Φ x (q6z Φ x o) = o := by
  have ho : o ∈ occ Φ x := by simp [occ, hx]
  have hne : (occ Φ x).Nonempty := ⟨o, ho⟩
  by_cases h1 : (bef Φ x o).Nonempty
  · have hs : q6z Φ x o = (bef Φ x o).max' h1 := by simp [q6z, h1]
-   have hm := Finset.mem_filter.mp ((Finset.max'_mem (bef Φ x o) h1))
+   have hm := 𝒢.mp ((𝕆 (bef Φ x o) h1))
    have hb : (aft Φ x (q6z Φ x o)).Nonempty := ⟨o, by
-     simp only [aft, Finset.mem_filter, Finset.mem_univ, true_and]; rw [hs]; exact ⟨hm.2.1, hx⟩⟩
+     simp only [aft, 𝒢, 𝒰, true_and]; rw [hs]; exact ⟨hm.2.1, hx⟩⟩
    simp only [q70, hb, dif_pos]
    apply le_antisymm
-   · apply Finset.min'_le
-     simp only [aft, Finset.mem_filter, Finset.mem_univ, true_and]; rw [hs]; exact ⟨hm.2.1, hx⟩
-   · apply Finset.le_min'
+   · apply 𝓶
+     simp only [aft, 𝒢, 𝒰, true_and]; rw [hs]; exact ⟨hm.2.1, hx⟩
+   · apply 𝕮
      intro y hy
-     simp only [aft, Finset.mem_filter, Finset.mem_univ, true_and] at hy
+     simp only [aft, 𝒢, 𝒰, true_and] at hy
      by_contra hc
      push Not at hc
-     have := Finset.le_max' (bef Φ x o) y (by simp [bef, hc, hy.2])
+     have := 𝕎 (bef Φ x o) y (by simp [bef, hc, hy.2])
      rw [← hs] at this
      exact absurd (lt_of_le_of_lt this hy.1) (lt_irrefl _)
  · have hs : q6z Φ x o = (occ Φ x).max' hne := by simp [q6z, h1, hne]
    have hb : ¬ (aft Φ x (q6z Φ x o)).Nonempty := by
      rintro ⟨y, hy⟩
-     simp only [aft, Finset.mem_filter, Finset.mem_univ, true_and] at hy
-     have := Finset.le_max' (occ Φ x) y (by simp [occ, hy.2])
+     simp only [aft, 𝒢, 𝒰, true_and] at hy
+     have := 𝕎 (occ Φ x) y (by simp [occ, hy.2])
      rw [← hs] at this
      exact absurd (lt_of_le_of_lt this hy.1) (lt_irrefl _)
    simp only [q70, hb, hne, dif_neg, dif_pos, not_false_eq_true]
    apply le_antisymm
-   · exact Finset.min'_le _ _ ho
-   · apply Finset.le_min'
+   · exact 𝓶 _ _ ho
+   · apply 𝕮
      intro y hy
      by_contra hc
      push Not at hc
-     exact h1 ⟨y, by simp only [bef, Finset.mem_filter, Finset.mem_univ, true_and]; exact ⟨hc, by simpa [occ] using hy⟩⟩
+     exact h1 ⟨y, by simp only [bef, 𝒢, 𝒰, true_and]; exact ⟨hc, by simpa [occ] using hy⟩⟩
 theorem pred_succ (o : Fin (nc Φ * 3)) : pred Φ (succ Φ o) = o := by
  unfold pred
  rw [qfy]
@@ -7838,7 +7729,7 @@ theorem pred_lt (o : Fin (nc Φ * 3)) (h : ∃ o', o' < o ∧ var Φ o' = var Φ
    obtain ⟨y, hy⟩ := h
    exact ⟨y, by simp [bef, hy]⟩
  simp only [pred, q6z, hn, dif_pos]
- exact (Finset.mem_filter.mp (Finset.max'_mem _ hn)).2.1
+ exact (𝒢.mp (𝕆 _ hn)).2.1
 end Ring
 end G43
 namespace G43
@@ -7848,19 +7739,19 @@ theorem qai {i k : ℕ} (hi : i < 176) (hk : k < 3) : tn i k ≤ 176 := by
  simpa using h
 theorem qay {i k : ℕ} (hi : i < 176) (hk : k < 3) : tn i k = 176 ↔ (dng i = true ∧ k = 2) := by
  have h := q5r qi4 i hi k hk
- simp only [beq_iff_eq, Bool.and_eq_true] at h
+ simp only [beq_iff_eq, 𝒻] at h
  revert h
  cases dng i <;> by_cases h1 : tn i k = 176 <;> by_cases h2 : k = 2 <;> simp [h1, h2]
 theorem qhd {i k : ℕ} (hi : i < 176) (hk : k < 3) (ht : tn i k < 176) :
    lrp i k < 3 ∧ tn (tn i k) (lrp i k) = i := by
  have h := q5r qjm i hi k hk
- simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.and_eq_true, beq_iff_eq] at h
+ simp only [𝒸, decide_eq_true_eq, 𝒻, beq_iff_eq] at h
  rcases h with h | h
  · omega
  · exact h
 theorem qlm {i k j : ℕ} (hi : i < 176) (hk : k < 3) (hj : j < 3) (h : tn i k = tn i j) : k = j := by
  have h1 := qah (q5r qif i hi k hk) j hj
- simp only [Bool.or_eq_true, bne_iff_ne, ne_eq, beq_iff_eq] at h1
+ simp only [𝒸, bne_iff_ne, ne_eq, beq_iff_eq] at h1
  tauto
 theorem qjw {i k : ℕ} (hi : i < 176) (hk : k < 3) : tn i k ≠ i := by
  have h := q5r qi8 i hi k hk
@@ -7868,63 +7759,63 @@ theorem qjw {i k : ℕ} (hi : i < 176) (hk : k < 3) : tn i k ≠ i := by
 theorem qmq {i k : ℕ} (hi : i < 176) (hk : k < 3) (ht : tn i k < 176) {k1 k2 : ℕ} (h1 : k1 < 3) (h2 : k2 < 3) :
    tn (tn i k) k1 ≠ tn i k2 ∨ tn i k2 = 176 := by
  have h := q5r qj8 i hi k hk
- simp only [Bool.or_eq_true, decide_eq_true_eq] at h
+ simp only [𝒸, decide_eq_true_eq] at h
  rcases h with h | h
  · omega
  · have := qah (qah h k1 h1) k2 h2
-   simp only [Bool.or_eq_true, bne_iff_ne, ne_eq, beq_iff_eq] at this
+   simp only [𝒸, bne_iff_ne, ne_eq, beq_iff_eq] at this
    tauto
 theorem qmm {i k : ℕ} (hi : i < 176) (hk : k < 3) (ht : tn i k < 176) :
    ¬ (dng i = true ∧ dng (tn i k) = true) := by
  have h := q5r qjd i hi k hk
- simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.not_eq_true', Bool.and_eq_false_iff] at h
+ simp only [𝒸, decide_eq_true_eq, 𝔅, 𝕺] at h
  rcases h with h | h
  · omega
  · simp only [not_and]
    rcases h with h | h <;> simp [h]
-theorem qee {p : ℕ → Bool} (h : ((List.range 176).all p) = true) : ∀ i < 176, p i = true := by
+theorem qee {p : ℕ → Bool} (h : ((𝒞 176).all p) = true) : ∀ i < 176, p i = true := by
  intro i hi
- simp only [List.all_eq_true, List.mem_range] at h
+ simp only [𝓇, 𝒷] at h
  exact h i hi
 theorem qbo {i : ℕ} (hi : i < 176) (hd : dng i = true) :
    (i < 16 → (i - 8) / 3 < 3 ∧ i = 8 + 3 * ((i - 8) / 3)) ∧
    (¬ i < 16 → (i - 40) / 48 < 3 ∧ i = 40 + 48 * ((i - 40) / 48)) := by
  have h := qee qfw i hi
- simp only [hd, Bool.not_true, Bool.false_or] at h
+ simp only [hd, 𝔹, 𝕞] at h
  split_ifs at h with h16
- · simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
+ · simp only [𝒻, decide_eq_true_eq, beq_iff_eq] at h
    exact ⟨fun _ => h, fun h' => absurd h16 h'⟩
- · simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
+ · simp only [𝒻, decide_eq_true_eq, beq_iff_eq] at h
    exact ⟨fun h' => absurd h' h16, fun _ => h⟩
 theorem qlj {i k : ℕ} (hi : i < 176) (hd : dng i = true) (hk : k < 2) : qbl i (tn i k) = true := by
  have h := qee qix i hi
- simp only [hd, Bool.not_true, Bool.false_or, Bool.and_eq_true] at h
+ simp only [hd, 𝔹, 𝕞, 𝒻] at h
  interval_cases k
  · exact h.1
  · exact h.2
 theorem qjr {i k : ℕ} (hi : i < 176) (hk : k < 3) (ht : tn i k < 176) (hd : dng (tn i k) = true)
    {k2 : ℕ} (h2 : k2 < 3) : tn i k2 = 176 ∨ qbl (tn i k) (tn i k2) = true := by
  have h := q5r qi3 i hi k hk
- simp only [Bool.or_eq_true, decide_eq_true_eq, hd, Bool.not_true] at h
+ simp only [𝒸, decide_eq_true_eq, hd, 𝔹] at h
  rcases h with (h | h) | h
  · omega
  · exact absurd h (by decide)
  · have := qah h k2 h2
-   simp only [Bool.or_eq_true, beq_iff_eq] at this
+   simp only [𝒸, beq_iff_eq] at this
    exact this
 theorem qlw {i X k1 k2 : ℕ} (hi : i < 176) (hd : dng i = true) (hX : X < 176)
    (hXt : (if i < 16 then qdn X else qdt X) = true) (h1 : k1 < 2) (h2 : k2 < 2) : tn X k1 ≠ tn i k2 := by
  have h := qee qim i hi
- simp only [hd, Bool.not_true, Bool.false_or] at h
+ simp only [hd, 𝔹, 𝕞] at h
  have h' := qee h X hX
- simp only [hXt, Bool.not_true, Bool.false_or] at h'
+ simp only [hXt, 𝔹, 𝕞] at h'
  have := qah (qah h' k1 (by omega)) k2 (by omega)
- simp only [Bool.or_eq_true, beq_iff_eq, bne_iff_ne, ne_eq] at this
+ simp only [𝒸, beq_iff_eq, bne_iff_ne, ne_eq] at this
  omega
 section Glob
 variable (Φ : q9x)
 abbrev Vx := Fin (nc Φ) × Fin 176
-def f3 (x : ℕ) : Fin 3 := ⟨x % 3, Nat.mod_lt _ (by norm_num)⟩
+def f3 (x : ℕ) : Fin 3 := ⟨x % 3, 𝔏 _ (by norm_num)⟩
 def lin (j : Fin (nc Φ)) (r : Fin 3) : Fin (nc Φ * 3) := finProdFinEquiv (j, r)
 def unl (o : Fin (nc Φ * 3)) : Fin (nc Φ) × Fin 3 := finProdFinEquiv.symm o
 theorem qbg (o : Fin (nc Φ * 3)) : lin Φ (unl Φ o).1 (unl Φ o).2 = o := by
@@ -7952,7 +7843,7 @@ theorem qlu (r : Fin 3) : f3 (((Bv r).val - 8) / 3) = r := by
  fin_cases r <;> decide
 theorem qj9 (r : Fin 3) : qdn (ULv r).val = true := by fin_cases r <;> decide
 theorem qk4 (r : Fin 3) : qdt (Bv r).val = true := by fin_cases r <;> decide
-theorem qh2 {k : ℕ} (hk : k < 3) : (f3 k).val = k := by simp [f3, Nat.mod_eq_of_lt hk]
+theorem qh2 {k : ℕ} (hk : k < 3) : (f3 k).val = k := by simp [f3, 𝓋 hk]
 theorem q4t {j : Fin (nc Φ)} {i : Fin 176} {k : Fin 3} (ht : tn i.val k.val < 176) :
    gnb Φ (j, i) k = (j, ⟨tn i.val k.val, ht⟩) := by simp only [gnb, ht, dif_pos]
 theorem qk2 {j : Fin (nc Φ)} {i : Fin 176} {k : Fin 3} (ht : tn i.val k.val < 176) :
@@ -7968,7 +7859,7 @@ theorem qhj {j : Fin (nc Φ)} {i : Fin 176} {k : Fin 3} (ht : ¬ tn i.val k.val 
  obtain ⟨hs1, hs2⟩ := (qbo i.isLt (q5t ht).1).1 h16
  refine ⟨⟨(i.val - 8) / 3, hs1⟩, Fin.ext (by simp only [Bv]; omega), ?_⟩
  have hf : f3 ((i.val - 8) / 3) = ⟨(i.val - 8) / 3, hs1⟩ := by
-   ext; simp [f3, Nat.mod_eq_of_lt hs1]
+   ext; simp [f3, 𝓋 hs1]
  simp only [gnb, dif_neg ht, if_pos h16, hf]
 theorem qfu {j : Fin (nc Φ)} {i : Fin 176} {k : Fin 3} (ht : ¬ tn i.val k.val < 176) (h16 : ¬ i.val < 16) :
    ∃ r : Fin 3, i = ULv r ∧
@@ -7976,7 +7867,7 @@ theorem qfu {j : Fin (nc Φ)} {i : Fin 176} {k : Fin 3} (ht : ¬ tn i.val k.val 
  obtain ⟨hs1, hs2⟩ := (qbo i.isLt (q5t ht).1).2 h16
  refine ⟨⟨(i.val - 40) / 48, hs1⟩, Fin.ext (by simp only [ULv]; omega), ?_⟩
  have hf : f3 ((i.val - 40) / 48) = ⟨(i.val - 40) / 48, hs1⟩ := by
-   ext; simp [f3, Nat.mod_eq_of_lt hs1]
+   ext; simp [f3, 𝓋 hs1]
  simp only [gnb, dif_neg ht, if_neg h16, hf]
 theorem qki (r : Fin 3) : ¬ tn (ULv r).val (2 : Fin 3).val < 176 := by
  have := qgf r; simp only [Fin.val_two]; omega
@@ -8027,7 +7918,7 @@ theorem qbq {i : Fin 176} {k : Fin 3} (hd : dng i.val = true) (ht : tn i.val k.v
  have hk := k.isLt
  by_contra hc
  exact this ⟨hd, by omega⟩
-theorem qkn (v : Vx Φ) : Function.Injective (gnb Φ v) := by
+theorem qkn (v : Vx Φ) : 𝓊 (gnb Φ v) := by
  obtain ⟨j, i⟩ := v
  intro k k' h
  by_cases ht : tn i.val k.val < 176 <;> by_cases ht' : tn i.val k'.val < 176
@@ -8172,8 +8063,8 @@ def qhf : List (Bool × Bool × Bool) :=
 def qga : Bool := qhf.all fun s => qan fun i k => decide (176 ≤ tn i k) ||
  decide (lab s.1 s.2.1 s.2.2 (tn i k) (lrp i k) = (lab s.1 s.2.1 s.2.2 i k).flip)
 def qi2 : Bool := qhf.all fun s => (s.1 == s.2.1 && s.2.1 == s.2.2) ||
- (List.range 176).all fun i => decide (okv (lab s.1 s.2.1 s.2.2 i 0) (lab s.1 s.2.1 s.2.2 i 1) (lab s.1 s.2.1 s.2.2 i 2))
-def qh3 : Bool := qhf.all fun s => (List.range 3).all fun r =>
+ (𝒞 176).all fun i => decide (okv (lab s.1 s.2.1 s.2.2 i 0) (lab s.1 s.2.1 s.2.2 i 1) (lab s.1 s.2.1 s.2.2 i 2))
+def qh3 : Bool := qhf.all fun s => (𝒞 3).all fun r =>
  decide (lab s.1 s.2.1 s.2.2 (8 + 3 * r) 2 = src (sr s.1 s.2.1 s.2.2 r)) &&
  decide (lab s.1 s.2.1 s.2.2 (40 + 48 * r) 2 = bd (sr s.1 s.2.1 s.2.2 r))
 theorem qgr : qga = true := by decide +kernel
@@ -8221,9 +8112,9 @@ theorem qfj (a b c0 c1 c2 : Lab) (h : (c0 == .O) = (c1 == .O) ∧ (c1 == .O) = (
 def bE : List (ℕ × ℕ × ℕ × ℕ) :=
  [(1, 1, 2, 0), (1, 2, 5, 0), (2, 1, 6, 0), (2, 2, 7, 0), (3, 0, 5, 1), (3, 1, 6, 1), (3, 2, 7, 1),
   (4, 0, 5, 2), (4, 1, 6, 2), (4, 2, 7, 2), (1, 0, 0, 0)]
-def qjo : Bool := (List.range 20).all fun μ => bE.all fun e =>
+def qjo : Bool := (𝒞 20).all fun μ => bE.all fun e =>
  tn (U μ + e.1) e.2.1 == U μ + e.2.2.1 && lrp (U μ + e.1) e.2.1 == e.2.2.2
-def qh7 : Bool := (List.range 9).all fun d => (List.range 3).all fun k =>
+def qh7 : Bool := (𝒞 9).all fun d => (𝒞 3).all fun k =>
  tn (7 + d) k == 176 || (decide (16 ≤ tn (7 + d) k) && (tn (7 + d) k - 16) % 8 == 0 &&
    decide (tn (7 + d) k < 176) && lrp (7 + d) k != 0)
 theorem qiw : qjo = true := by decide +kernel
@@ -8231,17 +8122,17 @@ theorem qhp : qh7 = true := by decide +kernel
 theorem qmo {μ : ℕ} (hμ : μ < 20) {a k b k' : ℕ} (he : (a, k, b, k') ∈ bE) :
    tn (U μ + a) k = U μ + b ∧ lrp (U μ + a) k = k' := by
  have h := qiw
- simp only [qjo, List.all_eq_true, List.mem_range, Bool.and_eq_true, beq_iff_eq] at h
+ simp only [qjo, 𝓇, 𝒷, 𝒻, beq_iff_eq] at h
  exact h μ hμ _ he
 theorem ql7 {d k : ℕ} (hd : d < 9) (hk : k < 3) : tn (7 + d) k = 176 ∨
    (16 ≤ tn (7 + d) k ∧ (tn (7 + d) k - 16) % 8 = 0 ∧ tn (7 + d) k < 176 ∧ lrp (7 + d) k ≠ 0) := by
  have h := qhp
- simp only [qh7, List.all_eq_true, List.mem_range, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq,
+ simp only [qh7, 𝓇, 𝒷, 𝒸, 𝒻, beq_iff_eq,
    decide_eq_true_eq, bne_iff_ne, ne_eq] at h
  rcases h d hd k hk with h | ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩
  · exact Or.inl h
  · exact Or.inr ⟨h1, h2, h3, h4⟩
-theorem qg6 {k : ℕ} (hk : k < 3) : (f3 k).val = k := by simp [f3, Nat.mod_eq_of_lt hk]
+theorem qg6 {k : ℕ} (hk : k < 3) : (f3 k).val = k := by simp [f3, 𝓋 hk]
 theorem qlp : ∀ e ∈ bE, e.1 < 8 ∧ e.2.1 < 3 ∧ e.2.2.1 < 8 := by decide
 theorem qhx (r : Fin 3) : (ULv r).val = U (3 + 6 * r.val) := by simp only [ULv, U]; omega
 theorem qge : f3 2 = 2 := rfl
@@ -8423,8 +8314,8 @@ theorem qgc (o : Fin (nc Φ * 3)) : st (l := l) o = tau (l := l) (var Φ o) := b
    rw [← this, ← qkm hl (pred Φ o), succ_pred]
  · have hne : (occ Φ (var Φ o)).Nonempty := ⟨o, qeu Φ o⟩
    have hmin : (occ Φ (var Φ o)).min' hne = o := by
-     apply le_antisymm (Finset.min'_le _ _ (qeu Φ o))
-     apply Finset.le_min'
+     apply le_antisymm (𝓶 _ _ (qeu Φ o))
+     apply 𝕮
      intro y hy
      by_contra hc
      push Not at hc
@@ -8461,7 +8352,7 @@ theorem qhk (j : Fin (nc Φ)) :
    (nm 14 (by norm_num) (by norm_num)) ok0 ok1 hb1
 theorem backward : Φ.q9f := by
  refine ⟨tau (l := l), fun c hc => ?_⟩
- obtain ⟨j, rfl⟩ := List.mem_iff_get.mp hc
+ obtain ⟨j, rfl⟩ := 𝖋.mp hc
  obtain ⟨v0, v1, v2⟩ := qgz (Φ := Φ) j
  have := qhk hl j
  rw [qgc hl, qgc hl, qgc hl, v0, v1, v2] at this
@@ -8475,18 +8366,18 @@ theorem qe1 (s0 s1 s2 : Bool) : (s0, s1, s2) ∈ qhf := by
 theorem qk1 (s0 s1 s2 : Bool) {i k : ℕ} (hi : i < 176) (hk : k < 3) (ht : tn i k < 176) :
    lab s0 s1 s2 (tn i k) (lrp i k) = (lab s0 s1 s2 i k).flip := by
  have h := qgr
- simp only [qga, List.all_eq_true] at h
+ simp only [qga, 𝓇] at h
  have h' := q5r (h _ (qe1 s0 s1 s2)) i hi k hk
- simp only [Bool.or_eq_true, decide_eq_true_eq] at h'
+ simp only [𝒸, decide_eq_true_eq] at h'
  rcases h' with h' | h'
  · omega
  · exact h'
 theorem qm5 (s0 s1 s2 : Bool) (hn : ¬ (s0 = s1 ∧ s1 = s2)) {i : ℕ} (hi : i < 176) :
    okv (lab s0 s1 s2 i 0) (lab s0 s1 s2 i 1) (lab s0 s1 s2 i 2) := by
  have h := qhy
- simp only [qi2, List.all_eq_true] at h
+ simp only [qi2, 𝓇] at h
  have h' := h _ (qe1 s0 s1 s2)
- simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, List.all_eq_true, List.mem_range,
+ simp only [𝒸, 𝒻, beq_iff_eq, 𝓇, 𝒷,
    decide_eq_true_eq] at h'
  rcases h' with h' | h'
  · exact absurd h' hn
@@ -8494,7 +8385,7 @@ theorem qm5 (s0 s1 s2 : Bool) (hn : ¬ (s0 = s1 ∧ s1 = s2)) {i : ℕ} (hi : i 
 theorem qeg (s0 s1 s2 : Bool) (r : ℕ) (hr : r < 3) :
    lab s0 s1 s2 (8 + 3 * r) 2 = src (sr s0 s1 s2 r) ∧ lab s0 s1 s2 (40 + 48 * r) 2 = bd (sr s0 s1 s2 r) := by
  have h := qho
- simp only [qh3, List.all_eq_true, List.mem_range, Bool.and_eq_true, decide_eq_true_eq] at h
+ simp only [qh3, 𝓇, 𝒷, 𝒻, decide_eq_true_eq] at h
  exact h _ (qe1 s0 s1 s2) r hr
 theorem qje (b : Bool) : (src b).flip = bd b := by cases b <;> rfl
 theorem qkl (b : Bool) : (bd b).flip = src b := by cases b <;> rfl
@@ -8526,7 +8417,7 @@ theorem forward (τ : Fin Φ.numVars → Bool) (hτ : ∀ c ∈ Φ.clauses, ¬ (
      by_cases h16 : i.val < 16
      · obtain ⟨hs1, hs2⟩ := hs.1 h16
        set r : Fin 3 := ⟨(i.val - 8) / 3, hs1⟩ with hrdef
-       have hf : f3 ((i.val - 8) / 3) = r := by ext; simp [f3, hrdef, Nat.mod_eq_of_lt hs1]
+       have hf : f3 ((i.val - 8) / 3) = r := by ext; simp [f3, hrdef, 𝓋 hs1]
        have hg : gnb Φ (j, i) 2 = ((unl Φ (pred Φ (lin Φ j r))).1, ULv (unl Φ (pred Φ (lin Φ j r))).2) := by
          simp only [gnb, dif_neg ht, if_pos h16, hf]
        rw [hg]
@@ -8543,7 +8434,7 @@ theorem forward (τ : Fin Φ.numVars → Bool) (hτ : ∀ c ∈ Φ.clauses, ¬ (
        exact (qef Φ τ j r).symm
      · obtain ⟨hs1, hs2⟩ := hs.2 h16
        set r : Fin 3 := ⟨(i.val - 40) / 48, hs1⟩ with hrdef
-       have hf : f3 ((i.val - 40) / 48) = r := by ext; simp [f3, hrdef, Nat.mod_eq_of_lt hs1]
+       have hf : f3 ((i.val - 40) / 48) = r := by ext; simp [f3, hrdef, 𝓋 hs1]
        have hg : gnb Φ (j, i) 2 = ((unl Φ (succ Φ (lin Φ j r))).1, Bv (unl Φ (succ Φ (lin Φ j r))).2) := by
          simp only [gnb, dif_neg ht, if_neg h16, hf]
        rw [hg]
@@ -8560,7 +8451,7 @@ theorem forward (τ : Fin Φ.numVars → Bool) (hτ : ∀ c ∈ Φ.clauses, ¬ (
        exact (qef Φ τ j r).symm
  · rintro ⟨j, i⟩
    obtain ⟨v0, v1, v2⟩ := qgz (Φ := Φ) j
-   have hn := hτ _ (List.get_mem Φ.clauses j)
+   have hn := hτ _ (𝖟 Φ.clauses j)
    rw [← v0, ← v1, ← v2] at hn
    exact qm5 _ _ _ hn i.isLt
 end Fwd
@@ -8575,47 +8466,46 @@ end G43
 namespace G43
 open OMA.S_mo_43679
 theorem qdv {a b : ℕ} (h : a.bits = b.bits) : a = b :=
- Nat.eq_of_testBit_eq (fun i => by rw [Nat.testBit_eq_inth, Nat.testBit_eq_inth, h])
-theorem qh5 : ∀ (k l : ℕ) (u v : Bits),
-   List.replicate k true ++ false :: u = List.replicate l true ++ false :: v → k = l ∧ u = v
+ Nat.eq_of_testBit_eq (fun i => by rw [𝔲, 𝔲, h])
+theorem qh5 : ∀ (k l : ℕ) (u v : Bits), 𝒹 k true ++ false :: u = 𝒹 l true ++ false :: v → k = l ∧ u = v
  | 0, 0, u, v, h => by simpa using h
- | 0, l + 1, u, v, h => by simp [List.replicate_succ] at h
- | k + 1, 0, u, v, h => by simp [List.replicate_succ] at h
+ | 0, l + 1, u, v, h => by simp [𝒯] at h
+ | k + 1, 0, u, v, h => by simp [𝒯] at h
  | k + 1, l + 1, u, v, h => by
-   simp only [List.replicate_succ, List.cons_append, List.cons.injEq, true_and] at h
+   simp only [𝒯, 𝓽, List.cons.injEq, true_and] at h
    obtain ⟨h1, h2⟩ := qh5 k l u v h
    exact ⟨by omega, h2⟩
 theorem qfe {a b x y : Bits} (h : frame a ++ x = frame b ++ y) : a = b ∧ x = y := by
- simp only [frame, List.append_assoc, List.singleton_append] at h
+ simp only [frame, 𝒴, 𝒿] at h
  obtain ⟨hl, h'⟩ := qh5 _ _ _ _ h
- exact List.append_inj h' hl
+ exact 𝕭 h' hl
 theorem q9i {n : ℕ} (f : Fin n → Fin n → Bool) :
-   (List.ofFn (fun i => List.ofFn (fun j => f i j))).flatten.length = n * n := by
- simp [List.length_flatten, List.map_ofFn, Function.comp_def, List.sum_ofFn]
+   (𝔖 (fun i => 𝔖 (fun j => f i j))).flatten.length = n * n := by
+ simp [ņ, ń, 𝓑, ļ]
 theorem qha : ∀ {k n : ℕ} (R R' : Fin k → List Bool), (∀ i, (R i).length = n) → (∀ i, (R' i).length = n) →
-   (List.ofFn R).flatten = (List.ofFn R').flatten → R = R'
+   (𝔖 R).flatten = (𝔖 R').flatten → R = R'
  | 0, _, R, R', _, _, _ => funext (fun i => i.elim0)
  | k + 1, n, R, R', hR, hR', h => by
-   rw [List.ofFn_succ, List.ofFn_succ, List.flatten_cons, List.flatten_cons] at h
-   obtain ⟨h0, h1⟩ := List.append_inj h (by rw [hR, hR'])
+   rw [𝖘, 𝖘, 𝔸, 𝔸] at h
+   obtain ⟨h0, h1⟩ := 𝕭 h (by rw [hR, hR'])
    have := qha (fun i => R i.succ) (fun i => R' i.succ) (fun i => hR _) (fun i => hR' _) h1
    funext i
    refine Fin.cases h0 (fun j => ?_) i
    exact congrFun this j
 theorem qj7 {n n' : ℕ} {E : Finset (Edge n)} {E' : Finset (Edge n')} {t t' : ℕ}
    (h : encode n E t = encode n' E' t') : n = n' := by
- simp only [encode, List.append_assoc] at h
+ simp only [encode, 𝒴] at h
  exact qdv (qfe h).1
 theorem qgt {n : ℕ} {E E' : Finset (Edge n)} {t t' : ℕ} (h : encode n E t = encode n E' t') :
    E = E' ∧ t = t' := by
- simp only [encode, List.append_assoc] at h
+ simp only [encode, 𝒴] at h
  have h2 := (qfe h).2
- obtain ⟨hm, ht⟩ := List.append_inj h2 (by rw [q9i, q9i])
+ obtain ⟨hm, ht⟩ := 𝕭 h2 (by rw [q9i, q9i])
  have hrows := qha (n := n) _ _ (fun i => by simp) (fun i => by simp) hm
  refine ⟨?_, qdv ht⟩
  ext ⟨i, j⟩
  have hij := congrArg (fun l => l.getD j.val false) (congrFun hrows i)
- simp only [List.getD_eq_getElem?_getD, List.getElem?_ofFn] at hij
+ simp only [𝒳, Œ] at hij
  simpa using hij
 theorem qk9 (Φ : q9x) :
    encode (nc Φ * 176) (q9s Φ) (2 * (nc Φ * 176)) ∈ yesInstances ↔ Φ.q9f := by
@@ -8650,15 +8540,13 @@ def cl3 (j : Fin F.clauses.length) : List (Fin (nv F) × Fin (nv F) × Fin (nv F
   (vY' F j, vL F (F.clauses.get j).2.2, vZ F), (vY F j, vY' F j, vY' F j)]
 def toM : q9x where
  numVars := nv F
- clauses := (List.finRange F.numVars).map (fun x => (vP F x, vN F x, vN F x)) ++
-   (List.finRange F.clauses.length).flatMap (cl3 F)
+ clauses := (𝒦 F.numVars).map (fun x => (vP F x, vN F x, vN F x)) ++
+   (𝒦 F.clauses.length).flatMap (cl3 F)
 end
 theorem qk5 {a b c : Bool} : ¬ ((!a) = (!b) ∧ (!b) = (!c)) ↔ ¬ (a = b ∧ b = c) := by
  cases a <;> cases b <;> cases c <;> decide
-theorem qf5 (F : S3) (j : Fin F.clauses.length) {c} (hc : c ∈ cl3 F j) : c ∈ (toM F).clauses :=
- List.mem_append_right _ (List.mem_flatMap.mpr ⟨j, List.mem_finRange j, hc⟩)
-theorem mem_cons (F : S3) (x : Fin F.numVars) : (vP F x, vN F x, vN F x) ∈ (toM F).clauses :=
- List.mem_append_left _ (List.mem_map.mpr ⟨x, List.mem_finRange x, rfl⟩)
+theorem qf5 (F : S3) (j : Fin F.clauses.length) {c} (hc : c ∈ cl3 F j) : c ∈ (toM F).clauses := 𝕷 _ (𝓲.mpr ⟨j, 𝓔 j, hc⟩)
+theorem mem_cons (F : S3) (x : Fin F.numVars) : (vP F x, vN F x, vN F x) ∈ (toM F).clauses := 𝕻 _ (𝓭.mpr ⟨x, 𝓔 x, rfl⟩)
 theorem qil (F : S3) (h : (toM F).q9f) : F.Sat := by
  obtain ⟨σ0, hσ0⟩ := h
  obtain ⟨σ, hσ, hz⟩ : ∃ σ : Fin (nv F) → Bool,
@@ -8674,7 +8562,7 @@ theorem qil (F : S3) (h : (toM F).q9f) : F.Sat := by
    rintro ⟨x, s⟩
    cases s <;> simp [vL, hN]
  refine ⟨fun x => σ (vP F x), fun c hc => ?_⟩
- obtain ⟨j, rfl⟩ := List.mem_iff_get.mp hc
+ obtain ⟨j, rfl⟩ := 𝖋.mp hc
  have h1 := hσ _ (qf5 F j
    (c := (vL F (F.clauses.get j).1, vL F (F.clauses.get j).2.1, vY F j)) (by simp [cl3]))
  have h2 := hσ _ (qf5 F j (c := (vY' F j, vL F (F.clauses.get j).2.2, vZ F)) (by simp [cl3]))
@@ -8736,21 +8624,21 @@ theorem qgd (F : S3) (h : F.Sat) : (toM F).q9f := by
    show qam F τ (2 * F.numVars + 2 * F.clauses.length) = _
    rw [qam, dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), dif_neg (by omega)]
  refine ⟨sig F τ, fun c hc => ?_⟩
- rcases List.mem_append.mp hc with hc | hc
- · obtain ⟨x, -, rfl⟩ := List.mem_map.mp hc
+ rcases 𝓪.mp hc with hc | hc
+ · obtain ⟨x, -, rfl⟩ := 𝓭.mp hc
    show ¬ (sig F τ (vP F x) = sig F τ (vN F x) ∧ sig F τ (vN F x) = sig F τ (vN F x))
    rw [sP, sN]
    cases τ x <;> simp
- · obtain ⟨j, -, hj⟩ := List.mem_flatMap.mp hc
-   have hsat := hτ _ (List.get_mem F.clauses j)
+ · obtain ⟨j, -, hj⟩ := 𝓲.mp hc
+   have hsat := hτ _ (𝖟 F.clauses j)
    have hj' : c = (vL F (F.clauses.get j).1, vL F (F.clauses.get j).2.1, vY F j) ∨
        c = (vY' F j, vL F (F.clauses.get j).2.2, vZ F) ∨ c = (vY F j, vY' F j, vY' F j) := by
      unfold cl3 at hj
-     rcases List.mem_cons.mp hj with h | hj
+     rcases 𝓰.mp hj with h | hj
      · exact Or.inl h
-     rcases List.mem_cons.mp hj with h | hj
+     rcases 𝓰.mp hj with h | hj
      · exact Or.inr (Or.inl h)
-     exact Or.inr (Or.inr (List.mem_singleton.mp hj))
+     exact Or.inr (Or.inr (𝓿.mp hj))
    rcases hj' with rfl | rfl | rfl
    · show ¬ (sig F τ (vL F _) = sig F τ (vL F _) ∧ sig F τ (vL F _) = sig F τ (vY F j))
      rw [sL, sL, sY]
@@ -8828,53 +8716,52 @@ theorem qdh {f g : α → List Bool} (hf : q1 ea id f)
    q1 ea id (fun x => f x ++ g x) :=
  (hf.prodMk hg).comp q21
 theorem qhg [Finite αΓ] {f : α → ℕ} (hf : q1 ea q3 f) (b : Bool) :
-   q1 ea id (fun x => List.replicate (f x) b) :=
+   q1 ea id (fun x => 𝒹 (f x) b) :=
  (hf.prodMk (qr (eb := encodeBool) b)).comp q4o
 theorem qlf [Finite αΓ] {f g : α → ℕ} (hf : q1 ea q3 f)
    (hg : q1 ea q3 g) :
    q1 ea q3 (fun x => f x / 2 ^ g x) := by
- let step : (α × ℕ) × List Bool → List Bool := fun p => List.replicate (p.2.length / 2) true
- have hinv : ∀ x j, q19 step (fun x => List.replicate (f x) true) x j =
-     List.replicate (f x / 2 ^ j) true := by
+ let step : (α × ℕ) × List Bool → List Bool := fun p => 𝒹 (p.2.length / 2) true
+ have hinv : ∀ x j, q19 step (fun x => 𝒹 (f x) true) x j = 𝒹 (f x / 2 ^ j) true := by
    intro x j
    induction j with
    | zero => simp
    | succ j ih =>
      rw [q4h, ih]
-     simp only [step, List.length_replicate, pow_succ, Nat.div_div_eq_div_mul]
+     simp only [step, 𝓨, pow_succ, Nat.div_div_eq_div_mul]
  obtain ⟨B, hB⟩ := hf.q36
  have hstep : q1 (q6 (q6 ea q3) (id : List Bool → List Bool))
      (id : List Bool → List Bool) step :=
    qhg (q7l (qbp q4m) (qr 2)) true
  have hiter := hg.q50 (qhg hf true) hstep B (fun x j _ => by
    rw [hinv]
-   simp only [List.length_replicate]
-   exact (Nat.div_le_self _ _).trans (by simpa [q2d] using hB x))
- exact (qbp hiter).of_eq fun x => by simp only [hinv, List.length_replicate]
+   simp only [𝓨]
+   exact (𝖖 _ _).trans (by simpa [q2d] using hB x))
+ exact (qbp hiter).of_eq fun x => by simp only [hinv, 𝓨]
 end Comb
-theorem qgs (N : ℕ) : N.bits = (List.range N.size).map (fun i => N.testBit i) := by
- apply List.ext_getElem
- · simp [Nat.size_eq_bits_len]
+theorem qgs (N : ℕ) : N.bits = (𝒞 N.size).map (fun i => N.testBit i) := by
+ apply 𝓢
+ · simp [𝕙]
  · intro i h1 _
-   simp only [List.getElem_map, List.getElem_range, Nat.testBit_eq_inth]
-   rw [List.getI_eq_getElem _ h1]
+   simp only [𝔗, 𝔀, 𝔲]
+   rw [ō _ h1]
 theorem q9n {s : ℕ} : ∀ {B : ℕ}, s ≤ B →
-   ((List.range B).filter (fun i => decide (i < s))).length = s
+   ((𝒞 B).filter (fun i => decide (i < s))).length = s
  | 0, h => by simp; omega
  | B + 1, h => by
-   rw [List.range_succ, List.filter_append, List.length_append]
-   rcases Nat.lt_or_ge B s with hB | hB
+   rw [𝓎, 𝓜, 𝒪]
+   rcases 𝕶 B s with hB | hB
    · have hs : s = B + 1 := by omega
      subst hs
-     rw [List.filter_eq_self.mpr (fun a ha => by simp at ha; simp; omega)]
+     rw [𝕜.mpr (fun a ha => by simp at ha; simp; omega)]
      simp
    · rw [q9n hB]
      simp; omega
-theorem qhu (N : ℕ) : ((List.range N).filter (fun i => decide (0 < N / 2 ^ i))).length = N.size := by
+theorem qhu (N : ℕ) : ((𝒞 N).filter (fun i => decide (0 < N / 2 ^ i))).length = N.size := by
  have h : ∀ i, decide (0 < N / 2 ^ i) = decide (i < N.size) := by
    intro i
    refine decide_eq_decide.mpr ?_
-   rw [Nat.lt_size, Nat.div_pos_iff]
+   rw [ă, Nat.div_pos_iff]
    exact ⟨fun h => h.2, fun h => ⟨Nat.two_pow_pos i, h⟩⟩
  simp only [h]
  exact q9n (Nat.size_le.mpr Nat.lt_two_pow_self)
@@ -8888,19 +8775,19 @@ theorem qec {f : α → ℕ} (hf : q1 ea q3 f) :
    (hf.q6k (qlt (qr 0) (qlf hf1 q4m))).of_eq fun x => qhu (f x)
  have hbit : q1 (q6 ea q3) encodeBool
      (fun p : α × ℕ => (f p.1).testBit p.2) :=
-   (qeq (qa2 (qlf hf1 q4m) (qr 2)) (qr 1)).of_eq fun p => Nat.testBit_eq_decide_div_mod_eq.symm
+   (qeq (qa2 (qlf hf1 q4m) (qr 2)) (qr 1)).of_eq fun p => 𝕥.symm
  exact (hsz.q8y hbit).of_eq fun x => (qgs (f x)).symm
 end Bits
 def leq (a b : List Bool) : Bool :=
- decide (a.length = b.length) && (List.range a.length).all (fun i => a.getD i false == b.getD i false)
+ decide (a.length = b.length) && (𝒞 a.length).all (fun i => a.getD i false == b.getD i false)
 theorem qgy (a b : List Bool) : leq a b = true ↔ a = b := by
  constructor
  · intro h
-   simp only [leq, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range, beq_iff_eq] at h
-   apply List.ext_getElem h.1
+   simp only [leq, 𝒻, decide_eq_true_eq, 𝓇, 𝒷, beq_iff_eq] at h
+   apply 𝓢 h.1
    intro i h1 h2
    have := h.2 i h1
-   rwa [List.getD_eq_getElem _ _ h1, List.getD_eq_getElem _ _ h2] at this
+   rwa [𝓒 _ _ h1, 𝓒 _ _ h2] at this
  · rintro rfl
    simp [leq]
 section Leq
@@ -8935,11 +8822,11 @@ def q87 (F : q7) (o : ℕ) : ℕ :=
 def nO (F : q7) : ℕ := 3 * (F.numVars + 3 * F.clauses.length)
 def qcg (F : q7) (o s : ℕ) : Bool :=
  decide (q87 F s = q87 F o) &&
- ((decide (o < s) && (List.range (nO F)).all (fun p =>
+ ((decide (o < s) && (𝒞 (nO F)).all (fun p =>
      !(decide (o < p) && decide (p < s) && decide (q87 F p = q87 F o)))) ||
-  (decide (s ≤ o) && (List.range (nO F)).all (fun p =>
+  (decide (s ≤ o) && (𝒞 (nO F)).all (fun p =>
      !((decide (o < p) || decide (p < s)) && decide (q87 F p = q87 F o)))))
-def tab (k : ℕ) : List Bool := (List.range (176 * 176)).map (fun q => decide (tn (q / 176) k = q % 176))
+def tab (k : ℕ) : List Bool := (𝒞 (176 * 176)).map (fun q => decide (tn (q / 176) k = q % 176))
 def ulq (i : ℕ) : Bool := decide (i = 40) || decide (i = 88) || decide (i = 136)
 def bvq (i : ℕ) : Bool := decide (i = 8) || decide (i = 11) || decide (i = 14)
 def NN (F : q7) : ℕ := 176 * (F.numVars + 3 * F.clauses.length)
@@ -8952,7 +8839,7 @@ def entry (F : q7) (a b : ℕ) : Bool :=
   (bvq (a % 176) && ulq (b % 176) &&
      qcg F (3 * (b / 176) + (b % 176 - 40) / 48) (3 * (a / 176) + (a % 176 - 8) / 3)))
 def qhr (F : q7) : List Bool :=
- frame (NN F).bits ++ (List.range (NN F * NN F)).map (fun k => entry F (k / NN F) (k % NN F)) ++
+ frame (NN F).bits ++ (𝒞 (NN F * NN F)).map (fun k => entry F (k / NN F) (k % NN F)) ++
    (2 * NN F).bits
 end G43
 namespace G43
@@ -9073,30 +8960,29 @@ open OMA.S_mo_43679 Computability Turing
 theorem qjb (F : q7) : F.IsSatisfiable ↔ (qu F).Sat := Iff.rfl
 theorem qg7 (G : S3) : nc (toM G) = G.numVars + 3 * G.clauses.length := by
  have h3 : ∀ j, (cl3 G j).length = 3 := fun j => rfl
- simp only [nc, toM, List.length_append, List.length_map, List.length_finRange, List.length_flatMap, h3,
-   List.map_const', List.sum_replicate, smul_eq_mul]
+ simp only [nc, toM, 𝒪, 𝓆, 𝓁, 𝕚, h3, 𝕬, 𝕟, smul_eq_mul]
  ring
 theorem qa8 {β γ : Type} (f : β → List γ) (hf : ∀ b, (f b).length = 3) :
    ∀ (L : List β) (d : ℕ), (L.flatMap f)[d]? = (L[d / 3]?).bind (fun b => (f b)[d % 3]?)
  | [], d => by simp
  | b :: L, d => by
-   rw [List.flatMap_cons]
+   rw [𝓘]
    by_cases hd : d < 3
-   · rw [List.getElem?_append_left (by rw [hf]; exact hd)]
+   · rw [𝓗 (by rw [hf]; exact hd)]
      have h1 : d / 3 = 0 := by omega
      have h2 : d % 3 = d := by omega
      simp [h1, h2]
-   · rw [List.getElem?_append_right (by rw [hf]; omega), hf, qa8 f hf L (d - 3)]
+   · rw [𝓍 (by rw [hf]; omega), hf, qa8 f hf L (d - 3)]
      have h1 : d / 3 = (d - 3) / 3 + 1 := by omega
      have h2 : d % 3 = (d - 3) % 3 := by omega
-     rw [h1, h2, List.getElem?_cons_succ]
+     rw [h1, h2, 𝕱]
 section V
 variable (F : q7)
 theorem qi1 (l : Fin (qu F).numVars × Bool) : (vL (qu F) l).val = lv F l.2 l.1.val := by
  unfold vL lv; split <;> rfl
 theorem qh1 (G : S3) (c : ℕ) : (toM G).clauses[c]? =
-   ((List.finRange G.numVars).map (fun x => (vP G x, vN G x, vN G x)) ++
-     (List.finRange G.clauses.length).flatMap (cl3 G))[c]? := rfl
+   ((𝒦 G.numVars).map (fun x => (vP G x, vN G x, vN G x)) ++
+     (𝒦 G.clauses.length).flatMap (cl3 G))[c]? := rfl
 theorem qk6 (c : ℕ) (hc : c < (toM (qu F)).clauses.length) :
    ((toM (qu F)).clauses[c].1.val = q87 F (3 * c) ∧ (toM (qu F)).clauses[c].2.1.val = q87 F (3 * c + 1) ∧
      (toM (qu F)).clauses[c].2.2.val = q87 F (3 * c + 2)) := by
@@ -9111,19 +8997,19 @@ theorem qk6 (c : ℕ) (hc : c < (toM (qu F)).clauses.length) :
  by_cases hcn : c < F.numVars
  · have hT : (toM (qu F)).clauses[c]? =
        some (vP (qu F) ⟨c, hcn⟩, vN (qu F) ⟨c, hcn⟩, vN (qu F) ⟨c, hcn⟩) := by
-     rw [qh1, List.getElem?_append_left]
-     · rw [List.getElem?_eq_getElem (by simpa [qu] using hcn)]
+     rw [qh1, 𝓗]
+     · rw [𝓂 (by simpa [qu] using hcn)]
        simp [qu] <;> rfl
      · simpa [qu] using hcn
-   obtain ⟨_, hT'⟩ := List.getElem?_eq_some_iff.mp hT
+   obtain ⟨_, hT'⟩ := 𝔘.mp hT
    simp only [hT']
    simp [vP, vN, hcn, qu]
  · have hj : (c - F.numVars) / 3 < F.clauses.length := by omega
    have hB : (toM (qu F)).clauses[c]? =
        (cl3 (qu F) ⟨(c - F.numVars) / 3, hj⟩)[(c - F.numVars) % 3]? := by
-     rw [qh1, List.getElem?_append_right]
-     · simp only [List.length_map, List.length_finRange]
-       rw [qa8 _ (fun _ => rfl), List.getElem?_eq_getElem (by simpa [qu] using hj)]
+     rw [qh1, 𝓍]
+     · simp only [𝓆, 𝓁]
+       rw [qa8 _ (fun _ => rfl), 𝓂 (by simpa [qu] using hj)]
        simp [qu] <;> rfl
      · simp [qu]; omega
    have g1 := qc4 (Φ := F) hj
@@ -9138,30 +9024,30 @@ theorem qk6 (c : ℕ) (hc : c < (toM (qu F)).clauses.length) :
    · rw [hs] at hB
      have hc3 : (cl3 (qu F) jj)[0]? = some (vL (qu F) ((qu F).clauses.get jj).1,
          vL (qu F) ((qu F).clauses.get jj).2.1, vY (qu F) jj) := by simp [cl3]
-     obtain ⟨_, hT'⟩ := List.getElem?_eq_some_iff.mp (hB.trans hc3)
+     obtain ⟨_, hT'⟩ := 𝔘.mp (hB.trans hc3)
      simp only [hT', qi1]
      simp [vY, hcn, hs, g1, g2, p1, p2, qu, jj]
    · rw [hs] at hB
      have hc3 : (cl3 (qu F) jj)[1]? = some (vY' (qu F) jj,
          vL (qu F) ((qu F).clauses.get jj).2.2, vZ (qu F)) := by simp [cl3]
-     obtain ⟨_, hT'⟩ := List.getElem?_eq_some_iff.mp (hB.trans hc3)
+     obtain ⟨_, hT'⟩ := 𝔘.mp (hB.trans hc3)
      simp only [hT', qi1]
      simp [vY', vZ, hcn, hs, g3, p3, qu, jj]
    · rw [hs] at hB
      have hc3 : (cl3 (qu F) jj)[2]? = some (vY (qu F) jj, vY' (qu F) jj, vY' (qu F) jj) := by
        simp [cl3]
-     obtain ⟨_, hT'⟩ := List.getElem?_eq_some_iff.mp (hB.trans hc3)
+     obtain ⟨_, hT'⟩ := 𝔘.mp (hB.trans hc3)
      simp only [hT']
      simp [vY, vY', hcn, hs, qu, jj]
 theorem qkf (o : ℕ) (ho : o < nc (toM (qu F)) * 3) :
    (var (toM (qu F)) ⟨o, ho⟩).val = q87 F o := by
- obtain ⟨c, r, hr, rfl⟩ : ∃ c r, r < 3 ∧ o = 3 * c + r := ⟨o / 3, o % 3, Nat.mod_lt _ (by norm_num), by omega⟩
+ obtain ⟨c, r, hr, rfl⟩ : ∃ c r, r < 3 ∧ o = 3 * c + r := ⟨o / 3, o % 3, 𝔏 _ (by norm_num), by omega⟩
  have hc : c < (toM (qu F)).clauses.length := by unfold nc at ho; omega
  obtain ⟨h0, h1, h2⟩ := qk6 F c hc
  have hd : (3 * c + r) / 3 = c := by omega
  have hm : (3 * c + r) % 3 = r := by omega
  unfold var
- simp only [finProdFinEquiv_symm_apply, List.get_eq_getElem, Fin.coe_divNat, hd]
+ simp only [finProdFinEquiv_symm_apply, ň, Fin.coe_divNat, hd]
  have hmod : (Fin.modNat (⟨3 * c + r, ho⟩ : Fin (nc (toM (qu F)) * 3))) = ⟨r, hr⟩ := by
    ext; simp only [Fin.coe_modNat]; omega
  rw [hmod]
@@ -9179,33 +9065,33 @@ theorem qi9 (Φ : q9x) (o s : Fin (nc Φ * 3)) :
  unfold succ q70
  by_cases h : (aft Φ (var Φ o) o).Nonempty
  · rw [dif_pos h]
-   have hm := Finset.mem_filter.mp (Finset.min'_mem (aft Φ (var Φ o) o) h)
+   have hm := 𝒢.mp (𝔭 (aft Φ (var Φ o) o) h)
    constructor
    · rintro rfl
      refine ⟨hm.2.2, Or.inl ⟨hm.2.1, fun p hp1 hp2 hp3 => ?_⟩⟩
-     have := Finset.min'_le (aft Φ (var Φ o) o) p (by simp [aft, hp1, hp3])
+     have := 𝓶 (aft Φ (var Φ o) o) p (by simp [aft, hp1, hp3])
      exact absurd (lt_of_lt_of_le hp2 this) (lt_irrefl _)
    · rintro ⟨hv, ⟨hos, hmin⟩ | ⟨-, hno, -⟩⟩
      · apply le_antisymm
-       · exact Finset.min'_le _ _ (by simp [aft, hos, hv])
+       · exact 𝓶 _ _ (by simp [aft, hos, hv])
        · by_contra hlt
          push Not at hlt
          exact hmin _ hm.2.1 hlt hm.2.2
      · obtain ⟨p, hp⟩ := h
-       simp only [aft, Finset.mem_filter, Finset.mem_univ, true_and] at hp
+       simp only [aft, 𝒢, 𝒰, true_and] at hp
        exact absurd hp.2 (hno p hp.1)
  · rw [dif_neg h, dif_pos hne]
-   have hm := Finset.mem_filter.mp (Finset.min'_mem (occ Φ (var Φ o)) hne)
+   have hm := 𝒢.mp (𝔭 (occ Φ (var Φ o)) hne)
    have hno : ∀ p, o < p → var Φ p ≠ var Φ o := fun p hp hv => h ⟨p, by simp [aft, hp, hv]⟩
    constructor
    · rintro rfl
-     refine ⟨hm.2, Or.inr ⟨Finset.min'_le _ _ hocc, hno, fun p hp hv => ?_⟩⟩
-     have := Finset.min'_le (occ Φ (var Φ o)) p (by simp [occ, hv])
+     refine ⟨hm.2, Or.inr ⟨𝓶 _ _ hocc, hno, fun p hp hv => ?_⟩⟩
+     have := 𝓶 (occ Φ (var Φ o)) p (by simp [occ, hv])
      exact absurd (lt_of_lt_of_le hp this) (lt_irrefl _)
    · rintro ⟨hv, ⟨hos, -⟩ | ⟨-, -, hbef⟩⟩
      · exact absurd hv (hno s hos)
      · apply le_antisymm
-       · exact Finset.min'_le _ _ (by simp [occ, hv])
+       · exact 𝓶 _ _ (by simp [occ, hv])
        · by_contra hlt
          push Not at hlt
          exact hbef _ hlt hm.2
@@ -9224,7 +9110,7 @@ theorem qdu (F : q7) (o s : ℕ) (ho : o < nc (toM (qu F)) * 3)
  have key : (succ (toM (qu F)) ⟨o, ho⟩).val = s ↔ succ (toM (qu F)) ⟨o, ho⟩ = ⟨s, hs⟩ := by
    rw [Fin.ext_iff]
  rw [key, qi9]
- simp only [qcg, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range,
+ simp only [qcg, 𝒻, 𝒸, decide_eq_true_eq, 𝓇, 𝒷,
    nb3, qmj, qm8]
  have hvv : ∀ (p : Fin (nc (toM (qu F)) * 3)), (var (toM (qu F)) p = var (toM (qu F)) ⟨o, ho⟩ ↔
      q87 F p.val = q87 F o) := by
@@ -9252,30 +9138,30 @@ open OMA.S_mo_43679 Computability Turing
 theorem qf7 (k i i' : ℕ) (hi : i < 176) (hi' : i' < 176) :
    (tab k).getD (176 * i + i') false = decide (tn i k = i') := by
  unfold tab
- rw [List.getD_eq_getElem _ _ (by simp; omega)]
+ rw [𝓒 _ _ (by simp; omega)]
  have h1 : (176 * i + i') / 176 = i := by omega
  have h2 : (176 * i + i') % 176 = i' := by omega
  simp [h1, h2]
 theorem qku (i : ℕ) : (dng i = true ∧ i < 16) ↔ bvq i = true := by
- simp only [dng, bvq, U, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq]; omega
+ simp only [dng, bvq, U, 𝒸, beq_iff_eq, decide_eq_true_eq]; omega
 theorem qkq (i : ℕ) : (dng i = true ∧ ¬ i < 16) ↔ ulq i = true := by
- simp only [dng, ulq, U, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq]; omega
+ simp only [dng, ulq, U, 𝒸, beq_iff_eq, decide_eq_true_eq]; omega
 theorem qbn {i : ℕ} (h : bvq i = true) : (i - 8) / 3 < 3 ∧ i = 8 + 3 * ((i - 8) / 3) := by
- simp only [bvq, Bool.or_eq_true, decide_eq_true_eq] at h; omega
+ simp only [bvq, 𝒸, decide_eq_true_eq] at h; omega
 theorem qbr {i : ℕ} (h : ulq i = true) : (i - 40) / 48 < 3 ∧ i = 40 + 48 * ((i - 40) / 48) := by
- simp only [ulq, Bool.or_eq_true, decide_eq_true_eq] at h; omega
+ simp only [ulq, 𝒸, decide_eq_true_eq] at h; omega
 theorem arB (b P : ℕ) : b = 40 + 48 * (P % 3) + 176 * (P / 3) ↔
    (ulq (b % 176) = true ∧ P = 3 * (b / 176) + (b % 176 - 40) / 48) := by
- have hP := Nat.div_add_mod P 3
- have hr := Nat.mod_lt P (show 3 > 0 by norm_num)
- have hb := Nat.div_add_mod b 176
- have hu := Nat.mod_lt b (show 176 > 0 by norm_num)
+ have hP := 𝓺 P 3
+ have hr := 𝔏 P (show 3 > 0 by norm_num)
+ have hb := 𝓺 b 176
+ have hu := 𝔏 b (show 176 > 0 by norm_num)
  generalize P % 3 = r at *
  generalize P / 3 = q at *
  generalize b % 176 = u at *
  generalize b / 176 = v at *
  subst hP hb
- simp only [ulq, Bool.or_eq_true, decide_eq_true_eq]
+ simp only [ulq, 𝒸, decide_eq_true_eq]
  constructor
  · intro h
    have hv : v = q := by omega
@@ -9285,16 +9171,16 @@ theorem arB (b P : ℕ) : b = 40 + 48 * (P % 3) + 176 * (P / 3) ↔
  · rintro ⟨(h1 | h1) | h1, h2⟩ <;> subst h1 <;> omega
 theorem arU (b S : ℕ) : b = 8 + 3 * (S % 3) + 176 * (S / 3) ↔
    (bvq (b % 176) = true ∧ S = 3 * (b / 176) + (b % 176 - 8) / 3) := by
- have hP := Nat.div_add_mod S 3
- have hr := Nat.mod_lt S (show 3 > 0 by norm_num)
- have hb := Nat.div_add_mod b 176
- have hu := Nat.mod_lt b (show 176 > 0 by norm_num)
+ have hP := 𝓺 S 3
+ have hr := 𝔏 S (show 3 > 0 by norm_num)
+ have hb := 𝓺 b 176
+ have hu := 𝔏 b (show 176 > 0 by norm_num)
  generalize S % 3 = r at *
  generalize S / 3 = q at *
  generalize b % 176 = u at *
  generalize b / 176 = v at *
  subst hP hb
- simp only [bvq, Bool.or_eq_true, decide_eq_true_eq]
+ simp only [bvq, 𝒸, decide_eq_true_eq]
  constructor
  · intro h
    have hv : v = q := by omega
@@ -9305,8 +9191,8 @@ theorem arU (b S : ℕ) : b = 8 + 3 * (S % 3) + 176 * (S / 3) ↔
 theorem arL (b J t0 t1 t2 : ℕ) :
    ((t0 < 176 ∧ b = t0 + 176 * J) ∨ (t1 < 176 ∧ b = t1 + 176 * J) ∨ (t2 < 176 ∧ b = t2 + 176 * J)) ↔
      (J = b / 176 ∧ ((t0 = b % 176 ∨ t1 = b % 176) ∨ t2 = b % 176)) := by
- have hb := Nat.div_add_mod b 176
- have hu := Nat.mod_lt b (show 176 > 0 by norm_num)
+ have hb := 𝓺 b 176
+ have hu := 𝔏 b (show 176 > 0 by norm_num)
  generalize b % 176 = u at *
  generalize b / 176 = v at *
  subst hb
@@ -9320,7 +9206,7 @@ theorem arL (b J t0 t1 t2 : ℕ) :
    · right; left; exact ⟨by omega, by omega⟩
    · right; right; exact ⟨by omega, by omega⟩
 theorem lt3 (v w N : ℕ) (h1 : v < N) (h2 : w < 3) : 3 * v + w < N * 3 := by omega
-theorem qcm {b N : ℕ} (h : b < N * 176) : b / 176 < N := Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm]; exact h)
+theorem qcm {b N : ℕ} (h : b < N * 176) : b / 176 < N := 𝕿 (by rw [𝓧]; exact h)
 theorem ex3 (P : Fin 3 → Prop) : (∃ k, P k) ↔ P 0 ∨ P 1 ∨ P 2 := by
  constructor
  · rintro ⟨k, hk⟩
@@ -9390,7 +9276,7 @@ theorem qgg (F : q7) (o : Fin (nc (toM (qu F)) * 3)) (X : ℕ)
    have h1 : succ (toM (qu F)) ⟨X, hX⟩ = o := Fin.ext h
    rw [← h1, pred_succ]
 theorem qct (Φ : q9x) (j : Fin (nc Φ)) (x : ℕ) (hx : x < 3) : (lin Φ j (f3 x)).val = 3 * j.val + x := by
- simp only [lin, finProdFinEquiv_apply_val, f3, Nat.mod_eq_of_lt hx]; ring
+ simp only [lin, finProdFinEquiv_apply_val, f3, 𝓋 hx]; ring
 section E
 variable (F : q7)
 theorem qm9 (a b : ℕ) (hb : b < nc (toM (qu F)) * 176) (hja : a / 176 < nc (toM (qu F))) :
@@ -9399,7 +9285,7 @@ theorem qm9 (a b : ℕ) (hb : b < nc (toM (qu F)) * 176) (hja : a / 176 < nc (to
        176 * ((pred (toM (qu F)) (lin (toM (qu F)) ⟨a / 176, hja⟩ (f3 ((a % 176 - 8) / 3)))).val / 3)) ↔
      (bvq (a % 176) && ulq (b % 176) &&
        qcg F (3 * (b / 176) + (b % 176 - 40) / 48) (3 * (a / 176) + (a % 176 - 8) / 3)) = true := by
- simp only [Bool.and_eq_true]
+ simp only [𝒻]
  generalize hPd : (pred (toM (qu F)) (lin (toM (qu F)) ⟨a / 176, hja⟩ (f3 ((a % 176 - 8) / 3)))).val = P
  rw [arB b P]
  constructor
@@ -9425,7 +9311,7 @@ theorem qmc (a b : ℕ) (hb : b < nc (toM (qu F)) * 176) (hja : a / 176 < nc (to
        176 * ((succ (toM (qu F)) (lin (toM (qu F)) ⟨a / 176, hja⟩ (f3 ((a % 176 - 40) / 48)))).val / 3)) ↔
      (ulq (a % 176) && bvq (b % 176) &&
        qcg F (3 * (a / 176) + (a % 176 - 40) / 48) (3 * (b / 176) + (b % 176 - 8) / 3)) = true := by
- simp only [Bool.and_eq_true]
+ simp only [𝒻]
  constructor
  · rintro ⟨hul, hbe⟩
    obtain ⟨hr, -⟩ := qbr hul
@@ -9454,16 +9340,16 @@ theorem qmc (a b : ℕ) (hb : b < nc (toM (qu F)) * 176) (hja : a / 176 < nc (to
 theorem qjh (a b : ℕ) (ha : a < nc (toM (qu F)) * 176) (hb : b < nc (toM (qu F)) * 176) :
    decide ((⟨a, ha⟩, ⟨b, hb⟩) ∈ q9s (toM (qu F))) = entry F a b := by
  have hja : a / 176 < nc (toM (qu F)) := qcm ha
- have hia : a % 176 < 176 := Nat.mod_lt _ (by norm_num)
- have hib : b % 176 < 176 := Nat.mod_lt _ (by norm_num)
+ have hia : a % 176 < 176 := 𝔏 _ (by norm_num)
+ have hib : b % 176 < 176 := 𝔏 _ (by norm_num)
  have hsymm : (eqv (toM (qu F))).symm ⟨a, ha⟩ = (⟨a / 176, hja⟩, ⟨a % 176, hia⟩) := by
    simp only [eqv, finProdFinEquiv_symm_apply, Prod.mk.injEq]
    exact ⟨Fin.ext (by simp [Fin.coe_divNat]), Fin.ext (by simp [Fin.coe_modNat])⟩
  have hmem : (⟨a, ha⟩, ⟨b, hb⟩) ∈ q9s (toM (qu F)) ↔
      (a < b ∧ ∃ k, eqv (toM (qu F)) (gnb (toM (qu F)) (⟨a / 176, hja⟩, ⟨a % 176, hia⟩) k) = ⟨b, hb⟩) := by
    unfold q9s PG.edges
-   rw [Finset.mem_filter]
-   simp only [Finset.mem_univ, true_and, hsymm, Fin.mk_lt_mk] <;> rfl
+   rw [𝒢]
+   simp only [𝒰, true_and, hsymm, Fin.mk_lt_mk] <;> rfl
  have t0 := qay hia (show 0 < 3 by norm_num)
  have t1 := qay hia (show 1 < 3 by norm_num)
  have t2 := qay hia (show 2 < 3 by norm_num)
@@ -9471,11 +9357,11 @@ theorem qjh (a b : ℕ) (ha : a < nc (toM (qu F)) * 176) (hb : b < nc (toM (qu F
  have r1 := qai hia (show 1 < 3 by norm_num)
  have r2 := qai hia (show 2 < 3 by norm_num)
  have l0 : tn (a % 176) 0 < 176 := by
-   rcases Nat.lt_or_ge (tn (a % 176) 0) 176 with h | h
+   rcases 𝕶 (tn (a % 176) 0) 176 with h | h
    · exact h
    · exact absurd (t0.mp (by omega)).2 (by norm_num)
  have l1 : tn (a % 176) 1 < 176 := by
-   rcases Nat.lt_or_ge (tn (a % 176) 1) 176 with h | h
+   rcases 𝕶 (tn (a % 176) 1) 176 with h | h
    · exact h
    · exact absurd (t1.mp (by omega)).2 (by norm_num)
  have l2 : ¬ tn (a % 176) 2 < 176 ↔ dng (a % 176) = true := by
@@ -9487,36 +9373,33 @@ theorem qjh (a b : ℕ) (ha : a < nc (toM (qu F)) * 176) (hb : b < nc (toM (qu F
  have hU := qmc F a b hb hja
  rw [← qku, and_assoc] at hB
  rw [← qkq, and_assoc] at hU
- simp only [Bool.and_eq_true] at hB hU
+ simp only [𝒻] at hB hU
  rw [Bool.eq_iff_iff, decide_eq_true_eq, hmem, ex3]
  simp only [qkx, Fin.val_zero, Fin.val_one, Fin.val_two]
- simp only [entry, qf7 0 _ _ hia hib, qf7 1 _ _ hia hib, qf7 2 _ _ hia hib, Bool.and_eq_true,
-   Bool.or_eq_true, decide_eq_true_eq]
+ simp only [entry, qf7 0 _ _ hia hib, qf7 1 _ _ hia hib, qf7 2 _ _ hia hib, 𝒻, 𝒸, decide_eq_true_eq]
  exact qhl l0 l1 l2 hloc hB hU
 end E
 theorem qen {α : Type} (N : ℕ) (f : Fin N → α) (f' : ℕ → α) (hf : ∀ i : Fin N, f i = f' i.val) :
-   List.ofFn f = (List.range N).map f' :=
- List.ext_getElem (by simp) (fun k h1 h2 => by simp [hf])
+   𝔖 f = (𝒞 N).map f' := 𝓢 (by simp) (fun k h1 h2 => by simp [hf])
 theorem qbt {α : Type} (N : ℕ) (h : ℕ → ℕ → α) : ∀ a : ℕ,
-   (List.range (a * N)).map (fun k => h (k / N) (k % N)) =
-     ((List.range a).map (fun i => (List.range N).map (fun j => h i j))).flatten
+   (𝒞 (a * N)).map (fun k => h (k / N) (k % N)) =
+     ((𝒞 a).map (fun i => (𝒞 N).map (fun j => h i j))).flatten
  | 0 => by simp
  | a + 1 => by
-   rw [Nat.succ_mul, List.range_add, List.map_append, qbt N h a, List.range_succ, List.map_append,
-     List.flatten_append, List.map_map]
-   simp only [List.map_cons, List.map_nil, List.flatten_cons, List.flatten_nil, List.append_nil]
+   rw [𝔇, 𝖗, 𝓓, qbt N h a, 𝓎, 𝓓, ŗ, 𝔄]
+   simp only [𝔚, 𝔥, 𝔸, Ŗ, 𝓏]
    congr 1
-   apply List.map_congr_left
+   apply Ņ
    intro j hj
-   simp only [List.mem_range] at hj
-   simp only [Function.comp_apply]
+   simp only [𝒷] at hj
+   simp only [𝒩]
    have h1 : (a * N + j) / N = a := by
-     rw [Nat.add_comm, Nat.add_mul_div_right _ _ (by omega), Nat.div_eq_of_lt hj, Nat.zero_add]
+     rw [𝔑, 𝕕 _ _ (by omega), 𝓵 hj, 𝓚]
    have h2 : (a * N + j) % N = j := by
-     rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hj]
+     rw [𝔑, 𝔶, 𝓋 hj]
    rw [h1, h2]
 theorem qfz (N : ℕ) (g : Fin N → Fin N → Bool) (h : ℕ → ℕ → Bool) (hgh : ∀ i j, g i j = h i.val j.val) :
-   (List.ofFn fun i => List.ofFn fun j => g i j).flatten = (List.range (N * N)).map (fun k => h (k / N) (k % N)) := by
+   (𝔖 fun i => 𝔖 fun j => g i j).flatten = (𝒞 (N * N)).map (fun k => h (k / N) (k % N)) := by
  rw [qbt N h N]
  congr 1
  exact qen N _ _ (fun i => qen N _ _ (fun j => hgh i j))
@@ -9542,12 +9425,11 @@ theorem qid : q1 (q6 (id : Bits → Bits) (id : Bits → Bits))
  exact hf.qck fun p => rfl
 theorem qhq {L : Set Bits} (h : inNP L) : Computability.InNP (id : Bits → Bits) L := by
  obtain ⟨verify, c, k, hV, hiff⟩ := h
- refine ⟨Polynomial.C c * (Polynomial.X + 1) ^ k, verify, ?_, fun x => ?_⟩
+ refine ⟨𝒾 c * (𝓉 + 1) ^ k, verify, ?_, fun x => ?_⟩
  · have hV' : q1 (fun p : Bits × Bits => frame p.1 ++ p.2) encodeBool verify := hV
    exact (qid.comp hV').of_eq fun p => rfl
  · rw [hiff x]
-   simp [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_add, Polynomial.eval_C, Polynomial.eval_X,
-     Polynomial.eval_one]
+   simp [𝓷, Ć, 𝓬, 𝓾, 𝓴, ć]
 theorem qkp : q1l qi (id : Bits → Bits) q88 yesInstances :=
  ⟨qhr, qml, fun F => by rw [q77, qjb, ← qli, qgv]⟩
 theorem qmp : ∀ L : Set Bits, inNP L → ∃ f : Bits → Bits,
@@ -9558,7 +9440,7 @@ theorem qmp : ∀ L : Set Bits, inNP L → ∃ f : Bits → Bits,
 end G43
 namespace G43
 def vm (S : List Bool) : ℕ :=
- ((List.range S.length).filter (fun i => (List.range (i + 1)).all (fun j => S.getD j false))).length
+ ((𝒞 S.length).filter (fun i => (𝒞 (i + 1)).all (fun j => S.getD j false))).length
 def vX (S : List Bool) (p : ℕ) : Bool := S.getD (vm S + 1 + p) false
 def vW (S : List Bool) (q : ℕ) : Bool := S.getD (2 * vm S + 1 + q) false
 def va (n : ℕ) : ℕ := n.bits.length
@@ -9566,29 +9448,29 @@ def vo (n : ℕ) : ℕ := 2 * va n + 1
 def vT (n : ℕ) : ℕ := vo n + n * n
 def vM (S : List Bool) (n i j : ℕ) : Bool := vX S (vo n + i * n + j)
 def q86 (S : List Bool) (n : ℕ) : Bool :=
- (List.range (va n)).all (fun i => vX S i) && !(vX S (va n)) &&
- (List.range (va n)).all (fun i => vX S (va n + 1 + i) == n.bits.getD i false) && decide (vT n ≤ vm S)
+ (𝒞 (va n)).all (fun i => vX S i) && !(vX S (va n)) &&
+ (𝒞 (va n)).all (fun i => vX S (va n + 1 + i) == n.bits.getD i false) && decide (vT n ≤ vm S)
 def qcq (S : List Bool) (n : ℕ) : Bool := decide (vm S = vT n) || vX S (vm S - 1)
 def qfx (S : List Bool) (n v : ℕ) : ℕ :=
- ((List.range (n * n)).filter (fun k => vM S n (k / n) (k % n) && (decide (k / n = v) || decide (k % n = v)))).length
+ ((𝒞 (n * n)).filter (fun k => vM S n (k / n) (k % n) && (decide (k / n = v) || decide (k % n = v)))).length
 def qek (S : List Bool) (n : ℕ) : Bool :=
- (List.range n).all (fun i => (List.range n).all (fun j => !(vM S n i j) || decide (i < j))) &&
- (List.range n).all (fun v => decide (qfx S n v = 3))
+ (𝒞 n).all (fun i => (𝒞 n).all (fun j => !(vM S n i j) || decide (i < j))) &&
+ (𝒞 n).all (fun v => decide (qfx S n v = 3))
 def qa5 (S : List Bool) (n k : ℕ) : ℕ :=
- ((List.range (n * n)).filter (fun b => vW S (k * (n * n) + b))).length
+ ((𝒞 (n * n)).filter (fun b => vW S (k * (n * n) + b))).length
 def qg9 (S : List Bool) (n l : ℕ) : ℕ :=
- ((List.range (n * n)).filter (fun k => vM S n (k / n) (k % n) && decide (qa5 S n k = l))).length
+ ((𝒞 (n * n)).filter (fun k => vM S n (k / n) (k % n) && decide (qa5 S n k = l))).length
 def qep (S : List Bool) (n : ℕ) : Bool :=
- (List.range (n * n + 1)).all (fun l => decide (qg9 S n l = 0) || decide (qg9 S n l = 3))
+ (𝒞 (n * n + 1)).all (fun l => decide (qg9 S n l = 0) || decide (qg9 S n l = 3))
 def qht (S : List Bool) (n l v : ℕ) : Bool :=
- (List.range (n * n)).any (fun k => vM S n (k / n) (k % n) && decide (qa5 S n k = l) &&
+ (𝒞 (n * n)).any (fun k => vM S n (k / n) (k % n) && decide (qa5 S n k = l) &&
    (decide (k / n = v) || decide (k % n = v)))
 def qf3 (S : List Bool) (n : ℕ) : ℕ :=
- ((List.range ((n * n + 1) * n)).filter (fun q => qht S n (q / n) (q % n))).length
-def qcs (S : List Bool) (n : ℕ) : List Bool := (List.range (vm S - vT n)).map (fun i => vX S (vT n + i))
-def qei (S : List Bool) (n : ℕ) : Bool := !((List.range (qf3 S n)).any (fun t => leq t.bits (qcs S n)))
+ ((𝒞 ((n * n + 1) * n)).filter (fun q => qht S n (q / n) (q % n))).length
+def qcs (S : List Bool) (n : ℕ) : List Bool := (𝒞 (vm S - vT n)).map (fun i => vX S (vT n + i))
+def qei (S : List Bool) (n : ℕ) : Bool := !((𝒞 (qf3 S n)).any (fun t => leq t.bits (qcs S n)))
 def chk (S : List Bool) (n : ℕ) : Bool := q86 S n && qcq S n && qek S n && qep S n && qei S n
-def vfy (S : List Bool) : Bool := (List.range (vm S + 1)).any (fun n => chk S n)
+def vfy (S : List Bool) : Bool := (𝒞 (vm S + 1)).any (fun n => chk S n)
 end G43
 namespace G43
 open Computability Turing
@@ -9705,70 +9587,69 @@ end G43
 namespace G43
 open OMA.S_mo_43679
 theorem qi6 (N : ℕ) (Q : ℕ → Bool) :
-   ((List.range N).filter Q).length = ((Finset.range N).filter (fun k => Q k = true)).card := by
- simp only [Finset.card, Finset.filter_val, Finset.range_val, Multiset.range, Multiset.filter_coe,
+   ((𝒞 N).filter Q).length = ((𝔮 N).filter (fun k => Q k = true)).card := by
+ simp only [𝖜, ħ, ģ, Multiset.range, Multiset.filter_coe,
    Multiset.coe_card, Bool.decide_eq_true]
 theorem qgx (N : ℕ) (Q : ℕ → Bool) :
-   ((List.range N).filter Q).length = (Finset.univ.filter (fun k : Fin N => Q k.val = true)).card := by
+   ((𝒞 N).filter Q).length = (𝓈.filter (fun k : Fin N => Q k.val = true)).card := by
  rw [qi6]
- apply Finset.card_bij' (fun k hk => (⟨k, by simp at hk; exact hk.1⟩ : Fin N)) (fun v _ => v.val)
+ apply ķ (fun k hk => (⟨k, by simp at hk; exact hk.1⟩ : Fin N)) (fun v _ => v.val)
  case hi =>
    intro a ha
-   have h2 := (Finset.mem_filter.mp ha).2
+   have h2 := (𝒢.mp ha).2
    simp [h2]
  case hj =>
    intro v hv
-   have h2 := (Finset.mem_filter.mp hv).2
+   have h2 := (𝒢.mp hv).2
    simp [h2]
  case left_inv => intro a ha; rfl
  case right_inv => intro v hv; rfl
 theorem qdl (n : ℕ) (Q : ℕ → Bool) :
-   ((List.range (n * n)).filter Q).length =
-     (Finset.univ.filter (fun e : Fin n × Fin n => Q (e.1.val * n + e.2.val) = true)).card := by
+   ((𝒞 (n * n)).filter Q).length =
+     (𝓈.filter (fun e : Fin n × Fin n => Q (e.1.val * n + e.2.val) = true)).card := by
  rw [qgx]
- apply Finset.card_equiv finProdFinEquiv.symm
+ apply Ĳ finProdFinEquiv.symm
  intro k
- simp only [Finset.mem_filter, Finset.mem_univ, true_and, finProdFinEquiv_symm_apply, Fin.coe_divNat,
+ simp only [𝒢, 𝒰, true_and, finProdFinEquiv_symm_apply, Fin.coe_divNat,
    Fin.coe_modNat]
- have : (k : ℕ) / n * n + (k : ℕ) % n = k := by rw [Nat.mul_comm]; exact Nat.div_add_mod _ _
+ have : (k : ℕ) / n * n + (k : ℕ) % n = k := by rw [𝓧]; exact 𝓺 _ _
  rw [this]
 theorem qkc (L n : ℕ) (Q : ℕ → ℕ → Bool) :
-   ((List.range (L * n)).filter (fun q => Q (q / n) (q % n))).length =
-     ∑ l ∈ Finset.range L, ((List.range n).filter (Q l)).length := by
+   ((𝒞 (L * n)).filter (fun q => Q (q / n) (q % n))).length =
+     ∑ l ∈ 𝔮 L, ((𝒞 n).filter (Q l)).length := by
  induction L with
  | zero => simp
  | succ L ih =>
-   rw [Nat.succ_mul, List.range_add, List.filter_append, List.length_append, ih, Finset.sum_range_succ,
-     List.filter_map, List.length_map]
+   rw [𝔇, 𝖗, 𝓜, 𝒪, ih, 𝕲, 𝕍, 𝓆]
    congr 2
-   apply List.filter_congr
+   apply 𝔦
    intro j hj
-   simp only [List.mem_range] at hj
-   simp only [Function.comp_apply]
+   simp only [𝒷] at hj
+   simp only [𝒩]
    have h1 : (L * n + j) / n = L := by
-     rw [Nat.add_comm, Nat.add_mul_div_right _ _ (by omega), Nat.div_eq_of_lt hj, Nat.zero_add]
+     rw [𝔑, 𝕕 _ _ (by omega), 𝓵 hj, 𝓚]
    have h2 : (L * n + j) % n = j := by
-     rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hj]
+     rw [𝔑, 𝔶, 𝓋 hj]
    rw [h1, h2]
 theorem dm {n i j : ℕ} (hj : j < n) : (i * n + j) / n = i ∧ (i * n + j) % n = j := by
  refine ⟨?_, ?_⟩
- · rw [Nat.add_comm, Nat.add_mul_div_right _ _ (by omega), Nat.div_eq_of_lt hj, Nat.zero_add]
- · rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hj]
+ · rw [𝔑, 𝕕 _ _ (by omega), 𝓵 hj, 𝓚]
+ · rw [𝔑, 𝔶, 𝓋 hj]
 theorem q2j {l₁ l₂ : List Bool} {i : ℕ} (h : i < l₁.length) :
    (l₁ ++ l₂).getD i false = l₁.getD i false := by
- rw [List.getD_eq_getElem?_getD, List.getElem?_append_left h, ← List.getD_eq_getElem?_getD]
+ rw [𝒳, 𝓗 h, ← 𝒳]
 theorem q4f {l₁ l₂ : List Bool} {i : ℕ} (h : l₁.length ≤ i) :
    (l₁ ++ l₂).getD i false = l₂.getD (i - l₁.length) false := by
- rw [List.getD_eq_getElem?_getD, List.getElem?_append_right h, ← List.getD_eq_getElem?_getD]
+ rw [𝒳, 𝓍 h, ← 𝒳]
 section Fr
 variable (x w : List Bool)
 theorem qlc : (frame x ++ w).length = 2 * x.length + 1 + w.length := by
- simp only [frame, List.length_append, List.length_replicate, List.length_cons, List.length_nil]
+ simp only [frame, 𝒪, 𝓨, 𝒬, 𝔯]
  omega
 theorem qkt {i : ℕ} (h : i < x.length) : (frame x ++ w).getD i false = true := by
  simp only [frame]
  rw [q2j (by simp; omega), q2j (by simp; omega), q2j (by simp; omega)]
- rw [List.getD_eq_getElem?_getD, List.getElem?_replicate_of_lt h]
+ rw [𝒳, 𝕪 h]
  rfl
 theorem qkb : (frame x ++ w).getD x.length false = false := by
  simp only [frame]
@@ -9781,26 +9662,26 @@ theorem qmi {j : ℕ} (h : j < x.length) : (frame x ++ w).getD (x.length + 1 + j
 theorem qms (q : ℕ) : (frame x ++ w).getD (2 * x.length + 1 + q) false = w.getD q false := by
  simp only [frame]
  rw [q4f (by simp; omega)]
- simp only [List.length_append, List.length_replicate, List.length_cons, List.length_nil]
+ simp only [𝒪, 𝓨, 𝒬, 𝔯]
  congr 1
  omega
 theorem q6j : vm (frame x ++ w) = x.length := by
  unfold vm
- have hp : ∀ i ∈ List.range (frame x ++ w).length,
-     ((List.range (i + 1)).all (fun j => (frame x ++ w).getD j false)) = decide (i < x.length) := by
+ have hp : ∀ i ∈ 𝒞 (frame x ++ w).length,
+     ((𝒞 (i + 1)).all (fun j => (frame x ++ w).getD j false)) = decide (i < x.length) := by
    intro i _
    by_cases hi : i < x.length
-   · simp only [hi, decide_true, List.all_eq_true, List.mem_range]
+   · simp only [hi, decide_true, 𝓇, 𝒷]
      intro j hj
      exact qkt x w (by omega)
    · simp only [hi, decide_false]
-     rw [Bool.eq_false_iff]
+     rw [𝖉]
      intro hall
-     simp only [List.all_eq_true, List.mem_range] at hall
+     simp only [𝓇, 𝒷] at hall
      have := hall x.length (by omega)
      rw [qkb] at this
-     exact Bool.false_ne_true this
- rw [List.filter_congr hp]
+     exact 𝖃 this
+ rw [𝔦 hp]
  exact q9n (by rw [qlc]; omega)
 theorem q8f {p : ℕ} (h : p < x.length) : vX (frame x ++ w) p = x.getD p false := by
  unfold vX; rw [q6j]; exact qmi x w h
@@ -9817,7 +9698,7 @@ theorem qdd : ∀ L : List Bool, (∀ h : L ≠ [], L.getLast h = true) → ∃ 
      exact ⟨1, by decide⟩
    · obtain ⟨t, ht⟩ := qdd L (fun h' => by
        have := h (by simp)
-       rwa [List.getLast_cons hL] at this)
+       rwa [ŋ hL] at this)
      have ht0 : t ≠ 0 := by
        rintro rfl
        exact hL (by simpa using ht.symm)
@@ -9829,21 +9710,20 @@ theorem qad (L : List Bool) (i : ℕ) : (frame L).getD i false =
    if i < L.length then true else if i = L.length then false else L.getD (i - L.length - 1) false := by
  unfold frame
  by_cases h1 : i < L.length
- · rw [if_pos h1, q2j (by simp; omega), q2j (by simp; omega),
-     List.getD_eq_getElem?_getD, List.getElem?_replicate_of_lt h1]
+ · rw [if_pos h1, q2j (by simp; omega), q2j (by simp; omega), 𝒳, 𝕪 h1]
    rfl
  · rw [if_neg h1]
    by_cases h2 : i = L.length
    · subst h2; rw [if_pos rfl, q2j (by simp), q4f (by simp)]; simp
    · rw [if_neg h2, q4f (by simp; omega)]
-     simp only [List.length_append, List.length_replicate, List.length_cons, List.length_nil]
+     simp only [𝒪, 𝓨, 𝒬, 𝔯]
      congr 1
 section S
 variable {x w : List Bool}
 theorem qax {n : ℕ} (h : q86 (frame x ++ w) n = true) :
    (∀ i < va n, x.getD i false = true) ∧ x.getD (va n) false = false ∧
    (∀ i < va n, x.getD (va n + 1 + i) false = n.bits.getD i false) ∧ vT n ≤ x.length := by
- simp only [q86, Bool.and_eq_true, List.all_eq_true, List.mem_range, Bool.not_eq_true', decide_eq_true_eq,
+ simp only [q86, 𝒻, 𝓇, 𝒷, 𝔅, decide_eq_true_eq,
    beq_iff_eq] at h
  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
  rw [q6j] at h4
@@ -9858,11 +9738,11 @@ theorem qhm {n : ℕ} (h : q86 (frame x ++ w) n = true) : x.take (vo n) = frame 
  have ho : vo n = 2 * va n + 1 := rfl
  have ha : va n = n.bits.length := rfl
  have hlen : (frame n.bits).length = 2 * va n + 1 := by
-   simp only [frame, List.length_append, List.length_replicate, List.length_cons, List.length_nil]; omega
- apply List.ext_getElem
- · rw [List.length_take, hlen]; omega
+   simp only [frame, 𝒪, 𝓨, 𝒬, 𝔯]; omega
+ apply 𝓢
+ · rw [𝖍, hlen]; omega
  · intro i hi1 hi2
-   rw [List.getElem_take, ← List.getD_eq_getElem _ false, ← List.getD_eq_getElem _ false hi2, qad]
+   rw [𝖄, ← 𝓒 _ false, ← 𝓒 _ false hi2, qad]
    rw [← ha]
    by_cases hia : i < va n
    · rw [if_pos hia]; exact h1 i hia
@@ -9873,75 +9753,74 @@ theorem qhm {n : ℕ} (h : q86 (frame x ++ w) n = true) : x.take (vo n) = frame 
        have := h3 (i - va n - 1) (by rw [hlen] at hi2; omega)
        rw [show va n + 1 + (i - va n - 1) = i by omega] at this
        exact this
-def vE (S : List Bool) (n : ℕ) : Finset (Edge n) := Finset.univ.filter (fun e => vM S n e.1 e.2 = true)
+def vE (S : List Bool) (n : ℕ) : Finset (Edge n) := 𝓈.filter (fun e => vM S n e.1 e.2 = true)
 theorem qlz {n : ℕ} (h : q86 (frame x ++ w) n = true) :
-   (x.drop (vo n)).take (n * n) = (List.ofFn fun i : Fin n => List.ofFn fun j : Fin n =>
+   (x.drop (vo n)).take (n * n) = (𝔖 fun i : Fin n => 𝔖 fun j : Fin n =>
      decide ((i, j) ∈ vE (frame x ++ w) n)).flatten := by
  obtain ⟨-, -, -, h4⟩ := qax h
  have hT : vT n = vo n + n * n := rfl
  rw [qfz n _ (fun i j => vM (frame x ++ w) n i j) (fun i j => by simp [vE])]
- apply List.ext_getElem
- · simp only [List.length_take, List.length_drop, List.length_map, List.length_range]; omega
+ apply 𝓢
+ · simp only [𝖍, 𝖏, 𝓆, 𝓹]; omega
  · intro k hk1 hk2
-   simp only [List.length_map, List.length_range] at hk2
-   rw [List.getElem_take, List.getElem_drop, List.getElem_map, List.getElem_range]
-   have hkk : k / n * n + k % n = k := by rw [Nat.mul_comm]; exact Nat.div_add_mod k n
+   simp only [𝓆, 𝓹] at hk2
+   rw [𝖄, 𝖅, 𝔗, 𝔀]
+   have hkk : k / n * n + k % n = k := by rw [𝓧]; exact 𝓺 k n
    unfold vM
-   rw [Nat.add_assoc, hkk, q8f x w (by omega), List.getD_eq_getElem _ false (by omega)]
+   rw [𝕰, hkk, q8f x w (by omega), 𝓒 _ false (by omega)]
 theorem qi0 {n : ℕ} (h : q86 (frame x ++ w) n = true) (ht : qcq (frame x ++ w) n = true) :
    ∃ t : ℕ, t.bits = x.drop (vT n) := by
  obtain ⟨-, -, -, h4⟩ := qax h
  apply qdd
  intro hne
- simp only [qcq, Bool.or_eq_true, decide_eq_true_eq, q6j] at ht
+ simp only [qcq, 𝒸, decide_eq_true_eq, q6j] at ht
  rcases ht with ht | ht
  · exact absurd (List.drop_eq_nil_of_le (by omega)) hne
  · have hT1 : 1 ≤ vT n := by unfold vT vo; omega
-   rw [List.getLast_drop, List.getLast_eq_getElem]
-   rw [q8f x w (by omega), List.getD_eq_getElem _ false (by omega)] at ht
+   rw [Ŋ, ŉ]
+   rw [q8f x w (by omega), 𝓒 _ false (by omega)] at ht
    exact ht
 theorem qmv {n t : ℕ} (h : q86 (frame x ++ w) n = true) (ht : t.bits = x.drop (vT n)) :
    x = encode n (vE (frame x ++ w) n) t := by
  unfold encode
  rw [← qhm h, ← qlz h, ht]
  have hT : vT n = vo n + n * n := rfl
- rw [hT, ← List.drop_drop, List.append_assoc, List.take_append_drop, List.take_append_drop]
+ rw [hT, ← List.drop_drop, 𝒴, 𝕐, 𝕐]
 theorem qiy {n : ℕ} (h : qek (frame x ++ w) n = true) : cubic (vE (frame x ++ w) n) := by
- simp only [qek, Bool.and_eq_true, List.all_eq_true, List.mem_range, Bool.or_eq_true, Bool.not_eq_true',
+ simp only [qek, 𝒻, 𝓇, 𝒷, 𝒸, 𝔅,
    decide_eq_true_eq] at h
  obtain ⟨h1, h2⟩ := h
  refine ⟨fun e he => ?_, fun v => ?_⟩
- · simp only [vE, Finset.mem_filter, Finset.mem_univ, true_and] at he
+ · simp only [vE, 𝒢, 𝒰, true_and] at he
    rcases h1 e.1 e.1.isLt e.2 e.2.isLt with h | h
    · rw [he] at h; exact absurd h (by decide)
    · exact h
  · rw [← h2 v v.isLt, qfx, qdl]
    congr 1
    ext e
-   simp only [vE, Finset.mem_filter, Finset.mem_univ, true_and, dm e.2.isLt, Bool.and_eq_true,
-     Bool.or_eq_true, decide_eq_true_eq, Fin.ext_iff]
+   simp only [vE, 𝒢, 𝒰, true_and, dm e.2.isLt, 𝒻, 𝒸, decide_eq_true_eq, Fin.ext_iff]
 def fib (S : List Bool) (n l : ℕ) : Finset (Edge n) :=
  (vE S n).filter (fun e => qa5 S n (e.1.val * n + e.2.val) = l)
 theorem qca (S : List Bool) (n l : ℕ) : qg9 S n l = (fib S n l).card := by
  rw [qg9, qdl]
  congr 1
  ext e
- simp only [fib, vE, Finset.mem_filter, Finset.mem_univ, true_and, dm e.2.isLt, Bool.and_eq_true,
+ simp only [fib, vE, 𝒢, 𝒰, true_and, dm e.2.isLt, 𝒻,
    decide_eq_true_eq]
 theorem qjn (S : List Bool) (n l : ℕ) (v : Fin n) :
    qht S n l v.val = true ↔ v ∈ incidentVertices (fib S n l) := by
- simp only [qht, List.any_eq_true, List.mem_range, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq,
-   incidentVertices, Finset.mem_union, Finset.mem_image]
+ simp only [qht, 𝔫, 𝒷, 𝒻, 𝒸, decide_eq_true_eq,
+   incidentVertices, 𝖂, 𝓫]
  constructor
  · rintro ⟨k, hk, ⟨hM, hl⟩, hv⟩
-   have hq : k / n < n := Nat.div_lt_of_lt_mul hk
-   have hr : k % n < n := Nat.mod_lt _ (by
+   have hq : k / n < n := 𝕿 hk
+   have hr : k % n < n := 𝔏 _ (by
      rcases Nat.eq_zero_or_pos n with h0 | h0
      · subst h0; simp at hk
      · exact h0)
-   have hkk : k / n * n + k % n = k := by rw [Nat.mul_comm]; exact Nat.div_add_mod k n
+   have hkk : k / n * n + k % n = k := by rw [𝓧]; exact 𝓺 k n
    have hmem : ((⟨k / n, hq⟩ : Fin n), (⟨k % n, hr⟩ : Fin n)) ∈ fib S n l := by
-     simp only [fib, vE, Finset.mem_filter, Finset.mem_univ, true_and]
+     simp only [fib, vE, 𝒢, 𝒰, true_and]
      exact ⟨hM, by rw [hkk]; exact hl⟩
    rcases hv with hv | hv
    · exact Or.inl ⟨_, hmem, Fin.ext hv⟩
@@ -9949,7 +9828,7 @@ theorem qjn (S : List Bool) (n l : ℕ) (v : Fin n) :
  · have key : ∀ e ∈ fib S n l, ∃ k < n * n, (vM S n (k / n) (k % n) = true ∧ qa5 S n k = l) ∧
        k / n = e.1.val ∧ k % n = e.2.val := by
      intro e he
-     simp only [fib, vE, Finset.mem_filter, Finset.mem_univ, true_and] at he
+     simp only [fib, vE, 𝒢, 𝒰, true_and] at he
      refine ⟨e.1.val * n + e.2.val, ?_, ?_, (dm e.2.isLt).1, (dm e.2.isLt).2⟩
      · have := e.1.isLt; have := e.2.isLt; nlinarith
      · rw [(dm e.2.isLt).1, (dm e.2.isLt).2]; exact he
@@ -9959,82 +9838,82 @@ theorem qjn (S : List Bool) (n l : ℕ) (v : Fin n) :
    · obtain ⟨k, hk, h1, -, h3⟩ := key e he
      exact ⟨k, hk, h1, Or.inr h3⟩
 theorem qh8 (S : List Bool) (n : ℕ) :
-   qf3 S n = ∑ l ∈ Finset.range (n * n + 1), (incidentVertices (fib S n l)).card := by
+   qf3 S n = ∑ l ∈ 𝔮 (n * n + 1), (incidentVertices (fib S n l)).card := by
  rw [qf3, qkc]
- apply Finset.sum_congr rfl
+ apply 𝔓 rfl
  intro l _
  rw [qgx]
  congr 1
  ext v
- simp only [Finset.mem_filter, Finset.mem_univ, true_and, qjn]
+ simp only [𝒢, 𝒰, true_and, qjn]
 theorem qk7 (S : List Bool) (n k : ℕ) : qa5 S n k ≤ n * n := by
  unfold qa5
- exact (List.length_filter_le _ _).trans (by simp)
+ exact (𝕸 _ _).trans (by simp)
 theorem qd7 {n : ℕ} (h : q86 (frame x ++ w) n = true) : qcs (frame x ++ w) n = x.drop (vT n) := by
  obtain ⟨-, -, -, h4⟩ := qax h
- apply List.ext_getElem
+ apply 𝓢
  · simp [qcs, q6j]
  · intro i h1 h2
-   simp only [qcs, q6j, List.length_map, List.length_range] at h1
-   simp only [qcs, List.getElem_map, List.getElem_range, List.getElem_drop]
-   rw [q8f x w (by omega), List.getD_eq_getElem _ false (by omega)]
+   simp only [qcs, q6j, 𝓆, 𝓹] at h1
+   simp only [qcs, 𝔗, 𝔀, 𝖅]
+   rw [q8f x w (by omega), 𝓒 _ false (by omega)]
 theorem qjy {n t : ℕ} (h : q86 (frame x ++ w) n = true) (ht : t.bits = x.drop (vT n))
    (hf : qep (frame x ++ w) n = true) (hth : qei (frame x ++ w) n = true) :
    admitsPartition (vE (frame x ++ w) n) t := by
  set S := frame x ++ w with hS
- simp only [qep, List.all_eq_true, List.mem_range, Bool.or_eq_true, decide_eq_true_eq] at hf
+ simp only [qep, 𝓇, 𝒷, 𝒸, decide_eq_true_eq] at hf
  have hfib : ∀ l < n * n + 1, (fib S n l).Nonempty → (fib S n l).card = 3 := by
    intro l hl hne
    rcases hf l hl with h0 | h3
    · rw [qca] at h0
-     exact absurd (Finset.card_eq_zero.mp h0) hne.ne_empty
+     exact absurd (ĳ.mp h0) hne.ne_empty
    · rwa [qca] at h3
- let I := (Finset.range (n * n + 1)).filter (fun l => (fib S n l).Nonempty)
+ let I := (𝔮 (n * n + 1)).filter (fun l => (fib S n l).Nonempty)
  have hinj : Set.InjOn (fib S n) I := by
    intro l hl l' hl' heq
-   simp only [I, Finset.coe_filter, Finset.mem_range, Set.mem_ofPred_eq] at hl hl'
+   simp only [I, ī, 𝕤, Set.mem_ofPred_eq] at hl hl'
    obtain ⟨e, he⟩ := hl.2
    have he' : e ∈ fib S n l' := heq ▸ he
-   simp only [fib, Finset.mem_filter] at he he'
+   simp only [fib, 𝒢] at he he'
    rw [← he.2, ← he'.2]
  refine ⟨I.image (fib S n), ?_, ?_, ?_, ?_⟩
  · intro p hp
-   obtain ⟨l, hl, rfl⟩ := Finset.mem_image.mp hp
-   simp only [I, Finset.mem_filter, Finset.mem_range] at hl
+   obtain ⟨l, hl, rfl⟩ := 𝓫.mp hp
+   simp only [I, 𝒢, 𝕤] at hl
    exact hfib l hl.1 hl.2
  · intro p hp q hq hpq
-   obtain ⟨l, -, rfl⟩ := Finset.mem_image.mp hp
-   obtain ⟨l', -, rfl⟩ := Finset.mem_image.mp hq
+   obtain ⟨l, -, rfl⟩ := 𝓫.mp hp
+   obtain ⟨l', -, rfl⟩ := 𝓫.mp hq
    have hll : l ≠ l' := fun h => hpq (h ▸ rfl)
    unfold fib
-   rw [Finset.disjoint_filter]
+   rw [Ī]
    intro e _ h1 h2
    exact hll (h1.symm.trans h2)
  · ext e
-   simp only [Finset.mem_biUnion, Finset.mem_image, id]
+   simp only [𝔍, 𝓫, id]
    constructor
    · rintro ⟨p, ⟨l, -, rfl⟩, he⟩
-     exact (Finset.mem_filter.mp he).1
+     exact (𝒢.mp he).1
    · intro he
      refine ⟨fib S n (qa5 S n (e.1.val * n + e.2.val)), ⟨qa5 S n (e.1.val * n + e.2.val), ?_, rfl⟩, ?_⟩
-     · simp only [I, Finset.mem_filter, Finset.mem_range]
-       exact ⟨Nat.lt_succ_of_le (qk7 S n _), ⟨e, Finset.mem_filter.mpr ⟨he, rfl⟩⟩⟩
-     · exact Finset.mem_filter.mpr ⟨he, rfl⟩
- · rw [Finset.sum_image hinj]
+     · simp only [I, 𝒢, 𝕤]
+       exact ⟨Nat.lt_succ_of_le (qk7 S n _), ⟨e, 𝒢.mpr ⟨he, rfl⟩⟩⟩
+     · exact 𝒢.mpr ⟨he, rfl⟩
+ · rw [Ġ hinj]
    have hle : ∑ l ∈ I, (incidentVertices (fib S n l)).card ≤ qf3 S n := by
      rw [qh8]
-     exact Finset.sum_le_sum_of_subset (Finset.filter_subset _ _)
+     exact ĝ (Ĩ _ _)
    refine hle.trans ?_
-   simp only [qei, Bool.not_eq_true', List.any_eq_false, List.mem_range] at hth
+   simp only [qei, 𝔅, 𝖇, 𝒷] at hth
    by_contra hlt
    push Not at hlt
    have := hth t hlt
    rw [qd7 h, ← ht, (qgy _ _).mpr rfl] at this
    exact this rfl
 theorem qi7 (h : vfy (frame x ++ w) = true) : x ∈ yesInstances := by
- simp only [vfy, List.any_eq_true, List.mem_range] at h
+ simp only [vfy, 𝔫, 𝒷] at h
  obtain ⟨n, -, hc⟩ := h
- simp only [chk, Bool.and_eq_true] at hc
+ simp only [chk, 𝒻] at hc
  obtain ⟨⟨⟨⟨hh, htl⟩, hcub⟩, hfb⟩, hth⟩ := hc
  obtain ⟨t, ht⟩ := qi0 hh htl
  exact ⟨n, vE (frame x ++ w) n, t, qmv hh ht, qiy hcub, qjy hh ht hfb hth⟩
@@ -10046,30 +9925,30 @@ theorem qaa {β γ : Type} (B : ℕ) (hB : 0 < B) (f : β → List γ) (hf : ∀
    ∀ (L : List β) (d : ℕ), (L.flatMap f)[d]? = (L[d / B]?).bind (fun b => (f b)[d % B]?)
  | [], d => by simp
  | b :: L, d => by
-   rw [List.flatMap_cons]
+   rw [𝓘]
    by_cases hd : d < B
-   · rw [List.getElem?_append_left (by rw [hf]; exact hd)]
-     have h1 : d / B = 0 := Nat.div_eq_of_lt hd
-     have h2 : d % B = d := Nat.mod_eq_of_lt hd
+   · rw [𝓗 (by rw [hf]; exact hd)]
+     have h1 : d / B = 0 := 𝓵 hd
+     have h2 : d % B = d := 𝓋 hd
      simp [h1, h2]
-   · rw [List.getElem?_append_right (by rw [hf]; omega), hf, qaa B hB f hf L (d - B)]
+   · rw [𝓍 (by rw [hf]; omega), hf, qaa B hB f hf L (d - B)]
      have h1 : d / B = (d - B) / B + 1 := by
        rw [Nat.div_eq_sub_div hB (by omega)]
      have h2 : d % B = (d - B) % B := by
        rw [Nat.mod_eq_sub_mod (by omega)]
-     rw [h1, h2, List.getElem?_cons_succ]
+     rw [h1, h2, 𝕱]
 theorem qg1 (B : ℕ) (f : ℕ → List Bool) (hf : ∀ a, (f a).length = B) {N k b : ℕ} (hk : k < N)
-   (hb : b < B) : ((List.range N).flatMap f).getD (k * B + b) false = (f k).getD b false := by
- rw [List.getD_eq_getElem?_getD, qaa B (by omega) f hf, List.getD_eq_getElem?_getD,
-   (dm hb).1, (dm hb).2, List.getElem?_eq_getElem (by simpa using hk), List.getElem_range]
+   (hb : b < B) : ((𝒞 N).flatMap f).getD (k * B + b) false = (f k).getD b false := by
+ rw [𝒳, qaa B (by omega) f hf, 𝒳,
+   (dm hb).1, (dm hb).2, 𝓂 (by simpa using hk), 𝔀]
  rfl
-def wit (lab : ℕ → ℕ) (N B : ℕ) : List Bool := (List.range N).flatMap (fun k => (List.range B).map (fun b => decide (b < lab k)))
+def wit (lab : ℕ → ℕ) (N B : ℕ) : List Bool := (𝒞 N).flatMap (fun k => (𝒞 B).map (fun b => decide (b < lab k)))
 theorem qka (lab : ℕ → ℕ) (N B : ℕ) : (wit lab N B).length = N * B := by
- simp [wit, List.length_flatMap, List.map_const', List.sum_replicate, smul_eq_mul]
+ simp [wit, 𝕚, 𝕬, 𝕟, smul_eq_mul]
 theorem qjc (lab : ℕ → ℕ) {N B k b : ℕ} (hk : k < N) (hb : b < B) :
    (wit lab N B).getD (k * B + b) false = decide (b < lab k) := by
  unfold wit
- rw [qg1 B _ (fun a => by simp) hk hb, List.getD_eq_getElem _ false (by simpa using hb)]
+ rw [qg1 B _ (fun a => by simp) hk hb, 𝓒 _ false (by simpa using hb)]
  simp
 def pos {n : ℕ} (e : Edge n) : ℕ := e.1.val * n + e.2.val
 theorem qkk {n : ℕ} {e e' : Edge n} (h : pos e = pos e') : e = e' := by
@@ -10088,11 +9967,11 @@ theorem qfh {e : Edge n} (he : e ∈ E) :
    ∃ h : q9y parts (pos e) < parts.toList.length, e ∈ parts.toList[q9y parts (pos e)] := by
  have hex : ∃ p ∈ parts.toList, decide (∃ e' ∈ p, pos e' = pos e) = true := by
    rw [← hunion] at he
-   obtain ⟨p, hp, hep⟩ := Finset.mem_biUnion.mp he
-   exact ⟨p, Finset.mem_toList.mpr hp, by simp only [decide_eq_true_eq]; exact ⟨e, hep, rfl⟩⟩
- have hlt := List.findIdx_lt_length_of_exists hex
+   obtain ⟨p, hp, hep⟩ := 𝔍.mp he
+   exact ⟨p, 𝔤.mpr hp, by simp only [decide_eq_true_eq]; exact ⟨e, hep, rfl⟩⟩
+ have hlt := Ś hex
  refine ⟨hlt, ?_⟩
- have hsat := List.findIdx_getElem (w := hlt)
+ have hsat := Ŝ (w := hlt)
  simp only [decide_eq_true_eq] at hsat
  obtain ⟨e', he', hpos⟩ := hsat
  obtain rfl : e' = e := qkk hpos
@@ -10106,72 +9985,72 @@ theorem qg2 {e : Edge n} (he : e ∈ E) (l : ℕ) (hl : l < parts.toList.length)
    exact hmem
  · intro hm
    by_contra hne
-   have hp1 : parts.toList[l] ∈ parts := Finset.mem_toList.mp (List.getElem_mem hl)
-   have hp2 : parts.toList[q9y parts (pos e)] ∈ parts := Finset.mem_toList.mp (List.getElem_mem hlt)
+   have hp1 : parts.toList[l] ∈ parts := 𝔤.mp (𝔊 hl)
+   have hp2 : parts.toList[q9y parts (pos e)] ∈ parts := 𝔤.mp (𝔊 hlt)
    have hneq : parts.toList[l] ≠ parts.toList[q9y parts (pos e)] := by
      intro heq
-     exact hne ((List.Nodup.getElem_inj_iff (Finset.nodup_toList parts)).mp heq).symm
-   exact Finset.disjoint_left.mp (hdisj _ hp1 _ hp2 hneq) hm hmem
+     exact hne ((List.Nodup.getElem_inj_iff (ĥ parts)).mp heq).symm
+   exact 𝕓.mp (hdisj _ hp1 _ hp2 hneq) hm hmem
 theorem qj1 {p : Finset (Edge n)} (hp : p ∈ parts) : p ⊆ E := by
  intro e he
  rw [← hunion]
- exact Finset.mem_biUnion.mpr ⟨p, hp, he⟩
+ exact 𝔍.mpr ⟨p, hp, he⟩
 theorem qke (l : ℕ) : E.filter (fun e => q9y parts (pos e) = l) = parts.toList.getD l ∅ := by
  ext e
- simp only [Finset.mem_filter]
+ simp only [𝒢]
  by_cases hl : l < parts.toList.length
- · rw [List.getD_eq_getElem _ _ hl]
+ · rw [𝓒 _ _ hl]
    constructor
    · rintro ⟨he, h⟩
      exact (qg2 hdisj hunion he l hl).mp h
    · intro hm
-     have he := qj1 hdisj hunion (Finset.mem_toList.mp (List.getElem_mem hl)) hm
+     have he := qj1 hdisj hunion (𝔤.mp (𝔊 hl)) hm
      exact ⟨he, (qg2 hdisj hunion he l hl).mpr hm⟩
- · rw [List.getD_eq_default _ _ (by omega)]
-   simp only [Finset.notMem_empty, iff_false, not_and]
+ · rw [𝕖 _ _ (by omega)]
+   simp only [Ĥ, iff_false, not_and]
    intro he h
    obtain ⟨hlt, -⟩ := qfh hdisj hunion he
    omega
 end Part
 theorem qg8 {β : Type} (g : β → ℕ) (d : β) : ∀ L : List β,
-   ∑ l ∈ Finset.range L.length, g (L.getD l d) = (L.map g).sum
+   ∑ l ∈ 𝔮 L.length, g (L.getD l d) = (L.map g).sum
  | [] => by simp
  | a :: L => by
-   rw [List.length_cons, Finset.sum_range_succ', List.map_cons, List.sum_cons, ← qg8 g d L]
-   simp only [List.getD_cons_succ, List.getD_cons_zero]
+   rw [𝒬, ę, 𝔚, Ľ, ← qg8 g d L]
+   simp only [𝖀, ŕ]
    ring
 section C
 variable {n : ℕ} {E : Finset (Edge n)} {t : ℕ}
 theorem qk3 : (encode n E t).length = vT n + t.bits.length := by
- simp only [encode, frame, List.length_append, List.length_replicate, List.length_cons, List.length_nil,
+ simp only [encode, frame, 𝒪, 𝓨, 𝒬, 𝔯,
    q9i (fun i j => decide ((i, j) ∈ E))]
  unfold vT vo va
  omega
 theorem qew {p : ℕ} (hp : p < vo n) : (encode n E t).getD p false = (frame n.bits).getD p false := by
  unfold encode
- rw [q2j (by rw [List.length_append, q9i]; unfold vo va at hp; simp [frame]; omega),
+ rw [q2j (by rw [𝒪, q9i]; unfold vo va at hp; simp [frame]; omega),
    q2j (by unfold vo va at hp; simp [frame]; omega)]
 theorem qkh {i j : ℕ} (hi : i < n) (hj : j < n) :
    (encode n E t).getD (vo n + i * n + j) false = decide ((⟨i, hi⟩, ⟨j, hj⟩) ∈ E) := by
  have hlf : (frame n.bits).length = vo n := by simp [frame, vo, va]; omega
  have hij : i * n + j < n * n := by nlinarith
  unfold encode
- rw [q2j (by rw [List.length_append, q9i]; omega), q4f (by omega), hlf,
+ rw [q2j (by rw [𝒪, q9i]; omega), q4f (by omega), hlf,
    show vo n + i * n + j - vo n = i * n + j by omega]
  rw [qfz n _ (fun a b => if h : a < n ∧ b < n then decide ((⟨a, h.1⟩, ⟨b, h.2⟩) ∈ E) else false)
    (fun a b => by simp)]
- rw [List.getD_eq_getElem _ false (by simpa using hij), List.getElem_map, List.getElem_range, (dm hj).1,
+ rw [𝓒 _ false (by simpa using hij), 𝔗, 𝔀, (dm hj).1,
    (dm hj).2, dif_pos ⟨hi, hj⟩]
 theorem qj2 (q : ℕ) : (encode n E t).getD (vT n + q) false = t.bits.getD q false := by
- have hlf : (frame n.bits ++ (List.ofFn fun i : Fin n => List.ofFn fun j : Fin n => decide ((i, j) ∈ E)).flatten).length
+ have hlf : (frame n.bits ++ (𝔖 fun i : Fin n => 𝔖 fun j : Fin n => decide ((i, j) ∈ E)).flatten).length
      = vT n := by
-   rw [List.length_append, q9i]; simp [frame, vT, vo, va]; omega
+   rw [𝒪, q9i]; simp [frame, vT, vo, va]; omega
  unfold encode
  rw [q4f (by omega), hlf, Nat.add_sub_cancel_left]
 theorem qig (t : ℕ) (h : t ≠ 0) : t.bits.getD (t.bits.length - 1) false = true := by
- rw [Nat.size_eq_bits_len]
- have hs : 0 < t.size := Nat.size_pos.mpr (Nat.pos_of_ne_zero h)
- have h1 : 2 ^ (t.size - 1) ≤ t := Nat.lt_size.mp (by omega)
+ rw [𝕙]
+ have hs : 0 < t.size := ā.mpr (𝕢 h)
+ have h1 : 2 ^ (t.size - 1) ≤ t := ă.mp (by omega)
  have h2 : t < 2 ^ t.size := Nat.lt_size_self t
  have hpow : 2 ^ t.size = 2 * 2 ^ (t.size - 1) := by
    rw [← pow_succ']; congr 1; omega
@@ -10180,11 +10059,11 @@ theorem qig (t : ℕ) (h : t ≠ 0) : t.bits.getD (t.bits.length - 1) false = tr
    · apply Nat.le_of_lt_succ
      rw [Nat.div_lt_iff_lt_mul (by positivity)]
      omega
-   · exact (Nat.le_div_iff_mul_le (by positivity)).mpr (by omega)
+   · exact (𝕔 (by positivity)).mpr (by omega)
  have htb : t.testBit (t.size - 1) = true := by
-   rw [Nat.testBit_eq_decide_div_mod_eq, hq]; rfl
- rw [Nat.testBit_eq_inth, List.getI_eq_getElem?_getD] at htb
- rw [List.getD_eq_getElem?_getD]
+   rw [𝕥, hq]; rfl
+ rw [𝔲, Ō] at htb
+ rw [𝒳]
  exact htb
 end C
 end G43
@@ -10195,8 +10074,7 @@ theorem qk0 (S : List Bool) (n v : ℕ) :
  rw [qfx, qdl]
  congr 1
  ext e
- simp only [vE, Finset.mem_filter, Finset.mem_univ, true_and, dm e.2.isLt, Bool.and_eq_true,
-   Bool.or_eq_true, decide_eq_true_eq]
+ simp only [vE, 𝒢, 𝒰, true_and, dm e.2.isLt, 𝒻, 𝒸, decide_eq_true_eq]
 theorem ql5 {n : ℕ} (e : Edge n) : pos e < n * n := by
  unfold pos
  have h1 := e.1.isLt
@@ -10204,8 +10082,8 @@ theorem ql5 {n : ℕ} (e : Edge n) : pos e < n * n := by
  nlinarith
 theorem qj0 {n : ℕ} {E : Finset (Edge n)} {t : ℕ} : (encode n E t).drop (vT n) = t.bits := by
  unfold encode
- apply List.drop_left'
- rw [List.length_append, q9i]; simp [frame, vT, vo, va]; omega
+ apply 𝖓
+ rw [𝒪, q9i]; simp [frame, vT, vo, va]; omega
 theorem qfs {x : List Bool} (hx : x ∈ yesInstances) :
    ∃ w : List Bool, w.length ≤ 1 * (x.length + 1) ^ 2 ∧ vfy (frame x ++ w) = true := by
  obtain ⟨n, E, t, rfl, hcub, parts, h3, hdisj, hunion, hsum⟩ := hx
@@ -10213,10 +10091,10 @@ theorem qfs {x : List Bool} (hx : x ∈ yesInstances) :
  have hT : vT n = vo n + n * n := rfl
  have hpc : parts.card ≤ n * n := by
    have h1 : E.card = parts.card * 3 := by
-     have hb := Finset.card_biUnion (s := parts) (t := id) (fun p hp q hq hpq => hdisj p hp q hq hpq)
-     rw [← hunion, hb, Finset.sum_congr rfl (fun p hp => show (id p).card = 3 from h3 p hp)]
+     have hb := 𝕘 (s := parts) (t := id) (fun p hp q hq hpq => hdisj p hp q hq hpq)
+     rw [← hunion, hb, 𝔓 rfl (fun p hp => show (id p).card = 3 from h3 p hp)]
      simp
-   have h2 : E.card ≤ n * n := (Finset.card_le_univ E).trans (by simp)
+   have h2 : E.card ≤ n * n := (Į E).trans (by simp)
    omega
  have hnn : n * n ≤ (encode n E t).length := by rw [hlen, hT]; omega
  refine ⟨wit (q9y parts) (n * n) (n * n), ?_, ?_⟩
@@ -10231,28 +10109,28 @@ theorem qfs {x : List Bool} (hx : x ∈ yesInstances) :
    rw [hvX _ (by omega), qkh hi hj]
  have hvE : vE S n = E := by
    ext e
-   simp only [vE, Finset.mem_filter, Finset.mem_univ, true_and, hvM e.1.val e.2.val e.1.isLt e.2.isLt,
+   simp only [vE, 𝒢, 𝒰, true_and, hvM e.1.val e.2.val e.1.isLt e.2.isLt,
      decide_eq_true_eq]
  have hvlab : ∀ k < n * n, qa5 S n k = q9y parts k := by
    intro k hk
    unfold qa5
-   have hle : q9y parts k ≤ n * n := (List.findIdx_le_length).trans (by rw [Finset.length_toList]; exact hpc)
-   rw [List.filter_congr (fun b hb => by
-     rw [hS, qj4, qjc (q9y parts) hk (List.mem_range.mp hb)])]
+   have hle : q9y parts k ≤ n * n := (ś).trans (by rw [𝕴]; exact hpc)
+   rw [𝔦 (fun b hb => by
+     rw [hS, qj4, qjc (q9y parts) hk (𝒷.mp hb)])]
    exact q9n hle
  have hfib : ∀ l, fib S n l = parts.toList.getD l ∅ := by
    intro l
    rw [← qke hdisj hunion l]
    unfold fib
    rw [hvE]
-   apply Finset.filter_congr
+   apply 𝕹
    intro e _
    change qa5 S n (pos e) = l ↔ q9y parts (pos e) = l
    rw [hvlab _ (ql5 e)]
  have hdr : q86 S n = true := by
    have ha : va n = n.bits.length := rfl
    have hvo : vo n = 2 * va n + 1 := rfl
-   simp only [q86, Bool.and_eq_true, List.all_eq_true, List.mem_range, Bool.not_eq_true', decide_eq_true_eq,
+   simp only [q86, 𝒻, 𝓇, 𝒷, 𝔅, decide_eq_true_eq,
      beq_iff_eq]
    refine ⟨⟨⟨fun i hi => ?_, ?_⟩, fun i hi => ?_⟩, ?_⟩
    · rw [hvX _ (by omega), qew (by omega), qad, ← ha, if_pos hi]
@@ -10261,22 +10139,22 @@ theorem qfs {x : List Bool} (hx : x ∈ yesInstances) :
        show va n + 1 + i - va n - 1 = i by omega]
    · rw [hS, q6j, hlen]; omega
  have hn : n < vm S + 1 := by rw [hS, q6j]; nlinarith
- simp only [vfy, List.any_eq_true, List.mem_range]
+ simp only [vfy, 𝔫, 𝒷]
  refine ⟨n, hn, ?_⟩
- simp only [chk, Bool.and_eq_true]
+ simp only [chk, 𝒻]
  refine ⟨⟨⟨⟨hdr, ?_⟩, ?_⟩, ?_⟩, ?_⟩
  ·
-   simp only [qcq, Bool.or_eq_true, decide_eq_true_eq]
+   simp only [qcq, 𝒸, decide_eq_true_eq]
    rw [hS, q6j, hlen]
    by_cases ht0 : t = 0
    · left; subst ht0; simp
    · right
      have hbl : 1 ≤ t.bits.length := by
-       rw [Nat.size_eq_bits_len]; exact Nat.size_pos.mpr (Nat.pos_of_ne_zero ht0)
+       rw [𝕙]; exact ā.mpr (𝕢 ht0)
      rw [← hS, hvX _ (by omega), show vT n + t.bits.length - 1 = vT n + (t.bits.length - 1) by omega,
        qj2, qig t ht0]
  ·
-   simp only [qek, Bool.and_eq_true, List.all_eq_true, List.mem_range, Bool.or_eq_true, Bool.not_eq_true',
+   simp only [qek, 𝒻, 𝓇, 𝒷, 𝒸, 𝔅,
      decide_eq_true_eq]
    refine ⟨fun i hi j hj => ?_, fun v hv => ?_⟩
    · rw [hvM i j hi hj]
@@ -10284,34 +10162,33 @@ theorem qfs {x : List Bool} (hx : x ∈ yesInstances) :
      · right; exact Fin.mk_lt_mk.mp (hcub.1 _ hm)
      · left; exact decide_eq_false hm
    · rw [qk0, hvE, ← hcub.2 ⟨v, hv⟩]
-     apply congrArg Finset.card
-     apply Finset.filter_congr
+     apply congrArg 𝖜
+     apply 𝕹
      intro e _
      simp only [Fin.ext_iff]
  ·
-   simp only [qep, List.all_eq_true, List.mem_range, Bool.or_eq_true, decide_eq_true_eq]
+   simp only [qep, 𝓇, 𝒷, 𝒸, decide_eq_true_eq]
    intro l _
    rw [qca, hfib l]
    by_cases hl' : l < parts.toList.length
-   · right; rw [List.getD_eq_getElem _ _ hl']; exact h3 _ (Finset.mem_toList.mp (List.getElem_mem hl'))
-   · left; rw [List.getD_eq_default _ _ (by omega)]; rfl
+   · right; rw [𝓒 _ _ hl']; exact h3 _ (𝔤.mp (𝔊 hl'))
+   · left; rw [𝕖 _ _ (by omega)]; rfl
  ·
    have hvs : qf3 S n ≤ t := by
      rw [qh8]
      simp only [hfib]
-     have hL : parts.toList.length ≤ n * n + 1 := by rw [Finset.length_toList]; omega
-     rw [← Finset.sum_range_add_sum_Ico _ hL, qg8 (fun p => (incidentVertices p).card) ∅ parts.toList,
-       Finset.sum_map_toList]
-     have hz : ∑ l ∈ Finset.Ico parts.toList.length (n * n + 1),
+     have hL : parts.toList.length ≤ n * n + 1 := by rw [𝕴]; omega
+     rw [← Ě _ hL, qg8 (fun p => (incidentVertices p).card) ∅ parts.toList, Ĝ]
+     have hz : ∑ l ∈ ĸ parts.toList.length (n * n + 1),
          (incidentVertices (parts.toList.getD l ∅)).card = 0 := by
-       apply Finset.sum_eq_zero
+       apply ġ
        intro l hl
-       rw [Finset.mem_Ico] at hl
-       rw [List.getD_eq_default _ _ hl.1]
+       rw [Ħ] at hl
+       rw [𝕖 _ _ hl.1]
        simp [incidentVertices]
      rw [hz, add_zero]
      exact hsum
-   simp only [qei, Bool.not_eq_true', List.any_eq_false, List.mem_range]
+   simp only [qei, 𝔅, 𝖇, 𝒷]
    intro t' ht' hleq
    rw [qgy, qd7 hdr, qj0] at hleq
    have := qdv hleq

@@ -1,5 +1,17 @@
 import OMAStatements.S_oeis_a269021
 import Mathlib
+open Finite renaming of_injective → 𝕡
+open Finset renaming univ → 𝒞,range → 𝒦,sum_congr → 𝒬,sum_add_distrib → 𝒯,Icc → 𝒲,sum_singleton → 𝒸,mul_sum → 𝒿,prod_congr → 𝓃,sum_eq_zero → 𝓅,mem_insert → 𝓈,sum_nbij → 𝓑,sum_empty → 𝓓,mem_erase → 𝓔,mem_univ → 𝓙,prod_nbij → 𝓜,sum_Icc_succ_top → 𝓧,prod_ne_zero_iff → 𝓨,mem_union → 𝓩,filter_eq_empty_iff → 𝓬,sum_subset → 𝓮,prod_eq_zero → 𝓱,Icc_eq_empty → 𝓲,mul_prod_erase → 𝓷,sum_insert → 𝓸,ext_iff → 𝓹,disjoint_left → 𝓺,sum_sub_distrib → 𝔃,mem_singleton → 𝔉,card_fin → 𝔎,prod_union → 𝔘,card_range → 𝔙,card_erase_of_mem → 𝔜,sum_sigma → 𝔡,mem_range → 𝔢,Ico → 𝔤,prod_neg → 𝔦,sum_eq_single → 𝔩,filter_subset → 𝔪,prod_range_add_one_eq_factorial → 𝔬,sum_coe_sort → 𝔯,notMem_empty → 𝔰,erase_insert → 𝔱,prod_empty → 𝔶,mem_insert_of_mem → 𝕐,prod_mul_distrib → 𝕔,prod_div_distrib → 𝕕,mem_union_left → 𝕚,add_sum_erase → 𝕝,card_eq_zero → 𝕠,prod_insert → 𝕥,sum_image → 𝕩,sum_const → 𝕪,prod_map → 𝕭,Icc_self → 𝕮,sum_union → 𝖍,sum_range_id_mul_two → 𝖎,sum_pair → 𝖏,sum_neg_distrib → 𝖐,sum_mul → 𝖑,range_zero → 𝖒,prod_sigma → 𝖓,prod_range_succ → 𝖔,prod_Ico_succ_top → 𝖕,notMem_erase → 𝖖,mem_val → 𝖗,mem_image → 𝖘,mem_Ico → 𝖙,max'_mem → 𝖚,le_max' → 𝖛,insert_union → 𝖜,induction_on → 𝖝,card_pos → 𝖞,card_insert_of_notMem → 𝖟,card_image_of_injective → Ā,card_eq_one → ā,card_biUnion → Ă,Ico_self → ă
+open Fintype renaming card_sigma → 𝔳,ofFinite → 𝔸,card → 𝕒,card_subtype → 𝖋,bijective_iff_injective_and_card → 𝖌
+open Function renaming Injective → 𝓵,onFun → 𝖊
+open Function.Embedding renaming coeFn_mk → 𝔁
+open List renaming getElem_mem → 𝒜,getElem_cons_zero → 𝒢,getElem_append_left → 𝒥,length → 𝒩,mem_toFinset → 𝒪,pairwise_cons → 𝒰,getElem_cons_succ → 𝒱,getElem_set_ne → 𝒳,nodup_append → 𝒵,flatten_cons → 𝒶,mem_flatten → 𝒷,getElem_append_right → 𝒻,getElem_set_self → 𝒽,length_cons → 𝓂,getD → 𝓆,sum_cons → 𝓉,mem_cons → 𝓊,mem_iff_getElem → 𝓋,length_eraseIdx → 𝓌,mem_append → 𝓍,getElem_eraseIdx_of_lt → 𝓐,replicate → 𝓒,getElem_map → 𝓗,ne_nil_of_length_pos → 𝓘,ext_getElem → 𝓪,length_nil → 𝓯,getD_cons_zero → 𝓴,length_map → 𝓶,toFinset_append → 𝓻,pairwise_append → 𝓼,pairwise_iff_getElem → 𝓿,mem_map → 𝔄,getElem_ofFn → 𝔅,length_singleton → 𝔈,map_cons → 𝔍,length_dropLast → 𝔏,dropLast_append_getLast → 𝔐,getD_cons_succ → 𝔑,toFinset_card_of_nodup → 𝔒,toFinset_cons → 𝔓,set_cons_succ → 𝔔,length_append → 𝔖,length_pos_of_ne_nil → 𝔛,reverseRecOn → 𝔞,length_replicate → 𝔧,getElem_dropLast → 𝔨,mem_append_left → 𝔭,length_flatten → 𝔴,flatten_append → 𝔵,ofFn → 𝕂,cons_ne_nil → 𝕃,cons_append → 𝕄,foldr_cons → 𝕊,mem_of_mem_eraseIdx → 𝕗,tail_eq_of_cons_eq → 𝕘,getLast_eq_getElem → 𝕙,sum_nil → 𝕛,getElem_replicate → 𝕜,set_getElem_self → 𝕟,mem_cons_of_mem → 𝕣,dropLast_concat → 𝕤,set_cons_zero → 𝕧,le_sum_of_mem → 𝕨,toFinset_nil → 𝕬,getElem_set → 𝕱,flatten_nil → 𝕲,length_set → 𝕴,append_nil → 𝕵,set_set → 𝕹,map_set → 𝕺,sum_ofFn → Ą,sublist_append_left → ą,ofFn_getElem → Ć,nodup_ofFn → ć,nodup_iff_injective_getElem → Ĉ,mem_singleton → ĉ,mem_ofFn → Ċ,mem_cons_self → ċ,isEmpty_iff → Č,headD_cons → č,getLast_mem → Ď,getLastD_concat → ď,foldr_nil → Đ,foldr_append → đ,eraseIdx_cons_succ → Ē,eq_nil_of_length_eq_zero → ē,append_inj_right → Ĕ,append_inj_left → ĕ
+open List.Sublist renaming append → 𝕎,refl → 𝕓
+open Nat renaming cast_ne_zero → 𝒴,factorial_ne_zero → 𝒹,factorial_succ → 𝓀,add_sub_cancel → 𝓁,card_eq_fintype_card → 𝓚,sub_self → 𝓛,zero_le → 𝓰,choose_mul_factorial_mul_factorial → 𝓽,cast_sub → 𝓾,cast_zero → 𝔀,cast_injective → 𝔂,cast_sum → 𝔇,card_congr → 𝔗,choose_succ_self_right → 𝔚,lt_succ_of_le → 𝔟,cast_prod → 𝔣,card_eq_zero → 𝔥,choose_succ_succ → 𝔲,succ_inj → 𝔾,cast_one → 𝕀,factorial_one → 𝕁,exists_eq_succ_of_ne_zero → 𝕌,cast_mul → 𝕞,choose_zero_right → 𝕢,choose_one_right → 𝕦,factorial_zero → 𝕫,factorial_pos → 𝕰,lt_succ_self → 𝕳,strongRecOn → 𝕶,card → 𝕷,zero_add → 𝕻
+open Option.some renaming injEq → 𝕖
+open Polynomial renaming eval_prod → 𝓇,eval_X → 𝓎,eval_C → 𝓏,eval_mul → 𝓖,coeff_X_mul → 𝓠,coeff_eq_zero_of_natDegree_lt → 𝓢,eval_sub → 𝓣,eval_pow → 𝓥,eval_add → 𝓦,eval_finsetSum → 𝓫,coeff_sub → 𝓭,coeff_C_mul → 𝓳,natDegree_mul_le → 𝔊,coeff_zero_eq_eval_zero → 𝔫,natDegree_X_sub_C → 𝔷,leadingCoeff → 𝕆,eval_ofNat → 𝕍,eval_comp → 𝕏,natDegree_sum_le_of_forall_le → 𝕼,natDegree_sub_le → 𝕽,natDegree_mul → 𝕾,natDegree_X → 𝕿,natDegree_C → 𝖀,monic_X_sub_C → 𝖁,mem_roots → 𝖂,leadingCoeff_ne_zero → 𝖃,finsetSum_coeff → 𝖄,card_roots' → 𝖅,Monic → 𝖆
+open Set renaming mem_image → 𝒾
+
 
 namespace OMA_A269021
 
@@ -19,17 +31,17 @@ instance : DecidablePred IsShape := fun lam => by
 
 lemma rowLen_eq_getElem {lam : List ℕ} {r : ℕ} (hr : r < lam.length) :
     rowLen lam r = lam[r] := by
-  simp [rowLen, List.getD, hr]
+  simp [rowLen, 𝓆        , hr]
 
 lemma rowLen_eq_zero_of_ge {lam : List ℕ} {r : ℕ} (hr : lam.length ≤ r) :
     rowLen lam r = 0 := by
-  simp [rowLen, List.getD, show ¬ (r < lam.length) by omega]
+  simp [rowLen, 𝓆        , show ¬ (r < lam.length) by omega]
 
 lemma isShape_step {lam : List ℕ} (h : IsShape lam) (r : ℕ) :
     rowLen lam (r + 1) ≤ rowLen lam r := by
   by_cases hr : r < lam.length
   · exact h.2 r hr
-  · rw [rowLen_eq_zero_of_ge (by omega)]; exact Nat.zero_le _
+  · rw [rowLen_eq_zero_of_ge (by omega)]; exact 𝓰           _
 
 lemma rowLen_pos_iff {lam : List ℕ} (h : IsShape lam) (r : ℕ) :
     0 < rowLen lam r ↔ r < lam.length := by
@@ -40,7 +52,7 @@ lemma rowLen_pos_iff {lam : List ℕ} (h : IsShape lam) (r : ℕ) :
     omega
   · intro hlt
     rw [rowLen_eq_getElem hlt]
-    exact h.1 lam[r] (List.getElem_mem hlt)
+    exact h.1 lam[r] (𝒜                hlt)
 
 lemma rowLen_antitone {lam : List ℕ} (h : IsShape lam) {i j : ℕ} (hij : i ≤ j) :
     rowLen lam j ≤ rowLen lam i := by
@@ -65,7 +77,7 @@ lemma shape_ext {l1 l2 : List ℕ} (h1 : IsShape l1) (h2 : IsShape l2)
     · have hpos : 0 < rowLen l1 l2.length := (rowLen_pos_iff h1 _).2 hgt
       rw [heq l2.length, rowLen_eq_zero_of_ge le_rfl] at hpos
       omega
-  apply List.ext_getElem hlen
+  apply 𝓪                hlen
   intro r hr1 hr2
   have := heq r
   rwa [rowLen_eq_getElem hr1, rowLen_eq_getElem hr2] at this
@@ -82,16 +94,16 @@ lemma mem_of_mem_set {α : Type*} {l : List α} {i : ℕ} {a x : α} (hx : x ∈
   | cons b bs ih =>
     cases i with
     | zero =>
-      simp only [List.set_cons_zero, List.mem_cons] at hx
+      simp only [𝕧                 , 𝓊            ] at hx
       rcases hx with rfl | hmem
       · exact Or.inr rfl
-      · exact Or.inl (List.mem_cons_of_mem _ hmem)
+      · exact Or.inl (𝕣                    _ hmem)
     | succ i' =>
-      simp only [List.set_cons_succ, List.mem_cons] at hx
+      simp only [𝔔                 , 𝓊            ] at hx
       rcases hx with rfl | hmem
-      · exact Or.inl (List.mem_cons_self)
+      · exact Or.inl (ċ                 )
       · rcases ih hmem with h1 | h2
-        · exact Or.inl (List.mem_cons_of_mem _ h1)
+        · exact Or.inl (𝕣                    _ h1)
         · exact Or.inr h2
 
 lemma isShape_cons_iff {k : ℕ} {mu : List ℕ} :
@@ -105,7 +117,7 @@ lemma isShape_cons_iff {k : ℕ} {mu : List ℕ} :
       simpa [rowLen] using this
   · rintro ⟨hk, hmu, hle⟩
     refine ⟨fun x hx => ?_, fun r _ => ?_⟩
-    · rcases List.mem_cons.mp hx with rfl | hx'
+    · rcases 𝓊.mp             hx with rfl | hx'
       · exact hk
       · exact hmu.1 x hx'
     · cases r with
@@ -115,9 +127,9 @@ lemma isShape_cons_iff {k : ℕ} {mu : List ℕ} :
 lemma rowLen_le_sum {lam : List ℕ} (r : ℕ) : rowLen lam r ≤ lam.sum := by
   by_cases hr : r < lam.length
   · rw [rowLen_eq_getElem hr]
-    exact List.le_sum_of_mem (List.getElem_mem hr)
+    exact 𝕨                  (𝒜                hr)
   · rw [rowLen_eq_zero_of_ge (by omega)]
-    exact Nat.zero_le _
+    exact 𝓰           _
 
 lemma length_le_sum {lam : List ℕ} (h : IsShape lam) : lam.length ≤ lam.sum := by
   induction lam with
@@ -125,7 +137,7 @@ lemma length_le_sum {lam : List ℕ} (h : IsShape lam) : lam.length ≤ lam.sum 
   | cons a tl ih =>
     have ha := isShape_cons_iff.mp h
     have := ih ha.2.1
-    simp only [List.length_cons, List.sum_cons]
+    simp only [𝓂               , 𝓉            ]
     omega
 
 -- Finite set of all shapes of size n
@@ -141,7 +153,7 @@ def shapesLe : ℕ → ℕ → Finset (List ℕ)
 lemma mem_shapesLe : ∀ (n M : ℕ) (lam : List ℕ),
     lam ∈ shapesLe n M ↔ IsShape lam ∧ lam.sum = n ∧ ∀ x ∈ lam, x ≤ M := by
   intro n
-  induction n using Nat.strongRecOn with
+  induction n using 𝕶               with
   | ind n ih =>
     cases n with
     | zero =>
@@ -155,7 +167,7 @@ lemma mem_shapesLe : ∀ (n M : ℕ) (lam : List ℕ),
         | nil => rfl
         | cons a tl =>
           have ha := (isShape_cons_iff.mp hsh).1
-          simp only [List.sum_cons] at hsum
+          simp only [𝓉            ] at hsum
           omega
     | succ n =>
       intro M
@@ -184,12 +196,12 @@ lemma mem_shapesLe : ∀ (n M : ℕ) (lam : List ℕ),
               obtain ⟨hsh, hsum, hle⟩ := (ih _ hlt (M + 1) tl).1 htl
               have hrl : rowLen tl 0 ≤ M + 1 := by
                 by_cases hne : 0 < tl.length
-                · rw [rowLen_eq_getElem hne]; exact hle _ (List.getElem_mem hne)
+                · rw [rowLen_eq_getElem hne]; exact hle _ (𝒜                hne)
                 · rw [rowLen_eq_zero_of_ge (by omega)]; omega
               refine ⟨isShape_cons_iff.2 ⟨by omega, hsh, hrl⟩, ?_, ?_⟩
-              · simp only [List.sum_cons]; omega
+              · simp only [𝓉            ]; omega
               · intro x hx
-                rcases List.mem_cons.mp hx with rfl | hx'
+                rcases 𝓊.mp             hx with rfl | hx'
                 · exact le_rfl
                 · exact hle x hx'
             · simp at h2
@@ -203,21 +215,21 @@ lemma mem_shapesLe : ∀ (n M : ℕ) (lam : List ℕ),
             · subst haeq
               right
               have hleM : M + 1 ≤ n + 1 := by
-                simp only [List.sum_cons] at hsum; omega
+                simp only [𝓉            ] at hsum; omega
               simp only [hleM, ↓reduceDIte, mem_image]
               refine ⟨tl, ?_, rfl⟩
               have hlt : n + 1 - (M + 1) < n + 1 := by omega
               rw [ih _ hlt (M + 1) tl]
               refine ⟨ha.2.1, ?_, fun x hx => hle x (by simp [hx])⟩
-              simp only [List.sum_cons] at hsum; omega
+              simp only [𝓉            ] at hsum; omega
             · left
               rw [ihM]
               refine ⟨hsh, hsum, fun x hx => ?_⟩
-              rcases List.mem_cons.mp hx with rfl | hx'
+              rcases 𝓊.mp             hx with rfl | hx'
               · omega
               · have hxa : x ≤ a := by
-                  obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hx'
-                  have := rowLen_antitone ha.2.1 (Nat.zero_le j)
+                  obtain ⟨j, hj, rfl⟩ := 𝓋.mp                    hx'
+                  have := rowLen_antitone ha.2.1 (𝓰           j)
                   rw [rowLen_eq_getElem hj] at this
                   exact le_trans this ha.2.2
                 omega
@@ -232,7 +244,7 @@ lemma mem_Part {n : ℕ} {lam : List ℕ} :
   · rintro ⟨h1, h2, _⟩; exact ⟨h1, h2⟩
   · rintro ⟨h1, h2⟩
     refine ⟨h1, h2, fun x hx => ?_⟩
-    rw [← h2]; exact List.le_sum_of_mem hx
+    rw [← h2]; exact 𝕨                  hx
 
 -- Addable / removable rows and box operations
 def addable (lam : List ℕ) (r : ℕ) : Prop :=
@@ -264,9 +276,9 @@ lemma rowLen_addBox {lam : List ℕ} {r : ℕ} (h : IsShape lam) (hadd : addable
   by_cases hlt : r < lam.length
   · simp only [hlt, ↓reduceIte]
     by_cases hj : j < lam.length
-    · rw [rowLen_eq_getElem (by simp [hj]), List.getElem_set]
+    · rw [rowLen_eq_getElem (by simp [hj]), 𝕱               ]
       by_cases hjeq : r = j
-      · subst hjeq; simp [rowLen, List.getD, hlt]
+      · subst hjeq; simp [rowLen, 𝓆        , hlt]
       · simp [hjeq, Ne.symm hjeq, rowLen_eq_getElem hj]
     · have hjne : j ≠ r := by omega
       rw [rowLen_eq_zero_of_ge (by simp; omega), if_neg hjne, rowLen_eq_zero_of_ge (by omega)]
@@ -275,11 +287,11 @@ lemma rowLen_addBox {lam : List ℕ} {r : ℕ} (h : IsShape lam) (hadd : addable
     simp only [lt_irrefl, ↓reduceIte]
     by_cases hj : j < lam.length
     · have hjne : j ≠ lam.length := by omega
-      rw [rowLen_eq_getElem (by simp; omega), List.getElem_append_left hj, if_neg hjne,
+      rw [rowLen_eq_getElem (by simp; omega), 𝒥                        hj, if_neg hjne,
           rowLen_eq_getElem hj]
     · by_cases hjeq : j = lam.length
       · subst hjeq
-        rw [rowLen_eq_getElem (by simp), List.getElem_append_right le_rfl]
+        rw [rowLen_eq_getElem (by simp), 𝒻                         le_rfl]
         simp [rowLen_eq_zero_of_ge le_rfl]
       · rw [rowLen_eq_zero_of_ge (by simp; omega), if_neg hjeq, rowLen_eq_zero_of_ge (by omega)]
 
@@ -292,7 +304,7 @@ lemma isShape_addBox {lam : List ℕ} {r : ℕ} (h : IsShape lam) (hadd : addabl
     · rcases mem_of_mem_set hx with hx' | rfl
       · exact h.1 x hx'
       · omega
-    · rcases List.mem_append.mp hx with hx' | hx'
+    · rcases 𝓍.mp               hx with hx' | hx'
       · exact h.1 x hx'
       · simp at hx'; omega
     · exact h.1 x hx
@@ -326,11 +338,11 @@ lemma sum_addBox {lam : List ℕ} {r : ℕ} (h : IsShape lam) (hadd : addable la
         cases i with
         | zero => simp; omega
         | succ i =>
-          simp only [List.set_cons_succ, List.sum_cons, List.getElem_cons_succ]
+          simp only [𝔔                 , 𝓉            , 𝒱                     ]
           have := ih i v (by simp at hi; omega)
           omega
     have h1 := hset lam r (lam.getD r 0 + 1) hlt
-    have h2 : lam.getD r 0 = lam[r]'hlt := by simp [List.getD, hlt]
+    have h2 : lam.getD r 0 = lam[r]'hlt := by simp [𝓆        , hlt]
     omega
   · simp
   · have := hadd.1; omega
@@ -352,19 +364,19 @@ lemma rowLen_remBox {lam : List ℕ} {r : ℕ} (h : IsShape lam) (hrem : removab
       omega
     by_cases hj : j < r
     · have hjne : j ≠ r := by omega
-      have hlen_er : j < (lam.eraseIdx r).length := by simp [List.length_eraseIdx, hlt]; omega
+      have hlen_er : j < (lam.eraseIdx r).length := by simp [𝓌                   , hlt]; omega
       rw [rowLen_eq_getElem hlen_er,
-          List.getElem_eraseIdx_of_lt (h := hlen_er) hj, if_neg hjne, rowLen_eq_getElem (by omega)]
+          𝓐                           (h := hlen_er) hj, if_neg hjne, rowLen_eq_getElem (by omega)]
     · by_cases hjeq : j = r
       · subst hjeq
-        rw [rowLen_eq_zero_of_ge (by simp [List.length_eraseIdx, hlt]; omega), if_pos rfl, hval1]
-      · rw [rowLen_eq_zero_of_ge (by simp [List.length_eraseIdx, hlt]; omega), if_neg hjeq,
+        rw [rowLen_eq_zero_of_ge (by simp [𝓌                   , hlt]; omega), if_pos rfl, hval1]
+      · rw [rowLen_eq_zero_of_ge (by simp [𝓌                   , hlt]; omega), if_neg hjeq,
             rowLen_eq_zero_of_ge (by omega)]
   · simp only [hle1, ↓reduceIte]
     by_cases hj : j < lam.length
-    · rw [rowLen_eq_getElem (by simp [hj]), List.getElem_set]
+    · rw [rowLen_eq_getElem (by simp [hj]), 𝕱               ]
       by_cases hjeq : r = j
-      · subst hjeq; simp [rowLen, List.getD, hlt]
+      · subst hjeq; simp [rowLen, 𝓆        , hlt]
       · simp [hjeq, Ne.symm hjeq, rowLen_eq_getElem hj]
     · have hjne : j ≠ r := by omega
       rw [rowLen_eq_zero_of_ge (by simp; omega), if_neg hjne, rowLen_eq_zero_of_ge (by omega)]
@@ -376,7 +388,7 @@ lemma isShape_remBox {lam : List ℕ} {r : ℕ} (h : IsShape lam) (hrem : remova
     unfold remBox at hx
     simp only [hrem.1, ↓reduceIte] at hx
     split_ifs at hx with hle1
-    · exact h.1 x (List.mem_of_mem_eraseIdx hx)
+    · exact h.1 x (𝕗                        hx)
     · rcases mem_of_mem_set hx with hx' | rfl
       · exact h.1 x hx'
       · omega
@@ -410,12 +422,12 @@ lemma sum_remBox {lam : List ℕ} {r : ℕ} (h : IsShape lam) (hrem : removable 
         cases i with
         | zero => simp; omega
         | succ i =>
-          simp only [List.eraseIdx_cons_succ, List.sum_cons, List.getElem_cons_succ]
+          simp only [Ē                      , 𝓉            , 𝒱                     ]
           have := ih i (by simp at hi; omega)
           omega
     have h1 := herase lam r hlt
     have h2 : lam[r]'hlt = 1 := by
-      have : lam.getD r 0 = lam[r]'hlt := by simp [List.getD, hlt]
+      have : lam.getD r 0 = lam[r]'hlt := by simp [𝓆        , hlt]
       omega
     omega
   · simp only [hle1, ↓reduceIte]
@@ -429,11 +441,11 @@ lemma sum_remBox {lam : List ℕ} {r : ℕ} (h : IsShape lam) (hrem : removable 
         cases i with
         | zero => simp; omega
         | succ i =>
-          simp only [List.set_cons_succ, List.sum_cons, List.getElem_cons_succ]
+          simp only [𝔔                 , 𝓉            , 𝒱                     ]
           have := ih i v (by simp at hi; omega)
           omega
     have h1 := hset lam r (lam.getD r 0 - 1) hlt
-    have h2 : lam.getD r 0 = lam[r]'hlt := by simp [List.getD, hlt]
+    have h2 : lam.getD r 0 = lam[r]'hlt := by simp [𝓆        , hlt]
     omega
 
 lemma removable_addBox_self {lam : List ℕ} {r : ℕ} (h : IsShape lam) (hadd : addable lam r) :
@@ -501,10 +513,10 @@ lemma addBox_remBox {lam : List ℕ} {r : ℕ} (h : IsShape lam) (hrem : removab
   · rfl
 
 lemma card_addable_eq_card_removable_add_one {lam : List ℕ} (h : IsShape lam) :
-    ((Finset.range (lam.length + 1)).filter (addable lam)).card =
-    ((Finset.range lam.length).filter (removable lam)).card + 1 := by
-  have hsplit : (Finset.range (lam.length + 1)).filter (addable lam) =
-      insert 0 (((Finset.range lam.length).filter (removable lam)).image (· + 1)) := by
+    ((𝒦            (lam.length + 1)).filter (addable lam)).card =
+    ((𝒦            lam.length).filter (removable lam)).card + 1 := by
+  have hsplit : (𝒦            (lam.length + 1)).filter (addable lam) =
+      insert 0 (((𝒦            lam.length).filter (removable lam)).image (· + 1)) := by
     ext r
     simp only [mem_filter, mem_range, mem_insert, mem_image]
     constructor
@@ -518,7 +530,7 @@ lemma card_addable_eq_card_removable_add_one {lam : List ℕ} (h : IsShape lam) 
         · omega
         · simpa using hlt
     · rintro (rfl | ⟨r', ⟨hr', hrem⟩, rfl⟩)
-      · exact ⟨by omega, Nat.zero_le _, Or.inl rfl⟩
+      · exact ⟨by omega, 𝓰           _, Or.inl rfl⟩
       · exact ⟨by omega, by omega, Or.inr (by simpa using hrem.2)⟩
   rw [hsplit, card_insert_of_notMem, card_image_of_injective _ Nat.succ_injective]
   simp
@@ -638,7 +650,7 @@ def fShape : ℕ → List ℕ → ℕ
   | 0, lam => if lam = [] then 1 else 0
   | n + 1, lam =>
     if IsShape lam ∧ lam.sum = n + 1 then
-      ∑ r ∈ (Finset.range lam.length).filter (removable lam), fShape n (remBox lam r)
+      ∑ r ∈ (𝒦            lam.length).filter (removable lam), fShape n (remBox lam r)
     else 0
 
 lemma fShape_eq_zero_of_not_mem {n : ℕ} {lam : List ℕ} (h : ¬ (IsShape lam ∧ lam.sum = n)) :
@@ -655,12 +667,12 @@ lemma fShape_eq_zero_of_not_mem {n : ℕ} {lam : List ℕ} (h : ¬ (IsShape lam 
 
 def U (v : List ℕ → ℚ) (lam : List ℕ) : ℚ :=
   if IsShape lam then
-    ∑ r ∈ (Finset.range lam.length).filter (removable lam), v (remBox lam r)
+    ∑ r ∈ (𝒦            lam.length).filter (removable lam), v (remBox lam r)
   else 0
 
 def D (v : List ℕ → ℚ) (lam : List ℕ) : ℚ :=
   if IsShape lam then
-    ∑ r ∈ (Finset.range (lam.length + 1)).filter (addable lam), v (addBox lam r)
+    ∑ r ∈ (𝒦            (lam.length + 1)).filter (addable lam), v (addBox lam r)
   else 0
 
 def fVec (n : ℕ) (lam : List ℕ) : ℚ := (fShape n lam : ℚ)
@@ -671,9 +683,9 @@ lemma U_fVec (n : ℕ) (lam : List ℕ) : U (fVec n) lam = fVec (n + 1) lam := b
   by_cases hsh : IsShape lam
   · simp only [hsh, ↓reduceIte, true_and]
     by_cases hsum : lam.sum = n + 1
-    · simp only [hsum, ↓reduceIte, Nat.cast_sum]
-    · simp only [hsum, ↓reduceIte, Nat.cast_zero]
-      apply Finset.sum_eq_zero
+    · simp only [hsum, ↓reduceIte, 𝔇           ]
+    · simp only [hsum, ↓reduceIte, 𝔀            ]
+      apply 𝓅                 
       intro r hr
       rw [mem_filter] at hr
       have hsr := sum_remBox hsh hr.2
@@ -686,67 +698,67 @@ lemma DU_sub_UD (v : List ℕ → ℚ) {lam : List ℕ} (h : IsShape lam) :
   unfold D U
   simp only [h, ↓reduceIte]
   -- Expand D (U v) lam
-  have hDU : ∑ r1 ∈ (Finset.range (lam.length + 1)).filter (addable lam),
+  have hDU : ∑ r1 ∈ (𝒦            (lam.length + 1)).filter (addable lam),
         (if IsShape (addBox lam r1) then
-          ∑ r2 ∈ (Finset.range (addBox lam r1).length).filter (removable (addBox lam r1)),
+          ∑ r2 ∈ (𝒦            (addBox lam r1).length).filter (removable (addBox lam r1)),
             v (remBox (addBox lam r1) r2)
         else 0) =
-      ((Finset.range (lam.length + 1)).filter (addable lam)).card * v lam +
-      ∑ p ∈ (((Finset.range (lam.length + 1)).filter (addable lam)).sigma fun r1 =>
-        ((Finset.range (addBox lam r1).length).filter (removable (addBox lam r1))).erase r1),
+      ((𝒦            (lam.length + 1)).filter (addable lam)).card * v lam +
+      ∑ p ∈ (((𝒦            (lam.length + 1)).filter (addable lam)).sigma fun r1 =>
+        ((𝒦            (addBox lam r1).length).filter (removable (addBox lam r1))).erase r1),
         v (remBox (addBox lam p.1) p.2) := by
-    rw [Finset.sum_sigma, ← nsmul_eq_mul, ← Finset.sum_const, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
+    rw [𝔡               , ← nsmul_eq_mul, ← 𝕪               , ← 𝒯                     ]
+    apply 𝒬                rfl
     intro r1 hr1
     rw [mem_filter] at hr1
     have hsh1 := isShape_addBox h hr1.2
     have hrem1 := removable_addBox_self h hr1.2
     simp only [hsh1, ↓reduceIte]
-    have hmem : r1 ∈ (Finset.range (addBox lam r1).length).filter (removable (addBox lam r1)) := by
+    have hmem : r1 ∈ (𝒦            (addBox lam r1).length).filter (removable (addBox lam r1)) := by
       rw [mem_filter, mem_range]; exact ⟨hrem1.1, hrem1⟩
-    rw [← Finset.add_sum_erase _ _ hmem, remBox_addBox h hr1.2]
+    rw [← 𝕝                    _ _ hmem, remBox_addBox h hr1.2]
   -- Expand U (D v) lam
-  have hUD : ∑ r2 ∈ (Finset.range lam.length).filter (removable lam),
+  have hUD : ∑ r2 ∈ (𝒦            lam.length).filter (removable lam),
         (if IsShape (remBox lam r2) then
-          ∑ r1 ∈ (Finset.range ((remBox lam r2).length + 1)).filter (addable (remBox lam r2)),
+          ∑ r1 ∈ (𝒦            ((remBox lam r2).length + 1)).filter (addable (remBox lam r2)),
             v (addBox (remBox lam r2) r1)
         else 0) =
-      ((Finset.range lam.length).filter (removable lam)).card * v lam +
-      ∑ p ∈ (((Finset.range lam.length).filter (removable lam)).sigma fun r2 =>
-        ((Finset.range ((remBox lam r2).length + 1)).filter (addable (remBox lam r2))).erase r2),
+      ((𝒦            lam.length).filter (removable lam)).card * v lam +
+      ∑ p ∈ (((𝒦            lam.length).filter (removable lam)).sigma fun r2 =>
+        ((𝒦            ((remBox lam r2).length + 1)).filter (addable (remBox lam r2))).erase r2),
         v (addBox (remBox lam p.1) p.2) := by
-    rw [Finset.sum_sigma, ← nsmul_eq_mul, ← Finset.sum_const, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
+    rw [𝔡               , ← nsmul_eq_mul, ← 𝕪               , ← 𝒯                     ]
+    apply 𝒬                rfl
     intro r2 hr2
     rw [mem_filter] at hr2
     have hsh2 := isShape_remBox h hr2.2
     have hadd2 := addable_remBox_self h hr2.2
     simp only [hsh2, ↓reduceIte]
-    have hmem : r2 ∈ (Finset.range ((remBox lam r2).length + 1)).filter (addable (remBox lam r2)) := by
-      rw [mem_filter, mem_range]; exact ⟨Nat.lt_succ_of_le hadd2.1, hadd2⟩
-    rw [← Finset.add_sum_erase _ _ hmem, addBox_remBox h hr2.2]
+    have hmem : r2 ∈ (𝒦            ((remBox lam r2).length + 1)).filter (addable (remBox lam r2)) := by
+      rw [mem_filter, mem_range]; exact ⟨𝔟                 hadd2.1, hadd2⟩
+    rw [← 𝕝                    _ _ hmem, addBox_remBox h hr2.2]
   rw [hDU, hUD]
   -- Off-diagonal sums are equal by swapping (r1, r2) <-> (r2, r1)
   have hoff :
-      ∑ p ∈ (((Finset.range (lam.length + 1)).filter (addable lam)).sigma fun r1 =>
-        ((Finset.range (addBox lam r1).length).filter (removable (addBox lam r1))).erase r1),
+      ∑ p ∈ (((𝒦            (lam.length + 1)).filter (addable lam)).sigma fun r1 =>
+        ((𝒦            (addBox lam r1).length).filter (removable (addBox lam r1))).erase r1),
         v (remBox (addBox lam p.1) p.2) =
-      ∑ p ∈ (((Finset.range lam.length).filter (removable lam)).sigma fun r2 =>
-        ((Finset.range ((remBox lam r2).length + 1)).filter (addable (remBox lam r2))).erase r2),
+      ∑ p ∈ (((𝒦            lam.length).filter (removable lam)).sigma fun r2 =>
+        ((𝒦            ((remBox lam r2).length + 1)).filter (addable (remBox lam r2))).erase r2),
         v (addBox (remBox lam p.1) p.2) := by
-    apply Finset.sum_nbij (fun p => ⟨p.2, p.1⟩)
+    apply 𝓑               (fun p => ⟨p.2, p.1⟩)
     · intro p hp
       simp only [mem_sigma, mem_filter, mem_range, mem_erase] at hp ⊢
       obtain ⟨⟨_, hadd1⟩, hne, _, hrem2⟩ := hp
       have hpair := (addable_remBox_iff_removable_addBox h (Ne.symm hne)).1 ⟨hadd1, hrem2⟩
-      exact ⟨⟨hpair.1.1, hpair.1⟩, Ne.symm hne, Nat.lt_succ_of_le hpair.2.1, hpair.2⟩
+      exact ⟨⟨hpair.1.1, hpair.1⟩, Ne.symm hne, 𝔟                 hpair.2.1, hpair.2⟩
     · intro p1 _ p2 _ heq
       cases p1; cases p2; simp at heq; rcases heq with ⟨rfl, rfl⟩; rfl
     · intro q hq
-      simp only [mem_coe, Set.mem_image, mem_sigma, mem_filter, mem_range, mem_erase] at hq ⊢
+      simp only [mem_coe, 𝒾            , mem_sigma, mem_filter, mem_range, mem_erase] at hq ⊢
       obtain ⟨⟨_, hrem2⟩, hne, _, hadd1⟩ := hq
       have hpair := (addable_remBox_iff_removable_addBox h hne).2 ⟨hrem2, hadd1⟩
-      exact ⟨⟨q.2, q.1⟩, ⟨⟨Nat.lt_succ_of_le hpair.1.1, hpair.1⟩, Ne.symm hne, hpair.2.1, hpair.2⟩, rfl⟩
+      exact ⟨⟨q.2, q.1⟩, ⟨⟨𝔟                 hpair.1.1, hpair.1⟩, Ne.symm hne, hpair.2.1, hpair.2⟩, rfl⟩
     · intro p hp
       simp only [mem_sigma, mem_filter, mem_erase] at hp
       exact congrArg v (remBox_addBox_comm h (Ne.symm hp.2.1) hp.1.2 hp.2.2.2)
@@ -763,7 +775,7 @@ lemma D_fVec (n : ℕ) {lam : List ℕ} (h : IsShape lam) :
       intro mu
       unfold D
       split_ifs with hmu
-      · apply Finset.sum_eq_zero
+      · apply 𝓅                 
         intro r hr
         rw [mem_filter] at hr
         have hsum := sum_addBox hmu hr.2
@@ -782,8 +794,8 @@ lemma D_fVec (n : ℕ) {lam : List ℕ} (h : IsShape lam) :
       DU_sub_UD (fVec (n + 1)) h
     have hUD : U (D (fVec (n + 1))) lam = ((n + 1 : ℕ) : ℚ) * U (fVec n) lam := by
       unfold U
-      simp only [h, ↓reduceIte, Finset.mul_sum]
-      apply Finset.sum_congr rfl
+      simp only [h, ↓reduceIte, 𝒿             ]
+      apply 𝒬                rfl
       intro r hr
       rw [mem_filter] at hr
       exact ih (isShape_remBox h hr.2)
@@ -797,29 +809,29 @@ lemma D_fVec (n : ℕ) {lam : List ℕ} (h : IsShape lam) :
 lemma inner_U_eq_inner_D (n : ℕ) (v w : List ℕ → ℚ) :
     ∑ lam ∈ Part (n + 1), U v lam * w lam = ∑ mu ∈ Part n, v mu * D w mu := by
   have hL : ∑ lam ∈ Part (n + 1), U v lam * w lam =
-      ∑ p ∈ ((Part (n + 1)).sigma fun lam => (Finset.range lam.length).filter (removable lam)),
+      ∑ p ∈ ((Part (n + 1)).sigma fun lam => (𝒦            lam.length).filter (removable lam)),
         v (remBox p.1 p.2) * w p.1 := by
-    rw [Finset.sum_sigma]
-    apply Finset.sum_congr rfl
+    rw [𝔡               ]
+    apply 𝒬                rfl
     intro lam hlam
     have hsh := (mem_Part.1 hlam).1
-    simp only [U, hsh, ↓reduceIte, Finset.sum_mul]
+    simp only [U, hsh, ↓reduceIte, 𝖑             ]
   have hR : ∑ mu ∈ Part n, v mu * D w mu =
-      ∑ q ∈ ((Part n).sigma fun mu => (Finset.range (mu.length + 1)).filter (addable mu)),
+      ∑ q ∈ ((Part n).sigma fun mu => (𝒦            (mu.length + 1)).filter (addable mu)),
         v q.1 * w (addBox q.1 q.2) := by
-    rw [Finset.sum_sigma]
-    apply Finset.sum_congr rfl
+    rw [𝔡               ]
+    apply 𝒬                rfl
     intro mu hmu
     have hsh := (mem_Part.1 hmu).1
-    simp only [D, hsh, ↓reduceIte, Finset.mul_sum]
+    simp only [D, hsh, ↓reduceIte, 𝒿             ]
   rw [hL, hR]
-  apply Finset.sum_nbij (fun p => ⟨remBox p.1 p.2, p.2⟩)
+  apply 𝓑               (fun p => ⟨remBox p.1 p.2, p.2⟩)
   · intro p hp
     simp only [mem_sigma, mem_Part, mem_filter, mem_range] at hp ⊢
     obtain ⟨⟨hsh, hsum⟩, _, hrem⟩ := hp
     have hadd := addable_remBox_self hsh hrem
     exact ⟨⟨isShape_remBox hsh hrem, by have := sum_remBox hsh hrem; omega⟩,
-           Nat.lt_succ_of_le hadd.1, hadd⟩
+           𝔟                 hadd.1, hadd⟩
   · intro p1 hp1 p2 hp2 heq
     simp only [mem_coe, mem_sigma, mem_Part, mem_filter, mem_range] at hp1 hp2
     have h2 : p1.2 = p2.2 := by
@@ -830,7 +842,7 @@ lemma inner_U_eq_inner_D (n : ℕ) (v w : List ℕ → ℚ) :
       rw [← addBox_remBox hp1.1.1 hp1.2.2, ← addBox_remBox hp2.1.1 hp2.2.2, h1, h2]
     cases p1; cases p2; simp only at h1' h2; subst h1'; subst h2; rfl
   · intro q hq
-    simp only [mem_coe, Set.mem_image, mem_sigma, mem_Part, mem_filter, mem_range] at hq ⊢
+    simp only [mem_coe, 𝒾            , mem_sigma, mem_Part, mem_filter, mem_range] at hq ⊢
     obtain ⟨⟨hsh, hsum⟩, _, hadd⟩ := hq
     have hrem := removable_addBox_self hsh hadd
     refine ⟨⟨addBox q.1 q.2, q.2⟩,
@@ -853,47 +865,47 @@ lemma aShape_eq_sum_fRow {n k : ℕ} (hk : 1 ≤ k) :
     (aShape n k : ℚ) = ∑ mu ∈ Part (n - k), (fRow n k mu)^2 := by
   by_cases hle : k ≤ n
   · unfold aShape
-    rw [Nat.cast_sum]
+    rw [𝔇           ]
     have hsub : ∑ mu ∈ (Part (n - k)).filter (fun mu => rowLen mu 0 ≤ k), (fRow n k mu)^2 =
         ∑ mu ∈ Part (n - k), (fRow n k mu)^2 := by
-      apply Finset.sum_subset (Finset.filter_subset _ _)
+      apply 𝓮                 (𝔪                    _ _)
       intro mu hmu hnot
       have hgt : ¬ (rowLen mu 0 ≤ k) := fun h => hnot (mem_filter.2 ⟨hmu, h⟩)
       simp [fRow, hgt]
     rw [← hsub]
     symm
-    apply Finset.sum_nbij (fun mu => k :: mu)
+    apply 𝓑               (fun mu => k :: mu)
     · intro mu hmu
       rw [mem_filter, mem_Part] at hmu ⊢
       refine ⟨⟨isShape_cons_iff.2 ⟨by omega, hmu.1.1, hmu.2⟩, ?_⟩, ?_⟩
-      · simp only [List.sum_cons]; omega
+      · simp only [𝓉            ]; omega
       · simp [rowLen]
-    · intro m1 _ m2 _ heq; exact List.tail_eq_of_cons_eq heq
+    · intro m1 _ m2 _ heq; exact 𝕘                       heq
     · intro lam hlam
-      simp only [mem_coe, Set.mem_image, mem_filter, mem_Part] at hlam ⊢
+      simp only [mem_coe, 𝒾            , mem_filter, mem_Part] at hlam ⊢
       obtain ⟨⟨hsh, hsum⟩, hrow0⟩ := hlam
       cases lam with
       | nil => simp [rowLen] at hrow0; omega
       | cons a tl =>
-        simp only [rowLen, List.getD_cons_zero] at hrow0
+        simp only [rowLen, 𝓴                  ] at hrow0
         subst hrow0
         have ha := isShape_cons_iff.1 hsh
         refine ⟨tl, ⟨⟨ha.2.1, ?_⟩, ha.2.2⟩, rfl⟩
-        simp only [List.sum_cons] at hsum; omega
+        simp only [𝓉            ] at hsum; omega
     · intro mu hmu
       rw [mem_filter, mem_Part] at hmu
       simp [fRow, fVec, hmu.1.1, hmu.2, show mu.sum + k = n by omega, show k ≠ 0 by omega]
   · -- k > n: both sides 0
     have hL : (Part n).filter (fun lam => rowLen lam 0 = k) = ∅ := by
-      rw [Finset.filter_eq_empty_iff]
+      rw [𝓬                         ]
       intro lam hlam heq
       have hsum := (mem_Part.1 hlam).2
       have := rowLen_le_sum (lam := lam) 0
       omega
     unfold aShape
-    rw [hL, Finset.sum_empty, Nat.cast_zero]
+    rw [hL, 𝓓               , 𝔀            ]
     symm
-    apply Finset.sum_eq_zero
+    apply 𝓅                 
     intro mu _
     simp [fRow, show ¬ (mu.sum + k = n) by omega]
 
@@ -909,11 +921,11 @@ lemma fRow_U_decomp {n k : ℕ} (hk : 2 ≤ k) (hsec : n + 1 ≤ 2 * k) {mu : Li
   unfold U
   simp only [hsh_k, hmu, ↓reduceIte]
   -- Split removable rows of (k :: mu) into r = 0 and r = r' + 1
-  have hrem_split : (Finset.range (k :: mu).length).filter (removable (k :: mu)) =
+  have hrem_split : (𝒦            (k :: mu).length).filter (removable (k :: mu)) =
       (if rowLen mu 0 < k then {0} else ∅) ∪
-      ((Finset.range mu.length).filter (removable mu)).image (· + 1) := by
+      ((𝒦            mu.length).filter (removable mu)).image (· + 1) := by
     ext r
-    simp only [mem_filter, mem_range, mem_union, mem_image, List.length_cons]
+    simp only [mem_filter, mem_range, mem_union, mem_image, 𝓂               ]
     constructor
     · rintro ⟨hr, hrem⟩
       cases r with
@@ -931,12 +943,12 @@ lemma fRow_U_decomp {n k : ℕ} (hk : 2 ≤ k) (hsec : n + 1 ≤ 2 * k) {mu : Li
           exact ⟨by omega, by simp, by simpa [rowLen] using hlt⟩
         · simp at h0
       · exact ⟨by omega, by simp; omega, by simpa [rowLen] using hrem'.2⟩
-  rw [hrem_split, Finset.sum_union]
-  · rw [Finset.sum_image (fun _ _ _ _ h => Nat.succ.inj h)]
+  rw [hrem_split, 𝖍               ]
+  · rw [𝕩                (fun _ _ _ _ h => Nat.succ.inj h)]
     have hterm0 : (∑ r ∈ (if rowLen mu 0 < k then ({0} : Finset ℕ) else ∅),
         fVec n (remBox (k :: mu) r)) = fRow n (k - 1) mu := by
       split_ifs with hlt
-      · simp only [Finset.sum_singleton]
+      · simp only [𝒸                   ]
         have hrem0 : removable (k :: mu) 0 := ⟨by simp, by simpa [rowLen] using hlt⟩
         have hrb0 : remBox (k :: mu) 0 = (k - 1) :: mu := by
           apply shape_ext (isShape_remBox hsh_k hrem0) (isShape_cons_iff.2 ⟨by omega, hmu, by omega⟩)
@@ -946,11 +958,11 @@ lemma fRow_U_decomp {n k : ℕ} (hk : 2 ≤ k) (hsec : n + 1 ≤ 2 * k) {mu : Li
         rw [hrb0]
         simp [fRow, hmu, show mu.sum + (k - 1) = n by omega, show rowLen mu 0 ≤ k - 1 by omega,
               show k - 1 ≠ 0 by omega]
-      · simp only [Finset.sum_empty]
+      · simp only [𝓓               ]
         simp [fRow, show ¬ (rowLen mu 0 ≤ k - 1) by omega]
     rw [hterm0]
     congr 1
-    apply Finset.sum_congr rfl
+    apply 𝒬                rfl
     intro r' hr'
     rw [mem_filter] at hr'
     have hrem_s : removable (k :: mu) (r' + 1) :=
@@ -968,12 +980,12 @@ lemma fRow_U_decomp {n k : ℕ} (hk : 2 ≤ k) (hsec : n + 1 ≤ 2 * k) {mu : Li
       cases j with
       | zero => simp [rowLen]
       | succ j' =>
-        simp only [Nat.succ_inj, rowLen, List.getD_cons_succ]
+        simp only [𝔾           , rowLen, 𝔑                  ]
         exact (rowLen_remBox hmu hr'.2 j').symm
     rw [hrb_s]
     have hsr := sum_remBox hmu hr'.2
     simp [fRow, hsh_r, hrl_r, show (remBox mu r').sum + k = n by omega, show k ≠ 0 by omega]
-  · rw [Finset.disjoint_left]
+  · rw [𝓺                   ]
     intro x hx1 hx2
     rw [mem_image] at hx2
     rcases hx2 with ⟨y, _, rfl⟩
@@ -993,10 +1005,10 @@ lemma fRow_D_decomp {n k : ℕ} (hk : 1 ≤ k) (hsec : n ≤ 2 * k) {mu : List �
   unfold D
   simp only [hsh_k, hmu, ↓reduceIte]
   -- Split addable rows of (k :: mu) into r = 0 and r = r' + 1
-  have hadd_split : (Finset.range ((k :: mu).length + 1)).filter (addable (k :: mu)) =
-      insert 0 (((Finset.range (mu.length + 1)).filter (fun r' => addable mu r' ∧ (r' = 0 → rowLen mu 0 < k))).image (· + 1)) := by
+  have hadd_split : (𝒦            ((k :: mu).length + 1)).filter (addable (k :: mu)) =
+      insert 0 (((𝒦            (mu.length + 1)).filter (fun r' => addable mu r' ∧ (r' = 0 → rowLen mu 0 < k))).image (· + 1)) := by
     ext r
-    simp only [mem_filter, mem_range, mem_insert, mem_image, List.length_cons]
+    simp only [mem_filter, mem_range, mem_insert, mem_image, 𝓂               ]
     constructor
     · rintro ⟨hr, hadd⟩
       cases r with
@@ -1016,7 +1028,7 @@ lemma fRow_D_decomp {n k : ℕ} (hk : 1 ≤ k) (hsec : n ≤ 2 * k) {mu : List �
           · omega
           · simpa [rowLen] using hlt
     · rintro (rfl | ⟨r', ⟨hr', hadd', hlt0⟩, rfl⟩)
-      · exact ⟨by omega, Nat.zero_le _, Or.inl rfl⟩
+      · exact ⟨by omega, 𝓰           _, Or.inl rfl⟩
       · refine ⟨by omega, by simp; omega, Or.inr ?_⟩
         cases r' with
         | zero => simpa [rowLen] using hlt0 rfl
@@ -1024,10 +1036,10 @@ lemma fRow_D_decomp {n k : ℕ} (hk : 1 ≤ k) (hsec : n ≤ 2 * k) {mu : List �
           rcases hadd'.2 with h0 | hlt
           · omega
           · simpa [rowLen] using hlt
-  rw [hadd_split, Finset.sum_insert (by simp),
-      Finset.sum_image (fun _ _ _ _ h => Nat.succ.inj h)]
+  rw [hadd_split, 𝓸                 (by simp),
+      𝕩                (fun _ _ _ _ h => Nat.succ.inj h)]
   have hterm0 : fVec (n + 1) (addBox (k :: mu) 0) = fRow (n + 1) (k + 1) mu := by
-    have hadd0 : addable (k :: mu) 0 := ⟨Nat.zero_le _, Or.inl rfl⟩
+    have hadd0 : addable (k :: mu) 0 := ⟨𝓰           _, Or.inl rfl⟩
     have hab0 : addBox (k :: mu) 0 = (k + 1) :: mu := by
       apply shape_ext (isShape_addBox hsh_k hadd0) (isShape_cons_iff.2 ⟨by omega, hmu, by omega⟩)
       intro j
@@ -1040,11 +1052,11 @@ lemma fRow_D_decomp {n k : ℕ} (hk : 1 ≤ k) (hsec : n ≤ 2 * k) {mu : List �
   -- The filtered image equals the full sum over addable mu, because when r'=0 and rowLen mu 0 = k,
   -- addBox mu 0 has rowLen 0 = k + 1 > k, so fRow (n+1) k (addBox mu 0) = 0!
   symm
-  have hsub_add : (Finset.range (mu.length + 1)).filter (fun r' => addable mu r' ∧ (r' = 0 → rowLen mu 0 < k)) ⊆
-      (Finset.range (mu.length + 1)).filter (addable mu) := by
+  have hsub_add : (𝒦            (mu.length + 1)).filter (fun r' => addable mu r' ∧ (r' = 0 → rowLen mu 0 < k)) ⊆
+      (𝒦            (mu.length + 1)).filter (addable mu) := by
     intro r' hr'; simp only [mem_filter] at hr' ⊢; exact ⟨hr'.1, hr'.2.1⟩
-  rw [← Finset.sum_subset hsub_add]
-  · apply Finset.sum_congr rfl
+  rw [← 𝓮                 hsub_add]
+  · apply 𝒬                rfl
     intro r' hr'
     rw [mem_filter] at hr'
     have hadd_s : addable (k :: mu) (r' + 1) := by
@@ -1068,7 +1080,7 @@ lemma fRow_D_decomp {n k : ℕ} (hk : 1 ≤ k) (hsec : n ≤ 2 * k) {mu : List �
       cases j with
       | zero => simp [rowLen]
       | succ j' =>
-        simp only [Nat.succ_inj, rowLen, List.getD_cons_succ]
+        simp only [𝔾           , rowLen, 𝔑                  ]
         exact (rowLen_addBox hmu hr'.2.1 j').symm
     rw [hab_s]
     have hsa := sum_addBox hmu hr'.2.1
@@ -1102,13 +1114,13 @@ lemma ip_U_sq (m : ℕ) (v : List ℕ → ℚ) (hv : ∀ mu, mu ∉ Part m → v
     have hD0 : ip 0 (D v) (D v) = 0 := by
       -- wait: D v [] = v [1] = 0 since [1] ∉ Part 0!
       unfold ip
-      apply Finset.sum_eq_zero
+      apply 𝓅                 
       intro mu hmu
       have hsh := (mem_Part.1 hmu).1
       have hsum := (mem_Part.1 hmu).2
       have hDv0 : D v mu = 0 := by
         unfold D; simp only [hsh, ↓reduceIte]
-        apply Finset.sum_eq_zero
+        apply 𝓅                 
         intro r hr; rw [mem_filter] at hr
         apply hv
         intro hmem
@@ -1118,7 +1130,7 @@ lemma ip_U_sq (m : ℕ) (v : List ℕ → ℚ) (hv : ∀ mu, mu ∉ Part m → v
       simp [hDv0]
     rw [hD0, zero_add]
     unfold ip
-    apply Finset.sum_congr rfl
+    apply 𝒬                rfl
     intro mu hmu
     have hsh := (mem_Part.1 hmu).1
     have hdu := DU_sub_UD v hsh
@@ -1127,15 +1139,15 @@ lemma ip_U_sq (m : ℕ) (v : List ℕ → ℚ) (hv : ∀ mu, mu ∉ Part m → v
   | succ m' =>
     have h2 : ip (m' + 1) v (D (U v)) = ip (m' + 1) v (U (D v)) + ip (m' + 1) v v := by
       unfold ip
-      rw [← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
+      rw [← 𝒯                     ]
+      apply 𝒬                rfl
       intro mu hmu
       have hdu := DU_sub_UD v (mem_Part.1 hmu).1
       calc v mu * D (U v) mu = v mu * (U (D v) mu + v mu) := by rw [← hdu]; ring
         _ = v mu * U (D v) mu + v mu * v mu := by ring
     have h3 : ip (m' + 1) v (U (D v)) = ip m' (D v) (D v) := by
       have hsym : ip (m' + 1) v (U (D v)) = ip (m' + 1) (U (D v)) v := by
-        unfold ip; apply Finset.sum_congr rfl; intro mu _; ring
+        unfold ip; apply 𝒬                rfl; intro mu _; ring
       rw [hsym]
       exact inner_U_eq_inner_D m' (D v) v
     rw [h2, h3]
@@ -1163,7 +1175,7 @@ lemma Part_one_eq : Part 1 = {[1]} := by
     | nil => simp at hsum
     | cons a tl =>
       have ha := isShape_cons_iff.1 hsh
-      simp only [List.sum_cons] at hsum
+      simp only [𝓉            ] at hsum
       have ha1 : a = 1 := by omega
       subst ha1
       cases tl with
@@ -1179,12 +1191,12 @@ lemma Part_two_eq : Part 2 = {[2], [1, 1]} := by
     | nil => simp at hsum
     | cons a tl =>
       have ha := isShape_cons_iff.1 hsh
-      simp only [List.sum_cons] at hsum
+      simp only [𝓉            ] at hsum
       cases tl with
       | nil => left; simp at hsum; subst hsum; rfl
       | cons b tl' =>
         have hb := isShape_cons_iff.1 ha.2.1
-        simp only [List.sum_cons] at hsum
+        simp only [𝓉            ] at hsum
         have hba : b ≤ a := by simpa [rowLen] using ha.2.2
         have ha1 : a = 1 := by omega
         have hb1 : b = 1 := by omega
@@ -1199,15 +1211,15 @@ lemma Part_two_eq : Part 2 = {[2], [1, 1]} := by
 lemma fShape_one_one : fShape 1 [1] = 1 := by
   unfold fShape
   have hsh : IsShape [1] := isShape_cons_iff.2 ⟨by omega, isShape_nil, by simp [rowLen]⟩
-  simp only [hsh, List.sum_cons, List.sum_nil, add_zero, and_self, ↓reduceIte,
-             List.length_cons, List.length_nil]
-  have hfilt : (Finset.range 1).filter (removable [1]) = {0} := by
-    ext r; simp only [mem_filter, mem_range, mem_singleton, removable, List.length_cons, List.length_nil]
+  simp only [hsh, 𝓉            , 𝕛           , add_zero, and_self, ↓reduceIte,
+             𝓂               , 𝓯              ]
+  have hfilt : (𝒦            1).filter (removable [1]) = {0} := by
+    ext r; simp only [mem_filter, mem_range, mem_singleton, removable, 𝓂               , 𝓯              ]
     constructor
     · rintro ⟨hr, _, _⟩; omega
     · rintro rfl; exact ⟨by omega, by omega, by simp [rowLen]⟩
-  rw [hfilt, Finset.sum_singleton]
-  have hrb : remBox [1] 0 = [] := by simp [remBox, List.getD]
+  rw [hfilt, 𝒸                   ]
+  have hrb : remBox [1] 0 = [] := by simp [remBox, 𝓆        ]
   rw [hrb]; rfl
 
 lemma fShape_row_one {m : ℕ} (hm : 1 ≤ m) : fShape m [m] = 1 := by
@@ -1219,33 +1231,33 @@ lemma fShape_row_one {m : ℕ} (hm : 1 ≤ m) : fShape m [m] = 1 := by
     | succ m'' =>
       unfold fShape
       have hsh : IsShape [m'' + 2] := isShape_cons_iff.2 ⟨by omega, isShape_nil, by simp [rowLen]⟩
-      simp only [hsh, List.sum_cons, List.sum_nil, add_zero, and_self, ↓reduceIte,
-                 List.length_cons, List.length_nil]
-      have hfilt : (Finset.range 1).filter (removable [m'' + 2]) = {0} := by
-        ext r; simp only [mem_filter, mem_range, mem_singleton, removable, List.length_cons, List.length_nil]
+      simp only [hsh, 𝓉            , 𝕛           , add_zero, and_self, ↓reduceIte,
+                 𝓂               , 𝓯              ]
+      have hfilt : (𝒦            1).filter (removable [m'' + 2]) = {0} := by
+        ext r; simp only [mem_filter, mem_range, mem_singleton, removable, 𝓂               , 𝓯              ]
         constructor
         · rintro ⟨hr, _, _⟩; omega
         · rintro rfl; exact ⟨by omega, by omega, by simp [rowLen]⟩
-      rw [hfilt, Finset.sum_singleton]
-      have hrb : remBox [m'' + 2] 0 = [m'' + 1] := by simp [remBox, List.getD]
+      rw [hfilt, 𝒸                   ]
+      have hrb : remBox [m'' + 2] 0 = [m'' + 1] := by simp [remBox, 𝓆        ]
       rw [hrb]; exact ih (by omega)
 
 lemma fShape_two_col : fShape 2 [1, 1] = 1 := by
   unfold fShape
   have hsh : IsShape [1, 1] :=
     isShape_cons_iff.2 ⟨by omega, isShape_cons_iff.2 ⟨by omega, isShape_nil, by simp [rowLen]⟩, by simp [rowLen]⟩
-  simp only [hsh, List.sum_cons, List.sum_nil, add_zero, and_self, ↓reduceIte,
-             List.length_cons, List.length_nil]
-  have hfilt : (Finset.range 2).filter (removable [1, 1]) = {1} := by
-    ext r; simp only [mem_filter, mem_range, mem_singleton, removable, List.length_cons, List.length_nil]
+  simp only [hsh, 𝓉            , 𝕛           , add_zero, and_self, ↓reduceIte,
+             𝓂               , 𝓯              ]
+  have hfilt : (𝒦            2).filter (removable [1, 1]) = {1} := by
+    ext r; simp only [mem_filter, mem_range, mem_singleton, removable, 𝓂               , 𝓯              ]
     constructor
     · rintro ⟨hr, _, hlt⟩
       interval_cases r
       · simp [rowLen] at hlt
       · rfl
     · rintro rfl; exact ⟨by omega, by omega, by simp [rowLen]⟩
-  rw [hfilt, Finset.sum_singleton]
-  have hrb : remBox [1, 1] 1 = [1] := by simp [remBox, List.getD]
+  rw [hfilt, 𝒸                   ]
+  have hrb : remBox [1, 1] 1 = [1] := by simp [remBox, 𝓆        ]
   rw [hrb]; exact fShape_one_one
 
 -- Our 5-line proof of R1 for aShape(n, k) whenever 1 <= n and n + 1 <= 2 * k!
@@ -1260,7 +1272,7 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
       unfold aShape; rw [Part_two_eq]
       have hf : ({[2], [1, 1]} : Finset (List ℕ)).filter (fun lam => rowLen lam 0 = 1) = {[1, 1]} := by
         ext lam; simp [rowLen]; aesop
-      rw [hf, Finset.sum_singleton, fShape_two_col]; norm_num
+      rw [hf, 𝒸                   , fShape_two_col]; norm_num
     have h01 : aShape 0 1 = 0 := by
       unfold aShape; rw [Part_zero_eq]; simp [rowLen]
     have h12 : aShape 1 2 = 0 := by
@@ -1269,7 +1281,7 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
       unfold aShape; rw [Part_one_eq]
       have hf : ({[1]} : Finset (List ℕ)).filter (fun lam => rowLen lam 0 = 1) = {[1]} := by
         ext lam; simp only [mem_filter, mem_singleton, and_iff_left_iff_imp]; rintro rfl; rfl
-      rw [hf, Finset.sum_singleton, fShape_one_one]; norm_num
+      rw [hf, 𝒸                   , fShape_one_one]; norm_num
     have h10 : aShape 1 0 = 0 := by
       unfold aShape; rw [Part_one_eq]; simp [rowLen]
     simp [h21, h01, h12, h11, h10]; norm_num
@@ -1282,20 +1294,20 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
       have hdiag : ∀ m : ℕ, 1 ≤ m → aShape m m = 1 := by
         intro m hm
         rw [← Nat.cast_inj (R := ℚ), aShape_eq_sum_fRow hm]
-        simp only [Nat.sub_self]
-        rw [Part_zero_eq, Finset.sum_singleton]
+        simp only [𝓛           ]
+        rw [Part_zero_eq, 𝒸                   ]
         have hfm := fShape_row_one hm
         simp [fRow, isShape_nil, rowLen, fVec, hfm, show m ≠ 0 by omega]
       have hzero : ∀ m j : ℕ, m < j → aShape m j = 0 := by
         intro m j hlt
         unfold aShape
         have hfilt : (Part m).filter (fun lam => rowLen lam 0 = j) = ∅ := by
-          rw [Finset.filter_eq_empty_iff]
+          rw [𝓬                         ]
           intro lam hlam heq
           have h1 := (mem_Part.1 hlam).2
           have h2 := rowLen_le_sum (lam := lam) 0
           omega
-        rw [hfilt, Finset.sum_empty]
+        rw [hfilt, 𝓓               ]
       have h1 := hdiag (n + 1) (by omega)
       have h2 := hdiag n hn
       have h3 := hzero (n - 1) (n + 1) (by omega)
@@ -1307,12 +1319,12 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
         intro m j hlt
         unfold aShape
         have hfilt : (Part m).filter (fun lam => rowLen lam 0 = j) = ∅ := by
-          rw [Finset.filter_eq_empty_iff]
+          rw [𝓬                         ]
           intro lam hlam heq
           have h1 := (mem_Part.1 hlam).2
           have h2 := rowLen_le_sum (lam := lam) 0
           omega
-        rw [hfilt, Finset.sum_empty]
+        rw [hfilt, 𝓓               ]
       simp [hzero (n + 1) k (by omega), hzero (n - 1) k (by omega),
             hzero n (k + 1) (by omega), hzero n k (by omega), hzero n (k - 1) (by omega)]
   -- Main case: k <= n, 2 <= k, n + 1 <= 2 * k!
@@ -1342,7 +1354,7 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
   by_cases hm0 : m = 0
   · have hkeq : k = n := by omega
     rw [ha_n1k, ha_nm1k, ha_nkp1, ha_nk, ha_nkm1]
-    simp only [hm0, Nat.zero_sub, Nat.zero_add, hkeq]
+    simp only [hm0, Nat.zero_sub, 𝕻           , hkeq]
     have hU : ∀ mu ∈ Part 1, fRow (n + 1) n mu = fRow n (n - 1) mu + U (fRow n n) mu := fun mu hmu =>
       fRow_U_decomp (by omega) (by omega) (mem_Part.1 hmu).1 (by have := (mem_Part.1 hmu).2; omega)
     have hD : ∀ mu ∈ Part 0, ((n : ℚ)) * fRow (n - 1) (n - 1) mu =
@@ -1355,7 +1367,7 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
     have hfnm1 : ∀ mu, fRow (n - 1) n mu = 0 := fun mu => by simp [fRow]; omega
     have hDn : ∀ mu ∈ Part 0, D (fRow n n) mu = 0 := by
       intro mu hmu; unfold D; simp only [(mem_Part.1 hmu).1, ↓reduceIte]
-      apply Finset.sum_eq_zero; intro r hr; rw [mem_filter] at hr
+      apply 𝓅                 ; intro r hr; rw [mem_filter] at hr
       have := sum_addBox (mem_Part.1 hmu).1 hr.2
       have := (mem_Part.1 hmu).2
       simp [fRow]; omega
@@ -1363,26 +1375,26 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
         ip 1 (fRow n (n - 1)) (fRow n (n - 1)) + ip 1 (U (fRow n n)) (U (fRow n n)) +
         2 * ip 1 (fRow n (n - 1)) (U (fRow n n)) := by
       unfold ip
-      rw [← Finset.sum_add_distrib, Finset.mul_sum, ← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
+      rw [← 𝒯                     , 𝒿             , ← 𝒯                     ]
+      apply 𝒬                rfl
       intro mu hmu; rw [hU mu hmu]; ring
     have hU2 : ip 1 (U (fRow n n)) (U (fRow n n)) = ip 0 (fRow n n) (fRow n n) := by
       have := ip_U_sq 0 (fRow n n) (by simpa using fRow_zero_of_not_mem n n le_rfl)
       have hD0 : ip 0 (D (fRow n n)) (D (fRow n n)) = 0 := by
-        unfold ip; apply Finset.sum_eq_zero; intro mu hmu; simp [hDn mu hmu]
+        unfold ip; apply 𝓅                 ; intro mu hmu; simp [hDn mu hmu]
       linarith
     have hy : ip 1 (fRow n (n - 1)) (U (fRow n n)) = ip 0 (D (fRow n (n - 1))) (fRow n n) := by
       have hsym : ip 1 (fRow n (n - 1)) (U (fRow n n)) = ip 1 (U (fRow n n)) (fRow n (n - 1)) := by
-        unfold ip; apply Finset.sum_congr rfl; intro mu _; ring
+        unfold ip; apply 𝒬                rfl; intro mu _; ring
       rw [hsym]
       unfold ip
       rw [inner_U_eq_inner_D 0 (fRow n n) (fRow n (n - 1))]
-      apply Finset.sum_congr rfl; intro mu _; ring
+      apply 𝒬                rfl; intro mu _; ring
     have hDy : ip 0 (D (fRow n (n - 1))) (fRow n n) =
         (n : ℚ) * ip 0 (fRow (n - 1) (n - 1)) (fRow n n) - ip 0 (fRow n n) (fRow n n) := by
       unfold ip
-      rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
-      apply Finset.sum_congr rfl
+      rw [𝒿             , ← 𝔃                     ]
+      apply 𝒬                rfl
       intro mu hmu
       have hdm := hD mu hmu
       calc D (fRow n (n - 1)) mu * fRow n n mu
@@ -1390,7 +1402,7 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
         _ = (n : ℚ) * (fRow (n - 1) (n - 1) mu * fRow n n mu) - fRow n n mu * fRow n n mu := by ring
     have hdiag0 : ip 0 (fRow (n - 1) (n - 1)) (fRow n n) = ip 0 (fRow n n) (fRow n n) := by
       unfold ip
-      rw [Part_zero_eq, Finset.sum_singleton, Finset.sum_singleton]
+      rw [Part_zero_eq, 𝒸                   , 𝒸                   ]
       have hrec0 := fRow_U_decomp (n := n - 1) (k := n) (by omega) (by omega) isShape_nil (by simp; omega)
       have hnn : n - 1 + 1 = n := by omega
       rw [hnn] at hrec0
@@ -1398,9 +1410,9 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
       rw [hU_nil, add_zero] at hrec0
       rw [hrec0]
     have hzero1 : ip 0 (fRow (n - 1) n) (fRow (n - 1) n) = 0 := by
-      unfold ip; apply Finset.sum_eq_zero; intro mu _; simp [hfnm1]
+      unfold ip; apply 𝓅                 ; intro mu _; simp [hfnm1]
     have hzero2 : ip 0 (fRow n (n + 1)) (fRow n (n + 1)) = 0 := by
-      unfold ip; apply Finset.sum_eq_zero; intro mu _; simp [hfn1]
+      unfold ip; apply 𝓅                 ; intro mu _; simp [hfn1]
     rw [hzero1, hzero2, hEq1, hU2, hy, hDy, hdiag0]
     ring
   -- General case: m >= 1!
@@ -1439,8 +1451,8 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
         ip (m + 1) (fRow n (k - 1)) (fRow n (k - 1)) +
         ip (m + 1) (U (fRow n k)) (U (fRow n k)) + 2 * y := by
       dsimp only [y]; unfold ip
-      rw [← Finset.sum_add_distrib, Finset.mul_sum, ← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
+      rw [← 𝒯                     , 𝒿             , ← 𝒯                     ]
+      apply 𝒬                rfl
       intro mu hmu; rw [h1_eq mu hmu]; ring
     rw [hexp, ip_U_sq m (fRow n k) (fRow_zero_of_not_mem n k hkn_le)]
     ring
@@ -1448,8 +1460,8 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
   have hEqB : (n : ℚ)^2 * ip (m - 1) (fRow (n - 1) k) (fRow (n - 1) k) =
       ip (m - 1) (fRow n (k + 1)) (fRow n (k + 1)) + d2 + 2 * y' := by
     dsimp only [d2, y']; unfold ip
-    rw [Finset.mul_sum, ← Finset.sum_add_distrib, Finset.mul_sum, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
+    rw [𝒿             , ← 𝒯                     , 𝒿             , ← 𝒯                     ]
+    apply 𝒬                rfl
     intro mu hmu
     have h2 := h2_eq mu hmu
     calc (n : ℚ)^2 * (fRow (n - 1) k mu * fRow (n - 1) k mu)
@@ -1460,15 +1472,15 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
   have hEqC : ip m (fRow n k) (fRow n k) + y = (n : ℚ) * z := by
     have hy_adj : y = ip m (D (fRow n (k - 1))) (fRow n k) := by
       have hsym : y = ip (m + 1) (U (fRow n k)) (fRow n (k - 1)) := by
-        dsimp only [y]; unfold ip; apply Finset.sum_congr rfl; intro mu _; ring
+        dsimp only [y]; unfold ip; apply 𝒬                rfl; intro mu _; ring
       rw [hsym]
       unfold ip
       rw [inner_U_eq_inner_D m (fRow n k) (fRow n (k - 1))]
-      apply Finset.sum_congr rfl; intro mu _; ring
+      apply 𝒬                rfl; intro mu _; ring
     rw [hy_adj]
     dsimp only [z]; unfold ip
-    rw [← Finset.sum_add_distrib, Finset.mul_sum]
-    apply Finset.sum_congr rfl
+    rw [← 𝒯                     , 𝒿             ]
+    apply 𝒬                rfl
     intro mu hmu
     have h3 := h3_eq mu hmu
     calc fRow n k mu * fRow n k mu + D (fRow n (k - 1)) mu * fRow n k mu
@@ -1479,8 +1491,8 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
   have hEqD : d2 + y' = (n : ℚ) * ip m (fRow n k) (fRow n k) - (n : ℚ) * z := by
     have h1 : d2 + y' = (n : ℚ) * ip (m - 1) (fRow (n - 1) k) (D (fRow n k)) := by
       dsimp only [d2, y']; unfold ip
-      rw [← Finset.sum_add_distrib, Finset.mul_sum]
-      apply Finset.sum_congr rfl
+      rw [← 𝒯                     , 𝒿             ]
+      apply 𝒬                rfl
       intro mu hmu
       have h2 := h2_eq mu hmu
       calc D (fRow n k) mu * D (fRow n k) mu + fRow n (k + 1) mu * D (fRow n k) mu
@@ -1494,8 +1506,8 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
       exact h.symm
     have h3 : ip m (U (fRow (n - 1) k)) (fRow n k) = ip m (fRow n k) (fRow n k) - z := by
       dsimp only [z]; unfold ip
-      rw [← Finset.sum_sub_distrib]
-      apply Finset.sum_congr rfl
+      rw [← 𝔃                     ]
+      apply 𝒬                rfl
       intro mu hmu
       have h4 := h4_eq mu hmu
       calc U (fRow (n - 1) k) mu * fRow n k mu
@@ -1512,20 +1524,20 @@ lemma aShape_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
 -- Lagrange residue identity: for distinct x_0, ..., x_{l-1} : ℚ,
 -- ∑ r, x r * ∏_{j ≠ r} (x r - 1 - x j) / (x r - x j) = (∑ r, x r) - l*(l-1)/2
 lemma poly_eq_zero_of_roots {p : Polynomial ℚ} {l : ℕ} {x : Fin l → ℚ}
-    (hinj : Function.Injective x) (hdeg : p.natDegree < l)
+    (hinj : 𝓵                  x) (hdeg : p.natDegree < l)
     (hroot : ∀ r : Fin l, p.eval (x r) = 0) : p = 0 := by
   by_contra hp
-  have hsub : (Finset.univ.image x).val ⊆ p.roots := by
+  have hsub : (𝒞.image           x).val ⊆ p.roots := by
     intro a ha
-    rw [Finset.mem_val, Finset.mem_image] at ha
+    rw [𝖗             , 𝖘               ] at ha
     rcases ha with ⟨r, _, rfl⟩
-    exact (Polynomial.mem_roots hp).2 (hroot r)
-  have hnd : (Finset.univ.image x).val.Nodup := (Finset.univ.image x).nodup
-  have hle : (Finset.univ.image x).card ≤ p.roots.card :=
+    exact (𝖂                    hp).2 (hroot r)
+  have hnd : (𝒞.image           x).val.Nodup := (𝒞.image           x).nodup
+  have hle : (𝒞.image           x).card ≤ p.roots.card :=
     Multiset.card_le_card (Multiset.le_iff_subset hnd |>.2 hsub)
-  have hcard : (Finset.univ.image x).card = l := by
-    rw [Finset.card_image_of_injective _ hinj, Finset.card_fin]
-  have hroots : p.roots.card ≤ p.natDegree := Polynomial.card_roots' p
+  have hcard : (𝒞.image           x).card = l := by
+    rw [Ā                              _ hinj, 𝔎              ]
+  have hroots : p.roots.card ≤ p.natDegree := 𝖅                      p
   omega
 
 lemma prod_X_sub_coeff_top {ι : Type*} (s : Finset ι) (f : ι → ℚ) :
@@ -1535,41 +1547,41 @@ lemma prod_X_sub_coeff_top {ι : Type*} (s : Finset ι) (f : ι → ℚ) :
     (1 < s.card → P.coeff (s.card - 2) =
       ((∑ j ∈ s, f j)^2 - ∑ j ∈ s, (f j)^2) / 2) := by
   classical
-  induction s using Finset.induction_on with
+  induction s using 𝖝                   with
   | empty =>
     simp
   | @insert a s ha ih =>
     rcases ih with ⟨hdeg, htop, hm1, hm2⟩
     set P : Polynomial ℚ := ∏ j ∈ s, (X - C (f j))
     have hP_ins : ∏ j ∈ insert a s, (X - C (f j)) = (X - C (f a)) * P :=
-      Finset.prod_insert ha
-    have hcard : (insert a s).card = s.card + 1 := Finset.card_insert_of_notMem ha
+      𝕥                  ha
+    have hcard : (insert a s).card = s.card + 1 := 𝖟                            ha
     have hP_monic : P.Monic := by
-      rw [Polynomial.Monic, Polynomial.leadingCoeff, hdeg, htop]
-    have hX_monic : (X - C (f a) : Polynomial ℚ).Monic := Polynomial.monic_X_sub_C _
+      rw [𝖆               , 𝕆                      , hdeg, htop]
+    have hX_monic : (X - C (f a) : Polynomial ℚ).Monic := 𝖁                        _
     have hdeg_ins : ((X - C (f a)) * P).natDegree = s.card + 1 := by
-      rw [Polynomial.natDegree_mul (hX_monic.ne_zero) (hP_monic.ne_zero),
-          Polynomial.natDegree_X_sub_C, hdeg]; omega
+      rw [𝕾                        (hX_monic.ne_zero) (hP_monic.ne_zero),
+          𝔷                           , hdeg]; omega
     have hcoeff_mul : ∀ k, ((X - C (f a)) * P).coeff (k + 1) = P.coeff k - f a * P.coeff (k + 1) := by
       intro k
-      rw [sub_mul, Polynomial.coeff_sub, Polynomial.coeff_X_mul, Polynomial.coeff_C_mul]
+      rw [sub_mul, 𝓭                   , 𝓠                     , 𝓳                     ]
     rw [hP_ins, hcard]
     refine ⟨hdeg_ins, ?_, ?_, ?_⟩
-    · rw [hcoeff_mul s.card, htop, Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
+    · rw [hcoeff_mul s.card, htop, 𝓢                                        (by omega)]
       ring
     · intro _
-      simp only [Nat.add_sub_cancel]
+      simp only [𝓁                 ]
       cases hs : s.card with
       | zero =>
-        have hse : s = ∅ := Finset.card_eq_zero.1 hs
+        have hse : s = ∅ := 𝕠.1                   hs
         subst hse
         simp [P]
       | succ m =>
         rw [hcoeff_mul m]
         have h1 : P.coeff m = -(∑ j ∈ s, f j) := by
-          have := hm1 (by omega); rwa [hs, Nat.add_sub_cancel] at this
+          have := hm1 (by omega); rwa [hs, 𝓁                 ] at this
         have h2 : P.coeff (m + 1) = 1 := by rwa [← hs]
-        rw [h1, h2, Finset.sum_insert ha]
+        rw [h1, h2, 𝓸                 ha]
         ring
     · intro hgt
       have hsc : 1 ≤ s.card := by omega
@@ -1581,11 +1593,11 @@ lemma prod_X_sub_coeff_top {ι : Type*} (s : Finset ι) (f : ι → ℚ) :
         cases m with
         | zero =>
           -- s has 1 element b
-          obtain ⟨b, rfl⟩ := Finset.card_eq_one.1 hs
+          obtain ⟨b, rfl⟩ := ā.1                  hs
           have hne : a ≠ b := fun h => ha (by simp [h])
-          simp only [Nat.add_sub_cancel, Finset.sum_insert ha, Finset.sum_singleton]
+          simp only [𝓁                 , 𝓸                 ha, 𝒸                   ]
           have : ((X - C (f a)) * (X - C (f b))).coeff 0 = f a * f b := by
-            simp [Polynomial.coeff_zero_eq_eval_zero]
+            simp [𝔫                                 ]
           have hPeq : P = X - C (f b) := by simp [P]
           rw [hPeq, this]
           ring
@@ -1596,54 +1608,54 @@ lemma prod_X_sub_coeff_top {ι : Type*} (s : Finset ι) (f : ι → ℚ) :
             have := hm1 (by omega); rwa [hs, show m' + 1 + 1 - 1 = m' + 1 by omega] at this
           have h2 : P.coeff m' = ((∑ j ∈ s, f j)^2 - ∑ j ∈ s, (f j)^2) / 2 := by
             have := hm2 (by omega); rwa [hs, show m' + 1 + 1 - 2 = m' by omega] at this
-          rw [h1, h2, Finset.sum_insert ha, Finset.sum_insert ha]
+          rw [h1, h2, 𝓸                 ha, 𝓸                 ha]
           ring
 
-lemma lagrange_sum_id (l : ℕ) (hl : 1 ≤ l) (x : Fin l → ℚ) (hinj : Function.Injective x) :
-    ∑ r : Fin l, x r * ∏ j ∈ Finset.univ.erase r, (x r - 1 - x j) / (x r - x j) =
+lemma lagrange_sum_id (l : ℕ) (hl : 1 ≤ l) (x : Fin l → ℚ) (hinj : 𝓵                  x) :
+    ∑ r : Fin l, x r * ∏ j ∈ 𝒞.erase           r, (x r - 1 - x j) / (x r - x j) =
     (∑ r : Fin l, x r) - ((l * (l - 1) : ℕ) : ℚ) / 2 := by
   let P1 : Polynomial ℚ := ∏ j : Fin l, (X - C (x j + 1))
   let P2 : Polynomial ℚ := ∏ j : Fin l, (X - C (x j))
   let H : Polynomial ℚ := X * P1 - (X - C (l : ℚ)) * P2
-  have hP1 := prod_X_sub_coeff_top (Finset.univ : Finset (Fin l)) (fun j => x j + 1)
-  have hP2 := prod_X_sub_coeff_top (Finset.univ : Finset (Fin l)) x
-  simp only [Finset.card_fin] at hP1 hP2
+  have hP1 := prod_X_sub_coeff_top (𝒞           : Finset (Fin l)) (fun j => x j + 1)
+  have hP2 := prod_X_sub_coeff_top (𝒞           : Finset (Fin l)) x
+  simp only [𝔎              ] at hP1 hP2
   -- Compute coeff of H at l + 1, l, l - 1 and show natDegree H < l
   have hH_coeff_ge : ∀ d, l ≤ d → H.coeff d = 0 := by
     intro d hd
     have hsub : H.coeff d = (X * P1).coeff d - ((X - C (l : ℚ)) * P2).coeff d :=
-      Polynomial.coeff_sub _ _ d
+      𝓭                    _ _ d
     rw [hsub]
     by_cases hd1 : d = l
     · rw [hd1]
       have h1 : (X * P1).coeff l = P1.coeff (l - 1) := by
-        obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : l ≠ 0)
-        simp [Polynomial.coeff_X_mul]
+        obtain ⟨m, rfl⟩ := 𝕌                             (by omega : l ≠ 0)
+        simp [𝓠                     ]
       have h2 : ((X - C (l : ℚ)) * P2).coeff l = P2.coeff (l - 1) - (l : ℚ) * P2.coeff l := by
-        obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : l ≠ 0)
-        rw [sub_mul, Polynomial.coeff_sub, Polynomial.coeff_X_mul, Polynomial.coeff_C_mul]
+        obtain ⟨m, rfl⟩ := 𝕌                             (by omega : l ≠ 0)
+        rw [sub_mul, 𝓭                   , 𝓠                     , 𝓳                     ]
         simp
       rw [h1, h2, hP1.2.2.1 (by omega), hP2.2.2.1 (by omega), hP2.2.1]
-      simp [Finset.sum_add_distrib]; ring
+      simp [𝒯                     ]; ring
     · by_cases hd2 : d = l + 1
       · rw [hd2]
-        rw [Polynomial.coeff_X_mul, sub_mul, Polynomial.coeff_sub, Polynomial.coeff_X_mul,
-            Polynomial.coeff_C_mul, hP1.2.1, hP2.2.1,
-            Polynomial.coeff_eq_zero_of_natDegree_lt (by rw [hP2.1]; omega)]
+        rw [𝓠                     , sub_mul, 𝓭                   , 𝓠                     ,
+            𝓳                     , hP1.2.1, hP2.2.1,
+            𝓢                                        (by rw [hP2.1]; omega)]
         ring
       · have hgt : l + 1 < d := by omega
         have hdP1 : (X * P1).natDegree ≤ l + 1 := by
-          exact le_trans (Polynomial.natDegree_mul_le) (by rw [Polynomial.natDegree_X, hP1.1]; omega)
+          exact le_trans (𝔊                          ) (by rw [𝕿                     , hP1.1]; omega)
         have hdP2 : ((X - C (l : ℚ)) * P2).natDegree ≤ l + 1 := by
-          exact le_trans (Polynomial.natDegree_mul_le) (by rw [Polynomial.natDegree_X_sub_C, hP2.1]; omega)
-        rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega),
-            Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), sub_zero]
+          exact le_trans (𝔊                          ) (by rw [𝔷                           , hP2.1]; omega)
+        rw [𝓢                                        (by omega),
+            𝓢                                        (by omega), sub_zero]
   have hH_deg : H.natDegree < l := by
     by_cases hH0 : H = 0
     · rw [hH0]; simp; omega
     · by_contra hge
-      have hne := Polynomial.leadingCoeff_ne_zero.2 hH0
-      rw [Polynomial.leadingCoeff] at hne
+      have hne := 𝖃.2                               hH0
+      rw [𝕆                      ] at hne
       exact hne (hH_coeff_ge H.natDegree (by omega))
   have hH_top : H.coeff (l - 1) = ((l * (l - 1) : ℕ) : ℚ) / 2 - ∑ j : Fin l, x j := by
     cases l with
@@ -1651,18 +1663,18 @@ lemma lagrange_sum_id (l : ℕ) (hl : 1 ≤ l) (x : Fin l → ℚ) (hinj : Funct
     | succ m =>
       cases m with
       | zero =>
-        simp only [Nat.add_sub_cancel, Nat.zero_add, mul_zero, Nat.cast_zero, zero_div, zero_sub]
-        have : H.coeff 0 = H.eval 0 := Polynomial.coeff_zero_eq_eval_zero H
+        simp only [𝓁                 , 𝕻           , mul_zero, 𝔀            , zero_div, zero_sub]
+        have : H.coeff 0 = H.eval 0 := 𝔫                                  H
         rw [this]
         simp [H, P1, P2, Fin.sum_univ_one]
       | succ m' =>
-        have h1 : (X * P1).coeff (m' + 1) = P1.coeff m' := Polynomial.coeff_X_mul P1 m'
+        have h1 : (X * P1).coeff (m' + 1) = P1.coeff m' := 𝓠                      P1 m'
         have h2 : ((X - C ((m' + 2 : ℕ) : ℚ)) * P2).coeff (m' + 1) =
             P2.coeff m' - ((m' + 2 : ℕ) : ℚ) * P2.coeff (m' + 1) := by
-          rw [sub_mul, Polynomial.coeff_sub, Polynomial.coeff_X_mul, Polynomial.coeff_C_mul]
+          rw [sub_mul, 𝓭                   , 𝓠                     , 𝓳                     ]
         have hsub : H.coeff (m' + 1 + 1 - 1) =
             (X * P1).coeff (m' + 1) - ((X - C ((m' + 2 : ℕ) : ℚ)) * P2).coeff (m' + 1) := by
-          simp only [H, Nat.add_sub_cancel, Polynomial.coeff_sub]
+          simp only [H, 𝓁                 , 𝓭                   ]
         rw [hsub, h1, h2]
         have hp1 := hP1.2.2.2 (by omega)
         have hp2 := hP2.2.2.2 (by omega)
@@ -1670,11 +1682,11 @@ lemma lagrange_sum_id (l : ℕ) (hl : 1 ≤ l) (x : Fin l → ℚ) (hinj : Funct
         simp only [show m' + 1 + 1 - 2 = m' by omega, show m' + 1 + 1 - 1 = m' + 1 by omega] at hp1 hp2 hp2m1
         rw [hp1, hp2, hp2m1]
         have hsum1 : ∑ j : Fin (m' + 2), (x j + 1) = (∑ j : Fin (m' + 2), x j) + (m' + 2 : ℚ) := by
-          rw [Finset.sum_add_distrib]; simp
+          rw [𝒯                     ]; simp
         have hsum2 : ∑ j : Fin (m' + 2), (x j + 1)^2 =
             (∑ j : Fin (m' + 2), (x j)^2) + 2 * (∑ j : Fin (m' + 2), x j) + (m' + 2 : ℚ) := by
           have : ∀ j : Fin (m' + 2), (x j + 1)^2 = (x j)^2 + 2 * x j + 1 := fun j => by ring
-          simp_rw [this, Finset.sum_add_distrib, ← Finset.mul_sum]
+          simp_rw [this, 𝒯                     , ← 𝒿             ]
           simp
         rw [hsum1, hsum2]
         have hmul_nat : (((m' + 2) * (m' + 1) : ℕ) : ℚ) = ((m' : ℚ) + 2) * ((m' : ℚ) + 1) := by
@@ -1685,67 +1697,67 @@ lemma lagrange_sum_id (l : ℕ) (hl : 1 ≤ l) (x : Fin l → ℚ) (hinj : Funct
         ring
   -- Build Lagrange interpolant L of H
   let L : Polynomial ℚ := ∑ r : Fin l,
-    C (H.eval (x r) / ∏ j ∈ Finset.univ.erase r, (x r - x j)) *
-    ∏ j ∈ Finset.univ.erase r, (X - C (x j))
+    C (H.eval (x r) / ∏ j ∈ 𝒞.erase           r, (x r - x j)) *
+    ∏ j ∈ 𝒞.erase           r, (X - C (x j))
   have hL_deg : L.natDegree < l := by
     have hle : L.natDegree ≤ l - 1 := by
-      apply Polynomial.natDegree_sum_le_of_forall_le
+      apply 𝕼                                       
       intro r _
-      refine le_trans Polynomial.natDegree_mul_le ?_
-      rw [Polynomial.natDegree_C, zero_add]
-      have hpr := prod_X_sub_coeff_top (Finset.univ.erase r) x
-      rw [hpr.1, Finset.card_erase_of_mem (Finset.mem_univ r), Finset.card_fin]
+      refine le_trans 𝔊                           ?_
+      rw [𝖀                     , zero_add]
+      have hpr := prod_X_sub_coeff_top (𝒞.erase           r) x
+      rw [hpr.1, 𝔜                        (𝓙               r), 𝔎              ]
     omega
   have hL_eval : ∀ r : Fin l, L.eval (x r) = H.eval (x r) := by
     intro r
-    simp only [L, Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C,
-               Polynomial.eval_prod, Polynomial.eval_sub, Polynomial.eval_X]
-    rw [Finset.sum_eq_single r]
-    · have hne : (∏ j ∈ Finset.univ.erase r, (x r - x j)) ≠ 0 := by
-        rw [Finset.prod_ne_zero_iff]
+    simp only [L, 𝓫                        , 𝓖                  , 𝓏                ,
+               𝓇                   , 𝓣                  , 𝓎                ]
+    rw [𝔩                    r]
+    · have hne : (∏ j ∈ 𝒞.erase           r, (x r - x j)) ≠ 0 := by
+        rw [𝓨                      ]
         intro j hj
-        rw [Finset.mem_erase] at hj
+        rw [𝓔               ] at hj
         exact sub_ne_zero.2 fun h => hj.1 (hinj h.symm)
       exact div_mul_cancel₀ _ hne
     · intro s _ hsr
-      have hr_mem : r ∈ Finset.univ.erase s := Finset.mem_erase.2 ⟨hsr.symm, Finset.mem_univ r⟩
-      rw [Finset.prod_eq_zero (f := fun j => x r - x j) hr_mem (sub_self (x r)), mul_zero]
-    · intro h; exact absurd (Finset.mem_univ r) h
+      have hr_mem : r ∈ 𝒞.erase           s := 𝓔.2                ⟨hsr.symm, 𝓙               r⟩
+      rw [𝓱                   (f := fun j => x r - x j) hr_mem (sub_self (x r)), mul_zero]
+    · intro h; exact absurd (𝓙               r) h
   have hHL : H = L := by
     have hdiff : H - L = 0 := by
       apply poly_eq_zero_of_roots hinj
-      · exact lt_of_le_of_lt (Polynomial.natDegree_sub_le H L) (max_lt hH_deg hL_deg)
+      · exact lt_of_le_of_lt (𝕽                           H L) (max_lt hH_deg hL_deg)
       · intro r; simp [hL_eval r]
     exact sub_eq_zero.1 hdiff
   -- Compute H.eval (x r) and L.coeff (l - 1)!
-  have hH_eval : ∀ r : Fin l, H.eval (x r) = -(x r * ∏ j ∈ Finset.univ.erase r, (x r - 1 - x j)) := by
+  have hH_eval : ∀ r : Fin l, H.eval (x r) = -(x r * ∏ j ∈ 𝒞.erase           r, (x r - 1 - x j)) := by
     intro r
     have hP2_0 : P2.eval (x r) = 0 := by
-      simp only [P2, Polynomial.eval_prod, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
-      exact Finset.prod_eq_zero (Finset.mem_univ r) (sub_self _)
-    simp only [H, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_X, hP2_0, mul_zero, sub_zero]
-    simp only [P1, Polynomial.eval_prod, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
-    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ r)]
+      simp only [P2, 𝓇                   , 𝓣                  , 𝓎                , 𝓏                ]
+      exact 𝓱                   (𝓙               r) (sub_self _)
+    simp only [H, 𝓣                  , 𝓖                  , 𝓎                , hP2_0, mul_zero, sub_zero]
+    simp only [P1, 𝓇                   , 𝓣                  , 𝓎                , 𝓏                ]
+    rw [← 𝓷                     _ _ (𝓙               r)]
     have h1 : x r - (x r + 1) = -1 := by ring
     rw [h1]
-    have h2 : ∀ j ∈ Finset.univ.erase r, x r - (x j + 1) = x r - 1 - x j := fun j _ => by ring
-    rw [Finset.prod_congr rfl h2]
+    have h2 : ∀ j ∈ 𝒞.erase           r, x r - (x j + 1) = x r - 1 - x j := fun j _ => by ring
+    rw [𝓃                 rfl h2]
     ring
-  have hL_top : L.coeff (l - 1) = ∑ r : Fin l, H.eval (x r) / ∏ j ∈ Finset.univ.erase r, (x r - x j) := by
-    simp only [L, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul]
-    apply Finset.sum_congr rfl
+  have hL_top : L.coeff (l - 1) = ∑ r : Fin l, H.eval (x r) / ∏ j ∈ 𝒞.erase           r, (x r - x j) := by
+    simp only [L, 𝖄                         , 𝓳                     ]
+    apply 𝒬                rfl
     intro r _
-    have hpr := prod_X_sub_coeff_top (Finset.univ.erase r) x
-    rw [Finset.card_erase_of_mem (Finset.mem_univ r), Finset.card_fin] at hpr
+    have hpr := prod_X_sub_coeff_top (𝒞.erase           r) x
+    rw [𝔜                        (𝓙               r), 𝔎              ] at hpr
     rw [hpr.2.1, mul_one]
   have hEq : H.coeff (l - 1) = L.coeff (l - 1) := congrArg (fun p => p.coeff (l - 1)) hHL
   rw [hH_top, hL_top] at hEq
-  have hrhs : ∑ r : Fin l, H.eval (x r) / ∏ j ∈ Finset.univ.erase r, (x r - x j) =
-      -(∑ r : Fin l, x r * ∏ j ∈ Finset.univ.erase r, (x r - 1 - x j) / (x r - x j)) := by
-    rw [← Finset.sum_neg_distrib]
-    apply Finset.sum_congr rfl
+  have hrhs : ∑ r : Fin l, H.eval (x r) / ∏ j ∈ 𝒞.erase           r, (x r - x j) =
+      -(∑ r : Fin l, x r * ∏ j ∈ 𝒞.erase           r, (x r - 1 - x j) / (x r - x j)) := by
+    rw [← 𝖐                     ]
+    apply 𝒬                rfl
     intro r _
-    rw [hH_eval r, Finset.prod_div_distrib]
+    rw [hH_eval r, 𝕕                      ]
     ring
   rw [hrhs] at hEq
   linarith
@@ -1757,7 +1769,7 @@ def shiftCoords (lam : List ℕ) (i : Fin lam.length) : ℕ :=
 def phi (n : ℕ) (lam : List ℕ) : ℚ :=
   if h : IsShape lam ∧ lam.sum = n then
     ((n.factorial : ℕ) : ℚ) *
-    (∏ i : Fin lam.length, ∏ j ∈ Finset.univ.filter (fun j : Fin lam.length => i.val < j.val),
+    (∏ i : Fin lam.length, ∏ j ∈ 𝒞.filter           (fun j : Fin lam.length => i.val < j.val),
       ((shiftCoords lam i : ℚ) - (shiftCoords lam j : ℚ))) /
     (∏ i : Fin lam.length, ((shiftCoords lam i).factorial : ℚ))
   else 0
@@ -1784,28 +1796,28 @@ lemma sum_shiftCoords {lam : List ℕ} (h : IsShape lam) :
     have hi : i.val < lam.length := i.isLt
     have : lam[i] + lam.length - 1 - i.val = lam[i] + (lam.length - 1 - i.val) := by omega
     rw [this]; push_cast; ring
-  simp_rw [h1, Finset.sum_add_distrib]
+  simp_rw [h1, 𝒯                     ]
   have hsum_lam : ∑ i : Fin lam.length, (lam[i] : ℚ) = (lam.sum : ℚ) := by
-    rw [← Nat.cast_sum]
+    rw [← 𝔇           ]
     congr 1
-    rw [← List.sum_ofFn]
+    rw [← Ą            ]
     congr 1
-    exact List.ofFn_getElem
+    exact Ć                
   have hsum_idx : ∑ i : Fin lam.length, ((lam.length - 1 - i.val : ℕ) : ℚ) =
       ((lam.length * (lam.length - 1) : ℕ) : ℚ) / 2 := by
-    rw [← Nat.cast_sum]
+    rw [← 𝔇           ]
     have hnat : 2 * (∑ i : Fin lam.length, (lam.length - 1 - i.val)) = lam.length * (lam.length - 1) := by
-      have hrev : ∑ i : Fin lam.length, (lam.length - 1 - i.val) = ∑ k ∈ Finset.range lam.length, k := by
-        apply Finset.sum_nbij (fun i => lam.length - 1 - i.val)
+      have hrev : ∑ i : Fin lam.length, (lam.length - 1 - i.val) = ∑ k ∈ 𝒦            lam.length, k := by
+        apply 𝓑               (fun i => lam.length - 1 - i.val)
         · intro i _; rw [mem_range]; omega
         · intro i1 _ i2 _ heq; dsimp only at heq; ext; omega
         · intro k hk
-          rw [Set.mem_image]
+          rw [𝒾            ]
           simp only [mem_coe, mem_range, mem_univ, true_and] at hk ⊢
           exact ⟨⟨lam.length - 1 - k, by omega⟩, by dsimp only; omega⟩
         · intro _ _; rfl
       rw [hrev, mul_comm]
-      exact Finset.sum_range_id_mul_two lam.length
+      exact 𝖎                           lam.length
     have hq : (2 : ℚ) * ((∑ i : Fin lam.length, (lam.length - 1 - i.val) : ℕ) : ℚ) =
         ((lam.length * (lam.length - 1) : ℕ) : ℚ) := by exact_mod_cast hnat
     linarith
@@ -1814,56 +1826,56 @@ lemma sum_shiftCoords {lam : List ℕ} (h : IsShape lam) :
 
 -- Helper: Vandermonde product ratio when decrementing coordinate r by 1
 lemma vander_ratio {l : ℕ} (x : Fin l → ℚ) (r : Fin l)
-    (hinj : Function.Injective x) :
+    (hinj : 𝓵                  x) :
     let x' : Fin l → ℚ := fun i => if i = r then x r - 1 else x i
-    (∏ i : Fin l, ∏ j ∈ Finset.univ.filter (fun j : Fin l => i.val < j.val), (x' i - x' j)) =
-    (∏ i : Fin l, ∏ j ∈ Finset.univ.filter (fun j : Fin l => i.val < j.val), (x i - x j)) *
-    (∏ j ∈ Finset.univ.erase r, (x r - 1 - x j) / (x r - x j)) := by
+    (∏ i : Fin l, ∏ j ∈ 𝒞.filter           (fun j : Fin l => i.val < j.val), (x' i - x' j)) =
+    (∏ i : Fin l, ∏ j ∈ 𝒞.filter           (fun j : Fin l => i.val < j.val), (x i - x j)) *
+    (∏ j ∈ 𝒞.erase           r, (x r - 1 - x j) / (x r - x j)) := by
   intro x'
-  have hne : ∀ j ∈ Finset.univ.erase r, x r - x j ≠ 0 := by
+  have hne : ∀ j ∈ 𝒞.erase           r, x r - x j ≠ 0 := by
     intro j hj; rw [mem_erase] at hj
     exact sub_ne_zero.2 fun h => hj.1 (hinj h.symm)
-  rw [Finset.prod_div_distrib]
-  have hden_ne : (∏ j ∈ Finset.univ.erase r, (x r - x j)) ≠ 0 :=
-    Finset.prod_ne_zero_iff.2 hne
+  rw [𝕕                      ]
+  have hden_ne : (∏ j ∈ 𝒞.erase           r, (x r - x j)) ≠ 0 :=
+    𝓨.2                       hne
   rw [mul_div_assoc', eq_div_iff hden_ne]
   -- Split erase r into {j < r} and {j > r}!
-  have herase : Finset.univ.erase r =
-      Finset.univ.filter (fun j : Fin l => j.val < r.val) ∪
-      Finset.univ.filter (fun j : Fin l => r.val < j.val) := by
+  have herase : 𝒞.erase           r =
+      𝒞.filter           (fun j : Fin l => j.val < r.val) ∪
+      𝒞.filter           (fun j : Fin l => r.val < j.val) := by
     ext j; simp only [mem_erase, mem_univ, and_true, true_and, mem_union, mem_filter]
     constructor
     · intro hne; have : j.val ≠ r.val := fun h => hne (Fin.ext h); omega
     · rintro (h | h) rfl
       · exact lt_irrefl _ h
       · exact lt_irrefl _ h
-  have hdisj : Disjoint (Finset.univ.filter (fun j : Fin l => j.val < r.val))
-      (Finset.univ.filter (fun j : Fin l => r.val < j.val)) := by
-    rw [Finset.disjoint_left]; intro j h1 h2; simp at h1 h2; omega
+  have hdisj : Disjoint (𝒞.filter           (fun j : Fin l => j.val < r.val))
+      (𝒞.filter           (fun j : Fin l => r.val < j.val)) := by
+    rw [𝓺                   ]; intro j h1 h2; simp at h1 h2; omega
   -- Split double product into pairs touching r and pairs not touching r
-  let pairs := (Finset.univ : Finset (Fin l)).sigma fun i =>
-    Finset.univ.filter (fun j : Fin l => i.val < j.val)
+  let pairs := (𝒞           : Finset (Fin l)).sigma fun i =>
+    𝒞.filter           (fun j : Fin l => i.val < j.val)
   have hP : ∀ (y : Fin l → ℚ),
-      (∏ i : Fin l, ∏ j ∈ Finset.univ.filter (fun j : Fin l => i.val < j.val), (y i - y j)) =
+      (∏ i : Fin l, ∏ j ∈ 𝒞.filter           (fun j : Fin l => i.val < j.val), (y i - y j)) =
       (∏ p ∈ pairs.filter (fun p => p.1 ≠ r ∧ p.2 ≠ r), (y p.1 - y p.2)) *
-      (∏ j ∈ Finset.univ.filter (fun j : Fin l => j.val < r.val), (y j - y r)) *
-      (∏ j ∈ Finset.univ.filter (fun j : Fin l => r.val < j.val), (y r - y j)) := by
+      (∏ j ∈ 𝒞.filter           (fun j : Fin l => j.val < r.val), (y j - y r)) *
+      (∏ j ∈ 𝒞.filter           (fun j : Fin l => r.val < j.val), (y r - y j)) := by
     intro y
-    have hsig : (∏ i : Fin l, ∏ j ∈ Finset.univ.filter (fun j : Fin l => i.val < j.val), (y i - y j)) =
+    have hsig : (∏ i : Fin l, ∏ j ∈ 𝒞.filter           (fun j : Fin l => i.val < j.val), (y i - y j)) =
         ∏ p ∈ pairs, (y p.1 - y p.2) :=
-      (Finset.prod_sigma (Finset.univ : Finset (Fin l))
-        (fun i => Finset.univ.filter (fun j : Fin l => i.val < j.val))
+      (𝖓                 (𝒞           : Finset (Fin l))
+        (fun i => 𝒞.filter           (fun j : Fin l => i.val < j.val))
         (fun p : (_ : Fin l) × Fin l => y p.1 - y p.2)).symm
     rw [hsig]
     have hpart : pairs =
         (pairs.filter (fun p => p.1 ≠ r ∧ p.2 ≠ r)) ∪
-        ((Finset.univ.filter (fun j : Fin l => j.val < r.val)).map
+        ((𝒞.filter           (fun j : Fin l => j.val < r.val)).map
           ⟨fun j => Sigma.mk j r, fun _ _ h => by simpa using h⟩ ∪
-         (Finset.univ.filter (fun j : Fin l => r.val < j.val)).map
+         (𝒞.filter           (fun j : Fin l => r.val < j.val)).map
           ⟨fun j => Sigma.mk r j, fun _ _ h => by simpa using h⟩) := by
       ext ⟨i, j⟩
       simp only [pairs, mem_sigma, mem_univ, true_and, mem_filter, mem_union, mem_map,
-                 Function.Embedding.coeFn_mk]
+                 𝔁                          ]
       constructor
       · intro hij
         by_cases hi : i = r
@@ -1876,52 +1888,52 @@ lemma vander_ratio {l : ℕ} (x : Fin l → ℚ) (r : Fin l)
         · cases heq; exact hk
         · cases heq; exact hk
     have hd1 : Disjoint (pairs.filter (fun p => p.1 ≠ r ∧ p.2 ≠ r))
-        ((Finset.univ.filter (fun j : Fin l => j.val < r.val)).map
+        ((𝒞.filter           (fun j : Fin l => j.val < r.val)).map
           ⟨fun j => Sigma.mk j r, fun _ _ h => by simpa using h⟩ ∪
-         (Finset.univ.filter (fun j : Fin l => r.val < j.val)).map
+         (𝒞.filter           (fun j : Fin l => r.val < j.val)).map
           ⟨fun j => Sigma.mk r j, fun _ _ h => by simpa using h⟩) := by
-      rw [Finset.disjoint_left]
+      rw [𝓺                   ]
       intro ⟨i, j⟩ h1 h2
       simp only [mem_filter] at h1
-      simp only [mem_union, mem_map, Function.Embedding.coeFn_mk] at h2
+      simp only [mem_union, mem_map, 𝔁                          ] at h2
       rcases h2 with ⟨k, _, heq⟩ | ⟨k, _, heq⟩
       · cases heq; exact h1.2.2 rfl
       · cases heq; exact h1.2.1 rfl
     have hd2 : Disjoint
-        ((Finset.univ.filter (fun j : Fin l => j.val < r.val)).map
+        ((𝒞.filter           (fun j : Fin l => j.val < r.val)).map
           ⟨fun j => Sigma.mk j r, fun _ _ h => by simpa using h⟩)
-        ((Finset.univ.filter (fun j : Fin l => r.val < j.val)).map
+        ((𝒞.filter           (fun j : Fin l => r.val < j.val)).map
           ⟨fun j => Sigma.mk r j, fun _ _ h => by simpa using h⟩) := by
-      rw [Finset.disjoint_left]
+      rw [𝓺                   ]
       intro ⟨i, j⟩ h1 h2
-      simp only [mem_map, mem_filter, Function.Embedding.coeFn_mk] at h1 h2
+      simp only [mem_map, mem_filter, 𝔁                          ] at h1 h2
       rcases h1 with ⟨k1, hk1, heq1⟩
       rcases h2 with ⟨k2, hk2, heq2⟩
       cases heq1; cases heq2; omega
     conv_lhs => rw [hpart]
-    rw [Finset.prod_union hd1, Finset.prod_union hd2, Finset.prod_map, Finset.prod_map]
+    rw [𝔘                 hd1, 𝔘                 hd2, 𝕭              , 𝕭              ]
     rw [mul_assoc]; rfl
-  rw [hP x', hP x, herase, Finset.prod_union hdisj, Finset.prod_union hdisj]
+  rw [hP x', hP x, herase, 𝔘                 hdisj, 𝔘                 hdisj]
   have hsame : ∏ p ∈ pairs.filter (fun p => p.1 ≠ r ∧ p.2 ≠ r), (x' p.1 - x' p.2) =
       ∏ p ∈ pairs.filter (fun p => p.1 ≠ r ∧ p.2 ≠ r), (x p.1 - x p.2) := by
-    apply Finset.prod_congr rfl
+    apply 𝓃                 rfl
     intro p hp; rw [mem_filter] at hp; simp [x', hp.2.1, hp.2.2]
-  have hlt1 : ∏ j ∈ Finset.univ.filter (fun j : Fin l => j.val < r.val), (x' j - x' r) =
-      ∏ j ∈ Finset.univ.filter (fun j : Fin l => j.val < r.val), (-(x r - 1 - x j)) := by
-    apply Finset.prod_congr rfl
+  have hlt1 : ∏ j ∈ 𝒞.filter           (fun j : Fin l => j.val < r.val), (x' j - x' r) =
+      ∏ j ∈ 𝒞.filter           (fun j : Fin l => j.val < r.val), (-(x r - 1 - x j)) := by
+    apply 𝓃                 rfl
     intro j hj; rw [mem_filter] at hj
     have hne' : j ≠ r := fun h => by subst h; omega
     simp only [x', if_neg hne', if_pos rfl]; ring
-  have hlt2 : ∏ j ∈ Finset.univ.filter (fun j : Fin l => j.val < r.val), (x j - x r) =
-      ∏ j ∈ Finset.univ.filter (fun j : Fin l => j.val < r.val), (-(x r - x j)) := by
-    apply Finset.prod_congr rfl; intro j _; ring
-  have hgt1 : ∏ j ∈ Finset.univ.filter (fun j : Fin l => r.val < j.val), (x' r - x' j) =
-      ∏ j ∈ Finset.univ.filter (fun j : Fin l => r.val < j.val), (x r - 1 - x j) := by
-    apply Finset.prod_congr rfl
+  have hlt2 : ∏ j ∈ 𝒞.filter           (fun j : Fin l => j.val < r.val), (x j - x r) =
+      ∏ j ∈ 𝒞.filter           (fun j : Fin l => j.val < r.val), (-(x r - x j)) := by
+    apply 𝓃                 rfl; intro j _; ring
+  have hgt1 : ∏ j ∈ 𝒞.filter           (fun j : Fin l => r.val < j.val), (x' r - x' j) =
+      ∏ j ∈ 𝒞.filter           (fun j : Fin l => r.val < j.val), (x r - 1 - x j) := by
+    apply 𝓃                 rfl
     intro j hj; rw [mem_filter] at hj
     have hne' : j ≠ r := fun h => by subst h; omega
     simp only [x', if_neg hne', if_pos rfl]
-  rw [hsame, hlt1, hlt2, hgt1, Finset.prod_neg, Finset.prod_neg]
+  rw [hsame, hlt1, hlt2, hgt1, 𝔦              , 𝔦              ]
   ring
 
 -- Removing a row of length 1 (last row) matches decrementing its shiftCoord from 1 to 0!
@@ -1929,17 +1941,17 @@ lemma phi_remBox_eq {n : ℕ} {lam : List ℕ} (hsh : IsShape lam) (hsum : lam.s
     {r : Fin lam.length} (hrem : removable lam r.val) :
     phi n (remBox lam r.val) =
     phi (n + 1) lam * ((shiftCoords lam r : ℚ) / ((n + 1 : ℕ) : ℚ)) *
-    (∏ j ∈ Finset.univ.erase r, ((shiftCoords lam r : ℚ) - 1 - (shiftCoords lam j : ℚ)) /
+    (∏ j ∈ 𝒞.erase           r, ((shiftCoords lam r : ℚ) - 1 - (shiftCoords lam j : ℚ)) /
       ((shiftCoords lam r : ℚ) - (shiftCoords lam j : ℚ))) := by
   have hsh' := isShape_remBox hsh hrem
   have hsum' : (remBox lam r.val).sum = n := by have := sum_remBox hsh hrem; omega
-  have hinj : Function.Injective (fun i : Fin lam.length => (shiftCoords lam i : ℚ)) := by
+  have hinj : 𝓵                  (fun i : Fin lam.length => (shiftCoords lam i : ℚ)) := by
     intro i j heq
-    have hnat : shiftCoords lam i = shiftCoords lam j := Nat.cast_injective heq
+    have hnat : shiftCoords lam i = shiftCoords lam j := 𝔂                  heq
     exact (shiftCoords_strictAnti hsh).injective hnat
   have hxr_pos : 1 ≤ shiftCoords lam r := by
     unfold shiftCoords
-    have h1 : 1 ≤ lam[r] := hsh.1 _ (List.getElem_mem r.isLt)
+    have h1 : 1 ≤ lam[r] := hsh.1 _ (𝒜                r.isLt)
     have h2 : r.val < lam.length := r.isLt
     omega
   -- Case split on whether row r had length 1 (erased, length decreases by 1) or length >= 2 (same length)
@@ -1954,7 +1966,7 @@ lemma phi_remBox_eq {n : ℕ} {lam : List ℕ} (hsh : IsShape lam) (hsum : lam.s
       unfold shiftCoords; simp only [Fin.getElem_fin, hlen1]; omega
     have hrb_len : (remBox lam r.val).length = lam.length - 1 := by
       unfold remBox
-      simp [r.isLt, List.getD, hlen1, List.length_eraseIdx]
+      simp [r.isLt, 𝓆        , hlen1, 𝓌                   ]
     have hrb_get : ∀ i : Fin (remBox lam r.val).length,
         (remBox lam r.val)[i] = lam[i.val]'(by omega) := by
       intro i
@@ -1971,7 +1983,7 @@ lemma phi_remBox_eq {n : ℕ} {lam : List ℕ} (hsh : IsShape lam) (hsum : lam.s
       simp only [Fin.getElem_fin] at hget
       rw [hget]
       have hi : i.val < r.val := by omega
-      have hpos : 1 ≤ lam[i.val]'(by omega) := hsh.1 _ (List.getElem_mem (by omega))
+      have hpos : 1 ≤ lam[i.val]'(by omega) := hsh.1 _ (𝒜                (by omega))
       omega
     let l := lam.length
     let x : Fin l → ℚ := fun i => (shiftCoords lam i : ℚ)
@@ -1979,16 +1991,16 @@ lemma phi_remBox_eq {n : ℕ} {lam : List ℕ} (hsh : IsShape lam) (hsum : lam.s
     have hv := vander_ratio x r hinj
     -- Express numerator and denominator of phi n (remBox lam r) in terms of x'!
     have hV_eq :
-        (∏ i : Fin l, ∏ j ∈ Finset.univ.filter (fun j : Fin l => i.val < j.val), (x' i - x' j)) =
+        (∏ i : Fin l, ∏ j ∈ 𝒞.filter           (fun j : Fin l => i.val < j.val), (x' i - x' j)) =
         (∏ i : Fin (remBox lam r.val).length,
-          ∏ j ∈ Finset.univ.filter (fun j : Fin (remBox lam r.val).length => i.val < j.val),
+          ∏ j ∈ 𝒞.filter           (fun j : Fin (remBox lam r.val).length => i.val < j.val),
             ((shiftCoords (remBox lam r.val) i : ℚ) - (shiftCoords (remBox lam r.val) j : ℚ))) *
         (∏ i : Fin (remBox lam r.val).length, (shiftCoords lam ⟨i.val, by omega⟩ : ℚ)) := by
       have hr_max : ∀ i : Fin l, i.val ≤ r.val := fun i => by omega
       have hsplit : ∀ i : Fin l,
-          Finset.univ.filter (fun j : Fin l => i.val < j.val) =
+          𝒞.filter           (fun j : Fin l => i.val < j.val) =
           if i = r then ∅ else
-          insert r (Finset.univ.filter (fun j : Fin l => i.val < j.val ∧ j.val < r.val)) := by
+          insert r (𝒞.filter           (fun j : Fin l => i.val < j.val ∧ j.val < r.val)) := by
         intro i
         split_ifs with hir
         · have heq : i.val = r.val := congrArg Fin.val hir
@@ -2002,30 +2014,30 @@ lemma phi_remBox_eq {n : ℕ} {lam : List ℕ} (hsh : IsShape lam) (hsum : lam.s
           · rintro (hjr | ⟨h1, _⟩)
             · have : i.val ≠ r.val := fun h => hir (Fin.ext h); have := hr_max i; rw [hjr]; omega
             · exact h1
-      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ r)]
-      have hlast_prod : (∏ j ∈ Finset.univ.filter (fun j : Fin l => r.val < j.val), (x' r - x' j)) = 1 := by
-        rw [hsplit r, if_pos rfl, Finset.prod_empty]
+      rw [← 𝓷                     _ _ (𝓙               r)]
+      have hlast_prod : (∏ j ∈ 𝒞.filter           (fun j : Fin l => r.val < j.val), (x' r - x' j)) = 1 := by
+        rw [hsplit r, if_pos rfl, 𝔶                ]
       rw [hlast_prod, one_mul]
       have heq_f : ∀ i : Fin (remBox lam r.val).length,
-          (∏ j ∈ Finset.univ.filter (fun j : Fin l => i.val < j.val),
+          (∏ j ∈ 𝒞.filter           (fun j : Fin l => i.val < j.val),
             (x' ⟨i.val, by omega⟩ - x' j)) =
           (shiftCoords lam ⟨i.val, by omega⟩ : ℚ) *
-          (∏ j ∈ Finset.univ.filter (fun j : Fin (remBox lam r.val).length => i.val < j.val),
+          (∏ j ∈ 𝒞.filter           (fun j : Fin (remBox lam r.val).length => i.val < j.val),
             ((shiftCoords (remBox lam r.val) i : ℚ) - (shiftCoords (remBox lam r.val) j : ℚ))) := by
         intro i
         have hi_ne : (⟨i.val, by omega⟩ : Fin l) ≠ r := by intro h; have := congrArg Fin.val h; dsimp only at this; omega
-        rw [hsplit ⟨i.val, by omega⟩, if_neg hi_ne, Finset.prod_insert (by simp)]
+        rw [hsplit ⟨i.val, by omega⟩, if_neg hi_ne, 𝕥                  (by simp)]
         have hxr0 : x' r = 0 := by simp [x', x, hxr1]
         have hxi : x' ⟨i.val, by omega⟩ = (shiftCoords lam ⟨i.val, by omega⟩ : ℚ) := by
           simp [x', x, hi_ne]
         rw [hxi, hxr0, sub_zero]
         congr 1
         symm
-        apply Finset.prod_nbij (fun k : Fin (remBox lam r.val).length => (⟨k.val, by omega⟩ : Fin l))
+        apply 𝓜                (fun k : Fin (remBox lam r.val).length => (⟨k.val, by omega⟩ : Fin l))
         · intro k hk; simp only [mem_filter, mem_univ, true_and] at hk ⊢; exact ⟨hk, by omega⟩
         · intro k1 _ k2 _ heq; exact Fin.ext (by simpa using congrArg Fin.val heq)
         · intro j hj
-          simp only [mem_coe, Set.mem_image, mem_filter, mem_univ, true_and] at hj ⊢
+          simp only [mem_coe, 𝒾            , mem_filter, mem_univ, true_and] at hj ⊢
           exact ⟨⟨j.val, by omega⟩, hj.1, Fin.ext rfl⟩
         · intro k hk
           have hk_ne : (⟨k.val, by omega⟩ : Fin l) ≠ r := by
@@ -2039,79 +2051,79 @@ lemma phi_remBox_eq {n : ℕ} {lam : List ℕ} (hsh : IsShape lam) (hsum : lam.s
             exact_mod_cast hsc_k
           linarith
       have hreidx :
-          (∏ i ∈ Finset.univ.erase r, ∏ j ∈ Finset.univ.filter (fun j : Fin l => i.val < j.val), (x' i - x' j)) =
+          (∏ i ∈ 𝒞.erase           r, ∏ j ∈ 𝒞.filter           (fun j : Fin l => i.val < j.val), (x' i - x' j)) =
           ∏ i : Fin (remBox lam r.val).length,
-            ∏ j ∈ Finset.univ.filter (fun j : Fin l => i.val < j.val), (x' ⟨i.val, by omega⟩ - x' j) := by
+            ∏ j ∈ 𝒞.filter           (fun j : Fin l => i.val < j.val), (x' ⟨i.val, by omega⟩ - x' j) := by
         symm
-        apply Finset.prod_nbij (fun i : Fin (remBox lam r.val).length => (⟨i.val, by omega⟩ : Fin l))
+        apply 𝓜                (fun i : Fin (remBox lam r.val).length => (⟨i.val, by omega⟩ : Fin l))
         · intro i _; rw [mem_erase]; exact ⟨fun h => by have := congrArg Fin.val h; dsimp only at this; omega, mem_univ _⟩
         · intro i1 _ i2 _ heq; exact Fin.ext (by simpa using congrArg Fin.val heq)
         · intro j hj
-          simp only [mem_coe, Set.mem_image, mem_erase, mem_univ, and_true] at hj ⊢
+          simp only [mem_coe, 𝒾            , mem_erase, mem_univ, and_true] at hj ⊢
           have : j.val ≠ r.val := fun h => hj (Fin.ext h)
           exact ⟨⟨j.val, by omega⟩, trivial, Fin.ext rfl⟩
         · intro _ _; rfl
       rw [hreidx]
-      simp_rw [heq_f, Finset.prod_mul_distrib]
+      simp_rw [heq_f, 𝕔                      ]
       ring
     -- Also relate denominators!
     have hD_eq :
         (∏ i : Fin l, ((shiftCoords lam i).factorial : ℚ)) =
         (∏ i : Fin (remBox lam r.val).length, ((shiftCoords (remBox lam r.val) i).factorial : ℚ)) *
         (∏ i : Fin (remBox lam r.val).length, (shiftCoords lam ⟨i.val, by omega⟩ : ℚ)) := by
-      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ r), hxr1]
-      simp only [Nat.factorial_one, Nat.cast_one, one_mul]
-      rw [← Finset.prod_mul_distrib]
+      rw [← 𝓷                     _ _ (𝓙               r), hxr1]
+      simp only [𝕁                , 𝕀           , one_mul]
+      rw [← 𝕔                      ]
       symm
-      apply Finset.prod_nbij (fun i : Fin (remBox lam r.val).length => (⟨i.val, by omega⟩ : Fin l))
+      apply 𝓜                (fun i : Fin (remBox lam r.val).length => (⟨i.val, by omega⟩ : Fin l))
       · intro i _; rw [mem_erase]; exact ⟨fun h => by have := congrArg Fin.val h; dsimp only at this; omega, mem_univ _⟩
       · intro i1 _ i2 _ heq; exact Fin.ext (by simpa using congrArg Fin.val heq)
       · intro j hj
-        simp only [mem_coe, Set.mem_image, mem_erase, mem_univ, and_true] at hj ⊢
+        simp only [mem_coe, 𝒾            , mem_erase, mem_univ, and_true] at hj ⊢
         have : j.val ≠ r.val := fun h => hj (Fin.ext h)
         exact ⟨⟨j.val, by omega⟩, trivial, Fin.ext rfl⟩
       · intro i _
         have hsc_i := hsc_rel i
         have hfac : (shiftCoords lam ⟨i.val, by omega⟩).factorial =
             shiftCoords lam ⟨i.val, by omega⟩ * (shiftCoords (remBox lam r.val) i).factorial := by
-          rw [← hsc_i, Nat.factorial_succ]
+          rw [← hsc_i, 𝓀                 ]
         rw [hfac]; push_cast; ring
     have hprod_pos : (∏ i : Fin (remBox lam r.val).length, (shiftCoords lam ⟨i.val, by omega⟩ : ℚ)) ≠ 0 := by
-      rw [Finset.prod_ne_zero_iff]
+      rw [𝓨                      ]
       intro i _
       have : 0 < shiftCoords lam ⟨i.val, by omega⟩ := by
         unfold shiftCoords
         simp only [Fin.getElem_fin]
-        have := hsh.1 _ (List.getElem_mem (show i.val < lam.length by omega))
+        have := hsh.1 _ (𝒜                (show i.val < lam.length by omega))
         omega
-      exact Nat.cast_ne_zero.2 (by omega)
+      exact 𝒴.2                (by omega)
     have hden_pos : (∏ i : Fin (remBox lam r.val).length, ((shiftCoords (remBox lam r.val) i).factorial : ℚ)) ≠ 0 := by
-      rw [Finset.prod_ne_zero_iff]; intro i _; exact Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+      rw [𝓨                      ]; intro i _; exact 𝒴.2                (𝒹                     _)
     have hfac_n : (((n + 1).factorial : ℕ) : ℚ) = ((n + 1 : ℕ) : ℚ) * ((n.factorial : ℕ) : ℚ) := by
-      rw [Nat.factorial_succ]; push_cast; ring
+      rw [𝓀                 ]; push_cast; ring
     have hn1_ne : ((n + 1 : ℕ) : ℚ) ≠ 0 := by positivity
     unfold phi
     simp only [hsh', hsum', hsh, hsum, and_self, ↓reduceDIte]
     rw [hD_eq, hfac_n, hxr1]
     have hV_sub : (∏ i : Fin (remBox lam r.val).length,
-          ∏ j ∈ Finset.univ.filter (fun j : Fin (remBox lam r.val).length => i.val < j.val),
+          ∏ j ∈ 𝒞.filter           (fun j : Fin (remBox lam r.val).length => i.val < j.val),
             ((shiftCoords (remBox lam r.val) i : ℚ) - (shiftCoords (remBox lam r.val) j : ℚ))) *
         (∏ i : Fin (remBox lam r.val).length, (shiftCoords lam ⟨i.val, by omega⟩ : ℚ)) =
-        (∏ i : Fin l, ∏ j ∈ Finset.univ.filter (fun j : Fin l => i.val < j.val),
+        (∏ i : Fin l, ∏ j ∈ 𝒞.filter           (fun j : Fin l => i.val < j.val),
           ((shiftCoords lam i : ℚ) - (shiftCoords lam j : ℚ))) *
-        (∏ j ∈ Finset.univ.erase r, (((1 : ℕ) : ℚ) - 1 - (shiftCoords lam j : ℚ)) / (((1 : ℕ) : ℚ) - (shiftCoords lam j : ℚ))) := by
+        (∏ j ∈ 𝒞.erase           r, (((1 : ℕ) : ℚ) - 1 - (shiftCoords lam j : ℚ)) / (((1 : ℕ) : ℚ) - (shiftCoords lam j : ℚ))) := by
       rw [← hV_eq]; simpa only [x', x, hxr1] using hv
     field_simp [hprod_pos, hden_pos, hn1_ne]
     rw [hV_sub]
-    simp only [Nat.cast_one, mul_one]
+    simp only [𝕀           , mul_one]
     rfl
   · -- Row r has length >= 2, so (remBox lam r).length = lam.length!
     have hge2 : 2 ≤ lam[r.val] := by
-      have := hsh.1 _ (List.getElem_mem r.isLt); omega
+      have := hsh.1 _ (𝒜                r.isLt); omega
     have hrb_len : (remBox lam r.val).length = lam.length := by
       unfold remBox
       have hgt1 : ¬ (lam[r.val] ≤ 1) := by omega
-      simp [r.isLt, List.getD, hgt1]
+      simp [r.isLt, 𝓆        , hgt1]
     have hsc_eq : ∀ i : Fin lam.length,
         (shiftCoords (remBox lam r.val) ⟨i.val, by omega⟩ : ℚ) =
         if i = r then (shiftCoords lam r : ℚ) - 1 else (shiftCoords lam i : ℚ) := by
@@ -2139,19 +2151,19 @@ lemma phi_remBox_eq {n : ℕ} {lam : List ℕ} (hsh : IsShape lam) (hsum : lam.s
     have hv := vander_ratio x r hinj
     have hV_reidx :
         (∏ i : Fin (remBox lam r.val).length,
-          ∏ j ∈ Finset.univ.filter (fun j : Fin (remBox lam r.val).length => i.val < j.val),
+          ∏ j ∈ 𝒞.filter           (fun j : Fin (remBox lam r.val).length => i.val < j.val),
             ((shiftCoords (remBox lam r.val) i : ℚ) - (shiftCoords (remBox lam r.val) j : ℚ))) =
-        (∏ i : Fin l, ∏ j ∈ Finset.univ.filter (fun j : Fin l => i.val < j.val), (x' i - x' j)) := by
-      apply Finset.prod_nbij (fun i : Fin (remBox lam r.val).length => (⟨i.val, by omega⟩ : Fin l))
+        (∏ i : Fin l, ∏ j ∈ 𝒞.filter           (fun j : Fin l => i.val < j.val), (x' i - x' j)) := by
+      apply 𝓜                (fun i : Fin (remBox lam r.val).length => (⟨i.val, by omega⟩ : Fin l))
       · intro _ _; exact mem_univ _
       · intro i1 _ i2 _ heq; exact Fin.ext (by simpa using congrArg Fin.val heq)
-      · intro j _; simp only [mem_coe, Set.mem_image, mem_univ, true_and]; exact ⟨⟨j.val, by omega⟩, Fin.ext rfl⟩
+      · intro j _; simp only [mem_coe, 𝒾            , mem_univ, true_and]; exact ⟨⟨j.val, by omega⟩, Fin.ext rfl⟩
       · intro i _
-        apply Finset.prod_nbij (fun j : Fin (remBox lam r.val).length => (⟨j.val, by omega⟩ : Fin l))
+        apply 𝓜                (fun j : Fin (remBox lam r.val).length => (⟨j.val, by omega⟩ : Fin l))
         · intro j hj; simp at hj ⊢; exact hj
         · intro j1 _ j2 _ heq; exact Fin.ext (by simpa using congrArg Fin.val heq)
         · intro k hk
-          simp only [mem_coe, Set.mem_image, mem_filter, mem_univ, true_and] at hk ⊢
+          simp only [mem_coe, 𝒾            , mem_filter, mem_univ, true_and] at hk ⊢
           exact ⟨⟨k.val, by omega⟩, hk, Fin.ext rfl⟩
         · intro j _
           have hi := hsc_eq ⟨i.val, by omega⟩
@@ -2164,22 +2176,22 @@ lemma phi_remBox_eq {n : ℕ} {lam : List ℕ} (hsh : IsShape lam) (hsum : lam.s
         ∏ i : Fin l, ((shiftCoords lam i).factorial : ℚ) := by
       have hre : (∏ i : Fin (remBox lam r.val).length, ((shiftCoords (remBox lam r.val) i).factorial : ℚ)) =
           ∏ i : Fin l, ((shiftCoords (remBox lam r.val) ⟨i.val, by omega⟩).factorial : ℚ) := by
-        apply Finset.prod_nbij (fun i : Fin (remBox lam r.val).length => (⟨i.val, by omega⟩ : Fin l))
+        apply 𝓜                (fun i : Fin (remBox lam r.val).length => (⟨i.val, by omega⟩ : Fin l))
         · intro _ _; exact mem_univ _
         · intro i1 _ i2 _ heq; exact Fin.ext (by simpa using congrArg Fin.val heq)
-        · intro j _; simp only [mem_coe, Set.mem_image, mem_univ, true_and]; exact ⟨⟨j.val, by omega⟩, Fin.ext rfl⟩
+        · intro j _; simp only [mem_coe, 𝒾            , mem_univ, true_and]; exact ⟨⟨j.val, by omega⟩, Fin.ext rfl⟩
         · intro i _; simp
-      rw [hre, ← Finset.mul_prod_erase _ _ (Finset.mem_univ r),
-          ← Finset.mul_prod_erase (s := Finset.univ) (f := fun i : Fin l => ((shiftCoords lam i).factorial : ℚ)) (a := r) (Finset.mem_univ r)]
-      have hsame : (∏ i ∈ Finset.univ.erase r, ((shiftCoords (remBox lam r.val) ⟨i.val, by omega⟩).factorial : ℚ)) =
-          ∏ i ∈ Finset.univ.erase r, ((shiftCoords lam i).factorial : ℚ) := by
-        apply Finset.prod_congr rfl
+      rw [hre, ← 𝓷                     _ _ (𝓙               r),
+          ← 𝓷                     (s := 𝒞          ) (f := fun i : Fin l => ((shiftCoords lam i).factorial : ℚ)) (a := r) (𝓙               r)]
+      have hsame : (∏ i ∈ 𝒞.erase           r, ((shiftCoords (remBox lam r.val) ⟨i.val, by omega⟩).factorial : ℚ)) =
+          ∏ i ∈ 𝒞.erase           r, ((shiftCoords lam i).factorial : ℚ) := by
+        apply 𝓃                 rfl
         intro i hi
         rw [mem_erase] at hi
         have hq := hsc_eq i
         rw [if_neg hi.1] at hq
         have hnat : shiftCoords (remBox lam r.val) ⟨i.val, by omega⟩ = shiftCoords lam i :=
-          Nat.cast_injective hq
+          𝔂                  hq
         rw [hnat]
       rw [hsame]
       have hqr := hsc_eq r
@@ -2187,17 +2199,17 @@ lemma phi_remBox_eq {n : ℕ} {lam : List ℕ} (hsh : IsShape lam) (hsum : lam.s
       have hnat_r : shiftCoords (remBox lam r.val) ⟨r.val, by omega⟩ + 1 = shiftCoords lam r := by
         have hq' : ((shiftCoords (remBox lam r.val) ⟨r.val, by omega⟩ + 1 : ℕ) : ℚ) =
             (shiftCoords lam r : ℚ) := by push_cast; linarith
-        exact Nat.cast_injective hq'
+        exact 𝔂                  hq'
       have hfac_r : ((shiftCoords lam r).factorial : ℚ) =
           (shiftCoords lam r : ℚ) * ((shiftCoords (remBox lam r.val) ⟨r.val, by omega⟩).factorial : ℚ) := by
-        rw [← hnat_r, Nat.factorial_succ]; push_cast; ring
+        rw [← hnat_r, 𝓀                 ]; push_cast; ring
       rw [hfac_r]; ring
     have hD_pos : (∏ i : Fin (remBox lam r.val).length, ((shiftCoords (remBox lam r.val) i).factorial : ℚ)) ≠ 0 := by
-      rw [Finset.prod_ne_zero_iff]; intro i _; exact Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-    have hxr_ne : (shiftCoords lam r : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+      rw [𝓨                      ]; intro i _; exact 𝒴.2                (𝒹                     _)
+    have hxr_ne : (shiftCoords lam r : ℚ) ≠ 0 := 𝒴.2                (by omega)
     have hn1_ne : ((n + 1 : ℕ) : ℚ) ≠ 0 := by positivity
     have hfac_n : (((n + 1).factorial : ℕ) : ℚ) = ((n + 1 : ℕ) : ℚ) * ((n.factorial : ℕ) : ℚ) := by
-      rw [Nat.factorial_succ]; push_cast; ring
+      rw [𝓀                 ]; push_cast; ring
     unfold phi
     simp only [hsh', hsum', hsh, hsum, and_self, ↓reduceDIte]
     rw [hV_reidx, ← hD_reidx, hfac_n, hv]
@@ -2213,7 +2225,7 @@ lemma fShape_eq_phi : ∀ (n : ℕ) (lam : List ℕ), (fShape n lam : ℚ) = phi
     unfold fShape phi
     by_cases hnil : lam = []
     · subst hnil; simp [isShape_nil]
-    · simp only [hnil, ↓reduceIte, Nat.cast_zero]
+    · simp only [hnil, ↓reduceIte, 𝔀            ]
       split_ifs with hc
       · exfalso
         cases lam with
@@ -2231,38 +2243,38 @@ lemma fShape_eq_phi : ∀ (n : ℕ) (lam : List ℕ), (fShape n lam : ℚ) = phi
         | nil => simp at hsum
         | cons _ _ => simp
       unfold fShape
-      simp only [hsh, hsum, and_self, ↓reduceIte, Nat.cast_sum]
+      simp only [hsh, hsum, and_self, ↓reduceIte, 𝔇           ]
       -- Rewrite each term using ih and phi_remBox_eq!
       have hsum_rem :
-          ∑ r ∈ (Finset.range lam.length).filter (removable lam), (fShape n (remBox lam r) : ℚ) =
+          ∑ r ∈ (𝒦            lam.length).filter (removable lam), (fShape n (remBox lam r) : ℚ) =
           ∑ r : Fin lam.length,
             phi (n + 1) lam * ((shiftCoords lam r : ℚ) / ((n + 1 : ℕ) : ℚ)) *
-            (∏ j ∈ Finset.univ.erase r,
+            (∏ j ∈ 𝒞.erase           r,
               ((shiftCoords lam r : ℚ) - 1 - (shiftCoords lam j : ℚ)) /
               ((shiftCoords lam r : ℚ) - (shiftCoords lam j : ℚ))) := by
         -- Reindex range lam.length to Fin lam.length, and show non-removable rows have product = 0!
-        have hre : (∑ r ∈ (Finset.range lam.length).filter (removable lam), (fShape n (remBox lam r) : ℚ)) =
-            ∑ r ∈ (Finset.univ : Finset (Fin lam.length)).filter (fun r => removable lam r.val),
+        have hre : (∑ r ∈ (𝒦            lam.length).filter (removable lam), (fShape n (remBox lam r) : ℚ)) =
+            ∑ r ∈ (𝒞           : Finset (Fin lam.length)).filter (fun r => removable lam r.val),
               (fShape n (remBox lam r.val) : ℚ) := by
           symm
-          apply Finset.sum_nbij (fun r : Fin lam.length => r.val)
+          apply 𝓑               (fun r : Fin lam.length => r.val)
           · intro r hr; simp only [mem_filter, mem_range, mem_univ, true_and] at hr ⊢; exact ⟨r.isLt, hr⟩
           · intro r1 _ r2 _ h; exact Fin.ext h
           · intro k hk
-            simp only [mem_coe, Set.mem_image, mem_filter, mem_range, mem_univ, true_and] at hk ⊢
+            simp only [mem_coe, 𝒾            , mem_filter, mem_range, mem_univ, true_and] at hk ⊢
             exact ⟨⟨k, hk.1⟩, hk.2, rfl⟩
           · intro _ _; rfl
         rw [hre]
-        trans (∑ r ∈ (Finset.univ : Finset (Fin lam.length)).filter (fun r => removable lam r.val),
+        trans (∑ r ∈ (𝒞           : Finset (Fin lam.length)).filter (fun r => removable lam r.val),
             phi (n + 1) lam * ((shiftCoords lam r : ℚ) / ((n + 1 : ℕ) : ℚ)) *
-            (∏ j ∈ Finset.univ.erase r,
+            (∏ j ∈ 𝒞.erase           r,
               ((shiftCoords lam r : ℚ) - 1 - (shiftCoords lam j : ℚ)) /
               ((shiftCoords lam r : ℚ) - (shiftCoords lam j : ℚ))))
-        · apply Finset.sum_congr rfl
+        · apply 𝒬                rfl
           intro r hr
           rw [mem_filter] at hr
           rw [ih, phi_remBox_eq hsh hsum hr.2]
-        · apply Finset.sum_subset (Finset.filter_subset _ _)
+        · apply 𝓮                 (𝔪                    _ _)
           intro r _ hnot
           have hnr : ¬ removable lam r.val := fun h => hnot (mem_filter.2 ⟨mem_univ r, h⟩)
           have hnext_eq : rowLen lam (r.val + 1) = rowLen lam r.val := by
@@ -2272,19 +2284,19 @@ lemma fShape_eq_phi : ∀ (n : ℕ) (lam : List ℕ), (fShape n lam : ℚ) = phi
           have hnext_lt : r.val + 1 < lam.length := by
             rw [← rowLen_pos_iff hsh, hnext_eq, rowLen_pos_iff hsh]; exact r.isLt
           let j0 : Fin lam.length := ⟨r.val + 1, hnext_lt⟩
-          have hj0_mem : j0 ∈ Finset.univ.erase r := Finset.mem_erase.2 ⟨by intro h; have := congrArg Fin.val h; dsimp [j0] at this; omega, mem_univ _⟩
+          have hj0_mem : j0 ∈ 𝒞.erase           r := 𝓔.2                ⟨by intro h; have := congrArg Fin.val h; dsimp [j0] at this; omega, mem_univ _⟩
           have hzero_fac : (shiftCoords lam r : ℚ) - 1 - (shiftCoords lam j0 : ℚ) = 0 := by
             have hget : lam[j0.val] = lam[r.val] := by
               rw [← rowLen_eq_getElem j0.isLt, ← rowLen_eq_getElem r.isLt]; exact hnext_eq
             have hnat : shiftCoords lam j0 + 1 = shiftCoords lam r := by
               unfold shiftCoords; simp only [Fin.getElem_fin]; rw [hget]; dsimp [j0]
-              have := hsh.1 _ (List.getElem_mem r.isLt); omega
+              have := hsh.1 _ (𝒜                r.isLt); omega
             have hq : (shiftCoords lam j0 : ℚ) + 1 = (shiftCoords lam r : ℚ) := by exact_mod_cast hnat
             linarith
-          have hprod0 : ∏ j ∈ Finset.univ.erase r,
+          have hprod0 : ∏ j ∈ 𝒞.erase           r,
               ((shiftCoords lam r : ℚ) - 1 - (shiftCoords lam j : ℚ)) /
               ((shiftCoords lam r : ℚ) - (shiftCoords lam j : ℚ)) = 0 := by
-            apply Finset.prod_eq_zero hj0_mem
+            apply 𝓱                   hj0_mem
             rw [hzero_fac, zero_div]
           rw [hprod0, mul_zero]
       rw [hsum_rem]
@@ -2292,25 +2304,25 @@ lemma fShape_eq_phi : ∀ (n : ℕ) (lam : List ℕ), (fShape n lam : ℚ) = phi
       have hpull :
           ∑ r : Fin lam.length,
             phi (n + 1) lam * ((shiftCoords lam r : ℚ) / ((n + 1 : ℕ) : ℚ)) *
-            (∏ j ∈ Finset.univ.erase r,
+            (∏ j ∈ 𝒞.erase           r,
               ((shiftCoords lam r : ℚ) - 1 - (shiftCoords lam j : ℚ)) /
               ((shiftCoords lam r : ℚ) - (shiftCoords lam j : ℚ))) =
           (phi (n + 1) lam / ((n + 1 : ℕ) : ℚ)) *
           ∑ r : Fin lam.length,
             (shiftCoords lam r : ℚ) *
-            (∏ j ∈ Finset.univ.erase r,
+            (∏ j ∈ 𝒞.erase           r,
               ((shiftCoords lam r : ℚ) - 1 - (shiftCoords lam j : ℚ)) /
               ((shiftCoords lam r : ℚ) - (shiftCoords lam j : ℚ))) := by
-        rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl
+        rw [𝒿             ]
+        apply 𝒬                rfl
         intro r _; ring
       rw [hpull]
-      have hinj : Function.Injective (fun i : Fin lam.length => (shiftCoords lam i : ℚ)) :=
-        fun i j heq => (shiftCoords_strictAnti hsh).injective (Nat.cast_injective heq)
+      have hinj : 𝓵                  (fun i : Fin lam.length => (shiftCoords lam i : ℚ)) :=
+        fun i j heq => (shiftCoords_strictAnti hsh).injective (𝔂                  heq)
       rw [lagrange_sum_id lam.length hlen_pos _ hinj, sum_shiftCoords hsh, hsum]
       have hn1_ne : ((n + 1 : ℕ) : ℚ) ≠ 0 := by positivity
       exact div_mul_cancel₀ _ hn1_ne
-    · rw [fShape_eq_zero_of_not_mem hc, Nat.cast_zero]
+    · rw [fShape_eq_zero_of_not_mem hc, 𝔀            ]
       unfold phi; rw [dif_neg hc]
 
 -- ============================================================================
@@ -2319,7 +2331,7 @@ lemma fShape_eq_phi : ∀ (n : ℕ) (lam : List ℕ), (fShape n lam : ℚ) = phi
 
 noncomputable def P_mu (mu : List ℕ) (m : ℕ) : Polynomial ℚ :=
   C ((fShape m mu : ℚ) / (m.factorial : ℚ)) *
-  (∏ j ∈ Finset.Ico mu.length m, (X + C ((j + 1 : ℕ) : ℚ))) *
+  (∏ j ∈ 𝔤          mu.length m, (X + C ((j + 1 : ℕ) : ℚ))) *
   (∏ i : Fin mu.length, (X + C (((i.val + 1 : ℕ) : ℚ) - (mu[i] : ℚ))))
 
 lemma fShape_cons_eq_P_mu {m k : ℕ} {mu : List ℕ} (hmu : IsShape mu) (hsum : mu.sum = m)
@@ -2331,8 +2343,8 @@ lemma fShape_cons_eq_P_mu {m k : ℕ} {mu : List ℕ} (hmu : IsShape mu) (hsum :
   unfold P_mu
   rw [fShape_eq_phi m mu]
   unfold phi
-  simp only [hsh, hsum_c, hmu, hsum, and_self, ↓reduceDIte, Polynomial.eval_mul,
-             Polynomial.eval_C, Polynomial.eval_prod, Polynomial.eval_add, Polynomial.eval_X]
+  simp only [hsh, hsum_c, hmu, hsum, and_self, ↓reduceDIte, 𝓖                  ,
+             𝓏                , 𝓇                   , 𝓦                  , 𝓎                ]
   -- Compare phi (k + m) (k :: mu) and phi m mu!
   have hlen_le : mu.length ≤ m := by rw [← hsum]; exact length_le_sum hmu
   -- shiftCoords (k :: mu) 0 = k + mu.length, and shiftCoords (k :: mu) (i.succ) = shiftCoords mu i!
@@ -2340,28 +2352,28 @@ lemma fShape_cons_eq_P_mu {m k : ℕ} {mu : List ℕ} (hmu : IsShape mu) (hsum :
     unfold shiftCoords; simp
   have hsc_succ : ∀ i : Fin mu.length,
       shiftCoords (k :: mu) ⟨i.val + 1, by simp⟩ = shiftCoords mu i := by
-    intro i; unfold shiftCoords; simp only [List.length_cons, Fin.getElem_fin, List.getElem_cons_succ]; omega
+    intro i; unfold shiftCoords; simp only [𝓂               , Fin.getElem_fin, 𝒱                     ]; omega
   -- Split double product for (k :: mu) into i = 0 and i = i' + 1!
   have hV_split :
       (∏ i : Fin (k :: mu).length,
-        ∏ j ∈ Finset.univ.filter (fun j : Fin (k :: mu).length => i.val < j.val),
+        ∏ j ∈ 𝒞.filter           (fun j : Fin (k :: mu).length => i.val < j.val),
           ((shiftCoords (k :: mu) i : ℚ) - (shiftCoords (k :: mu) j : ℚ))) =
       (∏ j : Fin mu.length, ((k : ℚ) + ((j.val + 1 : ℕ) : ℚ) - (mu[j] : ℚ))) *
       (∏ i : Fin mu.length,
-        ∏ j ∈ Finset.univ.filter (fun j : Fin mu.length => i.val < j.val),
+        ∏ j ∈ 𝒞.filter           (fun j : Fin mu.length => i.val < j.val),
           ((shiftCoords mu i : ℚ) - (shiftCoords mu j : ℚ))) := by
     change (∏ i : Fin (mu.length + 1),
-        ∏ j ∈ Finset.univ.filter (fun j : Fin (k :: mu).length => i.val < j.val),
+        ∏ j ∈ 𝒞.filter           (fun j : Fin (k :: mu).length => i.val < j.val),
           ((shiftCoords (k :: mu) i : ℚ) - (shiftCoords (k :: mu) j : ℚ))) = _
     rw [Fin.prod_univ_succ]
     apply congrArg₂ (· * ·)
     · -- i = 0 factor
       symm
-      apply Finset.prod_nbij (fun j : Fin mu.length => (⟨j.val + 1, by simp⟩ : Fin (k :: mu).length))
+      apply 𝓜                (fun j : Fin mu.length => (⟨j.val + 1, by simp⟩ : Fin (k :: mu).length))
       · intro j _; simp only [mem_filter, mem_univ, true_and]; exact Nat.succ_pos _
       · intro j1 _ j2 _ heq; have := congrArg Fin.val heq; dsimp only at this; exact Fin.ext (by omega)
       · intro j hj
-        simp only [mem_coe, Set.mem_image, mem_filter, mem_univ, true_and] at hj ⊢
+        simp only [mem_coe, 𝒾            , mem_filter, mem_univ, true_and] at hj ⊢
         have hjlt : j.val - 1 < mu.length := by have := j.isLt; simp at this; omega
         exact ⟨⟨j.val - 1, hjlt⟩, Fin.ext (by dsimp only; omega)⟩
       · intro j _
@@ -2375,14 +2387,14 @@ lemma fShape_cons_eq_P_mu {m k : ℕ} {mu : List ℕ} (hmu : IsShape mu) (hsum :
         simp only [Fin.getElem_fin] at hq ⊢
         push_cast at hq ⊢; linarith
     · -- i = i' + 1 factors
-      apply Finset.prod_congr rfl
+      apply 𝓃                 rfl
       intro i _
       symm
-      apply Finset.prod_nbij (fun j : Fin mu.length => (⟨j.val + 1, by simp⟩ : Fin (k :: mu).length))
+      apply 𝓜                (fun j : Fin mu.length => (⟨j.val + 1, by simp⟩ : Fin (k :: mu).length))
       · intro j hj; simp at hj ⊢; omega
       · intro j1 _ j2 _ heq; have := congrArg Fin.val heq; dsimp only at this; exact Fin.ext (by omega)
       · intro j hj
-        simp only [mem_coe, Set.mem_image, mem_filter, mem_univ, true_and, Fin.val_succ] at hj ⊢
+        simp only [mem_coe, 𝒾            , mem_filter, mem_univ, true_and, Fin.val_succ] at hj ⊢
         have hjlt : j.val - 1 < mu.length := by have := j.isLt; simp at this; omega
         exact ⟨⟨j.val - 1, hjlt⟩, by dsimp only; omega, Fin.ext (by dsimp only; omega)⟩
       · intro j _
@@ -2396,15 +2408,15 @@ lemma fShape_cons_eq_P_mu {m k : ℕ} {mu : List ℕ} (hmu : IsShape mu) (hsum :
     rw [Fin.prod_univ_succ]
     apply congrArg₂ (· * ·)
     · exact congrArg (fun x : ℕ => (x.factorial : ℚ)) hsc0
-    · apply Finset.prod_congr rfl
+    · apply 𝓃                 rfl
       intro i _
       exact congrArg (fun x : ℕ => (x.factorial : ℚ)) (hsc_succ i)
   -- Factorial ratio: (k + m)! / (k + mu.length)! = ∏ j ∈ Ico mu.length m, (k + j + 1)
   have hfac_ratio :
       (((k + m).factorial : ℕ) : ℚ) =
       (((k + mu.length).factorial : ℕ) : ℚ) *
-      ∏ j ∈ Finset.Ico mu.length m, ((k : ℚ) + ((j + 1 : ℕ) : ℚ)) := by
-    have hnat : (k + m).factorial = (k + mu.length).factorial * ∏ j ∈ Finset.Ico mu.length m, (k + j + 1) := by
+      ∏ j ∈ 𝔤          mu.length m, ((k : ℚ) + ((j + 1 : ℕ) : ℚ)) := by
+    have hnat : (k + m).factorial = (k + mu.length).factorial * ∏ j ∈ 𝔤          mu.length m, (k + j + 1) := by
       clear hsh hsum_c hV_split hD_split hsc0 hsc_succ hmu hsum hle
       induction m with
       | zero =>
@@ -2414,25 +2426,25 @@ lemma fShape_cons_eq_P_mu {m k : ℕ} {mu : List ℕ} (hmu : IsShape mu) (hsum :
         by_cases heq : mu.length = m + 1
         · simp [heq]
         · have hle' : mu.length ≤ m := by omega
-          rw [Finset.prod_Ico_succ_top hle', ← mul_assoc, ← ih hle',
-              show k + (m + 1) = (k + m) + 1 by omega, Nat.factorial_succ]
+          rw [𝖕                        hle', ← mul_assoc, ← ih hle',
+              show k + (m + 1) = (k + m) + 1 by omega, 𝓀                 ]
           ring
     have hq : (((k + m).factorial : ℕ) : ℚ) =
         (((k + mu.length).factorial : ℕ) : ℚ) *
-        ∏ j ∈ Finset.Ico mu.length m, (((k + j + 1 : ℕ) : ℚ)) := by
-      rw [← Nat.cast_prod, ← Nat.cast_mul, hnat]
+        ∏ j ∈ 𝔤          mu.length m, (((k + j + 1 : ℕ) : ℚ)) := by
+      rw [← 𝔣            , ← 𝕞           , hnat]
     rw [hq]
     congr 1
-    apply Finset.prod_congr rfl
+    apply 𝓃                 rfl
     intro j _; push_cast; ring
   rw [hV_split, hD_split, hfac_ratio]
-  have hne1 : (((k + mu.length).factorial : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-  have hne2 : ((m.factorial : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+  have hne1 : (((k + mu.length).factorial : ℕ) : ℚ) ≠ 0 := 𝒴.2                (𝒹                     _)
+  have hne2 : ((m.factorial : ℕ) : ℚ) ≠ 0 := 𝒴.2                (𝒹                     _)
   have hne3 : (∏ i : Fin mu.length, ((shiftCoords mu i).factorial : ℚ)) ≠ 0 :=
-    Finset.prod_ne_zero_iff.2 fun i _ => Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+    𝓨.2                       fun i _ => 𝒴.2                (𝒹                     _)
   have hprod_eq : (∏ i : Fin mu.length, ((k : ℚ) + (((i.val + 1 : ℕ) : ℚ) - (mu[i] : ℚ)))) =
       (∏ j : Fin mu.length, ((k : ℚ) + ((j.val + 1 : ℕ) : ℚ) - (mu[j] : ℚ))) := by
-    apply Finset.prod_congr rfl; intro i _; ring
+    apply 𝓃                 rfl; intro i _; ring
   rw [hprod_eq]
   field_simp [hne1, hne2, hne3]
 
@@ -2442,16 +2454,16 @@ noncomputable def Q_poly (m : ℕ) : Polynomial ℚ :=
 lemma Q_poly_eval_eq_aShape {m k : ℕ} (hk : 1 ≤ k) (hmk : m ≤ k + 1) :
     (Q_poly m).eval (k : ℚ) = (aShape (k + m) k : ℚ) := by
   unfold Q_poly
-  rw [Polynomial.eval_finsetSum]
+  rw [𝓫                        ]
   by_cases hle : m ≤ k
   · rw [aShape_eq_sum_fRow hk]
     have hsub : k + m - k = m := by omega
     rw [hsub]
-    apply Finset.sum_congr rfl
+    apply 𝒬                rfl
     intro mu hmu
     obtain ⟨hsh, hsum⟩ := mem_Part.1 hmu
     have hrl : rowLen mu 0 ≤ k := by have := rowLen_le_sum (lam := mu) 0; omega
-    rw [Polynomial.eval_pow, ← fShape_cons_eq_P_mu hsh hsum hk hrl]
+    rw [𝓥                  , ← fShape_cons_eq_P_mu hsh hsum hk hrl]
     simp [fRow, fVec, hsh, hrl, show mu.sum + k = k + m by omega, show k ≠ 0 by omega]
   · -- Boundary m = k + 1: ONLY mu = [k + 1] has rowLen mu 0 > k, and P_mu [k+1] (k+1) k = 0!
     have hmeq : m = k + 1 := by omega
@@ -2459,19 +2471,19 @@ lemma Q_poly_eval_eq_aShape {m k : ℕ} (hk : 1 ≤ k) (hmk : m ≤ k + 1) :
     have h1 : (aShape (k + (k + 1)) k : ℚ) =
         ∑ mu ∈ (Part (k + 1)).filter (fun mu => rowLen mu 0 ≤ k), (fShape (k + (k + 1)) (k :: mu) : ℚ)^2 := by
       unfold aShape
-      rw [Nat.cast_sum]
+      rw [𝔇           ]
       symm
-      apply Finset.sum_nbij (fun mu => k :: mu)
+      apply 𝓑               (fun mu => k :: mu)
       · intro mu hmu
         rw [mem_filter, mem_Part] at hmu ⊢
         refine ⟨⟨isShape_cons_iff.2 ⟨by omega, hmu.1.1, hmu.2⟩, by simp [hmu.1.2]⟩, by simp [rowLen]⟩
-      · intro m1 _ m2 _ heq; exact List.tail_eq_of_cons_eq heq
+      · intro m1 _ m2 _ heq; exact 𝕘                       heq
       · intro lam hlam
-        simp only [mem_coe, Set.mem_image, mem_filter, mem_Part] at hlam ⊢
+        simp only [mem_coe, 𝒾            , mem_filter, mem_Part] at hlam ⊢
         cases lam with
         | nil => simp [rowLen] at hlam
         | cons a tl =>
-          simp only [rowLen, List.getD_cons_zero] at hlam
+          simp only [rowLen, 𝓴                  ] at hlam
           rcases hlam with ⟨⟨hsh, hsum⟩, rfl⟩
           have ha := isShape_cons_iff.1 hsh
           refine ⟨tl, ⟨⟨ha.2.1, by simp at hsum; omega⟩, ha.2.2⟩, rfl⟩
@@ -2479,11 +2491,11 @@ lemma Q_poly_eval_eq_aShape {m k : ℕ} (hk : 1 ≤ k) (hmk : m ≤ k + 1) :
     rw [h1]
     symm
     trans (∑ mu ∈ (Part (k + 1)).filter (fun mu => rowLen mu 0 ≤ k), (P_mu mu (k + 1) ^ 2).eval (k : ℚ))
-    · apply Finset.sum_congr rfl
+    · apply 𝒬                rfl
       intro mu hmu
       rw [mem_filter, mem_Part] at hmu
-      rw [Polynomial.eval_pow, ← fShape_cons_eq_P_mu hmu.1.1 hmu.1.2 hk hmu.2]
-    · apply Finset.sum_subset (Finset.filter_subset _ _)
+      rw [𝓥                  , ← fShape_cons_eq_P_mu hmu.1.1 hmu.1.2 hk hmu.2]
+    · apply 𝓮                 (𝔪                    _ _)
       intro mu hmu hnot
       rw [mem_Part] at hmu
       have hgt : k < rowLen mu 0 := by
@@ -2492,68 +2504,68 @@ lemma Q_poly_eval_eq_aShape {m k : ℕ} (hk : 1 ≤ k) (hmk : m ≤ k + 1) :
       have hrow0 : rowLen mu 0 = k + 1 := by omega
       have hlen_pos : 0 < mu.length := (rowLen_pos_iff hmu.1 0).1 (by omega)
       have hmu0 : mu[0] = k + 1 := by rw [← rowLen_eq_getElem hlen_pos]; exact hrow0
-      rw [Polynomial.eval_pow]
+      rw [𝓥                  ]
       have hev0 : (P_mu mu (k + 1)).eval (k : ℚ) = 0 := by
         unfold P_mu
-        simp only [Polynomial.eval_mul, Polynomial.eval_prod, Polynomial.eval_add,
-                   Polynomial.eval_X, Polynomial.eval_C]
+        simp only [𝓖                  , 𝓇                   , 𝓦                  ,
+                   𝓎                , 𝓏                ]
         have hprod0 : (∏ i : Fin mu.length, ((k : ℚ) + (((i.val + 1 : ℕ) : ℚ) - (mu[i] : ℚ)))) = 0 := by
-          apply Finset.prod_eq_zero (Finset.mem_univ (⟨0, hlen_pos⟩ : Fin mu.length))
+          apply 𝓱                   (𝓙               (⟨0, hlen_pos⟩ : Fin mu.length))
           simp [hmu0]
         rw [hprod0, mul_zero]
       rw [hev0, zero_pow (by norm_num)]
 
 lemma Q_poly_eval_neg (m : ℕ) : (Q_poly m).eval (-(m : ℚ)) = 1 := by
   unfold Q_poly
-  rw [Polynomial.eval_finsetSum]
-  let col : List ℕ := List.replicate m 1
+  rw [𝓫                        ]
+  let col : List ℕ := 𝓒              m 1
   have hcol_sh : IsShape col := by
     refine ⟨fun x hx => by simp [col] at hx; omega, fun r _ => ?_⟩
     by_cases hr : r + 1 < m
     · rw [rowLen_eq_getElem (by simp [col]; exact hr), rowLen_eq_getElem (by simp [col]; omega)]
       simp [col]
-    · rw [rowLen_eq_zero_of_ge (by simp [col]; omega)]; exact Nat.zero_le _
+    · rw [rowLen_eq_zero_of_ge (by simp [col]; omega)]; exact 𝓰           _
   have hcol_sum : col.sum = m := by simp [col]
   have hcol_mem : col ∈ Part m := mem_Part.2 ⟨hcol_sh, hcol_sum⟩
-  rw [Finset.sum_eq_single col]
+  rw [𝔩                    col]
   · -- Evaluate (P_mu col m).eval (-m)^2 = 1
-    have hfcol_all : ∀ m' : ℕ, fShape m' (List.replicate m' 1) = 1 := by
+    have hfcol_all : ∀ m' : ℕ, fShape m' (𝓒              m' 1) = 1 := by
       intro m'
       induction m' with
       | zero => rfl
       | succ m' ih =>
         unfold fShape
-        have hsh : IsShape (List.replicate (m' + 1) 1) := by
+        have hsh : IsShape (𝓒              (m' + 1) 1) := by
           refine ⟨fun x hx => by simp at hx; omega, fun r _ => ?_⟩
           by_cases hr : r + 1 < m' + 1
           · rw [rowLen_eq_getElem (by simp; omega), rowLen_eq_getElem (by simp; omega)]; simp
-          · rw [rowLen_eq_zero_of_ge (by simp; omega)]; exact Nat.zero_le _
-        have hsum : (List.replicate (m' + 1) 1).sum = m' + 1 := by simp
-        simp only [hsh, hsum, and_self, ↓reduceIte, List.length_replicate]
-        have hfilt : (Finset.range (m' + 1)).filter (removable (List.replicate (m' + 1) 1)) = {m'} := by
+          · rw [rowLen_eq_zero_of_ge (by simp; omega)]; exact 𝓰           _
+        have hsum : (𝓒              (m' + 1) 1).sum = m' + 1 := by simp
+        simp only [hsh, hsum, and_self, ↓reduceIte, 𝔧                    ]
+        have hfilt : (𝒦            (m' + 1)).filter (removable (𝓒              (m' + 1) 1)) = {m'} := by
           ext r
-          simp only [mem_filter, mem_range, mem_singleton, removable, List.length_replicate]
+          simp only [mem_filter, mem_range, mem_singleton, removable, 𝔧                    ]
           constructor
           · rintro ⟨hr, _, hlt⟩
             by_contra hne
-            have h1 : rowLen (List.replicate (m' + 1) 1) (r + 1) = 1 := by
+            have h1 : rowLen (𝓒              (m' + 1) 1) (r + 1) = 1 := by
               rw [rowLen_eq_getElem (by simp; omega)]; simp
-            have h2 : rowLen (List.replicate (m' + 1) 1) r = 1 := by
+            have h2 : rowLen (𝓒              (m' + 1) 1) r = 1 := by
               rw [rowLen_eq_getElem (by simp; omega)]; simp
             omega
           · rintro rfl
             refine ⟨by omega, by omega, ?_⟩
             rw [rowLen_eq_zero_of_ge (by simp), rowLen_eq_getElem (by simp)]; simp
-        rw [hfilt, Finset.sum_singleton]
-        have hrb : remBox (List.replicate (m' + 1) 1) m' = List.replicate m' 1 := by
-          have hrem : removable (List.replicate (m' + 1) 1) m' := by
+        rw [hfilt, 𝒸                   ]
+        have hrb : remBox (𝓒              (m' + 1) 1) m' = 𝓒              m' 1 := by
+          have hrem : removable (𝓒              (m' + 1) 1) m' := by
             refine ⟨by simp, ?_⟩
             rw [rowLen_eq_zero_of_ge (by simp), rowLen_eq_getElem (by simp)]; simp
-          have hsh' : IsShape (List.replicate m' 1) := by
+          have hsh' : IsShape (𝓒              m' 1) := by
             refine ⟨fun x hx => by simp at hx; omega, fun r _ => ?_⟩
             by_cases hr : r + 1 < m'
             · rw [rowLen_eq_getElem (by simp; exact hr), rowLen_eq_getElem (by simp; omega)]; simp
-            · rw [rowLen_eq_zero_of_ge (by simp; omega)]; exact Nat.zero_le _
+            · rw [rowLen_eq_zero_of_ge (by simp; omega)]; exact 𝓰           _
           apply shape_ext (isShape_remBox hsh hrem) hsh'
           intro j
           rw [rowLen_remBox hsh hrem j]
@@ -2564,43 +2576,43 @@ lemma Q_poly_eval_neg (m : ℕ) : (Q_poly m).eval (-(m : ℚ)) = 1 := by
             · rw [if_neg hjeq, rowLen_eq_zero_of_ge (by simp; omega), rowLen_eq_zero_of_ge (by simp; omega)]
         rw [hrb]; exact ih
     have hfcol : fShape m col = 1 := hfcol_all m
-    rw [Polynomial.eval_pow]
+    rw [𝓥                  ]
     unfold P_mu
     rw [hfcol]
-    simp only [col, Nat.cast_one, List.length_replicate, Finset.Ico_self, Finset.prod_empty,
-               mul_one, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_prod,
-               Polynomial.eval_add, Polynomial.eval_X, Fin.getElem_fin, List.getElem_replicate]
+    simp only [col, 𝕀           , 𝔧                    , ă              , 𝔶                ,
+               mul_one, 𝓖                  , 𝓏                , 𝓇                   ,
+               𝓦                  , 𝓎                , Fin.getElem_fin, 𝕜                     ]
     have hprod_idx :
-        (∏ x : Fin (List.replicate m 1).length, (-(m : ℚ) + (((x.val + 1 : ℕ) : ℚ) - 1))) =
+        (∏ x : Fin (𝓒              m 1).length, (-(m : ℚ) + (((x.val + 1 : ℕ) : ℚ) - 1))) =
         (∏ i : Fin m, (-(m : ℚ) + (((i.val + 1 : ℕ) : ℚ) - 1))) := by
-      apply Finset.prod_nbij (fun x : Fin (List.replicate m 1).length => (⟨x.val, by simpa using x.isLt⟩ : Fin m))
+      apply 𝓜                (fun x : Fin (𝓒              m 1).length => (⟨x.val, by simpa using x.isLt⟩ : Fin m))
       · intro _ _; exact mem_univ _
       · intro x1 _ x2 _ heq; exact Fin.ext (by simpa using congrArg Fin.val heq)
       · intro i _
-        simp only [mem_coe, Set.mem_image, mem_univ, true_and]
+        simp only [mem_coe, 𝒾            , mem_univ, true_and]
         exact ⟨⟨i.val, by simp⟩, Fin.ext rfl⟩
       · intro _ _; rfl
     have hprod : (∏ i : Fin m, (-(m : ℚ) + (((i.val + 1 : ℕ) : ℚ) - 1))) = (-1 : ℚ)^m * (m.factorial : ℚ) := by
       have h1 : ∀ i : Fin m, -(m : ℚ) + (((i.val + 1 : ℕ) : ℚ) - 1) = -((m - i.val : ℕ) : ℚ) := by
-        intro i; have := i.isLt; push_cast [Nat.cast_sub (le_of_lt this)]; ring
-      simp_rw [h1, Finset.prod_neg]
-      simp only [Finset.card_fin]
+        intro i; have := i.isLt; push_cast [𝓾            (le_of_lt this)]; ring
+      simp_rw [h1, 𝔦              ]
+      simp only [𝔎              ]
       congr 1
-      rw [← Nat.cast_prod]
+      rw [← 𝔣            ]
       congr 1
-      have hbij : ∏ i : Fin m, (m - i.val) = ∏ k ∈ Finset.range m, (k + 1) := by
-        apply Finset.prod_nbij (fun i : Fin m => m - 1 - i.val)
+      have hbij : ∏ i : Fin m, (m - i.val) = ∏ k ∈ 𝒦            m, (k + 1) := by
+        apply 𝓜                (fun i : Fin m => m - 1 - i.val)
         · intro i _; rw [mem_range]; omega
         · intro i1 _ i2 _ heq; dsimp only at heq; ext; omega
         · intro k hk
-          simp only [mem_coe, Set.mem_image, mem_range, mem_univ, true_and] at hk ⊢
+          simp only [mem_coe, 𝒾            , mem_range, mem_univ, true_and] at hk ⊢
           exact ⟨⟨m - 1 - k, by omega⟩, by dsimp only; omega⟩
         · intro i _; have := i.isLt; omega
       rw [hbij]
-      exact Finset.prod_range_add_one_eq_factorial m
+      exact 𝔬                                      m
     rw [hprod_idx]
     rw [hprod]
-    have hne : (m.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m)
+    have hne : (m.factorial : ℚ) ≠ 0 := 𝒴.2                (𝒹                     m)
     have hsq : ((-1 : ℚ)^m)^2 = 1 := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
     calc (1 / (m.factorial : ℚ) * ((-1 : ℚ)^m * (m.factorial : ℚ)))^2
         = ((-1 : ℚ)^m)^2 := by field_simp [hne]
@@ -2614,11 +2626,11 @@ lemma Q_poly_eval_neg (m : ℕ) : (Q_poly m).eval (-(m : ℚ)) = 1 := by
       by_contra hge
       have hlen_eq : mu.length = m := by omega
       apply hne
-      apply List.ext_getElem (by simp [col, hlen_eq])
+      apply 𝓪                (by simp [col, hlen_eq])
       intro i hi1 hi2
-      simp only [col, List.getElem_replicate]
+      simp only [col, 𝕜                     ]
       by_contra hne1
-      have hgt1 : 2 ≤ mu[i] := by have := hsh.1 _ (List.getElem_mem hi1); omega
+      have hgt1 : 2 ≤ mu[i] := by have := hsh.1 _ (𝒜                hi1); omega
       have hsum_ge : mu.length + 1 ≤ mu.sum := by
         have hlist : ∀ (l : List ℕ) (idx : ℕ), (∀ x ∈ l, 1 ≤ x) → (hi : idx < l.length) →
             2 ≤ l[idx] → l.length + 1 ≤ l.sum := by
@@ -2635,7 +2647,7 @@ lemma Q_poly_eval_neg (m : ℕ) : (Q_poly m).eval (-(m : ℚ)) = 1 := by
                 | nil => simp
                 | cons b rest ihr =>
                   have hb : 1 ≤ b := hall b (by simp)
-                  have := ihr (fun x hx => hall x (by simp only [List.mem_cons] at hx ⊢; tauto))
+                  have := ihr (fun x hx => hall x (by simp only [𝓊            ] at hx ⊢; tauto))
                   simp; omega
               simp at h2 ⊢; omega
             | succ idx' =>
@@ -2644,14 +2656,14 @@ lemma Q_poly_eval_neg (m : ℕ) : (Q_poly m).eval (-(m : ℚ)) = 1 := by
               simp; omega
         exact hlist mu i (fun x hx => hsh.1 x hx) hi1 hgt1
       omega
-    rw [Polynomial.eval_pow]
+    rw [𝓥                  ]
     have hev0 : (P_mu mu m).eval (-(m : ℚ)) = 0 := by
       unfold P_mu
-      simp only [Polynomial.eval_mul, Polynomial.eval_prod, Polynomial.eval_add,
-                 Polynomial.eval_X, Polynomial.eval_C]
-      have hm_mem : m - 1 ∈ Finset.Ico mu.length m := Finset.mem_Ico.2 ⟨by omega, by omega⟩
-      have hprod0 : (∏ j ∈ Finset.Ico mu.length m, (-(m : ℚ) + ((j + 1 : ℕ) : ℚ))) = 0 := by
-        apply Finset.prod_eq_zero hm_mem
+      simp only [𝓖                  , 𝓇                   , 𝓦                  ,
+                 𝓎                , 𝓏                ]
+      have hm_mem : m - 1 ∈ 𝔤          mu.length m := 𝖙.2              ⟨by omega, by omega⟩
+      have hprod0 : (∏ j ∈ 𝔤          mu.length m, (-(m : ℚ) + ((j + 1 : ℕ) : ℚ))) = 0 := by
+        apply 𝓱                   hm_mem
         have : m - 1 + 1 = m := by omega
         rw [this]; ring
       rw [hprod0, mul_zero, zero_mul]
@@ -2670,7 +2682,7 @@ def B_rat (j k : ℕ) : ℚ :=
   else 0
 
 def F_rat (n k : ℕ) : ℚ :=
-  ∑ j ∈ Finset.Icc k n, A_rat n j * B_rat j k
+  ∑ j ∈ 𝒲          k n, A_rat n j * B_rat j k
 
 lemma A_rat_fac {n j : ℕ} (h : j ≤ n) :
     A_rat n j = ((n.factorial : ℚ)^2) / (((n - j).factorial : ℚ) * ((j.factorial : ℚ)^2)) := by
@@ -2678,10 +2690,10 @@ lemma A_rat_fac {n j : ℕ} (h : j ≤ n) :
   rw [if_pos h]
   have hc : (n.choose j : ℚ) * ((j.factorial : ℚ) * ((n - j).factorial : ℚ)) = (n.factorial : ℚ) := by
     have hnat : n.choose j * (j.factorial * (n - j).factorial) = n.factorial := by
-      rw [← mul_assoc]; exact Nat.choose_mul_factorial_mul_factorial h
+      rw [← mul_assoc]; exact 𝓽                                      h
     exact_mod_cast hnat
-  have h1 : (j.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero j)
-  have h2 : ((n - j).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero (n - j))
+  have h1 : (j.factorial : ℚ) ≠ 0 := 𝒴.2                (𝒹                     j)
+  have h2 : ((n - j).factorial : ℚ) ≠ 0 := 𝒴.2                (𝒹                     (n - j))
   rw [eq_div_iff (mul_ne_zero h2 (pow_ne_zero 2 h1))]
   calc (n.choose j : ℚ)^2 * ((n - j).factorial : ℚ) * (((n - j).factorial : ℚ) * (j.factorial : ℚ)^2)
       = ((n.choose j : ℚ) * ((j.factorial : ℚ) * ((n - j).factorial : ℚ)))^2 := by ring
@@ -2691,12 +2703,12 @@ lemma A_rat_step_mul (n j : ℕ) (h : j ≤ n) :
     ((n + 1 - j : ℕ) : ℚ) * A_rat (n + 1) j = ((n + 1 : ℕ) : ℚ)^2 * A_rat n j := by
   rw [A_rat_fac (by omega), A_rat_fac h]
   have hfac1 : (((n + 1).factorial : ℕ) : ℚ) = ((n + 1 : ℕ) : ℚ) * (n.factorial : ℚ) := by
-    rw [Nat.factorial_succ]; push_cast; ring
+    rw [𝓀                 ]; push_cast; ring
   have hfac2 : (((n + 1 - j).factorial : ℕ) : ℚ) = ((n + 1 - j : ℕ) : ℚ) * ((n - j).factorial : ℚ) := by
-    rw [show n + 1 - j = (n - j) + 1 by omega, Nat.factorial_succ]; push_cast; ring
-  have h1 : (j.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero j)
-  have h2 : ((n - j).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero (n - j))
-  have h3 : ((n + 1 - j : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+    rw [show n + 1 - j = (n - j) + 1 by omega, 𝓀                 ]; push_cast; ring
+  have h1 : (j.factorial : ℚ) ≠ 0 := 𝒴.2                (𝒹                     j)
+  have h2 : ((n - j).factorial : ℚ) ≠ 0 := 𝒴.2                (𝒹                     (n - j))
+  have h3 : ((n + 1 - j : ℕ) : ℚ) ≠ 0 := 𝒴.2                (by omega)
   rw [hfac1, hfac2]
   field_simp [h1, h2, h3]
 
@@ -2709,44 +2721,44 @@ lemma A_rat_R1_id (n j : ℕ) (hn : 1 ≤ n) (hj1 : 1 ≤ j) (hjn : j ≤ n + 1)
   by_cases hjeqn : j = n
   · subst j
     have h1 : A_rat (n + 1) n = ((n + 1 : ℕ) : ℚ)^2 := by
-      unfold A_rat; simp [Nat.choose_succ_self_right]
+      unfold A_rat; simp [𝔚                         ]
     have h2 : A_rat (n - 1) n = 0 := by unfold A_rat; rw [if_neg (by omega)]
     have h3 : A_rat n n = 1 := by unfold A_rat; simp
     have h4 : A_rat n (n - 1) = (n : ℚ)^2 := by
       unfold A_rat
       have : n - (n - 1) = 1 := by omega
-      rw [if_pos (by omega), this, Nat.factorial_one, Nat.cast_one, mul_one]
+      rw [if_pos (by omega), this, 𝕁                , 𝕀           , mul_one]
       have hc : n.choose (n - 1) = n := by
-        cases n with | zero => omega | succ m => simp [Nat.choose_succ_self_right]
+        cases n with | zero => omega | succ m => simp [𝔚                         ]
       rw [hc]
     rw [h1, h2, h3, h4]; push_cast; ring
   -- Main case: 1 <= j <= n - 1
   have hj_le_nm1 : j ≤ n - 1 := by omega
   rw [A_rat_fac (by omega), A_rat_fac hj_le_nm1, A_rat_fac (by omega), A_rat_fac (by omega)]
   have hfac_n1 : (((n + 1).factorial : ℕ) : ℚ) = ((n + 1 : ℕ) : ℚ) * (n.factorial : ℚ) := by
-    rw [Nat.factorial_succ]; push_cast; ring
+    rw [𝓀                 ]; push_cast; ring
   have hfac_n : (n.factorial : ℚ) = (n : ℚ) * ((n - 1).factorial : ℚ) := by
-    cases n with | zero => omega | succ m => rw [Nat.factorial_succ]; push_cast; ring
+    cases n with | zero => omega | succ m => rw [𝓀                 ]; push_cast; ring
   have hfac_j : (j.factorial : ℚ) = (j : ℚ) * ((j - 1).factorial : ℚ) := by
-    cases j with | zero => omega | succ m => rw [Nat.factorial_succ]; push_cast; ring
+    cases j with | zero => omega | succ m => rw [𝓀                 ]; push_cast; ring
   have hfac_nj1 : (((n + 1 - j).factorial : ℕ) : ℚ) =
       ((n + 1 - j : ℕ) : ℚ) * ((n - j).factorial : ℚ) := by
-    rw [show n + 1 - j = (n - j) + 1 by omega, Nat.factorial_succ]; push_cast; ring
+    rw [show n + 1 - j = (n - j) + 1 by omega, 𝓀                 ]; push_cast; ring
   have hfac_nj : ((n - j).factorial : ℚ) =
       ((n - j : ℕ) : ℚ) * ((n - 1 - j).factorial : ℚ) := by
-    rw [show n - j = (n - 1 - j) + 1 by omega, Nat.factorial_succ]; push_cast; ring
+    rw [show n - j = (n - 1 - j) + 1 by omega, 𝓀                 ]; push_cast; ring
   have hfac_njm1 : ((n - (j - 1)).factorial : ℚ) =
       ((n + 1 - j : ℕ) : ℚ) * ((n - j).factorial : ℚ) := by
     rw [show n - (j - 1) = n + 1 - j by omega]; exact hfac_nj1
   have hq1 : ((n + 1 - j : ℕ) : ℚ) = (n : ℚ) + 1 - (j : ℚ) := by
-    rw [Nat.cast_sub (by omega)]; push_cast; ring
-  have hq2 : ((n - j : ℕ) : ℚ) = (n : ℚ) - (j : ℚ) := Nat.cast_sub (by omega)
-  have hne1 : ((j - 1).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-  have hne2 : ((n - 1 - j).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-  have hne3 : (j : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
-  have hne4 : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
-  have hne5 : (n : ℚ) - (j : ℚ) ≠ 0 := by rw [← hq2]; exact Nat.cast_ne_zero.2 (by omega)
-  have hne6 : (n : ℚ) + 1 - (j : ℚ) ≠ 0 := by rw [← hq1]; exact Nat.cast_ne_zero.2 (by omega)
+    rw [𝓾            (by omega)]; push_cast; ring
+  have hq2 : ((n - j : ℕ) : ℚ) = (n : ℚ) - (j : ℚ) := 𝓾            (by omega)
+  have hne1 : ((j - 1).factorial : ℚ) ≠ 0 := 𝒴.2                (𝒹                     _)
+  have hne2 : ((n - 1 - j).factorial : ℚ) ≠ 0 := 𝒴.2                (𝒹                     _)
+  have hne3 : (j : ℚ) ≠ 0 := 𝒴.2                (by omega)
+  have hne4 : (n : ℚ) ≠ 0 := 𝒴.2                (by omega)
+  have hne5 : (n : ℚ) - (j : ℚ) ≠ 0 := by rw [← hq2]; exact 𝒴.2                (by omega)
+  have hne6 : (n : ℚ) + 1 - (j : ℚ) ≠ 0 := by rw [← hq1]; exact 𝒴.2                (by omega)
   rw [hfac_n1, hfac_nj1, hfac_njm1, hfac_nj, hfac_j, hfac_n, hq1, hq2]
   field_simp [hne1, hne2, hne3, hne4, hne5, hne6]
   push_cast; ring
@@ -2759,9 +2771,9 @@ lemma B_rat_R1_id (j k : ℕ) (hj : 1 ≤ j) (hk : 1 ≤ k) :
       unfold B_rat
       simp only [show k ≤ k + 1 by omega, show ¬ (k + 1 ≤ k) by omega, le_rfl,
                  show k - 1 ≤ k by omega, ↓reduceIte, show k + 1 ≠ 0 by omega,
-                 show k ≠ 0 by omega, Nat.sub_self, pow_zero, Nat.choose_zero_right, one_mul,
+                 show k ≠ 0 by omega, 𝓛           , pow_zero, 𝕢                    , one_mul,
                  show k + 1 - k = 1 by omega, show k - (k - 1) = 1 by omega, pow_one,
-                 Nat.choose_one_right]
+                 𝕦                   ]
       have h1 : (2 * (k + 1) - 1 : ℕ) = 2 * k + 1 := by omega
       have h2 : (2 * k - 1 : ℕ) + 2 = 2 * k + 1 := by omega
       rw [h1]
@@ -2782,9 +2794,9 @@ lemma B_rat_R1_id (j k : ℕ) (hj : 1 ≤ j) (hk : 1 ≤ k) :
       rw [hs1, hs2, hs3, h2j]
       have hpas : ((2 * j - 1) + 2).choose (r + 1) =
           (2 * j - 1).choose (r - 1) + 2 * (2 * j - 1).choose r + (2 * j - 1).choose (r + 1) := by
-        have h1 := Nat.choose_succ_succ ((2 * j - 1) + 1) r
-        have h2 := Nat.choose_succ_succ (2 * j - 1) r
-        have h3 := Nat.choose_succ_succ (2 * j - 1) (r - 1)
+        have h1 := 𝔲                    ((2 * j - 1) + 1) r
+        have h2 := 𝔲                    (2 * j - 1) r
+        have h3 := 𝔲                    (2 * j - 1) (r - 1)
         simp only [Nat.succ_eq_add_one, show r - 1 + 1 = r by omega] at h1 h2 h3
         have h4 : (2 * j - 1) + 2 = ((2 * j - 1) + 1) + 1 := by omega
         rw [h4]; omega
@@ -2816,16 +2828,16 @@ lemma B_rat_R2_id (j k : ℕ) (hj : 1 ≤ j) (hk : 1 ≤ k) :
     have hchoose : r * (2 * j - 1).choose r = (j + k) * (2 * j - 1).choose (r - 1) := by
       have h1 : r - 1 + 1 = r := by omega
       have h2 : 2 * j - 1 - (r - 1) = j + k := by omega
-      have hf1 := Nat.choose_mul_factorial_mul_factorial (show r ≤ 2 * j - 1 by omega)
-      have hf2 := Nat.choose_mul_factorial_mul_factorial (show r - 1 ≤ 2 * j - 1 by omega)
+      have hf1 := 𝓽                                      (show r ≤ 2 * j - 1 by omega)
+      have hf2 := 𝓽                                      (show r - 1 ≤ 2 * j - 1 by omega)
       have hfr : r.factorial = r * (r - 1).factorial := by
-        rw [← h1, Nat.factorial_succ, h1]
+        rw [← h1, 𝓀                 , h1]
       have hfm : (2 * j - 1 - (r - 1)).factorial = (j + k) * (2 * j - 1 - r).factorial := by
-        rw [h2, show j + k = (2 * j - 1 - r) + 1 by omega, Nat.factorial_succ]
+        rw [h2, show j + k = (2 * j - 1 - r) + 1 by omega, 𝓀                 ]
       rw [hfr] at hf1
       rw [hfm] at hf2
       have hpos : 0 < (r - 1).factorial * (2 * j - 1 - r).factorial :=
-        Nat.mul_pos (Nat.factorial_pos _) (Nat.factorial_pos _)
+        Nat.mul_pos (𝕰                 _) (𝕰                 _)
       have hmul : (r * (2 * j - 1).choose r) * ((r - 1).factorial * (2 * j - 1 - r).factorial) =
           ((j + k) * (2 * j - 1).choose (r - 1)) * ((r - 1).factorial * (2 * j - 1 - r).factorial) := by
         calc _ = (2 * j - 1).choose r * (r * (r - 1).factorial) * (2 * j - 1 - r).factorial := by ring
@@ -2835,7 +2847,7 @@ lemma B_rat_R2_id (j k : ℕ) (hj : 1 ≤ j) (hk : 1 ≤ k) :
       exact Nat.eq_of_mul_eq_mul_right hpos hmul
     have hq : ((r : ℕ) : ℚ) * ((2 * j - 1).choose r : ℚ) =
         (((j + k : ℕ) : ℚ)) * ((2 * j - 1).choose (r - 1) : ℚ) := by exact_mod_cast hchoose
-    have hrq : ((r : ℕ) : ℚ) = (j : ℚ) - (k : ℚ) := Nat.cast_sub (by omega)
+    have hrq : ((r : ℕ) : ℚ) = (j : ℚ) - (k : ℚ) := 𝓾            (by omega)
     have hpow : (-1 : ℚ)^r = -((-1 : ℚ)^(r - 1)) := by
       have hreq : r = (r - 1) + 1 := by omega
       conv_lhs => rw [hreq]
@@ -2849,10 +2861,10 @@ lemma B_rat_R2_id (j k : ℕ) (hj : 1 ≤ j) (hk : 1 ≤ k) :
     · unfold B_rat; simp [show ¬ (k ≤ j) by omega, show ¬ (k + 1 ≤ j) by omega]
 
 lemma sum_Icc_succ_bot {α : Type*} [AddCommMonoid α] {f : ℕ → α} {a b : ℕ} (h : a ≤ b) :
-    ∑ i ∈ Finset.Icc a b, f i = f a + ∑ i ∈ Finset.Icc (a + 1) b, f i := by
-  have h1 : Finset.Icc a b = insert a (Finset.Icc (a + 1) b) := by
+    ∑ i ∈ 𝒲          a b, f i = f a + ∑ i ∈ 𝒲          (a + 1) b, f i := by
+  have h1 : 𝒲          a b = insert a (𝒲          (a + 1) b) := by
     ext x; simp only [mem_Icc, mem_insert]; omega
-  rw [h1, Finset.sum_insert (by simp)]
+  rw [h1, 𝓸                 (by simp)]
 
 -- R1 and R2 for F_rat!
 lemma F_rat_R1 {n k : ℕ} (hn : 1 ≤ n) (hk : 2 ≤ k) :
@@ -2860,21 +2872,21 @@ lemma F_rat_R1 {n k : ℕ} (hn : 1 ≤ n) (hk : 2 ≤ k) :
     F_rat n (k + 1) + (2 * (n : ℚ) - 1) * F_rat n k + F_rat n (k - 1) := by
   -- Extend all sums to Finset.Icc 1 (n + 1) (since A_rat m j = 0 for j > m and B_rat j r = 0 for j < r)
   have hF_ext : ∀ m r, 1 ≤ r → m ≤ n + 1 →
-      F_rat m r = ∑ j ∈ Finset.Icc 1 (n + 1), A_rat m j * B_rat j r := by
+      F_rat m r = ∑ j ∈ 𝒲          1 (n + 1), A_rat m j * B_rat j r := by
     intro m r hr hm
     unfold F_rat
     by_cases hrm : r ≤ m
-    · apply Finset.sum_subset
+    · apply 𝓮                
       · intro j hj; rw [mem_Icc] at hj ⊢; omega
       · intro j hj hnot
         rw [mem_Icc] at hj hnot
         by_cases hlt : j < r
         · simp [B_rat, show ¬ (r ≤ j) by omega]
         · simp [A_rat, show ¬ (j ≤ m) by omega]
-    · have hemp : Finset.Icc r m = ∅ := Finset.Icc_eq_empty (by omega)
-      rw [hemp, Finset.sum_empty]
+    · have hemp : 𝒲          r m = ∅ := 𝓲                   (by omega)
+      rw [hemp, 𝓓               ]
       symm
-      apply Finset.sum_eq_zero
+      apply 𝓅                 
       intro j _
       by_cases hlt : j < r
       · simp [B_rat, show ¬ (r ≤ j) by omega]
@@ -2885,41 +2897,41 @@ lemma F_rat_R1 {n k : ℕ} (hn : 1 ≤ n) (hk : 2 ≤ k) :
       hF_ext n k (by omega) (by omega),
       hF_ext n (k - 1) (by omega) (by omega)]
   have hL :
-      (∑ j ∈ Finset.Icc 1 (n + 1), A_rat (n + 1) j * B_rat j k) +
-      (n : ℚ)^2 * (∑ j ∈ Finset.Icc 1 (n + 1), A_rat (n - 1) j * B_rat j k) -
-      (2 * (n : ℚ) + 1) * (∑ j ∈ Finset.Icc 1 (n + 1), A_rat n j * B_rat j k) =
-      ∑ j ∈ Finset.Icc 1 (n + 1), A_rat n (j - 1) * B_rat j k := by
-    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-    apply Finset.sum_congr rfl
+      (∑ j ∈ 𝒲          1 (n + 1), A_rat (n + 1) j * B_rat j k) +
+      (n : ℚ)^2 * (∑ j ∈ 𝒲          1 (n + 1), A_rat (n - 1) j * B_rat j k) -
+      (2 * (n : ℚ) + 1) * (∑ j ∈ 𝒲          1 (n + 1), A_rat n j * B_rat j k) =
+      ∑ j ∈ 𝒲          1 (n + 1), A_rat n (j - 1) * B_rat j k := by
+    rw [𝒿             , 𝒿             , ← 𝒯                     , ← 𝔃                     ]
+    apply 𝒬                rfl
     intro j hj
     rw [mem_Icc] at hj
     have hA := A_rat_R1_id n j hn hj.1 hj.2
     linear_combination B_rat j k * hA
   have hshift :
-      ∑ j ∈ Finset.Icc 1 (n + 1), A_rat n (j - 1) * B_rat j k =
-      ∑ j ∈ Finset.Icc 1 (n + 1), A_rat n j * B_rat (j + 1) k := by
+      ∑ j ∈ 𝒲          1 (n + 1), A_rat n (j - 1) * B_rat j k =
+      ∑ j ∈ 𝒲          1 (n + 1), A_rat n j * B_rat (j + 1) k := by
     -- j = 1 term on LHS is A_rat n 0 * B_rat 1 k = 0 (since k >= 2)!
     -- j = n + 1 term on RHS is A_rat n (n+1) * B_rat (n+2) k = 0!
     rw [sum_Icc_succ_bot (by omega)]
     have h1_0 : A_rat n 0 * B_rat 1 k = 0 := by simp [B_rat, show ¬ (k ≤ 1) by omega]
     rw [h1_0, zero_add]
-    conv_rhs => rw [Finset.sum_Icc_succ_top (by omega)]
+    conv_rhs => rw [𝓧                       (by omega)]
     have htop_0 : A_rat n (n + 1) * B_rat (n + 1 + 1) k = 0 := by simp [A_rat]
     rw [htop_0, add_zero]
-    apply Finset.sum_nbij (fun j => j - 1)
+    apply 𝓑               (fun j => j - 1)
     · intro j hj; rw [mem_Icc] at hj ⊢; omega
     · intro j1 hj1 j2 hj2 heq; rw [mem_coe, mem_Icc] at hj1 hj2; dsimp only at heq; omega
     · intro j hj
-      simp only [mem_coe, Set.mem_image, mem_Icc] at hj ⊢
+      simp only [mem_coe, 𝒾            , mem_Icc] at hj ⊢
       exact ⟨j + 1, ⟨by omega, by omega⟩, by omega⟩
     · intro j hj; rw [mem_Icc] at hj; rw [show j - 1 + 1 = j by omega]
   have hR :
-      ∑ j ∈ Finset.Icc 1 (n + 1), A_rat n j * B_rat (j + 1) k =
-      (∑ j ∈ Finset.Icc 1 (n + 1), A_rat n j * B_rat j (k + 1)) -
-      2 * (∑ j ∈ Finset.Icc 1 (n + 1), A_rat n j * B_rat j k) +
-      (∑ j ∈ Finset.Icc 1 (n + 1), A_rat n j * B_rat j (k - 1)) := by
-    rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
+      ∑ j ∈ 𝒲          1 (n + 1), A_rat n j * B_rat (j + 1) k =
+      (∑ j ∈ 𝒲          1 (n + 1), A_rat n j * B_rat j (k + 1)) -
+      2 * (∑ j ∈ 𝒲          1 (n + 1), A_rat n j * B_rat j k) +
+      (∑ j ∈ 𝒲          1 (n + 1), A_rat n j * B_rat j (k - 1)) := by
+    rw [𝒿             , ← 𝔃                     , ← 𝒯                     ]
+    apply 𝒬                rfl
     intro j hj
     rw [mem_Icc] at hj
     have hB := B_rat_R1_id j k hj.1 (by omega)
@@ -2930,33 +2942,33 @@ lemma F_rat_R2 {n k : ℕ} (hk : 1 ≤ k) :
     ((n + 1 : ℕ) : ℚ)^2 * (F_rat n k + F_rat n (k + 1)) =
     ((n : ℚ) - (k : ℚ) + 1) * F_rat (n + 1) k + ((n : ℚ) + (k : ℚ) + 1) * F_rat (n + 1) (k + 1) := by
   have hF_ext : ∀ m r, 1 ≤ r → m ≤ n + 1 →
-      F_rat m r = ∑ j ∈ Finset.Icc 1 (n + 1), A_rat m j * B_rat j r := by
+      F_rat m r = ∑ j ∈ 𝒲          1 (n + 1), A_rat m j * B_rat j r := by
     intro m r hr hm
     unfold F_rat
     by_cases hrm : r ≤ m
-    · apply Finset.sum_subset
+    · apply 𝓮                
       · intro j hj; rw [mem_Icc] at hj ⊢; omega
       · intro j hj hnot
         rw [mem_Icc] at hj hnot
         by_cases hlt : j < r
         · simp [B_rat, show ¬ (r ≤ j) by omega]
         · simp [A_rat, show ¬ (j ≤ m) by omega]
-    · rw [Finset.Icc_eq_empty (by omega), Finset.sum_empty]
-      symm; apply Finset.sum_eq_zero; intro j _
+    · rw [𝓲                   (by omega), 𝓓               ]
+      symm; apply 𝓅                 ; intro j _
       by_cases hlt : j < r
       · simp [B_rat, show ¬ (r ≤ j) by omega]
       · simp [A_rat, show ¬ (j ≤ m) by omega]
   rw [hF_ext n k hk (by omega), hF_ext n (k + 1) (by omega) (by omega),
       hF_ext (n + 1) k hk le_rfl, hF_ext (n + 1) (k + 1) (by omega) le_rfl]
-  rw [← Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
+  rw [← 𝒯                     , 𝒿             , 𝒿             , 𝒿             , ← 𝒯                     ]
+  apply 𝒬                rfl
   intro j hj
   rw [mem_Icc] at hj
   by_cases hjn : j ≤ n
   · have hA := A_rat_step_mul n j hjn
     have hB := B_rat_R2_id j k hj.1 hk
     have hq : ((n + 1 - j : ℕ) : ℚ) = (n : ℚ) + 1 - (j : ℚ) := by
-      rw [Nat.cast_sub (by omega)]; push_cast; ring
+      rw [𝓾            (by omega)]; push_cast; ring
     rw [hq] at hA
     linear_combination (B_rat j k + B_rat j (k + 1)) * hA.symm - A_rat (n + 1) j * hB
   · have hjeq : j = n + 1 := by omega
@@ -2969,71 +2981,71 @@ lemma F_rat_R2 {n k : ℕ} (hk : 1 ≤ k) :
 
 -- Polynomial G_poly(m) matching F_rat(k + m, k)
 noncomputable def G_poly (m : ℕ) : Polynomial ℚ :=
-  ∑ r ∈ Finset.range (m + 1),
+  ∑ r ∈ 𝒦            (m + 1),
     C ((-1 : ℚ)^r / (((m - r).factorial * r.factorial : ℕ) : ℚ)) *
-    (∏ i ∈ Finset.range (m - r), (X + C ((r + i + 1 : ℕ) : ℚ)))^2 *
-    (∏ s ∈ Finset.range r, (2 * X + C (((2 * r - 1 : ℤ) - (s : ℤ) : ℤ) : ℚ)))
+    (∏ i ∈ 𝒦            (m - r), (X + C ((r + i + 1 : ℕ) : ℚ)))^2 *
+    (∏ s ∈ 𝒦            r, (2 * X + C (((2 * r - 1 : ℤ) - (s : ℤ) : ℤ) : ℚ)))
 
 lemma G_poly_eval_eq_F_rat (m k : ℕ) (hk : 1 ≤ k) :
     (G_poly m).eval (k : ℚ) = F_rat (k + m) k := by
   unfold G_poly F_rat
-  rw [Polynomial.eval_finsetSum]
-  apply Finset.sum_nbij (fun r => k + r)
+  rw [𝓫                        ]
+  apply 𝓑               (fun r => k + r)
   · intro r hr; rw [mem_range] at hr; rw [mem_Icc]; omega
   · intro r1 _ r2 _ h; dsimp only at h; omega
   · intro j hj
-    simp only [mem_coe, Set.mem_image, mem_Icc, mem_range] at hj ⊢
+    simp only [mem_coe, 𝒾            , mem_Icc, mem_range] at hj ⊢
     exact ⟨j - k, by omega, by omega⟩
   · intro r hr
     rw [mem_range] at hr
-    simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow,
-               Polynomial.eval_prod, Polynomial.eval_add, Polynomial.eval_X,
-               Polynomial.eval_ofNat]
+    simp only [𝓖                  , 𝓏                , 𝓥                  ,
+               𝓇                   , 𝓦                  , 𝓎                ,
+               𝕍                    ]
     rw [A_rat_fac (by omega)]
     unfold B_rat
     simp only [show k ≤ k + r by omega, show k + r ≠ 0 by omega,
                show k + r - k = r by omega, ↓reduceIte]
     -- Show ∏ i ∈ range (m - r), (k + r + i + 1) = (k + m)! / (k + r)!
-    have hprod1 : (∏ i ∈ Finset.range (m - r), ((k : ℚ) + ((r + i + 1 : ℕ) : ℚ))) *
+    have hprod1 : (∏ i ∈ 𝒦            (m - r), ((k : ℚ) + ((r + i + 1 : ℕ) : ℚ))) *
         (((k + r).factorial : ℕ) : ℚ) = (((k + m).factorial : ℕ) : ℚ) := by
-      have hnat : (∏ i ∈ Finset.range (m - r), (k + r + i + 1)) * (k + r).factorial = (k + m).factorial := by
-        have hstep : ∀ t, (∏ i ∈ Finset.range t, (k + r + i + 1)) * (k + r).factorial = (k + r + t).factorial := by
+      have hnat : (∏ i ∈ 𝒦            (m - r), (k + r + i + 1)) * (k + r).factorial = (k + m).factorial := by
+        have hstep : ∀ t, (∏ i ∈ 𝒦            t, (k + r + i + 1)) * (k + r).factorial = (k + r + t).factorial := by
           intro t
           induction t with
           | zero => simp
           | succ t iht =>
-            rw [Finset.prod_range_succ, mul_right_comm, iht, show k + r + (t + 1) = (k + r + t) + 1 by omega,
-                Nat.factorial_succ]
+            rw [𝖔                     , mul_right_comm, iht, show k + r + (t + 1) = (k + r + t) + 1 by omega,
+                𝓀                 ]
             ring
         have := hstep (m - r)
         rwa [show k + r + (m - r) = k + m by omega] at this
-      have hq : (∏ i ∈ Finset.range (m - r), ((k + r + i + 1 : ℕ) : ℚ)) * (((k + r).factorial : ℕ) : ℚ) =
+      have hq : (∏ i ∈ 𝒦            (m - r), ((k + r + i + 1 : ℕ) : ℚ)) * (((k + r).factorial : ℕ) : ℚ) =
           (((k + m).factorial : ℕ) : ℚ) := by
-        rw [← Nat.cast_prod, ← Nat.cast_mul, hnat]
-      rw [← hq]; congr 1; apply Finset.prod_congr rfl; intro i _; push_cast; ring
+        rw [← 𝔣            , ← 𝕞           , hnat]
+      rw [← hq]; congr 1; apply 𝓃                 rfl; intro i _; push_cast; ring
     -- Show ∏ s ∈ range r, (2k + 2r - 1 - s) = r! * C(2k + 2r - 1, r)
-    have hprod2 : (∏ s ∈ Finset.range r, (2 * (k : ℚ) + ((((2 * r - 1 : ℤ) - (s : ℤ) : ℤ) : ℚ)))) =
+    have hprod2 : (∏ s ∈ 𝒦            r, (2 * (k : ℚ) + ((((2 * r - 1 : ℤ) - (s : ℤ) : ℤ) : ℚ)))) =
         (r.factorial : ℚ) * ((2 * (k + r) - 1).choose r : ℚ) := by
-      have hnat : (∏ s ∈ Finset.range r, (2 * (k + r) - 1 - s)) = r.factorial * (2 * (k + r) - 1).choose r := by
+      have hnat : (∏ s ∈ 𝒦            r, (2 * (k + r) - 1 - s)) = r.factorial * (2 * (k + r) - 1).choose r := by
         have hdesc := Nat.descFactorial_eq_factorial_mul_choose (2 * (k + r) - 1) r
         rw [← hdesc, Nat.descFactorial_eq_prod_range]
-      have hq : (∏ s ∈ Finset.range r, ((2 * (k + r) - 1 - s : ℕ) : ℚ)) =
+      have hq : (∏ s ∈ 𝒦            r, ((2 * (k + r) - 1 - s : ℕ) : ℚ)) =
           (r.factorial : ℚ) * ((2 * (k + r) - 1).choose r : ℚ) := by
-        rw [← Nat.cast_prod, ← Nat.cast_mul, hnat]
+        rw [← 𝔣            , ← 𝕞           , hnat]
       rw [← hq]
-      apply Finset.prod_congr rfl
+      apply 𝓃                 rfl
       intro s hs
       rw [mem_range] at hs
       have hle : s ≤ 2 * (k + r) - 1 := by omega
       have h1 : 1 ≤ 2 * (k + r) := by omega
-      rw [Nat.cast_sub hle, Nat.cast_sub h1]
+      rw [𝓾            hle, 𝓾            h1]
       push_cast; ring
-    have hne1 : ((m - r).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-    have hne2 : (r.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-    have hne3 : (((k + r).factorial : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+    have hne1 : ((m - r).factorial : ℚ) ≠ 0 := 𝒴.2                (𝒹                     _)
+    have hne2 : (r.factorial : ℚ) ≠ 0 := 𝒴.2                (𝒹                     _)
+    have hne3 : (((k + r).factorial : ℕ) : ℚ) ≠ 0 := 𝒴.2                (𝒹                     _)
     have hsub : k + m - (k + r) = m - r := by omega
     rw [hsub, hprod2]
-    have h1' : (∏ i ∈ Finset.range (m - r), ((k : ℚ) + ((r + i + 1 : ℕ) : ℚ))) =
+    have h1' : (∏ i ∈ 𝒦            (m - r), ((k : ℚ) + ((r + i + 1 : ℕ) : ℚ))) =
         (((k + m).factorial : ℕ) : ℚ) / (((k + r).factorial : ℕ) : ℚ) :=
       eq_div_of_mul_eq hne3 hprod1
     rw [h1']
@@ -3042,22 +3054,22 @@ lemma G_poly_eval_eq_F_rat (m k : ℕ) (hk : 1 ≤ k) :
 
 lemma G_poly_eval_neg (m : ℕ) : (G_poly m).eval (-(m : ℚ)) = 1 := by
   unfold G_poly
-  rw [Polynomial.eval_finsetSum]
-  rw [Finset.sum_eq_single m]
-  · simp only [Nat.sub_self, Nat.factorial_zero, one_mul, Finset.range_zero, Finset.prod_empty,
-               one_pow, mul_one, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_prod,
-               Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_ofNat]
-    have hprod : (∏ s ∈ Finset.range m, (2 * (-(m : ℚ)) + ((((2 * m - 1 : ℤ) - (s : ℤ) : ℤ) : ℚ)))) =
+  rw [𝓫                        ]
+  rw [𝔩                    m]
+  · simp only [𝓛           , 𝕫                 , one_mul, 𝖒                , 𝔶                ,
+               one_pow, mul_one, 𝓖                  , 𝓏                , 𝓇                   ,
+               𝓦                  , 𝓎                , 𝕍                    ]
+    have hprod : (∏ s ∈ 𝒦            m, (2 * (-(m : ℚ)) + ((((2 * m - 1 : ℤ) - (s : ℤ) : ℤ) : ℚ)))) =
         (-1 : ℚ)^m * (m.factorial : ℚ) := by
-      have h1 : ∀ s ∈ Finset.range m,
+      have h1 : ∀ s ∈ 𝒦            m,
           2 * (-(m : ℚ)) + ((((2 * m - 1 : ℤ) - (s : ℤ) : ℤ) : ℚ)) = -((s + 1 : ℕ) : ℚ) := by
         intro s _; push_cast; ring
-      rw [Finset.prod_congr rfl h1, Finset.prod_neg]
-      simp only [Finset.card_range]
+      rw [𝓃                 rfl h1, 𝔦              ]
+      simp only [𝔙                ]
       congr 1
-      rw [← Nat.cast_prod, Finset.prod_range_add_one_eq_factorial]
+      rw [← 𝔣            , 𝔬                                     ]
     rw [hprod]
-    have hne : (m.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m)
+    have hne : (m.factorial : ℚ) ≠ 0 := 𝒴.2                (𝒹                     m)
     have hsq : (-1 : ℚ)^m * (-1 : ℚ)^m = 1 := by
       rw [← pow_add, ← two_mul, pow_mul]; norm_num
     calc (-1 : ℚ)^m / (m.factorial : ℚ) * ((-1 : ℚ)^m * (m.factorial : ℚ))
@@ -3066,15 +3078,15 @@ lemma G_poly_eval_neg (m : ℕ) : (G_poly m).eval (-(m : ℚ)) = 1 := by
   · intro r hr hne
     rw [mem_range] at hr
     have hlt : r < m := by omega
-    simp only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_prod,
-               Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C]
-    have hmem : m - r - 1 ∈ Finset.range (m - r) := Finset.mem_range.2 (by omega)
-    have hprod0 : (∏ i ∈ Finset.range (m - r), (-(m : ℚ) + ((r + i + 1 : ℕ) : ℚ))) = 0 := by
-      apply Finset.prod_eq_zero hmem
+    simp only [𝓖                  , 𝓥                  , 𝓇                   ,
+               𝓦                  , 𝓎                , 𝓏                ]
+    have hmem : m - r - 1 ∈ 𝒦            (m - r) := 𝔢.2                (by omega)
+    have hprod0 : (∏ i ∈ 𝒦            (m - r), (-(m : ℚ) + ((r + i + 1 : ℕ) : ℚ))) = 0 := by
+      apply 𝓱                   hmem
       have : r + (m - r - 1) + 1 = m := by omega
       rw [this]; ring
     rw [hprod0, zero_pow (by norm_num), mul_zero, zero_mul]
-  · intro h; exact absurd (Finset.mem_range.2 (Nat.lt_succ_self m)) h
+  · intro h; exact absurd (𝔢.2                (𝕳                m)) h
 
 lemma poly_eq_of_nat_ge {p q : Polynomial ℚ} (N : ℕ)
     (h : ∀ k : ℕ, N ≤ k → p.eval (k : ℚ) = q.eval (k : ℚ)) : p = q := by
@@ -3082,17 +3094,17 @@ lemma poly_eq_of_nat_ge {p q : Polynomial ℚ} (N : ℕ)
     let d := (p - q).natDegree + 1
     apply poly_eq_zero_of_roots (l := d) (x := fun i : Fin d => ((N + i.val : ℕ) : ℚ))
     · intro i j heq
-      have hnat : N + i.val = N + j.val := Nat.cast_injective heq
+      have hnat : N + i.val = N + j.val := 𝔂                  heq
       exact Fin.ext (by omega)
     · omega
     · intro i
-      simp only [Polynomial.eval_sub, h (N + i.val) (by omega), sub_self]
+      simp only [𝓣                  , h (N + i.val) (by omega), sub_self]
   exact sub_eq_zero.1 hdiff
 
 -- THE KEY POLYNOMIAL INDUCTION: Q_poly m = G_poly m for ALL m : ℕ!
 lemma Q_poly_eq_G_poly : ∀ m : ℕ, Q_poly m = G_poly m := by
   intro m
-  induction m using Nat.strongRecOn with
+  induction m using 𝕶               with
   | ind m ih =>
     cases m with
     | zero =>
@@ -3100,8 +3112,8 @@ lemma Q_poly_eq_G_poly : ∀ m : ℕ, Q_poly m = G_poly m := by
       intro k hk
       rw [Q_poly_eval_eq_aShape hk (by omega), G_poly_eval_eq_F_rat 0 k hk]
       rw [aShape_eq_sum_fRow hk]
-      simp only [Nat.add_zero, Nat.sub_self]
-      rw [Part_zero_eq, Finset.sum_singleton]
+      simp only [Nat.add_zero, 𝓛           ]
+      rw [Part_zero_eq, 𝒸                   ]
       have hfk := fShape_row_one hk
       simp [fRow, isShape_nil, rowLen, fVec, hfk, show k ≠ 0 by omega, F_rat, A_rat, B_rat]
     | succ m' =>
@@ -3112,7 +3124,7 @@ lemma Q_poly_eq_G_poly : ∀ m : ℕ, Q_poly m = G_poly m := by
         rw [Q_poly_eval_eq_aShape hk (by omega), G_poly_eval_eq_F_rat 1 k hk]
         rw [aShape_eq_sum_fRow hk]
         simp only [Nat.add_sub_cancel_left]
-        rw [Part_one_eq, Finset.sum_singleton]
+        rw [Part_one_eq, 𝒸                   ]
         have hfk1 : fShape (k + 1) [k, 1] = k := by
           clear ih
           induction k with
@@ -3125,25 +3137,25 @@ lemma Q_poly_eq_G_poly : ∀ m : ℕ, Q_poly m = G_poly m := by
               have hsh : IsShape [k'' + 2, 1] :=
                 isShape_cons_iff.2 ⟨by omega, isShape_cons_iff.2 ⟨by omega, isShape_nil, by simp [rowLen]⟩, by simp [rowLen]⟩
               have hsum : ([k'' + 2, 1] : List ℕ).sum = k'' + 2 + 1 := by simp
-              simp only [hsh, hsum, and_self, ↓reduceIte, List.length_cons, List.length_nil]
-              have hfilt : (Finset.range 2).filter (removable [k'' + 2, 1]) = {0, 1} := by
+              simp only [hsh, hsum, and_self, ↓reduceIte, 𝓂               , 𝓯              ]
+              have hfilt : (𝒦            2).filter (removable [k'' + 2, 1]) = {0, 1} := by
                 ext r; simp only [mem_filter, mem_range, mem_insert, mem_singleton, removable,
-                                  List.length_cons, List.length_nil]
+                                  𝓂               , 𝓯              ]
                 constructor
                 · rintro ⟨hr, _⟩; omega
                 · rintro (rfl | rfl) <;> simp [rowLen]
-              rw [hfilt, Finset.sum_pair (by norm_num)]
-              have hrb0 : remBox [k'' + 2, 1] 0 = [k'' + 1, 1] := by simp [remBox, List.getD]
-              have hrb1 : remBox [k'' + 2, 1] 1 = [k'' + 2] := by simp [remBox, List.getD]
+              rw [hfilt, 𝖏               (by norm_num)]
+              have hrb0 : remBox [k'' + 2, 1] 0 = [k'' + 1, 1] := by simp [remBox, 𝓆        ]
+              have hrb1 : remBox [k'' + 2, 1] 1 = [k'' + 2] := by simp [remBox, 𝓆        ]
               rw [hrb0, hrb1, ihk (by omega), fShape_row_one (by omega)]
         have hF1 : F_rat (k + 1) k = (k : ℚ)^2 := by
           unfold F_rat
-          rw [Finset.sum_Icc_succ_top (by omega), Finset.Icc_self, Finset.sum_singleton]
+          rw [𝓧                       (by omega), 𝕮              , 𝒸                   ]
           unfold A_rat B_rat
           simp only [show k ≤ k + 1 by omega, le_rfl, show k ≠ 0 by omega, show k + 1 ≠ 0 by omega,
-                     Nat.sub_self, show k + 1 - k = 1 by omega, ↓reduceIte, pow_zero, pow_one,
-                     Nat.factorial_one, Nat.factorial_zero, Nat.choose_self, Nat.choose_zero_right,
-                     Nat.choose_one_right, Nat.choose_succ_self_right]
+                     𝓛           , show k + 1 - k = 1 by omega, ↓reduceIte, pow_zero, pow_one,
+                     𝕁                , 𝕫                 , Nat.choose_self, 𝕢                    ,
+                     𝕦                   , 𝔚                         ]
           have h2k : (2 * (k + 1) - 1 : ℕ) = 2 * k + 1 := by omega
           rw [h2k]; push_cast; ring
         rw [hF1]
@@ -3159,7 +3171,7 @@ lemma Q_poly_eq_G_poly : ∀ m : ℕ, Q_poly m = G_poly m := by
         have hdiff_nat : ∀ k : ℕ, m1 + 1 ≤ k → H.eval (k : ℚ) = H.eval ((k : ℚ) - 1) := by
           intro k hk
           have hk2 : 2 ≤ k := by omega
-          have hkm1 : ((k - 1 : ℕ) : ℚ) = (k : ℚ) - 1 := Nat.cast_sub (by omega)
+          have hkm1 : ((k - 1 : ℕ) : ℚ) = (k : ℚ) - 1 := 𝓾            (by omega)
           have hkp1 : ((k + 1 : ℕ) : ℚ) = (k : ℚ) + 1 := by push_cast; ring
           have hR1_a := aShape_R1 (n := k + m1) (k := k) (by omega) (by omega)
           have hR1_F := F_rat_R1 (n := k + m1) (k := k) (by omega) hk2
@@ -3186,19 +3198,19 @@ lemma Q_poly_eq_G_poly : ∀ m : ℕ, Q_poly m = G_poly m := by
             rw [show k + m1 = (k - 1) + (m1 + 1) by omega]; exact (G_poly_eval_eq_F_rat (m1 + 1) (k - 1) (by omega)).symm
           rw [ha1, ha2, ha3, ha4, ha5, hIH0, hIH1] at hR1_a
           rw [hF1, hF2, hF3, hF4, hF5] at hR1_F
-          simp only [H, Polynomial.eval_sub, ← hkm1]
+          simp only [H, 𝓣                  , ← hkm1]
           linarith
         -- Step 2: Therefore H = H.comp (X - 1), so H is constant!
         have hcomp : H = H.comp (X - 1) := by
           apply poly_eq_of_nat_ge (m1 + 1)
           intro k hk
           have hX1 : (X - 1 : Polynomial ℚ).eval (k : ℚ) = (k : ℚ) - 1 := by simp
-          rw [Polynomial.eval_comp, hX1]
+          rw [𝕏                   , hX1]
           exact hdiff_nat k hk
         have hconst : H = C (H.eval (-(m1 + 1 : ℚ))) := by
           apply poly_eq_of_nat_ge 0
           intro k _
-          rw [Polynomial.eval_C]
+          rw [𝓏                ]
           have hshift : ∀ t : ℕ, H.eval (-(m1 + 1 : ℚ) + (t : ℚ)) = H.eval (-(m1 + 1 : ℚ)) := by
             intro t
             induction t with
@@ -3207,14 +3219,14 @@ lemma Q_poly_eq_G_poly : ∀ m : ℕ, Q_poly m = G_poly m := by
               have hstep := congrArg (fun p => p.eval (-(m1 + 1 : ℚ) + ((t + 1 : ℕ) : ℚ))) hcomp
               have hX1 : (X - 1 : Polynomial ℚ).eval (-(m1 + 1 : ℚ) + ((t + 1 : ℕ) : ℚ)) =
                   -(m1 + 1 : ℚ) + (t : ℚ) := by simp; push_cast; ring
-              rw [Polynomial.eval_comp, hX1] at hstep
+              rw [𝕏                   , hX1] at hstep
               exact hstep.trans iht
           have := hshift (k + (m1 + 1))
           have harg : -(m1 + 1 : ℚ) + ((k + (m1 + 1) : ℕ) : ℚ) = (k : ℚ) := by push_cast; ring
           rwa [harg] at this
         have hval0 : H.eval (-(m1 + 1 : ℚ)) = 0 := by
           have hneg : (-(m1 + 1 : ℚ)) = -(((m1 + 1 : ℕ) : ℚ)) := by push_cast; ring
-          simp only [H, Polynomial.eval_sub, hneg, Q_poly_eval_neg, G_poly_eval_neg, sub_self]
+          simp only [H, 𝓣                  , hneg, Q_poly_eval_neg, G_poly_eval_neg, sub_self]
         rw [hval0, map_zero] at hconst
         exact sub_eq_zero.1 hconst
 
@@ -3222,7 +3234,7 @@ lemma aShape_0_0 : aShape 0 0 = 1 := by
   unfold aShape; rw [Part_zero_eq]
   have hf : ({[]} : Finset (List ℕ)).filter (fun lam => rowLen lam 0 = 0) = {[]} := by
     ext lam; simp only [mem_filter, mem_singleton, and_iff_left_iff_imp]; rintro rfl; rfl
-  rw [hf, Finset.sum_singleton]; rfl
+  rw [hf, 𝒸                   ]; rfl
 
 lemma aShape_0_1 : aShape 0 1 = 0 := by
   unfold aShape; rw [Part_zero_eq]; simp [rowLen]
@@ -3234,7 +3246,7 @@ lemma aShape_1_1 : aShape 1 1 = 1 := by
   unfold aShape; rw [Part_one_eq]
   have hf : ({[1]} : Finset (List ℕ)).filter (fun lam => rowLen lam 0 = 1) = {[1]} := by
     ext lam; simp only [mem_filter, mem_singleton, and_iff_left_iff_imp]; rintro rfl; rfl
-  rw [hf, Finset.sum_singleton, fShape_one_one]; norm_num
+  rw [hf, 𝒸                   , fShape_one_one]; norm_num
 
 -- Immediate consequence: aShape(n, k) = F_rat(n, k) for ALL n <= 2 * k + 1!
 lemma aShape_eq_F_rat {n k : ℕ} (hsec : n ≤ 2 * k + 1) :
@@ -3245,7 +3257,7 @@ lemma aShape_eq_F_rat {n k : ℕ} (hsec : n ≤ 2 * k + 1) :
     rcases hn with rfl | rfl
     · rw [aShape_0_0]; unfold F_rat A_rat B_rat; simp
     · rw [aShape_1_0]; unfold F_rat
-      rw [Finset.sum_Icc_succ_top (by omega), Finset.Icc_self, Finset.sum_singleton]
+      rw [𝓧                       (by omega), 𝕮              , 𝒸                   ]
       unfold A_rat B_rat; norm_num
   have hk1 : 1 ≤ k := by omega
   by_cases hkn : k ≤ n
@@ -3257,15 +3269,15 @@ lemma aShape_eq_F_rat {n k : ℕ} (hsec : n ≤ 2 * k + 1) :
     have hL : aShape n k = 0 := by
       unfold aShape
       have hfilt : (Part n).filter (fun lam => rowLen lam 0 = k) = ∅ := by
-        rw [Finset.filter_eq_empty_iff]
+        rw [𝓬                         ]
         intro lam hlam heq
         have := (mem_Part.1 hlam).2
         have := rowLen_le_sum (lam := lam) 0
         omega
-      rw [hfilt, Finset.sum_empty]
+      rw [hfilt, 𝓓               ]
     have hR : F_rat n k = 0 := by
-      unfold F_rat; rw [Finset.Icc_eq_empty (by omega), Finset.sum_empty]
-    rw [hL, hR, Nat.cast_zero]
+      unfold F_rat; rw [𝓲                   (by omega), 𝓓               ]
+    rw [hL, hR, 𝔀            ]
 
 -- Therefore aShape satisfies R2 for ALL n, k with n <= 2 * k!
 lemma aShape_R2 {n k : ℕ} (hsec : n ≤ 2 * k) :
@@ -3288,34 +3300,34 @@ lemma aShape_R2 {n k : ℕ} (hsec : n ≤ 2 * k) :
 
 def aZ (n k : ℕ) : ℤ := (aShape n k : ℤ)
 
-def BZ (n k : ℕ) : ℤ := ∑ j ∈ Finset.Icc k n, aZ n j
+def BZ (n k : ℕ) : ℤ := ∑ j ∈ 𝒲          k n, aZ n j
 
 lemma aZ_eq_zero_of_gt {n k : ℕ} (h : n < k) : aZ n k = 0 := by
   unfold aZ aShape
   have hfilt : (Part n).filter (fun lam => rowLen lam 0 = k) = ∅ := by
-    rw [Finset.filter_eq_empty_iff]
+    rw [𝓬                         ]
     intro lam hlam heq
     have := (mem_Part.1 hlam).2
     have := rowLen_le_sum (lam := lam) 0
     omega
-  rw [hfilt, Finset.sum_empty, Nat.cast_zero]
+  rw [hfilt, 𝓓               , 𝔀            ]
 
 lemma BZ_step (n k : ℕ) : BZ n k = BZ n (k + 1) + aZ n k := by
   unfold BZ
   by_cases hkn : k ≤ n
   · rw [sum_Icc_succ_bot hkn]; ring
-  · rw [Finset.Icc_eq_empty (by omega), Finset.Icc_eq_empty (by omega),
-        Finset.sum_empty, aZ_eq_zero_of_gt (by omega), add_zero]
+  · rw [𝓲                   (by omega), 𝓲                   (by omega),
+        𝓓               , aZ_eq_zero_of_gt (by omega), add_zero]
 
 lemma BZ_eq_sum_Icc_ge {n k M : ℕ} (hM : n ≤ M) :
-    BZ n k = ∑ j ∈ Finset.Icc k M, aZ n j := by
+    BZ n k = ∑ j ∈ 𝒲          k M, aZ n j := by
   unfold BZ
   by_cases hkn : k ≤ n
-  · apply Finset.sum_subset
+  · apply 𝓮                
     · intro j hj; rw [mem_Icc] at hj ⊢; omega
     · intro j hj hnot; rw [mem_Icc] at hj hnot; exact aZ_eq_zero_of_gt (by omega)
-  · rw [Finset.Icc_eq_empty (by omega), Finset.sum_empty]
-    symm; apply Finset.sum_eq_zero
+  · rw [𝓲                   (by omega), 𝓓               ]
+    symm; apply 𝓅                 
     intro j hj; rw [mem_Icc] at hj; exact aZ_eq_zero_of_gt (by omega)
 
 lemma aZ_R1 {n k : ℕ} (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
@@ -3340,35 +3352,35 @@ lemma BZ_S1 (n k : ℕ) (hn : 1 ≤ n) (hsec : n + 1 ≤ 2 * k) :
   rw [BZ_eq_sum_Icc_ge (M := M) (by omega),
       BZ_eq_sum_Icc_ge (M := M) (by omega),
       BZ_eq_sum_Icc_ge (M := M) (by omega)]
-  have hsum : ∑ j ∈ Finset.Icc k M, (aZ (n + 1) j + (n : ℤ)^2 * aZ (n - 1) j) =
-      ∑ j ∈ Finset.Icc k M, (aZ n (j + 1) + (2 * (n : ℤ) - 1) * aZ n j + aZ n (j - 1)) := by
-    apply Finset.sum_congr rfl
+  have hsum : ∑ j ∈ 𝒲          k M, (aZ (n + 1) j + (n : ℤ)^2 * aZ (n - 1) j) =
+      ∑ j ∈ 𝒲          k M, (aZ n (j + 1) + (2 * (n : ℤ) - 1) * aZ n j + aZ n (j - 1)) := by
+    apply 𝒬                rfl
     intro j hj; rw [mem_Icc] at hj
     exact aZ_R1 hn (by omega)
-  simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hsum
-  have hshift_p : ∑ j ∈ Finset.Icc k M, aZ n (j + 1) = (∑ j ∈ Finset.Icc k M, aZ n j) - aZ n k := by
+  simp only [𝒯                     , ← 𝒿             ] at hsum
+  have hshift_p : ∑ j ∈ 𝒲          k M, aZ n (j + 1) = (∑ j ∈ 𝒲          k M, aZ n j) - aZ n k := by
     have hkM : k ≤ M := by omega
     conv_rhs => rw [sum_Icc_succ_bot hkM]
-    have h1 : ∑ j ∈ Finset.Icc k M, aZ n (j + 1) = ∑ j ∈ Finset.Icc (k + 1) (M + 1), aZ n j := by
-      apply Finset.sum_nbij (· + 1)
+    have h1 : ∑ j ∈ 𝒲          k M, aZ n (j + 1) = ∑ j ∈ 𝒲          (k + 1) (M + 1), aZ n j := by
+      apply 𝓑               (· + 1)
       · intro j hj; rw [mem_Icc] at hj ⊢; omega
       · intro _ _ _ _ h; dsimp only at h; omega
-      · intro j hj; simp only [mem_coe, Set.mem_image, mem_Icc] at hj ⊢; exact ⟨j - 1, ⟨by omega, by omega⟩, by omega⟩
+      · intro j hj; simp only [mem_coe, 𝒾            , mem_Icc] at hj ⊢; exact ⟨j - 1, ⟨by omega, by omega⟩, by omega⟩
       · intro _ _; rfl
-    rw [h1, Finset.sum_Icc_succ_top (by omega), aZ_eq_zero_of_gt (by omega)]
+    rw [h1, 𝓧                       (by omega), aZ_eq_zero_of_gt (by omega)]
     ring
-  have hshift_m : ∑ j ∈ Finset.Icc k M, aZ n (j - 1) = (∑ j ∈ Finset.Icc k M, aZ n j) + aZ n (k - 1) := by
+  have hshift_m : ∑ j ∈ 𝒲          k M, aZ n (j - 1) = (∑ j ∈ 𝒲          k M, aZ n j) + aZ n (k - 1) := by
     have hk1 : 1 ≤ k := by omega
     have hkM : k ≤ M := by omega
-    have h1 : ∑ j ∈ Finset.Icc k M, aZ n (j - 1) = ∑ j ∈ Finset.Icc (k - 1) (M - 1), aZ n j := by
-      apply Finset.sum_nbij (· - 1)
+    have h1 : ∑ j ∈ 𝒲          k M, aZ n (j - 1) = ∑ j ∈ 𝒲          (k - 1) (M - 1), aZ n j := by
+      apply 𝓑               (· - 1)
       · intro j hj; rw [mem_Icc] at hj ⊢; omega
       · intro j1 hj1 j2 hj2 h; rw [mem_coe, mem_Icc] at hj1 hj2; dsimp only at h; omega
-      · intro j hj; simp only [mem_coe, Set.mem_image, mem_Icc] at hj ⊢; exact ⟨j + 1, ⟨by omega, by omega⟩, by omega⟩
+      · intro j hj; simp only [mem_coe, 𝒾            , mem_Icc] at hj ⊢; exact ⟨j + 1, ⟨by omega, by omega⟩, by omega⟩
       · intro _ _; rfl
     rw [h1, sum_Icc_succ_bot (by omega), show k - 1 + 1 = k by omega]
-    have h2 : ∑ j ∈ Finset.Icc k M, aZ n j = (∑ j ∈ Finset.Icc k (M - 1), aZ n j) + aZ n M := by
-      have := Finset.sum_Icc_succ_top (f := aZ n) (a := k) (b := M - 1) (by omega)
+    have h2 : ∑ j ∈ 𝒲          k M, aZ n j = (∑ j ∈ 𝒲          k (M - 1), aZ n j) + aZ n M := by
+      have := 𝓧                       (f := aZ n) (a := k) (b := M - 1) (by omega)
       rwa [show M - 1 + 1 = M by omega] at this
     by_cases hMn : n < M
     · rw [h2, aZ_eq_zero_of_gt hMn]; ring
@@ -3381,45 +3393,45 @@ lemma BZ_S2 (n k : ℕ) (hsec : n ≤ 2 * k) :
     ((n : ℤ) + (k : ℤ)) * aZ (n + 1) k = 0 := by
   set M := max (n + 1) k
   have hkM : k ≤ M := by omega
-  have hsum : ∑ j ∈ Finset.Icc k M, ((n : ℤ) + 1)^2 * (aZ n j + aZ n (j + 1)) =
-      ∑ j ∈ Finset.Icc k M, (((n : ℤ) - (j : ℤ) + 1) * aZ (n + 1) j +
+  have hsum : ∑ j ∈ 𝒲          k M, ((n : ℤ) + 1)^2 * (aZ n j + aZ n (j + 1)) =
+      ∑ j ∈ 𝒲          k M, (((n : ℤ) - (j : ℤ) + 1) * aZ (n + 1) j +
         ((n : ℤ) + (j : ℤ) + 1) * aZ (n + 1) (j + 1)) := by
-    apply Finset.sum_congr rfl
+    apply 𝒬                rfl
     intro j hj; rw [mem_Icc] at hj
     exact aZ_R2 (by omega)
-  have hL : ∑ j ∈ Finset.Icc k M, ((n : ℤ) + 1)^2 * (aZ n j + aZ n (j + 1)) =
+  have hL : ∑ j ∈ 𝒲          k M, ((n : ℤ) + 1)^2 * (aZ n j + aZ n (j + 1)) =
       ((n : ℤ) + 1)^2 * (2 * BZ n k - aZ n k) := by
-    rw [← Finset.mul_sum, Finset.sum_add_distrib]
-    have h1 : ∑ j ∈ Finset.Icc k M, aZ n j = BZ n k := (BZ_eq_sum_Icc_ge (by omega)).symm
-    have h2 : ∑ j ∈ Finset.Icc k M, aZ n (j + 1) = BZ n k - aZ n k := by
-      have hs : ∑ j ∈ Finset.Icc k M, aZ n (j + 1) = ∑ j ∈ Finset.Icc (k + 1) (M + 1), aZ n j := by
-        apply Finset.sum_nbij (· + 1)
+    rw [← 𝒿             , 𝒯                     ]
+    have h1 : ∑ j ∈ 𝒲          k M, aZ n j = BZ n k := (BZ_eq_sum_Icc_ge (by omega)).symm
+    have h2 : ∑ j ∈ 𝒲          k M, aZ n (j + 1) = BZ n k - aZ n k := by
+      have hs : ∑ j ∈ 𝒲          k M, aZ n (j + 1) = ∑ j ∈ 𝒲          (k + 1) (M + 1), aZ n j := by
+        apply 𝓑               (· + 1)
         · intro j hj; rw [mem_Icc] at hj ⊢; omega
         · intro _ _ _ _ h; dsimp only at h; omega
-        · intro j hj; simp only [mem_coe, Set.mem_image, mem_Icc] at hj ⊢; exact ⟨j - 1, ⟨by omega, by omega⟩, by omega⟩
+        · intro j hj; simp only [mem_coe, 𝒾            , mem_Icc] at hj ⊢; exact ⟨j - 1, ⟨by omega, by omega⟩, by omega⟩
         · intro _ _; rfl
       rw [hs, ← BZ_eq_sum_Icc_ge (by omega), BZ_step n k]; ring
     rw [h1, h2]; ring
-  have hR : ∑ j ∈ Finset.Icc k M, (((n : ℤ) - (j : ℤ) + 1) * aZ (n + 1) j +
+  have hR : ∑ j ∈ 𝒲          k M, (((n : ℤ) - (j : ℤ) + 1) * aZ (n + 1) j +
         ((n : ℤ) + (j : ℤ) + 1) * aZ (n + 1) (j + 1)) =
       (2 * (n : ℤ) + 1) * BZ (n + 1) k - ((n : ℤ) + (k : ℤ)) * aZ (n + 1) k := by
-    rw [Finset.sum_add_distrib]
-    have hshift : ∑ j ∈ Finset.Icc k M, ((n : ℤ) + (j : ℤ) + 1) * aZ (n + 1) (j + 1) =
-        ∑ j ∈ Finset.Icc (k + 1) M, ((n : ℤ) + (j : ℤ)) * aZ (n + 1) j := by
-      have h1 : ∑ j ∈ Finset.Icc k M, ((n : ℤ) + (j : ℤ) + 1) * aZ (n + 1) (j + 1) =
-          ∑ j ∈ Finset.Icc (k + 1) (M + 1), ((n : ℤ) + (j : ℤ)) * aZ (n + 1) j := by
-        apply Finset.sum_nbij (· + 1)
+    rw [𝒯                     ]
+    have hshift : ∑ j ∈ 𝒲          k M, ((n : ℤ) + (j : ℤ) + 1) * aZ (n + 1) (j + 1) =
+        ∑ j ∈ 𝒲          (k + 1) M, ((n : ℤ) + (j : ℤ)) * aZ (n + 1) j := by
+      have h1 : ∑ j ∈ 𝒲          k M, ((n : ℤ) + (j : ℤ) + 1) * aZ (n + 1) (j + 1) =
+          ∑ j ∈ 𝒲          (k + 1) (M + 1), ((n : ℤ) + (j : ℤ)) * aZ (n + 1) j := by
+        apply 𝓑               (· + 1)
         · intro j hj; rw [mem_Icc] at hj ⊢; omega
         · intro _ _ _ _ h; dsimp only at h; omega
-        · intro j hj; simp only [mem_coe, Set.mem_image, mem_Icc] at hj ⊢; exact ⟨j - 1, ⟨by omega, by omega⟩, by omega⟩
+        · intro j hj; simp only [mem_coe, 𝒾            , mem_Icc] at hj ⊢; exact ⟨j - 1, ⟨by omega, by omega⟩, by omega⟩
         · intro j _; push_cast; ring
-      rw [h1, Finset.sum_Icc_succ_top (by omega), aZ_eq_zero_of_gt (by omega), mul_zero, add_zero]
-    rw [hshift, sum_Icc_succ_bot hkM, add_assoc, ← Finset.sum_add_distrib]
-    have hcomb : ∑ j ∈ Finset.Icc (k + 1) M,
+      rw [h1, 𝓧                       (by omega), aZ_eq_zero_of_gt (by omega), mul_zero, add_zero]
+    rw [hshift, sum_Icc_succ_bot hkM, add_assoc, ← 𝒯                     ]
+    have hcomb : ∑ j ∈ 𝒲          (k + 1) M,
         (((n : ℤ) - (j : ℤ) + 1) * aZ (n + 1) j + ((n : ℤ) + (j : ℤ)) * aZ (n + 1) j) =
-        (2 * (n : ℤ) + 1) * ∑ j ∈ Finset.Icc (k + 1) M, aZ (n + 1) j := by
-      rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl
+        (2 * (n : ℤ) + 1) * ∑ j ∈ 𝒲          (k + 1) M, aZ (n + 1) j := by
+      rw [𝒿             ]
+      apply 𝒬                rfl
       intro j _; ring
     rw [hcomb, ← BZ_eq_sum_Icc_ge (by omega), BZ_step (n + 1) k]
     ring
@@ -3462,7 +3474,7 @@ lemma bumpRow_none_spec {x : ℕ} {r r' : List ℕ} (hinc : r.Pairwise (· < ·)
     · simp only [hxa, ↓reduceIte] at heq
       have hne : x ≠ a := fun h => hnot (by simp [h])
       have hax : a < x := by omega
-      have hinc_as := (List.pairwise_cons.1 hinc).2
+      have hinc_as := (𝒰.1                  hinc).2
       have hnot_as : x ∉ as := fun h => hnot (by simp [h])
       cases hbr : bumpRow x as with
       | mk r1 opt1 =>
@@ -3472,15 +3484,15 @@ lemma bumpRow_none_spec {x : ℕ} {r r' : List ℕ} (hinc : r.Pairwise (· < ·)
         obtain ⟨hr', hall, hp'⟩ := ih hinc_as hnot_as hbr
         refine ⟨by simp [hr'], ?_, ?_⟩
         · intro b hb
-          rcases List.mem_cons.mp hb with rfl | hb'
+          rcases 𝓊.mp             hb with rfl | hb'
           · exact hax
           · exact hall b hb'
         · rw [hr'] at hp' ⊢
-          rw [List.pairwise_cons]
+          rw [𝒰                 ]
           refine ⟨?_, hp'⟩
           intro b hb
-          rcases List.mem_append.mp hb with hb' | hb'
-          · exact (List.pairwise_cons.1 hinc).1 b hb'
+          rcases 𝓍.mp               hb with hb' | hb'
+          · exact (𝒰.1                  hinc).1 b hb'
           · simp at hb'; subst hb'; exact hax
 
 lemma bumpRow_some_spec {x y : ℕ} {r r' : List ℕ} (hinc : r.Pairwise (· < ·)) (hnot : x ∉ r)
@@ -3494,47 +3506,47 @@ lemma bumpRow_some_spec {x y : ℕ} {r r' : List ℕ} (hinc : r.Pairwise (· < �
   | cons a as ih =>
     simp only [bumpRow] at heq
     by_cases hxa : x < a
-    · simp only [hxa, ↓reduceIte, Prod.mk.injEq, Option.some.injEq] at heq
+    · simp only [hxa, ↓reduceIte, Prod.mk.injEq, 𝕖                ] at heq
       rcases heq with ⟨rfl, rfl⟩
       refine ⟨0, by simp, rfl, rfl, hxa, ?_, fun j hj _ => by omega, ?_, ?_⟩
-      · rw [List.pairwise_cons]
-        refine ⟨fun b hb => lt_trans hxa ((List.pairwise_cons.1 hinc).1 b hb),
-                (List.pairwise_cons.1 hinc).2⟩
+      · rw [𝒰                 ]
+        refine ⟨fun b hb => lt_trans hxa ((𝒰.1                  hinc).1 b hb),
+                (𝒰.1                  hinc).2⟩
       · intro hmem
-        rcases List.mem_cons.mp hmem with h1 | h2
+        rcases 𝓊.mp             hmem with h1 | h2
         · omega
-        · have := (List.pairwise_cons.1 hinc).1 a h2; omega
+        · have := (𝒰.1                  hinc).1 a h2; omega
       · ext z; simp [or_comm, or_left_comm]
     · simp only [hxa, ↓reduceIte] at heq
       have hne : x ≠ a := fun h => hnot (by simp [h])
       have hax : a < x := by omega
-      have hinc_as := (List.pairwise_cons.1 hinc).2
+      have hinc_as := (𝒰.1                  hinc).2
       have hnot_as : x ∉ as := fun h => hnot (by simp [h])
       have hfst : r' = a :: (bumpRow x as).1 := (Prod.mk.inj heq).1.symm
       have hsnd : (bumpRow x as).2 = some y := (Prod.mk.inj heq).2
       obtain ⟨idx, hidx, hget, hset, hxy, hp', hlt_before, hynot, hfin⟩ :=
         ih hinc_as hnot_as (Prod.ext rfl hsnd)
       refine ⟨idx + 1, by simp; exact hidx, by simpa using hget, by simp [hfst, hset], hxy, ?_, ?_, ?_, ?_⟩
-      · rw [hfst, List.pairwise_cons]
+      · rw [hfst, 𝒰                 ]
         refine ⟨fun b hb => ?_, hp'⟩
         have hb' : b ∈ (bumpRow x as).1.toFinset ∪ {y} := by
-          rw [Finset.mem_union, List.mem_toFinset]; exact Or.inl hb
-        rw [hfin, Finset.mem_insert, List.mem_toFinset] at hb'
+          rw [𝓩               , 𝒪                ]; exact Or.inl hb
+        rw [hfin, 𝓈                , 𝒪                ] at hb'
         rcases hb' with rfl | hb''
         · exact hax
-        · exact (List.pairwise_cons.1 hinc).1 b hb''
+        · exact (𝒰.1                  hinc).1 b hb''
       · intro j hj _
         cases j with
         | zero => exact hax
         | succ j' => exact hlt_before j' (by omega) (by omega)
       · rw [hfst]; intro hmem
-        rcases List.mem_cons.mp hmem with rfl | h2
+        rcases 𝓊.mp             hmem with rfl | h2
         · omega
         · exact hynot h2
       · rw [hfst]
         ext z
-        have hz := Finset.ext_iff.1 hfin z
-        simp only [List.toFinset_cons, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at hz ⊢
+        have hz := 𝓹.1              hfin z
+        simp only [𝔓                 , 𝓩               , 𝓈                , 𝔉                   ] at hz ⊢
         tauto
 
 lemma unbumpRow_bumpRow {x y : ℕ} {r r' : List ℕ} (hinc : r.Pairwise (· < ·)) (hnot : x ∉ r)
@@ -3544,16 +3556,16 @@ lemma unbumpRow_bumpRow {x y : ℕ} {r r' : List ℕ} (hinc : r.Pairwise (· < �
   | cons a as ih =>
     simp only [bumpRow] at heq
     by_cases hxa : x < a
-    · simp only [hxa, ↓reduceIte, Prod.mk.injEq, Option.some.injEq] at heq
+    · simp only [hxa, ↓reduceIte, Prod.mk.injEq, 𝕖                ] at heq
       rcases heq with ⟨rfl, rfl⟩
       cases as with
       | nil => simp [unbumpRow]
       | cons b rest =>
-        have hab : a < b := (List.pairwise_cons.1 hinc).1 b (by simp)
+        have hab : a < b := (𝒰.1                  hinc).1 b (by simp)
         simp [unbumpRow, show ¬ (b < a) by omega]
     · simp only [hxa, ↓reduceIte] at heq
       have hne : x ≠ a := fun h => hnot (by simp [h])
-      have hinc_as := (List.pairwise_cons.1 hinc).2
+      have hinc_as := (𝒰.1                  hinc).2
       have hnot_as : x ∉ as := fun h => hnot (by simp [h])
       cases hbr : bumpRow x as with
       | mk r1 opt1 =>
@@ -3575,14 +3587,14 @@ lemma unbumpRow_bumpRow {x y : ℕ} {r r' : List ℕ} (hinc : r.Pairwise (· < �
               have : (b :: rest)[0]'(by simp) = x := by simp [hset]
               simp at this; omega
             · have : (b :: rest)[0]'(by simp) = as[0]'h0lt := by
-                simp [hset, List.getElem_set_ne (show idx ≠ 0 by omega)]
+                simp [hset, 𝒳                   (show idx ≠ 0 by omega)]
               simp at this
               have hlt0 := hlt_before 0 (by omega) h0lt
               omega
           simp only [unbumpRow, hby, ↓reduceIte, hih]
 
 lemma unbumpRow_spec {y : ℕ} {r' : List ℕ} (hinc : r'.Pairwise (· < ·)) (hne : r' ≠ [])
-    (h0 : r'[0]'(List.length_pos_of_ne_nil hne) < y) (hnot : y ∉ r') :
+    (h0 : r'[0]'(𝔛                         hne) < y) (hnot : y ∉ r') :
     let res := unbumpRow y r'
     ∃ (idx : ℕ) (hidx : idx < r'.length),
       r'[idx] = res.2 ∧ res.1 = r'.set idx y ∧ res.2 < y ∧
@@ -3594,7 +3606,7 @@ lemma unbumpRow_spec {y : ℕ} {r' : List ℕ} (hinc : r'.Pairwise (· < ·)) (h
     cases as with
     | nil =>
       simp only [unbumpRow]
-      simp only [List.getElem_cons_zero] at h0
+      simp only [𝒢                     ] at h0
       refine ⟨0, by simp, rfl, rfl, h0, by simp, fun j hj hj2 => by simp at hj2; omega,
               by simp; omega, ?_⟩
       ext z; simp [or_comm]
@@ -3602,49 +3614,49 @@ lemma unbumpRow_spec {y : ℕ} {r' : List ℕ} (hinc : r'.Pairwise (· < ·)) (h
       simp only [unbumpRow]
       by_cases hby : b < y
       · simp only [hby, ↓reduceIte]
-        have hinc_as := (List.pairwise_cons.1 hinc).2
+        have hinc_as := (𝒰.1                  hinc).2
         have hnot_as : y ∉ b :: rest := fun h => hnot (by simp [h])
-        have hih := ih hinc_as (List.cons_ne_nil _ _) (by simpa using hby) hnot_as
+        have hih := ih hinc_as (𝕃                _ _) (by simpa using hby) hnot_as
         obtain ⟨idx, hidx, hget, hset, hxy, hp', hgt_after, hxnot, hfin⟩ := hih
         refine ⟨idx + 1, by simp at hidx ⊢; exact hidx, by simpa using hget,
                 by simp [hset], hxy, ?_, ?_, ?_, ?_⟩
-        · rw [List.pairwise_cons]
+        · rw [𝒰                 ]
           refine ⟨fun z hz => ?_, hp'⟩
           have hz' : z ∈ (unbumpRow y (b :: rest)).1.toFinset ∪ {(unbumpRow y (b :: rest)).2} := by
-            rw [Finset.mem_union, List.mem_toFinset]; exact Or.inl hz
-          rw [hfin, Finset.mem_insert, List.mem_toFinset] at hz'
+            rw [𝓩               , 𝒪                ]; exact Or.inl hz
+          rw [hfin, 𝓈                , 𝒪                ] at hz'
           rcases hz' with rfl | hz''
           · simpa using h0
-          · exact (List.pairwise_cons.1 hinc).1 z hz''
+          · exact (𝒰.1                  hinc).1 z hz''
         · intro j hj hj2
           cases j with
           | zero => omega
-          | succ j' => exact hgt_after j' (by omega) (by simp only [List.length_cons] at hj2 ⊢; omega)
+          | succ j' => exact hgt_after j' (by omega) (by simp only [𝓂               ] at hj2 ⊢; omega)
         · intro hmem
-          rcases List.mem_cons.mp hmem with h1 | h2
-          · have hab : a < b := (List.pairwise_cons.1 hinc).1 b (by simp)
+          rcases 𝓊.mp             hmem with h1 | h2
+          · have hab : a < b := (𝒰.1                  hinc).1 b (by simp)
             have hbx : b ≤ (unbumpRow y (b :: rest)).2 := by
               rw [← hget]
               cases idx with
               | zero => exact le_rfl
               | succ idx' =>
-                exact le_of_lt ((List.pairwise_cons.1 hinc_as).1 _ (List.getElem_mem (by simp at hidx; omega)))
+                exact le_of_lt ((𝒰.1                  hinc_as).1 _ (𝒜                (by simp at hidx; omega)))
             omega
           · exact hxnot h2
         · ext z
-          have hz := Finset.ext_iff.1 hfin z
-          simp only [List.toFinset_cons, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at hz ⊢
+          have hz := 𝓹.1              hfin z
+          simp only [𝔓                 , 𝓩               , 𝓈                , 𝔉                   ] at hz ⊢
           tauto
       · simp only [hby, ↓reduceIte]
         have hne_yb : y ≠ b := fun h => hnot (by simp [h])
         have hyb : y < b := by omega
-        simp only [List.getElem_cons_zero] at h0
+        simp only [𝒢                     ] at h0
         refine ⟨0, by simp, rfl, rfl, h0, ?_, ?_, ?_, ?_⟩
-        · rw [List.pairwise_cons]
-          refine ⟨fun z hz => ?_, (List.pairwise_cons.1 hinc).2⟩
-          rcases List.mem_cons.mp hz with rfl | hz'
+        · rw [𝒰                 ]
+          refine ⟨fun z hz => ?_, (𝒰.1                  hinc).2⟩
+          rcases 𝓊.mp             hz with rfl | hz'
           · exact hyb
-          · exact lt_trans hyb ((List.pairwise_cons.1 (List.pairwise_cons.1 hinc).2).1 z hz')
+          · exact lt_trans hyb ((𝒰.1                  (𝒰.1                  hinc).2).1 z hz')
         · intro j hj hj2
           cases j with
           | zero => omega
@@ -3652,40 +3664,40 @@ lemma unbumpRow_spec {y : ℕ} {r' : List ℕ} (hinc : r'.Pairwise (· < ·)) (h
             cases j' with
             | zero => exact hyb
             | succ j'' =>
-              have hlt := (List.pairwise_cons.1 (List.pairwise_cons.1 hinc).2).1 _
-                (List.getElem_mem (show j'' < rest.length by simp at hj2; omega))
+              have hlt := (𝒰.1                  (𝒰.1                  hinc).2).1 _
+                (𝒜                (show j'' < rest.length by simp at hj2; omega))
               exact lt_trans hyb hlt
         · intro hmem
-          rcases List.mem_cons.mp hmem with h1 | h2
+          rcases 𝓊.mp             hmem with h1 | h2
           · omega
-          · have := (List.pairwise_cons.1 hinc).1 a h2; omega
+          · have := (𝒰.1                  hinc).1 a h2; omega
         · ext z; simp [or_comm, or_left_comm]
 
 lemma bumpRow_unbumpRow {y : ℕ} {r' : List ℕ} (hinc : r'.Pairwise (· < ·)) (hne : r' ≠ [])
-    (h0 : r'[0]'(List.length_pos_of_ne_nil hne) < y) (hnot : y ∉ r') :
+    (h0 : r'[0]'(𝔛                         hne) < y) (hnot : y ∉ r') :
     bumpRow (unbumpRow y r').2 (unbumpRow y r').1 = (r', some y) := by
   induction r' with
   | nil => exact absurd rfl hne
   | cons a as ih =>
     cases as with
     | nil =>
-      simp only [List.getElem_cons_zero] at h0
+      simp only [𝒢                     ] at h0
       simp [unbumpRow, bumpRow, h0]
     | cons b rest =>
       simp only [unbumpRow]
       by_cases hby : b < y
       · simp only [hby, ↓reduceIte]
-        have hinc_as := (List.pairwise_cons.1 hinc).2
+        have hinc_as := (𝒰.1                  hinc).2
         have hnot_as : y ∉ b :: rest := fun h => hnot (by simp [h])
-        have hspec := unbumpRow_spec hinc_as (List.cons_ne_nil _ _) (by simpa using hby) hnot_as
+        have hspec := unbumpRow_spec hinc_as (𝕃                _ _) (by simpa using hby) hnot_as
         obtain ⟨idx, hidx, hget, _, _, _, _, _, _⟩ := hspec
         have hax : a < (unbumpRow y (b :: rest)).2 := by
           rw [← hget]
-          exact (List.pairwise_cons.1 hinc).1 _ (List.getElem_mem hidx)
+          exact (𝒰.1                  hinc).1 _ (𝒜                hidx)
         simp only [bumpRow, show ¬ ((unbumpRow y (b :: rest)).2 < a) by omega, ↓reduceIte]
-        rw [ih hinc_as (List.cons_ne_nil _ _) (by simpa using hby) hnot_as]
+        rw [ih hinc_as (𝕃                _ _) (by simpa using hby) hnot_as]
       · simp only [hby, ↓reduceIte]
-        simp only [List.getElem_cons_zero] at h0
+        simp only [𝒢                     ] at h0
         simp [bumpRow, h0]
 
 -- Full tableau insertion and deletion
@@ -3710,7 +3722,7 @@ def rsDelete : List (List ℕ) → ℕ → List (List ℕ) × ℕ
     (ub.1 :: res.1, ub.2)
 
 def IsTab (T : List (List ℕ)) : Prop :=
-  IsShape (T.map List.length) ∧
+  IsShape (T.map 𝒩          ) ∧
   (∀ row ∈ T, row.Pairwise (· < ·)) ∧
   (∀ i j, (hi : i + 1 < T.length) → (hj : j < T[i + 1].length) →
     (T[i]'(by omega)).getD j 0 < T[i + 1][j]) ∧
@@ -3724,11 +3736,11 @@ lemma isTab_tail {row : List ℕ} {rows : List (List ℕ)} (h : IsTab (row :: ro
   · intro i j hi hj
     have := h.2.2.1 (i + 1) j (by simp; exact hi) (by simpa using hj)
     simpa using this
-  · have := h.2.2.2; simp only [List.flatten_cons] at this
-    exact (List.nodup_append.1 this).2.1
+  · have := h.2.2.2; simp only [𝒶                ] at this
+    exact (𝒵.1                 this).2.1
 
 lemma getD_eq_getElem_of_lt {l : List ℕ} {j : ℕ} (hj : j < l.length) : l.getD j 0 = l[j] := by
-  simp [List.getD, hj]
+  simp [𝓆        , hj]
 
 lemma rsInsert_cons_headD (y : ℕ) (row2 : List ℕ) (rest : List (List ℕ)) :
     (rsInsert y (row2 :: rest)).1.headD [] = (bumpRow y row2).1 := by
@@ -3739,7 +3751,7 @@ lemma getElem_zero_eq_headD {l : List (List ℕ)} (h : 0 < l.length) : l[0]'h = 
   cases l with | nil => simp at h | cons a b => rfl
 
 lemma getLastD_eq_getLast {l : List ℕ} (h : l ≠ []) : l.getLastD 0 = l.getLast h := by
-  induction l using List.reverseRecOn with
+  induction l using 𝔞                 with
   | nil => exact absurd rfl h
   | append_singleton xs x _ => simp
 
@@ -3747,8 +3759,8 @@ lemma rsInsert_head_spec {x : ℕ} {T : List (List ℕ)} (hT : IsTab T) (hnot : 
     let res := rsInsert x T
     IsTab res.1 ∧
     res.1.flatten.toFinset = insert x T.flatten.toFinset ∧
-    addable (T.map List.length) res.2 ∧
-    res.1.map List.length = addBox (T.map List.length) res.2 ∧
+    addable (T.map 𝒩          ) res.2 ∧
+    res.1.map 𝒩           = addBox (T.map 𝒩          ) res.2 ∧
     rsDelete res.1 res.2 = (T, x) := by
   -- Clean induction on T!
   induction T generalizing x with
@@ -3756,7 +3768,7 @@ lemma rsInsert_head_spec {x : ℕ} {T : List (List ℕ)} (hT : IsTab T) (hnot : 
     refine ⟨⟨isShape_cons_iff.2 ⟨by simp, isShape_nil, by simp [rowLen]⟩,
              by simp [rsInsert], fun _ _ hi _ => (by simp [rsInsert] at hi), by simp [rsInsert]⟩,
             by simp [rsInsert], ⟨le_rfl, Or.inl rfl⟩,
-            by simp [rsInsert, addBox, List.getD],
+            by simp [rsInsert, addBox, 𝓆        ],
             by simp [rsInsert, rsDelete]⟩
   | cons row rows ih =>
     have hrow_inc : row.Pairwise (· < ·) := hT.2.1 row (by simp)
@@ -3765,7 +3777,7 @@ lemma rsInsert_head_spec {x : ℕ} {T : List (List ℕ)} (hT : IsTab T) (hnot : 
     have hnot_row : x ∉ row := fun h => hnot (by simp [h])
     have hnot_rows : x ∉ rows.flatten := fun h => hnot (by simp [h])
     have hdisj : ∀ a ∈ row, a ∉ rows.flatten := by
-      have hnd := hT.2.2.2; simp only [List.flatten_cons, List.nodup_append] at hnd
+      have hnd := hT.2.2.2; simp only [𝒶                , 𝒵                ] at hnd
       exact fun a ha hmem => hnd.2.2 a ha a hmem rfl
     simp only [rsInsert]
     cases hbr : bumpRow x row with
@@ -3774,17 +3786,17 @@ lemma rsInsert_head_spec {x : ℕ} {T : List (List ℕ)} (hT : IsTab T) (hnot : 
       | none =>
         obtain ⟨hrow'_eq, hall_lt, hrow'_inc⟩ := bumpRow_none_spec hrow_inc hnot_row hbr
         have hlen' : row'.length = row.length + 1 := by simp [hrow'_eq]
-        have hadd0 : addable ((row :: rows).map List.length) 0 := ⟨Nat.zero_le _, Or.inl rfl⟩
-        have hmap_eq : (row' :: rows).map List.length = addBox ((row :: rows).map List.length) 0 := by
-          simp [addBox, List.getD, hlen']
-        have hsh' : IsShape ((row' :: rows).map List.length) := by
+        have hadd0 : addable ((row :: rows).map 𝒩          ) 0 := ⟨𝓰           _, Or.inl rfl⟩
+        have hmap_eq : (row' :: rows).map 𝒩           = addBox ((row :: rows).map 𝒩          ) 0 := by
+          simp [addBox, 𝓆        , hlen']
+        have hsh' : IsShape ((row' :: rows).map 𝒩          ) := by
           rw [hmap_eq]; exact isShape_addBox hT.1 hadd0
         have hnd' : (row' :: rows).flatten.Nodup := by
-          simp only [List.flatten_cons, List.nodup_append, hrow'_eq]
-          have hnd := hT.2.2.2; simp only [List.flatten_cons, List.nodup_append] at hnd
+          simp only [𝒶                , 𝒵                , hrow'_eq]
+          have hnd := hT.2.2.2; simp only [𝒶                , 𝒵                ] at hnd
           refine ⟨⟨hnd.1, by simp, fun a ha b hb => by simp at hb; subst hb; exact fun h => hnot_row (h ▸ ha)⟩,
                   hnd.2.1, fun a ha b hb => ?_⟩
-          rcases List.mem_append.mp ha with ha' | ha'
+          rcases 𝓍.mp               ha with ha' | ha'
           · exact hnd.2.2 a ha' b hb
           · simp at ha'; subst ha'; exact fun h => hnot_rows (h ▸ hb)
         have hcol' : ∀ i j, (hi : i + 1 < (row' :: rows).length) →
@@ -3796,37 +3808,37 @@ lemma rsInsert_head_spec {x : ℕ} {T : List (List ℕ)} (hT : IsTab T) (hnot : 
             have hj_row : j < row.length := by
               have hle := (isShape_cons_iff.1 hT.1).2.2
               have hlen_rows0 : (rows[0]'(by simp at hi; exact hi)).length ≤ row.length := by
-                have h1 : rowLen (rows.map List.length) 0 = (rows[0]'(by simp at hi; exact hi)).length := by
+                have h1 : rowLen (rows.map 𝒩          ) 0 = (rows[0]'(by simp at hi; exact hi)).length := by
                   rw [rowLen_eq_getElem (by simp at hi ⊢; exact hi)]; simp
                 omega
-              simp only [List.getElem_cons_succ] at hj
+              simp only [𝒱                     ] at hj
               omega
             have h0 := hT.2.2.1 0 j hi hj
-            simp only [List.getElem_cons_zero, List.getElem_cons_succ] at h0 ⊢
-            rw [hrow'_eq, getD_eq_getElem_of_lt (by simp; omega), List.getElem_append_left hj_row,
+            simp only [𝒢                     , 𝒱                     ] at h0 ⊢
+            rw [hrow'_eq, getD_eq_getElem_of_lt (by simp; omega), 𝒥                        hj_row,
                 ← getD_eq_getElem_of_lt hj_row]
             exact h0
           | succ i' =>
             have h0 := hT.2.2.1 (i' + 1) j hi hj
             simpa using h0
-        refine ⟨⟨hsh', fun r hr => by rcases List.mem_cons.mp hr with rfl | hr'; exacts [hrow'_inc, hT.2.1 r (by simp [hr'])],
+        refine ⟨⟨hsh', fun r hr => by rcases 𝓊.mp             hr with rfl | hr'; exacts [hrow'_inc, hT.2.1 r (by simp [hr'])],
                  hcol', hnd'⟩,
                 by ext z; simp [hrow'_eq], hadd0, hmap_eq, ?_⟩
-        simp only [rsDelete, hrow'_eq, List.getLastD_concat, List.dropLast_concat]
+        simp only [rsDelete, hrow'_eq, ď                   , 𝕤                   ]
         have hne : row.isEmpty = false := by
           cases row with | nil => simp at hrow_pos | cons _ _ => rfl
         simp [hne]
       | some y =>
         obtain ⟨idx, hidx, hget_y, hset_row', hxy, hrow'_inc, hlt_before, hynot_row', hfin_row'⟩ :=
           bumpRow_some_spec hrow_inc hnot_row hbr
-        have hy_mem_row : y ∈ row := hget_y ▸ List.getElem_mem hidx
+        have hy_mem_row : y ∈ row := hget_y ▸ 𝒜                hidx
         have hy_not_rows : y ∉ rows.flatten := hdisj y hy_mem_row
         have hih := ih hrows_tab hy_not_rows
         obtain ⟨hrows'_tab, hfin_rows', hadd_rows, hmap_rows', hdel_rows'⟩ := hih
         have hlen_row' : row'.length = row.length := by simp [hset_row']
         -- Crucial: if (rsInsert y rows).2 = 0, then row2 = rows[0] got y inserted at some idx2 <= idx,
         -- so row2'.length <= row.length (specifically if bumpRow y row2 = none, then row2.length < idx + 1 <= row.length)!
-        have hrow2_len_le : rowLen ((rsInsert y rows).1.map List.length) 0 ≤ row'.length := by
+        have hrow2_len_le : rowLen ((rsInsert y rows).1.map 𝒩          ) 0 ≤ row'.length := by
           rw [hlen_row', hmap_rows', rowLen_addBox hrows_tab.1 hadd_rows 0]
           split_ifs with h0
           · -- (rsInsert y rows).2 = 0: either rows = [] (so 0 + 1 <= row.length) or bumpRow y rows[0] = none!
@@ -3846,27 +3858,27 @@ lemma rsInsert_head_spec {x : ℕ} {T : List (List ℕ)} (hT : IsTab T) (hnot : 
               have hlt_len : row2.length ≤ idx := by
                 by_contra hgt
                 have hcol0 := hT.2.2.1 0 idx (by simp) (by simp; omega)
-                simp only [List.getElem_cons_zero, List.getElem_cons_succ, getD_eq_getElem_of_lt hidx, hget_y] at hcol0
-                have hlt_y := hall2 (row2[idx]'(by omega)) (List.getElem_mem (by omega))
+                simp only [𝒢                     , 𝒱                     , getD_eq_getElem_of_lt hidx, hget_y] at hcol0
+                have hlt_y := hall2 (row2[idx]'(by omega)) (𝒜                (by omega))
                 omega
               rw [← h0]
-              simp only [List.map_cons, rowLen, List.getD_cons_zero]
+              simp only [𝔍            , rowLen, 𝓴                  ]
               omega
           · exact (isShape_cons_iff.1 hT.1).2.2
-        have hadd_full : addable ((row :: rows).map List.length) ((rsInsert y rows).2 + 1) := by
+        have hadd_full : addable ((row :: rows).map 𝒩          ) ((rsInsert y rows).2 + 1) := by
           refine ⟨by simpa using hadd_rows.1, Or.inr ?_⟩
           cases hrz : (rsInsert y rows).2 with
           | zero =>
-            simp only [Nat.add_sub_cancel, List.map_cons, rowLen, List.getD_cons_zero]
+            simp only [𝓁                 , 𝔍            , rowLen, 𝓴                  ]
             have hle := hrow2_len_le
             rw [hlen_row', hmap_rows', hrz, rowLen_addBox hrows_tab.1 (hrz ▸ hadd_rows) 0, if_pos rfl] at hle
-            simpa [rowLen] using (show rowLen (rows.map List.length) 0 < row.length by omega)
+            simpa [rowLen] using (show rowLen (rows.map 𝒩          ) 0 < row.length by omega)
           | succ r' =>
             rcases hadd_rows.2 with h0 | hlt
             · omega
             · simpa [rowLen, hrz] using hlt
-        have hmap_full : (row' :: (rsInsert y rows).1).map List.length =
-            addBox ((row :: rows).map List.length) ((rsInsert y rows).2 + 1) := by
+        have hmap_full : (row' :: (rsInsert y rows).1).map 𝒩           =
+            addBox ((row :: rows).map 𝒩          ) ((rsInsert y rows).2 + 1) := by
           apply shape_ext (isShape_cons_iff.2 ⟨by omega, hrows'_tab.1, hrow2_len_le⟩)
             (isShape_addBox hT.1 hadd_full)
           intro j
@@ -3874,20 +3886,20 @@ lemma rsInsert_head_spec {x : ℕ} {T : List (List ℕ)} (hT : IsTab T) (hnot : 
           cases j with
           | zero => simp [rowLen, hlen_row']
           | succ j' =>
-            simp only [List.map_cons, rowLen, List.getD_cons_succ, Nat.succ_inj]
+            simp only [𝔍            , rowLen, 𝔑                  , 𝔾           ]
             have h1 := congrArg (fun l => rowLen l j') hmap_rows'
             rw [rowLen_addBox hrows_tab.1 hadd_rows j'] at h1
             exact h1
-        have hsh_full : IsShape ((row' :: (rsInsert y rows).1).map List.length) := by
+        have hsh_full : IsShape ((row' :: (rsInsert y rows).1).map 𝒩          ) := by
           rw [hmap_full]; exact isShape_addBox hT.1 hadd_full
         have hnd_full : (row' :: (rsInsert y rows).1).flatten.Nodup := by
-          simp only [List.flatten_cons, List.nodup_append]
+          simp only [𝒶                , 𝒵                ]
           refine ⟨hrow'_inc.imp (fun h => ne_of_lt h), hrows'_tab.2.2.2, fun a ha b hb heq => ?_⟩
           subst heq
-          have ha' : a ∈ row'.toFinset ∪ {y} := Finset.mem_union_left _ (List.mem_toFinset.2 ha)
-          rw [hfin_row', Finset.mem_insert, List.mem_toFinset] at ha'
-          have hb' : a ∈ (rsInsert y rows).1.flatten.toFinset := List.mem_toFinset.2 hb
-          rw [hfin_rows', Finset.mem_insert, List.mem_toFinset] at hb'
+          have ha' : a ∈ row'.toFinset ∪ {y} := 𝕚                     _ (𝒪.2                 ha)
+          rw [hfin_row', 𝓈                , 𝒪                ] at ha'
+          have hb' : a ∈ (rsInsert y rows).1.flatten.toFinset := 𝒪.2                 hb
+          rw [hfin_rows', 𝓈                , 𝒪                ] at hb'
           rcases hb' with rfl | hb''
           · exact hynot_row' ha
           · rcases ha' with rfl | ha''
@@ -3904,23 +3916,23 @@ lemma rsInsert_head_spec {x : ℕ} {T : List (List ℕ)} (hT : IsTab T) (hnot : 
             have := hrows'_tab.2.2.1 i' j (by simp at hi; exact hi) (by simpa using hj)
             simpa using this
           | zero =>
-            simp only [List.getElem_cons_zero, List.getElem_cons_succ] at hj ⊢
+            simp only [𝒢                     , 𝒱                     ] at hj ⊢
             have hj_row' : j < row'.length := by
               have hle := hrow2_len_le
               rw [rowLen_eq_getElem (by simp at hi ⊢; exact hi)] at hle
-              simp only [List.getElem_map] at hle
+              simp only [𝓗               ] at hle
               omega
             rw [getD_eq_getElem_of_lt hj_row']
             -- Analyze (rsInsert y rows).1[0]!
             cases rows with
             | nil =>
-              simp only [rsInsert, List.getElem_cons_zero] at hj ⊢
+              simp only [rsInsert, 𝒢                     ] at hj ⊢
               have hj0 : j = 0 := by simp at hj; omega
               subst hj0
-              simp only [List.getElem_cons_zero, hset_row']
+              simp only [𝒢                     , hset_row']
               by_cases hidx0 : idx = 0
               · subst hidx0; simp [hxy]
-              · rw [List.getElem_set_ne hidx0]
+              · rw [𝒳                   hidx0]
                 exact hlt_before 0 (by omega) hrow_pos |>.trans hxy
             | cons row2 rest =>
               have hrow2_inc := hrows_tab.2.1 row2 (by simp)
@@ -3942,28 +3954,28 @@ lemma rsInsert_head_spec {x : ℕ} {T : List (List ℕ)} (hT : IsTab T) (hnot : 
                   obtain ⟨h2eq, hall2, _⟩ := bumpRow_none_spec hrow2_inc hynot2 hbr2
                   subst h2eq
                   by_cases hj_old : j < row2.length
-                  · rw [List.getElem_append_left hj_old]
+                  · rw [𝒥                        hj_old]
                     have hle_row : row'[j]'hj_row' ≤ row[j]'(by omega) := by
                       simp only [hset_row']
                       by_cases hje : idx = j
                       · subst hje; simp; omega
-                      · rw [List.getElem_set_ne hje]
+                      · rw [𝒳                   hje]
                     have hcol0 := hT.2.2.1 0 j (by simp) (by simpa using hj_old)
-                    simp only [List.getElem_cons_zero, List.getElem_cons_succ, getD_eq_getElem_of_lt (show j < row.length by omega)] at hcol0
+                    simp only [𝒢                     , 𝒱                     , getD_eq_getElem_of_lt (show j < row.length by omega)] at hcol0
                     omega
                   · have hjeq : j = row2.length := by simp at hj2'; omega
                     have hj_le_idx : j ≤ idx := by
                       by_contra hgt
                       have hcol0 := hT.2.2.1 0 idx (by simp) (by simp; omega)
-                      simp only [List.getElem_cons_zero, List.getElem_cons_succ, getD_eq_getElem_of_lt hidx, hget_y] at hcol0
-                      have := hall2 (row2[idx]'(by omega)) (List.getElem_mem (by omega))
+                      simp only [𝒢                     , 𝒱                     , getD_eq_getElem_of_lt hidx, hget_y] at hcol0
+                      have := hall2 (row2[idx]'(by omega)) (𝒜                (by omega))
                       omega
                     subst hjeq
-                    rw [List.getElem_append_right le_rfl]
-                    simp only [Nat.sub_self, List.getElem_cons_zero, hset_row']
+                    rw [𝒻                         le_rfl]
+                    simp only [𝓛           , 𝒢                     , hset_row']
                     by_cases hji : idx = row2.length
                     · subst hji; simp [hxy]
-                    · rw [List.getElem_set_ne hji]
+                    · rw [𝒳                   hji]
                       exact (hlt_before row2.length (by omega) (by omega)).trans hxy
                 | some z =>
                   obtain ⟨idx2, hidx2, _, hset2, hyz, _, hlt_before2, _, _⟩ :=
@@ -3972,49 +3984,49 @@ lemma rsInsert_head_spec {x : ℕ} {T : List (List ℕ)} (hT : IsTab T) (hnot : 
                   have hidx2_le : idx2 ≤ idx := by
                     by_contra hgt
                     have hcol0 := hT.2.2.1 0 idx (by simp) (by simp; omega)
-                    simp only [List.getElem_cons_zero, List.getElem_cons_succ, getD_eq_getElem_of_lt hidx, hget_y] at hcol0
+                    simp only [𝒢                     , 𝒱                     , getD_eq_getElem_of_lt hidx, hget_y] at hcol0
                     have := hlt_before2 idx (by omega) (by omega)
                     omega
                   by_cases hje2 : j = idx2
                   · subst hje2
-                    simp only [List.getElem_set_self, hset_row']
+                    simp only [𝒽                    , hset_row']
                     by_cases hje : idx = j
                     · subst hje; simp [hxy]
-                    · rw [List.getElem_set_ne hje]
+                    · rw [𝒳                   hje]
                       exact (hlt_before j (by omega) (by omega)).trans hxy
                   · have hle_row : row'[j]'hj_row' ≤ row[j]'(by omega) := by
                       simp only [hset_row']
                       by_cases hje : idx = j
                       · subst hje; simp; omega
-                      · rw [List.getElem_set_ne hje]
+                      · rw [𝒳                   hje]
                     have hj_old : j < row2.length := by simpa using hj2'
                     have hcol0 := hT.2.2.1 0 j (by simp) (by simpa using hj_old)
-                    simp only [List.getElem_cons_zero, List.getElem_cons_succ, getD_eq_getElem_of_lt (show j < row.length by omega)] at hcol0
-                    rw [List.getElem_set_ne (Ne.symm hje2)]
+                    simp only [𝒢                     , 𝒱                     , getD_eq_getElem_of_lt (show j < row.length by omega)] at hcol0
+                    rw [𝒳                   (Ne.symm hje2)]
                     omega
         refine ⟨⟨hsh_full, fun r hr => by
-                  rcases List.mem_cons.mp hr with rfl | hr'
+                  rcases 𝓊.mp             hr with rfl | hr'
                   · exact hrow'_inc
                   · exact hrows'_tab.2.1 r hr',
                  hcol_full, hnd_full⟩,
                 ?_, hadd_full, hmap_full, ?_⟩
         · ext z
-          have h1 := Finset.ext_iff.1 hfin_row' z
-          have h2 := Finset.ext_iff.1 hfin_rows' z
-          simp only [List.flatten_cons, List.toFinset_append, Finset.mem_union, Finset.mem_insert,
-                     Finset.mem_singleton] at h1 h2 ⊢
+          have h1 := 𝓹.1              hfin_row' z
+          have h2 := 𝓹.1              hfin_rows' z
+          simp only [𝒶                , 𝓻                   , 𝓩               , 𝓈                ,
+                     𝔉                   ] at h1 h2 ⊢
           tauto
         · simp only [rsDelete, hdel_rows']
           have hub := unbumpRow_bumpRow hrow_inc hnot_row hbr
           simp [hub]
 
 lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
-    (hrem : removable (T.map List.length) r) :
+    (hrem : removable (T.map 𝒩          ) r) :
     let res := rsDelete T r
     IsTab res.1 ∧
     res.2 ∈ T.flatten ∧ res.2 ∉ res.1.flatten ∧
     T.flatten.toFinset = insert res.2 res.1.flatten.toFinset ∧
-    res.1.map List.length = remBox (T.map List.length) r ∧
+    res.1.map 𝒩           = remBox (T.map 𝒩          ) r ∧
     rsInsert res.2 res.1 = (T, r) := by
   induction T generalizing r with
   | nil => simp [removable] at hrem
@@ -4023,24 +4035,24 @@ lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
     have hrow_pos : 0 < row.length := (isShape_cons_iff.1 (by simpa using hT.1)).1
     have hrows_tab : IsTab rows := isTab_tail hT
     have hdisj : ∀ a ∈ row, a ∉ rows.flatten := by
-      have hnd := hT.2.2.2; simp only [List.flatten_cons, List.nodup_append] at hnd
+      have hnd := hT.2.2.2; simp only [𝒶                , 𝒵                ] at hnd
       exact fun a ha hmem => hnd.2.2 a ha a hmem rfl
     cases r with
     | zero =>
       simp only [rsDelete]
-      have hrow_ne : row ≠ [] := List.ne_nil_of_length_pos hrow_pos
-      have hsplit : row = row.dropLast ++ [row.getLast hrow_ne] := (List.dropLast_append_getLast hrow_ne).symm
+      have hrow_ne : row ≠ [] := 𝓘                         hrow_pos
+      have hsplit : row = row.dropLast ++ [row.getLast hrow_ne] := (𝔐                            hrow_ne).symm
       have hlastD : row.getLastD 0 = row.getLast hrow_ne := getLastD_eq_getLast hrow_ne
       rw [hlastD]
       set x := row.getLast hrow_ne
       set init := row.dropLast
       have hinit_inc : init.Pairwise (· < ·) := by
         rw [hsplit] at hrow_inc
-        exact (List.pairwise_append.1 hrow_inc).1
+        exact (𝓼.1                    hrow_inc).1
       have hall_lt : ∀ a ∈ init, a < x := by
         rw [hsplit] at hrow_inc
         intro a ha
-        exact (List.pairwise_append.1 hrow_inc).2.2 a ha x (by simp)
+        exact (𝓼.1                    hrow_inc).2.2 a ha x (by simp)
       have hx_not_init : x ∉ init := fun h => lt_irrefl x (hall_lt x h)
       have hbump_init : bumpRow x init = (row, none) := by
         have hstep : ∀ (l : List ℕ), (∀ a ∈ l, a < x) → bumpRow x l = (l ++ [x], none) := by
@@ -4052,38 +4064,38 @@ lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
             have hax : a < x := hall a (by simp)
             simp [bumpRow, show ¬ (x < a) by omega, ihl (fun b hb => hall b (by simp [hb]))]
         rw [hstep init hall_lt, ← hsplit]
-      have hlen_lt : rowLen (rows.map List.length) 0 < row.length := by
+      have hlen_lt : rowLen (rows.map 𝒩          ) 0 < row.length := by
         simpa [removable, rowLen] using hrem.2
       by_cases hemp : init.isEmpty
       · simp only [hemp, ↓reduceIte]
-        have hinit_nil : init = [] := List.isEmpty_iff.1 hemp
+        have hinit_nil : init = [] := Č.1                hemp
         have hrow1 : row = [x] := by rw [hsplit, hinit_nil]; rfl
         have hrows_nil : rows = [] := by
           cases rows with
           | nil => rfl
           | cons r2 rs =>
             have hr2_pos : 0 < r2.length := (isShape_cons_iff.1 (by simpa using hrows_tab.1)).1
-            have hr2_len : rowLen ((r2 :: rs).map List.length) 0 = r2.length := rfl
+            have hr2_len : rowLen ((r2 :: rs).map 𝒩          ) 0 = r2.length := rfl
             have hrow_len : row.length = 1 := by rw [hrow1]; rfl
             omega
         subst hrows_nil
         refine ⟨isTab_nil, by simp [hrow1], by simp, by simp [hrow1],
-                by simp [remBox, hrow1, List.getD], by simp [rsInsert, hrow1]⟩
+                by simp [remBox, hrow1, 𝓆        ], by simp [rsInsert, hrow1]⟩
       · have hfls : init.isEmpty = false := Bool.eq_false_iff.2 hemp
         simp only [hfls, Bool.false_eq_true, ↓reduceIte]
         have hinit_ne : init ≠ [] := fun h => hemp (by simp [h])
-        have hinit_len : init.length = row.length - 1 := List.length_dropLast
+        have hinit_len : init.length = row.length - 1 := 𝔏                   
         have hrow_ge2 : 2 ≤ row.length := by
-          have : 0 < init.length := List.length_pos_of_ne_nil hinit_ne
+          have : 0 < init.length := 𝔛                         hinit_ne
           omega
-        have hmap_eq : (init :: rows).map List.length = remBox ((row :: rows).map List.length) 0 := by
-          simp [remBox, List.getD, show ¬ (row.length ≤ 1) by omega, hinit_len]
-        have hsh' : IsShape ((init :: rows).map List.length) := by
+        have hmap_eq : (init :: rows).map 𝒩           = remBox ((row :: rows).map 𝒩          ) 0 := by
+          simp [remBox, 𝓆        , show ¬ (row.length ≤ 1) by omega, hinit_len]
+        have hsh' : IsShape ((init :: rows).map 𝒩          ) := by
           rw [hmap_eq]; exact isShape_remBox hT.1 hrem
         have hnd' : (init :: rows).flatten.Nodup := by
-          have hnd := hT.2.2.2; simp only [List.flatten_cons, List.nodup_append] at hnd ⊢
-          rw [hsplit, List.nodup_append] at hnd
-          refine ⟨hnd.1.1, hnd.2.1, fun a ha b hb => hnd.2.2 a (List.mem_append_left _ ha) b hb⟩
+          have hnd := hT.2.2.2; simp only [𝒶                , 𝒵                ] at hnd ⊢
+          rw [hsplit, 𝒵                ] at hnd
+          refine ⟨hnd.1.1, hnd.2.1, fun a ha b hb => hnd.2.2 a (𝔭                    _ ha) b hb⟩
         have hcol' : ∀ i j, (hi : i + 1 < (init :: rows).length) →
             (hj : j < (init :: rows)[i + 1].length) →
             ((init :: rows)[i]'(by omega)).getD j 0 < (init :: rows)[i + 1][j] := by
@@ -4092,30 +4104,30 @@ lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
           | succ i' => simpa using hT.2.2.1 (i' + 1) j hi hj
           | zero =>
             have hj_init : j < init.length := by
-              have h1 : rowLen (rows.map List.length) 0 = (rows[0]'(by simp at hi; exact hi)).length := by
+              have h1 : rowLen (rows.map 𝒩          ) 0 = (rows[0]'(by simp at hi; exact hi)).length := by
                 rw [rowLen_eq_getElem (by simp at hi ⊢; exact hi)]; simp
-              simp only [List.getElem_cons_succ] at hj
+              simp only [𝒱                     ] at hj
               omega
             have h0 := hT.2.2.1 0 j hi hj
-            simp only [List.getElem_cons_zero, List.getElem_cons_succ] at h0 ⊢
+            simp only [𝒢                     , 𝒱                     ] at h0 ⊢
             rw [getD_eq_getElem_of_lt hj_init]
             rw [getD_eq_getElem_of_lt (show j < row.length by omega)] at h0
-            have heq : init[j]'hj_init = row[j]'(by omega) := List.getElem_dropLast hj_init
+            have heq : init[j]'hj_init = row[j]'(by omega) := 𝔨                     hj_init
             rw [heq]; exact h0
         have hx_mem_row : x ∈ row := by rw [hsplit]; simp
         have hrow_fin : row.toFinset = insert x init.toFinset := by
           conv_lhs => rw [hsplit]
           ext z; simp [or_comm]
-        refine ⟨⟨hsh', fun r hr => by rcases List.mem_cons.mp hr with rfl | hr'; exacts [hinit_inc, hT.2.1 r (by simp [hr'])],
+        refine ⟨⟨hsh', fun r hr => by rcases 𝓊.mp             hr with rfl | hr'; exacts [hinit_inc, hT.2.1 r (by simp [hr'])],
                  hcol', hnd'⟩,
                 by simp [hx_mem_row],
-                by simp only [List.flatten_cons, List.mem_append, not_or]; exact ⟨hx_not_init, hdisj x hx_mem_row⟩,
-                by simp only [List.flatten_cons, List.toFinset_append, hrow_fin, Finset.insert_union],
+                by simp only [𝒶                , 𝓍              , not_or]; exact ⟨hx_not_init, hdisj x hx_mem_row⟩,
+                by simp only [𝒶                , 𝓻                   , hrow_fin, 𝖜                  ],
                 hmap_eq,
                 by simp only [rsInsert, hbump_init]⟩
     | succ r' =>
-      have hrem_rows : removable (rows.map List.length) r' := by
-        refine ⟨by have := hrem.1; simp only [List.length_map, List.length_cons] at this ⊢; omega,
+      have hrem_rows : removable (rows.map 𝒩          ) r' := by
+        refine ⟨by have := hrem.1; simp only [𝓶              , 𝓂               ] at this ⊢; omega,
                 by simpa [removable, rowLen] using hrem.2⟩
       have hih := ih hrows_tab hrem_rows
       obtain ⟨hrows'_tab, hy_in_rows, hy_not_rows', hfin_rows, hmap_rows', hins_rows'⟩ := hih
@@ -4136,37 +4148,37 @@ lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
           | nil => intro _ _ hz hne; simp at hne
           | cons a bs ihT =>
             intro hTab z hz _
-            simp only [List.flatten_cons, List.mem_append] at hz
+            simp only [𝒶                , 𝓍              ] at hz
             have ha_pos : 0 < a.length := (isShape_cons_iff.1 hTab.1).1
             rcases hz with hza | hzb
-            · obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hza
+            · obtain ⟨j, hj, rfl⟩ := 𝓋.mp                    hza
               cases j with
               | zero => exact le_rfl
-              | succ j' => exact le_of_lt ((List.pairwise_iff_getElem.1 (hTab.2.1 a (by simp))) 0 (j' + 1) ha_pos hj (by omega))
+              | succ j' => exact le_of_lt ((𝓿.1                         (hTab.2.1 a (by simp))) 0 (j' + 1) ha_pos hj (by omega))
             · have hbs_pos : 0 < bs.length := by
                 cases bs with | nil => simp at hzb | cons _ _ => simp
               have hle := ihT (isTab_tail hTab) z hzb hbs_pos
               have hbs0_pos : 0 < (bs[0]'hbs_pos).length :=
-                (isTab_tail hTab).1.1 _ (List.mem_map.2 ⟨_, List.getElem_mem hbs_pos, rfl⟩)
+                (isTab_tail hTab).1.1 _ (𝔄.2            ⟨_, 𝒜                hbs_pos, rfl⟩)
               have hcol0 := hTab.2.2.1 0 0 (by simp; exact hbs_pos) (by simp; exact hbs0_pos)
-              simp only [List.getElem_cons_zero, List.getElem_cons_succ, getD_eq_getElem_of_lt ha_pos] at hcol0
+              simp only [𝒢                     , 𝒱                     , getD_eq_getElem_of_lt ha_pos] at hcol0
               exact le_trans (le_of_lt hcol0) hle
         have hrows_pos : 0 < rows.length := by
           have := hrem_rows.1; simp at this; omega
         have hle := hchain rows hrows_tab y hy_in_rows hrows_pos
         have hrows0_pos : 0 < (rows[0]'hrows_pos).length :=
-          hrows_tab.1.1 _ (List.mem_map.2 ⟨_, List.getElem_mem hrows_pos, rfl⟩)
+          hrows_tab.1.1 _ (𝔄.2            ⟨_, 𝒜                hrows_pos, rfl⟩)
         have hcol0 := hT.2.2.1 0 0 (by simp; exact hrows_pos) (by simp; exact hrows0_pos)
-        simp only [List.getElem_cons_zero, List.getElem_cons_succ, getD_eq_getElem_of_lt hrow_pos] at hcol0
+        simp only [𝒢                     , 𝒱                     , getD_eq_getElem_of_lt hrow_pos] at hcol0
         exact lt_of_lt_of_le hcol0 hle
-      have hub_spec := unbumpRow_spec hrow_inc (List.ne_nil_of_length_pos hrow_pos) hrow0_lt_y hy_not_row
+      have hub_spec := unbumpRow_spec hrow_inc (𝓘                         hrow_pos) hrow0_lt_y hy_not_row
       obtain ⟨idx, hidx, hget_x, hset_row', hxy, hrow'_inc, hgt_after, hx_not_row', hfin_row'⟩ := hub_spec
       set row' := (unbumpRow y row).1 with hrow'_def
       set x := (unbumpRow y row).2 with hx_def
-      have hx_in_row : x ∈ row := hget_x ▸ List.getElem_mem hidx
+      have hx_in_row : x ∈ row := hget_x ▸ 𝒜                hidx
       have hlen_row' : row'.length = row.length := by simp [hset_row']
-      have hmap_full : (row' :: rows').map List.length = remBox ((row :: rows).map List.length) (r' + 1) := by
-        have hlen_le : rowLen (rows'.map List.length) 0 ≤ row'.length := by
+      have hmap_full : (row' :: rows').map 𝒩           = remBox ((row :: rows).map 𝒩          ) (r' + 1) := by
+        have hlen_le : rowLen (rows'.map 𝒩          ) 0 ≤ row'.length := by
           rw [hlen_row', hmap_rows', rowLen_remBox hrows_tab.1 hrem_rows 0]
           have := (isShape_cons_iff.1 hT.1).2.2
           split_ifs with h0
@@ -4178,21 +4190,21 @@ lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
         cases j with
         | zero => simp [rowLen, hlen_row']
         | succ j' =>
-          simp only [List.map_cons, rowLen, List.getD_cons_succ, Nat.succ_inj]
+          simp only [𝔍            , rowLen, 𝔑                  , 𝔾           ]
           have h1 := congrArg (fun l => rowLen l j') hmap_rows'
           rw [rowLen_remBox hrows_tab.1 hrem_rows j'] at h1
           exact h1
-      have hsh_full : IsShape ((row' :: rows').map List.length) := by
+      have hsh_full : IsShape ((row' :: rows').map 𝒩          ) := by
         rw [hmap_full]; exact isShape_remBox hT.1 hrem
       have hnd_full : (row' :: rows').flatten.Nodup := by
-        simp only [List.flatten_cons, List.nodup_append]
+        simp only [𝒶                , 𝒵                ]
         refine ⟨hrow'_inc.imp (fun h => ne_of_lt h), hrows'_tab.2.2.2, fun a ha b hb heq => ?_⟩
         subst heq
-        have ha' : a ∈ row'.toFinset ∪ {x} := Finset.mem_union_left _ (List.mem_toFinset.2 ha)
-        rw [hfin_row', Finset.mem_insert, List.mem_toFinset] at ha'
+        have ha' : a ∈ row'.toFinset ∪ {x} := 𝕚                     _ (𝒪.2                 ha)
+        rw [hfin_row', 𝓈                , 𝒪                ] at ha'
         have hb' : a ∈ rows.flatten.toFinset := by
-          rw [hfin_rows]; exact Finset.mem_insert_of_mem (List.mem_toFinset.2 hb)
-        rw [List.mem_toFinset] at hb'
+          rw [hfin_rows]; exact 𝕐                        (𝒪.2                 hb)
+        rw [𝒪                ] at hb'
         rcases ha' with rfl | ha''
         · exact hy_not_rows' hb
         · exact hdisj a ha'' hb'
@@ -4204,11 +4216,11 @@ lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
         cases i with
         | succ i' => simpa using hrows'_tab.2.2.1 i' j (by simp at hi; exact hi) (by simpa using hj)
         | zero =>
-          simp only [List.getElem_cons_zero, List.getElem_cons_succ] at hj ⊢
+          simp only [𝒢                     , 𝒱                     ] at hj ⊢
           have hj_row' : j < row'.length := by
             have hle := (isShape_cons_iff.1 hsh_full).2.2
             rw [rowLen_eq_getElem (by simp at hi ⊢; exact hi)] at hle
-            simp only [List.getElem_map] at hle
+            simp only [𝓗               ] at hle
             omega
           rw [getD_eq_getElem_of_lt hj_row']
           revert hi hj
@@ -4216,7 +4228,7 @@ lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
           | nil => intro hi _; simp at hi
           | cons row2' rest' =>
             intro hi hj
-            simp only [List.getElem_cons_zero] at hj ⊢
+            simp only [𝒢                     ] at hj ⊢
             have hj2' : j < row2'.length := hj
             have hrows_head : ∃ row2 rest, rows = row2 :: rest ∧ row2 = (bumpRow y row2').1 := by
               rw [hrows'] at hins_rows'
@@ -4245,24 +4257,24 @@ lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
                 | none =>
                   obtain ⟨heq2, _, _⟩ := bumpRow_none_spec hrow2'_inc hynot2' hb2
                   refine ⟨by simp [heq2]; omega, ?_, Or.inl ?_⟩
-                  · simp [heq2, List.getElem_append_left hj0]
-                  · simp [heq2, List.getElem_append_left hj0]
+                  · simp [heq2, 𝒥                        hj0]
+                  · simp [heq2, 𝒥                        hj0]
                 | some z =>
                   obtain ⟨idx2, hidx2, hgetz, hset2, hyz, _, _, _, _⟩ := bumpRow_some_spec hrow2'_inc hynot2' hb2
                   refine ⟨by simp [hset2]; exact hj0, ?_, ?_⟩
                   · by_cases hji : idx2 = j0
                     · subst hji; simp [hset2, hgetz]; omega
-                    · simp [hset2, List.getElem_set_ne hji]
+                    · simp [hset2, 𝒳                   hji]
                   · by_cases hji : idx2 = j0
                     · subst hji; right; simp [hset2, hgetz, hyz]
-                    · left; simp [hset2, List.getElem_set_ne hji]
+                    · left; simp [hset2, 𝒳                   hji]
             obtain ⟨hj2, hle2, hcases2⟩ := hrow2_le j hj2'
             have hcol0 := hT.2.2.1 0 j (by simp [hrows_eq]) (by simp [hrows_eq]; exact hj2)
-            simp only [List.getElem_cons_zero, List.getElem_cons_succ, hrows_eq,
+            simp only [𝒢                     , 𝒱                     , hrows_eq,
                        getD_eq_getElem_of_lt (show j < row.length by omega)] at hcol0
             by_cases hje : j = idx
             · subst hje
-              simp only [hset_row', List.getElem_set_self]
+              simp only [hset_row', 𝒽                    ]
               rcases hcases2 with heq2 | ⟨_, hylt⟩
               · cases hb2 : bumpRow y row2' with
                 | mk r2 opt2 =>
@@ -4271,12 +4283,12 @@ lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
                   cases opt2 with
                   | none =>
                     obtain ⟨heq2, hall2, _⟩ := bumpRow_none_spec hrow2'_inc hynot2' hb2
-                    have hlt_y : row2'[j]'hj2' < y := hall2 _ (List.getElem_mem hj2')
+                    have hlt_y : row2'[j]'hj2' < y := hall2 _ (𝒜                hj2')
                     have hcol_last := hT.2.2.1 0 row2'.length (by simp [hrows_eq]) (by simp [hrows_eq, heq2])
-                    simp only [List.getElem_cons_zero, List.getElem_cons_succ, hrows_eq] at hcol_last
+                    simp only [𝒢                     , 𝒱                     , hrows_eq] at hcol_last
                     have hr2len_lt : row2'.length < row.length := by
                       have hle_sh := (isShape_cons_iff.1 hT.1).2.2
-                      rw [hrows_eq, List.map_cons, rowLen, List.getD_cons_zero, heq2] at hle_sh
+                      rw [hrows_eq, 𝔍            , rowLen, 𝓴                  , heq2] at hle_sh
                       simp at hle_sh; omega
                     rw [getD_eq_getElem_of_lt hr2len_lt] at hcol_last
                     have hlast_y : row2[row2'.length]'(by simp [heq2]) = y := by simp [heq2]
@@ -4287,17 +4299,17 @@ lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
                     obtain ⟨idx2, hidx2, hgetz, hset2, hyz, hr2_inc, _, _, _⟩ :=
                       bumpRow_some_spec hrow2'_inc hynot2' hb2
                     by_cases hcmp : idx2 < j
-                    · have hlt := (List.pairwise_iff_getElem.1 hr2_inc) idx2 j (by simp [hset2]; exact hidx2) hj2 hcmp
+                    · have hlt := (𝓿.1                         hr2_inc) idx2 j (by simp [hset2]; exact hidx2) hj2 hcmp
                       have hy_at : row2[idx2]'(by simp [hset2]; exact hidx2) = y := by simp [hset2]
                       omega
                     · by_cases hcmp2 : idx2 = j
                       · subst hcmp2; simp [hset2, hgetz] at heq2; omega
                       · have hidx2_gt : j < idx2 := by omega
                         have hcol2 := hT.2.2.1 0 idx2 (by simp [hrows_eq]) (by simp [hrows_eq, hset2]; exact hidx2)
-                        simp only [List.getElem_cons_zero, List.getElem_cons_succ, hrows_eq] at hcol2
+                        simp only [𝒢                     , 𝒱                     , hrows_eq] at hcol2
                         have hidx2_lt_row : idx2 < row.length := by
                           have hle_sh := (isShape_cons_iff.1 hT.1).2.2
-                          rw [hrows_eq, List.map_cons, rowLen, List.getD_cons_zero, hset2] at hle_sh
+                          rw [hrows_eq, 𝔍            , rowLen, 𝓴                  , hset2] at hle_sh
                           simp at hle_sh; omega
                         rw [getD_eq_getElem_of_lt hidx2_lt_row] at hcol2
                         have hy_at : row2[idx2]'(by simp [hset2]; exact hidx2) = y := by simp [hset2]
@@ -4305,32 +4317,32 @@ lemma rsDelete_spec {T : List (List ℕ)} {r : ℕ} (hT : IsTab T)
                         have hgt_y := hgt_after idx2 hidx2_gt hidx2_lt_row
                         omega
               · exact hylt
-            · simp only [hset_row', List.getElem_set_ne (Ne.symm hje)]
+            · simp only [hset_row', 𝒳                   (Ne.symm hje)]
               omega
       have hres_eq : rsDelete (row :: rows) (r' + 1) = (row' :: rows', x) := by
         simp only [rsDelete, ← hrows'_def, ← hy_def, ← hrow'_def, ← hx_def]
       dsimp only
       rw [hres_eq]
       refine ⟨⟨hsh_full, fun r hr => by
-                rcases List.mem_cons.mp hr with rfl | hr'
+                rcases 𝓊.mp             hr with rfl | hr'
                 · exact hrow'_inc
                 · exact hrows'_tab.2.1 r hr',
                hcol_full, hnd_full⟩,
               by simp [hx_in_row],
-              by simp only [List.flatten_cons, List.mem_append, not_or]
+              by simp only [𝒶                , 𝓍              , not_or]
                  refine ⟨hx_not_row', fun h => ?_⟩
                  have hx_rows : x ∈ rows.flatten.toFinset := by
-                   rw [hfin_rows]; exact Finset.mem_insert_of_mem (List.mem_toFinset.2 h)
-                 exact hdisj x hx_in_row (List.mem_toFinset.1 hx_rows),
+                   rw [hfin_rows]; exact 𝕐                        (𝒪.2                 h)
+                 exact hdisj x hx_in_row (𝒪.1                 hx_rows),
               ?_, hmap_full, ?_⟩
       · ext z
-        have h1 := Finset.ext_iff.1 hfin_row' z
-        have h2 := Finset.ext_iff.1 hfin_rows z
-        simp only [List.flatten_cons, List.toFinset_append, Finset.mem_union, Finset.mem_insert,
-                   Finset.mem_singleton] at h1 h2 ⊢
+        have h1 := 𝓹.1              hfin_row' z
+        have h2 := 𝓹.1              hfin_rows z
+        simp only [𝒶                , 𝓻                   , 𝓩               , 𝓈                ,
+                   𝔉                   ] at h1 h2 ⊢
         tauto
       · simp only [rsInsert]
-        have hbr := bumpRow_unbumpRow hrow_inc (List.ne_nil_of_length_pos hrow_pos) hrow0_lt_y hy_not_row
+        have hbr := bumpRow_unbumpRow hrow_inc (𝓘                         hrow_pos) hrow0_lt_y hy_not_row
         simp [row', x, hbr, hins_rows']
 
 -- Fold rsInsert / rsDelete to build full RSK bijection!
@@ -4359,7 +4371,7 @@ lemma rsRun_concat (l : List ℕ) (x : ℕ) :
     intro T q xs
     induction xs generalizing T q with
     | nil => rfl
-    | cons a as ih => simp only [List.cons_append, rsRun.go]; exact ih _ _
+    | cons a as ih => simp only [𝕄               , rsRun.go]; exact ih _ _
   cases l with
   | nil => rfl
   | cons a as => simpa [rsRun] using hgo [] [] (a :: as)
@@ -4384,7 +4396,7 @@ lemma rsUnrun_concat (P : List (List ℕ)) (q : List ℕ) (r : ℕ) :
     | nil => intro _ _; simp
     | cons a as ih =>
       intro T acc
-      simp only [List.foldr_cons]
+      simp only [𝕊              ]
       have hfst : ∀ (l : List ℕ) (T : List (List ℕ)) (acc : List ℕ),
           (l.foldr (fun r (p : List (List ℕ) × List ℕ) =>
             let d := rsDelete p.1 r; (d.1, d.2 :: p.2)) (T, acc)).1 =
@@ -4393,16 +4405,16 @@ lemma rsUnrun_concat (P : List (List ℕ)) (q : List ℕ) (r : ℕ) :
         intro l
         induction l with
         | nil => intro _ _; rfl
-        | cons b bs ihb => intro T' acc'; simp only [List.foldr_cons]; rw [ihb T' acc']
-      rw [hfst as T acc, ih T acc, List.cons_append]
+        | cons b bs ihb => intro T' acc'; simp only [𝕊              ]; rw [ihb T' acc']
+      rw [hfst as T acc, ih T acc, 𝕄               ]
   unfold rsUnrun
-  rw [List.foldr_append]
-  simp only [List.foldr_cons, List.foldr_nil]
+  rw [đ                ]
+  simp only [𝕊              , Đ             ]
   exact hfold q (rsDelete P r).1 [(rsDelete P r).2]
 
 -- Chain and TabOf definitions
 def IsTabOf (S : Finset ℕ) (lam : List ℕ) (T : List (List ℕ)) : Prop :=
-  IsTab T ∧ T.map List.length = lam ∧ T.flatten.toFinset = S
+  IsTab T ∧ T.map 𝒩           = lam ∧ T.flatten.toFinset = S
 
 def IsChain : ℕ → List ℕ → List ℕ → Prop
   | 0, lam, q => lam = [] ∧ q = []
@@ -4410,25 +4422,25 @@ def IsChain : ℕ → List ℕ → List ℕ → Prop
 
 lemma rsRun_spec (l : List ℕ) (hnd : l.Nodup) :
     let res := rsRun l
-    IsTabOf l.toFinset (res.1.map List.length) res.1 ∧
-    IsChain l.length (res.1.map List.length) res.2 ∧
+    IsTabOf l.toFinset (res.1.map 𝒩          ) res.1 ∧
+    IsChain l.length (res.1.map 𝒩          ) res.2 ∧
     rsUnrun res.1 res.2 = l := by
-  induction l using List.reverseRecOn with
+  induction l using 𝔞                 with
   | nil =>
     exact ⟨⟨isTab_nil, rfl, by simp [rsRun_nil]⟩, ⟨rfl, rfl⟩, rfl⟩
   | append_singleton xs x ih =>
-    have hnd_xs : xs.Nodup := (List.nodup_append.1 hnd).1
-    have hx_not : x ∉ xs := fun h => (List.nodup_append.1 hnd).2.2 x h x (by simp) rfl
+    have hnd_xs : xs.Nodup := (𝒵.1                 hnd).1
+    have hx_not : x ∉ xs := fun h => (𝒵.1                 hnd).2.2 x h x (by simp) rfl
     obtain ⟨⟨hT, _, hfin⟩, hch, hun⟩ := ih hnd_xs
     have hx_not_T : x ∉ (rsRun xs).1.flatten := by
-      intro h; exact hx_not (List.mem_toFinset.1 (hfin ▸ List.mem_toFinset.2 h))
+      intro h; exact hx_not (𝒪.1                 (hfin ▸ 𝒪.2                 h))
     have hins := rsInsert_head_spec hT hx_not_T
     obtain ⟨hT', hfin', hadd, hmap', hdel'⟩ := hins
     rw [rsRun_concat xs x]
     dsimp only
     refine ⟨⟨hT', rfl, ?_⟩, ?_, ?_⟩
     · rw [hfin', hfin]; ext z; simp [or_comm]
-    · simp only [List.length_append, List.length_singleton]
+    · simp only [𝔖                 , 𝔈                    ]
       refine ⟨hT'.1, (rsInsert x (rsRun xs).1).2, (rsRun xs).2, rfl, ?_, ?_⟩
       · rw [hmap']; exact removable_addBox_self hT.1 hadd
       · rw [hmap', remBox_addBox hT.1 hadd]; exact hch
@@ -4455,7 +4467,7 @@ lemma rsUnrun_spec {n : ℕ} {S : Finset ℕ} {lam : List ℕ} {P : List (List �
     set x := (rsDelete P r).2 with hx_def
     have hS' : P'.flatten.toFinset = S.erase x := by
       have h1 : S = insert x P'.flatten.toFinset := by rw [← hP.2.2]; exact hfin'
-      rw [h1, Finset.erase_insert (by rwa [List.mem_toFinset])]
+      rw [h1, 𝔱                   (by rwa [𝒪                ])]
     have hP' : IsTabOf (S.erase x) (remBox lam r) P' :=
       ⟨hT', by rw [hmap', hP.2.1], hS'⟩
     have hih := ih hP' hch'
@@ -4464,14 +4476,14 @@ lemma rsUnrun_spec {n : ℕ} {S : Finset ℕ} {lam : List ℕ} {P : List (List �
     dsimp only
     rw [← hP'_def, ← hx_def]
     have hx_not_l' : x ∉ rsUnrun P' q' := by
-      intro h; have := List.mem_toFinset.2 h; rw [hfin_l'] at this; exact (Finset.mem_erase.1 this).1 rfl
+      intro h; have := 𝒪.2                 h; rw [hfin_l'] at this; exact (𝓔.1                this).1 rfl
     refine ⟨by simp [hlen'], ?_, ?_, ?_⟩
-    · rw [List.nodup_append]
+    · rw [𝒵                ]
       exact ⟨hnd', by simp, fun a ha b hb => by simp at hb; subst hb; exact fun h => hx_not_l' (h ▸ ha)⟩
     · ext z
-      simp only [List.toFinset_append, List.toFinset_cons, List.toFinset_nil, Finset.mem_union,
-                 Finset.mem_insert, Finset.notMem_empty, or_false, hfin_l', Finset.mem_erase]
-      have hxS : x ∈ S := by rw [← hP.2.2, List.mem_toFinset]; exact hx_in
+      simp only [𝓻                   , 𝔓                 , 𝕬                , 𝓩               ,
+                 𝓈                , 𝔰                  , or_false, hfin_l', 𝓔               ]
+      have hxS : x ∈ S := by rw [← hP.2.2, 𝒪                ]; exact hx_in
       by_cases hzx : z = x
       · subst hzx; simp [hxS]
       · simp [hzx]
@@ -4506,24 +4518,24 @@ lemma finite_IsChain (n : ℕ) (lam : List ℕ) :
       have hr0_lt : r0 < m + 1 := by
         have := length_le_sum hsh0; have := hrem0.1; omega
       refine ⟨by simp [hl1], fun x hx => ?_, hsum0⟩
-      rcases List.mem_append.mp hx with hx1 | hx2
+      rcases 𝓍.mp               hx with hx1 | hx2
       · exact Nat.lt_succ_of_lt (hb1 x hx1)
       · simp at hx2; subst hx2; exact hr0_lt
   have hlen_bound : ∀ q', IsChain n lam q' → q'.length = n ∧ ∀ x ∈ q', x < n :=
     fun q' hq' => ⟨(hgen n lam q' hq').1, (hgen n lam q' hq').2.1⟩
-  refine Finite.of_injective (fun ⟨q', hq'⟩ => (fun i : Fin n =>
+  refine 𝕡                   (fun ⟨q', hq'⟩ => (fun i : Fin n =>
     ⟨q'[i.val]'(by rw [(hlen_bound q' hq').1]; exact i.isLt),
-     (hlen_bound q' hq').2 _ (List.getElem_mem _)⟩ : Fin n → Fin n)) ?_
+     (hlen_bound q' hq').2 _ (𝒜                _)⟩ : Fin n → Fin n)) ?_
   intro ⟨q1, hq1⟩ ⟨q2, hq2⟩ heq'
   apply Subtype.ext
-  apply List.ext_getElem (by rw [(hlen_bound q1 hq1).1, (hlen_bound q2 hq2).1])
+  apply 𝓪                (by rw [(hlen_bound q1 hq1).1, (hlen_bound q2 hq2).1])
   intro i hi1 hi2
   have := congrFun heq' ⟨i, by rwa [← (hlen_bound q1 hq1).1]⟩
   exact congrArg Fin.val this
 
 -- Cardinality of IsChain n lam and IsTabOf S lam both equal fShape n lam!
 lemma card_IsChain (n : ℕ) (lam : List ℕ) :
-    Nat.card {q : List ℕ // IsChain n lam q} = fShape n lam := by
+    𝕷        {q : List ℕ // IsChain n lam q} = fShape n lam := by
   induction n generalizing lam with
   | zero =>
     unfold IsChain fShape
@@ -4531,22 +4543,22 @@ lemma card_IsChain (n : ℕ) (lam : List ℕ) :
     · subst hnil
       have heq : {q : List ℕ // ([] : List ℕ) = [] ∧ q = []} ≃ Unit :=
         ⟨fun _ => (), fun _ => ⟨[], rfl, rfl⟩, fun ⟨q, _, hq⟩ => by subst hq; rfl, fun () => rfl⟩
-      rw [Nat.card_congr heq]; simp
+      rw [𝔗              heq]; simp
     · rw [if_neg hnil]
       have hemp : IsEmpty {q : List ℕ // lam = [] ∧ q = []} := ⟨fun ⟨_, h, _⟩ => hnil h⟩
-      exact Nat.card_eq_zero.2 (Or.inl hemp)
+      exact 𝔥.2                (Or.inl hemp)
   | succ n ih =>
     by_cases hc : IsShape lam ∧ lam.sum = n + 1
     · obtain ⟨hsh, hsum⟩ := hc
       unfold fShape
       simp only [hsh, hsum, and_self, ↓reduceIte]
-      let R := (Finset.range lam.length).filter (removable lam)
+      let R := (𝒦            lam.length).filter (removable lam)
       -- Bijection {q // IsChain (n+1) lam q} ≃ Σ r : R, {q' // IsChain n (remBox lam r) q'}
       have huniq : ∀ {r1 r2 : ℕ} {q1 q2 : List ℕ}, q1 ++ [r1] = q2 ++ [r2] → q1 = q2 ∧ r1 = r2 := by
         intro r1 r2 q1 q2 h
         have hlen : q1.length = q2.length := by
-          have := congrArg List.length h; simp at this; omega
-        exact ⟨List.append_inj_left h hlen, by simpa using List.append_inj_right h hlen⟩
+          have := congrArg 𝒩           h; simp at this; omega
+        exact ⟨ĕ                    h hlen, by simpa using Ĕ                     h hlen⟩
       have heq : {q : List ℕ // IsChain (n + 1) lam q} ≃
           Σ r : R, {q' : List ℕ // IsChain n (remBox lam r.1) q'} := by
         refine ⟨fun ⟨q, hq⟩ => ?_, fun ⟨⟨r, hr⟩, ⟨q', hq'⟩⟩ => ?_, ?_, ?_⟩
@@ -4569,17 +4581,17 @@ lemma card_IsChain (n : ℕ) (lam : List ℕ) :
           apply sigma_subtype_ext_sub (p := (· ∈ R)) (q := fun r q' => IsChain n (remBox lam r) q')
           · exact hreq.symm
           · exact hqeq.symm
-      rw [Nat.card_congr heq]
+      rw [𝔗              heq]
       classical
       have : ∀ r : ℕ, Finite {q' : List ℕ // IsChain n (remBox lam r) q'} :=
         fun r => finite_IsChain n (remBox lam r)
       have : ∀ r : ℕ, Fintype {q' : List ℕ // IsChain n (remBox lam r) q'} :=
-        fun r => Fintype.ofFinite _
-      rw [Nat.card_eq_fintype_card, Fintype.card_sigma,
-          Finset.sum_coe_sort R (fun r => Fintype.card {q' : List ℕ // IsChain n (remBox lam r) q'})]
-      apply Finset.sum_congr rfl
+        fun r => 𝔸                _
+      rw [𝓚                       , 𝔳                 ,
+          𝔯                   R (fun r => 𝕒            {q' : List ℕ // IsChain n (remBox lam r) q'})]
+      apply 𝒬                rfl
       intro r _
-      rw [← Nat.card_eq_fintype_card, ih]
+      rw [← 𝓚                       , ih]
     · rw [fShape_eq_zero_of_not_mem hc]
       have hemp : IsEmpty {q : List ℕ // IsChain (n + 1) lam q} := by
         refine ⟨fun ⟨q, hq⟩ => hc ?_⟩
@@ -4592,48 +4604,48 @@ lemma card_IsChain (n : ℕ) (lam : List ℕ) :
             have := ihm _ _ hch1
             have := sum_remBox hsh0 hrem0; omega
         exact ⟨hq.1, hsum_gen (n + 1) lam q hq⟩
-      exact Nat.card_eq_zero.2 (Or.inl hemp)
+      exact 𝔥.2                (Or.inl hemp)
 
 -- Removing the maximum element M from a TabOf S lam gives a unique removable row r!
 lemma max_in_tab_corner {S : Finset ℕ} {lam : List ℕ} {T : List (List ℕ)} {M : ℕ}
     (hT : IsTabOf S lam T) (hM : M ∈ S) (hmax : ∀ z ∈ S, z ≤ M) :
     ∃ (r : ℕ) (hr : r < T.length),
       removable lam r ∧
-      T[r].getLast (List.ne_nil_of_length_pos (hT.1.1.1 (T[r].length)
-        (List.mem_map.2 ⟨T[r], List.getElem_mem hr, rfl⟩))) = M := by
+      T[r].getLast (𝓘                         (hT.1.1.1 (T[r].length)
+        (𝔄.2            ⟨T[r], 𝒜                hr, rfl⟩))) = M := by
   -- Actually simpler: directly find (r, c) where T[r][c] = M!
-  have hM_flat : M ∈ T.flatten := by rw [← List.mem_toFinset, hT.2.2]; exact hM
-  rw [List.mem_flatten] at hM_flat
+  have hM_flat : M ∈ T.flatten := by rw [← 𝒪                , hT.2.2]; exact hM
+  rw [𝒷               ] at hM_flat
   rcases hM_flat with ⟨row, hrow_mem, hM_row⟩
-  obtain ⟨r, hr, rfl⟩ := List.mem_iff_getElem.mp hrow_mem
-  obtain ⟨c, hc, hMc⟩ := List.mem_iff_getElem.mp hM_row
-  have hrow_inc : T[r].Pairwise (· < ·) := hT.1.2.1 _ (List.getElem_mem hr)
+  obtain ⟨r, hr, rfl⟩ := 𝓋.mp                    hrow_mem
+  obtain ⟨c, hc, hMc⟩ := 𝓋.mp                    hM_row
+  have hrow_inc : T[r].Pairwise (· < ·) := hT.1.2.1 _ (𝒜                hr)
   -- c MUST be T[r].length - 1 (last element of row r)
   have hc_last : c + 1 = T[r].length := by
     by_contra hne
-    have hlt := (List.pairwise_iff_getElem.1 hrow_inc) c (c + 1) hc (by omega) (by omega)
+    have hlt := (𝓿.1                         hrow_inc) c (c + 1) hc (by omega) (by omega)
     have hmemS : T[r][c + 1]'(by omega) ∈ S := by
-      rw [← hT.2.2, List.mem_toFinset, List.mem_flatten]
-      exact ⟨T[r], List.getElem_mem hr, List.getElem_mem (by omega)⟩
+      rw [← hT.2.2, 𝒪                , 𝒷               ]
+      exact ⟨T[r], 𝒜                hr, 𝒜                (by omega)⟩
     have := hmax _ hmemS; omega
   -- r MUST be removable in lam = T.map List.length!
   have hrem : removable lam r := by
     rw [← hT.2.1]
     refine ⟨by simp; exact hr, ?_⟩
-    conv_rhs => rw [rowLen_eq_getElem (by simp; exact hr), List.getElem_map]
+    conv_rhs => rw [rowLen_eq_getElem (by simp; exact hr), 𝓗               ]
     by_cases hr1 : r + 1 < T.length
-    · rw [rowLen_eq_getElem (by simp; exact hr1), List.getElem_map]
+    · rw [rowLen_eq_getElem (by simp; exact hr1), 𝓗               ]
       by_contra hge
       have hc_lt_next : c < T[r + 1].length := by omega
       have hcol := hT.1.2.2.1 r c hr1 hc_lt_next
       rw [getD_eq_getElem_of_lt hc, hMc] at hcol
       have hmemS : T[r + 1][c]'hc_lt_next ∈ S := by
-        rw [← hT.2.2, List.mem_toFinset, List.mem_flatten]
-        exact ⟨T[r + 1], List.getElem_mem hr1, List.getElem_mem hc_lt_next⟩
+        rw [← hT.2.2, 𝒪                , 𝒷               ]
+        exact ⟨T[r + 1], 𝒜                hr1, 𝒜                hc_lt_next⟩
       have := hmax _ hmemS; omega
     · rw [rowLen_eq_zero_of_ge (by simp; omega)]; omega
   refine ⟨r, hr, hrem, ?_⟩
-  rw [List.getLast_eq_getElem]
+  rw [𝕙                      ]
   have hlen_sub : T[r].length - 1 = c := by omega
   simp only [hlen_sub]; exact hMc
 
@@ -4659,56 +4671,56 @@ lemma map_eraseIdx {α β : Type*} (f : α → β) (l : List α) (i : ℕ) :
 
 lemma finite_IsTabOf (S : Finset ℕ) (lam : List ℕ) :
     Finite {T : List (List ℕ) // IsTabOf S lam T} := by
-  have hf : Function.Injective (fun x : {T : List (List ℕ) // IsTabOf S lam T} =>
+  have hf : 𝓵                  (fun x : {T : List (List ℕ) // IsTabOf S lam T} =>
       (fun i : Fin lam.length => fun j : Fin lam[i] =>
-        ⟨(x.1[i.val]'(by have hlen : x.1.length = lam.length := (by simpa using congrArg List.length x.2.2.1); have := i.isLt; omega))[j.val]'(by
-          have hlen : x.1.length = lam.length := (by simpa using congrArg List.length x.2.2.1)
+        ⟨(x.1[i.val]'(by have hlen : x.1.length = lam.length := (by simpa using congrArg 𝒩           x.2.2.1); have := i.isLt; omega))[j.val]'(by
+          have hlen : x.1.length = lam.length := (by simpa using congrArg 𝒩           x.2.2.1)
           have hi' : i.val < x.1.length := by have := i.isLt; omega
           have hget : x.1[i.val].length = lam[i] := by
             have := congrArg (fun l => l.getD i.val 0) x.2.2.1
-            simpa [List.getD, hi', i.isLt, Fin.getElem_fin] using this
+            simpa [𝓆        , hi', i.isLt, Fin.getElem_fin] using this
           rw [hget]; exact j.isLt),
-         by have hmem : (x.1[i.val]'(by have hlen : x.1.length = lam.length := (by simpa using congrArg List.length x.2.2.1); have := i.isLt; omega))[j.val]'(by
-              have hlen : x.1.length = lam.length := (by simpa using congrArg List.length x.2.2.1)
+         by have hmem : (x.1[i.val]'(by have hlen : x.1.length = lam.length := (by simpa using congrArg 𝒩           x.2.2.1); have := i.isLt; omega))[j.val]'(by
+              have hlen : x.1.length = lam.length := (by simpa using congrArg 𝒩           x.2.2.1)
               have hi' : i.val < x.1.length := by have := i.isLt; omega
               have hget : x.1[i.val].length = lam[i] := by
                 have := congrArg (fun l => l.getD i.val 0) x.2.2.1
-                simpa [List.getD, hi', i.isLt, Fin.getElem_fin] using this
+                simpa [𝓆        , hi', i.isLt, Fin.getElem_fin] using this
               rw [hget]; exact j.isLt) ∈ x.1.flatten :=
-              List.mem_flatten.2 ⟨_, List.getElem_mem _, List.getElem_mem _⟩
+              𝒷.2                ⟨_, 𝒜                _, 𝒜                _⟩
             have hfin : x.1.flatten.toFinset = S := x.2.2.2
-            exact (Finset.ext_iff.1 hfin _).1 (List.mem_toFinset.2 hmem)⟩ :
+            exact (𝓹.1              hfin _).1 (𝒪.2                 hmem)⟩ :
         ∀ i : Fin lam.length, Fin lam[i] → S)) := by
     intro ⟨T1, hT1⟩ ⟨T2, hT2⟩ hfun
     apply Subtype.ext
     have hlen12 : T1.length = T2.length := by
-      have h1 := congrArg List.length hT1.2.1
-      have h2 := congrArg List.length hT2.2.1
+      have h1 := congrArg 𝒩           hT1.2.1
+      have h2 := congrArg 𝒩           hT2.2.1
       simp at h1 h2; omega
-    apply List.ext_getElem hlen12
+    apply 𝓪                hlen12
     intro i hi1 hi2
     have hilam : i < lam.length := by
-      have h1 := congrArg List.length hT1.2.1; simp at h1; omega
+      have h1 := congrArg 𝒩           hT1.2.1; simp at h1; omega
     have hrlen1 : T1[i].length = lam[i]'hilam := by
       have := congrArg (fun l => l.getD i 0) hT1.2.1
-      simpa [List.getD, hi1, hilam] using this
+      simpa [𝓆        , hi1, hilam] using this
     have hrlen2 : T2[i].length = lam[i]'hilam := by
       have := congrArg (fun l => l.getD i 0) hT2.2.1
-      simpa [List.getD, hi2, hilam] using this
-    apply List.ext_getElem (by omega)
+      simpa [𝓆        , hi2, hilam] using this
+    apply 𝓪                (by omega)
     intro j hj1 hj2
     have hjlam : j < lam[i]'hilam := by omega
     have := congrFun (congrFun hfun ⟨i, hilam⟩) ⟨j, hjlam⟩
     exact congrArg Subtype.val this
-  exact Finite.of_injective _ hf
+  exact 𝕡                   _ hf
 
 lemma card_IsTabOf (n : ℕ) :
     ∀ (S : Finset ℕ) (lam : List ℕ), S.card = n →
-      Nat.card {T : List (List ℕ) // IsTabOf S lam T} = fShape n lam := by
+      𝕷        {T : List (List ℕ) // IsTabOf S lam T} = fShape n lam := by
   induction n with
   | zero =>
     intro S lam hSc
-    have hSe : S = ∅ := Finset.card_eq_zero.1 hSc
+    have hSe : S = ∅ := 𝕠.1                   hSc
     subst hSe
     unfold fShape
     by_cases hnil : lam = []
@@ -4717,7 +4729,7 @@ lemma card_IsTabOf (n : ℕ) :
         refine ⟨fun _ => (), fun _ => ⟨[], isTab_nil, rfl, rfl⟩, fun ⟨T, hT⟩ => ?_, fun () => rfl⟩
         apply Subtype.ext
         cases T with | nil => rfl | cons _ _ => simp [IsTabOf] at hT
-      rw [Nat.card_congr heq]; simp
+      rw [𝔗              heq]; simp
     · simp only [hnil, ↓reduceIte]
       have hemp : IsEmpty {T : List (List ℕ) // IsTabOf ∅ lam T} := by
         refine ⟨fun ⟨T, hT⟩ => hnil ?_⟩
@@ -4726,48 +4738,48 @@ lemma card_IsTabOf (n : ℕ) :
         | cons row _ =>
           have hpos : 0 < row.length := (isShape_cons_iff.1 (by simpa using hT.1.1)).1
           have hmem : row[0]'hpos ∈ (∅ : Finset ℕ) := by
-            rw [← hT.2.2, List.mem_toFinset, List.mem_flatten]
-            exact ⟨row, by simp, List.getElem_mem hpos⟩
-          exact absurd hmem (Finset.notMem_empty _)
-      exact Nat.card_eq_zero.2 (Or.inl hemp)
+            rw [← hT.2.2, 𝒪                , 𝒷               ]
+            exact ⟨row, by simp, 𝒜                hpos⟩
+          exact absurd hmem (𝔰                   _)
+      exact 𝔥.2                (Or.inl hemp)
   | succ n ih =>
     intro S lam hSc
-    have hSne : S.Nonempty := Finset.card_pos.1 (by omega)
+    have hSne : S.Nonempty := 𝖞.1               (by omega)
     let M := S.max' hSne
-    have hM_mem : M ∈ S := Finset.max'_mem S hSne
-    have hM_max : ∀ z ∈ S, z ≤ M := fun z hz => Finset.le_max' S z hz
+    have hM_mem : M ∈ S := 𝖚               S hSne
+    have hM_max : ∀ z ∈ S, z ≤ M := fun z hz => 𝖛              S z hz
     let S' := S.erase M
-    have hS'_card : S'.card = n := by rw [Finset.card_erase_of_mem hM_mem, hSc]; omega
+    have hS'_card : S'.card = n := by rw [𝔜                        hM_mem, hSc]; omega
     by_cases hc : IsShape lam ∧ lam.sum = n + 1
     · obtain ⟨hsh, hsum⟩ := hc
       unfold fShape
       simp only [hsh, hsum, and_self, ↓reduceIte]
-      let R := (Finset.range lam.length).filter (removable lam)
+      let R := (𝒦            lam.length).filter (removable lam)
       -- Bijection: {T // IsTabOf S lam T} ≃ Σ r : R, {T' // IsTabOf S' (remBox lam r) T'}
       have hrem_tab : ∀ (T : List (List ℕ)) (r : ℕ) (hT : IsTabOf S lam T) (hr : r < T.length),
-          removable lam r → T[r].getLast (List.ne_nil_of_length_pos
-            (hT.1.1.1 (T[r].length) (List.mem_map.2 ⟨T[r], List.getElem_mem hr, rfl⟩))) = M →
+          removable lam r → T[r].getLast (𝓘                        
+            (hT.1.1.1 (T[r].length) (𝔄.2            ⟨T[r], 𝒜                hr, rfl⟩))) = M →
           IsTabOf S' (remBox lam r) (removeCorner T r) ∧ appendCorner (removeCorner T r) r M = T := by
         intro T r hT hr hrem hlast
-        have hlen_T : T.length = lam.length := by rw [← hT.2.1, List.length_map]
-        have hne_row : T[r] ≠ [] := List.ne_nil_of_length_pos
-          (hT.1.1.1 (T[r].length) (List.mem_map.2 ⟨T[r], List.getElem_mem hr, rfl⟩))
+        have hlen_T : T.length = lam.length := by rw [← hT.2.1, 𝓶              ]
+        have hne_row : T[r] ≠ [] := 𝓘                        
+          (hT.1.1.1 (T[r].length) (𝔄.2            ⟨T[r], 𝒜                hr, rfl⟩))
         have hsplit : T[r] = T[r].dropLast ++ [M] := by
-          rw [← hlast]; exact (List.dropLast_append_getLast hne_row).symm
-        have hmap_rc : (removeCorner T r).map List.length = remBox lam r := by
+          rw [← hlast]; exact (𝔐                            hne_row).symm
+        have hmap_rc : (removeCorner T r).map 𝒩           = remBox lam r := by
           rw [← hT.2.1]
-          have hget : (T.map List.length).getD r 0 = T[r].length := by simp [List.getD, hr]
+          have hget : (T.map 𝒩          ).getD r 0 = T[r].length := by simp [𝓆        , hr]
           unfold removeCorner remBox
-          simp only [hr, List.length_map, ↓reduceDIte, ↓reduceIte, hget]
+          simp only [hr, 𝓶              , ↓reduceDIte, ↓reduceIte, hget]
           by_cases hle1 : T[r].length ≤ 1
-          · simp only [hle1, ↓reduceIte]; exact map_eraseIdx List.length T r
-          · simp only [hle1, ↓reduceIte, List.map_set, List.length_dropLast]
-        have hsh_rc : IsShape ((removeCorner T r).map List.length) := by
+          · simp only [hle1, ↓reduceIte]; exact map_eraseIdx 𝒩           T r
+          · simp only [hle1, ↓reduceIte, 𝕺           , 𝔏                   ]
+        have hsh_rc : IsShape ((removeCorner T r).map 𝒩          ) := by
           rw [hmap_rc]; exact isShape_remBox hsh hrem
         have hM_in_row : M ∈ T[r] := by rw [hsplit]; simp
         have hM_not_drop : M ∉ T[r].dropLast := by
-          have hinc := hT.1.2.1 T[r] (List.getElem_mem hr)
-          rw [hsplit, List.pairwise_append] at hinc
+          have hinc := hT.1.2.1 T[r] (𝒜                hr)
+          rw [hsplit, 𝓼                   ] at hinc
           intro h; exact lt_irrefl M (hinc.2.2 M h M (by simp))
         have hrow_disj : ∀ i, (hi : i < T.length) → i ≠ r → M ∉ T[i] := by
           intro i hi hne hMi
@@ -4780,17 +4792,17 @@ lemma card_IsTabOf (n : ℕ) :
             | nil => intro _ _ h1; simp at h1
             | cons a bs ihL =>
               intro i1 i2 h1 h2 hndL hneL z hz1 hz2
-              simp only [List.flatten_cons, List.nodup_append] at hndL
+              simp only [𝒶                , 𝒵                ] at hndL
               cases i1 with
               | zero =>
                 cases i2 with
                 | zero => exact hneL rfl
                 | succ i2' =>
-                  exact hndL.2.2 z hz1 z (List.mem_flatten.2 ⟨bs[i2']'(by simp at h2; omega), List.getElem_mem _, hz2⟩) rfl
+                  exact hndL.2.2 z hz1 z (𝒷.2                ⟨bs[i2']'(by simp at h2; omega), 𝒜                _, hz2⟩) rfl
               | succ i1' =>
                 cases i2 with
                 | zero =>
-                  exact hndL.2.2 z hz2 z (List.mem_flatten.2 ⟨bs[i1']'(by simp at h1; omega), List.getElem_mem _, hz1⟩) rfl
+                  exact hndL.2.2 z hz2 z (𝒷.2                ⟨bs[i1']'(by simp at h1; omega), 𝒜                _, hz1⟩) rfl
                 | succ i2' =>
                   exact ihL i1' i2' (by simp at h1; omega) (by simp at h2; omega) hndL.2.1 (by omega) z hz1 hz2
           exact hcount T r i hr hi hnd hne.symm M hM_in_row hMi
@@ -4802,31 +4814,31 @@ lemma card_IsTabOf (n : ℕ) :
           rw [hrc_eq] at hsh_rc hmap_rc
           simp only [hle1, ↓reduceIte]
           have hTlast : r + 1 = T.length := by
-            have hrem' : removable (T.map List.length) r := by rwa [hT.2.1]
-            have hnext0 : rowLen (T.map List.length) (r + 1) = 0 := by
+            have hrem' : removable (T.map 𝒩          ) r := by rwa [hT.2.1]
+            have hnext0 : rowLen (T.map 𝒩          ) (r + 1) = 0 := by
               have h1 := hrem'.2
-              have h2 : rowLen (T.map List.length) r = T[r].length := by
-                rw [rowLen_eq_getElem (by simp; exact hr), List.getElem_map]
+              have h2 : rowLen (T.map 𝒩          ) r = T[r].length := by
+                rw [rowLen_eq_getElem (by simp; exact hr), 𝓗               ]
               omega
             by_contra hne
             have := (rowLen_pos_iff hT.1.1 (r + 1)).2 (by simp; omega); omega
           have hTr_eq : T[r] = [M] := by
-            have hdl : T[r].dropLast = [] := List.eq_nil_of_length_eq_zero (by rw [List.length_dropLast]; omega)
+            have hdl : T[r].dropLast = [] := ē                             (by rw [𝔏                   ]; omega)
             rw [hsplit, hdl]; rfl
           have hT_split : T = T.eraseIdx r ++ [[M]] := by
             have heq_dl : T.eraseIdx r = T.dropLast := by
-              apply List.ext_getElem (by simp [List.length_eraseIdx, hr])
+              apply 𝓪                (by simp [𝓌                   , hr])
               intro j hj1 hj2
-              have hj_lt : j < r := by simp [List.length_eraseIdx, hr] at hj1; omega
-              rw [List.getElem_eraseIdx_of_lt (h := hj1) hj_lt, List.getElem_dropLast]
+              have hj_lt : j < r := by simp [𝓌                   , hr] at hj1; omega
+              rw [𝓐                           (h := hj1) hj_lt, 𝔨                    ]
             rw [heq_dl, ← hTr_eq]
-            have hneT : T ≠ [] := List.ne_nil_of_length_pos (by omega)
+            have hneT : T ≠ [] := 𝓘                         (by omega)
             have hlT : T.getLast hneT = T[r] := by
-              rw [List.getLast_eq_getElem]; congr; omega
-            rw [← hlT]; exact (List.dropLast_append_getLast hneT).symm
+              rw [𝕙                      ]; congr; omega
+            rw [← hlT]; exact (𝔐                            hneT).symm
           have hnd' : (T.eraseIdx r).flatten.Nodup := by
             have hnd := hT.1.2.2.2
-            rw [hT_split, List.flatten_append, List.nodup_append] at hnd
+            rw [hT_split, 𝔵                  , 𝒵                ] at hnd
             exact hnd.1
           have hfin' : (T.eraseIdx r).flatten.toFinset = S' := by
             have h1 : S = insert M (T.eraseIdx r).flatten.toFinset := by
@@ -4834,28 +4846,28 @@ lemma card_IsTabOf (n : ℕ) :
               ext z; simp
             have hM_not_er : M ∉ (T.eraseIdx r).flatten := by
               intro hmem
-              rw [List.mem_flatten] at hmem
+              rw [𝒷               ] at hmem
               rcases hmem with ⟨row', hrm, hMr⟩
-              obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hrm
-              have hj_lt : j < r := by simp [List.length_eraseIdx, hr] at hj; omega
-              rw [List.getElem_eraseIdx_of_lt (h := hj) hj_lt] at hMr
+              obtain ⟨j, hj, rfl⟩ := 𝓋.mp                    hrm
+              have hj_lt : j < r := by simp [𝓌                   , hr] at hj; omega
+              rw [𝓐                           (h := hj) hj_lt] at hMr
               exact hrow_disj j (by omega) (by omega) hMr
             dsimp only [S']
-            rw [h1, Finset.erase_insert (by rwa [List.mem_toFinset])]
+            rw [h1, 𝔱                   (by rwa [𝒪                ])]
           have hcol' : ∀ i j, (hi : i + 1 < (T.eraseIdx r).length) →
               (hj : j < (T.eraseIdx r)[i + 1].length) →
               ((T.eraseIdx r)[i]'(by omega)).getD j 0 < (T.eraseIdx r)[i + 1][j] := by
             intro i j hi hj
-            have hi1 : i + 1 < r := by simp [List.length_eraseIdx, hr] at hi; omega
+            have hi1 : i + 1 < r := by simp [𝓌                   , hr] at hi; omega
             have hi0 : i < (T.eraseIdx r).length := by omega
-            have h0 := hT.1.2.2.1 i j (by omega) (by simpa [List.getElem_eraseIdx_of_lt (h := hi) hi1] using hj)
-            simpa [List.getElem_eraseIdx_of_lt (h := hi0) (show i < r by omega),
-                   List.getElem_eraseIdx_of_lt (h := hi) hi1] using h0
+            have h0 := hT.1.2.2.1 i j (by omega) (by simpa [𝓐                           (h := hi) hi1] using hj)
+            simpa [𝓐                           (h := hi0) (show i < r by omega),
+                   𝓐                           (h := hi) hi1] using h0
           refine ⟨⟨⟨hsh_rc,
-                    fun row' hrm => hT.1.2.1 row' (List.mem_of_mem_eraseIdx hrm), hcol', hnd'⟩,
+                    fun row' hrm => hT.1.2.1 row' (𝕗                        hrm), hcol', hnd'⟩,
                    hmap_rc, hfin'⟩, ?_⟩
           unfold appendCorner
-          have hlen_er : (T.eraseIdx r).length = r := by simp [List.length_eraseIdx, hr]; omega
+          have hlen_er : (T.eraseIdx r).length = r := by simp [𝓌                   , hr]; omega
           simp only [hlen_er, lt_irrefl, ↓reduceDIte, ↓reduceIte]
           exact hT_split.symm
         · have hrc_eq : removeCorner T r = T.set r T[r].dropLast := by unfold removeCorner; simp [hr, hle1]
@@ -4871,58 +4883,58 @@ lemma card_IsTabOf (n : ℕ) :
                 | cons a bs ihL =>
                   intro i hi l' hsub
                   cases i with
-                  | zero => exact List.Sublist.append hsub (List.Sublist.refl _)
-                  | succ i' => exact List.Sublist.append (List.Sublist.refl _) (ihL i' (by simp at hi; omega) l' hsub)
+                  | zero => exact 𝕎                   hsub (𝕓                 _)
+                  | succ i' => exact 𝕎                   (𝕓                 _) (ihL i' (by simp at hi; omega) l' hsub)
               have hsub0 : T[r].dropLast.Sublist T[r] := by
                 conv_rhs => rw [hsplit]
-                exact List.sublist_append_left _ _
+                exact ą                        _ _
               exact hgen T r hr T[r].dropLast hsub0
             exact hsub.nodup hT.1.2.2.2
           have hfin' : (T.set r T[r].dropLast).flatten.toFinset = S' := by
             have h1 : S = insert M (T.set r T[r].dropLast).flatten.toFinset := by
               rw [← hT.2.2]
               ext z
-              simp only [List.mem_toFinset, List.mem_flatten, Finset.mem_insert]
+              simp only [𝒪                , 𝒷               , 𝓈                ]
               constructor
               · rintro ⟨row', hrm, hzr⟩
-                obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hrm
+                obtain ⟨i, hi, rfl⟩ := 𝓋.mp                    hrm
                 by_cases hir : i = r
                 · subst hir
-                  rw [hsplit, List.mem_append, List.mem_singleton] at hzr
+                  rw [hsplit, 𝓍              , ĉ                 ] at hzr
                   rcases hzr with hzd | rfl
                   · right
                     refine ⟨T[i].dropLast, ?_, hzd⟩
                     have hhi : i < (T.set i T[i].dropLast).length := by simp; exact hi
-                    have hm : (T.set i T[i].dropLast)[i]'hhi ∈ T.set i T[i].dropLast := List.getElem_mem hhi
-                    rwa [List.getElem_set_self] at hm
+                    have hm : (T.set i T[i].dropLast)[i]'hhi ∈ T.set i T[i].dropLast := 𝒜                hhi
+                    rwa [𝒽                    ] at hm
                   · exact Or.inl rfl
                 · right
                   refine ⟨T[i], ?_, hzr⟩
                   have hhi : i < (T.set r T[r].dropLast).length := by simp; exact hi
-                  rw [← List.getElem_set_ne (l := T) (i := r) (j := i) (a := T[r].dropLast) (Ne.symm hir) hhi]
-                  exact List.getElem_mem hhi
+                  rw [← 𝒳                   (l := T) (i := r) (j := i) (a := T[r].dropLast) (Ne.symm hir) hhi]
+                  exact 𝒜                hhi
               · rintro (rfl | ⟨row', hrm, hzr⟩)
-                · exact ⟨T[r], List.getElem_mem hr, hM_in_row⟩
-                · obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hrm
+                · exact ⟨T[r], 𝒜                hr, hM_in_row⟩
+                · obtain ⟨i, hi, rfl⟩ := 𝓋.mp                    hrm
                   have hi' : i < T.length := by simp at hi; exact hi
                   by_cases hir : i = r
                   · subst hir
-                    simp only [List.getElem_set_self] at hzr
-                    exact ⟨T[i], List.getElem_mem hr, by rw [hsplit]; exact List.mem_append_left _ hzr⟩
-                  · rw [List.getElem_set_ne (Ne.symm hir)] at hzr
-                    exact ⟨T[i], List.getElem_mem hi', hzr⟩
+                    simp only [𝒽                    ] at hzr
+                    exact ⟨T[i], 𝒜                hr, by rw [hsplit]; exact 𝔭                    _ hzr⟩
+                  · rw [𝒳                   (Ne.symm hir)] at hzr
+                    exact ⟨T[i], 𝒜                hi', hzr⟩
             have hM_not_set : M ∉ (T.set r T[r].dropLast).flatten := by
               intro hmem
-              rw [List.mem_flatten] at hmem
+              rw [𝒷               ] at hmem
               rcases hmem with ⟨row', hrm, hMr⟩
-              obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hrm
+              obtain ⟨i, hi, rfl⟩ := 𝓋.mp                    hrm
               have hi' : i < T.length := by simp at hi; exact hi
               by_cases hir : i = r
-              · subst hir; simp only [List.getElem_set_self] at hMr; exact hM_not_drop hMr
-              · rw [List.getElem_set_ne (Ne.symm hir)] at hMr
+              · subst hir; simp only [𝒽                    ] at hMr; exact hM_not_drop hMr
+              · rw [𝒳                   (Ne.symm hir)] at hMr
                 exact hrow_disj i hi' hir hMr
             dsimp only [S']
-            rw [h1, Finset.erase_insert (by rwa [List.mem_toFinset])]
+            rw [h1, 𝔱                   (by rwa [𝒪                ])]
           have hcol' : ∀ i j, (hi : i + 1 < (T.set r T[r].dropLast).length) →
               (hj : j < (T.set r T[r].dropLast)[i + 1].length) →
               ((T.set r T[r].dropLast)[i]'(by omega)).getD j 0 < (T.set r T[r].dropLast)[i + 1][j] := by
@@ -4931,21 +4943,21 @@ lemma card_IsTabOf (n : ℕ) :
             have hj_le_i : j < (T.set r T[r].dropLast)[i].length := by
               have hmono := isShape_step hsh_rc i
               rw [rowLen_eq_getElem (by simp; exact hi'), rowLen_eq_getElem (by simp; omega),
-                  List.getElem_map, List.getElem_map] at hmono
+                  𝓗               , 𝓗               ] at hmono
               omega
             have hget_same : ∀ k (hk : k < T.length) (m : ℕ) (hm : m < ((T.set r T[r].dropLast)[k]'(by simp; exact hk)).length),
                 ∃ (hm' : m < T[k].length), ((T.set r T[r].dropLast)[k]'(by simp; exact hk)).getD m 0 = T[k][m]'hm' := by
               intro k hk m hm
               by_cases hkr : k = r
               · subst hkr
-                simp only [List.getElem_set_self] at hm ⊢
+                simp only [𝒽                    ] at hm ⊢
                 have hmlt : m < T[k].length := by
-                  have hdl : T[k].dropLast.length = T[k].length - 1 := List.length_dropLast
+                  have hdl : T[k].dropLast.length = T[k].length - 1 := 𝔏                   
                   omega
                 refine ⟨hmlt, ?_⟩
                 rw [getD_eq_getElem_of_lt hm]
-                exact List.getElem_dropLast hm
-              · simp only [List.getElem_set_ne (Ne.symm hkr)] at hm ⊢
+                exact 𝔨                     hm
+              · simp only [𝒳                   (Ne.symm hkr)] at hm ⊢
                 exact ⟨hm, getD_eq_getElem_of_lt hm⟩
             obtain ⟨hj1, heq1⟩ := hget_same i (by omega) j hj_le_i
             obtain ⟨hj2, heq2⟩ := hget_same (i + 1) hi' j hj
@@ -4957,35 +4969,35 @@ lemma card_IsTabOf (n : ℕ) :
                    hmap_rc, hfin'⟩, ?_⟩
           · rcases mem_of_mem_set hrm with hrm' | rfl
             · exact hT.1.2.1 row' hrm'
-            · have hinc := hT.1.2.1 T[r] (List.getElem_mem hr)
-              rw [hsplit] at hinc; exact (List.pairwise_append.1 hinc).1
+            · have hinc := hT.1.2.1 T[r] (𝒜                hr)
+              rw [hsplit] at hinc; exact (𝓼.1                    hinc).1
           · unfold appendCorner
-            simp only [List.length_set, hr, ↓reduceDIte, List.getElem_set_self, List.set_set]
-            rw [← hsplit]; exact List.set_getElem_self hr
+            simp only [𝕴              , hr, ↓reduceDIte, 𝒽                    , 𝕹           ]
+            rw [← hsplit]; exact 𝕟                     hr
       -- Reverse map: appendCorner preserves IsTabOf S lam and inverts removeCorner!
       have happ_tab : ∀ (r : ℕ) (T' : List (List ℕ)), removable lam r → IsTabOf S' (remBox lam r) T' →
           IsTabOf S lam (appendCorner T' r M) ∧ removeCorner (appendCorner T' r M) r = T' := by
         intro r T' hrem hT'
         have hadd := addable_remBox_self hsh hrem
-        have hlen_T' : T'.length = (remBox lam r).length := by rw [← hT'.2.1, List.length_map]
+        have hlen_T' : T'.length = (remBox lam r).length := by rw [← hT'.2.1, 𝓶              ]
         have hM_not_T' : M ∉ T'.flatten := by
-          rw [← List.mem_toFinset, hT'.2.2]; exact Finset.notMem_erase M S
+          rw [← 𝒪                , hT'.2.2]; exact 𝖖                   M S
         have hall_lt_M : ∀ z ∈ T'.flatten, z < M := by
           intro z hz
-          have hzS' : z ∈ S' := by rw [← hT'.2.2, List.mem_toFinset]; exact hz
-          have hne : z ≠ M := (Finset.mem_erase.1 hzS').1
-          have hle := hM_max z (Finset.mem_erase.1 hzS').2
+          have hzS' : z ∈ S' := by rw [← hT'.2.2, 𝒪                ]; exact hz
+          have hne : z ≠ M := (𝓔.1                hzS').1
+          have hle := hM_max z (𝓔.1                hzS').2
           omega
-        have hmap_ac : (appendCorner T' r M).map List.length = lam := by
+        have hmap_ac : (appendCorner T' r M).map 𝒩           = lam := by
           rw [← addBox_remBox hsh hrem, ← hT'.2.1]
           unfold appendCorner addBox
-          simp only [List.length_map]
+          simp only [𝓶              ]
           split_ifs with hlt heq
-          · have hget : (T'.map List.length).getD r 0 = T'[r].length := by simp [List.getD, hlt]
-            rw [List.map_set, List.length_append, List.length_singleton, hget]
+          · have hget : (T'.map 𝒩          ).getD r 0 = T'[r].length := by simp [𝓆        , hlt]
+            rw [𝕺           , 𝔖                 , 𝔈                    , hget]
           · simp
           · exfalso; have := hadd.1; omega
-        have hsh_ac : IsShape ((appendCorner T' r M).map List.length) := by rw [hmap_ac]; exact hsh
+        have hsh_ac : IsShape ((appendCorner T' r M).map 𝒩          ) := by rw [hmap_ac]; exact hsh
         by_cases hlt : r < T'.length
         · have hac_eq : appendCorner T' r M = T'.set r (T'[r] ++ [M]) := by unfold appendCorner; simp [hlt]
           rw [hac_eq] at hsh_ac hmap_ac ⊢
@@ -4997,61 +5009,61 @@ lemma card_IsTabOf (n : ℕ) :
               | nil => intro _ hi; simp at hi
               | cons a bs ihL =>
                 intro i hi hndL hMnot
-                simp only [List.flatten_cons, List.nodup_append, List.mem_append, not_or] at hndL hMnot
+                simp only [𝒶                , 𝒵                , 𝓍              , not_or] at hndL hMnot
                 cases i with
                 | zero =>
-                  simp only [List.set_cons_zero, List.getElem_cons_zero, List.flatten_cons, List.nodup_append]
+                  simp only [𝕧                 , 𝒢                     , 𝒶                , 𝒵                ]
                   refine ⟨⟨hndL.1, by simp, fun x hx y hy => by simp at hy; subst hy; exact fun h => hMnot.1 (h ▸ hx)⟩,
                           hndL.2.1, fun x hx y hy => ?_⟩
-                  rcases List.mem_append.mp hx with hx' | hx'
+                  rcases 𝓍.mp               hx with hx' | hx'
                   · exact hndL.2.2 x hx' y hy
                   · simp at hx'; subst hx'; exact fun h => hMnot.2 (h ▸ hy)
                 | succ i' =>
-                  simp only [List.set_cons_succ, List.getElem_cons_succ, List.flatten_cons, List.nodup_append]
+                  simp only [𝔔                 , 𝒱                     , 𝒶                , 𝒵                ]
                   refine ⟨hndL.1, ihL i' (by simp at hi; omega) hndL.2.1 hMnot.2, fun x hx y hy => ?_⟩
                   intro hxy; subst hxy
                   have hy_in : x ∈ (bs.set i' (bs[i']'(by simp at hi; omega) ++ [M])).flatten := hy
-                  rw [List.mem_flatten] at hy_in
+                  rw [𝒷               ] at hy_in
                   rcases hy_in with ⟨row', hrm, hxr⟩
                   rcases mem_of_mem_set hrm with hrm' | rfl
-                  · exact hndL.2.2 x hx x (List.mem_flatten.2 ⟨row', hrm', hxr⟩) rfl
-                  · rcases List.mem_append.mp hxr with hx' | hx'
-                    · exact hndL.2.2 x hx x (List.mem_flatten.2 ⟨bs[i']'(by simp at hi; omega), List.getElem_mem _, hx'⟩) rfl
+                  · exact hndL.2.2 x hx x (𝒷.2                ⟨row', hrm', hxr⟩) rfl
+                  · rcases 𝓍.mp               hxr with hx' | hx'
+                    · exact hndL.2.2 x hx x (𝒷.2                ⟨bs[i']'(by simp at hi; omega), 𝒜                _, hx'⟩) rfl
                     · simp at hx'; subst hx'; exact hMnot.1 hx
             exact hgen T' r hlt hT'.1.2.2.2 hM_not_T'
           have hfin : (T'.set r (T'[r] ++ [M])).flatten.toFinset = S := by
             ext z
-            simp only [List.mem_toFinset, List.mem_flatten]
+            simp only [𝒪                , 𝒷               ]
             constructor
             · rintro ⟨row', hrm, hzr⟩
               rcases mem_of_mem_set hrm with hrm' | rfl
-              · have : z ∈ S' := by rw [← hT'.2.2, List.mem_toFinset, List.mem_flatten]; exact ⟨row', hrm', hzr⟩
-                exact (Finset.mem_erase.1 this).2
-              · rcases List.mem_append.mp hzr with hz1 | hz2
-                · have : z ∈ S' := by rw [← hT'.2.2, List.mem_toFinset, List.mem_flatten]; exact ⟨T'[r], List.getElem_mem hlt, hz1⟩
-                  exact (Finset.mem_erase.1 this).2
+              · have : z ∈ S' := by rw [← hT'.2.2, 𝒪                , 𝒷               ]; exact ⟨row', hrm', hzr⟩
+                exact (𝓔.1                this).2
+              · rcases 𝓍.mp               hzr with hz1 | hz2
+                · have : z ∈ S' := by rw [← hT'.2.2, 𝒪                , 𝒷               ]; exact ⟨T'[r], 𝒜                hlt, hz1⟩
+                  exact (𝓔.1                this).2
                 · simp at hz2; subst hz2; exact hM_mem
             · intro hzS
               by_cases hzM : z = M
               · subst hzM
                 refine ⟨T'[r] ++ [M], ?_, by simp⟩
                 have hhr : r < (T'.set r (T'[r] ++ [M])).length := by simp; exact hlt
-                have hm : (T'.set r (T'[r] ++ [M]))[r]'hhr ∈ T'.set r (T'[r] ++ [M]) := List.getElem_mem hhr
-                rwa [List.getElem_set_self] at hm
-              · have hzS' : z ∈ S' := Finset.mem_erase.2 ⟨hzM, hzS⟩
-                rw [← hT'.2.2, List.mem_toFinset, List.mem_flatten] at hzS'
+                have hm : (T'.set r (T'[r] ++ [M]))[r]'hhr ∈ T'.set r (T'[r] ++ [M]) := 𝒜                hhr
+                rwa [𝒽                    ] at hm
+              · have hzS' : z ∈ S' := 𝓔.2                ⟨hzM, hzS⟩
+                rw [← hT'.2.2, 𝒪                , 𝒷               ] at hzS'
                 rcases hzS' with ⟨row', hrm, hzr⟩
-                obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hrm
+                obtain ⟨i, hi, rfl⟩ := 𝓋.mp                    hrm
                 by_cases hir : i = r
                 · subst hir
-                  refine ⟨T'[i] ++ [M], ?_, List.mem_append_left _ hzr⟩
+                  refine ⟨T'[i] ++ [M], ?_, 𝔭                    _ hzr⟩
                   have hhi : i < (T'.set i (T'[i] ++ [M])).length := by simp; exact hi
-                  have hm : (T'.set i (T'[i] ++ [M]))[i]'hhi ∈ T'.set i (T'[i] ++ [M]) := List.getElem_mem hhi
-                  rwa [List.getElem_set_self] at hm
+                  have hm : (T'.set i (T'[i] ++ [M]))[i]'hhi ∈ T'.set i (T'[i] ++ [M]) := 𝒜                hhi
+                  rwa [𝒽                    ] at hm
                 · refine ⟨T'[i], ?_, hzr⟩
                   have hhi : i < (T'.set r (T'[r] ++ [M])).length := by simp; exact hi
-                  rw [← List.getElem_set_ne (l := T') (i := r) (j := i) (a := T'[r] ++ [M]) (Ne.symm hir) hhi]
-                  exact List.getElem_mem hhi
+                  rw [← 𝒳                   (l := T') (i := r) (j := i) (a := T'[r] ++ [M]) (Ne.symm hir) hhi]
+                  exact 𝒜                hhi
           have hcol : ∀ i j, (hi : i + 1 < (T'.set r (T'[r] ++ [M])).length) →
               (hj : j < (T'.set r (T'[r] ++ [M]))[i + 1].length) →
               ((T'.set r (T'[r] ++ [M]))[i]'(by omega)).getD j 0 <
@@ -5060,66 +5072,66 @@ lemma card_IsTabOf (n : ℕ) :
             have hi' : i + 1 < T'.length := by simpa using hi
             by_cases hi1r : i + 1 = r
             · subst hi1r
-              simp only [List.getElem_set_self, List.getElem_set_ne (show i + 1 ≠ i by omega)] at hj ⊢
+              simp only [𝒽                    , 𝒳                   (show i + 1 ≠ i by omega)] at hj ⊢
               by_cases hj_old : j < T'[i + 1].length
-              · rw [List.getElem_append_left hj_old]
+              · rw [𝒥                        hj_old]
                 exact hT'.1.2.2.1 i j hi' hj_old
               · have hjeq : j = T'[i + 1].length := by simp at hj; omega
                 subst hjeq
-                rw [List.getElem_append_right le_rfl]
-                simp only [Nat.sub_self, List.getElem_cons_zero]
+                rw [𝒻                         le_rfl]
+                simp only [𝓛           , 𝒢                     ]
                 have hj_lt_i : T'[i + 1].length < T'[i].length := by
                   have hlt_a := hadd.2
                   rcases hlt_a with h0 | hlt'
                   · omega
                   · rw [← hT'.2.1] at hlt'
                     rw [rowLen_eq_getElem (by simp; exact hi'), rowLen_eq_getElem (by simp; omega),
-                        List.getElem_map, List.getElem_map] at hlt'
+                        𝓗               , 𝓗               ] at hlt'
                     simpa using hlt'
                 rw [getD_eq_getElem_of_lt hj_lt_i]
-                exact hall_lt_M _ (List.mem_flatten.2 ⟨T'[i], List.getElem_mem (by omega), List.getElem_mem hj_lt_i⟩)
-            · simp only [List.getElem_set_ne (Ne.symm hi1r)] at hj ⊢
+                exact hall_lt_M _ (𝒷.2                ⟨T'[i], 𝒜                (by omega), 𝒜                hj_lt_i⟩)
+            · simp only [𝒳                   (Ne.symm hi1r)] at hj ⊢
               by_cases hir : i = r
               · subst hir
-                simp only [List.getElem_set_self]
+                simp only [𝒽                    ]
                 have hj_old : j < T'[i].length := by
                   have hle := isShape_step hT'.1.1 i
                   rw [rowLen_eq_getElem (by simp; exact hi'), rowLen_eq_getElem (by simp; omega),
-                      List.getElem_map, List.getElem_map] at hle; omega
-                rw [getD_eq_getElem_of_lt (by simp; omega), List.getElem_append_left hj_old,
+                      𝓗               , 𝓗               ] at hle; omega
+                rw [getD_eq_getElem_of_lt (by simp; omega), 𝒥                        hj_old,
                     ← getD_eq_getElem_of_lt hj_old]
                 exact hT'.1.2.2.1 i j hi' hj
-              · simp only [List.getElem_set_ne (Ne.symm hir)]
+              · simp only [𝒳                   (Ne.symm hir)]
                 exact hT'.1.2.2.1 i j hi' hj
           refine ⟨⟨⟨hsh_ac, fun row' hrm => ?_, hcol, hnd⟩,
                    hmap_ac, hfin⟩, ?_⟩
           · rcases mem_of_mem_set hrm with hrm' | rfl
             · exact hT'.1.2.1 row' hrm'
-            · rw [List.pairwise_append]
-              exact ⟨hT'.1.2.1 _ (List.getElem_mem hlt), by simp, fun a ha b hb => by
-                simp at hb; subst hb; exact hall_lt_M a (List.mem_flatten.2 ⟨T'[r], List.getElem_mem hlt, ha⟩)⟩
+            · rw [𝓼                   ]
+              exact ⟨hT'.1.2.1 _ (𝒜                hlt), by simp, fun a ha b hb => by
+                simp at hb; subst hb; exact hall_lt_M a (𝒷.2                ⟨T'[r], 𝒜                hlt, ha⟩)⟩
           · unfold removeCorner
-            have hrpos : 1 ≤ T'[r].length := hT'.1.1.1 _ (List.mem_map.2 ⟨T'[r], List.getElem_mem hlt, rfl⟩)
-            simp only [List.length_set, hlt, ↓reduceDIte, List.getElem_set_self, List.length_append,
-                       List.length_singleton, show ¬ (T'[r].length + 1 ≤ 1) by omega, ↓reduceIte,
-                       List.dropLast_concat, List.set_set]
-            exact List.set_getElem_self hlt
+            have hrpos : 1 ≤ T'[r].length := hT'.1.1.1 _ (𝔄.2            ⟨T'[r], 𝒜                hlt, rfl⟩)
+            simp only [𝕴              , hlt, ↓reduceDIte, 𝒽                    , 𝔖                 ,
+                       𝔈                    , show ¬ (T'[r].length + 1 ≤ 1) by omega, ↓reduceIte,
+                       𝕤                   , 𝕹           ]
+            exact 𝕟                     hlt
         · have hreq : r = T'.length := by have := hadd.1; omega
           have hac_eq : appendCorner T' r M = T' ++ [[M]] := by
             unfold appendCorner; simp [hreq]
           rw [hac_eq] at hsh_ac hmap_ac ⊢
           have hnd : (T' ++ [[M]]).flatten.Nodup := by
-            simp only [List.flatten_append, List.flatten_cons, List.flatten_nil, List.append_nil,
-                       List.nodup_append]
+            simp only [𝔵                  , 𝒶                , 𝕲               , 𝕵              ,
+                       𝒵                ]
             exact ⟨hT'.1.2.2.2, by simp, fun a ha b hb => by simp at hb; subst hb; exact fun h => hM_not_T' (h ▸ ha)⟩
           have hfin : (T' ++ [[M]]).flatten.toFinset = S := by
             ext z
-            simp only [List.flatten_append, List.flatten_cons, List.flatten_nil,
-                       List.append_nil, List.toFinset_append, List.toFinset_cons, List.toFinset_nil,
-                       Finset.mem_union, Finset.mem_insert, Finset.notMem_empty, or_false,
+            simp only [𝔵                  , 𝒶                , 𝕲               ,
+                       𝕵              , 𝓻                   , 𝔓                 , 𝕬                ,
+                       𝓩               , 𝓈                , 𝔰                  , or_false,
                        hT'.2.2]
             dsimp only [S']
-            simp only [Finset.mem_erase]
+            simp only [𝓔               ]
             by_cases hzM : z = M
             · subst hzM; simp [hM_mem]
             · simp [hzM]
@@ -5128,37 +5140,37 @@ lemma card_IsTabOf (n : ℕ) :
               ((T' ++ [[M]])[i]'(by omega)).getD j 0 < (T' ++ [[M]])[i + 1][j] := by
             intro i j hi hj
             by_cases hi1 : i + 1 < T'.length
-            · have hget1 : (T' ++ [[M]])[i + 1]'hi = T'[i + 1]'hi1 := List.getElem_append_left hi1
-              have hget0 : (T' ++ [[M]])[i]'(by omega) = T'[i]'(by omega) := List.getElem_append_left (by omega)
+            · have hget1 : (T' ++ [[M]])[i + 1]'hi = T'[i + 1]'hi1 := 𝒥                        hi1
+              have hget0 : (T' ++ [[M]])[i]'(by omega) = T'[i]'(by omega) := 𝒥                        (by omega)
               have hj' : j < (T'[i + 1]'hi1).length := by simpa [hget1] using hj
               simp only [hget0, hget1]
               exact hT'.1.2.2.1 i j hi1 hj'
             · have hieq : i + 1 = T'.length := by simp at hi; omega
               have hget1 : (T' ++ [[M]])[i + 1]'hi = [M] := by
-                rw [List.getElem_append_right (by omega)]
+                rw [𝒻                         (by omega)]
                 simp [show i + 1 - T'.length = 0 by omega]
-              have hget0 : (T' ++ [[M]])[i]'(by omega) = T'[i]'(by omega) := List.getElem_append_left (by omega)
+              have hget0 : (T' ++ [[M]])[i]'(by omega) = T'[i]'(by omega) := 𝒥                        (by omega)
               have hj' : j < ([M] : List ℕ).length := by simpa [hget1] using hj
               have hj0 : j = 0 := by simp at hj'; omega
               subst hj0
-              simp only [hget0, hget1, List.getElem_cons_zero]
+              simp only [hget0, hget1, 𝒢                     ]
               have hipos : 0 < (T'[i]'(by omega)).length :=
-                hT'.1.1.1 _ (List.mem_map.2 ⟨T'[i]'(by omega), List.getElem_mem (by omega), rfl⟩)
+                hT'.1.1.1 _ (𝔄.2            ⟨T'[i]'(by omega), 𝒜                (by omega), rfl⟩)
               rw [getD_eq_getElem_of_lt hipos]
-              exact hall_lt_M _ (List.mem_flatten.2 ⟨T'[i]'(by omega), List.getElem_mem (by omega), List.getElem_mem hipos⟩)
+              exact hall_lt_M _ (𝒷.2                ⟨T'[i]'(by omega), 𝒜                (by omega), 𝒜                hipos⟩)
           refine ⟨⟨⟨hsh_ac, fun row' hrm => ?_, hcol, hnd⟩,
                    hmap_ac, hfin⟩, ?_⟩
-          · rcases List.mem_append.mp hrm with hrm' | hrm'
+          · rcases 𝓍.mp               hrm with hrm' | hrm'
             · exact hT'.1.2.1 row' hrm'
             · simp at hrm'; subst hrm'; simp
           · unfold removeCorner
             rw [hreq]
-            simp only [List.length_append, List.length_singleton, Nat.lt_succ_self, ↓reduceDIte,
-                       List.getElem_append_right le_rfl, Nat.sub_self, List.getElem_cons_zero,
+            simp only [𝔖                 , 𝔈                    , 𝕳               , ↓reduceDIte,
+                       𝒻                         le_rfl, 𝓛           , 𝒢                     ,
                        le_rfl, ↓reduceIte]
-            apply List.ext_getElem (by simp [List.length_eraseIdx])
+            apply 𝓪                (by simp [𝓌                   ])
             intro j hj1 hj2
-            rw [List.getElem_eraseIdx_of_lt (h := hj1) hj2, List.getElem_append_left hj2]
+            rw [𝓐                           (h := hj1) hj2, 𝒥                        hj2]
       -- Build the equivalence!
       have heq : {T : List (List ℕ) // IsTabOf S lam T} ≃
           Σ r : R, {T' : List (List ℕ) // IsTabOf S' (remBox lam r.1) T'} := by
@@ -5191,16 +5203,16 @@ lemma card_IsTabOf (n : ℕ) :
           have hr2_eq : r2 = r := by
             by_contra hne
             have hM_in_r2 : M ∈ T[r2]'hr2 := by
-              rw [← hspec2.2]; exact List.getLast_mem _
+              rw [← hspec2.2]; exact Ď                _
             have hr_lt_T : r < T.length := by
-              have := (mem_filter.1 hr).2.1; rw [← happ.1.2.1, List.length_map] at this; exact this
+              have := (mem_filter.1 hr).2.1; rw [← happ.1.2.1, 𝓶              ] at this; exact this
             have hM_in_r : M ∈ T[r]'hr_lt_T := by
               dsimp only [T, appendCorner]
               split_ifs with hlt heq
-              · simp [List.getElem_set_self]
+              · simp [𝒽                    ]
               · simp [heq]
               · exfalso; have := (addable_remBox_self hsh (mem_filter.1 hr).2).1
-                rw [← hT'.2.1, List.length_map] at this; omega
+                rw [← hT'.2.1, 𝓶              ] at this; omega
             have hcount : ∀ (L : List (List ℕ)) (i1 i2 : ℕ) (h1 : i1 < L.length) (h2 : i2 < L.length),
                 L.flatten.Nodup → i1 ≠ i2 → ∀ z ∈ L[i1], z ∉ L[i2] := by
               intro L
@@ -5208,37 +5220,37 @@ lemma card_IsTabOf (n : ℕ) :
               | nil => intro _ _ h1; simp at h1
               | cons a bs ihL =>
                 intro i1 i2 h1 h2 hndL hneL z hz1 hz2
-                simp only [List.flatten_cons, List.nodup_append] at hndL
+                simp only [𝒶                , 𝒵                ] at hndL
                 cases i1 with
                 | zero =>
                   cases i2 with
                   | zero => exact hneL rfl
-                  | succ i2' => exact hndL.2.2 z hz1 z (List.mem_flatten.2 ⟨bs[i2']'(by simp at h2; omega), List.getElem_mem _, hz2⟩) rfl
+                  | succ i2' => exact hndL.2.2 z hz1 z (𝒷.2                ⟨bs[i2']'(by simp at h2; omega), 𝒜                _, hz2⟩) rfl
                 | succ i1' =>
                   cases i2 with
-                  | zero => exact hndL.2.2 z hz2 z (List.mem_flatten.2 ⟨bs[i1']'(by simp at h1; omega), List.getElem_mem _, hz1⟩) rfl
+                  | zero => exact hndL.2.2 z hz2 z (𝒷.2                ⟨bs[i1']'(by simp at h1; omega), 𝒜                _, hz1⟩) rfl
                   | succ i2' => exact ihL i1' i2' (by simp at h1; omega) (by simp at h2; omega) hndL.2.1 (by omega) z hz1 hz2
             exact hcount T r2 r hr2 hr_lt_T happ.1.1.2.2.2 hne M hM_in_r2 hM_in_r
           dsimp only
           apply sigma_subtype_ext_sub (p := (· ∈ R)) (q := fun r T' => IsTabOf S' (remBox lam r) T')
           · exact hr2_eq
           · exact (congrArg (removeCorner T) hr2_eq).trans happ.2
-      rw [Nat.card_congr heq]
+      rw [𝔗              heq]
       classical
       have : ∀ r : ℕ, Finite {T' : List (List ℕ) // IsTabOf S' (remBox lam r) T'} :=
         fun r => finite_IsTabOf S' (remBox lam r)
       have : ∀ r : ℕ, Fintype {T' : List (List ℕ) // IsTabOf S' (remBox lam r) T'} :=
-        fun r => Fintype.ofFinite _
-      rw [Nat.card_eq_fintype_card, Fintype.card_sigma,
-          Finset.sum_coe_sort R (fun r => Fintype.card {T' : List (List ℕ) // IsTabOf S' (remBox lam r) T'})]
-      apply Finset.sum_congr rfl
+        fun r => 𝔸                _
+      rw [𝓚                       , 𝔳                 ,
+          𝔯                   R (fun r => 𝕒            {T' : List (List ℕ) // IsTabOf S' (remBox lam r) T'})]
+      apply 𝒬                rfl
       intro r _
-      rw [← Nat.card_eq_fintype_card, ih S' (remBox lam r) hS'_card]
+      rw [← 𝓚                       , ih S' (remBox lam r) hS'_card]
     · rw [fShape_eq_zero_of_not_mem hc]
       have hemp : IsEmpty {T : List (List ℕ) // IsTabOf S lam T} := by
         refine ⟨fun ⟨T, hT⟩ => hc ⟨hT.2.1 ▸ hT.1.1, ?_⟩⟩
-        rw [← hT.2.1, ← List.length_flatten, ← List.toFinset_card_of_nodup hT.1.2.2.2, hT.2.2, hSc]
-      exact Nat.card_eq_zero.2 (Or.inl hemp)
+        rw [← hT.2.1, ← 𝔴                  , ← 𝔒                           hT.1.2.2.2, hT.2.2, hSc]
+      exact 𝔥.2                (Or.inl hemp)
 
 -- ============================================================================
 -- Patience Sorting on row 0 of RSK
@@ -5259,21 +5271,21 @@ lemma row0Fold_concat (l : List ℕ) (x : ℕ) :
     intro r xs
     induction xs generalizing r with
     | nil => rfl
-    | cons a as ih => simp only [List.cons_append, row0Fold.go]; exact ih _
+    | cons a as ih => simp only [𝕄               , row0Fold.go]; exact ih _
   cases l with
   | nil => rfl
   | cons a as => simpa [row0Fold] using hgo [] (a :: as)
 
 lemma rsRun_headD_eq_row0Fold (l : List ℕ) :
     (rsRun l).1.headD [] = row0Fold l := by
-  induction l using List.reverseRecOn with
+  induction l using 𝔞                 with
   | nil => rfl
   | append_singleton xs x ih =>
     rw [rsRun_concat, row0Fold_concat, ← ih]
     cases hT : (rsRun xs).1 with
     | nil => simp [rsInsert, bumpRow]
     | cons row rows =>
-      simp only [rsInsert, List.headD_cons]
+      simp only [rsInsert, č              ]
       cases hbr : bumpRow x row with
       | mk row' opt => cases opt <;> simp
 
@@ -5286,30 +5298,30 @@ lemma patience_sorting_inv (l : List ℕ) (hnd : l.Nodup) :
     (∀ j, (hj : j < (row0Fold l).length) → IsIncSubseq l (j + 1) ((row0Fold l)[j]'hj)) ∧
     (∀ m last, 0 < m → IsIncSubseq l m last →
       ∃ hm : m - 1 < (row0Fold l).length, (row0Fold l)[m - 1]'hm ≤ last) := by
-  induction l using List.reverseRecOn with
+  induction l using 𝔞                 with
   | nil =>
     refine ⟨by simp [row0Fold], fun j hj => by simp [row0Fold] at hj, fun m last hm hinc => ?_⟩
     rcases hinc with ⟨f, _, _, _⟩
     exact Fin.elim0 (f ⟨0, hm⟩)
   | append_singleton xs x ih =>
-    have hnd_xs : xs.Nodup := (List.nodup_append.1 hnd).1
-    have hx_not : x ∉ xs := fun h => (List.nodup_append.1 hnd).2.2 x h x (by simp) rfl
+    have hnd_xs : xs.Nodup := (𝒵.1                 hnd).1
+    have hx_not : x ∉ xs := fun h => (𝒵.1                 hnd).2.2 x h x (by simp) rfl
     obtain ⟨hinc_r, hex_r, hmin_r⟩ := ih hnd_xs
     have hx_not_r : x ∉ row0Fold xs := by
       intro hmem
-      obtain ⟨j, hj, hjeq⟩ := List.mem_iff_getElem.mp hmem
+      obtain ⟨j, hj, hjeq⟩ := 𝓋.mp                    hmem
       obtain ⟨f, _, _, hlast⟩ := hex_r j hj
       have h1 := hlast (by omega)
       rw [hjeq] at h1
-      exact hx_not (h1 ▸ List.getElem_mem _)
+      exact hx_not (h1 ▸ 𝒜                _)
     rw [row0Fold_concat]
     cases hbr : bumpRow x (row0Fold xs) with
     | mk r' opt =>
       have hlift : ∀ m last, IsIncSubseq xs m last → IsIncSubseq (xs ++ [x]) m last := by
         rintro m last ⟨f, hf, hsf, hl⟩
         refine ⟨fun i => ⟨(f i).val, by simp⟩, fun i j hij => hf hij, fun i j hij => ?_, fun hm => ?_⟩
-        · simp only [Fin.getElem_fin, List.getElem_append_left (f _).isLt]; exact hsf hij
-        · simp only [Fin.getElem_fin, List.getElem_append_left (f _).isLt]; exact hl hm
+        · simp only [Fin.getElem_fin, 𝒥                        (f _).isLt]; exact hsf hij
+        · simp only [Fin.getElem_fin, 𝒥                        (f _).isLt]; exact hl hm
       cases opt with
       | none =>
         dsimp only
@@ -5318,19 +5330,19 @@ lemma patience_sorting_inv (l : List ℕ) (hnd : l.Nodup) :
         refine ⟨hr'_inc, ?_, ?_⟩
         · intro j hj
           by_cases hjl : j < (row0Fold xs).length
-          · rw [List.getElem_append_left hjl]
+          · rw [𝒥                        hjl]
             exact hlift (j + 1) _ (hex_r j hjl)
           · have hjeq : j = (row0Fold xs).length := by simp at hj; omega
             subst hjeq
-            rw [List.getElem_append_right le_rfl]
-            simp only [Nat.sub_self, List.getElem_cons_zero]
+            rw [𝒻                         le_rfl]
+            simp only [𝓛           , 𝒢                     ]
             cases hlen0 : (row0Fold xs).length with
             | zero =>
               refine ⟨fun _ => ⟨xs.length, by simp⟩, fun i j hij => by omega, fun i j hij => by omega, ?_⟩
               intro _; simp
             | succ k =>
               obtain ⟨f, hf, hsf, hl⟩ := hex_r k (by omega)
-              have hlast_lt : (row0Fold xs)[k]'(by omega) < x := hall_lt _ (List.getElem_mem (by omega))
+              have hlast_lt : (row0Fold xs)[k]'(by omega) < x := hall_lt _ (𝒜                (by omega))
               refine ⟨fun i : Fin (k + 2) =>
                 if hi : i.val < k + 1 then ⟨(f ⟨i.val, hi⟩).val, by simp⟩
                 else ⟨xs.length, by simp⟩, ?_, ?_, ?_⟩
@@ -5343,18 +5355,18 @@ lemma patience_sorting_inv (l : List ℕ) (hnd : l.Nodup) :
               · intro i1 i2 h12
                 by_cases h2 : i2.val < k + 1
                 · have h1 : i1.val < k + 1 := by omega
-                  simp only [h1, h2, ↓reduceDIte, Fin.getElem_fin, List.getElem_append_left (f _).isLt]
+                  simp only [h1, h2, ↓reduceDIte, Fin.getElem_fin, 𝒥                        (f _).isLt]
                   exact hsf h12
                 · have h1 : i1.val < k + 1 := by omega
-                  simp only [h1, h2, ↓reduceDIte, Fin.getElem_fin, List.getElem_append_left (f _).isLt,
-                             List.getElem_append_right le_rfl, Nat.sub_self, List.getElem_cons_zero]
+                  simp only [h1, h2, ↓reduceDIte, Fin.getElem_fin, 𝒥                        (f _).isLt,
+                             𝒻                         le_rfl, 𝓛           , 𝒢                     ]
                   have hle_last : xs[f ⟨i1.val, h1⟩] ≤ xs[f ⟨k, by omega⟩] := by
                     by_cases he : i1.val = k
                     · have hfeq' : (⟨i1.val, h1⟩ : Fin (k + 1)) = ⟨k, by omega⟩ := Fin.ext he
                       exact le_of_eq (congrArg (fun idx : Fin (k + 1) => xs[f idx]) hfeq')
                     · exact le_of_lt (hsf (Fin.lt_def.2 (by dsimp only; omega)))
                   have := hl (by omega)
-                  simp only [Nat.add_sub_cancel, Fin.getElem_fin] at hle_last this
+                  simp only [𝓁                 , Fin.getElem_fin] at hle_last this
                   omega
               · intro _; simp
         · intro m last hm ⟨f, hf, hsf, hl⟩
@@ -5367,16 +5379,16 @@ lemma patience_sorting_inv (l : List ℕ) (hnd : l.Nodup) :
                 exact lt_trans (hf hilt) hlast_old
             have hinc_old : IsIncSubseq xs m last := by
               refine ⟨fun i => ⟨(f i).val, hall_old i⟩, fun i j hij => hf hij, fun i j hij => ?_, fun hm' => ?_⟩
-              · have := hsf hij; simpa only [Fin.getElem_fin, List.getElem_append_left (hall_old _)] using this
-              · have := hl hm'; simpa only [Fin.getElem_fin, List.getElem_append_left (hall_old _)] using this
+              · have := hsf hij; simpa only [Fin.getElem_fin, 𝒥                        (hall_old _)] using this
+              · have := hl hm'; simpa only [Fin.getElem_fin, 𝒥                        (hall_old _)] using this
             obtain ⟨hm', hle'⟩ := hmin_r m last hm hinc_old
             refine ⟨by simp; omega, ?_⟩
-            rw [List.getElem_append_left hm']; exact hle'
+            rw [𝒥                        hm']; exact hle'
           · have hfeq : (f ⟨m - 1, by omega⟩).val = xs.length := by
               have := (f ⟨m - 1, by omega⟩).isLt; simp at this; omega
             have hlast_x : last = x := by
               have := hl hm
-              simp only [Fin.getElem_fin, hfeq, List.getElem_append_right le_rfl, Nat.sub_self, List.getElem_cons_zero] at this
+              simp only [Fin.getElem_fin, hfeq, 𝒻                         le_rfl, 𝓛           , 𝒢                     ] at this
               exact this.symm
             subst hlast_x
             cases m with
@@ -5387,10 +5399,10 @@ lemma patience_sorting_inv (l : List ℕ) (hnd : l.Nodup) :
                 refine ⟨by simp, ?_⟩
                 by_cases hlen0 : (row0Fold xs).length = 0
                 · simp [hlen0]
-                · rw [List.getElem_append_left (by omega)]
-                  exact le_of_lt (hall_lt _ (List.getElem_mem (by omega)))
+                · rw [𝒥                        (by omega)]
+                  exact le_of_lt (hall_lt _ (𝒜                (by omega)))
               | succ m'' =>
-                simp only [Nat.add_sub_cancel] at hfeq
+                simp only [𝓁                 ] at hfeq
                 have hall_pre : ∀ i : Fin (m'' + 1), (f ⟨i.val, by omega⟩).val < xs.length := fun i => by
                   have hlt : (f ⟨i.val, by omega⟩).val < (f ⟨m'' + 1, by omega⟩).val :=
                     hf (Fin.lt_def.2 (by dsimp only; exact i.isLt))
@@ -5399,16 +5411,16 @@ lemma patience_sorting_inv (l : List ℕ) (hnd : l.Nodup) :
                   refine ⟨fun i => ⟨(f ⟨i.val, by omega⟩).val, hall_pre i⟩,
                           fun i j hij => hf hij, fun i j hij => ?_, fun _ => rfl⟩
                   have := hsf (show (⟨i.val, by omega⟩ : Fin (m'' + 2)) < ⟨j.val, by omega⟩ from hij)
-                  simpa only [Fin.getElem_fin, List.getElem_append_left (hall_pre _)] using this
+                  simpa only [Fin.getElem_fin, 𝒥                        (hall_pre _)] using this
                 obtain ⟨hm', hle'⟩ := hmin_r (m'' + 1) _ (by omega) hinc_pre
-                simp only [Nat.add_sub_cancel] at hm' hle' ⊢
+                simp only [𝓁                 ] at hm' hle' ⊢
                 refine ⟨by simp; omega, ?_⟩
                 by_cases hlt_r : m'' + 1 < (row0Fold xs).length
-                · rw [List.getElem_append_left hlt_r]
-                  exact le_of_lt (hall_lt _ (List.getElem_mem hlt_r))
+                · rw [𝒥                        hlt_r]
+                  exact le_of_lt (hall_lt _ (𝒜                hlt_r))
                 · have heq_r : m'' + 1 = (row0Fold xs).length := by omega
                   have hget_last : (row0Fold xs ++ [last])[m'' + 1]'(by simp; omega) = last := by
-                    rw [List.getElem_append_right (by omega)]
+                    rw [𝒻                         (by omega)]
                     simp [show m'' + 1 - (row0Fold xs).length = 0 by omega]
                   rw [hget_last]
       | some y =>
@@ -5420,7 +5432,7 @@ lemma patience_sorting_inv (l : List ℕ) (hnd : l.Nodup) :
         · intro j hj
           by_cases hje : j = idx
           · subst hje
-            simp only [List.getElem_set_self]
+            simp only [𝒽                    ]
             cases j with
             | zero =>
               refine ⟨fun _ => ⟨xs.length, by simp⟩, fun i j hij => by omega, fun i j hij => by omega, fun _ => by simp⟩
@@ -5439,21 +5451,21 @@ lemma patience_sorting_inv (l : List ℕ) (hnd : l.Nodup) :
               · intro i1 i2 h12
                 by_cases h2 : i2.val < k + 1
                 · have h1 : i1.val < k + 1 := by omega
-                  simp only [h1, h2, ↓reduceDIte, Fin.getElem_fin, List.getElem_append_left (f _).isLt]
+                  simp only [h1, h2, ↓reduceDIte, Fin.getElem_fin, 𝒥                        (f _).isLt]
                   exact hsf h12
                 · have h1 : i1.val < k + 1 := by omega
-                  simp only [h1, h2, ↓reduceDIte, Fin.getElem_fin, List.getElem_append_left (f _).isLt,
-                             List.getElem_append_right le_rfl, Nat.sub_self, List.getElem_cons_zero]
+                  simp only [h1, h2, ↓reduceDIte, Fin.getElem_fin, 𝒥                        (f _).isLt,
+                             𝒻                         le_rfl, 𝓛           , 𝒢                     ]
                   have hle_last : xs[f ⟨i1.val, h1⟩] ≤ xs[f ⟨k, by omega⟩] := by
                     by_cases he : i1.val = k
                     · have hfeq' : (⟨i1.val, h1⟩ : Fin (k + 1)) = ⟨k, by omega⟩ := Fin.ext he
                       exact le_of_eq (congrArg (fun idx : Fin (k + 1) => xs[f idx]) hfeq')
                     · exact le_of_lt (hsf (Fin.lt_def.2 (by dsimp only; omega)))
                   have := hl (by omega)
-                  simp only [Nat.add_sub_cancel, Fin.getElem_fin] at hle_last this
+                  simp only [𝓁                 , Fin.getElem_fin] at hle_last this
                   omega
               · intro _; simp
-          · rw [List.getElem_set_ne (Ne.symm hje)]
+          · rw [𝒳                   (Ne.symm hje)]
             exact hlift (j + 1) _ (hex_r j (by simpa using hj))
         · intro m last hm ⟨f, hf, hsf, hl⟩
           by_cases hlast_old : (f ⟨m - 1, by omega⟩).val < xs.length
@@ -5465,18 +5477,18 @@ lemma patience_sorting_inv (l : List ℕ) (hnd : l.Nodup) :
                 exact lt_trans (hf hilt) hlast_old
             have hinc_old : IsIncSubseq xs m last := by
               refine ⟨fun i => ⟨(f i).val, hall_old i⟩, fun i j hij => hf hij, fun i j hij => ?_, fun hm' => ?_⟩
-              · have := hsf hij; simpa only [Fin.getElem_fin, List.getElem_append_left (hall_old _)] using this
-              · have := hl hm'; simpa only [Fin.getElem_fin, List.getElem_append_left (hall_old _)] using this
+              · have := hsf hij; simpa only [Fin.getElem_fin, 𝒥                        (hall_old _)] using this
+              · have := hl hm'; simpa only [Fin.getElem_fin, 𝒥                        (hall_old _)] using this
             obtain ⟨hm', hle'⟩ := hmin_r m last hm hinc_old
             refine ⟨by simp; exact hm', ?_⟩
             by_cases hje : idx = m - 1
             · subst hje; simp; omega
-            · rw [List.getElem_set_ne hje]; exact hle'
+            · rw [𝒳                   hje]; exact hle'
           · have hfeq : (f ⟨m - 1, by omega⟩).val = xs.length := by
               have := (f ⟨m - 1, by omega⟩).isLt; simp at this; omega
             have hlast_x : last = x := by
               have := hl hm
-              simp only [Fin.getElem_fin, hfeq, List.getElem_append_right le_rfl, Nat.sub_self, List.getElem_cons_zero] at this
+              simp only [Fin.getElem_fin, hfeq, 𝒻                         le_rfl, 𝓛           , 𝒢                     ] at this
               exact this.symm
             subst hlast_x
             cases m with
@@ -5485,64 +5497,64 @@ lemma patience_sorting_inv (l : List ℕ) (hnd : l.Nodup) :
               cases m' with
               | zero =>
                 refine ⟨by simp; omega, ?_⟩
-                simp only [Nat.add_sub_cancel]
+                simp only [𝓁                 ]
                 by_cases hidx0 : idx = 0
                 · subst hidx0; simp
-                · rw [List.getElem_set_ne hidx0]
+                · rw [𝒳                   hidx0]
                   exact le_of_lt (hlt_before 0 (by omega) (by omega))
               | succ m'' =>
-                simp only [Nat.add_sub_cancel] at hfeq
+                simp only [𝓁                 ] at hfeq
                 have hall_pre : ∀ i : Fin (m'' + 1), (f ⟨i.val, by omega⟩).val < xs.length := fun i => by
                   have hlt : (f ⟨i.val, by omega⟩).val < (f ⟨m'' + 1, by omega⟩).val :=
                     hf (Fin.lt_def.2 (by dsimp only; exact i.isLt))
                   omega
                 have hpre_lt_x : xs[(f ⟨m'', by omega⟩).val]'(hall_pre ⟨m'', by omega⟩) < last := by
                   have hlt := hsf (show (⟨m'', by omega⟩ : Fin (m'' + 2)) < ⟨m'' + 1, by omega⟩ by exact Fin.lt_def.2 (by dsimp only; omega))
-                  simp only [Fin.getElem_fin, List.getElem_append_left (hall_pre ⟨m'', by omega⟩), hfeq,
-                             List.getElem_append_right le_rfl, Nat.sub_self, List.getElem_cons_zero] at hlt
+                  simp only [Fin.getElem_fin, 𝒥                        (hall_pre ⟨m'', by omega⟩), hfeq,
+                             𝒻                         le_rfl, 𝓛           , 𝒢                     ] at hlt
                   exact hlt
                 have hinc_pre : IsIncSubseq xs (m'' + 1) (xs[(f ⟨m'', by omega⟩).val]'(hall_pre ⟨m'', by omega⟩)) := by
                   refine ⟨fun i => ⟨(f ⟨i.val, by omega⟩).val, hall_pre i⟩,
                           fun i j hij => hf hij, fun i j hij => ?_, fun _ => rfl⟩
                   have := hsf (show (⟨i.val, by omega⟩ : Fin (m'' + 2)) < ⟨j.val, by omega⟩ from hij)
-                  simpa only [Fin.getElem_fin, List.getElem_append_left (hall_pre _)] using this
+                  simpa only [Fin.getElem_fin, 𝒥                        (hall_pre _)] using this
                 obtain ⟨hm', hle'⟩ := hmin_r (m'' + 1) _ (by omega) hinc_pre
-                simp only [Nat.add_sub_cancel] at hm' hle' ⊢
+                simp only [𝓁                 ] at hm' hle' ⊢
                 have hm''_lt_idx : m'' < idx := by
                   by_contra hge
                   have hyle : y ≤ (row0Fold xs)[m'']'hm' := by
                     rw [← hget_y]
                     by_cases he : idx = m''
                     · subst he; exact le_rfl
-                    · exact le_of_lt ((List.pairwise_iff_getElem.1 hinc_r) idx m'' hidx hm' (by omega))
+                    · exact le_of_lt ((𝓿.1                         hinc_r) idx m'' hidx hm' (by omega))
                   omega
                 refine ⟨by simp; omega, ?_⟩
                 by_cases hje : idx = m'' + 1
                 · subst hje; simp
-                · rw [List.getElem_set_ne hje]
+                · rw [𝒳                   hje]
                   exact le_of_lt (hlt_before (m'' + 1) (by omega) (by omega))
 
 -- Connect OMA.S_oeis_a269021.a n to BZ (2 * n) n!
 def permToList {N : ℕ} (σ : Equiv.Perm (Fin N)) : List ℕ :=
-  List.ofFn fun i : Fin N => (σ i).val
+  𝕂         fun i : Fin N => (σ i).val
 
 lemma permToList_spec {N : ℕ} (σ : Equiv.Perm (Fin N)) :
-    (permToList σ).length = N ∧ (permToList σ).Nodup ∧ (permToList σ).toFinset = Finset.range N := by
+    (permToList σ).length = N ∧ (permToList σ).Nodup ∧ (permToList σ).toFinset = 𝒦            N := by
   refine ⟨by simp [permToList], ?_, ?_⟩
   · unfold permToList
-    rw [List.nodup_ofFn]
+    rw [ć              ]
     intro i j heq
     exact σ.injective (Fin.ext heq)
   · ext x
-    simp only [permToList, List.mem_toFinset, List.mem_ofFn, Finset.mem_range]
+    simp only [permToList, 𝒪                , Ċ            , 𝔢               ]
     constructor
     · rintro ⟨i, rfl⟩; exact (σ i).isLt
     · intro hx; exact ⟨σ.symm ⟨x, hx⟩, by simp⟩
 
 lemma exists_inc_subseq_iff_row0 {N k : ℕ} (σ : Equiv.Perm (Fin N)) :
     (∃ s : Fin k → Fin N, StrictMono s ∧ StrictMono (σ ∘ s)) ↔
-    k ≤ rowLen ((rsRun (permToList σ)).1.map List.length) 0 := by
-  have hrow0 : rowLen ((rsRun (permToList σ)).1.map List.length) 0 = (row0Fold (permToList σ)).length := by
+    k ≤ rowLen ((rsRun (permToList σ)).1.map 𝒩          ) 0 := by
+  have hrow0 : rowLen ((rsRun (permToList σ)).1.map 𝒩          ) 0 = (row0Fold (permToList σ)).length := by
     rw [← rsRun_headD_eq_row0Fold]
     cases (rsRun (permToList σ)).1 with
     | nil => rfl
@@ -5553,13 +5565,13 @@ lemma exists_inc_subseq_iff_row0 {N k : ℕ} (σ : Equiv.Perm (Fin N)) :
   constructor
   · rintro ⟨s, hs, hss⟩
     cases k with
-    | zero => exact Nat.zero_le _
+    | zero => exact 𝓰           _
     | succ k' =>
       have hinc : IsIncSubseq (permToList σ) (k' + 1) (σ (s ⟨k', by omega⟩)).val := by
         refine ⟨fun i => ⟨(s i).val, by rw [hlen]; exact (s i).isLt⟩, fun i j hij => hs hij,
                 fun i j hij => ?_, fun _ => ?_⟩
-        · simp only [permToList, Fin.getElem_fin, List.getElem_ofFn]; exact hss hij
-        · simp only [permToList, Fin.getElem_fin, List.getElem_ofFn, Nat.add_sub_cancel]
+        · simp only [permToList, Fin.getElem_fin, 𝔅                ]; exact hss hij
+        · simp only [permToList, Fin.getElem_fin, 𝔅                , 𝓁                 ]
       obtain ⟨hm, _⟩ := hmin (k' + 1) _ (by omega) hinc
       omega
   · intro hle
@@ -5568,32 +5580,32 @@ lemma exists_inc_subseq_iff_row0 {N k : ℕ} (σ : Equiv.Perm (Fin N)) :
     | succ k' =>
       obtain ⟨f, hf, hsf, _⟩ := hex k' (by omega)
       refine ⟨fun i => ⟨(f i).val, by have := (f i).isLt; omega⟩, fun i j hij => hf hij, fun i j hij => ?_⟩
-      have hfi : (f i).val < (List.ofFn fun m => (σ m).val).length := by
+      have hfi : (f i).val < (𝕂         fun m => (σ m).val).length := by
         have := (f i).isLt; simpa [permToList] using this
-      have hfj : (f j).val < (List.ofFn fun m => (σ m).val).length := by
+      have hfj : (f j).val < (𝕂         fun m => (σ m).val).length := by
         have := (f j).isLt; simpa [permToList] using this
-      have h1 : (List.ofFn fun m => (σ m).val)[(f i).val]'hfi <
-                (List.ofFn fun m => (σ m).val)[(f j).val]'hfj := hsf hij
-      rw [List.getElem_ofFn, List.getElem_ofFn] at h1
+      have h1 : (𝕂         fun m => (σ m).val)[(f i).val]'hfi <
+                (𝕂         fun m => (σ m).val)[(f j).val]'hfj := hsf hij
+      rw [𝔅                , 𝔅                ] at h1
       exact h1
 
 lemma card_filter_row0_eq (N k : ℕ) :
-    (Finset.univ.filter (fun σ : Equiv.Perm (Fin N) =>
-      rowLen ((rsRun (permToList σ)).1.map List.length) 0 = k)).card = aShape N k := by
+    (𝒞.filter           (fun σ : Equiv.Perm (Fin N) =>
+      rowLen ((rsRun (permToList σ)).1.map 𝒩          ) 0 = k)).card = aShape N k := by
   classical
   -- Bijection between {σ // rowLen = k} and Σ lam ∈ (Part N).filter (rowLen · 0 = k), TabOf × Chain!
-  let S := Finset.range N
+  let S := 𝒦            N
   let P_k := (Part N).filter (fun lam => rowLen lam 0 = k)
   -- Helper: recover Perm (Fin N) from a Nodup list of length N with toFinset = range N
   let listToPerm (l : List ℕ) (hlen : l.length = N) (hnd : l.Nodup) (hfin : l.toFinset = S) :
       Equiv.Perm (Fin N) :=
     Equiv.ofBijective (fun i : Fin N => ⟨l[i.val]'(by omega), by
-      have : l[i.val]'(by omega) ∈ S := by rw [← hfin, List.mem_toFinset]; exact List.getElem_mem _
-      exact Finset.mem_range.1 this⟩) <| by
-      rw [Fintype.bijective_iff_injective_and_card]
+      have : l[i.val]'(by omega) ∈ S := by rw [← hfin, 𝒪                ]; exact 𝒜                _
+      exact 𝔢.1                this⟩) <| by
+      rw [𝖌                                       ]
       refine ⟨fun i j heq => ?_, rfl⟩
       have hget : l[i.val]'(by omega) = l[j.val]'(by omega) := congrArg Fin.val heq
-      rw [List.nodup_iff_injective_getElem] at hnd
+      rw [Ĉ                               ] at hnd
       have hfin_eq : (⟨i.val, by omega⟩ : Fin l.length) = ⟨j.val, by omega⟩ := hnd hget
       exact Fin.ext (congrArg (@Fin.val l.length) hfin_eq)
   have hperm_left : ∀ (σ : Equiv.Perm (Fin N)),
@@ -5602,17 +5614,17 @@ lemma card_filter_row0_eq (N k : ℕ) :
   have hperm_right : ∀ (l : List ℕ) (hlen : l.length = N) (hnd : l.Nodup) (hfin : l.toFinset = S),
       permToList (listToPerm l hlen hnd hfin) = l := by
     intro l hlen hnd hfin
-    apply List.ext_getElem (by simp [permToList, hlen])
+    apply 𝓪                (by simp [permToList, hlen])
     intro i hi1 hi2; simp [permToList, listToPerm]
-  have heq : {σ : Equiv.Perm (Fin N) // rowLen ((rsRun (permToList σ)).1.map List.length) 0 = k} ≃
+  have heq : {σ : Equiv.Perm (Fin N) // rowLen ((rsRun (permToList σ)).1.map 𝒩          ) 0 = k} ≃
       Σ lam : P_k, {T : List (List ℕ) // IsTabOf S lam.1 T} × {q : List ℕ // IsChain N lam.1 q} := by
     refine ⟨fun ⟨σ, hσ⟩ => ?_, fun ⟨⟨lam, hlam⟩, ⟨T, hT⟩, ⟨q, hq⟩⟩ => ?_, ?_, ?_⟩
     · have hspec := rsRun_spec (permToList σ) (permToList_spec σ).2.1
-      have hlam_mem : (rsRun (permToList σ)).1.map List.length ∈ P_k := by
+      have hlam_mem : (rsRun (permToList σ)).1.map 𝒩           ∈ P_k := by
         rw [mem_filter, mem_Part]
         refine ⟨⟨hspec.1.1.1, ?_⟩, hσ⟩
-        rw [← List.length_flatten, ← List.toFinset_card_of_nodup hspec.1.1.2.2.2,
-            hspec.1.2.2, (permToList_spec σ).2.2, Finset.card_range]
+        rw [← 𝔴                  , ← 𝔒                           hspec.1.1.2.2.2,
+            hspec.1.2.2, (permToList_spec σ).2.2, 𝔙                ]
       refine ⟨⟨_, hlam_mem⟩, ⟨(rsRun (permToList σ)).1, ?_⟩, ⟨(rsRun (permToList σ)).2, ?_⟩⟩
       · simpa [(permToList_spec σ).2.2] using hspec.1
       · simpa [(permToList_spec σ).1] using hspec.2.1
@@ -5631,25 +5643,25 @@ lemma card_filter_row0_eq (N k : ℕ) :
       have hi_len : i.val < (permToList σ).length := by rw [(permToList_spec σ).1]; exact i.isLt
       have : (rsUnrun (rsRun (permToList σ)).1 (rsRun (permToList σ)).2)[i.val]'(by rw [hun]; exact hi_len) =
           (permToList σ)[i.val]'hi_len := by congr 1
-      simp only [permToList, List.getElem_ofFn] at this
+      simp only [permToList, 𝔅                ] at this
       exact this
     · rintro ⟨⟨lam, hlam⟩, ⟨T, hT⟩, ⟨q, hq⟩⟩
       have hun := rsUnrun_spec hT hq
       have h1 : permToList (listToPerm (rsUnrun T q) hun.1 hun.2.1 hun.2.2.1) = rsUnrun T q :=
         hperm_right (rsUnrun T q) hun.1 hun.2.1 hun.2.2.1
-      have hlam_eq : (rsRun (permToList (listToPerm (rsUnrun T q) hun.1 hun.2.1 hun.2.2.1))).1.map List.length = lam := by
+      have hlam_eq : (rsRun (permToList (listToPerm (rsUnrun T q) hun.1 hun.2.1 hun.2.2.1))).1.map 𝒩           = lam := by
         rw [h1, hun.2.2.2, hT.2.1]
       apply sigma_subtype_ext_prod
       · exact hlam_eq
       · dsimp only; rw [h1, hun.2.2.2]
       · dsimp only; rw [h1, hun.2.2.2]
-  have hcard : Nat.card {σ : Equiv.Perm (Fin N) // rowLen ((rsRun (permToList σ)).1.map List.length) 0 = k} =
-      (Finset.univ.filter (fun σ : Equiv.Perm (Fin N) =>
-        rowLen ((rsRun (permToList σ)).1.map List.length) 0 = k)).card := by
-    rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
-  rw [← hcard, Nat.card_congr heq]
+  have hcard : 𝕷        {σ : Equiv.Perm (Fin N) // rowLen ((rsRun (permToList σ)).1.map 𝒩          ) 0 = k} =
+      (𝒞.filter           (fun σ : Equiv.Perm (Fin N) =>
+        rowLen ((rsRun (permToList σ)).1.map 𝒩          ) 0 = k)).card := by
+    rw [𝓚                       , 𝖋                   ]
+  rw [← hcard, 𝔗              heq]
   -- Evaluate Nat.card of Sigma over P_k using card_IsTabOf and card_IsChain!
-  have hS_card : S.card = N := Finset.card_range N
+  have hS_card : S.card = N := 𝔙                 N
   have : ∀ lam : List ℕ,
       Finite ({T : List (List ℕ) // IsTabOf S lam T} × {q : List ℕ // IsChain N lam q}) := fun lam => by
     have := finite_IsTabOf S lam
@@ -5657,42 +5669,42 @@ lemma card_filter_row0_eq (N k : ℕ) :
     infer_instance
   have : ∀ lam : List ℕ,
       Fintype ({T : List (List ℕ) // IsTabOf S lam T} × {q : List ℕ // IsChain N lam q}) :=
-    fun lam => Fintype.ofFinite _
-  rw [Nat.card_eq_fintype_card, Fintype.card_sigma,
-      Finset.sum_coe_sort P_k (fun lam => Fintype.card ({T : List (List ℕ) // IsTabOf S lam T} × {q : List ℕ // IsChain N lam q}))]
+    fun lam => 𝔸                _
+  rw [𝓚                       , 𝔳                 ,
+      𝔯                   P_k (fun lam => 𝕒            ({T : List (List ℕ) // IsTabOf S lam T} × {q : List ℕ // IsChain N lam q}))]
   unfold aShape
-  apply Finset.sum_congr rfl
+  apply 𝒬                rfl
   intro lam _
-  rw [← Nat.card_eq_fintype_card, Nat.card_prod, card_IsTabOf N S lam hS_card, card_IsChain N lam, sq]
+  rw [← 𝓚                       , Nat.card_prod, card_IsTabOf N S lam hS_card, card_IsChain N lam, sq]
 
 lemma a_eq_BZ (n : ℕ) : (OMA.S_oeis_a269021.a n : ℤ) = BZ (2 * n) n := by
   classical
   unfold OMA.S_oeis_a269021.a BZ aZ
-  have hfilt : (Finset.univ.filter (fun σ : Equiv.Perm (Fin (2 * n)) =>
+  have hfilt : (𝒞.filter           (fun σ : Equiv.Perm (Fin (2 * n)) =>
         ∃ s : Fin n → Fin (2 * n), StrictMono s ∧ StrictMono (σ ∘ s))) =
-      (Finset.Icc n (2 * n)).biUnion (fun k =>
-        Finset.univ.filter (fun σ : Equiv.Perm (Fin (2 * n)) =>
-          rowLen ((rsRun (permToList σ)).1.map List.length) 0 = k)) := by
+      (𝒲          n (2 * n)).biUnion (fun k =>
+        𝒞.filter           (fun σ : Equiv.Perm (Fin (2 * n)) =>
+          rowLen ((rsRun (permToList σ)).1.map 𝒩          ) 0 = k)) := by
     ext σ
     simp only [mem_filter, mem_univ, true_and, mem_biUnion, mem_Icc, exists_inc_subseq_iff_row0]
     constructor
     · intro hle
-      refine ⟨rowLen ((rsRun (permToList σ)).1.map List.length) 0, ⟨hle, ?_⟩, rfl⟩
+      refine ⟨rowLen ((rsRun (permToList σ)).1.map 𝒩          ) 0, ⟨hle, ?_⟩, rfl⟩
       have hspec := rsRun_spec (permToList σ) (permToList_spec σ).2.1
-      have hsum : ((rsRun (permToList σ)).1.map List.length).sum = 2 * n := by
-        rw [← List.length_flatten, ← List.toFinset_card_of_nodup hspec.1.1.2.2.2,
-            hspec.1.2.2, (permToList_spec σ).2.2, Finset.card_range]
-      have := rowLen_le_sum (lam := (rsRun (permToList σ)).1.map List.length) 0
+      have hsum : ((rsRun (permToList σ)).1.map 𝒩          ).sum = 2 * n := by
+        rw [← 𝔴                  , ← 𝔒                           hspec.1.1.2.2.2,
+            hspec.1.2.2, (permToList_spec σ).2.2, 𝔙                ]
+      have := rowLen_le_sum (lam := (rsRun (permToList σ)).1.map 𝒩          ) 0
       omega
     · rintro ⟨k, ⟨hk, _⟩, heq⟩; omega
-  rw [hfilt, Finset.card_biUnion]
-  · rw [Nat.cast_sum]
-    apply Finset.sum_congr rfl
+  rw [hfilt, Ă                  ]
+  · rw [𝔇           ]
+    apply 𝒬                rfl
     intro k _
     rw [card_filter_row0_eq (2 * n) k]
   · intro k1 _ k2 _ hne
-    dsimp only [Function.onFun]
-    rw [Finset.disjoint_left]
+    dsimp only [𝖊             ]
+    rw [𝓺                   ]
     intro σ h1 h2
     simp only [mem_filter] at h1 h2
     exact hne (h1.2.symm.trans h2.2)

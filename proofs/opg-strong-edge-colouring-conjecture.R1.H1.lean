@@ -1,5 +1,12 @@
 import OMAReductions.R_opg_strong_edge_colouring_conjecture_R1
 import Mathlib
+open Finset renaming disjoint_left → 𝒜,mem_singleton → 𝒞,mem_insert → 𝒢,card_le_three → 𝒥,mem_union → 𝒦,mem_compl → 𝒩,card_le_four → 𝒪,mem_sdiff → 𝒯,mem_union_left → 𝒱,card_le_two → 𝒲,card_singleton → 𝒳,card_insert_le → 𝒴,card_le_card → 𝒵,eq_of_subset_of_card_le → 𝒷,card_pos → 𝒹,mem_union_right → 𝒻,le_card_sdiff → 𝒾,all_card_le_biUnion_card_iff_exists_injective → 𝒿,card_compl → 𝓀,card_union_add_card_inter → 𝓁,card_eq_two → 𝓍,mem_filter → 𝓏,card_union_le → 𝓒,exists_subsuperset_card_eq → 𝓖,card_sdiff_add_card_inter → 𝓗,disjoint_of_subset_right → 𝓘,univ → 𝓣,filter_subset → 𝓦,union_self → 𝓧,inter_comm → 𝓨,mem_inter → 𝓩,pred_card_le_card_erase → 𝓴,notMem_erase → 𝓵,mem_erase → 𝓶,erase_subset → 𝓷,card_le_one → 𝓸
+open Fintype renaming card_fin → 𝒶,card_subtype → 𝓑,card → 𝓔,card_coe → 𝓳
+open Function renaming Injective → 𝒰,update_of_ne → 𝓂,update_self → 𝓛,update → 𝓱
+open Nat renaming mod_eq_of_lt → 𝒸,succ_le_succ → 𝓇,lt_or_eq_of_le → 𝓊,mod_self → 𝓙,cast_sub → 𝓚,strong_induction_on → 𝓥,add_sub_cancel → 𝓪,cast_zero → 𝓮,cast_one → 𝓯,zero_le → 𝓰
+open Set renaming range → 𝒬,mem_singleton_iff → 𝓅,toFinite → 𝓆,ncard_le_ncard → 𝓈,mem_insert_iff → 𝓉,ncard_coe_finset → 𝓋,ncard_pos → 𝓠,InjOn → 𝓢,mem_ofPred_eq → 𝓫
+open ZMod renaming val_lt → 𝒽,natCast_zmod_val → 𝓃,natCast_eq_natCast_iff' → 𝓌,val_injective → 𝓎,val_add → 𝓐,val_one'' → 𝓓,card → 𝓜,neg_val → 𝓭,val_natCast → 𝓹
+
 
 /-! Strong edge colouring with ten colours for maximum degree three, by the shortest cycle argument of
 Induced matchings in cubic graphs, J. Graph Theory 17 (1993); five colours for maximum degree two. -/
@@ -12,7 +19,7 @@ abbrev C := Fin 10
 theorem pick {L S : Finset C} (h : S.card < L.card) : ∃ c ∈ L, c ∉ S := by
   by_contra hc
   push Not at hc
-  have := Finset.card_le_card (fun c hc' => hc c hc')
+  have := 𝒵                   (fun c hc' => hc c hc')
   omega
 
 /-! ## Line (caterpillar) greedy extension -/
@@ -28,28 +35,28 @@ theorem line_step (Ea La : ℕ → Finset C) (hE : ∀ k, 5 ≤ (Ea k).card) (hL
     (N : ℕ) (hN : 1 ≤ N) (se sf : ℕ → C) (h : LineOK Ea La N se sf) :
     ∃ se' sf' : ℕ → C, LineOK Ea La (N+1) se' sf' ∧ (∀ k ≤ N, se' k = se k ∧ sf' k = sf k) := by
   obtain ⟨c, hcE, hcS⟩ := pick (L := Ea (N+1)) (S := {se N, se (N-1), sf (N-1), sf N})
-    (lt_of_lt_of_le (lt_of_le_of_lt Finset.card_le_four (by norm_num)) (hE _))
+    (lt_of_lt_of_le (lt_of_le_of_lt 𝒪                   (by norm_num)) (hE _))
   obtain ⟨d, hdL, hdS⟩ := pick (L := La (N+1)) (S := {sf N, se N, c})
-    (lt_of_lt_of_le (lt_of_le_of_lt Finset.card_le_three (by norm_num)) (hL _))
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hcS hdS
+    (lt_of_lt_of_le (lt_of_le_of_lt 𝒥                    (by norm_num)) (hL _))
+  simp only [𝒢                , 𝒞                   , not_or] at hcS hdS
   obtain ⟨c1, c2, c3, c4⟩ := hcS
   obtain ⟨d1, d2, d3⟩ := hdS
   refine ⟨fun k => if k = N+1 then c else se k, fun k => if k = N+1 then d else sf k,
     ⟨?_, ?_, ?_, ?_, ?_⟩, ?_⟩
   · intro k hk
-    rcases Nat.lt_or_eq_of_le hk with hk | rfl
+    rcases 𝓊                  hk with hk | rfl
     · simp only [show k ≠ N + 1 by omega, if_false]; exact h.me k (by omega)
     · simpa using hcE
   · intro k hk
-    rcases Nat.lt_or_eq_of_le hk with hk | rfl
+    rcases 𝓊                  hk with hk | rfl
     · simp only [show k ≠ N + 1 by omega, if_false]; exact h.mf k (by omega)
     · simpa using hdL
   · intro k hk
-    rcases Nat.lt_or_eq_of_le hk with hk | rfl
+    rcases 𝓊                  hk with hk | rfl
     · simp only [show k ≠ N + 1 by omega, if_false]; exact h.r0 k (by omega)
     · simp only [if_true]; exact fun e => d3 e.symm
   · intro k hk
-    rcases Nat.lt_or_eq_of_le hk with hk | hk
+    rcases 𝓊                  hk with hk | hk
     · simp only [show k ≠ N + 1 by omega, show k + 1 ≠ N + 1 by omega, if_false]
       exact h.r1 k (by omega)
     · have hkN : k = N := by omega
@@ -57,7 +64,7 @@ theorem line_step (Ea La : ℕ → Finset C) (hE : ∀ k, 5 ≤ (Ea k).card) (hL
       simp only [show k ≠ k + 1 by omega, if_true, if_false]
       exact ⟨fun e => c1 e.symm, fun e => d2 e.symm, fun e => c4 e.symm, fun e => d1 e.symm⟩
   · intro k hk
-    rcases Nat.lt_or_eq_of_le hk with hk | hk
+    rcases 𝓊                  hk with hk | hk
     · simp only [show k ≠ N + 1 by omega, show k + 2 ≠ N + 1 by omega, if_false]
       exact h.r2 k (by omega)
     · obtain rfl : k = N - 1 := by omega
@@ -103,7 +110,7 @@ def Good (n : ℕ) (A L : ZMod n → Finset C) (ce cf : ZMod n → C) : Prop :=
       ce i ≠ cf i ∧ ce i ≠ cf (i + 1) ∧ cf i ≠ cf (i + 1))
 
 theorem wrapmod {k d n : ℕ} (h1 : n ≤ k + d) (h2 : k + d < 2 * n) : (k + d) % n = k + d - n := by
-  rw [Nat.mod_eq_sub_mod h1, Nat.mod_eq_of_lt (by omega)]
+  rw [Nat.mod_eq_sub_mod h1, 𝒸                (by omega)]
 
 theorem good_of_seq (n : ℕ) (hn : 2 ≤ n) (A L : ZMod n → Finset C) (SE SF : ℕ → C)
     (hm : ∀ k < n, SE k ∉ A ((k : ZMod n) + 2) ∧ SE k ∉ A ((k : ZMod n) + 3) ∧
@@ -116,10 +123,10 @@ theorem good_of_seq (n : ℕ) (hn : 2 ≤ n) (A L : ZMod n → Finset C) (SE SF 
   have : NeZero n := ⟨by omega⟩
   have hidx : ∀ (i : ZMod n) (d : ℕ), (i + (d : ZMod n) - 3).val = ((i - 3).val + d) % n := by
     intro i d
-    rw [show i + (d : ZMod n) - 3 = (i - 3) + (d : ZMod n) by ring, ZMod.val_add,
-      ZMod.val_natCast, Nat.add_mod_mod]
-  have hc : ∀ i : ZMod n, (((i - 3).val : ℕ) : ZMod n) = i - 3 := fun i => ZMod.natCast_zmod_val _
-  have hlt : ∀ i : ZMod n, (i - 3).val < n := fun i => ZMod.val_lt _
+    rw [show i + (d : ZMod n) - 3 = (i - 3) + (d : ZMod n) by ring, 𝓐           ,
+      𝓹               , Nat.add_mod_mod]
+  have hc : ∀ i : ZMod n, (((i - 3).val : ℕ) : ZMod n) = i - 3 := fun i => 𝓃                     _
+  have hlt : ∀ i : ZMod n, (i - 3).val < n := fun i => 𝒽           _
   have e1 : ∀ i : ZMod n, (i + 1 - 3).val = ((i - 3).val + 1) % n := by
     intro i; have := hidx i 1; simpa using this
   have e2 : ∀ i : ZMod n, (i + 2 - 3).val = ((i - 3).val + 2) % n := by
@@ -156,8 +163,8 @@ theorem acl_of_wok (n : ℕ) (hn : 6 ≤ n) (A L : ZMod n → Finset C)
   set La : ℕ → Finset C := fun k => L ((k : ZMod n) + 3) with hLa
   have hE : ∀ k, 5 ≤ (Ea k).card := by
     intro k
-    simp only [hEa, Finset.card_compl, Fintype.card_fin]
-    have := Finset.card_union_le (A ((k : ZMod n) + 2)) (A ((k : ZMod n) + 3))
+    simp only [hEa, 𝓀                , 𝒶               ]
+    have := 𝓒                    (A ((k : ZMod n) + 2)) (A ((k : ZMod n) + 3))
     rw [hA, hA] at this
     omega
   have hL' : ∀ k, 4 ≤ (La k).card := fun k => hL _
@@ -187,15 +194,15 @@ theorem acl_of_wok (n : ℕ) (hn : 6 ≤ n) (A L : ZMod n → Finset C)
   have d1 := hl.r1 (n - 4) (by omega)
   rw [show n - 4 + 1 = n - 3 by omega] at d1
   have hn3 : ((n - 3 : ℕ) : ZMod n) + 3 = 0 := by
-    rw [Nat.cast_sub (by omega)]; simp
+    rw [𝓚            (by omega)]; simp
   have hp0 : se (n - 3) ∉ A 0 := by
     have := hl.me (n - 3) le_rfl
-    simp only [hEa, hn3, Finset.mem_compl, Finset.mem_union, not_or] at this
+    simp only [hEa, hn3, 𝒩               , 𝒦               , not_or] at this
     exact this.2
   have hq0 : sf (n - 3) ∉ A 0 := by
     have := hl.mf (n - 3) le_rfl
     simp only [hLa, hn3] at this
-    exact fun h => Finset.disjoint_left.mp (hAL 0) h this
+    exact fun h => 𝒜.mp                    (hAL 0) h this
   obtain ⟨e1, f1, e2, f2, m1a, m1b, m2, m3a, m3b, m4, k1, k2, k3, k4, k5, k6,
     p1, p2, p3, p4, p5, p6, p7, p8, w1, w2, w3, w4, w5, w6, w7, w8⟩ :=
     hF (se (n - 3)) (sf (n - 3)) (se (n - 4)) (sf (n - 4)) (hl.r0 _ le_rfl)
@@ -213,16 +220,16 @@ theorem acl_of_wok (n : ℕ) (hn : 6 ≤ n) (A L : ZMod n → Finset C)
   have hl3 : SE (n - 1) = e2 ∧ SF (n - 1) = f2 := by
     simp [hSE, hSF, show n - 1 ≠ n - 2 by omega]
   have hn2 : ((n - 2 : ℕ) : ZMod n) = -2 := by
-    rw [Nat.cast_sub (by omega)]; simp
+    rw [𝓚            (by omega)]; simp
   have hn1 : ((n - 1 : ℕ) : ZMod n) = -1 := by
-    rw [Nat.cast_sub (by omega)]; simp
+    rw [𝓚            (by omega)]; simp
   refine ⟨_, _, good_of_seq n (by omega) A L SE SF ?_ ?_ ?_ ?_⟩
   · intro k hk
     rcases (show k ≤ n - 3 ∨ k = n - 2 ∨ k = n - 1 by omega) with h | rfl | rfl
     · rw [(hl1 k h).1, (hl1 k h).2]
       have a := hl.me k h
       have b := hl.mf k h
-      simp only [hEa, hLa, Finset.mem_compl, Finset.mem_union, not_or] at a b
+      simp only [hEa, hLa, 𝒩               , 𝒦               , not_or] at a b
       exact ⟨a.1, a.2, b⟩
     · rw [hl2.1, hl2.2, hn2]
       refine ⟨by simpa using m1a, ?_, ?_⟩
@@ -235,32 +242,32 @@ theorem acl_of_wok (n : ℕ) (hn : 6 ≤ n) (A L : ZMod n → Finset C)
       · rw [show (-1 : ZMod n) + 3 = 2 by ring]; exact m4
   · intro k hk
     rcases (show k + 1 ≤ n - 3 ∨ k = n - 3 ∨ k = n - 2 ∨ k = n - 1 by omega) with h | rfl | rfl | rfl
-    · rw [Nat.mod_eq_of_lt (by omega), (hl1 k (by omega)).1, (hl1 k (by omega)).2,
+    · rw [𝒸                (by omega), (hl1 k (by omega)).1, (hl1 k (by omega)).2,
         (hl1 (k + 1) h).1, (hl1 (k + 1) h).2]
       exact hl.r1 k h
-    · rw [show (n - 3 + 1) % n = n - 2 by rw [Nat.mod_eq_of_lt (by omega)]; omega,
+    · rw [show (n - 3 + 1) % n = n - 2 by rw [𝒸                (by omega)]; omega,
         (hl1 _ le_rfl).1, (hl1 _ le_rfl).2, hl2.1, hl2.2]
       exact ⟨fun e => p1 e.symm, fun e => p5 e.symm, fun e => p2 e.symm, fun e => p6 e.symm⟩
-    · rw [show (n - 2 + 1) % n = n - 1 by rw [Nat.mod_eq_of_lt (by omega)]; omega,
+    · rw [show (n - 2 + 1) % n = n - 1 by rw [𝒸                (by omega)]; omega,
         hl2.1, hl2.2, hl3.1, hl3.2]
       exact ⟨k2, k3, k4, k5⟩
-    · rw [show (n - 1 + 1) % n = 0 by rw [show n - 1 + 1 = n by omega, Nat.mod_self],
+    · rw [show (n - 1 + 1) % n = 0 by rw [show n - 1 + 1 = n by omega, 𝓙           ],
         hl3.1, hl3.2, (hl1 0 (by omega)).1, (hl1 0 (by omega)).2]
       exact ⟨w3, w5, w6, w8⟩
   · intro k hk
     rcases (show k + 2 ≤ n - 3 ∨ k = n - 4 ∨ k = n - 3 ∨ k = n - 2 ∨ k = n - 1 by omega) with
       h | h | rfl | rfl | rfl
-    · rw [Nat.mod_eq_of_lt (by omega), (hl1 k (by omega)).1, (hl1 k (by omega)).2,
+    · rw [𝒸                (by omega), (hl1 k (by omega)).1, (hl1 k (by omega)).2,
         (hl1 (k + 2) h).1]
       exact hl.r2 k h
     · subst h
-      rw [show (n - 4 + 2) % n = n - 2 by rw [Nat.mod_eq_of_lt (by omega)]; omega,
+      rw [show (n - 4 + 2) % n = n - 2 by rw [𝒸                (by omega)]; omega,
         (hl1 _ (by omega)).1, (hl1 _ (by omega)).2, hl2.1]
       exact ⟨fun e => p3 e.symm, fun e => p4 e.symm⟩
-    · rw [show (n - 3 + 2) % n = n - 1 by rw [Nat.mod_eq_of_lt (by omega)]; omega,
+    · rw [show (n - 3 + 2) % n = n - 1 by rw [𝒸                (by omega)]; omega,
         (hl1 _ le_rfl).1, (hl1 _ le_rfl).2, hl3.1]
       exact ⟨fun e => p7 e.symm, fun e => p8 e.symm⟩
-    · rw [show (n - 2 + 2) % n = 0 by rw [show n - 2 + 2 = n by omega, Nat.mod_self],
+    · rw [show (n - 2 + 2) % n = 0 by rw [show n - 2 + 2 = n by omega, 𝓙           ],
         hl2.1, hl2.2, (hl1 0 (by omega)).1]
       exact ⟨w1, w2⟩
     · rw [show (n - 1 + 2) % n = 1 by rw [wrapmod (by omega) (by omega)]; omega,
@@ -279,28 +286,28 @@ theorem pickc {L S : Finset C} {m : ℕ} (hS : S.card ≤ m) (hL : m < L.card) :
   pick (lt_of_le_of_lt hS hL)
 
 theorem card_le5 (a b c d e : C) : ({a, b, c, d, e} : Finset C).card ≤ 5 :=
-  (Finset.card_insert_le _ _).trans (Nat.succ_le_succ Finset.card_le_four)
+  (𝒴                     _ _).trans (𝓇                𝒪                  )
 
 theorem card_le6 (a b c d e f : C) : ({a, b, c, d, e, f} : Finset C).card ≤ 6 :=
-  (Finset.card_insert_le _ _).trans (Nat.succ_le_succ (card_le5 _ _ _ _ _))
+  (𝒴                     _ _).trans (𝓇                (card_le5 _ _ _ _ _))
 
 theorem card_le7 (a b c d e f g : C) : ({a, b, c, d, e, f, g} : Finset C).card ≤ 7 :=
-  (Finset.card_insert_le _ _).trans (Nat.succ_le_succ (card_le6 _ _ _ _ _ _))
+  (𝒴                     _ _).trans (𝓇                (card_le6 _ _ _ _ _ _))
 
 theorem cE (X Y : Finset C) (hX : X.card = 2) (hY : Y.card = 2) : 6 ≤ (X ∪ Y)ᶜ.card := by
-  rw [Finset.card_compl, Fintype.card_fin]
-  have := Finset.card_union_le X Y
+  rw [𝓀                , 𝒶               ]
+  have := 𝓒                    X Y
   omega
 
 theorem cE8 (X : Finset C) (hX : X.card = 2) : 8 ≤ (X ∪ X)ᶜ.card := by
-  rw [Finset.union_self, Finset.card_compl, Fintype.card_fin]
+  rw [𝓧                , 𝓀                , 𝒶               ]
   omega
 
 theorem cE7 (X Y : Finset C) (hX : X.card = 2) (hY : Y.card = 2) (y : C) (hy1 : y ∈ X)
     (hy2 : y ∈ Y) : 7 ≤ (X ∪ Y)ᶜ.card := by
-  rw [Finset.card_compl, Fintype.card_fin]
-  have h1 := Finset.card_union_add_card_inter X Y
-  have h2 : 1 ≤ (X ∩ Y).card := Finset.card_pos.mpr ⟨y, Finset.mem_inter.mpr ⟨hy1, hy2⟩⟩
+  rw [𝓀                , 𝒶               ]
+  have h1 := 𝓁                                X Y
+  have h2 : 1 ≤ (X ∩ Y).card := 𝒹.mpr               ⟨y, 𝓩.mpr                ⟨hy1, hy2⟩⟩
   omega
 
 /-! ## Strategy S1: `e3 = a ∈ A1 \ A2` with `a ∉ L2`, `f3 = g`, `e4 = c` free for `e2, f2`. -/
@@ -313,26 +320,26 @@ theorem wok_S1 (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (hc3 : c ∉ A3) (hc4 : c ∉ A4) (hcA : c ∈ A1 ∪ A2) (hcL2 : c ∉ L2) (hca : c ≠ a)
     (hcg : c ≠ g) :
     WOK A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
-  have ha3 : a ∉ A3 := Finset.disjoint_left.mp h13 ha1
-  have haL1 : a ∉ L1 := Finset.disjoint_left.mp d1 ha1
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
+  have ha3 : a ∉ A3 := 𝒜.mp                    h13 ha1
+  have haL1 : a ∉ L1 := 𝒜.mp                    d1 ha1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
   have hE1 := cE A0 A1 hA0 hA1
   have hE2 := cE A1 A2 hA1 hA2
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {a, g, c}) Finset.card_le_three (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hf4'
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {a, g, c}) 𝒥                    (by omega)
+  simp only [𝒢                , 𝒞                   , not_or] at hf4'
   casesm* _ ∧ _
   refine ⟨a, g, c, f4, ha2, ha3, hg3, hc3, hc4, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
   intro p q r s hpq hrs hpr hps hqr hqs hp0 hq0
   by_cases hg : g = p ∨ g = q
-  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) Finset.card_le_four
+  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) 𝒪                  
       (by omega)
-    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) Finset.card_le_three (by omega)
-    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, e1, f1}) Finset.card_le_three (by omega)
+    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) 𝒥                    (by omega)
+    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, e1, f1}) 𝒥                    (by omega)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, e1, f1, f2}) (card_le5 _ _ _ _ _)
       (by omega)
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at he1 he1' hf1' hf2' he2 he2' hcA
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at he1 he1' hf1' hf2' he2 he2' hcA
     casesm* _ ∧ _
     refine ⟨e1, f1, e2, f2, ?_⟩
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
@@ -341,11 +348,11 @@ theorem wok_S1 (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   · simp only [not_or] at hg
     obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, g}) (card_le5 _ _ _ _ _)
       (by omega)
-    obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, g, e1}) Finset.card_le_four
+    obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, g, e1}) 𝒪                  
       (by omega)
-    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, e1, e2}) Finset.card_le_three (by omega)
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at he1 he1' hf2' he2 he2' hcA
+    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, e1, e2}) 𝒥                    (by omega)
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at he1 he1' hf2' he2 he2' hcA
     casesm* _ ∧ _
     refine ⟨e1, g, e2, f2, ?_⟩
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
@@ -363,32 +370,32 @@ theorem wok_S1b (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (a g : C) (ha1 : a ∈ A1) (ha2 : a ∉ A2) (haL2 : a ∉ L2) (hg1 : g ∈ L1) (hg3 : g ∈ L3)
     (hgA2 : g ∈ A2) :
     WOK A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
-  have ha3 : a ∉ A3 := Finset.disjoint_left.mp h13 ha1
-  have haL1 : a ∉ L1 := Finset.disjoint_left.mp d1 ha1
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
-  have hgL2 : g ∉ L2 := Finset.disjoint_left.mp d2 hgA2
+  have ha3 : a ∉ A3 := 𝒜.mp                    h13 ha1
+  have haL1 : a ∉ L1 := 𝒜.mp                    d1 ha1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
+  have hgL2 : g ∉ L2 := 𝒜.mp                    d2 hgA2
   have hE1 := cE A0 A1 hA0 hA1
   have hE2 := cE A1 A2 hA1 hA2
   have hE4 := cE A3 A4 hA3 hA4
-  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {a, g}) Finset.card_le_two (by omega)
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {a, g, c}) Finset.card_le_three (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hc hc' hf4'
+  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {a, g}) 𝒲                  (by omega)
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {a, g, c}) 𝒥                    (by omega)
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hc hc' hf4'
   casesm* _ ∧ _
   refine ⟨a, g, c, f4, ha2, ha3, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
   intro p q r s hpq hrs hpr hps hqr hqs hp0 hq0
   by_cases hg : g = p ∨ g = q
-  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) Finset.card_le_four
+  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) 𝒪                  
       (by omega)
-    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) Finset.card_le_three (by omega)
-    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {c, e1, f1}) Finset.card_le_three (by omega)
+    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) 𝒥                    (by omega)
+    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {c, e1, f1}) 𝒥                    (by omega)
     rcases hg with rfl | rfl
     · obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {q, c, e1, f1, f2})
         (card_le5 _ _ _ _ _) (by omega)
       refine ⟨e1, f1, e2, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union] at *
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               ] at *
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
         ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -396,20 +403,20 @@ theorem wok_S1b (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     · obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, c, e1, f1, f2})
         (card_le5 _ _ _ _ _) (by omega)
       refine ⟨e1, f1, e2, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union] at *
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               ] at *
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
         ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
   · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, g}) (card_le5 _ _ _ _ _)
       (by omega)
-    obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, e1}) Finset.card_le_four
+    obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, e1}) 𝒪                  
       (by omega)
-    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {c, e1, e2}) Finset.card_le_three (by omega)
+    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {c, e1, e2}) 𝒥                    (by omega)
     refine ⟨e1, g, e2, f2, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at *
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at *
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -425,30 +432,30 @@ theorem wok_S2 (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (x y g : C) (hx1 : x ∈ A1) (hy1 : y ∈ A1) (hxy : x ≠ y) (hxL2 : x ∈ L2) (hy2 : y ∉ A2)
     (hg1 : g ∈ L1) (hg3 : g ∈ L3) :
     WOK A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
-  have hy3 : y ∉ A3 := Finset.disjoint_left.mp h13 hy1
-  have hxL1 : x ∉ L1 := Finset.disjoint_left.mp d1 hx1
-  have hyL1 : y ∉ L1 := Finset.disjoint_left.mp d1 hy1
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
+  have hy3 : y ∉ A3 := 𝒜.mp                    h13 hy1
+  have hxL1 : x ∉ L1 := 𝒜.mp                    d1 hx1
+  have hyL1 : y ∉ L1 := 𝒜.mp                    d1 hy1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
   have hE1 := cE A0 A1 hA0 hA1
   have hE2 := cE A1 A2 hA1 hA2
   have hE4 := cE A3 A4 hA3 hA4
-  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {x, y, g}) Finset.card_le_three (by omega)
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {y, g, c}) Finset.card_le_three (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hc hc' hf4'
+  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {x, y, g}) 𝒥                    (by omega)
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {y, g, c}) 𝒥                    (by omega)
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hc hc' hf4'
   casesm* _ ∧ _
   refine ⟨y, g, c, f4, hy2, hy3, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
   intro p q r s hpq hrs hpr hps hqr hqs hp0 hq0
   by_cases hg : g = p ∨ g = q
-  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) Finset.card_le_four
+  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) 𝒪                  
       (by omega)
-    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) Finset.card_le_three (by omega)
+    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) 𝒥                    (by omega)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, e1, f1})
       (card_le5 _ _ _ _ _) (by omega)
     refine ⟨e1, f1, e2, x, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at *
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at *
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -458,8 +465,8 @@ theorem wok_S2 (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, g, e1, c})
       (card_le5 _ _ _ _ _) (by omega)
     refine ⟨e1, g, e2, x, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at *
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at *
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -473,54 +480,54 @@ theorem wok_S4 (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (d1 : Disjoint A1 L1) (h13 : Disjoint A1 A3) (h24 : Disjoint A2 A4)
     (x y : C) (hx1 : x ∈ A1) (hy1 : y ∈ A1) (hy2 : y ∈ A2) (hxy : x ≠ y) (hxL2 : x ∈ L2) :
     WOK A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
-  have hy3 : y ∉ A3 := Finset.disjoint_left.mp h13 hy1
-  have hy4 : y ∉ A4 := Finset.disjoint_left.mp h24 hy2
-  have hxL1 : x ∉ L1 := Finset.disjoint_left.mp d1 hx1
-  have hyL1 : y ∉ L1 := Finset.disjoint_left.mp d1 hy1
+  have hy3 : y ∉ A3 := 𝒜.mp                    h13 hy1
+  have hy4 : y ∉ A4 := 𝒜.mp                    h24 hy2
+  have hxL1 : x ∉ L1 := 𝒜.mp                    d1 hx1
+  have hyL1 : y ∉ L1 := 𝒜.mp                    d1 hy1
   have hE1 := cE A0 A1 hA0 hA1
   have hE2 := cE7 A1 A2 hA1 hA2 y hy1 hy2
   have hE3 := cE A2 A3 hA2 hA3
   by_cases hL1c : L1.card ≤ 4
-  · obtain ⟨c, hc, hc'⟩ := pickc (L := (A2 ∪ A3)ᶜ) (S := insert x L1) (Finset.card_insert_le _ _)
+  · obtain ⟨c, hc, hc'⟩ := pickc (L := (A2 ∪ A3)ᶜ) (S := insert x L1) (𝒴                     _ _)
       (by omega)
-    obtain ⟨f3, hf3, hf3'⟩ := pickc (L := L3) (S := {x, y, c}) Finset.card_le_three (by omega)
-    obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c, f3, y}) Finset.card_le_three (by omega)
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at hc hc' hf3' hf4'
+    obtain ⟨f3, hf3, hf3'⟩ := pickc (L := L3) (S := {x, y, c}) 𝒥                    (by omega)
+    obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c, f3, y}) 𝒥                    (by omega)
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at hc hc' hf3' hf4'
     casesm* _ ∧ _
     refine ⟨c, f3, y, f4, ‹_›, ‹_›, hf3, hy3, hy4, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
     intro p q r s hpq hrs hpr hps hqr hqs hp0 hq0
     obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, c}) (card_le5 _ _ _ _ _)
       (by omega)
-    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) Finset.card_le_three (by omega)
+    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) 𝒥                    (by omega)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, f3, e1, f1})
       (card_le6 _ _ _ _ _ _) (by omega)
     refine ⟨e1, f1, e2, x, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at *
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at *
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
-  · obtain ⟨c, hc, hc'⟩ := pickc (L := (A2 ∪ A3)ᶜ) (S := {x}) (Finset.card_le_one.mpr (by simp))
+  · obtain ⟨c, hc, hc'⟩ := pickc (L := (A2 ∪ A3)ᶜ) (S := {x}) (𝓸.mpr                  (by simp))
       (by omega)
-    obtain ⟨f3, hf3, hf3'⟩ := pickc (L := L3) (S := {x, y, c}) Finset.card_le_three (by omega)
-    obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c, f3, y}) Finset.card_le_three (by omega)
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at hc hc' hf3' hf4'
+    obtain ⟨f3, hf3, hf3'⟩ := pickc (L := L3) (S := {x, y, c}) 𝒥                    (by omega)
+    obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c, f3, y}) 𝒥                    (by omega)
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at hc hc' hf3' hf4'
     casesm* _ ∧ _
     refine ⟨c, f3, y, f4, ‹_›, ‹_›, hf3, hy3, hy4, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
     intro p q r s hpq hrs hpr hps hqr hqs hp0 hq0
     obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, c}) (card_le5 _ _ _ _ _)
       (by omega)
-    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1, c}) Finset.card_le_four (by omega)
+    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1, c}) 𝒪                   (by omega)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, f3, e1, f1})
       (card_le6 _ _ _ _ _ _) (by omega)
     refine ⟨e1, f1, e2, x, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at *
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at *
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -535,29 +542,29 @@ theorem wok_WT (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (x g : C) (hx1 : x ∈ A1) (hx2 : x ∉ A2) (hx3 : x ∉ A3) (hg1 : g ∈ L1) (hg3 : g ∈ L3) :
     WOK A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
   subst h01
-  have hxL1 : x ∉ L1 := Finset.disjoint_left.mp d1 hx1
-  have hgA1 : g ∉ A0 := fun h => Finset.disjoint_left.mp d1 h hg1
+  have hxL1 : x ∉ L1 := 𝒜.mp                    d1 hx1
+  have hgA1 : g ∉ A0 := fun h => 𝒜.mp                    d1 h hg1
   have hE1 := cE8 A0 hA1
   have hE2 := cE A0 A2 hA1 hA2
   have hE4 := cE A3 A4 hA3 hA4
-  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {x, g}) Finset.card_le_two (by omega)
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {x, g, c}) Finset.card_le_three (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hc hc' hf4'
+  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {x, g}) 𝒲                  (by omega)
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {x, g, c}) 𝒥                    (by omega)
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hc hc' hf4'
   casesm* _ ∧ _
   refine ⟨x, g, c, f4, hx2, hx3, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
   intro p q r s hpq hrs hpr hps hqr hqs hp0 hq0
-  obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, x, c}) Finset.card_le_three (by omega)
+  obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, x, c}) 𝒥                    (by omega)
   by_cases hg : g = p ∨ g = q
-  · obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, f2}) Finset.card_le_three (by omega)
+  · obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, f2}) 𝒥                    (by omega)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A0 ∪ A2)ᶜ) (S := {p, q, c, f2, f1})
       (card_le5 _ _ _ _ _) (by omega)
     obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A0)ᶜ) (S := {p, q, r, s, f1, f2, e2})
       (card_le7 _ _ _ _ _ _ _) (by omega)
     refine ⟨e1, f1, e2, f2, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at *
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at *
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -567,8 +574,8 @@ theorem wok_WT (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A0)ᶜ) (S := {p, q, r, s, g, f2, e2})
       (card_le7 _ _ _ _ _ _ _) (by omega)
     refine ⟨e1, g, e2, f2, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at *
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at *
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -584,31 +591,31 @@ theorem wok_S5 (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (x g : C) (hx1 : x ∈ A1) (hx2 : x ∉ A2) (hxL2 : x ∉ L2) (hx4 : x ∈ A4)
     (hg1 : g ∈ L1) (hg3 : g ∈ L3) (hgL2 : g ∉ L2) :
     WOK A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
-  have hx3 : x ∉ A3 := Finset.disjoint_left.mp h13 hx1
-  have hxL1 : x ∉ L1 := Finset.disjoint_left.mp d1 hx1
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
+  have hx3 : x ∉ A3 := 𝒜.mp                    h13 hx1
+  have hxL1 : x ∉ L1 := 𝒜.mp                    d1 hx1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
   have hE1 := cE A0 A1 hA0 hA1
   have hE2 := cE A1 A2 hA1 hA2
   have hE4 := cE A3 A4 hA3 hA4
-  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := insert g L2) (Finset.card_insert_le _ _)
+  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := insert g L2) (𝒴                     _ _)
     (by omega)
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {x, g, c}) Finset.card_le_three (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hc hc' hf4'
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {x, g, c}) 𝒥                    (by omega)
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hc hc' hf4'
   casesm* _ ∧ _
   refine ⟨x, g, c, f4, hx2, hx3, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
   intro p q r s hpq hrs hpr hps hqr hqs hp0 hq0
   by_cases hg : g = p ∨ g = q
-  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) Finset.card_le_four
+  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) 𝒪                  
       (by omega)
-    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) Finset.card_le_three (by omega)
+    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) 𝒥                    (by omega)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, e1, f1})
       (card_le5 _ _ _ _ _) (by omega)
-    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {e1, f1, e2}) Finset.card_le_three (by omega)
+    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {e1, f1, e2}) 𝒥                    (by omega)
     refine ⟨e1, f1, e2, f2, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union, Finset.mem_sdiff] at *
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               , 𝒯               ] at *
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -618,10 +625,10 @@ theorem wok_S5 (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
       (by omega)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, g, e1})
       (card_le5 _ _ _ _ _) (by omega)
-    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {e1, e2}) Finset.card_le_two (by omega)
+    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {e1, e2}) 𝒲                  (by omega)
     refine ⟨e1, g, e2, f2, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union, Finset.mem_sdiff] at *
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               , 𝒯               ] at *
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -641,8 +648,8 @@ theorem wok_WB (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   subst h12 h03
   have hW := cE A0 A1 hA0 hA1
   have hE4 := cE A0 A4 hA0 hA4
-  have hgA0 : g ∉ A0 := fun h => Finset.disjoint_left.mp d0L1 h hg1
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
+  have hgA0 : g ∉ A0 := fun h => 𝒜.mp                    d0L1 h hg1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
   obtain ⟨c3, hc3W, hc3L1, hc3⟩ : ∃ c3 ∈ (A0 ∪ A1)ᶜ, c3 ∉ L1 ∧
       (c3 ∉ L2 ∨ ∀ c ∈ (A0 ∪ A1)ᶜ, c ∈ L1 ∨ c ∈ L2) := by
     by_cases hex : ∃ c ∈ (A0 ∪ A1)ᶜ, c ∉ L1 ∧ c ∉ L2
@@ -655,16 +662,16 @@ theorem wok_WB (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
       by_cases h : c' ∈ L1
       · exact Or.inl h
       · exact Or.inr (hex c' hc' h)
-  obtain ⟨c4, hc4, hc4'⟩ := pickc (L := (A0 ∪ A4)ᶜ) (S := insert c3 L2) (Finset.card_insert_le _ _)
+  obtain ⟨c4, hc4, hc4'⟩ := pickc (L := (A0 ∪ A4)ᶜ) (S := insert c3 L2) (𝒴                     _ _)
     (by omega)
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c3, g, c4}) Finset.card_le_three (by omega)
-  obtain ⟨x, hx⟩ := Finset.card_pos.mp (by omega : 0 < A0.card)
-  have hxA1 : x ∉ A1 := Finset.disjoint_left.mp d01 hx
-  have hxL1 : x ∉ L1 := Finset.disjoint_left.mp d0L1 hx
-  have hxL2 : x ∉ L2 := Finset.disjoint_left.mp d0L2 hx
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c3, g, c4}) 𝒥                    (by omega)
+  obtain ⟨x, hx⟩ := 𝒹.mp               (by omega : 0 < A0.card)
+  have hxA1 : x ∉ A1 := 𝒜.mp                    d01 hx
+  have hxL1 : x ∉ L1 := 𝒜.mp                    d0L1 hx
+  have hxL2 : x ∉ L2 := 𝒜.mp                    d0L2 hx
   have hW' := hc3W
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hc3W hc4 hc4' hf4'
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hc3W hc4 hc4' hf4'
   casesm* _ ∧ _
   refine ⟨c3, g, c4, f4, ‹_›, ‹_›, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -675,31 +682,31 @@ theorem wok_WB (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, c3})
       (card_le5 _ _ _ _ _) (by omega)
     rcases hc3 with hc3 | hcov
-    · obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) Finset.card_le_three (by omega)
-      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, e1, f1}) Finset.card_le_three
+    · obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) 𝒥                    (by omega)
+      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, e1, f1}) 𝒥                   
         (by omega)
       refine ⟨e1, f1, x, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union, Finset.mem_sdiff] at *
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               , 𝒯               ] at *
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
         ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
       all_goals rcases hgpq with rfl | rfl <;> (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
-    · have hU : 6 ≤ (L1 ∪ L2).card := le_trans hW (Finset.card_le_card (fun c hc => by
+    · have hU : 6 ≤ (L1 ∪ L2).card := le_trans hW (𝒵                   (fun c hc => by
         rcases hcov c hc with h | h
-        · exact Finset.mem_union_left _ h
-        · exact Finset.mem_union_right _ h))
-      have k1 := Finset.card_union_add_card_inter L1 L2
-      have k2 := Finset.card_sdiff_add_card_inter L2 L1
-      rw [Finset.inter_comm] at k2
+        · exact 𝒱                     _ h
+        · exact 𝒻                      _ h))
+      have k1 := 𝓁                                L1 L2
+      have k2 := 𝓗                                L2 L1
+      rw [𝓨                ] at k2
       by_cases hf : ∃ f2 ∈ L2, f2 ∉ L1 ∧ f2 ≠ c3 ∧ f2 ≠ e1
       · obtain ⟨f2, hf2, hf2a, hf2b, hf2c⟩ := hf
-        obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) Finset.card_le_three
+        obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) 𝒥                   
           (by omega)
         refine ⟨e1, f1, x, f2, ?_⟩
-        simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-          Finset.mem_union, Finset.mem_sdiff] at *
+        simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+          𝒦               , 𝒯               ] at *
         casesm* _ ∧ _
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
           ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -710,21 +717,21 @@ theorem wok_WB (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
           intro he1L1
           have hsub : L2 \ L1 ⊆ {c3} := by
             intro c hc
-            rw [Finset.mem_sdiff] at hc
+            rw [𝒯               ] at hc
             have := hf c hc.1 hc.2
             by_cases hcc : c = c3
             · simp [hcc]
             · exact absurd (this hcc ▸ he1L1) hc.2
-          have := Finset.card_le_card hsub
-          simp only [Finset.card_singleton] at this
+          have := 𝒵                   hsub
+          simp only [𝒳                    ] at this
           omega
-        obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, e1}) Finset.card_le_three
+        obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, e1}) 𝒥                   
           (by omega)
-        obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, f2}) Finset.card_le_three
+        obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, f2}) 𝒥                   
           (by omega)
         refine ⟨e1, f1, x, f2, ?_⟩
-        simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-          Finset.mem_union, Finset.mem_sdiff] at *
+        simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+          𝒦               , 𝒯               ] at *
         casesm* _ ∧ _
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
           ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -734,23 +741,23 @@ theorem wok_WB (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     by_cases hgrs : g = r ∨ g = s
     · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, c3})
         (card_le5 _ _ _ _ _) (by omega)
-      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, e1}) Finset.card_le_three
+      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, e1}) 𝒥                   
         (by omega)
       refine ⟨e1, g, x, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union, Finset.mem_sdiff] at *
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               , 𝒯               ] at *
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
         ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
       all_goals rcases hgrs with rfl | rfl <;> (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
     · simp only [not_or] at hgrs
-      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, g}) Finset.card_le_three (by omega)
-      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, f1}) Finset.card_le_three
+      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, g}) 𝒥                    (by omega)
+      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, f1}) 𝒥                   
         (by omega)
       refine ⟨g, f1, x, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union, Finset.mem_sdiff] at *
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               , 𝒯               ] at *
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
         ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -836,33 +843,33 @@ theorem leftW (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (g : C) (hg1 : g ∈ L1) (hg3 : g ∈ L3) :
     WOK A0 A1 A2 A3 A4 L1 L2 L3 L4 ∨ A1 = A2 ∨
       (Disjoint A1 A2 ∧ Disjoint A1 L2 ∧ A1 = A4 ∧ A2 = A3) := by
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
-  obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp hA1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
+  obtain ⟨a, b, hab, rfl⟩ := 𝓍.mp                  hA1
   have ha1 : a ∈ ({a, b} : Finset C) := by simp
   have hb1 : b ∈ ({a, b} : Finset C) := by simp
-  have ha3 : a ∉ A3 := Finset.disjoint_left.mp h13 ha1
-  have hb3 : b ∉ A3 := Finset.disjoint_left.mp h13 hb1
+  have ha3 : a ∉ A3 := 𝒜.mp                    h13 ha1
+  have hb3 : b ∉ A3 := 𝒜.mp                    h13 hb1
   have hag : a ≠ g := fun h => hgA1 (h ▸ ha1)
   have hbg : b ≠ g := fun h => hgA1 (h ▸ hb1)
   by_cases ha2 : a ∈ A2 <;> by_cases hb2 : b ∈ A2
   · right; left
-    exact Finset.eq_of_subset_of_card_le (by
-      intro c hc; simp only [Finset.mem_insert, Finset.mem_singleton] at hc
+    exact 𝒷                              (by
+      intro c hc; simp only [𝒢                , 𝒞                   ] at hc
       rcases hc with rfl | rfl <;> assumption) (by rw [hA2, hA1])
   · left
     by_cases hbL : b ∈ L2
     · exact wok_S4 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hA3 (by omega) (by omega)
         (by omega) d1 h13 h24 b a hb1 ha1 ha2 (Ne.symm hab) hbL
     · exact wok_S1 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 (by omega) (by omega) (by omega)
-        d1 h13 b g a hb1 hb2 hbL hg1 hg3 ha3 (Finset.disjoint_left.mp h24 ha2)
-        (Finset.mem_union_left _ ha1) (Finset.disjoint_left.mp d2 ha2) hab hag
+        d1 h13 b g a hb1 hb2 hbL hg1 hg3 ha3 (𝒜.mp                    h24 ha2)
+        (𝒱                     _ ha1) (𝒜.mp                    d2 ha2) hab hag
   · left
     by_cases haL : a ∈ L2
     · exact wok_S4 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hA3 (by omega) (by omega)
         (by omega) d1 h13 h24 a b ha1 hb1 hb2 hab haL
     · exact wok_S1 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 (by omega) (by omega) (by omega)
-        d1 h13 a g b ha1 ha2 haL hg1 hg3 hb3 (Finset.disjoint_left.mp h24 hb2)
-        (Finset.mem_union_left _ hb1) (Finset.disjoint_left.mp d2 hb2) (Ne.symm hab) hbg
+        d1 h13 a g b ha1 ha2 haL hg1 hg3 hb3 (𝒜.mp                    h24 hb2)
+        (𝒱                     _ hb1) (𝒜.mp                    d2 hb2) (Ne.symm hab) hbg
   · by_cases haL : a ∈ L2
     · left
       exact wok_S2 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hA3 hA4 (by omega) (by omega)
@@ -875,13 +882,13 @@ theorem leftW (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     · left
       exact wok_S1b A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hA3 hA4 (by omega) (by omega)
         (by omega) d1 d2 h13 a g ha1 ha2 haL hg1 hg3 hgA2
-    obtain ⟨c, d, hcd, hA2e⟩ := Finset.card_eq_two.mp hA2
+    obtain ⟨c, d, hcd, hA2e⟩ := 𝓍.mp                  hA2
     have hc2 : c ∈ A2 := by rw [hA2e]; simp
     have hd2 : d ∈ A2 := by rw [hA2e]; simp
-    have hc4 : c ∉ A4 := Finset.disjoint_left.mp h24 hc2
-    have hd4 : d ∉ A4 := Finset.disjoint_left.mp h24 hd2
-    have hcL : c ∉ L2 := Finset.disjoint_left.mp d2 hc2
-    have hdL : d ∉ L2 := Finset.disjoint_left.mp d2 hd2
+    have hc4 : c ∉ A4 := 𝒜.mp                    h24 hc2
+    have hd4 : d ∉ A4 := 𝒜.mp                    h24 hd2
+    have hcL : c ∉ L2 := 𝒜.mp                    d2 hc2
+    have hdL : d ∉ L2 := 𝒜.mp                    d2 hd2
     have hca : c ≠ a := fun h => ha2 (h ▸ hc2)
     have hda : d ≠ a := fun h => ha2 (h ▸ hd2)
     have hcg : c ≠ g := fun h => hgA2 (h ▸ hc2)
@@ -890,34 +897,34 @@ theorem leftW (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     swap
     · left
       exact wok_S1 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 (by omega) (by omega) (by omega)
-        d1 h13 a g c ha1 ha2 haL hg1 hg3 hc3 hc4 (Finset.mem_union_right _ hc2) hcL hca hcg
+        d1 h13 a g c ha1 ha2 haL hg1 hg3 hc3 hc4 (𝒻                      _ hc2) hcL hca hcg
     by_cases hd3 : d ∈ A3
     swap
     · left
       exact wok_S1 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 (by omega) (by omega) (by omega)
-        d1 h13 a g d ha1 ha2 haL hg1 hg3 hd3 hd4 (Finset.mem_union_right _ hd2) hdL hda hdg
-    have h23 : A2 = A3 := Finset.eq_of_subset_of_card_le (by
-      intro e he; rw [hA2e] at he; simp only [Finset.mem_insert, Finset.mem_singleton] at he
+        d1 h13 a g d ha1 ha2 haL hg1 hg3 hd3 hd4 (𝒻                      _ hd2) hdL hda hdg
+    have h23 : A2 = A3 := 𝒷                              (by
+      intro e he; rw [hA2e] at he; simp only [𝒢                , 𝒞                   ] at he
       rcases he with rfl | rfl <;> assumption) (by rw [hA2, hA3])
     by_cases hb4 : b ∈ A4
     swap
     · left
       exact wok_S1 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 (by omega) (by omega) (by omega)
-        d1 h13 a g b ha1 ha2 haL hg1 hg3 hb3 hb4 (Finset.mem_union_left _ hb1) hbL
+        d1 h13 a g b ha1 ha2 haL hg1 hg3 hb3 hb4 (𝒱                     _ hb1) hbL
         (Ne.symm hab) hbg
     by_cases ha4 : a ∈ A4
     swap
     · left
       exact wok_S1 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 (by omega) (by omega) (by omega)
-        d1 h13 b g a hb1 hb2 hbL hg1 hg3 ha3 ha4 (Finset.mem_union_left _ ha1) haL hab hag
+        d1 h13 b g a hb1 hb2 hbL hg1 hg3 ha3 ha4 (𝒱                     _ ha1) haL hab hag
     right; right
     refine ⟨?_, ?_, ?_, h23⟩
-    · rw [Finset.disjoint_left]; intro e he; simp only [Finset.mem_insert, Finset.mem_singleton] at he
+    · rw [𝒜                   ]; intro e he; simp only [𝒢                , 𝒞                   ] at he
       rcases he with rfl | rfl <;> assumption
-    · rw [Finset.disjoint_left]; intro e he; simp only [Finset.mem_insert, Finset.mem_singleton] at he
+    · rw [𝒜                   ]; intro e he; simp only [𝒢                , 𝒞                   ] at he
       rcases he with rfl | rfl <;> assumption
-    · exact Finset.eq_of_subset_of_card_le (by
-        intro e he; simp only [Finset.mem_insert, Finset.mem_singleton] at he
+    · exact 𝒷                              (by
+        intro e he; simp only [𝒢                , 𝒞                   ] at he
         rcases he with rfl | rfl <;> assumption) (by rw [hA4, hA1])
 
 /-! ## Main theorem with lists of size exactly 4 -/
@@ -932,32 +939,32 @@ theorem acl4 (n : ℕ) (hn : 6 ≤ n) (A L : ZMod n → Finset C)
     (hA _) (hL _) (hL _) (hL _) (hL _) (hAL _) (hAL _) h13 h24 γ1 hγ1 hγ3 with
     W | h12 | ⟨zl1, zl2, zl3, zl4⟩
   · exact acl_of_wok n hn A L hA hL' hAL W
-  · obtain ⟨x, hx⟩ := Finset.card_pos.mp (by rw [hA 2]; omega : 0 < (A 2).card)
+  · obtain ⟨x, hx⟩ := 𝒹.mp               (by rw [hA 2]; omega : 0 < (A 2).card)
     exact acl_rot1 n hn A L hA hL' hAL (wok_WT _ _ _ _ _ _ _ _ _ (hA _) (hA _) (hA _) (hA _)
       (hL' _) (hL' _) (hL' _) (hAL _) h12 x γ2 hx
-      (fun h => Finset.disjoint_left.mp h13 (h12 ▸ hx) h) (Finset.disjoint_left.mp h24 hx)
+      (fun h => 𝒜.mp                    h13 (h12 ▸ hx) h) (𝒜.mp                    h24 hx)
       hγ2 hγ4)
   rcases leftW (A 5) (A 4) (A 3) (A 2) (A 1) (L 4) (L 3) (L 2) (L 1) (hA _) (hA _) (hA _) (hA _)
     (hA _) (hL _) (hL _) (hL _) (hL _) (hAL _) (hAL _) h24.symm h13.symm γ2 hγ4 hγ2 with
     W | h43 | ⟨zr1, zr2, zr3, zr4⟩
   · exact acl_ref n hn A L hA hL' hAL W
-  · obtain ⟨x, hx⟩ := Finset.card_pos.mp (by rw [hA 3]; omega : 0 < (A 3).card)
+  · obtain ⟨x, hx⟩ := 𝒹.mp               (by rw [hA 3]; omega : 0 < (A 3).card)
     exact acl_refrot1 n hn A L hA hL' hAL (wok_WT _ _ _ _ _ _ _ _ _ (hA _) (hA _) (hA _) (hA _)
       (hL' _) (hL' _) (hL' _) (hAL _) h43 x γ1 hx
-      (fun h => Finset.disjoint_left.mp h24 h (h43 ▸ hx)) (Finset.disjoint_left.mp h13.symm hx)
+      (fun h => 𝒜.mp                    h24 h (h43 ▸ hx)) (𝒜.mp                    h13.symm hx)
       hγ3 hγ1)
-  obtain ⟨x, hx⟩ := Finset.card_pos.mp (by rw [hA 1]; omega : 0 < (A 1).card)
+  obtain ⟨x, hx⟩ := 𝒹.mp               (by rw [hA 1]; omega : 0 < (A 1).card)
   by_cases hS5 : ∃ g ∈ L 1, g ∈ L 3 ∧ g ∉ L 2
   · obtain ⟨g, hg1, hg3, hg2⟩ := hS5
     exact acl_of_wok n hn A L hA hL' hAL (wok_S5 _ _ _ _ _ _ _ _ _ (hA _) (hA _) (hA _) (hA _)
-      (hA _) (hL' _) (hL _) (hL' _) (hAL _) h13 x g hx (Finset.disjoint_left.mp zl1 hx)
-      (Finset.disjoint_left.mp zl2 hx) (zl3 ▸ hx) hg1 hg3 hg2)
+      (hA _) (hL' _) (hL _) (hL' _) (hAL _) h13 x g hx (𝒜.mp                    zl1 hx)
+      (𝒜.mp                    zl2 hx) (zl3 ▸ hx) hg1 hg3 hg2)
   have hy : x ∈ A 4 := zl3 ▸ hx
   by_cases hS5' : ∃ g ∈ L 4, g ∈ L 2 ∧ g ∉ L 3
   · obtain ⟨g, hg4, hg2, hg3⟩ := hS5'
     exact acl_ref n hn A L hA hL' hAL (wok_S5 _ _ _ _ _ _ _ _ _ (hA _) (hA _) (hA _) (hA _)
-      (hA _) (hL' _) (hL _) (hL' _) (hAL _) h24.symm x g hy (Finset.disjoint_left.mp zr1 hy)
-      (Finset.disjoint_left.mp zr2 hy) hx hg4 hg2 hg3)
+      (hA _) (hL' _) (hL _) (hL' _) (hAL _) h24.symm x g hy (𝒜.mp                    zr1 hy)
+      (𝒜.mp                    zr2 hy) hx hg4 hg2 hg3)
   have hγ23 : γ2 ∈ L 3 := by
     by_contra h; exact hS5' ⟨γ2, hγ4, hγ2, h⟩
   exact acl_rot1 n hn A L hA hL' hAL (wok_WB _ _ _ _ _ _ _ _ _ (hA _) (hA _) (hA _) (hL _) (hL _)
@@ -980,15 +987,15 @@ theorem acl (n : ℕ) (hn : 6 ≤ n) (A L : ZMod n → Finset (Fin 10))
     intro i
     have : s i ⊆ {γ1, γ2} := by
       intro c hc
-      simp only [s, Finset.mem_filter] at hc
+      simp only [s, 𝓏                ] at hc
       rcases hc.2 with h | h <;> simp [h.1]
-    exact (Finset.card_le_card this).trans (Finset.card_le_two.trans (by norm_num))
+    exact (𝒵                   this).trans (𝒲.trans                  (by norm_num))
   choose L' hsL' hL'L hL'c using fun i =>
-    Finset.exists_subsuperset_card_eq (Finset.filter_subset _ (L i)) (hs i) (hL i)
+    𝓖                                 (𝓦                    _ (L i)) (hs i) (hL i)
   have mem : ∀ i c, c ∈ L i → ((c = γ1 ∧ (i = 1 ∨ i = 3)) ∨ (c = γ2 ∧ (i = 2 ∨ i = 4))) →
-      c ∈ L' i := fun i c hc h => hsL' i (Finset.mem_filter.mpr ⟨hc, h⟩)
+      c ∈ L' i := fun i c hc h => hsL' i (𝓏.mpr                 ⟨hc, h⟩)
   obtain ⟨ce, cf, h1, h2, h3⟩ := acl4 n hn A L' hA hL'c
-    (fun i => Finset.disjoint_of_subset_right (hL'L i) (hAL i)) h13 h24
+    (fun i => 𝓘                               (hL'L i) (hAL i)) h13 h24
     γ1 (mem 1 γ1 hγ1a (Or.inl ⟨rfl, Or.inl rfl⟩)) (mem 3 γ1 hγ1b (Or.inl ⟨rfl, Or.inr rfl⟩))
     γ2 (mem 2 γ2 hγ2a (Or.inr ⟨rfl, Or.inl rfl⟩)) (mem 4 γ2 hγ2b (Or.inr ⟨rfl, Or.inr rfl⟩))
   exact ⟨ce, cf, h1, fun i => hL'L i (h2 i), h3⟩
@@ -1005,7 +1012,7 @@ abbrev C := Fin 10
 theorem pick {L S : Finset C} (h : S.card < L.card) : ∃ c ∈ L, c ∉ S := by
   by_contra hc
   push Not at hc
-  have := Finset.card_le_card (fun c hc' => hc c hc')
+  have := 𝒵                   (fun c hc' => hc c hc')
   omega
 
 /-- The ACL conclusion. -/
@@ -1020,28 +1027,28 @@ theorem pickc {L S : Finset C} {m : ℕ} (hS : S.card ≤ m) (hL : m < L.card) :
   pick (lt_of_le_of_lt hS hL)
 
 theorem card_le5 (a b c d e : C) : ({a, b, c, d, e} : Finset C).card ≤ 5 :=
-  (Finset.card_insert_le _ _).trans (Nat.succ_le_succ Finset.card_le_four)
+  (𝒴                     _ _).trans (𝓇                𝒪                  )
 
 theorem card_le6 (a b c d e f : C) : ({a, b, c, d, e, f} : Finset C).card ≤ 6 :=
-  (Finset.card_insert_le _ _).trans (Nat.succ_le_succ (card_le5 _ _ _ _ _))
+  (𝒴                     _ _).trans (𝓇                (card_le5 _ _ _ _ _))
 
 theorem card_le7 (a b c d e f g : C) : ({a, b, c, d, e, f, g} : Finset C).card ≤ 7 :=
-  (Finset.card_insert_le _ _).trans (Nat.succ_le_succ (card_le6 _ _ _ _ _ _))
+  (𝒴                     _ _).trans (𝓇                (card_le6 _ _ _ _ _ _))
 
 theorem cE (X Y : Finset C) (hX : X.card = 2) (hY : Y.card = 2) : 6 ≤ (X ∪ Y)ᶜ.card := by
-  rw [Finset.card_compl, Fintype.card_fin]
-  have := Finset.card_union_le X Y
+  rw [𝓀                , 𝒶               ]
+  have := 𝓒                    X Y
   omega
 
 theorem cE8 (X : Finset C) (hX : X.card = 2) : 8 ≤ (X ∪ X)ᶜ.card := by
-  rw [Finset.union_self, Finset.card_compl, Fintype.card_fin]
+  rw [𝓧                , 𝓀                , 𝒶               ]
   omega
 
 theorem cE7 (X Y : Finset C) (hX : X.card = 2) (hY : Y.card = 2) (y : C) (hy1 : y ∈ X)
     (hy2 : y ∈ Y) : 7 ≤ (X ∪ Y)ᶜ.card := by
-  rw [Finset.card_compl, Fintype.card_fin]
-  have h1 := Finset.card_union_add_card_inter X Y
-  have h2 : 1 ≤ (X ∩ Y).card := Finset.card_pos.mpr ⟨y, Finset.mem_inter.mpr ⟨hy1, hy2⟩⟩
+  rw [𝓀                , 𝒶               ]
+  have h1 := 𝓁                                X Y
+  have h2 : 1 ≤ (X ∩ Y).card := 𝒹.mpr               ⟨y, 𝓩.mpr                ⟨hy1, hy2⟩⟩
   omega
 
 
@@ -1071,40 +1078,40 @@ theorem aclk6_of_wokk (K : ZMod 6 → Prop) (hKs : ∀ i, K i → K (i + 3))
   obtain ⟨e3, f3, e4, f4, he3a, he3b, hf3, he4a, he4b, hf4, q1, q2, q3, q4, q5, q6, hF⟩ := W
   have hE5 := cE (A 4) (A 5) (hA _) (hA _)
   have hE0 := cE (A 5) (A 0) (hA _) (hA _)
-  obtain ⟨r, hr, hr'⟩ := pickc (L := (A 4 ∪ A 5)ᶜ) (S := {e3, e4, f3, f4}) Finset.card_le_four
+  obtain ⟨r, hr, hr'⟩ := pickc (L := (A 4 ∪ A 5)ᶜ) (S := {e3, e4, f3, f4}) 𝒪                  
     (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hr hr'
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hr hr'
   obtain ⟨hr4, hr5⟩ := hr
   obtain ⟨r1, r2, r3, r4⟩ := hr'
   have h25 : K 2 → K 5 := fun h => hKs 2 h
   have h52 : K 5 → K 2 := fun h => hKs 5 h
   have hO : (L 5).card - 3 ≤ (L 5 \ {f4, e4, r}).card :=
-    le_trans (Nat.sub_le_sub_left Finset.card_le_three _) (Finset.le_card_sdiff _ _)
+    le_trans (Nat.sub_le_sub_left 𝒥                    _) (𝒾                    _ _)
   have hOK : K 2 → 2 ≤ (L 5 \ {f4, e4, r}).card := fun h => by
     have := hLK 5 (h25 h); omega
-  have hON : (L 5 \ {f4, e4, r}).Nonempty := Finset.card_pos.mp (by have := hL 5; omega)
+  have hON : (L 5 \ {f4, e4, r}).Nonempty := 𝒹.mp               (by have := hL 5; omega)
   obtain ⟨s, hsO, hF2⟩ := hF r (L 5 \ {f4, e4, r}) r1 r2 r3 r4 (by simp) (by simp) (by simp)
     hOK hON
-  simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton, not_or] at hsO
+  simp only [𝒯               , 𝒢                , 𝒞                   , not_or] at hsO
   obtain ⟨hs5, s1, s2, s3⟩ := hsO
-  obtain ⟨p, hp, hp'⟩ := pickc (L := (A 5 ∪ A 0)ᶜ) (S := {e4, r, f4, s}) Finset.card_le_four
+  obtain ⟨p, hp, hp'⟩ := pickc (L := (A 5 ∪ A 0)ᶜ) (S := {e4, r, f4, s}) 𝒪                  
     (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hp hp'
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hp hp'
   obtain ⟨hp5, hp0⟩ := hp
   obtain ⟨p1, p2, p3, p4⟩ := hp'
   obtain ⟨q, hq0, hq1, hq2, hq3, hq4⟩ : ∃ q ∈ L 0, q ≠ s ∧ q ≠ r ∧ q ≠ p ∧ (K 0 → q ≠ f3) := by
     by_cases hK0 : K 0
-    · obtain ⟨q, hq, hq'⟩ := pickc (L := L 0) (S := {s, r, p, f3}) Finset.card_le_four
+    · obtain ⟨q, hq, hq'⟩ := pickc (L := L 0) (S := {s, r, p, f3}) 𝒪                  
         (by have := hLK 0 hK0; omega)
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hq'
+      simp only [𝒢                , 𝒞                   , not_or] at hq'
       exact ⟨q, hq, hq'.1, hq'.2.1, hq'.2.2.1, fun _ => hq'.2.2.2⟩
-    · obtain ⟨q, hq, hq'⟩ := pickc (L := L 0) (S := {s, r, p}) Finset.card_le_three
+    · obtain ⟨q, hq, hq'⟩ := pickc (L := L 0) (S := {s, r, p}) 𝒥                   
         (by have := hL 0; omega)
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hq'
+      simp only [𝒢                , 𝒞                   , not_or] at hq'
       exact ⟨q, hq, hq'.1, hq'.2.1, hq'.2.2, fun h => absurd h hK0⟩
-  have hqA : q ∉ A 0 := fun h => Finset.disjoint_left.mp (hAL 0) h hq0
+  have hqA : q ∉ A 0 := fun h => 𝒜.mp                    (hAL 0) h hq0
   obtain ⟨e1, f1, e2, f2, m1a, m1b, m2, m3a, m3b, m4, k1, k2, k3, k4, k5, k6,
     t1, t2, t3, t4, t5, t6, t7, t8, w1, w2, w3, w4, w5, w6, w7, w8, c1, c2⟩ :=
     hF2 p q (fun h => hq3 h.symm) p2 p4 hq2 hq1 hp0 hqA p1 p3
@@ -1144,9 +1151,9 @@ theorem aclk6_of_wokk (K : ZMod 6 → Prop) (hKs : ∀ i, K i → K (i + 3))
 theorem shr (k : Prop) (L : Finset C) (z : C) (h4 : 4 ≤ L.card) (hk : k → 5 ≤ L.card) :
     ∃ L' : Finset C, L' ⊆ L ∧ 4 ≤ L'.card ∧ (k → z ∉ L') ∧ ∀ w ∈ L, w ≠ z → w ∈ L' := by
   by_cases h : k
-  · refine ⟨L.erase z, Finset.erase_subset _ _, ?_, fun _ => Finset.notMem_erase _ _,
-      fun w hw hwz => Finset.mem_erase.mpr ⟨hwz, hw⟩⟩
-    have := Finset.pred_card_le_card_erase (s := L) (a := z)
+  · refine ⟨L.erase z, 𝓷                   _ _, ?_, fun _ => 𝓵                   _ _,
+      fun w hw hwz => 𝓶.mpr                ⟨hwz, hw⟩⟩
+    have := 𝓴                              (s := L) (a := z)
     have := hk h
     omega
   · exact ⟨L, subset_rfl, h4, fun hk' => absurd hk' h, fun w hw _ => hw⟩
@@ -1154,7 +1161,7 @@ theorem shr (k : Prop) (L : Finset C) (z : C) (h4 : 4 ≤ L.card) (hk : k → 5 
 theorem pickO (k : Prop) (O : Finset C) (hne : O.Nonempty) (hk : k → 2 ≤ O.card) (x : C) :
     ∃ s ∈ O, k → s ≠ x := by
   by_cases h : k
-  · obtain ⟨s, hs, hs'⟩ := pickc (L := O) (S := {x}) (Finset.card_singleton x).le
+  · obtain ⟨s, hs, hs'⟩ := pickc (L := O) (S := {x}) (𝒳                     x).le
       (by have := hk h; omega)
     exact ⟨s, hs, fun _ h' => hs' (by simp [h'])⟩
   · obtain ⟨s, hs⟩ := hne
@@ -1163,9 +1170,9 @@ theorem pickO (k : Prop) (O : Finset C) (hne : O.Nonempty) (hk : k → 2 ≤ O.c
 theorem sdr3 (X Y Z : Finset C) (hX : 1 ≤ X.card) (hY : 2 ≤ Y.card) (hZ : 2 ≤ Z.card)
     (hU : 3 ≤ (X ∪ Y ∪ Z).card) :
     ∃ a ∈ X, ∃ b ∈ Y, ∃ c ∈ Z, a ≠ b ∧ a ≠ c ∧ b ≠ c := by
-  obtain ⟨a, ha⟩ := Finset.card_pos.mp (by omega : 0 < X.card)
-  obtain ⟨b, hb, hb'⟩ := pickc (L := Y) (S := {a}) (Finset.card_singleton a).le (by omega)
-  simp only [Finset.mem_singleton] at hb'
+  obtain ⟨a, ha⟩ := 𝒹.mp               (by omega : 0 < X.card)
+  obtain ⟨b, hb, hb'⟩ := pickc (L := Y) (S := {a}) (𝒳                     a).le (by omega)
+  simp only [𝒞                   ] at hb'
   by_cases hc : ∃ c ∈ Z, c ≠ a ∧ c ≠ b
   · obtain ⟨c, hc, hca, hcb⟩ := hc
     exact ⟨a, ha, b, hb, c, hc, Ne.symm hb', Ne.symm hca, Ne.symm hcb⟩
@@ -1174,8 +1181,8 @@ theorem sdr3 (X Y Z : Finset C) (hX : 1 ≤ X.card) (hY : 2 ≤ Y.card) (hZ : 2 
     by_cases h : c = a
     · simp [h]
     · simp [hc c hc' h]
-  have hZe : Z = {a, b} := Finset.eq_of_subset_of_card_le hZs
-    (le_trans (Finset.card_le_two) hZ)
+  have hZe : Z = {a, b} := 𝒷                              hZs
+    (le_trans (𝒲                 ) hZ)
   -- every b' ∈ Y \ {a} equals b, else we are done
   by_cases hb2 : ∃ b' ∈ Y, b' ≠ a ∧ b' ≠ b
   · obtain ⟨b', hb'Y, hb'a, hb'b⟩ := hb2
@@ -1185,31 +1192,31 @@ theorem sdr3 (X Y Z : Finset C) (hX : 1 ≤ X.card) (hY : 2 ≤ Y.card) (hZ : 2 
     by_cases h : c = a
     · simp [h]
     · simp [hb2 c hc' h]
-  obtain ⟨a', ha', ha''⟩ := pickc (L := X ∪ Y ∪ Z) (S := {a, b}) Finset.card_le_two (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at ha''
+  obtain ⟨a', ha', ha''⟩ := pickc (L := X ∪ Y ∪ Z) (S := {a, b}) 𝒲                  (by omega)
+  simp only [𝒢                , 𝒞                   , not_or] at ha''
   have ha'X : a' ∈ X := by
-    rcases Finset.mem_union.mp ha' with h | h
-    · rcases Finset.mem_union.mp h with h | h
+    rcases 𝒦.mp                ha' with h | h
+    · rcases 𝒦.mp                h with h | h
       · exact h
-      · have := hYs h; simp only [Finset.mem_insert, Finset.mem_singleton] at this
+      · have := hYs h; simp only [𝒢                , 𝒞                   ] at this
         rcases this with h | h <;> simp_all
-    · rw [hZe] at h; simp only [Finset.mem_insert, Finset.mem_singleton] at h
+    · rw [hZe] at h; simp only [𝒢                , 𝒞                   ] at h
       rcases h with h | h <;> simp_all
   have haY : a ∈ Y := by
     by_contra h
     have : Y ⊆ {b} := fun c hc' => by
-      have := hYs hc'; simp only [Finset.mem_insert, Finset.mem_singleton] at this
+      have := hYs hc'; simp only [𝒢                , 𝒞                   ] at this
       rcases this with rfl | rfl
       · exact absurd hc' h
       · simp
-    have := Finset.card_le_card this
+    have := 𝒵                   this
     simp at this
     omega
   exact ⟨a', ha'X, a, haY, b, by rw [hZe]; simp, ha''.1, ha''.2, Ne.symm hb'⟩
 
 theorem sd3 (L : Finset C) (u v w : C) (hu : u ∉ L) : L \ {v, w} ⊆ L \ {u, v, w} := by
   intro z hz
-  simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton, not_or] at *
+  simp only [𝒯               , 𝒢                , 𝒞                   , not_or] at *
   exact ⟨hz.1, fun h => hu (h ▸ hz.1), hz.2.1, hz.2.2⟩
 
 def WOK (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C) : Prop :=
@@ -1233,8 +1240,8 @@ theorem wok_WB (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   subst h12 h03
   have hW := cE A0 A1 hA0 hA1
   have hE4 := cE A0 A4 hA0 hA4
-  have hgA0 : g ∉ A0 := fun h => Finset.disjoint_left.mp d0L1 h hg1
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
+  have hgA0 : g ∉ A0 := fun h => 𝒜.mp                    d0L1 h hg1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
   obtain ⟨c3, hc3W, hc3L1, hc3⟩ : ∃ c3 ∈ (A0 ∪ A1)ᶜ, c3 ∉ L1 ∧
       (c3 ∉ L2 ∨ ∀ c ∈ (A0 ∪ A1)ᶜ, c ∈ L1 ∨ c ∈ L2) := by
     by_cases hex : ∃ c ∈ (A0 ∪ A1)ᶜ, c ∉ L1 ∧ c ∉ L2
@@ -1247,16 +1254,16 @@ theorem wok_WB (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
       by_cases h : c' ∈ L1
       · exact Or.inl h
       · exact Or.inr (hex c' hc' h)
-  obtain ⟨c4, hc4, hc4'⟩ := pickc (L := (A0 ∪ A4)ᶜ) (S := insert c3 L2) (Finset.card_insert_le _ _)
+  obtain ⟨c4, hc4, hc4'⟩ := pickc (L := (A0 ∪ A4)ᶜ) (S := insert c3 L2) (𝒴                     _ _)
     (by omega)
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c3, g, c4}) Finset.card_le_three (by omega)
-  obtain ⟨x, hx⟩ := Finset.card_pos.mp (by omega : 0 < A0.card)
-  have hxA1 : x ∉ A1 := Finset.disjoint_left.mp d01 hx
-  have hxL1 : x ∉ L1 := Finset.disjoint_left.mp d0L1 hx
-  have hxL2 : x ∉ L2 := Finset.disjoint_left.mp d0L2 hx
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c3, g, c4}) 𝒥                    (by omega)
+  obtain ⟨x, hx⟩ := 𝒹.mp               (by omega : 0 < A0.card)
+  have hxA1 : x ∉ A1 := 𝒜.mp                    d01 hx
+  have hxL1 : x ∉ L1 := 𝒜.mp                    d0L1 hx
+  have hxL2 : x ∉ L2 := 𝒜.mp                    d0L2 hx
   have hW' := hc3W
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hc3W hc4 hc4' hf4'
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hc3W hc4 hc4' hf4'
   casesm* _ ∧ _
   refine ⟨c3, g, c4, f4, ‹_›, ‹_›, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1267,31 +1274,31 @@ theorem wok_WB (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, c3})
       (card_le5 _ _ _ _ _) (by omega)
     rcases hc3 with hc3 | hcov
-    · obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) Finset.card_le_three (by omega)
-      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, e1, f1}) Finset.card_le_three
+    · obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) 𝒥                    (by omega)
+      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, e1, f1}) 𝒥                   
         (by omega)
       refine ⟨e1, f1, x, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union, Finset.mem_sdiff] at *
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               , 𝒯               ] at *
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
         ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
       all_goals rcases hgpq with rfl | rfl <;> (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
-    · have hU : 6 ≤ (L1 ∪ L2).card := le_trans hW (Finset.card_le_card (fun c hc => by
+    · have hU : 6 ≤ (L1 ∪ L2).card := le_trans hW (𝒵                   (fun c hc => by
         rcases hcov c hc with h | h
-        · exact Finset.mem_union_left _ h
-        · exact Finset.mem_union_right _ h))
-      have k1 := Finset.card_union_add_card_inter L1 L2
-      have k2 := Finset.card_sdiff_add_card_inter L2 L1
-      rw [Finset.inter_comm] at k2
+        · exact 𝒱                     _ h
+        · exact 𝒻                      _ h))
+      have k1 := 𝓁                                L1 L2
+      have k2 := 𝓗                                L2 L1
+      rw [𝓨                ] at k2
       by_cases hf : ∃ f2 ∈ L2, f2 ∉ L1 ∧ f2 ≠ c3 ∧ f2 ≠ e1
       · obtain ⟨f2, hf2, hf2a, hf2b, hf2c⟩ := hf
-        obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) Finset.card_le_three
+        obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) 𝒥                   
           (by omega)
         refine ⟨e1, f1, x, f2, ?_⟩
-        simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-          Finset.mem_union, Finset.mem_sdiff] at *
+        simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+          𝒦               , 𝒯               ] at *
         casesm* _ ∧ _
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
           ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -1302,21 +1309,21 @@ theorem wok_WB (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
           intro he1L1
           have hsub : L2 \ L1 ⊆ {c3} := by
             intro c hc
-            rw [Finset.mem_sdiff] at hc
+            rw [𝒯               ] at hc
             have := hf c hc.1 hc.2
             by_cases hcc : c = c3
             · simp [hcc]
             · exact absurd (this hcc ▸ he1L1) hc.2
-          have := Finset.card_le_card hsub
-          simp only [Finset.card_singleton] at this
+          have := 𝒵                   hsub
+          simp only [𝒳                    ] at this
           omega
-        obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, e1}) Finset.card_le_three
+        obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, e1}) 𝒥                   
           (by omega)
-        obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, f2}) Finset.card_le_three
+        obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, f2}) 𝒥                   
           (by omega)
         refine ⟨e1, f1, x, f2, ?_⟩
-        simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-          Finset.mem_union, Finset.mem_sdiff] at *
+        simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+          𝒦               , 𝒯               ] at *
         casesm* _ ∧ _
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
           ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -1326,23 +1333,23 @@ theorem wok_WB (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     by_cases hgrs : g = r ∨ g = s
     · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, c3})
         (card_le5 _ _ _ _ _) (by omega)
-      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, e1}) Finset.card_le_three
+      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, e1}) 𝒥                   
         (by omega)
       refine ⟨e1, g, x, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union, Finset.mem_sdiff] at *
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               , 𝒯               ] at *
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
         ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals try (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
       all_goals rcases hgrs with rfl | rfl <;> (first | assumption | exact Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
     · simp only [not_or] at hgrs
-      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, g}) Finset.card_le_three (by omega)
-      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, f1}) Finset.card_le_three
+      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, g}) 𝒥                    (by omega)
+      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {g, c3, f1}) 𝒥                   
         (by omega)
       refine ⟨g, f1, x, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union, Finset.mem_sdiff] at *
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               , 𝒯               ] at *
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
         ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -1374,13 +1381,13 @@ theorem wokk_S1 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (hc3 : c ∉ A3) (hc4 : c ∉ A4) (hcA : c ∈ A1 ∪ A2) (hcL2 : c ∉ L2) (hca : c ≠ a)
     (hcg : c ≠ g) :
     WOKK k1 k2 A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
-  have ha3 : a ∉ A3 := Finset.disjoint_left.mp h13 ha1
-  have haL1 : a ∉ L1 := Finset.disjoint_left.mp d1 ha1
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
+  have ha3 : a ∉ A3 := 𝒜.mp                    h13 ha1
+  have haL1 : a ∉ L1 := 𝒜.mp                    d1 ha1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
   have hE1 := cE A0 A1 hA0 hA1
   have hE2 := cE A1 A2 hA1 hA2
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {a, g, c}) Finset.card_le_three (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hf4'
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {a, g, c}) 𝒥                    (by omega)
+  simp only [𝒢                , 𝒞                   , not_or] at hf4'
   casesm* _ ∧ _
   refine ⟨a, g, c, f4, ha2, ha3, hg3, hc3, hc4, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1393,10 +1400,10 @@ theorem wokk_S1 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   obtain ⟨L1', hL1s, hL1c, hL1z, -⟩ := shr k1 L1 f4 hL1 hk1
   obtain ⟨L2', hL2s, hL2c, hL2z, -⟩ := shr k2 L2 s hL2 hk2
   by_cases hg : g = p ∨ g = q
-  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) Finset.card_le_four
+  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) 𝒪                  
       (by omega)
-    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, e1}) Finset.card_le_three (by omega)
-    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2') (S := {g, e1, f1}) Finset.card_le_three (by omega)
+    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, e1}) 𝒥                    (by omega)
+    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2') (S := {g, e1, f1}) 𝒥                    (by omega)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, e1, f1, f2}) (card_le5 _ _ _ _ _)
       (by omega)
     have c1 : k1 → f1 ≠ f4 := fun hk h => hL1z hk (h ▸ hf1)
@@ -1404,8 +1411,8 @@ theorem wokk_S1 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     have hf1L := hL1s hf1
     have hf2L := hL2s hf2
     clear hL1z hL2z hL1s hL2s hf1 hf2
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at he1 he1' hf1' hf2' he2 he2' hcA
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at he1 he1' hf1' hf2' he2 he2' hcA
     casesm* _ ∧ _
     refine ⟨e1, f1, e2, f2, ?_⟩
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -1413,14 +1420,14 @@ theorem wokk_S1 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   · simp only [not_or] at hg
     obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, g}) (card_le5 _ _ _ _ _)
       (by omega)
-    obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, g, e1}) Finset.card_le_four
+    obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, g, e1}) 𝒪                  
       (by omega)
-    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2') (S := {g, e1, e2}) Finset.card_le_three (by omega)
+    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2') (S := {g, e1, e2}) 𝒥                    (by omega)
     have c2 : k2 → f2 ≠ s := fun hk h => hL2z hk (h ▸ hf2)
     have hf2L := hL2s hf2
     clear hL1z hL2z hL1s hL2s hf2
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at he1 he1' hf2' he2 he2' hcA
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at he1 he1' hf2' he2 he2' hcA
     casesm* _ ∧ _
     refine ⟨e1, g, e2, f2, ?_⟩
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -1435,17 +1442,17 @@ theorem wokk_S1b (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (a g : C) (ha1 : a ∈ A1) (ha2 : a ∉ A2) (haL2 : a ∉ L2) (hg1 : g ∈ L1) (hg3 : g ∈ L3)
     (hgA2 : g ∈ A2) :
     WOKK k1 k2 A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
-  have ha3 : a ∉ A3 := Finset.disjoint_left.mp h13 ha1
-  have haL1 : a ∉ L1 := Finset.disjoint_left.mp d1 ha1
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
-  have hgL2 : g ∉ L2 := Finset.disjoint_left.mp d2 hgA2
+  have ha3 : a ∉ A3 := 𝒜.mp                    h13 ha1
+  have haL1 : a ∉ L1 := 𝒜.mp                    d1 ha1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
+  have hgL2 : g ∉ L2 := 𝒜.mp                    d2 hgA2
   have hE1 := cE A0 A1 hA0 hA1
   have hE2 := cE A1 A2 hA1 hA2
   have hE4 := cE A3 A4 hA3 hA4
-  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {a, g}) Finset.card_le_two (by omega)
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {a, g, c}) Finset.card_le_three (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hc hc' hf4'
+  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {a, g}) 𝒲                  (by omega)
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {a, g, c}) 𝒥                    (by omega)
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hc hc' hf4'
   casesm* _ ∧ _
   refine ⟨a, g, c, f4, ha2, ha3, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1458,10 +1465,10 @@ theorem wokk_S1b (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   obtain ⟨L1', hL1s, hL1c, hL1z, -⟩ := shr k1 L1 f4 hL1 hk1
   obtain ⟨L2', hL2s, hL2c, hL2z, -⟩ := shr k2 L2 s hL2 hk2
   by_cases hg : g = p ∨ g = q
-  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) Finset.card_le_four
+  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) 𝒪                  
       (by omega)
-    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, e1}) Finset.card_le_three (by omega)
-    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2') (S := {c, e1, f1}) Finset.card_le_three (by omega)
+    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, e1}) 𝒥                    (by omega)
+    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2') (S := {c, e1, f1}) 𝒥                    (by omega)
     have c1 : k1 → f1 ≠ f4 := fun hk h => hL1z hk (h ▸ hf1)
     have c2 : k2 → f2 ≠ s := fun hk h => hL2z hk (h ▸ hf2)
     have hf1L := hL1s hf1
@@ -1471,31 +1478,31 @@ theorem wokk_S1b (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     · obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {q, c, e1, f1, f2})
         (card_le5 _ _ _ _ _) (by omega)
       refine ⟨e1, f1, e2, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union] at he1 he1' hf1' hf2' he2 he2'
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               ] at he1 he1' hf1' hf2' he2 he2'
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
     · obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, c, e1, f1, f2})
         (card_le5 _ _ _ _ _) (by omega)
       refine ⟨e1, f1, e2, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union] at he1 he1' hf1' hf2' he2 he2'
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               ] at he1 he1' hf1' hf2' he2 he2'
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
   · simp only [not_or] at hg
     obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, g}) (card_le5 _ _ _ _ _)
       (by omega)
-    obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, e1}) Finset.card_le_four
+    obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, e1}) 𝒪                  
       (by omega)
-    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2') (S := {c, e1, e2}) Finset.card_le_three (by omega)
+    obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2') (S := {c, e1, e2}) 𝒥                    (by omega)
     have c2 : k2 → f2 ≠ s := fun hk h => hL2z hk (h ▸ hf2)
     have hf2L := hL2s hf2
     clear hL1z hL2z hL1s hL2s hf2
     refine ⟨e1, g, e2, f2, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at he1 he1' hf2' he2 he2'
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at he1 he1' hf2' he2 he2'
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1509,17 +1516,17 @@ theorem wokk_S2 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (x y g : C) (hx1 : x ∈ A1) (hy1 : y ∈ A1) (hxy : x ≠ y) (hxL2 : x ∈ L2) (hy2 : y ∉ A2)
     (hg1 : g ∈ L1) (hg3 : g ∈ L3) :
     WOKK k1 k2 A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
-  have hy3 : y ∉ A3 := Finset.disjoint_left.mp h13 hy1
-  have hxL1 : x ∉ L1 := Finset.disjoint_left.mp d1 hx1
-  have hyL1 : y ∉ L1 := Finset.disjoint_left.mp d1 hy1
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
+  have hy3 : y ∉ A3 := 𝒜.mp                    h13 hy1
+  have hxL1 : x ∉ L1 := 𝒜.mp                    d1 hx1
+  have hyL1 : y ∉ L1 := 𝒜.mp                    d1 hy1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
   have hE1 := cE A0 A1 hA0 hA1
   have hE2 := cE A1 A2 hA1 hA2
   have hE4 := cE A3 A4 hA3 hA4
-  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {x, y, g}) Finset.card_le_three (by omega)
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {y, g, c}) Finset.card_le_three (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hc hc' hf4'
+  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {x, y, g}) 𝒥                    (by omega)
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {y, g, c}) 𝒥                    (by omega)
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hc hc' hf4'
   casesm* _ ∧ _
   refine ⟨y, g, c, f4, hy2, hy3, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1532,17 +1539,17 @@ theorem wokk_S2 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   intro p q hpq hpr hps hqr hqs hp0 hq0 hpe4 hpf4
   obtain ⟨L1', hL1s, hL1c, hL1z, -⟩ := shr k1 L1 f4 hL1 hk1
   by_cases hg : g = p ∨ g = q
-  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) Finset.card_le_four
+  · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) 𝒪                  
       (by omega)
-    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, e1}) Finset.card_le_three (by omega)
+    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, e1}) 𝒥                    (by omega)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, e1, f1})
       (card_le5 _ _ _ _ _) (by omega)
     have c1 : k1 → f1 ≠ f4 := fun hk h => hL1z hk (h ▸ hf1)
     have hf1L := hL1s hf1
     clear hL1z hL1s hf1 hsx
     refine ⟨e1, f1, e2, x, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at he1 he1' hf1' he2 he2'
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at he1 he1' hf1' he2 he2'
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1552,8 +1559,8 @@ theorem wokk_S2 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
       (card_le5 _ _ _ _ _) (by omega)
     clear hL1z hL1s hsx
     refine ⟨e1, g, e2, x, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at he1 he1' he2 he2' hg
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at he1 he1' he2 he2' hg
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1566,15 +1573,15 @@ theorem wokk_WT (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (x g : C) (hx1 : x ∈ A1) (hx2 : x ∉ A2) (hx3 : x ∉ A3) (hg1 : g ∈ L1) (hg3 : g ∈ L3) :
     WOKK k1 k2 A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
   subst h01
-  have hxL1 : x ∉ L1 := Finset.disjoint_left.mp d1 hx1
-  have hgA1 : g ∉ A0 := fun h => Finset.disjoint_left.mp d1 h hg1
+  have hxL1 : x ∉ L1 := 𝒜.mp                    d1 hx1
+  have hgA1 : g ∉ A0 := fun h => 𝒜.mp                    d1 h hg1
   have hE1 := cE8 A0 hA1
   have hE2 := cE A0 A2 hA1 hA2
   have hE4 := cE A3 A4 hA3 hA4
-  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {x, g}) Finset.card_le_two (by omega)
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {x, g, c}) Finset.card_le_three (by omega)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hc hc' hf4'
+  obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {x, g}) 𝒲                  (by omega)
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {x, g, c}) 𝒥                    (by omega)
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hc hc' hf4'
   casesm* _ ∧ _
   refine ⟨x, g, c, f4, hx2, hx3, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1586,11 +1593,11 @@ theorem wokk_WT (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   intro p q hpq hpr hps hqr hqs hp0 hq0 hpe4 hpf4
   obtain ⟨L1', hL1s, hL1c, hL1z, -⟩ := shr k1 L1 f4 hL1 hk1
   obtain ⟨L2', hL2s, hL2c, hL2z, -⟩ := shr k2 L2 s hL2 hk2
-  obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2') (S := {g, x, c}) Finset.card_le_three (by omega)
+  obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2') (S := {g, x, c}) 𝒥                    (by omega)
   have c2 : k2 → f2 ≠ s := fun hk h => hL2z hk (h ▸ hf2)
   have hf2L := hL2s hf2
   by_cases hg : g = p ∨ g = q
-  · obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, f2}) Finset.card_le_three (by omega)
+  · obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, f2}) 𝒥                    (by omega)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A0 ∪ A2)ᶜ) (S := {p, q, c, f2, f1})
       (card_le5 _ _ _ _ _) (by omega)
     obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A0)ᶜ) (S := {p, q, r, s, f1, f2, e2})
@@ -1599,8 +1606,8 @@ theorem wokk_WT (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     have hf1L := hL1s hf1
     clear hL1z hL2z hL1s hL2s hf1 hf2
     refine ⟨e1, f1, e2, f2, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at he1 he1' hf1' hf2' he2 he2'
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at he1 he1' hf1' hf2' he2 he2'
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1610,8 +1617,8 @@ theorem wokk_WT (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
       (card_le7 _ _ _ _ _ _ _) (by omega)
     clear hL1z hL2z hL1s hL2s hf2
     refine ⟨e1, g, e2, f2, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at he1 he1' hf2' he2 he2' hg
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at he1 he1' hf2' he2 he2' hg
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1624,24 +1631,24 @@ theorem wokk_S4 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (x y : C) (hx1 : x ∈ A1) (hy1 : y ∈ A1) (hy2 : y ∈ A2) (hxy : x ≠ y) (hxL2 : x ∈ L2)
     (γ : C) (hγ2 : γ ∈ L2) (hγ4 : γ ∈ L4) :
     WOKK k1 k2 A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
-  have hy3 : y ∉ A3 := Finset.disjoint_left.mp h13 hy1
-  have hy4 : y ∉ A4 := Finset.disjoint_left.mp h24 hy2
-  have hxL1 : x ∉ L1 := Finset.disjoint_left.mp d1 hx1
-  have hyL1 : y ∉ L1 := Finset.disjoint_left.mp d1 hy1
-  have hx2 : x ∉ A2 := fun h => Finset.disjoint_left.mp d2 h hxL2
-  have hx3 : x ∉ A3 := Finset.disjoint_left.mp h13 hx1
-  have hyγ : y ≠ γ := fun h => Finset.disjoint_left.mp d2 hy2 (h ▸ hγ2)
+  have hy3 : y ∉ A3 := 𝒜.mp                    h13 hy1
+  have hy4 : y ∉ A4 := 𝒜.mp                    h24 hy2
+  have hxL1 : x ∉ L1 := 𝒜.mp                    d1 hx1
+  have hyL1 : y ∉ L1 := 𝒜.mp                    d1 hy1
+  have hx2 : x ∉ A2 := fun h => 𝒜.mp                    d2 h hxL2
+  have hx3 : x ∉ A3 := 𝒜.mp                    h13 hx1
+  have hyγ : y ≠ γ := fun h => 𝒜.mp                    d2 hy2 (h ▸ hγ2)
   have hE1 := cE A0 A1 hA0 hA1
   have hE2 := cE7 A1 A2 hA1 hA2 y hy1 hy2
   have hE3 := cE A2 A3 hA2 hA3
   by_cases hL1c : L1.card ≤ 4
   · have nk1 : ¬k1 := fun h => by have := hk1 h; omega
-    obtain ⟨c, hc, hc'⟩ := pickc (L := (A2 ∪ A3)ᶜ) (S := insert x L1) (Finset.card_insert_le _ _)
+    obtain ⟨c, hc, hc'⟩ := pickc (L := (A2 ∪ A3)ᶜ) (S := insert x L1) (𝒴                     _ _)
       (by omega)
-    obtain ⟨f3, hf3, hf3'⟩ := pickc (L := L3) (S := {x, y, c}) Finset.card_le_three (by omega)
-    obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c, f3, y}) Finset.card_le_three (by omega)
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at hc hc' hf3' hf4'
+    obtain ⟨f3, hf3, hf3'⟩ := pickc (L := L3) (S := {x, y, c}) 𝒥                    (by omega)
+    obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c, f3, y}) 𝒥                    (by omega)
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at hc hc' hf3' hf4'
     casesm* _ ∧ _
     refine ⟨c, f3, y, f4, ‹_›, ‹_›, hf3, hy3, hy4, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1653,23 +1660,23 @@ theorem wokk_S4 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     intro p q hpq hpr hps hqr hqs hp0 hq0 hpe4 hpf4
     obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, c}) (card_le5 _ _ _ _ _)
       (by omega)
-    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) Finset.card_le_three (by omega)
+    obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1}) 𝒥                    (by omega)
     obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, f3, e1, f1})
       (card_le6 _ _ _ _ _ _) (by omega)
     have c1 : k1 → f1 ≠ f4 := fun h => absurd h nk1
     clear hsx
     refine ⟨e1, f1, e2, x, ?_⟩
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at he1 he1' hf1' he2 he2'
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at he1 he1' hf1' he2 he2'
     casesm* _ ∧ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
   · by_cases hxL4 : x ∈ L4
-    · obtain ⟨c, hc, hc'⟩ := pickc (L := (A2 ∪ A3)ᶜ) (S := {x}) (Finset.card_singleton x).le
+    · obtain ⟨c, hc, hc'⟩ := pickc (L := (A2 ∪ A3)ᶜ) (S := {x}) (𝒳                     x).le
         (by omega)
-      obtain ⟨f3, hf3, hf3'⟩ := pickc (L := L3) (S := {x, y, c}) Finset.card_le_three (by omega)
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union] at hc hc' hf3'
+      obtain ⟨f3, hf3, hf3'⟩ := pickc (L := L3) (S := {x, y, c}) 𝒥                    (by omega)
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               ] at hc hc' hf3'
       casesm* _ ∧ _
       refine ⟨c, f3, y, x, ‹_›, ‹_›, hf3, hy3, hy4, hxL4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1681,20 +1688,20 @@ theorem wokk_S4 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
       intro p q hpq hpr hps hqr hqs hp0 hq0 hpe4 hpf4
       obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, c})
         (card_le5 _ _ _ _ _) (by omega)
-      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1, c}) Finset.card_le_four
+      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1, c}) 𝒪                  
         (by omega)
       obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, f3, e1, f1})
         (card_le6 _ _ _ _ _ _) (by omega)
       have c1 : k1 → f1 ≠ x := fun _ h => hxL1 (h ▸ hf1)
       refine ⟨e1, f1, e2, x, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union] at he1 he1' hf1' he2 he2'
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               ] at he1 he1' hf1' he2 he2'
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
     · have hxγ : x ≠ γ := fun h => hxL4 (h ▸ hγ4)
-      obtain ⟨f3, hf3, hf3'⟩ := pickc (L := L3) (S := {x, y, γ}) Finset.card_le_three (by omega)
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hf3'
+      obtain ⟨f3, hf3, hf3'⟩ := pickc (L := L3) (S := {x, y, γ}) 𝒥                    (by omega)
+      simp only [𝒢                , 𝒞                   , not_or] at hf3'
       casesm* _ ∧ _
       refine ⟨x, f3, y, γ, hx2, hx3, hf3, hy3, hy4, hγ4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1706,13 +1713,13 @@ theorem wokk_S4 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
       intro p q hpq hpr hps hqr hqs hp0 hq0 hpe4 hpf4
       obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s, γ})
         (card_le5 _ _ _ _ _) (by omega)
-      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1, γ}) Finset.card_le_four
+      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1) (S := {p, q, e1, γ}) 𝒪                  
         (by omega)
       obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, f3, e1, f1, γ})
         (card_le6 _ _ _ _ _ _) (by omega)
       refine ⟨e1, f1, e2, γ, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union] at he1 he1' hf1' he2 he2'
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               ] at he1 he1' hf1' he2 he2'
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1726,19 +1733,19 @@ theorem wokk_S5 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (x g : C) (hx1 : x ∈ A1) (hx2 : x ∉ A2) (hx4 : x ∈ A4)
     (hg1 : g ∈ L1) (hg3 : g ∈ L3) (hgL2 : g ∉ L2) :
     WOKK k1 k2 A0 A1 A2 A3 A4 L1 L2 L3 L4 := by
-  have hx3 : x ∉ A3 := Finset.disjoint_left.mp h13 hx1
-  have hxL1 : x ∉ L1 := Finset.disjoint_left.mp d1 hx1
-  have hxL2 : x ∉ L2 := Finset.disjoint_left.mp d12 hx1
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
+  have hx3 : x ∉ A3 := 𝒜.mp                    h13 hx1
+  have hxL1 : x ∉ L1 := 𝒜.mp                    d1 hx1
+  have hxL2 : x ∉ L2 := 𝒜.mp                    d12 hx1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
   have hE1 := cE A0 A1 hA0 hA1
   have hE2 := cE A1 A2 hA1 hA2
   have hE4 := cE A3 A4 hA3 hA4
   by_cases h5 : 5 ≤ L2.card
-  · obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {g}) (Finset.card_singleton g).le
+  · obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := {g}) (𝒳                     g).le
       (by omega)
-    obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {x, g, c}) Finset.card_le_three (by omega)
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at hc hc' hf4'
+    obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {x, g, c}) 𝒥                    (by omega)
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at hc hc' hf4'
     casesm* _ ∧ _
     refine ⟨x, g, c, f4, hx2, hx3, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1750,65 +1757,65 @@ theorem wokk_S5 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     intro p q hpq hpr hps hqr hqs hp0 hq0 hpe4 hpf4
     obtain ⟨L1', hL1s, hL1c, hL1z, -⟩ := shr k1 L1 f4 hL1 hk1
     by_cases hg : g = p ∨ g = q
-    · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) Finset.card_le_four
+    · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) 𝒪                  
         (by omega)
-      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, e1}) Finset.card_le_three
+      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, e1}) 𝒥                   
         (by omega)
       have c1 : k1 → f1 ≠ f4 := fun hk h => hL1z hk (h ▸ hf1)
       have hf1L := hL1s hf1
       clear hL1z hL1s hf1
       have hT : 2 ≤ (L2 \ {c, e1, f1}).card := by
-        have := Finset.le_card_sdiff {c, e1, f1} L2
-        have := Finset.card_le_three (a := c) (b := e1) (c := f1)
+        have := 𝒾                    {c, e1, f1} L2
+        have := 𝒥                    (a := c) (b := e1) (c := f1)
         omega
       have mT : ∀ t ∈ L2 \ {c, e1, f1}, t ∈ L2 ∧ t ≠ c ∧ t ≠ e1 ∧ t ≠ f1 ∧ t ∉ A1 ∧ t ∉ A2 ∧
           t ≠ g ∧ t ≠ x := by
         intro t ht
-        simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton, not_or] at ht
-        exact ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2, fun h => Finset.disjoint_left.mp d12 h ht.1,
-          fun h => Finset.disjoint_left.mp d2 h ht.1, fun h => hgL2 (h ▸ ht.1),
+        simp only [𝒯               , 𝒢                , 𝒞                   , not_or] at ht
+        exact ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2, fun h => 𝒜.mp                    d12 h ht.1,
+          fun h => 𝒜.mp                    d2 h ht.1, fun h => hgL2 (h ▸ ht.1),
           fun h => hxL2 (h ▸ ht.1)⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union] at he1 he1' hf1'
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               ] at he1 he1' hf1'
       casesm* _ ∧ _
       rcases hg with rfl | rfl
       · by_cases hqT : q ∈ L2 \ {c, e1, f1}
         · obtain ⟨e2, he2, he2'⟩ := pickc (L := L2 \ {c, e1, f1}) (S := {q})
-            (Finset.card_singleton q).le (by omega)
+            (𝒳                     q).le (by omega)
           obtain ⟨m1, m2, m3, m4, m5, m6, m7, m8⟩ := mT e2 he2
           obtain ⟨n1, n2, n3, n4, n5, n6, n7, n8⟩ := mT q hqT
-          simp only [Finset.mem_singleton] at he2'
+          simp only [𝒞                   ] at he2'
           refine ⟨e1, f1, e2, q, ?_⟩
           refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
           all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
         · obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2 \ {c, e1, f1}) (S := {s})
-            (Finset.card_singleton s).le (by omega)
+            (𝒳                     s).le (by omega)
           obtain ⟨e2, he2, he2'⟩ := pickc (L := L2 \ {c, e1, f1}) (S := {f2})
-            (Finset.card_singleton f2).le (by omega)
+            (𝒳                     f2).le (by omega)
           have hqe2 : e2 ≠ q := fun h => hqT (h ▸ he2)
           obtain ⟨m1, m2, m3, m4, m5, m6, m7, m8⟩ := mT e2 he2
           obtain ⟨n1, n2, n3, n4, n5, n6, n7, n8⟩ := mT f2 hf2
-          simp only [Finset.mem_singleton] at he2' hf2'
+          simp only [𝒞                   ] at he2' hf2'
           refine ⟨e1, f1, e2, f2, ?_⟩
           refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
           all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
       · by_cases hpT : p ∈ L2 \ {c, e1, f1}
         · obtain ⟨e2, he2, he2'⟩ := pickc (L := L2 \ {c, e1, f1}) (S := {p})
-            (Finset.card_singleton p).le (by omega)
+            (𝒳                     p).le (by omega)
           obtain ⟨m1, m2, m3, m4, m5, m6, m7, m8⟩ := mT e2 he2
           obtain ⟨n1, n2, n3, n4, n5, n6, n7, n8⟩ := mT p hpT
-          simp only [Finset.mem_singleton] at he2'
+          simp only [𝒞                   ] at he2'
           refine ⟨e1, f1, e2, p, ?_⟩
           refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
           all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
         · obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2 \ {c, e1, f1}) (S := {s})
-            (Finset.card_singleton s).le (by omega)
+            (𝒳                     s).le (by omega)
           obtain ⟨e2, he2, he2'⟩ := pickc (L := L2 \ {c, e1, f1}) (S := {f2})
-            (Finset.card_singleton f2).le (by omega)
+            (𝒳                     f2).le (by omega)
           have hpe2 : e2 ≠ p := fun h => hpT (h ▸ he2)
           obtain ⟨m1, m2, m3, m4, m5, m6, m7, m8⟩ := mT e2 he2
           obtain ⟨n1, n2, n3, n4, n5, n6, n7, n8⟩ := mT f2 hf2
-          simp only [Finset.mem_singleton] at he2' hf2'
+          simp only [𝒞                   ] at he2' hf2'
           refine ⟨e1, f1, e2, f2, ?_⟩
           refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
           all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1817,21 +1824,21 @@ theorem wokk_S5 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
         (card_le5 _ _ _ _ _) (by omega)
       obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, g, e1})
         (card_le5 _ _ _ _ _) (by omega)
-      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {c, e1, e2, s}) Finset.card_le_four
+      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {c, e1, e2, s}) 𝒪                  
         (by omega)
       clear hL1z hL1s
       refine ⟨e1, g, e2, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union] at he1 he1' hf2' he2 he2' hg
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               ] at he1 he1' hf2' he2 he2' hg
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
   · have nk2 : ¬k2 := fun h => h5 (hk2 h)
-    obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := insert g L2) (Finset.card_insert_le _ _)
+    obtain ⟨c, hc, hc'⟩ := pickc (L := (A3 ∪ A4)ᶜ) (S := insert g L2) (𝒴                     _ _)
       (by omega)
-    obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {x, g, c}) Finset.card_le_three (by omega)
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-      Finset.mem_union] at hc hc' hf4'
+    obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {x, g, c}) 𝒥                    (by omega)
+    simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+      𝒦               ] at hc hc' hf4'
     casesm* _ ∧ _
     refine ⟨x, g, c, f4, hx2, hx3, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1842,21 +1849,21 @@ theorem wokk_S5 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     intro p q hpq hpr hps hqr hqs hp0 hq0 hpe4 hpf4
     obtain ⟨L1', hL1s, hL1c, hL1z, -⟩ := shr k1 L1 f4 hL1 hk1
     by_cases hg : g = p ∨ g = q
-    · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) Finset.card_le_four
+    · obtain ⟨e1, he1, he1'⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := {p, q, r, s}) 𝒪                  
         (by omega)
-      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, e1}) Finset.card_le_three
+      obtain ⟨f1, hf1, hf1'⟩ := pickc (L := L1') (S := {p, q, e1}) 𝒥                   
         (by omega)
       obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, e1, f1})
         (card_le5 _ _ _ _ _) (by omega)
-      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {e1, f1, e2}) Finset.card_le_three
+      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {e1, f1, e2}) 𝒥                   
         (by omega)
       have c1 : k1 → f1 ≠ f4 := fun hk h => hL1z hk (h ▸ hf1)
       have c2 : k2 → f2 ≠ s := fun h => absurd h nk2
       have hf1L := hL1s hf1
       clear hL1z hL1s hf1
       refine ⟨e1, f1, e2, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union] at he1 he1' hf1' hf2' he2 he2'
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               ] at he1 he1' hf1' hf2' he2 he2'
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1865,19 +1872,19 @@ theorem wokk_S5 (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
         (card_le5 _ _ _ _ _) (by omega)
       obtain ⟨e2, he2, he2'⟩ := pickc (L := (A1 ∪ A2)ᶜ) (S := {p, q, c, g, e1})
         (card_le5 _ _ _ _ _) (by omega)
-      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {e1, e2}) Finset.card_le_two (by omega)
+      obtain ⟨f2, hf2, hf2'⟩ := pickc (L := L2) (S := {e1, e2}) 𝒲                  (by omega)
       have c2 : k2 → f2 ≠ s := fun h => absurd h nk2
       clear hL1z hL1s
       refine ⟨e1, g, e2, f2, ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-        Finset.mem_union] at he1 he1' hf2' he2 he2' hg
+      simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+        𝒦               ] at he1 he1' hf2' he2 he2' hg
       casesm* _ ∧ _
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
 
 theorem sd3b (L : Finset C) (u v w : C) (hu : u ∉ L) : L \ {v, w} ⊆ L \ {v, u, w} := by
   intro z hz
-  simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton, not_or] at *
+  simp only [𝒯               , 𝒢                , 𝒞                   , not_or] at *
   exact ⟨hz.1, hz.2.1, fun h => hu (h ▸ hz.1), hz.2.2⟩
 
 theorem wokk_WBa (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
@@ -1892,28 +1899,28 @@ theorem wokk_WBa (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   subst h12 h03
   have hW := cE A0 A1 hA0 hA1
   have hE4 := cE A0 A4 hA0 hA4
-  have hgA0 : g ∉ A0 := fun h => Finset.disjoint_left.mp d0L1 h hg1
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
+  have hgA0 : g ∉ A0 := fun h => 𝒜.mp                    d0L1 h hg1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
   have hL1W : ∀ z ∈ L1, z ∉ A0 ∧ z ∉ A1 := fun z hz =>
-    ⟨fun h => Finset.disjoint_left.mp d0L1 h hz, fun h => Finset.disjoint_left.mp d1 h hz⟩
+    ⟨fun h => 𝒜.mp                    d0L1 h hz, fun h => 𝒜.mp                    d1 h hz⟩
   obtain ⟨c3, hc3W, hc3L1⟩ := pickc (L := (A0 ∪ A1)ᶜ) (S := L1) le_rfl (by omega)
   obtain ⟨c4, hc4, hc4c3, hc4g, hc34⟩ : ∃ c4 ∈ (A0 ∪ A4)ᶜ, c4 ≠ c3 ∧ c4 ≠ g ∧
       (c3 ∉ L2 ∨ c4 ∉ L2) := by
     by_cases hc3L2 : c3 ∈ L2
     · obtain ⟨c4, hc4, hc4'⟩ := pickc (L := (A0 ∪ A4)ᶜ) (S := L2) le_rfl (by omega)
       exact ⟨c4, hc4, fun h => hc4' (h ▸ hc3L2), fun h => hc4' (h ▸ hg2), Or.inr hc4'⟩
-    · obtain ⟨c4, hc4, hc4'⟩ := pickc (L := (A0 ∪ A4)ᶜ) (S := {c3, g}) Finset.card_le_two
+    · obtain ⟨c4, hc4, hc4'⟩ := pickc (L := (A0 ∪ A4)ᶜ) (S := {c3, g}) 𝒲                 
         (by omega)
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hc4'
+      simp only [𝒢                , 𝒞                   , not_or] at hc4'
       exact ⟨c4, hc4, hc4'.1, hc4'.2, Or.inl hc3L2⟩
-  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c3, g, c4}) Finset.card_le_three (by omega)
-  obtain ⟨x, hx⟩ := Finset.card_pos.mp (by omega : 0 < A0.card)
-  have hxA1 : x ∉ A1 := Finset.disjoint_left.mp d01 hx
-  have hxL1 : x ∉ L1 := Finset.disjoint_left.mp d0L1 hx
-  have hxL2 : x ∉ L2 := Finset.disjoint_left.mp d0L2 hx
+  obtain ⟨f4, hf4, hf4'⟩ := pickc (L := L4) (S := {c3, g, c4}) 𝒥                    (by omega)
+  obtain ⟨x, hx⟩ := 𝒹.mp               (by omega : 0 < A0.card)
+  have hxA1 : x ∉ A1 := 𝒜.mp                    d01 hx
+  have hxL1 : x ∉ L1 := 𝒜.mp                    d0L1 hx
+  have hxL2 : x ∉ L2 := 𝒜.mp                    d0L2 hx
   have hW' := hc3W
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or, Finset.mem_compl,
-    Finset.mem_union] at hc3W hc4 hf4'
+  simp only [𝒢                , 𝒞                   , not_or, 𝒩               ,
+    𝒦               ] at hc3W hc4 hf4'
   casesm* _ ∧ _
   refine ⟨c3, g, c4, f4, ‹_›, ‹_›, hg3, ‹_›, ‹_›, hf4, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals try (first | assumption | exact Ne.symm ‹_› | exact fun _ => ‹_› | exact fun _ => Ne.symm ‹_› | (intro hh; subst hh; first | contradiction | exact absurd rfl ‹_› | simp_all))
@@ -1928,48 +1935,48 @@ theorem wokk_WBa (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
   obtain ⟨L1', hL1s, hL1c, hL1z, hL1m⟩ := shr k1 L1 f4 (by omega) (fun _ => by omega)
   obtain ⟨L2', hL2s, hL2c, hL2z, -⟩ := shr k2 L2 s hL2 hk2
   have hX : 1 ≤ ((A0 ∪ A1)ᶜ \ {p, q, r, s, c3}).card := by
-    have := Finset.le_card_sdiff {p, q, r, s, c3} (A0 ∪ A1)ᶜ
+    have := 𝒾                    {p, q, r, s, c3} (A0 ∪ A1)ᶜ
     have := card_le5 p q r s c3
     omega
   have hY : 2 ≤ (L1' \ {p, q}).card := by
-    have := Finset.le_card_sdiff {p, q} L1'
-    have := Finset.card_le_two (a := p) (b := q)
+    have := 𝒾                    {p, q} L1'
+    have := 𝒲                  (a := p) (b := q)
     omega
   have hZ : 2 ≤ (L2' \ {c3, c4, g}).card := by
     rcases hc34 with h | h
-    · have := Finset.card_le_card (sd3 L2' c3 c4 g (fun h' => h (hL2s h')))
-      have := Finset.le_card_sdiff {c4, g} L2'
-      have := Finset.card_le_two (a := c4) (b := g)
+    · have := 𝒵                   (sd3 L2' c3 c4 g (fun h' => h (hL2s h')))
+      have := 𝒾                    {c4, g} L2'
+      have := 𝒲                  (a := c4) (b := g)
       omega
-    · have := Finset.card_le_card (sd3b L2' c4 c3 g (fun h' => h (hL2s h')))
-      have := Finset.le_card_sdiff {c3, g} L2'
-      have := Finset.card_le_two (a := c3) (b := g)
+    · have := 𝒵                   (sd3b L2' c4 c3 g (fun h' => h (hL2s h')))
+      have := 𝒾                    {c3, g} L2'
+      have := 𝒲                  (a := c3) (b := g)
       omega
   have hU : 3 ≤ (((A0 ∪ A1)ᶜ \ {p, q, r, s, c3}) ∪ (L1' \ {p, q}) ∪ (L2' \ {c3, c4, g})).card := by
     have hsub : L1 \ {p, q} ⊆
         ((A0 ∪ A1)ᶜ \ {p, q, r, s, c3}) ∪ (L1' \ {p, q}) ∪ (L2' \ {c3, c4, g}) := by
       intro z hz
-      simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton, not_or] at hz
+      simp only [𝒯               , 𝒢                , 𝒞                   , not_or] at hz
       obtain ⟨hz1, hzp, hzq⟩ := hz
       by_cases hzf : z = f4
-      · apply Finset.mem_union_left
-        apply Finset.mem_union_left
+      · apply 𝒱                    
+        apply 𝒱                    
         subst hzf
-        simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton, not_or,
-          Finset.mem_compl, Finset.mem_union]
+        simp only [𝒯               , 𝒢                , 𝒞                   , not_or,
+          𝒩               , 𝒦               ]
         exact ⟨⟨(hL1W _ hz1).1, (hL1W _ hz1).2⟩, hzp, hzq, Ne.symm hr4, Ne.symm hsf4,
           fun h => hc3L1 (h ▸ hz1)⟩
-      · apply Finset.mem_union_left
-        apply Finset.mem_union_right
-        simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton, not_or]
+      · apply 𝒱                    
+        apply 𝒻                     
+        simp only [𝒯               , 𝒢                , 𝒞                   , not_or]
         exact ⟨hL1m z hz1 hzf, hzp, hzq⟩
-    have := Finset.card_le_card hsub
-    have := Finset.le_card_sdiff {p, q} L1
-    have := Finset.card_le_two (a := p) (b := q)
+    have := 𝒵                   hsub
+    have := 𝒾                    {p, q} L1
+    have := 𝒲                  (a := p) (b := q)
     omega
   obtain ⟨e1, he1, f1, hf1, f2, hf2, n1, n2, n3⟩ := sdr3 _ _ _ hX hY hZ hU
-  simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton, not_or,
-    Finset.mem_compl, Finset.mem_union] at he1 hf1 hf2
+  simp only [𝒯               , 𝒢                , 𝒞                   , not_or,
+    𝒩               , 𝒦               ] at he1 hf1 hf2
   obtain ⟨⟨he1a, he1b⟩, he1p, he1q, he1r, he1s, he1c⟩ := he1
   obtain ⟨hf1m, hf1p, hf1q⟩ := hf1
   obtain ⟨hf2m, hf2c3, hf2c4, hf2g⟩ := hf2
@@ -2009,33 +2016,33 @@ theorem leftWK (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     (g : C) (hg1 : g ∈ L1) (hg3 : g ∈ L3) (γ : C) (hγ2 : γ ∈ L2) (hγ4 : γ ∈ L4) :
     WOKK k1 k2 A0 A1 A2 A3 A4 L1 L2 L3 L4 ∨ A1 = A2 ∨
       (Disjoint A1 A2 ∧ Disjoint A1 L2 ∧ A1 = A4 ∧ A2 = A3) := by
-  have hgA1 : g ∉ A1 := fun h => Finset.disjoint_left.mp d1 h hg1
-  obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp hA1
+  have hgA1 : g ∉ A1 := fun h => 𝒜.mp                    d1 h hg1
+  obtain ⟨a, b, hab, rfl⟩ := 𝓍.mp                  hA1
   have ha1 : a ∈ ({a, b} : Finset C) := by simp
   have hb1 : b ∈ ({a, b} : Finset C) := by simp
-  have ha3 : a ∉ A3 := Finset.disjoint_left.mp h13 ha1
-  have hb3 : b ∉ A3 := Finset.disjoint_left.mp h13 hb1
+  have ha3 : a ∉ A3 := 𝒜.mp                    h13 ha1
+  have hb3 : b ∉ A3 := 𝒜.mp                    h13 hb1
   have hag : a ≠ g := fun h => hgA1 (h ▸ ha1)
   have hbg : b ≠ g := fun h => hgA1 (h ▸ hb1)
   by_cases ha2 : a ∈ A2 <;> by_cases hb2 : b ∈ A2
   · right; left
-    exact Finset.eq_of_subset_of_card_le (by
-      intro c hc; simp only [Finset.mem_insert, Finset.mem_singleton] at hc
+    exact 𝒷                              (by
+      intro c hc; simp only [𝒢                , 𝒞                   ] at hc
       rcases hc with rfl | rfl <;> assumption) (by rw [hA2, hA1])
   · left
     by_cases hbL : b ∈ L2
     · exact wokk_S4 k1 k2 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hA3 hL1 hL3 hL4 hk1
         d1 d2 h13 h24 b a hb1 ha1 ha2 (Ne.symm hab) hbL γ hγ2 hγ4
     · exact wokk_S1 k1 k2 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hL1 hL2 hL4 hk1 hk2
-        d1 h13 b g a hb1 hb2 hbL hg1 hg3 ha3 (Finset.disjoint_left.mp h24 ha2)
-        (Finset.mem_union_left _ ha1) (Finset.disjoint_left.mp d2 ha2) hab hag
+        d1 h13 b g a hb1 hb2 hbL hg1 hg3 ha3 (𝒜.mp                    h24 ha2)
+        (𝒱                     _ ha1) (𝒜.mp                    d2 ha2) hab hag
   · left
     by_cases haL : a ∈ L2
     · exact wokk_S4 k1 k2 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hA3 hL1 hL3 hL4 hk1
         d1 d2 h13 h24 a b ha1 hb1 hb2 hab haL γ hγ2 hγ4
     · exact wokk_S1 k1 k2 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hL1 hL2 hL4 hk1 hk2
-        d1 h13 a g b ha1 ha2 haL hg1 hg3 hb3 (Finset.disjoint_left.mp h24 hb2)
-        (Finset.mem_union_left _ hb1) (Finset.disjoint_left.mp d2 hb2) (Ne.symm hab) hbg
+        d1 h13 a g b ha1 ha2 haL hg1 hg3 hb3 (𝒜.mp                    h24 hb2)
+        (𝒱                     _ hb1) (𝒜.mp                    d2 hb2) (Ne.symm hab) hbg
   · by_cases haL : a ∈ L2
     · left
       exact wokk_S2 k1 k2 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hA3 hA4 hL1 hL2 hL4 hk1
@@ -2048,13 +2055,13 @@ theorem leftWK (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     · left
       exact wokk_S1b k1 k2 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hA3 hA4 hL1 hL2 hL4 hk1 hk2
         d1 d2 h13 a g ha1 ha2 haL hg1 hg3 hgA2
-    obtain ⟨c, d, hcd, hA2e⟩ := Finset.card_eq_two.mp hA2
+    obtain ⟨c, d, hcd, hA2e⟩ := 𝓍.mp                  hA2
     have hc2 : c ∈ A2 := by rw [hA2e]; simp
     have hd2 : d ∈ A2 := by rw [hA2e]; simp
-    have hc4 : c ∉ A4 := Finset.disjoint_left.mp h24 hc2
-    have hd4 : d ∉ A4 := Finset.disjoint_left.mp h24 hd2
-    have hcL : c ∉ L2 := Finset.disjoint_left.mp d2 hc2
-    have hdL : d ∉ L2 := Finset.disjoint_left.mp d2 hd2
+    have hc4 : c ∉ A4 := 𝒜.mp                    h24 hc2
+    have hd4 : d ∉ A4 := 𝒜.mp                    h24 hd2
+    have hcL : c ∉ L2 := 𝒜.mp                    d2 hc2
+    have hdL : d ∉ L2 := 𝒜.mp                    d2 hd2
     have hca : c ≠ a := fun h => ha2 (h ▸ hc2)
     have hda : d ≠ a := fun h => ha2 (h ▸ hd2)
     have hcg : c ≠ g := fun h => hgA2 (h ▸ hc2)
@@ -2063,34 +2070,34 @@ theorem leftWK (k1 k2 : Prop) (A0 A1 A2 A3 A4 L1 L2 L3 L4 : Finset C)
     swap
     · left
       exact wokk_S1 k1 k2 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hL1 hL2 hL4 hk1 hk2
-        d1 h13 a g c ha1 ha2 haL hg1 hg3 hc3 hc4 (Finset.mem_union_right _ hc2) hcL hca hcg
+        d1 h13 a g c ha1 ha2 haL hg1 hg3 hc3 hc4 (𝒻                      _ hc2) hcL hca hcg
     by_cases hd3 : d ∈ A3
     swap
     · left
       exact wokk_S1 k1 k2 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hL1 hL2 hL4 hk1 hk2
-        d1 h13 a g d ha1 ha2 haL hg1 hg3 hd3 hd4 (Finset.mem_union_right _ hd2) hdL hda hdg
-    have h23 : A2 = A3 := Finset.eq_of_subset_of_card_le (by
-      intro e he; rw [hA2e] at he; simp only [Finset.mem_insert, Finset.mem_singleton] at he
+        d1 h13 a g d ha1 ha2 haL hg1 hg3 hd3 hd4 (𝒻                      _ hd2) hdL hda hdg
+    have h23 : A2 = A3 := 𝒷                              (by
+      intro e he; rw [hA2e] at he; simp only [𝒢                , 𝒞                   ] at he
       rcases he with rfl | rfl <;> assumption) (by rw [hA2, hA3])
     by_cases hb4 : b ∈ A4
     swap
     · left
       exact wokk_S1 k1 k2 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hL1 hL2 hL4 hk1 hk2
-        d1 h13 a g b ha1 ha2 haL hg1 hg3 hb3 hb4 (Finset.mem_union_left _ hb1) hbL
+        d1 h13 a g b ha1 ha2 haL hg1 hg3 hb3 hb4 (𝒱                     _ hb1) hbL
         (Ne.symm hab) hbg
     by_cases ha4 : a ∈ A4
     swap
     · left
       exact wokk_S1 k1 k2 A0 {a, b} A2 A3 A4 L1 L2 L3 L4 hA0 hA1 hA2 hL1 hL2 hL4 hk1 hk2
-        d1 h13 b g a hb1 hb2 hbL hg1 hg3 ha3 ha4 (Finset.mem_union_left _ ha1) haL hab hag
+        d1 h13 b g a hb1 hb2 hbL hg1 hg3 ha3 ha4 (𝒱                     _ ha1) haL hab hag
     right; right
     refine ⟨?_, ?_, ?_, h23⟩
-    · rw [Finset.disjoint_left]; intro e he; simp only [Finset.mem_insert, Finset.mem_singleton] at he
+    · rw [𝒜                   ]; intro e he; simp only [𝒢                , 𝒞                   ] at he
       rcases he with rfl | rfl <;> assumption
-    · rw [Finset.disjoint_left]; intro e he; simp only [Finset.mem_insert, Finset.mem_singleton] at he
+    · rw [𝒜                   ]; intro e he; simp only [𝒢                , 𝒞                   ] at he
       rcases he with rfl | rfl <;> assumption
-    · exact Finset.eq_of_subset_of_card_le (by
-        intro e he; simp only [Finset.mem_insert, Finset.mem_singleton] at he
+    · exact 𝒷                              (by
+        intro e he; simp only [𝒢                , 𝒞                   ] at he
         rcases he with rfl | rfl <;> assumption) (by rw [hA4, hA1])
 
 /-! ## Symmetries with chords -/
@@ -2202,32 +2209,32 @@ theorem aclk6_4 (K : ZMod 6 → Prop) (hKs : ∀ i, K i → K (i + 3)) (A L : ZM
     (hA _) (hA _) (hA _) (hL _) (hL _) (hL _) (hL _) (hLK _) (hLK _) (hAL _) (hAL _) h13 h24
     γ1 hγ1 hγ3 γ2 hγ2 hγ4 with W | h12 | ⟨zl1, zl2, zl3, zl4⟩
   · exact aclk6_of_wokk K hKs A L hA hL hLK hAL W
-  · obtain ⟨x, hx⟩ := Finset.card_pos.mp (by rw [hA 2]; omega : 0 < (A 2).card)
+  · obtain ⟨x, hx⟩ := 𝒹.mp               (by rw [hA 2]; omega : 0 < (A 2).card)
     exact aclk6_rot1 K hKs A L hA hL hLK hAL (wokk_WT _ _ _ _ _ _ _ _ _ _ _ (hA _) (hA _) (hA _)
       (hA _) (hL _) (hL _) (hL _) (hLK _) (hLK _) (hAL _) h12 x γ2 hx
-      (fun h => Finset.disjoint_left.mp h13 (h12 ▸ hx) h) (Finset.disjoint_left.mp h24 hx)
+      (fun h => 𝒜.mp                    h13 (h12 ▸ hx) h) (𝒜.mp                    h24 hx)
       hγ2 hγ4)
   rcases leftWK (K 4) (K 3) (A 5) (A 4) (A 3) (A 2) (A 1) (L 4) (L 3) (L 2) (L 1) (hA _) (hA _)
     (hA _) (hA _) (hA _) (hL _) (hL _) (hL _) (hL _) (hLK _) (hLK _) (hAL _) (hAL _) h24.symm
     h13.symm γ2 hγ4 hγ2 γ1 hγ3 hγ1 with W | h43 | ⟨zr1, zr2, zr3, zr4⟩
   · exact aclk6_ref K hKs A L hA hL hLK hAL W
-  · obtain ⟨x, hx⟩ := Finset.card_pos.mp (by rw [hA 3]; omega : 0 < (A 3).card)
+  · obtain ⟨x, hx⟩ := 𝒹.mp               (by rw [hA 3]; omega : 0 < (A 3).card)
     exact aclk6_refrot1 K hKs A L hA hL hLK hAL (wokk_WT _ _ _ _ _ _ _ _ _ _ _ (hA _) (hA _)
       (hA _) (hA _) (hL _) (hL _) (hL _) (hLK _) (hLK _) (hAL _) h43 x γ1 hx
-      (fun h => Finset.disjoint_left.mp h24 h (h43 ▸ hx)) (Finset.disjoint_left.mp h13.symm hx)
+      (fun h => 𝒜.mp                    h24 h (h43 ▸ hx)) (𝒜.mp                    h13.symm hx)
       hγ3 hγ1)
-  obtain ⟨x, hx⟩ := Finset.card_pos.mp (by rw [hA 1]; omega : 0 < (A 1).card)
+  obtain ⟨x, hx⟩ := 𝒹.mp               (by rw [hA 1]; omega : 0 < (A 1).card)
   by_cases hS5 : ∃ g ∈ L 1, g ∈ L 3 ∧ g ∉ L 2
   · obtain ⟨g, hg1, hg3, hg2⟩ := hS5
     exact aclk6_of_wokk K hKs A L hA hL hLK hAL (wokk_S5 _ _ _ _ _ _ _ _ _ _ _ (hA _) (hA _)
       (hA _) (hA _) (hA _) (hL _) (hL _) (hL _) (hLK _) (hLK _) (hAL _) (hAL _) zl2 h13 x g hx
-      (Finset.disjoint_left.mp zl1 hx) (zl3 ▸ hx) hg1 hg3 hg2)
+      (𝒜.mp                    zl1 hx) (zl3 ▸ hx) hg1 hg3 hg2)
   have hy : x ∈ A 4 := zl3 ▸ hx
   by_cases hS5' : ∃ g ∈ L 4, g ∈ L 2 ∧ g ∉ L 3
   · obtain ⟨g, hg4, hg2, hg3⟩ := hS5'
     exact aclk6_ref K hKs A L hA hL hLK hAL (wokk_S5 _ _ _ _ _ _ _ _ _ _ _ (hA _) (hA _)
       (hA _) (hA _) (hA _) (hL _) (hL _) (hL _) (hLK _) (hLK _) (hAL _) (hAL _) zr2 h24.symm x g
-      hy (Finset.disjoint_left.mp zr1 hy) hx hg4 hg2 hg3)
+      hy (𝒜.mp                    zr1 hy) hx hg4 hg2 hg3)
   have hγ23 : γ2 ∈ L 3 := by
     by_contra h
     exact hS5' ⟨γ2, hγ4, hγ2, h⟩
@@ -2269,20 +2276,20 @@ theorem aclk6 : ∀ (K : ZMod 6 → Prop), (∀ i, K i → K (i + 3)) →
     intro i
     have : s i ⊆ {γ1, γ2} := by
       intro c hc
-      simp only [s, Finset.mem_filter] at hc
+      simp only [s, 𝓏                ] at hc
       rcases hc.2 with h | h <;> simp [h.1]
-    have := (Finset.card_le_card this).trans Finset.card_le_two
+    have := (𝒵                   this).trans 𝒲                 
     omega
   choose L' hsL' hL'L hL'c using fun i =>
-    Finset.exists_subsuperset_card_eq (Finset.filter_subset _ (L i)) (hs i) (hL i)
+    𝓖                                 (𝓦                    _ (L i)) (hs i) (hL i)
   have mem : ∀ i c, c ∈ L i → ((c = γ1 ∧ (i = 1 ∨ i = 3)) ∨ (c = γ2 ∧ (i = 2 ∨ i = 4))) →
-      c ∈ L' i := fun i c hc h => hsL' i (Finset.mem_filter.mpr ⟨hc, h⟩)
+      c ∈ L' i := fun i c hc h => hsL' i (𝓏.mpr                 ⟨hc, h⟩)
   obtain ⟨ce, cf, ⟨h1, h2, h3⟩, h4⟩ := K6.aclk6_4 K hKs A L' hA
     (fun i => by have := hL'c i; split_ifs at this <;> omega)
     (fun i hK => by have := hL'c i; rw [if_pos hK] at this; omega)
     (fun i => by have := hL'c i; split_ifs at this <;> omega)
     (fun i hK => by have := hL'c i; rw [if_neg hK] at this; omega)
-    (fun i => Finset.disjoint_of_subset_right (hL'L i) (hAL i)) h13 h24
+    (fun i => 𝓘                               (hL'L i) (hAL i)) h13 h24
     γ1 (mem 1 γ1 hγ1a (Or.inl ⟨rfl, Or.inl rfl⟩)) (mem 3 γ1 hγ1b (Or.inl ⟨rfl, Or.inr rfl⟩))
     γ2 (mem 2 γ2 hγ2a (Or.inr ⟨rfl, Or.inl rfl⟩)) (mem 4 γ2 hγ2b (Or.inr ⟨rfl, Or.inr rfl⟩))
   exact ⟨ce, cf, h1, fun i => hL'L i (h2 i), h3, h4⟩
@@ -2397,7 +2404,7 @@ noncomputable def col {k : ℕ} (G : SimpleGraph V) (S : Set V) (c : Sym2 V → 
 /-- The forbidden colours of an edge: colours of old edges in conflict with it. -/
 noncomputable def Forb {k : ℕ} (G : SimpleGraph V) (S : Set V) (c : Sym2 V → Fin k) (e : Sym2 V) :
     Finset (Fin k) :=
-  ((Finset.univ : Finset (Sym2 V)).filter (fun f => f ∈ G.edgeSet ∧ ¬ Inc S f ∧ Conf G e f)).image c
+  ((𝓣           : Finset (Sym2 V)).filter (fun f => f ∈ G.edgeSet ∧ ¬ Inc S f ∧ Conf G e f)).image c
 
 lemma not_mem_Forb {k : ℕ} {G : SimpleGraph V} {S : Set V} {c : Sym2 V → Fin k} {e f : Sym2 V}
     {a : Fin k} (ha : a ∉ Forb G S c e) (hf : f ∈ G.edgeSet) (hS : ¬ Inc S f)
@@ -2420,7 +2427,7 @@ lemma toIsStrong {k : ℕ} (G : SimpleGraph V) (c : Sym2 V → Fin k) (hc : Stro
 
 /-- Old edges in conflict with an edge. -/
 noncomputable def OC (G : SimpleGraph V) (S : Set V) (e : Sym2 V) : Finset (Sym2 V) :=
-  (Finset.univ : Finset (Sym2 V)).filter (fun f => f ∈ G.edgeSet ∧ ¬ Inc S f ∧ Conf G e f)
+  (𝓣           : Finset (Sym2 V)).filter (fun f => f ∈ G.edgeSet ∧ ¬ Inc S f ∧ Conf G e f)
 
 lemma Forb_eq {k : ℕ} (G : SimpleGraph V) (S : Set V) (c : Sym2 V → Fin k) (e : Sym2 V) :
     Forb G S c e = (OC G S e).image c := rfl
@@ -2519,8 +2526,8 @@ lemma ncard_Gm_lt (G : SimpleGraph V) (S : Set V) (P : V → V → Prop) (hPs hP
     (k : ℕ) (hk : {e | ∃ x y, P x y ∧ e = s(x, y)}.ncard ≤ k)
     (hS : k < {e | e ∈ G.edgeSet ∧ Inc S e}.ncard) :
     (Gm G S P hPs hPi).edgeSet.ncard < G.edgeSet.ncard := by
-  have hfin : ∀ s : Set (Sym2 V), s.Finite := fun s => Set.toFinite s
-  have h1 := Set.ncard_le_ncard (Gm_edgeSet_subset G S P hPs hPi) (hfin _)
+  have hfin : ∀ s : Set (Sym2 V), s.Finite := fun s => 𝓆            s
+  have h1 := 𝓈                  (Gm_edgeSet_subset G S P hPs hPi) (hfin _)
   have h2 := Set.ncard_union_le {e | e ∈ G.edgeSet ∧ ¬ Inc S e} {e | ∃ x y, P x y ∧ e = s(x, y)}
   have h3 : {e | e ∈ G.edgeSet ∧ ¬ Inc S e}.ncard + {e | e ∈ G.edgeSet ∧ Inc S e}.ncard =
       G.edgeSet.ncard := by
@@ -2551,13 +2558,13 @@ lemma reduce_low_gen {k : ℕ} (G : SimpleGraph V) (v : V) (h1 : 1 ≤ G.degree 
     intro a ha T hT
     by_contra hcon
     push Not at hcon
-    have : (Finset.univ : Finset (Fin k)) ⊆ Forb G S c' s(v, a) ∪ T := by
+    have : (𝓣           : Finset (Fin k)) ⊆ Forb G S c' s(v, a) ∪ T := by
       intro p _
       by_cases hp : p ∈ Forb G S c' s(v, a)
       · exact mem_union_left _ hp
       · exact mem_union_right _ (hcon p hp)
     have := (card_le_card this).trans (card_union_le _ _)
-    simp only [card_univ, Fintype.card_fin] at this
+    simp only [card_univ, 𝒶               ] at this
     have := hF a ha
     omega
   obtain ⟨a, ha⟩ : ∃ a, G.Adj v a := by
@@ -2586,7 +2593,7 @@ lemma reduce_low_gen {k : ℕ} (G : SimpleGraph V) (v : V) (h1 : 1 ≤ G.degree 
   have hedge : ∀ e ∈ G.edgeSet, Inc S e → ∃ b, G.Adj v b ∧ e = s(v, b) := by
     intro e he hS
     obtain ⟨x, hx, hxS⟩ := hS
-    rw [hSdef, Set.mem_singleton_iff] at hxS
+    rw [hSdef, 𝓅                    ] at hxS
     subst hxS
     obtain ⟨b, rfl⟩ := Sym2.mem_iff_exists.mp hx
     exact ⟨b, he, rfl⟩
@@ -2671,7 +2678,7 @@ lemma not_acyclic (G : SimpleGraph V) (hdeg : ∀ v, G.degree v = 0 ∨ G.degree
 
 /-- A cycle of length `m` given by an injective map from `ZMod m`. -/
 def HasCyc (G : SimpleGraph V) (m : ℕ) : Prop :=
-  3 ≤ m ∧ ∃ f : ZMod m → V, Function.Injective f ∧ ∀ i, G.Adj (f i) (f (i + 1))
+  3 ≤ m ∧ ∃ f : ZMod m → V, 𝒰                  f ∧ ∀ i, G.Adj (f i) (f (i + 1))
 
 lemma hasCyc_of_walk (G : SimpleGraph V) {a : V} (w : G.Walk a a) (hw : w.IsCycle) :
     HasCyc G w.length := by
@@ -2680,21 +2687,21 @@ lemma hasCyc_of_walk (G : SimpleGraph V) {a : V} (w : G.Walk a a) (hw : w.IsCycl
   have : NeZero w.length := ⟨by omega⟩
   refine ⟨fun i => w.getVert i.val, ?_, ?_⟩
   · intro i j hij
-    have hi := ZMod.val_lt i
-    have hj := ZMod.val_lt j
-    have := hw.getVert_injOn' (by simp only [Set.mem_ofPred_eq]; omega)
-      (by simp only [Set.mem_ofPred_eq]; omega) hij
-    exact ZMod.val_injective _ this
+    have hi := 𝒽           i
+    have hj := 𝒽           j
+    have := hw.getVert_injOn' (by simp only [𝓫                ]; omega)
+      (by simp only [𝓫                ]; omega) hij
+    exact 𝓎                  _ this
   · intro i
-    have hi := ZMod.val_lt i
+    have hi := 𝒽           i
     by_cases hlt : i.val + 1 < w.length
     · have hv : (i + 1).val = i.val + 1 := by
-        rw [ZMod.val_add, ZMod.val_one'' (by omega)]; exact Nat.mod_eq_of_lt hlt
+        rw [𝓐           , 𝓓              (by omega)]; exact 𝒸                hlt
       simp only [hv]
       exact w.adj_getVert_succ (by omega)
     · have heq : i.val + 1 = w.length := by omega
       have hv : (i + 1).val = 0 := by
-        rw [ZMod.val_add, ZMod.val_one'' (by omega), heq, Nat.mod_self]
+        rw [𝓐           , 𝓓              (by omega), heq, 𝓙           ]
       simp only [hv, SimpleGraph.Walk.getVert_zero]
       have := w.adj_getVert_succ (i := i.val) (by omega)
       rwa [heq, SimpleGraph.Walk.getVert_length] at this
@@ -2705,23 +2712,23 @@ lemma hasCyc_of_nat (G : SimpleGraph V) (m : ℕ) (hm : 3 ≤ m) (g : ℕ → V)
     (hadj : ∀ k, k + 1 < m → G.Adj (g k) (g (k + 1))) (hcl : G.Adj (g (m - 1)) (g 0)) :
     HasCyc G m := by
   have : NeZero m := ⟨by omega⟩
-  refine ⟨hm, fun i => g i.val, fun i j hij => ZMod.val_injective _ (hinj _ _ (ZMod.val_lt i)
-    (ZMod.val_lt j) hij), fun i => ?_⟩
-  have hi := ZMod.val_lt i
+  refine ⟨hm, fun i => g i.val, fun i j hij => 𝓎                  _ (hinj _ _ (𝒽           i)
+    (𝒽           j) hij), fun i => ?_⟩
+  have hi := 𝒽           i
   by_cases hlt : i.val + 1 < m
   · have hv : (i + 1).val = i.val + 1 := by
-      rw [ZMod.val_add, ZMod.val_one'' (by omega)]; exact Nat.mod_eq_of_lt hlt
+      rw [𝓐           , 𝓓              (by omega)]; exact 𝒸                hlt
     simp only [hv]; exact hadj _ hlt
   · have heq : i.val = m - 1 := by omega
     have hv : (i + 1).val = 0 := by
-      rw [ZMod.val_add, ZMod.val_one'' (by omega), heq, Nat.sub_add_cancel (by omega), Nat.mod_self]
+      rw [𝓐           , 𝓓              (by omega), heq, Nat.sub_add_cancel (by omega), 𝓙           ]
     simp only [hv, heq]; exact hcl
 
 
 /-- Data of a shortest cycle. -/
 structure SC (G : SimpleGraph V) (n : ℕ) where
   v : ZMod n → V
-  inj : Function.Injective v
+  inj : 𝒰                  v
   adj : ∀ i, G.Adj (v i) (v (i + 1))
   three : 3 ≤ n
   min : ∀ m, m < n → ¬ HasCyc G m
@@ -2750,8 +2757,8 @@ lemma SC.arc_bound (C : SC G n) (a : ZMod n) (d : ℕ) (hd : d < n) (k : ℕ) (w
     by_cases hid : i ≤ d <;> by_cases hjd : j ≤ d <;> simp only [hid, hjd, if_true, if_false] at hij
     · have h := C.inj hij
       have h2 : ((i : ℕ) : ZMod n) = (j : ℕ) := by linear_combination h
-      rw [ZMod.natCast_eq_natCast_iff'] at h2
-      rwa [Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)] at h2
+      rw [𝓌                           ] at h2
+      rwa [𝒸                (by omega), 𝒸                (by omega)] at h2
     · exact absurd hij.symm (hout _ (by omega) _)
     · exact absurd hij (hout _ (by omega) _)
     · have := hwinj _ _ (by omega) (by omega) hij; omega
@@ -2759,7 +2766,7 @@ lemma SC.arc_bound (C : SC G n) (a : ZMod n) (d : ℕ) (hd : d < n) (k : ℕ) (w
     by_cases hjd : j + 1 ≤ d
     · simp only [show j ≤ d by omega, hjd, if_true]
       have := C.adj (a + j)
-      rwa [add_assoc, ← Nat.cast_one, ← Nat.cast_add] at this
+      rwa [add_assoc, ← 𝓯           , ← Nat.cast_add] at this
     · by_cases hjd' : j ≤ d
       · have hjeq : j = d := by omega
         subst hjeq
@@ -2771,11 +2778,11 @@ lemma SC.arc_bound (C : SC G n) (a : ZMod n) (d : ℕ) (hd : d < n) (k : ℕ) (w
         rwa [show j - d - 1 + 1 = j + 1 - d - 1 by omega] at this
   · by_cases hk : k = 0
     · subst hk
-      simp only [Nat.add_zero, Nat.add_sub_cancel, le_refl, if_true, Nat.zero_le, Nat.cast_zero,
+      simp only [Nat.add_zero, 𝓪                 , le_refl, if_true, 𝓰          , 𝓮            ,
         add_zero]
       exact h0 rfl
-    · simp only [show ¬ d + k + 1 - 1 ≤ d by omega, if_false, Nat.zero_le, if_true,
-        Nat.cast_zero, add_zero]
+    · simp only [show ¬ d + k + 1 - 1 ≤ d by omega, if_false, 𝓰          , if_true,
+        𝓮            , add_zero]
       rw [show d + k + 1 - 1 - d - 1 = k - 1 by omega]
       exact he (by omega)
 
@@ -2783,13 +2790,13 @@ lemma SC.arc_bound (C : SC G n) (a : ZMod n) (d : ℕ) (hd : d < n) (k : ℕ) (w
 lemma SC.chord (C : SC G n) {a b : ZMod n} (h : G.Adj (C.v a) (C.v b)) : b = a + 1 ∨ a = b + 1 := by
   have := C.neZero
   set d := (b - a).val with hd
-  have hdlt : d < n := ZMod.val_lt _
-  have hb : b = a + (d : ℕ) := by rw [hd, ZMod.natCast_zmod_val]; ring
+  have hdlt : d < n := 𝒽           _
+  have hb : b = a + (d : ℕ) := by rw [hd, 𝓃                    ]; ring
   by_cases h1 : d = 1
   · left; rw [hb, h1]; simp
   by_cases h2 : d = n - 1
   · right
-    rw [hb, h2, Nat.cast_sub (by have := C.three; omega)]; simp
+    rw [hb, h2, 𝓚            (by have := C.three; omega)]; simp
   have hd0 : d ≠ 0 := by
     intro h0; rw [h0] at hb; simp at hb; subst hb; exact G.irrefl h
   exfalso
@@ -2802,10 +2809,10 @@ lemma SC.chord (C : SC G n) {a b : ZMod n} (h : G.Adj (C.v a) (C.v b)) : b = a +
 
 lemma natCast_inj_lt {n : ℕ} {a b : ℕ} (ha : a < n) (hb : b < n) :
     ((a : ZMod n) = (b : ZMod n)) ↔ a = b := by
-  rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb]
+  rw [𝓌                           , 𝒸                ha, 𝒸                hb]
 
 lemma SC.sub_eq (C : SC G n) (a b : ZMod n) : b = a + (((b - a).val : ℕ) : ZMod n) := by
-  have := C.neZero; rw [ZMod.natCast_zmod_val]; ring
+  have := C.neZero; rw [𝓃                    ]; ring
 
 lemma SC.pm_ne (C : SC G n) (i : ZMod n) : i - 1 ≠ i + 1 := by
   have := C.neZero
@@ -2888,7 +2895,7 @@ lemma SC.u_inj (C : SC G n) (h5 : 5 ≤ n) {i j : ZMod n} (h : C.u i = C.u j) : 
     have hb := C.sub_eq a b
     have hd0 : (b - a).val ≠ 0 := by
       intro h0; rw [h0] at hb; simp at hb; exact hab hb.symm
-    have := C.arc_bound a (b - a).val (ZMod.val_lt _) 1 (fun _ => C.u a)
+    have := C.arc_bound a (b - a).val (𝒽           _) 1 (fun _ => C.u a)
       (fun j _ i => C.u_out a i) (fun j j' hj hj' _ => by omega) (fun j hj => absurd hj (by omega))
       (fun _ => by rw [← hb, hu]; exact (C.u_spec b).1)
       (fun _ => (C.u_spec a).1.symm) (fun h => absurd h (by omega)) (by omega)
@@ -2897,9 +2904,9 @@ lemma SC.u_inj (C : SC G n) (h5 : 5 ≤ n) {i j : ZMod n} (h : C.u i = C.u j) : 
   · exact key i j hij h hd
   · apply key j i (Ne.symm hij) h.symm
     have h1 : (i - j).val = n - (j - i).val := by
-      rw [show i - j = -(j - i) by ring, ZMod.neg_val, if_neg]
+      rw [show i - j = -(j - i) by ring, 𝓭           , if_neg]
       intro h0; rw [sub_eq_zero] at h0; exact hij h0.symm
-    have := ZMod.val_lt (j - i)
+    have := 𝒽           (j - i)
     omega
 
 lemma SC.v_adj_u (C : SC G n) (h5 : 5 ≤ n) {i j : ZMod n} (h : G.Adj (C.v j) (C.u i)) : j = i := by
@@ -2916,7 +2923,7 @@ lemma SC.u_nadj (C : SC G n) (h7 : 7 ≤ n) (i j : ZMod n) : ¬ G.Adj (C.u i) (C
     intro a b hab hu hd
     have hb := C.sub_eq a b
     have hne : C.u b ≠ C.u a := fun h => hab (C.u_inj (by omega) h).symm
-    have := C.arc_bound a (b - a).val (ZMod.val_lt _) 2 (fun j => if j = 0 then C.u b else C.u a)
+    have := C.arc_bound a (b - a).val (𝒽           _) 2 (fun j => if j = 0 then C.u b else C.u a)
       (fun j _ i => by split_ifs <;> exact C.u_out _ i)
       (fun j j' hj hj' hjj => by
         by_contra hne'
@@ -2937,9 +2944,9 @@ lemma SC.u_nadj (C : SC G n) (h7 : 7 ≤ n) (i j : ZMod n) : ¬ G.Adj (C.u i) (C
   · exact key i j hij hadj hd
   · apply key j i (Ne.symm hij) hadj.symm
     have h1 : (i - j).val = n - (j - i).val := by
-      rw [show i - j = -(j - i) by ring, ZMod.neg_val, if_neg]
+      rw [show i - j = -(j - i) by ring, 𝓭           , if_neg]
       intro h0; rw [sub_eq_zero] at h0; exact hij h0.symm
-    have := ZMod.val_lt (j - i)
+    have := 𝒽           (j - i)
     omega
 
 
@@ -2979,7 +2986,7 @@ lemma SC.E_mem (C : SC G n) (i : ZMod n) : C.E i ∈ G.edgeSet := C.adj' i |>.sy
 lemma SC.F_mem (C : SC G n) (i : ZMod n) : C.F i ∈ G.edgeSet := (C.u_spec i).1
 
 /-- Every edge meeting the cycle is a cycle edge or a pendant edge. -/
-lemma SC.inc_cases (C : SC G n) (e : Sym2 V) (he : e ∈ G.edgeSet) (hS : Inc (Set.range C.v) e) :
+lemma SC.inc_cases (C : SC G n) (e : Sym2 V) (he : e ∈ G.edgeSet) (hS : Inc (𝒬         C.v) e) :
     (∃ i, e = C.E i) ∨ (∃ i, e = C.F i) := by
   obtain ⟨x, hx, j, rfl⟩ := hS
   obtain ⟨y, rfl⟩ := Sym2.mem_iff_exists.mp hx
@@ -2990,15 +2997,15 @@ lemma SC.inc_cases (C : SC G n) (e : Sym2 V) (he : e ∈ G.edgeSet) (hS : Inc (S
 
 /-- The generic extension step for the cycle. -/
 lemma SC.extend_cycle (C : SC G n) (P : V → V → Prop) (hPs hPi)
-    (c' : Sym2 V → Fin 10) (hc' : Strong (Gm G (Set.range C.v) P hPs hPi) c')
+    (c' : Sym2 V → Fin 10) (hc' : Strong (Gm G (𝒬         C.v) P hPs hPi) c')
     (ce cf : ZMod n → Fin 10)
-    (hce : ∀ i, ce i ∉ Forb G (Set.range C.v) c' (C.E i))
-    (hcf : ∀ i, cf i ∉ Forb G (Set.range C.v) c' (C.F i))
+    (hce : ∀ i, ce i ∉ Forb G (𝒬         C.v) c' (C.E i))
+    (hcf : ∀ i, cf i ∉ Forb G (𝒬         C.v) c' (C.F i))
     (hEE : ∀ i j, i ≠ j → Conf G (C.E i) (C.E j) → ce i ≠ ce j)
     (hEF : ∀ i j, Conf G (C.E i) (C.F j) → ce i ≠ cf j)
     (hFF : ∀ i j, i ≠ j → Conf G (C.F i) (C.F j) → cf i ≠ cf j) :
     ∃ c : Sym2 V → Fin 10, Strong G c := by
-  set S := Set.range C.v
+  set S := 𝒬         C.v
   let φ : Sym2 V → Fin 10 := fun e =>
     if h : ∃ i, e = C.E i then ce (Classical.choose h)
     else if h' : ∃ i, e = C.F i then cf (Classical.choose h') else 0
@@ -3050,7 +3057,7 @@ def ACLG (n : ℕ) (q : ZMod n → ℕ) (R : ZMod n → ZMod n → Prop) : Prop 
 /-- The abstract cyclic lemma for long cycles (proved separately). -/
 def ACLStmt : Prop := ∀ n : ℕ, 6 ≤ n → ACLn n
 
-lemma SC.v_adj_u' (C : SC G n) (hI : Function.Injective C.u) {i j : ZMod n}
+lemma SC.v_adj_u' (C : SC G n) (hI : 𝒰                  C.u) {i j : ZMod n}
     (h : G.Adj (C.v j) (C.u i)) : j = i := by
   rcases (C.nbr j _).mp h with h | h | h
   · exact absurd h (C.u_out _ _)
@@ -3092,7 +3099,7 @@ lemma SC.conf_EE (C : SC G n) {i j : ZMod n} (hij : i ≠ j) (h : Conf G (C.E i)
   · exact key _ _ (Or.inr rfl) (Or.inr rfl) (C.rel hxy)
 
 
-lemma SC.conf_EF (C : SC G n) (hI : Function.Injective C.u) {i j : ZMod n} (h : Conf G (C.E i) (C.F j)) :
+lemma SC.conf_EF (C : SC G n) (hI : 𝒰                  C.u) {i j : ZMod n} (h : Conf G (C.E i) (C.F j)) :
     j = i - 2 ∨ j = i - 1 ∨ j = i ∨ j = i + 1 := by
   obtain ⟨x, hx, y, hy, hxy⟩ := h
   simp only [SC.E, SC.F, Sym2.mem_iff] at hx hy
@@ -3119,7 +3126,7 @@ lemma SC.conf_EF (C : SC G n) (hI : Function.Injective C.u) {i j : ZMod n} (h : 
     · exact absurd h.symm (C.u_out _ _)
     · exact key _ (Or.inr rfl) (Or.inl (C.v_adj_u' hI h).symm)
 
-lemma SC.conf_FF (C : SC G n) (hI : Function.Injective C.u) (hU : ∀ i j, ¬ G.Adj (C.u i) (C.u j)) {i j : ZMod n}
+lemma SC.conf_FF (C : SC G n) (hI : 𝒰                  C.u) (hU : ∀ i j, ¬ G.Adj (C.u i) (C.u j)) {i j : ZMod n}
     (hij : i ≠ j) (h : Conf G (C.F i) (C.F j)) : j = i + 1 ∨ i = j + 1 := by
   obtain ⟨x, hx, y, hy, hxy⟩ := h
   simp only [SC.F, Sym2.mem_iff] at hx hy
@@ -3191,12 +3198,12 @@ variable {G : SimpleGraph V} {n : ℕ}
 
 /-- Old edges conflicting with a cycle edge sit at `u (i-1)` or `u i`. -/
 lemma SC.old_conf_E (C : SC G n) {i : ZMod n} {f : Sym2 V} (hf : f ∈ G.edgeSet)
-    (hS : ¬ Inc (Set.range C.v) f) (hc : Conf G (C.E i) f) :
-    f ∈ OE G (Set.range C.v) (C.u (i - 1)) ∨ f ∈ OE G (Set.range C.v) (C.u i) := by
+    (hS : ¬ Inc (𝒬         C.v) f) (hc : Conf G (C.E i) f) :
+    f ∈ OE G (𝒬         C.v) (C.u (i - 1)) ∨ f ∈ OE G (𝒬         C.v) (C.u i) := by
   obtain ⟨x, hx, y, hy, hxy⟩ := hc
-  have hyS : y ∉ Set.range C.v := fun h => hS ⟨y, hy, h⟩
+  have hyS : y ∉ 𝒬         C.v := fun h => hS ⟨y, hy, h⟩
   simp only [SC.E, Sym2.mem_iff] at hx
-  have key : ∀ a, x = C.v a → f ∈ OE G (Set.range C.v) (C.u a) := by
+  have key : ∀ a, x = C.v a → f ∈ OE G (𝒬         C.v) (C.u a) := by
     intro a hxa
     subst hxa
     rcases hxy with rfl | hadj
@@ -3211,11 +3218,11 @@ lemma SC.old_conf_E (C : SC G n) {i : ZMod n} {f : Sym2 V} (hf : f ∈ G.edgeSet
 
 /-- Old edges conflicting with a pendant edge. -/
 lemma SC.old_conf_F (C : SC G n) {i : ZMod n} {f : Sym2 V} (hf : f ∈ G.edgeSet)
-    (hS : ¬ Inc (Set.range C.v) f) (hc : Conf G (C.F i) f) :
-    f ∈ OE G (Set.range C.v) (C.u i) ∨
-      ∃ z, G.Adj (C.u i) z ∧ z ∉ Set.range C.v ∧ f ∈ OE G (Set.range C.v) z := by
+    (hS : ¬ Inc (𝒬         C.v) f) (hc : Conf G (C.F i) f) :
+    f ∈ OE G (𝒬         C.v) (C.u i) ∨
+      ∃ z, G.Adj (C.u i) z ∧ z ∉ 𝒬         C.v ∧ f ∈ OE G (𝒬         C.v) z := by
   obtain ⟨x, hx, y, hy, hxy⟩ := hc
-  have hyS : y ∉ Set.range C.v := fun h => hS ⟨y, hy, h⟩
+  have hyS : y ∉ 𝒬         C.v := fun h => hS ⟨y, hy, h⟩
   simp only [SC.F, Sym2.mem_iff] at hx
   rcases hx with rfl | rfl
   · rcases hxy with rfl | hadj
@@ -3237,8 +3244,8 @@ lemma SC.deg_u (C : SC G n) (i : ZMod n) : G.degree (C.u i) = 3 := by
 
 /-- The forbidden set of a pendant edge has at most six colours. -/
 lemma SC.card_Forb_F (C : SC G n) (c' : Sym2 V → Fin 10) (hdeg : ∀ x, G.degree x ≤ 3) (i : ZMod n) :
-    (Forb G (Set.range C.v) c' (C.F i)).card ≤ 6 := by
-  set S := Set.range C.v
+    (Forb G (𝒬         C.v) c' (C.F i)).card ≤ 6 := by
+  set S := 𝒬         C.v
   have hsub : OC G S (C.F i) ⊆ OE G S (C.u i) ∪
       ((G.neighborFinset (C.u i)).filter (fun z => z ∉ S)).biUnion (fun z => OE G S z \ OE G S (C.u i)) := by
     intro f hf
@@ -3274,13 +3281,13 @@ lemma SC.card_Forb_F (C : SC G n) (c' : Sym2 V → Fin 10) (hdeg : ∀ x, G.degr
 variable {G : SimpleGraph V} {n : ℕ}
 
 lemma SC.card_OE_u (C : SC G n) (hdeg : ∀ x, G.degree x ≤ 3) (i : ZMod n) :
-    (OE G (Set.range C.v) (C.u i)).card ≤ 2 := by
-  have := card_OE_le_pred G (Set.range C.v) (C.u_spec i).1.symm (show C.v i ∈ Set.range C.v from ⟨i, rfl⟩)
+    (OE G (𝒬         C.v) (C.u i)).card ≤ 2 := by
+  have := card_OE_le_pred G (𝒬         C.v) (C.u_spec i).1.symm (show C.v i ∈ 𝒬         C.v from ⟨i, rfl⟩)
   have := hdeg (C.u i); omega
 
 lemma SC.Forb_E_sub (C : SC G n) (c' : Sym2 V → Fin 10) (i : ZMod n) :
-    Forb G (Set.range C.v) c' (C.E i) ⊆
-      (OE G (Set.range C.v) (C.u (i - 1))).image c' ∪ (OE G (Set.range C.v) (C.u i)).image c' := by
+    Forb G (𝒬         C.v) c' (C.E i) ⊆
+      (OE G (𝒬         C.v) (C.u (i - 1))).image c' ∪ (OE G (𝒬         C.v) (C.u i)).image c' := by
   intro a hmem
   rw [Forb_eq] at hmem
   obtain ⟨f, hf, rfl⟩ := mem_image.mp hmem
@@ -3290,11 +3297,11 @@ lemma SC.Forb_E_sub (C : SC G n) (c' : Sym2 V → Fin 10) (i : ZMod n) :
   · exact mem_union_right _ (mem_image_of_mem c' h)
 
 lemma SC.card_Forb_E (C : SC G n) (c' : Sym2 V → Fin 10) (hdeg : ∀ x, G.degree x ≤ 3) (i : ZMod n) :
-    (Forb G (Set.range C.v) c' (C.E i)).card ≤ 4 := by
+    (Forb G (𝒬         C.v) c' (C.E i)).card ≤ 4 := by
   refine (card_le_card (C.Forb_E_sub c' i)).trans ((card_union_le _ _).trans ?_)
-  have h1 : ((OE G (Set.range C.v) (C.u (i - 1))).image c').card ≤ 2 :=
+  have h1 : ((OE G (𝒬         C.v) (C.u (i - 1))).image c').card ≤ 2 :=
     card_image_le.trans (C.card_OE_u hdeg (i - 1))
-  have h2 : ((OE G (Set.range C.v) (C.u i)).image c').card ≤ 2 :=
+  have h2 : ((OE G (𝒬         C.v) (C.u i)).image c').card ≤ 2 :=
     card_image_le.trans (C.card_OE_u hdeg i)
   omega
 
@@ -3303,15 +3310,15 @@ lemma SC.colour_minus (C : SC G n) (hdeg : ∀ x, G.degree x ≤ 3)
     (IH : ∀ G' : SimpleGraph V, G'.edgeSet.ncard < G.edgeSet.ncard → (∀ v, G'.degree v ≤ 3) →
       ∃ c : Sym2 V → Fin 10, Strong G' c) :
     ∃ c' : Sym2 V → Fin 10,
-      Strong (Gm G (Set.range C.v) (fun _ _ => False) (fun _ _ h => h) (fun _ h => h)) c' := by
+      Strong (Gm G (𝒬         C.v) (fun _ _ => False) (fun _ _ h => h) (fun _ h => h)) c' := by
   apply IH _ _ (Gm_degree_le G _ hdeg)
   apply ncard_Gm_lt G _ _ _ _ 0 (by simp)
-  rw [Set.ncard_pos (Set.toFinite _)]
+  rw [𝓠             (𝓆            _)]
   exact ⟨C.E 0, C.E_mem 0, C.v 0, Sym2.mem_mk_right _ _, ⟨0, rfl⟩⟩
 
 /-- Distinct representatives by first fit. -/
 lemma greedy_distinct : ∀ (m : ℕ) (L : Fin m → Finset (Fin 10)), (∀ i : Fin m, (i : ℕ) < (L i).card) →
-    ∃ c : Fin m → Fin 10, Function.Injective c ∧ ∀ i, c i ∈ L i
+    ∃ c : Fin m → Fin 10, 𝒰                  c ∧ ∀ i, c i ∈ L i
   | 0, _, _ => ⟨fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩
   | m + 1, L, hL => by
     obtain ⟨c, hc, hcL⟩ := greedy_distinct m (fun i => L i.castSucc) (fun i => hL i.castSucc)
@@ -3340,17 +3347,17 @@ lemma SC.tri (C : SC G 3) (hdeg : ∀ x, G.degree x ≤ 3)
       ∃ c : Sym2 V → Fin 10, Strong G' c) :
     ∃ c : Sym2 V → Fin 10, Strong G c := by
   obtain ⟨c', hc'⟩ := C.colour_minus hdeg IH
-  let LE : ZMod 3 → Finset (Fin 10) := fun i => univ \ Forb G (Set.range C.v) c' (C.E i)
-  let LF : ZMod 3 → Finset (Fin 10) := fun i => univ \ Forb G (Set.range C.v) c' (C.F i)
+  let LE : ZMod 3 → Finset (Fin 10) := fun i => univ \ Forb G (𝒬         C.v) c' (C.E i)
+  let LF : ZMod 3 → Finset (Fin 10) := fun i => univ \ Forb G (𝒬         C.v) c' (C.F i)
   have hLE : ∀ i, 6 ≤ (LE i).card := by
     intro i
     have := C.card_Forb_E c' hdeg i
-    simp only [LE, card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fin]
+    simp only [LE, card_sdiff_of_subset (subset_univ _), card_univ, 𝒶               ]
     omega
   have hLF : ∀ i, 4 ≤ (LF i).card := by
     intro i
     have := C.card_Forb_F c' hdeg i
-    simp only [LF, card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fin]
+    simp only [LF, card_sdiff_of_subset (subset_univ _), card_univ, 𝒶               ]
     omega
   let L : Fin 6 → Finset (Fin 10) := fun k =>
     if k.val < 3 then LF ((k.val : ℕ) : ZMod 3) else LE ((k.val - 3 : ℕ) : ZMod 3)
@@ -3360,19 +3367,19 @@ lemma SC.tri (C : SC G 3) (hdeg : ∀ x, G.degree x ≤ 3)
     split_ifs with h
     · have := hLF ((k.val : ℕ) : ZMod 3); omega
     · have := hLE ((k.val - 3 : ℕ) : ZMod 3); have := k.isLt; omega)
-  have hv : ∀ i : ZMod 3, i.val < 3 := fun i => ZMod.val_lt i
+  have hv : ∀ i : ZMod 3, i.val < 3 := fun i => 𝒽           i
   let cf : ZMod 3 → Fin 10 := fun i => c ⟨i.val, by have := hv i; omega⟩
   let ce : ZMod 3 → Fin 10 := fun i => c ⟨i.val + 3, by have := hv i; omega⟩
   have hcf : ∀ i, cf i ∈ LF i := by
     intro i
     have := hcL ⟨i.val, by have := hv i; omega⟩
-    simp only [L, hv i, if_true, ZMod.natCast_zmod_val] at this
+    simp only [L, hv i, if_true, 𝓃                    ] at this
     exact this
   have hce : ∀ i, ce i ∈ LE i := by
     intro i
     have := hcL ⟨i.val + 3, by have := hv i; omega⟩
     simp only [L, show ¬ (i.val + 3 < 3) by omega, if_false,
-      Nat.add_sub_cancel, ZMod.natCast_zmod_val] at this
+      𝓪                 , 𝓃                    ] at this
     exact this
   apply C.extend_cycle _ _ _ c' hc' ce cf
   · intro i h; have := hce i; simp only [LE, mem_sdiff] at this; exact this.2 h
@@ -3380,7 +3387,7 @@ lemma SC.tri (C : SC G 3) (hdeg : ∀ x, G.degree x ≤ 3)
   · intro i j hij _ h
     have := hc h
     simp only [Fin.mk.injEq, add_left_inj] at this
-    exact hij (ZMod.val_injective 3 this)
+    exact hij (𝓎                  3 this)
   · intro i j _ h
     have := hc h
     simp only [Fin.mk.injEq] at this
@@ -3388,19 +3395,19 @@ lemma SC.tri (C : SC G 3) (hdeg : ∀ x, G.degree x ≤ 3)
   · intro i j hij _ h
     have := hc h
     simp only [Fin.mk.injEq] at this
-    exact hij (ZMod.val_injective 3 this)
+    exact hij (𝓎                  3 this)
 
 
 
 lemma card_compl_ge {Y : Finset (Fin 10)} {k : ℕ} (h : Y.card ≤ k) : 10 - k ≤ (univ \ Y).card := by
-  rw [card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fin]; omega
+  rw [card_sdiff_of_subset (subset_univ _), card_univ, 𝒶               ]; omega
 
 /-- Abstract four-cycle lemma: eight distinct colours. -/
 lemma n4_abs (A LF LE : ZMod 4 → Finset (Fin 10)) (hA : ∀ i, (A i).card ≤ 2)
     (hopp : ∀ i, (A i ∩ A (i + 2)).card ≤ 1) (hLF : ∀ i, 4 ≤ (LF i).card)
     (hLE : ∀ i, univ \ (A (i - 1) ∪ A i) ⊆ LE i) :
     ∃ ce cf : ZMod 4 → Fin 10, (∀ i, ce i ∈ LE i) ∧ (∀ i, cf i ∈ LF i) ∧
-      Function.Injective ce ∧ Function.Injective cf ∧ ∀ i j, ce i ≠ cf j := by
+      𝒰                  ce ∧ 𝒰                  cf ∧ ∀ i j, ce i ≠ cf j := by
   have hE6 : ∀ i, 6 ≤ (LE i).card := by
     intro i
     refine le_trans ?_ (card_le_card (hLE i))
@@ -3444,7 +3451,7 @@ lemma n4_abs (A LF LE : ZMod 4 → Finset (Fin 10)) (hA : ∀ i, (A i).card ≤ 
     have := card_compl_ge (Y := (A 0 ∩ A 2) ∪ (A 1 ∩ A 3)) (k := 2) ((card_union_le _ _).trans (by have := hopp 0; simp at this; omega))
     omega
   let t : ZMod 4 ⊕ ZMod 4 → Finset (Fin 10) := Sum.elim LE LF
-  obtain ⟨f, hf, hft⟩ := (Finset.all_card_le_biUnion_card_iff_exists_injective t).mp (by
+  obtain ⟨f, hf, hft⟩ := (𝒿                                                    t).mp (by
     intro s
     have hsplit := card_toLeft_add_card_toRight (u := s)
     have hR : s.toRight.card ≤ 4 := (card_le_univ _).trans (by simp)
@@ -3501,7 +3508,7 @@ lemma SC.u_adj_dist (C : SC G n) {i j : ZMod n} (hij : i ≠ j) (h : G.Adj (C.u 
     n ≤ (j - i).val + 3 := by
   have := C.neZero
   have hne : C.u j ≠ C.u i := fun e => G.irrefl (e ▸ h)
-  have hb := C.arc_bound i (j - i).val (ZMod.val_lt _) 2 (fun k => if k = 0 then C.u j else C.u i)
+  have hb := C.arc_bound i (j - i).val (𝒽           _) 2 (fun k => if k = 0 then C.u j else C.u i)
     (fun k _ l => by split_ifs <;> exact C.u_out _ _)
     (fun k k' hk hk' e => by
       split_ifs at e with h1 h2 h2
@@ -3519,20 +3526,20 @@ lemma SC.u_adj_dist (C : SC G n) {i j : ZMod n} (hij : i ≠ j) (h : G.Adj (C.u 
 
 lemma SC.card_OE_sdiff_u (C : SC G n) (hdeg : ∀ x, G.degree x ≤ 3) {i j : ZMod n}
     (h : G.Adj (C.u i) (C.u j)) :
-    (OE G (Set.range C.v) (C.u j) \ OE G (Set.range C.v) (C.u i)).card ≤ 1 := by
-  have huS : ∀ k, C.u k ∉ Set.range C.v := by rintro k ⟨l, hl⟩; exact C.u_out k l hl.symm
-  have hmem : s(C.u j, C.u i) ∈ OE G (Set.range C.v) (C.u j) := mem_OE (G.mem_edgeSet.mpr h.symm) (by
+    (OE G (𝒬         C.v) (C.u j) \ OE G (𝒬         C.v) (C.u i)).card ≤ 1 := by
+  have huS : ∀ k, C.u k ∉ 𝒬         C.v := by rintro k ⟨l, hl⟩; exact C.u_out k l hl.symm
+  have hmem : s(C.u j, C.u i) ∈ OE G (𝒬         C.v) (C.u j) := mem_OE (G.mem_edgeSet.mpr h.symm) (by
     rintro ⟨z, hz, hzS⟩
     rcases Sym2.mem_iff.mp hz with rfl | rfl
     · exact huS _ hzS
     · exact huS _ hzS) (Sym2.mem_mk_left _ _)
-  have hmem' : s(C.u j, C.u i) ∈ OE G (Set.range C.v) (C.u i) := mem_OE (G.mem_edgeSet.mpr h.symm) (by
+  have hmem' : s(C.u j, C.u i) ∈ OE G (𝒬         C.v) (C.u i) := mem_OE (G.mem_edgeSet.mpr h.symm) (by
     rintro ⟨z, hz, hzS⟩
     rcases Sym2.mem_iff.mp hz with rfl | rfl
     · exact huS _ hzS
     · exact huS _ hzS) (Sym2.mem_mk_right _ _)
-  have hsub : OE G (Set.range C.v) (C.u j) \ OE G (Set.range C.v) (C.u i) ⊆
-      (OE G (Set.range C.v) (C.u j)).erase (s(C.u j, C.u i)) := by
+  have hsub : OE G (𝒬         C.v) (C.u j) \ OE G (𝒬         C.v) (C.u i) ⊆
+      (OE G (𝒬         C.v) (C.u j)).erase (s(C.u j, C.u i)) := by
     intro f hf
     rw [mem_sdiff] at hf
     exact mem_erase.mpr ⟨fun e => hf.2 (e ▸ hmem'), hf.1⟩
@@ -3544,8 +3551,8 @@ lemma SC.card_OE_sdiff_u (C : SC G n) (hdeg : ∀ x, G.degree x ≤ 3) {i j : ZM
 /-- Forbidden colours of a pendant edge, with chords. -/
 lemma SC.card_Forb_F_chord (C : SC G n) (c' : Sym2 V → Fin 10) (hdeg : ∀ x, G.degree x ≤ 3)
     (i : ZMod n) (Q : Finset V) (hQ : ∀ z ∈ Q, ∃ j, z = C.u j ∧ G.Adj (C.u i) z) :
-    (Forb G (Set.range C.v) c' (C.F i)).card + Q.card ≤ 6 := by
-  set S := Set.range C.v
+    (Forb G (𝒬         C.v) c' (C.F i)).card + Q.card ≤ 6 := by
+  set S := 𝒬         C.v
   set Z := (G.neighborFinset (C.u i)).filter (fun z => z ∉ S)
   have hsub : OC G S (C.F i) ⊆ OE G S (C.u i) ∪ Z.biUnion (fun z => OE G S z \ OE G S (C.u i)) := by
     intro f hf
@@ -3600,7 +3607,7 @@ lemma zmod_ne_of_lt {n a b : ℕ} (ha : a < n) (hb : b < n) (hab : a ≠ b) :
 
 lemma zmod_ne_of_sub {n a b : ℕ} (hab : a < b) (hb : b - a < n) : (a : ZMod n) ≠ (b : ZMod n) := by
   intro h
-  have := (ZMod.natCast_eq_natCast_iff' a b n).mp h
+  have := (𝓌                            a b n).mp h
   have hd : n ∣ b - a := (Nat.modEq_iff_dvd' hab.le).mp this
   have := Nat.le_of_dvd (by omega) hd
   omega
@@ -3611,10 +3618,10 @@ lemma conf_via_extra {G' : SimpleGraph V} {c' : Sym2 V → Fin 10} (hc' : Strong
     (hx : x ∈ f) (hy : y ∈ g) (hxy : x = y ∨ G'.Adj x y) : c' f ≠ c' g :=
   hc' f hf g hg hfg ⟨x, hx, y, hy, hxy⟩
 
-lemma SC.card_A (C : SC G n) (hI : Function.Injective C.u) {G' : SimpleGraph V} {c' : Sym2 V → Fin 10}
-    (hc' : Strong G' c') (hold : ∀ f ∈ G.edgeSet, ¬ Inc (Set.range C.v) f → f ∈ G'.edgeSet)
-    (i : ZMod n) : ((OE G (Set.range C.v) (C.u i)).image c').card = 2 := by
-  set S := Set.range C.v
+lemma SC.card_A (C : SC G n) (hI : 𝒰                  C.u) {G' : SimpleGraph V} {c' : Sym2 V → Fin 10}
+    (hc' : Strong G' c') (hold : ∀ f ∈ G.edgeSet, ¬ Inc (𝒬         C.v) f → f ∈ G'.edgeSet)
+    (i : ZMod n) : ((OE G (𝒬         C.v) (C.u i)).image c').card = 2 := by
+  set S := 𝒬         C.v
   have huS : C.u i ∉ S := by rintro ⟨j, hj⟩; exact C.u_out i j hj.symm
   have hfil : (G.neighborFinset (C.u i)).filter (fun y => C.u i ∉ S ∧ y ∉ S) =
       (G.neighborFinset (C.u i)).erase (C.v i) := by
@@ -3644,7 +3651,7 @@ lemma SC.card_A (C : SC G n) (hI : Function.Injective C.u) {G' : SimpleGraph V} 
 
 /-- The large case: the shortest cycle has length at least six and no two pendant ends are
 adjacent. -/
-lemma SC.largeG (C : SC G n) (h4 : 4 ≤ n) (hI : Function.Injective C.u)
+lemma SC.largeG (C : SC G n) (h4 : 4 ≤ n) (hI : 𝒰                  C.u)
     (hn13 : ¬ G.Adj (C.u 1) (C.u 3)) (hn24 : ¬ G.Adj (C.u 2) (C.u 4))
     (R : ZMod n → ZMod n → Prop) (q : ZMod n → ℕ)
     (hFFc : ∀ i j, i ≠ j → Conf G (C.F i) (C.F j) → j = i + 1 ∨ i = j + 1 ∨ R i j)
@@ -3655,7 +3662,7 @@ lemma SC.largeG (C : SC G n) (h4 : 4 ≤ n) (hI : Function.Injective C.u)
       ∃ c : Sym2 V → Fin 10, Strong G' c) :
     ∃ c : Sym2 V → Fin 10, Strong G c := by
   have := C.neZero
-  set S := Set.range C.v with hSdef
+  set S := 𝒬         C.v with hSdef
   set u1 := C.u 1
   set u2 := C.u 2
   set u3 := C.u 3
@@ -3709,22 +3716,22 @@ lemma SC.largeG (C : SC G n) (h4 : 4 ≤ n) (hI : Function.Injective C.u)
     apply ncard_Gm_lt G S P hPs hPi 2
     · have : {e | ∃ x y, P x y ∧ e = s(x, y)} ⊆ ({s(u1, u3), s(u2, u4)} : Finset (Sym2 V)) := by
         rintro e ⟨x, y, hxy, rfl⟩
-        simp only [coe_insert, coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff]
+        simp only [coe_insert, coe_singleton, 𝓉                 , 𝓅                    ]
         rcases hxy with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
         · left; rfl
         · left; exact Sym2.eq_swap
         · right; rfl
         · right; exact Sym2.eq_swap
-      refine (Set.ncard_le_ncard this (Set.toFinite _)).trans ?_
-      rw [Set.ncard_coe_finset]; exact card_le_two
+      refine (𝓈                  this (𝓆            _)).trans ?_
+      rw [𝓋                   ]; exact card_le_two
     · have hsub : (({C.E 0, C.E 1, C.E 2} : Finset (Sym2 V)) : Set (Sym2 V)) ⊆
           {e | e ∈ G.edgeSet ∧ Inc S e} := by
         intro e he
-        simp only [coe_insert, coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff] at he
+        simp only [coe_insert, coe_singleton, 𝓉                 , 𝓅                    ] at he
         rcases he with rfl | rfl | rfl <;>
           exact ⟨C.E_mem _, C.v _, Sym2.mem_mk_right _ _, ⟨_, rfl⟩⟩
-      refine lt_of_lt_of_le ?_ (Set.ncard_le_ncard hsub (Set.toFinite _))
-      rw [Set.ncard_coe_finset]
+      refine lt_of_lt_of_le ?_ (𝓈                  hsub (𝓆            _))
+      rw [𝓋                   ]
       have e01 : C.E 0 ≠ C.E 1 := fun h => by
         have := C.E_inj h
         exact zmod_ne_of_lt (n := n) (a := 0) (b := 1) (by omega) (by omega) (by omega) (by simpa using this)
@@ -3755,7 +3762,7 @@ lemma SC.largeG (C : SC G n) (h4 : 4 ≤ n) (hI : Function.Injective C.u)
     obtain ⟨Q, hQc, hQ⟩ := hq i
     have := C.card_Forb_F_chord c' hdeg i Q hQ
     rw [← hSdef, hQc] at this
-    simp only [L, card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fin]
+    simp only [L, card_sdiff_of_subset (subset_univ _), card_univ, 𝒶               ]
     omega
   have hAL : ∀ i, Disjoint (A i) (L i) := by
     intro i
@@ -3839,7 +3846,7 @@ lemma SC.largeG (C : SC G n) (h4 : 4 ≤ n) (hI : Function.Injective C.u)
     · exact hR i j hr
 
 
-lemma SC.large (C : SC G n) (h4 : 4 ≤ n) (hI : Function.Injective C.u)
+lemma SC.large (C : SC G n) (h4 : 4 ≤ n) (hI : 𝒰                  C.u)
     (hU : ∀ i j, ¬ G.Adj (C.u i) (C.u j)) (hacl : ACLn n) (hdeg : ∀ x, G.degree x ≤ 3)
     (IH : ∀ G' : SimpleGraph V, G'.edgeSet.ncard < G.edgeSet.ncard → (∀ v, G'.degree v ≤ 3) →
       ∃ c : Sym2 V → Fin 10, Strong G' c) :
@@ -3868,7 +3875,7 @@ lemma card_LE5 (A : ZMod 5 → Finset (Fin 10)) (hA : ∀ i, (A i).card = 2) (i 
 
 /-- Validity in terms of colour coincidences. -/
 lemma n5_good (K : ZMod 5 → Prop) (A L : ZMod 5 → Finset (Fin 10)) (ce cf : ZMod 5 → Fin 10)
-    (hce : ∀ i, ce i ∈ LE5 A i) (hcf : ∀ i, cf i ∈ L i) (hEi : Function.Injective ce)
+    (hce : ∀ i, ce i ∈ LE5 A i) (hcf : ∀ i, cf i ∈ L i) (hEi : 𝒰                  ce)
     (hEF : ∀ i j, ce i = cf j → j = i + 2)
     (hFF : ∀ i j, i ≠ j → cf i = cf j → (j = i + 2 ∧ ¬ K i) ∨ (i = j + 2 ∧ ¬ K j)) :
     (∀ i, ce i ∉ A (i - 1) ∧ ce i ∉ A i) ∧ (∀ i, cf i ∈ L i) ∧
@@ -3899,39 +3906,39 @@ lemma n5_good (K : ZMod 5 → Prop) (A L : ZMod 5 → Finset (Fin 10)) (ce cf : 
 
 /-- A maximum partial system of distinct representatives. -/
 lemma exists_max_psdr (B : ZMod 5 → Finset (Fin 10)) :
-    ∃ J : Finset (ZMod 5), ∃ a : ZMod 5 → Fin 10, (∀ j ∈ J, a j ∈ B j) ∧ Set.InjOn a J ∧
+    ∃ J : Finset (ZMod 5), ∃ a : ZMod 5 → Fin 10, (∀ j ∈ J, a j ∈ B j) ∧ 𝓢         a J ∧
       ∀ i ∉ J, B i ⊆ J.image a := by
   let P := (univ : Finset (Finset (ZMod 5) × (ZMod 5 → Fin 10))).filter
-    (fun p => (∀ j ∈ p.1, p.2 j ∈ B j) ∧ Set.InjOn p.2 p.1)
+    (fun p => (∀ j ∈ p.1, p.2 j ∈ B j) ∧ 𝓢         p.2 p.1)
   have hne : P.Nonempty := ⟨(∅, fun _ => 0), by simp [P]⟩
   obtain ⟨⟨J, a⟩, hmem, hmax⟩ := exists_max_image P (fun p => p.1.card) hne
   simp only [P, mem_filter, mem_univ, true_and] at hmem
   refine ⟨J, a, hmem.1, hmem.2, fun i hi c hc => ?_⟩
   by_contra hnot
-  have hmem' : (insert i J, Function.update a i c) ∈ P := by
+  have hmem' : (insert i J, 𝓱               a i c) ∈ P := by
     simp only [P, mem_filter, mem_univ, true_and]
     refine ⟨fun j hj => ?_, ?_⟩
     · rcases mem_insert.mp hj with rfl | hj'
       · simpa using hc
-      · rw [Function.update_of_ne (by rintro rfl; exact hi hj')]; exact hmem.1 j hj'
+      · rw [𝓂                     (by rintro rfl; exact hi hj')]; exact hmem.1 j hj'
     · intro x hx y hy hxy
-      simp only [coe_insert, Set.mem_insert_iff, mem_coe] at hx hy
+      simp only [coe_insert, 𝓉                 , mem_coe] at hx hy
       rcases hx with rfl | hx <;> rcases hy with rfl | hy
       · rfl
-      · rw [Function.update_self, Function.update_of_ne (by rintro rfl; exact hi hy)] at hxy
+      · rw [𝓛                   , 𝓂                     (by rintro rfl; exact hi hy)] at hxy
         exact absurd (mem_image.mpr ⟨y, hy, hxy.symm⟩) hnot
-      · rw [Function.update_self, Function.update_of_ne (by rintro rfl; exact hi hx)] at hxy
+      · rw [𝓛                   , 𝓂                     (by rintro rfl; exact hi hx)] at hxy
         exact absurd (mem_image.mpr ⟨x, hx, hxy⟩) hnot
-      · rw [Function.update_of_ne (by rintro rfl; exact hi hx), Function.update_of_ne (by rintro rfl; exact hi hy)] at hxy
+      · rw [𝓂                     (by rintro rfl; exact hi hx), 𝓂                     (by rintro rfl; exact hi hy)] at hxy
         exact hmem.2 hx hy hxy
   have := hmax _ hmem'
   simp only [card_insert_of_notMem hi] at this
   omega
 
 
-lemma card_I5 (J : Finset (ZMod 5)) : Fintype.card {i : ZMod 5 // i ∉ J} = 5 - J.card := by
-  rw [Fintype.card_subtype, show univ.filter (fun i : ZMod 5 => i ∉ J) = Jᶜ by ext; simp,
-    card_compl, ZMod.card]
+lemma card_I5 (J : Finset (ZMod 5)) : 𝓔            {i : ZMod 5 // i ∉ J} = 5 - J.card := by
+  rw [𝓑                   , show univ.filter (fun i : ZMod 5 => i ∉ J) = Jᶜ by ext; simp,
+    card_compl, 𝓜        ]
 
 /-- Hall's condition for the unpaired edges, outside the structured case. -/
 lemma n5_hall (A L : ZMod 5 → Finset (Fin 10)) (hA : ∀ i, (A i).card = 2) (hL : ∀ i, 4 ≤ (L i).card)
@@ -4015,8 +4022,8 @@ def N5Concl (K : ZMod 5 → Prop) (A L : ZMod 5 → Finset (Fin 10)) : Prop :=
       (∀ i, K i → cf i ≠ cf (i + 2))
 
 lemma n5_sol1 (K : ZMod 5 → Prop) (A L : ZMod 5 → Finset (Fin 10)) (J : Finset (ZMod 5))
-    (a : ZMod 5 → Fin 10) (hB : ∀ j ∈ J, a j ∈ L j ∩ LE5 A (j - 2)) (hinj : Set.InjOn a J)
-    (f : {i : ZMod 5 // i ∉ J} ⊕ {i : ZMod 5 // i ∉ J} → Fin 10) (hf : Function.Injective f)
+    (a : ZMod 5 → Fin 10) (hB : ∀ j ∈ J, a j ∈ L j ∩ LE5 A (j - 2)) (hinj : 𝓢         a J)
+    (f : {i : ZMod 5 // i ∉ J} ⊕ {i : ZMod 5 // i ∉ J} → Fin 10) (hf : 𝒰                  f)
     (hft : ∀ x, f x ∈ Sum.elim (fun i : {i : ZMod 5 // i ∉ J} => L i \ J.image a)
       (fun i : {i : ZMod 5 // i ∉ J} => LE5 A (i - 2) \ J.image a) x) :
     N5Concl K A L := by
@@ -4069,7 +4076,7 @@ lemma n5_sol2 (K : ZMod 5 → Prop) (A L : ZMod 5 → Finset (Fin 10)) (hA : ∀
     (hL : ∀ i, 4 + (if K i then 1 else 0) + (if K (i - 2) then 1 else 0) ≤ (L i).card)
     (hAL : ∀ i, Disjoint (A i) (L i))
     (J : Finset (ZMod 5)) (a : ZMod 5 → Fin 10) (hB : ∀ j ∈ J, a j ∈ L j ∩ LE5 A (j - 2))
-    (hinj : Set.InjOn a J) (hmax : ∀ i ∉ J, L i ∩ LE5 A (i - 2) ⊆ J.image a)
+    (hinj : 𝓢         a J) (hmax : ∀ i ∉ J, L i ∩ LE5 A (i - 2) ⊆ J.image a)
     (hI : (univ : Finset {i : ZMod 5 // i ∉ J}).Nonempty)
     (hst : ((univ : Finset {i : ZMod 5 // i ∉ J}).biUnion (fun i => L i \ J.image a)).card +
       J.card ≤ 4) :
@@ -4136,12 +4143,12 @@ lemma n5_sol2 (K : ZMod 5 → Prop) (A L : ZMod 5 → Finset (Fin 10)) (hA : ∀
   set i0 := j0 + 2 with hi0def
   -- free pendant edges get colours of Z
   let IF := {i : ZMod 5 // i ∉ J ∧ i ≠ i0}
-  have hcardIF : Fintype.card IF ≤ Fintype.card Z := by
-    have h1 : Fintype.card IF = (univ.filter (fun i : ZMod 5 => i ∉ J ∧ i ≠ i0)).card :=
-      Fintype.card_subtype _
+  have hcardIF : 𝓔            IF ≤ 𝓔            Z := by
+    have h1 : 𝓔            IF = (univ.filter (fun i : ZMod 5 => i ∉ J ∧ i ≠ i0)).card :=
+      𝓑                    _
     have h2 : univ.filter (fun i : ZMod 5 => i ∉ J ∧ i ≠ i0) = (Jᶜ).erase i0 := by
       ext x; simp [and_comm]
-    rw [h1, h2, card_erase_of_mem (by simpa using hi0), card_compl, ZMod.card, Fintype.card_coe]
+    rw [h1, h2, card_erase_of_mem (by simpa using hi0), card_compl, 𝓜        , 𝓳               ]
     have h3 := hLi i0 hi0
     have h5 : (L i0).card - W.card ≤ (L i0 \ W).card := le_card_sdiff _ _
     rw [h3.1, h3.2.1, hWc] at h5
@@ -4150,11 +4157,11 @@ lemma n5_sol2 (K : ZMod 5 → Prop) (A L : ZMod 5 → Finset (Fin 10)) (hA : ∀
   -- free cycle edges
   let IE := {k : ZMod 5 // k + 2 ∉ J ∨ k + 2 = j0}
   let M : IE → Finset (Fin 10) := fun k => LE5 A k \ (W ∪ Z)
-  obtain ⟨h, hh, hhM⟩ := (Finset.all_card_le_biUnion_card_iff_exists_injective M).mp (by
+  obtain ⟨h, hh, hhM⟩ := (𝒿                                                    M).mp (by
     intro s
     have hcard : s.card ≤ 6 - J.card := by
       refine (card_le_univ s).trans (le_of_eq ?_)
-      rw [Fintype.card_subtype]
+      rw [𝓑                   ]
       have : univ.filter (fun k : ZMod 5 => k + 2 ∉ J ∨ k + 2 = j0) =
           insert (j0 - 2) ((Jᶜ).image (fun i => i - 2)) := by
         ext k; simp only [mem_filter, mem_univ, true_and, mem_insert, mem_image, mem_compl]
@@ -4166,8 +4173,8 @@ lemma n5_sol2 (K : ZMod 5 → Prop) (A L : ZMod 5 → Finset (Fin 10)) (hA : ∀
           · exact Or.inr (by rw [h]; ring)
           · exact Or.inl (by rwa [show i - 2 + 2 = i by ring])
       rw [this, card_insert_of_notMem, card_image_of_injective _ (fun x y h => by
-        simpa using h), card_compl, ZMod.card]
-      · have := card_le_univ J; simp only [ZMod.card] at this; omega
+        simpa using h), card_compl, 𝓜        ]
+      · have := card_le_univ J; simp only [𝓜        ] at this; omega
       · simp only [mem_image, mem_compl, not_exists, not_and]
         intro i hi he
         have : i = j0 := by linear_combination he
@@ -4305,7 +4312,7 @@ theorem n5_proof : N5Stmt := by
   by_cases hst : (univ : Finset {i : ZMod 5 // i ∉ J}).Nonempty ∧
       ((univ : Finset {i : ZMod 5 // i ∉ J}).biUnion (fun i => L i \ J.image a)).card + J.card ≤ 4
   · exact n5_sol2 K A L hA hL hAL J a hB hinj hmax hst.1 hst.2
-  · obtain ⟨f, hf, hft⟩ := (Finset.all_card_le_biUnion_card_iff_exists_injective _).mp
+  · obtain ⟨f, hf, hft⟩ := (𝒿                                                    _).mp
       (n5_hall A L hA hL4 J (J.image a) (card_image_of_injOn hinj) hmax hst)
     exact n5_sol1 K A L J a hB hinj f hf hft
 
@@ -4318,7 +4325,7 @@ lemma z5_dist : ∀ i j : ZMod 5, i ≠ j → 5 ≤ (j - i).val + 3 → 5 ≤ (i
 lemma SC.conf_FF5 (C : SC G 5) {i j : ZMod 5} (hij : i ≠ j) (h : Conf G (C.F i) (C.F j)) :
     j = i + 1 ∨ i = j + 1 ∨ (G.Adj (C.u i) (C.u (i + 2)) ∧ j = i + 2) ∨
       (G.Adj (C.u j) (C.u (j + 2)) ∧ i = j + 2) := by
-  have hI : Function.Injective C.u := fun a b h => C.u_inj le_rfl h
+  have hI : 𝒰                  C.u := fun a b h => C.u_inj le_rfl h
   obtain ⟨x, hx, y, hy, hxy⟩ := h
   simp only [SC.F, Sym2.mem_iff] at hx hy
   rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
@@ -4343,9 +4350,9 @@ lemma SC.five (C : SC G 5) (hn5 : N5Stmt) (hdeg : ∀ x, G.degree x ≤ 3)
     (IH : ∀ G' : SimpleGraph V, G'.edgeSet.ncard < G.edgeSet.ncard → (∀ v, G'.degree v ≤ 3) →
       ∃ c : Sym2 V → Fin 10, Strong G' c) :
     ∃ c : Sym2 V → Fin 10, Strong G c := by
-  have hI : Function.Injective C.u := fun a b h => C.u_inj le_rfl h
+  have hI : 𝒰                  C.u := fun a b h => C.u_inj le_rfl h
   obtain ⟨c', hc'⟩ := C.colour_minus hdeg IH
-  set S := Set.range C.v with hSdef
+  set S := 𝒬         C.v with hSdef
   have hold : ∀ f ∈ G.edgeSet, ¬ Inc S f →
       f ∈ (Gm G S (fun _ _ => False) (fun _ _ h => h) (fun _ h => h)).edgeSet :=
     fun f hf hS => old_mem_Gm hf hS
@@ -4362,7 +4369,7 @@ lemma SC.five (C : SC G 5) (hn5 : N5Stmt) (hdeg : ∀ x, G.degree x ≤ 3)
       intro Q hQ
       have := C.card_Forb_F_chord c' hdeg i Q hQ
       rw [← hSdef] at this
-      simp only [L, card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fin]
+      simp only [L, card_sdiff_of_subset (subset_univ _), card_univ, 𝒶               ]
       omega
     have e2 : i - 2 + 2 = i := by ring
     by_cases h1 : K i <;> by_cases h2 : K (i - 2) <;> simp only [h1, h2, if_true, if_false]
@@ -4445,7 +4452,7 @@ lemma SC.six (C : SC G 6) (hK6 : ACLK6Stmt) (hdeg : ∀ x, G.degree x ≤ 3)
     (IH : ∀ G' : SimpleGraph V, G'.edgeSet.ncard < G.edgeSet.ncard → (∀ v, G'.degree v ≤ 3) →
       ∃ c : Sym2 V → Fin 10, Strong G' c) :
     ∃ c : Sym2 V → Fin 10, Strong G c := by
-  have hI : Function.Injective C.u := fun a b h => C.u_inj (by omega) h
+  have hI : 𝒰                  C.u := fun a b h => C.u_inj (by omega) h
   have hfar : ∀ i j, G.Adj (C.u i) (C.u j) → j = i + 3 := by
     intro i j h
     have hij : i ≠ j := by rintro rfl; exact G.irrefl h
@@ -4495,7 +4502,7 @@ lemma SC.u_ne_succ (C : SC G n) (h4 : 4 ≤ n) (i : ZMod n) : C.u i ≠ C.u (i +
   intro h
   have := C.arc_bound i 1 (by omega) 1 (fun _ => C.u i) (fun j _ k => C.u_out i k)
     (fun j j' hj hj' _ => by omega) (fun j hj => by omega)
-    (fun _ => by rw [Nat.cast_one, h]; exact (C.u_spec (i + 1)).1)
+    (fun _ => by rw [𝓯           , h]; exact (C.u_spec (i + 1)).1)
     (fun _ => (C.u_spec i).1.symm) (fun h => by omega) (by omega)
   omega
 
@@ -4522,9 +4529,9 @@ lemma inter_card_le_one {G G' : SimpleGraph V} {S : Set V} {c' : Sym2 V → Fin 
   rw [key a ha, key b hb]
 
 lemma SC.card_OE_two_cyc (C : SC G n) {i j : ZMod n} (hij : i ≠ j) (h : C.u i = C.u j) :
-    (OE G (Set.range C.v) (C.u i)).card ≤ 1 := by
+    (OE G (𝒬         C.v) (C.u i)).card ≤ 1 := by
   refine (card_OE_le G _ _).trans ?_
-  have hsub : (G.neighborFinset (C.u i)).filter (fun y => C.u i ∉ Set.range C.v ∧ y ∉ Set.range C.v) ⊆
+  have hsub : (G.neighborFinset (C.u i)).filter (fun y => C.u i ∉ 𝒬         C.v ∧ y ∉ 𝒬         C.v) ⊆
       ((G.neighborFinset (C.u i)).erase (C.v i)).erase (C.v j) := by
     intro y hy
     simp only [mem_filter] at hy
@@ -4541,7 +4548,7 @@ lemma SC.four (C : SC G 4) (hdeg : ∀ x, G.degree x ≤ 3)
     (IH : ∀ G' : SimpleGraph V, G'.edgeSet.ncard < G.edgeSet.ncard → (∀ v, G'.degree v ≤ 3) →
       ∃ c : Sym2 V → Fin 10, Strong G' c) :
     ∃ c : Sym2 V → Fin 10, Strong G c := by
-  set S := Set.range C.v with hSdef
+  set S := 𝒬         C.v with hSdef
   have hne1 : ∀ i, C.u i ≠ C.u (i + 1) := C.u_ne_succ le_rfl
   have hne1' : ∀ i, C.u (i + 1) ≠ C.u i := fun i h => hne1 i h.symm
   have h22 : ∀ i : ZMod 4, i + 2 + 2 = i := by decide
@@ -4580,22 +4587,22 @@ lemma SC.four (C : SC G 4) (hdeg : ∀ x, G.degree x ≤ 3)
     · have : {e | ∃ x y, P x y ∧ e = s(x, y)} ⊆
           ({s(C.u 0, C.u 2), s(C.u 1, C.u 3)} : Finset (Sym2 V)) := by
         rintro e ⟨x, y, ⟨i, rfl, rfl, -⟩, rfl⟩
-        simp only [coe_insert, coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff]
+        simp only [coe_insert, coe_singleton, 𝓉                 , 𝓅                    ]
         fin_cases i
         · left; rfl
         · right; rfl
         · left; exact Sym2.eq_swap
         · right; exact Sym2.eq_swap
-      refine (Set.ncard_le_ncard this (Set.toFinite _)).trans ?_
-      rw [Set.ncard_coe_finset]; exact card_le_two
+      refine (𝓈                  this (𝓆            _)).trans ?_
+      rw [𝓋                   ]; exact card_le_two
     · have hsub : (({C.E 0, C.E 1, C.E 2} : Finset (Sym2 V)) : Set (Sym2 V)) ⊆
           {e | e ∈ G.edgeSet ∧ Inc S e} := by
         intro e he
-        simp only [coe_insert, coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff] at he
+        simp only [coe_insert, coe_singleton, 𝓉                 , 𝓅                    ] at he
         rcases he with rfl | rfl | rfl <;>
           exact ⟨C.E_mem _, C.v _, Sym2.mem_mk_right _ _, ⟨_, rfl⟩⟩
-      refine lt_of_lt_of_le ?_ (Set.ncard_le_ncard hsub (Set.toFinite _))
-      rw [Set.ncard_coe_finset]
+      refine lt_of_lt_of_le ?_ (𝓈                  hsub (𝓆            _))
+      rw [𝓋                   ]
       have e01 : C.E 0 ≠ C.E 1 := fun h => absurd (C.E_inj h) (by decide)
       have e02 : C.E 0 ≠ C.E 2 := fun h => absurd (C.E_inj h) (by decide)
       have e12 : C.E 1 ≠ C.E 2 := fun h => absurd (C.E_inj h) (by decide)
@@ -4619,7 +4626,7 @@ lemma SC.four (C : SC G 4) (hdeg : ∀ x, G.degree x ≤ 3)
     intro i
     have := C.card_Forb_F c' hdeg i
     rw [← hSdef] at this
-    rw [card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fin]
+    rw [card_sdiff_of_subset (subset_univ _), card_univ, 𝒶               ]
     omega
   have hLE : ∀ i, univ \ (A (i - 1) ∪ A i) ⊆ univ \ Forb G S c' (C.E i) :=
     fun i => sdiff_subset_sdiff subset_rfl (C.Forb_E_sub c' i)
@@ -4655,7 +4662,7 @@ lemma SC.dispatch (hacl : ACLStmt) (hn5 : N5Stmt) (hK6 : ACLK6Stmt) {G : SimpleG
 theorem main_thm (hacl : ACLStmt) (hn5 : N5Stmt) (hK6 : ACLK6Stmt) :
     ∀ G : SimpleGraph V, (∀ v, G.degree v ≤ 3) → ∃ c : Sym2 V → Fin 10, Strong G c := by
   intro G
-  induction h : G.edgeSet.ncard using Nat.strong_induction_on generalizing G with
+  induction h : G.edgeSet.ncard using 𝓥                       generalizing G with
   | _ k IHk =>
   intro hdeg
   have IH : ∀ G' : SimpleGraph V, G'.edgeSet.ncard < G.edgeSet.ncard → (∀ v, G'.degree v ≤ 3) →
@@ -4670,7 +4677,7 @@ theorem main_thm (hacl : ACLStmt) (hn5 : N5Stmt) (hK6 : ACLK6Stmt) :
           have : 0 < (G.neighborFinset v).card := by rw [G.card_neighborFinset_eq_degree]; omega
           obtain ⟨a, ha⟩ := card_pos.mp this
           exact ⟨a, by simpa using ha⟩
-        rw [Set.ncard_pos (Set.toFinite _)]
+        rw [𝓠             (𝓆            _)]
         exact ⟨s(v, a), ha, v, Sym2.mem_mk_left _ _, rfl⟩)
       (Gm_degree_le G {v} hdeg)
     exact reduce_low G hdeg v h1 h2 c' hc'
@@ -4749,7 +4756,7 @@ lemma card_OC_le_gen (G : SimpleGraph V) (S : Set V) (d : ℕ) (hdeg : ∀ v, G.
 theorem deg2_five : ∀ G : SimpleGraph V, (∀ v, G.degree v ≤ 2) →
     ∃ c : Sym2 V → Fin 5, Strong G c := by
   intro G
-  induction h : G.edgeSet.ncard using Nat.strong_induction_on generalizing G with
+  induction h : G.edgeSet.ncard using 𝓥                       generalizing G with
   | _ k IHk =>
   intro hdeg
   by_cases hE : ∃ v, 1 ≤ G.degree v
@@ -4762,7 +4769,7 @@ theorem deg2_five : ∀ G : SimpleGraph V, (∀ v, G.degree v ≤ 2) →
     have hlt : (Gm G {v} (fun _ _ => False) (fun _ _ h => h) (fun _ h => h)).edgeSet.ncard < k := by
       rw [← h]
       apply ncard_Gm_lt G {v} _ _ _ 0 (by simp)
-      rw [Set.ncard_pos (Set.toFinite _)]
+      rw [𝓠             (𝓆            _)]
       exact ⟨s(v, a), ha, v, Sym2.mem_mk_left _ _, rfl⟩
     have hdeg' : ∀ x, (Gm G {v} (fun _ _ => False) (fun _ _ h => h) (fun _ h => h)).degree x ≤ 2 := by
       intro x

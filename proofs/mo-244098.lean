@@ -1,4 +1,17 @@
 import OMAStatements.S_mo_244098
+open Complex renaming exp → 𝒱,continuous_ofReal → 𝒵,norm_cpow_eq_rpow_re_of_pos → 𝒻,norm_real → 𝒾,continuous_re → 𝓅,ofReal_re → 𝓆,norm_exp_ofReal → 𝓊,dist_eq → 𝓑,ofReal_sub → 𝓖,natCast_re → 𝓗,sub_re → 𝓥,ofReal_pow → 𝓯,ofReal_mul → 𝓰,add_re → 𝓽,continuous_exp → 𝔈,abs_re_le_norm → 𝔉,ofReal_cpow → 𝔐,ofReal_exp → 𝔒,cpow_add → 𝔗,log → 𝔣,slitPlane → 𝕕,reCLM_apply → 𝕖,reCLM → 𝕗,one_re → 𝕘,ofReal_natCast → 𝕙,ofReal_log → 𝕚,ofReal_inv → 𝕛,ofReal_injective → 𝕜,hasSum_taylorSeries_on_ball → 𝕝,hasDerivAt_exp → 𝕞,differentiableOn_dslope → 𝕟,cpow_one → 𝕠,cpow_natCast → 𝕡
+open ENNReal renaming ofReal → 𝓌,ofReal_tsum_of_nonneg → 𝓺,ofReal_lt_top → 𝕔
+open Filter renaming Tendsto → 𝔀
+open Filter.Eventually renaming of_forall → 𝒰
+open Finset renaming mem_filter → 𝒿,mem_univ → 𝓂,sum_congr → 𝓐,sum_mul → 𝓘,sum_cons → 𝓠,univ → 𝓨,sum_eq_single → 𝓪,le_sup → 𝓮,mul_sum → 𝓿,mem_image_of_mem → 𝔇,sum_add_distrib → 𝔍,cons_induction → 𝔎,sum_eq_zero → 𝔔,sum_nonneg → 𝔖,smul_sum → 𝔚,max'_mem → 𝔛,le_max' → 𝔡,range → 𝔢,sup_mono → 𝕢,sup_le_iff → 𝕣,sup_le → 𝕤,sum_subset → 𝕥,sum_le_sum → 𝕦,sum_filter → 𝕧,sum_const → 𝕨,single_le_sum → 𝕩,prod_pow_eq_pow_sum → 𝕪,prod_le_prod → 𝕫,mem_union_right → 𝕬,mem_union_left → 𝕭,mem_range → 𝕮,mem_biUnion → 𝕯,filter_subset → 𝕰,card_univ → 𝕱
+open Function renaming update → 𝒪,Injective → 𝒽,update_of_ne → 𝓜,Surjective → 𝓩,comp_def → 𝔑,update_self → 𝕏,update_eq_self → 𝕐,injective_id → 𝕒
+open MeasureTheory renaming integral_finsetSum → 𝓦,integral_const_mul → 𝓧,ofReal_integral_eq_lintegral_ofReal → 𝔥,lintegral_tsum → 𝔦,integral_zero → 𝔧,integral_prod_symm → 𝔨,integral_mono → 𝔩,integral_congr_ae → 𝔪,hasFiniteIntegral_iff_ofReal → 𝔫
+open MvPolynomial renaming eval → 𝒜,pderiv → 𝒞,map → 𝒢,X → 𝒥,C → 𝒦,totalDegree_mul → 𝒲,mem_restrictTotalDegree → 𝒴,pderiv_mul → 𝒷,continuous_eval → 𝒹,monomial → 𝓁,smul_eq_C_mul → 𝓃,restrictTotalDegree → 𝓉,pderiv_C → 𝓋,totalDegree_add → 𝓎,induction_on → 𝓒,totalDegree → 𝓓,notMem_support_iff → 𝓫,mem_support_iff → 𝓲,totalDegree_X → 𝓵,pderiv_X_self → 𝓶,coeff_pderiv → 𝓸,pderiv_X → 𝓾,map_map → 𝔂,totalDegree_pow → 𝔬,totalDegree_finsetSum → 𝔭,totalDegree_C → 𝔮,support_map_subset → 𝔯,restrictTotalDegree_le_restrictDegree → 𝔰,restrictDegree → 𝔱,pderiv_pow → 𝔲,pderiv_map → 𝔳,map_monomial → 𝔴,map_injective → 𝔵,map_C → 𝔶,coeff_sum → 𝔷,coeff_monomial → 𝔸,coeff_C_mul → 𝔹,basisRestrictSupport → 𝔾
+open Nat renaming cast_add → 𝓙,cast_ne_zero → 𝓼,factorial_ne_zero → 𝔓,add_sub_cancel' → 𝔙,lt_succ_of_le → 𝔜,le_of_succ_le → 𝔞,le_of_lt_succ → 𝔟,cast_succ → 𝔤
+open Polynomial renaming C → 𝒩,aeval → 𝒬,aeval_def → 𝓇,X → 𝓈,eval_sub → 𝓢,eval_X → 𝓬,eval_C → 𝓭,differentiableAt → 𝓷,evalRingHom → 𝔁,mapRingHom → 𝔃,eval_pow → 𝔄,eval_mul → 𝔅,zero_comp → 𝕀,sub_comp → 𝕁,map_ne_zero → 𝕂,exists_eq_pow_rootMultiplicity_mul_and_not_dvd → 𝕃,eval_comp → 𝕄,dvd_iff_isRoot → 𝕆,comp_assoc → 𝕊,comp_X → 𝕌,X_comp → 𝕍,C_comp → 𝕎
+open Real renaming exp → 𝒯,log → 𝒳,exp_nonneg → 𝒶,rpow_nonneg → 𝒸,norm_eq_abs → 𝓀,rpow_le_rpow_of_exponent_le → 𝓍,norm_of_nonneg → 𝓔,rpow_natCast → 𝓚,log_nonneg → 𝓣,continuous_exp → 𝓱,rpow_add → 𝓳,rpow_le_rpow → 𝓹,rpow_mul → 𝔊,rpow_def_of_pos → 𝕲,mul_rpow → 𝕳,log_le_rpow_div → 𝕴,exp_le_one_iff → 𝕵
+open Set renaming indicator → 𝓴,mem_ofPred_eq → 𝓻,range → 𝔏
+
 
 open scoped BigOperators
 
@@ -49,10 +62,10 @@ lemma pow_comm_apply {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
   LinearMap.congr_fun ((Commute.pow_left h k).eq) u
 
 lemma end_pow_injective {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
-    {T : M →ₗ[K] M} (hT : Function.Injective T) : ∀ k : ℕ, Function.Injective (T ^ k) := by
+    {T : M →ₗ[K] M} (hT : 𝒽                  T) : ∀ k : ℕ, 𝒽                  (T ^ k) := by
   intro k
   induction k with
-  | zero => exact Function.injective_id
+  | zero => exact 𝕒                    
   | succ k ih =>
     intro a b hab
     rw [end_pow_succ_apply, end_pow_succ_apply] at hab
@@ -153,11 +166,11 @@ lemma holonomic_zero_finite {K M : Type*} [Field K] [AddCommGroup M] [Module K M
   have hmono' : Monotone F := filtration_mono hmono
   have hbdd : ∀ k, Module.finrank K (F k) ≤ C := by
     intro k; simpa using hrank k
-  have hS : (Set.range (fun k => Module.finrank K (F k))).Nonempty := ⟨_, 0, rfl⟩
-  have hB : BddAbove (Set.range (fun k => Module.finrank K (F k))) :=
+  have hS : (𝔏         (fun k => Module.finrank K (F k))).Nonempty := ⟨_, 0, rfl⟩
+  have hB : BddAbove (𝔏         (fun k => Module.finrank K (F k))) :=
     ⟨C, by rintro _ ⟨k, rfl⟩; exact hbdd k⟩
-  let m := sSup (Set.range (fun k => Module.finrank K (F k)))
-  have hm_mem : m ∈ Set.range (fun k => Module.finrank K (F k)) := Nat.sSup_mem hS hB
+  let m := sSup (𝔏         (fun k => Module.finrank K (F k)))
+  have hm_mem : m ∈ 𝔏         (fun k => Module.finrank K (F k)) := Nat.sSup_mem hS hB
   rcases hm_mem with ⟨k0, hk0⟩
   dsimp only at hk0
   have hmax : ∀ k, Module.finrank K (F k) ≤ m := fun k => le_csSup hB ⟨k, rfl⟩
@@ -403,14 +416,14 @@ lemma xTorsion_le_range_X {n : ℕ} {K M : Type*} [Field K] [CharZero K]
     have hdiag := (X_pow_D_pow_of_X_eq_zero hdx hu).1 r
     have hcoeff_ne : ((-1 : K) ^ r * (r.factorial : K)) ≠ 0 := by
       apply mul_ne_zero (pow_ne_zero r (by norm_num))
-      exact Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero r)
+      exact 𝓼.mpr                (𝔓                     r)
     let c : K := ((-1 : K) ^ r * (r.factorial : K))⁻¹
     let t1 : M := t - c • (d ^ r) u
     have ht1 : (x ^ r) t1 = 0 := by
       change (x ^ r) (t - c • (d ^ r) u) = 0
       rw [map_sub, map_smul, hdiag, smul_smul, inv_mul_cancel₀ hcoeff_ne, one_smul, sub_self]
     rcases ih ht1 with ⟨s1, hs1⟩
-    have hr1_ne : (((r + 1 : ℕ) : K)) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero r)
+    have hr1_ne : (((r + 1 : ℕ) : K)) ≠ 0 := 𝓼.mpr                (Nat.succ_ne_zero r)
     have hstep : x ((-(((r + 1 : ℕ) : K)⁻¹)) • (d ^ (r + 1)) u) = (d ^ r) u := by
       rw [map_smul, comm_X_D_pow hdx r u, hu, map_zero, zero_sub, smul_neg, neg_smul, neg_neg,
         smul_smul, inv_mul_cancel₀ hr1_ne, one_smul]
@@ -421,7 +434,7 @@ lemma xTorsion_le_range_X {n : ℕ} {K M : Type*} [Field K] [CharZero K]
 
 /-- Explicit localization setoid of an x-torsion-free module at injective x. -/
 def locSetoid {K N : Type*} [Field K] [AddCommGroup N] [Module K N]
-    (x : N →ₗ[K] N) (hx : Function.Injective x) : Setoid (ℕ × N) where
+    (x : N →ₗ[K] N) (hx : 𝒽                  x) : Setoid (ℕ × N) where
   r p q := (x ^ q.1) p.2 = (x ^ p.1) q.2
   iseqv := {
     refl := fun _ => rfl
@@ -460,7 +473,7 @@ then N / range (W.X last) with the induced WeylMod n action is holonomic. -/
 lemma isHolonomic_quotient_X_last_of_injective {n : ℕ} {K N : Type*} [Field K] [CharZero K]
     [AddCommGroup N] [Module K N]
     (W : WeylMod (n + 1) K N) (hW : IsHolonomic W)
-    (hx : Function.Injective (W.X (Fin.last n))) :
+    (hx : 𝒽                  (W.X (Fin.last n))) :
     IsHolonomic (W.init.quotient (LinearMap.range (W.X (Fin.last n)))
       (range_X_last_stable_X W) (range_X_last_stable_D W)) := by
   let x := W.X (Fin.last n)
@@ -610,13 +623,13 @@ lemma isHolonomic_quotient_X_last_of_injective {n : ℕ} {K N : Type*} [Field K]
         rw [map_sub, map_smul, end_pow_succ_apply, end_pow_succ_apply, hcomm_X (Fin.last n) s (d a)]
         have hs := congr_arg x (hD_pow s a)
         rw [map_add, map_smul] at hs
-        rw [hs, Nat.cast_add, add_smul]; abel
+        rw [hs, 𝓙           , add_smul]; abel
       have hR : (x ^ (r + 1)) (x (d b) - (s : K) • b) =
           x (x (d ((x ^ r) b))) - ((s + r : ℕ) : K) • x ((x ^ r) b) := by
         rw [map_sub, map_smul, end_pow_succ_apply, end_pow_succ_apply, hcomm_X (Fin.last n) r (d b)]
         have hr := congr_arg x (hD_pow r b)
         rw [map_add, map_smul] at hr
-        rw [hr, Nat.cast_add, add_smul]; abel
+        rw [hr, 𝓙           , add_smul]; abel
       rw [hL, hR, h, add_comm r s])
     map_add' := fun u v => Quotient.inductionOn₂ u v fun ⟨r, a⟩ ⟨s, b⟩ => Quotient.sound (by
       change (x ^ ((r + 1) + (s + 1))) (x (d ((x ^ s) a + (x ^ r) b)) - ((r + s : ℕ) : K) •
@@ -626,7 +639,7 @@ lemma isHolonomic_quotient_X_last_of_injective {n : ℕ} {K N : Type*} [Field K]
       have hexp : (r + 1) + (s + 1) = (r + s + 1) + 1 := by omega
       rw [hexp, end_pow_add_apply]
       congr 1
-      simp only [pow_one, map_add, map_sub, map_smul, hD_pow, Nat.cast_add, add_smul]
+      simp only [pow_one, map_add, map_sub, map_smul, hD_pow, 𝓙           , add_smul]
       rw [end_pow_succ_apply, end_pow_succ_apply, end_pow_succ_apply, end_pow_succ_apply,
         hcomm_X (Fin.last n) s (d a), hcomm_X (Fin.last n) r (d b)]
       simp only [smul_add, x]
@@ -881,26 +894,26 @@ lemma isHolonomic_quotient_X_last_of_injective {n : ℕ} {K N : Type*} [Field K]
           have h1 : (dQ ^ (j : ℕ)) (u j).1.1 ∈ FQ (m + (j : ℕ)) :=
             map_pow_le dQ (hFDQ (Fin.last n)) j m ⟨(u j).1.1, (u j).2, rfl⟩
           exact hmonoQ' (by omega) h1⟩
-        map_add' := fun u v => Subtype.ext (by simp [map_add, Finset.sum_add_distrib])
-        map_smul' := fun c u => Subtype.ext (by simp [map_smul, Finset.smul_sum])
+        map_add' := fun u v => Subtype.ext (by simp [map_add, 𝔍                     ])
+        map_smul' := fun c u => Subtype.ext (by simp [map_smul, 𝔚              ])
       }
-      have hΨ_inj : Function.Injective Ψ := by
+      have hΨ_inj : 𝒽                  Ψ := by
         classical
         rw [injective_iff_map_eq_zero]
         intro u hu
         by_contra hne
         have hne' : ∃ j : Fin (m + 1), u j ≠ 0 := by
           by_contra hall; push Not at hall; exact hne (funext hall)
-        let S : Finset (Fin (m + 1)) := Finset.univ.filter (fun j => u j ≠ 0)
+        let S : Finset (Fin (m + 1)) := 𝓨.filter           (fun j => u j ≠ 0)
         have hS : S.Nonempty := by
-          rcases hne' with ⟨j, hj⟩; exact ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩⟩
+          rcases hne' with ⟨j, hj⟩; exact ⟨j, 𝒿.mpr                 ⟨𝓂               _, hj⟩⟩
         let r := S.max' hS
-        have hr_mem : u r ≠ 0 := (Finset.mem_filter.mp (Finset.max'_mem S hS)).2
+        have hr_mem : u r ≠ 0 := (𝒿.mp                 (𝔛               S hS)).2
         have hr_max : ∀ j : Fin (m + 1), (r : ℕ) < (j : ℕ) → u j = 0 := by
           intro j hj
           by_contra huj
-          have hjS : j ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, huj⟩
-          exact not_le_of_gt hj (Finset.le_max' S j hjS)
+          have hjS : j ∈ S := 𝒿.mpr                 ⟨𝓂               _, huj⟩
+          exact not_le_of_gt hj (𝔡              S j hjS)
         have hsum0 : ∑ j : Fin (m + 1), (dQ ^ (j : ℕ)) (u j).1.1 = 0 := congr_arg Subtype.val hu
         have happ : (xQ ^ (r : ℕ)) (∑ j : Fin (m + 1), (dQ ^ (j : ℕ)) (u j).1.1) = 0 := by
           rw [hsum0, map_zero]
@@ -910,14 +923,14 @@ lemma isHolonomic_quotient_X_last_of_injective {n : ℕ} {K N : Type*} [Field K]
           rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hjr) with hlt | hgt
           · exact (X_pow_D_pow_of_X_eq_zero hdxQ (LinearMap.mem_ker.mp (u j).1.2)).2 r j hlt
           · rw [hr_max j hgt]; simp
-        rw [Finset.sum_eq_single r (fun j _ hjr => hterm j hjr) (by simp)] at happ
+        rw [𝓪                    r (fun j _ hjr => hterm j hjr) (by simp)] at happ
         rw [(X_pow_D_pow_of_X_eq_zero hdxQ (LinearMap.mem_ker.mp (u r).1.2)).1 r] at happ
         have hc_ne : ((-1 : K) ^ (r : ℕ) * ((r : ℕ).factorial : K)) ≠ 0 :=
-          mul_ne_zero (pow_ne_zero _ (by norm_num)) (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))
+          mul_ne_zero (pow_ne_zero _ (by norm_num)) (𝓼.mpr                (𝔓                     _))
         have hur0 : (u r).1.1 = 0 := (smul_eq_zero.mp happ).resolve_left hc_ne
         exact hr_mem (Subtype.ext (Subtype.ext hur0))
       have hle := LinearMap.finrank_le_finrank_of_injective hΨ_inj
-      rw [Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      rw [Module.finrank_pi_fintype, 𝕨               , 𝕱               , Fintype.card_fin,
         smul_eq_mul] at hle
       have hle2 : (m + 1) * Module.finrank K (FQ0 m) ≤
           (m + 1) * (CQ * 2 ^ (n + 1) * (m + 1) ^ n) := by
@@ -963,7 +976,7 @@ lemma isHolonomic_quotient_X_last_of_injective {n : ℕ} {K N : Type*} [Field K]
       change Submodule.Quotient.mk (p := LinearMap.range ι) ⟦(1, x w)⟧ = 0
       rw [Submodule.Quotient.mk_eq_zero]
       exact ⟨w, Quotient.sound (by change (x ^ 1) w = (x ^ 0) (x w); simp)⟩
-  have hsurj : Function.Surjective toQ0_raw := by
+  have hsurj : 𝓩                   toQ0_raw := by
     rintro ⟨q, hq⟩
     obtain ⟨u, rfl⟩ := Submodule.Quotient.mk_surjective (LinearMap.range ι) q
     obtain ⟨⟨r, v⟩, rfl⟩ := Quotient.exists_rep u
@@ -1013,7 +1026,7 @@ lemma isHolonomic_quotient_X_last {n : ℕ} {K M : Type*} [Field K] [CharZero K]
   let Mbar := M ⧸ T
   let Wbar := W.quotient T (xTorsion_map_X W) (xTorsion_map_D W)
   have hWbar : IsHolonomic Wbar := hW.quotient (xTorsion_map_X W) (xTorsion_map_D W)
-  have hxbar : Function.Injective (Wbar.X (Fin.last n)) := by
+  have hxbar : 𝒽                  (Wbar.X (Fin.last n)) := by
     rw [injective_iff_map_eq_zero]
     intro u
     refine Submodule.Quotient.induction_on T u fun v hv => ?_
@@ -1037,7 +1050,7 @@ lemma isHolonomic_quotient_X_last {n : ℕ} {K M : Type*} [Field K] [CharZero K]
       rw [map_sub, hy]; abel
     · rintro ⟨w, rfl⟩
       exact ⟨Submodule.Quotient.mk w, rfl⟩
-  have hsurj : Function.Surjective proj :=
+  have hsurj : 𝓩                   proj :=
     (Submodule.mkQ_surjective _).comp (Submodule.mkQ_surjective _)
   let e : (M ⧸ LinearMap.range x) ≃ₗ[K] (Mbar ⧸ LinearMap.range (Wbar.X (Fin.last n))) :=
     (Submodule.quotEquivOfEq (LinearMap.range x) (LinearMap.ker proj) hker.symm).trans
@@ -1095,7 +1108,7 @@ theorem holonomic_coinv_finite :
       rw [hDi, Submodule.Quotient.mk_eq_zero]
       exact le_iSup (fun j : Fin (n + 1) => LinearMap.range (W.D j)) i.castSucc ⟨v, rfl⟩
     let f2 := Submodule.liftQ (⨆ i : Fin n, LinearMap.range (Wq.D i)) f1 hker1
-    have hf2_surj : Function.Surjective f2 := fun u =>
+    have hf2_surj : 𝓩                   f2 := fun u =>
       Submodule.Quotient.induction_on S_all u fun v =>
         ⟨Submodule.Quotient.mk (Submodule.Quotient.mk v), rfl⟩
     exact Module.Finite.of_surjective f2 hf2_surj
@@ -1105,44 +1118,44 @@ end WeylAlgebra
 section PolyDiffEq
 
 lemma totalDegree_pderiv_le {σ R : Type*} [CommSemiring R] (i : σ) (f : MvPolynomial σ R) :
-    (MvPolynomial.pderiv i f).totalDegree ≤ f.totalDegree := by
-  rw [MvPolynomial.totalDegree, Finset.sup_le_iff]
+    (𝒞                   i f).totalDegree ≤ f.totalDegree := by
+  rw [𝓓                       , 𝕣                ]
   intro d hd
-  have hne : (MvPolynomial.pderiv i f).coeff d ≠ 0 := MvPolynomial.mem_support_iff.mp hd
-  rw [MvPolynomial.coeff_pderiv] at hne
+  have hne : (𝒞                   i f).coeff d ≠ 0 := 𝓲.mp                            hd
+  rw [𝓸                        ] at hne
   have hne' : f.coeff (d + Finsupp.single i 1) ≠ 0 := by
     intro h0; rw [h0] at hne; simp at hne
-  have hmem : d + Finsupp.single i 1 ∈ f.support := MvPolynomial.mem_support_iff.mpr hne'
+  have hmem : d + Finsupp.single i 1 ∈ f.support := 𝓲.mpr                            hne'
   have hle : (d + Finsupp.single i 1).sum (fun _ e => e) ≤ f.totalDegree :=
-    Finset.le_sup (f := fun s : σ →₀ ℕ => s.sum (fun _ e => e)) hmem
+    𝓮             (f := fun s : σ →₀ ℕ => s.sum (fun _ e => e)) hmem
   have hsum : d.sum (fun _ e => e) ≤ (d + Finsupp.single i 1).sum (fun _ e => e) := by
     rw [Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl)]
     exact Nat.le_add_right _ _
   exact hsum.trans hle
 
 lemma restrictTotalDegree_finrank {n : ℕ} (K : Type*) [Field K] (B : ℕ) :
-    Module.finrank K (MvPolynomial.restrictTotalDegree (Fin n) K B) ≤ (B + 1) ^ n := by
+    Module.finrank K (𝓉                                (Fin n) K B) ≤ (B + 1) ^ n := by
   refine (Submodule.finrank_mono
-    (MvPolynomial.restrictTotalDegree_le_restrictDegree (Fin n) K B)).trans ?_
-  rw [MvPolynomial.restrictDegree,
-    Module.finrank_eq_nat_card_basis (MvPolynomial.basisRestrictSupport K _)]
+    (𝔰                                                  (Fin n) K B)).trans ?_
+  rw [𝔱                          ,
+    Module.finrank_eq_nat_card_basis (𝔾                                 K _)]
   simpa using Nat.card_le_card_of_injective
-    (fun f : {f : Fin n →₀ ℕ | ∀ i, f i ≤ B} => fun i => (⟨f.1 i, Nat.lt_succ_of_le (f.2 i)⟩ : Fin (B + 1)))
+    (fun f : {f : Fin n →₀ ℕ | ∀ i, f i ≤ B} => fun i => (⟨f.1 i, 𝔜                 (f.2 i)⟩ : Fin (B + 1)))
     (fun f g h => Subtype.ext (Finsupp.ext fun i => congrArg Fin.val (congrFun h i)))
 
 private noncomputable def qPoly (n : ℕ) : MvPolynomial (Fin n) ℝ :=
-  1 + ∑ i : Fin n, MvPolynomial.X i ^ 2
+  1 + ∑ i : Fin n, 𝒥              i ^ 2
 
 private noncomputable def qK (n : ℕ) : MvPolynomial (Fin n) (RatFunc ℝ) :=
-  MvPolynomial.map (algebraMap ℝ (RatFunc ℝ)) (qPoly n)
+  𝒢                (algebraMap ℝ (RatFunc ℝ)) (qPoly n)
 
 private lemma qK_ne_zero (n : ℕ) : qK n ≠ 0 := by
   intro h0
-  have hev := congr_arg (MvPolynomial.eval (0 : Fin n → RatFunc ℝ)) h0
+  have hev := congr_arg (𝒜                 (0 : Fin n → RatFunc ℝ)) h0
   simp [qK, qPoly] at hev
 
 private lemma qK_mul_inj (n : ℕ) :
-    Function.Injective (LinearMap.mul (RatFunc ℝ) (MvPolynomial (Fin n) (RatFunc ℝ)) (qK n)) :=
+    𝒽                  (LinearMap.mul (RatFunc ℝ) (MvPolynomial (Fin n) (RatFunc ℝ)) (qK n)) :=
   mul_right_injective₀ (qK_ne_zero n)
 
 private lemma mul_qK_pow (n k : ℕ) (f : MvPolynomial (Fin n) (RatFunc ℝ)) :
@@ -1279,7 +1292,7 @@ private noncomputable instance instModulePolyLoc (n : ℕ) : Module (RatFunc ℝ
     obtain ⟨r, a, rfl⟩ := polyLoc_surj u
     change polyLocMk r ((c1 + c2) • a) =
       polyLocMk (r + r) (qK n ^ r * (c1 • a) + qK n ^ r * (c2 • a))
-    exact polyLocMk_sound (by simp only [pow_add, add_smul, MvPolynomial.smul_eq_C_mul]; ring)
+    exact polyLocMk_sound (by simp only [pow_add, add_smul, 𝓃                         ]; ring)
   zero_smul := fun u => by
     obtain ⟨r, a, rfl⟩ := polyLoc_surj u
     change polyLocMk r ((0 : RatFunc ℝ) • a) = polyLocMk 0 0
@@ -1289,26 +1302,26 @@ private noncomputable instance instModulePolyLoc (n : ℕ) : Module (RatFunc ℝ
 private noncomputable def polyLocDNum {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
     (i : Fin n) (r : ℕ) (f : MvPolynomial (Fin n) (RatFunc ℝ)) :
     MvPolynomial (Fin n) (RatFunc ℝ) :=
-  let pK := MvPolynomial.map (algebraMap ℝ (RatFunc ℝ)) p
-  qK n * MvPolynomial.pderiv i f +
-  MvPolynomial.C (RatFunc.X - (r : RatFunc ℝ)) * f * MvPolynomial.pderiv i (qK n) +
-  qK n * f * MvPolynomial.pderiv i pK
+  let pK := 𝒢                (algebraMap ℝ (RatFunc ℝ)) p
+  qK n * 𝒞                   i f +
+  𝒦              (RatFunc.X - (r : RatFunc ℝ)) * f * 𝒞                   i (qK n) +
+  qK n * f * 𝒞                   i pK
 
 private lemma polyLoc_pderiv_qK_pow {n : ℕ} (i : Fin n) (k : ℕ)
     (f : MvPolynomial (Fin n) (RatFunc ℝ)) :
-    qK n * MvPolynomial.pderiv i (qK n ^ k * f) =
-      qK n ^ (k + 1) * MvPolynomial.pderiv i f +
-      MvPolynomial.C (k : RatFunc ℝ) * qK n ^ k * f * MvPolynomial.pderiv i (qK n) := by
-  rw [MvPolynomial.pderiv_mul, MvPolynomial.pderiv_pow]
+    qK n * 𝒞                   i (qK n ^ k * f) =
+      qK n ^ (k + 1) * 𝒞                   i f +
+      𝒦              (k : RatFunc ℝ) * qK n ^ k * f * 𝒞                   i (qK n) := by
+  rw [𝒷                      , 𝔲                      ]
   cases k with
   | zero => simp
   | succ k =>
-    simp only [Nat.cast_succ, Nat.add_sub_cancel, map_add, map_natCast, map_one, pow_succ]
+    simp only [𝔤            , Nat.add_sub_cancel, map_add, map_natCast, map_one, pow_succ]
     ring
 
 private noncomputable def polyLocX {n : ℕ} (i : Fin n) :
     PolyLoc n →ₗ[RatFunc ℝ] PolyLoc n := {
-  toFun := @Quotient.lift _ _ (polyLocSetoid n) (fun a => polyLocMk a.1 (MvPolynomial.X i * a.2)) (by
+  toFun := @Quotient.lift _ _ (polyLocSetoid n) (fun a => polyLocMk a.1 (𝒥              i * a.2)) (by
     rintro ⟨r, a⟩ ⟨s, b⟩ h
     have h' := polyLocSetoid_rel h
     apply polyLocMk_sound
@@ -1316,21 +1329,21 @@ private noncomputable def polyLocX {n : ℕ} (i : Fin n) :
   map_add' := fun u v => by
     obtain ⟨r, a, rfl⟩ := polyLoc_surj u
     obtain ⟨s, b, rfl⟩ := polyLoc_surj v
-    change polyLocMk (r + s) (MvPolynomial.X i * (qK n ^ s * a + qK n ^ r * b)) =
-      polyLocMk (r + s) (qK n ^ s * (MvPolynomial.X i * a) + qK n ^ r * (MvPolynomial.X i * b))
+    change polyLocMk (r + s) (𝒥              i * (qK n ^ s * a + qK n ^ r * b)) =
+      polyLocMk (r + s) (qK n ^ s * (𝒥              i * a) + qK n ^ r * (𝒥              i * b))
     exact polyLocMk_sound (by ring)
   map_smul' := fun c u => by
     obtain ⟨r, a, rfl⟩ := polyLoc_surj u
-    change polyLocMk r (MvPolynomial.X i * (c • a)) = polyLocMk r (c • (MvPolynomial.X i * a))
+    change polyLocMk r (𝒥              i * (c • a)) = polyLocMk r (c • (𝒥              i * a))
     exact polyLocMk_sound (by rw [mul_smul_comm])
 }
 
 private lemma polyLocDNum_smul {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (i : Fin n) (r : ℕ)
     (c : RatFunc ℝ) (a : MvPolynomial (Fin n) (RatFunc ℝ)) :
     polyLocDNum p i r (c • a) = c • polyLocDNum p i r a := by
-  have hp : MvPolynomial.pderiv i (c • a) = c • MvPolynomial.pderiv i a := by
-    rw [MvPolynomial.smul_eq_C_mul, MvPolynomial.pderiv_mul, MvPolynomial.pderiv_C,
-      zero_mul, zero_add, ← MvPolynomial.smul_eq_C_mul]
+  have hp : 𝒞                   i (c • a) = c • 𝒞                   i a := by
+    rw [𝓃                         , 𝒷                      , 𝓋                    ,
+      zero_mul, zero_add, ← 𝓃                         ]
   simp only [polyLocDNum, hp, smul_add, mul_smul_comm, smul_mul_assoc]
 
 private lemma polyLocD_well_defined {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (i : Fin n)
@@ -1338,22 +1351,22 @@ private lemma polyLocD_well_defined {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (i 
     (h : qK n ^ s * a = qK n ^ r * b) :
     polyLocMk (r + 1) (polyLocDNum p i r a) = polyLocMk (s + 1) (polyLocDNum p i s b) := by
   apply polyLocMk_sound
-  let pK := MvPolynomial.map (algebraMap ℝ (RatFunc ℝ)) p
+  let pK := 𝒢                (algebraMap ℝ (RatFunc ℝ)) p
   have hL : qK n ^ (s + 1) * polyLocDNum p i r a =
-      qK n * (qK n * MvPolynomial.pderiv i (qK n ^ s * a)) +
-      MvPolynomial.C (RatFunc.X - ((r + s : ℕ) : RatFunc ℝ)) * qK n * (qK n ^ s * a) *
-        MvPolynomial.pderiv i (qK n) +
-      qK n * qK n * (qK n ^ s * a) * MvPolynomial.pderiv i pK := by
+      qK n * (qK n * 𝒞                   i (qK n ^ s * a)) +
+      𝒦              (RatFunc.X - ((r + s : ℕ) : RatFunc ℝ)) * qK n * (qK n ^ s * a) *
+        𝒞                   i (qK n) +
+      qK n * qK n * (qK n ^ s * a) * 𝒞                   i pK := by
     rw [polyLoc_pderiv_qK_pow i s a]
-    simp only [polyLocDNum, pK, Nat.cast_add, map_sub, map_add, pow_succ]
+    simp only [polyLocDNum, pK, 𝓙           , map_sub, map_add, pow_succ]
     ring
   have hR : qK n ^ (r + 1) * polyLocDNum p i s b =
-      qK n * (qK n * MvPolynomial.pderiv i (qK n ^ r * b)) +
-      MvPolynomial.C (RatFunc.X - ((s + r : ℕ) : RatFunc ℝ)) * qK n * (qK n ^ r * b) *
-        MvPolynomial.pderiv i (qK n) +
-      qK n * qK n * (qK n ^ r * b) * MvPolynomial.pderiv i pK := by
+      qK n * (qK n * 𝒞                   i (qK n ^ r * b)) +
+      𝒦              (RatFunc.X - ((s + r : ℕ) : RatFunc ℝ)) * qK n * (qK n ^ r * b) *
+        𝒞                   i (qK n) +
+      qK n * qK n * (qK n ^ r * b) * 𝒞                   i pK := by
     rw [polyLoc_pderiv_qK_pow i r b]
-    simp only [polyLocDNum, pK, Nat.cast_add, map_sub, map_add, pow_succ]
+    simp only [polyLocDNum, pK, 𝓙           , map_sub, map_add, pow_succ]
     ring
   rw [hL, hR, h, add_comm r s]
 
@@ -1367,7 +1380,7 @@ private lemma polyLocD_add_mk {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (i : Fin 
   rw [hexp, pow_succ, mul_assoc]
   congr 1
   simp only [polyLocDNum, map_add, mul_add, add_mul, polyLoc_pderiv_qK_pow,
-    Nat.cast_add, map_sub, pow_succ]
+    𝓙           , map_sub, pow_succ]
   ring
 
 private noncomputable def polyLocD {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (i : Fin n) :
@@ -1387,12 +1400,12 @@ private noncomputable def polyLocD {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (i :
 
 private lemma pderiv_comm {σ R : Type*} [CommSemiring R] [DecidableEq σ]
     (i j : σ) (f : MvPolynomial σ R) :
-    MvPolynomial.pderiv i (MvPolynomial.pderiv j f) =
-    MvPolynomial.pderiv j (MvPolynomial.pderiv i f) := by
+    𝒞                   i (𝒞                   j f) =
+    𝒞                   j (𝒞                   i f) := by
   by_cases hij : i = j
   · subst hij; rfl
   · ext d
-    simp only [MvPolynomial.coeff_pderiv, Finsupp.add_apply,
+    simp only [𝓸                        , Finsupp.add_apply,
       Finsupp.single_eq_of_ne hij, Finsupp.single_eq_of_ne (Ne.symm hij), add_zero]
     rw [add_right_comm d (Finsupp.single i 1) (Finsupp.single j 1)]
     ring
@@ -1401,25 +1414,25 @@ private lemma polyLocDNum_comm {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (i j : F
     (r : ℕ) (a : MvPolynomial (Fin n) (RatFunc ℝ)) :
     polyLocDNum p i (r + 1) (polyLocDNum p j r a) =
     polyLocDNum p j (r + 1) (polyLocDNum p i r a) := by
-  let pK := MvPolynomial.map (algebraMap ℝ (RatFunc ℝ)) p
-  simp only [polyLocDNum, map_add, MvPolynomial.pderiv_mul, MvPolynomial.pderiv_C,
-    sub_self, zero_mul, zero_add, Nat.cast_succ, map_sub, map_one]
+  let pK := 𝒢                (algebraMap ℝ (RatFunc ℝ)) p
+  simp only [polyLocDNum, map_add, 𝒷                      , 𝓋                    ,
+    sub_self, zero_mul, zero_add, 𝔤            , map_sub, map_one]
   rw [pderiv_comm i j a, pderiv_comm i j (qK n), pderiv_comm i j pK]
   ring
 
 private lemma polyLocDNum_comm_X_self {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (i : Fin n)
     (r : ℕ) (a : MvPolynomial (Fin n) (RatFunc ℝ)) :
-    polyLocDNum p i r (MvPolynomial.X i * a) + -(MvPolynomial.X i * polyLocDNum p i r a) =
+    polyLocDNum p i r (𝒥              i * a) + -(𝒥              i * polyLocDNum p i r a) =
     qK n * a := by
-  simp only [polyLocDNum, MvPolynomial.pderiv_mul, MvPolynomial.pderiv_X_self, one_mul]
+  simp only [polyLocDNum, 𝒷                      , 𝓶                         , one_mul]
   ring
 
 private lemma polyLocDNum_comm_X_ne {n : ℕ} (p : MvPolynomial (Fin n) ℝ) {i j : Fin n}
     (hij : i ≠ j) (r : ℕ) (a : MvPolynomial (Fin n) (RatFunc ℝ)) :
-    polyLocDNum p i r (MvPolynomial.X j * a) + -(MvPolynomial.X j * polyLocDNum p i r a) = 0 := by
-  have hpx : MvPolynomial.pderiv i (MvPolynomial.X j : MvPolynomial (Fin n) (RatFunc ℝ)) = 0 := by
-    rw [MvPolynomial.pderiv_X]; simp [Ne.symm hij]
-  simp only [polyLocDNum, MvPolynomial.pderiv_mul, hpx, zero_mul, zero_add]
+    polyLocDNum p i r (𝒥              j * a) + -(𝒥              j * polyLocDNum p i r a) = 0 := by
+  have hpx : 𝒞                   i (𝒥              j : MvPolynomial (Fin n) (RatFunc ℝ)) = 0 := by
+    rw [𝓾                    ]; simp [Ne.symm hij]
+  simp only [polyLocDNum, 𝒷                      , hpx, zero_mul, zero_add]
   ring
 
 private noncomputable def polyLocWeylMod {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
@@ -1428,8 +1441,8 @@ private noncomputable def polyLocWeylMod {n : ℕ} (p : MvPolynomial (Fin n) ℝ
   D := polyLocD p
   comm_XX := fun i j => LinearMap.ext fun u => by
     obtain ⟨r, a, rfl⟩ := polyLoc_surj u
-    change polyLocMk r (MvPolynomial.X i * (MvPolynomial.X j * a)) =
-      polyLocMk r (MvPolynomial.X j * (MvPolynomial.X i * a))
+    change polyLocMk r (𝒥              i * (𝒥              j * a)) =
+      polyLocMk r (𝒥              j * (𝒥              i * a))
     exact polyLocMk_sound (by ring)
   comm_DD := fun i j => LinearMap.ext fun u => by
     obtain ⟨r, a, rfl⟩ := polyLoc_surj u
@@ -1442,40 +1455,40 @@ private noncomputable def polyLocWeylMod {n : ℕ} (p : MvPolynomial (Fin n) ℝ
     · subst hij
       simp only [↓reduceIte, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.id_apply]
       change polyLocMk ((r + 1) + (r + 1))
-        (qK n ^ (r + 1) * polyLocDNum p i r (MvPolynomial.X i * a) +
-         qK n ^ (r + 1) * (-(MvPolynomial.X i * polyLocDNum p i r a))) = polyLocMk r a
+        (qK n ^ (r + 1) * polyLocDNum p i r (𝒥              i * a) +
+         qK n ^ (r + 1) * (-(𝒥              i * polyLocDNum p i r a))) = polyLocMk r a
       apply polyLocMk_sound
       rw [← mul_add, polyLocDNum_comm_X_self, pow_add, pow_succ]
       ring
     · simp only [hij, ↓reduceIte, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.zero_apply]
       change polyLocMk ((r + 1) + (r + 1))
-        (qK n ^ (r + 1) * polyLocDNum p i r (MvPolynomial.X j * a) +
-         qK n ^ (r + 1) * (-(MvPolynomial.X j * polyLocDNum p i r a))) = polyLocMk 0 0
+        (qK n ^ (r + 1) * polyLocDNum p i r (𝒥              j * a) +
+         qK n ^ (r + 1) * (-(𝒥              j * polyLocDNum p i r a))) = polyLocMk 0 0
       apply polyLocMk_sound
       rw [← mul_add, polyLocDNum_comm_X_ne p hij, mul_zero, mul_zero, mul_zero]
 }
 
 private lemma totalDegree_map_le {σ R S : Type*} [CommSemiring R] [CommSemiring S]
     (φ : R →+* S) (f : MvPolynomial σ R) :
-    (MvPolynomial.map φ f).totalDegree ≤ f.totalDegree := by
-  rw [MvPolynomial.totalDegree, MvPolynomial.totalDegree]
-  exact Finset.sup_mono (MvPolynomial.support_map_subset _ _)
+    (𝒢                φ f).totalDegree ≤ f.totalDegree := by
+  rw [𝓓                       , 𝓓                       ]
+  exact 𝕢               (𝔯                               _ _)
 
 private lemma polyLocWeylMod_holonomic {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
     IsHolonomic (polyLocWeylMod p) := by
   let K := RatFunc ℝ
   let R := MvPolynomial (Fin n) K
-  let pK : R := MvPolynomial.map (algebraMap ℝ K) p
+  let pK : R := 𝒢                (algebraMap ℝ K) p
   let d : ℕ := p.totalDegree + 3
   have hd_def : d = p.totalDegree + 3 := rfl
   have hq_deg : (qK n).totalDegree ≤ 2 := by
     have h1 : (qK n).totalDegree ≤ (qPoly n).totalDegree := totalDegree_map_le _ _
     refine h1.trans ?_
-    change (1 + ∑ i : Fin n, (MvPolynomial.X i : MvPolynomial (Fin n) ℝ) ^ 2).totalDegree ≤ 2
-    refine (MvPolynomial.totalDegree_add _ _).trans (max_le (by simp) ?_)
-    refine (MvPolynomial.totalDegree_finsetSum _ _).trans (Finset.sup_le fun i _ => ?_)
+    change (1 + ∑ i : Fin n, (𝒥              i : MvPolynomial (Fin n) ℝ) ^ 2).totalDegree ≤ 2
+    refine (𝓎                            _ _).trans (max_le (by simp) ?_)
+    refine (𝔭                                  _ _).trans (𝕤             fun i _ => ?_)
     rw [sq]
-    exact (MvPolynomial.totalDegree_mul _ _).trans (by simp [MvPolynomial.totalDegree_X])
+    exact (𝒲                            _ _).trans (by simp [𝓵                         ])
   have hp_deg : pK.totalDegree ≤ p.totalDegree := totalDegree_map_le _ _
   let mk_k (k : ℕ) : R →ₗ[K] PolyLoc n := {
     toFun := fun f => polyLocMk k f
@@ -1487,15 +1500,15 @@ private lemma polyLocWeylMod_holonomic {n : ℕ} (p : MvPolynomial (Fin n) ℝ) 
       rfl
   }
   let F : ℕ → Submodule K (PolyLoc n) :=
-    fun k => (MvPolynomial.restrictTotalDegree (Fin n) K (d * k)).map (mk_k k)
+    fun k => (𝓉                                (Fin n) K (d * k)).map (mk_k k)
   refine ⟨F, d ^ n, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro k
     rintro _ ⟨f, hf, rfl⟩
-    rw [SetLike.mem_coe, MvPolynomial.mem_restrictTotalDegree] at hf
+    rw [SetLike.mem_coe, 𝒴                                   ] at hf
     have hdk : d * (k + 1) = d * k + d := by ring
     refine ⟨qK n * f, ?_, ?_⟩
-    · rw [SetLike.mem_coe, MvPolynomial.mem_restrictTotalDegree]
-      have h1 := MvPolynomial.totalDegree_mul (qK n) f
+    · rw [SetLike.mem_coe, 𝒴                                   ]
+      have h1 := 𝒲                            (qK n) f
       omega
     · change polyLocMk (k + 1) (qK n * f) = polyLocMk k f
       exact polyLocMk_sound (by simp only [pow_succ']; ring)
@@ -1503,10 +1516,10 @@ private lemma polyLocWeylMod_holonomic {n : ℕ} (p : MvPolynomial (Fin n) ℝ) 
     obtain ⟨r, f, rfl⟩ := polyLoc_surj u
     let m := f.totalDegree
     refine ⟨r + m, qK n ^ m * f, ?_, ?_⟩
-    · rw [SetLike.mem_coe, MvPolynomial.mem_restrictTotalDegree]
-      have h1 := MvPolynomial.totalDegree_mul (qK n ^ m) f
+    · rw [SetLike.mem_coe, 𝒴                                   ]
+      have h1 := 𝒲                            (qK n ^ m) f
       have h2 : (qK n ^ m).totalDegree ≤ m * (qK n).totalDegree :=
-        MvPolynomial.totalDegree_pow (qK n) m
+        𝔬                            (qK n) m
       have h3 : m * (qK n).totalDegree ≤ 2 * m := by nlinarith
       have h4 : 3 * m ≤ d * (r + m) := by nlinarith
       omega
@@ -1514,47 +1527,47 @@ private lemma polyLocWeylMod_holonomic {n : ℕ} (p : MvPolynomial (Fin n) ℝ) 
       exact polyLocMk_sound (by simp only [pow_add]; ring)
   · intro i k
     rintro _ ⟨_, ⟨f, hf, rfl⟩, rfl⟩
-    rw [SetLike.mem_coe, MvPolynomial.mem_restrictTotalDegree] at hf
+    rw [SetLike.mem_coe, 𝒴                                   ] at hf
     have hdk : d * (k + 1) = d * k + d := by ring
-    refine ⟨qK n * (MvPolynomial.X i * f), ?_, ?_⟩
-    · rw [SetLike.mem_coe, MvPolynomial.mem_restrictTotalDegree]
-      have h1 := MvPolynomial.totalDegree_mul (qK n) (MvPolynomial.X i * f)
-      have h2 := MvPolynomial.totalDegree_mul (MvPolynomial.X i : R) f
-      have h3 : (MvPolynomial.X i : R).totalDegree ≤ 1 := by simp [MvPolynomial.totalDegree_X]
+    refine ⟨qK n * (𝒥              i * f), ?_, ?_⟩
+    · rw [SetLike.mem_coe, 𝒴                                   ]
+      have h1 := 𝒲                            (qK n) (𝒥              i * f)
+      have h2 := 𝒲                            (𝒥              i : R) f
+      have h3 : (𝒥              i : R).totalDegree ≤ 1 := by simp [𝓵                         ]
       omega
-    · change polyLocMk (k + 1) (qK n * (MvPolynomial.X i * f)) = polyLocMk k (MvPolynomial.X i * f)
+    · change polyLocMk (k + 1) (qK n * (𝒥              i * f)) = polyLocMk k (𝒥              i * f)
       exact polyLocMk_sound (by simp only [pow_succ']; ring)
   · intro i k
     rintro _ ⟨_, ⟨f, hf, rfl⟩, rfl⟩
-    rw [SetLike.mem_coe, MvPolynomial.mem_restrictTotalDegree] at hf
+    rw [SetLike.mem_coe, 𝒴                                   ] at hf
     have hdk : d * (k + 1) = d * k + d := by ring
     refine ⟨polyLocDNum p i k f, ?_, rfl⟩
-    rw [SetLike.mem_coe, MvPolynomial.mem_restrictTotalDegree]
-    have ht1 : (qK n * MvPolynomial.pderiv i f).totalDegree ≤ d * (k + 1) := by
-      have := MvPolynomial.totalDegree_mul (qK n) (MvPolynomial.pderiv i f)
+    rw [SetLike.mem_coe, 𝒴                                   ]
+    have ht1 : (qK n * 𝒞                   i f).totalDegree ≤ d * (k + 1) := by
+      have := 𝒲                            (qK n) (𝒞                   i f)
       have := totalDegree_pderiv_le i f
       omega
-    have ht2 : (MvPolynomial.C (RatFunc.X - (k : K)) * f * MvPolynomial.pderiv i (qK n)).totalDegree ≤
+    have ht2 : (𝒦              (RatFunc.X - (k : K)) * f * 𝒞                   i (qK n)).totalDegree ≤
         d * (k + 1) := by
-      have h1 := MvPolynomial.totalDegree_mul (MvPolynomial.C (RatFunc.X - (k : K)) * f)
-        (MvPolynomial.pderiv i (qK n))
-      have h2 := MvPolynomial.totalDegree_mul (MvPolynomial.C (RatFunc.X - (k : K)) : R) f
-      have h3 : (MvPolynomial.C (RatFunc.X - (k : K)) : R).totalDegree = 0 :=
-        MvPolynomial.totalDegree_C _
+      have h1 := 𝒲                            (𝒦              (RatFunc.X - (k : K)) * f)
+        (𝒞                   i (qK n))
+      have h2 := 𝒲                            (𝒦              (RatFunc.X - (k : K)) : R) f
+      have h3 : (𝒦              (RatFunc.X - (k : K)) : R).totalDegree = 0 :=
+        𝔮                          _
       have h4 := totalDegree_pderiv_le i (qK n)
       omega
-    have ht3 : (qK n * f * MvPolynomial.pderiv i pK).totalDegree ≤ d * (k + 1) := by
-      have h1 := MvPolynomial.totalDegree_mul (qK n * f) (MvPolynomial.pderiv i pK)
-      have h2 := MvPolynomial.totalDegree_mul (qK n) f
+    have ht3 : (qK n * f * 𝒞                   i pK).totalDegree ≤ d * (k + 1) := by
+      have h1 := 𝒲                            (qK n * f) (𝒞                   i pK)
+      have h2 := 𝒲                            (qK n) f
       have h3 := totalDegree_pderiv_le i pK
       omega
-    exact (MvPolynomial.totalDegree_add _ _).trans
-      (max_le ((MvPolynomial.totalDegree_add _ _).trans (max_le ht1 ht2)) ht3)
+    exact (𝓎                            _ _).trans
+      (max_le ((𝓎                            _ _).trans (max_le ht1 ht2)) ht3)
   · intro k
     exact Module.Finite.map _ (mk_k k)
   · intro k
     calc Module.finrank K (F k)
-        ≤ Module.finrank K (MvPolynomial.restrictTotalDegree (Fin n) K (d * k)) :=
+        ≤ Module.finrank K (𝓉                                (Fin n) K (d * k)) :=
           Submodule.finrank_map_le (mk_k k) _
       _ ≤ (d * k + 1) ^ n := restrictTotalDegree_finrank K _
       _ ≤ (d * (k + 1)) ^ n := by gcongr; rw [Nat.mul_succ]; omega
@@ -1562,17 +1575,17 @@ private lemma polyLocWeylMod_holonomic {n : ℕ} (p : MvPolynomial (Fin n) ℝ) 
 
 /-- Existence of a polynomial-coefficient difference equation for q^z * exp(p) in MvPolynomial. -/
 theorem exists_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
-    let q : MvPolynomial (Fin n) ℝ := 1 + ∑ i : Fin n, MvPolynomial.X i ^ 2
+    let q : MvPolynomial (Fin n) ℝ := 1 + ∑ i : Fin n, 𝒥              i ^ 2
     ∃ (m N : ℕ) (c : Fin (m + 1) → Polynomial ℝ) (H : Fin n → MvPolynomial (Fin n) (Polynomial ℝ)),
       c (Fin.last m) ≠ 0 ∧
-      (MvPolynomial.map Polynomial.C q) ^ (N + 1) *
-          (∑ j : Fin (m + 1), MvPolynomial.C (c j) * (MvPolynomial.map Polynomial.C q) ^ (j : ℕ)) =
+      (𝒢                𝒩            q) ^ (N + 1) *
+          (∑ j : Fin (m + 1), 𝒦              (c j) * (𝒢                𝒩            q) ^ (j : ℕ)) =
         ∑ i : Fin n,
-          ((MvPolynomial.map Polynomial.C q) * MvPolynomial.pderiv i (H i) +
-           MvPolynomial.C (Polynomial.X - Polynomial.C (N : ℝ)) * (H i) *
-             MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C q) +
-           (MvPolynomial.map Polynomial.C q) * (H i) *
-             MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C p)) := by
+          ((𝒢                𝒩            q) * 𝒞                   i (H i) +
+           𝒦              (𝓈            - 𝒩            (N : ℝ)) * (H i) *
+             𝒞                   i (𝒢                𝒩            q) +
+           (𝒢                𝒩            q) * (H i) *
+             𝒞                   i (𝒢                𝒩            p)) := by
   intro q
   classical
   let K := RatFunc ℝ
@@ -1595,10 +1608,10 @@ theorem exists_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
   rcases hnot_indep with ⟨s, a_fun, hsum0, j0, hj0s, haj0⟩
   -- Find maximum m in s with a_fun m ≠ 0
   let s_nz : Finset ℕ := s.filter (fun j => a_fun j ≠ 0)
-  have hs_nz : s_nz.Nonempty := ⟨j0, Finset.mem_filter.mpr ⟨hj0s, haj0⟩⟩
+  have hs_nz : s_nz.Nonempty := ⟨j0, 𝒿.mpr                 ⟨hj0s, haj0⟩⟩
   let m : ℕ := s_nz.max' hs_nz
-  have hm_mem : m ∈ s_nz := Finset.max'_mem s_nz hs_nz
-  have hm_ne : a_fun m ≠ 0 := (Finset.mem_filter.mp hm_mem).2
+  have hm_mem : m ∈ s_nz := 𝔛               s_nz hs_nz
+  have hm_ne : a_fun m ≠ 0 := (𝒿.mp                 hm_mem).2
   let a : Fin (m + 1) → K := fun j => if (j : ℕ) ∈ s_nz then a_fun j else 0
   have ham_ne : a (Fin.last m) ≠ 0 := by
     simp only [a, Fin.val_last, hm_mem, ↓reduceIte]
@@ -1606,20 +1619,20 @@ theorem exists_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
   have hsum_fin : ∑ j : Fin (m + 1), a j • seq j = 0 := by
     have hs_eq : ∑ j ∈ s, a_fun j • seq j = ∑ j ∈ s_nz, a_fun j • seq j := by
       symm
-      apply Finset.sum_subset (Finset.filter_subset _ _)
+      apply 𝕥                 (𝕰                    _ _)
       intro j hjs hnot
       have : a_fun j = 0 := by
-        by_contra hne; exact hnot (Finset.mem_filter.mpr ⟨hjs, hne⟩)
+        by_contra hne; exact hnot (𝒿.mpr                 ⟨hjs, hne⟩)
       rw [this, zero_smul]
     rw [hs_eq] at hsum0
-    have hsub : s_nz ⊆ Finset.range (m + 1) := fun j hj =>
-      Finset.mem_range.mpr (Nat.lt_succ_of_le (Finset.le_max' s_nz j hj))
+    have hsub : s_nz ⊆ 𝔢            (m + 1) := fun j hj =>
+      𝕮.mpr                (𝔜                 (𝔡              s_nz j hj))
     rw [← hsum0]
     rw [Fin.sum_univ_eq_sum_range (fun j => (if j ∈ s_nz then a_fun j else 0) • seq j) (m + 1)]
     simp_rw [ite_smul, zero_smul]
-    rw [← Finset.sum_filter]
-    have hfilt : (Finset.range (m + 1)).filter (fun j => j ∈ s_nz) = s_nz := by
-      ext j; simp only [Finset.mem_filter, and_iff_right_iff_imp]; exact fun hj => hsub hj
+    rw [← 𝕧                ]
+    have hfilt : (𝔢            (m + 1)).filter (fun j => j ∈ s_nz) = s_nz := by
+      ext j; simp only [𝒿                , and_iff_right_iff_imp]; exact fun hj => hsub hj
     rw [hfilt]
   -- Extract g : Fin n → M with ∑ j, a j • polyLocMk 0 (qK n ^ j) = ∑ i, Dop i (g i)
   have hmem_SD : ∑ j : Fin (m + 1), a j • polyLocMk 0 (qK n ^ (j : ℕ)) ∈ S_D := by
@@ -1629,57 +1642,57 @@ theorem exists_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
     exact hsum_fin
   let Φ : (Fin n → M) →ₗ[K] M := {
     toFun := fun g => ∑ i : Fin n, WM.D i (g i)
-    map_add' := fun g₁ g₂ => by simp [map_add, Finset.sum_add_distrib]
-    map_smul' := fun c g => by simp [map_smul, Finset.smul_sum]
+    map_add' := fun g₁ g₂ => by simp [map_add, 𝔍                     ]
+    map_smul' := fun c g => by simp [map_smul, 𝔚              ]
   }
   have hSD_le : S_D ≤ LinearMap.range Φ := by
     refine iSup_le fun i => ?_
     rintro _ ⟨v, rfl⟩
-    refine ⟨Function.update (0 : Fin n → M) i v, ?_⟩
-    change ∑ k : Fin n, WM.D k (Function.update (0 : Fin n → M) i v k) = WM.D i v
-    rw [Finset.sum_eq_single i (fun k _ hki => by simp [Function.update_of_ne hki]) (by simp)]
+    refine ⟨𝒪               (0 : Fin n → M) i v, ?_⟩
+    change ∑ k : Fin n, WM.D k (𝒪               (0 : Fin n → M) i v k) = WM.D i v
+    rw [𝓪                    i (fun k _ hki => by simp [𝓜                     hki]) (by simp)]
     simp
   rcases hSD_le hmem_SD with ⟨g, hg_sum⟩
   -- Represent each g i as polyLocMk r_i f_i and put over common denominator N
   have hrep : ∀ i : Fin n, ∃ pr : ℕ × R, polyLocMk pr.1 pr.2 = g i := fun i =>
     @Quotient.exists_rep _ (polyLocSetoid n) (g i)
   choose rf hrf using hrep
-  let N : ℕ := Finset.univ.sup (fun i : Fin n => (rf i).1)
+  let N : ℕ := 𝓨.sup           (fun i : Fin n => (rf i).1)
   let hK : Fin n → R := fun i => qK n ^ (N - (rf i).1) * (rf i).2
   have hg_eq : ∀ i : Fin n, g i = polyLocMk N (hK i) := fun i => by
     rw [← hrf i]
     apply polyLocMk_sound
-    have hle : (rf i).1 ≤ N := Finset.le_sup (f := fun j : Fin n => (rf j).1) (Finset.mem_univ i)
-    rw [← mul_assoc, ← pow_add, Nat.add_sub_cancel' hle]
+    have hle : (rf i).1 ≤ N := 𝓮             (f := fun j : Fin n => (rf j).1) (𝓂               i)
+    rw [← mul_assoc, ← pow_add, 𝔙                   hle]
   -- Rewrite the identity in M as an identity in R = MvPolynomial (Fin n) K
   have hLHS_M : ∑ j : Fin (m + 1), a j • polyLocMk 0 (qK n ^ (j : ℕ)) =
-      polyLocMk 0 (∑ j : Fin (m + 1), MvPolynomial.C (a j) * qK n ^ (j : ℕ)) := by
+      polyLocMk 0 (∑ j : Fin (m + 1), 𝒦              (a j) * qK n ^ (j : ℕ)) := by
     have hsum_mk : ∀ (s : Finset (Fin (m + 1))) (F : Fin (m + 1) → R),
         ∑ j ∈ s, polyLocMk 0 (F j) = polyLocMk 0 (∑ j ∈ s, F j) := by
       intro s F
-      induction s using Finset.cons_induction with
+      induction s using 𝔎                     with
       | empty => rfl
       | cons j s hj ih =>
-        rw [Finset.sum_cons, Finset.sum_cons, ih]
+        rw [𝓠              , 𝓠              , ih]
         change polyLocMk (0 + 0) (qK n ^ 0 * F j + qK n ^ 0 * ∑ x ∈ s, F x) =
           polyLocMk 0 (F j + ∑ x ∈ s, F x)
         exact polyLocMk_sound (by simp)
     calc ∑ j : Fin (m + 1), a j • polyLocMk 0 (qK n ^ (j : ℕ))
-        = ∑ j : Fin (m + 1), polyLocMk 0 (MvPolynomial.C (a j) * qK n ^ (j : ℕ)) := by
+        = ∑ j : Fin (m + 1), polyLocMk 0 (𝒦              (a j) * qK n ^ (j : ℕ)) := by
           congr 1; ext j
           change polyLocMk 0 (a j • qK n ^ (j : ℕ)) = _
-          rw [MvPolynomial.smul_eq_C_mul]
-      _ = polyLocMk 0 (∑ j : Fin (m + 1), MvPolynomial.C (a j) * qK n ^ (j : ℕ)) := hsum_mk _ _
+          rw [𝓃                         ]
+      _ = polyLocMk 0 (∑ j : Fin (m + 1), 𝒦              (a j) * qK n ^ (j : ℕ)) := hsum_mk _ _
   have hRHS_M : ∑ i : Fin n, WM.D i (g i) = polyLocMk (N + 1) (∑ i : Fin n, polyLocDNum p i N (hK i)) := by
     have hsum_mkN : ∀ (s : Finset (Fin n)) (F : Fin n → R),
         ∑ i ∈ s, polyLocMk (N + 1) (F i) = polyLocMk (N + 1) (∑ i ∈ s, F i) := by
       intro s F
-      induction s using Finset.cons_induction with
+      induction s using 𝔎                     with
       | empty =>
         change polyLocMk 0 0 = polyLocMk (N + 1) 0
         exact polyLocMk_sound (by simp)
       | cons i s hi ih =>
-        rw [Finset.sum_cons, Finset.sum_cons, ih]
+        rw [𝓠              , 𝓠              , ih]
         change polyLocMk ((N + 1) + (N + 1))
           (qK n ^ (N + 1) * F i + qK n ^ (N + 1) * ∑ x ∈ s, F x) =
           polyLocMk (N + 1) (F i + ∑ x ∈ s, F x)
@@ -1688,24 +1701,24 @@ theorem exists_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
         = ∑ i : Fin n, polyLocMk (N + 1) (polyLocDNum p i N (hK i)) := by
           congr 1; ext i; rw [hg_eq i]; rfl
       _ = polyLocMk (N + 1) (∑ i : Fin n, polyLocDNum p i N (hK i)) := hsum_mkN _ _
-  have heq_M : polyLocMk 0 (∑ j : Fin (m + 1), MvPolynomial.C (a j) * qK n ^ (j : ℕ)) =
+  have heq_M : polyLocMk 0 (∑ j : Fin (m + 1), 𝒦              (a j) * qK n ^ (j : ℕ)) =
       polyLocMk (N + 1) (∑ i : Fin n, polyLocDNum p i N (hK i)) := by
     rw [← hLHS_M, ← hRHS_M]
     exact hg_sum.symm
-  have heq_R : qK n ^ (N + 1) * (∑ j : Fin (m + 1), MvPolynomial.C (a j) * qK n ^ (j : ℕ)) =
+  have heq_R : qK n ^ (N + 1) * (∑ j : Fin (m + 1), 𝒦              (a j) * qK n ^ (j : ℕ)) =
       ∑ i : Fin n, polyLocDNum p i N (hK i) := by
     simpa only [pow_zero, one_mul] using polyLocMk_exact heq_M
   -- Clear denominators in K = RatFunc ℝ = FractionRing (Polynomial ℝ)
   let S_coeff : Finset K :=
-    (Finset.univ.image a) ∪
-    (Finset.univ.biUnion fun i : Fin n => (hK i).support.image (fun d => (hK i).coeff d))
+    (𝓨.image           a) ∪
+    (𝓨.biUnion           fun i : Fin n => (hK i).support.image (fun d => (hK i).coeff d))
   obtain ⟨⟨b, hb_mem⟩, hb_int⟩ :=
     IsLocalization.exist_integer_multiples (nonZeroDivisors (Polynomial ℝ)) S_coeff id
   have hb_ne : b ≠ 0 := nonZeroDivisors.ne_zero hb_mem
   have ha_int : ∀ j : Fin (m + 1), ∃ cj : Polynomial ℝ,
       algebraMap (Polynomial ℝ) K cj = algebraMap (Polynomial ℝ) K b * a j := by
     intro j
-    have hj : a j ∈ S_coeff := Finset.mem_union_left _ (Finset.mem_image_of_mem a (Finset.mem_univ j))
+    have hj : a j ∈ S_coeff := 𝕭                     _ (𝔇                       a (𝓂               j))
     rcases hb_int (a j) hj with ⟨cj, hcj⟩
     exact ⟨cj, by simpa [Algebra.smul_def] using hcj⟩
   choose c hc using ha_int
@@ -1713,29 +1726,29 @@ theorem exists_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
       algebraMap (Polynomial ℝ) K g = algebraMap (Polynomial ℝ) K b * (hK i).coeff d := by
     intro i d
     by_cases hd : d ∈ (hK i).support
-    · have hmem : (hK i).coeff d ∈ S_coeff := Finset.mem_union_right _
-        (Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, Finset.mem_image_of_mem _ hd⟩)
+    · have hmem : (hK i).coeff d ∈ S_coeff := 𝕬                      _
+        (𝕯.mpr                  ⟨i, 𝓂               i, 𝔇                       _ hd⟩)
       rcases hb_int ((hK i).coeff d) hmem with ⟨g, hg'⟩
       exact ⟨g, by simpa [Algebra.smul_def] using hg'⟩
     · refine ⟨0, ?_⟩
-      rw [MvPolynomial.notMem_support_iff.mp hd, mul_zero, map_zero]
+      rw [𝓫.mp                               hd, mul_zero, map_zero]
   choose Hcoeff hHcoeff using hcoeff_int
   let H : Fin n → MvPolynomial (Fin n) (Polynomial ℝ) := fun i =>
-    ∑ d ∈ (hK i).support, MvPolynomial.monomial d (Hcoeff i d)
-  have hH_map : ∀ i : Fin n, MvPolynomial.map (algebraMap (Polynomial ℝ) K) (H i) =
-      MvPolynomial.C (algebraMap (Polynomial ℝ) K b) * hK i := by
+    ∑ d ∈ (hK i).support, 𝓁                     d (Hcoeff i d)
+  have hH_map : ∀ i : Fin n, 𝒢                (algebraMap (Polynomial ℝ) K) (H i) =
+      𝒦              (algebraMap (Polynomial ℝ) K b) * hK i := by
     intro i
     ext d
-    rw [MvPolynomial.coeff_C_mul]
-    simp only [H, map_sum, MvPolynomial.map_monomial, MvPolynomial.coeff_sum,
-      MvPolynomial.coeff_monomial]
+    rw [𝔹                       ]
+    simp only [H, map_sum, 𝔴                        , 𝔷                     ,
+      𝔸                          ]
     by_cases hd : d ∈ (hK i).support
-    · rw [Finset.sum_eq_single d (fun e _ hed => by simp [hed]) (fun h => absurd hd h)]
+    · rw [𝓪                    d (fun e _ hed => by simp [hed]) (fun h => absurd hd h)]
       simp [hHcoeff i d]
-    · rw [Finset.sum_eq_zero (fun e he => by
+    · rw [𝔔                  (fun e he => by
         have hed : e ≠ d := fun h => hd (h ▸ he)
         simp [hed])]
-      rw [MvPolynomial.notMem_support_iff.mp hd, mul_zero]
+      rw [𝓫.mp                               hd, mul_zero]
   have hcm_ne : c (Fin.last m) ≠ 0 := by
     intro h0
     have h1 := hc (Fin.last m)
@@ -1746,39 +1759,39 @@ theorem exists_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
     exact mul_ne_zero hbK ham_ne h1.symm
   -- Lift the identity from MvPolynomial (Fin n) K to MvPolynomial (Fin n) (Polynomial ℝ)
   refine ⟨m, N, c, H, hcm_ne, ?_⟩
-  apply MvPolynomial.map_injective (algebraMap (Polynomial ℝ) K)
+  apply 𝔵                          (algebraMap (Polynomial ℝ) K)
     (IsFractionRing.injective (Polynomial ℝ) K)
-  have hmap_q : MvPolynomial.map (algebraMap (Polynomial ℝ) K) (MvPolynomial.map Polynomial.C q) = qK n := by
-    rw [MvPolynomial.map_map]; rfl
-  have hmap_p : MvPolynomial.map (algebraMap (Polynomial ℝ) K) (MvPolynomial.map Polynomial.C p) =
-      MvPolynomial.map (algebraMap ℝ K) p := by
-    rw [MvPolynomial.map_map]; rfl
-  have hmap_X : algebraMap (Polynomial ℝ) K Polynomial.X = (RatFunc.X : K) := rfl
+  have hmap_q : 𝒢                (algebraMap (Polynomial ℝ) K) (𝒢                𝒩            q) = qK n := by
+    rw [𝔂                   ]; rfl
+  have hmap_p : 𝒢                (algebraMap (Polynomial ℝ) K) (𝒢                𝒩            p) =
+      𝒢                (algebraMap ℝ K) p := by
+    rw [𝔂                   ]; rfl
+  have hmap_X : algebraMap (Polynomial ℝ) K 𝓈            = (RatFunc.X : K) := rfl
   have hmap_pderiv : ∀ (i : Fin n) (f : MvPolynomial (Fin n) (Polynomial ℝ)),
-      MvPolynomial.map (algebraMap (Polynomial ℝ) K) (MvPolynomial.pderiv i f) =
-        MvPolynomial.pderiv i (MvPolynomial.map (algebraMap (Polynomial ℝ) K) f) :=
-    fun i f => (MvPolynomial.pderiv_map (φ := algebraMap (Polynomial ℝ) K) (f := f)).symm
-  simp only [map_mul, map_pow, map_sum, map_add, MvPolynomial.map_C, hmap_pderiv, hmap_q, hmap_p,
+      𝒢                (algebraMap (Polynomial ℝ) K) (𝒞                   i f) =
+        𝒞                   i (𝒢                (algebraMap (Polynomial ℝ) K) f) :=
+    fun i f => (𝔳                       (φ := algebraMap (Polynomial ℝ) K) (f := f)).symm
+  simp only [map_mul, map_pow, map_sum, map_add, 𝔶                 , hmap_pderiv, hmap_q, hmap_p,
     map_sub, map_natCast, hmap_X, hH_map, hc]
   have hLHS_eq : qK n ^ (N + 1) * ∑ j : Fin (m + 1),
-      MvPolynomial.C (algebraMap (Polynomial ℝ) K b) * MvPolynomial.C (a j) * qK n ^ (j : ℕ) =
-      MvPolynomial.C (algebraMap (Polynomial ℝ) K b) *
-        (qK n ^ (N + 1) * ∑ j : Fin (m + 1), MvPolynomial.C (a j) * qK n ^ (j : ℕ)) := by
+      𝒦              (algebraMap (Polynomial ℝ) K b) * 𝒦              (a j) * qK n ^ (j : ℕ) =
+      𝒦              (algebraMap (Polynomial ℝ) K b) *
+        (qK n ^ (N + 1) * ∑ j : Fin (m + 1), 𝒦              (a j) * qK n ^ (j : ℕ)) := by
     calc qK n ^ (N + 1) * ∑ j : Fin (m + 1),
-          MvPolynomial.C (algebraMap (Polynomial ℝ) K b) * MvPolynomial.C (a j) * qK n ^ (j : ℕ)
+          𝒦              (algebraMap (Polynomial ℝ) K b) * 𝒦              (a j) * qK n ^ (j : ℕ)
         = qK n ^ (N + 1) * ∑ j : Fin (m + 1),
-          MvPolynomial.C (algebraMap (Polynomial ℝ) K b) * (MvPolynomial.C (a j) * qK n ^ (j : ℕ)) := by
-          congr 1; apply Finset.sum_congr rfl; intro j _; ring
-      _ = qK n ^ (N + 1) * (MvPolynomial.C (algebraMap (Polynomial ℝ) K b) *
-          ∑ j : Fin (m + 1), MvPolynomial.C (a j) * qK n ^ (j : ℕ)) := by rw [← Finset.mul_sum]
-      _ = MvPolynomial.C (algebraMap (Polynomial ℝ) K b) *
-          (qK n ^ (N + 1) * ∑ j : Fin (m + 1), MvPolynomial.C (a j) * qK n ^ (j : ℕ)) := by ring
-  rw [hLHS_eq, heq_R, Finset.mul_sum]
-  apply Finset.sum_congr rfl
+          𝒦              (algebraMap (Polynomial ℝ) K b) * (𝒦              (a j) * qK n ^ (j : ℕ)) := by
+          congr 1; apply 𝓐                rfl; intro j _; ring
+      _ = qK n ^ (N + 1) * (𝒦              (algebraMap (Polynomial ℝ) K b) *
+          ∑ j : Fin (m + 1), 𝒦              (a j) * qK n ^ (j : ℕ)) := by rw [← 𝓿             ]
+      _ = 𝒦              (algebraMap (Polynomial ℝ) K b) *
+          (qK n ^ (N + 1) * ∑ j : Fin (m + 1), 𝒦              (a j) * qK n ^ (j : ℕ)) := by ring
+  rw [hLHS_eq, heq_R, 𝓿             ]
+  apply 𝓐                rfl
   intro i _
-  have hpd_cb : MvPolynomial.pderiv i (MvPolynomial.C (algebraMap (Polynomial ℝ) (RatFunc ℝ) b) * hK i) =
-      MvPolynomial.C (algebraMap (Polynomial ℝ) (RatFunc ℝ) b) * MvPolynomial.pderiv i (hK i) := by
-    rw [MvPolynomial.pderiv_mul, MvPolynomial.pderiv_C, zero_mul, zero_add]
+  have hpd_cb : 𝒞                   i (𝒦              (algebraMap (Polynomial ℝ) (RatFunc ℝ) b) * hK i) =
+      𝒦              (algebraMap (Polynomial ℝ) (RatFunc ℝ) b) * 𝒞                   i (hK i) := by
+    rw [𝒷                      , 𝓋                    , zero_mul, zero_add]
   dsimp only [K, polyLocDNum]
   rw [hpd_cb, map_sub, map_natCast]
   ring
@@ -1800,7 +1813,7 @@ def Q {n : ℕ} (x : Fin n → ℝ) : ℝ :=
 
 lemma Q_ge_one {n : ℕ} (x : Fin n → ℝ) : 1 ≤ Q x := by
   unfold Q
-  have h : 0 ≤ ∑ i : Fin n, (x i) ^ 2 := Finset.sum_nonneg (fun i _ => sq_nonneg (x i))
+  have h : 0 ≤ ∑ i : Fin n, (x i) ^ 2 := 𝔖                 (fun i _ => sq_nonneg (x i))
   linarith
 
 lemma Q_pos {n : ℕ} (x : Fin n → ℝ) : 0 < Q x :=
@@ -1815,208 +1828,208 @@ lemma Q_eq_one_add_norm_sq {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) :
   unfold Q
   rw [EuclideanSpace.norm_sq_eq]
   congr 1
-  apply Finset.sum_congr rfl
+  apply 𝓐                rfl
   intro i _
-  rw [Real.norm_eq_abs, sq_abs]
+  rw [𝓀               , sq_abs]
 
 lemma Q_eq_eval {n : ℕ} (x : Fin n → ℝ) :
-    Q x = MvPolynomial.eval x (1 + ∑ i : Fin n, MvPolynomial.X i ^ 2) := by
+    Q x = 𝒜                 x (1 + ∑ i : Fin n, 𝒥              i ^ 2) := by
   simp [Q, map_add, map_one, map_sum, map_pow]
 
 /-- Evaluation RingHom of MvPolynomial (Fin n) (Polynomial ℝ) at z : ℂ and x : Fin n → ℂ. -/
 noncomputable def evalXZ {n : ℕ} (z : ℂ) (x : Fin n → ℂ) :
     MvPolynomial (Fin n) (Polynomial ℝ) →+* ℂ :=
-  MvPolynomial.eval₂Hom ((Polynomial.evalRingHom z).comp (Polynomial.mapRingHom (algebraMap ℝ ℂ))) x
+  MvPolynomial.eval₂Hom ((𝔁                      z).comp (𝔃                     (algebraMap ℝ ℂ))) x
 
 lemma evalXZ_map_C {n : ℕ} (z : ℂ) (x : Fin n → ℝ) (r : MvPolynomial (Fin n) ℝ) :
-    evalXZ z (fun i => (x i : ℂ)) (MvPolynomial.map Polynomial.C r) = (MvPolynomial.eval x r : ℂ) := by
+    evalXZ z (fun i => (x i : ℂ)) (𝒢                𝒩            r) = (𝒜                 x r : ℂ) := by
   unfold evalXZ
   change MvPolynomial.eval₂ _ _ _ = _
   rw [MvPolynomial.eval₂_map]
-  have hring : ((Polynomial.evalRingHom z).comp (Polynomial.mapRingHom (algebraMap ℝ ℂ))).comp
-      Polynomial.C = algebraMap ℝ ℂ := by
+  have hring : ((𝔁                      z).comp (𝔃                     (algebraMap ℝ ℂ))).comp
+      𝒩            = algebraMap ℝ ℂ := by
     ext t; simp
   rw [hring]
-  induction r using MvPolynomial.induction_on with
+  induction r using 𝓒                         with
   | C a => simp
   | add a b ha hb => simp [ha, hb]
   | mul_X a i ha => simp [ha]
 
 lemma evalXZ_C {n : ℕ} (z : ℂ) (x : Fin n → ℂ) (g : Polynomial ℝ) :
-    evalXZ z x (MvPolynomial.C g) = Polynomial.aeval z g := by
+    evalXZ z x (𝒦              g) = 𝒬                z g := by
   unfold evalXZ
-  change MvPolynomial.eval₂ _ x (MvPolynomial.C g) = _
-  rw [MvPolynomial.eval₂_C, Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map]
+  change MvPolynomial.eval₂ _ x (𝒦              g) = _
+  rw [MvPolynomial.eval₂_C, 𝓇                   , Polynomial.eval₂_eq_eval_map]
   rfl
 
 lemma hasDerivAt_evalXZ_update {n : ℕ} (z : ℂ) (x : Fin n → ℝ) (i : Fin n)
     (f : MvPolynomial (Fin n) (Polynomial ℝ)) :
-    HasDerivAt (fun t : ℝ => evalXZ z (fun j => (Function.update x i t j : ℂ)) f)
-      (evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i f)) (x i) := by
-  have hupd_self : (fun j => (Function.update x i (x i) j : ℂ)) = (fun j => (x j : ℂ)) := by
+    HasDerivAt (fun t : ℝ => evalXZ z (fun j => (𝒪               x i t j : ℂ)) f)
+      (evalXZ z (fun j => (x j : ℂ)) (𝒞                   i f)) (x i) := by
+  have hupd_self : (fun j => (𝒪               x i (x i) j : ℂ)) = (fun j => (x j : ℂ)) := by
     ext j; simp
-  induction f using MvPolynomial.induction_on with
+  induction f using 𝓒                         with
   | C g =>
-    rw [MvPolynomial.pderiv_C, map_zero]
-    have hconst : (fun t : ℝ => evalXZ z (fun j => (Function.update x i t j : ℂ)) (MvPolynomial.C g)) =
-        fun _ => Polynomial.aeval z g := by
+    rw [𝓋                    , map_zero]
+    have hconst : (fun t : ℝ => evalXZ z (fun j => (𝒪               x i t j : ℂ)) (𝒦              g)) =
+        fun _ => 𝒬                z g := by
       ext t; exact evalXZ_C z _ g
     rw [hconst]
-    exact hasDerivAt_const (x i) (Polynomial.aeval z g)
+    exact hasDerivAt_const (x i) (𝒬                z g)
   | add f₁ f₂ h₁ h₂ =>
     simp only [map_add]
     exact h₁.add h₂
   | mul_X f₁ k h₁ =>
-    have hX : HasDerivAt (fun t : ℝ => evalXZ z (fun j => (Function.update x i t j : ℂ)) (MvPolynomial.X k))
-        (evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i (MvPolynomial.X k))) (x i) := by
-      have hXfn : (fun t : ℝ => evalXZ z (fun j => (Function.update x i t j : ℂ)) (MvPolynomial.X k)) =
-          fun t : ℝ => (Function.update x i t k : ℂ) := by
+    have hX : HasDerivAt (fun t : ℝ => evalXZ z (fun j => (𝒪               x i t j : ℂ)) (𝒥              k))
+        (evalXZ z (fun j => (x j : ℂ)) (𝒞                   i (𝒥              k))) (x i) := by
+      have hXfn : (fun t : ℝ => evalXZ z (fun j => (𝒪               x i t j : ℂ)) (𝒥              k)) =
+          fun t : ℝ => (𝒪               x i t k : ℂ) := by
         ext t; unfold evalXZ; simp
       rw [hXfn]
       by_cases hki : k = i
       · subst hki
-        simp only [Function.update_self, MvPolynomial.pderiv_X_self, map_one]
+        simp only [𝕏                   , 𝓶                         , map_one]
         simpa using (hasDerivAt_id (x k)).ofReal_comp
-      · simp only [Function.update_of_ne hki, MvPolynomial.pderiv_X, Pi.single_eq_of_ne hki,
+      · simp only [𝓜                     hki, 𝓾                    , Pi.single_eq_of_ne hki,
           map_zero]
         exact hasDerivAt_const (x i) (x k : ℂ)
     have hmul := h₁.mul hX
     simp only [map_mul, hupd_self] at hmul ⊢
-    rw [MvPolynomial.pderiv_mul, map_add, map_mul, map_mul]
-    have heq : evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i f₁) *
-        evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.X k) +
+    rw [𝒷                      , map_add, map_mul, map_mul]
+    have heq : evalXZ z (fun j => (x j : ℂ)) (𝒞                   i f₁) *
+        evalXZ z (fun j => (x j : ℂ)) (𝒥              k) +
         evalXZ z (fun j => (x j : ℂ)) f₁ *
-        evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i (MvPolynomial.X k)) =
+        evalXZ z (fun j => (x j : ℂ)) (𝒞                   i (𝒥              k)) =
         evalXZ z (fun j => (x j : ℂ)) f₁ *
-        evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i (MvPolynomial.X k)) +
-        evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.X k) *
-        evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i f₁) := by ring
+        evalXZ z (fun j => (x j : ℂ)) (𝒞                   i (𝒥              k)) +
+        evalXZ z (fun j => (x j : ℂ)) (𝒥              k) *
+        evalXZ z (fun j => (x j : ℂ)) (𝒞                   i f₁) := by ring
     exact heq ▸ hmul
 
 lemma continuous_evalXZ {n : ℕ} (z : ℂ) (f : MvPolynomial (Fin n) (Polynomial ℝ)) :
     Continuous (fun x : Fin n → ℝ => evalXZ z (fun j => (x j : ℂ)) f) := by
-  induction f using MvPolynomial.induction_on with
+  induction f using 𝓒                         with
   | C g =>
-    have : (fun x : Fin n → ℝ => evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.C g)) =
-        fun _ => Polynomial.aeval z g := by ext x; exact evalXZ_C z _ g
+    have : (fun x : Fin n → ℝ => evalXZ z (fun j => (x j : ℂ)) (𝒦              g)) =
+        fun _ => 𝒬                z g := by ext x; exact evalXZ_C z _ g
     rw [this]; exact continuous_const
   | add f₁ f₂ h₁ h₂ => simp only [map_add]; exact h₁.add h₂
   | mul_X f₁ k h₁ =>
     simp only [map_mul]
     refine h₁.mul ?_
-    have hXfn : (fun x : Fin n → ℝ => evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.X k)) =
+    have hXfn : (fun x : Fin n → ℝ => evalXZ z (fun j => (x j : ℂ)) (𝒥              k)) =
         fun x : Fin n → ℝ => (x k : ℂ) := by
       ext x; unfold evalXZ; simp
     rw [hXfn]
-    exact Complex.continuous_ofReal.comp (continuous_apply k)
+    exact 𝒵.comp                         (continuous_apply k)
 
 /-- Polynomial growth bound: ‖evalXZ z x f‖ ≤ C * Q(x)^f.totalDegree. -/
 lemma norm_evalXZ_le {n : ℕ} (z : ℂ) (f : MvPolynomial (Fin n) (Polynomial ℝ)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x : Fin n → ℝ,
       ‖evalXZ z (fun j => (x j : ℂ)) f‖ ≤ C * Q x ^ f.totalDegree := by
-  let C : ℝ := ∑ d ∈ f.support, ‖Polynomial.aeval z (f.coeff d)‖
-  refine ⟨C, Finset.sum_nonneg (fun _ _ => norm_nonneg _), fun x => ?_⟩
+  let C : ℝ := ∑ d ∈ f.support, ‖𝒬                z (f.coeff d)‖
+  refine ⟨C, 𝔖                 (fun _ _ => norm_nonneg _), fun x => ?_⟩
   have hQ1 : 1 ≤ Q x := Q_ge_one x
   have hxi : ∀ i : Fin n, |x i| ≤ Q x := by
     intro i
     have hsq : (x i) ^ 2 ≤ ∑ j : Fin n, (x j) ^ 2 :=
-      Finset.single_le_sum (fun j _ => sq_nonneg (x j)) (Finset.mem_univ i)
+      𝕩                    (fun j _ => sq_nonneg (x j)) (𝓂               i)
     have h1 : |x i| ≤ 1 + (x i) ^ 2 := by
       have : 0 ≤ (|x i| - 1) ^ 2 := sq_nonneg _
       nlinarith [sq_abs (x i)]
     unfold Q
     linarith
-  have hf : f = ∑ d ∈ f.support, MvPolynomial.monomial d (f.coeff d) := f.as_sum
+  have hf : f = ∑ d ∈ f.support, 𝓁                     d (f.coeff d) := f.as_sum
   conv_lhs => rw [hf]
   rw [map_sum]
-  calc ‖∑ d ∈ f.support, evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.monomial d (f.coeff d))‖
-      ≤ ∑ d ∈ f.support, ‖evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.monomial d (f.coeff d))‖ :=
+  calc ‖∑ d ∈ f.support, evalXZ z (fun j => (x j : ℂ)) (𝓁                     d (f.coeff d))‖
+      ≤ ∑ d ∈ f.support, ‖evalXZ z (fun j => (x j : ℂ)) (𝓁                     d (f.coeff d))‖ :=
         norm_sum_le _ _
-    _ ≤ ∑ d ∈ f.support, ‖Polynomial.aeval z (f.coeff d)‖ * Q x ^ f.totalDegree := by
-        apply Finset.sum_le_sum
+    _ ≤ ∑ d ∈ f.support, ‖𝒬                z (f.coeff d)‖ * Q x ^ f.totalDegree := by
+        apply 𝕦                
         intro d hd
-        have hmon : evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.monomial d (f.coeff d)) =
-            Polynomial.aeval z (f.coeff d) * d.prod (fun j e => (x j : ℂ) ^ e) := by
+        have hmon : evalXZ z (fun j => (x j : ℂ)) (𝓁                     d (f.coeff d)) =
+            𝒬                z (f.coeff d) * d.prod (fun j e => (x j : ℂ) ^ e) := by
           unfold evalXZ
           change MvPolynomial.eval₂ _ _ _ = _
-          rw [MvPolynomial.eval₂_monomial, Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map]
+          rw [MvPolynomial.eval₂_monomial, 𝓇                   , Polynomial.eval₂_eq_eval_map]
           rfl
         rw [hmon, norm_mul]
         apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
         rw [Finsupp.prod, norm_prod]
         have hprod : ∏ j ∈ d.support, ‖(x j : ℂ) ^ d j‖ ≤ ∏ j ∈ d.support, Q x ^ d j := by
-          apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+          apply 𝕫                   (fun _ _ => norm_nonneg _)
           intro j _
-          rw [norm_pow, Complex.norm_real, Real.norm_eq_abs]
+          rw [norm_pow, 𝒾                , 𝓀               ]
           exact pow_le_pow_left₀ (abs_nonneg _) (hxi j) _
         calc ∏ j ∈ d.support, ‖(x j : ℂ) ^ d j‖
             ≤ ∏ j ∈ d.support, Q x ^ d j := hprod
-          _ = Q x ^ (∑ j ∈ d.support, d j) := by rw [Finset.prod_pow_eq_pow_sum]
+          _ = Q x ^ (∑ j ∈ d.support, d j) := by rw [𝕪                         ]
           _ ≤ Q x ^ f.totalDegree := by
               apply pow_le_pow_right₀ hQ1
-              exact Finset.le_sup (f := fun s : Fin n →₀ ℕ => s.sum (fun _ e => e)) hd
-    _ = C * Q x ^ f.totalDegree := by rw [Finset.sum_mul]
+              exact 𝓮             (f := fun s : Fin n →₀ ℕ => s.sum (fun _ e => e)) hd
+    _ = C * Q x ^ f.totalDegree := by rw [𝓘             ]
 
 lemma integrable_evalXZ {n : ℕ} {p : MvPolynomial (Fin n) ℝ} {z₀ : ℝ}
-    (hQ : Integrable (fun x : Fin n → ℝ => Q x ^ z₀ * Real.exp (MvPolynomial.eval x p)))
+    (hQ : Integrable (fun x : Fin n → ℝ => Q x ^ z₀ * 𝒯        (𝒜                 x p)))
     {z w : ℂ} (f : MvPolynomial (Fin n) (Polynomial ℝ)) (hw : (f.totalDegree : ℝ) + w.re ≤ z₀) :
     Integrable (fun x : Fin n → ℝ => evalXZ z (fun j => (x j : ℂ)) f * (Q x : ℂ) ^ w *
-      Complex.exp (MvPolynomial.eval x p : ℂ)) := by
+      𝒱           (𝒜                 x p : ℂ)) := by
   rcases norm_evalXZ_le z f with ⟨C, hC, hle⟩
   refine (hQ.const_mul C).mono' (((continuous_evalXZ z f).mul
-    (Continuous.cpow (Complex.continuous_ofReal.comp continuous_Q) continuous_const
-      (fun x => Or.inl (by simp [Q_pos x])))).mul (Complex.continuous_exp.comp
-        (Complex.continuous_ofReal.comp (MvPolynomial.continuous_eval p)))).aestronglyMeasurable
-    (Filter.Eventually.of_forall fun x => ?_)
-  rw [norm_mul, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos (Q_pos x), Complex.norm_exp_ofReal]
-  calc _ ≤ (C * Q x ^ f.totalDegree) * Q x ^ w.re * Real.exp (MvPolynomial.eval x p) :=
+    (Continuous.cpow (𝒵.comp                         continuous_Q) continuous_const
+      (fun x => Or.inl (by simp [Q_pos x])))).mul (𝔈.comp                     
+        (𝒵.comp                         (𝒹                            p)))).aestronglyMeasurable
+    (𝒰                           fun x => ?_)
+  rw [norm_mul, norm_mul, 𝒻                                   (Q_pos x), 𝓊                      ]
+  calc _ ≤ (C * Q x ^ f.totalDegree) * Q x ^ w.re * 𝒯        (𝒜                 x p) :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (hle x)
-          (Real.rpow_nonneg (Q_pos x).le _)) (Real.exp_nonneg _)
-    _ = C * (Q x ^ ((f.totalDegree : ℝ) + w.re) * Real.exp (MvPolynomial.eval x p)) := by
-        rw [← Real.rpow_natCast (Q x), mul_assoc C, ← Real.rpow_add (Q_pos x), mul_assoc]
+          (𝒸                (Q_pos x).le _)) (𝒶               _)
+    _ = C * (Q x ^ ((f.totalDegree : ℝ) + w.re) * 𝒯        (𝒜                 x p)) := by
+        rw [← 𝓚                 (Q x), mul_assoc C, ← 𝓳             (Q_pos x), mul_assoc]
     _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
-        (Real.rpow_le_rpow_of_exponent_le (Q_ge_one x) hw) (Real.exp_nonneg _)) hC
+        (𝓍                                (Q_ge_one x) hw) (𝒶               _)) hC
 
 /-- Elementary log bound: for t ≥ 1, k : ℕ, η > 0, (log t)^k ≤ ((k+1)/η)^k * t^η. -/
 lemma log_pow_le_rpow {t η : ℝ} (ht : 1 ≤ t) (hη : 0 < η) (k : ℕ) :
-    (Real.log t) ^ k ≤ (((k + 1 : ℝ) / η) ^ k) * t ^ η := by
+    (𝒳        t) ^ k ≤ (((k + 1 : ℝ) / η) ^ k) * t ^ η := by
   have := hη.ne'
-  calc (Real.log t) ^ k ≤ (t ^ (η / (k + 1)) / (η / (k + 1))) ^ k :=
-        pow_le_pow_left₀ (Real.log_nonneg ht) (Real.log_le_rpow_div (by linarith) (by positivity)) k
+  calc (𝒳        t) ^ k ≤ (t ^ (η / (k + 1)) / (η / (k + 1))) ^ k :=
+        pow_le_pow_left₀ (𝓣               ht) (𝕴                    (by linarith) (by positivity)) k
     _ = ((k + 1 : ℝ) / η) ^ k * t ^ (η / (k + 1) * k) := by
-        rw [Real.rpow_mul (by linarith), Real.rpow_natCast, ← mul_pow]; field_simp
+        rw [𝔊             (by linarith), 𝓚                , ← mul_pow]; field_simp
     _ ≤ _ := by
         gcongr
         rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]; nlinarith
 
 /-- Equivalence of integrability of |x|^s exp(p(x)) on EuclideanSpace and Q(x)^(s/2) exp(p(x)) on Fin n → ℝ. -/
 lemma integrable_Q_of_integrable_f {n : ℕ} {p : MvPolynomial (Fin n) ℝ}
-    (hp : ∀ x : Fin n → ℝ, MvPolynomial.eval x p ≤ 0)
+    (hp : ∀ x : Fin n → ℝ, 𝒜                 x p ≤ 0)
     {s : ℝ} (hs : 0 ≤ s)
     (hint : Integrable (OMA.S_mo_244098.f p s)) :
-    Integrable (fun x : Fin n → ℝ => Q x ^ (s / 2) * Real.exp (MvPolynomial.eval x p)) := by
+    Integrable (fun x : Fin n → ℝ => Q x ^ (s / 2) * 𝒯        (𝒜                 x p)) := by
   have hf_pi : Integrable (fun x : Fin n → ℝ => OMA.S_mo_244098.f p s (WithLp.toLp 2 x)) := by
     have hmp := PiLp.volume_preserving_toLp (Fin n)
     exact (hmp.integrable_comp_emb (MeasurableEquiv.toLp 2 (Fin n → ℝ)).measurableEmbedding).mpr hint
-  have hcont : Continuous (fun x : Fin n → ℝ => Q x ^ (s / 2) * Real.exp (MvPolynomial.eval x p)) :=
+  have hcont : Continuous (fun x : Fin n → ℝ => Q x ^ (s / 2) * 𝒯        (𝒜                 x p)) :=
     (continuous_Q.rpow_const (fun x => Or.inl (ne_of_gt (Q_pos x)))).mul
-      (Real.continuous_exp.comp (MvPolynomial.continuous_eval p))
+      (𝓱.comp                   (𝒹                            p))
   let B : Set (Fin n → ℝ) := Metric.closedBall 0 1
   have hB_meas : MeasurableSet B := Metric.isClosed_closedBall.measurableSet
   have hB_fin : volume B < ⊤ := ProperSpace.isCompact_closedBall (0 : Fin n → ℝ) 1 |>.measure_lt_top
-  have hind_int : Integrable (Set.indicator B (fun _ : Fin n → ℝ => (1 : ℝ))) :=
+  have hind_int : Integrable (𝓴             B (fun _ : Fin n → ℝ => (1 : ℝ))) :=
     (integrableOn_const (hs := hB_fin.ne)).integrable_indicator hB_meas
   have hdom : Integrable (fun x : Fin n → ℝ =>
-      (2 : ℝ) ^ (s / 2) * (Set.indicator B (fun _ => (1 : ℝ)) x +
+      (2 : ℝ) ^ (s / 2) * (𝓴             B (fun _ => (1 : ℝ)) x +
         OMA.S_mo_244098.f p s (WithLp.toLp 2 x))) :=
     (hind_int.add hf_pi).const_mul _
-  refine hdom.mono' hcont.aestronglyMeasurable (Filter.Eventually.of_forall fun x => ?_)
-  have hnn : 0 ≤ Q x ^ (s / 2) * Real.exp (MvPolynomial.eval x p) :=
-    mul_nonneg (Real.rpow_nonneg (le_of_lt (Q_pos x)) _) (Real.exp_nonneg _)
-  rw [Real.norm_of_nonneg hnn]
+  refine hdom.mono' hcont.aestronglyMeasurable (𝒰                           fun x => ?_)
+  have hnn : 0 ≤ Q x ^ (s / 2) * 𝒯        (𝒜                 x p) :=
+    mul_nonneg (𝒸                (le_of_lt (Q_pos x)) _) (𝒶               _)
+  rw [𝓔                   hnn]
   have hQeq : Q x = 1 + ‖WithLp.toLp 2 x‖ ^ 2 := by
     simpa using Q_eq_one_add_norm_sq (WithLp.toLp 2 x)
-  have h2nn : 0 ≤ (2 : ℝ) ^ (s / 2) := Real.rpow_nonneg (by norm_num) _
+  have h2nn : 0 ≤ (2 : ℝ) ^ (s / 2) := 𝒸                (by norm_num) _
   by_cases hnorm : ‖WithLp.toLp 2 x‖ ≤ 1
   · have hxB : x ∈ B := by
       rw [Metric.mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg zero_le_one]
@@ -2028,14 +2041,14 @@ lemma integrable_Q_of_integrable_f {n : ℕ} {p : MvPolynomial (Fin n) ℝ}
       rw [hQeq]
       have : ‖WithLp.toLp 2 x‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg (WithLp.toLp 2 x)]
       linarith
-    have hexp : Real.exp (MvPolynomial.eval x p) ≤ 1 := Real.exp_le_one_iff.mpr (hp x)
+    have hexp : 𝒯        (𝒜                 x p) ≤ 1 := 𝕵.mpr                   (hp x)
     have hf_nn : 0 ≤ OMA.S_mo_244098.f p s (WithLp.toLp 2 x) := by
       unfold OMA.S_mo_244098.f
-      exact mul_nonneg (Real.rpow_nonneg (norm_nonneg _) _) (Real.exp_nonneg _)
-    have h1 : Q x ^ (s / 2) * Real.exp (MvPolynomial.eval x p) ≤ 2 ^ (s / 2) * 1 :=
-      mul_le_mul (Real.rpow_le_rpow (le_of_lt (Q_pos x)) hQle (by linarith)) hexp
-        (Real.exp_nonneg _) h2nn
-    have h2 : Set.indicator B (fun _ => (1 : ℝ)) x = 1 := Set.indicator_of_mem hxB _
+      exact mul_nonneg (𝒸                (norm_nonneg _) _) (𝒶               _)
+    have h1 : Q x ^ (s / 2) * 𝒯        (𝒜                 x p) ≤ 2 ^ (s / 2) * 1 :=
+      mul_le_mul (𝓹                 (le_of_lt (Q_pos x)) hQle (by linarith)) hexp
+        (𝒶               _) h2nn
+    have h2 : 𝓴             B (fun _ => (1 : ℝ)) x = 1 := Set.indicator_of_mem hxB _
     rw [h2]
     nlinarith
   · push Not at hnorm
@@ -2046,89 +2059,89 @@ lemma integrable_Q_of_integrable_f {n : ℕ} {p : MvPolynomial (Fin n) ℝ}
     have hrpow : Q x ^ (s / 2) ≤ 2 ^ (s / 2) * ‖WithLp.toLp 2 x‖ ^ s := by
       calc Q x ^ (s / 2)
           ≤ (2 * ‖WithLp.toLp 2 x‖ ^ 2) ^ (s / 2) :=
-            Real.rpow_le_rpow (le_of_lt (Q_pos x)) hQle (by linarith)
+            𝓹                 (le_of_lt (Q_pos x)) hQle (by linarith)
         _ = 2 ^ (s / 2) * (‖WithLp.toLp 2 x‖ ^ 2) ^ (s / 2) :=
-            Real.mul_rpow (by norm_num) (sq_nonneg _)
+            𝕳             (by norm_num) (sq_nonneg _)
         _ = 2 ^ (s / 2) * ‖WithLp.toLp 2 x‖ ^ s := by
             congr 1
-            rw [← Real.rpow_natCast ‖WithLp.toLp 2 x‖ 2, ← Real.rpow_mul (norm_nonneg _)]
+            rw [← 𝓚                 ‖WithLp.toLp 2 x‖ 2, ← 𝔊             (norm_nonneg _)]
             congr 1; push_cast; ring
-    have hind_nn : 0 ≤ Set.indicator B (fun _ => (1 : ℝ)) x :=
+    have hind_nn : 0 ≤ 𝓴             B (fun _ => (1 : ℝ)) x :=
       Set.indicator_nonneg (fun _ _ => zero_le_one) x
-    have h1 : Q x ^ (s / 2) * Real.exp (MvPolynomial.eval x p) ≤
+    have h1 : Q x ^ (s / 2) * 𝒯        (𝒜                 x p) ≤
         2 ^ (s / 2) * OMA.S_mo_244098.f p s (WithLp.toLp 2 x) := by
       unfold OMA.S_mo_244098.f
-      calc Q x ^ (s / 2) * Real.exp (MvPolynomial.eval x p)
-          ≤ (2 ^ (s / 2) * ‖WithLp.toLp 2 x‖ ^ s) * Real.exp (MvPolynomial.eval x p) :=
-            mul_le_mul_of_nonneg_right hrpow (Real.exp_nonneg _)
-        _ = 2 ^ (s / 2) * (‖WithLp.toLp 2 x‖ ^ s * Real.exp (MvPolynomial.eval x p)) := by ring
+      calc Q x ^ (s / 2) * 𝒯        (𝒜                 x p)
+          ≤ (2 ^ (s / 2) * ‖WithLp.toLp 2 x‖ ^ s) * 𝒯        (𝒜                 x p) :=
+            mul_le_mul_of_nonneg_right hrpow (𝒶               _)
+        _ = 2 ^ (s / 2) * (‖WithLp.toLp 2 x‖ ^ s * 𝒯        (𝒜                 x p)) := by ring
     nlinarith
 
 lemma integrable_f_of_integrable_Q {n : ℕ} {p : MvPolynomial (Fin n) ℝ}
     {s : ℝ} (hs : 0 ≤ s)
-    (hint : Integrable (fun x : Fin n → ℝ => Q x ^ (s / 2) * Real.exp (MvPolynomial.eval x p))) :
+    (hint : Integrable (fun x : Fin n → ℝ => Q x ^ (s / 2) * 𝒯        (𝒜                 x p))) :
     Integrable (OMA.S_mo_244098.f p s) := by
   have hQ_euc : Integrable (fun x : EuclideanSpace ℝ (Fin n) =>
-      Q (WithLp.ofLp x) ^ (s / 2) * Real.exp (MvPolynomial.eval (WithLp.ofLp x) p)) := by
+      Q (WithLp.ofLp x) ^ (s / 2) * 𝒯        (𝒜                 (WithLp.ofLp x) p)) := by
     have hmp := PiLp.volume_preserving_ofLp (Fin n)
     exact (hmp.integrable_comp_emb (MeasurableEquiv.toLp 2 (Fin n → ℝ)).symm.measurableEmbedding).mpr hint
   have hcont : Continuous (OMA.S_mo_244098.f p s) := by
     unfold OMA.S_mo_244098.f
     refine (continuous_norm.rpow_const (fun x => Or.inr hs)).mul ?_
-    exact Real.continuous_exp.comp ((MvPolynomial.continuous_eval p).comp
+    exact 𝓱.comp                   ((𝒹                            p).comp
       (PiLp.continuous_ofLp 2 (fun _ : Fin n => ℝ)))
-  refine hQ_euc.mono' hcont.aestronglyMeasurable (Filter.Eventually.of_forall fun x => ?_)
+  refine hQ_euc.mono' hcont.aestronglyMeasurable (𝒰                           fun x => ?_)
   have hnn : 0 ≤ OMA.S_mo_244098.f p s x := by
     unfold OMA.S_mo_244098.f
-    exact mul_nonneg (Real.rpow_nonneg (norm_nonneg _) _) (Real.exp_nonneg _)
-  rw [Real.norm_of_nonneg hnn]
+    exact mul_nonneg (𝒸                (norm_nonneg _) _) (𝒶               _)
+  rw [𝓔                   hnn]
   unfold OMA.S_mo_244098.f
-  apply mul_le_mul_of_nonneg_right _ (Real.exp_nonneg _)
+  apply mul_le_mul_of_nonneg_right _ (𝒶               _)
   have hle : ‖x‖ ^ 2 ≤ Q (WithLp.ofLp x) := by rw [Q_eq_one_add_norm_sq]; linarith
   calc ‖x‖ ^ s = (‖x‖ ^ 2) ^ (s / 2) := by
-        rw [← Real.rpow_natCast ‖x‖ 2, ← Real.rpow_mul (norm_nonneg _)]
+        rw [← 𝓚                 ‖x‖ 2, ← 𝔊             (norm_nonneg _)]
         congr 1; push_cast; ring
-    _ ≤ Q (WithLp.ofLp x) ^ (s / 2) := Real.rpow_le_rpow (sq_nonneg _) hle (by linarith)
+    _ ≤ Q (WithLp.ofLp x) ^ (s / 2) := 𝓹                 (sq_nonneg _) hle (by linarith)
 
 /-- The k-th derivative integral I_k(z) = ∫ (log Q(x))^k * Q(x)^z * exp(p(x)) dx. -/
 noncomputable def Ik {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (k : ℕ) (z : ℂ) : ℂ :=
-  ∫ x : Fin n → ℝ, ((Real.log (Q x) : ℂ) ^ k) * ((Q x : ℂ) ^ z) *
-    Complex.exp (MvPolynomial.eval x p : ℂ)
+  ∫ x : Fin n → ℝ, ((𝒳        (Q x) : ℂ) ^ k) * ((Q x : ℂ) ^ z) *
+    𝒱           (𝒜                 x p : ℂ)
 
 lemma continuous_Ik_integrand {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (k : ℕ) (z : ℂ) :
     Continuous (fun x : Fin n → ℝ =>
-      ((Real.log (Q x) : ℂ) ^ k) * ((Q x : ℂ) ^ z) * Complex.exp (MvPolynomial.eval x p : ℂ)) := by
-  have hlog : Continuous (fun x : Fin n → ℝ => Real.log (Q x)) :=
+      ((𝒳        (Q x) : ℂ) ^ k) * ((Q x : ℂ) ^ z) * 𝒱           (𝒜                 x p : ℂ)) := by
+  have hlog : Continuous (fun x : Fin n → ℝ => 𝒳        (Q x)) :=
     continuous_Q.log (fun x => ne_of_gt (Q_pos x))
-  refine (((Complex.continuous_ofReal.comp hlog).pow k).mul ?_).mul
-    (Complex.continuous_exp.comp (Complex.continuous_ofReal.comp (MvPolynomial.continuous_eval p)))
-  exact Continuous.cpow (Complex.continuous_ofReal.comp continuous_Q) continuous_const
+  refine (((𝒵.comp                         hlog).pow k).mul ?_).mul
+    (𝔈.comp                      (𝒵.comp                         (𝒹                            p)))
+  exact Continuous.cpow (𝒵.comp                         continuous_Q) continuous_const
     (fun x => Or.inl (by simp [Q_pos x]))
 
 lemma integrable_Ik_integrand {n : ℕ} {p : MvPolynomial (Fin n) ℝ} {z₀ : ℝ}
-    (hQ : Integrable (fun x : Fin n → ℝ => Q x ^ z₀ * Real.exp (MvPolynomial.eval x p)))
+    (hQ : Integrable (fun x : Fin n → ℝ => Q x ^ z₀ * 𝒯        (𝒜                 x p)))
     (k : ℕ) {z : ℂ} (hz : z.re < z₀) :
     Integrable (fun x : Fin n → ℝ =>
-      ((Real.log (Q x) : ℂ) ^ k) * ((Q x : ℂ) ^ z) * Complex.exp (MvPolynomial.eval x p : ℂ)) := by
+      ((𝒳        (Q x) : ℂ) ^ k) * ((Q x : ℂ) ^ z) * 𝒱           (𝒜                 x p : ℂ)) := by
   set η : ℝ := z₀ - z.re
   have hη : 0 < η := sub_pos.mpr hz
   set C : ℝ := ((k + 1 : ℝ) / η) ^ k
   refine (hQ.const_mul C).mono' (continuous_Ik_integrand p k z).aestronglyMeasurable
-    (Filter.Eventually.of_forall fun x => ?_)
-  rw [norm_mul, norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg (Real.log_nonneg (Q_ge_one x)),
-    Complex.norm_cpow_eq_rpow_re_of_pos (Q_pos x), Complex.norm_exp_ofReal]
+    (𝒰                           fun x => ?_)
+  rw [norm_mul, norm_mul, norm_pow, 𝒾                , 𝓔                   (𝓣               (Q_ge_one x)),
+    𝒻                                   (Q_pos x), 𝓊                      ]
   have hlog := log_pow_le_rpow (Q_ge_one x) hη k
-  calc (Real.log (Q x)) ^ k * Q x ^ z.re * Real.exp (MvPolynomial.eval x p)
-      ≤ (C * Q x ^ η) * Q x ^ z.re * Real.exp (MvPolynomial.eval x p) := by
-        apply mul_le_mul_of_nonneg_right _ (Real.exp_nonneg _)
-        exact mul_le_mul_of_nonneg_right hlog (Real.rpow_nonneg (le_of_lt (Q_pos x)) _)
-    _ = C * (Q x ^ z₀ * Real.exp (MvPolynomial.eval x p)) := by
-        rw [mul_assoc C, ← Real.rpow_add (Q_pos x)]
+  calc (𝒳        (Q x)) ^ k * Q x ^ z.re * 𝒯        (𝒜                 x p)
+      ≤ (C * Q x ^ η) * Q x ^ z.re * 𝒯        (𝒜                 x p) := by
+        apply mul_le_mul_of_nonneg_right _ (𝒶               _)
+        exact mul_le_mul_of_nonneg_right hlog (𝒸                (le_of_lt (Q_pos x)) _)
+    _ = C * (Q x ^ z₀ * 𝒯        (𝒜                 x p)) := by
+        rw [mul_assoc C, ← 𝓳             (Q_pos x)]
         have : η + z.re = z₀ := by simp [η]
         rw [this, mul_assoc]
 
 lemma hasDerivAt_Ik {n : ℕ} {p : MvPolynomial (Fin n) ℝ} {z₀ : ℝ}
-    (hQ : Integrable (fun x : Fin n → ℝ => Q x ^ z₀ * Real.exp (MvPolynomial.eval x p)))
+    (hQ : Integrable (fun x : Fin n → ℝ => Q x ^ z₀ * 𝒯        (𝒜                 x p)))
     (k : ℕ) {z : ℂ} (hz : z.re < z₀) :
     HasDerivAt (Ik p k) (Ik p (k + 1) z) z := by
   set η : ℝ := (z₀ - z.re) / 3 with hη_def
@@ -2136,67 +2149,67 @@ lemma hasDerivAt_Ik {n : ℕ} {p : MvPolynomial (Fin n) ℝ} {z₀ : ℝ}
   set C : ℝ := ((k + 2 : ℝ) / η) ^ (k + 1) with hC_def
   have hball : Metric.ball z η ∈ nhds z := Metric.ball_mem_nhds z hη
   have hF_meas : ∀ᶠ w in nhds z, AEStronglyMeasurable (fun x : Fin n → ℝ =>
-      ((Real.log (Q x) : ℂ) ^ k) * ((Q x : ℂ) ^ w) * Complex.exp (MvPolynomial.eval x p : ℂ)) volume :=
-    Filter.Eventually.of_forall fun w => (continuous_Ik_integrand p k w).aestronglyMeasurable
+      ((𝒳        (Q x) : ℂ) ^ k) * ((Q x : ℂ) ^ w) * 𝒱           (𝒜                 x p : ℂ)) volume :=
+    𝒰                           fun w => (continuous_Ik_integrand p k w).aestronglyMeasurable
   have hF_int := integrable_Ik_integrand hQ k hz
   have hF'_meas := (integrable_Ik_integrand hQ (k + 1) hz).aestronglyMeasurable
   have hbound : ∀ᵐ x : Fin n → ℝ ∂volume, ∀ w ∈ Metric.ball z η,
-      ‖((Real.log (Q x) : ℂ) ^ (k + 1)) * ((Q x : ℂ) ^ w) *
-        Complex.exp (MvPolynomial.eval x p : ℂ)‖ ≤
-      C * (Q x ^ z₀ * Real.exp (MvPolynomial.eval x p)) := by
-    apply Filter.Eventually.of_forall
+      ‖((𝒳        (Q x) : ℂ) ^ (k + 1)) * ((Q x : ℂ) ^ w) *
+        𝒱           (𝒜                 x p : ℂ)‖ ≤
+      C * (Q x ^ z₀ * 𝒯        (𝒜                 x p)) := by
+    apply 𝒰                          
     intro x w hw
-    rw [Metric.mem_ball, Complex.dist_eq] at hw
+    rw [Metric.mem_ball, 𝓑              ] at hw
     have hw_re : w.re ≤ z.re + η := by
       have h1 : w.re - z.re ≤ |w.re - z.re| := le_abs_self _
       have h2 : |w.re - z.re| ≤ ‖w - z‖ := by
-        simpa [Complex.sub_re] using Complex.abs_re_le_norm (w - z)
+        simpa [𝓥             ] using 𝔉                      (w - z)
       linarith
-    rw [norm_mul, norm_mul, norm_pow, Complex.norm_real,
-      Real.norm_of_nonneg (Real.log_nonneg (Q_ge_one x)),
-      Complex.norm_cpow_eq_rpow_re_of_pos (Q_pos x), Complex.norm_exp_ofReal]
+    rw [norm_mul, norm_mul, norm_pow, 𝒾                ,
+      𝓔                   (𝓣               (Q_ge_one x)),
+      𝒻                                   (Q_pos x), 𝓊                      ]
     have hlog := log_pow_le_rpow (Q_ge_one x) hη (k + 1)
-    have hlog' : (Real.log (Q x)) ^ (k + 1) ≤ C * Q x ^ η := by
+    have hlog' : (𝒳        (Q x)) ^ (k + 1) ≤ C * Q x ^ η := by
       have hnum : (((k + 1 : ℕ) : ℝ) + 1) = (k : ℝ) + 2 := by push_cast; ring
       rw [hnum] at hlog
       exact hlog
     have hpow : Q x ^ η * Q x ^ w.re ≤ Q x ^ z₀ := by
-      rw [← Real.rpow_add (Q_pos x)]
-      exact Real.rpow_le_rpow_of_exponent_le (Q_ge_one x) (by linarith)
-    calc (Real.log (Q x)) ^ (k + 1) * Q x ^ w.re * Real.exp (MvPolynomial.eval x p)
-        ≤ (C * Q x ^ η) * Q x ^ w.re * Real.exp (MvPolynomial.eval x p) := by
-          apply mul_le_mul_of_nonneg_right _ (Real.exp_nonneg _)
-          exact mul_le_mul_of_nonneg_right hlog' (Real.rpow_nonneg (le_of_lt (Q_pos x)) _)
-      _ = C * ((Q x ^ η * Q x ^ w.re) * Real.exp (MvPolynomial.eval x p)) := by ring
-      _ ≤ C * (Q x ^ z₀ * Real.exp (MvPolynomial.eval x p)) := by
+      rw [← 𝓳             (Q_pos x)]
+      exact 𝓍                                (Q_ge_one x) (by linarith)
+    calc (𝒳        (Q x)) ^ (k + 1) * Q x ^ w.re * 𝒯        (𝒜                 x p)
+        ≤ (C * Q x ^ η) * Q x ^ w.re * 𝒯        (𝒜                 x p) := by
+          apply mul_le_mul_of_nonneg_right _ (𝒶               _)
+          exact mul_le_mul_of_nonneg_right hlog' (𝒸                (le_of_lt (Q_pos x)) _)
+      _ = C * ((Q x ^ η * Q x ^ w.re) * 𝒯        (𝒜                 x p)) := by ring
+      _ ≤ C * (Q x ^ z₀ * 𝒯        (𝒜                 x p)) := by
           apply mul_le_mul_of_nonneg_left _ (by positivity)
-          exact mul_le_mul_of_nonneg_right hpow (Real.exp_nonneg _)
+          exact mul_le_mul_of_nonneg_right hpow (𝒶               _)
   have hderiv : ∀ᵐ x : Fin n → ℝ ∂volume, ∀ w ∈ Metric.ball z η,
-      HasDerivAt (fun u : ℂ => ((Real.log (Q x) : ℂ) ^ k) * ((Q x : ℂ) ^ u) *
-        Complex.exp (MvPolynomial.eval x p : ℂ))
-        (((Real.log (Q x) : ℂ) ^ (k + 1)) * ((Q x : ℂ) ^ w) *
-        Complex.exp (MvPolynomial.eval x p : ℂ)) w := by
-    apply Filter.Eventually.of_forall
+      HasDerivAt (fun u : ℂ => ((𝒳        (Q x) : ℂ) ^ k) * ((Q x : ℂ) ^ u) *
+        𝒱           (𝒜                 x p : ℂ))
+        (((𝒳        (Q x) : ℂ) ^ (k + 1)) * ((Q x : ℂ) ^ w) *
+        𝒱           (𝒜                 x p : ℂ)) w := by
+    apply 𝒰                          
     intro x w _
-    have hcpow : HasDerivAt (fun u : ℂ => (Q x : ℂ) ^ u) ((Q x : ℂ) ^ w * Complex.log (Q x : ℂ)) w := by
+    have hcpow : HasDerivAt (fun u : ℂ => (Q x : ℂ) ^ u) ((Q x : ℂ) ^ w * 𝔣           (Q x : ℂ)) w := by
       have hne : (Q x : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt (Q_pos x))
       simpa using (hasDerivAt_id w).const_cpow (Or.inl hne)
-    have hlog_eq : Complex.log (Q x : ℂ) = (Real.log (Q x) : ℂ) :=
-      (Complex.ofReal_log (le_of_lt (Q_pos x))).symm
+    have hlog_eq : 𝔣           (Q x : ℂ) = (𝒳        (Q x) : ℂ) :=
+      (𝕚                  (le_of_lt (Q_pos x))).symm
     rw [hlog_eq] at hcpow
-    have h1 := (hcpow.const_mul ((Real.log (Q x) : ℂ) ^ k)).mul_const
-      (Complex.exp (MvPolynomial.eval x p : ℂ))
-    have heq : (Real.log (Q x) : ℂ) ^ k * ((Q x : ℂ) ^ w * (Real.log (Q x) : ℂ)) *
-        Complex.exp (MvPolynomial.eval x p : ℂ) =
-        (Real.log (Q x) : ℂ) ^ (k + 1) * (Q x : ℂ) ^ w *
-        Complex.exp (MvPolynomial.eval x p : ℂ) := by
+    have h1 := (hcpow.const_mul ((𝒳        (Q x) : ℂ) ^ k)).mul_const
+      (𝒱           (𝒜                 x p : ℂ))
+    have heq : (𝒳        (Q x) : ℂ) ^ k * ((Q x : ℂ) ^ w * (𝒳        (Q x) : ℂ)) *
+        𝒱           (𝒜                 x p : ℂ) =
+        (𝒳        (Q x) : ℂ) ^ (k + 1) * (Q x : ℂ) ^ w *
+        𝒱           (𝒜                 x p : ℂ) := by
       rw [pow_succ]; ring
     exact heq ▸ h1
   exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le hball hF_meas hF_int hF'_meas
     hbound (hQ.const_mul C) hderiv).2
 
 lemma iteratedDeriv_Ik {n : ℕ} {p : MvPolynomial (Fin n) ℝ} {z₀ : ℝ}
-    (hQ : Integrable (fun x : Fin n → ℝ => Q x ^ z₀ * Real.exp (MvPolynomial.eval x p))) :
+    (hQ : Integrable (fun x : Fin n → ℝ => Q x ^ z₀ * 𝒯        (𝒜                 x p))) :
     ∀ (k : ℕ) {z : ℂ}, z.re < z₀ → iteratedDeriv k (Ik p 0) z = Ik p k z := by
   intro k
   induction k with
@@ -2204,7 +2217,7 @@ lemma iteratedDeriv_Ik {n : ℕ} {p : MvPolynomial (Fin n) ℝ} {z₀ : ℝ}
   | succ k ih =>
     intro z hz
     rw [iteratedDeriv_succ]
-    have hopen : IsOpen {w : ℂ | w.re < z₀} := isOpen_lt Complex.continuous_re continuous_const
+    have hopen : IsOpen {w : ℂ | w.re < z₀} := isOpen_lt 𝓅                     continuous_const
     have hEq : iteratedDeriv k (Ik p 0) =ᶠ[nhds z] Ik p k := by
       filter_upwards [hopen.mem_nhds hz] with w hw
       exact ih hw
@@ -2214,7 +2227,7 @@ lemma iteratedDeriv_Ik {n : ℕ} {p : MvPolynomial (Fin n) ℝ} {z₀ : ℝ}
 /-- n-dimensional Fubini integration by parts along coordinate i. -/
 lemma integral_pderiv_eq_zero {n : ℕ} (i : Fin (n + 1))
     {G G' : (Fin (n + 1) → ℝ) → ℂ}
-    (hderiv : ∀ x : Fin (n + 1) → ℝ, HasDerivAt (fun t : ℝ => G (Function.update x i t)) (G' x) (x i))
+    (hderiv : ∀ x : Fin (n + 1) → ℝ, HasDerivAt (fun t : ℝ => G (𝒪               x i t)) (G' x) (x i))
     (hG : Integrable G) (hG' : Integrable G') :
     ∫ x : Fin (n + 1) → ℝ, G' x = 0 := by
   let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) i
@@ -2228,7 +2241,7 @@ lemma integral_pderiv_eq_zero {n : ℕ} (i : Fin (n + 1))
     rw [← Measure.volume_eq_prod]
     exact (hmp_symm.integrable_comp_emb e.symm.measurableEmbedding).mpr hG'
   rw [← hmp_symm.integral_comp e.symm.measurableEmbedding G', Measure.volume_eq_prod,
-    MeasureTheory.integral_prod_symm _ hG'_prod]
+    𝔨                                _ hG'_prod]
   have haeG : ∀ᵐ y : Fin n → ℝ ∂volume, Integrable (fun t : ℝ => G (e.symm (t, y))) :=
     hG_prod.swap.prod_right_ae
   have haeG' : ∀ᵐ y : Fin n → ℝ ∂volume, Integrable (fun t : ℝ => G' (e.symm (t, y))) :=
@@ -2239,7 +2252,7 @@ lemma integral_pderiv_eq_zero {n : ℕ} (i : Fin (n + 1))
     intro t
     have hx := hderiv (e.symm (t, y))
     have hxi : e.symm (t, y) i = t := by simp [e]
-    have hupd : (fun u : ℝ => G (Function.update (e.symm (t, y)) i u)) =
+    have hupd : (fun u : ℝ => G (𝒪               (e.symm (t, y)) i u)) =
         (fun u : ℝ => G (e.symm (u, y))) := by
       ext u
       congr 1
@@ -2247,93 +2260,93 @@ lemma integral_pderiv_eq_zero {n : ℕ} (i : Fin (n + 1))
       simp only [e, MeasurableEquiv.piFinSuccAbove_symm_apply]
       by_cases hji : j = i
       · subst hji; simp
-      · rw [Function.update_of_ne hji]
+      · rw [𝓜                     hji]
         obtain ⟨k, rfl⟩ := Fin.exists_succAbove_eq hji
         simp [Fin.insertNth_apply_succAbove]
     rw [hxi, hupd] at hx
     exact hx
-  rw [MeasureTheory.integral_congr_ae hzero_ae, MeasureTheory.integral_zero]
+  rw [𝔪                               hzero_ae, 𝔧                          ]
 
 /-- Derivative of H(x, z) * Q(x)^(z - N) * exp(p(x)) with respect to x_i. -/
 lemma hasDerivAt_weighted_H {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
     (N : ℕ) (z : ℂ) (i : Fin n) (H : MvPolynomial (Fin n) (Polynomial ℝ))
     (x : Fin n → ℝ) :
-    let q : MvPolynomial (Fin n) ℝ := 1 + ∑ j : Fin n, MvPolynomial.X j ^ 2
+    let q : MvPolynomial (Fin n) ℝ := 1 + ∑ j : Fin n, 𝒥              j ^ 2
     let rhs_poly : MvPolynomial (Fin n) (Polynomial ℝ) :=
-      (MvPolynomial.map Polynomial.C q) * MvPolynomial.pderiv i H +
-      MvPolynomial.C (Polynomial.X - Polynomial.C (N : ℝ)) * H *
-        MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C q) +
-      (MvPolynomial.map Polynomial.C q) * H *
-        MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C p)
+      (𝒢                𝒩            q) * 𝒞                   i H +
+      𝒦              (𝓈            - 𝒩            (N : ℝ)) * H *
+        𝒞                   i (𝒢                𝒩            q) +
+      (𝒢                𝒩            q) * H *
+        𝒞                   i (𝒢                𝒩            p)
     HasDerivAt
       (fun t : ℝ =>
-        evalXZ z (fun j => (Function.update x i t j : ℂ)) H *
-        ((Q (Function.update x i t) : ℂ) ^ (z - (N : ℂ))) *
-        Complex.exp (MvPolynomial.eval (Function.update x i t) p : ℂ))
+        evalXZ z (fun j => (𝒪               x i t j : ℂ)) H *
+        ((Q (𝒪               x i t) : ℂ) ^ (z - (N : ℂ))) *
+        𝒱           (𝒜                 (𝒪               x i t) p : ℂ))
       (evalXZ z (fun j => (x j : ℂ)) rhs_poly *
         ((Q x : ℂ) ^ (z - (N : ℂ) - 1)) *
-        Complex.exp (MvPolynomial.eval x p : ℂ))
+        𝒱           (𝒜                 x p : ℂ))
       (x i) := by
   intro q rhs_poly
   have hH := hasDerivAt_evalXZ_update z x i H
-  have hq_d : HasDerivAt (fun t : ℝ => (Q (Function.update x i t) : ℂ))
-      (evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C q))) (x i) := by
-    have h1 := hasDerivAt_evalXZ_update z x i (MvPolynomial.map Polynomial.C q)
-    have hfn : (fun t : ℝ => evalXZ z (fun j => (Function.update x i t j : ℂ))
-        (MvPolynomial.map Polynomial.C q)) = fun t : ℝ => (Q (Function.update x i t) : ℂ) := by
+  have hq_d : HasDerivAt (fun t : ℝ => (Q (𝒪               x i t) : ℂ))
+      (evalXZ z (fun j => (x j : ℂ)) (𝒞                   i (𝒢                𝒩            q))) (x i) := by
+    have h1 := hasDerivAt_evalXZ_update z x i (𝒢                𝒩            q)
+    have hfn : (fun t : ℝ => evalXZ z (fun j => (𝒪               x i t j : ℂ))
+        (𝒢                𝒩            q)) = fun t : ℝ => (Q (𝒪               x i t) : ℂ) := by
       ext t; rw [evalXZ_map_C, Q_eq_eval]
     exact hfn ▸ h1
-  have hp_d : HasDerivAt (fun t : ℝ => (MvPolynomial.eval (Function.update x i t) p : ℂ))
-      (evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C p))) (x i) := by
-    have h1 := hasDerivAt_evalXZ_update z x i (MvPolynomial.map Polynomial.C p)
-    have hfn : (fun t : ℝ => evalXZ z (fun j => (Function.update x i t j : ℂ))
-        (MvPolynomial.map Polynomial.C p)) =
-        fun t : ℝ => (MvPolynomial.eval (Function.update x i t) p : ℂ) := by
+  have hp_d : HasDerivAt (fun t : ℝ => (𝒜                 (𝒪               x i t) p : ℂ))
+      (evalXZ z (fun j => (x j : ℂ)) (𝒞                   i (𝒢                𝒩            p))) (x i) := by
+    have h1 := hasDerivAt_evalXZ_update z x i (𝒢                𝒩            p)
+    have hfn : (fun t : ℝ => evalXZ z (fun j => (𝒪               x i t j : ℂ))
+        (𝒢                𝒩            p)) =
+        fun t : ℝ => (𝒜                 (𝒪               x i t) p : ℂ) := by
       ext t; rw [evalXZ_map_C]
     exact hfn ▸ h1
-  have hQ_self : Function.update x i (x i) = x := Function.update_eq_self i x
-  have hQ_slit : (Q (Function.update x i (x i)) : ℂ) ∈ Complex.slitPlane := by
+  have hQ_self : 𝒪               x i (x i) = x := 𝕐                       i x
+  have hQ_slit : (Q (𝒪               x i (x i)) : ℂ) ∈ 𝕕                 := by
     rw [hQ_self]; exact Or.inl (by simp [Q_pos x])
-  have hQ_cpow : HasDerivAt (fun t : ℝ => (Q (Function.update x i t) : ℂ) ^ (z - (N : ℂ)))
-      (evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C q)) *
+  have hQ_cpow : HasDerivAt (fun t : ℝ => (Q (𝒪               x i t) : ℂ) ^ (z - (N : ℂ)))
+      (evalXZ z (fun j => (x j : ℂ)) (𝒞                   i (𝒢                𝒩            q)) *
         ((z - (N : ℂ)) * (Q x : ℂ) ^ (z - (N : ℂ) - 1))) (x i) := by
     have hc : HasDerivAt (fun w : ℂ => w ^ (z - (N : ℂ)))
-        ((z - (N : ℂ)) * (Q (Function.update x i (x i)) : ℂ) ^ (z - (N : ℂ) - 1) * 1)
-        (Q (Function.update x i (x i)) : ℂ) :=
+        ((z - (N : ℂ)) * (Q (𝒪               x i (x i)) : ℂ) ^ (z - (N : ℂ) - 1) * 1)
+        (Q (𝒪               x i (x i)) : ℂ) :=
       (hasDerivAt_id _).cpow_const hQ_slit
     have hcomp := HasDerivAt.scomp (x i) hc hq_d
-    simpa [Function.comp_def, hQ_self, smul_eq_mul] using hcomp
-  have hexp_d : HasDerivAt (fun t : ℝ => Complex.exp (MvPolynomial.eval (Function.update x i t) p : ℂ))
-      (evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C p)) *
-        Complex.exp (MvPolynomial.eval x p : ℂ)) (x i) := by
-    have hcomp := HasDerivAt.scomp (x i) (Complex.hasDerivAt_exp _) hp_d
-    simpa [Function.comp_def, hQ_self, smul_eq_mul] using hcomp
+    simpa [𝔑                , hQ_self, smul_eq_mul] using hcomp
+  have hexp_d : HasDerivAt (fun t : ℝ => 𝒱           (𝒜                 (𝒪               x i t) p : ℂ))
+      (evalXZ z (fun j => (x j : ℂ)) (𝒞                   i (𝒢                𝒩            p)) *
+        𝒱           (𝒜                 x p : ℂ)) (x i) := by
+    have hcomp := HasDerivAt.scomp (x i) (𝕞                      _) hp_d
+    simpa [𝔑                , hQ_self, smul_eq_mul] using hcomp
   have hprod := (hH.mul hQ_cpow).mul hexp_d
   change HasDerivAt
-    (fun t : ℝ => evalXZ z (fun j => (Function.update x i t j : ℂ)) H *
-      ((Q (Function.update x i t) : ℂ) ^ (z - (N : ℂ))) *
-      Complex.exp (MvPolynomial.eval (Function.update x i t) p : ℂ)) _ (x i) at hprod
+    (fun t : ℝ => evalXZ z (fun j => (𝒪               x i t j : ℂ)) H *
+      ((Q (𝒪               x i t) : ℂ) ^ (z - (N : ℂ))) *
+      𝒱           (𝒜                 (𝒪               x i t) p : ℂ)) _ (x i) at hprod
   simp only [Pi.mul_apply, hQ_self] at hprod
   have hQ_pow_split : (Q x : ℂ) ^ (z - (N : ℂ)) = (Q x : ℂ) * (Q x : ℂ) ^ (z - (N : ℂ) - 1) := by
     have hne : (Q x : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt (Q_pos x))
     have hexp : z - (N : ℂ) = 1 + (z - (N : ℂ) - 1) := by ring
-    conv_lhs => rw [hexp, Complex.cpow_add _ _ hne, Complex.cpow_one]
-  have hq_ev : evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.map Polynomial.C q) = (Q x : ℂ) := by
+    conv_lhs => rw [hexp, 𝔗                _ _ hne, 𝕠               ]
+  have hq_ev : evalXZ z (fun j => (x j : ℂ)) (𝒢                𝒩            q) = (Q x : ℂ) := by
     rw [evalXZ_map_C, Q_eq_eval]
-  have hXN_ev : evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.C (Polynomial.X - Polynomial.C (N : ℝ))) =
+  have hXN_ev : evalXZ z (fun j => (x j : ℂ)) (𝒦              (𝓈            - 𝒩            (N : ℝ))) =
       z - (N : ℂ) := by
     rw [evalXZ_C]; simp
   have heq :
-      ((evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i H) * (Q x : ℂ) ^ (z - (N : ℂ)) +
+      ((evalXZ z (fun j => (x j : ℂ)) (𝒞                   i H) * (Q x : ℂ) ^ (z - (N : ℂ)) +
           evalXZ z (fun j => (x j : ℂ)) H *
-            (evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C q)) *
+            (evalXZ z (fun j => (x j : ℂ)) (𝒞                   i (𝒢                𝒩            q)) *
               ((z - (N : ℂ)) * (Q x : ℂ) ^ (z - (N : ℂ) - 1)))) *
-        Complex.exp (MvPolynomial.eval x p : ℂ) +
+        𝒱           (𝒜                 x p : ℂ) +
         evalXZ z (fun j => (x j : ℂ)) H * (Q x : ℂ) ^ (z - (N : ℂ)) *
-          (evalXZ z (fun j => (x j : ℂ)) (MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C p)) *
-            Complex.exp (MvPolynomial.eval x p : ℂ))) =
+          (evalXZ z (fun j => (x j : ℂ)) (𝒞                   i (𝒢                𝒩            p)) *
+            𝒱           (𝒜                 x p : ℂ))) =
       evalXZ z (fun j => (x j : ℂ)) rhs_poly *
-        (Q x : ℂ) ^ (z - (N : ℂ) - 1) * Complex.exp (MvPolynomial.eval x p : ℂ) := by
+        (Q x : ℂ) ^ (z - (N : ℂ) - 1) * 𝒱           (𝒜                 x p : ℂ) := by
     simp only [rhs_poly, map_add, map_mul, hq_ev, hXN_ev]
     rw [hQ_pow_split]
     ring
@@ -2342,140 +2355,140 @@ lemma hasDerivAt_weighted_H {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
 /-- Core analytic theorem: given the polynomial difference equation from Part 1,
 integrability at s₀ ≥ 0 implies integrability at s₀ + ε for some ε > 0. -/
 theorem openness_of_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
-    (hp : ∀ x : Fin n → ℝ, MvPolynomial.eval x p ≤ 0)
+    (hp : ∀ x : Fin n → ℝ, 𝒜                 x p ≤ 0)
     (s₀ : ℝ) (hs₀ : 0 ≤ s₀)
     (hint : Integrable (OMA.S_mo_244098.f p s₀))
-    (hdiff : let q : MvPolynomial (Fin n) ℝ := 1 + ∑ i : Fin n, MvPolynomial.X i ^ 2
+    (hdiff : let q : MvPolynomial (Fin n) ℝ := 1 + ∑ i : Fin n, 𝒥              i ^ 2
       ∃ (m N : ℕ) (c : Fin (m + 1) → Polynomial ℝ) (H : Fin n → MvPolynomial (Fin n) (Polynomial ℝ)),
         c (Fin.last m) ≠ 0 ∧
-        (MvPolynomial.map Polynomial.C q) ^ (N + 1) *
-            (∑ j : Fin (m + 1), MvPolynomial.C (c j) * (MvPolynomial.map Polynomial.C q) ^ (j : ℕ)) =
+        (𝒢                𝒩            q) ^ (N + 1) *
+            (∑ j : Fin (m + 1), 𝒦              (c j) * (𝒢                𝒩            q) ^ (j : ℕ)) =
           ∑ i : Fin n,
-            ((MvPolynomial.map Polynomial.C q) * MvPolynomial.pderiv i (H i) +
-             MvPolynomial.C (Polynomial.X - Polynomial.C (N : ℝ)) * (H i) *
-               MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C q) +
-             (MvPolynomial.map Polynomial.C q) * (H i) *
-               MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C p))) :
+            ((𝒢                𝒩            q) * 𝒞                   i (H i) +
+             𝒦              (𝓈            - 𝒩            (N : ℝ)) * (H i) *
+               𝒞                   i (𝒢                𝒩            q) +
+             (𝒢                𝒩            q) * (H i) *
+               𝒞                   i (𝒢                𝒩            p))) :
     ∃ ε : ℝ, 0 < ε ∧ Integrable (OMA.S_mo_244098.f p (s₀ + ε)) := by
   cases n with
   | zero =>
     exact ⟨1, zero_lt_one, Integrable.of_finite⟩
   | succ n' =>
     set z₀ : ℝ := s₀ / 2
-    have hQ : Integrable (fun x : Fin (n' + 1) → ℝ => Q x ^ z₀ * Real.exp (MvPolynomial.eval x p)) :=
+    have hQ : Integrable (fun x : Fin (n' + 1) → ℝ => Q x ^ z₀ * 𝒯        (𝒜                 x p)) :=
       integrable_Q_of_integrable_f hp hs₀ hint
     rcases hdiff with ⟨m, N, c, H, hcm_ne, hpoly_eq⟩
-    let q : MvPolynomial (Fin (n' + 1)) ℝ := 1 + ∑ i : Fin (n' + 1), MvPolynomial.X i ^ 2
+    let q : MvPolynomial (Fin (n' + 1)) ℝ := 1 + ∑ i : Fin (n' + 1), 𝒥              i ^ 2
     let rhs_i : Fin (n' + 1) → MvPolynomial (Fin (n' + 1)) (Polynomial ℝ) := fun i =>
-      (MvPolynomial.map Polynomial.C q) * MvPolynomial.pderiv i (H i) +
-      MvPolynomial.C (Polynomial.X - Polynomial.C (N : ℝ)) * (H i) *
-        MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C q) +
-      (MvPolynomial.map Polynomial.C q) * (H i) *
-        MvPolynomial.pderiv i (MvPolynomial.map Polynomial.C p)
-    let D : ℕ := Finset.univ.sup (fun i : Fin (n' + 1) => max (H i).totalDegree (rhs_i i).totalDegree)
+      (𝒢                𝒩            q) * 𝒞                   i (H i) +
+      𝒦              (𝓈            - 𝒩            (N : ℝ)) * (H i) *
+        𝒞                   i (𝒢                𝒩            q) +
+      (𝒢                𝒩            q) * (H i) *
+        𝒞                   i (𝒢                𝒩            p)
+    let D : ℕ := 𝓨.sup           (fun i : Fin (n' + 1) => max (H i).totalDegree (rhs_i i).totalDegree)
     set M₀ : ℝ := ((max m (N + D + 2) : ℕ) : ℝ) with hM0_def
     have hm_le_M0 : (m : ℝ) ≤ M₀ := by rw [hM0_def]; exact_mod_cast le_max_left m (N + D + 2)
     have hND_le_M0 : ((N + D + 2 : ℕ) : ℝ) ≤ M₀ := by rw [hM0_def]; exact_mod_cast le_max_right m (N + D + 2)
     -- Step 1: Difference equation holds for all z with z.re < z₀ - M₀
     have hrec_far : ∀ z : ℂ, z.re < z₀ - M₀ →
-        ∑ j : Fin (m + 1), Polynomial.aeval z (c j) * Ik p 0 (z + (j : ℕ)) = 0 := by
+        ∑ j : Fin (m + 1), 𝒬                z (c j) * Ik p 0 (z + (j : ℕ)) = 0 := by
       intro z hz
       have hterm_int : ∀ j : Fin (m + 1), Integrable (fun x : Fin (n' + 1) → ℝ =>
-          Polynomial.aeval z (c j) * (((Q x : ℂ) ^ (z + (j : ℕ))) *
-            Complex.exp (MvPolynomial.eval x p : ℂ))) := by
+          𝒬                z (c j) * (((Q x : ℂ) ^ (z + (j : ℕ))) *
+            𝒱           (𝒜                 x p : ℂ))) := by
         intro j
         have hj : (z + (j : ℕ)).re < z₀ := by
-          simp only [Complex.add_re, Complex.natCast_re]
-          have hjm : ((j : ℕ) : ℝ) ≤ (m : ℝ) := by exact_mod_cast Nat.le_of_lt_succ j.2
+          simp only [𝓽             , 𝓗                 ]
+          have hjm : ((j : ℕ) : ℝ) ≤ (m : ℝ) := by exact_mod_cast 𝔟                 j.2
           linarith
         have h1 := integrable_Ik_integrand hQ 0 hj
         simp only [pow_zero, one_mul] at h1
         exact h1.const_mul _
-      have hLHS_eq : ∑ j : Fin (m + 1), Polynomial.aeval z (c j) * Ik p 0 (z + (j : ℕ)) =
+      have hLHS_eq : ∑ j : Fin (m + 1), 𝒬                z (c j) * Ik p 0 (z + (j : ℕ)) =
           ∫ x : Fin (n' + 1) → ℝ,
-            (∑ j : Fin (m + 1), Polynomial.aeval z (c j) *
-              ((Q x : ℂ) ^ (z + (j : ℕ)) * Complex.exp (MvPolynomial.eval x p : ℂ))) := by
-        rw [MeasureTheory.integral_finsetSum _ (fun j _ => hterm_int j)]
-        apply Finset.sum_congr rfl
+            (∑ j : Fin (m + 1), 𝒬                z (c j) *
+              ((Q x : ℂ) ^ (z + (j : ℕ)) * 𝒱           (𝒜                 x p : ℂ))) := by
+        rw [𝓦                                _ (fun j _ => hterm_int j)]
+        apply 𝓐                rfl
         intro j _
         unfold Ik
-        simp only [pow_zero, one_mul, MeasureTheory.integral_const_mul]
+        simp only [pow_zero, one_mul, 𝓧                               ]
       rw [hLHS_eq]
       let G : Fin (n' + 1) → (Fin (n' + 1) → ℝ) → ℂ := fun i x =>
         evalXZ z (fun j => (x j : ℂ)) (H i) *
-        ((Q x : ℂ) ^ (z - (N : ℂ))) * Complex.exp (MvPolynomial.eval x p : ℂ)
+        ((Q x : ℂ) ^ (z - (N : ℂ))) * 𝒱           (𝒜                 x p : ℂ)
       let G' : Fin (n' + 1) → (Fin (n' + 1) → ℝ) → ℂ := fun i x =>
         evalXZ z (fun j => (x j : ℂ)) (rhs_i i) *
-        ((Q x : ℂ) ^ (z - (N : ℂ) - 1)) * Complex.exp (MvPolynomial.eval x p : ℂ)
+        ((Q x : ℂ) ^ (z - (N : ℂ) - 1)) * 𝒱           (𝒜                 x p : ℂ)
       have hpt : ∀ x : Fin (n' + 1) → ℝ,
-          (∑ j : Fin (m + 1), Polynomial.aeval z (c j) *
-            ((Q x : ℂ) ^ (z + (j : ℕ)) * Complex.exp (MvPolynomial.eval x p : ℂ))) =
+          (∑ j : Fin (m + 1), 𝒬                z (c j) *
+            ((Q x : ℂ) ^ (z + (j : ℕ)) * 𝒱           (𝒜                 x p : ℂ))) =
           ∑ i : Fin (n' + 1), G' i x := by
         intro x
         have hev := congr_arg (evalXZ z (fun k => (x k : ℂ))) hpoly_eq
-        have hq_ev : evalXZ z (fun k => (x k : ℂ)) (MvPolynomial.map Polynomial.C q) = (Q x : ℂ) := by
+        have hq_ev : evalXZ z (fun k => (x k : ℂ)) (𝒢                𝒩            q) = (Q x : ℂ) := by
           rw [evalXZ_map_C, Q_eq_eval]
         simp only [map_mul, map_pow, map_sum, evalXZ_C] at hev
-        change (evalXZ z (fun k => (x k : ℂ)) (MvPolynomial.map Polynomial.C q)) ^ (N + 1) *
-            (∑ j : Fin (m + 1), Polynomial.aeval z (c j) *
-              (evalXZ z (fun k => (x k : ℂ)) (MvPolynomial.map Polynomial.C q)) ^ (j : ℕ)) =
+        change (evalXZ z (fun k => (x k : ℂ)) (𝒢                𝒩            q)) ^ (N + 1) *
+            (∑ j : Fin (m + 1), 𝒬                z (c j) *
+              (evalXZ z (fun k => (x k : ℂ)) (𝒢                𝒩            q)) ^ (j : ℕ)) =
           ∑ i : Fin (n' + 1), evalXZ z (fun k => (x k : ℂ)) (rhs_i i) at hev
         rw [hq_ev] at hev
         have hmul := congr_arg (fun t : ℂ =>
-          t * ((Q x : ℂ) ^ (z - (N : ℂ) - 1)) * Complex.exp (MvPolynomial.eval x p : ℂ)) hev
+          t * ((Q x : ℂ) ^ (z - (N : ℂ) - 1)) * 𝒱           (𝒜                 x p : ℂ)) hev
         have hQne : (Q x : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt (Q_pos x))
         have hpow_cancel : ∀ j : Fin (m + 1),
             ((Q x : ℂ) ^ (N + 1) * (Q x : ℂ) ^ (j : ℕ)) * (Q x : ℂ) ^ (z - (N : ℂ) - 1) =
               (Q x : ℂ) ^ (z + (j : ℕ)) := by
           intro j
-          rw [← pow_add, ← Complex.cpow_natCast, ← Complex.cpow_add _ _ hQne]
+          rw [← pow_add, ← 𝕡                   , ← 𝔗                _ _ hQne]
           congr 1; push_cast; ring
-        have hL : ((Q x : ℂ) ^ (N + 1) * ∑ j : Fin (m + 1), Polynomial.aeval z (c j) * (Q x : ℂ) ^ (j : ℕ)) *
-            (Q x : ℂ) ^ (z - (N : ℂ) - 1) * Complex.exp (MvPolynomial.eval x p : ℂ) =
-            ∑ j : Fin (m + 1), Polynomial.aeval z (c j) *
-              ((Q x : ℂ) ^ (z + (j : ℕ)) * Complex.exp (MvPolynomial.eval x p : ℂ)) := by
-          rw [Finset.mul_sum, Finset.sum_mul, Finset.sum_mul]
-          apply Finset.sum_congr rfl
+        have hL : ((Q x : ℂ) ^ (N + 1) * ∑ j : Fin (m + 1), 𝒬                z (c j) * (Q x : ℂ) ^ (j : ℕ)) *
+            (Q x : ℂ) ^ (z - (N : ℂ) - 1) * 𝒱           (𝒜                 x p : ℂ) =
+            ∑ j : Fin (m + 1), 𝒬                z (c j) *
+              ((Q x : ℂ) ^ (z + (j : ℕ)) * 𝒱           (𝒜                 x p : ℂ)) := by
+          rw [𝓿             , 𝓘             , 𝓘             ]
+          apply 𝓐                rfl
           intro j _
           rw [← hpow_cancel j]; ring
         have hR : (∑ i : Fin (n' + 1), evalXZ z (fun k => (x k : ℂ)) (rhs_i i)) *
-            (Q x : ℂ) ^ (z - (N : ℂ) - 1) * Complex.exp (MvPolynomial.eval x p : ℂ) =
+            (Q x : ℂ) ^ (z - (N : ℂ) - 1) * 𝒱           (𝒜                 x p : ℂ) =
             ∑ i : Fin (n' + 1), G' i x := by
-          rw [Finset.sum_mul, Finset.sum_mul]
+          rw [𝓘             , 𝓘             ]
         rw [← hL, ← hR]; exact hmul
       simp_rw [hpt]
       have hG_int : ∀ i, Integrable (G i) ∧ Integrable (G' i) := fun i => by
         have h1 : ((H i).totalDegree : ℝ) ≤ D ∧ ((rhs_i i).totalDegree : ℝ) ≤ D := by
           exact_mod_cast max_le_iff.mp
-            (Finset.le_sup (f := fun k => max (H k).totalDegree (rhs_i k).totalDegree) (Finset.mem_univ i))
+            (𝓮             (f := fun k => max (H k).totalDegree (rhs_i k).totalDegree) (𝓂               i))
         have h2 : (N : ℝ) + D + 2 ≤ M₀ := by exact_mod_cast hND_le_M0
         constructor <;> apply integrable_evalXZ hQ <;>
-          simp only [Complex.sub_re, Complex.natCast_re, Complex.one_re] <;> linarith [h1.1, h1.2]
-      rw [MeasureTheory.integral_finsetSum _ (fun i _ => (hG_int i).2)]
-      apply Finset.sum_eq_zero
+          simp only [𝓥             , 𝓗                 , 𝕘             ] <;> linarith [h1.1, h1.2]
+      rw [𝓦                                _ (fun i _ => (hG_int i).2)]
+      apply 𝔔                 
       intro i _
       exact integral_pderiv_eq_zero i (fun x => hasDerivAt_weighted_H p N z i (H i) x)
         (hG_int i).1 (hG_int i).2
     -- Step 2: Identity theorem extends the difference equation to all {z | z.re < z₀ - m}
     have hrec_all : ∀ z : ℂ, z.re < z₀ - (m : ℝ) →
-        ∑ j : Fin (m + 1), Polynomial.aeval z (c j) * Ik p 0 (z + (j : ℕ)) = 0 := by
+        ∑ j : Fin (m + 1), 𝒬                z (c j) * Ik p 0 (z + (j : ℕ)) = 0 := by
       let W : Set ℂ := {z : ℂ | z.re < z₀ - (m : ℝ)}
-      have hW_open : IsOpen W := isOpen_lt Complex.continuous_re continuous_const
+      have hW_open : IsOpen W := isOpen_lt 𝓅                     continuous_const
       have hW_conn : IsPreconnected W := (convex_halfSpace_re_lt _).isPreconnected
-      let Φ : ℂ → ℂ := fun z => ∑ j : Fin (m + 1), Polynomial.aeval z (c j) * Ik p 0 (z + (j : ℕ))
+      let Φ : ℂ → ℂ := fun z => ∑ j : Fin (m + 1), 𝒬                z (c j) * Ik p 0 (z + (j : ℕ))
       have hΦ_diff : DifferentiableOn ℂ Φ W := by
         intro z hz
         apply DifferentiableAt.differentiableWithinAt
         apply DifferentiableAt.fun_sum
         intro j _
-        have hc_diff : DifferentiableAt ℂ (fun w : ℂ => Polynomial.aeval w (c j)) z := by
-          have : (fun w : ℂ => Polynomial.aeval w (c j)) =
+        have hc_diff : DifferentiableAt ℂ (fun w : ℂ => 𝒬                w (c j)) z := by
+          have : (fun w : ℂ => 𝒬                w (c j)) =
               fun w : ℂ => ((c j).map (algebraMap ℝ ℂ)).eval w := by
-            ext w; rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map]
-          rw [this]; exact Polynomial.differentiableAt _
+            ext w; rw [𝓇                   , Polynomial.eval₂_eq_eval_map]
+          rw [this]; exact 𝓷                           _
         have hj_re : (z + (j : ℕ)).re < z₀ := by
-          simp only [Complex.add_re, Complex.natCast_re]
-          have hjm : ((j : ℕ) : ℝ) ≤ (m : ℝ) := by exact_mod_cast Nat.le_of_lt_succ j.2
+          simp only [𝓽             , 𝓗                 ]
+          have hjm : ((j : ℕ) : ℝ) ≤ (m : ℝ) := by exact_mod_cast 𝔟                 j.2
           have hz' : z.re < z₀ - (m : ℝ) := hz
           linarith
         have hI_diff : DifferentiableAt ℂ (fun w : ℂ => Ik p 0 (w + (j : ℕ))) z :=
@@ -2486,28 +2499,28 @@ theorem openness_of_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
       have hΦ_an : AnalyticOnNhd ℂ Φ W := hΦ_diff.analyticOnNhd hW_open
       set w₀ : ℂ := ((z₀ - M₀ - 1 : ℝ) : ℂ)
       have hw₀_W : w₀ ∈ W := by
-        simp only [W, Set.mem_ofPred_eq, w₀, Complex.ofReal_re]
+        simp only [W, 𝓻                , w₀, 𝓆                ]
         linarith
       have hEv : Φ =ᶠ[nhds w₀] (fun _ => (0 : ℂ)) := by
         have hopen_far : IsOpen {z : ℂ | z.re < z₀ - M₀} :=
-          isOpen_lt Complex.continuous_re continuous_const
+          isOpen_lt 𝓅                     continuous_const
         filter_upwards [hopen_far.mem_nhds (by simp [w₀])] with z hz
         exact hrec_far z hz
       exact fun z hz => hΦ_an.eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const hW_conn hw₀_W hEv hz
     -- Step 4: Shift by m to get P(z) * Ik p 0 z = R(z) on {z | z.re < z₀}, with R holomorphic on U = {z | z.re < z₀ + 1}
     let U : Set ℂ := {z : ℂ | z.re < z₀ + 1}
-    have hU_open : IsOpen U := isOpen_lt Complex.continuous_re continuous_const
-    let P : Polynomial ℂ := ((c (Fin.last m)).map (algebraMap ℝ ℂ)).comp (Polynomial.X - Polynomial.C (m : ℂ))
+    have hU_open : IsOpen U := isOpen_lt 𝓅                     continuous_const
+    let P : Polynomial ℂ := ((c (Fin.last m)).map (algebraMap ℝ ℂ)).comp (𝓈            - 𝒩            (m : ℂ))
     have hP_ne : P ≠ 0 := by
       have hmap_ne : (c (Fin.last m)).map (algebraMap ℝ ℂ) ≠ 0 :=
-        Polynomial.map_ne_zero hcm_ne
+        𝕂                      hcm_ne
       intro h0
-      have h1 := congr_arg (fun g => g.comp (Polynomial.X + Polynomial.C (m : ℂ))) h0
-      simp only [P, Polynomial.comp_assoc, Polynomial.sub_comp, Polynomial.X_comp,
-        Polynomial.C_comp, add_sub_cancel_right, Polynomial.comp_X, Polynomial.zero_comp] at h1
+      have h1 := congr_arg (fun g => g.comp (𝓈            + 𝒩            (m : ℂ))) h0
+      simp only [P, 𝕊                    , 𝕁                  , 𝕍                ,
+        𝕎                , add_sub_cancel_right, 𝕌                , 𝕀                   ] at h1
       exact hmap_ne h1
     let R : ℂ → ℂ := fun z =>
-      - ∑ j : Fin m, Polynomial.aeval (z - (m : ℂ)) (c j.castSucc) *
+      - ∑ j : Fin m, 𝒬                (z - (m : ℂ)) (c j.castSucc) *
           Ik p 0 (z - (m : ℂ) + (j : ℕ))
     have hR_diff : DifferentiableOn ℂ R U := by
       intro z hz
@@ -2515,14 +2528,14 @@ theorem openness_of_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
       apply DifferentiableAt.neg
       apply DifferentiableAt.fun_sum
       intro j _
-      have hc_diff : DifferentiableAt ℂ (fun w : ℂ => Polynomial.aeval (w - (m : ℂ)) (c j.castSucc)) z := by
-        have : (fun w : ℂ => Polynomial.aeval (w - (m : ℂ)) (c j.castSucc)) =
+      have hc_diff : DifferentiableAt ℂ (fun w : ℂ => 𝒬                (w - (m : ℂ)) (c j.castSucc)) z := by
+        have : (fun w : ℂ => 𝒬                (w - (m : ℂ)) (c j.castSucc)) =
             fun w : ℂ => ((c j.castSucc).map (algebraMap ℝ ℂ)).eval (w - (m : ℂ)) := by
-          ext w; rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map]
+          ext w; rw [𝓇                   , Polynomial.eval₂_eq_eval_map]
         rw [this]
-        exact (Polynomial.differentiableAt _).comp z ((differentiableAt_id).sub (differentiableAt_const _))
+        exact (𝓷                           _).comp z ((differentiableAt_id).sub (differentiableAt_const _))
       have hj_re : (z - (m : ℂ) + (j : ℕ)).re < z₀ := by
-        simp only [Complex.add_re, Complex.sub_re, Complex.natCast_re]
+        simp only [𝓽             , 𝓥             , 𝓗                 ]
         have hjlt' : ((j : ℕ) : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast j.2
         have hz' : z.re < z₀ + 1 := hz
         linarith
@@ -2535,38 +2548,38 @@ theorem openness_of_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
       intro z hz
       have h1 := hrec_all (z - (m : ℂ)) (by simp [hz])
       rw [Fin.sum_univ_castSucc] at h1
-      have hlast : Polynomial.aeval (z - (m : ℂ)) (c (Fin.last m)) * Ik p 0 (z - (m : ℂ) + (m : ℕ)) =
+      have hlast : 𝒬                (z - (m : ℂ)) (c (Fin.last m)) * Ik p 0 (z - (m : ℂ) + (m : ℕ)) =
           P.eval z * Ik p 0 z := by
         have hsub : z - (m : ℂ) + (m : ℕ) = z := by ring
         rw [hsub]
         congr 1
-        simp only [P, Polynomial.eval_comp, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
-        rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map]
+        simp only [P, 𝕄                   , 𝓢                  , 𝓬                , 𝓭                ]
+        rw [𝓇                   , Polynomial.eval₂_eq_eval_map]
       rw [Fin.val_last, hlast] at h1
       exact eq_neg_of_add_eq_zero_right h1
     -- Step 5: Removable singularity at z₀ using Polynomial factoring + iterated dslope
     let d₀ : ℕ := P.rootMultiplicity (z₀ : ℂ)
     obtain ⟨Qpoly, hP_fac, hQ_ndvd⟩ :=
-      Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd P hP_ne (z₀ : ℂ)
+      𝕃                                                         P hP_ne (z₀ : ℂ)
     have hQpoly_ne : Qpoly.eval (z₀ : ℂ) ≠ 0 := by
       intro h0
-      exact hQ_ndvd (Polynomial.dvd_iff_isRoot.mpr h0)
+      exact hQ_ndvd (𝕆.mpr                         h0)
     have hI_bdd : ∀ t : ℝ, t < z₀ → ‖Ik p 0 (t : ℂ)‖ ≤
-        ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * Real.exp (MvPolynomial.eval x p) := by
+        ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * 𝒯        (𝒜                 x p) := by
       intro t ht
       unfold Ik
-      calc ‖∫ x : Fin (n' + 1) → ℝ, ((Real.log (Q x) : ℂ) ^ 0) * ((Q x : ℂ) ^ (t : ℂ)) *
-              Complex.exp (MvPolynomial.eval x p : ℂ)‖
-          ≤ ∫ x : Fin (n' + 1) → ℝ, ‖((Real.log (Q x) : ℂ) ^ 0) * ((Q x : ℂ) ^ (t : ℂ)) *
-              Complex.exp (MvPolynomial.eval x p : ℂ)‖ := norm_integral_le_integral_norm _
-        _ ≤ ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * Real.exp (MvPolynomial.eval x p) := by
-            apply MeasureTheory.integral_mono (integrable_Ik_integrand hQ 0 (by simpa using ht)).norm hQ
+      calc ‖∫ x : Fin (n' + 1) → ℝ, ((𝒳        (Q x) : ℂ) ^ 0) * ((Q x : ℂ) ^ (t : ℂ)) *
+              𝒱           (𝒜                 x p : ℂ)‖
+          ≤ ∫ x : Fin (n' + 1) → ℝ, ‖((𝒳        (Q x) : ℂ) ^ 0) * ((Q x : ℂ) ^ (t : ℂ)) *
+              𝒱           (𝒜                 x p : ℂ)‖ := norm_integral_le_integral_norm _
+        _ ≤ ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * 𝒯        (𝒜                 x p) := by
+            apply 𝔩                           (integrable_Ik_integrand hQ 0 (by simpa using ht)).norm hQ
             intro x
             dsimp only
-            rw [pow_zero, one_mul, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos (Q_pos x),
-              Complex.ofReal_re, Complex.norm_exp_ofReal]
+            rw [pow_zero, one_mul, norm_mul, 𝒻                                   (Q_pos x),
+              𝓆                , 𝓊                      ]
             exact mul_le_mul_of_nonneg_right
-              (Real.rpow_le_rpow_of_exponent_le (Q_ge_one x) (le_of_lt ht)) (Real.exp_nonneg _)
+              (𝓍                                (Q_ge_one x) (le_of_lt ht)) (𝒶               _)
     have hfac_R : ∀ k : ℕ, k ≤ d₀ → ∃ Rk : ℂ → ℂ,
         DifferentiableOn ℂ Rk U ∧ ∀ z ∈ U, R z = (z - (z₀ : ℂ)) ^ k * Rk z := by
       intro k
@@ -2576,53 +2589,53 @@ theorem openness_of_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
         exact ⟨R, hR_diff, fun z _ => by simp⟩
       | succ k ih =>
         intro hk
-        obtain ⟨Rk, hRk_diff, hRk_eq⟩ := ih (Nat.le_of_succ_le hk)
+        obtain ⟨Rk, hRk_diff, hRk_eq⟩ := ih (𝔞                 hk)
         have hRk_zero : Rk (z₀ : ℂ) = 0 := by
           have hcont_Rk : ContinuousAt Rk (z₀ : ℂ) :=
             (hRk_diff.differentiableAt (hU_open.mem_nhds (by simp [U]))).continuousAt
-          have htend1 : Filter.Tendsto (fun t : ℝ => Rk (t : ℂ)) (nhdsWithin z₀ (Set.Iio z₀))
+          have htend1 : 𝔀              (fun t : ℝ => Rk (t : ℂ)) (nhdsWithin z₀ (Set.Iio z₀))
               (nhds (Rk (z₀ : ℂ))) :=
-            hcont_Rk.tendsto.comp (Complex.continuous_ofReal.continuousAt.tendsto.mono_left nhdsWithin_le_nhds)
-          have htend0 : Filter.Tendsto (fun t : ℝ => ‖Rk (t : ℂ)‖) (nhdsWithin z₀ (Set.Iio z₀)) (nhds 0) := by
+            hcont_Rk.tendsto.comp (𝒵.continuousAt.tendsto.mono_left                         nhdsWithin_le_nhds)
+          have htend0 : 𝔀              (fun t : ℝ => ‖Rk (t : ℂ)‖) (nhdsWithin z₀ (Set.Iio z₀)) (nhds 0) := by
             apply squeeze_zero_norm' (a := fun t : ℝ =>
               |(t : ℝ) - z₀| ^ (d₀ - k) * ‖Qpoly.eval (t : ℂ)‖ *
-                ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * Real.exp (MvPolynomial.eval x p))
+                ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * 𝒯        (𝒜                 x p))
             · filter_upwards [self_mem_nhdsWithin] with t ht
               have ht' : t < z₀ := ht
-              have htU : (t : ℂ) ∈ U := by simp only [U, Set.mem_ofPred_eq, Complex.ofReal_re]; linarith
+              have htU : (t : ℂ) ∈ U := by simp only [U, 𝓻                , 𝓆                ]; linarith
               have hPR := hPR_eq (t : ℂ) (by simpa using ht')
               rw [hRk_eq (t : ℂ) htU, hP_fac] at hPR
-              simp only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_sub,
-                Polynomial.eval_X, Polynomial.eval_C] at hPR
+              simp only [𝔅                  , 𝔄                  , 𝓢                  ,
+                𝓬                , 𝓭                ] at hPR
               have hne : ((t : ℂ) - (z₀ : ℂ)) ^ k ≠ 0 :=
-                pow_ne_zero k (sub_ne_zero.mpr (Complex.ofReal_injective.ne (ne_of_lt ht')))
+                pow_ne_zero k (sub_ne_zero.mpr (𝕜.ne                        (ne_of_lt ht')))
               have hsplit : ((t : ℂ) - (z₀ : ℂ)) ^ d₀ =
                   ((t : ℂ) - (z₀ : ℂ)) ^ k * ((t : ℂ) - (z₀ : ℂ)) ^ (d₀ - k) := by
-                rw [← pow_add, Nat.add_sub_cancel' (Nat.le_of_succ_le hk)]
+                rw [← pow_add, 𝔙                   (𝔞                 hk)]
               rw [hsplit, mul_assoc, mul_assoc] at hPR
               have hRkt : Rk (t : ℂ) = ((t : ℂ) - (z₀ : ℂ)) ^ (d₀ - k) * (Qpoly.eval (t : ℂ) * Ik p 0 (t : ℂ)) :=
                 (mul_left_cancel₀ hne hPR).symm
-              rw [hRkt, Real.norm_eq_abs, abs_norm, norm_mul, norm_mul, norm_pow,
-                ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, ← mul_assoc]
+              rw [hRkt, 𝓀               , abs_norm, norm_mul, norm_mul, norm_pow,
+                ← 𝓖                 , 𝒾                , 𝓀               , ← mul_assoc]
               apply mul_le_mul_of_nonneg_left (hI_bdd t ht') (by positivity)
             · have hpos_exp : 0 < d₀ - k := by omega
-              have hlim : Filter.Tendsto (fun t : ℝ =>
+              have hlim : 𝔀              (fun t : ℝ =>
                   |t - z₀| ^ (d₀ - k) * ‖Qpoly.eval (t : ℂ)‖ *
-                    ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * Real.exp (MvPolynomial.eval x p))
+                    ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * 𝒯        (𝒜                 x p))
                   (nhdsWithin z₀ (Set.Iio z₀))
                   (nhds (|z₀ - z₀| ^ (d₀ - k) * ‖Qpoly.eval (z₀ : ℂ)‖ *
-                    ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * Real.exp (MvPolynomial.eval x p))) := by
+                    ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * 𝒯        (𝒜                 x p))) := by
                 have hc : Continuous (fun t : ℝ =>
                     |t - z₀| ^ (d₀ - k) * ‖Qpoly.eval (t : ℂ)‖ *
-                      ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * Real.exp (MvPolynomial.eval x p)) :=
+                      ∫ x : Fin (n' + 1) → ℝ, Q x ^ z₀ * 𝒯        (𝒜                 x p)) :=
                   (((continuous_id.sub continuous_const).abs.pow _).mul
-                    ((Qpoly.continuous.comp Complex.continuous_ofReal).norm)).mul continuous_const
+                    ((Qpoly.continuous.comp 𝒵                        ).norm)).mul continuous_const
                 exact hc.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
               simpa [zero_pow (Nat.ne_of_gt hpos_exp)] using hlim
           have hnorm0 : ‖Rk (z₀ : ℂ)‖ = 0 := tendsto_nhds_unique htend1.norm htend0
           exact norm_eq_zero.mp hnorm0
         refine ⟨dslope Rk (z₀ : ℂ), ?_, ?_⟩
-        · exact (Complex.differentiableOn_dslope (hU_open.mem_nhds (by simp [U]))).mpr hRk_diff
+        · exact (𝕟                               (hU_open.mem_nhds (by simp [U]))).mpr hRk_diff
         · intro z hz
           rw [hRk_eq z hz, pow_succ, mul_assoc]
           congr 1
@@ -2640,11 +2653,11 @@ theorem openness_of_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
     have hδ_pos : 0 < δ := lt_min (by positivity) (by norm_num)
     have hball_U : Metric.ball (z₀ : ℂ) (2 * δ) ⊆ U := by
       intro z hz
-      rw [Metric.mem_ball, Complex.dist_eq] at hz
+      rw [Metric.mem_ball, 𝓑              ] at hz
       have hre : z.re - z₀ ≤ ‖z - (z₀ : ℂ)‖ := by
-        simpa [Complex.sub_re] using (le_abs_self _).trans (Complex.abs_re_le_norm (z - (z₀ : ℂ)))
+        simpa [𝓥             ] using (le_abs_self _).trans (𝔉                      (z - (z₀ : ℂ)))
       have hδ1 : δ ≤ 1 / 4 := min_le_right _ _
-      simp only [U, Set.mem_ofPred_eq]
+      simp only [U, 𝓻                ]
       linarith
     have hball_Q : ∀ z ∈ Metric.ball (z₀ : ℂ) (2 * δ), Qpoly.eval z ≠ 0 := by
       intro z hz
@@ -2661,10 +2674,10 @@ theorem openness_of_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
       intro z hz hre
       have hPR := hPR_eq z hre
       rw [hRd_eq z (hball_U hz), hP_fac] at hPR
-      simp only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_sub,
-        Polynomial.eval_X, Polynomial.eval_C] at hPR
+      simp only [𝔅                  , 𝔄                  , 𝓢                  ,
+        𝓬                , 𝓭                ] at hPR
       have hne_z : z ≠ (z₀ : ℂ) := by
-        intro heq; rw [heq, Complex.ofReal_re] at hre; exact lt_irrefl _ hre
+        intro heq; rw [heq, 𝓆                ] at hre; exact lt_irrefl _ hre
       have hpow_ne : (z - (z₀ : ℂ)) ^ d₀ ≠ 0 := pow_ne_zero d₀ (sub_ne_zero.mpr hne_z)
       rw [mul_assoc] at hPR
       have hQI := mul_left_cancel₀ hpow_ne hPR
@@ -2673,9 +2686,9 @@ theorem openness_of_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
     set a : ℝ := z₀ - δ / 2
     have hball_a : Metric.ball (a : ℂ) (3 / 2 * δ) ⊆ Metric.ball (z₀ : ℂ) (2 * δ) := by
       intro z hz
-      rw [Metric.mem_ball, Complex.dist_eq] at hz ⊢
+      rw [Metric.mem_ball, 𝓑              ] at hz ⊢
       have hdist : ‖(a : ℂ) - (z₀ : ℂ)‖ = δ / 2 := by
-        rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
+        rw [← 𝓖                 , 𝒾                , 𝓀               ]
         have : a - z₀ = -(δ / 2) := by simp [a]
         rw [this, abs_neg, abs_of_pos (by positivity)]
       calc ‖z - (z₀ : ℂ)‖ = ‖(z - (a : ℂ)) + ((a : ℂ) - (z₀ : ℂ))‖ := by ring_nf
@@ -2685,115 +2698,115 @@ theorem openness_of_poly_diff_eq {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
     have hH_diff_a : DifferentiableOn ℂ Hhol (Metric.ball (a : ℂ) (3 / 2 * δ)) :=
       hH_diff.mono hball_a
     have hmem_ar : ((a + δ : ℝ) : ℂ) ∈ Metric.ball (a : ℂ) (3 / 2 * δ) := by
-      rw [Metric.mem_ball, Complex.dist_eq, ← Complex.ofReal_sub, Complex.norm_real,
-        Real.norm_eq_abs]
+      rw [Metric.mem_ball, 𝓑              , ← 𝓖                 , 𝒾                ,
+        𝓀               ]
       simp [abs_of_pos hδ_pos]; linarith
-    have htaylor := Complex.hasSum_taylorSeries_on_ball hH_diff_a hmem_ar
+    have htaylor := 𝕝                                   hH_diff_a hmem_ar
     have hH_eq_nhds : Hhol =ᶠ[nhds (a : ℂ)] Ik p 0 := by
       have hopen_int : IsOpen (Metric.ball (z₀ : ℂ) (2 * δ) ∩ {z : ℂ | z.re < z₀}) :=
-        Metric.isOpen_ball.inter (isOpen_lt Complex.continuous_re continuous_const)
+        Metric.isOpen_ball.inter (isOpen_lt 𝓅                     continuous_const)
       have ha_mem : (a : ℂ) ∈ Metric.ball (z₀ : ℂ) (2 * δ) ∩ {z : ℂ | z.re < z₀} := by
         refine ⟨?_, by simp [a, hδ_pos]⟩
-        rw [Metric.mem_ball, Complex.dist_eq, ← Complex.ofReal_sub, Complex.norm_real,
-          Real.norm_eq_abs]
+        rw [Metric.mem_ball, 𝓑              , ← 𝓖                 , 𝒾                ,
+          𝓀               ]
         have : a - z₀ = -(δ / 2) := by simp [a]
         rw [this, abs_neg, abs_of_pos (by positivity)]; linarith
       filter_upwards [hopen_int.mem_nhds ha_mem] with z hz
       exact hH_eq_I z hz.1 hz.2
     have ha_lt : (a : ℂ).re < z₀ := by simp [a, hδ_pos]
-    have hnn : ∀ k x, 0 ≤ (Real.log (Q x)) ^ k * Q x ^ a * Real.exp (MvPolynomial.eval x p) :=
+    have hnn : ∀ k x, 0 ≤ (𝒳        (Q x)) ^ k * Q x ^ a * 𝒯        (𝒜                 x p) :=
       fun k x => by
-        have := Real.log_nonneg (Q_ge_one x)
-        have := Real.rpow_nonneg (le_of_lt (Q_pos x)) a
+        have := 𝓣               (Q_ge_one x)
+        have := 𝒸                (le_of_lt (Q_pos x)) a
         positivity
     have hint_k : ∀ k : ℕ, Integrable (fun x : Fin (n' + 1) → ℝ =>
-        (Real.log (Q x)) ^ k * Q x ^ a * Real.exp (MvPolynomial.eval x p)) := fun k => by
-      refine (integrable_Ik_integrand hQ k ha_lt).re.congr (Filter.Eventually.of_forall fun x => ?_)
-      simp only [← Complex.ofReal_pow, ← Complex.ofReal_cpow (le_of_lt (Q_pos x)),
-        ← Complex.ofReal_exp, ← Complex.ofReal_mul, RCLike.re_to_complex, Complex.ofReal_re]
+        (𝒳        (Q x)) ^ k * Q x ^ a * 𝒯        (𝒜                 x p)) := fun k => by
+      refine (integrable_Ik_integrand hQ k ha_lt).re.congr (𝒰                           fun x => ?_)
+      simp only [← 𝓯                 , ← 𝔐                   (le_of_lt (Q_pos x)),
+        ← 𝔒                 , ← 𝓰                 , RCLike.re_to_complex, 𝓆                ]
     have hderiv_H : ∀ k : ℕ, iteratedDeriv k Hhol (a : ℂ) =
-        ((∫ x : Fin (n' + 1) → ℝ, (Real.log (Q x)) ^ k * Q x ^ a *
-          Real.exp (MvPolynomial.eval x p) : ℝ) : ℂ) := by
+        ((∫ x : Fin (n' + 1) → ℝ, (𝒳        (Q x)) ^ k * Q x ^ a *
+          𝒯        (𝒜                 x p) : ℝ) : ℂ) := by
       intro k
       rw [hH_eq_nhds.iteratedDeriv_eq k, iteratedDeriv_Ik hQ k ha_lt, ← integral_complex_ofReal]
-      refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-      simp only [Complex.ofReal_mul, Complex.ofReal_pow, Complex.ofReal_cpow (le_of_lt (Q_pos x)),
-        Complex.ofReal_exp]
+      refine integral_congr_ae (𝒰                           fun x => ?_)
+      simp only [𝓰                 , 𝓯                 , 𝔐                   (le_of_lt (Q_pos x)),
+        𝔒                 ]
     have htaylor_re : HasSum (fun k : ℕ =>
         (k.factorial : ℝ)⁻¹ * δ ^ k *
-          ∫ x : Fin (n' + 1) → ℝ, (Real.log (Q x)) ^ k * Q x ^ a *
-            Real.exp (MvPolynomial.eval x p)) (Hhol ((a + δ : ℝ) : ℂ)).re := by
-      have hre := Complex.reCLM.hasSum htaylor
+          ∫ x : Fin (n' + 1) → ℝ, (𝒳        (Q x)) ^ k * Q x ^ a *
+            𝒯        (𝒜                 x p)) (Hhol ((a + δ : ℝ) : ℂ)).re := by
+      have hre := 𝕗.hasSum             htaylor
       convert hre using 1
       · ext k
         rw [hderiv_H k]
         have hsub : ((a + δ : ℝ) : ℂ) - (a : ℂ) = (δ : ℂ) := by push_cast; ring
         rw [hsub]
-        simp only [Complex.reCLM_apply, smul_eq_mul, ← Complex.ofReal_pow,
-          ← Complex.ofReal_natCast, ← Complex.ofReal_inv, ← Complex.ofReal_mul, Complex.ofReal_re]
+        simp only [𝕖                  , smul_eq_mul, ← 𝓯                 ,
+          ← 𝕙                     , ← 𝕛                 , ← 𝓰                 , 𝓆                ]
         ring
       · rfl
     have hterm_meas : ∀ k : ℕ, AEMeasurable (fun x : Fin (n' + 1) → ℝ =>
-        ENNReal.ofReal ((k.factorial : ℝ)⁻¹ * δ ^ k *
-          ((Real.log (Q x)) ^ k * Q x ^ a * Real.exp (MvPolynomial.eval x p)))) volume :=
+        𝓌              ((k.factorial : ℝ)⁻¹ * δ ^ k *
+          ((𝒳        (Q x)) ^ k * Q x ^ a * 𝒯        (𝒜                 x p)))) volume :=
       fun k => ((hint_k k).const_mul _).aemeasurable.ennreal_ofReal
     have htsum_pt : ∀ x : Fin (n' + 1) → ℝ,
-        ENNReal.ofReal (Q x ^ (a + δ) * Real.exp (MvPolynomial.eval x p)) =
-        ∑' k : ℕ, ENNReal.ofReal ((k.factorial : ℝ)⁻¹ * δ ^ k *
-          ((Real.log (Q x)) ^ k * Q x ^ a * Real.exp (MvPolynomial.eval x p))) := by
+        𝓌              (Q x ^ (a + δ) * 𝒯        (𝒜                 x p)) =
+        ∑' k : ℕ, 𝓌              ((k.factorial : ℝ)⁻¹ * δ ^ k *
+          ((𝒳        (Q x)) ^ k * Q x ^ a * 𝒯        (𝒜                 x p))) := by
       intro x
-      have hexp_sum : HasSum (fun k : ℕ => (δ * Real.log (Q x)) ^ k / (k.factorial : ℝ))
-          (Real.exp (δ * Real.log (Q x))) := by
+      have hexp_sum : HasSum (fun k : ℕ => (δ * 𝒳        (Q x)) ^ k / (k.factorial : ℝ))
+          (𝒯        (δ * 𝒳        (Q x))) := by
         rw [Real.exp_eq_exp_ℝ]
-        exact NormedSpace.expSeries_div_hasSum_exp (δ * Real.log (Q x))
+        exact NormedSpace.expSeries_div_hasSum_exp (δ * 𝒳        (Q x))
       have hmul_sum : HasSum (fun k : ℕ =>
-          ((δ * Real.log (Q x)) ^ k / (k.factorial : ℝ)) *
-            (Q x ^ a * Real.exp (MvPolynomial.eval x p)))
-          (Real.exp (δ * Real.log (Q x)) * (Q x ^ a * Real.exp (MvPolynomial.eval x p))) :=
+          ((δ * 𝒳        (Q x)) ^ k / (k.factorial : ℝ)) *
+            (Q x ^ a * 𝒯        (𝒜                 x p)))
+          (𝒯        (δ * 𝒳        (Q x)) * (Q x ^ a * 𝒯        (𝒜                 x p))) :=
         hexp_sum.mul_right _
-      have hQ_eq : Real.exp (δ * Real.log (Q x)) * (Q x ^ a * Real.exp (MvPolynomial.eval x p)) =
-          Q x ^ (a + δ) * Real.exp (MvPolynomial.eval x p) := by
-        rw [mul_comm δ (Real.log (Q x)), ← Real.rpow_def_of_pos (Q_pos x) δ,
-          ← mul_assoc, ← Real.rpow_add (Q_pos x), add_comm δ a]
+      have hQ_eq : 𝒯        (δ * 𝒳        (Q x)) * (Q x ^ a * 𝒯        (𝒜                 x p)) =
+          Q x ^ (a + δ) * 𝒯        (𝒜                 x p) := by
+        rw [mul_comm δ (𝒳        (Q x)), ← 𝕲                    (Q_pos x) δ,
+          ← mul_assoc, ← 𝓳             (Q_pos x), add_comm δ a]
       rw [hQ_eq] at hmul_sum
       have hsum_eq : (fun k : ℕ =>
-          ((δ * Real.log (Q x)) ^ k / (k.factorial : ℝ)) *
-            (Q x ^ a * Real.exp (MvPolynomial.eval x p))) =
+          ((δ * 𝒳        (Q x)) ^ k / (k.factorial : ℝ)) *
+            (Q x ^ a * 𝒯        (𝒜                 x p))) =
           (fun k : ℕ => (k.factorial : ℝ)⁻¹ * δ ^ k *
-            ((Real.log (Q x)) ^ k * Q x ^ a * Real.exp (MvPolynomial.eval x p))) := by
+            ((𝒳        (Q x)) ^ k * Q x ^ a * 𝒯        (𝒜                 x p))) := by
         ext k; rw [mul_pow, div_eq_inv_mul]; ring
       rw [hsum_eq] at hmul_sum
-      rw [← hmul_sum.tsum_eq, ENNReal.ofReal_tsum_of_nonneg (fun k => by
+      rw [← hmul_sum.tsum_eq, 𝓺                             (fun k => by
         have := hnn k x; positivity) hmul_sum.summable]
     have hlint_lt_top : ∫⁻ x : Fin (n' + 1) → ℝ,
-        ENNReal.ofReal (Q x ^ (a + δ) * Real.exp (MvPolynomial.eval x p)) < ⊤ := by
+        𝓌              (Q x ^ (a + δ) * 𝒯        (𝒜                 x p)) < ⊤ := by
       simp_rw [htsum_pt]
-      rw [MeasureTheory.lintegral_tsum hterm_meas]
+      rw [𝔦                            hterm_meas]
       have hterm_eq : ∀ k : ℕ,
-          ∫⁻ x : Fin (n' + 1) → ℝ, ENNReal.ofReal ((k.factorial : ℝ)⁻¹ * δ ^ k *
-            ((Real.log (Q x)) ^ k * Q x ^ a * Real.exp (MvPolynomial.eval x p))) =
-          ENNReal.ofReal ((k.factorial : ℝ)⁻¹ * δ ^ k *
-            ∫ x : Fin (n' + 1) → ℝ, (Real.log (Q x)) ^ k * Q x ^ a *
-              Real.exp (MvPolynomial.eval x p)) := by
+          ∫⁻ x : Fin (n' + 1) → ℝ, 𝓌              ((k.factorial : ℝ)⁻¹ * δ ^ k *
+            ((𝒳        (Q x)) ^ k * Q x ^ a * 𝒯        (𝒜                 x p))) =
+          𝓌              ((k.factorial : ℝ)⁻¹ * δ ^ k *
+            ∫ x : Fin (n' + 1) → ℝ, (𝒳        (Q x)) ^ k * Q x ^ a *
+              𝒯        (𝒜                 x p)) := by
         intro k
-        rw [← MeasureTheory.ofReal_integral_eq_lintegral_ofReal ((hint_k k).const_mul _)
-          (Filter.Eventually.of_forall fun x => by have := hnn k x; positivity),
-          MeasureTheory.integral_const_mul]
+        rw [← 𝔥                                                 ((hint_k k).const_mul _)
+          (𝒰                           fun x => by have := hnn k x; positivity),
+          𝓧                               ]
       simp_rw [hterm_eq]
-      rw [← ENNReal.ofReal_tsum_of_nonneg (fun k => by
-        exact mul_nonneg (by positivity) (integral_nonneg_of_ae (Filter.Eventually.of_forall (hnn k)))) htaylor_re.summable]
-      exact ENNReal.ofReal_lt_top
+      rw [← 𝓺                             (fun k => by
+        exact mul_nonneg (by positivity) (integral_nonneg_of_ae (𝒰                           (hnn k)))) htaylor_re.summable]
+      exact 𝕔                    
     have hint_Q_new : Integrable (fun x : Fin (n' + 1) → ℝ =>
-        Q x ^ ((s₀ + δ) / 2) * Real.exp (MvPolynomial.eval x p)) := by
+        Q x ^ ((s₀ + δ) / 2) * 𝒯        (𝒜                 x p)) := by
       have hexp_eq : (s₀ + δ) / 2 = a + δ := by simp [a, z₀]; ring
       rw [hexp_eq]
       have hcont : Continuous (fun x : Fin (n' + 1) → ℝ =>
-          Q x ^ (a + δ) * Real.exp (MvPolynomial.eval x p)) :=
+          Q x ^ (a + δ) * 𝒯        (𝒜                 x p)) :=
         (continuous_Q.rpow_const (fun x => Or.inl (ne_of_gt (Q_pos x)))).mul
-          (Real.continuous_exp.comp (MvPolynomial.continuous_eval p))
+          (𝓱.comp                   (𝒹                            p))
       refine ⟨hcont.aestronglyMeasurable, ?_⟩
-      rw [MeasureTheory.hasFiniteIntegral_iff_ofReal (Filter.Eventually.of_forall fun x =>
-        mul_nonneg (Real.rpow_nonneg (le_of_lt (Q_pos x)) _) (Real.exp_nonneg _))]
+      rw [𝔫                                          (𝒰                           fun x =>
+        mul_nonneg (𝒸                (le_of_lt (Q_pos x)) _) (𝒶               _))]
       exact hlint_lt_top
     exact ⟨δ, hδ_pos, integrable_f_of_integrable_Q (by linarith) hint_Q_new⟩
 

@@ -3044,5 +3044,3 @@ theorem GillRootCopy.root_solution : type_of% @OMA.S_gillibert_geodesic_deletion
 theorem OMA.solution : OMA.R_gillibert_geodesic_deletion_R1.H1 := by
   intro V _ G hc hvt h3 _ _ _ u v p hp hl
   exact GillRootCopy.root_solution G hc hvt h3 u v p hp hl
-
--- checker infrastructure retry marker; removed in the next commit

@@ -1,5 +1,10 @@
 import OMAStatements.S_oeis_a208642
 import Mathlib
+open Bool renaming eq_iff_iff → 𝒳,coe_iff_coe → 𝓀,and_eq_true → 𝓍
+open Finset renaming mem_univ → 𝒬,mem_filter → 𝒯,univ → 𝒰,filter_eq_empty_iff → 𝒱,card_eq_zero → 𝒴,card_eq_sum_card_fiberwise → 𝒵,sum_eq_zero → 𝒹,sum_congr → 𝒽,sum_nbij' → 𝓂,sum_filter → 𝓃,sum_eq_single → 𝓅,sum_add_distrib → 𝓆,mem_singleton → 𝓇,card_filter → 𝓈,card_equiv → 𝓉,card_eq_one → 𝓊,card_bij → 𝓋
+open List renaming sum_cons → 𝒜,map_cons → 𝒞,sum_nil → 𝒢,map_nil → 𝒥,all_eq_true → 𝒦,mem_range → 𝒩,range → 𝒪,mem_filter → 𝒲,mem_toFinset → 𝒶,perm_insertionSort → 𝒷,insertionSort → 𝒻,nodup_range → 𝒿,sum_toFinset → 𝓌
+open List.Nodup renaming filter → 𝒸
+
 
 -- Proof of the g.f. and closed form of OEIS A208642 for the 7 X n arrays.
 -- The condition on an element involves its own column and the two neighbouring columns, so the arrays are
@@ -60,62 +65,62 @@ theorem gd_zero (p : Option α) (x : Fin 1 → α) : Gd T p x ↔ T p (x 0) none
 
 open Classical in
 theorem cardW (n : ℕ) : ∀ (p : Option α) (c : α),
-    (Finset.univ.filter (fun x : Fin (n+1) → α => x 0 = c ∧ Gd T p x)).card = W T n p c := by
+    (𝒰.filter           (fun x : Fin (n+1) → α => x 0 = c ∧ Gd T p x)).card = W T n p c := by
   induction n with
   | zero =>
     intro p c
     simp only [W]
     by_cases h : T p c none = true
-    · rw [if_pos h, Finset.card_eq_one]
+    · rw [if_pos h, 𝓊                 ]
       refine ⟨fun _ => c, ?_⟩
       ext x
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, gd_zero]
+      simp only [𝒯                , 𝒬              , true_and, 𝓇                   , gd_zero]
       constructor
       · rintro ⟨h0, -⟩
         funext i
         rw [Fin.fin_one_eq_zero i]; exact h0
       · rintro rfl
         exact ⟨rfl, h⟩
-    · rw [if_neg h, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    · rw [if_neg h, 𝒴                  , 𝒱                         ]
       intro x _ hx
       apply h
       rw [← hx.1]
       exact (gd_zero T p x).1 hx.2
   | succ n ih =>
     intro p c
-    have e : (Finset.univ.filter (fun x : Fin (n+2) → α => x 0 = c ∧ Gd T p x)).card =
-        (Finset.univ.filter (fun y : Fin (n+1) → α => T p c (some (y 0)) = true ∧ Gd T (some c) y)).card := by
-      apply Finset.card_bij (fun x _ => Fin.tail x)
+    have e : (𝒰.filter           (fun x : Fin (n+2) → α => x 0 = c ∧ Gd T p x)).card =
+        (𝒰.filter           (fun y : Fin (n+1) → α => T p c (some (y 0)) = true ∧ Gd T (some c) y)).card := by
+      apply 𝓋               (fun x _ => Fin.tail x)
       · intro x hx
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
+        simp only [𝒯                , 𝒬              , true_and] at hx ⊢
         obtain ⟨h0, hg⟩ := hx
         have : x = Fin.cons c (Fin.tail x) := by rw [← h0]; exact (Fin.cons_self_tail x).symm
         rw [this, gd_cons] at hg
         exact hg
       · intro x hx x' hx' h
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx hx'
+        simp only [𝒯                , 𝒬              , true_and] at hx hx'
         rw [← Fin.cons_self_tail x, ← Fin.cons_self_tail x', hx.1, hx'.1, h]
       · intro y hy
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hy
+        simp only [𝒯                , 𝒬              , true_and] at hy
         refine ⟨Fin.cons c y, ?_, by simp⟩
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        simp only [𝒯                , 𝒬              , true_and]
         exact ⟨by simp, (gd_cons T p c y).2 hy⟩
-    rw [e, Finset.card_eq_sum_card_fiberwise (f := fun y : Fin (n+1) → α => y 0) (t := Finset.univ)
-      (fun _ _ => Finset.mem_univ _)]
+    rw [e, 𝒵                                 (f := fun y : Fin (n+1) → α => y 0) (t := 𝒰          )
+      (fun _ _ => 𝒬               _)]
     simp only [W]
-    apply Finset.sum_congr rfl
+    apply 𝒽                rfl
     intro d _
     by_cases h : T p c (some d) = true
     · rw [if_pos h, ← ih (some c) d]
       congr 1
       ext y
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      simp only [𝒯                , 𝒬              , true_and]
       constructor
       · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨h3, h2⟩
       · rintro ⟨h1, h2⟩; exact ⟨⟨by rw [h1]; exact h, h2⟩, h1⟩
-    · rw [if_neg h, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    · rw [if_neg h, 𝒴                  , 𝒱                         ]
       intro y hyP hy0
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hyP
+      simp only [𝒯                , 𝒬              , true_and] at hyP
       apply h
       rw [← hy0]
       exact hyP.1
@@ -123,13 +128,13 @@ end generic
 
 theorem sum_single' {ι : Type} [Fintype ι] (P : ι → Prop) [DecidablePred P] (q : ι)
     (hq : ∀ p, P p → p = q) : (∑ p, if P p then (1:ℕ) else 0) = if P q then 1 else 0 := by
-  rw [Finset.sum_eq_single q]
+  rw [𝓅                    q]
   · intro p _ hp; rw [if_neg]; intro h; exact hp (hq p h)
-  · intro h; exact absurd (Finset.mem_univ q) h
+  · intro h; exact absurd (𝒬               q) h
 
 theorem sum_none' {ι : Type} [Fintype ι] (P : ι → Prop) [DecidablePred P] (h : ∀ p, ¬ P p) :
     (∑ p, if P p then (1:ℕ) else 0) = 0 := by
-  apply Finset.sum_eq_zero; intro p _; rw [if_neg (h p)]
+  apply 𝒹                 ; intro p _; rw [if_neg (h p)]
 
 theorem eqNbrs_eq {R C K : ℕ} (x : Fin R → Fin C → Fin K) (i : Fin R) (j : Fin C) :
     eqNbrs x i j =
@@ -138,7 +143,7 @@ theorem eqNbrs_eq {R C K : ℕ} (x : Fin R → Fin C → Fin K) (i : Fin R) (j :
       (if h : 1 ≤ i.val ∧ j.val + 1 < C then
         (if x ⟨i.val - 1, by omega⟩ ⟨j.val + 1, h.2⟩ = x i j then 1 else 0) else 0) := by
   unfold eqNbrs
-  rw [Finset.card_filter]
+  rw [𝓈                 ]
   have hsplit : ∀ p : Fin R × Fin C, (if (((p.1 = i ∧ p.2.val + 1 = j.val) ∨
       (p.1.val + 1 = i.val ∧ p.2 = j) ∨ (p.1.val + 1 = i.val ∧ p.2.val = j.val + 1)) ∧
       x p.1 p.2 = x i j) then 1 else 0 : ℕ) =
@@ -149,7 +154,7 @@ theorem eqNbrs_eq {R C K : ℕ} (x : Fin R → Fin C → Fin K) (i : Fin R) (j :
     obtain ⟨a, b⟩ := p
     simp only [Fin.ext_iff]
     split_ifs <;> first | rfl | omega | (exfalso; omega) | (simp_all; done) | skip
-  simp only [hsplit, Finset.sum_add_distrib]
+  simp only [hsplit, 𝓆                     ]
   congr 1
   congr 1
   · by_cases h : 1 ≤ j.val
@@ -280,27 +285,27 @@ def S (m : ℕ) : ℕ := ∑ c : Col, if c 0 = 0 then W TT m none c else 0
 open Classical in
 theorem a_eq (m : ℕ) : a (m + 1) = S m := by
   unfold a S
-  have e : ((Finset.univ : Finset (Fin 7 → Fin (m+1) → Fin 2)).filter (fun x => Cond x ∧ RowMajorNew x)).card =
-      ((Finset.univ : Finset (Fin (m+1) → Col)).filter (fun y => Gd TT none y ∧ y 0 0 = 0)).card := by
-    apply Finset.card_equiv (Equiv.piComm (fun (_ : Fin 7) (_ : Fin (m+1)) => Fin 2))
+  have e : ((𝒰           : Finset (Fin 7 → Fin (m+1) → Fin 2)).filter (fun x => Cond x ∧ RowMajorNew x)).card =
+      ((𝒰           : Finset (Fin (m+1) → Col)).filter (fun y => Gd TT none y ∧ y 0 0 = 0)).card := by
+    apply 𝓉                 (Equiv.piComm (fun (_ : Fin 7) (_ : Fin (m+1)) => Fin 2))
     intro x
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Equiv.piComm_apply]
+    simp only [𝒯                , 𝒬              , true_and, Equiv.piComm_apply]
     rw [cond_iff, rmn_iff]; exact Iff.rfl
-  rw [e, Finset.card_eq_sum_card_fiberwise (f := fun y : Fin (m+1) → Col => y 0) (t := Finset.univ)
-    (fun _ _ => Finset.mem_univ _)]
-  apply Finset.sum_congr rfl
+  rw [e, 𝒵                                 (f := fun y : Fin (m+1) → Col => y 0) (t := 𝒰          )
+    (fun _ _ => 𝒬               _)]
+  apply 𝒽                rfl
   intro c _
   by_cases h : c 0 = 0
   · rw [if_pos h, ← cardW TT m none c]
     congr 1
     ext y
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [𝒯                , 𝒬              , true_and]
     constructor
     · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨h3, h1⟩
     · rintro ⟨h1, h2⟩; exact ⟨⟨h2, by rw [h1]; exact h⟩, h1⟩
-  · rw [if_neg h, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  · rw [if_neg h, 𝒴                  , 𝒱                         ]
     intro y hyP hy0
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hyP
+    simp only [𝒯                , 𝒬              , true_and] at hyP
     apply h
     rw [← hy0]
     exact hyP.2
@@ -541,784 +546,784 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s1 (n : ℕ) : V (n + 1) 1 = V n 0 + V n 1 + 2 * V n 122 := by
   rw [V_succ, show rowL 1 = [0, 1, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s2 (n : ℕ) : V (n + 1) 2 = 2 * V n 0 + 2 * V n 122 := by
   rw [V_succ, show rowL 2 = [0, 0, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s3 (n : ℕ) : V (n + 1) 3 = 2 * V n 0 + V n 1 + 2 * V n 2 + V n 3 + 2 * V n 122 := by
   rw [V_succ, show rowL 3 = [0, 0, 1, 2, 2, 3, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s4 (n : ℕ) : V (n + 1) 4 = 2 * V n 0 + V n 1 + 2 * V n 2 + V n 39 + 2 * V n 122 := by
   rw [V_succ, show rowL 4 = [0, 0, 1, 2, 2, 39, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s5 (n : ℕ) : V (n + 1) 5 = 2 * V n 0 + V n 1 + V n 4 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 5 = [0, 0, 1, 4, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s6 (n : ℕ) : V (n + 1) 6 = 2 * V n 0 + V n 1 + V n 6 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 6 = [0, 0, 1, 6, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s8 (n : ℕ) : V (n + 1) 8 = 2 * V n 0 + V n 1 + V n 8 + 2 * V n 122 + 2 * V n 126 := by
   rw [V_succ, show rowL 8 = [0, 0, 1, 8, 122, 122, 126, 126] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s9 (n : ℕ) : V (n + 1) 9 = 2 * V n 0 + V n 1 + V n 9 + 2 * V n 122 + 2 * V n 128 := by
   rw [V_succ, show rowL 9 = [0, 0, 1, 9, 122, 122, 128, 128] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s10 (n : ℕ) : V (n + 1) 10 = 2 * V n 0 + V n 2 + V n 10 + V n 40 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 10 = [0, 0, 2, 10, 40, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s11 (n : ℕ) : V (n + 1) 11 = 2 * V n 0 + 2 * V n 2 + 2 * V n 40 + 2 * V n 122 := by
   rw [V_succ, show rowL 11 = [0, 0, 2, 2, 40, 40, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s12 (n : ℕ) : V (n + 1) 12 = 2 * V n 0 + V n 11 + V n 12 + 2 * V n 122 + V n 124 + V n 125 := by
   rw [V_succ, show rowL 12 = [0, 0, 11, 12, 122, 122, 124, 125] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s13 (n : ℕ) : V (n + 1) 13 = 2 * V n 0 + 2 * V n 11 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 13 = [0, 0, 11, 11, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s14 (n : ℕ) : V (n + 1) 14 = 2 * V n 0 + V n 13 + V n 14 + 2 * V n 122 + V n 126 + V n 127 := by
   rw [V_succ, show rowL 14 = [0, 0, 13, 14, 122, 122, 126, 127] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s15 (n : ℕ) : V (n + 1) 15 = 2 * V n 0 + 2 * V n 13 + 2 * V n 122 + 2 * V n 126 := by
   rw [V_succ, show rowL 15 = [0, 0, 13, 13, 122, 122, 126, 126] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s16 (n : ℕ) : V (n + 1) 16 = 2 * V n 0 + V n 15 + V n 16 + 2 * V n 122 + V n 128 + V n 129 := by
   rw [V_succ, show rowL 16 = [0, 0, 15, 16, 122, 122, 128, 129] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s17 (n : ℕ) : V (n + 1) 17 = 4 * V n 0 + V n 1 + V n 17 + 2 * V n 122 := by
   rw [V_succ, show rowL 17 = [0, 0, 0, 0, 1, 17, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s18 (n : ℕ) : V (n + 1) 18 = 4 * V n 0 + V n 2 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 18 = [0, 0, 0, 0, 2, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s19 (n : ℕ) : V (n + 1) 19 = 4 * V n 0 + 2 * V n 2 + 2 * V n 122 := by
   rw [V_succ, show rowL 19 = [0, 0, 0, 0, 2, 2, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s20 (n : ℕ) : V (n + 1) 20 = 4 * V n 0 + 2 * V n 122 + V n 124 + V n 125 := by
   rw [V_succ, show rowL 20 = [0, 0, 0, 0, 122, 122, 124, 125] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s21 (n : ℕ) : V (n + 1) 21 = 4 * V n 0 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 21 = [0, 0, 0, 0, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s23 (n : ℕ) : V (n + 1) 23 = 4 * V n 0 + 2 * V n 122 + 2 * V n 126 := by
   rw [V_succ, show rowL 23 = [0, 0, 0, 0, 122, 122, 126, 126] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s24 (n : ℕ) : V (n + 1) 24 = 4 * V n 0 + V n 1 + 2 * V n 2 + V n 6 + V n 24 + V n 39 + 2 * V n 122 + 2 * V n 124 + 2 * V n 142 := by
   rw [V_succ, show rowL 24 = [0, 0, 0, 0, 1, 2, 2, 6, 24, 39, 122, 122, 124, 124, 142, 142] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s25 (n : ℕ) : V (n + 1) 25 = 4 * V n 0 + V n 1 + 2 * V n 2 + V n 3 + V n 4 + 2 * V n 21 + V n 25 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 25 = [0, 0, 0, 0, 1, 2, 2, 3, 4, 21, 21, 25, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s26 (n : ℕ) : V (n + 1) 26 = 4 * V n 0 + V n 1 + 4 * V n 2 + V n 3 + 2 * V n 19 + V n 26 + V n 39 + 2 * V n 122 := by
   rw [V_succ, show rowL 26 = [0, 0, 0, 0, 1, 2, 2, 2, 2, 3, 19, 19, 26, 39, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s29 (n : ℕ) : V (n + 1) 29 = 4 * V n 0 + V n 2 + V n 10 + V n 19 + V n 29 + V n 40 + V n 72 + 2 * V n 122 + V n 123 + 2 * V n 124 + V n 140 := by
   rw [V_succ, show rowL 29 = [0, 0, 0, 0, 2, 10, 19, 29, 40, 72, 122, 122, 123, 124, 124, 140] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s30 (n : ℕ) : V (n + 1) 30 = 4 * V n 0 + V n 2 + 2 * V n 11 + V n 21 + V n 30 + V n 66 + 2 * V n 122 + V n 123 + 2 * V n 124 + V n 133 := by
   rw [V_succ, show rowL 30 = [0, 0, 0, 0, 2, 11, 11, 21, 30, 66, 122, 122, 123, 124, 124, 133] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s31 (n : ℕ) : V (n + 1) 31 = 4 * V n 0 + 2 * V n 2 + V n 11 + V n 12 + V n 19 + V n 20 + V n 31 + V n 38 + 2 * V n 122 + V n 124 + V n 125 := by
   rw [V_succ, show rowL 31 = [0, 0, 0, 0, 2, 2, 11, 12, 19, 20, 31, 38, 122, 122, 124, 125] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s32 (n : ℕ) : V (n + 1) 32 = 4 * V n 0 + 2 * V n 2 + V n 32 + V n 37 + 2 * V n 40 + 2 * V n 122 + V n 124 + V n 125 + V n 137 + V n 142 := by
   rw [V_succ, show rowL 32 = [0, 0, 0, 0, 2, 2, 32, 37, 40, 40, 122, 122, 124, 125, 137, 142] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s33 (n : ℕ) : V (n + 1) 33 = 4 * V n 0 + 3 * V n 2 + V n 10 + V n 18 + V n 33 + 2 * V n 40 + V n 70 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 33 = [0, 0, 0, 0, 2, 2, 2, 10, 18, 33, 40, 40, 70, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s35 (n : ℕ) : V (n + 1) 35 = 4 * V n 0 + 3 * V n 2 + V n 19 + V n 35 + 2 * V n 40 + V n 64 + 2 * V n 122 + V n 123 + V n 141 := by
   rw [V_succ, show rowL 35 = [0, 0, 0, 0, 2, 2, 2, 19, 35, 40, 40, 64, 122, 122, 123, 141] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s37 (n : ℕ) : V (n + 1) 37 = 4 * V n 0 + 4 * V n 2 + 2 * V n 19 + 2 * V n 40 + 2 * V n 64 + 2 * V n 122 := by
   rw [V_succ, show rowL 37 = [0, 0, 0, 0, 2, 2, 2, 2, 19, 19, 40, 40, 64, 64, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s38 (n : ℕ) : V (n + 1) 38 = 4 * V n 0 + 4 * V n 2 + 4 * V n 40 + 2 * V n 70 + 2 * V n 122 := by
   rw [V_succ, show rowL 38 = [0, 0, 0, 0, 2, 2, 2, 2, 40, 40, 40, 40, 70, 70, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s39 (n : ℕ) : V (n + 1) 39 = 5 * V n 0 + V n 1 + 2 * V n 122 := by
   rw [V_succ, show rowL 39 = [0, 0, 0, 0, 0, 1, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s40 (n : ℕ) : V (n + 1) 40 = 6 * V n 0 + 2 * V n 122 := by
   rw [V_succ, show rowL 40 = [0, 0, 0, 0, 0, 0, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s41 (n : ℕ) : V (n + 1) 41 = 7 * V n 0 + V n 1 + 2 * V n 2 + V n 3 + 2 * V n 40 + V n 41 + 2 * V n 122 := by
   rw [V_succ, show rowL 41 = [0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 3, 40, 40, 41, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s42 (n : ℕ) : V (n + 1) 42 = 7 * V n 0 + V n 1 + 2 * V n 2 + V n 39 + 2 * V n 40 + V n 73 + 2 * V n 122 := by
   rw [V_succ, show rowL 42 = [0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 39, 40, 40, 73, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s44 (n : ℕ) : V (n + 1) 44 = 7 * V n 0 + V n 1 + V n 6 + 2 * V n 11 + V n 44 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 44 = [0, 0, 0, 0, 0, 0, 0, 1, 6, 11, 11, 44, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s45 (n : ℕ) : V (n + 1) 45 = 7 * V n 0 + V n 1 + V n 8 + 2 * V n 13 + V n 45 + 2 * V n 122 + 2 * V n 126 := by
   rw [V_succ, show rowL 45 = [0, 0, 0, 0, 0, 0, 0, 1, 8, 13, 13, 45, 122, 122, 126, 126] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s46 (n : ℕ) : V (n + 1) 46 = 8 * V n 0 + V n 1 + 2 * V n 2 + V n 17 + V n 39 + V n 46 + 2 * V n 122 := by
   rw [V_succ, show rowL 46 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 17, 39, 46, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s47 (n : ℕ) : V (n + 1) 47 = 8 * V n 0 + V n 1 + 2 * V n 2 + V n 17 + V n 39 + V n 68 + 2 * V n 122 := by
   rw [V_succ, show rowL 47 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 17, 39, 68, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s49 (n : ℕ) : V (n + 1) 49 = 8 * V n 0 + V n 1 + V n 4 + V n 17 + V n 49 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 49 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 17, 49, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s50 (n : ℕ) : V (n + 1) 50 = 8 * V n 0 + V n 1 + V n 5 + V n 17 + V n 50 + 2 * V n 122 + 2 * V n 126 := by
   rw [V_succ, show rowL 50 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 17, 50, 122, 122, 126, 126] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s51 (n : ℕ) : V (n + 1) 51 = 8 * V n 0 + V n 2 + V n 10 + V n 40 + V n 51 + V n 74 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 51 = [0, 0, 0, 0, 0, 0, 0, 0, 2, 10, 40, 51, 74, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s52 (n : ℕ) : V (n + 1) 52 = 8 * V n 0 + 2 * V n 2 + 2 * V n 40 + 2 * V n 74 + 2 * V n 122 := by
   rw [V_succ, show rowL 52 = [0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 40, 40, 74, 74, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s55 (n : ℕ) : V (n + 1) 55 = 8 * V n 0 + 4 * V n 2 + 2 * V n 19 + 2 * V n 122 := by
   rw [V_succ, show rowL 55 = [0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 19, 19, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s56 (n : ℕ) : V (n + 1) 56 = 8 * V n 0 + V n 11 + V n 12 + V n 52 + V n 56 + 2 * V n 122 + V n 124 + V n 125 := by
   rw [V_succ, show rowL 56 = [0, 0, 0, 0, 0, 0, 0, 0, 11, 12, 52, 56, 122, 122, 124, 125] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s57 (n : ℕ) : V (n + 1) 57 = 8 * V n 0 + 2 * V n 11 + 2 * V n 52 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 57 = [0, 0, 0, 0, 0, 0, 0, 0, 11, 11, 52, 52, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s58 (n : ℕ) : V (n + 1) 58 = 8 * V n 0 + V n 13 + V n 14 + V n 57 + V n 58 + 2 * V n 122 + V n 126 + V n 127 := by
   rw [V_succ, show rowL 58 = [0, 0, 0, 0, 0, 0, 0, 0, 13, 14, 57, 58, 122, 122, 126, 127] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s59 (n : ℕ) : V (n + 1) 59 = 10 * V n 0 + V n 1 + 2 * V n 2 + V n 3 + 2 * V n 122 := by
   rw [V_succ, show rowL 59 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 3, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s60 (n : ℕ) : V (n + 1) 60 = 10 * V n 0 + V n 1 + 2 * V n 2 + V n 39 + 2 * V n 122 := by
   rw [V_succ, show rowL 60 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 39, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s63 (n : ℕ) : V (n + 1) 63 = 10 * V n 0 + V n 2 + V n 10 + V n 40 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 63 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 10, 40, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s64 (n : ℕ) : V (n + 1) 64 = 10 * V n 0 + 2 * V n 2 + 2 * V n 40 + 2 * V n 122 := by
   rw [V_succ, show rowL 64 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 40, 40, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s66 (n : ℕ) : V (n + 1) 66 = 10 * V n 0 + 2 * V n 11 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 66 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 11, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s67 (n : ℕ) : V (n + 1) 67 = 11 * V n 0 + V n 1 + V n 17 + V n 67 + 2 * V n 122 := by
   rw [V_succ, show rowL 67 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 17, 67, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s68 (n : ℕ) : V (n + 1) 68 = 12 * V n 0 + V n 1 + V n 17 + 2 * V n 122 := by
   rw [V_succ, show rowL 68 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 17, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s69 (n : ℕ) : V (n + 1) 69 = 12 * V n 0 + V n 2 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 69 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s70 (n : ℕ) : V (n + 1) 70 = 12 * V n 0 + 2 * V n 2 + 2 * V n 122 := by
   rw [V_succ, show rowL 70 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s72 (n : ℕ) : V (n + 1) 72 = 12 * V n 0 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 72 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s73 (n : ℕ) : V (n + 1) 73 = 13 * V n 0 + V n 1 + 2 * V n 122 := by
   rw [V_succ, show rowL 73 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s74 (n : ℕ) : V (n + 1) 74 = 14 * V n 0 + 2 * V n 122 := by
   rw [V_succ, show rowL 74 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s75 (n : ℕ) : V (n + 1) 75 = 14 * V n 0 + V n 1 + 4 * V n 2 + V n 3 + 2 * V n 19 + V n 26 + V n 39 + 2 * V n 40 + 2 * V n 64 + V n 73 + V n 75 + 2 * V n 122 := by
   rw [V_succ, show rowL 75 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 3, 19, 19, 26, 39, 40, 40, 64, 64, 73, 75, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s76 (n : ℕ) : V (n + 1) 76 = 14 * V n 0 + V n 1 + 4 * V n 2 + V n 3 + V n 39 + 4 * V n 40 + V n 41 + V n 59 + 2 * V n 70 + V n 76 + 2 * V n 122 := by
   rw [V_succ, show rowL 76 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 3, 39, 40, 40, 40, 40, 41, 59, 70, 70, 76, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s77 (n : ℕ) : V (n + 1) 77 = 14 * V n 0 + 3 * V n 2 + V n 10 + V n 18 + V n 33 + 4 * V n 40 + V n 69 + V n 70 + V n 74 + V n 77 + V n 103 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 77 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 10, 18, 33, 40, 40, 40, 40, 69, 70, 74, 77, 103, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s78 (n : ℕ) : V (n + 1) 78 = 16 * V n 0 + V n 1 + 4 * V n 2 + V n 17 + 2 * V n 19 + 2 * V n 39 + V n 46 + V n 60 + V n 68 + V n 78 + 2 * V n 122 := by
   rw [V_succ, show rowL 78 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 17, 19, 19, 39, 39, 46, 60, 68, 78, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s79 (n : ℕ) : V (n + 1) 79 = 16 * V n 0 + 3 * V n 2 + V n 10 + V n 18 + 2 * V n 40 + V n 51 + V n 63 + 2 * V n 74 + V n 79 + V n 107 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 79 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 10, 18, 40, 40, 51, 63, 74, 74, 79, 107, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s80 (n : ℕ) : V (n + 1) 80 = 16 * V n 0 + 3 * V n 2 + V n 19 + V n 35 + 2 * V n 40 + V n 64 + 2 * V n 74 + V n 80 + V n 98 + 2 * V n 122 + V n 123 + V n 141 := by
   rw [V_succ, show rowL 80 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 19, 35, 40, 40, 64, 74, 74, 80, 98, 122, 122, 123, 141] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s81 (n : ℕ) : V (n + 1) 81 = 20 * V n 0 + V n 1 + 2 * V n 2 + V n 3 + 2 * V n 40 + V n 41 + 2 * V n 74 + V n 81 + 2 * V n 122 := by
   rw [V_succ, show rowL 81 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 3, 40, 40, 41, 74, 74, 81, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s82 (n : ℕ) : V (n + 1) 82 = 20 * V n 0 + V n 1 + 2 * V n 2 + V n 17 + V n 39 + 2 * V n 40 + V n 46 + V n 73 + V n 82 + 2 * V n 122 := by
   rw [V_succ, show rowL 82 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 17, 39, 40, 40, 46, 73, 82, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s85 (n : ℕ) : V (n + 1) 85 = 20 * V n 0 + V n 1 + V n 4 + 2 * V n 11 + V n 17 + V n 42 + V n 49 + V n 85 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 85 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 11, 11, 17, 42, 49, 85, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s86 (n : ℕ) : V (n + 1) 86 = 20 * V n 0 + V n 1 + V n 6 + 2 * V n 11 + V n 44 + 2 * V n 52 + V n 86 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 86 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 11, 11, 44, 52, 52, 86, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s87 (n : ℕ) : V (n + 1) 87 = 22 * V n 0 + V n 1 + 2 * V n 2 + V n 17 + V n 39 + V n 67 + V n 68 + V n 87 + 2 * V n 122 := by
   rw [V_succ, show rowL 87 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 17, 39, 67, 68, 87, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s89 (n : ℕ) : V (n + 1) 89 = 22 * V n 0 + V n 1 + V n 4 + V n 17 + V n 47 + V n 67 + V n 89 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 89 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 17, 47, 67, 89, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s90 (n : ℕ) : V (n + 1) 90 = 22 * V n 0 + V n 2 + V n 10 + V n 40 + V n 51 + V n 74 + V n 90 + V n 109 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 90 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 10, 40, 51, 74, 90, 109, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s91 (n : ℕ) : V (n + 1) 91 = 22 * V n 0 + 2 * V n 2 + 2 * V n 40 + 2 * V n 74 + 2 * V n 109 + 2 * V n 122 := by
   rw [V_succ, show rowL 91 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 40, 40, 74, 74, 109, 109, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s92 (n : ℕ) : V (n + 1) 92 = 22 * V n 0 + V n 11 + V n 12 + V n 52 + V n 56 + V n 91 + V n 92 + 2 * V n 122 + V n 124 + V n 125 := by
   rw [V_succ, show rowL 92 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 12, 52, 56, 91, 92, 122, 122, 124, 125] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s98 (n : ℕ) : V (n + 1) 98 = 24 * V n 0 + 2 * V n 2 + 2 * V n 40 + 2 * V n 74 + 2 * V n 122 := by
   rw [V_succ, show rowL 98 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 40, 40, 74, 74, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s101 (n : ℕ) : V (n + 1) 101 = 26 * V n 0 + V n 1 + V n 17 + V n 67 + V n 101 + 2 * V n 122 := by
   rw [V_succ, show rowL 101 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 17, 67, 101, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s103 (n : ℕ) : V (n + 1) 103 = 26 * V n 0 + 2 * V n 2 + 2 * V n 40 + 2 * V n 122 := by
   rw [V_succ, show rowL 103 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 40, 40, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s104 (n : ℕ) : V (n + 1) 104 = 27 * V n 0 + V n 1 + V n 17 + V n 67 + 2 * V n 122 := by
   rw [V_succ, show rowL 104 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 17, 67, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s105 (n : ℕ) : V (n + 1) 105 = 28 * V n 0 + V n 1 + V n 17 + 2 * V n 122 := by
   rw [V_succ, show rowL 105 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 17, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s107 (n : ℕ) : V (n + 1) 107 = 28 * V n 0 + 2 * V n 2 + 2 * V n 122 := by
   rw [V_succ, show rowL 107 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s108 (n : ℕ) : V (n + 1) 108 = 29 * V n 0 + V n 1 + 2 * V n 122 := by
   rw [V_succ, show rowL 108 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s109 (n : ℕ) : V (n + 1) 109 = 30 * V n 0 + 2 * V n 122 := by
   rw [V_succ, show rowL 109 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s110 (n : ℕ) : V (n + 1) 110 = 48 * V n 0 + V n 1 + 2 * V n 2 + V n 17 + V n 39 + 2 * V n 40 + V n 46 + V n 73 + 2 * V n 74 + V n 82 + V n 108 + V n 110 + 2 * V n 122 := by
   rw [V_succ, show rowL 110 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 17, 39, 40, 40, 46, 73, 74, 74, 82, 108, 110, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s111 (n : ℕ) : V (n + 1) 111 = 49 * V n 0 + V n 1 + 2 * V n 2 + V n 3 + 2 * V n 40 + V n 41 + 2 * V n 74 + V n 81 + 2 * V n 109 + V n 111 + 2 * V n 122 := by
   rw [V_succ, show rowL 111 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 3, 40, 40, 41, 74, 74, 81, 109, 109, 111, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s112 (n : ℕ) : V (n + 1) 112 = 49 * V n 0 + V n 1 + 2 * V n 2 + V n 17 + V n 39 + 2 * V n 40 + V n 67 + V n 68 + V n 73 + V n 87 + V n 105 + V n 112 + 2 * V n 122 := by
   rw [V_succ, show rowL 112 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 17, 39, 40, 40, 67, 68, 73, 87, 105, 112, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s113 (n : ℕ) : V (n + 1) 113 = 52 * V n 0 + V n 1 + 2 * V n 2 + V n 17 + V n 39 + V n 67 + V n 68 + V n 101 + V n 104 + V n 113 + 2 * V n 122 := by
   rw [V_succ, show rowL 113 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 17, 39, 67, 68, 101, 104, 113, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s114 (n : ℕ) : V (n + 1) 114 = 52 * V n 0 + V n 2 + V n 10 + V n 40 + V n 51 + V n 74 + V n 90 + V n 109 + V n 114 + V n 120 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 114 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 10, 40, 51, 74, 90, 109, 114, 120, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s115 (n : ℕ) : V (n + 1) 115 = 57 * V n 0 + V n 1 + V n 17 + V n 67 + V n 101 + V n 115 + 2 * V n 122 := by
   rw [V_succ, show rowL 115 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 17, 67, 101, 115, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s120 (n : ℕ) : V (n + 1) 120 = 62 * V n 0 + 2 * V n 122 := by
   rw [V_succ, show rowL 120 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s121 (n : ℕ) : V (n + 1) 121 = 120 * V n 0 + V n 1 + V n 17 + V n 67 + V n 101 + V n 115 + V n 121 + 2 * V n 122 := by
   rw [V_succ, show rowL 121 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 17, 67, 101, 115, 121, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s122 (n : ℕ) : V (n + 1) 122 = 2 * V n 122 := by
   rw [V_succ, show rowL 122 = [122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s123 (n : ℕ) : V (n + 1) 123 = V n 2 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 123 = [2, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s124 (n : ℕ) : V (n + 1) 124 = 2 * V n 2 + 2 * V n 122 := by
   rw [V_succ, show rowL 124 = [2, 2, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s125 (n : ℕ) : V (n + 1) 125 = 2 * V n 122 + V n 124 + V n 125 := by
   rw [V_succ, show rowL 125 = [122, 122, 124, 125] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s126 (n : ℕ) : V (n + 1) 126 = 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 126 = [122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s127 (n : ℕ) : V (n + 1) 127 = 2 * V n 122 + V n 126 + V n 127 := by
   rw [V_succ, show rowL 127 = [122, 122, 126, 127] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s128 (n : ℕ) : V (n + 1) 128 = 2 * V n 122 + 2 * V n 126 := by
   rw [V_succ, show rowL 128 = [122, 122, 126, 126] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s129 (n : ℕ) : V (n + 1) 129 = 2 * V n 122 + V n 128 + V n 129 := by
   rw [V_succ, show rowL 129 = [122, 122, 128, 129] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s130 (n : ℕ) : V (n + 1) 130 = 2 * V n 122 + 2 * V n 128 := by
   rw [V_succ, show rowL 130 = [122, 122, 128, 128] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s131 (n : ℕ) : V (n + 1) 131 = 2 * V n 122 + V n 130 + V n 131 := by
   rw [V_succ, show rowL 131 = [122, 122, 130, 131] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s133 (n : ℕ) : V (n + 1) 133 = V n 2 + V n 21 + 2 * V n 122 + V n 123 + 2 * V n 124 + V n 133 := by
   rw [V_succ, show rowL 133 = [2, 21, 122, 122, 123, 124, 124, 133] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s134 (n : ℕ) : V (n + 1) 134 = V n 2 + V n 23 + 2 * V n 122 + V n 123 + 2 * V n 126 + V n 134 := by
   rw [V_succ, show rowL 134 = [2, 23, 122, 122, 123, 126, 126, 134] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s136 (n : ℕ) : V (n + 1) 136 = 2 * V n 2 + 2 * V n 21 + 2 * V n 122 + 2 * V n 124 := by
   rw [V_succ, show rowL 136 = [2, 2, 21, 21, 122, 122, 124, 124] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s137 (n : ℕ) : V (n + 1) 137 = 2 * V n 2 + 2 * V n 122 + V n 124 + V n 125 + V n 137 + V n 142 := by
   rw [V_succ, show rowL 137 = [2, 2, 122, 122, 124, 125, 137, 142] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s138 (n : ℕ) : V (n + 1) 138 = 2 * V n 2 + 2 * V n 122 + 2 * V n 124 + 2 * V n 142 := by
   rw [V_succ, show rowL 138 = [2, 2, 122, 122, 124, 124, 142, 142] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s139 (n : ℕ) : V (n + 1) 139 = 2 * V n 2 + 2 * V n 122 + V n 126 + V n 127 + V n 138 + V n 139 := by
   rw [V_succ, show rowL 139 = [2, 2, 122, 122, 126, 127, 138, 139] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s140 (n : ℕ) : V (n + 1) 140 = 3 * V n 2 + V n 18 + V n 40 + 2 * V n 122 + V n 123 := by
   rw [V_succ, show rowL 140 = [2, 2, 2, 18, 40, 122, 122, 123] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s141 (n : ℕ) : V (n + 1) 141 = 3 * V n 2 + V n 19 + 2 * V n 122 + V n 123 + V n 141 := by
   rw [V_succ, show rowL 141 = [2, 2, 2, 19, 122, 122, 123, 141] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s142 (n : ℕ) : V (n + 1) 142 = 4 * V n 2 + 2 * V n 19 + 2 * V n 122 := by
   rw [V_succ, show rowL 142 = [2, 2, 2, 2, 19, 19, 122, 122] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s144 (n : ℕ) : V (n + 1) 144 = 2 * V n 122 + 3 * V n 124 + V n 125 + V n 136 + V n 144 := by
   rw [V_succ, show rowL 144 = [122, 122, 124, 124, 124, 125, 136, 144] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem V_s145 (n : ℕ) : V (n + 1) 145 = 5 * V n 2 + V n 18 + 3 * V n 19 + V n 40 + V n 55 + 2 * V n 122 + V n 123 + V n 141 + V n 145 := by
   rw [V_succ, show rowL 145 = [2, 2, 2, 2, 2, 18, 19, 19, 19, 40, 55, 122, 122, 123, 141, 145] from rfl]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 /-- The classes of the states (none, c) with c 0 = 0, sorted. -/
@@ -1331,7 +1336,7 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem up0 (n : ℕ) : U n = V n 1 + V n 3 + V n 6 + V n 8 + V n 9 + V n 10 + V n 12 + V n 14 + V n 16 + V n 17 + V n 24 + V n 25 + V n 26 + V n 29 + V n 30 + V n 31 + V n 32 + V n 33 + V n 35 + V n 41 + V n 44 + V n 45 + V n 46 + V n 49 + V n 50 + V n 51 + V n 56 + V n 58 + V n 67 + V n 75 + V n 76 + V n 77 + V n 78 + V n 79 + V n 80 + V n 81 + V n 82 + V n 85 + V n 86 + V n 87 + V n 89 + V n 90 + V n 92 + V n 101 + V n 110 + V n 111 + V n 112 + V n 113 + V n 114 + V n 115 + V n 121 + V n 122 + V n 123 + V n 125 + V n 127 + V n 129 + V n 131 + V n 133 + V n 134 + V n 137 + V n 139 + V n 141 + V n 144 + V n 145 := by
   unfold U w0L
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [𝒞            , 𝒥           , 𝒜            , 𝒢           ]
   ring
 
 set_option maxRecDepth 100000 in
@@ -1428,24 +1433,24 @@ theorem up13 (n : ℕ) : U (n + 13) = 80730 * V n 0 + 23276 * V n 1 + 10120 * V 
 theorem sum_map_map (f g : ℕ → ℕ) : ∀ L : List ℕ, (L.map (fun y => g (f y))).sum = ((L.map f).map g).sum
   | [] => rfl
   | x :: L => by
-    simp only [List.map_cons, List.sum_cons, sum_map_map f g L]
+    simp only [𝒞            , 𝒜            , sum_map_map f g L]
 
 theorem sum_via_code {α : Type} [Fintype α] [DecidableEq α] (code : α → ℕ) (dc : ℕ → α)
     (hd : ∀ u, dc (code u) = u) (P : α → Prop) [DecidablePred P] (L : List ℕ) (hn : L.Nodup)
     (h1 : ∀ u, P u → code u ∈ L) (h2 : ∀ x ∈ L, P (dc x) ∧ code (dc x) = x) (g : ℕ → ℕ) :
     (∑ u : α, if P u then g (code u) else 0) = (L.map g).sum := by
-  rw [← List.sum_toFinset g hn, ← Finset.sum_filter]
-  refine Finset.sum_nbij' code dc ?_ ?_ ?_ ?_ ?_
+  rw [← 𝓌                 g hn, ← 𝓃                ]
+  refine 𝓂                code dc ?_ ?_ ?_ ?_ ?_
   · intro u hu
-    rw [Finset.mem_filter] at hu
-    exact List.mem_toFinset.mpr (h1 u hu.2)
+    rw [𝒯                ] at hu
+    exact 𝒶.mpr                 (h1 u hu.2)
   · intro x hx
-    rw [Finset.mem_filter]
-    exact ⟨Finset.mem_univ _, (h2 x (List.mem_toFinset.mp hx)).1⟩
+    rw [𝒯                ]
+    exact ⟨𝒬               _, (h2 x (𝒶.mp                 hx)).1⟩
   · intro u _
     exact hd u
   · intro x hx
-    exact (h2 x (List.mem_toFinset.mp hx)).2
+    exact (h2 x (𝒶.mp                 hx)).2
   · intro u _
     rfl
 
@@ -1505,7 +1510,7 @@ def nL_0_p (x C : ℕ) : Prop := mL (x + 16 * 0) C < 128 ∧ ∀ i < 7, (if bt (
 
 instance (x C : ℕ) : Decidable (nL_0_p x C) := by unfold nL_0_p; infer_instance
 
-def nL_0_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nL_0_p x C)
+def nL_0_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nL_0_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1515,13 +1520,13 @@ theorem nL_0 : ∀ x < 16, ∀ C < 128, mL (x + 16 * 0) C < 128 ∧ ∀ i < 7, (
   have h : nL_0_b = true := nL_0_c.down
   unfold nL_0_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nL_1_p (x C : ℕ) : Prop := mL (x + 16 * 1) C < 128 ∧ ∀ i < 7, (if bt (x + 16 * 1) i = bt C i then 1 else 0) = bt (mL (x + 16 * 1) C) i
 
 instance (x C : ℕ) : Decidable (nL_1_p x C) := by unfold nL_1_p; infer_instance
 
-def nL_1_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nL_1_p x C)
+def nL_1_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nL_1_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1531,13 +1536,13 @@ theorem nL_1 : ∀ x < 16, ∀ C < 128, mL (x + 16 * 1) C < 128 ∧ ∀ i < 7, (
   have h : nL_1_b = true := nL_1_c.down
   unfold nL_1_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nL_2_p (x C : ℕ) : Prop := mL (x + 16 * 2) C < 128 ∧ ∀ i < 7, (if bt (x + 16 * 2) i = bt C i then 1 else 0) = bt (mL (x + 16 * 2) C) i
 
 instance (x C : ℕ) : Decidable (nL_2_p x C) := by unfold nL_2_p; infer_instance
 
-def nL_2_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nL_2_p x C)
+def nL_2_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nL_2_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1547,13 +1552,13 @@ theorem nL_2 : ∀ x < 16, ∀ C < 128, mL (x + 16 * 2) C < 128 ∧ ∀ i < 7, (
   have h : nL_2_b = true := nL_2_c.down
   unfold nL_2_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nL_3_p (x C : ℕ) : Prop := mL (x + 16 * 3) C < 128 ∧ ∀ i < 7, (if bt (x + 16 * 3) i = bt C i then 1 else 0) = bt (mL (x + 16 * 3) C) i
 
 instance (x C : ℕ) : Decidable (nL_3_p x C) := by unfold nL_3_p; infer_instance
 
-def nL_3_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nL_3_p x C)
+def nL_3_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nL_3_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1563,13 +1568,13 @@ theorem nL_3 : ∀ x < 16, ∀ C < 128, mL (x + 16 * 3) C < 128 ∧ ∀ i < 7, (
   have h : nL_3_b = true := nL_3_c.down
   unfold nL_3_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nL_4_p (x C : ℕ) : Prop := mL (x + 16 * 4) C < 128 ∧ ∀ i < 7, (if bt (x + 16 * 4) i = bt C i then 1 else 0) = bt (mL (x + 16 * 4) C) i
 
 instance (x C : ℕ) : Decidable (nL_4_p x C) := by unfold nL_4_p; infer_instance
 
-def nL_4_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nL_4_p x C)
+def nL_4_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nL_4_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1579,13 +1584,13 @@ theorem nL_4 : ∀ x < 16, ∀ C < 128, mL (x + 16 * 4) C < 128 ∧ ∀ i < 7, (
   have h : nL_4_b = true := nL_4_c.down
   unfold nL_4_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nL_5_p (x C : ℕ) : Prop := mL (x + 16 * 5) C < 128 ∧ ∀ i < 7, (if bt (x + 16 * 5) i = bt C i then 1 else 0) = bt (mL (x + 16 * 5) C) i
 
 instance (x C : ℕ) : Decidable (nL_5_p x C) := by unfold nL_5_p; infer_instance
 
-def nL_5_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nL_5_p x C)
+def nL_5_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nL_5_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1595,13 +1600,13 @@ theorem nL_5 : ∀ x < 16, ∀ C < 128, mL (x + 16 * 5) C < 128 ∧ ∀ i < 7, (
   have h : nL_5_b = true := nL_5_c.down
   unfold nL_5_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nL_6_p (x C : ℕ) : Prop := mL (x + 16 * 6) C < 128 ∧ ∀ i < 7, (if bt (x + 16 * 6) i = bt C i then 1 else 0) = bt (mL (x + 16 * 6) C) i
 
 instance (x C : ℕ) : Decidable (nL_6_p x C) := by unfold nL_6_p; infer_instance
 
-def nL_6_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nL_6_p x C)
+def nL_6_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nL_6_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1611,13 +1616,13 @@ theorem nL_6 : ∀ x < 16, ∀ C < 128, mL (x + 16 * 6) C < 128 ∧ ∀ i < 7, (
   have h : nL_6_b = true := nL_6_c.down
   unfold nL_6_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nL_7_p (x C : ℕ) : Prop := mL (x + 16 * 7) C < 128 ∧ ∀ i < 7, (if bt (x + 16 * 7) i = bt C i then 1 else 0) = bt (mL (x + 16 * 7) C) i
 
 instance (x C : ℕ) : Decidable (nL_7_p x C) := by unfold nL_7_p; infer_instance
 
-def nL_7_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nL_7_p x C)
+def nL_7_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nL_7_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1627,7 +1632,7 @@ theorem nL_7 : ∀ x < 16, ∀ C < 128, mL (x + 16 * 7) C < 128 ∧ ∀ i < 7, (
   have h : nL_7_b = true := nL_7_c.down
   unfold nL_7_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 theorem nL (x : ℕ) (hx : x < 128) : ∀ C < 128, mL x C < 128 ∧ ∀ i < 7, (if bt x i = bt C i then 1 else 0) = bt (mL x C) i := by
   have h : x = x % 16 + 16 * (x / 16) := by omega
@@ -1650,7 +1655,7 @@ def nU_p (C : ℕ) : Prop := mU C < 128 ∧ ∀ i < 7, (if 1 ≤ i ∧ bt C (i -
 
 instance (C : ℕ) : Decidable (nU_p C) := by unfold nU_p; infer_instance
 
-def nU_b : Bool := (List.range 128).all fun C => decide (nU_p C)
+def nU_b : Bool := (𝒪          128).all fun C => decide (nU_p C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1660,13 +1665,13 @@ theorem nU : ∀ C < 128, mU C < 128 ∧ ∀ i < 7, (if 1 ≤ i ∧ bt C (i - 1)
   have h : nU_b = true := nU_c.down
   unfold nU_b at h
   intro C hC
-  exact of_decide_eq_true (List.all_eq_true.mp h C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                h C (𝒩.mpr              hC))
 
 def nR_0_p (x C : ℕ) : Prop := mR (x + 16 * 0) C < 128 ∧ ∀ i < 7, (if 1 ≤ i ∧ bt (x + 16 * 0) (i - 1) = bt C i then 1 else 0) = bt (mR (x + 16 * 0) C) i
 
 instance (x C : ℕ) : Decidable (nR_0_p x C) := by unfold nR_0_p; infer_instance
 
-def nR_0_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nR_0_p x C)
+def nR_0_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nR_0_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1676,13 +1681,13 @@ theorem nR_0 : ∀ x < 16, ∀ C < 128, mR (x + 16 * 0) C < 128 ∧ ∀ i < 7, (
   have h : nR_0_b = true := nR_0_c.down
   unfold nR_0_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nR_1_p (x C : ℕ) : Prop := mR (x + 16 * 1) C < 128 ∧ ∀ i < 7, (if 1 ≤ i ∧ bt (x + 16 * 1) (i - 1) = bt C i then 1 else 0) = bt (mR (x + 16 * 1) C) i
 
 instance (x C : ℕ) : Decidable (nR_1_p x C) := by unfold nR_1_p; infer_instance
 
-def nR_1_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nR_1_p x C)
+def nR_1_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nR_1_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1692,13 +1697,13 @@ theorem nR_1 : ∀ x < 16, ∀ C < 128, mR (x + 16 * 1) C < 128 ∧ ∀ i < 7, (
   have h : nR_1_b = true := nR_1_c.down
   unfold nR_1_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nR_2_p (x C : ℕ) : Prop := mR (x + 16 * 2) C < 128 ∧ ∀ i < 7, (if 1 ≤ i ∧ bt (x + 16 * 2) (i - 1) = bt C i then 1 else 0) = bt (mR (x + 16 * 2) C) i
 
 instance (x C : ℕ) : Decidable (nR_2_p x C) := by unfold nR_2_p; infer_instance
 
-def nR_2_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nR_2_p x C)
+def nR_2_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nR_2_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1708,13 +1713,13 @@ theorem nR_2 : ∀ x < 16, ∀ C < 128, mR (x + 16 * 2) C < 128 ∧ ∀ i < 7, (
   have h : nR_2_b = true := nR_2_c.down
   unfold nR_2_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nR_3_p (x C : ℕ) : Prop := mR (x + 16 * 3) C < 128 ∧ ∀ i < 7, (if 1 ≤ i ∧ bt (x + 16 * 3) (i - 1) = bt C i then 1 else 0) = bt (mR (x + 16 * 3) C) i
 
 instance (x C : ℕ) : Decidable (nR_3_p x C) := by unfold nR_3_p; infer_instance
 
-def nR_3_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nR_3_p x C)
+def nR_3_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nR_3_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1724,13 +1729,13 @@ theorem nR_3 : ∀ x < 16, ∀ C < 128, mR (x + 16 * 3) C < 128 ∧ ∀ i < 7, (
   have h : nR_3_b = true := nR_3_c.down
   unfold nR_3_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nR_4_p (x C : ℕ) : Prop := mR (x + 16 * 4) C < 128 ∧ ∀ i < 7, (if 1 ≤ i ∧ bt (x + 16 * 4) (i - 1) = bt C i then 1 else 0) = bt (mR (x + 16 * 4) C) i
 
 instance (x C : ℕ) : Decidable (nR_4_p x C) := by unfold nR_4_p; infer_instance
 
-def nR_4_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nR_4_p x C)
+def nR_4_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nR_4_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1740,13 +1745,13 @@ theorem nR_4 : ∀ x < 16, ∀ C < 128, mR (x + 16 * 4) C < 128 ∧ ∀ i < 7, (
   have h : nR_4_b = true := nR_4_c.down
   unfold nR_4_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nR_5_p (x C : ℕ) : Prop := mR (x + 16 * 5) C < 128 ∧ ∀ i < 7, (if 1 ≤ i ∧ bt (x + 16 * 5) (i - 1) = bt C i then 1 else 0) = bt (mR (x + 16 * 5) C) i
 
 instance (x C : ℕ) : Decidable (nR_5_p x C) := by unfold nR_5_p; infer_instance
 
-def nR_5_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nR_5_p x C)
+def nR_5_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nR_5_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1756,13 +1761,13 @@ theorem nR_5 : ∀ x < 16, ∀ C < 128, mR (x + 16 * 5) C < 128 ∧ ∀ i < 7, (
   have h : nR_5_b = true := nR_5_c.down
   unfold nR_5_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nR_6_p (x C : ℕ) : Prop := mR (x + 16 * 6) C < 128 ∧ ∀ i < 7, (if 1 ≤ i ∧ bt (x + 16 * 6) (i - 1) = bt C i then 1 else 0) = bt (mR (x + 16 * 6) C) i
 
 instance (x C : ℕ) : Decidable (nR_6_p x C) := by unfold nR_6_p; infer_instance
 
-def nR_6_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nR_6_p x C)
+def nR_6_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nR_6_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1772,13 +1777,13 @@ theorem nR_6 : ∀ x < 16, ∀ C < 128, mR (x + 16 * 6) C < 128 ∧ ∀ i < 7, (
   have h : nR_6_b = true := nR_6_c.down
   unfold nR_6_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 def nR_7_p (x C : ℕ) : Prop := mR (x + 16 * 7) C < 128 ∧ ∀ i < 7, (if 1 ≤ i ∧ bt (x + 16 * 7) (i - 1) = bt C i then 1 else 0) = bt (mR (x + 16 * 7) C) i
 
 instance (x C : ℕ) : Decidable (nR_7_p x C) := by unfold nR_7_p; infer_instance
 
-def nR_7_b : Bool := (List.range 16).all fun x => (List.range 128).all fun C => decide (nR_7_p x C)
+def nR_7_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun C => decide (nR_7_p x C)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1788,7 +1793,7 @@ theorem nR_7 : ∀ x < 16, ∀ C < 128, mR (x + 16 * 7) C < 128 ∧ ∀ i < 7, (
   have h : nR_7_b = true := nR_7_c.down
   unfold nR_7_b at h
   intro x hx C hC
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) C (List.mem_range.mpr hC))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) C (𝒩.mpr              hC))
 
 theorem nR (x : ℕ) (hx : x < 128) : ∀ C < 128, mR x C < 128 ∧ ∀ i < 7, (if 1 ≤ i ∧ bt x (i - 1) = bt C i then 1 else 0) = bt (mR x C) i := by
   have h : x = x % 16 + 16 * (x / 16) := by omega
@@ -1811,7 +1816,7 @@ def and0_0_p (x b : ℕ) : Prop := (∀ i < 7, ¬ (bt (x + 16 * 0) i = 1 ∧ bt 
 
 instance (x b : ℕ) : Decidable (and0_0_p x b) := by unfold and0_0_p; infer_instance
 
-def and0_0_b : Bool := (List.range 16).all fun x => (List.range 128).all fun b => decide (and0_0_p x b)
+def and0_0_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun b => decide (and0_0_p x b)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1821,13 +1826,13 @@ theorem and0_0 : ∀ x < 16, ∀ b < 128, (∀ i < 7, ¬ (bt (x + 16 * 0) i = 1 
   have h : and0_0_b = true := and0_0_c.down
   unfold and0_0_b at h
   intro x hx b hb
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) b (List.mem_range.mpr hb))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) b (𝒩.mpr              hb))
 
 def and0_1_p (x b : ℕ) : Prop := (∀ i < 7, ¬ (bt (x + 16 * 1) i = 1 ∧ bt b i = 1)) ↔ (x + 16 * 1) &&& b = 0
 
 instance (x b : ℕ) : Decidable (and0_1_p x b) := by unfold and0_1_p; infer_instance
 
-def and0_1_b : Bool := (List.range 16).all fun x => (List.range 128).all fun b => decide (and0_1_p x b)
+def and0_1_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun b => decide (and0_1_p x b)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1837,13 +1842,13 @@ theorem and0_1 : ∀ x < 16, ∀ b < 128, (∀ i < 7, ¬ (bt (x + 16 * 1) i = 1 
   have h : and0_1_b = true := and0_1_c.down
   unfold and0_1_b at h
   intro x hx b hb
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) b (List.mem_range.mpr hb))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) b (𝒩.mpr              hb))
 
 def and0_2_p (x b : ℕ) : Prop := (∀ i < 7, ¬ (bt (x + 16 * 2) i = 1 ∧ bt b i = 1)) ↔ (x + 16 * 2) &&& b = 0
 
 instance (x b : ℕ) : Decidable (and0_2_p x b) := by unfold and0_2_p; infer_instance
 
-def and0_2_b : Bool := (List.range 16).all fun x => (List.range 128).all fun b => decide (and0_2_p x b)
+def and0_2_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun b => decide (and0_2_p x b)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1853,13 +1858,13 @@ theorem and0_2 : ∀ x < 16, ∀ b < 128, (∀ i < 7, ¬ (bt (x + 16 * 2) i = 1 
   have h : and0_2_b = true := and0_2_c.down
   unfold and0_2_b at h
   intro x hx b hb
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) b (List.mem_range.mpr hb))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) b (𝒩.mpr              hb))
 
 def and0_3_p (x b : ℕ) : Prop := (∀ i < 7, ¬ (bt (x + 16 * 3) i = 1 ∧ bt b i = 1)) ↔ (x + 16 * 3) &&& b = 0
 
 instance (x b : ℕ) : Decidable (and0_3_p x b) := by unfold and0_3_p; infer_instance
 
-def and0_3_b : Bool := (List.range 16).all fun x => (List.range 128).all fun b => decide (and0_3_p x b)
+def and0_3_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun b => decide (and0_3_p x b)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1869,13 +1874,13 @@ theorem and0_3 : ∀ x < 16, ∀ b < 128, (∀ i < 7, ¬ (bt (x + 16 * 3) i = 1 
   have h : and0_3_b = true := and0_3_c.down
   unfold and0_3_b at h
   intro x hx b hb
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) b (List.mem_range.mpr hb))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) b (𝒩.mpr              hb))
 
 def and0_4_p (x b : ℕ) : Prop := (∀ i < 7, ¬ (bt (x + 16 * 4) i = 1 ∧ bt b i = 1)) ↔ (x + 16 * 4) &&& b = 0
 
 instance (x b : ℕ) : Decidable (and0_4_p x b) := by unfold and0_4_p; infer_instance
 
-def and0_4_b : Bool := (List.range 16).all fun x => (List.range 128).all fun b => decide (and0_4_p x b)
+def and0_4_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun b => decide (and0_4_p x b)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1885,13 +1890,13 @@ theorem and0_4 : ∀ x < 16, ∀ b < 128, (∀ i < 7, ¬ (bt (x + 16 * 4) i = 1 
   have h : and0_4_b = true := and0_4_c.down
   unfold and0_4_b at h
   intro x hx b hb
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) b (List.mem_range.mpr hb))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) b (𝒩.mpr              hb))
 
 def and0_5_p (x b : ℕ) : Prop := (∀ i < 7, ¬ (bt (x + 16 * 5) i = 1 ∧ bt b i = 1)) ↔ (x + 16 * 5) &&& b = 0
 
 instance (x b : ℕ) : Decidable (and0_5_p x b) := by unfold and0_5_p; infer_instance
 
-def and0_5_b : Bool := (List.range 16).all fun x => (List.range 128).all fun b => decide (and0_5_p x b)
+def and0_5_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun b => decide (and0_5_p x b)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1901,13 +1906,13 @@ theorem and0_5 : ∀ x < 16, ∀ b < 128, (∀ i < 7, ¬ (bt (x + 16 * 5) i = 1 
   have h : and0_5_b = true := and0_5_c.down
   unfold and0_5_b at h
   intro x hx b hb
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) b (List.mem_range.mpr hb))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) b (𝒩.mpr              hb))
 
 def and0_6_p (x b : ℕ) : Prop := (∀ i < 7, ¬ (bt (x + 16 * 6) i = 1 ∧ bt b i = 1)) ↔ (x + 16 * 6) &&& b = 0
 
 instance (x b : ℕ) : Decidable (and0_6_p x b) := by unfold and0_6_p; infer_instance
 
-def and0_6_b : Bool := (List.range 16).all fun x => (List.range 128).all fun b => decide (and0_6_p x b)
+def and0_6_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun b => decide (and0_6_p x b)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1917,13 +1922,13 @@ theorem and0_6 : ∀ x < 16, ∀ b < 128, (∀ i < 7, ¬ (bt (x + 16 * 6) i = 1 
   have h : and0_6_b = true := and0_6_c.down
   unfold and0_6_b at h
   intro x hx b hb
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) b (List.mem_range.mpr hb))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) b (𝒩.mpr              hb))
 
 def and0_7_p (x b : ℕ) : Prop := (∀ i < 7, ¬ (bt (x + 16 * 7) i = 1 ∧ bt b i = 1)) ↔ (x + 16 * 7) &&& b = 0
 
 instance (x b : ℕ) : Decidable (and0_7_p x b) := by unfold and0_7_p; infer_instance
 
-def and0_7_b : Bool := (List.range 16).all fun x => (List.range 128).all fun b => decide (and0_7_p x b)
+def and0_7_b : Bool := (𝒪          16).all fun x => (𝒪          128).all fun b => decide (and0_7_p x b)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -1933,7 +1938,7 @@ theorem and0_7 : ∀ x < 16, ∀ b < 128, (∀ i < 7, ¬ (bt (x + 16 * 7) i = 1 
   have h : and0_7_b = true := and0_7_c.down
   unfold and0_7_b at h
   intro x hx b hb
-  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h x (List.mem_range.mpr hx)) b (List.mem_range.mpr hb))
+  exact of_decide_eq_true (𝒦.mp                (𝒦.mp                h x (𝒩.mpr              hx)) b (𝒩.mpr              hb))
 
 theorem and0 (x : ℕ) (hx : x < 128) : ∀ b < 128, (∀ i < 7, ¬ (bt x i = 1 ∧ bt b i = 1)) ↔ x &&& b = 0 := by
   have h : x = x % 16 + 16 * (x / 16) := by omega
@@ -1999,7 +2004,7 @@ theorem tt_fast (p : Option Col) (c : Col) (d : Option Col) :
   obtain ⟨lb, hb⟩ := mU_spec c
   obtain ⟨lc, hc⟩ := mR_spec d c
   unfold TT ttF
-  first | rw [Bool.eq_iff_iff] | apply Bool.eq_iff_iff.mpr | rw [← Bool.coe_iff_coe]
+  first | rw [𝒳              ] | apply 𝒳.mpr               | rw [← 𝓀               ]
   simp only [decide_eq_true_eq]
   rw [← and0 _ la _ lb, ← and0 _ la _ lc, ← and0 _ lb _ lc]
   constructor
@@ -2033,8 +2038,8 @@ def ttB (P C D : ℕ) : Bool :=
 theorem ttB_eq (P C D : ℕ) : ttB P C D = ttF P C D := by
   unfold ttB ttF
   rw [beq0, beq0, beq0]
-  first | rw [Bool.eq_iff_iff] | apply Bool.eq_iff_iff.mpr | rw [← Bool.coe_iff_coe]
-  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  first | rw [𝒳              ] | apply 𝒳.mpr               | rw [← 𝓀               ]
+  simp only [𝓍               , decide_eq_true_eq]
 
 /-- f K, written so that the kernel computes the number K once before it is used. -/
 def frc {α : Type} (K : ℕ) (f : ℕ → α) : α :=
@@ -2045,11 +2050,11 @@ def frc {α : Type} (K : ℕ) (f : ℕ → α) : α :=
 theorem frc_eq {α : Type} (K : ℕ) (f : ℕ → α) : frc K f = f K := by cases K <;> rfl
 
 /-- The codes of the columns that can follow the state with codes (P, C). -/
-def succF (P C : ℕ) : List ℕ := (List.range 128).filter (fun x => ttB P C x)
+def succF (P C : ℕ) : List ℕ := (𝒪          128).filter (fun x => ttB P C x)
 
 /-- The same list, with the masks computed once. -/
 def succC (P C : ℕ) : List ℕ :=
-  frc (mL P C) fun a => frc (mU C) fun b => (List.range 128).filter fun x =>
+  frc (mL P C) fun a => frc (mU C) fun b => (𝒪          128).filter fun x =>
     frc (mR x C) fun r => Nat.beq (a &&& b) 0 && (Nat.beq (a &&& r) 0 && Nat.beq (b &&& r) 0)
 
 theorem succC_eq (P C : ℕ) : succC P C = succF P C := by
@@ -2066,7 +2071,7 @@ def Chk (y : ℕ) : Prop :=
 
 instance (y : ℕ) : Decidable (Chk y) := by unfold Chk; infer_instance
 
-def chk_0_b : Bool := (List.range 516).all fun y => frc (y + 516 * 0) fun z => decide (Chk z)
+def chk_0_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 0) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2077,11 +2082,11 @@ theorem chk_0 : ∀ y < 516, Chk (y + 516 * 0) := by
   unfold chk_0_b at h
   intro y hy
   have t : frc (y + 516 * 0) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_1_b : Bool := (List.range 516).all fun y => frc (y + 516 * 1) fun z => decide (Chk z)
+def chk_1_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 1) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2092,11 +2097,11 @@ theorem chk_1 : ∀ y < 516, Chk (y + 516 * 1) := by
   unfold chk_1_b at h
   intro y hy
   have t : frc (y + 516 * 1) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_2_b : Bool := (List.range 516).all fun y => frc (y + 516 * 2) fun z => decide (Chk z)
+def chk_2_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 2) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2107,11 +2112,11 @@ theorem chk_2 : ∀ y < 516, Chk (y + 516 * 2) := by
   unfold chk_2_b at h
   intro y hy
   have t : frc (y + 516 * 2) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_3_b : Bool := (List.range 516).all fun y => frc (y + 516 * 3) fun z => decide (Chk z)
+def chk_3_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 3) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2122,11 +2127,11 @@ theorem chk_3 : ∀ y < 516, Chk (y + 516 * 3) := by
   unfold chk_3_b at h
   intro y hy
   have t : frc (y + 516 * 3) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_4_b : Bool := (List.range 516).all fun y => frc (y + 516 * 4) fun z => decide (Chk z)
+def chk_4_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 4) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2137,11 +2142,11 @@ theorem chk_4 : ∀ y < 516, Chk (y + 516 * 4) := by
   unfold chk_4_b at h
   intro y hy
   have t : frc (y + 516 * 4) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_5_b : Bool := (List.range 516).all fun y => frc (y + 516 * 5) fun z => decide (Chk z)
+def chk_5_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 5) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2152,11 +2157,11 @@ theorem chk_5 : ∀ y < 516, Chk (y + 516 * 5) := by
   unfold chk_5_b at h
   intro y hy
   have t : frc (y + 516 * 5) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_6_b : Bool := (List.range 516).all fun y => frc (y + 516 * 6) fun z => decide (Chk z)
+def chk_6_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 6) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2167,11 +2172,11 @@ theorem chk_6 : ∀ y < 516, Chk (y + 516 * 6) := by
   unfold chk_6_b at h
   intro y hy
   have t : frc (y + 516 * 6) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_7_b : Bool := (List.range 516).all fun y => frc (y + 516 * 7) fun z => decide (Chk z)
+def chk_7_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 7) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2182,11 +2187,11 @@ theorem chk_7 : ∀ y < 516, Chk (y + 516 * 7) := by
   unfold chk_7_b at h
   intro y hy
   have t : frc (y + 516 * 7) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_8_b : Bool := (List.range 516).all fun y => frc (y + 516 * 8) fun z => decide (Chk z)
+def chk_8_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 8) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2197,11 +2202,11 @@ theorem chk_8 : ∀ y < 516, Chk (y + 516 * 8) := by
   unfold chk_8_b at h
   intro y hy
   have t : frc (y + 516 * 8) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_9_b : Bool := (List.range 516).all fun y => frc (y + 516 * 9) fun z => decide (Chk z)
+def chk_9_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 9) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2212,11 +2217,11 @@ theorem chk_9 : ∀ y < 516, Chk (y + 516 * 9) := by
   unfold chk_9_b at h
   intro y hy
   have t : frc (y + 516 * 9) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_10_b : Bool := (List.range 516).all fun y => frc (y + 516 * 10) fun z => decide (Chk z)
+def chk_10_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 10) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2227,11 +2232,11 @@ theorem chk_10 : ∀ y < 516, Chk (y + 516 * 10) := by
   unfold chk_10_b at h
   intro y hy
   have t : frc (y + 516 * 10) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_11_b : Bool := (List.range 516).all fun y => frc (y + 516 * 11) fun z => decide (Chk z)
+def chk_11_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 11) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2242,11 +2247,11 @@ theorem chk_11 : ∀ y < 516, Chk (y + 516 * 11) := by
   unfold chk_11_b at h
   intro y hy
   have t : frc (y + 516 * 11) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_12_b : Bool := (List.range 516).all fun y => frc (y + 516 * 12) fun z => decide (Chk z)
+def chk_12_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 12) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2257,11 +2262,11 @@ theorem chk_12 : ∀ y < 516, Chk (y + 516 * 12) := by
   unfold chk_12_b at h
   intro y hy
   have t : frc (y + 516 * 12) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_13_b : Bool := (List.range 516).all fun y => frc (y + 516 * 13) fun z => decide (Chk z)
+def chk_13_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 13) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2272,11 +2277,11 @@ theorem chk_13 : ∀ y < 516, Chk (y + 516 * 13) := by
   unfold chk_13_b at h
   intro y hy
   have t : frc (y + 516 * 13) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_14_b : Bool := (List.range 516).all fun y => frc (y + 516 * 14) fun z => decide (Chk z)
+def chk_14_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 14) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2287,11 +2292,11 @@ theorem chk_14 : ∀ y < 516, Chk (y + 516 * 14) := by
   unfold chk_14_b at h
   intro y hy
   have t : frc (y + 516 * 14) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_15_b : Bool := (List.range 516).all fun y => frc (y + 516 * 15) fun z => decide (Chk z)
+def chk_15_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 15) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2302,11 +2307,11 @@ theorem chk_15 : ∀ y < 516, Chk (y + 516 * 15) := by
   unfold chk_15_b at h
   intro y hy
   have t : frc (y + 516 * 15) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_16_b : Bool := (List.range 516).all fun y => frc (y + 516 * 16) fun z => decide (Chk z)
+def chk_16_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 16) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2317,11 +2322,11 @@ theorem chk_16 : ∀ y < 516, Chk (y + 516 * 16) := by
   unfold chk_16_b at h
   intro y hy
   have t : frc (y + 516 * 16) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_17_b : Bool := (List.range 516).all fun y => frc (y + 516 * 17) fun z => decide (Chk z)
+def chk_17_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 17) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2332,11 +2337,11 @@ theorem chk_17 : ∀ y < 516, Chk (y + 516 * 17) := by
   unfold chk_17_b at h
   intro y hy
   have t : frc (y + 516 * 17) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_18_b : Bool := (List.range 516).all fun y => frc (y + 516 * 18) fun z => decide (Chk z)
+def chk_18_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 18) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2347,11 +2352,11 @@ theorem chk_18 : ∀ y < 516, Chk (y + 516 * 18) := by
   unfold chk_18_b at h
   intro y hy
   have t : frc (y + 516 * 18) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_19_b : Bool := (List.range 516).all fun y => frc (y + 516 * 19) fun z => decide (Chk z)
+def chk_19_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 19) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2362,11 +2367,11 @@ theorem chk_19 : ∀ y < 516, Chk (y + 516 * 19) := by
   unfold chk_19_b at h
   intro y hy
   have t : frc (y + 516 * 19) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_20_b : Bool := (List.range 516).all fun y => frc (y + 516 * 20) fun z => decide (Chk z)
+def chk_20_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 20) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2377,11 +2382,11 @@ theorem chk_20 : ∀ y < 516, Chk (y + 516 * 20) := by
   unfold chk_20_b at h
   intro y hy
   have t : frc (y + 516 * 20) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_21_b : Bool := (List.range 516).all fun y => frc (y + 516 * 21) fun z => decide (Chk z)
+def chk_21_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 21) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2392,11 +2397,11 @@ theorem chk_21 : ∀ y < 516, Chk (y + 516 * 21) := by
   unfold chk_21_b at h
   intro y hy
   have t : frc (y + 516 * 21) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_22_b : Bool := (List.range 516).all fun y => frc (y + 516 * 22) fun z => decide (Chk z)
+def chk_22_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 22) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2407,11 +2412,11 @@ theorem chk_22 : ∀ y < 516, Chk (y + 516 * 22) := by
   unfold chk_22_b at h
   intro y hy
   have t : frc (y + 516 * 22) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_23_b : Bool := (List.range 516).all fun y => frc (y + 516 * 23) fun z => decide (Chk z)
+def chk_23_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 23) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2422,11 +2427,11 @@ theorem chk_23 : ∀ y < 516, Chk (y + 516 * 23) := by
   unfold chk_23_b at h
   intro y hy
   have t : frc (y + 516 * 23) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_24_b : Bool := (List.range 516).all fun y => frc (y + 516 * 24) fun z => decide (Chk z)
+def chk_24_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 24) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2437,11 +2442,11 @@ theorem chk_24 : ∀ y < 516, Chk (y + 516 * 24) := by
   unfold chk_24_b at h
   intro y hy
   have t : frc (y + 516 * 24) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_25_b : Bool := (List.range 516).all fun y => frc (y + 516 * 25) fun z => decide (Chk z)
+def chk_25_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 25) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2452,11 +2457,11 @@ theorem chk_25 : ∀ y < 516, Chk (y + 516 * 25) := by
   unfold chk_25_b at h
   intro y hy
   have t : frc (y + 516 * 25) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_26_b : Bool := (List.range 516).all fun y => frc (y + 516 * 26) fun z => decide (Chk z)
+def chk_26_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 26) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2467,11 +2472,11 @@ theorem chk_26 : ∀ y < 516, Chk (y + 516 * 26) := by
   unfold chk_26_b at h
   intro y hy
   have t : frc (y + 516 * 26) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_27_b : Bool := (List.range 516).all fun y => frc (y + 516 * 27) fun z => decide (Chk z)
+def chk_27_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 27) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2482,11 +2487,11 @@ theorem chk_27 : ∀ y < 516, Chk (y + 516 * 27) := by
   unfold chk_27_b at h
   intro y hy
   have t : frc (y + 516 * 27) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_28_b : Bool := (List.range 516).all fun y => frc (y + 516 * 28) fun z => decide (Chk z)
+def chk_28_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 28) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2497,11 +2502,11 @@ theorem chk_28 : ∀ y < 516, Chk (y + 516 * 28) := by
   unfold chk_28_b at h
   intro y hy
   have t : frc (y + 516 * 28) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_29_b : Bool := (List.range 516).all fun y => frc (y + 516 * 29) fun z => decide (Chk z)
+def chk_29_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 29) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2512,11 +2517,11 @@ theorem chk_29 : ∀ y < 516, Chk (y + 516 * 29) := by
   unfold chk_29_b at h
   intro y hy
   have t : frc (y + 516 * 29) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_30_b : Bool := (List.range 516).all fun y => frc (y + 516 * 30) fun z => decide (Chk z)
+def chk_30_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 30) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2527,11 +2532,11 @@ theorem chk_30 : ∀ y < 516, Chk (y + 516 * 30) := by
   unfold chk_30_b at h
   intro y hy
   have t : frc (y + 516 * 30) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
-def chk_31_b : Bool := (List.range 516).all fun y => frc (y + 516 * 31) fun z => decide (Chk z)
+def chk_31_b : Bool := (𝒪          516).all fun y => frc (y + 516 * 31) fun z => decide (Chk z)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
@@ -2542,7 +2547,7 @@ theorem chk_31 : ∀ y < 516, Chk (y + 516 * 31) := by
   unfold chk_31_b at h
   intro y hy
   have t : frc (y + 516 * 31) (fun z => decide (Chk z)) = true :=
-    List.all_eq_true.mp h y (List.mem_range.mpr hy)
+    𝒦.mp                h y (𝒩.mpr              hy)
   rw [frc_eq] at t
   exact of_decide_eq_true t
 
@@ -2615,25 +2620,25 @@ theorem W_eq (n : ℕ) : ∀ (p : Option Col) (c : Col), W TT n p c = V n (clsN 
     rcases chk_st p c with ⟨h1, h2, h3⟩ | ⟨h1, h2⟩
     · refine Eq.trans (sum_via_code rcode dec dec_rcode (fun d : Col => ttF (ocode p) (rcode c) (rcode d) = true)
         (succF (ocode p) (rcode c)) ?_ ?_ ?_ (fun x => V n (clsN (rcode c * 128 + x)))) ?_
-      · exact List.Nodup.filter _ List.nodup_range
+      · exact 𝒸                 _ 𝒿               
       · intro d hd
-        exact List.mem_filter.mpr ⟨List.mem_range.mpr (rcode_lt d), (ttB_eq _ _ _).trans hd⟩
+        exact 𝒲.mpr               ⟨𝒩.mpr              (rcode_lt d), (ttB_eq _ _ _).trans hd⟩
       · intro x hx
-        obtain ⟨hx1, hx2⟩ := List.mem_filter.mp hx
+        obtain ⟨hx1, hx2⟩ := 𝒲.mp               hx
         have hx3 : ttF (ocode p) (rcode c) x = true := (ttB_eq _ _ _).symm.trans hx2
-        have e := rcode_dec x (List.mem_range.mp hx1)
+        have e := rcode_dec x (𝒩.mp              hx1)
         refine ⟨?_, e⟩
         show ttF (ocode p) (rcode c) (rcode (dec x)) = true
         rw [e]
         exact hx3
       · refine Eq.trans (sum_map_map (fun x => clsN (rcode c * 128 + x)) (fun d => V n d) (succF (ocode p) (rcode c))) ?_
-        have hp : (List.insertionSort (· ≤ ·) ((succF (ocode p) (rcode c)).map (fun x => clsN (rcode c * 128 + x)))).Perm
-            ((succF (ocode p) (rcode c)).map (fun x => clsN (rcode c * 128 + x))) := List.perm_insertionSort _ _
+        have hp : (𝒻                  (· ≤ ·) ((succF (ocode p) (rcode c)).map (fun x => clsN (rcode c * 128 + x)))).Perm
+            ((succF (ocode p) (rcode c)).map (fun x => clsN (rcode c * 128 + x))) := 𝒷                       _ _
         rw [h3] at hp
         rw [V_succ]
         exact ((hp.map (fun d => V n d)).sum_eq).symm
     · rw [h2, V_s0]
-      apply Finset.sum_eq_zero
+      apply 𝒹                 
       intro d _
       rw [if_neg]
       intro hd
@@ -2642,7 +2647,7 @@ theorem W_eq (n : ℕ) : ∀ (p : Option Col) (c : Col), W TT n p c = V n (clsN 
       exact absurd hm (by decide)
 
 /-- The codes of the columns whose first entry is 0. -/
-def L0 : List ℕ := (List.range 128).filter (fun x => decide ((dec x) 0 = 0))
+def L0 : List ℕ := (𝒪          128).filter (fun x => decide ((dec x) 0 = 0))
 
 theorem w0_chk : (L0.map (fun x => clsN (16384 + x))).insertionSort (· ≤ ·) = w0L := by decide +kernel
 
@@ -2651,18 +2656,18 @@ theorem S_eq (m : ℕ) : S m = U m := by
   simp only [W_eq, sc_none]
   refine Eq.trans (sum_via_code rcode dec dec_rcode (fun c : Col => c 0 = 0) L0 ?_ ?_ ?_
     (fun x => V m (clsN (16384 + x)))) ?_
-  · exact List.Nodup.filter _ List.nodup_range
+  · exact 𝒸                 _ 𝒿               
   · intro c hc
-    refine List.mem_filter.mpr ⟨List.mem_range.mpr (rcode_lt c), ?_⟩
+    refine 𝒲.mpr               ⟨𝒩.mpr              (rcode_lt c), ?_⟩
     show decide ((dec (rcode c)) 0 = 0) = true
     rw [dec_rcode]
     exact decide_eq_true hc
   · intro x hx
-    obtain ⟨hx1, hx2⟩ := List.mem_filter.mp hx
-    exact ⟨of_decide_eq_true hx2, rcode_dec x (List.mem_range.mp hx1)⟩
+    obtain ⟨hx1, hx2⟩ := 𝒲.mp               hx
+    exact ⟨of_decide_eq_true hx2, rcode_dec x (𝒩.mp              hx1)⟩
   · refine Eq.trans (sum_map_map (fun x => clsN (16384 + x)) (fun d => V m d) L0) ?_
-    have hp : (List.insertionSort (· ≤ ·) (L0.map (fun x => clsN (16384 + x)))).Perm
-        (L0.map (fun x => clsN (16384 + x))) := List.perm_insertionSort _ _
+    have hp : (𝒻                  (· ≤ ·) (L0.map (fun x => clsN (16384 + x)))).Perm
+        (L0.map (fun x => clsN (16384 + x))) := 𝒷                       _ _
     rw [w0_chk] at hp
     exact ((hp.map (fun d => V m d)).sum_eq).symm
 

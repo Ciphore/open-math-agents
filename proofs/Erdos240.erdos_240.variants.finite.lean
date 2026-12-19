@@ -6377,3 +6377,5 @@ theorem OMA.solution : type_of% @Erdos240.erdos_240.variants.finite := by
     _ ≤ B := 𝕲             (f := fun u => I.sup (bound u)) (𝕯.mpr              ⟨hu,hud⟩)
   have H : a P i ≤ D * B^4 := by rw [ha]; gcongr
   exact (not_le_of_gt hi) ((inc.id_le i).trans H)
+
+-- checker infrastructure retry marker; removed in the next commit

@@ -1,5 +1,16 @@
 -- Credit: @longvvy
 import OMAReductions.R_mo_334845_R1
+open Bool renaming false_eq_true → 𝔀
+open ENNReal renaming ofReal → 𝒦,ofReal_ne_top → 𝒯,toReal_ofReal → 𝓀,mul_ne_top → 𝓂,one_ne_top → 𝓉,ofReal_mul → 𝓊,toReal_one → 𝓑,measurable_ofReal → 𝓦,toReal_mono → 𝓵,ofReal_tsum_of_nonneg → 𝔏,ofReal_toReal → 𝔐,ofReal_sub → 𝔑,ofReal_prod_of_nonneg → 𝔒,ofReal_pow → 𝔓,ofReal_one → 𝔔,measurable_toReal → 𝔖,add_ne_top → 𝔗
+open Filter renaming eventually_gt_atTop → 𝓥,eventually_ge_atTop → 𝔡
+open Finset renaming mem_filter → 𝒬,mem_univ → 𝒱,measurableSet_biUnion → 𝒶,univ → 𝒹,sum_const → 𝓇,card_erase_of_mem → 𝓓,mem_range → 𝓖,card_univ → 𝓗,mem_erase → 𝓜,card_union_of_disjoint → 𝓠,range → 𝓫,disjoint_left → 𝓳,add_sum_erase → 𝓴,mem_product → 𝓺,sum_congr → 𝓾,mem_union → 𝓿,sum_nonneg → 𝔘,prod_congr → 𝔙,not_nonempty_iff_eq_empty → 𝔚,notMem_empty → 𝔛,mul_sum → 𝔜,max'_mem → 𝔞,le_max' → 𝔟
+open Fintype renaming card_fin → 𝓔
+open Function renaming comp_apply → 𝓌,onFun → 𝓽
+open Matrix renaming cons_val_fin_one → 𝒴,cons_val_zero → 𝒸,cons_val_one → 𝒻
+open Nat renaming succ_le_of_lt → 𝒩,ceil → 𝒵,succ_pos → 𝓙,le_ceil → 𝓚,lt_floor_add_one → 𝓛,cast_nonneg → 𝓧,floor_lt → 𝓶,floor_le → 𝓷,floor → 𝔂,cast_sub → 𝔊,cast_one → 𝔍
+open Real renaming arcsin → 𝒜,sin → 𝒞,cos → 𝒢,exp → 𝒥,arcsin_le_arcsin → 𝒪,pi_pos → 𝒰,sin_sq_add_cos_sq → 𝒲,sqrt → 𝒷,arcsin_lt_arcsin → 𝒾,arcsin_pos → 𝒿,continuous_exp → 𝓁,volume_Icc → 𝓅,sin_nonneg_of_mem_Icc → 𝓈,volume_Ico → 𝓎,sin_arcsin → 𝓏,cos_le_one → 𝓐,arcsin_lt_pi_div_two → 𝓒,cos_pos_of_mem_Ioo → 𝓘,norm_eq_abs → 𝓢,volume_Ioo → 𝓣,cos_nonneg_of_mem_Icc → 𝓨,arcsin_le_pi_div_two → 𝓪,sq_sqrt → 𝓬,sin_neg → 𝓭,sin_add → 𝓮,cos_add → 𝓯,cos_arcsin_nonneg → 𝓱,continuous_arcsin → 𝓲,volume_singleton → 𝓸,continuous_sqrt → 𝓹,arcsin_nonneg → 𝓼,sqrt_le_sqrt → 𝔁,arcsin_sin → 𝔃,sqrt_one → 𝔄,sqrt_sq → 𝔅,exp_pos → 𝔇,exp_add → 𝔈,dist_eq → 𝔉,volume_Ioc → 𝔢,sqrt_pos → 𝔣,sqrt_nonneg → 𝔤,sin_zero → 𝔥,sin_sub → 𝔦,sin_pos_of_pos_of_lt_pi → 𝔧,sin_lt_sin_of_lt_of_le_pi_div_two → 𝔨,sin_le_sin_of_le_of_le_pi_div_two → 𝔩,sin_le_one → 𝔪,sin_le → 𝔫,pi_gt_three → 𝔭,hasDerivAt_sin → 𝔮,hasDerivAt_cos → 𝔯,exp_zero → 𝔰,exp_sum → 𝔱,differentiable_sin → 𝔲,differentiable_cos → 𝔳,cos_sub → 𝔴,cos_neg → 𝔵,cos_arcsin → 𝔶,continuous_sin → 𝔷,continuous_cos → 𝔸,arcsin_zero → 𝔹,arcsin_neg → 𝔾,add_one_le_exp → 𝕀
+open Set renaming disjoint_left → 𝒳,mem_iUnion → 𝒽,indicator_of_notMem → 𝓃,mem_biUnion → 𝓆,disjoint_union_right → 𝓋,indicator_of_mem → 𝓍,univ → 𝓩,disjoint_union_left → 𝓰,PairwiseDisjoint → 𝓻
+
 
 /-!
 # Proof of `mo-334845.R1.H2`
@@ -32,13 +43,13 @@ open scoped ENNReal NNReal BigOperators
 /-! ### Section 1: Probability measures and measurability of visibility -/
 
 private lemma volume_unitInterval_univ :
-    (volume : Measure unitInterval) Set.univ = 1 := by
-  change (Measure.comap (Subtype.val : unitInterval → ℝ) volume) Set.univ = 1
+    (volume : Measure unitInterval) 𝓩        = 1 := by
+  change (Measure.comap (Subtype.val : unitInterval → ℝ) volume) 𝓩        = 1
   rw [Measure.comap_apply Subtype.val Subtype.val_injective
     (fun s hs => (MeasurableEmbedding.subtype_coe measurableSet_Icc).measurableSet_image.mpr hs)
     _ MeasurableSet.univ, Set.image_univ, Subtype.range_coe]
   show volume (Icc (0 : ℝ) 1) = 1
-  simp [Real.volume_Icc]
+  simp [𝓅              ]
 
 private instance instIsProbUnitInterval : IsProbabilityMeasure (volume : Measure unitInterval) :=
   ⟨volume_unitInterval_univ⟩
@@ -57,7 +68,7 @@ private instance instIsProbOrchardLaw (d : ℝ≥0) : IsProbabilityMeasure (orch
   infer_instance
 
 private noncomputable def targetPt (s θ : ℝ) : Plane :=
-  !₂[s * Real.cos θ, s * Real.sin θ]
+  !₂[s * 𝒢        θ, s * 𝒞        θ]
 
 private def VisEvent (r s θ : ℝ) : Set Orchard :=
   {ω | let x := targetPt s θ
@@ -86,14 +97,14 @@ private lemma continuous_center (i : TreeIndex) :
 private lemma continuous_targetPt (s : ℝ) : Continuous (fun θ : ℝ => targetPt s θ) := by
   have heq : (fun θ : ℝ => targetPt s θ) =
       (EuclideanSpace.equiv (Fin 2) ℝ).symm ∘
-        (fun θ : ℝ => ![s * Real.cos θ, s * Real.sin θ]) := by
+        (fun θ : ℝ => ![s * 𝒢        θ, s * 𝒞        θ]) := by
     ext θ j
     fin_cases j <;> rfl
   rw [heq]
   refine (EuclideanSpace.equiv (Fin 2) ℝ).symm.continuous.comp (continuous_pi fun j => ?_)
   fin_cases j
-  · simpa using (by fun_prop : Continuous (fun θ : ℝ => s * Real.cos θ))
-  · simpa using (by fun_prop : Continuous (fun θ : ℝ => s * Real.sin θ))
+  · simpa using (by fun_prop : Continuous (fun θ : ℝ => s * 𝒢        θ))
+  · simpa using (by fun_prop : Continuous (fun θ : ℝ => s * 𝒞        θ))
 
 private lemma mem_segment_zero_iff {p q : Plane} :
     q ∈ segment ℝ (0 : Plane) p ↔ ∃ τ : unitInterval, q = (τ : ℝ) • p := by
@@ -161,7 +172,7 @@ private lemma isClosed_visGraph (r s : ℝ) (hr : 0 < r) :
     · rintro ⟨p, hpdist, hself, hall⟩
       let u : Plane := r⁻¹ • (p - targetPt s θ)
       have hu : u ∈ S := by
-        simp only [S, Metric.mem_sphere, dist_zero_right, u, norm_smul, Real.norm_eq_abs,
+        simp only [S, Metric.mem_sphere, dist_zero_right, u, norm_smul, 𝓢               ,
           abs_inv, abs_of_pos hr]
         rw [← dist_eq_norm, hpdist, inv_mul_cancel₀ hr.ne']
       refine ⟨((ω, θ), ⟨u, hu⟩), ?_, rfl⟩
@@ -177,7 +188,7 @@ private lemma isClosed_visGraph (r s : ℝ) (hr : 0 < r) :
     · rintro ⟨⟨⟨ω', θ'⟩, ⟨u, hu⟩⟩, ⟨hself, hall⟩, hEq⟩
       cases hEq
       refine ⟨targetPt s θ + r • u, ?_, ?_, ?_⟩
-      · rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hr]
+      · rw [dist_eq_norm, add_sub_cancel_left, norm_smul, 𝓢               , abs_of_pos hr]
         have hu1 : ‖u‖ = 1 := by simpa [S, Metric.mem_sphere, dist_zero_right] using hu
         rw [hu1, mul_one]
       · intro q hq
@@ -199,7 +210,7 @@ private lemma measurable_visProb (d : ℝ≥0) (r s : ℝ) (hr : 0 < r) :
         (fun θ : ℝ => orchardLaw d ((fun ω => (ω, θ)) ⁻¹' S)) := rfl
     rw [hEq]
     exact _root_.measurable_measure_prodMk_right hS
-  exact ENNReal.measurable_toReal.comp hmeas_enn
+  exact 𝔖.comp                         hmeas_enn
 
 /-! ### Section 2: Exact Poisson void probability on bounded measurable sets -/
 
@@ -299,7 +310,7 @@ private lemma cellLoc_preimage_volume (c : ℕ × ℕ) {B : Set Plane} (hB : Mea
     refine lintegral_congr fun x => ?_
     by_cases hx : x ∈ Icc (0 : ℝ) 1
     · simp [hx]
-    · simp only [Set.indicator_of_notMem hx]
+    · simp only [𝓃                       hx]
       have hemp : Prod.mk x ⁻¹' (T ∩ (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)) = ∅ := by
         rw [Set.eq_empty_iff_forall_notMem]
         intro y hy
@@ -333,8 +344,8 @@ private lemma cellLoc_preimage_volume (c : ℕ × ℕ) {B : Set Plane} (hB : Mea
         exact ⟨⟨hx1, hx2⟩, hy⟩
     refine measure_mono_null hsub ?_
     refine measure_union_null ?_ ?_
-    · rw [Measure.volume_eq_prod, Measure.prod_prod, Real.volume_singleton, zero_mul]
-    · rw [Measure.volume_eq_prod, Measure.prod_prod, Real.volume_singleton, mul_zero]
+    · rw [Measure.volume_eq_prod, Measure.prod_prod, 𝓸                    , zero_mul]
+    · rw [Measure.volume_eq_prod, Measure.prod_prod, 𝓸                    , mul_zero]
   have hbox_eq :
       volume (B' ∩ (Icc (c.1 : ℝ) ((c.1 : ℝ) + 1) ×ˢ Icc (c.2 : ℝ) ((c.2 : ℝ) + 1))) =
       volume (B' ∩ (Ico (c.1 : ℝ) ((c.1 : ℝ) + 1) ×ˢ Ico (c.2 : ℝ) ((c.2 : ℝ) + 1))) := by
@@ -372,7 +383,7 @@ private lemma cellLoc_preimage_volume (c : ℕ × ℕ) {B : Set Plane} (hB : Mea
 
 private lemma cellLaw_void_prob (d : ℝ≥0) (c : ℕ × ℕ) {B : Set Plane} (hB : MeasurableSet B) :
     cellLaw d {z : Cell | ∀ k < z.1, cellLoc c (z.2 k) ∉ B} =
-      ENNReal.ofReal (Real.exp (-(d : ℝ) * volume.real (B ∩ cellRect c))) := by
+      𝒦              (𝒥        (-(d : ℝ) * volume.real (B ∩ cellRect c))) := by
   let S : Set (unitInterval × unitInterval) := (cellLoc c) ⁻¹' B
   have hS : MeasurableSet S := hB.preimage (measurable_cellLoc c)
   let E : Set Cell := {z : Cell | ∀ k < z.1, z.2 k ∈ Sᶜ}
@@ -390,7 +401,7 @@ private lemma cellLaw_void_prob (d : ℝ≥0) (c : ℕ × ℕ) {B : Set Plane} (
       (Measure.infinitePi fun _ : ℕ => (volume : Measure (unitInterval × unitInterval)))
         (Prod.mk n ⁻¹' E) = (volume Sᶜ) ^ n := by
     intro n
-    have hpre : Prod.mk n ⁻¹' E = Set.pi (Finset.range n : Set ℕ) (fun _ => Sᶜ) := by
+    have hpre : Prod.mk n ⁻¹' E = Set.pi (𝓫            n : Set ℕ) (fun _ => Sᶜ) := by
       ext f
       simp [E, Set.mem_pi]
     rw [hpre, Measure.infinitePi_pi _ (fun _ _ => hS.compl)]
@@ -398,51 +409,51 @@ private lemma cellLaw_void_prob (d : ℝ≥0) (c : ℕ × ℕ) {B : Set Plane} (
   simp_rw [hsec]
   rw [lintegral_countable']
   have hp_le : volume S ≤ 1 := by
-    calc volume S ≤ volume (Set.univ : Set (unitInterval × unitInterval)) := measure_mono (subset_univ _)
+    calc volume S ≤ volume (𝓩        : Set (unitInterval × unitInterval)) := measure_mono (subset_univ _)
       _ = 1 := measure_univ
-  have hp_compl : volume Sᶜ = ENNReal.ofReal (1 - volume.real S) := by
-    rw [measure_compl hS (ne_top_of_le_ne_top ENNReal.one_ne_top hp_le), measure_univ]
+  have hp_compl : volume Sᶜ = 𝒦              (1 - volume.real S) := by
+    rw [measure_compl hS (ne_top_of_le_ne_top 𝓉                  hp_le), measure_univ]
     have hreal : volume.real S ≤ 1 := by
-      rw [Measure.real, ← ENNReal.toReal_one]
-      exact ENNReal.toReal_mono ENNReal.one_ne_top hp_le
-    rw [ENNReal.ofReal_sub _ measureReal_nonneg, ENNReal.ofReal_one,
-      Measure.real, ENNReal.ofReal_toReal (ne_top_of_le_ne_top ENNReal.one_ne_top hp_le)]
+      rw [Measure.real, ← 𝓑                 ]
+      exact 𝓵                   𝓉                  hp_le
+    rw [𝔑                  _ measureReal_nonneg, 𝔔                 ,
+      Measure.real, 𝔐                     (ne_top_of_le_ne_top 𝓉                  hp_le)]
   have hvol_eq : volume.real S = volume.real (B ∩ cellRect c) := by
     simp only [Measure.real, S, cellLoc_preimage_volume c hB]
   rw [hp_compl, hvol_eq]
   set p : ℝ := volume.real (B ∩ cellRect c)
   have hp0 : 0 ≤ p := measureReal_nonneg
   have hp1 : p ≤ 1 := by
-    rw [← hvol_eq, Measure.real, ← ENNReal.toReal_one]
-    exact ENNReal.toReal_mono ENNReal.one_ne_top hp_le
+    rw [← hvol_eq, Measure.real, ← 𝓑                 ]
+    exact 𝓵                   𝓉                  hp_le
   let q : ℝ≥0 := ⟨(d : ℝ) * (1 - p), mul_nonneg d.coe_nonneg (sub_nonneg.mpr hp1)⟩
   have hq_val : (q : ℝ) = (d : ℝ) * (1 - p) := rfl
   have hterm : ∀ n : ℕ,
-      (ENNReal.ofReal (1 - p)) ^ n * poissonMeasure d {n} =
-        ENNReal.ofReal (Real.exp (-(d : ℝ) * p) * (Real.exp (-(q : ℝ)) * (q : ℝ) ^ n / (n.factorial : ℝ))) := by
+      (𝒦              (1 - p)) ^ n * poissonMeasure d {n} =
+        𝒦              (𝒥        (-(d : ℝ) * p) * (𝒥        (-(q : ℝ)) * (q : ℝ) ^ n / (n.factorial : ℝ))) := by
     intro n
     rw [poissonMeasure_singleton,
-      ← ENNReal.ofReal_pow (sub_nonneg.mpr hp1), ← ENNReal.ofReal_mul (by positivity)]
+      ← 𝔓                  (sub_nonneg.mpr hp1), ← 𝓊                  (by positivity)]
     congr 1
     simp only [hq_val]
-    have hexp : Real.exp (-(d : ℝ) * p) * Real.exp (-((d : ℝ) * (1 - p))) = Real.exp (-(d : ℝ)) := by
-      rw [← Real.exp_add]; congr 1; ring
-    calc (1 - p) ^ n * (Real.exp (-(d : ℝ)) * (d : ℝ) ^ n / (n.factorial : ℝ))
-        = Real.exp (-(d : ℝ)) * ((d : ℝ) * (1 - p)) ^ n / (n.factorial : ℝ) := by
+    have hexp : 𝒥        (-(d : ℝ) * p) * 𝒥        (-((d : ℝ) * (1 - p))) = 𝒥        (-(d : ℝ)) := by
+      rw [← 𝔈           ]; congr 1; ring
+    calc (1 - p) ^ n * (𝒥        (-(d : ℝ)) * (d : ℝ) ^ n / (n.factorial : ℝ))
+        = 𝒥        (-(d : ℝ)) * ((d : ℝ) * (1 - p)) ^ n / (n.factorial : ℝ) := by
             rw [mul_pow]; ring
-      _ = Real.exp (-(d : ℝ) * p) * (Real.exp (-((d : ℝ) * (1 - p))) *
+      _ = 𝒥        (-(d : ℝ) * p) * (𝒥        (-((d : ℝ) * (1 - p))) *
             ((d : ℝ) * (1 - p)) ^ n / (n.factorial : ℝ)) := by
             rw [← hexp]; ring
   simp_rw [hterm]
-  have hsum_q : HasSum (fun n : ℕ => Real.exp (-(q : ℝ)) * (q : ℝ) ^ n / (n.factorial : ℝ)) 1 :=
+  have hsum_q : HasSum (fun n : ℕ => 𝒥        (-(q : ℝ)) * (q : ℝ) ^ n / (n.factorial : ℝ)) 1 :=
     hasSum_one_poissonMeasure q
-  rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => by positivity) (hsum_q.summable.mul_left _),
+  rw [← 𝔏                             (fun n => by positivity) (hsum_q.summable.mul_left _),
     tsum_mul_left, hsum_q.tsum_eq, mul_one]
 
 private lemma orchard_void_prob (d : ℝ≥0) {B : Set Plane} (hB : MeasurableSet B)
     (M : ℕ) (hsub : ∀ p ∈ B, 0 ≤ p 0 ∧ p 0 < (M : ℝ) ∧ 0 ≤ p 1 ∧ p 1 < (M : ℝ)) :
-    (orchardLaw d).real (NoTree B) = Real.exp (-(d : ℝ) * volume.real B) := by
-  let S : Finset (ℕ × ℕ) := Finset.range M ×ˢ Finset.range M
+    (orchardLaw d).real (NoTree B) = 𝒥        (-(d : ℝ) * volume.real B) := by
+  let S : Finset (ℕ × ℕ) := 𝓫            M ×ˢ 𝓫            M
   let E_c (c : ℕ × ℕ) : Set Cell := {z : Cell | ∀ k < z.1, cellLoc c (z.2 k) ∉ B}
   have hEc_meas : ∀ c ∈ S, MeasurableSet (E_c c) := by
     intro c _
@@ -470,16 +481,16 @@ private lemma orchard_void_prob (d : ℝ≥0) {B : Set Plane} (hB : MeasurableSe
         have hcoord : S_mo_334845.center ω (i, j, k) 1 = (j : ℝ) + (((ω (i, j)).2 k).2 : ℝ) := rfl
         have : (j : ℝ) < (M : ℝ) := by linarith
         exact_mod_cast this
-      have hc : (i, j) ∈ S := Finset.mem_product.mpr ⟨Finset.mem_range.mpr hiM, Finset.mem_range.mpr hjM⟩
+      have hc : (i, j) ∈ S := 𝓺.mpr                  ⟨𝓖.mpr                hiM, 𝓖.mpr                hjM⟩
       exact hω (i, j) hc k hk hmem
   have hmeas : orchardLaw d (NoTree B) =
-      ENNReal.ofReal (Real.exp (-(d : ℝ) * ∑ c ∈ S, volume.real (B ∩ cellRect c))) := by
+      𝒦              (𝒥        (-(d : ℝ) * ∑ c ∈ S, volume.real (B ∩ cellRect c))) := by
     rw [hNoTree_eq, orchardLaw, Measure.infinitePi_pi _ hEc_meas]
     have hprod : ∏ c ∈ S, cellLaw d (E_c c) =
-        ∏ c ∈ S, ENNReal.ofReal (Real.exp (-(d : ℝ) * volume.real (B ∩ cellRect c))) :=
-      Finset.prod_congr rfl fun c _ => cellLaw_void_prob d c hB
-    rw [hprod, ← ENNReal.ofReal_prod_of_nonneg (fun c _ => (Real.exp_pos _).le),
-      ← Real.exp_sum, Finset.mul_sum]
+        ∏ c ∈ S, 𝒦              (𝒥        (-(d : ℝ) * volume.real (B ∩ cellRect c))) :=
+      𝔙                 rfl fun c _ => cellLaw_void_prob d c hB
+    rw [hprod, ← 𝔒                             (fun c _ => (𝔇            _).le),
+      ← 𝔱           , 𝔜             ]
   have hrect_meas : ∀ c : ℕ × ℕ, MeasurableSet (cellRect c) := by
     intro c
     have : cellRect c = (fun p : Plane => p 0) ⁻¹' Ico (c.1 : ℝ) ((c.1 : ℝ) + 1) ∩
@@ -488,9 +499,9 @@ private lemma orchard_void_prob (d : ℝ≥0) {B : Set Plane} (hB : MeasurableSe
     rw [this]
     exact (measurableSet_Ico.preimage (EuclideanSpace.proj (0 : Fin 2)).continuous.measurable).inter
       (measurableSet_Ico.preimage (EuclideanSpace.proj (1 : Fin 2)).continuous.measurable)
-  have hdisj : Set.PairwiseDisjoint (S : Set (ℕ × ℕ)) (fun c => B ∩ cellRect c) := by
+  have hdisj : 𝓻                    (S : Set (ℕ × ℕ)) (fun c => B ∩ cellRect c) := by
     intro c₁ _ c₂ _ hne
-    rw [Function.onFun, Set.disjoint_left]
+    rw [𝓽             , 𝒳                ]
     intro p hp1 hp2
     apply hne
     have h1 : c₁.1 = c₂.1 := by
@@ -511,24 +522,24 @@ private lemma orchard_void_prob (d : ℝ≥0) {B : Set Plane} (hB : MeasurableSe
       exact hpB
     · intro hp
       obtain ⟨h0, h0M, h1, h1M⟩ := hsub p hp
-      let i := Nat.floor (p 0)
-      let j := Nat.floor (p 1)
-      have hiM : i < M := (Nat.floor_lt h0).mpr h0M
-      have hjM : j < M := (Nat.floor_lt h1).mpr h1M
-      have hc : (i, j) ∈ S := Finset.mem_product.mpr ⟨Finset.mem_range.mpr hiM, Finset.mem_range.mpr hjM⟩
-      refine Set.mem_biUnion hc ⟨hp, ?_⟩
-      exact ⟨Nat.floor_le h0, Nat.lt_floor_add_one (p 0), Nat.floor_le h1, Nat.lt_floor_add_one (p 1)⟩
+      let i := 𝔂         (p 0)
+      let j := 𝔂         (p 1)
+      have hiM : i < M := (𝓶            h0).mpr h0M
+      have hjM : j < M := (𝓶            h1).mpr h1M
+      have hc : (i, j) ∈ S := 𝓺.mpr                  ⟨𝓖.mpr                hiM, 𝓖.mpr                hjM⟩
+      refine 𝓆               hc ⟨hp, ?_⟩
+      exact ⟨𝓷            h0, 𝓛                    (p 0), 𝓷            h1, 𝓛                    (p 1)⟩
   have hfin : ∀ c ∈ S, volume (B ∩ cellRect c) ≠ ⊤ := by
     intro c _
     have hle : volume (B ∩ cellRect c) ≤ 1 := by
       rw [← cellLoc_preimage_volume c hB]
-      calc volume ((cellLoc c) ⁻¹' B) ≤ volume (Set.univ : Set (unitInterval × unitInterval)) :=
+      calc volume ((cellLoc c) ⁻¹' B) ≤ volume (𝓩        : Set (unitInterval × unitInterval)) :=
             measure_mono (subset_univ _)
         _ = 1 := measure_univ
-    exact ne_top_of_le_ne_top ENNReal.one_ne_top hle
+    exact ne_top_of_le_ne_top 𝓉                  hle
   have hsum : ∑ c ∈ S, volume.real (B ∩ cellRect c) = volume.real B := by
     rw [← measureReal_biUnion_finset hdisj (fun c _ => hB.inter (hrect_meas c)) hfin, hunion]
-  rw [Measure.real, hmeas, hsum, ENNReal.toReal_ofReal (Real.exp_pos _).le]
+  rw [Measure.real, hmeas, hsum, 𝓀                     (𝔇            _).le]
 
 private lemma measurableSet_noTree {B : Set Plane} (hB : MeasurableSet B) :
     MeasurableSet (NoTree B) := by
@@ -553,7 +564,7 @@ private lemma orchard_diff_void_prob (d : ℝ≥0) {A B : Set Plane}
     (hsubA : ∀ p ∈ A, 0 ≤ p 0 ∧ p 0 < (M : ℝ) ∧ 0 ≤ p 1 ∧ p 1 < (M : ℝ))
     (hsubB : ∀ p ∈ B, 0 ≤ p 0 ∧ p 0 < (M : ℝ) ∧ 0 ≤ p 1 ∧ p 1 < (M : ℝ)) :
     (orchardLaw d).real (NoTree B \ NoTree A) =
-      (1 - Real.exp (-(d : ℝ) * volume.real A)) * Real.exp (-(d : ℝ) * volume.real B) := by
+      (1 - 𝒥        (-(d : ℝ) * volume.real A)) * 𝒥        (-(d : ℝ) * volume.real B) := by
   have hAB : MeasurableSet (A ∪ B) := hA.union hB
   have hsubAB : ∀ p ∈ A ∪ B, 0 ≤ p 0 ∧ p 0 < (M : ℝ) ∧ 0 ≤ p 1 ∧ p 1 < (M : ℝ) := by
     rintro p (hp | hp)
@@ -585,8 +596,8 @@ private lemma orchard_diff_void_prob (d : ℝ≥0) {A B : Set Plane}
         · intro hp; exact ⟨(p 0, p 1), hp, by ext j; fin_cases j <;> rfl⟩
       rw [hpre, planeToProd_measurePreserving.measure_preimage
         (measurableSet_Ico.prod measurableSet_Ico).nullMeasurableSet,
-        Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Ico]
-      exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
+        Measure.volume_eq_prod, Measure.prod_prod, 𝓎              ]
+      exact 𝓂                  𝒯                     𝒯                    
     exact ne_top_of_le_ne_top hbox (measure_mono hle)
   have hfinB : volume B ≠ ⊤ := by
     have hle : B ⊆ (fun p : Plane => (p 0, p 1)) ⁻¹' (Ico (0 : ℝ) M ×ˢ Ico (0 : ℝ) M) := by
@@ -595,10 +606,10 @@ private lemma orchard_diff_void_prob (d : ℝ≥0) {A B : Set Plane}
     have hbox : volume ((fun p : Plane => (p 0, p 1)) ⁻¹' (Ico (0 : ℝ) M ×ˢ Ico (0 : ℝ) M)) ≠ ⊤ := by
       rw [planeToProd_measurePreserving.measure_preimage
         (measurableSet_Ico.prod measurableSet_Ico).nullMeasurableSet,
-        Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Ico]
-      exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
+        Measure.volume_eq_prod, Measure.prod_prod, 𝓎              ]
+      exact 𝓂                  𝒯                     𝒯                    
     exact ne_top_of_le_ne_top hbox (measure_mono hle)
-  rw [measureReal_union hdisj hB hfinA hfinB, mul_add, Real.exp_add]
+  rw [measureReal_union hdisj hB hfinA hfinB, mul_add, 𝔈           ]
   ring
 
 /-! ### Section 3: Exact polar geometry, shadow partition, areas, and end-cap bounds -/
@@ -611,7 +622,7 @@ private structure SmallParams (r s θ ε : ℝ) : Prop where
   hε0 : 0 < ε
   hε4 : ε < 1 / 4
   h_ratio : r ≤ ε * s / 8
-  h_ang : 2 * Real.arcsin (r / (ε * s)) < min θ (Real.pi / 2 - θ)
+  h_ang : 2 * 𝒜           (r / (ε * s)) < min θ (Real.pi / 2 - θ)
 
 private lemma SmallParams.r_lt_s {r s θ ε : ℝ} (h : SmallParams r s θ ε) : r < s := by
   have := h.h_ratio; have := h.hε4; have := h.hs; nlinarith
@@ -629,15 +640,15 @@ private lemma SmallParams.r_div_s_lt_r_div_εs {r s θ ε : ℝ} (h : SmallParam
   exact div_lt_div_of_pos_left h.hr hεs hlt
 
 private lemma SmallParams.arcsin_pos {r s θ ε : ℝ} (h : SmallParams r s θ ε) :
-    0 < Real.arcsin (r / s) := by
-  rw [Real.arcsin_pos]
+    0 < 𝒜           (r / s) := by
+  rw [𝒿              ]
   exact div_pos h.hr h.hs
 
 private lemma SmallParams.arcsin_lt {r s θ ε : ℝ} (h : SmallParams r s θ ε) :
-    Real.arcsin (r / s) < Real.arcsin (r / (ε * s)) := by
+    𝒜           (r / s) < 𝒜           (r / (ε * s)) := by
   have h1 : -1 ≤ r / s := by linarith [div_pos h.hr h.hs]
   have h2 : r / (ε * s) ≤ 1 := by linarith [h.r_div_εs_lt_half]
-  exact Real.arcsin_lt_arcsin h1 h.r_div_s_lt_r_div_εs h2
+  exact 𝒾                     h1 h.r_div_s_lt_r_div_εs h2
 
 private lemma eventually_smallParams (d : ℝ≥0) (hd : 0 < d) (t θ ε : ℝ)
     (ht : 0 < t) (hθ0 : 0 < θ) (hθ1 : θ < Real.pi / 2) (hε0 : 0 < ε) (hε4 : ε < 1 / 4) :
@@ -654,14 +665,14 @@ private lemma eventually_smallParams (d : ℝ≥0) (hd : 0 < d) (t θ ε : ℝ)
     have h0 : Tendsto (fun r : ℝ => (d : ℝ) / (ε * t) * r ^ 2) (𝓝[>] 0) (𝓝 ((d : ℝ) / (ε * t) * 0 ^ 2)) :=
       tendsto_nhdsWithin_of_tendsto_nhds (hcont.tendsto 0)
     simpa using h0
-  have h_ang_tend : Tendsto (fun r : ℝ => 2 * Real.arcsin (r / (ε * (t / ((d : ℝ) * r)))))
+  have h_ang_tend : Tendsto (fun r : ℝ => 2 * 𝒜           (r / (ε * (t / ((d : ℝ) * r)))))
       (𝓝[>] 0) (𝓝 0) := by
-    have hcomp := (Real.continuous_arcsin.tendsto 0).comp h_tend0
-    simpa [Real.arcsin_zero] using hcomp.const_mul 2
+    have hcomp := (𝓲.tendsto                      0).comp h_tend0
+    simpa [𝔹               ] using hcomp.const_mul 2
   have h1 : ∀ᶠ r : ℝ in 𝓝[>] 0, r / (ε * (t / ((d : ℝ) * r))) < 1 / 8 :=
     h_tend0.eventually (Iio_mem_nhds (by norm_num))
   have h2 : ∀ᶠ r : ℝ in 𝓝[>] 0,
-      2 * Real.arcsin (r / (ε * (t / ((d : ℝ) * r)))) < min θ (Real.pi / 2 - θ) :=
+      2 * 𝒜           (r / (ε * (t / ((d : ℝ) * r)))) < min θ (Real.pi / 2 - θ) :=
     h_ang_tend.eventually (Iio_mem_nhds hm)
   filter_upwards [self_mem_nhdsWithin, h1, h2] with r (hr : 0 < r) hr1 hr2
   have hs : 0 < t / ((d : ℝ) * r) := div_pos ht (mul_pos hd' hr)
@@ -672,56 +683,56 @@ private lemma eventually_smallParams (d : ℝ≥0) (hd : 0 < d) (t θ ε : ℝ)
 
 /-! #### Elementary arcsin bounds -/
 
-private lemma le_arcsin_of_nonneg {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) : x ≤ Real.arcsin x := by
-  have hsin : Real.sin x ≤ x := Real.sin_le hx0
-  have hx' : x ≤ Real.pi / 2 := by linarith [Real.pi_gt_three]
-  calc x = Real.arcsin (Real.sin x) := (Real.arcsin_sin (by linarith) hx').symm
-    _ ≤ Real.arcsin x := Real.arcsin_le_arcsin hsin
+private lemma le_arcsin_of_nonneg {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) : x ≤ 𝒜           x := by
+  have hsin : 𝒞        x ≤ x := 𝔫           hx0
+  have hx' : x ≤ Real.pi / 2 := by linarith [𝔭               ]
+  calc x = 𝒜           (𝒞        x) := (𝔃               (by linarith) hx').symm
+    _ ≤ 𝒜           x := 𝒪                     hsin
 
 private lemma arcsin_le_div_sqrt {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) :
-    Real.arcsin x ≤ x / Real.sqrt (1 - x ^ 2) := by
-  set y := Real.arcsin x
-  have hy0 : 0 ≤ y := Real.arcsin_nonneg.mpr hx0
-  have hy1 : y < Real.pi / 2 := Real.arcsin_lt_pi_div_two.mpr hx1
-  have hsin : Real.sin y = x := Real.sin_arcsin (by linarith) hx1.le
-  have hcos : Real.cos y = Real.sqrt (1 - x ^ 2) := Real.cos_arcsin x
-  have hcos_pos : 0 < Real.cos y := Real.cos_pos_of_mem_Ioo ⟨by linarith, hy1⟩
+    𝒜           x ≤ x / 𝒷         (1 - x ^ 2) := by
+  set y := 𝒜           x
+  have hy0 : 0 ≤ y := 𝓼.mpr                  hx0
+  have hy1 : y < Real.pi / 2 := 𝓒.mpr                         hx1
+  have hsin : 𝒞        y = x := 𝓏               (by linarith) hx1.le
+  have hcos : 𝒢        y = 𝒷         (1 - x ^ 2) := 𝔶               x
+  have hcos_pos : 0 < 𝒢        y := 𝓘                       ⟨by linarith, hy1⟩
   rw [← hcos, le_div_iff₀ hcos_pos, ← hsin]
   -- Show y * cos y ≤ sin y on [0, π/2] via MVT on g(t) = sin t - t * cos t
-  let g : ℝ → ℝ := fun t => Real.sin t - t * Real.cos t
+  let g : ℝ → ℝ := fun t => 𝒞        t - t * 𝒢        t
   have hg_mono : MonotoneOn g (Icc 0 (Real.pi / 2)) := by
     refine monotoneOn_of_deriv_nonneg (convex_Icc 0 (Real.pi / 2)) ?_ ?_ ?_
-    · exact (Real.continuous_sin.sub (continuous_id.mul Real.continuous_cos)).continuousOn
-    · exact ((Real.differentiable_sin.sub (differentiable_id.mul Real.differentiable_cos)).differentiableOn)
+    · exact (𝔷.sub                   (continuous_id.mul 𝔸                  )).continuousOn
+    · exact ((𝔲.sub                       (differentiable_id.mul 𝔳                      )).differentiableOn)
     · intro t ht
-      have hderiv : HasDerivAt g (Real.cos t - (1 * Real.cos t + t * (-Real.sin t))) t :=
-        (Real.hasDerivAt_sin t).sub ((hasDerivAt_id t).mul (Real.hasDerivAt_cos t))
+      have hderiv : HasDerivAt g (𝒢        t - (1 * 𝒢        t + t * (-𝒞        t))) t :=
+        (𝔮                   t).sub ((hasDerivAt_id t).mul (𝔯                   t))
       rw [hderiv.deriv]
-      have hsimp : Real.cos t - (1 * Real.cos t + t * (-Real.sin t)) = t * Real.sin t := by ring
+      have hsimp : 𝒢        t - (1 * 𝒢        t + t * (-𝒞        t)) = t * 𝒞        t := by ring
       rw [hsimp]
       have ht0 : 0 ≤ t := (interior_subset ht).1
-      have ht1 : t ≤ Real.pi := by linarith [(interior_subset ht).2, Real.pi_pos]
-      exact mul_nonneg ht0 (Real.sin_nonneg_of_mem_Icc ⟨ht0, ht1⟩)
-  have h0 : g 0 ≤ g y := hg_mono ⟨le_rfl, by linarith [Real.pi_pos]⟩ ⟨hy0, hy1.le⟩ hy0
-  simp only [g, Real.sin_zero, zero_mul, sub_zero] at h0
+      have ht1 : t ≤ Real.pi := by linarith [(interior_subset ht).2, 𝒰          ]
+      exact mul_nonneg ht0 (𝓈                          ⟨ht0, ht1⟩)
+  have h0 : g 0 ≤ g y := hg_mono ⟨le_rfl, by linarith [𝒰          ]⟩ ⟨hy0, hy1.le⟩ hy0
+  simp only [g, 𝔥            , zero_mul, sub_zero] at h0
   linarith
 
 /-! #### Front arc parameterization of the target circle -/
 
 private noncomputable def frontRad (r s u : ℝ) : ℝ :=
-  let α := Real.arcsin (r / s)
-  s * Real.cos (u * α) - Real.sqrt (r ^ 2 - s ^ 2 * Real.sin (u * α) ^ 2)
+  let α := 𝒜           (r / s)
+  s * 𝒢        (u * α) - 𝒷         (r ^ 2 - s ^ 2 * 𝒞        (u * α) ^ 2)
 
 private noncomputable def frontPt (r s θ u : ℝ) : Plane :=
-  let α := Real.arcsin (r / s)
+  let α := 𝒜           (r / s)
   let ρ := frontRad r s u
-  !₂[ρ * Real.cos (θ + u * α), ρ * Real.sin (θ + u * α)]
+  !₂[ρ * 𝒢        (θ + u * α), ρ * 𝒞        (θ + u * α)]
 
 private lemma plane_dist_sq (p q : Plane) :
     dist p q ^ 2 = (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 := by
-  rw [EuclideanSpace.dist_eq, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _),
+  rw [EuclideanSpace.dist_eq, 𝓬            (𝔘                 fun _ _ => sq_nonneg _),
     Fin.sum_univ_two]
-  simp [Real.dist_eq, sq_abs]
+  simp [𝔉           , sq_abs]
 
 private lemma plane_norm_sq (p : Plane) :
     ‖p‖ ^ 2 = (p 0) ^ 2 + (p 1) ^ 2 := by
@@ -729,91 +740,91 @@ private lemma plane_norm_sq (p : Plane) :
   simpa [dist_zero_right] using this
 
 private lemma abs_sin_eq_sin_abs {x : ℝ} (hx : |x| ≤ Real.pi) :
-    |Real.sin x| = Real.sin |x| := by
+    |𝒞        x| = 𝒞        |x| := by
   rcases le_total 0 x with hnn | hnp
   · rw [abs_of_nonneg hnn]
-    exact abs_of_nonneg (Real.sin_nonneg_of_mem_Icc ⟨hnn, by linarith [(abs_le.mp hx).2]⟩)
-  · rw [abs_of_nonpos hnp, Real.sin_neg]
-    have hnn : 0 ≤ Real.sin (-x) :=
-      Real.sin_nonneg_of_mem_Icc ⟨by linarith, by linarith [(abs_le.mp hx).1]⟩
-    rw [Real.sin_neg] at hnn
+    exact abs_of_nonneg (𝓈                          ⟨hnn, by linarith [(abs_le.mp hx).2]⟩)
+  · rw [abs_of_nonpos hnp, 𝓭           ]
+    have hnn : 0 ≤ 𝒞        (-x) :=
+      𝓈                          ⟨by linarith, by linarith [(abs_le.mp hx).1]⟩
+    rw [𝓭           ] at hnn
     exact abs_of_nonpos (by linarith)
 
 private lemma dist_polar_sq (ρ₁ θ₁ ρ₂ θ₂ : ℝ) :
-    (ρ₁ * Real.cos θ₁ - ρ₂ * Real.cos θ₂) ^ 2 + (ρ₁ * Real.sin θ₁ - ρ₂ * Real.sin θ₂) ^ 2 =
-      (ρ₁ - ρ₂ * Real.cos (θ₁ - θ₂)) ^ 2 + (ρ₂ * Real.sin (θ₁ - θ₂)) ^ 2 := by
-  rw [Real.cos_sub, Real.sin_sub]
-  linear_combination (ρ₁ ^ 2 - ρ₂ ^ 2 * (Real.sin θ₂ ^ 2 + Real.cos θ₂ ^ 2)) *
-    Real.sin_sq_add_cos_sq θ₁
+    (ρ₁ * 𝒢        θ₁ - ρ₂ * 𝒢        θ₂) ^ 2 + (ρ₁ * 𝒞        θ₁ - ρ₂ * 𝒞        θ₂) ^ 2 =
+      (ρ₁ - ρ₂ * 𝒢        (θ₁ - θ₂)) ^ 2 + (ρ₂ * 𝒞        (θ₁ - θ₂)) ^ 2 := by
+  rw [𝔴           , 𝔦           ]
+  linear_combination (ρ₁ ^ 2 - ρ₂ ^ 2 * (𝒞        θ₂ ^ 2 + 𝒢        θ₂ ^ 2)) *
+    𝒲                      θ₁
 
 private lemma frontRad_bounds {r s θ ε u : ℝ} (h : SmallParams r s θ ε)
     (hu : u ∈ Icc (-1 : ℝ) 1) :
-    s - 2 * r ≤ frontRad r s u ∧ frontRad r s u ≤ s * Real.cos (u * Real.arcsin (r / s)) ∧
-    s ^ 2 * Real.sin (u * Real.arcsin (r / s)) ^ 2 ≤ r ^ 2 := by
-  set α := Real.arcsin (r / s)
+    s - 2 * r ≤ frontRad r s u ∧ frontRad r s u ≤ s * 𝒢        (u * 𝒜           (r / s)) ∧
+    s ^ 2 * 𝒞        (u * 𝒜           (r / s)) ^ 2 ≤ r ^ 2 := by
+  set α := 𝒜           (r / s)
   have hα0 : 0 < α := h.arcsin_pos
-  have hα_lt : α < Real.pi / 2 := Real.arcsin_lt_pi_div_two.mpr (by linarith [h.r_div_s_lt_r_div_εs, h.r_div_εs_lt_half])
+  have hα_lt : α < Real.pi / 2 := 𝓒.mpr                         (by linarith [h.r_div_s_lt_r_div_εs, h.r_div_εs_lt_half])
   have habs_uα : |u * α| ≤ α := by
     rw [abs_mul, abs_of_pos hα0]
     have : |u| ≤ 1 := abs_le.mpr hu
     nlinarith
-  have hsin_le : |Real.sin (u * α)| ≤ r / s := by
-    rw [abs_sin_eq_sin_abs (by linarith [Real.pi_pos])]
-    calc Real.sin |u * α| ≤ Real.sin α :=
-          Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [abs_nonneg (u * α)]) hα_lt.le habs_uα
-      _ = r / s := Real.sin_arcsin (by linarith [div_pos h.hr h.hs]) (by linarith [h.r_div_s_lt_r_div_εs, h.r_div_εs_lt_half])
-  have hsq : s ^ 2 * Real.sin (u * α) ^ 2 ≤ r ^ 2 := by
-    have h1 : Real.sin (u * α) ^ 2 ≤ (r / s) ^ 2 := by
-      rw [← sq_abs (Real.sin (u * α))]
+  have hsin_le : |𝒞        (u * α)| ≤ r / s := by
+    rw [abs_sin_eq_sin_abs (by linarith [𝒰          ])]
+    calc 𝒞        |u * α| ≤ 𝒞        α :=
+          𝔩                                      (by linarith [abs_nonneg (u * α)]) hα_lt.le habs_uα
+      _ = r / s := 𝓏               (by linarith [div_pos h.hr h.hs]) (by linarith [h.r_div_s_lt_r_div_εs, h.r_div_εs_lt_half])
+  have hsq : s ^ 2 * 𝒞        (u * α) ^ 2 ≤ r ^ 2 := by
+    have h1 : 𝒞        (u * α) ^ 2 ≤ (r / s) ^ 2 := by
+      rw [← sq_abs (𝒞        (u * α))]
       exact pow_le_pow_left₀ (abs_nonneg _) hsin_le 2
     have := mul_le_mul_of_nonneg_left h1 (sq_nonneg s)
     rw [div_pow, mul_div_cancel₀ _ (pow_ne_zero 2 h.hs.ne')] at this
     exact this
-  have hsqrt_le : Real.sqrt (r ^ 2 - s ^ 2 * Real.sin (u * α) ^ 2) ≤ r := by
-    calc Real.sqrt (r ^ 2 - s ^ 2 * Real.sin (u * α) ^ 2)
-        ≤ Real.sqrt (r ^ 2) := Real.sqrt_le_sqrt (by linarith [mul_nonneg (sq_nonneg s) (sq_nonneg (Real.sin (u * α)))])
-      _ = r := Real.sqrt_sq h.hr.le
-  have hcos_ge : 1 - r / s ≤ Real.cos (u * α) := by
-    have hcos_pos : 0 ≤ Real.cos (u * α) := Real.cos_nonneg_of_mem_Icc
+  have hsqrt_le : 𝒷         (r ^ 2 - s ^ 2 * 𝒞        (u * α) ^ 2) ≤ r := by
+    calc 𝒷         (r ^ 2 - s ^ 2 * 𝒞        (u * α) ^ 2)
+        ≤ 𝒷         (r ^ 2) := 𝔁                 (by linarith [mul_nonneg (sq_nonneg s) (sq_nonneg (𝒞        (u * α)))])
+      _ = r := 𝔅            h.hr.le
+  have hcos_ge : 1 - r / s ≤ 𝒢        (u * α) := by
+    have hcos_pos : 0 ≤ 𝒢        (u * α) := 𝓨                         
       ⟨by linarith [(abs_le.mp habs_uα).1], by linarith [(abs_le.mp habs_uα).2]⟩
-    have hcos_sq : (1 - r / s) ^ 2 ≤ Real.cos (u * α) ^ 2 := by
-      have hsin_sq : Real.sin (u * α) ^ 2 ≤ (r / s) ^ 2 := by
-        rw [← sq_abs (Real.sin (u * α))]
+    have hcos_sq : (1 - r / s) ^ 2 ≤ 𝒢        (u * α) ^ 2 := by
+      have hsin_sq : 𝒞        (u * α) ^ 2 ≤ (r / s) ^ 2 := by
+        rw [← sq_abs (𝒞        (u * α))]
         exact pow_le_pow_left₀ (abs_nonneg _) hsin_le 2
       have hrs : 0 ≤ r / s := div_nonneg h.hr.le h.hs.le
       have hrs1 : r / s ≤ 1 := by linarith [h.r_div_s_lt_r_div_εs, h.r_div_εs_lt_half]
-      nlinarith [Real.sin_sq_add_cos_sq (u * α)]
+      nlinarith [𝒲                      (u * α)]
     nlinarith
   refine ⟨?_, ?_, hsq⟩
   · unfold frontRad
     have : s * (1 - r / s) = s - r := by field_simp [h.hs.ne']
-    have hscos : s - r ≤ s * Real.cos (u * α) := by
+    have hscos : s - r ≤ s * 𝒢        (u * α) := by
       rw [← this]
       exact mul_le_mul_of_nonneg_left hcos_ge h.hs.le
     linarith
   · unfold frontRad
-    linarith [Real.sqrt_nonneg (r ^ 2 - s ^ 2 * Real.sin (u * α) ^ 2)]
+    linarith [𝔤                (r ^ 2 - s ^ 2 * 𝒞        (u * α) ^ 2)]
 
 private lemma frontPt_dist_target {r s θ ε u : ℝ} (h : SmallParams r s θ ε)
     (hu : u ∈ Icc (-1 : ℝ) 1) :
     dist (frontPt r s θ u) (targetPt s θ) = r := by
   have hrad := frontRad_bounds h hu
-  set α := Real.arcsin (r / s)
+  set α := 𝒜           (r / s)
   set ρ := frontRad r s u
   have hsq : dist (frontPt r s θ u) (targetPt s θ) ^ 2 = r ^ 2 := by
     rw [plane_dist_sq]
-    simp only [frontPt, targetPt, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    simp only [frontPt, targetPt, 𝒸                   , 𝒻                  , 𝒴                      ]
     have htrig :
-        (ρ * Real.cos (θ + u * α) - s * Real.cos θ) ^ 2 +
-          (ρ * Real.sin (θ + u * α) - s * Real.sin θ) ^ 2 =
-        (ρ - s * Real.cos (u * α)) ^ 2 + s ^ 2 * Real.sin (u * α) ^ 2 := by
+        (ρ * 𝒢        (θ + u * α) - s * 𝒢        θ) ^ 2 +
+          (ρ * 𝒞        (θ + u * α) - s * 𝒞        θ) ^ 2 =
+        (ρ - s * 𝒢        (u * α)) ^ 2 + s ^ 2 * 𝒞        (u * α) ^ 2 := by
       have h1 := dist_polar_sq ρ (θ + u * α) s θ
       simp only [add_sub_cancel_left] at h1
-      linarith [mul_pow s (Real.sin (u * α)) 2]
+      linarith [mul_pow s (𝒞        (u * α)) 2]
     rw [htrig]
-    have hdiff : ρ - s * Real.cos (u * α) = -Real.sqrt (r ^ 2 - s ^ 2 * Real.sin (u * α) ^ 2) := by
+    have hdiff : ρ - s * 𝒢        (u * α) = -𝒷         (r ^ 2 - s ^ 2 * 𝒞        (u * α) ^ 2) := by
       simp only [ρ, frontRad]; ring
-    rw [hdiff, neg_sq, Real.sq_sqrt (sub_nonneg.mpr hrad.2.2)]
+    rw [hdiff, neg_sq, 𝓬            (sub_nonneg.mpr hrad.2.2)]
     ring
   nlinarith [dist_nonneg (x := frontPt r s θ u) (y := targetPt s θ), h.hr]
 
@@ -823,7 +834,7 @@ private lemma frontPt_segment_clear {r s θ ε u : ℝ} (h : SmallParams r s θ 
   intro q hq
   obtain ⟨τ, rfl⟩ := mem_segment_zero_iff.mp hq
   have hrad := frontRad_bounds h hu
-  set α := Real.arcsin (r / s)
+  set α := 𝒜           (r / s)
   set ρ := frontRad r s u
   have hρ_pos : 0 ≤ ρ := by
     have := h.h_ratio; have := h.hε4; have := h.hs; have := hrad.1
@@ -831,30 +842,30 @@ private lemma frontPt_segment_clear {r s θ ε u : ℝ} (h : SmallParams r s θ 
   have hsq : r ^ 2 ≤ dist ((τ : ℝ) • frontPt r s θ u) (targetPt s θ) ^ 2 := by
     rw [plane_dist_sq]
     simp only [frontPt, targetPt, PiLp.smul_apply, smul_eq_mul,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      𝒸                   , 𝒻                  , 𝒴                      ]
     have htrig :
-        ((τ : ℝ) * (ρ * Real.cos (θ + u * α)) - s * Real.cos θ) ^ 2 +
-          ((τ : ℝ) * (ρ * Real.sin (θ + u * α)) - s * Real.sin θ) ^ 2 =
-        ((τ : ℝ) * ρ - s * Real.cos (u * α)) ^ 2 + s ^ 2 * Real.sin (u * α) ^ 2 := by
+        ((τ : ℝ) * (ρ * 𝒢        (θ + u * α)) - s * 𝒢        θ) ^ 2 +
+          ((τ : ℝ) * (ρ * 𝒞        (θ + u * α)) - s * 𝒞        θ) ^ 2 =
+        ((τ : ℝ) * ρ - s * 𝒢        (u * α)) ^ 2 + s ^ 2 * 𝒞        (u * α) ^ 2 := by
       have h1 := dist_polar_sq ((τ : ℝ) * ρ) (θ + u * α) s θ
       simp only [add_sub_cancel_left] at h1
-      have hmul1 : (τ : ℝ) * (ρ * Real.cos (θ + u * α)) = (τ : ℝ) * ρ * Real.cos (θ + u * α) := by ring
-      have hmul2 : (τ : ℝ) * (ρ * Real.sin (θ + u * α)) = (τ : ℝ) * ρ * Real.sin (θ + u * α) := by ring
+      have hmul1 : (τ : ℝ) * (ρ * 𝒢        (θ + u * α)) = (τ : ℝ) * ρ * 𝒢        (θ + u * α) := by ring
+      have hmul2 : (τ : ℝ) * (ρ * 𝒞        (θ + u * α)) = (τ : ℝ) * ρ * 𝒞        (θ + u * α) := by ring
       rw [hmul1, hmul2, h1, mul_pow]
     rw [htrig]
-    have hbase : (ρ - s * Real.cos (u * α)) ^ 2 + s ^ 2 * Real.sin (u * α) ^ 2 = r ^ 2 := by
-      have hdiff : ρ - s * Real.cos (u * α) = -Real.sqrt (r ^ 2 - s ^ 2 * Real.sin (u * α) ^ 2) := by
+    have hbase : (ρ - s * 𝒢        (u * α)) ^ 2 + s ^ 2 * 𝒞        (u * α) ^ 2 = r ^ 2 := by
+      have hdiff : ρ - s * 𝒢        (u * α) = -𝒷         (r ^ 2 - s ^ 2 * 𝒞        (u * α) ^ 2) := by
         simp only [ρ, frontRad]; ring
-      rw [hdiff, neg_sq, Real.sq_sqrt (sub_nonneg.mpr hrad.2.2)]
+      rw [hdiff, neg_sq, 𝓬            (sub_nonneg.mpr hrad.2.2)]
       ring
     have hτ0 : (0 : ℝ) ≤ τ := τ.2.1
     have hτ1 : (τ : ℝ) ≤ 1 := τ.2.2
     have hdiff_nn : 0 ≤ (1 - (τ : ℝ)) * ρ := mul_nonneg (sub_nonneg.mpr hτ1) hρ_pos
-    have hsum_nn : 0 ≤ 2 * s * Real.cos (u * α) - (1 + (τ : ℝ)) * ρ := by
-      have hle : ρ ≤ s * Real.cos (u * α) := hrad.2.1
+    have hsum_nn : 0 ≤ 2 * s * 𝒢        (u * α) - (1 + (τ : ℝ)) * ρ := by
+      have hle : ρ ≤ s * 𝒢        (u * α) := hrad.2.1
       nlinarith
-    have hfact : ((τ : ℝ) * ρ - s * Real.cos (u * α)) ^ 2 - (ρ - s * Real.cos (u * α)) ^ 2 =
-        (1 - (τ : ℝ)) * ρ * (2 * s * Real.cos (u * α) - (1 + (τ : ℝ)) * ρ) := by ring
+    have hfact : ((τ : ℝ) * ρ - s * 𝒢        (u * α)) ^ 2 - (ρ - s * 𝒢        (u * α)) ^ 2 =
+        (1 - (τ : ℝ)) * ρ * (2 * s * 𝒢        (u * α) - (1 + (τ : ℝ)) * ρ) := by ring
     nlinarith [mul_nonneg hdiff_nn hsum_nn]
   nlinarith [dist_nonneg (x := (τ : ℝ) • frontPt r s θ u) (y := targetPt s θ), h.hr]
 
@@ -862,15 +873,15 @@ private lemma exists_frontPt_of_vis {r s θ ε : ℝ} (h : SmallParams r s θ ε
     {p : Plane} (hp : dist p (targetPt s θ) = r)
     (hseg : ∀ q ∈ segment ℝ (0 : Plane) p, r ≤ dist q (targetPt s θ)) :
     ∃ u ∈ Icc (-1 : ℝ) 1, p = frontPt r s θ u := by
-  let a : ℝ := p 0 * Real.cos θ + p 1 * Real.sin θ
-  let b : ℝ := -p 0 * Real.sin θ + p 1 * Real.cos θ
-  have hcs := Real.sin_sq_add_cos_sq θ
+  let a : ℝ := p 0 * 𝒢        θ + p 1 * 𝒞        θ
+  let b : ℝ := -p 0 * 𝒞        θ + p 1 * 𝒢        θ
+  have hcs := 𝒲                      θ
   have hnorm_sq : ‖p‖ ^ 2 = a ^ 2 + b ^ 2 := by
     rw [plane_norm_sq]; dsimp [a, b]; nlinarith
   have hdist_sq : (a - s) ^ 2 + b ^ 2 = r ^ 2 := by
     have h1 := plane_dist_sq p (targetPt s θ)
     rw [hp] at h1
-    simp only [targetPt, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h1
+    simp only [targetPt, 𝒸                   , 𝒻                  , 𝒴                      ] at h1
     dsimp [a, b]
     linear_combination -h1 + (p 0 ^ 2 + p 1 ^ 2 - s ^ 2) * hcs
   have ha_pos : 0 < a := by
@@ -896,7 +907,7 @@ private lemma exists_frontPt_of_vis {r s θ ε : ℝ} (h : SmallParams r s θ ε
         (τ : ℝ) ^ 2 * ‖p‖ ^ 2 - 2 * (τ : ℝ) * s * a + s ^ 2 := by
       rw [plane_dist_sq]
       simp only [targetPt, PiLp.smul_apply, smul_eq_mul,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+        𝒸                   , 𝒻                  , 𝒴                      ]
       rw [plane_norm_sq]
       dsimp [a]
       linear_combination s ^ 2 * hcs
@@ -920,17 +931,17 @@ private lemma exists_frontPt_of_vis {r s θ ε : ℝ} (h : SmallParams r s θ ε
       nlinarith [sq_nonneg (s * a - ‖p‖ ^ 2)]
     rw [← sq_abs (b / ‖p‖)] at hle
     nlinarith [abs_nonneg (b / ‖p‖), div_pos h.hr h.hs]
-  set α := Real.arcsin (r / s)
-  set φ := Real.arcsin (b / ‖p‖)
+  set α := 𝒜           (r / s)
+  set φ := 𝒜           (b / ‖p‖)
   have hα0 : 0 < α := h.arcsin_pos
   have hφ_le : |φ| ≤ α := by
     rw [abs_le]
     have h1 := abs_le.mp hb_bound
     have hrs1 : r / s ≤ 1 := by linarith [h.r_div_s_lt_r_div_εs, h.r_div_εs_lt_half]
     constructor
-    · rw [← Real.arcsin_neg]
-      exact Real.arcsin_le_arcsin h1.1
-    · exact Real.arcsin_le_arcsin h1.2
+    · rw [← 𝔾              ]
+      exact 𝒪                     h1.1
+    · exact 𝒪                     h1.2
   let u : ℝ := φ / α
   have hu : u ∈ Icc (-1 : ℝ) 1 := by
     have : |u| ≤ 1 := by
@@ -938,14 +949,14 @@ private lemma exists_frontPt_of_vis {r s θ ε : ℝ} (h : SmallParams r s θ ε
       exact hφ_le
     exact abs_le.mp this
   have huα : u * α = φ := div_mul_cancel₀ φ hα0.ne'
-  have hsin_φ : Real.sin φ = b / ‖p‖ := by
+  have hsin_φ : 𝒞        φ = b / ‖p‖ := by
     have hrs1 : r / s ≤ 1 := by linarith [h.r_div_s_lt_r_div_εs, h.r_div_εs_lt_half]
     have h1 := abs_le.mp hb_bound
-    exact Real.sin_arcsin (by linarith) (by linarith)
-  have hcos_φ : Real.cos φ = a / ‖p‖ := by
-    have hcos_nn : 0 ≤ Real.cos φ := Real.cos_arcsin_nonneg _
-    have hsq : Real.cos φ ^ 2 = (a / ‖p‖) ^ 2 := by
-      have hsc := Real.sin_sq_add_cos_sq φ
+    exact 𝓏               (by linarith) (by linarith)
+  have hcos_φ : 𝒢        φ = a / ‖p‖ := by
+    have hcos_nn : 0 ≤ 𝒢        φ := 𝓱                      _
+    have hsq : 𝒢        φ ^ 2 = (a / ‖p‖) ^ 2 := by
+      have hsc := 𝒲                      φ
       rw [hsin_φ] at hsc
       rw [div_pow] at hsc ⊢
       field_simp [hp_pos.ne'] at hsc ⊢
@@ -954,7 +965,7 @@ private lemma exists_frontPt_of_vis {r s θ ε : ℝ} (h : SmallParams r s θ ε
   have hnorm_eq : ‖p‖ = frontRad r s u := by
     unfold frontRad
     dsimp only
-    change ‖p‖ = s * Real.cos (u * α) - Real.sqrt (r ^ 2 - s ^ 2 * Real.sin (u * α) ^ 2)
+    change ‖p‖ = s * 𝒢        (u * α) - 𝒷         (r ^ 2 - s ^ 2 * 𝒞        (u * α) ^ 2)
     rw [huα, hcos_φ, hsin_φ]
     have hrad_sq : (s * (a / ‖p‖) - ‖p‖) ^ 2 = r ^ 2 - s ^ 2 * (b / ‖p‖) ^ 2 := by
       field_simp [hp_pos.ne']
@@ -962,14 +973,14 @@ private lemma exists_frontPt_of_vis {r s θ ε : ℝ} (h : SmallParams r s θ ε
     have hdiff_nn : 0 ≤ s * (a / ‖p‖) - ‖p‖ := by
       rw [sub_nonneg, mul_div_assoc', le_div_iff₀ hp_pos]
       nlinarith only [hproj]
-    have hsqrt : Real.sqrt (r ^ 2 - s ^ 2 * (b / ‖p‖) ^ 2) = s * (a / ‖p‖) - ‖p‖ := by
-      rw [← hrad_sq, Real.sqrt_sq hdiff_nn]
+    have hsqrt : 𝒷         (r ^ 2 - s ^ 2 * (b / ‖p‖) ^ 2) = s * (a / ‖p‖) - ‖p‖ := by
+      rw [← hrad_sq, 𝔅            hdiff_nn]
     linarith only [hsqrt]
-  have hpa : p 0 = a * Real.cos θ - b * Real.sin θ := by
+  have hpa : p 0 = a * 𝒢        θ - b * 𝒞        θ := by
     dsimp [a, b]; linear_combination -p 0 * hcs
-  have hpb : p 1 = a * Real.sin θ + b * Real.cos θ := by
+  have hpb : p 1 = a * 𝒞        θ + b * 𝒢        θ := by
     dsimp [a, b]; linear_combination -p 1 * hcs
-  have hfront : frontPt r s θ u = !₂[‖p‖ * Real.cos (θ + φ), ‖p‖ * Real.sin (θ + φ)] := by
+  have hfront : frontPt r s θ u = !₂[‖p‖ * 𝒢        (θ + φ), ‖p‖ * 𝒞        (θ + φ)] := by
     unfold frontPt
     dsimp only
     rw [← hnorm_eq, huα]
@@ -977,11 +988,11 @@ private lemma exists_frontPt_of_vis {r s θ ε : ℝ} (h : SmallParams r s θ ε
   rw [hfront]
   ext j
   fin_cases j
-  · change p 0 = ‖p‖ * Real.cos (θ + φ)
-    rw [Real.cos_add, hcos_φ, hsin_φ, hpa]
+  · change p 0 = ‖p‖ * 𝒢        (θ + φ)
+    rw [𝓯           , hcos_φ, hsin_φ, hpa]
     field_simp [hp_pos.ne']
-  · change p 1 = ‖p‖ * Real.sin (θ + φ)
-    rw [Real.sin_add, hcos_φ, hsin_φ, hpb]
+  · change p 1 = ‖p‖ * 𝒞        (θ + φ)
+    rw [𝓮           , hcos_φ, hsin_φ, hpb]
     field_simp [hp_pos.ne']
 
 /-! #### Exact blocking equivalence on the main annulus -/
@@ -991,9 +1002,9 @@ private lemma annulus_blocks_iff {r s θ ε u ρ φ : ℝ} (h : SmallParams r s 
     (hρ1 : ε * s ≤ ρ) (hρ2 : ρ ≤ (1 - ε) * s)
     (hφ0 : 0 ≤ φ) (hφ1 : φ ≤ Real.pi / 2) :
     (∃ q ∈ segment ℝ (0 : Plane) (frontPt r s θ u),
-        dist q (!₂[ρ * Real.cos φ, ρ * Real.sin φ] : Plane) < r) ↔
-      |φ - (θ + u * Real.arcsin (r / s))| < Real.arcsin (r / ρ) := by
-  set α := Real.arcsin (r / s)
+        dist q (!₂[ρ * 𝒢        φ, ρ * 𝒞        φ] : Plane) < r) ↔
+      |φ - (θ + u * 𝒜           (r / s))| < 𝒜           (r / ρ) := by
+  set α := 𝒜           (r / s)
   set ψ := θ + u * α
   set ρ₀ := frontRad r s u
   have hrad := frontRad_bounds h hu
@@ -1005,7 +1016,7 @@ private lemma annulus_blocks_iff {r s θ ε u ρ φ : ℝ} (h : SmallParams r s 
   have hρ₀_pos : 0 < ρ₀ := lt_trans hρ_pos hρ₀_ge
   have hα_pos : 0 < α := h.arcsin_pos
   have hα_lt : α < min θ (Real.pi / 2 - θ) / 2 := by
-    have h1 : α < Real.arcsin (r / (ε * s)) := h.arcsin_lt
+    have h1 : α < 𝒜           (r / (ε * s)) := h.arcsin_lt
     linarith [h.h_ang]
   have habs_uα : |u * α| ≤ α := by
     rw [abs_mul, abs_of_pos hα_pos]
@@ -1023,23 +1034,23 @@ private lemma annulus_blocks_iff {r s θ ε u ρ φ : ℝ} (h : SmallParams r s 
     linarith
   have hdiff_lt : |φ - ψ| < Real.pi / 2 := by
     rw [abs_lt]; constructor <;> linarith
-  have hcos_pos : 0 < Real.cos (φ - ψ) := Real.cos_pos_of_mem_Ioo (abs_lt.mp hdiff_lt)
+  have hcos_pos : 0 < 𝒢        (φ - ψ) := 𝓘                       (abs_lt.mp hdiff_lt)
   have hdist_formula : ∀ τ : ℝ,
-      dist (τ • frontPt r s θ u) (!₂[ρ * Real.cos φ, ρ * Real.sin φ] : Plane) ^ 2 =
-        (τ * ρ₀ - ρ * Real.cos (φ - ψ)) ^ 2 + (ρ * Real.sin (φ - ψ)) ^ 2 := by
+      dist (τ • frontPt r s θ u) (!₂[ρ * 𝒢        φ, ρ * 𝒞        φ] : Plane) ^ 2 =
+        (τ * ρ₀ - ρ * 𝒢        (φ - ψ)) ^ 2 + (ρ * 𝒞        (φ - ψ)) ^ 2 := by
     intro τ
     rw [plane_dist_sq]
     simp only [frontPt, PiLp.smul_apply, smul_eq_mul,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    change (τ * (ρ₀ * Real.cos ψ) - ρ * Real.cos φ) ^ 2 +
-      (τ * (ρ₀ * Real.sin ψ) - ρ * Real.sin φ) ^ 2 = _
+      𝒸                   , 𝒻                  , 𝒴                      ]
+    change (τ * (ρ₀ * 𝒢        ψ) - ρ * 𝒢        φ) ^ 2 +
+      (τ * (ρ₀ * 𝒞        ψ) - ρ * 𝒞        φ) ^ 2 = _
     have h1 := dist_polar_sq (τ * ρ₀) ψ ρ φ
-    have hcos_sym : Real.cos (ψ - φ) = Real.cos (φ - ψ) := by
-      rw [← Real.cos_neg (ψ - φ), neg_sub]
-    have hsin_sq : (ρ * Real.sin (ψ - φ)) ^ 2 = (ρ * Real.sin (φ - ψ)) ^ 2 := by
-      rw [← neg_sub φ ψ, Real.sin_neg]; ring
-    have hm1 : τ * (ρ₀ * Real.cos ψ) = τ * ρ₀ * Real.cos ψ := by ring
-    have hm2 : τ * (ρ₀ * Real.sin ψ) = τ * ρ₀ * Real.sin ψ := by ring
+    have hcos_sym : 𝒢        (ψ - φ) = 𝒢        (φ - ψ) := by
+      rw [← 𝔵            (ψ - φ), neg_sub]
+    have hsin_sq : (ρ * 𝒞        (ψ - φ)) ^ 2 = (ρ * 𝒞        (φ - ψ)) ^ 2 := by
+      rw [← neg_sub φ ψ, 𝓭           ]; ring
+    have hm1 : τ * (ρ₀ * 𝒢        ψ) = τ * ρ₀ * 𝒢        ψ := by ring
+    have hm2 : τ * (ρ₀ * 𝒞        ψ) = τ * ρ₀ * 𝒞        ψ := by ring
     rw [hm1, hm2, h1, hcos_sym, hsin_sq]
   have hrρ_lt : r / ρ < 1 := by
     have : r / ρ ≤ r / (ε * s) := div_le_div_of_nonneg_left h.hr.le (mul_pos h.hε0 h.hs) hρ1
@@ -1047,50 +1058,50 @@ private lemma annulus_blocks_iff {r s θ ε u ρ φ : ℝ} (h : SmallParams r s 
   constructor
   · rintro ⟨q, hq, hlt⟩
     obtain ⟨τ, rfl⟩ := mem_segment_zero_iff.mp hq
-    have hsq : dist ((τ : ℝ) • frontPt r s θ u) (!₂[ρ * Real.cos φ, ρ * Real.sin φ] : Plane) ^ 2 < r ^ 2 :=
+    have hsq : dist ((τ : ℝ) • frontPt r s θ u) (!₂[ρ * 𝒢        φ, ρ * 𝒞        φ] : Plane) ^ 2 < r ^ 2 :=
       pow_lt_pow_left₀ hlt dist_nonneg (by norm_num)
     rw [hdist_formula] at hsq
-    have hsin_lt : |Real.sin (φ - ψ)| < r / ρ := by
-      have h1 : (ρ * Real.sin (φ - ψ)) ^ 2 < r ^ 2 := by nlinarith [sq_nonneg ((τ : ℝ) * ρ₀ - ρ * Real.cos (φ - ψ))]
-      have h2 : |ρ * Real.sin (φ - ψ)| < r := by
+    have hsin_lt : |𝒞        (φ - ψ)| < r / ρ := by
+      have h1 : (ρ * 𝒞        (φ - ψ)) ^ 2 < r ^ 2 := by nlinarith [sq_nonneg ((τ : ℝ) * ρ₀ - ρ * 𝒢        (φ - ψ))]
+      have h2 : |ρ * 𝒞        (φ - ψ)| < r := by
         rw [← sq_abs] at h1
-        nlinarith [abs_nonneg (ρ * Real.sin (φ - ψ)), h.hr]
+        nlinarith [abs_nonneg (ρ * 𝒞        (φ - ψ)), h.hr]
       rw [abs_mul, abs_of_pos hρ_pos] at h2
       exact (lt_div_iff₀' hρ_pos).mpr h2
-    rw [abs_sin_eq_sin_abs (by linarith [Real.pi_pos])] at hsin_lt
-    calc |φ - ψ| = Real.arcsin (Real.sin |φ - ψ|) :=
-          (Real.arcsin_sin (by linarith [abs_nonneg (φ - ψ)]) (le_of_lt hdiff_lt)).symm
-      _ < Real.arcsin (r / ρ) :=
-          Real.arcsin_lt_arcsin (by linarith [Real.sin_nonneg_of_mem_Icc ⟨abs_nonneg (φ - ψ), by linarith [hdiff_lt, Real.pi_pos]⟩])
+    rw [abs_sin_eq_sin_abs (by linarith [𝒰          ])] at hsin_lt
+    calc |φ - ψ| = 𝒜           (𝒞        |φ - ψ|) :=
+          (𝔃               (by linarith [abs_nonneg (φ - ψ)]) (le_of_lt hdiff_lt)).symm
+      _ < 𝒜           (r / ρ) :=
+          𝒾                     (by linarith [𝓈                          ⟨abs_nonneg (φ - ψ), by linarith [hdiff_lt, 𝒰          ]⟩])
             hsin_lt hrρ_lt.le
   · intro hlt
-    let τval : ℝ := ρ * Real.cos (φ - ψ) / ρ₀
+    let τval : ℝ := ρ * 𝒢        (φ - ψ) / ρ₀
     have hτ0 : 0 ≤ τval := div_nonneg (mul_nonneg hρ_pos.le hcos_pos.le) hρ₀_pos.le
     have hτ1 : τval ≤ 1 := by
       rw [div_le_one hρ₀_pos]
-      have : ρ * Real.cos (φ - ψ) ≤ ρ * 1 := mul_le_mul_of_nonneg_left (Real.cos_le_one _) hρ_pos.le
+      have : ρ * 𝒢        (φ - ψ) ≤ ρ * 1 := mul_le_mul_of_nonneg_left (𝓐               _) hρ_pos.le
       linarith
     refine ⟨τval • frontPt r s θ u,
       mem_segment_zero_iff.mpr ⟨⟨τval, hτ0, hτ1⟩, rfl⟩, ?_⟩
-    have hsin_lt : |Real.sin (φ - ψ)| < r / ρ := by
-      rw [abs_sin_eq_sin_abs (by linarith [Real.pi_pos])]
-      calc Real.sin |φ - ψ| < Real.sin (Real.arcsin (r / ρ)) :=
-            Real.sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [abs_nonneg (φ - ψ)])
-              (Real.arcsin_le_pi_div_two _) hlt
-        _ = r / ρ := Real.sin_arcsin (by linarith [div_pos h.hr hρ_pos]) hrρ_lt.le
+    have hsin_lt : |𝒞        (φ - ψ)| < r / ρ := by
+      rw [abs_sin_eq_sin_abs (by linarith [𝒰          ])]
+      calc 𝒞        |φ - ψ| < 𝒞        (𝒜           (r / ρ)) :=
+            𝔨                                      (by linarith [abs_nonneg (φ - ψ)])
+              (𝓪                         _) hlt
+        _ = r / ρ := 𝓏               (by linarith [div_pos h.hr hρ_pos]) hrρ_lt.le
     have hsq : dist (τval • frontPt r s θ u)
-        (!₂[ρ * Real.cos φ, ρ * Real.sin φ] : Plane) ^ 2 < r ^ 2 := by
+        (!₂[ρ * 𝒢        φ, ρ * 𝒞        φ] : Plane) ^ 2 < r ^ 2 := by
       rw [hdist_formula]
-      have hzero : τval * ρ₀ - ρ * Real.cos (φ - ψ) = 0 := by
+      have hzero : τval * ρ₀ - ρ * 𝒢        (φ - ψ) = 0 := by
         dsimp [τval]; rw [div_mul_cancel₀ _ hρ₀_pos.ne', sub_self]
       rw [hzero, zero_pow (by norm_num), zero_add]
-      have hmul : |ρ * Real.sin (φ - ψ)| < r := by
+      have hmul : |ρ * 𝒞        (φ - ψ)| < r := by
         rw [abs_mul, abs_of_pos hρ_pos]
         exact (lt_div_iff₀' hρ_pos).mp hsin_lt
-      rw [← sq_abs (ρ * Real.sin (φ - ψ))]
+      rw [← sq_abs (ρ * 𝒞        (φ - ψ))]
       exact pow_lt_pow_left₀ hmul (abs_nonneg _) (by norm_num)
     nlinarith [dist_nonneg (x := τval • frontPt r s θ u)
-      (y := (!₂[ρ * Real.cos φ, ρ * Real.sin φ] : Plane)), h.hr]
+      (y := (!₂[ρ * 𝒢        φ, ρ * 𝒞        φ] : Plane)), h.hr]
 
 /-! #### Polar regions and exact polar area formula -/
 
@@ -1130,7 +1141,7 @@ private lemma polarRegion_measurableSet {S : Set (ℝ × ℝ)} (hS : MeasurableS
 
 private lemma volume_polarRegion {S : Set (ℝ × ℝ)} (hS : MeasurableSet S)
     (hsub : S ⊆ polarCoord.target) :
-    volume (polarRegion S) = ∫⁻ p in S, ENNReal.ofReal p.1 := by
+    volume (polarRegion S) = ∫⁻ p in S, 𝒦              p.1 := by
   have h2 : polarRegion S = (fun p : Plane => (p 0, p 1)) ⁻¹' (polarCoord.symm '' S) := by
     ext p
     constructor
@@ -1142,20 +1153,20 @@ private lemma volume_polarRegion {S : Set (ℝ × ℝ)} (hS : MeasurableSet S)
     ← lintegral_indicator_one himg_meas, ← lintegral_comp_polarCoord_symm]
   have hcongr :
       ∫⁻ (p : ℝ × ℝ) in polarCoord.target,
-        ENNReal.ofReal p.1 • (polarCoord.symm '' S).indicator 1 (polarCoord.symm p) =
-      ∫⁻ (p : ℝ × ℝ) in polarCoord.target, S.indicator (fun p => ENNReal.ofReal p.1) p := by
+        𝒦              p.1 • (polarCoord.symm '' S).indicator 1 (polarCoord.symm p) =
+      ∫⁻ (p : ℝ × ℝ) in polarCoord.target, S.indicator (fun p => 𝒦              p.1) p := by
     refine setLIntegral_congr_fun polarCoord.open_target.measurableSet ?_
     intro p hp
     by_cases hpS : p ∈ S
     · have hmem : polarCoord.symm p ∈ polarCoord.symm '' S := ⟨p, hpS, rfl⟩
       dsimp only
-      rw [Set.indicator_of_mem hmem, Set.indicator_of_mem hpS, Pi.one_apply, smul_eq_mul, mul_one]
+      rw [𝓍                    hmem, 𝓍                    hpS, Pi.one_apply, smul_eq_mul, mul_one]
     · have hnot : polarCoord.symm p ∉ polarCoord.symm '' S := by
         rintro ⟨p', hp', hEq⟩
         have : p' = p := polarCoord.symm.injOn (hsub hp') hp hEq
         exact hpS (this ▸ hp')
       dsimp only
-      rw [Set.indicator_of_notMem hnot, Set.indicator_of_notMem hpS, smul_zero]
+      rw [𝓃                       hnot, 𝓃                       hpS, smul_zero]
   rw [hcongr, setLIntegral_indicator hS, Set.inter_eq_left.mpr hsub]
 
 private lemma volume_polarBand {a b : ℝ} (ha : 0 < a) (_hab : a ≤ b)
@@ -1167,7 +1178,7 @@ private lemma volume_polarBand {a b : ℝ} (ha : 0 < a) (_hab : a ≤ b)
       (if hclosed then f p.1 < p.2 ∧ p.2 ≤ g p.1
        else f p.1 ≤ p.2 ∧ p.2 < g p.1)}
     MeasurableSet (polarRegion S) ∧
-    volume (polarRegion S) = ∫⁻ ρ in Icc a b, ENNReal.ofReal (ρ * (g ρ - f ρ)) := by
+    volume (polarRegion S) = ∫⁻ ρ in Icc a b, 𝒦              (ρ * (g ρ - f ρ)) := by
   intro S
   have hS_meas : MeasurableSet S := by
     cases hclosed
@@ -1188,39 +1199,39 @@ private lemma volume_polarBand {a b : ℝ} (ha : 0 < a) (_hab : a ≤ b)
     rw [polarCoord_target]
     refine ⟨lt_of_lt_of_le ha hρ.1, ?_⟩
     have hb := hsub ρ hρ
-    cases hclosed <;> simp only [Bool.false_eq_true, ↓reduceIte] at hφ <;> constructor <;> linarith
+    cases hclosed <;> simp only [𝔀                 , ↓reduceIte] at hφ <;> constructor <;> linarith
   refine ⟨polarRegion_measurableSet hS_meas hS_sub, ?_⟩
   rw [volume_polarRegion hS_meas hS_sub, ← lintegral_indicator hS_meas, Measure.volume_eq_prod]
-  rw [lintegral_prod (f := S.indicator (fun p : ℝ × ℝ => ENNReal.ofReal p.1))
-    ((ENNReal.measurable_ofReal.comp measurable_fst).indicator hS_meas).aemeasurable]
+  rw [lintegral_prod (f := S.indicator (fun p : ℝ × ℝ => 𝒦              p.1))
+    ((𝓦.comp                         measurable_fst).indicator hS_meas).aemeasurable]
   rw [← lintegral_indicator measurableSet_Icc]
   refine lintegral_congr fun ρ => ?_
   by_cases hρ : ρ ∈ Icc a b
-  · rw [Set.indicator_of_mem hρ]
+  · rw [𝓍                    hρ]
     have hρ_nn : 0 ≤ ρ := le_trans ha.le hρ.1
     cases hclosed
-    · have hsec : (fun φ : ℝ => S.indicator (fun p : ℝ × ℝ => ENNReal.ofReal p.1) (ρ, φ)) =
-          (Ico (f ρ) (g ρ)).indicator (fun _ => ENNReal.ofReal ρ) := by
+    · have hsec : (fun φ : ℝ => S.indicator (fun p : ℝ × ℝ => 𝒦              p.1) (ρ, φ)) =
+          (Ico (f ρ) (g ρ)).indicator (fun _ => 𝒦              ρ) := by
         ext φ
         by_cases hφ : φ ∈ Ico (f ρ) (g ρ)
         · have hm : (ρ, φ) ∈ S := ⟨hρ, hφ.1, hφ.2⟩
           simp [hφ, hm]
         · have hm : (ρ, φ) ∉ S := fun ⟨_, h1, h2⟩ => hφ ⟨h1, h2⟩
           simp [hφ, hm]
-      rw [hsec, lintegral_indicator_const measurableSet_Ico, Real.volume_Ico,
-        ENNReal.ofReal_mul hρ_nn]
-    · have hsec : (fun φ : ℝ => S.indicator (fun p : ℝ × ℝ => ENNReal.ofReal p.1) (ρ, φ)) =
-          (Ioc (f ρ) (g ρ)).indicator (fun _ => ENNReal.ofReal ρ) := by
+      rw [hsec, lintegral_indicator_const measurableSet_Ico, 𝓎              ,
+        𝓊                  hρ_nn]
+    · have hsec : (fun φ : ℝ => S.indicator (fun p : ℝ × ℝ => 𝒦              p.1) (ρ, φ)) =
+          (Ioc (f ρ) (g ρ)).indicator (fun _ => 𝒦              ρ) := by
         ext φ
         by_cases hφ : φ ∈ Ioc (f ρ) (g ρ)
         · have hm : (ρ, φ) ∈ S := ⟨hρ, hφ.1, hφ.2⟩
           simp [hφ, hm]
         · have hm : (ρ, φ) ∉ S := fun ⟨_, h1, h2⟩ => hφ ⟨h1, h2⟩
           simp [hφ, hm]
-      rw [hsec, lintegral_indicator_const measurableSet_Ioc, Real.volume_Ioc,
-        ENNReal.ofReal_mul hρ_nn]
-  · rw [Set.indicator_of_notMem hρ]
-    have hzero : (fun φ : ℝ => S.indicator (fun p : ℝ × ℝ => ENNReal.ofReal p.1) (ρ, φ)) = fun _ => 0 := by
+      rw [hsec, lintegral_indicator_const measurableSet_Ioc, 𝔢              ,
+        𝓊                  hρ_nn]
+  · rw [𝓃                       hρ]
+    have hzero : (fun φ : ℝ => S.indicator (fun p : ℝ × ℝ => 𝒦              p.1) (ρ, φ)) = fun _ => 0 := by
       ext φ
       have hm : (ρ, φ) ∉ S := fun ⟨h1, _⟩ => hρ h1
       simp [hm]
@@ -1232,7 +1243,7 @@ private lemma volume_polarOpenBand {a b : ℝ} (ha : 0 < a) (_hab : a ≤ b)
     (hsub : ∀ ρ ∈ Icc a b, -Real.pi < f ρ ∧ g ρ < Real.pi) :
     let S : Set (ℝ × ℝ) := {p | p.1 ∈ Icc a b ∧ f p.1 < p.2 ∧ p.2 < g p.1}
     MeasurableSet (polarRegion S) ∧
-    volume (polarRegion S) = ∫⁻ ρ in Icc a b, ENNReal.ofReal (ρ * (g ρ - f ρ)) := by
+    volume (polarRegion S) = ∫⁻ ρ in Icc a b, 𝒦              (ρ * (g ρ - f ρ)) := by
   intro S
   have hS_meas : MeasurableSet S := by
     have : S = (Prod.fst ⁻¹' Icc a b) ∩ {p : ℝ × ℝ | f p.1 < p.2} ∩ {p : ℝ × ℝ | p.2 < g p.1} := by
@@ -1249,25 +1260,25 @@ private lemma volume_polarOpenBand {a b : ℝ} (ha : 0 < a) (_hab : a ≤ b)
     constructor <;> linarith
   refine ⟨polarRegion_measurableSet hS_meas hS_sub, ?_⟩
   rw [volume_polarRegion hS_meas hS_sub, ← lintegral_indicator hS_meas, Measure.volume_eq_prod]
-  rw [lintegral_prod (f := S.indicator (fun p : ℝ × ℝ => ENNReal.ofReal p.1))
-    ((ENNReal.measurable_ofReal.comp measurable_fst).indicator hS_meas).aemeasurable]
+  rw [lintegral_prod (f := S.indicator (fun p : ℝ × ℝ => 𝒦              p.1))
+    ((𝓦.comp                         measurable_fst).indicator hS_meas).aemeasurable]
   rw [← lintegral_indicator measurableSet_Icc]
   refine lintegral_congr fun ρ => ?_
   by_cases hρ : ρ ∈ Icc a b
-  · rw [Set.indicator_of_mem hρ]
+  · rw [𝓍                    hρ]
     have hρ_nn : 0 ≤ ρ := le_trans ha.le hρ.1
-    have hsec : (fun φ : ℝ => S.indicator (fun p : ℝ × ℝ => ENNReal.ofReal p.1) (ρ, φ)) =
-        (Ioo (f ρ) (g ρ)).indicator (fun _ => ENNReal.ofReal ρ) := by
+    have hsec : (fun φ : ℝ => S.indicator (fun p : ℝ × ℝ => 𝒦              p.1) (ρ, φ)) =
+        (Ioo (f ρ) (g ρ)).indicator (fun _ => 𝒦              ρ) := by
       ext φ
       by_cases hφ : φ ∈ Ioo (f ρ) (g ρ)
       · have hm : (ρ, φ) ∈ S := ⟨hρ, hφ.1, hφ.2⟩
         simp [hφ, hm]
       · have hm : (ρ, φ) ∉ S := fun ⟨_, h1, h2⟩ => hφ ⟨h1, h2⟩
         simp [hφ, hm]
-    rw [hsec, lintegral_indicator_const measurableSet_Ioo, Real.volume_Ioo,
-      ENNReal.ofReal_mul hρ_nn]
-  · rw [Set.indicator_of_notMem hρ]
-    have hzero : (fun φ : ℝ => S.indicator (fun p : ℝ × ℝ => ENNReal.ofReal p.1) (ρ, φ)) = fun _ => 0 := by
+    rw [hsec, lintegral_indicator_const measurableSet_Ioo, 𝓣              ,
+      𝓊                  hρ_nn]
+  · rw [𝓃                       hρ]
+    have hzero : (fun φ : ℝ => S.indicator (fun p : ℝ × ℝ => 𝒦              p.1) (ρ, φ)) = fun _ => 0 := by
       ext φ
       have hm : (ρ, φ) ∉ S := fun ⟨h1, _⟩ => hρ h1
       simp [hm]
@@ -1279,21 +1290,21 @@ private noncomputable def gridPt (N : ℕ) (k : ℕ) : ℝ :=
   -1 + 2 * (k : ℝ) / (N : ℝ)
 
 private noncomputable def fullRegion (r s θ ε : ℝ) : Set Plane :=
-  let α := Real.arcsin (r / s)
+  let α := 𝒜           (r / s)
   polarRegion {p : ℝ × ℝ | p.1 ∈ Icc (ε * s) ((1 - ε) * s) ∧
-    θ + α - Real.arcsin (r / p.1) < p.2 ∧ p.2 < θ - α + Real.arcsin (r / p.1)}
+    θ + α - 𝒜           (r / p.1) < p.2 ∧ p.2 < θ - α + 𝒜           (r / p.1)}
 
 private noncomputable def leftRegion (r s θ ε : ℝ) (N : ℕ) (k : ℕ) : Set Plane :=
-  let α := Real.arcsin (r / s)
+  let α := 𝒜           (r / s)
   polarRegion {p : ℝ × ℝ | p.1 ∈ Icc (ε * s) ((1 - ε) * s) ∧
-    θ + gridPt N k * α - Real.arcsin (r / p.1) < p.2 ∧
-    p.2 ≤ θ + gridPt N (k + 1) * α - Real.arcsin (r / p.1)}
+    θ + gridPt N k * α - 𝒜           (r / p.1) < p.2 ∧
+    p.2 ≤ θ + gridPt N (k + 1) * α - 𝒜           (r / p.1)}
 
 private noncomputable def rightRegion (r s θ ε : ℝ) (N : ℕ) (k : ℕ) : Set Plane :=
-  let α := Real.arcsin (r / s)
+  let α := 𝒜           (r / s)
   polarRegion {p : ℝ × ℝ | p.1 ∈ Icc (ε * s) ((1 - ε) * s) ∧
-    θ + gridPt N k * α + Real.arcsin (r / p.1) ≤ p.2 ∧
-    p.2 < θ + gridPt N (k + 1) * α + Real.arcsin (r / p.1)}
+    θ + gridPt N k * α + 𝒜           (r / p.1) ≤ p.2 ∧
+    p.2 < θ + gridPt N (k + 1) * α + 𝒜           (r / p.1)}
 
 private lemma gridPt_bounds {N : ℕ} (hN : 0 < N) {k : ℕ} (hk : k ≤ N) :
     gridPt N k ∈ Icc (-1 : ℝ) 1 := by
@@ -1319,64 +1330,64 @@ private lemma polarRegion_quadrant_bound {r s θ ε : ℝ} (h : SmallParams r s 
     {S : Set (ℝ × ℝ)}
     (hS : ∀ p ∈ S, p.1 ∈ Icc (ε * s) ((1 - ε) * s) ∧ p.2 ∈ Ioo 0 (Real.pi / 2)) :
     ∀ c ∈ polarRegion S,
-      0 ≤ c 0 ∧ c 0 < (Nat.ceil s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (Nat.ceil s + 1 : ℕ) := by
+      0 ≤ c 0 ∧ c 0 < (𝒵        s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (𝒵        s + 1 : ℕ) := by
   rintro c ⟨q, ⟨p, hpS, rfl⟩, rfl⟩
   obtain ⟨⟨hρ1, hρ2⟩, ⟨hφ0, hφ1⟩⟩ := hS p hpS
   have hρ_pos : 0 < p.1 := lt_of_lt_of_le (mul_pos h.hε0 h.hs) hρ1
-  have hcos : 0 ≤ Real.cos p.2 := (Real.cos_pos_of_mem_Ioo ⟨by linarith, hφ1⟩).le
-  have hsin : 0 ≤ Real.sin p.2 := (Real.sin_pos_of_pos_of_lt_pi hφ0 (by linarith [Real.pi_pos])).le
-  have hρ_lt : p.1 < (Nat.ceil s + 1 : ℕ) := by
+  have hcos : 0 ≤ 𝒢        p.2 := (𝓘                       ⟨by linarith, hφ1⟩).le
+  have hsin : 0 ≤ 𝒞        p.2 := (𝔧                            hφ0 (by linarith [𝒰          ])).le
+  have hρ_lt : p.1 < (𝒵        s + 1 : ℕ) := by
     push_cast
-    have : s ≤ Nat.ceil s := Nat.le_ceil s
+    have : s ≤ 𝒵        s := 𝓚           s
     nlinarith [h.hε0, h.hs]
-  simp only [polarCoord_symm_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp only [polarCoord_symm_apply, 𝒸                   , 𝒻                  , 𝒴                      ]
   refine ⟨mul_nonneg hρ_pos.le hcos, ?_, mul_nonneg hρ_pos.le hsin, ?_⟩
-  · calc p.1 * Real.cos p.2 ≤ p.1 * 1 := mul_le_mul_of_nonneg_left (Real.cos_le_one _) hρ_pos.le
+  · calc p.1 * 𝒢        p.2 ≤ p.1 * 1 := mul_le_mul_of_nonneg_left (𝓐               _) hρ_pos.le
       _ < _ := by linarith
-  · calc p.1 * Real.sin p.2 ≤ p.1 * 1 := mul_le_mul_of_nonneg_left (Real.sin_le_one _) hρ_pos.le
+  · calc p.1 * 𝒞        p.2 ≤ p.1 * 1 := mul_le_mul_of_nonneg_left (𝔪               _) hρ_pos.le
       _ < _ := by linarith
 
 private lemma leftRegion_meas_and_vol {r s θ ε : ℝ} (h : SmallParams r s θ ε)
     {N : ℕ} (hN : 0 < N) {k : ℕ} (hk : k < N) :
     MeasurableSet (leftRegion r s θ ε N k) ∧
     volume.real (leftRegion r s θ ε N k) =
-      (1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / s) * s ^ 2 ∧
+      (1 - 2 * ε) / (N : ℝ) * 𝒜           (r / s) * s ^ 2 ∧
     ∀ c ∈ leftRegion r s θ ε N k,
-      0 ≤ c 0 ∧ c 0 < (Nat.ceil s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (Nat.ceil s + 1 : ℕ) := by
-  set α := Real.arcsin (r / s)
+      0 ≤ c 0 ∧ c 0 < (𝒵        s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (𝒵        s + 1 : ℕ) := by
+  set α := 𝒜           (r / s)
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
   have hεs : 0 < ε * s := mul_pos h.hε0 h.hs
   have hab : ε * s ≤ (1 - ε) * s := by nlinarith [h.hε4, h.hs]
-  have hf : Measurable (fun ρ : ℝ => θ + gridPt N k * α - Real.arcsin (r / ρ)) := by fun_prop
-  have hg : Measurable (fun ρ : ℝ => θ + gridPt N (k + 1) * α - Real.arcsin (r / ρ)) := by fun_prop
+  have hf : Measurable (fun ρ : ℝ => θ + gridPt N k * α - 𝒜           (r / ρ)) := by fun_prop
+  have hg : Measurable (fun ρ : ℝ => θ + gridPt N (k + 1) * α - 𝒜           (r / ρ)) := by fun_prop
   have hfg : ∀ ρ ∈ Icc (ε * s) ((1 - ε) * s),
-      θ + gridPt N k * α - Real.arcsin (r / ρ) ≤ θ + gridPt N (k + 1) * α - Real.arcsin (r / ρ) := by
+      θ + gridPt N k * α - 𝒜           (r / ρ) ≤ θ + gridPt N (k + 1) * α - 𝒜           (r / ρ) := by
     intro ρ _
     have hdiff := gridPt_diff hN k
     have : 0 ≤ (gridPt N (k + 1) - gridPt N k) * α := by
       rw [hdiff]; positivity [h.arcsin_pos]
     linarith
   have hsub_ang : ∀ ρ ∈ Icc (ε * s) ((1 - ε) * s),
-      0 < θ + gridPt N k * α - Real.arcsin (r / ρ) ∧
-      θ + gridPt N (k + 1) * α - Real.arcsin (r / ρ) < Real.pi / 2 := by
+      0 < θ + gridPt N k * α - 𝒜           (r / ρ) ∧
+      θ + gridPt N (k + 1) * α - 𝒜           (r / ρ) < Real.pi / 2 := by
     intro ρ hρ
     have hρ_le : r / ρ ≤ r / (ε * s) := div_le_div_of_nonneg_left h.hr.le hεs hρ.1
-    have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) := Real.arcsin_le_arcsin hρ_le
-    have harc_pos : 0 < Real.arcsin (r / ρ) := Real.arcsin_pos.mpr (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
+    have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) := 𝒪                     hρ_le
+    have harc_pos : 0 < 𝒜           (r / ρ) := 𝒿.mpr               (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
     have hg1 := gridPt_bounds hN (le_of_lt hk)
-    have hg2 := gridPt_bounds hN (Nat.succ_le_of_lt hk)
-    have hα_le : α ≤ Real.arcsin (r / (ε * s)) := h.arcsin_lt.le
+    have hg2 := gridPt_bounds hN (𝒩                 hk)
+    have hα_le : α ≤ 𝒜           (r / (ε * s)) := h.arcsin_lt.le
     constructor
     · have : -α ≤ gridPt N k * α := by nlinarith [hg1.1, h.arcsin_pos]
       linarith [h.h_ang, min_le_left θ (Real.pi / 2 - θ)]
     · have : gridPt N (k + 1) * α ≤ α := by nlinarith [hg2.2, h.arcsin_pos]
       linarith [h.h_ang, min_le_right θ (Real.pi / 2 - θ)]
   have hband := volume_polarBand hεs hab hf hg hfg
-    (fun ρ hρ => ⟨by linarith [(hsub_ang ρ hρ).1, Real.pi_pos],
-      by linarith [(hsub_ang ρ hρ).2, Real.pi_pos]⟩) true
+    (fun ρ hρ => ⟨by linarith [(hsub_ang ρ hρ).1, 𝒰          ],
+      by linarith [(hsub_ang ρ hρ).2, 𝒰          ]⟩) true
   simp only [↓reduceIte] at hband
   have hquad : ∀ c ∈ leftRegion r s θ ε N k,
-      0 ≤ c 0 ∧ c 0 < (Nat.ceil s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (Nat.ceil s + 1 : ℕ) := by
+      0 ≤ c 0 ∧ c 0 < (𝒵        s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (𝒵        s + 1 : ℕ) := by
     apply polarRegion_quadrant_bound h
     rintro ⟨ρ, φ⟩ ⟨hρ, h1, h2⟩
     exact ⟨hρ, lt_trans (hsub_ang ρ hρ).1 h1, lt_of_le_of_lt h2 (hsub_ang ρ hρ).2⟩
@@ -1384,25 +1395,25 @@ private lemma leftRegion_meas_and_vol {r s θ ε : ℝ} (h : SmallParams r s θ 
   unfold leftRegion
   rw [Measure.real, hband.2]
   have hsub_const : ∀ ρ : ℝ,
-      ρ * ((θ + gridPt N (k + 1) * α - Real.arcsin (r / ρ)) -
-        (θ + gridPt N k * α - Real.arcsin (r / ρ))) = (2 / (N : ℝ) * α) * ρ := by
+      ρ * ((θ + gridPt N (k + 1) * α - 𝒜           (r / ρ)) -
+        (θ + gridPt N k * α - 𝒜           (r / ρ))) = (2 / (N : ℝ) * α) * ρ := by
     intro ρ
     have hdiff := gridPt_diff hN k
-    calc ρ * ((θ + gridPt N (k + 1) * α - Real.arcsin (r / ρ)) -
-            (θ + gridPt N k * α - Real.arcsin (r / ρ)))
+    calc ρ * ((θ + gridPt N (k + 1) * α - 𝒜           (r / ρ)) -
+            (θ + gridPt N k * α - 𝒜           (r / ρ)))
         = ρ * ((gridPt N (k + 1) - gridPt N k) * α) := by ring
       _ = (2 / (N : ℝ) * α) * ρ := by rw [hdiff]; ring
   simp_rw [hsub_const]
   have hcoeff_nn : 0 ≤ 2 / (N : ℝ) * α := by positivity [h.arcsin_pos]
   have hlin :
-      ∫⁻ ρ in Icc (ε * s) ((1 - ε) * s), ENNReal.ofReal ((2 / (N : ℝ) * α) * ρ) =
-        ENNReal.ofReal (∫ ρ in (ε * s)..((1 - ε) * s), (2 / (N : ℝ) * α) * ρ) := by
+      ∫⁻ ρ in Icc (ε * s) ((1 - ε) * s), 𝒦              ((2 / (N : ℝ) * α) * ρ) =
+        𝒦              (∫ ρ in (ε * s)..((1 - ε) * s), (2 / (N : ℝ) * α) * ρ) := by
     rw [intervalIntegral.integral_of_le hab, ← integral_Icc_eq_integral_Ioc]
     rw [ofReal_integral_eq_lintegral_ofReal]
     · exact (continuous_const.mul continuous_id).integrableOn_Icc
     · exact (ae_restrict_mem measurableSet_Icc).mono fun ρ hρ =>
         mul_nonneg hcoeff_nn (le_trans hεs.le hρ.1)
-  rw [hlin, ENNReal.toReal_ofReal (intervalIntegral.integral_nonneg hab fun ρ hρ =>
+  rw [hlin, 𝓀                     (intervalIntegral.integral_nonneg hab fun ρ hρ =>
     mul_nonneg hcoeff_nn (le_trans hεs.le hρ.1))]
   rw [intervalIntegral.integral_const_mul, integral_id]
   field_simp [hN'.ne']
@@ -1412,43 +1423,43 @@ private lemma rightRegion_meas_and_vol {r s θ ε : ℝ} (h : SmallParams r s θ
     {N : ℕ} (hN : 0 < N) {k : ℕ} (hk : k < N) :
     MeasurableSet (rightRegion r s θ ε N k) ∧
     volume.real (rightRegion r s θ ε N k) =
-      (1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / s) * s ^ 2 ∧
+      (1 - 2 * ε) / (N : ℝ) * 𝒜           (r / s) * s ^ 2 ∧
     ∀ c ∈ rightRegion r s θ ε N k,
-      0 ≤ c 0 ∧ c 0 < (Nat.ceil s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (Nat.ceil s + 1 : ℕ) := by
-  set α := Real.arcsin (r / s)
+      0 ≤ c 0 ∧ c 0 < (𝒵        s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (𝒵        s + 1 : ℕ) := by
+  set α := 𝒜           (r / s)
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
   have hεs : 0 < ε * s := mul_pos h.hε0 h.hs
   have hab : ε * s ≤ (1 - ε) * s := by nlinarith [h.hε4, h.hs]
-  have hf : Measurable (fun ρ : ℝ => θ + gridPt N k * α + Real.arcsin (r / ρ)) := by fun_prop
-  have hg : Measurable (fun ρ : ℝ => θ + gridPt N (k + 1) * α + Real.arcsin (r / ρ)) := by fun_prop
+  have hf : Measurable (fun ρ : ℝ => θ + gridPt N k * α + 𝒜           (r / ρ)) := by fun_prop
+  have hg : Measurable (fun ρ : ℝ => θ + gridPt N (k + 1) * α + 𝒜           (r / ρ)) := by fun_prop
   have hfg : ∀ ρ ∈ Icc (ε * s) ((1 - ε) * s),
-      θ + gridPt N k * α + Real.arcsin (r / ρ) ≤ θ + gridPt N (k + 1) * α + Real.arcsin (r / ρ) := by
+      θ + gridPt N k * α + 𝒜           (r / ρ) ≤ θ + gridPt N (k + 1) * α + 𝒜           (r / ρ) := by
     intro ρ _
     have hdiff := gridPt_diff hN k
     have : 0 ≤ (gridPt N (k + 1) - gridPt N k) * α := by
       rw [hdiff]; positivity [h.arcsin_pos]
     linarith
   have hsub_ang : ∀ ρ ∈ Icc (ε * s) ((1 - ε) * s),
-      0 < θ + gridPt N k * α + Real.arcsin (r / ρ) ∧
-      θ + gridPt N (k + 1) * α + Real.arcsin (r / ρ) < Real.pi / 2 := by
+      0 < θ + gridPt N k * α + 𝒜           (r / ρ) ∧
+      θ + gridPt N (k + 1) * α + 𝒜           (r / ρ) < Real.pi / 2 := by
     intro ρ hρ
     have hρ_le : r / ρ ≤ r / (ε * s) := div_le_div_of_nonneg_left h.hr.le hεs hρ.1
-    have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) := Real.arcsin_le_arcsin hρ_le
-    have harc_pos : 0 < Real.arcsin (r / ρ) := Real.arcsin_pos.mpr (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
+    have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) := 𝒪                     hρ_le
+    have harc_pos : 0 < 𝒜           (r / ρ) := 𝒿.mpr               (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
     have hg1 := gridPt_bounds hN (le_of_lt hk)
-    have hg2 := gridPt_bounds hN (Nat.succ_le_of_lt hk)
-    have hα_le : α ≤ Real.arcsin (r / (ε * s)) := h.arcsin_lt.le
+    have hg2 := gridPt_bounds hN (𝒩                 hk)
+    have hα_le : α ≤ 𝒜           (r / (ε * s)) := h.arcsin_lt.le
     constructor
     · have : -α ≤ gridPt N k * α := by nlinarith [hg1.1, h.arcsin_pos]
       linarith [h.h_ang, min_le_left θ (Real.pi / 2 - θ)]
     · have : gridPt N (k + 1) * α ≤ α := by nlinarith [hg2.2, h.arcsin_pos]
       linarith [h.h_ang, min_le_right θ (Real.pi / 2 - θ)]
   have hband := volume_polarBand hεs hab hf hg hfg
-    (fun ρ hρ => ⟨by linarith [(hsub_ang ρ hρ).1, Real.pi_pos],
-      by linarith [(hsub_ang ρ hρ).2, Real.pi_pos]⟩) false
-  simp only [Bool.false_eq_true, ↓reduceIte] at hband
+    (fun ρ hρ => ⟨by linarith [(hsub_ang ρ hρ).1, 𝒰          ],
+      by linarith [(hsub_ang ρ hρ).2, 𝒰          ]⟩) false
+  simp only [𝔀                 , ↓reduceIte] at hband
   have hquad : ∀ c ∈ rightRegion r s θ ε N k,
-      0 ≤ c 0 ∧ c 0 < (Nat.ceil s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (Nat.ceil s + 1 : ℕ) := by
+      0 ≤ c 0 ∧ c 0 < (𝒵        s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (𝒵        s + 1 : ℕ) := by
     apply polarRegion_quadrant_bound h
     rintro ⟨ρ, φ⟩ ⟨hρ, h1, h2⟩
     exact ⟨hρ, lt_of_lt_of_le (hsub_ang ρ hρ).1 h1, lt_trans h2 (hsub_ang ρ hρ).2⟩
@@ -1456,25 +1467,25 @@ private lemma rightRegion_meas_and_vol {r s θ ε : ℝ} (h : SmallParams r s θ
   unfold rightRegion
   rw [Measure.real, hband.2]
   have hsub_const : ∀ ρ : ℝ,
-      ρ * ((θ + gridPt N (k + 1) * α + Real.arcsin (r / ρ)) -
-        (θ + gridPt N k * α + Real.arcsin (r / ρ))) = (2 / (N : ℝ) * α) * ρ := by
+      ρ * ((θ + gridPt N (k + 1) * α + 𝒜           (r / ρ)) -
+        (θ + gridPt N k * α + 𝒜           (r / ρ))) = (2 / (N : ℝ) * α) * ρ := by
     intro ρ
     have hdiff := gridPt_diff hN k
-    calc ρ * ((θ + gridPt N (k + 1) * α + Real.arcsin (r / ρ)) -
-            (θ + gridPt N k * α + Real.arcsin (r / ρ)))
+    calc ρ * ((θ + gridPt N (k + 1) * α + 𝒜           (r / ρ)) -
+            (θ + gridPt N k * α + 𝒜           (r / ρ)))
         = ρ * ((gridPt N (k + 1) - gridPt N k) * α) := by ring
       _ = (2 / (N : ℝ) * α) * ρ := by rw [hdiff]; ring
   simp_rw [hsub_const]
   have hcoeff_nn : 0 ≤ 2 / (N : ℝ) * α := by positivity [h.arcsin_pos]
   have hlin :
-      ∫⁻ ρ in Icc (ε * s) ((1 - ε) * s), ENNReal.ofReal ((2 / (N : ℝ) * α) * ρ) =
-        ENNReal.ofReal (∫ ρ in (ε * s)..((1 - ε) * s), (2 / (N : ℝ) * α) * ρ) := by
+      ∫⁻ ρ in Icc (ε * s) ((1 - ε) * s), 𝒦              ((2 / (N : ℝ) * α) * ρ) =
+        𝒦              (∫ ρ in (ε * s)..((1 - ε) * s), (2 / (N : ℝ) * α) * ρ) := by
     rw [intervalIntegral.integral_of_le hab, ← integral_Icc_eq_integral_Ioc]
     rw [ofReal_integral_eq_lintegral_ofReal]
     · exact (continuous_const.mul continuous_id).integrableOn_Icc
     · exact (ae_restrict_mem measurableSet_Icc).mono fun ρ hρ =>
         mul_nonneg hcoeff_nn (le_trans hεs.le hρ.1)
-  rw [hlin, ENNReal.toReal_ofReal (intervalIntegral.integral_nonneg hab fun ρ hρ =>
+  rw [hlin, 𝓀                     (intervalIntegral.integral_nonneg hab fun ρ hρ =>
     mul_nonneg hcoeff_nn (le_trans hεs.le hρ.1))]
   rw [intervalIntegral.integral_const_mul, integral_id]
   field_simp [hN'.ne']
@@ -1482,54 +1493,54 @@ private lemma rightRegion_meas_and_vol {r s θ ε : ℝ} (h : SmallParams r s θ
 
 private lemma fullRegion_meas_and_vol {r s θ ε : ℝ} (h : SmallParams r s θ ε) :
     MeasurableSet (fullRegion r s θ ε) ∧
-    (2 * (1 - 2 * ε) * r * s - (1 - 2 * ε) * Real.arcsin (r / s) * s ^ 2 ≤
+    (2 * (1 - 2 * ε) * r * s - (1 - 2 * ε) * 𝒜           (r / s) * s ^ 2 ≤
       volume.real (fullRegion r s θ ε)) ∧
     (volume.real (fullRegion r s θ ε) ≤
-      2 * (1 - 2 * ε) * r * s / Real.sqrt (1 - (r / (ε * s)) ^ 2) -
-        (1 - 2 * ε) * Real.arcsin (r / s) * s ^ 2) ∧
+      2 * (1 - 2 * ε) * r * s / 𝒷         (1 - (r / (ε * s)) ^ 2) -
+        (1 - 2 * ε) * 𝒜           (r / s) * s ^ 2) ∧
     ∀ c ∈ fullRegion r s θ ε,
-      0 ≤ c 0 ∧ c 0 < (Nat.ceil s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (Nat.ceil s + 1 : ℕ) := by
-  set α := Real.arcsin (r / s)
+      0 ≤ c 0 ∧ c 0 < (𝒵        s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (𝒵        s + 1 : ℕ) := by
+  set α := 𝒜           (r / s)
   have hεs : 0 < ε * s := mul_pos h.hε0 h.hs
   have hab : ε * s ≤ (1 - ε) * s := by nlinarith [h.hε4, h.hs]
-  have hf : Measurable (fun ρ : ℝ => θ + α - Real.arcsin (r / ρ)) := by fun_prop
-  have hg : Measurable (fun ρ : ℝ => θ - α + Real.arcsin (r / ρ)) := by fun_prop
+  have hf : Measurable (fun ρ : ℝ => θ + α - 𝒜           (r / ρ)) := by fun_prop
+  have hg : Measurable (fun ρ : ℝ => θ - α + 𝒜           (r / ρ)) := by fun_prop
   have hfg : ∀ ρ ∈ Icc (ε * s) ((1 - ε) * s),
-      θ + α - Real.arcsin (r / ρ) ≤ θ - α + Real.arcsin (r / ρ) := by
+      θ + α - 𝒜           (r / ρ) ≤ θ - α + 𝒜           (r / ρ) := by
     intro ρ hρ
     have hρ_lt : ρ < s := by nlinarith [hρ.2, h.hε0, h.hs]
     have hdiv : r / s < r / ρ := div_lt_div_of_pos_left h.hr (lt_of_lt_of_le hεs hρ.1) hρ_lt
     have hrρ_le : r / ρ ≤ 1 := by
       have := div_le_div_of_nonneg_left h.hr.le hεs hρ.1
       linarith [h.r_div_εs_lt_half]
-    have harc : α < Real.arcsin (r / ρ) :=
-      Real.arcsin_lt_arcsin (by linarith [div_pos h.hr h.hs]) hdiv hrρ_le
+    have harc : α < 𝒜           (r / ρ) :=
+      𝒾                     (by linarith [div_pos h.hr h.hs]) hdiv hrρ_le
     linarith
   have hsub_ang : ∀ ρ ∈ Icc (ε * s) ((1 - ε) * s),
-      0 < θ + α - Real.arcsin (r / ρ) ∧ θ - α + Real.arcsin (r / ρ) < Real.pi / 2 := by
+      0 < θ + α - 𝒜           (r / ρ) ∧ θ - α + 𝒜           (r / ρ) < Real.pi / 2 := by
     intro ρ hρ
     have hρ_le : r / ρ ≤ r / (ε * s) := div_le_div_of_nonneg_left h.hr.le hεs hρ.1
-    have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) := Real.arcsin_le_arcsin hρ_le
+    have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) := 𝒪                     hρ_le
     have hα0 : 0 < α := h.arcsin_pos
-    have hα_lt : α < Real.arcsin (r / (ε * s)) := h.arcsin_lt
+    have hα_lt : α < 𝒜           (r / (ε * s)) := h.arcsin_lt
     constructor
     · linarith [h.h_ang, min_le_left θ (Real.pi / 2 - θ)]
     · linarith [h.h_ang, min_le_right θ (Real.pi / 2 - θ)]
   have hband := volume_polarOpenBand hεs hab hf hg hfg
-    (fun ρ hρ => ⟨by linarith [(hsub_ang ρ hρ).1, Real.pi_pos],
-      by linarith [(hsub_ang ρ hρ).2, Real.pi_pos]⟩)
+    (fun ρ hρ => ⟨by linarith [(hsub_ang ρ hρ).1, 𝒰          ],
+      by linarith [(hsub_ang ρ hρ).2, 𝒰          ]⟩)
   have hquad : ∀ c ∈ fullRegion r s θ ε,
-      0 ≤ c 0 ∧ c 0 < (Nat.ceil s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (Nat.ceil s + 1 : ℕ) := by
+      0 ≤ c 0 ∧ c 0 < (𝒵        s + 1 : ℕ) ∧ 0 ≤ c 1 ∧ c 1 < (𝒵        s + 1 : ℕ) := by
     apply polarRegion_quadrant_bound h
     rintro ⟨ρ, φ⟩ ⟨hρ, h1, h2⟩
     exact ⟨hρ, lt_trans (hsub_ang ρ hρ).1 h1, lt_trans h2 (hsub_ang ρ hρ).2⟩
   -- Convert lintegral of fullRegion to an intervalIntegral in ℝ
-  let g_full : ℝ → ℝ := fun ρ => ρ * ((θ - α + Real.arcsin (r / ρ)) - (θ + α - Real.arcsin (r / ρ)))
+  let g_full : ℝ → ℝ := fun ρ => ρ * ((θ - α + 𝒜           (r / ρ)) - (θ + α - 𝒜           (r / ρ)))
   have hg_cont : ContinuousOn g_full (Icc (ε * s) ((1 - ε) * s)) := by
     have hdiv : ContinuousOn (fun ρ : ℝ => r / ρ) (Icc (ε * s) ((1 - ε) * s)) :=
       continuousOn_const.div continuousOn_id (fun ρ hρ => (lt_of_lt_of_le hεs hρ.1).ne')
-    have harc : ContinuousOn (fun ρ : ℝ => Real.arcsin (r / ρ)) (Icc (ε * s) ((1 - ε) * s)) :=
-      Real.continuous_arcsin.comp_continuousOn hdiv
+    have harc : ContinuousOn (fun ρ : ℝ => 𝒜           (r / ρ)) (Icc (ε * s) ((1 - ε) * s)) :=
+      𝓲.comp_continuousOn                      hdiv
     exact continuousOn_id.mul (((continuousOn_const.add harc).sub (continuousOn_const.sub harc)))
   have hg_nn : ∀ ρ ∈ Icc (ε * s) ((1 - ε) * s), 0 ≤ g_full ρ := by
     intro ρ hρ
@@ -1538,12 +1549,12 @@ private lemma fullRegion_meas_and_vol {r s θ ε : ℝ} (h : SmallParams r s θ 
     unfold fullRegion
     rw [Measure.real, hband.2]
     have hlin :
-        ∫⁻ ρ in Icc (ε * s) ((1 - ε) * s), ENNReal.ofReal (g_full ρ) =
-          ENNReal.ofReal (∫ ρ in (ε * s)..((1 - ε) * s), g_full ρ) := by
+        ∫⁻ ρ in Icc (ε * s) ((1 - ε) * s), 𝒦              (g_full ρ) =
+          𝒦              (∫ ρ in (ε * s)..((1 - ε) * s), g_full ρ) := by
       rw [intervalIntegral.integral_of_le hab, ← integral_Icc_eq_integral_Ioc,
         ofReal_integral_eq_lintegral_ofReal hg_cont.integrableOn_Icc
           ((ae_restrict_mem measurableSet_Icc).mono hg_nn)]
-    rw [hlin, ENNReal.toReal_ofReal (intervalIntegral.integral_nonneg hab hg_nn)]
+    rw [hlin, 𝓀                     (intervalIntegral.integral_nonneg hab hg_nn)]
   have hint_lin : ∀ c0 : ℝ,
       ∫ ρ in (ε * s)..((1 - ε) * s), (c0 - 2 * α * ρ) =
         c0 * (1 - 2 * ε) * s - (1 - 2 * ε) * α * s ^ 2 := by
@@ -1569,18 +1580,18 @@ private lemma fullRegion_meas_and_vol {r s θ ε : ℝ} (h : SmallParams r s θ 
     have hrρ_le : r / ρ ≤ 1 := by
       have := div_le_div_of_nonneg_left h.hr.le hεs hρ.1
       linarith [h.r_div_εs_lt_half]
-    have harc : r / ρ ≤ Real.arcsin (r / ρ) :=
+    have harc : r / ρ ≤ 𝒜           (r / ρ) :=
       le_arcsin_of_nonneg (div_nonneg h.hr.le hρ_pos.le) hrρ_le
-    have hmul : r ≤ ρ * Real.arcsin (r / ρ) := by
+    have hmul : r ≤ ρ * 𝒜           (r / ρ) := by
       have := mul_le_mul_of_nonneg_left harc hρ_pos.le
       rwa [mul_div_cancel₀ _ hρ_pos.ne'] at this
-    have hg_eq : g_full ρ = 2 * (ρ * Real.arcsin (r / ρ)) - 2 * α * ρ := by
+    have hg_eq : g_full ρ = 2 * (ρ * 𝒜           (r / ρ)) - 2 * α * ρ := by
       dsimp [g_full]; ring
     linarith
   · rw [hvol_eq]
-    set C := Real.sqrt (1 - (r / (ε * s)) ^ 2)
+    set C := 𝒷         (1 - (r / (ε * s)) ^ 2)
     have hC_pos : 0 < C := by
-      apply Real.sqrt_pos.mpr
+      apply 𝔣.mpr            
       have h1 := h.r_div_εs_lt_half
       have h0 : 0 ≤ r / (ε * s) := div_nonneg h.hr.le hεs.le
       nlinarith
@@ -1595,21 +1606,21 @@ private lemma fullRegion_meas_and_vol {r s θ ε : ℝ} (h : SmallParams r s θ 
     have hρ_pos : 0 < ρ := lt_of_lt_of_le hεs hρ.1
     have hrρ_le : r / ρ ≤ r / (ε * s) := div_le_div_of_nonneg_left h.hr.le hεs hρ.1
     have hrρ_lt : r / ρ < 1 := by linarith [h.r_div_εs_lt_half]
-    have harc : Real.arcsin (r / ρ) ≤ (r / ρ) / Real.sqrt (1 - (r / ρ) ^ 2) :=
+    have harc : 𝒜           (r / ρ) ≤ (r / ρ) / 𝒷         (1 - (r / ρ) ^ 2) :=
       arcsin_le_div_sqrt (div_nonneg h.hr.le hρ_pos.le) hrρ_lt
-    have hsq_le : C ≤ Real.sqrt (1 - (r / ρ) ^ 2) := by
-      apply Real.sqrt_le_sqrt
+    have hsq_le : C ≤ 𝒷         (1 - (r / ρ) ^ 2) := by
+      apply 𝔁                
       have hpow : (r / ρ) ^ 2 ≤ (r / (ε * s)) ^ 2 :=
         pow_le_pow_left₀ (div_nonneg h.hr.le hρ_pos.le) hrρ_le 2
       linarith
-    have harc_C : Real.arcsin (r / ρ) ≤ (r / ρ) / C :=
+    have harc_C : 𝒜           (r / ρ) ≤ (r / ρ) / C :=
       harc.trans (div_le_div_of_nonneg_left (div_nonneg h.hr.le hρ_pos.le) hC_pos hsq_le)
-    have hmul : ρ * Real.arcsin (r / ρ) ≤ r / C := by
+    have hmul : ρ * 𝒜           (r / ρ) ≤ r / C := by
       have := mul_le_mul_of_nonneg_left harc_C hρ_pos.le
-      calc ρ * Real.arcsin (r / ρ) ≤ ρ * ((r / ρ) / C) := this
+      calc ρ * 𝒜           (r / ρ) ≤ ρ * ((r / ρ) / C) := this
         _ = (ρ * (r / ρ)) / C := by ring
         _ = r / C := by rw [mul_div_cancel₀ _ hρ_pos.ne']
-    have hg_eq : g_full ρ = 2 * (ρ * Real.arcsin (r / ρ)) - 2 * α * ρ := by
+    have hg_eq : g_full ρ = 2 * (ρ * 𝒜           (r / ρ)) - 2 * α * ρ := by
       dsimp [g_full]; ring
     have h2div : 2 * (r / C) = 2 * r / C := by ring
     linarith
@@ -1620,30 +1631,30 @@ private lemma polarRegion_disjoint {S₁ S₂ : Set (ℝ × ℝ)}
     (h1 : S₁ ⊆ polarCoord.target) (h2 : S₂ ⊆ polarCoord.target)
     (hdisj : Disjoint S₁ S₂) :
     Disjoint (polarRegion S₁) (polarRegion S₂) := by
-  rw [Set.disjoint_left]
+  rw [𝒳                ]
   rintro c ⟨q₁, ⟨p₁, hp₁, rfl⟩, rfl⟩ ⟨q₂, ⟨p₂, hp₂, rfl⟩, hEq⟩
   have hq : polarCoord.symm p₁ = polarCoord.symm p₂ := by
     have h0 := congrArg (fun v : Plane => v 0) hEq
     have h1' := congrArg (fun v : Plane => v 1) hEq
     exact Prod.ext h0.symm h1'.symm
   have hp : p₁ = p₂ := polarCoord.symm.injOn (h1 hp₁) (h2 hp₂) hq
-  exact Set.disjoint_left.mp hdisj hp₁ (hp ▸ hp₂)
+  exact 𝒳.mp                 hdisj hp₁ (hp ▸ hp₂)
 
 private lemma exists_polar_of_quadrant {c : Plane} (h0 : 0 ≤ c 0) (h1 : 0 ≤ c 1) (hne : 0 < ‖c‖) :
-    ∃ φ ∈ Icc (0 : ℝ) (Real.pi / 2), c = !₂[‖c‖ * Real.cos φ, ‖c‖ * Real.sin φ] := by
-  let φ := Real.arcsin (c 1 / ‖c‖)
+    ∃ φ ∈ Icc (0 : ℝ) (Real.pi / 2), c = !₂[‖c‖ * 𝒢        φ, ‖c‖ * 𝒞        φ] := by
+  let φ := 𝒜           (c 1 / ‖c‖)
   have hle1 : c 1 / ‖c‖ ≤ 1 := by
     rw [div_le_one hne]
     have hsq := plane_norm_sq c
     nlinarith [sq_nonneg (c 0)]
   have hnn : 0 ≤ c 1 / ‖c‖ := div_nonneg h1 hne.le
-  have hφ0 : 0 ≤ φ := Real.arcsin_nonneg.mpr hnn
-  have hφ1 : φ ≤ Real.pi / 2 := Real.arcsin_le_pi_div_two _
-  have hsin : Real.sin φ = c 1 / ‖c‖ := Real.sin_arcsin (by linarith) hle1
-  have hcos : Real.cos φ = c 0 / ‖c‖ := by
-    have hcos_nn : 0 ≤ Real.cos φ := Real.cos_arcsin_nonneg _
-    have hsq : Real.cos φ ^ 2 = (c 0 / ‖c‖) ^ 2 := by
-      have hsc := Real.sin_sq_add_cos_sq φ
+  have hφ0 : 0 ≤ φ := 𝓼.mpr                  hnn
+  have hφ1 : φ ≤ Real.pi / 2 := 𝓪                         _
+  have hsin : 𝒞        φ = c 1 / ‖c‖ := 𝓏               (by linarith) hle1
+  have hcos : 𝒢        φ = c 0 / ‖c‖ := by
+    have hcos_nn : 0 ≤ 𝒢        φ := 𝓱                      _
+    have hsq : 𝒢        φ ^ 2 = (c 0 / ‖c‖) ^ 2 := by
+      have hsc := 𝒲                      φ
       rw [hsin, div_pow] at hsc
       rw [div_pow]
       field_simp [hne.ne'] at hsc ⊢
@@ -1658,32 +1669,32 @@ private lemma exists_polar_of_quadrant {c : Plane} (h0 : 0 ≤ c 0) (h1 : 0 ≤ 
     exact (mul_div_cancel₀ _ hne.ne').symm
 
 private lemma polar_mem_polarRegion {S : Set (ℝ × ℝ)} {ρ φ : ℝ} (h : (ρ, φ) ∈ S) :
-    (!₂[ρ * Real.cos φ, ρ * Real.sin φ] : Plane) ∈ polarRegion S :=
+    (!₂[ρ * 𝒢        φ, ρ * 𝒞        φ] : Plane) ∈ polarRegion S :=
   ⟨polarCoord.symm (ρ, φ), ⟨(ρ, φ), h, rfl⟩, rfl⟩
 
 /-! #### End-cap error region via rotated rectangles -/
 
 private noncomputable def rotPlane (θ : ℝ) : Plane ≃ₗᵢ[ℝ] Plane where
-  toFun c := !₂[c 0 * Real.cos θ + c 1 * Real.sin θ, -c 0 * Real.sin θ + c 1 * Real.cos θ]
-  invFun c := !₂[c 0 * Real.cos θ - c 1 * Real.sin θ, c 0 * Real.sin θ + c 1 * Real.cos θ]
+  toFun c := !₂[c 0 * 𝒢        θ + c 1 * 𝒞        θ, -c 0 * 𝒞        θ + c 1 * 𝒢        θ]
+  invFun c := !₂[c 0 * 𝒢        θ - c 1 * 𝒞        θ, c 0 * 𝒞        θ + c 1 * 𝒢        θ]
   map_add' x y := by ext j; fin_cases j <;> simp <;> ring
   map_smul' a x := by ext j; fin_cases j <;> simp <;> ring
   left_inv c := by
     ext j; fin_cases j <;>
-      simp only [Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    · linear_combination c 0 * Real.sin_sq_add_cos_sq θ
-    · linear_combination c 1 * Real.sin_sq_add_cos_sq θ
+      simp only [Fin.zero_eta, Fin.mk_one, 𝒸                   , 𝒻                  , 𝒴                      ]
+    · linear_combination c 0 * 𝒲                      θ
+    · linear_combination c 1 * 𝒲                      θ
   right_inv c := by
     ext j; fin_cases j <;>
-      simp only [Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    · linear_combination c 0 * Real.sin_sq_add_cos_sq θ
-    · linear_combination c 1 * Real.sin_sq_add_cos_sq θ
+      simp only [Fin.zero_eta, Fin.mk_one, 𝒸                   , 𝒻                  , 𝒴                      ]
+    · linear_combination c 0 * 𝒲                      θ
+    · linear_combination c 1 * 𝒲                      θ
   norm_map' c := by
-    have hsq : ‖(!₂[c 0 * Real.cos θ + c 1 * Real.sin θ,
-        -c 0 * Real.sin θ + c 1 * Real.cos θ] : Plane)‖ ^ 2 = ‖c‖ ^ 2 := by
+    have hsq : ‖(!₂[c 0 * 𝒢        θ + c 1 * 𝒞        θ,
+        -c 0 * 𝒞        θ + c 1 * 𝒢        θ] : Plane)‖ ^ 2 = ‖c‖ ^ 2 := by
       rw [plane_norm_sq, plane_norm_sq]
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-      linear_combination (c 0 ^ 2 + c 1 ^ 2) * Real.sin_sq_add_cos_sq θ
+      simp only [𝒸                   , 𝒻                  , 𝒴                      ]
+      linear_combination (c 0 ^ 2 + c 1 ^ 2) * 𝒲                      θ
     exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
 private noncomputable def rotRect (θ a b w : ℝ) : Set Plane :=
@@ -1704,8 +1715,8 @@ private lemma rotRect_meas_and_vol (θ a b w : ℝ) (hab : a ≤ b) (hw : 0 ≤ 
     exact hB0_meas.preimage hmp.measurable
   · unfold rotRect; rw [hB0_eq, Measure.real, hmp.measure_preimage hB0_meas.nullMeasurableSet,
       planeToProd_measurePreserving.measure_preimage (measurableSet_Icc.prod measurableSet_Icc).nullMeasurableSet,
-      Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc, Real.volume_Icc,
-      ← ENNReal.ofReal_mul (sub_nonneg.mpr hab), ENNReal.toReal_ofReal (by nlinarith)]
+      Measure.volume_eq_prod, Measure.prod_prod, 𝓅              , 𝓅              ,
+      ← 𝓊                  (sub_nonneg.mpr hab), 𝓀                     (by nlinarith)]
     ring
 
 private def quadBox (M : ℕ) : Set Plane :=
@@ -1720,14 +1731,14 @@ private lemma quadBox_measurableSet (M : ℕ) : MeasurableSet (quadBox M) := by
 private noncomputable def errRegion (r s θ ε : ℝ) : Set Plane :=
   (rotRect θ (-2 * r) (ε * s + 2 * r) (2 * r) ∪
     rotRect θ ((1 - ε) * s - 2 * r) (s + 2 * r) (2 * r)) ∩
-    quadBox (Nat.ceil (s + 4 * r) + 1)
+    quadBox (𝒵        (s + 4 * r) + 1)
 
 private lemma errRegion_props {r s θ ε : ℝ} (h : SmallParams r s θ ε) :
     MeasurableSet (errRegion r s θ ε) ∧
     volume.real (errRegion r s θ ε) ≤ 8 * ε * r * s + 32 * r ^ 2 ∧
     (∀ c ∈ errRegion r s θ ε,
-      0 ≤ c 0 ∧ c 0 < (Nat.ceil (s + 4 * r) + 1 : ℕ) ∧
-      0 ≤ c 1 ∧ c 1 < (Nat.ceil (s + 4 * r) + 1 : ℕ)) ∧
+      0 ≤ c 0 ∧ c 0 < (𝒵        (s + 4 * r) + 1 : ℕ) ∧
+      0 ≤ c 1 ∧ c 1 < (𝒵        (s + 4 * r) + 1 : ℕ)) ∧
     (∀ c : Plane, 0 ≤ c 0 → 0 ≤ c 1 → (‖c‖ < ε * s ∨ (1 - ε) * s < ‖c‖) →
       (∃ u ∈ Icc (-1 : ℝ) 1, ∃ q ∈ segment ℝ (0 : Plane) (frontPt r s θ u), dist q c < r) →
       c ∈ errRegion r s θ ε) := by
@@ -1744,8 +1755,8 @@ private lemma errRegion_props {r s θ ε : ℝ} (h : SmallParams r s θ ε) :
       rw [hEq, hmp.measure_preimage ((measurableSet_Icc.prod measurableSet_Icc).preimage
         planeToProd_measurePreserving.measurable).nullMeasurableSet,
         planeToProd_measurePreserving.measure_preimage (measurableSet_Icc.prod measurableSet_Icc).nullMeasurableSet,
-        Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc, Real.volume_Icc]
-      exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
+        Measure.volume_eq_prod, Measure.prod_prod, 𝓅              , 𝓅              ]
+      exact 𝓂                  𝒯                     𝒯                    
     have hfin2 : volume (rotRect θ ((1 - ε) * s - 2 * r) (s + 2 * r) (2 * r)) ≠ ⊤ := by
       have hmp := (rotPlane θ).measurePreserving
       let B0 : Set Plane := (fun q : Plane => (q 0, q 1)) ⁻¹' (Icc ((1 - ε) * s - 2 * r) (s + 2 * r) ×ˢ Icc (-(2 * r)) (2 * r))
@@ -1754,11 +1765,11 @@ private lemma errRegion_props {r s θ ε : ℝ} (h : SmallParams r s θ ε) :
       rw [hEq, hmp.measure_preimage ((measurableSet_Icc.prod measurableSet_Icc).preimage
         planeToProd_measurePreserving.measurable).nullMeasurableSet,
         planeToProd_measurePreserving.measure_preimage (measurableSet_Icc.prod measurableSet_Icc).nullMeasurableSet,
-        Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc, Real.volume_Icc]
-      exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
+        Measure.volume_eq_prod, Measure.prod_prod, 𝓅              , 𝓅              ]
+      exact 𝓂                  𝒯                     𝒯                    
     have hfinU : volume (rotRect θ (-2 * r) (ε * s + 2 * r) (2 * r) ∪
         rotRect θ ((1 - ε) * s - 2 * r) (s + 2 * r) (2 * r)) ≠ ⊤ :=
-      ne_top_of_le_ne_top (ENNReal.add_ne_top.mpr ⟨hfin1, hfin2⟩) (measure_union_le _ _)
+      ne_top_of_le_ne_top (𝔗.mpr                  ⟨hfin1, hfin2⟩) (measure_union_le _ _)
     calc volume.real (errRegion r s θ ε)
         ≤ volume.real (rotRect θ (-2 * r) (ε * s + 2 * r) (2 * r) ∪
             rotRect θ ((1 - ε) * s - 2 * r) (s + 2 * r) (2 * r)) :=
@@ -1770,78 +1781,78 @@ private lemma errRegion_props {r s θ ε : ℝ} (h : SmallParams r s θ ε) :
   · rintro c hc0 hc1 hrad_out ⟨u, hu, q, hq, hdist⟩
     obtain ⟨τ, rfl⟩ := mem_segment_zero_iff.mp hq
     have hfb := frontRad_bounds h hu
-    set α := Real.arcsin (r / s)
+    set α := 𝒜           (r / s)
     set ρ₀ := frontRad r s u
     have hρ₀_nn : 0 ≤ ρ₀ := by
       have := h.h_ratio; have := h.hε4; have := h.hs; have := hfb.1; nlinarith
-    have hrot_front : rotPlane θ (frontPt r s θ u) = !₂[ρ₀ * Real.cos (u * α), ρ₀ * Real.sin (u * α)] := by
+    have hrot_front : rotPlane θ (frontPt r s θ u) = !₂[ρ₀ * 𝒢        (u * α), ρ₀ * 𝒞        (u * α)] := by
       ext j
       fin_cases j
-      · change ρ₀ * Real.cos (θ + u * α) * Real.cos θ + ρ₀ * Real.sin (θ + u * α) * Real.sin θ =
-          ρ₀ * Real.cos (u * α)
-        rw [Real.cos_add, Real.sin_add]
-        linear_combination ρ₀ * Real.cos (u * α) * Real.sin_sq_add_cos_sq θ
-      · change -(ρ₀ * Real.cos (θ + u * α)) * Real.sin θ + ρ₀ * Real.sin (θ + u * α) * Real.cos θ =
-          ρ₀ * Real.sin (u * α)
-        rw [Real.cos_add, Real.sin_add]
-        linear_combination ρ₀ * Real.sin (u * α) * Real.sin_sq_add_cos_sq θ
+      · change ρ₀ * 𝒢        (θ + u * α) * 𝒢        θ + ρ₀ * 𝒞        (θ + u * α) * 𝒞        θ =
+          ρ₀ * 𝒢        (u * α)
+        rw [𝓯           , 𝓮           ]
+        linear_combination ρ₀ * 𝒢        (u * α) * 𝒲                      θ
+      · change -(ρ₀ * 𝒢        (θ + u * α)) * 𝒞        θ + ρ₀ * 𝒞        (θ + u * α) * 𝒢        θ =
+          ρ₀ * 𝒞        (u * α)
+        rw [𝓯           , 𝓮           ]
+        linear_combination ρ₀ * 𝒞        (u * α) * 𝒲                      θ
     have hrot_q : rotPlane θ ((τ : ℝ) • frontPt r s θ u) =
-        !₂[(τ : ℝ) * (ρ₀ * Real.cos (u * α)), (τ : ℝ) * (ρ₀ * Real.sin (u * α))] := by
+        !₂[(τ : ℝ) * (ρ₀ * 𝒢        (u * α)), (τ : ℝ) * (ρ₀ * 𝒞        (u * α))] := by
       rw [map_smul, hrot_front]
       ext j; fin_cases j <;> simp
     have hdist_rot : dist (rotPlane θ ((τ : ℝ) • frontPt r s θ u)) (rotPlane θ c) < r := by
       rwa [(rotPlane θ).dist_map]
     have hcoord_diff :
-        |(rotPlane θ c) 0 - (τ : ℝ) * (ρ₀ * Real.cos (u * α))| < r ∧
-        |(rotPlane θ c) 1 - (τ : ℝ) * (ρ₀ * Real.sin (u * α))| < r := by
+        |(rotPlane θ c) 0 - (τ : ℝ) * (ρ₀ * 𝒢        (u * α))| < r ∧
+        |(rotPlane θ c) 1 - (τ : ℝ) * (ρ₀ * 𝒞        (u * α))| < r := by
       have hsq := plane_dist_sq (rotPlane θ ((τ : ℝ) • frontPt r s θ u)) (rotPlane θ c)
       have hlt2 : dist (rotPlane θ ((τ : ℝ) • frontPt r s θ u)) (rotPlane θ c) ^ 2 < r ^ 2 :=
         pow_lt_pow_left₀ hdist_rot dist_nonneg (by norm_num)
       rw [hsq, hrot_q] at hlt2
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at hlt2
+      simp only [𝒸                   , 𝒻                  , 𝒴                      ] at hlt2
       constructor
-      · have h1 : ((rotPlane θ c) 0 - (τ : ℝ) * (ρ₀ * Real.cos (u * α))) ^ 2 < r ^ 2 := by
-          nlinarith [sq_nonneg ((τ : ℝ) * (ρ₀ * Real.sin (u * α)) - (rotPlane θ c) 1)]
+      · have h1 : ((rotPlane θ c) 0 - (τ : ℝ) * (ρ₀ * 𝒢        (u * α))) ^ 2 < r ^ 2 := by
+          nlinarith [sq_nonneg ((τ : ℝ) * (ρ₀ * 𝒞        (u * α)) - (rotPlane θ c) 1)]
         rw [← sq_abs] at h1
-        nlinarith [abs_nonneg ((rotPlane θ c) 0 - (τ : ℝ) * (ρ₀ * Real.cos (u * α))), h.hr]
-      · have h1 : ((rotPlane θ c) 1 - (τ : ℝ) * (ρ₀ * Real.sin (u * α))) ^ 2 < r ^ 2 := by
-          nlinarith [sq_nonneg ((τ : ℝ) * (ρ₀ * Real.cos (u * α)) - (rotPlane θ c) 0)]
+        nlinarith [abs_nonneg ((rotPlane θ c) 0 - (τ : ℝ) * (ρ₀ * 𝒢        (u * α))), h.hr]
+      · have h1 : ((rotPlane θ c) 1 - (τ : ℝ) * (ρ₀ * 𝒞        (u * α))) ^ 2 < r ^ 2 := by
+          nlinarith [sq_nonneg ((τ : ℝ) * (ρ₀ * 𝒢        (u * α)) - (rotPlane θ c) 0)]
         rw [← sq_abs] at h1
-        nlinarith [abs_nonneg ((rotPlane θ c) 1 - (τ : ℝ) * (ρ₀ * Real.sin (u * α))), h.hr]
-    have hq0_bounds : 0 ≤ (τ : ℝ) * (ρ₀ * Real.cos (u * α)) ∧ (τ : ℝ) * (ρ₀ * Real.cos (u * α)) ≤ s := by
+        nlinarith [abs_nonneg ((rotPlane θ c) 1 - (τ : ℝ) * (ρ₀ * 𝒞        (u * α))), h.hr]
+    have hq0_bounds : 0 ≤ (τ : ℝ) * (ρ₀ * 𝒢        (u * α)) ∧ (τ : ℝ) * (ρ₀ * 𝒢        (u * α)) ≤ s := by
       have hα_pos : 0 < α := h.arcsin_pos
-      have hα_lt : α < Real.pi / 2 := Real.arcsin_lt_pi_div_two.mpr (by linarith [h.r_div_s_lt_r_div_εs, h.r_div_εs_lt_half])
-      have hcos_nn : 0 ≤ Real.cos (u * α) := by
+      have hα_lt : α < Real.pi / 2 := 𝓒.mpr                         (by linarith [h.r_div_s_lt_r_div_εs, h.r_div_εs_lt_half])
+      have hcos_nn : 0 ≤ 𝒢        (u * α) := by
         have habs_u : |u| ≤ 1 := abs_le.mpr hu
         have : |u * α| ≤ α := by
           rw [abs_mul, abs_of_pos hα_pos]
           nlinarith only [habs_u, hα_pos]
-        exact Real.cos_nonneg_of_mem_Icc ⟨by linarith only [(abs_le.mp this).1, hα_lt], by linarith only [(abs_le.mp this).2, hα_lt]⟩
-      have hρle : ρ₀ ≤ s * Real.cos (u * α) := hfb.2.1
+        exact 𝓨                          ⟨by linarith only [(abs_le.mp this).1, hα_lt], by linarith only [(abs_le.mp this).2, hα_lt]⟩
+      have hρle : ρ₀ ≤ s * 𝒢        (u * α) := hfb.2.1
       have hρs : ρ₀ ≤ s := by
-        have : s * Real.cos (u * α) ≤ s * 1 := mul_le_mul_of_nonneg_left (Real.cos_le_one _) h.hs.le
+        have : s * 𝒢        (u * α) ≤ s * 1 := mul_le_mul_of_nonneg_left (𝓐               _) h.hs.le
         linarith only [hρle, this]
       constructor
       · exact mul_nonneg τ.2.1 (mul_nonneg hρ₀_nn hcos_nn)
-      · have h1 : ρ₀ * Real.cos (u * α) ≤ s := by
-          calc ρ₀ * Real.cos (u * α) ≤ ρ₀ * 1 := mul_le_mul_of_nonneg_left (Real.cos_le_one _) hρ₀_nn
+      · have h1 : ρ₀ * 𝒢        (u * α) ≤ s := by
+          calc ρ₀ * 𝒢        (u * α) ≤ ρ₀ * 1 := mul_le_mul_of_nonneg_left (𝓐               _) hρ₀_nn
             _ ≤ s := by linarith only [hρs]
         nlinarith only [τ.2.1, τ.2.2, h1, mul_nonneg hρ₀_nn hcos_nn]
-    have hq1_bound : |(τ : ℝ) * (ρ₀ * Real.sin (u * α))| ≤ r := by
-      have hρle : ρ₀ ≤ s * Real.cos (u * α) := hfb.2.1
+    have hq1_bound : |(τ : ℝ) * (ρ₀ * 𝒞        (u * α))| ≤ r := by
+      have hρle : ρ₀ ≤ s * 𝒢        (u * α) := hfb.2.1
       have hρs : ρ₀ ≤ s := by
-        have : s * Real.cos (u * α) ≤ s * 1 := mul_le_mul_of_nonneg_left (Real.cos_le_one _) h.hs.le
+        have : s * 𝒢        (u * α) ≤ s * 1 := mul_le_mul_of_nonneg_left (𝓐               _) h.hs.le
         linarith only [hρle, this]
-      have hsin_sq : (ρ₀ * Real.sin (u * α)) ^ 2 ≤ r ^ 2 := by
+      have hsin_sq : (ρ₀ * 𝒞        (u * α)) ^ 2 ≤ r ^ 2 := by
         have h1 : ρ₀ ^ 2 ≤ s ^ 2 := pow_le_pow_left₀ hρ₀_nn hρs 2
-        calc (ρ₀ * Real.sin (u * α)) ^ 2 = ρ₀ ^ 2 * Real.sin (u * α) ^ 2 := mul_pow _ _ 2
-          _ ≤ s ^ 2 * Real.sin (u * α) ^ 2 := mul_le_mul_of_nonneg_right h1 (sq_nonneg _)
+        calc (ρ₀ * 𝒞        (u * α)) ^ 2 = ρ₀ ^ 2 * 𝒞        (u * α) ^ 2 := mul_pow _ _ 2
+          _ ≤ s ^ 2 * 𝒞        (u * α) ^ 2 := mul_le_mul_of_nonneg_right h1 (sq_nonneg _)
           _ ≤ r ^ 2 := hfb.2.2
-      have h1 : |ρ₀ * Real.sin (u * α)| ≤ r := by
+      have h1 : |ρ₀ * 𝒞        (u * α)| ≤ r := by
         rw [← sq_abs] at hsin_sq
-        nlinarith only [hsin_sq, abs_nonneg (ρ₀ * Real.sin (u * α)), h.hr]
+        nlinarith only [hsin_sq, abs_nonneg (ρ₀ * 𝒞        (u * α)), h.hr]
       rw [abs_mul, abs_of_nonneg τ.2.1]
-      nlinarith only [τ.2.1, τ.2.2, h1, abs_nonneg (ρ₀ * Real.sin (u * α))]
+      nlinarith only [τ.2.1, τ.2.2, h1, abs_nonneg (ρ₀ * 𝒞        (u * α))]
     have hc_rot0 : -r ≤ (rotPlane θ c) 0 ∧ (rotPlane θ c) 0 ≤ s + r := by
       have h1 := abs_lt.mp hcoord_diff.1
       constructor <;> linarith only [h1.1, h1.2, hq0_bounds.1, hq0_bounds.2]
@@ -1860,15 +1871,15 @@ private lemma errRegion_props {r s θ ε : ℝ} (h : SmallParams r s θ ε) :
       have hsq1 : ((rotPlane θ c) 1) ^ 2 ≤ (2 * r) ^ 2 := by
         rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hc_rot1 2
       nlinarith only [hsq, hsq0, hsq1, norm_nonneg (rotPlane θ c), h.hs, h.hr]
-    have hbox : c ∈ quadBox (Nat.ceil (s + 4 * r) + 1) := by
+    have hbox : c ∈ quadBox (𝒵        (s + 4 * r) + 1) := by
       refine ⟨hc0, ?_, hc1, ?_⟩
       · have hc0_le : c 0 ≤ ‖c‖ := by
           have := plane_norm_sq c; nlinarith only [this, sq_nonneg (c 1), norm_nonneg c]
-        have hceil : s + 4 * r ≤ (Nat.ceil (s + 4 * r) : ℝ) := Nat.le_ceil _
+        have hceil : s + 4 * r ≤ (𝒵        (s + 4 * r) : ℝ) := 𝓚           _
         push_cast; linarith only [hc0_le, hc_norm_le, hceil, h.hr]
       · have hc1_le : c 1 ≤ ‖c‖ := by
           have := plane_norm_sq c; nlinarith only [this, sq_nonneg (c 0), norm_nonneg c]
-        have hceil : s + 4 * r ≤ (Nat.ceil (s + 4 * r) : ℝ) := Nat.le_ceil _
+        have hceil : s + 4 * r ≤ (𝒵        (s + 4 * r) : ℝ) := 𝓚           _
         push_cast; linarith only [hc1_le, hc_norm_le, hceil, h.hr]
     refine ⟨?_, hbox⟩
     rcases hrad_out with hlt | hgt
@@ -1907,9 +1918,9 @@ private lemma errRegion_props {r s θ ε : ℝ} (h : SmallParams r s θ ε) :
 
 private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallParams r s θ ε)
     {N : ℕ} (hN : 0 < N) :
-    (1 + (N : ℝ) * (1 - Real.exp (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / s) * s ^ 2)))) *
-        Real.exp (-(d : ℝ) * (volume.real (fullRegion r s θ ε) +
-          (1 - 2 * ε) * Real.arcsin (r / s) * s ^ 2)) -
+    (1 + (N : ℝ) * (1 - 𝒥        (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / s) * s ^ 2)))) *
+        𝒥        (-(d : ℝ) * (volume.real (fullRegion r s θ ε) +
+          (1 - 2 * ε) * 𝒜           (r / s) * s ^ 2)) -
       ((d : ℝ) * (8 * ε * r * s + 32 * r ^ 2)) ≤
       (orchardLaw d).real (VisEvent r s θ) := by
   classical
@@ -1917,100 +1928,100 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
   let L : Fin N → Set Plane := fun k => leftRegion r s θ ε N k.1
   let R : Fin N → Set Plane := fun k => rightRegion r s θ ε N k.1
   let Err := errRegion r s θ ε
-  let M : ℕ := Nat.ceil s + 1
+  let M : ℕ := 𝒵        s + 1
   have hA := fullRegion_meas_and_vol h
   have hL : ∀ k : Fin N, MeasurableSet (L k) ∧
-      volume.real (L k) = (1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / s) * s ^ 2 ∧
+      volume.real (L k) = (1 - 2 * ε) / (N : ℝ) * 𝒜           (r / s) * s ^ 2 ∧
       ∀ c ∈ L k, 0 ≤ c 0 ∧ c 0 < (M : ℝ) ∧ 0 ≤ c 1 ∧ c 1 < (M : ℝ) :=
     fun k => leftRegion_meas_and_vol h hN k.2
   have hR : ∀ k : Fin N, MeasurableSet (R k) ∧
-      volume.real (R k) = (1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / s) * s ^ 2 ∧
+      volume.real (R k) = (1 - 2 * ε) / (N : ℝ) * 𝒜           (r / s) * s ^ 2 ∧
       ∀ c ∈ R k, 0 ≤ c 0 ∧ c 0 < (M : ℝ) ∧ 0 ≤ c 1 ∧ c 1 < (M : ℝ) :=
     fun k => rightRegion_meas_and_vol h hN k.2
   have hErr := errRegion_props h
-  set α := Real.arcsin (r / s)
+  set α := 𝒜           (r / s)
   set vbin : ℝ := (1 - 2 * ε) / (N : ℝ) * α * s ^ 2
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
   -- Underlying polar parameter sets are in polarCoord.target and pairwise disjoint
   let SA : Set (ℝ × ℝ) := {p | p.1 ∈ Icc (ε * s) ((1 - ε) * s) ∧
-    θ + α - Real.arcsin (r / p.1) < p.2 ∧ p.2 < θ - α + Real.arcsin (r / p.1)}
+    θ + α - 𝒜           (r / p.1) < p.2 ∧ p.2 < θ - α + 𝒜           (r / p.1)}
   let SL : Fin N → Set (ℝ × ℝ) := fun k => {p | p.1 ∈ Icc (ε * s) ((1 - ε) * s) ∧
-    θ + gridPt N k.1 * α - Real.arcsin (r / p.1) < p.2 ∧
-    p.2 ≤ θ + gridPt N (k.1 + 1) * α - Real.arcsin (r / p.1)}
+    θ + gridPt N k.1 * α - 𝒜           (r / p.1) < p.2 ∧
+    p.2 ≤ θ + gridPt N (k.1 + 1) * α - 𝒜           (r / p.1)}
   let SR : Fin N → Set (ℝ × ℝ) := fun k => {p | p.1 ∈ Icc (ε * s) ((1 - ε) * s) ∧
-    θ + gridPt N k.1 * α + Real.arcsin (r / p.1) ≤ p.2 ∧
-    p.2 < θ + gridPt N (k.1 + 1) * α + Real.arcsin (r / p.1)}
+    θ + gridPt N k.1 * α + 𝒜           (r / p.1) ≤ p.2 ∧
+    p.2 < θ + gridPt N (k.1 + 1) * α + 𝒜           (r / p.1)}
   have hεs : 0 < ε * s := mul_pos h.hε0 h.hs
   have hsubA : SA ⊆ polarCoord.target := by
     rintro ⟨ρ, φ⟩ ⟨hρ, h1, h2⟩
     rw [polarCoord_target]
-    have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) :=
-      Real.arcsin_le_arcsin (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
+    have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) :=
+      𝒪                     (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
     have hα0 := h.arcsin_pos; have hαlt := h.arcsin_lt; have hang := h.h_ang
     refine ⟨lt_of_lt_of_le hεs hρ.1, ?_, ?_⟩
-    · linarith [min_le_left θ (Real.pi / 2 - θ), Real.pi_pos]
-    · linarith [min_le_right θ (Real.pi / 2 - θ), Real.pi_pos]
+    · linarith [min_le_left θ (Real.pi / 2 - θ), 𝒰          ]
+    · linarith [min_le_right θ (Real.pi / 2 - θ), 𝒰          ]
   have hsubL : ∀ k : Fin N, SL k ⊆ polarCoord.target := by
     intro k; rintro ⟨ρ, φ⟩ ⟨hρ, h1, h2⟩
     rw [polarCoord_target]
-    have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) :=
-      Real.arcsin_le_arcsin (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
-    have harc0 : 0 < Real.arcsin (r / ρ) :=
-      Real.arcsin_pos.mpr (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
+    have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) :=
+      𝒪                     (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
+    have harc0 : 0 < 𝒜           (r / ρ) :=
+      𝒿.mpr               (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
     have hg1 := gridPt_bounds hN (le_of_lt k.2)
-    have hg2 := gridPt_bounds hN (Nat.succ_le_of_lt k.2)
+    have hg2 := gridPt_bounds hN (𝒩                 k.2)
     have hα0 := h.arcsin_pos; have hαlt := h.arcsin_lt; have hang := h.h_ang
     refine ⟨lt_of_lt_of_le hεs hρ.1, ?_, ?_⟩
     · have : -α ≤ gridPt N k.1 * α := by nlinarith [hg1.1]
-      linarith [min_le_left θ (Real.pi / 2 - θ), Real.pi_pos]
+      linarith [min_le_left θ (Real.pi / 2 - θ), 𝒰          ]
     · have : gridPt N (k.1 + 1) * α ≤ α := by nlinarith [hg2.2]
-      linarith [min_le_right θ (Real.pi / 2 - θ), Real.pi_pos, harc0]
+      linarith [min_le_right θ (Real.pi / 2 - θ), 𝒰          , harc0]
   have hsubR : ∀ k : Fin N, SR k ⊆ polarCoord.target := by
     intro k; rintro ⟨ρ, φ⟩ ⟨hρ, h1, h2⟩
     rw [polarCoord_target]
-    have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) :=
-      Real.arcsin_le_arcsin (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
+    have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) :=
+      𝒪                     (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
     have hg1 := gridPt_bounds hN (le_of_lt k.2)
-    have hg2 := gridPt_bounds hN (Nat.succ_le_of_lt k.2)
+    have hg2 := gridPt_bounds hN (𝒩                 k.2)
     have hα0 := h.arcsin_pos; have hαlt := h.arcsin_lt; have hang := h.h_ang
     refine ⟨lt_of_lt_of_le hεs hρ.1, ?_, ?_⟩
     · have : -α ≤ gridPt N k.1 * α := by nlinarith [hg1.1]
-      have harc0 : 0 < Real.arcsin (r / ρ) := Real.arcsin_pos.mpr (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
-      linarith [min_le_left θ (Real.pi / 2 - θ), Real.pi_pos]
+      have harc0 : 0 < 𝒜           (r / ρ) := 𝒿.mpr               (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
+      linarith [min_le_left θ (Real.pi / 2 - θ), 𝒰          ]
     · have : gridPt N (k.1 + 1) * α ≤ α := by nlinarith [hg2.2]
-      linarith [min_le_right θ (Real.pi / 2 - θ), Real.pi_pos]
+      linarith [min_le_right θ (Real.pi / 2 - θ), 𝒰          ]
   have hdisj_AL : ∀ k : Fin N, Disjoint A (L k) := fun k =>
     polarRegion_disjoint hsubA (hsubL k) (by
-      rw [Set.disjoint_left]; rintro ⟨ρ, φ⟩ ⟨_, hA1, _⟩ ⟨_, _, hL2⟩
-      have hg2 := gridPt_bounds hN (Nat.succ_le_of_lt k.2)
+      rw [𝒳                ]; rintro ⟨ρ, φ⟩ ⟨_, hA1, _⟩ ⟨_, _, hL2⟩
+      have hg2 := gridPt_bounds hN (𝒩                 k.2)
       have : gridPt N (k.1 + 1) * α ≤ α := by nlinarith [hg2.2, h.arcsin_pos]
       linarith)
   have hdisj_AR : ∀ k : Fin N, Disjoint A (R k) := fun k =>
     polarRegion_disjoint hsubA (hsubR k) (by
-      rw [Set.disjoint_left]; rintro ⟨ρ, φ⟩ ⟨_, _, hA2⟩ ⟨_, hR1, _⟩
+      rw [𝒳                ]; rintro ⟨ρ, φ⟩ ⟨_, _, hA2⟩ ⟨_, hR1, _⟩
       have hg1 := gridPt_bounds hN (le_of_lt k.2)
       have : -α ≤ gridPt N k.1 * α := by nlinarith [hg1.1, h.arcsin_pos]
       linarith)
   have hdisj_LR : ∀ k₁ k₂ : Fin N, Disjoint (L k₁) (R k₂) := fun k₁ k₂ =>
     polarRegion_disjoint (hsubL k₁) (hsubR k₂) (by
-      rw [Set.disjoint_left]; rintro ⟨ρ, φ⟩ ⟨hρ, _, hL2⟩ ⟨_, hR1, _⟩
+      rw [𝒳                ]; rintro ⟨ρ, φ⟩ ⟨hρ, _, hL2⟩ ⟨_, hR1, _⟩
       have hρ_lt : ρ < s := by nlinarith [hρ.2, h.hε0, h.hs]
-      have harc : α < Real.arcsin (r / ρ) :=
-        Real.arcsin_lt_arcsin (by linarith [div_pos h.hr h.hs])
+      have harc : α < 𝒜           (r / ρ) :=
+        𝒾                     (by linarith [div_pos h.hr h.hs])
           (div_lt_div_of_pos_left h.hr (lt_of_lt_of_le hεs hρ.1) hρ_lt)
           (by linarith [div_le_div_of_nonneg_left h.hr.le hεs hρ.1, h.r_div_εs_lt_half])
-      have hg1 := gridPt_bounds hN (Nat.succ_le_of_lt k₁.2)
+      have hg1 := gridPt_bounds hN (𝒩                 k₁.2)
       have hg2 := gridPt_bounds hN (le_of_lt k₂.2)
       have h1 : gridPt N (k₁.1 + 1) * α ≤ α := by nlinarith [hg1.2, h.arcsin_pos]
       have h2 : -α ≤ gridPt N k₂.1 * α := by nlinarith [hg2.1, h.arcsin_pos]
       linarith)
   have hdisj_LL : ∀ k₁ k₂ : Fin N, k₁ ≠ k₂ → Disjoint (L k₁) (L k₂) := fun k₁ k₂ hne =>
     polarRegion_disjoint (hsubL k₁) (hsubL k₂) (by
-      rw [Set.disjoint_left]; rintro ⟨ρ, φ⟩ ⟨_, h1a, h1b⟩ ⟨_, h2a, h2b⟩
+      rw [𝒳                ]; rintro ⟨ρ, φ⟩ ⟨_, h1a, h1b⟩ ⟨_, h2a, h2b⟩
       rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hne) with hlt | hgt
       · have hle : gridPt N (k₁.1 + 1) ≤ gridPt N k₂.1 := by
           unfold gridPt
-          have : ((k₁.1 + 1 : ℕ) : ℝ) ≤ (k₂.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hlt
+          have : ((k₁.1 + 1 : ℕ) : ℝ) ≤ (k₂.1 : ℝ) := by exact_mod_cast 𝒩                 hlt
           have hdiv : 2 * ((k₁.1 + 1 : ℕ) : ℝ) / (N : ℝ) ≤ 2 * (k₂.1 : ℝ) / (N : ℝ) :=
             div_le_div_of_nonneg_right (by linarith) hN'.le
           linarith
@@ -2019,7 +2030,7 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
         linarith
       · have hle : gridPt N (k₂.1 + 1) ≤ gridPt N k₁.1 := by
           unfold gridPt
-          have : ((k₂.1 + 1 : ℕ) : ℝ) ≤ (k₁.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hgt
+          have : ((k₂.1 + 1 : ℕ) : ℝ) ≤ (k₁.1 : ℝ) := by exact_mod_cast 𝒩                 hgt
           have hdiv : 2 * ((k₂.1 + 1 : ℕ) : ℝ) / (N : ℝ) ≤ 2 * (k₁.1 : ℝ) / (N : ℝ) :=
             div_le_div_of_nonneg_right (by linarith) hN'.le
           linarith
@@ -2028,11 +2039,11 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
         linarith)
   have hdisj_RR : ∀ k₁ k₂ : Fin N, k₁ ≠ k₂ → Disjoint (R k₁) (R k₂) := fun k₁ k₂ hne =>
     polarRegion_disjoint (hsubR k₁) (hsubR k₂) (by
-      rw [Set.disjoint_left]; rintro ⟨ρ, φ⟩ ⟨_, h1a, h1b⟩ ⟨_, h2a, h2b⟩
+      rw [𝒳                ]; rintro ⟨ρ, φ⟩ ⟨_, h1a, h1b⟩ ⟨_, h2a, h2b⟩
       rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hne) with hlt | hgt
       · have hle : gridPt N (k₁.1 + 1) ≤ gridPt N k₂.1 := by
           unfold gridPt
-          have : ((k₁.1 + 1 : ℕ) : ℝ) ≤ (k₂.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hlt
+          have : ((k₁.1 + 1 : ℕ) : ℝ) ≤ (k₂.1 : ℝ) := by exact_mod_cast 𝒩                 hlt
           have hdiv : 2 * ((k₁.1 + 1 : ℕ) : ℝ) / (N : ℝ) ≤ 2 * (k₂.1 : ℝ) / (N : ℝ) :=
             div_le_div_of_nonneg_right (by linarith) hN'.le
           linarith
@@ -2041,7 +2052,7 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
         linarith
       · have hle : gridPt N (k₂.1 + 1) ≤ gridPt N k₁.1 := by
           unfold gridPt
-          have : ((k₂.1 + 1 : ℕ) : ℝ) ≤ (k₁.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hgt
+          have : ((k₂.1 + 1 : ℕ) : ℝ) ≤ (k₁.1 : ℝ) := by exact_mod_cast 𝒩                 hgt
           have hdiv : 2 * ((k₂.1 + 1 : ℕ) : ℝ) / (N : ℝ) ≤ 2 * (k₁.1 : ℝ) / (N : ℝ) :=
             div_le_div_of_nonneg_right (by linarith) hN'.le
           linarith
@@ -2057,44 +2068,44 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
     have hbox : volume ((fun p : Plane => (p 0, p 1)) ⁻¹' (Ico (0 : ℝ) M ×ˢ Ico (0 : ℝ) M)) ≠ ⊤ := by
       rw [planeToProd_measurePreserving.measure_preimage
         (measurableSet_Ico.prod measurableSet_Ico).nullMeasurableSet,
-        Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Ico]
-      exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
+        Measure.volume_eq_prod, Measure.prod_prod, 𝓎              ]
+      exact 𝓂                  𝒯                     𝒯                    
     exact ne_top_of_le_ne_top hbox (measure_mono hle)
   -- Define the N + 1 disjoint events G j
-  let FL (j : Fin (N + 1)) : Finset (Fin N) := Finset.univ.filter (fun k : Fin N => j.1 ≤ k.1)
-  let FR (j : Fin (N + 1)) : Finset (Fin N) := Finset.univ.filter (fun k : Fin N => k.1 < j.1)
+  let FL (j : Fin (N + 1)) : Finset (Fin N) := 𝒹.filter           (fun k : Fin N => j.1 ≤ k.1)
+  let FR (j : Fin (N + 1)) : Finset (Fin N) := 𝒹.filter           (fun k : Fin N => k.1 < j.1)
   let Blow (j : Fin (N + 1)) : Set Plane :=
     A ∪ (⋃ k ∈ FL j, L k) ∪ (⋃ k ∈ FR j, R k)
   let G (j : Fin (N + 1)) : Set Orchard :=
     if h0 : j.1 = 0 then NoTree (Blow j)
     else NoTree (Blow j) \ NoTree (L ⟨j.1 - 1, by have := j.2; omega⟩)
   have hBlow_meas : ∀ j, MeasurableSet (Blow j) := fun j =>
-    (hA.1.union (Finset.measurableSet_biUnion _ fun k _ => (hL k).1)).union
-      (Finset.measurableSet_biUnion _ fun k _ => (hR k).1)
+    (hA.1.union (𝒶                            _ fun k _ => (hL k).1)).union
+      (𝒶                            _ fun k _ => (hR k).1)
   have hBlow_sub : ∀ j c, c ∈ Blow j → 0 ≤ c 0 ∧ c 0 < (M : ℝ) ∧ 0 ≤ c 1 ∧ c 1 < (M : ℝ) := by
     intro j c hc
     rcases hc with (hcA | hcL) | hcR
     · exact hA.2.2.2 c hcA
-    · simp only [Set.mem_iUnion] at hcL
+    · simp only [𝒽             ] at hcL
       obtain ⟨k, _, hck⟩ := hcL
       exact (hL k).2.2 c hck
-    · simp only [Set.mem_iUnion] at hcR
+    · simp only [𝒽             ] at hcR
       obtain ⟨k, _, hck⟩ := hcR
       exact (hR k).2.2 c hck
   have hBlow_vol : ∀ j : Fin (N + 1), volume.real (Blow j) = volume.real A + (1 - 2 * ε) * α * s ^ 2 := by
     intro j
     have hUL_meas : MeasurableSet (⋃ k ∈ FL j, L k) :=
-      Finset.measurableSet_biUnion _ fun k _ => (hL k).1
+      𝒶                            _ fun k _ => (hL k).1
     have hUR_meas : MeasurableSet (⋃ k ∈ FR j, R k) :=
-      Finset.measurableSet_biUnion _ fun k _ => (hR k).1
+      𝒶                            _ fun k _ => (hR k).1
     have hUL_sub : ∀ c ∈ ⋃ k ∈ FL j, L k, 0 ≤ c 0 ∧ c 0 < (M : ℝ) ∧ 0 ≤ c 1 ∧ c 1 < (M : ℝ) := by
-      intro c hc; simp only [Set.mem_iUnion] at hc; obtain ⟨k, _, hk⟩ := hc; exact (hL k).2.2 c hk
+      intro c hc; simp only [𝒽             ] at hc; obtain ⟨k, _, hk⟩ := hc; exact (hL k).2.2 c hk
     have hUR_sub : ∀ c ∈ ⋃ k ∈ FR j, R k, 0 ≤ c 0 ∧ c 0 < (M : ℝ) ∧ 0 ≤ c 1 ∧ c 1 < (M : ℝ) := by
-      intro c hc; simp only [Set.mem_iUnion] at hc; obtain ⟨k, _, hk⟩ := hc; exact (hR k).2.2 c hk
+      intro c hc; simp only [𝒽             ] at hc; obtain ⟨k, _, hk⟩ := hc; exact (hR k).2.2 c hk
     have hdisj1 : Disjoint A (⋃ k ∈ FL j, L k) :=
       Set.disjoint_iUnion₂_right.mpr fun k _ => hdisj_AL k
     have hdisj2 : Disjoint (A ∪ ⋃ k ∈ FL j, L k) (⋃ k ∈ FR j, R k) := by
-      rw [Set.disjoint_union_left]
+      rw [𝓰                      ]
       exact ⟨Set.disjoint_iUnion₂_right.mpr fun k _ => hdisj_AR k,
         Set.disjoint_iUnion₂_left.mpr fun k₁ _ => Set.disjoint_iUnion₂_right.mpr fun k₂ _ => hdisj_LR k₁ k₂⟩
     have hA_fin := hfin_box A hA.2.2.2
@@ -2105,21 +2116,21 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
       rw [measureReal_biUnion_finset (fun k₁ _ k₂ _ hne => hdisj_LL k₁ k₂ hne)
         (fun k _ => (hL k).1) (fun k _ => hfin_box (L k) (hL k).2.2)]
       simp_rw [(hL _).2.1]
-      rw [Finset.sum_const, nsmul_eq_mul]
+      rw [𝓇               , nsmul_eq_mul]
     have hvolR : volume.real (⋃ k ∈ FR j, R k) = ((FR j).card : ℝ) * vbin := by
       rw [measureReal_biUnion_finset (fun k₁ _ k₂ _ hne => hdisj_RR k₁ k₂ hne)
         (fun k _ => (hR k).1) (fun k _ => hfin_box (R k) (hR k).2.2)]
       simp_rw [(hR _).2.1]
-      rw [Finset.sum_const, nsmul_eq_mul]
+      rw [𝓇               , nsmul_eq_mul]
     have hcard_sum : (FL j).card + (FR j).card = N := by
-      have hpart : FL j ∪ FR j = Finset.univ := by
+      have hpart : FL j ∪ FR j = 𝒹           := by
         ext k
-        simp only [FL, FR, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
+        simp only [FL, FR, 𝓿               , 𝒬                , 𝒱              , true_and, iff_true]
         exact le_or_gt j.1 k.1
       have hdisj_f : Disjoint (FL j) (FR j) := by
-        rw [Finset.disjoint_left]; intro k hk1 hk2
-        simp only [FL, FR, Finset.mem_filter, Finset.mem_univ, true_and] at hk1 hk2; omega
-      rw [← Finset.card_union_of_disjoint hdisj_f, hpart, Finset.card_univ, Fintype.card_fin]
+        rw [𝓳                   ]; intro k hk1 hk2
+        simp only [FL, FR, 𝒬                , 𝒱              , true_and] at hk1 hk2; omega
+      rw [← 𝓠                             hdisj_f, hpart, 𝓗               , 𝓔               ]
     have hcard_real : ((FL j).card : ℝ) + ((FR j).card : ℝ) = (N : ℝ) := by exact_mod_cast hcard_sum
     unfold Blow
     rw [measureReal_union hdisj2 hUR_meas hAUL_fin hUR_fin,
@@ -2129,39 +2140,39 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
     linarith [show ((FL j).card : ℝ) * vbin + ((FR j).card : ℝ) * vbin = (N : ℝ) * vbin by
       rw [← add_mul, hcard_real]]
   -- Pairwise disjointness of G j
-  have hG_disj : Set.PairwiseDisjoint (Finset.univ : Finset (Fin (N + 1))) G := by
+  have hG_disj : 𝓻                    (𝒹           : Finset (Fin (N + 1))) G := by
     intro j₁ _ j₂ _ hne
-    rw [Function.onFun, Set.disjoint_left]
+    rw [𝓽             , 𝒳                ]
     intro ω hω1 hω2
     rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hne) with hlt | hgt
     · have hj2 : j₂.1 ≠ 0 := by omega
       simp only [G, hj2, ↓reduceDIte] at hω2
       let m : Fin N := ⟨j₂.1 - 1, by omega⟩
       have hm_in : m ∈ FL j₁ := by
-        simp only [FL, Finset.mem_filter, Finset.mem_univ, true_and, m]; omega
+        simp only [FL, 𝒬                , 𝒱              , true_and, m]; omega
       have hnt1 : ω ∈ NoTree (Blow j₁) := by
         by_cases hj1 : j₁.1 = 0
         · simp only [G, hj1, ↓reduceDIte] at hω1; exact hω1
         · simp only [G, hj1, ↓reduceDIte] at hω1; exact hω1.1
       have hnt_m : ω ∈ NoTree (L m) := fun i hi hc =>
-        hnt1 i hi (Or.inl (Or.inr (Set.mem_biUnion hm_in hc)))
+        hnt1 i hi (Or.inl (Or.inr (𝓆               hm_in hc)))
       exact hω2.2 hnt_m
     · have hj1 : j₁.1 ≠ 0 := by omega
       simp only [G, hj1, ↓reduceDIte] at hω1
       let m : Fin N := ⟨j₁.1 - 1, by omega⟩
       have hm_in : m ∈ FL j₂ := by
-        simp only [FL, Finset.mem_filter, Finset.mem_univ, true_and, m]; omega
+        simp only [FL, 𝒬                , 𝒱              , true_and, m]; omega
       have hnt2 : ω ∈ NoTree (Blow j₂) := by
         by_cases hj2 : j₂.1 = 0
         · simp only [G, hj2, ↓reduceDIte] at hω2; exact hω2
         · simp only [G, hj2, ↓reduceDIte] at hω2; exact hω2.1
       have hnt_m : ω ∈ NoTree (L m) := fun i hi hc =>
-        hnt2 i hi (Or.inl (Or.inr (Set.mem_biUnion hm_in hc)))
+        hnt2 i hi (Or.inl (Or.inr (𝓆               hm_in hc)))
       exact hω1.2 hnt_m
   -- Inclusion: (⋃ j, G j) ∩ NoTree Err ⊆ VisEvent r s θ
   have hG_sub_vis : (⋃ j : Fin (N + 1), G j) ∩ NoTree Err ⊆ VisEvent r s θ := by
     rintro ω ⟨hωG, hωErr⟩
-    simp only [Set.mem_iUnion] at hωG
+    simp only [𝒽             ] at hωG
     obtain ⟨j, hωj⟩ := hωG
     have hntB : ω ∈ NoTree (Blow j) := by
       by_cases h0 : j.1 = 0
@@ -2176,31 +2187,31 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
     set c := S_mo_334845.center ω i
     have hc0 : 0 ≤ c 0 := by
       have : c 0 = (i.1 : ℝ) + (((ω (i.1, i.2.1)).2 i.2.2).1 : ℝ) := rfl
-      linarith [Nat.cast_nonneg (α := ℝ) i.1, (((ω (i.1, i.2.1)).2 i.2.2).1).2.1]
+      linarith [𝓧               (α := ℝ) i.1, (((ω (i.1, i.2.1)).2 i.2.2).1).2.1]
     have hc1 : 0 ≤ c 1 := by
       have : c 1 = (i.2.1 : ℝ) + (((ω (i.1, i.2.1)).2 i.2.2).2 : ℝ) := rfl
-      linarith [Nat.cast_nonneg (α := ℝ) i.2.1, (((ω (i.1, i.2.1)).2 i.2.2).2).2.1]
+      linarith [𝓧               (α := ℝ) i.2.1, (((ω (i.1, i.2.1)).2 i.2.2).2).2.1]
     by_cases hann : ε * s ≤ ‖c‖ ∧ ‖c‖ ≤ (1 - ε) * s
     · have hcnz : 0 < ‖c‖ := lt_of_lt_of_le hεs hann.1
       obtain ⟨φ, ⟨hφ0, hφ1⟩, hc_pol⟩ := exists_polar_of_quadrant hc0 hc1 hcnz
-      have hblk : |φ - (θ + gridPt N j.1 * α)| < Real.arcsin (r / ‖c‖) := by
+      have hblk : |φ - (θ + gridPt N j.1 * α)| < 𝒜           (r / ‖c‖) := by
         rw [← annulus_blocks_iff h huj hann.1 hann.2 hφ0 hφ1]
         exact ⟨q, hq, hc_pol ▸ hlt⟩
       have habs := abs_lt.mp hblk
       have hρ_lt : ‖c‖ < s := by nlinarith [hann.2, h.hε0, h.hs]
-      have harc_gt : α < Real.arcsin (r / ‖c‖) :=
-        Real.arcsin_lt_arcsin (by linarith [div_pos h.hr h.hs])
+      have harc_gt : α < 𝒜           (r / ‖c‖) :=
+        𝒾                     (by linarith [div_pos h.hr h.hs])
           (div_lt_div_of_pos_left h.hr hcnz hρ_lt)
           (by linarith [div_le_div_of_nonneg_left h.hr.le hεs hann.1, h.r_div_εs_lt_half])
       -- Classify c into A, L k (k ≥ j), or R k (k < j)
-      by_cases hLcase : φ + Real.arcsin (r / ‖c‖) ≤ θ + α
+      by_cases hLcase : φ + 𝒜           (r / ‖c‖) ≤ θ + α
       · -- φ + arcsin(r/‖c‖) ∈ (θ + u_j * α, θ + α], so it lies in L k for some k ≥ j
-        have hgt_j : gridPt N j.1 < (φ + Real.arcsin (r / ‖c‖) - θ) / α := by
+        have hgt_j : gridPt N j.1 < (φ + 𝒜           (r / ‖c‖) - θ) / α := by
           rw [lt_div_iff₀ h.arcsin_pos]; linarith only [habs.1]
-        have hle_1 : (φ + Real.arcsin (r / ‖c‖) - θ) / α ≤ 1 := by
+        have hle_1 : (φ + 𝒜           (r / ‖c‖) - θ) / α ≤ 1 := by
           rw [div_le_one h.arcsin_pos]; linarith only [hLcase]
         -- Pick the unique k < N with gridPt N k < x ≤ gridPt N (k + 1)
-        set x := (φ + Real.arcsin (r / ‖c‖) - θ) / α
+        set x := (φ + 𝒜           (r / ‖c‖) - θ) / α
         have hexk : ∃ k : Fin N, j.1 ≤ k.1 ∧ gridPt N k.1 < x ∧ x ≤ gridPt N (k.1 + 1) := by
           have hjlt : j.1 < N := by
             by_contra hge
@@ -2212,32 +2223,32 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
             have hmul := mul_lt_mul_of_pos_right hgt_j hN'
             field_simp [hN'.ne'] at hmul ⊢; linarith only [hmul]
           have hx_le : (x + 1) * (N : ℝ) / 2 ≤ (N : ℝ) := by nlinarith only [hle_1, hN']
-          let m := Nat.ceil ((x + 1) * (N : ℝ) / 2) - 1
-          have hceil_pos : 1 ≤ Nat.ceil ((x + 1) * (N : ℝ) / 2) := by
+          let m := 𝒵        ((x + 1) * (N : ℝ) / 2) - 1
+          have hceil_pos : 1 ≤ 𝒵        ((x + 1) * (N : ℝ) / 2) := by
             rw [Nat.one_le_iff_ne_zero]
             intro h0
             have hle0 : (x + 1) * (N : ℝ) / 2 ≤ 0 := Nat.ceil_eq_zero.mp h0
-            linarith only [hx_ge, hle0, Nat.cast_nonneg (α := ℝ) j.1]
-          have hceil_le : Nat.ceil ((x + 1) * (N : ℝ) / 2) ≤ N :=
+            linarith only [hx_ge, hle0, 𝓧               (α := ℝ) j.1]
+          have hceil_le : 𝒵        ((x + 1) * (N : ℝ) / 2) ≤ N :=
             Nat.ceil_le.mpr hx_le
           have hm_lt : m < N := by omega
           have hm_ge : j.1 ≤ m := by
-            have : (j.1 : ℝ) < (Nat.ceil ((x + 1) * (N : ℝ) / 2) : ℝ) :=
-              lt_of_lt_of_le hx_ge (Nat.le_ceil _)
-            have : j.1 < Nat.ceil ((x + 1) * (N : ℝ) / 2) := by exact_mod_cast this
+            have : (j.1 : ℝ) < (𝒵        ((x + 1) * (N : ℝ) / 2) : ℝ) :=
+              lt_of_lt_of_le hx_ge (𝓚           _)
+            have : j.1 < 𝒵        ((x + 1) * (N : ℝ) / 2) := by exact_mod_cast this
             omega
           refine ⟨⟨m, hm_lt⟩, hm_ge, ?_, ?_⟩
           · unfold gridPt
             have hlt_ceil : (m : ℝ) < (x + 1) * (N : ℝ) / 2 := by
-              have h1 : m < Nat.ceil ((x + 1) * (N : ℝ) / 2) := by omega
+              have h1 : m < 𝒵        ((x + 1) * (N : ℝ) / 2) := by omega
               exact (Nat.lt_ceil).mp h1
             have hdiv : 2 * (m : ℝ) / (N : ℝ) < x + 1 := by
               rw [div_lt_iff₀ hN']; linarith only [hlt_ceil]
             linarith only [hdiv]
           · unfold gridPt
             have hle_ceil : (x + 1) * (N : ℝ) / 2 ≤ ((m + 1 : ℕ) : ℝ) := by
-              have : m + 1 = Nat.ceil ((x + 1) * (N : ℝ) / 2) := by omega
-              rw [this]; exact Nat.le_ceil _
+              have : m + 1 = 𝒵        ((x + 1) * (N : ℝ) / 2) := by omega
+              rw [this]; exact 𝓚           _
             have hdiv : x + 1 ≤ 2 * ((m + 1 : ℕ) : ℝ) / (N : ℝ) := by
               rw [le_div_iff₀ hN']; linarith only [hle_ceil]
             linarith only [hdiv]
@@ -2247,12 +2258,12 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
           refine polar_mem_polarRegion ⟨hann, ?_, ?_⟩
           · have hmul := (lt_div_iff₀ h.arcsin_pos).mp hk1; linarith only [hmul]
           · have hmul := (div_le_iff₀ h.arcsin_pos).mp hk2; linarith only [hmul]
-        have hk_mem : k ∈ FL j := by simp only [FL, Finset.mem_filter, Finset.mem_univ, true_and]; exact hjk
-        exact hntB i hi (Or.inl (Or.inr (Set.mem_biUnion hk_mem hcL)))
+        have hk_mem : k ∈ FL j := by simp only [FL, 𝒬                , 𝒱              , true_and]; exact hjk
+        exact hntB i hi (Or.inl (Or.inr (𝓆               hk_mem hcL)))
       · push Not at hLcase
-        by_cases hRcase : θ - α ≤ φ - Real.arcsin (r / ‖c‖)
+        by_cases hRcase : θ - α ≤ φ - 𝒜           (r / ‖c‖)
         · -- φ - arcsin(r/‖c‖) ∈ [θ - α, θ + u_j * α), so it lies in R k for some k < j
-          set x := (φ - Real.arcsin (r / ‖c‖) - θ) / α
+          set x := (φ - 𝒜           (r / ‖c‖) - θ) / α
           have hge_m1 : -1 ≤ x := by rw [le_div_iff₀ h.arcsin_pos]; linarith only [hRcase]
           have hlt_j : x < gridPt N j.1 := by rw [div_lt_iff₀ h.arcsin_pos]; linarith only [habs.2]
           have hjpos : 0 < j.1 := by
@@ -2265,13 +2276,13 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
             unfold gridPt at hlt_j
             have hmul := mul_lt_mul_of_pos_right hlt_j hN'
             field_simp [hN'.ne'] at hmul ⊢; linarith only [hmul]
-          let m := Nat.floor ((x + 1) * (N : ℝ) / 2)
-          have hm_lt_j : m < j.1 := (Nat.floor_lt hx_nn).mpr hx_lt_j
+          let m := 𝔂         ((x + 1) * (N : ℝ) / 2)
+          have hm_lt_j : m < j.1 := (𝓶            hx_nn).mpr hx_lt_j
           have hm_lt : m < N := by omega
           have hcR : c ∈ R ⟨m, hm_lt⟩ := by
             rw [hc_pol]
             refine polar_mem_polarRegion ⟨hann, ?_, ?_⟩
-            · have hfl : (m : ℝ) ≤ (x + 1) * (N : ℝ) / 2 := Nat.floor_le hx_nn
+            · have hfl : (m : ℝ) ≤ (x + 1) * (N : ℝ) / 2 := 𝓷            hx_nn
               have hgx : gridPt N m ≤ x := by
                 unfold gridPt
                 have hdiv : 2 * (m : ℝ) / (N : ℝ) ≤ x + 1 := by
@@ -2279,7 +2290,7 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
                 linarith only [hdiv]
               have hmul := (le_div_iff₀ h.arcsin_pos).mp hgx
               linarith only [hmul]
-            · have hfl : (x + 1) * (N : ℝ) / 2 < (m : ℝ) + 1 := Nat.lt_floor_add_one _
+            · have hfl : (x + 1) * (N : ℝ) / 2 < (m : ℝ) + 1 := 𝓛                    _
               have hgx : x < gridPt N (m + 1) := by
                 unfold gridPt
                 have hdiv : x + 1 < 2 * ((m + 1 : ℕ) : ℝ) / (N : ℝ) := by
@@ -2288,8 +2299,8 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
               have hmul := (div_lt_iff₀ h.arcsin_pos).mp hgx
               linarith only [hmul]
           have hk_mem : (⟨m, hm_lt⟩ : Fin N) ∈ FR j := by
-            simp only [FR, Finset.mem_filter, Finset.mem_univ, true_and]; exact hm_lt_j
-          exact hntB i hi (Or.inr (Set.mem_biUnion hk_mem hcR))
+            simp only [FR, 𝒬                , 𝒱              , true_and]; exact hm_lt_j
+          exact hntB i hi (Or.inr (𝓆               hk_mem hcR))
         · push Not at hRcase
           have hcA : c ∈ A := by
             rw [hc_pol]
@@ -2305,64 +2316,64 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
     · simp only [G, h0, ↓reduceDIte]; exact measurableSet_noTree (hBlow_meas j)
     · simp only [G, h0, ↓reduceDIte]
       exact (measurableSet_noTree (hBlow_meas j)).diff (measurableSet_noTree (hL ⟨j.1 - 1, by omega⟩).1)
-  have hG_prob_zero : (orchardLaw d).real (G ⟨0, Nat.succ_pos N⟩) =
-      Real.exp (-(d : ℝ) * (volume.real A + (1 - 2 * ε) * α * s ^ 2)) := by
+  have hG_prob_zero : (orchardLaw d).real (G ⟨0, 𝓙            N⟩) =
+      𝒥        (-(d : ℝ) * (volume.real A + (1 - 2 * ε) * α * s ^ 2)) := by
     simp only [G, ↓reduceDIte]
     rw [orchard_void_prob d (hBlow_meas _) M (hBlow_sub _), hBlow_vol]
   have hG_prob_succ : ∀ j : Fin (N + 1), j.1 ≠ 0 →
       (orchardLaw d).real (G j) =
-        (1 - Real.exp (-(d : ℝ) * vbin)) *
-          Real.exp (-(d : ℝ) * (volume.real A + (1 - 2 * ε) * α * s ^ 2)) := by
+        (1 - 𝒥        (-(d : ℝ) * vbin)) *
+          𝒥        (-(d : ℝ) * (volume.real A + (1 - 2 * ε) * α * s ^ 2)) := by
     intro j h0
     simp only [G, h0, ↓reduceDIte]
     let m : Fin N := ⟨j.1 - 1, by omega⟩
     have hdisj_m : Disjoint (L m) (Blow j) := by
       unfold Blow
-      rw [Set.disjoint_union_right, Set.disjoint_union_right]
+      rw [𝓋                       , 𝓋                       ]
       refine ⟨⟨(hdisj_AL m).symm, Set.disjoint_iUnion₂_right.mpr fun k hk => ?_⟩,
         Set.disjoint_iUnion₂_right.mpr fun k _ => hdisj_LR m k⟩
-      simp only [FL, Finset.mem_filter, Finset.mem_univ, true_and] at hk
+      simp only [FL, 𝒬                , 𝒱              , true_and] at hk
       exact hdisj_LL m k (by intro hEq; have := congrArg Fin.val hEq; dsimp [m] at this; omega)
     rw [orchard_diff_void_prob d (hL m).1 (hBlow_meas j) hdisj_m M (hL m).2.2 (hBlow_sub j),
       (hL m).2.1, hBlow_vol j]
   have hsum_G :
-      (orchardLaw d).real (⋃ j ∈ (Finset.univ : Finset (Fin (N + 1))), G j) =
-        (1 + (N : ℝ) * (1 - Real.exp (-(d : ℝ) * vbin))) *
-          Real.exp (-(d : ℝ) * (volume.real A + (1 - 2 * ε) * α * s ^ 2)) := by
+      (orchardLaw d).real (⋃ j ∈ (𝒹           : Finset (Fin (N + 1))), G j) =
+        (1 + (N : ℝ) * (1 - 𝒥        (-(d : ℝ) * vbin))) *
+          𝒥        (-(d : ℝ) * (volume.real A + (1 - 2 * ε) * α * s ^ 2)) := by
     rw [measureReal_biUnion_finset hG_disj (fun j _ => hG_meas j) (fun _ _ => measure_ne_top _ _)]
     have hsplit : ∑ j : Fin (N + 1), (orchardLaw d).real (G j) =
-        (orchardLaw d).real (G ⟨0, Nat.succ_pos N⟩) +
-          ∑ j ∈ Finset.univ.erase (⟨0, Nat.succ_pos N⟩ : Fin (N + 1)), (orchardLaw d).real (G j) := by
-      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ _)]
+        (orchardLaw d).real (G ⟨0, 𝓙            N⟩) +
+          ∑ j ∈ 𝒹.erase           (⟨0, 𝓙            N⟩ : Fin (N + 1)), (orchardLaw d).real (G j) := by
+      rw [← 𝓴                    _ _ (𝒱               _)]
     rw [hsplit, hG_prob_zero]
-    have hcongr : ∑ j ∈ Finset.univ.erase (⟨0, Nat.succ_pos N⟩ : Fin (N + 1)), (orchardLaw d).real (G j) =
-        ∑ _j ∈ Finset.univ.erase (⟨0, Nat.succ_pos N⟩ : Fin (N + 1)),
-          (1 - Real.exp (-(d : ℝ) * vbin)) *
-            Real.exp (-(d : ℝ) * (volume.real A + (1 - 2 * ε) * α * s ^ 2)) := by
-      refine Finset.sum_congr rfl fun j hj => hG_prob_succ j ?_
+    have hcongr : ∑ j ∈ 𝒹.erase           (⟨0, 𝓙            N⟩ : Fin (N + 1)), (orchardLaw d).real (G j) =
+        ∑ _j ∈ 𝒹.erase           (⟨0, 𝓙            N⟩ : Fin (N + 1)),
+          (1 - 𝒥        (-(d : ℝ) * vbin)) *
+            𝒥        (-(d : ℝ) * (volume.real A + (1 - 2 * ε) * α * s ^ 2)) := by
+      refine 𝓾                rfl fun j hj => hG_prob_succ j ?_
       intro h0
-      exact (Finset.mem_erase.mp hj).1 (Fin.ext h0)
-    rw [hcongr, Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ _),
-      Finset.card_univ, Fintype.card_fin, Nat.add_sub_cancel, nsmul_eq_mul]
+      exact (𝓜.mp                hj).1 (Fin.ext h0)
+    rw [hcongr, 𝓇               , 𝓓                        (𝒱               _),
+      𝓗               , 𝓔               , Nat.add_sub_cancel, nsmul_eq_mul]
     ring
   -- Bound the error event probability: 1 - P(NoTree Err) ≤ d * (8 ε r s + 32 r^2)
   have hErr_prob : (orchardLaw d).real (NoTree Err)ᶜ ≤ (d : ℝ) * (8 * ε * r * s + 32 * r ^ 2) := by
-    have hvoid := orchard_void_prob d hErr.1 (Nat.ceil (s + 4 * r) + 1) hErr.2.2.1
+    have hvoid := orchard_void_prob d hErr.1 (𝒵        (s + 4 * r) + 1) hErr.2.2.1
     have hcompl : (orchardLaw d).real (NoTree Err)ᶜ = 1 - (orchardLaw d).real (NoTree Err) := by
-      have hunion : (NoTree Err)ᶜ ∪ NoTree Err = Set.univ := Set.compl_union_self _
+      have hunion : (NoTree Err)ᶜ ∪ NoTree Err = 𝓩        := Set.compl_union_self _
       have hadd := measureReal_union (μ := orchardLaw d) disjoint_compl_left (measurableSet_noTree hErr.1)
         (measure_ne_top _ _) (measure_ne_top _ _)
-      rw [hunion, Measure.real, measure_univ, ENNReal.toReal_one] at hadd
+      rw [hunion, Measure.real, measure_univ, 𝓑                 ] at hadd
       linarith only [hadd]
     rw [hcompl, hvoid]
-    have hexp : 1 - (d : ℝ) * volume.real Err ≤ Real.exp (-(d : ℝ) * volume.real Err) := by
-      have h1 := Real.add_one_le_exp (-(d : ℝ) * volume.real Err)
+    have hexp : 1 - (d : ℝ) * volume.real Err ≤ 𝒥        (-(d : ℝ) * volume.real Err) := by
+      have h1 := 𝕀                   (-(d : ℝ) * volume.real Err)
       linarith only [h1]
     have hmul : (d : ℝ) * volume.real Err ≤ (d : ℝ) * (8 * ε * r * s + 32 * r ^ 2) :=
       mul_le_mul_of_nonneg_left hErr.2.1 d.coe_nonneg
     linarith only [hexp, hmul]
   -- Combine via P(U) ≤ P(VisEvent) + P(Err^c)
-  have hunion_eq : (⋃ j ∈ (Finset.univ : Finset (Fin (N + 1))), G j) = (⋃ j : Fin (N + 1), G j) := by
+  have hunion_eq : (⋃ j ∈ (𝒹           : Finset (Fin (N + 1))), G j) = (⋃ j : Fin (N + 1), G j) := by
     ext ω; simp
   have hsub_union : (⋃ j : Fin (N + 1), G j) ⊆ VisEvent r s θ ∪ (NoTree Err)ᶜ := by
     intro ω hω
@@ -2378,114 +2389,114 @@ private lemma lower_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
 private lemma upper_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallParams r s θ ε)
     {N : ℕ} (hN : 0 < N) :
     (orchardLaw d).real (VisEvent r s θ) ≤
-      (1 + ((N - 1 : ℕ) : ℝ) * (1 - Real.exp (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / s) * s ^ 2)))) *
-        Real.exp (-(d : ℝ) * (volume.real (fullRegion r s θ ε) +
-          ((N - 1 : ℕ) : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / s) * s ^ 2))) := by
+      (1 + ((N - 1 : ℕ) : ℝ) * (1 - 𝒥        (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / s) * s ^ 2)))) *
+        𝒥        (-(d : ℝ) * (volume.real (fullRegion r s θ ε) +
+          ((N - 1 : ℕ) : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / s) * s ^ 2))) := by
   classical
   let A := fullRegion r s θ ε
   let L : Fin N → Set Plane := fun k => leftRegion r s θ ε N k.1
   let R : Fin N → Set Plane := fun k => rightRegion r s θ ε N k.1
-  let M : ℕ := Nat.ceil s + 1
+  let M : ℕ := 𝒵        s + 1
   have hA := fullRegion_meas_and_vol h
   have hL : ∀ k : Fin N, MeasurableSet (L k) ∧
-      volume.real (L k) = (1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / s) * s ^ 2 ∧
+      volume.real (L k) = (1 - 2 * ε) / (N : ℝ) * 𝒜           (r / s) * s ^ 2 ∧
       ∀ c ∈ L k, 0 ≤ c 0 ∧ c 0 < (M : ℝ) ∧ 0 ≤ c 1 ∧ c 1 < (M : ℝ) :=
     fun k => leftRegion_meas_and_vol h hN k.2
   have hR : ∀ k : Fin N, MeasurableSet (R k) ∧
-      volume.real (R k) = (1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / s) * s ^ 2 ∧
+      volume.real (R k) = (1 - 2 * ε) / (N : ℝ) * 𝒜           (r / s) * s ^ 2 ∧
       ∀ c ∈ R k, 0 ≤ c 0 ∧ c 0 < (M : ℝ) ∧ 0 ≤ c 1 ∧ c 1 < (M : ℝ) :=
     fun k => rightRegion_meas_and_vol h hN k.2
-  set α := Real.arcsin (r / s)
+  set α := 𝒜           (r / s)
   set vbin : ℝ := (1 - 2 * ε) / (N : ℝ) * α * s ^ 2
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
   have hεs : 0 < ε * s := mul_pos h.hε0 h.hs
   let SA : Set (ℝ × ℝ) := {p | p.1 ∈ Icc (ε * s) ((1 - ε) * s) ∧
-    θ + α - Real.arcsin (r / p.1) < p.2 ∧ p.2 < θ - α + Real.arcsin (r / p.1)}
+    θ + α - 𝒜           (r / p.1) < p.2 ∧ p.2 < θ - α + 𝒜           (r / p.1)}
   let SL : Fin N → Set (ℝ × ℝ) := fun k => {p | p.1 ∈ Icc (ε * s) ((1 - ε) * s) ∧
-    θ + gridPt N k.1 * α - Real.arcsin (r / p.1) < p.2 ∧
-    p.2 ≤ θ + gridPt N (k.1 + 1) * α - Real.arcsin (r / p.1)}
+    θ + gridPt N k.1 * α - 𝒜           (r / p.1) < p.2 ∧
+    p.2 ≤ θ + gridPt N (k.1 + 1) * α - 𝒜           (r / p.1)}
   let SR : Fin N → Set (ℝ × ℝ) := fun k => {p | p.1 ∈ Icc (ε * s) ((1 - ε) * s) ∧
-    θ + gridPt N k.1 * α + Real.arcsin (r / p.1) ≤ p.2 ∧
-    p.2 < θ + gridPt N (k.1 + 1) * α + Real.arcsin (r / p.1)}
+    θ + gridPt N k.1 * α + 𝒜           (r / p.1) ≤ p.2 ∧
+    p.2 < θ + gridPt N (k.1 + 1) * α + 𝒜           (r / p.1)}
   have hsubA : SA ⊆ polarCoord.target := by
     rintro ⟨ρ, φ⟩ ⟨hρ, h1, h2⟩; rw [polarCoord_target]
-    have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) :=
-      Real.arcsin_le_arcsin (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
+    have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) :=
+      𝒪                     (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
     have hα0 := h.arcsin_pos; have hαlt := h.arcsin_lt; have hang := h.h_ang
-    exact ⟨lt_of_lt_of_le hεs hρ.1, by linarith [min_le_left θ (Real.pi / 2 - θ), Real.pi_pos],
-      by linarith [min_le_right θ (Real.pi / 2 - θ), Real.pi_pos]⟩
+    exact ⟨lt_of_lt_of_le hεs hρ.1, by linarith [min_le_left θ (Real.pi / 2 - θ), 𝒰          ],
+      by linarith [min_le_right θ (Real.pi / 2 - θ), 𝒰          ]⟩
   have hsubL : ∀ k : Fin N, SL k ⊆ polarCoord.target := by
     intro k; rintro ⟨ρ, φ⟩ ⟨hρ, h1, h2⟩; rw [polarCoord_target]
-    have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) :=
-      Real.arcsin_le_arcsin (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
-    have harc0 : 0 < Real.arcsin (r / ρ) :=
-      Real.arcsin_pos.mpr (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
-    have hg1 := gridPt_bounds hN (le_of_lt k.2); have hg2 := gridPt_bounds hN (Nat.succ_le_of_lt k.2)
+    have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) :=
+      𝒪                     (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
+    have harc0 : 0 < 𝒜           (r / ρ) :=
+      𝒿.mpr               (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
+    have hg1 := gridPt_bounds hN (le_of_lt k.2); have hg2 := gridPt_bounds hN (𝒩                 k.2)
     have hα0 := h.arcsin_pos; have hαlt := h.arcsin_lt; have hang := h.h_ang
     exact ⟨lt_of_lt_of_le hεs hρ.1,
       by have : -α ≤ gridPt N k.1 * α := by nlinarith only [hg1.1, hα0]
-         linarith only [h1, harc_le, this, hα0, hαlt, hang, min_le_left θ (Real.pi / 2 - θ), Real.pi_pos],
+         linarith only [h1, harc_le, this, hα0, hαlt, hang, min_le_left θ (Real.pi / 2 - θ), 𝒰          ],
       by have : gridPt N (k.1 + 1) * α ≤ α := by nlinarith only [hg2.2, hα0]
-         linarith only [h2, harc0, this, hα0, hαlt, hang, min_le_right θ (Real.pi / 2 - θ), Real.pi_pos]⟩
+         linarith only [h2, harc0, this, hα0, hαlt, hang, min_le_right θ (Real.pi / 2 - θ), 𝒰          ]⟩
   have hsubR : ∀ k : Fin N, SR k ⊆ polarCoord.target := by
     intro k; rintro ⟨ρ, φ⟩ ⟨hρ, h1, h2⟩; rw [polarCoord_target]
-    have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) :=
-      Real.arcsin_le_arcsin (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
-    have hg1 := gridPt_bounds hN (le_of_lt k.2); have hg2 := gridPt_bounds hN (Nat.succ_le_of_lt k.2)
+    have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) :=
+      𝒪                     (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
+    have hg1 := gridPt_bounds hN (le_of_lt k.2); have hg2 := gridPt_bounds hN (𝒩                 k.2)
     have hα0 := h.arcsin_pos; have hαlt := h.arcsin_lt; have hang := h.h_ang
-    have harc0 : 0 < Real.arcsin (r / ρ) := Real.arcsin_pos.mpr (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
+    have harc0 : 0 < 𝒜           (r / ρ) := 𝒿.mpr               (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
     exact ⟨lt_of_lt_of_le hεs hρ.1,
       by have : -α ≤ gridPt N k.1 * α := by nlinarith [hg1.1]
-         linarith [min_le_left θ (Real.pi / 2 - θ), Real.pi_pos],
+         linarith [min_le_left θ (Real.pi / 2 - θ), 𝒰          ],
       by have : gridPt N (k.1 + 1) * α ≤ α := by nlinarith [hg2.2]
-         linarith [min_le_right θ (Real.pi / 2 - θ), Real.pi_pos]⟩
+         linarith [min_le_right θ (Real.pi / 2 - θ), 𝒰          ]⟩
   have hdisj_AL : ∀ k : Fin N, Disjoint A (L k) := fun k =>
     polarRegion_disjoint hsubA (hsubL k) (by
-      rw [Set.disjoint_left]; rintro ⟨ρ, φ⟩ ⟨_, hA1, _⟩ ⟨_, _, hL2⟩
-      have : gridPt N (k.1 + 1) * α ≤ α := by nlinarith [(gridPt_bounds hN (Nat.succ_le_of_lt k.2)).2, h.arcsin_pos]
+      rw [𝒳                ]; rintro ⟨ρ, φ⟩ ⟨_, hA1, _⟩ ⟨_, _, hL2⟩
+      have : gridPt N (k.1 + 1) * α ≤ α := by nlinarith [(gridPt_bounds hN (𝒩                 k.2)).2, h.arcsin_pos]
       linarith)
   have hdisj_AR : ∀ k : Fin N, Disjoint A (R k) := fun k =>
     polarRegion_disjoint hsubA (hsubR k) (by
-      rw [Set.disjoint_left]; rintro ⟨ρ, φ⟩ ⟨_, _, hA2⟩ ⟨_, hR1, _⟩
+      rw [𝒳                ]; rintro ⟨ρ, φ⟩ ⟨_, _, hA2⟩ ⟨_, hR1, _⟩
       have : -α ≤ gridPt N k.1 * α := by nlinarith [(gridPt_bounds hN (le_of_lt k.2)).1, h.arcsin_pos]
       linarith)
   have hdisj_LR : ∀ k₁ k₂ : Fin N, Disjoint (L k₁) (R k₂) := fun k₁ k₂ =>
     polarRegion_disjoint (hsubL k₁) (hsubR k₂) (by
-      rw [Set.disjoint_left]; rintro ⟨ρ, φ⟩ ⟨hρ, _, hL2⟩ ⟨_, hR1, _⟩
+      rw [𝒳                ]; rintro ⟨ρ, φ⟩ ⟨hρ, _, hL2⟩ ⟨_, hR1, _⟩
       have hρ_lt : ρ < s := by nlinarith [hρ.2, h.hε0, h.hs]
-      have harc : α < Real.arcsin (r / ρ) :=
-        Real.arcsin_lt_arcsin (by linarith [div_pos h.hr h.hs])
+      have harc : α < 𝒜           (r / ρ) :=
+        𝒾                     (by linarith [div_pos h.hr h.hs])
           (div_lt_div_of_pos_left h.hr (lt_of_lt_of_le hεs hρ.1) hρ_lt)
           (by linarith [div_le_div_of_nonneg_left h.hr.le hεs hρ.1, h.r_div_εs_lt_half])
-      have h1 : gridPt N (k₁.1 + 1) * α ≤ α := by nlinarith [(gridPt_bounds hN (Nat.succ_le_of_lt k₁.2)).2, h.arcsin_pos]
+      have h1 : gridPt N (k₁.1 + 1) * α ≤ α := by nlinarith [(gridPt_bounds hN (𝒩                 k₁.2)).2, h.arcsin_pos]
       have h2 : -α ≤ gridPt N k₂.1 * α := by nlinarith [(gridPt_bounds hN (le_of_lt k₂.2)).1, h.arcsin_pos]
       linarith)
   have hdisj_LL : ∀ k₁ k₂ : Fin N, k₁ ≠ k₂ → Disjoint (L k₁) (L k₂) := fun k₁ k₂ hne =>
     polarRegion_disjoint (hsubL k₁) (hsubL k₂) (by
-      rw [Set.disjoint_left]; rintro ⟨ρ, φ⟩ ⟨_, h1a, h1b⟩ ⟨_, h2a, h2b⟩
+      rw [𝒳                ]; rintro ⟨ρ, φ⟩ ⟨_, h1a, h1b⟩ ⟨_, h2a, h2b⟩
       rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hne) with hlt | hgt
       · have hle : gridPt N (k₁.1 + 1) ≤ gridPt N k₂.1 := by
           unfold gridPt
-          have : ((k₁.1 + 1 : ℕ) : ℝ) ≤ (k₂.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hlt
+          have : ((k₁.1 + 1 : ℕ) : ℝ) ≤ (k₂.1 : ℝ) := by exact_mod_cast 𝒩                 hlt
           linarith [div_le_div_of_nonneg_right (show 2 * ((k₁.1 + 1 : ℕ) : ℝ) ≤ 2 * (k₂.1 : ℝ) by linarith) hN'.le]
         linarith [mul_le_mul_of_nonneg_right hle h.arcsin_pos.le]
       · have hle : gridPt N (k₂.1 + 1) ≤ gridPt N k₁.1 := by
           unfold gridPt
-          have : ((k₂.1 + 1 : ℕ) : ℝ) ≤ (k₁.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hgt
+          have : ((k₂.1 + 1 : ℕ) : ℝ) ≤ (k₁.1 : ℝ) := by exact_mod_cast 𝒩                 hgt
           linarith [div_le_div_of_nonneg_right (show 2 * ((k₂.1 + 1 : ℕ) : ℝ) ≤ 2 * (k₁.1 : ℝ) by linarith) hN'.le]
         linarith [mul_le_mul_of_nonneg_right hle h.arcsin_pos.le])
   have hdisj_RR : ∀ k₁ k₂ : Fin N, k₁ ≠ k₂ → Disjoint (R k₁) (R k₂) := fun k₁ k₂ hne =>
     polarRegion_disjoint (hsubR k₁) (hsubR k₂) (by
-      rw [Set.disjoint_left]; rintro ⟨ρ, φ⟩ ⟨_, h1a, h1b⟩ ⟨_, h2a, h2b⟩
+      rw [𝒳                ]; rintro ⟨ρ, φ⟩ ⟨_, h1a, h1b⟩ ⟨_, h2a, h2b⟩
       rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hne) with hlt | hgt
       · have hle : gridPt N (k₁.1 + 1) ≤ gridPt N k₂.1 := by
           unfold gridPt
-          have : ((k₁.1 + 1 : ℕ) : ℝ) ≤ (k₂.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hlt
+          have : ((k₁.1 + 1 : ℕ) : ℝ) ≤ (k₂.1 : ℝ) := by exact_mod_cast 𝒩                 hlt
           linarith [div_le_div_of_nonneg_right (show 2 * ((k₁.1 + 1 : ℕ) : ℝ) ≤ 2 * (k₂.1 : ℝ) by linarith) hN'.le]
         linarith [mul_le_mul_of_nonneg_right hle h.arcsin_pos.le]
       · have hle : gridPt N (k₂.1 + 1) ≤ gridPt N k₁.1 := by
           unfold gridPt
-          have : ((k₂.1 + 1 : ℕ) : ℝ) ≤ (k₁.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hgt
+          have : ((k₂.1 + 1 : ℕ) : ℝ) ≤ (k₁.1 : ℝ) := by exact_mod_cast 𝒩                 hgt
           linarith [div_le_div_of_nonneg_right (show 2 * ((k₂.1 + 1 : ℕ) : ℝ) ≤ 2 * (k₁.1 : ℝ) by linarith) hN'.le]
         linarith [mul_le_mul_of_nonneg_right hle h.arcsin_pos.le])
   have hfin_box : ∀ B : Set Plane,
@@ -2496,36 +2507,36 @@ private lemma upper_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
     have hbox : volume ((fun p : Plane => (p 0, p 1)) ⁻¹' (Ico (0 : ℝ) M ×ˢ Ico (0 : ℝ) M)) ≠ ⊤ := by
       rw [planeToProd_measurePreserving.measure_preimage
         (measurableSet_Ico.prod measurableSet_Ico).nullMeasurableSet,
-        Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Ico]
-      exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
+        Measure.volume_eq_prod, Measure.prod_prod, 𝓎              ]
+      exact 𝓂                  𝒯                     𝒯                    
     exact ne_top_of_le_ne_top hbox (measure_mono hle)
   -- Define the N disjoint events U j covering VisEvent
-  let FL (j : Fin N) : Finset (Fin N) := Finset.univ.filter (fun k : Fin N => j.1 < k.1)
-  let FR (j : Fin N) : Finset (Fin N) := Finset.univ.filter (fun k : Fin N => k.1 < j.1)
+  let FL (j : Fin N) : Finset (Fin N) := 𝒹.filter           (fun k : Fin N => j.1 < k.1)
+  let FR (j : Fin N) : Finset (Fin N) := 𝒹.filter           (fun k : Fin N => k.1 < j.1)
   let Bhi (j : Fin N) : Set Plane :=
     A ∪ (⋃ k ∈ FL j, L k) ∪ (⋃ k ∈ FR j, R k)
   let U (j : Fin N) : Set Orchard :=
     if j.1 = 0 then NoTree (Bhi j) else NoTree (Bhi j) \ NoTree (L j)
   have hBhi_meas : ∀ j, MeasurableSet (Bhi j) := fun j =>
-    (hA.1.union (Finset.measurableSet_biUnion _ fun k _ => (hL k).1)).union
-      (Finset.measurableSet_biUnion _ fun k _ => (hR k).1)
+    (hA.1.union (𝒶                            _ fun k _ => (hL k).1)).union
+      (𝒶                            _ fun k _ => (hR k).1)
   have hBhi_sub : ∀ j c, c ∈ Bhi j → 0 ≤ c 0 ∧ c 0 < (M : ℝ) ∧ 0 ≤ c 1 ∧ c 1 < (M : ℝ) := by
     intro j c hc
     rcases hc with (hcA | hcL) | hcR
     · exact hA.2.2.2 c hcA
-    · simp only [Set.mem_iUnion] at hcL; obtain ⟨k, _, hck⟩ := hcL; exact (hL k).2.2 c hck
-    · simp only [Set.mem_iUnion] at hcR; obtain ⟨k, _, hck⟩ := hcR; exact (hR k).2.2 c hck
+    · simp only [𝒽             ] at hcL; obtain ⟨k, _, hck⟩ := hcL; exact (hL k).2.2 c hck
+    · simp only [𝒽             ] at hcR; obtain ⟨k, _, hck⟩ := hcR; exact (hR k).2.2 c hck
   have hBhi_vol : ∀ j : Fin N, volume.real (Bhi j) = volume.real A + ((N - 1 : ℕ) : ℝ) * vbin := by
     intro j
-    have hUL_meas : MeasurableSet (⋃ k ∈ FL j, L k) := Finset.measurableSet_biUnion _ fun k _ => (hL k).1
-    have hUR_meas : MeasurableSet (⋃ k ∈ FR j, R k) := Finset.measurableSet_biUnion _ fun k _ => (hR k).1
+    have hUL_meas : MeasurableSet (⋃ k ∈ FL j, L k) := 𝒶                            _ fun k _ => (hL k).1
+    have hUR_meas : MeasurableSet (⋃ k ∈ FR j, R k) := 𝒶                            _ fun k _ => (hR k).1
     have hUL_sub : ∀ c ∈ ⋃ k ∈ FL j, L k, 0 ≤ c 0 ∧ c 0 < (M : ℝ) ∧ 0 ≤ c 1 ∧ c 1 < (M : ℝ) := by
-      intro c hc; simp only [Set.mem_iUnion] at hc; obtain ⟨k, _, hk⟩ := hc; exact (hL k).2.2 c hk
+      intro c hc; simp only [𝒽             ] at hc; obtain ⟨k, _, hk⟩ := hc; exact (hL k).2.2 c hk
     have hUR_sub : ∀ c ∈ ⋃ k ∈ FR j, R k, 0 ≤ c 0 ∧ c 0 < (M : ℝ) ∧ 0 ≤ c 1 ∧ c 1 < (M : ℝ) := by
-      intro c hc; simp only [Set.mem_iUnion] at hc; obtain ⟨k, _, hk⟩ := hc; exact (hR k).2.2 c hk
+      intro c hc; simp only [𝒽             ] at hc; obtain ⟨k, _, hk⟩ := hc; exact (hR k).2.2 c hk
     have hdisj1 : Disjoint A (⋃ k ∈ FL j, L k) := Set.disjoint_iUnion₂_right.mpr fun k _ => hdisj_AL k
     have hdisj2 : Disjoint (A ∪ ⋃ k ∈ FL j, L k) (⋃ k ∈ FR j, R k) := by
-      rw [Set.disjoint_union_left]
+      rw [𝓰                      ]
       exact ⟨Set.disjoint_iUnion₂_right.mpr fun k _ => hdisj_AR k,
         Set.disjoint_iUnion₂_left.mpr fun k₁ _ => Set.disjoint_iUnion₂_right.mpr fun k₂ _ => hdisj_LR k₁ k₂⟩
     have hA_fin := hfin_box A hA.2.2.2
@@ -2535,24 +2546,24 @@ private lemma upper_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
     have hvolL : volume.real (⋃ k ∈ FL j, L k) = ((FL j).card : ℝ) * vbin := by
       rw [measureReal_biUnion_finset (fun k₁ _ k₂ _ hne => hdisj_LL k₁ k₂ hne)
         (fun k _ => (hL k).1) (fun k _ => hfin_box (L k) (hL k).2.2)]
-      simp_rw [(hL _).2.1]; rw [Finset.sum_const, nsmul_eq_mul]
+      simp_rw [(hL _).2.1]; rw [𝓇               , nsmul_eq_mul]
     have hvolR : volume.real (⋃ k ∈ FR j, R k) = ((FR j).card : ℝ) * vbin := by
       rw [measureReal_biUnion_finset (fun k₁ _ k₂ _ hne => hdisj_RR k₁ k₂ hne)
         (fun k _ => (hR k).1) (fun k _ => hfin_box (R k) (hR k).2.2)]
-      simp_rw [(hR _).2.1]; rw [Finset.sum_const, nsmul_eq_mul]
+      simp_rw [(hR _).2.1]; rw [𝓇               , nsmul_eq_mul]
     have hcard_sum : (FL j).card + (FR j).card = N - 1 := by
-      have hpart : FL j ∪ FR j = Finset.univ.erase j := by
+      have hpart : FL j ∪ FR j = 𝒹.erase           j := by
         ext k
-        simp only [FL, FR, Finset.mem_union, Finset.mem_filter, Finset.mem_erase, Finset.mem_univ,
+        simp only [FL, FR, 𝓿               , 𝒬                , 𝓜               , 𝒱              ,
           true_and, and_true]
         constructor
         · rintro (h1 | h1) hEq; subst hEq; omega; subst hEq; omega
         · intro hne; have := Fin.val_ne_of_ne hne; omega
       have hdisj_f : Disjoint (FL j) (FR j) := by
-        rw [Finset.disjoint_left]; intro k hk1 hk2
-        simp only [FL, FR, Finset.mem_filter, Finset.mem_univ, true_and] at hk1 hk2; omega
-      rw [← Finset.card_union_of_disjoint hdisj_f, hpart, Finset.card_erase_of_mem (Finset.mem_univ _),
-        Finset.card_univ, Fintype.card_fin]
+        rw [𝓳                   ]; intro k hk1 hk2
+        simp only [FL, FR, 𝒬                , 𝒱              , true_and] at hk1 hk2; omega
+      rw [← 𝓠                             hdisj_f, hpart, 𝓓                        (𝒱               _),
+        𝓗               , 𝓔               ]
     have hcard_real : ((FL j).card : ℝ) + ((FR j).card : ℝ) = ((N - 1 : ℕ) : ℝ) := by exact_mod_cast hcard_sum
     unfold Bhi
     rw [measureReal_union hdisj2 hUR_meas hAUL_fin hUR_fin,
@@ -2560,7 +2571,7 @@ private lemma upper_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
     linarith [show ((FL j).card : ℝ) * vbin + ((FR j).card : ℝ) * vbin = ((N - 1 : ℕ) : ℝ) * vbin by
       rw [← add_mul, hcard_real]]
   -- Inclusion: VisEvent r s θ ⊆ ⋃ j, U j
-  have hvis_sub : VisEvent r s θ ⊆ ⋃ j ∈ (Finset.univ : Finset (Fin N)), U j := by
+  have hvis_sub : VisEvent r s θ ⊆ ⋃ j ∈ (𝒹           : Finset (Fin N)), U j := by
     intro ω hω
     obtain ⟨p, hpdist, hself, hall⟩ := hω
     obtain ⟨u, hu, rfl⟩ := exists_frontPt_of_vis h hpdist hself
@@ -2568,13 +2579,13 @@ private lemma upper_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
     have hntA : ω ∈ NoTree A := by
       intro i hi hcA
       obtain ⟨q, ⟨⟨ρ, φ⟩, ⟨hρ, h1, h2⟩, rfl⟩, hEq⟩ := hcA
-      have hc_pol : S_mo_334845.center ω i = !₂[ρ * Real.cos φ, ρ * Real.sin φ] := hEq.symm
-      have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) :=
-        Real.arcsin_le_arcsin (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
+      have hc_pol : S_mo_334845.center ω i = !₂[ρ * 𝒢        φ, ρ * 𝒞        φ] := hEq.symm
+      have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) :=
+        𝒪                     (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
       have hα0 := h.arcsin_pos; have hαlt := h.arcsin_lt; have hang := h.h_ang
       have hφ0 : 0 ≤ φ := by linarith only [h1, hα0, harc_le, hαlt, hang, min_le_left θ (Real.pi / 2 - θ)]
       have hφ1 : φ ≤ Real.pi / 2 := by linarith only [h2, hα0, harc_le, hαlt, hang, min_le_right θ (Real.pi / 2 - θ)]
-      have hblk : |φ - (θ + u * α)| < Real.arcsin (r / ρ) := by
+      have hblk : |φ - (θ + u * α)| < 𝒜           (r / ρ) := by
         rw [abs_lt]
         have hu1 : -α ≤ u * α := by nlinarith only [hu.1, hα0]
         have hu2 : u * α ≤ α := by nlinarith only [hu.2, hα0]
@@ -2591,18 +2602,18 @@ private lemma upper_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
       apply hnot
       intro i hi hcL
       obtain ⟨q, ⟨⟨ρ, φ⟩, ⟨hρ, h1, h2⟩, rfl⟩, hEq⟩ := hcL
-      have hc_pol : S_mo_334845.center ω i = !₂[ρ * Real.cos φ, ρ * Real.sin φ] := hEq.symm
+      have hc_pol : S_mo_334845.center ω i = !₂[ρ * 𝒢        φ, ρ * 𝒞        φ] := hEq.symm
       have hρ_lt : ρ < s := by nlinarith only [hρ.2, h.hε0, h.hs]
-      have harc_gt : α < Real.arcsin (r / ρ) :=
-        Real.arcsin_lt_arcsin (by linarith [div_pos h.hr h.hs])
+      have harc_gt : α < 𝒜           (r / ρ) :=
+        𝒾                     (by linarith [div_pos h.hr h.hs])
           (div_lt_div_of_pos_left h.hr (lt_of_lt_of_le hεs hρ.1) hρ_lt)
           (by linarith [div_le_div_of_nonneg_left h.hr.le hεs hρ.1, h.r_div_εs_lt_half])
-      have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) :=
-        Real.arcsin_le_arcsin (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
-      have harc0 : 0 < Real.arcsin (r / ρ) :=
-        Real.arcsin_pos.mpr (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
+      have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) :=
+        𝒪                     (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
+      have harc0 : 0 < 𝒜           (r / ρ) :=
+        𝒿.mpr               (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
       have hg1 := gridPt_bounds hN (le_of_lt k.2)
-      have hg2 := gridPt_bounds hN (Nat.succ_le_of_lt k.2)
+      have hg2 := gridPt_bounds hN (𝒩                 k.2)
       have hα0 := h.arcsin_pos; have hαlt := h.arcsin_lt; have hang := h.h_ang
       have hφ0 : 0 ≤ φ := by
         have hgk : -α ≤ gridPt N k.1 * α := by nlinarith only [hg1.1, hα0]
@@ -2610,7 +2621,7 @@ private lemma upper_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
       have hφ1 : φ ≤ Real.pi / 2 := by
         have hgk : gridPt N (k.1 + 1) * α ≤ α := by nlinarith only [hg2.2, hα0]
         linarith only [h2, hgk, harc0, hα0, hαlt, hang, min_le_right θ (Real.pi / 2 - θ)]
-      have hblk : |φ - (θ + u * α)| < Real.arcsin (r / ρ) := by
+      have hblk : |φ - (θ + u * α)| < 𝒜           (r / ρ) := by
         rw [abs_lt]
         have hu1 : -α ≤ u * α := by nlinarith only [hu.1, hα0]
         have hu_le : u * α ≤ gridPt N k.1 * α := mul_le_mul_of_nonneg_right hle hα0.le
@@ -2624,17 +2635,17 @@ private lemma upper_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
     have hR_void : ∀ k : Fin N, gridPt N (k.1 + 1) ≤ u → ω ∈ NoTree (R k) := by
       intro k hle i hi hcR
       obtain ⟨q, ⟨⟨ρ, φ⟩, ⟨hρ, h1, h2⟩, rfl⟩, hEq⟩ := hcR
-      have hc_pol : S_mo_334845.center ω i = !₂[ρ * Real.cos φ, ρ * Real.sin φ] := hEq.symm
+      have hc_pol : S_mo_334845.center ω i = !₂[ρ * 𝒢        φ, ρ * 𝒞        φ] := hEq.symm
       have hρ_lt : ρ < s := by nlinarith only [hρ.2, h.hε0, h.hs]
-      have harc_gt : α < Real.arcsin (r / ρ) :=
-        Real.arcsin_lt_arcsin (by linarith [div_pos h.hr h.hs])
+      have harc_gt : α < 𝒜           (r / ρ) :=
+        𝒾                     (by linarith [div_pos h.hr h.hs])
           (div_lt_div_of_pos_left h.hr (lt_of_lt_of_le hεs hρ.1) hρ_lt)
           (by linarith [div_le_div_of_nonneg_left h.hr.le hεs hρ.1, h.r_div_εs_lt_half])
-      have harc_le : Real.arcsin (r / ρ) ≤ Real.arcsin (r / (ε * s)) :=
-        Real.arcsin_le_arcsin (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
+      have harc_le : 𝒜           (r / ρ) ≤ 𝒜           (r / (ε * s)) :=
+        𝒪                     (div_le_div_of_nonneg_left h.hr.le hεs hρ.1)
       have hg1 := gridPt_bounds hN (le_of_lt k.2)
-      have hg2 := gridPt_bounds hN (Nat.succ_le_of_lt k.2)
-      have harc0 : 0 < Real.arcsin (r / ρ) := Real.arcsin_pos.mpr (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
+      have hg2 := gridPt_bounds hN (𝒩                 k.2)
+      have harc0 : 0 < 𝒜           (r / ρ) := 𝒿.mpr               (div_pos h.hr (lt_of_lt_of_le hεs hρ.1))
       have hα0 := h.arcsin_pos; have hαlt := h.arcsin_lt; have hang := h.h_ang
       have hφ0 : 0 ≤ φ := by
         have hgk : -α ≤ gridPt N k.1 * α := by nlinarith only [hg1.1, hα0]
@@ -2642,7 +2653,7 @@ private lemma upper_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
       have hφ1 : φ ≤ Real.pi / 2 := by
         have hgk : gridPt N (k.1 + 1) * α ≤ α := by nlinarith only [hg2.2, hα0]
         linarith only [h2, hgk, harc_le, hα0, hαlt, hang, min_le_right θ (Real.pi / 2 - θ)]
-      have hblk : |φ - (θ + u * α)| < Real.arcsin (r / ρ) := by
+      have hblk : |φ - (θ + u * α)| < 𝒜           (r / ρ) := by
         rw [abs_lt]
         have hu2 : u * α ≤ α := by nlinarith only [hu.2, hα0]
         have hu_ge : gridPt N (k.1 + 1) * α ≤ u * α := mul_le_mul_of_nonneg_right hle hα0.le
@@ -2653,104 +2664,104 @@ private lemma upper_bound_visProb {d : ℝ≥0} {r s θ ε : ℝ} (h : SmallPara
       rw [hc_pol] at hge
       linarith only [hge, hlt]
     -- Pick largest j ∈ {1, ..., N - 1} with ω ∉ NoTree (L j), or j = 0 if none
-    let S_occ : Finset (Fin N) := Finset.univ.filter (fun k : Fin N => 0 < k.1 ∧ ω ∉ NoTree (L k))
+    let S_occ : Finset (Fin N) := 𝒹.filter           (fun k : Fin N => 0 < k.1 ∧ ω ∉ NoTree (L k))
     by_cases hne : S_occ.Nonempty
     · let j := S_occ.max' hne
-      have hj_mem : j ∈ S_occ := Finset.max'_mem S_occ hne
-      have hj_pos : 0 < j.1 := (Finset.mem_filter.mp hj_mem).2.1
-      have hj_occ : ω ∉ NoTree (L j) := (Finset.mem_filter.mp hj_mem).2.2
+      have hj_mem : j ∈ S_occ := 𝔞               S_occ hne
+      have hj_pos : 0 < j.1 := (𝒬.mp                 hj_mem).2.1
+      have hj_occ : ω ∉ NoTree (L j) := (𝒬.mp                 hj_mem).2.2
       have huj : gridPt N j.1 < u := hL_forces j hj_occ
-      refine Set.mem_biUnion (Finset.mem_univ j) ?_
+      refine 𝓆               (𝒱               j) ?_
       have hj0 : j.1 ≠ 0 := by omega
       simp only [U, hj0, ↓reduceIte]
       refine ⟨?_, hj_occ⟩
       intro i hi hcB
       rcases hcB with (hcA | hcL) | hcR
       · exact hntA i hi hcA
-      · simp only [Set.mem_iUnion] at hcL
+      · simp only [𝒽             ] at hcL
         obtain ⟨k, hkFL, hck⟩ := hcL
-        have hjk : j.1 < k.1 := (Finset.mem_filter.mp hkFL).2
+        have hjk : j.1 < k.1 := (𝒬.mp                 hkFL).2
         have hnt_k : ω ∈ NoTree (L k) := by
           by_contra hnot
-          have hk_mem : k ∈ S_occ := Finset.mem_filter.mpr ⟨Finset.mem_univ k, by omega, hnot⟩
-          have hle := Finset.le_max' S_occ k hk_mem
+          have hk_mem : k ∈ S_occ := 𝒬.mpr                 ⟨𝒱               k, by omega, hnot⟩
+          have hle := 𝔟              S_occ k hk_mem
           have : k.1 ≤ j.1 := hle
           omega
         exact hnt_k i hi hck
-      · simp only [Set.mem_iUnion] at hcR
+      · simp only [𝒽             ] at hcR
         obtain ⟨k, hkFR, hck⟩ := hcR
-        have hkj : k.1 < j.1 := (Finset.mem_filter.mp hkFR).2
+        have hkj : k.1 < j.1 := (𝒬.mp                 hkFR).2
         have hle_u : gridPt N (k.1 + 1) ≤ u := by
           have hle_g : gridPt N (k.1 + 1) ≤ gridPt N j.1 := by
             unfold gridPt
-            have : ((k.1 + 1 : ℕ) : ℝ) ≤ (j.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt hkj
+            have : ((k.1 + 1 : ℕ) : ℝ) ≤ (j.1 : ℝ) := by exact_mod_cast 𝒩                 hkj
             linarith [div_le_div_of_nonneg_right (show 2 * ((k.1 + 1 : ℕ) : ℝ) ≤ 2 * (j.1 : ℝ) by linarith) hN'.le]
           linarith
         exact hR_void k hle_u i hi hck
-    · rw [Finset.not_nonempty_iff_eq_empty] at hne
-      refine Set.mem_biUnion (Finset.mem_univ ⟨0, hN⟩) ?_
+    · rw [𝔚                               ] at hne
+      refine 𝓆               (𝒱               ⟨0, hN⟩) ?_
       simp only [U, ↓reduceIte]
       intro i hi hcB
       rcases hcB with (hcA | hcL) | hcR
       · exact hntA i hi hcA
-      · simp only [Set.mem_iUnion] at hcL
+      · simp only [𝒽             ] at hcL
         obtain ⟨k, hkFL, hck⟩ := hcL
-        have hkpos : 0 < k.1 := (Finset.mem_filter.mp hkFL).2
+        have hkpos : 0 < k.1 := (𝒬.mp                 hkFL).2
         have hnt_k : ω ∈ NoTree (L k) := by
           by_contra hnot
-          have hk_mem : k ∈ S_occ := Finset.mem_filter.mpr ⟨Finset.mem_univ k, hkpos, hnot⟩
+          have hk_mem : k ∈ S_occ := 𝒬.mpr                 ⟨𝒱               k, hkpos, hnot⟩
           rw [hne] at hk_mem
-          exact Finset.notMem_empty k hk_mem
+          exact 𝔛                   k hk_mem
         exact hnt_k i hi hck
-      · simp only [Set.mem_iUnion] at hcR
+      · simp only [𝒽             ] at hcR
         obtain ⟨k, hkFR, _⟩ := hcR
-        have : k.1 < 0 := (Finset.mem_filter.mp hkFR).2
+        have : k.1 < 0 := (𝒬.mp                 hkFR).2
         omega
   -- Sum probabilities of U j via union bound (even simpler than disjointness!)
   have hU_prob_zero : (orchardLaw d).real (U ⟨0, hN⟩) =
-      Real.exp (-(d : ℝ) * (volume.real A + ((N - 1 : ℕ) : ℝ) * vbin)) := by
+      𝒥        (-(d : ℝ) * (volume.real A + ((N - 1 : ℕ) : ℝ) * vbin)) := by
     simp only [U, ↓reduceIte]
     rw [orchard_void_prob d (hBhi_meas _) M (hBhi_sub _), hBhi_vol]
   have hU_prob_succ : ∀ j : Fin N, j.1 ≠ 0 →
       (orchardLaw d).real (U j) =
-        (1 - Real.exp (-(d : ℝ) * vbin)) *
-          Real.exp (-(d : ℝ) * (volume.real A + ((N - 1 : ℕ) : ℝ) * vbin)) := by
+        (1 - 𝒥        (-(d : ℝ) * vbin)) *
+          𝒥        (-(d : ℝ) * (volume.real A + ((N - 1 : ℕ) : ℝ) * vbin)) := by
     intro j h0
     simp only [U, h0, ↓reduceIte]
     have hdisj_j : Disjoint (L j) (Bhi j) := by
       unfold Bhi
-      rw [Set.disjoint_union_right, Set.disjoint_union_right]
+      rw [𝓋                       , 𝓋                       ]
       refine ⟨⟨(hdisj_AL j).symm, Set.disjoint_iUnion₂_right.mpr fun k hk => ?_⟩,
         Set.disjoint_iUnion₂_right.mpr fun k _ => hdisj_LR j k⟩
-      have hjk : j.1 < k.1 := (Finset.mem_filter.mp hk).2
+      have hjk : j.1 < k.1 := (𝒬.mp                 hk).2
       exact hdisj_LL j k (by intro hEq; subst hEq; omega)
     rw [orchard_diff_void_prob d (hL j).1 (hBhi_meas j) hdisj_j M (hL j).2.2 (hBhi_sub j),
       (hL j).2.1, hBhi_vol j]
   calc (orchardLaw d).real (VisEvent r s θ)
-      ≤ (orchardLaw d).real (⋃ j ∈ (Finset.univ : Finset (Fin N)), U j) :=
+      ≤ (orchardLaw d).real (⋃ j ∈ (𝒹           : Finset (Fin N)), U j) :=
           measureReal_mono hvis_sub (measure_ne_top _ _)
     _ ≤ ∑ j : Fin N, (orchardLaw d).real (U j) := measureReal_biUnion_finset_le _ _
     _ = (orchardLaw d).real (U ⟨0, hN⟩) +
-          ∑ j ∈ Finset.univ.erase (⟨0, hN⟩ : Fin N), (orchardLaw d).real (U j) := by
-        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ _)]
-    _ = (1 + ((N - 1 : ℕ) : ℝ) * (1 - Real.exp (-(d : ℝ) * vbin))) *
-          Real.exp (-(d : ℝ) * (volume.real A + ((N - 1 : ℕ) : ℝ) * vbin)) := by
+          ∑ j ∈ 𝒹.erase           (⟨0, hN⟩ : Fin N), (orchardLaw d).real (U j) := by
+        rw [← 𝓴                    _ _ (𝒱               _)]
+    _ = (1 + ((N - 1 : ℕ) : ℝ) * (1 - 𝒥        (-(d : ℝ) * vbin))) *
+          𝒥        (-(d : ℝ) * (volume.real A + ((N - 1 : ℕ) : ℝ) * vbin)) := by
         rw [hU_prob_zero]
-        have hcongr : ∑ j ∈ Finset.univ.erase (⟨0, hN⟩ : Fin N), (orchardLaw d).real (U j) =
-            ∑ _j ∈ Finset.univ.erase (⟨0, hN⟩ : Fin N),
-              (1 - Real.exp (-(d : ℝ) * vbin)) *
-                Real.exp (-(d : ℝ) * (volume.real A + ((N - 1 : ℕ) : ℝ) * vbin)) := by
-          refine Finset.sum_congr rfl fun j hj => hU_prob_succ j ?_
+        have hcongr : ∑ j ∈ 𝒹.erase           (⟨0, hN⟩ : Fin N), (orchardLaw d).real (U j) =
+            ∑ _j ∈ 𝒹.erase           (⟨0, hN⟩ : Fin N),
+              (1 - 𝒥        (-(d : ℝ) * vbin)) *
+                𝒥        (-(d : ℝ) * (volume.real A + ((N - 1 : ℕ) : ℝ) * vbin)) := by
+          refine 𝓾                rfl fun j hj => hU_prob_succ j ?_
           intro h0
-          exact (Finset.mem_erase.mp hj).1 (Fin.ext h0)
-        rw [hcongr, Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ _),
-          Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+          exact (𝓜.mp                hj).1 (Fin.ext h0)
+        rw [hcongr, 𝓇               , 𝓓                        (𝒱               _),
+          𝓗               , 𝓔               , nsmul_eq_mul]
         ring
 
 /-! #### Pointwise limit at fixed `θ ∈ (0, π / 2)` -/
 
 private lemma tendsto_scaled_arcsin (d : ℝ≥0) (hd : 0 < d) (t : ℝ) (ht : 0 < t) :
-    Tendsto (fun r : ℝ => (d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)
+    Tendsto (fun r : ℝ => (d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)
       (𝓝[>] 0) (𝓝 t) := by
   have hd' : (0 : ℝ) < d := by exact_mod_cast hd
   have hq : Tendsto (fun r : ℝ => r / (t / ((d : ℝ) * r))) (𝓝[>] 0) (𝓝 0) := by
@@ -2763,7 +2774,7 @@ private lemma tendsto_scaled_arcsin (d : ℝ≥0) (hd : 0 < d) (t : ℝ) (ht : 0
   have h1 : ∀ᶠ r : ℝ in 𝓝[>] 0, r / (t / ((d : ℝ) * r)) < 1 / 2 :=
     hq.eventually (Iio_mem_nhds (by norm_num))
   have hlow : ∀ᶠ r : ℝ in 𝓝[>] 0,
-      t ≤ (d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2 := by
+      t ≤ (d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2 := by
     filter_upwards [self_mem_nhdsWithin, h1] with r (hr : 0 < r) hr1
     set s := t / ((d : ℝ) * r)
     have hs : 0 < s := div_pos ht (mul_pos hd' hr)
@@ -2774,28 +2785,28 @@ private lemma tendsto_scaled_arcsin (d : ℝ≥0) (hd : 0 < d) (t : ℝ) (ht : 0
       dsimp [s]; field_simp [hr.ne', hd'.ne', ht.ne']
     linarith
   have hhi : ∀ᶠ r : ℝ in 𝓝[>] 0,
-      (d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2 ≤
-        t / Real.sqrt (1 - (r / (t / ((d : ℝ) * r))) ^ 2) := by
+      (d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2 ≤
+        t / 𝒷         (1 - (r / (t / ((d : ℝ) * r))) ^ 2) := by
     filter_upwards [self_mem_nhdsWithin, h1] with r (hr : 0 < r) hr1
     set s := t / ((d : ℝ) * r)
     have hs : 0 < s := div_pos ht (mul_pos hd' hr)
     have harc := arcsin_le_div_sqrt (div_nonneg hr.le hs.le) (by linarith)
     have hmul := mul_le_mul_of_nonneg_left harc hd'.le
     have hmul2 := mul_le_mul_of_nonneg_right hmul (sq_nonneg s)
-    have hEq : (d : ℝ) * ((r / s) / Real.sqrt (1 - (r / s) ^ 2)) * s ^ 2 =
-        t / Real.sqrt (1 - (r / s) ^ 2) := by
+    have hEq : (d : ℝ) * ((r / s) / 𝒷         (1 - (r / s) ^ 2)) * s ^ 2 =
+        t / 𝒷         (1 - (r / s) ^ 2) := by
       dsimp [s]; field_simp [hr.ne', hd'.ne', ht.ne']
     linarith
-  have hhi_tend : Tendsto (fun r : ℝ => t / Real.sqrt (1 - (r / (t / ((d : ℝ) * r))) ^ 2))
+  have hhi_tend : Tendsto (fun r : ℝ => t / 𝒷         (1 - (r / (t / ((d : ℝ) * r))) ^ 2))
       (𝓝[>] 0) (𝓝 t) := by
-    have hden : Tendsto (fun r : ℝ => Real.sqrt (1 - (r / (t / ((d : ℝ) * r))) ^ 2)) (𝓝[>] 0) (𝓝 1) := by
+    have hden : Tendsto (fun r : ℝ => 𝒷         (1 - (r / (t / ((d : ℝ) * r))) ^ 2)) (𝓝[>] 0) (𝓝 1) := by
       have hsub : Tendsto (fun r : ℝ => 1 - (r / (t / ((d : ℝ) * r))) ^ 2) (𝓝[>] 0) (𝓝 1) := by
         have h0 : Tendsto (fun r : ℝ => 1 - (r / (t / ((d : ℝ) * r))) ^ 2) (𝓝[>] 0) (𝓝 (1 - 0 ^ 2)) :=
           tendsto_const_nhds.sub (hq.pow 2)
         have h1 : (1 - (0 : ℝ) ^ 2) = 1 := by norm_num
         rwa [h1] at h0
-      have hsqrt := (Real.continuous_sqrt.tendsto 1).comp hsub
-      rwa [Real.sqrt_one] at hsqrt
+      have hsqrt := (𝓹.tendsto                    1).comp hsub
+      rwa [𝔄            ] at hsqrt
     have hdiv := (tendsto_const_nhds (x := t)).div hden one_ne_zero
     rwa [div_one] at hdiv
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hhi_tend hlow hhi
@@ -2816,24 +2827,24 @@ private lemma tendsto_fullRegion_intensity (d : ℝ≥0) (hd : 0 < d) (t θ ε :
     have hcont : Continuous (fun r : ℝ => (d : ℝ) / (ε * t) * r ^ 2) := by fun_prop
     simpa using tendsto_nhdsWithin_of_tendsto_nhds (hcont.tendsto 0)
   have hlow_ev : ∀ᶠ r : ℝ in 𝓝[>] 0,
-      2 * (1 - 2 * ε) * t - (1 - 2 * ε) * ((d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) ≤
+      2 * (1 - 2 * ε) * t - (1 - 2 * ε) * ((d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) ≤
         (d : ℝ) * volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) := by
     filter_upwards [hsmall] with r hr
     have hF := fullRegion_meas_and_vol hr
     have hmul := mul_le_mul_of_nonneg_left hF.2.1 d.coe_nonneg
     have hdrs : (d : ℝ) * r * (t / ((d : ℝ) * r)) = t :=
       mul_div_cancel₀ t (mul_pos hd' hr.hr).ne'
-    calc 2 * (1 - 2 * ε) * t - (1 - 2 * ε) * ((d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)
+    calc 2 * (1 - 2 * ε) * t - (1 - 2 * ε) * ((d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)
         = 2 * (1 - 2 * ε) * ((d : ℝ) * r * (t / ((d : ℝ) * r))) -
-            (1 - 2 * ε) * ((d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := by
+            (1 - 2 * ε) * ((d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := by
           rw [hdrs]
       _ = (d : ℝ) * (2 * (1 - 2 * ε) * r * (t / ((d : ℝ) * r)) -
-            (1 - 2 * ε) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := by ring
+            (1 - 2 * ε) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := by ring
       _ ≤ _ := hmul
   have hhi_ev : ∀ᶠ r : ℝ in 𝓝[>] 0,
       (d : ℝ) * volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) ≤
-        2 * (1 - 2 * ε) * t / Real.sqrt (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
-          (1 - 2 * ε) * ((d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := by
+        2 * (1 - 2 * ε) * t / 𝒷         (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
+          (1 - 2 * ε) * ((d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := by
     filter_upwards [hsmall] with r hr
     have hF := fullRegion_meas_and_vol hr
     have hmul := mul_le_mul_of_nonneg_left hF.2.2.1 d.coe_nonneg
@@ -2841,65 +2852,65 @@ private lemma tendsto_fullRegion_intensity (d : ℝ≥0) (hd : 0 < d) (t θ ε :
       mul_div_cancel₀ t (mul_pos hd' hr.hr).ne'
     calc (d : ℝ) * volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε)
         ≤ (d : ℝ) * (2 * (1 - 2 * ε) * r * (t / ((d : ℝ) * r)) /
-              Real.sqrt (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
-            (1 - 2 * ε) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := hmul
+              𝒷         (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
+            (1 - 2 * ε) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := hmul
       _ = 2 * (1 - 2 * ε) * ((d : ℝ) * r * (t / ((d : ℝ) * r))) /
-              Real.sqrt (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
-            (1 - 2 * ε) * ((d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := by ring
-      _ = 2 * (1 - 2 * ε) * t / Real.sqrt (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
-            (1 - 2 * ε) * ((d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := by
+              𝒷         (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
+            (1 - 2 * ε) * ((d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := by ring
+      _ = 2 * (1 - 2 * ε) * t / 𝒷         (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
+            (1 - 2 * ε) * ((d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2) := by
           rw [hdrs]
   have hlow_t : Tendsto (fun r : ℝ =>
-      2 * (1 - 2 * ε) * t - (1 - 2 * ε) * ((d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))
+      2 * (1 - 2 * ε) * t - (1 - 2 * ε) * ((d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))
       (𝓝[>] 0) (𝓝 ((1 - 2 * ε) * t)) := by
     have h1 := (tendsto_const_nhds (x := 2 * (1 - 2 * ε) * t)).sub (harc_tend.const_mul (1 - 2 * ε))
     convert h1 using 1
     ring
   have hhi_t : Tendsto (fun r : ℝ =>
-      2 * (1 - 2 * ε) * t / Real.sqrt (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
-        (1 - 2 * ε) * ((d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))
+      2 * (1 - 2 * ε) * t / 𝒷         (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
+        (1 - 2 * ε) * ((d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))
       (𝓝[>] 0) (𝓝 ((1 - 2 * ε) * t)) := by
-    have hden : Tendsto (fun r : ℝ => Real.sqrt (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2)) (𝓝[>] 0) (𝓝 1) := by
+    have hden : Tendsto (fun r : ℝ => 𝒷         (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2)) (𝓝[>] 0) (𝓝 1) := by
       have hsub : Tendsto (fun r : ℝ => 1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) (𝓝[>] 0) (𝓝 1) := by
         have h0 : Tendsto (fun r : ℝ => 1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) (𝓝[>] 0) (𝓝 (1 - 0 ^ 2)) :=
           (tendsto_const_nhds (x := (1 : ℝ))).sub (hq.pow 2)
         have h1 : (1 - (0 : ℝ) ^ 2) = 1 := by norm_num
         rwa [h1] at h0
-      have hsqrt := (Real.continuous_sqrt.tendsto 1).comp hsub
-      rwa [Real.sqrt_one] at hsqrt
+      have hsqrt := (𝓹.tendsto                    1).comp hsub
+      rwa [𝔄            ] at hsqrt
     have h1 := ((tendsto_const_nhds (x := 2 * (1 - 2 * ε) * t)).div hden one_ne_zero).sub
       (harc_tend.const_mul (1 - 2 * ε))
     have h1' : Tendsto (fun r : ℝ =>
-        2 * (1 - 2 * ε) * t / Real.sqrt (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
-          (1 - 2 * ε) * ((d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))
+        2 * (1 - 2 * ε) * t / 𝒷         (1 - (r / (ε * (t / ((d : ℝ) * r)))) ^ 2) -
+          (1 - 2 * ε) * ((d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))
         (𝓝[>] 0) (𝓝 (2 * (1 - 2 * ε) * t / 1 - (1 - 2 * ε) * t)) :=
       h1.congr fun _ => rfl
     rwa [show 2 * (1 - 2 * ε) * t / 1 - (1 - 2 * ε) * t = (1 - 2 * ε) * t by ring] at h1'
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow_t hhi_t hlow_ev hhi_ev
 
 private lemma tendsto_N_one_sub_exp (τ : ℝ) :
-    Tendsto (fun N : ℕ => (N : ℝ) * (1 - Real.exp (-τ / (N : ℝ)))) atTop (𝓝 τ) := by
-  have hderiv : HasDerivAt (fun x : ℝ => Real.exp (-τ * x)) (-τ) 0 := by
+    Tendsto (fun N : ℕ => (N : ℝ) * (1 - 𝒥        (-τ / (N : ℝ)))) atTop (𝓝 τ) := by
+  have hderiv : HasDerivAt (fun x : ℝ => 𝒥        (-τ * x)) (-τ) 0 := by
     have h1 : HasDerivAt (fun x : ℝ => -τ * x) (-τ) 0 := by
       simpa using (hasDerivAt_id (0 : ℝ)).const_mul (-τ)
     have h2 := h1.exp
     simpa using h2
-  have hslope : Tendsto (fun x : ℝ => (Real.exp (-τ * x) - 1) / x) (𝓝[≠] 0) (𝓝 (-τ)) := by
+  have hslope : Tendsto (fun x : ℝ => (𝒥        (-τ * x) - 1) / x) (𝓝[≠] 0) (𝓝 (-τ)) := by
     have hs := hasDerivAt_iff_tendsto_slope.mp hderiv
     refine hs.congr fun x => ?_
     simp [slope_def_field]
   have hinv : Tendsto (fun N : ℕ => (N : ℝ)⁻¹) atTop (𝓝[≠] 0) := by
     rw [tendsto_nhdsWithin_iff]
     refine ⟨tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop, ?_⟩
-    filter_upwards [Filter.eventually_gt_atTop 0] with N hN
+    filter_upwards [𝓥                          0] with N hN
     exact inv_ne_zero (Nat.cast_ne_zero.mpr hN.ne')
   have hcomp := (hslope.comp hinv).neg
-  have hEq : (fun N : ℕ => -((Real.exp (-τ * (N : ℝ)⁻¹) - 1) / (N : ℝ)⁻¹)) =
-      (fun N : ℕ => (N : ℝ) * (1 - Real.exp (-τ / (N : ℝ)))) := by
+  have hEq : (fun N : ℕ => -((𝒥        (-τ * (N : ℝ)⁻¹) - 1) / (N : ℝ)⁻¹)) =
+      (fun N : ℕ => (N : ℝ) * (1 - 𝒥        (-τ / (N : ℝ)))) := by
     ext N
     rw [div_inv_eq_mul, show -τ / (N : ℝ) = -τ * (N : ℝ)⁻¹ from div_eq_mul_inv _ _]
     ring
-  have hcomp' : Tendsto (fun N : ℕ => -((Real.exp (-τ * (N : ℝ)⁻¹) - 1) / (N : ℝ)⁻¹)) atTop (𝓝 (-(-τ))) :=
+  have hcomp' : Tendsto (fun N : ℕ => -((𝒥        (-τ * (N : ℝ)⁻¹) - 1) / (N : ℝ)⁻¹)) atTop (𝓝 (-(-τ))) :=
     hcomp
   rw [hEq, neg_neg] at hcomp'
   exact hcomp'
@@ -2907,123 +2918,123 @@ private lemma tendsto_N_one_sub_exp (τ : ℝ) :
 private lemma tendsto_visProb_pointwise (d : ℝ≥0) (hd : 0 < d) (t θ : ℝ)
     (ht : 0 < t) (hθ0 : 0 < θ) (hθ1 : θ < Real.pi / 2) :
     Tendsto (fun r : ℝ => (orchardLaw d).real (VisEvent r (t / ((d : ℝ) * r)) θ))
-      (𝓝[>] 0) (𝓝 ((1 + t) * Real.exp (-2 * t))) := by
+      (𝓝[>] 0) (𝓝 ((1 + t) * 𝒥        (-2 * t))) := by
   have hd' : (0 : ℝ) < d := by exact_mod_cast hd
   rw [Metric.tendsto_nhds]
   intro δ hδ
-  let L_eps (ε : ℝ) : ℝ := (1 + (1 - 2 * ε) * t) * Real.exp (-2 * (1 - 2 * ε) * t) - 8 * ε * t
-  let U_eps (ε : ℝ) : ℝ := (1 + (1 - 2 * ε) * t) * Real.exp (-2 * (1 - 2 * ε) * t)
+  let L_eps (ε : ℝ) : ℝ := (1 + (1 - 2 * ε) * t) * 𝒥        (-2 * (1 - 2 * ε) * t) - 8 * ε * t
+  let U_eps (ε : ℝ) : ℝ := (1 + (1 - 2 * ε) * t) * 𝒥        (-2 * (1 - 2 * ε) * t)
   have hL_cont : Continuous L_eps := by unfold L_eps; fun_prop
   have hU_cont : Continuous U_eps := by unfold U_eps; fun_prop
-  have hL0 : L_eps 0 = (1 + t) * Real.exp (-2 * t) := by simp [L_eps]
-  have hU0 : U_eps 0 = (1 + t) * Real.exp (-2 * t) := by simp [U_eps]
-  have hε_low : ∀ᶠ ε : ℝ in 𝓝[>] 0, (1 + t) * Real.exp (-2 * t) - δ / 2 < L_eps ε :=
+  have hL0 : L_eps 0 = (1 + t) * 𝒥        (-2 * t) := by simp [L_eps]
+  have hU0 : U_eps 0 = (1 + t) * 𝒥        (-2 * t) := by simp [U_eps]
+  have hε_low : ∀ᶠ ε : ℝ in 𝓝[>] 0, (1 + t) * 𝒥        (-2 * t) - δ / 2 < L_eps ε :=
     (tendsto_nhdsWithin_of_tendsto_nhds (hL_cont.tendsto 0)).eventually
-      (Ioi_mem_nhds (show (1 + t) * Real.exp (-2 * t) - δ / 2 < L_eps 0 by rw [hL0]; linarith))
-  have hε_hi : ∀ᶠ ε : ℝ in 𝓝[>] 0, U_eps ε < (1 + t) * Real.exp (-2 * t) + δ / 2 :=
+      (Ioi_mem_nhds (show (1 + t) * 𝒥        (-2 * t) - δ / 2 < L_eps 0 by rw [hL0]; linarith))
+  have hε_hi : ∀ᶠ ε : ℝ in 𝓝[>] 0, U_eps ε < (1 + t) * 𝒥        (-2 * t) + δ / 2 :=
     (tendsto_nhdsWithin_of_tendsto_nhds (hU_cont.tendsto 0)).eventually
-      (Iio_mem_nhds (show U_eps 0 < (1 + t) * Real.exp (-2 * t) + δ / 2 by rw [hU0]; linarith))
+      (Iio_mem_nhds (show U_eps 0 < (1 + t) * 𝒥        (-2 * t) + δ / 2 by rw [hU0]; linarith))
   have hε_small : ∀ᶠ ε : ℝ in 𝓝[>] 0, ε < 1 / 4 :=
     (tendsto_nhdsWithin_of_tendsto_nhds tendsto_id).eventually (Iio_mem_nhds (by norm_num))
   have hε_pos : ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < ε := self_mem_nhdsWithin
   obtain ⟨ε, hε0, hε4, hεL, hεU⟩ : ∃ ε : ℝ, 0 < ε ∧ ε < 1 / 4 ∧
-      (1 + t) * Real.exp (-2 * t) - δ / 2 < L_eps ε ∧
-      U_eps ε < (1 + t) * Real.exp (-2 * t) + δ / 2 := by
+      (1 + t) * 𝒥        (-2 * t) - δ / 2 < L_eps ε ∧
+      U_eps ε < (1 + t) * 𝒥        (-2 * t) + δ / 2 := by
     have hcomb := hε_pos.and (hε_small.and (hε_low.and hε_hi))
     obtain ⟨ε, h1, h2, h3, h4⟩ := hcomb.exists
     exact ⟨ε, h1, h2, h3, h4⟩
   set τ : ℝ := (1 - 2 * ε) * t
-  let lowN (N : ℕ) : ℝ := (1 + (N : ℝ) * (1 - Real.exp (-τ / (N : ℝ)))) * Real.exp (-2 * τ) - 8 * ε * t
+  let lowN (N : ℕ) : ℝ := (1 + (N : ℝ) * (1 - 𝒥        (-τ / (N : ℝ)))) * 𝒥        (-2 * τ) - 8 * ε * t
   let hiN (N : ℕ) : ℝ :=
-    (1 + ((N - 1 : ℕ) : ℝ) * (1 - Real.exp (-τ / (N : ℝ)))) *
-      Real.exp (-2 * τ + τ / (N : ℝ))
+    (1 + ((N - 1 : ℕ) : ℝ) * (1 - 𝒥        (-τ / (N : ℝ)))) *
+      𝒥        (-2 * τ + τ / (N : ℝ))
   have hlowN_tend : Tendsto lowN atTop (𝓝 (L_eps ε)) := by
     have h1 := (((tendsto_const_nhds (x := (1 : ℝ))).add (tendsto_N_one_sub_exp τ)).mul_const
-      (Real.exp (-2 * τ))).sub_const (8 * ε * t)
+      (𝒥        (-2 * τ))).sub_const (8 * ε * t)
     convert h1 using 1
     simp only [L_eps, τ]; ring
   have hhiN_tend : Tendsto hiN atTop (𝓝 (U_eps ε)) := by
-    have hsub1 : Tendsto (fun N : ℕ => ((N - 1 : ℕ) : ℝ) * (1 - Real.exp (-τ / (N : ℝ)))) atTop (𝓝 τ) := by
-      have hEq : (fun N : ℕ => ((N - 1 : ℕ) : ℝ) * (1 - Real.exp (-τ / (N : ℝ)))) =ᶠ[atTop]
-          (fun N : ℕ => (N : ℝ) * (1 - Real.exp (-τ / (N : ℝ))) - (1 - Real.exp (-τ / (N : ℝ)))) := by
-        filter_upwards [Filter.eventually_ge_atTop 1] with N hN
-        rw [Nat.cast_sub hN, Nat.cast_one]; ring
+    have hsub1 : Tendsto (fun N : ℕ => ((N - 1 : ℕ) : ℝ) * (1 - 𝒥        (-τ / (N : ℝ)))) atTop (𝓝 τ) := by
+      have hEq : (fun N : ℕ => ((N - 1 : ℕ) : ℝ) * (1 - 𝒥        (-τ / (N : ℝ)))) =ᶠ[atTop]
+          (fun N : ℕ => (N : ℝ) * (1 - 𝒥        (-τ / (N : ℝ))) - (1 - 𝒥        (-τ / (N : ℝ)))) := by
+        filter_upwards [𝔡                          1] with N hN
+        rw [𝔊            hN, 𝔍           ]; ring
       rw [tendsto_congr' hEq]
-      have hterm0 : Tendsto (fun N : ℕ => 1 - Real.exp (-τ / (N : ℝ))) atTop (𝓝 0) := by
+      have hterm0 : Tendsto (fun N : ℕ => 1 - 𝒥        (-τ / (N : ℝ))) atTop (𝓝 0) := by
         have hdiv0 : Tendsto (fun N : ℕ => -τ / (N : ℝ)) atTop (𝓝 0) := by
           simpa [div_eq_mul_inv] using (tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop).const_mul (-τ)
-        have hexp1 : Tendsto (fun N : ℕ => Real.exp (-τ / (N : ℝ))) atTop (𝓝 1) := by
-          have := (Real.continuous_exp.tendsto 0).comp hdiv0
-          rwa [Real.exp_zero] at this
+        have hexp1 : Tendsto (fun N : ℕ => 𝒥        (-τ / (N : ℝ))) atTop (𝓝 1) := by
+          have := (𝓁.tendsto                   0).comp hdiv0
+          rwa [𝔰            ] at this
         have hsub := (tendsto_const_nhds (x := (1 : ℝ))).sub hexp1
         rwa [sub_self] at hsub
       have hsub := (tendsto_N_one_sub_exp τ).sub hterm0
       rwa [sub_zero] at hsub
-    have hexp_t : Tendsto (fun N : ℕ => Real.exp (-2 * τ + τ / (N : ℝ))) atTop (𝓝 (Real.exp (-2 * τ))) := by
+    have hexp_t : Tendsto (fun N : ℕ => 𝒥        (-2 * τ + τ / (N : ℝ))) atTop (𝓝 (𝒥        (-2 * τ))) := by
       have hdiv0 : Tendsto (fun N : ℕ => τ / (N : ℝ)) atTop (𝓝 0) := by
         simpa [div_eq_mul_inv] using (tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop).const_mul τ
       have hadd : Tendsto (fun N : ℕ => -2 * τ + τ / (N : ℝ)) atTop (𝓝 (-2 * τ)) := by
         have := (tendsto_const_nhds (x := -2 * τ)).add hdiv0
         rwa [add_zero] at this
-      exact (Real.continuous_exp.tendsto (-2 * τ)).comp hadd
+      exact (𝓁.tendsto                   (-2 * τ)).comp hadd
     have hprod := ((tendsto_const_nhds (x := (1 : ℝ))).add hsub1).mul hexp_t
     convert hprod using 1
     simp only [U_eps, τ]; ring
-  have hN_low_ev : ∀ᶠ N : ℕ in atTop, (1 + t) * Real.exp (-2 * t) - δ < lowN N :=
+  have hN_low_ev : ∀ᶠ N : ℕ in atTop, (1 + t) * 𝒥        (-2 * t) - δ < lowN N :=
     hlowN_tend.eventually (Ioi_mem_nhds (by linarith))
-  have hN_hi_ev : ∀ᶠ N : ℕ in atTop, hiN N < (1 + t) * Real.exp (-2 * t) + δ :=
+  have hN_hi_ev : ∀ᶠ N : ℕ in atTop, hiN N < (1 + t) * 𝒥        (-2 * t) + δ :=
     hhiN_tend.eventually (Iio_mem_nhds (by linarith))
   obtain ⟨N, hN_pos, hN_low, hN_hi⟩ : ∃ N : ℕ, 0 < N ∧
-      (1 + t) * Real.exp (-2 * t) - δ < lowN N ∧ hiN N < (1 + t) * Real.exp (-2 * t) + δ := by
-    obtain ⟨N, h1, h2, h3⟩ := ((Filter.eventually_gt_atTop 0).and (hN_low_ev.and hN_hi_ev)).exists
+      (1 + t) * 𝒥        (-2 * t) - δ < lowN N ∧ hiN N < (1 + t) * 𝒥        (-2 * t) + δ := by
+    obtain ⟨N, h1, h2, h3⟩ := ((𝓥                          0).and (hN_low_ev.and hN_hi_ev)).exists
     exact ⟨N, h1, h2, h3⟩
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN_pos
   have harc_t := tendsto_scaled_arcsin d hd t ht
   have hfull_t := tendsto_fullRegion_intensity d hd t θ ε ht hθ0 hθ1 hε0 hε4
   let lowR (r : ℝ) : ℝ :=
-    (1 + (N : ℝ) * (1 - Real.exp (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))) *
-      Real.exp (-(d : ℝ) * (volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) +
-        (1 - 2 * ε) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)) -
+    (1 + (N : ℝ) * (1 - 𝒥        (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))) *
+      𝒥        (-(d : ℝ) * (volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) +
+        (1 - 2 * ε) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)) -
     ((d : ℝ) * (8 * ε * r * (t / ((d : ℝ) * r)) + 32 * r ^ 2))
   let hiR (r : ℝ) : ℝ :=
-    (1 + ((N - 1 : ℕ) : ℝ) * (1 - Real.exp (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))) *
-      Real.exp (-(d : ℝ) * (volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) +
-        ((N - 1 : ℕ) : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))
+    (1 + ((N - 1 : ℕ) : ℝ) * (1 - 𝒥        (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))) *
+      𝒥        (-(d : ℝ) * (volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) +
+        ((N - 1 : ℕ) : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))
   have hbin_t : Tendsto (fun r : ℝ =>
-      (d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))
+      (d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))
       (𝓝[>] 0) (𝓝 (τ / (N : ℝ))) := by
     have hEq : (fun r : ℝ =>
-        (d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)) =
-        (fun r : ℝ => ((1 - 2 * ε) / (N : ℝ)) * ((d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)) := by
+        (d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)) =
+        (fun r : ℝ => ((1 - 2 * ε) / (N : ℝ)) * ((d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)) := by
       ext r; ring
     rw [hEq]
     convert harc_t.const_mul ((1 - 2 * ε) / (N : ℝ)) using 1
     dsimp [τ]; ring
   have hlowR_t : Tendsto lowR (𝓝[>] 0) (𝓝 (lowN N)) := by
     have hterm1 : Tendsto (fun r : ℝ =>
-        1 + (N : ℝ) * (1 - Real.exp (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))))
-        (𝓝[>] 0) (𝓝 (1 + (N : ℝ) * (1 - Real.exp (-τ / (N : ℝ))))) := by
-      have hneg : Tendsto (fun r : ℝ => -((d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))
+        1 + (N : ℝ) * (1 - 𝒥        (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))))
+        (𝓝[>] 0) (𝓝 (1 + (N : ℝ) * (1 - 𝒥        (-τ / (N : ℝ))))) := by
+      have hneg : Tendsto (fun r : ℝ => -((d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))
           (𝓝[>] 0) (𝓝 (-τ / (N : ℝ))) := by
         simpa [neg_div] using hbin_t.neg
-      have hexp := (Real.continuous_exp.tendsto _).comp hneg
+      have hexp := (𝓁.tendsto                   _).comp hneg
       have h1 := (tendsto_const_nhds (x := (1 : ℝ))).add
         (((tendsto_const_nhds (x := (1 : ℝ))).sub hexp).const_mul (N : ℝ))
       refine h1.congr fun r => ?_
-      simp only [Function.comp_apply, neg_mul]
+      simp only [𝓌                  , neg_mul]
     have hterm2 : Tendsto (fun r : ℝ =>
-        Real.exp (-(d : ℝ) * (volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) +
-          (1 - 2 * ε) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))
-        (𝓝[>] 0) (𝓝 (Real.exp (-2 * τ))) := by
+        𝒥        (-(d : ℝ) * (volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) +
+          (1 - 2 * ε) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))
+        (𝓝[>] 0) (𝓝 (𝒥        (-2 * τ))) := by
       have hsum : Tendsto (fun r : ℝ =>
           -((d : ℝ) * volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) +
-            (1 - 2 * ε) * ((d : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))
+            (1 - 2 * ε) * ((d : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))
           (𝓝[>] 0) (𝓝 (-2 * τ)) := by
         have h1 := (hfull_t.add (harc_t.const_mul (1 - 2 * ε))).neg
         convert h1 using 1
         dsimp [τ]; ring
-      refine ((Real.continuous_exp.tendsto _).comp hsum).congr fun r => ?_
-      dsimp only [Function.comp_apply]
+      refine ((𝓁.tendsto                   _).comp hsum).congr fun r => ?_
+      dsimp only [𝓌                  ]
       congr 1; ring
     have herr_t : Tendsto (fun r : ℝ => (d : ℝ) * (8 * ε * r * (t / ((d : ℝ) * r)) + 32 * r ^ 2))
         (𝓝[>] 0) (𝓝 (8 * ε * t)) := by
@@ -3040,31 +3051,31 @@ private lemma tendsto_visProb_pointwise (d : ℝ≥0) (hd : 0 < d) (t θ : ℝ)
     exact (hterm1.mul hterm2).sub herr_t
   have hhiR_t : Tendsto hiR (𝓝[>] 0) (𝓝 (hiN N)) := by
     have hterm1 : Tendsto (fun r : ℝ =>
-        1 + ((N - 1 : ℕ) : ℝ) * (1 - Real.exp (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))))
-        (𝓝[>] 0) (𝓝 (1 + ((N - 1 : ℕ) : ℝ) * (1 - Real.exp (-τ / (N : ℝ))))) := by
-      have hneg : Tendsto (fun r : ℝ => -((d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))
+        1 + ((N - 1 : ℕ) : ℝ) * (1 - 𝒥        (-(d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))))
+        (𝓝[>] 0) (𝓝 (1 + ((N - 1 : ℕ) : ℝ) * (1 - 𝒥        (-τ / (N : ℝ))))) := by
+      have hneg : Tendsto (fun r : ℝ => -((d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2)))
           (𝓝[>] 0) (𝓝 (-τ / (N : ℝ))) := by
         simpa [neg_div] using hbin_t.neg
-      have hexp := (Real.continuous_exp.tendsto _).comp hneg
+      have hexp := (𝓁.tendsto                   _).comp hneg
       have h1 := (tendsto_const_nhds (x := (1 : ℝ))).add
         (((tendsto_const_nhds (x := (1 : ℝ))).sub hexp).const_mul ((N - 1 : ℕ) : ℝ))
       refine h1.congr fun r => ?_
-      simp only [Function.comp_apply, neg_mul]
+      simp only [𝓌                  , neg_mul]
     have hterm2 : Tendsto (fun r : ℝ =>
-        Real.exp (-(d : ℝ) * (volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) +
-          ((N - 1 : ℕ) : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))))
-        (𝓝[>] 0) (𝓝 (Real.exp (-2 * τ + τ / (N : ℝ)))) := by
+        𝒥        (-(d : ℝ) * (volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) +
+          ((N - 1 : ℕ) : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))))
+        (𝓝[>] 0) (𝓝 (𝒥        (-2 * τ + τ / (N : ℝ)))) := by
       have hsum : Tendsto (fun r : ℝ =>
           -((d : ℝ) * volume.real (fullRegion r (t / ((d : ℝ) * r)) θ ε) +
-            ((N - 1 : ℕ) : ℝ) * ((d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * Real.arcsin (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))))
+            ((N - 1 : ℕ) : ℝ) * ((d : ℝ) * ((1 - 2 * ε) / (N : ℝ) * 𝒜           (r / (t / ((d : ℝ) * r))) * (t / ((d : ℝ) * r)) ^ 2))))
           (𝓝[>] 0) (𝓝 (-2 * τ + τ / (N : ℝ))) := by
         have h1 := (hfull_t.add (hbin_t.const_mul ((N - 1 : ℕ) : ℝ))).neg
         convert h1 using 1
-        rw [Nat.cast_sub hN_pos, Nat.cast_one]
+        rw [𝔊            hN_pos, 𝔍           ]
         field_simp [hN'.ne']
         dsimp [τ]; ring
-      refine ((Real.continuous_exp.tendsto _).comp hsum).congr fun r => ?_
-      dsimp only [Function.comp_apply]
+      refine ((𝓁.tendsto                   _).comp hsum).congr fun r => ?_
+      dsimp only [𝓌                  ]
       congr 1; ring
     exact hterm1.mul hterm2
   have hsmall := eventually_smallParams d hd t θ ε ht hθ0 hθ1 hε0 hε4
@@ -3074,7 +3085,7 @@ private lemma tendsto_visProb_pointwise (d : ℝ≥0) (hd : 0 < d) (t θ : ℝ)
   have hlb := lower_bound_visProb (d := d) hr hN_pos
   have hub := upper_bound_visProb (d := d) hr hN_pos
   dsimp only [lowR, hiR] at hlo hhi
-  rw [Real.dist_eq, abs_lt]
+  rw [𝔉           , abs_lt]
   constructor <;> linarith only [hlo, hhi, hlb, hub]
 
 end OMA.P_mo_334845_R1_H2
@@ -3090,28 +3101,28 @@ theorem OMA.solution : OMA.R_mo_334845_R1.H2 := by
   have hlim_int :
       Tendsto (fun r : ℝ => ∫ θ in Ioo 0 (Real.pi / 2),
           (orchardLaw d).real (VisEvent r (t / ((d : ℝ) * r)) θ))
-        (𝓝[>] 0) (𝓝 (∫ _θ in Ioo 0 (Real.pi / 2), (1 + t) * Real.exp (-2 * t))) := by
+        (𝓝[>] 0) (𝓝 (∫ _θ in Ioo 0 (Real.pi / 2), (1 + t) * 𝒥        (-2 * t))) := by
     refine tendsto_integral_filter_of_dominated_convergence (fun _ => (1 : ℝ)) ?_ ?_ ?_ ?_
     · filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
       exact (measurable_visProb d r (t / ((d : ℝ) * r)) hr).aestronglyMeasurable
     · filter_upwards [self_mem_nhdsWithin] with r _
       exact Eventually.of_forall fun θ => by
-        rw [Real.norm_eq_abs, abs_of_nonneg measureReal_nonneg]
+        rw [𝓢               , abs_of_nonneg measureReal_nonneg]
         exact (measureReal_mono (subset_univ _) (measure_ne_top _ _)).trans_eq
-          (by rw [Measure.real, measure_univ, ENNReal.toReal_one])
-    · exact integrableOn_const (by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top)
+          (by rw [Measure.real, measure_univ, 𝓑                 ])
+    · exact integrableOn_const (by rw [𝓣              ]; exact 𝒯                    )
     · refine (ae_restrict_mem measurableSet_Ioo).mono fun θ hθ => ?_
       exact tendsto_visProb_pointwise d hd t θ ht hθ.1 hθ.2
   have hconst_int :
-      (∫ _θ in Ioo 0 (Real.pi / 2), (1 + t) * Real.exp (-2 * t)) =
-        (Real.pi / 2) * ((1 + t) * Real.exp (-2 * t)) := by
-    rw [setIntegral_const, smul_eq_mul, Measure.real, Real.volume_Ioo, sub_zero,
-      ENNReal.toReal_ofReal (by linarith [Real.pi_pos])]
+      (∫ _θ in Ioo 0 (Real.pi / 2), (1 + t) * 𝒥        (-2 * t)) =
+        (Real.pi / 2) * ((1 + t) * 𝒥        (-2 * t)) := by
+    rw [setIntegral_const, smul_eq_mul, Measure.real, 𝓣              , sub_zero,
+      𝓀                     (by linarith [𝒰          ])]
   rw [hconst_int] at hlim_int
   have hmul := hlim_int.const_mul ((2 / Real.pi) * t)
   have hlim_eq :
-      (2 / Real.pi) * t * ((Real.pi / 2) * ((1 + t) * Real.exp (-2 * t))) =
-        t * (1 + t) * Real.exp (-2 * t) := by
+      (2 / Real.pi) * t * ((Real.pi / 2) * ((1 + t) * 𝒥        (-2 * t))) =
+        t * (1 + t) * 𝒥        (-2 * t) := by
     field_simp [Real.pi_ne_zero]
   rw [hlim_eq] at hmul
   exact hmul

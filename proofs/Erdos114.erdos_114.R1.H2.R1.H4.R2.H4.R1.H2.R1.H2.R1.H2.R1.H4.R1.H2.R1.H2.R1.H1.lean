@@ -6176,5 +6176,3 @@ end OMA.Erdos114H1
 theorem OMA.solution :
     OMA.R_Erdos114_erdos_114_R1_H2_R1_H4_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1_H2_R1.H1 :=
   fun n hn Q hQ hdQ => OMA.Erdos114H1.erdos114_H1 n (by omega) Q hQ hdQ
-
--- checker infrastructure retry marker; removed in the next commit

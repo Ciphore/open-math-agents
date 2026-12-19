@@ -1,5 +1,14 @@
 import OMAReductions.R_Erdos1110_erdos_1110_R2
 import Mathlib
+open Finset renaming mem_range → 𝒩,mem_image → 𝒶,range → 𝓈,mem_union → 𝓎,mem_sdiff → 𝓏,card_range → 𝓳,card_le_card_of_injOn → 𝓹,sort_perm_toList → 𝔇,mem_union_right → 𝔊,mem_union_left → 𝔎,card_image_iff → 𝔏,ext_iff → 𝔥,sum_eq_multiset_sum → 𝕂,sum_attach → 𝕃,sort_nodup → 𝕄,single_le_sum → 𝕆,prod_ne_zero_iff → 𝕊,pairwise_sort → 𝕌,nodup_toList → 𝕍,mem_powersetCard → 𝕎,mem_coe → 𝕏,finite_toSet → 𝕐,dvd_prod_of_mem → 𝕒,disjoint_left → 𝕓,card_union_of_disjoint → 𝕔,card_sdiff_of_subset → 𝕕,card_powersetCard → 𝕖,card_le_card → 𝕗,card_image_of_injective → 𝕘
+open Function renaming Injective → 𝓫
+open List renaming mem_cons_of_mem → 𝒞,mem_cons_self → 𝒢,mem_map → 𝒪,nodup_cons → 𝒬,mem_filter → 𝒵,mem_cons → 𝒸,toFinset_card_of_nodup → 𝓘,not_mem_nil → 𝓢,map_cons → 𝔈,filter_cons_of_neg → 𝔍,map_map → 𝔐,toFinset_toList → 𝔖,get_eq_getElem → 𝔞,range → 𝔟,pairwise_cons → 𝔡,pairwise_filter → 𝕛,nodup_range → 𝕜,nodup_nil → 𝕝,mem_range → 𝕞,mem_of_mem_erase → 𝕟,map_congr_left → 𝕠,map → 𝕡,length_range → 𝕢,length_pos_of_mem → 𝕣,length_map → 𝕤,length_erase_of_mem → 𝕥,get_of_mem → 𝕦,filter_cons_of_pos → 𝕧,erase_cons_tail → 𝕨,erase_cons_head → 𝕩,erase → 𝕪
+open List.Pairwise renaming sortedLT → 𝓷,sortedGT → 𝓸,nil → 𝔃
+open Multiset renaming map → 𝓱,sum_coe → 𝔾,map_coe → 𝕀,coe_toList → 𝕁
+open Nat renaming pow_le_pow_left → 𝒥,zero_lt_one → 𝒦,lt_trans → 𝒯,sub_add_cancel → 𝒰,pow_succ → 𝒱,mul_comm → 𝒲,coprime_mul_iff_right → 𝒳,dvd_mul_right → 𝒴,pow_pos → 𝒹,pos_of_ne_zero → 𝒽,pow_le_pow_right → 𝒾,succ_le_of_lt → 𝒿,mul_le_mul_left → 𝓀,ne_of_gt → 𝓁,lt_of_lt_of_le → 𝓂,dvd_add_left → 𝓃,le_mul_of_pos_right → 𝓅,le_of_lt → 𝓆,pow_dvd_pow → 𝓇,coprime_iff_gcd_eq_one → 𝓉,add_left_cancel → 𝓊,lt_irrefl → 𝓋,lt_of_le_of_lt → 𝓌,mul_left_comm → 𝓍,mul_assoc → 𝓐,dvd_trans → 𝓑,mul_pos → 𝓒,mul_add → 𝓓,mul_le_mul_right → 𝓔,pow_log_le_self → 𝓗,add_comm → 𝓙,gcd_add_mul_left_left → 𝓛,eq_of_mul_eq_mul_left → 𝓜,pow_add → 𝓠,lt_of_not_ge → 𝓣,succ_pred_eq_of_pos → 𝓥,pow_le_pow_iff_left → 𝓦,exists_eq_add_of_le → 𝓧,le_trans → 𝓩,le_of_succ_le_succ → 𝓪,mul_mod → 𝓭,dvd_add → 𝓮,add_mul → 𝓯,mul_le_mul → 𝓰,mul_left_cancel → 𝓲,lt_of_le_of_ne → 𝓴,le_total → 𝓵,cast_mul → 𝓶,not_le_of_gt → 𝓺,lt_succ_self → 𝓻,le_of_not_gt → 𝓼,dvd_mul_left → 𝓽,zero_le → 𝓾,le_refl → 𝓿,exists_eq_succ_of_ne_zero → 𝔀,le_antisymm → 𝔁,minFac_dvd → 𝔄,lt_mul_iff_one_lt_left → 𝔅,mul_sub_right_distrib → 𝔉,dvd_iff_mod_eq_zero → 𝔑,cast_pos → 𝔒,le_mul_of_pos_left → 𝔓,pow_two → 𝔗,pow_mul → 𝔘,dvd_gcd → 𝔙,le_log_of_pow_le → 𝔛,add_le_add_right → 𝔜,mod_lt → 𝔢,zero_lt_of_lt → 𝔣,sub_pos_of_lt → 𝔤,le_max_right → 𝔦,gcd_dvd_left → 𝔧,mod_add_div → 𝔨,le_max_left → 𝔩,gcd_eq_left → 𝔪,one_lt_pow → 𝔫,add_assoc → 𝔬,dvd_refl → 𝔭,cast_pow → 𝔮,one_mul → 𝔲,ModEq → 𝔳
+open Nat.Coprime renaming gcd_eq_one → 𝒷,coprime_dvd_right → 𝒻,symm → 𝓚,dvd_of_dvd_mul_left → 𝓬,mul_left → 𝔂
+open Real renaming log → 𝒜,log_pow → 𝓖,log_pos → 𝓨,log_lt_log_iff → 𝔚,log_injOn_pos → 𝕙,log_div → 𝕚
+
 
 -- Source: https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos1110.erdos_1110.lean (author @marcusbuffett)
 -- The declarations below are copied verbatim from that merged proof (all of it except its final OMA.solution; it is itself a port of Apiros3/erdos1110 under Apache-2.0, see its header), followed by this step's proof.
@@ -55,7 +64,7 @@ theorem mem_term_le_sum
     ∀ {A : List Point}, x ∈ A → Term p q x ≤ SumTerms p q A
   | [], hx => nomatch hx
   | y :: ys, hx => by
-      rw [List.mem_cons] at hx
+      rw [𝒸            ] at hx
       cases hx with
       | inl hxy =>
           subst x
@@ -64,7 +73,7 @@ theorem mem_term_le_sum
           have ih : Term p q x ≤ SumTerms p q ys := mem_term_le_sum hxys
           dsimp [SumTerms] at ih ⊢
           simp
-          exact Nat.le_trans ih (Nat.le_add_left _ _)
+          exact 𝓩            ih (Nat.le_add_left _ _)
 
 theorem antichain_same_first_eq
     {A : List Point} (hA : IsAntichain A)
@@ -73,7 +82,7 @@ theorem antichain_same_first_eq
     x = y := by
   by_cases hxy : x = y
   · exact hxy
-  have hle_or : x.2 ≤ y.2 ∨ y.2 ≤ x.2 := Nat.le_total x.2 y.2
+  have hle_or : x.2 ≤ y.2 ∨ y.2 ≤ x.2 := 𝓵            x.2 y.2
   cases hle_or with
   | inl hxy2 =>
       have hcoord : CoordLe x y := by
@@ -95,7 +104,7 @@ theorem antichain_same_second_eq
     x = y := by
   by_cases hxy : x = y
   · exact hxy
-  have hle_or : x.1 ≤ y.1 ∨ y.1 ≤ x.1 := Nat.le_total x.1 y.1
+  have hle_or : x.1 ≤ y.1 ∨ y.1 ≤ x.1 := 𝓵            x.1 y.1
   cases hle_or with
   | inl hxy1 =>
       have hcoord : CoordLe x y := by
@@ -118,36 +127,36 @@ theorem antichain_second_strictAnti_of_first_lt
   have hxy_ne : x ≠ y := by
     intro hxy
     rw [hxy] at hfirst
-    exact (Nat.lt_irrefl y.1) hfirst
+    exact (𝓋             y.1) hfirst
   exact Nat.lt_of_not_le fun hxy2 =>
-    hA.2 hx hy hxy_ne ⟨Nat.le_of_lt hfirst, hxy2⟩
+    hA.2 hx hy hxy_ne ⟨𝓆            hfirst, hxy2⟩
 
 theorem coordLe_term_dvd
     {p q : Nat} {x y : Point}
     (hxy : CoordLe x y) :
     Term p q x ∣ Term p q y := by
-  exact Nat.mul_dvd_mul (Nat.pow_dvd_pow p hxy.1) (Nat.pow_dvd_pow q hxy.2)
+  exact Nat.mul_dvd_mul (𝓇               p hxy.1) (𝓇               q hxy.2)
 
 theorem antichain_filter
     {A : List Point} (hA : IsAntichain A) (P : Point → Bool) :
     IsAntichain (A.filter P) := by
   constructor
-  · exact List.pairwise_filter.mpr
+  · exact 𝕛.mpr                   
       (hA.1.imp (fun hxy _ _ => hxy))
   · intro x hx y hy hne hcoord
-    have hxA : x ∈ A := (List.mem_filter.mp hx).1
-    have hyA : y ∈ A := (List.mem_filter.mp hy).1
+    have hxA : x ∈ A := (𝒵.mp               hx).1
+    have hyA : y ∈ A := (𝒵.mp               hy).1
     exact hA.2 hxA hyA hne hcoord
 
 theorem filter_eq_nil_of_forall_not (P : Point → Bool) :
     ∀ A : List Point, (∀ x, x ∈ A → ¬ P x = true) → A.filter P = []
   | [], _ => rfl
   | z :: zs, hnot => by
-      have hz : ¬ P z = true := hnot z List.mem_cons_self
+      have hz : ¬ P z = true := hnot z 𝒢                 
       have hzs : zs.filter P = [] := filter_eq_nil_of_forall_not P zs (by
         intro y hy
-        exact hnot y (List.mem_cons_of_mem z hy))
-      rw [List.filter_cons_of_neg hz, hzs]
+        exact hnot y (𝒞                    z hy))
+      rw [𝔍                       hz, hzs]
 
 theorem filter_eq_singleton_of_unique (P : Point → Bool) :
     ∀ {A : List Point} {w : Point},
@@ -155,37 +164,37 @@ theorem filter_eq_singleton_of_unique (P : Point → Bool) :
       (∀ y, y ∈ A → P y = true → y = w) →
       A.filter P = [w]
   | [], _, _, hw, _, _ => by
-      exact False.elim (List.not_mem_nil hw)
+      exact False.elim (𝓢                hw)
   | z :: zs, w, hnodup, hw, hPw, huniq => by
-      have hz_not_tail : ¬ z ∈ zs := (List.nodup_cons.mp hnodup).1
-      have hzs_nodup : zs.Nodup := (List.nodup_cons.mp hnodup).2
+      have hz_not_tail : ¬ z ∈ zs := (𝒬.mp               hnodup).1
+      have hzs_nodup : zs.Nodup := (𝒬.mp               hnodup).2
       by_cases hzP : P z = true
-      · have hzw : z = w := huniq z List.mem_cons_self hzP
+      · have hzw : z = w := huniq z 𝒢                  hzP
         subst w
         have hfilter_tail : zs.filter P = [] := by
           apply filter_eq_nil_of_forall_not
           intro y hy hyP
-          have hyz : y = z := huniq y (List.mem_cons_of_mem z hy) hyP
+          have hyz : y = z := huniq y (𝒞                    z hy) hyP
           subst y
           exact hz_not_tail hy
-        rw [List.filter_cons_of_pos hzP, hfilter_tail]
+        rw [𝕧                       hzP, hfilter_tail]
       · have hw_tail : w ∈ zs := by
-          cases List.mem_cons.mp hw with
+          cases 𝒸.mp             hw with
           | inl hwz =>
               subst w
               exact False.elim (hzP hPw)
           | inr hwt => exact hwt
         have huniq_tail : ∀ y, y ∈ zs → P y = true → y = w := by
           intro y hy hyP
-          exact huniq y (List.mem_cons_of_mem z hy) hyP
-        rw [List.filter_cons_of_neg hzP]
+          exact huniq y (𝒞                    z hy) hyP
+        rw [𝔍                       hzP]
         exact filter_eq_singleton_of_unique P hzs_nodup hw_tail hPw huniq_tail
 
 theorem list_eq_nil_of_forall_not_mem :
     ∀ A : List Point, (∀ x, x ∈ A → False) → A = []
   | [], _ => rfl
   | z :: _, h => by
-      exact False.elim (h z List.mem_cons_self)
+      exact False.elim (h z 𝒢                 )
 
 theorem list_eq_singleton_of_mem_unique
     {A : List Point} {w : Point}
@@ -195,15 +204,15 @@ theorem list_eq_singleton_of_mem_unique
     A = [w] := by
   cases A with
   | nil =>
-      exact False.elim (List.not_mem_nil hw)
+      exact False.elim (𝓢                hw)
   | cons z zs =>
-      have hz_not : ¬ z ∈ zs := (List.nodup_cons.mp hnodup).1
-      have hzw : z = w := huniq z List.mem_cons_self
+      have hz_not : ¬ z ∈ zs := (𝒬.mp               hnodup).1
+      have hzw : z = w := huniq z 𝒢                 
       subst z
       have hzs_nil : zs = [] := by
         apply list_eq_nil_of_forall_not_mem
         intro y hy
-        have hyw : y = w := huniq y (List.mem_cons_of_mem w hy)
+        have hyw : y = w := huniq y (𝒞                    w hy)
         subst y
         exact hz_not hy
       rw [hzs_nil]
@@ -238,13 +247,13 @@ theorem mem_highRows_le
     {M : Nat} {A : List Point} {x : Point}
     (hx : x ∈ highRows M A) :
     M ≤ x.2 :=
-  of_decide_eq_true (List.mem_filter.mp hx).2
+  of_decide_eq_true (𝒵.mp               hx).2
 
 theorem mem_lowRows_lt
     {M : Nat} {A : List Point} {x : Point}
     (hx : x ∈ lowRows M A) :
     x.2 < M :=
-  of_decide_eq_true (List.mem_filter.mp hx).2
+  of_decide_eq_true (𝒵.mp               hx).2
 
 theorem lowRows_one_eq_singleton_of_unique_second_zero
     {A : List Point} {x : Point}
@@ -285,7 +294,7 @@ theorem shiftSecondDown_injective_on_high
           injection h with hfirst hsecond
           subst yi
           have hadd : xj - M + M = yj - M + M := by rw [hsecond]
-          rw [Nat.sub_add_cancel hx, Nat.sub_add_cancel hy] at hadd
+          rw [𝒰                  hx, 𝒰                  hy] at hadd
           rw [hadd]
 
 theorem shiftSecondDown_reflects_coordLe_on_high
@@ -301,8 +310,8 @@ theorem shiftSecondDown_reflects_coordLe_on_high
           constructor
           · exact h.1
           · have hadd : xj - M + M ≤ yj - M + M :=
-              Nat.add_le_add_right h.2 M
-            rw [Nat.sub_add_cancel hx, Nat.sub_add_cancel hy] at hadd
+              𝔜                    h.2 M
+            rw [𝒰                  hx, 𝒰                  hy] at hadd
             exact hadd
 
 theorem nodup_map_of_injective_on
@@ -314,18 +323,18 @@ theorem nodup_map_of_injective_on
   | nil =>
       simp
   | cons a as ih =>
-      rw [List.nodup_cons] at hnodup
-      rw [List.map, List.nodup_cons]
+      rw [𝒬              ] at hnodup
+      rw [𝕡       , 𝒬              ]
       constructor
       · intro hmem
-        rcases List.mem_map.mp hmem with ⟨b, hb, hfb⟩
+        rcases 𝒪.mp            hmem with ⟨b, hb, hfb⟩
         have hab : a = b :=
-          hinj List.mem_cons_self (List.mem_cons_of_mem a hb) hfb.symm
+          hinj 𝒢                  (𝒞                    a hb) hfb.symm
         subst b
         exact hnodup.1 hb
       · apply ih
         · intro x hx y hy hxy
-          exact hinj (List.mem_cons_of_mem a hx) (List.mem_cons_of_mem a hy) hxy
+          exact hinj (𝒞                    a hx) (𝒞                    a hy) hxy
         · exact hnodup.2
 
 theorem shiftedHighRows_antichain
@@ -342,8 +351,8 @@ theorem shiftedHighRows_antichain
     · exact hH.1
   · intro u hu v hv huv hcoord
     dsimp [shiftedHighRows] at hu hv
-    rcases List.mem_map.mp hu with ⟨x, hxH, hxu⟩
-    rcases List.mem_map.mp hv with ⟨y, hyH, hyv⟩
+    rcases 𝒪.mp            hu with ⟨x, hxH, hxu⟩
+    rcases 𝒪.mp            hv with ⟨y, hyH, hyv⟩
     subst u
     subst v
     have hxy_ne : x ≠ y := by
@@ -365,7 +374,7 @@ theorem term_eq_qpow_mul_shifted
       calc
         p ^ i * q ^ j = p ^ i * q ^ (M + (j - M)) := by rw [hadd]
         _ = q ^ M * (p ^ i * q ^ (j - M)) := by
-          rw [Nat.pow_add]
+          rw [𝓠          ]
           ac_rfl
 
 theorem sumTerms_eq_qpow_mul_shifted
@@ -376,16 +385,16 @@ theorem sumTerms_eq_qpow_mul_shifted
   | [], _ => by
       simp [SumTerms]
   | x :: xs, hall => by
-      have hx : M ≤ x.2 := hall x List.mem_cons_self
+      have hx : M ≤ x.2 := hall x 𝒢                 
       have hxs : ∀ y, y ∈ xs → M ≤ y.2 := by
         intro y hy
-        exact hall y (List.mem_cons_of_mem x hy)
+        exact hall y (𝒞                    x hy)
       have ih := sumTerms_eq_qpow_mul_shifted (p := p) (q := q) (M := M) hxs
       dsimp [SumTerms] at ih ⊢
-      rw [List.map_map] at ih
-      simp [List.map_map]
+      rw [𝔐           ] at ih
+      simp [𝔐           ]
       rw [term_eq_qpow_mul_shifted hx, ih]
-      rw [Nat.mul_add]
+      rw [𝓓          ]
 
 theorem highRows_sum_factor
     (p q M : Nat) (A : List Point) :
@@ -409,11 +418,11 @@ theorem sumTerms_lowRows_add_highRows
       have ih := sumTerms_lowRows_add_highRows p q M xs
       dsimp [SumTerms, lowRows, highRows] at ih
       by_cases hlow : x.2 < M
-      · have hnot_high : ¬ M ≤ x.2 := Nat.not_le_of_gt hlow
+      · have hnot_high : ¬ M ≤ x.2 := 𝓺                hlow
         simp [SumTerms, lowRows, highRows, hlow, hnot_high]
         rw [ih]
         ac_rfl
-      · have hhigh : M ≤ x.2 := Nat.le_of_not_gt hlow
+      · have hhigh : M ≤ x.2 := 𝓼                hlow
         simp [SumTerms, lowRows, highRows, hlow, hhigh]
         rw [ih]
         ac_rfl
@@ -438,17 +447,17 @@ theorem first_coord_le_of_term_lt_pow_succ
     x.1 ≤ a := by
   by_cases hxle : x.1 ≤ a
   · exact hxle
-  have hax : a < x.1 := Nat.lt_of_not_ge hxle
-  have hsucc_le : a + 1 ≤ x.1 := Nat.succ_le_of_lt hax
-  have hp_pos : 0 < p := Nat.lt_trans Nat.zero_lt_one hp
+  have hax : a < x.1 := 𝓣                hxle
+  have hsucc_le : a + 1 ≤ x.1 := 𝒿                 hax
+  have hp_pos : 0 < p := 𝒯            𝒦               hp
   have hpow_le : p ^ (a + 1) ≤ p ^ x.1 :=
-    Nat.pow_le_pow_right hp_pos hsucc_le
-  have hqpow_pos : 0 < q ^ x.2 := (Nat.pow_pos hq : 0 < q ^ x.2)
+    𝒾                    hp_pos hsucc_le
+  have hqpow_pos : 0 < q ^ x.2 := (𝒹           hq : 0 < q ^ x.2)
   have hpx_le_term : p ^ x.1 ≤ Term p q x :=
-    Nat.le_mul_of_pos_right _ hqpow_pos
+    𝓅                       _ hqpow_pos
   have hbad : p ^ (a + 1) < p ^ (a + 1) :=
-    Nat.lt_of_le_of_lt (Nat.le_trans hpow_le hpx_le_term) hterm
-  exact False.elim ((Nat.lt_irrefl _) hbad)
+    𝓌                  (𝓩            hpow_le hpx_le_term) hterm
+  exact False.elim ((𝓋             _) hbad)
 
 theorem embedded_lt_pow_succ
     {p q c a M : Nat}
@@ -459,12 +468,12 @@ theorem embedded_lt_pow_succ
     Nat.add_lt_add_left hright (p ^ a)
   have hsum : p ^ a + (p - 1) * p ^ a = p * p ^ a := by
     have hp_eq : p = (p - 1) + 1 := by
-      exact (Nat.succ_pred_eq_of_pos hp_pos).symm
+      exact (𝓥                       hp_pos).symm
     rw [hp_eq]
-    simp [Nat.add_mul]
+    simp [𝓯          ]
     ac_rfl
   have hpow : p ^ (a + 1) = p * p ^ a := by
-    rw [Nat.pow_succ]
+    rw [𝒱           ]
     ac_rfl
   rw [hsum, ← hpow] at h1
   exact h1
@@ -474,8 +483,8 @@ theorem q_dvd_term_of_second_pos
     (hpos : 0 < x.2) :
     q ∣ Term p q x := by
   have hq_dvd_qpow : q ∣ q ^ x.2 :=
-    by simpa using Nat.pow_dvd_pow q hpos
-  exact Nat.dvd_trans hq_dvd_qpow (Nat.dvd_mul_left _ _)
+    by simpa using 𝓇               q hpos
+  exact 𝓑             hq_dvd_qpow (𝓽                _ _)
 
 theorem dvd_sumTerms_of_dvd_each
     {p q d : Nat} :
@@ -485,13 +494,13 @@ theorem dvd_sumTerms_of_dvd_each
   | [], _ => by
       simp [SumTerms]
   | x :: xs, hall => by
-      have hx : d ∣ Term p q x := hall x List.mem_cons_self
+      have hx : d ∣ Term p q x := hall x 𝒢                 
       have hxs : d ∣ SumTerms p q xs := by
         apply dvd_sumTerms_of_dvd_each
         intro y hy
-        exact hall y (List.mem_cons_of_mem x hy)
+        exact hall y (𝒞                    x hy)
       change d ∣ Term p q x + SumTerms p q xs
-      exact Nat.dvd_add hx hxs
+      exact 𝓮           hx hxs
 
 theorem q_dvd_sumTerms_of_all_second_pos
     {p q : Nat} {A : List Point}
@@ -509,20 +518,20 @@ theorem not_dvd_coprime_pow
   have hcop : Nat.Coprime q (p ^ a) :=
     hpq.symm.pow_right a
   have hgcd_left : Nat.gcd q (p ^ a) = q :=
-    Nat.gcd_eq_left hdiv
+    𝔪               hdiv
   have hgcd_one : Nat.gcd q (p ^ a) = 1 :=
-    Nat.Coprime.gcd_eq_one hcop
+    𝒷                      hcop
   have hq_eq_one : q = 1 := hgcd_left.symm.trans hgcd_one
   rw [hq_eq_one] at hq
-  exact (Nat.lt_irrefl 1) hq
+  exact (𝓋             1) hq
 
 theorem q_dvd_qpow_mul_of_pos
     {q M u : Nat}
     (hM : 0 < M) :
     q ∣ q ^ M * u := by
   have hq : q ∣ q ^ M := by
-    simpa using Nat.pow_dvd_pow q hM
-  exact Nat.dvd_trans hq (Nat.dvd_mul_right _ _)
+    simpa using 𝓇               q hM
+  exact 𝓑             hq (𝒴                 _ _)
 
 theorem dvd_pow_of_lowrow_congruence_and_dvd_sum
     {p q a M S u v : Nat}
@@ -532,10 +541,10 @@ theorem dvd_pow_of_lowrow_congruence_and_dvd_sum
     q ∣ p ^ a := by
   have hqu : q ∣ q ^ M * u := q_dvd_qpow_mul_of_pos hM
   have hqv : q ∣ q ^ M * v := q_dvd_qpow_mul_of_pos hM
-  have hleft : q ∣ S + q ^ M * u := Nat.dvd_add hS hqu
+  have hleft : q ∣ S + q ^ M * u := 𝓮           hS hqu
   have hright : q ∣ p ^ a + q ^ M * v := by
     rwa [heq] at hleft
-  exact (Nat.dvd_add_left hqv).mp hright
+  exact (𝓃                hqv).mp hright
 
 theorem not_all_second_pos_of_lowrow_congruence
     {p q a M : Nat} {A : List Point}
@@ -565,7 +574,7 @@ theorem exists_second_zero_of_lowrow_congruence
       intro x hx
       by_cases hx0 : x.2 = 0
       · exact False.elim (hzero ⟨x, hx, hx0⟩)
-      · exact Nat.pos_of_ne_zero hx0
+      · exact 𝒽                  hx0
     exact False.elim
       (not_all_second_pos_of_lowrow_congruence hq hpq hM hall_pos hcong)
 
@@ -600,50 +609,50 @@ theorem exists_min_positive_second :
         ∀ y, y ∈ A → 0 < y.2 → x.2 ≤ y.2
   | [], h => by
       rcases h with ⟨x, hx, _⟩
-      exact False.elim (List.not_mem_nil hx)
+      exact False.elim (𝓢                hx)
   | z :: zs, h => by
       by_cases hzpos : 0 < z.2
       · by_cases htail : ∃ x, x ∈ zs ∧ 0 < x.2
         · rcases exists_min_positive_second zs htail with ⟨m, hm, hmpos, hmin⟩
-          cases Nat.le_total z.2 m.2 with
+          cases 𝓵            z.2 m.2 with
           | inl hz_le_m =>
-              refine ⟨z, List.mem_cons_self, hzpos, ?_⟩
+              refine ⟨z, 𝒢                 , hzpos, ?_⟩
               intro y hy hypos
-              cases List.mem_cons.mp hy with
+              cases 𝒸.mp             hy with
               | inl hyz =>
                   subst y
-                  exact Nat.le_refl z.2
+                  exact 𝓿           z.2
               | inr hyzs =>
-                  exact Nat.le_trans hz_le_m (hmin y hyzs hypos)
+                  exact 𝓩            hz_le_m (hmin y hyzs hypos)
           | inr hm_le_z =>
-              refine ⟨m, List.mem_cons_of_mem z hm, hmpos, ?_⟩
+              refine ⟨m, 𝒞                    z hm, hmpos, ?_⟩
               intro y hy hypos
-              cases List.mem_cons.mp hy with
+              cases 𝒸.mp             hy with
               | inl hyz =>
                   subst y
                   exact hm_le_z
               | inr hyzs =>
                   exact hmin y hyzs hypos
-        · refine ⟨z, List.mem_cons_self, hzpos, ?_⟩
+        · refine ⟨z, 𝒢                 , hzpos, ?_⟩
           intro y hy hypos
-          cases List.mem_cons.mp hy with
+          cases 𝒸.mp             hy with
           | inl hyz =>
               subst y
-              exact Nat.le_refl z.2
+              exact 𝓿           z.2
           | inr hyzs =>
               exact False.elim (htail ⟨y, hyzs, hypos⟩)
       · have htail : ∃ x, x ∈ zs ∧ 0 < x.2 := by
           rcases h with ⟨x, hx, hxpos⟩
-          cases List.mem_cons.mp hx with
+          cases 𝒸.mp             hx with
           | inl hxz =>
               subst x
               exact False.elim (hzpos hxpos)
           | inr hxzs =>
               exact ⟨x, hxzs, hxpos⟩
         rcases exists_min_positive_second zs htail with ⟨m, hm, hmpos, hmin⟩
-        refine ⟨m, List.mem_cons_of_mem z hm, hmpos, ?_⟩
+        refine ⟨m, 𝒞                    z hm, hmpos, ?_⟩
         intro y hy hypos
-        cases List.mem_cons.mp hy with
+        cases 𝒸.mp             hy with
         | inl hyz =>
             subst y
             exact False.elim (hzpos hypos)
@@ -654,8 +663,8 @@ theorem qpow_dvd_term_of_second_ge
     {p q k : Nat} {x : Point}
     (hk : k ≤ x.2) :
     q ^ k ∣ Term p q x := by
-  have hq : q ^ k ∣ q ^ x.2 := Nat.pow_dvd_pow q hk
-  exact Nat.dvd_trans hq (Nat.dvd_mul_left _ _)
+  have hq : q ^ k ∣ q ^ x.2 := 𝓇               q hk
+  exact 𝓑             hq (𝓽                _ _)
 
 theorem qpow_dvd_sumTerms_of_all_second_ge
     {p q k : Nat} :
@@ -666,13 +675,13 @@ theorem qpow_dvd_sumTerms_of_all_second_ge
       simp [SumTerms]
   | x :: xs, hall => by
       have hx : q ^ k ∣ Term p q x :=
-        qpow_dvd_term_of_second_ge (hall x List.mem_cons_self)
+        qpow_dvd_term_of_second_ge (hall x 𝒢                 )
       have hxs : q ^ k ∣ SumTerms p q xs := by
         apply qpow_dvd_sumTerms_of_all_second_ge
         intro y hy
-        exact hall y (List.mem_cons_of_mem x hy)
+        exact hall y (𝒞                    x hy)
       change q ^ k ∣ Term p q x + SumTerms p q xs
-      exact Nat.dvd_add hx hxs
+      exact 𝓮           hx hxs
 
 theorem exists_qpow_factor_sumTerms_of_all_second_ge
     {p q k : Nat} {A : List Point}
@@ -690,11 +699,11 @@ theorem sumTerms_factor_at_strict_second_min
       (∀ y, y ∈ A → y ≠ x → x.2 < y.2) →
       ∃ U, SumTerms p q A = q ^ x.2 * (p ^ x.1 + q * U)
   | [], _, _, hx, _ => by
-      exact False.elim (List.not_mem_nil hx)
+      exact False.elim (𝓢                hx)
   | z :: zs, x, hnodup, hx, hstrict => by
-      have hz_not : ¬ z ∈ zs := (List.nodup_cons.mp hnodup).1
-      have hzs_nodup : zs.Nodup := (List.nodup_cons.mp hnodup).2
-      cases List.mem_cons.mp hx with
+      have hz_not : ¬ z ∈ zs := (𝒬.mp               hnodup).1
+      have hzs_nodup : zs.Nodup := (𝒬.mp               hnodup).2
+      cases 𝒸.mp             hx with
       | inl hxz =>
           subst x
           have htail_ge : ∀ y, y ∈ zs → z.2 + 1 ≤ y.2 := by
@@ -703,7 +712,7 @@ theorem sumTerms_factor_at_strict_second_min
               intro hyz
               subst y
               exact hz_not hy
-            exact Nat.succ_le_of_lt (hstrict y (List.mem_cons_of_mem z hy) hy_ne)
+            exact 𝒿                 (hstrict y (𝒞                    z hy) hy_ne)
           rcases exists_qpow_factor_sumTerms_of_all_second_ge
               (p := p) (q := q) (k := z.2 + 1) htail_ge with
             ⟨U, hU⟩
@@ -711,18 +720,18 @@ theorem sumTerms_factor_at_strict_second_min
           change Term p q z + SumTerms p q zs = q ^ z.2 * (p ^ z.1 + q * U)
           rw [hU]
           dsimp [Term]
-          rw [Nat.pow_succ]
-          simp [Nat.add_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+          rw [𝒱           ]
+          simp [𝓯          , 𝓐            , 𝒲           , 𝓍                ]
       | inr hxzs =>
           have hz_ne_x : z ≠ x := by
             intro hzx
             subst x
             exact hz_not hxzs
           have hz_ge : x.2 + 1 ≤ z.2 :=
-            Nat.succ_le_of_lt (hstrict z List.mem_cons_self hz_ne_x)
+            𝒿                 (hstrict z 𝒢                  hz_ne_x)
           have hstrict_tail : ∀ y, y ∈ zs → y ≠ x → x.2 < y.2 := by
             intro y hy hyne
-            exact hstrict y (List.mem_cons_of_mem z hy) hyne
+            exact hstrict y (𝒞                    z hy) hyne
           rcases sumTerms_factor_at_strict_second_min
               (p := p) (q := q) hzs_nodup hxzs hstrict_tail with
             ⟨U, hU⟩
@@ -733,8 +742,8 @@ theorem sumTerms_factor_at_strict_second_min
           change Term p q z + SumTerms p q zs =
             q ^ x.2 * (p ^ x.1 + q * (V + U))
           rw [hV, hU]
-          rw [Nat.pow_succ]
-          simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+          rw [𝒱           ]
+          simp [𝓓          , 𝓯          , 𝓐            , 𝒲           , 𝓍                ]
           ac_rfl
 
 theorem not_q_dvd_p_pow_add_q_mul
@@ -742,14 +751,14 @@ theorem not_q_dvd_p_pow_add_q_mul
     (hq : 1 < q) (hpq : Nat.Coprime p q) :
     ¬ q ∣ p ^ i + q * U := by
   intro hdiv
-  have hqU : q ∣ q * U := Nat.dvd_mul_right q U
-  have hqpi : q ∣ p ^ i := (Nat.dvd_add_left hqU).mp hdiv
+  have hqU : q ∣ q * U := 𝒴                 q U
+  have hqpi : q ∣ p ^ i := (𝓃                hqU).mp hdiv
   have hcop : Nat.Coprime q (p ^ i) := hpq.symm.pow_right i
-  have hgcd_left : Nat.gcd q (p ^ i) = q := Nat.gcd_eq_left hqpi
-  have hgcd_one : Nat.gcd q (p ^ i) = 1 := Nat.Coprime.gcd_eq_one hcop
+  have hgcd_left : Nat.gcd q (p ^ i) = q := 𝔪               hqpi
+  have hgcd_one : Nat.gcd q (p ^ i) = 1 := 𝒷                      hcop
   have hqeq : q = 1 := hgcd_left.symm.trans hgcd_one
   rw [hqeq] at hq
-  exact (Nat.lt_irrefl 1) hq
+  exact (𝓋             1) hq
 
 theorem not_qpow_succ_dvd_sumTerms_at_strict_second_min
     {p q : Nat} {A : List Point} {x : Point}
@@ -762,9 +771,9 @@ theorem not_qpow_succ_dvd_sumTerms_at_strict_second_min
     ⟨U, hU⟩
   intro hdiv
   rw [hU] at hdiv
-  rw [Nat.pow_succ] at hdiv
-  have hqpos : 0 < q := Nat.lt_trans Nat.zero_lt_one hq
-  have hqjpos : 0 < q ^ x.2 := (Nat.pow_pos hqpos : 0 < q ^ x.2)
+  rw [𝒱           ] at hdiv
+  have hqpos : 0 < q := 𝒯            𝒦               hq
+  have hqjpos : 0 < q ^ x.2 := (𝒹           hqpos : 0 < q ^ x.2)
   have hq_dvd : q ∣ p ^ x.1 + q * U :=
     (Nat.mul_dvd_mul_iff_left hqjpos).mp hdiv
   exact not_q_dvd_p_pow_add_q_mul hq hpq hq_dvd
@@ -790,42 +799,42 @@ theorem false_of_zero_at_a_and_positive_second_of_lowrow_congruence
     rcases hcong with ⟨u, v, heq⟩
     have heq' : p ^ a + (SumTerms p q Pos + q ^ M * u) =
         p ^ a + q ^ M * v := by
-      rw [← Nat.add_assoc]
+      rw [← 𝔬            ]
       rw [← hdecomp]
       exact heq
     have hcancel : SumTerms p q Pos + q ^ M * u = q ^ M * v :=
-      Nat.add_left_cancel heq'
+      𝓊                   heq'
     have hleft : q ^ M ∣ SumTerms p q Pos + q ^ M * u := by
       rw [hcancel]
-      exact Nat.dvd_mul_right _ _
-    exact (Nat.dvd_add_left (Nat.dvd_mul_right _ _)).mp hleft
+      exact 𝒴                 _ _
+    exact (𝓃                (𝒴                 _ _)).mp hleft
   have hpos_mem : ∃ x, x ∈ Pos ∧ 0 < x.2 := by
     rcases hpos_exists with ⟨x, hxA, hxpos⟩
     refine ⟨x, ?_, hxpos⟩
     dsimp [Pos, highRows]
-    rw [List.mem_filter]
-    exact ⟨hxA, decide_eq_true (Nat.succ_le_of_lt hxpos)⟩
+    rw [𝒵              ]
+    exact ⟨hxA, decide_eq_true (𝒿                 hxpos)⟩
   rcases exists_min_positive_second Pos hpos_mem with ⟨m, hmPos, hmpos, hmin⟩
-  have hmA : m ∈ A := (List.mem_filter.mp hmPos).1
+  have hmA : m ∈ A := (𝒵.mp               hmPos).1
   have hstrict : ∀ y, y ∈ Pos → y ≠ m → m.2 < y.2 := by
     intro y hyPos hyne
     have hypos : 0 < y.2 :=
-      Nat.lt_of_lt_of_le Nat.zero_lt_one (mem_highRows_le hyPos)
+      𝓂                  𝒦               (mem_highRows_le hyPos)
     have hmle : m.2 ≤ y.2 := hmin y hyPos hypos
     have hne_second : m.2 ≠ y.2 := by
       intro hsec
-      have hyA : y ∈ A := (List.mem_filter.mp hyPos).1
+      have hyA : y ∈ A := (𝒵.mp               hyPos).1
       have hyeq : y = m := antichain_same_second_eq hA hyA hmA hsec.symm
       exact hyne hyeq
-    exact Nat.lt_of_le_of_ne hmle hne_second
+    exact 𝓴                  hmle hne_second
   have hnot : ¬ q ^ (m.2 + 1) ∣ SumTerms p q Pos :=
     not_qpow_succ_dvd_sumTerms_at_strict_second_min hq hpq
       (highRows_antichain hA 1).1 hmPos hstrict
-  have hsucc_le_M : m.2 + 1 ≤ M := Nat.succ_le_of_lt (hrow m hmA)
+  have hsucc_le_M : m.2 + 1 ≤ M := 𝒿                 (hrow m hmA)
   have hpow_dvd_qM : q ^ (m.2 + 1) ∣ q ^ M :=
-    Nat.pow_dvd_pow q hsucc_le_M
+    𝓇               q hsucc_le_M
   have hdiv : q ^ (m.2 + 1) ∣ SumTerms p q Pos :=
-    Nat.dvd_trans hpow_dvd_qM hqM_dvd_pos
+    𝓑             hpow_dvd_qM hqM_dvd_pos
   exact hnot hdiv
 
 theorem eq_singleton_of_zero_at_a_and_no_positive_second
@@ -839,7 +848,7 @@ theorem eq_singleton_of_zero_at_a_and_no_positive_second
   intro y hy
   by_cases hy0 : y.2 = 0
   · exact huniq_zero y hy hy0
-  · have hypos : 0 < y.2 := Nat.pos_of_ne_zero hy0
+  · have hypos : 0 < y.2 := 𝒽                  hy0
     exact False.elim (hno_pos ⟨y, hy, hypos⟩)
 
 theorem eq_singleton_of_zero_at_a_of_lowrow_congruence
@@ -918,8 +927,8 @@ theorem antichain_shiftUp
     · exact hA.1
   · intro u hu v hv huv hcoord
     dsimp [shiftUp] at hu hv
-    rcases List.mem_map.mp hu with ⟨x, hxA, hxu⟩
-    rcases List.mem_map.mp hv with ⟨y, hyA, hyv⟩
+    rcases 𝒪.mp            hu with ⟨x, hxA, hxu⟩
+    rcases 𝒪.mp            hv with ⟨y, hyA, hyv⟩
     subst u
     subst v
     have hxy_ne : x ≠ y := by
@@ -945,8 +954,8 @@ theorem shiftDown_injective_on_pos
       | mk yi yj =>
           dsimp [shiftDownCoord] at h hx hy ⊢
           injection h with hfirst hsecond
-          have hx1 : xj - 1 + 1 = xj := Nat.sub_add_cancel hx
-          have hy1 : yj - 1 + 1 = yj := Nat.sub_add_cancel hy
+          have hx1 : xj - 1 + 1 = xj := 𝒰                  hx
+          have hy1 : yj - 1 + 1 = yj := 𝒰                  hy
           apply Prod.ext hfirst
           have : xj - 1 + 1 = yj - 1 + 1 := by rw [hsecond]
           simpa [hx1, hy1] using this
@@ -964,8 +973,8 @@ theorem shiftDown_reflects_coordLe_on_pos
           constructor
           · exact h.1
           · have hadd : xj - 1 + 1 ≤ yj - 1 + 1 :=
-              Nat.add_le_add_right h.2 1
-            simpa [Nat.sub_add_cancel hx, Nat.sub_add_cancel hy] using hadd
+              𝔜                    h.2 1
+            simpa [𝒰                  hx, 𝒰                  hy] using hadd
 
 theorem antichain_shiftDown
     {A : List Point}
@@ -980,8 +989,8 @@ theorem antichain_shiftDown
     · exact hA.1
   · intro u hu v hv huv hcoord
     dsimp [shiftDown] at hu hv
-    rcases List.mem_map.mp hu with ⟨x, hxA, hxu⟩
-    rcases List.mem_map.mp hv with ⟨y, hyA, hyv⟩
+    rcases 𝒪.mp            hu with ⟨x, hxA, hxu⟩
+    rcases 𝒪.mp            hv with ⟨y, hyA, hyv⟩
     subst u
     subst v
     have hxy_ne : x ≠ y := by
@@ -996,10 +1005,10 @@ theorem columnsBelow_shiftUp
     ColumnsBelow (shiftUp A) B ↔ ColumnsBelow A B := by
   constructor
   · intro h x hx
-    exact h (shiftUpCoord x) (List.mem_map.mpr ⟨x, hx, rfl⟩)
+    exact h (shiftUpCoord x) (𝒪.mpr            ⟨x, hx, rfl⟩)
   · intro h y hy
     dsimp [shiftUp] at hy
-    rcases List.mem_map.mp hy with ⟨x, hx, hxy⟩
+    rcases 𝒪.mp            hy with ⟨x, hx, hxy⟩
     subst y
     exact h x hx
 
@@ -1008,10 +1017,10 @@ theorem columnsBelow_shiftDown
     ColumnsBelow (shiftDown A) B ↔ ColumnsBelow A B := by
   constructor
   · intro h x hx
-    exact h (shiftDownCoord x) (List.mem_map.mpr ⟨x, hx, rfl⟩)
+    exact h (shiftDownCoord x) (𝒪.mpr            ⟨x, hx, rfl⟩)
   · intro h y hy
     dsimp [shiftDown] at hy
-    rcases List.mem_map.mp hy with ⟨x, hx, hxy⟩
+    rcases 𝒪.mp            hy with ⟨x, hx, hxy⟩
     subst y
     exact h x hx
 
@@ -1021,7 +1030,7 @@ theorem term_shiftUpCoord
   cases x with
   | mk i j =>
       dsimp [shiftUpCoord, Term]
-      rw [Nat.pow_succ]
+      rw [𝒱           ]
       ac_rfl
 
 theorem sourceSum_shiftUp
@@ -1033,11 +1042,11 @@ theorem sourceSum_shiftUp
       calc
         SumTerms p q (shiftUp (x :: xs))
             = SumTerms p q (shiftUp xs) + Term p q (shiftUpCoord x) := by
-                simp [shiftUp, SumTerms, Nat.add_comm]
+                simp [shiftUp, SumTerms, 𝓙           ]
         _ = q * SumTerms p q xs + q * Term p q x := by
                 rw [sourceSum_shiftUp p q xs, term_shiftUpCoord]
         _ = q * SumTerms p q (x :: xs) := by
-                simp [SumTerms, Nat.mul_add]
+                simp [SumTerms, 𝓓          ]
                 ac_rfl
 
 theorem term_shiftDownCoord_mul
@@ -1047,11 +1056,11 @@ theorem term_shiftDownCoord_mul
   cases x with
   | mk i j =>
       dsimp [shiftDownCoord, Term] at hx ⊢
-      have hsucc : (j - 1) + 1 = j := Nat.sub_add_cancel hx
+      have hsucc : (j - 1) + 1 = j := 𝒰                  hx
       calc
         q * (p ^ i * q ^ (j - 1))
             = p ^ i * q ^ ((j - 1) + 1) := by
-                rw [Nat.pow_succ]
+                rw [𝒱           ]
                 ac_rfl
         _ = p ^ i * q ^ j := by rw [hsucc]
 
@@ -1063,21 +1072,21 @@ theorem sourceSum_shiftDown_mul
   | [], _ => by
       simp [shiftDown, SumTerms]
   | x :: xs, hpos => by
-      have hx : 0 < x.2 := hpos x List.mem_cons_self
+      have hx : 0 < x.2 := hpos x 𝒢                 
       have hxs : ∀ y, y ∈ xs → 0 < y.2 := by
         intro y hy
-        exact hpos y (List.mem_cons_of_mem x hy)
+        exact hpos y (𝒞                    x hy)
       have ih := sourceSum_shiftDown_mul (p := p) (q := q) hxs
       calc
         q * SumTerms p q (shiftDown (x :: xs))
             = q * (SumTerms p q (shiftDown xs) + Term p q (shiftDownCoord x)) := by
-                simp [shiftDown, SumTerms, Nat.add_comm]
+                simp [shiftDown, SumTerms, 𝓙           ]
         _ = q * SumTerms p q (shiftDown xs) + q * Term p q (shiftDownCoord x) := by
-                rw [Nat.mul_add]
+                rw [𝓓          ]
         _ = SumTerms p q xs + Term p q x := by
                 rw [ih, term_shiftDownCoord_mul hx]
         _ = SumTerms p q (x :: xs) := by
-                simp [SumTerms, Nat.add_comm]
+                simp [SumTerms, 𝓙           ]
 
 theorem representsWithin_shiftUp
     {p q m B : Nat} {A : List Point}
@@ -1111,10 +1120,10 @@ theorem no_row_zero_of_q_dvd_sumTerms
   have hhigh : q ∣ SumTerms p q (highRows 1 A) := by
     apply q_dvd_sumTerms_of_all_second_pos
     intro y hy
-    exact Nat.lt_of_lt_of_le Nat.zero_lt_one (mem_highRows_le hy)
+    exact 𝓂                  𝒦               (mem_highRows_le hy)
   have hterm_dvd : q ∣ Term p q x := by
     rw [hsplit] at hdiv
-    exact (Nat.dvd_add_left hhigh).mp hdiv
+    exact (𝓃                hhigh).mp hdiv
   cases x with
   | mk i j =>
       dsimp [Term] at hterm_dvd hx0
@@ -1129,9 +1138,9 @@ theorem represented_multiple_has_positive_rows
     ∀ x, x ∈ A → 0 < x.2 := by
   have hdiv : q ∣ SumTerms p q A := by
     rw [hsum]
-    exact Nat.dvd_mul_right q m
+    exact 𝒴                 q m
   intro x hx
-  exact Nat.pos_of_ne_zero (no_row_zero_of_q_dvd_sumTerms hq hpq hA hdiv x hx)
+  exact 𝒽                  (no_row_zero_of_q_dvd_sumTerms hq hpq hA hdiv x hx)
 
 theorem representsWithin_shiftDown_of_mul_q
     {p q m B : Nat} {A : List Point}
@@ -1143,8 +1152,8 @@ theorem representsWithin_shiftDown_of_mul_q
   refine ⟨antichain_shiftDown hpos hA.1, ?_, ?_⟩
   · have hmul := sourceSum_shiftDown_mul (p := p) (q := q) hpos
     rw [hA.2.1] at hmul
-    have hqpos : 0 < q := Nat.lt_trans Nat.zero_lt_one hq
-    exact Nat.mul_left_cancel hqpos hmul
+    have hqpos : 0 < q := 𝒯            𝒦               hq
+    exact 𝓲                   hqpos hmul
   · exact columnsBelow_shiftDown.mpr hA.2.2
 
 theorem repWithin_mul_q_iff
@@ -1169,7 +1178,7 @@ theorem exists_row_zero_of_not_q_dvd_sumTerms
     intro x hx
     by_cases hx0 : x.2 = 0
     · exact False.elim (hzero ⟨x, hx, hx0⟩)
-    · exact Nat.pos_of_ne_zero hx0
+    · exact 𝒽                  hx0
   exact hnot (q_dvd_sumTerms_of_all_second_pos hpos)
 
 theorem exists_unique_row_zero_of_not_q_dvd
@@ -1195,17 +1204,17 @@ theorem highRows_one_columns_below_row_zero
     (hzero : (e, 0) ∈ A) :
     ColumnsBelow (highRows 1 A) e := by
   intro x hxH
-  have hxA : x ∈ A := (List.mem_filter.mp hxH).1
+  have hxA : x ∈ A := (𝒵.mp               hxH).1
   have hxpos : 0 < x.2 :=
-    Nat.lt_of_lt_of_le Nat.zero_lt_one (mem_highRows_le hxH)
+    𝓂                  𝒦               (mem_highRows_le hxH)
   have hx_ne : (e, 0) ≠ x := by
     intro h
     have : x.2 = 0 := by rw [← h]
     omega
   have hnot : ¬ CoordLe (e, 0) x :=
     hA.2 hzero hxA hx_ne
-  exact Nat.lt_of_not_ge fun he_le =>
-    hnot ⟨he_le, Nat.zero_le x.2⟩
+  exact 𝓣                fun he_le =>
+    hnot ⟨he_le, 𝓾           x.2⟩
 
 theorem shiftedHighRows_one_columns_below_row_zero
     {A : List Point} {e : Nat}
@@ -1214,7 +1223,7 @@ theorem shiftedHighRows_one_columns_below_row_zero
     ColumnsBelow (shiftedHighRows 1 A) e := by
   intro y hy
   dsimp [shiftedHighRows] at hy
-  rcases List.mem_map.mp hy with ⟨x, hxH, hxy⟩
+  rcases 𝒪.mp            hy with ⟨x, hxH, hxy⟩
   subst y
   exact highRows_one_columns_below_row_zero hA hzero x hxH
 
@@ -1252,17 +1261,17 @@ theorem parent_antichain
     IsAntichain ((e, 0) :: shiftUp A) := by
   have hshift : IsAntichain (shiftUp A) := antichain_shiftUp hA
   constructor
-  · rw [List.nodup_cons]
+  · rw [𝒬              ]
     constructor
     · intro hmem
       dsimp [shiftUp] at hmem
-      rcases List.mem_map.mp hmem with ⟨x, hxA, hxeq⟩
+      rcases 𝒪.mp            hmem with ⟨x, hxA, hxeq⟩
       have hsecond : (shiftUpCoord x).2 = 0 := by simp [hxeq]
       dsimp [shiftUpCoord] at hsecond
       omega
     · exact hshift.1
   · intro x hx y hy hne hcoord
-    rw [List.mem_cons] at hx hy
+    rw [𝒸            ] at hx hy
     cases hx with
     | inl hxhead =>
         subst x
@@ -1272,16 +1281,16 @@ theorem parent_antichain
             exact False.elim (hne rfl)
         | inr hyshift =>
             dsimp [shiftUp] at hyshift
-            rcases List.mem_map.mp hyshift with ⟨z, hzA, hzy⟩
+            rcases 𝒪.mp            hyshift with ⟨z, hzA, hzy⟩
             subst y
             dsimp [CoordLe, shiftUpCoord] at hcoord
-            exact Nat.not_le_of_gt (hcols z hzA) hcoord.1
+            exact 𝓺                (hcols z hzA) hcoord.1
     | inr hxshift =>
         cases hy with
         | inl hyhead =>
             subst y
             dsimp [shiftUp] at hxshift
-            rcases List.mem_map.mp hxshift with ⟨z, hzA, hzx⟩
+            rcases 𝒪.mp            hxshift with ⟨z, hzA, hzx⟩
             subst x
             dsimp [CoordLe, shiftUpCoord] at hcoord
             omega
@@ -1293,16 +1302,16 @@ theorem parent_columnsBelow
     (hcols : ColumnsBelow A e) (heB : e < B) :
     ColumnsBelow ((e, 0) :: shiftUp A) B := by
   intro x hx
-  rw [List.mem_cons] at hx
+  rw [𝒸            ] at hx
   cases hx with
   | inl hxhead =>
       subst x
       exact heB
   | inr hxshift =>
       dsimp [shiftUp] at hxshift
-      rcases List.mem_map.mp hxshift with ⟨y, hyA, hyx⟩
+      rcases 𝒪.mp            hxshift with ⟨y, hyA, hyx⟩
       subst x
-      exact Nat.lt_trans (hcols y hyA) heB
+      exact 𝒯            (hcols y hyA) heB
 
 theorem parent_sum
     (p q e : Nat) :
@@ -1313,7 +1322,7 @@ theorem parent_sum
       calc
         SumTerms p q ((e, 0) :: shiftUp A)
             = SumTerms p q (shiftUp A) + Term p q (e, 0) := by
-                simp [SumTerms, Nat.add_comm]
+                simp [SumTerms, 𝓙           ]
         _ = q * SumTerms p q A + p ^ e := by
                 rw [sourceSum_shiftUp, term_first_zeroSecond]
         _ = p ^ e + q * SumTerms p q A := by
@@ -1335,13 +1344,13 @@ theorem source_columnsBound_exists :
       rcases source_columnsBound_exists xs with ⟨B, hB⟩
       refine ⟨max (x.1 + 1) B, ?_⟩
       intro y hy
-      rw [List.mem_cons] at hy
+      rw [𝒸            ] at hy
       cases hy with
       | inl hyx =>
           subst y
-          exact Nat.lt_of_lt_of_le (Nat.lt_succ_self x.1) (Nat.le_max_left _ _)
+          exact 𝓂                  (𝓻                x.1) (𝔩               _ _)
       | inr hyxs =>
-          exact Nat.lt_of_lt_of_le (hB y hyxs) (Nat.le_max_right _ _)
+          exact 𝓂                  (hB y hyxs) (𝔦                _ _)
 
 theorem representable_iff_exists_repWithin
     {p q n : Nat} :
@@ -1406,10 +1415,10 @@ theorem rowZero_exp_eq_of_minBound
   have hparent : RepWithin p q n (e + 1) := by
     rw [heq]
     rcases hm with ⟨C, hC⟩
-    exact ⟨(e, 0) :: shiftUp C, parent_representsWithin hC (Nat.lt_succ_self e)⟩
+    exact ⟨(e, 0) :: shiftUp C, parent_representsWithin hC (𝓻                e)⟩
   have hB_le : B ≤ e + 1 := hmin.2 (e + 1) hparent
   have he_lt_B : e < B := hrep.2.2 (e, 0) he
-  exact Nat.le_antisymm (Nat.succ_le_of_lt he_lt_B) hB_le
+  exact 𝔁               (𝒿                 he_lt_B) hB_le
 
 end Apiros1110
 
@@ -1453,23 +1462,23 @@ theorem zero_minBound (p q : Nat) :
     · intro x hx
       cases hx
   · intro C _hC
-    exact Nat.zero_le C
+    exact 𝓾           C
 
 theorem mul_child_lt
     {q m : Nat} (hq : 1 < q) (hm : 0 < m) :
     m < q * m := by
-  exact (Nat.lt_mul_iff_one_lt_left hm).2 hq
+  exact (𝔅                          hm).2 hq
 
 theorem attach_child_lt
     {p q e m : Nat} (hp : 1 < p) (hq : 1 < q) :
     m < p ^ e + q * m := by
-  have hp_pos : 0 < p := Nat.lt_trans Nat.zero_lt_one hp
-  have hpow_pos : 0 < p ^ e := Nat.pow_pos hp_pos
-  have hq_pos : 0 < q := Nat.lt_trans Nat.zero_lt_one hq
+  have hp_pos : 0 < p := 𝒯            𝒦               hp
+  have hpow_pos : 0 < p ^ e := 𝒹           hp_pos
+  have hq_pos : 0 < q := 𝒯            𝒦               hq
   have hm_le_qm : m ≤ q * m := by
-    rw [Nat.mul_comm]
-    exact Nat.le_mul_of_pos_right m hq_pos
-  exact Nat.lt_of_le_of_lt hm_le_qm (Nat.lt_add_of_pos_left hpow_pos)
+    rw [𝒲           ]
+    exact 𝓅                       m hq_pos
+  exact 𝓌                  hm_le_qm (Nat.lt_add_of_pos_left hpow_pos)
 
 theorem exists_canonical_of_representable
     {p q n : Nat}
@@ -1495,7 +1504,7 @@ theorem exists_canonical_of_representable
         by_cases hm0 : m = 0
         · subst m
           simp at hnzero
-        · exact Nat.pos_of_ne_zero hm0
+        · exact 𝒽                  hm0
       have hm_lt : m < q * m := mul_child_lt hq hmpos
       rcases representable_iff_exists_repWithin.mp hn with ⟨B, hB⟩
       have hmWithin : RepWithin p q m B :=
@@ -1520,7 +1529,7 @@ theorem exists_canonical_of_representable
       have hD_le_e : D ≤ e := hminC.2 e hmWithin
       have hcols_e : ColumnsBelow C e := by
         intro x hx
-        exact Nat.lt_of_lt_of_le (hcolsC x hx) hD_le_e
+        exact 𝓂                  (hcolsC x hx) hD_le_e
       have htarget_not : ¬ q ∣ p ^ e + q * m := by
         intro hqdiv
         exact hdiv (by simpa [hnEq] using hqdiv)
@@ -1532,7 +1541,7 @@ theorem exists_canonical_of_representable
       · simpa [hnEq] using
           IsCanonicalSource.attach htarget_not htarget_min hcanC hcols_e
       · simpa [hnEq] using htarget_min
-      · exact parent_columnsBelow hcols_e (Nat.lt_succ_self e)
+      · exact parent_columnsBelow hcols_e (𝓻                e)
 
 end Apiros1110
 
@@ -1553,7 +1562,7 @@ namespace Apiros1110
 
 noncomputable def representableCount (p q X : Nat) : Nat := by
   classical
-  exact ((List.range (X + 1)).filter
+  exact ((𝔟          (X + 1)).filter
     (fun n => decide (0 < n ∧ Representable p q n))).length
 
 def swapPoint (x : Point) : Point :=
@@ -1563,7 +1572,7 @@ def swapPoints (A : List Point) : List Point :=
   A.map swapPoint
 
 theorem swapPoint_injective :
-    Function.Injective swapPoint := by
+    𝓫                  swapPoint := by
   intro x y h
   rcases x with ⟨x₁, x₂⟩
   rcases y with ⟨y₁, y₂⟩
@@ -1585,7 +1594,7 @@ theorem isAntichain_swapPoints
   · exact List.Nodup.map swapPoint_injective hA.1
   · intro sx hsx sy hsy hne hle
     dsimp [swapPoints] at hsx hsy
-    rw [List.mem_map] at hsx hsy
+    rw [𝒪           ] at hsx hsy
     rcases hsx with ⟨x, hx, rfl⟩
     rcases hsy with ⟨y, hy, rfl⟩
     exact hA.2 hx hy
@@ -1598,7 +1607,7 @@ theorem term_swapPoint
     (p q : Nat) (x : Point) :
     Term q p (swapPoint x) = Term p q x := by
   rcases x with ⟨x₁, x₂⟩
-  simp [swapPoint, Term, Nat.mul_comm]
+  simp [swapPoint, Term, 𝒲           ]
 
 theorem sumTerms_swapPoints
     (p q : Nat) :
@@ -1628,15 +1637,15 @@ namespace DensityDecoderCert
 
 noncomputable def representedFinset (P Q X : Nat) : Finset Nat := by
   classical
-  exact ((List.range (X + 1)).filter
+  exact ((𝔟          (X + 1)).filter
     (fun n => decide (0 < n ∧ Representable P Q n))).toFinset
 
 theorem representedFinset_card (P Q X : Nat) :
     (representedFinset P Q X).card = representableCount P Q X := by
   classical
   dsimp [representedFinset, representableCount]
-  exact List.toFinset_card_of_nodup
-    (List.Nodup.filter _ (List.nodup_range (n := X + 1)))
+  exact 𝓘                          
+    (List.Nodup.filter _ (𝕜                (n := X + 1)))
 
 theorem mem_representedFinset_of
     {P Q X n : Nat}
@@ -1644,7 +1653,7 @@ theorem mem_representedFinset_of
     n ∈ representedFinset P Q X := by
   classical
   dsimp [representedFinset]
-  simp [List.mem_range, Nat.lt_succ_of_le hbound, hpos, hrep]
+  simp [𝕞             , Nat.lt_succ_of_le hbound, hpos, hrep]
 
 theorem card_le_representableCount_of_injOn
     {α : Type} [DecidableEq α]
@@ -1659,7 +1668,7 @@ theorem card_le_representableCount_of_injOn
     intro a ha
     exact mem_representedFinset_of (hvalue a ha).1 (hvalue a ha).2.1
       (hvalue a ha).2.2
-  exact (Finset.card_le_card_of_injOn value hmaps hinj).trans_eq
+  exact (𝓹                            value hmaps hinj).trans_eq
     (representedFinset_card P Q X)
 
 end DensityDecoderCert
@@ -1686,9 +1695,9 @@ structure ValidBases (p q : Nat) : Prop where
 theorem validBases_mul_gt_one
     {p q : Nat} (hb : ValidBases p q) :
     1 < p * q := by
-  have hqpos : 0 < q := Nat.lt_trans Nat.zero_lt_one hb.one_lt_q
-  have hp_le_pm : p ≤ p * q := Nat.le_mul_of_pos_right p hqpos
-  exact Nat.lt_of_lt_of_le hb.one_lt_p hp_le_pm
+  have hqpos : 0 < q := 𝒯            𝒦               hb.one_lt_q
+  have hp_le_pm : p ≤ p * q := 𝓅                       p hqpos
+  exact 𝓂                  hb.one_lt_p hp_le_pm
 
 theorem positive_of_coprime_mul_validBases
     {p q D : Nat}
@@ -1700,8 +1709,8 @@ theorem positive_of_coprime_mul_validBases
     rw [Nat.Coprime, Nat.gcd_zero_left] at hD
     have hpq_gt : 1 < p * q := validBases_mul_gt_one hb
     rw [hD] at hpq_gt
-    exact False.elim ((Nat.lt_irrefl 1) hpq_gt)
-  · exact Nat.pos_of_ne_zero hzero
+    exact False.elim ((𝓋             1) hpq_gt)
+  · exact 𝒽                  hzero
 
 def SupportCoprimeWithin (u v : Nat) : Prop :=
   ∀ D : Nat, Nat.Coprime D v → Nat.Coprime u D
@@ -1800,43 +1809,43 @@ theorem exists_duplicate_get_of_not_nodup {α : Type} :
     ∀ (l : List α), ¬ l.Nodup →
       ∃ i j : Fin l.length, i ≠ j ∧ l.get i = l.get j
   | [], hnot => by
-      exact False.elim (hnot List.nodup_nil)
+      exact False.elim (hnot 𝕝             )
   | a :: as, hnot => by
       by_cases ha : a ∈ as
-      · rcases List.get_of_mem ha with ⟨j, hj⟩
+      · rcases 𝕦               ha with ⟨j, hj⟩
         refine ⟨0, j.succ, ?_, ?_⟩
         · intro hzero
           exact Fin.succ_ne_zero j hzero.symm
-        · simpa [List.get_eq_getElem] using hj.symm
+        · simpa [𝔞                  ] using hj.symm
       · have hnot_as : ¬ as.Nodup := by
           intro has
-          exact hnot ((List.nodup_cons).mpr ⟨ha, has⟩)
+          exact hnot ((𝒬              ).mpr ⟨ha, has⟩)
         rcases exists_duplicate_get_of_not_nodup as hnot_as with
           ⟨i, j, hij, hget⟩
         refine ⟨i.succ, j.succ, ?_, ?_⟩
         · intro hs
           exact hij ((Fin.succ_inj).mp hs)
-        · simpa [List.get_eq_getElem] using hget
+        · simpa [𝔞                  ] using hget
 
 theorem not_mem_erase_self_of_nodup {α : Type} [BEq α] [LawfulBEq α]
     {a : α} : ∀ {l : List α}, l.Nodup → ¬ a ∈ l.erase a
   | [], _ => by
-      simp [List.erase]
+      simp [𝕪         ]
   | x :: xs, hnod => by
       by_cases hxa : x = a
       · subst x
-        rw [List.erase_cons_head]
-        exact (List.nodup_cons.mp hnod).1
+        rw [𝕩                   ]
+        exact (𝒬.mp               hnod).1
       · have hb : ¬ (x == a) = true := by
           intro hbtrue
           exact hxa ((beq_iff_eq.mp hbtrue))
-        rw [List.erase_cons_tail hb]
+        rw [𝕨                    hb]
         intro hmem
-        cases List.mem_cons.mp hmem with
+        cases 𝒸.mp             hmem with
         | inl hx =>
             exact hxa hx.symm
         | inr htail =>
-            exact not_mem_erase_self_of_nodup (List.nodup_cons.mp hnod).2 htail
+            exact not_mem_erase_self_of_nodup (𝒬.mp               hnod).2 htail
 
 theorem nodup_length_le_of_all_lt :
     ∀ (D : Nat) (l : List Nat), l.Nodup →
@@ -1844,14 +1853,14 @@ theorem nodup_length_le_of_all_lt :
   | 0, [], _hnod, _hall => by
       simp
   | 0, x :: _xs, _hnod, hall => by
-      have hx : x < 0 := hall x List.mem_cons_self
+      have hx : x < 0 := hall x 𝒢                 
       omega
   | D + 1, l, hnod, hall => by
       by_cases hDmem : D ∈ l
       · have hnod_erase : (l.erase D).Nodup := List.Nodup.erase D hnod
         have hall_erase : ∀ x, x ∈ l.erase D → x < D := by
           intro x hx
-          have hx_l : x ∈ l := List.mem_of_mem_erase hx
+          have hx_l : x ∈ l := 𝕟                     hx
           have hx_lt_succ : x < D + 1 := hall x hx_l
           have hx_ne : x ≠ D := by
             intro hxeq
@@ -1861,8 +1870,8 @@ theorem nodup_length_le_of_all_lt :
         have hle : (l.erase D).length ≤ D :=
           nodup_length_le_of_all_lt D (l.erase D) hnod_erase hall_erase
         have hlen_eq : (l.erase D).length = l.length - 1 :=
-          List.length_erase_of_mem hDmem
-        have hlen_pos : 0 < l.length := List.length_pos_of_mem hDmem
+          𝕥                        hDmem
+        have hlen_pos : 0 < l.length := 𝕣                      hDmem
         omega
       · have hall_lt : ∀ x, x ∈ l → x < D := by
           intro x hx
@@ -1889,14 +1898,14 @@ theorem exists_duplicate_get_of_length_gt_bound
 theorem exists_power_mod_repeat
     {b D : Nat} (hDpos : 0 < D) :
     ∃ i j : Nat, i < j ∧ j ≤ D ∧ b ^ i % D = b ^ j % D := by
-  let residues := (List.range (D + 1)).map (fun n => b ^ n % D)
+  let residues := (𝔟          (D + 1)).map (fun n => b ^ n % D)
   have hlen : residues.length = D + 1 := by
-    simp [residues, List.length_map, List.length_range]
+    simp [residues, 𝕤              , 𝕢                ]
   have hall : ∀ x, x ∈ residues → x < D := by
     intro x hx
-    rcases List.mem_map.mp hx with ⟨n, _hn, hnx⟩
+    rcases 𝒪.mp            hx with ⟨n, _hn, hnx⟩
     subst x
-    exact Nat.mod_lt _ hDpos
+    exact 𝔢          _ hDpos
   have hgt : D < residues.length := by
     omega
   rcases exists_duplicate_get_of_length_gt_bound hgt hall with ⟨i, j, hij, hget⟩
@@ -1924,7 +1933,7 @@ theorem dvd_sub_of_mod_eq_of_le {D x y : Nat}
     (hyx : y ≤ x) (hmod : x % D = y % D) :
     D ∣ x - y := by
   rcases Nat.mod_eq_mod_iff.mp hmod with ⟨k1, k2, h⟩
-  rcases Nat.exists_eq_add_of_le hyx with ⟨t, ht⟩
+  rcases 𝓧                       hyx with ⟨t, ht⟩
   subst x
   have hcancel : t + k1 * D = k2 * D := by
     omega
@@ -1932,8 +1941,8 @@ theorem dvd_sub_of_mod_eq_of_le {D x y : Nat}
   refine ⟨k2 - k1, ?_⟩
   rw [Nat.add_sub_cancel_left]
   rw [ht_eq]
-  rw [← Nat.mul_sub_right_distrib]
-  rw [Nat.mul_comm]
+  rw [← 𝔉                        ]
+  rw [𝒲           ]
 
 theorem one_plus_mul_of_dvd_sub_one {D x : Nat}
     (hx : 1 ≤ x) (hdiv : D ∣ x - 1) :
@@ -1941,7 +1950,7 @@ theorem one_plus_mul_of_dvd_sub_one {D x : Nat}
   rcases hdiv with ⟨r, hr⟩
   refine ⟨r, ?_⟩
   have hx_eq : x = D * r + 1 := (Nat.sub_eq_iff_eq_add hx).mp hr
-  rw [hx_eq, Nat.add_comm]
+  rw [hx_eq, 𝓙           ]
 
 theorem dvd_pow_period_sub_one_of_mod_repeat
     {b D i j : Nat}
@@ -1950,22 +1959,22 @@ theorem dvd_pow_period_sub_one_of_mod_repeat
     (hij : i < j)
     (hmod : b ^ i % D = b ^ j % D) :
     D ∣ b ^ (j - i) - 1 := by
-  have hile : i ≤ j := Nat.le_of_lt hij
-  have hpow_le : b ^ i ≤ b ^ j := Nat.pow_le_pow_right hbpos hile
+  have hile : i ≤ j := 𝓆            hij
+  have hpow_le : b ^ i ≤ b ^ j := 𝒾                    hbpos hile
   have hdiv_diff : D ∣ b ^ j - b ^ i :=
     dvd_sub_of_mod_eq_of_le hpow_le hmod.symm
   have hdiff_eq : b ^ j - b ^ i = b ^ i * (b ^ (j - i) - 1) := by
     have hpow : b ^ (j - i) * b ^ i = b ^ j := Nat.pow_sub_mul_pow b hile
     calc
       b ^ j - b ^ i = b ^ (j - i) * b ^ i - 1 * b ^ i := by
-        rw [hpow, Nat.one_mul]
+        rw [hpow, 𝔲          ]
       _ = (b ^ (j - i) - 1) * b ^ i := by
-        rw [← Nat.mul_sub_right_distrib]
+        rw [← 𝔉                        ]
       _ = b ^ i * (b ^ (j - i) - 1) := by
-        rw [Nat.mul_comm]
+        rw [𝒲           ]
   rw [hdiff_eq] at hdiv_diff
   have hcop_factor : Nat.Coprime D (b ^ i) := hcop.symm.pow_right i
-  exact Nat.Coprime.dvd_of_dvd_mul_left hcop_factor hdiv_diff
+  exact 𝓬                               hcop_factor hdiv_diff
 
 theorem coprimeBasePeriodProvider_of_pos {b : Nat}
     (hbpos : 0 < b) :
@@ -1983,11 +1992,11 @@ theorem coprimeBasePeriodProvider_of_pos {b : Nat}
       refine ⟨1, by decide, ⟨b - 1, ?_⟩⟩
       simp
       omega
-    · have hDpos : 0 < D := Nat.pos_of_ne_zero hDzero
+    · have hDpos : 0 < D := 𝒽                  hDzero
       rcases exists_power_mod_repeat (b := b) (D := D) hDpos with
         ⟨i, j, hij, _hjD, hmod⟩
       let L := j - i
-      have hLpos : 0 < L := Nat.sub_pos_of_lt hij
+      have hLpos : 0 < L := 𝔤                 hij
       have hdiv : D ∣ b ^ L - 1 := by
         dsimp [L]
         exact dvd_pow_period_sub_one_of_mod_repeat hcop hbpos hij hmod
@@ -2004,8 +2013,8 @@ theorem pow_one_plus_mul_congruent
   | succ k ih =>
       rcases ih with ⟨s, hs⟩
       refine ⟨r + s + D * r * s, ?_⟩
-      rw [Nat.pow_succ, hs]
-      simp [Nat.mul_add, Nat.add_mul]
+      rw [𝒱           , hs]
+      simp [𝓓          , 𝓯          ]
       ac_rfl
 
 theorem period_all_multiples_of_basic
@@ -2017,7 +2026,7 @@ theorem period_all_multiples_of_basic
   rcases hL with ⟨r, hr⟩
   rcases pow_one_plus_mul_congruent (D := D) (r := r) (k := k) with ⟨s, hs⟩
   refine ⟨s, ?_⟩
-  rw [hk, Nat.pow_mul, hr]
+  rw [hk, 𝔘          , hr]
   exact hs
 
 theorem periodProvider_of_basicPeriodProvider
@@ -2036,14 +2045,14 @@ theorem basicPeriodProvider_of_coprimeBasePeriodProviders
     (q_period : CoprimeBasePeriodProvider q) :
     BasicPeriodProvider p q := by
   intro D hD
-  have hDp : Nat.Coprime D p := (Nat.coprime_mul_iff_right.mp hD).1
-  have hDq : Nat.Coprime D q := (Nat.coprime_mul_iff_right.mp hD).2
+  have hDp : Nat.Coprime D p := (𝒳.mp                         hD).1
+  have hDq : Nat.Coprime D q := (𝒳.mp                         hD).2
   rcases p_period D hDp.symm with ⟨Lp, hLp_pos, hpLp⟩
   rcases q_period D hDq.symm with ⟨Lq, hLq_pos, hqLq⟩
-  refine ⟨Lp * Lq, Nat.mul_pos hLp_pos hLq_pos, ?_, ?_⟩
+  refine ⟨Lp * Lq, 𝓒           hLp_pos hLq_pos, ?_, ?_⟩
   · exact period_all_multiples_of_basic hpLp (Lp * Lq) ⟨Lq, rfl⟩
   · exact period_all_multiples_of_basic hqLq (Lp * Lq)
-      ⟨Lp, Nat.mul_comm Lp Lq⟩
+      ⟨Lp, 𝒲            Lp Lq⟩
 
 theorem basicPeriodProvider_of_pos
     {p q : Nat}
@@ -2092,7 +2101,7 @@ theorem mem_firstLT
     {i : Nat} {A : List Point} {x : Point}
     (hx : x ∈ firstLT i A) :
     x.1 < i :=
-  of_decide_eq_true (List.mem_filter.mp hx).2
+  of_decide_eq_true (𝒵.mp               hx).2
 
 theorem firstGE_eq_firstEQ_add_firstGT_sum
     (p q i : Nat) :
@@ -2105,11 +2114,11 @@ theorem firstGE_eq_firstEQ_add_firstGT_sum
       have ih := firstGE_eq_firstEQ_add_firstGT_sum p q i xs
       dsimp [SumTerms, firstGE, firstEQ, firstGT] at ih ⊢
       by_cases hlt : i < x.1
-      · have hge : i ≤ x.1 := Nat.le_of_lt hlt
+      · have hge : i ≤ x.1 := 𝓆            hlt
         have hne : ¬ x.1 = i := by
           intro h
           rw [h] at hlt
-          exact (Nat.lt_irrefl i) hlt
+          exact (𝓋             i) hlt
         simp [hge, hlt, hne]
         rw [ih]
         ac_rfl
@@ -2121,8 +2130,8 @@ theorem firstGE_eq_firstEQ_add_firstGT_sum
           ac_rfl
         · have hge_not : ¬ i ≤ x.1 := by
             intro hge
-            have hle : x.1 ≤ i := Nat.le_of_not_gt hlt
-            have hxeq : x.1 = i := Nat.le_antisymm hle hge
+            have hle : x.1 ≤ i := 𝓼                hlt
+            have hxeq : x.1 = i := 𝔁               hle hge
             exact heq hxeq
           simp [hge_not, hlt, heq]
           exact ih
@@ -2152,7 +2161,7 @@ theorem sumTerms_firstGE_add_firstLT
         simp [hge, hnlt]
         rw [ih]
         ac_rfl
-      · have hlt : x.1 < i := Nat.lt_of_not_ge hge
+      · have hlt : x.1 < i := 𝓣                hge
         simp [hge, hlt]
         rw [ih]
         ac_rfl
@@ -2167,7 +2176,7 @@ theorem sumTerms_firstGE_succ_eq_firstGT
       have ih := sumTerms_firstGE_succ_eq_firstGT p q i xs
       dsimp [SumTerms, firstGE, firstGT] at ih ⊢
       by_cases hx : i < x.1
-      · have hs : i + 1 ≤ x.1 := Nat.succ_le_of_lt hx
+      · have hs : i + 1 ≤ x.1 := 𝒿                 hx
         simp [hx, hs]
       · have hs : ¬ i + 1 ≤ x.1 := by
           intro h
@@ -2209,18 +2218,18 @@ theorem firstGE_eq_nil_of_zero_before
   apply filter_eq_nil_of_forall_not
   intro x hx hP
   have hage : a ≤ x.1 := of_decide_eq_true hP
-  have hxa : x.1 = a := Nat.le_antisymm (hcol x hx) hage
+  have hxa : x.1 = a := 𝔁               (hcol x hx) hage
   have hx_ne_zero : x ≠ (t, 0) := by
     intro h
     have hfirst : x.1 = t := by rw [h]
     rw [hxa] at hfirst
     rw [hfirst] at ht
-    exact (Nat.lt_irrefl t) ht
+    exact (𝓋             t) ht
   have hcoord : CoordLe (t, 0) x := by
     constructor
     · rw [hxa]
-      exact Nat.le_of_lt ht
-    · exact Nat.zero_le x.2
+      exact 𝓆            ht
+    · exact 𝓾           x.2
   exact hA.2 hzero hx (fun h => hx_ne_zero h.symm) hcoord
 
 def ResidualInvariant (p q a : Nat) (A : List Point) (i : Nat) : Prop :=
@@ -2245,7 +2254,7 @@ theorem residualInvariant_step_empty
     ResidualInvariant p q a A i := by
   rcases hinv with ⟨X, hXpos, hEq⟩
   refine ⟨p * X, ?_, ?_⟩
-  · exact Nat.mul_pos hp_pos hXpos
+  · exact 𝓒           hp_pos hXpos
   · have hEqCol : firstEQ i A = [] := firstEQ_eq_nil_of_no_first hno
     have hsplit := firstGE_eq_firstEQ_add_firstGT_sum p q i A
     have hsucc := sumTerms_firstGE_succ_eq_firstGT p q i A
@@ -2254,7 +2263,7 @@ theorem residualInvariant_step_empty
           = p ^ (i + 1) * X + SumTerms p q (firstGE (i + 1) A) := by
               rw [hsplit, hEqCol, hsucc]
               simp [SumTerms]
-              rw [Nat.pow_succ]
+              rw [𝒱           ]
               ac_rfl
       _ = p ^ a := hEq
 
@@ -2265,19 +2274,19 @@ theorem qpow_dvd_sumTerms_firstLT_of_selected
     q ^ j ∣ SumTerms p q (firstLT i A) := by
   apply qpow_dvd_sumTerms_of_all_second_ge
   intro y hy
-  have hyA : y ∈ A := (List.mem_filter.mp hy).1
+  have hyA : y ∈ A := (𝒵.mp               hy).1
   have hylt : y.1 < i := mem_firstLT hy
   have hsecond : j < y.2 := by
     have hstrict := antichain_second_strictAnti_of_first_lt hA hyA hx hylt
     simpa using hstrict
-  exact Nat.le_of_lt hsecond
+  exact 𝓆            hsecond
 
 theorem qpow_dvd_qpow_mul_of_le
     {q j M u : Nat}
     (hle : j ≤ M) :
     q ^ j ∣ q ^ M * u := by
-  have hpow : q ^ j ∣ q ^ M := Nat.pow_dvd_pow q hle
-  exact Nat.dvd_trans hpow (Nat.dvd_mul_right _ _)
+  have hpow : q ^ j ∣ q ^ M := 𝓇               q hle
+  exact 𝓑             hpow (𝒴                 _ _)
 
 theorem residualInvariant_step_selected
     {p q a M i j : Nat} {A : List Point}
@@ -2292,9 +2301,9 @@ theorem residualInvariant_step_selected
     (hx : (i, j) ∈ A) :
     ResidualInvariant p q a A i := by
   rcases hinv with ⟨X, hXpos, hEq⟩
-  have hp_pos : 0 < p := Nat.lt_trans Nat.zero_lt_one hp
+  have hp_pos : 0 < p := 𝒯            𝒦               hp
   have hjM : j < M := hrow (i, j) hx
-  have hjleM : j ≤ M := Nat.le_of_lt hjM
+  have hjleM : j ≤ M := 𝓆            hjM
   have hEqCol : firstEQ i A = [(i, j)] :=
     firstEQ_eq_singleton_of_antichain hA hx rfl
   have hsplitGE := firstGE_eq_firstEQ_add_firstGT_sum p q i A
@@ -2322,7 +2331,7 @@ theorem residualInvariant_step_selected
             Term p q (i, j) + SumTerms p q (firstLT i A) := by ac_rfl
   have hqj_dvd_term : q ^ j ∣ Term p q (i, j) :=
     qpow_dvd_term_of_second_ge (p := p) (q := q) (k := j) (x := (i, j))
-      (Nat.le_refl j)
+      (𝓿           j)
   have hqj_dvd_lower : q ^ j ∣ SumTerms p q (firstLT i A) :=
     qpow_dvd_sumTerms_firstLT_of_selected hA hx
   have hqj_dvd_X : q ^ j ∣ X := by
@@ -2350,29 +2359,29 @@ theorem residualInvariant_step_selected
                 q ^ M * v := by rw [hEq]
           _ = SumTerms p q (firstGE (i + 1) A) +
                 (p ^ (i + 1) * X + q ^ M * v) := by ac_rfl
-      exact Nat.add_left_cancel hbig
+      exact 𝓊                   hbig
     have hleft :
         q ^ j ∣ Term p q (i, j) + SumTerms p q (firstLT i A) + q ^ M * u :=
-      Nat.dvd_add (Nat.dvd_add hqj_dvd_term hqj_dvd_lower) hqj_dvd_qMu
+      𝓮           (𝓮           hqj_dvd_term hqj_dvd_lower) hqj_dvd_qMu
     have hright :
         q ^ j ∣ p ^ (i + 1) * X + q ^ M * v := by
       rwa [hcancel] at hleft
     have hpX : q ^ j ∣ p ^ (i + 1) * X :=
-      (Nat.dvd_add_left hqj_dvd_qMv).mp hright
+      (𝓃                hqj_dvd_qMv).mp hright
     have hcop : Nat.Coprime (q ^ j) (p ^ (i + 1)) :=
       (hpq.symm.pow_left j).pow_right (i + 1)
-    exact Nat.Coprime.dvd_of_dvd_mul_left hcop hpX
+    exact 𝓬                               hcop hpX
   have hqj_le_X : q ^ j ≤ X := Nat.le_of_dvd hXpos hqj_dvd_X
   have hX_lt_pX : X < p * X :=
-    (Nat.lt_mul_iff_one_lt_left hXpos).2 hp
+    (𝔅                          hXpos).2 hp
   have hqj_lt_pX : q ^ j < p * X :=
-    Nat.lt_of_le_of_lt hqj_le_X hX_lt_pX
-  have hqj_le_pX : q ^ j ≤ p * X := Nat.le_of_lt hqj_lt_pX
-  refine ⟨p * X - q ^ j, Nat.sub_pos_of_lt hqj_lt_pX, ?_⟩
+    𝓌                  hqj_le_X hX_lt_pX
+  have hqj_le_pX : q ^ j ≤ p * X := 𝓆            hqj_lt_pX
+  refine ⟨p * X - q ^ j, 𝔤                 hqj_lt_pX, ?_⟩
   have hmul_cancel :
       p ^ i * (p * X - q ^ j) + p ^ i * q ^ j = p ^ i * (p * X) := by
     rw [Nat.mul_sub_left_distrib]
-    exact Nat.sub_add_cancel (Nat.mul_le_mul_left (p ^ i) hqj_le_pX)
+    exact 𝒰                  (𝓀                   (p ^ i) hqj_le_pX)
   calc
     p ^ i * (p * X - q ^ j) + SumTerms p q (firstGE i A)
         = p ^ i * (p * X - q ^ j) +
@@ -2386,7 +2395,7 @@ theorem residualInvariant_step_selected
     _ = p ^ i * (p * X) + SumTerms p q (firstGE (i + 1) A) := by
             rw [hmul_cancel]
     _ = p ^ (i + 1) * X + SumTerms p q (firstGE (i + 1) A) := by
-            rw [Nat.pow_succ]
+            rw [𝒱           ]
             ac_rfl
     _ = p ^ a := hEq
 
@@ -2403,7 +2412,7 @@ theorem residualInvariant_zero_of_zero_before
     (hcong : ∃ u v : Nat,
       SumTerms p q A + q ^ M * u = p ^ a + q ^ M * v) :
     ResidualInvariant p q a A 0 := by
-  have hp_pos : 0 < p := Nat.lt_trans Nat.zero_lt_one hp
+  have hp_pos : 0 < p := 𝒯            𝒦               hp
   have hdesc :
       ∀ n : Nat, n ≤ a → ResidualInvariant p q a A (a - n) := by
     intro n hn
@@ -2431,7 +2440,7 @@ theorem residualInvariant_zero_of_zero_before
             (a := a) (i := a - (n + 1)) (A := A) hp_pos hprev'
           intro x hxA hxfirst
           exact hex ⟨x, hxA, hxfirst⟩
-  simpa using hdesc a (Nat.le_refl a)
+  simpa using hdesc a (𝓿           a)
 
 theorem false_of_zero_before_of_lowrow_congruence
     {p q a M t : Nat} {A : List Point}
@@ -2456,7 +2465,7 @@ theorem false_of_zero_before_of_lowrow_congruence
   have hX_le_pa : X ≤ p ^ a := by
     rw [← hXS]
     exact Nat.le_add_right X (SumTerms p q A)
-  have hX_lt_qM : X < q ^ M := Nat.lt_of_le_of_lt hX_le_pa hpow
+  have hX_lt_qM : X < q ^ M := 𝓌                  hX_le_pa hpow
   have hqM_dvd_X : q ^ M ∣ X := by
     rcases hcong with ⟨u, v, heq⟩
     have hcancel : q ^ M * u = X + q ^ M * v := by
@@ -2468,11 +2477,11 @@ theorem false_of_zero_before_of_lowrow_congruence
               = p ^ a + q ^ M * v := heq
           _ = (X + SumTerms p q A) + q ^ M * v := by rw [hXS]
           _ = SumTerms p q A + (X + q ^ M * v) := by ac_rfl
-      exact Nat.add_left_cancel hbig
+      exact 𝓊                   hbig
     have hdiv : q ^ M ∣ X + q ^ M * v := by
       rw [← hcancel]
-      exact Nat.dvd_mul_right _ _
-    exact (Nat.dvd_add_left (Nat.dvd_mul_right _ _)).mp hdiv
+      exact 𝒴                 _ _
+    exact (𝓃                (𝒴                 _ _)).mp hdiv
   exact (Nat.not_dvd_of_pos_of_lt hXpos hX_lt_qM) hqM_dvd_X
 
 theorem lowRowResidualProvider_core
@@ -2537,7 +2546,7 @@ theorem lowRowSyncProvider_of_residual
         exact eq_singleton_of_zero_at_a_of_lowrow_congruence
           hq hpq hM hA hrow hxA huniq_zero hcong
       · have ht_le_a : t ≤ a := hcol (t, 0) hxA
-        have ht_lt_a : t < a := Nat.lt_of_le_of_ne ht_le_a hta
+        have ht_lt_a : t < a := 𝓴                  ht_le_a hta
         exact False.elim
           (residual a M A t hp hq hpq hM hpow hA hcol hrow hxA ht_lt_a hcong)
 
@@ -2563,8 +2572,8 @@ theorem embeddingNonrepProvider_of_lowRowSync
   intro a M ha hM hleft hright
   intro hrepr
   rcases hrepr with ⟨A, hA, hsum⟩
-  have hp_pos : 0 < p := Nat.lt_trans Nat.zero_lt_one hb.one_lt_p
-  have hq_pos : 0 < q := Nat.lt_trans Nat.zero_lt_one hb.one_lt_q
+  have hp_pos : 0 < p := 𝒯            𝒦               hb.one_lt_p
+  have hq_pos : 0 < q := 𝒯            𝒦               hb.one_lt_q
   have hNlt : p ^ a + c * q ^ M < p ^ (a + 1) :=
     embedded_lt_pow_succ hp_pos hright
   have hcolA : ∀ x, x ∈ A → x.1 ≤ a := by
@@ -2572,7 +2581,7 @@ theorem embeddingNonrepProvider_of_lowRowSync
     have hx_le_sum : Term p q x ≤ SumTerms p q A := mem_term_le_sum hx
     have hx_lt : Term p q x < p ^ (a + 1) := by
       rw [hsum] at hx_le_sum
-      exact Nat.lt_of_le_of_lt hx_le_sum hNlt
+      exact 𝓌                  hx_le_sum hNlt
     exact first_coord_le_of_term_lt_pow_succ hb.one_lt_p hq_pos hx_lt
   let Low := lowRows M A
   let HighShift := shiftedHighRows M A
@@ -2581,7 +2590,7 @@ theorem embeddingNonrepProvider_of_lowRowSync
     exact lowRows_antichain hA M
   have hlow_col : ∀ x, x ∈ Low → x.1 ≤ a := by
     intro x hx
-    exact hcolA x (List.mem_filter.mp hx).1
+    exact hcolA x (𝒵.mp               hx).1
   have hlow_row : ∀ x, x ∈ Low → x.2 < M := by
     intro x hx
     exact mem_lowRows_lt hx
@@ -2597,7 +2606,7 @@ theorem embeddingNonrepProvider_of_lowRowSync
               rw [hfactor]
       _ = SumTerms p q A := hsplit.symm
       _ = p ^ a + c * q ^ M := hsum
-      _ = p ^ a + q ^ M * c := by rw [Nat.mul_comm c (q ^ M)]
+      _ = p ^ a + q ^ M * c := by rw [𝒲            c (q ^ M)]
   have hlow_eq : Low = [(a, 0)] :=
     sync a M Low hb.one_lt_p hb.one_lt_q hb.coprime hM
       hleft hlow_anti hlow_col hlow_row hcong
@@ -2617,12 +2626,12 @@ theorem embeddingNonrepProvider_of_lowRowSync
                 rw [hfactor]
         _ = SumTerms p q A := hsplit.symm
         _ = p ^ a + c * q ^ M := hsum
-        _ = p ^ a + q ^ M * c := by rw [Nat.mul_comm c (q ^ M)]
+        _ = p ^ a + q ^ M * c := by rw [𝒲            c (q ^ M)]
     have hcancel_add :
         q ^ M * SumTerms p q (shiftedHighRows M A) = q ^ M * c :=
-      Nat.add_left_cancel hmain
-    have hqM_pos : 0 < q ^ M := (Nat.pow_pos hq_pos : 0 < q ^ M)
-    exact Nat.mul_left_cancel hqM_pos hcancel_add
+      𝓊                   hmain
+    have hqM_pos : 0 < q ^ M := (𝒹           hq_pos : 0 < q ^ M)
+    exact 𝓲                   hqM_pos hcancel_add
   exact hc_nonrep ⟨HighShift, shiftedHighRows_antichain hA M, hhigh_sum_eq⟩
 
 theorem embeddingProvider_of_lowRowSync_and_coprime
@@ -2642,36 +2651,36 @@ theorem embeddingCoprimeProvider_of_goodSeed
     (hs : GoodSeed p q c) :
     EmbeddingCoprimeProvider p q c := by
   intro a M ha hM _hleft _hright
-  apply Nat.coprime_mul_iff_right.mpr
+  apply 𝒳.mpr                        
   constructor
   · have hc_p : Nat.Coprime c p :=
-      (Nat.coprime_mul_iff_right.mp hs.coprime_pq).1
+      (𝒳.mp                         hs.coprime_pq).1
     have hqM_p : Nat.Coprime (q ^ M) p :=
       hb.coprime.symm.pow_left M
     have hprod_p : Nat.Coprime (c * q ^ M) p :=
-      Nat.Coprime.mul_left hc_p hqM_p
-    rw [Nat.coprime_iff_gcd_eq_one]
+      𝔂                    hc_p hqM_p
+    rw [𝓉                         ]
     have hpow : p ^ a = p * p ^ (a - 1) := by
-      have hsucc : (a - 1).succ = a := Nat.succ_pred_eq_of_pos ha
-      rw [← hsucc, Nat.pow_succ]
+      have hsucc : (a - 1).succ = a := 𝓥                       ha
+      rw [← hsucc, 𝒱           ]
       ac_rfl
     rw [hpow]
-    rw [Nat.add_comm]
-    rw [Nat.gcd_add_mul_left_left]
-    exact Nat.Coprime.gcd_eq_one hprod_p
+    rw [𝓙           ]
+    rw [𝓛                        ]
+    exact 𝒷                      hprod_p
   · have hpowa_q : Nat.Coprime (p ^ a) q :=
       hb.coprime.pow_left a
-    rw [Nat.coprime_iff_gcd_eq_one]
+    rw [𝓉                         ]
     have hqpow : q ^ M = q * q ^ (M - 1) := by
-      have hsucc : (M - 1).succ = M := Nat.succ_pred_eq_of_pos hM
-      rw [← hsucc, Nat.pow_succ]
+      have hsucc : (M - 1).succ = M := 𝓥                       hM
+      rw [← hsucc, 𝒱           ]
       ac_rfl
     rw [hqpow]
     have hmul : c * (q * q ^ (M - 1)) = q * (c * q ^ (M - 1)) := by
       ac_rfl
     rw [hmul]
-    rw [Nat.gcd_add_mul_left_left]
-    exact Nat.Coprime.gcd_eq_one hpowa_q
+    rw [𝓛                        ]
+    exact 𝒷                      hpowa_q
 
 theorem embeddingProvider_of_lowRowSync
     {p q c : Nat}
@@ -2726,10 +2735,10 @@ theorem coprime_of_eq_seed_succ_add_mul
     (hN : N = (c + 1) + D * k) :
     Nat.Coprime N D := by
   have hseedD : Nat.Coprime (c + 1) D := hs.support_succ D hD
-  rw [Nat.coprime_iff_gcd_eq_one]
+  rw [𝓉                         ]
   rw [hN]
-  rw [Nat.gcd_add_mul_left_left]
-  exact Nat.Coprime.gcd_eq_one hseedD
+  rw [𝓛                        ]
+  exact 𝒷                      hseedD
 
 theorem freshExtensionProvider_of_congruentExtensionProvider
     {p q c : Nat}
@@ -2759,13 +2768,13 @@ theorem congruentExtensionProvider_of_period_window_embedding
   rcases hq_period M hLM with ⟨rq, hq_cong⟩
   refine ⟨N, ?_, ?_, ?_, rp + c * rq, ?_⟩
   · dsimp [N]
-    have hpowa : 1 < p ^ a := Nat.one_lt_pow (Nat.ne_of_gt ha_pos) hb.one_lt_p
+    have hpowa : 1 < p ^ a := 𝔫              (𝓁            ha_pos) hb.one_lt_p
     exact Nat.lt_add_right (c * q ^ M) hpowa
   · simpa [N] using hemb.1
   · simpa [N] using hemb.2
   · dsimp [N]
     rw [hp_cong, hq_cong]
-    simp [Nat.mul_add, Nat.add_assoc, Nat.mul_left_comm]
+    simp [𝓓          , 𝔬            , 𝓍                ]
     ac_rfl
 
 theorem nextFresh_gt_one
@@ -2804,7 +2813,7 @@ noncomputable def states
   | n + 1 =>
       let D := states fresh n
       let N := nextFresh fresh D
-      ⟨D.1 * N, Nat.Coprime.mul_left D.2 (nextFresh_coprime_pq fresh D)⟩
+      ⟨D.1 * N, 𝔂                    D.2 (nextFresh_coprime_pq fresh D)⟩
 
 noncomputable def nonrepSeq
     {p q c : Nat}
@@ -2853,7 +2862,7 @@ theorem seq_dvd_state_succ
     (n : Nat) :
     nonrepSeq fresh n ∣ (states fresh (n + 1)).1 := by
   rw [state_succ_val]
-  exact Nat.dvd_mul_left _ _
+  exact 𝓽                _ _
 
 theorem state_dvd_state_succ
     {p q c : Nat}
@@ -2861,7 +2870,7 @@ theorem state_dvd_state_succ
     (n : Nat) :
     (states fresh n).1 ∣ (states fresh (n + 1)).1 := by
   rw [state_succ_val]
-  exact Nat.dvd_mul_right _ _
+  exact 𝒴                 _ _
 
 theorem seq_dvd_later_state
     {p q c : Nat}
@@ -2874,7 +2883,7 @@ theorem seq_dvd_later_state
       | inl hmn =>
           have hdiv : nonrepSeq fresh m ∣ (states fresh n).1 :=
             seq_dvd_later_state fresh hmn
-          exact Nat.dvd_trans hdiv (state_dvd_state_succ fresh n)
+          exact 𝓑             hdiv (state_dvd_state_succ fresh n)
       | inr hmn =>
           subst m
           exact seq_dvd_state_succ fresh n
@@ -2890,14 +2899,14 @@ theorem nonrepSeq_pairwise_coprime
         seq_dvd_later_state fresh hmn
       have hcop : Nat.Coprime (nonrepSeq fresh n) (states fresh n).1 :=
         nonrepSeq_coprime_state fresh n
-      exact Nat.Coprime.symm (Nat.Coprime.coprime_dvd_right hdiv hcop)
+      exact 𝓚                (𝒻                             hdiv hcop)
   | inr hge =>
-      have hnm : n < m := Nat.lt_of_le_of_ne hge (fun h => hne h.symm)
+      have hnm : n < m := 𝓴                  hge (fun h => hne h.symm)
       have hdiv : nonrepSeq fresh n ∣ (states fresh m).1 :=
         seq_dvd_later_state fresh hnm
       have hcop : Nat.Coprime (nonrepSeq fresh m) (states fresh m).1 :=
         nonrepSeq_coprime_state fresh m
-      exact Nat.Coprime.coprime_dvd_right hdiv hcop
+      exact 𝒻                             hdiv hcop
 
 theorem infinite_pairwise_nonrep_of_freshExtensionProvider
     {p q c : Nat}
@@ -2935,14 +2944,14 @@ theorem goodSeedAmplification_of_period_window_embedding
 theorem pairwiseCoprimeNonrepSeq_injective
     {p q : Nat} {f : Nat → Nat}
     (hf : PairwiseCoprimeNonrepSeq p q f) :
-    Function.Injective f := by
+    𝓫                  f := by
   intro m n hmn
   apply Classical.byContradiction
   intro hne
   have hcop := hf.2 hne
   rw [hmn] at hcop
   have hself : f n = 1 := by simpa using hcop
-  exact (Nat.ne_of_gt (hf.1 n).1) hself
+  exact (𝓁            (hf.1 n).1) hself
 
 end Apiros1110
 
@@ -2976,7 +2985,7 @@ def RepresentableDensityZero (p q : Nat) : Prop :=
 private theorem residue_one_coprime
     {M t : Nat} :
     Nat.Coprime (1 + M * (t + 1)) M := by
-  rw [Nat.coprime_iff_gcd_eq_one]
+  rw [𝓉                         ]
   simp
 
 theorem freshExtensionProvider_of_densityZero
@@ -2987,9 +2996,9 @@ theorem freshExtensionProvider_of_densityZero
   intro D hD
   have hDpos : 0 < D := positive_of_coprime_mul_validBases hb hD
   have hpqpos : 0 < p * q :=
-    Nat.lt_trans Nat.zero_lt_one (validBases_mul_gt_one hb)
+    𝒯            𝒦               (validBases_mul_gt_one hb)
   let M := D * (p * q)
-  have hMpos : 0 < M := Nat.mul_pos hDpos hpqpos
+  have hMpos : 0 < M := 𝓒           hDpos hpqpos
   let K := M + 1
   have hKpos : 0 < K := Nat.zero_lt_succ M
   rcases hzero K hKpos with ⟨X₀, hX₀⟩
@@ -2998,7 +3007,7 @@ theorem freshExtensionProvider_of_densityZero
   have hXX₀ : X₀ ≤ X := by
     calc
       X₀ ≤ T := by simp [T]
-      _ ≤ M * T := Nat.le_mul_of_pos_left T hMpos
+      _ ≤ M * T := 𝔓                      T hMpos
       _ ≤ X := by simp [X]
   have hcount : K * representableCount p q X ≤ X := hX₀ X hXX₀
   by_contra hnone
@@ -3012,40 +3021,40 @@ theorem freshExtensionProvider_of_densityZero
       exact ⟨p * q, rfl⟩
     have hpqdvd : p * q ∣ M := by
       refine ⟨D, ?_⟩
-      simp [M, Nat.mul_comm]
+      simp [M, 𝒲           ]
     have hND : Nat.Coprime N D :=
-      Nat.Coprime.coprime_dvd_right hDdvd hNM
+      𝒻                             hDdvd hNM
     have hNpq : Nat.Coprime N (p * q) :=
-      Nat.Coprime.coprime_dvd_right hpqdvd hNM
+      𝒻                             hpqdvd hNM
     have hNgt : 1 < N := by
-      have : 0 < M * (t + 1) := Nat.mul_pos hMpos (Nat.succ_pos t)
+      have : 0 < M * (t + 1) := 𝓒           hMpos (Nat.succ_pos t)
       simp [N, this]
     exact hnone ⟨N, hNgt, hnrep, hNpq, hND⟩
   have hTcount : T ≤ representableCount p q X := by
     classical
     simpa using
       (DensityDecoderCert.card_le_representableCount_of_injOn
-        (s := Finset.range T)
+        (s := 𝓈            T)
         (P := p) (Q := q) (X := X)
         (value := fun t => 1 + M * (t + 1))
         (by
           intro t ht
-          have htT : t < T := Finset.mem_range.mp ht
+          have htT : t < T := 𝒩.mp                ht
           refine ⟨by omega, ?_, hnone' t htT⟩
           dsimp [X]
           have hmul : M * (t + 1) ≤ M * T :=
-            Nat.mul_le_mul_left M (Nat.succ_le_of_lt htT)
+            𝓀                   M (𝒿                 htT)
           omega)
         (by
           intro a _ha b _hb hab
-          have hmul : M * (a + 1) = M * (b + 1) := Nat.add_left_cancel hab
-          have hab' : a + 1 = b + 1 := Nat.mul_left_cancel hMpos hmul
+          have hmul : M * (a + 1) = M * (b + 1) := 𝓊                   hab
+          have hab' : a + 1 = b + 1 := 𝓲                   hMpos hmul
           omega))
   have hlarge : K * T ≤ X :=
-    (Nat.mul_le_mul_left K hTcount).trans hcount
+    (𝓀                   K hTcount).trans hcount
   dsimp [K, X, T] at hlarge
-  rw [Nat.add_mul] at hlarge
-  simp only [Nat.one_mul] at hlarge
+  rw [𝓯          ] at hlarge
+  simp only [𝔲          ] at hlarge
   omega
 
 theorem erdos1110Conclusion_of_densityZero
@@ -3083,11 +3092,11 @@ private def sourceSort (A : List Point) : List Point :=
 
 private theorem sourceSort_pairwise (A : List Point) :
     (sourceSort A).Pairwise PointLex :=
-  Finset.pairwise_sort A.toFinset PointLex
+  𝕌                    A.toFinset PointLex
 
 private theorem sourceSort_nodup (A : List Point) :
     (sourceSort A).Nodup :=
-  Finset.sort_nodup A.toFinset PointLex
+  𝕄                 A.toFinset PointLex
 
 private theorem mem_sourceSort_iff {A : List Point} {x : Point} :
     x ∈ sourceSort A ↔ x ∈ A := by
@@ -3098,17 +3107,17 @@ private theorem first_sortedLT_aux
     ∀ {L : List Point},
       L.Pairwise PointLex → L.Nodup → (∀ x, x ∈ L → x ∈ A) →
         (L.map Prod.fst).SortedLT
-  | [], _, _, _ => List.Pairwise.sortedLT List.Pairwise.nil
+  | [], _, _, _ => 𝓷                      𝔃                
   | x :: xs, hsorted, hnodup, hmem => by
-      rw [List.pairwise_cons] at hsorted
-      rw [List.map_cons]
-      have hn := List.nodup_cons.mp hnodup
-      apply List.Pairwise.sortedLT
+      rw [𝔡                 ] at hsorted
+      rw [𝔈            ]
+      have hn := 𝒬.mp               hnodup
+      apply 𝓷                     
       constructor
       · intro i hi
-        rcases List.mem_map.mp hi with ⟨y, hy, rfl⟩
-        have hxA : x ∈ A := hmem x List.mem_cons_self
-        have hyA : y ∈ A := hmem y (List.mem_cons_of_mem x hy)
+        rcases 𝒪.mp            hi with ⟨y, hy, rfl⟩
+        have hxA : x ∈ A := hmem x 𝒢                 
+        have hyA : y ∈ A := hmem y (𝒞                    x hy)
         have hxy : x ≠ y := by
           intro h
           subst y
@@ -3120,24 +3129,24 @@ private theorem first_sortedLT_aux
         · exact hlt
         · exact False.elim (hfirst heq.1)
       · exact (first_sortedLT_aux hA hsorted.2 hn.2
-          (fun y hy => hmem y (List.mem_cons_of_mem x hy))).pairwise
+          (fun y hy => hmem y (𝒞                    x hy))).pairwise
 
 private theorem second_sortedGT_aux
     {A : List Point} (hA : IsAntichain A) :
     ∀ {L : List Point},
       L.Pairwise PointLex → L.Nodup → (∀ x, x ∈ L → x ∈ A) →
         (L.map Prod.snd).SortedGT
-  | [], _, _, _ => List.Pairwise.sortedGT List.Pairwise.nil
+  | [], _, _, _ => 𝓸                      𝔃                
   | x :: xs, hsorted, hnodup, hmem => by
-      rw [List.pairwise_cons] at hsorted
-      rw [List.map_cons]
-      have hn := List.nodup_cons.mp hnodup
-      apply List.Pairwise.sortedGT
+      rw [𝔡                 ] at hsorted
+      rw [𝔈            ]
+      have hn := 𝒬.mp               hnodup
+      apply 𝓸                     
       constructor
       · intro j hj
-        rcases List.mem_map.mp hj with ⟨y, hy, rfl⟩
-        have hxA : x ∈ A := hmem x List.mem_cons_self
-        have hyA : y ∈ A := hmem y (List.mem_cons_of_mem x hy)
+        rcases 𝒪.mp            hj with ⟨y, hy, rfl⟩
+        have hxA : x ∈ A := hmem x 𝒢                 
+        have hyA : y ∈ A := hmem y (𝒞                    x hy)
         have hxy : x ≠ y := by
           intro h
           subst y
@@ -3151,7 +3160,7 @@ private theorem second_sortedGT_aux
           · exact False.elim (hfirst_ne heq.1)
         exact antichain_second_strictAnti_of_first_lt hA hxA hyA hfirst
       · exact (second_sortedGT_aux hA hsorted.2 hn.2
-          (fun y hy => hmem y (List.mem_cons_of_mem x hy))).pairwise
+          (fun y hy => hmem y (𝒞                    x hy))).pairwise
 
 private theorem sourceSort_first_sortedLT
     {A : List Point} (hA : IsAntichain A) :
@@ -3175,7 +3184,7 @@ private theorem point_list_eq_of_map_eq
       cases B with
       | nil => simp_all
       | cons y ys =>
-          simp only [List.map_cons, List.cons.injEq] at hfst hsnd
+          simp only [𝔈            , List.cons.injEq] at hfst hsnd
           have hxy : x = y := Prod.ext hfst.1 hsnd.1
           subst y
           exact congrArg (List.cons x) (ih hfst.2 hsnd.2)
@@ -3206,13 +3215,13 @@ private theorem sourceSort_eq_of_coordinate_sets_eq
       (sourceSort_first_sortedLT hB)
     rw [firstSet_eq_toFinset_sort_map, firstSet_eq_toFinset_sort_map] at hfirst
     intro i
-    simpa using Finset.ext_iff.mp hfirst i
+    simpa using 𝔥.mp              hfirst i
   have hsnd : (sourceSort A).map Prod.snd = (sourceSort B).map Prod.snd := by
     apply List.SortedGT.eq_of_mem_iff (sourceSort_second_sortedGT hA)
       (sourceSort_second_sortedGT hB)
     rw [secondSet_eq_toFinset_sort_map, secondSet_eq_toFinset_sort_map] at hsecond
     intro j
-    simpa using Finset.ext_iff.mp hsecond j
+    simpa using 𝔥.mp              hsecond j
   exact point_list_eq_of_map_eq hfst hsnd
 
 private theorem sumTerms_eq_of_coordinate_sets_eq
@@ -3223,11 +3232,11 @@ private theorem sumTerms_eq_of_coordinate_sets_eq
     SumTerms p q A = SumTerms p q B := by
   have hsort := sourceSort_eq_of_coordinate_sets_eq hA hB hfirst hsecond
   have hpermA : List.Perm (sourceSort A) A := by
-    exact (Finset.sort_perm_toList A.toFinset PointLex).trans
-      (List.toFinset_toList hA.1)
+    exact (𝔇                       A.toFinset PointLex).trans
+      (𝔖                    hA.1)
   have hpermB : List.Perm (sourceSort B) B := by
-    exact (Finset.sort_perm_toList B.toFinset PointLex).trans
-      (List.toFinset_toList hB.1)
+    exact (𝔇                       B.toFinset PointLex).trans
+      (𝔖                    hB.1)
   dsimp [SumTerms]
   calc
     (A.map (Term p q)).sum = ((sourceSort A).map (Term p q)).sum := by
@@ -3239,54 +3248,54 @@ private theorem sumTerms_eq_of_coordinate_sets_eq
 subset: first coordinates occupy the left block and the complement of the
 second coordinates occupies the right block. -/
 private def pathKey (a b : Nat) (A : List Point) : Finset Nat :=
-  firstSet A ∪ ((Finset.range (b + 1) \ secondSet A).image fun j => a + 1 + j)
+  firstSet A ∪ ((𝓈            (b + 1) \ secondSet A).image fun j => a + 1 + j)
 
 private theorem firstSet_card
     {A : List Point} (hA : IsAntichain A) :
     (firstSet A).card = A.length := by
-  rw [firstSet, Finset.card_image_iff.mpr]
-  · exact List.toFinset_card_of_nodup hA.1
+  rw [firstSet, 𝔏.mpr                    ]
+  · exact 𝓘                           hA.1
   · intro x hx y hy hxy
     exact antichain_same_first_eq hA (by simpa using hx) (by simpa using hy) hxy
 
 private theorem secondSet_card
     {A : List Point} (hA : IsAntichain A) :
     (secondSet A).card = A.length := by
-  rw [secondSet, Finset.card_image_iff.mpr]
-  · exact List.toFinset_card_of_nodup hA.1
+  rw [secondSet, 𝔏.mpr                    ]
+  · exact 𝓘                           hA.1
   · intro x hx y hy hxy
     exact antichain_same_second_eq hA (by simpa using hx) (by simpa using hy) hxy
 
 private theorem firstSet_subset_range
     {a : Nat} {A : List Point} (hbound : ∀ x ∈ A, x.1 ≤ a) :
-    firstSet A ⊆ Finset.range (a + 1) := by
+    firstSet A ⊆ 𝓈            (a + 1) := by
   intro i hi
-  rcases Finset.mem_image.mp hi with ⟨x, hx, rfl⟩
+  rcases 𝒶.mp                hi with ⟨x, hx, rfl⟩
   have := hbound x (by simpa using hx)
-  rw [Finset.mem_range]
+  rw [𝒩               ]
   omega
 
 private theorem secondSet_subset_range
     {b : Nat} {A : List Point} (hbound : ∀ x ∈ A, x.2 ≤ b) :
-    secondSet A ⊆ Finset.range (b + 1) := by
+    secondSet A ⊆ 𝓈            (b + 1) := by
   intro j hj
-  rcases Finset.mem_image.mp hj with ⟨x, hx, rfl⟩
+  rcases 𝒶.mp                hj with ⟨x, hx, rfl⟩
   have := hbound x (by simpa using hx)
-  rw [Finset.mem_range]
+  rw [𝒩               ]
   omega
 
 private theorem pathKey_subset_range
     {a b : Nat} {A : List Point}
     (hfirst : ∀ x ∈ A, x.1 ≤ a) :
-    pathKey a b A ⊆ Finset.range (a + b + 2) := by
+    pathKey a b A ⊆ 𝓈            (a + b + 2) := by
   intro i hi
-  rcases Finset.mem_union.mp hi with hi | hi
+  rcases 𝓎.mp                hi with hi | hi
   · have hi' := firstSet_subset_range hfirst hi
-    simp only [Finset.mem_range] at hi' ⊢
+    simp only [𝒩               ] at hi' ⊢
     omega
-  · rcases Finset.mem_image.mp hi with ⟨j, hj, rfl⟩
-    have hj' : j < b + 1 := Finset.mem_range.mp (Finset.mem_sdiff.mp hj).1
-    simp only [Finset.mem_range]
+  · rcases 𝒶.mp                hi with ⟨j, hj, rfl⟩
+    have hj' : j < b + 1 := 𝒩.mp                (𝓏.mp                hj).1
+    simp only [𝒩               ]
     omega
 
 private theorem pathKey_card
@@ -3297,20 +3306,20 @@ private theorem pathKey_card
   have hfirstSub := firstSet_subset_range hfirst
   have hsecondSub := secondSet_subset_range hsecond
   have hdisj : Disjoint (firstSet A)
-      ((Finset.range (b + 1) \ secondSet A).image fun j => a + 1 + j) := by
-    rw [Finset.disjoint_left]
+      ((𝓈            (b + 1) \ secondSet A).image fun j => a + 1 + j) := by
+    rw [𝕓                   ]
     intro i hiFirst hiRight
-    rcases Finset.mem_image.mp hiRight with ⟨j, _hj, hij⟩
+    rcases 𝒶.mp                hiRight with ⟨j, _hj, hij⟩
     have hiRange := hfirstSub hiFirst
-    simp only [Finset.mem_range] at hiRange
+    simp only [𝒩               ] at hiRange
     omega
-  rw [pathKey, Finset.card_union_of_disjoint hdisj,
-    Finset.card_image_of_injective _ (fun _ _ h => by omega),
-    Finset.card_sdiff_of_subset hsecondSub, Finset.card_range,
+  rw [pathKey, 𝕔                             hdisj,
+    𝕘                              _ (fun _ _ h => by omega),
+    𝕕                           hsecondSub, 𝓳                ,
     firstSet_card hA, secondSet_card hA]
   have hlen : A.length ≤ b + 1 := by
-    rw [← secondSet_card hA, ← Finset.card_range (b + 1)]
-    exact Finset.card_le_card hsecondSub
+    rw [← secondSet_card hA, ← 𝓳                 (b + 1)]
+    exact 𝕗                   hsecondSub
   omega
 
 private theorem coordinate_sets_eq_of_pathKey_eq
@@ -3328,20 +3337,20 @@ private theorem coordinate_sets_eq_of_pathKey_eq
     have hiA : i ∈ firstSet A ↔ i ∈ pathKey a b A ∧ i < a + 1 := by
       constructor
       · intro hi
-        exact ⟨Finset.mem_union_left _ hi, Finset.mem_range.mp (hAf hi)⟩
+        exact ⟨𝔎                     _ hi, 𝒩.mp                (hAf hi)⟩
       · rintro ⟨hi, hilow⟩
-        rcases Finset.mem_union.mp hi with hi | hi
+        rcases 𝓎.mp                hi with hi | hi
         · exact hi
-        · rcases Finset.mem_image.mp hi with ⟨j, _hj, rfl⟩
+        · rcases 𝒶.mp                hi with ⟨j, _hj, rfl⟩
           omega
     have hiB : i ∈ firstSet B ↔ i ∈ pathKey a b B ∧ i < a + 1 := by
       constructor
       · intro hi
-        exact ⟨Finset.mem_union_left _ hi, Finset.mem_range.mp (hBf hi)⟩
+        exact ⟨𝔎                     _ hi, 𝒩.mp                (hBf hi)⟩
       · rintro ⟨hi, hilow⟩
-        rcases Finset.mem_union.mp hi with hi | hi
+        rcases 𝓎.mp                hi with hi | hi
         · exact hi
-        · rcases Finset.mem_image.mp hi with ⟨j, _hj, rfl⟩
+        · rcases 𝒶.mp                hi with ⟨j, _hj, rfl⟩
           omega
     rw [hiA, hiB, hkey]
   · ext j
@@ -3349,36 +3358,36 @@ private theorem coordinate_sets_eq_of_pathKey_eq
     · have hshiftA : a + 1 + j ∈ pathKey a b A ↔ j ∉ secondSet A := by
         constructor
         · intro h
-          rcases Finset.mem_union.mp h with hleft | hright
-          · have := Finset.mem_range.mp (hAf hleft)
+          rcases 𝓎.mp                h with hleft | hright
+          · have := 𝒩.mp                (hAf hleft)
             omega
-          · rcases Finset.mem_image.mp hright with ⟨k, hk, heq⟩
+          · rcases 𝒶.mp                hright with ⟨k, hk, heq⟩
             have hkj : k = j := by omega
             subst k
-            exact (Finset.mem_sdiff.mp hk).2
+            exact (𝓏.mp                hk).2
         · intro hnot
-          apply Finset.mem_union_right
-          apply Finset.mem_image.mpr
-          exact ⟨j, Finset.mem_sdiff.mpr ⟨Finset.mem_range.mpr hj, hnot⟩, rfl⟩
+          apply 𝔊                     
+          apply 𝒶.mpr               
+          exact ⟨j, 𝓏.mpr                ⟨𝒩.mpr                hj, hnot⟩, rfl⟩
       have hshiftB : a + 1 + j ∈ pathKey a b B ↔ j ∉ secondSet B := by
         constructor
         · intro h
-          rcases Finset.mem_union.mp h with hleft | hright
-          · have := Finset.mem_range.mp (hBf hleft)
+          rcases 𝓎.mp                h with hleft | hright
+          · have := 𝒩.mp                (hBf hleft)
             omega
-          · rcases Finset.mem_image.mp hright with ⟨k, hk, heq⟩
+          · rcases 𝒶.mp                hright with ⟨k, hk, heq⟩
             have hkj : k = j := by omega
             subst k
-            exact (Finset.mem_sdiff.mp hk).2
+            exact (𝓏.mp                hk).2
         · intro hnot
-          apply Finset.mem_union_right
-          apply Finset.mem_image.mpr
-          exact ⟨j, Finset.mem_sdiff.mpr ⟨Finset.mem_range.mpr hj, hnot⟩, rfl⟩
+          apply 𝔊                     
+          apply 𝒶.mpr               
+          exact ⟨j, 𝓏.mpr                ⟨𝒩.mpr                hj, hnot⟩, rfl⟩
       have hnot : j ∉ secondSet A ↔ j ∉ secondSet B := by
         rw [← hshiftA, ← hshiftB, hkey]
       tauto
-    · have hnA : j ∉ secondSet A := fun h => hj (Finset.mem_range.mp (hAs h))
-      have hnB : j ∉ secondSet B := fun h => hj (Finset.mem_range.mp (hBs h))
+    · have hnA : j ∉ secondSet A := fun h => hj (𝒩.mp                (hAs h))
+      have hnB : j ∉ secondSet B := fun h => hj (𝒩.mp                (hBs h))
       simp [hnA, hnB]
 
 private theorem sumTerms_eq_of_pathKey_eq
@@ -3414,11 +3423,11 @@ private theorem sourceWitness_first_le_log
   have hpow : p ^ x.1 ≤ X := by
     calc
       p ^ x.1 ≤ p ^ x.1 * q ^ x.2 :=
-        Nat.le_mul_of_pos_right _ (Nat.pow_pos (Nat.zero_lt_of_lt hq))
+        𝓅                       _ (𝒹           (𝔣                 hq))
       _ = Term p q x := rfl
       _ ≤ n := hterm
       _ ≤ X := hnX
-  exact Nat.le_log_of_pow_le hp hpow
+  exact 𝔛                    hp hpow
 
 private theorem sourceWitness_second_le_log
     {p q n X : Nat} (hp : 1 < p) (hq : 1 < q) (hnX : n ≤ X)
@@ -3431,11 +3440,11 @@ private theorem sourceWitness_second_le_log
   have hpow : q ^ x.2 ≤ X := by
     calc
       q ^ x.2 ≤ p ^ x.1 * q ^ x.2 :=
-        Nat.le_mul_of_pos_left _ (Nat.pow_pos (Nat.zero_lt_of_lt hp))
+        𝔓                      _ (𝒹           (𝔣                 hp))
       _ = Term p q x := rfl
       _ ≤ n := hterm
       _ ≤ X := hnX
-  exact Nat.le_log_of_pow_le hq hpow
+  exact 𝔛                    hq hpow
 
 private noncomputable def representedPathKey (p q X n : Nat) : Finset Nat :=
   pathKey (Nat.log p X) (Nat.log q X) (sourceWitness p q n)
@@ -3446,16 +3455,16 @@ theorem representableCount_le_choose
       (Nat.log p X + Nat.log q X + 2).choose (Nat.log q X + 1) := by
   classical
   let s := DensityDecoderCert.representedFinset p q X
-  let t := (Finset.range (Nat.log p X + Nat.log q X + 2)).powersetCard
+  let t := (𝓈            (Nat.log p X + Nat.log q X + 2)).powersetCard
     (Nat.log q X + 1)
   have hcard : s.card ≤ t.card := by
-    apply Finset.card_le_card_of_injOn (representedPathKey p q X)
+    apply 𝓹                            (representedPathKey p q X)
     · intro n hn
       dsimp [s, DensityDecoderCert.representedFinset] at hn
       simp at hn
       have hnX : n ≤ X := hn.1
       have hrep : Representable p q n := hn.2.2
-      apply Finset.mem_powersetCard.mpr
+      apply 𝕎.mpr                      
       constructor
       · exact pathKey_subset_range
           (sourceWitness_first_le_log hp hq hnX hrep)
@@ -3478,18 +3487,18 @@ theorem representableCount_le_choose
       rw [(sourceWitness_spec hnrep).2, (sourceWitness_spec hmrep).2] at hsum
       exact hsum
   simpa [s, t, DensityDecoderCert.representedFinset_card,
-    Finset.card_powersetCard, Finset.card_range] using hcard
+    𝕖                       , 𝓳                ] using hcard
 
 private theorem choose_mul_weights_le_add_pow
     (u v n k : Nat) :
     n.choose k * u ^ k * v ^ (n - k) ≤ (u + v) ^ n := by
   by_cases hk : k ≤ n
   · rw [add_pow]
-    have hmem : k ∈ Finset.range (n + 1) := Finset.mem_range.mpr (by omega)
-    have hterm := Finset.single_le_sum
-      (fun i _hi => Nat.zero_le (u ^ i * v ^ (n - i) * n.choose i)) hmem
-    simpa [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using hterm
-  · have : n.choose k = 0 := Nat.choose_eq_zero_of_lt (Nat.lt_of_not_ge hk)
+    have hmem : k ∈ 𝓈            (n + 1) := 𝒩.mpr                (by omega)
+    have hterm := 𝕆                   
+      (fun i _hi => 𝓾           (u ^ i * v ^ (n - i) * n.choose i)) hmem
+    simpa [𝒲           , 𝓍                , 𝓐            ] using hterm
+  · have : n.choose k = 0 := Nat.choose_eq_zero_of_lt (𝓣                hk)
     simp [this]
 
 private theorem weighted_choose_pow_bound
@@ -3498,13 +3507,13 @@ private theorem weighted_choose_pow_bound
     (hA : (u + v) ^ D ≤ p ^ a * v ^ D)
     (hB : (u + v) ^ D ≤ q ^ b * u ^ D) :
     (n.choose k) ^ D ≤ p ^ (a * (n - k)) * q ^ (b * k) := by
-  have hterm := Nat.pow_le_pow_left (choose_mul_weights_le_add_pow u v n k) D
+  have hterm := 𝒥                   (choose_mul_weights_le_add_pow u v n k) D
   have hterm' :
       (n.choose k) ^ D * (u ^ (D * k) * v ^ (D * (n - k))) ≤
         (u + v) ^ (D * n) := by
-    simpa only [mul_pow, ← pow_mul, Nat.mul_comm, Nat.mul_left_comm,
-      Nat.mul_assoc] using hterm
-  have hsplit : n - k + k = n := Nat.sub_add_cancel hk
+    simpa only [mul_pow, ← pow_mul, 𝒲           , 𝓍                ,
+      𝓐            ] using hterm
+  have hsplit : n - k + k = n := 𝒰                  hk
   have hright : (u + v) ^ (D * n) ≤
       (p ^ a * v ^ D) ^ (n - k) * (q ^ b * u ^ D) ^ k := by
     calc
@@ -3512,7 +3521,7 @@ private theorem weighted_choose_pow_bound
       _ = ((u + v) ^ D) ^ (n - k) * ((u + v) ^ D) ^ k := by
         rw [← pow_add, hsplit]
       _ ≤ (p ^ a * v ^ D) ^ (n - k) * (q ^ b * u ^ D) ^ k :=
-        Nat.mul_le_mul (Nat.pow_le_pow_left hA _) (Nat.pow_le_pow_left hB _)
+        𝓰              (𝒥                   hA _) (𝒥                   hB _)
   have hweighted :
       (n.choose k) ^ D * (u ^ (D * k) * v ^ (D * (n - k))) ≤
         (p ^ (a * (n - k)) * q ^ (b * k)) *
@@ -3524,7 +3533,7 @@ private theorem weighted_choose_pow_bound
         simp only [mul_pow, ← pow_mul]
         ac_rfl
   exact (Nat.mul_le_mul_right_iff
-    (Nat.mul_pos (Nat.pow_pos hu) (Nat.pow_pos hv))).mp hweighted
+    (𝓒           (𝒹           hu) (𝒹           hv))).mp hweighted
 
 /-- Integer-power formulation of an eventual `X^0.99` upper bound. -/
 def RepresentableCountPoint99Bound (p q : Nat) : Prop :=
@@ -3549,7 +3558,7 @@ private theorem choose_logs_pow_99_le
   have hsub : A + B + 2 - (B + 1) = A + 1 := by omega
   have hleft : 241 ^ 99 ≤ p ^ 61 * 55 ^ 99 := by
     exact point99_certificate_eleven_left.trans
-      (Nat.mul_le_mul_right (55 ^ 99) (Nat.pow_le_pow_left hp 61))
+      (𝓔                    (55 ^ 99) (𝒥                   hp 61))
   have hweighted := weighted_choose_pow_bound
     (p := p) (q := 2) (u := 186) (v := 55)
     (D := 99) (a := 61) (b := 37)
@@ -3557,27 +3566,27 @@ private theorem choose_logs_pow_99_le
     (by decide) (by decide) hk hleft point99_certificate_two_right
   rw [hsub] at hweighted
   have hpLog : p ^ A ≤ X := by
-    exact Nat.pow_log_le_self p hX
+    exact 𝓗                   p hX
   have htwoLog : 2 ^ B ≤ X := by
-    exact Nat.pow_log_le_self 2 hX
+    exact 𝓗                   2 hX
   have hpPart : p ^ (61 * (A + 1)) ≤ p ^ 61 * X ^ 61 := by
     calc
       p ^ (61 * (A + 1)) = p ^ 61 * (p ^ A) ^ 61 := by
         rw [show 61 * (A + 1) = 61 + A * 61 by omega, pow_add, pow_mul]
       _ ≤ p ^ 61 * X ^ 61 :=
-        Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hpLog 61)
+        𝓀                   _ (𝒥                   hpLog 61)
   have htwoPart : 2 ^ (37 * (B + 1)) ≤ 2 ^ 37 * X ^ 37 := by
     calc
       2 ^ (37 * (B + 1)) = 2 ^ 37 * (2 ^ B) ^ 37 := by
         rw [show 37 * (B + 1) = 37 + B * 37 by omega, pow_add, pow_mul]
       _ ≤ 2 ^ 37 * X ^ 37 :=
-        Nat.mul_le_mul_left _ (Nat.pow_le_pow_left htwoLog 37)
+        𝓀                   _ (𝒥                   htwoLog 37)
   calc
     ((Nat.log p X + Nat.log 2 X + 2).choose (Nat.log 2 X + 1)) ^ 99
         ≤ p ^ (61 * (A + 1)) * 2 ^ (37 * (B + 1)) := by
           simpa [A, B] using hweighted
     _ ≤ (p ^ 61 * X ^ 61) * (2 ^ 37 * X ^ 37) :=
-      Nat.mul_le_mul hpPart htwoPart
+      𝓰              hpPart htwoPart
     _ = (p ^ 61 * 2 ^ 37) * X ^ 98 := by
       rw [show 98 = 61 + 37 by norm_num, pow_add]
       ac_rfl
@@ -3586,7 +3595,7 @@ private theorem representableCount_pow_99_le
     {p X : Nat} (hp : 11 ≤ p) (hX : X ≠ 0) :
     (representableCount p 2 X) ^ 99 ≤
       (p ^ 61 * 2 ^ 37) * X ^ 98 := by
-  exact (Nat.pow_le_pow_left
+  exact (𝒥                  
     (representableCount_le_choose (X := X) (by omega) (by decide)) 99).trans
       (choose_logs_pow_99_le hp hX)
 
@@ -3598,17 +3607,17 @@ theorem representableCount_point99_two_of_eleven_le
   have hC : 0 < C := by positivity
   refine ⟨C ^ 100, ?_⟩
   intro X hX
-  have hXpos : 0 < X := (Nat.pow_pos hC).trans_le hX
-  have hcount := representableCount_pow_99_le hp (Nat.ne_of_gt hXpos)
-  apply (Nat.pow_le_pow_iff_left (by decide : 99 ≠ 0)).mp
+  have hXpos : 0 < X := (𝒹           hC).trans_le hX
+  have hcount := representableCount_pow_99_le hp (𝓁            hXpos)
+  apply (𝓦                       (by decide : 99 ≠ 0)).mp
   calc
     ((representableCount p 2 X) ^ 100) ^ 99 =
         ((representableCount p 2 X) ^ 99) ^ 100 := by
       simp only [← pow_mul]
-    _ ≤ (C * X ^ 98) ^ 100 := Nat.pow_le_pow_left hcount 100
+    _ ≤ (C * X ^ 98) ^ 100 := 𝒥                   hcount 100
     _ = C ^ 100 * X ^ 9800 := by
       rw [mul_pow, ← pow_mul]
-    _ ≤ X * X ^ 9800 := Nat.mul_le_mul_right _ hX
+    _ ≤ X * X ^ 9800 := 𝓔                    _ hX
     _ = X ^ 9801 := by
       rw [show 9801 = 1 + 9800 by norm_num, pow_add]
       simp
@@ -3621,14 +3630,14 @@ private theorem representableDensityZero_of_point99Bound
   rcases hpoint99 with ⟨X₀, hX₀⟩
   refine ⟨max X₀ (K ^ 100), ?_⟩
   intro X hX
-  have hpoint := hX₀ X ((Nat.le_max_left _ _).trans hX)
-  have hKX : K ^ 100 ≤ X := (Nat.le_max_right _ _).trans hX
-  apply (Nat.pow_le_pow_iff_left (by decide : 100 ≠ 0)).mp
+  have hpoint := hX₀ X ((𝔩               _ _).trans hX)
+  have hKX : K ^ 100 ≤ X := (𝔦                _ _).trans hX
+  apply (𝓦                       (by decide : 100 ≠ 0)).mp
   calc
     (K * representableCount p q X) ^ 100 =
         K ^ 100 * (representableCount p q X) ^ 100 := mul_pow _ _ _
-    _ ≤ K ^ 100 * X ^ 99 := Nat.mul_le_mul_left _ hpoint
-    _ ≤ X * X ^ 99 := Nat.mul_le_mul_right _ hKX
+    _ ≤ K ^ 100 * X ^ 99 := 𝓀                   _ hpoint
+    _ ≤ X * X ^ 99 := 𝓔                    _ hKX
     _ = X ^ 100 := by
       rw [show 100 = 1 + 99 by norm_num, pow_add]
       simp
@@ -3656,26 +3665,26 @@ private theorem binary_log_product_pow_le
     (2 ^ (Nat.log p X + Nat.log q X)) ^ D ≤ X ^ (D - 1) := by
   let a := Nat.log p X
   let b := Nat.log q X
-  have hpLog : p ^ a ≤ X := Nat.pow_log_le_self p hX
-  have hqLog : q ^ b ≤ X := Nat.pow_log_le_self q hX
+  have hpLog : p ^ a ≤ X := 𝓗                   p hX
+  have hqLog : q ^ b ≤ X := 𝓗                   q hX
   calc
     (2 ^ (Nat.log p X + Nat.log q X)) ^ D =
         (2 ^ D) ^ a * (2 ^ D) ^ b := by
       dsimp [a, b]
-      simp only [← Nat.pow_mul, ← Nat.pow_add]
+      simp only [← 𝔘          , ← 𝓠          ]
       apply congrArg (fun e : Nat => 2 ^ e)
-      simp [Nat.mul_add, Nat.mul_comm]
+      simp [𝓓          , 𝒲           ]
     _ ≤ (p ^ r) ^ a * (q ^ s) ^ b :=
-      Nat.mul_le_mul (Nat.pow_le_pow_left hpCert a)
-        (Nat.pow_le_pow_left hqCert b)
+      𝓰              (𝒥                   hpCert a)
+        (𝒥                   hqCert b)
     _ = (p ^ a) ^ r * (q ^ b) ^ s := by
-      simp only [← Nat.pow_mul]
-      simp [Nat.mul_comm]
+      simp only [← 𝔘          ]
+      simp [𝒲           ]
     _ ≤ X ^ r * X ^ s :=
-      Nat.mul_le_mul (Nat.pow_le_pow_left hpLog r)
-        (Nat.pow_le_pow_left hqLog s)
+      𝓰              (𝒥                   hpLog r)
+        (𝒥                   hqLog s)
     _ = X ^ (D - 1) := by
-      rw [← Nat.pow_add]
+      rw [← 𝓠          ]
       apply congrArg (fun e : Nat => X ^ e)
       omega
 
@@ -3689,39 +3698,39 @@ private theorem representableCountPoint99Bound_of_binary_power_cert
   have hC : 0 < C := by positivity
   refine ⟨C ^ 100, ?_⟩
   intro X hX
-  have hXpos : 0 < X := (Nat.pow_pos hC).trans_le hX
+  have hXpos : 0 < X := (𝒹           hC).trans_le hX
   have hcore := binary_log_product_pow_le
     (p := p) (q := q) (X := X) (D := D) (r := r) (s := s)
-    (Nat.ne_of_gt hXpos) hadd hpCert hqCert
+    (𝓁            hXpos) hadd hpCert hqCert
   have hcountD : (representableCount p q X) ^ D ≤ C * X ^ (D - 1) := by
     calc
       (representableCount p q X) ^ D ≤
           (2 ^ (Nat.log p X + Nat.log q X + 2)) ^ D :=
-        Nat.pow_le_pow_left
+        𝒥                  
           (representableCount_le_binary_source_keys
             (p := p) (q := q) (X := X) hp hq) D
       _ = C * (2 ^ (Nat.log p X + Nat.log q X)) ^ D := by
         dsimp [C]
-        rw [Nat.pow_add, mul_pow]
-        norm_num [Nat.pow_two]
+        rw [𝓠          , mul_pow]
+        norm_num [𝔗          ]
         ac_rfl
-      _ ≤ C * X ^ (D - 1) := Nat.mul_le_mul_left C hcore
-  apply (Nat.pow_le_pow_iff_left (Nat.ne_of_gt hD)).mp
+      _ ≤ C * X ^ (D - 1) := 𝓀                   C hcore
+  apply (𝓦                       (𝓁            hD)).mp
   calc
     ((representableCount p q X) ^ 100) ^ D =
         ((representableCount p q X) ^ D) ^ 100 := by
       simp only [← pow_mul]
-      rw [Nat.mul_comm]
-    _ ≤ (C * X ^ (D - 1)) ^ 100 := Nat.pow_le_pow_left hcountD 100
+      rw [𝒲           ]
+    _ ≤ (C * X ^ (D - 1)) ^ 100 := 𝒥                   hcountD 100
     _ = C ^ 100 * X ^ (100 * (D - 1)) := by
       rw [mul_pow]
       congr 1
       rw [← pow_mul]
       apply congrArg (fun e : Nat => X ^ e)
       omega
-    _ ≤ X * X ^ (100 * (D - 1)) := Nat.mul_le_mul_right _ hX
+    _ ≤ X * X ^ (100 * (D - 1)) := 𝓔                    _ hX
     _ = X ^ (1 + 100 * (D - 1)) := by rw [pow_add]; simp
-    _ ≤ X ^ (99 * D) := Nat.pow_le_pow_right hXpos (by omega)
+    _ ≤ X ^ (99 * D) := 𝒾                    hXpos (by omega)
     _ = (X ^ 99) ^ D := by rw [← pow_mul]
 
 /-- Yu--Chen's coefficient-one eventual `X^0.99` bound when `4 ≤ q < p`. -/
@@ -3736,9 +3745,9 @@ theorem representableCount_point99_of_four_le_lt
   · norm_num
   · norm_num
   · exact (show 2 ^ 16 ≤ 5 ^ 7 by norm_num).trans
-      (Nat.pow_le_pow_left (by omega : 5 ≤ p) 7)
+      (𝒥                   (by omega : 5 ≤ p) 7)
   · exact (show 2 ^ 16 ≤ 4 ^ 8 by norm_num).trans
-      (Nat.pow_le_pow_left hq 8)
+      (𝒥                   hq 8)
 
 /-- Yu--Chen's coefficient-one eventual `X^0.99` bound when `q = 3` and
 `p ≥ 7`. -/
@@ -3753,7 +3762,7 @@ theorem representableCount_point99_of_seven_le_three
   · norm_num
   · norm_num
   · exact (show 2 ^ 84 ≤ 7 ^ 30 by norm_num).trans
-      (Nat.pow_le_pow_left hp 30)
+      (𝒥                   hp 30)
   · norm_num
 
 theorem representableDensityZero_of_four_le_lt
@@ -3800,10 +3809,10 @@ private theorem envelope_or_zero_of_canonical
   | zero => exact Or.inl rfl
   | @scale m A hm hcan ih =>
       rcases ih with hmzero | ⟨j, i, u, hfac⟩
-      · exact False.elim (Nat.ne_of_gt hm hmzero)
+      · exact False.elim (𝓁            hm hmzero)
       · right
         refine ⟨j + 1, i, u, ?_⟩
-        rw [hfac, Nat.pow_succ]
+        rw [hfac, 𝒱           ]
         ac_rfl
   | @attach e m A hnot hmin hcan hcols ih =>
       right
@@ -3818,7 +3827,7 @@ theorem inEnvelope_of_representable
   rcases exists_canonical_of_representable hP hQ hPQ hrep with
     ⟨A, B, hcan, hmin, hcols⟩
   rcases envelope_or_zero_of_canonical hcan with hzero | henv
-  · exact False.elim (Nat.ne_of_gt hn hzero)
+  · exact False.elim (𝓁            hn hzero)
   · exact henv
 
 /-- Representability is symmetric in the two bases. -/
@@ -3840,29 +3849,29 @@ private theorem exact_factor_exponent_unique
     (h : Q ^ j * a = Q ^ j' * b) :
     j = j' := by
   rcases lt_trichotomy j j' with hj | hj | hj
-  · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_lt hj)
+  · obtain ⟨d, rfl⟩ := 𝓧                       (𝓆            hj)
     have hd : 0 < d := by omega
-    rw [Nat.pow_add, Nat.mul_assoc] at h
+    rw [𝓠          , 𝓐            ] at h
     have heq : a = Q ^ d * b := by
-      exact Nat.eq_of_mul_eq_mul_left (Nat.pow_pos hQ) h
-    obtain ⟨e, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hd)
+      exact 𝓜                         (𝒹           hQ) h
+    obtain ⟨e, rfl⟩ := 𝔀                             (𝓁            hd)
     exfalso
     apply ha
-    rw [Nat.pow_succ] at heq
+    rw [𝒱           ] at heq
     refine ⟨Q ^ e * b, ?_⟩
     calc
       a = Q ^ e * Q * b := heq
       _ = Q * (Q ^ e * b) := by ac_rfl
   · exact hj
-  · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_lt hj)
+  · obtain ⟨d, rfl⟩ := 𝓧                       (𝓆            hj)
     have hd : 0 < d := by omega
-    rw [Nat.pow_add, Nat.mul_assoc] at h
+    rw [𝓠          , 𝓐            ] at h
     have heq : Q ^ d * a = b := by
-      exact Nat.eq_of_mul_eq_mul_left (Nat.pow_pos hQ) h
-    obtain ⟨e, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hd)
+      exact 𝓜                         (𝒹           hQ) h
+    obtain ⟨e, rfl⟩ := 𝔀                             (𝓁            hd)
     exfalso
     apply hb
-    rw [Nat.pow_succ] at heq
+    rw [𝒱           ] at heq
     refine ⟨Q ^ e * a, ?_⟩
     calc
       b = Q ^ e * Q * a := heq.symm
@@ -3884,28 +3893,28 @@ theorem nonrepresentable_of_layer
     ⟨j', i, u, henv⟩
   have hr_not : ¬ Q ∣ r + Q * k := by
     intro hdiv
-    exact hrunit ((Nat.dvd_add_left (Nat.dvd_mul_right Q k)).mp hdiv)
+    exact hrunit ((𝓃                (𝒴                 Q k)).mp hdiv)
   have hp_not : ¬ Q ∣ P ^ i + Q * u :=
     not_q_dvd_p_pow_add_q_mul hQ hPQ
   have hj : j = j' := exact_factor_exponent_unique
-    (Nat.lt_trans Nat.zero_lt_one hQ) hr_not hp_not henv
+    (𝒯            𝒦               hQ) hr_not hp_not henv
   subst j'
   have hunit : r + Q * k = P ^ i + Q * u :=
-    Nat.eq_of_mul_eq_mul_left (Nat.pow_pos (Nat.lt_trans Nat.zero_lt_one hQ)) henv
+    𝓜                         (𝒹           (𝒯            𝒦               hQ)) henv
   have hmod := congrArg (fun z : Nat => z % Q) hunit
-  exact hforbid i (by simpa [Nat.add_mod, Nat.mul_mod] using hmod.symm)
+  exact hforbid i (by simpa [Nat.add_mod, 𝓭          ] using hmod.symm)
 
 private theorem pow_two_mod_seven : ∀ i : Nat,
     2 ^ i % 7 = 1 ∨ 2 ^ i % 7 = 2 ∨ 2 ^ i % 7 = 4
   | 0 => by simp
   | i + 1 => by
-      rw [Nat.pow_succ, Nat.mul_mod]
+      rw [𝒱           , 𝓭          ]
       rcases pow_two_mod_seven i with h | h | h <;> rw [h] <;> norm_num
 
 private theorem pow_four_mod_three : ∀ i : Nat, 4 ^ i % 3 = 1
   | 0 => by simp
   | i + 1 => by
-      rw [Nat.pow_succ, Nat.mul_mod, pow_four_mod_three i]
+      rw [𝒱           , 𝓭          , pow_four_mod_three i]
 
 theorem nonrepresentable_7_2_layer_three {j k : Nat} :
     Nonrepresentable 7 2 (7 ^ j * (3 + 7 * k)) := by
@@ -3962,34 +3971,34 @@ private theorem square_mod_three_eq_one
     D ^ 2 % 3 = 1 := by
   have hnot : ¬ 3 ∣ D := by
     intro hdvd
-    have hgcd : 3 ∣ Nat.gcd D 3 := Nat.dvd_gcd hdvd (Nat.dvd_refl 3)
+    have hgcd : 3 ∣ Nat.gcd D 3 := 𝔙           hdvd (𝔭            3)
     rw [(coprime_three_of_coprime_twelve hD).gcd_eq_one] at hgcd
     norm_num at hgcd
   have hmodne : D % 3 ≠ 0 := by
-    simpa [Nat.dvd_iff_mod_eq_zero] using hnot
-  have hmodlt : D % 3 < 3 := Nat.mod_lt D (by decide)
+    simpa [𝔑                      ] using hnot
+  have hmodlt : D % 3 < 3 := 𝔢          D (by decide)
   have hcases : D % 3 = 1 ∨ D % 3 = 2 := by omega
   rcases hcases with h | h
-  · norm_num [Nat.pow_two, Nat.mul_mod, h]
-  · norm_num [Nat.pow_two, Nat.mul_mod, h]
+  · norm_num [𝔗          , 𝓭          , h]
+  · norm_num [𝔗          , 𝓭          , h]
 
 private theorem sixth_power_mod_seven_eq_one
     {D : Nat} (hD : Nat.Coprime D (7 * 2)) :
     D ^ 6 % 7 = 1 := by
   have hnot : ¬ 7 ∣ D := by
     intro hdvd
-    have hgcd : 7 ∣ Nat.gcd D 7 := Nat.dvd_gcd hdvd (Nat.dvd_refl 7)
+    have hgcd : 7 ∣ Nat.gcd D 7 := 𝔙           hdvd (𝔭            7)
     rw [(coprime_seven_of_coprime_fourteen hD).gcd_eq_one] at hgcd
     norm_num at hgcd
   have hmodne : D % 7 ≠ 0 := by
-    simpa [Nat.dvd_iff_mod_eq_zero] using hnot
-  have hmodlt : D % 7 < 7 := Nat.mod_lt D (by decide)
+    simpa [𝔑                      ] using hnot
+  have hmodlt : D % 7 < 7 := 𝔢          D (by decide)
   have hcases : D % 7 = 1 ∨ D % 7 = 2 ∨ D % 7 = 3 ∨
       D % 7 = 4 ∨ D % 7 = 5 ∨ D % 7 = 6 := by omega
   have hreduce (r : Nat) (hr : r < 7) (hDr : D % 7 = r) :
       D ^ 6 % 7 = r ^ 6 % 7 := by
-    have hm : Nat.ModEq 7 D r := by
-      rw [Nat.ModEq, hDr, Nat.mod_eq_of_lt hr]
+    have hm : 𝔳         7 D r := by
+      rw [𝔳        , hDr, Nat.mod_eq_of_lt hr]
     exact hm.pow 6
   rcases hcases with h | h | h | h | h | h
   all_goals
@@ -4001,7 +4010,7 @@ private theorem four_three_layer_witness
     {D : Nat} (hD : Nat.Coprime D (4 * 3)) :
     ∃ k : Nat, 1 + 4 * D ^ 2 = 2 + 3 * k := by
   have hmod : D ^ 2 % 3 = 1 := square_mod_three_eq_one hD
-  have hdiv := Nat.mod_add_div (D ^ 2) 3
+  have hdiv := 𝔨               (D ^ 2) 3
   rw [hmod] at hdiv
   refine ⟨1 + 4 * (D ^ 2 / 3), ?_⟩
   calc
@@ -4012,7 +4021,7 @@ private theorem seven_two_layer_witness
     {D : Nat} (hD : Nat.Coprime D (7 * 2)) :
     ∃ k : Nat, 1 + 2 * D ^ 6 = 3 + 7 * k := by
   have hmod : D ^ 6 % 7 = 1 := sixth_power_mod_seven_eq_one hD
-  have hdiv := Nat.mod_add_div (D ^ 6) 7
+  have hdiv := 𝔨               (D ^ 6) 7
   rw [hmod] at hdiv
   refine ⟨2 * (D ^ 6 / 7), ?_⟩
   calc
@@ -4113,15 +4122,15 @@ private theorem first_coord_zero_of_small_term
     x.1 = 0 := by
   by_cases hxzero : x.1 = 0
   · exact hxzero
-  have hxpos : 0 < x.1 := Nat.pos_of_ne_zero hxzero
+  have hxpos : 0 < x.1 := 𝒽                  hxzero
   have hile : 1 ≤ x.1 := one_le_of_pos hxpos
-  have hp_pos : 0 < p := Nat.lt_trans Nat.zero_lt_one hp
+  have hp_pos : 0 < p := 𝒯            𝒦               hp
   have hp_le_pow : p ≤ p ^ x.1 := by
-    simpa using Nat.pow_le_pow_right hp_pos hile
-  have hqpow_pos : 0 < q ^ x.2 := (Nat.pow_pos hq : 0 < q ^ x.2)
+    simpa using 𝒾                    hp_pos hile
+  have hqpow_pos : 0 < q ^ x.2 := (𝒹           hq : 0 < q ^ x.2)
   have hp_le_term : p ≤ Term p q x := by
-    exact Nat.le_trans hp_le_pow (Nat.le_mul_of_pos_right _ hqpow_pos)
-  exact False.elim ((Nat.not_le_of_gt hcp) (Nat.le_trans hp_le_term hterm))
+    exact 𝓩            hp_le_pow (𝓅                       _ hqpow_pos)
+  exact False.elim ((𝓺                hcp) (𝓩            hp_le_term hterm))
 
 private theorem second_point_contradiction
     {A_tail : List Point} {x y : Point}
@@ -4130,26 +4139,26 @@ private theorem second_point_contradiction
     (hy0 : y.1 = 0) :
     False := by
   have hnodup : (x :: y :: A_tail).Nodup := hanti.1
-  have hx_not_mem_tail : ¬ x ∈ y :: A_tail := (List.nodup_cons.mp hnodup).1
+  have hx_not_mem_tail : ¬ x ∈ y :: A_tail := (𝒬.mp               hnodup).1
   have hxy_ne : x ≠ y := by
     intro hxy
-    exact hx_not_mem_tail (by rw [hxy]; exact List.mem_cons_self)
-  have hle_or : x.2 ≤ y.2 ∨ y.2 ≤ x.2 := Nat.le_total x.2 y.2
+    exact hx_not_mem_tail (by rw [hxy]; exact 𝒢                 )
+  have hle_or : x.2 ≤ y.2 ∨ y.2 ≤ x.2 := 𝓵            x.2 y.2
   cases hle_or with
   | inl hxy2 =>
       have hcoord : CoordLe x y := by
         constructor
         · simp [hx0, hy0]
         · exact hxy2
-      exact hanti.2 List.mem_cons_self
-        (List.mem_cons_of_mem x List.mem_cons_self) hxy_ne hcoord
+      exact hanti.2 𝒢                 
+        (𝒞                    x 𝒢                 ) hxy_ne hcoord
   | inr hyx2 =>
       have hcoord : CoordLe y x := by
         constructor
         · simp [hx0, hy0]
         · exact hyx2
-      exact hanti.2 (List.mem_cons_of_mem x List.mem_cons_self)
-        List.mem_cons_self (fun hyx => hxy_ne hyx.symm) hcoord
+      exact hanti.2 (𝒞                    x 𝒢                 )
+        𝒢                  (fun hyx => hxy_ne hyx.symm) hcoord
 
 theorem c_lt_p_and_not_q_power_nonrepresentable
     {p q c : Nat}
@@ -4164,9 +4173,9 @@ theorem c_lt_p_and_not_q_power_nonrepresentable
   cases A with
   | nil =>
       change 0 = c at hsum
-      exact Nat.ne_of_gt hcpos hsum.symm
+      exact 𝓁            hcpos hsum.symm
   | cons x xs =>
-      have hx_mem : x ∈ x :: xs := List.mem_cons_self
+      have hx_mem : x ∈ x :: xs := 𝒢                 
       have hx_le_c : Term p q x ≤ c := by
         rw [← hsum]
         exact mem_term_le_sum hx_mem
@@ -4182,7 +4191,7 @@ theorem c_lt_p_and_not_q_power_nonrepresentable
           exact hnotpow x.2 this
       | cons y ys =>
           have hy_mem : y ∈ x :: y :: ys :=
-            List.mem_cons_of_mem x List.mem_cons_self
+            𝒞                    x 𝒢                 
           have hy_le_c : Term p q y ≤ c := by
             rw [← hsum]
             exact mem_term_le_sum hy_mem
@@ -4196,7 +4205,7 @@ private theorem two_pow_ne_three : ∀ j : Nat, 3 ≠ 2 ^ j
       intro h
       have hle : 4 ≤ 2 ^ (n + 2) := by
         have hpow : 2 ^ 2 ≤ 2 ^ (n + 2) :=
-          Nat.pow_le_pow_right (by decide : 0 < 2) (by simp : 2 ≤ n + 2)
+          𝒾                    (by decide : 0 < 2) (by simp : 2 ≤ n + 2)
         simpa using hpow
       rw [← h] at hle
       exact (by decide : ¬ 4 ≤ 3) hle
@@ -4209,7 +4218,7 @@ private theorem two_pow_ne_five : ∀ j : Nat, 5 ≠ 2 ^ j
       intro h
       have hle : 8 ≤ 2 ^ (n + 3) := by
         have hpow : 2 ^ 3 ≤ 2 ^ (n + 3) :=
-          Nat.pow_le_pow_right (by decide : 0 < 2) (by simp : 3 ≤ n + 3)
+          𝒾                    (by decide : 0 < 2) (by simp : 3 ≤ n + 3)
         simpa using hpow
       rw [← h] at hle
       exact (by decide : ¬ 8 ≤ 5) hle
@@ -4220,7 +4229,7 @@ private theorem three_pow_ne_two : ∀ j : Nat, 2 ≠ 3 ^ j
       intro h
       have hle : 3 ≤ 3 ^ (n + 1) := by
         have hpow : 3 ^ 1 ≤ 3 ^ (n + 1) :=
-          Nat.pow_le_pow_right (by decide : 0 < 3) (by simp : 1 ≤ n + 1)
+          𝒾                    (by decide : 0 < 3) (by simp : 1 ≤ n + 1)
         simpa using hpow
       rw [← h] at hle
       exact (by decide : ¬ 3 ≤ 2) hle
@@ -4252,23 +4261,23 @@ theorem c2_nonrepresentable_5_3 : Nonrepresentable 5 3 2 := by
 theorem support_4_within_10 : SupportCoprimeWithin 4 10 := by
   intro D hD
   have hD10 : Nat.Coprime D (2 * 5) := by simpa using hD
-  have hD2 : Nat.Coprime D 2 := (Nat.coprime_mul_iff_right.mp hD10).1
-  have h2D : Nat.Coprime 2 D := Nat.Coprime.symm hD2
+  have hD2 : Nat.Coprime D 2 := (𝒳.mp                         hD10).1
+  have h2D : Nat.Coprime 2 D := 𝓚                hD2
   simpa using h2D.pow_left 2
 
 theorem support_6_within_18 : SupportCoprimeWithin 6 18 := by
   intro D hD
   have hD6 : Nat.Coprime D 6 := by
     have h : Nat.Coprime D (6 * 3) := by simpa using hD
-    exact (Nat.coprime_mul_iff_right.mp h).1
-  exact Nat.Coprime.symm hD6
+    exact (𝒳.mp                         h).1
+  exact 𝓚                hD6
 
 theorem support_3_within_15 : SupportCoprimeWithin 3 15 := by
   intro D hD
   have hD3 : Nat.Coprime D 3 := by
     have h : Nat.Coprime D (3 * 5) := by simpa using hD
-    exact (Nat.coprime_mul_iff_right.mp h).1
-  exact Nat.Coprime.symm hD3
+    exact (𝒳.mp                         h).1
+  exact 𝓚                hD3
 
 theorem validBases_5_2 : ValidBases 5 2 where
   one_lt_p := by decide
@@ -4386,11 +4395,11 @@ private theorem nat_cases_ge2_le3 {q : Nat} (hq : q ≥ 2) (hqle : q ≤ 3) :
               | zero => exact Or.inr rfl
               | succ q4 =>
                   have h1 : Nat.succ (Nat.succ (Nat.succ q4)) ≤ 2 :=
-                    Nat.le_of_succ_le_succ hqle
+                    𝓪                      hqle
                   have h2 : Nat.succ (Nat.succ q4) ≤ 1 :=
-                    Nat.le_of_succ_le_succ h1
+                    𝓪                      h1
                   have h3 : Nat.succ q4 ≤ 0 :=
-                    Nat.le_of_succ_le_succ h2
+                    𝓪                      h2
                   exact False.elim (Nat.not_succ_le_zero q4 h3)
 
 theorem range_split
@@ -4401,7 +4410,7 @@ theorem range_split
     YuChenRange p q ∨ MissingPair p q := by
   by_cases hq3lt : q > 3
   · exact Or.inl (Or.inl hq3lt)
-  · have hqle3 : q ≤ 3 := Nat.le_of_not_gt hq3lt
+  · have hqle3 : q ≤ 3 := 𝓼                hq3lt
     cases nat_cases_ge2_le3 hq hqle3 with
     | inl hq2 =>
         subst q
@@ -4445,10 +4454,10 @@ private theorem coprime_pow_eq_pow_absurd
   have hself : Nat.Coprime (p ^ b) (p ^ b) := by
     simpa [h] using hcop
   have hgcd : Nat.gcd (p ^ b) (p ^ b) = 1 :=
-    Nat.Coprime.gcd_eq_one hself
+    𝒷                      hself
   rw [Nat.gcd_self] at hgcd
   have hpgt : 1 < p ^ b :=
-    Nat.one_lt_pow (Nat.ne_of_gt hb) hp
+    𝔫              (𝓁            hb) hp
   omega
 
 theorem irrational_log_nat_div_log_nat
@@ -4456,14 +4465,14 @@ theorem irrational_log_nat_div_log_nat
     (hp : 1 < p)
     (hq : 1 < q)
     (hc : Nat.Coprime p q) :
-    Irrational (Real.log (p : Real) / Real.log (q : Real)) := by
+    Irrational (𝒜        (p : Real) / 𝒜        (q : Real)) := by
   intro hrat
   rcases hrat with ⟨r, hr⟩
   have hpR : (1 : Real) < p := by exact_mod_cast hp
   have hqR : (1 : Real) < q := by exact_mod_cast hq
-  have hlogp_pos : 0 < Real.log (p : Real) := Real.log_pos hpR
-  have hlogq_pos : 0 < Real.log (q : Real) := Real.log_pos hqR
-  have hratio_pos : 0 < Real.log (p : Real) / Real.log (q : Real) :=
+  have hlogp_pos : 0 < 𝒜        (p : Real) := 𝓨            hpR
+  have hlogq_pos : 0 < 𝒜        (q : Real) := 𝓨            hqR
+  have hratio_pos : 0 < 𝒜        (p : Real) / 𝒜        (q : Real) :=
     div_pos hlogp_pos hlogq_pos
   have hr_pos : 0 < r := by
     exact (Rat.cast_pos (K := Real)).mp (by simpa [hr] using hratio_pos)
@@ -4471,14 +4480,14 @@ theorem irrational_log_nat_div_log_nat
     exact (Rat.num_pos (a := r)).mpr hr_pos
   have hden_pos : 0 < r.den := r.den_pos
   have hden_ne : ((r.den : Nat) : Real) ≠ 0 := by exact_mod_cast r.den_ne_zero
-  have hlogq_ne : Real.log (q : Real) ≠ 0 := hlogq_pos.ne'
+  have hlogq_ne : 𝒜        (q : Real) ≠ 0 := hlogq_pos.ne'
   have hratio :
       (r.num : Real) / (r.den : Real) =
-        Real.log (p : Real) / Real.log (q : Real) := by
+        𝒜        (p : Real) / 𝒜        (q : Real) := by
     simpa [Rat.cast_def] using hr
   have hmul :
-      (r.den : Real) * Real.log (p : Real) =
-        (r.num : Real) * Real.log (q : Real) := by
+      (r.den : Real) * 𝒜        (p : Real) =
+        (r.num : Real) * 𝒜        (q : Real) := by
     field_simp [hden_ne, hlogq_ne] at hratio
     linarith
   let a : Nat := r.num.natAbs
@@ -4489,17 +4498,17 @@ theorem irrational_log_nat_div_log_nat
   have hnum_cast_real : (a : Real) = (r.num : Real) := by
     exact_mod_cast hnum_cast_int
   have hlogeq :
-      Real.log ((p : Real) ^ r.den) = Real.log ((q : Real) ^ a) := by
-    rw [Real.log_pow (p : Real) r.den, Real.log_pow (q : Real) a]
+      𝒜        ((p : Real) ^ r.den) = 𝒜        ((q : Real) ^ a) := by
+    rw [𝓖            (p : Real) r.den, 𝓖            (q : Real) a]
     rw [hnum_cast_real]
     exact hmul
   have hp_pow_pos : 0 < (p : Real) ^ r.den := pow_pos (lt_trans zero_lt_one hpR) _
   have hq_pow_pos : 0 < (q : Real) ^ a := pow_pos (lt_trans zero_lt_one hqR) _
   have hpow_real : (p : Real) ^ r.den = (q : Real) ^ a :=
-    Real.log_injOn_pos (Set.mem_Ioi.mpr hp_pow_pos) (Set.mem_Ioi.mpr hq_pow_pos) hlogeq
+    𝕙                  (Set.mem_Ioi.mpr hp_pow_pos) (Set.mem_Ioi.mpr hq_pow_pos) hlogeq
   have hpow_nat : p ^ r.den = q ^ a := by
     apply Nat.cast_injective (R := Real)
-    simpa only [Nat.cast_pow] using hpow_real
+    simpa only [𝔮           ] using hpow_real
   exact coprime_pow_eq_pow_absurd hp hc hden_pos hpow_nat
 
 private theorem circle_arc_open
@@ -4610,9 +4619,9 @@ theorem exists_pos_nat_one_sided_sub_mul_lt
     linarith [hxI.2]
   have hm_pos : 0 < m := by
     have hnα_pos : 0 < (n : Real) * α :=
-      mul_pos (Nat.cast_pos.mpr hn_pos) hαpos
+      mul_pos (𝔒.mpr            hn_pos) hαpos
     have hmR : 0 < (m : Real) := by linarith
-    exact Nat.cast_pos.mp hmR
+    exact 𝔒.mp            hmR
   refine ⟨n, m, hn_pos, hm_pos, hdiff_pos, ?_⟩
   rw [hdiff]
   have : 1 - x < δ := by linarith [hxI.1]
@@ -4622,15 +4631,15 @@ private theorem real_pow_lt_of_log_lt
     {p q a M : Nat}
     (hp : 1 < p)
     (hq : 1 < q)
-    (hlog : (a : Real) * Real.log (p : Real) < (M : Real) * Real.log (q : Real)) :
+    (hlog : (a : Real) * 𝒜        (p : Real) < (M : Real) * 𝒜        (q : Real)) :
     p ^ a < q ^ M := by
-  have hpRpos : 0 < (p : Real) := by exact_mod_cast (Nat.lt_trans Nat.zero_lt_one hp)
-  have hqRpos : 0 < (q : Real) := by exact_mod_cast (Nat.lt_trans Nat.zero_lt_one hq)
+  have hpRpos : 0 < (p : Real) := by exact_mod_cast (𝒯            𝒦               hp)
+  have hqRpos : 0 < (q : Real) := by exact_mod_cast (𝒯            𝒦               hq)
   have hpowa_pos : 0 < (p : Real) ^ a := pow_pos hpRpos _
   have hqM_pos : 0 < (q : Real) ^ M := pow_pos hqRpos _
   have hreal : (p : Real) ^ a < (q : Real) ^ M := by
-    rw [← Real.log_lt_log_iff hpowa_pos hqM_pos]
-    rw [Real.log_pow, Real.log_pow]
+    rw [← 𝔚                   hpowa_pos hqM_pos]
+    rw [𝓖           , 𝓖           ]
     exact hlog
   exact_mod_cast hreal
 
@@ -4646,17 +4655,17 @@ theorem powerWindowProvider_of_validBases_goodSeed
     have hc_ltR : (c : Real) < ((p - 1 : Nat) : Real) := by exact_mod_cast hs.c_lt
     rw [one_lt_div hcRpos]
     simpa [rho] using hc_ltR
-  have hlogρ_pos : 0 < Real.log rho := Real.log_pos hρgt1
+  have hlogρ_pos : 0 < 𝒜        rho := 𝓨            hρgt1
   have hpR : (1 : Real) < p := by exact_mod_cast hb.one_lt_p
   have hqR : (1 : Real) < q := by exact_mod_cast hb.one_lt_q
-  have hlogp_pos : 0 < Real.log (p : Real) := Real.log_pos hpR
-  have hlogq_pos : 0 < Real.log (q : Real) := Real.log_pos hqR
-  let α : Real := Real.log (p : Real) / Real.log (q : Real)
+  have hlogp_pos : 0 < 𝒜        (p : Real) := 𝓨            hpR
+  have hlogq_pos : 0 < 𝒜        (q : Real) := 𝓨            hqR
+  let α : Real := 𝒜        (p : Real) / 𝒜        (q : Real)
   have hαpos : 0 < α := div_pos hlogp_pos hlogq_pos
   have hαirr : Irrational α :=
     irrational_log_nat_div_log_nat hb.one_lt_p hb.one_lt_q hb.coprime
-  let eps : Real := Real.log rho / ((L : Real) * Real.log (q : Real))
-  have hLposR : 0 < (L : Real) := Nat.cast_pos.mpr hL
+  let eps : Real := 𝒜        rho / ((L : Real) * 𝒜        (q : Real))
+  have hLposR : 0 < (L : Real) := 𝔒.mpr            hL
   have heps_pos : 0 < eps :=
     div_pos hlogρ_pos (mul_pos hLposR hlogq_pos)
   rcases exists_pos_nat_one_sided_sub_mul_lt hαirr hαpos heps_pos with
@@ -4664,78 +4673,78 @@ theorem powerWindowProvider_of_validBases_goodSeed
   let a : Nat := L * n
   let M : Nat := L * m
   refine ⟨a, M, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact Nat.mul_pos hL hn_pos
-  · exact Nat.mul_pos hL hm_pos
+  · exact 𝓒           hL hn_pos
+  · exact 𝓒           hL hm_pos
   · exact ⟨n, rfl⟩
   · exact ⟨m, rfl⟩
   · have hleft0 :
-        (n : Real) * (Real.log (p : Real) / Real.log (q : Real)) < (m : Real) :=
+        (n : Real) * (𝒜        (p : Real) / 𝒜        (q : Real)) < (m : Real) :=
       sub_pos.mp (by simpa [α] using hdiff_pos)
-    have hleft1 : (n : Real) * Real.log (p : Real) <
-        (m : Real) * Real.log (q : Real) := by
+    have hleft1 : (n : Real) * 𝒜        (p : Real) <
+        (m : Real) * 𝒜        (q : Real) := by
       have h := mul_lt_mul_of_pos_right hleft0 hlogq_pos
       have hcancel :
-          (Real.log (p : Real) / Real.log (q : Real)) * Real.log (q : Real) =
-            Real.log (p : Real) :=
+          (𝒜        (p : Real) / 𝒜        (q : Real)) * 𝒜        (q : Real) =
+            𝒜        (p : Real) :=
         div_mul_cancel₀ _ hlogq_pos.ne'
       calc
-        (n : Real) * Real.log (p : Real) =
-            (n : Real) * ((Real.log (p : Real) / Real.log (q : Real)) *
-              Real.log (q : Real)) := by rw [hcancel]
-        _ = ((n : Real) * (Real.log (p : Real) / Real.log (q : Real))) *
-              Real.log (q : Real) := by ring
-        _ < (m : Real) * Real.log (q : Real) := h
-    have hleftlog : (a : Real) * Real.log (p : Real) <
-        (M : Real) * Real.log (q : Real) := by
+        (n : Real) * 𝒜        (p : Real) =
+            (n : Real) * ((𝒜        (p : Real) / 𝒜        (q : Real)) *
+              𝒜        (q : Real)) := by rw [hcancel]
+        _ = ((n : Real) * (𝒜        (p : Real) / 𝒜        (q : Real))) *
+              𝒜        (q : Real) := by ring
+        _ < (m : Real) * 𝒜        (q : Real) := h
+    have hleftlog : (a : Real) * 𝒜        (p : Real) <
+        (M : Real) * 𝒜        (q : Real) := by
       have h := mul_lt_mul_of_pos_left hleft1 hLposR
       dsimp [a, M]
-      simpa [Nat.cast_mul, mul_assoc, mul_left_comm, mul_comm] using h
+      simpa [𝓶           , mul_assoc, mul_left_comm, mul_comm] using h
     exact real_pow_lt_of_log_lt hb.one_lt_p hb.one_lt_q hleftlog
-  · have hden_pos : 0 < (L : Real) * Real.log (q : Real) :=
+  · have hden_pos : 0 < (L : Real) * 𝒜        (q : Real) :=
       mul_pos hLposR hlogq_pos
     have hupper0 :
-        ((m : Real) - (n : Real) * (Real.log (p : Real) / Real.log (q : Real))) *
-            ((L : Real) * Real.log (q : Real)) < Real.log rho := by
+        ((m : Real) - (n : Real) * (𝒜        (p : Real) / 𝒜        (q : Real))) *
+            ((L : Real) * 𝒜        (q : Real)) < 𝒜        rho := by
       have h := mul_lt_mul_of_pos_right (by simpa [α, eps] using hdiff_lt) hden_pos
       have hcancel :
-          Real.log rho / ((L : Real) * Real.log (q : Real)) *
-            ((L : Real) * Real.log (q : Real)) = Real.log rho :=
+          𝒜        rho / ((L : Real) * 𝒜        (q : Real)) *
+            ((L : Real) * 𝒜        (q : Real)) = 𝒜        rho :=
         div_mul_cancel₀ _ hden_pos.ne'
       simpa [eps, hcancel] using h
     have hupper :
-        (M : Real) * Real.log (q : Real) -
-            (a : Real) * Real.log (p : Real) < Real.log rho := by
+        (M : Real) * 𝒜        (q : Real) -
+            (a : Real) * 𝒜        (p : Real) < 𝒜        rho := by
       have hcancel :
-          (Real.log (p : Real) / Real.log (q : Real)) * Real.log (q : Real) =
-            Real.log (p : Real) :=
+          (𝒜        (p : Real) / 𝒜        (q : Real)) * 𝒜        (q : Real) =
+            𝒜        (p : Real) :=
         div_mul_cancel₀ _ hlogq_pos.ne'
       have hexpr :
           ((m : Real) - (n : Real) *
-              (Real.log (p : Real) / Real.log (q : Real))) *
-              ((L : Real) * Real.log (q : Real)) =
-            (M : Real) * Real.log (q : Real) -
-              (a : Real) * Real.log (p : Real) := by
+              (𝒜        (p : Real) / 𝒜        (q : Real))) *
+              ((L : Real) * 𝒜        (q : Real)) =
+            (M : Real) * 𝒜        (q : Real) -
+              (a : Real) * 𝒜        (p : Real) := by
         dsimp [a, M]
-        rw [Nat.cast_mul, Nat.cast_mul]
+        rw [𝓶           , 𝓶           ]
         field_simp [hlogq_pos.ne']
       calc
-        (M : Real) * Real.log (q : Real) -
-            (a : Real) * Real.log (p : Real) =
+        (M : Real) * 𝒜        (q : Real) -
+            (a : Real) * 𝒜        (p : Real) =
               ((m : Real) - (n : Real) *
-                (Real.log (p : Real) / Real.log (q : Real))) *
-                ((L : Real) * Real.log (q : Real)) := hexpr.symm
-        _ < Real.log rho := hupper0
+                (𝒜        (p : Real) / 𝒜        (q : Real))) *
+                ((L : Real) * 𝒜        (q : Real)) := hexpr.symm
+        _ < 𝒜        rho := hupper0
     have hpRpos : 0 < (p : Real) := lt_trans zero_lt_one hpR
     have hqRpos : 0 < (q : Real) := lt_trans zero_lt_one hqR
     have hpowa_pos : 0 < (p : Real) ^ a := pow_pos hpRpos _
     have hqM_pos : 0 < (q : Real) ^ M := pow_pos hqRpos _
     have hlog_ratio :
-        Real.log (((q : Real) ^ M) / ((p : Real) ^ a)) < Real.log rho := by
-      rw [Real.log_div hqM_pos.ne' hpowa_pos.ne', Real.log_pow, Real.log_pow]
+        𝒜        (((q : Real) ^ M) / ((p : Real) ^ a)) < 𝒜        rho := by
+      rw [𝕚            hqM_pos.ne' hpowa_pos.ne', 𝓖           , 𝓖           ]
       exact hupper
     have hratio :
         ((q : Real) ^ M) / ((p : Real) ^ a) < rho :=
-      (Real.log_lt_log_iff (div_pos hqM_pos hpowa_pos) (lt_trans zero_lt_one hρgt1)).mp
+      (𝔚                   (div_pos hqM_pos hpowa_pos) (lt_trans zero_lt_one hρgt1)).mp
         hlog_ratio
     have hq_lt : (q : Real) ^ M < rho * (p : Real) ^ a := by
       have h := mul_lt_mul_of_pos_right hratio hpowa_pos
@@ -4754,7 +4763,7 @@ theorem powerWindowProvider_of_validBases_goodSeed
     have hright_cast :
         ((c * q ^ M : Nat) : Real) <
           (((p - 1) * p ^ a : Nat) : Real) := by
-      simpa only [Nat.cast_mul, Nat.cast_pow] using hright_real
+      simpa only [𝓶           , 𝔮           ] using hright_real
     exact_mod_cast hright_cast
 
 theorem powerWindow_5_2 : PowerWindowProvider 5 2 3 :=
@@ -4971,13 +4980,13 @@ private theorem sum_toList_map (s : Finset α) (f : α → Nat) :
     (s.toList.map f).sum = s.sum f := by
   calc
     (s.toList.map f).sum =
-        (Multiset.map f (s.toList : Multiset α)).sum := by
-          rw [Multiset.map_coe, Multiset.sum_coe]
-    _ = (Multiset.map f s.val).sum := by
-      change (Multiset.map f ((s.val.toList : List α) : Multiset α)).sum =
-        (Multiset.map f s.val).sum
-      rw [Multiset.coe_toList]
-    _ = s.sum f := (Finset.sum_eq_multiset_sum s f).symm
+        (𝓱            f (s.toList : Multiset α)).sum := by
+          rw [𝕀               , 𝔾               ]
+    _ = (𝓱            f s.val).sum := by
+      change (𝓱            f ((s.val.toList : List α) : Multiset α)).sum =
+        (𝓱            f s.val).sum
+      rw [𝕁                  ]
+    _ = s.sum f := (𝕂                          s f).symm
 
 /-- A divisibility antichain of exponential values yields exactly the
 repository's list-of-coordinate antichain representation. -/
@@ -4997,7 +5006,7 @@ theorem representable_of_valueRepresentable
   have hterm (z : {v : Nat // v ∈ s}) :
       Term p q (choosePoint z) = z.1 :=
     Classical.choose_spec (hex z)
-  have hinj : Function.Injective choosePoint := by
+  have hinj : 𝓫                  choosePoint := by
     intro u v huv
     apply Subtype.ext
     calc
@@ -5007,12 +5016,12 @@ theorem representable_of_valueRepresentable
   let A : List Point := s.attach.toList.map choosePoint
   refine ⟨A, ?_, ?_⟩
   · constructor
-    · exact (Finset.nodup_toList s.attach).map hinj
+    · exact (𝕍                   s.attach).map hinj
     · intro x hx y hy hxy hcoord
       change x ∈ s.attach.toList.map choosePoint at hx
       change y ∈ s.attach.toList.map choosePoint at hy
-      rcases List.mem_map.mp hx with ⟨u, _hu, rfl⟩
-      rcases List.mem_map.mp hy with ⟨v, _hv, rfl⟩
+      rcases 𝒪.mp            hx with ⟨u, _hu, rfl⟩
+      rcases 𝒪.mp            hy with ⟨v, _hv, rfl⟩
       have hdiv : u.1 ∣ v.1 := by
         simpa only [hterm u, hterm v] using
           (coordLe_term_dvd (p := p) (q := q) hcoord)
@@ -5022,12 +5031,12 @@ theorem representable_of_valueRepresentable
   · have hmap :
         (s.attach.toList.map choosePoint).map (Term p q) =
           s.attach.toList.map Subtype.val := by
-      rw [List.map_map]
-      exact List.map_congr_left (fun z _hz => hterm z)
+      rw [𝔐           ]
+      exact 𝕠                   (fun z _hz => hterm z)
     change ((s.attach.toList.map choosePoint).map (Term p q)).sum = n
     rw [hmap, sum_toList_map]
     have hsumAttach : s.attach.sum Subtype.val = s.sum id := by
-      simpa [id] using (Finset.sum_attach s id)
+      simpa [id] using (𝕃                 s id)
     rw [hsumAttach]
     exact hsum
 
@@ -5093,32 +5102,32 @@ theorem OMA.solution : OMA.R_Erdos1110_erdos_1110_R2.H2 := by
   classical
   obtain ⟨A, hAinf, hApw, hArep⟩ := F2rErdos1110.root p q hqp hq hcop hne
   have hP0 : (∏ m ∈ F, m) ≠ 0 := by
-    rw [Finset.prod_ne_zero_iff]
+    rw [𝕊                      ]
     intro m hm h0
     apply hF m hm
     subst h0
     exact ⟨∅, by simp, by simp [IsAntichain], by simp⟩
   have hbad : {a ∈ A | ¬ Nat.Coprime a (∏ m ∈ F, m)}.Finite := by
     apply Set.Finite.of_finite_image (f := fun a => (Nat.gcd a (∏ m ∈ F, m)).minFac)
-    · apply (Finset.finite_toSet (∏ m ∈ F, m).divisors).subset
+    · apply (𝕐                   (∏ m ∈ F, m).divisors).subset
       rintro _ ⟨a, _, rfl⟩
-      simp only [Finset.mem_coe, Nat.mem_divisors]
-      exact ⟨(Nat.minFac_dvd _).trans (Nat.gcd_dvd_right _ _), hP0⟩
+      simp only [𝕏             , Nat.mem_divisors]
+      exact ⟨(𝔄              _).trans (Nat.gcd_dvd_right _ _), hP0⟩
     · intro a ha b hb hab
       by_contra hne'
       have hcab : Nat.Coprime a b := hApw ha.1 hb.1 hne'
       have hpr : (Nat.gcd a (∏ m ∈ F, m)).minFac.Prime := Nat.minFac_prime ha.2
       have h1 : (Nat.gcd a (∏ m ∈ F, m)).minFac ∣ a :=
-        (Nat.minFac_dvd _).trans (Nat.gcd_dvd_left _ _)
+        (𝔄              _).trans (𝔧                _ _)
       have h2 : (Nat.gcd a (∏ m ∈ F, m)).minFac ∣ b := by
         rw [show (Nat.gcd a (∏ m ∈ F, m)).minFac = (Nat.gcd b (∏ m ∈ F, m)).minFac from hab]
-        exact (Nat.minFac_dvd _).trans (Nat.gcd_dvd_left _ _)
-      have h3 := Nat.dvd_gcd h1 h2
-      rw [Nat.Coprime.gcd_eq_one hcab] at h3
+        exact (𝔄              _).trans (𝔧                _ _)
+      have h3 := 𝔙           h1 h2
+      rw [𝒷                      hcab] at h3
       exact hpr.one_lt.ne' (Nat.dvd_one.mp h3)
   obtain ⟨n, ⟨hnA, hnF⟩, hnbad⟩ := ((hAinf.diff F.finite_toSet).diff hbad).nonempty
   refine ⟨n, by simpa using hnF, hArep n hnA, fun m hm => ?_⟩
   have hcp : Nat.Coprime n (∏ m ∈ F, m) := by
     by_contra h
     exact hnbad ⟨hnA, h⟩
-  exact Nat.Coprime.coprime_dvd_right (Finset.dvd_prod_of_mem (fun m => m) hm) hcp
+  exact 𝒻                             (𝕒                      (fun m => m) hm) hcp

@@ -3519,3 +3519,5 @@ theorem OMA.solution : type_of% @OMA.S_mo_334159.main := by
   filter_upwards [hprob_pos] with X hpos
   simp only [Pi.div_apply]
   exact div_div_div_cancel_right₀ hpos.ne' _ _
+
+-- checker infrastructure retry marker; removed in the next commit

@@ -17,6 +17,23 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+open Algebra renaming smul_def → 𝒰,IsSeparable → 𝖉
+open Algebra.IsIntegral renaming isIntegral → 𝔄
+open Filter renaming atTop → 𝓛,tendsto_id → ę,tendsto_atBot → Ě,eventually_ge_atTop → ě
+open Finset renaming sum_congr → 𝒜,univ → 𝒪,mem_insert_self → 𝒬,mem_univ → 𝒯,mem_insert_of_mem → 𝒱,mem_insert → 𝒴,mul_sum → 𝒵,mem_image_of_mem → 𝒷,prod_ne_zero_iff → 𝒽,mem_image → 𝒾,mem_filter → 𝓂,induction_on → 𝓃,mem_erase → 𝓆,subset_insert → 𝓉,sum_insert → 𝓊,sum_add_distrib → 𝓏,sum_mul → 𝓐,sum_attach → 𝓓,sum_fiberwise_of_maps_to → 𝓘,mem_antidiagonal → 𝓚,prod_insert → 𝓜,mem_Icc → 𝓫,prod_congr → 𝓬,dvd_prod_of_mem → 𝓭,Icc → 𝓯,mem_singleton_self → 𝓸,coe_subset → 𝓺,card_erase_of_mem → 𝓻,prod_pos → 𝔃,card_insert_le → 𝔅,mem_singleton → 𝔈,add_sum_erase → 𝔉,sum_ite_eq' → 𝔐,union_subset_union_right → 𝔔,sum_image → 𝔗,card_image_of_injective → 𝔚,sum_comm → 𝔟,smul_sum → 𝔡,analyticOnNhd_fun_sum → 𝔤,mem_coe → 𝔦,le_sup → 𝔨,sum_sub_distrib → 𝔭,mul_prod_erase → 𝔱,sum_eq_zero → 𝔶,sum_subset → 𝔾,card_pos → 𝕏,card_fin → 𝕐,sup_le → 𝖛,sum_singleton → 𝖜,sum_neg_distrib → 𝖝,sum_nbij' → 𝖞,sum_filter → 𝖟,sum_equiv → Ā,sum_eq_single → ā,sum_div → Ă,sum_const_zero → ă,sum_bij → Ą,sum_apply → ą,subset_univ → Ć,prod_mul_distrib → ć,prod_eq_zero → Ĉ,notMem_erase → ĉ,notMem_empty → Ċ,mem_union_right → ċ,mem_range → Č,mem_of_mem_erase → č,mem_attach → Ď,mem_Ioi → ď,insert_erase → Đ,exists_mem_eq_sup → đ,erase_subset → Ē,erase_insert_of_ne → ē,erase_insert → Ĕ,countable_toSet → ĕ,card_le_card → Ė,card_image_le → ė,antidiagonal → Ę
+open Fintype renaming linearIndependent_iff → 𝒩,card_fin → 𝔹,prod_option → 𝖇,card_coe → 𝖈
+open Function renaming Injective → 𝓅,Surjective → 𝔇,support → 𝖅,mem_support → 𝖆
+open Int renaming ofNat_eq_natCast → 𝓀,cast_natCast → 𝔂,negSucc → 𝔎,cast_negSucc → 𝔥,natCast_nonneg → 𝕎
+open Matrix renaming trace → 𝒶,det → 𝒹,of_apply → 𝓲,mul_apply → 𝓼,transpose → 𝔖,adjugate → 𝔞,updateRow_self → 𝔯,trace_mul_comm → 𝔰,trace_smul → 𝔷,smul_apply → 𝔸,of → 𝕀,trace_sub → 𝕁,trace_add → 𝕂,sum_apply → 𝕃,one_apply → 𝕄,mul_assoc → 𝕆,map_apply → 𝕊,det_apply → 𝕌,det_one → 𝕓,mulVec → 𝕖,diag → 𝕛,vandermonde_apply → 𝖊,vandermonde → 𝖋,updateRow_ne → 𝖌,transpose_apply → 𝖍,smul_mul → 𝖎,one_mulVec → 𝖏,nonsing_inv_mul → 𝖐,mul_one → 𝖑,mulVec_zero → 𝖒,mulVec_mulVec → 𝖓,inv_eq_left_inv → 𝖔,inv_def → 𝖕,det_vandermonde → 𝖖,det_transpose → 𝖗,det_smul → 𝖘,det_mul → 𝖙,adjugate_apply → 𝖚
+open MvPolynomial renaming aeval → 𝒢,optionEquivLeft → 𝒦,rename → 𝒸,induction_on → 𝓁,optionEquivLeft_X_some → 𝓋,optionEquivLeft_X_none → 𝓌,optionEquivLeft_C → 𝓔,X → 𝓢,aeval_rename → 𝓧,monomial → 𝓪,mem_support_iff → 𝓮,coeff_monomial → 𝓰,coeff_zero → 𝓶,aeval_X → 𝓾,rename_injective → 𝔏,C → 𝔒,totalDegree → 𝔘,monomial_eq → 𝔙,totalDegree_eq_zero_iff_eq_C → 𝕟,support_rename_of_injective → 𝕠,support_nonempty → 𝕡,rename_rename → 𝕢,rename_id → 𝕣,rename_X → 𝕤,induction_on' → 𝕥,coeff_sum → 𝕧,coeff_rename_mapDomain → 𝕨,coeff_add → 𝕩,aeval_monomial → 𝕪,aeval_def → 𝕫,aeval_C → 𝕬
+open Nat renaming cast_ne_zero → 𝒻,add_sub_cancel → 𝓒,factorial_ne_zero → 𝓩,sub_add_cancel → 𝓹,find_spec → 𝔮,find_min → 𝔲,cast_one → 𝔳,cast_mul → 𝔴,cast_add → 𝔵,succ_ne_zero → 𝕕,find → 𝕘
+open Polynomial renaming aeval → 𝒥,X → 𝒲,C → 𝒳,X_sub_C_ne_zero → 𝒿,aeval_X → 𝓍,aeval_C → 𝓎,coeff_zero → 𝓠,monomial → 𝓱,coeff_C → 𝓳,coeff_monomial → 𝓴,derivative → 𝓽,coeff_mul → 𝓿,coeff_add → 𝔀,aeval_def → 𝔁,natDegree_derivative_lt → 𝔊,C_mul_X_pow_eq_monomial → 𝔍,natDegree_le_of_dvd → 𝔑,coeff_derivative → 𝔓,derivative_add → 𝔛,aeval_monomial → 𝔜,induction_on' → 𝔣,coeff_map → 𝔩,map_mul → 𝔫,map_add → 𝔬,trailingCoeff_nonzero_iff_nonzero → 𝕭,support_nonempty → 𝕮,sum_def → 𝕯,notMem_support_iff → 𝕰,natTrailingDegree_X_pow → 𝕱,mem_support_iff → 𝕲,map_ne_zero → 𝕳,leadingCoeff_ne_zero → 𝕴,finset_sum_coeff → 𝕵,finsetSum_coeff → 𝕶,ext → 𝕷,derivative_mul → 𝕸,derivative_monomial → 𝕹,derivative_C → 𝕺,coeff_sub → 𝕻,coeff_mul_X → 𝕼,coeff_eq_zero_of_lt_natTrailingDegree → 𝕽,coeff_X_pow_mul' → 𝕾,coeff_X_pow → 𝕿,coeff_X → 𝖀,X_pow_dvd_iff → 𝖁,X_ne_zero → 𝖂,C_mul → 𝖃
+open Polynomial.coeToPowerSeries renaming ringHom → 𝓙,ringHom_apply → 𝔪
+open Rat renaming smul_def → 𝓥,cast_def → 𝕝
+open Real renaming exp → 𝒞,norm_eq_abs → 𝓇,dist_eq → 𝓈,exp_pos → 𝓖,exp_add → 𝓗,contDiff_exp → 𝓨,continuous_exp → 𝓵,exp_nat_mul → 𝕒,exp_zero → 𝕙,tendsto_exp_atBot → Ğ,exp_sum → ğ,exp_sub → Ġ,exp_neg → ġ,exp_le_exp → Ģ
+open Set renaming mem_univ → 𝓣,univ → 𝓦,range → 𝓷,not_nonempty_iff_eq_empty → 𝔧,sdiff_eq_empty → 𝕍,finite_range → 𝕔,mem_biUnion → 𝕗
+open Set.Countable renaming biUnion → 𝔢
+
 
 namespace MO145533Proof
 
@@ -40,28 +57,28 @@ lemma laurent_exists_lower_bound (f : LaurentSeries K) :
 /-- Clean Finset.Icc formula for multiplication coefficient of LaurentSeries. -/
 lemma laurent_coeff_mul_Icc (f g : LaurentSeries K) (n : ℤ)
     {N₁ N₂ : ℤ} (h₁ : ∀ k < N₁, f.coeff k = 0) (h₂ : ∀ k < N₂, g.coeff k = 0) :
-    (f * g).coeff n = ∑ i ∈ Finset.Icc N₁ (n - N₂), f.coeff i * g.coeff (n - i) := by
+    (f * g).coeff n = ∑ i ∈ 𝓯          N₁ (n - N₂), f.coeff i * g.coeff (n - i) := by
   rw [HahnSeries.coeff_mul]
-  set S := Finset.antidiagonal f.isPWO_support g.isPWO_support n
+  set S := Ę                   f.isPWO_support g.isPWO_support n
   have hmap : ∑ x ∈ S, f.coeff x.1 * g.coeff x.2 =
       ∑ i ∈ S.image Prod.fst, f.coeff i * g.coeff (n - i) := by
-    rw [Finset.sum_image]
-    · refine Finset.sum_congr rfl fun x hx => ?_
-      have hsum : x.1 + x.2 = n := (Finset.mem_antidiagonal.mp hx).2.2
+    rw [𝔗               ]
+    · refine 𝒜                rfl fun x hx => ?_
+      have hsum : x.1 + x.2 = n := (𝓚.mp                       hx).2.2
       have hx2 : x.2 = n - x.1 := by omega
       rw [hx2]
     · intro x hx y hy hxy
-      have hxsum : x.1 + x.2 = n := (Finset.mem_antidiagonal.mp hx).2.2
-      have hysum : y.1 + y.2 = n := (Finset.mem_antidiagonal.mp hy).2.2
+      have hxsum : x.1 + x.2 = n := (𝓚.mp                       hx).2.2
+      have hysum : y.1 + y.2 = n := (𝓚.mp                       hy).2.2
       ext
       · exact hxy
       · omega
   rw [hmap]
-  refine Finset.sum_subset ?_ ?_
+  refine 𝔾                 ?_ ?_
   · intro i hi
-    rcases Finset.mem_image.mp hi with ⟨⟨a, b⟩, hab, rfl⟩
-    have hab' := Finset.mem_antidiagonal.mp hab
-    simp only [Finset.mem_Icc]
+    rcases 𝒾.mp                hi with ⟨⟨a, b⟩, hab, rfl⟩
+    have hab' := 𝓚.mp                       hab
+    simp only [𝓫             ]
     have ha : N₁ ≤ a := by by_contra hlt; exact hab'.1 (h₁ a (by omega))
     have hb : N₂ ≤ b := by by_contra hlt; exact hab'.2.1 (h₂ b (by omega))
     omega
@@ -72,18 +89,18 @@ lemma laurent_coeff_mul_Icc (f g : LaurentSeries K) (n : ℤ)
       · simp [hgi]
       · exfalso
         apply hni
-        refine Finset.mem_image.mpr ⟨(i, n - i), ?_, rfl⟩
-        rw [Finset.mem_antidiagonal]
+        refine 𝒾.mpr                ⟨(i, n - i), ?_, rfl⟩
+        rw [𝓚                      ]
         exact ⟨hfi, hgi, by omega⟩
 
 /-- Formal termwise derivative on LaurentSeries K. -/
 noncomputable def laurentDeriv (f : LaurentSeries K) : LaurentSeries K where
   coeff n := ((n + 1 : ℤ) : K) * f.coeff (n + 1)
   isPWO_support' := by
-    have hsub : Function.support (fun n : ℤ => ((n + 1 : ℤ) : K) * f.coeff (n + 1)) ⊆
+    have hsub : 𝖅                (fun n : ℤ => ((n + 1 : ℤ) : K) * f.coeff (n + 1)) ⊆
         (fun m : ℤ => m - 1) '' f.support := by
       intro n hn
-      simp only [Function.mem_support, ne_eq, mul_eq_zero, not_or] at hn
+      simp only [𝖆                   , ne_eq, mul_eq_zero, not_or] at hn
       refine ⟨n + 1, hn.2, ?_⟩
       dsimp only
       omega
@@ -138,30 +155,30 @@ lemma laurentDeriv_mul (f g : LaurentSeries K) :
   rw [laurent_coeff_mul_Icc f g (n + 1) h₁ h₂]
   rw [laurent_coeff_mul_Icc (laurentDeriv f) g n h₁' h₂]
   rw [laurent_coeff_mul_Icc f (laurentDeriv g) n h₁ h₂']
-  rw [Finset.mul_sum]
-  have hsplit : (∑ i ∈ Finset.Icc N₁ (n + 1 - N₂),
+  rw [𝒵             ]
+  have hsplit : (∑ i ∈ 𝓯          N₁ (n + 1 - N₂),
       ((n + 1 : ℤ) : K) * (f.coeff i * g.coeff (n + 1 - i))) =
-      (∑ i ∈ Finset.Icc N₁ (n + 1 - N₂),
+      (∑ i ∈ 𝓯          N₁ (n + 1 - N₂),
         ((i : ℤ) : K) * f.coeff i * g.coeff (n + 1 - i)) +
-      (∑ i ∈ Finset.Icc N₁ (n + 1 - N₂),
+      (∑ i ∈ 𝓯          N₁ (n + 1 - N₂),
         f.coeff i * (((n + 1 - i : ℤ) : K) * g.coeff (n + 1 - i))) := by
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← 𝓏                     ]
+    refine 𝒜                rfl fun i _ => ?_
     have hcast : ((n + 1 : ℤ) : K) = (i : K) + ((n + 1 - i : ℤ) : K) := by
       push_cast; ring
     rw [hcast]; ring
   rw [hsplit]
   congr 1
-  · refine Finset.sum_nbij' (fun i => i - 1) (fun j => j + 1) ?_ ?_ ?_ ?_ ?_
-    · intro i hi; simp only [Finset.mem_Icc] at hi ⊢; omega
-    · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
+  · refine 𝖞                (fun i => i - 1) (fun j => j + 1) ?_ ?_ ?_ ?_ ?_
+    · intro i hi; simp only [𝓫             ] at hi ⊢; omega
+    · intro j hj; simp only [𝓫             ] at hj ⊢; omega
     · intro i _; omega
     · intro j _; omega
     · intro i _
       simp only [laurentDeriv_coeff, sub_add_cancel]
       have : n - (i - 1) = n + 1 - i := by omega
       rw [this]
-  · refine Finset.sum_congr (by ext i; simp only [Finset.mem_Icc]; omega) fun i _ => ?_
+  · refine 𝒜                (by ext i; simp only [𝓫             ]; omega) fun i _ => ?_
     simp only [laurentDeriv_coeff]
     have : n - i + 1 = n + 1 - i := by omega
     rw [this]
@@ -195,27 +212,27 @@ lemma laurentDeriv_pow (f : LaurentSeries K) (n : ℕ) :
     cases k with
     | zero => simp
     | succ m =>
-      simp only [Nat.add_sub_cancel, pow_succ, Nat.cast_add, Nat.cast_one, map_add, map_one]
+      simp only [𝓒                 , pow_succ, 𝔵           , 𝔳           , map_add, map_one]
       ring
 
 lemma laurentDeriv_zpow {f : LaurentSeries K} (hf : f ≠ 0) (n : ℤ) :
     laurentDeriv (f ^ n) / f ^ n = HahnSeries.C (n : K) * (laurentDeriv f / f) := by
   cases n with
   | ofNat k =>
-    simp only [Int.ofNat_eq_natCast, zpow_natCast, Int.cast_natCast]
+    simp only [𝓀                   , zpow_natCast, 𝔂               ]
     cases k with
     | zero => simp [laurentDeriv_one]
     | succ m =>
       rw [laurentDeriv_pow]
-      simp only [Nat.add_sub_cancel]
+      simp only [𝓒                 ]
       have hne : f ^ (m + 1) ≠ 0 := pow_ne_zero _ hf
       field_simp [hf, hne]
       rw [pow_succ]
       ring
   | negSucc k =>
-    simp only [zpow_negSucc, Int.cast_negSucc]
+    simp only [zpow_negSucc, 𝔥               ]
     rw [laurentDeriv_inv (pow_ne_zero _ hf), laurentDeriv_pow]
-    simp only [Nat.add_sub_cancel]
+    simp only [𝓒                 ]
     have hne : f ^ (k + 1) ≠ 0 := pow_ne_zero _ hf
     have hCneg : (HahnSeries.C (-((k + 1 : ℕ) : K)) : LaurentSeries K) =
         -HahnSeries.C ((k + 1 : ℕ) : K) := by
@@ -252,12 +269,12 @@ lemma laurent_ofPowerSeries_coeff (p : PowerSeries K) (n : ℤ) :
   | ofNat k =>
     simp [HahnSeries.ofPowerSeries_apply_coeff]
   | negSucc k =>
-    have hlt : ¬ (0 : ℤ) ≤ Int.negSucc k := by omega
+    have hlt : ¬ (0 : ℤ) ≤ 𝔎           k := by omega
     rw [if_neg hlt]
-    change (HahnSeries.embDomain _ _).coeff (Int.negSucc k) = 0
+    change (HahnSeries.embDomain _ _).coeff (𝔎           k) = 0
     apply HahnSeries.embDomain_of_notMem_range
     rintro ⟨m, hm⟩
-    have : (0 : ℤ) ≤ (m : ℤ) := Int.natCast_nonneg m
+    have : (0 : ℤ) ≤ (m : ℤ) := 𝕎                  m
     exact hlt (hm ▸ this)
 
 lemma laurentDeriv_ofPowerSeries (p : PowerSeries K) :
@@ -282,7 +299,7 @@ lemma laurentDeriv_ofPowerSeries (p : PowerSeries K) :
 
 /-- Embedding of Polynomial K into LaurentSeries K via PowerSeries K. -/
 noncomputable def polyToLaurent : Polynomial K →+* LaurentSeries K :=
-  (HahnSeries.ofPowerSeries ℤ K).comp (Polynomial.coeToPowerSeries.ringHom (R := K))
+  (HahnSeries.ofPowerSeries ℤ K).comp (𝓙                                   (R := K))
 
 lemma polyToLaurent_coeff_nat (p : Polynomial K) (k : ℕ) :
     (polyToLaurent p).coeff (k : ℤ) = p.coeff k := by
@@ -292,18 +309,18 @@ lemma polyToLaurent_coeff_neg (p : Polynomial K) {n : ℤ} (hn : n < 0) :
     (polyToLaurent p).coeff n = 0 := by
   simp [polyToLaurent, laurent_ofPowerSeries_coeff, show ¬ (0 : ℤ) ≤ n by omega]
 
-lemma polyToLaurent_injective : Function.Injective (polyToLaurent (K := K)) := by
+lemma polyToLaurent_injective : 𝓅                  (polyToLaurent (K := K)) := by
   intro p q hpq
   ext k
   have h := congr_arg (fun s : LaurentSeries K => s.coeff (k : ℤ)) hpq
   simpa [polyToLaurent_coeff_nat] using h
 
 lemma polyToLaurent_X :
-    polyToLaurent (Polynomial.X : Polynomial K) = HahnSeries.single 1 1 := by
+    polyToLaurent (𝒲            : Polynomial K) = HahnSeries.single 1 1 := by
   ext n
   cases n with
   | ofNat k =>
-    rw [Int.ofNat_eq_natCast, polyToLaurent_coeff_nat, Polynomial.coeff_X, HahnSeries.coeff_single]
+    rw [𝓀                   , polyToLaurent_coeff_nat, 𝖀                 , HahnSeries.coeff_single]
     by_cases hk : k = 1
     · subst hk; simp
     · rw [if_neg (Ne.symm hk), if_neg (by omega)]
@@ -311,11 +328,11 @@ lemma polyToLaurent_X :
     rw [polyToLaurent_coeff_neg _ (by omega), HahnSeries.coeff_single, if_neg (by omega)]
 
 lemma polyToLaurent_C (c : K) :
-    polyToLaurent (Polynomial.C c : Polynomial K) = HahnSeries.C c := by
+    polyToLaurent (𝒳            c : Polynomial K) = HahnSeries.C c := by
   ext n
   cases n with
   | ofNat k =>
-    rw [Int.ofNat_eq_natCast, polyToLaurent_coeff_nat, Polynomial.coeff_C, HahnSeries.C_apply,
+    rw [𝓀                   , polyToLaurent_coeff_nat, 𝓳                 , HahnSeries.C_apply,
       HahnSeries.coeff_single]
     by_cases hk : k = 0
     · subst hk; simp
@@ -325,11 +342,11 @@ lemma polyToLaurent_C (c : K) :
       if_neg (by omega)]
 
 lemma laurentDeriv_polyToLaurent (p : Polynomial K) :
-    laurentDeriv (polyToLaurent p) = polyToLaurent (Polynomial.derivative p) := by
+    laurentDeriv (polyToLaurent p) = polyToLaurent (𝓽                     p) := by
   simp only [polyToLaurent, RingHom.comp_apply, laurentDeriv_ofPowerSeries]
   congr 1
   ext k
-  simp [PowerSeries.coeff_derivative, Polynomial.coeff_derivative]
+  simp [PowerSeries.coeff_derivative, 𝔓                          ]
 
 /-- Embedding of RatFunc K into LaurentSeries K. -/
 noncomputable def ratFuncToLaurent : RatFunc K →+* LaurentSeries K :=
@@ -344,28 +361,28 @@ lemma poly_logDeriv_coeff_neg_one (p : Polynomial K) (hp : p ≠ 0) :
     (laurentDeriv (polyToLaurent p) / polyToLaurent p).coeff (-1) =
       (p.natTrailingDegree : K) := by
   set m := p.natTrailingDegree
-  obtain ⟨q, hq_eq⟩ : Polynomial.X ^ m ∣ p := Polynomial.X_pow_dvd_iff.mpr (fun d hd =>
-    Polynomial.coeff_eq_zero_of_lt_natTrailingDegree hd)
+  obtain ⟨q, hq_eq⟩ : 𝒲            ^ m ∣ p := 𝖁.mpr                        (fun d hd =>
+    𝕽                                                hd)
   have hq0 : q.coeff 0 ≠ 0 := by
-    have hm : p.coeff m ≠ 0 := Polynomial.trailingCoeff_nonzero_iff_nonzero.mpr hp
+    have hm : p.coeff m ≠ 0 := 𝕭.mpr                                            hp
     rw [hq_eq] at hm
-    simpa [Polynomial.coeff_X_pow_mul'] using hm
+    simpa [𝕾                          ] using hm
   have hq_ne : q ≠ 0 := fun h => hq0 (by simp [h])
-  have hX_ne : (polyToLaurent (Polynomial.X : Polynomial K)) ≠ 0 := by
+  have hX_ne : (polyToLaurent (𝒲            : Polynomial K)) ≠ 0 := by
     rw [polyToLaurent_X]; exact HahnSeries.single_ne_zero one_ne_zero
-  have hXm_ne : (polyToLaurent (Polynomial.X ^ m : Polynomial K)) ≠ 0 := by
+  have hXm_ne : (polyToLaurent (𝒲            ^ m : Polynomial K)) ≠ 0 := by
     rw [map_pow]; exact pow_ne_zero m hX_ne
   have hqL_ne : polyToLaurent q ≠ 0 := fun h => hq_ne (polyToLaurent_injective (by simpa using h))
   have hsplit : laurentDeriv (polyToLaurent p) / polyToLaurent p =
-      laurentDeriv (polyToLaurent (Polynomial.X ^ m)) / polyToLaurent (Polynomial.X ^ m) +
+      laurentDeriv (polyToLaurent (𝒲            ^ m)) / polyToLaurent (𝒲            ^ m) +
       laurentDeriv (polyToLaurent q) / polyToLaurent q := by
     rw [hq_eq, map_mul, laurentDeriv_mul]
     field_simp [hXm_ne, hqL_ne]
   rw [hsplit, HahnSeries.coeff_add]
-  have h1 : (laurentDeriv (polyToLaurent (Polynomial.X ^ m)) /
-      polyToLaurent (Polynomial.X ^ m)).coeff (-1) = (m : K) := by
+  have h1 : (laurentDeriv (polyToLaurent (𝒲            ^ m)) /
+      polyToLaurent (𝒲            ^ m)).coeff (-1) = (m : K) := by
     rw [map_pow, ← zpow_natCast, laurentDeriv_zpow hX_ne (m : ℤ)]
-    simp only [Int.cast_natCast, polyToLaurent_X]
+    simp only [𝔂               , polyToLaurent_X]
     have hX1 : laurentDeriv (HahnSeries.single (1 : ℤ) (1 : K)) = 1 := by
       ext n
       rw [laurentDeriv_coeff, HahnSeries.coeff_single, HahnSeries.coeff_one]
@@ -380,10 +397,10 @@ lemma poly_logDeriv_coeff_neg_one (p : Polynomial K) (hp : p ≠ 0) :
       rw [HahnSeries.single_mul_single]; simp
     rw [hinv, laurent_C_mul_coeff, HahnSeries.coeff_single_same, mul_one]
   have h2 : (laurentDeriv (polyToLaurent q) / polyToLaurent q).coeff (-1) = 0 := by
-    have hunit : IsUnit (Polynomial.coeToPowerSeries.ringHom (R := K) q) := by
+    have hunit : IsUnit (𝓙                                   (R := K) q) := by
       rw [PowerSeries.isUnit_iff_constantCoeff]
-      have hcc : PowerSeries.constantCoeff (Polynomial.coeToPowerSeries.ringHom (R := K) q) = q.coeff 0 := by
-        simp [Polynomial.coeToPowerSeries.ringHom_apply]
+      have hcc : PowerSeries.constantCoeff (𝓙                                   (R := K) q) = q.coeff 0 := by
+        simp [𝔪                                        ]
       rw [hcc]
       exact isUnit_iff_ne_zero.mpr hq0
     obtain ⟨u, hu⟩ := hunit
@@ -398,10 +415,10 @@ lemma poly_logDeriv_coeff_neg_one (p : Polynomial K) (hp : p ≠ 0) :
 
 /-- Derivative on RatFunc K via num/denom quotient rule. -/
 noncomputable def ratFuncDeriv (r : RatFunc K) : RatFunc K :=
-  (algebraMap (Polynomial K) (RatFunc K) (Polynomial.derivative r.num) *
+  (algebraMap (Polynomial K) (RatFunc K) (𝓽                     r.num) *
       algebraMap (Polynomial K) (RatFunc K) r.denom -
     algebraMap (Polynomial K) (RatFunc K) r.num *
-      algebraMap (Polynomial K) (RatFunc K) (Polynomial.derivative r.denom)) /
+      algebraMap (Polynomial K) (RatFunc K) (𝓽                     r.denom)) /
     (algebraMap (Polynomial K) (RatFunc K) r.denom) ^ 2
 
 lemma ratFuncToLaurent_deriv (r : RatFunc K) :
@@ -424,10 +441,10 @@ noncomputable def ratFuncDerivation (K : Type*) [Field K] :
     simp [ratFuncToLaurent_deriv, laurentDeriv_add]
   map_smul' c a := by
     apply (ratFuncToLaurent (K := K)).injective
-    simp only [RingHom.id_apply, Algebra.smul_def, map_mul, ratFuncToLaurent_deriv]
+    simp only [RingHom.id_apply, 𝒰               , map_mul, ratFuncToLaurent_deriv]
     have hc : ratFuncToLaurent (algebraMap K (RatFunc K) c) = HahnSeries.C c := by
       have : algebraMap K (RatFunc K) c =
-          algebraMap (Polynomial K) (RatFunc K) (Polynomial.C c) := rfl
+          algebraMap (Polynomial K) (RatFunc K) (𝒳            c) := rfl
       rw [this, ratFuncToLaurent_algebraMap, polyToLaurent_C]
     rw [hc, laurentDeriv_smul]
   leibniz' a b := by
@@ -470,11 +487,11 @@ lemma ratFunc_X_pow_logDeriv_coeff_neg_one (d : ℕ) :
     (ratFuncToLaurent (ratFuncDeriv (RatFunc.X ^ d) / (RatFunc.X ^ d : RatFunc K))).coeff (-1) =
       (d : K) := by
   have hX : (RatFunc.X : RatFunc K) ^ d =
-      algebraMap (Polynomial K) (RatFunc K) (Polynomial.X ^ d) := by
+      algebraMap (Polynomial K) (RatFunc K) (𝒲            ^ d) := by
     rw [map_pow, RatFunc.algebraMap_X]
   rw [map_div₀, ratFuncToLaurent_deriv, hX, ratFuncToLaurent_algebraMap]
-  have hne : (Polynomial.X ^ d : Polynomial K) ≠ 0 := pow_ne_zero d Polynomial.X_ne_zero
-  rw [poly_logDeriv_coeff_neg_one _ hne, Polynomial.natTrailingDegree_X_pow]
+  have hne : (𝒲            ^ d : Polynomial K) ≠ 0 := pow_ne_zero d 𝖂                   
+  rw [poly_logDeriv_coeff_neg_one _ hne, 𝕱                                 ]
 
 end LaurentDeriv
 
@@ -493,87 +510,87 @@ def matDeriv {R : Type*} [CommRing R] [Algebra R F] (D : Derivation R F F)
 lemma derivation_prod {R ι : Type*} [DecidableEq ι] [CommRing R] [Algebra R F]
     (D : Derivation R F F) (s : Finset ι) (f : ι → F) :
     D (∏ i ∈ s, f i) = ∑ i ∈ s, (∏ j ∈ s.erase i, f j) * D (f i) := by
-  induction s using Finset.induction_on with
+  induction s using 𝓃                   with
   | empty => simp
   | insert a s ha ih =>
-    rw [Finset.prod_insert ha, D.leibniz, ih, Finset.sum_insert ha, Finset.erase_insert ha]
-    simp only [smul_eq_mul, Finset.mul_sum]
+    rw [𝓜                  ha, D.leibniz, ih, 𝓊                 ha, Ĕ                   ha]
+    simp only [smul_eq_mul, 𝒵             ]
     rw [add_comm]
     congr 1
-    · refine Finset.sum_congr rfl fun i hi => ?_
+    · refine 𝒜                rfl fun i hi => ?_
       have hne : i ≠ a := fun h => ha (h ▸ hi)
-      have hnot : a ∉ s.erase i := fun h => ha (Finset.mem_of_mem_erase h)
-      rw [Finset.erase_insert_of_ne hne.symm, Finset.prod_insert hnot]
+      have hnot : a ∉ s.erase i := fun h => ha (č                       h)
+      rw [ē                         hne.symm, 𝓜                  hnot]
       ring
 
 /-- Jacobi's formula: D (det A) = trace (adjugate A * D A) for any derivation D. -/
 lemma derivation_det {R : Type*} [CommRing R] [Algebra R F] (D : Derivation R F F)
     (A : Matrix (Fin n) (Fin n) F) :
-    D (Matrix.det A) = Matrix.trace (Matrix.adjugate A * matDeriv D A) := by
-  rw [Matrix.det_apply, map_sum]
+    D (𝒹          A) = 𝒶            (𝔞               A * matDeriv D A) := by
+  rw [𝕌               , map_sum]
   have hterm : ∀ σ : Equiv.Perm (Fin n),
       D ((Equiv.Perm.sign σ : ℤˣ) • ∏ i : Fin n, A (σ i) i) =
       ∑ k : Fin n, D (A (σ k) k) *
-        ((Equiv.Perm.sign σ : ℤˣ) • ∏ j ∈ Finset.univ.erase k, A (σ j) j) := by
+        ((Equiv.Perm.sign σ : ℤˣ) • ∏ j ∈ 𝒪.erase           k, A (σ j) j) := by
     intro σ
-    rw [Units.smul_def, map_zsmul, derivation_prod, Finset.smul_sum]
-    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [Units.smul_def, map_zsmul, derivation_prod, 𝔡              ]
+    refine 𝒜                rfl fun k _ => ?_
     rw [Units.smul_def, zsmul_eq_mul, zsmul_eq_mul]
     ring
   simp_rw [hterm]
-  rw [Finset.sum_comm]
+  rw [𝔟              ]
   change ∑ k : Fin n, ∑ σ : Equiv.Perm (Fin n),
-      D (A (σ k) k) * ((Equiv.Perm.sign σ : ℤˣ) • ∏ j ∈ Finset.univ.erase k, A (σ j) j) =
-    ∑ k : Fin n, (Matrix.adjugate A * matDeriv D A) k k
-  simp_rw [Matrix.mul_apply, matDeriv, Matrix.map_apply]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [← Finset.sum_fiberwise_of_maps_to (g := fun σ : Equiv.Perm (Fin n) => σ k)
-    (t := Finset.univ) (fun _ _ => Finset.mem_univ _)]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Matrix.adjugate_apply, Matrix.det_apply]
+      D (A (σ k) k) * ((Equiv.Perm.sign σ : ℤˣ) • ∏ j ∈ 𝒪.erase           k, A (σ j) j) =
+    ∑ k : Fin n, (𝔞               A * matDeriv D A) k k
+  simp_rw [𝓼               , matDeriv, 𝕊               ]
+  refine 𝒜                rfl fun k _ => ?_
+  rw [← 𝓘                               (g := fun σ : Equiv.Perm (Fin n) => σ k)
+    (t := 𝒪          ) (fun _ _ => 𝒯               _)]
+  refine 𝒜                rfl fun i _ => ?_
+  rw [𝖚                    , 𝕌               ]
   have hupd : ∀ σ : Equiv.Perm (Fin n),
       (∏ j : Fin n, A.updateRow i (Pi.single k (1 : F)) (σ j) j) =
-      if σ k = i then ∏ j ∈ Finset.univ.erase k, A (σ j) j else 0 := by
+      if σ k = i then ∏ j ∈ 𝒪.erase           k, A (σ j) j else 0 := by
     intro σ
-    rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ k)]
+    rw [← 𝔱                     𝒪           _ (𝒯               k)]
     by_cases hσ : σ k = i
-    · rw [if_pos hσ, hσ, Matrix.updateRow_self, Pi.single_eq_same, one_mul]
-      refine Finset.prod_congr rfl fun j hj => ?_
+    · rw [if_pos hσ, hσ, 𝔯                    , Pi.single_eq_same, one_mul]
+      refine 𝓬                 rfl fun j hj => ?_
       have hne : σ j ≠ i := by
-        intro h; exact (Finset.mem_erase.mp hj).1 (σ.injective (h.trans hσ.symm))
-      rw [Matrix.updateRow_ne hne]
+        intro h; exact (𝓆.mp                hj).1 (σ.injective (h.trans hσ.symm))
+      rw [𝖌                   hne]
     · rw [if_neg hσ]
-      have hex : ∃ j₀ ∈ Finset.univ.erase k, σ j₀ = i := by
-        refine ⟨σ.symm i, Finset.mem_erase.mpr ⟨?_, Finset.mem_univ _⟩, σ.apply_symm_apply i⟩
+      have hex : ∃ j₀ ∈ 𝒪.erase           k, σ j₀ = i := by
+        refine ⟨σ.symm i, 𝓆.mpr                ⟨?_, 𝒯               _⟩, σ.apply_symm_apply i⟩
         intro h; exact hσ (by rw [← h, σ.apply_symm_apply])
       rcases hex with ⟨j₀, hj₀, hσj₀⟩
       have hzero : A.updateRow i (Pi.single k (1 : F)) (σ j₀) j₀ = 0 := by
-        rw [hσj₀, Matrix.updateRow_self, Pi.single_eq_of_ne (Finset.mem_erase.mp hj₀).1]
-      have hprod0 : ∏ x ∈ Finset.univ.erase k, A.updateRow i (Pi.single k (1 : F)) (σ x) x = 0 :=
-        Finset.prod_eq_zero hj₀ hzero
+        rw [hσj₀, 𝔯                    , Pi.single_eq_of_ne (𝓆.mp                hj₀).1]
+      have hprod0 : ∏ x ∈ 𝒪.erase           k, A.updateRow i (Pi.single k (1 : F)) (σ x) x = 0 :=
+        Ĉ                   hj₀ hzero
       rw [hprod0, mul_zero]
   simp_rw [hupd]
-  rw [Finset.sum_mul]
+  rw [𝓐             ]
   have hfilt : ∑ σ : Equiv.Perm (Fin n),
-      ((Equiv.Perm.sign σ : ℤˣ) • (if σ k = i then ∏ j ∈ Finset.univ.erase k, A (σ j) j else 0)) *
+      ((Equiv.Perm.sign σ : ℤˣ) • (if σ k = i then ∏ j ∈ 𝒪.erase           k, A (σ j) j else 0)) *
         D (A i k) =
-      ∑ σ ∈ Finset.univ.filter (fun σ : Equiv.Perm (Fin n) => σ k = i),
-        ((Equiv.Perm.sign σ : ℤˣ) • ∏ j ∈ Finset.univ.erase k, A (σ j) j) * D (A i k) := by
-    rw [Finset.sum_filter]
-    refine Finset.sum_congr rfl fun σ _ => ?_
+      ∑ σ ∈ 𝒪.filter           (fun σ : Equiv.Perm (Fin n) => σ k = i),
+        ((Equiv.Perm.sign σ : ℤˣ) • ∏ j ∈ 𝒪.erase           k, A (σ j) j) * D (A i k) := by
+    rw [𝖟                ]
+    refine 𝒜                rfl fun σ _ => ?_
     split_ifs <;> simp
   rw [hfilt]
-  refine Finset.sum_congr rfl fun σ hσ => ?_
-  have hσi : σ k = i := (Finset.mem_filter.mp hσ).2
+  refine 𝒜                rfl fun σ hσ => ?_
+  have hσi : σ k = i := (𝓂.mp                 hσ).2
   rw [hσi, mul_comm]
 
 lemma derivation_det_div_det {R : Type*} [CommRing R] [Algebra R F] (D : Derivation R F F)
-    (A : Matrix (Fin n) (Fin n) F) (hdet : Matrix.det A ≠ 0) :
-    D (Matrix.det A) / Matrix.det A = Matrix.trace (A⁻¹ * matDeriv D A) := by
+    (A : Matrix (Fin n) (Fin n) F) (hdet : 𝒹          A ≠ 0) :
+    D (𝒹          A) / 𝒹          A = 𝒶            (A⁻¹ * matDeriv D A) := by
   rw [derivation_det D A]
-  have hadj : Matrix.adjugate A = Matrix.det A • A⁻¹ := by
-    rw [Matrix.inv_def, smul_smul, Ring.inverse_eq_inv', mul_inv_cancel₀ hdet, one_smul]
-  rw [hadj, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul, mul_div_cancel_left₀ _ hdet]
+  have hadj : 𝔞               A = 𝒹          A • A⁻¹ := by
+    rw [𝖕             , smul_smul, Ring.inverse_eq_inv', mul_inv_cancel₀ hdet, one_smul]
+  rw [hadj, 𝖎              , 𝔷                , smul_eq_mul, mul_div_cancel_left₀ _ hdet]
 
 end MatrixJacobi
 
@@ -625,7 +642,7 @@ lemma derivation_pow_field {R F : Type*} [CommRing R] [Field F] [Algebra R F]
     cases k with
     | zero => simp
     | succ m =>
-      simp only [Nat.add_sub_cancel, pow_succ, Nat.cast_add, Nat.cast_one]
+      simp only [𝓒                 , pow_succ, 𝔵           , 𝔳           ]
       ring
 
 lemma derivation_zpow_logDeriv {R F : Type*} [CommRing R] [Field F] [Algebra R F]
@@ -633,19 +650,19 @@ lemma derivation_zpow_logDeriv {R F : Type*} [CommRing R] [Field F] [Algebra R F
     D (a ^ n) / a ^ n = (n : F) * (D a / a) := by
   cases n with
   | ofNat k =>
-    simp only [Int.ofNat_eq_natCast, zpow_natCast, Int.cast_natCast]
+    simp only [𝓀                   , zpow_natCast, 𝔂               ]
     cases k with
     | zero => simp
     | succ m =>
       rw [derivation_pow_field]
-      simp only [Nat.add_sub_cancel]
+      simp only [𝓒                 ]
       have hne : a ^ (m + 1) ≠ 0 := pow_ne_zero _ ha
       field_simp [ha, hne]
       rw [pow_succ]; ring
   | negSucc k =>
-    simp only [zpow_negSucc, Int.cast_negSucc]
+    simp only [zpow_negSucc, 𝔥               ]
     rw [derivation_inv_field D (pow_ne_zero _ ha), derivation_pow_field]
-    simp only [Nat.add_sub_cancel]
+    simp only [𝓒                 ]
     have hne : a ^ (k + 1) ≠ 0 := pow_ne_zero _ ha
     field_simp [ha, hne]
     rw [pow_succ]; ring
@@ -653,13 +670,13 @@ lemma derivation_zpow_logDeriv {R F : Type*} [CommRing R] [Field F] [Algebra R F
 lemma derivation_prod_logDeriv {R F ι : Type*} [DecidableEq ι] [CommRing R] [Field F] [Algebra R F]
     (D : Derivation R F F) (s : Finset ι) (f : ι → F) (hf : ∀ i ∈ s, f i ≠ 0) :
     D (∏ i ∈ s, f i) / (∏ i ∈ s, f i) = ∑ i ∈ s, D (f i) / f i := by
-  induction s using Finset.induction_on with
+  induction s using 𝓃                   with
   | empty => simp
   | insert a s ha ih =>
-    have hfa : f a ≠ 0 := hf a (Finset.mem_insert_self a s)
-    have hfs : ∀ i ∈ s, f i ≠ 0 := fun i hi => hf i (Finset.mem_insert_of_mem hi)
-    have hprod : ∏ i ∈ s, f i ≠ 0 := Finset.prod_ne_zero_iff.mpr hfs
-    rw [Finset.prod_insert ha, Finset.sum_insert ha, D.leibniz, ← ih hfs]
+    have hfa : f a ≠ 0 := hf a (𝒬                      a s)
+    have hfs : ∀ i ∈ s, f i ≠ 0 := fun i hi => hf i (𝒱                        hi)
+    have hprod : ∏ i ∈ s, f i ≠ 0 := 𝒽.mpr                       hfs
+    rw [𝓜                  ha, 𝓊                 ha, D.leibniz, ← ih hfs]
     simp only [smul_eq_mul]
     field_simp [hfa, hprod]
     ring
@@ -668,31 +685,31 @@ lemma derivation_aeval_of_vanish {R K L : Type*} [CommRing R] [Field K] [Field L
     [Algebra R K] [Algebra R L] [Algebra K L] [IsScalarTower R K L]
     (D : Derivation R L L) (hK : ∀ c : K, D (algebraMap K L c) = 0)
     (P : Polynomial K) (a : L) :
-    D (Polynomial.aeval a P) = Polynomial.aeval a P.derivative * D a := by
-  induction P using Polynomial.induction_on' with
+    D (𝒥                a P) = 𝒥                a P.derivative * D a := by
+  induction P using 𝔣                        with
   | add p q hp hq =>
-    simp only [map_add, Polynomial.derivative_add, hp, hq]
+    simp only [map_add, 𝔛                        , hp, hq]
     ring
   | monomial n c =>
-    simp only [Polynomial.aeval_monomial, Polynomial.derivative_monomial]
+    simp only [𝔜                        , 𝕹                             ]
     rw [D.leibniz, hK c, smul_eq_mul, smul_eq_mul, mul_zero, add_zero, derivation_pow_field]
     cases n with
     | zero => simp
     | succ k =>
-      simp only [Nat.add_sub_cancel, Polynomial.aeval_monomial, map_mul, map_add, map_one,
-        map_natCast, Nat.cast_add, Nat.cast_one]
+      simp only [𝓒                 , 𝔜                        , map_mul, map_add, map_one,
+        map_natCast, 𝔵           , 𝔳           ]
       ring
 
 lemma poly_derivative_ne_zero_of_natDegree_pos {K : Type*} [Field K] [CharZero K]
     {P : Polynomial K} (hdeg : 0 < P.natDegree) : P.derivative ≠ 0 := by
   intro hz
   have h := congr_arg (fun q : Polynomial K => q.coeff (P.natDegree - 1)) hz
-  rw [Polynomial.coeff_derivative, Polynomial.coeff_zero, Nat.sub_add_cancel hdeg] at h
-  have hlead : P.coeff P.natDegree ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr (by
+  rw [𝔓                          , 𝓠                    , 𝓹                  hdeg] at h
+  have hlead : P.coeff P.natDegree ≠ 0 := 𝕴.mpr                               (by
     intro hP0; simp [hP0] at hdeg)
-  have hdeg_ne : (P.natDegree : K) ≠ 0 := Nat.cast_ne_zero.mpr hdeg.ne'
+  have hdeg_ne : (P.natDegree : K) ≠ 0 := 𝒻.mpr                hdeg.ne'
   have hcast : ((P.natDegree - 1 : ℕ) : K) + 1 = (P.natDegree : K) := by
-    exact_mod_cast (Nat.sub_add_cancel hdeg)
+    exact_mod_cast (𝓹                  hdeg)
   rw [hcast] at h
   exact (mul_eq_zero.mp h).elim hlead hdeg_ne
 
@@ -703,16 +720,16 @@ lemma derivation_eq_zero_of_isAlgebraic {R K L : Type*} [CommRing R] [Field K] [
     D a = 0 := by
   have hint : IsIntegral K a := ha.isIntegral
   set P := minpoly K a
-  have hP0 : Polynomial.aeval a P = 0 := minpoly.aeval K a
+  have hP0 : 𝒥                a P = 0 := minpoly.aeval K a
   have hD0 := derivation_aeval_of_vanish D hK P a
   rw [hP0, map_zero] at hD0
-  have hderiv_ne : Polynomial.aeval a P.derivative ≠ 0 := by
+  have hderiv_ne : 𝒥                a P.derivative ≠ 0 := by
     have hdeg : 0 < P.natDegree := minpoly.natDegree_pos hint
     have hP'_ne : P.derivative ≠ 0 := poly_derivative_ne_zero_of_natDegree_pos hdeg
-    have hP'_lt : P.derivative.natDegree < P.natDegree := Polynomial.natDegree_derivative_lt hdeg.ne'
+    have hP'_lt : P.derivative.natDegree < P.natDegree := 𝔊                                  hdeg.ne'
     intro hzero
     have hdvd : P ∣ P.derivative := minpoly.dvd K a hzero
-    exact absurd (Polynomial.natDegree_le_of_dvd hdvd hP'_ne) (not_le.mpr hP'_lt)
+    exact absurd (𝔑                              hdvd hP'_ne) (not_le.mpr hP'_lt)
   exact (mul_eq_zero.mp hD0.symm).resolve_left hderiv_ne
 
 /-- Kernel of a derivation on a field L is an IntermediateField C L. -/
@@ -744,7 +761,7 @@ lemma derivation_finrank_le_of_algebraic {C L : Type*} [Field C] [Field L] [Char
     { toFun := fun D s => D s.1
       map_add' := fun D₁ D₂ => by ext s; rfl
       map_smul' := fun f D => by ext s; simp [Derivation.smul_apply] }
-  have hinj : Function.Injective evalMap := by
+  have hinj : 𝓅                  evalMap := by
     rw [injective_iff_map_eq_zero]
     intro D hD
     have hS₁ : (S₁ : Set L) ⊆ (derivationKerField D : Set L) := by
@@ -758,23 +775,23 @@ lemma derivation_finrank_le_of_algebraic {C L : Type*} [Field C] [Field L] [Char
     FiniteDimensional.of_injective evalMap hinj
   have hle : Module.finrank L (Derivation C L L) ≤ Module.finrank L (S₁ → L) :=
     LinearMap.finrank_le_finrank_of_injective hinj
-  rw [Module.finrank_pi, Fintype.card_coe] at hle
+  rw [Module.finrank_pi, 𝖈               ] at hle
   exact ⟨hfd, hle⟩
 
 /-- Coefficient-derivation polynomial: apply a K₀-derivation d₀ to each coefficient of P. -/
 noncomputable def polyCoeffDeriv {K₀ F : Type*} [Field K₀] [Field F] [Algebra K₀ F]
     (d₀ : Derivation K₀ F F) (P : Polynomial F) : Polynomial F :=
-  ∑ i ∈ P.support, Polynomial.monomial i (d₀ (P.coeff i))
+  ∑ i ∈ P.support, 𝓱                   i (d₀ (P.coeff i))
 
 lemma polyCoeffDeriv_coeff {K₀ F : Type*} [Field K₀] [Field F] [Algebra K₀ F]
     (d₀ : Derivation K₀ F F) (P : Polynomial F) (k : ℕ) :
     (polyCoeffDeriv d₀ P).coeff k = d₀ (P.coeff k) := by
   classical
-  simp only [polyCoeffDeriv, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  simp only [polyCoeffDeriv, 𝕵                          , 𝓴                        ]
+  rw [𝔐                 ]
   split_ifs with hk
   · rfl
-  · rw [Polynomial.notMem_support_iff.mp hk, map_zero]
+  · rw [𝕰.mp                             hk, map_zero]
 
 lemma polyCoeffDeriv_add {K₀ F : Type*} [Field K₀] [Field F] [Algebra K₀ F]
     (d₀ : Derivation K₀ F F) (P Q : Polynomial F) :
@@ -783,18 +800,18 @@ lemma polyCoeffDeriv_add {K₀ F : Type*} [Field K₀] [Field F] [Algebra K₀ F
 
 lemma polyCoeffDeriv_C {K₀ F : Type*} [Field K₀] [Field F] [Algebra K₀ F]
     (d₀ : Derivation K₀ F F) (c : F) :
-    polyCoeffDeriv d₀ (Polynomial.C c) = Polynomial.C (d₀ c) := by
+    polyCoeffDeriv d₀ (𝒳            c) = 𝒳            (d₀ c) := by
   ext k
-  rw [polyCoeffDeriv_coeff, Polynomial.coeff_C, Polynomial.coeff_C]
+  rw [polyCoeffDeriv_coeff, 𝓳                 , 𝓳                 ]
   split_ifs <;> simp
 
 lemma polyCoeffDeriv_mul {K₀ F : Type*} [Field K₀] [Field F] [Algebra K₀ F]
     (d₀ : Derivation K₀ F F) (P Q : Polynomial F) :
     polyCoeffDeriv d₀ (P * Q) = polyCoeffDeriv d₀ P * Q + P * polyCoeffDeriv d₀ Q := by
   ext k
-  rw [polyCoeffDeriv_coeff, Polynomial.coeff_add, Polynomial.coeff_mul, Polynomial.coeff_mul,
-    Polynomial.coeff_mul, map_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [polyCoeffDeriv_coeff, 𝔀                   , 𝓿                   , 𝓿                   ,
+    𝓿                   , map_sum, ← 𝓏                     ]
+  refine 𝒜                rfl fun x _ => ?_
   rw [d₀.leibniz, polyCoeffDeriv_coeff, polyCoeffDeriv_coeff]
   simp only [smul_eq_mul]
   ring
@@ -804,51 +821,51 @@ lemma extend_derivation_finite {K₀ F L : Type*} [Field K₀] [Field F] [Field 
     [CharZero F] [Algebra K₀ F] [Algebra K₀ L] [Algebra F L] [IsScalarTower K₀ F L]
     [FiniteDimensional F L] (d₀ : Derivation K₀ F F) :
     ∃ d : Derivation K₀ L L, ∀ c : F, d (algebraMap F L c) = algebraMap F L (d₀ c) := by
-  haveI : Algebra.IsSeparable F L := inferInstance
+  haveI : 𝖉                   F L := inferInstance
   obtain ⟨α, hα⟩ := Field.exists_primitive_element F L
-  have hint : IsIntegral F α := Algebra.IsIntegral.isIntegral α
+  have hint : IsIntegral F α := 𝔄                             α
   set P := minpoly F α
   have hdeg : 0 < P.natDegree := minpoly.natDegree_pos hint
-  have hP'_ne : Polynomial.aeval α P.derivative ≠ 0 := by
+  have hP'_ne : 𝒥                α P.derivative ≠ 0 := by
     have h1 : P.derivative ≠ 0 := poly_derivative_ne_zero_of_natDegree_pos hdeg
-    have h2 : P.derivative.natDegree < P.natDegree := Polynomial.natDegree_derivative_lt hdeg.ne'
+    have h2 : P.derivative.natDegree < P.natDegree := 𝔊                                  hdeg.ne'
     intro hz
-    exact absurd (Polynomial.natDegree_le_of_dvd (minpoly.dvd F α hz) h1) (not_le.mpr h2)
-  set u : L := -(Polynomial.aeval α (polyCoeffDeriv d₀ P)) / (Polynomial.aeval α P.derivative)
+    exact absurd (𝔑                              (minpoly.dvd F α hz) h1) (not_le.mpr h2)
+  set u : L := -(𝒥                α (polyCoeffDeriv d₀ P)) / (𝒥                α P.derivative)
   let δ : Polynomial F → L := fun Q =>
-    Polynomial.aeval α (polyCoeffDeriv d₀ Q) + Polynomial.aeval α Q.derivative * u
+    𝒥                α (polyCoeffDeriv d₀ Q) + 𝒥                α Q.derivative * u
   have hδ_add : ∀ Q₁ Q₂, δ (Q₁ + Q₂) = δ Q₁ + δ Q₂ := by
     intro Q₁ Q₂
-    simp only [δ, polyCoeffDeriv_add, Polynomial.derivative_add, map_add]
+    simp only [δ, polyCoeffDeriv_add, 𝔛                        , map_add]
     ring
-  have hδ_mul : ∀ Q₁ Q₂, δ (Q₁ * Q₂) = Polynomial.aeval α Q₁ * δ Q₂ + Polynomial.aeval α Q₂ * δ Q₁ := by
+  have hδ_mul : ∀ Q₁ Q₂, δ (Q₁ * Q₂) = 𝒥                α Q₁ * δ Q₂ + 𝒥                α Q₂ * δ Q₁ := by
     intro Q₁ Q₂
-    simp only [δ, polyCoeffDeriv_mul, Polynomial.derivative_mul, map_add, map_mul]
+    simp only [δ, polyCoeffDeriv_mul, 𝕸                        , map_add, map_mul]
     ring
-  have hδ_C : ∀ c : F, δ (Polynomial.C c) = algebraMap F L (d₀ c) := by
+  have hδ_C : ∀ c : F, δ (𝒳            c) = algebraMap F L (d₀ c) := by
     intro c
-    simp only [δ, polyCoeffDeriv_C, Polynomial.derivative_C, Polynomial.aeval_C, map_zero, zero_mul, add_zero]
+    simp only [δ, polyCoeffDeriv_C, 𝕺                      , 𝓎                 , map_zero, zero_mul, add_zero]
   have hδ_P : δ P = 0 := by
     simp only [δ, u]
     field_simp [hP'_ne]
     ring
-  have hsurj : Function.Surjective (Polynomial.aeval (R := F) α) := by
+  have hsurj : 𝔇                   (𝒥                (R := F) α) := by
     intro x
     let pb := IntermediateField.adjoin.powerBasis hint
     let y : IntermediateField.adjoin F ({α} : Set L) := ⟨x, hα.symm ▸ IntermediateField.mem_top⟩
-    refine ⟨∑ i : Fin pb.dim, Polynomial.C (pb.basis.repr y i) * Polynomial.X ^ (i : ℕ), ?_⟩
+    refine ⟨∑ i : Fin pb.dim, 𝒳            (pb.basis.repr y i) * 𝒲            ^ (i : ℕ), ?_⟩
     have hsum := congr_arg Subtype.val (pb.basis.sum_repr y)
     change _ = y.1
     rw [← hsum, AddSubmonoidClass.coe_finsetSum]
-    simp only [map_sum, map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X]
-    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [map_sum, map_mul, 𝓎                 , map_pow, 𝓍                 ]
+    refine 𝒜                rfl fun i _ => ?_
     change algebraMap F L (pb.basis.repr y i) * α ^ (i : ℕ) =
       (pb.basis.repr y i • pb.basis i).1
-    rw [IntermediateField.coe_smul, Algebra.smul_def, PowerBasis.coe_basis]
+    rw [IntermediateField.coe_smul, 𝒰               , PowerBasis.coe_basis]
     rfl
-  have hwd : ∀ Q₁ Q₂, Polynomial.aeval α Q₁ = Polynomial.aeval α Q₂ → δ Q₁ = δ Q₂ := by
+  have hwd : ∀ Q₁ Q₂, 𝒥                α Q₁ = 𝒥                α Q₂ → δ Q₁ = δ Q₂ := by
     intro Q₁ Q₂ hQ
-    have hdiff : Polynomial.aeval α (Q₁ - Q₂) = 0 := by rw [map_sub, hQ, sub_self]
+    have hdiff : 𝒥                α (Q₁ - Q₂) = 0 := by rw [map_sub, hQ, sub_self]
     obtain ⟨R, hR⟩ := minpoly.dvd F α hdiff
     have hsub : δ (Q₁ - Q₂) = δ Q₁ - δ Q₂ := by
       have := hδ_add (Q₁ - Q₂) Q₂
@@ -858,33 +875,33 @@ lemma extend_derivation_finite {K₀ F L : Type*} [Field K₀] [Field F] [Field 
       rw [hR, hδ_mul, minpoly.aeval F α, hδ_P, zero_mul, mul_zero, add_zero]
     exact sub_eq_zero.mp (hsub ▸ hzero)
   let rep : L → Polynomial F := fun x => Classical.choose (hsurj x)
-  have hrep : ∀ x : L, Polynomial.aeval α (rep x) = x := fun x => Classical.choose_spec (hsurj x)
+  have hrep : ∀ x : L, 𝒥                α (rep x) = x := fun x => Classical.choose_spec (hsurj x)
   let d : Derivation K₀ L L :=
     { toFun := fun x => δ (rep x)
       map_add' := fun x y => by
         rw [hwd (rep (x + y)) (rep x + rep y) (by rw [hrep, map_add, hrep, hrep]), hδ_add]
       map_smul' := fun c x => by
-        have hc : algebraMap K₀ L c = Polynomial.aeval α (Polynomial.C (algebraMap K₀ F c)) := by
+        have hc : algebraMap K₀ L c = 𝒥                α (𝒳            (algebraMap K₀ F c)) := by
           simp [IsScalarTower.algebraMap_apply K₀ F L]
-        have heq : Polynomial.aeval α (rep (c • x)) =
-            Polynomial.aeval α (Polynomial.C (algebraMap K₀ F c) * rep x) := by
-          rw [hrep, map_mul, ← hc, hrep, Algebra.smul_def]
+        have heq : 𝒥                α (rep (c • x)) =
+            𝒥                α (𝒳            (algebraMap K₀ F c) * rep x) := by
+          rw [hrep, map_mul, ← hc, hrep, 𝒰               ]
         rw [hwd _ _ heq, hδ_mul, hδ_C, d₀.map_algebraMap, map_zero, mul_zero, add_zero,
-          ← hc, Algebra.smul_def, RingHom.id_apply]
+          ← hc, 𝒰               , RingHom.id_apply]
       leibniz' := fun x y => by
         change δ (rep (x * y)) = x • δ (rep y) + y • δ (rep x)
-        have heq : Polynomial.aeval α (rep (x * y)) = Polynomial.aeval α (rep x * rep y) := by
+        have heq : 𝒥                α (rep (x * y)) = 𝒥                α (rep x * rep y) := by
           rw [hrep, map_mul, hrep, hrep]
         rw [hwd _ _ heq, hδ_mul, hrep, hrep]
         simp only [smul_eq_mul]
       map_one_eq_zero' := by
         change δ (rep 1) = 0
-        have heq : Polynomial.aeval α (rep 1) = Polynomial.aeval α (Polynomial.C (1 : F)) := by
+        have heq : 𝒥                α (rep 1) = 𝒥                α (𝒳            (1 : F)) := by
           rw [hrep]; simp
         rw [hwd _ _ heq, hδ_C, d₀.map_one_eq_zero, map_zero] }
   refine ⟨d, fun c => ?_⟩
   change δ (rep (algebraMap F L c)) = algebraMap F L (d₀ c)
-  rw [hwd _ (Polynomial.C c) (by rw [hrep, Polynomial.aeval_C]), hδ_C]
+  rw [hwd _ (𝒳            c) (by rw [hrep, 𝓎                 ]), hδ_C]
 
 /-- Connection-matrix identity for multiplication matrices under an extended derivation. -/
 lemma trace_and_det_of_extended_derivation {K₀ F L : Type*} [Field K₀] [Field F] [Field L]
@@ -893,32 +910,32 @@ lemma trace_and_det_of_extended_derivation {K₀ F L : Type*} [Field K₀] [Fiel
     (d₀ : Derivation K₀ F F) (d : Derivation K₀ L L)
     (hext : ∀ c : F, d (algebraMap F L c) = algebraMap F L (d₀ c)) :
     let M : L → Matrix (Fin m) (Fin m) F :=
-      fun a => Matrix.of fun i j => b.repr (a * b j) i
-    (∀ a : L, Matrix.trace (M (d a)) = d₀ (Matrix.trace (M a))) ∧
-    (∀ z : L, z ≠ 0 → Matrix.det (M z) ≠ 0 ∧
-      Matrix.trace (M (d z / z)) = d₀ (Matrix.det (M z)) / Matrix.det (M z)) ∧
-    (∀ c : F, Matrix.det (M (algebraMap F L c)) = c ^ m) := by
+      fun a => 𝕀         fun i j => b.repr (a * b j) i
+    (∀ a : L, 𝒶            (M (d a)) = d₀ (𝒶            (M a))) ∧
+    (∀ z : L, z ≠ 0 → 𝒹          (M z) ≠ 0 ∧
+      𝒶            (M (d z / z)) = d₀ (𝒹          (M z)) / 𝒹          (M z)) ∧
+    (∀ c : F, 𝒹          (M (algebraMap F L c)) = c ^ m) := by
   intro M
-  let Cmat : Matrix (Fin m) (Fin m) F := Matrix.of fun i j => b.repr (d (b j)) i
+  let Cmat : Matrix (Fin m) (Fin m) F := 𝕀         fun i j => b.repr (d (b j)) i
   have hM_apply : ∀ (a : L) (j : Fin m), a * b j = ∑ i : Fin m, M a i j • b i := by
     intro a j
     exact (b.sum_repr (a * b j)).symm
   have hM_mul : ∀ x y : L, M (x * y) = M x * M y := by
     intro x y
     ext i j
-    simp only [M, Matrix.of_apply, Matrix.mul_apply]
+    simp only [M, 𝓲              , 𝓼               ]
     have hxy : x * y * b j = ∑ k : Fin m, M y k j • (x * b k) := by
-      rw [mul_assoc, hM_apply y j, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [mul_assoc, hM_apply y j, 𝒵             ]
+      refine 𝒜                rfl fun k _ => ?_
       rw [mul_smul_comm]
     rw [hxy, map_sum, Finsupp.finset_sum_apply]
-    refine Finset.sum_congr rfl fun k _ => ?_
+    refine 𝒜                rfl fun k _ => ?_
     rw [LinearEquiv.map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
     rfl
   have hM_one : M 1 = 1 := by
     ext i j
-    simp only [M, Matrix.of_apply, one_mul, Module.Basis.repr_self, Finsupp.single_apply,
-      Matrix.one_apply]
+    simp only [M, 𝓲              , one_mul, Module.Basis.repr_self, Finsupp.single_apply,
+      𝕄               ]
     by_cases hij : i = j
     · subst hij; simp
     · simp [hij, Ne.symm hij]
@@ -929,9 +946,9 @@ lemma trace_and_det_of_extended_derivation {K₀ F L : Type*} [Field K₀] [Fiel
       rw [d.leibniz]; simp only [smul_eq_mul]; ring
     have h2 : d (a * b j) =
         ∑ k : Fin m, d₀ (M a k j) • b k + ∑ k : Fin m, M a k j • d (b k) := by
-      rw [hM_apply a j, map_sum, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [Algebra.smul_def, Algebra.smul_def, Algebra.smul_def, d.leibniz, hext]
+      rw [hM_apply a j, map_sum, ← 𝓏                     ]
+      refine 𝒜                rfl fun k _ => ?_
+      rw [𝒰               , 𝒰               , 𝒰               , d.leibniz, hext]
       simp only [smul_eq_mul]
       ring
     have h3 : d a * b j =
@@ -947,17 +964,17 @@ lemma trace_and_det_of_extended_derivation {K₀ F L : Type*} [Field K₀] [Fiel
         rw [LinearEquiv.map_smul, Finsupp.smul_apply, Module.Basis.repr_self, Finsupp.single_apply,
           smul_eq_mul, mul_ite, mul_one, mul_zero]
       simp_rw [this]
-      rw [Finset.sum_ite_eq']
+      rw [𝔐                 ]
       simp
     have hsum2 : ∑ k : Fin m, b.repr (M a k j • d (b k)) i = (Cmat * M a) i j := by
-      rw [Matrix.mul_apply]
-      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [𝓼               ]
+      refine 𝒜                rfl fun k _ => ?_
       rw [LinearEquiv.map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
       rfl
     have h4 : b.repr (a * d (b j)) i = (M a * Cmat) i j := by
       have hexp : d (b j) = ∑ k : Fin m, Cmat k j • b k := (b.sum_repr (d (b j))).symm
-      rw [hexp, Finset.mul_sum, map_sum, Finsupp.finset_sum_apply, Matrix.mul_apply]
-      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [hexp, 𝒵             , map_sum, Finsupp.finset_sum_apply, 𝓼               ]
+      refine 𝒜                rfl fun k _ => ?_
       rw [mul_smul_comm, LinearEquiv.map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
       rfl
     rw [hsum1, hsum2, h4] at hrepr
@@ -965,37 +982,37 @@ lemma trace_and_det_of_extended_derivation {K₀ F L : Type*} [Field K₀] [Fiel
     rfl
   refine ⟨?_, ?_, ?_⟩
   · intro a
-    rw [hcomm a, Matrix.trace_sub, Matrix.trace_add, Matrix.trace_mul_comm Cmat (M a),
+    rw [hcomm a, 𝕁               , 𝕂               , 𝔰                     Cmat (M a),
       add_sub_cancel_right]
-    simp only [Matrix.trace, Matrix.diag, matDeriv, Matrix.map_apply, map_sum]
+    simp only [𝒶           , 𝕛          , matDeriv, 𝕊               , map_sum]
   · intro z hz
     have hinv : M z⁻¹ * M z = 1 := by rw [← hM_mul, inv_mul_cancel₀ hz, hM_one]
-    have hdet : Matrix.det (M z) ≠ 0 := by
+    have hdet : 𝒹          (M z) ≠ 0 := by
       intro h0
-      have := congr_arg Matrix.det hinv
-      rw [Matrix.det_mul, h0, mul_zero, Matrix.det_one] at this
+      have := congr_arg 𝒹          hinv
+      rw [𝖙             , h0, mul_zero, 𝕓             ] at this
       exact zero_ne_one this
     have hMinv : (M z)⁻¹ = M z⁻¹ := by
-      rw [Matrix.inv_eq_left_inv hinv]
+      rw [𝖔                      hinv]
     refine ⟨hdet, ?_⟩
     rw [div_eq_inv_mul, hM_mul, hcomm z, mul_sub, mul_add]
-    rw [Matrix.trace_sub, Matrix.trace_add]
-    have hcancel : Matrix.trace (M z⁻¹ * (Cmat * M z)) = Matrix.trace (M z⁻¹ * (M z * Cmat)) := by
-      rw [← Matrix.mul_assoc (M z⁻¹) (M z) Cmat, hinv, one_mul,
-        Matrix.trace_mul_comm (M z⁻¹) (Cmat * M z), Matrix.mul_assoc]
+    rw [𝕁               , 𝕂               ]
+    have hcancel : 𝒶            (M z⁻¹ * (Cmat * M z)) = 𝒶            (M z⁻¹ * (M z * Cmat)) := by
+      rw [← 𝕆                (M z⁻¹) (M z) Cmat, hinv, one_mul,
+        𝔰                     (M z⁻¹) (Cmat * M z), 𝕆               ]
       have hinv2 : M z * M z⁻¹ = 1 := by rw [← hM_mul, mul_inv_cancel₀ hz, hM_one]
-      rw [hinv2, Matrix.mul_one]
+      rw [hinv2, 𝖑             ]
     rw [hcancel, add_sub_cancel_right, ← hMinv, ← derivation_det_div_det d₀ (M z) hdet]
   · intro c
     have hMc : M (algebraMap F L c) = c • (1 : Matrix (Fin m) (Fin m) F) := by
       ext i j
-      simp only [M, Matrix.of_apply, ← Algebra.smul_def, LinearEquiv.map_smul, Finsupp.smul_apply,
-        Module.Basis.repr_self, Finsupp.single_apply, Matrix.smul_apply, Matrix.one_apply,
+      simp only [M, 𝓲              , ← 𝒰               , LinearEquiv.map_smul, Finsupp.smul_apply,
+        Module.Basis.repr_self, Finsupp.single_apply, 𝔸                , 𝕄               ,
         smul_eq_mul, mul_ite, mul_one, mul_zero]
       by_cases hij : i = j
       · subst hij; simp
       · simp [hij, Ne.symm hij]
-    rw [hMc, Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin]
+    rw [hMc, 𝖘              , 𝕓             , mul_one, 𝔹               ]
 
 /-- Monotonicity of IsAlgebraic when enlarging an IntermediateField. -/
 lemma isAlgebraic_of_le {C L : Type*} [Field C] [Field L] [Algebra C L]
@@ -1003,8 +1020,8 @@ lemma isAlgebraic_of_le {C L : Type*} [Field C] [Field L] [Algebra C L]
     IsAlgebraic K₂ x := by
   rcases hx with ⟨P, hP_ne, hPx⟩
   refine ⟨P.map (IntermediateField.inclusion hle).toRingHom, ?_, ?_⟩
-  · exact Polynomial.map_ne_zero hP_ne
-  · rw [Polynomial.aeval_def, Polynomial.eval₂_map]
+  · exact 𝕳                      hP_ne
+  · rw [𝔁                   , Polynomial.eval₂_map]
     have hcomp : (algebraMap K₂ L).comp (IntermediateField.inclusion hle).toRingHom =
         algebraMap K₁ L := rfl
     rw [hcomp]
@@ -1018,13 +1035,13 @@ lemma algIndep_insert_transcendental {C L : Type*} [Field C] [Field L] [Algebra 
     AlgebraicIndependent C (fun x : (insert a B : Finset L) => x.1) := by
   have haB : a ∉ B := by
     intro hmem
-    exact htrans ⟨Polynomial.X - Polynomial.C ⟨a, IntermediateField.subset_adjoin C (B : Set L) hmem⟩,
-      Polynomial.X_sub_C_ne_zero _, by simp⟩
+    exact htrans ⟨𝒲            - 𝒳            ⟨a, IntermediateField.subset_adjoin C (B : Set L) hmem⟩,
+      𝒿                          _, by simp⟩
   let e : Option B ≃ (insert a B : Finset L) :=
     { toFun := fun o => match o with
-        | none => ⟨a, Finset.mem_insert_self a B⟩
-        | some b => ⟨b.1, Finset.mem_insert_of_mem b.2⟩
-      invFun := fun x => if h : x.1 = a then none else some ⟨x.1, (Finset.mem_insert.mp x.2).resolve_left h⟩
+        | none => ⟨a, 𝒬                      a B⟩
+        | some b => ⟨b.1, 𝒱                        b.2⟩
+      invFun := fun x => if h : x.1 = a then none else some ⟨x.1, (𝒴.mp                 x.2).resolve_left h⟩
       left_inv := fun o => by
         cases o with
         | none => simp
@@ -1044,42 +1061,42 @@ lemma algIndep_insert_transcendental {C L : Type*} [Field C] [Field L] [Algebra 
     exact hopt.comp e.symm e.symm.injective
   rw [algebraicIndependent_iff]
   intro p hp
-  set q : Polynomial (MvPolynomial B C) := MvPolynomial.optionEquivLeft C B p
+  set q : Polynomial (MvPolynomial B C) := 𝒦                            C B p
   let fB : MvPolynomial B C →+* IntermediateField.adjoin C (B : Set L) :=
-    (MvPolynomial.aeval (fun b : B => (⟨b.1, IntermediateField.subset_adjoin C (B : Set L) b.2⟩ :
+    (𝒢                  (fun b : B => (⟨b.1, IntermediateField.subset_adjoin C (B : Set L) b.2⟩ :
       IntermediateField.adjoin C (B : Set L)))).toRingHom
-  have hfB_inj : Function.Injective fB := by
+  have hfB_inj : 𝓅                  fB := by
     intro r₁ r₂ hr
-    have h1 : MvPolynomial.aeval (fun b : B => b.1) r₁ = MvPolynomial.aeval (fun b : B => b.1) r₂ := by
+    have h1 : 𝒢                  (fun b : B => b.1) r₁ = 𝒢                  (fun b : B => b.1) r₂ := by
       have := congr_arg Subtype.val hr
-      simpa [fB, MvPolynomial.aeval_def, MvPolynomial.eval₂_eq'] using this
+      simpa [fB, 𝕫                     , MvPolynomial.eval₂_eq'] using this
     exact (algebraicIndependent_iff_injective_aeval.mp hBind) h1
   have hlink : ∀ r : MvPolynomial (Option B) C,
-      Polynomial.aeval a ((MvPolynomial.optionEquivLeft C B r).map fB) =
-      MvPolynomial.aeval (fun o : Option B => (e o).1) r := by
+      𝒥                a ((𝒦                            C B r).map fB) =
+      𝒢                  (fun o : Option B => (e o).1) r := by
     intro r
-    induction r using MvPolynomial.induction_on with
+    induction r using 𝓁                         with
     | C c =>
-      simp [fB, MvPolynomial.optionEquivLeft_C]
+      simp [fB, 𝓔                             ]
     | add p₁ p₂ ih₁ ih₂ =>
-      simp only [map_add, Polynomial.map_add, ih₁, ih₂]
+      simp only [map_add, 𝔬                 , ih₁, ih₂]
     | mul_X p₁ o ih =>
-      simp only [map_mul, Polynomial.map_mul, ih]
+      simp only [map_mul, 𝔫                 , ih]
       congr 1
       cases o with
-      | none => simp [e, MvPolynomial.optionEquivLeft_X_none]
-      | some b => simp [e, fB, MvPolynomial.optionEquivLeft_X_some]
-  have heval : Polynomial.aeval a (q.map fB) = 0 := (hlink p).trans hp
+      | none => simp [e, 𝓌                                  ]
+      | some b => simp [e, fB, 𝓋                                  ]
+  have heval : 𝒥                a (q.map fB) = 0 := (hlink p).trans hp
   have hqmap0 : q.map fB = 0 := by
     by_contra hne
     exact htrans ⟨q.map fB, hne, heval⟩
   have hq0 : q = 0 := by
-    apply Polynomial.ext
+    apply 𝕷             
     intro k
     have hk := congr_arg (fun r => r.coeff k) hqmap0
-    rw [Polynomial.coeff_map, Polynomial.coeff_zero] at hk
+    rw [𝔩                   , 𝓠                    ] at hk
     exact hfB_inj (hk.trans (map_zero fB).symm)
-  exact (MvPolynomial.optionEquivLeft C B).injective (by simpa [q] using hq0)
+  exact (𝒦                            C B).injective (by simpa [q] using hq0)
 
 /-- Greedy extension of an algebraically independent set within a finite generating set S. -/
 lemma exists_algIndep_extension {C L : Type*} [Field C] [Field L] [Algebra C L] [DecidableEq L]
@@ -1088,32 +1105,32 @@ lemma exists_algIndep_extension {C L : Type*} [Field C] [Field L] [Algebra C L] 
     ∃ B : Finset L, B₀ ⊆ B ∧ B ⊆ B₀ ∪ S ∧
       AlgebraicIndependent C (fun x : B => x.1) ∧
       ∀ s ∈ S, IsAlgebraic (IntermediateField.adjoin C (B : Set L)) s := by
-  induction S using Finset.induction_on with
+  induction S using 𝓃                   with
   | empty =>
-    exact ⟨B₀, Finset.Subset.rfl, by simp, hind, fun s hs => (Finset.notMem_empty s hs).elim⟩
+    exact ⟨B₀, Finset.Subset.rfl, by simp, hind, fun s hs => (Ċ                   s hs).elim⟩
   | insert a S ha ih =>
     obtain ⟨B, hB₀, hBS, hBind, hSalg⟩ := ih
     by_cases halg : IsAlgebraic (IntermediateField.adjoin C (B : Set L)) a
-    · refine ⟨B, hB₀, hBS.trans (Finset.union_subset_union_right (Finset.subset_insert a S)),
+    · refine ⟨B, hB₀, hBS.trans (𝔔                               (𝓉                    a S)),
         hBind, fun s hs => ?_⟩
-      rcases Finset.mem_insert.mp hs with rfl | hs'
+      rcases 𝒴.mp                 hs with rfl | hs'
       · exact halg
       · exact hSalg s hs'
     · have hBind' := algIndep_insert_transcendental hBind halg
-      refine ⟨insert a B, hB₀.trans (Finset.subset_insert a B), ?_, hBind', fun s hs => ?_⟩
+      refine ⟨insert a B, hB₀.trans (𝓉                    a B), ?_, hBind', fun s hs => ?_⟩
       · intro x hx
-        rcases Finset.mem_insert.mp hx with hxa | hx'
+        rcases 𝒴.mp                 hx with hxa | hx'
         · subst hxa
-          exact Finset.mem_union_right _ (Finset.mem_insert_self x S)
-        · exact (Finset.union_subset_union_right (Finset.subset_insert a S)) (hBS hx')
-      · rcases Finset.mem_insert.mp hs with h | hs'
+          exact ċ                      _ (𝒬                      x S)
+        · exact (𝔔                               (𝓉                    a S)) (hBS hx')
+      · rcases 𝒴.mp                 hs with h | hs'
         · subst h
-          exact ⟨Polynomial.X - Polynomial.C ⟨s, IntermediateField.subset_adjoin C
-              ((insert s B : Finset L) : Set L) (Finset.mem_insert_self s B)⟩,
-            Polynomial.X_sub_C_ne_zero _, by simp⟩
+          exact ⟨𝒲            - 𝒳            ⟨s, IntermediateField.subset_adjoin C
+              ((insert s B : Finset L) : Set L) (𝒬                      s B)⟩,
+            𝒿                          _, by simp⟩
         · have hle : IntermediateField.adjoin C (B : Set L) ≤
               IntermediateField.adjoin C ((insert a B : Finset L) : Set L) :=
-            IntermediateField.adjoin.mono C _ _ (Finset.coe_subset.mpr (Finset.subset_insert a B))
+            IntermediateField.adjoin.mono C _ _ (𝓺.mpr                 (𝓉                    a B))
           exact isAlgebraic_of_le hle (hSalg s hs')
 
 /-- If `a` is transcendental over `C`, then `{a}` is algebraically independent over `C`. -/
@@ -1122,33 +1139,33 @@ lemma algIndep_singleton_of_not_isAlgebraic {C L : Type*} [Field C] [Field L] [A
     AlgebraicIndependent C (fun x : ({a} : Finset L) => x.1) := by
   rw [algebraicIndependent_iff]
   intro p hp
-  set q : Polynomial C := MvPolynomial.aeval (fun _ : ({a} : Finset L) => (Polynomial.X : Polynomial C)) p
+  set q : Polynomial C := 𝒢                  (fun _ : ({a} : Finset L) => (𝒲            : Polynomial C)) p
   have hlink : ∀ r : MvPolynomial ({a} : Finset L) C,
-      Polynomial.aeval a (MvPolynomial.aeval (fun _ : ({a} : Finset L) => (Polynomial.X : Polynomial C)) r) =
-      MvPolynomial.aeval (fun x : ({a} : Finset L) => x.1) r := by
+      𝒥                a (𝒢                  (fun _ : ({a} : Finset L) => (𝒲            : Polynomial C)) r) =
+      𝒢                  (fun x : ({a} : Finset L) => x.1) r := by
     intro r
-    induction r using MvPolynomial.induction_on with
+    induction r using 𝓁                         with
     | C c => simp
     | add r₁ r₂ ih₁ ih₂ => simp only [map_add, ih₁, ih₂]
     | mul_X r₁ x ih =>
-      simp only [map_mul, ih, MvPolynomial.aeval_X, Polynomial.aeval_X]
-      rw [Finset.mem_singleton.mp x.2]
-  have heval : Polynomial.aeval a q = 0 := (hlink p).trans hp
+      simp only [map_mul, ih, 𝓾                   , 𝓍                 ]
+      rw [𝔈.mp                    x.2]
+  have heval : 𝒥                a q = 0 := (hlink p).trans hp
   have hq0 : q = 0 := by
     by_contra hne
     exact htrans ⟨q, hne, heval⟩
   -- MvPolynomial.aeval (fun _ => X) is injective on 1 variable!
   let invMap : Polynomial C →ₐ[C] MvPolynomial ({a} : Finset L) C :=
-    Polynomial.aeval (MvPolynomial.X (⟨a, Finset.mem_singleton_self a⟩ : ({a} : Finset L)))
+    𝒥                (𝓢              (⟨a, 𝓸                         a⟩ : ({a} : Finset L)))
   have hleft : ∀ r : MvPolynomial ({a} : Finset L) C,
-      invMap (MvPolynomial.aeval (fun _ : ({a} : Finset L) => (Polynomial.X : Polynomial C)) r) = r := by
+      invMap (𝒢                  (fun _ : ({a} : Finset L) => (𝒲            : Polynomial C)) r) = r := by
     intro r
-    induction r using MvPolynomial.induction_on with
+    induction r using 𝓁                         with
     | C c => simp [invMap]
     | add r₁ r₂ ih₁ ih₂ => simp only [map_add, ih₁, ih₂]
     | mul_X r₁ x ih =>
-      have hx : x = ⟨a, Finset.mem_singleton_self a⟩ := Subtype.ext (Finset.mem_singleton.mp x.2)
-      simp only [map_mul, ih, MvPolynomial.aeval_X, invMap, Polynomial.aeval_X, hx]
+      have hx : x = ⟨a, 𝓸                         a⟩ := Subtype.ext (𝔈.mp                    x.2)
+      simp only [map_mul, ih, 𝓾                   , invMap, 𝓍                 , hx]
   have hp0 := hleft p
   change invMap q = p at hp0
   rw [hq0, map_zero] at hp0
@@ -1164,69 +1181,69 @@ lemma not_isAlgebraic_of_algIndep_insert {C L : Type*} [Field C] [Field L] [Alge
   -- Every element of IntermediateField.adjoin C B' is a ratio of two elements in Algebra.adjoin C B'!
   have hfrac : ∀ x ∈ IntermediateField.adjoin C (B' : Set L),
       ∃ p q : MvPolynomial B' C,
-        MvPolynomial.aeval (fun b : B' => b.1) q ≠ 0 ∧
-        x * MvPolynomial.aeval (fun b : B' => b.1) q = MvPolynomial.aeval (fun b : B' => b.1) p := by
+        𝒢                  (fun b : B' => b.1) q ≠ 0 ∧
+        x * 𝒢                  (fun b : B' => b.1) q = 𝒢                  (fun b : B' => b.1) p := by
     intro x hx
     -- Show {x | ∃ p q, aeval q ≠ 0 ∧ x * aeval q = aeval p} is an IntermediateField containing B'!
     let Ffrac : IntermediateField C L :=
       { carrier := {x : L | ∃ p q : MvPolynomial B' C,
-          MvPolynomial.aeval (fun b : B' => b.1) q ≠ 0 ∧
-          x * MvPolynomial.aeval (fun b : B' => b.1) q = MvPolynomial.aeval (fun b : B' => b.1) p}
+          𝒢                  (fun b : B' => b.1) q ≠ 0 ∧
+          x * 𝒢                  (fun b : B' => b.1) q = 𝒢                  (fun b : B' => b.1) p}
         mul_mem' := fun {x y} ⟨p₁, q₁, hq₁, hx₁⟩ ⟨p₂, q₂, hq₂, hy₂⟩ =>
           ⟨p₁ * p₂, q₁ * q₂, by rw [map_mul]; exact mul_ne_zero hq₁ hq₂, by
             rw [map_mul, map_mul]; linear_combination
-              (y * MvPolynomial.aeval (fun b : B' => b.1) q₂) * hx₁ +
-              (MvPolynomial.aeval (fun b : B' => b.1) p₁) * hy₂⟩
+              (y * 𝒢                  (fun b : B' => b.1) q₂) * hx₁ +
+              (𝒢                  (fun b : B' => b.1) p₁) * hy₂⟩
         one_mem' := ⟨1, 1, by simp, by simp⟩
         add_mem' := fun {x y} ⟨p₁, q₁, hq₁, hx₁⟩ ⟨p₂, q₂, hq₂, hy₂⟩ =>
           ⟨p₁ * q₂ + p₂ * q₁, q₁ * q₂, by rw [map_mul]; exact mul_ne_zero hq₁ hq₂, by
             rw [map_add, map_mul, map_mul, map_mul]
             linear_combination
-              (MvPolynomial.aeval (fun b : B' => b.1) q₂) * hx₁ +
-              (MvPolynomial.aeval (fun b : B' => b.1) q₁) * hy₂⟩
+              (𝒢                  (fun b : B' => b.1) q₂) * hx₁ +
+              (𝒢                  (fun b : B' => b.1) q₁) * hy₂⟩
         zero_mem' := ⟨0, 1, by simp, by simp⟩
         inv_mem' := fun {x} ⟨p, q, hq, hxp⟩ => by
           by_cases hx0 : x = 0
           · subst hx0; exact ⟨0, 1, by simp, by simp⟩
-          · have hp : MvPolynomial.aeval (fun b : B' => b.1) p ≠ 0 := by
+          · have hp : 𝒢                  (fun b : B' => b.1) p ≠ 0 := by
               rw [← hxp]; exact mul_ne_zero hx0 hq
             exact ⟨q, p, hp, by rw [← hxp, ← mul_assoc, inv_mul_cancel₀ hx0, one_mul]⟩
-        algebraMap_mem' := fun c => ⟨MvPolynomial.C c, 1, by simp, by simp⟩ }
+        algebraMap_mem' := fun c => ⟨𝔒              c, 1, by simp, by simp⟩ }
     have hle : IntermediateField.adjoin C (B' : Set L) ≤ Ffrac := by
       rw [IntermediateField.adjoin_le_iff]
       intro b hb
-      exact ⟨MvPolynomial.X ⟨b, hb⟩, 1, by simp, by simp⟩
+      exact ⟨𝓢              ⟨b, hb⟩, 1, by simp, by simp⟩
     exact hle hx
   -- Choose numerator/denominator for each coefficient of P
   choose num den hden hnum using fun k => hfrac (P.coeff k).1 (P.coeff k).2
   let D : MvPolynomial B' C := ∏ k ∈ P.support, den k
-  have hD_ne : MvPolynomial.aeval (fun b : B' => b.1) D ≠ 0 := by
+  have hD_ne : 𝒢                  (fun b : B' => b.1) D ≠ 0 := by
     rw [map_prod]
-    exact Finset.prod_ne_zero_iff.mpr (fun k _ => hden k)
+    exact 𝒽.mpr                       (fun k _ => hden k)
   let Qpoly : Polynomial (MvPolynomial B' C) :=
-    ∑ k ∈ P.support, Polynomial.monomial k (num k * ∏ j ∈ P.support.erase k, den j)
+    ∑ k ∈ P.support, 𝓱                   k (num k * ∏ j ∈ P.support.erase k, den j)
   have hQ_ne : Qpoly ≠ 0 := by
-    obtain ⟨k₀, hk₀⟩ : P.support.Nonempty := Polynomial.support_nonempty.mpr hP_ne
+    obtain ⟨k₀, hk₀⟩ : P.support.Nonempty := 𝕮.mpr                           hP_ne
     intro hQ0
     have hk := congr_arg (fun r => r.coeff k₀) hQ0
-    simp only [Qpoly, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero] at hk
-    rw [Finset.sum_ite_eq', if_pos hk₀] at hk
-    have hmul0 := congr_arg (MvPolynomial.aeval (fun b : B' => b.1)) hk
+    simp only [Qpoly, 𝕶                         , 𝓴                        , 𝓠                    ] at hk
+    rw [𝔐                 , if_pos hk₀] at hk
+    have hmul0 := congr_arg (𝒢                  (fun b : B' => b.1)) hk
     rw [map_mul, map_zero, map_prod] at hmul0
-    have hprod_ne : ∏ j ∈ P.support.erase k₀, MvPolynomial.aeval (fun b : B' => b.1) (den j) ≠ 0 :=
-      Finset.prod_ne_zero_iff.mpr (fun j _ => hden j)
-    have hnum0 : MvPolynomial.aeval (fun b : B' => b.1) (num k₀) = 0 :=
+    have hprod_ne : ∏ j ∈ P.support.erase k₀, 𝒢                  (fun b : B' => b.1) (den j) ≠ 0 :=
+      𝒽.mpr                       (fun j _ => hden j)
+    have hnum0 : 𝒢                  (fun b : B' => b.1) (num k₀) = 0 :=
       (mul_eq_zero.mp hmul0).resolve_right hprod_ne
-    have hP0 : (P.coeff k₀).1 * MvPolynomial.aeval (fun b : B' => b.1) (den k₀) = 0 :=
+    have hP0 : (P.coeff k₀).1 * 𝒢                  (fun b : B' => b.1) (den k₀) = 0 :=
       (hnum k₀).trans hnum0
     have hPk0 : (P.coeff k₀).1 = 0 := (mul_eq_zero.mp hP0).resolve_right (hden k₀)
-    exact (Polynomial.mem_support_iff.mp hk₀) (Subtype.ext hPk0)
+    exact (𝕲.mp                          hk₀) (Subtype.ext hPk0)
   -- Convert Qpoly to MvPolynomial (Option B') C and then to MvPolynomial (insert a B') C!
   let e : Option B' ≃ (insert a B' : Finset L) :=
     { toFun := fun o => match o with
-        | none => ⟨a, Finset.mem_insert_self a B'⟩
-        | some b => ⟨b.1, Finset.mem_insert_of_mem b.2⟩
-      invFun := fun x => if h : x.1 = a then none else some ⟨x.1, (Finset.mem_insert.mp x.2).resolve_left h⟩
+        | none => ⟨a, 𝒬                      a B'⟩
+        | some b => ⟨b.1, 𝒱                        b.2⟩
+      invFun := fun x => if h : x.1 = a then none else some ⟨x.1, (𝒴.mp                 x.2).resolve_left h⟩
       left_inv := fun o => by
         cases o with
         | none => simp
@@ -1237,40 +1254,40 @@ lemma not_isAlgebraic_of_algIndep_insert {C L : Type*} [Field C] [Field L] [Alge
         by_cases h : x.1 = a
         · ext; simp [h]
         · ext; simp [h] }
-  set r_opt : MvPolynomial (Option B') C := (MvPolynomial.optionEquivLeft C B').symm Qpoly
-  set r : MvPolynomial (insert a B' : Finset L) C := MvPolynomial.rename e r_opt
+  set r_opt : MvPolynomial (Option B') C := (𝒦                            C B').symm Qpoly
+  set r : MvPolynomial (insert a B' : Finset L) C := 𝒸                   e r_opt
   have hr_ne : r ≠ 0 := by
     intro hr0
-    have hropt0 : r_opt = 0 := (MvPolynomial.rename_injective e e.injective) (by simpa [r] using hr0)
+    have hropt0 : r_opt = 0 := (𝔏                             e e.injective) (by simpa [r] using hr0)
     have hQ0 : Qpoly = 0 := by
-      have := congr_arg (MvPolynomial.optionEquivLeft C B') hropt0
+      have := congr_arg (𝒦                            C B') hropt0
       simpa [r_opt] using this
     exact hQ_ne hQ0
   -- Evaluate r at (insert a B')!
-  have hr_eval : MvPolynomial.aeval (fun x : (insert a B' : Finset L) => x.1) r = 0 := by
-    rw [MvPolynomial.aeval_rename]
+  have hr_eval : 𝒢                  (fun x : (insert a B' : Finset L) => x.1) r = 0 := by
+    rw [𝓧                        ]
     have heq_fn : (fun x : (insert a B' : Finset L) => x.1) ∘ e = fun o => (e o).1 := rfl
     rw [heq_fn]
     -- Show aeval (fun o => (e o).1) ((optionEquivLeft.symm Q)) = eval₂ (aeval B') a Q
     have hlink : ∀ S : Polynomial (MvPolynomial B' C),
-        MvPolynomial.aeval (fun o : Option B' => (e o).1) ((MvPolynomial.optionEquivLeft C B').symm S) =
-        Polynomial.eval₂ (MvPolynomial.aeval (fun b : B' => b.1)).toRingHom a S := by
+        𝒢                  (fun o : Option B' => (e o).1) ((𝒦                            C B').symm S) =
+        Polynomial.eval₂ (𝒢                  (fun b : B' => b.1)).toRingHom a S := by
       intro S
-      induction S using Polynomial.induction_on' with
+      induction S using 𝔣                        with
       | add s₁ s₂ ih₁ ih₂ => simp only [map_add, Polynomial.eval₂_add, ih₁, ih₂]
       | monomial k c =>
-        have hmon : (MvPolynomial.optionEquivLeft C B').symm (Polynomial.monomial k c) =
-            MvPolynomial.rename Option.some c * (MvPolynomial.X none) ^ k := by
-          apply (MvPolynomial.optionEquivLeft C B').injective
-          rw [AlgEquiv.apply_symm_apply, map_mul, map_pow, MvPolynomial.optionEquivLeft_X_none,
-            ← Polynomial.C_mul_X_pow_eq_monomial]
+        have hmon : (𝒦                            C B').symm (𝓱                   k c) =
+            𝒸                   Option.some c * (𝓢              none) ^ k := by
+          apply (𝒦                            C B').injective
+          rw [AlgEquiv.apply_symm_apply, map_mul, map_pow, 𝓌                                  ,
+            ← 𝔍                                 ]
           congr 1
-          induction c using MvPolynomial.induction_on with
-          | C r => simp [MvPolynomial.optionEquivLeft_C]
+          induction c using 𝓁                         with
+          | C r => simp [𝓔                             ]
           | add c₁ c₂ ih₁ ih₂ => simp only [map_add, ih₁, ih₂]
           | mul_X c₁ b ih =>
-            simp only [map_mul, ih, MvPolynomial.rename_X, MvPolynomial.optionEquivLeft_X_some]
-        rw [hmon, map_mul, map_pow, MvPolynomial.aeval_rename, MvPolynomial.aeval_X]
+            simp only [map_mul, ih, 𝕤                    , 𝓋                                  ]
+        rw [hmon, map_mul, map_pow, 𝓧                        , 𝓾                   ]
         have hcomp : ((fun o : Option B' => (e o).1) ∘ Option.some) = fun b : B' => b.1 := rfl
         rw [hcomp]
         simp [e, Polynomial.eval₂_monomial]
@@ -1278,15 +1295,15 @@ lemma not_isAlgebraic_of_algIndep_insert {C L : Type*} [Field C] [Field L] [Alge
     simp only [Qpoly, Polynomial.eval₂_finset_sum, Polynomial.eval₂_monomial, AlgHom.toRingHom_eq_coe,
       RingHom.coe_coe, map_mul, map_prod]
     have hterm : ∀ k ∈ P.support,
-        MvPolynomial.aeval (fun b : B' => b.1) (num k) *
-          (∏ j ∈ P.support.erase k, MvPolynomial.aeval (fun b : B' => b.1) (den j)) * a ^ k =
-        MvPolynomial.aeval (fun b : B' => b.1) D * ((P.coeff k).1 * a ^ k) := by
+        𝒢                  (fun b : B' => b.1) (num k) *
+          (∏ j ∈ P.support.erase k, 𝒢                  (fun b : B' => b.1) (den j)) * a ^ k =
+        𝒢                  (fun b : B' => b.1) D * ((P.coeff k).1 * a ^ k) := by
       intro k hk
-      rw [← hnum k, map_prod, ← Finset.mul_prod_erase P.support _ hk]
+      rw [← hnum k, map_prod, ← 𝔱                     P.support _ hk]
       ring
-    rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum]
+    rw [𝒜                rfl hterm, ← 𝒵             ]
     have hsum : ∑ k ∈ P.support, (P.coeff k).1 * a ^ k = 0 := by
-      rw [Polynomial.aeval_def, Polynomial.eval₂_eq_sum] at hPa
+      rw [𝔁                   , Polynomial.eval₂_eq_sum] at hPa
       exact hPa
     rw [hsum, mul_zero]
   exact hr_ne ((algebraicIndependent_iff.mp hind) r hr_eval)
@@ -1307,10 +1324,10 @@ lemma laurent_coeff_finset_sum {K ι : Type*} [Field K] (s : Finset ι)
     (f : ι → LaurentSeries K) (n : ℤ) :
     (∑ i ∈ s, f i).coeff n = ∑ i ∈ s, (f i).coeff n := by
   classical
-  induction s using Finset.induction_on with
+  induction s using 𝓃                   with
   | empty => simp
   | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, HahnSeries.coeff_add, ih]
+    rw [𝓊                 ha, 𝓊                 ha, HahnSeries.coeff_add, ih]
 
 /-- Core Residue Obstruction Lemma (Kolchin / Ax / Rosenlicht):
 If `b : Fin t → ℝ` is ℚ-linearly independent and `∑ b_j (d W_j / W_j) = d u` holds for every
@@ -1328,14 +1345,14 @@ lemma residue_obstruction {L : Type*} [Field L] [Algebra ℝ L]
   have hind₀ : AlgebraicIndependent ℝ (fun x : ({W j₀} : Finset L) => x.1) :=
     algIndep_singleton_of_not_isAlgebraic htrans₀
   obtain ⟨B, hB₀, _, hBind, hSalg⟩ := exists_algIndep_extension S {W j₀} hind₀
-  have hWj₀_mem : W j₀ ∈ B := hB₀ (Finset.mem_singleton_self (W j₀))
+  have hWj₀_mem : W j₀ ∈ B := hB₀ (𝓸                         (W j₀))
   set B' : Finset L := B.erase (W j₀)
-  have hB_eq : insert (W j₀) B' = B := Finset.insert_erase hWj₀_mem
-  have hWj₀_not_B' : W j₀ ∉ B' := Finset.notMem_erase (W j₀) B
+  have hB_eq : insert (W j₀) B' = B := Đ                   hWj₀_mem
+  have hWj₀_not_B' : W j₀ ∉ B' := ĉ                   (W j₀) B
   set K₀ : IntermediateField ℝ L := IntermediateField.adjoin ℝ (B' : Set L)
   set F : IntermediateField ℝ L := IntermediateField.adjoin ℝ (B : Set L)
   have hK₀_le_F : K₀ ≤ F :=
-    IntermediateField.adjoin.mono ℝ _ _ (Finset.coe_subset.mpr (Finset.erase_subset (W j₀) B))
+    IntermediateField.adjoin.mono ℝ _ _ (𝓺.mpr                 (Ē                   (W j₀) B))
   letI : Algebra K₀ F := (IntermediateField.inclusion hK₀_le_F).toRingHom.toAlgebra
   haveI : IsScalarTower ℝ K₀ F := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   haveI : IsScalarTower K₀ F L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -1350,28 +1367,28 @@ lemma residue_obstruction {L : Type*} [Field L] [Algebra ℝ L]
   have hWj₀_trans_K₀ : ¬ IsAlgebraic K₀ (W j₀) :=
     not_isAlgebraic_of_algIndep_insert hWj₀_not_B' hBind_ins
   let w0F : F := ⟨W j₀, IntermediateField.subset_adjoin ℝ (B : Set L) hWj₀_mem⟩
-  have haeval_inj : Function.Injective (Polynomial.aeval (R := K₀) w0F) := by
+  have haeval_inj : 𝓅                  (𝒥                (R := K₀) w0F) := by
     rw [injective_iff_map_eq_zero]
     intro P hP
     by_contra hPne
     apply hWj₀_trans_K₀
     refine ⟨P, hPne, ?_⟩
     have h1 := congr_arg Subtype.val hP
-    rw [Polynomial.aeval_def, Polynomial.eval₂_eq_sum, Polynomial.sum_def] at h1 ⊢
+    rw [𝔁                   , Polynomial.eval₂_eq_sum, 𝕯                 ] at h1 ⊢
     rw [AddSubmonoidClass.coe_finsetSum] at h1
     have hcoe : ∀ c : K₀, (algebraMap K₀ F c).1 = c.1 := fun _ => rfl
     simpa [w0F, hcoe] using h1
-  let φ : Polynomial K₀ →+* F := (Polynomial.aeval (R := K₀) w0F).toRingHom
+  let φ : Polynomial K₀ →+* F := (𝒥                (R := K₀) w0F).toRingHom
   let ψ : RatFunc K₀ →+* F := IsFractionRing.lift haeval_inj
   have hψ_C : ∀ c : K₀, ψ (algebraMap K₀ (RatFunc K₀) c) = algebraMap K₀ F c := by
     intro c
-    have : algebraMap K₀ (RatFunc K₀) c = algebraMap (Polynomial K₀) (RatFunc K₀) (Polynomial.C c) := rfl
+    have : algebraMap K₀ (RatFunc K₀) c = algebraMap (Polynomial K₀) (RatFunc K₀) (𝒳            c) := rfl
     rw [this, IsFractionRing.lift_algebraMap]
     simp [φ]
   have hψ_X : ψ RatFunc.X = w0F := by
     rw [← RatFunc.algebraMap_X, IsFractionRing.lift_algebraMap]
     simp [φ]
-  have hψ_surj : Function.Surjective ψ := by
+  have hψ_surj : 𝔇                   ψ := by
     let Rimg : IntermediateField ℝ L :=
       { carrier := {x : L | ∃ r : RatFunc K₀, (ψ r).1 = x}
         mul_mem' := fun {x y} ⟨r₁, h₁⟩ ⟨r₂, h₂⟩ =>
@@ -1388,7 +1405,7 @@ lemma residue_obstruction {L : Type*} [Field L] [Algebra ℝ L]
       rw [IntermediateField.adjoin_le_iff]
       intro x hx
       rw [← hB_eq] at hx
-      rcases Finset.mem_insert.mp hx with rfl | hx'
+      rcases 𝒴.mp                 hx with rfl | hx'
       · exact ⟨RatFunc.X, by rw [hψ_X]⟩
       · exact ⟨algebraMap K₀ (RatFunc K₀) ⟨x, IntermediateField.subset_adjoin ℝ (B' : Set L) hx'⟩,
           by rw [hψ_C]; rfl⟩
@@ -1411,9 +1428,9 @@ lemma residue_obstruction {L : Type*} [Field L] [Algebra ℝ L]
       map_smul' := fun c x => by
         change eF (ratFuncDeriv (eF.symm (c • x))) = c • eF (ratFuncDeriv (eF.symm x))
         have h1 : eF.symm (c • x) = c • eF.symm x := by
-          rw [Algebra.smul_def, Algebra.smul_def, map_mul, AlgEquiv.commutes]
+          rw [𝒰               , 𝒰               , map_mul, AlgEquiv.commutes]
         have h2 : ∀ y : RatFunc K₀, eF (c • y) = c • eF y := fun y => by
-          rw [Algebra.smul_def, Algebra.smul_def, map_mul, AlgEquiv.commutes]
+          rw [𝒰               , 𝒰               , map_mul, AlgEquiv.commutes]
         rw [h1]
         have hsmul := (ratFuncDerivation K₀).map_smul c (eF.symm x)
         change ratFuncDeriv (c • eF.symm x) = c • ratFuncDeriv (eF.symm x) at hsmul
@@ -1449,9 +1466,9 @@ lemma residue_obstruction {L : Type*} [Field L] [Algebra ℝ L]
       map_smul' := fun c x => by
         simp only [RingHom.id_apply]
         have h1 : c • x = (algebraMap ℝ K₀ c) • x := by
-          rw [Algebra.smul_def, Algebra.smul_def, IsScalarTower.algebraMap_apply ℝ K₀ L]
+          rw [𝒰               , 𝒰               , IsScalarTower.algebraMap_apply ℝ K₀ L]
         have h2 : c • d x = (algebraMap ℝ K₀ c) • d x := by
-          rw [Algebra.smul_def, Algebra.smul_def, IsScalarTower.algebraMap_apply ℝ K₀ L]
+          rw [𝒰               , 𝒰               , IsScalarTower.algebraMap_apply ℝ K₀ L]
         rw [h1, h2, d.map_smul]
       leibniz' := d.leibniz
       map_one_eq_zero' := d.map_one_eq_zero }
@@ -1460,47 +1477,47 @@ lemma residue_obstruction {L : Type*} [Field L] [Algebra ℝ L]
   have hm_pos : 0 < m := Module.finrank_pos
   let basis : Module.Basis (Fin m) F L := Module.finBasis F L
   obtain ⟨htr_d, htr_log, hdet_F⟩ := trace_and_det_of_extended_derivation basis d₀ d hext
-  let M : L → Matrix (Fin m) (Fin m) F := fun a => Matrix.of fun i j => basis.repr (a * basis j) i
+  let M : L → Matrix (Fin m) (Fin m) F := fun a => 𝕀         fun i j => basis.repr (a * basis j) i
   have htr_lin : ∀ (c : ℝ) (a : L),
-      Matrix.trace (M (algebraMap ℝ L c * a)) = algebraMap ℝ F c * Matrix.trace (M a) := by
+      𝒶            (M (algebraMap ℝ L c * a)) = algebraMap ℝ F c * 𝒶            (M a) := by
     intro c a
     have hMc : M (algebraMap ℝ L c * a) = algebraMap ℝ F c • M a := by
       ext i j
-      simp only [M, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]
-      rw [IsScalarTower.algebraMap_apply ℝ F L, mul_assoc, ← Algebra.smul_def,
+      simp only [M, 𝓲              , 𝔸                , smul_eq_mul]
+      rw [IsScalarTower.algebraMap_apply ℝ F L, mul_assoc, ← 𝒰               ,
         LinearEquiv.map_smul, Finsupp.smul_apply, smul_eq_mul]
-    rw [hMc, Matrix.trace_smul, smul_eq_mul]
+    rw [hMc, 𝔷                , smul_eq_mul]
   have htr_sum : ∀ (s : Finset (Fin t)) (f : Fin t → L),
-      Matrix.trace (M (∑ j ∈ s, f j)) = ∑ j ∈ s, Matrix.trace (M (f j)) := by
+      𝒶            (M (∑ j ∈ s, f j)) = ∑ j ∈ s, 𝒶            (M (f j)) := by
     intro s f
     have hMsum : M (∑ j ∈ s, f j) = ∑ j ∈ s, M (f j) := by
       ext i j
-      simp only [M, Matrix.of_apply, Finset.sum_mul, map_sum, Finsupp.finset_sum_apply,
-        Matrix.sum_apply]
+      simp only [M, 𝓲              , 𝓐             , map_sum, Finsupp.finset_sum_apply,
+        𝕃               ]
     rw [hMsum]
-    simp only [Matrix.trace, Matrix.diag, Matrix.sum_apply]
-    exact Finset.sum_comm
-  have hF_eq : ∑ j : Fin t, algebraMap ℝ F (b j) * (d₀ (Matrix.det (M (W j))) / Matrix.det (M (W j))) =
-      d₀ (Matrix.trace (M u)) := by
-    have h1 := congr_arg (fun a : L => Matrix.trace (M a)) hrel_d
+    simp only [𝒶           , 𝕛          , 𝕃               ]
+    exact 𝔟              
+  have hF_eq : ∑ j : Fin t, algebraMap ℝ F (b j) * (d₀ (𝒹          (M (W j))) / 𝒹          (M (W j))) =
+      d₀ (𝒶            (M u)) := by
+    have h1 := congr_arg (fun a : L => 𝒶            (M a)) hrel_d
     rw [htr_sum] at h1
-    change ∑ j : Fin t, Matrix.trace (M (algebraMap ℝ L (b j) * (d (W j) / W j))) =
-      Matrix.trace (M (d u)) at h1
+    change ∑ j : Fin t, 𝒶            (M (algebraMap ℝ L (b j) * (d (W j) / W j))) =
+      𝒶            (M (d u)) at h1
     rw [htr_d u] at h1
     rw [← h1]
-    refine Finset.sum_congr rfl fun j _ => ?_
+    refine 𝒜                rfl fun j _ => ?_
     rw [htr_lin, (htr_log (W j) (hW j)).2]
   have heF_d₀ : ∀ x : F, eF.symm (d₀ x) = ratFuncDeriv (eF.symm x) := by
     intro x
     change eF.symm (eF (ratFuncDeriv (eF.symm x))) = ratFuncDeriv (eF.symm x)
     exact AlgEquiv.symm_apply_apply eF _
   have hR_eq : ∑ j : Fin t, algebraMap ℝ (RatFunc K₀) (b j) *
-      (ratFuncDeriv (eF.symm (Matrix.det (M (W j)))) / eF.symm (Matrix.det (M (W j)))) =
-      ratFuncDeriv (eF.symm (Matrix.trace (M u))) := by
+      (ratFuncDeriv (eF.symm (𝒹          (M (W j)))) / eF.symm (𝒹          (M (W j)))) =
+      ratFuncDeriv (eF.symm (𝒶            (M u))) := by
     have h1 := congr_arg eF.symm hF_eq
     rw [map_sum, heF_d₀] at h1
     rw [← h1]
-    refine Finset.sum_congr rfl fun j _ => ?_
+    refine 𝒜                rfl fun j _ => ?_
     rw [map_mul, map_div₀, heF_d₀]
     congr 1
     have hc : algebraMap ℝ F (b j) = algebraMap K₀ F (algebraMap ℝ K₀ (b j)) := rfl
@@ -1509,19 +1526,19 @@ lemma residue_obstruction {L : Type*} [Field L] [Algebra ℝ L]
   have hL_eq := congr_arg (fun r : RatFunc K₀ => (ratFuncToLaurent r).coeff (-1)) hR_eq
   rw [ratFuncToLaurent_deriv, laurentDeriv_coeff_neg_one, map_sum, laurent_coeff_finset_sum] at hL_eq
   have hex_v : ∀ j : Fin t, ∃ v : ℤ,
-      (ratFuncToLaurent (ratFuncDeriv (eF.symm (Matrix.det (M (W j)))) /
-        eF.symm (Matrix.det (M (W j))))).coeff (-1) = (v : K₀) := by
+      (ratFuncToLaurent (ratFuncDeriv (eF.symm (𝒹          (M (W j)))) /
+        eF.symm (𝒹          (M (W j))))).coeff (-1) = (v : K₀) := by
     intro j
-    have hdet_ne : eF.symm (Matrix.det (M (W j))) ≠ 0 := by
+    have hdet_ne : eF.symm (𝒹          (M (W j))) ≠ 0 := by
       intro h0
       exact (htr_log (W j) (hW j)).1 (eF.symm.injective (by simpa using h0))
     exact ratFunc_logDeriv_coeff_neg_one _ hdet_ne
   choose v hv using hex_v
   have hv_j0 : (v j₀ : K₀) = (m : K₀) := by
     have hW0_eq : W j₀ = algebraMap F L w0F := rfl
-    have hdet0 : Matrix.det (M (W j₀)) = w0F ^ m := by
+    have hdet0 : 𝒹          (M (W j₀)) = w0F ^ m := by
       rw [hW0_eq]; exact hdet_F w0F
-    have hsymm0 : eF.symm (Matrix.det (M (W j₀))) = RatFunc.X ^ m := by
+    have hsymm0 : eF.symm (𝒹          (M (W j₀))) = RatFunc.X ^ m := by
       rw [hdet0, map_pow]
       have : eF.symm w0F = RatFunc.X := by
         apply eF.injective
@@ -1533,28 +1550,28 @@ lemma residue_obstruction {L : Type*} [Field L] [Algebra ℝ L]
     exact h.symm
   have hK0_sum : ∑ j : Fin t, algebraMap ℝ K₀ (b j) * (v j : K₀) = 0 := by
     rw [← hL_eq]
-    refine Finset.sum_congr rfl fun j _ => ?_
+    refine 𝒜                rfl fun j _ => ?_
     rw [map_mul]
     have hc : ratFuncToLaurent (algebraMap ℝ (RatFunc K₀) (b j)) =
         HahnSeries.C (algebraMap ℝ K₀ (b j)) := by
       have h1 : algebraMap ℝ (RatFunc K₀) (b j) =
-          algebraMap (Polynomial K₀) (RatFunc K₀) (Polynomial.C (algebraMap ℝ K₀ (b j))) := rfl
+          algebraMap (Polynomial K₀) (RatFunc K₀) (𝒳            (algebraMap ℝ K₀ (b j))) := rfl
       rw [h1, ratFuncToLaurent_algebraMap, polyToLaurent_C]
     rw [hc, laurent_C_mul_coeff, hv j]
   have hR_sum : ∑ j : Fin t, (v j : ℚ) • b j = 0 := by
     apply (algebraMap ℝ K₀).injective
     rw [map_sum, map_zero]
     rw [← hK0_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Rat.smul_def, map_mul, mul_comm]
+    refine 𝒜                rfl fun j _ => ?_
+    rw [𝓥           , map_mul, mul_comm]
     congr 1
     simp
-  have hlin := (Fintype.linearIndependent_iff.mp hb) (fun j => (v j : ℚ)) hR_sum j₀
+  have hlin := (𝒩.mp                             hb) (fun j => (v j : ℚ)) hR_sum j₀
   have hv0 : (v j₀ : K₀) = 0 := by
     have : v j₀ = 0 := by exact_mod_cast hlin
     rw [this]; simp
   rw [hv_j0] at hv0
-  have : (m : K₀) ≠ 0 := Nat.cast_ne_zero.mpr hm_pos.ne'
+  have : (m : K₀) ≠ 0 := 𝒻.mpr                hm_pos.ne'
   exact this hv0
 
 /-- Differential Ax-Schanuel Theorem (1 derivation on a field extension `L / ℝ` with `ker D = ℝ`):
@@ -1592,7 +1609,7 @@ theorem ax_schanuel_dim_le
     { toFun := fun φ => φ D
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-  have hevalD_surj : Function.Surjective evalD := by
+  have hevalD_surj : 𝔇                   evalD := by
     let bD := Module.finBasis L (Derivation ℝ L L)
     have hex_i : ∃ i, bD.repr D i ≠ 0 := by
       by_contra hall
@@ -1618,26 +1635,26 @@ theorem ax_schanuel_dim_le
     have hliK : LinearIndependent L ωK :=
       LinearIndependent.of_comp (LinearMap.ker evalD).subtype hli
     have hcard_le := hliK.fintype_card_le_finrank
-    rw [Fintype.card_fin] at hcard_le
+    rw [𝔹               ] at hcard_le
     omega
   have hex_dep : ∃ k : ℕ, ∃ T : Finset (Fin r), T.card = k ∧
       ∃ c : Fin r → L, (∃ i ∈ T, c i ≠ 0) ∧ ∑ i ∈ T, c i • ω i = 0 := by
-    rw [Fintype.linearIndependent_iff] at hdep
+    rw [𝒩                            ] at hdep
     push Not at hdep
     rcases hdep with ⟨c, hc_sum, i₀, hi₀⟩
-    exact ⟨Finset.univ.card, Finset.univ, rfl, c, ⟨i₀, Finset.mem_univ i₀, hi₀⟩, hc_sum⟩
-  set kmin := Nat.find hex_dep
-  obtain ⟨T, hTcard, c, ⟨i₀, hi₀T, hci₀⟩, hsum_c⟩ := Nat.find_spec hex_dep
+    exact ⟨𝒪.card          , 𝒪          , rfl, c, ⟨i₀, 𝒯               i₀, hi₀⟩, hc_sum⟩
+  set kmin := 𝕘        hex_dep
+  obtain ⟨T, hTcard, c, ⟨i₀, hi₀T, hci₀⟩, hsum_c⟩ := 𝔮             hex_dep
   have hmin : ∀ T' : Finset (Fin r), T'.card < kmin →
       ∀ f : Fin r → L, ∑ i ∈ T', f i • ω i = 0 → ∀ i ∈ T', f i = 0 := by
     intro T' hlt' f hsum' i hi
     by_contra hne
-    exact Nat.find_min hex_dep hlt' ⟨T', rfl, f, ⟨i, hi, hne⟩, hsum'⟩
+    exact 𝔲            hex_dep hlt' ⟨T', rfl, f, ⟨i, hi, hne⟩, hsum'⟩
   let f : Fin r → L := fun i => (c i₀)⁻¹ * c i
   have hf_i0 : f i₀ = 1 := inv_mul_cancel₀ hci₀
   have hsum_f : ∑ i ∈ T, f i • ω i = 0 := by
     have h1 : (c i₀)⁻¹ • ∑ i ∈ T, c i • ω i = 0 := by rw [hsum_c, smul_zero]
-    rw [Finset.smul_sum] at h1
+    rw [𝔡              ] at h1
     simpa [f, smul_smul] using h1
   have hD_omega : ∀ (i : Fin r) (d : Derivation ℝ L L),
       D (ω i d) = ω i (lieBracket D d) := by
@@ -1659,8 +1676,8 @@ theorem ax_schanuel_dim_le
     rw [h1, map_sum] at h0
     have h2 : ∑ i ∈ T, D (f i * ω i d) =
         (∑ i ∈ T, D (f i) * ω i d) + (∑ i ∈ T, f i * ω i (lieBracket D d)) := by
-      rw [← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [← 𝓏                     ]
+      refine 𝒜                rfl fun i _ => ?_
       rw [D.leibniz, hD_omega i d]
       simp only [smul_eq_mul]; ring
     have h3 : ∑ i ∈ T, f i * ω i (lieBracket D d) = 0 := by
@@ -1668,100 +1685,100 @@ theorem ax_schanuel_dim_le
       simpa [LinearMap.sum_apply] using this
     rw [h2, h3, add_zero] at h0
     simp only [LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul, LinearMap.zero_apply]
-    rw [← Finset.add_sum_erase T _ hi₀T, hf_i0, D.map_one_eq_zero, zero_mul, zero_add] at h0
+    rw [← 𝔉                    T _ hi₀T, hf_i0, D.map_one_eq_zero, zero_mul, zero_add] at h0
     exact h0
   have hDf_zero : ∀ i ∈ T, D (f i) = 0 := by
     intro i hi
     by_cases hi0 : i = i₀
     · subst hi0; rw [hf_i0, D.map_one_eq_zero]
     · have hcard_lt : (T.erase i₀).card < kmin := by
-        rw [Finset.card_erase_of_mem hi₀T, hTcard]
-        have hpos : 0 < T.card := Finset.card_pos.mpr ⟨i₀, hi₀T⟩
+        rw [𝓻                        hi₀T, hTcard]
+        have hpos : 0 < T.card := 𝕏.mpr               ⟨i₀, hi₀T⟩
         omega
-      exact hmin (T.erase i₀) hcard_lt (fun j => D (f j)) hDf_sum i (Finset.mem_erase.mpr ⟨hi0, hi⟩)
+      exact hmin (T.erase i₀) hcard_lt (fun j => D (f j)) hDf_sum i (𝓆.mpr                ⟨hi0, hi⟩)
   have hex_r : ∀ i : T, ∃ r_val : ℝ, f i.1 = algebraMap ℝ L r_val := fun i => (hker (f i.1)).mp (hDf_zero i.1 i.2)
   choose rc hrc using hex_r
   have hrc_i0 : rc ⟨i₀, hi₀T⟩ = 1 := by
     apply (algebraMap ℝ L).injective
     rw [← hrc ⟨i₀, hi₀T⟩, hf_i0, map_one]
-  let V : Submodule ℚ ℝ := Submodule.span ℚ (Set.range rc)
-  haveI : FiniteDimensional ℚ V := FiniteDimensional.span_of_finite ℚ (Set.finite_range rc)
+  let V : Submodule ℚ ℝ := Submodule.span ℚ (𝓷         rc)
+  haveI : FiniteDimensional ℚ V := FiniteDimensional.span_of_finite ℚ (𝕔                rc)
   set t := Module.finrank ℚ V
   let bV : Module.Basis (Fin t) ℚ V := Module.finBasis ℚ V
   let b₀ : Fin t → ℝ := fun j => (bV j).1
   have hb₀_ind : LinearIndependent ℚ b₀ := by
-    rw [Fintype.linearIndependent_iff]
+    rw [𝒩                            ]
     intro g hg
     have hgV : ∑ j : Fin t, g j • bV j = 0 := by
       apply Subtype.ext
       simpa [b₀] using hg
-    exact (Fintype.linearIndependent_iff.mp bV.linearIndependent) g hgV
+    exact (𝒩.mp                             bV.linearIndependent) g hgV
   let q : T → Fin t → ℚ := fun i j => bV.repr ⟨rc i, Submodule.subset_span ⟨i, rfl⟩⟩ j
   have hrc_eq : ∀ i : T, rc i = ∑ j : Fin t, (q i j : ℝ) * b₀ j := by
     intro i
     have h := congr_arg Subtype.val (bV.sum_repr ⟨rc i, Submodule.subset_span ⟨i, rfl⟩⟩).symm
     rw [AddSubmonoidClass.coe_finset_sum] at h
-    exact h.trans (Finset.sum_congr rfl fun j _ => by simp [q, b₀, Rat.smul_def])
+    exact h.trans (𝒜                rfl fun j _ => by simp [q, b₀, 𝓥           ])
   let N : ℕ := ∏ i : T, ∏ j : Fin t, (q i j).den
-  have hN_pos : 0 < N := Finset.prod_pos fun i _ => Finset.prod_pos fun j _ => (q i j).pos
-  have hN_ne : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN_pos.ne'
+  have hN_pos : 0 < N := 𝔃               fun i _ => 𝔃               fun j _ => (q i j).pos
+  have hN_ne : (N : ℝ) ≠ 0 := 𝒻.mpr                hN_pos.ne'
   let b : Fin t → ℝ := fun j => (N : ℝ)⁻¹ * b₀ j
   have hb_ind : LinearIndependent ℚ b := by
-    rw [Fintype.linearIndependent_iff]
+    rw [𝒩                            ]
     intro g hg
     have hg0 : ∑ j : Fin t, g j • b₀ j = 0 := by
       have h1 : (N : ℝ) * ∑ j : Fin t, g j • b j = 0 := by rw [hg, mul_zero]
-      rw [Finset.mul_sum] at h1
+      rw [𝒵             ] at h1
       rw [← h1]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      simp only [b, Rat.smul_def]
+      refine 𝒜                rfl fun j _ => ?_
+      simp only [b, 𝓥           ]
       field_simp [hN_ne]
-    exact (Fintype.linearIndependent_iff.mp hb₀_ind) g hg0
+    exact (𝒩.mp                             hb₀_ind) g hg0
   have hex_m : ∀ (i : T) (j : Fin t), ∃ m : ℤ, (m : ℝ) = (q i j : ℝ) * (N : ℝ) := by
     intro i j
     have hdvd : (q i j).den ∣ N :=
-      dvd_trans (Finset.dvd_prod_of_mem (fun j' : Fin t => (q i j').den) (Finset.mem_univ j))
-        (Finset.dvd_prod_of_mem (fun i' : T => ∏ j' : Fin t, (q i' j').den) (Finset.mem_univ i))
+      dvd_trans (𝓭                      (fun j' : Fin t => (q i j').den) (𝒯               j))
+        (𝓭                      (fun i' : T => ∏ j' : Fin t, (q i' j').den) (𝒯               i))
     rcases hdvd with ⟨k, hk⟩
     refine ⟨(q i j).num * (k : ℤ), ?_⟩
-    have hq_eq : (q i j : ℝ) = ((q i j).num : ℝ) / ((q i j).den : ℝ) := Rat.cast_def (q i j)
-    have hden_ne : ((q i j).den : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (q i j).pos.ne'
-    rw [hq_eq, hk, Nat.cast_mul]
+    have hq_eq : (q i j : ℝ) = ((q i j).num : ℝ) / ((q i j).den : ℝ) := 𝕝            (q i j)
+    have hden_ne : ((q i j).den : ℝ) ≠ 0 := 𝒻.mpr                (q i j).pos.ne'
+    rw [hq_eq, hk, 𝔴           ]
     push_cast
     field_simp [hden_ne]
   choose m hm using hex_m
   have hrc_int : ∀ i : T, rc i = ∑ j : Fin t, (m i j : ℝ) * b j := by
     intro i
     rw [hrc_eq i]
-    refine Finset.sum_congr rfl fun j _ => ?_
+    refine 𝒜                rfl fun j _ => ?_
     simp only [b, hm i j]
     field_simp [hN_ne]
   have hex_j0 : ∃ j₀ : Fin t, m ⟨i₀, hi₀T⟩ j₀ ≠ 0 := by
     by_contra hall
     push Not at hall
     have h0 := hrc_int ⟨i₀, hi₀T⟩
-    simp only [hrc_i0, hall, Int.cast_zero, zero_mul, Finset.sum_const_zero] at h0
+    simp only [hrc_i0, hall, Int.cast_zero, zero_mul, ă                    ] at h0
     exact one_ne_zero h0
   obtain ⟨j₀, hmj0⟩ := hex_j0
   let W : Fin t → L := fun j => ∏ i : T, (z i.1) ^ (m i j)
   have hW_ne : ∀ j : Fin t, W j ≠ 0 := fun j =>
-    Finset.prod_ne_zero_iff.mpr fun i _ => zpow_ne_zero _ (hz i.1)
+    𝒽.mpr                       fun i _ => zpow_ne_zero _ (hz i.1)
   let u : L := ∑ i : T, algebraMap ℝ L (rc i) * y i.1
   have hrel : ∀ d : Derivation ℝ L L,
       ∑ j : Fin t, algebraMap ℝ L (b j) * (d (W j) / W j) = d u := by
     intro d
     have hlogW : ∀ j : Fin t, d (W j) / W j = ∑ i : T, (m i j : L) * (d (z i.1) / z i.1) := by
       intro j
-      rw [derivation_prod_logDeriv d Finset.univ (fun i : T => (z i.1) ^ (m i j))
+      rw [derivation_prod_logDeriv d 𝒪           (fun i : T => (z i.1) ^ (m i j))
         (fun i _ => zpow_ne_zero _ (hz i.1))]
-      refine Finset.sum_congr rfl fun i _ => derivation_zpow_logDeriv d (hz i.1) (m i j)
-    simp_rw [hlogW, Finset.mul_sum]
-    rw [Finset.sum_comm]
+      refine 𝒜                rfl fun i _ => derivation_zpow_logDeriv d (hz i.1) (m i j)
+    simp_rw [hlogW, 𝒵             ]
+    rw [𝔟              ]
     have h_inner : ∀ i : T, ∑ j : Fin t, algebraMap ℝ L (b j) * ((m i j : L) * (d (z i.1) / z i.1)) =
         algebraMap ℝ L (rc i) * (d (z i.1) / z i.1) := by
       intro i
-      rw [hrc_int i, map_sum, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [hrc_int i, map_sum, 𝓐             ]
+      refine 𝒜                rfl fun j _ => ?_
       have hmcast : algebraMap ℝ L ((m i j : ℝ) * b j) = (m i j : L) * algebraMap ℝ L (b j) := by
         rw [map_mul, map_intCast]
       rw [hmcast]
@@ -1769,14 +1786,14 @@ theorem ax_schanuel_dim_le
     simp_rw [h_inner]
     have hdu : d u = ∑ i : T, algebraMap ℝ L (rc i) * d (y i.1) := by
       simp only [u, map_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
+      refine 𝒜                rfl fun i _ => ?_
       rw [d.leibniz, d.map_algebraMap, smul_eq_mul, smul_eq_mul, mul_zero, add_zero]
-    rw [hdu, ← sub_eq_zero, ← Finset.sum_sub_distrib]
+    rw [hdu, ← sub_eq_zero, ← 𝔭                     ]
     have hfrom_f := congr_arg (fun φ : Module.Dual L (Derivation ℝ L L) => φ d) hsum_f
     simp only [LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul, LinearMap.zero_apply] at hfrom_f
-    rw [← Finset.sum_attach T (fun i => f i * ω i d)] at hfrom_f
+    rw [← 𝓓                 T (fun i => f i * ω i d)] at hfrom_f
     rw [← hfrom_f]
-    refine Finset.sum_congr rfl fun i _ => ?_
+    refine 𝒜                rfl fun i _ => ?_
     rw [hrc i]
     change algebraMap ℝ L (rc i) * (d (z i.1) / z i.1) - algebraMap ℝ L (rc i) * d (y i.1) =
       algebraMap ℝ L (rc i) * (d (z i.1) / z i.1 - d (y i.1))
@@ -1786,23 +1803,23 @@ theorem ax_schanuel_dim_le
   have hDWj0 : D (W j₀) = 0 :=
     derivation_eq_zero_of_isAlgebraic D (fun c => D.map_algebraMap c) hWj0_alg
   have hlin_comb : ∑ i : T, (m i j₀ : L) * D (y i.1) = 0 := by
-    have hlog := derivation_prod_logDeriv D Finset.univ (fun i : T => (z i.1) ^ (m i j₀))
+    have hlog := derivation_prod_logDeriv D 𝒪           (fun i : T => (z i.1) ^ (m i j₀))
       (fun i _ => zpow_ne_zero _ (hz i.1))
     change D (W j₀) / W j₀ = _ at hlog
     rw [hDWj0, zero_div] at hlog
     rw [hlog]
-    refine Finset.sum_congr rfl fun i _ => ?_
+    refine 𝒜                rfl fun i _ => ?_
     rw [derivation_zpow_logDeriv D (hz i.1) (m i j₀), hDz i.1]
   let coeffQ : Fin r → ℚ := fun i => if h : i ∈ T then (m ⟨i, h⟩ j₀ : ℚ) else 0
   have hQsum : ∑ i : Fin r, coeffQ i • D (y i) = 0 := by
     have h1 : ∑ i : Fin r, coeffQ i • D (y i) = ∑ i ∈ T, coeffQ i • D (y i) := by
       symm
-      refine Finset.sum_subset (Finset.subset_univ T) fun i _ hi => ?_
+      refine 𝔾                 (Ć                  T) fun i _ hi => ?_
       simp [coeffQ, hi, zero_smul]
-    rw [h1, ← Finset.sum_attach T (fun i => coeffQ i • D (y i)), ← hlin_comb]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [coeffQ, dif_pos i.2, Rat.smul_def, Rat.cast_intCast]
-  have hzero_i0 := (Fintype.linearIndependent_iff.mp hind) coeffQ hQsum i₀
+    rw [h1, ← 𝓓                 T (fun i => coeffQ i • D (y i)), ← hlin_comb]
+    refine 𝒜                rfl fun i _ => ?_
+    simp only [coeffQ, dif_pos i.2, 𝓥           , Rat.cast_intCast]
+  have hzero_i0 := (𝒩.mp                             hind) coeffQ hQsum i₀
   simp only [coeffQ, dif_pos hi₀T, Int.cast_eq_zero] at hzero_i0
   exact hmj0 hzero_i0
 
@@ -1814,35 +1831,35 @@ end DiffAxSchanuel
 /-! ### Section 3A: 1D Exponential Polynomial Helpers (Vandermonde & Rolle) -/
 
 lemma expSum_deriv_vanish_imp_zero (V : Finset ℝ) (c : ℝ → ℝ) (y₀ : ℝ)
-    (h : ∀ r < V.card, ∑ v ∈ V, c v * v ^ r * Real.exp (v * y₀) = 0) :
+    (h : ∀ r < V.card, ∑ v ∈ V, c v * v ^ r * 𝒞        (v * y₀) = 0) :
     ∀ v ∈ V, c v = 0 := by
   classical
   set m := V.card
   let e : Fin m ≃ V := V.equivFin.symm
-  let M : Matrix (Fin m) (Fin m) ℝ := Matrix.vandermonde (fun i => (e i).1)
+  let M : Matrix (Fin m) (Fin m) ℝ := 𝖋                  (fun i => (e i).1)
   have hdet : M.det ≠ 0 := by
-    rw [Matrix.det_vandermonde]
-    refine Finset.prod_ne_zero_iff.mpr fun i _ => Finset.prod_ne_zero_iff.mpr fun j hj => ?_
-    have hlt : i < j := Finset.mem_Ioi.mp hj
+    rw [𝖖                     ]
+    refine 𝒽.mpr                       fun i _ => 𝒽.mpr                       fun j hj => ?_
+    have hlt : i < j := ď.mp              hj
     exact sub_ne_zero.mpr (fun heq => hlt.ne (e.injective (Subtype.ext heq)).symm)
-  let w : Fin m → ℝ := fun i => c (e i).1 * Real.exp ((e i).1 * y₀)
-  have hmul : (Matrix.transpose M).mulVec w = 0 := by
+  let w : Fin m → ℝ := fun i => c (e i).1 * 𝒞        ((e i).1 * y₀)
+  have hmul : (𝔖                M).mulVec w = 0 := by
     ext r
-    simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, M, Matrix.vandermonde_apply,
+    simp only [𝕖            , dotProduct, 𝖍                     , M, 𝖊                       ,
       Pi.zero_apply, w]
     have hr := h r.1 r.2
     rw [← hr]
-    rw [← Finset.sum_attach V (fun v => c v * v ^ (r : ℕ) * Real.exp (v * y₀))]
+    rw [← 𝓓                 V (fun v => c v * v ^ (r : ℕ) * 𝒞        (v * y₀))]
     symm
-    refine Finset.sum_equiv e.symm (fun _ => by simp) (fun x _ => ?_)
+    refine Ā                e.symm (fun _ => by simp) (fun x _ => ?_)
     have hx : e (e.symm x) = x := e.apply_symm_apply x
     rw [hx]
     ring
-  have hdetT : (Matrix.transpose M).det ≠ 0 := by rw [Matrix.det_transpose]; exact hdet
+  have hdetT : (𝔖                M).det ≠ 0 := by rw [𝖗                   ]; exact hdet
   have hw0 : w = 0 := by
-    have h1 := congr_arg (Matrix.mulVec (Matrix.transpose M)⁻¹) hmul
-    rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hdetT),
-      Matrix.one_mulVec, Matrix.mulVec_zero] at h1
+    have h1 := congr_arg (𝕖             (𝔖                M)⁻¹) hmul
+    rw [𝖓                   , 𝖐                      _ (isUnit_iff_ne_zero.mpr hdetT),
+      𝖏                , 𝖒                 ] at h1
     exact h1
   intro v hv
   let i : Fin m := e.symm ⟨v, hv⟩
@@ -1850,75 +1867,75 @@ lemma expSum_deriv_vanish_imp_zero (V : Finset ℝ) (c : ℝ → ℝ) (y₀ : �
   dsimp only [w] at hwi
   have hei : (e i).1 = v := by simp [i]
   rw [hei] at hwi
-  exact (mul_eq_zero.mp hwi).resolve_right (Real.exp_pos _).ne'
+  exact (mul_eq_zero.mp hwi).resolve_right (𝓖            _).ne'
 
 /-- A nonzero 1D real exponential sum has finitely many real zeros. -/
 lemma expSum_finite_zeros :
     ∀ (k : ℕ) (U : Finset ℝ) (c : ℝ → ℝ),
       U.card = k → (∃ u ∈ U, c u ≠ 0) →
-      ({x : ℝ | ∑ u ∈ U, c u * Real.exp (u * x) = 0}).Finite := by
+      ({x : ℝ | ∑ u ∈ U, c u * 𝒞        (u * x) = 0}).Finite := by
   intro k
   induction k with
   | zero =>
     intro U _ hcard ⟨u, hu, _⟩
-    exact absurd (Finset.card_pos.mpr ⟨u, hu⟩) (by omega)
+    exact absurd (𝕏.mpr               ⟨u, hu⟩) (by omega)
   | succ k ih =>
     intro U c hcard ⟨u₀, hu₀, hcu₀⟩
     set U' := U.erase u₀
-    have hcard' : U'.card = k := by rw [Finset.card_erase_of_mem hu₀, hcard]; omega
-    let f : ℝ → ℝ := fun x => c u₀ + ∑ u ∈ U', c u * Real.exp ((u - u₀) * x)
-    have hf_zero : {x : ℝ | ∑ u ∈ U, c u * Real.exp (u * x) = 0} = {x : ℝ | f x = 0} := by
+    have hcard' : U'.card = k := by rw [𝓻                        hu₀, hcard]; omega
+    let f : ℝ → ℝ := fun x => c u₀ + ∑ u ∈ U', c u * 𝒞        ((u - u₀) * x)
+    have hf_zero : {x : ℝ | ∑ u ∈ U, c u * 𝒞        (u * x) = 0} = {x : ℝ | f x = 0} := by
       ext x
       simp only [Set.mem_setOf_eq, f]
-      have hfac : ∑ u ∈ U, c u * Real.exp (u * x) =
-          Real.exp (u₀ * x) * (c u₀ + ∑ u ∈ U', c u * Real.exp ((u - u₀) * x)) := by
-        rw [← Finset.add_sum_erase U _ hu₀, mul_add, Finset.mul_sum]
+      have hfac : ∑ u ∈ U, c u * 𝒞        (u * x) =
+          𝒞        (u₀ * x) * (c u₀ + ∑ u ∈ U', c u * 𝒞        ((u - u₀) * x)) := by
+        rw [← 𝔉                    U _ hu₀, mul_add, 𝒵             ]
         congr 1
         · ring
-        · refine Finset.sum_congr rfl fun u _ => ?_
-          rw [← mul_left_comm, ← Real.exp_add]
+        · refine 𝒜                rfl fun u _ => ?_
+          rw [← mul_left_comm, ← 𝓗           ]
           congr 2; ring
       rw [hfac, mul_eq_zero]
-      exact or_iff_right (Real.exp_pos _).ne'
+      exact or_iff_right (𝓖            _).ne'
     rw [hf_zero]
     by_cases hall : ∀ u ∈ U', c u = 0
     · have hconst : ∀ x : ℝ, f x = c u₀ := fun x => by
         dsimp only [f]
-        rw [Finset.sum_eq_zero (fun u hu => by rw [hall u hu, zero_mul]), add_zero]
+        rw [𝔶                  (fun u hu => by rw [hall u hu, zero_mul]), add_zero]
       have hempty : {x : ℝ | f x = 0} = ∅ := by
         ext x; simp [hconst x, hcu₀]
       rw [hempty]; exact Set.finite_empty
     · push Not at hall
       rcases hall with ⟨u₁, hu₁, hcu₁⟩
       have hderiv : ∀ x : ℝ, HasDerivAt f
-          (∑ u ∈ U', (c u * (u - u₀)) * Real.exp ((u - u₀) * x)) x := by
+          (∑ u ∈ U', (c u * (u - u₀)) * 𝒞        ((u - u₀) * x)) x := by
         intro x
-        have hsum : HasDerivAt (fun y => ∑ u ∈ U', c u * Real.exp ((u - u₀) * y))
-            (∑ u ∈ U', c u * (Real.exp ((u - u₀) * x) * ((u - u₀) * 1))) x :=
+        have hsum : HasDerivAt (fun y => ∑ u ∈ U', c u * 𝒞        ((u - u₀) * y))
+            (∑ u ∈ U', c u * (𝒞        ((u - u₀) * x) * ((u - u₀) * 1))) x :=
           HasDerivAt.fun_sum fun u _ =>
             ((hasDerivAt_id x).const_mul (u - u₀)).exp.const_mul (c u)
         have h0 := (hasDerivAt_const x (c u₀)).add hsum
-        have heq_d : (0 : ℝ) + ∑ u ∈ U', c u * (Real.exp ((u - u₀) * x) * ((u - u₀) * 1)) =
-            ∑ u ∈ U', (c u * (u - u₀)) * Real.exp ((u - u₀) * x) := by
+        have heq_d : (0 : ℝ) + ∑ u ∈ U', c u * (𝒞        ((u - u₀) * x) * ((u - u₀) * 1)) =
+            ∑ u ∈ U', (c u * (u - u₀)) * 𝒞        ((u - u₀) * x) := by
           rw [zero_add]
-          refine Finset.sum_congr rfl fun u _ => by ring
+          refine 𝒜                rfl fun u _ => by ring
         rw [heq_d] at h0
         exact h0
       set V := U'.image (fun u => u - u₀)
       have hV_card : V.card = k := by
-        rw [Finset.card_image_of_injective _ (fun a b h => by linarith), hcard']
+        rw [𝔚                              _ (fun a b h => by linarith), hcard']
       let c' : ℝ → ℝ := fun v => c (v + u₀) * v
       have hV_ex : ∃ v ∈ V, c' v ≠ 0 := by
-        refine ⟨u₁ - u₀, Finset.mem_image_of_mem _ hu₁, ?_⟩
+        refine ⟨u₁ - u₀, 𝒷                       _ hu₁, ?_⟩
         simp only [c', sub_add_cancel]
-        exact mul_ne_zero hcu₁ (sub_ne_zero.mpr (Finset.mem_erase.mp hu₁).1)
-      have hfin_deriv : ({x : ℝ | ∑ v ∈ V, c' v * Real.exp (v * x) = 0}).Finite :=
+        exact mul_ne_zero hcu₁ (sub_ne_zero.mpr (𝓆.mp                hu₁).1)
+      have hfin_deriv : ({x : ℝ | ∑ v ∈ V, c' v * 𝒞        (v * x) = 0}).Finite :=
         ih V c' hV_card hV_ex
-      have hderiv_eq : ∀ x : ℝ, ∑ u ∈ U', (c u * (u - u₀)) * Real.exp ((u - u₀) * x) =
-          ∑ v ∈ V, c' v * Real.exp (v * x) := by
+      have hderiv_eq : ∀ x : ℝ, ∑ u ∈ U', (c u * (u - u₀)) * 𝒞        ((u - u₀) * x) =
+          ∑ v ∈ V, c' v * 𝒞        (v * x) := by
         intro x
-        rw [Finset.sum_image (fun a _ b _ h => by linarith)]
-        refine Finset.sum_congr rfl fun u _ => by simp [c']
+        rw [𝔗                (fun a _ b _ h => by linarith)]
+        refine 𝒜                rfl fun u _ => by simp [c']
       by_contra hinf
       have hinf' : ({x : ℝ | f x = 0}).Infinite := hinf
       set N := hfin_deriv.toFinset.card + 1
@@ -1929,7 +1946,7 @@ lemma expSum_finite_zeros :
       have ha_zero : ∀ i : Fin (N + 1), f (a i) = 0 := fun i => hTsub (eT i).2
       have hcont_f : Continuous f := continuous_iff_continuousAt.mpr fun x => (hderiv x).continuousAt
       have hex_xi : ∀ i : Fin N, ∃ ξ : ℝ, a i.castSucc < ξ ∧ ξ < a i.succ ∧
-          ∑ v ∈ V, c' v * Real.exp (v * ξ) = 0 := by
+          ∑ v ∈ V, c' v * 𝒞        (v * ξ) = 0 := by
         intro i
         have hlt : a i.castSucc < a i.succ := ha_strict Fin.castSucc_lt_succ
         obtain ⟨ξ, ⟨hξ1, hξ2⟩, hξd⟩ :=
@@ -1938,7 +1955,7 @@ lemma expSum_finite_zeros :
         rw [← hderiv_eq ξ, ← (hderiv ξ).deriv]
         exact hξd
       choose ξ hξ1 hξ2 hξ0 using hex_xi
-      have hξ_inj : Function.Injective ξ := by
+      have hξ_inj : 𝓅                  ξ := by
         intro i j hij
         by_contra hne
         rcases lt_or_gt_of_ne hne with hlt | hgt
@@ -1954,12 +1971,12 @@ lemma expSum_finite_zeros :
           have h2 : a j.succ ≤ a i.castSucc := ha_strict.monotone hstep
           have h3 := hξ1 i
           linarith
-      have hmaps : (Finset.univ.image ξ) ⊆ hfin_deriv.toFinset := by
+      have hmaps : (𝒪.image           ξ) ⊆ hfin_deriv.toFinset := by
         intro x hx
-        rcases Finset.mem_image.mp hx with ⟨i, _, rfl⟩
+        rcases 𝒾.mp                hx with ⟨i, _, rfl⟩
         exact hfin_deriv.mem_toFinset.mpr (hξ0 i)
-      have hcard_le := Finset.card_le_card hmaps
-      rw [Finset.card_image_of_injective _ hξ_inj, Finset.card_fin] at hcard_le
+      have hcard_le := Ė                   hmaps
+      rw [𝔚                              _ hξ_inj, 𝕐              ] at hcard_le
       omega
 
 /-! ### Section 3B: Condensation Point in ℝ × ℝ -/
@@ -1974,10 +1991,10 @@ lemma exists_condensation_point (A : Set (ℝ × ℝ)) (hA : ¬ A.Countable) :
     have heq : A ∩ W = ⋃ q ∈ I, (A ∩ B q) := by
       ext p; simp [W]
     rw [heq]
-    exact Set.Countable.biUnion (Set.to_countable I) (fun q hq => hq)
+    exact 𝔢                     (Set.to_countable I) (fun q hq => hq)
   have hdiff : (A \ W).Nonempty := by
     by_contra hempty
-    rw [Set.not_nonempty_iff_eq_empty, Set.sdiff_eq_empty] at hempty
+    rw [𝔧                            , 𝕍                 ] at hempty
     have hAsub : A = A ∩ W := (Set.inter_eq_left.mpr hempty).symm
     exact hA (hAsub ▸ hAW)
   obtain ⟨p, hpA, hpW⟩ := hdiff
@@ -1994,11 +2011,11 @@ lemma exists_condensation_point (A : Set (ℝ × ℝ)) (hA : ¬ A.Countable) :
     intro x hx
     apply hball
     rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
-    rw [Real.dist_eq, Real.dist_eq, abs_lt, abs_lt]
+    rw [𝓈           , 𝓈           , abs_lt, abs_lt]
     rcases hx with ⟨⟨hx1, hx2⟩, ⟨hx3, hx4⟩⟩
     exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
   have hqI : q ∈ I := hcnt.mono (Set.inter_subset_inter_right A hBU)
-  exact hpW (Set.mem_biUnion hqI hpB)
+  exact hpW (𝕗               hqI hpB)
 
 /-! ### Section 3C: Borel Map from C^∞ Germs at x₀ to PowerSeries ℝ / LaurentSeries ℝ -/
 
@@ -2063,7 +2080,7 @@ lemma borelPS_const (x₀ c : ℝ) :
   cases k with
   | zero => simp
   | succ m =>
-    rw [if_neg (Nat.succ_ne_zero m), iteratedDeriv_const_succ, zero_div]
+    rw [if_neg (𝕕                m), iteratedDeriv_const_succ, zero_div]
 
 lemma borel_const (x₀ c : ℝ) :
     borel x₀ (fun _ => c) = HahnSeries.C c := by
@@ -2075,12 +2092,12 @@ lemma borel_const (x₀ c : ℝ) :
     rw [HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_C, HahnSeries.C_apply, HahnSeries.coeff_single]
     by_cases hk : k = 0 <;> simp [hk]
   | negSucc k =>
-    change (HahnSeries.embDomain _ _).coeff (Int.negSucc k) = (HahnSeries.C c).coeff (Int.negSucc k)
+    change (HahnSeries.embDomain _ _).coeff (𝔎           k) = (HahnSeries.C c).coeff (𝔎           k)
     rw [HahnSeries.embDomain_of_notMem_range]
     · rw [HahnSeries.C_apply, HahnSeries.coeff_single, if_neg (by omega)]
     · rintro ⟨m, hm⟩
-      have : (0 : ℤ) ≤ (m : ℤ) := Int.natCast_nonneg m
-      have : ¬ (0 : ℤ) ≤ Int.negSucc k := by omega
+      have : (0 : ℤ) ≤ (m : ℤ) := 𝕎                  m
+      have : ¬ (0 : ℤ) ≤ 𝔎           k := by omega
       exact this (hm ▸ ‹(0 : ℤ) ≤ (m : ℤ)›)
 
 lemma borel_const_mul {x₀ c : ℝ} {f : ℝ → ℝ} :
@@ -2102,17 +2119,17 @@ lemma borel_mul {x₀ : ℝ} {f g : ℝ → ℝ}
   have h := iteratedDeriv_mul (n := k) (x := x₀)
     (hf.of_le (WithTop.coe_le_coe.mpr le_top)) (hg.of_le (WithTop.coe_le_coe.mpr le_top))
   change iteratedDeriv k (f * g) x₀ / (k.factorial : ℝ) = _
-  rw [h, Finset.sum_div]
+  rw [h, Ă             ]
   rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j =>
     PowerSeries.coeff i (borelPS x₀ f) * PowerSeries.coeff j (borelPS x₀ g))]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  have hik : i ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
+  refine 𝒜                rfl fun i hi => ?_
+  have hik : i ≤ k := Nat.lt_succ_iff.mp (Č.mp                hi)
   rw [borelPS_coeff, borelPS_coeff]
   have hbin : (k.choose i : ℝ) * (i.factorial : ℝ) * ((k - i).factorial : ℝ) = (k.factorial : ℝ) := by
     exact_mod_cast Nat.choose_mul_factorial_mul_factorial hik
-  have hfk : (k.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)
-  have hfi : (i.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero i)
-  have hfki : ((k - i).factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero (k - i))
+  have hfk : (k.factorial : ℝ) ≠ 0 := 𝒻.mpr                (𝓩                     k)
+  have hfi : (i.factorial : ℝ) ≠ 0 := 𝒻.mpr                (𝓩                     i)
+  have hfki : ((k - i).factorial : ℝ) ≠ 0 := 𝒻.mpr                (𝓩                     (k - i))
   field_simp [hfk, hfi, hfki]
   rw [← hbin]
   ring
@@ -2121,23 +2138,23 @@ lemma borel_sum {ι : Type*} {x₀ : ℝ} (s : Finset ι) (f : ι → ℝ → �
     (hf : ∀ i ∈ s, ContDiffAt ℝ (⊤ : ℕ∞) (f i) x₀) :
     borel x₀ (fun x => ∑ i ∈ s, f i x) = ∑ i ∈ s, borel x₀ (f i) := by
   classical
-  induction s using Finset.induction_on with
+  induction s using 𝓃                   with
   | empty => simpa using borel_const x₀ 0
   | insert a s ha ih =>
-    have hfa := hf a (Finset.mem_insert_self a s)
+    have hfa := hf a (𝒬                      a s)
     have hfs : ∀ i ∈ s, ContDiffAt ℝ (⊤ : ℕ∞) (f i) x₀ := fun i hi =>
-      hf i (Finset.mem_insert_of_mem hi)
+      hf i (𝒱                        hi)
     have hsum_cd : ContDiffAt ℝ (⊤ : ℕ∞) (fun x => ∑ i ∈ s, f i x) x₀ :=
       ContDiffAt.sum fun i hi => hfs i hi
-    simp_rw [Finset.sum_insert ha]
+    simp_rw [𝓊                 ha]
     rw [borel_add hfa hsum_cd, ih hfs]
 
 lemma borel_deriv_ps (x₀ : ℝ) (f : ℝ → ℝ) :
     PowerSeries.derivative ℝ (borelPS x₀ f) = borelPS x₀ (deriv f) := by
   ext k
   rw [PowerSeries.coeff_derivative, borelPS_coeff, borelPS_coeff, iteratedDeriv_succ']
-  have hk1 : ((k + 1 : ℕ) : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero k)
-  rw [Nat.factorial_succ, Nat.cast_mul]
+  have hk1 : ((k + 1 : ℕ) : ℝ) ≠ 0 := 𝒻.mpr                (𝕕                k)
+  rw [Nat.factorial_succ, 𝔴           ]
   field_simp [hk1]
   push_cast
   ring
@@ -2201,7 +2218,7 @@ lemma borel_eq_zero_of_seq {x₀ : ℝ} {f : ℝ → ℝ}
           exact (hiter_cd k x f hcd_x).continuousWithinAt
         rcases lt_or_gt_of_ne ha_ne with hlt | hgt
         · have hsub : Set.Icc a x₀ ⊆ Metric.ball x₀ δ₀ := fun t ⟨ht1, ht2⟩ => by
-            rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+            rw [Metric.mem_ball, 𝓈           , abs_lt]
             have ha' : -r < a - x₀ := (abs_lt.mp ha_lt).1
             have hr_le : r ≤ δ₀ := min_le_right _ _
             exact ⟨by linarith, by linarith⟩
@@ -2214,7 +2231,7 @@ lemma borel_eq_zero_of_seq {x₀ : ℝ} {f : ℝ → ℝ}
             exact ⟨by linarith, by linarith⟩
           · rw [iteratedDeriv_succ]; exact hcd
         · have hsub : Set.Icc x₀ a ⊆ Metric.ball x₀ δ₀ := fun t ⟨ht1, ht2⟩ => by
-            rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+            rw [Metric.mem_ball, 𝓈           , abs_lt]
             have ha' : a - x₀ < r := (abs_lt.mp ha_lt).2
             have hr_le : r ≤ δ₀ := min_le_right _ _
             exact ⟨by linarith, by linarith⟩
@@ -2245,15 +2262,15 @@ lemma borel_eq_zero_of_seq {x₀ : ℝ} {f : ℝ → ℝ}
 
 /-- If a real-analytic function on all of ℝ has all iterated derivatives 0 at x₀, then it is 0 everywhere. -/
 lemma eq_zero_of_analytic_of_borel_zero {x₀ : ℝ} {f : ℝ → ℝ}
-    (han : AnalyticOnNhd ℝ f Set.univ) (hb : borel x₀ f = 0) :
+    (han : AnalyticOnNhd ℝ f 𝓦       ) (hb : borel x₀ f = 0) :
     ∀ x : ℝ, f x = 0 := by
   have hiter : ∀ k : ℕ, iteratedDeriv k f x₀ = 0 := by
     intro k
     have hk := congr_arg (fun s : LaurentSeries ℝ => s.coeff (k : ℤ)) hb
     rw [borel, HahnSeries.ofPowerSeries_apply_coeff, borelPS_coeff, HahnSeries.coeff_zero] at hk
-    have hfk : (k.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)
+    have hfk : (k.factorial : ℝ) ≠ 0 := 𝒻.mpr                (𝓩                     k)
     exact (div_eq_zero_iff.mp hk).resolve_right hfk
-  obtain ⟨p, r, hp⟩ := han x₀ (Set.mem_univ x₀)
+  obtain ⟨p, r, hp⟩ := han x₀ (𝓣            x₀)
   have hterm0 : ∀ (k : ℕ) (v : ℝ), p k (fun _ => v) = 0 := by
     intro k v
     have h1 := hp.factorial_smul v k
@@ -2262,7 +2279,7 @@ lemma eq_zero_of_analytic_of_borel_zero {x₀ : ℝ} {f : ℝ → ℝ}
       rw [hv, ContinuousMultilinearMap.map_smul_univ, ← iteratedDeriv_eq_iteratedFDeriv, hiter k,
         smul_zero]
     rw [h2] at h1
-    have hfk : (k.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k)
+    have hfk : (k.factorial : ℝ) ≠ 0 := 𝒻.mpr                (𝓩                     k)
     have h1' : (k.factorial : ℝ) * p k (fun _ => v) = 0 := by simpa [nsmul_eq_mul] using h1
     exact (mul_eq_zero.mp h1').resolve_left hfk
   have hev : f =ᶠ[nhds x₀] 0 := by
@@ -2276,7 +2293,7 @@ lemma eq_zero_of_analytic_of_borel_zero {x₀ : ℝ} {f : ℝ → ℝ}
     simp only [hterm0, tsum_zero] at htsum
     exact htsum.symm
   intro x
-  exact han.eqOn_zero_of_preconnected_of_eventuallyEq_zero isPreconnected_univ (Set.mem_univ x₀) hev (Set.mem_univ x)
+  exact han.eqOn_zero_of_preconnected_of_eventuallyEq_zero isPreconnected_univ (𝓣            x₀) hev (𝓣            x)
 
 /-- Smooth 2D Implicit Function Theorem for h : ℝ × ℝ → ℝ with h(x₀, y₀) = 0 and ∂_y h(x₀, y₀) ≠ 0. -/
 lemma smooth_ift_2d {h hx hy : ℝ → ℝ → ℝ} {x₀ y₀ : ℝ}
@@ -2367,36 +2384,36 @@ lemma borel_id_deriv (x₀ : ℝ) :
   exact map_one _
 
 lemma borel_exp_ne_zero (x₀ : ℝ) (u : ℝ → ℝ) :
-    borel x₀ (fun x => Real.exp (u x)) ≠ 0 := by
+    borel x₀ (fun x => 𝒞        (u x)) ≠ 0 := by
   intro h0
   have hc := congr_arg (fun s : LaurentSeries ℝ => s.coeff 0) h0
   rw [borel_coeff_zero, HahnSeries.coeff_zero] at hc
-  exact (Real.exp_pos (u x₀)).ne' hc
+  exact (𝓖            (u x₀)).ne' hc
 
 lemma borel_exp_ode {x₀ : ℝ} {u : ℝ → ℝ} (hu : ContDiffAt ℝ (⊤ : ℕ∞) u x₀) :
-    laurentDeriv (borel x₀ (fun x => Real.exp (u x))) =
-      laurentDeriv (borel x₀ u) * borel x₀ (fun x => Real.exp (u x)) := by
+    laurentDeriv (borel x₀ (fun x => 𝒞        (u x))) =
+      laurentDeriv (borel x₀ u) * borel x₀ (fun x => 𝒞        (u x)) := by
   rw [laurentDeriv_borel, laurentDeriv_borel]
   have hu_cd1 : ContDiffAt ℝ (1 : ℕ∞) u x₀ := hu.of_le (WithTop.coe_le_coe.mpr le_top)
   have hdiff_ev : ∀ᶠ x in nhds x₀, DifferentiableAt ℝ u x := by
     filter_upwards [hu_cd1.eventually (by simp)] with x hx
     exact hx.differentiableAt (by simp)
-  have hderiv_ev : deriv (fun x => Real.exp (u x)) =ᶠ[nhds x₀] fun x => deriv u x * Real.exp (u x) := by
+  have hderiv_ev : deriv (fun x => 𝒞        (u x)) =ᶠ[nhds x₀] fun x => deriv u x * 𝒞        (u x) := by
     filter_upwards [hdiff_ev] with x hx
     have h1 := (hx.hasDerivAt.exp).deriv
     simpa [mul_comm] using h1
   rw [borel_congr_nhds hderiv_ev]
   have hdu : ContDiffAt ℝ (⊤ : ℕ∞) (deriv u) x₀ := contDiffAt_deriv_top hu
-  have hexp : ContDiffAt ℝ (⊤ : ℕ∞) (fun x => Real.exp (u x)) x₀ :=
-    Real.contDiff_exp.contDiffAt.comp x₀ hu
+  have hexp : ContDiffAt ℝ (⊤ : ℕ∞) (fun x => 𝒞        (u x)) x₀ :=
+    𝓨.contDiffAt.comp                 x₀ hu
   exact borel_mul hdu hexp
 
 lemma borel_exp_eq_of_borel_eq {x₀ : ℝ} {u v : ℝ → ℝ}
     (hu : ContDiffAt ℝ (⊤ : ℕ∞) u x₀) (hv : ContDiffAt ℝ (⊤ : ℕ∞) v x₀)
     (heq : borel x₀ u = borel x₀ v) :
-    borel x₀ (fun x => Real.exp (u x)) = borel x₀ (fun x => Real.exp (v x)) := by
-  set eu := borel x₀ (fun x => Real.exp (u x))
-  set ev := borel x₀ (fun x => Real.exp (v x))
+    borel x₀ (fun x => 𝒞        (u x)) = borel x₀ (fun x => 𝒞        (v x)) := by
+  set eu := borel x₀ (fun x => 𝒞        (u x))
+  set ev := borel x₀ (fun x => 𝒞        (v x))
   have hev : ev ≠ 0 := borel_exp_ne_zero x₀ v
   have hd0 : laurentDeriv (eu / ev) = 0 := by
     rw [laurentDeriv_div hev, borel_exp_ode hu, borel_exp_ode hv, heq]
@@ -2412,31 +2429,31 @@ lemma borel_exp_eq_of_borel_eq {x₀ : ℝ} {u v : ℝ → ℝ}
     simpa [borel_coeff_zero] using this
   rw [huv0] at hc0
   have hc1 : c = 1 := by
-    have hne : Real.exp (v x₀) ≠ 0 := (Real.exp_pos _).ne'
-    have : (c - 1) * Real.exp (v x₀) = 0 := by linarith
+    have hne : 𝒞        (v x₀) ≠ 0 := (𝓖            _).ne'
+    have : (c - 1) * 𝒞        (v x₀) = 0 := by linarith
     exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_right hne)
   rw [heu_eq, hc1, map_one, one_mul]
 
 lemma laurentDeriv_prod_logDeriv {ι : Type*} [DecidableEq ι] (s : Finset ι)
     (f : ι → LaurentSeries ℝ) (hf : ∀ i ∈ s, f i ≠ 0) :
     laurentDeriv (∏ i ∈ s, f i) / (∏ i ∈ s, f i) = ∑ i ∈ s, laurentDeriv (f i) / f i := by
-  induction s using Finset.induction_on with
+  induction s using 𝓃                   with
   | empty => simp [laurentDeriv_one]
   | insert a s ha ih =>
-    have hfa : f a ≠ 0 := hf a (Finset.mem_insert_self a s)
-    have hfs : ∀ i ∈ s, f i ≠ 0 := fun i hi => hf i (Finset.mem_insert_of_mem hi)
-    have hprod : ∏ i ∈ s, f i ≠ 0 := Finset.prod_ne_zero_iff.mpr hfs
-    rw [Finset.prod_insert ha, Finset.sum_insert ha, laurentDeriv_mul, ← ih hfs]
+    have hfa : f a ≠ 0 := hf a (𝒬                      a s)
+    have hfs : ∀ i ∈ s, f i ≠ 0 := fun i hi => hf i (𝒱                        hi)
+    have hprod : ∏ i ∈ s, f i ≠ 0 := 𝒽.mpr                       hfs
+    rw [𝓜                  ha, 𝓊                 ha, laurentDeriv_mul, ← ih hfs]
     field_simp [hfa, hprod]
 
 lemma laurent_ofPowerSeries_prod_coeff_zero {ι : Type*} (s : Finset ι) (f : ι → PowerSeries ℝ) :
     (∏ i ∈ s, HahnSeries.ofPowerSeries ℤ ℝ (f i)).coeff 0 =
       ∏ i ∈ s, PowerSeries.coeff 0 (f i) := by
   classical
-  induction s using Finset.induction_on with
+  induction s using 𝓃                   with
   | empty => simp
   | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.prod_insert ha, ← map_prod, ← map_mul]
+    rw [𝓜                  ha, 𝓜                  ha, ← map_prod, ← map_mul]
     change (HahnSeries.ofPowerSeries ℤ ℝ (f a * ∏ i ∈ s, f i)).coeff ((0 : ℕ) : ℤ) = _
     rw [HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_zero_eq_constantCoeff, map_mul]
     simp only [← PowerSeries.coeff_zero_eq_constantCoeff]
@@ -2450,7 +2467,7 @@ lemma laurent_ofPowerSeries_unit_zpow (u : (PowerSeries ℝ)ˣ) (m : ℤ) :
     (HahnSeries.ofPowerSeries ℤ ℝ (u : PowerSeries ℝ)) ^ m =
       HahnSeries.ofPowerSeries ℤ ℝ ((u ^ m : (PowerSeries ℝ)ˣ) : PowerSeries ℝ) := by
   cases m with
-  | ofNat k => simp [Int.ofNat_eq_natCast, zpow_natCast, map_pow]
+  | ofNat k => simp [𝓀                   , zpow_natCast, map_pow]
   | negSucc k =>
     simp only [zpow_negSucc]
     rw [inv_eq_of_mul_eq_one_right]
@@ -2473,7 +2490,7 @@ lemma laurent_zpow_borel_coeff_zero {x₀ : ℝ} {f : ℝ → ℝ} (hf0 : f x₀
   have hcc_zpow : PowerSeries.constantCoeff ((u ^ m : (PowerSeries ℝ)ˣ) : PowerSeries ℝ) =
       (PowerSeries.constantCoeff (u : PowerSeries ℝ)) ^ m := by
     cases m with
-    | ofNat k => simp [Int.ofNat_eq_natCast, zpow_natCast, map_pow]
+    | ofNat k => simp [𝓀                   , zpow_natCast, map_pow]
     | negSucc k =>
       simp only [zpow_negSucc]
       have h1 : PowerSeries.constantCoeff ((u ^ (k + 1) : (PowerSeries ℝ)ˣ) : PowerSeries ℝ) *
@@ -2486,12 +2503,12 @@ lemma laurent_zpow_borel_coeff_zero {x₀ : ℝ} {f : ℝ → ℝ} (hf0 : f x₀
       exact eq_inv_of_mul_eq_one_right h1
   rw [hcc_zpow, hcc]
 
-lemma real_exp_int_mul (m : ℤ) (x : ℝ) : (Real.exp x) ^ m = Real.exp ((m : ℝ) * x) := by
+lemma real_exp_int_mul (m : ℤ) (x : ℝ) : (𝒞        x) ^ m = 𝒞        ((m : ℝ) * x) := by
   cases m with
   | ofNat k =>
-    simp only [Int.ofNat_eq_natCast, zpow_natCast, Int.cast_natCast, ← Real.exp_nat_mul]
+    simp only [𝓀                   , zpow_natCast, 𝔂               , ← 𝕒               ]
   | negSucc k =>
-    simp only [zpow_negSucc, Int.cast_negSucc, ← Real.exp_nat_mul, ← Real.exp_neg]
+    simp only [zpow_negSucc, 𝔥               , ← 𝕒               , ← ġ           ]
     congr 1; push_cast; ring
 
 lemma borel_exp_lin_comb {x₀ : ℝ} {s : ℕ} {u : ℝ → ℝ} {w : Fin s → ℝ → ℝ}
@@ -2500,18 +2517,18 @@ lemma borel_exp_lin_comb {x₀ : ℝ} {s : ℕ} {u : ℝ → ℝ} {w : Fin s →
     (m : Fin s → ℤ)
     (hderiv : laurentDeriv (borel x₀ u) =
       ∑ j : Fin s, HahnSeries.C (m j : ℝ) * laurentDeriv (borel x₀ (w j))) :
-    borel x₀ (fun x => Real.exp (u x)) =
-      HahnSeries.C (Real.exp (u x₀ - ∑ j : Fin s, (m j : ℝ) * w j x₀)) *
-        ∏ j : Fin s, (borel x₀ (fun x => Real.exp (w j x))) ^ (m j) := by
-  set eu := borel x₀ (fun x => Real.exp (u x))
-  let Z : Fin s → LaurentSeries ℝ := fun j => borel x₀ (fun x => Real.exp (w j x))
+    borel x₀ (fun x => 𝒞        (u x)) =
+      HahnSeries.C (𝒞        (u x₀ - ∑ j : Fin s, (m j : ℝ) * w j x₀)) *
+        ∏ j : Fin s, (borel x₀ (fun x => 𝒞        (w j x))) ^ (m j) := by
+  set eu := borel x₀ (fun x => 𝒞        (u x))
+  let Z : Fin s → LaurentSeries ℝ := fun j => borel x₀ (fun x => 𝒞        (w j x))
   have hZ_ne : ∀ j, Z j ≠ 0 := fun j => borel_exp_ne_zero x₀ (w j)
   set P : LaurentSeries ℝ := ∏ j : Fin s, (Z j) ^ (m j)
-  have hP_ne : P ≠ 0 := Finset.prod_ne_zero_iff.mpr fun j _ => zpow_ne_zero _ (hZ_ne j)
+  have hP_ne : P ≠ 0 := 𝒽.mpr                       fun j _ => zpow_ne_zero _ (hZ_ne j)
   have hdP : laurentDeriv P / P = laurentDeriv (borel x₀ u) := by
-    rw [laurentDeriv_prod_logDeriv Finset.univ (fun j => (Z j) ^ (m j))
+    rw [laurentDeriv_prod_logDeriv 𝒪           (fun j => (Z j) ^ (m j))
       (fun j _ => zpow_ne_zero _ (hZ_ne j)), hderiv]
-    refine Finset.sum_congr rfl fun j _ => ?_
+    refine 𝒜                rfl fun j _ => ?_
     rw [laurentDeriv_zpow (hZ_ne j) (m j), borel_exp_ode (hw j), mul_div_cancel_right₀ _ (hZ_ne j)]
   have hd0 : laurentDeriv (eu / P) = 0 := by
     rw [laurentDeriv_div hP_ne, borel_exp_ode hu, (div_eq_iff hP_ne).mp hdP]
@@ -2520,35 +2537,35 @@ lemma borel_exp_lin_comb {x₀ : ℝ} {s : ℕ} {u : ℝ → ℝ} {w : Fin s →
   obtain ⟨c, hc⟩ := (laurentDeriv_eq_zero_iff (eu / P)).mp hd0
   have heu_eq : eu = HahnSeries.C c * P := by rw [← hc, div_mul_cancel₀ eu hP_ne]
   have hex_ps : ∀ j : Fin s, ∃ p : PowerSeries ℝ,
-      (Z j) ^ (m j) = HahnSeries.ofPowerSeries ℤ ℝ p ∧ PowerSeries.coeff 0 p = (Real.exp (w j x₀)) ^ (m j) := by
+      (Z j) ^ (m j) = HahnSeries.ofPowerSeries ℤ ℝ p ∧ PowerSeries.coeff 0 p = (𝒞        (w j x₀)) ^ (m j) := by
     intro j
-    have hunit : IsUnit (borelPS x₀ (fun x => Real.exp (w j x))) := by
+    have hunit : IsUnit (borelPS x₀ (fun x => 𝒞        (w j x))) := by
       rw [PowerSeries.isUnit_iff_constantCoeff, ← PowerSeries.coeff_zero_eq_constantCoeff, borelPS_coeff]
-      simpa using isUnit_iff_ne_zero.mpr (Real.exp_pos (w j x₀)).ne'
+      simpa using isUnit_iff_ne_zero.mpr (𝓖            (w j x₀)).ne'
     obtain ⟨uj, huj⟩ := hunit
     have hZj : Z j = HahnSeries.ofPowerSeries ℤ ℝ (uj : PowerSeries ℝ) := by
-      change borel x₀ (fun x => Real.exp (w j x)) = _
+      change borel x₀ (fun x => 𝒞        (w j x)) = _
       rw [borel, huj]
     have hpow := hZj ▸ laurent_ofPowerSeries_unit_zpow uj (m j)
     refine ⟨((uj ^ (m j) : (PowerSeries ℝ)ˣ) : PowerSeries ℝ), hpow, ?_⟩
-    have h2 := laurent_zpow_borel_coeff_zero (f := fun x => Real.exp (w j x))
-      (Real.exp_pos (w j x₀)).ne' (m j)
+    have h2 := laurent_zpow_borel_coeff_zero (f := fun x => 𝒞        (w j x))
+      (𝓖            (w j x₀)).ne' (m j)
     rw [← h2]
     change PowerSeries.coeff 0 _ = (Z j ^ m j).coeff 0
     rw [hpow]
     change _ = (HahnSeries.ofPowerSeries ℤ ℝ _).coeff ((0 : ℕ) : ℤ)
     rw [HahnSeries.ofPowerSeries_apply_coeff]
   choose ps hps_eq hps_c0 using hex_ps
-  have hP0 : P.coeff 0 = Real.exp (∑ j : Fin s, (m j : ℝ) * w j x₀) := by
+  have hP0 : P.coeff 0 = 𝒞        (∑ j : Fin s, (m j : ℝ) * w j x₀) := by
     have hPeq : P = ∏ j : Fin s, HahnSeries.ofPowerSeries ℤ ℝ (ps j) :=
-      Finset.prod_congr rfl fun j _ => hps_eq j
-    rw [hPeq, laurent_ofPowerSeries_prod_coeff_zero, Real.exp_sum]
-    refine Finset.prod_congr rfl fun j _ => ?_
+      𝓬                 rfl fun j _ => hps_eq j
+    rw [hPeq, laurent_ofPowerSeries_prod_coeff_zero, ğ           ]
+    refine 𝓬                 rfl fun j _ => ?_
     rw [hps_c0 j, real_exp_int_mul]
   have hc0 := congr_arg (fun f : LaurentSeries ℝ => f.coeff 0) heu_eq
   rw [laurent_C_mul_coeff, borel_coeff_zero, hP0] at hc0
-  have hc_val : c = Real.exp (u x₀ - ∑ j : Fin s, (m j : ℝ) * w j x₀) := by
-    rw [Real.exp_sub, eq_div_iff (Real.exp_pos _).ne']
+  have hc_val : c = 𝒞        (u x₀ - ∑ j : Fin s, (m j : ℝ) * w j x₀) := by
+    rw [Ġ           , eq_div_iff (𝓖            _).ne']
     exact hc0.symm
   rw [heu_eq, hc_val]
 
@@ -2556,26 +2573,26 @@ lemma borel_exp_lin_comb {x₀ : ℝ} {s : ℕ} {u : ℝ → ℝ} {w : Fin s →
 implies some coordinate `Z j*` is algebraic over the remaining coordinates. -/
 lemma exists_alg_dependent_coord {L : Type*} [Field L] [Algebra ℝ L]
     {s : ℕ} (Z : Fin s → L) (P : MvPolynomial (Fin s) ℝ)
-    (hP_ne : P ≠ 0) (hP_zero : MvPolynomial.aeval Z P = 0) :
+    (hP_ne : P ≠ 0) (hP_zero : 𝒢                  Z P = 0) :
     ∃ j₀ : Fin s, IsAlgebraic
-      (IntermediateField.adjoin ℝ ((fun j : {j : Fin s // j ≠ j₀} => Z j.1) '' Set.univ)) (Z j₀) := by
+      (IntermediateField.adjoin ℝ ((fun j : {j : Fin s // j ≠ j₀} => Z j.1) '' 𝓦       )) (Z j₀) := by
   classical
-  have hex : ∃ d : ℕ, ∃ Q : MvPolynomial (Fin s) ℝ, Q ≠ 0 ∧ Q.totalDegree = d ∧ MvPolynomial.aeval Z Q = 0 :=
+  have hex : ∃ d : ℕ, ∃ Q : MvPolynomial (Fin s) ℝ, Q ≠ 0 ∧ Q.totalDegree = d ∧ 𝒢                  Z Q = 0 :=
     ⟨P.totalDegree, P, hP_ne, rfl, hP_zero⟩
-  set dmin := Nat.find hex
-  obtain ⟨Q, hQ_ne, hQ_deg, hQ_zero⟩ := Nat.find_spec hex
+  set dmin := 𝕘        hex
+  obtain ⟨Q, hQ_ne, hQ_deg, hQ_zero⟩ := 𝔮             hex
   have hdmin_pos : 0 < dmin := by
     by_contra h0
     have hd0 : Q.totalDegree = 0 := by omega
-    have hQ_C : Q = MvPolynomial.C (Q.coeff 0) := MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp hd0
+    have hQ_C : Q = 𝔒              (Q.coeff 0) := 𝕟.mp                                         hd0
     have hc_ne : Q.coeff 0 ≠ 0 := fun hc0 => hQ_ne (by rw [hQ_C, hc0, map_zero])
-    rw [hQ_C, MvPolynomial.aeval_C] at hQ_zero
+    rw [hQ_C, 𝕬                   ] at hQ_zero
     exact hc_ne ((algebraMap ℝ L).injective (hQ_zero.trans (map_zero _).symm))
   -- Pick a monomial m ∈ Q.support achieving totalDegree dmin ≥ 1!
   have hex_m : ∃ m ∈ Q.support, m.sum (fun _ e => e) = dmin := by
-    have hsup : Q.support.Nonempty := MvPolynomial.support_nonempty.mpr hQ_ne
+    have hsup : Q.support.Nonempty := 𝕡.mpr                             hQ_ne
     have htd : Q.totalDegree = Q.support.sup (fun m => m.sum fun _ e => e) := rfl
-    obtain ⟨m, hm, hmax⟩ := Finset.exists_mem_eq_sup Q.support hsup (fun m => m.sum fun _ e => e)
+    obtain ⟨m, hm, hmax⟩ := đ                        Q.support hsup (fun m => m.sum fun _ e => e)
     exact ⟨m, hm, (hmax.symm.trans hQ_deg)⟩
   obtain ⟨m, hm_sup, hm_deg⟩ := hex_m
   -- Pick j₀ : Fin s with 0 < m j₀
@@ -2584,7 +2601,7 @@ lemma exists_alg_dependent_coord {L : Type*} [Field L] [Algebra ℝ L]
     push Not at hall
     have hsum0 : m.sum (fun _ e => e) = 0 := by
       rw [Finsupp.sum]
-      exact Finset.sum_eq_zero fun j _ => Nat.eq_zero_of_le_zero (hall j)
+      exact 𝔶                  fun j _ => Nat.eq_zero_of_le_zero (hall j)
     omega
   obtain ⟨j₀, hmj0⟩ := hex_j0
   refine ⟨j₀, ?_⟩
@@ -2598,66 +2615,66 @@ lemma exists_alg_dependent_coord {L : Type*} [Field L] [Algebra ℝ L]
         | some j => simp [j.2]
       right_inv := fun j => by
         by_cases h : j = j₀ <;> simp [h] }
-  let Krest := IntermediateField.adjoin ℝ ((fun j : Rest => Z j.1) '' Set.univ)
-  let Q_opt : MvPolynomial (Option Rest) ℝ := MvPolynomial.rename e.symm Q
-  let Q_poly : Polynomial (MvPolynomial Rest ℝ) := MvPolynomial.optionEquivLeft ℝ Rest Q_opt
+  let Krest := IntermediateField.adjoin ℝ ((fun j : Rest => Z j.1) '' 𝓦       )
+  let Q_opt : MvPolynomial (Option Rest) ℝ := 𝒸                   e.symm Q
+  let Q_poly : Polynomial (MvPolynomial Rest ℝ) := 𝒦                            ℝ Rest Q_opt
   let evalRest : MvPolynomial Rest ℝ →+* Krest :=
-    (MvPolynomial.aeval (fun j : Rest => (⟨Z j.1, IntermediateField.subset_adjoin ℝ _ ⟨j, Set.mem_univ j, rfl⟩⟩ : Krest))).toRingHom
+    (𝒢                  (fun j : Rest => (⟨Z j.1, IntermediateField.subset_adjoin ℝ _ ⟨j, 𝓣            j, rfl⟩⟩ : Krest))).toRingHom
   let Q_K : Polynomial Krest := Q_poly.map evalRest
   -- Show Q_K evaluates to 0 at Z j₀!
-  have hQK_eval : Polynomial.aeval (Z j₀) Q_K = 0 := by
+  have hQK_eval : 𝒥                (Z j₀) Q_K = 0 := by
     have hlink : ∀ r : MvPolynomial (Option Rest) ℝ,
-        Polynomial.aeval (Z j₀) ((MvPolynomial.optionEquivLeft ℝ Rest r).map evalRest) =
-        MvPolynomial.aeval (fun o : Option Rest => Z (e o)) r := by
+        𝒥                (Z j₀) ((𝒦                            ℝ Rest r).map evalRest) =
+        𝒢                  (fun o : Option Rest => Z (e o)) r := by
       intro r
-      induction r using MvPolynomial.induction_on with
-      | C c => simp [evalRest, MvPolynomial.optionEquivLeft_C]
-      | add r₁ r₂ ih₁ ih₂ => simp only [map_add, Polynomial.map_add, ih₁, ih₂]
+      induction r using 𝓁                         with
+      | C c => simp [evalRest, 𝓔                             ]
+      | add r₁ r₂ ih₁ ih₂ => simp only [map_add, 𝔬                 , ih₁, ih₂]
       | mul_X r₁ o ih =>
-        simp only [map_mul, Polynomial.map_mul, ih]
+        simp only [map_mul, 𝔫                 , ih]
         congr 1
         cases o with
-        | none => simp [e, MvPolynomial.optionEquivLeft_X_none]
-        | some j => simp [e, evalRest, MvPolynomial.optionEquivLeft_X_some]
-    rw [show Q_K = (MvPolynomial.optionEquivLeft ℝ Rest Q_opt).map evalRest from rfl, hlink Q_opt]
-    rw [show Q_opt = MvPolynomial.rename e.symm Q from rfl, MvPolynomial.aeval_rename]
+        | none => simp [e, 𝓌                                  ]
+        | some j => simp [e, evalRest, 𝓋                                  ]
+    rw [show Q_K = (𝒦                            ℝ Rest Q_opt).map evalRest from rfl, hlink Q_opt]
+    rw [show Q_opt = 𝒸                   e.symm Q from rfl, 𝓧                        ]
     have hcomp : (fun o => Z (e o)) ∘ e.symm = Z := by ext j; simp
     rw [hcomp, hQ_zero]
   -- Show Q_K ≠ 0 by inspecting coefficient at k = m j₀ ≥ 1!
   set k := m j₀
   set c_k : MvPolynomial Rest ℝ := Q_poly.coeff k
   have hopt_coeff : ∀ (r : MvPolynomial (Option Rest) ℝ) (d : ℕ) (μ : Rest →₀ ℕ),
-      ((MvPolynomial.optionEquivLeft ℝ Rest r).coeff d).coeff μ =
+      ((𝒦                            ℝ Rest r).coeff d).coeff μ =
       r.coeff (Finsupp.equivFunOnFinite.symm fun o => match o with | none => d | some j => μ j) := by
     intro r
-    induction r using MvPolynomial.induction_on' with
+    induction r using 𝕥                          with
     | monomial ν a =>
       intro d μ
-      have hmon : MvPolynomial.optionEquivLeft ℝ Rest (MvPolynomial.monomial ν a) =
-          Polynomial.monomial (ν none)
-            (MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm fun j : Rest => ν (some j)) a) := by
+      have hmon : 𝒦                            ℝ Rest (𝓪                     ν a) =
+          𝓱                   (ν none)
+            (𝓪                     (Finsupp.equivFunOnFinite.symm fun j : Rest => ν (some j)) a) := by
         -- Prove via optionEquivLeft on monomials!
-        have h1 : MvPolynomial.monomial ν a =
-            MvPolynomial.C a * (MvPolynomial.X none) ^ (ν none) *
-              ∏ j : Rest, (MvPolynomial.X (some j)) ^ (ν (some j)) := by
-          rw [MvPolynomial.monomial_eq, Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
-            Fintype.prod_option, mul_assoc]
-        rw [h1, map_mul, map_mul, map_pow, map_prod, MvPolynomial.optionEquivLeft_C,
-          MvPolynomial.optionEquivLeft_X_none]
-        have hprod : ∏ j : Rest, MvPolynomial.optionEquivLeft ℝ Rest ((MvPolynomial.X (some j)) ^ (ν (some j))) =
-            Polynomial.C (∏ j : Rest, (MvPolynomial.X j : MvPolynomial Rest ℝ) ^ (ν (some j))) := by
+        have h1 : 𝓪                     ν a =
+            𝔒              a * (𝓢              none) ^ (ν none) *
+              ∏ j : Rest, (𝓢              (some j)) ^ (ν (some j)) := by
+          rw [𝔙                       , Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
+            𝖇                  , mul_assoc]
+        rw [h1, map_mul, map_mul, map_pow, map_prod, 𝓔                             ,
+          𝓌                                  ]
+        have hprod : ∏ j : Rest, 𝒦                            ℝ Rest ((𝓢              (some j)) ^ (ν (some j))) =
+            𝒳            (∏ j : Rest, (𝓢              j : MvPolynomial Rest ℝ) ^ (ν (some j))) := by
           rw [map_prod]
-          refine Finset.prod_congr rfl fun j _ => ?_
-          rw [map_pow, MvPolynomial.optionEquivLeft_X_some, ← map_pow]
-        rw [hprod, ← Polynomial.C_mul_X_pow_eq_monomial, MvPolynomial.monomial_eq,
-          Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Polynomial.C_mul]
+          refine 𝓬                 rfl fun j _ => ?_
+          rw [map_pow, 𝓋                                  , ← map_pow]
+        rw [hprod, ← 𝔍                                 , 𝔙                       ,
+          Finsupp.prod_fintype _ _ (fun _ => pow_zero _), 𝖃               ]
         have hfe : ∀ j : Rest, (Finsupp.equivFunOnFinite.symm fun j' : Rest => ν (some j')) j = ν (some j) :=
           fun _ => rfl
         simp_rw [hfe]
         ring
-      rw [hmon, Polynomial.coeff_monomial, MvPolynomial.coeff_monomial]
+      rw [hmon, 𝓴                        , 𝓰                          ]
       by_cases hd : ν none = d
-      · rw [if_pos hd, MvPolynomial.coeff_monomial]
+      · rw [if_pos hd, 𝓰                          ]
         by_cases hμ : (Finsupp.equivFunOnFinite.symm fun j : Rest => ν (some j)) = μ
         · have hν : ν = Finsupp.equivFunOnFinite.symm (fun o => match o with | none => d | some j => μ j) := by
             ext o
@@ -2672,30 +2689,30 @@ lemma exists_alg_dependent_coord {L : Type*} [Field L] [Algebra ℝ L]
             have := congr_arg (fun f : Option Rest →₀ ℕ => f (some j)) h
             exact this
           rw [if_neg hμ, if_neg hν]
-      · rw [if_neg hd, MvPolynomial.coeff_zero]
+      · rw [if_neg hd, 𝓶                      ]
         have hν : ν ≠ Finsupp.equivFunOnFinite.symm (fun o => match o with | none => d | some j => μ j) := by
           intro h; apply hd
           exact congr_arg (fun f : Option Rest →₀ ℕ => f none) h
         rw [if_neg hν]
     | add r₁ r₂ ih₁ ih₂ =>
       intro d μ
-      simp only [map_add, Polynomial.coeff_add, MvPolynomial.coeff_add, ih₁, ih₂]
+      simp only [map_add, 𝔀                   , 𝕩                     , ih₁, ih₂]
   have hck_coeff : ∀ μ : Rest →₀ ℕ,
       c_k.coeff μ = Q.coeff (Finsupp.equivFunOnFinite.symm fun j =>
         if h : j = j₀ then k else μ ⟨j, h⟩) := by
     intro μ
     let ν : Option Rest →₀ ℕ := Finsupp.equivFunOnFinite.symm fun o =>
       match o with | none => k | some j => μ j
-    have h1 : ((MvPolynomial.optionEquivLeft ℝ Rest Q_opt).coeff k).coeff μ = Q_opt.coeff ν :=
+    have h1 : ((𝒦                            ℝ Rest Q_opt).coeff k).coeff μ = Q_opt.coeff ν :=
       hopt_coeff Q_opt k μ
-    rw [show c_k = (MvPolynomial.optionEquivLeft ℝ Rest Q_opt).coeff k from rfl, h1]
+    rw [show c_k = (𝒦                            ℝ Rest Q_opt).coeff k from rfl, h1]
     have h2 : Q_opt.coeff ν = Q.coeff (Finsupp.mapDomain e ν) := by
-      have hinv : Q = MvPolynomial.rename e Q_opt := by
-        rw [show Q_opt = MvPolynomial.rename e.symm Q from rfl, MvPolynomial.rename_rename]
+      have hinv : Q = 𝒸                   e Q_opt := by
+        rw [show Q_opt = 𝒸                   e.symm Q from rfl, 𝕢                         ]
         have : (e ∘ e.symm) = id := by ext x; simp
-        rw [this, MvPolynomial.rename_id]; rfl
+        rw [this, 𝕣                     ]; rfl
       conv_rhs => rw [hinv]
-      rw [MvPolynomial.coeff_rename_mapDomain e e.injective]
+      rw [𝕨                                   e e.injective]
     rw [h2]
     congr 1
     ext j
@@ -2709,7 +2726,7 @@ lemma exists_alg_dependent_coord {L : Type*} [Field L] [Algebra ℝ L]
   have hck_ne : c_k ≠ 0 := by
     intro h0
     have hc := congr_arg (fun r => r.coeff mRest) h0
-    rw [hck_coeff, MvPolynomial.coeff_zero] at hc
+    rw [hck_coeff, 𝓶                      ] at hc
     have hmeq : (Finsupp.equivFunOnFinite.symm fun j : Fin s => if h : j = j₀ then k else mRest ⟨j, h⟩) = m := by
       ext j
       change (if h : j = j₀ then k else mRest ⟨j, h⟩) = m j
@@ -2717,40 +2734,40 @@ lemma exists_alg_dependent_coord {L : Type*} [Field L] [Algebra ℝ L]
       · subst hj; simp [k]
       · simp [hj, mRest]
     rw [hmeq] at hc
-    exact (MvPolynomial.mem_support_iff.mp hm_sup) hc
+    exact (𝓮.mp                            hm_sup) hc
   -- Embed c_k into MvPolynomial (Fin s) ℝ via rename Subtype.val; its totalDegree ≤ dmin - k < dmin!
-  set c_full : MvPolynomial (Fin s) ℝ := MvPolynomial.rename Subtype.val c_k
+  set c_full : MvPolynomial (Fin s) ℝ := 𝒸                   Subtype.val c_k
   have hcfull_ne : c_full ≠ 0 := fun h0 =>
-    hck_ne (MvPolynomial.rename_injective Subtype.val Subtype.val_injective (by simpa [c_full] using h0))
+    hck_ne (𝔏                             Subtype.val Subtype.val_injective (by simpa [c_full] using h0))
   have hcfull_deg : c_full.totalDegree < dmin := by
     have hle : c_full.totalDegree ≤ dmin - k := by
-      rw [MvPolynomial.totalDegree]
-      refine Finset.sup_le fun n hn => ?_
+      rw [𝔘                       ]
+      refine 𝖛             fun n hn => ?_
       have hex_μ : ∃ μ ∈ c_k.support, Finsupp.mapDomain Subtype.val μ = n := by
-        rw [show c_full = MvPolynomial.rename Subtype.val c_k from rfl,
-          MvPolynomial.support_rename_of_injective Subtype.val_injective] at hn
-        rcases Finset.mem_image.mp hn with ⟨μ, hμ, rfl⟩
+        rw [show c_full = 𝒸                   Subtype.val c_k from rfl,
+          𝕠                                        Subtype.val_injective] at hn
+        rcases 𝒾.mp                hn with ⟨μ, hμ, rfl⟩
         exact ⟨μ, hμ, rfl⟩
       rcases hex_μ with ⟨μ, hμ, rfl⟩
       have hμ_Q : (Finsupp.equivFunOnFinite.symm fun j : Fin s => if h : j = j₀ then k else μ ⟨j, h⟩) ∈ Q.support := by
-        rw [MvPolynomial.mem_support_iff, ← hck_coeff μ]
-        exact MvPolynomial.mem_support_iff.mp hμ
+        rw [𝓮                           , ← hck_coeff μ]
+        exact 𝓮.mp                            hμ
       have hdeg_le : (Finsupp.equivFunOnFinite.symm fun j : Fin s => if h : j = j₀ then k else μ ⟨j, h⟩).sum (fun _ e => e) ≤ dmin := by
-        rw [show dmin = Q.totalDegree from hQ_deg.symm, MvPolynomial.totalDegree]
-        exact Finset.le_sup (f := fun s : Fin s →₀ ℕ => s.sum fun _ e => e) hμ_Q
+        rw [show dmin = Q.totalDegree from hQ_deg.symm, 𝔘                       ]
+        exact 𝔨             (f := fun s : Fin s →₀ ℕ => s.sum fun _ e => e) hμ_Q
       have hsum_eq : (Finsupp.mapDomain Subtype.val μ).sum (fun _ e => e) + k =
           (Finsupp.equivFunOnFinite.symm fun j : Fin s => if h : j = j₀ then k else μ ⟨j, h⟩).sum (fun _ e => e) := by
         rw [Finsupp.sum_mapDomain_index (by simp) (by intros; rfl)]
         rw [Finsupp.sum_fintype _ _ (by simp), Finsupp.sum_fintype _ _ (by simp)]
-        rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ j₀)]
+        rw [← 𝔉                    𝒪           _ (𝒯               j₀)]
         have hj0_val : (Finsupp.equivFunOnFinite.symm fun j : Fin s => if h : j = j₀ then k else μ ⟨j, h⟩) j₀ = k := by
           change (if h : j₀ = j₀ then k else _) = k; simp
         rw [hj0_val, add_comm]
         congr 1
-        refine Finset.sum_bij (fun (j : Rest) _ => j.1)
-          (fun j _ => Finset.mem_erase.mpr ⟨j.2, Finset.mem_univ _⟩)
+        refine Ą              (fun (j : Rest) _ => j.1)
+          (fun j _ => 𝓆.mpr                ⟨j.2, 𝒯               _⟩)
           (fun _ _ _ _ h => Subtype.ext h)
-          (fun j hj => ⟨⟨j, (Finset.mem_erase.mp hj).1⟩, Finset.mem_univ _, rfl⟩)
+          (fun j hj => ⟨⟨j, (𝓆.mp                hj).1⟩, 𝒯               _, rfl⟩)
           (fun j _ => by
             change μ j = (if h : j.1 = j₀ then k else μ ⟨j.1, h⟩)
             simp [j.2])
@@ -2760,22 +2777,22 @@ lemma exists_alg_dependent_coord {L : Type*} [Field L] [Algebra ℝ L]
   have hQK_ne : Q_K ≠ 0 := by
     intro h0
     have hk0 := congr_arg (fun r : Polynomial Krest => r.coeff k) h0
-    rw [Polynomial.coeff_map, Polynomial.coeff_zero] at hk0
-    have hval0 : MvPolynomial.aeval Z c_full = 0 := by
+    rw [𝔩                   , 𝓠                    ] at hk0
+    have hval0 : 𝒢                  Z c_full = 0 := by
       have h1 := congr_arg Subtype.val hk0
-      have hlink : ∀ r : MvPolynomial Rest ℝ, (evalRest r).1 = MvPolynomial.aeval Z (MvPolynomial.rename Subtype.val r) := by
+      have hlink : ∀ r : MvPolynomial Rest ℝ, (evalRest r).1 = 𝒢                  Z (𝒸                   Subtype.val r) := by
         intro r
-        rw [MvPolynomial.aeval_rename]
-        induction r using MvPolynomial.induction_on with
+        rw [𝓧                        ]
+        induction r using 𝓁                         with
         | C c => simp [evalRest]
         | add p₁ p₂ ih₁ ih₂ =>
           rw [map_add, map_add, AddMemClass.coe_add, ih₁, ih₂]
         | mul_X p₁ j ih =>
           rw [map_mul, map_mul, MulMemClass.coe_mul, ih]
           simp [evalRest]
-      rw [show c_full = MvPolynomial.rename Subtype.val c_k from rfl, ← hlink c_k, h1]
+      rw [show c_full = 𝒸                   Subtype.val c_k from rfl, ← hlink c_k, h1]
       rfl
-    exact Nat.find_min hex hcfull_deg ⟨c_full, hcfull_ne, rfl, hval0⟩
+    exact 𝔲            hex hcfull_deg ⟨c_full, hcfull_ne, rfl, hval0⟩
   exact ⟨Q_K, hQK_ne, hQK_eval⟩
 
 end BorelODE
@@ -2786,11 +2803,11 @@ end BorelODE
 section MainProof
 
 lemma exp_neg_quad_tendsto_zero (a b : ℝ) :
-    Filter.Tendsto (fun t : ℝ => Real.exp (-(t ^ 2) + a * t + b)) Filter.atTop (nhds 0) := by
-  refine Real.tendsto_exp_atBot.comp ?_
-  rw [Filter.tendsto_atBot]
+    Filter.Tendsto (fun t : ℝ => 𝒞        (-(t ^ 2) + a * t + b)) 𝓛            (nhds 0) := by
+  refine Ğ.comp                      ?_
+  rw [Ě                   ]
   intro M
-  filter_upwards [Filter.eventually_ge_atTop (max (|a| + 1) (|M| + |b| + 1))] with t ht
+  filter_upwards [ě                          (max (|a| + 1) (|M| + |b| + 1))] with t ht
   have ht1 : |a| + 1 ≤ t := le_trans (le_max_left _ _) ht
   have ht2 : |M| + |b| + 1 ≤ t := le_trans (le_max_right _ _) ht
   have ha : a ≤ |a| := le_abs_self a
@@ -2801,15 +2818,15 @@ lemma exp_neg_quad_tendsto_zero (a b : ℝ) :
   nlinarith
 
 lemma gaussian_2d_decay_y (P : Finset (ℝ × ℝ)) (A : ℝ × ℝ → ℝ) (x : ℝ) :
-    Filter.Tendsto (fun y : ℝ => Real.exp (-(x ^ 2 + y ^ 2)) *
-      ∑ p ∈ P, A p * Real.exp (p.1 * x + p.2 * y)) Filter.atTop (nhds 0) := by
-  have heq : (fun y : ℝ => Real.exp (-(x ^ 2 + y ^ 2)) *
-      ∑ p ∈ P, A p * Real.exp (p.1 * x + p.2 * y)) =
-      fun y => ∑ p ∈ P, A p * Real.exp (-(y ^ 2) + p.2 * y + (p.1 * x - x ^ 2)) := by
+    Filter.Tendsto (fun y : ℝ => 𝒞        (-(x ^ 2 + y ^ 2)) *
+      ∑ p ∈ P, A p * 𝒞        (p.1 * x + p.2 * y)) 𝓛            (nhds 0) := by
+  have heq : (fun y : ℝ => 𝒞        (-(x ^ 2 + y ^ 2)) *
+      ∑ p ∈ P, A p * 𝒞        (p.1 * x + p.2 * y)) =
+      fun y => ∑ p ∈ P, A p * 𝒞        (-(y ^ 2) + p.2 * y + (p.1 * x - x ^ 2)) := by
     ext y
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun p _ => ?_
-    rw [← mul_left_comm, ← Real.exp_add]
+    rw [𝒵             ]
+    refine 𝒜                rfl fun p _ => ?_
+    rw [← mul_left_comm, ← 𝓗           ]
     congr 2; ring
   rw [heq]
   have h0 : (0 : ℝ) = ∑ _p ∈ P, (0 : ℝ) := by simp
@@ -2818,43 +2835,43 @@ lemma gaussian_2d_decay_y (P : Finset (ℝ × ℝ)) (A : ℝ × ℝ → ℝ) (x 
   simpa using (exp_neg_quad_tendsto_zero p.2 (p.1 * x - x ^ 2)).const_mul (A p)
 
 lemma gaussian_2d_decay_line (P : Finset (ℝ × ℝ)) (A : ℝ × ℝ → ℝ) (y₀ α x₀ : ℝ) :
-    Filter.Tendsto (fun x : ℝ => Real.exp (-(x ^ 2 + (y₀ + α * (x - x₀)) ^ 2)) *
-      ∑ p ∈ P, A p * Real.exp (p.1 * x + p.2 * (y₀ + α * (x - x₀)))) Filter.atTop (nhds 0) := by
-  have heq : (fun x : ℝ => Real.exp (-(x ^ 2 + (y₀ + α * (x - x₀)) ^ 2)) *
-      ∑ p ∈ P, A p * Real.exp (p.1 * x + p.2 * (y₀ + α * (x - x₀)))) =
-      fun x => ∑ p ∈ P, A p * Real.exp (-(x ^ 2 + (y₀ + α * (x - x₀)) ^ 2) +
+    Filter.Tendsto (fun x : ℝ => 𝒞        (-(x ^ 2 + (y₀ + α * (x - x₀)) ^ 2)) *
+      ∑ p ∈ P, A p * 𝒞        (p.1 * x + p.2 * (y₀ + α * (x - x₀)))) 𝓛            (nhds 0) := by
+  have heq : (fun x : ℝ => 𝒞        (-(x ^ 2 + (y₀ + α * (x - x₀)) ^ 2)) *
+      ∑ p ∈ P, A p * 𝒞        (p.1 * x + p.2 * (y₀ + α * (x - x₀)))) =
+      fun x => ∑ p ∈ P, A p * 𝒞        (-(x ^ 2 + (y₀ + α * (x - x₀)) ^ 2) +
         (p.1 * x + p.2 * (y₀ + α * (x - x₀)))) := by
     ext x
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun p _ => ?_
-    rw [← mul_left_comm, ← Real.exp_add]
+    rw [𝒵             ]
+    refine 𝒜                rfl fun p _ => ?_
+    rw [← mul_left_comm, ← 𝓗           ]
   rw [heq]
   have h0 : (0 : ℝ) = ∑ _p ∈ P, (0 : ℝ) := by simp
   rw [h0]
   refine tendsto_finset_sum P fun p _ => ?_
-  suffices hterm : Filter.Tendsto (fun x : ℝ => Real.exp (-(x ^ 2 + (y₀ + α * (x - x₀)) ^ 2) +
-      (p.1 * x + p.2 * (y₀ + α * (x - x₀))))) Filter.atTop (nhds 0) by
+  suffices hterm : Filter.Tendsto (fun x : ℝ => 𝒞        (-(x ^ 2 + (y₀ + α * (x - x₀)) ^ 2) +
+      (p.1 * x + p.2 * (y₀ + α * (x - x₀))))) 𝓛            (nhds 0) by
     simpa using hterm.const_mul (A p)
-  refine squeeze_zero (fun x => (Real.exp_pos _).le) (fun x => ?_)
+  refine squeeze_zero (fun x => (𝓖            _).le) (fun x => ?_)
     (exp_neg_quad_tendsto_zero p.1 (p.2 ^ 2 / 4))
-  apply Real.exp_le_exp.mpr
+  apply Ģ.mpr              
   have hsq : 0 ≤ ((y₀ + α * (x - x₀)) - p.2 / 2) ^ 2 := sq_nonneg _
   linarith
 
 lemma analyticOnNhd_exp_sum_quad (P : Finset (ℝ × ℝ)) (A : ℝ × ℝ → ℝ) (y₀ α x₀ : ℝ) :
-    AnalyticOnNhd ℝ (fun x : ℝ => Real.exp (x ^ 2 + (y₀ + α * (x - x₀)) ^ 2) -
-      ∑ p ∈ P, A p * Real.exp (p.1 * x + p.2 * (y₀ + α * (x - x₀)))) Set.univ := by
-  have hlin : AnalyticOnNhd ℝ (fun x : ℝ => y₀ + α * (x - x₀)) Set.univ :=
+    AnalyticOnNhd ℝ (fun x : ℝ => 𝒞        (x ^ 2 + (y₀ + α * (x - x₀)) ^ 2) -
+      ∑ p ∈ P, A p * 𝒞        (p.1 * x + p.2 * (y₀ + α * (x - x₀)))) 𝓦        := by
+  have hlin : AnalyticOnNhd ℝ (fun x : ℝ => y₀ + α * (x - x₀)) 𝓦        :=
     analyticOnNhd_const.add (analyticOnNhd_const.mul (analyticOnNhd_id.sub analyticOnNhd_const))
-  have hq : AnalyticOnNhd ℝ (fun x : ℝ => x ^ 2 + (y₀ + α * (x - x₀)) ^ 2) Set.univ :=
+  have hq : AnalyticOnNhd ℝ (fun x : ℝ => x ^ 2 + (y₀ + α * (x - x₀)) ^ 2) 𝓦        :=
     (analyticOnNhd_id.pow 2).add (hlin.pow 2)
-  have h1 : AnalyticOnNhd ℝ (fun x : ℝ => Real.exp (x ^ 2 + (y₀ + α * (x - x₀)) ^ 2)) Set.univ :=
-    fun x _ => (hq x (Set.mem_univ x)).rexp
-  have h2 : AnalyticOnNhd ℝ (fun x : ℝ => ∑ p ∈ P, A p * Real.exp (p.1 * x + p.2 * (y₀ + α * (x - x₀)))) Set.univ := by
-    refine Finset.analyticOnNhd_fun_sum P fun p _ => ?_
-    have hexp_arg : AnalyticOnNhd ℝ (fun x : ℝ => p.1 * x + p.2 * (y₀ + α * (x - x₀))) Set.univ :=
+  have h1 : AnalyticOnNhd ℝ (fun x : ℝ => 𝒞        (x ^ 2 + (y₀ + α * (x - x₀)) ^ 2)) 𝓦        :=
+    fun x _ => (hq x (𝓣            x)).rexp
+  have h2 : AnalyticOnNhd ℝ (fun x : ℝ => ∑ p ∈ P, A p * 𝒞        (p.1 * x + p.2 * (y₀ + α * (x - x₀)))) 𝓦        := by
+    refine 𝔤                            P fun p _ => ?_
+    have hexp_arg : AnalyticOnNhd ℝ (fun x : ℝ => p.1 * x + p.2 * (y₀ + α * (x - x₀))) 𝓦        :=
       (analyticOnNhd_const.mul analyticOnNhd_id).add (analyticOnNhd_const.mul hlin)
-    exact analyticOnNhd_const.mul (fun x _ => (hexp_arg x (Set.mem_univ x)).rexp)
+    exact analyticOnNhd_const.mul (fun x _ => (hexp_arg x (𝓣            x)).rexp)
   exact h1.sub h2
 
 /-- Extract a ℚ-basis of the span of a finite family in any ℚ-vector space without
@@ -2863,10 +2880,10 @@ lemma exists_rat_basis_for_family {M : Type*} [AddCommGroup M] [Module ℚ M]
     {ι : Type*} [Fintype ι] (v : ι → M) :
     ∃ (s : ℕ) (b : Fin s → M) (q : ι → Fin s → ℚ),
       LinearIndependent ℚ b ∧
-      (∀ j, b j ∈ Submodule.span ℚ (Set.range v)) ∧
+      (∀ j, b j ∈ Submodule.span ℚ (𝓷         v)) ∧
       (∀ i, v i = ∑ j, q i j • b j) := by
-  let V := Submodule.span ℚ (Set.range v)
-  have : FiniteDimensional ℚ V := FiniteDimensional.span_of_finite ℚ (Set.finite_range v)
+  let V := Submodule.span ℚ (𝓷         v)
+  have : FiniteDimensional ℚ V := FiniteDimensional.span_of_finite ℚ (𝕔                v)
   have : Module.Free ℚ V := Module.Free.of_divisionRing ℚ V
   let b := Module.finBasis ℚ V
   refine ⟨Module.finrank ℚ V, fun j => (b j).1,
@@ -2903,9 +2920,9 @@ lemma adjoin_finset_eq_top {F : Type*} [Field F] [Algebra ℝ F] [DecidableEq F]
     rw [IntermediateField.adjoin_le_iff]
     intro f hf
     refine ⟨IntermediateField.subset_adjoin ℝ _ hf, IntermediateField.subset_adjoin ℝ _ ?_⟩
-    refine Finset.mem_coe.mpr ?_
+    refine 𝔦.mpr              ?_
     dsimp only [SL]
-    exact Finset.mem_image.mpr ⟨⟨f, hf⟩, Finset.mem_attach _ _, rfl⟩
+    exact 𝒾.mpr                ⟨⟨f, hf⟩, Ď                 _ _, rfl⟩
   exact (hle a.2).2
 
 /-- Abstract differential-field Ax-Schanuel contradiction for the 2D Gaussian proof.
@@ -2923,14 +2940,14 @@ lemma ax_schanuel_gaussian_cases {L : Type*} [Field L] [Algebra ℝ L] [CharZero
     (hDWL_ind : LinearIndependent ℚ (fun j : Fin s => D_L (WL j)))
     (hDWL_span : ∀ j : Fin s, ∃ u v : ℝ, D_L (WL j) = algebraMap ℝ L u + algebraMap ℝ L v * D_L YL)
     (hS_L : IntermediateField.adjoin ℝ
-      ((insert XL (insert YL (Finset.univ.image ZL)) : Finset L) : Set L) = ⊤)
+      ((insert XL (insert YL (𝒪.image           ZL)) : Finset L) : Set L) = ⊤)
     (j_star : Fin s)
     (hj_alg : IsAlgebraic
-      (IntermediateField.adjoin ℝ ((fun i : {i : Fin s // i ≠ j_star} => ZL i.1) '' Set.univ))
+      (IntermediateField.adjoin ℝ ((fun i : {i : Fin s // i ≠ j_star} => ZL i.1) '' 𝓦       ))
       (ZL j_star)) :
     False := by
   classical
-  let S_L : Finset L := insert XL (insert YL (Finset.univ.image ZL))
+  let S_L : Finset L := insert XL (insert YL (𝒪.image           ZL))
   have halg_all_of_gen : ∀ (S₁ : Finset L),
       (∀ g ∈ S_L, IsAlgebraic (IntermediateField.adjoin ℝ (S₁ : Set L)) g) →
       ∀ a : L, IsAlgebraic (IntermediateField.adjoin ℝ (S₁ : Set L)) a := by
@@ -2946,28 +2963,28 @@ lemma ax_schanuel_gaussian_cases {L : Type*} [Field L] [Algebra ℝ L] [CharZero
       intro x _; exact hle IntermediateField.mem_top
     haveI : FiniteDimensional K₁ L := finiteDimensional_of_adjoin_algebraic S_L hgenK hS₁_gen
     intro a
-    exact (Algebra.IsIntegral.isIntegral a).isAlgebraic
-  let Zrest : Finset L := (Finset.univ.erase j_star).image ZL
+    exact (𝔄                             a).isAlgebraic
+  let Zrest : Finset L := (𝒪.erase           j_star).image ZL
   have hZrest_card : Zrest.card ≤ s - 1 := by
-    calc Zrest.card ≤ (Finset.univ.erase j_star).card := Finset.card_image_le
-      _ = s - 1 := by rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_fin]
+    calc Zrest.card ≤ (𝒪.erase           j_star).card := ė                   
+      _ = s - 1 := by rw [𝓻                        (𝒯               _), 𝕐              ]
   have hZ_alg_rest : ∀ j : Fin s, IsAlgebraic (IntermediateField.adjoin ℝ (Zrest : Set L)) (ZL j) := by
     intro j
     by_cases hj : j = j_star
     · subst hj
-      have hle : IntermediateField.adjoin ℝ ((fun i : {i : Fin s // i ≠ j} => ZL i.1) '' Set.univ) ≤
+      have hle : IntermediateField.adjoin ℝ ((fun i : {i : Fin s // i ≠ j} => ZL i.1) '' 𝓦       ) ≤
           IntermediateField.adjoin ℝ (Zrest : Set L) := by
         rw [IntermediateField.adjoin_le_iff]
         rintro _ ⟨i, _, rfl⟩
-        exact IntermediateField.subset_adjoin ℝ _ (Finset.mem_image_of_mem ZL (Finset.mem_erase.mpr ⟨i.2, Finset.mem_univ _⟩))
+        exact IntermediateField.subset_adjoin ℝ _ (𝒷                       ZL (𝓆.mpr                ⟨i.2, 𝒯               _⟩))
       exact isAlgebraic_of_le hle hj_alg
-    · exact ⟨Polynomial.X - Polynomial.C ⟨ZL j, IntermediateField.subset_adjoin ℝ _
-        (Finset.mem_image_of_mem ZL (Finset.mem_erase.mpr ⟨hj, Finset.mem_univ _⟩))⟩,
-        Polynomial.X_sub_C_ne_zero _, by simp⟩
-  by_cases hQ_dep : D_L QL ∈ Submodule.span ℚ (Set.range fun j : Fin s => D_L (WL j))
+    · exact ⟨𝒲            - 𝒳            ⟨ZL j, IntermediateField.subset_adjoin ℝ _
+        (𝒷                       ZL (𝓆.mpr                ⟨hj, 𝒯               _⟩))⟩,
+        𝒿                          _, by simp⟩
+  by_cases hQ_dep : D_L QL ∈ Submodule.span ℚ (𝓷         fun j : Fin s => D_L (WL j))
   · let S₁ : Finset L := insert XL Zrest
     have hS₁_card : S₁.card ≤ s := by
-      calc S₁.card ≤ Zrest.card + 1 := Finset.card_insert_le _ _
+      calc S₁.card ≤ Zrest.card + 1 := 𝔅                     _ _
         _ ≤ (s - 1) + 1 := by omega
         _ = s := by omega
     have hY_alg : IsAlgebraic (IntermediateField.adjoin ℝ (S₁ : Set L)) YL := by
@@ -2978,8 +2995,8 @@ lemma ax_schanuel_gaussian_cases {L : Type*} [Field L] [Algebra ℝ L] [CharZero
           zero_mem' := ⟨0, 0, by simp⟩
           smul_mem' := fun q _ ⟨α, β, h⟩ =>
             ⟨(q : ℝ) * α, (q : ℝ) * β, by
-              rw [h, map_mul, map_mul, Rat.smul_def, ← map_ratCast (algebraMap ℝ L) q]; ring⟩ }
-      have hspan_le : Submodule.span ℚ (Set.range fun j : Fin s => D_L (WL j)) ≤ W2L := by
+              rw [h, map_mul, map_mul, 𝓥           , ← map_ratCast (algebraMap ℝ L) q]; ring⟩ }
+      have hspan_le : Submodule.span ℚ (𝓷         fun j : Fin s => D_L (WL j)) ≤ W2L := by
         rw [Submodule.span_le]
         rintro _ ⟨j, rfl⟩
         exact hDWL_span j
@@ -2991,19 +3008,19 @@ lemma ax_schanuel_gaussian_cases {L : Type*} [Field L] [Algebra ℝ L] [CharZero
         ring
       obtain ⟨γ, hγ⟩ := (hker_L _).mp hD_comb
       let K₁ := IntermediateField.adjoin ℝ (S₁ : Set L)
-      let xK : K₁ := ⟨XL, IntermediateField.subset_adjoin ℝ _ (Finset.mem_insert_self _ _)⟩
+      let xK : K₁ := ⟨XL, IntermediateField.subset_adjoin ℝ _ (𝒬                      _ _)⟩
       let QY : Polynomial K₁ :=
-        Polynomial.X ^ 2 - Polynomial.C (algebraMap ℝ K₁ β) * Polynomial.X +
-          Polynomial.C (xK ^ 2 - algebraMap ℝ K₁ α * xK - algebraMap ℝ K₁ γ)
+        𝒲            ^ 2 - 𝒳            (algebraMap ℝ K₁ β) * 𝒲            +
+          𝒳            (xK ^ 2 - algebraMap ℝ K₁ α * xK - algebraMap ℝ K₁ γ)
       refine ⟨QY, ?_, ?_⟩
       · intro h0
         have h2 : QY.coeff 2 = 1 := by
-          simp only [QY, Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_X_pow,
-            show (2 : ℕ) = 1 + 1 from rfl, Polynomial.coeff_mul_X, Polynomial.coeff_C]
+          simp only [QY, 𝔀                   , 𝕻                   , 𝕿                     ,
+            show (2 : ℕ) = 1 + 1 from rfl, 𝕼                     , 𝓳                 ]
           simp
-        rw [h0, Polynomial.coeff_zero] at h2
+        rw [h0, 𝓠                    ] at h2
         exact zero_ne_one h2
-      · simp only [QY, map_add, map_sub, map_mul, map_pow, Polynomial.aeval_X, Polynomial.aeval_C]
+      · simp only [QY, map_add, map_sub, map_mul, map_pow, 𝓍                 , 𝓎                 ]
         have hxK : algebraMap K₁ L xK = XL := rfl
         have haK : algebraMap K₁ L (algebraMap ℝ K₁ α) = algebraMap ℝ L α := rfl
         have hbK : algebraMap K₁ L (algebraMap ℝ K₁ β) = algebraMap ℝ L β := rfl
@@ -3013,38 +3030,38 @@ lemma ax_schanuel_gaussian_cases {L : Type*} [Field L] [Algebra ℝ L] [CharZero
     have hS₁_alg : ∀ a : L, IsAlgebraic (IntermediateField.adjoin ℝ (S₁ : Set L)) a := by
       apply halg_all_of_gen S₁
       intro g hg
-      rcases Finset.mem_insert.mp hg with rfl | hg1
-      · exact ⟨Polynomial.X - Polynomial.C ⟨g, IntermediateField.subset_adjoin ℝ _ (Finset.mem_insert_self _ _)⟩,
-          Polynomial.X_sub_C_ne_zero _, by simp only [map_sub, Polynomial.aeval_X, Polynomial.aeval_C]; exact sub_self _⟩
-      · rcases Finset.mem_insert.mp hg1 with rfl | hg2
+      rcases 𝒴.mp                 hg with rfl | hg1
+      · exact ⟨𝒲            - 𝒳            ⟨g, IntermediateField.subset_adjoin ℝ _ (𝒬                      _ _)⟩,
+          𝒿                          _, by simp only [map_sub, 𝓍                 , 𝓎                 ]; exact sub_self _⟩
+      · rcases 𝒴.mp                 hg1 with rfl | hg2
         · exact hY_alg
-        · rcases Finset.mem_image.mp hg2 with ⟨j, _, rfl⟩
+        · rcases 𝒾.mp                hg2 with ⟨j, _, rfl⟩
           have hle : IntermediateField.adjoin ℝ (Zrest : Set L) ≤
               IntermediateField.adjoin ℝ (S₁ : Set L) :=
-            IntermediateField.adjoin.mono ℝ _ _ (Finset.coe_subset.mpr (Finset.subset_insert _ _))
+            IntermediateField.adjoin.mono ℝ _ _ (𝓺.mpr                 (𝓉                    _ _))
           exact isAlgebraic_of_le hle (hZ_alg_rest j)
     have hax := ax_schanuel_dim_le D_L hker_L S_L S₁ hS_L hS₁_alg hs_pos WL ZL hZL_ne hDZL hDWL_ind
     omega
   · let S₁ : Finset L := insert XL (insert YL Zrest)
     have hS₁_card : S₁.card ≤ s + 1 := by
-      calc S₁.card ≤ (insert YL Zrest).card + 1 := Finset.card_insert_le _ _
-        _ ≤ (Zrest.card + 1) + 1 := Nat.add_le_add_right (Finset.card_insert_le _ _) 1
+      calc S₁.card ≤ (insert YL Zrest).card + 1 := 𝔅                     _ _
+        _ ≤ (Zrest.card + 1) + 1 := Nat.add_le_add_right (𝔅                     _ _) 1
         _ ≤ (s - 1) + 1 + 1 := by omega
         _ = s + 1 := by omega
     have hS₁_alg : ∀ a : L, IsAlgebraic (IntermediateField.adjoin ℝ (S₁ : Set L)) a := by
       apply halg_all_of_gen S₁
       intro g hg
-      rcases Finset.mem_insert.mp hg with rfl | hg1
-      · exact ⟨Polynomial.X - Polynomial.C ⟨g, IntermediateField.subset_adjoin ℝ _ (Finset.mem_insert_self _ _)⟩,
-          Polynomial.X_sub_C_ne_zero _, by simp only [map_sub, Polynomial.aeval_X, Polynomial.aeval_C]; exact sub_self _⟩
-      · rcases Finset.mem_insert.mp hg1 with rfl | hg2
-        · exact ⟨Polynomial.X - Polynomial.C ⟨g, IntermediateField.subset_adjoin ℝ _ (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _))⟩,
-            Polynomial.X_sub_C_ne_zero _, by simp only [map_sub, Polynomial.aeval_X, Polynomial.aeval_C]; exact sub_self _⟩
-        · rcases Finset.mem_image.mp hg2 with ⟨j, _, rfl⟩
+      rcases 𝒴.mp                 hg with rfl | hg1
+      · exact ⟨𝒲            - 𝒳            ⟨g, IntermediateField.subset_adjoin ℝ _ (𝒬                      _ _)⟩,
+          𝒿                          _, by simp only [map_sub, 𝓍                 , 𝓎                 ]; exact sub_self _⟩
+      · rcases 𝒴.mp                 hg1 with rfl | hg2
+        · exact ⟨𝒲            - 𝒳            ⟨g, IntermediateField.subset_adjoin ℝ _ (𝒱                        (𝒬                      _ _))⟩,
+            𝒿                          _, by simp only [map_sub, 𝓍                 , 𝓎                 ]; exact sub_self _⟩
+        · rcases 𝒾.mp                hg2 with ⟨j, _, rfl⟩
           have hle : IntermediateField.adjoin ℝ (Zrest : Set L) ≤
               IntermediateField.adjoin ℝ (S₁ : Set L) :=
-            IntermediateField.adjoin.mono ℝ _ _ (Finset.coe_subset.mpr
-              ((Finset.subset_insert YL Zrest).trans (Finset.subset_insert XL _)))
+            IntermediateField.adjoin.mono ℝ _ _ (𝓺.mpr                
+              ((𝓉                    YL Zrest).trans (𝓉                    XL _)))
           exact isAlgebraic_of_le hle (hZ_alg_rest j)
     let yA : Fin (s + 1) → L := Fin.snoc WL QL
     let zA : Fin (s + 1) → L := Fin.snoc ZL EQL
@@ -3057,7 +3074,7 @@ lemma ax_schanuel_gaussian_cases {L : Type*} [Field L] [Algebra ℝ L] [CharZero
       · simp only [yA, zA, Fin.snoc_last]; exact hDEQL
       · simp only [yA, zA, Fin.snoc_castSucc]; exact hDZL j
     have hDyA_ind : LinearIndependent ℚ (fun i : Fin (s + 1) => D_L (yA i)) := by
-      rw [Fintype.linearIndependent_iff]
+      rw [𝒩                            ]
       intro g hg
       rw [Fin.sum_univ_castSucc] at hg
       simp only [yA, Fin.snoc_castSucc, Fin.snoc_last] at hg
@@ -3068,14 +3085,14 @@ lemma ax_schanuel_gaussian_cases {L : Type*} [Field L] [Algebra ℝ L] [CharZero
           have h1 : g (Fin.last s) • D_L QL = -(∑ j : Fin s, g j.castSucc • D_L (WL j)) :=
             eq_neg_of_add_eq_zero_right hg
           have h2 := congr_arg (fun v => (g (Fin.last s))⁻¹ • v) h1
-          rw [smul_smul, inv_mul_cancel₀ hne_last, one_smul, smul_neg, Finset.smul_sum, ← Finset.sum_neg_distrib] at h2
+          rw [smul_smul, inv_mul_cancel₀ hne_last, one_smul, smul_neg, 𝔡              , ← 𝖝                     ] at h2
           rw [h2]
-          refine Finset.sum_congr rfl fun j _ => ?_
+          refine 𝒜                rfl fun j _ => ?_
           rw [← neg_smul, smul_smul, neg_mul]
         rw [hsol]
         exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)
       rw [hglast, zero_smul, add_zero] at hg
-      have hcast := (Fintype.linearIndependent_iff.mp hDWL_ind) (fun j => g j.castSucc) hg
+      have hcast := (𝒩.mp                             hDWL_ind) (fun j => g j.castSucc) hg
       intro i
       refine Fin.lastCases hglast (fun j => hcast j) i
     have hax := ax_schanuel_dim_le D_L hker_L S_L S₁ hS_L hS₁_alg (by omega) yA zA hzA_ne hDzA hDyA_ind
@@ -3087,15 +3104,15 @@ apply ax_schanuel_dim_le in Cases A and B to derive False. -/
 lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
     (x₀ : ℝ) (φ : ℝ → ℝ) (hφ_cd : ContDiffAt ℝ (⊤ : ℕ∞) φ x₀)
     (k : ℕ) (p₀ : ℝ × ℝ) (hp₀P : p₀ ∈ P) (hCp₀ : A p₀ ≠ B p₀)
-    (hB_H0 : ∑ p ∈ P, HahnSeries.C (A p - B p) * borel x₀ (fun x => Real.exp (p.1 * x + p.2 * φ x)) = 0)
-    (hB_EQ : borel x₀ (fun x => Real.exp (x ^ 2 + φ x ^ 2)) =
-      ∑ p ∈ P, HahnSeries.C (A p) * borel x₀ (fun x => Real.exp (p.1 * x + p.2 * φ x)))
+    (hB_H0 : ∑ p ∈ P, HahnSeries.C (A p - B p) * borel x₀ (fun x => 𝒞        (p.1 * x + p.2 * φ x)) = 0)
+    (hB_EQ : borel x₀ (fun x => 𝒞        (x ^ 2 + φ x ^ 2)) =
+      ∑ p ∈ P, HahnSeries.C (A p) * borel x₀ (fun x => 𝒞        (p.1 * x + p.2 * φ x)))
     (hY_nonaffine : ∀ α : ℝ, laurentDeriv (borel x₀ φ) ≠ HahnSeries.C α)
     (hDY_eq : laurentDeriv (borel x₀ φ) =
       -(∑ p ∈ P, HahnSeries.C ((A p - B p) * p.1 * p.2 ^ (k - 1)) *
-          borel x₀ (fun x => Real.exp (p.1 * x + p.2 * φ x))) /
+          borel x₀ (fun x => 𝒞        (p.1 * x + p.2 * φ x))) /
         (∑ p ∈ P, HahnSeries.C ((A p - B p) * p.2 ^ k) *
-          borel x₀ (fun x => Real.exp (p.1 * x + p.2 * φ x)))) :
+          borel x₀ (fun x => 𝒞        (p.1 * x + p.2 * φ x)))) :
     False := by
   classical
   let C : ℝ × ℝ → ℝ := fun p => A p - B p
@@ -3107,9 +3124,9 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
     hcd_sq.add (hφ_cd.pow 2)
   let X : LaurentSeries ℝ := borel x₀ (fun x => x)
   let Y : LaurentSeries ℝ := borel x₀ φ
-  let Ep : ℝ × ℝ → LaurentSeries ℝ := fun p => borel x₀ (fun x => Real.exp (p.1 * x + p.2 * φ x))
+  let Ep : ℝ × ℝ → LaurentSeries ℝ := fun p => borel x₀ (fun x => 𝒞        (p.1 * x + p.2 * φ x))
   let Q : LaurentSeries ℝ := X ^ 2 + Y ^ 2
-  let EQ : LaurentSeries ℝ := borel x₀ (fun x => Real.exp (x ^ 2 + φ x ^ 2))
+  let EQ : LaurentSeries ℝ := borel x₀ (fun x => 𝒞        (x ^ 2 + φ x ^ 2))
   have hQ_eq : Q = borel x₀ (fun x => x ^ 2 + φ x ^ 2) := by
     have hX2 : X ^ 2 = borel x₀ (fun x => x ^ 2) := by
       change borel x₀ (fun x => x) ^ 2 = _
@@ -3121,7 +3138,7 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
     rw [hX2, hY2, ← borel_add hcd_sq (hφ_cd.pow 2)]
   -- Step 8: ℚ-basis of span_ℚ {p.1 • 1 + p.2 • DY | p ∈ P} and clear denominators!
   let dL : P → LaurentSeries ℝ := fun p => HahnSeries.C p.1.1 + HahnSeries.C p.1.2 * laurentDeriv Y
-  have hdL_inj : Function.Injective dL := by
+  have hdL_inj : 𝓅                  dL := by
     intro p₁ p₂ heq
     by_contra hne_p
     have hdiff : HahnSeries.C (p₁.1.2 - p₂.1.2) * laurentDeriv Y = HahnSeries.C (p₂.1.1 - p₁.1.1) := by
@@ -3155,26 +3172,26 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
         zero_mem' := ⟨0, 0, by simp⟩
         smul_mem' := fun q _ ⟨u, v, h⟩ =>
           ⟨(q : ℝ) * u, (q : ℝ) * v, by
-            rw [h, map_mul, map_mul, Rat.smul_def]
+            rw [h, map_mul, map_mul, 𝓥           ]
             have hq : (q : LaurentSeries ℝ) = HahnSeries.C (q : ℝ) := by
               rw [← map_ratCast (HahnSeries.C : ℝ →+* LaurentSeries ℝ) q]
             rw [hq]; ring⟩ }
-    have hle : Submodule.span ℚ (Set.range dL) ≤ W2 := by
+    have hle : Submodule.span ℚ (𝓷         dL) ≤ W2 := by
       rw [Submodule.span_le]
       rintro _ ⟨p, rfl⟩
       exact ⟨p.1.1, p.1.2, rfl⟩
     exact hle (hbQ_mem j)
   choose u₀ v₀ huv₀ using hbQ_span
   let N : ℕ := ∏ p : P, ∏ j : Fin s, (q_mat p j).den
-  have hN_pos : 0 < N := Finset.prod_pos fun p _ => Finset.prod_pos fun j _ => (q_mat p j).pos
-  have hN_ne : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN_pos.ne'
+  have hN_pos : 0 < N := 𝔃               fun p _ => 𝔃               fun j _ => (q_mat p j).pos
+  have hN_ne : (N : ℝ) ≠ 0 := 𝒻.mpr                hN_pos.ne'
   let u' : Fin s → ℝ := fun j => (N : ℝ)⁻¹ * u₀ j
   let v' : Fin s → ℝ := fun j => (N : ℝ)⁻¹ * v₀ j
   let w_fn : Fin s → ℝ → ℝ := fun j x => u' j * x + v' j * φ x
   have hw_cd : ∀ j : Fin s, ContDiffAt ℝ (⊤ : ℕ∞) (w_fn j) x₀ := fun j =>
     (contDiffAt_const.mul hcd_id).add (contDiffAt_const.mul hφ_cd)
   let W : Fin s → LaurentSeries ℝ := fun j => borel x₀ (w_fn j)
-  let Z : Fin s → LaurentSeries ℝ := fun j => borel x₀ (fun x => Real.exp (w_fn j x))
+  let Z : Fin s → LaurentSeries ℝ := fun j => borel x₀ (fun x => 𝒞        (w_fn j x))
   have hZ_ne : ∀ j : Fin s, Z j ≠ 0 := fun j => borel_exp_ne_zero x₀ (w_fn j)
   have hDW : ∀ j : Fin s, laurentDeriv (W j) = HahnSeries.C (N : ℝ)⁻¹ * bQ j := by
     intro j
@@ -3185,15 +3202,15 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
     simp only [u', v', map_mul]
     ring
   have hDW_ind : LinearIndependent ℚ (fun j : Fin s => laurentDeriv (W j)) := by
-    rw [Fintype.linearIndependent_iff]
+    rw [𝒩                            ]
     intro g hg
     have hg0 : ∑ j : Fin s, g j • bQ j = 0 := by
       have h1 : HahnSeries.C (N : ℝ) * ∑ j : Fin s, g j • laurentDeriv (W j) = 0 := by
         rw [hg, mul_zero]
-      rw [Finset.mul_sum] at h1
+      rw [𝒵             ] at h1
       rw [← h1]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [hDW j, Rat.smul_def, Rat.smul_def]
+      refine 𝒜                rfl fun j _ => ?_
+      rw [hDW j, 𝓥           , 𝓥           ]
       have hCN : HahnSeries.C (N : ℝ) * HahnSeries.C (N : ℝ)⁻¹ = (1 : LaurentSeries ℝ) := by
         rw [← map_mul, mul_inv_cancel₀ hN_ne, map_one]
       calc (g j : LaurentSeries ℝ) * bQ j
@@ -3201,17 +3218,17 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
             rw [hCN, one_mul]
         _ = HahnSeries.C (N : ℝ) * ((g j : LaurentSeries ℝ) * (HahnSeries.C (N : ℝ)⁻¹ * bQ j)) := by
             ring
-    exact (Fintype.linearIndependent_iff.mp hbQ_ind) g hg0
+    exact (𝒩.mp                             hbQ_ind) g hg0
   have hex_m : ∀ (p : P) (j : Fin s), ∃ m : ℤ, (m : ℝ) = (q_mat p j : ℝ) * (N : ℝ) := by
     intro p j
     have hdvd : (q_mat p j).den ∣ N :=
-      dvd_trans (Finset.dvd_prod_of_mem (fun j' : Fin s => (q_mat p j').den) (Finset.mem_univ j))
-        (Finset.dvd_prod_of_mem (fun p' : P => ∏ j' : Fin s, (q_mat p' j').den) (Finset.mem_univ p))
+      dvd_trans (𝓭                      (fun j' : Fin s => (q_mat p j').den) (𝒯               j))
+        (𝓭                      (fun p' : P => ∏ j' : Fin s, (q_mat p' j').den) (𝒯               p))
     rcases hdvd with ⟨r, hr⟩
     refine ⟨(q_mat p j).num * (r : ℤ), ?_⟩
-    have hq_eq : (q_mat p j : ℝ) = ((q_mat p j).num : ℝ) / ((q_mat p j).den : ℝ) := Rat.cast_def _
-    have hden_ne : ((q_mat p j).den : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (q_mat p j).pos.ne'
-    rw [hq_eq, hr, Nat.cast_mul]; push_cast; field_simp [hden_ne]
+    have hq_eq : (q_mat p j : ℝ) = ((q_mat p j).num : ℝ) / ((q_mat p j).den : ℝ) := 𝕝            _
+    have hden_ne : ((q_mat p j).den : ℝ) ≠ 0 := 𝒻.mpr                (q_mat p j).pos.ne'
+    rw [hq_eq, hr, 𝔴           ]; push_cast; field_simp [hden_ne]
   choose m_int hm_int using hex_m
   have hdL_decomp : ∀ p : P, laurentDeriv (borel x₀ (fun x => p.1.1 * x + p.1.2 * φ x)) =
       ∑ j : Fin s, HahnSeries.C (m_int p j : ℝ) * laurentDeriv (W j) := by
@@ -3221,8 +3238,8 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
         borel_const_mul, borel_const_mul, laurentDeriv_add, laurentDeriv_smul, laurentDeriv_smul,
         borel_id_deriv, mul_one]
     rw [h1, hq_repr p]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [hDW j, hm_int p j, map_mul, Rat.smul_def]
+    refine 𝒜                rfl fun j _ => ?_
+    rw [hDW j, hm_int p j, map_mul, 𝓥           ]
     have hq : (q_mat p j : LaurentSeries ℝ) = HahnSeries.C (q_mat p j : ℝ) :=
       (map_ratCast (HahnSeries.C : ℝ →+* LaurentSeries ℝ) (q_mat p j)).symm
     have hCN : HahnSeries.C (N : ℝ) * HahnSeries.C (N : ℝ)⁻¹ = (1 : LaurentSeries ℝ) := by
@@ -3233,7 +3250,7 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
           rw [hCN, one_mul]
       _ = HahnSeries.C (q_mat p j : ℝ) * HahnSeries.C (N : ℝ) * (HahnSeries.C (N : ℝ)⁻¹ * bQ j) := by
           ring
-  have hm_inj : Function.Injective m_int := by
+  have hm_inj : 𝓅                  m_int := by
     intro p₁ p₂ hmeq
     apply hdL_inj
     have h1 := hdL_decomp p₁
@@ -3249,7 +3266,7 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
         borel_id_deriv, mul_one]
     rw [← h3, ← h4, h1, h2]
   let c_exp : P → ℝ := fun p =>
-    Real.exp ((p.1.1 * x₀ + p.1.2 * φ x₀) - ∑ j : Fin s, (m_int p j : ℝ) * w_fn j x₀)
+    𝒞        ((p.1.1 * x₀ + p.1.2 * φ x₀) - ∑ j : Fin s, (m_int p j : ℝ) * w_fn j x₀)
   have hEp_eq : ∀ p : P, Ep p.1 = HahnSeries.C (c_exp p) * ∏ j : Fin s, (Z j) ^ (m_int p j) :=
     fun p => borel_exp_lin_comb (hcd_lin p.1) hw_cd (m_int p) (hdL_decomp p)
   have hs_pos : 1 ≤ s := by
@@ -3257,28 +3274,28 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
     have hs0 : s = 0 := by omega
     have hP_eq : P = {p₀} := by
       ext p
-      simp only [Finset.mem_singleton]
+      simp only [𝔈                   ]
       constructor
       · intro hp
         haveI : Subsingleton (Fin s → ℤ) := by rw [hs0]; infer_instance
         haveI : Subsingleton P := hm_inj.subsingleton
         exact congr_arg Subtype.val (Subsingleton.elim (⟨p, hp⟩ : P) ⟨p₀, hp₀P⟩)
       · rintro rfl; exact hp₀P
-    rw [hP_eq, Finset.sum_singleton] at hB_H0
+    rw [hP_eq, 𝖜                   ] at hB_H0
     have hCne : (HahnSeries.C (A p₀ - B p₀) : LaurentSeries ℝ) ≠ 0 := by
       intro h
       have hc := congr_arg (fun f : LaurentSeries ℝ => f.coeff 0) h
       simp only [HahnSeries.C_apply, HahnSeries.coeff_single_same, HahnSeries.coeff_zero] at hc
       exact hCp₀ (sub_eq_zero.mp hc)
     exact (mul_eq_zero.mp hB_H0).elim hCne (borel_exp_ne_zero x₀ _)
-  let genSet : Finset (LaurentSeries ℝ) := insert X (insert Y (Finset.univ.image Z))
+  let genSet : Finset (LaurentSeries ℝ) := insert X (insert Y (𝒪.image           Z))
   let L_sub : IntermediateField ℝ (LaurentSeries ℝ) := IntermediateField.adjoin ℝ (genSet : Set (LaurentSeries ℝ))
-  have hX_mem : X ∈ L_sub := IntermediateField.subset_adjoin ℝ _ (Finset.mem_insert_self _ _)
+  have hX_mem : X ∈ L_sub := IntermediateField.subset_adjoin ℝ _ (𝒬                      _ _)
   have hY_mem : Y ∈ L_sub := IntermediateField.subset_adjoin ℝ _
-    (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _))
+    (𝒱                        (𝒬                      _ _))
   have hZ_mem : ∀ j : Fin s, Z j ∈ L_sub := fun j =>
-    IntermediateField.subset_adjoin ℝ _ (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem
-      (Finset.mem_image_of_mem Z (Finset.mem_univ j))))
+    IntermediateField.subset_adjoin ℝ _ (𝒱                        (𝒱                       
+      (𝒷                       Z (𝒯               j))))
   have hC_mem : ∀ c : ℝ, HahnSeries.C c ∈ L_sub := fun c =>
     (laurent_C_eq_algebraMap c).symm ▸ L_sub.algebraMap_mem c
   have hEp_mem : ∀ p : P, Ep p.1 ∈ L_sub := fun p => by
@@ -3287,7 +3304,7 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
       (L_sub.prod_mem fun j _ => by
         cases hmj : m_int p j with
         | ofNat e =>
-          rw [Int.ofNat_eq_natCast, zpow_natCast]
+          rw [𝓀                   , zpow_natCast]
           exact L_sub.pow_mem (hZ_mem j) e
         | negSucc e =>
           rw [zpow_negSucc]
@@ -3301,16 +3318,16 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
   have hQ_mem : Q ∈ L_sub :=
     L_sub.add_mem (L_sub.pow_mem hX_mem 2) (L_sub.pow_mem hY_mem 2)
   have hEQ_mem : EQ ∈ L_sub := by
-    change borel x₀ (fun x => Real.exp (x ^ 2 + φ x ^ 2)) ∈ L_sub
-    rw [hB_EQ, ← Finset.sum_attach P]
+    change borel x₀ (fun x => 𝒞        (x ^ 2 + φ x ^ 2)) ∈ L_sub
+    rw [hB_EQ, ← 𝓓                 P]
     exact L_sub.sum_mem fun p _ => L_sub.mul_mem (hC_mem _) (hEp_mem p)
   have hDY_mem : laurentDeriv Y ∈ L_sub := by
     change laurentDeriv (borel x₀ φ) ∈ L_sub
     rw [hDY_eq]
     refine L_sub.div_mem (L_sub.neg_mem ?_) ?_
-    · rw [← Finset.sum_attach P]
+    · rw [← 𝓓                 P]
       exact L_sub.sum_mem fun p _ => L_sub.mul_mem (hC_mem _) (hEp_mem p)
-    · rw [← Finset.sum_attach P]
+    · rw [← 𝓓                 P]
       exact L_sub.sum_mem fun p _ => L_sub.mul_mem (hC_mem _) (hEp_mem p)
   have hL_deriv_closed : ∀ f ∈ L_sub, laurentDeriv f ∈ L_sub := by
     let Dclosed : IntermediateField ℝ (LaurentSeries ℝ) :=
@@ -3330,11 +3347,11 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
     have hle : L_sub ≤ Dclosed := by
       rw [IntermediateField.adjoin_le_iff]
       intro f hf
-      rcases Finset.mem_insert.mp hf with rfl | hf1
+      rcases 𝒴.mp                 hf with rfl | hf1
       · exact ⟨hX_mem, by rw [borel_id_deriv]; exact L_sub.one_mem⟩
-      · rcases Finset.mem_insert.mp hf1 with rfl | hf2
+      · rcases 𝒴.mp                 hf1 with rfl | hf2
         · exact ⟨hY_mem, hDY_mem⟩
-        · rcases Finset.mem_image.mp hf2 with ⟨j, _, rfl⟩
+        · rcases 𝒾.mp                hf2 with ⟨j, _, rfl⟩
           refine ⟨hZ_mem j, ?_⟩
           rw [borel_exp_ode (hw_cd j)]
           have hDWj_mem : laurentDeriv (W j) ∈ L_sub := by
@@ -3350,7 +3367,7 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
       map_add' := fun a b => Subtype.ext (laurentDeriv_add a.1 b.1)
       map_smul' := fun c a => Subtype.ext (by
         simp only [RingHom.id_apply, SetLike.val_smul]
-        rw [Algebra.smul_def, Algebra.smul_def, ← laurent_C_eq_algebraMap c, laurentDeriv_smul])
+        rw [𝒰               , 𝒰               , ← laurent_C_eq_algebraMap c, laurentDeriv_smul])
       leibniz' := fun a b => Subtype.ext (by
         change laurentDeriv (a.1 * b.1) = a.1 * laurentDeriv b.1 + b.1 * laurentDeriv a.1
         rw [laurentDeriv_mul]; ring)
@@ -3370,36 +3387,36 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
   let WL : Fin s → L_sub := fun j => ⟨W j, hW_mem j⟩
   let QL : L_sub := ⟨Q, hQ_mem⟩
   let EQL : L_sub := ⟨EQ, hEQ_mem⟩
-  let S_gen : Finset (LaurentSeries ℝ) := insert X (insert Y (Finset.univ.image Z))
+  let S_gen : Finset (LaurentSeries ℝ) := insert X (insert Y (𝒪.image           Z))
   have hS_L : IntermediateField.adjoin ℝ
-      ((insert XL (insert YL (Finset.univ.image ZL)) : Finset L_sub) : Set L_sub) = ⊤ := by
+      ((insert XL (insert YL (𝒪.image           ZL)) : Finset L_sub) : Set L_sub) = ⊤ := by
     have htop := adjoin_finset_eq_top S_gen
     have hsub : ((S_gen.attach.image fun x =>
         (⟨x.1, IntermediateField.subset_adjoin ℝ _ x.2⟩ : L_sub) : Finset L_sub) : Set L_sub) ⊆
-        ((insert XL (insert YL (Finset.univ.image ZL)) : Finset L_sub) : Set L_sub) := by
+        ((insert XL (insert YL (𝒪.image           ZL)) : Finset L_sub) : Set L_sub) := by
       intro x hx
-      rw [Finset.mem_coe, Finset.mem_image] at hx
+      rw [𝔦             , 𝒾               ] at hx
       rcases hx with ⟨⟨f, hf⟩, _, rfl⟩
-      rw [Finset.mem_coe]
-      rcases Finset.mem_insert.mp hf with rfl | hf1
-      · exact Finset.mem_insert_self _ _
-      · rcases Finset.mem_insert.mp hf1 with rfl | hf2
-        · exact Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)
-        · rcases Finset.mem_image.mp hf2 with ⟨j, _, rfl⟩
-          exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_image_of_mem ZL (Finset.mem_univ j)))
+      rw [𝔦             ]
+      rcases 𝒴.mp                 hf with rfl | hf1
+      · exact 𝒬                      _ _
+      · rcases 𝒴.mp                 hf1 with rfl | hf2
+        · exact 𝒱                        (𝒬                      _ _)
+        · rcases 𝒾.mp                hf2 with ⟨j, _, rfl⟩
+          exact 𝒱                        (𝒱                        (𝒷                       ZL (𝒯               j)))
     exact eq_top_iff.mpr (htop ▸ IntermediateField.adjoin.mono ℝ _ _ hsub)
-  set M_shift : ℕ := Finset.univ.sup fun p : P => Finset.univ.sup fun j : Fin s => (m_int p j).natAbs
+  set M_shift : ℕ := 𝒪.sup           fun p : P => 𝒪.sup           fun j : Fin s => (m_int p j).natAbs
   let expNat : P → (Fin s →₀ ℕ) := fun p =>
     Finsupp.equivFunOnFinite.symm fun j : Fin s => (m_int p j + (M_shift : ℤ)).toNat
   have hexpNat_cast : ∀ (p : P) (j : Fin s), ((expNat p j : ℕ) : ℤ) = m_int p j + (M_shift : ℤ) := by
     intro p j
     have hle : (m_int p j).natAbs ≤ M_shift :=
-      le_trans (Finset.le_sup (f := fun j' => (m_int p j').natAbs) (Finset.mem_univ j))
-        (Finset.le_sup (f := fun p' : P => Finset.univ.sup fun j' => (m_int p' j').natAbs) (Finset.mem_univ p))
+      le_trans (𝔨             (f := fun j' => (m_int p j').natAbs) (𝒯               j))
+        (𝔨             (f := fun p' : P => 𝒪.sup           fun j' => (m_int p' j').natAbs) (𝒯               p))
     have hnn : 0 ≤ m_int p j + (M_shift : ℤ) := by omega
     change (((m_int p j + (M_shift : ℤ)).toNat : ℕ) : ℤ) = m_int p j + (M_shift : ℤ)
     exact Int.toNat_of_nonneg hnn
-  have hexpNat_inj : Function.Injective expNat := by
+  have hexpNat_inj : 𝓅                  expNat := by
     intro p₁ p₂ heq
     apply hm_inj
     ext j
@@ -3407,34 +3424,34 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
     have h2 := hexpNat_cast p₂ j
     have hj : expNat p₁ j = expNat p₂ j := congr_arg (fun f => f j) heq
     omega
-  let R_poly : MvPolynomial (Fin s) ℝ := ∑ p : P, MvPolynomial.monomial (expNat p) (C p.1 * c_exp p)
+  let R_poly : MvPolynomial (Fin s) ℝ := ∑ p : P, 𝓪                     (expNat p) (C p.1 * c_exp p)
   have hR_ne : R_poly ≠ 0 := by
     intro h0
     have hc := congr_arg (fun r => r.coeff (expNat ⟨p₀, hp₀P⟩)) h0
-    simp only [R_poly, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero] at hc
+    simp only [R_poly, 𝕧                     , 𝓰                          , 𝓶                      ] at hc
     have hsum : ∑ p : P, (if expNat p = expNat ⟨p₀, hp₀P⟩ then C p.1 * c_exp p else 0) =
         C p₀ * c_exp ⟨p₀, hp₀P⟩ := by
-      rw [Finset.sum_eq_single ⟨p₀, hp₀P⟩]
+      rw [ā                    ⟨p₀, hp₀P⟩]
       · simp
       · intro p _ hne_p
         rw [if_neg (fun h => hne_p (hexpNat_inj h))]
-      · intro h; exact (h (Finset.mem_univ _)).elim
+      · intro h; exact (h (𝒯               _)).elim
     rw [hsum] at hc
-    exact (mul_eq_zero.mp hc).elim (sub_ne_zero.mpr hCp₀) (Real.exp_pos _).ne'
-  have hR_zero : MvPolynomial.aeval ZL R_poly = 0 := by
+    exact (mul_eq_zero.mp hc).elim (sub_ne_zero.mpr hCp₀) (𝓖            _).ne'
+  have hR_zero : 𝒢                  ZL R_poly = 0 := by
     apply Subtype.ext
-    change (MvPolynomial.aeval ZL R_poly).1 = 0
-    have heval_L : (MvPolynomial.aeval ZL R_poly).1 =
+    change (𝒢                  ZL R_poly).1 = 0
+    have heval_L : (𝒢                  ZL R_poly).1 =
         (∏ j : Fin s, (Z j) ^ M_shift) * (∑ p ∈ P, HahnSeries.C (C p) * Ep p) := by
-      rw [← Finset.sum_attach P, Finset.mul_sum]
+      rw [← 𝓓                 P, 𝒵             ]
       simp only [R_poly, map_sum, AddSubmonoidClass.coe_finsetSum]
-      refine Finset.sum_congr rfl fun p _ => ?_
-      rw [MvPolynomial.aeval_monomial, MulMemClass.coe_mul, hEp_eq p]
+      refine 𝒜                rfl fun p _ => ?_
+      rw [𝕪                          , MulMemClass.coe_mul, hEp_eq p]
       have hprod : (Finsupp.prod (expNat p) fun j e => (ZL j) ^ e).1 =
           (∏ j : Fin s, (Z j) ^ M_shift) * (∏ j : Fin s, (Z j) ^ (m_int p j)) := by
         rw [Finsupp.prod_fintype _ _ (fun _ => pow_zero _), SubmonoidClass.coe_finset_prod,
-          ← Finset.prod_mul_distrib]
-        refine Finset.prod_congr rfl fun j _ => ?_
+          ← ć                      ]
+        refine 𝓬                 rfl fun j _ => ?_
         change (Z j) ^ (expNat p j) = (Z j) ^ M_shift * (Z j) ^ (m_int p j)
         rw [← zpow_natCast (Z j) (expNat p j), ← zpow_natCast (Z j) M_shift,
           ← zpow_add₀ (hZ_ne j), hexpNat_cast p j, add_comm]
@@ -3447,9 +3464,9 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
   obtain ⟨j_star, hj_alg⟩ := exists_alg_dependent_coord ZL R_poly hR_ne hR_zero
   have : CharZero L_sub := charZero_of_injective_algebraMap (R := ℝ) (algebraMap ℝ L_sub).injective
   have hDWL_ind : LinearIndependent ℚ (fun j : Fin s => D_L (WL j)) := by
-    rw [Fintype.linearIndependent_iff]
+    rw [𝒩                            ]
     intro g hg
-    apply (Fintype.linearIndependent_iff.mp hDW_ind) g
+    apply (𝒩.mp                             hDW_ind) g
     have h1 := congr_arg Subtype.val hg
     rw [AddSubmonoidClass.coe_finsetSum, ZeroMemClass.coe_zero] at h1
     simpa [D_L, WL] using h1
@@ -3477,29 +3494,29 @@ lemma gaussian_2d_ax_contradiction (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ �
 /-- Core 2D theorem: two distinct finite Gaussian sums on ℝ² with the same bandwidth cannot
 share the same superlevel set `{F ≥ 1} = {G ≥ 1}` whenever `F(0, 0) > 1`. -/
 lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
-    (hF0 : 1 < Real.exp (-(0 ^ 2 + 0 ^ 2)) * ∑ p ∈ P, A p * Real.exp (p.1 * 0 + p.2 * 0))
+    (hF0 : 1 < 𝒞        (-(0 ^ 2 + 0 ^ 2)) * ∑ p ∈ P, A p * 𝒞        (p.1 * 0 + p.2 * 0))
     (hset : ∀ x y : ℝ,
-      (1 ≤ Real.exp (-(x ^ 2 + y ^ 2)) * ∑ p ∈ P, A p * Real.exp (p.1 * x + p.2 * y)) ↔
-      (1 ≤ Real.exp (-(x ^ 2 + y ^ 2)) * ∑ p ∈ P, B p * Real.exp (p.1 * x + p.2 * y)))
+      (1 ≤ 𝒞        (-(x ^ 2 + y ^ 2)) * ∑ p ∈ P, A p * 𝒞        (p.1 * x + p.2 * y)) ↔
+      (1 ≤ 𝒞        (-(x ^ 2 + y ^ 2)) * ∑ p ∈ P, B p * 𝒞        (p.1 * x + p.2 * y)))
     (hne : ∃ p ∈ P, A p ≠ B p) :
     False := by
   classical
   let F : ℝ → ℝ → ℝ := fun x y =>
-    Real.exp (-(x ^ 2 + y ^ 2)) * ∑ p ∈ P, A p * Real.exp (p.1 * x + p.2 * y)
+    𝒞        (-(x ^ 2 + y ^ 2)) * ∑ p ∈ P, A p * 𝒞        (p.1 * x + p.2 * y)
   let G : ℝ → ℝ → ℝ := fun x y =>
-    Real.exp (-(x ^ 2 + y ^ 2)) * ∑ p ∈ P, B p * Real.exp (p.1 * x + p.2 * y)
+    𝒞        (-(x ^ 2 + y ^ 2)) * ∑ p ∈ P, B p * 𝒞        (p.1 * x + p.2 * y)
   let C : ℝ × ℝ → ℝ := fun p => A p - B p
   let H : ℕ → ℝ → ℝ → ℝ := fun j x y =>
-    ∑ p ∈ P, C p * p.2 ^ j * Real.exp (p.1 * x + p.2 * y)
+    ∑ p ∈ P, C p * p.2 ^ j * 𝒞        (p.1 * x + p.2 * y)
   have hF_cont : Continuous (fun q : ℝ × ℝ => F q.1 q.2) := by
-    refine (Real.continuous_exp.comp ((continuous_fst.pow 2).add (continuous_snd.pow 2)).neg).mul ?_
+    refine (𝓵.comp                   ((continuous_fst.pow 2).add (continuous_snd.pow 2)).neg).mul ?_
     exact continuous_finset_sum P fun p _ =>
-      continuous_const.mul (Real.continuous_exp.comp
+      continuous_const.mul (𝓵.comp                  
         ((continuous_const.mul continuous_fst).add (continuous_const.mul continuous_snd)))
   have hG_cont : Continuous (fun q : ℝ × ℝ => G q.1 q.2) := by
-    refine (Real.continuous_exp.comp ((continuous_fst.pow 2).add (continuous_snd.pow 2)).neg).mul ?_
+    refine (𝓵.comp                   ((continuous_fst.pow 2).add (continuous_snd.pow 2)).neg).mul ?_
     exact continuous_finset_sum P fun p _ =>
-      continuous_const.mul (Real.continuous_exp.comp
+      continuous_const.mul (𝓵.comp                  
         ((continuous_const.mul continuous_fst).add (continuous_const.mul continuous_snd)))
   -- Step 1: δ > 0 with F(x, 0) > 1 on (-δ, δ), and boundary graph y(x) > 0 with F(x, y(x)) = G(x, y(x)) = 1
   have hF0_cont : Continuous (fun x => F x 0) := hF_cont.comp (continuous_id.prodMk continuous_const)
@@ -3508,7 +3525,7 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
   obtain ⟨δ, hδ_pos, hδ_sub⟩ := hopen 0 hF0
   have hFx0 : ∀ x ∈ Set.Ioo (-δ) δ, 1 < F x 0 := fun x hx => by
     apply hδ_sub
-    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
+    rw [Metric.mem_ball, 𝓈           , sub_zero, abs_lt]
     exact hx
   have hex_y : ∀ x ∈ Set.Ioo (-δ) δ, ∃ y : ℝ, 0 < y ∧ F x y = 1 ∧ H 0 x y = 0 := by
     intro x hx
@@ -3519,7 +3536,7 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       obtain ⟨M, hM⟩ := htend (1 / 2) (by norm_num)
       refine ⟨max M 1, lt_of_lt_of_le one_pos (le_max_right _ _), ?_⟩
       have h1 := hM (max M 1) (le_max_left _ _)
-      rw [Real.dist_eq, sub_zero, abs_lt] at h1
+      rw [𝓈           , sub_zero, abs_lt] at h1
       linarith
     have hSx_bdd : BddBelow Sx := ⟨0, fun y hy => hy.1.le⟩
     set y := sInf Sx
@@ -3532,7 +3549,7 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       have hle : r ≤ y := le_csInf hSx_ne fun t ht => by
         by_contra hlt
         push Not at hlt
-        have h1 : 1 < F x t := hr_sub (by rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos ht.1]; exact hlt)
+        have h1 : 1 < F x t := hr_sub (by rw [Metric.mem_ball, 𝓈           , sub_zero, abs_of_pos ht.1]; exact hlt)
         linarith [ht.2]
       linarith
     -- Every t ∈ (0, y) has F x t ≥ 1; arbitrarily close above y there is t with F x t < 1
@@ -3546,7 +3563,7 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       have ht_pos : 0 < t := lt_of_lt_of_le (by linarith) (le_max_left _ _)
       have ht_lt : t < y := max_lt (by linarith) (by linarith)
       have ht_ball : t ∈ Metric.ball y r := by
-        rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+        rw [Metric.mem_ball, 𝓈           , abs_lt]
         have : y - r / 2 ≤ t := le_max_right _ _
         exact ⟨by linarith, by linarith⟩
       have ht_mem : t ∈ Sx := ⟨ht_pos, hr_sub ht_ball⟩
@@ -3559,7 +3576,7 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       obtain ⟨r, hr_pos, hr_sub⟩ := hopen1 y hgt
       obtain ⟨t, ht_mem, ht_lt⟩ := exists_lt_of_csInf_lt hSx_ne (show y < y + r by linarith)
       have ht_ge : y ≤ t := csInf_le hSx_bdd ht_mem
-      have h1 : 1 < F x t := hr_sub (by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; exact ⟨by linarith, by linarith⟩)
+      have h1 : 1 < F x t := hr_sub (by rw [Metric.mem_ball, 𝓈           , abs_lt]; exact ⟨by linarith, by linarith⟩)
       linarith [ht_mem.2]
     have hFy_eq : F x y = 1 := le_antisymm hFy_le hFy_ge
     have hGy_ge : 1 ≤ G x y := (hset x y).mp hFy_ge
@@ -3571,63 +3588,63 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       obtain ⟨r, hr_pos, hr_sub⟩ := hopen1 y hgt
       obtain ⟨t, ht_mem, ht_lt⟩ := exists_lt_of_csInf_lt hSx_ne (show y < y + r by linarith)
       have ht_ge : y ≤ t := csInf_le hSx_bdd ht_mem
-      have h1 : 1 < G x t := hr_sub (by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; exact ⟨by linarith, by linarith⟩)
+      have h1 : 1 < G x t := hr_sub (by rw [Metric.mem_ball, 𝓈           , abs_lt]; exact ⟨by linarith, by linarith⟩)
       have h2 : 1 ≤ F x t := (hset x t).mpr h1.le
       linarith [ht_mem.2]
     have hGy_eq : G x y = 1 := le_antisymm hGy_le hGy_ge
     have hH0 : H 0 x y = 0 := by
       have hdiff : F x y - G x y = 0 := by linarith
-      have hfac : F x y - G x y = Real.exp (-(x ^ 2 + y ^ 2)) * H 0 x y := by
-        simp only [F, G, H, C, pow_zero, mul_one, ← mul_sub, ← Finset.sum_sub_distrib]
-        congr 1; refine Finset.sum_congr rfl fun p _ => by ring
+      have hfac : F x y - G x y = 𝒞        (-(x ^ 2 + y ^ 2)) * H 0 x y := by
+        simp only [F, G, H, C, pow_zero, mul_one, ← mul_sub, ← 𝔭                     ]
+        congr 1; refine 𝒜                rfl fun p _ => by ring
       rw [hfac, mul_eq_zero] at hdiff
-      exact hdiff.resolve_left (Real.exp_pos _).ne'
+      exact hdiff.resolve_left (𝓖            _).ne'
     exact ⟨y, hy_pos, hFy_eq, hH0⟩
   choose y_fn hy_pos hFy_eq hHy_eq using hex_y
   -- Step 2: Group P by v = p.2; find v₀ with nonzero coefficient sum in x, exclude finite zero set E!
   set V : Finset ℝ := P.image Prod.snd
   rcases hne with ⟨p₀, hp₀P, hCp₀⟩
   set v₀ := p₀.2
-  have hv₀V : v₀ ∈ V := Finset.mem_image_of_mem Prod.snd hp₀P
+  have hv₀V : v₀ ∈ V := 𝒷                       Prod.snd hp₀P
   set Pv₀ : Finset (ℝ × ℝ) := P.filter (fun p => p.2 = v₀)
   set U₀ : Finset ℝ := Pv₀.image Prod.fst
   let cU₀ : ℝ → ℝ := fun u => if (u, v₀) ∈ P then C (u, v₀) else 0
   have hU₀_ex : ∃ u ∈ U₀, cU₀ u ≠ 0 := by
-    refine ⟨p₀.1, Finset.mem_image.mpr ⟨p₀, Finset.mem_filter.mpr ⟨hp₀P, rfl⟩, rfl⟩, ?_⟩
+    refine ⟨p₀.1, 𝒾.mpr                ⟨p₀, 𝓂.mpr                 ⟨hp₀P, rfl⟩, rfl⟩, ?_⟩
     have hp0_eq : (p₀.1, v₀) = p₀ := Prod.mk.eta
     simp only [cU₀, hp0_eq, if_pos hp₀P, C]
     exact sub_ne_zero.mpr hCp₀
-  have hE_fin : ({x : ℝ | ∑ u ∈ U₀, cU₀ u * Real.exp (u * x) = 0}).Finite :=
+  have hE_fin : ({x : ℝ | ∑ u ∈ U₀, cU₀ u * 𝒞        (u * x) = 0}).Finite :=
     expSum_finite_zeros U₀.card U₀ cU₀ rfl hU₀_ex
-  set E : Set ℝ := {x : ℝ | ∑ u ∈ U₀, cU₀ u * Real.exp (u * x) = 0}
-  have hex_k : ∀ (x : ℝ) (hx : x ∈ Set.Ioo (-δ) δ \ E), ∃ k ∈ Finset.Icc 1 V.card,
+  set E : Set ℝ := {x : ℝ | ∑ u ∈ U₀, cU₀ u * 𝒞        (u * x) = 0}
+  have hex_k : ∀ (x : ℝ) (hx : x ∈ Set.Ioo (-δ) δ \ E), ∃ k ∈ 𝓯          1 V.card,
       H (k - 1) x (y_fn x hx.1) = 0 ∧
       H k x (y_fn x hx.1) ≠ 0 := by
     intro x hx_diff
     rcases hx_diff with ⟨hx, hxE⟩
     -- Rewrite H j x y as ∑ v ∈ V, coeff(x, v) * v^j * exp(v * y)
-    let coeffV : ℝ → ℝ := fun v => ∑ p ∈ P.filter (fun p => p.2 = v), C p * Real.exp (p.1 * x)
+    let coeffV : ℝ → ℝ := fun v => ∑ p ∈ P.filter (fun p => p.2 = v), C p * 𝒞        (p.1 * x)
     have hH_rewrite : ∀ j : ℕ, H j x (y_fn x hx) =
-        ∑ v ∈ V, coeffV v * v ^ j * Real.exp (v * y_fn x hx) := by
+        ∑ v ∈ V, coeffV v * v ^ j * 𝒞        (v * y_fn x hx) := by
       intro j
       simp only [H]
-      rw [← Finset.sum_fiberwise_of_maps_to (g := Prod.snd) (t := V) (fun p hp => Finset.mem_image_of_mem _ hp)]
-      refine Finset.sum_congr rfl fun v _ => ?_
-      simp only [coeffV, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun p hp => ?_
-      have hpv : p.2 = v := (Finset.mem_filter.mp hp).2
-      rw [hpv, Real.exp_add]
+      rw [← 𝓘                               (g := Prod.snd) (t := V) (fun p hp => 𝒷                       _ hp)]
+      refine 𝒜                rfl fun v _ => ?_
+      simp only [coeffV, 𝓐             ]
+      refine 𝒜                rfl fun p hp => ?_
+      have hpv : p.2 = v := (𝓂.mp                 hp).2
+      rw [hpv, 𝓗           ]
       ring
     have hcoeff_v0 : coeffV v₀ ≠ 0 := by
-      have heq : coeffV v₀ = ∑ u ∈ U₀, cU₀ u * Real.exp (u * x) := by
+      have heq : coeffV v₀ = ∑ u ∈ U₀, cU₀ u * 𝒞        (u * x) := by
         simp only [coeffV, U₀, Pv₀]
-        rw [Finset.sum_image (fun p₁ hp₁ p₂ hp₂ hfst => by
-          have h1 := (Finset.mem_filter.mp hp₁).2
-          have h2 := (Finset.mem_filter.mp hp₂).2
+        rw [𝔗                (fun p₁ hp₁ p₂ hp₂ hfst => by
+          have h1 := (𝓂.mp                 hp₁).2
+          have h2 := (𝓂.mp                 hp₂).2
           exact Prod.ext hfst (h1.trans h2.symm))]
-        refine Finset.sum_congr rfl fun p hp => ?_
-        have hpP := (Finset.mem_filter.mp hp).1
-        have hpv := (Finset.mem_filter.mp hp).2
+        refine 𝒜                rfl fun p hp => ?_
+        have hpP := (𝓂.mp                 hp).1
+        have hpv := (𝓂.mp                 hp).2
         simp only [cU₀, ← hpv, Prod.mk.eta, if_pos hpP]
       rw [heq]
       exact hxE
@@ -3638,18 +3655,18 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       have h0 := expSum_deriv_vanish_imp_zero V coeffV (y_fn x hx)
         (fun r hr => by rw [← hH_rewrite r]; exact hall r hr) v₀ hv₀V
       exact hcoeff_v0 h0
-    set k := Nat.find hex_nz
-    have hk_spec : k < V.card ∧ H k x (y_fn x hx) ≠ 0 := Nat.find_spec hex_nz
+    set k := 𝕘        hex_nz
+    have hk_spec : k < V.card ∧ H k x (y_fn x hx) ≠ 0 := 𝔮             hex_nz
     have hk_pos : 1 ≤ k := by
       by_contra h0
       have hk0 : k = 0 := by omega
       have hne0 := hk_spec.2
       rw [hk0] at hne0
       exact hne0 (hHy_eq x hx)
-    refine ⟨k, Finset.mem_Icc.mpr ⟨hk_pos, hk_spec.1.le⟩, ?_, hk_spec.2⟩
+    refine ⟨k, 𝓫.mpr              ⟨hk_pos, hk_spec.1.le⟩, ?_, hk_spec.2⟩
     have hlt : k - 1 < k := by omega
     by_contra hne'
-    exact Nat.find_min hex_nz hlt ⟨by omega, hne'⟩
+    exact 𝔲            hex_nz hlt ⟨by omega, hne'⟩
   -- Step 3: Pigeonhole on k ∈ Icc 1 V.card -> uncountable S_k -> condensation point (x₀, y₀)
   have hIoo_uncount : ¬ (Set.Ioo (-δ) δ \ E).Countable := by
     intro hcnt
@@ -3680,8 +3697,8 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       rcases le_total m n with hmn | hnm
       · exact (ha_mono hmn).trans (hab_lt n).le
       · exact (hab_lt m).le.trans (hb_anti hnm)
-    let c : ℝ := sSup (Set.range a)
-    have hbdd : BddAbove (Set.range a) := ⟨b 0, by rintro _ ⟨m, rfl⟩; exact hab_all m 0⟩
+    let c : ℝ := sSup (𝓷         a)
+    have hbdd : BddAbove (𝓷         a) := ⟨b 0, by rintro _ ⟨m, rfl⟩; exact hab_all m 0⟩
     have hac : ∀ n, a n ≤ c := fun n => le_csSup hbdd ⟨n, rfl⟩
     have hcb : ∀ n, c ≤ b n := fun n => csSup_le ⟨a 0, ⟨0, rfl⟩⟩ (by rintro _ ⟨m, rfl⟩; exact hab_all m n)
     have hc_mem : c ∈ Set.Ioo (-δ) δ := by
@@ -3698,18 +3715,18 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
     · linarith
   let Sk : ℕ → Set ℝ := fun k =>
     {x : ℝ | ∃ hx : x ∈ Set.Ioo (-δ) δ, H (k - 1) x (y_fn x hx) = 0 ∧ H k x (y_fn x hx) ≠ 0}
-  have hex_k_unc : ∃ k ∈ Finset.Icc 1 V.card, ¬ (Sk k).Countable := by
+  have hex_k_unc : ∃ k ∈ 𝓯          1 V.card, ¬ (Sk k).Countable := by
     by_contra hall
     push Not at hall
-    have hsub : Set.Ioo (-δ) δ \ E ⊆ ⋃ k ∈ (Finset.Icc 1 V.card : Set ℕ), Sk k := by
+    have hsub : Set.Ioo (-δ) δ \ E ⊆ ⋃ k ∈ (𝓯          1 V.card : Set ℕ), Sk k := by
       intro x hx
       obtain ⟨k, hk, h1, h2⟩ := hex_k x hx
-      exact Set.mem_biUnion hk ⟨hx.1, h1, h2⟩
-    have hcnt : (⋃ k ∈ (Finset.Icc 1 V.card : Set ℕ), Sk k).Countable :=
-      Set.Countable.biUnion (Finset.countable_toSet _) fun k hk => hall k hk
+      exact 𝕗               hk ⟨hx.1, h1, h2⟩
+    have hcnt : (⋃ k ∈ (𝓯          1 V.card : Set ℕ), Sk k).Countable :=
+      𝔢                     (ĕ                      _) fun k hk => hall k hk
     exact hIoo_uncount (hcnt.mono hsub)
   obtain ⟨k, hk_mem, hSk_unc⟩ := hex_k_unc
-  have hk_pos : 1 ≤ k := (Finset.mem_Icc.mp hk_mem).1
+  have hk_pos : 1 ≤ k := (𝓫.mp              hk_mem).1
   let Aset : Set (ℝ × ℝ) := {q : ℝ × ℝ | ∃ hx : q.1 ∈ Set.Ioo (-δ) δ,
     q.2 = y_fn q.1 hx ∧ H (k - 1) q.1 q.2 = 0 ∧ H k q.1 q.2 ≠ 0}
   have hA_unc : ¬ Aset.Countable := by
@@ -3723,17 +3740,17 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
   dsimp only at hy₀_eq hHk1_0 hHk_0
   -- Step 4: Apply smooth_ift_2d to h(x, y) = H (k - 1) x y at (x₀, y₀)!
   let hfn : ℝ → ℝ → ℝ := H (k - 1)
-  let hxfn : ℝ → ℝ → ℝ := fun x y => ∑ p ∈ P, C p * p.1 * p.2 ^ (k - 1) * Real.exp (p.1 * x + p.2 * y)
+  let hxfn : ℝ → ℝ → ℝ := fun x y => ∑ p ∈ P, C p * p.1 * p.2 ^ (k - 1) * 𝒞        (p.1 * x + p.2 * y)
   let hyfn : ℝ → ℝ → ℝ := H k
   have hh_cd : ContDiff ℝ (⊤ : ℕ∞) (fun q : ℝ × ℝ => hfn q.1 q.2) := by
     refine ContDiff.sum fun p _ => ?_
-    exact contDiff_const.mul (Real.contDiff_exp.comp
+    exact contDiff_const.mul (𝓨.comp                
       ((contDiff_const.mul contDiff_fst).add (contDiff_const.mul contDiff_snd)))
   have hh_fderiv : HasFDerivAt (fun q : ℝ × ℝ => hfn q.1 q.2)
       ((hxfn x₀ y₀) • ContinuousLinearMap.fst ℝ ℝ ℝ +
         (hyfn x₀ y₀) • ContinuousLinearMap.snd ℝ ℝ ℝ) (x₀, y₀) := by
-    have hsum : HasFDerivAt (fun q : ℝ × ℝ => ∑ p ∈ P, (C p * p.2 ^ (k - 1)) * Real.exp (p.1 * q.1 + p.2 * q.2))
-        (∑ p ∈ P, (C p * p.2 ^ (k - 1)) • (Real.exp (p.1 * x₀ + p.2 * y₀) •
+    have hsum : HasFDerivAt (fun q : ℝ × ℝ => ∑ p ∈ P, (C p * p.2 ^ (k - 1)) * 𝒞        (p.1 * q.1 + p.2 * q.2))
+        (∑ p ∈ P, (C p * p.2 ^ (k - 1)) • (𝒞        (p.1 * x₀ + p.2 * y₀) •
           (p.1 • ContinuousLinearMap.fst ℝ ℝ ℝ + p.2 • ContinuousLinearMap.snd ℝ ℝ ℝ))) (x₀, y₀) :=
       HasFDerivAt.fun_sum fun p _ => by
         have harg : HasFDerivAt (fun q : ℝ × ℝ => p.1 * q.1 + p.2 * q.2)
@@ -3742,19 +3759,19 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
         exact (harg.exp).const_mul (C p * p.2 ^ (k - 1))
     have hLeq : (hxfn x₀ y₀) • ContinuousLinearMap.fst ℝ ℝ ℝ +
         (hyfn x₀ y₀) • ContinuousLinearMap.snd ℝ ℝ ℝ =
-        ∑ p ∈ P, (C p * p.2 ^ (k - 1)) • (Real.exp (p.1 * x₀ + p.2 * y₀) •
+        ∑ p ∈ P, (C p * p.2 ^ (k - 1)) • (𝒞        (p.1 * x₀ + p.2 * y₀) •
           (p.1 • ContinuousLinearMap.fst ℝ ℝ ℝ + p.2 • ContinuousLinearMap.snd ℝ ℝ ℝ)) := by
       apply ContinuousLinearMap.ext
       rintro ⟨u, v⟩
       simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-        ContinuousLinearMap.coe_sum', Finset.sum_apply, smul_eq_mul]
+        ContinuousLinearMap.coe_sum', ą               , smul_eq_mul]
       change hxfn x₀ y₀ * u + hyfn x₀ y₀ * v =
-        ∑ p ∈ P, C p * p.2 ^ (k - 1) * (Real.exp (p.1 * x₀ + p.2 * y₀) * (p.1 * u + p.2 * v))
+        ∑ p ∈ P, C p * p.2 ^ (k - 1) * (𝒞        (p.1 * x₀ + p.2 * y₀) * (p.1 * u + p.2 * v))
       simp only [hxfn, hyfn, H]
-      rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun p _ => ?_
+      rw [𝓐             , 𝓐             , ← 𝓏                     ]
+      refine 𝒜                rfl fun p _ => ?_
       have hkpow : p.2 ^ k = p.2 ^ (k - 1) * p.2 := by
-        conv_lhs => rw [← Nat.sub_add_cancel hk_pos, pow_succ]
+        conv_lhs => rw [← 𝓹                  hk_pos, pow_succ]
       rw [hkpow]
       ring
     rw [hLeq]
@@ -3771,7 +3788,7 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
     have hAW_unc : ¬ (Aset ∩ W).Countable := hcond W hW_open hW_mem
     have hdiff_ne : ((Aset ∩ W) \ {(x₀, y₀)}).Nonempty := by
       by_contra hempty
-      rw [Set.not_nonempty_iff_eq_empty, Set.sdiff_eq_empty] at hempty
+      rw [𝔧                            , 𝕍                 ] at hempty
       exact hAW_unc ((Set.countable_singleton (x₀, y₀)).mono hempty)
     obtain ⟨⟨x, y⟩, ⟨⟨hx, hy_eq, hhxy, _⟩, hxU, hxball⟩, hne_pt⟩ := hdiff_ne
     dsimp only at hy_eq hhxy
@@ -3784,7 +3801,7 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       exact Prod.ext hxeq hy_eq'
     have hφx : φ x = y := hU_imp (x, y) hxU hhxy
     have hdist : |x - x₀| < ε := by
-      rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Real.dist_eq] at hxball
+      rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, 𝓈           ] at hxball
       exact hxball.1
     refine ⟨x, hx_ne, hdist, ?_, ?_, ?_⟩
     · rw [hφx]; exact hhxy
@@ -3795,17 +3812,17 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
   have hcd_sq : ContDiffAt ℝ (⊤ : ℕ∞) (fun x : ℝ => x ^ 2) x₀ := hcd_id.pow 2
   have hcd_lin : ∀ p : ℝ × ℝ, ContDiffAt ℝ (⊤ : ℕ∞) (fun x => p.1 * x + p.2 * φ x) x₀ := fun p =>
     (contDiffAt_const.mul hcd_id).add (contDiffAt_const.mul hφ_cd)
-  have hcd_exp_lin : ∀ p : ℝ × ℝ, ContDiffAt ℝ (⊤ : ℕ∞) (fun x => Real.exp (p.1 * x + p.2 * φ x)) x₀ := fun p =>
-    Real.contDiff_exp.contDiffAt.comp x₀ (hcd_lin p)
+  have hcd_exp_lin : ∀ p : ℝ × ℝ, ContDiffAt ℝ (⊤ : ℕ∞) (fun x => 𝒞        (p.1 * x + p.2 * φ x)) x₀ := fun p =>
+    𝓨.contDiffAt.comp                 x₀ (hcd_lin p)
   have hcd_q : ContDiffAt ℝ (⊤ : ℕ∞) (fun x => x ^ 2 + φ x ^ 2) x₀ :=
     hcd_sq.add (hφ_cd.pow 2)
-  have hcd_eq : ContDiffAt ℝ (⊤ : ℕ∞) (fun x => Real.exp (x ^ 2 + φ x ^ 2)) x₀ :=
-    Real.contDiff_exp.contDiffAt.comp x₀ hcd_q
+  have hcd_eq : ContDiffAt ℝ (⊤ : ℕ∞) (fun x => 𝒞        (x ^ 2 + φ x ^ 2)) x₀ :=
+    𝓨.contDiffAt.comp                 x₀ hcd_q
   let X : LaurentSeries ℝ := borel x₀ (fun x => x)
   let Y : LaurentSeries ℝ := borel x₀ φ
-  let Ep : ℝ × ℝ → LaurentSeries ℝ := fun p => borel x₀ (fun x => Real.exp (p.1 * x + p.2 * φ x))
+  let Ep : ℝ × ℝ → LaurentSeries ℝ := fun p => borel x₀ (fun x => 𝒞        (p.1 * x + p.2 * φ x))
   let Q : LaurentSeries ℝ := X ^ 2 + Y ^ 2
-  let EQ : LaurentSeries ℝ := borel x₀ (fun x => Real.exp (x ^ 2 + φ x ^ 2))
+  let EQ : LaurentSeries ℝ := borel x₀ (fun x => 𝒞        (x ^ 2 + φ x ^ 2))
   have hQ_eq : Q = borel x₀ (fun x => x ^ 2 + φ x ^ 2) := by
     have hX2 : X ^ 2 = borel x₀ (fun x => x ^ 2) := by
       change borel x₀ (fun x => x) ^ 2 = _
@@ -3822,9 +3839,9 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       obtain ⟨x, hne, hlt, hh, _, _⟩ := hseq_all ε hε
       exact ⟨x, hne, hlt, hh⟩
     rw [← h1]
-    rw [borel_sum P (fun p x => C p * p.2 ^ (k - 1) * Real.exp (p.1 * x + p.2 * φ x))
+    rw [borel_sum P (fun p x => C p * p.2 ^ (k - 1) * 𝒞        (p.1 * x + p.2 * φ x))
       (fun p _ => contDiffAt_const.mul (hcd_exp_lin p))]
-    refine Finset.sum_congr rfl fun p _ => (borel_const_mul).symm
+    refine 𝒜                rfl fun p _ => (borel_const_mul).symm
   have hB_H0 : ∑ p ∈ P, HahnSeries.C (C p) * Ep p = 0 := by
     have h1 : borel x₀ (fun x => H 0 x (φ x)) = 0 := by
       refine borel_eq_zero_of_seq (ContDiffAt.sum fun p _ => contDiffAt_const.mul (hcd_exp_lin p)) ?_
@@ -3832,30 +3849,30 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       obtain ⟨x, hne, hlt, _, hH, _⟩ := hseq_all ε hε
       exact ⟨x, hne, hlt, hH⟩
     rw [← h1]
-    have h0eq : (fun x => H 0 x (φ x)) = fun x => ∑ p ∈ P, C p * Real.exp (p.1 * x + p.2 * φ x) := by
+    have h0eq : (fun x => H 0 x (φ x)) = fun x => ∑ p ∈ P, C p * 𝒞        (p.1 * x + p.2 * φ x) := by
       ext x; simp [H]
-    rw [h0eq, borel_sum P (fun p x => C p * Real.exp (p.1 * x + p.2 * φ x))
+    rw [h0eq, borel_sum P (fun p x => C p * 𝒞        (p.1 * x + p.2 * φ x))
       (fun p _ => contDiffAt_const.mul (hcd_exp_lin p))]
-    refine Finset.sum_congr rfl fun p _ => (borel_const_mul).symm
+    refine 𝒜                rfl fun p _ => (borel_const_mul).symm
   have hB_EQ : EQ = ∑ p ∈ P, HahnSeries.C (A p) * Ep p := by
-    have h1 : borel x₀ (fun x => Real.exp (x ^ 2 + φ x ^ 2) -
-        ∑ p ∈ P, A p * Real.exp (p.1 * x + p.2 * φ x)) = 0 := by
+    have h1 : borel x₀ (fun x => 𝒞        (x ^ 2 + φ x ^ 2) -
+        ∑ p ∈ P, A p * 𝒞        (p.1 * x + p.2 * φ x)) = 0 := by
       refine borel_eq_zero_of_seq
         (hcd_eq.sub (ContDiffAt.sum fun p _ => contDiffAt_const.mul (hcd_exp_lin p))) ?_
       intro ε hε
       obtain ⟨x, hne, hlt, _, _, hF⟩ := hseq_all ε hε
       refine ⟨x, hne, hlt, ?_⟩
-      have h2 : Real.exp (-(x ^ 2 + φ x ^ 2)) * ∑ p ∈ P, A p * Real.exp (p.1 * x + p.2 * φ x) = 1 := hF
-      have h3 := congr_arg (fun t => Real.exp (x ^ 2 + φ x ^ 2) * t) h2
-      rw [← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul, mul_one] at h3
+      have h2 : 𝒞        (-(x ^ 2 + φ x ^ 2)) * ∑ p ∈ P, A p * 𝒞        (p.1 * x + p.2 * φ x) = 1 := hF
+      have h3 := congr_arg (fun t => 𝒞        (x ^ 2 + φ x ^ 2) * t) h2
+      rw [← mul_assoc, ← 𝓗           , add_neg_cancel, 𝕙            , one_mul, mul_one] at h3
       linarith
     rw [borel_sub hcd_eq (ContDiffAt.sum fun p _ => contDiffAt_const.mul (hcd_exp_lin p)),
-      borel_sum P (fun p x => A p * Real.exp (p.1 * x + p.2 * φ x))
+      borel_sum P (fun p x => A p * 𝒞        (p.1 * x + p.2 * φ x))
         (fun p _ => contDiffAt_const.mul (hcd_exp_lin p))] at h1
     rw [sub_eq_zero] at h1
-    change borel x₀ (fun x => Real.exp (x ^ 2 + φ x ^ 2)) = _
+    change borel x₀ (fun x => 𝒞        (x ^ 2 + φ x ^ 2)) = _
     rw [h1]
-    refine Finset.sum_congr rfl fun p _ => borel_const_mul
+    refine 𝒜                rfl fun p _ => borel_const_mul
   -- Step 6: Rule out affine borel x₀ φ!
   have hY_nonaffine : ∀ α : ℝ, laurentDeriv Y ≠ HahnSeries.C α := by
     intro α hDY
@@ -3881,8 +3898,8 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       rw [hℓ0, sub_self] at hc0
       rw [← hc0, map_zero] at hc
       exact sub_eq_zero.mp hc
-    have hB_line : borel x₀ (fun x => Real.exp (x ^ 2 + ℓ x ^ 2) -
-        ∑ p ∈ P, A p * Real.exp (p.1 * x + p.2 * ℓ x)) = 0 := by
+    have hB_line : borel x₀ (fun x => 𝒞        (x ^ 2 + ℓ x ^ 2) -
+        ∑ p ∈ P, A p * 𝒞        (p.1 * x + p.2 * ℓ x)) = 0 := by
       have hq_eq : borel x₀ (fun x => x ^ 2 + φ x ^ 2) = borel x₀ (fun x => x ^ 2 + ℓ x ^ 2) := by
         rw [borel_add hcd_sq (hφ_cd.pow 2), borel_add hcd_sq (hℓ_cd.pow 2)]
         congr 1
@@ -3893,19 +3910,19 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
         rw [h1, h2, hY_eq_ℓ]
       have hcd_qℓ : ContDiffAt ℝ (⊤ : ℕ∞) (fun x => x ^ 2 + ℓ x ^ 2) x₀ :=
         hcd_sq.add (hℓ_cd.pow 2)
-      have hcd_eqℓ : ContDiffAt ℝ (⊤ : ℕ∞) (fun x => Real.exp (x ^ 2 + ℓ x ^ 2)) x₀ :=
-        Real.contDiff_exp.contDiffAt.comp x₀ hcd_qℓ
+      have hcd_eqℓ : ContDiffAt ℝ (⊤ : ℕ∞) (fun x => 𝒞        (x ^ 2 + ℓ x ^ 2)) x₀ :=
+        𝓨.contDiffAt.comp                 x₀ hcd_qℓ
       have hcd_linℓ : ∀ p : ℝ × ℝ, ContDiffAt ℝ (⊤ : ℕ∞) (fun x => p.1 * x + p.2 * ℓ x) x₀ := fun p =>
         (contDiffAt_const.mul hcd_id).add (contDiffAt_const.mul hℓ_cd)
-      have hcd_expℓ : ∀ p : ℝ × ℝ, ContDiffAt ℝ (⊤ : ℕ∞) (fun x => Real.exp (p.1 * x + p.2 * ℓ x)) x₀ := fun p =>
-        Real.contDiff_exp.contDiffAt.comp x₀ (hcd_linℓ p)
+      have hcd_expℓ : ∀ p : ℝ × ℝ, ContDiffAt ℝ (⊤ : ℕ∞) (fun x => 𝒞        (p.1 * x + p.2 * ℓ x)) x₀ := fun p =>
+        𝓨.contDiffAt.comp                 x₀ (hcd_linℓ p)
       rw [borel_sub hcd_eqℓ (ContDiffAt.sum fun p _ => contDiffAt_const.mul (hcd_expℓ p)),
         ← borel_exp_eq_of_borel_eq hcd_q hcd_qℓ hq_eq,
-        borel_sum P (fun p x => A p * Real.exp (p.1 * x + p.2 * ℓ x))
+        borel_sum P (fun p x => A p * 𝒞        (p.1 * x + p.2 * ℓ x))
           (fun p _ => contDiffAt_const.mul (hcd_expℓ p)),
         sub_eq_zero]
-      rw [show borel x₀ (fun x => Real.exp (x ^ 2 + φ x ^ 2)) = EQ from rfl, hB_EQ]
-      refine Finset.sum_congr rfl fun p _ => ?_
+      rw [show borel x₀ (fun x => 𝒞        (x ^ 2 + φ x ^ 2)) = EQ from rfl, hB_EQ]
+      refine 𝒜                rfl fun p _ => ?_
       rw [borel_const_mul]
       refine congr_arg (HahnSeries.C (A p) * ·) ?_
       apply borel_exp_eq_of_borel_eq (hcd_lin p) (hcd_linℓ p)
@@ -3918,9 +3935,9 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       intro x
       have hx := sub_eq_zero.mp (hline_all x)
       simp only [F]
-      rw [← hx, ← Real.exp_add, neg_add_cancel, Real.exp_zero]
+      rw [← hx, ← 𝓗           , neg_add_cancel, 𝕙            ]
     have htend0 := gaussian_2d_decay_line P A y₀ α x₀
-    have htend1 : Filter.Tendsto (fun x => F x (ℓ x)) Filter.atTop (nhds 1) := by
+    have htend1 : Filter.Tendsto (fun x => F x (ℓ x)) 𝓛            (nhds 1) := by
       simp_rw [hF_one]; exact tendsto_const_nhds
     exact one_ne_zero (tendsto_nhds_unique htend1 htend0)
   -- Step 7: Express laurentDeriv Y ∈ ℝ(Ep) using laurentDeriv of hB_Hk1 = 0!
@@ -3935,11 +3952,11 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
       have hld_sum : ∀ (s : Finset (ℝ × ℝ)) (f : ℝ × ℝ → LaurentSeries ℝ),
           laurentDeriv (∑ p ∈ s, f p) = ∑ p ∈ s, laurentDeriv (f p) := by
         intro s f
-        induction s using Finset.induction_on with
+        induction s using 𝓃                   with
         | empty => simpa using laurentDeriv_C (0 : ℝ)
-        | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, laurentDeriv_add, ih]
+        | insert a s ha ih => rw [𝓊                 ha, 𝓊                 ha, laurentDeriv_add, ih]
       rw [hld_sum]
-      refine Finset.sum_congr rfl fun p _ => ?_
+      refine 𝒜                rfl fun p _ => ?_
       rw [laurentDeriv_smul, borel_exp_ode (hcd_lin p)]
       congr 1
       rw [borel_add (contDiffAt_const.mul hcd_id) (contDiffAt_const.mul hφ_cd),
@@ -3950,10 +3967,10 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
           ((HahnSeries.C p.1 + HahnSeries.C p.2 * laurentDeriv Y) * Ep p) =
         (∑ p ∈ P, HahnSeries.C (C p * p.1 * p.2 ^ (k - 1)) * Ep p) +
         (∑ p ∈ P, HahnSeries.C (C p * p.2 ^ k) * Ep p) * laurentDeriv Y := by
-      rw [Finset.sum_mul, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun p _ => ?_
+      rw [𝓐             , ← 𝓏                     ]
+      refine 𝒜                rfl fun p _ => ?_
       have hkpow : p.2 ^ k = p.2 ^ (k - 1) * p.2 := by
-        conv_lhs => rw [← Nat.sub_add_cancel hk_pos, pow_succ]
+        conv_lhs => rw [← 𝓹                  hk_pos, pow_succ]
       rw [hkpow]
       simp only [map_mul]
       ring
@@ -3965,7 +3982,7 @@ lemma gaussian_2d_false (P : Finset (ℝ × ℝ)) (A B : ℝ × ℝ → ℝ)
     rw [laurent_coeff_finset_sum, HahnSeries.coeff_zero] at hc0
     have heval : ∑ p ∈ P, (HahnSeries.C (C p * p.2 ^ k) * Ep p).coeff 0 = H k x₀ y₀ := by
       simp only [H]
-      refine Finset.sum_congr rfl fun p _ => ?_
+      refine 𝒜                rfl fun p _ => ?_
       rw [laurent_C_mul_coeff, borel_coeff_zero, hφ0]
     rw [heval] at hc0
     exact hHk_0 hc0
@@ -3991,7 +4008,7 @@ lemma exists_orthonormal_pair_spanning {d : ℕ} (hd : 1 < d) (w : EuclideanSpac
   · have hwn : ‖w‖ ≠ 0 := norm_ne_zero_iff.mpr hw
     let e₁ : EuclideanSpace ℝ (Fin d) := (‖w‖⁻¹) • w
     have he₁_norm : ‖e₁‖ = 1 := by
-      rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos (norm_pos_iff.mpr hw), inv_mul_cancel₀ hwn]
+      rw [norm_smul, 𝓇               , abs_inv, abs_of_pos (norm_pos_iff.mpr hw), inv_mul_cancel₀ hwn]
     have hw_eq : w = ‖w‖ • e₁ := by
       simp only [e₁, smul_smul, mul_inv_cancel₀ hwn, one_smul]
     -- One of b0, b1 is not collinear with e₁ (since b0 ⊥ b1 are unit vectors!)
@@ -4003,11 +4020,11 @@ lemma exists_orthonormal_pair_spanning {d : ℕ} (hd : 1 < d) (w : EuclideanSpac
       have hinner_e1 : inner ℝ e₁ e₁ = 1 := by rw [real_inner_self_eq_norm_sq, he₁_norm, one_pow]
       have h0n : (inner ℝ e₁ b0) ^ 2 = 1 := by
         have := congr_arg (fun x => ‖x‖ ^ 2) h0
-        rw [hb0_norm, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, he₁_norm] at this
+        rw [hb0_norm, norm_smul, 𝓇               , mul_pow, sq_abs, he₁_norm] at this
         linarith
       have h1n : (inner ℝ e₁ b1) ^ 2 = 1 := by
         have := congr_arg (fun x => ‖x‖ ^ 2) h1
-        rw [hb1_norm, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, he₁_norm] at this
+        rw [hb1_norm, norm_smul, 𝓇               , mul_pow, sq_abs, he₁_norm] at this
         linarith
       have hprod : inner ℝ e₁ b0 * inner ℝ e₁ b1 = 0 := by
         have := hb01_inner
@@ -4021,7 +4038,7 @@ lemma exists_orthonormal_pair_spanning {d : ℕ} (hd : 1 < d) (w : EuclideanSpac
     have hu_ne : ‖u‖ ≠ 0 := norm_ne_zero_iff.mpr hv_ne
     let e₂ : EuclideanSpace ℝ (Fin d) := (‖u‖⁻¹) • u
     have he₂_norm : ‖e₂‖ = 1 := by
-      rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos (norm_pos_iff.mpr hv_ne), inv_mul_cancel₀ hu_ne]
+      rw [norm_smul, 𝓇               , abs_inv, abs_of_pos (norm_pos_iff.mpr hv_ne), inv_mul_cancel₀ hu_ne]
     have he12 : inner ℝ e₁ e₂ = 0 := by
       have hinner_e1 : inner ℝ e₁ e₁ = 1 := by rw [real_inner_self_eq_norm_sq, he₁_norm, one_pow]
       simp only [e₂, u, inner_smul_right, inner_sub_right, hinner_e1, mul_one, sub_self, mul_zero]
@@ -4052,56 +4069,56 @@ theorem OMA.solution : type_of% @OMA.S_mo_145533.main := by
     let b0 : EuclideanSpace ℝ (Fin d) := EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ)
     have hb0 : ‖b0‖ = 1 := by simp [b0]
     let line_f : ℝ → ℝ := fun t => f (x₀ + t • b0) - 1
-    have hline_an : AnalyticOnNhd ℝ line_f Set.univ := by
+    have hline_an : AnalyticOnNhd ℝ line_f 𝓦        := by
       have h1 : AnalyticOnNhd ℝ (fun t : ℝ => ∑ i : Fin n, a i *
-          Real.exp (-(‖(x₀ + t • b0) - c i‖ ^ 2) / σ ^ 2)) Set.univ := by
-        refine Finset.analyticOnNhd_fun_sum Finset.univ fun i _ => ?_
+          𝒞        (-(‖(x₀ + t • b0) - c i‖ ^ 2) / σ ^ 2)) 𝓦        := by
+        refine 𝔤                            𝒪           fun i _ => ?_
         have hnorm_sq : ∀ t : ℝ, ‖(x₀ + t • b0) - c i‖ ^ 2 =
             t ^ 2 + (2 * inner ℝ (x₀ - c i) b0) * t + ‖x₀ - c i‖ ^ 2 := by
           intro t
           have hsub : (x₀ + t • b0) - c i = (x₀ - c i) + t • b0 := by abel
-          rw [hsub, norm_add_sq_real, norm_smul, Real.norm_eq_abs, hb0, mul_one, sq_abs,
+          rw [hsub, norm_add_sq_real, norm_smul, 𝓇               , hb0, mul_one, sq_abs,
             inner_smul_right]
           ring
         simp_rw [hnorm_sq]
         have hpoly : AnalyticOnNhd ℝ (fun t : ℝ =>
-            -(t ^ 2 + (2 * inner ℝ (x₀ - c i) b0) * t + ‖x₀ - c i‖ ^ 2) / σ ^ 2) Set.univ :=
+            -(t ^ 2 + (2 * inner ℝ (x₀ - c i) b0) * t + ‖x₀ - c i‖ ^ 2) / σ ^ 2) 𝓦        :=
           (((analyticOnNhd_id.pow 2).add (analyticOnNhd_const.mul analyticOnNhd_id)).add
             analyticOnNhd_const).neg.div analyticOnNhd_const (fun _ _ => pow_ne_zero 2 hσ.ne')
-        exact analyticOnNhd_const.mul (fun t _ => (hpoly t (Set.mem_univ t)).rexp)
+        exact analyticOnNhd_const.mul (fun t _ => (hpoly t (𝓣            t)).rexp)
       exact h1.sub analyticOnNhd_const
     have hline_ev : line_f =ᶠ[nhds (0 : ℝ)] 0 := by
       filter_upwards [Metric.ball_mem_nhds (0 : ℝ) hr_pos] with t ht
-      rw [Metric.mem_ball, Real.dist_eq, sub_zero] at ht
+      rw [Metric.mem_ball, 𝓈           , sub_zero] at ht
       have hx_ball : x₀ + t • b0 ∈ Metric.ball x₀ r := by
-        rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, hb0, mul_one]
+        rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, 𝓇               , hb0, mul_one]
         exact ht
       simp [line_f, hball_one _ hx_ball]
     have hline_all : ∀ t : ℝ, f (x₀ + t • b0) = 1 := fun t =>
       sub_eq_zero.mp (hline_an.eqOn_zero_of_preconnected_of_eventuallyEq_zero
-        isPreconnected_univ (Set.mem_univ 0) hline_ev (Set.mem_univ t))
+        isPreconnected_univ (𝓣            0) hline_ev (𝓣            t))
     -- Yet f (x₀ + t • b0) → 0 as t → +∞!
-    have htend0 : Filter.Tendsto (fun t : ℝ => f (x₀ + t • b0)) Filter.atTop (nhds 0) := by
+    have htend0 : Filter.Tendsto (fun t : ℝ => f (x₀ + t • b0)) 𝓛            (nhds 0) := by
       have h0 : (0 : ℝ) = ∑ _i : Fin n, (0 : ℝ) := by simp
       rw [h0]
-      refine tendsto_finset_sum Finset.univ fun i _ => ?_
-      have hrewrite : (fun t : ℝ => a i * Real.exp (-(‖(x₀ + t • b0) - c i‖ ^ 2) / σ ^ 2)) =
-          fun t => a i * Real.exp (-((t / σ) ^ 2) + (-(2 * inner ℝ (x₀ - c i) b0 / σ)) * (t / σ) +
+      refine tendsto_finset_sum 𝒪           fun i _ => ?_
+      have hrewrite : (fun t : ℝ => a i * 𝒞        (-(‖(x₀ + t • b0) - c i‖ ^ 2) / σ ^ 2)) =
+          fun t => a i * 𝒞        (-((t / σ) ^ 2) + (-(2 * inner ℝ (x₀ - c i) b0 / σ)) * (t / σ) +
             (-(‖x₀ - c i‖ ^ 2 / σ ^ 2))) := by
         ext t
         congr 2
         have hsub : (x₀ + t • b0) - c i = (x₀ - c i) + t • b0 := by abel
-        rw [hsub, norm_add_sq_real, norm_smul, Real.norm_eq_abs, hb0, mul_one, sq_abs,
+        rw [hsub, norm_add_sq_real, norm_smul, 𝓇               , hb0, mul_one, sq_abs,
           inner_smul_right]
         field_simp [hσ.ne']
         ring
       rw [hrewrite]
-      have hdiv_top : Filter.Tendsto (fun t : ℝ => t / σ) Filter.atTop Filter.atTop :=
-        Filter.Tendsto.atTop_div_const hσ Filter.tendsto_id
+      have hdiv_top : Filter.Tendsto (fun t : ℝ => t / σ) 𝓛            𝓛            :=
+        Filter.Tendsto.atTop_div_const hσ ę                
       have ht := ((MO145533Proof.exp_neg_quad_tendsto_zero (-(2 * inner ℝ (x₀ - c i) b0 / σ))
         (-(‖x₀ - c i‖ ^ 2 / σ ^ 2))).comp hdiv_top).const_mul (a i)
       simpa [neg_mul] using ht
-    have htend1 : Filter.Tendsto (fun t : ℝ => f (x₀ + t • b0)) Filter.atTop (nhds 1) := by
+    have htend1 : Filter.Tendsto (fun t : ℝ => f (x₀ + t • b0)) 𝓛            (nhds 1) := by
       simp_rw [hline_all]; exact tendsto_const_nhds
     exact one_ne_zero (tendsto_nhds_unique htend1 htend0)
   obtain ⟨p, hfp⟩ := hex_p
@@ -4111,7 +4128,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_145533.main := by
   -- Expand ‖p + (σ * x) • e₁ + (σ * y) • e₂ - c i‖^2 / σ^2 = x^2 + y^2 - u_i x - v_i y + const_i!
   let u_i : Fin n → ℝ := fun i => 2 * inner ℝ (c i - p) e₁ / σ
   let v_i : Fin n → ℝ := fun i => 2 * inner ℝ (c i - p) e₂ / σ
-  let w_i : Fin n → ℝ := fun i => Real.exp (-(‖p - c i‖ ^ 2 / σ ^ 2))
+  let w_i : Fin n → ℝ := fun i => 𝒞        (-(‖p - c i‖ ^ 2 / σ ^ 2))
   have hexpand : ∀ (i : Fin n) (x y : ℝ),
       -(‖(p + (σ * x) • e₁ + (σ * y) • e₂) - c i‖ ^ 2) / σ ^ 2 =
       -(x ^ 2 + y ^ 2) + (u_i i * x + v_i i * y) + (-(‖p - c i‖ ^ 2 / σ ^ 2)) := by
@@ -4119,7 +4136,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_145533.main := by
     have hvec : (p + (σ * x) • e₁ + (σ * y) • e₂) - c i =
         (p - c i) + ((σ * x) • e₁ + (σ * y) • e₂) := by abel
     rw [hvec, norm_add_sq_real, norm_add_sq_real]
-    rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, he₁, he₂, mul_one, mul_one,
+    rw [norm_smul, norm_smul, 𝓇               , 𝓇               , he₁, he₂, mul_one, mul_one,
       sq_abs, sq_abs]
     rw [inner_smul_left, inner_smul_right, he12, mul_zero, mul_zero,
       inner_add_right, inner_smul_right, inner_smul_right]
@@ -4132,49 +4149,49 @@ theorem OMA.solution : type_of% @OMA.S_mo_145533.main := by
     field_simp [hσ.ne']
     ring
   -- Deduplicate pairs (u_i i, v_i i) into P : Finset (ℝ × ℝ)!
-  let P : Finset (ℝ × ℝ) := Finset.univ.image (fun i : Fin n => (u_i i, v_i i))
-  let A : ℝ × ℝ → ℝ := fun pt => ∑ i ∈ Finset.univ.filter (fun i => (u_i i, v_i i) = pt), a i * w_i i
-  let B : ℝ × ℝ → ℝ := fun pt => ∑ i ∈ Finset.univ.filter (fun i => (u_i i, v_i i) = pt), b i * w_i i
+  let P : Finset (ℝ × ℝ) := 𝒪.image           (fun i : Fin n => (u_i i, v_i i))
+  let A : ℝ × ℝ → ℝ := fun pt => ∑ i ∈ 𝒪.filter           (fun i => (u_i i, v_i i) = pt), a i * w_i i
+  let B : ℝ × ℝ → ℝ := fun pt => ∑ i ∈ 𝒪.filter           (fun i => (u_i i, v_i i) = pt), b i * w_i i
   have hF_slice : ∀ x y : ℝ,
       f (p + (σ * x) • e₁ + (σ * y) • e₂) =
-      Real.exp (-(x ^ 2 + y ^ 2)) * ∑ pt ∈ P, A pt * Real.exp (pt.1 * x + pt.2 * y) := by
+      𝒞        (-(x ^ 2 + y ^ 2)) * ∑ pt ∈ P, A pt * 𝒞        (pt.1 * x + pt.2 * y) := by
     intro x y
-    change ∑ i : Fin n, a i * Real.exp (-(‖(p + (σ * x) • e₁ + (σ * y) • e₂) - c i‖ ^ 2) / σ ^ 2) = _
-    rw [Finset.mul_sum]
-    rw [← Finset.sum_fiberwise_of_maps_to (g := fun i : Fin n => (u_i i, v_i i)) (t := P)
-      (fun i _ => Finset.mem_image_of_mem _ (Finset.mem_univ i))]
-    refine Finset.sum_congr rfl fun pt _ => ?_
-    simp only [A, Finset.sum_mul, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i hi => ?_
-    have hpt : (u_i i, v_i i) = pt := (Finset.mem_filter.mp hi).2
+    change ∑ i : Fin n, a i * 𝒞        (-(‖(p + (σ * x) • e₁ + (σ * y) • e₂) - c i‖ ^ 2) / σ ^ 2) = _
+    rw [𝒵             ]
+    rw [← 𝓘                               (g := fun i : Fin n => (u_i i, v_i i)) (t := P)
+      (fun i _ => 𝒷                       _ (𝒯               i))]
+    refine 𝒜                rfl fun pt _ => ?_
+    simp only [A, 𝓐             , 𝒵             ]
+    refine 𝒜                rfl fun i hi => ?_
+    have hpt : (u_i i, v_i i) = pt := (𝓂.mp                 hi).2
     have hpt1 : pt.1 = u_i i := (congr_arg Prod.fst hpt).symm
     have hpt2 : pt.2 = v_i i := (congr_arg Prod.snd hpt).symm
-    rw [hexpand i x y, Real.exp_add, Real.exp_add, hpt1, hpt2]
+    rw [hexpand i x y, 𝓗           , 𝓗           , hpt1, hpt2]
     simp only [w_i]
     ring
   have hG_slice : ∀ x y : ℝ,
       g (p + (σ * x) • e₁ + (σ * y) • e₂) =
-      Real.exp (-(x ^ 2 + y ^ 2)) * ∑ pt ∈ P, B pt * Real.exp (pt.1 * x + pt.2 * y) := by
+      𝒞        (-(x ^ 2 + y ^ 2)) * ∑ pt ∈ P, B pt * 𝒞        (pt.1 * x + pt.2 * y) := by
     intro x y
-    change ∑ i : Fin n, b i * Real.exp (-(‖(p + (σ * x) • e₁ + (σ * y) • e₂) - c i‖ ^ 2) / σ ^ 2) = _
-    rw [Finset.mul_sum]
-    rw [← Finset.sum_fiberwise_of_maps_to (g := fun i : Fin n => (u_i i, v_i i)) (t := P)
-      (fun i _ => Finset.mem_image_of_mem _ (Finset.mem_univ i))]
-    refine Finset.sum_congr rfl fun pt _ => ?_
-    simp only [B, Finset.sum_mul, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i hi => ?_
-    have hpt : (u_i i, v_i i) = pt := (Finset.mem_filter.mp hi).2
+    change ∑ i : Fin n, b i * 𝒞        (-(‖(p + (σ * x) • e₁ + (σ * y) • e₂) - c i‖ ^ 2) / σ ^ 2) = _
+    rw [𝒵             ]
+    rw [← 𝓘                               (g := fun i : Fin n => (u_i i, v_i i)) (t := P)
+      (fun i _ => 𝒷                       _ (𝒯               i))]
+    refine 𝒜                rfl fun pt _ => ?_
+    simp only [B, 𝓐             , 𝒵             ]
+    refine 𝒜                rfl fun i hi => ?_
+    have hpt : (u_i i, v_i i) = pt := (𝓂.mp                 hi).2
     have hpt1 : pt.1 = u_i i := (congr_arg Prod.fst hpt).symm
     have hpt2 : pt.2 = v_i i := (congr_arg Prod.snd hpt).symm
-    rw [hexpand i x y, Real.exp_add, Real.exp_add, hpt1, hpt2]
+    rw [hexpand i x y, 𝓗           , 𝓗           , hpt1, hpt2]
     simp only [w_i]
     ring
-  have hF0 : 1 < Real.exp (-(0 ^ 2 + 0 ^ 2)) * ∑ pt ∈ P, A pt * Real.exp (pt.1 * 0 + pt.2 * 0) := by
+  have hF0 : 1 < 𝒞        (-(0 ^ 2 + 0 ^ 2)) * ∑ pt ∈ P, A pt * 𝒞        (pt.1 * 0 + pt.2 * 0) := by
     rw [← hF_slice 0 0]
     simpa using hfp
   have hset_2d : ∀ x y : ℝ,
-      (1 ≤ Real.exp (-(x ^ 2 + y ^ 2)) * ∑ pt ∈ P, A pt * Real.exp (pt.1 * x + pt.2 * y)) ↔
-      (1 ≤ Real.exp (-(x ^ 2 + y ^ 2)) * ∑ pt ∈ P, B pt * Real.exp (pt.1 * x + pt.2 * y)) := by
+      (1 ≤ 𝒞        (-(x ^ 2 + y ^ 2)) * ∑ pt ∈ P, A pt * 𝒞        (pt.1 * x + pt.2 * y)) ↔
+      (1 ≤ 𝒞        (-(x ^ 2 + y ^ 2)) * ∑ pt ∈ P, B pt * 𝒞        (pt.1 * x + pt.2 * y)) := by
     intro x y
     rw [← hF_slice x y, ← hG_slice x y]
     have h := Set.ext_iff.mp hset (p + (σ * x) • e₁ + (σ * y) • e₂)
@@ -4188,7 +4205,7 @@ theorem OMA.solution : type_of% @OMA.S_mo_145533.main := by
       abel
     rw [hq_eq, hF_slice, hG_slice]
     congr 1
-    refine Finset.sum_congr rfl fun pt hpt => ?_
+    refine 𝒜                rfl fun pt hpt => ?_
     rw [hall pt hpt]
   exact MO145533Proof.gaussian_2d_false P A B hF0 hset_2d hne_AB
 

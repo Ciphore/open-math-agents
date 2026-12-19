@@ -4247,5 +4247,3 @@ theorem OMA.solution : OMA.R_Erdos114_erdos_114_R1_H2_R1_H2_R1.H4 := by
     have hnn : (0 : ℝ) ≤ (k : ℝ) * (23 / 48 : ℝ) ^ n * (106 : ℝ) ^ (k - 1) := by positivity
     linarith only [hdiv, hrhs_eq, hnn]
   exact hQ'_bd.trans (final_exponential_closing hn hk hkn)
-
--- checker infrastructure retry marker; removed in the next commit

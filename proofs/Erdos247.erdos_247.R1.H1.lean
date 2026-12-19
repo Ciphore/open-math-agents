@@ -6364,3 +6364,5 @@ theorem OMA.solution : OMA.R_Erdos247_erdos_247_R1.H1 := by
   have hlarge := hk ((p : ℚ) / (2 : ℚ) ^ k) hmem hne'
   rw [F008Dyadic.dyadic_cast] at hlarge
   linarith
+
+-- checker infrastructure retry marker; removed in the next commit

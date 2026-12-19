@@ -4801,5 +4801,3 @@ theorem parentH3 : OMA.R_Erdos470_erdos_470_variants_odd_weird_prime_div_R2_H2_R
 
 theorem OMA.solution : OMA.R_Erdos470_erdos_470_variants_odd_weird_prime_div_R2_H2_R1_H3_R1.H2 :=
   fun n ho ha hc hp h45 h7 h13 => parentH3 n ho ha hc hp h45 h7 (Or.inr h13)
-
--- checker infrastructure retry marker; removed in the next commit

@@ -1,4 +1,13 @@
 import OMAStatements.S_mo_506164
+open Finset renaming mem_filter → 𝒜,mem_univ → 𝒢,univ → 𝒥,sum_congr → 𝒩,mem_insert → 𝒪,eq_of_subset_of_card_le → 𝒴,sum_erase_add → 𝒶,mem_powersetCard → 𝒷,card_univ → 𝒻,mem_erase → 𝒿,prod_congr → 𝓁,mul_sum → 𝓃,mem_image → 𝓆,card_image_of_injective → 𝓇,sum_sub_distrib → 𝓉,sum_add_distrib → 𝓊,card_insert_of_notMem → 𝓋,card_filter_add_card_filter_not → 𝓏,sum_const → 𝓑,mem_range → 𝓒,card_le_card → 𝓔,sum_comm → 𝓖,sum_eq_zero → 𝓙,subset_univ → 𝓚,sum_le_sum → 𝓜,sum_ite_eq → 𝓠,mem_compl → 𝓢,card_le_card_of_injOn → 𝓧,card_compl → 𝓪,card_powersetCard → 𝓫,sum_boole → 𝓬,mem_inter → 𝓭,prod_range_succ → 𝓮,mem_insert_self → 𝓯,sum_mul → 𝓵,mem_map → 𝓶,add_sum_erase → 𝓷,sum_coe_sort → 𝓹,sum_ite_eq' → 𝓼,sum_filter → 𝓿,card_union_add_card_inter → 𝔀,smul_sum → 𝔄,card_bij → 𝔅,Icc → 𝔇,inter_subset_right → 𝔉,inter_subset_left → 𝔍,mem_image_of_mem → 𝔏,range → 𝔐,sum_neg_distrib → 𝔑,single_le_sum → 𝔗,prod_coe_sort → 𝔘,notMem_erase → 𝔡,insert_erase → 𝔢,card_le_univ → 𝔣,card_eq_zero → 𝔤,sum_subset → 𝔫,sum_insert → 𝔬,card_sdiff → 𝔭,mem_union → 𝔯,card_map → 𝔳,mem_Icc → 𝔵,union_subset_iff → 𝕩,sum_le_sum_of_subset → 𝕪,sum_image → 𝕫,sum_fiberwise_of_maps_to → 𝕬,sum_bij → 𝕭,sum_apply → 𝕮,subset_union_right → 𝕯,subset_union_left → 𝕰,subset_inter_iff → 𝕱,subset_inter → 𝕲,subset_insert → 𝕳,prod_univ_sum → 𝕴,prod_range_add → 𝕵,prod_mul_distrib → 𝕶,prod_eq_one → 𝕷,prod_const → 𝕸,prod_Icc_succ_top → 𝕹,not_nonempty_iff_eq_empty → 𝕺,mem_sdiff → 𝕻,mem_coe → 𝕼,inter_self → 𝕽,inter_comm → 𝕾,insert_subset → 𝕿,induction_on → 𝖀,filter_insert → 𝖁,ext → 𝖂,exists_ne_zero_of_sum_ne_zero → 𝖃,exists_max_image → 𝖄,disjoint_left → 𝖅,card_sdiff_of_subset → 𝖆,card_pos → 𝖇,card_le_one → 𝖈,card_image_le → 𝖉,card_eq_one → 𝖊,card_biUnion → 𝖋,card → 𝖌
+open Fintype renaming card → 𝒞,card_fin → 𝒵,equivOfCardEq → 𝒸,card_coe → 𝒹,card_pos_iff → 𝒽,card_subtype_compl → 𝓀,bijective_iff_injective_and_card → 𝓌,card_unique → 𝓓,sum_unique → 𝓗,card_congr → 𝓘,card_le_of_injective → 𝓦,sum_eq_single → 𝓱,card_sigma → 𝓻,card_perm → 𝓽,equivFin → 𝔁,sum_sum_type → 𝔓,sum_eq_add → 𝔟,sum_sigma → 𝔦,card_pos → 𝔪,prod_sigma → 𝕍,linearIndependent_iff → 𝕎,card_unit → 𝕏,card_sum → 𝕐,card_subtype → 𝕒,card_le_one_iff → 𝕓,card_eq_zero_iff → 𝕔,card_eq_one_iff → 𝕕
+open Function renaming Injective → 𝒦,Bijective → 𝓸,onFun → 𝕆,ne_iff → 𝕊,comp_apply → 𝕌
+open Matrix renaming fromBlocks → 𝒬,of → 𝒰,submatrix_apply → 𝒱,of_apply → 𝒲,mul_apply → 𝒳,add_apply → 𝒾,det_submatrix_equiv_self → 𝓂,one_apply → 𝓅,transpose_apply → 𝓈,det_one → 𝓎,sub_apply → 𝓐,blockDiagonal'_apply_ne → 𝓣,blockDiagonal'_apply_eq → 𝓥,fromBlocks_multiply → 𝓩,diagonal_apply → 𝓲,blockDiagonal' → 𝓳,mulVec → 𝓺,det_apply' → 𝓾,sum_apply → 𝔂,det_mul → 𝔈,scalar → 𝔊,det_transpose → 𝔖,toLin'_apply → 𝔛,scalar_apply → 𝔜,det_permute' → 𝔞,det_unique → 𝔩,zero_mul → 𝔲,one_mul → 𝔴,zero_apply → 𝕖,transpose_transpose → 𝕗,toLin' → 𝕘,sum_mulVec → 𝕙,sub_mulVec → 𝕚,sub_mul → 𝕛,one_mulVec → 𝕜,mul_zero → 𝕝,mul_sub → 𝕞,mul_one → 𝕟,map_apply → 𝕠,exists_mulVec_eq_zero_iff → 𝕡,eval_charpoly → 𝕢,det_zero_of_column_eq → 𝕣,det_succ_row_zero → 𝕤,det_isEmpty → 𝕥,det → 𝕦,charpoly_mul_comm' → 𝕧,add_mulVec → 𝕨
+open Nat renaming card_eq_fintype_card → 𝓛,zero_le → 𝓨,cast_ne_zero → 𝓰,choose_symm → 𝓴,le_of_lt_succ → 𝔃,choose_pos → 𝔎,choose_eq_zero_of_lt → 𝔒,cast_one → 𝔙,cast_mul → 𝔚,add_sub_add_right → 𝔥,le_succ → 𝔧,mul_le_mul_right → 𝔨,mul_le_mul_left → 𝔮,sub_add_cancel → 𝔰,eq_or_lt_of_le → 𝔱,choose_self → 𝔷,card → 𝔸,mul_le_mul → 𝔹,add_le_add → 𝔾,cast_zero → 𝕀
+open Polynomial renaming eval_pow → 𝕁,eval_mul → 𝕂,eval_X → 𝕃,eval → 𝕄
+open Real renaming sqrt → 𝒯,sq_sqrt → 𝔔,sqrt_sq → 𝖍,sqrt_pos → 𝖎,sqrt_mul → 𝖏,sqrt_div → 𝖐
+open Set renaming mem_singleton_iff → 𝓍
+
 
 -- Credit: @AgenticEdge-CA
 open OMA.S_mo_506164 Matrix SimpleGraph
@@ -22,7 +31,7 @@ lemma det_sq_eq_of_equiv {M N : Type}
       simp [σ]
     rw [hg]
     change |((A.submatrix id g₂).submatrix id σ).det| = |(A.submatrix id g₂).det|
-    rw [Matrix.det_permute', abs_mul, abs_unit_intCast, one_mul]
+    rw [𝔞                  , abs_mul, abs_unit_intCast, one_mul]
   rw [← sq_abs ((A.submatrix id g₁).det), ← sq_abs ((A.submatrix id g₂).det), h1]
 
 def equivInsertZero {W : Type} {d : ℕ} (a : W) (e : Fin d ≃ {x : W // x ≠ a}) :
@@ -54,7 +63,7 @@ lemma edgeInc_eq_zero_of_notMem {W : Type} [DecidableEq W]
 set_option maxHeartbeats 1500000 in
 -- Source: https://github.com/lefttosolve2/open-math-agents/blob/cf6301851d11f36de39cf1633e29d82c1e61d1db/proofs/mo-512496.R1.H1.lean#L60-L98 (via LTS Wiki)
 lemma edgeInc_mk {W : Type} [DecidableEq W]
-    (ord : W → ℕ) (hord : Function.Injective ord) {a b : W} (hab : a ≠ b) (u : W) :
+    (ord : W → ℕ) (hord : 𝒦                  ord) {a b : W} (hab : a ≠ b) (u : W) :
     edgeInc ord s(a, b) u =
       (if ord a < ord b then (1 : ℚ) else -1) *
         ((if u = a then 1 else 0) - (if u = b then 1 else 0)) := by
@@ -92,7 +101,7 @@ lemma edgeInc_mk {W : Type} [DecidableEq W]
 set_option maxHeartbeats 1500000 in
 -- Source: https://github.com/lefttosolve2/open-math-agents/blob/cf6301851d11f36de39cf1633e29d82c1e61d1db/proofs/mo-512496.R1.H1.lean#L100-L134 (via LTS Wiki)
 lemma edgeInc_mul_self_or_other {W : Type} [DecidableEq W]
-    (ord : W → ℕ) (hord : Function.Injective ord) {a b : W} (hab : a ≠ b) (u w : W) :
+    (ord : W → ℕ) (hord : 𝒦                  ord) {a b : W} (hab : a ≠ b) (u w : W) :
     edgeInc ord s(a, b) u * edgeInc ord s(a, b) w =
       (if u = w then (if u ∈ s(a, b) then (1 : ℚ) else 0)
        else -(if s(u, w) = s(a, b) then (1 : ℚ) else 0)) := by
@@ -130,7 +139,7 @@ lemma edgeInc_mul_self_or_other {W : Type} [DecidableEq W]
 set_option maxHeartbeats 1500000 in
 -- Source: https://github.com/lefttosolve2/open-math-agents/blob/cf6301851d11f36de39cf1633e29d82c1e61d1db/proofs/mo-512496.R1.H1.lean#L136-L169 (via LTS Wiki)
 lemma lapMatrix_eq_sum_edgeInc {W : Type} [Fintype W] [DecidableEq W]
-    (ord : W → ℕ) (hord : Function.Injective ord)
+    (ord : W → ℕ) (hord : 𝒦                  ord)
     (G : SimpleGraph W) [DecidableRel G.Adj] (u w : W) :
     (G.lapMatrix ℚ) u w =
       ∑ e ∈ G.edgeFinset, edgeInc ord e u * edgeInc ord e w := by
@@ -143,31 +152,31 @@ lemma lapMatrix_eq_sum_edgeInc {W : Type} [Fintype W] [DecidableEq W]
     | _ a b =>
       have hadj : G.Adj a b := by simpa [SimpleGraph.mem_edgeFinset] using he
       exact edgeInc_mul_self_or_other ord hord (G.ne_of_adj hadj) u w
-  rw [Finset.sum_congr rfl hterm]
-  simp only [SimpleGraph.lapMatrix, Matrix.sub_apply, SimpleGraph.degMatrix,
-    Matrix.diagonal_apply, SimpleGraph.adjMatrix_apply]
+  rw [𝒩                rfl hterm]
+  simp only [SimpleGraph.lapMatrix, 𝓐               , SimpleGraph.degMatrix,
+    𝓲                    , SimpleGraph.adjMatrix_apply]
   by_cases huw : u = w
   · subst huw
     have hnot : ¬G.Adj u u := G.loopless.irrefl u
-    simp only [if_true, if_neg hnot, sub_zero, Finset.sum_boole]
+    simp only [if_true, if_neg hnot, sub_zero, 𝓬               ]
     rw [← G.incidenceFinset_eq_filter u, G.card_incidenceFinset_eq_degree u]
-  · simp only [if_neg huw, zero_sub, Finset.sum_neg_distrib, neg_inj]
+  · simp only [if_neg huw, zero_sub, 𝔑                     , neg_inj]
     by_cases hadj : G.Adj u w
     · have hmem : s(u, w) ∈ G.edgeFinset := by simpa [SimpleGraph.mem_edgeFinset] using hadj
       rw [if_pos hadj]
       have hsum : (∑ x ∈ G.edgeFinset, if s(u, w) = x then (1 : ℚ) else 0) = 1 := by
-        rw [Finset.sum_ite_eq G.edgeFinset s(u, w) (fun _ => (1 : ℚ)), if_pos hmem]
+        rw [𝓠                 G.edgeFinset s(u, w) (fun _ => (1 : ℚ)), if_pos hmem]
       exact hsum.symm
     · have hmem : s(u, w) ∉ G.edgeFinset := by simpa [SimpleGraph.mem_edgeFinset] using hadj
       rw [if_neg hadj]
       have hsum : (∑ x ∈ G.edgeFinset, if s(u, w) = x then (1 : ℚ) else 0) = 0 := by
-        rw [Finset.sum_ite_eq G.edgeFinset s(u, w) (fun _ => (1 : ℚ)), if_neg hmem]
+        rw [𝓠                 G.edgeFinset s(u, w) (fun _ => (1 : ℚ)), if_neg hmem]
       exact hsum.symm
 
 def minorSq {M N : Type} [Fintype M] [DecidableEq M] [Fintype N] [DecidableEq N]
     (B : Matrix M N ℚ) (S : Finset N) : ℚ :=
-  if h : S.card = Fintype.card M then
-    let e : M ≃ S := Fintype.equivOfCardEq (by rw [Fintype.card_coe,h])
+  if h : S.card = 𝒞            M then
+    let e : M ≃ S := 𝒸                     (by rw [𝒹               ,h])
     (B.submatrix id (fun i => (e i).val)).det ^ 2
   else 0
 
@@ -177,12 +186,12 @@ lemma minorSq_eq_of_equiv {M N : Type}
     [Fintype M] [DecidableEq M] [Fintype N] [DecidableEq N]
     (B : Matrix M N ℚ) (S : Finset N) (g : M ≃ S) :
     minorSq B S = ((B.submatrix id (fun i : M => (g i).val)).det) ^ 2 := by
-  have hcard : S.card = Fintype.card M := by
-    have hc := Fintype.card_congr g
-    rwa [Fintype.card_coe, eq_comm] at hc
+  have hcard : S.card = 𝒞            M := by
+    have hc := 𝓘                  g
+    rwa [𝒹               , eq_comm] at hc
   dsimp only [minorSq]
   rw [dif_pos hcard]
-  let g₀ : M ≃ S := Fintype.equivOfCardEq (by rw [Fintype.card_coe, hcard])
+  let g₀ : M ≃ S := 𝒸                     (by rw [𝒹               , hcard])
   let B_S : Matrix M S ℚ := fun i e => B i e.val
   change ((B_S.submatrix id g₀).det) ^ 2 = ((B_S.submatrix id g).det) ^ 2
   exact det_sq_eq_of_equiv B_S g₀ g
@@ -193,74 +202,74 @@ lemma det_mul_transpose_eq_sum_powersetCard {M N : Type}
     [Fintype M] [DecidableEq M] [Fintype N] [DecidableEq N]
     (B : Matrix M N ℚ) :
     (B * B.transpose).det =
-      ∑ S ∈ (Finset.univ : Finset N).powersetCard (Fintype.card M), minorSq B S := by
+      ∑ S ∈ (𝒥           : Finset N).powersetCard (𝒞            M), minorSq B S := by
   classical
-  rw [Matrix.det_apply']
+  rw [𝓾                ]
   have hexp (σ : Equiv.Perm M) :
       ((Equiv.Perm.sign σ : ℤ) : ℚ) * (∏ i : M, (B * B.transpose) (σ i) i) =
         ∑ f : M → N, (∏ i : M, B i (f i)) *
           (((Equiv.Perm.sign σ : ℤ) : ℚ) * ∏ i : M, B (σ i) (f i)) := by
     have hprod : (∏ i : M, (B * B.transpose) (σ i) i) =
         ∑ f : M → N, ∏ i : M, (B (σ i) (f i) * B i (f i)) := by
-      simp only [Matrix.mul_apply, Matrix.transpose_apply]
-      have hps := Finset.prod_univ_sum (fun _ : M => (Finset.univ : Finset N))
+      simp only [𝒳               , 𝓈                     ]
+      have hps := 𝕴                    (fun _ : M => (𝒥           : Finset N))
         (fun i j => B (σ i) j * B i j)
       simpa using hps
-    rw [hprod, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun f _ => ?_
-    rw [Finset.prod_mul_distrib]
+    rw [hprod, 𝓃             ]
+    refine 𝒩                rfl fun f _ => ?_
+    rw [𝕶                      ]
     ring
   have hsum_step : (∑ σ : Equiv.Perm M, ((Equiv.Perm.sign σ : ℤ) : ℚ) * ∏ i : M, (B * B.transpose) (σ i) i) =
       ∑ σ : Equiv.Perm M, ∑ f : M → N, (∏ i : M, B i (f i)) *
         (((Equiv.Perm.sign σ : ℤ) : ℚ) * ∏ i : M, B (σ i) (f i)) :=
-    Finset.sum_congr rfl fun σ _ => hexp σ
-  rw [hsum_step, Finset.sum_comm]
+    𝒩                rfl fun σ _ => hexp σ
+  rw [hsum_step, 𝓖              ]
   have hinner (f : M → N) :
       (∑ x : Equiv.Perm M, (∏ i : M, B i (f i)) *
         (((Equiv.Perm.sign x : ℤ) : ℚ) * ∏ i : M, B (x i) (f i))) =
       (∏ i : M, B i (f i)) * (B.submatrix id f).det := by
-    rw [← Finset.mul_sum, Matrix.det_apply']
+    rw [← 𝓃             , 𝓾                ]
     rfl
   simp_rw [hinner]
-  let Inj : Finset (M → N) := Finset.univ.filter Function.Injective
+  let Inj : Finset (M → N) := 𝒥.filter           𝒦                 
   have hfilter : (∑ f : M → N, (∏ i : M, B i (f i)) * (B.submatrix id f).det) =
       ∑ f ∈ Inj, (∏ i : M, B i (f i)) * (B.submatrix id f).det := by
-    refine (Finset.sum_subset (Finset.subset_univ Inj) ?_).symm
+    refine (𝔫                 (𝓚                  Inj) ?_).symm
     intro f _ hf
-    have hnot : ¬Function.Injective f := fun hi => hf (Finset.mem_filter.mpr ⟨Finset.mem_univ f, hi⟩)
-    unfold Function.Injective at hnot
+    have hnot : ¬𝒦                  f := fun hi => hf (𝒜.mpr                 ⟨𝒢               f, hi⟩)
+    unfold 𝒦                  at hnot
     push Not at hnot
     obtain ⟨i₁, i₂, hfeq, hne⟩ := hnot
     have hdet0 : (B.submatrix id f).det = 0 :=
-      Matrix.det_zero_of_column_eq hne (fun k => by simp [Matrix.submatrix_apply, hfeq])
+      𝕣                            hne (fun k => by simp [𝒱                     , hfeq])
     rw [hdet0, mul_zero]
   rw [hfilter]
-  let P := (Finset.univ : Finset N).powersetCard (Fintype.card M)
-  have hmaps : ∀ f ∈ Inj, Finset.univ.image f ∈ P := by
+  let P := (𝒥           : Finset N).powersetCard (𝒞            M)
+  have hmaps : ∀ f ∈ Inj, 𝒥.image           f ∈ P := by
     intro f hf
-    have hinj : Function.Injective f := (Finset.mem_filter.mp hf).2
-    rw [Finset.mem_powersetCard]
-    refine ⟨Finset.subset_univ _, ?_⟩
-    rw [Finset.card_image_of_injective Finset.univ hinj, Finset.card_univ]
-  rw [← Finset.sum_fiberwise_of_maps_to hmaps]
-  refine Finset.sum_congr rfl fun S hS => ?_
-  have hScard : S.card = Fintype.card M := (Finset.mem_powersetCard.mp hS).2
-  let g₀ : M ≃ S := Fintype.equivOfCardEq (by rw [Fintype.card_coe, hScard])
+    have hinj : 𝒦                  f := (𝒜.mp                 hf).2
+    rw [𝒷                      ]
+    refine ⟨𝓚                  _, ?_⟩
+    rw [𝓇                              𝒥           hinj, 𝒻               ]
+  rw [← 𝕬                               hmaps]
+  refine 𝒩                rfl fun S hS => ?_
+  have hScard : S.card = 𝒞            M := (𝒷.mp                       hS).2
+  let g₀ : M ≃ S := 𝒸                     (by rw [𝒹               , hScard])
   let B₀ : Matrix M M ℚ := B.submatrix id (fun i : M => (g₀ i).val)
   have hminor : minorSq B S = B₀.det ^ 2 := minorSq_eq_of_equiv B S g₀
   rw [hminor]
   let φ : Equiv.Perm M → (M → N) := fun τ i => (g₀ (τ i)).val
-  have hbij : (∑ f ∈ Inj.filter (fun f => Finset.univ.image f = S),
+  have hbij : (∑ f ∈ Inj.filter (fun f => 𝒥.image           f = S),
       (∏ i : M, B i (f i)) * (B.submatrix id f).det) =
-      ∑ τ ∈ (Finset.univ : Finset (Equiv.Perm M)),
+      ∑ τ ∈ (𝒥           : Finset (Equiv.Perm M)),
         (∏ i : M, B i (φ τ i)) * (B.submatrix id (φ τ)).det := by
-    refine (Finset.sum_bij (fun τ _ => φ τ) ?_ ?_ ?_ ?_).symm
+    refine (𝕭              (fun τ _ => φ τ) ?_ ?_ ?_ ?_).symm
     · intro τ _
-      have hinj_φ : Function.Injective (φ τ) :=
+      have hinj_φ : 𝒦                  (φ τ) :=
         Subtype.val_injective.comp (g₀.injective.comp τ.injective)
-      refine Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hinj_φ⟩, ?_⟩
+      refine 𝒜.mpr                 ⟨𝒜.mpr                 ⟨𝒢               _, hinj_φ⟩, ?_⟩
       ext y
-      simp only [Finset.mem_image, Finset.mem_univ, true_and, φ]
+      simp only [𝓆               , 𝒢              , true_and, φ]
       constructor
       · rintro ⟨i, rfl⟩
         exact (g₀ (τ i)).property
@@ -271,16 +280,16 @@ lemma det_mul_transpose_eq_sum_powersetCard {M N : Type}
       have h1 : (g₀ (τ₁ i)).val = (g₀ (τ₂ i)).val := congrFun hφ i
       exact g₀.injective (Subtype.ext h1)
     · intro f hf
-      obtain ⟨hf_inj_mem, hf_img⟩ := Finset.mem_filter.mp hf
-      have hf_inj : Function.Injective f := (Finset.mem_filter.mp hf_inj_mem).2
-      let fS : M → S := fun i => ⟨f i, by rw [← hf_img]; exact Finset.mem_image_of_mem f (Finset.mem_univ i)⟩
-      have hfS_inj : Function.Injective fS := fun i₁ i₂ h => hf_inj (congrArg Subtype.val h)
-      have hfS_bij : Function.Bijective fS :=
-        (Fintype.bijective_iff_injective_and_card fS).mpr
-          ⟨hfS_inj, by rw [Fintype.card_coe, hScard]⟩
+      obtain ⟨hf_inj_mem, hf_img⟩ := 𝒜.mp                 hf
+      have hf_inj : 𝒦                  f := (𝒜.mp                 hf_inj_mem).2
+      let fS : M → S := fun i => ⟨f i, by rw [← hf_img]; exact 𝔏                       f (𝒢               i)⟩
+      have hfS_inj : 𝒦                  fS := fun i₁ i₂ h => hf_inj (congrArg Subtype.val h)
+      have hfS_bij : 𝓸                  fS :=
+        (𝓌                                        fS).mpr
+          ⟨hfS_inj, by rw [𝒹               , hScard]⟩
       let ef : M ≃ S := Equiv.ofBijective fS hfS_bij
       let τ : Equiv.Perm M := ef.trans g₀.symm
-      refine ⟨τ, Finset.mem_univ τ, ?_⟩
+      refine ⟨τ, 𝒢               τ, ?_⟩
       funext i
       change (g₀ (g₀.symm (ef i))).val = f i
       rw [Equiv.apply_symm_apply]
@@ -293,42 +302,42 @@ lemma det_mul_transpose_eq_sum_powersetCard {M N : Type}
     have hsub : B.submatrix id (φ τ) = B₀.submatrix id τ := by
       ext i j
       rfl
-    rw [hsub, Matrix.det_permute']
+    rw [hsub, 𝔞                  ]
   simp_rw [hperm]
   have hpull : (∑ τ : Equiv.Perm M,
       (∏ i : M, B i (φ τ i)) * (((Equiv.Perm.sign τ : ℤ) : ℚ) * B₀.det)) =
       (∑ τ : Equiv.Perm M, ((Equiv.Perm.sign τ : ℤ) : ℚ) * ∏ i : M, B₀ᵀ (τ i) i) * B₀.det := by
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl fun τ _ => ?_
+    rw [𝓵             ]
+    refine 𝒩                rfl fun τ _ => ?_
     have hp : (∏ i : M, B i (φ τ i)) = ∏ i : M, B₀ᵀ (τ i) i := by
-      refine Finset.prod_congr rfl fun i _ => ?_
-      simp [B₀, φ, Matrix.transpose_apply, Matrix.submatrix_apply]
+      refine 𝓁                 rfl fun i _ => ?_
+      simp [B₀, φ, 𝓈                     , 𝒱                     ]
     rw [hp]
     ring
   rw [hpull]
   have hdetT : (∑ τ : Equiv.Perm M, ((Equiv.Perm.sign τ : ℤ) : ℚ) * ∏ i : M, B₀ᵀ (τ i) i) =
       B₀.det := by
-    rw [← Matrix.det_transpose B₀, Matrix.det_apply']
+    rw [← 𝔖                    B₀, 𝓾                ]
   rw [hdetT, sq]
 
 set_option maxHeartbeats 1500000 in
 -- Source: https://github.com/lefttosolve2/open-math-agents/blob/cf6301851d11f36de39cf1633e29d82c1e61d1db/proofs/mo-512496.R1.H1.lean#L315-L506 (via LTS Wiki)
 lemma tree_inc_det_sq :
     ∀ (d : ℕ) {W : Type} [Fintype W] [DecidableEq W]
-      (ord : W → ℕ) (_ : Function.Injective ord)
+      (ord : W → ℕ) (_ : 𝒦                  ord)
       (T : SimpleGraph W) [DecidableRel T.Adj]
       (_ : T.IsTree) (root : W)
-      (_ : Fintype.card {u : W // u ≠ root} = d)
+      (_ : 𝒞            {u : W // u ≠ root} = d)
       (g : {u : W // u ≠ root} ≃ {e : Sym2 W // e ∈ T.edgeFinset}),
-      ((Matrix.of fun (x y : {u : W // u ≠ root}) =>
+      ((𝒰         fun (x y : {u : W // u ≠ root}) =>
           edgeInc ord (g y).val x.val).det) ^ 2 = 1
   | 0, W, _, _, ord, _, T, _, _, root, hd, g => by
-      have : IsEmpty {u : W // u ≠ root} := Fintype.card_eq_zero_iff.mp hd
-      simp [Matrix.det_isEmpty]
+      have : IsEmpty {u : W // u ≠ root} := 𝕔.mp                        hd
+      simp [𝕥                 ]
   | d + 1, W, _, _, ord, hord, T, _, hT, root, hd, g => by
       classical
       have hne_sub : Nonempty {u : W // u ≠ root} :=
-        Fintype.card_pos_iff.mp (by omega)
+        𝒽.mp                    (by omega)
       obtain ⟨⟨u_some, hu_some⟩⟩ := hne_sub
       have : Nontrivial W := ⟨⟨u_some, root, hu_some⟩⟩
       obtain ⟨u₁, u₂, hne12, hdeg1, hdeg2⟩ := hT.exists_ne_and_degree_eq_one
@@ -367,45 +376,45 @@ lemma tree_inc_det_sq :
       have hT'_tree : T'.IsTree :=
         ⟨hT.connected.induce_compl_singleton_of_degree_eq_one hleaf_deg,
          hT.isAcyclic.induce ({leaf}ᶜ : Set W)⟩
-      let root' : W' := ⟨root, fun h => hleaf_ne (Set.mem_singleton_iff.mp h).symm⟩
+      let root' : W' := ⟨root, fun h => hleaf_ne (𝓍.mp                     h).symm⟩
       let V'_nr := {u' : W' // u' ≠ root'}
       let E_T' := {e' : Sym2 W' // e' ∈ T'.edgeFinset}
       let eq_V : V'_nr ≃ {x : V_nr // x ≠ x₀} :=
         { toFun := fun u' =>
             ⟨⟨u'.val.val, fun h => u'.property (Subtype.ext h)⟩,
-             fun h => u'.val.property (Set.mem_singleton_iff.mpr (congrArg Subtype.val h))⟩
+             fun h => u'.val.property (𝓍.mpr                     (congrArg Subtype.val h))⟩
           invFun := fun x =>
-            ⟨⟨x.val.val, fun h => x.property (Subtype.ext (Set.mem_singleton_iff.mp h))⟩,
+            ⟨⟨x.val.val, fun h => x.property (Subtype.ext (𝓍.mp                     h))⟩,
              fun h => x.val.property (congrArg Subtype.val h)⟩
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
-      have hcard_rem_V : Fintype.card {x : V_nr // x ≠ x₀} = d := by
-        have hc := Fintype.card_subtype_compl (fun x : V_nr => x = x₀)
-        have h1 : Fintype.card {x : V_nr // x = x₀} = 1 := Fintype.card_unique
-        change Fintype.card {x : V_nr // ¬x = x₀} = d
+      have hcard_rem_V : 𝒞            {x : V_nr // x ≠ x₀} = d := by
+        have hc := 𝓀                          (fun x : V_nr => x = x₀)
+        have h1 : 𝒞            {x : V_nr // x = x₀} = 1 := 𝓓                  
+        change 𝒞            {x : V_nr // ¬x = x₀} = d
         rw [hc, hd, h1]
         omega
-      have hcard_V'_nr : Fintype.card V'_nr = d := by
-        rw [Fintype.card_congr eq_V, hcard_rem_V]
-      have hcard_ET : Fintype.card E_T = d + 1 := by
-        rw [← Fintype.card_congr g, hd]
-      have hcard_rem_E : Fintype.card {e : E_T // e ≠ e₀} = d := by
-        have hc := Fintype.card_subtype_compl (fun e : E_T => e = e₀)
-        have h1 : Fintype.card {e : E_T // e = e₀} = 1 := Fintype.card_unique
-        change Fintype.card {e : E_T // ¬e = e₀} = d
+      have hcard_V'_nr : 𝒞            V'_nr = d := by
+        rw [𝓘                  eq_V, hcard_rem_V]
+      have hcard_ET : 𝒞            E_T = d + 1 := by
+        rw [← 𝓘                  g, hd]
+      have hcard_rem_E : 𝒞            {e : E_T // e ≠ e₀} = d := by
+        have hc := 𝓀                          (fun e : E_T => e = e₀)
+        have h1 : 𝒞            {e : E_T // e = e₀} = 1 := 𝓓                  
+        change 𝒞            {e : E_T // ¬e = e₀} = d
         rw [hc, hcard_ET, h1]
         omega
-      have hcard_W' : Fintype.card W' = d + 1 := by
-        have hc := Fintype.card_subtype_compl (fun u' : W' => u' = root')
-        have h1 : Fintype.card {u' : W' // u' = root'} = 1 := Fintype.card_unique
-        have hpos : 1 ≤ Fintype.card W' := Fintype.card_pos_iff.mpr ⟨root'⟩
-        have hc' : Fintype.card {u' : W' // ¬u' = root'} = d := hcard_V'_nr
+      have hcard_W' : 𝒞            W' = d + 1 := by
+        have hc := 𝓀                          (fun u' : W' => u' = root')
+        have h1 : 𝒞            {u' : W' // u' = root'} = 1 := 𝓓                  
+        have hpos : 1 ≤ 𝒞            W' := 𝒽.mpr                    ⟨root'⟩
+        have hc' : 𝒞            {u' : W' // ¬u' = root'} = d := hcard_V'_nr
         rw [hc, h1] at hc'
         omega
-      have hcard_ET' : Fintype.card E_T' = d := by
+      have hcard_ET' : 𝒞            E_T' = d := by
         have hce := hT'_tree.card_edgeFinset
         rw [hcard_W'] at hce
-        have hcoe : Fintype.card E_T' = T'.edgeFinset.card := Fintype.card_coe _
+        have hcoe : 𝒞            E_T' = T'.edgeFinset.card := 𝒹                _
         omega
       let mapE : E_T' → {e : E_T // e ≠ e₀} := fun e' =>
         ⟨⟨Sym2.map Subtype.val e'.val, by
@@ -424,25 +433,25 @@ lemma tree_inc_det_sq :
             induction e'_val using Sym2.ind with
             | _ a' b' =>
               rcases Sym2.mem_iff.mp hmem with h1 | h2
-              · exact a'.property (Set.mem_singleton_iff.mpr h1.symm)
-              · exact b'.property (Set.mem_singleton_iff.mpr h2.symm)⟩
-      have hmapE_inj : Function.Injective mapE := by
+              · exact a'.property (𝓍.mpr                     h1.symm)
+              · exact b'.property (𝓍.mpr                     h2.symm)⟩
+      have hmapE_inj : 𝒦                  mapE := by
         intro e₁ e₂ h
         have hv : Sym2.map Subtype.val e₁.val = Sym2.map Subtype.val e₂.val :=
           congrArg (fun z : {e : E_T // e ≠ e₀} => z.val.val) h
         exact Subtype.ext (Sym2.map.injective Subtype.val_injective hv)
-      have hmapE_bij : Function.Bijective mapE :=
-        (Fintype.bijective_iff_injective_and_card mapE).mpr
+      have hmapE_bij : 𝓸                  mapE :=
+        (𝓌                                        mapE).mpr
           ⟨hmapE_inj, by rw [hcard_ET', hcard_rem_E]⟩
       let eq_E : E_T' ≃ {e : E_T // e ≠ e₀} := Equiv.ofBijective mapE hmapE_bij
-      let e_fin_V : Fin d ≃ V'_nr := (Fintype.equivOfCardEq (by rw [Fintype.card_fin, hcard_V'_nr])).symm
+      let e_fin_V : Fin d ≃ V'_nr := (𝒸                     (by rw [𝒵               , hcard_V'_nr])).symm
       let g' : V'_nr ≃ E_T' :=
-        Fintype.equivOfCardEq (by rw [hcard_V'_nr, hcard_ET'])
+        𝒸                     (by rw [hcard_V'_nr, hcard_ET'])
       let e_row : Fin (d + 1) ≃ V_nr := equivInsertZero x₀ (e_fin_V.trans eq_V)
       let e_col_E : Fin (d + 1) ≃ E_T := equivInsertZero e₀ ((e_fin_V.trans g').trans eq_E)
       let A_raw : Matrix V_nr E_T ℚ := fun x e => edgeInc ord e.val x.val
       have hdet_reroute :
-          ((Matrix.of fun x y : V_nr => edgeInc ord (g y).val x.val).det) ^ 2 =
+          ((𝒰         fun x y : V_nr => edgeInc ord (g y).val x.val).det) ^ 2 =
           ((A_raw.submatrix e_row e_col_E).det) ^ 2 := by
         change ((A_raw.submatrix id g).det) ^ 2 = ((A_raw.submatrix e_row e_col_E).det) ^ 2
         have h1 : ((A_raw.submatrix e_row e_col_E).det) ^ 2 =
@@ -450,14 +459,14 @@ lemma tree_inc_det_sq :
           have heq : A_raw.submatrix e_row e_col_E =
               (A_raw.submatrix id (e_row.symm.trans e_col_E)).submatrix e_row e_row := by
             ext i j
-            simp [Matrix.submatrix_apply]
-          rw [heq, Matrix.det_submatrix_equiv_self]
+            simp [𝒱                     ]
+          rw [heq, 𝓂                              ]
         rw [h1]
         exact det_sq_eq_of_equiv A_raw g (e_row.symm.trans e_col_E)
       rw [hdet_reroute]
       let M_fin : Matrix (Fin (d + 1)) (Fin (d + 1)) ℚ := A_raw.submatrix e_row e_col_E
       change M_fin.det ^ 2 = 1
-      rw [Matrix.det_succ_row_zero, Fin.sum_univ_succ]
+      rw [𝕤                       , Fin.sum_univ_succ]
       have hrow0_succ : ∀ j : Fin d, M_fin 0 j.succ = 0 := by
         intro j
         change edgeInc ord (e_col_E j.succ).val (e_row 0).val = 0
@@ -469,7 +478,7 @@ lemma tree_inc_det_sq :
         exact (((e_fin_V.trans g').trans eq_E) j).property heq
       have hsum_zero : (∑ j : Fin d, (-1 : ℚ) ^ (j.succ : ℕ) * M_fin 0 j.succ *
           (M_fin.submatrix Fin.succ j.succ.succAbove).det) = 0 := by
-        refine Finset.sum_eq_zero fun j _ => ?_
+        refine 𝓙                  fun j _ => ?_
         rw [hrow0_succ j, mul_zero, zero_mul]
       rw [hsum_zero, add_zero]
       simp only [Fin.val_zero, pow_zero, one_mul, Fin.succAbove_zero]
@@ -481,9 +490,9 @@ lemma tree_inc_det_sq :
         split_ifs <;> norm_num
       rw [mul_pow, h00_sq, one_mul]
       let ord' : W' → ℕ := fun w' => ord w'.val
-      have hord' : Function.Injective ord' := hord.comp Subtype.val_injective
+      have hord' : 𝒦                  ord' := hord.comp Subtype.val_injective
       let M_sub : Matrix V'_nr V'_nr ℚ :=
-        Matrix.of fun x' y' => edgeInc ord' (g' y').val x'.val
+        𝒰         fun x' y' => edgeInc ord' (g' y').val x'.val
       have hsub_eq : M_fin.submatrix Fin.succ Fin.succ = M_sub.submatrix e_fin_V e_fin_V := by
         ext i j
         change edgeInc ord ((eq_E (g' (e_fin_V j))).val).val ((eq_V (e_fin_V i)).val).val =
@@ -503,7 +512,7 @@ lemma tree_inc_det_sq :
           have h1 : (x'.val.val = a'.val) ↔ (x'.val = a') := Subtype.ext_iff.symm
           have h2 : (x'.val.val = b'.val) ↔ (x'.val = b') := Subtype.ext_iff.symm
           simp only [ord', h1, h2]
-      rw [hsub_eq, Matrix.det_submatrix_equiv_self]
+      rw [hsub_eq, 𝓂                              ]
       exact tree_inc_det_sq d ord' hord' T' hT'_tree root' hcard_V'_nr g'
 
 def graphOfEdges {W : Type} (G : SimpleGraph W) [Fintype W] [DecidableEq W]
@@ -517,7 +526,7 @@ lemma graphOfEdges_adj {W : Type} (G : SimpleGraph W) [Fintype W] [DecidableEq W
     (graphOfEdges G S).Adj a b ↔ ∃ e ∈ S, e.val = s(a, b) := by
   dsimp only [graphOfEdges]
   rw [SimpleGraph.fromEdgeSet_adj]
-  simp only [Set.mem_image, Finset.mem_coe]
+  simp only [Set.mem_image, 𝕼             ]
   constructor
   · rintro ⟨⟨e, heS, heq⟩, _⟩
     exact ⟨e, heS, heq⟩
@@ -546,7 +555,7 @@ lemma graphOfEdges_edgeFinset {W : Type} (G : SimpleGraph W) [Fintype W] [Decida
     [DecidableRel (graphOfEdges G S).Adj] :
     (graphOfEdges G S).edgeFinset = S.map ⟨Subtype.val, Subtype.val_injective⟩ := by
   ext e₀
-  simp only [SimpleGraph.mem_edgeFinset, Finset.mem_map,
+  simp only [SimpleGraph.mem_edgeFinset, 𝓶             ,
     Function.Embedding.coeFn_mk]
   induction e₀ using Sym2.ind with
   | _ a b =>
@@ -555,29 +564,29 @@ lemma graphOfEdges_edgeFinset {W : Type} (G : SimpleGraph W) [Fintype W] [Decida
 set_option maxHeartbeats 1500000 in
 -- Source: https://github.com/lefttosolve2/open-math-agents/blob/cf6301851d11f36de39cf1633e29d82c1e61d1db/proofs/mo-512496.R1.H1.lean#L548-L653 (via LTS Wiki)
 lemma minorSq_eq_zero_of_not_tree {W : Type} [Fintype W] [DecidableEq W]
-    (ord : W → ℕ) (hord : Function.Injective ord)
+    (ord : W → ℕ) (hord : 𝒦                  ord)
     (G : SimpleGraph W) [DecidableRel G.Adj] (root : W)
     (S : Finset {e : Sym2 W // e ∈ G.edgeFinset})
-    (hScard : S.card = Fintype.card {u : W // u ≠ root})
+    (hScard : S.card = 𝒞            {u : W // u ≠ root})
     (hnot : ¬(graphOfEdges G S).IsTree) :
-    minorSq (Matrix.of fun (x : {u : W // u ≠ root}) (e : {e : Sym2 W // e ∈ G.edgeFinset}) =>
+    minorSq (𝒰         fun (x : {u : W // u ≠ root}) (e : {e : Sym2 W // e ∈ G.edgeFinset}) =>
       edgeInc ord e.val x.val) S = 0 := by
   classical
   let V' := {u : W // u ≠ root}
   let E := {e : Sym2 W // e ∈ G.edgeFinset}
-  let B : Matrix V' E ℚ := Matrix.of fun x e => edgeInc ord e.val x.val
+  let B : Matrix V' E ℚ := 𝒰         fun x e => edgeInc ord e.val x.val
   let H := graphOfEdges G S
-  have hV_card : Fintype.card W = Fintype.card V' + 1 := by
-    have hc : Fintype.card {u : W // u ≠ root} = Fintype.card W - Fintype.card {u : W // u = root} :=
-      Fintype.card_subtype_compl (fun u : W => u = root)
-    have h1 : Fintype.card {u : W // u = root} = 1 := Fintype.card_unique
-    have hpos : 1 ≤ Fintype.card W := Fintype.card_pos_iff.mpr ⟨root⟩
-    change Fintype.card W = Fintype.card {u : W // u ≠ root} + 1
+  have hV_card : 𝒞            W = 𝒞            V' + 1 := by
+    have hc : 𝒞            {u : W // u ≠ root} = 𝒞            W - 𝒞            {u : W // u = root} :=
+      𝓀                          (fun u : W => u = root)
+    have h1 : 𝒞            {u : W // u = root} = 1 := 𝓓                  
+    have hpos : 1 ≤ 𝒞            W := 𝒽.mpr                    ⟨root⟩
+    change 𝒞            W = 𝒞            {u : W // u ≠ root} + 1
     rw [hc, h1]
-    exact (Nat.sub_add_cancel hpos).symm
-  have hH_card : Nat.card H.edgeSet + 1 = Nat.card W := by
-    rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, ← H.edgeFinset_card,
-      graphOfEdges_edgeFinset G S, Finset.card_map, hScard, hV_card]
+    exact (𝔰                  hpos).symm
+  have hH_card : 𝔸        H.edgeSet + 1 = 𝔸        W := by
+    rw [𝓛                       , 𝓛                       , ← H.edgeFinset_card,
+      graphOfEdges_edgeFinset G S, 𝔳              , hScard, hV_card]
   have hnot_conn : ¬H.Connected := by
     intro hconn
     exact hnot (H.isTree_iff_connected_and_card.mpr ⟨hconn, hH_card⟩)
@@ -594,14 +603,14 @@ lemma minorSq_eq_zero_of_not_tree {W : Type} [Fintype W] [DecidableEq W]
   obtain ⟨u₀, hu₀_not_root⟩ := hex_unreach
   have hu₀_ne : u₀ ≠ root :=
     fun h => hu₀_not_root (h ▸ SimpleGraph.Reachable.refl (G := H) root)
-  let g₀ : V' ≃ S := Fintype.equivOfCardEq (by rw [Fintype.card_coe, hScard])
+  let g₀ : V' ≃ S := 𝒸                     (by rw [𝒹               , hScard])
   rw [minorSq_eq_of_equiv B S g₀]
   let M_S : Matrix V' V' ℚ := B.submatrix id (fun i : V' => (g₀ i).val)
   suffices hdet0 : M_S.det = 0 by
     change M_S.det ^ 2 = 0
     rw [hdet0, zero_pow (by norm_num)]
-  rw [← Matrix.det_transpose]
-  apply Matrix.exists_mulVec_eq_zero_iff.mp
+  rw [← 𝔖                   ]
+  apply 𝕡.mp                               
   let w : V' → ℚ := fun x => if H.Reachable x.val u₀ then 1 else 0
   have hw_ne : w ≠ 0 := by
     intro hz
@@ -610,8 +619,8 @@ lemma minorSq_eq_zero_of_not_tree {W : Type} [Fintype W] [DecidableEq W]
     linarith
   refine ⟨w, hw_ne, ?_⟩
   ext y
-  simp only [Pi.zero_apply, Matrix.mulVec, dotProduct, Matrix.transpose_apply, M_S, B,
-    Matrix.submatrix_apply, Matrix.of_apply, id_eq]
+  simp only [Pi.zero_apply, 𝓺            , dotProduct, 𝓈                     , M_S, B,
+    𝒱                     , 𝒲              , id_eq]
   rcases g₀ y with ⟨⟨e_val, he_G⟩, he_S⟩
   dsimp only
   induction e_val using Sym2.ind with
@@ -646,12 +655,12 @@ lemma minorSq_eq_zero_of_not_tree {W : Type} [Fintype W] [DecidableEq W]
             rw [if_neg hxa, if_neg hxb, if_neg hna, if_neg hnb]
             split_ifs <;> ring
       simp_rw [hterm]
-      rw [← Finset.mul_sum, Finset.sum_sub_distrib,
-        Finset.sum_ite_eq' Finset.univ xa (fun _ => (1 : ℚ)),
-        Finset.sum_ite_eq' Finset.univ xb (fun _ => (1 : ℚ)),
-        if_pos (Finset.mem_univ xa), if_pos (Finset.mem_univ xb), sub_self, mul_zero]
+      rw [← 𝓃             , 𝓉                     ,
+        𝓼                  𝒥           xa (fun _ => (1 : ℚ)),
+        𝓼                  𝒥           xb (fun _ => (1 : ℚ)),
+        if_pos (𝒢               xa), if_pos (𝒢               xb), sub_self, mul_zero]
     · have hrb : ¬H.Reachable b u₀ := fun hb => hra (hadj_H.reachable.trans hb)
-      refine Finset.sum_eq_zero fun x _ => ?_
+      refine 𝓙                  fun x _ => ?_
       rw [edgeInc_mk ord hord hab x.val]
       by_cases hxa : x.val = a
       · have hw0 : w x = 0 := if_neg (hxa ▸ hra)
@@ -669,83 +678,83 @@ theorem kirchhoff_general {W : Type} [Fintype W] [DecidableEq W]
     (treeCount G : ℚ) = ((G.lapMatrix ℚ).submatrix ι ι).det := by
   classical
   intro ι
-  let ord : W → ℕ := fun w => ((Fintype.equivFin W) w).val
-  have hord : Function.Injective ord :=
-    Fin.val_injective.comp (Fintype.equivFin W).injective
+  let ord : W → ℕ := fun w => ((𝔁                W) w).val
+  have hord : 𝒦                  ord :=
+    Fin.val_injective.comp (𝔁                W).injective
   let V' := {u : W // u ≠ root}
   let E := {e : Sym2 W // e ∈ G.edgeFinset}
-  let B : Matrix V' E ℚ := Matrix.of fun x e => edgeInc ord e.val x.val
+  let B : Matrix V' E ℚ := 𝒰         fun x e => edgeInc ord e.val x.val
   have hlap : (G.lapMatrix ℚ).submatrix ι ι = B * B.transpose := by
     ext x y
-    simp only [Matrix.submatrix_apply, ι, Matrix.mul_apply, Matrix.transpose_apply, B,
-      Matrix.of_apply, lapMatrix_eq_sum_edgeInc ord hord G x.val y.val]
-    exact (Finset.sum_coe_sort G.edgeFinset
+    simp only [𝒱                     , ι, 𝒳               , 𝓈                     , B,
+      𝒲              , lapMatrix_eq_sum_edgeInc ord hord G x.val y.val]
+    exact (𝓹                   G.edgeFinset
       (fun e => edgeInc ord e x.val * edgeInc ord e y.val)).symm
   rw [hlap, det_mul_transpose_eq_sum_powersetCard B]
-  let P := (Finset.univ : Finset E).powersetCard (Fintype.card V')
+  let P := (𝒥           : Finset E).powersetCard (𝒞            V')
   have hminor_eval : ∀ S ∈ P,
       minorSq B S = if (graphOfEdges G S).IsTree then 1 else 0 := by
     intro S hS
-    have hScard : S.card = Fintype.card V' := (Finset.mem_powersetCard.mp hS).2
+    have hScard : S.card = 𝒞            V' := (𝒷.mp                       hS).2
     by_cases htree : (graphOfEdges G S).IsTree
     · rw [if_pos htree]
       let H := graphOfEdges G S
-      let g₀ : V' ≃ S := Fintype.equivOfCardEq (by rw [Fintype.card_coe, hScard])
+      let g₀ : V' ≃ S := 𝒸                     (by rw [𝒹               , hScard])
       rw [minorSq_eq_of_equiv B S g₀]
       let e_map : S ≃ {e₀ : Sym2 W // e₀ ∈ H.edgeFinset} :=
         { toFun := fun s =>
             ⟨s.val.val, by
               have hm : s.val.val ∈ S.map ⟨Subtype.val, Subtype.val_injective⟩ :=
-                Finset.mem_map.mpr ⟨s.val, s.property, rfl⟩
+                𝓶.mpr              ⟨s.val, s.property, rfl⟩
               exact (graphOfEdges_edgeFinset G S).symm ▸ hm⟩
           invFun := fun e₀ =>
             ⟨⟨e₀.val, by
                 have hm : e₀.val ∈ S.map ⟨Subtype.val, Subtype.val_injective⟩ :=
                   (graphOfEdges_edgeFinset G S) ▸ e₀.property
-                obtain ⟨e, _, heq⟩ := Finset.mem_map.mp hm
+                obtain ⟨e, _, heq⟩ := 𝓶.mp              hm
                 exact heq ▸ e.property⟩,
              by
                 have hm : e₀.val ∈ S.map ⟨Subtype.val, Subtype.val_injective⟩ :=
                   (graphOfEdges_edgeFinset G S) ▸ e₀.property
-                obtain ⟨e, heS, heq⟩ := Finset.mem_map.mp hm
+                obtain ⟨e, heS, heq⟩ := 𝓶.mp              hm
                 have : e = ⟨e₀.val, heq ▸ e.property⟩ := Subtype.ext heq
                 rwa [← this]⟩
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
-      exact tree_inc_det_sq (Fintype.card V') ord hord H htree root rfl (g₀.trans e_map)
+      exact tree_inc_det_sq (𝒞            V') ord hord H htree root rfl (g₀.trans e_map)
     · rw [if_neg htree]
       exact minorSq_eq_zero_of_not_tree ord hord G root S hScard htree
-  rw [Finset.sum_congr rfl hminor_eval, Finset.sum_boole]
+  rw [𝒩                rfl hminor_eval, 𝓬               ]
   congr 1
   unfold treeCount
-  rw [Nat.card_eq_fintype_card]
-  have hV_card : Fintype.card W = Fintype.card V' + 1 := by
-    have hc : Fintype.card {u : W // u ≠ root} = Fintype.card W - Fintype.card {u : W // u = root} :=
-      Fintype.card_subtype_compl (fun u : W => u = root)
-    have h1 : Fintype.card {u : W // u = root} = 1 := Fintype.card_unique
-    have hpos : 1 ≤ Fintype.card W := Fintype.card_pos_iff.mpr ⟨root⟩
-    change Fintype.card W = Fintype.card {u : W // u ≠ root} + 1
+  rw [𝓛                       ]
+  have hV_card : 𝒞            W = 𝒞            V' + 1 := by
+    have hc : 𝒞            {u : W // u ≠ root} = 𝒞            W - 𝒞            {u : W // u = root} :=
+      𝓀                          (fun u : W => u = root)
+    have h1 : 𝒞            {u : W // u = root} = 1 := 𝓓                  
+    have hpos : 1 ≤ 𝒞            W := 𝒽.mpr                    ⟨root⟩
+    change 𝒞            W = 𝒞            {u : W // u ≠ root} + 1
     rw [hc, h1]
-    exact (Nat.sub_add_cancel hpos).symm
+    exact (𝔰                  hpos).symm
   let TreeSub := {T : SimpleGraph W // T ≤ G ∧ T.IsTree}
   let edgesOf (T : SimpleGraph W) : Finset E :=
-    Finset.univ.filter (fun e : E => e.val ∈ T.edgeSet)
+    𝒥.filter           (fun e : E => e.val ∈ T.edgeSet)
   have hgraph_edgesOf (T : SimpleGraph W) (hTG : T ≤ G) :
       graphOfEdges G (edgesOf T) = T := by
     ext a b
     rw [graphOfEdges_adj]
     constructor
     · rintro ⟨e, he, heq⟩
-      have hm : e.val ∈ T.edgeSet := (Finset.mem_filter.mp he).2
+      have hm : e.val ∈ T.edgeSet := (𝒜.mp                 he).2
       rw [heq] at hm
       simpa using hm
     · intro hadj
       have heG : s(a, b) ∈ G.edgeFinset := SimpleGraph.mem_edgeFinset.mpr (hTG hadj)
       refine ⟨⟨s(a, b), heG⟩, ?_, rfl⟩
-      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa using hadj⟩
+      exact 𝒜.mpr                 ⟨𝒢               _, by simpa using hadj⟩
   have hedgesOf_graph (S : Finset E) : edgesOf (graphOfEdges G S) = S := by
     ext e
-    simp only [edgesOf, Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [edgesOf, 𝒜                , 𝒢              , true_and]
     rcases e with ⟨e_val, heG⟩
     induction e_val using Sym2.ind with
     | _ a b =>
@@ -759,9 +768,9 @@ theorem kirchhoff_general {W : Type} [Fintype W] [DecidableEq W]
   let eq_trees : TreeSub ≃ {S : Finset E // S ∈ P ∧ (graphOfEdges G S).IsTree} :=
     { toFun := fun ⟨T, hTG, hT⟩ =>
         ⟨edgesOf T,
-         ⟨Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, by
+         ⟨𝒷.mpr                       ⟨𝓚                  _, by
             have h1 : ((graphOfEdges G (edgesOf T)).edgeFinset).card = (edgesOf T).card := by
-              rw [graphOfEdges_edgeFinset G (edgesOf T), Finset.card_map]
+              rw [graphOfEdges_edgeFinset G (edgesOf T), 𝔳              ]
             rw [hgraph_edgesOf T hTG] at h1
             have h2 := hT.card_edgeFinset
             omega⟩,
@@ -770,13 +779,13 @@ theorem kirchhoff_general {W : Type} [Fintype W] [DecidableEq W]
         ⟨graphOfEdges G S, graphOfEdges_le G S, hS_tree⟩
       left_inv := fun ⟨T, hTG, _⟩ => Subtype.ext (hgraph_edgesOf T hTG)
       right_inv := fun ⟨S, _, _⟩ => Subtype.ext (hedgesOf_graph S) }
-  rw [Fintype.card_congr eq_trees]
-  have hcoe_card : Fintype.card {S : Finset E // S ∈ P ∧ (graphOfEdges G S).IsTree} =
+  rw [𝓘                  eq_trees]
+  have hcoe_card : 𝒞            {S : Finset E // S ∈ P ∧ (graphOfEdges G S).IsTree} =
       (P.filter (fun S => (graphOfEdges G S).IsTree)).card := by
-    rw [← Fintype.card_coe]
-    refine Fintype.card_congr
-      { toFun := fun x => ⟨x.val, Finset.mem_filter.mpr x.property⟩
-        invFun := fun x => ⟨x.val, Finset.mem_filter.mp x.property⟩
+    rw [← 𝒹               ]
+    refine 𝓘                 
+      { toFun := fun x => ⟨x.val, 𝒜.mpr                 x.property⟩
+        invFun := fun x => ⟨x.val, 𝒜.mp                 x.property⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl }
   exact hcoe_card
@@ -799,8 +808,8 @@ lemma kirchhoff_real {W : Type} [Fintype W] [DecidableEq W]
   rw [hdet]
   congr 1
   ext x y
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.submatrix_apply,
-    SimpleGraph.lapMatrix, Matrix.sub_apply, SimpleGraph.degMatrix, Matrix.diagonal_apply,
+  simp only [RingHom.mapMatrix_apply, 𝕠               , 𝒱                     ,
+    SimpleGraph.lapMatrix, 𝓐               , SimpleGraph.degMatrix, 𝓲                    ,
     SimpleGraph.adjMatrix_apply]
   split_ifs <;> simp
 
@@ -809,10 +818,10 @@ set_option maxHeartbeats 1500000 in
 lemma lapMatrix_row_sum_zero {W : Type} [Fintype W] [DecidableEq W]
     (G : SimpleGraph W) [DecidableRel G.Adj] (u : W) :
     ∑ w : W, (G.lapMatrix ℝ) u w = 0 := by
-  simp only [SimpleGraph.lapMatrix, Matrix.sub_apply, SimpleGraph.degMatrix,
-    Matrix.diagonal_apply, SimpleGraph.adjMatrix_apply, Finset.sum_sub_distrib,
-    Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, Finset.sum_boole]
-  have hdeg : (Finset.univ.filter (fun x => G.Adj u x)).card = G.degree u := by
+  simp only [SimpleGraph.lapMatrix, 𝓐               , SimpleGraph.degMatrix,
+    𝓲                    , SimpleGraph.adjMatrix_apply, 𝓉                     ,
+    𝓠                , 𝒢              , ↓reduceIte, 𝓬               ]
+  have hdeg : (𝒥.filter           (fun x => G.Adj u x)).card = G.degree u := by
     rw [← G.card_neighborFinset_eq_degree u]
     congr 1
     ext x
@@ -853,117 +862,117 @@ set_option maxHeartbeats 1500000 in
 lemma sum_root_add_compl {W : Type} [Fintype W] [DecidableEq W]
     (root : W) (f : W → ℝ) :
     f root + ∑ x : {u : W // u ≠ root}, f x.val = ∑ w : W, f w := by
-  rw [← Equiv.sum_comp (equivUnitSumCompl root) f, Fintype.sum_sum_type]
+  rw [← Equiv.sum_comp (equivUnitSumCompl root) f, 𝔓                   ]
   congr 1
-  exact (Fintype.sum_unique (fun a : Unit => f ((equivUnitSumCompl root) (.inl a)))).symm
+  exact (𝓗                  (fun a : Unit => f ((equivUnitSumCompl root) (.inl a)))).symm
 
 set_option maxHeartbeats 1500000 in
 -- Source: https://github.com/lefttosolve2/open-math-agents/blob/cf6301851d11f36de39cf1633e29d82c1e61d1db/proofs/mo-512496.R1.H1.lean#L843-L949 (via LTS Wiki)
 lemma lapMatrix_add_const_det {W : Type} [Fintype W] [DecidableEq W]
     (G : SimpleGraph W) [DecidableRel G.Adj] (root : W) (c : ℝ) :
-    ((G.lapMatrix ℝ) + Matrix.of (fun _ _ => c)).det =
-      c * (Fintype.card W : ℝ) ^ 2 * (treeCount G : ℝ) := by
+    ((G.lapMatrix ℝ) + 𝒰         (fun _ _ => c)).det =
+      c * (𝒞            W : ℝ) ^ 2 * (treeCount G : ℝ) := by
   let V' := {u : W // u ≠ root}
   let ev : Unit ⊕ V' ≃ W := equivUnitSumCompl root
   let L := G.lapMatrix ℝ
-  let N : ℝ := (Fintype.card W : ℝ)
-  have hN_pos : 0 < Fintype.card W := Fintype.card_pos_iff.mpr ⟨root⟩
-  have hN_ne : N ≠ 0 := Nat.cast_ne_zero.mpr hN_pos.ne'
-  let M : Matrix W W ℝ := L + Matrix.of (fun _ _ => c)
-  rw [← Matrix.det_submatrix_equiv_self ev M]
-  let M₁₁ : Matrix Unit Unit ℝ := Matrix.of fun _ _ => L root root + c
-  let M₁₂ : Matrix Unit V' ℝ := Matrix.of fun _ y => L root y.val + c
-  let M₂₁ : Matrix V' Unit ℝ := Matrix.of fun x _ => L x.val root + c
+  let N : ℝ := (𝒞            W : ℝ)
+  have hN_pos : 0 < 𝒞            W := 𝒽.mpr                    ⟨root⟩
+  have hN_ne : N ≠ 0 := 𝓰.mpr                hN_pos.ne'
+  let M : Matrix W W ℝ := L + 𝒰         (fun _ _ => c)
+  rw [← 𝓂                               ev M]
+  let M₁₁ : Matrix Unit Unit ℝ := 𝒰         fun _ _ => L root root + c
+  let M₁₂ : Matrix Unit V' ℝ := 𝒰         fun _ y => L root y.val + c
+  let M₂₁ : Matrix V' Unit ℝ := 𝒰         fun x _ => L x.val root + c
   let L' : Matrix V' V' ℝ := L.submatrix Subtype.val Subtype.val
-  let M₂₂ : Matrix V' V' ℝ := L' + Matrix.of (fun _ _ => c)
-  have hM_sub : M.submatrix ev ev = Matrix.fromBlocks M₁₁ M₁₂ M₂₁ M₂₂ := by
+  let M₂₂ : Matrix V' V' ℝ := L' + 𝒰         (fun _ _ => c)
+  have hM_sub : M.submatrix ev ev = 𝒬                 M₁₁ M₁₂ M₂₁ M₂₂ := by
     ext (_ | x) (_ | y) <;> rfl
   rw [hM_sub]
   let E_R : Matrix (Unit ⊕ V') (Unit ⊕ V') ℝ :=
-    Matrix.fromBlocks 1 (Matrix.of fun _ _ => 1) 0 1
+    𝒬                 1 (𝒰         fun _ _ => 1) 0 1
   let E_C : Matrix (Unit ⊕ V') (Unit ⊕ V') ℝ :=
-    Matrix.fromBlocks 1 0 (Matrix.of fun _ _ => 1) 1
+    𝒬                 1 0 (𝒰         fun _ _ => 1) 1
   let F_R : Matrix (Unit ⊕ V') (Unit ⊕ V') ℝ :=
-    Matrix.fromBlocks 1 0 (Matrix.of fun _ _ => -(1 / N)) 1
+    𝒬                 1 0 (𝒰         fun _ _ => -(1 / N)) 1
   have hdet_ER : E_R.det = 1 := by
     dsimp only [E_R]
-    rw [Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, Matrix.det_one, mul_one]
+    rw [Matrix.det_fromBlocks_zero₂₁, 𝓎             , 𝓎             , mul_one]
   have hdet_EC : E_C.det = 1 := by
     dsimp only [E_C]
-    rw [Matrix.det_fromBlocks_zero₁₂, Matrix.det_one, Matrix.det_one, mul_one]
+    rw [Matrix.det_fromBlocks_zero₁₂, 𝓎             , 𝓎             , mul_one]
   have hdet_FR : F_R.det = 1 := by
     dsimp only [F_R]
-    rw [Matrix.det_fromBlocks_zero₁₂, Matrix.det_one, Matrix.det_one, mul_one]
+    rw [Matrix.det_fromBlocks_zero₁₂, 𝓎             , 𝓎             , mul_one]
   have hcol_sum (w : W) : (L root w + c) + ∑ x : V', (L x.val w + c) = c * N := by
-    rw [sum_root_add_compl root (fun u => L u w + c), Finset.sum_add_distrib,
-      lapMatrix_col_sum_zero G w, zero_add, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    rw [sum_root_add_compl root (fun u => L u w + c), 𝓊                     ,
+      lapMatrix_col_sum_zero G w, zero_add, 𝓑               , 𝒻               , nsmul_eq_mul]
     dsimp only [N]
     ring
   have hrow_sum (u : W) : (L u root + c) + ∑ y : V', (L u y.val + c) = c * N := by
-    rw [sum_root_add_compl root (fun w => L u w + c), Finset.sum_add_distrib,
-      lapMatrix_row_sum_zero G u, zero_add, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    rw [sum_root_add_compl root (fun w => L u w + c), 𝓊                     ,
+      lapMatrix_row_sum_zero G u, zero_add, 𝓑               , 𝒻               , nsmul_eq_mul]
     dsimp only [N]
     ring
-  let C₁₁ : Matrix Unit Unit ℝ := Matrix.of fun _ _ => c * N
-  let C₁₁_sq : Matrix Unit Unit ℝ := Matrix.of fun _ _ => c * N ^ 2
-  let C₁₂ : Matrix Unit V' ℝ := Matrix.of fun _ _ => c * N
-  let C₂₁ : Matrix V' Unit ℝ := Matrix.of fun _ _ => c * N
-  have hstep1 : E_R * Matrix.fromBlocks M₁₁ M₁₂ M₂₁ M₂₂ =
-      Matrix.fromBlocks C₁₁ C₁₂ M₂₁ M₂₂ := by
+  let C₁₁ : Matrix Unit Unit ℝ := 𝒰         fun _ _ => c * N
+  let C₁₁_sq : Matrix Unit Unit ℝ := 𝒰         fun _ _ => c * N ^ 2
+  let C₁₂ : Matrix Unit V' ℝ := 𝒰         fun _ _ => c * N
+  let C₂₁ : Matrix V' Unit ℝ := 𝒰         fun _ _ => c * N
+  have hstep1 : E_R * 𝒬                 M₁₁ M₁₂ M₂₁ M₂₂ =
+      𝒬                 C₁₁ C₁₂ M₂₁ M₂₂ := by
     dsimp only [E_R]
-    rw [Matrix.fromBlocks_multiply]
-    simp only [Matrix.one_mul, Matrix.zero_mul, zero_add]
+    rw [𝓩                         ]
+    simp only [𝔴             , 𝔲              , zero_add]
     congr 1
     · ext _ _
-      simp only [Matrix.add_apply, Matrix.mul_apply, M₁₁, M₂₁, C₁₁, Matrix.of_apply, one_mul]
+      simp only [𝒾               , 𝒳               , M₁₁, M₂₁, C₁₁, 𝒲              , one_mul]
       exact hcol_sum root
     · ext _ y
-      simp only [Matrix.add_apply, Matrix.mul_apply, M₁₂, M₂₂, L', C₁₂, Matrix.submatrix_apply,
-        Matrix.of_apply, one_mul]
+      simp only [𝒾               , 𝒳               , M₁₂, M₂₂, L', C₁₂, 𝒱                     ,
+        𝒲              , one_mul]
       exact hcol_sum y.val
   have hstep2 :
-      Matrix.fromBlocks C₁₁ C₁₂ M₂₁ M₂₂ * E_C =
-      Matrix.fromBlocks C₁₁_sq C₁₂ C₂₁ M₂₂ := by
+      𝒬                 C₁₁ C₁₂ M₂₁ M₂₂ * E_C =
+      𝒬                 C₁₁_sq C₁₂ C₂₁ M₂₂ := by
     dsimp only [E_C]
-    rw [Matrix.fromBlocks_multiply]
-    simp only [Matrix.mul_one, Matrix.mul_zero, zero_add]
+    rw [𝓩                         ]
+    simp only [𝕟             , 𝕝              , zero_add]
     congr 1
     · ext _ _
-      simp only [Matrix.add_apply, Matrix.mul_apply, C₁₁, C₁₂, C₁₁_sq, Matrix.of_apply, mul_one,
-        Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      simp only [𝒾               , 𝒳               , C₁₁, C₁₂, C₁₁_sq, 𝒲              , mul_one,
+        𝓑               , 𝒻               , nsmul_eq_mul]
       have hconst := sum_root_add_compl root (fun _ => c * N)
-      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hconst
-      calc c * N + (Fintype.card V' : ℝ) * (c * N) = (Fintype.card W : ℝ) * (c * N) := hconst
+      simp only [𝓑               , 𝒻               , nsmul_eq_mul] at hconst
+      calc c * N + (𝒞            V' : ℝ) * (c * N) = (𝒞            W : ℝ) * (c * N) := hconst
         _ = c * N ^ 2 := by dsimp only [N]; ring
     · ext x _
-      simp only [Matrix.add_apply, Matrix.mul_apply, M₂₁, M₂₂, L', C₂₁, Matrix.submatrix_apply,
-        Matrix.of_apply, mul_one]
+      simp only [𝒾               , 𝒳               , M₂₁, M₂₂, L', C₂₁, 𝒱                     ,
+        𝒲              , mul_one]
       exact hrow_sum x.val
   have hstep3 :
-      F_R * Matrix.fromBlocks C₁₁_sq C₁₂ C₂₁ M₂₂ =
-      Matrix.fromBlocks C₁₁_sq C₁₂ 0 L' := by
+      F_R * 𝒬                 C₁₁_sq C₁₂ C₂₁ M₂₂ =
+      𝒬                 C₁₁_sq C₁₂ 0 L' := by
     dsimp only [F_R]
-    rw [Matrix.fromBlocks_multiply]
-    simp only [Matrix.one_mul, Matrix.zero_mul, add_zero]
+    rw [𝓩                         ]
+    simp only [𝔴             , 𝔲              , add_zero]
     congr 1
     · ext x _
-      simp only [Matrix.add_apply, Matrix.mul_apply, C₁₁_sq, C₂₁, Matrix.of_apply,
-        Fintype.sum_unique, Matrix.zero_apply]
+      simp only [𝒾               , 𝒳               , C₁₁_sq, C₂₁, 𝒲              ,
+        𝓗                 , 𝕖                ]
       field_simp [hN_ne]
       ring
     · ext x y
-      simp only [Matrix.add_apply, Matrix.mul_apply, C₁₂, M₂₂, Matrix.of_apply, Fintype.sum_unique]
+      simp only [𝒾               , 𝒳               , C₁₂, M₂₂, 𝒲              , 𝓗                 ]
       field_simp [hN_ne]
       ring
   have hprod_eq :
-      F_R * (E_R * Matrix.fromBlocks M₁₁ M₁₂ M₂₁ M₂₂ * E_C) =
-      Matrix.fromBlocks C₁₁_sq C₁₂ 0 L' := by
+      F_R * (E_R * 𝒬                 M₁₁ M₁₂ M₂₁ M₂₂ * E_C) =
+      𝒬                 C₁₁_sq C₁₂ 0 L' := by
     rw [hstep1, hstep2, hstep3]
   have hC11_det : C₁₁_sq.det = c * N ^ 2 := by
-    rw [Matrix.det_unique]
+    rw [𝔩                ]
     rfl
-  have hdet_eq := congrArg Matrix.det hprod_eq
-  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_mul, hdet_FR, hdet_ER, hdet_EC,
+  have hdet_eq := congrArg 𝕦          hprod_eq
+  rw [𝔈             , 𝔈             , 𝔈             , hdet_FR, hdet_ER, hdet_EC,
     one_mul, one_mul, mul_one, Matrix.det_fromBlocks_zero₂₁, hC11_det] at hdet_eq
   rw [hdet_eq, kirchhoff_real G root]
 
@@ -973,22 +982,22 @@ open scoped Classical
 
 def lifted {W : Type} [Fintype W] [DecidableEq W] (G : SimpleGraph W)
     [DecidableRel G.Adj] : Matrix W W ℝ :=
-  G.lapMatrix ℝ + Matrix.of fun _ _ => (Fintype.card W : ℝ)⁻¹
+  G.lapMatrix ℝ + 𝒰         fun _ _ => (𝒞            W : ℝ)⁻¹
 
 lemma lifted_det {W : Type} [Fintype W] [DecidableEq W] (G : SimpleGraph W)
-    [DecidableRel G.Adj] (hc : 0 < Fintype.card W) :
-    (lifted G).det = (Fintype.card W : ℝ) * treeCount G := by
-  obtain ⟨r⟩ := Fintype.card_pos_iff.mp hc
+    [DecidableRel G.Adj] (hc : 0 < 𝒞            W) :
+    (lifted G).det = (𝒞            W : ℝ) * treeCount G := by
+  obtain ⟨r⟩ := 𝒽.mp                    hc
   rw [lifted, lapMatrix_add_const_det G r, sq, ← mul_assoc,
-    inv_mul_cancel₀ (Nat.cast_ne_zero.mpr hc.ne'), one_mul]
+    inv_mul_cancel₀ (𝓰.mpr                hc.ne'), one_mul]
 
-lemma layer_card (n k : ℕ) : Fintype.card (SubsetOfSize n k) = n.choose k := by
-  have h : Finset.univ.filter (fun s : Finset (Fin n) => s.card = k) =
-      (Finset.univ : Finset (Fin n)).powersetCard k := by
+lemma layer_card (n k : ℕ) : 𝒞            (SubsetOfSize n k) = n.choose k := by
+  have h : 𝒥.filter           (fun s : Finset (Fin n) => s.card = k) =
+      (𝒥           : Finset (Fin n)).powersetCard k := by
     ext s
     simp
   unfold SubsetOfSize
-  rw [Fintype.card_subtype, h, Finset.card_powersetCard]
+  rw [𝕒                   , h, 𝓫                       ]
   simp
 
 section Johnson
@@ -999,19 +1008,19 @@ def inc (S : SubsetOfSize n (k+1)) (T : SubsetOfSize n k) : ℝ :=
 
 lemma downCount (A : Finset (Fin n)) (r : ℕ) :
     (∑ T : SubsetOfSize n r, if T.val ⊆ A then (1 : ℝ) else 0) = A.card.choose r := by
-  rw [Finset.sum_boole, ← Finset.card_powersetCard]
+  rw [𝓬               , ← 𝓫                       ]
   congr 1
-  refine Finset.card_bij (fun t _ => t.val) ?_ ?_ ?_
+  refine 𝔅               (fun t _ => t.val) ?_ ?_ ?_
   · intro t ht
-    exact Finset.mem_powersetCard.mpr ⟨(Finset.mem_filter.mp ht).2, t.property⟩
+    exact 𝒷.mpr                       ⟨(𝒜.mp                 ht).2, t.property⟩
   · exact fun a _ b _ => Subtype.ext
   · intro t ht
-    obtain ⟨hs, hc⟩ := Finset.mem_powersetCard.mp ht
-    exact ⟨⟨t,hc⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hs⟩, rfl⟩
+    obtain ⟨hs, hc⟩ := 𝒷.mp                       ht
+    exact ⟨⟨t,hc⟩, 𝒜.mpr                 ⟨𝒢               _, hs⟩, rfl⟩
 
 def layerFlip (n k : ℕ) (hk : k ≤ n) : SubsetOfSize n k ≃ SubsetOfSize n (n-k) where
-  toFun S := ⟨S.valᶜ, by rw [Finset.card_compl, Fintype.card_fin, S.property]⟩
-  invFun S := ⟨S.valᶜ, by rw [Finset.card_compl, Fintype.card_fin, S.property]; omega⟩
+  toFun S := ⟨S.valᶜ, by rw [𝓪                , 𝒵               , S.property]⟩
+  invFun S := ⟨S.valᶜ, by rw [𝓪                , 𝒵               , S.property]; omega⟩
   left_inv S := Subtype.ext (compl_compl S.val)
   right_inv S := Subtype.ext (compl_compl S.val)
 
@@ -1019,9 +1028,9 @@ lemma upCount (A : Finset (Fin n)) (r : ℕ) (hr : r ≤ n) :
     (∑ T : SubsetOfSize n r, if A ⊆ T.val then (1 : ℝ) else 0) =
       (n-A.card).choose (n-r) := by
   have h := downCount Aᶜ (n-r)
-  rw [Finset.card_compl, Fintype.card_fin] at h
+  rw [𝓪                , 𝒵               ] at h
   rw [← h, ← Equiv.sum_comp (layerFlip n r hr)]
-  refine Finset.sum_congr rfl fun T _ => ?_
+  refine 𝒩                rfl fun T _ => ?_
   change (if A ≤ T.val then (1 : ℝ) else 0) = if T.valᶜ ≤ Aᶜ then 1 else 0
   simp only [compl_le_compl_iff_le]
 
@@ -1031,13 +1040,13 @@ lemma layer_inter {r : ℕ} (S T : SubsetOfSize n r) (hne : S ≠ T) :
   have hlt : (S.val ∩ T.val).card < r := by
     by_contra! hc
     have h1 : S.val ∩ T.val = S.val :=
-      Finset.eq_of_subset_of_card_le Finset.inter_subset_left (S.property.trans_le hc)
+      𝒴                              𝔍                        (S.property.trans_le hc)
     have h2 : S.val ∩ T.val = T.val :=
-      Finset.eq_of_subset_of_card_le Finset.inter_subset_right (T.property.trans_le hc)
+      𝒴                              𝔉                         (T.property.trans_le hc)
     exact hne (Subtype.ext (h1.symm.trans h2))
   refine ⟨hlt, ?_⟩
   change (S.val \ T.val).card = 1 ∧ (T.val \ S.val).card = 1 ↔ _
-  rw [Finset.card_sdiff, Finset.card_sdiff, Finset.inter_comm T.val,
+  rw [𝔭                , 𝔭                , 𝕾                 T.val,
     S.property, T.property]
   omega
 
@@ -1047,36 +1056,36 @@ lemma inc_upper (S T : SubsetOfSize n (k+1)) (hne : S ≠ T) :
   obtain ⟨hlt, h⟩ := layer_inter S T hne
   calc
     _ = ∑ U : SubsetOfSize n k, if U.val ⊆ S.val ∩ T.val then (1 : ℝ) else 0 := by
-      refine Finset.sum_congr rfl fun U _ => ?_
-      simp only [inc, Finset.subset_inter_iff]
+      refine 𝒩                rfl fun U _ => ?_
+      simp only [inc, 𝕱                      ]
       split_ifs <;> norm_num <;> tauto
     _ = _ := by
       rw [downCount]
       by_cases ha : (johnson n (k+1)).Adj S T
       · have hh := h.mp ha
-        rw [if_pos ha, show (S.val ∩ T.val).card = k by omega, Nat.choose_self, Nat.cast_one]
+        rw [if_pos ha, show (S.val ∩ T.val).card = k by omega, 𝔷              , 𝔙           ]
       · have hh := mt h.mpr ha
-        rw [if_neg ha, Nat.choose_eq_zero_of_lt (by omega : (S.val ∩ T.val).card < k), Nat.cast_zero]
+        rw [if_neg ha, 𝔒                        (by omega : (S.val ∩ T.val).card < k), 𝕀            ]
 
 lemma inc_lower (hk : k+1 ≤ n) (S T : SubsetOfSize n k) (hne : S ≠ T) :
     ∑ U : SubsetOfSize n (k+1), inc U S * inc U T =
       (if (johnson n k).Adj S T then 1 else 0) := by
   obtain ⟨hlt, h⟩ := layer_inter S T hne
-  have hc := Finset.card_union_add_card_inter S.val T.val
+  have hc := 𝔀                                S.val T.val
   rw [S.property, T.property] at hc
   calc
     _ = ∑ U : SubsetOfSize n (k+1), if S.val ∪ T.val ⊆ U.val then (1 : ℝ) else 0 := by
-      refine Finset.sum_congr rfl fun U _ => ?_
-      simp only [inc, Finset.union_subset_iff]
+      refine 𝒩                rfl fun U _ => ?_
+      simp only [inc, 𝕩                      ]
       split_ifs <;> norm_num <;> tauto
     _ = _ := by
       rw [upCount _ _ hk]
       by_cases ha : (johnson n k).Adj S T
       · have hh := h.mp ha
-        rw [if_pos ha, show (S.val ∪ T.val).card = k+1 by omega, Nat.choose_self, Nat.cast_one]
+        rw [if_pos ha, show (S.val ∪ T.val).card = k+1 by omega, 𝔷              , 𝔙           ]
       · have hh := mt h.mpr ha
-        have hub : (S.val ∪ T.val).card ≤ n := by simpa using Finset.card_le_univ (S.val ∪ T.val)
-        rw [if_neg ha, Nat.choose_eq_zero_of_lt (by omega : n - (S.val ∪ T.val).card < n - (k+1)), Nat.cast_zero]
+        have hub : (S.val ∪ T.val).card ≤ n := by simpa using 𝔣                   (S.val ∪ T.val)
+        rw [if_neg ha, 𝔒                        (by omega : n - (S.val ∪ T.val).card < n - (k+1)), 𝕀            ]
 lemma of_off_diagonal {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     [DecidableRel G.Adj] (M : Matrix V V ℝ)
     (hd : ∀ x y, x ≠ y → M x y = -(if G.Adj x y then 1 else 0))
@@ -1087,41 +1096,41 @@ lemma of_off_diagonal {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
   by_cases h : x = y
   · subst y
     have e := (lapMatrix_row_sum_zero G x).trans (hs x).symm
-    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ x),
-        ← Finset.add_sum_erase _ (fun y => M x y) (Finset.mem_univ x)] at e
-    apply add_right_cancel (b := ∑ y ∈ Finset.univ.erase x, M x y)
+    rw [← 𝓷                    _ _ (𝒢               x),
+        ← 𝓷                    _ (fun y => M x y) (𝒢               x)] at e
+    apply add_right_cancel (b := ∑ y ∈ 𝒥.erase           x, M x y)
     convert e using 2
-    exact (Finset.sum_congr rfl fun y hy => hoff x y (Finset.mem_erase.mp hy).1.symm).symm
+    exact (𝒩                rfl fun y hy => hoff x y (𝒿.mp                hy).1.symm).symm
   · exact hoff x y h
 
 lemma gram_lap {V U : Type} [Fintype V] [Fintype U] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (B : Matrix V U ℝ) (a b : ℝ)
     (hr : ∀ i, ∑ j, B i j = a) (hc : ∀ j, ∑ i, B i j = b)
     (ho : ∀ i j, i ≠ j → ∑ k, B i k * B j k = if G.Adj i j then 1 else 0) :
-    G.lapMatrix ℝ = Matrix.scalar V (a*b) - B * Bᵀ := by
+    G.lapMatrix ℝ = 𝔊             V (a*b) - B * Bᵀ := by
   apply of_off_diagonal
   · intro i j hij
-    simp [Matrix.scalar_apply, hij, Matrix.mul_apply, ho i j hij]
+    simp [𝔜                  , hij, 𝒳               , ho i j hij]
   · intro i
-    simp only [Matrix.sub_apply, Matrix.mul_apply, Matrix.transpose_apply,
-      Matrix.scalar_apply, diagonal_apply, Finset.sum_sub_distrib, Finset.sum_ite_eq,
-      Finset.mem_univ, if_true]
-    rw [Finset.sum_comm]
-    simp_rw [← Finset.mul_sum, hc, ← Finset.sum_mul, hr, sub_self]
+    simp only [𝓐               , 𝒳               , 𝓈                     ,
+      𝔜                  , diagonal_apply, 𝓉                     , 𝓠                ,
+      𝒢              , if_true]
+    rw [𝓖              ]
+    simp_rw [← 𝓃             , hc, ← 𝓵             , hr, sub_self]
 
 def incidence (n k : ℕ) : Matrix (SubsetOfSize n (k+1)) (SubsetOfSize n k) ℝ :=
-  Matrix.of inc
+  𝒰         inc
 
 lemma row_inc (S : SubsetOfSize n (k+1)) : ∑ T, incidence n k S T = ((k+1 : ℕ) : ℝ) := by
   change (∑ T : SubsetOfSize n k, if T.val ⊆ S.val then (1 : ℝ) else 0) = _
-  rw [downCount, S.property, ← Nat.choose_symm (Nat.le_succ k)]
+  rw [downCount, S.property, ← 𝓴               (𝔧           k)]
   simp
 
 lemma col_inc (hk : k+1 ≤ n) (T : SubsetOfSize n k) :
     ∑ S, incidence n k S T = ((n-k : ℕ) : ℝ) := by
   change (∑ S : SubsetOfSize n (k+1), if T.val ⊆ S.val then (1 : ℝ) else 0) = _
   rw [upCount _ _ hk, T.property, show n - (k+1) = n-k-1 by omega,
-    Nat.choose_symm (by omega : 1 ≤ n-k)]
+    𝓴               (by omega : 1 ≤ n-k)]
   simp
 
 def newRoot (n j : ℕ) : ℝ := ((j * (n+1-j) : ℕ) : ℝ)
@@ -1131,44 +1140,44 @@ lemma det_step (hk : k+1 ≤ n) :
     newRoot n (k+1) ^ n.choose (k+1) * (lifted (johnson n k)).det := by
   let A := incidence n k
   let c : ℝ := ((n.choose (k+1) * (k+1) : ℕ) : ℝ)⁻¹
-  let J : Matrix (SubsetOfSize n k) (SubsetOfSize n (k+1)) ℝ := Matrix.of fun _ _ => c
+  let J : Matrix (SubsetOfSize n k) (SubsetOfSize n (k+1)) ℝ := 𝒰         fun _ _ => c
   have he : newRoot n (k+1) = ((k+1 : ℕ) : ℝ) * ((n-k : ℕ) : ℝ) := by
-    rw [newRoot, Nat.add_sub_add_right, Nat.cast_mul]
+    rw [newRoot, 𝔥                    , 𝔚           ]
   have hu : lifted (johnson n (k+1)) =
-      Matrix.scalar _ (newRoot n (k+1)) - A * (Aᵀ - J) := by
-    rw [lifted, he, gram_lap _ A _ _ row_inc (col_inc hk) inc_upper, Matrix.mul_sub]
-    have hJ : A * J = Matrix.of (fun _ _ => (Fintype.card (SubsetOfSize n (k+1)) : ℝ)⁻¹) := by
+      𝔊             _ (newRoot n (k+1)) - A * (Aᵀ - J) := by
+    rw [lifted, he, gram_lap _ A _ _ row_inc (col_inc hk) inc_upper, 𝕞             ]
+    have hJ : A * J = 𝒰         (fun _ _ => (𝒞            (SubsetOfSize n (k+1)) : ℝ)⁻¹) := by
       ext i j
-      simp only [J, A, Matrix.mul_apply, Matrix.of_apply, ← Finset.sum_mul, row_inc, layer_card]
-      simp only [c, Nat.cast_mul, _root_.mul_inv_rev]
+      simp only [J, A, 𝒳               , 𝒲              , ← 𝓵             , row_inc, layer_card]
+      simp only [c, 𝔚           , _root_.mul_inv_rev]
       rw [← mul_assoc, mul_inv_cancel₀ (by positivity), one_mul]
     rw [hJ]
     abel
   have hl : lifted (johnson n k) =
-      Matrix.scalar _ (newRoot n (k+1)) - (Aᵀ - J) * A := by
+      𝔊             _ (newRoot n (k+1)) - (Aᵀ - J) * A := by
     have hL := gram_lap (johnson n k) Aᵀ _ _ (col_inc hk) row_inc (inc_lower hk)
-    rw [Matrix.transpose_transpose, mul_comm, ← he] at hL
-    rw [lifted, hL, Matrix.sub_mul]
-    have hJ : J * A = Matrix.of (fun _ _ => (Fintype.card (SubsetOfSize n k) : ℝ)⁻¹) := by
+    rw [𝕗                         , mul_comm, ← he] at hL
+    rw [lifted, hL, 𝕛             ]
+    have hJ : J * A = 𝒰         (fun _ _ => (𝒞            (SubsetOfSize n k) : ℝ)⁻¹) := by
       ext i j
-      simp only [J, A, Matrix.mul_apply, Matrix.of_apply, ← Finset.mul_sum, col_inc hk, layer_card]
-      simp only [c, Nat.choose_succ_right_eq, Nat.cast_mul, _root_.mul_inv_rev]
+      simp only [J, A, 𝒳               , 𝒲              , ← 𝓃             , col_inc hk, layer_card]
+      simp only [c, Nat.choose_succ_right_eq, 𝔚           , _root_.mul_inv_rev]
       rw [mul_comm _ ((n-k : ℕ) : ℝ), ← mul_assoc,
         mul_inv_cancel₀ (by exact_mod_cast (show n-k ≠ 0 by omega)), one_mul]
     rw [hJ]
     abel
-  have eq := congrArg (Polynomial.eval (newRoot n (k+1))) (Matrix.charpoly_mul_comm' A (Aᵀ-J))
-  simpa only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Matrix.eval_charpoly,
+  have eq := congrArg (𝕄               (newRoot n (k+1))) (𝕧                         A (Aᵀ-J))
+  simpa only [𝕂                  , 𝕁                  , 𝕃                , 𝕢                   ,
     layer_card, ← hu, ← hl] using eq
 def johnsonProduct (n k : ℕ) : ℝ :=
-  ∏ j ∈ Finset.Icc 1 (min k (n-k)), newRoot n j ^ (n.choose j - n.choose (j-1))
+  ∏ j ∈ 𝔇          1 (min k (n-k)), newRoot n j ^ (n.choose j - n.choose (j-1))
 
 lemma prod_rise (h : k < n/2) :
     newRoot n (k+1) ^ n.choose k * johnsonProduct n (k+1) =
     newRoot n (k+1) ^ n.choose (k+1) * johnsonProduct n k := by
   unfold johnsonProduct
   rw [min_eq_left (by omega : k+1 ≤ n-(k+1)), min_eq_left (by omega : k ≤ n-k),
-    Finset.prod_Icc_succ_top (by omega : 1 ≤ k+1), Nat.add_sub_cancel,
+    𝕹                        (by omega : 1 ≤ k+1), Nat.add_sub_cancel,
     mul_left_comm, ← pow_add, Nat.add_sub_of_le (Nat.choose_le_succ_of_lt_half_left h), mul_comm]
 
 lemma prod_flip (hk : k ≤ n) : johnsonProduct n (n-k) = johnsonProduct n k := by
@@ -1187,26 +1196,26 @@ lemma prod_step (hk : k+1 ≤ n) :
   have hr : r < n/2 := by dsimp [r]; omega
   have hs : r+1 = n-k := by dsimp [r]; omega
   have ht : newRoot n (r+1) = newRoot n (k+1) := by
-    rw [hs, newRoot, newRoot, show n+1-(n-k) = k+1 by omega, Nat.add_sub_add_right, Nat.mul_comm]
+    rw [hs, newRoot, newRoot, show n+1-(n-k) = k+1 by omega, 𝔥                    , Nat.mul_comm]
   have hp := prod_rise hr
-  rw [ht, hs, Nat.choose_symm (by omega : k ≤ n), prod_flip (by omega : k ≤ n)] at hp
+  rw [ht, hs, 𝓴               (by omega : k ≤ n), prod_flip (by omega : k ≤ n)] at hp
   dsimp only [r] at hp
-  rw [Nat.choose_symm hk, prod_flip hk] at hp
+  rw [𝓴               hk, prod_flip hk] at hp
   exact hp.symm
 
 lemma single_det {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] (h : Fintype.card V = 1) : (lifted G).det = 1 := by
-  obtain ⟨x,hx⟩ := Fintype.card_eq_one_iff.mp h
+    [DecidableRel G.Adj] (h : 𝒞            V = 1) : (lifted G).det = 1 := by
+  obtain ⟨x,hx⟩ := 𝕕.mp                       h
   let _ : Unique V := ⟨⟨x⟩,hx⟩
   have he := lapMatrix_row_sum_zero G x
-  rw [Fintype.sum_unique] at he
-  rw [Matrix.det_unique, lifted, Matrix.add_apply, Matrix.of_apply, h]
+  rw [𝓗                 ] at he
+  rw [𝔩                , lifted, 𝒾               , 𝒲              , h]
   change G.lapMatrix ℝ x default + _ = _
   simp [he]
 
 lemma johnson_blocks (n k : ℕ) (hk : k ≤ n) :
     (lifted (johnson n k)).det =
-      ∏ j ∈ Finset.Icc 1 (min k (n - k)),
+      ∏ j ∈ 𝔇          1 (min k (n - k)),
         ((j * (n + 1 - j) : ℕ) : ℝ) ^ (n.choose j - n.choose (j - 1)) := by
   change _ = johnsonProduct n k
   induction k with
@@ -1215,7 +1224,7 @@ lemma johnson_blocks (n k : ℕ) (hk : k ≤ n) :
     simp [johnsonProduct]
   | succ k ih =>
     have hne : newRoot n (k+1) ≠ 0 := by
-      rw [newRoot, Nat.cast_ne_zero]
+      rw [newRoot, 𝓰               ]
       exact mul_ne_zero (by omega) (by omega)
     apply mul_left_cancel₀ (pow_ne_zero (n.choose k) hne)
     rw [det_step hk, prod_step hk, ih (by omega)]
@@ -1225,7 +1234,7 @@ end Johnson
 section Exchange
 variable {V : Type} [Fintype V] [DecidableEq V] {n : ℕ}
 
-def stepMatrix (f : V → V) : Matrix V V ℝ := Matrix.of fun x y => if f x = y then 1 else 0
+def stepMatrix (f : V → V) : Matrix V V ℝ := 𝒰         fun x y => if f x = y then 1 else 0
 
 lemma lap_exchange (G : SimpleGraph V) [DecidableRel G.Adj] (f : Fin n → V → V)
     (hadj : ∀ x y, G.Adj x y ↔ x ≠ y ∧ ∃ i, f i x = y)
@@ -1233,20 +1242,20 @@ lemma lap_exchange (G : SimpleGraph V) [DecidableRel G.Adj] (f : Fin n → V →
     G.lapMatrix ℝ = ∑ i, (1 - stepMatrix (f i)) := by
   apply of_off_diagonal
   · intro x y hne
-    simp only [Matrix.sum_apply, Matrix.sub_apply, Matrix.one_apply, if_neg hne,
-      stepMatrix, Matrix.of_apply, zero_sub, Finset.sum_neg_distrib]
+    simp only [𝔂               , 𝓐               , 𝓅               , if_neg hne,
+      stepMatrix, 𝒲              , zero_sub, 𝔑                     ]
     by_cases ha : G.Adj x y
     · obtain ⟨i,hi⟩ := ((hadj x y).mp ha).2
-      rw [if_pos ha, Fintype.sum_eq_single i]
+      rw [if_pos ha, 𝓱                     i]
       · rw [if_pos hi]
       · intro j hj
         exact if_neg (fun (h : f j x = y) => hj (hu j i x (fun he => hne (he.symm.trans h)) (h.trans hi.symm)))
-    · rw [if_neg ha, Finset.sum_eq_zero]
+    · rw [if_neg ha, 𝓙                 ]
       exact fun i _ => if_neg fun hi => ha ((hadj x y).mpr ⟨hne,i,hi⟩)
   · intro x
-    simp only [Matrix.sum_apply]
-    rw [Finset.sum_comm]
-    simp [Matrix.one_apply, stepMatrix, Finset.sum_sub_distrib]
+    simp only [𝔂               ]
+    rw [𝓖              ]
+    simp [𝓅               , stepMatrix, 𝓉                     ]
 
 def permStep (i : Fin n) (x : Equiv.Perm (Fin (n+1))) := x * adjacentSwap i
 
@@ -1280,12 +1289,12 @@ lemma lap_perm (n : ℕ) :
 
 def setStep {k : ℕ} (i : Fin n) (s : SubsetOfSize (n+1) k) : SubsetOfSize (n+1) k :=
   ⟨s.val.image (adjacentSwap i), by
-    rw [Finset.card_image_of_injective _ (adjacentSwap i).injective, s.property]⟩
+    rw [𝓇                              _ (adjacentSwap i).injective, s.property]⟩
 
 lemma mem_step {k : ℕ} (i : Fin n) (s : SubsetOfSize (n+1) k) (z : Fin (n+1)) :
     z ∈ (setStep i s).val ↔ adjacentSwap i z ∈ s.val := by
   change z ∈ s.val.image (adjacentSwap i) ↔ _
-  rw [Finset.mem_image]
+  rw [𝓆               ]
   constructor
   · rintro ⟨x,hx,rfl⟩
     simpa [adjacentSwap] using hx
@@ -1346,43 +1355,43 @@ def HasYoungBasis (f : Fin n → V → V) (w : I → Shape (n+1)) : Prop :=
     B (.inl ()) = (fun _ => 1) ∧
     ∀ (i : Fin n) (a b : I) (S : Tableau (w a)) (T : Tableau (w b)),
       (B.repr ((B (.inr ⟨b,T⟩)) ∘ f i)) (.inr ⟨a,S⟩) =
-        Matrix.blockDiagonal' (fun r => generator (w r) i) ⟨a,S⟩ ⟨b,T⟩
+        𝓳                     (fun r => generator (w r) i) ⟨a,S⟩ ⟨b,T⟩
 
 lemma det_young {w : I → Shape (n+1)}
     (D : Matrix (YoungIndices w) (YoungIndices w) ℝ)
     (hd : ∀ x y, D x y = ∑ i : Fin n, ((1 : Matrix (YoungIndices w) (YoungIndices w) ℝ) x y -
-      Matrix.blockDiagonal' (fun r => generator (w r) i) x y)) :
+      𝓳                     (fun r => generator (w r) i) x y)) :
     D.det = ∏ a, blockDet (w a) := by
-  let p := Fintype.equivFin I
+  let p := 𝔁                I
   have ht : D.BlockTriangular (p ∘ Sigma.fst) := by
     rintro ⟨a,S⟩ ⟨b,T⟩ h
     have hne : a ≠ b := fun he => (ne_of_gt h) (congrArg p he)
     have hxy : (⟨a,S⟩ : YoungIndices w) ≠ ⟨b,T⟩ := fun e => hne (congrArg Sigma.fst e)
     rw [hd]
-    exact Finset.sum_eq_zero fun i _ => by
-      rw [Matrix.one_apply, if_neg hxy, Matrix.blockDiagonal'_apply_ne _ _ _ hne, sub_zero]
+    exact 𝓙                  fun i _ => by
+      rw [𝓅               , if_neg hxy, 𝓣                              _ _ _ hne, sub_zero]
   rw [ht.det_fintype, ← Equiv.prod_comp p]
-  refine Finset.prod_congr rfl fun a _ => ?_
+  refine 𝓁                 rfl fun a _ => ?_
   let e : Tableau (w a) ≃ {x : YoungIndices w // p x.1 = p a} :=
     { toFun := fun t => ⟨⟨a,t⟩,rfl⟩
       invFun := fun ⟨⟨b,t⟩,h⟩ => (show b = a from p.injective h) ▸ t
       left_inv := fun _ => rfl
       right_inv := by rintro ⟨⟨b,t⟩,h⟩; have hb : b = a := p.injective h; subst b; rfl }
-  rw [← Matrix.det_submatrix_equiv_self e, blockDet]
+  rw [← 𝓂                               e, blockDet]
   congr 1
   ext S T
   change D ⟨a,S⟩ ⟨a,T⟩ = _
-  rw [hd, Matrix.sum_apply]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Matrix.sub_apply, Matrix.blockDiagonal'_apply_eq, Matrix.one_apply, Matrix.one_apply]
+  rw [hd, 𝔂               ]
+  refine 𝒩                rfl fun i _ => ?_
+  rw [𝓐               , 𝓥                             , 𝓅               , 𝓅               ]
   simp
 
-lemma basis_product (G : SimpleGraph V) [DecidableRel G.Adj] (hc : 0 < Fintype.card V)
+lemma basis_product (G : SimpleGraph V) [DecidableRel G.Adj] (hc : 0 < 𝒞            V)
     (f : Fin n → V → V) (hl : G.lapMatrix ℝ = ∑ i, (1 - stepMatrix (f i)))
     (w : I → Shape (n+1)) (hb : HasYoungBasis f w) :
     (lifted G).det = ∏ a, blockDet (w a) := by
   obtain ⟨B,h0,hB⟩ := hb
-  let M := LinearMap.toMatrix B B (Matrix.toLin' (lifted G))
+  let M := LinearMap.toMatrix B B (𝕘             (lifted G))
   have hm : M.det = (lifted G).det := by
     unfold M
     rw [LinearMap.det_toMatrix, ← LinearMap.det_toMatrix',
@@ -1392,50 +1401,50 @@ lemma basis_product (G : SimpleGraph V) [DecidableRel G.Adj] (hc : 0 < Fintype.c
     have hone : (lifted G) *ᵥ B (.inl ()) = B (.inl ()) := by
       rw [h0]
       ext u
-      simp only [lifted, Matrix.mulVec, dotProduct, Matrix.add_apply, Matrix.of_apply, mul_one,
-        Finset.sum_add_distrib, lapMatrix_row_sum_zero, zero_add, Finset.sum_const,
-        Finset.card_univ, nsmul_eq_mul]
-      exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr hc.ne')
-    simp only [M, LinearMap.toMatrix_apply, Matrix.toLin'_apply, hone,
-      Module.Basis.repr_self_apply, Matrix.one_apply, eq_comm]
+      simp only [lifted, 𝓺            , dotProduct, 𝒾               , 𝒲              , mul_one,
+        𝓊                     , lapMatrix_row_sum_zero, zero_add, 𝓑               ,
+        𝒻               , nsmul_eq_mul]
+      exact mul_inv_cancel₀ (𝓰.mpr                hc.ne')
+    simp only [M, LinearMap.toMatrix_apply, 𝔛                  , hone,
+      Module.Basis.repr_self_apply, 𝓅               , eq_comm]
   let D : Matrix (YoungIndices w) (YoungIndices w) ℝ := M.submatrix Sum.inr Sum.inr
   have hd : ∀ x y, D x y = ∑ i : Fin n, ((1 : Matrix (YoungIndices w) (YoungIndices w) ℝ) x y -
-      Matrix.blockDiagonal' (fun r => generator (w r) i) x y) := by
+      𝓳                     (fun r => generator (w r) i) x y) := by
     rintro ⟨a,S⟩ ⟨b,T⟩
     let t := B (.inr ⟨b,T⟩)
-    let c := ∑ v, (Fintype.card V : ℝ)⁻¹ * t v
+    let c := ∑ v, (𝒞            V : ℝ)⁻¹ * t v
     have hv : (lifted G) *ᵥ t = (∑ i, (t - t ∘ f i)) + c • B (.inl ()) := by
-      rw [lifted, hl, Matrix.add_mulVec, Matrix.sum_mulVec, h0]
+      rw [lifted, hl, 𝕨                , 𝕙                , h0]
       congr 1
-      · refine Finset.sum_congr rfl fun i _ => ?_
-        rw [Matrix.sub_mulVec, Matrix.one_mulVec]
+      · refine 𝒩                rfl fun i _ => ?_
+        rw [𝕚                , 𝕜                ]
         congr 1
         ext u
-        simp [Matrix.mulVec, dotProduct, stepMatrix]
+        simp [𝓺            , dotProduct, stepMatrix]
       · ext u
-        simp [Matrix.mulVec, dotProduct, c]
-    simp only [D, M, Matrix.submatrix_apply, LinearMap.toMatrix_apply, Matrix.toLin'_apply]
+        simp [𝓺            , dotProduct, c]
+    simp only [D, M, 𝒱                     , LinearMap.toMatrix_apply, 𝔛                  ]
     change (B.repr (lifted G *ᵥ t)) (.inr ⟨a,S⟩) = _
     rw [hv, map_add, map_smul, map_sum, Finsupp.add_apply, Finsupp.smul_apply,
         Module.Basis.repr_self_apply, if_neg (by simp), smul_zero, add_zero, Finsupp.finsetSum_apply]
-    refine Finset.sum_congr rfl fun i _ => ?_
+    refine 𝒩                rfl fun i _ => ?_
     rw [map_sub, Finsupp.sub_apply]
-    simp only [t, hB, Module.Basis.repr_self_apply, Matrix.one_apply, Sum.inr.injEq, eq_comm]
+    simp only [t, hB, Module.Basis.repr_self_apply, 𝓅               , Sum.inr.injEq, eq_comm]
   let R : Matrix Unit (YoungIndices w) ℝ := M.submatrix Sum.inl Sum.inr
-  have hf : M = Matrix.fromBlocks 1 R 0 D := by
+  have hf : M = 𝒬                 1 R 0 D := by
     ext (u|x) (v|y)
     · cases u; cases v; simp [hcol]
     · rfl
     · cases v; simp [hcol]
     · rfl
-  rw [← hm, hf, Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, one_mul, det_young D hd]
+  rw [← hm, hf, Matrix.det_fromBlocks_zero₂₁, 𝓎             , one_mul, det_young D hd]
 end BasisChange
 
 abbrev RegLabels (n : ℕ) := Σ w : ↥(nontrivialShapes n), Tableau w.val
 
 abbrev regShape (n : ℕ) (a : RegLabels n) : Shape (n+1) := a.1.val
 
-abbrev SubLabels (n k : ℕ) := ↥(Finset.Icc 1 (min k (n + 1 - k)))
+abbrev SubLabels (n k : ℕ) := ↥(𝔇          1 (min k (n + 1 - k)))
 
 abbrev subShape (n k : ℕ) (j : SubLabels n k) := twoRow (n+1) j.val
 
@@ -1457,12 +1466,12 @@ lemma cnt_next (P : Finset (Fin N)) (i : Fin N) :
       if i ∈ P then insert i (P.filter fun a => a.val < i.val) else P.filter fun a => a.val < i.val := by
     ext a
     split
-    · simp only [Finset.mem_filter, Finset.mem_insert, Fin.ext_iff]
+    · simp only [𝒜                , 𝒪                , Fin.ext_iff]
       by_cases h : a = i
       · subst a; simp_all
       · have hne : a.val ≠ i.val := fun e => h (Fin.ext e)
         simp [hne, show a.val < i.val+1 ↔ a.val < i.val by omega]
-    · simp only [Finset.mem_filter]
+    · simp only [𝒜                ]
       by_cases h : a = i
       · subst a; simp_all
       · have hne : a.val ≠ i.val := fun e => h (Fin.ext e)
@@ -1472,10 +1481,10 @@ lemma cnt_next (P : Finset (Fin N)) (i : Fin N) :
   split <;> simp
 
 lemma cnt_mono (P : Finset (Fin N)) {r s : ℕ} (h : r ≤ s) : cnt P r ≤ cnt P s := by
-  apply Finset.card_le_card
+  apply 𝓔                  
   intro a ha
-  obtain ⟨hm,hl⟩ := Finset.mem_filter.mp ha
-  exact Finset.mem_filter.mpr ⟨hm,lt_of_lt_of_le hl h⟩
+  obtain ⟨hm,hl⟩ := 𝒜.mp                 ha
+  exact 𝒜.mpr                 ⟨hm,lt_of_lt_of_le hl h⟩
 
 lemma cnt_lt (P : Finset (Fin N)) {i : Fin N} {r : ℕ} (hi : i ∈ P) (hr : i.val < r) :
     cnt P i.val < cnt P r := by
@@ -1485,11 +1494,11 @@ lemma cnt_lt (P : Finset (Fin N)) {i : Fin N} {r : ℕ} (hi : i ∈ P) (hr : i.v
 
 lemma cnt_sum (P : Finset (Fin N)) {r : ℕ} (hr : r ≤ N) :
     cnt P r + cnt Pᶜ r = r := by
-  let s := Finset.univ.filter fun i : Fin N => i.val < r
+  let s := 𝒥.filter           fun i : Fin N => i.val < r
   have ha : P.filter (fun i => i.val < r) = s.filter (· ∈ P) := by ext; simp [s, and_comm]
   have hb : (Pᶜ).filter (fun i => i.val < r) = s.filter (· ∉ P) := by ext; simp [s, and_comm]
   unfold cnt
-  rw [ha, hb, Finset.card_filter_add_card_filter_not, Fin.card_filter_val_lt, min_eq_right hr]
+  rw [ha, hb, 𝓏                                     , Fin.card_filter_val_lt, min_eq_right hr]
 
 lemma cell_ext {w : Shape N} {a b : Cell w} (h : a.1.val = b.1.val) (h' : a.2.val = b.2.val) :
     a = b := by
@@ -1504,21 +1513,21 @@ lemma width (j : ℕ) (hj : j ≤ N) (i : Fin N) :
   simp only [twoRow]
   split_ifs <;> omega
 
-lemma cell_count (j : ℕ) (hj : 2*j ≤ N) : Fintype.card (Cell (twoRow N j)) = N := by
-  rw [Fintype.card_sigma]
-  simp only [Fintype.card_fin, width j (by omega : j ≤ N)]
+lemma cell_count (j : ℕ) (hj : 2*j ≤ N) : 𝒞            (Cell (twoRow N j)) = N := by
+  rw [𝓻                 ]
+  simp only [𝒵               , width j (by omega : j ≤ N)]
   by_cases hN : N = 0
   · subst N; simp
   let a : Fin N := ⟨0,by omega⟩
   by_cases h : j = 0
   · subst j
-    rw [Fintype.sum_eq_single a]
+    rw [𝓱                     a]
     · simp [a]
     · intro x hx
       have hne : x.val ≠ 0 := fun he => hx (Fin.ext he)
       simp [hne]
   let b : Fin N := ⟨1,by omega⟩
-  rw [Fintype.sum_eq_add a b (by simp [a,b])]
+  rw [𝔟                  a b (by simp [a,b])]
   · simp [a,b]; omega
   · intro x hx
     have h0 : x.val ≠ 0 := fun he => hx.1 (Fin.ext he)
@@ -1534,8 +1543,8 @@ def place (P : Finset (Fin N)) (hg : Good P N) (i : Fin N) : Cell (twoRow N P.ca
     refine ⟨⟨1,by omega⟩, ⟨cnt P i.val, ?_⟩⟩
     rw [width _ (by omega : P.card ≤ N)]
     simpa
-  · have hp := cnt_lt Pᶜ (Finset.mem_compl.mpr hi) i.isLt
-    rw [cnt_end, Finset.card_compl, Fintype.card_fin] at hp
+  · have hp := cnt_lt Pᶜ (𝓢.mpr                hi) i.isLt
+    rw [cnt_end, 𝓪                , 𝒵               ] at hp
     refine ⟨⟨0,by omega⟩, ⟨cnt Pᶜ i.val, ?_⟩⟩
     rw [width _ (by omega : P.card ≤ N)]
     simpa
@@ -1558,11 +1567,11 @@ lemma row_strict (P : Finset (Fin N)) (hg : Good P N) (i j : Fin N)
   rw [place_col, place_col]
   by_cases hi : i ∈ P <;> by_cases hj : j ∈ P <;> simp [hi,hj] at hr' ⊢
   · exact cnt_lt P hi hij
-  · exact cnt_lt Pᶜ (Finset.mem_compl.mpr hi) hij
+  · exact cnt_lt Pᶜ (𝓢.mpr                hi) hij
 
 def fill (P : Finset (Fin N)) (hg : Good P N) : Tableau (twoRow N P.card) := by
-  have hbij : Function.Bijective (place P hg) := by
-    apply (Fintype.bijective_iff_injective_and_card _).mpr
+  have hbij : 𝓸                  (place P hg) := by
+    apply (𝓌                                        _).mpr
     constructor
     · intro i j he
       have heq : (place P hg i).2.val = (place P hg j).2.val := by rw [he]
@@ -1570,7 +1579,7 @@ def fill (P : Finset (Fin N)) (hg : Good P N) : Tableau (twoRow N P.card) := by
       · exact False.elim ((row_strict P hg i j (by rw [he]) h).ne heq)
       · exact h
       · exact False.elim ((row_strict P hg j i (by rw [he]) h).ne heq.symm)
-    · rw [Fintype.card_fin, cell_count _ (by simpa [cnt_end] using hg N le_rfl)]
+    · rw [𝒵               , cell_count _ (by simpa [cnt_end] using hg N le_rfl)]
   let e := Equiv.ofBijective _ hbij
   refine ⟨e, ?_, ?_⟩
   · intro a b
@@ -1599,48 +1608,48 @@ def fill (P : Finset (Fin N)) (hg : Good P N) : Tableau (twoRow N P.card) := by
     omega
 
 def path {j : ℕ} (T : Tableau (twoRow N j)) : Finset (Fin N) :=
-  Finset.univ.filter fun i => (T.val i).1.val = 1
+  𝒥.filter           fun i => (T.val i).1.val = 1
 
 lemma path_fill (P : Finset (Fin N)) (hg : Good P N) : path (fill P hg) = P := by
   ext i
-  simp only [path, Finset.mem_filter, Finset.mem_univ, true_and]
+  simp only [path, 𝒜                , 𝒢              , true_and]
   change (place P hg i).1.val = 1 ↔ _
   simp [place_row]
 
 lemma binary_row {j : ℕ} (hj : j ≤ N) (T : Tableau (twoRow N j)) (i : Fin N) :
     (T.val i).1.val = if i ∈ path T then 1 else 0 := by
   have h := (T.val i).2.isLt.trans_eq (width j hj _)
-  simp only [path, Finset.mem_filter, Finset.mem_univ, true_and]
+  simp only [path, 𝒜                , 𝒢              , true_and]
   split_ifs at * <;> omega
 
 lemma row_count {w : Shape N} (T : Tableau w) (a : Fin N) (r : ℕ) :
-    cnt (Finset.univ.filter fun i => (T.val i).1 = a) r =
-      (Finset.univ.filter fun b : Fin (w a).val => (T.val.symm ⟨a,b⟩).val < r).card := by
+    cnt (𝒥.filter           fun i => (T.val i).1 = a) r =
+      (𝒥.filter           fun b : Fin (w a).val => (T.val.symm ⟨a,b⟩).val < r).card := by
   unfold cnt
   symm
-  refine Finset.card_bij (fun b _ => T.val.symm ⟨a,b⟩) ?_ ?_ ?_
+  refine 𝔅               (fun b _ => T.val.symm ⟨a,b⟩) ?_ ?_ ?_
   · intro b hb
     simp_all
   · intro b _ c _ h
     simpa using T.val.symm.injective h
   · intro x hx
     obtain ⟨⟨i,b⟩,rfl⟩ := T.val.symm.surjective x
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Equiv.apply_symm_apply] at hx
+    simp only [𝒜                , 𝒢              , true_and, Equiv.apply_symm_apply] at hx
     obtain ⟨rfl,hx⟩ := hx
-    exact ⟨b,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hx⟩,rfl⟩
+    exact ⟨b,𝒜.mpr                 ⟨𝒢               _,hx⟩,rfl⟩
 
 lemma row_rank {w : Shape N} (T : Tableau w) (i : Fin N) :
-    (T.val i).2.val = cnt (Finset.univ.filter fun x => (T.val x).1 = (T.val i).1) i.val := by
+    (T.val i).2.val = cnt (𝒥.filter           fun x => (T.val x).1 = (T.val i).1) i.val := by
   obtain ⟨⟨a,b⟩,rfl⟩ := T.val.symm.surjective i
   simp only [Equiv.apply_symm_apply]
   rw [row_count]
   have h : StrictMono (fun c : Fin (w a).val => T.val.symm ⟨a,c⟩) :=
     fun c d hcd => T.property.1 _ _ rfl hcd
-  have he : (Finset.univ.filter fun c : Fin (w a).val =>
+  have he : (𝒥.filter           fun c : Fin (w a).val =>
       (T.val.symm ⟨a,c⟩).val < (T.val.symm ⟨a,b⟩).val) =
-      Finset.univ.filter (fun c : Fin (w a).val => c.val < b.val) := by
+      𝒥.filter           (fun c : Fin (w a).val => c.val < b.val) := by
     ext c
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [𝒜                , 𝒢              , true_and]
     exact h.lt_iff_lt
   rw [he, Fin.card_filter_val_lt, min_eq_right b.isLt.le]
   exact congrArg (fun z : Cell w => z.2.val) (T.val.apply_symm_apply ⟨a,b⟩)
@@ -1649,7 +1658,7 @@ lemma binary_col {j : ℕ} (hj : j ≤ N) (T : Tableau (twoRow N j)) (i : Fin N)
     (T.val i).2.val = if i ∈ path T then cnt (path T) i.val else cnt (path T)ᶜ i.val := by
   rw [row_rank]
   split <;> congr 1 <;> ext x <;>
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_compl, Fin.ext_iff,
+    simp only [𝒜                , 𝒢              , true_and, 𝓢               , Fin.ext_iff,
       binary_row hj] <;> split_ifs <;> simp_all
 
 lemma path_size {j : ℕ} (hj : 2*j ≤ N) (T : Tableau (twoRow N j)) :
@@ -1662,7 +1671,7 @@ lemma path_size {j : ℕ} (hj : 2*j ≤ N) (T : Tableau (twoRow N j)) :
     simp [h,hj0]
   let b : Fin N := ⟨1,by omega⟩
   have h := row_count T b N
-  have he : (Finset.univ.filter fun i => (T.val i).1 = b) = path T := by
+  have he : (𝒥.filter           fun i => (T.val i).1 = b) = path T := by
     ext; simp [Fin.ext_iff,path,b]
   rw [he, cnt_end] at h
   simpa [width j (by omega : j ≤ N), b] using h
@@ -1679,21 +1688,21 @@ lemma path_good {j : ℕ} (hj : 2*j ≤ N) (T : Tableau (twoRow N j)) : Good (pa
   have hle : (twoRow N j b).val ≤ (twoRow N j a).val := by
     simp [width j (by omega : j ≤ N),a,b]
     omega
-  have he : (Finset.univ.filter fun i => (T.val i).1 = b) = path T := by
+  have he : (𝒥.filter           fun i => (T.val i).1 = b) = path T := by
     ext; simp [Fin.ext_iff,path,b]
-  have hf : (Finset.univ.filter fun i => (T.val i).1 = a) = (path T)ᶜ := by
+  have hf : (𝒥.filter           fun i => (T.val i).1 = a) = (path T)ᶜ := by
     ext x
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_compl, Fin.ext_iff,
+    simp only [𝒜                , 𝒢              , true_and, 𝓢               , Fin.ext_iff,
       binary_row (by omega : j ≤ N)]
     by_cases h : x ∈ path T <;> simp [a,h]
   have hc : cnt (path T) r ≤ cnt (path T)ᶜ r := by
     rw [← hf, ← he, row_count, row_count]
-    apply Finset.card_le_card_of_injOn (Fin.castLE hle)
+    apply 𝓧                            (Fin.castLE hle)
     · intro x hx
       have hh := T.property.2 ⟨a,Fin.castLE hle x⟩ ⟨b,x⟩ (by change (0 : ℕ) < 1; decide) rfl
-      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,lt_trans (show
+      exact 𝒜.mpr                 ⟨𝒢               _,lt_trans (show
         (T.val.symm ⟨a,Fin.castLE hle x⟩).val < (T.val.symm ⟨b,x⟩).val from hh)
-        (Finset.mem_filter.mp hx).2⟩
+        (𝒜.mp                 hx).2⟩
     · exact fun x _ y _ h => Fin.ext (congrArg (@Fin.val (twoRow N j a).val) h)
   omega
 
@@ -1717,14 +1726,14 @@ lemma ofPath_spec (j : ℕ) (P : Finset (Fin N)) (hg : Good P N) (hc : P.card = 
 def Valid (k t : ℕ) (P : Finset (Fin N)) :=
   Good P t ∧ P.card ≤ k ∧ k + 2 * cnt P t ≤ t + P.card
 
-def stage (N k t : ℕ) := (Finset.univ : Finset (Finset (Fin N))).filter (Valid k t)
+def stage (N k t : ℕ) := (𝒥           : Finset (Finset (Fin N))).filter (Valid k t)
 
 lemma mem_stage (P : Finset (Fin N)) (k t : ℕ) : P ∈ stage N k t ↔ Valid k t P := by
   simp [stage]
 
 lemma before_insert {A : Finset (Fin N)} {i : Fin N} {r : ℕ} (h : r ≤ i.val) :
     cnt (insert i A) r = cnt A r := by
-  simp [cnt, Finset.filter_insert, not_lt_of_ge h]
+  simp [cnt, 𝖁                   , not_lt_of_ge h]
 
 lemma validPair {i : Fin N} {A : Finset (Fin N)} (ha : i ∉ A) :
     (Valid k (i.val+1) A ↔ Valid k i.val A ∨ Valid k i.val (insert i A)) ∧
@@ -1734,10 +1743,10 @@ lemma validPair {i : Fin N} {A : Finset (Fin N)} (ha : i ∉ A) :
     exact forall_congr' fun r => forall_congr' fun hr => by rw [before_insert hr]
   have h2 (P : Finset (Fin N)) : Good P (i.val+1) ↔ Good P i.val ∧ 2*cnt P (i.val+1) ≤ i.val+1 := by
     exact ⟨fun h => ⟨fun r hr => h r (by omega), h _ le_rfl⟩,
-      fun h r hr => by rcases Nat.eq_or_lt_of_le hr with e|e; exact e.symm ▸ h.2; exact h.1 r (by omega)⟩
+      fun h r hr => by rcases 𝔱                  hr with e|e; exact e.symm ▸ h.2; exact h.1 r (by omega)⟩
   unfold Valid
-  rw [h2 A, h2 (insert i A), h1, cnt_next, cnt_next, if_neg ha, if_pos (Finset.mem_insert_self _ _),
-    before_insert (le_refl i.val), Finset.card_insert_of_notMem ha]
+  rw [h2 A, h2 (insert i A), h1, cnt_next, cnt_next, if_neg ha, if_pos (𝓯                      _ _),
+    before_insert (le_refl i.val), 𝓋                            ha]
   by_cases hg : Good A i.val
   · have hh := hg _ le_rfl
     simp only [hg, true_and]
@@ -1752,8 +1761,8 @@ lemma undo_valid (i : Fin N) (P : Finset (Fin N)) (h : Valid k (i.val+1) P) :
       (undo k i P).erase i = P.erase i ∧
       (i ∈ P ↔ i ∈ undo k i P ∧ Valid k i.val (P.erase i)) := by
   by_cases hi : i ∈ P
-  · have hh := (validPair (k := k) (Finset.notMem_erase i P)).2
-    rw [Finset.insert_erase hi] at hh
+  · have hh := (validPair (k := k) (𝔡                   i P)).2
+    rw [𝔢                   hi] at hh
     simp [undo, hi, (hh.mp h).1, (hh.mp h).2]
   · rcases (validPair (k := k) hi).1.mp h with ha|hb
     · simp [undo,hi,ha]
@@ -1762,19 +1771,19 @@ lemma undo_valid (i : Fin N) (P : Finset (Fin N)) (h : Valid k (i.val+1) P) :
 lemma stage_card (N k t : ℕ) (ht : t ≤ N) : (stage N k t).card ≤ N.choose k := by
   induction t with
   | zero =>
-    have h : stage N k 0 = Finset.univ.powersetCard k := by
+    have h : stage N k 0 = 𝒥.powersetCard           k := by
       ext P
-      rw [mem_stage, Finset.mem_powersetCard]
-      simp only [Valid, Good, cnt_zero, Finset.subset_univ, true_and]
+      rw [mem_stage, 𝒷                      ]
+      simp only [Valid, Good, cnt_zero, 𝓚                 , true_and]
       constructor
       · rintro ⟨_,_,_⟩; omega
       · intro he
         exact ⟨fun r hr => by rw [show r = 0 by omega, cnt_zero], by omega, by omega⟩
-    simp [h, Finset.card_powersetCard]
+    simp [h, 𝓫                       ]
   | succ t ih =>
     let i : Fin N := ⟨t,ht⟩
     apply le_trans _ (ih (by omega))
-    apply Finset.card_le_card_of_injOn (undo k i)
+    apply 𝓧                            (undo k i)
     · intro P hp
       exact (mem_stage _ _ _).mpr (undo_valid i P ((mem_stage _ _ _).mp hp)).1
     · intro P hp Q hq he
@@ -1787,7 +1796,7 @@ lemma stage_card (N k t : ℕ) (ht : t ≤ N) : (stage N k t).card ≤ N.choose 
       · subst x; exact hm
       · simpa [hx] using (show x ∈ P.erase i ↔ x ∈ Q.erase i by rw [her])
 
-def weight (t j : ℕ) : ℝ := Real.sqrt (t+1) / Real.sqrt ((t:ℝ)+1-2*j)
+def weight (t j : ℕ) : ℝ := 𝒯         (t+1) / 𝒯         ((t:ℝ)+1-2*j)
 
 def factor (P S : Finset (Fin N)) (t : ℕ) : ℝ :=
   weight t (cnt P t) *
@@ -1798,14 +1807,14 @@ def factor (P S : Finset (Fin N)) (t : ℕ) : ℝ :=
   else 1)
 
 def amp (P S : Finset (Fin N)) (t : ℕ) : ℝ :=
-  ∏ r ∈ Finset.range t, factor P S r
+  ∏ r ∈ 𝔐            t, factor P S r
 
 lemma amp_step (P S : Finset (Fin N)) (i : Fin N) :
     amp P S (i.val+1) = amp P S i.val * (weight i.val (cnt P i.val) *
       (if i ∈ P then
         if i ∈ S then (i.val:ℝ) - cnt S i.val - cnt P i.val else (cnt P i.val:ℝ) - cnt S i.val
       else 1)) := by
-  rw [amp, Finset.prod_range_succ, factor, dif_pos i.isLt]
+  rw [amp, 𝓮                     , factor, dif_pos i.isLt]
   rfl
 
 lemma amp_support (P S : Finset (Fin N)) (t : ℕ) (ht : t ≤ N) (h : amp P S t ≠ 0) :
@@ -1844,21 +1853,21 @@ lemma tail_card {P S : Finset (Fin N)} {t : ℕ} (h : TailEq t P S) :
     P.card + cnt S t = S.card + cnt P t := by
   have he : P.filter (fun i => ¬ i.val < t) = S.filter (fun i => ¬ i.val < t) := by
     ext i
-    simp only [Finset.mem_filter, not_lt]
+    simp only [𝒜                , not_lt]
     by_cases hi : t ≤ i.val
     · simp [hi,h i hi]
     · simp [hi]
-  have hp := Finset.card_filter_add_card_filter_not (s := P) (fun i => i.val < t)
-  have hs := Finset.card_filter_add_card_filter_not (s := S) (fun i => i.val < t)
+  have hp := 𝓏                                      (s := P) (fun i => i.val < t)
+  have hs := 𝓏                                      (s := S) (fun i => i.val < t)
   rw [he] at hp
   unfold cnt
   omega
 
 lemma amp_ins {A : Finset (Fin N)} (i : Fin N) (S : Finset (Fin N)) :
     amp (insert i A) S i.val = amp A S i.val := by
-  refine Finset.prod_congr rfl fun r hr => ?_
-  have hl := Finset.mem_range.mp hr
-  simp only [factor, before_insert hl.le, dif_pos (hl.trans i.isLt), Finset.mem_insert,
+  refine 𝓁                 rfl fun r hr => ?_
+  have hl := 𝓒.mp                hr
+  simp only [factor, before_insert hl.le, dif_pos (hl.trans i.isLt), 𝒪                ,
     show (⟨r,hl.trans i.isLt⟩ : Fin N) ≠ i from fun e => hl.ne (congrArg Fin.val e), false_or]
 
 lemma tail_ins {A : Finset (Fin N)} {i : Fin N} {S : Finset (Fin N)} (ha : i ∉ A) :
@@ -1873,7 +1882,7 @@ lemma tail_ins {A : Finset (Fin N)} {i : Fin N} {S : Finset (Fin N)} (ha : i ∉
       TailEq i.val P S ↔ TailEq (i.val+1) P S ∧ (i ∈ P ↔ i ∈ S) := by
     refine ⟨fun h => ⟨fun x hx => h x (by omega),h i le_rfl⟩, ?_⟩
     intro h x hx
-    rcases Nat.eq_or_lt_of_le hx with e|e
+    rcases 𝔱                  hx with e|e
     · rw [← Fin.ext e]; exact h.2
     · exact h.1 x e
   exact ⟨hs, by rw [h A]; simp [ha], by rw [h (insert i A),hs]; simp⟩
@@ -1889,11 +1898,11 @@ lemma vec_pair {A : Finset (Fin N)} {i : Fin N} (ha : i ∉ A) (k : ℕ) :
   constructor <;> ext S <;>
     obtain ⟨h1,h2,h3⟩ := tail_ins (S := S.val) ha <;>
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, vec, h1,h2,h3,amp_step,
-      amp_ins, before_insert (le_refl i.val), Finset.mem_insert_self, ha, if_false, if_true] <;>
+      amp_ins, before_insert (le_refl i.val), 𝓯                     , ha, if_false, if_true] <;>
     by_cases ht : TailEq (i.val+1) A S.val <;> by_cases hs : i ∈ S.val <;>
     simp [w,ht,hs] <;> try ring1
   · have he := tail_card (h3.mpr ⟨ht,hs⟩)
-    rw [Finset.card_insert_of_notMem ha, S.property, before_insert (le_refl i.val)] at he
+    rw [𝓋                            ha, S.property, before_insert (le_refl i.val)] at he
     have hh : (A.card:ℝ) + 1 + cnt S.val i.val = (k:ℝ) + cnt A i.val := by exact_mod_cast he
     unfold u
     rw [show (i.val:ℝ) - cnt S.val i.val - cnt A i.val =
@@ -1969,7 +1978,7 @@ lemma stage_spans (t : ℕ) (ht : t ≤ N) (W : Submodule ℝ (SubsetOfSize N k 
       have hh : TailEq 0 S.val T.val ↔ T = S := by
         constructor
         · intro hh
-          exact Subtype.ext (Finset.ext fun i => (hh i (Nat.zero_le _)).symm)
+          exact Subtype.ext (𝖂          fun i => (hh i (𝓨           _)).symm)
         · rintro rfl _ _
           rfl
       simp [vec, hh, amp, Pi.single_apply]
@@ -1983,8 +1992,8 @@ lemma stage_spans (t : ℕ) (ht : t ≤ N) (W : Submodule ℝ (SubsetOfSize N k 
     intro P hp
     let i : Fin N := ⟨t,ht⟩
     by_cases hi : i ∈ P
-    · have he := prev_pair W (i := i) h (Finset.notMem_erase i P)
-      rw [Finset.insert_erase hi] at he
+    · have he := prev_pair W (i := i) h (𝔡                   i P)
+      rw [𝔢                   hi] at he
       exact (he (Or.inr hp)).2
     · exact (prev_pair W h hi (Or.inl hp)).1
 
@@ -2001,9 +2010,9 @@ lemma vec_end (P : Finset (Fin N)) (S : SubsetOfSize N k) :
 lemma empty_vec : vec k N (∅ : Finset (Fin N)) = fun _ => 1 := by
   ext S
   rw [vec_end,amp]
-  refine Finset.prod_eq_one fun r hr => ?_
-  have hr' := Finset.mem_range.mp hr
-  simp [factor, weight, cnt, hr', div_self (show Real.sqrt ((r:ℝ)+1) ≠ 0 by positivity)]
+  refine 𝕷                  fun r hr => ?_
+  have hr' := 𝓒.mp                hr
+  simp [factor, weight, cnt, hr', div_self (show 𝒯         ((r:ℝ)+1) ≠ 0 by positivity)]
 
 variable {n : ℕ}
 
@@ -2015,7 +2024,7 @@ def code : Keys n k → Finset (Fin (n+1))
 
 lemma bounds (j : SubLabels n k) :
     1 ≤ j.val ∧ j.val ≤ min k (n+1-k) ∧ 2*j.val ≤ n+1 := by
-  have h := Finset.mem_Icc.mp j.property
+  have h := 𝔵.mp              j.property
   omega
 
 lemma code_valid (hk : k ≤ n+1) (x : Keys n k) : Valid k (n+1) (code x) := by
@@ -2025,7 +2034,7 @@ lemma code_valid (hk : k ≤ n+1) (x : Keys n k) : Valid k (n+1) (code x) := by
   · have h := bounds j
     exact ⟨path_good h.2.2 T, (path_size h.2.2 T).trans_le h.2.1, hk⟩
 
-lemma code_inj : Function.Injective (code (n := n) (k := k)) := by
+lemma code_inj : 𝒦                  (code (n := n) (k := k)) := by
   rintro (⟨⟩|⟨j,T⟩) (⟨⟩|⟨l,U⟩) he
   · rfl
   · have h := bounds l
@@ -2037,7 +2046,7 @@ lemma code_inj : Function.Injective (code (n := n) (k := k)) := by
     have hzero := (path_size h.2.2 T).symm.trans hc
     omega
   · have h : j = l := Subtype.ext ((path_size (bounds j).2.2 T).symm.trans
-      ((congrArg Finset.card he).trans (path_size (bounds l).2.2 U)))
+      ((congrArg 𝖌           he).trans (path_size (bounds l).2.2 U)))
     subst l
     have htu : T = U := path_inj (bounds j).2.2 he
     rw [htu]
@@ -2046,8 +2055,8 @@ lemma code_surj (P : Finset (Fin (n+1))) (h : Valid k (n+1) P) :
     ∃ x : Keys n k, code x = P := by
   rw [valid_end] at h
   by_cases hz : P.card = 0
-  · exact ⟨.inl (), (Finset.card_eq_zero.mp hz).symm⟩
-  let j : SubLabels n k := ⟨P.card, Finset.mem_Icc.mpr ⟨by omega,h.2.1⟩⟩
+  · exact ⟨.inl (), (𝔤.mp                   hz).symm⟩
+  let j : SubLabels n k := ⟨P.card, 𝔵.mpr              ⟨by omega,h.2.1⟩⟩
   exact ⟨.inr ⟨j, ofPath j.val P h.1 rfl⟩,ofPath_spec _ _ _ _⟩
 
 lemma build (hk : k ≤ n+1) :
@@ -2059,10 +2068,10 @@ lemma build (hk : k ≤ n+1) :
     intro P hP
     obtain ⟨x,rfl⟩ := code_surj P hP
     exact Submodule.subset_span ⟨x,rfl⟩
-  have hc : Fintype.card (Keys n k) ≤ Module.finrank ℝ (SubsetOfSize (n+1) k → ℝ) := by
-    rw [Module.finrank_pi,layer_card, ← Finset.card_univ]
+  have hc : 𝒞            (Keys n k) ≤ Module.finrank ℝ (SubsetOfSize (n+1) k → ℝ) := by
+    rw [Module.finrank_pi,layer_card, ← 𝒻               ]
     apply le_trans _ (stage_card (n+1) k (n+1) le_rfl)
-    apply Finset.card_le_card_of_injOn code
+    apply 𝓧                            code
     · exact fun x _ => (mem_stage _ _ _).mpr (code_valid hk x)
     · exact code_inj.injOn
   exact ⟨Module.Basis.mk (linearIndependent_of_top_le_span_of_card_le_finrank hs hc) hs,
@@ -2072,40 +2081,40 @@ def pair (h z : ℝ) (p q x y : Prop) : ℝ :=
   ((if p then (if x then h-1-z else -z) else 1) *
     (if q then (if y then h-z-(if x then 1 else 0)-(if p then 1 else 0)
        else (if p then 1 else 0)-z-(if x then 1 else 0)) else 1)) /
-    Real.sqrt (h+1-2*(if p then 1 else 0))
+    𝒯         (h+1-2*(if p then 1 else 0))
 
 def gap (h : ℝ) (p q : Prop) : ℝ :=
   if p then (if q then 1 else h) else if q then -h else 1
 
 lemma root_identity (h : ℝ) (hh : 1 < h) :
-    Real.sqrt (1 - (h⁻¹)^2) = Real.sqrt (h-1) * Real.sqrt (h+1) / h := by
+    𝒯         (1 - (h⁻¹)^2) = 𝒯         (h-1) * 𝒯         (h+1) / h := by
   have hp : 0 < h := by linarith
   rw [show 1 - (h⁻¹)^2 = (h-1)*(h+1)/h^2 by field_simp; ring,
-    Real.sqrt_div (mul_nonneg (by linarith) (by linarith)),
-    Real.sqrt_mul (by linarith : 0 ≤ h-1), Real.sqrt_sq hp.le]
+    𝖐             (mul_nonneg (by linarith) (by linarith)),
+    𝖏             (by linarith : 0 ≤ h-1), 𝖍            hp.le]
 
 lemma mix_left (h A B C : ℝ) (hh : 1 < h) (he : h*A = -B+(h+1)*C) :
-    A / Real.sqrt (h+1) = (-h)⁻¹ * (B / Real.sqrt (h+1)) +
-      Real.sqrt (1 - ((-h)⁻¹)^2) * (C / Real.sqrt (h-1)) := by
+    A / 𝒯         (h+1) = (-h)⁻¹ * (B / 𝒯         (h+1)) +
+      𝒯         (1 - ((-h)⁻¹)^2) * (C / 𝒯         (h-1)) := by
   have hp : 0 < h := by linarith
   have hm : 0 < h-1 := by linarith
   rw [inv_neg, neg_sq, root_identity h hh]
   field_simp
-  nlinarith [congrArg (fun r => r*C) (Real.sq_sqrt (by positivity : 0 ≤ h+1))]
+  nlinarith [congrArg (fun r => r*C) (𝔔            (by positivity : 0 ≤ h+1))]
 
 lemma mix_right (h A B C : ℝ) (hh : 1 < h) (he : h*A = B+(h-1)*C) :
-    A / Real.sqrt (h-1) = h⁻¹ * (B / Real.sqrt (h-1)) +
-      Real.sqrt (1 - (h⁻¹)^2) * (C / Real.sqrt (h+1)) := by
+    A / 𝒯         (h-1) = h⁻¹ * (B / 𝒯         (h-1)) +
+      𝒯         (1 - (h⁻¹)^2) * (C / 𝒯         (h+1)) := by
   have hp : 0 < h := by linarith
   have hm : 0 < h-1 := by linarith
   rw [root_identity h hh]
   field_simp
-  nlinarith [congrArg (fun r => r*C) (Real.sq_sqrt hm.le)]
+  nlinarith [congrArg (fun r => r*C) (𝔔            hm.le)]
 
 lemma pair_swap (h z : ℝ) (p q x y : Prop) (hh : 1 ≤ h)
     (hp : p → 1 < h) (hz : h = 1 → z = 0) :
     pair h z p q y x = (gap h p q)⁻¹ * pair h z p q x y +
-      Real.sqrt (1-((gap h p q)⁻¹)^2) * pair h z q p x y := by
+      𝒯         (1-((gap h p q)⁻¹)^2) * pair h z q p x y := by
   by_cases h₁ : p <;> by_cases h₂ : q
   · by_cases hx : x <;> by_cases hy : y <;> simp [pair,gap,h₁,h₂,hx,hy] <;> ring
   · have hl := hp h₁
@@ -2136,15 +2145,15 @@ lemma flip_cnt (i : Fin n) (P : Finset (Fin (n+1))) {r : ℕ} (hr : r ≠ i.val+
     split_ifs <;> subst_vars <;> simp only [Fin.val_succ, Fin.val_castSucc] <;> omega
   unfold cnt
   symm
-  refine Finset.card_bij (fun x _ => adjacentSwap i x) ?_ ?_ ?_
+  refine 𝔅               (fun x _ => adjacentSwap i x) ?_ ?_ ?_
   · intro x hx
-    exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ (Finset.mem_filter.mp hx).1,
-      (hlt x).mpr (Finset.mem_filter.mp hx).2⟩
+    exact 𝒜.mpr                 ⟨𝔏                       _ (𝒜.mp                 hx).1,
+      (hlt x).mpr (𝒜.mp                 hx).2⟩
   · exact fun x _ y _ h => (adjacentSwap i).injective h
   · intro y hy
-    obtain ⟨hm,hle⟩ := Finset.mem_filter.mp hy
-    obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hm
-    exact ⟨x, Finset.mem_filter.mpr ⟨hx,(hlt x).mp hle⟩,rfl⟩
+    obtain ⟨hm,hle⟩ := 𝒜.mp                 hy
+    obtain ⟨x,hx,rfl⟩ := 𝓆.mp                hm
+    exact ⟨x, 𝒜.mpr                 ⟨hx,(hlt x).mp hle⟩,rfl⟩
 
 lemma factor_congr (P Q S R : Finset (Fin N)) (t : ℕ)
     (hc : cnt P t = cnt Q t) (hd : cnt S t = cnt R t)
@@ -2175,7 +2184,7 @@ def offset (i : Fin n) (P S : Finset (Fin (n+1))) : ℝ := (cnt S i.val:ℝ) - c
 
 lemma factor_pair (i : Fin n) (P S : Finset (Fin (n+1))) :
     factor P S i.val * factor P S (i.val+1) =
-    (weight i.val (cnt P i.val) * Real.sqrt ((i.val:ℝ)+1+1)) *
+    (weight i.val (cnt P i.val) * 𝒯         ((i.val:ℝ)+1+1)) *
       pair (heightAt i P) (offset i P S) (i.castSucc ∈ P) (i.succ ∈ P)
         (i.castSucc ∈ S) (i.succ ∈ S) := by
   have ha (A : Finset (Fin (n+1))) :
@@ -2201,11 +2210,11 @@ lemma height_at_least (i : Fin n) (P : Finset (Fin (n+1))) (hg : Good P (n+1)) :
 
 lemma amp_swap (i : Fin n) (P S : Finset (Fin (n+1))) (hg : Good P (n+1)) :
     amp P (flipAt i S) (n+1) = (diff i P)⁻¹ * amp P S (n+1) +
-      Real.sqrt (1-((diff i P)⁻¹)^2) * amp (flipAt i P) S (n+1) := by
+      𝒯         (1-((diff i P)⁻¹)^2) * amp (flipAt i P) S (n+1) := by
   let t := i.val
-  let post (A B : Finset (Fin (n+1))) := ∏ r ∈ Finset.range (n+1-(t+2)), factor A B (t+2+r)
+  let post (A B : Finset (Fin (n+1))) := ∏ r ∈ 𝔐            (n+1-(t+2)), factor A B (t+2+r)
   let common (A B : Finset (Fin (n+1))) :=
-    amp A B t * (weight t (cnt A t) * Real.sqrt ((t:ℝ)+1+1)) * post A B
+    amp A B t * (weight t (cnt A t) * 𝒯         ((t:ℝ)+1+1)) * post A B
   have expand (A B : Finset (Fin (n+1))) :
       amp A B (n+1) = common A B *
         pair (heightAt i A) (offset i A B) (i.castSucc ∈ A) (i.succ ∈ A)
@@ -2213,22 +2222,22 @@ lemma amp_swap (i : Fin n) (P S : Finset (Fin (n+1))) (hg : Good P (n+1)) :
     have hcut : n+1 = t+2+(n+1-(t+2)) := by dsimp [t]; omega
     unfold amp common post
     conv => lhs; arg 1; rw [hcut]
-    rw [Finset.prod_range_add,Finset.prod_range_succ,Finset.prod_range_succ,mul_assoc
-      (∏ x ∈ Finset.range t, factor A B x) (factor A B t),factor_pair i A B]
+    rw [𝕵                    ,𝓮                     ,𝓮                     ,mul_assoc
+      (∏ x ∈ 𝔐            t, factor A B x) (factor A B t),factor_pair i A B]
     unfold amp
     dsimp only [t]
     ring
   have pre1 : amp (flipAt i P) S t = amp P S t :=
-    Finset.prod_congr rfl fun r hr => (factor_flip i P S
-      (Finset.mem_range.mp hr).ne (by have h := Finset.mem_range.mp hr; dsimp [t] at h; omega)).1
+    𝓁                 rfl fun r hr => (factor_flip i P S
+      (𝓒.mp                hr).ne (by have h := 𝓒.mp                hr; dsimp [t] at h; omega)).1
   have pre2 : amp P (flipAt i S) t = amp P S t :=
-    Finset.prod_congr rfl fun r hr => (factor_flip i P S
-      (Finset.mem_range.mp hr).ne (by have h := Finset.mem_range.mp hr; dsimp [t] at h; omega)).2
+    𝓁                 rfl fun r hr => (factor_flip i P S
+      (𝓒.mp                hr).ne (by have h := 𝓒.mp                hr; dsimp [t] at h; omega)).2
   have post1 : post (flipAt i P) S = post P S :=
-    Finset.prod_congr rfl fun r _ => (factor_flip (t := t+2+r) i P S
+    𝓁                 rfl fun r _ => (factor_flip (t := t+2+r) i P S
       (by dsimp [t];omega) (by dsimp [t];omega)).1
   have post2 : post P (flipAt i S) = post P S :=
-    Finset.prod_congr rfl fun r _ => (factor_flip (t := t+2+r) i P S
+    𝓁                 rfl fun r _ => (factor_flip (t := t+2+r) i P S
       (by dsimp [t];omega) (by dsimp [t];omega)).2
   have hcf (A : Finset (Fin (n+1))) : cnt (flipAt i A) i.val = cnt A i.val :=
     flip_cnt i A (by omega)
@@ -2267,12 +2276,12 @@ lemma diff_content {j : ℕ} (hj : 2*j ≤ n+1) (T : Tableau (twoRow (n+1) j)) (
   have hn (A : Finset (Fin (n+1))) :
       cnt A i.succ.val = cnt A i.val + if i.castSucc ∈ A then 1 else 0 := cnt_next A i.castSucc
   simp only [content,binary_col hh,binary_row hh,hn,Fin.val_castSucc,diff,gap,heightAt,
-    Finset.mem_compl]
+    𝓢               ]
   by_cases hp : i.castSucc ∈ path T <;> by_cases hq : i.succ ∈ path T <;>
     simp [hp,hq] <;> linarith
 
 lemma good_flip (P : Finset (Fin (n+1))) (i : Fin n) (hg : Good P (n+1))
-    (hm : Real.sqrt (1-((diff i P)⁻¹)^2) ≠ 0) :
+    (hm : 𝒯         (1-((diff i P)⁻¹)^2) ≠ 0) :
     Good (flipAt i P) (n+1) ∧ ¬ (i.castSucc ∈ P ↔ i.succ ∈ P) := by
   have hn : heightAt i P ≠ 1 := by
     intro he
@@ -2339,12 +2348,12 @@ lemma path_swap_iff {j : ℕ} (hj : 2*j ≤ n+1) (U T : Tableau (twoRow (n+1) j)
     rw [adjacentSwap, Equiv.swap_apply_of_ne_of_ne hx hy,flip_cnt i _ ht,flip_cnt i _ ht]
 
 lemma alt_exists {j : ℕ} (hj : 2*j ≤ n+1) (T : Tableau (twoRow (n+1) j)) (i : Fin n)
-    (hm : Real.sqrt (1-((diff i (path T))⁻¹)^2) ≠ 0) :
+    (hm : 𝒯         (1-((diff i (path T))⁻¹)^2) ≠ 0) :
     ∃ U : Tableau (twoRow (n+1) j), path U = flipAt i (path T) ∧ U ≠ T ∧
       ∀ W : Tableau (twoRow (n+1) j), (∀ z, W.val z = T.val (adjacentSwap i z)) ↔ W = U := by
   obtain ⟨hg, hne⟩ := good_flip _ i (path_good hj T) hm
   have hc : (flipAt i (path T)).card = j := by
-    rw [flipAt,Finset.card_image_of_injective _ (adjacentSwap i).injective,path_size hj]
+    rw [flipAt,𝓇                              _ (adjacentSwap i).injective,path_size hj]
   let U := ofPath j _ hg hc
   have hp : path U = flipAt i (path T) := ofPath_spec j _ hg hc
   refine ⟨U,hp,?_,?_⟩
@@ -2361,9 +2370,9 @@ lemma alt_exists {j : ℕ} (hj : 2*j ≤ n+1) (T : Tableau (twoRow (n+1) j)) (i 
 lemma vec_swap (P : Finset (Fin (n+1))) (hg : Good P (n+1)) (i : Fin n) :
     vec k (n+1) P ∘ setStep i =
       (diff i P)⁻¹ • vec k (n+1) P +
-      Real.sqrt (1-((diff i P)⁻¹)^2) • vec k (n+1) (flipAt i P) := by
+      𝒯         (1-((diff i P)⁻¹)^2) • vec k (n+1) (flipAt i P) := by
   ext S
-  simp only [Function.comp_apply, vec_end, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [𝕌                  , vec_end, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   exact amp_swap i P S.val hg
 
 lemma within_block (i : Fin n) (j : SubLabels n k) (S T : Tableau (twoRow (n+1) j.val))
@@ -2375,7 +2384,7 @@ lemma within_block (i : Fin n) (j : SubLabels n k) (S T : Tableau (twoRow (n+1) 
   rw [ht,vec_swap _ (path_good hj T),← ht]
   unfold generator
   simp only [diff_content hj]
-  by_cases hm : Real.sqrt (1-((diff i (path T))⁻¹)^2) = 0
+  by_cases hm : 𝒯         (1-((diff i (path T))⁻¹)^2) = 0
   · rw [hm,zero_smul,add_zero,map_smul,Finsupp.smul_apply,Module.Basis.repr_self_apply]
     by_cases h : S = T
     · subst S; simp
@@ -2402,7 +2411,7 @@ lemma cross_block (i : Fin n) (a b : SubLabels n k) (hne : a ≠ b)
     rw [Module.Basis.repr_self_apply]
     simp [hne.symm]
   rw [ht,vec_swap _ (path_good hj T),← ht]
-  by_cases hm : Real.sqrt (1-((diff i (path T))⁻¹)^2) = 0
+  by_cases hm : 𝒯         (1-((diff i (path T))⁻¹)^2) = 0
   · rw [hm,zero_smul,add_zero,map_smul,Finsupp.smul_apply,hf,smul_zero]
   · obtain ⟨U,hU,_⟩ := alt_exists hj T i hm
     have hv : B (.inr ⟨b,U⟩) = vec k (n+1) (flipAt i (path T)) := by
@@ -2419,9 +2428,9 @@ lemma subset_basis (n k : ℕ) (hk : k ≤ n+1) :
   intro i a b S T
   by_cases h : a = b
   · subst b
-    rw [Matrix.blockDiagonal'_apply_eq]
+    rw [𝓥                             ]
     exact Ballot.within_block i a S T B hB
-  · rw [Matrix.blockDiagonal'_apply_ne _ _ _ h]
+  · rw [𝓣                              _ _ _ h]
     exact Ballot.cross_block i a b h S T B hB
 
 lemma cell_ext {N : ℕ} {w : Shape N} {a b : Cell w} (h : a.1.val = b.1.val) (h' : a.2.val = b.2.val) :
@@ -2437,7 +2446,7 @@ variable {N n : ℕ} {w : Shape N}
 
 def pos (T : Tableau w) (i : Fin N) : ℕ × ℕ := ((T.val i).1.val, (T.val i).2.val)
 
-lemma pos_inj (T : Tableau w) : Function.Injective (pos T) := by
+lemma pos_inj (T : Tableau w) : 𝒦                  (pos T) := by
   intro i j h
   exact T.val.injective (cell_ext (congrArg Prod.fst h) (congrArg Prod.snd h))
 
@@ -2507,7 +2516,7 @@ lemma tab_unique (T U : Tableau w) (hw : Antitone w)
 
 lemma first_zero (T : Tableau w) (hw : Antitone w) (i : Fin N) (hi : i.val = 0) :
     content T i = 0 := by
-  obtain ⟨j,hj,he⟩ := upper (T := T) i (Nat.zero_le _) (Nat.zero_le _) hw
+  obtain ⟨j,hj,he⟩ := upper (T := T) i (𝓨           _) (𝓨           _) hw
   have heq : j = i := by omega
   subst j
   change ((pos T i).2:ℤ) - (pos T i).1 = 0
@@ -2577,9 +2586,9 @@ lemma sorted_perm (p : Equiv.Perm (Fin (n+1))) (h : StrictMono p) : ∀ x, p x =
 lemma connected (hw : Antitone v) (p : Tableau v → Prop) (T : Tableau v) (hT : p T)
     (hs : ∀ U V i, Sw U V i → p U → p V) (U : Tableau v) : p U := by
   let score := fun V : Tableau v => ∑ x : Fin (n+1), x.val * (U.val.symm (V.val x)).val
-  obtain ⟨V,hV,hmax⟩ := Finset.exists_max_image (Finset.univ.filter p) score
-    ⟨T,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hT⟩⟩
-  have hv := (Finset.mem_filter.mp hV).2
+  obtain ⟨V,hV,hmax⟩ := 𝖄                       (𝒥.filter           p) score
+    ⟨T,𝒜.mpr                 ⟨𝒢               _,hT⟩⟩
+  have hv := (𝒜.mp                 hV).2
   let q := V.val.trans U.val.symm
   suffices StrictMono q by
     have he : V = U := by
@@ -2593,21 +2602,21 @@ lemma connected (hw : Antitone v) (p : Tableau v → Prop) (T : Tableau v) (hT :
   by_contra! h
   have hlt := lt_of_le_of_ne h (q.injective.ne (show i.castSucc < i.succ from Fin.castSucc_lt_succ).ne')
   obtain ⟨W,hw'⟩ := increase V U hw i hlt
-  have hm := hmax W (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hs V W i hw' hv⟩)
+  have hm := hmax W (𝒜.mpr                 ⟨𝒢               _,hs V W i hw' hv⟩)
   let f := fun x : Fin (n+1) => x.val * (q x).val
   let g := fun x : Fin (n+1) => x.val * (q (adjacentSwap i x)).val
-  have he : score W = ∑ x, g x := Finset.sum_congr rfl fun x _ => by
+  have he : score W = ∑ x, g x := 𝒩                rfl fun x _ => by
     simp only [hw' x,g,q,Equiv.trans_apply]
   rw [he] at hm
   change ∑ x, g x ≤ ∑ x, f x at hm
-  let s := Finset.univ.erase i.castSucc
-  have hi : i.succ ∈ s := Finset.mem_erase.mpr ⟨(show i.castSucc < i.succ from Fin.castSucc_lt_succ).ne',Finset.mem_univ _⟩
+  let s := 𝒥.erase           i.castSucc
+  have hi : i.succ ∈ s := 𝒿.mpr                ⟨(show i.castSucc < i.succ from Fin.castSucc_lt_succ).ne',𝒢               _⟩
   have hsub : ∑ x ∈ s.erase i.succ, g x = ∑ x ∈ s.erase i.succ, f x := by
-    refine Finset.sum_congr rfl fun x hx => ?_
-    obtain ⟨h1,h2⟩ := Finset.mem_erase.mp hx
-    simp [g,f,adjacentSwap,Equiv.swap_apply_of_ne_of_ne (Finset.mem_erase.mp h2).1 h1]
-  rw [← Finset.sum_erase_add _ g (Finset.mem_univ i.castSucc), ← Finset.sum_erase_add _ f
-    (Finset.mem_univ i.castSucc),← Finset.sum_erase_add _ g hi, ← Finset.sum_erase_add _ f hi,hsub] at hm
+    refine 𝒩                rfl fun x hx => ?_
+    obtain ⟨h1,h2⟩ := 𝒿.mp                hx
+    simp [g,f,adjacentSwap,Equiv.swap_apply_of_ne_of_ne (𝒿.mp                h2).1 h1]
+  rw [← 𝒶                    _ g (𝒢               i.castSucc), ← 𝒶                    _ f
+    (𝒢               i.castSucc),← 𝒶                    _ g hi, ← 𝒶                    _ f hi,hsub] at hm
   simp only [g,f,adjacentSwap,Equiv.swap_apply_left,Equiv.swap_apply_right,Fin.val_succ,
     Fin.val_castSucc] at hm
   have hlt' : (q i.succ).val < (q i.castSucc).val := hlt
@@ -2622,7 +2631,7 @@ lemma sw_content {T U : Tableau v} {i : Fin n} (h : Sw T U i) (z : Fin (n+1)) :
 def delta (T : Tableau v) (i : Fin n) : ℝ :=
   ((content T i.succ - content T i.castSucc : ℤ) : ℝ)
 
-def beta (T : Tableau v) (i : Fin n) : ℝ := Real.sqrt (1 - (delta T i)⁻¹ ^ 2)
+def beta (T : Tableau v) (i : Fin n) : ℝ := 𝒯         (1 - (delta T i)⁻¹ ^ 2)
 
 lemma sw_delta {T U : Tableau v} {i : Fin n} (h : Sw T U i) :
     delta U i = -delta T i := by
@@ -2685,11 +2694,11 @@ lemma small_gap (T : Tableau v) (i : Fin n) (hw : Antitone v) (h : ¬∃ U, Sw T
     · have hcol : (pos T i.castSucc).2 < (pos T i.succ).2 :=
         hc.lt_of_ne (fun e => he (Prod.ext hrow e))
       have hh := hmid (pos T i.castSucc).1 ((pos T i.castSucc).2+1)
-        ⟨le_rfl,Nat.le_succ _⟩ ⟨hr,hcol⟩
+        ⟨le_rfl,𝔧           _⟩ ⟨hr,hcol⟩
       simp only [pos,Prod.mk.injEq,content] at hh hrow ⊢
       omega
     · have hh := hmid ((pos T i.castSucc).1+1) (pos T i.castSucc).2
-        ⟨Nat.le_succ _,le_rfl⟩ ⟨hrow,hc⟩
+        ⟨𝔧           _,le_rfl⟩ ⟨hrow,hc⟩
       simp only [pos,Prod.mk.injEq,content] at hh ⊢
       omega
   unfold delta
@@ -2763,7 +2772,7 @@ lemma jm_one (j : Fin (n+1)) :
   | zero => simp [jm]
   | succ i ih =>
     have he : shift i (fun _ => 1) = fun _ => 1 := rfl
-    rw [jm_step,he,ih,map_smul,he,Fin.val_succ,Fin.val_castSucc,Nat.cast_add,Nat.cast_one,
+    rw [jm_step,he,ih,map_smul,he,Fin.val_succ,Fin.val_castSucc,Nat.cast_add,𝔙           ,
       add_smul,one_smul]
 
 abbrev Sh (n : ℕ) := ↥(nontrivialShapes n)
@@ -2774,16 +2783,16 @@ def eig : Lab n → Fin (n+1) → ℝ
   | .inl _ => fun i => i.val
   | .inr ⟨_,T⟩ => coeff T
 
-lemma anti (s : Sh n) : Antitone s.val := (Finset.mem_filter.mp s.property).2.1
+lemma anti (s : Sh n) : Antitone s.val := (𝒜.mp                 s.property).2.1
 
-lemma eig_inj : Function.Injective (eig (n := n)) := by
+lemma eig_inj : 𝒦                  (eig (n := n)) := by
   have hm (s : Sh n) (T : Tableau s.val) : (fun i : Fin (n+1) => (i.val:ℝ)) ≠ coeff T := by
     intro h
     have h1 : content T (Fin.last n) = n := by
       have he := (congrFun h (Fin.last n)).symm
       simp only [coeff,Fin.val_last] at he
       exact_mod_cast he
-    have h2 := (Finset.mem_filter.mp s.property).2.2.2
+    have h2 := (𝒜.mp                 s.property).2.2.2
     have h3 := (T.val (Fin.last n)).2.isLt
     have h4 : (s.val (T.val (Fin.last n)).1).val ≤ (s.val 0).val := anti s (Fin.zero_le _)
     unfold content at h1
@@ -2803,13 +2812,13 @@ lemma eig_inj : Function.Injective (eig (n := n)) := by
 lemma separate (s : Finset (Lab n)) (F : Lab n → Space n)
     (he : ∀ x (j : Fin (n+1)), jm n j.val (F x) = eig x j • F x)
     (hz : ∑ x ∈ s, F x = 0) (x : Lab n) (hx : x ∈ s) : F x = 0 := by
-  induction s using Finset.induction_on generalizing F x with
+  induction s using 𝖀                   generalizing F x with
   | empty => simp at hx
   | @insert a s ha ih =>
-    rw [Finset.sum_insert ha] at hz
+    rw [𝔬                 ha] at hz
     have vanish (b : Lab n) (hb : b ∈ s) : F b = 0 := by
       have hne : eig b ≠ eig a := eig_inj.ne (fun h => ha (h ▸ hb))
-      obtain ⟨j,hj⟩ := Function.ne_iff.mp hne
+      obtain ⟨j,hj⟩ := 𝕊.mp               hne
       let H := fun t => (eig t j - eig a j) • F t
       have hh : ∑ t ∈ s, H t = 0 := by
         have heq := congrArg (jm n j.val) hz
@@ -2817,13 +2826,13 @@ lemma separate (s : Finset (Lab n)) (F : Lab n → Space n)
         simp_rw [he] at heq
         have he' := congrArg (fun v : Space n => eig a j • v) hz
         simp only [smul_add,smul_zero] at he'
-        simp only [H,sub_smul, Finset.sum_sub_distrib,← Finset.smul_sum]
+        simp only [H,sub_smul, 𝓉                     ,← 𝔄              ]
         exact sub_eq_zero.mpr (add_left_cancel (heq.trans he'.symm))
       have hv := ih H (fun t l => by
         simp only [H,map_smul,he]; rw [smul_comm]) hh b hb
       exact (smul_eq_zero.mp hv).resolve_left (sub_ne_zero.mpr hj)
-    rcases Finset.mem_insert.mp hx with rfl|h
-    · rwa [Finset.sum_eq_zero vanish,add_zero] at hz
+    rcases 𝒪.mp                 hx with rfl|h
+    · rwa [𝓙                  vanish,add_zero] at hz
     · exact vanish x h
 
 abbrev Family (n : ℕ) := ∀ s : Sh n, Tableau s.val → Tableau s.val → Space n
@@ -2837,26 +2846,26 @@ def colF (F : Family n) (c : K n → ℝ) : Lab n → Space n
   | .inr ⟨s,T⟩ => ∑ A : Tableau s.val, c (.inr ⟨⟨s,A⟩,T⟩) • F s A T
 
 lemma col_comm {A : Type} [Fintype A] (f : A → A → Space n) :
-    (∑ t, ∑ a, f a t) = ∑ a, ∑ t, f a t := Finset.sum_comm
+    (∑ t, ∑ a, f a t) = ∑ a, ∑ t, f a t := 𝓖              
 
 set_option maxHeartbeats 800000 in
 lemma independent (F : Family n) (hf : ∀ s, Transform s.val (F s)) :
     LinearIndependent ℝ (vecF F) := by
-  rw [Fintype.linearIndependent_iff]
+  rw [𝕎                            ]
   intro c hc
   have hz : ∑ x, colF F c x = 0 := by
     rw [← hc]
-    simp only [Fintype.sum_sum_type, Fintype.sum_sigma,colF,vecF,Fintype.sum_unique]
+    simp only [𝔓                   , 𝔦                ,colF,vecF,𝓗                 ]
     apply congrArg (fun z : Space n => c (.inl ()) • (fun _ : GroupN n => (1:ℝ)) + z)
-    refine Finset.sum_congr rfl fun s _ => ?_
+    refine 𝒩                rfl fun s _ => ?_
     exact col_comm (n := n) (fun a t : Tableau s.val => c (.inr ⟨⟨s,a⟩,t⟩) • F s a t)
   have he (x : Lab n) (j : Fin (n+1)) :
       jm n j.val (colF F c x) = eig x j • colF F c x := by
     rcases x with _|⟨s,T⟩
     · simp only [colF,eig,map_smul,jm_one]; rw [smul_comm]
-    · simp only [colF,eig,map_sum,Finset.smul_sum,map_smul,jm_eval (anti s) (hf s)]
-      exact Finset.sum_congr rfl fun A _ => smul_comm _ _ _
-  have h := fun x => separate _ _ he hz x (Finset.mem_univ _)
+    · simp only [colF,eig,map_sum,𝔄              ,map_smul,jm_eval (anti s) (hf s)]
+      exact 𝒩                rfl fun A _ => smul_comm _ _ _
+  have h := fun x => separate _ _ he hz x (𝒢               _)
   rintro (⟨⟩|⟨⟨s,A⟩,T⟩)
   · simpa [colF] using congrFun (h (.inl ())) 1
   · let d := fun U : Tableau s.val => c (.inr ⟨⟨s,U⟩,T⟩)
@@ -2864,21 +2873,21 @@ lemma independent (F : Family n) (hf : ∀ s, Transform s.val (F s)) :
     have hp : p T := h (.inr ⟨s,T⟩)
     have hstep (X Y : Tableau s.val) (i : Fin n) (hs : Sw X Y i) (hx : p X) : p Y := by
       have hy := congrArg (shift i) (show ∑ U, d U • F s U X = 0 from hx)
-      simp only [map_sum,map_smul,(hf s).2.2 _ _ _ _ hs,smul_add, Finset.sum_add_distrib,map_zero] at hy
+      simp only [map_sum,map_smul,(hf s).2.2 _ _ _ _ hs,smul_add, 𝓊                     ,map_zero] at hy
       simp_rw [smul_comm (d _) (delta X i)⁻¹, smul_comm (d _) (beta X i),
-        ← Finset.smul_sum] at hy
+        ← 𝔄              ] at hy
       unfold p at hx
       rw [hx,smul_zero,zero_add] at hy
       have hb : beta X i ≠ 0 := by
         apply ne_of_gt
-        apply Real.sqrt_pos.mpr
+        apply 𝖎.mpr            
         rw [inv_pow]
         have hlt : 1 < delta X i ^ 2 := by rcases sw_big (anti s) hs with h|h <;> nlinarith
         exact sub_pos.mpr (inv_lt_one_of_one_lt₀ hlt)
       exact (smul_eq_zero.mp hy).resolve_left hb
     have hh := congrFun (show ∑ U, d U • F s U A = 0 from connected (anti s) p T hp hstep A) 1
-    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,(hf s).1,
-      mul_ite,mul_one,mul_zero,Finset.sum_ite_eq', Finset.mem_univ, if_true, Pi.zero_apply] at hh
+    simp only [𝕮               ,Pi.smul_apply,smul_eq_mul,(hf s).1,
+      mul_ite,mul_one,mul_zero,𝓼                 , 𝒢              , if_true, Pi.zero_apply] at hh
     exact hh
 
 lemma sw_ne {T U : Tableau v} {i : Fin n} (h : Sw T U i) : T ≠ U := by
@@ -2893,7 +2902,7 @@ lemma formula (F : Family n) (hf : ∀ s, Transform s.val (F s)) (i : Fin n) (s 
     shift i (F s A T) = ∑ U, generator s.val i U T • F s A U := by
   by_cases h : ∃ U, Sw T U i
   · obtain ⟨U,hU⟩ := h
-    rw [Fintype.sum_eq_add T U (sw_ne hU), (hf s).2.2 A T U i hU]
+    rw [𝔟                  T U (sw_ne hU), (hf s).2.2 A T U i hU]
     · simp [generator,delta,beta,(sw_ne hU).symm,show ∀ z, U.val z = T.val (adjacentSwap i z) from hU]
     · rintro W ⟨hne,hw⟩
       have hn : ¬ ∀ z, W.val z = T.val (adjacentSwap i z) := by
@@ -2901,17 +2910,17 @@ lemma formula (F : Family n) (hf : ∀ s, Transform s.val (F s)) (i : Fin n) (s 
         apply hw
         exact Subtype.ext (Equiv.ext fun z => (he z).trans (hU z).symm)
       simp [generator,hne,hn]
-  · rw [Fintype.sum_eq_single T, (hf s).2.1 A T i h]
+  · rw [𝓱                     T, (hf s).2.1 A T i h]
     · simp [generator,delta]
     · intro U hu
       have hn : ¬ ∀ z, U.val z = T.val (adjacentSwap i z) := fun he => h ⟨U,he⟩
       simp [generator,hu,hn]
 
 lemma reg_basis_of (F : Family n) (hf : ∀ s, Transform s.val (F s))
-    (hc : Fintype.card (K n) = (n+1).factorial) :
+    (hc : 𝒞            (K n) = (n+1).factorial) :
     HasYoungBasis (permStep (n := n)) (regShape n) := by
-  have hd : Fintype.card (K n) = Module.finrank ℝ (Space n) := by
-    rw [Module.finrank_pi, Fintype.card_perm, Fintype.card_fin,hc]
+  have hd : 𝒞            (K n) = Module.finrank ℝ (Space n) := by
+    rw [Module.finrank_pi, 𝓽                , 𝒵               ,hc]
   let B := basisOfLinearIndependentOfCardEqFinrank (independent F hf) hd
   have hb : ⇑B = vecF F := coe_basisOfLinearIndependentOfCardEqFinrank _ _
   refine ⟨B,by rw [hb];rfl,?_⟩
@@ -2925,9 +2934,9 @@ lemma reg_basis_of (F : Family n) (hf : ∀ s, Transform s.val (F s))
   simp only [map_smul, Finsupp.smul_apply,Module.Basis.repr_self_apply,smul_eq_mul]
   by_cases hab : a = b
   · subst a
-    rw [Matrix.blockDiagonal'_apply_eq]
+    rw [𝓥                             ]
     simp
-  · rw [Matrix.blockDiagonal'_apply_ne _ _ _ hab]
+  · rw [𝓣                              _ _ _ hab]
     simp [Ne.symm hab]
 
 namespace Bubble
@@ -2940,15 +2949,15 @@ def rank (p : GroupN n) := ∑ x : Fin (n+1), x.val * (n-(p x).val)
 lemma dec {p : GroupN n} {i : Fin n} (h : desc p i) : rank (permStep i p) < rank p := by
   let f := fun x : Fin (n+1) => x.val * (n-(p x).val)
   let g := fun x : Fin (n+1) => x.val * (n-(p (adjacentSwap i x)).val)
-  let s := Finset.univ.erase i.castSucc
-  have hi : i.succ ∈ s := Finset.mem_erase.mpr ⟨(show i.castSucc < i.succ from Fin.castSucc_lt_succ).ne',Finset.mem_univ _⟩
+  let s := 𝒥.erase           i.castSucc
+  have hi : i.succ ∈ s := 𝒿.mpr                ⟨(show i.castSucc < i.succ from Fin.castSucc_lt_succ).ne',𝒢               _⟩
   have hsub : ∑ x ∈ s.erase i.succ, g x = ∑ x ∈ s.erase i.succ, f x := by
-    refine Finset.sum_congr rfl fun x hx => ?_
-    obtain ⟨h1,h2⟩ := Finset.mem_erase.mp hx
-    simp [g,f,adjacentSwap,Equiv.swap_apply_of_ne_of_ne (Finset.mem_erase.mp h2).1 h1]
+    refine 𝒩                rfl fun x hx => ?_
+    obtain ⟨h1,h2⟩ := 𝒿.mp                hx
+    simp [g,f,adjacentSwap,Equiv.swap_apply_of_ne_of_ne (𝒿.mp                h2).1 h1]
   change ∑ x, g x < ∑ x, f x
-  rw [← Finset.sum_erase_add _ g (Finset.mem_univ i.castSucc),← Finset.sum_erase_add _ f
-    (Finset.mem_univ i.castSucc),← Finset.sum_erase_add _ g hi,← Finset.sum_erase_add _ f hi,hsub]
+  rw [← 𝒶                    _ g (𝒢               i.castSucc),← 𝒶                    _ f
+    (𝒢               i.castSucc),← 𝒶                    _ g hi,← 𝒶                    _ f hi,hsub]
   simp only [g,f,adjacentSwap,Equiv.swap_apply_left,Equiv.swap_apply_right,Fin.val_succ,
     Fin.val_castSucc,add_mul,one_mul]
   have hlt : (p i.succ).val < (p i.castSucc).val := h
@@ -3083,7 +3092,7 @@ abbrev Fill (v : Shape (n+1)) := Fin (n+1) ≃ Cell v
 def slide (i : Fin n) (t : Fill v) : Fill v := (adjacentSwap i).trans t
 def color (t : Fill v) (i : Fin (n+1)) : ℝ := ((t i).2.val:ℝ) - (t i).1.val
 def d (i : Fin n) (t : Fill v) : ℝ := color t i.succ - color t i.castSucc
-def b (x : ℝ) := Real.sqrt (1 - x⁻¹^2)
+def b (x : ℝ) := 𝒯         (1 - x⁻¹^2)
 def act (i : Fin n) (f : Fill v → ℝ) (t : Fill v) :=
   (d i t)⁻¹ * f t + b (d i t) * f (slide i t)
 def restrictF (f : Fill v → ℝ) : Tableau v → ℝ := fun T => f T.val
@@ -3102,7 +3111,7 @@ lemma abs_d (hw : Antitone v) (T : Tableau v) (i : Fin n) :
   · rcases small_gap T i hw h with h|h <;> rw [h] <;> norm_num
 
 lemma b_sq {x : ℝ} (hx : 1 ≤ x^2) : b x ^ 2 = 1 - x⁻¹^2 := by
-  apply Real.sq_sqrt
+  apply 𝔔           
   rw [inv_pow]
   exact sub_nonneg.mpr (inv_le_one_of_one_le₀ hx)
 
@@ -3246,107 +3255,107 @@ variable {N : ℕ}
 abbrev Box (N : ℕ) := Fin N × Fin N
 abbrev Node (N : ℕ) := {s : Finset (Box N) // ∀ a ∈ s, ∀ b : Box N, b ≤ a → b ∈ s}
 def E (s t : Node N) := s.val ⊆ t.val ∧ s.val.card + 1 = t.val.card
-def up (s : Node N) := Finset.univ.filter (E s)
-def dn (s : Node N) := Finset.univ.filter (fun t => E t s)
-def topSet (s : Node N) (i : Fin N) := Finset.univ.filter (fun j => (i,j) ∈ s.val)
+def up (s : Node N) := 𝒥.filter           (E s)
+def dn (s : Node N) := 𝒥.filter           (fun t => E t s)
+def topSet (s : Node N) (i : Fin N) := 𝒥.filter           (fun j => (i,j) ∈ s.val)
 def len (s : Node N) (i : Fin N) := (topSet s i).card
 
 lemma mem (s : Node N) (i j : Fin N) : (i,j) ∈ s.val ↔ j.val < len s i := by
   constructor
   · intro h
-    have hsub : Finset.univ.filter (fun x : Fin N => x.val < j.val+1) ⊆ topSet s i := by
+    have hsub : 𝒥.filter           (fun x : Fin N => x.val < j.val+1) ⊆ topSet s i := by
       intro x hx
-      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,s.property _ h _ ⟨le_rfl,
-        show x.val ≤ j.val from Nat.le_of_lt_succ (Finset.mem_filter.mp hx).2⟩⟩
-    have hc := Finset.card_le_card hsub
+      exact 𝒜.mpr                 ⟨𝒢               _,s.property _ h _ ⟨le_rfl,
+        show x.val ≤ j.val from 𝔃                 (𝒜.mp                 hx).2⟩⟩
+    have hc := 𝓔                   hsub
     rw [Fin.card_filter_val_lt,min_eq_right j.isLt] at hc
     exact hc
   · intro h
     by_contra hn
-    have hsub : topSet s i ⊆ Finset.univ.filter (fun x : Fin N => x.val < j.val) := by
+    have hsub : topSet s i ⊆ 𝒥.filter           (fun x : Fin N => x.val < j.val) := by
       intro x hx
-      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
+      refine 𝒜.mpr                 ⟨𝒢               _,?_⟩
       by_contra! he
-      exact hn (s.property _ (Finset.mem_filter.mp hx).2 _ ⟨le_rfl,he⟩)
-    have hc := Finset.card_le_card hsub
+      exact hn (s.property _ (𝒜.mp                 hx).2 _ ⟨le_rfl,he⟩)
+    have hc := 𝓔                   hsub
     rw [Fin.card_filter_val_lt,min_eq_right j.isLt.le] at hc
     exact h.not_ge hc
 
 lemma len_anti (s : Node N) : Antitone (len s) := by
   intro i j hij
-  apply Finset.card_le_card
+  apply 𝓔                  
   intro x hx
-  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,s.property _ (Finset.mem_filter.mp hx).2 _
+  exact 𝒜.mpr                 ⟨𝒢               _,s.property _ (𝒜.mp                 hx).2 _
     ⟨hij,le_rfl⟩⟩
 
 lemma sum_len (s : Node N) : ∑ i, len s i = s.val.card := by
-  have he : s.val = Finset.univ.biUnion (fun i => (topSet s i).image (fun j => (i,j))) := by
+  have he : s.val = 𝒥.biUnion           (fun i => (topSet s i).image (fun j => (i,j))) := by
     ext ⟨i,j⟩
     simp [topSet]
   conv => rhs; rw [he]
-  rw [Finset.card_biUnion]
-  · exact Finset.sum_congr rfl fun i _ =>
-      (Finset.card_image_of_injective _ (fun a b h => (Prod.mk.inj h).2)).symm
+  rw [𝖋                  ]
+  · exact 𝒩                rfl fun i _ =>
+      (𝓇                              _ (fun a b h => (Prod.mk.inj h).2)).symm
   · intro i _ j _ hij
-    rw [Function.onFun,Finset.disjoint_left]
+    rw [𝕆             ,𝖅                   ]
     rintro x ha hb
-    obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp ha
-    obtain ⟨b,_,h⟩ := Finset.mem_image.mp hb
+    obtain ⟨a,_,rfl⟩ := 𝓆.mp                ha
+    obtain ⟨b,_,h⟩ := 𝓆.mp                hb
     exact hij (Prod.mk.inj h).1.symm
 
 lemma missing {s t : Node N} (h : E s t) : ∃ a, a ∉ s.val ∧ insert a s.val = t.val := by
-  obtain ⟨a,ha⟩ := Finset.card_eq_one.mp (show (t.val \ s.val).card = 1 by
-    rw [Finset.card_sdiff_of_subset h.1,← h.2];simp)
-  have hm := Finset.mem_sdiff.mp (show a ∈ t.val \ s.val by rw [ha]; simp)
-  exact ⟨a,hm.2,Finset.eq_of_subset_of_card_le (Finset.insert_subset hm.1 h.1)
-    (by rw [Finset.card_insert_of_notMem hm.2,h.2])⟩
+  obtain ⟨a,ha⟩ := 𝖊.mp                  (show (t.val \ s.val).card = 1 by
+    rw [𝖆                           h.1,← h.2];simp)
+  have hm := 𝕻.mp                (show a ∈ t.val \ s.val by rw [ha]; simp)
+  exact ⟨a,hm.2,𝒴                              (𝕿                    hm.1 h.1)
+    (by rw [𝓋                            hm.2,h.2])⟩
 
 lemma add_at (s : Node N) (hs : s.val.card < N) (i : Fin N)
     (h : ∀ r < i, len s i < len s r) :
     ∃ t ∈ up s, ∃ j, (i,j) ∈ t.val ∧ (i,j) ∉ s.val := by
   have hc : len s i ≤ s.val.card := by
     rw [← sum_len]
-    exact Finset.single_le_sum (fun x _ => Nat.zero_le (len s x)) (Finset.mem_univ i)
+    exact 𝔗                    (fun x _ => 𝓨           (len s x)) (𝒢               i)
   let j : Fin N := ⟨len s i,by omega⟩
   have hn : (i,j) ∉ s.val := by rw [mem];exact lt_irrefl _
   let t := insert (i,j) s.val
   have ht : ∀ a ∈ t, ∀ b : Box N, b ≤ a → b ∈ t := by
     intro a ha b hb
-    rcases Finset.mem_insert.mp ha with he|he
+    rcases 𝒪.mp                 ha with he|he
     · subst a
       rcases b with ⟨r,c⟩
       have hr : r ≤ i := hb.1
       have hcol : c.val ≤ len s i := hb.2
       rcases hr.eq_or_lt with rfl|hl
       · rcases hcol.eq_or_lt with he|he
-        · exact Finset.mem_insert.mpr (Or.inl (Prod.ext rfl (Fin.ext he)))
-        · exact Finset.mem_insert.mpr (Or.inr ((mem _ _ _).mpr he))
-      · exact Finset.mem_insert.mpr (Or.inr ((mem _ _ _).mpr (lt_of_le_of_lt hcol (h r hl))))
-    · exact Finset.mem_insert.mpr (Or.inr (s.property _ he _ hb))
-  exact ⟨⟨t,ht⟩,Finset.mem_filter.mpr ⟨Finset.mem_univ _,Finset.subset_insert _ _,
-    (Finset.card_insert_of_notMem hn).symm⟩,j,Finset.mem_insert_self _ _,hn⟩
+        · exact 𝒪.mpr                 (Or.inl (Prod.ext rfl (Fin.ext he)))
+        · exact 𝒪.mpr                 (Or.inr ((mem _ _ _).mpr he))
+      · exact 𝒪.mpr                 (Or.inr ((mem _ _ _).mpr (lt_of_le_of_lt hcol (h r hl))))
+    · exact 𝒪.mpr                 (Or.inr (s.property _ he _ hb))
+  exact ⟨⟨t,ht⟩,𝒜.mpr                 ⟨𝒢               _,𝕳                    _ _,
+    (𝓋                            hn).symm⟩,j,𝓯                      _ _,hn⟩
 
 lemma diag_count (s : Node N) (hs : s.val.card < N) :
     (dn s).card + 1 ≤ (up s).card := by
-  have hex (t : ↥(dn s)) := missing (show E t.val s from (Finset.mem_filter.mp t.property).2)
+  have hex (t : ↥(dn s)) := missing (show E t.val s from (𝒜.mp                 t.property).2)
   choose a ha ea using hex
   have hm (t : ↥(dn s)) : a t ∈ s.val := by rw [← ea t];simp
   have high (t : ↥(dn s)) {x : Box N} (hx : x ∈ s.val) (hle : a t ≤ x) : x = a t := by
     rw [← ea t] at hx
-    exact (Finset.mem_insert.mp hx).resolve_right fun h => ha t (t.val.property _ h _ hle)
+    exact (𝒪.mp                 hx).resolve_right fun h => ha t (t.val.property _ h _ hle)
   have ltN (t : ↥(dn s)) : (a t).1.val + 1 < N := by
-    have hi : Finset.univ.filter (fun r : Fin N => r.val < (a t).1.val+1) ⊆
+    have hi : 𝒥.filter           (fun r : Fin N => r.val < (a t).1.val+1) ⊆
         s.val.image Prod.fst := by
       intro r hr
-      exact Finset.mem_image.mpr ⟨(r,(a t).2),s.property _ (hm t) _
-        ⟨Nat.le_of_lt_succ (Finset.mem_filter.mp hr).2,le_rfl⟩,rfl⟩
-    have hh := (Finset.card_le_card hi).trans Finset.card_image_le
+      exact 𝓆.mpr                ⟨(r,(a t).2),s.property _ (hm t) _
+        ⟨𝔃                 (𝒜.mp                 hr).2,le_rfl⟩,rfl⟩
+    have hh := (𝓔                   hi).trans 𝖉                   
     rw [Fin.card_filter_val_lt,min_eq_right (a t).1.isLt] at hh
     exact lt_of_le_of_lt hh hs
   let f : Option ↥(dn s) → Fin N
     | none => ⟨0,by omega⟩
     | some t => ⟨(a t).1.val+1,ltN t⟩
-  have hf : Function.Injective f := by
+  have hf : 𝒦                  f := by
     rintro (_|t) (_|u) he <;> simp [f,Fin.ext_iff] at he ⊢
     have hrow : (a t).1 = (a u).1 := Fin.ext he
     have heq : a t = a u := by
@@ -3365,23 +3374,23 @@ lemma diag_count (s : Node N) (hs : s.val.card < N) :
     cases o with
     | none => exact False.elim (Nat.not_lt_zero _ hr)
     | some t =>
-      have hr' : r ≤ (a t).1 := Nat.le_of_lt_succ hr
+      have hr' : r ≤ (a t).1 := 𝔃                 hr
       have h1 := (mem s _ _).mp (hm t)
       refine lt_of_le_of_lt ?_ (lt_of_lt_of_le h1 (len_anti s hr'))
       by_contra! h
       have hh := high t ((mem s _ _).mpr h) ⟨show (a t).1.val ≤ (a t).1.val+1 by omega,le_rfl⟩
       simpa [f,Fin.ext_iff] using congrArg Prod.fst hh
   choose g hg j hj using fun o => add_at s hs (f o) (he o)
-  have hgi : Function.Injective g := by
+  have hgi : 𝒦                  g := by
     intro x y heq
-    obtain ⟨z,hz,ez⟩ := missing (show E s (g y) from (Finset.mem_filter.mp (hg y)).2)
+    obtain ⟨z,hz,ez⟩ := missing (show E s (g y) from (𝒜.mp                 (hg y)).2)
     have h1 := (hj x).1
     have h2 := (hj y).1
     rw [heq,← ez] at h1
     rw [← ez] at h2
-    exact hf (congrArg Prod.fst (((Finset.mem_insert.mp h1).resolve_right (hj x).2).trans
-      ((Finset.mem_insert.mp h2).resolve_right (hj y).2).symm))
-  have hc := Fintype.card_le_of_injective (fun o => (⟨g o,hg o⟩ : ↥(up s)))
+    exact hf (congrArg Prod.fst (((𝒪.mp                 h1).resolve_right (hj x).2).trans
+      ((𝒪.mp                 h2).resolve_right (hj y).2).symm))
+  have hc := 𝓦                            (fun o => (⟨g o,hg o⟩ : ↥(up s)))
     (fun x y h => hgi (congrArg Subtype.val h))
   simpa using hc
 
@@ -3391,28 +3400,28 @@ lemma off_count (s t : Node N) (hne : s ≠ t) :
   · obtain ⟨r,hr⟩ := he
     have aux (u) (hu : u ∈ dn s ∩ dn t) :
         u.val = s.val ∩ t.val ∧ u.val.card+1 = s.val.card ∧ u.val.card+1 = t.val.card := by
-      have h := Finset.mem_inter.mp hu
-      obtain ⟨h1,h2⟩ := (show E u s from (Finset.mem_filter.mp h.1).2)
-      obtain ⟨h3,h4⟩ := (show E u t from (Finset.mem_filter.mp h.2).2)
-      refine ⟨Finset.eq_of_subset_of_card_le (Finset.subset_inter h1 h3) ?_,h2,h4⟩
+      have h := 𝓭.mp                hu
+      obtain ⟨h1,h2⟩ := (show E u s from (𝒜.mp                 h.1).2)
+      obtain ⟨h3,h4⟩ := (show E u t from (𝒜.mp                 h.2).2)
+      refine ⟨𝒴                              (𝕲                   h1 h3) ?_,h2,h4⟩
       by_contra! h
-      exact hne (Subtype.ext ((Finset.eq_of_subset_of_card_le Finset.inter_subset_left
+      exact hne (Subtype.ext ((𝒴                              𝔍                       
         (show s.val.card ≤ (s.val ∩ t.val).card by omega)).symm.trans
-        (Finset.eq_of_subset_of_card_le Finset.inter_subset_right (by omega))))
+        (𝒴                              𝔉                         (by omega))))
     obtain ⟨hi,h1,h2⟩ := aux _ hr
-    have hc := Finset.card_union_add_card_inter s.val t.val
+    have hc := 𝔀                                s.val t.val
     rw [← hi] at hc
     let u : Node N := ⟨s.val ∪ t.val,by
       intro a ha b hb
-      exact Finset.mem_union.mpr ((Finset.mem_union.mp ha).imp
+      exact 𝔯.mpr                ((𝔯.mp                ha).imp
         (fun h => s.property _ h _ hb) (fun h => t.property _ h _ hb))⟩
-    refine le_trans (show (dn s ∩ dn t).card ≤ 1 from Finset.card_le_one.mpr
+    refine le_trans (show (dn s ∩ dn t).card ≤ 1 from 𝖈.mpr                 
       fun x hx y hy => Subtype.ext ((aux x hx).1.trans (aux y hy).1.symm)) ?_
-    apply Finset.card_pos.mpr
-    exact ⟨u, Finset.mem_inter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,Finset.subset_union_left,
-      show s.val.card+1 = (s.val ∪ t.val).card by omega⟩, Finset.mem_filter.mpr
-      ⟨Finset.mem_univ _,Finset.subset_union_right,show t.val.card+1 = (s.val ∪ t.val).card by omega⟩⟩⟩
-  · simp [Finset.not_nonempty_iff_eq_empty.mp he]
+    apply 𝖇.mpr              
+    exact ⟨u, 𝓭.mpr                ⟨𝒜.mpr                 ⟨𝒢               _,𝕰                       ,
+      show s.val.card+1 = (s.val ∪ t.val).card by omega⟩, 𝒜.mpr                
+      ⟨𝒢               _,𝕯                        ,show t.val.card+1 = (s.val ∪ t.val).card by omega⟩⟩⟩
+  · simp [𝕺.mp                                he]
 
 def U (f : Node N → ℕ) (t : Node N) := ∑ s ∈ dn t, f s
 def D (f : Node N → ℕ) (t : Node N) := ∑ s ∈ up t, f s
@@ -3422,33 +3431,33 @@ lemma switch (s : Finset (Node N)) (F : Node N → Finset (Node N)) (f : Node N 
     ∑ y, (s.filter fun x => y ∈ F x).card * f y := by
   have hh (y) : (s.filter fun x => y ∈ F x).card * f y = ∑ _ ∈ s.filter (fun x => y ∈ F x), f y := by simp
   simp_rw [hh]
-  simp only [Finset.sum_filter]
-  rw [Finset.sum_comm]
+  simp only [𝓿                ]
+  rw [𝓖              ]
   simp
 
 lemma du (s : Node N) (f : Node N → ℕ) (hs : s.val.card < N) :
     U (D f) s + f s ≤ D (U f) s := by
   have hu (t : Node N) : (up s).filter (fun x => t ∈ dn x) = up s ∩ up t := by
     ext x
-    rw [Finset.mem_filter,Finset.mem_inter]
+    rw [𝒜                ,𝓭               ]
     exact and_congr_right fun _ => by simp [up,dn]
   have hd (t : Node N) : (dn s).filter (fun x => t ∈ up x) = dn s ∩ dn t := by
     ext x
-    rw [Finset.mem_filter,Finset.mem_inter]
+    rw [𝒜                ,𝓭               ]
     exact and_congr_right fun _ => by simp [up,dn]
   unfold U D
   rw [switch, switch]
   simp_rw [hu,hd]
-  conv => lhs; rhs; rw [← Finset.sum_ite_eq (Finset.univ : Finset (Node N)) s f |>.trans
-    (if_pos (Finset.mem_univ s))]
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_le_sum fun t _ => ?_
+  conv => lhs; rhs; rw [← 𝓠                 (𝒥           : Finset (Node N)) s f |>.trans
+    (if_pos (𝒢               s))]
+  rw [← 𝓊                     ]
+  refine 𝓜                 fun t _ => ?_
   by_cases he : s = t
   · subst t
-    simp only [Finset.inter_self,if_true]
-    simpa [add_mul] using Nat.mul_le_mul_right (f s) (diag_count s hs)
+    simp only [𝕽                ,if_true]
+    simpa [add_mul] using 𝔨                    (f s) (diag_count s hs)
   · rw [if_neg he,add_zero]
-    exact Nat.mul_le_mul_right _ (off_count s t he)
+    exact 𝔨                    _ (off_count s t he)
 
 def empty (N : ℕ) : Node N := ⟨∅,by simp⟩
 def ways (N : ℕ) : ℕ → Node N → ℕ
@@ -3462,9 +3471,9 @@ lemma support (t : ℕ) (s : Node N) (h : ways N t s ≠ 0) : s.val.card = t := 
     · subst s; rfl
     · simp [ways,he] at h
   | succ t ih =>
-    obtain ⟨x,hx,hv⟩ := Finset.exists_ne_zero_of_sum_ne_zero
+    obtain ⟨x,hx,hv⟩ := 𝖃                                   
       (show ∑ x ∈ dn s, ways N t x ≠ 0 from h)
-    exact (show E x s from (Finset.mem_filter.mp hx).2).2.symm.trans (by rw [ih x hv])
+    exact (show E x s from (𝒜.mp                 hx).2).2.symm.trans (by rw [ih x hv])
 
 lemma lower (t : ℕ) (ht : t < N) (s : Node N) :
     (t+1) * ways N t s ≤ D (ways N (t+1)) s := by
@@ -3476,12 +3485,12 @@ lemma lower (t : ℕ) (ht : t < N) (s : Node N) :
         (by rw [support _ _ h];omega))
   | succ t ih =>
     by_cases h : ways N (t+1) s = 0
-    · rw [h,mul_zero];exact Nat.zero_le _
+    · rw [h,mul_zero];exact 𝓨           _
     rw [Nat.succ_mul]
-    refine le_trans (Nat.add_le_add ?_ (le_refl _)) (du s (ways N (t+1))
+    refine le_trans (𝔾              ?_ (le_refl _)) (du s (ways N (t+1))
       (by rw [support _ _ h];exact ht))
-    rw [ways,U,Finset.mul_sum]
-    exact Finset.sum_le_sum fun x _ => ih (by omega) x
+    rw [ways,U,𝓃             ]
+    exact 𝓜                 fun x _ => ih (by omega) x
 
 lemma factorial_bound (t : ℕ) (ht : t ≤ N) :
     t.factorial ≤ ∑ s, ways N t s * ways N t s := by
@@ -3489,45 +3498,45 @@ lemma factorial_bound (t : ℕ) (ht : t ≤ N) :
   | zero => simp [ways]
   | succ t ih =>
     rw [Nat.factorial_succ]
-    refine le_trans (Nat.mul_le_mul_left _ (ih (by omega))) ?_
-    rw [Finset.mul_sum]
+    refine le_trans (𝔮                   _ (ih (by omega))) ?_
+    rw [𝓃             ]
     calc
       _ ≤ ∑ s, ways N t s * D (ways N (t+1)) s := by
-        refine Finset.sum_le_sum fun s _ => ?_
+        refine 𝓜                 fun s _ => ?_
         rw [mul_left_comm]
-        exact Nat.mul_le_mul_left _ (lower t ht s)
+        exact 𝔮                   _ (lower t ht s)
       _ = _ := by
-        simp only [D,up,Finset.sum_filter,Finset.mul_sum,mul_ite,mul_zero]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun s _ => ?_
-        conv => rhs; lhs; rw [ways,U,dn,Finset.sum_filter]
-        simp only [Finset.sum_mul,ite_mul,zero_mul]
+        simp only [D,up,𝓿                ,𝓃             ,mul_ite,mul_zero]
+        rw [𝓖              ]
+        refine 𝒩                rfl fun s _ => ?_
+        conv => rhs; lhs; rw [ways,U,dn,𝓿                ]
+        simp only [𝓵             ,ite_mul,zero_mul]
 
 abbrev Labelling (t : ℕ) (s : Node N) := {f : Fin t → Box N //
   (∀ x, x ∈ s.val ↔ ∃ i, f i = x) ∧ (∀ i j, f i ≤ f j → j ≤ i)}
 
-lemma lab_inj {s : Node N} {t : ℕ} (f : Labelling t s) : Function.Injective f.val :=
+lemma lab_inj {s : Node N} {t : ℕ} (f : Labelling t s) : 𝒦                  f.val :=
   fun i j h => le_antisymm (f.property.2 j i h.ge) (f.property.2 i j h.le)
 
-lemma count_le (t : ℕ) (s : Node N) : ways N t s ≤ Fintype.card (Labelling t s) := by
+lemma count_le (t : ℕ) (s : Node N) : ways N t s ≤ 𝒞            (Labelling t s) := by
   induction t generalizing s with
   | zero =>
     simp only [ways]
     split
     · rename_i he
       subst s
-      apply Fintype.card_pos_iff.mpr
+      apply 𝒽.mpr                   
       exact ⟨⟨Fin.elim0, by simp [empty], fun i => Fin.elim0 i⟩⟩
-    · exact Nat.zero_le _
+    · exact 𝓨           _
   | succ t ih =>
-    have hex (r : ↥(dn s)) := missing (show E r.val s from (Finset.mem_filter.mp r.property).2)
+    have hex (r : ↥(dn s)) := missing (show E r.val s from (𝒜.mp                 r.property).2)
     choose a ha ea using hex
     let L := Σ r : ↥(dn s), Labelling t r.val
     let g (l : L) : Fin (t+1) → Box N := Fin.cons (a l.1) l.2.val
     have hg (l : L) : (∀ x, x ∈ s.val ↔ ∃ i, g l i = x) ∧ ∀ i j, g l i ≤ g l j → j ≤ i := by
       constructor
       · intro x
-        rw [← ea l.1,Finset.mem_insert,l.2.property.1 x]
+        rw [← ea l.1,𝒪                ,l.2.property.1 x]
         constructor
         · rintro (h|⟨i,h⟩)
           · exact ⟨0,h.symm⟩
@@ -3547,7 +3556,7 @@ lemma count_le (t : ℕ) (s : Node N) : ways N t s ≤ Fintype.card (Labelling t
         · rename_i i j
           exact fun h => Fin.succ_le_succ_iff.mpr (l.2.property.2 i j h)
     let G : L → Labelling (t+1) s := fun l => ⟨g l,hg l⟩
-    have hinj : Function.Injective G := by
+    have hinj : 𝒦                  G := by
       rintro ⟨r,f⟩ ⟨q,b⟩ he
       have hx : f.val = b.val := funext fun i => congrArg (fun z : Labelling (t+1) s => z.val i.succ) he
       have hr : r = q := by
@@ -3557,16 +3566,16 @@ lemma count_le (t : ℕ) (s : Node N) : ways N t s ≤ Fintype.card (Labelling t
         rw [f.property.1,b.property.1,hx]
       subst q
       rw [show f = b from Subtype.ext hx]
-    refine le_trans ?_ (Fintype.card_le_of_injective G hinj)
-    rw [ways,U,Fintype.card_sigma,← Finset.sum_coe_sort]
-    exact Finset.sum_le_sum fun r _ => ih r.val
+    refine le_trans ?_ (𝓦                            G hinj)
+    rw [ways,U,𝓻                 ,← 𝓹                  ]
+    exact 𝓜                 fun r _ => ih r.val
 
 lemma bound_len (s : Node N) (i) : len s i ≤ N := by
-  simpa [len] using Finset.card_le_univ (topSet s i)
+  simpa [len] using 𝔣                   (topSet s i)
 
 def shape (s : Node N) : Shape N := fun i => ⟨len s i, Nat.lt_succ_of_le (bound_len s i)⟩
 
-lemma shape_inj : Function.Injective (shape (N := N)) := by
+lemma shape_inj : 𝒦                  (shape (N := N)) := by
   intro s t h
   apply Subtype.ext
   ext ⟨i,j⟩
@@ -3618,9 +3627,9 @@ def toTab (s : Node N) (f : Labelling N s) : Tableau (shape s) := by
     change (e a).rev < (e b).rev
     simpa using hh
 
-lemma count_tab (s : Node N) : ways N N s ≤ Fintype.card (Tableau (shape s)) := by
+lemma count_tab (s : Node N) : ways N N s ≤ 𝒞            (Tableau (shape s)) := by
   apply le_trans (count_le N s)
-  apply Fintype.card_le_of_injective (toTab s)
+  apply 𝓦                            (toTab s)
   intro f g h
   apply Subtype.ext
   funext i
@@ -3643,76 +3652,76 @@ lemma full_eq (s : Node (n+1)) (hs : s.val.card = n+1) (hh : len s 0 = n+1) :
   · subst i
     rw [flat_zero]; exact hh
   have he := sum_len s
-  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ 0),hh,hs] at he
-  have hle := Finset.single_le_sum (s := Finset.univ.erase (0 : Fin (n+1)))
-    (fun x _ => Nat.zero_le (len s x)) (Finset.mem_erase.mpr ⟨hi, Finset.mem_univ i⟩)
+  rw [← 𝓷                    _ _ (𝒢               0),hh,hs] at he
+  have hle := 𝔗                    (s := 𝒥.erase           (0 : Fin (n+1)))
+    (fun x _ => 𝓨           (len s x)) (𝒿.mpr                ⟨hi, 𝒢               i⟩)
   have hi' : i.val ≠ 0 := fun e => hi (Fin.ext e)
   change len s i = _
   simp [flat,twoRow,hi']
   omega
 
-lemma key_bound (n : ℕ) (hflat : Fintype.card (Tableau (flat n)) ≤ 1) :
-    (n+1).factorial ≤ Fintype.card (K n) := by
+lemma key_bound (n : ℕ) (hflat : 𝒞            (Tableau (flat n)) ≤ 1) :
+    (n+1).factorial ≤ 𝒞            (K n) := by
   let N := n+1
-  let sqF := fun w : Shape (n+1) => Fintype.card (Tableau w) * Fintype.card (Tableau w)
-  let X := Finset.univ.filter (fun s : Node (n+1) => s.val.card = n+1)
+  let sqF := fun w : Shape (n+1) => 𝒞            (Tableau w) * 𝒞            (Tableau w)
+  let X := 𝒥.filter           (fun s : Node (n+1) => s.val.card = n+1)
   have hs : X.image shape ⊆ insert (flat n) (nontrivialShapes n) := by
     intro w hw
-    obtain ⟨s,hx,rfl⟩ := Finset.mem_image.mp hw
-    have hc : s.val.card = n+1 := (Finset.mem_filter.mp hx).2
+    obtain ⟨s,hx,rfl⟩ := 𝓆.mp                hw
+    have hc : s.val.card = n+1 := (𝒜.mp                 hx).2
     rcases (bound_len s 0).eq_or_lt with h|h
-    · exact Finset.mem_insert.mpr (Or.inl (full_eq s hc h))
-    · exact Finset.mem_insert.mpr (Or.inr (Finset.mem_filter.mpr ⟨Finset.mem_univ _,len_anti s,
+    · exact 𝒪.mpr                 (Or.inl (full_eq s hc h))
+    · exact 𝒪.mpr                 (Or.inr (𝒜.mpr                 ⟨𝒢               _,len_anti s,
         (sum_len s).trans hc,h⟩))
   have hn : flat n ∉ nontrivialShapes n := by
     intro h
-    have hh := (Finset.mem_filter.mp h).2.2.2
+    have hh := (𝒜.mp                 h).2.2.2
     rw [flat_zero] at hh
     omega
-  have hk : Fintype.card (K n) = 1 + ∑ w ∈ nontrivialShapes n, sqF w := by
-    rw [Fintype.card_sum,Fintype.card_unit,Fintype.card_sigma,Fintype.sum_sigma]
-    rw [← Finset.sum_coe_sort (nontrivialShapes n) sqF]
+  have hk : 𝒞            (K n) = 1 + ∑ w ∈ nontrivialShapes n, sqF w := by
+    rw [𝕐               ,𝕏                ,𝓻                 ,𝔦                ]
+    rw [← 𝓹                   (nontrivialShapes n) sqF]
     apply congrArg (1 + ·)
-    refine Finset.sum_congr rfl fun w _ => ?_
-    change (∑ _ : Tableau w.val, Fintype.card (Tableau w.val)) = _
-    rw [Finset.sum_const,Finset.card_univ,smul_eq_mul]
+    refine 𝒩                rfl fun w _ => ?_
+    change (∑ _ : Tableau w.val, 𝒞            (Tableau w.val)) = _
+    rw [𝓑               ,𝒻               ,smul_eq_mul]
   refine le_trans (factorial_bound (n+1) le_rfl) ?_
   rw [hk]
   calc
     _ = ∑ s ∈ X, ways (n+1) (n+1) s * ways (n+1) (n+1) s := by
-      refine (Finset.sum_subset (Finset.subset_univ _) ?_).symm
+      refine (𝔫                 (𝓚                  _) ?_).symm
       intro s _ h
       have hz : ways (n+1) (n+1) s = 0 := by
         by_contra hne
-        exact h (Finset.mem_filter.mpr ⟨Finset.mem_univ _,support _ _ hne⟩)
+        exact h (𝒜.mpr                 ⟨𝒢               _,support _ _ hne⟩)
       rw [hz,zero_mul]
     _ ≤ ∑ w ∈ X.image shape, sqF w := by
-      rw [Finset.sum_image shape_inj.injOn]
-      exact Finset.sum_le_sum fun s _ => Nat.mul_le_mul (count_tab s) (count_tab s)
+      rw [𝕫                shape_inj.injOn]
+      exact 𝓜                 fun s _ => 𝔹              (count_tab s) (count_tab s)
     _ ≤ ∑ w ∈ insert (flat n) (nontrivialShapes n), sqF w :=
-      Finset.sum_le_sum_of_subset hs
+      𝕪                           hs
     _ ≤ _ := by
-      rw [Finset.sum_insert hn]
-      exact Nat.add_le_add (by simpa [sqF] using Nat.mul_le_mul hflat hflat) le_rfl
+      rw [𝔬                 hn]
+      exact 𝔾              (by simpa [sqF] using 𝔹              hflat hflat) le_rfl
 end Count
 
 lemma transform_exists (s : Sh n) :
     ∃ F : Tableau s.val → Tableau s.val → Space n, Transform s.val F := by
   exact construct (anti s)
 
-lemma keys_card (n : ℕ) : Fintype.card (K n) = (n+1).factorial := by
+lemma keys_card (n : ℕ) : 𝒞            (K n) = (n+1).factorial := by
   choose F hf using (fun s : Sh n => transform_exists s)
   apply le_antisymm
   · have h := (independent F hf).fintype_card_le_finrank
-    rw [Module.finrank_pi,Fintype.card_perm,Fintype.card_fin] at h
+    rw [Module.finrank_pi,𝓽                ,𝒵               ] at h
     exact h
   · apply Count.key_bound
-    apply Fintype.card_le_one_iff.mpr
+    apply 𝕓.mpr                      
     intro T U
     change Tableau (twoRow (n+1) 0) at T U
     apply Ballot.path_inj (by omega : 2*0 ≤ n+1)
     have he (V : Tableau (twoRow (n+1) 0)) : Ballot.path V = ∅ :=
-      Finset.card_eq_zero.mp (Ballot.path_size (by omega) V)
+      𝔤.mp                   (Ballot.path_size (by omega) V)
     rw [he T, he U]
 
 end Young
@@ -3723,19 +3732,19 @@ lemma regular_basis (n : ℕ) : HasYoungBasis (permStep (n := n)) (regShape n) :
 
 lemma regular_blocks (n : ℕ) :
     (lifted (permutohedron n)).det =
-      ∏ w ∈ nontrivialShapes n, blockDet w ^ Nat.card (Tableau w) := by
-  rw [basis_product _ Fintype.card_pos _ (lap_perm n) _ (regular_basis n)]
+      ∏ w ∈ nontrivialShapes n, blockDet w ^ 𝔸        (Tableau w) := by
+  rw [basis_product _ 𝔪                _ (lap_perm n) _ (regular_basis n)]
   unfold RegLabels regShape
-  rw [Fintype.prod_sigma]
-  simp only [Finset.prod_const, Finset.card_univ, Nat.card_eq_fintype_card]
-  exact Finset.prod_coe_sort _ (fun w => blockDet w ^ Fintype.card (Tableau w))
+  rw [𝕍                 ]
+  simp only [𝕸                , 𝒻               , 𝓛                       ]
+  exact 𝔘                    _ (fun w => blockDet w ^ 𝒞            (Tableau w))
 
 lemma subset_blocks (n k : ℕ) (hk : k ≤ n + 1) :
     (lifted (adjacentSubsetGraph n k)).det =
-      ∏ j ∈ Finset.Icc 1 (min k (n + 1 - k)), blockDet (twoRow (n + 1) j) := by
-  rw [basis_product _ (by rw [layer_card]; exact Nat.choose_pos hk) _ (lap_set n k) _
+      ∏ j ∈ 𝔇          1 (min k (n + 1 - k)), blockDet (twoRow (n + 1) j) := by
+  rw [basis_product _ (by rw [layer_card]; exact 𝔎              hk) _ (lap_set n k) _
     (subset_basis n k hk)]
-  exact Finset.prod_coe_sort _ (fun j => blockDet (twoRow (n+1) j))
+  exact 𝔘                    _ (fun j => blockDet (twoRow (n+1) j))
 
 end TreeBlocks
 
@@ -3744,9 +3753,9 @@ open TreeBlocks
 theorem OMA.solution : type_of% @OMA.S_mo_506164.main := by
   classical
   refine ⟨fun n => ?_, fun n k _ hk => ?_, fun n k hk => ?_⟩
-  · rw [← regular_blocks, lifted_det _ Fintype.card_pos, Fintype.card_perm, Fintype.card_fin]
+  · rw [← regular_blocks, lifted_det _ 𝔪               , 𝓽                , 𝒵               ]
   · have h := johnson_blocks n k hk
-    rw [lifted_det _ (by rw [layer_card]; exact Nat.choose_pos hk), layer_card] at h
+    rw [lifted_det _ (by rw [layer_card]; exact 𝔎              hk), layer_card] at h
     exact_mod_cast h
-  · rw [← subset_blocks n k hk, lifted_det _ (by rw [layer_card]; exact Nat.choose_pos hk),
+  · rw [← subset_blocks n k hk, lifted_det _ (by rw [layer_card]; exact 𝔎              hk),
       layer_card]

@@ -1,5 +1,14 @@
 import OMAReductions.R_Erdos652_erdos_652_variants_order_sqrt_R1_H1_R1
 import Mathlib
+open Filter renaming eventually_all → 𝓨
+open Finset renaming mem_erase → 𝒞,mem_filter → 𝒥,sum_congr → 𝒦,add_sum_erase → 𝒩,mem_powersetCard → 𝒬,mem_singleton → 𝒱,mem_insert → 𝒲,sum_add_distrib → 𝒴,sum_le_sum → 𝒵,mem_image_of_mem → 𝒾,mem_image → 𝓀,univ → 𝓁,single_le_sum → 𝓂,card_insert_of_notMem → 𝓅,singleton_subset_iff → 𝓇,insert_subset_iff → 𝓉,card_powersetCard → 𝓊,sum_sub_distrib → 𝓌,exists_ne_zero_of_sum_ne_zero → 𝓍,card_filter → 𝓑,sum_filter → 𝓒,sum_const → 𝓔,pair_comm → 𝓖,card_pair → 𝓗,sum_comm → 𝓘,card_pos → 𝓙,sdiff_union_of_subset → 𝓛,mem_map → 𝓠,card_erase_of_mem → 𝓣,mem_of_mem_erase → 𝓥,exists_min_image → 𝓦,card_le_card → 𝓫,mem_attach → 𝓰,mem_sdiff → 𝓳,mem_univ → 𝓵,sum_bij → 𝓶,mul_sum → 𝓷,image → 𝓹,union_subset → 𝔁,union_sdiff_cancel_right → 𝔂,sum_eq_zero → 𝔃,sum_eq_single → 𝔄,sum_apply → 𝔅,subset_univ → 𝔇,subset_union_right → 𝔈,smul_sum → 𝔉,sdiff_subset_sdiff → 𝔊,sdiff_subset → 𝔍,mem_union_right → 𝔎,mem_union_left → 𝔏,mem_singleton_self → 𝔐,mem_inter → 𝔑,mem_insert_self → 𝔒,mem_insert_of_mem → 𝔓,mem_coe → 𝔔,isCompact_biUnion → 𝔖,image_singleton → 𝔗,image_insert → 𝔘,filter_subset → 𝔙,erase_subset → 𝔚,eq_of_subset_of_card_le → 𝔛,disjoint_sdiff → 𝔜,card_union_of_disjoint → 𝔞,card_singleton → 𝔟,card_sdiff_of_subset → 𝔡,card_sdiff_add_card_eq_card → 𝔢,card_nsmul_le_card_nsmul → 𝔣,card_le_two → 𝔤,card_le_one → 𝔥,card_image_of_injOn → 𝔦,card_bij → 𝔧
+open Fintype renaming card → 𝒶,sum_sum_type → 𝓾,equivFin → 𝓿,card_coe → 𝔀
+open Function renaming Injective → 𝒢,leftInverse_invFun → 𝓼,invFun → 𝓽
+open Int renaming floor_mono → 𝓏,lt_floor_add_one → 𝓐,floor_le → 𝓩
+open Nat renaming mul_le_mul_left → 𝒯,mul_le_mul_right → 𝒻,add_one_mul_choose_eq → 𝒽,zero_le → 𝓋,sub_le → 𝓓,le_of_mul_le_mul_left → 𝓧,pow_le_pow_left → 𝓱,div_mul_le_self → 𝓲,pos_of_ne_zero → 𝓴,mul_le_mul → 𝓻
+open Real renaming dist_eq → 𝓈,norm_of_nonneg → 𝓯,sq_sqrt → 𝔨,norm_eq_abs → 𝔩
+open Set renaming range → 𝒜,disjoint_left → 𝒪,mem_empty_iff_false → 𝒰,mem_inter_iff → 𝒳,mem_sdiff → 𝒷,mem_iUnion → 𝒸,ncard_le_ncard → 𝒹,ncard_empty → 𝒿,ncard_pos → 𝓃,not_nonempty_iff_eq_empty → 𝓆,inter_comm → 𝓎,ncard_union_add_ncard_inter → 𝓚,InjOn → 𝓜,mem_biUnion → 𝓢,subsingleton_empty → 𝓪,subset_union_left → 𝓬,not_disjoint_iff → 𝓮
+
 
 /-! General crossing inequality for the drawing in Erdős 652. The planar edge bound uses the grid proof by @JaviSoto. The adjacent-crossing
 elimination and finite sampling use the merged Erdős 604 proof (commit 17e7e7fefa). The final comparison indexes the
@@ -35,10 +44,10 @@ lemma snap_mem (p : ℝ × ℝ) : snap p ∈ pixel p := by simp [pixel]
 
 lemma floor_close {a b : ℝ} (hab : |a - b| < 1) : |⌊a⌋ - ⌊b⌋| ≤ 1 := by
   obtain ⟨h₁,h₂⟩ := abs_lt.mp hab
-  have h₃ := Int.floor_le a
-  have h₄ := Int.floor_le b
-  have h₅ := Int.lt_floor_add_one a
-  have h₆ := Int.lt_floor_add_one b
+  have h₃ := 𝓩            a
+  have h₄ := 𝓩            b
+  have h₅ := 𝓐                    a
+  have h₆ := 𝓐                    b
   have h₇ : (⌊a⌋ : ℝ) < (⌊b⌋ : ℝ) + 2 := by linarith
   have h₈ : (⌊b⌋ : ℝ) < (⌊a⌋ : ℝ) + 2 := by linarith
   have h₉ : ⌊a⌋ < ⌊b⌋ + 2 := by exact_mod_cast h₇
@@ -47,7 +56,7 @@ lemma floor_close {a b : ℝ} (hab : |a - b| < 1) : |⌊a⌋ - ⌊b⌋| ≤ 1 :=
   omega
 
 lemma snap_mem_of_close {p q : ℝ × ℝ} (h : dist q p < 1) : snap q ∈ pixel p := by
-  rw [Prod.dist_eq, max_lt_iff, Real.dist_eq, Real.dist_eq] at h
+  rw [Prod.dist_eq, max_lt_iff, 𝓈           , 𝓈           ] at h
   exact ⟨floor_close h.1, floor_close h.2⟩
 
 lemma pixel_reachable {S : Set (ℤ × ℤ)} {p : ℝ × ℝ} (hS : pixel p ⊆ S)
@@ -106,10 +115,10 @@ lemma raster_finite {K : Set (ℝ × ℝ)} (hK : IsCompact K) : (raster K).Finit
   obtain ⟨uy,huy⟩ := (hK.image continuous_snd).bddAbove
   apply (Set.finite_Icc (⌊lx⌋ - 1, ⌊ly⌋ - 1) (⌊ux⌋ + 1, ⌊uy⌋ + 1)).subset
   rintro v ⟨p,hp,hx,hy⟩
-  have ax' : ⌊lx⌋ ≤ ⌊p.1⌋ := Int.floor_mono (hlx ⟨p,hp,rfl⟩)
-  have ay' : ⌊ly⌋ ≤ ⌊p.2⌋ := Int.floor_mono (hly ⟨p,hp,rfl⟩)
-  have bx' : ⌊p.1⌋ ≤ ⌊ux⌋ := Int.floor_mono (hux ⟨p,hp,rfl⟩)
-  have by'' : ⌊p.2⌋ ≤ ⌊uy⌋ := Int.floor_mono (huy ⟨p,hp,rfl⟩)
+  have ax' : ⌊lx⌋ ≤ ⌊p.1⌋ := 𝓏              (hlx ⟨p,hp,rfl⟩)
+  have ay' : ⌊ly⌋ ≤ ⌊p.2⌋ := 𝓏              (hly ⟨p,hp,rfl⟩)
+  have bx' : ⌊p.1⌋ ≤ ⌊ux⌋ := 𝓏              (hux ⟨p,hp,rfl⟩)
+  have by'' : ⌊p.2⌋ ≤ ⌊uy⌋ := 𝓏              (huy ⟨p,hp,rfl⟩)
   change |v.1 - ⌊p.1⌋| ≤ 1 at hx
   change |v.2 - ⌊p.2⌋| ≤ 1 at hy
   rw [abs_le] at hx hy
@@ -124,8 +133,8 @@ def rasterAt (h : ℝ) (K : Set (ℝ × ℝ)) := raster (scale h '' K)
 
 private lemma pixel_error {z : ℤ} {p h : ℝ} (hh : 0 < h) (hz : |z - ⌊p/h⌋| ≤ 1) :
     |h * z - p| < 2*h := by
-  have h₁ := Int.floor_le (p/h)
-  have h₂ := Int.lt_floor_add_one (p/h)
+  have h₁ := 𝓩            (p/h)
+  have h₂ := 𝓐                    (p/h)
   obtain ⟨hx,hy⟩ := abs_le.mp hz
   have hx' : (-1 : ℝ) ≤ z - (⌊p/h⌋ : ℤ) := by exact_mod_cast hx
   have hy' : (z : ℝ) - (⌊p/h⌋ : ℤ) ≤ 1 := by exact_mod_cast hy
@@ -141,7 +150,7 @@ lemma rasterAt_thickening {z : ℤ × ℤ} {h : ℝ} {K : Set (ℝ × ℝ)}
   obtain ⟨_,⟨p,hp,rfl⟩,hx,hy⟩ := hz
   apply Metric.mem_thickening_iff.mpr
   refine ⟨p,hp,?_⟩
-  rw [Prod.dist_eq, max_lt_iff, Real.dist_eq, Real.dist_eq]
+  rw [Prod.dist_eq, max_lt_iff, 𝓈           , 𝓈           ]
   exact ⟨pixel_error hh hx, pixel_error hh hy⟩
 
 lemma eventually_rasterAt_disjoint_iff {K L : Set (ℝ × ℝ)}
@@ -152,17 +161,17 @@ lemma eventually_rasterAt_disjoint_iff {K L : Set (ℝ × ℝ)}
     have hsmall : ∀ᶠ h in 𝓝[>] (0 : ℝ), h < r/2 :=
       eventually_nhdsWithin_of_eventually_nhds (gt_mem_nhds (by positivity))
     filter_upwards [self_mem_nhdsWithin, hsmall] with h hh hhr
-    refine ⟨fun _ => hd,fun _ => Set.disjoint_left.mpr ?_⟩
+    refine ⟨fun _ => hd,fun _ => 𝒪.mpr                 ?_⟩
     intro z hz hw
     have hlt : 2*h ≤ r := by linarith
-    exact Set.disjoint_left.mp hsep
+    exact 𝒪.mp                 hsep
       (Metric.thickening_mono hlt _ (rasterAt_thickening hh hz))
       (Metric.thickening_mono hlt _ (rasterAt_thickening hh hw))
   · filter_upwards with h
     refine ⟨fun hgrid => ?_, fun hdis => (hd hdis).elim⟩
-    apply Set.disjoint_left.mpr
+    apply 𝒪.mpr                
     intro p hp hq
-    exact Set.disjoint_left.mp hgrid
+    exact 𝒪.mp                 hgrid
       (show snap (scale h p) ∈ rasterAt h K from ⟨_,⟨p,hp,rfl⟩,snap_mem _⟩)
       (show snap (scale h p) ∈ rasterAt h L from ⟨_,⟨p,hq,rfl⟩,snap_mem _⟩)
 
@@ -175,7 +184,7 @@ theorem finite_grid_realization {ι : Type*} [Finite ι] (K : ι → Set (ℝ ×
       (∀ i j, Disjoint (rasterAt h (K i)) (rasterAt h (K j)) ↔ Disjoint (K i) (K j)) := by
   have pairs : ∀ᶠ h in 𝓝[>] (0 : ℝ),
       ∀ i j, Disjoint (rasterAt h (K i)) (rasterAt h (K j)) ↔ Disjoint (K i) (K j) := by
-    exact Filter.eventually_all.2 fun i => Filter.eventually_all.2 fun j =>
+    exact 𝓨.2                     fun i => 𝓨.2                     fun j =>
       eventually_rasterAt_disjoint_iff (hc i) (hc j)
   filter_upwards [pairs] with h hh
   exact ⟨fun i => ⟨raster_finite ((hc i).image (scale_continuous h)),
@@ -185,7 +194,7 @@ open scoped EuclideanGeometry
 
 def coords (p : ℝ²) : ℝ × ℝ := (p 0, p 1)
 
-lemma coords_injective : Function.Injective coords := by
+lemma coords_injective : 𝒢                  coords := by
   intro p q h
   ext i
   fin_cases i
@@ -222,8 +231,8 @@ noncomputable def atom (w : W) (u : W) : ℚ := by classical exact if w = u then
 /-- Push a function of finite support forward, summing its coefficients over each fiber. -/
 noncomputable def push [Fintype W] (f : W → V) : (W → ℚ) →ₗ[ℚ] (V → ℚ) where
   toFun z := ∑ w, z w • atom (f w)
-  map_add' x y := by simp [add_smul, Finset.sum_add_distrib]
-  map_smul' a z := by simp [Finset.smul_sum, mul_smul]
+  map_add' x y := by simp [add_smul, 𝒴                     ]
+  map_smul' a z := by simp [𝔉              , mul_smul]
 
 lemma push_atom [Fintype W] (f : W → V) (w : W) : push f (atom w) = atom (f w) := by
   classical
@@ -253,7 +262,7 @@ lemma net_push [Fintype W] [Fintype E] (s t : E → W) (π : W → V) (z : E →
 lemma net_sum [Fintype E] [Fintype J] (s t : E ⊕ J → W) (z : E → ℚ) (w : J → ℚ) :
     net s t (Sum.elim z w) =
       net (s ∘ Sum.inl) (t ∘ Sum.inl) z + net (s ∘ Sum.inr) (t ∘ Sum.inr) w := by
-  simp [net, push, Fintype.sum_sum_type]
+  simp [net, push, 𝓾                   ]
   abel
 
 /-- An exact dual means the divergence-free flows are exactly the edge differences of
@@ -284,7 +293,7 @@ lemma mem_internal_range [Fintype J] [Fintype W] [Fintype V] (s t : J → W)
   have h₁ : (∑ w, b w • (atom w - atom (anchor (π w)))) ∈ LinearMap.range (net s t) :=
     Submodule.sum_mem _ fun w _ => Submodule.smul_mem _ _ (atom_sub_mem_range_of_joined s t (joined w))
   have h₂ : push (anchor ∘ π) b = 0 := by rw [← push_comp, hb, map_zero]
-  simp only [smul_sub, Finset.sum_sub_distrib] at h₁
+  simp only [smul_sub, 𝓌                     ] at h₁
   change push id b - push (anchor ∘ π) b ∈ _ at h₁
   simpa [push_id, h₂] using h₁
 
@@ -358,12 +367,12 @@ lemma grid_integral (H V : ℤ → ℤ → ℚ)
     apply (step (n-1)).mpr
     simpa using ih
 
-lemma push_inj_apply [Fintype E] (f : E → W) (hf : Function.Injective f) (z : E → ℚ) (e : E) :
+lemma push_inj_apply [Fintype E] (f : E → W) (hf : 𝒢                  f) (z : E → ℚ) (e : E) :
     push f z (f e) = z e := by
   classical
   simp [push, atom, hf.eq_iff, mul_ite]
 
-lemma push_outside [Fintype E] (f : E → W) (z : E → ℚ) (w : W) (hw : w ∉ Set.range f) :
+lemma push_outside [Fintype E] (f : E → W) (z : E → ℚ) (w : W) (hw : w ∉ 𝒜         f) :
     push f z w = 0 := by
   classical
   have hn : ∀ e, f e ≠ w := fun e he => hw ⟨e,he⟩
@@ -386,14 +395,14 @@ lemma grid_net_apply [Fintype E] (key : E → GridEdge) (z : E → ℚ) (i j : �
       (push key z (.inl (i,j)) + push key z (.inr (i,j))) -
       (push key z (.inl (i+1,j)) + push key z (.inr (i,j+1))) := by
   classical
-  simp [net, push, head_atom, tail_atom, mul_add, Finset.sum_add_distrib]
+  simp [net, push, head_atom, tail_atom, mul_add, 𝒴                     ]
 
 def missing (key : E → GridEdge) (a b : GridPoint) : Prop :=
-  ∃ d ∉ Set.range key, faceLeft d = a ∧ faceRight d = b
+  ∃ d ∉ 𝒜         key, faceLeft d = a ∧ faceRight d = b
 
 /-- Every finite subgraph of the infinite square lattice has an exact dual. Faces are
     obtained by identifying neighboring unit squares across all omitted grid edges. -/
-theorem grid_exactDual [Fintype E] (key : E → GridEdge) (inj : Function.Injective key) :
+theorem grid_exactDual [Fintype E] (key : E → GridEdge) (inj : 𝒢                  key) :
     ExactDual (gridTail ∘ key) (gridHead ∘ key)
       (Quot.mk (missing key) ∘ faceLeft ∘ key) (Quot.mk (missing key) ∘ faceRight ∘ key) := by
   classical
@@ -425,7 +434,7 @@ theorem grid_exactDual [Fintype E] (key : E → GridEdge) (inj : Function.Inject
   · rintro ⟨c,hc⟩
     let q := Quot.mk (missing key)
     have he (d : GridEdge) : push key z d = c (q (faceLeft d)) - c (q (faceRight d)) := by
-      by_cases hd : d ∈ Set.range key
+      by_cases hd : d ∈ 𝒜         key
       · obtain ⟨e,rfl⟩ := hd
         exact (push_inj_apply key inj z e).trans (hc e)
       · have hq : q (faceLeft d) = q (faceRight d) := Quot.sound ⟨d,hd,rfl,rfl⟩
@@ -452,21 +461,21 @@ omit [Fintype V] in
 /-- A nonzero circulation on a finite simple graph uses at least three edges. Both the
     ordinary oriented incidence matrix and the unsigned matrix over ZMod 2 satisfy this. -/
 lemma circulation_support_card [DecidableEq k] (edge : E → Finset V)
-    (two : ∀ e, (edge e).card = 2) (simple : Function.Injective edge)
+    (two : ∀ e, (edge e).card = 2) (simple : 𝒢                  edge)
     (M : Matrix V E k) (suppM : ∀ v e, M v e ≠ 0 ↔ v ∈ edge e)
     {z : E → k} (hne : z ≠ 0) (hcycle : M.mulVec z = 0) :
-    3 ≤ (Finset.univ.filter fun e => z e ≠ 0).card := by
+    3 ≤ (𝓁.filter           fun e => z e ≠ 0).card := by
   classical
-  let S := Finset.univ.filter fun e => z e ≠ 0
+  let S := 𝓁.filter           fun e => z e ≠ 0
   have hs {e : E} : e ∈ S ↔ z e ≠ 0 := by simp [S]
   have another {e : E} (he : e ∈ S) {v : V} (hv : v ∈ edge e) :
       ∃ f ∈ S.erase e, v ∈ edge f := by
     by_contra! no
     have eq : (M.mulVec z) v = M v e * z e := by
-      apply Finset.sum_eq_single e
+      apply 𝔄                    e
       · intro f _ hfe
         by_cases hf : f ∈ S
-        · have hvf := no f (Finset.mem_erase.mpr ⟨hfe,hf⟩)
+        · have hvf := no f (𝒞.mpr                ⟨hfe,hf⟩)
           have hM : M v f = 0 := not_ne_iff.mp (fun hp => hvf ((suppM v f).mp hp))
           simp [hM]
         · have hz : z f = 0 := by simpa [S] using hf
@@ -481,17 +490,17 @@ lemma circulation_support_card [DecidableEq k] (edge : E → Finset V)
   obtain ⟨e,he⟩ := hz
   have hem := hs.mpr he
   have hone : (S.erase e).card ≤ 1 := by
-    rw [Finset.card_erase_of_mem hem]
+    rw [𝓣                        hem]
     change S.card < 3 at hcard
     omega
-  obtain ⟨v,hv⟩ := Finset.card_pos.mp (by rw [two]; decide : 0 < (edge e).card)
+  obtain ⟨v,hv⟩ := 𝓙.mp               (by rw [two]; decide : 0 < (edge e).card)
   obtain ⟨f,hf,_⟩ := another hem hv
   have sub : edge e ⊆ edge f := by
     intro w hw
     obtain ⟨g,hg,hwg⟩ := another hem hw
-    exact (Finset.card_le_one.mp hone g hg f hf) ▸ hwg
-  have heq : e = f := simple (Finset.eq_of_subset_of_card_le sub (by rw [two,two]))
-  exact (Finset.mem_erase.mp hf).1 heq.symm
+    exact (𝔥.mp                  hone g hg f hf) ▸ hwg
+  have heq : e = f := simple (𝔛                              sub (by rw [two,two]))
+  exact (𝒞.mp                hf).1 heq.symm
 
 /-- Boundary of one dual face. Its value on a primal edge is determined by the two
     adjacent faces, which may coincide. -/
@@ -501,34 +510,34 @@ noncomputable def faceBoundary (l r : E → F) (f : F) (e : E) : k := by
 /-- Euler's weak edge bound for graphs whose cycle space is generated by edge differences
     of face potentials and whose individual face boundaries have zero divergence. -/
 theorem euler_of_face_potentials (edge : E → Finset V) (two : ∀ e, (edge e).card = 2)
-    (simple : Function.Injective edge) (M : Matrix V E k) (suppM : ∀ v e, M v e ≠ 0 ↔ v ∈ edge e)
+    (simple : 𝒢                  edge) (M : Matrix V E k) (suppM : ∀ v e, M v e ≠ 0 ↔ v ∈ edge e)
     (l r : E → F) (hface : ∀ f, M.mulVec (faceBoundary l r f) = 0)
     (hfill : ∀ z : E → k, M.mulVec z = 0 → ∃ c : F → k, ∀ e, z e = c (l e) - c (r e)) :
-    Fintype.card E ≤ 3 * Fintype.card V := by
+    𝒶            E ≤ 3 * 𝒶            V := by
   classical
   let B := faceBoundary (k := k) l r
-  let A : Finset F := Finset.univ.filter fun f => B f ≠ 0
-  have doubleCount : A.card • (3 : ℕ) ≤ (Finset.univ : Finset E).card • 2 := by
-    apply Finset.card_nsmul_le_card_nsmul (fun f e => B f e ≠ 0)
+  let A : Finset F := 𝓁.filter           fun f => B f ≠ 0
+  have doubleCount : A.card • (3 : ℕ) ≤ (𝓁           : Finset E).card • 2 := by
+    apply 𝔣                               (fun f e => B f e ≠ 0)
     · intro f hf
       exact circulation_support_card edge two simple M suppM
-        (Finset.mem_filter.mp hf).2 (hface f)
+        (𝒥.mp                 hf).2 (hface f)
     · intro e _
-      apply le_trans (Finset.card_le_card (t := {l e,r e}) ?_) Finset.card_le_two
+      apply le_trans (𝓫                   (t := {l e,r e}) ?_) 𝔤                 
       intro f hf
       by_contra! hn
-      have hz := (Finset.mem_filter.mp hf).2
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hn
+      have hz := (𝒥.mp                 hf).2
+      simp only [𝒲                , 𝒱                   , not_or] at hn
       exact hz (by simp [B, faceBoundary, Ne.symm hn.1, Ne.symm hn.2])
   let column (f : A) := B f.val
-  have hspan : LinearMap.ker M.mulVecLin ≤ Submodule.span k (Set.range column) := by
+  have hspan : LinearMap.ker M.mulVecLin ≤ Submodule.span k (𝒜         column) := by
     intro z hz
     obtain ⟨c,hc⟩ := hfill z (by exact hz)
     have hcomb : z = ∑ f : F, c f • B f := by
       ext e
       rw [hc]
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, B, faceBoundary,
-        mul_sub, Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero]
+      simp only [𝔅               , Pi.smul_apply, smul_eq_mul, B, faceBoundary,
+        mul_sub, 𝓌                     , mul_ite, mul_one, mul_zero]
       simp
     rw [hcomb]
     apply Submodule.sum_mem
@@ -540,8 +549,8 @@ theorem euler_of_face_potentials (edge : E → Finset V) (two : ∀ e, (edge e).
   have hker := (Submodule.finrank_mono hspan).trans (finrank_range_le_card (R := k) column)
   have hrange := (LinearMap.range M.mulVecLin).finrank_le
   have htotal := M.mulVecLin.finrank_range_add_finrank_ker
-  simp only [finrank_pi, Fintype.card_coe] at hker hrange htotal
-  have hcount : A.card * 3 ≤ Fintype.card E * 2 := by simpa using doubleCount
+  simp only [finrank_pi, 𝔀               ] at hker hrange htotal
+  have hcount : A.card * 3 ≤ 𝒶            E * 2 := by simpa using doubleCount
   omega
 
 end OMA.Grid652
@@ -557,17 +566,17 @@ variable {W V E J F : Type*}
 
 lemma exactDual_bound [DecidableEq V] [Fintype V] [Fintype E] (s t : E → V)
     (different : ∀ e, s e ≠ t e)
-    (simple : Function.Injective (fun e => ({s e,t e} : Finset V)))
+    (simple : 𝒢                  (fun e => ({s e,t e} : Finset V)))
     (l r : E → F) (hD : ExactDual s t l r) :
-    Fintype.card E ≤ 3 * Fintype.card V := by
+    𝒶            E ≤ 3 * 𝒶            V := by
   classical
-  let D := Finset.univ.image l ∪ Finset.univ.image r
-  let L (e : E) : D := ⟨l e,Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))⟩
-  let R (e : E) : D := ⟨r e,Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))⟩
+  let D := 𝓁.image           l ∪ 𝓁.image           r
+  let L (e : E) : D := ⟨l e,𝔏                     _ (𝒾                       _ (𝓵               _))⟩
+  let R (e : E) : D := ⟨r e,𝔎                      _ (𝒾                       _ (𝓵               _))⟩
   let M (v : V) (e : E) := atom (t e) v - atom (s e) v
   have eq (z : E → ℚ) : Matrix.mulVec M z = net s t z := by
     ext v
-    simp [Matrix.mulVec,dotProduct,M,net,push,mul_comm,mul_sub,Finset.sum_sub_distrib]
+    simp [Matrix.mulVec,dotProduct,M,net,push,mul_comm,mul_sub,𝓌                     ]
   apply euler_of_face_potentials (fun e => ({s e,t e} : Finset V)) (fun e => by simp [different e])
     simple M _ L R
   · intro f
@@ -592,7 +601,7 @@ lemma exactDual_bound [DecidableEq V] [Fintype V] [Fintype E] (s t : E → V)
 
 /-- Extending a finite network along an injective vertex map leaves its cycle space unchanged. -/
 lemma injective_net [Fintype E] [Fintype W] (s t : E → W) (p : W → V)
-    (hp : Function.Injective p) (z : E → ℚ) :
+    (hp : 𝒢                  p) (z : E → ℚ) :
     net (p ∘ s) (p ∘ t) z = 0 ↔ net s t z = 0 := by
   rw [← net_push]
   refine ⟨fun h => funext fun w => ?_,fun h => by simp [h]⟩
@@ -601,16 +610,16 @@ lemma injective_net [Fintype E] [Fintype W] (s t : E → W) (p : W → V)
 /-- Exact planar edge bound for any simple grid minor: the finite network has one
     extra edge per desired graph edge and arbitrary connected internal branch edges. -/
 theorem euler_grid_minor [DecidableEq V] [Fintype E] [Fintype J] [Fintype W] [Fintype V]
-    (s t : E ⊕ J → W) (p : W → GridPoint) (hp : Function.Injective p)
-    (key : E ⊕ J → GridEdge) (inj : Function.Injective key)
+    (s t : E ⊕ J → W) (p : W → GridPoint) (hp : 𝒢                  p)
+    (key : E ⊕ J → GridEdge) (inj : 𝒢                  key)
     (tail : gridTail ∘ key = p ∘ s) (head : gridHead ∘ key = p ∘ t)
     (π : W → V) (anchor : V → W)
     (internal : ∀ j : J, π (s (.inr j)) = π (t (.inr j)))
     (joined : ∀ w, Relation.EqvGen
       (fun x y => ∃ j : J, s (.inr j) = x ∧ t (.inr j) = y) (anchor (π w)) w)
     (different : ∀ e : E, π (s (.inl e)) ≠ π (t (.inl e)))
-    (simple : Function.Injective (fun e : E => ({π (s (.inl e)),π (t (.inl e))} : Finset V))) :
-    Fintype.card E ≤ 3 * Fintype.card V := by
+    (simple : 𝒢                  (fun e : E => ({π (s (.inl e)),π (t (.inl e))} : Finset V))) :
+    𝒶            E ≤ 3 * 𝒶            V := by
   let l := Quot.mk (missing key) ∘ faceLeft ∘ key
   let r := Quot.mk (missing key) ∘ faceRight ∘ key
   have hD : ExactDual s t l r := by
@@ -684,16 +693,16 @@ theorem shrink_connectors [Finite E] (G : SimpleGraph X) (s t : E → V)
   classical
   have expandBranch (e : E) : ∃ D : Set X, D ⊆ C e ∧ (D ∩ B (s e)).Nonempty ∧
       Disjoint D (B (t e)) ∧ (G.induce D).Preconnected ∧ ∃ x ∈ D, ∃ y ∈ B (t e), G.Adj x y := by
-    obtain ⟨x,hx,hxs⟩ := Set.not_disjoint_iff.mp ((touch e (s e)).mpr (Or.inl rfl))
-    obtain ⟨y,hy,hyt⟩ := Set.not_disjoint_iff.mp ((touch e (t e)).mpr (Or.inr rfl))
-    have hxt := Set.disjoint_left.mp (BB _ _ (hne e)) hxs
+    obtain ⟨x,hx,hxs⟩ := 𝓮.mp                    ((touch e (s e)).mpr (Or.inl rfl))
+    obtain ⟨y,hy,hyt⟩ := 𝓮.mp                    ((touch e (t e)).mpr (Or.inr rfl))
+    have hxt := 𝒪.mp                 (BB _ _ (hne e)) hxs
     obtain ⟨p⟩ := Cconn e ⟨x,hx⟩ ⟨y,hy⟩
     obtain ⟨D,hDC,hxD,hdt,hD,htouch⟩ := before_target G p hxt hyt
     exact ⟨D,hDC,⟨x,hxD,hxs⟩,hdt,hD,htouch⟩
   choose D sub inter avoid conn bridge using expandBranch
   let R (v : V) := B v ∪ ⋃ e : {e // s e = v}, D e.val
-  have Bsub (v : V) : B v ⊆ R v := Set.subset_union_left
-  have Dsub (e : E) : D e ⊆ R (s e) := fun x hx => Or.inr (Set.mem_iUnion.mpr ⟨⟨e,rfl⟩,hx⟩)
+  have Bsub (v : V) : B v ⊆ R v := 𝓬                    
+  have Dsub (e : E) : D e ⊆ R (s e) := fun x hx => Or.inr (𝒸.mpr              ⟨⟨e,rfl⟩,hx⟩)
   have avoid' (e : E) (v : V) (h : s e ≠ v) : Disjoint (D e) (B v) := by
     by_cases ht : t e = v
     · exact ht ▸ avoid e
@@ -708,23 +717,23 @@ theorem shrink_connectors [Finite E] (G : SimpleGraph X) (s t : E → V)
     have reaches (p : R v) : (G.induce (R v)).Reachable ⟨a,Bsub v ha⟩ p := by
       rcases p with ⟨p,hp | hp⟩
       · exact patches_reach (Bsub v) (Bconn v ⟨a,ha⟩ ⟨p,hp⟩)
-      · obtain ⟨⟨e,rfl⟩,he⟩ := Set.mem_iUnion.mp hp
+      · obtain ⟨⟨e,rfl⟩,he⟩ := 𝒸.mp              hp
         obtain ⟨d,hd,hb⟩ := inter e
         exact (patches_reach (Bsub _) (Bconn _ ⟨a,ha⟩ ⟨d,hb⟩)).trans
           (patches_reach (Dsub e) (conn e ⟨d,hd⟩ ⟨p,he⟩))
     exact fun p q => (reaches p).symm.trans (reaches q)
   · intro v w hvw
-    apply Set.disjoint_left.mpr
+    apply 𝒪.mpr                
     rintro x (hx | hx) (hy | hy)
-    · exact Set.disjoint_left.mp (BB _ _ hvw) hx hy
-    · obtain ⟨⟨e,he⟩,hy'⟩ := Set.mem_iUnion.mp hy
-      exact Set.disjoint_left.mp (avoid' e v (he ▸ hvw.symm)) hy' hx
-    · obtain ⟨⟨e,he⟩,hx'⟩ := Set.mem_iUnion.mp hx
-      exact Set.disjoint_left.mp (avoid' e w (he ▸ hvw)) hx' hy
-    · obtain ⟨⟨e,he⟩,hx'⟩ := Set.mem_iUnion.mp hx
-      obtain ⟨⟨f,hf⟩,hy'⟩ := Set.mem_iUnion.mp hy
+    · exact 𝒪.mp                 (BB _ _ hvw) hx hy
+    · obtain ⟨⟨e,he⟩,hy'⟩ := 𝒸.mp              hy
+      exact 𝒪.mp                 (avoid' e v (he ▸ hvw.symm)) hy' hx
+    · obtain ⟨⟨e,he⟩,hx'⟩ := 𝒸.mp              hx
+      exact 𝒪.mp                 (avoid' e w (he ▸ hvw)) hx' hy
+    · obtain ⟨⟨e,he⟩,hx'⟩ := 𝒸.mp              hx
+      obtain ⟨⟨f,hf⟩,hy'⟩ := 𝒸.mp              hy
       have hef : e ≠ f := fun h => hvw (he.symm.trans ((congrArg s h).trans hf))
-      exact Set.disjoint_left.mp (CC _ _ hef) (sub _ hx') (sub _ hy')
+      exact 𝒪.mp                 (CC _ _ hef) (sub _ hx') (sub _ hy')
   · intro e
     obtain ⟨x,hx,y,hy,h⟩ := bridge e
     exact ⟨x,Dsub e hx,y,Bsub _ hy,h⟩
@@ -751,21 +760,21 @@ lemma grid_arrow {x y : GridPoint} (h : squareGrid.Adj x y) :
 /-- Construct the finite grid minor from the branch-set formulation. The orientation of
     each selected bridge follows the canonical orientation of its lattice edge. -/
 theorem grid_branch_bound [DecidableEq V] [Fintype V] [Fintype E] (s t : E → V)
-    (hne : ∀ e, s e ≠ t e) (simple : Function.Injective (fun e => ({s e,t e} : Finset V)))
+    (hne : ∀ e, s e ≠ t e) (simple : 𝒢                  (fun e => ({s e,t e} : Finset V)))
     (R : V → Set GridPoint)
     (Rprop : ∀ v, (R v).Finite ∧ (R v).Nonempty ∧ (squareGrid.induce (R v)).Preconnected)
     (Rdis : ∀ v w, v ≠ w → Disjoint (R v) (R w))
     (bridge : ∀ e, ∃ x ∈ R (s e), ∃ y ∈ R (t e), squareGrid.Adj x y) :
-    Fintype.card E ≤ 3 * Fintype.card V := by
+    𝒶            E ≤ 3 * 𝒶            V := by
   classical
   let (v : V) : Fintype (R v) := (Rprop v).1.fintype
   let W := (v : V) × R v
   let pos (w : W) : GridPoint := w.2.val
-  have posinj : Function.Injective pos := by
+  have posinj : 𝒢                  pos := by
     rintro ⟨v,x⟩ ⟨w,y⟩ he
     have hvw : v = w := by
       by_contra h
-      exact Set.disjoint_left.mp (Rdis _ _ h) x.property ((show x.val = y.val from he) ▸ y.property)
+      exact 𝒪.mp                 (Rdis _ _ h) x.property ((show x.val = y.val from he) ▸ y.property)
     subst w
     exact congrArg (Sigma.mk v) (Subtype.ext he)
   have chooseBridge (e : E) : ∃ (a b : W) (d : GridEdge),
@@ -779,7 +788,7 @@ theorem grid_branch_bound [DecidableEq V] [Fintype V] [Fintype E] (s t : E → V
   have pairEq (e : E) : ({(a e).1,(b e).1} : Finset V) = {s e,t e} := by
     rcases owners e with ⟨ha,hb⟩ | ⟨ha,hb⟩
     · simp [ha,hb]
-    · rw [ha,hb,Finset.pair_comm]
+    · rw [ha,hb,𝓖               ]
   have distinct (e : E) : (a e).1 ≠ (b e).1 := by
     rcases owners e with ⟨ha,hb⟩ | ⟨ha,hb⟩
     · simpa [ha,hb] using hne e
@@ -798,7 +807,7 @@ theorem grid_branch_bound [DecidableEq V] [Fintype V] [Fintype E] (s t : E → V
     rcases k with e | j
     · exact head e
     · exact jh j
-  have inj : Function.Injective key := by
+  have inj : 𝒢                  key := by
     intro k k' he
     have hs := posinj ((T k).symm.trans ((congrArg gridTail he).trans (T k')))
     have ht := posinj ((H k).symm.trans ((congrArg gridHead he).trans (H k')))
@@ -837,13 +846,13 @@ open scoped EuclideanGeometry
 /-- The Euler edge bound directly in terms of disjoint compact connected Euclidean patches
     and disjoint compact connected edge corridors with the prescribed incidence relation. -/
 theorem grid_patch_bound [DecidableEq V] [Fintype V] [Fintype E] (s t : E → V)
-    (hne : ∀ e, s e ≠ t e) (simple : Function.Injective (fun e => ({s e,t e} : Finset V)))
+    (hne : ∀ e, s e ≠ t e) (simple : 𝒢                  (fun e => ({s e,t e} : Finset V)))
     (B : V → Set ℝ²) (C : E → Set ℝ²)
     (Bprop : ∀ v, (B v).Nonempty ∧ IsCompact (B v) ∧ IsPreconnected (B v))
     (Cprop : ∀ e, IsCompact (C e) ∧ IsPreconnected (C e))
     (BB : ∀ v w, v ≠ w → Disjoint (B v) (B w)) (CC : ∀ e f, e ≠ f → Disjoint (C e) (C f))
     (touch : ∀ e v, ¬Disjoint (C e) (B v) ↔ s e = v ∨ t e = v) :
-    Fintype.card E ≤ 3 * Fintype.card V := by
+    𝒶            E ≤ 3 * 𝒶            V := by
   let K : V ⊕ E → Set ℝ² := Sum.elim B C
   obtain ⟨A,info,dis⟩ := plane_grid_realization K
     (fun i => by cases i with | inl v => exact (Bprop v).2.1 | inr e => exact (Cprop e).1)
@@ -878,7 +887,7 @@ private structure DrawArc (Q : Finset ℝ²) where
   src : Q
   dst : Q
   path : Path (src : ℝ²) (dst : ℝ²)
-  inj : Function.Injective path
+  inj : 𝒢                  path
   vertex : ∀ (v : Q), (v : ℝ²) ∈ range path → v = src ∨ v = dst
 
 private def DrawArc.tip {Q} (d : DrawArc Q) : Bool → Q
@@ -952,7 +961,7 @@ connector is a middle third. The compact pieces can then be rasterized jointly. 
 theorem split_drawing (Q : Finset ℝ²) (S : Finset Q) (E : Finset ℕ)
     (edge : ℕ → Finset Q) (curve : ℕ → Set ℝ²)
     (hd : ∀ i ∈ E, ∃ x y : Q, x ≠ y ∧ edge i = {x,y} ∧
-      ∃ γ : Path (x : ℝ²) (y : ℝ²), Function.Injective γ ∧ curve i = range γ ∧
+      ∃ γ : Path (x : ℝ²) (y : ℝ²), 𝒢                  γ ∧ curve i = range γ ∧
         ∀ v : Q, (v : ℝ²) ∈ curve i → v ∈ edge i)
     (hcross : ∀ i ∈ E, ∀ j ∈ E, i ≠ j → curve i ∩ curve j ⊆
       Subtype.val '' ((edge i ∩ edge j : Finset Q) : Set Q)) :
@@ -967,7 +976,7 @@ theorem split_drawing (Q : Finset ℝ²) (S : Finset Q) (E : Finset ℕ)
       curve e.val = range d.path := by
     obtain ⟨x,y,_,hed,γ,hi,hγ,hv⟩ := hd e e.2
     refine ⟨⟨x,y,γ,hi,fun v h => ?_⟩, hed, hγ⟩
-    simpa only [hed, Finset.mem_insert, Finset.mem_singleton] using hv v (hγ ▸ h)
+    simpa only [hed, 𝒲                , 𝒱                   ] using hv v (hγ ▸ h)
   choose d ends full using arcs
   have crossing {e f : E} (hef : e ≠ f) {z : ℝ²} (he : z ∈ range (d e).path)
       (hf : z ∈ range (d f).path) : ∃ v : Q, (v : ℝ²) = z := by
@@ -1039,7 +1048,7 @@ theorem split_drawing (Q : Finset ℝ²) (S : Finset Q) (E : Finset ℕ)
         exact ((d e).middle_avoids x he).elim
     · intro hv
       have side : ∃ b, (d e).tip b = v.val := by
-        rw [ends, Finset.mem_insert, Finset.mem_singleton] at hv
+        rw [ends, 𝒲                , 𝒱                   ] at hv
         exact hv.elim (fun h => ⟨false,h.symm⟩) (fun h => ⟨true,h.symm⟩)
       obtain ⟨b,hb⟩ := side
       obtain ⟨z,hz,hleg⟩ := (d e).middle_meets b
@@ -1054,9 +1063,9 @@ open scoped EuclideanGeometry Classical
 theorem plane_drawing_bound (Q : Finset ℝ²) (S : Finset Q) (E : Finset ℕ)
     (edge : ℕ → Finset Q) (curve : ℕ → Set ℝ²)
     (hd : ∀ i ∈ E, ∃ x y : Q, x ≠ y ∧ edge i = {x,y} ∧
-      ∃ γ : Path (x : ℝ²) (y : ℝ²), Function.Injective γ ∧ curve i = range γ ∧
+      ∃ γ : Path (x : ℝ²) (y : ℝ²), 𝒢                  γ ∧ curve i = range γ ∧
         ∀ v : Q, (v : ℝ²) ∈ curve i → v ∈ edge i)
-    (inside : ∀ i ∈ E, edge i ⊆ S) (inj : Set.InjOn edge (E : Set ℕ))
+    (inside : ∀ i ∈ E, edge i ⊆ S) (inj : 𝓜         edge (E : Set ℕ))
     (cross : ∀ i ∈ E, ∀ j ∈ E, i ≠ j → curve i ∩ curve j ⊆
       Subtype.val '' ((edge i ∩ edge j : Finset Q) : Set Q)) : E.card ≤ 3 * S.card := by
   classical
@@ -1066,15 +1075,15 @@ theorem plane_drawing_bound (Q : Finset ℝ²) (S : Finset Q) (E : Finset ℕ)
     have hy := inside e e.2 (show y ∈ edge e.val by simp [hed])
     exact ⟨⟨x,hx⟩,⟨y,hy⟩,fun h => hne (congrArg Subtype.val h),hed⟩
   choose s t hne hed using ep
-  have simple : Function.Injective (fun e => ({s e,t e} : Finset S)) := by
+  have simple : 𝒢                  (fun e => ({s e,t e} : Finset S)) := by
     intro e f h
     apply Subtype.ext
     apply inj e.2 f.2
     rw [hed e, hed f]
-    simpa using congrArg (Finset.image (Subtype.val : S → Q)) h
+    simpa using congrArg (𝓹            (Subtype.val : S → Q)) h
   obtain ⟨B,C,hB,hC,hBB,hCC,ht⟩ := split_drawing Q S E edge curve hd cross
   have touch (e : E) (v : S) : ¬ Disjoint (C e) (B v) ↔ s e = v ∨ t e = v := by
-    rw [ht, hed e, Finset.mem_insert, Finset.mem_singleton]
+    rw [ht, hed e, 𝒲                , 𝒱                   ]
     constructor
     · exact fun h => h.imp (fun h => Subtype.ext h.symm) (fun h => Subtype.ext h.symm)
     · exact fun h => h.imp (fun h => congrArg Subtype.val h.symm) (fun h => congrArg Subtype.val h.symm)
@@ -1095,18 +1104,18 @@ open scoped Classical EuclideanGeometry
 outside `A`. -/
 private structure CurveDrawing (A : Finset (EuclideanSpace ℝ (Fin 2))) (E : Finset ℕ) where
   γ : ℕ → C(unitInterval, EuclideanSpace ℝ (Fin 2))
-  hinj : ∀ i ∈ E, Function.Injective (γ i)
+  hinj : ∀ i ∈ E, 𝒢                  (γ i)
   h0 : ∀ i ∈ E, γ i 0 ∈ A
   h1 : ∀ i ∈ E, γ i 1 ∈ A
   hint : ∀ i ∈ E, ∀ t : unitInterval, 0 < t → t < 1 → γ i t ∉ A
-  hsimple : Set.InjOn (fun i => ({γ i 0, γ i 1} : Finset (EuclideanSpace ℝ (Fin 2)))) (E : Set ℕ)
+  hsimple : 𝓜         (fun i => ({γ i 0, γ i 1} : Finset (EuclideanSpace ℝ (Fin 2)))) (E : Set ℕ)
   hfin : ∀ i ∈ E, ∀ j ∈ E, i ≠ j →
-    ((Set.range (γ i) ∩ Set.range (γ j)) \ (A : Set (EuclideanSpace ℝ (Fin 2)))).Finite
+    ((𝒜         (γ i) ∩ 𝒜         (γ j)) \ (A : Set (EuclideanSpace ℝ (Fin 2)))).Finite
 
 private noncomputable def totalCrossings {A : Finset (EuclideanSpace ℝ (Fin 2))} {E : Finset ℕ}
     (D : CurveDrawing A E) : ℕ :=
   ∑ i ∈ E, ∑ j ∈ E.erase i,
-    ((Set.range (D.γ i) ∩ Set.range (D.γ j)) \ (A : Set (EuclideanSpace ℝ (Fin 2)))).ncard
+    ((𝒜         (D.γ i) ∩ 𝒜         (D.γ j)) \ (A : Set (EuclideanSpace ℝ (Fin 2)))).ncard
 
 private lemma curveDrawing_ends_ne {A : Finset (EuclideanSpace ℝ (Fin 2))} {E : Finset ℕ}
     (D : CurveDrawing A E) {i : ℕ} (hi : i ∈ E) : D.γ i 0 ≠ D.γ i 1 :=
@@ -1129,18 +1138,18 @@ private def CurveDrawing.induce {A : Finset (EuclideanSpace ℝ (Fin 2))} {E : F
     (D : CurveDrawing A E) (S : Finset (EuclideanSpace ℝ (Fin 2))) (hSA : S ⊆ A) :
     CurveDrawing S (E.filter (fun i => D.γ i 0 ∈ S ∧ D.γ i 1 ∈ S)) :=
   { γ := D.γ
-    hinj := fun i hi => D.hinj i (Finset.mem_filter.mp hi).1
-    h0 := fun i hi => (Finset.mem_filter.mp hi).2.1
-    h1 := fun i hi => (Finset.mem_filter.mp hi).2.2
-    hint := fun i hi t h0 h1 hm => D.hint i (Finset.mem_filter.mp hi).1 t h0 h1 (hSA hm)
-    hsimple := D.hsimple.mono (Finset.filter_subset _ _)
+    hinj := fun i hi => D.hinj i (𝒥.mp                 hi).1
+    h0 := fun i hi => (𝒥.mp                 hi).2.1
+    h1 := fun i hi => (𝒥.mp                 hi).2.2
+    hint := fun i hi t h0 h1 hm => D.hint i (𝒥.mp                 hi).1 t h0 h1 (hSA hm)
+    hsimple := D.hsimple.mono (𝔙                    _ _)
     hfin := fun i hi j hj hne => by
-      have hsub : (Set.range (D.γ i) ∩ Set.range (D.γ j)) \ (S : Set _) ⊆
-          (Set.range (D.γ i) ∩ Set.range (D.γ j)) \ (A : Set _) ∪ (A : Set _) := by
+      have hsub : (𝒜         (D.γ i) ∩ 𝒜         (D.γ j)) \ (S : Set _) ⊆
+          (𝒜         (D.γ i) ∩ 𝒜         (D.γ j)) \ (A : Set _) ∪ (A : Set _) := by
         intro x hx; by_cases hxA : x ∈ (A : Set _)
         · exact Or.inr hxA
         · exact Or.inl ⟨hx.1, hxA⟩
-      exact ((D.hfin i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 hne).union
+      exact ((D.hfin i (𝒥.mp                 hi).1 j (𝒥.mp                 hj).1 hne).union
         A.finite_toSet).subset hsub }
 
 /-- Deleting one edge from a crossing pair decreases `totalCrossings` by at least 2, giving the
@@ -1164,38 +1173,38 @@ private lemma linear_crossing_bound
     · have := hplanar A E' D' hX0; omega
     · -- Find i ∈ E', j ∈ E'.erase i with crossing count ≥ 1
       have hpos : 0 < ∑ i ∈ E', ∑ j ∈ E'.erase i,
-          ((Set.range (D'.γ i) ∩ Set.range (D'.γ j)) \ (A : Set _)).ncard := Nat.pos_of_ne_zero hX0
-      obtain ⟨i₀, hi₀, hi₀_pos⟩ := Finset.exists_ne_zero_of_sum_ne_zero hX0
-      obtain ⟨j₀, hj₀, hj₀_ne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hi₀_pos
-      have hj₀E : j₀ ∈ E' := (Finset.mem_erase.mp hj₀).2
-      have hij : j₀ ≠ i₀ := (Finset.mem_erase.mp hj₀).1
-      let D'' := D'.restrictEdges (Finset.erase_subset i₀ E')
-      have hcard'' : (E'.erase i₀).card = m := by rw [Finset.card_erase_of_mem hi₀, hm]; omega
+          ((𝒜         (D'.γ i) ∩ 𝒜         (D'.γ j)) \ (A : Set _)).ncard := 𝓴                  hX0
+      obtain ⟨i₀, hi₀, hi₀_pos⟩ := 𝓍                                    hX0
+      obtain ⟨j₀, hj₀, hj₀_ne⟩ := 𝓍                                    hi₀_pos
+      have hj₀E : j₀ ∈ E' := (𝒞.mp                hj₀).2
+      have hij : j₀ ≠ i₀ := (𝒞.mp                hj₀).1
+      let D'' := D'.restrictEdges (𝔚                   i₀ E')
+      have hcard'' : (E'.erase i₀).card = m := by rw [𝓣                        hi₀, hm]; omega
       have hih := ih (E'.erase i₀) D'' hcard''
       -- Compare totalCrossings D' vs totalCrossings D''
       let c (i j : ℕ) : ℕ :=
-        ((Set.range (D'.γ i) ∩ Set.range (D'.γ j)) \ (A : Set _)).ncard
+        ((𝒜         (D'.γ i) ∩ 𝒜         (D'.γ j)) \ (A : Set _)).ncard
       have hc_symm : ∀ i j, c i j = c j i := fun i j => by
-        dsimp only [c]; rw [Set.inter_comm]
+        dsimp only [c]; rw [𝓎             ]
       have hX_split : totalCrossings D'' + 2 ≤ totalCrossings D' := by
         have h1 : totalCrossings D' =
             (∑ j ∈ E'.erase i₀, c i₀ j) + ∑ i ∈ E'.erase i₀, ∑ j ∈ E'.erase i, c i j := by
           dsimp only [totalCrossings, c]
-          exact (Finset.add_sum_erase E' (fun i => ∑ j ∈ E'.erase i, c i j) hi₀).symm
+          exact (𝒩                    E' (fun i => ∑ j ∈ E'.erase i, c i j) hi₀).symm
         have h2 : ∑ i ∈ E'.erase i₀, ∑ j ∈ E'.erase i, c i j =
             (∑ i ∈ E'.erase i₀, c i i₀) + totalCrossings D'' := by
           dsimp only [totalCrossings, D'', CurveDrawing.restrictEdges, c]
-          rw [← Finset.sum_add_distrib]
-          apply Finset.sum_congr rfl
+          rw [← 𝒴                     ]
+          apply 𝒦                rfl
           intro i hi
-          have hi₀_in : i₀ ∈ E'.erase i := Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp hi).1.symm, hi₀⟩
-          rw [← Finset.add_sum_erase (E'.erase i) (fun j => c i j) hi₀_in]
-          congr 2; ext j; simp only [Finset.mem_erase]; tauto
-        have hj₀_pos : 1 ≤ c i₀ j₀ := Nat.pos_of_ne_zero hj₀_ne
+          have hi₀_in : i₀ ∈ E'.erase i := 𝒞.mpr                ⟨(𝒞.mp                hi).1.symm, hi₀⟩
+          rw [← 𝒩                    (E'.erase i) (fun j => c i j) hi₀_in]
+          congr 2; ext j; simp only [𝒞               ]; tauto
+        have hj₀_pos : 1 ≤ c i₀ j₀ := 𝓴                  hj₀_ne
         have hc1 : 1 ≤ ∑ j ∈ E'.erase i₀, c i₀ j :=
-          hj₀_pos.trans (Finset.single_le_sum (f := fun j => c i₀ j) (fun _ _ => Nat.zero_le _) hj₀)
+          hj₀_pos.trans (𝓂                    (f := fun j => c i₀ j) (fun _ _ => 𝓋           _) hj₀)
         have hc2 : 1 ≤ ∑ i ∈ E'.erase i₀, c i i₀ := by
-          have hle := Finset.single_le_sum (f := fun i => c i i₀) (fun _ _ => Nat.zero_le _) hj₀
+          have hle := 𝓂                    (f := fun i => c i i₀) (fun _ _ => 𝓋           _) hj₀
           rw [hc_symm] at hle
           exact hj₀_pos.trans hle
         omega
@@ -1208,26 +1217,26 @@ private lemma card_powersetCard_superset {α : Type*} [DecidableEq α]
     ((A.powersetCard m).filter (fun S => T ⊆ S)).card = (A.card - T.card).choose (m - T.card) := by
   have hbij : ((A.powersetCard m).filter (fun S => T ⊆ S)).card =
       ((A \ T).powersetCard (m - T.card)).card := by
-    refine Finset.card_bij (fun S _ => S \ T) ?_ ?_ ?_
+    refine 𝔧               (fun S _ => S \ T) ?_ ?_ ?_
     · intro S hS
-      have hS' := Finset.mem_filter.mp hS
-      have hSp := Finset.mem_powersetCard.mp hS'.1
-      refine Finset.mem_powersetCard.mpr ⟨Finset.sdiff_subset_sdiff hSp.1 (le_refl T), ?_⟩
-      have := Finset.card_sdiff_add_card_eq_card hS'.2
+      have hS' := 𝒥.mp                 hS
+      have hSp := 𝒬.mp                       hS'.1
+      refine 𝒬.mpr                       ⟨𝔊                         hSp.1 (le_refl T), ?_⟩
+      have := 𝔢                                  hS'.2
       omega
     · intro S₁ hS₁ S₂ hS₂ heq
-      have h1 := (Finset.mem_filter.mp hS₁).2
-      have h2 := (Finset.mem_filter.mp hS₂).2
-      rw [← Finset.sdiff_union_of_subset h1, ← Finset.sdiff_union_of_subset h2, heq]
+      have h1 := (𝒥.mp                 hS₁).2
+      have h2 := (𝒥.mp                 hS₂).2
+      rw [← 𝓛                            h1, ← 𝓛                            h2, heq]
     · intro U hU
-      have hUp := Finset.mem_powersetCard.mp hU
-      have hdisj : Disjoint U T := Finset.disjoint_sdiff.symm.mono_left hUp.1
-      refine ⟨U ∪ T, Finset.mem_filter.mpr ⟨Finset.mem_powersetCard.mpr
-        ⟨Finset.union_subset (hUp.1.trans Finset.sdiff_subset) hTA, ?_⟩,
-        Finset.subset_union_right⟩, ?_⟩
-      · rw [Finset.card_union_of_disjoint hdisj, hUp.2]; omega
-      · rw [Finset.union_sdiff_cancel_right hdisj]
-  rw [hbij, Finset.card_powersetCard, Finset.card_sdiff_of_subset hTA]
+      have hUp := 𝒬.mp                       hU
+      have hdisj : Disjoint U T := 𝔜.symm.mono_left                     hUp.1
+      refine ⟨U ∪ T, 𝒥.mpr                 ⟨𝒬.mpr                      
+        ⟨𝔁                   (hUp.1.trans 𝔍                  ) hTA, ?_⟩,
+        𝔈                        ⟩, ?_⟩
+      · rw [𝔞                             hdisj, hUp.2]; omega
+      · rw [𝔂                               hdisj]
+  rw [hbij, 𝓊                       , 𝔡                           hTA]
 
 /-- Probabilistic Crossing Number Inequality: given the planar bound `E.card ≤ 3 * A.card`
 and adjacent-crossing elimination, we obtain `E.card ≤ 24 * A.card ∨ E.card ^ 3 ≤ 1024 * A.card ^ 2 * X`. -/
@@ -1239,7 +1248,7 @@ private lemma crossing_lemma_of_planar_and_no_adj
         totalCrossings D' ≤ totalCrossings D ∧
         ∀ i ∈ E, ∀ j ∈ E, i ≠ j →
           (D'.γ i 0 = D'.γ j 0 ∨ D'.γ i 0 = D'.γ j 1 ∨ D'.γ i 1 = D'.γ j 0 ∨ D'.γ i 1 = D'.γ j 1) →
-          (Set.range (D'.γ i) ∩ Set.range (D'.γ j)) \ (A : Set _) = ∅)
+          (𝒜         (D'.γ i) ∩ 𝒜         (D'.γ j)) \ (A : Set _) = ∅)
     (A : Finset (EuclideanSpace ℝ (Fin 2))) (E : Finset ℕ) (D : CurveDrawing A E) :
     E.card ≤ 24 * A.card ∨ E.card ^ 3 ≤ 1024 * A.card ^ 2 * totalCrossings D := by
   classical
@@ -1254,65 +1263,65 @@ private lemma crossing_lemma_of_planar_and_no_adj
   have he_le_pairs : 2 * e ≤ n * (n - 1) := by
     have hmap : E.card ≤ (A.powersetCard 2).card := by
       have hinj := D'.hsimple
-      rw [← Finset.card_image_of_injOn hinj]
-      apply Finset.card_le_card
+      rw [← 𝔦                          hinj]
+      apply 𝓫                  
       intro P hP
-      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hP
-      refine Finset.mem_powersetCard.mpr ⟨?_, Finset.card_pair (curveDrawing_ends_ne D' hi)⟩
+      obtain ⟨i, hi, rfl⟩ := 𝓀.mp                hP
+      refine 𝒬.mpr                       ⟨?_, 𝓗                (curveDrawing_ends_ne D' hi)⟩
       intro x hx
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      simp only [𝒲                , 𝒱                   ] at hx
       rcases hx with rfl | rfl
       · exact D'.h0 i hi
       · exact D'.h1 i hi
-    rw [Finset.card_powersetCard, Nat.choose_two_right] at hmap
+    rw [𝓊                       , Nat.choose_two_right] at hmap
     change e ≤ n * (n - 1) / 2 at hmap
     have hdiv : 2 * (n * (n - 1) / 2) = n * (n - 1) :=
       Nat.mul_div_cancel' (Nat.even_mul_pred_self n).two_dvd
     omega
   have hn_ge49 : 49 ≤ n := by
     by_contra h
-    have hmul : n * (n - 1) ≤ n * 48 := Nat.mul_le_mul_left n (by omega)
+    have hmul : n * (n - 1) ≤ n * 48 := 𝒯                   n (by omega)
     omega
   -- Choose m = (6 * n * n) / e + 2; check 4 ≤ m ≤ n
   set m : ℕ := (6 * n * n) / e + 2
   have hm_ge4 : 4 ≤ m := by
-    have h1 : 2 * e ≤ n * n := he_le_pairs.trans (Nat.mul_le_mul_left n (Nat.sub_le n 1))
+    have h1 : 2 * e ≤ n * n := he_le_pairs.trans (𝒯                   n (𝓓          n 1))
     have h2 : 2 ≤ (6 * n * n) / e := by
       rw [Nat.le_div_iff_mul_le (by omega)]
       nlinarith
     omega
   have hm_le_n : m ≤ n := by
     have hdiv : (6 * n * n) / e ≤ n / 4 := by
-      have h1 : (6 * n * n) / e * e ≤ 6 * n * n := Nat.div_mul_le_self _ _
+      have h1 : (6 * n * n) / e * e ≤ 6 * n * n := 𝓲                   _ _
       have h2 : 24 * n < e := by omega
-      have h3 : (6 * n * n) / e * (24 * n) ≤ 6 * n * n := (Nat.mul_le_mul_left _ h2.le).trans h1
+      have h3 : (6 * n * n) / e * (24 * n) ≤ 6 * n * n := (𝒯                   _ h2.le).trans h1
       have h4 : (6 * n * n) / e * 4 ≤ n := by nlinarith
       omega
     omega
   -- Average the linear bound over all S ∈ A.powersetCard m!
   let c' (i j : ℕ) : ℕ :=
-    ((Set.range (D'.γ i) ∩ Set.range (D'.γ j)) \ (A : Set _)).ncard
+    ((𝒜         (D'.γ i) ∩ 𝒜         (D'.γ j)) \ (A : Set _)).ncard
   have hind_cross_eq : ∀ (S : Finset (EuclideanSpace ℝ (Fin 2))) (hS : S ∈ A.powersetCard m),
-      totalCrossings (D'.induce S (Finset.mem_powersetCard.mp hS).1) =
+      totalCrossings (D'.induce S (𝒬.mp                       hS).1) =
       ∑ i ∈ E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S),
         ∑ j ∈ (E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S)).erase i, c' i j := by
     intro S hS
-    have hSA : S ⊆ A := (Finset.mem_powersetCard.mp hS).1
+    have hSA : S ⊆ A := (𝒬.mp                       hS).1
     dsimp only [totalCrossings, CurveDrawing.induce, c']
-    apply Finset.sum_congr rfl; intro i hi
-    apply Finset.sum_congr rfl; intro j hj
-    have hiE := (Finset.mem_filter.mp hi).1
-    have hjE := (Finset.mem_filter.mp (Finset.mem_erase.mp hj).2).1
+    apply 𝒦                rfl; intro i hi
+    apply 𝒦                rfl; intro j hj
+    have hiE := (𝒥.mp                 hi).1
+    have hjE := (𝒥.mp                 (𝒞.mp                hj).2).1
     -- For i, j with endpoints in S, any point of range (γ i) ∩ range (γ j) in A MUST be an endpoint, hence in S!
     congr 1; ext x
-    simp only [Set.mem_sdiff, Set.mem_inter_iff, Finset.mem_coe]
+    simp only [𝒷            , 𝒳                , 𝔔             ]
     constructor
     · rintro ⟨⟨⟨t₁, rfl⟩, ⟨t₂, h2⟩⟩, hxS⟩
       refine ⟨⟨⟨t₁, rfl⟩, ⟨t₂, h2⟩⟩, fun hxA => hxS ?_⟩
       by_cases h0 : t₁ = 0
-      · subst h0; exact (Finset.mem_filter.mp hi).2.1
+      · subst h0; exact (𝒥.mp                 hi).2.1
       · by_cases h1 : t₁ = 1
-        · subst h1; exact (Finset.mem_filter.mp hi).2.2
+        · subst h1; exact (𝒥.mp                 hi).2.2
         · exfalso
           exact D'.hint i hiE t₁ (lt_of_le_of_ne t₁.2.1 (Ne.symm h0))
             (lt_of_le_of_ne t₁.2.2 h1) hxA
@@ -1323,43 +1332,43 @@ private lemma crossing_lemma_of_planar_and_no_adj
       6 * m + ∑ i ∈ E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S),
         ∑ j ∈ (E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S)).erase i, c' i j := by
     intro S hS
-    have hSA := (Finset.mem_powersetCard.mp hS).1
-    have hSc := (Finset.mem_powersetCard.mp hS).2
+    have hSA := (𝒬.mp                       hS).1
+    have hSc := (𝒬.mp                       hS).2
     have hlinS := linear_crossing_bound hplanar S _ (D'.induce S hSA)
     rw [hSc, hind_cross_eq S hS] at hlinS
     exact hlinS
-  have havg := Finset.sum_le_sum hper_S
+  have havg := 𝒵                 hper_S
   -- LHS = 2 * e * (n - 2).choose (m - 2)
   have hlhs : ∑ S ∈ A.powersetCard m, 2 * (E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S)).card =
       2 * e * (n - 2).choose (m - 2) := by
-    rw [← Finset.mul_sum]
+    rw [← 𝓷             ]
     have hswap : ∑ S ∈ A.powersetCard m, (E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S)).card =
         ∑ i ∈ E, ((A.powersetCard m).filter (fun S => ({D'.γ i 0, D'.γ i 1} : Finset _) ⊆ S)).card := by
       calc ∑ S ∈ A.powersetCard m, (E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S)).card
           = ∑ S ∈ A.powersetCard m, ∑ i ∈ E, if D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S then 1 else 0 := by
-            apply Finset.sum_congr rfl; intro S _; rw [Finset.card_filter]
-        _ = ∑ i ∈ E, ∑ S ∈ A.powersetCard m, if D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S then 1 else 0 := Finset.sum_comm
+            apply 𝒦                rfl; intro S _; rw [𝓑                 ]
+        _ = ∑ i ∈ E, ∑ S ∈ A.powersetCard m, if D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S then 1 else 0 := 𝓘              
         _ = _ := by
-            apply Finset.sum_congr rfl; intro i _
-            rw [← Finset.card_filter]
+            apply 𝒦                rfl; intro i _
+            rw [← 𝓑                 ]
             congr 1; ext S
-            simp only [Finset.mem_filter, Finset.insert_subset_iff, Finset.singleton_subset_iff]
+            simp only [𝒥                , 𝓉                       , 𝓇                          ]
     rw [hswap]
     have hconst : ∑ i ∈ E, ((A.powersetCard m).filter (fun S => ({D'.γ i 0, D'.γ i 1} : Finset _) ⊆ S)).card =
         ∑ _i ∈ E, (n - 2).choose (m - 2) := by
-      apply Finset.sum_congr rfl; intro i hi
+      apply 𝒦                rfl; intro i hi
       have hsub : ({D'.γ i 0, D'.γ i 1} : Finset _) ⊆ A := by
-        intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        intro x hx; simp only [𝒲                , 𝒱                   ] at hx
         rcases hx with rfl | rfl; exact D'.h0 i hi; exact D'.h1 i hi
-      have hcard2 : ({D'.γ i 0, D'.γ i 1} : Finset _).card = 2 := Finset.card_pair (curveDrawing_ends_ne D' hi)
+      have hcard2 : ({D'.γ i 0, D'.γ i 1} : Finset _).card = 2 := 𝓗                (curveDrawing_ends_ne D' hi)
       rw [card_powersetCard_superset A _ hsub (by omega), hcard2]
-    rw [hconst, Finset.sum_const, smul_eq_mul]; ring
+    rw [hconst, 𝓔               , smul_eq_mul]; ring
   -- RHS = 6 * m * n.choose m + X' * (n - 4).choose (m - 4)
   have hrhs : ∑ S ∈ A.powersetCard m,
       (6 * m + ∑ i ∈ E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S),
         ∑ j ∈ (E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S)).erase i, c' i j) =
       6 * m * n.choose m + X' * (n - 4).choose (m - 4) := by
-    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_powersetCard, smul_eq_mul, mul_comm (n.choose m)]
+    rw [𝒴                     , 𝓔               , 𝓊                       , smul_eq_mul, mul_comm (n.choose m)]
     congr 1
     have hswap : ∑ S ∈ A.powersetCard m,
         ∑ i ∈ E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S),
@@ -1372,58 +1381,58 @@ private lemma crossing_lemma_of_planar_and_no_adj
               ∑ j ∈ (E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S)).erase i, c' i j
           = ∑ S ∈ A.powersetCard m, ∑ i ∈ E, ∑ j ∈ E.erase i,
               if ({D'.γ i 0, D'.γ i 1, D'.γ j 0, D'.γ j 1} : Finset _) ⊆ S then c' i j else 0 := by
-            apply Finset.sum_congr rfl; intro S _
-            rw [Finset.sum_filter]
-            apply Finset.sum_congr rfl; intro i _
+            apply 𝒦                rfl; intro S _
+            rw [𝓒                ]
+            apply 𝒦                rfl; intro i _
             by_cases hiS : D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S
             · rw [if_pos hiS]
               have hfeq : (E.filter (fun i => D'.γ i 0 ∈ S ∧ D'.γ i 1 ∈ S)).erase i =
                   (E.erase i).filter (fun j => D'.γ j 0 ∈ S ∧ D'.γ j 1 ∈ S) := by
-                ext j; simp only [Finset.mem_erase, Finset.mem_filter]; tauto
-              rw [hfeq, Finset.sum_filter]
-              apply Finset.sum_congr rfl; intro j _
-              simp only [Finset.insert_subset_iff, Finset.singleton_subset_iff, hiS.1, hiS.2, true_and]
+                ext j; simp only [𝒞               , 𝒥                ]; tauto
+              rw [hfeq, 𝓒                ]
+              apply 𝒦                rfl; intro j _
+              simp only [𝓉                       , 𝓇                          , hiS.1, hiS.2, true_and]
             · rw [if_neg hiS]
-              symm; apply Finset.sum_eq_zero; intro j _
-              rw [if_neg]; simp only [Finset.insert_subset_iff, Finset.singleton_subset_iff]; tauto
+              symm; apply 𝔃                 ; intro j _
+              rw [if_neg]; simp only [𝓉                       , 𝓇                          ]; tauto
         _ = ∑ i ∈ E, ∑ S ∈ A.powersetCard m, ∑ j ∈ E.erase i,
-              if ({D'.γ i 0, D'.γ i 1, D'.γ j 0, D'.γ j 1} : Finset _) ⊆ S then c' i j else 0 := Finset.sum_comm
+              if ({D'.γ i 0, D'.γ i 1, D'.γ j 0, D'.γ j 1} : Finset _) ⊆ S then c' i j else 0 := 𝓘              
         _ = ∑ i ∈ E, ∑ j ∈ E.erase i, ∑ S ∈ A.powersetCard m,
               if ({D'.γ i 0, D'.γ i 1, D'.γ j 0, D'.γ j 1} : Finset _) ⊆ S then c' i j else 0 := by
-            apply Finset.sum_congr rfl; intro i _; exact Finset.sum_comm
+            apply 𝒦                rfl; intro i _; exact 𝓘              
         _ = _ := by
-            apply Finset.sum_congr rfl; intro i _
-            apply Finset.sum_congr rfl; intro j _
-            rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul]
+            apply 𝒦                rfl; intro i _
+            apply 𝒦                rfl; intro j _
+            rw [← 𝓒                , 𝓔               , smul_eq_mul]
     rw [hswap]
     have hterm : ∑ i ∈ E, ∑ j ∈ E.erase i,
         ((A.powersetCard m).filter (fun S =>
           ({D'.γ i 0, D'.γ i 1, D'.γ j 0, D'.γ j 1} : Finset _) ⊆ S)).card * c' i j =
         ∑ i ∈ E, ∑ j ∈ E.erase i, (n - 4).choose (m - 4) * c' i j := by
-      apply Finset.sum_congr rfl; intro i hi
-      apply Finset.sum_congr rfl; intro j hj
+      apply 𝒦                rfl; intro i hi
+      apply 𝒦                rfl; intro j hj
       by_cases hc0 : c' i j = 0
       · simp [hc0]
-      · have hjE := (Finset.mem_erase.mp hj).2
-        have hij := (Finset.mem_erase.mp hj).1
+      · have hjE := (𝒞.mp                hj).2
+        have hij := (𝒞.mp                hj).1
         -- Since c' i j ≠ 0 and D' has no adjacent crossings, all 4 endpoints are pairwise distinct!
         have hdisj : ¬ (D'.γ i 0 = D'.γ j 0 ∨ D'.γ i 0 = D'.γ j 1 ∨ D'.γ i 1 = D'.γ j 0 ∨ D'.γ i 1 = D'.γ j 1) := by
           intro hadj
           have hemp := hNoAdj i hi j hjE hij.symm hadj
           apply hc0
           dsimp only [c']
-          rw [hemp, Set.ncard_empty]
+          rw [hemp, 𝒿              ]
         push Not at hdisj
         have hne_i := curveDrawing_ends_ne D' hi
         have hne_j := curveDrawing_ends_ne D' hjE
         have hcard4 : ({D'.γ i 0, D'.γ i 1, D'.γ j 0, D'.γ j 1} : Finset _).card = 4 := by
-          rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-              Finset.card_insert_of_notMem, Finset.card_singleton]
+          rw [𝓅                           , 𝓅                           ,
+              𝓅                           , 𝔟                    ]
           · simp [hne_j]
           · simp [hdisj.2.2.1, hdisj.2.2.2]
           · simp [hne_i, hdisj.1, hdisj.2.1]
         have hsub4 : ({D'.γ i 0, D'.γ i 1, D'.γ j 0, D'.γ j 1} : Finset _) ⊆ A := by
-          intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+          intro x hx; simp only [𝒲                , 𝒱                   ] at hx
           rcases hx with rfl | rfl | rfl | rfl
           · exact D'.h0 i hi
           · exact D'.h1 i hi
@@ -1431,34 +1440,34 @@ private lemma crossing_lemma_of_planar_and_no_adj
           · exact D'.h1 j hjE
         rw [card_powersetCard_superset A _ hsub4 (by omega), hcard4]
     rw [hterm]
-    simp_rw [← Finset.mul_sum]
+    simp_rw [← 𝓷             ]
     rw [mul_comm]; rfl
   rw [hlhs, hrhs] at havg
   -- Eliminate binomial coefficients cleanly!
   -- Multiply havg by m * (m - 1) * (n - 2) * (n - 3)
   have hC1 : n.choose m * m * (m - 1) = n * (n - 1) * (n - 2).choose (m - 2) := by
     have ha : n.choose m * m = n * (n - 1).choose (m - 1) := by
-      have := Nat.add_one_mul_choose_eq (n - 1) (m - 1)
+      have := 𝒽                         (n - 1) (m - 1)
       rw [show n - 1 + 1 = n by omega, show m - 1 + 1 = m by omega] at this; linarith
     have hb : (n - 1).choose (m - 1) * (m - 1) = (n - 1) * (n - 2).choose (m - 2) := by
-      have := Nat.add_one_mul_choose_eq (n - 2) (m - 2)
+      have := 𝒽                         (n - 2) (m - 2)
       rw [show n - 2 + 1 = n - 1 by omega, show m - 2 + 1 = m - 1 by omega] at this; linarith
     calc n.choose m * m * (m - 1) = n * ((n - 1).choose (m - 1) * (m - 1)) := by rw [ha]; ring
       _ = n * ((n - 1) * (n - 2).choose (m - 2)) := by rw [hb]
       _ = _ := by ring
   have hC2 : (n - 2).choose (m - 2) * (m - 2) * (m - 3) = (n - 2) * (n - 3) * (n - 4).choose (m - 4) := by
     have ha : (n - 2).choose (m - 2) * (m - 2) = (n - 2) * (n - 3).choose (m - 3) := by
-      have := Nat.add_one_mul_choose_eq (n - 3) (m - 3)
+      have := 𝒽                         (n - 3) (m - 3)
       rw [show n - 3 + 1 = n - 2 by omega, show m - 3 + 1 = m - 2 by omega] at this; linarith
     have hb : (n - 3).choose (m - 3) * (m - 3) = (n - 3) * (n - 4).choose (m - 4) := by
-      have := Nat.add_one_mul_choose_eq (n - 4) (m - 4)
+      have := 𝒽                         (n - 4) (m - 4)
       rw [show n - 4 + 1 = n - 3 by omega, show m - 4 + 1 = m - 3 by omega] at this; linarith
     calc (n - 2).choose (m - 2) * (m - 2) * (m - 3)
         = (n - 2) * ((n - 3).choose (m - 3) * (m - 3)) := by rw [ha]; ring
       _ = (n - 2) * ((n - 3) * (n - 4).choose (m - 4)) := by rw [hb]
       _ = _ := by ring
   have hposC : 0 < (n - 2).choose (m - 2) := Nat.choose_pos (by omega)
-  have hmul := Nat.mul_le_mul_left ((m - 1) * (n - 2) * (n - 3)) havg
+  have hmul := 𝒯                   ((m - 1) * (n - 2) * (n - 3)) havg
   have hkey : (n - 2).choose (m - 2) * (2 * e * (m - 1) * (n - 2) * (n - 3)) ≤
       (n - 2).choose (m - 2) * (6 * n * (n - 1) * (n - 2) * (n - 3) +
         X' * (m - 1) * (m - 2) * (m - 3)) := by
@@ -1472,7 +1481,7 @@ private lemma crossing_lemma_of_planar_and_no_adj
       _ = _ := by ring
   have hlin2 : 2 * e * (m - 1) * (n - 2) * (n - 3) ≤
       6 * n * (n - 1) * (n - 2) * (n - 3) + X' * (m - 1) * (m - 2) * (m - 3) :=
-    Nat.le_of_mul_le_mul_left hkey hposC
+    𝓧                         hkey hposC
   -- Since m - 1 = 6*n*n/e + 1 > 6*n*n/e, we have e * (m - 1) ≥ 6 * n * n!
   have hem1 : 6 * n * n ≤ e * (m - 1) := by
     have hdiv := Nat.div_add_mod (6 * n * n) e
@@ -1480,8 +1489,8 @@ private lemma crossing_lemma_of_planar_and_no_adj
     have hm1 : m - 1 = (6 * n * n) / e + 1 := by omega
     rw [hm1]; nlinarith
   have hm_ub : m * e ≤ 8 * n * n := by
-    have h1 : (6 * n * n) / e * e ≤ 6 * n * n := Nat.div_mul_le_self _ _
-    have h2 : 2 * e ≤ n * n := he_le_pairs.trans (Nat.mul_le_mul_left n (Nat.sub_le n 1))
+    have h1 : (6 * n * n) / e * e ≤ 6 * n * n := 𝓲                   _ _
+    have h2 : 2 * e ≤ n * n := he_le_pairs.trans (𝒯                   n (𝓓          n 1))
     have hm_eq : m = (6 * n * n) / e + 2 := rfl
     rw [hm_eq, Nat.add_mul]
     nlinarith only [h1, h2]
@@ -1489,8 +1498,8 @@ private lemma crossing_lemma_of_planar_and_no_adj
   have hstep1 : e * (m - 1) * (n - 2) * (n - 3) ≤ X' * (m - 1) * (m - 2) * (m - 3) := by
     have h6 : 6 * n * (n - 1) * (n - 2) * (n - 3) ≤ e * (m - 1) * (n - 2) * (n - 3) := by
       have : 6 * n * (n - 1) ≤ e * (m - 1) :=
-        (Nat.mul_le_mul_left (6 * n) (Nat.sub_le n 1)).trans hem1
-      exact Nat.mul_le_mul_right (n - 3) (Nat.mul_le_mul_right (n - 2) this)
+        (𝒯                   (6 * n) (𝓓          n 1)).trans hem1
+      exact 𝒻                    (n - 3) (𝒻                    (n - 2) this)
     have h2e : 2 * e * (m - 1) * (n - 2) * (n - 3) =
         e * (m - 1) * (n - 2) * (n - 3) + e * (m - 1) * (n - 2) * (n - 3) := by ring
     omega
@@ -1498,32 +1507,32 @@ private lemma crossing_lemma_of_planar_and_no_adj
     have hpos_m1 : 0 < m - 1 := by omega
     have hrew : (m - 1) * (e * (n - 2) * (n - 3)) ≤ (m - 1) * (X' * (m - 2) * (m - 3)) := by
       nlinarith only [hstep1]
-    exact Nat.le_of_mul_le_mul_left hrew hpos_m1
+    exact 𝓧                         hrew hpos_m1
   have hstep3 : e * (n - 2) * (n - 3) ≤ X' * m * m := by
-    have : (m - 2) * (m - 3) ≤ m * m := Nat.mul_le_mul (Nat.sub_le _ _) (Nat.sub_le _ _)
+    have : (m - 2) * (m - 3) ≤ m * m := 𝓻              (𝓓          _ _) (𝓓          _ _)
     nlinarith only [hstep2, this]
   -- Multiply by e^2: e^3 * (n-2)*(n-3) ≤ X' * (m*e)^2 ≤ X' * 64 * n^4
   have hstep4 : e ^ 3 * ((n - 2) * (n - 3)) ≤ X' * (64 * n ^ 4) := by
-    have hm2 : (m * e) ^ 2 ≤ (8 * n * n) ^ 2 := Nat.pow_le_pow_left hm_ub 2
+    have hm2 : (m * e) ^ 2 ≤ (8 * n * n) ^ 2 := 𝓱                   hm_ub 2
     calc e ^ 3 * ((n - 2) * (n - 3)) = e ^ 2 * (e * (n - 2) * (n - 3)) := by ring
-      _ ≤ e ^ 2 * (X' * m * m) := Nat.mul_le_mul_left (e ^ 2) hstep3
+      _ ≤ e ^ 2 * (X' * m * m) := 𝒯                   (e ^ 2) hstep3
       _ = X' * (m * e) ^ 2 := by ring
-      _ ≤ X' * (8 * n * n) ^ 2 := Nat.mul_le_mul_left X' hm2
+      _ ≤ X' * (8 * n * n) ^ 2 := 𝒯                   X' hm2
       _ = X' * (64 * n ^ 4) := by ring
   -- Since n ≥ 49, 2 * (n-2)*(n-3) ≥ n^2 (in fact 16 * (n-2)*(n-3) ≥ n^2 trivially!)
   have hn2 : n ^ 2 ≤ 2 * ((n - 2) * (n - 3)) := by
     zify [show 2 ≤ n by omega, show 3 ≤ n by omega]
     nlinarith only [hn_ge49]
   have hfinal : e ^ 3 * n ^ 2 ≤ (1024 * n ^ 2 * X') * n ^ 2 := by
-    calc e ^ 3 * n ^ 2 ≤ e ^ 3 * (2 * ((n - 2) * (n - 3))) := Nat.mul_le_mul_left _ hn2
+    calc e ^ 3 * n ^ 2 ≤ e ^ 3 * (2 * ((n - 2) * (n - 3))) := 𝒯                   _ hn2
       _ = 2 * (e ^ 3 * ((n - 2) * (n - 3))) := by ring
-      _ ≤ 2 * (X' * (64 * n ^ 4)) := Nat.mul_le_mul_left 2 hstep4
+      _ ≤ 2 * (X' * (64 * n ^ 4)) := 𝒯                   2 hstep4
       _ = 128 * (n ^ 4 * X') := by ring
-      _ ≤ 1024 * (n ^ 4 * X') := Nat.mul_le_mul_right _ (by omega)
+      _ ≤ 1024 * (n ^ 4 * X') := 𝒻                    _ (by omega)
       _ = (1024 * n ^ 2 * X') * n ^ 2 := by ring
   have hX'_final : e ^ 3 ≤ 1024 * n ^ 2 * X' :=
     Nat.le_of_mul_le_mul_right hfinal (by nlinarith only [hn_ge49])
-  exact hX'_final.trans (Nat.mul_le_mul_left (1024 * n ^ 2) hXle)
+  exact hX'_final.trans (𝒯                   (1024 * n ^ 2) hXle)
 
 private def seg2 (a b : EuclideanSpace ℝ (Fin 2)) : Set (EuclideanSpace ℝ (Fin 2)) :=
   {x | ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ x = (1 - t) • a + t • b}
@@ -1542,7 +1551,7 @@ private lemma dist_seg2_le {a b p : EuclideanSpace ℝ (Fin 2)} {r : ℝ}
   calc ‖(1 - t) • (a - p) + t • (b - p)‖
       ≤ ‖(1 - t) • (a - p)‖ + ‖t • (b - p)‖ := norm_add_le _ _
     _ = (1 - t) * ‖a - p‖ + t * ‖b - p‖ := by
-        rw [norm_smul, norm_smul, Real.norm_of_nonneg (by linarith), Real.norm_of_nonneg ht0]
+        rw [norm_smul, norm_smul, 𝓯                   (by linarith), 𝓯                   ht0]
     _ ≤ (1 - t) * r + t * r := by nlinarith
     _ = r := by ring
 
@@ -1558,20 +1567,20 @@ private lemma exists_pos_dist_of_disjoint_compact
         (hK₁.prod hK₂).exists_isMinOn (h1.prod h2) hcont.continuousOn
       have hne : x₀ ≠ y₀ := fun h => by
         subst h
-        exact Set.disjoint_left.mp hdisj hmem.1 hmem.2
+        exact 𝒪.mp                 hdisj hmem.1 hmem.2
       refine ⟨dist x₀ y₀, dist_pos.mpr hne, fun x hx y hy => ?_⟩
       exact isMinOn_iff.mp hmin (x, y) ⟨hx, hy⟩
-    · rw [Set.not_nonempty_iff_eq_empty] at h2
+    · rw [𝓆                            ] at h2
       subst h2; exact ⟨1, one_pos, fun _ _ _ hy => hy.elim⟩
-  · rw [Set.not_nonempty_iff_eq_empty] at h1
+  · rw [𝓆                            ] at h1
     subst h1; exact ⟨1, one_pos, fun _ hx => hx.elim⟩
 
 /- ### Part 5: Adjacent-Crossing Elimination (`exists_no_adj_crossing`) -/
 
 private lemma norm_sq_eq_coords (w : EuclideanSpace ℝ (Fin 2)) :
     ‖w‖ ^ 2 = (w 0) ^ 2 + (w 1) ^ 2 := by
-  rw [EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity), Fin.sum_univ_two]
-  simp [Real.norm_eq_abs]
+  rw [EuclideanSpace.norm_eq, 𝔨            (by positivity), Fin.sum_univ_two]
+  simp [𝔩               ]
 
 private lemma sphere_not_mem_oseg2 {p a b x : EuclideanSpace ℝ (Fin 2)} {r : ℝ}
     (hr : 0 < r) (ha : dist a p = r) (hb : dist b p = r) (hab : a ≠ b) (hx : x ∈ oseg2 a b) :
@@ -1789,11 +1798,11 @@ private lemma curveReverse_apply (γ : C(unitInterval, EuclideanSpace ℝ (Fin 2
     curveReverse γ t = γ (unitInterval.symm t) := rfl
 
 private lemma curveReverse_inj {γ : C(unitInterval, EuclideanSpace ℝ (Fin 2))}
-    (h : Function.Injective γ) : Function.Injective (curveReverse γ) :=
+    (h : 𝒢                  γ) : 𝒢                  (curveReverse γ) :=
   fun _ _ heq => unitInterval.symm_bijective.1 (h heq)
 
 private lemma curveReverse_range (γ : C(unitInterval, EuclideanSpace ℝ (Fin 2))) :
-    Set.range (curveReverse γ) = Set.range γ := by
+    𝒜         (curveReverse γ) = 𝒜         γ := by
   ext x; constructor
   · rintro ⟨t, rfl⟩; exact ⟨unitInterval.symm t, rfl⟩
   · rintro ⟨t, rfl⟩; exact ⟨unitInterval.symm t, by simp [curveReverse_apply]⟩
@@ -1846,7 +1855,7 @@ private lemma curveSpliceChord_one (γ₁ γ₂ : C(unitInterval, EuclideanSpace
 
 private lemma curveSpliceChord_range (γ₁ γ₂ : C(unitInterval, EuclideanSpace ℝ (Fin 2)))
     (t₁ t₂ : unitInterval) (ht₁ : 0 < t₁) (ht₂ : t₂ < 1) :
-    Set.range (curveSpliceChord γ₁ γ₂ t₁ t₂) =
+    𝒜         (curveSpliceChord γ₁ γ₂ t₁ t₂) =
       (γ₁ '' Set.Icc 0 t₁) ∪ seg2 (γ₁ t₁) (γ₂ t₂) ∪ (γ₂ '' Set.Icc t₂ 1) := by
   ext x; constructor
   · rintro ⟨t, rfl⟩
@@ -1923,12 +1932,12 @@ private lemma curveSpliceChord_range (γ₁ γ₂ : C(unitInterval, EuclideanSpa
 private lemma curveSpliceChord_inj
     {γ₁ γ₂ : C(unitInterval, EuclideanSpace ℝ (Fin 2))} {t₁ t₂ : unitInterval}
     (ht₁ : 0 < t₁) (ht₂ : t₂ < 1)
-    (hinj₁ : Function.Injective γ₁) (hinj₂ : Function.Injective γ₂)
+    (hinj₁ : 𝒢                  γ₁) (hinj₂ : 𝒢                  γ₂)
     (hne_ab : γ₁ t₁ ≠ γ₂ t₂)
     (hdisj12 : ∀ s : unitInterval, s < t₁ → γ₁ s ∉ seg2 (γ₁ t₁) (γ₂ t₂))
     (hdisj23 : ∀ s : unitInterval, t₂ < s → γ₂ s ∉ seg2 (γ₁ t₁) (γ₂ t₂))
     (hdisj13 : ∀ s₁ : unitInterval, s₁ ≤ t₁ → ∀ s₂ : unitInterval, t₂ ≤ s₂ → γ₁ s₁ ≠ γ₂ s₂) :
-    Function.Injective (curveSpliceChord γ₁ γ₂ t₁ t₂) := by
+    𝒢                  (curveSpliceChord γ₁ γ₂ t₁ t₂) := by
   have ht1p : (0 : ℝ) < t₁.1 := ht₁
   have ht2p : (0 : ℝ) < 1 - t₂.1 := by have : t₂.1 < 1 := ht₂; linarith
   -- Helper: evaluate in the 3 regions [0, 1/3), [1/3, 2/3], (2/3, 1]
@@ -2047,7 +2056,7 @@ private lemma curveConcatAt_one (γ₁ γ₂ : C(unitInterval, EuclideanSpace �
 
 private lemma curveConcatAt_range (γ₁ γ₂ : C(unitInterval, EuclideanSpace ℝ (Fin 2)))
     (s₀ u₀ : unitInterval) (hmatch : γ₁ s₀ = γ₂ u₀) (hs₀ : 0 < s₀) (hu₀ : u₀ < 1) :
-    Set.range (curveConcatAt γ₁ γ₂ s₀ u₀ hmatch) = (γ₁ '' Set.Icc 0 s₀) ∪ (γ₂ '' Set.Icc u₀ 1) := by
+    𝒜         (curveConcatAt γ₁ γ₂ s₀ u₀ hmatch) = (γ₁ '' Set.Icc 0 s₀) ∪ (γ₂ '' Set.Icc u₀ 1) := by
   ext x; constructor
   · rintro ⟨t, rfl⟩
     change (if t.1 ≤ 1 / 2 then γ₁ (clampI (2 * t.1 * s₀.1))
@@ -2102,9 +2111,9 @@ private lemma curveConcatAt_range (γ₁ γ₂ : C(unitInterval, EuclideanSpace 
 private lemma curveConcatAt_inj
     {γ₁ γ₂ : C(unitInterval, EuclideanSpace ℝ (Fin 2))} {s₀ u₀ : unitInterval}
     (hmatch : γ₁ s₀ = γ₂ u₀) (hs₀ : 0 < s₀) (hu₀ : u₀ < 1)
-    (hinj₁ : Function.Injective γ₁) (hinj₂ : Function.Injective γ₂)
+    (hinj₁ : 𝒢                  γ₁) (hinj₂ : 𝒢                  γ₂)
     (hdisj : ∀ s : unitInterval, s < s₀ → ∀ u : unitInterval, u₀ ≤ u → γ₁ s ≠ γ₂ u) :
-    Function.Injective (curveConcatAt γ₁ γ₂ s₀ u₀ hmatch) := by
+    𝒢                  (curveConcatAt γ₁ γ₂ s₀ u₀ hmatch) := by
   have hs0p : (0 : ℝ) < s₀.1 := hs₀
   have hu0p : (0 : ℝ) < 1 - u₀.1 := by have : u₀.1 < 1 := hu₀; linarith
   intro x y heq
@@ -2162,19 +2171,19 @@ private lemma ncard_add_le_of_union_inter {α : Type*} {X₁' X₂' X₁ X₂ : 
     (h1 : X₁.Finite) (h2 : X₂.Finite)
     (hun : X₁' ∪ X₂' ⊆ X₁ ∪ X₂) (hin : X₁' ∩ X₂' ⊆ X₁ ∩ X₂) :
     X₁'.ncard + X₂'.ncard ≤ X₁.ncard + X₂.ncard := by
-  have h1' : X₁'.Finite := (h1.union h2).subset (Set.subset_union_left.trans hun)
+  have h1' : X₁'.Finite := (h1.union h2).subset (𝓬.trans                     hun)
   have h2' : X₂'.Finite := (h1.union h2).subset (Set.subset_union_right.trans hun)
-  have hL := Set.ncard_union_add_ncard_inter X₁' X₂' h1' h2'
-  have hR := Set.ncard_union_add_ncard_inter X₁ X₂ h1 h2
-  have hle1 : (X₁' ∪ X₂').ncard ≤ (X₁ ∪ X₂).ncard := Set.ncard_le_ncard hun (h1.union h2)
-  have hle2 : (X₁' ∩ X₂').ncard ≤ (X₁ ∩ X₂).ncard := Set.ncard_le_ncard hin (h1.inter_of_left X₂)
+  have hL := 𝓚                               X₁' X₂' h1' h2'
+  have hR := 𝓚                               X₁ X₂ h1 h2
+  have hle1 : (X₁' ∪ X₂').ncard ≤ (X₁ ∪ X₂).ncard := 𝒹                  hun (h1.union h2)
+  have hle2 : (X₁' ∩ X₂').ncard ≤ (X₁ ∩ X₂).ncard := 𝒹                  hin (h1.inter_of_left X₂)
   omega
 
 /-- Split a finite set's `ncard` across a ball `B`: `S.ncard = (S \ B).ncard + (S ∩ B).ncard`. -/
 private lemma ncard_split_ball {α : Type*} {S B : Set α} (hS : S.Finite) :
     S.ncard = (S \ B).ncard + (S ∩ B).ncard := by
   have hdisj : Disjoint (S \ B) (S ∩ B) := by
-    rw [Set.disjoint_left]; intro x h1 h2; exact h1.2 h2.2
+    rw [𝒪                ]; intro x h1 h2; exact h1.2 h2.2
   rw [← Set.ncard_union_eq hdisj hS.sdiff (hS.inter_of_left B), Set.sdiff_union_inter]
 
 private lemma ncard_le_one_of_subsingleton {α : Type*} {S : Set α} (hS : S.Subsingleton) :
@@ -2189,13 +2198,13 @@ private lemma adjacent_crossing_step
     (A : Finset (EuclideanSpace ℝ (Fin 2))) (E : Finset ℕ) (D : CurveDrawing A E)
     {i₁ i₂ : ℕ} (hi₁ : i₁ ∈ E) (hi₂ : i₂ ∈ E) (h12 : i₁ ≠ i₂)
     (hadj : D.γ i₁ 0 = D.γ i₂ 0 ∨ D.γ i₁ 0 = D.γ i₂ 1 ∨ D.γ i₁ 1 = D.γ i₂ 0 ∨ D.γ i₁ 1 = D.γ i₂ 1)
-    (hcr : ((Set.range (D.γ i₁) ∩ Set.range (D.γ i₂)) \ (A : Set _)).Nonempty) :
+    (hcr : ((𝒜         (D.γ i₁) ∩ 𝒜         (D.γ i₂)) \ (A : Set _)).Nonempty) :
     ∃ D' : CurveDrawing A E, totalCrossings D' + 2 ≤ totalCrossings D := by
   classical
   -- Step 1: First re-orient i₁ and i₂ so that γ i₁ 0 = γ i₂ 0!
   suffices hsame0 : ∀ (D0 : CurveDrawing A E),
       D0.γ i₁ 0 = D0.γ i₂ 0 →
-      ((Set.range (D0.γ i₁) ∩ Set.range (D0.γ i₂)) \ (A : Set _)).Nonempty →
+      ((𝒜         (D0.γ i₁) ∩ 𝒜         (D0.γ i₂)) \ (A : Set _)).Nonempty →
       ∃ D' : CurveDrawing A E, totalCrossings D' + 2 ≤ totalCrossings D0 by
     let rev₁ : Bool := decide (D.γ i₁ 1 = D.γ i₂ 0 ∨ D.γ i₁ 1 = D.γ i₂ 1)
     let rev₂ : Bool := decide ((if rev₁ then D.γ i₁ 1 else D.γ i₁ 0) = D.γ i₂ 1)
@@ -2203,7 +2212,7 @@ private lemma adjacent_crossing_step
       if k = i₁ then (if rev₁ then curveReverse (D.γ i₁) else D.γ i₁)
       else if k = i₂ then (if rev₂ then curveReverse (D.γ i₂) else D.γ i₂)
       else D.γ k
-    have hrange0 : ∀ k, Set.range (γ0 k) = Set.range (D.γ k) := by
+    have hrange0 : ∀ k, 𝒜         (γ0 k) = 𝒜         (D.γ k) := by
       intro k; dsimp only [γ0]
       split_ifs with h1 h2 h3 h4
       · subst h1; exact curveReverse_range _
@@ -2214,12 +2223,12 @@ private lemma adjacent_crossing_step
     have hends0 : ∀ k, ({γ0 k 0, γ0 k 1} : Finset _) = {D.γ k 0, D.γ k 1} := by
       intro k; dsimp only [γ0]
       split_ifs with h1 h2 h3 h4
-      · subst h1; simp [curveReverse_apply, Finset.pair_comm]
+      · subst h1; simp [curveReverse_apply, 𝓖               ]
       · subst h1; rfl
-      · subst h3; simp [curveReverse_apply, Finset.pair_comm]
+      · subst h3; simp [curveReverse_apply, 𝓖               ]
       · subst h3; rfl
       · rfl
-    have hD0_inj : ∀ k ∈ E, Function.Injective (γ0 k) := by
+    have hD0_inj : ∀ k ∈ E, 𝒢                  (γ0 k) := by
       intro k hk; dsimp only [γ0]
       split_ifs
       · exact curveReverse_inj (D.hinj i₁ hi₁)
@@ -2230,9 +2239,9 @@ private lemma adjacent_crossing_step
     have hD0_ends : ∀ k ∈ E, γ0 k 0 ∈ A ∧ γ0 k 1 ∈ A := by
       intro k hk
       have hmem : ∀ x ∈ ({γ0 k 0, γ0 k 1} : Finset _), x ∈ A := by
-        rw [hends0 k]; intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        rw [hends0 k]; intro x hx; simp only [𝒲                , 𝒱                   ] at hx
         rcases hx with rfl | rfl; exact D.h0 k hk; exact D.h1 k hk
-      exact ⟨hmem _ (Finset.mem_insert_self _ _), hmem _ (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))⟩
+      exact ⟨hmem _ (𝔒                      _ _), hmem _ (𝔓                        (𝔐                         _))⟩
     have hD0_int : ∀ k ∈ E, ∀ t : unitInterval, 0 < t → t < 1 → γ0 k t ∉ A := by
       intro k hk t h0 h1
       have hsymm : 0 < unitInterval.symm t ∧ unitInterval.symm t < 1 := by
@@ -2258,8 +2267,8 @@ private lemma adjacent_crossing_step
           rw [hrange0 a, hrange0 b]; exact D.hfin a ha b hb hne }
     have hX0 : totalCrossings D0 = totalCrossings D := by
       dsimp only [totalCrossings, D0]
-      apply Finset.sum_congr rfl; intro a _
-      apply Finset.sum_congr rfl; intro b _
+      apply 𝒦                rfl; intro a _
+      apply 𝒦                rfl; intro b _
       rw [hrange0 a, hrange0 b]
     have h0eq : D0.γ i₁ 0 = D0.γ i₂ 0 := by
       dsimp only [D0, γ0]
@@ -2295,18 +2304,18 @@ private lemma adjacent_crossing_step
     apply D.hsimple hi₁ hi₂
     dsimp only; rw [h0eq, heq]
   -- Step 2: Pick the FIRST interior intersection p = D.γ i₁ t₁ = D.γ i₂ t₂ minimizing t₁!
-  let I12 : Set (EuclideanSpace ℝ (Fin 2)) := (Set.range (D.γ i₁) ∩ Set.range (D.γ i₂)) \ (A : Set _)
+  let I12 : Set (EuclideanSpace ℝ (Fin 2)) := (𝒜         (D.γ i₁) ∩ 𝒜         (D.γ i₂)) \ (A : Set _)
   have hI12_fin : I12.Finite := D.hfin i₁ hi₁ i₂ hi₂ h12
   let T12 : Finset unitInterval :=
-    hI12_fin.toFinset.image (fun x => if h : x ∈ Set.range (D.γ i₁) then h.choose else 0)
+    hI12_fin.toFinset.image (fun x => if h : x ∈ 𝒜         (D.γ i₁) then h.choose else 0)
   have hT12_ne : T12.Nonempty := by
     obtain ⟨x, hx⟩ := hcr
-    exact ⟨_, Finset.mem_image_of_mem _ (hI12_fin.mem_toFinset.mpr hx)⟩
-  obtain ⟨t₁, ht₁_mem, ht₁_min⟩ := Finset.exists_min_image T12 id hT12_ne
-  obtain ⟨p, hp_fin, hp_t₁⟩ := Finset.mem_image.mp ht₁_mem
+    exact ⟨_, 𝒾                       _ (hI12_fin.mem_toFinset.mpr hx)⟩
+  obtain ⟨t₁, ht₁_mem, ht₁_min⟩ := 𝓦                       T12 id hT12_ne
+  obtain ⟨p, hp_fin, hp_t₁⟩ := 𝓀.mp                ht₁_mem
   have hp_I12 : p ∈ I12 := hI12_fin.mem_toFinset.mp hp_fin
-  have hp_r1 : p ∈ Set.range (D.γ i₁) := hp_I12.1.1
-  have hp_r2 : p ∈ Set.range (D.γ i₂) := hp_I12.1.2
+  have hp_r1 : p ∈ 𝒜         (D.γ i₁) := hp_I12.1.1
+  have hp_r2 : p ∈ 𝒜         (D.γ i₂) := hp_I12.1.2
   have hp_nA : p ∉ (A : Set _) := hp_I12.2
   have hp_eq1 : D.γ i₁ t₁ = p := by
     rw [← hp_t₁, dif_pos hp_r1]; exact hp_r1.choose_spec
@@ -2319,38 +2328,38 @@ private lemma adjacent_crossing_step
     constructor
     · exact lt_of_le_of_ne t₂.2.1 (fun h => hp_nA (hp_eq2 ▸ h ▸ D.h0 i₂ hi₂))
     · exact lt_of_le_of_ne t₂.2.2 (fun h => hp_nA (hp_eq2 ▸ h ▸ D.h1 i₂ hi₂))
-  have ht₁_first : ∀ s : unitInterval, 0 < s → s < t₁ → D.γ i₁ s ∉ Set.range (D.γ i₂) := by
+  have ht₁_first : ∀ s : unitInterval, 0 < s → s < t₁ → D.γ i₁ s ∉ 𝒜         (D.γ i₂) := by
     intro s hs0 hst hmem2
     have hsnA : D.γ i₁ s ∉ (A : Set _) := D.hint i₁ hi₁ s hs0 (hst.trans ht₁_int.2)
     have hI : D.γ i₁ s ∈ I12 := ⟨⟨⟨s, rfl⟩, hmem2⟩, hsnA⟩
     have hs_in : s ∈ T12 := by
-      refine Finset.mem_image.mpr ⟨D.γ i₁ s, hI12_fin.mem_toFinset.mpr hI, ?_⟩
-      have hr : D.γ i₁ s ∈ Set.range (D.γ i₁) := ⟨s, rfl⟩
+      refine 𝓀.mpr                ⟨D.γ i₁ s, hI12_fin.mem_toFinset.mpr hI, ?_⟩
+      have hr : D.γ i₁ s ∈ 𝒜         (D.γ i₁) := ⟨s, rfl⟩
       rw [dif_pos hr]; exact D.hinj i₁ hi₁ hr.choose_spec
     exact not_lt.mpr (ht₁_min s hs_in) hst
   -- Step 3: Let H = {k ∈ E | p ∈ range (γ k)}, choose small ε > 0 isolating B̄(p, ε)
-  let H : Finset ℕ := E.filter (fun k => p ∈ Set.range (D.γ k))
-  have hi₁H : i₁ ∈ H := Finset.mem_filter.mpr ⟨hi₁, hp_r1⟩
-  have hi₂H : i₂ ∈ H := Finset.mem_filter.mpr ⟨hi₂, hp_r2⟩
+  let H : Finset ℕ := E.filter (fun k => p ∈ 𝒜         (D.γ k))
+  have hi₁H : i₁ ∈ H := 𝒥.mpr                 ⟨hi₁, hp_r1⟩
+  have hi₂H : i₂ ∈ H := 𝒥.mpr                 ⟨hi₂, hp_r2⟩
   -- Collect all bad sets disjoint from {p}: A, range(γ k) for k ∈ E \ H, and other intersections!
   let KnonH : Set (EuclideanSpace ℝ (Fin 2)) :=
-    (A : Set _) ∪ ⋃ k ∈ (E \ H), Set.range (D.γ k)
+    (A : Set _) ∪ ⋃ k ∈ (E \ H), 𝒜         (D.γ k)
   let Kother : Set (EuclideanSpace ℝ (Fin 2)) :=
-    ⋃ k ∈ E, ⋃ m ∈ E.erase k, ((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) \ {p}
+    ⋃ k ∈ E, ⋃ m ∈ E.erase k, ((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) \ {p}
   have hKnonH_comp : IsCompact KnonH :=
-    A.finite_toSet.isCompact.union (Finset.isCompact_biUnion _ fun k _ => isCompact_range (D.γ k).continuous)
+    A.finite_toSet.isCompact.union (𝔖                        _ fun k _ => isCompact_range (D.γ k).continuous)
   have hKother_fin : Kother.Finite :=
     E.finite_toSet.biUnion fun k hk => (E.erase k).finite_toSet.biUnion fun m hm =>
-      (D.hfin k hk m (Finset.mem_erase.mp hm).2 (Finset.mem_erase.mp hm).1.symm).sdiff
+      (D.hfin k hk m (𝒞.mp                hm).2 (𝒞.mp                hm).1.symm).sdiff
   have hK_comp : IsCompact (KnonH ∪ Kother) := hKnonH_comp.union hKother_fin.isCompact
   have hK_disj : Disjoint ({p} : Set _) (KnonH ∪ Kother) := by
     rw [Set.disjoint_singleton_left]
     rintro ((hpA | hmem_nonH) | hmem_other)
     · exact hp_nA hpA
-    · simp only [Set.mem_iUnion, Finset.mem_sdiff] at hmem_nonH
+    · simp only [𝒸             , 𝓳               ] at hmem_nonH
       obtain ⟨k, ⟨hkE, hknH⟩, hpr⟩ := hmem_nonH
-      exact hknH (Finset.mem_filter.mpr ⟨hkE, hpr⟩)
-    · simp only [Kother, Set.mem_iUnion, Set.mem_sdiff, Set.mem_singleton_iff, not_true_eq_false,
+      exact hknH (𝒥.mpr                 ⟨hkE, hpr⟩)
+    · simp only [Kother, 𝒸             , 𝒷            , Set.mem_singleton_iff, not_true_eq_false,
         and_false, exists_false] at hmem_other
   obtain ⟨d0, hd0, hd0_sep⟩ := exists_pos_dist_of_disjoint_compact isCompact_singleton hK_comp hK_disj
   let ε : ℝ := d0 / 2
@@ -2360,17 +2369,17 @@ private lemma adjacent_crossing_step
     have h1 := hd0_sep p rfl w (Or.inl (Or.inl hw))
     have h2 : dist w p ≤ ε := hB
     rw [_root_.dist_comm] at h2; dsimp only [ε] at h2; linarith
-  have hB_disj_nonH : ∀ k ∈ E, k ∉ H → ∀ x ∈ Set.range (D.γ k), x ∉ B := fun k hk hknH x hx hB => by
-    have h1 := hd0_sep p rfl x (Or.inl (Or.inr (Set.mem_biUnion (Finset.mem_sdiff.mpr ⟨hk, hknH⟩) hx)))
+  have hB_disj_nonH : ∀ k ∈ E, k ∉ H → ∀ x ∈ 𝒜         (D.γ k), x ∉ B := fun k hk hknH x hx hB => by
+    have h1 := hd0_sep p rfl x (Or.inl (Or.inr (𝓢               (𝓳.mpr                ⟨hk, hknH⟩) hx)))
     have h2 : dist x p ≤ ε := hB
     rw [_root_.dist_comm] at h2; dsimp only [ε] at h2; linarith
   have hB_no_other : ∀ k ∈ E, ∀ m ∈ E, k ≠ m → ∀ x,
-      x ∈ Set.range (D.γ k) → x ∈ Set.range (D.γ m) → x ∈ B → x = p := by
+      x ∈ 𝒜         (D.γ k) → x ∈ 𝒜         (D.γ m) → x ∈ B → x = p := by
     intro k hk m hm hne x hxk hxm hxB
     by_contra hxp
     have hxnA : x ∉ (A : Set _) := fun hA => hB_disj_A x hA hxB
     have hmem : x ∈ Kother := by
-      refine Set.mem_biUnion hk (Set.mem_biUnion (Finset.mem_erase.mpr ⟨hne.symm, hm⟩) ?_)
+      refine 𝓢               hk (𝓢               (𝒞.mpr                ⟨hne.symm, hm⟩) ?_)
       exact ⟨⟨⟨hxk, hxm⟩, hxnA⟩, hxp⟩
     have h1 := hd0_sep p rfl x (Or.inr hmem)
     have h2 : dist x p ≤ ε := hxB
@@ -2383,8 +2392,8 @@ private lemma adjacent_crossing_step
       (∀ t : unitInterval, tP < t → ε < dist (D.γ k t) p) ∧
       (∀ t : unitInterval, D.γ k t = p → tM < t ∧ t < tP) := by
     intro k hk
-    have hkE : k ∈ E := (Finset.mem_filter.mp hk).1
-    obtain ⟨tk, htk⟩ := (Finset.mem_filter.mp hk).2
+    have hkE : k ∈ E := (𝒥.mp                 hk).1
+    obtain ⟨tk, htk⟩ := (𝒥.mp                 hk).2
     let S : Set unitInterval := {t | dist (D.γ k t) p ≤ ε}
     have hS_cl : IsClosed S :=
       isClosed_le (continuous_dist.comp ((D.γ k).continuous.prodMk continuous_const)) continuous_const
@@ -2415,7 +2424,7 @@ private lemma adjacent_crossing_step
       have hm2 : min (r / 2) (tM.1 / 2) ≤ tM.1 / 2 := min_le_right _ _
       let t : unitInterval := ⟨tM.1 - min (r / 2) (tM.1 / 2), ⟨by linarith, by have := tM.2.2; linarith⟩⟩
       have htb : t ∈ Metric.ball tM r := by
-        rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
+        rw [Metric.mem_ball, Subtype.dist_eq, 𝓈           ]
         have hsub : t.1 - tM.1 = -min (r / 2) (tM.1 / 2) := by dsimp only [t]; ring
         rw [hsub, abs_neg, abs_of_pos hm0]; linarith
       exact not_lt.mpr (htM_lt t (show t.1 < tM.1 by dsimp only [t]; linarith)).le (hball htb)
@@ -2431,7 +2440,7 @@ private lemma adjacent_crossing_step
       have hm2 : min (r / 2) ((1 - tP.1) / 2) ≤ (1 - tP.1) / 2 := min_le_right _ _
       let t : unitInterval := ⟨tP.1 + min (r / 2) ((1 - tP.1) / 2), ⟨by have := tP.2.1; linarith, by linarith⟩⟩
       have htb : t ∈ Metric.ball tP r := by
-        rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
+        rw [Metric.mem_ball, Subtype.dist_eq, 𝓈           ]
         have hsub : t.1 - tP.1 = min (r / 2) ((1 - tP.1) / 2) := by dsimp only [t]; ring
         rw [hsub, abs_of_pos hm0]; linarith
       exact not_lt.mpr (htP_gt t (show tP.1 < t.1 by dsimp only [t]; linarith)).le (hball htb)
@@ -2461,13 +2470,13 @@ private lemma adjacent_crossing_step
   let bPt (k : ℕ) := D.γ k (tP k)
   -- All 2*|H| sphere points {aPt k, bPt k | k ∈ H} are pairwise distinct!
   have hab_ne : ∀ k ∈ H, aPt k ≠ bPt k := fun k hk h => by
-    have hkE := (Finset.mem_filter.mp hk).1
+    have hkE := (𝒥.mp                 hk).1
     exact (hpm_spec k hk).2.1.ne (D.hinj k hkE h)
   have hpts_disj : ∀ k ∈ H, ∀ m ∈ H, k ≠ m →
       aPt k ≠ aPt m ∧ aPt k ≠ bPt m ∧ bPt k ≠ aPt m ∧ bPt k ≠ bPt m := by
     intro k hk m hm hne
-    have hkE := (Finset.mem_filter.mp hk).1
-    have hmE := (Finset.mem_filter.mp hm).1
+    have hkE := (𝒥.mp                 hk).1
+    have hmE := (𝒥.mp                 hm).1
     have hsp_k := hpm_spec k hk
     have hsp_m := hpm_spec m hm
     refine ⟨?_, ?_, ?_, ?_⟩ <;> intro heq
@@ -2486,18 +2495,18 @@ private lemma adjacent_crossing_step
   -- Helper: standard chord-shortcut for any k ∈ H
   have hshort_ok : ∀ k ∈ H,
       let γk := curveSpliceChord (D.γ k) (D.γ k) (tM k) (tP k)
-      Function.Injective γk ∧
+      𝒢                  γk ∧
       γk 0 = D.γ k 0 ∧ γk 1 = D.γ k 1 ∧
       (∀ t : unitInterval, 0 < t → t < 1 → γk t ∉ A) ∧
-      Set.range γk \ B ⊆ Set.range (D.γ k) \ B ∧
-      Set.range γk ∩ B = seg2 (aPt k) (bPt k) := by
+      𝒜         γk \ B ⊆ 𝒜         (D.γ k) \ B ∧
+      𝒜         γk ∩ B = seg2 (aPt k) (bPt k) := by
     intro k hk
-    have hkE := (Finset.mem_filter.mp hk).1
+    have hkE := (𝒥.mp                 hk).1
     have hsp := hpm_spec k hk
     have hrange := curveSpliceChord_range (D.γ k) (D.γ k) (tM k) (tP k) hsp.1 hsp.2.2.1
     have hch_B : seg2 (aPt k) (bPt k) ⊆ B :=
       fun _ hx => dist_seg2_le hsp.2.2.2.1.le hsp.2.2.2.2.1.le hx
-    have hinj : Function.Injective (curveSpliceChord (D.γ k) (D.γ k) (tM k) (tP k)) := by
+    have hinj : 𝒢                  (curveSpliceChord (D.γ k) (D.γ k) (tM k) (tP k)) := by
       apply curveSpliceChord_inj hsp.1 hsp.2.2.1 (D.hinj k hkE) (D.hinj k hkE) (hab_ne k hk)
       · intro s hs hmem
         have h1 := hsp.2.2.2.2.2.1 s hs
@@ -2513,7 +2522,7 @@ private lemma adjacent_crossing_step
         exact not_lt.mpr (hs₂.trans hs₁) hsp.2.1
     refine ⟨hinj, curveSpliceChord_zero _ _ _ _, curveSpliceChord_one _ _ _ _, ?_, ?_, ?_⟩
     · intro t h0 h1 hA
-      have hmem : curveSpliceChord (D.γ k) (D.γ k) (tM k) (tP k) t ∈ Set.range (curveSpliceChord (D.γ k) (D.γ k) (tM k) (tP k)) := ⟨t, rfl⟩
+      have hmem : curveSpliceChord (D.γ k) (D.γ k) (tM k) (tP k) t ∈ 𝒜         (curveSpliceChord (D.γ k) (D.γ k) (tM k) (tP k)) := ⟨t, rfl⟩
       rw [hrange] at hmem
       rcases hmem with (⟨s, ⟨_, hs1⟩, heq⟩ | hseg) | ⟨s, ⟨hs0, _⟩, heq⟩
       · have hs0' : s = 0 := by
@@ -2561,26 +2570,26 @@ private lemma adjacent_crossing_step
   · -- OPTION A: [a₁, b₁] ∩ [a₂, b₂] = ∅! Shortcut every k ∈ H to [a_k, b_k]!
     let γ' (k : ℕ) : C(unitInterval, EuclideanSpace ℝ (Fin 2)) :=
       if k ∈ H then curveSpliceChord (D.γ k) (D.γ k) (tM k) (tP k) else D.γ k
-    have hγ'_range_out : ∀ k ∈ E, Set.range (γ' k) \ B ⊆ Set.range (D.γ k) \ B := by
+    have hγ'_range_out : ∀ k ∈ E, 𝒜         (γ' k) \ B ⊆ 𝒜         (D.γ k) \ B := by
       intro k hk; dsimp only [γ']; split_ifs with hkH
       · exact (hshort_ok k hkH).2.2.2.2.1
       · exact Set.Subset.rfl
-    have hγ'_range_in : ∀ k ∈ E, Set.range (γ' k) ∩ B = if k ∈ H then seg2 (aPt k) (bPt k) else ∅ := by
+    have hγ'_range_in : ∀ k ∈ E, 𝒜         (γ' k) ∩ B = if k ∈ H then seg2 (aPt k) (bPt k) else ∅ := by
       intro k hk; dsimp only [γ']; split_ifs with hkH
       · exact (hshort_ok k hkH).2.2.2.2.2
-      · ext x; simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false]
+      · ext x; simp only [𝒳                , 𝒰                      , iff_false]
         rintro ⟨hx, hxB⟩; exact hB_disj_nonH k hk hkH x hx hxB
     have hpair_fin : ∀ k ∈ E, ∀ m ∈ E, k ≠ m →
-        ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)).Finite := by
+        ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)).Finite := by
       intro k hk m hm hne
-      have hsub : (Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _) ⊆
-          ((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) ∪
-          ((Set.range (γ' k) ∩ B) ∩ (Set.range (γ' m) ∩ B)) := by
+      have hsub : (𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _) ⊆
+          ((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) ∪
+          ((𝒜         (γ' k) ∩ B) ∩ (𝒜         (γ' m) ∩ B)) := by
         intro x ⟨⟨hxk, hxm⟩, hxnA⟩
         by_cases hxB : x ∈ B
         · exact Or.inr ⟨⟨hxk, hxB⟩, ⟨hxm, hxB⟩⟩
         · exact Or.inl ⟨⟨(hγ'_range_out k hk ⟨hxk, hxB⟩).1, (hγ'_range_out m hm ⟨hxm, hxB⟩).1⟩, hxnA⟩
-      have hin_fin : ((Set.range (γ' k) ∩ B) ∩ (Set.range (γ' m) ∩ B)).Finite := by
+      have hin_fin : ((𝒜         (γ' k) ∩ B) ∩ (𝒜         (γ' m) ∩ B)).Finite := by
         rw [hγ'_range_in k hk, hγ'_range_in m hm]
         split_ifs with hkH hmH
         · obtain ⟨d1, d2, d3, d4⟩ := hpts_disj k hkH m hmH hne
@@ -2610,24 +2619,24 @@ private lemma adjacent_crossing_step
         hfin := hpair_fin }
     -- Compare every pair (k, m): c' k m ≤ c k m, and for {i₁, i₂} strictly drops by ≥ 1!
     have hpair_le : ∀ k ∈ E, ∀ m ∈ E, k ≠ m →
-        ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)).ncard ≤
-        ((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)).ncard := by
+        ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)).ncard ≤
+        ((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)).ncard := by
       intro k hk m hm hne
       rw [ncard_split_ball (B := B) (hpair_fin k hk m hm hne),
           ncard_split_ball (B := B) (D.hfin k hk m hm hne)]
-      have hout : (((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) \ B).ncard ≤
-          (((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) \ B).ncard := by
-        apply Set.ncard_le_ncard _ (D.hfin k hk m hm hne).sdiff
+      have hout : (((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) \ B).ncard ≤
+          (((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) \ B).ncard := by
+        apply 𝒹                  _ (D.hfin k hk m hm hne).sdiff
         rintro x ⟨⟨⟨hxk, hxm⟩, hxnA⟩, hxnB⟩
         exact ⟨⟨⟨(hγ'_range_out k hk ⟨hxk, hxnB⟩).1, (hγ'_range_out m hm ⟨hxm, hxnB⟩).1⟩, hxnA⟩, hxnB⟩
-      have hin : (((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) ∩ B).ncard ≤
-          (((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) ∩ B).ncard := by
+      have hin : (((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) ∩ B).ncard ≤
+          (((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) ∩ B).ncard := by
         by_cases hkmH : k ∈ H ∧ m ∈ H
-        · have hsub1 : ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) ∩ B ⊆
+        · have hsub1 : ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) ∩ B ⊆
               seg2 (aPt k) (bPt k) ∩ seg2 (aPt m) (bPt m) := by
             rintro x ⟨⟨⟨hxk, hxm⟩, _⟩, hxB⟩
-            have h1 : x ∈ Set.range (γ' k) ∩ B := ⟨hxk, hxB⟩
-            have h2 : x ∈ Set.range (γ' m) ∩ B := ⟨hxm, hxB⟩
+            have h1 : x ∈ 𝒜         (γ' k) ∩ B := ⟨hxk, hxB⟩
+            have h2 : x ∈ 𝒜         (γ' m) ∩ B := ⟨hxm, hxB⟩
             rw [hγ'_range_in k hk, if_pos hkmH.1] at h1
             rw [hγ'_range_in m hm, if_pos hkmH.2] at h2
             exact ⟨h1, h2⟩
@@ -2636,103 +2645,103 @@ private lemma adjacent_crossing_step
             (hpm_spec k hkmH.1).2.2.2.1 (hpm_spec k hkmH.1).2.2.2.2.1
             (hpm_spec m hkmH.2).2.2.2.1 (hpm_spec m hkmH.2).2.2.2.2.1
             (hab_ne k hkmH.1) d1 d2 d3 d4 (hab_ne m hkmH.2)).anti hsub1
-          have hle1 : (((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) ∩ B).ncard ≤ 1 :=
+          have hle1 : (((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) ∩ B).ncard ≤ 1 :=
             ncard_le_one_of_subsingleton hsub_ss
-          have hge1 : 1 ≤ (((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) ∩ B).ncard := by
-            have hp_in : p ∈ ((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) ∩ B :=
-              ⟨⟨⟨(Finset.mem_filter.mp hkmH.1).2, (Finset.mem_filter.mp hkmH.2).2⟩, hp_nA⟩,
+          have hge1 : 1 ≤ (((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) ∩ B).ncard := by
+            have hp_in : p ∈ ((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) ∩ B :=
+              ⟨⟨⟨(𝒥.mp                 hkmH.1).2, (𝒥.mp                 hkmH.2).2⟩, hp_nA⟩,
                 Metric.mem_closedBall_self hε_pos.le⟩
-            exact Set.ncard_pos ((D.hfin k hk m hm hne).inter_of_left B) |>.mpr ⟨p, hp_in⟩
+            exact 𝓃             ((D.hfin k hk m hm hne).inter_of_left B) |>.mpr ⟨p, hp_in⟩
           omega
-        · have hemp : ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) ∩ B = ∅ := by
-            ext x; simp only [Set.mem_inter_iff, Set.mem_sdiff, Set.mem_empty_iff_false, iff_false]
+        · have hemp : ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) ∩ B = ∅ := by
+            ext x; simp only [𝒳                , 𝒷            , 𝒰                      , iff_false]
             rintro ⟨⟨⟨hxk, hxm⟩, _⟩, hxB⟩
             by_cases hkH : k ∈ H
             · have hmH : m ∉ H := fun h => hkmH ⟨hkH, h⟩
-              have h2 : x ∈ Set.range (γ' m) ∩ B := ⟨hxm, hxB⟩
+              have h2 : x ∈ 𝒜         (γ' m) ∩ B := ⟨hxm, hxB⟩
               rw [hγ'_range_in m hm, if_neg hmH] at h2; exact h2
-            · have h1 : x ∈ Set.range (γ' k) ∩ B := ⟨hxk, hxB⟩
+            · have h1 : x ∈ 𝒜         (γ' k) ∩ B := ⟨hxk, hxB⟩
               rw [hγ'_range_in k hk, if_neg hkH] at h1; exact h1
-          rw [hemp, Set.ncard_empty]; exact Nat.zero_le _
+          rw [hemp, 𝒿              ]; exact 𝓋           _
       omega
     have hpair_drop : ∀ k m, (k = i₁ ∧ m = i₂) ∨ (k = i₂ ∧ m = i₁) →
-        ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)).ncard + 1 ≤
-        ((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)).ncard := by
+        ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)).ncard + 1 ≤
+        ((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)).ncard := by
       intro k m hkm
       have hkE : k ∈ E := by rcases hkm with ⟨hk, _⟩ | ⟨hk, _⟩ <;> rw [hk] <;> assumption
       have hmE : m ∈ E := by rcases hkm with ⟨_, hm⟩ | ⟨_, hm⟩ <;> rw [hm] <;> assumption
       have hne : k ≠ m := by rcases hkm with ⟨hk, hm⟩ | ⟨hk, hm⟩ <;> rw [hk, hm]; exact h12; exact h12.symm
       rw [ncard_split_ball (B := B) (hpair_fin k hkE m hmE hne),
           ncard_split_ball (B := B) (D.hfin k hkE m hmE hne)]
-      have hout : (((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) \ B).ncard ≤
-          (((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) \ B).ncard := by
-        apply Set.ncard_le_ncard _ (D.hfin k hkE m hmE hne).sdiff
+      have hout : (((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) \ B).ncard ≤
+          (((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) \ B).ncard := by
+        apply 𝒹                  _ (D.hfin k hkE m hmE hne).sdiff
         rintro x ⟨⟨⟨hxk, hxm⟩, hxnA⟩, hxnB⟩
         exact ⟨⟨⟨(hγ'_range_out k hkE ⟨hxk, hxnB⟩).1, (hγ'_range_out m hmE ⟨hxm, hxnB⟩).1⟩, hxnA⟩, hxnB⟩
-      have hin0 : ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) ∩ B = ∅ := by
-        ext x; simp only [Set.mem_inter_iff, Set.mem_sdiff, Set.mem_empty_iff_false, iff_false]
+      have hin0 : ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) ∩ B = ∅ := by
+        ext x; simp only [𝒳                , 𝒷            , 𝒰                      , iff_false]
         rintro ⟨⟨⟨hxk, hxm⟩, _⟩, hxB⟩
         rcases hkm with ⟨hk, hm⟩ | ⟨hk, hm⟩
         · rw [hk] at hxk; rw [hm] at hxm
           have h1 : x ∈ seg2 (aPt i₁) (bPt i₁) := by
-            have : x ∈ Set.range (γ' i₁) ∩ B := ⟨hxk, hxB⟩
+            have : x ∈ 𝒜         (γ' i₁) ∩ B := ⟨hxk, hxB⟩
             rwa [hγ'_range_in i₁ hi₁, if_pos hi₁H] at this
           have h2 : x ∈ seg2 (aPt i₂) (bPt i₂) := by
-            have : x ∈ Set.range (γ' i₂) ∩ B := ⟨hxm, hxB⟩
+            have : x ∈ 𝒜         (γ' i₂) ∩ B := ⟨hxm, hxB⟩
             rwa [hγ'_range_in i₂ hi₂, if_pos hi₂H] at this
           exact (hUncross ▸ ⟨h1, h2⟩ : x ∈ (∅ : Set _))
         · rw [hk] at hxk; rw [hm] at hxm
           have h1 : x ∈ seg2 (aPt i₂) (bPt i₂) := by
-            have : x ∈ Set.range (γ' i₂) ∩ B := ⟨hxk, hxB⟩
+            have : x ∈ 𝒜         (γ' i₂) ∩ B := ⟨hxk, hxB⟩
             rwa [hγ'_range_in i₂ hi₂, if_pos hi₂H] at this
           have h2 : x ∈ seg2 (aPt i₁) (bPt i₁) := by
-            have : x ∈ Set.range (γ' i₁) ∩ B := ⟨hxm, hxB⟩
+            have : x ∈ 𝒜         (γ' i₁) ∩ B := ⟨hxm, hxB⟩
             rwa [hγ'_range_in i₁ hi₁, if_pos hi₁H] at this
           exact (hUncross ▸ ⟨h2, h1⟩ : x ∈ (∅ : Set _))
-      have hge1 : 1 ≤ (((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) ∩ B).ncard := by
-        have hp_in : p ∈ ((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) ∩ B := by
+      have hge1 : 1 ≤ (((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) ∩ B).ncard := by
+        have hp_in : p ∈ ((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) ∩ B := by
           refine ⟨⟨⟨?_, ?_⟩, hp_nA⟩, Metric.mem_closedBall_self hε_pos.le⟩
           · rcases hkm with ⟨hk, _⟩ | ⟨hk, _⟩ <;> rw [hk]; exact hp_r1; exact hp_r2
           · rcases hkm with ⟨_, hm⟩ | ⟨_, hm⟩ <;> rw [hm]; exact hp_r2; exact hp_r1
-        exact (Set.ncard_pos ((D.hfin k hkE m hmE hne).inter_of_left B)).mpr ⟨p, hp_in⟩
-      rw [hin0, Set.ncard_empty]; omega
+        exact (𝓃             ((D.hfin k hkE m hmE hne).inter_of_left B)).mpr ⟨p, hp_in⟩
+      rw [hin0, 𝒿              ]; omega
     refine ⟨D', ?_⟩
     -- Sum drop over E × E
-    let c (k m : ℕ) := ((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)).ncard
-    let c' (k m : ℕ) := ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)).ncard
+    let c (k m : ℕ) := ((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)).ncard
+    let c' (k m : ℕ) := ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)).ncard
     have hrow : ∀ k ∈ E, (∑ m ∈ E.erase k, c' k m) + (if k = i₁ ∨ k = i₂ then 1 else 0) ≤
         ∑ m ∈ E.erase k, c k m := by
       intro k hk
       split_ifs with hk12
       · rcases hk12 with hk1 | hk2
         · rw [hk1]
-          have hi2_er : i₂ ∈ E.erase i₁ := Finset.mem_erase.mpr ⟨h12.symm, hi₂⟩
-          rw [← Finset.add_sum_erase _ _ hi2_er, ← Finset.add_sum_erase _ _ hi2_er]
+          have hi2_er : i₂ ∈ E.erase i₁ := 𝒞.mpr                ⟨h12.symm, hi₂⟩
+          rw [← 𝒩                    _ _ hi2_er, ← 𝒩                    _ _ hi2_er]
           have hd : c' i₁ i₂ + 1 ≤ c i₁ i₂ := hpair_drop i₁ i₂ (Or.inl ⟨rfl, rfl⟩)
           have hrest : ∑ m ∈ (E.erase i₁).erase i₂, c' i₁ m ≤ ∑ m ∈ (E.erase i₁).erase i₂, c i₁ m :=
-            Finset.sum_le_sum fun m hm => hpair_le i₁ hi₁ m (Finset.mem_erase.mp (Finset.mem_erase.mp hm).2).2
-              (Finset.mem_erase.mp (Finset.mem_erase.mp hm).2).1.symm
+            𝒵                 fun m hm => hpair_le i₁ hi₁ m (𝒞.mp                (𝒞.mp                hm).2).2
+              (𝒞.mp                (𝒞.mp                hm).2).1.symm
           omega
         · rw [hk2]
-          have hi1_er : i₁ ∈ E.erase i₂ := Finset.mem_erase.mpr ⟨h12, hi₁⟩
-          rw [← Finset.add_sum_erase _ _ hi1_er, ← Finset.add_sum_erase _ _ hi1_er]
+          have hi1_er : i₁ ∈ E.erase i₂ := 𝒞.mpr                ⟨h12, hi₁⟩
+          rw [← 𝒩                    _ _ hi1_er, ← 𝒩                    _ _ hi1_er]
           have hd : c' i₂ i₁ + 1 ≤ c i₂ i₁ := hpair_drop i₂ i₁ (Or.inr ⟨rfl, rfl⟩)
           have hrest : ∑ m ∈ (E.erase i₂).erase i₁, c' i₂ m ≤ ∑ m ∈ (E.erase i₂).erase i₁, c i₂ m :=
-            Finset.sum_le_sum fun m hm => hpair_le i₂ hi₂ m (Finset.mem_erase.mp (Finset.mem_erase.mp hm).2).2
-              (Finset.mem_erase.mp (Finset.mem_erase.mp hm).2).1.symm
+            𝒵                 fun m hm => hpair_le i₂ hi₂ m (𝒞.mp                (𝒞.mp                hm).2).2
+              (𝒞.mp                (𝒞.mp                hm).2).1.symm
           omega
       · rw [add_zero]
-        exact Finset.sum_le_sum fun m hm => hpair_le k hk m (Finset.mem_erase.mp hm).2 (Finset.mem_erase.mp hm).1.symm
-    have hsum := Finset.sum_le_sum hrow
-    rw [Finset.sum_add_distrib] at hsum
+        exact 𝒵                 fun m hm => hpair_le k hk m (𝒞.mp                hm).2 (𝒞.mp                hm).1.symm
+    have hsum := 𝒵                 hrow
+    rw [𝒴                     ] at hsum
     have h2 : ∑ k ∈ E, (if k = i₁ ∨ k = i₂ then (1 : ℕ) else 0) = 2 := by
-      rw [← Finset.card_filter]
+      rw [← 𝓑                 ]
       have hf : E.filter (fun k => k = i₁ ∨ k = i₂) = {i₁, i₂} := by
-        ext k; simp only [Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]
+        ext k; simp only [𝒥                , 𝒲                , 𝒱                   ]
         constructor
         · exact And.right
         · rintro (rfl | rfl); exact ⟨hi₁, Or.inl rfl⟩; exact ⟨hi₂, Or.inr rfl⟩
-      rw [hf, Finset.card_pair h12]
+      rw [hf, 𝓗                h12]
     rw [h2] at hsum
     exact hsum
   · -- OPTION B: [a₁, b₂] ∩ [a₂, b₁] = ∅! Swap prefixes/tails of i₁, i₂ across B̄(p, ε)!
@@ -2741,7 +2750,7 @@ private lemma adjacent_crossing_step
     have hch12_B : seg2 (aPt i₁) (bPt i₂) ⊆ B :=
       fun _ hx => dist_seg2_le hsp1.2.2.2.1.le hsp2.2.2.2.2.1.le hx
     have hγ₂'_range := curveSpliceChord_range (D.γ i₁) (D.γ i₂) (tM i₁) (tP i₂) hsp1.1 hsp2.2.2.1
-    have hγ₂'_inj : Function.Injective γ₂' := by
+    have hγ₂'_inj : 𝒢                  γ₂' := by
       apply curveSpliceChord_inj hsp1.1 hsp2.2.2.1 (D.hinj i₁ hi₁) (D.hinj i₂ hi₂) hab12
       · intro s hs hmem
         have h1 := hsp1_lt s hs
@@ -2763,7 +2772,7 @@ private lemma adjacent_crossing_step
     have hγ₂'_1 : γ₂' 1 = D.γ i₂ 1 := curveSpliceChord_one _ _ _ _
     have hγ₂'_int : ∀ t : unitInterval, 0 < t → t < 1 → γ₂' t ∉ A := by
       intro t h0 h1 hA
-      have hmem : γ₂' t ∈ Set.range γ₂' := ⟨t, rfl⟩
+      have hmem : γ₂' t ∈ 𝒜         γ₂' := ⟨t, rfl⟩
       rw [hγ₂'_range] at hmem
       rcases hmem with (⟨s, ⟨_, hs1⟩, heq⟩ | hseg) | ⟨s, ⟨hs0, _⟩, heq⟩
       · have hs0' : s = 0 := by
@@ -2777,7 +2786,7 @@ private lemma adjacent_crossing_step
           exact D.hint i₂ hi₂ s (lt_of_lt_of_le (hsp2.1.trans hsp2.2.1) hs0) (lt_of_le_of_ne s.2.2 hne) (heq ▸ hA)
         subst hs1'
         exact h1.ne (hγ₂'_inj (heq.symm.trans (curveSpliceChord_one _ _ _ _).symm))
-    have hγ₂'_inB : Set.range γ₂' ∩ B = seg2 (aPt i₁) (bPt i₂) := by
+    have hγ₂'_inB : 𝒜         γ₂' ∩ B = seg2 (aPt i₁) (bPt i₂) := by
       ext x; constructor
       · rintro ⟨hx, hxB⟩; rw [hγ₂'_range] at hx
         rcases hx with (⟨s, ⟨_, hs1⟩, rfl⟩ | hseg) | ⟨s, ⟨hs0, _⟩, rfl⟩
@@ -2791,10 +2800,10 @@ private lemma adjacent_crossing_step
       · intro hseg; exact ⟨by rw [hγ₂'_range]; exact Or.inl (Or.inr hseg), hch12_B hseg⟩
     -- Next build γ'₁: either shortcut γ₂[0..s₀] ++ γ₁[u₀..1] if self-intersection exists, else splice chord [a₂, b₁]!
     have hγ₁'_ex : ∃ γ₁' : C(unitInterval, EuclideanSpace ℝ (Fin 2)),
-        Function.Injective γ₁' ∧ γ₁' 0 = D.γ i₁ 0 ∧ γ₁' 1 = D.γ i₁ 1 ∧
+        𝒢                  γ₁' ∧ γ₁' 0 = D.γ i₁ 0 ∧ γ₁' 1 = D.γ i₁ 1 ∧
         (∀ t : unitInterval, 0 < t → t < 1 → γ₁' t ∉ A) ∧
-        Set.range γ₁' \ B ⊆ (D.γ i₂ '' Set.Icc 0 (tM i₂)) ∪ (D.γ i₁ '' Set.Icc (tP i₁) 1) ∧
-        Set.range γ₁' ∩ B ⊆ seg2 (aPt i₂) (bPt i₁) := by
+        𝒜         γ₁' \ B ⊆ (D.γ i₂ '' Set.Icc 0 (tM i₂)) ∪ (D.γ i₁ '' Set.Icc (tP i₁) 1) ∧
+        𝒜         γ₁' ∩ B ⊆ seg2 (aPt i₂) (bPt i₁) := by
       let Sself : Set (EuclideanSpace ℝ (Fin 2)) :=
         (D.γ i₂ '' Set.Icc 0 (tM i₂)) ∩ (D.γ i₁ '' Set.Icc (tP i₁) 1)
       by_cases hself : Sself.Nonempty
@@ -2810,14 +2819,14 @@ private lemma adjacent_crossing_step
               (lt_of_le_of_lt hs1 (hsp2.2.1.trans hsp2.2.2.1)) hA
         have hSself_fin : Sself.Finite := hI12_fin.subset hSself_sub
         let Ts : Finset unitInterval :=
-          hSself_fin.toFinset.image (fun x => if h : x ∈ Set.range (D.γ i₂) then h.choose else 0)
+          hSself_fin.toFinset.image (fun x => if h : x ∈ 𝒜         (D.γ i₂) then h.choose else 0)
         have hTs_ne : Ts.Nonempty := by
           obtain ⟨x, hx⟩ := hself
-          exact ⟨_, Finset.mem_image_of_mem _ (hSself_fin.mem_toFinset.mpr hx)⟩
-        obtain ⟨s₀, hs₀_mem, hs₀_min⟩ := Finset.exists_min_image Ts id hTs_ne
-        obtain ⟨q, hq_fin, hq_s₀⟩ := Finset.mem_image.mp hs₀_mem
+          exact ⟨_, 𝒾                       _ (hSself_fin.mem_toFinset.mpr hx)⟩
+        obtain ⟨s₀, hs₀_mem, hs₀_min⟩ := 𝓦                       Ts id hTs_ne
+        obtain ⟨q, hq_fin, hq_s₀⟩ := 𝓀.mp                hs₀_mem
         have hq_S : q ∈ Sself := hSself_fin.mem_toFinset.mp hq_fin
-        have hq_r2 : q ∈ Set.range (D.γ i₂) := by rcases hq_S.1 with ⟨s, _, rfl⟩; exact ⟨s, rfl⟩
+        have hq_r2 : q ∈ 𝒜         (D.γ i₂) := by rcases hq_S.1 with ⟨s, _, rfl⟩; exact ⟨s, rfl⟩
         have hq_eq2 : D.γ i₂ s₀ = q := by rw [← hq_s₀, dif_pos hq_r2]; exact hq_r2.choose_spec
         obtain ⟨s', ⟨_, hs'1⟩, hs'_eq⟩ := hq_S.1
         have hs₀_le : s₀ ≤ tM i₂ := by
@@ -2841,8 +2850,8 @@ private lemma adjacent_crossing_step
           intro s hs u hu heq
           have hmemS : D.γ i₂ s ∈ Sself := ⟨⟨s, ⟨s.2.1, hs.le.trans hs₀_le⟩, rfl⟩, ⟨u, ⟨hu₀_ge.trans hu, u.2.2⟩, heq.symm⟩⟩
           have hs_in : s ∈ Ts := by
-            refine Finset.mem_image.mpr ⟨D.γ i₂ s, hSself_fin.mem_toFinset.mpr hmemS, ?_⟩
-            have hr : D.γ i₂ s ∈ Set.range (D.γ i₂) := ⟨s, rfl⟩
+            refine 𝓀.mpr                ⟨D.γ i₂ s, hSself_fin.mem_toFinset.mpr hmemS, ?_⟩
+            have hr : D.γ i₂ s ∈ 𝒜         (D.γ i₂) := ⟨s, rfl⟩
             rw [dif_pos hr]; exact D.hinj i₂ hi₂ hr.choose_spec
           exact not_lt.mpr (hs₀_min s hs_in) hs
         let γ₁' := curveConcatAt (D.γ i₂) (D.γ i₁) s₀ u₀ hmatch
@@ -2850,7 +2859,7 @@ private lemma adjacent_crossing_step
         have hrange₁' := curveConcatAt_range (D.γ i₂) (D.γ i₁) s₀ u₀ hmatch hs₀_pos hu₀_lt1
         refine ⟨γ₁', hinj₁', (curveConcatAt_zero _ _ _ _ _).trans h0eq.symm, curveConcatAt_one _ _ _ _ _, ?_, ?_, ?_⟩
         · intro t h0 h1 hA
-          have hmem : γ₁' t ∈ Set.range γ₁' := ⟨t, rfl⟩
+          have hmem : γ₁' t ∈ 𝒜         γ₁' := ⟨t, rfl⟩
           rw [hrange₁'] at hmem
           rcases hmem with ⟨s, ⟨_, hs1⟩, heq⟩ | ⟨u, ⟨hu0, _⟩, heq⟩
           · have hs0' : s = 0 := by
@@ -2876,12 +2885,12 @@ private lemma adjacent_crossing_step
           · exact not_lt.mpr hxB (hsp2_lt s (lt_of_le_of_lt hs1 hs₀_lt))
           · exact not_lt.mpr hxB (hsp1_gt u (lt_of_lt_of_le hu₀_gt hu0))
       · -- No self-intersection: splice chord [a₂, b₁]!
-        rw [Set.not_nonempty_iff_eq_empty] at hself
+        rw [𝓆                            ] at hself
         let γ₁' := curveSpliceChord (D.γ i₂) (D.γ i₁) (tM i₂) (tP i₁)
         have hch21_B : seg2 (aPt i₂) (bPt i₁) ⊆ B :=
           fun _ hx => dist_seg2_le hsp2.2.2.2.1.le hsp1.2.2.2.2.1.le hx
         have hrange₁' := curveSpliceChord_range (D.γ i₂) (D.γ i₁) (tM i₂) (tP i₁) hsp2.1 hsp1.2.2.1
-        have hinj₁' : Function.Injective γ₁' := by
+        have hinj₁' : 𝒢                  γ₁' := by
           apply curveSpliceChord_inj hsp2.1 hsp1.2.2.1 (D.hinj i₂ hi₂) (D.hinj i₁ hi₁) hba21.symm
           · intro s hs hmem
             exact not_lt.mpr (hch21_B hmem) (hsp2_lt s hs)
@@ -2892,7 +2901,7 @@ private lemma adjacent_crossing_step
             rw [hself] at hmem; exact hmem
         refine ⟨γ₁', hinj₁', (curveSpliceChord_zero _ _ _ _).trans h0eq.symm, curveSpliceChord_one _ _ _ _, ?_, ?_, ?_⟩
         · intro t h0 h1 hA
-          have hmem : γ₁' t ∈ Set.range γ₁' := ⟨t, rfl⟩
+          have hmem : γ₁' t ∈ 𝒜         γ₁' := ⟨t, rfl⟩
           rw [hrange₁'] at hmem
           rcases hmem with (⟨s, ⟨_, hs1⟩, heq⟩ | hseg) | ⟨s, ⟨hs0, _⟩, heq⟩
           · have hs0' : s = 0 := by
@@ -2923,7 +2932,7 @@ private lemma adjacent_crossing_step
               by_contra hlt; push Not at hlt; exact not_lt.mpr hxB (hsp1_gt s hlt)) hs0
             subst hs_eq; exact ⟨1, zero_le_one, le_refl _, by simp [bPt]⟩
     obtain ⟨γ₁', hγ₁'_inj, hγ₁'_0, hγ₁'_1, hγ₁'_int, hγ₁'_out, hγ₁'_in⟩ := hγ₁'_ex
-    have hγ₂'_out : Set.range γ₂' \ B ⊆ (D.γ i₁ '' Set.Icc 0 (tM i₁)) ∪ (D.γ i₂ '' Set.Icc (tP i₂) 1) := by
+    have hγ₂'_out : 𝒜         γ₂' \ B ⊆ (D.γ i₁ '' Set.Icc 0 (tM i₁)) ∪ (D.γ i₂ '' Set.Icc (tP i₂) 1) := by
       rintro x ⟨hx, hxnB⟩; rw [hγ₂'_range] at hx
       rcases hx with (h1 | hseg) | h2
       · exact Or.inl h1
@@ -2947,18 +2956,18 @@ private lemma adjacent_crossing_step
       · rw [h2]; exact ⟨hγ₂'_0, hγ₂'_1⟩
       · exact ⟨(hshort_ok k hkH).2.1, (hshort_ok k hkH).2.2.1⟩
       · exact ⟨rfl, rfl⟩
-    have hγ'_other_out : ∀ k ∈ E, k ≠ i₁ → k ≠ i₂ → Set.range (γ' k) \ B ⊆ Set.range (D.γ k) \ B := by
+    have hγ'_other_out : ∀ k ∈ E, k ≠ i₁ → k ≠ i₂ → 𝒜         (γ' k) \ B ⊆ 𝒜         (D.γ k) \ B := by
       intro k hk h1 h2; rw [hγ'_other k h1 h2]; split_ifs with hkH
       · exact (hshort_ok k hkH).2.2.2.2.1
       · exact Set.Subset.rfl
     have hγ'_other_in : ∀ k ∈ E, k ≠ i₁ → k ≠ i₂ →
-        Set.range (γ' k) ∩ B = if k ∈ H then seg2 (aPt k) (bPt k) else ∅ := by
+        𝒜         (γ' k) ∩ B = if k ∈ H then seg2 (aPt k) (bPt k) else ∅ := by
       intro k hk h1 h2; rw [hγ'_other k h1 h2]; split_ifs with hkH
       · exact (hshort_ok k hkH).2.2.2.2.2
-      · ext x; simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false]
+      · ext x; simp only [𝒳                , 𝒰                      , iff_false]
         rintro ⟨hx, hxB⟩; exact hB_disj_nonH k hk hkH x hx hxB
     -- Outside B: range γ₁' ∩ range γ₂' ⊆ range γ₁ ∩ range γ₂!
-    have h12_out_sub : (Set.range γ₁' ∩ Set.range γ₂') \ B ⊆ (Set.range (D.γ i₁) ∩ Set.range (D.γ i₂)) \ B := by
+    have h12_out_sub : (𝒜         γ₁' ∩ 𝒜         γ₂') \ B ⊆ (𝒜         (D.γ i₁) ∩ 𝒜         (D.γ i₂)) \ B := by
       rintro x ⟨⟨hx1, hx2⟩, hxnB⟩
       have h1 := hγ₁'_out ⟨hx1, hxnB⟩
       have h2 := hγ₂'_out ⟨hx2, hxnB⟩
@@ -2977,18 +2986,18 @@ private lemma adjacent_crossing_step
             have := D.hinj i₁ hi₁ heq
             exact hsp1.2.1.not_ge (hs1.trans' (this ▸ hu1))
           · exact ⟨u2, heq⟩
-    have h12_in_empty : (Set.range γ₁' ∩ Set.range γ₂') ∩ B = ∅ := by
-      ext x; simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false]
+    have h12_in_empty : (𝒜         γ₁' ∩ 𝒜         γ₂') ∩ B = ∅ := by
+      ext x; simp only [𝒳                , 𝒰                      , iff_false]
       rintro ⟨⟨hx1, hx2⟩, hxB⟩
       have h1 : x ∈ seg2 (aPt i₂) (bPt i₁) := hγ₁'_in ⟨hx1, hxB⟩
       have h2 : x ∈ seg2 (aPt i₁) (bPt i₂) := by rw [← hγ₂'_inB]; exact ⟨hx2, hxB⟩
       exact (hSwap ▸ ⟨h2, h1⟩ : x ∈ (∅ : Set _))
     -- Inside B, every pair (k, m) with k ≠ m meets in a subsingleton (finite, ncard ≤ 1)!
     have hin_subsing : ∀ k ∈ E, ∀ m ∈ E, k ≠ m →
-        ((Set.range (γ' k) ∩ Set.range (γ' m)) ∩ B).Subsingleton := by
+        ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) ∩ B).Subsingleton := by
       intro k hk m hm hne
       have hchord : ∀ u ∈ E, ∃ (S : Set (EuclideanSpace ℝ (Fin 2))),
-          Set.range (γ' u) ∩ B ⊆ S ∧
+          𝒜         (γ' u) ∩ B ⊆ S ∧
           (S = ∅ ∨
            (u = i₁ ∧ S = seg2 (aPt i₂) (bPt i₁)) ∨
            (u = i₂ ∧ S = seg2 (aPt i₁) (bPt i₂)) ∨
@@ -3003,7 +3012,7 @@ private lemma adjacent_crossing_step
             · exact ⟨∅, by rw [hγ'_other_in u hu hu1 hu2, if_neg huH], Or.inl rfl⟩
       obtain ⟨Sk, hSk_sub, hSk_case⟩ := hchord k hk
       obtain ⟨Sm, hSm_sub, hSm_case⟩ := hchord m hm
-      have hboth : (Set.range (γ' k) ∩ Set.range (γ' m)) ∩ B ⊆ Sk ∩ Sm := by
+      have hboth : (𝒜         (γ' k) ∩ 𝒜         (γ' m)) ∩ B ⊆ Sk ∩ Sm := by
         rintro x ⟨⟨hxk, hxm⟩, hxB⟩; exact ⟨hSk_sub ⟨hxk, hxB⟩, hSm_sub ⟨hxm, hxB⟩⟩
       refine Set.Subsingleton.anti ?_ hboth
       rcases hSk_case with rfl | ⟨hk_eq, rfl⟩ | ⟨hk_eq, rfl⟩ | ⟨hk1, hk2, hkH, rfl⟩
@@ -3011,7 +3020,7 @@ private lemma adjacent_crossing_step
       · rcases hSm_case with rfl | ⟨hm_eq, rfl⟩ | ⟨hm_eq, rfl⟩ | ⟨hm1, hm2, hmH, rfl⟩
         · simp
         · exact (hne (hk_eq.trans hm_eq.symm)).elim
-        · rw [Set.inter_comm, hSwap]; exact Set.subsingleton_empty
+        · rw [𝓎             , hSwap]; exact 𝓪                     
         · obtain ⟨d1, d2, d3, d4⟩ := hpts_disj i₂ hi₂H m hmH hm2.symm
           obtain ⟨e1, e2, e3, e4⟩ := hpts_disj i₁ hi₁H m hmH hm1.symm
           exact two_circle_chords_inter_subsingleton hsp2.2.2.2.1 hsp1.2.2.2.2.1
@@ -3019,7 +3028,7 @@ private lemma adjacent_crossing_step
             hba21.symm d1 d2 e3 e4 (hab_ne m hmH)
       · rcases hSm_case with rfl | ⟨hm_eq, rfl⟩ | ⟨hm_eq, rfl⟩ | ⟨hm1, hm2, hmH, rfl⟩
         · simp
-        · rw [hSwap]; exact Set.subsingleton_empty
+        · rw [hSwap]; exact 𝓪                     
         · exact (hne (hk_eq.trans hm_eq.symm)).elim
         · obtain ⟨d1, d2, d3, d4⟩ := hpts_disj i₁ hi₁H m hmH hm1.symm
           obtain ⟨e1, e2, e3, e4⟩ := hpts_disj i₂ hi₂H m hmH hm2.symm
@@ -3043,17 +3052,17 @@ private lemma adjacent_crossing_step
             (hpm_spec m hmH).2.2.2.1 (hpm_spec m hmH).2.2.2.2.1
             (hab_ne k hkH) d1 d2 d3 d4 (hab_ne m hmH)
     have hpair_fin : ∀ k ∈ E, ∀ m ∈ E, k ≠ m →
-        ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)).Finite := by
+        ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)).Finite := by
       intro k hk m hm hne
-      have hsub_tot : (Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _) ⊆
-          (((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) \ B) ∪
-          ((Set.range (γ' k) ∩ Set.range (γ' m)) ∩ B) := by
+      have hsub_tot : (𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _) ⊆
+          (((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) \ B) ∪
+          ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) ∩ B) := by
         intro x hx; by_cases hxB : x ∈ B
         · exact Or.inr ⟨hx.1, hxB⟩
         · exact Or.inl ⟨hx, hxB⟩
-      have hout_fin : (((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) \ B).Finite := by
-        have hout_sub : ∀ u ∈ E, Set.range (γ' u) \ B ⊆
-            if u = i₁ ∨ u = i₂ then (Set.range (D.γ i₁) ∪ Set.range (D.γ i₂)) \ B else Set.range (D.γ u) \ B := by
+      have hout_fin : (((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) \ B).Finite := by
+        have hout_sub : ∀ u ∈ E, 𝒜         (γ' u) \ B ⊆
+            if u = i₁ ∨ u = i₂ then (𝒜         (D.γ i₁) ∪ 𝒜         (D.γ i₂)) \ B else 𝒜         (D.γ u) \ B := by
           intro u hu
           split_ifs with hu12
           · rcases hu12 with hu1 | hu2
@@ -3068,8 +3077,8 @@ private lemma adjacent_crossing_step
           · push Not at hu12; exact hγ'_other_out u hu hu12.1 hu12.2
         by_cases hk12 : k = i₁ ∨ k = i₂
         · by_cases hm12 : m = i₁ ∨ m = i₂
-          · have hsub : ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) \ B ⊆
-                (Set.range (D.γ i₁) ∩ Set.range (D.γ i₂)) \ (A : Set _) := by
+          · have hsub : ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) \ B ⊆
+                (𝒜         (D.γ i₁) ∩ 𝒜         (D.γ i₂)) \ (A : Set _) := by
               rintro x ⟨⟨⟨hxk, hxm⟩, hxnA⟩, hxnB⟩
               rcases hk12 with hk1 | hk2 <;> rcases hm12 with hm1 | hm2
               · exact (hne (hk1.trans hm1.symm)).elim
@@ -3080,9 +3089,9 @@ private lemma adjacent_crossing_step
               · exact (hne (hk2.trans hm2.symm)).elim
             exact (D.hfin i₁ hi₁ i₂ hi₂ h12).subset hsub
           · push Not at hm12
-            have hsub : ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) \ B ⊆
-                ((Set.range (D.γ i₁) ∩ Set.range (D.γ m)) \ (A : Set _)) ∪
-                ((Set.range (D.γ i₂) ∩ Set.range (D.γ m)) \ (A : Set _)) := by
+            have hsub : ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) \ B ⊆
+                ((𝒜         (D.γ i₁) ∩ 𝒜         (D.γ m)) \ (A : Set _)) ∪
+                ((𝒜         (D.γ i₂) ∩ 𝒜         (D.γ m)) \ (A : Set _)) := by
               rintro x ⟨⟨⟨hxk, hxm⟩, hxnA⟩, hxnB⟩
               have h1 := hout_sub k hk ⟨hxk, hxnB⟩; rw [if_pos hk12] at h1
               have h2 := hγ'_other_out m hm hm12.1 hm12.2 ⟨hxm, hxnB⟩
@@ -3092,9 +3101,9 @@ private lemma adjacent_crossing_step
             exact ((D.hfin i₁ hi₁ m hm hm12.1.symm).union (D.hfin i₂ hi₂ m hm hm12.2.symm)).subset hsub
         · push Not at hk12
           by_cases hm12 : m = i₁ ∨ m = i₂
-          · have hsub : ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) \ B ⊆
-                ((Set.range (D.γ k) ∩ Set.range (D.γ i₁)) \ (A : Set _)) ∪
-                ((Set.range (D.γ k) ∩ Set.range (D.γ i₂)) \ (A : Set _)) := by
+          · have hsub : ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) \ B ⊆
+                ((𝒜         (D.γ k) ∩ 𝒜         (D.γ i₁)) \ (A : Set _)) ∪
+                ((𝒜         (D.γ k) ∩ 𝒜         (D.γ i₂)) \ (A : Set _)) := by
               rintro x ⟨⟨⟨hxk, hxm⟩, hxnA⟩, hxnB⟩
               have h1 := hγ'_other_out k hk hk12.1 hk12.2 ⟨hxk, hxnB⟩
               have h2 := hout_sub m hm ⟨hxm, hxnB⟩; rw [if_pos hm12] at h2
@@ -3103,8 +3112,8 @@ private lemma adjacent_crossing_step
               · exact Or.inr ⟨⟨h1.1, hx2⟩, hxnA⟩
             exact ((D.hfin k hk i₁ hi₁ hk12.1).union (D.hfin k hk i₂ hi₂ hk12.2)).subset hsub
           · push Not at hm12
-            have hsub : ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) \ B ⊆
-                (Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _) := by
+            have hsub : ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) \ B ⊆
+                (𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _) := by
               rintro x ⟨⟨⟨hxk, hxm⟩, hxnA⟩, hxnB⟩
               exact ⟨⟨(hγ'_other_out k hk hk12.1 hk12.2 ⟨hxk, hxnB⟩).1,
                 (hγ'_other_out m hm hm12.1 hm12.2 ⟨hxm, hxnB⟩).1⟩, hxnA⟩
@@ -3133,10 +3142,10 @@ private lemma adjacent_crossing_step
           exact heq
         hfin := hpair_fin }
     -- Now compare totalCrossings D' vs totalCrossings D!
-    let c (k m : ℕ) := ((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)).ncard
-    let c' (k m : ℕ) := ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)).ncard
-    have hc_symm : ∀ k m, c k m = c m k := fun k m => by dsimp only [c]; rw [Set.inter_comm]
-    have hc'_symm : ∀ k m, c' k m = c' m k := fun k m => by dsimp only [c']; rw [Set.inter_comm]
+    let c (k m : ℕ) := ((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)).ncard
+    let c' (k m : ℕ) := ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)).ncard
+    have hc_symm : ∀ k m, c k m = c m k := fun k m => by dsimp only [c]; rw [𝓎             ]
+    have hc'_symm : ∀ k m, c' k m = c' m k := fun k m => by dsimp only [c']; rw [𝓎             ]
     -- (1) For k, m ∉ {i₁, i₂}, c' k m ≤ c k m
     have hother_le : ∀ k ∈ E, k ≠ i₁ → k ≠ i₂ → ∀ m ∈ E, m ≠ i₁ → m ≠ i₂ → k ≠ m →
         c' k m ≤ c k m := by
@@ -3144,35 +3153,35 @@ private lemma adjacent_crossing_step
       dsimp only [c', c]
       rw [ncard_split_ball (B := B) (hpair_fin k hk m hm hne),
           ncard_split_ball (B := B) (D.hfin k hk m hm hne)]
-      have hout : (((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) \ B).ncard ≤
-          (((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) \ B).ncard := by
-        apply Set.ncard_le_ncard _ (D.hfin k hk m hm hne).sdiff
+      have hout : (((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) \ B).ncard ≤
+          (((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) \ B).ncard := by
+        apply 𝒹                  _ (D.hfin k hk m hm hne).sdiff
         rintro x ⟨⟨⟨hxk, hxm⟩, hxnA⟩, hxnB⟩
         exact ⟨⟨⟨(hγ'_other_out k hk hk1 hk2 ⟨hxk, hxnB⟩).1,
           (hγ'_other_out m hm hm1 hm2 ⟨hxm, hxnB⟩).1⟩, hxnA⟩, hxnB⟩
-      have hin : (((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) ∩ B).ncard ≤
-          (((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) ∩ B).ncard := by
+      have hin : (((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) ∩ B).ncard ≤
+          (((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) ∩ B).ncard := by
         by_cases hkmH : k ∈ H ∧ m ∈ H
-        · have hss : (((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) ∩ B).Subsingleton :=
+        · have hss : (((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) ∩ B).Subsingleton :=
             (hin_subsing k hk m hm hne).anti (fun _ hx => ⟨hx.1.1, hx.2⟩)
-          have hle1 : (((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) ∩ B).ncard ≤ 1 :=
+          have hle1 : (((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) ∩ B).ncard ≤ 1 :=
             ncard_le_one_of_subsingleton hss
-          have hge1 : 1 ≤ (((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) ∩ B).ncard := by
-            have hp_in : p ∈ ((Set.range (D.γ k) ∩ Set.range (D.γ m)) \ (A : Set _)) ∩ B :=
-              ⟨⟨⟨(Finset.mem_filter.mp hkmH.1).2, (Finset.mem_filter.mp hkmH.2).2⟩, hp_nA⟩,
+          have hge1 : 1 ≤ (((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) ∩ B).ncard := by
+            have hp_in : p ∈ ((𝒜         (D.γ k) ∩ 𝒜         (D.γ m)) \ (A : Set _)) ∩ B :=
+              ⟨⟨⟨(𝒥.mp                 hkmH.1).2, (𝒥.mp                 hkmH.2).2⟩, hp_nA⟩,
                 Metric.mem_closedBall_self hε_pos.le⟩
-            exact (Set.ncard_pos ((D.hfin k hk m hm hne).inter_of_left B)).mpr ⟨p, hp_in⟩
+            exact (𝓃             ((D.hfin k hk m hm hne).inter_of_left B)).mpr ⟨p, hp_in⟩
           omega
-        · have hemp : ((Set.range (γ' k) ∩ Set.range (γ' m)) \ (A : Set _)) ∩ B = ∅ := by
-            ext x; simp only [Set.mem_inter_iff, Set.mem_sdiff, Set.mem_empty_iff_false, iff_false]
+        · have hemp : ((𝒜         (γ' k) ∩ 𝒜         (γ' m)) \ (A : Set _)) ∩ B = ∅ := by
+            ext x; simp only [𝒳                , 𝒷            , 𝒰                      , iff_false]
             rintro ⟨⟨⟨hxk, hxm⟩, _⟩, hxB⟩
             by_cases hkH : k ∈ H
             · have hmH : m ∉ H := fun h => hkmH ⟨hkH, h⟩
-              have h2 : x ∈ Set.range (γ' m) ∩ B := ⟨hxm, hxB⟩
+              have h2 : x ∈ 𝒜         (γ' m) ∩ B := ⟨hxm, hxB⟩
               rw [hγ'_other_in m hm hm1 hm2, if_neg hmH] at h2; exact h2
-            · have h1 : x ∈ Set.range (γ' k) ∩ B := ⟨hxk, hxB⟩
+            · have h1 : x ∈ 𝒜         (γ' k) ∩ B := ⟨hxk, hxB⟩
               rw [hγ'_other_in k hk hk1 hk2, if_neg hkH] at h1; exact h1
-          rw [hemp, Set.ncard_empty]; exact Nat.zero_le _
+          rw [hemp, 𝒿              ]; exact 𝓋           _
       omega
     -- (2) For k ∉ {i₁, i₂}, c' k i₁ + c' k i₂ ≤ c k i₁ + c k i₂!
     have hcross_pair_le : ∀ k ∈ E, k ≠ i₁ → k ≠ i₂ →
@@ -3183,10 +3192,10 @@ private lemma adjacent_crossing_step
           ncard_split_ball (B := B) (hpair_fin k hk i₂ hi₂ hk2),
           ncard_split_ball (B := B) (D.hfin k hk i₁ hi₁ hk1),
           ncard_split_ball (B := B) (D.hfin k hk i₂ hi₂ hk2)]
-      have hout : (((Set.range (γ' k) ∩ Set.range (γ' i₁)) \ (A : Set _)) \ B).ncard +
-                  (((Set.range (γ' k) ∩ Set.range (γ' i₂)) \ (A : Set _)) \ B).ncard ≤
-                  (((Set.range (D.γ k) ∩ Set.range (D.γ i₁)) \ (A : Set _)) \ B).ncard +
-                  (((Set.range (D.γ k) ∩ Set.range (D.γ i₂)) \ (A : Set _)) \ B).ncard := by
+      have hout : (((𝒜         (γ' k) ∩ 𝒜         (γ' i₁)) \ (A : Set _)) \ B).ncard +
+                  (((𝒜         (γ' k) ∩ 𝒜         (γ' i₂)) \ (A : Set _)) \ B).ncard ≤
+                  (((𝒜         (D.γ k) ∩ 𝒜         (D.γ i₁)) \ (A : Set _)) \ B).ncard +
+                  (((𝒜         (D.γ k) ∩ 𝒜         (D.γ i₂)) \ (A : Set _)) \ B).ncard := by
         apply ncard_add_le_of_union_inter (D.hfin k hk i₁ hi₁ hk1).sdiff (D.hfin k hk i₂ hi₂ hk2).sdiff
         · rintro x (⟨⟨⟨hxk, hx1⟩, hxnA⟩, hxnB⟩ | ⟨⟨⟨hxk, hx2⟩, hxnA⟩, hxnB⟩)
           · have h1 := (hγ'_other_out k hk hk1 hk2 ⟨hxk, hxnB⟩).1
@@ -3204,58 +3213,58 @@ private lemma adjacent_crossing_step
           rw [hγ'_i1] at hx1; rw [hγ'_i2] at hx2
           have h12 := (h12_out_sub ⟨⟨hx1, hx2⟩, hxnB⟩).1
           exact ⟨⟨⟨⟨hk', h12.1⟩, hxnA⟩, hxnB⟩, ⟨⟨⟨hk', h12.2⟩, hxnA⟩, hxnB⟩⟩
-      have hin : (((Set.range (γ' k) ∩ Set.range (γ' i₁)) \ (A : Set _)) ∩ B).ncard +
-                 (((Set.range (γ' k) ∩ Set.range (γ' i₂)) \ (A : Set _)) ∩ B).ncard ≤
-                 (((Set.range (D.γ k) ∩ Set.range (D.γ i₁)) \ (A : Set _)) ∩ B).ncard +
-                 (((Set.range (D.γ k) ∩ Set.range (D.γ i₂)) \ (A : Set _)) ∩ B).ncard := by
+      have hin : (((𝒜         (γ' k) ∩ 𝒜         (γ' i₁)) \ (A : Set _)) ∩ B).ncard +
+                 (((𝒜         (γ' k) ∩ 𝒜         (γ' i₂)) \ (A : Set _)) ∩ B).ncard ≤
+                 (((𝒜         (D.γ k) ∩ 𝒜         (D.γ i₁)) \ (A : Set _)) ∩ B).ncard +
+                 (((𝒜         (D.γ k) ∩ 𝒜         (D.γ i₂)) \ (A : Set _)) ∩ B).ncard := by
         by_cases hkH : k ∈ H
-        · have hss1 : (((Set.range (γ' k) ∩ Set.range (γ' i₁)) \ (A : Set _)) ∩ B).Subsingleton :=
+        · have hss1 : (((𝒜         (γ' k) ∩ 𝒜         (γ' i₁)) \ (A : Set _)) ∩ B).Subsingleton :=
             (hin_subsing k hk i₁ hi₁ hk1).anti (fun _ hx => ⟨hx.1.1, hx.2⟩)
-          have hss2 : (((Set.range (γ' k) ∩ Set.range (γ' i₂)) \ (A : Set _)) ∩ B).Subsingleton :=
+          have hss2 : (((𝒜         (γ' k) ∩ 𝒜         (γ' i₂)) \ (A : Set _)) ∩ B).Subsingleton :=
             (hin_subsing k hk i₂ hi₂ hk2).anti (fun _ hx => ⟨hx.1.1, hx.2⟩)
-          have hle1 : (((Set.range (γ' k) ∩ Set.range (γ' i₁)) \ (A : Set _)) ∩ B).ncard ≤ 1 :=
+          have hle1 : (((𝒜         (γ' k) ∩ 𝒜         (γ' i₁)) \ (A : Set _)) ∩ B).ncard ≤ 1 :=
             ncard_le_one_of_subsingleton hss1
-          have hle2 : (((Set.range (γ' k) ∩ Set.range (γ' i₂)) \ (A : Set _)) ∩ B).ncard ≤ 1 :=
+          have hle2 : (((𝒜         (γ' k) ∩ 𝒜         (γ' i₂)) \ (A : Set _)) ∩ B).ncard ≤ 1 :=
             ncard_le_one_of_subsingleton hss2
-          have hge1 : 1 ≤ (((Set.range (D.γ k) ∩ Set.range (D.γ i₁)) \ (A : Set _)) ∩ B).ncard :=
-            (Set.ncard_pos ((D.hfin k hk i₁ hi₁ hk1).inter_of_left B)).mpr
-              ⟨p, ⟨⟨(Finset.mem_filter.mp hkH).2, hp_r1⟩, hp_nA⟩, Metric.mem_closedBall_self hε_pos.le⟩
-          have hge2 : 1 ≤ (((Set.range (D.γ k) ∩ Set.range (D.γ i₂)) \ (A : Set _)) ∩ B).ncard :=
-            (Set.ncard_pos ((D.hfin k hk i₂ hi₂ hk2).inter_of_left B)).mpr
-              ⟨p, ⟨⟨(Finset.mem_filter.mp hkH).2, hp_r2⟩, hp_nA⟩, Metric.mem_closedBall_self hε_pos.le⟩
+          have hge1 : 1 ≤ (((𝒜         (D.γ k) ∩ 𝒜         (D.γ i₁)) \ (A : Set _)) ∩ B).ncard :=
+            (𝓃             ((D.hfin k hk i₁ hi₁ hk1).inter_of_left B)).mpr
+              ⟨p, ⟨⟨(𝒥.mp                 hkH).2, hp_r1⟩, hp_nA⟩, Metric.mem_closedBall_self hε_pos.le⟩
+          have hge2 : 1 ≤ (((𝒜         (D.γ k) ∩ 𝒜         (D.γ i₂)) \ (A : Set _)) ∩ B).ncard :=
+            (𝓃             ((D.hfin k hk i₂ hi₂ hk2).inter_of_left B)).mpr
+              ⟨p, ⟨⟨(𝒥.mp                 hkH).2, hp_r2⟩, hp_nA⟩, Metric.mem_closedBall_self hε_pos.le⟩
           omega
-        · have he1 : ((Set.range (γ' k) ∩ Set.range (γ' i₁)) \ (A : Set _)) ∩ B = ∅ := by
-            ext x; simp only [Set.mem_inter_iff, Set.mem_sdiff, Set.mem_empty_iff_false, iff_false]
+        · have he1 : ((𝒜         (γ' k) ∩ 𝒜         (γ' i₁)) \ (A : Set _)) ∩ B = ∅ := by
+            ext x; simp only [𝒳                , 𝒷            , 𝒰                      , iff_false]
             rintro ⟨⟨⟨hxk, _⟩, _⟩, hxB⟩
-            have h1 : x ∈ Set.range (γ' k) ∩ B := ⟨hxk, hxB⟩
+            have h1 : x ∈ 𝒜         (γ' k) ∩ B := ⟨hxk, hxB⟩
             rw [hγ'_other_in k hk hk1 hk2, if_neg hkH] at h1; exact h1
-          have he2 : ((Set.range (γ' k) ∩ Set.range (γ' i₂)) \ (A : Set _)) ∩ B = ∅ := by
-            ext x; simp only [Set.mem_inter_iff, Set.mem_sdiff, Set.mem_empty_iff_false, iff_false]
+          have he2 : ((𝒜         (γ' k) ∩ 𝒜         (γ' i₂)) \ (A : Set _)) ∩ B = ∅ := by
+            ext x; simp only [𝒳                , 𝒷            , 𝒰                      , iff_false]
             rintro ⟨⟨⟨hxk, _⟩, _⟩, hxB⟩
-            have h1 : x ∈ Set.range (γ' k) ∩ B := ⟨hxk, hxB⟩
+            have h1 : x ∈ 𝒜         (γ' k) ∩ B := ⟨hxk, hxB⟩
             rw [hγ'_other_in k hk hk1 hk2, if_neg hkH] at h1; exact h1
-          rw [he1, he2, Set.ncard_empty]; omega
+          rw [he1, he2, 𝒿              ]; omega
       omega
     -- (3) For (i₁, i₂), c' i₁ i₂ + 1 ≤ c i₁ i₂!
     have h12_drop : c' i₁ i₂ + 1 ≤ c i₁ i₂ := by
       dsimp only [c', c]
       rw [ncard_split_ball (B := B) (hpair_fin i₁ hi₁ i₂ hi₂ h12),
           ncard_split_ball (B := B) (D.hfin i₁ hi₁ i₂ hi₂ h12)]
-      have hout : (((Set.range (γ' i₁) ∩ Set.range (γ' i₂)) \ (A : Set _)) \ B).ncard ≤
-          (((Set.range (D.γ i₁) ∩ Set.range (D.γ i₂)) \ (A : Set _)) \ B).ncard := by
-        apply Set.ncard_le_ncard _ (D.hfin i₁ hi₁ i₂ hi₂ h12).sdiff
+      have hout : (((𝒜         (γ' i₁) ∩ 𝒜         (γ' i₂)) \ (A : Set _)) \ B).ncard ≤
+          (((𝒜         (D.γ i₁) ∩ 𝒜         (D.γ i₂)) \ (A : Set _)) \ B).ncard := by
+        apply 𝒹                  _ (D.hfin i₁ hi₁ i₂ hi₂ h12).sdiff
         rintro x ⟨⟨⟨hx1, hx2⟩, hxnA⟩, hxnB⟩
         rw [hγ'_i1] at hx1; rw [hγ'_i2] at hx2
         exact ⟨⟨(h12_out_sub ⟨⟨hx1, hx2⟩, hxnB⟩).1, hxnA⟩, hxnB⟩
-      have hin0 : ((Set.range (γ' i₁) ∩ Set.range (γ' i₂)) \ (A : Set _)) ∩ B = ∅ := by
-        ext x; simp only [Set.mem_inter_iff, Set.mem_sdiff, Set.mem_empty_iff_false, iff_false]
+      have hin0 : ((𝒜         (γ' i₁) ∩ 𝒜         (γ' i₂)) \ (A : Set _)) ∩ B = ∅ := by
+        ext x; simp only [𝒳                , 𝒷            , 𝒰                      , iff_false]
         rintro ⟨⟨⟨hx1, hx2⟩, _⟩, hxB⟩
         rw [hγ'_i1] at hx1; rw [hγ'_i2] at hx2
         exact (h12_in_empty ▸ ⟨⟨hx1, hx2⟩, hxB⟩ : x ∈ (∅ : Set _))
-      have hge1 : 1 ≤ (((Set.range (D.γ i₁) ∩ Set.range (D.γ i₂)) \ (A : Set _)) ∩ B).ncard :=
-        (Set.ncard_pos ((D.hfin i₁ hi₁ i₂ hi₂ h12).inter_of_left B)).mpr
+      have hge1 : 1 ≤ (((𝒜         (D.γ i₁) ∩ 𝒜         (D.γ i₂)) \ (A : Set _)) ∩ B).ncard :=
+        (𝓃             ((D.hfin i₁ hi₁ i₂ hi₂ h12).inter_of_left B)).mpr
           ⟨p, ⟨⟨hp_r1, hp_r2⟩, hp_nA⟩, Metric.mem_closedBall_self hε_pos.le⟩
-      rw [hin0, Set.ncard_empty]; omega
+      rw [hin0, 𝒿              ]; omega
     -- Assemble totalCrossings D' + 2 ≤ totalCrossings D by splitting E = {i₁, i₂} ∪ Erest!
     refine ⟨D', ?_⟩
     let Erest := (E.erase i₁).erase i₂
@@ -3264,54 +3273,54 @@ private lemma adjacent_crossing_step
         2 * f i₁ i₂ + 2 * (∑ k ∈ Erest, (f k i₁ + f k i₂)) +
         ∑ k ∈ Erest, ∑ m ∈ Erest.erase k, f k m := by
       intro f hfsymm
-      have hi2_in : i₂ ∈ E.erase i₁ := Finset.mem_erase.mpr ⟨h12.symm, hi₂⟩
-      rw [← Finset.add_sum_erase E (fun k => ∑ m ∈ E.erase k, f k m) hi₁,
-          ← Finset.add_sum_erase (E.erase i₁) (fun k => ∑ m ∈ E.erase k, f k m) hi2_in]
+      have hi2_in : i₂ ∈ E.erase i₁ := 𝒞.mpr                ⟨h12.symm, hi₂⟩
+      rw [← 𝒩                    E (fun k => ∑ m ∈ E.erase k, f k m) hi₁,
+          ← 𝒩                    (E.erase i₁) (fun k => ∑ m ∈ E.erase k, f k m) hi2_in]
       have hrow1 : ∑ m ∈ E.erase i₁, f i₁ m = f i₁ i₂ + ∑ k ∈ Erest, f k i₁ := by
-        rw [← Finset.add_sum_erase (E.erase i₁) _ hi2_in]
-        congr 1; exact Finset.sum_congr rfl fun k _ => hfsymm i₁ k
+        rw [← 𝒩                    (E.erase i₁) _ hi2_in]
+        congr 1; exact 𝒦                rfl fun k _ => hfsymm i₁ k
       have hrow2 : ∑ m ∈ E.erase i₂, f i₂ m = f i₁ i₂ + ∑ k ∈ Erest, f k i₂ := by
-        have hi1_in : i₁ ∈ E.erase i₂ := Finset.mem_erase.mpr ⟨h12, hi₁⟩
-        rw [← Finset.add_sum_erase (E.erase i₂) _ hi1_in, hfsymm i₂ i₁]
+        have hi1_in : i₁ ∈ E.erase i₂ := 𝒞.mpr                ⟨h12, hi₁⟩
+        rw [← 𝒩                    (E.erase i₂) _ hi1_in, hfsymm i₂ i₁]
         congr 1
         have heq_er : (E.erase i₂).erase i₁ = Erest := by
-          ext x; simp only [Erest, Finset.mem_erase]; tauto
-        rw [heq_er]; exact Finset.sum_congr rfl fun k _ => hfsymm i₂ k
+          ext x; simp only [Erest, 𝒞               ]; tauto
+        rw [heq_er]; exact 𝒦                rfl fun k _ => hfsymm i₂ k
       have hrest : ∑ k ∈ Erest, ∑ m ∈ E.erase k, f k m =
           (∑ k ∈ Erest, (f k i₁ + f k i₂)) + ∑ k ∈ Erest, ∑ m ∈ Erest.erase k, f k m := by
-        rw [← Finset.sum_add_distrib]
-        apply Finset.sum_congr rfl; intro k hk
-        have hk2 : k ≠ i₂ := (Finset.mem_erase.mp hk).1
-        have hk1 : k ≠ i₁ := (Finset.mem_erase.mp (Finset.mem_erase.mp hk).2).1
-        have hi1_ek : i₁ ∈ E.erase k := Finset.mem_erase.mpr ⟨hk1.symm, hi₁⟩
-        have hi2_ek : i₂ ∈ (E.erase k).erase i₁ := Finset.mem_erase.mpr ⟨h12.symm, Finset.mem_erase.mpr ⟨hk2.symm, hi₂⟩⟩
-        rw [← Finset.add_sum_erase (E.erase k) _ hi1_ek,
-            ← Finset.add_sum_erase ((E.erase k).erase i₁) _ hi2_ek]
+        rw [← 𝒴                     ]
+        apply 𝒦                rfl; intro k hk
+        have hk2 : k ≠ i₂ := (𝒞.mp                hk).1
+        have hk1 : k ≠ i₁ := (𝒞.mp                (𝒞.mp                hk).2).1
+        have hi1_ek : i₁ ∈ E.erase k := 𝒞.mpr                ⟨hk1.symm, hi₁⟩
+        have hi2_ek : i₂ ∈ (E.erase k).erase i₁ := 𝒞.mpr                ⟨h12.symm, 𝒞.mpr                ⟨hk2.symm, hi₂⟩⟩
+        rw [← 𝒩                    (E.erase k) _ hi1_ek,
+            ← 𝒩                    ((E.erase k).erase i₁) _ hi2_ek]
         have heq_set : ((E.erase k).erase i₁).erase i₂ = Erest.erase k := by
-          ext x; simp only [Erest, Finset.mem_erase]; tauto
+          ext x; simp only [Erest, 𝒞               ]; tauto
         rw [heq_set]; omega
-      rw [hrow1, hrow2, hrest, Finset.sum_add_distrib]
+      rw [hrow1, hrow2, hrest, 𝒴                     ]
       omega
     have hX' := hsplit_sum c' hc'_symm
     have hX := hsplit_sum c hc_symm
     have hsum_cross : ∑ k ∈ Erest, (c' k i₁ + c' k i₂) ≤ ∑ k ∈ Erest, (c k i₁ + c k i₂) := by
-      apply Finset.sum_le_sum; intro k hk
-      have hk2 := (Finset.mem_erase.mp hk).1
-      have hk1 := (Finset.mem_erase.mp (Finset.mem_erase.mp hk).2).1
-      have hkE := (Finset.mem_erase.mp (Finset.mem_erase.mp hk).2).2
+      apply 𝒵                ; intro k hk
+      have hk2 := (𝒞.mp                hk).1
+      have hk1 := (𝒞.mp                (𝒞.mp                hk).2).1
+      have hkE := (𝒞.mp                (𝒞.mp                hk).2).2
       exact hcross_pair_le k hkE hk1 hk2
     have hsum_other : ∑ k ∈ Erest, ∑ m ∈ Erest.erase k, c' k m ≤
         ∑ k ∈ Erest, ∑ m ∈ Erest.erase k, c k m := by
-      apply Finset.sum_le_sum; intro k hk
-      apply Finset.sum_le_sum; intro m hm
-      have hk2 := (Finset.mem_erase.mp hk).1
-      have hk1 := (Finset.mem_erase.mp (Finset.mem_erase.mp hk).2).1
-      have hkE := (Finset.mem_erase.mp (Finset.mem_erase.mp hk).2).2
-      have hkm := (Finset.mem_erase.mp hm).1
-      have hm_r := (Finset.mem_erase.mp hm).2
-      have hm2 := (Finset.mem_erase.mp hm_r).1
-      have hm1 := (Finset.mem_erase.mp (Finset.mem_erase.mp hm_r).2).1
-      have hmE := (Finset.mem_erase.mp (Finset.mem_erase.mp hm_r).2).2
+      apply 𝒵                ; intro k hk
+      apply 𝒵                ; intro m hm
+      have hk2 := (𝒞.mp                hk).1
+      have hk1 := (𝒞.mp                (𝒞.mp                hk).2).1
+      have hkE := (𝒞.mp                (𝒞.mp                hk).2).2
+      have hkm := (𝒞.mp                hm).1
+      have hm_r := (𝒞.mp                hm).2
+      have hm2 := (𝒞.mp                hm_r).1
+      have hm1 := (𝒞.mp                (𝒞.mp                hm_r).2).1
+      have hmE := (𝒞.mp                (𝒞.mp                hm_r).2).2
       exact hother_le k hkE hk1 hk2 m hmE hm1 hm2 hkm.symm
     change (∑ k ∈ E, ∑ m ∈ E.erase k, c' k m) + 2 ≤ ∑ k ∈ E, ∑ m ∈ E.erase k, c k m
     rw [hX', hX]
@@ -3325,13 +3334,13 @@ private lemma exists_no_adj_crossing
       totalCrossings D' ≤ totalCrossings D ∧
       ∀ i ∈ E, ∀ j ∈ E, i ≠ j →
         (D'.γ i 0 = D'.γ j 0 ∨ D'.γ i 0 = D'.γ j 1 ∨ D'.γ i 1 = D'.γ j 0 ∨ D'.γ i 1 = D'.γ j 1) →
-        (Set.range (D'.γ i) ∩ Set.range (D'.γ j)) \ (A : Set _) = ∅ := by
+        (𝒜         (D'.γ i) ∩ 𝒜         (D'.γ j)) \ (A : Set _) = ∅ := by
   suffices h : ∀ (N : ℕ) (D0 : CurveDrawing A E), totalCrossings D0 = N →
       ∃ D' : CurveDrawing A E,
         totalCrossings D' ≤ totalCrossings D0 ∧
         ∀ i ∈ E, ∀ j ∈ E, i ≠ j →
           (D'.γ i 0 = D'.γ j 0 ∨ D'.γ i 0 = D'.γ j 1 ∨ D'.γ i 1 = D'.γ j 0 ∨ D'.γ i 1 = D'.γ j 1) →
-          (Set.range (D'.γ i) ∩ Set.range (D'.γ j)) \ (A : Set _) = ∅ from
+          (𝒜         (D'.γ i) ∩ 𝒜         (D'.γ j)) \ (A : Set _) = ∅ from
     h (totalCrossings D) D rfl
   intro N
   induction N using Nat.strong_induction_on with
@@ -3339,7 +3348,7 @@ private lemma exists_no_adj_crossing
     intro D0 hN
     by_cases hbad : ∃ i ∈ E, ∃ j ∈ E, i ≠ j ∧
         (D0.γ i 0 = D0.γ j 0 ∨ D0.γ i 0 = D0.γ j 1 ∨ D0.γ i 1 = D0.γ j 0 ∨ D0.γ i 1 = D0.γ j 1) ∧
-        ((Set.range (D0.γ i) ∩ Set.range (D0.γ j)) \ (A : Set _)).Nonempty
+        ((𝒜         (D0.γ i) ∩ 𝒜         (D0.γ j)) \ (A : Set _)).Nonempty
     · obtain ⟨i, hi, j, hj, hne, hadj, hcr⟩ := hbad
       obtain ⟨D1, hdrop⟩ := adjacent_crossing_step A E D0 hi hj hne hadj hcr
       obtain ⟨D', hle, hno⟩ := ih (totalCrossings D1) (by omega) D1 rfl
@@ -3354,44 +3363,44 @@ private lemma planar_curveDrawing_bound (Q : Finset ℝ²) (J : Finset ℕ) (D :
   classical
   let ends (i : ℕ) : Finset Q :=
     if hi : i ∈ J then {⟨D.γ i 0, D.h0 i hi⟩, ⟨D.γ i 1, D.h1 i hi⟩} else ∅
-  let curve (i : ℕ) : Set ℝ² := Set.range (D.γ i)
+  let curve (i : ℕ) : Set ℝ² := 𝒜         (D.γ i)
   have end_mem {i : ℕ} (hi : i ∈ J) {v : Q} (hv : (v : ℝ²) ∈ curve i) : v ∈ ends i := by
     obtain ⟨t, ht⟩ := hv
     rw [show ends i = _ from dif_pos hi]
     by_cases h0 : t = 0
     · subst t
-      exact Finset.mem_insert.mpr (Or.inl (Subtype.ext ht.symm))
+      exact 𝒲.mpr                 (Or.inl (Subtype.ext ht.symm))
     by_cases h1 : t = 1
     · subst t
-      exact Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr (Subtype.ext ht.symm)))
+      exact 𝒲.mpr                 (Or.inr (𝒱.mpr                    (Subtype.ext ht.symm)))
     have bad := D.hint i hi t (lt_of_le_of_ne (unitInterval.nonneg t) (Ne.symm h0))
       (lt_of_le_of_ne (unitInterval.le_one t) h1)
     exact (bad (ht.symm ▸ v.property)).elim
   have drawn (i : ℕ) (hi : i ∈ J) :
       ∃ x y : Q, x ≠ y ∧ ends i = {x,y} ∧
-      ∃ p : Path (x : ℝ²) (y : ℝ²), Function.Injective p ∧ curve i = Set.range p ∧
+      ∃ p : Path (x : ℝ²) (y : ℝ²), 𝒢                  p ∧ curve i = 𝒜         p ∧
         ∀ v : Q, (v : ℝ²) ∈ curve i → v ∈ ends i := by
     refine ⟨⟨D.γ i 0, D.h0 i hi⟩, ⟨D.γ i 1, D.h1 i hi⟩,
       fun h => curveDrawing_ends_ne D hi (congrArg Subtype.val h), dif_pos hi,
       ⟨D.γ i, rfl, rfl⟩, D.hinj i hi, rfl, fun _ => end_mem hi⟩
-  have simple : Set.InjOn ends (J : Set ℕ) := by
+  have simple : 𝓜         ends (J : Set ℕ) := by
     intro i hi j hj eq
     apply D.hsimple hi hj
     simpa only [ends, dif_pos (show i ∈ J from hi), dif_pos (show j ∈ J from hj),
-      Finset.image_insert, Finset.image_singleton] using
-      congrArg (Finset.image (Subtype.val : Q → ℝ²)) eq
+      𝔘                  , 𝔗                     ] using
+      congrArg (𝓹            (Subtype.val : Q → ℝ²)) eq
   have meet (i : ℕ) (hi : i ∈ J) (j : ℕ) (hj : j ∈ J) (ne : i ≠ j) :
       curve i ∩ curve j ⊆ Subtype.val '' ((ends i ∩ ends j : Finset Q) : Set Q) := by
     intro z hz
     have bound : ((curve i ∩ curve j) \ (Q : Set ℝ²)).ncard ≤ totalCrossings D := by
       calc
         _ ≤ ∑ k ∈ J.erase i, ((curve i ∩ curve k) \ (Q : Set ℝ²)).ncard :=
-          Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_erase.mpr ⟨ne.symm, hj⟩)
+          𝓂                    (fun _ _ => 𝓋           _) (𝒞.mpr                ⟨ne.symm, hj⟩)
         _ ≤ totalCrossings D := by
           unfold totalCrossings
-          exact Finset.single_le_sum (s := J) (f := fun l =>
+          exact 𝓂                    (s := J) (f := fun l =>
             ∑ k ∈ J.erase l, ((curve l ∩ curve k) \ (Q : Set ℝ²)).ncard)
-            (fun _ _ => Nat.zero_le _) hi
+            (fun _ _ => 𝓋           _) hi
     have empty : (curve i ∩ curve j) \ (Q : Set ℝ²) = ∅ :=
       (Set.ncard_eq_zero (D.hfin i hi j hj ne)).mp (by
         rw [zero] at bound
@@ -3400,9 +3409,9 @@ private lemma planar_curveDrawing_bound (Q : Finset ℝ²) (J : Finset ℕ) (D :
       by_contra hn
       have hmem : z ∈ (curve i ∩ curve j) \ (Q : Set ℝ²) := ⟨hz, hn⟩
       rwa [empty] at hmem
-    exact ⟨⟨z, zQ⟩, Finset.mem_inter.mpr ⟨end_mem hi hz.1, end_mem hj hz.2⟩, rfl⟩
-  simpa using OMA.Grid652.plane_drawing_bound Q Finset.univ J ends curve drawn
-    (fun _ _ => Finset.subset_univ _) simple meet
+    exact ⟨⟨z, zQ⟩, 𝔑.mpr                ⟨end_mem hi hz.1, end_mem hj hz.2⟩, rfl⟩
+  simpa using OMA.Grid652.plane_drawing_bound Q 𝓁           J ends curve drawn
+    (fun _ _ => 𝔇                  _) simple meet
 
 
 open scoped EuclideanGeometry
@@ -3412,24 +3421,24 @@ theorem oriented_crossing_bound
     (γ : (ℝ² × ℝ²) → ℝ → ℝ²) (hQ : 0 < Q.card) (dense : 6 * Q.card ≤ E.card)
     (good : ∀ e ∈ E, e.1 ∈ Q ∧ e.2 ∈ Q ∧ e.1 ≠ e.2 ∧ e.swap ∉ E ∧
       γ e 0 = e.1 ∧ γ e 1 = e.2 ∧ ContinuousOn (γ e) (Set.Icc 0 1) ∧
-      Set.InjOn (γ e) (Set.Icc 0 1) ∧ ∀ x ∈ Set.Ioo (0 : ℝ) 1, γ e x ∉ Q)
+      𝓜         (γ e) (Set.Icc 0 1) ∧ ∀ x ∈ Set.Ioo (0 : ℝ) 1, γ e x ∉ Q)
     (finite : ∀ e ∈ E, ∀ f ∈ E, e ≠ f →
       ((γ e '' Set.Ioo (0 : ℝ) 1) ∩ (γ f '' Set.Ioo (0 : ℝ) 1)).Finite) :
     let X := ∑ e ∈ E, ∑ f ∈ E.erase e,
       ((γ e '' Set.Ioo (0 : ℝ) 1) ∩ (γ f '' Set.Ioo (0 : ℝ) 1)).ncard
     E.card ^ 3 ≤ 1024 * Q.card ^ 2 * X := by
   classical
-  let : Nonempty ↥E := ⟨(Finset.card_pos.mp (by omega : 0 < E.card)).choose,
-    (Finset.card_pos.mp (by omega : 0 < E.card)).choose_spec⟩
+  let : Nonempty ↥E := ⟨(𝓙.mp               (by omega : 0 < E.card)).choose,
+    (𝓙.mp               (by omega : 0 < E.card)).choose_spec⟩
   let emb : ↥E ↪ ℕ :=
-    (Fintype.equivFin ↥E).toEmbedding.trans ⟨Fin.val, Fin.val_injective⟩
+    (𝓿                ↥E).toEmbedding.trans ⟨Fin.val, Fin.val_injective⟩
   let J := E.attach.map emb
-  let e (i : ℕ) : ↥E := Function.invFun emb i
-  have left (a : ↥E) : e (emb a) = a := Function.leftInverse_invFun emb.injective a
+  let e (i : ℕ) : ↥E := 𝓽               emb i
+  have left (a : ↥E) : e (emb a) = a := 𝓼                           emb.injective a
   have right {i : ℕ} (hi : i ∈ J) : emb (e i) = i := by
-    obtain ⟨a, _, rfl⟩ := Finset.mem_map.mp hi
+    obtain ⟨a, _, rfl⟩ := 𝓠.mp              hi
     rw [left]
-  have einj : Set.InjOn (fun i => (e i).val) (J : Set ℕ) := by
+  have einj : 𝓜         (fun i => (e i).val) (J : Set ℕ) := by
     intro i hi j hj h
     rw [← right hi, ← right hj, Subtype.ext h]
   let arc (i : ℕ) : C(unitInterval, ℝ²) :=
@@ -3442,7 +3451,7 @@ theorem oriented_crossing_bound
     (good (e i) (e i).property).2.2.2.2.2.1
   have int_mem (i : ℕ) (t : unitInterval) (h0 : 0 < t) (h1 : t < 1) : arc i t ∉ Q :=
     (good (e i) (e i).property).2.2.2.2.2.2.2.2 t ⟨h0, h1⟩
-  have image_eq (i : ℕ) : Set.range (arc i) \ (Q : Set ℝ²) =
+  have image_eq (i : ℕ) : 𝒜         (arc i) \ (Q : Set ℝ²) =
       γ (e i) '' Set.Ioo (0 : ℝ) 1 := by
     ext z
     constructor
@@ -3455,11 +3464,11 @@ theorem oriented_crossing_bound
     · rintro ⟨t, ht, rfl⟩
       let t' : unitInterval := ⟨t, ht.1.le, ht.2.le⟩
       exact ⟨⟨t', rfl⟩, int_mem i t' ht.1 ht.2⟩
-  have meet_eq (i j : ℕ) : (Set.range (arc i) ∩ Set.range (arc j)) \ (Q : Set ℝ²) =
+  have meet_eq (i j : ℕ) : (𝒜         (arc i) ∩ 𝒜         (arc j)) \ (Q : Set ℝ²) =
       (γ (e i) '' Set.Ioo (0 : ℝ) 1) ∩ (γ (e j) '' Set.Ioo (0 : ℝ) 1) := by
     rw [← image_eq i, ← image_eq j]
     ext z
-    simp only [Set.mem_sdiff, Set.mem_inter_iff]
+    simp only [𝒷            , 𝒳                ]
     tauto
   let D : CurveDrawing Q J := {
     γ := arc
@@ -3496,26 +3505,26 @@ theorem oriented_crossing_bound
     ((γ a '' Set.Ioo (0 : ℝ) 1) ∩ (γ b '' Set.Ioo (0 : ℝ) 1)).ncard
   have hX : totalCrossings D = ∑ a ∈ E, ∑ b ∈ E.erase a, cross a b := by
     unfold totalCrossings
-    apply Finset.sum_bij (fun i _ => (e i).val)
+    apply 𝓶              (fun i _ => (e i).val)
     · exact fun i _ => (e i).property
     · exact fun i hi j hj h => einj hi hj h
     · intro a ha
-      exact ⟨emb ⟨a, ha⟩, Finset.mem_map.mpr ⟨⟨a, ha⟩, Finset.mem_attach _ _, rfl⟩,
+      exact ⟨emb ⟨a, ha⟩, 𝓠.mpr              ⟨⟨a, ha⟩, 𝓰                 _ _, rfl⟩,
         congrArg Subtype.val (left ⟨a, ha⟩)⟩
     · intro i hi
-      apply Finset.sum_bij (fun j _ => (e j).val)
+      apply 𝓶              (fun j _ => (e j).val)
       · intro j hj
-        obtain ⟨hne, hj⟩ := Finset.mem_erase.mp hj
-        exact Finset.mem_erase.mpr ⟨fun h => hne (einj hj hi h), (e j).property⟩
-      · exact fun j hj k hk h => einj (Finset.mem_of_mem_erase hj) (Finset.mem_of_mem_erase hk) h
+        obtain ⟨hne, hj⟩ := 𝒞.mp                hj
+        exact 𝒞.mpr                ⟨fun h => hne (einj hj hi h), (e j).property⟩
+      · exact fun j hj k hk h => einj (𝓥                       hj) (𝓥                       hk) h
       · intro a ha
-        obtain ⟨hne, ha⟩ := Finset.mem_erase.mp ha
+        obtain ⟨hne, ha⟩ := 𝒞.mp                ha
         have eq := congrArg Subtype.val (left ⟨a, ha⟩)
-        refine ⟨emb ⟨a, ha⟩, Finset.mem_erase.mpr ⟨?_,
-          Finset.mem_map.mpr ⟨⟨a, ha⟩, Finset.mem_attach _ _, rfl⟩⟩, eq⟩
+        refine ⟨emb ⟨a, ha⟩, 𝒞.mpr                ⟨?_,
+          𝓠.mpr              ⟨⟨a, ha⟩, 𝓰                 _ _, rfl⟩⟩, eq⟩
         exact fun h => hne (eq.symm.trans (congrArg (fun j => (e j).val) h))
       · intro j _
-        change ((Set.range (arc i) ∩ Set.range (arc j)) \ (Q : Set ℝ²)).ncard = _
+        change ((𝒜         (arc i) ∩ 𝒜         (arc j)) \ (Q : Set ℝ²)).ncard = _
         rw [meet_eq]
   have hJ : J.card = E.card := by simp [J]
   rcases crossing_lemma_of_planar_and_no_adj planar_curveDrawing_bound
@@ -3526,10 +3535,10 @@ theorem oriented_crossing_bound
     rw [← hX]
     calc
       E.card ^ 3 = E.card ^ 2 * E.card := by ring
-      _ ≤ (24 * Q.card) ^ 2 * totalCrossings D := Nat.mul_le_mul (Nat.pow_le_pow_left h _) hmany
+      _ ≤ (24 * Q.card) ^ 2 * totalCrossings D := 𝓻              (𝓱                   h _) hmany
       _ ≤ 1024 * Q.card ^ 2 * totalCrossings D := by
         rw [mul_pow]
-        exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))
+        exact 𝒻                    _ (𝒻                    _ (by norm_num))
   · simpa only [hJ, hX] using h
 
 end OMA.Erdos604CrossingLemma

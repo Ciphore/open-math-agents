@@ -7,6 +7,17 @@ Changes: added source attribution and normalized line endings.
 -/
 
 import OMAStatements.S_mo_370517
+open Complex renaming normSq → 𝒞,star_def → 𝒦,mul_re → 𝒯,normSq_eq_norm_sq → 𝒱,conj_ofReal → 𝒴,conj_re → 𝒷,conj_im → 𝒸,mul_im → 𝒻,normSq_nonneg → 𝒿,ofReal_mul → 𝓁,normSq_ofReal → 𝓃,ofReal_re → 𝓅,normSq_apply → 𝓇,mul_conj → 𝓍,ofReal_im → 𝓐,div_ofReal_re → 𝓒,sub_re → 𝓗,add_re → 𝓘,ofReal_one → 𝓙,normSq_pos → 𝓚,ext → 𝓛,normSq_mk → 𝓜,sub_im → 𝓦,ofReal_pow → 𝓩,im → 𝓬,add_im → 𝓭,abs_re_le_norm → 𝓲,normSq_conj → 𝓷,re → 𝓸,norm_def → 𝓾,zero_re → 𝔀,zero_im → 𝔁,one_re → 𝔄,one_im → 𝔅,ofReal_zero → 𝔤,ofReal_sub → 𝔥,ofReal_ofNat → 𝔦,ofReal_div → 𝔧,ofReal_add → 𝔨,div_ofReal_im → 𝔩
+open ENNReal renaming ofReal → 𝓉,toReal_pos → 𝔙,ofReal_toReal → 𝔚,ofReal_pos → 𝔛,ofReal_natCast → 𝔜,ofReal_mul → 𝔞,ofReal_le_ofReal → 𝔟,le_of_forall_pos_le_add → 𝔡,coe_pos → 𝔢,coe_ne_top → 𝔣
+open Filter renaming inter_mem → 𝓣,Tendsto → 𝓯,atTop → 𝔏,mem_of_superset → 𝔸,eventually_of_mem → 𝔹
+open Filter.Eventually renaming of_forall → 𝓈
+open Finset renaming sum_congr → 𝒜,sum_comm → 𝒩,mul_sum → 𝒪,sum_add_distrib → 𝒬,sum_eq_zero → 𝒰,sum_mul → 𝒳,univ → 𝒵,mem_univ → 𝒹,sum_nonneg → 𝓀,sum_sub_distrib → 𝓋,subset_univ → 𝓏,sum_le_sum → 𝓠,sum_insert → 𝓢,smul_sum → 𝓥,sum_eq_single → 𝓨,mem_Icc → 𝓮,ne_of_mem_erase → 𝓳,mul_prod_erase → 𝓴,add_sum_erase → 𝓶,induction_on → 𝓺,sum_subset → 𝓼,mem_filter → 𝓽,sum_sdiff → 𝓿,sum_smul → 𝔂,sum_pair → 𝔃,sum_map → 𝔈,mem_coe → 𝔉,Icc → 𝔑,sum_le_sum_of_subset_of_nonneg → 𝔪,sum_const_zero → 𝔫,sum_const → 𝔬,sum_attach → 𝔭,single_le_sum → 𝔮,prod_subset → 𝔯,prod_pow_eq_pow_sum → 𝔰,prod_mul_distrib → 𝔱,prod_congr → 𝔲,mem_singleton → 𝔳,mem_sdiff → 𝔴,mem_map → 𝔵,mem_insert → 𝔶,countable_toSet → 𝔷
+open Function renaming Injective → 𝓖,comp_def → 𝓹
+open MvPolynomial renaming X → 𝒥,C → 𝒶,coeff → 𝒾,eval_X → 𝓆,isHomogeneous_X → 𝓊,eval_C → 𝓌,isHomogeneous_C → 𝓓,eval → 𝓔,mem_support_iff → 𝓪,eval_eq → 𝓰,rename → 𝔔,induction_on → 𝔖,eval_rename → 𝔗
+open Nat renaming strong_induction_on → 𝓑,cast_nonneg → 𝓧,floor → 𝓵,lt_succ_self → 𝔎,cast_pos → 𝔒,cast_le → 𝔓
+open Real renaming sqrt → 𝒢,sq_sqrt → 𝒲,norm_eq_abs → 𝓂,sqrt_pos → 𝓎,mul_self_sqrt → 𝓫,norm_of_nonneg → 𝓻,sqrt_nonneg → 𝔇,volume_Icc → 𝔍,sqrt_sq → 𝔐,sqrt_one → 𝔾,sqrt_mul → 𝕀,sqrt_le_sqrt → 𝕁,sqrt_div → 𝕂
+open Set renaming mem_compl_singleton_iff → 𝓱
+
 
 /-!
 # Disproof of Universal Homogeneous Cubic Polynomials on the Euclidean Sphere (MO #370517)
@@ -43,7 +54,7 @@ open scoped BigOperators ContDiff
 bounded in absolute value by `1` on the Euclidean unit sphere. -/
 def IsBoundedHomog (d n : ℕ) (f : MvPolynomial (Fin n) ℝ) : Prop :=
   f.IsHomogeneous d ∧
-    ∀ x : EuclideanSpace ℝ (Fin n), ‖x‖ = 1 → |MvPolynomial.eval (fun i => x i) f| ≤ 1
+    ∀ x : EuclideanSpace ℝ (Fin n), ‖x‖ = 1 → |𝓔                 (fun i => x i) f| ≤ 1
 
 /-! ### Section 1. Smooth Morse-Sard theorem for real-valued functions on `ℝ^D` -/
 
@@ -63,9 +74,9 @@ private lemma inner_eVec {k : ℕ} (i j : Fin k) :
 private lemma euc_sum_apply {ι : Type*} {k : ℕ} (s : Finset ι) (f : ι → Euc k) (j : Fin k) :
     (∑ a ∈ s, f a) j = ∑ a ∈ s, f a j := by
   classical
-  induction s using Finset.induction_on with
+  induction s using 𝓺                   with
   | empty => simp
-  | @insert a s ha ih => rw [Finset.sum_insert ha, PiLp.add_apply, ih, Finset.sum_insert ha]
+  | @insert a s ha ih => rw [𝓢                 ha, PiLp.add_apply, ih, 𝓢                 ha]
 
 private lemma sum_smul_eVec {k : ℕ} (x : Euc k) :
     ∑ i : Fin k, x i • eVec i = x := by
@@ -80,7 +91,7 @@ private lemma norm_sub_le_of_mem_segment {E : Type*} [SeminormedAddCommGroup E]
     calc
       a • x + b • z - x = a • x + b • z - (a + b) • x := by rw [hab, one_smul]
       _ = b • (z - x) := by rw [add_smul, smul_sub]; abel
-  rw [h1, norm_smul, Real.norm_of_nonneg hb]
+  rw [h1, norm_smul, 𝓻                   hb]
   have hb1 : b ≤ 1 := by linarith
   exact mul_le_of_le_one_left (norm_nonneg _) hb1
 
@@ -118,7 +129,7 @@ private lemma taylor_vanishing_iteratedFDeriv {D : ℕ} {g : Euc D → ℝ} {x�
       have hle : ((q + 1 : ℕ) : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by
         exact WithTop.coe_le_coe.mpr le_top
       exact (hcd.of_le hle).differentiableAt_iteratedFDeriv
-        (by exact_mod_cast Nat.lt_succ_self q)
+        (by exact_mod_cast 𝔎                q)
     have hseg : segment ℝ x z ⊆ Metric.ball x₀ R := hconv.segment_subset hx hz
     have hfbound : ∀ w ∈ segment ℝ x z,
         ‖fderiv ℝ (iteratedFDeriv ℝ q g) w‖ ≤ C * ‖z - x‖ ^ m := by
@@ -159,7 +170,7 @@ private lemma taylor_vanishing_bound {D : ℕ} {g : Euc D → ℝ} {x₀ : Euc D
     (fun w hw => ((hg.contDiffAt (hopen.mem_nhds (hseg hw))).differentiableAt
       (by simp)).hasFDerivAt.hasFDerivWithinAt)
     hfbound (left_mem_segment ℝ x y) (right_mem_segment ℝ x y)
-  rw [Real.norm_eq_abs] at hstep
+  rw [𝓂               ] at hstep
   calc
     |g y - g x| ≤ C * ‖y - x‖ ^ D * ‖y - x‖ := hstep
     _ = C * ‖y - x‖ ^ (D + 1) := by ring
@@ -177,49 +188,49 @@ private lemma isCompact_boxAt {D : ℕ} (x₀ : Euc D) (r : ℝ) :
     refine isClosed_iInter fun i => isClosed_le ?_ continuous_const
     exact ((EuclideanSpace.proj i).continuous.sub continuous_const).abs
   · rw [Metric.isBounded_iff_subset_closedBall x₀]
-    refine ⟨Real.sqrt (D : ℝ) * max r 0, fun x hx => ?_⟩
+    refine ⟨𝒢         (D : ℝ) * max r 0, fun x hx => ?_⟩
     rw [Metric.mem_closedBall, dist_eq_norm]
     have hrm : 0 ≤ max r 0 := le_max_right r 0
-    have hsq : ‖x - x₀‖ ^ 2 ≤ (Real.sqrt (D : ℝ) * max r 0) ^ 2 := by
-      rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+    have hsq : ‖x - x₀‖ ^ 2 ≤ (𝒢         (D : ℝ) * max r 0) ^ 2 := by
+      rw [EuclideanSpace.norm_eq, 𝒲            (𝓀                 fun _ _ => sq_nonneg _)]
       calc
         ∑ i : Fin D, ‖(x - x₀) i‖ ^ 2
             ≤ ∑ _i : Fin D, (max r 0) ^ 2 := by
-              refine Finset.sum_le_sum fun i _ => ?_
-              rw [PiLp.sub_apply, Real.norm_eq_abs]
+              refine 𝓠                 fun i _ => ?_
+              rw [PiLp.sub_apply, 𝓂               ]
               exact sq_le_sq.mpr (by
                 rw [abs_abs, abs_of_nonneg hrm]
                 exact (hx i).trans (le_max_left r 0))
         _ = (D : ℝ) * (max r 0) ^ 2 := by simp
-        _ = (Real.sqrt (D : ℝ) * max r 0) ^ 2 := by
-              rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg D)]
-    exact le_of_sq_le_sq hsq (mul_nonneg (Real.sqrt_nonneg _) hrm)
+        _ = (𝒢         (D : ℝ) * max r 0) ^ 2 := by
+              rw [mul_pow, 𝒲            (𝓧               D)]
+    exact le_of_sq_le_sq hsq (mul_nonneg (𝔇                _) hrm)
 
 private lemma boxAt_subset_ball {D : ℕ} (x₀ : Euc D) {r R : ℝ} (hr : 0 < r)
-    (hrR : Real.sqrt (D : ℝ) * r < R) :
+    (hrR : 𝒢         (D : ℝ) * r < R) :
     boxAt x₀ r ⊆ Metric.ball x₀ R := by
   intro x hx
   rw [Metric.mem_ball, dist_eq_norm]
-  have hsq : ‖x - x₀‖ ^ 2 ≤ (Real.sqrt (D : ℝ) * r) ^ 2 := by
-    rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+  have hsq : ‖x - x₀‖ ^ 2 ≤ (𝒢         (D : ℝ) * r) ^ 2 := by
+    rw [EuclideanSpace.norm_eq, 𝒲            (𝓀                 fun _ _ => sq_nonneg _)]
     calc
       ∑ i : Fin D, ‖(x - x₀) i‖ ^ 2
           ≤ ∑ _i : Fin D, r ^ 2 := by
-            refine Finset.sum_le_sum fun i _ => ?_
-            rw [PiLp.sub_apply, Real.norm_eq_abs]
+            refine 𝓠                 fun i _ => ?_
+            rw [PiLp.sub_apply, 𝓂               ]
             exact sq_le_sq.mpr (by rw [abs_abs, abs_of_pos hr]; exact hx i)
       _ = (D : ℝ) * r ^ 2 := by simp
-      _ = (Real.sqrt (D : ℝ) * r) ^ 2 := by
-            rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg D)]
+      _ = (𝒢         (D : ℝ) * r) ^ 2 := by
+            rw [mul_pow, 𝒲            (𝓧               D)]
   exact lt_of_le_of_lt
-    (le_of_sq_le_sq hsq (mul_nonneg (Real.sqrt_nonneg _) hr.le)) hrR
+    (le_of_sq_le_sq hsq (mul_nonneg (𝔇                _) hr.le)) hrR
 
 private lemma boxAt_mem_nhds {D : ℕ} (x₀ : Euc D) {r : ℝ} (hr : 0 < r) :
     boxAt x₀ r ∈ nhds x₀ := by
-  refine Metric.ball_mem_nhds x₀ hr |> Filter.mem_of_superset <| fun x hx i => ?_
+  refine Metric.ball_mem_nhds x₀ hr |> 𝔸                      <| fun x hx i => ?_
   rw [Metric.mem_ball, dist_eq_norm] at hx
   have hi : |x i - x₀ i| ≤ ‖x - x₀‖ := by
-    simpa [Real.norm_eq_abs] using PiLp.norm_apply_le (x - x₀) i
+    simpa [𝓂               ] using PiLp.norm_apply_le (x - x₀) i
   exact hi.trans hx.le
 
 private def critOrder {D : ℕ} (g : Euc D → ℝ) (Ω : Set (Euc D)) (k : ℕ) : Set (Euc D) :=
@@ -230,14 +241,14 @@ private lemma volume_image_critOrder_top_local {D : ℕ} {g : Euc D → ℝ}
     (hx₀ : x₀ ∈ Ω) :
     ∃ U ∈ nhds x₀, volume (g '' (critOrder g Ω D ∩ U)) = 0 := by
   obtain ⟨R, hR, hBR⟩ := Metric.isOpen_iff.mp hΩ x₀ hx₀
-  have hsqrt_pos : 0 < Real.sqrt (D : ℝ) + 1 := by positivity
-  set r : ℝ := R / (2 * (Real.sqrt (D : ℝ) + 1))
+  have hsqrt_pos : 0 < 𝒢         (D : ℝ) + 1 := by positivity
+  set r : ℝ := R / (2 * (𝒢         (D : ℝ) + 1))
   have hr : 0 < r := div_pos hR (by positivity)
-  have hrR : Real.sqrt (D : ℝ) * r < R / 2 := by
-    have h1 : Real.sqrt (D : ℝ) < Real.sqrt (D : ℝ) + 1 := lt_add_one _
+  have hrR : 𝒢         (D : ℝ) * r < R / 2 := by
+    have h1 : 𝒢         (D : ℝ) < 𝒢         (D : ℝ) + 1 := lt_add_one _
     calc
-      Real.sqrt (D : ℝ) * r
-          < (Real.sqrt (D : ℝ) + 1) * (R / (2 * (Real.sqrt (D : ℝ) + 1))) :=
+      𝒢         (D : ℝ) * r
+          < (𝒢         (D : ℝ) + 1) * (R / (2 * (𝒢         (D : ℝ) + 1))) :=
             mul_lt_mul_of_pos_right h1 hr
       _ = R / 2 := by field_simp
   have hKball : boxAt x₀ r ⊆ Metric.ball x₀ (R / 2) :=
@@ -259,19 +270,19 @@ private lemma volume_image_critOrder_top_local {D : ℕ} {g : Euc D → ℝ}
   have hbound : ∀ z ∈ Metric.ball x₀ (R / 2),
       ‖iteratedFDeriv ℝ (D + 1) g z‖ ≤ C := fun z hz => by
     have h := hC₀ z (Metric.ball_subset_closedBall hz)
-    rw [Real.norm_of_nonneg (norm_nonneg _)] at h
+    rw [𝓻                   (norm_nonneg _)] at h
     exact h.trans (le_max_left C₀ 0)
   have hgB : ContDiffOn ℝ ∞ g (Metric.ball x₀ (R / 2)) :=
     hg.mono (fun z hz => hball_sub (Metric.ball_subset_closedBall hz))
   refine ⟨boxAt x₀ r, boxAt_mem_nhds x₀ hr, ?_⟩
-  set L : ℝ := 2 * r * Real.sqrt (D : ℝ)
+  set L : ℝ := 2 * r * 𝒢         (D : ℝ)
   have hL : 0 ≤ L := by positivity
   set K : ℝ := 2 * C * L ^ (D + 1)
   have hK_nonneg : 0 ≤ K := by positivity
   have hle_m : ∀ m : ℕ, 1 ≤ m →
-      volume (g '' (critOrder g Ω D ∩ boxAt x₀ r)) ≤ ENNReal.ofReal (K / (m : ℝ)) := by
+      volume (g '' (critOrder g Ω D ∩ boxAt x₀ r)) ≤ 𝓉              (K / (m : ℝ)) := by
     intro m hm
-    have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (by omega)
+    have hm_pos : (0 : ℝ) < (m : ℝ) := 𝔒.mpr            (by omega)
     let subcube : (Fin D → Fin m) → Set (Euc D) := fun α =>
       {y : Euc D | ∀ i : Fin D,
         x₀ i - r + (2 * r / (m : ℝ)) * (α i : ℝ) ≤ y i ∧
@@ -292,19 +303,19 @@ private lemma volume_image_critOrder_top_local {D : ℕ} {g : Euc D → ℝ}
           rw [div_le_iff₀ hstep_pos]
           have h1 : (m : ℝ) * (2 * r / (m : ℝ)) = 2 * r := by field_simp
           linarith
-        set k0 : ℕ := min (Nat.floor t) (m - 1)
+        set k0 : ℕ := min (𝓵         t) (m - 1)
         have hk0_lt : k0 < m := by omega
         refine ⟨⟨k0, hk0_lt⟩, ?_, ?_⟩
         · have hk0_le : (k0 : ℝ) ≤ t := by
-            have hle : k0 ≤ Nat.floor t := Nat.min_le_left _ _
-            exact (Nat.cast_le.mpr hle).trans (Nat.floor_le ht0)
+            have hle : k0 ≤ 𝓵         t := Nat.min_le_left _ _
+            exact (𝔓.mpr           hle).trans (Nat.floor_le ht0)
           have hmul := mul_le_mul_of_nonneg_left hk0_le hstep_pos.le
           have hcancel : (2 * r / (m : ℝ)) * t = y i - (x₀ i - r) :=
             mul_div_cancel₀ _ hstep_pos.ne'
           linarith
         · have ht_le : t ≤ (k0 : ℝ) + 1 := by
-            rcases le_or_gt (Nat.floor t) (m - 1) with hfl | hfl
-            · have heq : k0 = Nat.floor t := Nat.min_eq_left hfl
+            rcases le_or_gt (𝓵         t) (m - 1) with hfl | hfl
+            · have heq : k0 = 𝓵         t := Nat.min_eq_left hfl
               rw [heq]
               exact (Nat.lt_floor_add_one t).le
             · have heq : k0 = m - 1 := Nat.min_eq_right hfl.le
@@ -321,7 +332,7 @@ private lemma volume_image_critOrder_top_local {D : ℕ} {g : Euc D → ℝ}
     set δ : ℝ := C * (L / (m : ℝ)) ^ (D + 1)
     have hcell : ∀ α : Fin D → Fin m,
         volume (g '' (critOrder g Ω D ∩ (boxAt x₀ r ∩ subcube α))) ≤
-          ENNReal.ofReal (2 * δ) := by
+          𝓉              (2 * δ) := by
       intro α
       by_cases hne : (critOrder g Ω D ∩ (boxAt x₀ r ∩ subcube α)).Nonempty
       · rcases hne with ⟨x, hxC, hxB, hxS⟩
@@ -333,12 +344,12 @@ private lemma volume_image_critOrder_top_local {D : ℕ} {g : Euc D → ℝ}
             have hLm : 0 ≤ L / (m : ℝ) := div_nonneg hL hm_pos.le
             have hsq : ‖y - x‖ ^ 2 ≤ (L / (m : ℝ)) ^ 2 := by
               rw [EuclideanSpace.norm_eq,
-                Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+                𝒲            (𝓀                 fun _ _ => sq_nonneg _)]
               calc
                 ∑ i : Fin D, ‖(y - x) i‖ ^ 2
                     ≤ ∑ _i : Fin D, (2 * r / (m : ℝ)) ^ 2 := by
-                      refine Finset.sum_le_sum fun i _ => ?_
-                      rw [PiLp.sub_apply, Real.norm_eq_abs]
+                      refine 𝓠                 fun i _ => ?_
+                      rw [PiLp.sub_apply, 𝓂               ]
                       have hxi := hxS i
                       have hyi := hyS i
                       have habs : |y i - x i| ≤ 2 * r / (m : ℝ) :=
@@ -347,8 +358,8 @@ private lemma volume_image_critOrder_top_local {D : ℕ} {g : Euc D → ℝ}
                         rw [abs_abs, abs_of_nonneg hstep_nn]; exact habs)
                 _ = (D : ℝ) * (2 * r / (m : ℝ)) ^ 2 := by simp
                 _ = (L / (m : ℝ)) ^ 2 := by
-                      have hd2 : Real.sqrt (D : ℝ) ^ 2 = (D : ℝ) :=
-                        Real.sq_sqrt (Nat.cast_nonneg D)
+                      have hd2 : 𝒢         (D : ℝ) ^ 2 = (D : ℝ) :=
+                        𝒲            (𝓧               D)
                       simp only [L, div_pow, mul_pow, hd2]
                       ring
             exact le_of_sq_le_sq hsq hLm
@@ -360,7 +371,7 @@ private lemma volume_image_critOrder_top_local {D : ℕ} {g : Euc D → ℝ}
           have habs := abs_le.mp hle
           exact ⟨by linarith, by linarith⟩
         refine (measure_mono hsub).trans ?_
-        rw [Real.volume_Icc]
+        rw [𝔍              ]
         have hring : g x + δ - (g x - δ) = 2 * δ := by ring
         rw [hring]
       · rw [not_nonempty_iff_eq_empty.mp hne, image_empty, measure_empty]
@@ -374,39 +385,39 @@ private lemma volume_image_critOrder_top_local {D : ℕ} {g : Euc D → ℝ}
           ≤ ∑ α : Fin D → Fin m,
               volume (g '' (critOrder g Ω D ∩ (boxAt x₀ r ∩ subcube α))) :=
             (measure_mono h1).trans (measure_iUnion_fintype_le volume _)
-      _ ≤ ∑ _α : Fin D → Fin m, ENNReal.ofReal (2 * δ) :=
-            Finset.sum_le_sum fun α _ => hcell α
-      _ = ENNReal.ofReal (((m ^ D : ℕ) : ℝ) * (2 * δ)) := by
-            have hcard : (Finset.univ : Finset (Fin D → Fin m)).card = m ^ D := by
+      _ ≤ ∑ _α : Fin D → Fin m, 𝓉              (2 * δ) :=
+            𝓠                 fun α _ => hcell α
+      _ = 𝓉              (((m ^ D : ℕ) : ℝ) * (2 * δ)) := by
+            have hcard : (𝒵           : Finset (Fin D → Fin m)).card = m ^ D := by
               simp [Fintype.card_fin]
-            rw [Finset.sum_const, hcard, nsmul_eq_mul,
-              ← ENNReal.ofReal_natCast (m ^ D),
-              ← ENNReal.ofReal_mul (Nat.cast_nonneg (m ^ D))]
-      _ = ENNReal.ofReal (K / (m : ℝ)) := by
+            rw [𝔬               , hcard, nsmul_eq_mul,
+              ← 𝔜                      (m ^ D),
+              ← 𝔞                  (𝓧               (m ^ D))]
+      _ = 𝓉              (K / (m : ℝ)) := by
             congr 1
             have hm0 : (m : ℝ) ≠ 0 := hm_pos.ne'
             rw [Nat.cast_pow]
             simp only [δ, K]
             rw [div_pow, pow_succ]
             field_simp; ring
-  refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_) zero_le
+  refine le_antisymm (𝔡                               fun ε hε _ => ?_) zero_le
   rw [zero_add]
-  have hε_top : (ε : ENNReal) ≠ ⊤ := ENNReal.coe_ne_top
+  have hε_top : (ε : ENNReal) ≠ ⊤ := 𝔣                 
   have hε_real : 0 < (ε : ENNReal).toReal :=
-    ENNReal.toReal_pos (ENNReal.coe_pos.mpr hε).ne' hε_top
+    𝔙                  (𝔢.mpr               hε).ne' hε_top
   obtain ⟨m, hm⟩ := exists_nat_gt (K / (ε : ENNReal).toReal)
   have hm1 : 1 ≤ max m 1 := le_max_right m 1
   have hKdiv : K / ((max m 1 : ℕ) : ℝ) ≤ (ε : ENNReal).toReal := by
-    have hm_pos : (0 : ℝ) < ((max m 1 : ℕ) : ℝ) := Nat.cast_pos.mpr (by omega)
+    have hm_pos : (0 : ℝ) < ((max m 1 : ℕ) : ℝ) := 𝔒.mpr            (by omega)
     rw [div_le_iff₀ hm_pos]
     have hlt : K < (m : ℝ) * (ε : ENNReal).toReal := (div_lt_iff₀ hε_real).mp hm
-    have hle : (m : ℝ) ≤ ((max m 1 : ℕ) : ℝ) := Nat.cast_le.mpr (le_max_left m 1)
+    have hle : (m : ℝ) ≤ ((max m 1 : ℕ) : ℝ) := 𝔓.mpr           (le_max_left m 1)
     nlinarith
   calc
     volume (g '' (critOrder g Ω D ∩ boxAt x₀ r))
-        ≤ ENNReal.ofReal (K / ((max m 1 : ℕ) : ℝ)) := hle_m (max m 1) hm1
-    _ ≤ ENNReal.ofReal (ε : ENNReal).toReal := ENNReal.ofReal_le_ofReal hKdiv
-    _ = (ε : ENNReal) := ENNReal.ofReal_toReal hε_top
+        ≤ 𝓉              (K / ((max m 1 : ℕ) : ℝ)) := hle_m (max m 1) hm1
+    _ ≤ 𝓉              (ε : ENNReal).toReal := 𝔟                        hKdiv
+    _ = (ε : ENNReal) := 𝔚                     hε_top
 
 private lemma measure_image_null_of_locally_null {D : ℕ} (g : Euc D → ℝ) (S : Set (Euc D))
     (hloc : ∀ x ∈ S, ∃ U ∈ nhds x, volume (g '' (S ∩ U)) = 0) :
@@ -441,7 +452,7 @@ private lemma exists_basis_tuple_ne_zero {D m : ℕ}
     ext j r
     exact congr_arg (fun u : Euc D => u r) (sum_smul_eVec (v j)).symm
   rw [hv, M.map_sum_finset]
-  refine Finset.sum_eq_zero fun idx _ => ?_
+  refine 𝒰                  fun idx _ => ?_
   have hsmul : M (fun j => v j (idx j) • eVec (idx j)) =
       (∏ j : Fin m, v j (idx j)) * M (fun j => eVec (idx j)) := by
     simpa using M.map_smul_univ (fun j => v j (idx j)) (fun j => eVec (idx j))
@@ -471,7 +482,7 @@ private lemma fderiv_eval_iteratedFDeriv {D k : ℕ} {g : Euc D → ℝ}
   have hle : ((k + 1 : ℕ) : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) :=
     WithTop.coe_le_coe.mpr le_top
   have hdiff : DifferentiableAt ℝ (iteratedFDeriv ℝ k g) x :=
-    (hcd.of_le hle).differentiableAt_iteratedFDeriv (by exact_mod_cast Nat.lt_succ_self k)
+    (hcd.of_le hle).differentiableAt_iteratedFDeriv (by exact_mod_cast 𝔎                k)
   let mvec : Fin (k + 1) → Euc D := Fin.cons (eVec i₀) (fun j => eVec (idx j))
   have hsucc := hdiff.iteratedFDeriv_succ_apply_left' (m := mvec)
   have htail : Fin.tail mvec = fun j => eVec (idx j) := by
@@ -568,7 +579,7 @@ private lemma morse_sard_real :
         have hsub_fd : HasFDerivAt (fun x => w x - x i₀) (dw - projI0) x₀ :=
           hw_fd.sub hproj_fd
         exact (hasFDerivAt_id x₀).add (hsub_fd.smul_const (eVec i₀))
-      have hA_inj : Function.Injective A := by
+      have hA_inj : 𝓖                  A := by
         intro v₁ v₂ hv12
         set v : Euc (D + 1) := v₁ - v₂
         have hv0 : A v = 0 := by simp [v, map_sub, hv12]
@@ -615,7 +626,7 @@ private lemma morse_sard_real :
           have hw_fdx : HasFDerivAt w dwx x :=
             ((hw_smooth.contDiffAt (hΩ.mem_nhds hxΩ)).differentiableAt (by simp)).hasFDerivAt
           exact (hasFDerivAt_id x).add ((hw_fdx.sub projI0.hasFDerivAt).smul_const (eVec i₀))
-        have hinj : Function.Injective Ax := by
+        have hinj : 𝓖                  Ax := by
           intro v₁ v₂ hv12
           set v : Euc (D + 1) := v₁ - v₂
           have hv0 : Ax v = 0 := by simp [v, map_sub, hv12]
@@ -664,7 +675,7 @@ private lemma morse_sard_real :
           have h1 : ∀ᶠ x in nhdsWithin x₀ Ω, fderiv ℝ w x (eVec i₀) ≠ 0 :=
             (hdw_cont x₀ hx₀k.1).eventually_ne hw_deriv_ne
           rw [nhdsWithin_eq_nhds.mpr (hΩ.mem_nhds hx₀k.1)] at h1
-          exact Filter.inter_mem (hΩ.mem_nhds hx₀k.1) h1
+          exact 𝓣                (hΩ.mem_nhds hx₀k.1) h1
         have htgt : φ.target ∈ nhds (h x₀) :=
           φ.open_target.mem_nhds
             (hh_smooth.image_mem_toOpenPartialHomeomorph_target hh_fderiv' (by simp))
@@ -688,10 +699,10 @@ private lemma morse_sard_real :
         rw [hsymm_x0]
         exact hΩ.mem_nhds hx₀k.1
       obtain ⟨W, hWsub, hWopen, hhx₀W⟩ := mem_nhds_iff.mp
-        (Filter.inter_mem (Filter.inter_mem htgt_nhds hpre_nhds) hψ_ev)
+        (𝓣                (𝓣                htgt_nhds hpre_nhds) hψ_ev)
       set U : Set (Euc (D + 1)) := (φ.source ∩ Ω) ∩ h ⁻¹' W
       have hU_nhds : U ∈ nhds x₀ := by
-        refine Filter.inter_mem
+        refine 𝓣               
           ((φ.open_source.inter hΩ).mem_nhds ⟨hx₀_src, hx₀k.1⟩) ?_
         exact hh_smooth.continuousAt.preimage_mem_nhds (hWopen.mem_nhds hhx₀W)
       let emb : Euc D →L[ℝ] Euc (D + 1) :=
@@ -707,7 +718,7 @@ private lemma morse_sard_real :
       have hemb_i0 : ∀ y : Euc D, emb y i₀ = 0 := by
         intro y
         rw [hemb_sum, euc_sum_apply]
-        refine Finset.sum_eq_zero fun l _ => ?_
+        refine 𝒰                  fun l _ => ?_
         rw [PiLp.smul_apply, smul_eq_mul, eVec_apply,
           if_neg (Fin.succAbove_ne i₀ l).symm, mul_zero]
       set Ω' : Set (Euc D) := emb ⁻¹' W
@@ -761,7 +772,7 @@ private lemma morse_sard_real :
         measure_mono_null hsub_img (morse_sard_real D hΩ' hg'_smooth)⟩
     have hdecomp : critOrder g Ω 1 ⊆
         critOrder g Ω (D + 1) ∪
-          ⋃ k ∈ Finset.Icc 1 D, (critOrder g Ω k \ critOrder g Ω (k + 1)) := by
+          ⋃ k ∈ 𝔑          1 D, (critOrder g Ω k \ critOrder g Ω (k + 1)) := by
       intro x hx
       by_cases htop_x : x ∈ critOrder g Ω (D + 1)
       · exact Or.inl htop_x
@@ -782,10 +793,10 @@ private lemma morse_sard_real :
             have hsub : m - 1 + 1 = m := by omega
             by_contra hnot
             exact hprev ⟨by omega, by rwa [hsub]⟩
-        exact mem_biUnion (Finset.mem_Icc.mpr ⟨hm1, hm_spec.1⟩) ⟨hxm, hm_spec.2⟩
+        exact mem_biUnion (𝓮.mpr              ⟨hm1, hm_spec.1⟩) ⟨hxm, hm_spec.2⟩
     have himg : g '' critOrder g Ω 1 ⊆
         g '' critOrder g Ω (D + 1) ∪
-          ⋃ k ∈ Finset.Icc 1 D, g '' (critOrder g Ω k \ critOrder g Ω (k + 1)) := by
+          ⋃ k ∈ 𝔑          1 D, g '' (critOrder g Ω k \ critOrder g Ω (k + 1)) := by
       rintro _ ⟨x, hx, rfl⟩
       rcases hdecomp hx with h1 | h2
       · exact Or.inl ⟨x, h1, rfl⟩
@@ -794,8 +805,8 @@ private lemma morse_sard_real :
         rcases h2 with ⟨k, hk, hxk⟩
         exact mem_biUnion hk ⟨x, hxk, rfl⟩
     refine measure_mono_null himg (measure_union_null htop ?_)
-    exact (measure_biUnion_null_iff (Finset.countable_toSet _)).mpr fun k hk =>
-      hstratum k (Finset.mem_Icc.mp hk).1 (Finset.mem_Icc.mp hk).2
+    exact (measure_biUnion_null_iff (𝔷                      _)).mpr fun k hk =>
+      hstratum k (𝓮.mp              hk).1 (𝓮.mp              hk).2
 
 /-! ### Section 2. Smooth Gram-Schmidt orthonormalization on frames -/
 
@@ -842,9 +853,9 @@ private lemma gsRaw_eq {n N : ℕ} (L : Fin n → Euc N) (i : Fin n) :
 private lemma gsRaw_mem_span {n N : ℕ} (L : Fin n → Euc N) :
     ∀ (m : ℕ) (hm : m < n),
       gsRaw L ⟨m, hm⟩ ∈
-        Submodule.span ℝ (L '' (Finset.univ.filter fun k : Fin n => k.1 ≤ m)) := by
+        Submodule.span ℝ (L '' (𝒵.filter           fun k : Fin n => k.1 ≤ m)) := by
   intro m
-  induction m using Nat.strong_induction_on with
+  induction m using 𝓑                       with
   | h m ih =>
     intro hm
     rw [gsRaw_eq]
@@ -854,7 +865,7 @@ private lemma gsRaw_mem_span {n N : ℕ} (L : Fin n → Euc N) :
     · refine Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ ?_
       refine Submodule.span_mono (image_mono fun k hk => ?_)
         (ih j.1 j.2 (lt_trans j.2 hm))
-      simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and] at hk ⊢
+      simp only [𝔉             , 𝓽                , 𝒹              , true_and] at hk ⊢
       exact le_trans hk j.2.le
 
 private lemma gsStep_ne_zero {n N : ℕ} {L : Fin n → Euc N}
@@ -869,7 +880,7 @@ private lemma gsStep_ne_zero {n N : ℕ} {L : Fin n → Euc N}
     refine Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ ?_
     refine Submodule.span_mono (image_mono fun k hk => ?_)
       (gsRaw_mem_span L j.1 (lt_trans j.2 i.2))
-    simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and] at hk
+    simp only [𝔉             , 𝓽                , 𝒹              , true_and] at hk
     change k ≠ i
     intro hki
     subst hki
@@ -887,7 +898,7 @@ private lemma gsRaw_orthonormal {n N : ℕ} {L : Fin n → Euc N}
       ∀ (b : ℕ) (hb : b < a),
         @inner ℝ (Euc N) _ (gsRaw L ⟨a, ha⟩) (gsRaw L ⟨b, lt_trans hb ha⟩) = 0 := by
     intro a
-    induction a using Nat.strong_induction_on with
+    induction a using 𝓑                       with
     | h a ih =>
       intro ha
       have hne : gsStep L ⟨a, ha⟩ ≠ 0 := gsStep_ne_zero hL ⟨a, ha⟩
@@ -903,7 +914,7 @@ private lemma gsRaw_orthonormal {n N : ℕ} {L : Fin n → Euc N}
                 gsRaw L ⟨c.1, lt_trans c.2 ha⟩)
               (gsRaw L ⟨b, lt_trans hb ha⟩) =
             @inner ℝ (Euc N) _ (L ⟨a, ha⟩) (gsRaw L ⟨b, lt_trans hb ha⟩) := by
-          rw [Finset.sum_eq_single ⟨b, hb⟩]
+          rw [𝓨                    ⟨b, hb⟩]
           · rw [inner_smul_left, RCLike.conj_to_real, real_inner_self_eq_norm_sq,
               (ih b hb (lt_trans hb ha)).1, one_pow, mul_one]
           · intro c _ hcb
@@ -913,7 +924,7 @@ private lemma gsRaw_orthonormal {n N : ℕ} {L : Fin n → Euc N}
             · rw [real_inner_comm (gsRaw L ⟨b, lt_trans hb ha⟩) (gsRaw L ⟨c.1, lt_trans c.2 ha⟩),
                 (ih b hb (lt_trans hb ha)).2 c.1 hlt, mul_zero]
             · rw [(ih c.1 c.2 (lt_trans c.2 ha)).2 b hgt, mul_zero]
-          · intro h; exact (h (Finset.mem_univ _)).elim
+          · intro h; exact (h (𝒹               _)).elim
         rw [hsum, sub_self]
       rw [gsRaw_eq, inner_smul_left, RCLike.conj_to_real, hw_orth, mul_zero]
   rcases lt_trichotomy i.1 j.1 with hlt | heq | hgt
@@ -931,11 +942,11 @@ private lemma gsRaw_eq_self_of_orthonormal {n N : ℕ} {L : Fin n → Euc N}
     (horth : Orthonormal ℝ L) (i : Fin n) :
     gsRaw L i = L i := by
   rcases i with ⟨m, hm⟩
-  induction m using Nat.strong_induction_on with
+  induction m using 𝓑                       with
   | h m ih =>
     have hstep : gsStep L ⟨m, hm⟩ = L ⟨m, hm⟩ := by
       simp only [gsStep, sub_eq_self]
-      refine Finset.sum_eq_zero fun j _ => ?_
+      refine 𝒰                  fun j _ => ?_
       rw [ih j.1 j.2 (lt_trans j.2 hm)]
       have hne : (⟨m, hm⟩ : Fin n) ≠ ⟨j.1, lt_trans j.2 hm⟩ := fun h =>
         (lt_irrefl j.1) (congr_arg Fin.val h ▸ j.2)
@@ -949,13 +960,13 @@ private lemma contDiffOn_inv_norm {N : ℕ} :
   have hsq_pos : 0 < @inner ℝ (Euc N) _ w w := real_inner_self_pos.mpr hw0
   have hinner : ContDiffAt ℝ ∞ (fun v : Euc N => @inner ℝ (Euc N) _ v v) w :=
     contDiffAt_id.inner ℝ contDiffAt_id
-  have hsqrt : ContDiffAt ℝ ∞ (fun v : Euc N => Real.sqrt (@inner ℝ (Euc N) _ v v)) w :=
+  have hsqrt : ContDiffAt ℝ ∞ (fun v : Euc N => 𝒢         (@inner ℝ (Euc N) _ v v)) w :=
     hinner.sqrt hsq_pos.ne'
   have hinv : ContDiffAt ℝ ∞
-      (fun v : Euc N => (Real.sqrt (@inner ℝ (Euc N) _ v v))⁻¹) w :=
-    hsqrt.inv (Real.sqrt_pos.mpr hsq_pos).ne'
+      (fun v : Euc N => (𝒢         (@inner ℝ (Euc N) _ v v))⁻¹) w :=
+    hsqrt.inv (𝓎.mpr             hsq_pos).ne'
   have heq : (fun v : Euc N => ‖v‖⁻¹) =
-      fun v : Euc N => (Real.sqrt (@inner ℝ (Euc N) _ v v))⁻¹ := by
+      fun v : Euc N => (𝒢         (@inner ℝ (Euc N) _ v v))⁻¹ := by
     ext v
     rw [norm_eq_sqrt_real_inner]
   rw [heq]
@@ -970,13 +981,13 @@ private lemma isOpen_indepFrames (n N : ℕ) : IsOpen (indepFrames n N) :=
 private lemma contDiffOn_gsRaw {n N : ℕ} (i : Fin n) :
     ContDiffOn ℝ ∞ (fun L : Fin n → Euc N => gsRaw L i) (indepFrames n N) := by
   rcases i with ⟨m, hm⟩
-  induction m using Nat.strong_induction_on with
+  induction m using 𝓑                       with
   | h m ih =>
     have hLi : ContDiffOn ℝ ∞ (fun L : Fin n → Euc N => L ⟨m, hm⟩) (indepFrames n N) :=
       (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => Euc N)
         (⟨m, hm⟩ : Fin n)).contDiff.contDiffOn
     have hsum : ContDiffOn ℝ ∞
-        (fun L : Fin n → Euc N => ∑ j ∈ (Finset.univ : Finset (Fin m)),
+        (fun L : Fin n → Euc N => ∑ j ∈ (𝒵           : Finset (Fin m)),
           @inner ℝ (Euc N) _ (L ⟨m, hm⟩) (gsRaw L ⟨j.1, lt_trans j.2 hm⟩) •
             gsRaw L ⟨j.1, lt_trans j.2 hm⟩)
         (indepFrames n N) :=
@@ -1028,7 +1039,7 @@ private lemma gsRaw_fderiv_skew {n N : ℕ} {L₀ : Fin n → Euc N}
   have hconst : (fun t : ℝ => @inner ℝ (Euc N) _
       (gsRaw (L₀ + t • H) i) (gsRaw (L₀ + t • H) j)) =ᶠ[nhds (0 : ℝ)]
       fun _ => if i = j then (1 : ℝ) else 0 :=
-    Filter.eventually_of_mem ht_nhds fun t ht => gsRaw_orthonormal ht i j
+    𝔹                        ht_nhds fun t ht => gsRaw_orthonormal ht i j
   have hzero_d : HasDerivAt (fun t : ℝ => @inner ℝ (Euc N) _
       (gsRaw (L₀ + t • H) i) (gsRaw (L₀ + t • H) j)) 0 0 :=
     (hasDerivAt_const (0 : ℝ) (if i = j then (1 : ℝ) else 0)).congr_of_eventuallyEq hconst
@@ -1039,28 +1050,28 @@ private lemma gsRaw_fderiv_skew {n N : ℕ} {L₀ : Fin n → Euc N}
 /-! ### Section 3. Homogeneous cubics, polarization, and apolar orthogonality on `ℝ⁶` -/
 
 private noncomputable def evalEuc {k : ℕ} (f : MvPolynomial (Fin k) ℝ) (x : Euc k) : ℝ :=
-  MvPolynomial.eval (fun i => x i) f
+  𝓔                 (fun i => x i) f
 
 private lemma evalEuc_smul {d k : ℕ} {f : MvPolynomial (Fin k) ℝ}
     (hf : f.IsHomogeneous d) (c : ℝ) (x : Euc k) :
     evalEuc f (c • x) = c ^ d * evalEuc f x := by
   classical
-  simp only [evalEuc, MvPolynomial.eval_eq, Finset.mul_sum, PiLp.smul_apply, smul_eq_mul]
-  refine Finset.sum_congr rfl fun s hs => ?_
+  simp only [evalEuc, 𝓰                   , 𝒪             , PiLp.smul_apply, smul_eq_mul]
+  refine 𝒜                rfl fun s hs => ?_
   have hdeg : ∑ i ∈ s.support, s i = d := by
-    have hw : s.weight (fun _ => (1 : ℕ)) = d := hf (MvPolynomial.mem_support_iff.mp hs)
+    have hw : s.weight (fun _ => (1 : ℕ)) = d := hf (𝓪.mp                            hs)
     simpa [Finsupp.weight_apply, Finsupp.sum] using hw
   have hprod : ∏ i ∈ s.support, (c * x i) ^ s i =
       c ^ d * ∏ i ∈ s.support, x i ^ s i := by
     simp_rw [mul_pow]
-    rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, hdeg]
+    rw [𝔱                      , 𝔰                         , hdeg]
   rw [hprod]; ring
 
 private lemma contDiff_evalEuc {k : ℕ} (f : MvPolynomial (Fin k) ℝ) :
     ContDiff ℝ ∞ (evalEuc f) := by
-  induction f using MvPolynomial.induction_on with
+  induction f using 𝔖                         with
   | C a =>
-    have heq : evalEuc (MvPolynomial.C a : MvPolynomial (Fin k) ℝ) = fun _ => a := by
+    have heq : evalEuc (𝒶              a : MvPolynomial (Fin k) ℝ) = fun _ => a := by
       ext x; simp [evalEuc]
     rw [heq]
     exact contDiff_const
@@ -1070,7 +1081,7 @@ private lemma contDiff_evalEuc {k : ℕ} (f : MvPolynomial (Fin k) ℝ) :
     rw [heq]
     exact hp.add hq
   | mul_X p i hp =>
-    have heq : evalEuc (p * MvPolynomial.X i) = fun x => evalEuc p x * x i := by
+    have heq : evalEuc (p * 𝒥              i) = fun x => evalEuc p x * x i := by
       ext x; simp [evalEuc]
     rw [heq]
     exact hp.mul (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff
@@ -1081,8 +1092,8 @@ private lemma prod_pow_of_sum_eq {k : ℕ} :
         ∏ r : Fin k, x r ^ s r = ∏ a : Fin m, x (idx a)
   | 0, s, hs => by
     have hz : ∀ r : Fin k, s r = 0 := fun r =>
-      Nat.eq_zero_of_le_zero ((Finset.single_le_sum (fun _ _ => Nat.zero_le _)
-        (Finset.mem_univ r)).trans hs.le)
+      Nat.eq_zero_of_le_zero ((𝔮                    (fun _ _ => Nat.zero_le _)
+        (𝒹               r)).trans hs.le)
     exact ⟨Fin.elim0, fun x => by simp [hz]⟩
   | m + 1, s, hs => by
     have hex : ∃ i₀ : Fin k, 0 < s i₀ := by
@@ -1102,12 +1113,12 @@ private lemma prod_pow_of_sum_eq {k : ℕ} :
         simp [hr, hne]
     have hs'_sum : ∑ r : Fin k, s' r = m := by
       have hadd : (∑ r : Fin k, s' r) + 1 = ∑ r : Fin k, s r := by
-        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)]
-        conv_rhs => rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)]
-        have hrest : ∑ r ∈ Finset.univ.erase i₀, s' r =
-            ∑ r ∈ Finset.univ.erase i₀, s r :=
-          Finset.sum_congr rfl fun r hr => by
-            rw [hs'_app, if_neg (Finset.ne_of_mem_erase hr)]
+        rw [← 𝓶                    _ _ (𝒹               i₀)]
+        conv_rhs => rw [← 𝓶                    _ _ (𝒹               i₀)]
+        have hrest : ∑ r ∈ 𝒵.erase           i₀, s' r =
+            ∑ r ∈ 𝒵.erase           i₀, s r :=
+          𝒜                rfl fun r hr => by
+            rw [hs'_app, if_neg (𝓳                      hr)]
         rw [hrest, hs'_app, if_pos rfl]
         omega
       omega
@@ -1115,12 +1126,12 @@ private lemma prod_pow_of_sum_eq {k : ℕ} :
     refine ⟨Fin.cons i₀ idx', fun x => ?_⟩
     rw [Fin.prod_univ_succ]
     simp only [Fin.cons_zero, Fin.cons_succ, ← hidx' x]
-    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i₀)]
-    conv_rhs => rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i₀)]
-    have hrest : ∏ r ∈ Finset.univ.erase i₀, x r ^ s' r =
-        ∏ r ∈ Finset.univ.erase i₀, x r ^ s r :=
-      Finset.prod_congr rfl fun r hr => by
-        rw [hs'_app, if_neg (Finset.ne_of_mem_erase hr)]
+    rw [← 𝓴                     _ _ (𝒹               i₀)]
+    conv_rhs => rw [← 𝓴                     _ _ (𝒹               i₀)]
+    have hrest : ∏ r ∈ 𝒵.erase           i₀, x r ^ s' r =
+        ∏ r ∈ 𝒵.erase           i₀, x r ^ s r :=
+      𝔲                 rfl fun r hr => by
+        rw [hs'_app, if_neg (𝓳                      hr)]
     rw [hrest, hs'_app, if_pos rfl]
     have hpow : x i₀ ^ s i₀ = x i₀ * x i₀ ^ (s i₀ - 1) := by
       have h1 : s i₀ = (s i₀ - 1) + 1 := by omega
@@ -1134,21 +1145,21 @@ private lemma isCubicForm_of_homog3 {k : ℕ} {f : MvPolynomial (Fin k) ℝ}
         ∑ i : Fin k, ∑ j : Fin k, ∑ l : Fin k, c i j l * x i * x j * x l := by
   classical
   have hdecomp : ∀ x : Euc k, evalEuc f x =
-      ∑ s ∈ f.support, MvPolynomial.coeff s f * ∏ i : Fin k, x i ^ s i := fun x => by
-    rw [evalEuc, MvPolynomial.eval_eq]
-    refine Finset.sum_congr rfl fun s _ => congr_arg _ ?_
-    refine Finset.prod_subset (Finset.subset_univ _) fun i _ hi => ?_
+      ∑ s ∈ f.support, 𝒾                  s f * ∏ i : Fin k, x i ^ s i := fun x => by
+    rw [evalEuc, 𝓰                   ]
+    refine 𝒜                rfl fun s _ => congr_arg _ ?_
+    refine 𝔯                  (𝓏                  _) fun i _ hi => ?_
     rw [Finsupp.notMem_support_iff.mp hi, pow_zero]
   have hmon : ∀ s ∈ f.support, ∃ i j l : Fin k,
       ∀ x : Euc k, ∏ r : Fin k, x r ^ s r = x i * x j * x l := by
     intro s hs
     have hdeg : s.weight (fun _ => (1 : ℕ)) = 3 :=
-      hf (MvPolynomial.mem_support_iff.mp hs)
+      hf (𝓪.mp                            hs)
     have hsum : ∑ r : Fin k, s r = 3 := by
       have hw : ∑ r ∈ s.support, s r = 3 := by
         simpa [Finsupp.weight_apply, Finsupp.sum] using hdeg
       rw [← hw]
-      exact (Finset.sum_subset (Finset.subset_univ s.support)
+      exact (𝓼                 (𝓏                  s.support)
         fun r _ hr => Finsupp.notMem_support_iff.mp hr).symm
     obtain ⟨idx, hidx⟩ := prod_pow_of_sum_eq 3 s hsum
     exact ⟨idx 0, idx 1, idx 2, fun x => by
@@ -1156,27 +1167,27 @@ private lemma isCubicForm_of_homog3 {k : ℕ} {f : MvPolynomial (Fin k) ℝ}
   choose fi fj fl hfl using hmon
   refine ⟨fun i j l => ∑ s ∈ f.support.attach,
       if fi s.1 s.2 = i ∧ fj s.1 s.2 = j ∧ fl s.1 s.2 = l then
-        MvPolynomial.coeff s.1 f
+        𝒾                  s.1 f
       else 0, fun x => ?_⟩
-  rw [hdecomp x, ← Finset.sum_attach f.support]
+  rw [hdecomp x, ← 𝔭                 f.support]
   calc
-    ∑ s ∈ f.support.attach, MvPolynomial.coeff s.1 f * ∏ r : Fin k, x r ^ s.1 r
+    ∑ s ∈ f.support.attach, 𝒾                  s.1 f * ∏ r : Fin k, x r ^ s.1 r
         = ∑ s ∈ f.support.attach,
-            MvPolynomial.coeff s.1 f *
+            𝒾                  s.1 f *
               (x (fi s.1 s.2) * x (fj s.1 s.2) * x (fl s.1 s.2)) := by
-          refine Finset.sum_congr rfl fun s _ => ?_
+          refine 𝒜                rfl fun s _ => ?_
           rw [hfl s.1 s.2 x]
     _ = ∑ s ∈ f.support.attach, ∑ i : Fin k, ∑ j : Fin k, ∑ l : Fin k,
           (if fi s.1 s.2 = i ∧ fj s.1 s.2 = j ∧ fl s.1 s.2 = l then
-            MvPolynomial.coeff s.1 f else 0) * x i * x j * x l := by
-          refine Finset.sum_congr rfl fun s _ => ?_
+            𝒾                  s.1 f else 0) * x i * x j * x l := by
+          refine 𝒜                rfl fun s _ => ?_
           have h1 : ∀ a b d : Fin k,
               (if fi s.1 s.2 = a ∧ fj s.1 s.2 = b ∧ fl s.1 s.2 = d then
-                MvPolynomial.coeff s.1 f else 0) * x a * x b * x d =
+                𝒾                  s.1 f else 0) * x a * x b * x d =
               if fi s.1 s.2 = a then
                 (if fj s.1 s.2 = b then
                   (if fl s.1 s.2 = d then
-                    MvPolynomial.coeff s.1 f * (x a * x b * x d) else 0) else 0) else 0 := by
+                    𝒾                  s.1 f * (x a * x b * x d) else 0) else 0) else 0 := by
             intro a b d
             by_cases ha : fi s.1 s.2 = a <;> by_cases hb : fj s.1 s.2 = b <;>
               by_cases hd : fl s.1 s.2 = d <;> simp [ha, hb, hd, mul_assoc]
@@ -1185,13 +1196,13 @@ private lemma isCubicForm_of_homog3 {k : ℕ} {f : MvPolynomial (Fin k) ℝ}
     _ = ∑ i : Fin k, ∑ j : Fin k, ∑ l : Fin k,
           (∑ s ∈ f.support.attach,
             if fi s.1 s.2 = i ∧ fj s.1 s.2 = j ∧ fl s.1 s.2 = l then
-              MvPolynomial.coeff s.1 f else 0) * x i * x j * x l := by
-          simp only [Finset.sum_mul]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun i _ => ?_
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [Finset.sum_comm]
+              𝒾                  s.1 f else 0) * x i * x j * x l := by
+          simp only [𝒳             ]
+          rw [𝒩              ]
+          refine 𝒜                rfl fun i _ => ?_
+          rw [𝒩              ]
+          refine 𝒜                rfl fun j _ => ?_
+          rw [𝒩              ]
 
 private def IsCubicFn {k : ℕ} (p : Euc k → ℝ) : Prop :=
   ∃ c : Fin k → Fin k → Fin k → ℝ,
@@ -1223,54 +1234,54 @@ private lemma polar3_sym_tensor {p : Euc 6 → ℝ} (hp : IsCubicFn p) :
       ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6,
         c i j l * polar3 (fun x : Euc 6 => x i * x j * x l) u v w := by
     simp only [polar3, hc]
-    simp only [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
-      Finset.sum_congr rfl fun l _ => by ring
+    simp only [← 𝓋                     , ← 𝒬                     ]
+    refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ =>
+      𝒜                rfl fun l _ => by ring
   rw [hexp]
   simp only [polar3_monomial, add_mul, mul_add]
-  simp only [Finset.sum_add_distrib]
+  simp only [𝒬                     ]
   have s2 : ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c i j l * (u i * w j * v l) =
       ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c i l j * u i * v j * w l := by
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun l _ => by ring
+    refine 𝒜                rfl fun i _ => ?_
+    rw [𝒩              ]
+    exact 𝒜                rfl fun j _ => 𝒜                rfl fun l _ => by ring
   have s3 : ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c i j l * (v i * u j * w l) =
       ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c j i l * u i * v j * w l := by
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
-      Finset.sum_congr rfl fun l _ => by ring
+    rw [𝒩              ]
+    exact 𝒜                rfl fun i _ => 𝒜                rfl fun j _ =>
+      𝒜                rfl fun l _ => by ring
   have s4 : ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c i j l * (v i * w j * u l) =
       ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c j l i * u i * v j * w l := by
     calc
       ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c i j l * (v i * w j * u l)
           = ∑ j : Fin 6, ∑ i : Fin 6, ∑ l : Fin 6, c j l i * u i * v j * w l := by
-            refine Finset.sum_congr rfl fun j _ => ?_
-            rw [Finset.sum_comm]
-            exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => by ring
+            refine 𝒜                rfl fun j _ => ?_
+            rw [𝒩              ]
+            exact 𝒜                rfl fun i _ => 𝒜                rfl fun l _ => by ring
       _ = ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c j l i * u i * v j * w l :=
-            Finset.sum_comm
+            𝒩              
   have s5 : ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c i j l * (w i * u j * v l) =
       ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c l i j * u i * v j * w l := by
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun l _ => by ring
+    rw [𝒩              ]
+    refine 𝒜                rfl fun i _ => ?_
+    rw [𝒩              ]
+    exact 𝒜                rfl fun j _ => 𝒜                rfl fun l _ => by ring
   have s6 : ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c i j l * (w i * v j * u l) =
       ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c l j i * u i * v j * w l := by
     calc
       ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c i j l * (w i * v j * u l)
           = ∑ l : Fin 6, ∑ i : Fin 6, ∑ j : Fin 6, c l j i * u i * v j * w l := by
-            refine Finset.sum_congr rfl fun l _ => ?_
-            rw [Finset.sum_comm]
-            exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+            refine 𝒜                rfl fun l _ => ?_
+            rw [𝒩              ]
+            exact 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => by ring
       _ = ∑ i : Fin 6, ∑ l : Fin 6, ∑ j : Fin 6, c l j i * u i * v j * w l :=
-            Finset.sum_comm
+            𝒩              
       _ = ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c l j i * u i * v j * w l :=
-            Finset.sum_congr rfl fun i _ => Finset.sum_comm
+            𝒜                rfl fun i _ => 𝒩              
   have s1 : ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c i j l * (u i * v j * w l) =
       ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6, c i j l * u i * v j * w l :=
-    Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
-      Finset.sum_congr rfl fun _ _ => by ring
+    𝒜                rfl fun _ _ => 𝒜                rfl fun _ _ =>
+      𝒜                rfl fun _ _ => by ring
   rw [s1, s2, s3, s4, s5, s6]
 
 private noncomputable def apolar (p q : Euc 6 → ℝ) : ℝ :=
@@ -1285,16 +1296,16 @@ private lemma apolar_comm (p q : Euc 6 → ℝ) : apolar p q = apolar q p := by
 
 private lemma apolar_add_right (p q₁ q₂ : Euc 6 → ℝ) :
     apolar p (fun x => q₁ x + q₂ x) = apolar p q₁ + apolar p q₂ := by
-  simp only [apolar, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
-    Finset.sum_congr rfl fun l _ => ?_
+  simp only [apolar, ← 𝒬                     ]
+  refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ =>
+    𝒜                rfl fun l _ => ?_
   simp only [polar3]; ring
 
 private lemma apolar_smul_right (p q : Euc 6 → ℝ) (c : ℝ) :
     apolar p (fun x => c * q x) = c * apolar p q := by
-  simp only [apolar, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
-    Finset.sum_congr rfl fun l _ => ?_
+  simp only [apolar, 𝒪             ]
+  refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ =>
+    𝒜                rfl fun l _ => ?_
   simp only [polar3]; ring
 
 private lemma apolar_smul_left (p q : Euc 6 → ℝ) (c : ℝ) :
@@ -1305,14 +1316,14 @@ private lemma apolar_sum_right {ι : Type*} (s : Finset ι) (p : Euc 6 → ℝ)
     (q : ι → Euc 6 → ℝ) :
     apolar p (fun x => ∑ a ∈ s, q a x) = ∑ a ∈ s, apolar p (q a) := by
   classical
-  induction s using Finset.induction_on with
+  induction s using 𝓺                   with
   | empty =>
     simp [apolar, polar3]
   | @insert a s ha ih =>
     have heq : (fun x => ∑ b ∈ insert a s, q b x) =
         fun x => q a x + ∑ b ∈ s, q b x := by
-      ext x; rw [Finset.sum_insert ha]
-    rw [heq, apolar_add_right, ih, Finset.sum_insert ha]
+      ext x; rw [𝓢                 ha]
+    rw [heq, apolar_add_right, ih, 𝓢                 ha]
 
 private lemma orth_matrix_row_sum (R : Euc 6 ≃ₗᵢ[ℝ] Euc 6) (a a' : Fin 6) :
     ∑ i : Fin 6, R (eVec i) a * R (eVec i) a' = if a = a' then (1 : ℝ) else 0 := by
@@ -1336,7 +1347,7 @@ private lemma orth_matrix_row_sum (R : Euc 6 ≃ₗᵢ[ℝ] Euc 6) (a a' : Fin 6
   calc
     ∑ i : Fin 6, R (eVec i) a * R (eVec i) a'
         = ∑ i : Fin 6, R.symm (eVec a) i * R.symm (eVec a') i := by
-          refine Finset.sum_congr rfl fun i _ => ?_
+          refine 𝒜                rfl fun i _ => ?_
           rw [h1 i, h2 i, hval, hval]
     _ = @inner ℝ (Euc 6) _ (R.symm (eVec a)) (R.symm (eVec a')) := by
           simp only [PiLp.inner_apply, RCLike.inner_apply, RCLike.conj_to_real, mul_comm]
@@ -1403,20 +1414,20 @@ private lemma apolar_comp_linearIsometryEquiv {p q : Euc 6 → ℝ}
               M a b c * R (eVec i) a * R (eVec j) b * R (eVec l) c
               = ∑ a : Fin 6, ∑ c : Fin 6, ∑ b : Fin 6,
                   M a b c * R (eVec i) a * R (eVec j) b * R (eVec l) c :=
-                Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+                𝒜                rfl fun _ _ => 𝒩              
           _ = ∑ c : Fin 6, ∑ a : Fin 6, ∑ b : Fin 6,
                 M a b c * R (eVec i) a * R (eVec j) b * R (eVec l) c :=
-                Finset.sum_comm
-          _ = _ := Finset.sum_congr rfl fun c _ => by simp only [Finset.sum_mul]
-      rw [hswap Tp, hswap Tq, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun c _ => ?_
-      rw [Finset.mul_sum]
-      exact Finset.sum_congr rfl fun c' _ => by ring
+                𝒩              
+          _ = _ := 𝒜                rfl fun c _ => by simp only [𝒳             ]
+      rw [hswap Tp, hswap Tq, 𝒳             ]
+      refine 𝒜                rfl fun c _ => ?_
+      rw [𝒪             ]
+      exact 𝒜                rfl fun c' _ => by ring
     simp_rw [hlhs]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun c _ => ?_
-    rw [Finset.sum_comm]
-    simp_rw [← Finset.mul_sum, orth_matrix_row_sum]
+    rw [𝒩              ]
+    refine 𝒜                rfl fun c _ => ?_
+    rw [𝒩              ]
+    simp_rw [← 𝒪             , orth_matrix_row_sum]
     simp
   have hstep2 : ∀ i : Fin 6,
       ∑ j : Fin 6, ∑ c : Fin 6,
@@ -1426,7 +1437,7 @@ private lemma apolar_comp_linearIsometryEquiv {p q : Euc 6 → ℝ}
         (∑ a : Fin 6, Tp a b c * R (eVec i) a) *
         (∑ a' : Fin 6, Tq a' b c * R (eVec i) a') := by
     intro i
-    rw [Finset.sum_comm]
+    rw [𝒩              ]
     have hmid : ∀ c : Fin 6,
         ∑ j : Fin 6,
           (∑ a : Fin 6, ∑ b : Fin 6, Tp a b c * R (eVec i) a * R (eVec j) b) *
@@ -1447,20 +1458,20 @@ private lemma apolar_comp_linearIsometryEquiv {p q : Euc 6 → ℝ}
             ∑ a : Fin 6, ∑ b : Fin 6, M a b c * R (eVec i) a * R (eVec j) b =
             ∑ b : Fin 6, (∑ a : Fin 6, M a b c * R (eVec i) a) * R (eVec j) b := by
           intro M
-          rw [Finset.sum_comm]
-          exact Finset.sum_congr rfl fun b _ => by simp only [Finset.sum_mul]
-        rw [hs Tp, hs Tq, Finset.sum_mul]
-        refine Finset.sum_congr rfl fun b _ => ?_
-        rw [Finset.mul_sum]
-        exact Finset.sum_congr rfl fun b' _ => by ring
+          rw [𝒩              ]
+          exact 𝒜                rfl fun b _ => by simp only [𝒳             ]
+        rw [hs Tp, hs Tq, 𝒳             ]
+        refine 𝒜                rfl fun b _ => ?_
+        rw [𝒪             ]
+        exact 𝒜                rfl fun b' _ => by ring
       simp_rw [hsub]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun b _ => ?_
-      rw [Finset.sum_comm]
-      simp_rw [← Finset.mul_sum, orth_matrix_row_sum]
+      rw [𝒩              ]
+      refine 𝒜                rfl fun b _ => ?_
+      rw [𝒩              ]
+      simp_rw [← 𝒪             , orth_matrix_row_sum]
       simp
     simp_rw [hmid]
-    exact Finset.sum_comm
+    exact 𝒩              
   simp only [apolar]
   simp_rw [hstep1, hstep2, hTp_e, hTq_e]
   calc
@@ -1470,32 +1481,32 @@ private lemma apolar_comp_linearIsometryEquiv {p q : Euc 6 → ℝ}
         = ∑ b : Fin 6, ∑ c : Fin 6, ∑ i : Fin 6,
             (∑ a : Fin 6, Tp a b c * R (eVec i) a) *
             (∑ a' : Fin 6, Tq a' b c * R (eVec i) a') := by
-          rw [Finset.sum_comm]
-          exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+          rw [𝒩              ]
+          exact 𝒜                rfl fun _ _ => 𝒩              
     _ = ∑ b : Fin 6, ∑ c : Fin 6, ∑ a : Fin 6, Tp a b c * Tq a b c := by
-          refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun c _ => ?_
+          refine 𝒜                rfl fun b _ => 𝒜                rfl fun c _ => ?_
           have hsub : ∀ i : Fin 6,
               (∑ a : Fin 6, Tp a b c * R (eVec i) a) *
               (∑ a' : Fin 6, Tq a' b c * R (eVec i) a') =
               ∑ a : Fin 6, ∑ a' : Fin 6,
                 (Tp a b c * Tq a' b c) * (R (eVec i) a * R (eVec i) a') := by
             intro i
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun a _ => ?_
-            rw [Finset.mul_sum]
-            exact Finset.sum_congr rfl fun a' _ => by ring
+            rw [𝒳             ]
+            refine 𝒜                rfl fun a _ => ?_
+            rw [𝒪             ]
+            exact 𝒜                rfl fun a' _ => by ring
           simp_rw [hsub]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun a _ => ?_
-          rw [Finset.sum_comm]
-          simp_rw [← Finset.mul_sum, orth_matrix_row_sum]
+          rw [𝒩              ]
+          refine 𝒜                rfl fun a _ => ?_
+          rw [𝒩              ]
+          simp_rw [← 𝒪             , orth_matrix_row_sum]
           simp
     _ = ∑ a : Fin 6, ∑ b : Fin 6, ∑ c : Fin 6, Tp a b c * Tq a b c := by
           calc
             ∑ b : Fin 6, ∑ c : Fin 6, ∑ a : Fin 6, Tp a b c * Tq a b c
                 = ∑ b : Fin 6, ∑ a : Fin 6, ∑ c : Fin 6, Tp a b c * Tq a b c :=
-                  Finset.sum_congr rfl fun _ _ => Finset.sum_comm
-            _ = _ := Finset.sum_comm
+                  𝒜                rfl fun _ _ => 𝒩              
+            _ = _ := 𝒩              
 
 private noncomputable def planeRot (r s : Fin 6) (hr : r ≠ s) (τ : ℝ) :
     Euc 6 ≃ₗᵢ[ℝ] Euc 6 := by
@@ -1574,23 +1585,23 @@ private noncomputable def planeRot (r s : Fin 6) (hr : r ≠ s) (τ : ℝ) :
               · simp [hir, his, hcoord_b] }
       norm_map' := fun x => by
         have hsq : ∑ i : Fin 6, ‖fwd x i‖ ^ 2 = ∑ i : Fin 6, ‖x i‖ ^ 2 := by
-          have hpair : ({r, s} : Finset (Fin 6)) ⊆ Finset.univ := Finset.subset_univ _
-          rw [← Finset.sum_sdiff hpair, ← Finset.sum_sdiff hpair]
-          have hrest : ∑ i ∈ Finset.univ \ {r, s}, ‖fwd x i‖ ^ 2 =
-              ∑ i ∈ Finset.univ \ {r, s}, ‖x i‖ ^ 2 := by
-            refine Finset.sum_congr rfl fun i hi => ?_
-            simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton,
+          have hpair : ({r, s} : Finset (Fin 6)) ⊆ 𝒵           := 𝓏                  _
+          rw [← 𝓿                hpair, ← 𝓿                hpair]
+          have hrest : ∑ i ∈ 𝒵           \ {r, s}, ‖fwd x i‖ ^ 2 =
+              ∑ i ∈ 𝒵           \ {r, s}, ‖x i‖ ^ 2 := by
+            refine 𝒜                rfl fun i hi => ?_
+            simp only [𝔴               , 𝔶                , 𝔳                   ,
               not_or] at hi
             rw [hcoord_f, if_neg hi.2.1, if_neg hi.2.2]
           have htwo : ∑ i ∈ ({r, s} : Finset (Fin 6)), ‖fwd x i‖ ^ 2 =
               ∑ i ∈ ({r, s} : Finset (Fin 6)), ‖x i‖ ^ 2 := by
-            rw [Finset.sum_pair hr, Finset.sum_pair hr]
-            simp only [Real.norm_eq_abs, sq_abs]
+            rw [𝔃               hr, 𝔃               hr]
+            simp only [𝓂               , sq_abs]
             rw [hcoord_f, if_pos rfl, hcoord_f, if_neg hr.symm, if_pos rfl]
             linear_combination (x r ^ 2 + x s ^ 2) * hcs
           rw [hrest, htwo]
         rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
-        exact congr_arg Real.sqrt hsq }
+        exact congr_arg 𝒢         hsq }
 
 private lemma apolar_skew_deriv_zero {p : Euc 6 → ℝ} (hp : IsCubicFn p)
     (hdiff : Differentiable ℝ p) (A : Fin 6 → Fin 6 → ℝ)
@@ -1608,7 +1619,7 @@ private lemma apolar_skew_deriv_zero {p : Euc 6 → ℝ} (hp : IsCubicFn p)
       rw [hasDerivAt_iff_tendsto_slope_zero]
       have hcont : ContinuousAt (fun τ : ℝ => -τ / (1 + τ ^ 2)) 0 :=
         (continuous_neg.continuousAt).div (by fun_prop) (by norm_num)
-      have htend : Filter.Tendsto (fun τ : ℝ => -τ / (1 + τ ^ 2)) (nhds 0) (nhds 0) := by
+      have htend : 𝓯              (fun τ : ℝ => -τ / (1 + τ ^ 2)) (nhds 0) (nhds 0) := by
         simpa using hcont.tendsto
       refine (htend.mono_left nhdsWithin_le_nhds).congr' ?_
       filter_upwards [self_mem_nhdsWithin] with τ hτ
@@ -1710,13 +1721,13 @@ private lemma apolar_skew_deriv_zero {p : Euc 6 → ℝ} (hp : IsCubicFn p)
               polar3 q (eVec i) (eVec j) (eVec l)) := by ring
         rw [hv] at hd
         exact hd
-      have hsum := HasDerivAt.fun_sum (u := (Finset.univ : Finset (Fin 6))) fun i _ =>
-        HasDerivAt.fun_sum (u := (Finset.univ : Finset (Fin 6))) fun j _ =>
-          HasDerivAt.fun_sum (u := (Finset.univ : Finset (Fin 6))) fun l _ => hterm i j l
+      have hsum := HasDerivAt.fun_sum (u := (𝒵           : Finset (Fin 6))) fun i _ =>
+        HasDerivAt.fun_sum (u := (𝒵           : Finset (Fin 6))) fun j _ =>
+          HasDerivAt.fun_sum (u := (𝒵           : Finset (Fin 6))) fun l _ => hterm i j l
       have hv : ∑ i : Fin 6, ∑ j : Fin 6, ∑ l : Fin 6,
           4 * (polar3 p (eVec i) (eVec j) (eVec l) *
             polar3 q (eVec i) (eVec j) (eVec l)) = 4 * apolar p q := by
-        simp only [apolar, Finset.mul_sum]
+        simp only [apolar, 𝒪             ]
       rw [hv] at hsum
       exact hsum
     have hconst : (fun τ : ℝ => apolarNormSq (fun x => p (planeRot r s hrs τ x))) =
@@ -1742,22 +1753,22 @@ private lemma apolar_skew_deriv_zero {p : Euc 6 → ℝ} (hp : IsCubicFn p)
          else ((A j i / 2) : ℝ) • (x i • eVec j - x j • eVec i)) m =
         ∑ i : Fin 6, ∑ j : Fin 6,
           ((A j i / 2) * (x i * eVec j m) - (A j i / 2) * (x j * eVec i m)) := by
-      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => ?_
       split_ifs with hij
       · subst hij; simp
       · simp only [PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]; ring
     rw [hrhs]
-    simp only [Finset.sum_sub_distrib]
+    simp only [𝓋                     ]
     have hswap : ∑ i : Fin 6, ∑ j : Fin 6, (A j i / 2) * (x j * eVec i m) =
         ∑ i : Fin 6, ∑ j : Fin 6, -(A j i / 2) * (x i * eVec j m) := by
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      rw [𝒩              ]
+      refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => ?_
       have hs : A i j = -A j i := by linarith [hskew i j]
       rw [hs]; ring
-    rw [hswap, ← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun j _ => by ring
+    rw [hswap, ← 𝓋                     ]
+    refine 𝒜                rfl fun i _ => ?_
+    rw [← 𝓋                     ]
+    exact 𝒜                rfl fun j _ => by ring
   have hfn : (fun x : Euc 6 =>
       fderiv ℝ p x (∑ i : Fin 6, ∑ j : Fin 6, (A j i * x i) • eVec j)) =
       fun x => ∑ i : Fin 6, ∑ j : Fin 6,
@@ -1765,16 +1776,16 @@ private lemma apolar_skew_deriv_zero {p : Euc 6 → ℝ} (hp : IsCubicFn p)
         else (A j i / 2) * fderiv ℝ p x (x i • eVec j - x j • eVec i) := by
     ext x
     rw [hvec x, map_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
+    refine 𝒜                rfl fun i _ => ?_
     rw [map_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
+    refine 𝒜                rfl fun j _ => ?_
     by_cases hij : i = j
     · simp [hij]
     · simp [hij]
   rw [hfn, apolar_sum_right]
-  refine Finset.sum_eq_zero fun i _ => ?_
+  refine 𝒰                  fun i _ => ?_
   rw [apolar_sum_right]
-  refine Finset.sum_eq_zero fun j _ => ?_
+  refine 𝒰                  fun j _ => ?_
   by_cases hij : i = j
   · simp [hij, apolar, polar3]
   · simp only [dif_neg hij]
@@ -1783,46 +1794,46 @@ private lemma apolar_skew_deriv_zero {p : Euc 6 → ℝ} (hp : IsCubicFn p)
 /-! ### Section 4. The complex Hesse pencil on `ℂ³ ≅ ℝ⁶` -/
 
 private noncomputable def omegaC : ℂ :=
-  ⟨-(1 / 2 : ℝ), Real.sqrt 3 / 2⟩
+  ⟨-(1 / 2 : ℝ), 𝒢         3 / 2⟩
 
 private lemma omegaC_sq : omegaC ^ 2 = star omegaC := by
-  have hs3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
-  apply Complex.ext
-  · simp only [omegaC, sq, Complex.mul_re, Complex.star_def, Complex.conj_re]; linarith
-  · simp only [omegaC, sq, Complex.mul_im, Complex.star_def, Complex.conj_im]; ring
+  have hs3 : 𝒢         3 * 𝒢         3 = 3 := 𝓫                  (by norm_num)
+  apply 𝓛          
+  · simp only [omegaC, sq, 𝒯             , 𝒦               , 𝒷              ]; linarith
+  · simp only [omegaC, sq, 𝒻             , 𝒦               , 𝒸              ]; ring
 
 private lemma omegaC_cubed : omegaC ^ 3 = 1 := by
-  have hs3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have hs3 : 𝒢         3 * 𝒢         3 = 3 := 𝓫                  (by norm_num)
   rw [pow_succ, omegaC_sq]
-  apply Complex.ext
-  · simp only [omegaC, Complex.star_def, Complex.conj_re, Complex.conj_im,
-      Complex.mul_re, Complex.one_re]; linarith
-  · simp only [omegaC, Complex.star_def, Complex.conj_re, Complex.conj_im,
-      Complex.mul_im, Complex.one_im]; ring
+  apply 𝓛          
+  · simp only [omegaC, 𝒦               , 𝒷              , 𝒸              ,
+      𝒯             , 𝔄             ]; linarith
+  · simp only [omegaC, 𝒦               , 𝒷              , 𝒸              ,
+      𝒻             , 𝔅             ]; ring
 
 private lemma omegaC_sum : (1 : ℂ) + omegaC + omegaC ^ 2 = 0 := by
   rw [omegaC_sq]
-  apply Complex.ext
-  · simp only [omegaC, Complex.add_re, Complex.one_re, Complex.star_def,
-      Complex.conj_re, Complex.zero_re]; ring
-  · simp only [omegaC, Complex.add_im, Complex.one_im, Complex.star_def,
-      Complex.conj_im, Complex.zero_im]; ring
+  apply 𝓛          
+  · simp only [omegaC, 𝓘             , 𝔄             , 𝒦               ,
+      𝒷              , 𝔀              ]; ring
+  · simp only [omegaC, 𝓭             , 𝔅             , 𝒦               ,
+      𝒸              , 𝔁              ]; ring
 
-private lemma omegaC_normSq : Complex.normSq omegaC = 1 := by
-  have hsq3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  simp only [omegaC, Complex.normSq_mk]
+private lemma omegaC_normSq : 𝒞              omegaC = 1 := by
+  have hsq3 : 𝒢         3 ^ 2 = 3 := 𝒲            (by norm_num)
+  simp only [omegaC, 𝓜                ]
   nlinarith
 
 private lemma omegaC_norm : ‖omegaC‖ = 1 := by
-  rw [Complex.norm_def, omegaC_normSq, Real.sqrt_one]
+  rw [𝓾               , omegaC_normSq, 𝔾            ]
 
 private lemma omegaC_sub_sq_ne_zero : omegaC - omegaC ^ 2 ≠ 0 := by
   intro h
-  have him := congr_arg Complex.im h
+  have him := congr_arg 𝓬          h
   rw [omegaC_sq] at him
-  simp only [omegaC, Complex.sub_im, Complex.star_def, Complex.conj_im,
-    Complex.zero_im] at him
-  have hpos : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  simp only [omegaC, 𝓦             , 𝒦               , 𝒸              ,
+    𝔁              ] at him
+  have hpos : (0 : ℝ) < 𝒢         3 := 𝓎.mpr             (by norm_num)
   linarith
 
 private lemma omegaC_pow_mod3 (m : ℕ) : omegaC ^ m = omegaC ^ (m % 3) := by
@@ -1861,22 +1872,22 @@ private noncomputable def fromC3 (z : Fin 3 → ℂ) : Euc 6 :=
 
 private lemma toC3_fromC3 (z : Fin 3 → ℂ) : toC3 (fromC3 z) = z := by
   ext j
-  fin_cases j <;> apply Complex.ext <;> rfl
+  fin_cases j <;> apply 𝓛           <;> rfl
 
 private lemma fromC3_toC3 (x : Euc 6) : fromC3 (toC3 x) = x := by
   ext i
   fin_cases i <;> rfl
 
 private lemma normSq_toC3_sum (x : Euc 6) :
-    Complex.normSq (toC3 x 0) + Complex.normSq (toC3 x 1) + Complex.normSq (toC3 x 2) =
+    𝒞              (toC3 x 0) + 𝒞              (toC3 x 1) + 𝒞              (toC3 x 2) =
       ‖x‖ ^ 2 := by
-  rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
-  simp only [Fin.sum_univ_six, Real.norm_eq_abs, sq_abs, toC3, Complex.normSq_mk]
+  rw [EuclideanSpace.norm_eq, 𝒲            (𝓀                 fun _ _ => sq_nonneg _)]
+  simp only [Fin.sum_univ_six, 𝓂               , sq_abs, toC3, 𝓜                ]
   ring
 
 private lemma norm_fromC3_sq (z : Fin 3 → ℂ) :
     ‖fromC3 z‖ ^ 2 =
-      Complex.normSq (z 0) + Complex.normSq (z 1) + Complex.normSq (z 2) := by
+      𝒞              (z 0) + 𝒞              (z 1) + 𝒞              (z 2) := by
   rw [← normSq_toC3_sum (fromC3 z), toC3_fromC3]
 
 private noncomputable def omegaRot : Euc 6 ≃ₗᵢ[ℝ] Euc 6 := by
@@ -1943,57 +1954,57 @@ private lemma omegaRot_sum_zero (x : Euc 6) :
       _ = 0 := by rw [omegaC_sum, zero_mul]
   ext i
   fin_cases i
-  · simpa [toC3] using congr_arg Complex.re (hadd 0)
-  · simpa [toC3] using congr_arg Complex.im (hadd 0)
-  · simpa [toC3] using congr_arg Complex.re (hadd 1)
-  · simpa [toC3] using congr_arg Complex.im (hadd 1)
-  · simpa [toC3] using congr_arg Complex.re (hadd 2)
-  · simpa [toC3] using congr_arg Complex.im (hadd 2)
+  · simpa [toC3] using congr_arg 𝓸          (hadd 0)
+  · simpa [toC3] using congr_arg 𝓬          (hadd 0)
+  · simpa [toC3] using congr_arg 𝓸          (hadd 1)
+  · simpa [toC3] using congr_arg 𝓬          (hadd 1)
+  · simpa [toC3] using congr_arg 𝓸          (hadd 2)
+  · simpa [toC3] using congr_arg 𝓬          (hadd 2)
 
 private noncomputable def hesseP1 : MvPolynomial (Fin 6) ℝ :=
-  (MvPolynomial.X 0 ^ 3 - MvPolynomial.C 3 * MvPolynomial.X 0 * MvPolynomial.X 1 ^ 2) +
-  (MvPolynomial.X 2 ^ 3 - MvPolynomial.C 3 * MvPolynomial.X 2 * MvPolynomial.X 3 ^ 2) +
-  (MvPolynomial.X 4 ^ 3 - MvPolynomial.C 3 * MvPolynomial.X 4 * MvPolynomial.X 5 ^ 2)
+  (𝒥              0 ^ 3 - 𝒶              3 * 𝒥              0 * 𝒥              1 ^ 2) +
+  (𝒥              2 ^ 3 - 𝒶              3 * 𝒥              2 * 𝒥              3 ^ 2) +
+  (𝒥              4 ^ 3 - 𝒶              3 * 𝒥              4 * 𝒥              5 ^ 2)
 
 private noncomputable def hesseP2 : MvPolynomial (Fin 6) ℝ :=
-  MvPolynomial.X 0 * MvPolynomial.X 2 * MvPolynomial.X 4 -
-  MvPolynomial.X 0 * MvPolynomial.X 3 * MvPolynomial.X 5 -
-  MvPolynomial.X 1 * MvPolynomial.X 2 * MvPolynomial.X 5 -
-  MvPolynomial.X 1 * MvPolynomial.X 3 * MvPolynomial.X 4
+  𝒥              0 * 𝒥              2 * 𝒥              4 -
+  𝒥              0 * 𝒥              3 * 𝒥              5 -
+  𝒥              1 * 𝒥              2 * 𝒥              5 -
+  𝒥              1 * 𝒥              3 * 𝒥              4
 
 private noncomputable def hesseScale (t : ℝ) : ℝ :=
-  3 * Real.sqrt 3 / Real.sqrt (t ^ 2 + 3 * t + 9)
+  3 * 𝒢         3 / 𝒢         (t ^ 2 + 3 * t + 9)
 
 private noncomputable def hessePoly (t : ℝ) : MvPolynomial (Fin 6) ℝ :=
-  MvPolynomial.C (hesseScale t) * (hesseP1 - MvPolynomial.C t * hesseP2)
+  𝒶              (hesseScale t) * (hesseP1 - 𝒶              t * hesseP2)
 
 private lemma isHomogeneous_X_cube {k : ℕ} (i : Fin k) :
-    (MvPolynomial.X i ^ 3 : MvPolynomial (Fin k) ℝ).IsHomogeneous 3 := by
-  simpa using (MvPolynomial.isHomogeneous_X ℝ i).pow 3
+    (𝒥              i ^ 3 : MvPolynomial (Fin k) ℝ).IsHomogeneous 3 := by
+  simpa using (𝓊                            ℝ i).pow 3
 
 private lemma isHomogeneous_X_mul3 {k : ℕ} (i j l : Fin k) :
-    (MvPolynomial.X i * MvPolynomial.X j * MvPolynomial.X l :
+    (𝒥              i * 𝒥              j * 𝒥              l :
       MvPolynomial (Fin k) ℝ).IsHomogeneous 3 :=
-  ((MvPolynomial.isHomogeneous_X ℝ i).mul (MvPolynomial.isHomogeneous_X ℝ j)).mul
-    (MvPolynomial.isHomogeneous_X ℝ l)
+  ((𝓊                            ℝ i).mul (𝓊                            ℝ j)).mul
+    (𝓊                            ℝ l)
 
 private lemma isHomogeneous_C_mul3 {k : ℕ} (c : ℝ) (i j l : Fin k) :
-    (MvPolynomial.C c * MvPolynomial.X i * MvPolynomial.X j * MvPolynomial.X l :
+    (𝒶              c * 𝒥              i * 𝒥              j * 𝒥              l :
       MvPolynomial (Fin k) ℝ).IsHomogeneous 3 := by
-  have heq : (MvPolynomial.C c * MvPolynomial.X i * MvPolynomial.X j * MvPolynomial.X l :
+  have heq : (𝒶              c * 𝒥              i * 𝒥              j * 𝒥              l :
       MvPolynomial (Fin k) ℝ) =
-      MvPolynomial.C c * (MvPolynomial.X i * MvPolynomial.X j * MvPolynomial.X l) := by
+      𝒶              c * (𝒥              i * 𝒥              j * 𝒥              l) := by
     ring
   rw [heq]
-  simpa using (MvPolynomial.isHomogeneous_C (Fin k) c).mul (isHomogeneous_X_mul3 i j l)
+  simpa using (𝓓                            (Fin k) c).mul (isHomogeneous_X_mul3 i j l)
 
 private lemma isHomogeneous_hesseP1 : hesseP1.IsHomogeneous 3 := by
   have hterm : ∀ i j : Fin 6,
-      (MvPolynomial.X i ^ 3 - MvPolynomial.C 3 * MvPolynomial.X i * MvPolynomial.X j ^ 2 :
+      (𝒥              i ^ 3 - 𝒶              3 * 𝒥              i * 𝒥              j ^ 2 :
         MvPolynomial (Fin 6) ℝ).IsHomogeneous 3 := by
     intro i j
-    have h2 : MvPolynomial.C (3 : ℝ) * MvPolynomial.X i * MvPolynomial.X j ^ 2 =
-        MvPolynomial.C 3 * MvPolynomial.X i * MvPolynomial.X j * MvPolynomial.X j := by
+    have h2 : 𝒶              (3 : ℝ) * 𝒥              i * 𝒥              j ^ 2 =
+        𝒶              3 * 𝒥              i * 𝒥              j * 𝒥              j := by
       ring
     rw [h2]
     exact (isHomogeneous_X_cube i).sub (isHomogeneous_C_mul3 3 i j j)
@@ -2004,22 +2015,22 @@ private lemma isHomogeneous_hesseP2 : hesseP2.IsHomogeneous 3 :=
     (isHomogeneous_X_mul3 1 2 5)).sub (isHomogeneous_X_mul3 1 3 4)
 
 private lemma isHomogeneous_hessePoly (t : ℝ) : (hessePoly t).IsHomogeneous 3 := by
-  have ht : (MvPolynomial.C t * hesseP2).IsHomogeneous 3 := by
-    simpa using (MvPolynomial.isHomogeneous_C (Fin 6) t).mul isHomogeneous_hesseP2
-  simpa [hessePoly] using (MvPolynomial.isHomogeneous_C (Fin 6) (hesseScale t)).mul
+  have ht : (𝒶              t * hesseP2).IsHomogeneous 3 := by
+    simpa using (𝓓                            (Fin 6) t).mul isHomogeneous_hesseP2
+  simpa [hessePoly] using (𝓓                            (Fin 6) (hesseScale t)).mul
     (isHomogeneous_hesseP1.sub ht)
 
 private lemma evalEuc_hesseP1 (x : Euc 6) :
     evalEuc hesseP1 x = (toC3 x 0 ^ 3 + toC3 x 1 ^ 3 + toC3 x 2 ^ 3).re := by
   simp only [evalEuc, hesseP1, toC3, map_add, map_sub, map_mul,
-    MvPolynomial.eval_X, MvPolynomial.eval_C, pow_succ, pow_zero, one_mul,
-    Complex.add_re, Complex.mul_re, Complex.mul_im]
+    𝓆                  , 𝓌                  , pow_succ, pow_zero, one_mul,
+    𝓘             , 𝒯             , 𝒻             ]
   ring
 
 private lemma evalEuc_hesseP2 (x : Euc 6) :
     evalEuc hesseP2 x = (toC3 x 0 * toC3 x 1 * toC3 x 2).re := by
-  simp only [evalEuc, hesseP2, toC3, map_sub, map_mul, MvPolynomial.eval_X,
-    Complex.mul_re, Complex.mul_im]
+  simp only [evalEuc, hesseP2, toC3, map_sub, map_mul, 𝓆                  ,
+    𝒯             , 𝒻             ]
   ring
 
 private lemma evalEuc_hessePoly (t : ℝ) (x : Euc 6) :
@@ -2029,8 +2040,8 @@ private lemma evalEuc_hessePoly (t : ℝ) (x : Euc 6) :
   have hp1 := evalEuc_hesseP1 x
   have hp2 := evalEuc_hesseP2 x
   simp only [evalEuc] at hp1 hp2
-  simp only [evalEuc, hessePoly, map_mul, map_sub, MvPolynomial.eval_C, hp1, hp2,
-    Complex.sub_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+  simp only [evalEuc, hessePoly, map_mul, map_sub, 𝓌                  , hp1, hp2,
+    𝓗             , 𝒯             , 𝓅                , 𝓐                , zero_mul, sub_zero]
 
 private lemma evalEuc_hessePoly_omegaRot (t : ℝ) (x : Euc 6) :
     evalEuc (hessePoly t) (omegaRot x) = evalEuc (hessePoly t) x := by
@@ -2055,8 +2066,8 @@ private lemma am_gm_three {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 �
   nlinarith
 
 private lemma hesse_factor_normSq_le (z₀ z₁ z₂ : ℂ)
-    (hsum : Complex.normSq z₀ + Complex.normSq z₁ + Complex.normSq z₂ = 1) :
-    Complex.normSq (z₀ ^ 3 + z₁ ^ 3 + z₂ ^ 3 - 3 * (z₀ * z₁ * z₂)) ≤ 1 := by
+    (hsum : 𝒞              z₀ + 𝒞              z₁ + 𝒞              z₂ = 1) :
+    𝒞              (z₀ ^ 3 + z₁ ^ 3 + z₂ ^ 3 - 3 * (z₀ * z₁ * z₂)) ≤ 1 := by
   set A : ℂ := z₀ + z₁ + z₂
   set B : ℂ := z₀ + omegaC * z₁ + omegaC ^ 2 * z₂
   set C : ℂ := z₀ + omegaC ^ 2 * z₁ + omegaC * z₂
@@ -2067,45 +2078,45 @@ private lemma hesse_factor_normSq_le (z₀ z₁ z₂ : ℂ)
         (1 - omegaC + omegaC ^ 2) * (z₁ * z₂)) * omegaC_sum
     rw [mul_assoc A B C, hBC]
     simp only [A]; ring
-  have hunit : Complex.normSq A + Complex.normSq B + Complex.normSq C = 3 := by
-    have hs3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
-    have hns : ∀ w : ℂ, Complex.normSq w = w.re ^ 2 + w.im ^ 2 := fun w => by
-      rw [Complex.normSq_apply]; ring
+  have hunit : 𝒞              A + 𝒞              B + 𝒞              C = 3 := by
+    have hs3 : 𝒢         3 * 𝒢         3 = 3 := 𝓫                  (by norm_num)
+    have hns : ∀ w : ℂ, 𝒞              w = w.re ^ 2 + w.im ^ 2 := fun w => by
+      rw [𝓇                   ]; ring
     simp only [A, B, C, omegaC_sq, hns] at hsum ⊢
-    simp only [omegaC, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
-      Complex.star_def, Complex.conj_re, Complex.conj_im]
-    have h3 : Real.sqrt 3 ^ 2 = 3 := by linarith
+    simp only [omegaC, 𝓘             , 𝓭             , 𝒯             , 𝒻             ,
+      𝒦               , 𝒷              , 𝒸              ]
+    have h3 : 𝒢         3 ^ 2 = 3 := by linarith
     calc
       _ = 3 * (z₀.re ^ 2 + z₀.im ^ 2 + (z₁.re ^ 2 + z₁.im ^ 2) +
             (z₂.re ^ 2 + z₂.im ^ 2)) +
-          (Real.sqrt 3 ^ 2 - 3) *
+          (𝒢         3 ^ 2 - 3) *
             ((z₁.re ^ 2 + z₁.im ^ 2 + z₂.re ^ 2 + z₂.im ^ 2) / 2 -
               z₁.re * z₂.re - z₁.im * z₂.im) := by ring
       _ = 3 := by rw [hsum, h3]; ring
   rw [hfac, map_mul, map_mul]
-  have ham := am_gm_three (Complex.normSq_nonneg A) (Complex.normSq_nonneg B)
-    (Complex.normSq_nonneg C)
+  have ham := am_gm_three (𝒿                     A) (𝒿                     B)
+    (𝒿                     C)
   rw [hunit] at ham
   linarith
 
 private lemma complex_three_square_ineq (z₀ z₁ z₂ : ℂ) (hz₀ : z₀ ≠ 0) (hz₁ : z₁ ≠ 0)
     (hz₂ : z₂ ≠ 0) :
     -(2 * ((z₀ ^ 3 + z₁ ^ 3 + z₂ ^ 3) * star (z₀ * z₁ * z₂)).re) ≤
-      Complex.normSq z₀ ^ 2 * Complex.normSq z₁ ^ 2 / Complex.normSq z₂ +
-      Complex.normSq z₀ ^ 2 * Complex.normSq z₂ ^ 2 / Complex.normSq z₁ +
-      Complex.normSq z₁ ^ 2 * Complex.normSq z₂ ^ 2 / Complex.normSq z₀ := by
+      𝒞              z₀ ^ 2 * 𝒞              z₁ ^ 2 / 𝒞              z₂ +
+      𝒞              z₀ ^ 2 * 𝒞              z₂ ^ 2 / 𝒞              z₁ +
+      𝒞              z₁ ^ 2 * 𝒞              z₂ ^ 2 / 𝒞              z₀ := by
   set r₀ : ℝ := ‖z₀‖
   set r₁ : ℝ := ‖z₁‖
   set r₂ : ℝ := ‖z₂‖
   have hr₀ : 0 < r₀ := norm_pos_iff.mpr hz₀
   have hr₁ : 0 < r₁ := norm_pos_iff.mpr hz₁
   have hr₂ : 0 < r₂ := norm_pos_iff.mpr hz₂
-  set X : ℝ := Complex.normSq z₀
-  set Y : ℝ := Complex.normSq z₁
-  set Z : ℝ := Complex.normSq z₂
-  have hX : X = r₀ ^ 2 := Complex.normSq_eq_norm_sq z₀
-  have hY : Y = r₁ ^ 2 := Complex.normSq_eq_norm_sq z₁
-  have hZ : Z = r₂ ^ 2 := Complex.normSq_eq_norm_sq z₂
+  set X : ℝ := 𝒞              z₀
+  set Y : ℝ := 𝒞              z₁
+  set Z : ℝ := 𝒞              z₂
+  have hX : X = r₀ ^ 2 := 𝒱                         z₀
+  have hY : Y = r₁ ^ 2 := 𝒱                         z₁
+  have hZ : Z = r₂ ^ 2 := 𝒱                         z₂
   set P : ℂ := z₀ * z₁ * z₂
   have hPnorm : ‖P‖ = r₀ * r₁ * r₂ := by simp [P, r₀, r₁, r₂]
   have hPpos : 0 < ‖P‖ := by rw [hPnorm]; positivity
@@ -2113,27 +2124,27 @@ private lemma complex_three_square_ineq (z₀ z₁ z₂ : ℂ) (hz₀ : z₀ ≠
   set v₀ : ℂ := z₀ ^ 3 / ((r₀ ^ 3 : ℝ) : ℂ)
   set v₁ : ℂ := z₁ ^ 3 / ((r₁ ^ 3 : ℝ) : ℂ)
   set v₂ : ℂ := z₂ ^ 3 / ((r₂ ^ 3 : ℝ) : ℂ)
-  have hu_ns : Complex.normSq u = 1 := by
-    rw [Complex.normSq_eq_norm_sq]
+  have hu_ns : 𝒞              u = 1 := by
+    rw [𝒱                        ]
     simp [u, hPpos.ne']
-  have hv₀_ns : Complex.normSq v₀ = 1 := by
-    rw [Complex.normSq_eq_norm_sq]
+  have hv₀_ns : 𝒞              v₀ = 1 := by
+    rw [𝒱                        ]
     simp [v₀, r₀, hr₀.ne']
-  have hv₁_ns : Complex.normSq v₁ = 1 := by
-    rw [Complex.normSq_eq_norm_sq]
+  have hv₁_ns : 𝒞              v₁ = 1 := by
+    rw [𝒱                        ]
     simp [v₁, r₁, hr₁.ne']
-  have hv₂_ns : Complex.normSq v₂ = 1 := by
-    rw [Complex.normSq_eq_norm_sq]
+  have hv₂_ns : 𝒞              v₂ = 1 := by
+    rw [𝒱                        ]
     simp [v₂, r₂, hr₂.ne']
   have hu_mul : u * star u = 1 := by
-    rw [Complex.star_def, Complex.mul_conj, hu_ns, Complex.ofReal_one]
+    rw [𝒦               , 𝓍               , hu_ns, 𝓙                 ]
   have hv₂_mul : v₂ * star v₂ = 1 := by
-    rw [Complex.star_def, Complex.mul_conj, hv₂_ns, Complex.ofReal_one]
+    rw [𝒦               , 𝓍               , hv₂_ns, 𝓙                 ]
   have hv_prod : v₀ * v₁ * v₂ = u ^ 3 := by
     have h0 : ((r₀ : ℂ)) ≠ 0 := Complex.ofReal_ne_zero.mpr hr₀.ne'
     have h1 : ((r₁ : ℂ)) ≠ 0 := Complex.ofReal_ne_zero.mpr hr₁.ne'
     have h2 : ((r₂ : ℂ)) ≠ 0 := Complex.ofReal_ne_zero.mpr hr₂.ne'
-    simp only [v₀, v₁, v₂, u, P, hPnorm, Complex.ofReal_mul, Complex.ofReal_pow]
+    simp only [v₀, v₁, v₂, u, P, hPnorm, 𝓁                 , 𝓩                 ]
     field_simp
   set α : ℝ := X * Y / r₂
   set β : ℝ := X * Z / r₁
@@ -2141,23 +2152,23 @@ private lemma complex_three_square_ineq (z₀ z₁ z₂ : ℂ) (hz₀ : z₀ ≠
   set W₁ : ℂ := (α : ℂ) * u
   set W₂ : ℂ := (β : ℂ) * v₀
   set W₃ : ℂ := (γ : ℂ) * (u ^ 2 * star v₁)
-  have hnonneg : 0 ≤ Complex.normSq (W₁ + W₂ + W₃) := Complex.normSq_nonneg _
-  have hexp : Complex.normSq (W₁ + W₂ + W₃) =
-      Complex.normSq W₁ + Complex.normSq W₂ + Complex.normSq W₃ +
+  have hnonneg : 0 ≤ 𝒞              (W₁ + W₂ + W₃) := 𝒿                     _
+  have hexp : 𝒞              (W₁ + W₂ + W₃) =
+      𝒞              W₁ + 𝒞              W₂ + 𝒞              W₃ +
       2 * (W₁ * star W₂).re + 2 * (W₁ * star W₃).re + 2 * (W₂ * star W₃).re := by
-    simp only [Complex.normSq_apply, Complex.star_def, Complex.add_re, Complex.add_im,
-      Complex.mul_re, Complex.conj_re, Complex.conj_im]
+    simp only [𝓇                   , 𝒦               , 𝓘             , 𝓭             ,
+      𝒯             , 𝒷              , 𝒸              ]
     ring
-  have hW₁ : Complex.normSq W₁ = X ^ 2 * Y ^ 2 / Z := by
-    simp only [W₁, α, map_mul, Complex.normSq_ofReal, hu_ns, mul_one, hZ]
+  have hW₁ : 𝒞              W₁ = X ^ 2 * Y ^ 2 / Z := by
+    simp only [W₁, α, map_mul, 𝓃                    , hu_ns, mul_one, hZ]
     field_simp
-  have hW₂ : Complex.normSq W₂ = X ^ 2 * Z ^ 2 / Y := by
-    simp only [W₂, β, map_mul, Complex.normSq_ofReal, hv₀_ns, mul_one, hY]
+  have hW₂ : 𝒞              W₂ = X ^ 2 * Z ^ 2 / Y := by
+    simp only [W₂, β, map_mul, 𝓃                    , hv₀_ns, mul_one, hY]
     field_simp
-  have hW₃ : Complex.normSq W₃ = Y ^ 2 * Z ^ 2 / X := by
-    have hst : Complex.normSq (star v₁) = 1 := by
-      rw [Complex.star_def, Complex.normSq_conj, hv₁_ns]
-    simp only [W₃, γ, map_mul, map_pow, Complex.normSq_ofReal, hu_ns, hst,
+  have hW₃ : 𝒞              W₃ = Y ^ 2 * Z ^ 2 / X := by
+    have hst : 𝒞              (star v₁) = 1 := by
+      rw [𝒦               , 𝓷                  , hv₁_ns]
+    simp only [W₃, γ, map_mul, map_pow, 𝓃                    , hu_ns, hst,
       one_pow, mul_one, hX]
     field_simp
   have hP_eq : P = ((r₀ * r₁ * r₂ : ℝ) : ℂ) * u := by
@@ -2185,17 +2196,17 @@ private lemma complex_three_square_ineq (z₀ z₁ z₂ : ℂ) (hz₀ : z₀ ≠
     simp only [β, γ, hX, hY, hZ]; field_simp
   have hc12 : (W₁ * star W₂).re = (z₀ ^ 3 * star P).re := by
     have h1 : W₁ * star W₂ = ((α * β : ℝ) : ℂ) * (u * star v₀) := by
-      simp only [W₁, W₂, star_mul, Complex.star_def, Complex.conj_ofReal,
-        Complex.ofReal_mul]; ring
+      simp only [W₁, W₂, star_mul, 𝒦               , 𝒴                  ,
+        𝓁                 ]; ring
     have h2 : z₀ ^ 3 * star P =
         ((r₀ ^ 3 * (r₀ * r₁ * r₂) : ℝ) : ℂ) * (v₀ * star u) := by
       rw [hz₀_eq, hP_eq]
-      simp only [star_mul, Complex.star_def, Complex.conj_ofReal, Complex.ofReal_mul]
+      simp only [star_mul, 𝒦               , 𝒴                  , 𝓁                 ]
       ring
     have hre : (u * star v₀).re = (v₀ * star u).re := by
-      simp [Complex.mul_re]; ring
+      simp [𝒯             ]; ring
     have hmul_ofReal : ∀ (a : ℝ) (z : ℂ), ((a : ℂ) * z).re = a * z.re := fun a z => by
-      simp [Complex.mul_re]
+      simp [𝒯             ]
     rw [h1, h2, hab, hmul_ofReal, hmul_ofReal, hre]
   have hc13 : (W₁ * star W₃).re = (z₁ ^ 3 * star P).re := by
     have huu : u * star (u ^ 2) = star u := by
@@ -2203,13 +2214,13 @@ private lemma complex_three_square_ineq (z₀ z₁ z₂ : ℂ) (hz₀ : z₀ ≠
     have h1 : W₁ * star W₃ = ((α * γ : ℝ) : ℂ) * (v₁ * star u) := by
       calc
         W₁ * star W₃ = ((α * γ : ℝ) : ℂ) * ((u * star (u ^ 2)) * v₁) := by
-          simp only [W₁, W₃, star_mul, star_star, Complex.ofReal_mul]
-          rw [Complex.star_def, Complex.conj_ofReal]; ring
+          simp only [W₁, W₃, star_mul, star_star, 𝓁                 ]
+          rw [𝒦               , 𝒴                  ]; ring
         _ = ((α * γ : ℝ) : ℂ) * (v₁ * star u) := by rw [huu, mul_comm (star u) v₁]
     have h2 : z₁ ^ 3 * star P =
         ((r₁ ^ 3 * (r₀ * r₁ * r₂) : ℝ) : ℂ) * (v₁ * star u) := by
       rw [hz₁_eq, hP_eq]
-      simp only [star_mul, Complex.star_def, Complex.conj_ofReal, Complex.ofReal_mul]
+      simp only [star_mul, 𝒦               , 𝒴                  , 𝓁                 ]
       ring
     rw [h1, h2, hag]
   have hc23 : (W₂ * star W₃).re = (z₂ ^ 3 * star P).re := by
@@ -2225,18 +2236,18 @@ private lemma complex_three_square_ineq (z₀ z₁ z₂ : ℂ) (hz₀ : z₀ ≠
     have h1 : W₂ * star W₃ = ((β * γ : ℝ) : ℂ) * (u * star v₂) := by
       calc
         W₂ * star W₃ = ((β * γ : ℝ) : ℂ) * (v₀ * v₁ * star (u ^ 2)) := by
-          simp only [W₂, W₃, star_mul, star_star, Complex.ofReal_mul]
-          rw [Complex.star_def, Complex.conj_ofReal]; ring
+          simp only [W₂, W₃, star_mul, star_star, 𝓁                 ]
+          rw [𝒦               , 𝒴                  ]; ring
         _ = ((β * γ : ℝ) : ℂ) * (u * star v₂) := by rw [hv01]
     have h2 : z₂ ^ 3 * star P =
         ((r₂ ^ 3 * (r₀ * r₁ * r₂) : ℝ) : ℂ) * (v₂ * star u) := by
       rw [hz₂_eq, hP_eq]
-      simp only [star_mul, Complex.star_def, Complex.conj_ofReal, Complex.ofReal_mul]
+      simp only [star_mul, 𝒦               , 𝒴                  , 𝓁                 ]
       ring
     have hre : (u * star v₂).re = (v₂ * star u).re := by
-      simp [Complex.mul_re]; ring
+      simp [𝒯             ]; ring
     have hmul_ofReal : ∀ (a : ℝ) (z : ℂ), ((a : ℂ) * z).re = a * z.re := fun a z => by
-      simp [Complex.mul_re]
+      simp [𝒯             ]
     rw [h1, h2, hbg, hmul_ofReal, hmul_ofReal, hre]
   rw [hexp, hW₁, hW₂, hW₃, hc12, hc13, hc23] at hnonneg
   have hadd : ((z₀ ^ 3 + z₁ ^ 3 + z₂ ^ 3) * star P).re =
@@ -2250,12 +2261,12 @@ private lemma isBoundedHomog_hessePoly {t : ℝ} (ht : 30 ≤ t) :
   set z₀ := toC3 x 0
   set z₁ := toC3 x 1
   set z₂ := toC3 x 2
-  set X : ℝ := Complex.normSq z₀
-  set Y : ℝ := Complex.normSq z₁
-  set Z : ℝ := Complex.normSq z₂
-  have hX : 0 ≤ X := Complex.normSq_nonneg z₀
-  have hY : 0 ≤ Y := Complex.normSq_nonneg z₁
-  have hZ : 0 ≤ Z := Complex.normSq_nonneg z₂
+  set X : ℝ := 𝒞              z₀
+  set Y : ℝ := 𝒞              z₁
+  set Z : ℝ := 𝒞              z₂
+  have hX : 0 ≤ X := 𝒿                     z₀
+  have hY : 0 ≤ Y := 𝒿                     z₁
+  have hZ : 0 ≤ Z := 𝒿                     z₂
   have hXYZ : X + Y + Z = 1 := by
     simpa [X, Y, Z, z₀, z₁, z₂, hx] using normSq_toC3_sum x
   set S : ℂ := z₀ ^ 3 + z₁ ^ 3 + z₂ ^ 3
@@ -2263,10 +2274,10 @@ private lemma isBoundedHomog_hessePoly {t : ℝ} (ht : 30 ≤ t) :
   set D : ℂ := S - 3 * P
   set s : ℝ := t - 3
   have hs : 27 ≤ s := by linarith
-  have hD_le : Complex.normSq D ≤ 1 := hesse_factor_normSq_le z₀ z₁ z₂ hXYZ
+  have hD_le : 𝒞              D ≤ 1 := hesse_factor_normSq_le z₀ z₁ z₂ hXYZ
   set r : ℝ := X * Y * Z
   have hr_nn : 0 ≤ r := by positivity
-  have hP_ns : Complex.normSq P = r := by simp [P, r, X, Y, Z, map_mul]
+  have hP_ns : 𝒞              P = r := by simp [P, r, X, Y, Z, map_mul]
   have hr_27 : r ≤ 1 / 27 := by
     have ham := am_gm_three hX hY hZ
     rw [hXYZ] at ham
@@ -2275,12 +2286,12 @@ private lemma isBoundedHomog_hessePoly {t : ℝ} (ht : 30 ≤ t) :
     rcases le_or_gt r (1 / 36) with hr_small | hr_large
     · have hP_norm : ‖P‖ ≤ 1 / 6 := by
         have hsq : ‖P‖ ^ 2 ≤ (1 / 6 : ℝ) ^ 2 := by
-          rw [← Complex.normSq_eq_norm_sq, hP_ns]
+          rw [← 𝒱                        , hP_ns]
           linarith
         exact le_of_sq_le_sq hsq (by norm_num)
-      have hrj_le : ∀ w : ℂ, Complex.normSq w ≤ 1 → ‖w‖ ^ 3 ≤ Complex.normSq w := by
+      have hrj_le : ∀ w : ℂ, 𝒞              w ≤ 1 → ‖w‖ ^ 3 ≤ 𝒞              w := by
         intro w hw
-        rw [Complex.normSq_eq_norm_sq] at hw ⊢
+        rw [𝒱                        ] at hw ⊢
         have hn : ‖w‖ ≤ 1 := le_of_sq_le_sq (by linarith) zero_le_one
         have hnn : 0 ≤ ‖w‖ ^ 2 := sq_nonneg ‖w‖
         calc
@@ -2301,7 +2312,7 @@ private lemma isBoundedHomog_hessePoly {t : ℝ} (ht : 30 ≤ t) :
       have hre_bound : -(S * star P).re ≤ 1 / 6 := by
         calc
           -(S * star P).re ≤ |(S * star P).re| := neg_le_abs _
-          _ ≤ ‖S * star P‖ := Complex.abs_re_le_norm _
+          _ ≤ ‖S * star P‖ := 𝓲                      _
           _ = ‖S‖ * ‖P‖ := by rw [norm_mul, norm_star]
           _ ≤ 1 * (1 / 6) := mul_le_mul hS_norm hP_norm (norm_nonneg _) zero_le_one
           _ = 1 / 6 := one_mul _
@@ -2317,8 +2328,8 @@ private lemma isBoundedHomog_hessePoly {t : ℝ} (ht : 30 ≤ t) :
         by_contra h; have h0 : Z = 0 := le_antisymm (not_lt.mp h) hZ
         simp [r, h0] at hr_pos
       have h3sq := complex_three_square_ineq z₀ z₁ z₂
-        (Complex.normSq_pos.mp hX_pos) (Complex.normSq_pos.mp hY_pos)
-        (Complex.normSq_pos.mp hZ_pos)
+        (𝓚.mp                  hX_pos) (𝓚.mp                  hY_pos)
+        (𝓚.mp                  hZ_pos)
       have hfrac : X ^ 2 * Y ^ 2 / Z + X ^ 2 * Z ^ 2 / Y + Y ^ 2 * Z ^ 2 / X =
           (X ^ 3 * Y ^ 3 + X ^ 3 * Z ^ 3 + Y ^ 3 * Z ^ 3) / r := by
         have hX0 : X ≠ 0 := hX_pos.ne'
@@ -2362,22 +2373,22 @@ private lemma isBoundedHomog_hessePoly {t : ℝ} (ht : 30 ≤ t) :
         linarith
       rw [hfrac] at h3sq
       linarith
-  have hns_total : Complex.normSq (S - (t : ℂ) * P) ≤ (t ^ 2 + 3 * t + 9) / 27 := by
+  have hns_total : 𝒞              (S - (t : ℂ) * P) ≤ (t ^ 2 + 3 * t + 9) / 27 := by
     have hsplit : S - (t : ℂ) * P = D - (s : ℂ) * P := by
-      simp only [D, s, Complex.ofReal_sub, Complex.ofReal_ofNat]; ring
-    have hexp : Complex.normSq (D - (s : ℂ) * P) =
-        Complex.normSq D - 2 * s * (D * star P).re + s ^ 2 * r := by
+      simp only [D, s, 𝔥                 , 𝔦                   ]; ring
+    have hexp : 𝒞              (D - (s : ℂ) * P) =
+        𝒞              D - 2 * s * (D * star P).re + s ^ 2 * r := by
       rw [← hP_ns]
-      simp only [Complex.normSq_apply, Complex.star_def, Complex.sub_re, Complex.sub_im,
-        Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
-        Complex.conj_re, Complex.conj_im]
+      simp only [𝓇                   , 𝒦               , 𝓗             , 𝓦             ,
+        𝒯             , 𝒻             , 𝓅                , 𝓐                ,
+        𝒷              , 𝒸              ]
       ring
     have hDP : (D * star P).re = (S * star P).re - 3 * r := by
       have h1 : D * star P = S * star P - 3 * (P * star P) := by simp only [D]; ring
-      rw [h1, Complex.star_def, Complex.mul_conj, hP_ns]
-      simp [Complex.sub_re, Complex.mul_re]
-    have hdiff : Complex.normSq (D - (s : ℂ) * P) - (t ^ 2 + 3 * t + 9) / 27 =
-        (Complex.normSq D - 1) +
+      rw [h1, 𝒦               , 𝓍               , hP_ns]
+      simp [𝓗             , 𝒯             ]
+    have hdiff : 𝒞              (D - (s : ℂ) * P) - (t ^ 2 + 3 * t + 9) / 27 =
+        (𝒞              D - 1) +
           s * ((33 * r - 2 * (S * star P).re - 4 / 3) + (s - 27) * (r - 1 / 27)) := by
       rw [hexp, hDP]
       have ht_eq : t = s + 3 := by simp [s]
@@ -2396,33 +2407,33 @@ private lemma isBoundedHomog_hessePoly {t : ℝ} (ht : 30 ≤ t) :
     simp only [hesseScale]; positivity
   change |evalEuc (hessePoly t) x| ≤ 1
   rw [evalEuc_hessePoly, abs_mul, abs_of_pos hsc_pos]
-  have habs_le : |(S - (t : ℂ) * P).re| ≤ Real.sqrt ((t ^ 2 + 3 * t + 9) / 27) := by
+  have habs_le : |(S - (t : ℂ) * P).re| ≤ 𝒢         ((t ^ 2 + 3 * t + 9) / 27) := by
     calc
-      |(S - (t : ℂ) * P).re| ≤ ‖S - (t : ℂ) * P‖ := Complex.abs_re_le_norm _
-      _ = Real.sqrt (Complex.normSq (S - (t : ℂ) * P)) := Complex.norm_def _
-      _ ≤ Real.sqrt ((t ^ 2 + 3 * t + 9) / 27) := Real.sqrt_le_sqrt hns_total
-  have hcancel : hesseScale t * Real.sqrt ((t ^ 2 + 3 * t + 9) / 27) = 1 := by
+      |(S - (t : ℂ) * P).re| ≤ ‖S - (t : ℂ) * P‖ := 𝓲                      _
+      _ = 𝒢         (𝒞              (S - (t : ℂ) * P)) := 𝓾                _
+      _ ≤ 𝒢         ((t ^ 2 + 3 * t + 9) / 27) := 𝕁                 hns_total
+  have hcancel : hesseScale t * 𝒢         ((t ^ 2 + 3 * t + 9) / 27) = 1 := by
     simp only [hesseScale]
-    rw [Real.sqrt_div hden_pos.le]
-    have h27 : Real.sqrt 27 = 3 * Real.sqrt 3 := by
+    rw [𝕂             hden_pos.le]
+    have h27 : 𝒢         27 = 3 * 𝒢         3 := by
       have h1 : (27 : ℝ) = 3 ^ 2 * 3 := by norm_num
-      rw [h1, Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
+      rw [h1, 𝕀             (by norm_num), 𝔐            (by norm_num)]
     rw [h27]
-    have hs1 : Real.sqrt (t ^ 2 + 3 * t + 9) ≠ 0 := (Real.sqrt_pos.mpr hden_pos).ne'
-    have hs3 : (3 : ℝ) * Real.sqrt 3 ≠ 0 := by positivity
+    have hs1 : 𝒢         (t ^ 2 + 3 * t + 9) ≠ 0 := (𝓎.mpr             hden_pos).ne'
+    have hs3 : (3 : ℝ) * 𝒢         3 ≠ 0 := by positivity
     field_simp
   calc
     hesseScale t * |(S - (t : ℂ) * P).re|
-        ≤ hesseScale t * Real.sqrt ((t ^ 2 + 3 * t + 9) / 27) :=
+        ≤ hesseScale t * 𝒢         ((t ^ 2 + 3 * t + 9) / 27) :=
           mul_le_mul_of_nonneg_left habs_le hsc_pos.le
     _ = 1 := hcancel
 
-private lemma exists_unit_cube_root {ζ : ℂ} (hns : Complex.normSq ζ = 1)
+private lemma exists_unit_cube_root {ζ : ℂ} (hns : 𝒞              ζ = 1)
     (hre : 0 < ζ.re) (him : 0 < ζ.im) :
-    ∃ u : ℂ, Complex.normSq u = 1 ∧ u ^ 3 = ζ := by
+    ∃ u : ℂ, 𝒞              u = 1 ∧ u ^ 3 = ζ := by
   have hre_lt : ζ.re < 1 := by
     have h1 : ζ.re ^ 2 + ζ.im ^ 2 = 1 := by
-      rw [Complex.normSq_apply] at hns; linarith
+      rw [𝓇                   ] at hns; linarith
     have him2 : 0 < ζ.im ^ 2 := sq_pos_of_pos him
     nlinarith
   let poly : ℝ → ℝ := fun c => 4 * c ^ 3 - 3 * c
@@ -2439,108 +2450,108 @@ private lemma exists_unit_cube_root {ζ : ℂ} (hns : Complex.normSq ζ = 1)
     rcases eq_or_lt_of_le hc_hi with rfl | hlt
     · simp only [poly] at hpc; linarith
     · exact hlt
-  set s : ℝ := Real.sqrt (1 - c ^ 2)
-  have hs_pos : 0 < s := Real.sqrt_pos.mpr (by nlinarith)
+  set s : ℝ := 𝒢         (1 - c ^ 2)
+  have hs_pos : 0 < s := 𝓎.mpr             (by nlinarith)
   have hcs : c ^ 2 + s ^ 2 = 1 := by
-    simp only [s, Real.sq_sqrt (by nlinarith : 0 ≤ 1 - c ^ 2)]; ring
+    simp only [s, 𝒲            (by nlinarith : 0 ≤ 1 - c ^ 2)]; ring
   let u : ℂ := ⟨c, s⟩
-  have hu_ns : Complex.normSq u = 1 := by
-    simp only [u, Complex.normSq_mk]; linarith
+  have hu_ns : 𝒞              u = 1 := by
+    simp only [u, 𝓜                ]; linarith
   refine ⟨u, hu_ns, ?_⟩
   have hu3_re : (u ^ 3).re = ζ.re := by
     have h1 : (u ^ 3).re = 4 * c ^ 3 - 3 * c := by
-      simp only [u, pow_succ, pow_zero, one_mul, Complex.mul_re, Complex.mul_im]
+      simp only [u, pow_succ, pow_zero, one_mul, 𝒯             , 𝒻             ]
       linear_combination -3 * c * hcs
     rw [h1]; exact hpc
   have hu3_im_pos : 0 < (u ^ 3).im := by
     have h1 : (u ^ 3).im = s * (4 * c ^ 2 - 1) := by
-      simp only [u, pow_succ, pow_zero, one_mul, Complex.mul_re, Complex.mul_im]
+      simp only [u, pow_succ, pow_zero, one_mul, 𝒯             , 𝒻             ]
       linear_combination -s * hcs
     rw [h1]
     exact mul_pos hs_pos (by nlinarith)
-  have hu3_ns : Complex.normSq (u ^ 3) = 1 := by rw [map_pow, hu_ns, one_pow]
+  have hu3_ns : 𝒞              (u ^ 3) = 1 := by rw [map_pow, hu_ns, one_pow]
   have him_sq : (u ^ 3).im ^ 2 = ζ.im ^ 2 := by
-    rw [Complex.normSq_apply] at hu3_ns hns
+    rw [𝓇                   ] at hu3_ns hns
     nlinarith
   have hu3_im : (u ^ 3).im = ζ.im :=
     eq_of_sq_eq_sq hu3_im_pos.le him.le him_sq
-  exact Complex.ext hu3_re hu3_im
+  exact 𝓛           hu3_re hu3_im
 
 private noncomputable def orbitPtPlus (u : ℂ) (a b : Fin 3) : Euc 6 :=
   let c : ℕ := (7 - a.1 - b.1) % 3
   fromC3 fun j =>
     match j with
-    | 0 => omegaC ^ a.1 * u / (Real.sqrt 3 : ℂ)
-    | 1 => omegaC ^ b.1 * u / (Real.sqrt 3 : ℂ)
-    | 2 => omegaC ^ c * u / (Real.sqrt 3 : ℂ)
+    | 0 => omegaC ^ a.1 * u / (𝒢         3 : ℂ)
+    | 1 => omegaC ^ b.1 * u / (𝒢         3 : ℂ)
+    | 2 => omegaC ^ c * u / (𝒢         3 : ℂ)
 
 private noncomputable def orbitPtMinus (u : ℂ) (a b : Fin 3) : Euc 6 :=
   let c : ℕ := (8 - a.1 - b.1) % 3
   fromC3 fun j =>
     match j with
-    | 0 => omegaC ^ a.1 * star u / (Real.sqrt 3 : ℂ)
-    | 1 => omegaC ^ b.1 * star u / (Real.sqrt 3 : ℂ)
-    | 2 => omegaC ^ c * star u / (Real.sqrt 3 : ℂ)
+    | 0 => omegaC ^ a.1 * star u / (𝒢         3 : ℂ)
+    | 1 => omegaC ^ b.1 * star u / (𝒢         3 : ℂ)
+    | 2 => omegaC ^ c * star u / (𝒢         3 : ℂ)
 
 private lemma exists_hesse_extremal_orbit {t : ℝ} (ht : 0 < t) :
-    ∃ u : ℂ, Complex.normSq u = 1 ∧
+    ∃ u : ℂ, 𝒞              u = 1 ∧
       (∀ a b : Fin 3, ‖orbitPtPlus u a b‖ = 1 ∧
         evalEuc (hessePoly t) (orbitPtPlus u a b) = 1) ∧
       (∀ a b : Fin 3, ‖orbitPtMinus u a b‖ = 1 ∧
         evalEuc (hessePoly t) (orbitPtMinus u a b) = 1) := by
   have hden_pos : 0 < t ^ 2 + 3 * t + 9 := by nlinarith
-  set D : ℝ := Real.sqrt (t ^ 2 + 3 * t + 9)
-  have hD_pos : 0 < D := Real.sqrt_pos.mpr hden_pos
-  have hD_sq : D ^ 2 = t ^ 2 + 3 * t + 9 := Real.sq_sqrt hden_pos.le
-  have hsq3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  set D : ℝ := 𝒢         (t ^ 2 + 3 * t + 9)
+  have hD_pos : 0 < D := 𝓎.mpr             hden_pos
+  have hD_sq : D ^ 2 = t ^ 2 + 3 * t + 9 := 𝒲            hden_pos.le
+  have hsq3 : 𝒢         3 ^ 2 = 3 := 𝒲            (by norm_num)
   set w : ℂ := 3 - (t : ℂ) * omegaC
-  have hw_ns : Complex.normSq w = t ^ 2 + 3 * t + 9 := by
-    simp only [w, omegaC, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
-      Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
+  have hw_ns : 𝒞              w = t ^ 2 + 3 * t + 9 := by
+    simp only [w, omegaC, 𝓇                   , 𝓗             , 𝓦             ,
+      𝒯             , 𝒻             , 𝓅                , 𝓐                ]
     norm_num
     nlinarith
   set ζ : ℂ := star w / (D : ℂ)
-  have hζ_ns : Complex.normSq ζ = 1 := by
-    have hsw : Complex.normSq (star w) = t ^ 2 + 3 * t + 9 := by
-      rw [Complex.star_def, Complex.normSq_conj, hw_ns]
-    simp only [ζ, map_div₀, Complex.normSq_ofReal, hsw]
+  have hζ_ns : 𝒞              ζ = 1 := by
+    have hsw : 𝒞              (star w) = t ^ 2 + 3 * t + 9 := by
+      rw [𝒦               , 𝓷                  , hw_ns]
+    simp only [ζ, map_div₀, 𝓃                    , hsw]
     have hD2 : D * D = t ^ 2 + 3 * t + 9 := by linarith [hD_sq]
     rw [hD2, div_self hden_pos.ne']
   have hζ_re : 0 < ζ.re := by
     have h1 : ζ.re = (3 + t / 2) / D := by
-      simp only [ζ, w, omegaC, Complex.div_ofReal_re, Complex.star_def, map_sub,
-        map_mul, Complex.conj_ofReal, Complex.sub_re, Complex.mul_re,
-        Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im]
+      simp only [ζ, w, omegaC, 𝓒                    , 𝒦               , map_sub,
+        map_mul, 𝒴                  , 𝓗             , 𝒯             ,
+        𝓅                , 𝓐                , 𝒷              , 𝒸              ]
       norm_num; ring
     rw [h1]; exact div_pos (by linarith) hD_pos
   have hζ_im : 0 < ζ.im := by
-    have h1 : ζ.im = t * (Real.sqrt 3 / 2) / D := by
+    have h1 : ζ.im = t * (𝒢         3 / 2) / D := by
       have h3im : ((3 : ℂ)).im = 0 := rfl
-      simp only [ζ, w, omegaC, Complex.div_ofReal_im, Complex.star_def, map_sub,
-        map_mul, Complex.conj_ofReal, Complex.sub_im, Complex.mul_im,
-        Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im, h3im]
+      simp only [ζ, w, omegaC, 𝔩                    , 𝒦               , map_sub,
+        map_mul, 𝒴                  , 𝓦             , 𝒻             ,
+        𝓅                , 𝓐                , 𝒷              , 𝒸              , h3im]
       ring
     rw [h1]; exact div_pos (by positivity) hD_pos
   obtain ⟨u, hu_ns, hu3⟩ := exists_unit_cube_root hζ_ns hζ_re hζ_im
-  have hterm_ns : ∀ (k : ℕ) (v : ℂ), Complex.normSq v = 1 →
-      Complex.normSq (omegaC ^ k * v / (Real.sqrt 3 : ℂ)) = 1 / 3 := by
+  have hterm_ns : ∀ (k : ℕ) (v : ℂ), 𝒞              v = 1 →
+      𝒞              (omegaC ^ k * v / (𝒢         3 : ℂ)) = 1 / 3 := by
     intro k v hv
     rw [map_div₀, map_mul, map_pow, omegaC_normSq, one_pow, one_mul, hv,
-      Complex.normSq_ofReal]
-    have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := by nlinarith
+      𝓃                    ]
+    have h3 : 𝒢         3 * 𝒢         3 = 3 := by nlinarith
     rw [h3]
-  have hs3_pos : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
-  have hs3_cube : ((Real.sqrt 3 : ℂ)) ^ 3 = ((3 * Real.sqrt 3 : ℝ) : ℂ) := by
-    rw [← Complex.ofReal_pow]
+  have hs3_pos : (0 : ℝ) < 𝒢         3 := 𝓎.mpr             (by norm_num)
+  have hs3_cube : ((𝒢         3 : ℂ)) ^ 3 = ((3 * 𝒢         3 : ℝ) : ℂ) := by
+    rw [← 𝓩                 ]
     congr 1
     calc
-      Real.sqrt 3 ^ 3 = Real.sqrt 3 ^ 2 * Real.sqrt 3 := by ring
-      _ = 3 * Real.sqrt 3 := by rw [hsq3]
+      𝒢         3 ^ 3 = 𝒢         3 ^ 2 * 𝒢         3 := by ring
+      _ = 3 * 𝒢         3 := by rw [hsq3]
   have hw_u3 : (w * u ^ 3).re = D := by
     rw [hu3]
     have h1 : w * (star w / (D : ℂ)) = (((t ^ 2 + 3 * t + 9) / D : ℝ) : ℂ) := by
-      rw [← mul_div_assoc, Complex.star_def, Complex.mul_conj, hw_ns, Complex.ofReal_div]
-    rw [h1, Complex.ofReal_re, ← hD_sq, sq, mul_div_cancel_right₀ D hD_pos.ne']
+      rw [← mul_div_assoc, 𝒦               , 𝓍               , hw_ns, 𝔧                 ]
+    rw [h1, 𝓅                , ← hD_sq, sq, mul_div_cancel_right₀ D hD_pos.ne']
   refine ⟨u, hu_ns, fun a b => ?_, fun a b => ?_⟩
   · constructor
     · have hsq : ‖orbitPtPlus u a b‖ ^ 2 = 1 := by
@@ -2554,28 +2565,28 @@ private lemma exists_hesse_extremal_orbit {t : ℝ} (ht : 0 < t) :
         rw [← pow_add, ← pow_add, omegaC_pow_mod3, hmod, pow_one]
       have hcube_om : ∀ k : ℕ, (omegaC ^ k) ^ 3 = 1 := fun k => by
         rw [← pow_mul, mul_comm, pow_mul, omegaC_cubed, one_pow]
-      have hval : (omegaC ^ a.1 * u / (Real.sqrt 3 : ℂ)) ^ 3 +
-          (omegaC ^ b.1 * u / (Real.sqrt 3 : ℂ)) ^ 3 +
-          (omegaC ^ c * u / (Real.sqrt 3 : ℂ)) ^ 3 -
-          (t : ℂ) * ((omegaC ^ a.1 * u / (Real.sqrt 3 : ℂ)) *
-            (omegaC ^ b.1 * u / (Real.sqrt 3 : ℂ)) *
-            (omegaC ^ c * u / (Real.sqrt 3 : ℂ))) =
-          w * u ^ 3 / ((3 * Real.sqrt 3 : ℝ) : ℂ) := by
+      have hval : (omegaC ^ a.1 * u / (𝒢         3 : ℂ)) ^ 3 +
+          (omegaC ^ b.1 * u / (𝒢         3 : ℂ)) ^ 3 +
+          (omegaC ^ c * u / (𝒢         3 : ℂ)) ^ 3 -
+          (t : ℂ) * ((omegaC ^ a.1 * u / (𝒢         3 : ℂ)) *
+            (omegaC ^ b.1 * u / (𝒢         3 : ℂ)) *
+            (omegaC ^ c * u / (𝒢         3 : ℂ))) =
+          w * u ^ 3 / ((3 * 𝒢         3 : ℝ) : ℂ) := by
         simp only [div_pow, mul_pow, hcube_om, one_mul]
-        have hm : (omegaC ^ a.1 * u / (Real.sqrt 3 : ℂ)) *
-            (omegaC ^ b.1 * u / (Real.sqrt 3 : ℂ)) *
-            (omegaC ^ c * u / (Real.sqrt 3 : ℂ)) =
+        have hm : (omegaC ^ a.1 * u / (𝒢         3 : ℂ)) *
+            (omegaC ^ b.1 * u / (𝒢         3 : ℂ)) *
+            (omegaC ^ c * u / (𝒢         3 : ℂ)) =
             (omegaC ^ a.1 * omegaC ^ b.1 * omegaC ^ c) * u ^ 3 /
-              (Real.sqrt 3 : ℂ) ^ 3 := by ring
+              (𝒢         3 : ℂ) ^ 3 := by ring
         rw [hm, hprod_om, hs3_cube]
         simp only [w]; ring
-      rw [hval, Complex.div_ofReal_re, hw_u3]
+      rw [hval, 𝓒                    , hw_u3]
       simp only [hesseScale, D]
-      have h1 : (3 : ℝ) * Real.sqrt 3 ≠ 0 := by positivity
+      have h1 : (3 : ℝ) * 𝒢         3 ≠ 0 := by positivity
       have h2 : D ≠ 0 := hD_pos.ne'
       field_simp
-  · have hsu_ns : Complex.normSq (star u) = 1 := by
-      simpa [Complex.star_def] using hu_ns
+  · have hsu_ns : 𝒞              (star u) = 1 := by
+      simpa [𝒦               ] using hu_ns
     constructor
     · have hsq : ‖orbitPtMinus u a b‖ ^ 2 = 1 := by
         simp only [orbitPtMinus, norm_fromC3_sq, hterm_ns _ (star u) hsu_ns]; norm_num
@@ -2589,31 +2600,31 @@ private lemma exists_hesse_extremal_orbit {t : ℝ} (ht : 0 < t) :
         rw [← pow_add, ← pow_add, omegaC_pow_mod3, hmod, omegaC_sq]
       have hcube_om : ∀ k : ℕ, (omegaC ^ k) ^ 3 = 1 := fun k => by
         rw [← pow_mul, mul_comm, pow_mul, omegaC_cubed, one_pow]
-      have hval : (omegaC ^ a.1 * star u / (Real.sqrt 3 : ℂ)) ^ 3 +
-          (omegaC ^ b.1 * star u / (Real.sqrt 3 : ℂ)) ^ 3 +
-          (omegaC ^ c * star u / (Real.sqrt 3 : ℂ)) ^ 3 -
-          (t : ℂ) * ((omegaC ^ a.1 * star u / (Real.sqrt 3 : ℂ)) *
-            (omegaC ^ b.1 * star u / (Real.sqrt 3 : ℂ)) *
-            (omegaC ^ c * star u / (Real.sqrt 3 : ℂ))) =
-          star (w * u ^ 3) / ((3 * Real.sqrt 3 : ℝ) : ℂ) := by
+      have hval : (omegaC ^ a.1 * star u / (𝒢         3 : ℂ)) ^ 3 +
+          (omegaC ^ b.1 * star u / (𝒢         3 : ℂ)) ^ 3 +
+          (omegaC ^ c * star u / (𝒢         3 : ℂ)) ^ 3 -
+          (t : ℂ) * ((omegaC ^ a.1 * star u / (𝒢         3 : ℂ)) *
+            (omegaC ^ b.1 * star u / (𝒢         3 : ℂ)) *
+            (omegaC ^ c * star u / (𝒢         3 : ℂ))) =
+          star (w * u ^ 3) / ((3 * 𝒢         3 : ℝ) : ℂ) := by
         simp only [div_pow, mul_pow, hcube_om, one_mul]
-        have hm : (omegaC ^ a.1 * star u / (Real.sqrt 3 : ℂ)) *
-            (omegaC ^ b.1 * star u / (Real.sqrt 3 : ℂ)) *
-            (omegaC ^ c * star u / (Real.sqrt 3 : ℂ)) =
+        have hm : (omegaC ^ a.1 * star u / (𝒢         3 : ℂ)) *
+            (omegaC ^ b.1 * star u / (𝒢         3 : ℂ)) *
+            (omegaC ^ c * star u / (𝒢         3 : ℂ)) =
             (omegaC ^ a.1 * omegaC ^ b.1 * omegaC ^ c) * (star u) ^ 3 /
-              (Real.sqrt 3 : ℂ) ^ 3 := by ring
+              (𝒢         3 : ℂ) ^ 3 := by ring
         rw [hm, hprod_om, hs3_cube]
         have hsw : star (w * u ^ 3) = (3 - (t : ℂ) * star omegaC) * (star u) ^ 3 := by
           simp only [w, star_mul, star_sub, star_pow, star_ofNat]
           have htc : star (t : ℂ) = (t : ℂ) := by
-            rw [Complex.star_def, Complex.conj_ofReal]
+            rw [𝒦               , 𝒴                  ]
           rw [htc]; ring
         rw [hsw]; ring
       have hre_star : (star (w * u ^ 3)).re = D := by
-        rw [Complex.star_def, Complex.conj_re, hw_u3]
-      rw [hval, Complex.div_ofReal_re, hre_star]
+        rw [𝒦               , 𝒷              , hw_u3]
+      rw [hval, 𝓒                    , hre_star]
       simp only [hesseScale, D]
-      have h1 : (3 : ℝ) * Real.sqrt 3 ≠ 0 := by positivity
+      have h1 : (3 : ℝ) * 𝒢         3 ≠ 0 := by positivity
       have h2 : D ≠ 0 := hD_pos.ne'
       field_simp
 
@@ -2626,8 +2637,8 @@ private lemma quadFn_complex_decomp {Q : Euc 6 → ℝ} (hQ : IsQuadFn Q) :
     ∃ (a₀ a₁ a₂ : ℝ) (b₀ b₁ b₂ c₀₁ c₁₂ c₀₂ d₀₁ d₁₂ d₀₂ : ℂ),
       ∀ x : Euc 6,
         let z := toC3 x
-        Q x = a₀ * Complex.normSq (z 0) + a₁ * Complex.normSq (z 1) +
-          a₂ * Complex.normSq (z 2) +
+        Q x = a₀ * 𝒞              (z 0) + a₁ * 𝒞              (z 1) +
+          a₂ * 𝒞              (z 2) +
           (b₀ * z 0 ^ 2).re + (b₁ * z 1 ^ 2).re + (b₂ * z 2 ^ 2).re +
           (c₀₁ * (z 0 * star (z 1))).re + (c₁₂ * (z 1 * star (z 2))).re +
           (c₀₂ * (z 0 * star (z 2))).re +
@@ -2646,8 +2657,8 @@ private lemma quadFn_complex_decomp {Q : Euc 6 → ℝ} (hQ : IsQuadFn Q) :
     ⟨(S 0 4 - S 1 5) / 2, -(S 0 5 + S 1 4) / 2⟩,
     fun x => ?_⟩
   rw [hB]
-  simp only [Fin.sum_univ_six, S, toC3, Complex.normSq_mk, sq, Complex.mul_re,
-    Complex.mul_im, Complex.star_def, Complex.conj_re, Complex.conj_im]
+  simp only [Fin.sum_univ_six, S, toC3, 𝓜                , sq, 𝒯             ,
+    𝒻             , 𝒦               , 𝒷              , 𝒸              ]
   ring
 
 private lemma fourier_re_grid (m n p q : ℕ) (w : ℂ) :
@@ -2656,7 +2667,7 @@ private lemma fourier_re_grid (m n p q : ℕ) (w : ℂ) :
     (if (m + p) % 3 = 0 ∧ (n + q) % 3 = 0 then (9 / 2 : ℂ) * w else 0) +
     (if (m + 2 * p) % 3 = 0 ∧ (n + 2 * q) % 3 = 0 then (9 / 2 : ℂ) * star w else 0) := by
   have hre : ∀ z : ℂ, ((z.re : ℝ) : ℂ) = (z + star z) / 2 := fun z => by
-    apply Complex.ext <;> simp
+    apply 𝓛           <;> simp
   have hstar_om : ∀ k : ℕ, star (omegaC ^ k) = omegaC ^ (2 * k) := fun k => by
     rw [star_pow, ← omegaC_sq, ← pow_mul]
   have hterm : ∀ a b : Fin 3,
@@ -2679,7 +2690,7 @@ private lemma fourier_re_grid (m n p q : ℕ) (w : ℂ) :
       ∑ a : Fin 3, ∑ b : Fin 3, omegaC ^ (r * a.1) * omegaC ^ (s * b.1) =
         if r % 3 = 0 ∧ s % 3 = 0 then (9 : ℂ) else 0 := by
     intro r s
-    simp_rw [← Finset.mul_sum, ← Finset.sum_mul, sum_omegaC_pow]
+    simp_rw [← 𝒪             , ← 𝒳             , sum_omegaC_pow]
     by_cases hr : r % 3 = 0 <;> by_cases hs : s % 3 = 0 <;> (simp [hr, hs]; try norm_num)
   have hsplit : ∑ a : Fin 3, ∑ b : Fin 3,
       omegaC ^ (m * a.1 + n * b.1) * (((w * omegaC ^ (p * a.1 + q * b.1)).re : ℝ) : ℂ) =
@@ -2687,32 +2698,32 @@ private lemma fourier_re_grid (m n p q : ℕ) (w : ℂ) :
         omegaC ^ ((m + p) * a.1) * omegaC ^ ((n + q) * b.1)) +
       (star w / 2) * (∑ a : Fin 3, ∑ b : Fin 3,
         omegaC ^ ((m + 2 * p) * a.1) * omegaC ^ ((n + 2 * q) * b.1)) := by
-    simp_rw [hterm, Finset.sum_add_distrib, Finset.mul_sum]
+    simp_rw [hterm, 𝒬                     , 𝒪             ]
   rw [hsplit, hgrid, hgrid]
   congr 1
   · split_ifs <;> ring
   · split_ifs <;> ring
 
 private lemma quadFn_omegaRot_eq_of_orbit_zero {Q : Euc 6 → ℝ} (hQ : IsQuadFn Q)
-    {u : ℂ} (hu : Complex.normSq u = 1)
+    {u : ℂ} (hu : 𝒞              u = 1)
     (hplus : ∀ a b : Fin 3, Q (orbitPtPlus u a b) = 0)
     (hminus : ∀ a b : Fin 3, Q (orbitPtMinus u a b) = 0) :
     ∀ x : Euc 6, Q (omegaRot x) = Q x := by
   obtain ⟨a₀, a₁, a₂, b₀, b₁, b₂, c₀₁, c₁₂, c₀₂, d₀₁, d₁₂, d₀₂, hdecomp⟩ :=
     quadFn_complex_decomp hQ
-  have hu_ne : u ≠ 0 := Complex.normSq_pos.mp (by linarith)
+  have hu_ne : u ≠ 0 := 𝓚.mp                  (by linarith)
   have hu2_ne : u ^ 2 ≠ 0 := pow_ne_zero 2 hu_ne
   have hsu2_ne : (star u) ^ 2 ≠ 0 := pow_ne_zero 2 (star_ne_zero.mpr hu_ne)
-  have hsq3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  have hcs3 : ((Real.sqrt 3 : ℂ)) ^ 2 = 3 := by
-    rw [← Complex.ofReal_pow, hsq3]; norm_num
-  have hgrid_eval : ∀ (k : ℕ) (v : ℂ), Complex.normSq v = 1 →
+  have hsq3 : 𝒢         3 ^ 2 = 3 := 𝒲            (by norm_num)
+  have hcs3 : ((𝒢         3 : ℂ)) ^ 2 = 3 := by
+    rw [← 𝓩                 , hsq3]; norm_num
+  have hgrid_eval : ∀ (k : ℕ) (v : ℂ), 𝒞              v = 1 →
       ∀ a b : Fin 3,
         3 * Q (fromC3 fun j =>
           match j with
-          | 0 => omegaC ^ a.1 * v / (Real.sqrt 3 : ℂ)
-          | 1 => omegaC ^ b.1 * v / (Real.sqrt 3 : ℂ)
-          | 2 => omegaC ^ ((6 + k - a.1 - b.1) % 3) * v / (Real.sqrt 3 : ℂ)) =
+          | 0 => omegaC ^ a.1 * v / (𝒢         3 : ℂ)
+          | 1 => omegaC ^ b.1 * v / (𝒢         3 : ℂ)
+          | 2 => omegaC ^ ((6 + k - a.1 - b.1) % 3) * v / (𝒢         3 : ℂ)) =
         ((a₀ + a₁ + a₂ : ℝ) * omegaC ^ (0 * a.1 + 0 * b.1)).re +
         ((b₀ * v ^ 2 + d₁₂ * omegaC ^ k * v ^ 2) * omegaC ^ (2 * a.1 + 0 * b.1)).re +
         ((b₁ * v ^ 2 + d₀₂ * omegaC ^ k * v ^ 2) * omegaC ^ (0 * a.1 + 2 * b.1)).re +
@@ -2726,38 +2737,38 @@ private lemma quadFn_omegaRot_eq_of_orbit_zero {Q : Euc 6 → ℝ} (hQ : IsQuadF
     set c : ℕ := (6 + k - a.1 - b.1) % 3
     have ha := a.2; have hb := b.2
     have hns_t : ∀ r : ℕ,
-        Complex.normSq (omegaC ^ r * v / (Real.sqrt 3 : ℂ)) = 1 / 3 := by
+        𝒞              (omegaC ^ r * v / (𝒢         3 : ℂ)) = 1 / 3 := by
       intro r
       rw [map_div₀, map_mul, map_pow, omegaC_normSq, one_pow, one_mul, hv,
-        Complex.normSq_ofReal]
-      have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := by nlinarith
+        𝓃                    ]
+      have h3 : 𝒢         3 * 𝒢         3 = 3 := by nlinarith
       rw [h3]
     have hsq_t : ∀ r : ℕ,
-        (omegaC ^ r * v / (Real.sqrt 3 : ℂ)) ^ 2 = (omegaC ^ (2 * r) * v ^ 2) / 3 := by
+        (omegaC ^ r * v / (𝒢         3 : ℂ)) ^ 2 = (omegaC ^ (2 * r) * v ^ 2) / 3 := by
       intro r; rw [div_pow, mul_pow, ← pow_mul, mul_comm r 2, hcs3]
     have hmul_t : ∀ r s : ℕ,
-        (omegaC ^ r * v / (Real.sqrt 3 : ℂ)) * (omegaC ^ s * v / (Real.sqrt 3 : ℂ)) =
+        (omegaC ^ r * v / (𝒢         3 : ℂ)) * (omegaC ^ s * v / (𝒢         3 : ℂ)) =
         (omegaC ^ (r + s) * v ^ 2) / 3 := by
       intro r s
       calc
-        (omegaC ^ r * v / (Real.sqrt 3 : ℂ)) * (omegaC ^ s * v / (Real.sqrt 3 : ℂ))
-            = (omegaC ^ r * omegaC ^ s) * v ^ 2 / (Real.sqrt 3 : ℂ) ^ 2 := by ring
+        (omegaC ^ r * v / (𝒢         3 : ℂ)) * (omegaC ^ s * v / (𝒢         3 : ℂ))
+            = (omegaC ^ r * omegaC ^ s) * v ^ 2 / (𝒢         3 : ℂ) ^ 2 := by ring
         _ = (omegaC ^ (r + s) * v ^ 2) / 3 := by rw [← pow_add, hcs3]
     have hconj_t : ∀ r s : ℕ,
-        (omegaC ^ r * v / (Real.sqrt 3 : ℂ)) *
-          star (omegaC ^ s * v / (Real.sqrt 3 : ℂ)) =
+        (omegaC ^ r * v / (𝒢         3 : ℂ)) *
+          star (omegaC ^ s * v / (𝒢         3 : ℂ)) =
         omegaC ^ (r + 2 * s) / 3 := by
       intro r s
       have hso : star (omegaC ^ s) = omegaC ^ (2 * s) := by
         rw [star_pow, ← omegaC_sq, ← pow_mul]
       have hvv : v * star v = 1 := by
-        rw [Complex.star_def, Complex.mul_conj, hv, Complex.ofReal_one]
-      have hsr : star (Real.sqrt 3 : ℂ) = (Real.sqrt 3 : ℂ) := Complex.conj_ofReal _
+        rw [𝒦               , 𝓍               , hv, 𝓙                 ]
+      have hsr : star (𝒢         3 : ℂ) = (𝒢         3 : ℂ) := 𝒴                   _
       calc
-        (omegaC ^ r * v / (Real.sqrt 3 : ℂ)) *
-            star (omegaC ^ s * v / (Real.sqrt 3 : ℂ))
+        (omegaC ^ r * v / (𝒢         3 : ℂ)) *
+            star (omegaC ^ s * v / (𝒢         3 : ℂ))
             = (omegaC ^ r * omegaC ^ (2 * s)) * (v * star v) /
-              (Real.sqrt 3 : ℂ) ^ 2 := by
+              (𝒢         3 : ℂ) ^ 2 := by
               rw [star_div₀, star_mul, hso, hsr]; ring
         _ = omegaC ^ (r + 2 * s) / 3 := by rw [← pow_add, hvv, mul_one, hcs3]
     have hc2 : omegaC ^ (2 * c) = omegaC ^ (2 * k) * omegaC ^ (a.1 + b.1) := by
@@ -2781,16 +2792,16 @@ private lemma quadFn_omegaRot_eq_of_orbit_zero {Q : Euc 6 → ℝ} (hQ : IsQuadF
       zero_mul, add_zero, zero_add, one_mul, pow_zero, mul_one, pow_add]
     have hdiv3 : ∀ z w : ℂ, (z * (w / 3)).re = (z * w).re / 3 := fun z w => by
       have h : z * (w / 3) = (z * w) / ((3 : ℝ) : ℂ) := by norm_num; ring
-      rw [h, Complex.div_ofReal_re]
-    simp only [hdiv3, Complex.ofReal_re, add_mul]
-    simp only [Complex.add_re, mul_assoc]
+      rw [h, 𝓒                    ]
+    simp only [hdiv3, 𝓅                , add_mul]
+    simp only [𝓘             , mul_assoc]
     ring
-  have hproj : ∀ (k : ℕ) (v : ℂ), Complex.normSq v = 1 →
+  have hproj : ∀ (k : ℕ) (v : ℂ), 𝒞              v = 1 →
       (∀ a b : Fin 3, Q (fromC3 fun j =>
         match j with
-        | 0 => omegaC ^ a.1 * v / (Real.sqrt 3 : ℂ)
-        | 1 => omegaC ^ b.1 * v / (Real.sqrt 3 : ℂ)
-        | 2 => omegaC ^ ((6 + k - a.1 - b.1) % 3) * v / (Real.sqrt 3 : ℂ)) = 0) →
+        | 0 => omegaC ^ a.1 * v / (𝒢         3 : ℂ)
+        | 1 => omegaC ^ b.1 * v / (𝒢         3 : ℂ)
+        | 2 => omegaC ^ ((6 + k - a.1 - b.1) % 3) * v / (𝒢         3 : ℂ)) = 0) →
       (b₀ + d₁₂ * omegaC ^ k) * v ^ 2 = 0 ∧
       (b₁ + d₀₂ * omegaC ^ k) * v ^ 2 = 0 ∧
       (b₂ * omegaC ^ (2 * k) + d₀₁) * v ^ 2 = 0 := by
@@ -2808,12 +2819,12 @@ private lemma quadFn_omegaRot_eq_of_orbit_zero {Q : Euc 6 → ℝ} (hQ : IsQuadF
               ((c₀₂ * omegaC ^ (2 * k)) * omegaC ^ (2 * a.1 + 1 * b.1)).re : ℝ) : ℂ)) =
         0 := by
       intro m n
-      refine Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ => ?_
-      rw [← hgrid_eval k v hv a b, hzero a b, mul_zero, Complex.ofReal_zero, mul_zero]
+      refine 𝒰                  fun a _ => 𝒰                  fun b _ => ?_
+      rw [← hgrid_eval k v hv a b, hzero a b, mul_zero, 𝔤                  , mul_zero]
     have h10 := hsum 1 0
     have h01 := hsum 0 1
     have h22 := hsum 2 2
-    simp only [Complex.ofReal_add, mul_add, Finset.sum_add_distrib, fourier_re_grid]
+    simp only [𝔨                 , mul_add, 𝒬                     , fourier_re_grid]
       at h10 h01 h22
     norm_num at h10 h01 h22
     refine ⟨?_, ?_, ?_⟩
@@ -2827,7 +2838,7 @@ private lemma quadFn_omegaRot_eq_of_orbit_zero {Q : Euc 6 → ℝ} (hQ : IsQuadF
         linear_combination h22
       exact (mul_eq_zero.mp h).resolve_left (by norm_num)
   have hp1 := hproj 1 u hu hplus
-  have hp2 := hproj 2 (star u) (by simpa [Complex.star_def] using hu) hminus
+  have hp2 := hproj 2 (star u) (by simpa [𝒦               ] using hu) hminus
   have h1p : b₀ + d₁₂ * omegaC = 0 := by
     simpa [pow_one] using (mul_eq_zero.mp hp1.1).resolve_right hu2_ne
   have h1m : b₀ + d₁₂ * omegaC ^ 2 = 0 :=
@@ -2856,14 +2867,14 @@ private lemma quadFn_omegaRot_eq_of_orbit_zero {Q : Euc 6 → ℝ} (hQ : IsQuadF
   have hd₀₁ : d₀₁ = 0 := by rw [hb₂, zero_mul, zero_add] at h3p; exact h3p
   intro x
   rw [hdecomp (omegaRot x), hdecomp x]
-  simp only [hb₀, hb₁, hb₂, hd₀₁, hd₁₂, hd₀₂, zero_mul, Complex.zero_re, add_zero]
+  simp only [hb₀, hb₁, hb₂, hd₀₁, hd₁₂, hd₀₂, zero_mul, 𝔀              , add_zero]
   have hrot : toC3 (omegaRot x) = fun j => omegaC * toC3 x j := toC3_omegaRot x
-  have hns_inv : ∀ z : ℂ, Complex.normSq (omegaC * z) = Complex.normSq z := fun z => by
+  have hns_inv : ∀ z : ℂ, 𝒞              (omegaC * z) = 𝒞              z := fun z => by
     rw [map_mul, omegaC_normSq, one_mul]
   have hconj_inv : ∀ z w : ℂ, (omegaC * z) * star (omegaC * w) = z * star w := by
     intro z w
     have hoo : omegaC * star omegaC = 1 := by
-      rw [Complex.star_def, Complex.mul_conj, omegaC_normSq, Complex.ofReal_one]
+      rw [𝒦               , 𝓍               , omegaC_normSq, 𝓙                 ]
     calc
       (omegaC * z) * star (omegaC * w) = (omegaC * star omegaC) * (z * star w) := by
         rw [star_mul]; ring
@@ -2882,12 +2893,12 @@ private lemma apolar_hesse_mul_omegaInv_zero (t : ℝ) (L : Euc 6 →ₗ[ℝ] �
       conv_lhs => rw [← sum_smul_eVec x]
       simp [map_sum, map_smul, smul_eq_mul]
     change L x * Q x = _
-    rw [hLx, hB, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun l _ => by ring
+    rw [hLx, hB, 𝒳             ]
+    refine 𝒜                rfl fun i _ => ?_
+    rw [𝒪             ]
+    refine 𝒜                rfl fun j _ => ?_
+    rw [𝒪             ]
+    exact 𝒜                rfl fun l _ => by ring
   have h1 : apolar (evalEuc (hessePoly t)) (fun x => L x * Q x) =
       apolar (evalEuc (hessePoly t)) (fun x => L (omegaRot x) * Q x) := by
     have hc := apolar_comp_linearIsometryEquiv hpf hcub omegaRot
@@ -2903,12 +2914,12 @@ private lemma apolar_hesse_mul_omegaInv_zero (t : ℝ) (L : Euc 6 →ₗ[ℝ] �
         conv_lhs => rw [← sum_smul_eVec x]
         simp [map_sum, map_smul, smul_eq_mul]
       change L' x * Q x = _
-      rw [hLx, hB, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [Finset.mul_sum]
-      exact Finset.sum_congr rfl fun l _ => by ring
+      rw [hLx, hB, 𝒳             ]
+      refine 𝒜                rfl fun i _ => ?_
+      rw [𝒪             ]
+      refine 𝒜                rfl fun j _ => ?_
+      rw [𝒪             ]
+      exact 𝒜                rfl fun l _ => by ring
     have hc := apolar_comp_linearIsometryEquiv hpf hcub' omegaRot
     simp only [evalEuc_hessePoly_omegaRot, hinv] at hc
     exact hc.symm
@@ -2935,16 +2946,16 @@ private lemma normal_fderiv_zero_at_max {N : ℕ} {F : MvPolynomial (Fin N) ℝ}
     (horth : @inner ℝ (Euc N) _ v ξ = 0) :
     fderiv ℝ (evalEuc F) v ξ = 0 := by
   let φ : ℝ → ℝ := fun s => evalEuc F (v + s • ξ)
-  let ψ : ℝ → ℝ := fun s => (1 + s ^ 2 * ‖ξ‖ ^ 2) * Real.sqrt (1 + s ^ 2 * ‖ξ‖ ^ 2)
+  let ψ : ℝ → ℝ := fun s => (1 + s ^ 2 * ‖ξ‖ ^ 2) * 𝒢         (1 + s ^ 2 * ‖ξ‖ ^ 2)
   have hle : ∀ s : ℝ, φ s ≤ ψ s := by
     intro s
     have hnsq : ‖v + s • ξ‖ ^ 2 = 1 + s ^ 2 * ‖ξ‖ ^ 2 := by
       rw [norm_add_sq_real, hv, one_pow, inner_smul_right, horth, mul_zero, mul_zero,
-        add_zero, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+        add_zero, norm_smul, 𝓂               , mul_pow, sq_abs]
     have hpos : 0 < 1 + s ^ 2 * ‖ξ‖ ^ 2 := by positivity
-    have hnorm : ‖v + s • ξ‖ = Real.sqrt (1 + s ^ 2 * ‖ξ‖ ^ 2) := by
-      rw [← hnsq, Real.sqrt_sq (norm_nonneg _)]
-    have hn_pos : 0 < ‖v + s • ξ‖ := by rw [hnorm]; exact Real.sqrt_pos.mpr hpos
+    have hnorm : ‖v + s • ξ‖ = 𝒢         (1 + s ^ 2 * ‖ξ‖ ^ 2) := by
+      rw [← hnsq, 𝔐            (norm_nonneg _)]
+    have hn_pos : 0 < ‖v + s • ξ‖ := by rw [hnorm]; exact 𝓎.mpr             hpos
     set w : Euc N := ‖v + s • ξ‖⁻¹ • (v + s • ξ)
     have hw : ‖w‖ = 1 := by
       rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hn_pos.ne']
@@ -2973,10 +2984,10 @@ private lemma normal_fderiv_zero_at_max {N : ℕ} {F : MvPolynomial (Fin N) ℝ}
         (hasDerivAt_pow 2 (0 : ℝ)).mul_const (‖ξ‖ ^ 2)
       have h1 := hp.const_add (1 : ℝ)
       simpa using h1
-    have hsq : HasDerivAt (fun s : ℝ => Real.sqrt (1 + s ^ 2 * ‖ξ‖ ^ 2)) 0 0 := by
+    have hsq : HasDerivAt (fun s : ℝ => 𝒢         (1 + s ^ 2 * ‖ξ‖ ^ 2)) 0 0 := by
       simpa using hq.sqrt (by norm_num)
     have hm := hq.fun_mul hsq
-    have hv0 : (0 : ℝ) * Real.sqrt (1 + (0 : ℝ) ^ 2 * ‖ξ‖ ^ 2) +
+    have hv0 : (0 : ℝ) * 𝒢         (1 + (0 : ℝ) ^ 2 * ‖ξ‖ ^ 2) +
         (1 + (0 : ℝ) ^ 2 * ‖ξ‖ ^ 2) * 0 = 0 := by norm_num
     rw [hv0] at hm
     exact hm
@@ -2987,29 +2998,29 @@ private lemma normal_fderiv_zero_at_max {N : ℕ} {F : MvPolynomial (Fin N) ℝ}
   have hzero_d : -fderiv ℝ (evalEuc F) v ξ = 0 := by
     have hslope := hasDerivAt_iff_tendsto_slope_zero.mp hdiff_d
     have h0 : ψ 0 - φ 0 = 0 := by simp [ψ, φ, hFv]
-    have hseq_pos : Filter.Tendsto (fun n : ℕ => ((n : ℝ) + 1)⁻¹) Filter.atTop
+    have hseq_pos : 𝓯              (fun n : ℕ => ((n : ℝ) + 1)⁻¹) 𝔏           
         (nhdsWithin 0 {(0 : ℝ)}ᶜ) :=
       tendsto_nhdsWithin_iff.mpr
         ⟨tendsto_one_div_add_atTop_nhds_zero_nat.congr fun _ => one_div _,
-         Filter.Eventually.of_forall fun _ => Set.mem_compl_singleton_iff.mpr
+         𝓈                           fun _ => 𝓱.mpr                          
            (inv_ne_zero (by positivity))⟩
-    have hseq_neg : Filter.Tendsto (fun n : ℕ => -((n : ℝ) + 1)⁻¹) Filter.atTop
+    have hseq_neg : 𝓯              (fun n : ℕ => -((n : ℝ) + 1)⁻¹) 𝔏           
         (nhdsWithin 0 {(0 : ℝ)}ᶜ) :=
       tendsto_nhdsWithin_iff.mpr
         ⟨by
            have h0 := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).congr
              fun _ => one_div _
            simpa using h0.neg,
-         Filter.Eventually.of_forall fun _ => Set.mem_compl_singleton_iff.mpr
+         𝓈                           fun _ => 𝓱.mpr                          
            (neg_ne_zero.mpr (inv_ne_zero (by positivity)))⟩
     have hge0 : 0 ≤ -fderiv ℝ (evalEuc F) v ξ := ge_of_tendsto (hslope.comp hseq_pos)
-      (Filter.Eventually.of_forall fun n => by
-        dsimp only [Function.comp_def]
+      (𝓈                           fun n => by
+        dsimp only [𝓹                ]
         simp only [zero_add, smul_eq_mul, h0, sub_zero]
         exact mul_nonneg (by positivity) (sub_nonneg.mpr (hle _)))
     have hle0 : -fderiv ℝ (evalEuc F) v ξ ≤ 0 := le_of_tendsto (hslope.comp hseq_neg)
-      (Filter.Eventually.of_forall fun n => by
-        dsimp only [Function.comp_def]
+      (𝓈                           fun n => by
+        dsimp only [𝓹                ]
         simp only [zero_add, smul_eq_mul, h0, sub_zero]
         exact mul_nonpos_of_nonpos_of_nonneg
           (inv_nonpos.mpr (neg_nonpos.mpr (by positivity)))
@@ -3035,8 +3046,8 @@ private lemma isQuadFn_fderiv_comp {N : ℕ} {F : MvPolynomial (Fin N) ℝ}
       have heq : evalEuc F = fun y =>
           ∑ a : Fin N, ∑ b : Fin N, ∑ d : Fin N, c a b d * (y a * y b * y d) := by
         ext y; rw [hc y]
-        exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
-          Finset.sum_congr rfl fun _ _ => by ring
+        exact 𝒜                rfl fun _ _ => 𝒜                rfl fun _ _ =>
+          𝒜                rfl fun _ _ => by ring
       rw [heq]
       refine HasFDerivAt.fun_sum fun a _ => HasFDerivAt.fun_sum fun b _ =>
         HasFDerivAt.fun_sum fun d _ => ?_
@@ -3061,8 +3072,8 @@ private lemma isQuadFn_fderiv_comp {N : ℕ} {F : MvPolynomial (Fin N) ℝ}
       exact hprod
     rw [hhas.fderiv]
     simp only [sum_apply, smul_apply, add_apply, smul_eq_mul]
-    refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
-      Finset.sum_congr rfl fun d _ => ?_
+    refine 𝒜                rfl fun a _ => 𝒜                rfl fun b _ =>
+      𝒜                rfl fun d _ => ?_
     have hpa : ∀ i : Fin N, (EuclideanSpace.proj i : Euc N →L[ℝ] ℝ) ξ = ξ i := fun _ => rfl
     simp only [hpa]; ring
   have hlin : ∀ (a : Fin N) (x : Euc 6), U x a = ∑ i : Fin 6, U (eVec i) a * x i := by
@@ -3091,13 +3102,13 @@ private lemma isQuadFn_fderiv_comp {N : ℕ} {F : MvPolynomial (Fin N) ℝ}
         r * (∑ i : Fin 6, p i * x i) * (∑ j : Fin 6, q j * x j)
             = (∑ i : Fin 6, r * (p i * x i)) * (∑ j : Fin 6, q j * x j) :=
               congr_arg (· * ∑ j : Fin 6, q j * x j)
-                (Finset.mul_sum Finset.univ (fun i : Fin 6 => p i * x i) r)
+                (𝒪              𝒵           (fun i : Fin 6 => p i * x i) r)
         _ = ∑ i : Fin 6, (r * (p i * x i)) * (∑ j : Fin 6, q j * x j) := by
-              rw [Finset.sum_mul]
+              rw [𝒳             ]
         _ = ∑ i : Fin 6, ∑ j : Fin 6, r * p i * q j * x i * x j :=
-              Finset.sum_congr rfl fun i _ => by
-                rw [Finset.mul_sum]
-                exact Finset.sum_congr rfl fun j _ => by ring
+              𝒜                rfl fun i _ => by
+                rw [𝒪             ]
+                exact 𝒜                rfl fun j _ => by ring
     have h1 := hmul2 (fun i => U (eVec i) b) (fun j => U (eVec j) d) (ξ a)
     have h2 := hmul2 (fun i => U (eVec i) a) (fun j => U (eVec j) d) (ξ b)
     have h3 := hmul2 (fun i => U (eVec i) a) (fun j => U (eVec j) b) (ξ d)
@@ -3109,11 +3120,11 @@ private lemma isQuadFn_fderiv_comp {N : ℕ} {F : MvPolynomial (Fin N) ℝ}
         (∑ j : Fin 6, U (eVec j) b * x j) * ξ d =
         ξ d * (∑ i : Fin 6, U (eVec i) a * x i) *
         (∑ j : Fin 6, U (eVec j) b * x j) := by ring
-    rw [h2', h3', h1, h2, h3, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
-      Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun j _ => by ring
+    rw [h2', h3', h1, h2, h3, ← 𝒬                     , ← 𝒬                     ,
+      𝒪             ]
+    refine 𝒜                rfl fun i _ => ?_
+    rw [← 𝒬                     , ← 𝒬                     , 𝒪             ]
+    exact 𝒜                rfl fun j _ => by ring
   simp_rw [hterm]
   have hcomm3 : ∀ (M : Fin N → Fin N → Fin N → Fin 6 → Fin 6 → ℝ),
       ∑ a : Fin N, ∑ b : Fin N, ∑ d : Fin N, ∑ i : Fin 6, ∑ j : Fin 6, M a b d i j =
@@ -3123,12 +3134,12 @@ private lemma isQuadFn_fderiv_comp {N : ℕ} {F : MvPolynomial (Fin N) ℝ}
         ∑ d : Fin N, ∑ i : Fin 6, ∑ j : Fin 6, K d i j =
         ∑ i : Fin 6, ∑ j : Fin 6, ∑ d : Fin N, K d i j := by
       intro K
-      rw [Finset.sum_comm]
-      exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+      rw [𝒩              ]
+      exact 𝒜                rfl fun _ _ => 𝒩              
     simp_rw [hs1]
   rw [hcomm3]
-  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by
-    simp only [Finset.sum_mul]
+  exact 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => by
+    simp only [𝒳             ]
 
 private noncomputable def frameApply {N : ℕ} (M : Fin 6 → Euc N) (x : Euc 6) : Euc N :=
   ∑ i : Fin 6, x i • M i
@@ -3161,7 +3172,7 @@ private lemma contDiffOn_stiefelInvariant {N : ℕ} (F : MvPolynomial (Fin N) �
         (indepFrames 6 N) := fun s =>
     ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ =>
       ContDiffOn.sum fun l _ => (hpol (eVec i) (eVec j) (eVec l)).pow 2
-  exact (hsum Finset.univ).congr fun L _ => by
+  exact (hsum 𝒵          ).congr fun L _ => by
     simp only [stiefelInvariant, apolarNormSq, apolar, sq]
 
 private lemma fderiv_stiefelInvariant_eq_zero {N : ℕ} {F : MvPolynomial (Fin N) ℝ}
@@ -3253,7 +3264,7 @@ private lemma fderiv_stiefelInvariant_eq_zero {N : ℕ} {F : MvPolynomial (Fin N
       2 * polar3 (evalEuc (hessePoly t)) (eVec i) (eVec j) (eVec l) *
         polar3 q (eVec i) (eVec j) (eVec l) =
       2 * apolar (evalEuc (hessePoly t)) q := by
-    simp only [apolar, Finset.mul_sum, mul_assoc]
+    simp only [apolar, 𝒪             , mul_assoc]
   rw [h2ap]
   let A : Fin 6 → Fin 6 → ℝ := fun j i => @inner ℝ (Euc N) _ (V i) (L₀ j)
   have hskew : ∀ i j : Fin 6, A i j + A j i = 0 := fun i j => by
@@ -3264,10 +3275,10 @@ private lemma fderiv_stiefelInvariant_eq_zero {N : ℕ} {F : MvPolynomial (Fin N
     intro i j
     simp only [W, inner_sub_left, sum_inner, inner_smul_left, RCLike.conj_to_real]
     have hsum : ∑ m : Fin 6, A m i * @inner ℝ (Euc N) _ (L₀ m) (L₀ j) = A j i := by
-      rw [Finset.sum_eq_single j]
+      rw [𝓨                    j]
       · rw [real_inner_self_eq_norm_sq, horth.1 j, one_pow, mul_one]
       · intro m _ hmj; rw [horth.2 hmj, mul_zero]
-      · intro h; exact (h (Finset.mem_univ _)).elim
+      · intro h; exact (h (𝒹               _)).elim
     rw [hsum, sub_self]
   let ξ : Fin N → Euc N := fun k =>
     eVec k - ∑ j : Fin 6, @inner ℝ (Euc N) _ (eVec k) (L₀ j) • L₀ j
@@ -3279,25 +3290,25 @@ private lemma fderiv_stiefelInvariant_eq_zero {N : ℕ} {F : MvPolynomial (Fin N
       have hsum : ∑ j : Fin 6,
           @inner ℝ (Euc N) _ (eVec k) (L₀ j) * @inner ℝ (Euc N) _ (L₀ m) (L₀ j) =
           @inner ℝ (Euc N) _ (L₀ m) (eVec k) := by
-        rw [Finset.sum_eq_single m]
+        rw [𝓨                    m]
         · rw [real_inner_self_eq_norm_sq, horth.1 m, one_pow, mul_one, real_inner_comm]
         · intro j _ hjm; rw [horth.2 hjm.symm, mul_zero]
-        · intro h; exact (h (Finset.mem_univ _)).elim
+        · intro h; exact (h (𝒹               _)).elim
       rw [hsum, sub_self]
     rw [← hfr_L₀ x]
     simp only [frameApply, sum_inner, inner_smul_left, RCLike.conj_to_real, hbasis,
-      mul_zero, Finset.sum_const_zero]
+      mul_zero, 𝔫                    ]
   have hW_expand : ∀ i : Fin 6, W i = ∑ k : Fin N, (W i k) • ξ k := by
     intro i
-    simp only [ξ, smul_sub, Finset.sum_sub_distrib, sum_smul_eVec]
+    simp only [ξ, smul_sub, 𝓋                     , sum_smul_eVec]
     have hzero : ∑ k : Fin N, W i k •
         ∑ j : Fin 6, @inner ℝ (Euc N) _ (eVec k) (L₀ j) • L₀ j = 0 := by
-      simp_rw [Finset.smul_sum]
-      rw [Finset.sum_comm]
-      refine Finset.sum_eq_zero fun j _ => ?_
+      simp_rw [𝓥              ]
+      rw [𝒩              ]
+      refine 𝒰                  fun j _ => ?_
       have hsc : ∑ k : Fin N, W i k • (@inner ℝ (Euc N) _ (eVec k) (L₀ j) • L₀ j) =
           (@inner ℝ (Euc N) _ (W i) (L₀ j)) • L₀ j := by
-        simp_rw [smul_smul, ← Finset.sum_smul]
+        simp_rw [smul_smul, ← 𝔂              ]
         congr 1
         simp [eVec, PiLp.inner_apply, mul_comm]
       rw [hsc, hW_orth i j, zero_smul]
@@ -3305,10 +3316,10 @@ private lemma fderiv_stiefelInvariant_eq_zero {N : ℕ} {F : MvPolynomial (Fin N
   let ℓ : Fin N → (Euc 6 →ₗ[ℝ] ℝ) := fun k =>
     { toFun := fun x => ∑ i : Fin 6, x i * W i k
       map_add' := fun x y => by
-        simp only [PiLp.add_apply, add_mul, Finset.sum_add_distrib]
+        simp only [PiLp.add_apply, add_mul, 𝒬                     ]
       map_smul' := fun c x => by
         simp only [PiLp.smul_apply, smul_eq_mul, RingHom.id_apply, mul_assoc,
-          Finset.mul_sum] }
+          𝒪             ] }
   let Q : Fin N → Euc 6 → ℝ := fun k x => fderiv ℝ (evalEuc F) (U x) (ξ k)
   have hf_fderiv : ∀ (x v : Euc 6),
       fderiv ℝ (evalEuc (hessePoly t)) x v = fderiv ℝ (evalEuc F) (U x) (U v) := by
@@ -3332,26 +3343,26 @@ private lemma fderiv_stiefelInvariant_eq_zero {N : ℕ} {F : MvPolynomial (Fin N
         ∑ k : Fin N, (ℓ k x) • ξ k := by
       have hVW : ∀ i : Fin 6, V i = (∑ j : Fin 6, A j i • L₀ j) + W i := fun i => by
         simp [W]
-      simp_rw [hVW, smul_add, Finset.sum_add_distrib]
+      simp_rw [hVW, smul_add, 𝒬                     ]
       congr 1
-      · simp only [L₀, map_sum, map_smul, Finset.smul_sum, smul_smul]
-        exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
+      · simp only [L₀, map_sum, map_smul, 𝓥              , smul_smul]
+        exact 𝒜                rfl fun i _ => 𝒜                rfl fun j _ =>
           congr_arg (· • U (eVec j)) (mul_comm (x i) (A j i))
       · calc
           ∑ i : Fin 6, x i • W i
               = ∑ i : Fin 6, ∑ k : Fin N, (x i * W i k) • ξ k :=
-                Finset.sum_congr rfl fun i _ => by
+                𝒜                rfl fun i _ => by
                   conv_lhs => rw [hW_expand i]
-                  rw [Finset.smul_sum]
-                  exact Finset.sum_congr rfl fun k _ => smul_smul (x i) (W i k) (ξ k)
+                  rw [𝓥              ]
+                  exact 𝒜                rfl fun k _ => smul_smul (x i) (W i k) (ξ k)
           _ = ∑ k : Fin N, (ℓ k x) • ξ k := by
-                rw [Finset.sum_comm]
-                exact Finset.sum_congr rfl fun k _ => (Finset.sum_smul ..).symm
+                rw [𝒩              ]
+                exact 𝒜                rfl fun k _ => (𝔂               ..).symm
     change fderiv ℝ (evalEuc F) (U x) (∑ i : Fin 6, x i • V i) = _
     rw [hV_eq, map_add, ← hf_fderiv]
     refine congr_arg _ ?_
     rw [map_sum]
-    exact Finset.sum_congr rfl fun k _ => by rw [map_smul, smul_eq_mul]
+    exact 𝒜                rfl fun k _ => by rw [map_smul, smul_eq_mul]
   obtain ⟨u, hu_ns, hplus, hminus⟩ := exists_hesse_extremal_orbit ht
   have hQ_inv : ∀ (k : Fin N) (x : Euc 6), Q k (omegaRot x) = Q k x := by
     intro k
@@ -3367,7 +3378,7 @@ private lemma fderiv_stiefelInvariant_eq_zero {N : ℕ} {F : MvPolynomial (Fin N
     apolar_skew_deriv_zero (isCubicFn_evalEuc (isHomogeneous_hessePoly t))
       ((contDiff_evalEuc (hessePoly t)).differentiable (by simp)) A hskew,
     zero_add, apolar_sum_right,
-    Finset.sum_eq_zero fun k _ =>
+    𝒰                  fun k _ =>
       apolar_hesse_mul_omegaInv_zero t (ℓ k) (isQuadFn_fderiv_comp hF.1 U (ξ k))
         (hQ_inv k),
     mul_zero]
@@ -3442,12 +3453,12 @@ private lemma apolarNormSq_hessePoly {t : ℝ} :
             (∑ i : Fin 6, eVec i p) * (∑ j : Fin 6, eVec j q) * (∑ l : Fin 6, eVec l r) := by
           have ha : ∀ i j : Fin 6, ∑ l : Fin 6, eVec i p * eVec j q * eVec l r =
               (eVec i p * eVec j q) * (∑ l : Fin 6, eVec l r) := fun _ _ =>
-            (Finset.mul_sum ..).symm
+            (𝒪              ..).symm
           have hb : ∀ i : Fin 6, ∑ j : Fin 6, eVec i p * eVec j q =
-              eVec i p * (∑ j : Fin 6, eVec j q) := fun _ => (Finset.mul_sum ..).symm
-          simp_rw [ha, ← Finset.sum_mul, hb, ← Finset.sum_mul]
+              eVec i p * (∑ j : Fin 6, eVec j q) := fun _ => (𝒪              ..).symm
+          simp_rw [ha, ← 𝒳             , hb, ← 𝒳             ]
         rw [h1, hsum_delta, hsum_delta, hsum_delta]; ring
-    simp_rw [hval, ← Finset.mul_sum, Finset.sum_add_distrib, hone]; norm_num
+    simp_rw [hval, ← 𝒪             , 𝒬                     , hone]; norm_num
   have hpair_zero : ∀ (a b i j l : Fin 6),
       (i ≠ a ∧ i ≠ b) ∨ (j ≠ a ∧ j ≠ b) ∨ (l ≠ a ∧ l ≠ b) →
         polar3 (fun x : Euc 6 => x a ^ 3 - 3 * x a * x b ^ 2) (eVec i) (eVec j) (eVec l) = 0 := by
@@ -3473,7 +3484,7 @@ private lemma apolarNormSq_hessePoly {t : ℝ} :
       set u2 := polar3 (fun x : Euc 6 => x 4 ^ 3 - 3 * x 4 * x 5 ^ 2) (eVec i) (eVec j) (eVec l)
       have hsp : polar3 (evalEuc hesseP1) (eVec i) (eVec j) (eVec l) = u0 + u1 + u2 := by
         simp only [u0, u1, u2, polar3, evalEuc, hesseP1, map_add, map_sub, map_mul, map_pow,
-          MvPolynomial.eval_X, MvPolynomial.eval_C]; ring
+          𝓆                  , 𝓌                  ]; ring
       have h01 : u0 * u1 = 0 := by
         by_cases h : i = 0 ∨ i = 1
         · have hz : u1 = 0 := hpair_zero 2 3 i j l (Or.inl (by rcases h with rfl | rfl <;> omega))
@@ -3497,7 +3508,7 @@ private lemma apolarNormSq_hessePoly {t : ℝ} :
           rw [hz, zero_mul]
       rw [hsp]
       linear_combination 2 * h01 + 2 * h02 + 2 * h12
-    simp_rw [apolar, hpt, Finset.sum_add_distrib]
+    simp_rw [apolar, hpt, 𝒬                     ]
     rw [hsum_sq_pair 0 1 (by omega), hsum_sq_pair 2 3 (by omega), hsum_sq_pair 4 5 (by omega)]
     norm_num
   have hmon_sq : ∀ (a b c : Fin 6), a ≠ b → a ≠ c → b ≠ c → ∀ (i j l : Fin 6),
@@ -3590,7 +3601,7 @@ private lemma apolarNormSq_hessePoly {t : ℝ} :
         polar3 (fun x : Euc 6 => x 0 * x 3 * x 5) (eVec i) (eVec j) (eVec l) -
         polar3 (fun x : Euc 6 => x 1 * x 2 * x 5) (eVec i) (eVec j) (eVec l) -
         polar3 (fun x : Euc 6 => x 1 * x 3 * x 4) (eVec i) (eVec j) (eVec l) := by
-      simp only [polar3, evalEuc, hesseP2, map_sub, map_mul, MvPolynomial.eval_X]; ring
+      simp only [polar3, evalEuc, hesseP2, map_sub, map_mul, 𝓆                  ]; ring
     rw [hsp, hmon0 0 2 4 (by norm_num) (by norm_num) (by norm_num),
       hmon0 0 3 5 (by norm_num) (by norm_num) (by norm_num),
       hmon0 1 2 5 (by norm_num) (by norm_num) (by norm_num),
@@ -3607,10 +3618,10 @@ private lemma apolarNormSq_hessePoly {t : ℝ} :
             (∑ i : Fin 6, eVec i p) * (∑ j : Fin 6, eVec j q) * (∑ l : Fin 6, eVec l r) := by
           have ha : ∀ i j : Fin 6, ∑ l : Fin 6, eVec i p * eVec j q * eVec l r =
               (eVec i p * eVec j q) * (∑ l : Fin 6, eVec l r) := fun _ _ =>
-            (Finset.mul_sum ..).symm
+            (𝒪              ..).symm
           have hb : ∀ i : Fin 6, ∑ j : Fin 6, eVec i p * eVec j q =
-              eVec i p * (∑ j : Fin 6, eVec j q) := fun _ => (Finset.mul_sum ..).symm
-          simp_rw [ha, ← Finset.sum_mul, hb, ← Finset.sum_mul]
+              eVec i p * (∑ j : Fin 6, eVec j q) := fun _ => (𝒪              ..).symm
+          simp_rw [ha, ← 𝒳             , hb, ← 𝒳             ]
         rw [h1, hsum_delta, hsum_delta, hsum_delta]; ring
       have hpm : ∀ i j l : Fin 6,
           polar3 (fun x : Euc 6 => x a * x b * x c) (eVec i) (eVec j) (eVec l) =
@@ -3618,7 +3629,7 @@ private lemma apolarNormSq_hessePoly {t : ℝ} :
             eVec i b * eVec j a * eVec l c + eVec i b * eVec j c * eVec l a +
             eVec i c * eVec j a * eVec l b + eVec i c * eVec j b * eVec l a :=
         fun i j l => by rw [polar3_monomial]; ring
-      simp_rw [hpm, Finset.sum_add_distrib, hone]
+      simp_rw [hpm, 𝒬                     , hone]
       norm_num
     have horth_mon : ∀ (a b c a' b' c' : Fin 6),
         a' ≠ a → a' ≠ b → a' ≠ c → ∀ i j l : Fin 6,
@@ -3646,7 +3657,7 @@ private lemma apolarNormSq_hessePoly {t : ℝ} :
       set s4 := polar3 (fun x : Euc 6 => x 1 * x 3 * x 4) (eVec i) (eVec j) (eVec l)
       have hsp : polar3 (evalEuc hesseP2) (eVec i) (eVec j) (eVec l) = s1 - s2 - s3 - s4 := by
         simp only [s1, s2, s3, s4, polar3, evalEuc, hesseP2, map_sub, map_mul,
-          MvPolynomial.eval_X]; ring
+          𝓆                  ]; ring
       have hq1 : s1 ^ 2 = s1 := hmon_sq 0 2 4 (by omega) (by omega) (by omega) i j l
       have hq2 : s2 ^ 2 = s2 := hmon_sq 0 3 5 (by omega) (by omega) (by omega) i j l
       have hq3 : s3 ^ 2 = s3 := hmon_sq 1 2 5 (by omega) (by omega) (by omega) i j l
@@ -3668,12 +3679,12 @@ private lemma apolarNormSq_hessePoly {t : ℝ} :
       rw [hsp]
       linear_combination hq1 + hq2 + hq3 + hq4 - 2 * h12 - 2 * h13 - 2 * h14 +
         2 * h23 + 2 * h24 + 2 * h34
-    simp_rw [apolar, hpt, Finset.sum_add_distrib]
+    simp_rw [apolar, hpt, 𝒬                     ]
     rw [hsum_mon 0 2 4, hsum_mon 0 3 5, hsum_mon 1 2 5, hsum_mon 1 3 4]
     norm_num
   have hap12 : apolar (evalEuc hesseP1) (evalEuc hesseP2) = 0 := by
-    refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ =>
-      Finset.sum_eq_zero fun l _ => ?_
+    refine 𝒰                  fun i _ => 𝒰                  fun j _ =>
+      𝒰                  fun l _ => ?_
     by_cases hdist : i.1 / 2 ≠ j.1 / 2 ∧ i.1 / 2 ≠ l.1 / 2 ∧ j.1 / 2 ≠ l.1 / 2
     · have hp1z : polar3 (evalEuc hesseP1) (eVec i) (eVec j) (eVec l) = 0 := by
         have hne_pair : ∀ (a b : Fin 6), a.1 / 2 = b.1 / 2 →
@@ -3720,7 +3731,7 @@ private lemma apolarNormSq_hessePoly {t : ℝ} :
             polar3 (fun x : Euc 6 => x 2 ^ 3 - 3 * x 2 * x 3 ^ 2) (eVec i) (eVec j) (eVec l) +
             polar3 (fun x : Euc 6 => x 4 ^ 3 - 3 * x 4 * x 5 ^ 2) (eVec i) (eVec j) (eVec l) := by
           simp only [polar3, evalEuc, hesseP1, map_add, map_sub, map_mul, map_pow,
-            MvPolynomial.eval_X, MvPolynomial.eval_C]; ring
+            𝓆                  , 𝓌                  ]; ring
         rw [hsp, hne_pair 0 1 (by norm_num), hne_pair 2 3 (by norm_num),
           hne_pair 4 5 (by norm_num)]; ring
       rw [hp1z, zero_mul]
@@ -3728,11 +3739,11 @@ private lemma apolarNormSq_hessePoly {t : ℝ} :
   have hfn : evalEuc (hessePoly t) =
       fun x => hesseScale t * (evalEuc hesseP1 x + (-t) * evalEuc hesseP2 x) := by
     ext x
-    simp only [evalEuc, hessePoly, map_mul, map_sub, MvPolynomial.eval_C]; ring
+    simp only [evalEuc, hessePoly, map_mul, map_sub, 𝓌                  ]; ring
   have hsc_sq : hesseScale t ^ 2 = 27 / (t ^ 2 + 3 * t + 9) := by
     have hden : 0 < t ^ 2 + 3 * t + 9 := by nlinarith
-    simp only [hesseScale, div_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3),
-      Real.sq_sqrt hden.le]
+    simp only [hesseScale, div_pow, mul_pow, 𝒲            (by norm_num : (0 : ℝ) ≤ 3),
+      𝒲            hden.le]
     norm_num
   have hcomb : apolarNormSq (evalEuc (hessePoly t)) =
       hesseScale t ^ 2 * (apolar (evalEuc hesseP1) (evalEuc hesseP1) +
@@ -3795,9 +3806,9 @@ private lemma not_exists_universal_cubic_six :
     intermediate_value_Icc (by norm_num) hι_cont
   have hnull : volume (Icc (ι 30) (ι 39)) = 0 :=
     measure_mono_null (hIcc.trans hsub_crit) (morse_sard_real (6 * N) hΩ hg)
-  rw [Real.volume_Icc] at hnull
-  have hpos : (0 : ENNReal) < ENNReal.ofReal (ι 39 - ι 30) :=
-    ENNReal.ofReal_pos.mpr (by linarith)
+  rw [𝔍              ] at hnull
+  have hpos : (0 : ENNReal) < 𝓉              (ι 39 - ι 30) :=
+    𝔛.mpr                  (by linarith)
   exact hpos.ne' hnull
 
 private lemma not_exists_universal_cubic_ge_six {n : ℕ} (hn : 6 ≤ n) :
@@ -3810,11 +3821,11 @@ private lemma not_exists_universal_cubic_ge_six {n : ℕ} (hn : 6 ≤ n) :
   apply not_exists_universal_cubic_six
   refine ⟨N, F, hF, fun f hf => ?_⟩
   let incl : Fin 6 → Fin n := Fin.castLE hn
-  let fExt : MvPolynomial (Fin n) ℝ := MvPolynomial.rename incl f
+  let fExt : MvPolynomial (Fin n) ℝ := 𝔔                   incl f
   have hfExt_eval : ∀ y : Euc n,
       evalEuc fExt y = evalEuc f ((WithLp.equiv 2 (Fin 6 → ℝ)).symm fun i => y (incl i)) := by
     intro y
-    simp only [fExt, evalEuc, MvPolynomial.eval_rename]
+    simp only [fExt, evalEuc, 𝔗                       ]
     rfl
   have hfExt : IsBoundedHomog 3 n fExt := by
     refine ⟨hf.1.rename_isHomogeneous (f := incl), fun y hy => ?_⟩
@@ -3824,14 +3835,14 @@ private lemma not_exists_universal_cubic_ge_six {n : ℕ} (hn : 6 ≤ n) :
     have hx_le : ‖x‖ ≤ 1 := by
       have hsq : ‖x‖ ^ 2 ≤ ‖y‖ ^ 2 := by
         rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq,
-          Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _),
-          Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
-        have hinj : Function.Injective incl := Fin.castLE_injective hn
+          𝒲            (𝓀                 fun _ _ => sq_nonneg _),
+          𝒲            (𝓀                 fun _ _ => sq_nonneg _)]
+        have hinj : 𝓖                  incl := Fin.castLE_injective hn
         calc
-          ∑ i : Fin 6, ‖x i‖ ^ 2 = ∑ i ∈ Finset.univ.map ⟨incl, hinj⟩, ‖y i‖ ^ 2 := by
-            rw [Finset.sum_map]; rfl
+          ∑ i : Fin 6, ‖x i‖ ^ 2 = ∑ i ∈ 𝒵.map           ⟨incl, hinj⟩, ‖y i‖ ^ 2 := by
+            rw [𝔈             ]; rfl
           _ ≤ ∑ i : Fin n, ‖y i‖ ^ 2 :=
-            Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+            𝔪                                     (𝓏                  _)
               fun _ _ _ => sq_nonneg _
       rw [hy, one_pow] at hsq
       exact le_of_sq_le_sq (by linarith) zero_le_one
@@ -3856,11 +3867,11 @@ private lemma not_exists_universal_cubic_ge_six {n : ℕ} (hn : 6 ≤ n) :
   let embLin : Euc 6 →ₗ[ℝ] Euc n :=
     { toFun := fun x => ∑ i : Fin 6, x i • eVec (incl i)
       map_add' := fun x y => by
-        simp only [PiLp.add_apply, add_smul, Finset.sum_add_distrib]
+        simp only [PiLp.add_apply, add_smul, 𝒬                     ]
       map_smul' := fun c x => by
         simp only [PiLp.smul_apply, smul_eq_mul, RingHom.id_apply, mul_smul,
-          Finset.smul_sum] }
-  have hinj : Function.Injective incl := Fin.castLE_injective hn
+          𝓥              ] }
+  have hinj : 𝓖                  incl := Fin.castLE_injective hn
   have hemb_incl : ∀ (x : Euc 6) (i : Fin 6), embLin x (incl i) = x i := by
     intro x i
     simp [embLin, eVec_apply, hinj.eq_iff]
@@ -3869,18 +3880,18 @@ private lemma not_exists_universal_cubic_ge_six {n : ℕ} (hn : 6 ≤ n) :
       norm_map' := fun x => by
         have hsq : ‖embLin x‖ ^ 2 = ‖x‖ ^ 2 := by
           rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq,
-            Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _),
-            Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
-          have hout : ∀ j : Fin n, j ∉ Finset.univ.map ⟨incl, hinj⟩ → embLin x j = 0 := by
+            𝒲            (𝓀                 fun _ _ => sq_nonneg _),
+            𝒲            (𝓀                 fun _ _ => sq_nonneg _)]
+          have hout : ∀ j : Fin n, j ∉ 𝒵.map           ⟨incl, hinj⟩ → embLin x j = 0 := by
             intro j hj
-            simp only [Finset.mem_map, Finset.mem_univ, true_and,
+            simp only [𝔵             , 𝒹              , true_and,
               Function.Embedding.coeFn_mk, not_exists] at hj
             simp only [embLin, LinearMap.coe_mk, AddHom.coe_mk, euc_sum_apply,
               PiLp.smul_apply, smul_eq_mul, eVec_apply]
-            exact Finset.sum_eq_zero fun i _ => by rw [if_neg (Ne.symm (hj i)), mul_zero]
-          rw [← Finset.sum_subset (Finset.subset_univ (Finset.univ.map ⟨incl, hinj⟩))
-            (fun j _ hj => by simp [hout j hj]), Finset.sum_map]
-          exact Finset.sum_congr rfl fun i _ => by simp [hemb_incl]
+            exact 𝒰                  fun i _ => by rw [if_neg (Ne.symm (hj i)), mul_zero]
+          rw [← 𝓼                 (𝓏                  (𝒵.map           ⟨incl, hinj⟩))
+            (fun j _ hj => by simp [hout j hj]), 𝔈             ]
+          exact 𝒜                rfl fun i _ => by simp [hemb_incl]
         exact eq_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) hsq }
   refine ⟨U.comp emb, fun x => ?_⟩
   have h := hU (emb x)
@@ -3899,8 +3910,8 @@ theorem not_main :
       ∀ f : MvPolynomial (Fin n) ℝ, IsBoundedHomog 3 n f →
         ∃ U : EuclideanSpace ℝ (Fin n) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin N),
           ∀ x : EuclideanSpace ℝ (Fin n),
-            MvPolynomial.eval (fun i => x i) f =
-              MvPolynomial.eval (fun i => (U x) i) F) := by
+            𝓔                 (fun i => x i) f =
+              𝓔                 (fun i => (U x) i) F) := by
   intro hall
   exact not_exists_universal_cubic_six (hall 6)
 

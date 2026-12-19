@@ -4233,3 +4233,5 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_514404.main) := by
     OMA.S_mo_514404.BanachBimodule.dualLmul, OMA.S_mo_514404.BanachBimodule.dualRmul,
     OMA.Disproof_mo_514404.θB_pIdemB] using hj
 
+
+-- checker infrastructure retry marker; removed in the next commit

@@ -4104,3 +4104,5 @@ end Wrap2
 
 theorem OMA.solution : OMA.R_wp_halperin_conjecture_on_rational_serre_spectral_sequences_of_certain_fibrations_R1.H1 :=
   OMA.R_wp_halperin_conjecture_on_rational_serre_spectral_sequences_of_certain_fibrations_R1_H1_R1.main Wrap1.h1_proof Wrap2.h2_proof
+
+-- checker infrastructure retry marker; removed in the next commit

@@ -1,4 +1,14 @@
 import OMAStatements.S_mo_308218
+open Finset renaming mem_image → 𝒷,le_max' → 𝓅,mem_insert → 𝓈,sum_pair → 𝓑,notMem_empty → 𝓒,mem_singleton → 𝓓,max'_singleton → 𝓔,max'_mem → 𝓖,induction → 𝓗
+open Function renaming Injective → 𝒯,update_of_ne → 𝓁,bijective_id → 𝓂,update → 𝓎,Surjective → 𝓏
+open Function.Bijective renaming of_comp_iff' → 𝒶,of_comp_iff → 𝓃
+open Matrix renaming cons_val_fin_one → 𝒢,cons_val_zero → 𝒦,cons_val_one → 𝒩,cons_val' → 𝒪,of_apply → 𝒬,det_fin_two → 𝒻,adjugate_fin_two → 𝒽,mul_apply → 𝓐
+open Matrix.SpecialLinearGroup renaming coe_inv → 𝒴,coe_mul → 𝓇
+open Order renaming le_succ → 𝒞,succ → 𝒥,succ_eq_add_one → 𝒱,IsSuccLimit → 𝒲,le_of_lt_succ → 𝒳,not_isSuccPrelimit_succ → 𝒵,succ_le_of_lt → 𝒹,lt_succ → 𝒾,le_of_succ_le_succ → 𝓀
+open Real renaming sqrt → 𝒿,mul_self_sqrt → 𝓚
+open Ring renaming choose → 𝓆,choose_natCast → 𝓙
+open Set renaming mem_Iic → 𝒜,mem_iUnion → 𝒰,mem_ofPred_eq → 𝒸,mem_Iio → 𝓉,range → 𝓊
+
 
 namespace OMA.P_mo_308218
 
@@ -39,7 +49,7 @@ lemma isComplete_of_mulEquiv {A B : Type u} [Group A] [Group B] (e : A ≃* B)
   have hbij : Function.Bijective ((MulAut.conj (G := B)).comp e.toMonoidHom) := by
     rw [← hcomp]
     exact (mulAutCongr e).bijective.comp hA
-  exact (Function.Bijective.of_comp_iff (MulAut.conj (G := B)) e.bijective).mp hbij
+  exact (𝓃                              (MulAut.conj (G := B)) e.bijective).mp hbij
 
 lemma subgroup_map_normal_of_mulEquiv {G H : Type u} [Group G] [Group H]
     (N : Subgroup G) [N.Normal] (φ : G ≃* H) : (N.map φ.toMonoidHom).Normal := by
@@ -68,7 +78,7 @@ lemma center_eq_bot_of_simple_nonabelian [IsSimpleGroup M] (hM : Nonabelian M) :
     exact hxy (Subgroup.mem_center_iff.mp hx y).symm
 
 lemma conj_injective_of_simple_nonabelian [IsSimpleGroup M] (hM : Nonabelian M) :
-    Function.Injective (MulAut.conj (G := M)) := by
+    𝒯                  (MulAut.conj (G := M)) := by
   rw [← MonoidHom.ker_eq_bot_iff]
   ext x
   simp only [MonoidHom.mem_ker, Subgroup.mem_bot]
@@ -163,7 +173,7 @@ lemma inn_le_of_normal_ne_bot [IsSimpleGroup M] (hM : Nonabelian M)
 lemma isComplete_mulAut_of_simple [IsSimpleGroup M] (hM : Nonabelian M) :
     IsComplete (MulAut M) := by
   have _ : (innSubgroup M).Normal := innSubgroup_normal M
-  have hinj_conj : Function.Injective (MulAut.conj (G := M)) :=
+  have hinj_conj : 𝒯                  (MulAut.conj (G := M)) :=
     conj_injective_of_simple_nonabelian hM
   have hcenter : Subgroup.center (MulAut M) = ⊥ := by
     ext φ
@@ -294,15 +304,15 @@ def weakProd : Subgroup (∀ i, M i) where
   carrier := {f | {i | f i ≠ 1}.Finite}
   mul_mem' {f g} hf hg := by
     refine (hf.union hg).subset fun i hi => ?_
-    simp only [Set.mem_ofPred_eq, Pi.mul_apply, ne_eq] at hi
-    simp only [Set.mem_union, Set.mem_ofPred_eq, ne_eq]
+    simp only [𝒸                , Pi.mul_apply, ne_eq] at hi
+    simp only [Set.mem_union, 𝒸                , ne_eq]
     by_contra h
     push Not at h
     exact hi (by rw [h.1, h.2, mul_one])
   one_mem' := by simp
   inv_mem' {f} hf := by
     refine hf.subset fun i hi => ?_
-    simp only [Set.mem_ofPred_eq, Pi.inv_apply, ne_eq, inv_eq_one] at hi
+    simp only [𝒸                , Pi.inv_apply, ne_eq, inv_eq_one] at hi
     exact hi
 
 /-- Embedding the `i`-th factor into `weakProd M`. -/
@@ -310,7 +320,7 @@ def weakProdIn (i : I) : M i →* weakProd M :=
   haveI := Classical.decEq I
   { toFun := fun x => ⟨Pi.mulSingle i x, by
       refine (Set.finite_singleton i).subset fun j hj => ?_
-      simp only [Set.mem_ofPred_eq, ne_eq] at hj
+      simp only [𝒸                , ne_eq] at hj
       by_contra hji
       exact hj (Pi.mulSingle_eq_of_ne hji x)⟩
     map_one' := Subtype.ext (by ext j; simp)
@@ -365,7 +375,7 @@ lemma isMinNormal_map {G H : Type u} [Group G] [Group H] (φ : G ≃* H)
         have : g ∈ K' := heq.symm ▸ hg
         exact this
 
-lemma weakProdIn_injective (i : I) : Function.Injective (weakProdIn M i) := by
+lemma weakProdIn_injective (i : I) : 𝒯                  (weakProdIn M i) := by
   classical
   intro x y h
   have h1 := congrFun (congrArg Subtype.val h) i
@@ -503,26 +513,26 @@ lemma weakProd_eq_iSup_ranges (M : I → Type u) [∀ i, Group (M i)] :
     rw [← hs, Set.Finite.mem_toFinset]
     exact hi
   clear hs hfin
-  induction s using Finset.induction generalizing f with
+  induction s using 𝓗                generalizing f with
   | empty =>
     have hf1 : f = 1 := Subtype.ext (funext fun i => by
       by_contra h
-      exact Finset.notMem_empty i (hsupp i h))
+      exact 𝓒                   i (hsupp i h))
     rw [hf1]
     exact Subgroup.one_mem _
   | @insert a s ha ih =>
-    let g : weakProd M := ⟨Function.update f.1 a 1, by
+    let g : weakProd M := ⟨𝓎               f.1 a 1, by
       refine f.2.subset fun i hi => ?_
-      simp only [Set.mem_ofPred_eq, ne_eq] at hi ⊢
+      simp only [𝒸                , ne_eq] at hi ⊢
       by_cases hia : i = a
       · subst hia; simp at hi
-      · simpa [Function.update_of_ne hia] using hi⟩
+      · simpa [𝓁                     hia] using hi⟩
     have hg_supp : ∀ i, g.1 i ≠ 1 → i ∈ s := by
       intro i hi
       by_cases hia : i = a
       · subst hia; simp [g] at hi
-      · have hfi : f.1 i ≠ 1 := by simpa [g, Function.update_of_ne hia] using hi
-        rcases Finset.mem_insert.mp (hsupp i hfi) with rfl | his
+      · have hfi : f.1 i ≠ 1 := by simpa [g, 𝓁                     hia] using hi
+        rcases 𝓈.mp                 (hsupp i hfi) with rfl | his
         · exact absurd rfl hia
         · exact his
     have hg_mem : g ∈ ⨆ i : I, (weakProdIn M i).range := ih g hg_supp
@@ -533,7 +543,7 @@ lemma weakProd_eq_iSup_ranges (M : I → Type u) [∀ i, Group (M i)] :
       ext j
       by_cases hja : j = a
       · subst hja; simp [weakProdIn, g]
-      · simp [weakProdIn, g, Pi.mulSingle_eq_of_ne hja, Function.update_of_ne hja]
+      · simp [weakProdIn, g, Pi.mulSingle_eq_of_ne hja, 𝓁                     hja]
     rw [← hfg]
     exact Subgroup.mul_mem _ ha_mem hg_mem
 
@@ -574,12 +584,12 @@ def autWeakProdIso [∀ i, IsSimpleGroup (M i)] (hM : ∀ i, Nonabelian (M i))
   let invFun : (∀ i, MulAut (M i)) → MulAut (weakProd M) := fun α =>
     { toFun := fun f => ⟨fun i => α i (f.1 i), by
         refine f.2.subset fun i hi => ?_
-        simp only [Set.mem_ofPred_eq, ne_eq] at hi ⊢
+        simp only [𝒸                , ne_eq] at hi ⊢
         intro h1
         exact hi (by rw [h1, map_one])⟩
       invFun := fun f => ⟨fun i => (α i).symm (f.1 i), by
         refine f.2.subset fun i hi => ?_
-        simp only [Set.mem_ofPred_eq, ne_eq] at hi ⊢
+        simp only [𝒸                , ne_eq] at hi ⊢
         intro h1
         exact hi (by rw [h1, map_one])⟩
       left_inv := fun f => Subtype.ext (funext fun i => (α i).symm_apply_apply (f.1 i))
@@ -751,7 +761,7 @@ lemma isMinNormal_piMulAut_iff [∀ i, IsSimpleGroup (M i)] (hM : ∀ i, Nonabel
     · intro K hKn hKle
       let φi : M i →* (∀ j, MulAut (M j)) :=
         (MonoidHom.mulSingle (fun j => MulAut (M j)) i).comp (MulAut.conj (G := M i))
-      have hφi_inj : Function.Injective φi := by
+      have hφi_inj : 𝒯                  φi := by
         intro a b hab
         have h1 := congrFun hab i
         simp only [φi, MonoidHom.comp_apply, MonoidHom.mulSingle_apply, Pi.mulSingle_eq_same] at h1
@@ -785,7 +795,7 @@ lemma piInnFactor_iso [∀ i, IsSimpleGroup (M i)] (hM : ∀ i, Nonabelian (M i)
   have hrange : φi.range = piInnFactor M i := by
     ext g
     simp [φi, piInnFactor, innSubgroup]
-  have hinj : Function.Injective φi := by
+  have hinj : 𝒯                  φi := by
     intro a b hab
     have h1 := congrFun hab i
     simp only [φi, MonoidHom.comp_apply, MonoidHom.mulSingle_apply, Pi.mulSingle_eq_same] at h1
@@ -996,7 +1006,7 @@ lemma card_weakProd [Infinite I]
   · -- Upper bound: inject `weakProd M` into `Finset (Σ i, M i)`
     let emb : weakProd M → Finset (Σ i : I, M i) := fun f =>
       f.2.toFinset.image (fun i => ⟨i, f.1 i⟩)
-    have hemb : Function.Injective emb := by
+    have hemb : 𝒯                  emb := by
       intro f g hfg
       apply Subtype.ext
       funext i
@@ -1004,15 +1014,15 @@ lemma card_weakProd [Infinite I]
       · by_cases hg : g.1 i = 1
         · rw [hf, hg]
         · have hmem : (⟨i, g.1 i⟩ : Σ j, M j) ∈ emb g :=
-            Finset.mem_image.mpr ⟨i, g.2.mem_toFinset.mpr hg, rfl⟩
-          rw [← hfg, Finset.mem_image] at hmem
+            𝒷.mpr                ⟨i, g.2.mem_toFinset.mpr hg, rfl⟩
+          rw [← hfg, 𝒷               ] at hmem
           rcases hmem with ⟨j, hj, hjeq⟩
           have hij : j = i := congrArg Sigma.fst hjeq
           subst hij
           exact absurd hf (f.2.mem_toFinset.mp hj)
       · have hmem : (⟨i, f.1 i⟩ : Σ j, M j) ∈ emb f :=
-          Finset.mem_image.mpr ⟨i, f.2.mem_toFinset.mpr hf, rfl⟩
-        rw [hfg, Finset.mem_image] at hmem
+          𝒷.mpr                ⟨i, f.2.mem_toFinset.mpr hf, rfl⟩
+        rw [hfg, 𝒷               ] at hmem
         rcases hmem with ⟨j, _, hjeq⟩
         have hij : j = i := congrArg Sigma.fst hjeq
         subst hij
@@ -1036,7 +1046,7 @@ lemma card_weakProd [Infinite I]
   · -- Lower bound: pick a non-identity element in each `M i`
     have hex : ∀ i, ∃ x : M i, x ≠ 1 := fun i => exists_ne (1 : M i)
     let inj : I → weakProd M := fun i => weakProdIn M i (hex i).choose
-    have hinj : Function.Injective inj := by
+    have hinj : 𝒯                  inj := by
       intro i j hij
       by_contra hne
       have h1 := congrFun (congrArg Subtype.val hij) i
@@ -1072,22 +1082,22 @@ lemma hahn_orderTopSubOnePos_pow_one {Γ : Type u} [LinearOrder Γ] [AddCommGrou
   have h01 : ∀ n : ℕ, n ∉ ({0, 1} : Finset ℕ) →
       (HahnSeries.SummableFamily.binomialFamily u.val.val (1 : ℝ) n).coeff g = 0 := by
     intro n hn
-    rw [Finset.mem_insert, Finset.mem_singleton] at hn
+    rw [𝓈                , 𝓓                   ] at hn
     push Not at hn
     rw [HahnSeries.SummableFamily.binomialFamily_apply u.2]
-    have hch : Ring.choose (1 : ℝ) n = 0 := by
-      have h1 : Ring.choose (1 : ℝ) n = ((Nat.choose 1 n : ℕ) : ℝ) := by
-        simpa using Ring.choose_natCast (R := ℝ) 1 n
+    have hch : 𝓆           (1 : ℝ) n = 0 := by
+      have h1 : 𝓆           (1 : ℝ) n = ((Nat.choose 1 n : ℕ) : ℝ) := by
+        simpa using 𝓙                   (R := ℝ) 1 n
       rw [h1, Nat.choose_eq_zero_of_lt (by omega), Nat.cast_zero]
     simp [hch]
   rw [finsum_eq_sum_of_support_subset _ (s := {0, 1}) (fun n hn => by
     by_contra hnot
     exact hn (h01 n hnot))]
-  rw [Finset.sum_pair (by decide : (0 : ℕ) ≠ 1)]
+  rw [𝓑               (by decide : (0 : ℕ) ≠ 1)]
   rw [HahnSeries.SummableFamily.binomialFamily_apply u.2,
       HahnSeries.SummableFamily.binomialFamily_apply u.2]
-  have hc0 : Ring.choose (1 : ℝ) 0 = 1 := by simp
-  have hc1 : Ring.choose (1 : ℝ) 1 = 1 := by simp
+  have hc0 : 𝓆           (1 : ℝ) 0 = 1 := by simp
+  have hc1 : 𝓆           (1 : ℝ) 1 = 1 := by simp
   rw [hc0, hc1]
   simp
 
@@ -1152,18 +1162,18 @@ lemma hahn_exists_sqrt_pos {α : Ordinal.{u}} {x : HahnFld α} (hx : 0 < x) :
     have hval := congrArg (fun z : HahnSeries.orderTopSubOnePos (ValGrp α) ℝ => z.val.val) hmul
     simpa [v, uPos, HahnSeries.val_toOrderTopSubOnePos_coe] using hval
   let g₂ : ValGrp α := toColex ((1 / 2 : ℚ) • ofColex g)
-  let y : HahnFld α := toLex (HahnSeries.single g₂ (Real.sqrt c) * v)
+  let y : HahnFld α := toLex (HahnSeries.single g₂ (𝒿         c) * v)
   refine ⟨y, ?_⟩
   apply ofLex.injective
-  change (HahnSeries.single g₂ (Real.sqrt c) * v) ^ 2 = ofLex x
+  change (HahnSeries.single g₂ (𝒿         c) * v) ^ 2 = ofLex x
   rw [sq]
-  calc (HahnSeries.single g₂ (Real.sqrt c) * v) * (HahnSeries.single g₂ (Real.sqrt c) * v)
-      = (HahnSeries.single g₂ (Real.sqrt c) * HahnSeries.single g₂ (Real.sqrt c)) * (v * v) := by
+  calc (HahnSeries.single g₂ (𝒿         c) * v) * (HahnSeries.single g₂ (𝒿         c) * v)
+      = (HahnSeries.single g₂ (𝒿         c) * HahnSeries.single g₂ (𝒿         c)) * (v * v) := by
           ring
-    _ = HahnSeries.single (g₂ + g₂) (Real.sqrt c * Real.sqrt c) * u := by
+    _ = HahnSeries.single (g₂ + g₂) (𝒿         c * 𝒿         c) * u := by
           rw [HahnSeries.single_mul_single, hv_sq]
     _ = HahnSeries.single g c * (HahnSeries.single (-g) c⁻¹ * ofLex x) := by
-          rw [half_valGrp_add α g, Real.mul_self_sqrt (le_of_lt hc_pos)]
+          rw [half_valGrp_add α g, 𝓚                  (le_of_lt hc_pos)]
     _ = (HahnSeries.single g c * HahnSeries.single (-g) c⁻¹) * ofLex x := by
           rw [mul_assoc]
     _ = HahnSeries.single (g + (-g)) (c * c⁻¹) * ofLex x := by
@@ -1186,7 +1196,7 @@ lemma hahnSqrt_sq {α : Ordinal.{u}} {x : HahnFld α} (hx : 0 ≤ x) :
 
 /-- The `n`-th stage of the Euclidean closure inside `HahnFld α` generated by all monomials. -/
 def eucStage (α : Ordinal.{u}) : ℕ → Set (HahnFld α)
-  | 0 => Set.range (fun g : ValGrp α => toLex (HahnSeries.single g (1 : ℝ))) ∪ {0}
+  | 0 => 𝓊         (fun g : ValGrp α => toLex (HahnSeries.single g (1 : ℝ))) ∪ {0}
   | n + 1 =>
       eucStage α n ∪
       (fun p : HahnFld α × HahnFld α => p.1 + p.2) '' (eucStage α n ×ˢ eucStage α n) ∪
@@ -1206,29 +1216,29 @@ lemma eucStage_mono (α : Ordinal.{u}) {m n : ℕ} (h : m ≤ n) :
 /-- The small Euclidean ordered subfield `E_α ⊆ HahnFld α`. -/
 def eucSubfield (α : Ordinal.{u}) : Subfield (HahnFld α) where
   carrier := ⋃ n : ℕ, eucStage α n
-  zero_mem' := Set.mem_iUnion.mpr ⟨0, Or.inr rfl⟩
-  one_mem' := Set.mem_iUnion.mpr ⟨0, Or.inl ⟨0, by
+  zero_mem' := 𝒰.mpr              ⟨0, Or.inr rfl⟩
+  one_mem' := 𝒰.mpr              ⟨0, Or.inl ⟨0, by
     apply ofLex.injective
     exact HahnSeries.single_zero_one⟩⟩
   add_mem' {a b} ha hb := by
-    rcases Set.mem_iUnion.mp ha with ⟨m, hm⟩
-    rcases Set.mem_iUnion.mp hb with ⟨n, hn⟩
-    refine Set.mem_iUnion.mpr ⟨max m n + 1, ?_⟩
+    rcases 𝒰.mp              ha with ⟨m, hm⟩
+    rcases 𝒰.mp              hb with ⟨n, hn⟩
+    refine 𝒰.mpr              ⟨max m n + 1, ?_⟩
     exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inr
       ⟨(a, b), ⟨eucStage_mono α (le_max_left m n) hm, eucStage_mono α (le_max_right m n) hn⟩, rfl⟩))))
   neg_mem' {a} ha := by
-    rcases Set.mem_iUnion.mp ha with ⟨m, hm⟩
-    refine Set.mem_iUnion.mpr ⟨m + 1, ?_⟩
+    rcases 𝒰.mp              ha with ⟨m, hm⟩
+    refine 𝒰.mpr              ⟨m + 1, ?_⟩
     exact Or.inl (Or.inl (Or.inl (Or.inr ⟨a, hm, rfl⟩)))
   mul_mem' {a b} ha hb := by
-    rcases Set.mem_iUnion.mp ha with ⟨m, hm⟩
-    rcases Set.mem_iUnion.mp hb with ⟨n, hn⟩
-    refine Set.mem_iUnion.mpr ⟨max m n + 1, ?_⟩
+    rcases 𝒰.mp              ha with ⟨m, hm⟩
+    rcases 𝒰.mp              hb with ⟨n, hn⟩
+    refine 𝒰.mpr              ⟨max m n + 1, ?_⟩
     exact Or.inl (Or.inl (Or.inr
       ⟨(a, b), ⟨eucStage_mono α (le_max_left m n) hm, eucStage_mono α (le_max_right m n) hn⟩, rfl⟩))
   inv_mem' {a} ha := by
-    rcases Set.mem_iUnion.mp ha with ⟨m, hm⟩
-    refine Set.mem_iUnion.mpr ⟨m + 1, ?_⟩
+    rcases 𝒰.mp              ha with ⟨m, hm⟩
+    refine 𝒰.mpr              ⟨m + 1, ?_⟩
     exact Or.inl (Or.inr ⟨a, hm, rfl⟩)
 
 /-- The type of our Euclidean ordered field `E α`. -/
@@ -1237,15 +1247,15 @@ abbrev EucFld (α : Ordinal.{u}) : Type u := eucSubfield α
 /-- Every nonnegative element of `EucFld α` is a square. -/
 lemma eucFld_isEuclidean (α : Ordinal.{u}) (x : EucFld α) (hx : 0 ≤ x) :
     ∃ y : EucFld α, y ^ 2 = x := by
-  rcases Set.mem_iUnion.mp x.2 with ⟨m, hm⟩
+  rcases 𝒰.mp              x.2 with ⟨m, hm⟩
   have hmem : hahnSqrt x.1 ∈ eucSubfield α :=
-    Set.mem_iUnion.mpr ⟨m + 1, Or.inr ⟨x.1, hm, rfl⟩⟩
+    𝒰.mpr              ⟨m + 1, Or.inr ⟨x.1, hm, rfl⟩⟩
   refine ⟨⟨hahnSqrt x.1, hmem⟩, Subtype.ext ?_⟩
   exact hahnSqrt_sq hx
 
 /-- The monomial `t^g ∈ EucFld α`. -/
 def eucMonom (α : Ordinal.{u}) (g : ValGrp α) : EucFld α :=
-  ⟨toLex (HahnSeries.single g (1 : ℝ)), Set.mem_iUnion.mpr ⟨0, Or.inl ⟨g, rfl⟩⟩⟩
+  ⟨toLex (HahnSeries.single g (1 : ℝ)), 𝒰.mpr              ⟨0, Or.inl ⟨g, rfl⟩⟩⟩
 
 lemma eucMonom_ne_zero (α : Ordinal.{u}) (g : ValGrp α) : eucMonom α g ≠ 0 := by
   intro h
@@ -1266,7 +1276,7 @@ lemma card_valGrp_le (α : Ordinal.{u}) :
   classical
   let emb : ValGrp α → Finset (α.ToType × ℚ) := fun f =>
     (ofColex f).support.image (fun i => (i, (ofColex f) i))
-  have hemb : Function.Injective emb := by
+  have hemb : 𝒯                  emb := by
     intro f g hfg
     apply ofColex.injective
     ext i
@@ -1274,15 +1284,15 @@ lemma card_valGrp_le (α : Ordinal.{u}) :
     · by_cases hg : (ofColex g) i = 0
       · rw [hf, hg]
       · have hmem : (i, (ofColex g) i) ∈ emb g :=
-          Finset.mem_image.mpr ⟨i, Finsupp.mem_support_iff.mpr hg, rfl⟩
-        rw [← hfg, Finset.mem_image] at hmem
+          𝒷.mpr                ⟨i, Finsupp.mem_support_iff.mpr hg, rfl⟩
+        rw [← hfg, 𝒷               ] at hmem
         rcases hmem with ⟨j, hj, hjeq⟩
         have hij : j = i := congrArg Prod.fst hjeq
         subst hij
         exact absurd hf (Finsupp.mem_support_iff.mp hj)
     · have hmem : (i, (ofColex f) i) ∈ emb f :=
-        Finset.mem_image.mpr ⟨i, Finsupp.mem_support_iff.mpr hf, rfl⟩
-      rw [hfg, Finset.mem_image] at hmem
+        𝒷.mpr                ⟨i, Finsupp.mem_support_iff.mpr hf, rfl⟩
+      rw [hfg, 𝒷               ] at hmem
       rcases hmem with ⟨j, _, hjeq⟩
       have hij : j = i := congrArg Prod.fst hjeq
       subst hij
@@ -1319,7 +1329,7 @@ lemma card_eucFld_le (α : Ordinal.{u}) :
     induction n with
     | zero =>
       calc Cardinal.mk (eucStage α 0)
-          ≤ Cardinal.mk (Set.range (fun g : ValGrp α => toLex (HahnSeries.single g (1 : ℝ)))) +
+          ≤ Cardinal.mk (𝓊         (fun g : ValGrp α => toLex (HahnSeries.single g (1 : ℝ)))) +
               Cardinal.mk ({(0 : HahnFld α)} : Set (HahnFld α)) :=
             Cardinal.mk_union_le _ _
         _ ≤ Cardinal.mk (ValGrp α) + 1 := by
@@ -1526,22 +1536,22 @@ lemma topIdx_single {α : Ordinal.{u}} (a : α.ToType) :
       simp at h1) = a := by
   dsimp [topIdx]
   have hs : (Finsupp.single a (1 : ℚ)).support = {a} := by simp
-  simp only [hs, Finset.max'_singleton]
+  simp only [hs, 𝓔                    ]
 
 lemma colex_pos_iff_topIdx_pos {α : Ordinal.{u}} (f : ValGrp α) (hf : f ≠ 0) :
     0 < f ↔ 0 < (ofColex f) (topIdx f hf) := by
-  have hmax_mem : topIdx f hf ∈ (ofColex f).support := Finset.max'_mem _ _
+  have hmax_mem : topIdx f hf ∈ (ofColex f).support := 𝓖               _ _
   have hmax_ne : (ofColex f) (topIdx f hf) ≠ 0 := Finsupp.mem_support_iff.mp hmax_mem
   have hgt_zero : ∀ j : α.ToType, topIdx f hf < j → (ofColex f) j = 0 := by
     intro j hj
     by_contra hne
     have hmem : j ∈ (ofColex f).support := Finsupp.mem_support_iff.mpr hne
-    exact not_lt_of_ge (Finset.le_max' _ j hmem) hj
+    exact not_lt_of_ge (𝓅              _ j hmem) hj
   rw [Finsupp.Colex.lt_iff]
   constructor
   · rintro ⟨i, hhi, hlt⟩
     have hi_ne : (ofColex f) i ≠ 0 := ne_of_gt (by simpa using hlt)
-    have hi_le : i ≤ topIdx f hf := Finset.le_max' _ i (Finsupp.mem_support_iff.mpr hi_ne)
+    have hi_le : i ≤ topIdx f hf := 𝓅              _ i (Finsupp.mem_support_iff.mpr hi_ne)
     rcases lt_or_eq_of_le hi_le with hlt_i | rfl
     · have := hhi (topIdx f hf) hlt_i
       exact absurd this.symm hmax_ne
@@ -1577,14 +1587,14 @@ lemma topIdx_le_iff_exists_nsmul {α : Ordinal.{u}} {f g : ValGrp α} (hf : f �
     intro j hj
     by_contra hne
     have hmem : j ∈ (ofColex |f|).support := Finsupp.mem_support_iff.mpr hne
-    have hle : j ≤ topIdx |f| hfa := Finset.le_max' (ofColex |f|).support j hmem
+    have hle : j ≤ topIdx |f| hfa := 𝓅              (ofColex |f|).support j hmem
     rw [topIdx_abs f hf] at hle
     exact not_lt_of_ge hle hj
   have hg_gt : ∀ j : α.ToType, topIdx g hg < j → (ofColex |g|) j = 0 := by
     intro j hj
     by_contra hne
     have hmem : j ∈ (ofColex |g|).support := Finsupp.mem_support_iff.mpr hne
-    have hle : j ≤ topIdx |g| hga := Finset.le_max' (ofColex |g|).support j hmem
+    have hle : j ≤ topIdx |g| hga := 𝓅              (ofColex |g|).support j hmem
     rw [topIdx_abs g hg] at hle
     exact not_lt_of_ge hle hj
   constructor
@@ -1749,23 +1759,23 @@ def sl2Val {F : Type u} [Field F] (A : SL2 F) : Matrix (Fin 2) (Fin 2) F :=
 
 /-- Upper-triangular unipotent matrix `[[1, t], [0, 1]]`. -/
 def matE12 {F : Type u} [Field F] (t : F) : SL2 F :=
-  ⟨!![1, t; 0, 1], by simp [Matrix.det_fin_two]⟩
+  ⟨!![1, t; 0, 1], by simp [𝒻                 ]⟩
 
 /-- Lower-triangular unipotent matrix `[[1, 0], [t, 1]]`. -/
 def matE21 {F : Type u} [Field F] (t : F) : SL2 F :=
-  ⟨!![1, 0; t, 1], by simp [Matrix.det_fin_two]⟩
+  ⟨!![1, 0; t, 1], by simp [𝒻                 ]⟩
 
 /-- Diagonal matrix `[[a, 0], [0, a⁻¹]]` for `a ≠ 0`. -/
 def matD {F : Type u} [Field F] (a : F) (ha : a ≠ 0) : SL2 F :=
-  ⟨!![a, 0; 0, a⁻¹], by simp [Matrix.det_fin_two, mul_inv_cancel₀ ha]⟩
+  ⟨!![a, 0; 0, a⁻¹], by simp [𝒻                 , mul_inv_cancel₀ ha]⟩
 
 /-- Weyl element `[[0, 1], [-1, 0]]`. -/
 def matW {F : Type u} [Field F] : SL2 F :=
-  ⟨!![0, 1; -1, 0], by simp [Matrix.det_fin_two]⟩
+  ⟨!![0, 1; -1, 0], by simp [𝒻                 ]⟩
 
 /-- Negative identity matrix `[[-1, 0], [0, -1]]`. -/
 def matNegI {F : Type u} [Field F] : SL2 F :=
-  ⟨!![-1, 0; 0, -1], by simp [Matrix.det_fin_two]⟩
+  ⟨!![-1, 0; 0, -1], by simp [𝒻                 ]⟩
 
 lemma sl2_ext {F : Type u} [Field F] {A B : SL2 F}
     (h00 : sl2Val A 0 0 = sl2Val B 0 0) (h01 : sl2Val A 0 1 = sl2Val B 0 1)
@@ -1776,27 +1786,27 @@ lemma sl2_ext {F : Type u} [Field F] {A B : SL2 F}
 lemma sl2_det_eq {F : Type u} [Field F] (A : SL2 F) :
     sl2Val A 0 0 * sl2Val A 1 1 - sl2Val A 0 1 * sl2Val A 1 0 = 1 := by
   have h := A.2
-  rwa [Matrix.det_fin_two] at h
+  rwa [𝒻                 ] at h
 
 lemma sl2_mul_entry {F : Type u} [Field F] (A B : SL2 F) (i j : Fin 2) :
     sl2Val (A * B) i j = sl2Val A i 0 * sl2Val B 0 j + sl2Val A i 1 * sl2Val B 1 j := by
-  simp [sl2Val, Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [sl2Val, 𝓇                                , 𝓐               , Fin.sum_univ_two]
 
 lemma sl2_inv_entry_00 {F : Type u} [Field F] (A : SL2 F) :
     sl2Val A⁻¹ 0 0 = sl2Val A 1 1 := by
-  simp [sl2Val, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp [sl2Val, 𝒴                                , 𝒽                      ]
 
 lemma sl2_inv_entry_01 {F : Type u} [Field F] (A : SL2 F) :
     sl2Val A⁻¹ 0 1 = -sl2Val A 0 1 := by
-  simp [sl2Val, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp [sl2Val, 𝒴                                , 𝒽                      ]
 
 lemma sl2_inv_entry_10 {F : Type u} [Field F] (A : SL2 F) :
     sl2Val A⁻¹ 1 0 = -sl2Val A 1 0 := by
-  simp [sl2Val, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp [sl2Val, 𝒴                                , 𝒽                      ]
 
 lemma sl2_inv_entry_11 {F : Type u} [Field F] (A : SL2 F) :
     sl2Val A⁻¹ 1 1 = sl2Val A 0 0 := by
-  simp [sl2Val, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp [sl2Val, 𝒴                                , 𝒽                      ]
 
 lemma sl2_one_entry_00 {F : Type u} [Field F] : sl2Val (1 : SL2 F) 0 0 = 1 := by
   simp [sl2Val]
@@ -1889,18 +1899,18 @@ lemma mem_center_sl2_iff {F : Type u} [Field F] (A : SL2 F) :
     have h2 := Subgroup.mem_center_iff.mp hA (matE21 1)
     have hc : sl2Val A 1 0 = 0 := by
       have h00 := congrArg (fun M : SL2 F => sl2Val M 0 0) h1
-      simp only [sl2_mul_entry, matE12_val, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00
+      simp only [sl2_mul_entry, matE12_val, 𝒬              , 𝒪               ,
+        𝒦                   , 𝒩                  , 𝒢                      ] at h00
       linear_combination h00
     have had : sl2Val A 0 0 = sl2Val A 1 1 := by
       have h01 := congrArg (fun M : SL2 F => sl2Val M 0 1) h1
-      simp only [sl2_mul_entry, matE12_val, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h01
+      simp only [sl2_mul_entry, matE12_val, 𝒬              , 𝒪               ,
+        𝒦                   , 𝒩                  , 𝒢                      ] at h01
       linear_combination -h01
     have hb : sl2Val A 0 1 = 0 := by
       have h00 := congrArg (fun M : SL2 F => sl2Val M 0 0) h2
-      simp only [sl2_mul_entry, matE21_val, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00
+      simp only [sl2_mul_entry, matE21_val, 𝒬              , 𝒪               ,
+        𝒦                   , 𝒩                  , 𝒢                      ] at h00
       linear_combination -h00
     have hd := sl2_det_eq A
     rw [hc, hb, ← had] at hd
@@ -1947,15 +1957,15 @@ lemma pslMk_eq_one_iff {F : Type u} [Field F] (A : SL2 F) :
   simpa [map_one] using pslMk_eq_iff A 1
 
 lemma pslMk_matE12_injective {F : Type u} [Field F] [CharZero F] :
-    Function.Injective (fun t : F => pslMk (matE12 t)) := by
+    𝒯                  (fun t : F => pslMk (matE12 t)) := by
   intro s t h
   rcases (pslMk_eq_iff (matE12 s) (matE12 t)).mp h with heq | hneg
   · have h01 := congrArg (fun M : SL2 F => sl2Val M 0 1) heq
     simpa [matE12_val] using h01
   · exfalso
     have h00 := congrArg (fun M : SL2 F => sl2Val M 0 0) hneg
-    simp only [sl2_mul_entry, matE12_val, matNegI_val, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00
+    simp only [sl2_mul_entry, matE12_val, matNegI_val, 𝒬              , 𝒪               ,
+      𝒦                   , 𝒩                  , 𝒢                      ] at h00
     have h2 : (2 : F) = 0 := by linear_combination h00
     exact two_ne_zero h2
 
@@ -1966,13 +1976,13 @@ lemma psl2_nonabelian {F : Type u} [Field F] [CharZero F] :
   rw [← map_mul, ← map_mul, pslMk_eq_iff] at h
   rcases h with h1 | h2
   · have h00 := congrArg (fun M : SL2 F => sl2Val M 0 0) h1
-    simp only [sl2_mul_entry, matE12_val, matE21_val, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00
+    simp only [sl2_mul_entry, matE12_val, matE21_val, 𝒬              , 𝒪               ,
+      𝒦                   , 𝒩                  , 𝒢                      ] at h00
     have h10 : (1 : F) = 0 := by linear_combination h00
     exact one_ne_zero h10
   · have h00 := congrArg (fun M : SL2 F => sl2Val M 0 0) h2
-    simp only [sl2_mul_entry, matE12_val, matE21_val, matNegI_val, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00
+    simp only [sl2_mul_entry, matE12_val, matE21_val, matNegI_val, 𝒬              ,
+      𝒪               , 𝒦                   , 𝒩                  , 𝒢                      ] at h00
     have h3 : (3 : F) = 0 := by linear_combination h00
     norm_num at h3
 
@@ -1986,8 +1996,8 @@ lemma sl2_mem_of_matE12_matE21 {F : Type u} [Field F] (N : Subgroup (SL2 F))
     have hfac : B = matE12 ((sl2Val B 0 0 - 1) / sl2Val B 1 0) * matE21 (sl2Val B 1 0) *
         matE12 ((sl2Val B 1 1 - 1) / sl2Val B 1 0) := by
       apply sl2_ext <;>
-        simp only [sl2_mul_entry, matE12_val, matE21_val, Matrix.of_apply, Matrix.cons_val',
-          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;>
+        simp only [sl2_mul_entry, matE12_val, matE21_val, 𝒬              , 𝒪               ,
+          𝒦                   , 𝒩                  , 𝒢                      ] <;>
         field_simp <;> (first | ring1 | linear_combination hd | linear_combination -hd)
     rw [hfac]
     exact N.mul_mem (N.mul_mem (h12 _) (h21 _)) (h12 _)
@@ -2066,8 +2076,8 @@ lemma sl2_normal_le_center_or_eq_top {F : Type u} [Field F] [CharZero F]
             Subgroup.Normal.conj_mem ‹N.Normal› A hAN (matE21 1), ?_⟩
           rw [matE21_inv]
           have hval : sl2Val (matE21 1 * A * matE21 (-1)) 1 0 = sl2Val A 0 0 - sl2Val A 1 1 := by
-            simp only [sl2_mul_entry, matE21_val, Matrix.of_apply, Matrix.cons_val',
-              Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, hb, hc]
+            simp only [sl2_mul_entry, matE21_val, 𝒬              , 𝒪               ,
+              𝒦                   , 𝒩                  , 𝒢                      , hb, hc]
             ring
           rw [hval]
           exact sub_ne_zero.mpr hne_ad
@@ -2086,8 +2096,8 @@ lemma sl2_normal_le_center_or_eq_top {F : Type u} [Field F] [CharZero F]
       rw [matE12_inv]
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp only [Fin.zero_eta, Fin.mk_one, sl2_mul_entry, matE12_val, Matrix.of_apply,
-          Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+        simp only [Fin.zero_eta, Fin.mk_one, sl2_mul_entry, matE12_val, 𝒬              ,
+          𝒪               , 𝒦                   , 𝒩                  , 𝒢                      ,
           c, t] <;>
         field_simp [hBc'] <;> (first | ring1 | linear_combination hd | linear_combination -hd)
     -- Step 3: `C = B₁ * D 2 * B₁⁻¹ * (D 2)⁻¹ = !![1/4, 0; 3*c*t/4, 4] ∈ N`
@@ -2105,8 +2115,8 @@ lemma sl2_normal_le_center_or_eq_top {F : Type u} [Field F] [CharZero F]
       ext i j
       fin_cases i <;> fin_cases j <;>
         simp only [Fin.zero_eta, Fin.mk_one, sl2_mul_entry, sl2_inv_entry_00, sl2_inv_entry_01,
-          sl2_inv_entry_10, sl2_inv_entry_11, hB₁_val, matD_val, Matrix.of_apply, Matrix.cons_val',
-          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;>
+          sl2_inv_entry_10, sl2_inv_entry_11, hB₁_val, matD_val, 𝒬              , 𝒪               ,
+          𝒦                   , 𝒩                  , 𝒢                      ] <;>
         field_simp <;> ring
     -- Step 4: `C * E21 1 * C⁻¹ * E21 (-1) = E21 15 ∈ N`
     have hE21_15 : matE21 (15 : F) ∈ N := by
@@ -2117,8 +2127,8 @@ lemma sl2_normal_le_center_or_eq_top {F : Type u} [Field F] [CharZero F]
         rw [matE21_inv]
         apply sl2_ext <;>
           simp only [sl2_mul_entry, sl2_inv_entry_00, sl2_inv_entry_01, sl2_inv_entry_10,
-            sl2_inv_entry_11, hC_val, matE21_val, Matrix.of_apply, Matrix.cons_val',
-            Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;>
+            sl2_inv_entry_11, hC_val, matE21_val, 𝒬              , 𝒪               ,
+            𝒦                   , 𝒩                  , 𝒢                      ] <;>
           ring
       rwa [hcalc] at hcommN
     have hE12_m15 : matE12 (-15 : F) ∈ N := by
@@ -2162,11 +2172,11 @@ lemma card_psl2_le (F : Type u) [Field F] :
   have hc_inf : Cardinal.aleph0 ≤ c := le_max_left _ _
   have hc_mul : c * c = c := Cardinal.mul_eq_self hc_inf
   have hF_le : Cardinal.mk F ≤ c := le_max_right _ _
-  have hsurj : Function.Surjective (pslMk (F := F)) :=
+  have hsurj : 𝓏                   (pslMk (F := F)) :=
     QuotientGroup.mk'_surjective (Subgroup.center (SL2 F))
   let emb : SL2 F → (F × F) × (F × F) :=
     fun A => ((sl2Val A 0 0, sl2Val A 0 1), (sl2Val A 1 0, sl2Val A 1 1))
-  have hemb : Function.Injective emb := by
+  have hemb : 𝒯                  emb := by
     intro A B h
     have h00 : sl2Val A 0 0 = sl2Val B 0 0 := congrArg (fun p => p.1.1) h
     have h01 : sl2Val A 0 1 = sl2Val B 0 1 := congrArg (fun p => p.1.2) h
@@ -2198,8 +2208,8 @@ lemma sl2Tr_conj {F : Type u} [Field F] (H A : SL2 F) :
 lemma sl2Tr_negI_mul {F : Type u} [Field F] (A : SL2 F) :
     sl2Tr (matNegI * A) = -sl2Tr A := by
   dsimp [sl2Tr]
-  simp only [sl2_mul_entry, matNegI_val, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp only [sl2_mul_entry, matNegI_val, 𝒬              , 𝒪               ,
+    𝒦                   , 𝒩                  , 𝒢                      ]
   ring
 
 lemma sl2_pow_two_entry {F : Type u} [Field F] (A : SL2 F) (i j : Fin 2) :
@@ -2421,8 +2431,8 @@ lemma exists_conj_eq_matE12_pm_one {F : Type u} [Field F] [LinearOrder F] [IsStr
           (matE12 (-(sl2Val A 0 0 - 1) / sl2Val A 1 0))⁻¹ = matE21 (sl2Val A 1 0) := by
         rw [matE12_inv]
         apply sl2_ext <;>
-          simp only [sl2_mul_entry, matE12_val, matE21_val, Matrix.of_apply, Matrix.cons_val',
-            Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;>
+          simp only [sl2_mul_entry, matE12_val, matE21_val, 𝒬              , 𝒪               ,
+            𝒦                   , 𝒩                  , 𝒢                      ] <;>
           dsimp [sl2Tr] at hA_tr <;>
           field_simp <;>
           (first | ring1
@@ -2481,14 +2491,14 @@ lemma commute_pslMk_matE12_iff {F : Type u} [Field F] [CharZero F]
     rcases hcomm with h1 | h2
     · have hc : sl2Val M 1 0 = 0 := by
         have h00 := congrArg (fun X : SL2 F => sl2Val X 0 0) h1
-        simp only [sl2_mul_entry, matE12_val, Matrix.of_apply, Matrix.cons_val',
-          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00
+        simp only [sl2_mul_entry, matE12_val, 𝒬              , 𝒪               ,
+          𝒦                   , 𝒩                  , 𝒢                      ] at h00
         have hmul : ε * sl2Val M 1 0 = 0 := by linear_combination -h00
         exact (mul_eq_zero.mp hmul).resolve_left hε
       have had : sl2Val M 0 0 = sl2Val M 1 1 := by
         have h01 := congrArg (fun X : SL2 F => sl2Val X 0 1) h1
-        simp only [sl2_mul_entry, matE12_val, Matrix.of_apply, Matrix.cons_val',
-          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h01
+        simp only [sl2_mul_entry, matE12_val, 𝒬              , 𝒪               ,
+          𝒦                   , 𝒩                  , 𝒢                      ] at h01
         have hmul : ε * (sl2Val M 0 0 - sl2Val M 1 1) = 0 := by linear_combination h01
         exact sub_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_left hε)
       have hd := sl2_det_eq M
@@ -2504,14 +2514,14 @@ lemma commute_pslMk_matE12_iff {F : Type u} [Field F] [CharZero F]
     · exfalso
       have hc : sl2Val M 1 0 = 0 := by
         have h10 := congrArg (fun X : SL2 F => sl2Val X 1 0) h2
-        simp only [sl2_mul_entry, matE12_val, matNegI_val, Matrix.of_apply, Matrix.cons_val',
-          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h10
+        simp only [sl2_mul_entry, matE12_val, matNegI_val, 𝒬              , 𝒪               ,
+          𝒦                   , 𝒩                  , 𝒢                      ] at h10
         have h2c : (2 : F) * sl2Val M 1 0 = 0 := by linear_combination h10
         exact (mul_eq_zero.mp h2c).resolve_left two_ne_zero
       have ha : sl2Val M 0 0 = 0 := by
         have h00 := congrArg (fun X : SL2 F => sl2Val X 0 0) h2
-        simp only [sl2_mul_entry, matE12_val, matNegI_val, Matrix.of_apply, Matrix.cons_val',
-          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, hc] at h00
+        simp only [sl2_mul_entry, matE12_val, matNegI_val, 𝒬              , 𝒪               ,
+          𝒦                   , 𝒩                  , 𝒢                      , hc] at h00
         have h2a : (2 : F) * sl2Val M 0 0 = 0 := by linear_combination h00
         exact (mul_eq_zero.mp h2a).resolve_left two_ne_zero
       have hd := sl2_det_eq M
@@ -2527,20 +2537,20 @@ lemma conj_matE12_of_normalizes {F : Type u} [Field F]
   have hc : sl2Val M 1 0 = 0 := by
     have h10_lhs : sl2Val (M * matE12 1 * M⁻¹) 1 0 = -(sl2Val M 1 0) ^ 2 := by
       simp only [sl2_mul_entry, sl2_inv_entry_00, sl2_inv_entry_10, matE12_val,
-        Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one]
+        𝒬              , 𝒪               , 𝒦                   , 𝒩                  ,
+        𝒢                      ]
       ring
     rw [pslMk_eq_iff] at h
     rcases h with h1 | h2
     · have h10 := congrArg (fun X : SL2 F => sl2Val X 1 0) h1
       rw [h10_lhs] at h10
-      simp only [matE12_val, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val_fin_one] at h10
+      simp only [matE12_val, 𝒬              , 𝒪               , 𝒦                   ,
+        𝒩                  , 𝒢                      ] at h10
       exact sq_eq_zero_iff.mp (neg_eq_zero.mp h10)
     · have h10 := congrArg (fun X : SL2 F => sl2Val X 1 0) h2
       rw [h10_lhs] at h10
-      simp only [sl2_mul_entry, matE12_val, matNegI_val, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h10
+      simp only [sl2_mul_entry, matE12_val, matNegI_val, 𝒬              , 𝒪               ,
+        𝒦                   , 𝒩                  , 𝒢                      ] at h10
       have hsq : (sl2Val M 1 0) ^ 2 = 0 := by linear_combination -h10
       exact sq_eq_zero_iff.mp hsq
   have hd := sl2_det_eq M
@@ -2549,8 +2559,8 @@ lemma conj_matE12_of_normalizes {F : Type u} [Field F]
   refine ⟨sl2Val M 0 0, ha, fun u => ?_⟩
   apply sl2_ext <;>
     simp only [sl2_mul_entry, sl2_inv_entry_00, sl2_inv_entry_01, sl2_inv_entry_10,
-      sl2_inv_entry_11, matE12_val, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, hc] <;>
+      sl2_inv_entry_11, matE12_val, 𝒬              , 𝒪               ,
+      𝒦                   , 𝒩                  , 𝒢                      , hc] <;>
     first | linear_combination hd | linear_combination -hd | ring
 
 /-- Main theorem of Module C: an isomorphism `PSL(2, F₁) ≃* PSL(2, F₂)` between Euclidean
@@ -2691,7 +2701,7 @@ lemma castEquiv_apply_comp {A B C : SmallGroup.{u}} (h₁ : A = B) (h₂ : B = C
   subst h₁; subst h₂; rfl
 
 lemma castEquiv_injective {A B : SmallGroup.{u}} (h : A = B) :
-    Function.Injective (SmallGroup.castEquiv h) :=
+    𝒯                  (SmallGroup.castEquiv h) :=
   (SmallGroup.castEquiv h).injective
 
 lemma monoidHom_heq_of_cast {A₁ A₂ B₁ B₂ : SmallGroup.{u}} (hA : A₁ = A₂) (hB : B₁ = B₂)
@@ -2737,7 +2747,7 @@ lemma map_succ_transport {A₁ A₂ B₁ B₂ : SmallGroup.{u}} (hA : A₁ = A�
     (SmallGroup.castEquiv hA1).toMonoidHom.comp m₁ = MulAut.conj := by
   subst hA; subst hB; cases eq_of_heq hm; exact h
 
-lemma limitMap_eq_of_sys_eq {o : Ordinal.{u}} (ho : Order.IsSuccLimit o)
+lemma limitMap_eq_of_sys_eq {o : Ordinal.{u}} (ho : 𝒲                 o)
     {S₁ S₂ : DirectedGrpSys o} (hS : S₁ = S₂)
     {A : SmallGroup.{u}}
     (hL1 : A = limitGroup o ho S₁) (hL2 : A = limitGroup o ho S₂)
@@ -2751,7 +2761,7 @@ lemma limitMap_eq_of_sys_eq {o : Ordinal.{u}} (ho : Order.IsSuccLimit o)
   ext a
   exact castEquiv_injective hL1 ((DFunLike.congr_fun hm1 a).trans (DFunLike.congr_fun hm2 a).symm)
 
-lemma map_limit_transport {o : Ordinal.{u}} (ho : Order.IsSuccLimit o)
+lemma map_limit_transport {o : Ordinal.{u}} (ho : 𝒲                 o)
     {S₁ S₂ : DirectedGrpSys o} (hS : S₁ = S₂)
     {A₁ A₂ : SmallGroup.{u}} (hA : A₁ = A₂)
     (hL1 : A₁ = limitGroup o ho S₁) (hL2 : A₂ = limitGroup o ho S₂)
@@ -2762,7 +2772,7 @@ lemma map_limit_transport {o : Ordinal.{u}} (ho : Order.IsSuccLimit o)
     (SmallGroup.castEquiv hL1).toMonoidHom.comp m₁ = limitMap o ho S₁ x := by
   subst hS; subst hA; cases eq_of_heq hm; exact h
 
-lemma limitMap_comp {o : Ordinal.{u}} (ho : Order.IsSuccLimit o) (S : DirectedGrpSys o)
+lemma limitMap_comp {o : Ordinal.{u}} (ho : 𝒲                 o) (S : DirectedGrpSys o)
     {x y : Set.Iio o} (hxy : x ≤ y) :
     (limitMap o ho S y).comp (S.map hxy) = limitMap o ho S x := by
   have : Nonempty o.ToType := ⟨Ordinal.ToType.mk ⟨0, ho.bot_lt⟩⟩
@@ -2783,9 +2793,9 @@ lemma limitMap_comp {o : Ordinal.{u}} (ho : Order.IsSuccLimit o) (S : DirectedGr
 /-- Restrict a partial tower `AutTowerUpTo G α` to any `β ≤ α`. -/
 def restrictTower {G : SmallGroup.{u}} {α β : Ordinal.{u}}
     (T : AutTowerUpTo G α) (hβα : β ≤ α) : AutTowerUpTo G β where
-  obj x := T.obj ⟨x.1, Set.mem_Iic.mpr ((Set.mem_Iic.mp x.2).trans hβα)⟩
+  obj x := T.obj ⟨x.1, 𝒜.mpr           ((𝒜.mp           x.2).trans hβα)⟩
   map hij := T.map hij
-  map_id x := T.map_id ⟨x.1, Set.mem_Iic.mpr ((Set.mem_Iic.mp x.2).trans hβα)⟩
+  map_id x := T.map_id ⟨x.1, 𝒜.mpr           ((𝒜.mp           x.2).trans hβα)⟩
   map_comp h₁ h₂ := T.map_comp h₁ h₂
   obj_zero := T.obj_zero
   obj_succ γ h := T.obj_succ γ (h.trans hβα)
@@ -2802,7 +2812,7 @@ lemma autTowerUpTo_subsingleton (G : SmallGroup.{u}) (α : Ordinal.{u}) :
     intro T₁ T₂
     have hobj : T₁.obj = T₂.obj := by
       funext ⟨x, hx⟩
-      have hx0 : x = 0 := le_antisymm (Set.mem_Iic.mp hx) bot_le
+      have hx0 : x = 0 := le_antisymm (𝒜.mp           hx) bot_le
       subst hx0
       exact T₁.obj_zero.trans T₂.obj_zero.symm
     cases T₁ with | mk obj₁ map₁ map_id₁ map_comp₁ obj_zero₁ obj_succ₁ map_succ₁ obj_limit₁ map_limit₁ =>
@@ -2811,30 +2821,30 @@ lemma autTowerUpTo_subsingleton (G : SmallGroup.{u}) (α : Ordinal.{u}) :
     subst hobj
     congr 1
     funext ⟨x, hx⟩ ⟨y, hy⟩ hxy
-    have hx0 : x = 0 := le_antisymm (Set.mem_Iic.mp hx) bot_le
-    have hy0 : y = 0 := le_antisymm (Set.mem_Iic.mp hy) bot_le
+    have hx0 : x = 0 := le_antisymm (𝒜.mp           hx) bot_le
+    have hy0 : y = 0 := le_antisymm (𝒜.mp           hy) bot_le
     subst hx0; subst hy0
     exact (map_id₁ ⟨0, hx⟩).trans (map_id₂ ⟨0, hx⟩).symm
   | add_one β ih =>
-    rw [← Order.succ_eq_add_one]
+    rw [← 𝒱                    ]
     constructor
     intro T₁ T₂
-    have hres : restrictTower T₁ (Order.le_succ β) = restrictTower T₂ (Order.le_succ β) :=
+    have hres : restrictTower T₁ (𝒞             β) = restrictTower T₂ (𝒞             β) :=
       @Subsingleton.elim _ ih _ _
     have hobj_le : ∀ (x : Ordinal.{u}) (hx : x ≤ β),
-        T₁.obj ⟨x, Set.mem_Iic.mpr (hx.trans (Order.le_succ β))⟩ =
-        T₂.obj ⟨x, Set.mem_Iic.mpr (hx.trans (Order.le_succ β))⟩ :=
-      fun x hx => congrFun (congrArg AutTowerUpTo.obj hres) ⟨x, Set.mem_Iic.mpr hx⟩
+        T₁.obj ⟨x, 𝒜.mpr           (hx.trans (𝒞             β))⟩ =
+        T₂.obj ⟨x, 𝒜.mpr           (hx.trans (𝒞             β))⟩ :=
+      fun x hx => congrFun (congrArg AutTowerUpTo.obj hres) ⟨x, 𝒜.mpr           hx⟩
     have hobj : T₁.obj = T₂.obj := by
       funext ⟨x, hx⟩
-      rcases lt_or_eq_of_le (Set.mem_Iic.mp hx) with hlt | rfl
-      · exact hobj_le x (Order.le_of_lt_succ hlt)
+      rcases lt_or_eq_of_le (𝒜.mp           hx) with hlt | rfl
+      · exact hobj_le x (𝒳                   hlt)
       · rw [T₁.obj_succ β le_rfl, T₂.obj_succ β le_rfl, hobj_le β le_rfl]
     have hmap_le : ∀ {x y : Set.Iic β} (hxy : x ≤ y),
-        HEq (T₁.map (x := ⟨x.1, Set.mem_Iic.mpr ((Set.mem_Iic.mp x.2).trans (Order.le_succ β))⟩)
-                    (y := ⟨y.1, Set.mem_Iic.mpr ((Set.mem_Iic.mp y.2).trans (Order.le_succ β))⟩) hxy)
-            (T₂.map (x := ⟨x.1, Set.mem_Iic.mpr ((Set.mem_Iic.mp x.2).trans (Order.le_succ β))⟩)
-                    (y := ⟨y.1, Set.mem_Iic.mpr ((Set.mem_Iic.mp y.2).trans (Order.le_succ β))⟩) hxy) :=
+        HEq (T₁.map (x := ⟨x.1, 𝒜.mpr           ((𝒜.mp           x.2).trans (𝒞             β))⟩)
+                    (y := ⟨y.1, 𝒜.mpr           ((𝒜.mp           y.2).trans (𝒞             β))⟩) hxy)
+            (T₂.map (x := ⟨x.1, 𝒜.mpr           ((𝒜.mp           x.2).trans (𝒞             β))⟩)
+                    (y := ⟨y.1, 𝒜.mpr           ((𝒜.mp           y.2).trans (𝒞             β))⟩) hxy) :=
       fun {x y} hxy => map_heq_of_eq hres hxy
     cases T₁ with | mk obj₁ map₁ map_id₁ map_comp₁ obj_zero₁ obj_succ₁ map_succ₁ obj_limit₁ map_limit₁ =>
     cases T₂ with | mk obj₂ map₂ map_id₂ map_comp₂ obj_zero₂ obj_succ₂ map_succ₂ obj_limit₂ map_limit₂ =>
@@ -2842,31 +2852,31 @@ lemma autTowerUpTo_subsingleton (G : SmallGroup.{u}) (α : Ordinal.{u}) :
     subst hobj
     congr 1
     funext ⟨x, hx⟩ ⟨y, hy⟩ hxy
-    rcases lt_or_eq_of_le (Set.mem_Iic.mp hy) with hylt | rfl
-    · have hy' : y ≤ β := Order.le_of_lt_succ hylt
+    rcases lt_or_eq_of_le (𝒜.mp           hy) with hylt | rfl
+    · have hy' : y ≤ β := 𝒳                   hylt
       have hx' : x ≤ β := (show x ≤ y from hxy).trans hy'
-      exact eq_of_heq (hmap_le (x := ⟨x, Set.mem_Iic.mpr hx'⟩) (y := ⟨y, Set.mem_Iic.mpr hy'⟩) hxy)
-    · rcases lt_or_eq_of_le (Set.mem_Iic.mp hx) with hxlt | rfl
-      · have hx' : x ≤ β := Order.le_of_lt_succ hxlt
-        have hstep : map₁ (x := ⟨β, Set.mem_Iic.mpr (Order.le_succ β)⟩)
-              (y := ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩) (Order.le_succ β) =
-            map₂ (x := ⟨β, Set.mem_Iic.mpr (Order.le_succ β)⟩)
-              (y := ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩) (Order.le_succ β) := by
+      exact eq_of_heq (hmap_le (x := ⟨x, 𝒜.mpr           hx'⟩) (y := ⟨y, 𝒜.mpr           hy'⟩) hxy)
+    · rcases lt_or_eq_of_le (𝒜.mp           hx) with hxlt | rfl
+      · have hx' : x ≤ β := 𝒳                   hxlt
+        have hstep : map₁ (x := ⟨β, 𝒜.mpr           (𝒞             β)⟩)
+              (y := ⟨𝒥          β, 𝒜.mpr           le_rfl⟩) (𝒞             β) =
+            map₂ (x := ⟨β, 𝒜.mpr           (𝒞             β)⟩)
+              (y := ⟨𝒥          β, 𝒜.mpr           le_rfl⟩) (𝒞             β) := by
           ext a
           apply castEquiv_injective (obj_succ₁ β le_rfl)
           have hm1 := DFunLike.congr_fun (map_succ₁ β le_rfl) a
           have hm2 := DFunLike.congr_fun (map_succ₂ β le_rfl) a
           exact hm1.trans hm2.symm
-        have hcomp1 := map_comp₁ (x := ⟨x, hx⟩) (y := ⟨β, Set.mem_Iic.mpr (Order.le_succ β)⟩)
-          (z := ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩) hx' (Order.le_succ β)
-        have hcomp2 := map_comp₂ (x := ⟨x, hx⟩) (y := ⟨β, Set.mem_Iic.mpr (Order.le_succ β)⟩)
-          (z := ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩) hx' (Order.le_succ β)
-        have hprev : map₁ (x := ⟨x, hx⟩) (y := ⟨β, Set.mem_Iic.mpr (Order.le_succ β)⟩) hx' =
-            map₂ (x := ⟨x, hx⟩) (y := ⟨β, Set.mem_Iic.mpr (Order.le_succ β)⟩) hx' :=
-          eq_of_heq (hmap_le (x := ⟨x, Set.mem_Iic.mpr hx'⟩) (y := ⟨β, Set.mem_Iic.mpr le_rfl⟩) hx')
+        have hcomp1 := map_comp₁ (x := ⟨x, hx⟩) (y := ⟨β, 𝒜.mpr           (𝒞             β)⟩)
+          (z := ⟨𝒥          β, 𝒜.mpr           le_rfl⟩) hx' (𝒞             β)
+        have hcomp2 := map_comp₂ (x := ⟨x, hx⟩) (y := ⟨β, 𝒜.mpr           (𝒞             β)⟩)
+          (z := ⟨𝒥          β, 𝒜.mpr           le_rfl⟩) hx' (𝒞             β)
+        have hprev : map₁ (x := ⟨x, hx⟩) (y := ⟨β, 𝒜.mpr           (𝒞             β)⟩) hx' =
+            map₂ (x := ⟨x, hx⟩) (y := ⟨β, 𝒜.mpr           (𝒞             β)⟩) hx' :=
+          eq_of_heq (hmap_le (x := ⟨x, 𝒜.mpr           hx'⟩) (y := ⟨β, 𝒜.mpr           le_rfl⟩) hx')
         rw [hcomp1, hcomp2, hstep, hprev]
-      · exact (map_id₁ ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩).trans
-          (map_id₂ ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩).symm
+      · exact (map_id₁ ⟨𝒥          β, 𝒜.mpr           le_rfl⟩).trans
+          (map_id₂ ⟨𝒥          β, 𝒜.mpr           le_rfl⟩).symm
   | limit o ho ih =>
     constructor
     intro T₁ T₂
@@ -2874,28 +2884,28 @@ lemma autTowerUpTo_subsingleton (G : SmallGroup.{u}) (α : Ordinal.{u}) :
         restrictTower T₁ (le_of_lt hγ) = restrictTower T₂ (le_of_lt hγ) :=
       fun γ hγ => @Subsingleton.elim _ (ih γ hγ) _ _
     have hobj_lt : ∀ (x : Ordinal.{u}) (hx : x < o),
-        T₁.obj ⟨x, Set.mem_Iic.mpr (le_of_lt hx)⟩ = T₂.obj ⟨x, Set.mem_Iic.mpr (le_of_lt hx)⟩ :=
-      fun x hx => congrFun (congrArg AutTowerUpTo.obj (hres x hx)) ⟨x, Set.mem_Iic.mpr le_rfl⟩
+        T₁.obj ⟨x, 𝒜.mpr           (le_of_lt hx)⟩ = T₂.obj ⟨x, 𝒜.mpr           (le_of_lt hx)⟩ :=
+      fun x hx => congrFun (congrArg AutTowerUpTo.obj (hres x hx)) ⟨x, 𝒜.mpr           le_rfl⟩
     have hmap_lt : ∀ {x y : Set.Iio o} (hxy : x ≤ y),
-        HEq (T₁.map (x := ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩)
-                    (y := ⟨y.1, Set.mem_Iic.mpr (le_of_lt y.2)⟩) hxy)
-            (T₂.map (x := ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩)
-                    (y := ⟨y.1, Set.mem_Iic.mpr (le_of_lt y.2)⟩) hxy) := fun {x y} hxy =>
-      map_heq_of_eq (hres y.1 y.2) (x := ⟨x.1, Set.mem_Iic.mpr hxy⟩)
-        (y := ⟨y.1, Set.mem_Iic.mpr le_rfl⟩) hxy
+        HEq (T₁.map (x := ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩)
+                    (y := ⟨y.1, 𝒜.mpr           (le_of_lt y.2)⟩) hxy)
+            (T₂.map (x := ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩)
+                    (y := ⟨y.1, 𝒜.mpr           (le_of_lt y.2)⟩) hxy) := fun {x y} hxy =>
+      map_heq_of_eq (hres y.1 y.2) (x := ⟨x.1, 𝒜.mpr           hxy⟩)
+        (y := ⟨y.1, 𝒜.mpr           le_rfl⟩) hxy
     have hSys :
-        ({ obj := fun x : Set.Iio o => T₁.obj ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩
+        ({ obj := fun x : Set.Iio o => T₁.obj ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩
            map := fun hij => T₁.map hij
-           map_id := fun x => T₁.map_id ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩
+           map_id := fun x => T₁.map_id ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩
            map_comp := fun h₁ h₂ => T₁.map_comp h₁ h₂ } : DirectedGrpSys o) =
-        { obj := fun x : Set.Iio o => T₂.obj ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩
+        { obj := fun x : Set.Iio o => T₂.obj ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩
           map := fun hij => T₂.map hij
-          map_id := fun x => T₂.map_id ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩
+          map_id := fun x => T₂.map_id ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩
           map_comp := fun h₁ h₂ => T₂.map_comp h₁ h₂ } :=
       directedGrpSys_ext (fun x => hobj_lt x.1 x.2) (fun hxy => hmap_lt hxy)
     have hobj : T₁.obj = T₂.obj := by
       funext ⟨x, hx⟩
-      rcases lt_or_eq_of_le (Set.mem_Iic.mp hx) with hlt | heq
+      rcases lt_or_eq_of_le (𝒜.mp           hx) with hlt | heq
       · exact hobj_lt x hlt
       · subst x
         rw [T₁.obj_limit o ho le_rfl, T₂.obj_limit o ho le_rfl, hSys]
@@ -2905,17 +2915,17 @@ lemma autTowerUpTo_subsingleton (G : SmallGroup.{u}) (α : Ordinal.{u}) :
     subst hobj
     congr 1
     funext ⟨x, hx⟩ ⟨y, hy⟩ hxy
-    rcases lt_or_eq_of_le (Set.mem_Iic.mp hy) with hylt | hyo
+    rcases lt_or_eq_of_le (𝒜.mp           hy) with hylt | hyo
     · have hxlt : x < o := lt_of_le_of_lt hxy hylt
       exact eq_of_heq (hmap_lt (x := ⟨x, hxlt⟩) (y := ⟨y, hylt⟩) hxy)
     · subst y
-      rcases lt_or_eq_of_le (Set.mem_Iic.mp hx) with hxlt | hxo
+      rcases lt_or_eq_of_le (𝒜.mp           hx) with hxlt | hxo
       · exact eq_of_heq (limitMap_eq_of_sys_eq ho hSys (obj_limit₁ o ho le_rfl)
           (obj_limit₂ o ho le_rfl) ⟨x, hxlt⟩ _ _ (map_limit₁ o ho le_rfl ⟨x, hxlt⟩)
           (map_limit₂ o ho le_rfl ⟨x, hxlt⟩))
       · subst x
-        exact (map_id₁ ⟨o, Set.mem_Iic.mpr le_rfl⟩).trans
-          (map_id₂ ⟨o, Set.mem_Iic.mpr le_rfl⟩).symm
+        exact (map_id₁ ⟨o, 𝒜.mpr           le_rfl⟩).trans
+          (map_id₂ ⟨o, 𝒜.mpr           le_rfl⟩).symm
 
 /-- Existence of the partial automorphism tower `AutTowerUpTo G α` for every ordinal `α`. -/
 lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
@@ -2928,49 +2938,49 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
       map_id := fun _ => rfl
       map_comp := fun _ _ => rfl
       obj_zero := rfl
-      obj_succ := fun β h => absurd (lt_of_lt_of_le (Order.lt_succ β) h) (not_lt_of_ge bot_le)
-      map_succ := fun β h => absurd (lt_of_lt_of_le (Order.lt_succ β) h) (not_lt_of_ge bot_le)
+      obj_succ := fun β h => absurd (lt_of_lt_of_le (𝒾             β) h) (not_lt_of_ge bot_le)
+      map_succ := fun β h => absurd (lt_of_lt_of_le (𝒾             β) h) (not_lt_of_ge bot_le)
       obj_limit := fun o ho h => absurd (lt_of_lt_of_le ho.bot_lt h) (lt_irrefl 0)
       map_limit := fun o ho h => absurd (lt_of_lt_of_le ho.bot_lt h) (lt_irrefl 0) }⟩
   | add_one β ih =>
-    rw [← Order.succ_eq_add_one]
+    rw [← 𝒱                    ]
     obtain ⟨T⟩ := ih
-    let topGrp : SmallGroup.{u} := ⟨MulAut (T.obj ⟨β, Set.mem_Iic.mpr le_rfl⟩).carrier⟩
-    let obj' : Set.Iic (Order.succ β) → SmallGroup.{u} := fun x =>
-      if h : x.1 ≤ β then T.obj ⟨x.1, Set.mem_Iic.mpr h⟩ else topGrp
-    have hobj_le : ∀ (x : Set.Iic (Order.succ β)) (hx : x.1 ≤ β),
-        obj' x = T.obj ⟨x.1, Set.mem_Iic.mpr hx⟩ := fun x hx => dif_pos hx
-    have hobj_top : obj' ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩ = topGrp :=
-      dif_neg (not_le_of_gt (Order.lt_succ β))
-    let map' : ∀ {x y : Set.Iic (Order.succ β)}, x ≤ y → (obj' x).carrier →* (obj' y).carrier :=
+    let topGrp : SmallGroup.{u} := ⟨MulAut (T.obj ⟨β, 𝒜.mpr           le_rfl⟩).carrier⟩
+    let obj' : Set.Iic (𝒥          β) → SmallGroup.{u} := fun x =>
+      if h : x.1 ≤ β then T.obj ⟨x.1, 𝒜.mpr           h⟩ else topGrp
+    have hobj_le : ∀ (x : Set.Iic (𝒥          β)) (hx : x.1 ≤ β),
+        obj' x = T.obj ⟨x.1, 𝒜.mpr           hx⟩ := fun x hx => dif_pos hx
+    have hobj_top : obj' ⟨𝒥          β, 𝒜.mpr           le_rfl⟩ = topGrp :=
+      dif_neg (not_le_of_gt (𝒾             β))
+    let map' : ∀ {x y : Set.Iic (𝒥          β)}, x ≤ y → (obj' x).carrier →* (obj' y).carrier :=
       fun {x y} hxy =>
         if hy : y.1 ≤ β then
           have hx : x.1 ≤ β := (show x.1 ≤ y.1 from hxy).trans hy
           ((SmallGroup.castEquiv (hobj_le y hy).symm).toMonoidHom.comp
-            (T.map (x := ⟨x.1, Set.mem_Iic.mpr hx⟩) (y := ⟨y.1, Set.mem_Iic.mpr hy⟩) hxy)).comp
+            (T.map (x := ⟨x.1, 𝒜.mpr           hx⟩) (y := ⟨y.1, 𝒜.mpr           hy⟩) hxy)).comp
             (SmallGroup.castEquiv (hobj_le x hx)).toMonoidHom
         else if hx : x.1 ≤ β then
-          have hyeq : y = ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩ :=
-            Subtype.ext (le_antisymm (Set.mem_Iic.mp y.2) (Order.succ_le_of_lt (lt_of_not_ge hy)))
+          have hyeq : y = ⟨𝒥          β, 𝒜.mpr           le_rfl⟩ :=
+            Subtype.ext (le_antisymm (𝒜.mp           y.2) (𝒹                   (lt_of_not_ge hy)))
           have hytop : obj' y = topGrp := by rw [hyeq, hobj_top]
           ((SmallGroup.castEquiv hytop.symm).toMonoidHom.comp
-            ((MulAut.conj (G := (T.obj ⟨β, Set.mem_Iic.mpr le_rfl⟩).carrier)).comp
-              (T.map (x := ⟨x.1, Set.mem_Iic.mpr hx⟩) (y := ⟨β, Set.mem_Iic.mpr le_rfl⟩) hx))).comp
+            ((MulAut.conj (G := (T.obj ⟨β, 𝒜.mpr           le_rfl⟩).carrier)).comp
+              (T.map (x := ⟨x.1, 𝒜.mpr           hx⟩) (y := ⟨β, 𝒜.mpr           le_rfl⟩) hx))).comp
             (SmallGroup.castEquiv (hobj_le x hx)).toMonoidHom
         else
           have hxeq : x = y := Subtype.ext (le_antisymm hxy
-            (le_trans (Set.mem_Iic.mp y.2) (Order.succ_le_of_lt (lt_of_not_ge hx))))
+            (le_trans (𝒜.mp           y.2) (𝒹                   (lt_of_not_ge hx))))
           (SmallGroup.castEquiv (congrArg obj' hxeq)).toMonoidHom
-    have hmap_le_heq : ∀ {x y : Set.Iic (Order.succ β)} (hx : x.1 ≤ β) (hy : y.1 ≤ β) (hxy : x ≤ y),
+    have hmap_le_heq : ∀ {x y : Set.Iic (𝒥          β)} (hx : x.1 ≤ β) (hy : y.1 ≤ β) (hxy : x ≤ y),
         HEq (map' hxy)
-            (T.map (x := ⟨x.1, Set.mem_Iic.mpr hx⟩) (y := ⟨y.1, Set.mem_Iic.mpr hy⟩) hxy) := by
+            (T.map (x := ⟨x.1, 𝒜.mpr           hx⟩) (y := ⟨y.1, 𝒜.mpr           hy⟩) hxy) := by
       intro x y hx hy hxy
       apply monoidHom_heq_of_cast (hobj_le x hx) (hobj_le y hy)
       intro a
       dsimp only [map']
       rw [dif_pos hy]
       simp [castEquiv_apply_comp, castEquiv_self]
-    have hmap_id' : ∀ x : Set.Iic (Order.succ β), map' (le_refl x) = MonoidHom.id _ := by
+    have hmap_id' : ∀ x : Set.Iic (𝒥          β), map' (le_refl x) = MonoidHom.id _ := by
       intro x
       dsimp only [map']
       by_cases hx : x.1 ≤ β
@@ -2979,7 +2989,7 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
         simp [castEquiv_apply_comp, castEquiv_self]
       · rw [dif_neg hx, dif_neg hx]
         rfl
-    have hmap_comp' : ∀ {x y z : Set.Iic (Order.succ β)} (h₁ : x ≤ y) (h₂ : y ≤ z),
+    have hmap_comp' : ∀ {x y z : Set.Iic (𝒥          β)} (h₁ : x ≤ y) (h₂ : y ≤ z),
         map' (h₁.trans h₂) = (map' h₂).comp (map' h₁) := by
       intro x y z h₁ h₂
       dsimp only [map']
@@ -2990,8 +3000,8 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
         ext a
         simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
           castEquiv_apply_comp, castEquiv_self]
-        have hc := DFunLike.congr_fun (T.map_comp (x := ⟨x.1, Set.mem_Iic.mpr hx⟩)
-          (y := ⟨y.1, Set.mem_Iic.mpr hy⟩) (z := ⟨z.1, Set.mem_Iic.mpr hz⟩) h₁ h₂)
+        have hc := DFunLike.congr_fun (T.map_comp (x := ⟨x.1, 𝒜.mpr           hx⟩)
+          (y := ⟨y.1, 𝒜.mpr           hy⟩) (z := ⟨z.1, 𝒜.mpr           hz⟩) h₁ h₂)
           (SmallGroup.castEquiv (hobj_le x hx) a)
         exact congrArg (SmallGroup.castEquiv (hobj_le z hz).symm) hc
       · simp only [dif_neg hz]
@@ -3001,13 +3011,13 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
           ext a
           simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
             castEquiv_apply_comp, castEquiv_self]
-          have hc := DFunLike.congr_fun (T.map_comp (x := ⟨x.1, Set.mem_Iic.mpr hx⟩)
-            (y := ⟨y.1, Set.mem_Iic.mpr hy⟩) (z := ⟨β, Set.mem_Iic.mpr le_rfl⟩) h₁ hy)
+          have hc := DFunLike.congr_fun (T.map_comp (x := ⟨x.1, 𝒜.mpr           hx⟩)
+            (y := ⟨y.1, 𝒜.mpr           hy⟩) (z := ⟨β, 𝒜.mpr           le_rfl⟩) h₁ hy)
             (SmallGroup.castEquiv (hobj_le x hx) a)
           exact congrArg (fun u => SmallGroup.castEquiv (A := topGrp) _ (MulAut.conj u)) hc
         · simp only [dif_neg hy]
           have hyz : y = z := Subtype.ext (le_antisymm h₂
-            (le_trans (Set.mem_Iic.mp z.2) (Order.succ_le_of_lt (lt_of_not_ge hy))))
+            (le_trans (𝒜.mp           z.2) (𝒹                   (lt_of_not_ge hy))))
           subst hyz
           by_cases hx : x.1 ≤ β
           · simp only [dif_pos hx]
@@ -3021,43 +3031,43 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
       map_comp := hmap_comp'
       obj_zero := (hobj_le _ bot_le).trans T.obj_zero
       obj_succ := fun γ h => by
-        by_cases hγ : Order.succ γ ≤ β
-        · rw [hobj_le _ hγ, hobj_le _ ((Order.le_succ γ).trans hγ)]
+        by_cases hγ : 𝒥          γ ≤ β
+        · rw [hobj_le _ hγ, hobj_le _ ((𝒞             γ).trans hγ)]
           exact T.obj_succ γ hγ
         · have hγeq : γ = β :=
-            le_antisymm (Order.le_of_succ_le_succ h) (Order.le_of_lt_succ (lt_of_not_ge hγ))
+            le_antisymm (𝓀                        h) (𝒳                   (lt_of_not_ge hγ))
           subst hγeq
           rw [hobj_top, hobj_le _ le_rfl]
       map_succ := fun γ h => by
-        by_cases hγ : Order.succ γ ≤ β
-        · exact map_succ_transport (hobj_le _ ((Order.le_succ γ).trans hγ)) (hobj_le _ hγ)
+        by_cases hγ : 𝒥          γ ≤ β
+        · exact map_succ_transport (hobj_le _ ((𝒞             γ).trans hγ)) (hobj_le _ hγ)
             _ (T.obj_succ γ hγ) _ _
-            (hmap_le_heq ((Order.le_succ γ).trans hγ) hγ (Order.le_succ γ))
+            (hmap_le_heq ((𝒞             γ).trans hγ) hγ (𝒞             γ))
             (T.map_succ γ hγ)
         · have hγeq : γ = β :=
-            le_antisymm (Order.le_of_succ_le_succ h) (Order.le_of_lt_succ (lt_of_not_ge hγ))
+            le_antisymm (𝓀                        h) (𝒳                   (lt_of_not_ge hγ))
           subst hγeq
           have hm : HEq
-              (map' (x := ⟨γ, Set.mem_Iic.mpr (Order.le_succ γ)⟩)
-                    (y := ⟨Order.succ γ, Set.mem_Iic.mpr le_rfl⟩) (Order.le_succ γ))
-              (MulAut.conj (G := (T.obj ⟨γ, Set.mem_Iic.mpr le_rfl⟩).carrier)) := by
+              (map' (x := ⟨γ, 𝒜.mpr           (𝒞             γ)⟩)
+                    (y := ⟨𝒥          γ, 𝒜.mpr           le_rfl⟩) (𝒞             γ))
+              (MulAut.conj (G := (T.obj ⟨γ, 𝒜.mpr           le_rfl⟩).carrier)) := by
             apply monoidHom_heq_of_cast (hobj_le _ le_rfl) hobj_top
             intro a
             dsimp only [map']
-            rw [dif_neg (not_le_of_gt (Order.lt_succ γ)), dif_pos le_rfl]
+            rw [dif_neg (not_le_of_gt (𝒾             γ)), dif_pos le_rfl]
             simp [T.map_id, castEquiv_apply_comp, castEquiv_self]
           exact map_succ_transport (hobj_le _ le_rfl) hobj_top _ rfl _ _ hm rfl
       obj_limit := fun o ho h => by
         have ho_le : o ≤ β := by
           rcases lt_or_eq_of_le h with hlt | rfl
-          · exact Order.le_of_lt_succ hlt
-          · exact absurd ho.isSuccPrelimit (Order.not_isSuccPrelimit_succ β)
+          · exact 𝒳                   hlt
+          · exact absurd ho.isSuccPrelimit (𝒵                             β)
         have hSys :
-            ({ obj := fun x : Set.Iio o => obj' ⟨x.1, Set.mem_Iic.mpr (le_of_lt (lt_of_lt_of_le x.2 h))⟩
+            ({ obj := fun x : Set.Iio o => obj' ⟨x.1, 𝒜.mpr           (le_of_lt (lt_of_lt_of_le x.2 h))⟩
                map := fun hij => map' hij
                map_id := fun x => hmap_id' _
                map_comp := fun h₁ h₂ => hmap_comp' h₁ h₂ } : DirectedGrpSys o) =
-            { obj := fun x : Set.Iio o => T.obj ⟨x.1, Set.mem_Iic.mpr (le_of_lt (lt_of_lt_of_le x.2 ho_le))⟩
+            { obj := fun x : Set.Iio o => T.obj ⟨x.1, 𝒜.mpr           (le_of_lt (lt_of_lt_of_le x.2 ho_le))⟩
               map := fun hij => T.map hij
               map_id := fun x => T.map_id _
               map_comp := fun h₁ h₂ => T.map_comp h₁ h₂ } :=
@@ -3070,14 +3080,14 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
       map_limit := fun o ho h x => by
         have ho_le : o ≤ β := by
           rcases lt_or_eq_of_le h with hlt | rfl
-          · exact Order.le_of_lt_succ hlt
-          · exact absurd ho.isSuccPrelimit (Order.not_isSuccPrelimit_succ β)
+          · exact 𝒳                   hlt
+          · exact absurd ho.isSuccPrelimit (𝒵                             β)
         have hSys :
-            ({ obj := fun z : Set.Iio o => obj' ⟨z.1, Set.mem_Iic.mpr (le_of_lt (lt_of_lt_of_le z.2 h))⟩
+            ({ obj := fun z : Set.Iio o => obj' ⟨z.1, 𝒜.mpr           (le_of_lt (lt_of_lt_of_le z.2 h))⟩
                map := fun hij => map' hij
                map_id := fun z => hmap_id' _
                map_comp := fun h₁ h₂ => hmap_comp' h₁ h₂ } : DirectedGrpSys o) =
-            { obj := fun z : Set.Iio o => T.obj ⟨z.1, Set.mem_Iic.mpr (le_of_lt (lt_of_lt_of_le z.2 ho_le))⟩
+            { obj := fun z : Set.Iio o => T.obj ⟨z.1, 𝒜.mpr           (le_of_lt (lt_of_lt_of_le z.2 ho_le))⟩
               map := fun hij => T.map hij
               map_id := fun z => T.map_id _
               map_comp := fun h₁ h₂ => T.map_comp h₁ h₂ } :=
@@ -3094,33 +3104,33 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
         restrictTower (T y) hxy = T x := fun {x y} hxy =>
       @Subsingleton.elim _ (autTowerUpTo_subsingleton G x.1) _ _
     have hobj_compat : ∀ {x y : Set.Iio o} (hxy : x ≤ y),
-        (T x).obj ⟨x.1, Set.mem_Iic.mpr le_rfl⟩ = (T y).obj ⟨x.1, Set.mem_Iic.mpr hxy⟩ :=
+        (T x).obj ⟨x.1, 𝒜.mpr           le_rfl⟩ = (T y).obj ⟨x.1, 𝒜.mpr           hxy⟩ :=
       fun {x y} hxy =>
-        (congrFun (congrArg AutTowerUpTo.obj (hcompat hxy)) ⟨x.1, Set.mem_Iic.mpr le_rfl⟩).symm
+        (congrFun (congrArg AutTowerUpTo.obj (hcompat hxy)) ⟨x.1, 𝒜.mpr           le_rfl⟩).symm
     let S : DirectedGrpSys o :=
-      { obj := fun x => (T x).obj ⟨x.1, Set.mem_Iic.mpr le_rfl⟩
+      { obj := fun x => (T x).obj ⟨x.1, 𝒜.mpr           le_rfl⟩
         map := fun {x y} hxy =>
-          ((T y).map (x := ⟨x.1, Set.mem_Iic.mpr hxy⟩) (y := ⟨y.1, Set.mem_Iic.mpr le_rfl⟩) hxy).comp
+          ((T y).map (x := ⟨x.1, 𝒜.mpr           hxy⟩) (y := ⟨y.1, 𝒜.mpr           le_rfl⟩) hxy).comp
             (SmallGroup.castEquiv (hobj_compat hxy)).toMonoidHom
         map_id := fun x => by
           ext a
           simp [(T x).map_id, castEquiv_self]
         map_comp := fun {x y z} h₁ h₂ => by
           have hcomp_z := (T z).map_comp
-            (x := ⟨x.1, Set.mem_Iic.mpr (h₁.trans h₂)⟩)
-            (y := ⟨y.1, Set.mem_Iic.mpr h₂⟩)
-            (z := ⟨z.1, Set.mem_Iic.mpr le_rfl⟩) h₁ h₂
+            (x := ⟨x.1, 𝒜.mpr           (h₁.trans h₂)⟩)
+            (y := ⟨y.1, 𝒜.mpr           h₂⟩)
+            (z := ⟨z.1, 𝒜.mpr           le_rfl⟩) h₁ h₂
           have hmap_yz : HEq
-              ((T y).map (x := ⟨x.1, Set.mem_Iic.mpr h₁⟩) (y := ⟨y.1, Set.mem_Iic.mpr le_rfl⟩) h₁)
-              ((T z).map (x := ⟨x.1, Set.mem_Iic.mpr (h₁.trans h₂)⟩) (y := ⟨y.1, Set.mem_Iic.mpr h₂⟩) h₁) :=
-            (map_heq_of_eq (hcompat h₂) (x := ⟨x.1, Set.mem_Iic.mpr h₁⟩)
-              (y := ⟨y.1, Set.mem_Iic.mpr le_rfl⟩) h₁).symm
-          have hox : (T y).obj ⟨x.1, Set.mem_Iic.mpr h₁⟩ =
-              (T z).obj ⟨x.1, Set.mem_Iic.mpr (h₁.trans h₂)⟩ :=
-            (congrFun (congrArg AutTowerUpTo.obj (hcompat h₂)) ⟨x.1, Set.mem_Iic.mpr h₁⟩).symm
-          have hoy : (T y).obj ⟨y.1, Set.mem_Iic.mpr le_rfl⟩ =
-              (T z).obj ⟨y.1, Set.mem_Iic.mpr h₂⟩ :=
-            (congrFun (congrArg AutTowerUpTo.obj (hcompat h₂)) ⟨y.1, Set.mem_Iic.mpr le_rfl⟩).symm
+              ((T y).map (x := ⟨x.1, 𝒜.mpr           h₁⟩) (y := ⟨y.1, 𝒜.mpr           le_rfl⟩) h₁)
+              ((T z).map (x := ⟨x.1, 𝒜.mpr           (h₁.trans h₂)⟩) (y := ⟨y.1, 𝒜.mpr           h₂⟩) h₁) :=
+            (map_heq_of_eq (hcompat h₂) (x := ⟨x.1, 𝒜.mpr           h₁⟩)
+              (y := ⟨y.1, 𝒜.mpr           le_rfl⟩) h₁).symm
+          have hox : (T y).obj ⟨x.1, 𝒜.mpr           h₁⟩ =
+              (T z).obj ⟨x.1, 𝒜.mpr           (h₁.trans h₂)⟩ :=
+            (congrFun (congrArg AutTowerUpTo.obj (hcompat h₂)) ⟨x.1, 𝒜.mpr           h₁⟩).symm
+          have hoy : (T y).obj ⟨y.1, 𝒜.mpr           le_rfl⟩ =
+              (T z).obj ⟨y.1, 𝒜.mpr           h₂⟩ :=
+            (congrFun (congrArg AutTowerUpTo.obj (hcompat h₂)) ⟨y.1, 𝒜.mpr           le_rfl⟩).symm
           ext a
           simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, hcomp_z]
           congr 1
@@ -3131,7 +3141,7 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
       if h : x.1 < o then S.obj ⟨x.1, h⟩ else limitGroup o ho S
     have hobj_lt : ∀ (x : Set.Iic o) (hx : x.1 < o), obj' x = S.obj ⟨x.1, hx⟩ :=
       fun x hx => dif_pos hx
-    have hobj_top : obj' ⟨o, Set.mem_Iic.mpr le_rfl⟩ = limitGroup o ho S := dif_neg (lt_irrefl o)
+    have hobj_top : obj' ⟨o, 𝒜.mpr           le_rfl⟩ = limitGroup o ho S := dif_neg (lt_irrefl o)
     let map' : ∀ {x y : Set.Iic o}, x ≤ y → (obj' x).carrier →* (obj' y).carrier :=
       fun {x y} hxy =>
         if hy : y.1 < o then
@@ -3140,15 +3150,15 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
             (S.map (x := ⟨x.1, hx⟩) (y := ⟨y.1, hy⟩) hxy)).comp
             (SmallGroup.castEquiv (hobj_lt x hx)).toMonoidHom
         else if hx : x.1 < o then
-          have hyeq : y = ⟨o, Set.mem_Iic.mpr le_rfl⟩ :=
-            Subtype.ext (le_antisymm (Set.mem_Iic.mp y.2) (le_of_not_gt hy))
+          have hyeq : y = ⟨o, 𝒜.mpr           le_rfl⟩ :=
+            Subtype.ext (le_antisymm (𝒜.mp           y.2) (le_of_not_gt hy))
           have hytop : obj' y = limitGroup o ho S := by rw [hyeq, hobj_top]
           ((SmallGroup.castEquiv hytop.symm).toMonoidHom.comp
             (limitMap o ho S ⟨x.1, hx⟩)).comp
             (SmallGroup.castEquiv (hobj_lt x hx)).toMonoidHom
         else
           have hxeq : x = y := Subtype.ext (le_antisymm hxy
-            (le_trans (Set.mem_Iic.mp y.2) (le_of_not_gt hx)))
+            (le_trans (𝒜.mp           y.2) (le_of_not_gt hx)))
           (SmallGroup.castEquiv (congrArg obj' hxeq)).toMonoidHom
     have hmap_id' : ∀ x : Set.Iic o, map' (le_refl x) = MonoidHom.id _ := by
       intro x
@@ -3183,7 +3193,7 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
           exact congrArg (SmallGroup.castEquiv _) hlm.symm
         · simp only [dif_neg hy]
           have hyz : y = z := Subtype.ext (le_antisymm h₂
-            (le_trans (Set.mem_Iic.mp z.2) (le_of_not_gt hy)))
+            (le_trans (𝒜.mp           z.2) (le_of_not_gt hy)))
           subst hyz
           by_cases hx : x.1 < o
           · simp only [dif_pos hx]
@@ -3191,7 +3201,7 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
           · simp only [dif_neg hx]
             ext a; simp [castEquiv_self]
     have hSys_eq :
-        ({ obj := fun x : Set.Iio o => obj' ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩
+        ({ obj := fun x : Set.Iio o => obj' ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩
            map := fun hij => map' hij
            map_id := fun x => hmap_id' _
            map_comp := fun h₁ h₂ => hmap_comp' h₁ h₂ } : DirectedGrpSys o) = S := by
@@ -3199,31 +3209,31 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
       apply monoidHom_heq_of_cast (hobj_lt _ x.2) (hobj_lt _ y.2)
       intro a
       dsimp only [map']
-      rw [dif_pos (Set.mem_Iio.mp y.2)]
+      rw [dif_pos (𝓉.mp           y.2)]
       simp [castEquiv_apply_comp, castEquiv_self]
     have hobj_T : ∀ (γ : Set.Iio o) (x : Set.Iic γ.1),
-        obj' ⟨x.1, Set.mem_Iic.mpr (le_of_lt (lt_of_le_of_lt (Set.mem_Iic.mp x.2) γ.2))⟩ =
+        obj' ⟨x.1, 𝒜.mpr           (le_of_lt (lt_of_le_of_lt (𝒜.mp           x.2) γ.2))⟩ =
           (T γ).obj x := by
       intro γ x
-      rw [hobj_lt _ (lt_of_le_of_lt (Set.mem_Iic.mp x.2) γ.2)]
-      exact hobj_compat (x := ⟨x.1, lt_of_le_of_lt (Set.mem_Iic.mp x.2) γ.2⟩) (y := γ) x.2
+      rw [hobj_lt _ (lt_of_le_of_lt (𝒜.mp           x.2) γ.2)]
+      exact hobj_compat (x := ⟨x.1, lt_of_le_of_lt (𝒜.mp           x.2) γ.2⟩) (y := γ) x.2
     have hmap_T : ∀ (γ : Set.Iio o) {x y : Set.Iic γ.1} (hxy : x ≤ y),
-        HEq (map' (x := ⟨x.1, Set.mem_Iic.mpr (le_of_lt (lt_of_le_of_lt (Set.mem_Iic.mp x.2) γ.2))⟩)
-                  (y := ⟨y.1, Set.mem_Iic.mpr (le_of_lt (lt_of_le_of_lt (Set.mem_Iic.mp y.2) γ.2))⟩) hxy)
+        HEq (map' (x := ⟨x.1, 𝒜.mpr           (le_of_lt (lt_of_le_of_lt (𝒜.mp           x.2) γ.2))⟩)
+                  (y := ⟨y.1, 𝒜.mpr           (le_of_lt (lt_of_le_of_lt (𝒜.mp           y.2) γ.2))⟩) hxy)
             ((T γ).map hxy) := by
       intro γ x y hxy
-      have hy_lt : y.1 < o := lt_of_le_of_lt (Set.mem_Iic.mp y.2) γ.2
-      have hx_lt : x.1 < o := lt_of_le_of_lt (Set.mem_Iic.mp x.2) γ.2
-      have hres_y : restrictTower (T γ) (Set.mem_Iic.mp y.2) = T ⟨y.1, hy_lt⟩ :=
-        hcompat (x := ⟨y.1, hy_lt⟩) (y := γ) (Set.mem_Iic.mp y.2)
-      have hmy : HEq ((T ⟨y.1, hy_lt⟩).map (x := ⟨x.1, Set.mem_Iic.mpr hxy⟩)
-            (y := ⟨y.1, Set.mem_Iic.mpr le_rfl⟩) hxy) ((T γ).map hxy) :=
-        (map_heq_of_eq hres_y (x := ⟨x.1, Set.mem_Iic.mpr hxy⟩)
-          (y := ⟨y.1, Set.mem_Iic.mpr le_rfl⟩) hxy).symm
-      have hox3 : (T ⟨y.1, hy_lt⟩).obj ⟨x.1, Set.mem_Iic.mpr hxy⟩ = (T γ).obj x :=
-        (congrFun (congrArg AutTowerUpTo.obj hres_y) ⟨x.1, Set.mem_Iic.mpr hxy⟩).symm
-      have hoy3 : (T ⟨y.1, hy_lt⟩).obj ⟨y.1, Set.mem_Iic.mpr le_rfl⟩ = (T γ).obj y :=
-        (congrFun (congrArg AutTowerUpTo.obj hres_y) ⟨y.1, Set.mem_Iic.mpr le_rfl⟩).symm
+      have hy_lt : y.1 < o := lt_of_le_of_lt (𝒜.mp           y.2) γ.2
+      have hx_lt : x.1 < o := lt_of_le_of_lt (𝒜.mp           x.2) γ.2
+      have hres_y : restrictTower (T γ) (𝒜.mp           y.2) = T ⟨y.1, hy_lt⟩ :=
+        hcompat (x := ⟨y.1, hy_lt⟩) (y := γ) (𝒜.mp           y.2)
+      have hmy : HEq ((T ⟨y.1, hy_lt⟩).map (x := ⟨x.1, 𝒜.mpr           hxy⟩)
+            (y := ⟨y.1, 𝒜.mpr           le_rfl⟩) hxy) ((T γ).map hxy) :=
+        (map_heq_of_eq hres_y (x := ⟨x.1, 𝒜.mpr           hxy⟩)
+          (y := ⟨y.1, 𝒜.mpr           le_rfl⟩) hxy).symm
+      have hox3 : (T ⟨y.1, hy_lt⟩).obj ⟨x.1, 𝒜.mpr           hxy⟩ = (T γ).obj x :=
+        (congrFun (congrArg AutTowerUpTo.obj hres_y) ⟨x.1, 𝒜.mpr           hxy⟩).symm
+      have hoy3 : (T ⟨y.1, hy_lt⟩).obj ⟨y.1, 𝒜.mpr           le_rfl⟩ = (T γ).obj y :=
+        (congrFun (congrArg AutTowerUpTo.obj hres_y) ⟨y.1, 𝒜.mpr           le_rfl⟩).symm
       apply monoidHom_heq_of_cast (hobj_T γ x) (hobj_T γ y)
       intro a
       dsimp only [map']
@@ -3240,79 +3250,79 @@ lemma autTowerUpTo_nonempty (G : SmallGroup.{u}) (α : Ordinal.{u}) :
       map := map'
       map_id := hmap_id'
       map_comp := hmap_comp'
-      obj_zero := (hobj_T ⟨0, ho.bot_lt⟩ ⟨0, Set.mem_Iic.mpr le_rfl⟩).trans
+      obj_zero := (hobj_T ⟨0, ho.bot_lt⟩ ⟨0, 𝒜.mpr           le_rfl⟩).trans
         (T ⟨0, ho.bot_lt⟩).obj_zero
       obj_succ := fun β h => by
-        have hlt : Order.succ β < o := by
+        have hlt : 𝒥          β < o := by
           rcases lt_or_eq_of_le h with hlt | heq
           · exact hlt
-          · exact absurd (heq ▸ ho.isSuccPrelimit) (Order.not_isSuccPrelimit_succ β)
-        let γ : Set.Iio o := ⟨Order.succ β, hlt⟩
-        rw [hobj_T γ ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩,
-            hobj_T γ ⟨β, Set.mem_Iic.mpr (Order.le_succ β)⟩]
+          · exact absurd (heq ▸ ho.isSuccPrelimit) (𝒵                             β)
+        let γ : Set.Iio o := ⟨𝒥          β, hlt⟩
+        rw [hobj_T γ ⟨𝒥          β, 𝒜.mpr           le_rfl⟩,
+            hobj_T γ ⟨β, 𝒜.mpr           (𝒞             β)⟩]
         exact (T γ).obj_succ β le_rfl
       map_succ := fun β h => by
-        have hlt : Order.succ β < o := by
+        have hlt : 𝒥          β < o := by
           rcases lt_or_eq_of_le h with hlt | heq
           · exact hlt
-          · exact absurd (heq ▸ ho.isSuccPrelimit) (Order.not_isSuccPrelimit_succ β)
-        let γ : Set.Iio o := ⟨Order.succ β, hlt⟩
+          · exact absurd (heq ▸ ho.isSuccPrelimit) (𝒵                             β)
+        let γ : Set.Iio o := ⟨𝒥          β, hlt⟩
         exact map_succ_transport
-          (hobj_T γ ⟨β, Set.mem_Iic.mpr (Order.le_succ β)⟩)
-          (hobj_T γ ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩)
+          (hobj_T γ ⟨β, 𝒜.mpr           (𝒞             β)⟩)
+          (hobj_T γ ⟨𝒥          β, 𝒜.mpr           le_rfl⟩)
           _ ((T γ).obj_succ β le_rfl) _ _
-          (hmap_T γ (x := ⟨β, Set.mem_Iic.mpr (Order.le_succ β)⟩)
-            (y := ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩) (Order.le_succ β))
+          (hmap_T γ (x := ⟨β, 𝒜.mpr           (𝒞             β)⟩)
+            (y := ⟨𝒥          β, 𝒜.mpr           le_rfl⟩) (𝒞             β))
           ((T γ).map_succ β le_rfl)
       obj_limit := fun o' ho' h => by
         rcases lt_or_eq_of_le h with hlt | rfl
         · let γ : Set.Iio o := ⟨o', hlt⟩
           have hSys' :
-              ({ obj := fun x : Set.Iio o' => obj' ⟨x.1, Set.mem_Iic.mpr (le_of_lt (lt_of_lt_of_le x.2 h))⟩
+              ({ obj := fun x : Set.Iio o' => obj' ⟨x.1, 𝒜.mpr           (le_of_lt (lt_of_lt_of_le x.2 h))⟩
                  map := fun hij => map' hij
                  map_id := fun x => hmap_id' _
                  map_comp := fun h₁ h₂ => hmap_comp' h₁ h₂ } : DirectedGrpSys o') =
-              { obj := fun x : Set.Iio o' => (T γ).obj ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩
+              { obj := fun x : Set.Iio o' => (T γ).obj ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩
                 map := fun hij => (T γ).map hij
                 map_id := fun x => (T γ).map_id _
                 map_comp := fun h₁ h₂ => (T γ).map_comp h₁ h₂ } :=
             directedGrpSys_ext
-              (fun x => hobj_T γ ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩)
-              (fun {x y} hxy => hmap_T γ (x := ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩)
-                (y := ⟨y.1, Set.mem_Iic.mpr (le_of_lt y.2)⟩) hxy)
-          rw [hobj_T γ ⟨o', Set.mem_Iic.mpr le_rfl⟩, hSys']
+              (fun x => hobj_T γ ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩)
+              (fun {x y} hxy => hmap_T γ (x := ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩)
+                (y := ⟨y.1, 𝒜.mpr           (le_of_lt y.2)⟩) hxy)
+          rw [hobj_T γ ⟨o', 𝒜.mpr           le_rfl⟩, hSys']
           exact (T γ).obj_limit o' ho' le_rfl
         · rw [hobj_top, hSys_eq]
       map_limit := fun o' ho' h x => by
         rcases lt_or_eq_of_le h with hlt | heq
         · let γ : Set.Iio o := ⟨o', hlt⟩
           have hSys' :
-              ({ obj := fun z : Set.Iio o' => obj' ⟨z.1, Set.mem_Iic.mpr (le_of_lt (lt_of_lt_of_le z.2 h))⟩
+              ({ obj := fun z : Set.Iio o' => obj' ⟨z.1, 𝒜.mpr           (le_of_lt (lt_of_lt_of_le z.2 h))⟩
                  map := fun hij => map' hij
                  map_id := fun z => hmap_id' _
                  map_comp := fun h₁ h₂ => hmap_comp' h₁ h₂ } : DirectedGrpSys o') =
-              { obj := fun z : Set.Iio o' => (T γ).obj ⟨z.1, Set.mem_Iic.mpr (le_of_lt z.2)⟩
+              { obj := fun z : Set.Iio o' => (T γ).obj ⟨z.1, 𝒜.mpr           (le_of_lt z.2)⟩
                 map := fun hij => (T γ).map hij
                 map_id := fun z => (T γ).map_id _
                 map_comp := fun h₁ h₂ => (T γ).map_comp h₁ h₂ } :=
             directedGrpSys_ext
-              (fun z => hobj_T γ ⟨z.1, Set.mem_Iic.mpr (le_of_lt z.2)⟩)
-              (fun {x₁ y₁} hxy => hmap_T γ (x := ⟨x₁.1, Set.mem_Iic.mpr (le_of_lt x₁.2)⟩)
-                (y := ⟨y₁.1, Set.mem_Iic.mpr (le_of_lt y₁.2)⟩) hxy)
-          exact map_limit_transport ho' hSys' (hobj_T γ ⟨o', Set.mem_Iic.mpr le_rfl⟩) _
+              (fun z => hobj_T γ ⟨z.1, 𝒜.mpr           (le_of_lt z.2)⟩)
+              (fun {x₁ y₁} hxy => hmap_T γ (x := ⟨x₁.1, 𝒜.mpr           (le_of_lt x₁.2)⟩)
+                (y := ⟨y₁.1, 𝒜.mpr           (le_of_lt y₁.2)⟩) hxy)
+          exact map_limit_transport ho' hSys' (hobj_T γ ⟨o', 𝒜.mpr           le_rfl⟩) _
             ((T γ).obj_limit o' ho' le_rfl) x _ _
-            (hmap_T γ (x := ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩)
-              (y := ⟨o', Set.mem_Iic.mpr le_rfl⟩) (le_of_lt x.2))
+            (hmap_T γ (x := ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩)
+              (y := ⟨o', 𝒜.mpr           le_rfl⟩) (le_of_lt x.2))
             ((T γ).map_limit o' ho' le_rfl x)
         · subst o'
           have hm : HEq
-              (map' (x := ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩)
-                    (y := ⟨o, Set.mem_Iic.mpr le_rfl⟩) (le_of_lt x.2))
+              (map' (x := ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩)
+                    (y := ⟨o, 𝒜.mpr           le_rfl⟩) (le_of_lt x.2))
               (limitMap o ho S x) := by
             apply monoidHom_heq_of_cast (hobj_lt _ x.2) hobj_top
             intro a
             dsimp only [map']
-            rw [dif_neg (lt_irrefl o), dif_pos (Set.mem_Iio.mp x.2)]
+            rw [dif_neg (lt_irrefl o), dif_pos (𝓉.mp           x.2)]
             simp [castEquiv_apply_comp, castEquiv_self]
           exact map_limit_transport ho hSys_eq hobj_top _ rfl x _ _ hm rfl }⟩
 
@@ -3322,26 +3332,26 @@ def theTower (G : SmallGroup.{u}) (α : Ordinal.{u}) : AutTowerUpTo G α :=
 
 /-- The `α`-th group `G_α` in the transfinite automorphism tower of `G`. -/
 def towerObj (G : SmallGroup.{u}) (α : Ordinal.{u}) : SmallGroup.{u} :=
-  (theTower G α).obj ⟨α, Set.mem_Iic.mpr le_rfl⟩
+  (theTower G α).obj ⟨α, 𝒜.mpr           le_rfl⟩
 
 lemma towerObj_eq_of_tower {G : SmallGroup.{u}} {α β : Ordinal.{u}}
     (T : AutTowerUpTo G β) (hαβ : α ≤ β) :
-    T.obj ⟨α, Set.mem_Iic.mpr hαβ⟩ = towerObj G α := by
+    T.obj ⟨α, 𝒜.mpr           hαβ⟩ = towerObj G α := by
   have h : restrictTower T hαβ = theTower G α :=
     @Subsingleton.elim _ (autTowerUpTo_subsingleton G α) _ _
-  exact congrFun (congrArg AutTowerUpTo.obj h) ⟨α, Set.mem_Iic.mpr le_rfl⟩
+  exact congrFun (congrArg AutTowerUpTo.obj h) ⟨α, 𝒜.mpr           le_rfl⟩
 
 /-- The canonical transition homomorphism `G_α →* G_β` for `α ≤ β`. -/
 def towerMap (G : SmallGroup.{u}) {α β : Ordinal.{u}} (hαβ : α ≤ β) :
     (towerObj G α).carrier →* (towerObj G β).carrier :=
-  ((theTower G β).map (x := ⟨α, Set.mem_Iic.mpr hαβ⟩) (y := ⟨β, Set.mem_Iic.mpr le_rfl⟩) hαβ).comp
+  ((theTower G β).map (x := ⟨α, 𝒜.mpr           hαβ⟩) (y := ⟨β, 𝒜.mpr           le_rfl⟩) hαβ).comp
     (SmallGroup.castEquiv (towerObj_eq_of_tower (theTower G β) hαβ).symm).toMonoidHom
 
 lemma towerMap_id (G : SmallGroup.{u}) (α : Ordinal.{u}) :
     towerMap G (le_refl α) = MonoidHom.id _ := by
   apply MonoidHom.ext
   intro a
-  change ((theTower G α).map (x := ⟨α, Set.mem_Iic.mpr le_rfl⟩) (y := ⟨α, Set.mem_Iic.mpr le_rfl⟩) le_rfl)
+  change ((theTower G α).map (x := ⟨α, 𝒜.mpr           le_rfl⟩) (y := ⟨α, 𝒜.mpr           le_rfl⟩) le_rfl)
     (SmallGroup.castEquiv (towerObj_eq_of_tower (theTower G α) le_rfl).symm a) = a
   rw [(theTower G α).map_id, MonoidHom.id_apply]
   exact castEquiv_self (A := towerObj G α) _ a
@@ -3352,19 +3362,19 @@ lemma towerMap_comp (G : SmallGroup.{u}) {α β γ : Ordinal.{u}}
   have hres : restrictTower (theTower G γ) h₂ = theTower G β :=
     @Subsingleton.elim _ (autTowerUpTo_subsingleton G β) _ _
   have hcomp := (theTower G γ).map_comp
-    (x := ⟨α, Set.mem_Iic.mpr (h₁.trans h₂)⟩)
-    (y := ⟨β, Set.mem_Iic.mpr h₂⟩)
-    (z := ⟨γ, Set.mem_Iic.mpr le_rfl⟩) h₁ h₂
+    (x := ⟨α, 𝒜.mpr           (h₁.trans h₂)⟩)
+    (y := ⟨β, 𝒜.mpr           h₂⟩)
+    (z := ⟨γ, 𝒜.mpr           le_rfl⟩) h₁ h₂
   have hm : HEq
-      ((theTower G β).map (x := ⟨α, Set.mem_Iic.mpr h₁⟩) (y := ⟨β, Set.mem_Iic.mpr le_rfl⟩) h₁)
-      ((theTower G γ).map (x := ⟨α, Set.mem_Iic.mpr (h₁.trans h₂)⟩) (y := ⟨β, Set.mem_Iic.mpr h₂⟩) h₁) :=
-    (map_heq_of_eq hres (x := ⟨α, Set.mem_Iic.mpr h₁⟩) (y := ⟨β, Set.mem_Iic.mpr le_rfl⟩) h₁).symm
-  have hox : (theTower G β).obj ⟨α, Set.mem_Iic.mpr h₁⟩ =
-      (theTower G γ).obj ⟨α, Set.mem_Iic.mpr (h₁.trans h₂)⟩ :=
-    (congrFun (congrArg AutTowerUpTo.obj hres) ⟨α, Set.mem_Iic.mpr h₁⟩).symm
-  have hoy : (theTower G β).obj ⟨β, Set.mem_Iic.mpr le_rfl⟩ =
-      (theTower G γ).obj ⟨β, Set.mem_Iic.mpr h₂⟩ :=
-    (congrFun (congrArg AutTowerUpTo.obj hres) ⟨β, Set.mem_Iic.mpr le_rfl⟩).symm
+      ((theTower G β).map (x := ⟨α, 𝒜.mpr           h₁⟩) (y := ⟨β, 𝒜.mpr           le_rfl⟩) h₁)
+      ((theTower G γ).map (x := ⟨α, 𝒜.mpr           (h₁.trans h₂)⟩) (y := ⟨β, 𝒜.mpr           h₂⟩) h₁) :=
+    (map_heq_of_eq hres (x := ⟨α, 𝒜.mpr           h₁⟩) (y := ⟨β, 𝒜.mpr           le_rfl⟩) h₁).symm
+  have hox : (theTower G β).obj ⟨α, 𝒜.mpr           h₁⟩ =
+      (theTower G γ).obj ⟨α, 𝒜.mpr           (h₁.trans h₂)⟩ :=
+    (congrFun (congrArg AutTowerUpTo.obj hres) ⟨α, 𝒜.mpr           h₁⟩).symm
+  have hoy : (theTower G β).obj ⟨β, 𝒜.mpr           le_rfl⟩ =
+      (theTower G γ).obj ⟨β, 𝒜.mpr           h₂⟩ :=
+    (congrFun (congrArg AutTowerUpTo.obj hres) ⟨β, 𝒜.mpr           le_rfl⟩).symm
   apply MonoidHom.ext
   intro a
   change ((theTower G γ).map (h₁.trans h₂)) (SmallGroup.castEquiv _ a) =
@@ -3381,25 +3391,25 @@ lemma towerObj_zero (G : SmallGroup.{u}) : towerObj G 0 = G :=
   (theTower G 0).obj_zero
 
 lemma towerObj_succ (G : SmallGroup.{u}) (β : Ordinal.{u}) :
-    towerObj G (Order.succ β) = ⟨MulAut (towerObj G β).carrier⟩ := by
+    towerObj G (𝒥          β) = ⟨MulAut (towerObj G β).carrier⟩ := by
   dsimp only [towerObj]
-  rw [(theTower G (Order.succ β)).obj_succ β le_rfl,
-      towerObj_eq_of_tower (theTower G (Order.succ β)) (Order.le_succ β)]
+  rw [(theTower G (𝒥          β)).obj_succ β le_rfl,
+      towerObj_eq_of_tower (theTower G (𝒥          β)) (𝒞             β)]
   rfl
 
 lemma towerMap_succ (G : SmallGroup.{u}) (β : Ordinal.{u}) :
     (SmallGroup.castEquiv (towerObj_succ G β)).toMonoidHom.comp
-      (towerMap G (Order.le_succ β)) = MulAut.conj := by
-  have hβ := towerObj_eq_of_tower (theTower G (Order.succ β)) (Order.le_succ β)
-  have hm : HEq (towerMap G (Order.le_succ β))
-      ((theTower G (Order.succ β)).map
-        (x := ⟨β, Set.mem_Iic.mpr (Order.le_succ β)⟩)
-        (y := ⟨Order.succ β, Set.mem_Iic.mpr le_rfl⟩) (Order.le_succ β)) := by
+      (towerMap G (𝒞             β)) = MulAut.conj := by
+  have hβ := towerObj_eq_of_tower (theTower G (𝒥          β)) (𝒞             β)
+  have hm : HEq (towerMap G (𝒞             β))
+      ((theTower G (𝒥          β)).map
+        (x := ⟨β, 𝒜.mpr           (𝒞             β)⟩)
+        (y := ⟨𝒥          β, 𝒜.mpr           le_rfl⟩) (𝒞             β)) := by
     apply monoidHom_heq_of_cast hβ.symm rfl
     intro a; rfl
   exact map_succ_transport hβ.symm rfl (towerObj_succ G β)
-    ((theTower G (Order.succ β)).obj_succ β le_rfl) _ _ hm
-    ((theTower G (Order.succ β)).map_succ β le_rfl)
+    ((theTower G (𝒥          β)).obj_succ β le_rfl) _ _ hm
+    ((theTower G (𝒥          β)).map_succ β le_rfl)
 
 /-- Directed system of `towerObj G` below a limit ordinal `o`. -/
 def towerSys (G : SmallGroup.{u}) (o : Ordinal.{u}) : DirectedGrpSys o where
@@ -3409,7 +3419,7 @@ def towerSys (G : SmallGroup.{u}) (o : Ordinal.{u}) : DirectedGrpSys o where
   map_comp h₁ h₂ := towerMap_comp G h₁ h₂
 
 lemma towerSys_eq_tower (G : SmallGroup.{u}) (o : Ordinal.{u}) :
-    ({ obj := fun x : Set.Iio o => (theTower G o).obj ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩
+    ({ obj := fun x : Set.Iio o => (theTower G o).obj ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩
        map := fun hij => (theTower G o).map hij
        map_id := fun _ => (theTower G o).map_id _
        map_comp := fun h₁ h₂ => (theTower G o).map_comp h₁ h₂ } : DirectedGrpSys o) =
@@ -3419,41 +3429,41 @@ lemma towerSys_eq_tower (G : SmallGroup.{u}) (o : Ordinal.{u}) :
   have hres : restrictTower (theTower G o) (le_of_lt y.2) = theTower G y.1 :=
     @Subsingleton.elim _ (autTowerUpTo_subsingleton G y.1) _ _
   have hm : HEq
-      ((theTower G o).map (x := ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩)
-        (y := ⟨y.1, Set.mem_Iic.mpr (le_of_lt y.2)⟩) hxy)
-      ((theTower G y.1).map (x := ⟨x.1, Set.mem_Iic.mpr hxy⟩)
-        (y := ⟨y.1, Set.mem_Iic.mpr le_rfl⟩) hxy) :=
-    map_heq_of_eq hres (x := ⟨x.1, Set.mem_Iic.mpr hxy⟩) (y := ⟨y.1, Set.mem_Iic.mpr le_rfl⟩) hxy
-  have hox : (theTower G o).obj ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩ =
-      (theTower G y.1).obj ⟨x.1, Set.mem_Iic.mpr hxy⟩ :=
-    congrFun (congrArg AutTowerUpTo.obj hres) ⟨x.1, Set.mem_Iic.mpr hxy⟩
-  have hoy : (theTower G o).obj ⟨y.1, Set.mem_Iic.mpr (le_of_lt y.2)⟩ =
-      (theTower G y.1).obj ⟨y.1, Set.mem_Iic.mpr le_rfl⟩ :=
-    congrFun (congrArg AutTowerUpTo.obj hres) ⟨y.1, Set.mem_Iic.mpr le_rfl⟩
+      ((theTower G o).map (x := ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩)
+        (y := ⟨y.1, 𝒜.mpr           (le_of_lt y.2)⟩) hxy)
+      ((theTower G y.1).map (x := ⟨x.1, 𝒜.mpr           hxy⟩)
+        (y := ⟨y.1, 𝒜.mpr           le_rfl⟩) hxy) :=
+    map_heq_of_eq hres (x := ⟨x.1, 𝒜.mpr           hxy⟩) (y := ⟨y.1, 𝒜.mpr           le_rfl⟩) hxy
+  have hox : (theTower G o).obj ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩ =
+      (theTower G y.1).obj ⟨x.1, 𝒜.mpr           hxy⟩ :=
+    congrFun (congrArg AutTowerUpTo.obj hres) ⟨x.1, 𝒜.mpr           hxy⟩
+  have hoy : (theTower G o).obj ⟨y.1, 𝒜.mpr           (le_of_lt y.2)⟩ =
+      (theTower G y.1).obj ⟨y.1, 𝒜.mpr           le_rfl⟩ :=
+    congrFun (congrArg AutTowerUpTo.obj hres) ⟨y.1, 𝒜.mpr           le_rfl⟩
   apply monoidHom_heq_of_cast (towerObj_eq_of_tower (theTower G o) (le_of_lt x.2))
     (towerObj_eq_of_tower (theTower G o) (le_of_lt y.2))
   intro a
   have hc := comp_heq_cast hox hoy _ _ hm a
   change SmallGroup.castEquiv (towerObj_eq_of_tower (theTower G o) (le_of_lt y.2)) _ =
-    ((theTower G y.1).map (x := ⟨x.1, Set.mem_Iic.mpr hxy⟩) (y := ⟨y.1, Set.mem_Iic.mpr le_rfl⟩) hxy)
+    ((theTower G y.1).map (x := ⟨x.1, 𝒜.mpr           hxy⟩) (y := ⟨y.1, 𝒜.mpr           le_rfl⟩) hxy)
       (SmallGroup.castEquiv (towerObj_eq_of_tower (theTower G y.1) hxy).symm
         (SmallGroup.castEquiv (towerObj_eq_of_tower (theTower G o) (le_of_lt x.2)) a))
   rw [castEquiv_apply_comp]
   exact hc
 
-lemma towerObj_limit (G : SmallGroup.{u}) (o : Ordinal.{u}) (ho : Order.IsSuccLimit o) :
+lemma towerObj_limit (G : SmallGroup.{u}) (o : Ordinal.{u}) (ho : 𝒲                 o) :
     towerObj G o = limitGroup o ho (towerSys G o) := by
   dsimp only [towerObj]
   rw [(theTower G o).obj_limit o ho le_rfl, towerSys_eq_tower G o]
 
-lemma towerMap_limit (G : SmallGroup.{u}) (o : Ordinal.{u}) (ho : Order.IsSuccLimit o)
+lemma towerMap_limit (G : SmallGroup.{u}) (o : Ordinal.{u}) (ho : 𝒲                 o)
     (x : Set.Iio o) :
     (SmallGroup.castEquiv (towerObj_limit G o ho)).toMonoidHom.comp
       (towerMap G (le_of_lt x.2)) = limitMap o ho (towerSys G o) x := by
   have hx := towerObj_eq_of_tower (theTower G o) (le_of_lt x.2)
   have hm : HEq (towerMap G (le_of_lt x.2))
-      ((theTower G o).map (x := ⟨x.1, Set.mem_Iic.mpr (le_of_lt x.2)⟩)
-        (y := ⟨o, Set.mem_Iic.mpr le_rfl⟩) (le_of_lt x.2)) := by
+      ((theTower G o).map (x := ⟨x.1, 𝒜.mpr           (le_of_lt x.2)⟩)
+        (y := ⟨o, 𝒜.mpr           le_rfl⟩) (le_of_lt x.2)) := by
     apply monoidHom_heq_of_cast hx.symm rfl
     intro a; rfl
   exact map_limit_transport ho (towerSys_eq_tower G o).symm rfl (towerObj_limit G o ho)
@@ -3461,7 +3471,7 @@ lemma towerMap_limit (G : SmallGroup.{u}) (o : Ordinal.{u}) (ho : Order.IsSuccLi
     ((theTower G o).map_limit o ho le_rfl x)
 
 /-- Lifting a compatible family of homomorphisms out of `limitGroup o ho S`. -/
-def limitLift {o : Ordinal.{u}} (ho : Order.IsSuccLimit o) (S : DirectedGrpSys o)
+def limitLift {o : Ordinal.{u}} (ho : 𝒲                 o) (S : DirectedGrpSys o)
     {H : Type u} [Group H]
     (g : ∀ x : Set.Iio o, (S.obj x).carrier →* H)
     (hcompat : ∀ {x y : Set.Iio o} (hxy : x ≤ y), (g y).comp (S.map hxy) = g x) :
@@ -3475,7 +3485,7 @@ def limitLift {o : Ordinal.{u}} (ho : Order.IsSuccLimit o) (S : DirectedGrpSys o
     map_one' := DirectLimit.lift_one (f := fun i j h => limitSysMap o S i j h) g' hg'
     map_mul' := DirectLimit.lift_mul (f := fun i j h => limitSysMap o S i j h) g' hg' }
 
-lemma limitLift_comp_limitMap {o : Ordinal.{u}} (ho : Order.IsSuccLimit o) (S : DirectedGrpSys o)
+lemma limitLift_comp_limitMap {o : Ordinal.{u}} (ho : 𝒲                 o) (S : DirectedGrpSys o)
     {H : Type u} [Group H]
     (g : ∀ x : Set.Iio o, (S.obj x).carrier →* H)
     (hcompat : ∀ {x y : Set.Iio o} (hxy : x ≤ y), (g y).comp (S.map hxy) = g x)
@@ -3488,7 +3498,7 @@ lemma limitLift_comp_limitMap {o : Ordinal.{u}} (ho : Order.IsSuccLimit o) (S : 
     intro x' hx; subst hx; rfl
   exact htr (Ordinal.ToType.mk.symm_apply_apply x).symm
 
-lemma limit_hom_ext {o : Ordinal.{u}} (ho : Order.IsSuccLimit o) (S : DirectedGrpSys o)
+lemma limit_hom_ext {o : Ordinal.{u}} (ho : 𝒲                 o) (S : DirectedGrpSys o)
     {H : Type u} [Group H]
     {f₁ f₂ : (limitGroup o ho S).carrier →* H}
     (h : ∀ x : Set.Iio o, f₁.comp (limitMap o ho S x) = f₂.comp (limitMap o ho S x)) :
@@ -3523,12 +3533,12 @@ lemma towerMap_bijective_of_complete (G : SmallGroup.{u}) {β : Ordinal.{u}}
     have h0 : β = 0 := le_antisymm hβ0 bot_le
     subst h0
     rw [towerMap_id]
-    exact Function.bijective_id
+    exact 𝓂                    
   | add_one δ ih =>
-    rw [← Order.succ_eq_add_one]
+    rw [← 𝒱                    ]
     intro hβs
     rcases lt_or_eq_of_le hβs with hlt | rfl
-    · have hβδ : β ≤ δ := Order.le_of_lt_succ hlt
+    · have hβδ : β ≤ δ := 𝒳                   hlt
       have hbij_δ : Function.Bijective (towerMap G hβδ) := ih hβδ
       let e : (towerObj G β).carrier ≃* (towerObj G δ).carrier :=
         MulEquiv.ofBijective (towerMap G hβδ) hbij_δ
@@ -3540,17 +3550,17 @@ lemma towerMap_bijective_of_complete (G : SmallGroup.{u}) {β : Ordinal.{u}}
         have h2 : Function.Bijective ((MulAut.conj (G := (towerObj G δ).carrier)).comp e.toMonoidHom) := by
           rw [← h1]
           exact (mulAutCongr e).bijective.comp hcomp
-        exact (Function.Bijective.of_comp_iff (MulAut.conj (G := (towerObj G δ).carrier)) e.bijective).mp h2
-      have hbij_step : Function.Bijective (towerMap G (Order.le_succ δ)) := by
+        exact (𝓃                              (MulAut.conj (G := (towerObj G δ).carrier)) e.bijective).mp h2
+      have hbij_step : Function.Bijective (towerMap G (𝒞             δ)) := by
         have hms := towerMap_succ G δ
         have h3 : Function.Bijective
-            ((SmallGroup.castEquiv (towerObj_succ G δ)).toMonoidHom.comp (towerMap G (Order.le_succ δ))) := by
+            ((SmallGroup.castEquiv (towerObj_succ G δ)).toMonoidHom.comp (towerMap G (𝒞             δ))) := by
           rw [hms]; exact hcomp_δ
-        exact (Function.Bijective.of_comp_iff' (SmallGroup.castEquiv (towerObj_succ G δ)).bijective _).mp h3
-      rw [towerMap_comp G hβδ (Order.le_succ δ)]
+        exact (𝒶                               (SmallGroup.castEquiv (towerObj_succ G δ)).bijective _).mp h3
+      rw [towerMap_comp G hβδ (𝒞             δ)]
       exact hbij_step.comp hbij_δ
     · rw [towerMap_id]
-      exact Function.bijective_id
+      exact 𝓂                    
   | limit o ho ih =>
     intro hβo
     rcases lt_or_eq_of_le hβo with hlt | rfl
@@ -3558,7 +3568,7 @@ lemma towerMap_bijective_of_complete (G : SmallGroup.{u}) {β : Ordinal.{u}}
       have hml := towerMap_limit G o ho ⟨β, hlt⟩
       suffices hbij_lm : Function.Bijective (limitMap o ho (towerSys G o) ⟨β, hlt⟩) by
         rw [← hml] at hbij_lm
-        exact (Function.Bijective.of_comp_iff'
+        exact (𝒶                              
           (SmallGroup.castEquiv (towerObj_limit G o ho)).bijective _).mp hbij_lm
       constructor
       · intro a b hab
@@ -3615,14 +3625,14 @@ lemma towerMap_bijective_of_complete (G : SmallGroup.{u}) {β : Ordinal.{u}}
           intro i' hi ha; subst hi; rfl
         exact hsigma hix.symm _
     · rw [towerMap_id]
-      exact Function.bijective_id
+      exact 𝓂                    
 
-lemma ord_add_succ (a b : Ordinal.{u}) : a + Order.succ b = Order.succ (a + b) := by
-  rw [Order.succ_eq_add_one, ← add_assoc, Order.succ_eq_add_one]
+lemma ord_add_succ (a b : Ordinal.{u}) : a + 𝒥          b = 𝒥          (a + b) := by
+  rw [𝒱                    , ← add_assoc, 𝒱                    ]
 
 /-- Identification `(towerObj G (α + succ δ)) ≃* MulAut (towerObj G (α + δ))`. -/
 def succCastEquiv (G : SmallGroup.{u}) (α δ : Ordinal.{u}) :
-    (towerObj G (α + Order.succ δ)).carrier ≃* MulAut (towerObj G (α + δ)).carrier :=
+    (towerObj G (α + 𝒥          δ)).carrier ≃* MulAut (towerObj G (α + δ)).carrier :=
   (SmallGroup.castEquiv (congrArg (towerObj G) (ord_add_succ α δ))).trans
     (SmallGroup.castEquiv (towerObj_succ G (α + δ)))
 
@@ -3633,12 +3643,12 @@ lemma towerMap_cast_right (G : SmallGroup.{u}) {a b b' : Ordinal.{u}}
 
 lemma succCastEquiv_comp_towerMap (G : SmallGroup.{u}) (α δ : Ordinal.{u}) :
     (succCastEquiv G α δ).toMonoidHom.comp
-      (towerMap G ((add_le_add_iff_left α).mpr (Order.le_succ δ))) =
+      (towerMap G ((add_le_add_iff_left α).mpr (𝒞             δ))) =
       MulAut.conj := by
   apply MonoidHom.ext
   intro a
   simp only [succCastEquiv, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.trans_apply]
-  rw [towerMap_cast_right G (ord_add_succ α δ) _ (Order.le_succ (α + δ)) a]
+  rw [towerMap_cast_right G (ord_add_succ α δ) _ (𝒞             (α + δ)) a]
   exact DFunLike.congr_fun (towerMap_succ G (α + δ)) a
 
 /-- A compatible family of isomorphisms between shifted automorphism towers `G_{α + δ}` and
@@ -3648,17 +3658,17 @@ structure ShiftIso (G H : SmallGroup.{u}) (α β γ : Ordinal.{u}) where
   comm : ∀ {x y : Set.Iic γ} (hxy : x ≤ y),
     (iso y).toMonoidHom.comp (towerMap G ((add_le_add_iff_left α).mpr hxy)) =
       (towerMap H ((add_le_add_iff_left β).mpr hxy)).comp (iso x).toMonoidHom
-  iso_succ : ∀ (δ : Ordinal.{u}) (h : Order.succ δ ≤ γ),
-    iso ⟨Order.succ δ, Set.mem_Iic.mpr h⟩ =
+  iso_succ : ∀ (δ : Ordinal.{u}) (h : 𝒥          δ ≤ γ),
+    iso ⟨𝒥          δ, 𝒜.mpr           h⟩ =
       ((succCastEquiv G α δ).trans
-        (mulAutCongr (iso ⟨δ, Set.mem_Iic.mpr ((Order.le_succ δ).trans h)⟩))).trans
+        (mulAutCongr (iso ⟨δ, 𝒜.mpr           ((𝒞             δ).trans h)⟩))).trans
         (succCastEquiv H β δ).symm
 
 def restrictShiftIso {G H : SmallGroup.{u}} {α β γ δ : Ordinal.{u}}
     (S : ShiftIso G H α β γ) (hδγ : δ ≤ γ) : ShiftIso G H α β δ where
-  iso x := S.iso ⟨x.1, Set.mem_Iic.mpr ((Set.mem_Iic.mp x.2).trans hδγ)⟩
-  comm {x y} hxy := S.comm (x := ⟨x.1, Set.mem_Iic.mpr ((Set.mem_Iic.mp x.2).trans hδγ)⟩)
-    (y := ⟨y.1, Set.mem_Iic.mpr ((Set.mem_Iic.mp y.2).trans hδγ)⟩) hxy
+  iso x := S.iso ⟨x.1, 𝒜.mpr           ((𝒜.mp           x.2).trans hδγ)⟩
+  comm {x y} hxy := S.comm (x := ⟨x.1, 𝒜.mpr           ((𝒜.mp           x.2).trans hδγ)⟩)
+    (y := ⟨y.1, 𝒜.mpr           ((𝒜.mp           y.2).trans hδγ)⟩) hxy
   iso_succ η h := S.iso_succ η (h.trans hδγ)
 
 lemma ord_le_add_sub (z α : Ordinal.{u}) : z ≤ α + (z - α) := by
@@ -3688,25 +3698,25 @@ lemma ord_sub_le_sub_right {a b : Ordinal.{u}} (h : a ≤ b) (c : Ordinal.{u}) :
 /-- Uniqueness of `ShiftIso` once the base isomorphism at `0` is fixed. -/
 lemma shiftIso_eq_of_zero {G H : SmallGroup.{u}} {α β γ : Ordinal.{u}}
     (S₁ S₂ : ShiftIso G H α β γ)
-    (h0 : S₁.iso ⟨0, Set.mem_Iic.mpr bot_le⟩ = S₂.iso ⟨0, Set.mem_Iic.mpr bot_le⟩) :
+    (h0 : S₁.iso ⟨0, 𝒜.mpr           bot_le⟩ = S₂.iso ⟨0, 𝒜.mpr           bot_le⟩) :
     S₁ = S₂ := by
   have hiso : ∀ (x : Ordinal.{u}) (hx : x ≤ γ),
-      S₁.iso ⟨x, Set.mem_Iic.mpr hx⟩ = S₂.iso ⟨x, Set.mem_Iic.mpr hx⟩ := by
+      S₁.iso ⟨x, 𝒜.mpr           hx⟩ = S₂.iso ⟨x, 𝒜.mpr           hx⟩ := by
     intro x
     induction x using Ordinal.limitRecOn with
     | zero => intro _; exact h0
     | add_one δ ih =>
-      rw [← Order.succ_eq_add_one]
+      rw [← 𝒱                    ]
       intro hx
-      have hδ : δ ≤ γ := (Order.le_succ δ).trans hx
+      have hδ : δ ≤ γ := (𝒞             δ).trans hx
       rw [S₁.iso_succ δ hx, S₂.iso_succ δ hx, ih hδ]
     | limit o ho ih =>
       intro hx
-      have hoα : Order.IsSuccLimit (α + o) := Ordinal.isSuccLimit_add α ho
+      have hoα : 𝒲                 (α + o) := Ordinal.isSuccLimit_add α ho
       have hcast := towerObj_limit G (α + o) hoα
       suffices hhom :
-          ((S₁.iso ⟨o, Set.mem_Iic.mpr hx⟩).toMonoidHom.comp (SmallGroup.castEquiv hcast).symm.toMonoidHom) =
-          ((S₂.iso ⟨o, Set.mem_Iic.mpr hx⟩).toMonoidHom.comp (SmallGroup.castEquiv hcast).symm.toMonoidHom) by
+          ((S₁.iso ⟨o, 𝒜.mpr           hx⟩).toMonoidHom.comp (SmallGroup.castEquiv hcast).symm.toMonoidHom) =
+          ((S₂.iso ⟨o, 𝒜.mpr           hx⟩).toMonoidHom.comp (SmallGroup.castEquiv hcast).symm.toMonoidHom) by
         apply MulEquiv.ext
         intro a
         have h1 := DFunLike.congr_fun hhom (SmallGroup.castEquiv hcast a)
@@ -3727,33 +3737,33 @@ lemma shiftIso_eq_of_zero {G H : SmallGroup.{u}} {α β γ : Ordinal.{u}}
         exact (SmallGroup.castEquiv hcast).symm_apply_apply _
       apply MonoidHom.ext
       intro (a : (towerObj G z.1).carrier)
-      change (S₁.iso ⟨o, Set.mem_Iic.mpr hx⟩)
+      change (S₁.iso ⟨o, 𝒜.mpr           hx⟩)
           (((SmallGroup.castEquiv hcast).symm.toMonoidHom.comp
             (limitMap (α + o) hoα (towerSys G (α + o)) z)) a) =
-        (S₂.iso ⟨o, Set.mem_Iic.mpr hx⟩)
+        (S₂.iso ⟨o, 𝒜.mpr           hx⟩)
           (((SmallGroup.castEquiv hcast).symm.toMonoidHom.comp
             (limitMap (α + o) hoα (towerSys G (α + o)) z)) a)
       rw [hml', towerMap_comp G hle_z hle_αo]
-      change (S₁.iso ⟨o, Set.mem_Iic.mpr hx⟩) (towerMap G hle_αo (towerMap G hle_z a)) =
-        (S₂.iso ⟨o, Set.mem_Iic.mpr hx⟩) (towerMap G hle_αo (towerMap G hle_z a))
+      change (S₁.iso ⟨o, 𝒜.mpr           hx⟩) (towerMap G hle_αo (towerMap G hle_z a)) =
+        (S₂.iso ⟨o, 𝒜.mpr           hx⟩) (towerMap G hle_αo (towerMap G hle_z a))
       have h1 := DFunLike.congr_fun
-        (S₁.comm (x := ⟨z.1 - α, Set.mem_Iic.mpr (hle_o.trans hx)⟩)
-          (y := ⟨o, Set.mem_Iic.mpr hx⟩) hle_o) (towerMap G hle_z a)
+        (S₁.comm (x := ⟨z.1 - α, 𝒜.mpr           (hle_o.trans hx)⟩)
+          (y := ⟨o, 𝒜.mpr           hx⟩) hle_o) (towerMap G hle_z a)
       have h2 := DFunLike.congr_fun
-        (S₂.comm (x := ⟨z.1 - α, Set.mem_Iic.mpr (hle_o.trans hx)⟩)
-          (y := ⟨o, Set.mem_Iic.mpr hx⟩) hle_o) (towerMap G hle_z a)
+        (S₂.comm (x := ⟨z.1 - α, 𝒜.mpr           (hle_o.trans hx)⟩)
+          (y := ⟨o, 𝒜.mpr           hx⟩) hle_o) (towerMap G hle_z a)
       simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at h1 h2
       rw [h1, h2, ih (z.1 - α) hz_lt (hle_o.trans hx)]
   cases S₁; cases S₂
   congr
   funext ⟨x, hx⟩
-  exact hiso x (Set.mem_Iic.mp hx)
+  exact hiso x (𝒜.mp           hx)
 
 /-- Existence of `ShiftIso` extending any base isomorphism `G_α ≃* H_β`. -/
 lemma shiftIso_exists {G H : SmallGroup.{u}} {α β : Ordinal.{u}}
     (e : (towerObj G α).carrier ≃* (towerObj H β).carrier) (γ : Ordinal.{u}) :
     ∃ S : ShiftIso G H α β γ,
-      S.iso ⟨0, Set.mem_Iic.mpr bot_le⟩ =
+      S.iso ⟨0, 𝒜.mpr           bot_le⟩ =
         ((SmallGroup.castEquiv (congrArg (towerObj G) (add_zero α))).trans e).trans
           (SmallGroup.castEquiv (congrArg (towerObj H) (add_zero β))).symm := by
   let e0 : (towerObj G (α + 0)).carrier ≃* (towerObj H (β + 0)).carrier :=
@@ -3763,55 +3773,55 @@ lemma shiftIso_exists {G H : SmallGroup.{u}} {α β : Ordinal.{u}}
   | zero =>
     refine ⟨{
       iso := fun x =>
-        have hx0 : x.1 = 0 := le_antisymm (Set.mem_Iic.mp x.2) bot_le
+        have hx0 : x.1 = 0 := le_antisymm (𝒜.mp           x.2) bot_le
         ((SmallGroup.castEquiv (congrArg (fun t => towerObj G (α + t)) hx0)).trans e0).trans
           (SmallGroup.castEquiv (congrArg (fun t => towerObj H (β + t)) hx0)).symm
       comm := fun {x y} hxy => by
-        have hx0 : x.1 = 0 := le_antisymm (Set.mem_Iic.mp x.2) bot_le
-        have hy0 : y.1 = 0 := le_antisymm (Set.mem_Iic.mp y.2) bot_le
+        have hx0 : x.1 = 0 := le_antisymm (𝒜.mp           x.2) bot_le
+        have hy0 : y.1 = 0 := le_antisymm (𝒜.mp           y.2) bot_le
         have hxy_eq : x = y := Subtype.ext (hx0.trans hy0.symm)
         subst hxy_eq
         rw [towerMap_id, towerMap_id]
         rfl
-      iso_succ := fun δ h => absurd (lt_of_lt_of_le (Order.lt_succ δ) h) (not_lt_of_ge bot_le) }, ?_⟩
+      iso_succ := fun δ h => absurd (lt_of_lt_of_le (𝒾             δ) h) (not_lt_of_ge bot_le) }, ?_⟩
     ext a
     rfl
   | add_one δ ih =>
-    rw [← Order.succ_eq_add_one]
+    rw [← 𝒱                    ]
     obtain ⟨S, hS0⟩ := ih
-    let topIso : (towerObj G (α + Order.succ δ)).carrier ≃*
-        (towerObj H (β + Order.succ δ)).carrier :=
-      ((succCastEquiv G α δ).trans (mulAutCongr (S.iso ⟨δ, Set.mem_Iic.mpr le_rfl⟩))).trans
+    let topIso : (towerObj G (α + 𝒥          δ)).carrier ≃*
+        (towerObj H (β + 𝒥          δ)).carrier :=
+      ((succCastEquiv G α δ).trans (mulAutCongr (S.iso ⟨δ, 𝒜.mpr           le_rfl⟩))).trans
         (succCastEquiv H β δ).symm
     have hstep_comm :
-        topIso.toMonoidHom.comp (towerMap G ((add_le_add_iff_left α).mpr (Order.le_succ δ))) =
-        (towerMap H ((add_le_add_iff_left β).mpr (Order.le_succ δ))).comp
-          (S.iso ⟨δ, Set.mem_Iic.mpr le_rfl⟩).toMonoidHom := by
+        topIso.toMonoidHom.comp (towerMap G ((add_le_add_iff_left α).mpr (𝒞             δ))) =
+        (towerMap H ((add_le_add_iff_left β).mpr (𝒞             δ))).comp
+          (S.iso ⟨δ, 𝒜.mpr           le_rfl⟩).toMonoidHom := by
       ext a
       apply (succCastEquiv H β δ).injective
       have hL : succCastEquiv H β δ
-            (topIso (towerMap G ((add_le_add_iff_left α).mpr (Order.le_succ δ)) a)) =
-          mulAutCongr (S.iso ⟨δ, Set.mem_Iic.mpr le_rfl⟩)
-            (succCastEquiv G α δ (towerMap G ((add_le_add_iff_left α).mpr (Order.le_succ δ)) a)) := by
+            (topIso (towerMap G ((add_le_add_iff_left α).mpr (𝒞             δ)) a)) =
+          mulAutCongr (S.iso ⟨δ, 𝒜.mpr           le_rfl⟩)
+            (succCastEquiv G α δ (towerMap G ((add_le_add_iff_left α).mpr (𝒞             δ)) a)) := by
         simp [topIso]
       have hG := DFunLike.congr_fun (succCastEquiv_comp_towerMap G α δ) a
       have hH := DFunLike.congr_fun (succCastEquiv_comp_towerMap H β δ)
-        (S.iso ⟨δ, Set.mem_Iic.mpr le_rfl⟩ a)
+        (S.iso ⟨δ, 𝒜.mpr           le_rfl⟩ a)
       simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at hG hH ⊢
       rw [hL, hG, mulAutCongr_conj, ← hH]
-    let iso' : ∀ x : Set.Iic (Order.succ δ),
+    let iso' : ∀ x : Set.Iic (𝒥          δ),
         (towerObj G (α + x.1)).carrier ≃* (towerObj H (β + x.1)).carrier := fun x =>
-      if h : x.1 ≤ δ then S.iso ⟨x.1, Set.mem_Iic.mpr h⟩
+      if h : x.1 ≤ δ then S.iso ⟨x.1, 𝒜.mpr           h⟩
       else
-        have hxeq : x.1 = Order.succ δ :=
-          le_antisymm (Set.mem_Iic.mp x.2) (Order.succ_le_of_lt (lt_of_not_ge h))
+        have hxeq : x.1 = 𝒥          δ :=
+          le_antisymm (𝒜.mp           x.2) (𝒹                   (lt_of_not_ge h))
         ((SmallGroup.castEquiv (congrArg (fun t => towerObj G (α + t)) hxeq)).trans topIso).trans
           (SmallGroup.castEquiv (congrArg (fun t => towerObj H (β + t)) hxeq)).symm
-    have hiso'_le : ∀ (x : Set.Iic (Order.succ δ)) (hx : x.1 ≤ δ),
-        iso' x = S.iso ⟨x.1, Set.mem_Iic.mpr hx⟩ := fun x hx => dif_pos hx
-    have hiso'_top : iso' ⟨Order.succ δ, Set.mem_Iic.mpr le_rfl⟩ = topIso := by
+    have hiso'_le : ∀ (x : Set.Iic (𝒥          δ)) (hx : x.1 ≤ δ),
+        iso' x = S.iso ⟨x.1, 𝒜.mpr           hx⟩ := fun x hx => dif_pos hx
+    have hiso'_top : iso' ⟨𝒥          δ, 𝒜.mpr           le_rfl⟩ = topIso := by
       dsimp only [iso']
-      rw [dif_neg (not_le_of_gt (Order.lt_succ δ))]
+      rw [dif_neg (not_le_of_gt (𝒾             δ))]
       ext a; rfl
     refine ⟨{
       iso := iso'
@@ -3819,60 +3829,60 @@ lemma shiftIso_exists {G H : SmallGroup.{u}} {α β : Ordinal.{u}}
         by_cases hy : y.1 ≤ δ
         · have hx : x.1 ≤ δ := (show x.1 ≤ y.1 from hxy).trans hy
           rw [hiso'_le y hy, hiso'_le x hx]
-          exact S.comm (x := ⟨x.1, Set.mem_Iic.mpr hx⟩) (y := ⟨y.1, Set.mem_Iic.mpr hy⟩) hxy
-        · have hyeq : y = ⟨Order.succ δ, Set.mem_Iic.mpr le_rfl⟩ :=
-            Subtype.ext (le_antisymm (Set.mem_Iic.mp y.2) (Order.succ_le_of_lt (lt_of_not_ge hy)))
+          exact S.comm (x := ⟨x.1, 𝒜.mpr           hx⟩) (y := ⟨y.1, 𝒜.mpr           hy⟩) hxy
+        · have hyeq : y = ⟨𝒥          δ, 𝒜.mpr           le_rfl⟩ :=
+            Subtype.ext (le_antisymm (𝒜.mp           y.2) (𝒹                   (lt_of_not_ge hy)))
           subst hyeq
           by_cases hx : x.1 ≤ δ
           · rw [hiso'_top, hiso'_le x hx]
             have hfacG : towerMap G ((add_le_add_iff_left α).mpr hxy) =
-                (towerMap G ((add_le_add_iff_left α).mpr (Order.le_succ δ))).comp
+                (towerMap G ((add_le_add_iff_left α).mpr (𝒞             δ))).comp
                   (towerMap G ((add_le_add_iff_left α).mpr hx)) :=
               towerMap_comp G ((add_le_add_iff_left α).mpr hx)
-                ((add_le_add_iff_left α).mpr (Order.le_succ δ))
+                ((add_le_add_iff_left α).mpr (𝒞             δ))
             have hfacH : towerMap H ((add_le_add_iff_left β).mpr hxy) =
-                (towerMap H ((add_le_add_iff_left β).mpr (Order.le_succ δ))).comp
+                (towerMap H ((add_le_add_iff_left β).mpr (𝒞             δ))).comp
                   (towerMap H ((add_le_add_iff_left β).mpr hx)) :=
               towerMap_comp H ((add_le_add_iff_left β).mpr hx)
-                ((add_le_add_iff_left β).mpr (Order.le_succ δ))
+                ((add_le_add_iff_left β).mpr (𝒞             δ))
             rw [hfacG, hfacH, ← MonoidHom.comp_assoc, hstep_comm, MonoidHom.comp_assoc,
-              S.comm (x := ⟨x.1, Set.mem_Iic.mpr hx⟩) (y := ⟨δ, Set.mem_Iic.mpr le_rfl⟩) hx,
+              S.comm (x := ⟨x.1, 𝒜.mpr           hx⟩) (y := ⟨δ, 𝒜.mpr           le_rfl⟩) hx,
               MonoidHom.comp_assoc]
-          · have hxeq : x = ⟨Order.succ δ, Set.mem_Iic.mpr le_rfl⟩ :=
-              Subtype.ext (le_antisymm (Set.mem_Iic.mp x.2) (Order.succ_le_of_lt (lt_of_not_ge hx)))
+          · have hxeq : x = ⟨𝒥          δ, 𝒜.mpr           le_rfl⟩ :=
+              Subtype.ext (le_antisymm (𝒜.mp           x.2) (𝒹                   (lt_of_not_ge hx)))
             subst hxeq
             rw [towerMap_id, towerMap_id]; rfl
       iso_succ := fun η h => by
-        by_cases hη : Order.succ η ≤ δ
-        · rw [hiso'_le _ hη, hiso'_le _ ((Order.le_succ η).trans hη)]
+        by_cases hη : 𝒥          η ≤ δ
+        · rw [hiso'_le _ hη, hiso'_le _ ((𝒞             η).trans hη)]
           exact S.iso_succ η hη
         · have hηeq : η = δ :=
-            le_antisymm (Order.le_of_succ_le_succ h) (Order.le_of_lt_succ (lt_of_not_ge hη))
+            le_antisymm (𝓀                        h) (𝒳                   (lt_of_not_ge hη))
           subst hηeq
           rw [hiso'_top, hiso'_le _ le_rfl] }, ?_⟩
-    change iso' ⟨0, Set.mem_Iic.mpr bot_le⟩ = e0
+    change iso' ⟨0, 𝒜.mpr           bot_le⟩ = e0
     rw [hiso'_le _ bot_le, hS0]
   | limit o ho ih =>
     let S : ∀ γ : Set.Iio o, ShiftIso G H α β γ.1 := fun γ => (ih γ.1 γ.2).choose
-    have hS0 : ∀ γ : Set.Iio o, (S γ).iso ⟨0, Set.mem_Iic.mpr bot_le⟩ = e0 :=
+    have hS0 : ∀ γ : Set.Iio o, (S γ).iso ⟨0, 𝒜.mpr           bot_le⟩ = e0 :=
       fun γ => (ih γ.1 γ.2).choose_spec
     have hcompat : ∀ {x y : Set.Iio o} (hxy : x ≤ y), restrictShiftIso (S y) hxy = S x :=
       fun {x y} hxy =>
         shiftIso_eq_of_zero (restrictShiftIso (S y) hxy) (S x) ((hS0 y).trans (hS0 x).symm)
     have hiso_compat : ∀ {x y : Set.Iio o} (hxy : x ≤ y),
-        (S y).iso ⟨x.1, Set.mem_Iic.mpr hxy⟩ = (S x).iso ⟨x.1, Set.mem_Iic.mpr le_rfl⟩ :=
+        (S y).iso ⟨x.1, 𝒜.mpr           hxy⟩ = (S x).iso ⟨x.1, 𝒜.mpr           le_rfl⟩ :=
       fun {x y} hxy =>
-        congrFun (congrArg ShiftIso.iso (hcompat hxy)) ⟨x.1, Set.mem_Iic.mpr le_rfl⟩
+        congrFun (congrArg ShiftIso.iso (hcompat hxy)) ⟨x.1, 𝒜.mpr           le_rfl⟩
     let iso_lt : ∀ x : Set.Iio o, (towerObj G (α + x.1)).carrier ≃* (towerObj H (β + x.1)).carrier :=
-      fun x => (S x).iso ⟨x.1, Set.mem_Iic.mpr le_rfl⟩
+      fun x => (S x).iso ⟨x.1, 𝒜.mpr           le_rfl⟩
     have hiso_lt_comm : ∀ {x y : Set.Iio o} (hxy : x ≤ y),
         (iso_lt y).toMonoidHom.comp (towerMap G ((add_le_add_iff_left α).mpr hxy)) =
           (towerMap H ((add_le_add_iff_left β).mpr hxy)).comp (iso_lt x).toMonoidHom := by
       intro x y hxy
-      have hc := (S y).comm (x := ⟨x.1, Set.mem_Iic.mpr hxy⟩) (y := ⟨y.1, Set.mem_Iic.mpr le_rfl⟩) hxy
+      have hc := (S y).comm (x := ⟨x.1, 𝒜.mpr           hxy⟩) (y := ⟨y.1, 𝒜.mpr           le_rfl⟩) hxy
       rwa [hiso_compat hxy] at hc
-    have hoα : Order.IsSuccLimit (α + o) := Ordinal.isSuccLimit_add α ho
-    have hoβ : Order.IsSuccLimit (β + o) := Ordinal.isSuccLimit_add β ho
+    have hoα : 𝒲                 (α + o) := Ordinal.isSuccLimit_add α ho
+    have hoβ : 𝒲                 (β + o) := Ordinal.isSuccLimit_add β ho
     let toFunSys : ∀ z : Set.Iio (α + o), (towerObj G z.1).carrier →* (towerObj H (β + o)).carrier :=
       fun z =>
         let x : Set.Iio o := ⟨z.1 - α, ord_sub_lt_of_lt_add ho.bot_lt z.2⟩
@@ -4075,12 +4085,12 @@ lemma shiftIso_exists {G H : SmallGroup.{u}} {α β : Ordinal.{u}}
         (towerObj G (α + x.1)).carrier ≃* (towerObj H (β + x.1)).carrier := fun x =>
       if h : x.1 < o then iso_lt ⟨x.1, h⟩
       else
-        have hxeq : x.1 = o := le_antisymm (Set.mem_Iic.mp x.2) (le_of_not_gt h)
+        have hxeq : x.1 = o := le_antisymm (𝒜.mp           x.2) (le_of_not_gt h)
         ((SmallGroup.castEquiv (congrArg (fun t => towerObj G (α + t)) hxeq)).trans topIso).trans
           (SmallGroup.castEquiv (congrArg (fun t => towerObj H (β + t)) hxeq)).symm
     have hiso'_lt : ∀ (x : Set.Iic o) (hx : x.1 < o),
         iso' x = iso_lt ⟨x.1, hx⟩ := fun x hx => dif_pos hx
-    have hiso'_top : iso' ⟨o, Set.mem_Iic.mpr le_rfl⟩ = topIso := by
+    have hiso'_top : iso' ⟨o, 𝒜.mpr           le_rfl⟩ = topIso := by
       dsimp only [iso']
       rw [dif_neg (lt_irrefl o)]
       ext a; rfl
@@ -4091,38 +4101,38 @@ lemma shiftIso_exists {G H : SmallGroup.{u}} {α β : Ordinal.{u}}
         · have hx : x.1 < o := lt_of_le_of_lt hxy hy
           rw [hiso'_lt y hy, hiso'_lt x hx]
           exact hiso_lt_comm (x := ⟨x.1, hx⟩) (y := ⟨y.1, hy⟩) hxy
-        · have hyeq : y = ⟨o, Set.mem_Iic.mpr le_rfl⟩ :=
-            Subtype.ext (le_antisymm (Set.mem_Iic.mp y.2) (le_of_not_gt hy))
+        · have hyeq : y = ⟨o, 𝒜.mpr           le_rfl⟩ :=
+            Subtype.ext (le_antisymm (𝒜.mp           y.2) (le_of_not_gt hy))
           subst hyeq
           by_cases hx : x.1 < o
           · rw [hiso'_top, hiso'_lt x hx]
             exact htoHom_x ⟨x.1, hx⟩
-          · have hxeq : x = ⟨o, Set.mem_Iic.mpr le_rfl⟩ :=
-              Subtype.ext (le_antisymm (Set.mem_Iic.mp x.2) (le_of_not_gt hx))
+          · have hxeq : x = ⟨o, 𝒜.mpr           le_rfl⟩ :=
+              Subtype.ext (le_antisymm (𝒜.mp           x.2) (le_of_not_gt hx))
             subst hxeq
             rw [towerMap_id, towerMap_id]; rfl
       iso_succ := fun δ h => by
-        have hlt : Order.succ δ < o := by
+        have hlt : 𝒥          δ < o := by
           rcases lt_or_eq_of_le h with hlt | heq
           · exact hlt
-          · exact absurd (heq ▸ ho.isSuccPrelimit) (Order.not_isSuccPrelimit_succ δ)
-        rw [hiso'_lt _ hlt, hiso'_lt _ (lt_of_le_of_lt (Order.le_succ δ) hlt)]
-        have h1 := (S ⟨Order.succ δ, hlt⟩).iso_succ δ le_rfl
-        have h2 : (S ⟨Order.succ δ, hlt⟩).iso ⟨δ, Set.mem_Iic.mpr (Order.le_succ δ)⟩ =
-            iso_lt ⟨δ, lt_of_le_of_lt (Order.le_succ δ) hlt⟩ :=
-          hiso_compat (x := ⟨δ, lt_of_le_of_lt (Order.le_succ δ) hlt⟩)
-            (y := ⟨Order.succ δ, hlt⟩) (Order.le_succ δ)
+          · exact absurd (heq ▸ ho.isSuccPrelimit) (𝒵                             δ)
+        rw [hiso'_lt _ hlt, hiso'_lt _ (lt_of_le_of_lt (𝒞             δ) hlt)]
+        have h1 := (S ⟨𝒥          δ, hlt⟩).iso_succ δ le_rfl
+        have h2 : (S ⟨𝒥          δ, hlt⟩).iso ⟨δ, 𝒜.mpr           (𝒞             δ)⟩ =
+            iso_lt ⟨δ, lt_of_le_of_lt (𝒞             δ) hlt⟩ :=
+          hiso_compat (x := ⟨δ, lt_of_le_of_lt (𝒞             δ) hlt⟩)
+            (y := ⟨𝒥          δ, hlt⟩) (𝒞             δ)
         rwa [h2] at h1 }, ?_⟩
-    change iso' ⟨0, Set.mem_Iic.mpr bot_le⟩ = e0
-    rw [hiso'_lt ⟨0, Set.mem_Iic.mpr bot_le⟩ ho.bot_lt]
+    change iso' ⟨0, 𝒜.mpr           bot_le⟩ = e0
+    rw [hiso'_lt ⟨0, 𝒜.mpr           bot_le⟩ ho.bot_lt]
     exact hS0 ⟨0, ho.bot_lt⟩
 
 lemma converges_iff_towerObj (G H : SmallGroup.{u}) :
     Converges G H ↔ ∃ α β : Ordinal.{u}, Nonempty ((towerObj G α).carrier ≃* (towerObj H β).carrier) := by
   constructor
   · rintro ⟨α, β, TG, TH, ⟨e⟩⟩
-    have hG : TG.obj ⟨α, Set.mem_Iic.mpr le_rfl⟩ = towerObj G α := towerObj_eq_of_tower TG le_rfl
-    have hH : TH.obj ⟨β, Set.mem_Iic.mpr le_rfl⟩ = towerObj H β := towerObj_eq_of_tower TH le_rfl
+    have hG : TG.obj ⟨α, 𝒜.mpr           le_rfl⟩ = towerObj G α := towerObj_eq_of_tower TG le_rfl
+    have hH : TH.obj ⟨β, 𝒜.mpr           le_rfl⟩ = towerObj H β := towerObj_eq_of_tower TH le_rfl
     exact ⟨α, β, ⟨((SmallGroup.castEquiv hG).symm.trans e).trans (SmallGroup.castEquiv hH)⟩⟩
   · rintro ⟨α, β, ⟨e⟩⟩
     exact ⟨α, β, theTower G α, theTower H β, ⟨e⟩⟩
@@ -4146,10 +4156,10 @@ lemma converges_equivalence : Equivalence (Converges.{u}) := by
     have hβm : β + (m - β) = m := Ordinal.add_sub_cancel_of_le (le_max_left β γ)
     have hγm : γ + (m - γ) = m := Ordinal.add_sub_cancel_of_le (le_max_right β γ)
     refine ⟨α + (m - β), δ + (m - γ), ⟨?_⟩⟩
-    exact ((S₁.iso ⟨m - β, Set.mem_Iic.mpr le_rfl⟩).trans
+    exact ((S₁.iso ⟨m - β, 𝒜.mpr           le_rfl⟩).trans
       ((SmallGroup.castEquiv (congrArg (towerObj B) hβm)).trans
         (SmallGroup.castEquiv (congrArg (towerObj B) hγm)).symm)).trans
-      (S₂.iso ⟨m - γ, Set.mem_Iic.mpr le_rfl⟩)
+      (S₂.iso ⟨m - γ, 𝒜.mpr           le_rfl⟩)
 
 /-- If `MulAut G` and `MulAut H` are complete and `Converges G H`, then `MulAut G ≃* MulAut H`. -/
 lemma mulAut_iso_of_converges {G H : SmallGroup.{u}}
@@ -4161,13 +4171,13 @@ lemma mulAut_iso_of_converges {G H : SmallGroup.{u}}
   rcases hconv with ⟨α, β, ⟨e⟩⟩
   obtain ⟨S, _⟩ := shiftIso_exists e 1
   have hIso1 : (towerObj G (α + 1)).carrier ≃* (towerObj H (β + 1)).carrier :=
-    S.iso ⟨1, Set.mem_Iic.mpr le_rfl⟩
+    S.iso ⟨1, 𝒜.mpr           le_rfl⟩
   have hG1_eq : towerObj G 1 = ⟨MulAut G.carrier⟩ := by
-    have h1eq : (1 : Ordinal.{u}) = Order.succ 0 := by rw [Order.succ_eq_add_one, zero_add]
+    have h1eq : (1 : Ordinal.{u}) = 𝒥          0 := by rw [𝒱                    , zero_add]
     have h0 := towerObj_zero G
     rw [h1eq, towerObj_succ G 0, h0]
   have hH1_eq : towerObj H 1 = ⟨MulAut H.carrier⟩ := by
-    have h1eq : (1 : Ordinal.{u}) = Order.succ 0 := by rw [Order.succ_eq_add_one, zero_add]
+    have h1eq : (1 : Ordinal.{u}) = 𝒥          0 := by rw [𝒱                    , zero_add]
     have h0 := towerObj_zero H
     rw [h1eq, towerObj_succ H 0, h0]
   let eG1 : (towerObj G 1).carrier ≃* MulAut G.carrier := SmallGroup.castEquiv hG1_eq
@@ -4181,7 +4191,7 @@ lemma mulAut_iso_of_converges {G H : SmallGroup.{u}}
     have hbij : Function.Bijective
         ((mulAutCongr eG1).toMonoidHom.comp (MulAut.conj (G := (towerObj G 1).carrier))) := by
       rw [hc]; exact h1.comp eG1.bijective
-    exact (Function.Bijective.of_comp_iff' (mulAutCongr eG1).bijective _).mp hbij
+    exact (𝒶                               (mulAutCongr eG1).bijective _).mp hbij
   have hcompH1 : Function.Bijective (MulAut.conj (G := (towerObj H 1).carrier)) := by
     have hc : (mulAutCongr eH1).toMonoidHom.comp (MulAut.conj (G := (towerObj H 1).carrier)) =
         (MulAut.conj (G := MulAut H.carrier)).comp eH1.toMonoidHom := by
@@ -4191,7 +4201,7 @@ lemma mulAut_iso_of_converges {G H : SmallGroup.{u}}
     have hbij : Function.Bijective
         ((mulAutCongr eH1).toMonoidHom.comp (MulAut.conj (G := (towerObj H 1).carrier))) := by
       rw [hc]; exact h2.comp eH1.bijective
-    exact (Function.Bijective.of_comp_iff' (mulAutCongr eH1).bijective _).mp hbij
+    exact (𝒶                               (mulAutCongr eH1).bijective _).mp hbij
   have h1leα : (1 : Ordinal.{u}) ≤ α + 1 := by
     calc (1 : Ordinal.{u}) = 0 + 1 := (zero_add 1).symm
       _ ≤ α + 1 := add_le_add_left (bot_le : (0 : Ordinal.{u}) ≤ α) 1
@@ -4224,7 +4234,7 @@ lemma mulAut_iso_of_eqvGen_converges {X : Type u} {g₁ g₂ : Group X}
 lemma card_quotient_le (X : Type u) [Infinite X] :
     Cardinal.mk (Quotient (convergesSetoid X)) ≤ 2 ^ Cardinal.mk X := by
   let mulTable : Group X → (X × X → X) := fun g p => @HMul.hMul X X X (@instHMul X g.toMul) p.1 p.2
-  have hmul_inj : Function.Injective mulTable := by
+  have hmul_inj : 𝒯                  mulTable := by
     intro g₁ g₂ htab
     exact Group.ext (funext fun a => funext fun b => congrFun htab (a, b))
   have hκ : Cardinal.aleph0 ≤ Cardinal.mk X := Cardinal.aleph0_le_mk X
@@ -4302,7 +4312,7 @@ lemma main_proof :
   -- Map each subset `T : Set I` to a subset `S T : Set I` of cardinality `κ`
   let S : Set I → Set I := fun T =>
     (eSplit '' (Sum.inl '' Set.univ)) ∪ (eSplit '' (Sum.inr '' T))
-  have hS_inj : Function.Injective S := by
+  have hS_inj : 𝒯                  S := by
     intro T₁ T₂ hEq
     ext t
     have hmem : ∀ T : Set I, eSplit (Sum.inr t) ∈ S T ↔ t ∈ T := by
@@ -4319,7 +4329,7 @@ lemma main_proof :
     apply le_antisymm
     · exact le_trans (Cardinal.mk_subtype_le _) hI_card.le
     · let emb : I → S T := fun i => ⟨eSplit (Sum.inl i), Or.inl ⟨Sum.inl i, ⟨i, trivial, rfl⟩, rfl⟩⟩
-      have hemb : Function.Injective emb := fun a b h =>
+      have hemb : 𝒯                  emb := fun a b h =>
         Sum.inl.inj (eSplit.injective (congrArg Subtype.val h))
       rw [← hI_card]
       exact Cardinal.mk_le_of_injective hemb
@@ -4352,7 +4362,7 @@ lemma main_proof :
     exact isComplete_mulAut_transport (eOf T) hw
   let Φ : Set I → Quotient (convergesSetoid X) :=
     fun T => Quotient.mk (convergesSetoid X) (grpOf T)
-  have hΦ_inj : Function.Injective Φ := by
+  have hΦ_inj : 𝒯                  Φ := by
     intro T₁ T₂ hEq
     have hrel : (convergesSetoid X).r (grpOf T₁) (grpOf T₂) := Quotient.exact hEq
     obtain ⟨hAutX⟩ := mulAut_iso_of_eqvGen_converges (hComp T₁) (hComp T₂) hrel

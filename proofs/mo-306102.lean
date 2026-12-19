@@ -1,4 +1,16 @@
 import OMAStatements.S_mo_306102
+open Complex renaming exp → 𝒩,normSq_eq_norm_sq → 𝓇,ofReal_re → 𝓈,exp_int_mul_two_pi_mul_I → 𝓉,conj_ofReal → 𝓏,re_sum → 𝓑,exp_add → 𝓘,norm_real → 𝓜,star_def → 𝓢,mul_conj → 𝓰,norm_exp_ofReal_mul_I → 𝓴,ofReal_injective → 𝓸,normSq_apply → 𝓾,exp_nat_mul → 𝔀,re → 𝔃,ofReal_im → 𝔇,exp_zero → 𝔊,mul_re → 𝔐,conj_I → 𝔑,add_re → 𝔒,sin → 𝔖,cos → 𝔗,zero_re → 𝔩,sin_ofReal_re → 𝔪,sin_ofReal_im → 𝔫,re_add_im → 𝔬,ofReal_zero → 𝔭,ofReal_sum → 𝔮,im → 𝔰,exp_ofReal_mul_I_re → 𝔱,exp_ne_zero → 𝔲,exp_mul_I → 𝔳,exp_eq_one_iff → 𝔴,exp_conj → 𝔵,cos_ofReal_re → 𝔶,cos_ofReal_im → 𝔷
+open Filter renaming atTop → 𝓮,Tendsto → 𝓷,tendsto_congr' → 𝕖,eventually_atTop → 𝕗
+open Finset renaming sum_congr → 𝒜,mem_filter → 𝒞,mul_sum → 𝒦,sum_add_distrib → 𝒪,sum_nonneg → 𝒬,sum_le_sum → 𝒯,mem_union_right → 𝒰,mem_singleton → 𝒱,mem_union_left → 𝒳,sum_comm → 𝒴,mem_insert → 𝒵,sum_sub_distrib → 𝒷,sum_mul → 𝒸,mem_univ → 𝒻,mem_biUnion → 𝒽,sum_const → 𝒾,mem_image → 𝒿,sum_subset → 𝓀,sum_fiberwise_of_maps_to → 𝓁,sum_filter → 𝓂,univ → 𝓅,sum_attach → 𝓊,mem_Icc → 𝓌,sum_eq_single → 𝓎,mem_image_of_mem → 𝓐,card_univ → 𝓔,sum_mul_sq_le_sq_mul_sq → 𝓖,single_le_sum → 𝓗,sum_pair → 𝓙,sum_eq_zero → 𝓚,filter_subset → 𝓩,sum_le_sum_of_subset_of_nonneg → 𝓪,mem_product → 𝓭,mem_attach → 𝓯,sum_image → 𝓱,card_image_of_injective → 𝓳,sum_bij → 𝓶,card_erase_of_mem → 𝓹,sum_neg_distrib → 𝓽,sum_ite_eq' → 𝔄,subset_univ → 𝔅,mem_erase → 𝔍,card_pos → 𝔏,Icc → 𝔘,sum_pos → 𝔹,sum_le_univ_sum_of_nonneg → 𝔾,sum_const_zero → 𝕀,sum_coe_sort → 𝕁,sum_biUnion → 𝕂,subset_union_left → 𝕃,range → 𝕄,not_nonempty_iff_eq_empty → 𝕆,notMem_empty → 𝕊,lt_inf'_iff → 𝕌,le_sup → 𝕍,inter_eq_right → 𝕎,inf'_le → 𝕏,filter_mem_eq_inter → 𝕐,filter_eq_empty_iff → 𝕒,disjoint_left → 𝕓,card_attach → 𝕔,add_sum_erase → 𝕕
+open Fintype renaming card → 𝒲,sum_prod_type → 𝓍,sum_equiv → 𝓛,card_fin → 𝔉,one_lt_card_iff_nontrivial → 𝔥,ofFinset → 𝔦,card_congr → 𝔧,card_coe → 𝔨
+open Function renaming comp_apply → 𝓨,Injective → 𝓬,bijective_iff_has_inverse → 𝔢,Surjective → 𝔣,Bijective → 𝔤
+open Int renaming emod_eq_of_lt → 𝓓,emod_lt_of_pos → 𝔎,emod_nonneg → 𝔔,add_emod → 𝔛
+open List.Nodup renaming getElem_inj_iff → 𝓲
+open List.cons renaming inj → 𝓒
+open Nat renaming mod_eq_of_lt → 𝒥,add_mod_right → 𝒹,cast_ne_zero → 𝓆,mod_self → 𝓋,mod_mod_of_dvd → 𝓠,cast_zero → 𝓣,div_add_mod → 𝓦,cast_pos → 𝓵,add_mul_mod_self_right → 𝓺,add_mul_mod_self_left → 𝓼,cast_sub → 𝔁,cast_one → 𝔂,cast_nonneg → 𝔓,succ_mul → 𝔚,cast_le → 𝔜,add_mod → 𝔞,mod_lt → 𝔡
+open Real renaming cos → 𝒶,sqrt → 𝓃,sq_sqrt → 𝓥,strictAntiOn_cos → 𝓧,pi_pos → 𝓫,cos_zero → 𝓻,cos_two_pi_sub → 𝔈,sqrt_zero → 𝕜,sqrt_mul → 𝕝,sqrt_lt_sqrt → 𝕞,sin_sq_add_cos_sq → 𝕟,sin → 𝕠,norm_eq_abs → 𝕢,le_sqrt_of_sq_le → 𝕣,cos_two_pi → 𝕤,cos_sub → 𝕥,cos_neg → 𝕦,cos_add → 𝕧,continuous_cos → 𝕨
+open ZMod renaming val_natCast_of_lt → 𝓿,val_lt → 𝔙,card → 𝔟,val_zero → 𝕘,val_eq_zero → 𝕙,val_add → 𝕚,natCast_zmod_val → 𝕛
+
 
 open OMA.S_mo_306102
 open scoped BigOperators
@@ -8,18 +20,18 @@ namespace OMA.P_mo_306102
 /-! ### Section 1: Covering lifts, reverse triangle inequality, and Part 1 (Universal Bottom-of-Spectrum Lifting) -/
 
 private lemma l2_reverse_triangle_sq {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
-    (Real.sqrt (∑ i ∈ s, a i ^ 2) - Real.sqrt (∑ i ∈ s, b i ^ 2)) ^ 2 ≤
+    (𝓃         (∑ i ∈ s, a i ^ 2) - 𝓃         (∑ i ∈ s, b i ^ 2)) ^ 2 ≤
       ∑ i ∈ s, (a i - b i) ^ 2 := by
-  have hA : 0 ≤ ∑ i ∈ s, a i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg (a i)
-  have hB : 0 ≤ ∑ i ∈ s, b i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg (b i)
-  have hcs : ∑ i ∈ s, a i * b i ≤ Real.sqrt (∑ i ∈ s, a i ^ 2) * Real.sqrt (∑ i ∈ s, b i ^ 2) := by
-    rw [← Real.sqrt_mul hA]
-    exact Real.le_sqrt_of_sq_le (Finset.sum_mul_sq_le_sq_mul_sq s a b)
+  have hA : 0 ≤ ∑ i ∈ s, a i ^ 2 := 𝒬                 fun i _ => sq_nonneg (a i)
+  have hB : 0 ≤ ∑ i ∈ s, b i ^ 2 := 𝒬                 fun i _ => sq_nonneg (b i)
+  have hcs : ∑ i ∈ s, a i * b i ≤ 𝓃         (∑ i ∈ s, a i ^ 2) * 𝓃         (∑ i ∈ s, b i ^ 2) := by
+    rw [← 𝕝             hA]
+    exact 𝕣                     (𝓖                              s a b)
   have hexp : ∑ i ∈ s, (a i - b i) ^ 2 =
       (∑ i ∈ s, a i ^ 2) + (∑ i ∈ s, b i ^ 2) - 2 * ∑ i ∈ s, a i * b i := by
     have h1 : ∀ i ∈ s, (a i - b i) ^ 2 = a i ^ 2 + b i ^ 2 - 2 * (a i * b i) := fun i _ => by ring
-    rw [Finset.sum_congr rfl h1, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
-  rw [sub_sq, Real.sq_sqrt hA, Real.sq_sqrt hB, hexp]
+    rw [𝒜                rfl h1, 𝒷                     , 𝒪                     , ← 𝒦             ]
+  rw [sub_sq, 𝓥            hA, 𝓥            hB, hexp]
   linarith
 
 private noncomputable def liftNeighbor {Vh V : Type*} {Gh : SimpleGraph Vh} {G : SimpleGraph V}
@@ -56,10 +68,10 @@ private lemma sum_neighborFinset_cover {Vh V M : Type*} [AddCommMonoid M]
     (∑ v ∈ Gh.neighborFinset u, F v) =
       ∑ w ∈ (G.neighborFinset (p u)).attach,
         F (liftNeighbor hc u w.1 ((G.mem_neighborFinset (p u) w.1).mp w.2)) := by
-  refine Finset.sum_bij
+  refine 𝓶             
     (fun v hv => ⟨p v, (G.mem_neighborFinset (p u) (p v)).mpr
       (hc.map_adj ((Gh.mem_neighborFinset u v).mp hv))⟩)
-    (fun _ _ => Finset.mem_attach _ _)
+    (fun _ _ => 𝓯                 _ _)
     (fun v₁ hv₁ v₂ hv₂ heq => by
       have hp : p v₁ = p v₂ := congrArg Subtype.val heq
       have h1 : Gh.Adj u v₁ := (Gh.mem_neighborFinset u v₁).mp hv₁
@@ -85,7 +97,7 @@ private lemma weightedDirichletEnergy_eq_sum {V : Type*} (G : SimpleGraph V)
   unfold weightedDirichletEnergy
   congr 1
   refine tsum_eq_sum fun u hu => ?_
-  refine Finset.sum_eq_zero fun v hv => ?_
+  refine 𝓚                  fun v hv => ?_
   have huS : u ∉ S := fun h => hu (hB u h).1
   have hvS : v ∉ S := by
     intro hvS
@@ -114,74 +126,74 @@ private lemma universal_bottom_lifting {Vh V : Type} (Gh : SimpleGraph Vh) (G : 
       l2NormSq g = l2NormSq f ∧ dirichletEnergy G g ≤ dirichletEnergy Gh f := by
     intro f
     let S : Finset Vh := f.support
-    let gfun : V → ℝ := fun x => Real.sqrt (∑ u ∈ S.filter (fun u => p u = x), (f u) ^ 2)
+    let gfun : V → ℝ := fun x => 𝓃         (∑ u ∈ S.filter (fun u => p u = x), (f u) ^ 2)
     let g : V →₀ ℝ := Finsupp.onFinset (S.image p) gfun (fun x hx => by
       by_contra hnot
       apply hx
       have hempty : S.filter (fun u => p u = x) = ∅ := by
-        rw [Finset.filter_eq_empty_iff]
+        rw [𝕒                         ]
         intro u hu hpu
-        exact hnot (Finset.mem_image.mpr ⟨u, hu, hpu⟩)
+        exact hnot (𝒿.mpr                ⟨u, hu, hpu⟩)
       simp [gfun, hempty])
     have hg_apply : ∀ x : V, g x = gfun x := fun _ => rfl
     have hl2 : l2NormSq g = l2NormSq f := by
       unfold l2NormSq
       have hsub : g.support ⊆ S.image p := Finsupp.support_onFinset_subset
       have hsum1 : ∑ x ∈ g.support, (g x) ^ 2 = ∑ x ∈ S.image p, (g x) ^ 2 :=
-        Finset.sum_subset hsub (fun x _ hx => by
+        𝓀                 hsub (fun x _ hx => by
           rw [Finsupp.notMem_support_iff.mp hx, zero_pow two_ne_zero])
       rw [hsum1]
       have hsq : ∀ x ∈ S.image p, (g x) ^ 2 = ∑ u ∈ S.filter (fun u => p u = x), (f u) ^ 2 := by
         intro x _
         rw [hg_apply]
-        exact Real.sq_sqrt (Finset.sum_nonneg fun u _ => sq_nonneg (f u))
-      rw [Finset.sum_congr rfl hsq]
-      exact Finset.sum_fiberwise_of_maps_to (fun u hu => Finset.mem_image_of_mem p hu) (fun u => (f u) ^ 2)
+        exact 𝓥            (𝒬                 fun u _ => sq_nonneg (f u))
+      rw [𝒜                rfl hsq]
+      exact 𝓁                               (fun u hu => 𝓐                       p hu) (fun u => (f u) ^ 2)
     let Bh : Finset Vh := S ∪ S.biUnion (fun u => Gh.neighborFinset u)
     let B : Finset V := Bh.image p
     have hBh : ∀ u ∈ S, u ∈ Bh ∧ ∀ v ∈ Gh.neighborFinset u, v ∈ Bh := fun u hu =>
-      ⟨Finset.mem_union_left _ hu,
-       fun v hv => Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨u, hu, hv⟩)⟩
+      ⟨𝒳                     _ hu,
+       fun v hv => 𝒰                      _ (𝒽.mpr                  ⟨u, hu, hv⟩)⟩
     have hB : ∀ x ∈ g.support, x ∈ B ∧ ∀ y ∈ G.neighborFinset x, y ∈ B := by
       intro x hx
       have hx_img : x ∈ S.image p := Finsupp.support_onFinset_subset hx
-      rcases Finset.mem_image.mp hx_img with ⟨u, huS, rfl⟩
-      refine ⟨Finset.mem_image_of_mem p (hBh u huS).1, fun y hy => ?_⟩
+      rcases 𝒿.mp                hx_img with ⟨u, huS, rfl⟩
+      refine ⟨𝓐                       p (hBh u huS).1, fun y hy => ?_⟩
       have hadj : G.Adj (p u) y := (G.mem_neighborFinset (p u) y).mp hy
       let v := liftNeighbor hc u y hadj
       have hv_mem : v ∈ Bh := (hBh u huS).2 v ((Gh.mem_neighborFinset u v).mpr (liftNeighbor_adj hc u y hadj))
-      exact Finset.mem_image.mpr ⟨v, hv_mem, liftNeighbor_proj hc u y hadj⟩
+      exact 𝒿.mpr                ⟨v, hv_mem, liftNeighbor_proj hc u y hadj⟩
     have hedge : ∀ x ∈ B, ∀ y : {y : V // y ∈ G.neighborFinset x},
         (g x - g y.1) ^ 2 ≤
           ∑ u ∈ (Bh.filter (fun u => p u = x)).attach,
             (f u.1 - f (liftNeighbor hc u.1 y.1
-              (by rw [(Finset.mem_filter.mp u.2).2]; exact (G.mem_neighborFinset x y.1).mp y.2))) ^ 2 := by
+              (by rw [(𝒞.mp                 u.2).2]; exact (G.mem_neighborFinset x y.1).mp y.2))) ^ 2 := by
       intro x _ ⟨y, hy⟩
       have hxy : G.Adj x y := (G.mem_neighborFinset x y).mp hy
       let Ax : Finset Vh := Bh.filter (fun u => p u = x)
-      have hgx : g x = Real.sqrt (∑ u ∈ Ax.attach, (f u.1) ^ 2) := by
+      have hgx : g x = 𝓃         (∑ u ∈ Ax.attach, (f u.1) ^ 2) := by
         rw [hg_apply]; dsimp only [gfun]
         congr 1
-        rw [Finset.sum_attach (s := Ax) (f := fun u => (f u) ^ 2)]
-        refine Finset.sum_subset (fun u hu => ?_) (fun u huAx huS => ?_)
-        · rcases Finset.mem_filter.mp hu with ⟨huS, hpu⟩
-          exact Finset.mem_filter.mpr ⟨(hBh u huS).1, hpu⟩
-        · have huNotS : u ∉ S := fun h => huS (Finset.mem_filter.mpr ⟨h, (Finset.mem_filter.mp huAx).2⟩)
+        rw [𝓊                 (s := Ax) (f := fun u => (f u) ^ 2)]
+        refine 𝓀                 (fun u hu => ?_) (fun u huAx huS => ?_)
+        · rcases 𝒞.mp                 hu with ⟨huS, hpu⟩
+          exact 𝒞.mpr                 ⟨(hBh u huS).1, hpu⟩
+        · have huNotS : u ∉ S := fun h => huS (𝒞.mpr                 ⟨h, (𝒞.mp                 huAx).2⟩)
           rw [Finsupp.notMem_support_iff.mp huNotS, zero_pow two_ne_zero]
-      have hgy : g y = Real.sqrt (∑ u ∈ Ax.attach,
-          (f (liftNeighbor hc u.1 y (by rw [(Finset.mem_filter.mp u.2).2]; exact hxy))) ^ 2) := by
+      have hgy : g y = 𝓃         (∑ u ∈ Ax.attach,
+          (f (liftNeighbor hc u.1 y (by rw [(𝒞.mp                 u.2).2]; exact hxy))) ^ 2) := by
         rw [hg_apply]; dsimp only [gfun]
         congr 1
         let Sy : Finset Vh := S.filter (fun v => p v = y)
         let img : Finset Vh := Ax.attach.image (fun u =>
-          liftNeighbor hc u.1 y (by rw [(Finset.mem_filter.mp u.2).2]; exact hxy))
+          liftNeighbor hc u.1 y (by rw [(𝒞.mp                 u.2).2]; exact hxy))
         have hinj : Set.InjOn (fun u : {u // u ∈ Ax} =>
-            liftNeighbor hc u.1 y (by rw [(Finset.mem_filter.mp u.2).2]; exact hxy))
+            liftNeighbor hc u.1 y (by rw [(𝒞.mp                 u.2).2]; exact hxy))
             (Ax.attach : Set {u // u ∈ Ax}) := by
           intro u₁ _ u₂ _ heq
           dsimp only at heq
-          have hp1 : p u₁.1 = x := (Finset.mem_filter.mp u₁.2).2
-          have hp2 : p u₂.1 = x := (Finset.mem_filter.mp u₂.2).2
+          have hp1 : p u₁.1 = x := (𝒞.mp                 u₁.2).2
+          have hp2 : p u₂.1 = x := (𝒞.mp                 u₂.2).2
           have hadj1 : Gh.Adj (liftNeighbor hc u₁.1 y (by rw [hp1]; exact hxy)) u₁.1 :=
             (liftNeighbor_adj hc u₁.1 y _).symm
           have hadj2 : Gh.Adj (liftNeighbor hc u₁.1 y (by rw [hp1]; exact hxy)) u₂.1 := by
@@ -192,55 +204,55 @@ private lemma universal_bottom_lifting {Vh V : Type} (Gh : SimpleGraph Vh) (G : 
             (by rw [liftNeighbor_proj hc u₁.1 y _]; exact hxy.symm) hadj2 hp2
           exact Subtype.ext (h1.trans h2.symm)
         have hsum_img : (∑ u ∈ Ax.attach,
-            (f (liftNeighbor hc u.1 y (by rw [(Finset.mem_filter.mp u.2).2]; exact hxy))) ^ 2) =
-            ∑ v ∈ img, (f v) ^ 2 := (Finset.sum_image (f := fun v => (f v) ^ 2) hinj).symm
+            (f (liftNeighbor hc u.1 y (by rw [(𝒞.mp                 u.2).2]; exact hxy))) ^ 2) =
+            ∑ v ∈ img, (f v) ^ 2 := (𝓱                (f := fun v => (f v) ^ 2) hinj).symm
         rw [hsum_img]
-        refine Finset.sum_subset (fun v hv => ?_) (fun v hv hvSy => ?_)
-        · rcases Finset.mem_filter.mp hv with ⟨hvS, hpv⟩
+        refine 𝓀                 (fun v hv => ?_) (fun v hv hvSy => ?_)
+        · rcases 𝒞.mp                 hv with ⟨hvS, hpv⟩
           have hvx : G.Adj (p v) x := by rw [hpv]; exact hxy.symm
           let u := liftNeighbor hc v x hvx
           have huBh : u ∈ Bh := (hBh v hvS).2 u ((Gh.mem_neighborFinset v u).mpr (liftNeighbor_adj hc v x hvx))
-          have huAx : u ∈ Ax := Finset.mem_filter.mpr ⟨huBh, liftNeighbor_proj hc v x hvx⟩
-          refine Finset.mem_image.mpr ⟨⟨u, huAx⟩, Finset.mem_attach _ _, ?_⟩
+          have huAx : u ∈ Ax := 𝒞.mpr                 ⟨huBh, liftNeighbor_proj hc v x hvx⟩
+          refine 𝒿.mpr                ⟨⟨u, huAx⟩, 𝓯                 _ _, ?_⟩
           exact (liftNeighbor_unique hc (by rw [liftNeighbor_proj hc v x hvx]; exact hxy)
             (liftNeighbor_adj hc v x hvx).symm hpv).symm
-        · rcases Finset.mem_image.mp hv with ⟨u, _, rfl⟩
-          have hvNotS : liftNeighbor hc u.1 y (by rw [(Finset.mem_filter.mp u.2).2]; exact hxy) ∉ S := by
+        · rcases 𝒿.mp                hv with ⟨u, _, rfl⟩
+          have hvNotS : liftNeighbor hc u.1 y (by rw [(𝒞.mp                 u.2).2]; exact hxy) ∉ S := by
             intro hmemS
-            exact hvSy (Finset.mem_filter.mpr ⟨hmemS, liftNeighbor_proj hc u.1 y _⟩)
+            exact hvSy (𝒞.mpr                 ⟨hmemS, liftNeighbor_proj hc u.1 y _⟩)
           rw [Finsupp.notMem_support_iff.mp hvNotS, zero_pow two_ne_zero]
       rw [hgx, hgy]
       exact l2_reverse_triangle_sq Ax.attach
         (fun u => f u.1)
-        (fun u => f (liftNeighbor hc u.1 y (by rw [(Finset.mem_filter.mp u.2).2]; exact hxy)))
+        (fun u => f (liftNeighbor hc u.1 y (by rw [(𝒞.mp                 u.2).2]; exact hxy)))
     have henergy : dirichletEnergy G g ≤ dirichletEnergy Gh f := by
       rw [dirichletEnergy_eq_sum G g hB, dirichletEnergy_eq_sum Gh f hBh]
       refine mul_le_mul_of_nonneg_left ?_ (by positivity)
       calc
         ∑ x ∈ B, ∑ y ∈ G.neighborFinset x, (g x - g y) ^ 2
             = ∑ x ∈ B, ∑ y ∈ (G.neighborFinset x).attach, (g x - g y.1) ^ 2 := by
-              refine Finset.sum_congr rfl fun x _ => (Finset.sum_attach _ _).symm
+              refine 𝒜                rfl fun x _ => (𝓊                 _ _).symm
         _ ≤ ∑ x ∈ B, ∑ y ∈ (G.neighborFinset x).attach,
               ∑ u ∈ (Bh.filter (fun u => p u = x)).attach,
                 (f u.1 - f (liftNeighbor hc u.1 y.1
-                  (by rw [(Finset.mem_filter.mp u.2).2]; exact (G.mem_neighborFinset x y.1).mp y.2))) ^ 2 :=
-              Finset.sum_le_sum fun x hx => Finset.sum_le_sum fun y _ => hedge x hx y
+                  (by rw [(𝒞.mp                 u.2).2]; exact (G.mem_neighborFinset x y.1).mp y.2))) ^ 2 :=
+              𝒯                 fun x hx => 𝒯                 fun y _ => hedge x hx y
         _ = ∑ x ∈ B, ∑ u ∈ (Bh.filter (fun u => p u = x)).attach,
               ∑ y ∈ (G.neighborFinset x).attach,
                 (f u.1 - f (liftNeighbor hc u.1 y.1
-                  (by rw [(Finset.mem_filter.mp u.2).2]; exact (G.mem_neighborFinset x y.1).mp y.2))) ^ 2 := by
-              refine Finset.sum_congr rfl fun x _ => Finset.sum_comm
+                  (by rw [(𝒞.mp                 u.2).2]; exact (G.mem_neighborFinset x y.1).mp y.2))) ^ 2 := by
+              refine 𝒜                rfl fun x _ => 𝒴              
         _ = ∑ x ∈ B, ∑ u ∈ Bh.filter (fun u => p u = x),
               ∑ v ∈ Gh.neighborFinset u, (f u - f v) ^ 2 := by
-              refine Finset.sum_congr rfl fun x _ => ?_
-              rw [← Finset.sum_attach (Bh.filter (fun u => p u = x))]
-              refine Finset.sum_congr rfl fun ⟨u, hu⟩ _ => ?_
-              have hpu : p u = x := (Finset.mem_filter.mp hu).2
+              refine 𝒜                rfl fun x _ => ?_
+              rw [← 𝓊                 (Bh.filter (fun u => p u = x))]
+              refine 𝒜                rfl fun ⟨u, hu⟩ _ => ?_
+              have hpu : p u = x := (𝒞.mp                 hu).2
               rw [sum_neighborFinset_cover hc u (fun v => (f u - f v) ^ 2)]
               subst hpu
               rfl
         _ = ∑ u ∈ Bh, ∑ v ∈ Gh.neighborFinset u, (f u - f v) ^ 2 :=
-              Finset.sum_fiberwise_of_maps_to (fun u hu => Finset.mem_image_of_mem p hu) _
+              𝓁                               (fun u hu => 𝓐                       p hu) _
     exact ⟨g, hl2, henergy⟩
   refine ⟨hpush, fun c hbase f => ?_⟩
   obtain ⟨g, hl2, hen⟩ := hpush f
@@ -260,20 +272,20 @@ private lemma finDirichletEnergy_eq_inner {V : Type*} [Fintype V] (G : SimpleGra
     have h1 : ∀ u : V, ∑ v ∈ G.neighborFinset u, h v * (h u - h v) =
         ∑ v : V, if G.Adj u v then h v * (h u - h v) else 0 := by
       intro u
-      rw [← Finset.sum_filter]
-      refine Finset.sum_congr ?_ (fun _ _ => rfl)
+      rw [← 𝓂                ]
+      refine 𝒜                ?_ (fun _ _ => rfl)
       ext v; simp [SimpleGraph.mem_neighborFinset]
     have h2 : ∀ u : V, ∑ v ∈ G.neighborFinset u, h u * (h u - h v) =
         ∑ v : V, if G.Adj u v then h u * (h u - h v) else 0 := by
       intro u
-      rw [← Finset.sum_filter]
-      refine Finset.sum_congr ?_ (fun _ _ => rfl)
+      rw [← 𝓂                ]
+      refine 𝒜                ?_ (fun _ _ => rfl)
       ext v; simp [SimpleGraph.mem_neighborFinset]
     simp_rw [h1, h2]
-    rw [Finset.sum_comm, ← Finset.sum_neg_distrib]
-    refine Finset.sum_congr rfl fun u _ => ?_
-    rw [← Finset.sum_neg_distrib]
-    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [𝒴              , ← 𝓽                     ]
+    refine 𝒜                rfl fun u _ => ?_
+    rw [← 𝓽                     ]
+    refine 𝒜                rfl fun v _ => ?_
     by_cases hadj : G.Adj u v
     · have hsymm : G.Adj v u := hadj.symm
       simp only [hadj, hsymm, ↓reduceIte]; ring
@@ -282,13 +294,13 @@ private lemma finDirichletEnergy_eq_inner {V : Type*} [Fintype V] (G : SimpleGra
   have h2sum : (∑ u : V, ∑ v ∈ G.neighborFinset u, (h u - h v) ^ 2) =
       (∑ u : V, ∑ v ∈ G.neighborFinset u, h u * (h u - h v)) -
         (∑ u : V, ∑ v ∈ G.neighborFinset u, h v * (h u - h v)) := by
-    rw [← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl fun u _ => ?_
-    rw [← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl fun v _ => by ring
+    rw [← 𝒷                     ]
+    refine 𝒜                rfl fun u _ => ?_
+    rw [← 𝒷                     ]
+    refine 𝒜                rfl fun v _ => by ring
   have hmul : (∑ u : V, h u * ∑ v ∈ G.neighborFinset u, (h u - h v)) =
       ∑ u : V, ∑ v ∈ G.neighborFinset u, h u * (h u - h v) := by
-    refine Finset.sum_congr rfl fun u _ => Finset.mul_sum _ _ _
+    refine 𝒜                rfl fun u _ => 𝒦              _ _ _
   rw [hmul, h2sum, hswap]
   ring
 
@@ -296,47 +308,47 @@ private lemma finDirichletEnergy_nonneg {V : Type*} [Fintype V] (G : SimpleGraph
     [DecidableRel G.Adj] (h : V → ℝ) : 0 ≤ finDirichletEnergy G h := by
   unfold finDirichletEnergy
   exact mul_nonneg (by positivity)
-    (Finset.sum_nonneg fun u _ => Finset.sum_nonneg fun v _ => sq_nonneg _)
+    (𝒬                 fun u _ => 𝒬                 fun v _ => sq_nonneg _)
 
 private lemma sum_comp_constant_fiber {Vh V : Type*} [Fintype Vh] [Fintype V] [DecidableEq V]
     {p : Vh → V} {k : ℕ} (hfiber : HasConstantFiberCard p k) (F : V → ℝ) :
     (∑ u : Vh, F (p u)) = (k : ℝ) * ∑ x : V, F x := by
-  rw [← Finset.sum_fiberwise_of_maps_to (t := Finset.univ) (g := p) (fun _ _ => Finset.mem_univ _)]
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [← 𝓁                               (t := 𝓅          ) (g := p) (fun _ _ => 𝒻               _)]
+  rw [𝒦             ]
+  refine 𝒜                rfl fun x _ => ?_
   obtain ⟨Fx, hFx_mem, hFx_card⟩ := hfiber x
-  have hfilt : Finset.univ.filter (fun u : Vh => p u = x) = Fx := by
+  have hfilt : 𝓅.filter           (fun u : Vh => p u = x) = Fx := by
     ext u; simp [hFx_mem]
   rw [hfilt]
   calc
     ∑ u ∈ Fx, F (p u) = ∑ _u ∈ Fx, F x :=
-      Finset.sum_congr rfl fun u hu => by rw [(hFx_mem u).mp hu]
-    _ = (Fx.card : ℝ) * F x := by rw [Finset.sum_const, nsmul_eq_mul]
+      𝒜                rfl fun u hu => by rw [(hFx_mem u).mp hu]
+    _ = (Fx.card : ℝ) * F x := by rw [𝒾               , nsmul_eq_mul]
     _ = (k : ℝ) * F x := by rw [hFx_card]
 
 private lemma exists_mean_zero_nonzero {V : Type*} [Fintype V] [DecidableEq V]
-    (hcard : 2 ≤ Fintype.card V) :
+    (hcard : 2 ≤ 𝒲            V) :
     ∃ h : V → ℝ, (∑ v : V, h v = 0) ∧ (∑ v : V, (h v) ^ 2 ≠ 0) := by
-  have hnt : Nontrivial V := Fintype.one_lt_card_iff_nontrivial.mp (by omega)
+  have hnt : Nontrivial V := 𝔥.mp                                  (by omega)
   obtain ⟨a, b, hab⟩ := hnt
   let h : V → ℝ := fun v => if v = a then 1 else if v = b then -1 else 0
   refine ⟨h, ?_, ?_⟩
   · have hsum : ∑ v : V, h v = (1 : ℝ) + (-1 : ℝ) := by
       have h1 : ∑ v : V, h v = ∑ v ∈ ({a, b} : Finset V), h v := by
         symm
-        refine Finset.sum_subset (Finset.subset_univ _) fun v _ hv => ?_
-        simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hv
+        refine 𝓀                 (𝔅                  _) fun v _ hv => ?_
+        simp only [𝒵                , 𝒱                   , not_or] at hv
         simp [h, hv.1, hv.2]
-      rw [h1, Finset.sum_pair hab]
+      rw [h1, 𝓙               hab]
       simp [h, hab.symm]
     linarith
   · have hsum : ∑ v : V, (h v) ^ 2 = (2 : ℝ) := by
       have h1 : ∑ v : V, (h v) ^ 2 = ∑ v ∈ ({a, b} : Finset V), (h v) ^ 2 := by
         symm
-        refine Finset.sum_subset (Finset.subset_univ _) fun v _ hv => ?_
-        simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hv
+        refine 𝓀                 (𝔅                  _) fun v _ hv => ?_
+        simp only [𝒵                , 𝒱                   , not_or] at hv
         simp [h, hv.1, hv.2]
-      rw [h1, Finset.sum_pair hab]
+      rw [h1, 𝓙               hab]
       simp [h, hab.symm]
       norm_num
     rw [hsum]; norm_num
@@ -352,14 +364,14 @@ private lemma finite_cover_pullback {Vh V : Type} [Fintype Vh] [Fintype V]
     (∀ μ : ℝ,
       (∃ h : V → ℝ, h ≠ 0 ∧ finLaplacian G h = μ • h) →
       (∃ f : Vh → ℝ, f ≠ 0 ∧ finLaplacian Gh f = μ • f)) ∧
-    (2 ≤ Fintype.card V → spectralGap Gh ≤ spectralGap G) := by
+    (2 ≤ 𝒲            V → spectralGap Gh ≤ spectralGap G) := by
   have hlap : ∀ (h : V → ℝ) (u : Vh), finLaplacian Gh (h ∘ p) u = finLaplacian G h (p u) := by
     intro h u
     unfold finLaplacian
-    simp_rw [Function.comp_apply]
+    simp_rw [𝓨                  ]
     rw [sum_neighborFinset_cover hc u (fun v => h (p u) - h (p v))]
-    rw [← Finset.sum_attach (G.neighborFinset (p u))]
-    refine Finset.sum_congr rfl fun ⟨w, hw⟩ _ => ?_
+    rw [← 𝓊                 (G.neighborFinset (p u))]
+    refine 𝒜                rfl fun ⟨w, hw⟩ _ => ?_
     rw [liftNeighbor_proj hc u w]
   have hpull : ∀ h : V → ℝ,
       finDirichletEnergy Gh (h ∘ p) = (k : ℝ) * finDirichletEnergy G h ∧
@@ -368,12 +380,12 @@ private lemma finite_cover_pullback {Vh V : Type} [Fintype Vh] [Fintype V]
     intro h
     refine ⟨?_, sum_comp_constant_fiber hfiber (fun x => (h x) ^ 2), hlap h⟩
     rw [finDirichletEnergy_eq_inner, finDirichletEnergy_eq_inner]
-    simp_rw [Function.comp_apply, hlap h]
+    simp_rw [𝓨                  , hlap h]
     exact sum_comp_constant_fiber hfiber (fun x => h x * finLaplacian G h x)
-  have hsurj : Function.Surjective p := by
+  have hsurj : 𝔣                   p := by
     intro x
     obtain ⟨Fx, hFx_mem, hFx_card⟩ := hfiber x
-    have hne : Fx.Nonempty := Finset.card_pos.mp (by omega)
+    have hne : Fx.Nonempty := 𝔏.mp               (by omega)
     obtain ⟨u, hu⟩ := hne
     exact ⟨u, (hFx_mem u).mp hu⟩
   refine ⟨hpull, ?_, ?_⟩
@@ -397,10 +409,10 @@ private lemma finite_cover_pullback {Vh V : Type} [Fintype Vh] [Fintype V]
         r = finDirichletEnergy Gh f / ∑ u : Vh, (f u) ^ 2} := by
       refine ⟨0, ?_⟩
       rintro r ⟨f, _, _, rfl⟩
-      exact div_nonneg (finDirichletEnergy_nonneg Gh f) (Finset.sum_nonneg fun u _ => sq_nonneg _)
+      exact div_nonneg (finDirichletEnergy_nonneg Gh f) (𝒬                 fun u _ => sq_nonneg _)
     refine csInf_le_csInf hbdd_Gh hne_G ?_
     rintro r ⟨h, h0, hsq, rfl⟩
-    have hk_ne : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
+    have hk_ne : (k : ℝ) ≠ 0 := 𝓆.mpr                hk.ne'
     refine ⟨h ∘ p, ?_, ?_, ?_⟩
     · show ∑ u : Vh, h (p u) = 0
       rw [sum_comp_constant_fiber hfiber h, h0, mul_zero]
@@ -436,11 +448,11 @@ private lemma path_energy_le_twice_dirichlet {V : Type*} [Fintype V] [DecidableE
         ∑ b ∈ G.neighborFinset (w.getVert i.1), (h (w.getVert i.1) - h b) ^ 2 := by
     intro i
     have hadj : G.Adj (w.getVert i.1) (w.getVert (i.1 + 1)) := w.adj_getVert_succ i.2
-    exact Finset.single_le_sum
+    exact 𝓗                   
       (f := fun b => (h (w.getVert i.1) - h b) ^ 2)
       (fun b _ => sq_nonneg _)
       ((G.mem_neighborFinset _ _).mpr hadj)
-  have hinj : Function.Injective (fun i : Fin w.length => w.getVert i.1) := by
+  have hinj : 𝓬                  (fun i : Fin w.length => w.getVert i.1) := by
     intro i j hij
     dsimp only at hij
     have hnodup : w.support.Nodup := hp.support_nodup
@@ -451,41 +463,41 @@ private lemma path_energy_le_twice_dirichlet {V : Type*} [Fintype V] [DecidableE
       rw [SimpleGraph.Walk.getVert_eq_support_getElem w i.2.le,
         SimpleGraph.Walk.getVert_eq_support_getElem w j.2.le] at hij
       exact hij
-    have := (List.Nodup.getElem_inj_iff hnodup).mp heq
+    have := (𝓲                          hnodup).mp heq
     exact Fin.ext this
   calc
     (∑ i : Fin w.length, (h (w.getVert i.1) - h (w.getVert (i.1 + 1))) ^ 2)
         ≤ ∑ i : Fin w.length, ∑ b ∈ G.neighborFinset (w.getVert i.1), (h (w.getVert i.1) - h b) ^ 2 :=
-          Finset.sum_le_sum fun i _ => hterm i
-    _ = ∑ a ∈ Finset.univ.image (fun i : Fin w.length => w.getVert i.1),
+          𝒯                 fun i _ => hterm i
+    _ = ∑ a ∈ 𝓅.image           (fun i : Fin w.length => w.getVert i.1),
           ∑ b ∈ G.neighborFinset a, (h a - h b) ^ 2 :=
-          (Finset.sum_image (f := fun a => ∑ b ∈ G.neighborFinset a, (h a - h b) ^ 2)
+          (𝓱                (f := fun a => ∑ b ∈ G.neighborFinset a, (h a - h b) ^ 2)
             (fun i _ j _ hij => hinj hij)).symm
     _ ≤ ∑ a : V, ∑ b ∈ G.neighborFinset a, (h a - h b) ^ 2 :=
-          Finset.sum_le_univ_sum_of_nonneg fun a => Finset.sum_nonneg fun b _ => sq_nonneg _
+          𝔾                                fun a => 𝒬                 fun b _ => sq_nonneg _
 
 private lemma finite_connected_diameter_bound (V : Type) [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (D : ℕ)
-    (hconn : G.Connected) (hcard : 2 ≤ Fintype.card V) (hD : 1 ≤ D)
+    (hconn : G.Connected) (hcard : 2 ≤ 𝒲            V) (hD : 1 ≤ D)
     (hdist : ∀ u v : V, G.dist u v ≤ D) :
-    1 / ((Fintype.card V : ℝ) * (D : ℝ)) ≤ spectralGap G ∧ 0 < spectralGap G := by
-  have hpos : (0 : ℝ) < 1 / ((Fintype.card V : ℝ) * (D : ℝ)) := by
-    have hV : (0 : ℝ) < (Fintype.card V : ℝ) := by exact_mod_cast (by omega : 0 < Fintype.card V)
-    have hD' : (0 : ℝ) < (D : ℝ) := Nat.cast_pos.mpr hD
+    1 / ((𝒲            V : ℝ) * (D : ℝ)) ≤ spectralGap G ∧ 0 < spectralGap G := by
+  have hpos : (0 : ℝ) < 1 / ((𝒲            V : ℝ) * (D : ℝ)) := by
+    have hV : (0 : ℝ) < (𝒲            V : ℝ) := by exact_mod_cast (by omega : 0 < 𝒲            V)
+    have hD' : (0 : ℝ) < (D : ℝ) := 𝓵.mpr            hD
     positivity
-  have hbound : 1 / ((Fintype.card V : ℝ) * (D : ℝ)) ≤ spectralGap G := by
+  have hbound : 1 / ((𝒲            V : ℝ) * (D : ℝ)) ≤ spectralGap G := by
     unfold spectralGap
     obtain ⟨h0, h0_sum, h0_sq⟩ := exists_mean_zero_nonzero hcard
     refine le_csInf ⟨_, h0, h0_sum, h0_sq, rfl⟩ ?_
     rintro r ⟨h, hmean, hsq_ne, rfl⟩
     have hsq_pos : 0 < ∑ u : V, (h u) ^ 2 :=
-      lt_of_le_of_ne (Finset.sum_nonneg fun u _ => sq_nonneg _) hsq_ne.symm
+      lt_of_le_of_ne (𝒬                 fun u _ => sq_nonneg _) hsq_ne.symm
     have hpair_sum : (∑ u : V, ∑ v : V, (h u - h v) ^ 2) =
-        2 * (Fintype.card V : ℝ) * ∑ u : V, (h u) ^ 2 := by
+        2 * (𝒲            V : ℝ) * ∑ u : V, (h u) ^ 2 := by
       have hexp : ∀ u v : V, (h u - h v) ^ 2 = (h u) ^ 2 + (h v) ^ 2 - 2 * (h u * h v) :=
         fun _ _ => by ring
-      simp_rw [hexp, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
-      simp [hmean, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum]
+      simp_rw [hexp, 𝒷                     , 𝒪                     , ← 𝒦             ]
+      simp [hmean, 𝒾               , nsmul_eq_mul, ← 𝒦             ]
       ring
     have hpair_le : ∀ u v : V, (h u - h v) ^ 2 ≤ 2 * (D : ℝ) * finDirichletEnergy G h := by
       intro u v
@@ -496,27 +508,27 @@ private lemma finite_connected_diameter_bound (V : Type) [Fintype V] [DecidableE
       have hcs : (h u - h v) ^ 2 ≤
           (w.length : ℝ) * ∑ i : Fin w.length, (h (w.getVert i.1) - h (w.getVert (i.1 + 1))) ^ 2 := by
         rw [walk_telescope h w]
-        have h1 := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin w.length))
+        have h1 := 𝓖                              (𝓅           : Finset (Fin w.length))
           (fun _ => (1 : ℝ)) (fun i => h (w.getVert i.1) - h (w.getVert (i.1 + 1)))
         simpa using h1
       calc
         (h u - h v) ^ 2
             ≤ (w.length : ℝ) * ∑ i : Fin w.length, (h (w.getVert i.1) - h (w.getVert (i.1 + 1))) ^ 2 := hcs
         _ ≤ (D : ℝ) * (2 * finDirichletEnergy G h) :=
-            mul_le_mul (Nat.cast_le.mpr hlen) (path_energy_le_twice_dirichlet h w hw_path)
-              (Finset.sum_nonneg fun _ _ => sq_nonneg _) (Nat.cast_nonneg D)
+            mul_le_mul (𝔜.mpr           hlen) (path_energy_le_twice_dirichlet h w hw_path)
+              (𝒬                 fun _ _ => sq_nonneg _) (𝔓               D)
         _ = 2 * (D : ℝ) * finDirichletEnergy G h := by ring
-    have htot : 2 * (Fintype.card V : ℝ) * ∑ u : V, (h u) ^ 2 ≤
-        (Fintype.card V : ℝ) * ((Fintype.card V : ℝ) * (2 * (D : ℝ) * finDirichletEnergy G h)) := by
+    have htot : 2 * (𝒲            V : ℝ) * ∑ u : V, (h u) ^ 2 ≤
+        (𝒲            V : ℝ) * ((𝒲            V : ℝ) * (2 * (D : ℝ) * finDirichletEnergy G h)) := by
       rw [← hpair_sum]
       calc
         ∑ u : V, ∑ v : V, (h u - h v) ^ 2
             ≤ ∑ _u : V, ∑ _v : V, (2 * (D : ℝ) * finDirichletEnergy G h) :=
-              Finset.sum_le_sum fun u _ => Finset.sum_le_sum fun v _ => hpair_le u v
-        _ = (Fintype.card V : ℝ) * ((Fintype.card V : ℝ) * (2 * (D : ℝ) * finDirichletEnergy G h)) := by
-              simp [Finset.sum_const, nsmul_eq_mul]
-    have hV_pos : (0 : ℝ) < (Fintype.card V : ℝ) := by exact_mod_cast (by omega : 0 < Fintype.card V)
-    have hD_pos : (0 : ℝ) < (D : ℝ) := Nat.cast_pos.mpr hD
+              𝒯                 fun u _ => 𝒯                 fun v _ => hpair_le u v
+        _ = (𝒲            V : ℝ) * ((𝒲            V : ℝ) * (2 * (D : ℝ) * finDirichletEnergy G h)) := by
+              simp [𝒾               , nsmul_eq_mul]
+    have hV_pos : (0 : ℝ) < (𝒲            V : ℝ) := by exact_mod_cast (by omega : 0 < 𝒲            V)
+    have hD_pos : (0 : ℝ) < (D : ℝ) := 𝓵.mpr            hD
     rw [div_le_div_iff₀ (mul_pos hV_pos hD_pos) hsq_pos, one_mul]
     nlinarith
   exact ⟨hbound, lt_of_lt_of_le hpos hbound⟩
@@ -524,13 +536,13 @@ private lemma finite_connected_diameter_bound (V : Type) [Fintype V] [DecidableE
 /-! ### Section 3: Exact cycle spectral gap and unbounded shrinkage (Part 2c) -/
 
 private lemma root_of_unity_sum_fin {n : ℕ} (hn : 0 < n) (k : ℤ) :
-    (∑ x : Fin n, Complex.exp (2 * Real.pi * Complex.I * (k : ℂ) * (x.val : ℂ) / (n : ℂ))) =
+    (∑ x : Fin n, 𝒩           (2 * Real.pi * Complex.I * (k : ℂ) * (x.val : ℂ) / (n : ℂ))) =
       if (n : ℤ) ∣ k then (n : ℂ) else 0 := by
-  have hn_ne : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
-  set z : ℂ := Complex.exp (2 * Real.pi * Complex.I * (k : ℂ) / (n : ℂ))
+  have hn_ne : (n : ℂ) ≠ 0 := 𝓆.mpr                hn.ne'
+  set z : ℂ := 𝒩           (2 * Real.pi * Complex.I * (k : ℂ) / (n : ℂ))
   have hterm : ∀ x : Fin n,
-      Complex.exp (2 * Real.pi * Complex.I * (k : ℂ) * (x.val : ℂ) / (n : ℂ)) = z ^ x.val := by
-    intro x; dsimp only [z]; rw [← Complex.exp_nat_mul]; congr 1; ring
+      𝒩           (2 * Real.pi * Complex.I * (k : ℂ) * (x.val : ℂ) / (n : ℂ)) = z ^ x.val := by
+    intro x; dsimp only [z]; rw [← 𝔀                  ]; congr 1; ring
   simp_rw [hterm]
   rw [Fin.sum_univ_eq_sum_range (fun j => z ^ j)]
   by_cases hdvd : (n : ℤ) ∣ k
@@ -540,12 +552,12 @@ private lemma root_of_unity_sum_fin {n : ℕ} (hn : 0 < n) (k : ℤ) :
       dsimp only [z]
       have harg : 2 * Real.pi * Complex.I * ((n * q : ℤ) : ℂ) / (n : ℂ) =
           (q : ℂ) * (2 * Real.pi * Complex.I) := by push_cast; field_simp [hn_ne]
-      rw [harg, Complex.exp_int_mul_two_pi_mul_I]
+      rw [harg, 𝓉                               ]
     simp [hz]
   · rw [if_neg hdvd]
     have hz_ne : z ≠ 1 := by
       intro hz1
-      rw [Complex.exp_eq_one_iff] at hz1
+      rw [𝔴                     ] at hz1
       rcases hz1 with ⟨q, hq⟩
       have h2piI : (2 : ℂ) * Real.pi * Complex.I ≠ 0 :=
         mul_ne_zero (mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))
@@ -562,25 +574,25 @@ private lemma root_of_unity_sum_fin {n : ℕ} (hn : 0 < n) (k : ℤ) :
       exact hdvd ⟨q, by exact_mod_cast h2⟩
     have hzN : z ^ n = 1 := by
       dsimp only [z]
-      rw [← Complex.exp_nat_mul]
+      rw [← 𝔀                  ]
       have harg : (n : ℂ) * (2 * Real.pi * Complex.I * (k : ℂ) / (n : ℂ)) =
           (k : ℂ) * (2 * Real.pi * Complex.I) := by field_simp [hn_ne]
-      rw [harg, Complex.exp_int_mul_two_pi_mul_I]
-    have hgeom : (∑ j ∈ Finset.range n, z ^ j) * (z - 1) = 0 := by
+      rw [harg, 𝓉                               ]
+    have hgeom : (∑ j ∈ 𝕄            n, z ^ j) * (z - 1) = 0 := by
       rw [geom_sum_mul, hzN, sub_self]
     exact (mul_eq_zero.mp hgeom).resolve_right (sub_ne_zero.mpr hz_ne)
 
 private def cycleSucc {n : ℕ} (hn : 0 < n) (x : Fin n) : Fin n :=
-  ⟨(x.val + 1) % n, Nat.mod_lt _ hn⟩
+  ⟨(x.val + 1) % n, 𝔡          _ hn⟩
 
 private def cyclePred {n : ℕ} (hn : 0 < n) (x : Fin n) : Fin n :=
-  ⟨(x.val + n - 1) % n, Nat.mod_lt _ hn⟩
+  ⟨(x.val + n - 1) % n, 𝔡          _ hn⟩
 
 private lemma cycleGraph_neighborFinset {n : ℕ} (hn : 3 ≤ n) (x : Fin n) :
     (cycleGraph n).neighborFinset x = {cycleSucc (by omega) x, cyclePred (by omega) x} := by
   ext y
   rw [SimpleGraph.mem_neighborFinset]
-  simp only [cycleGraph, Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff, cycleSucc, cyclePred]
+  simp only [cycleGraph, 𝒵                , 𝒱                   , Fin.ext_iff, cycleSucc, cyclePred]
   constructor
   · rintro ⟨hne, h1 | h2⟩
     · left; exact h1.symm
@@ -588,14 +600,14 @@ private lemma cycleGraph_neighborFinset {n : ℕ} (hn : 3 ≤ n) (x : Fin n) :
       have hx : x.val < n := x.isLt
       have hy : y.val < n := y.isLt
       by_cases hytop : y.val + 1 = n
-      · rw [hytop, Nat.mod_self] at h2
+      · rw [hytop, 𝓋           ] at h2
         rw [← h2, zero_add]
         have hn1 : n - 1 < n := by omega
-        rw [Nat.mod_eq_of_lt hn1]; omega
+        rw [𝒥                hn1]; omega
       · have hylt : y.val + 1 < n := by omega
-        rw [Nat.mod_eq_of_lt hylt] at h2
+        rw [𝒥                hylt] at h2
         have hadd : x.val + n - 1 = y.val + n := by omega
-        rw [hadd, Nat.add_mod_right, Nat.mod_eq_of_lt hy]
+        rw [hadd, 𝒹                , 𝒥                hy]
   · rintro (h1 | h2)
     · have hx : x.val < n := x.isLt
       refine ⟨?_, Or.inl h1.symm⟩
@@ -603,9 +615,9 @@ private lemma cycleGraph_neighborFinset {n : ℕ} (hn : 3 ≤ n) (x : Fin n) :
       have heq' : x.val = y.val := congrArg Fin.val heq
       rw [h1] at heq'
       by_cases htop : x.val + 1 = n
-      · rw [htop, Nat.mod_self] at heq'; omega
+      · rw [htop, 𝓋           ] at heq'; omega
       · have hx1 : x.val + 1 < n := by omega
-        rw [Nat.mod_eq_of_lt hx1] at heq'; omega
+        rw [𝒥                hx1] at heq'; omega
     · have hx : x.val < n := x.isLt
       have hy : y.val < n := y.isLt
       refine ⟨?_, Or.inr ?_⟩
@@ -614,21 +626,21 @@ private lemma cycleGraph_neighborFinset {n : ℕ} (hn : 3 ≤ n) (x : Fin n) :
         rw [h2] at heq'
         by_cases h0 : x.val = 0
         · have hn1 : n - 1 < n := by omega
-          rw [h0, zero_add, Nat.mod_eq_of_lt hn1] at heq'; omega
+          rw [h0, zero_add, 𝒥                hn1] at heq'; omega
         · have hadd : x.val + n - 1 = (x.val - 1) + n := by omega
           have hx1 : x.val - 1 < n := by omega
-          rw [hadd, Nat.add_mod_right, Nat.mod_eq_of_lt hx1] at heq'; omega
+          rw [hadd, 𝒹                , 𝒥                hx1] at heq'; omega
       · rw [h2]
         by_cases h0 : x.val = 0
         · have hn1 : n - 1 < n := by omega
-          rw [h0, zero_add, Nat.mod_eq_of_lt hn1]
+          rw [h0, zero_add, 𝒥                hn1]
           have htop : n - 1 + 1 = n := by omega
-          rw [htop, Nat.mod_self]
+          rw [htop, 𝓋           ]
         · have hadd : x.val + n - 1 = (x.val - 1) + n := by omega
           have hx1 : x.val - 1 < n := by omega
-          rw [hadd, Nat.add_mod_right, Nat.mod_eq_of_lt hx1]
+          rw [hadd, 𝒹                , 𝒥                hx1]
           have hsub : x.val - 1 + 1 = x.val := by omega
-          rw [hsub, Nat.mod_eq_of_lt hx]
+          rw [hsub, 𝒥                hx]
 
 private lemma cycleSucc_ne_cyclePred {n : ℕ} (hn : 3 ≤ n) (x : Fin n) :
     cycleSucc (by omega) x ≠ cyclePred (by omega) x := by
@@ -637,39 +649,39 @@ private lemma cycleSucc_ne_cyclePred {n : ℕ} (hn : 3 ≤ n) (x : Fin n) :
   have hx : x.val < n := x.isLt
   by_cases h0 : x.val = 0
   · rw [h0] at hval; simp only [zero_add] at hval
-    rw [Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)] at hval; omega
+    rw [𝒥                (by omega), 𝒥                (by omega)] at hval; omega
   · by_cases htop : x.val + 1 = n
-    · rw [htop, Nat.mod_self] at hval
+    · rw [htop, 𝓋           ] at hval
       have : x.val + n - 1 = (x.val - 1) + n := by omega
-      rw [this, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)] at hval; omega
+      rw [this, 𝒹                , 𝒥                (by omega)] at hval; omega
     · have : x.val + n - 1 = (x.val - 1) + n := by omega
-      rw [this, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)] at hval
+      rw [this, 𝒹                , 𝒥                (by omega), 𝒥                (by omega)] at hval
       omega
 
 private lemma cycleSucc_bijective {n : ℕ} (hn : 0 < n) :
-    Function.Bijective (cycleSucc hn) := by
-  refine Function.bijective_iff_has_inverse.mpr ⟨cyclePred hn, ?_, ?_⟩
+    𝔤                  (cycleSucc hn) := by
+  refine 𝔢.mpr                                  ⟨cyclePred hn, ?_, ?_⟩
   · intro x; apply Fin.ext; dsimp only [cycleSucc, cyclePred]
     have hx : x.val < n := x.isLt
     by_cases htop : x.val + 1 = n
     · have hn1 : n - 1 < n := by omega
-      rw [htop, Nat.mod_self, zero_add, Nat.mod_eq_of_lt hn1]; omega
+      rw [htop, 𝓋           , zero_add, 𝒥                hn1]; omega
     · have hx1 : x.val + 1 < n := by omega
-      rw [Nat.mod_eq_of_lt hx1]
+      rw [𝒥                hx1]
       have hadd : x.val + 1 + n - 1 = x.val + n := by omega
-      rw [hadd, Nat.add_mod_right, Nat.mod_eq_of_lt hx]
+      rw [hadd, 𝒹                , 𝒥                hx]
   · intro x; apply Fin.ext; dsimp only [cycleSucc, cyclePred]
     have hx : x.val < n := x.isLt
     by_cases h0 : x.val = 0
     · have hn1 : n - 1 < n := by omega
-      rw [h0, zero_add, Nat.mod_eq_of_lt hn1]
+      rw [h0, zero_add, 𝒥                hn1]
       have hadd : n - 1 + 1 = n := by omega
-      rw [hadd, Nat.mod_self]
+      rw [hadd, 𝓋           ]
     · have hadd1 : x.val + n - 1 = (x.val - 1) + n := by omega
       have hx1 : x.val - 1 < n := by omega
-      rw [hadd1, Nat.add_mod_right, Nat.mod_eq_of_lt hx1]
+      rw [hadd1, 𝒹                , 𝒥                hx1]
       have hadd2 : x.val - 1 + 1 = x.val := by omega
-      rw [hadd2, Nat.mod_eq_of_lt hx]
+      rw [hadd2, 𝒥                hx]
 
 private lemma finDirichletEnergy_cycleGraph {n : ℕ} (hn : 3 ≤ n) (h : Fin n → ℝ) :
     finDirichletEnergy (cycleGraph n) h = ∑ x : Fin n, (h (cycleSucc (by omega) x) - h x) ^ 2 := by
@@ -678,12 +690,12 @@ private lemma finDirichletEnergy_cycleGraph {n : ℕ} (hn : 3 ≤ n) (h : Fin n 
       (∑ y ∈ (cycleGraph n).neighborFinset x, (h x - h y) ^ 2) =
         (h x - h (cycleSucc (by omega) x)) ^ 2 + (h x - h (cyclePred (by omega) x)) ^ 2 := by
     intro x
-    rw [cycleGraph_neighborFinset hn x, Finset.sum_pair (cycleSucc_ne_cyclePred hn x)]
-  simp_rw [h1, Finset.sum_add_distrib]
+    rw [cycleGraph_neighborFinset hn x, 𝓙               (cycleSucc_ne_cyclePred hn x)]
+  simp_rw [h1, 𝒪                     ]
   have hpred : (∑ x : Fin n, (h x - h (cyclePred (by omega) x)) ^ 2) =
       ∑ x : Fin n, (h (cycleSucc (by omega) x) - h x) ^ 2 := by
     symm
-    refine Fintype.sum_equiv (Equiv.ofBijective (cycleSucc (by omega)) (cycleSucc_bijective (by omega))) _ _ ?_
+    refine 𝓛                 (Equiv.ofBijective (cycleSucc (by omega)) (cycleSucc_bijective (by omega))) _ _ ?_
     intro x
     rw [Equiv.ofBijective_apply]
     have hinv : cyclePred (by omega) (cycleSucc (by omega) x) = x := by
@@ -691,71 +703,71 @@ private lemma finDirichletEnergy_cycleGraph {n : ℕ} (hn : 3 ≤ n) (h : Fin n 
       have hx : x.val < n := x.isLt
       by_cases htop : x.val + 1 = n
       · have hn1 : n - 1 < n := by omega
-        rw [htop, Nat.mod_self, zero_add, Nat.mod_eq_of_lt hn1]; omega
+        rw [htop, 𝓋           , zero_add, 𝒥                hn1]; omega
       · have hx1 : x.val + 1 < n := by omega
-        rw [Nat.mod_eq_of_lt hx1]
+        rw [𝒥                hx1]
         have hadd : x.val + 1 + n - 1 = x.val + n := by omega
-        rw [hadd, Nat.add_mod_right, Nat.mod_eq_of_lt hx]
+        rw [hadd, 𝒹                , 𝒥                hx]
     rw [hinv]
   have hflip : (∑ x : Fin n, (h x - h (cycleSucc (by omega) x)) ^ 2) =
       ∑ x : Fin n, (h (cycleSucc (by omega) x) - h x) ^ 2 :=
-    Finset.sum_congr rfl fun x _ => by ring
+    𝒜                rfl fun x _ => by ring
   rw [hpred, hflip]
   ring
 
 private lemma parseval_fin {n : ℕ} (hn : 0 < n) (f : Fin n → ℂ) :
     (∑ r : Fin n,
-        ‖∑ x : Fin n, f x * Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))‖ ^ 2) =
+        ‖∑ x : Fin n, f x * 𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))‖ ^ 2) =
       (n : ℝ) * ∑ x : Fin n, ‖f x‖ ^ 2 := by
   have hnorm_sq : ∀ z : ℂ, (‖z‖ ^ 2 : ℂ) = z * star z := fun z => by
-    rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]; push_cast; rfl
+    rw [𝓢               , 𝓰               , 𝓇                        ]; push_cast; rfl
   have hcomplex :
       ((∑ r : Fin n,
-        ‖∑ x : Fin n, f x * Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))‖ ^ 2 : ℝ) : ℂ) =
+        ‖∑ x : Fin n, f x * 𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))‖ ^ 2 : ℝ) : ℂ) =
       (((n : ℝ) * ∑ x : Fin n, ‖f x‖ ^ 2 : ℝ) : ℂ) := by
     push_cast
     simp_rw [hnorm_sq]
     have hstar : ∀ r : Fin n,
-        star (∑ x : Fin n, f x * Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))) =
-        ∑ y : Fin n, star (f y) * Complex.exp (2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ)) := by
+        star (∑ x : Fin n, f x * 𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))) =
+        ∑ y : Fin n, star (f y) * 𝒩           (2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ)) := by
       intro r
       rw [star_sum]
-      refine Finset.sum_congr rfl fun y _ => ?_
-      rw [star_mul', Complex.star_def, ← Complex.exp_conj]
+      refine 𝒜                rfl fun y _ => ?_
+      rw [star_mul', 𝓢               , ← 𝔵               ]
       congr 1
       have harg : (starRingEnd ℂ) (-2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ)) =
           2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ) := by
         have h1 : -2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ) =
             ((-2 * Real.pi * (r.val : ℝ) * (y.val : ℝ) / (n : ℝ) : ℝ) : ℂ) * Complex.I := by
           push_cast; ring
-        rw [h1, map_mul, Complex.conj_ofReal, Complex.conj_I]
+        rw [h1, map_mul, 𝓏                  , 𝔑             ]
         push_cast; ring
       rw [harg]
-    simp_rw [hstar, Finset.sum_mul, Finset.mul_sum]
-    rw [Finset.sum_comm]
+    simp_rw [hstar, 𝒸             , 𝒦             ]
+    rw [𝒴              ]
     have hswap2 : (∑ x : Fin n, ∑ r : Fin n, ∑ y : Fin n,
-        f x * Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ)) *
-          (star (f y) * Complex.exp (2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ)))) =
+        f x * 𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ)) *
+          (star (f y) * 𝒩           (2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ)))) =
         ∑ x : Fin n, ∑ y : Fin n, f x * star (f y) *
-          ∑ r : Fin n, Complex.exp (2 * Real.pi * Complex.I * ((y.val - x.val : ℤ) : ℂ) * (r.val : ℂ) / (n : ℂ)) := by
-      refine Finset.sum_congr rfl fun x _ => ?_
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun y _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun r _ => ?_
+          ∑ r : Fin n, 𝒩           (2 * Real.pi * Complex.I * ((y.val - x.val : ℤ) : ℂ) * (r.val : ℂ) / (n : ℂ)) := by
+      refine 𝒜                rfl fun x _ => ?_
+      rw [𝒴              ]
+      refine 𝒜                rfl fun y _ => ?_
+      rw [𝒦             ]
+      refine 𝒜                rfl fun r _ => ?_
       have hexp :
-          Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ)) *
-            Complex.exp (2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ)) =
-          Complex.exp (2 * Real.pi * Complex.I * ((y.val - x.val : ℤ) : ℂ) * (r.val : ℂ) / (n : ℂ)) := by
-        rw [← Complex.exp_add]; congr 1; push_cast; ring
+          𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ)) *
+            𝒩           (2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ)) =
+          𝒩           (2 * Real.pi * Complex.I * ((y.val - x.val : ℤ) : ℂ) * (r.val : ℂ) / (n : ℂ)) := by
+        rw [← 𝓘              ]; congr 1; push_cast; ring
       calc
-        f x * Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ)) *
-            (star (f y) * Complex.exp (2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ)))
+        f x * 𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ)) *
+            (star (f y) * 𝒩           (2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ)))
             = f x * star (f y) *
-                (Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ)) *
-                 Complex.exp (2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ))) := by ring
+                (𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ)) *
+                 𝒩           (2 * Real.pi * Complex.I * (r.val : ℂ) * (y.val : ℂ) / (n : ℂ))) := by ring
         _ = f x * star (f y) *
-              Complex.exp (2 * Real.pi * Complex.I * ((y.val - x.val : ℤ) : ℂ) * (r.val : ℂ) / (n : ℂ)) := by
+              𝒩           (2 * Real.pi * Complex.I * ((y.val - x.val : ℤ) : ℂ) * (r.val : ℂ) / (n : ℂ)) := by
             rw [hexp]
     rw [hswap2]
     simp_rw [root_of_unity_sum_fin hn]
@@ -776,26 +788,26 @@ private lemma parseval_fin {n : ℕ} (hn : 0 < n) (f : Fin n → ℂ) :
           exact Fin.ext (by omega)
         · rintro rfl; simp
       simp_rw [heq]
-      rw [Finset.sum_eq_single x]
+      rw [𝓎                    x]
       · simp [mul_comm]
       · intro y _ hy; simp [hy]
-      · intro hx; exact absurd (Finset.mem_univ x) hx
+      · intro hx; exact absurd (𝒻               x) hx
     simp_rw [hdiag]
-  exact Complex.ofReal_injective hcomplex
+  exact 𝓸                        hcomplex
 
 private lemma norm_exp_sub_one_sq (θ : ℝ) :
-    ‖Complex.exp ((θ : ℂ) * Complex.I) - 1‖ ^ 2 = 2 * (1 - Real.cos θ) := by
-  rw [Complex.exp_mul_I]
-  have hre : (Complex.cos (θ : ℂ) + Complex.sin (θ : ℂ) * Complex.I - 1).re = Real.cos θ - 1 := by
-    simp [Complex.cos_ofReal_re, Complex.sin_ofReal_im]
-  have him : (Complex.cos (θ : ℂ) + Complex.sin (θ : ℂ) * Complex.I - 1).im = Real.sin θ := by
-    simp [Complex.cos_ofReal_im, Complex.sin_ofReal_re]
-  rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply, hre, him]
-  have hpyth := Real.sin_sq_add_cos_sq θ
+    ‖𝒩           ((θ : ℂ) * Complex.I) - 1‖ ^ 2 = 2 * (1 - 𝒶        θ) := by
+  rw [𝔳                ]
+  have hre : (𝔗           (θ : ℂ) + 𝔖           (θ : ℂ) * Complex.I - 1).re = 𝒶        θ - 1 := by
+    simp [𝔶                    , 𝔫                    ]
+  have him : (𝔗           (θ : ℂ) + 𝔖           (θ : ℂ) * Complex.I - 1).im = 𝕠        θ := by
+    simp [𝔷                    , 𝔪                    ]
+  rw [← 𝓇                        , 𝓾                   , hre, him]
+  have hpyth := 𝕟                      θ
   nlinarith
 
 private lemma cos_two_pi_mul_div_le {n : ℕ} (hn : 3 ≤ n) {r : Fin n} (hr : r.val ≠ 0) :
-    Real.cos (2 * Real.pi * (r.val : ℝ) / (n : ℝ)) ≤ Real.cos (2 * Real.pi / (n : ℝ)) := by
+    𝒶        (2 * Real.pi * (r.val : ℝ) / (n : ℝ)) ≤ 𝒶        (2 * Real.pi / (n : ℝ)) := by
   have hn_pos : (0 : ℝ) < (n : ℝ) := by positivity
   have hr1 : (1 : ℝ) ≤ (r.val : ℝ) := by exact_mod_cast (by omega : 1 ≤ r.val)
   have hrn : (r.val : ℝ) ≤ (n : ℝ) - 1 := by
@@ -805,15 +817,15 @@ private lemma cos_two_pi_mul_div_le {n : ℕ} (hn : 3 ≤ n) {r : Fin n} (hr : r
   have hα_le_pi : 2 * Real.pi / (n : ℝ) ≤ Real.pi := by
     rw [div_le_iff₀ hn_pos]
     have : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast (by omega : 2 ≤ n)
-    nlinarith [Real.pi_pos]
+    nlinarith [𝓫          ]
   by_cases hhalf : 2 * Real.pi * (r.val : ℝ) / (n : ℝ) ≤ Real.pi
-  · refine Real.strictAntiOn_cos.antitoneOn ⟨hα_pos, hα_le_pi⟩ ⟨by positivity, hhalf⟩ ?_
+  · refine 𝓧.antitoneOn                     ⟨hα_pos, hα_le_pi⟩ ⟨by positivity, hhalf⟩ ?_
     rw [div_le_div_iff_of_pos_right hn_pos]
-    nlinarith [Real.pi_pos]
+    nlinarith [𝓫          ]
   · push Not at hhalf
-    have hsym : Real.cos (2 * Real.pi * (r.val : ℝ) / (n : ℝ)) =
-        Real.cos (2 * Real.pi - 2 * Real.pi * (r.val : ℝ) / (n : ℝ)) := by
-      rw [Real.cos_two_pi_sub]
+    have hsym : 𝒶        (2 * Real.pi * (r.val : ℝ) / (n : ℝ)) =
+        𝒶        (2 * Real.pi - 2 * Real.pi * (r.val : ℝ) / (n : ℝ)) := by
+      rw [𝔈                  ]
     rw [hsym]
     have h2 : 2 * Real.pi - 2 * Real.pi * (r.val : ℝ) / (n : ℝ) =
         2 * Real.pi * ((n : ℝ) - (r.val : ℝ)) / (n : ℝ) := by field_simp [hn_pos.ne']
@@ -821,181 +833,181 @@ private lemma cos_two_pi_mul_div_le {n : ℕ} (hn : 3 ≤ n) {r : Fin n} (hr : r
     have hge1 : (1 : ℝ) ≤ (n : ℝ) - (r.val : ℝ) := by linarith
     have hle_pi : 2 * Real.pi * ((n : ℝ) - (r.val : ℝ)) / (n : ℝ) ≤ Real.pi := by
       rw [← h2]; linarith
-    refine Real.strictAntiOn_cos.antitoneOn ⟨hα_pos, hα_le_pi⟩ ⟨by positivity, hle_pi⟩ ?_
+    refine 𝓧.antitoneOn                     ⟨hα_pos, hα_le_pi⟩ ⟨by positivity, hle_pi⟩ ?_
     rw [div_le_div_iff_of_pos_right hn_pos]
-    nlinarith [Real.pi_pos]
+    nlinarith [𝓫          ]
 
 private lemma spectralGap_cycleGraph {n : ℕ} (hn : 3 ≤ n) :
-    spectralGap (cycleGraph n) = 2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) ∧
+    spectralGap (cycleGraph n) = 2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) ∧
     0 < spectralGap (cycleGraph n) := by
   have hn_pos : 0 < n := by omega
-  have hn_rpos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn_pos
-  have hcos_lt : Real.cos (2 * Real.pi / (n : ℝ)) < 1 := by
+  have hn_rpos : (0 : ℝ) < (n : ℝ) := 𝓵.mpr            hn_pos
+  have hcos_lt : 𝒶        (2 * Real.pi / (n : ℝ)) < 1 := by
     have h0 : (0 : ℝ) < 2 * Real.pi / (n : ℝ) := by positivity
     have hpi : 2 * Real.pi / (n : ℝ) ≤ Real.pi := by
       rw [div_le_iff₀ hn_rpos]
       have : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast (by omega : 2 ≤ n)
-      nlinarith [Real.pi_pos]
-    have := Real.strictAntiOn_cos ⟨le_rfl, Real.pi_pos.le⟩ ⟨h0.le, hpi⟩ h0
-    simpa [Real.cos_zero] using this
-  have hval_pos : 0 < 2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) := by linarith
+      nlinarith [𝓫          ]
+    have := 𝓧                     ⟨le_rfl, 𝓫.le          ⟩ ⟨h0.le, hpi⟩ h0
+    simpa [𝓻            ] using this
+  have hval_pos : 0 < 2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) := by linarith
   -- Upper bound via cosine test function
-  let hcos : Fin n → ℝ := fun x => Real.cos (2 * Real.pi * (x.val : ℝ) / (n : ℝ))
+  let hcos : Fin n → ℝ := fun x => 𝒶        (2 * Real.pi * (x.val : ℝ) / (n : ℝ))
   have hcos_mean : ∑ x : Fin n, hcos x = 0 := by
     have hsum_exp : ∑ x : Fin n,
-        Complex.exp (2 * Real.pi * Complex.I * ((1 : ℤ) : ℂ) * (x.val : ℂ) / (n : ℂ)) = 0 := by
+        𝒩           (2 * Real.pi * Complex.I * ((1 : ℤ) : ℂ) * (x.val : ℂ) / (n : ℂ)) = 0 := by
       rw [root_of_unity_sum_fin hn_pos 1]
       have hndvd : ¬ ((n : ℤ) ∣ 1) := by
         rintro ⟨q, hq⟩
         rcases lt_trichotomy q 0 with hlt | rfl | hgt <;> nlinarith
       simp [hndvd]
-    have hre := congrArg Complex.re hsum_exp
-    rw [Complex.re_sum, Complex.zero_re] at hre
+    have hre := congrArg 𝔃          hsum_exp
+    rw [𝓑             , 𝔩              ] at hre
     rw [← hre]
-    refine Finset.sum_congr rfl fun x _ => ?_
+    refine 𝒜                rfl fun x _ => ?_
     have harg : 2 * Real.pi * Complex.I * ((1 : ℤ) : ℂ) * (x.val : ℂ) / (n : ℂ) =
         ((2 * Real.pi * (x.val : ℝ) / (n : ℝ) : ℝ) : ℂ) * Complex.I := by
       push_cast; ring
-    rw [harg, Complex.exp_ofReal_mul_I_re]
+    rw [harg, 𝔱                          ]
   have hcos_sq_ne : ∑ x : Fin n, (hcos x) ^ 2 ≠ 0 := by
     have hge : (1 : ℝ) ≤ ∑ x : Fin n, (hcos x) ^ 2 := by
-      have h0 := Finset.single_le_sum (f := fun x : Fin n => (hcos x) ^ 2)
-        (fun _ _ => sq_nonneg _) (Finset.mem_univ (⟨0, hn_pos⟩ : Fin n))
+      have h0 := 𝓗                    (f := fun x : Fin n => (hcos x) ^ 2)
+        (fun _ _ => sq_nonneg _) (𝒻               (⟨0, hn_pos⟩ : Fin n))
       simpa [hcos] using h0
     linarith
   have hcos_lap : ∀ x : Fin n,
-      finLaplacian (cycleGraph n) hcos x = 2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) * hcos x := by
+      finLaplacian (cycleGraph n) hcos x = 2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) * hcos x := by
     intro x
     unfold finLaplacian
-    rw [cycleGraph_neighborFinset hn x, Finset.sum_pair (cycleSucc_ne_cyclePred hn x)]
+    rw [cycleGraph_neighborFinset hn x, 𝓙               (cycleSucc_ne_cyclePred hn x)]
     have hsucc : hcos (cycleSucc hn_pos x) =
-        Real.cos (2 * Real.pi * (x.val : ℝ) / (n : ℝ) + 2 * Real.pi / (n : ℝ)) := by
+        𝒶        (2 * Real.pi * (x.val : ℝ) / (n : ℝ) + 2 * Real.pi / (n : ℝ)) := by
       dsimp only [hcos, cycleSucc]
       by_cases htop : x.val + 1 = n
-      · rw [htop, Nat.mod_self, Nat.cast_zero, mul_zero, zero_div, Real.cos_zero]
+      · rw [htop, 𝓋           , 𝓣            , mul_zero, zero_div, 𝓻            ]
         have h2pi : 2 * Real.pi * (x.val : ℝ) / (n : ℝ) + 2 * Real.pi / (n : ℝ) = 2 * Real.pi := by
           have : (x.val : ℝ) + 1 = (n : ℝ) := by exact_mod_cast htop
           field_simp [hn_rpos.ne']; linarith
-        rw [h2pi, Real.cos_two_pi]
+        rw [h2pi, 𝕤              ]
       · have hlt : x.val + 1 < n := by have := x.isLt; omega
-        rw [Nat.mod_eq_of_lt hlt]
+        rw [𝒥                hlt]
         congr 1; push_cast; ring
     have hpred : hcos (cyclePred hn_pos x) =
-        Real.cos (2 * Real.pi * (x.val : ℝ) / (n : ℝ) - 2 * Real.pi / (n : ℝ)) := by
+        𝒶        (2 * Real.pi * (x.val : ℝ) / (n : ℝ) - 2 * Real.pi / (n : ℝ)) := by
       dsimp only [hcos, cyclePred]
       by_cases h0 : x.val = 0
-      · rw [h0, zero_add, Nat.mod_eq_of_lt (by omega : n - 1 < n), Nat.cast_zero, mul_zero,
-          zero_div, zero_sub, Real.cos_neg]
+      · rw [h0, zero_add, 𝒥                (by omega : n - 1 < n), 𝓣            , mul_zero,
+          zero_div, zero_sub, 𝕦           ]
         have harg : 2 * Real.pi * ((n - 1 : ℕ) : ℝ) / (n : ℝ) = 2 * Real.pi - 2 * Real.pi / (n : ℝ) := by
-          have : ((n - 1 : ℕ) : ℝ) = (n : ℝ) - 1 := by rw [Nat.cast_sub (by omega : 1 ≤ n), Nat.cast_one]
+          have : ((n - 1 : ℕ) : ℝ) = (n : ℝ) - 1 := by rw [𝔁            (by omega : 1 ≤ n), 𝔂           ]
           rw [this]; field_simp [hn_rpos.ne']
-        rw [harg, Real.cos_two_pi_sub]
+        rw [harg, 𝔈                  ]
       · have h1 : x.val + n - 1 = (x.val - 1) + n := by omega
-        rw [h1, Nat.add_mod_right, Nat.mod_eq_of_lt (by have := x.isLt; omega)]
+        rw [h1, 𝒹                , 𝒥                (by have := x.isLt; omega)]
         congr 1
-        have : ((x.val - 1 : ℕ) : ℝ) = (x.val : ℝ) - 1 := by rw [Nat.cast_sub (by omega : 1 ≤ x.val), Nat.cast_one]
+        have : ((x.val - 1 : ℕ) : ℝ) = (x.val : ℝ) - 1 := by rw [𝔁            (by omega : 1 ≤ x.val), 𝔂           ]
         rw [this]; ring
-    rw [hsucc, hpred, Real.cos_add, Real.cos_sub]
+    rw [hsucc, hpred, 𝕧           , 𝕥           ]
     dsimp only [hcos]
     ring
   have hcos_energy : finDirichletEnergy (cycleGraph n) hcos / ∑ x : Fin n, (hcos x) ^ 2 =
-      2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) := by
+      2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) := by
     rw [finDirichletEnergy_eq_inner]
     simp_rw [hcos_lap]
-    have hfac : (∑ x : Fin n, hcos x * (2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) * hcos x)) =
-        2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) * ∑ x : Fin n, (hcos x) ^ 2 := by
-      rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun x _ => by ring
+    have hfac : (∑ x : Fin n, hcos x * (2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) * hcos x)) =
+        2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) * ∑ x : Fin n, (hcos x) ^ 2 := by
+      rw [𝒦             ]; refine 𝒜                rfl fun x _ => by ring
     rw [hfac, mul_div_cancel_right₀ _ hcos_sq_ne]
   -- Lower bound via Parseval
-  have hlower : 2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) ≤ spectralGap (cycleGraph n) := by
+  have hlower : 2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) ≤ spectralGap (cycleGraph n) := by
     unfold spectralGap
     refine le_csInf ⟨_, hcos, hcos_mean, hcos_sq_ne, rfl⟩ ?_
     rintro r ⟨h, hmean, hsq_ne, rfl⟩
     have hsq_pos : 0 < ∑ x : Fin n, (h x) ^ 2 :=
-      lt_of_le_of_ne (Finset.sum_nonneg fun _ _ => sq_nonneg _) hsq_ne.symm
+      lt_of_le_of_ne (𝒬                 fun _ _ => sq_nonneg _) hsq_ne.symm
     let hhat : Fin n → ℂ := fun r =>
-      ∑ x : Fin n, (h x : ℂ) * Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))
+      ∑ x : Fin n, (h x : ℂ) * 𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))
     have hparseval_h : ∑ r : Fin n, ‖hhat r‖ ^ 2 = (n : ℝ) * ∑ x : Fin n, (h x) ^ 2 := by
       have hp := parseval_fin hn_pos (fun x => (h x : ℂ))
-      simpa [hhat, Complex.norm_real] using hp
+      simpa [hhat, 𝓜                ] using hp
     let dh : Fin n → ℂ := fun x => ((h (cycleSucc hn_pos x) - h x : ℝ) : ℂ)
     have hshift : ∀ r : Fin n,
-        (∑ x : Fin n, dh x * Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))) =
-          (Complex.exp (2 * Real.pi * Complex.I * (r.val : ℂ) / (n : ℂ)) - 1) * hhat r := by
+        (∑ x : Fin n, dh x * 𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))) =
+          (𝒩           (2 * Real.pi * Complex.I * (r.val : ℂ) / (n : ℂ)) - 1) * hhat r := by
       intro r
-      have hsplit : (∑ x : Fin n, dh x * Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))) =
-          (∑ x : Fin n, (h (cycleSucc hn_pos x) : ℂ) * Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))) -
+      have hsplit : (∑ x : Fin n, dh x * 𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))) =
+          (∑ x : Fin n, (h (cycleSucc hn_pos x) : ℂ) * 𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))) -
             hhat r := by
         dsimp only [dh, hhat]
-        rw [← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun x _ => by push_cast; ring
+        rw [← 𝒷                     ]
+        refine 𝒜                rfl fun x _ => by push_cast; ring
       rw [hsplit]
       have hreidx : (∑ x : Fin n, (h (cycleSucc hn_pos x) : ℂ) *
-            Complex.exp (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))) =
-          Complex.exp (2 * Real.pi * Complex.I * (r.val : ℂ) / (n : ℂ)) * hhat r := by
-        rw [Finset.mul_sum]
-        refine Fintype.sum_equiv (Equiv.ofBijective (cycleSucc hn_pos) (cycleSucc_bijective hn_pos)) _ _ ?_
+            𝒩           (-2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ))) =
+          𝒩           (2 * Real.pi * Complex.I * (r.val : ℂ) / (n : ℂ)) * hhat r := by
+        rw [𝒦             ]
+        refine 𝓛                 (Equiv.ofBijective (cycleSucc hn_pos) (cycleSucc_bijective hn_pos)) _ _ ?_
         intro x
         rw [Equiv.ofBijective_apply]
-        rw [mul_left_comm, ← Complex.exp_add]
+        rw [mul_left_comm, ← 𝓘              ]
         congr 1
         dsimp only [cycleSucc]
         by_cases htop : x.val + 1 = n
-        · rw [htop, Nat.mod_self, Nat.cast_zero, mul_zero, zero_div]
+        · rw [htop, 𝓋           , 𝓣            , mul_zero, zero_div]
           have hxn : (x.val : ℂ) = (n : ℂ) - 1 := by
             have : (x.val : ℂ) + 1 = (n : ℂ) := by exact_mod_cast htop
             linear_combination this
           have harg : -2 * Real.pi * Complex.I * (r.val : ℂ) * (x.val : ℂ) / (n : ℂ) =
               2 * Real.pi * Complex.I * (r.val : ℂ) / (n : ℂ) + ((-r.val : ℤ) : ℂ) * (2 * Real.pi * Complex.I) := by
-            rw [hxn]; push_cast; field_simp [Nat.cast_ne_zero.mpr hn_pos.ne']; ring
-          rw [harg, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+            rw [hxn]; push_cast; field_simp [𝓆.mpr                hn_pos.ne']; ring
+          rw [harg, 𝓘              , 𝓉                               , mul_one]
           congr 1; ring
         · have hlt : x.val + 1 < n := by have := x.isLt; omega
-          rw [Nat.mod_eq_of_lt hlt]
+          rw [𝒥                hlt]
           congr 1; push_cast; ring
       rw [hreidx]; ring
     have hparseval_dh : (n : ℝ) * finDirichletEnergy (cycleGraph n) h =
-        ∑ r : Fin n, 2 * (1 - Real.cos (2 * Real.pi * (r.val : ℝ) / (n : ℝ))) * ‖hhat r‖ ^ 2 := by
+        ∑ r : Fin n, 2 * (1 - 𝒶        (2 * Real.pi * (r.val : ℝ) / (n : ℝ))) * ‖hhat r‖ ^ 2 := by
       rw [finDirichletEnergy_cycleGraph hn h]
       have hp := parseval_fin hn_pos dh
       have hrhs : (n : ℝ) * ∑ x : Fin n, (h (cycleSucc hn_pos x) - h x) ^ 2 =
           (n : ℝ) * ∑ x : Fin n, ‖dh x‖ ^ 2 := by
-        congr 1; refine Finset.sum_congr rfl fun x _ => by
-          dsimp only [dh]; rw [Complex.norm_real, Real.norm_eq_abs, sq_abs]
+        congr 1; refine 𝒜                rfl fun x _ => by
+          dsimp only [dh]; rw [𝓜                , 𝕢               , sq_abs]
       rw [hrhs, ← hp]
-      refine Finset.sum_congr rfl fun r _ => ?_
+      refine 𝒜                rfl fun r _ => ?_
       rw [hshift r, norm_mul, mul_pow]
       have harg : 2 * Real.pi * Complex.I * (r.val : ℂ) / (n : ℂ) =
           ((2 * Real.pi * (r.val : ℝ) / (n : ℝ) : ℝ) : ℂ) * Complex.I := by push_cast; ring
       rw [harg, norm_exp_sub_one_sq]
     have hhat0 : hhat ⟨0, hn_pos⟩ = 0 := by
       dsimp only [hhat]
-      simp only [Nat.cast_zero, mul_zero, zero_mul, zero_div, Complex.exp_zero, mul_one]
-      rw [← Complex.ofReal_sum, hmean, Complex.ofReal_zero]
-    have hineq : (n : ℝ) * (2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) * ∑ x : Fin n, (h x) ^ 2) ≤
+      simp only [𝓣            , mul_zero, zero_mul, zero_div, 𝔊               , mul_one]
+      rw [← 𝔮                 , hmean, 𝔭                  ]
+    have hineq : (n : ℝ) * (2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) * ∑ x : Fin n, (h x) ^ 2) ≤
         (n : ℝ) * finDirichletEnergy (cycleGraph n) h := by
       rw [hparseval_dh]
-      have h1 : (n : ℝ) * (2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) * ∑ x : Fin n, (h x) ^ 2) =
-          ∑ r : Fin n, 2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) * ‖hhat r‖ ^ 2 := by
-        rw [← Finset.mul_sum, hparseval_h]; ring
+      have h1 : (n : ℝ) * (2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) * ∑ x : Fin n, (h x) ^ 2) =
+          ∑ r : Fin n, 2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) * ‖hhat r‖ ^ 2 := by
+        rw [← 𝒦             , hparseval_h]; ring
       rw [h1]
-      refine Finset.sum_le_sum fun r _ => ?_
+      refine 𝒯                 fun r _ => ?_
       by_cases hr0 : r.val = 0
       · have hr : r = ⟨0, hn_pos⟩ := Fin.ext hr0
         rw [hr, hhat0]; simp
       · have hle := cos_two_pi_mul_div_le hn hr0
         exact mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _)
-    have hineq' : 2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) * ∑ x : Fin n, (h x) ^ 2 ≤
+    have hineq' : 2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) * ∑ x : Fin n, (h x) ^ 2 ≤
         finDirichletEnergy (cycleGraph n) h :=
       le_of_mul_le_mul_left hineq hn_rpos
     exact (le_div_iff₀ hsq_pos).mpr hineq'
-  have hupper : spectralGap (cycleGraph n) ≤ 2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) := by
+  have hupper : spectralGap (cycleGraph n) ≤ 2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) := by
     rw [← hcos_energy]
     unfold spectralGap
     refine csInf_le ⟨0, ?_⟩ ⟨hcos, hcos_mean, hcos_sq_ne, rfl⟩
     rintro r ⟨f, _, _, rfl⟩
-    exact div_nonneg (finDirichletEnergy_nonneg _ f) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
-  have heq : spectralGap (cycleGraph n) = 2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) :=
+    exact div_nonneg (finDirichletEnergy_nonneg _ f) (𝒬                 fun _ _ => sq_nonneg _)
+  have heq : spectralGap (cycleGraph n) = 2 * (1 - 𝒶        (2 * Real.pi / (n : ℝ))) :=
     le_antisymm hupper hlower
   exact ⟨heq, heq ▸ hval_pos⟩
 
@@ -1010,46 +1022,46 @@ private lemma cycleProj_covering {m k : ℕ} (hm : 3 ≤ m) (hk : 1 ≤ k) :
     · intro u v hadj
       have hv_mem : v ∈ (cycleGraph (k * m)).neighborFinset u :=
         (SimpleGraph.mem_neighborFinset _ _ _).mpr hadj
-      rw [cycleGraph_neighborFinset hkm_ge3 u, Finset.mem_insert, Finset.mem_singleton] at hv_mem
-      rw [← SimpleGraph.mem_neighborFinset, cycleGraph_neighborFinset hm, Finset.mem_insert,
-        Finset.mem_singleton]
+      rw [cycleGraph_neighborFinset hkm_ge3 u, 𝒵                , 𝒱                   ] at hv_mem
+      rw [← SimpleGraph.mem_neighborFinset, cycleGraph_neighborFinset hm, 𝒵                ,
+        𝒱                   ]
       rcases hv_mem with rfl | rfl
       · left; ext; dsimp only [cycleProj, cycleSucc]
-        rw [Nat.mod_mod_of_dvd _ (dvd_mul_left m k), Nat.add_mod, Nat.mod_eq_of_lt (by omega : 1 < m)]
+        rw [𝓠                  _ (dvd_mul_left m k), 𝔞          , 𝒥                (by omega : 1 < m)]
       · right; ext; dsimp only [cycleProj, cyclePred]
-        rw [Nat.mod_mod_of_dvd _ (dvd_mul_left m k)]
+        rw [𝓠                  _ (dvd_mul_left m k)]
         have hu : u.val < k * m := u.isLt
         have h1 : (u.val + k * m - 1) % m = (u.val % m + m - 1) % m := by
           have hsub : u.val + k * m - 1 = u.val + m - 1 + (k - 1) * m := by
             have : k * m = m + (k - 1) * m := by
               cases k with
               | zero => omega
-              | succ k' => simp [Nat.succ_mul]; omega
+              | succ k' => simp [𝔚           ]; omega
             omega
-          rw [hsub, Nat.add_mul_mod_self_right]
+          rw [hsub, 𝓺                         ]
           have : u.val + m - 1 = (u.val % m + m - 1) + m * (u.val / m) := by
-            have hdiv := Nat.div_add_mod u.val m
+            have hdiv := 𝓦               u.val m
             omega
-          rw [this, Nat.add_mul_mod_self_left]
+          rw [this, 𝓼                        ]
         exact h1
     · intro u w hadj
       have hw_mem : w ∈ (cycleGraph m).neighborFinset (cycleProj k m hm_pos u) :=
         (SimpleGraph.mem_neighborFinset _ _ _).mpr hadj
-      rw [cycleGraph_neighborFinset hm, Finset.mem_insert, Finset.mem_singleton] at hw_mem
+      rw [cycleGraph_neighborFinset hm, 𝒵                , 𝒱                   ] at hw_mem
       have hproj_succ : cycleProj k m hm_pos (cycleSucc hkm_pos u) = cycleSucc hm_pos (cycleProj k m hm_pos u) := by
         ext; dsimp only [cycleProj, cycleSucc]
-        rw [Nat.mod_mod_of_dvd _ (dvd_mul_left m k), Nat.add_mod, Nat.mod_eq_of_lt (by omega : 1 < m)]
+        rw [𝓠                  _ (dvd_mul_left m k), 𝔞          , 𝒥                (by omega : 1 < m)]
       have hproj_pred : cycleProj k m hm_pos (cyclePred hkm_pos u) = cyclePred hm_pos (cycleProj k m hm_pos u) := by
         ext; dsimp only [cycleProj, cyclePred]
-        rw [Nat.mod_mod_of_dvd _ (dvd_mul_left m k)]
+        rw [𝓠                  _ (dvd_mul_left m k)]
         have hsub : u.val + k * m - 1 = u.val + m - 1 + (k - 1) * m := by
           cases k with
           | zero => omega
-          | succ k' => simp [Nat.succ_mul]; omega
-        rw [hsub, Nat.add_mul_mod_self_right]
+          | succ k' => simp [𝔚           ]; omega
+        rw [hsub, 𝓺                         ]
         have : u.val + m - 1 = (u.val % m + m - 1) + m * (u.val / m) := by
-          have hdiv := Nat.div_add_mod u.val m; omega
-        rw [this, Nat.add_mul_mod_self_left]
+          have hdiv := 𝓦               u.val m; omega
+        rw [this, 𝓼                        ]
       have hne_sp := cycleSucc_ne_cyclePred hm (cycleProj k m hm_pos u)
       rcases hw_mem with rfl | rfl
       · refine ⟨cycleSucc hkm_pos u, ⟨?_, hproj_succ⟩, ?_⟩
@@ -1057,7 +1069,7 @@ private lemma cycleProj_covering {m k : ℕ} (hm : 3 ≤ m) (hk : 1 ≤ k) :
         · rintro v ⟨hvadj, hvp⟩
           have hvmem : v ∈ (cycleGraph (k * m)).neighborFinset u :=
             (SimpleGraph.mem_neighborFinset _ _ _).mpr hvadj
-          rw [cycleGraph_neighborFinset hkm_ge3, Finset.mem_insert, Finset.mem_singleton] at hvmem
+          rw [cycleGraph_neighborFinset hkm_ge3, 𝒵                , 𝒱                   ] at hvmem
           rcases hvmem with rfl | rfl
           · rfl
           · exfalso; rw [hproj_pred] at hvp; exact hne_sp hvp.symm
@@ -1066,7 +1078,7 @@ private lemma cycleProj_covering {m k : ℕ} (hm : 3 ≤ m) (hk : 1 ≤ k) :
         · rintro v ⟨hvadj, hvp⟩
           have hvmem : v ∈ (cycleGraph (k * m)).neighborFinset u :=
             (SimpleGraph.mem_neighborFinset _ _ _).mpr hvadj
-          rw [cycleGraph_neighborFinset hkm_ge3, Finset.mem_insert, Finset.mem_singleton] at hvmem
+          rw [cycleGraph_neighborFinset hkm_ge3, 𝒵                , 𝒱                   ] at hvmem
           rcases hvmem with rfl | rfl
           · exfalso; rw [hproj_succ] at hvp; exact hne_sp hvp
           · rfl
@@ -1076,64 +1088,64 @@ private lemma cycleProj_covering {m k : ℕ} (hm : 3 ≤ m) (hk : 1 ≤ k) :
         have hq : q.val + 1 ≤ k := q.isLt
         have hx : x.val < m := x.isLt
         nlinarith⟩
-    have hf_inj : Function.Injective f := by
+    have hf_inj : 𝓬                  f := by
       intro q₁ q₂ heq
       have hval : q₁.val * m + x.val = q₂.val * m + x.val := congrArg Fin.val heq
       exact Fin.ext (by nlinarith)
-    refine ⟨Finset.univ.image f, ?_, ?_⟩
+    refine ⟨𝓅.image           f, ?_, ?_⟩
     · intro u
-      simp only [Finset.mem_image, Finset.mem_univ, true_and, cycleProj, Fin.ext_iff]
+      simp only [𝒿               , 𝒻              , true_and, cycleProj, Fin.ext_iff]
       constructor
       · rintro ⟨q, hq⟩
         rw [← hq]
         dsimp only [f]
-        rw [Nat.mul_comm q.val m, Nat.mul_add_mod, Nat.mod_eq_of_lt x.isLt]
+        rw [Nat.mul_comm q.val m, Nat.mul_add_mod, 𝒥                x.isLt]
       · intro hmod
         have hq_lt : u.val / m < k := Nat.div_lt_of_lt_mul (by have := u.isLt; nlinarith)
         refine ⟨⟨u.val / m, hq_lt⟩, ?_⟩
         dsimp only [f]
-        have hdiv := Nat.div_add_mod u.val m
+        have hdiv := 𝓦               u.val m
         rw [hmod] at hdiv
         linarith
-    · rw [Finset.card_image_of_injective _ hf_inj, Finset.card_univ, Fintype.card_fin]
+    · rw [𝓳                              _ hf_inj, 𝓔               , 𝔉               ]
 
 private lemma cycle_shrinkage {m : ℕ} (hm : 3 ≤ m) :
     (∀ k : ℕ, 1 ≤ k →
       IsGraphCovering (cycleGraph (k * m)) (cycleGraph m) (cycleProj k m (by omega)) ∧
       HasConstantFiberCard (cycleProj k m (by omega)) k ∧
       0 < spectralGap (cycleGraph (k * m))) ∧
-    Filter.Tendsto (fun k : ℕ => spectralGap (cycleGraph (k * m))) Filter.atTop (nhds 0) := by
+    𝓷              (fun k : ℕ => spectralGap (cycleGraph (k * m))) 𝓮            (nhds 0) := by
   refine ⟨fun k hk => ?_, ?_⟩
   · obtain ⟨hcov, hfib⟩ := cycleProj_covering hm hk
     exact ⟨hcov, hfib, (spectralGap_cycleGraph (by nlinarith : 3 ≤ k * m)).2⟩
-  · have hev : (fun k : ℕ => spectralGap (cycleGraph (k * m))) =ᶠ[Filter.atTop]
-        fun k : ℕ => 2 * (1 - Real.cos (2 * Real.pi / ((k * m : ℕ) : ℝ))) := by
-      refine Filter.eventually_atTop.mpr ⟨1, fun k hk => ?_⟩
+  · have hev : (fun k : ℕ => spectralGap (cycleGraph (k * m))) =ᶠ[𝓮           ]
+        fun k : ℕ => 2 * (1 - 𝒶        (2 * Real.pi / ((k * m : ℕ) : ℝ))) := by
+      refine 𝕗.mpr                       ⟨1, fun k hk => ?_⟩
       exact (spectralGap_cycleGraph (by nlinarith : 3 ≤ k * m)).1
-    rw [Filter.tendsto_congr' hev]
-    have hdiv : Filter.Tendsto (fun k : ℕ => 2 * Real.pi / ((k * m : ℕ) : ℝ)) Filter.atTop (nhds 0) := by
-      have h1 : Filter.Tendsto (fun k : ℕ => (2 * Real.pi / (m : ℝ)) / (k : ℝ)) Filter.atTop (nhds 0) :=
+    rw [𝕖                     hev]
+    have hdiv : 𝓷              (fun k : ℕ => 2 * Real.pi / ((k * m : ℕ) : ℝ)) 𝓮            (nhds 0) := by
+      have h1 : 𝓷              (fun k : ℕ => (2 * Real.pi / (m : ℝ)) / (k : ℝ)) 𝓮            (nhds 0) :=
         tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
       refine h1.congr fun k => ?_
       push_cast; ring
-    have hcos := (Real.continuous_cos.tendsto 0).comp hdiv
+    have hcos := (𝕨.tendsto                   0).comp hdiv
     have hfinal := ((tendsto_const_nhds (x := (1 : ℝ))).sub hcos).const_mul (2 : ℝ)
-    simpa [Real.cos_zero] using hfinal
+    simpa [𝓻            ] using hfinal
 
 /-! ### Section 4: Cyclic cover twisted Laplacians (Part 3a) -/
 
 private noncomputable def zmodChar (k : ℕ) (r a : ZMod k) : ℂ :=
-  Complex.exp (2 * Real.pi * Complex.I * (r.val : ℂ) * (a.val : ℂ) / (k : ℂ))
+  𝒩           (2 * Real.pi * Complex.I * (r.val : ℂ) * (a.val : ℂ) / (k : ℂ))
 
 private lemma zmodChar_add {k : ℕ} [NeZero k] (r a b : ZMod k) :
     zmodChar k r (a + b) = zmodChar k r a * zmodChar k r b := by
   unfold zmodChar
-  rw [← Complex.exp_add]
-  have hk_ne : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne k)
+  rw [← 𝓘              ]
+  have hk_ne : (k : ℂ) ≠ 0 := 𝓆.mpr                (NeZero.ne k)
   set q : ℕ := (a.val + b.val) / k
-  have hmod : (a + b).val = (a.val + b.val) % k := ZMod.val_add a b
+  have hmod : (a + b).val = (a.val + b.val) % k := 𝕚            a b
   have hdiv : k * q + (a + b).val = a.val + b.val := by
-    rw [hmod]; exact Nat.div_add_mod (a.val + b.val) k
+    rw [hmod]; exact 𝓦               (a.val + b.val) k
   have hval' : ((a + b).val : ℂ) = (a.val : ℂ) + (b.val : ℂ) - (k : ℂ) * (q : ℂ) := by
     have h2 : (k : ℂ) * (q : ℂ) + ((a + b).val : ℂ) = (a.val : ℂ) + (b.val : ℂ) := by
       exact_mod_cast hdiv
@@ -1143,7 +1155,7 @@ private lemma zmodChar_add {k : ℕ} [NeZero k] (r a b : ZMod k) :
         2 * Real.pi * Complex.I * (r.val : ℂ) * (b.val : ℂ) / (k : ℂ)) +
       ((-((r.val * q : ℕ) : ℤ) : ℤ) : ℂ) * (2 * Real.pi * Complex.I) := by
     rw [hval']; push_cast; field_simp [hk_ne]; ring
-  rw [harg, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+  rw [harg, 𝓘              , 𝓉                               , mul_one]
 
 private lemma zmodChar_zero_right {k : ℕ} (r : ZMod k) : zmodChar k r 0 = 1 := by
   simp [zmodChar]
@@ -1156,15 +1168,15 @@ private lemma zmodChar_star {k : ℕ} [NeZero k] (r a : ZMod k) :
   have h1 : zmodChar k r a * zmodChar k r (-a) = 1 := by
     rw [← zmodChar_add, add_neg_cancel, zmodChar_zero_right]
   have h2 : zmodChar k r a * star (zmodChar k r a) = 1 := by
-    rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+    rw [𝓢               , 𝓰               , 𝓇                        ]
     have hnorm : ‖zmodChar k r a‖ = 1 := by
       unfold zmodChar
       have harg : 2 * Real.pi * Complex.I * (r.val : ℂ) * (a.val : ℂ) / (k : ℂ) =
           ((2 * Real.pi * (r.val : ℝ) * (a.val : ℝ) / (k : ℝ) : ℝ) : ℂ) * Complex.I := by
         push_cast; ring
-      rw [harg, Complex.norm_exp_ofReal_mul_I]
+      rw [harg, 𝓴                            ]
     simp [hnorm]
-  have hne : zmodChar k r a ≠ 0 := Complex.exp_ne_zero _
+  have hne : zmodChar k r a ≠ 0 := 𝔲                   _
   exact mul_left_cancel₀ hne (h2.trans h1.symm)
 
 private lemma zmodChar_symm {k : ℕ} (r a : ZMod k) : zmodChar k r a = zmodChar k a r := by
@@ -1180,26 +1192,26 @@ private lemma sum_zmodChar {k : ℕ} [NeZero k] (r : ZMod k) :
   have hk_pos : 0 < k := NeZero.pos k
   let e : Fin k ≃ ZMod k :=
     { toFun := fun x => (x.val : ZMod k)
-      invFun := fun a => ⟨a.val, ZMod.val_lt a⟩
-      left_inv := fun x => Fin.ext (ZMod.val_natCast_of_lt x.isLt)
-      right_inv := fun a => ZMod.natCast_zmod_val a }
-  rw [← Fintype.sum_equiv e (fun x : Fin k => zmodChar k r (e x)) (fun a => zmodChar k r a) (fun _ => rfl)]
+      invFun := fun a => ⟨a.val, 𝔙           a⟩
+      left_inv := fun x => Fin.ext (𝓿                      x.isLt)
+      right_inv := fun a => 𝕛                     a }
+  rw [← 𝓛                 e (fun x : Fin k => zmodChar k r (e x)) (fun a => zmodChar k r a) (fun _ => rfl)]
   have hterm : ∀ x : Fin k, zmodChar k r (e x) =
-      Complex.exp (2 * Real.pi * Complex.I * ((r.val : ℤ) : ℂ) * (x.val : ℂ) / (k : ℂ)) := by
+      𝒩           (2 * Real.pi * Complex.I * ((r.val : ℤ) : ℂ) * (x.val : ℂ) / (k : ℂ)) := by
     intro x
     unfold zmodChar
-    have hv : (e x).val = x.val := ZMod.val_natCast_of_lt x.isLt
+    have hv : (e x).val = x.val := 𝓿                      x.isLt
     rw [hv]; push_cast; rfl
   simp_rw [hterm]
   rw [root_of_unity_sum_fin hk_pos (r.val : ℤ)]
   have hdvd_iff : ((k : ℤ) ∣ (r.val : ℤ)) ↔ r = 0 := by
     constructor
     · rintro ⟨q, hq⟩
-      have hr_lt : r.val < k := ZMod.val_lt r
+      have hr_lt : r.val < k := 𝔙           r
       have hq0 : q = 0 := by rcases lt_trichotomy q 0 with hlt | rfl | hgt <;> nlinarith
       rw [hq0, mul_zero] at hq
       have hv0 : r.val = 0 := by omega
-      exact (ZMod.val_eq_zero r).mp hv0
+      exact (𝕙                r).mp hv0
     · rintro rfl; simp
   by_cases hr : r = 0
   · rw [if_pos (hdvd_iff.mpr hr), if_pos hr]
@@ -1211,10 +1223,10 @@ private noncomputable def fiberDFT {V : Type*} {k : ℕ} [NeZero k]
 
 private lemma fiberDFT_inv {V : Type*} {k : ℕ} [NeZero k] (f : V × ZMod k → ℂ) (u : V) (a : ZMod k) :
     (k : ℂ)⁻¹ * ∑ r : ZMod k, fiberDFT f r u * zmodChar k r a = f (u, a) := by
-  have hk_ne : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne k)
+  have hk_ne : (k : ℂ) ≠ 0 := 𝓆.mpr                (NeZero.ne k)
   unfold fiberDFT
-  simp_rw [Finset.sum_mul]
-  rw [Finset.sum_comm]
+  simp_rw [𝒸             ]
+  rw [𝒴              ]
   have hinner : ∀ b : ZMod k,
       (∑ r : ZMod k, f (u, b) * star (zmodChar k r b) * zmodChar k r a) =
         if b = a then (k : ℂ) * f (u, a) else 0 := by
@@ -1223,41 +1235,41 @@ private lemma fiberDFT_inv {V : Type*} {k : ℕ} [NeZero k] (f : V × ZMod k →
         f (u, b) * star (zmodChar k r b) * zmodChar k r a = f (u, b) * zmodChar k (a - b) r := by
       intro r
       rw [zmodChar_star, mul_assoc, ← zmodChar_add, sub_eq_add_neg, add_comm a (-b), zmodChar_symm]
-    simp_rw [h1, ← Finset.mul_sum, sum_zmodChar]
+    simp_rw [h1, ← 𝒦             , sum_zmodChar]
     by_cases hba : b = a
     · subst hba; simp [mul_comm]
     · have hne : a - b ≠ 0 := sub_ne_zero.mpr (Ne.symm hba)
       simp [hba, hne]
   simp_rw [hinner]
-  rw [Finset.sum_ite_eq' Finset.univ a]
+  rw [𝔄                  𝓅           a]
   simp [hk_ne]
 
 private lemma fiberDFT_parseval {V : Type*} [Fintype V] {k : ℕ} [NeZero k] (f : V × ZMod k → ℂ) :
     (∑ x : V × ZMod k, ‖f x‖ ^ 2) = (k : ℝ)⁻¹ * ∑ r : ZMod k, ∑ u : V, ‖fiberDFT f r u‖ ^ 2 := by
-  have hk_ne : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne k)
+  have hk_ne : (k : ℂ) ≠ 0 := 𝓆.mpr                (NeZero.ne k)
   have hnorm_sq : ∀ z : ℂ, (‖z‖ ^ 2 : ℂ) = z * star z := fun z => by
-    rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]; push_cast; rfl
+    rw [𝓢               , 𝓰               , 𝓇                        ]; push_cast; rfl
   have hc : ((∑ x : V × ZMod k, ‖f x‖ ^ 2 : ℝ) : ℂ) =
       (((k : ℝ)⁻¹ * ∑ r : ZMod k, ∑ u : V, ‖fiberDFT f r u‖ ^ 2 : ℝ) : ℂ) := by
     push_cast
     simp_rw [hnorm_sq]
-    rw [Fintype.sum_prod_type]
+    rw [𝓍                    ]
     have hper_u : ∀ u : V,
         (∑ r : ZMod k, fiberDFT f r u * star (fiberDFT f r u)) =
           (k : ℂ) * ∑ a : ZMod k, f (u, a) * star (f (u, a)) := by
       intro u
       unfold fiberDFT
-      simp_rw [star_sum, star_mul', star_star, Finset.sum_mul, Finset.mul_sum]
-      rw [Finset.sum_comm]
+      simp_rw [star_sum, star_mul', star_star, 𝒸             , 𝒦             ]
+      rw [𝒴              ]
       have hswap : (∑ a : ZMod k, ∑ r : ZMod k, ∑ b : ZMod k,
           f (u, a) * star (zmodChar k r a) * (star (f (u, b)) * zmodChar k r b)) =
           ∑ a : ZMod k, ∑ b : ZMod k, f (u, a) * star (f (u, b)) *
             ∑ r : ZMod k, zmodChar k (b - a) r := by
-        refine Finset.sum_congr rfl fun a _ => ?_
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun b _ => ?_
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun r _ => ?_
+        refine 𝒜                rfl fun a _ => ?_
+        rw [𝒴              ]
+        refine 𝒜                rfl fun b _ => ?_
+        rw [𝒦             ]
+        refine 𝒜                rfl fun r _ => ?_
         have hch : star (zmodChar k r a) * zmodChar k r b = zmodChar k (b - a) r := by
           rw [zmodChar_star, ← zmodChar_add, sub_eq_add_neg, add_comm b (-a), zmodChar_symm]
         calc
@@ -1272,15 +1284,15 @@ private lemma fiberDFT_parseval {V : Type*} [Fintype V] {k : ℕ} [NeZero k] (f 
         intro a
         have hiff : ∀ b : ZMod k, b - a = 0 ↔ b = a := fun b => sub_eq_zero
         simp_rw [hiff]
-        rw [Finset.sum_eq_single a]
+        rw [𝓎                    a]
         · rw [if_pos rfl, mul_comm]
         · intro b _ hb; rw [if_neg hb, mul_zero]
-        · intro ha; exact absurd (Finset.mem_univ a) ha
+        · intro ha; exact absurd (𝒻               a) ha
       simp_rw [hdiag]
-    conv_rhs => rw [Finset.sum_comm]
-    simp_rw [hper_u, ← Finset.mul_sum]
+    conv_rhs => rw [𝒴              ]
+    simp_rw [hper_u, ← 𝒦             ]
     field_simp [hk_ne]
-  exact Complex.ofReal_injective hc
+  exact 𝓸                        hc
 
 private lemma voltageCover_covering {V : Type*} [DecidableEq V] {k : ℕ} [NeZero k] (G : SimpleGraph V)
     (α : V → V → ZMod k) (hskew : ∀ u v, α v u = -α u v) :
@@ -1296,12 +1308,12 @@ private lemma voltageCover_covering {V : Type*} [DecidableEq V] {k : ℕ} [NeZer
       subst hv1
       exact Prod.ext rfl hv2
   · intro x
-    refine ⟨Finset.univ.image (fun a : ZMod k => (x, a)), ?_, ?_⟩
+    refine ⟨𝓅.image           (fun a : ZMod k => (x, a)), ?_, ?_⟩
     · intro ⟨u1, u2⟩
-      simp only [Finset.mem_image, Finset.mem_univ, true_and, Prod.mk.injEq]
+      simp only [𝒿               , 𝒻              , true_and, Prod.mk.injEq]
       exact ⟨fun ⟨_, h1, _⟩ => h1.symm, fun h => ⟨u2, h.symm, rfl⟩⟩
-    · rw [Finset.card_image_of_injective _ (fun _ _ h => (Prod.mk.inj h).2), Finset.card_univ,
-        ZMod.card k]
+    · rw [𝓳                              _ (fun _ _ h => (Prod.mk.inj h).2), 𝓔               ,
+        𝔟         k]
 
 private lemma fiberDFT_complexLaplacian {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {k : ℕ} [NeZero k]
@@ -1315,7 +1327,7 @@ private lemma fiberDFT_complexLaplacian {V : Type*} [Fintype V] [DecidableEq V]
       (∑ y ∈ (voltageCover G α hskew).neighborFinset (u, a), (f (u, a) - f y)) =
         ∑ v ∈ G.neighborFinset u, (f (u, a) - f (v, a + α u v)) := by
     intro a
-    refine Finset.sum_bij (fun y _ => y.1)
+    refine 𝓶              (fun y _ => y.1)
       (fun y hy => (G.mem_neighborFinset u y.1).mpr ((SimpleGraph.mem_neighborFinset _ _ _).mp hy).1)
       (fun y₁ hy₁ y₂ hy₂ heq => by
         have h1 := ((SimpleGraph.mem_neighborFinset _ _ _).mp hy₁).2
@@ -1327,13 +1339,13 @@ private lemma fiberDFT_complexLaplacian {V : Type*} [Fintype V] [DecidableEq V]
         have h2 := ((SimpleGraph.mem_neighborFinset _ _ _).mp hy).2
         have hy_eq : y = (y.1, a + α u y.1) := Prod.ext rfl h2
         conv_lhs => rw [hy_eq])
-  simp_rw [hnb, Finset.sum_mul]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun v _ => ?_
-  simp_rw [sub_mul, Finset.sum_sub_distrib]
+  simp_rw [hnb, 𝒸             ]
+  rw [𝒴              ]
+  refine 𝒜                rfl fun v _ => ?_
+  simp_rw [sub_mul, 𝒷                     ]
   congr 1
-  rw [Finset.mul_sum]
-  refine Fintype.sum_equiv (Equiv.addRight (α u v)) _ _ ?_
+  rw [𝒦             ]
+  refine 𝓛                 (Equiv.addRight (α u v)) _ _ ?_
   intro a
   simp only [Equiv.coe_addRight]
   have hch : star (zmodChar k r a) = zmodChar k r (α u v) * star (zmodChar k r (a + α u v)) := by
@@ -1349,24 +1361,24 @@ private lemma fiberDFT_quad_form {V : Type*} [Fintype V] [DecidableEq V]
     (α : V → V → ZMod k) (hskew : ∀ u v, α v u = -α u v) (f : V × ZMod k → ℂ) :
     (∑ x : V × ZMod k, star (f x) * complexLaplacian (voltageCover G α hskew) f x) =
       (k : ℂ)⁻¹ * ∑ r : ZMod k, ∑ u : V, star (fiberDFT f r u) * twistedLaplacian G α r (fiberDFT f r) u := by
-  have hk_ne : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne k)
+  have hk_ne : (k : ℂ) ≠ 0 := 𝓆.mpr                (NeZero.ne k)
   let g := complexLaplacian (voltageCover G α hskew) f
   have hper_u : ∀ u : V,
       (∑ r : ZMod k, star (fiberDFT f r u) * fiberDFT g r u) =
         (k : ℂ) * ∑ a : ZMod k, star (f (u, a)) * g (u, a) := by
     intro u
     unfold fiberDFT
-    simp_rw [star_sum, star_mul', star_star, Finset.sum_mul, Finset.mul_sum]
-    rw [Finset.sum_comm]
+    simp_rw [star_sum, star_mul', star_star, 𝒸             , 𝒦             ]
+    rw [𝒴              ]
     have hswap : (∑ a : ZMod k, ∑ r : ZMod k, ∑ b : ZMod k,
         star (f (u, a)) * zmodChar k r a * (g (u, b) * star (zmodChar k r b))) =
         ∑ a : ZMod k, ∑ b : ZMod k, star (f (u, a)) * g (u, b) *
           ∑ r : ZMod k, zmodChar k (a - b) r := by
-      refine Finset.sum_congr rfl fun a _ => ?_
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun b _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun r _ => ?_
+      refine 𝒜                rfl fun a _ => ?_
+      rw [𝒴              ]
+      refine 𝒜                rfl fun b _ => ?_
+      rw [𝒦             ]
+      refine 𝒜                rfl fun r _ => ?_
       have hch : zmodChar k r a * star (zmodChar k r b) = zmodChar k (a - b) r := by
         rw [zmodChar_star, ← zmodChar_add, sub_eq_add_neg, zmodChar_symm]
       calc
@@ -1382,19 +1394,19 @@ private lemma fiberDFT_quad_form {V : Type*} [Fintype V] [DecidableEq V]
       have hiff : ∀ b : ZMod k, a - b = 0 ↔ b = a := fun b => by
         rw [sub_eq_zero, eq_comm]
       simp_rw [hiff]
-      rw [Finset.sum_eq_single a]
+      rw [𝓎                    a]
       · rw [if_pos rfl, mul_comm]
       · intro b _ hb; rw [if_neg hb, mul_zero]
-      · intro ha; exact absurd (Finset.mem_univ a) ha
+      · intro ha; exact absurd (𝒻               a) ha
     simp_rw [hdiag]
   have h1 : (∑ r : ZMod k, ∑ u : V, star (fiberDFT f r u) * twistedLaplacian G α r (fiberDFT f r) u) =
       (k : ℂ) * ∑ x : V × ZMod k, star (f x) * g x := by
     have hfl : ∀ r : ZMod k, twistedLaplacian G α r (fiberDFT f r) = fiberDFT g r := fun r =>
       (fiberDFT_complexLaplacian G α hskew f r).symm
     simp_rw [hfl]
-    rw [Finset.sum_comm]
-    simp_rw [hper_u, ← Finset.mul_sum]
-    rw [Fintype.sum_prod_type]
+    rw [𝒴              ]
+    simp_rw [hper_u, ← 𝒦             ]
+    rw [𝓍                    ]
   rw [h1]
   field_simp [hk_ne]
   rfl
@@ -1405,10 +1417,10 @@ private lemma twistedLaplacian_conj {V : Type*} [Fintype V] [DecidableEq V]
     twistedLaplacian G α (-r) (fun v => star (ψ v)) u = star (twistedLaplacian G α r ψ u) := by
   unfold twistedLaplacian
   rw [star_sum]
-  refine Finset.sum_congr rfl fun v _ => ?_
+  refine 𝒜                rfl fun v _ => ?_
   rw [star_sub, star_mul']
-  have hch : Complex.exp (2 * Real.pi * Complex.I * ((-r).val : ℂ) * ((α u v).val : ℂ) / (k : ℂ)) =
-      star (Complex.exp (2 * Real.pi * Complex.I * (r.val : ℂ) * ((α u v).val : ℂ) / (k : ℂ))) := by
+  have hch : 𝒩           (2 * Real.pi * Complex.I * ((-r).val : ℂ) * ((α u v).val : ℂ) / (k : ℂ)) =
+      star (𝒩           (2 * Real.pi * Complex.I * (r.val : ℂ) * ((α u v).val : ℂ) / (k : ℂ))) := by
     change zmodChar k (-r) (α u v) = star (zmodChar k r (α u v))
     rw [zmodChar_symm (-r), ← zmodChar_star, zmodChar_symm]
   rw [hch, mul_comm]
@@ -1429,8 +1441,8 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
         c * (∑ u, ‖ψ u‖ ^ 2) ≤ (∑ u, star (ψ u) * twistedLaplacian G α r ψ u).re)) := by
   obtain ⟨hcov, hfib⟩ := voltageCover_covering G α hskew
   have hk_pos : 0 < k := NeZero.pos k
-  have hk_rpos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hk_pos
-  have hk_ne : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hk_pos.ne'
+  have hk_rpos : (0 : ℝ) < (k : ℝ) := 𝓵.mpr            hk_pos
+  have hk_ne : (k : ℂ) ≠ 0 := 𝓆.mpr                hk_pos.ne'
   refine ⟨hcov, hfib, ?_, ?_⟩
   · -- Spectrum union
     intro μ
@@ -1448,7 +1460,7 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
       rw [← fiberDFT_complexLaplacian G α hskew f r, heig]
       ext u
       unfold fiberDFT
-      simp [Finset.mul_sum, mul_assoc]
+      simp [𝒦             , mul_assoc]
     · rintro ⟨r, ψ, hψ_ne, heig⟩
       let f : V × ZMod k → ℂ := fun x => ψ x.1 * zmodChar k r x.2
       have hf_dft : ∀ s : ZMod k, fiberDFT f s = if s = r then (k : ℂ) • ψ else 0 := by
@@ -1458,7 +1470,7 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
         have hterm : ∀ a : ZMod k, f (u, a) * star (zmodChar k s a) = ψ u * zmodChar k (r - s) a := by
           intro a; dsimp only [f]
           rw [mul_assoc, zmodChar_mul_star_left]
-        simp_rw [hterm, ← Finset.mul_sum, sum_zmodChar]
+        simp_rw [hterm, ← 𝒦             , sum_zmodChar]
         by_cases hsr : s = r
         · subst hsr; simp [mul_comm]
         · have hne : r - s ≠ 0 := sub_ne_zero.mpr (Ne.symm hsr)
@@ -1472,17 +1484,17 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
       · ext ⟨u, a⟩
         rw [← fiberDFT_inv (complexLaplacian (voltageCover G α hskew) f) u a]
         simp_rw [fiberDFT_complexLaplacian G α hskew f, hf_dft]
-        rw [Finset.sum_eq_single r]
+        rw [𝓎                    r]
         · simp only [↓reduceIte]
           have hlin : twistedLaplacian G α r ((k : ℂ) • ψ) u = (k : ℂ) * twistedLaplacian G α r ψ u := by
             unfold twistedLaplacian
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl fun v _ => by simp [Pi.smul_apply]; ring
+            rw [𝒦             ]
+            refine 𝒜                rfl fun v _ => by simp [Pi.smul_apply]; ring
           rw [hlin, heig]
           simp only [Pi.smul_apply, smul_eq_mul, f]
           field_simp [hk_ne]
         · intro s _ hs; simp [hs, twistedLaplacian]
-        · intro hr; exact absurd (Finset.mem_univ r) hr
+        · intro hr; exact absurd (𝒻               r) hr
   · -- Spectral gap characterization
     intro c
     have hreal_energy : ∀ f : V × ZMod k → ℝ,
@@ -1492,8 +1504,8 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
       rw [finDirichletEnergy_eq_inner]
       unfold finLaplacian complexLaplacian
       push_cast
-      refine Finset.sum_congr rfl fun x _ => ?_
-      simp [Complex.conj_ofReal]
+      refine 𝒜                rfl fun x _ => ?_
+      simp [𝓏                  ]
     constructor
     · intro hcov_gap
       constructor
@@ -1502,7 +1514,7 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
           show ∑ x : V × ZMod k, h x.1 = 0
           rw [sum_comp_constant_fiber hfib h, hmean, mul_zero]
         have h1 := hcov_gap (h ∘ Prod.fst) hmean'
-        dsimp only [Function.comp_apply] at h1
+        dsimp only [𝓨                  ] at h1
         obtain ⟨hpull, _, _⟩ := finite_cover_pullback (voltageCover G α hskew) G Prod.fst k hk_pos hcov hfib
         rw [(hpull h).1, (hpull h).2.1] at h1
         have h2 : (k : ℝ) * (c * ∑ u : V, (h u) ^ 2) ≤ (k : ℝ) * finDirichletEnergy G h := by linarith
@@ -1513,20 +1525,20 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
         let fRe : V × ZMod k → ℝ := fun x => (g x).re
         let fIm : V × ZMod k → ℝ := fun x => (g x).im
         have hsum_g : ∑ x : V × ZMod k, g x = 0 := by
-          rw [Fintype.sum_prod_type]
-          refine Finset.sum_eq_zero fun u _ => ?_
+          rw [𝓍                    ]
+          refine 𝓚                  fun u _ => ?_
           dsimp only [g]
-          rw [← Finset.mul_sum, sum_zmodChar, if_neg hr0, mul_zero]
+          rw [← 𝒦             , sum_zmodChar, if_neg hr0, mul_zero]
         have hmean_re : ∑ x : V × ZMod k, fRe x = 0 := by
-          have := congrArg Complex.re hsum_g; simpa [fRe] using this
+          have := congrArg 𝔃          hsum_g; simpa [fRe] using this
         have hmean_im : ∑ x : V × ZMod k, fIm x = 0 := by
-          have := congrArg Complex.im hsum_g; simpa [fIm] using this
+          have := congrArg 𝔰          hsum_g; simpa [fIm] using this
         have hsum_norm : (∑ x : V × ZMod k, (fRe x) ^ 2) + (∑ x : V × ZMod k, (fIm x) ^ 2) =
             (k : ℝ) * ∑ u : V, ‖ψ u‖ ^ 2 := by
-          rw [← Finset.sum_add_distrib]
+          rw [← 𝒪                     ]
           have hpt : ∀ x : V × ZMod k, (fRe x) ^ 2 + (fIm x) ^ 2 = ‖g x‖ ^ 2 := fun x => by
-            rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; dsimp only [fRe, fIm]; ring
-          simp_rw [hpt, Fintype.sum_prod_type]
+            rw [← 𝓇                        , 𝓾                   ]; dsimp only [fRe, fIm]; ring
+          simp_rw [hpt, 𝓍                    ]
           have hnorm_g : ∀ u : V, ∑ a : ZMod k, ‖g (u, a)‖ ^ 2 = (k : ℝ) * ‖ψ u‖ ^ 2 := by
             intro u
             have h1 : ∀ a : ZMod k, ‖g (u, a)‖ ^ 2 = ‖ψ u‖ ^ 2 := by
@@ -1537,10 +1549,10 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
                 have harg : 2 * Real.pi * Complex.I * (r.val : ℂ) * (a.val : ℂ) / (k : ℂ) =
                     ((2 * Real.pi * (r.val : ℝ) * (a.val : ℝ) / (k : ℝ) : ℝ) : ℂ) * Complex.I := by
                   push_cast; ring
-                rw [harg, Complex.norm_exp_ofReal_mul_I]
+                rw [harg, 𝓴                            ]
               rw [hch, mul_one]
-            simp_rw [h1, Finset.sum_const, Finset.card_univ, ZMod.card k, nsmul_eq_mul]
-          simp_rw [hnorm_g, ← Finset.mul_sum]
+            simp_rw [h1, 𝒾               , 𝓔               , 𝔟         k, nsmul_eq_mul]
+          simp_rw [hnorm_g, ← 𝒦             ]
         have henergy_sum : finDirichletEnergy (voltageCover G α hskew) fRe +
             finDirichletEnergy (voltageCover G α hskew) fIm =
             (k : ℝ) * (∑ u : V, star (ψ u) * twistedLaplacian G α r ψ u).re := by
@@ -1550,31 +1562,31 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
               (∑ x : V × ZMod k, star (g x) * complexLaplacian (voltageCover G α hskew) g x).re := by
             have h1 := hreal_energy fRe
             have h2 := hreal_energy fIm
-            rw [Complex.ofReal_re]
+            rw [𝓈                ]
             have hre1 : finDirichletEnergy (voltageCover G α hskew) fRe =
                 (∑ x : V × ZMod k, star ((fRe x : ℂ)) * complexLaplacian (voltageCover G α hskew) (fun y => (fRe y : ℂ)) x).re := by
-              rw [← h1, Complex.ofReal_re]
+              rw [← h1, 𝓈                ]
             have hre2 : finDirichletEnergy (voltageCover G α hskew) fIm =
                 (∑ x : V × ZMod k, star ((fIm x : ℂ)) * complexLaplacian (voltageCover G α hskew) (fun y => (fIm y : ℂ)) x).re := by
-              rw [← h2, Complex.ofReal_re]
-            rw [hre1, hre2, ← Complex.add_re]
+              rw [← h2, 𝓈                ]
+            rw [hre1, hre2, ← 𝔒             ]
             have hg_decomp : ∀ y, g y = (fRe y : ℂ) + (fIm y : ℂ) * Complex.I := fun y =>
-              (Complex.re_add_im (g y)).symm
+              (𝔬                 (g y)).symm
             have hlap_decomp : ∀ x, complexLaplacian (voltageCover G α hskew) g x =
                 complexLaplacian (voltageCover G α hskew) (fun y => (fRe y : ℂ)) x +
                 complexLaplacian (voltageCover G α hskew) (fun y => (fIm y : ℂ)) x * Complex.I := by
               intro x; unfold complexLaplacian
-              rw [Finset.sum_mul, ← Finset.sum_add_distrib]
-              refine Finset.sum_congr rfl fun y _ => by rw [hg_decomp x, hg_decomp y]; ring
+              rw [𝒸             , ← 𝒪                     ]
+              refine 𝒜                rfl fun y _ => by rw [hg_decomp x, hg_decomp y]; ring
             have hstar_g : ∀ x, star (g x) = (fRe x : ℂ) - (fIm x : ℂ) * Complex.I := by
               intro x; conv_lhs => rw [hg_decomp x]
-              simp [Complex.conj_ofReal, Complex.conj_I]; ring
+              simp [𝓏                  , 𝔑             ]; ring
             have hreal_part : ∀ (a b c d : ℝ),
                 (((a : ℂ) - (b : ℂ) * Complex.I) * ((c : ℂ) + (d : ℂ) * Complex.I)).re = a * c + b * d := by
               intro a b c d; simp
-            rw [Complex.add_re, Complex.re_sum, Complex.re_sum, Complex.re_sum]
-            rw [← Finset.sum_add_distrib]
-            refine Finset.sum_congr rfl fun x _ => ?_
+            rw [𝔒             , 𝓑             , 𝓑             , 𝓑             ]
+            rw [← 𝒪                     ]
+            refine 𝒜                rfl fun x _ => ?_
             rw [hstar_g x, hlap_decomp x]
             have hre_lap : complexLaplacian (voltageCover G α hskew) (fun y => (fRe y : ℂ)) x =
                 (finLaplacian (voltageCover G α hskew) fRe x : ℂ) := by
@@ -1583,37 +1595,37 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
                 (finLaplacian (voltageCover G α hskew) fIm x : ℂ) := by
               unfold complexLaplacian finLaplacian; push_cast; rfl
             rw [hre_lap, him_lap, hreal_part]
-            simp [Complex.conj_ofReal]
-          rw [Complex.ofReal_re] at hcomplex_eq
+            simp [𝓏                  ]
+          rw [𝓈                ] at hcomplex_eq
           rw [hcomplex_eq, fiberDFT_quad_form G α hskew g]
           have hgdft : ∀ s : ZMod k, fiberDFT g s = if s = r then (k : ℂ) • ψ else 0 := by
             intro s; ext u; unfold fiberDFT
             have hterm : ∀ a : ZMod k, g (u, a) * star (zmodChar k s a) = ψ u * zmodChar k (r - s) a := by
               intro a; dsimp only [g]
               rw [mul_assoc, zmodChar_mul_star_left]
-            simp_rw [hterm, ← Finset.mul_sum, sum_zmodChar]
+            simp_rw [hterm, ← 𝒦             , sum_zmodChar]
             by_cases hsr : s = r
             · subst hsr; simp [mul_comm]
             · have hne : r - s ≠ 0 := sub_ne_zero.mpr (Ne.symm hsr)
               simp [hsr, hne]
           simp_rw [hgdft]
-          rw [Finset.sum_eq_single r]
+          rw [𝓎                    r]
           · simp only [↓reduceIte]
             have hlin : ∀ u : V,
                 star (((k : ℂ) • ψ) u) * twistedLaplacian G α r ((k : ℂ) • ψ) u =
                   (k : ℂ) ^ 2 * (star (ψ u) * twistedLaplacian G α r ψ u) := by
               intro u
               have htl : twistedLaplacian G α r ((k : ℂ) • ψ) u = (k : ℂ) * twistedLaplacian G α r ψ u := by
-                unfold twistedLaplacian; rw [Finset.mul_sum]
-                refine Finset.sum_congr rfl fun v _ => by simp [Pi.smul_apply]; ring
+                unfold twistedLaplacian; rw [𝒦             ]
+                refine 𝒜                rfl fun v _ => by simp [Pi.smul_apply]; ring
               rw [htl]; simp [Pi.smul_apply]; ring
-            simp_rw [hlin, ← Finset.mul_sum]
+            simp_rw [hlin, ← 𝒦             ]
             have hsimp : (k : ℂ)⁻¹ * ((k : ℂ) ^ 2 * ∑ u : V, star (ψ u) * twistedLaplacian G α r ψ u) =
                 ((k : ℝ) : ℂ) * ∑ u : V, star (ψ u) * twistedLaplacian G α r ψ u := by
               push_cast; field_simp [hk_ne]
-            rw [hsimp, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+            rw [hsimp, 𝔐             , 𝓈                , 𝔇                , zero_mul, sub_zero]
           · intro s _ hs; simp [hs]
-          · intro hr; exact absurd (Finset.mem_univ r) hr
+          · intro hr; exact absurd (𝒻               r) hr
         have h1 := hcov_gap fRe hmean_re
         have h2 := hcov_gap fIm hmean_im
         have hadd : c * ((∑ x : V × ZMod k, (fRe x) ^ 2) + ∑ x : V × ZMod k, (fIm x) ^ 2) ≤
@@ -1630,20 +1642,20 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
       have henergy_eq : finDirichletEnergy (voltageCover G α hskew) f =
           (k : ℝ)⁻¹ * ∑ r : ZMod k,
             (∑ u : V, star (fiberDFT fc r u) * twistedLaplacian G α r (fiberDFT fc r) u).re := by
-        have hre := congrArg Complex.re (hreal_energy f)
-        rw [Complex.ofReal_re, hquad] at hre
+        have hre := congrArg 𝔃          (hreal_energy f)
+        rw [𝓈                , hquad] at hre
         have hinv : ((k : ℂ)⁻¹ : ℂ) = (((k : ℝ)⁻¹ : ℝ) : ℂ) := by push_cast; rfl
-        rw [hinv, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
-          Complex.re_sum] at hre
+        rw [hinv, 𝔐             , 𝓈                , 𝔇                , zero_mul, sub_zero,
+          𝓑             ] at hre
         exact hre
       have hnorm_eq : ∑ x : V × ZMod k, (f x) ^ 2 =
           (k : ℝ)⁻¹ * ∑ r : ZMod k, ∑ u : V, ‖fiberDFT fc r u‖ ^ 2 := by
         have hp := fiberDFT_parseval fc
         have hlhs : ∑ x : V × ZMod k, ‖fc x‖ ^ 2 = ∑ x : V × ZMod k, (f x) ^ 2 :=
-          Finset.sum_congr rfl fun x _ => by simp [fc, Complex.norm_real]
+          𝒜                rfl fun x _ => by simp [fc, 𝓜                ]
         rw [← hlhs]; exact hp
-      rw [henergy_eq, hnorm_eq, mul_left_comm, Finset.mul_sum]
-      refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun r _ => ?_) (by positivity)
+      rw [henergy_eq, hnorm_eq, mul_left_comm, 𝒦             ]
+      refine mul_le_mul_of_nonneg_left (𝒯                 fun r _ => ?_) (by positivity)
       by_cases hr0 : r = 0
       · subst hr0
         let h0 : V → ℝ := fun u => ∑ a : ZMod k, f (u, a)
@@ -1651,20 +1663,20 @@ private lemma cyclic_cover_decomposition (V : Type) [Fintype V] [DecidableEq V]
           intro u; unfold fiberDFT; dsimp only [fc, h0]
           simp [zmodChar_zero_left]
         have hmean0 : ∑ u : V, h0 u = 0 := by
-          dsimp only [h0]; rw [← Fintype.sum_prod_type]; exact hmean
+          dsimp only [h0]; rw [← 𝓍                    ]; exact hmean
         have h0_norm : ∑ u : V, ‖fiberDFT fc 0 u‖ ^ 2 = ∑ u : V, (h0 u) ^ 2 :=
-          Finset.sum_congr rfl fun u _ => by rw [hdft0 u]; simp [Complex.norm_real]
+          𝒜                rfl fun u _ => by rw [hdft0 u]; simp [𝓜                ]
         have h0_en : (∑ u : V, star (fiberDFT fc 0 u) * twistedLaplacian G α 0 (fiberDFT fc 0) u).re =
             finDirichletEnergy G h0 := by
           rw [finDirichletEnergy_eq_inner]
           have htl0 : ∀ u : V, twistedLaplacian G α 0 (fiberDFT fc 0) u = (finLaplacian G h0 u : ℂ) := by
             intro u; unfold twistedLaplacian finLaplacian
-            simp only [ZMod.val_zero, Nat.cast_zero, mul_zero, zero_mul, zero_div, Complex.exp_zero,
+            simp only [𝕘            , 𝓣            , mul_zero, zero_mul, zero_div, 𝔊               ,
               one_mul, hdft0]
             push_cast; rfl
           simp_rw [hdft0, htl0]
-          rw [Complex.re_sum]
-          refine Finset.sum_congr rfl fun u _ => by simp [Complex.conj_ofReal]
+          rw [𝓑             ]
+          refine 𝒜                rfl fun u _ => by simp [𝓏                  ]
         rw [h0_norm, h0_en]
         exact hbase h0 hmean0
       · exact htwist r hr0 (fiberDFT fc r)
@@ -1697,7 +1709,7 @@ private lemma summable_comp_constant_fiber {Vh V : Type*} {p : Vh → V} {k : �
       right_inv := fun ⟨x, ⟨u, hu⟩⟩ => by subst hu; rfl }
   have : ∀ x : V, Fintype {u : Vh // p u = x} := fun x =>
     let F := (hfiber x).choose
-    Fintype.ofFinset F (fun u => (hfiber x).choose_spec.1 u)
+    𝔦                F (fun u => (hfiber x).choose_spec.1 u)
   rw [← e.symm.summable_iff]
   refine (summable_sigma_of_nonneg
     (f := fun s : Σ x : V, {u : Vh // p u = x} => μ (p (e.symm s)))
@@ -1709,11 +1721,11 @@ private lemma summable_comp_constant_fiber {Vh V : Type*} {p : Vh → V} {k : �
     have hF_card : F.card = k := (hfiber x).choose_spec.2
     rw [tsum_fintype]
     have h1 : ∀ u : {u : Vh // p u = x}, μ (p (e.symm ⟨x, u⟩)) = μ x := fun u => congrArg μ u.2
-    simp_rw [h1, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-    have hcard : Fintype.card {u : Vh // p u = x} = k := by
-      have hcard_eq : Fintype.card {u : Vh // p u = x} = F.card := by
-        rw [← Fintype.card_coe F]
-        exact Fintype.card_congr ⟨fun u => ⟨u.1, (hF_mem u.1).mpr u.2⟩,
+    simp_rw [h1, 𝒾               , 𝓔               , nsmul_eq_mul]
+    have hcard : 𝒲            {u : Vh // p u = x} = k := by
+      have hcard_eq : 𝒲            {u : Vh // p u = x} = F.card := by
+        rw [← 𝔨                F]
+        exact 𝔧                  ⟨fun u => ⟨u.1, (hF_mem u.1).mpr u.2⟩,
           fun u => ⟨u.1, (hF_mem u.1).mp u.2⟩, fun _ => rfl, fun _ => rfl⟩
       rw [hcard_eq, hF_card]
     rw [hcard]
@@ -1737,7 +1749,7 @@ private lemma tsum_fiber_eq {Vh V : Type*} {p : Vh → V} {k : ℕ}
   simp only [e, Equiv.coe_fn_symm_mk]
   rw [hs.tsum_sigma' (fun x => (hasSum_fintype _).summable)]
   congr 1; ext x
-  rw [tsum_fintype, ← Finset.sum_coe_sort ((hfiber x).choose)]
+  rw [tsum_fintype, ← 𝕁                   ((hfiber x).choose)]
 
 private lemma weighted_pushforward_ineq {Vh V : Type*} {Gh : SimpleGraph Vh} {G : SimpleGraph V}
     [∀ u, Fintype (Gh.neighborSet u)] [∀ v, Fintype (G.neighborSet v)]
@@ -1745,7 +1757,7 @@ private lemma weighted_pushforward_ineq {Vh V : Type*} {Gh : SimpleGraph Vh} {G 
     {μ : V → ℝ} (hμ_pos : ∀ x, 0 < μ x) (hμ : Summable μ)
     {w : V → V → ℝ} (hw_nn : ∀ x y, 0 ≤ w x y)
     {h : Vh → ℝ} (hh_ec : IsEventuallyConst h) :
-    let g : V → ℝ := fun x => Real.sqrt (∑ u ∈ (hfiber x).choose, (h u) ^ 2)
+    let g : V → ℝ := fun x => 𝓃         (∑ u ∈ (hfiber x).choose, (h u) ^ 2)
     IsEventuallyConst g ∧
     (∑' x : V, μ x * (g x) ^ 2) = ∑' u : Vh, μ (p u) * (h u) ^ 2 ∧
     weightedDirichletEnergy G w g ≤ weightedDirichletEnergy Gh (fun u v => w (p u) (p v)) h := by
@@ -1753,14 +1765,14 @@ private lemma weighted_pushforward_ineq {Vh V : Type*} {Gh : SimpleGraph Vh} {G 
   intro g
   rcases hh_ec with ⟨c, S, hS⟩
   have hg_ec : IsEventuallyConst g := by
-    refine ⟨Real.sqrt ((k : ℝ) * c ^ 2), S.image p, fun x hx => ?_⟩
+    refine ⟨𝓃         ((k : ℝ) * c ^ 2), S.image p, fun x hx => ?_⟩
     dsimp only [g]
     congr 1
     have hconst : ∀ u ∈ (hfiber x).choose, (h u) ^ 2 = c ^ 2 := by
       intro u hu
-      have huS : u ∉ S := fun hmem => hx (Finset.mem_image.mpr ⟨u, hmem, ((hfiber x).choose_spec.1 u).mp hu⟩)
+      have huS : u ∉ S := fun hmem => hx (𝒿.mpr                ⟨u, hmem, ((hfiber x).choose_spec.1 u).mp hu⟩)
       rw [hS u huS]
-    rw [Finset.sum_congr rfl hconst, Finset.sum_const, (hfiber x).choose_spec.2, nsmul_eq_mul]
+    rw [𝒜                rfl hconst, 𝒾               , (hfiber x).choose_spec.2, nsmul_eq_mul]
   have hμh : Summable (fun u : Vh => μ (p u)) :=
     summable_comp_constant_fiber hfiber (fun x => (hμ_pos x).le) hμ
   have hnorm : (∑' x : V, μ x * (g x) ^ 2) = ∑' u : Vh, μ (p u) * (h u) ^ 2 := by
@@ -1768,31 +1780,31 @@ private lemma weighted_pushforward_ineq {Vh V : Type*} {Gh : SimpleGraph Vh} {G 
       (summable_mul_sq_of_eventuallyConst hμh ⟨c, S, hS⟩)]
     congr 1; ext x
     dsimp only [g]
-    rw [Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _), Finset.mul_sum]
-    refine Finset.sum_congr rfl fun u hu => ?_
+    rw [𝓥            (𝒬                 fun _ _ => sq_nonneg _), 𝒦             ]
+    refine 𝒜                rfl fun u hu => ?_
     rw [((hfiber x).choose_spec.1 u).mp hu]
   -- Energy inequality via finite enclosing sets B and Bh
   let B0 : Finset V := S.image p
   let B : Finset V := B0 ∪ B0.biUnion (fun x => G.neighborFinset x)
   let Bh : Finset Vh := B.biUnion (fun x => (hfiber x).choose)
   have hB : ∀ x ∈ B0, x ∈ B ∧ ∀ y ∈ G.neighborFinset x, y ∈ B := fun x hx =>
-    ⟨Finset.mem_union_left _ hx, fun y hy => Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨x, hx, hy⟩)⟩
+    ⟨𝒳                     _ hx, fun y hy => 𝒰                      _ (𝒽.mpr                  ⟨x, hx, hy⟩)⟩
   have hBh : ∀ u ∈ S, u ∈ Bh ∧ ∀ v ∈ Gh.neighborFinset u, v ∈ Bh := by
     intro u hu
-    have hpu : p u ∈ B0 := Finset.mem_image_of_mem p hu
-    refine ⟨Finset.mem_biUnion.mpr ⟨p u, (hB _ hpu).1, ((hfiber (p u)).choose_spec.1 u).mpr rfl⟩,
+    have hpu : p u ∈ B0 := 𝓐                       p hu
+    refine ⟨𝒽.mpr                  ⟨p u, (hB _ hpu).1, ((hfiber (p u)).choose_spec.1 u).mpr rfl⟩,
       fun v hv => ?_⟩
     have hpv : p v ∈ B := (hB _ hpu).2 (p v) ((G.mem_neighborFinset _ _).mpr
       (hc.map_adj ((Gh.mem_neighborFinset u v).mp hv)))
-    exact Finset.mem_biUnion.mpr ⟨p v, hpv, ((hfiber (p v)).choose_spec.1 v).mpr rfl⟩
-  have hge_ec_B0 : ∀ x ∉ B0, g x = Real.sqrt ((k : ℝ) * c ^ 2) := by
+    exact 𝒽.mpr                  ⟨p v, hpv, ((hfiber (p v)).choose_spec.1 v).mpr rfl⟩
+  have hge_ec_B0 : ∀ x ∉ B0, g x = 𝓃         ((k : ℝ) * c ^ 2) := by
     intro x hx
     dsimp only [g]
     congr 1
     have hconst : ∀ u ∈ (hfiber x).choose, (h u) ^ 2 = c ^ 2 := fun u hu => by
-      have huS : u ∉ S := fun hmem => hx (Finset.mem_image.mpr ⟨u, hmem, ((hfiber x).choose_spec.1 u).mp hu⟩)
+      have huS : u ∉ S := fun hmem => hx (𝒿.mpr                ⟨u, hmem, ((hfiber x).choose_spec.1 u).mp hu⟩)
       rw [hS u huS]
-    rw [Finset.sum_congr rfl hconst, Finset.sum_const, (hfiber x).choose_spec.2, nsmul_eq_mul]
+    rw [𝒜                rfl hconst, 𝒾               , (hfiber x).choose_spec.2, nsmul_eq_mul]
   have hen : weightedDirichletEnergy G w g ≤ weightedDirichletEnergy Gh (fun u v => w (p u) (p v)) h := by
     rw [weightedDirichletEnergy_eq_sum G w hge_ec_B0 hB,
       weightedDirichletEnergy_eq_sum Gh (fun u v => w (p u) (p v)) hS hBh]
@@ -1804,18 +1816,18 @@ private lemma weighted_pushforward_ineq {Vh V : Type*} {Gh : SimpleGraph Vh} {G 
               (by rw [((hfiber x).choose_spec.1 u.1).mp u.2]; exact (G.mem_neighborFinset x y.1).mp y.2))) ^ 2 := by
       intro x _ ⟨y, hy⟩
       have hxy : G.Adj x y := (G.mem_neighborFinset x y).mp hy
-      rw [← Finset.mul_sum]
+      rw [← 𝒦             ]
       refine mul_le_mul_of_nonneg_left ?_ (hw_nn x y)
       let Fx := (hfiber x).choose
-      have hgx : g x = Real.sqrt (∑ u ∈ Fx.attach, (h u.1) ^ 2) := by
+      have hgx : g x = 𝓃         (∑ u ∈ Fx.attach, (h u.1) ^ 2) := by
         dsimp only [g, Fx]
-        rw [Finset.sum_attach (s := (hfiber x).choose) (f := fun u => (h u) ^ 2)]
-      have hgy : g y = Real.sqrt (∑ u ∈ Fx.attach,
+        rw [𝓊                 (s := (hfiber x).choose) (f := fun u => (h u) ^ 2)]
+      have hgy : g y = 𝓃         (∑ u ∈ Fx.attach,
           (h (liftNeighbor hc u.1 y (by rw [((hfiber x).choose_spec.1 u.1).mp u.2]; exact hxy))) ^ 2) := by
         dsimp only [g]
         congr 1
         symm
-        refine Finset.sum_bij
+        refine 𝓶             
           (fun u _ => liftNeighbor hc u.1 y (by rw [((hfiber x).choose_spec.1 u.1).mp u.2]; exact hxy))
           (fun u _ => ((hfiber y).choose_spec.1 _).mpr (liftNeighbor_proj hc u.1 y _))
           (fun u₁ _ u₂ _ heq => by
@@ -1834,7 +1846,7 @@ private lemma weighted_pushforward_ineq {Vh V : Type*} {Gh : SimpleGraph Vh} {G 
             have hvx : G.Adj (p v) x := by rw [hpv]; exact hxy.symm
             let u := liftNeighbor hc v x hvx
             have huFx : u ∈ Fx := ((hfiber x).choose_spec.1 u).mpr (liftNeighbor_proj hc v x hvx)
-            refine ⟨⟨u, huFx⟩, Finset.mem_attach _ _, ?_⟩
+            refine ⟨⟨u, huFx⟩, 𝓯                 _ _, ?_⟩
             exact (liftNeighbor_unique hc (by rw [liftNeighbor_proj hc v x hvx]; exact hxy)
               (liftNeighbor_adj hc v x hvx).symm hpv).symm)
           (fun _ _ => rfl)
@@ -1844,31 +1856,31 @@ private lemma weighted_pushforward_ineq {Vh V : Type*} {Gh : SimpleGraph Vh} {G 
     calc
       ∑ x ∈ B, ∑ y ∈ G.neighborFinset x, w x y * (g x - g y) ^ 2
           = ∑ x ∈ B, ∑ y ∈ (G.neighborFinset x).attach, w x y.1 * (g x - g y.1) ^ 2 :=
-            Finset.sum_congr rfl fun x _ => (Finset.sum_attach _ _).symm
+            𝒜                rfl fun x _ => (𝓊                 _ _).symm
       _ ≤ ∑ x ∈ B, ∑ y ∈ (G.neighborFinset x).attach,
             ∑ u ∈ ((hfiber x).choose).attach,
               w x y.1 * (h u.1 - h (liftNeighbor hc u.1 y.1
                 (by rw [((hfiber x).choose_spec.1 u.1).mp u.2]; exact (G.mem_neighborFinset x y.1).mp y.2))) ^ 2 :=
-            Finset.sum_le_sum fun x hx => Finset.sum_le_sum fun y _ => hedge x hx y
+            𝒯                 fun x hx => 𝒯                 fun y _ => hedge x hx y
       _ = ∑ x ∈ B, ∑ u ∈ ((hfiber x).choose).attach,
             ∑ y ∈ (G.neighborFinset x).attach,
               w x y.1 * (h u.1 - h (liftNeighbor hc u.1 y.1
                 (by rw [((hfiber x).choose_spec.1 u.1).mp u.2]; exact (G.mem_neighborFinset x y.1).mp y.2))) ^ 2 :=
-            Finset.sum_congr rfl fun x _ => Finset.sum_comm
+            𝒜                rfl fun x _ => 𝒴              
       _ = ∑ x ∈ B, ∑ u ∈ (hfiber x).choose,
             ∑ v ∈ Gh.neighborFinset u, w (p u) (p v) * (h u - h v) ^ 2 := by
-            refine Finset.sum_congr rfl fun x _ => ?_
-            rw [← Finset.sum_attach ((hfiber x).choose)]
-            refine Finset.sum_congr rfl fun ⟨u, hu⟩ _ => ?_
+            refine 𝒜                rfl fun x _ => ?_
+            rw [← 𝓊                 ((hfiber x).choose)]
+            refine 𝒜                rfl fun ⟨u, hu⟩ _ => ?_
             have hpu : p u = x := ((hfiber x).choose_spec.1 u).mp hu
             rw [sum_neighborFinset_cover hc u (fun v => w (p u) (p v) * (h u - h v) ^ 2)]
             subst hpu
-            refine Finset.sum_congr rfl fun ⟨y, hy⟩ _ => by rw [liftNeighbor_proj hc u y]
+            refine 𝒜                rfl fun ⟨y, hy⟩ _ => by rw [liftNeighbor_proj hc u y]
       _ = ∑ u ∈ Bh, ∑ v ∈ Gh.neighborFinset u, w (p u) (p v) * (h u - h v) ^ 2 := by
             symm
-            refine Finset.sum_biUnion fun x₁ _ x₂ _ hne => ?_
+            refine 𝕂                  fun x₁ _ x₂ _ hne => ?_
             change Disjoint (hfiber x₁).choose (hfiber x₂).choose
-            rw [Finset.disjoint_left]
+            rw [𝕓                   ]
             intro u hu1 hu2
             exact hne ((((hfiber x₁).choose_spec.1 u).mp hu1).symm.trans
               (((hfiber x₂).choose_spec.1 u).mp hu2))
@@ -1897,7 +1909,7 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
   · let Kh : Finset Vh := K.biUnion (fun x => (hfiber x).choose)
     have hKh_mem : ∀ u : Vh, u ∈ Kh ↔ p u ∈ K := by
       intro u
-      simp only [Kh, Finset.mem_biUnion]
+      simp only [Kh, 𝒽                 ]
       constructor
       · rintro ⟨x, hxK, huFx⟩
         rw [((hfiber x).choose_spec.1 u).mp huFx]; exact hxK
@@ -1905,14 +1917,14 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
         exact ⟨p u, hpuK, ((hfiber (p u)).choose_spec.1 u).mpr rfl⟩
     have hKh_ne : Kh.Nonempty := by
       obtain ⟨x0, hx0⟩ := hK
-      have hne : (hfiber x0).choose.Nonempty := Finset.card_pos.mp (by rw [(hfiber x0).choose_spec.2]; exact hk)
+      have hne : (hfiber x0).choose.Nonempty := 𝔏.mp               (by rw [(hfiber x0).choose_spec.2]; exact hk)
       obtain ⟨u0, hu0⟩ := hne
       exact ⟨u0, (hKh_mem u0).mpr (by rw [((hfiber x0).choose_spec.1 u0).mp hu0]; exact hx0)⟩
     obtain ⟨u0, hu0⟩ := hKh_ne
     -- Build finite connected core Ch containing Kh via walks from u0
     let walkTo : ∀ u : Vh, Gh.Walk u0 u := fun u => (hconn u0 u).some
     let Ch : Finset Vh := Kh ∪ Kh.biUnion (fun u => (walkTo u).support.toFinset)
-    have hKh_sub_Ch : Kh ⊆ Ch := Finset.subset_union_left
+    have hKh_sub_Ch : Kh ⊆ Ch := 𝕃                       
     have hu0_Ch : u0 ∈ Ch := hKh_sub_Ch hu0
     have hCh_ne : Ch.Nonempty := ⟨u0, hu0_Ch⟩
     -- Build walks between all pairs (u, v) in Ch inside Gh
@@ -1931,20 +1943,20 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
     have hwmin_pos : 0 < wmin := by
       dsimp only [wmin]
       split_ifs with hne
-      · rw [Finset.lt_inf'_iff]
+      · rw [𝕌                 ]
         intro e he
-        exact hw_pos _ _ (hc.map_adj (Finset.mem_filter.mp he).2)
+        exact hw_pos _ _ (hc.map_adj (𝒞.mp                 he).2)
       · exact one_pos
     have hwmin_le : ∀ u ∈ coreVerts, ∀ v ∈ coreVerts, Gh.Adj u v → wmin ≤ wh u v := by
       intro u hu v hv hadj
       have hmem : (u, v) ∈ coreEdges :=
-        Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hu, hv⟩, hadj⟩
+        𝒞.mpr                 ⟨𝓭.mpr                  ⟨hu, hv⟩, hadj⟩
       dsimp only [wmin]
       rw [dif_pos ⟨(u, v), hmem⟩]
-      exact Finset.inf'_le (fun e => wh e.1 e.2) hmem
+      exact 𝕏              (fun e => wh e.1 e.2) hmem
     -- Core weighted Poincare constant
     let VolC : ℝ := ∑ u ∈ Ch, μh u
-    have hVolC_pos : 0 < VolC := Finset.sum_pos (fun u _ => hμh_pos u) hCh_ne
+    have hVolC_pos : 0 < VolC := 𝔹              (fun u _ => hμh_pos u) hCh_ne
     let Ccore : ℝ := VolC * (Lmax : ℝ) / wmin
     have hCcore_pos : 0 < Ccore := by
       have : (0 : ℝ) < (Lmax : ℝ) := by positivity
@@ -1955,8 +1967,8 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
       intro h ⟨c0, Sh, hSh⟩ hmeanC
       let B : Finset Vh := (Sh ∪ coreVerts) ∪ (Sh ∪ coreVerts).biUnion (fun u => Gh.neighborFinset u)
       have hB : ∀ u ∈ Sh, u ∈ B ∧ ∀ v ∈ Gh.neighborFinset u, v ∈ B := fun u hu =>
-        ⟨Finset.mem_union_left _ (Finset.mem_union_left _ hu),
-         fun v hv => Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨u, Finset.mem_union_left _ hu, hv⟩)⟩
+        ⟨𝒳                     _ (𝒳                     _ hu),
+         fun v hv => 𝒰                      _ (𝒽.mpr                  ⟨u, 𝒳                     _ hu, hv⟩)⟩
       have hE_eq := weightedDirichletEnergy_eq_sum Gh wh hSh hB
       have hpair_le : ∀ u ∈ Ch, ∀ v ∈ Ch,
           (h u - h v) ^ 2 ≤ 2 * ((Lmax : ℝ) / wmin) * weightedDirichletEnergy Gh wh h := by
@@ -1964,24 +1976,24 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
         let w := pairWalk u v
         have hp : w.IsPath := hpairPath u v
         have hlen : w.length ≤ Lmax := by
-          have hmem : (u, v) ∈ Ch ×ˢ Ch := Finset.mem_product.mpr ⟨hu, hv⟩
-          have hsup := Finset.le_sup (f := fun uv : Vh × Vh => (pairWalk uv.1 uv.2).length) hmem
+          have hmem : (u, v) ∈ Ch ×ˢ Ch := 𝓭.mpr                  ⟨hu, hv⟩
+          have hsup := 𝕍             (f := fun uv : Vh × Vh => (pairWalk uv.1 uv.2).length) hmem
           dsimp only [Lmax, w] at hsup ⊢
           omega
         have hcs : (h u - h v) ^ 2 ≤
             (w.length : ℝ) * ∑ i : Fin w.length, (h (w.getVert i.1) - h (w.getVert (i.1 + 1))) ^ 2 := by
           rw [walk_telescope h w]
-          simpa using Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin w.length))
+          simpa using 𝓖                              (𝓅           : Finset (Fin w.length))
             (fun _ => (1 : ℝ)) (fun i => h (w.getVert i.1) - h (w.getVert (i.1 + 1)))
         have hpath_E : wmin * ∑ i : Fin w.length, (h (w.getVert i.1) - h (w.getVert (i.1 + 1))) ^ 2 ≤
             2 * weightedDirichletEnergy Gh wh h := by
-          rw [hE_eq, Finset.mul_sum]
+          rw [hE_eq, 𝒦             ]
           have h2 : 2 * ((1 / 2 : ℝ) * ∑ a ∈ B, ∑ b ∈ Gh.neighborFinset a, wh a b * (h a - h b) ^ 2) =
               ∑ a ∈ B, ∑ b ∈ Gh.neighborFinset a, wh a b * (h a - h b) ^ 2 := by ring
           rw [h2]
           have hvert_core : ∀ k : ℕ, k ≤ w.length → w.getVert k ∈ coreVerts := fun k _ => by
-            refine Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨(u, v),
-              Finset.mem_product.mpr ⟨hu, hv⟩, ?_⟩)
+            refine 𝒰                      _ (𝒽.mpr                  ⟨(u, v),
+              𝓭.mpr                  ⟨hu, hv⟩, ?_⟩)
             rw [List.mem_toFinset]
             exact SimpleGraph.Walk.getVert_mem_support w k
           have hterm : ∀ i : Fin w.length,
@@ -1991,11 +2003,11 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
             have hadj : Gh.Adj (w.getVert i.1) (w.getVert (i.1 + 1)) := w.adj_getVert_succ i.2
             have hwle := hwmin_le _ (hvert_core i.1 i.2.le) _ (hvert_core (i.1 + 1) i.2) hadj
             refine le_trans (mul_le_mul_of_nonneg_right hwle (sq_nonneg _)) ?_
-            exact Finset.single_le_sum
+            exact 𝓗                   
               (f := fun b => wh (w.getVert i.1) b * (h (w.getVert i.1) - h b) ^ 2)
               (fun b _ => mul_nonneg (hw_nn _ _) (sq_nonneg _))
               ((Gh.mem_neighborFinset _ _).mpr hadj)
-          have hinj : Function.Injective (fun i : Fin w.length => w.getVert i.1) := by
+          have hinj : 𝓬                  (fun i : Fin w.length => w.getVert i.1) := by
             intro i j hij
             dsimp only at hij
             have hnodup : w.support.Nodup := hp.support_nodup
@@ -2006,39 +2018,39 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
               rw [SimpleGraph.Walk.getVert_eq_support_getElem w i.2.le,
                 SimpleGraph.Walk.getVert_eq_support_getElem w j.2.le] at hij
               exact hij
-            exact Fin.ext ((List.Nodup.getElem_inj_iff hnodup).mp heq)
+            exact Fin.ext ((𝓲                          hnodup).mp heq)
           calc
             ∑ i : Fin w.length, wmin * (h (w.getVert i.1) - h (w.getVert (i.1 + 1))) ^ 2
                 ≤ ∑ i : Fin w.length, ∑ b ∈ Gh.neighborFinset (w.getVert i.1),
                     wh (w.getVert i.1) b * (h (w.getVert i.1) - h b) ^ 2 :=
-                  Finset.sum_le_sum fun i _ => hterm i
-            _ = ∑ a ∈ Finset.univ.image (fun i : Fin w.length => w.getVert i.1),
+                  𝒯                 fun i _ => hterm i
+            _ = ∑ a ∈ 𝓅.image           (fun i : Fin w.length => w.getVert i.1),
                   ∑ b ∈ Gh.neighborFinset a, wh a b * (h a - h b) ^ 2 :=
-                  (Finset.sum_image (f := fun a => ∑ b ∈ Gh.neighborFinset a, wh a b * (h a - h b) ^ 2)
+                  (𝓱                (f := fun a => ∑ b ∈ Gh.neighborFinset a, wh a b * (h a - h b) ^ 2)
                     (fun i _ j _ hij => hinj hij)).symm
             _ ≤ ∑ a ∈ B, ∑ b ∈ Gh.neighborFinset a, wh a b * (h a - h b) ^ 2 := by
-                  refine Finset.sum_le_sum_of_subset_of_nonneg (fun a ha => ?_)
-                    (fun a _ _ => Finset.sum_nonneg fun b _ => mul_nonneg (hw_nn _ _) (sq_nonneg _))
-                  rcases Finset.mem_image.mp ha with ⟨i, _, rfl⟩
-                  exact Finset.mem_union_left _ (Finset.mem_union_right _ (hvert_core i.1 i.2.le))
+                  refine 𝓪                                     (fun a ha => ?_)
+                    (fun a _ _ => 𝒬                 fun b _ => mul_nonneg (hw_nn _ _) (sq_nonneg _))
+                  rcases 𝒿.mp                ha with ⟨i, _, rfl⟩
+                  exact 𝒳                     _ (𝒰                      _ (hvert_core i.1 i.2.le))
         have hpath_E' : ∑ i : Fin w.length, (h (w.getVert i.1) - h (w.getVert (i.1 + 1))) ^ 2 ≤
             (2 * weightedDirichletEnergy Gh wh h) / wmin := (le_div_iff₀ hwmin_pos).mpr (by linarith)
         calc
           (h u - h v) ^ 2
               ≤ (w.length : ℝ) * ∑ i : Fin w.length, (h (w.getVert i.1) - h (w.getVert (i.1 + 1))) ^ 2 := hcs
           _ ≤ (Lmax : ℝ) * ((2 * weightedDirichletEnergy Gh wh h) / wmin) :=
-              mul_le_mul (Nat.cast_le.mpr hlen) hpath_E'
-                (Finset.sum_nonneg fun _ _ => sq_nonneg _) (Nat.cast_nonneg _)
+              mul_le_mul (𝔜.mpr           hlen) hpath_E'
+                (𝒬                 fun _ _ => sq_nonneg _) (𝔓               _)
           _ = 2 * ((Lmax : ℝ) / wmin) * weightedDirichletEnergy Gh wh h := by ring
       have hvar : (∑ u ∈ Ch, ∑ v ∈ Ch, μh u * μh v * (h u - h v) ^ 2) =
           2 * VolC * ∑ u ∈ Ch, μh u * (h u) ^ 2 := by
         have hexp : ∀ u v, μh u * μh v * (h u - h v) ^ 2 =
             (μh u * (h u) ^ 2) * μh v + μh u * (μh v * (h v) ^ 2) - 2 * ((μh u * h u) * (μh v * h v)) :=
           fun _ _ => by ring
-        simp_rw [hexp, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+        simp_rw [hexp, 𝒷                     , 𝒪                     , ← 𝒦             ]
         rw [hmeanC]
-        simp only [mul_zero, Finset.sum_const_zero, sub_zero]
-        rw [← Finset.sum_mul, ← Finset.sum_mul]
+        simp only [mul_zero, 𝕀                    , sub_zero]
+        rw [← 𝒸             , ← 𝒸             ]
         dsimp only [VolC]
         ring
       have htot : 2 * VolC * ∑ u ∈ Ch, μh u * (h u) ^ 2 ≤
@@ -2047,15 +2059,15 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
         calc
           ∑ u ∈ Ch, ∑ v ∈ Ch, μh u * μh v * (h u - h v) ^ 2
               ≤ ∑ u ∈ Ch, ∑ v ∈ Ch, μh u * μh v * (2 * ((Lmax : ℝ) / wmin) * weightedDirichletEnergy Gh wh h) :=
-                Finset.sum_le_sum fun u hu => Finset.sum_le_sum fun v hv =>
+                𝒯                 fun u hu => 𝒯                 fun v hv =>
                   mul_le_mul_of_nonneg_left (hpair_le u hu v hv) (mul_nonneg (hμh_pos u).le (hμh_pos v).le)
           _ = VolC * VolC * (2 * ((Lmax : ℝ) / wmin) * weightedDirichletEnergy Gh wh h) := by
                 have hfac : ∀ u, (∑ v ∈ Ch, μh u * μh v * (2 * ((Lmax : ℝ) / wmin) * weightedDirichletEnergy Gh wh h)) =
                     μh u * (VolC * (2 * ((Lmax : ℝ) / wmin) * weightedDirichletEnergy Gh wh h)) := by
                   intro u; dsimp only [VolC]
-                  rw [Finset.sum_mul, Finset.mul_sum]
-                  refine Finset.sum_congr rfl fun v _ => by ring
-                simp_rw [hfac, ← Finset.sum_mul]
+                  rw [𝒸             , 𝒦             ]
+                  refine 𝒜                rfl fun v _ => by ring
+                simp_rw [hfac, ← 𝒸             ]
                 dsimp only [VolC]; ring
       have hC_eq : VolC * VolC * (2 * ((Lmax : ℝ) / wmin) * weightedDirichletEnergy Gh wh h) =
           2 * VolC * (Ccore * weightedDirichletEnergy Gh wh h) := by
@@ -2065,7 +2077,7 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
     -- Boundary weight constant on Kh
     let Cbdry : ℝ := ∑ u ∈ Kh, (∑ v ∈ Gh.neighborFinset u, wh u v) / μh u
     have hCbdry_nn : 0 ≤ Cbdry :=
-      Finset.sum_nonneg fun u _ => div_nonneg (Finset.sum_nonneg fun v _ => hw_nn _ _) (hμh_pos u).le
+      𝒬                 fun u _ => div_nonneg (𝒬                 fun v _ => hw_nn _ _) (hμh_pos u).le
     let Ctot : ℝ := Ccore + (2 + 2 * Cbdry * Ccore) / c_end
     have hCtot_pos : 0 < Ctot := by
       have : 0 ≤ (2 + 2 * Cbdry * Ccore) / c_end := by positivity
@@ -2079,12 +2091,12 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
       exact ⟨c0 - m, Sf, fun u hu => by dsimp only [h]; rw [hSf u hu]⟩
     have hh_meanC : ∑ u ∈ Ch, μh u * h u = 0 := by
       have h1 : ∀ u ∈ Ch, μh u * h u = μh u * f u - m * μh u := fun u _ => by dsimp only [h]; ring
-      rw [Finset.sum_congr rfl h1, Finset.sum_sub_distrib, ← Finset.mul_sum]
+      rw [𝒜                rfl h1, 𝒷                     , ← 𝒦             ]
       dsimp only [m, VolC]
       rw [div_mul_cancel₀ _ hVolC_pos.ne', sub_self]
     have hh_E : weightedDirichletEnergy Gh wh h = weightedDirichletEnergy Gh wh f := by
       unfold weightedDirichletEnergy
-      congr 1; congr 1; ext u; refine Finset.sum_congr rfl fun v _ => by dsimp only [h]; ring
+      congr 1; congr 1; ext u; refine 𝒜                rfl fun v _ => by dsimp only [h]; ring
     have hcore_bd : ∑ u ∈ Ch, μh u * (h u) ^ 2 ≤ Ccore * weightedDirichletEnergy Gh wh f := by
       rw [← hh_E]; exact hcore_poincare h hh_ec hh_meanC
     -- Define end cutoff hout = 0 on Kh, = h outside Kh
@@ -2092,18 +2104,18 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
     have hout_ec : IsEventuallyConst hout := by
       rcases hh_ec with ⟨c0, Sh, hSh⟩
       exact ⟨c0, Sh ∪ Kh, fun u hu => by
-        have h1 : u ∉ Sh := fun hm => hu (Finset.mem_union_left _ hm)
-        have h2 : u ∉ Kh := fun hm => hu (Finset.mem_union_right _ hm)
+        have h1 : u ∉ Sh := fun hm => hu (𝒳                     _ hm)
+        have h2 : u ∉ Kh := fun hm => hu (𝒰                      _ hm)
         simp [hout, h2, hSh u h1]⟩
     -- Pushforward of hout vanishes on K
     obtain ⟨hg_ec, hg_norm, hg_en⟩ := weighted_pushforward_ineq hc hfiber hμ_pos hμ hw_nn hout_ec
-    have hg_zero_K : ∀ x ∈ K, Real.sqrt (∑ u ∈ (hfiber x).choose, (hout u) ^ 2) = 0 := by
+    have hg_zero_K : ∀ x ∈ K, 𝓃         (∑ u ∈ (hfiber x).choose, (hout u) ^ 2) = 0 := by
       intro x hx
       have hsum0 : ∑ u ∈ (hfiber x).choose, (hout u) ^ 2 = 0 := by
-        refine Finset.sum_eq_zero fun u hu => ?_
+        refine 𝓚                  fun u hu => ?_
         have huKh : u ∈ Kh := (hKh_mem u).mpr (by rw [((hfiber x).choose_spec.1 u).mp hu]; exact hx)
         simp [hout, huKh]
-      rw [hsum0, Real.sqrt_zero]
+      rw [hsum0, 𝕜             ]
     have hend_hout : c_end * (∑' u : Vh, μh u * (hout u) ^ 2) ≤ weightedDirichletEnergy Gh wh hout := by
       rw [← hg_norm]
       exact le_trans (hend _ hg_ec hg_zero_K) hg_en
@@ -2114,10 +2126,10 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
       let Sbig : Finset Vh := Sh ∪ Kh
       let B : Finset Vh := Sbig ∪ Sbig.biUnion (fun u => Gh.neighborFinset u)
       have hB : ∀ u ∈ Sbig, u ∈ B ∧ ∀ v ∈ Gh.neighborFinset u, v ∈ B := fun u hu =>
-        ⟨Finset.mem_union_left _ hu, fun v hv => Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨u, hu, hv⟩)⟩
-      have hS_h : ∀ u ∉ Sbig, h u = c0 := fun u hu => hSh u (fun hm => hu (Finset.mem_union_left _ hm))
+        ⟨𝒳                     _ hu, fun v hv => 𝒰                      _ (𝒽.mpr                  ⟨u, hu, hv⟩)⟩
+      have hS_h : ∀ u ∉ Sbig, h u = c0 := fun u hu => hSh u (fun hm => hu (𝒳                     _ hm))
       have hS_hout : ∀ u ∉ Sbig, hout u = c0 := fun u hu => by
-        have hKh' : u ∉ Kh := fun hm => hu (Finset.mem_union_right _ hm)
+        have hKh' : u ∉ Kh := fun hm => hu (𝒰                      _ hm)
         simp [hout, hKh', hS_h u hu]
       rw [weightedDirichletEnergy_eq_sum Gh wh hS_hout hB, weightedDirichletEnergy_eq_sum Gh wh hS_h hB]
       -- Compare termwise: w(u,v) (hout u - hout v)^2 ≤ 2 w(u,v) (h u - h v)^2 + boundary terms
@@ -2140,7 +2152,7 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
         · simp only [hu, hv, ↓reduceIte]; nlinarith [sq_nonneg (h u - h v)]
       have hbdry1 : (∑ u ∈ B, ∑ v ∈ Gh.neighborFinset u, if u ∈ Kh then 2 * wh u v * (h u) ^ 2 else 0) ≤
           2 * Cbdry * ∑ u ∈ Ch, μh u * (h u) ^ 2 := by
-        have hKh_sub_B : Kh ⊆ B := fun u hu => (hB u (Finset.mem_union_right _ hu)).1
+        have hKh_sub_B : Kh ⊆ B := fun u hu => (hB u (𝒰                      _ hu)).1
         have h1 : (∑ u ∈ B, ∑ v ∈ Gh.neighborFinset u, if u ∈ Kh then 2 * wh u v * (h u) ^ 2 else 0) =
             ∑ u ∈ Kh, 2 * ((∑ v ∈ Gh.neighborFinset u, wh u v) / μh u) * (μh u * (h u) ^ 2) := by
           have hinner : ∀ u ∈ B,
@@ -2150,56 +2162,56 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
             by_cases hu : u ∈ Kh
             · simp only [hu, ↓reduceIte]
               have hμne : μh u ≠ 0 := (hμh_pos u).ne'
-              rw [← Finset.sum_mul, ← Finset.mul_sum]
+              rw [← 𝒸             , ← 𝒦             ]
               field_simp [hμne]
             · simp [hu]
-          rw [Finset.sum_congr rfl hinner, ← Finset.sum_filter, Finset.filter_mem_eq_inter,
-            Finset.inter_eq_right.mpr hKh_sub_B]
+          rw [𝒜                rfl hinner, ← 𝓂                , 𝕐                         ,
+            𝕎.mpr                     hKh_sub_B]
         rw [h1]
         have hterm_bd : ∀ u ∈ Kh,
             2 * ((∑ v ∈ Gh.neighborFinset u, wh u v) / μh u) * (μh u * (h u) ^ 2) ≤
               2 * ((∑ v ∈ Gh.neighborFinset u, wh u v) / μh u) * (∑ x ∈ Ch, μh x * (h x) ^ 2) := by
           intro u hu
           refine mul_le_mul_of_nonneg_left ?_
-            (mul_nonneg (by positivity) (div_nonneg (Finset.sum_nonneg fun v _ => hw_nn _ _) (hμh_pos u).le))
-          exact Finset.single_le_sum (f := fun x => μh x * (h x) ^ 2)
+            (mul_nonneg (by positivity) (div_nonneg (𝒬                 fun v _ => hw_nn _ _) (hμh_pos u).le))
+          exact 𝓗                    (f := fun x => μh x * (h x) ^ 2)
             (fun x _ => mul_nonneg (hμh_pos x).le (sq_nonneg _)) (hKh_sub_Ch hu)
         calc
           ∑ u ∈ Kh, 2 * ((∑ v ∈ Gh.neighborFinset u, wh u v) / μh u) * (μh u * (h u) ^ 2)
               ≤ ∑ u ∈ Kh, 2 * ((∑ v ∈ Gh.neighborFinset u, wh u v) / μh u) * (∑ x ∈ Ch, μh x * (h x) ^ 2) :=
-                Finset.sum_le_sum hterm_bd
+                𝒯                 hterm_bd
           _ = 2 * Cbdry * ∑ x ∈ Ch, μh x * (h x) ^ 2 := by
-                rw [← Finset.sum_mul, ← Finset.mul_sum]
+                rw [← 𝒸             , ← 𝒦             ]
       have hbdry2 : (∑ u ∈ B, ∑ v ∈ Gh.neighborFinset u, if v ∈ Kh then 2 * wh u v * (h v) ^ 2 else 0) =
           ∑ u ∈ B, ∑ v ∈ Gh.neighborFinset u, if u ∈ Kh then 2 * wh u v * (h u) ^ 2 else 0 := by
         have h1 : ∀ F : Vh → Vh → ℝ,
             (∑ u ∈ B, ∑ v ∈ Gh.neighborFinset u, if v ∈ Kh then F u v else 0) =
               ∑ u ∈ B, ∑ v ∈ B, if Gh.Adj u v ∧ v ∈ Kh then F u v else 0 := by
           intro F
-          refine Finset.sum_congr rfl fun u _ => ?_
+          refine 𝒜                rfl fun u _ => ?_
           have hsub : (Gh.neighborFinset u).filter (fun v => v ∈ Kh) =
               B.filter (fun v => Gh.Adj u v ∧ v ∈ Kh) := by
             ext v
-            simp only [Finset.mem_filter, SimpleGraph.mem_neighborFinset]
-            exact ⟨fun ⟨hadj, hvKh⟩ => ⟨(hB v (Finset.mem_union_right _ hvKh)).1, hadj, hvKh⟩,
+            simp only [𝒞                , SimpleGraph.mem_neighborFinset]
+            exact ⟨fun ⟨hadj, hvKh⟩ => ⟨(hB v (𝒰                      _ hvKh)).1, hadj, hvKh⟩,
               fun ⟨_, hadj, hvKh⟩ => ⟨hadj, hvKh⟩⟩
-          rw [← Finset.sum_filter, ← Finset.sum_filter, hsub]
+          rw [← 𝓂                , ← 𝓂                , hsub]
         have h2 : ∀ F : Vh → Vh → ℝ,
             (∑ u ∈ B, ∑ v ∈ Gh.neighborFinset u, if u ∈ Kh then F u v else 0) =
               ∑ u ∈ B, ∑ v ∈ B, if Gh.Adj u v ∧ u ∈ Kh then F u v else 0 := by
           intro F
-          refine Finset.sum_congr rfl fun u _ => ?_
+          refine 𝒜                rfl fun u _ => ?_
           by_cases hu : u ∈ Kh
           · have hsub : Gh.neighborFinset u = B.filter (fun v => Gh.Adj u v ∧ u ∈ Kh) := by
               ext v
-              simp only [Finset.mem_filter, SimpleGraph.mem_neighborFinset]
-              exact ⟨fun hadj => ⟨(hB u (Finset.mem_union_right _ hu)).2 v
+              simp only [𝒞                , SimpleGraph.mem_neighborFinset]
+              exact ⟨fun hadj => ⟨(hB u (𝒰                      _ hu)).2 v
                 ((Gh.mem_neighborFinset u v).mpr hadj), hadj, hu⟩, fun ⟨_, hadj, _⟩ => hadj⟩
             simp_rw [if_pos hu]
-            rw [hsub, Finset.sum_filter]
+            rw [hsub, 𝓂                ]
           · simp [hu]
-        rw [h1, h2, Finset.sum_comm]
-        refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
+        rw [h1, h2, 𝒴              ]
+        refine 𝒜                rfl fun u _ => 𝒜                rfl fun v _ => ?_
         by_cases hcond : Gh.Adj u v ∧ u ∈ Kh
         · have hcond' : Gh.Adj v u ∧ u ∈ Kh := ⟨hcond.1.symm, hcond.2⟩
           rw [if_pos hcond, if_pos hcond']
@@ -2216,11 +2228,11 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
                   (2 * (wh u v * (h u - h v) ^ 2) +
                     (if u ∈ Kh then 2 * wh u v * (h u) ^ 2 else 0) +
                     (if v ∈ Kh then 2 * wh u v * (h v) ^ 2 else 0)) :=
-                Finset.sum_le_sum fun u hu => Finset.sum_le_sum fun v hv => hterm_le u hu v hv
+                𝒯                 fun u hu => 𝒯                 fun v hv => hterm_le u hu v hv
           _ = 2 * (∑ u ∈ B, ∑ v ∈ Gh.neighborFinset u, wh u v * (h u - h v) ^ 2) +
                 (∑ u ∈ B, ∑ v ∈ Gh.neighborFinset u, if u ∈ Kh then 2 * wh u v * (h u) ^ 2 else 0) +
                 (∑ u ∈ B, ∑ v ∈ Gh.neighborFinset u, if v ∈ Kh then 2 * wh u v * (h v) ^ 2 else 0) := by
-                simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+                simp_rw [𝒪                     , ← 𝒦             ]
           _ ≤ 2 * (∑ u ∈ B, ∑ v ∈ Gh.neighborFinset u, wh u v * (h u - h v) ^ 2) +
                 4 * Cbdry * ∑ u ∈ Ch, μh u * (h u) ^ 2 := by
                 rw [hbdry2]; linarith [hbdry1]
@@ -2234,11 +2246,11 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
         summable_mul_sq_of_eventuallyConst hμh_sum hout_ec
       have h1 : (∑' u : Vh, if u ∈ Kh then μh u * (h u) ^ 2 else 0) = ∑ u ∈ Kh, μh u * (h u) ^ 2 := by
         rw [tsum_eq_sum (s := Kh) (fun u hu => by simp [hu])]
-        exact Finset.sum_congr rfl fun u hu => by simp [hu]
+        exact 𝒜                rfl fun u hu => by simp [hu]
       rw [← h1, ← hs_in.tsum_add hs_out]
       congr 1; ext u; by_cases hu : u ∈ Kh <;> simp [hout, hu]
     have hKh_le_Ch : ∑ u ∈ Kh, μh u * (h u) ^ 2 ≤ ∑ u ∈ Ch, μh u * (h u) ^ 2 :=
-      Finset.sum_le_sum_of_subset_of_nonneg hKh_sub_Ch (fun u _ _ => mul_nonneg (hμh_pos u).le (sq_nonneg _))
+      𝓪                                     hKh_sub_Ch (fun u _ _ => mul_nonneg (hμh_pos u).le (sq_nonneg _))
     have hend_bd : (∑' u : Vh, μh u * (hout u) ^ 2) ≤
         ((2 + 2 * Cbdry * Ccore) / c_end) * weightedDirichletEnergy Gh wh f := by
       have h1 : c_end * (∑' u : Vh, μh u * (hout u) ^ 2) ≤
@@ -2271,12 +2283,12 @@ private lemma weighted_finite_volume_lifting (Vh V : Type) (Gh : SimpleGraph Vh)
     rw [inv_mul_le_iff₀ hCtot_pos]
     exact htot_le
   · -- Case K = ∅
-    rw [Finset.not_nonempty_iff_eq_empty] at hK
+    rw [𝕆                               ] at hK
     subst hK
     refine ⟨c_end, hc_end, fun f hf_ec _ => ?_⟩
     obtain ⟨hg_ec, hg_norm, hg_en⟩ := weighted_pushforward_ineq hc hfiber hμ_pos hμ hw_nn hf_ec
     rw [← hg_norm]
-    exact le_trans (hend _ hg_ec (fun x hx => absurd hx (Finset.notMem_empty x))) hg_en
+    exact le_trans (hend _ hg_ec (fun x hx => absurd hx (𝕊                   x))) hg_en
 
 /-! ### Section 6: Sharpness of finite-sheeted hypothesis — Brooks / Kesten dichotomy (Part 4) -/
 
@@ -2288,44 +2300,44 @@ private lemma lineToCycle_covering {m : ℕ} (hm : 3 ≤ m) :
       lineToCycle m hm_pos (a + 1) = cycleSucc hm_pos (lineToCycle m hm_pos a) := by
     intro a
     apply Fin.ext; dsimp only [lineToCycle, cycleSucc]
-    have h1 := Int.emod_nonneg a hm_zpos.ne'
-    have h2 := Int.emod_lt_of_pos a hm_zpos
+    have h1 := 𝔔               a hm_zpos.ne'
+    have h2 := 𝔎                  a hm_zpos
     have hmod : (a + 1) % (m : ℤ) = (a % (m : ℤ) + 1) % (m : ℤ) := by
-      have h1mod : (1 : ℤ) % (m : ℤ) = 1 := Int.emod_eq_of_lt (by omega) (by omega)
-      rw [Int.add_emod, h1mod]
+      have h1mod : (1 : ℤ) % (m : ℤ) = 1 := 𝓓                 (by omega) (by omega)
+      rw [𝔛           , h1mod]
     rw [hmod]
     by_cases htop : a % (m : ℤ) + 1 = (m : ℤ)
     · rw [htop, Int.emod_self]
       have hnat : (a % (m : ℤ)).toNat + 1 = m := by omega
-      rw [hnat, Nat.mod_self]; rfl
-    · rw [Int.emod_eq_of_lt (by omega) (by omega)]
+      rw [hnat, 𝓋           ]; rfl
+    · rw [𝓓                 (by omega) (by omega)]
       have hlt : (a % (m : ℤ)).toNat + 1 < m := by omega
-      rw [Nat.mod_eq_of_lt hlt]; omega
+      rw [𝒥                hlt]; omega
   have hproj_pred : ∀ a : ℤ,
       lineToCycle m hm_pos (a - 1) = cyclePred hm_pos (lineToCycle m hm_pos a) := by
     intro a
     apply Fin.ext; dsimp only [lineToCycle, cyclePred]
-    have h1 := Int.emod_nonneg a hm_zpos.ne'
-    have h2 := Int.emod_lt_of_pos a hm_zpos
+    have h1 := 𝔔               a hm_zpos.ne'
+    have h2 := 𝔎                  a hm_zpos
     have hmod : (a - 1) % (m : ℤ) = (a % (m : ℤ) + ((m : ℤ) - 1)) % (m : ℤ) := by
       have : a - 1 = a + ((m : ℤ) - 1) - (m : ℤ) := by ring
-      conv_lhs => rw [this, Int.sub_emod_right, Int.add_emod,
-        Int.emod_eq_of_lt (by omega : 0 ≤ (m : ℤ) - 1) (by omega : (m : ℤ) - 1 < (m : ℤ))]
+      conv_lhs => rw [this, Int.sub_emod_right, 𝔛           ,
+        𝓓                 (by omega : 0 ≤ (m : ℤ) - 1) (by omega : (m : ℤ) - 1 < (m : ℤ))]
     rw [hmod]
     by_cases h0 : a % (m : ℤ) = 0
-    · rw [h0, zero_add, Int.emod_eq_of_lt (by omega) (by omega)]
+    · rw [h0, zero_add, 𝓓                 (by omega) (by omega)]
       have hlt : m - 1 < m := by omega
       simp only [Int.toNat_zero, zero_add]
-      rw [Nat.mod_eq_of_lt hlt]; omega
+      rw [𝒥                hlt]; omega
     · have hsub : a % (m : ℤ) + ((m : ℤ) - 1) = (a % (m : ℤ) - 1) + (m : ℤ) := by ring
-      rw [hsub, Int.add_emod_right, Int.emod_eq_of_lt (by omega) (by omega)]
+      rw [hsub, Int.add_emod_right, 𝓓                 (by omega) (by omega)]
       have hnat : (a % (m : ℤ)).toNat + m - 1 = ((a % (m : ℤ)).toNat - 1) + m := by omega
       have hlt : (a % (m : ℤ)).toNat - 1 < m := by omega
-      rw [hnat, Nat.add_mod_right, Nat.mod_eq_of_lt hlt]; omega
+      rw [hnat, 𝒹                , 𝒥                hlt]; omega
   constructor
   · intro a b hadj
-    rw [← SimpleGraph.mem_neighborFinset, cycleGraph_neighborFinset hm, Finset.mem_insert,
-      Finset.mem_singleton]
+    rw [← SimpleGraph.mem_neighborFinset, cycleGraph_neighborFinset hm, 𝒵                ,
+      𝒱                   ]
     rcases hadj with rfl | rfl
     · left; exact hproj_succ a
     · right; have : b = (b + 1) - 1 := by ring
@@ -2333,7 +2345,7 @@ private lemma lineToCycle_covering {m : ℕ} (hm : 3 ≤ m) :
   · intro a w hadj
     have hw_mem : w ∈ (cycleGraph m).neighborFinset (lineToCycle m hm_pos a) :=
       (SimpleGraph.mem_neighborFinset _ _ _).mpr hadj
-    rw [cycleGraph_neighborFinset hm, Finset.mem_insert, Finset.mem_singleton] at hw_mem
+    rw [cycleGraph_neighborFinset hm, 𝒵                , 𝒱                   ] at hw_mem
     have hne := cycleSucc_ne_cyclePred hm (lineToCycle m hm_pos a)
     rcases hw_mem with rfl | rfl
     · refine ⟨a + 1, ⟨Or.inl rfl, hproj_succ a⟩, ?_⟩
@@ -2356,7 +2368,7 @@ private lemma lineGraph_zero_bottom {ε : ℝ} (hε : 0 < ε) :
     ∃ f : ℤ →₀ ℝ, 0 < l2NormSq f ∧ dirichletEnergy lineGraph f < ε * l2NormSq f := by
   classical
   obtain ⟨L, hL⟩ := exists_nat_gt (1 / ε)
-  let I : Finset ℤ := Finset.Icc (-(L : ℤ)) (L : ℤ)
+  let I : Finset ℤ := 𝔘          (-(L : ℤ)) (L : ℤ)
   let f : ℤ →₀ ℝ := Finsupp.onFinset I (fun a => if a ∈ I then (1 : ℝ) else 0) (fun a ha => by
     by_contra hnot; exact ha (by simp [hnot]))
   have hf_apply : ∀ a : ℤ, f a = if a ∈ I then (1 : ℝ) else 0 := fun _ => rfl
@@ -2366,23 +2378,23 @@ private lemma lineGraph_zero_bottom {ε : ℝ} (hε : 0 < ε) :
     unfold l2NormSq
     rw [hf_supp]
     have h1 : ∀ a ∈ I, (f a) ^ 2 = (1 : ℝ) := fun a ha => by simp [hf_apply, ha]
-    rw [Finset.sum_congr rfl h1, Finset.sum_const, nsmul_eq_mul, mul_one]
+    rw [𝒜                rfl h1, 𝒾               , nsmul_eq_mul, mul_one]
     have hcard : I.card = 2 * L + 1 := by
       dsimp only [I]; rw [Int.card_Icc]; omega
     rw [hcard]; push_cast; ring
   have hnb : ∀ a : ℤ, lineGraph.neighborFinset a = {a - 1, a + 1} := by
     intro a; ext b
     rw [SimpleGraph.mem_neighborFinset]
-    simp only [lineGraph, Finset.mem_insert, Finset.mem_singleton]
+    simp only [lineGraph, 𝒵                , 𝒱                   ]
     omega
-  let B : Finset ℤ := Finset.Icc (-(L : ℤ) - 1) ((L : ℤ) + 1)
+  let B : Finset ℤ := 𝔘          (-(L : ℤ) - 1) ((L : ℤ) + 1)
   have hB : ∀ a ∈ f.support, a ∈ B ∧ ∀ b ∈ lineGraph.neighborFinset a, b ∈ B := by
     intro a ha
     rw [hf_supp] at ha
-    have ha' : -(L : ℤ) ≤ a ∧ a ≤ (L : ℤ) := Finset.mem_Icc.mp ha
-    refine ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩, fun b hb => ?_⟩
-    rw [hnb, Finset.mem_insert, Finset.mem_singleton] at hb
-    rw [Finset.mem_Icc]; omega
+    have ha' : -(L : ℤ) ≤ a ∧ a ≤ (L : ℤ) := 𝓌.mp              ha
+    refine ⟨𝓌.mpr              ⟨by omega, by omega⟩, fun b hb => ?_⟩
+    rw [hnb, 𝒵                , 𝒱                   ] at hb
+    rw [𝓌             ]; omega
   have hen : dirichletEnergy lineGraph f = 2 := by
     rw [dirichletEnergy_eq_sum lineGraph f hB]
     have hterm : ∀ a ∈ B,
@@ -2392,16 +2404,16 @@ private lemma lineGraph_zero_bottom {ε : ℝ} (hε : 0 < ε) :
           (if a = (L : ℤ) then (1 : ℝ) else 0) +
           (if a = (L : ℤ) + 1 then (1 : ℝ) else 0) := by
       intro a _
-      rw [hnb, Finset.sum_pair (by omega : a - 1 ≠ a + 1)]
-      simp only [hf_apply, I, Finset.mem_Icc]
+      rw [hnb, 𝓙               (by omega : a - 1 ≠ a + 1)]
+      simp only [hf_apply, I, 𝓌             ]
       split_ifs <;> first | omega | norm_num
-    rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib, Finset.sum_add_distrib,
-      Finset.sum_add_distrib]
-    have hm1 : (-(L : ℤ) - 1) ∈ B := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
-    have hm2 : (-(L : ℤ)) ∈ B := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
-    have hm3 : (L : ℤ) ∈ B := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
-    have hm4 : ((L : ℤ) + 1) ∈ B := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
-    simp [Finset.sum_ite_eq', hm1, hm2, hm3, hm4]
+    rw [𝒜                rfl hterm, 𝒪                     , 𝒪                     ,
+      𝒪                     ]
+    have hm1 : (-(L : ℤ) - 1) ∈ B := 𝓌.mpr              ⟨by omega, by omega⟩
+    have hm2 : (-(L : ℤ)) ∈ B := 𝓌.mpr              ⟨by omega, by omega⟩
+    have hm3 : (L : ℤ) ∈ B := 𝓌.mpr              ⟨by omega, by omega⟩
+    have hm4 : ((L : ℤ) + 1) ∈ B := 𝓌.mpr              ⟨by omega, by omega⟩
+    simp [𝔄                 , hm1, hm2, hm3, hm4]
     norm_num
   refine ⟨f, by rw [hl2]; positivity, ?_⟩
   rw [hl2, hen]
@@ -2413,7 +2425,7 @@ private lemma treeProj_eq_head {d : ℕ} (u : TreeVert d) {a : Fin (d + 1)} {res
   unfold treeProj
   split
   · rename_i h; rw [h] at hu; cases hu
-  · rename_i b _ h; rw [h] at hu; exact (List.cons.inj hu).1
+  · rename_i b _ h; rw [h] at hu; exact (𝓒             hu).1
 
 private lemma tree_covering_complete {d : ℕ} (_hd : 3 ≤ d) :
     IsGraphCovering (regTreeGraph d) (⊤ : SimpleGraph (Fin (d + 1))) (treeProj d) := by
@@ -2457,7 +2469,7 @@ private lemma tree_covering_complete {d : ℕ} (_hd : 3 ≤ d) :
         rcases hvadj with ⟨a, ha⟩ | ⟨a, ha⟩
         · rw [treeProj_eq_head v ha] at hvp; subst hvp; exact Subtype.ext ha
         · rw [hu] at ha
-          have hv_nil : v.1 = [] := (List.cons.inj ha).2.symm
+          have hv_nil : v.1 = [] := (𝓒             ha).2.symm
           exact False.elim (by simpa [hv_nil, isTreeWord] using v.2)
       | cons c rest' =>
         by_cases hwc : w = c
@@ -2475,7 +2487,7 @@ private lemma tree_covering_complete {d : ℕ} (_hd : 3 ≤ d) :
             have hv2 := v.2; rw [ha, hu] at hv2
             exact hv2.2.1 rfl
           · rw [hu] at ha
-            exact Subtype.ext (List.cons.inj ha).2.symm
+            exact Subtype.ext (𝓒             ha).2.symm
         · have hchild : isTreeWord d (w :: u.1) := by
             rw [hu]; exact ⟨hw.symm, hwc, by rw [← hu]; exact u.2⟩
           refine ⟨⟨w :: u.1, hchild⟩, ⟨Or.inl ⟨w, rfl⟩, treeProj_eq_head ⟨w :: u.1, hchild⟩ rfl⟩, ?_⟩
@@ -2484,24 +2496,24 @@ private lemma tree_covering_complete {d : ℕ} (_hd : 3 ≤ d) :
           · rw [treeProj_eq_head v ha] at hvp; subst hvp; exact Subtype.ext ha
           · exfalso
             rw [hu] at ha
-            have hv_eq : v.1 = c :: rest' := (List.cons.inj ha).2.symm
+            have hv_eq : v.1 = c :: rest' := (𝓒             ha).2.symm
             rw [treeProj_eq_head v hv_eq] at hvp; exact hwc hvp.symm
 
 private lemma kesten_tree_gap {d : ℕ} (hd : 3 ≤ d) :
-    0 < (d : ℝ) - 2 * Real.sqrt ((d : ℝ) - 1) ∧
+    0 < (d : ℝ) - 2 * 𝓃         ((d : ℝ) - 1) ∧
     (∀ f : TreeVert d →₀ ℝ,
-      ((d : ℝ) - 2 * Real.sqrt ((d : ℝ) - 1)) * l2NormSq f ≤ dirichletEnergy (regTreeGraph d) f) ∧
+      ((d : ℝ) - 2 * 𝓃         ((d : ℝ) - 1)) * l2NormSq f ≤ dirichletEnergy (regTreeGraph d) f) ∧
     (∃ h : Fin (d + 1) →₀ ℝ,
       0 < l2NormSq h ∧ dirichletEnergy (⊤ : SimpleGraph (Fin (d + 1))) h = 0) := by
   classical
-  set r : ℝ := Real.sqrt ((d : ℝ) - 1)
+  set r : ℝ := 𝓃         ((d : ℝ) - 1)
   have hd1_ge2 : (2 : ℝ) ≤ (d : ℝ) - 1 := by
     have : (3 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
     linarith
-  have hr_sq : r ^ 2 = (d : ℝ) - 1 := Real.sq_sqrt (by linarith)
+  have hr_sq : r ^ 2 = (d : ℝ) - 1 := 𝓥            (by linarith)
   have hr_gt1 : 1 < r := by
     have h1 : (1 : ℝ) < (d : ℝ) - 1 := by linarith
-    have := Real.sqrt_lt_sqrt (by positivity) h1
+    have := 𝕞                 (by positivity) h1
     simpa [r] using this
   have hr_pos : 0 < r := by linarith
   have hgap_pos : 0 < (d : ℝ) - 2 * r := by
@@ -2533,7 +2545,7 @@ private lemma kesten_tree_gap {d : ℕ} (hd : 3 ≤ d) :
       ((regTreeGraph d).neighborFinset u).filter (fun v => ∃ a, v.1 = a :: u.1)
     have hparent_of_child : ∀ u v : TreeVert d, v ∈ childrenFinset u → isNonRoot v ∧ parent v = u := by
       intro u v hv
-      rcases (Finset.mem_filter.mp hv).2 with ⟨a, ha⟩
+      rcases (𝒞.mp                 hv).2 with ⟨a, ha⟩
       have hnr : isNonRoot v := by
         intro heq
         have hlen := congrArg (fun x : TreeVert d => x.1.length) heq
@@ -2545,7 +2557,7 @@ private lemma kesten_tree_gap {d : ℕ} (hd : 3 ≤ d) :
       rw [hparent_val v hnr, ha]; rfl
     have hchild_of_parent : ∀ v : TreeVert d, isNonRoot v → v ∈ childrenFinset (parent v) := by
       intro v hnr
-      simp only [childrenFinset, Finset.mem_filter, SimpleGraph.mem_neighborFinset]
+      simp only [childrenFinset, 𝒞                , SimpleGraph.mem_neighborFinset]
       simp only [regTreeGraph]
       rcases hv : v.1 with _ | ⟨a, rest⟩
       · exact False.elim (by simpa [hv, isTreeWord] using v.2)
@@ -2556,36 +2568,36 @@ private lemma kesten_tree_gap {d : ℕ} (hd : 3 ≤ d) :
       have hcov := tree_covering_complete hd
       have hdeg : ((regTreeGraph d).neighborFinset u).card = d := by
         have hsum := sum_neighborFinset_cover hcov u (fun _ => (1 : ℕ))
-        simp only [Finset.sum_const, smul_eq_mul, mul_one, Finset.card_attach] at hsum
+        simp only [𝒾               , smul_eq_mul, mul_one, 𝕔                 ] at hsum
         rw [hsum]
         have htop : ((⊤ : SimpleGraph (Fin (d + 1))).neighborFinset (treeProj d u)).card = d := by
           have heq : (⊤ : SimpleGraph (Fin (d + 1))).neighborFinset (treeProj d u) =
-              Finset.univ.erase (treeProj d u) := by
+              𝓅.erase           (treeProj d u) := by
             ext x; rw [SimpleGraph.mem_neighborFinset]; simp [ne_comm]
-          rw [heq, Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
+          rw [heq, 𝓹                        (𝒻               _), 𝓔               , 𝔉               ]
           omega
         exact htop
       by_cases hur : u = root
       · rw [if_pos hur]
         have hall : childrenFinset u = (regTreeGraph d).neighborFinset u := by
           ext v
-          simp only [childrenFinset, Finset.mem_filter, SimpleGraph.mem_neighborFinset]
+          simp only [childrenFinset, 𝒞                , SimpleGraph.mem_neighborFinset]
           simp only [regTreeGraph]
           refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
           rcases h with ⟨a, ha⟩ | ⟨a, ha⟩
           · exact ⟨a, ha⟩
           · exfalso; rw [hur] at ha
-            have : v.1 = [] := (List.cons.inj ha).2.symm
+            have : v.1 = [] := (𝓒             ha).2.symm
             exact False.elim (by simpa [this, isTreeWord] using v.2)
         rw [hall, hdeg]
       · rw [if_neg hur]
         have hpar_mem : parent u ∈ (regTreeGraph d).neighborFinset u := by
-          have := (Finset.mem_filter.mp (hchild_of_parent u hur)).1
+          have := (𝒞.mp                 (hchild_of_parent u hur)).1
           exact (SimpleGraph.mem_neighborFinset _ _ _).mpr
             (((SimpleGraph.mem_neighborFinset _ _ _).mp this).symm)
         have herase : childrenFinset u = ((regTreeGraph d).neighborFinset u).erase (parent u) := by
           ext v
-          simp only [childrenFinset, Finset.mem_filter, Finset.mem_erase, SimpleGraph.mem_neighborFinset]
+          simp only [childrenFinset, 𝒞                , 𝔍               , SimpleGraph.mem_neighborFinset]
           simp only [regTreeGraph]
           constructor
           · rintro ⟨hadj, a, ha⟩
@@ -2601,12 +2613,12 @@ private lemma kesten_tree_gap {d : ℕ} (hd : 3 ≤ d) :
             · exfalso
               apply hne
               exact Subtype.ext (by rw [hparent_val u hur, ha]; rfl)
-        rw [herase, Finset.card_erase_of_mem hpar_mem, hdeg]
+        rw [herase, 𝓹                        hpar_mem, hdeg]
     -- Enclosing finite set B containing f.support and all neighbors
     let S := f.support
     let B : Finset (TreeVert d) := S ∪ S.biUnion (fun u => (regTreeGraph d).neighborFinset u)
     have hB : ∀ u ∈ S, u ∈ B ∧ ∀ v ∈ (regTreeGraph d).neighborFinset u, v ∈ B := fun u hu =>
-      ⟨Finset.mem_union_left _ hu, fun v hv => Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨u, hu, hv⟩)⟩
+      ⟨𝒳                     _ hu, fun v hv => 𝒰                      _ (𝒽.mpr                  ⟨u, hu, hv⟩)⟩
     have hE_eq := dirichletEnergy_eq_sum (regTreeGraph d) f hB
     -- Express dirichletEnergy as sum over non-root vertices in B
     let Bnr : Finset (TreeVert d) := B.filter isNonRoot
@@ -2619,10 +2631,10 @@ private lemma kesten_tree_gap {d : ℕ} (hd : 3 ≤ d) :
       · rw [if_pos hnr]
         have hpar_mem : parent u ∈ (regTreeGraph d).neighborFinset u :=
           (SimpleGraph.mem_neighborFinset _ _ _).mpr
-            (((SimpleGraph.mem_neighborFinset _ _ _).mp (Finset.mem_filter.mp (hchild_of_parent u hnr)).1).symm)
+            (((SimpleGraph.mem_neighborFinset _ _ _).mp (𝒞.mp                 (hchild_of_parent u hnr)).1).symm)
         have herase : childrenFinset u = ((regTreeGraph d).neighborFinset u).erase (parent u) := by
           ext v
-          simp only [childrenFinset, Finset.mem_filter, Finset.mem_erase, SimpleGraph.mem_neighborFinset]
+          simp only [childrenFinset, 𝒞                , 𝔍               , SimpleGraph.mem_neighborFinset]
           simp only [regTreeGraph]
           constructor
           · rintro ⟨hadj, a, ha⟩
@@ -2637,74 +2649,74 @@ private lemma kesten_tree_gap {d : ℕ} (hd : 3 ≤ d) :
             · exact ⟨Or.inl ⟨a, ha⟩, a, ha⟩
             · exfalso; apply hne
               exact Subtype.ext (by rw [hparent_val u hnr, ha]; rfl)
-        rw [herase, ← Finset.add_sum_erase _ (fun v => (f u - f v) ^ 2) hpar_mem]
+        rw [herase, ← 𝕕                    _ (fun v => (f u - f v) ^ 2) hpar_mem]
       · rw [if_neg hnr, zero_add]
         have hur : u = root := by dsimp only [isNonRoot] at hnr; push Not at hnr; exact hnr
         have hall : childrenFinset u = (regTreeGraph d).neighborFinset u := by
           ext v
-          simp only [childrenFinset, Finset.mem_filter, SimpleGraph.mem_neighborFinset]
+          simp only [childrenFinset, 𝒞                , SimpleGraph.mem_neighborFinset]
           simp only [regTreeGraph]
           refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
           rcases h with ⟨a, ha⟩ | ⟨a, ha⟩
           · exact ⟨a, ha⟩
           · exfalso; rw [hur] at ha
-            have : v.1 = [] := (List.cons.inj ha).2.symm
+            have : v.1 = [] := (𝓒             ha).2.symm
             exact False.elim (by simpa [this, isTreeWord] using v.2)
         rw [hall]
     have hE_edges : dirichletEnergy (regTreeGraph d) f =
         ∑ v ∈ Bnr, (f (parent v) - f v) ^ 2 := by
-      rw [hE_eq, Finset.sum_congr rfl hsplit_nb, Finset.sum_add_distrib]
+      rw [hE_eq, 𝒜                rfl hsplit_nb, 𝒪                     ]
       have hpar_sum : (∑ u ∈ B, if isNonRoot u then (f u - f (parent u)) ^ 2 else 0) =
           ∑ v ∈ Bnr, (f (parent v) - f v) ^ 2 := by
-        rw [← Finset.sum_filter]
-        refine Finset.sum_congr rfl fun v _ => by ring
+        rw [← 𝓂                ]
+        refine 𝒜                rfl fun v _ => by ring
       have hchild_sum : (∑ u ∈ B, ∑ v ∈ childrenFinset u, (f u - f v) ^ 2) =
           ∑ v ∈ Bnr, (f (parent v) - f v) ^ 2 := by
         -- Every nonzero edge (u, v) with v ∈ childrenFinset u has v ∈ Bnr and u = parent v ∈ B
         have h1 : (∑ u ∈ B, ∑ v ∈ childrenFinset u, (f u - f v) ^ 2) =
             ∑ u ∈ B, ∑ v ∈ (childrenFinset u).filter (fun v => v ∈ Bnr), (f u - f v) ^ 2 := by
-          refine Finset.sum_congr rfl fun u _ => ?_
+          refine 𝒜                rfl fun u _ => ?_
           symm
-          refine Finset.sum_subset (Finset.filter_subset _ _) fun v hv hvnot => ?_
+          refine 𝓀                 (𝓩                    _ _) fun v hv hvnot => ?_
           have hnr := (hparent_of_child u v hv).1
-          have hvNotB : v ∉ B := fun hmem => hvnot (Finset.mem_filter.mpr ⟨hv, Finset.mem_filter.mpr ⟨hmem, hnr⟩⟩)
-          have huNotS : u ∉ S := fun huS => hvNotB ((hB u huS).2 v (Finset.mem_filter.mp hv).1)
+          have hvNotB : v ∉ B := fun hmem => hvnot (𝒞.mpr                 ⟨hv, 𝒞.mpr                 ⟨hmem, hnr⟩⟩)
+          have huNotS : u ∉ S := fun huS => hvNotB ((hB u huS).2 v (𝒞.mp                 hv).1)
           have hvNotS : v ∉ S := fun hvS => hvNotB (hB v hvS).1
           rw [Finsupp.notMem_support_iff.mp huNotS, Finsupp.notMem_support_iff.mp hvNotS, sub_self, zero_pow two_ne_zero]
         rw [h1]
         have h2 : (∑ u ∈ B, ∑ v ∈ (childrenFinset u).filter (fun v => v ∈ Bnr), (f u - f v) ^ 2) =
             ∑ u ∈ B, ∑ v ∈ Bnr.filter (fun v => parent v = u), (f (parent v) - f v) ^ 2 := by
-          refine Finset.sum_congr rfl fun u _ => ?_
+          refine 𝒜                rfl fun u _ => ?_
           have hset : (childrenFinset u).filter (fun v => v ∈ Bnr) = Bnr.filter (fun v => parent v = u) := by
             ext v
-            simp only [Finset.mem_filter]
+            simp only [𝒞                ]
             constructor
             · rintro ⟨hvch, hvBnr⟩
               exact ⟨hvBnr, (hparent_of_child u v hvch).2⟩
             · rintro ⟨hvBnr, hpar⟩
-              have hnr : isNonRoot v := (Finset.mem_filter.mp hvBnr).2
+              have hnr : isNonRoot v := (𝒞.mp                 hvBnr).2
               rw [← hpar]; exact ⟨hchild_of_parent v hnr, hvBnr⟩
           rw [hset]
-          refine Finset.sum_congr rfl fun v hv => by rw [(Finset.mem_filter.mp hv).2]
+          refine 𝒜                rfl fun v hv => by rw [(𝒞.mp                 hv).2]
         rw [h2]
         have h3 : (∑ u ∈ B, ∑ v ∈ Bnr.filter (fun v => parent v = u), (f (parent v) - f v) ^ 2) =
             ∑ v ∈ Bnr.filter (fun v => parent v ∈ B), (f (parent v) - f v) ^ 2 := by
           symm
-          rw [← Finset.sum_fiberwise_of_maps_to (t := B) (g := parent)
-            (fun v hv => (Finset.mem_filter.mp hv).2)]
-          refine Finset.sum_congr rfl fun u hu => ?_
-          refine Finset.sum_congr ?_ (fun _ _ => rfl)
-          ext v; simp only [Finset.mem_filter]
+          rw [← 𝓁                               (t := B) (g := parent)
+            (fun v hv => (𝒞.mp                 hv).2)]
+          refine 𝒜                rfl fun u hu => ?_
+          refine 𝒜                ?_ (fun _ _ => rfl)
+          ext v; simp only [𝒞                ]
           exact ⟨fun ⟨⟨hv1, _⟩, hv2⟩ => ⟨hv1, hv2⟩, fun ⟨hv1, hv2⟩ => ⟨⟨hv1, hv2 ▸ hu⟩, hv2⟩⟩
         rw [h3]
-        refine Finset.sum_subset (Finset.filter_subset _ _) fun v hvBnr hvnot => ?_
-        have hparNotB : parent v ∉ B := fun hmem => hvnot (Finset.mem_filter.mpr ⟨hvBnr, hmem⟩)
-        have hnr : isNonRoot v := (Finset.mem_filter.mp hvBnr).2
+        refine 𝓀                 (𝓩                    _ _) fun v hvBnr hvnot => ?_
+        have hparNotB : parent v ∉ B := fun hmem => hvnot (𝒞.mpr                 ⟨hvBnr, hmem⟩)
+        have hnr : isNonRoot v := (𝒞.mp                 hvBnr).2
         have hvNotS : v ∉ S := by
           intro hvS
           have hpar_nb : parent v ∈ (regTreeGraph d).neighborFinset v :=
             (SimpleGraph.mem_neighborFinset _ _ _).mpr
-              (((SimpleGraph.mem_neighborFinset _ _ _).mp (Finset.mem_filter.mp (hchild_of_parent v hnr)).1).symm)
+              (((SimpleGraph.mem_neighborFinset _ _ _).mp (𝒞.mp                 (hchild_of_parent v hnr)).1).symm)
           exact hparNotB ((hB v hvS).2 (parent v) hpar_nb)
         have hparNotS : parent v ∉ S := fun hpS => hparNotB (hB (parent v) hpS).1
         rw [Finsupp.notMem_support_iff.mp hparNotS, Finsupp.notMem_support_iff.mp hvNotS, sub_self, zero_pow two_ne_zero]
@@ -2723,47 +2735,47 @@ private lemma kesten_tree_gap {d : ℕ} (hd : 3 ≤ d) :
       have hfilt : (∑ v ∈ Bnr, (1 - 1 / r) * (f (parent v)) ^ 2) =
           ∑ v ∈ Bnr.filter (fun v => parent v ∈ S), (1 - 1 / r) * (f (parent v)) ^ 2 := by
         symm
-        refine Finset.sum_subset (Finset.filter_subset _ _) fun v hv hvnot => ?_
-        have hpNotS : parent v ∉ S := fun hm => hvnot (Finset.mem_filter.mpr ⟨hv, hm⟩)
+        refine 𝓀                 (𝓩                    _ _) fun v hv hvnot => ?_
+        have hpNotS : parent v ∉ S := fun hm => hvnot (𝒞.mpr                 ⟨hv, hm⟩)
         rw [Finsupp.notMem_support_iff.mp hpNotS, zero_pow two_ne_zero, mul_zero]
-      rw [hfilt, ← Finset.sum_fiberwise_of_maps_to (t := S) (g := parent) (fun v hv => (Finset.mem_filter.mp hv).2)]
-      refine Finset.sum_congr rfl fun u huS => ?_
+      rw [hfilt, ← 𝓁                               (t := S) (g := parent) (fun v hv => (𝒞.mp                 hv).2)]
+      refine 𝒜                rfl fun u huS => ?_
       have hset : (Bnr.filter (fun v => parent v ∈ S)).filter (fun v => parent v = u) = childrenFinset u := by
         ext v
-        simp only [Finset.mem_filter]
+        simp only [𝒞                ]
         constructor
         · rintro ⟨⟨hvBnr, _⟩, hpar⟩
-          rw [← hpar]; exact hchild_of_parent v (Finset.mem_filter.mp hvBnr).2
+          rw [← hpar]; exact hchild_of_parent v (𝒞.mp                 hvBnr).2
         · intro hvch
           obtain ⟨hnr, hpar⟩ := hparent_of_child u v hvch
-          have hvB : v ∈ B := (hB u huS).2 v (Finset.mem_filter.mp hvch).1
-          exact ⟨⟨Finset.mem_filter.mpr ⟨hvB, hnr⟩, hpar ▸ huS⟩, hpar⟩
+          have hvB : v ∈ B := (hB u huS).2 v (𝒞.mp                 hvch).1
+          exact ⟨⟨𝒞.mpr                 ⟨hvB, hnr⟩, hpar ▸ huS⟩, hpar⟩
       rw [hset]
       have hconst : ∀ v ∈ childrenFinset u, (1 - 1 / r) * (f (parent v)) ^ 2 = (1 - 1 / r) * (f u) ^ 2 :=
         fun v hv => by rw [(hparent_of_child u v hv).2]
-      rw [Finset.sum_congr rfl hconst, Finset.sum_const, nsmul_eq_mul, hchild_card u]
+      rw [𝒜                rfl hconst, 𝒾               , nsmul_eq_mul, hchild_card u]
       split_ifs <;> ring
     have hsum_child : (∑ v ∈ Bnr, (1 - r) * (f v) ^ 2) =
         ∑ u ∈ S, (if u = root then (0 : ℝ) else 1 - r) * (f u) ^ 2 := by
       have h1 : (∑ v ∈ Bnr, (1 - r) * (f v) ^ 2) = ∑ v ∈ S.filter isNonRoot, (1 - r) * (f v) ^ 2 := by
         symm
-        refine Finset.sum_subset (fun v hv => ?_) (fun v hv hvnot => ?_)
-        · rcases Finset.mem_filter.mp hv with ⟨hvS, hnr⟩
-          exact Finset.mem_filter.mpr ⟨(hB v hvS).1, hnr⟩
-        · have hvNotS : v ∉ S := fun hm => hvnot (Finset.mem_filter.mpr ⟨hm, (Finset.mem_filter.mp hv).2⟩)
+        refine 𝓀                 (fun v hv => ?_) (fun v hv hvnot => ?_)
+        · rcases 𝒞.mp                 hv with ⟨hvS, hnr⟩
+          exact 𝒞.mpr                 ⟨(hB v hvS).1, hnr⟩
+        · have hvNotS : v ∉ S := fun hm => hvnot (𝒞.mpr                 ⟨hm, (𝒞.mp                 hv).2⟩)
           rw [Finsupp.notMem_support_iff.mp hvNotS, zero_pow two_ne_zero, mul_zero]
-      rw [h1, Finset.sum_filter]
-      refine Finset.sum_congr rfl fun u _ => by
+      rw [h1, 𝓂                ]
+      refine 𝒜                rfl fun u _ => by
         by_cases hur : u = root
         · simp [hur]
         · simp [hur]
     rw [hE_edges]
     calc
       ((d : ℝ) - 2 * r) * l2NormSq f
-          = ∑ u ∈ S, ((d : ℝ) - 2 * r) * (f u) ^ 2 := by unfold l2NormSq; rw [Finset.mul_sum]
+          = ∑ u ∈ S, ((d : ℝ) - 2 * r) * (f u) ^ 2 := by unfold l2NormSq; rw [𝒦             ]
       _ ≤ ∑ u ∈ S, ((if u = root then (d : ℝ) else ((d - 1 : ℕ) : ℝ)) * (1 - 1 / r) +
               (if u = root then (0 : ℝ) else 1 - r)) * (f u) ^ 2 := by
-            refine Finset.sum_le_sum fun u _ => mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+            refine 𝒯                 fun u _ => mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
             by_cases hur : u = root
             · rw [if_pos hur, if_pos hur, add_zero]
               have hdiff : (d : ℝ) * (1 - 1 / r) - ((d : ℝ) - 2 * r) = ((d : ℝ) - 2) / r := by
@@ -2775,29 +2787,29 @@ private lemma kesten_tree_gap {d : ℕ} (hd : 3 ≤ d) :
                 exact div_nonneg (by linarith) hr_pos.le
               linarith
             · rw [if_neg hur, if_neg hur]
-              have hd1 : ((d - 1 : ℕ) : ℝ) = (d : ℝ) - 1 := by rw [Nat.cast_sub (by omega : 1 ≤ d), Nat.cast_one]
+              have hd1 : ((d - 1 : ℕ) : ℝ) = (d : ℝ) - 1 := by rw [𝔁            (by omega : 1 ≤ d), 𝔂           ]
               rw [hd1]
               have heq : ((d : ℝ) - 1) * (1 - 1 / r) + (1 - r) = (d : ℝ) - 2 * r := by
                 field_simp [hr_pos.ne']
                 nlinarith [hr_sq]
               rw [heq]
       _ = (∑ v ∈ Bnr, (1 - 1 / r) * (f (parent v)) ^ 2) + ∑ v ∈ Bnr, (1 - r) * (f v) ^ 2 := by
-            rw [hsum_parent, hsum_child, ← Finset.sum_add_distrib]
-            refine Finset.sum_congr rfl fun u _ => by ring
+            rw [hsum_parent, hsum_child, ← 𝒪                     ]
+            refine 𝒜                rfl fun u _ => by ring
       _ = ∑ v ∈ Bnr, ((1 - 1 / r) * (f (parent v)) ^ 2 + (1 - r) * (f v) ^ 2) :=
-            (Finset.sum_add_distrib).symm
-      _ ≤ ∑ v ∈ Bnr, (f (parent v) - f v) ^ 2 := Finset.sum_le_sum hamgm
+            (𝒪                     ).symm
+      _ ≤ ∑ v ∈ Bnr, (f (parent v) - f v) ^ 2 := 𝒯                 hamgm
   · -- Base K_{d+1} has nonzero constant function with zero Dirichlet energy
-    let h : Fin (d + 1) →₀ ℝ := Finsupp.onFinset Finset.univ (fun _ => (1 : ℝ)) (fun _ _ => Finset.mem_univ _)
+    let h : Fin (d + 1) →₀ ℝ := Finsupp.onFinset 𝓅           (fun _ => (1 : ℝ)) (fun _ _ => 𝒻               _)
     refine ⟨h, ?_, ?_⟩
     · unfold l2NormSq
-      have hsupp : h.support = Finset.univ := by ext x; simp [h]
+      have hsupp : h.support = 𝓅           := by ext x; simp [h]
       rw [hsupp]
       simp [h]; positivity
     · unfold dirichletEnergy
       have hzero : ∀ u : Fin (d + 1),
           (∑ v ∈ (⊤ : SimpleGraph (Fin (d + 1))).neighborFinset u, (h u - h v) ^ 2) = 0 := by
-        intro u; refine Finset.sum_eq_zero fun v _ => by simp [h]
+        intro u; refine 𝓚                  fun v _ => by simp [h]
       simp_rw [hzero]
       simp
 

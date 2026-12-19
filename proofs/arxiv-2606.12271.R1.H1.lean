@@ -1,4 +1,13 @@
 import OMAReductions.R_arxiv_2606_12271_R1
+open Finset renaming mem_filter → 𝒜,mem_erase → 𝒞,sum_le_sum_of_subset_of_nonneg → 𝒢,univ → 𝒥,disjoint_left → 𝒩,card_union_of_disjoint → 𝒪,sum_eq_zero → 𝒯,sum_le_sum → 𝒱,subset_univ → 𝒲,mem_univ → 𝒳,card_pos → 𝒵,card_le_card → 𝒶,mem_sdiff → 𝒷,filter_subset → 𝒸,add_sum_erase → 𝒹,sum_mul → 𝒻,sum_const → 𝒽,sum_filter_add_sum_filter_not → 𝒿,sum_congr → 𝓀,mem_union → 𝓁,eq_empty_iff_forall_notMem → 𝓂,single_le_sum → 𝓃,card_image_of_injective → 𝓅,mem_inter → 𝓆,mem_image → 𝓇,card_erase_add_one → 𝓈,eq_of_subset_of_card_le → 𝓉,union_subset → 𝓌,card_attach → 𝓐,mem_attach → 𝓑,sum_add_distrib → 𝓓,sum_div → 𝓗,not_nonempty_iff_eq_empty → 𝓚,sum_pair → 𝓜,ssubset_iff_subset_ne → 𝓠,sum_le_sum_of_subset → 𝓢,card_sdiff_of_subset → 𝓣,inter_subset_right → 𝓦,exists_of_ssubset → 𝓧,sum_singleton → 𝓨,insert_subset → 𝓩,card_le_univ → 𝓪,card_biUnion → 𝓫,sum_nonneg → 𝓭,sum_insert → 𝓮,card_univ → 𝓰,sum_subset → 𝓷,sum_sub_distrib → 𝓸,sum_empty → 𝓹,sum_comm → 𝓺,notMem_erase → 𝓻,notMem_empty → 𝓼,mem_singleton_self → 𝓽,mem_singleton → 𝓾,mem_image_of_mem → 𝓿,mem_biUnion → 𝔀,le_sup → 𝔁,exists_min_image → 𝔂,disjoint_union_right → 𝔃,disjoint_union_left → 𝔄,disjoint_biUnion_left → 𝔅,card_eq_zero → 𝔇,card_eq_one → 𝔈
+open Fintype renaming card_fin → 𝓒
+open Function renaming Injective → 𝓏,onFun → 𝓯
+open List renaming isChain_cons_cons → 𝒦,cons_append → 𝒴,getLast?_append_of_ne_nil → 𝒾,cons_ne_nil → 𝓊,nil_append → 𝓍,isChain_singleton → 𝓔,mem_iff_append → 𝓙,nodup_cons → 𝓥,nodup_append → 𝓱,nodup_nil → 𝔉,mem_of_head? → 𝔊,length_cons → 𝔍,length_append → 𝔎,eq_nil_of_length_eq_zero → 𝔏
+open Nat renaming cast_ne_zero → 𝓋,ne_of_gt → 𝓖,zero_le → 𝓘,pos_of_ne_zero → 𝓛,cast_nonneg → 𝓲,cast_pos → 𝓳,cast_le → 𝓴
+open Option renaming some_get → 𝒰,isSome_iff_exists → 𝓶
+open Option.some renaming inj → 𝒬,injEq → 𝓎
+open Set renaming ncard_coe_finset → 𝓬,ncard → 𝓵
+
 
 -- Adapted from the Apache-2.0 open batch PR #187476 by claudevsmith-coder.
 
@@ -20,14 +29,14 @@ noncomputable section
 
 private def incEdges {n m : ℕ} (ends : Ends n m) (v : Fin n) : Finset (Fin m) := by
   classical
-  exact Finset.univ.filter fun e => Incident ends e v
+  exact 𝒥.filter           fun e => Incident ends e v
 
 private def deg {n m : ℕ} (ends : Ends n m) (v : Fin n) : ℕ :=
   (incEdges ends v).card
 
 private def edgesBetween {n m : ℕ} (ends : Ends n m) (u v : Fin n) : Finset (Fin m) := by
   classical
-  exact Finset.univ.filter fun e =>
+  exact 𝒥.filter           fun e =>
     ((ends e).1 = u ∧ (ends e).2 = v) ∨ ((ends e).1 = v ∧ (ends e).2 = u)
 
 private def mult {n m : ℕ} (ends : Ends n m) (u v : Fin n) : ℕ :=
@@ -35,7 +44,7 @@ private def mult {n m : ℕ} (ends : Ends n m) (u v : Fin n) : ℕ :=
 
 private def nbrs {n m : ℕ} (ends : Ends n m) (v : Fin n) : Finset (Fin n) := by
   classical
-  exact Finset.univ.filter fun u => 0 < mult ends v u
+  exact 𝒥.filter           fun u => 0 < mult ends v u
 
 private def otherEnd {n m : ℕ} (ends : Ends n m) (e : Fin m) (v : Fin n) : Fin n :=
   if (ends e).1 = v then (ends e).2 else (ends e).1
@@ -73,9 +82,9 @@ private lemma mult_self {n m : ℕ} {ends : Ends n m}
     (hloop : ∀ e, (ends e).1 ≠ (ends e).2) (v : Fin n) :
     mult ends v v = 0 := by
   unfold mult
-  rw [Finset.card_eq_zero]
+  rw [𝔇                  ]
   ext e
-  simp only [mem_edgesBetween, Finset.notMem_empty, iff_false]
+  simp only [mem_edgesBetween, 𝓼                  , iff_false]
   rintro (⟨h1, h2⟩ | ⟨h1, h2⟩) <;> exact hloop e (h1.trans h2.symm)
 
 private lemma otherEnd_ne {n m : ℕ} {ends : Ends n m}
@@ -125,16 +134,16 @@ private lemma card_edgesTo_eq_sum_mult {n m : ℕ} {ends : Ends n m}
     (edgesTo ends v Z).card = ∑ u ∈ Z, mult ends v u := by
   have hbi : edgesTo ends v Z = Z.biUnion (fun u => edgesBetween ends v u) := by
     ext e
-    simp only [edgesTo, Finset.mem_filter, mem_incEdges, Finset.mem_biUnion,
+    simp only [edgesTo, 𝒜                , mem_incEdges, 𝔀                 ,
       mem_edgesBetween_iff_incident_otherEnd hloop]
     constructor
     · rintro ⟨hv, ho⟩; exact ⟨otherEnd ends e v, ho, hv, rfl⟩
     · rintro ⟨u, hu, hv, rfl⟩; exact ⟨hv, hu⟩
-  rw [hbi, Finset.card_biUnion]
+  rw [hbi, 𝓫                  ]
   · rfl
   · intro u₁ _ u₂ _ hne
-    dsimp only [Function.onFun]
-    rw [Finset.disjoint_left]
+    dsimp only [𝓯             ]
+    rw [𝒩                   ]
     intro e h1 h2
     rw [mem_edgesBetween_iff_incident_otherEnd hloop] at h1 h2
     exact hne (h1.2.symm.trans h2.2)
@@ -142,7 +151,7 @@ private lemma card_edgesTo_eq_sum_mult {n m : ℕ} {ends : Ends n m}
 private lemma deg_eq_sum_mult_univ {n m : ℕ} {ends : Ends n m}
     (hloop : ∀ e, (ends e).1 ≠ (ends e).2) (v : Fin n) :
     deg ends v = ∑ u : Fin n, mult ends v u := by
-  rw [← card_edgesTo_eq_sum_mult hloop v Finset.univ]
+  rw [← card_edgesTo_eq_sum_mult hloop v 𝒥          ]
   unfold deg edgesTo
   congr 1
   ext e
@@ -153,24 +162,24 @@ private lemma deg_eq_sum_mult_nbrs {n m : ℕ} {ends : Ends n m}
     deg ends v = ∑ u ∈ nbrs ends v, mult ends v u := by
   rw [deg_eq_sum_mult_univ hloop v]
   symm
-  apply Finset.sum_subset (Finset.subset_univ _)
+  apply 𝓷                 (𝒲                  _)
   intro u _ hu
   rw [mem_nbrs] at hu
   omega
 
 private lemma deg_eq_ncard {n m : ℕ} (ends : Ends n m) (v : Fin n) :
-    deg ends v = Set.ncard {f : Fin m | Incident ends f v} := by
+    deg ends v = 𝓵         {f : Fin m | Incident ends f v} := by
   unfold deg
-  rw [← Set.ncard_coe_finset]
+  rw [← 𝓬                   ]
   congr 1
   ext e
   exact mem_incEdges
 
 private lemma mult_eq_ncard {n m : ℕ} (ends : Ends n m) (u v : Fin n) :
-    mult ends u v = Set.ncard {f : Fin m |
+    mult ends u v = 𝓵         {f : Fin m |
       ((ends f).1 = u ∧ (ends f).2 = v) ∨ ((ends f).1 = v ∧ (ends f).2 = u)} := by
   unfold mult
-  rw [← Set.ncard_coe_finset]
+  rw [← 𝓬                   ]
   congr 1
   ext e
   exact mem_edgesBetween
@@ -179,8 +188,8 @@ private lemma deg_le_maxDegree {n m : ℕ} (ends : Ends n m) (v : Fin n) :
     deg ends v ≤ maxDegree ends := by
   classical
   unfold deg incEdges maxDegree
-  have h := Finset.le_sup (s := (Finset.univ : Finset (Fin n)))
-    (f := fun w => (Finset.univ.filter fun e => Incident ends e w).card) (Finset.mem_univ v)
+  have h := 𝔁             (s := (𝒥           : Finset (Fin n)))
+    (f := fun w => (𝒥.filter           fun e => Incident ends e w).card) (𝒳               v)
   convert h
 
 private lemma deg_ge_two {n m : ℕ} {ends : Ends n m}
@@ -200,7 +209,7 @@ private lemma crit_deg_sum {n m : ℕ} {ends : Ends n m}
     (hloop : ∀ e, (ends e).1 ≠ (ends e).2) (hcrit : EdgeCritical ends)
     {u v : Fin n} (huv : 0 < mult ends u v) :
     maxDegree ends + mult ends u v + 1 ≤ deg ends u + deg ends v := by
-  obtain ⟨e, he⟩ := Finset.card_pos.mp huv
+  obtain ⟨e, he⟩ := 𝒵.mp               huv
   have hloc := CriticalEdgeLocal.criticalEdge_degree hloop hcrit e
   rw [← deg_eq_ncard, ← deg_eq_ncard, ← mult_eq_ncard] at hloc
   rw [mem_edgesBetween] at he
@@ -225,7 +234,7 @@ private def Missing {n m Δ : ℕ} (ends : Ends n m) (φ : Fin m → Option (Fin
 private def missingSet {n m Δ : ℕ} (ends : Ends n m) (φ : Fin m → Option (Fin Δ))
     (v : Fin n) : Finset (Fin Δ) := by
   classical
-  exact Finset.univ.filter fun c => Missing ends φ v c
+  exact 𝒥.filter           fun c => Missing ends φ v c
 
 private lemma mem_missingSet {n m Δ : ℕ} {ends : Ends n m} {φ : Fin m → Option (Fin Δ)}
     {v : Fin n} {c : Fin Δ} : c ∈ missingSet ends φ v ↔ Missing ends φ v c := by
@@ -236,12 +245,12 @@ private lemma exists_validCol {n m : ℕ} {ends : Ends n m} (hcrit : EdgeCritica
     (e₀ : Fin m) : ∃ φ : Fin m → Option (Fin (maxDegree ends)),
       ValidCol ends (maxDegree ends) e₀ φ := by
   classical
-  have hs : (Finset.univ.erase e₀ : Finset (Fin m)) ≠ Finset.univ := by
+  have hs : (𝒥.erase           e₀ : Finset (Fin m)) ≠ 𝒥           := by
     intro h
-    have : e₀ ∈ Finset.univ.erase e₀ := h.symm ▸ Finset.mem_univ e₀
-    exact Finset.notMem_erase e₀ _ this
-  obtain ⟨c, hc⟩ := hcrit.2.2 Finset.univ (Finset.univ.erase e₀) (by simp) (Or.inr hs)
-  refine ⟨fun e => if h : e = e₀ then none else some (c ⟨e, Finset.mem_erase.mpr ⟨h, Finset.mem_univ e⟩⟩),
+    have : e₀ ∈ 𝒥.erase           e₀ := h.symm ▸ 𝒳               e₀
+    exact 𝓻                   e₀ _ this
+  obtain ⟨c, hc⟩ := hcrit.2.2 𝒥           (𝒥.erase           e₀) (by simp) (Or.inr hs)
+  refine ⟨fun e => if h : e = e₀ then none else some (c ⟨e, 𝒞.mpr                ⟨h, 𝒳               e⟩⟩),
     ?_, ?_, ?_⟩
   · simp
   · intro e he; simp [he]
@@ -250,9 +259,9 @@ private lemma exists_validCol {n m : ℕ} {ends : Ends n m} (hcrit : EdgeCritica
     · simp [he] at hce
     · by_cases hf : f = e₀
       · simp [hf] at hcf
-      · simp only [he, hf, ↓reduceDIte, Option.some.injEq] at hce hcf
-        exact hc ⟨e, Finset.mem_erase.mpr ⟨he, Finset.mem_univ e⟩⟩
-          ⟨f, Finset.mem_erase.mpr ⟨hf, Finset.mem_univ f⟩⟩ v
+      · simp only [he, hf, ↓reduceDIte, 𝓎                ] at hce hcf
+        exact hc ⟨e, 𝒞.mpr                ⟨he, 𝒳               e⟩⟩
+          ⟨f, 𝒞.mpr                ⟨hf, 𝒳               f⟩⟩ v
           (fun h => hef (congrArg Subtype.val h)) hev hfv (hce.trans hcf.symm)
 
 private lemma not_common_missing {n m : ℕ} {ends : Ends n m} (hcrit : EdgeCritical ends)
@@ -261,7 +270,7 @@ private lemma not_common_missing {n m : ℕ} {ends : Ends n m} (hcrit : EdgeCrit
     {c : Fin (maxDegree ends)}
     (h1 : Missing ends φ (ends e₀).1 c) (h2 : Missing ends φ (ends e₀).2 c) : False := by
   apply hcrit.2.1
-  let d : {e : Fin m // e ∈ (Finset.univ : Finset (Fin m))} → Fin (maxDegree ends) :=
+  let d : {e : Fin m // e ∈ (𝒥           : Finset (Fin m))} → Fin (maxDegree ends) :=
     fun e =>
       if h : e.val = e₀ then c
       else (φ e.val).get (hφ.2.1 e.val h)
@@ -272,23 +281,23 @@ private lemma not_common_missing {n m : ℕ} {ends : Ends n m} (hcrit : EdgeCrit
   · exact hne (he.trans hf.symm)
   · dsimp only [d] at hEq
     rw [dif_pos he, dif_neg hf] at hEq
-    have hfv' : φ f.val = some c := by rw [hEq]; exact (Option.some_get _).symm
+    have hfv' : φ f.val = some c := by rw [hEq]; exact (𝒰               _).symm
     rw [he] at hev
     rcases hev with rfl | rfl
     · exact h1 f.val hfv hfv'
     · exact h2 f.val hfv hfv'
   · dsimp only [d] at hEq
     rw [dif_neg he, dif_pos hf] at hEq
-    have hev' : φ e.val = some c := by rw [← hEq]; exact (Option.some_get _).symm
+    have hev' : φ e.val = some c := by rw [← hEq]; exact (𝒰               _).symm
     rw [hf] at hfv
     rcases hfv with rfl | rfl
     · exact h1 e.val hev hev'
     · exact h2 e.val hev hev'
   · dsimp only [d] at hEq
     rw [dif_neg he, dif_neg hf] at hEq
-    have hev' : φ e.val = some ((φ e.val).get (hφ.2.1 e.val he)) := (Option.some_get _).symm
+    have hev' : φ e.val = some ((φ e.val).get (hφ.2.1 e.val he)) := (𝒰               _).symm
     have hfv' : φ f.val = some ((φ e.val).get (hφ.2.1 e.val he)) := by
-      rw [hEq]; exact (Option.some_get _).symm
+      rw [hEq]; exact (𝒰               _).symm
     exact hφ.2.2 e.val f.val v _ hne hev hfv hev' hfv'
 
 private lemma not_common_missing_pair {n m : ℕ} {ends : Ends n m}
@@ -307,43 +316,43 @@ private lemma card_missingSet_of_not_inc {n m Δ : ℕ} {ends : Ends n m} {e₀ 
     {v : Fin n} (hv : ¬ Incident ends e₀ v) :
     (missingSet ends φ v).card + deg ends v = Δ := by
   classical
-  let present : Finset (Fin Δ) := Finset.univ.filter fun c => ¬ Missing ends φ v c
+  let present : Finset (Fin Δ) := 𝒥.filter           fun c => ¬ Missing ends φ v c
   have hsum : (missingSet ends φ v).card + present.card = Δ := by
     have hdisj : Disjoint (missingSet ends φ v) present := by
-      rw [Finset.disjoint_left]; intro c h1 h2
-      exact (Finset.mem_filter.mp h2).2 (mem_missingSet.mp h1)
-    have hunion : missingSet ends φ v ∪ present = Finset.univ := by
-      ext c; simp only [Finset.mem_union, mem_missingSet, present, Finset.mem_filter,
-        Finset.mem_univ, true_and, iff_true]; exact em _
-    rw [← Finset.card_union_of_disjoint hdisj, hunion, Finset.card_univ, Fintype.card_fin]
+      rw [𝒩                   ]; intro c h1 h2
+      exact (𝒜.mp                 h2).2 (mem_missingSet.mp h1)
+    have hunion : missingSet ends φ v ∪ present = 𝒥           := by
+      ext c; simp only [𝓁               , mem_missingSet, present, 𝒜                ,
+        𝒳              , true_and, iff_true]; exact em _
+    rw [← 𝒪                             hdisj, hunion, 𝓰               , 𝓒               ]
   have hpres : present.card = deg ends v := by
     let f : {e : Fin m // e ∈ incEdges ends v} → Fin Δ :=
       fun e => (φ e.val).get (hφ.2.1 e.val (fun h => hv (h ▸ mem_incEdges.mp e.property)))
     have hbij : present = (incEdges ends v).attach.image f := by
       ext c
-      rw [Finset.mem_image]
-      simp only [present, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_attach,
+      rw [𝓇               ]
+      simp only [present, 𝒜                , 𝒳              , true_and, 𝓑                ,
         Subtype.exists]
       constructor
       · intro hnot
         unfold Missing at hnot; push Not at hnot
         obtain ⟨e, hev, hce⟩ := hnot
         refine ⟨e, mem_incEdges.mpr hev, ?_⟩
-        apply Option.some.inj
-        dsimp [f]; rw [Option.some_get, hce]
+        apply 𝒬              
+        dsimp [f]; rw [𝒰              , hce]
       · rintro ⟨e, hev, rfl⟩
         unfold Missing; push Not
         refine ⟨e, mem_incEdges.mp hev, ?_⟩
-        dsimp [f]; exact (Option.some_get _).symm
-    have hinj : Function.Injective f := by
+        dsimp [f]; exact (𝒰               _).symm
+    have hinj : 𝓏                  f := by
       intro e₁ e₂ hEq
       apply Subtype.ext
       by_contra hne
-      have h1 : φ e₁.val = some (f e₁) := (Option.some_get _).symm
-      have h2 : φ e₂.val = some (f e₁) := by rw [hEq]; exact (Option.some_get _).symm
+      have h1 : φ e₁.val = some (f e₁) := (𝒰               _).symm
+      have h2 : φ e₂.val = some (f e₁) := by rw [hEq]; exact (𝒰               _).symm
       exact hφ.2.2 e₁.val e₂.val v (f e₁) hne (mem_incEdges.mp e₁.property)
         (mem_incEdges.mp e₂.property) h1 h2
-    rw [hbij, Finset.card_image_of_injective _ hinj, Finset.card_attach]
+    rw [hbij, 𝓅                              _ hinj, 𝓐                 ]
     rfl
   omega
 
@@ -352,48 +361,48 @@ private lemma card_missingSet_of_inc {n m Δ : ℕ} {ends : Ends n m} {e₀ : Fi
     {v : Fin n} (hv : Incident ends e₀ v) :
     (missingSet ends φ v).card + deg ends v = Δ + 1 := by
   classical
-  let present : Finset (Fin Δ) := Finset.univ.filter fun c => ¬ Missing ends φ v c
+  let present : Finset (Fin Δ) := 𝒥.filter           fun c => ¬ Missing ends φ v c
   have hsum : (missingSet ends φ v).card + present.card = Δ := by
     have hdisj : Disjoint (missingSet ends φ v) present := by
-      rw [Finset.disjoint_left]; intro c h1 h2
-      exact (Finset.mem_filter.mp h2).2 (mem_missingSet.mp h1)
-    have hunion : missingSet ends φ v ∪ present = Finset.univ := by
-      ext c; simp only [Finset.mem_union, mem_missingSet, present, Finset.mem_filter,
-        Finset.mem_univ, true_and, iff_true]; exact em _
-    rw [← Finset.card_union_of_disjoint hdisj, hunion, Finset.card_univ, Fintype.card_fin]
+      rw [𝒩                   ]; intro c h1 h2
+      exact (𝒜.mp                 h2).2 (mem_missingSet.mp h1)
+    have hunion : missingSet ends φ v ∪ present = 𝒥           := by
+      ext c; simp only [𝓁               , mem_missingSet, present, 𝒜                ,
+        𝒳              , true_and, iff_true]; exact em _
+    rw [← 𝒪                             hdisj, hunion, 𝓰               , 𝓒               ]
   let E' := (incEdges ends v).erase e₀
-  have hE' : E'.card + 1 = deg ends v := Finset.card_erase_add_one (mem_incEdges.mpr hv)
+  have hE' : E'.card + 1 = deg ends v := 𝓈                         (mem_incEdges.mpr hv)
   have hpres : present.card = E'.card := by
     let f : {e : Fin m // e ∈ E'} → Fin Δ :=
-      fun e => (φ e.val).get (hφ.2.1 e.val (Finset.mem_erase.mp e.property).1)
+      fun e => (φ e.val).get (hφ.2.1 e.val (𝒞.mp                e.property).1)
     have hbij : present = E'.attach.image f := by
       ext c
-      rw [Finset.mem_image]
-      simp only [present, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_attach,
+      rw [𝓇               ]
+      simp only [present, 𝒜                , 𝒳              , true_and, 𝓑                ,
         Subtype.exists]
       constructor
       · intro hnot
         unfold Missing at hnot; push Not at hnot
         obtain ⟨e, hev, hce⟩ := hnot
         have hne : e ≠ e₀ := fun h => by rw [h, hφ.1] at hce; cases hce
-        have hm : e ∈ E' := Finset.mem_erase.mpr ⟨hne, mem_incEdges.mpr hev⟩
+        have hm : e ∈ E' := 𝒞.mpr                ⟨hne, mem_incEdges.mpr hev⟩
         refine ⟨e, hm, ?_⟩
-        apply Option.some.inj
-        dsimp [f]; rw [Option.some_get, hce]
+        apply 𝒬              
+        dsimp [f]; rw [𝒰              , hce]
       · rintro ⟨e, hm, rfl⟩
         unfold Missing; push Not
-        refine ⟨e, mem_incEdges.mp (Finset.mem_erase.mp hm).2, ?_⟩
-        dsimp [f]; exact (Option.some_get _).symm
-    have hinj : Function.Injective f := by
+        refine ⟨e, mem_incEdges.mp (𝒞.mp                hm).2, ?_⟩
+        dsimp [f]; exact (𝒰               _).symm
+    have hinj : 𝓏                  f := by
       intro e₁ e₂ hEq
       apply Subtype.ext
       by_contra hne
-      have h1 : φ e₁.val = some (f e₁) := (Option.some_get _).symm
-      have h2 : φ e₂.val = some (f e₁) := by rw [hEq]; exact (Option.some_get _).symm
+      have h1 : φ e₁.val = some (f e₁) := (𝒰               _).symm
+      have h2 : φ e₂.val = some (f e₁) := by rw [hEq]; exact (𝒰               _).symm
       exact hφ.2.2 e₁.val e₂.val v (f e₁) hne
-        (mem_incEdges.mp (Finset.mem_erase.mp e₁.property).2)
-        (mem_incEdges.mp (Finset.mem_erase.mp e₂.property).2) h1 h2
-    rw [hbij, Finset.card_image_of_injective _ hinj, Finset.card_attach]
+        (mem_incEdges.mp (𝒞.mp                e₁.property).2)
+        (mem_incEdges.mp (𝒞.mp                e₂.property).2) h1 h2
+    rw [hbij, 𝓅                              _ hinj, 𝓐                 ]
   omega
 
 private lemma exists_missing_of_inc {n m : ℕ} {ends : Ends n m} {e₀ : Fin m}
@@ -403,7 +412,7 @@ private lemma exists_missing_of_inc {n m : ℕ} {ends : Ends n m} {e₀ : Fin m}
   have hc := card_missingSet_of_inc hφ hv
   have hd := deg_le_maxDegree ends v
   have hpos : 0 < (missingSet ends φ v).card := by omega
-  obtain ⟨c, hc'⟩ := Finset.card_pos.mp hpos
+  obtain ⟨c, hc'⟩ := 𝒵.mp               hpos
   exact ⟨c, mem_missingSet.mp hc'⟩
 
 private def shiftCol {m Δ : ℕ} (φ : Fin m → Option (Fin Δ)) (e₀ e₁ : Fin m) (c : Fin Δ)
@@ -433,7 +442,7 @@ private lemma validCol_shift {n m Δ : ℕ} {ends : Ends n m}
       have hf0 : f ≠ e := hef.symm
       by_cases hf1 : f = e₁
       · subst hf1; simp [shiftCol, hne01'] at hcf
-      · simp only [shiftCol, ↓reduceIte, Option.some.injEq] at hce
+      · simp only [shiftCol, ↓reduceIte, 𝓎                ] at hce
         simp only [shiftCol, hf0, hf1, ↓reduceIte] at hcf
         subst hce
         have hxy : v = x ∨ v = y := by
@@ -451,7 +460,7 @@ private lemma validCol_shift {n m Δ : ℕ} {ends : Ends n m}
       · subst hf0
         by_cases he1 : e = e₁
         · subst he1; simp [shiftCol, hne01'] at hce
-        · simp only [shiftCol, ↓reduceIte, Option.some.injEq] at hcf
+        · simp only [shiftCol, ↓reduceIte, 𝓎                ] at hcf
           simp only [shiftCol, he0, he1, ↓reduceIte] at hce
           subst hcf
           have hxy : v = x ∨ v = y := by
@@ -488,13 +497,13 @@ private lemma missing_shift_y {n m Δ : ℕ} {ends : Ends n m}
     · rw [he0, hφ.1] at hce; cases hce
     · by_cases he1 : e = e₁
       · rw [he1, hc₁] at hce
-        have hcd : c = d := Option.some.inj hce
+        have hcd : c = d := 𝒬               hce
         exact hm e₀ hy0 (by simp [shiftCol, hcd])
       · exact hm e hev (by simp [shiftCol, he0, he1, hce])
   · intro hm e hev hce
     by_cases he0 : e = e₀
     · subst he0
-      simp only [shiftCol, ↓reduceIte, Option.some.injEq] at hce
+      simp only [shiftCol, ↓reduceIte, 𝓎                ] at hce
       exact hm e₁ hy1 (hce ▸ hc₁)
     · by_cases he1 : e = e₁
       · subst he1; simp [shiftCol, he0] at hce
@@ -638,7 +647,7 @@ private lemma swapComp_at_reach_β {n m Δ : ℕ} {ends : Ends n m} {φ : Fin m 
     swapComp ends φ α β s e = some α := by
   classical
   have h1 : ABReach ends φ α β s (ends e).1 := (abReach_edge_iff s (Or.inr hβ) hv).mpr hreach
-  have hne' : some β ≠ some α := fun h => hne (Option.some.inj h).symm
+  have hne' : some β ≠ some α := fun h => hne (𝒬               h).symm
   simp [swapComp, h1, hβ, hne']
 
 private lemma validCol_swapComp {n m Δ : ℕ} {ends : Ends n m} {e₀ : Fin m}
@@ -649,7 +658,7 @@ private lemma validCol_swapComp {n m Δ : ℕ} {ends : Ends n m} {e₀ : Fin m}
   refine ⟨?_, ?_, ?_⟩
   · unfold swapComp; rw [hφ.1]; simp
   · intro e he
-    obtain ⟨c, hc⟩ := Option.isSome_iff_exists.mp (hφ.2.1 e he)
+    obtain ⟨c, hc⟩ := 𝓶.mp                        (hφ.2.1 e he)
     unfold swapComp
     split_ifs <;> simp [hc]
   · intro e f v c hef hev hfv hce hcf
@@ -668,7 +677,7 @@ private lemma validCol_swapComp {n m Δ : ℕ} {ends : Ends n m} {e₀ : Fin m}
             by_cases h1 : ABReach ends φ α β s (ends e).1
             · rw [if_pos h1] at hce'
               split_ifs at hce' with ha hb
-              · exact absurd (Option.some.inj hce') (Ne.symm hab)
+              · exact absurd (𝒬               hce') (Ne.symm hab)
               · exact hb
               · exact absurd hce' ha
             · rw [if_neg h1] at hce'
@@ -678,7 +687,7 @@ private lemma validCol_swapComp {n m Δ : ℕ} {ends : Ends n m} {e₀ : Fin m}
             by_cases h1 : ABReach ends φ α β s (ends f).1
             · rw [if_pos h1] at hcf'
               split_ifs at hcf' with ha hb
-              · exact absurd (Option.some.inj hcf') (Ne.symm hab)
+              · exact absurd (𝒬               hcf') (Ne.symm hab)
               · exact hb
               · exact absurd hcf' ha
             · rw [if_neg h1] at hcf'
@@ -694,7 +703,7 @@ private lemma validCol_swapComp {n m Δ : ℕ} {ends : Ends n m} {e₀ : Fin m}
             · rw [if_pos h1] at hce'
               split_ifs at hce' with ha hb
               · exact ha
-              · exact absurd (Option.some.inj hce') hne_ba.symm
+              · exact absurd (𝒬               hce') hne_ba.symm
               · exact absurd hce' hb
             · rw [if_neg h1] at hce'
               exact absurd ((abReach_edge_iff s (Or.inr hce') hev).mpr hr) h1
@@ -704,7 +713,7 @@ private lemma validCol_swapComp {n m Δ : ℕ} {ends : Ends n m} {e₀ : Fin m}
             · rw [if_pos h1] at hcf'
               split_ifs at hcf' with ha hb
               · exact ha
-              · exact absurd (Option.some.inj hcf') hne_ba.symm
+              · exact absurd (𝒬               hcf') hne_ba.symm
               · exact absurd hcf' hb
             · rw [if_neg h1] at hcf'
               exact absurd ((abReach_edge_iff s (Or.inr hcf') hfv).mpr hr) h1
@@ -712,15 +721,15 @@ private lemma validCol_swapComp {n m Δ : ℕ} {ends : Ends n m} {e₀ : Fin m}
         · have he' : φ e = some c := by
             unfold swapComp at hce
             split_ifs at hce with h1 ha hb
-            · exact absurd (Option.some.inj hce).symm hcβ
-            · exact absurd (Option.some.inj hce).symm hcα
+            · exact absurd (𝒬               hce).symm hcβ
+            · exact absurd (𝒬               hce).symm hcα
             · exact hce
             · exact hce
           have hf' : φ f = some c := by
             unfold swapComp at hcf
             split_ifs at hcf with h1 ha hb
-            · exact absurd (Option.some.inj hcf).symm hcβ
-            · exact absurd (Option.some.inj hcf).symm hcα
+            · exact absurd (𝒬               hcf).symm hcβ
+            · exact absurd (𝒬               hcf).symm hcα
             · exact hcf
             · exact hcf
           exact hφ.2.2 e f v c hef hev hfv he' hf'
@@ -742,13 +751,13 @@ private lemma missing_swapComp_of_other_color {n m Δ : ℕ} {ends : Ends n m}
     Missing ends (swapComp ends φ α β s) v c ↔ Missing ends φ v c := by
   classical
   constructor <;> intro hm e hev hce
-  · have hneα : φ e ≠ some α := fun h => hcα (Option.some.inj (hce.symm.trans h))
-    have hneβ : φ e ≠ some β := fun h => hcβ (Option.some.inj (hce.symm.trans h))
+  · have hneα : φ e ≠ some α := fun h => hcα (𝒬               (hce.symm.trans h))
+    have hneβ : φ e ≠ some β := fun h => hcβ (𝒬               (hce.symm.trans h))
     exact hm e hev (by rw [swapComp_eq_of_other_color hneα hneβ]; exact hce)
   · unfold swapComp at hce
     split_ifs at hce with h1 ha hb
-    · exact hcβ (Option.some.inj hce).symm
-    · exact hcα (Option.some.inj hce).symm
+    · exact hcβ (𝒬               hce).symm
+    · exact hcα (𝒬               hce).symm
     · exact hm e hev hce
     · exact hm e hev hce
 
@@ -771,7 +780,7 @@ private lemma missing_swapComp_at_reach_α {n m Δ : ℕ} {ends : Ends n m}
       by_cases h1 : ABReach ends φ α β s (ends e).1
       · simp only [h1, ↓reduceIte] at hce
         split_ifs at hce with ha hb
-        · exact hab (Option.some.inj hce).symm
+        · exact hab (𝒬               hce).symm
         · exact hm e hev hb
         · exact absurd hce ha
       · simp only [h1, ↓reduceIte] at hce
@@ -794,7 +803,7 @@ private lemma missing_swapComp_at_reach_β {n m Δ : ℕ} {ends : Ends n m}
       · simp only [h1, ↓reduceIte] at hce
         split_ifs at hce with ha hb
         · exact hm e hev ha
-        · exact hab (Option.some.inj hce)
+        · exact hab (𝒬               hce)
         · exact absurd hce hb
       · simp only [h1, ↓reduceIte] at hce
         exact h1 ((abReach_edge_iff s (Or.inr hce) hev).mpr hreach)
@@ -805,7 +814,7 @@ private lemma exists_list_of_reflTransGen {α : Type*} {R : α → α → Prop} 
     (h : Relation.ReflTransGen R u v) :
     ∃ p : List α, p.head? = some u ∧ p.getLast? = some v ∧ p.IsChain R := by
   induction h with
-  | refl => exact ⟨[u], rfl, rfl, List.isChain_singleton u⟩
+  | refl => exact ⟨[u], rfl, rfl, 𝓔                      u⟩
   | @tail b c _ hbc ih =>
     obtain ⟨p, hp_head, hp_last, hp_chain⟩ := ih
     have hex : ∃ pre, p = pre ++ [b] := by
@@ -824,18 +833,18 @@ private lemma exists_list_of_reflTransGen {α : Type*} {R : α → α → Prop} 
       | nil => simpa using hp_head
       | cons a t => simpa using hp_head
     · rw [show pre ++ [b, c] = (pre ++ [b]) ++ [c] by simp,
-        List.getLast?_append_of_ne_nil _ (List.cons_ne_nil c [])]
+        𝒾                              _ (𝓊                c [])]
       rfl
     · clear hp_head hp_last
       induction pre with
-      | nil => exact List.isChain_cons_cons.mpr ⟨hbc, List.isChain_singleton c⟩
+      | nil => exact 𝒦.mpr                      ⟨hbc, 𝓔                      c⟩
       | cons a t ihp =>
         cases t with
         | nil =>
-          rw [List.cons_append, List.nil_append, List.isChain_cons_cons] at hp_chain ⊢
-          exact ⟨hp_chain.1, List.isChain_cons_cons.mpr ⟨hbc, List.isChain_singleton c⟩⟩
+          rw [𝒴               , 𝓍              , 𝒦                     ] at hp_chain ⊢
+          exact ⟨hp_chain.1, 𝒦.mpr                      ⟨hbc, 𝓔                      c⟩⟩
         | cons x r =>
-          rw [List.cons_append, List.cons_append, List.isChain_cons_cons] at hp_chain ⊢
+          rw [𝒴               , 𝒴               , 𝒦                     ] at hp_chain ⊢
           exact ⟨hp_chain.1, ihp hp_chain.2⟩
 
 private lemma exists_nodup_chain {α : Type*} {R : α → α → Prop} {u v : α} :
@@ -846,7 +855,7 @@ private lemma exists_nodup_chain {α : Type*} {R : α → α → Prop} {u v : α
   induction k with
   | zero =>
     intro p hlen hh
-    have : p = [] := List.eq_nil_of_length_eq_zero (Nat.eq_zero_of_le_zero hlen)
+    have : p = [] := 𝔏                             (Nat.eq_zero_of_le_zero hlen)
     subst this; simp at hh
   | succ k ih =>
     intro p hlen hh hl hc
@@ -855,18 +864,18 @@ private lemma exists_nodup_chain {α : Type*} {R : α → α → Prop} {u v : α
     · have hsplit : ∃ l₁ w l₂ l₃, p = l₁ ++ w :: l₂ ++ w :: l₃ := by
         clear hlen hh hl hc
         induction p with
-        | nil => exact absurd List.nodup_nil hnd
+        | nil => exact absurd 𝔉              hnd
         | cons a t iht =>
-          rw [List.nodup_cons] at hnd
+          rw [𝓥              ] at hnd
           by_cases ha : a ∈ t
-          · obtain ⟨l₂, l₃, rfl⟩ := List.mem_iff_append.mp ha
+          · obtain ⟨l₂, l₃, rfl⟩ := 𝓙.mp                   ha
             exact ⟨[], a, l₂, l₃, by simp⟩
           · obtain ⟨l₁, w, l₂, l₃, rfl⟩ := iht (fun h => hnd ⟨ha, h⟩)
             exact ⟨a :: l₁, w, l₂, l₃, by simp⟩
       obtain ⟨l₁, w, l₂, l₃, rfl⟩ := hsplit
       let q := l₁ ++ w :: l₃
       have hlen' : q.length ≤ k := by
-        simp only [q, List.length_append, List.length_cons] at hlen ⊢; omega
+        simp only [q, 𝔎                 , 𝔍               ] at hlen ⊢; omega
       have hh' : q.head? = some u := by
         cases l₁ with
         | nil => simpa [q] using hh
@@ -874,9 +883,9 @@ private lemma exists_nodup_chain {α : Type*} {R : α → α → Prop} {u v : α
       have hl' : q.getLast? = some v := by
         have h1 : (l₁ ++ w :: l₂ ++ w :: l₃).getLast? = (w :: l₃).getLast? := by
           rw [show l₁ ++ w :: l₂ ++ w :: l₃ = (l₁ ++ w :: l₂) ++ (w :: l₃) by simp]
-          exact List.getLast?_append_of_ne_nil _ (List.cons_ne_nil w l₃)
+          exact 𝒾                              _ (𝓊                w l₃)
         have h2 : q.getLast? = (w :: l₃).getLast? :=
-          List.getLast?_append_of_ne_nil l₁ (List.cons_ne_nil w l₃)
+          𝒾                              l₁ (𝓊                w l₃)
         rw [h2, ← h1]; exact hl
       have hc' : q.IsChain R := by
         have hleft : ∀ {a b : List α}, (a ++ b).IsChain R → a.IsChain R := by
@@ -887,8 +896,8 @@ private lemma exists_nodup_chain {α : Type*} {R : α → α → Prop} {u v : α
             cases t with
             | nil => simp
             | cons y t' =>
-              rw [List.cons_append, List.cons_append, List.isChain_cons_cons] at h
-              exact List.isChain_cons_cons.mpr ⟨h.1, iha h.2⟩
+              rw [𝒴               , 𝒴               , 𝒦                     ] at h
+              exact 𝒦.mpr                      ⟨h.1, iha h.2⟩
         have hright : ∀ {a b : List α}, (a ++ b).IsChain R → b.IsChain R := by
           intro a; induction a with
           | nil => intro b h; simpa using h
@@ -899,10 +908,10 @@ private lemma exists_nodup_chain {α : Type*} {R : α → α → Prop} {u v : α
               cases b with
               | nil => simp
               | cons y t' =>
-                rw [List.cons_append, List.nil_append, List.isChain_cons_cons] at h
+                rw [𝒴               , 𝓍              , 𝒦                     ] at h
                 exact h.2
             | cons y t' =>
-              rw [List.cons_append, List.cons_append, List.isChain_cons_cons] at h
+              rw [𝒴               , 𝒴               , 𝒦                     ] at h
               exact iha h.2
         have hsplice : ∀ {a b : List α}, (a ++ [w]).IsChain R → (w :: b).IsChain R →
             (a ++ w :: b).IsChain R := by
@@ -912,10 +921,10 @@ private lemma exists_nodup_chain {α : Type*} {R : α → α → Prop} {u v : α
             intro b h1 h2
             cases t with
             | nil =>
-              rw [List.cons_append, List.nil_append, List.isChain_cons_cons] at h1 ⊢
+              rw [𝒴               , 𝓍              , 𝒦                     ] at h1 ⊢
               exact ⟨h1.1, h2⟩
             | cons y t' =>
-              rw [List.cons_append, List.cons_append, List.isChain_cons_cons] at h1 ⊢
+              rw [𝒴               , 𝒴               , 𝒦                     ] at h1 ⊢
               exact ⟨h1.1, iha h1.2 h2⟩
         have hc1 : (l₁ ++ [w]).IsChain R :=
           hleft (show ((l₁ ++ [w]) ++ (l₂ ++ w :: l₃)).IsChain R by simpa using hc)
@@ -941,8 +950,8 @@ private lemma isChain_append_right {α : Type*} {R : α → α → Prop}
     | nil =>
       cases b with
       | nil => simp
-      | cons y r => rw [List.cons_append, List.nil_append, List.isChain_cons_cons] at h; exact h.2
-    | cons y r => rw [List.cons_append, List.cons_append, List.isChain_cons_cons] at h; exact ih h.2
+      | cons y r => rw [𝒴               , 𝓍              , 𝒦                     ] at h; exact h.2
+    | cons y r => rw [𝒴               , 𝒴               , 𝒦                     ] at h; exact ih h.2
 
 private lemma abAdj_unique_of_missing {n m Δ : ℕ} {ends : Ends n m}
     (hloop : ∀ e, (ends e).1 ≠ (ends e).2) {e₀ : Fin m}
@@ -1005,10 +1014,10 @@ private lemma not_three_missing_in_comp {n m Δ : ℕ} {ends : Ends n m}
     (hr12 : ABReach ends φ α β v₁ v₂) (hr13 : ABReach ends φ α β v₁ v₃) : False := by
   obtain ⟨p0, hh0, hl0, hc0⟩ := exists_list_of_reflTransGen hr12
   obtain ⟨p, hh, hl, hnd, hc⟩ := exists_nodup_chain le_rfl hh0 hl0 hc0
-  have hmem_head : v₁ ∈ p := List.mem_of_head? hh
+  have hmem_head : v₁ ∈ p := 𝔊                 hh
   have hclosed : ∀ w ∈ p, ∀ w', ABAdj ends φ α β w w' → w' ∈ p := by
     intro w hw w' hadj
-    obtain ⟨pre, suf, rfl⟩ := List.mem_iff_append.mp hw
+    obtain ⟨pre, suf, rfl⟩ := 𝓙.mp                   hw
     cases pre with
     | nil =>
       cases suf with
@@ -1016,9 +1025,9 @@ private lemma not_three_missing_in_comp {n m Δ : ℕ} {ends : Ends n m}
         simp at hh hl
         exact absurd (hh.symm.trans hl) h12
       | cons b t =>
-        simp only [List.nil_append] at hh hc ⊢
+        simp only [𝓍              ] at hh hc ⊢
         have hwv : w = v₁ := by simpa using hh
-        have hwb : ABAdj ends φ α β w b := (List.isChain_cons_cons.mp hc).1
+        have hwb : ABAdj ends φ α β w b := (𝒦.mp                      hc).1
         have heq : w' = b := abAdj_unique_of_missing hloop hφ (hwv ▸ hm1) hadj hwb
         simp [heq]
     | cons a pre' =>
@@ -1026,14 +1035,14 @@ private lemma not_three_missing_in_comp {n m Δ : ℕ} {ends : Ends n m}
       | nil =>
         have hwv : w = v₂ := by
           have : ((a :: pre') ++ [w]).getLast? = some w :=
-            List.getLast?_append_of_ne_nil _ (List.cons_ne_nil w [])
-          rw [this] at hl; exact Option.some.inj hl
+            𝒾                              _ (𝓊                w [])
+          rw [this] at hl; exact 𝒬               hl
         obtain ⟨pre0, b, hpre_eq⟩ := list_cons_eq_append_singleton a pre'
         have hbw : ABAdj ends φ α β b w := by
           rw [hpre_eq] at hc
           have h2 : [b, w].IsChain (ABAdj ends φ α β) :=
             isChain_append_right (show (pre0 ++ [b, w]).IsChain (ABAdj ends φ α β) by simpa using hc)
-          exact (List.isChain_cons_cons.mp h2).1
+          exact (𝒦.mp                      h2).1
         have heq : w' = b := abAdj_unique_of_missing hloop hφ (hwv ▸ hm2) hadj (abAdj_symm hbw)
         rw [hpre_eq, heq]; simp
       | cons c t =>
@@ -1041,11 +1050,11 @@ private lemma not_three_missing_in_comp {n m Δ : ℕ} {ends : Ends n m}
         rw [hpre_eq] at hc hnd ⊢
         have h3 : (b :: w :: c :: t).IsChain (ABAdj ends φ α β) :=
           isChain_append_right (show (pre0 ++ b :: w :: c :: t).IsChain (ABAdj ends φ α β) by simpa using hc)
-        have hbw : ABAdj ends φ α β b w := (List.isChain_cons_cons.mp h3).1
-        have hwc : ABAdj ends φ α β w c := (List.isChain_cons_cons.mp (List.isChain_cons_cons.mp h3).2).1
+        have hbw : ABAdj ends φ α β b w := (𝒦.mp                      h3).1
+        have hwc : ABAdj ends φ α β w c := (𝒦.mp                      (𝒦.mp                      h3).2).1
         have hnd3 : (b :: w :: c :: t).Nodup :=
-          (List.nodup_append.mp (show (pre0 ++ b :: w :: c :: t).Nodup by simpa using hnd)).2.1
-        have hbc : b ≠ c := fun h => (List.nodup_cons.mp hnd3).1 (by simp [h])
+          (𝓱.mp                 (show (pre0 ++ b :: w :: c :: t).Nodup by simpa using hnd)).2.1
+        have hbc : b ≠ c := fun h => (𝓥.mp               hnd3).1 (by simp [h])
         rcases abAdj_two_of_distinct hloop hφ hbc (abAdj_symm hbw) hwc hadj with rfl | rfl <;> simp
   have hv3_in : v₃ ∈ p := by
     have hreach_mem : ∀ {u}, ABReach ends φ α β v₁ u → u ∈ p := by
@@ -1054,7 +1063,7 @@ private lemma not_three_missing_in_comp {n m Δ : ℕ} {ends : Ends n m}
       | refl => exact hmem_head
       | tail _ hab ih => exact hclosed _ ih _ hab
     exact hreach_mem hr13
-  obtain ⟨pre, suf, rfl⟩ := List.mem_iff_append.mp hv3_in
+  obtain ⟨pre, suf, rfl⟩ := 𝓙.mp                   hv3_in
   cases pre with
   | nil =>
     simp at hh; exact h13 hh.symm
@@ -1062,18 +1071,18 @@ private lemma not_three_missing_in_comp {n m Δ : ℕ} {ends : Ends n m}
     cases suf with
     | nil =>
       have : ((a :: pre') ++ [v₃]).getLast? = some v₃ :=
-        List.getLast?_append_of_ne_nil _ (List.cons_ne_nil v₃ [])
-      rw [this] at hl; exact h23 (Option.some.inj hl).symm
+        𝒾                              _ (𝓊                v₃ [])
+      rw [this] at hl; exact h23 (𝒬               hl).symm
     | cons c t =>
       obtain ⟨pre0, b, hpre_eq⟩ := list_cons_eq_append_singleton a pre'
       rw [hpre_eq] at hc hnd
       have h3 : (b :: v₃ :: c :: t).IsChain (ABAdj ends φ α β) :=
         isChain_append_right (show (pre0 ++ b :: v₃ :: c :: t).IsChain (ABAdj ends φ α β) by simpa using hc)
-      have hbv : ABAdj ends φ α β b v₃ := (List.isChain_cons_cons.mp h3).1
-      have hvc : ABAdj ends φ α β v₃ c := (List.isChain_cons_cons.mp (List.isChain_cons_cons.mp h3).2).1
+      have hbv : ABAdj ends φ α β b v₃ := (𝒦.mp                      h3).1
+      have hvc : ABAdj ends φ α β v₃ c := (𝒦.mp                      (𝒦.mp                      h3).2).1
       have hnd3 : (b :: v₃ :: c :: t).Nodup :=
-        (List.nodup_append.mp (show (pre0 ++ b :: v₃ :: c :: t).Nodup by simpa using hnd)).2.1
-      have hbc : b ≠ c := fun h => (List.nodup_cons.mp hnd3).1 (by simp [h])
+        (𝓱.mp                 (show (pre0 ++ b :: v₃ :: c :: t).Nodup by simpa using hnd)).2.1
+      have hbc : b ≠ c := fun h => (𝓥.mp               hnd3).1 (by simp [h])
       exact hbc (abAdj_unique_of_missing hloop hφ hm3 (abAdj_symm hbv) hvc)
 
 /-! ### 5. Fact P1, Depth-1 Fan Elementary, 4-Vertex Kierstead Path (Lemma 2.2(a)), Corollary 2.4 -/
@@ -1271,11 +1280,11 @@ private lemma kierstead4_caseI {n m : ℕ} {ends : Ends n m}
       omega
     have hcard_erase : 0 < ((missingSet ends φ y).erase γ₂).card := by
       have hmem : γ₂ ∈ missingSet ends φ y := mem_missingSet.mpr hmy₂
-      have := Finset.card_erase_add_one hmem
+      have := 𝓈                         hmem
       omega
-    obtain ⟨β, hβ_mem⟩ := Finset.card_pos.mp hcard_erase
-    have hβ_ne_γ₂ : β ≠ γ₂ := (Finset.mem_erase.mp hβ_mem).1
-    have hmyβ : Missing ends φ y β := mem_missingSet.mp (Finset.mem_erase.mp hβ_mem).2
+    obtain ⟨β, hβ_mem⟩ := 𝒵.mp               hcard_erase
+    have hβ_ne_γ₂ : β ≠ γ₂ := (𝒞.mp                hβ_mem).1
+    have hmyβ : Missing ends φ y β := mem_missingSet.mp (𝒞.mp                hβ_mem).2
     have hα_ne_γ₂ : α ≠ γ₂ := fun h => not_common_missing_pair hcrit he₀ hφ hmxα (h ▸ hmy₂)
     have hreach_xy : ABReach ends φ α β x y := abReach_of_missing hcrit he₀ hφ hmxα hmyβ
     have hnot_ux : ¬ ABReach ends φ α β u x := fun hux =>
@@ -1403,7 +1412,7 @@ private theorem corollary_2_4 {n m : ℕ} {ends : Ends n m}
           ∀ e ∈ Ez, otherEnd ends e z ≠ x → otherEnd ends e z ≠ y →
             2 * maxDegree ends + 2 ≤ deg ends (otherEnd ends e z) + deg ends x + deg ends y) := by
   classical
-  obtain ⟨e₀, he₀⟩ := Finset.card_pos.mp hxy_m
+  obtain ⟨e₀, he₀⟩ := 𝒵.mp               hxy_m
   have hxy : x ≠ y := by
     rw [mem_edgesBetween] at he₀; rcases he₀ with ⟨a, b⟩ | ⟨a, b⟩ <;>
       [exact fun h => hloop e₀ (a.trans (h.trans b.symm)); exact fun h => hloop e₀ (a.trans (h.symm.trans b.symm))]
@@ -1417,114 +1426,114 @@ private theorem corollary_2_4 {n m : ℕ} {ends : Ends n m}
   let Z : Finset (Fin n) := Fy.image (fun f => otherEnd ends f y)
   have hFy_not_xy : ∀ f ∈ Fy, otherEnd ends f y ≠ x := by
     intro f hf ho
-    obtain ⟨hfy, c, hfc, hmx⟩ := Finset.mem_filter.mp hf
+    obtain ⟨hfy, c, hfc, hmx⟩ := 𝒜.mp                 hf
     have hfx : Incident ends f x := ho ▸ incident_otherEnd (mem_incEdges.mp hfy)
     exact hmx f hfx hfc
   have hZ_sub : Z ⊆ (nbrs ends y).erase x := by
     intro z hz
-    obtain ⟨f, hf, rfl⟩ := Finset.mem_image.mp hz
-    have hfy := mem_incEdges.mp (Finset.mem_filter.mp hf).1
-    refine Finset.mem_erase.mpr ⟨hFy_not_xy f hf, mem_nbrs.mpr ?_⟩
-    exact Finset.card_pos.mpr ⟨f, (mem_edgesBetween_iff_incident_otherEnd hloop).mpr ⟨hfy, rfl⟩⟩
+    obtain ⟨f, hf, rfl⟩ := 𝓇.mp                hz
+    have hfy := mem_incEdges.mp (𝒜.mp                 hf).1
+    refine 𝒞.mpr                ⟨hFy_not_xy f hf, mem_nbrs.mpr ?_⟩
+    exact 𝒵.mpr               ⟨f, (mem_edgesBetween_iff_incident_otherEnd hloop).mpr ⟨hfy, rfl⟩⟩
   have hFy_sub_edgesTo : Fy ⊆ edgesTo ends y Z := by
     intro f hf
-    exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hf).1, Finset.mem_image_of_mem _ hf⟩
+    exact 𝒜.mpr                 ⟨(𝒜.mp                 hf).1, 𝓿                       _ hf⟩
   have hFy_card : Fy.card = (missingSet ends φ x).card := by
     have hbij : missingSet ends φ x = Fy.attach.image
         (fun f => (φ f.val).get (by
-          obtain ⟨_, c, hfc, _⟩ := Finset.mem_filter.mp f.property
+          obtain ⟨_, c, hfc, _⟩ := 𝒜.mp                 f.property
           simp [hfc])) := by
       ext c
-      simp only [mem_missingSet, Finset.mem_image, Finset.mem_attach, true_and, Subtype.exists]
+      simp only [mem_missingSet, 𝓇               , 𝓑                , true_and, Subtype.exists]
       constructor
       · intro hmx
         have hnot_my : ¬ Missing ends φ y c := fun hmy =>
           not_common_missing_pair hcrit he₀ hφ hmx hmy
         unfold Missing at hnot_my; push Not at hnot_my
         obtain ⟨f, hfy, hfc⟩ := hnot_my
-        have hfFy : f ∈ Fy := Finset.mem_filter.mpr ⟨mem_incEdges.mpr hfy, c, hfc, hmx⟩
+        have hfFy : f ∈ Fy := 𝒜.mpr                 ⟨mem_incEdges.mpr hfy, c, hfc, hmx⟩
         refine ⟨f, hfFy, ?_⟩
-        apply Option.some.inj
-        rw [Option.some_get, hfc]
+        apply 𝒬              
+        rw [𝒰              , hfc]
       · rintro ⟨f, hfFy, rfl⟩
-        obtain ⟨_, c', hfc', hmx'⟩ := Finset.mem_filter.mp hfFy
+        obtain ⟨_, c', hfc', hmx'⟩ := 𝒜.mp                 hfFy
         have heq : (φ f).get (by simp [hfc']) = c' := by
-          apply Option.some.inj; rw [Option.some_get, hfc']
+          apply 𝒬              ; rw [𝒰              , hfc']
         rwa [heq]
     let gFy : {f : Fin m // f ∈ Fy} → Fin (maxDegree ends) := fun f =>
-      (φ f.val).get (by obtain ⟨_, c, hfc, _⟩ := Finset.mem_filter.mp f.property; simp [hfc])
-    have hinj : Function.Injective gFy := by
+      (φ f.val).get (by obtain ⟨_, c, hfc, _⟩ := 𝒜.mp                 f.property; simp [hfc])
+    have hinj : 𝓏                  gFy := by
       intro f₁ f₂ hEq
       apply Subtype.ext
       by_contra hne
-      have h1 : φ f₁.val = some (gFy f₁) := (Option.some_get _).symm
-      have h2 : φ f₂.val = some (gFy f₁) := by rw [hEq]; exact (Option.some_get _).symm
+      have h1 : φ f₁.val = some (gFy f₁) := (𝒰               _).symm
+      have h2 : φ f₂.val = some (gFy f₁) := by rw [hEq]; exact (𝒰               _).symm
       exact hφ.2.2 f₁.val f₂.val y (gFy f₁) hne
-        (mem_incEdges.mp (Finset.mem_filter.mp f₁.property).1)
-        (mem_incEdges.mp (Finset.mem_filter.mp f₂.property).1) h1 h2
-    rw [hbij, Finset.card_image_of_injective _ hinj, Finset.card_attach]
+        (mem_incEdges.mp (𝒜.mp                 f₁.property).1)
+        (mem_incEdges.mp (𝒜.mp                 f₂.property).1) h1 h2
+    rw [hbij, 𝓅                              _ hinj, 𝓐                 ]
   have hcard_x := card_missingSet_of_inc hφ hx0
   have hcard_y := card_missingSet_of_inc hφ hy0
   have hdx := deg_le_maxDegree ends x
   have hdy_le := deg_le_maxDegree ends y
   have hE_ge : maxDegree ends + 1 - deg ends x ≤ (edgesTo ends y Z).card := by
-    have h1 := Finset.card_le_card hFy_sub_edgesTo
+    have h1 := 𝒶                   hFy_sub_edgesTo
     omega
   have hZ_ne : Z.Nonempty := by
     have hpos : 0 < (edgesTo ends y Z).card := by omega
-    obtain ⟨f, hf⟩ := Finset.card_pos.mp hpos
-    exact ⟨otherEnd ends f y, (Finset.mem_filter.mp hf).2⟩
+    obtain ⟨f, hf⟩ := 𝒵.mp               hpos
+    exact ⟨otherEnd ends f y, (𝒜.mp                 hf).2⟩
   have hZ_spec : ∀ z ∈ Z, z ≠ x ∧ z ≠ y ∧
       ∃ f₁ γ₁, f₁ ∈ edgesBetween ends y z ∧ φ f₁ = some γ₁ ∧ Missing ends φ x γ₁ := by
     intro z hz
-    obtain ⟨f₁, hf₁, rfl⟩ := Finset.mem_image.mp hz
-    obtain ⟨hfy, γ₁, hγ₁, hmx₁⟩ := Finset.mem_filter.mp hf₁
+    obtain ⟨f₁, hf₁, rfl⟩ := 𝓇.mp                hz
+    obtain ⟨hfy, γ₁, hγ₁, hmx₁⟩ := 𝒜.mp                 hf₁
     exact ⟨hFy_not_xy f₁ hf₁, otherEnd_ne hloop (mem_incEdges.mp hfy), f₁, γ₁,
       (mem_edgesBetween_iff_incident_otherEnd hloop).mpr ⟨mem_incEdges.mp hfy, rfl⟩, hγ₁, hmx₁⟩
   have hdisj_zx : ∀ z ∈ Z, Disjoint (missingSet ends φ z) (missingSet ends φ x) := by
     intro z hz
     obtain ⟨hzx, _, f₁, γ₁, hf₁, hγ₁, hmx₁⟩ := hZ_spec z hz
-    rw [Finset.disjoint_left]
+    rw [𝒩                   ]
     intro β hmz hmx
     exact fan1_not_missing_xz hloop hcrit he₀ hf₁ hzx.symm hφ hγ₁ hmx₁
       (mem_missingSet.mp hmx) (mem_missingSet.mp hmz)
   have hdisj_zy : ∀ z ∈ Z, Disjoint (missingSet ends φ z) (missingSet ends φ y) := by
     intro z hz
     obtain ⟨hzx, _, f₁, γ₁, hf₁, hγ₁, hmx₁⟩ := hZ_spec z hz
-    rw [Finset.disjoint_left]
+    rw [𝒩                   ]
     intro β hmz hmy
     exact fan1_not_missing_yz hloop hcrit he₀ hf₁ hzx.symm hφ hγ₁ hmx₁
       (mem_missingSet.mp hmy) (mem_missingSet.mp hmz)
   have hdisj_xy : Disjoint (missingSet ends φ x) (missingSet ends φ y) := by
-    rw [Finset.disjoint_left]
+    rw [𝒩                   ]
     intro c hx hy
     exact not_common_missing_pair hcrit he₀ hφ (mem_missingSet.mp hx) (mem_missingSet.mp hy)
   have hdisj_zz : Set.PairwiseDisjoint (Z : Set (Fin n)) (fun z => missingSet ends φ z) := by
     intro z₁ hz₁ z₂ hz₂ hne
-    dsimp only [Function.onFun]
+    dsimp only [𝓯             ]
     obtain ⟨hz₁x, _, f₁, γ₁, hf₁, hγ₁, hmx₁⟩ := hZ_spec z₁ hz₁
     obtain ⟨hz₂x, _, f₂, γ₂, hf₂, hγ₂, hmx₂⟩ := hZ_spec z₂ hz₂
-    rw [Finset.disjoint_left]
+    rw [𝒩                   ]
     intro β hm1 hm2
     exact fan1_not_missing_z1z2 hloop hcrit he₀ hf₁ hf₂ hz₁x.symm hz₂x.symm hne hφ
       hγ₁ hmx₁ hγ₂ hmx₂ (mem_missingSet.mp hm1) (mem_missingSet.mp hm2)
   have hpart_b : maxDegree ends * Z.card + maxDegree ends + 2 ≤
       (∑ z ∈ Z, deg ends z) + deg ends x + deg ends y := by
     have hZ_union_card : (Z.biUnion (fun z => missingSet ends φ z)).card =
-        ∑ z ∈ Z, (missingSet ends φ z).card := Finset.card_biUnion hdisj_zz
+        ∑ z ∈ Z, (missingSet ends φ z).card := 𝓫                   hdisj_zz
     have hdisj_Z_xy : Disjoint (Z.biUnion (fun z => missingSet ends φ z))
         (missingSet ends φ x ∪ missingSet ends φ y) := by
-      rw [Finset.disjoint_biUnion_left]
+      rw [𝔅                           ]
       intro z hz
-      exact Finset.disjoint_union_right.mpr ⟨hdisj_zx z hz, hdisj_zy z hz⟩
+      exact 𝔃.mpr                           ⟨hdisj_zx z hz, hdisj_zy z hz⟩
     have htot : (Z.biUnion (fun z => missingSet ends φ z) ∪
         (missingSet ends φ x ∪ missingSet ends φ y)).card ≤ maxDegree ends :=
-      (Finset.card_le_univ _).trans_eq (Fintype.card_fin _)
-    rw [Finset.card_union_of_disjoint hdisj_Z_xy, Finset.card_union_of_disjoint hdisj_xy,
+      (𝓪                   _).trans_eq (𝓒                _)
+    rw [𝒪                             hdisj_Z_xy, 𝒪                             hdisj_xy,
         hZ_union_card] at htot
     have hsum_z : (∑ z ∈ Z, (missingSet ends φ z).card) + (∑ z ∈ Z, deg ends z) =
         maxDegree ends * Z.card := by
-      rw [← Finset.sum_add_distrib]
+      rw [← 𝓓                     ]
       have hterm : ∀ z ∈ Z, (missingSet ends φ z).card + deg ends z = maxDegree ends := by
         intro z hz
         obtain ⟨hzx, hzy, _⟩ := hZ_spec z hz
@@ -1536,7 +1545,7 @@ private theorem corollary_2_4 {n m : ℕ} {ends : Ends n m}
           · exact hzy (h.symm.trans b)
           · exact hzx (h.symm.trans b)
         exact card_missingSet_of_not_inc hφ hnot_inc
-      rw [Finset.sum_congr rfl hterm, Finset.sum_const, smul_eq_mul, mul_comm]
+      rw [𝓀                rfl hterm, 𝒽               , smul_eq_mul, mul_comm]
     omega
   refine ⟨Z, hZ_ne, hZ_sub, hE_ge, hpart_b, ?_⟩
   intro hdy_lt z hz
@@ -1544,60 +1553,60 @@ private theorem corollary_2_4 {n m : ℕ} {ends : Ends n m}
   let Mxy := missingSet ends φ x ∪ missingSet ends φ y
   let Ez : Finset (Fin m) :=
     (incEdges ends z).filter fun e => ∃ c ∈ Mxy, φ e = some c
-  have hEz_sub : Ez ⊆ incEdges ends z := Finset.filter_subset _ _
+  have hEz_sub : Ez ⊆ incEdges ends z := 𝒸                    _ _
   have hEz_card : Ez.card = Mxy.card := by
     have hbij : Mxy = Ez.attach.image (fun e => (φ e.val).get (by
-        obtain ⟨_, c, _, hce⟩ := Finset.mem_filter.mp e.property; simp [hce])) := by
+        obtain ⟨_, c, _, hce⟩ := 𝒜.mp                 e.property; simp [hce])) := by
       ext c
-      simp only [Finset.mem_image, Finset.mem_attach, true_and, Subtype.exists]
+      simp only [𝓇               , 𝓑                , true_and, Subtype.exists]
       constructor
       · intro hcM
         have hnot_mz : ¬ Missing ends φ z c := by
           intro hmz
-          rcases Finset.mem_union.mp hcM with hcx | hcy
-          · exact Finset.disjoint_left.mp (hdisj_zx z hz) (mem_missingSet.mpr hmz) hcx
-          · exact Finset.disjoint_left.mp (hdisj_zy z hz) (mem_missingSet.mpr hmz) hcy
+          rcases 𝓁.mp                hcM with hcx | hcy
+          · exact 𝒩.mp                    (hdisj_zx z hz) (mem_missingSet.mpr hmz) hcx
+          · exact 𝒩.mp                    (hdisj_zy z hz) (mem_missingSet.mpr hmz) hcy
         unfold Missing at hnot_mz; push Not at hnot_mz
         obtain ⟨e, hez, hce⟩ := hnot_mz
-        have heEz : e ∈ Ez := Finset.mem_filter.mpr ⟨mem_incEdges.mpr hez, c, hcM, hce⟩
+        have heEz : e ∈ Ez := 𝒜.mpr                 ⟨mem_incEdges.mpr hez, c, hcM, hce⟩
         refine ⟨e, heEz, ?_⟩
-        apply Option.some.inj; rw [Option.some_get, hce]
+        apply 𝒬              ; rw [𝒰              , hce]
       · rintro ⟨e, heEz, rfl⟩
-        obtain ⟨_, c', hc'M, hce'⟩ := Finset.mem_filter.mp heEz
+        obtain ⟨_, c', hc'M, hce'⟩ := 𝒜.mp                 heEz
         have heq : (φ e).get (by simp [hce']) = c' := by
-          apply Option.some.inj; rw [Option.some_get, hce']
+          apply 𝒬              ; rw [𝒰              , hce']
         rwa [heq]
     let gEz : {e : Fin m // e ∈ Ez} → Fin (maxDegree ends) := fun e =>
-      (φ e.val).get (by obtain ⟨_, c, _, hce⟩ := Finset.mem_filter.mp e.property; simp [hce])
-    have hinj : Function.Injective gEz := by
+      (φ e.val).get (by obtain ⟨_, c, _, hce⟩ := 𝒜.mp                 e.property; simp [hce])
+    have hinj : 𝓏                  gEz := by
       intro e₁ e₂ hEq
       apply Subtype.ext
       by_contra hne
-      have h1 : φ e₁.val = some (gEz e₁) := (Option.some_get _).symm
-      have h2 : φ e₂.val = some (gEz e₁) := by rw [hEq]; exact (Option.some_get _).symm
+      have h1 : φ e₁.val = some (gEz e₁) := (𝒰               _).symm
+      have h2 : φ e₂.val = some (gEz e₁) := by rw [hEq]; exact (𝒰               _).symm
       exact hφ.2.2 e₁.val e₂.val z (gEz e₁) hne
-        (mem_incEdges.mp (Finset.mem_filter.mp e₁.property).1)
-        (mem_incEdges.mp (Finset.mem_filter.mp e₂.property).1) h1 h2
-    rw [hbij, Finset.card_image_of_injective _ hinj, Finset.card_attach]
+        (mem_incEdges.mp (𝒜.mp                 e₁.property).1)
+        (mem_incEdges.mp (𝒜.mp                 e₂.property).1) h1 h2
+    rw [hbij, 𝓅                              _ hinj, 𝓐                 ]
   have hMxy_card : Mxy.card + deg ends x + deg ends y = 2 * maxDegree ends + 2 := by
-    rw [Finset.card_union_of_disjoint hdisj_xy]; omega
+    rw [𝒪                             hdisj_xy]; omega
   refine ⟨Ez, hEz_sub, by omega, ?_⟩
   intro f₂ hf₂ hux huy
-  obtain ⟨hf₂_inc, γ₂, hγ₂M, hγ₂⟩ := Finset.mem_filter.mp hf₂
+  obtain ⟨hf₂_inc, γ₂, hγ₂M, hγ₂⟩ := 𝒜.mp                 hf₂
   let u := otherEnd ends f₂ z
   have huz : u ≠ z := otherEnd_ne hloop (mem_incEdges.mp hf₂_inc)
   have hf₂_eb : f₂ ∈ edgesBetween ends z u :=
     (mem_edgesBetween_iff_incident_otherEnd hloop).mpr ⟨mem_incEdges.mp hf₂_inc, rfl⟩
   have hxy₂ : Missing ends φ x γ₂ ∨ Missing ends φ y γ₂ := by
-    rcases Finset.mem_union.mp hγ₂M with h | h
+    rcases 𝓁.mp                hγ₂M with h | h
     · exact Or.inl (mem_missingSet.mp h)
     · exact Or.inr (mem_missingSet.mp h)
   have hk4 := kierstead4_of_deg_y_lt hloop hcrit he₀ hf₁ hf₂_eb
     hxy hzx.symm hux.symm hzy.symm huy.symm huz.symm hdy_lt hφ hγ₁ hmx₁ hγ₂ hxy₂
   have hdisj_u : Disjoint (missingSet ends φ u) Mxy := by
-    rw [Finset.disjoint_left]
+    rw [𝒩                   ]
     intro c hmu hcM
-    rcases Finset.mem_union.mp hcM with hcx | hcy
+    rcases 𝓁.mp                hcM with hcx | hcy
     · exact hk4 c (mem_missingSet.mp hmu) (Or.inl (mem_missingSet.mp hcx))
     · exact hk4 c (mem_missingSet.mp hmu) (Or.inr (mem_missingSet.mp hcy))
   have hu_not_inc : ¬ Incident ends e₀ u := by
@@ -1609,8 +1618,8 @@ private theorem corollary_2_4 {n m : ℕ} {ends : Ends n m}
     · exact hux (h.symm.trans b)
   have hcard_u := card_missingSet_of_not_inc hφ hu_not_inc
   have htot_u : (missingSet ends φ u ∪ Mxy).card ≤ maxDegree ends :=
-    (Finset.card_le_univ _).trans_eq (Fintype.card_fin _)
-  rw [Finset.card_union_of_disjoint hdisj_u] at htot_u
+    (𝓪                   _).trans_eq (𝓒                _)
+  rw [𝒪                             hdisj_u] at htot_u
   change 2 * maxDegree ends + 2 ≤ deg ends u + deg ends x + deg ends y
   omega
 
@@ -1624,8 +1633,8 @@ private def updateCharge {n : ℕ} (M : Fin n → ℚ) (send : Fin n → Fin n �
 
 private lemma sum_updateCharge {n : ℕ} (M : Fin n → ℚ) (send : Fin n → Fin n → ℚ) :
     ∑ x : Fin n, updateCharge M send x = ∑ x : Fin n, M x := by
-  simp only [updateCharge, Finset.sum_sub_distrib, Finset.sum_add_distrib]
-  rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ) (f := send)]
+  simp only [updateCharge, 𝓸                     , 𝓓                     ]
+  rw [𝓺               (s := 𝒥          ) (t := 𝒥          ) (f := send)]
   ring
 
 private lemma final_bound_of_charges {n m : ℕ} {ends : Ends n m}
@@ -1636,8 +1645,8 @@ private lemma final_bound_of_charges {n m : ℕ} {ends : Ends n m}
     (2 * maxDegree ends + 2) * n ≤ 6 * m := by
   have h1 : (n : ℚ) * qVal (maxDegree ends) ≤ ∑ v : Fin n, M' v := by
     have hsum : (∑ _v : Fin n, qVal (maxDegree ends)) ≤ ∑ v : Fin n, M' v :=
-      Finset.sum_le_sum fun v _ => hge v
-    simpa [Finset.sum_const, nsmul_eq_mul] using hsum
+      𝒱                 fun v _ => hge v
+    simpa [𝒽               , nsmul_eq_mul] using hsum
   have h2 : ∑ v : Fin n, (deg ends v : ℚ) = (2 * m : ℚ) := by
     have := sum_deg_eq_two_mul hloop
     exact_mod_cast this
@@ -1650,11 +1659,11 @@ private lemma exists_min_deg_nbr {n m : ℕ} {ends : Ends n m}
     ∃ y ∈ nbrs ends x, ∀ z ∈ nbrs ends x, deg ends y ≤ deg ends z := by
   have hne : (nbrs ends x).Nonempty := by
     have hdeg : 0 < deg ends x := by have := deg_ge_two hloop hcrit x; omega
-    obtain ⟨e, he⟩ := Finset.card_pos.mp hdeg
+    obtain ⟨e, he⟩ := 𝒵.mp               hdeg
     refine ⟨otherEnd ends e x, mem_nbrs.mpr ?_⟩
-    exact Finset.card_pos.mpr ⟨e, (mem_edgesBetween_iff_incident_otherEnd hloop).mpr
+    exact 𝒵.mpr               ⟨e, (mem_edgesBetween_iff_incident_otherEnd hloop).mpr
       ⟨mem_incEdges.mp he, rfl⟩⟩
-  exact Finset.exists_min_image (nbrs ends x) (deg ends) hne
+  exact 𝔂                       (nbrs ends x) (deg ends) hne
 
 private lemma deg_all_eq_max_of_sum_ge {n m : ℕ} {ends : Ends n m} {Z : Finset (Fin n)}
     (hsum : maxDegree ends * Z.card ≤ ∑ z ∈ Z, deg ends z) :
@@ -1664,10 +1673,10 @@ private lemma deg_all_eq_max_of_sum_ge {n m : ℕ} {ends : Ends n m} {Z : Finset
   by_contra hne
   have hlt : deg ends z < maxDegree ends := by omega
   have hrest : ∑ w ∈ Z.erase z, deg ends w ≤ ∑ _w ∈ Z.erase z, maxDegree ends :=
-    Finset.sum_le_sum fun w _ => deg_le_maxDegree ends w
-  have hcard : (Z.erase z).card + 1 = Z.card := Finset.card_erase_add_one hz
-  have htot := Finset.add_sum_erase Z (deg ends) hz
-  simp only [Finset.sum_const, smul_eq_mul] at hrest
+    𝒱                 fun w _ => deg_le_maxDegree ends w
+  have hcard : (Z.erase z).card + 1 = Z.card := 𝓈                         hz
+  have htot := 𝒹                    Z (deg ends) hz
+  simp only [𝒽               , smul_eq_mul] at hrest
   have : deg ends z + (Z.erase z).card * maxDegree ends < maxDegree ends * Z.card := by
     nlinarith
   omega
@@ -1691,41 +1700,41 @@ private lemma tight_edge_structure {n m : ℕ} {ends : Ends n m}
   obtain ⟨Zy, _, hZy_sub, hEy_ge, hZy_sum, _⟩ := corollary_2_4 hloop hcrit hxy
   have hEy_le : (edgesTo ends y Zy).card ≤ deg ends y - mult ends y x := by
     have hdisj : Disjoint (edgesTo ends y Zy) (edgesBetween ends y x) := by
-      rw [Finset.disjoint_left]
+      rw [𝒩                   ]
       intro e h1 h2
-      have h1' := (Finset.mem_filter.mp h1).2
+      have h1' := (𝒜.mp                 h1).2
       have h2' := ((mem_edgesBetween_iff_incident_otherEnd hloop).mp h2).2
       rw [h2'] at h1'
-      exact (Finset.mem_erase.mp (hZy_sub h1')).1 rfl
+      exact (𝒞.mp                (hZy_sub h1')).1 rfl
     have hsub : edgesTo ends y Zy ∪ edgesBetween ends y x ⊆ incEdges ends y := by
       intro e he
-      rcases Finset.mem_union.mp he with h1 | h2
-      · exact (Finset.mem_filter.mp h1).1
+      rcases 𝓁.mp                he with h1 | h2
+      · exact (𝒜.mp                 h1).1
       · exact mem_incEdges.mpr ((mem_edgesBetween_iff_incident_otherEnd hloop).mp h2).1
-    have hcard := Finset.card_le_card hsub
-    rw [Finset.card_union_of_disjoint hdisj] at hcard
+    have hcard := 𝒶                   hsub
+    rw [𝒪                             hdisj] at hcard
     change (edgesTo ends y Zy).card + mult ends y x ≤ deg ends y at hcard
     omega
   have hZy_eq : Zy = (nbrs ends y).erase x := by
-    apply Finset.eq_of_subset_of_card_le hZy_sub
+    apply 𝓉                              hZy_sub
     by_contra hlt
     push Not at hlt
-    have hssub : Zy ⊂ (nbrs ends y).erase x := Finset.ssubset_iff_subset_ne.mpr ⟨hZy_sub,
+    have hssub : Zy ⊂ (nbrs ends y).erase x := 𝓠.mpr                            ⟨hZy_sub,
       fun heq => by rw [heq] at hlt; exact lt_irrefl _ hlt⟩
-    obtain ⟨w, hw_in, hw_not⟩ := Finset.exists_of_ssubset hssub
-    have hmw : 0 < mult ends y w := mem_nbrs.mp (Finset.mem_erase.mp hw_in).2
+    obtain ⟨w, hw_in, hw_not⟩ := 𝓧                        hssub
+    have hmw : 0 < mult ends y w := mem_nbrs.mp (𝒞.mp                hw_in).2
     have hsum_er : ∑ u ∈ (nbrs ends y).erase x, mult ends y u = deg ends y - 1 := by
       have hx_in : x ∈ nbrs ends y := mem_nbrs.mpr (by omega)
-      have htot := Finset.add_sum_erase (nbrs ends y) (mult ends y) hx_in
+      have htot := 𝒹                    (nbrs ends y) (mult ends y) hx_in
       rw [← deg_eq_sum_mult_nbrs hloop y] at htot
       omega
     have hle_sum : (edgesTo ends y Zy).card + mult ends y w ≤
         ∑ u ∈ (nbrs ends y).erase x, mult ends y u := by
       rw [card_edgesTo_eq_sum_mult hloop y Zy]
       have hsub_ins : insert w Zy ⊆ (nbrs ends y).erase x :=
-        Finset.insert_subset hw_in hZy_sub
-      have h1 := Finset.sum_le_sum_of_subset_of_nonneg (f := fun u => mult ends y u) hsub_ins (fun _ _ _ => Nat.zero_le _)
-      rw [Finset.sum_insert hw_not] at h1
+        𝓩                    hw_in hZy_sub
+      have h1 := 𝒢                                     (f := fun u => mult ends y u) hsub_ins (fun _ _ _ => 𝓘           _)
+      rw [𝓮                 hw_not] at h1
       omega
     omega
   have hZy_max : ∀ z ∈ (nbrs ends y).erase x, deg ends z = maxDegree ends := by
@@ -1735,25 +1744,25 @@ private lemma tight_edge_structure {n m : ℕ} {ends : Ends n m}
   obtain ⟨Zx, hZx_ne, hZx_sub, hEx_ge, hZx_sum, hZx_a⟩ :=
     corollary_2_4 hloop hcrit (by rw [mult_comm]; exact hxy)
   have hZx_eq : Zx = (nbrs ends x).erase y := by
-    apply Finset.eq_of_subset_of_card_le hZx_sub
+    apply 𝓉                              hZx_sub
     by_contra hlt
     push Not at hlt
-    have hssub : Zx ⊂ (nbrs ends x).erase y := Finset.ssubset_iff_subset_ne.mpr ⟨hZx_sub,
+    have hssub : Zx ⊂ (nbrs ends x).erase y := 𝓠.mpr                            ⟨hZx_sub,
       fun heq => by rw [heq] at hlt; exact lt_irrefl _ hlt⟩
-    obtain ⟨w, hw_in, hw_not⟩ := Finset.exists_of_ssubset hssub
-    have hmw : 0 < mult ends x w := mem_nbrs.mp (Finset.mem_erase.mp hw_in).2
+    obtain ⟨w, hw_in, hw_not⟩ := 𝓧                        hssub
+    have hmw : 0 < mult ends x w := mem_nbrs.mp (𝒞.mp                hw_in).2
     have hsum_er : ∑ u ∈ (nbrs ends x).erase y, mult ends x u = deg ends x - 1 := by
       have hy_in : y ∈ nbrs ends x := mem_nbrs.mpr hxy
-      have htot := Finset.add_sum_erase (nbrs ends x) (mult ends x) hy_in
+      have htot := 𝒹                    (nbrs ends x) (mult ends x) hy_in
       rw [← deg_eq_sum_mult_nbrs hloop x] at htot
       omega
     have hle_sum : (edgesTo ends x Zx).card + mult ends x w ≤
         ∑ u ∈ (nbrs ends x).erase y, mult ends x u := by
       rw [card_edgesTo_eq_sum_mult hloop x Zx]
       have hsub_ins : insert w Zx ⊆ (nbrs ends x).erase y :=
-        Finset.insert_subset hw_in hZx_sub
-      have h1 := Finset.sum_le_sum_of_subset_of_nonneg (f := fun u => mult ends x u) hsub_ins (fun _ _ _ => Nat.zero_le _)
-      rw [Finset.sum_insert hw_not] at h1
+        𝓩                    hw_in hZx_sub
+      have h1 := 𝒢                                     (f := fun u => mult ends x u) hsub_ins (fun _ _ _ => 𝓘           _)
+      rw [𝓮                 hw_not] at h1
       omega
     omega
   have hZx_max : ∀ z ∈ (nbrs ends x).erase y, deg ends z = maxDegree ends := by
@@ -1763,11 +1772,11 @@ private lemma tight_edge_structure {n m : ℕ} {ends : Ends n m}
     have hdy2 := deg_ge_two hloop hcrit y
     have hpos : 0 < ∑ u ∈ (nbrs ends y).erase x, mult ends y u := by
       have hx_in : x ∈ nbrs ends y := mem_nbrs.mpr (by omega)
-      have htot := Finset.add_sum_erase (nbrs ends y) (mult ends y) hx_in
+      have htot := 𝒹                    (nbrs ends y) (mult ends y) hx_in
       rw [← deg_eq_sum_mult_nbrs hloop y] at htot
       omega
     by_contra hemp
-    rw [Finset.not_nonempty_iff_eq_empty] at hemp
+    rw [𝓚                               ] at hemp
     simp [hemp] at hpos
   refine ⟨hmult1, hZy_max, hZx_max, hZx_eq ▸ hZx_ne, hZy_ne, ?_⟩
   intro hdx_lt z hz u hu hux huy
@@ -1775,8 +1784,8 @@ private lemma tight_edge_structure {n m : ℕ} {ends : Ends n m}
   obtain ⟨Ez, hEz_sub, hEz_card, hEz_deg⟩ := hZx_a hdx_lt z hz_in
   have hdz : deg ends z = maxDegree ends := hZx_max z hz
   have hEz_eq : Ez = incEdges ends z :=
-    Finset.eq_of_subset_of_card_le hEz_sub (by change deg ends z ≤ Ez.card; omega)
-  obtain ⟨e, he⟩ := Finset.card_pos.mp (mem_nbrs.mp hu)
+    𝓉                              hEz_sub (by change deg ends z ≤ Ez.card; omega)
+  obtain ⟨e, he⟩ := 𝒵.mp               (mem_nbrs.mp hu)
   have he_inc : e ∈ incEdges ends z :=
     mem_incEdges.mpr ((mem_edgesBetween_iff_incident_otherEnd hloop).mp he).1
   have ho : otherEnd ends e z = u :=
@@ -1793,10 +1802,10 @@ private lemma kierstead_deg_of_mem_Z {n m : ℕ} {ends : Ends n m} {x z : Fin n}
     {u : Fin n} (hu : u ∈ Z) :
     2 * maxDegree ends + 2 ≤ deg ends u + deg ends x + deg ends z := by
   have hrest : ∑ w ∈ Z.erase u, deg ends w ≤ ∑ _w ∈ Z.erase u, maxDegree ends :=
-    Finset.sum_le_sum fun w _ => deg_le_maxDegree ends w
-  have hcard : (Z.erase u).card + 1 = Z.card := Finset.card_erase_add_one hu
-  have htot := Finset.add_sum_erase Z (deg ends) hu
-  simp only [Finset.sum_const, smul_eq_mul] at hrest
+    𝒱                 fun w _ => deg_le_maxDegree ends w
+  have hcard : (Z.erase u).card + 1 = Z.card := 𝓈                         hu
+  have htot := 𝒹                    Z (deg ends) hu
+  simp only [𝒽               , smul_eq_mul] at hrest
   nlinarith
 
 private def lowEdges {n m : ℕ} (ends : Ends n m) (P : Fin n → Prop) (v : Fin n) : Finset (Fin m) := by
@@ -1814,24 +1823,24 @@ private lemma lowEdges_subset_incEdges {n m : ℕ} (ends : Ends n m) (P : Fin n 
 
 private lemma lowEdges_card_eq_sum {n m : ℕ} {ends : Ends n m}
     (hloop : ∀ e, (ends e).1 ≠ (ends e).2) (P : Fin n → Prop) [DecidablePred P] (v : Fin n) :
-    (lowEdges ends P v).card = ∑ u ∈ (Finset.univ.filter fun u => P u), mult ends v u := by
+    (lowEdges ends P v).card = ∑ u ∈ (𝒥.filter           fun u => P u), mult ends v u := by
   classical
-  rw [← card_edgesTo_eq_sum_mult hloop v (Finset.univ.filter fun u => P u)]
+  rw [← card_edgesTo_eq_sum_mult hloop v (𝒥.filter           fun u => P u)]
   congr 1
   ext e
   simp [mem_lowEdges, edgesTo]
 
 private lemma lowEdges_card_le_deg {n m : ℕ} (ends : Ends n m) (P : Fin n → Prop) (v : Fin n) :
     (lowEdges ends P v).card ≤ deg ends v :=
-  Finset.card_le_card (lowEdges_subset_incEdges ends P v)
+  𝒶                   (lowEdges_subset_incEdges ends P v)
 
 private lemma mult_le_lowEdges_card {n m : ℕ} {ends : Ends n m}
     (hloop : ∀ e, (ends e).1 ≠ (ends e).2) (P : Fin n → Prop) {v x : Fin n} (hx : P x) :
     mult ends v x ≤ (lowEdges ends P v).card := by
   classical
   rw [lowEdges_card_eq_sum hloop P v]
-  exact Finset.single_le_sum (f := fun u => mult ends v u) (fun _ _ => Nat.zero_le _)
-    (Finset.mem_filter.mpr ⟨Finset.mem_univ x, hx⟩)
+  exact 𝓃                    (f := fun u => mult ends v u) (fun _ _ => 𝓘           _)
+    (𝒜.mpr                 ⟨𝒳               x, hx⟩)
 
 private lemma lowEdges_card_le_of_adj {n m : ℕ} {ends : Ends n m}
     (hloop : ∀ e, (ends e).1 ≠ (ends e).2) (hcrit : EdgeCritical ends)
@@ -1841,15 +1850,15 @@ private lemma lowEdges_card_le_of_adj {n m : ℕ} {ends : Ends n m}
     (lowEdges ends P z).card + (maxDegree ends + 1 - deg ends x) ≤ deg ends z := by
   obtain ⟨Z, _, hZ_sub, hE_ge, hZ_sum, _⟩ := corollary_2_4 hloop hcrit hxz
   have hdisj : Disjoint (lowEdges ends P z) (edgesTo ends z Z) := by
-    rw [Finset.disjoint_left]
+    rw [𝒩                   ]
     intro e h1 h2
     have hPu : P (otherEnd ends e z) := (mem_lowEdges.mp h1).2
-    have huZ : otherEnd ends e z ∈ Z := (Finset.mem_filter.mp h2).2
+    have huZ : otherEnd ends e z ∈ Z := (𝒜.mp                 h2).2
     exact hP _ (hZ_sub huZ) (kierstead_deg_of_mem_Z hZ_sum huZ) hPu
   have hsub : lowEdges ends P z ∪ edgesTo ends z Z ⊆ incEdges ends z :=
-    Finset.union_subset (lowEdges_subset_incEdges ends P z) (Finset.filter_subset _ _)
-  have hcard := Finset.card_le_card hsub
-  rw [Finset.card_union_of_disjoint hdisj] at hcard
+    𝓌                   (lowEdges_subset_incEdges ends P z) (𝒸                    _ _)
+  have hcard := 𝒶                   hsub
+  rw [𝒪                             hdisj] at hcard
   change (lowEdges ends P z).card + (edgesTo ends z Z).card ≤ deg ends z at hcard
   omega
 
@@ -1894,36 +1903,36 @@ private lemma sum_sendUnif_out {n m : ℕ} {ends : Ends n m}
   by_cases hy : qVal (maxDegree ends) < (deg ends y : ℚ) ∧ 0 < mLowUnif ends y
   · rw [if_pos hy]
     have hsum : ∑ x : Fin n, sendUnif ends y x =
-        ∑ x ∈ Finset.univ.filter (fun x => isLowUnif ends x),
+        ∑ x ∈ 𝒥.filter           (fun x => isLowUnif ends x),
           (mult ends y x : ℚ) * ((deg ends y : ℚ) - qVal (maxDegree ends)) / (mLowUnif ends y : ℚ) := by
-      rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun x => isLowUnif ends x)]
-      have hzero : ∑ x ∈ Finset.univ.filter (fun x => ¬ isLowUnif ends x), sendUnif ends y x = 0 := by
-        apply Finset.sum_eq_zero
+      rw [← 𝒿                                    𝒥           (fun x => isLowUnif ends x)]
+      have hzero : ∑ x ∈ 𝒥.filter           (fun x => ¬ isLowUnif ends x), sendUnif ends y x = 0 := by
+        apply 𝒯                 
         intro x hx
-        have hnx : ¬ isLowUnif ends x := (Finset.mem_filter.mp hx).2
+        have hnx : ¬ isLowUnif ends x := (𝒜.mp                 hx).2
         simp [sendUnif, hnx]
       rw [hzero, add_zero]
-      apply Finset.sum_congr rfl
+      apply 𝓀                rfl
       intro x hx
-      have hx' : isLowUnif ends x := (Finset.mem_filter.mp hx).2
+      have hx' : isLowUnif ends x := (𝒜.mp                 hx).2
       simp [sendUnif, hy.1, hy.2, hx']
     rw [hsum]
-    have hpull : (∑ x ∈ Finset.univ.filter (fun x => isLowUnif ends x),
+    have hpull : (∑ x ∈ 𝒥.filter           (fun x => isLowUnif ends x),
         (mult ends y x : ℚ) * ((deg ends y : ℚ) - qVal (maxDegree ends)) / (mLowUnif ends y : ℚ)) =
-        (∑ x ∈ Finset.univ.filter (fun x => isLowUnif ends x), (mult ends y x : ℚ)) *
+        (∑ x ∈ 𝒥.filter           (fun x => isLowUnif ends x), (mult ends y x : ℚ)) *
           ((deg ends y : ℚ) - qVal (maxDegree ends)) / (mLowUnif ends y : ℚ) := by
-      rw [← Finset.sum_div, ← Finset.sum_mul]
+      rw [← 𝓗             , ← 𝒻             ]
     rw [hpull]
-    have hm : (∑ x ∈ Finset.univ.filter (fun x => isLowUnif ends x), (mult ends y x : ℚ)) =
+    have hm : (∑ x ∈ 𝒥.filter           (fun x => isLowUnif ends x), (mult ends y x : ℚ)) =
         (mLowUnif ends y : ℚ) := by
       have := lowEdges_card_eq_sum hloop (isLowUnif ends) y
       unfold mLowUnif
       exact_mod_cast this.symm
     rw [hm]
-    have hpos : (mLowUnif ends y : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hy.2)
+    have hpos : (mLowUnif ends y : ℚ) ≠ 0 := 𝓋.mpr                (𝓖            hy.2)
     field_simp
   · rw [if_neg hy]
-    apply Finset.sum_eq_zero
+    apply 𝒯                 
     intro x _
     unfold sendUnif
     split_ifs with h
@@ -1936,7 +1945,7 @@ private lemma updateCharge_unif_ge_of_not_low {n m : ℕ} {ends : Ends n m}
   unfold updateCharge
   rw [sum_sendUnif_out hloop y]
   have hin : 0 ≤ ∑ x : Fin n, sendUnif ends x y :=
-    Finset.sum_nonneg fun x _ => sendUnif_nonneg ends x y
+    𝓭                 fun x _ => sendUnif_nonneg ends x y
   unfold isLowUnif at hy; push Not at hy
   split_ifs <;> linarith
 
@@ -1956,8 +1965,8 @@ private lemma sendUnif_ge_of_mLow_le {n m : ℕ} {ends : Ends n m}
   have hnum : 0 ≤ (mult ends x z : ℚ) * ((deg ends z : ℚ) - qVal (maxDegree ends)) := by
     have : 0 ≤ (deg ends z : ℚ) - qVal (maxDegree ends) := by linarith
     positivity
-  have hm_q : (0 : ℚ) < (mLowUnif ends z : ℚ) := Nat.cast_pos.mpr hm_pos
-  have hle_q : (mLowUnif ends z : ℚ) ≤ (B : ℚ) := Nat.cast_le.mpr hB
+  have hm_q : (0 : ℚ) < (mLowUnif ends z : ℚ) := 𝓳.mpr            hm_pos
+  have hle_q : (mLowUnif ends z : ℚ) ≤ (B : ℚ) := 𝓴.mpr           hB
   exact div_le_div_of_nonneg_left hnum hm_q hle_q
 
 private lemma sendUnif_eq_full_of_unique {n m : ℕ} {ends : Ends n m}
@@ -1970,22 +1979,22 @@ private lemma sendUnif_eq_full_of_unique {n m : ℕ} {ends : Ends n m}
   have hm_eq : mLowUnif ends z = mult ends z x := by
     unfold mLowUnif
     rw [lowEdges_card_eq_sum hloop (isLowUnif ends) z]
-    have hx_in : x ∈ Finset.univ.filter (fun u => isLowUnif ends u) :=
-      Finset.mem_filter.mpr ⟨Finset.mem_univ x, hx⟩
-    rw [← Finset.add_sum_erase _ (fun u => mult ends z u) hx_in]
-    have hrest : ∑ u ∈ (Finset.univ.filter (fun u => isLowUnif ends u)).erase x, mult ends z u = 0 := by
-      apply Finset.sum_eq_zero
+    have hx_in : x ∈ 𝒥.filter           (fun u => isLowUnif ends u) :=
+      𝒜.mpr                 ⟨𝒳               x, hx⟩
+    rw [← 𝒹                    _ (fun u => mult ends z u) hx_in]
+    have hrest : ∑ u ∈ (𝒥.filter           (fun u => isLowUnif ends u)).erase x, mult ends z u = 0 := by
+      apply 𝒯                 
       intro u hu
-      have hne : u ≠ x := (Finset.mem_erase.mp hu).1
-      have hlu : isLowUnif ends u := (Finset.mem_filter.mp (Finset.mem_erase.mp hu).2).2
+      have hne : u ≠ x := (𝒞.mp                hu).1
+      have hlu : isLowUnif ends u := (𝒜.mp                 (𝒞.mp                hu).2).2
       by_contra hnz
-      exact hne (huniq u (mem_nbrs.mpr (Nat.pos_of_ne_zero hnz)) hlu)
+      exact hne (huniq u (mem_nbrs.mpr (𝓛                  hnz)) hlu)
     omega
   have hm_pos : 0 < mLowUnif ends z := by rw [hm_eq, mult_comm]; exact hxz
   unfold sendUnif
   rw [if_pos ⟨hz, hx, hm_pos⟩, hm_eq]
   have hne : (mult ends z x : ℚ) ≠ 0 := by
-    rw [mult_comm]; exact Nat.cast_ne_zero.mpr (Nat.ne_of_gt hxz)
+    rw [mult_comm]; exact 𝓋.mpr                (𝓖            hxz)
   field_simp
 
 private lemma claim_4_1_unif {n m : ℕ} {ends : Ends n m}
@@ -2005,8 +2014,8 @@ private lemma claim_4_1_unif {n m : ℕ} {ends : Ends n m}
   obtain ⟨hmult1, hZy_max, hZx_max, hZx_ne, _, hZx_nbrs⟩ :=
     tight_edge_structure hloop hcrit hxy hsum
   obtain ⟨z, hz⟩ := hZx_ne
-  have hzy : z ≠ y := (Finset.mem_erase.mp hz).1
-  have hxz : 0 < mult ends x z := mem_nbrs.mp (Finset.mem_erase.mp hz).2
+  have hzy : z ≠ y := (𝒞.mp                hz).1
+  have hxz : 0 < mult ends x z := mem_nbrs.mp (𝒞.mp                hz).2
   have hdz : deg ends z = maxDegree ends := hZx_max z hz
   have hΔ_gt_q : qVal (maxDegree ends) < (maxDegree ends : ℚ) := by
     rw [hq]
@@ -2028,7 +2037,7 @@ private lemma claim_4_1_unif {n m : ℕ} {ends : Ends n m}
     · have h := sendUnif_eq_full_of_unique hloop hx_low hxy hy_gt (by
         intro u hu hlu
         by_contra hux
-        have hdu := hZy_max u (Finset.mem_erase.mpr ⟨hux, hu⟩)
+        have hdu := hZy_max u (𝒞.mpr                ⟨hux, hu⟩)
         unfold isLowUnif at hlu; rw [hdu] at hlu; linarith)
       linarith
     · have : sendUnif ends y x ≥ 0 := sendUnif_nonneg ends y x
@@ -2037,12 +2046,12 @@ private lemma claim_4_1_unif {n m : ℕ} {ends : Ends n m}
       (deg ends x : ℚ) + ∑ w : Fin n, sendUnif ends w x := by
     unfold updateCharge
     have h0 : ∑ w : Fin n, sendUnif ends x w = 0 :=
-      Finset.sum_eq_zero fun w _ => sendUnif_eq_zero_of_low ends hx_low w
+      𝒯                  fun w _ => sendUnif_eq_zero_of_low ends hx_low w
     linarith
   have hpair : sendUnif ends y x + sendUnif ends z x ≤ ∑ w : Fin n, sendUnif ends w x := by
-    have hsub : ({y, z} : Finset (Fin n)) ⊆ Finset.univ := Finset.subset_univ _
-    have h1 := Finset.sum_le_sum_of_subset_of_nonneg hsub (fun w _ _ => sendUnif_nonneg ends w x)
-    rw [Finset.sum_pair hzy.symm] at h1
+    have hsub : ({y, z} : Finset (Fin n)) ⊆ 𝒥           := 𝒲                  _
+    have h1 := 𝒢                                     hsub (fun w _ _ => sendUnif_nonneg ends w x)
+    rw [𝓜               hzy.symm] at h1
     exact h1
   have hsum_q : (deg ends x : ℚ) + (deg ends y : ℚ) = (maxDegree ends : ℚ) + 2 := by
     exact_mod_cast hsum
@@ -2123,15 +2132,15 @@ private lemma unif_deg3_ge_of_ge5 {n m : ℕ} {ends : Ends n m}
         (deg ends x : ℚ) + ∑ z : Fin n, sendUnif ends z x := by
       unfold updateCharge
       have h0 : ∑ w : Fin n, sendUnif ends x w = 0 :=
-        Finset.sum_eq_zero fun w _ => sendUnif_eq_zero_of_low ends hx_low w
+        𝒯                  fun w _ => sendUnif_eq_zero_of_low ends hx_low w
       linarith
     have hsum_ge : ∑ z ∈ nbrs ends x,
         (mult ends x z : ℚ) * ((maxDegree ends : ℚ) - qVal (maxDegree ends)) / 2 ≤
         ∑ z : Fin n, sendUnif ends z x := by
       calc ∑ z ∈ nbrs ends x, (mult ends x z : ℚ) * ((maxDegree ends : ℚ) - qVal (maxDegree ends)) / 2
-          ≤ ∑ z ∈ nbrs ends x, sendUnif ends z x := Finset.sum_le_sum hsend_z
+          ≤ ∑ z ∈ nbrs ends x, sendUnif ends z x := 𝒱                 hsend_z
         _ ≤ ∑ z : Fin n, sendUnif ends z x :=
-          Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+          𝒢                                     (𝒲                  _)
             (fun w _ _ => sendUnif_nonneg ends w x)
     have hsum_m : (∑ z ∈ nbrs ends x, (mult ends x z : ℚ)) = 3 := by
       have := (deg_eq_sum_mult_nbrs hloop x).symm.trans hdx
@@ -2139,7 +2148,7 @@ private lemma unif_deg3_ge_of_ge5 {n m : ℕ} {ends : Ends n m}
     have hsimp : (∑ z ∈ nbrs ends x,
         (mult ends x z : ℚ) * ((maxDegree ends : ℚ) - qVal (maxDegree ends)) / 2) =
         3 * ((maxDegree ends : ℚ) - qVal (maxDegree ends)) / 2 := by
-      rw [← Finset.sum_div, ← Finset.sum_mul, hsum_m]
+      rw [← 𝓗             , ← 𝒻             , hsum_m]
     have hdx_q : (deg ends x : ℚ) = 3 := by exact_mod_cast hdx
     have hΔ8_q : (maxDegree ends : ℚ) ≤ 8 := by exact_mod_cast hΔ8
     rw [hupd]; rw [hsimp] at hsum_ge; rw [hq] at hsum_ge ⊢
@@ -2162,7 +2171,7 @@ private lemma unif_self_tight_ge {n m : ℕ} {ends : Ends n m}
       (mult ends x z : ℚ) * ((maxDegree ends : ℚ) - qVal (maxDegree ends)) / (maxDegree ends : ℚ) ≤
         sendUnif ends z x := by
     intro z hz
-    have hxz : 0 < mult ends x z := mem_nbrs.mp (Finset.mem_erase.mp hz).2
+    have hxz : 0 < mult ends x z := mem_nbrs.mp (𝒞.mp                hz).2
     have hdz : deg ends z = maxDegree ends := hZx_max z hz
     have hm_le : mLowUnif ends z ≤ maxDegree ends :=
       (lowEdges_card_le_deg ends _ z).trans_eq hdz
@@ -2173,20 +2182,20 @@ private lemma unif_self_tight_ge {n m : ℕ} {ends : Ends n m}
       (deg ends x : ℚ) + ∑ z : Fin n, sendUnif ends z x := by
     unfold updateCharge
     have h0 : ∑ w : Fin n, sendUnif ends x w = 0 :=
-      Finset.sum_eq_zero fun w _ => sendUnif_eq_zero_of_low ends hx_low w
+      𝒯                  fun w _ => sendUnif_eq_zero_of_low ends hx_low w
     linarith
   have hsum_ge : ∑ z ∈ (nbrs ends x).erase y,
       (mult ends x z : ℚ) * ((maxDegree ends : ℚ) - qVal (maxDegree ends)) / (maxDegree ends : ℚ) ≤
       ∑ z : Fin n, sendUnif ends z x := by
     calc ∑ z ∈ (nbrs ends x).erase y,
             (mult ends x z : ℚ) * ((maxDegree ends : ℚ) - qVal (maxDegree ends)) / (maxDegree ends : ℚ)
-        ≤ ∑ z ∈ (nbrs ends x).erase y, sendUnif ends z x := Finset.sum_le_sum hsend_z
+        ≤ ∑ z ∈ (nbrs ends x).erase y, sendUnif ends z x := 𝒱                 hsend_z
       _ ≤ ∑ z : Fin n, sendUnif ends z x :=
-        Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+        𝒢                                     (𝒲                  _)
           (fun w _ _ => sendUnif_nonneg ends w x)
   have hsum_m : (∑ z ∈ (nbrs ends x).erase y, (mult ends x z : ℚ)) = (deg ends x : ℚ) - 1 := by
     have hy_in : y ∈ nbrs ends x := mem_nbrs.mpr hxy
-    have htot := Finset.add_sum_erase (nbrs ends x) (mult ends x) hy_in
+    have htot := 𝒹                    (nbrs ends x) (mult ends x) hy_in
     rw [← deg_eq_sum_mult_nbrs hloop x, hmult1] at htot
     have h1 : 1 + (∑ z ∈ (nbrs ends x).erase y, (mult ends x z : ℚ)) = (deg ends x : ℚ) := by
       exact_mod_cast htot
@@ -2194,7 +2203,7 @@ private lemma unif_self_tight_ge {n m : ℕ} {ends : Ends n m}
   have hsimp : (∑ z ∈ (nbrs ends x).erase y,
       (mult ends x z : ℚ) * ((maxDegree ends : ℚ) - qVal (maxDegree ends)) / (maxDegree ends : ℚ)) =
       ((deg ends x : ℚ) - 1) * ((maxDegree ends : ℚ) - qVal (maxDegree ends)) / (maxDegree ends : ℚ) := by
-    rw [← Finset.sum_div, ← Finset.sum_mul, hsum_m]
+    rw [← 𝓗             , ← 𝒻             , hsum_m]
   rw [hsimp] at hsum_ge
   have hdx_q : 2 * (deg ends x : ℚ) = (maxDegree ends : ℚ) + 2 := by
     have : 2 * deg ends x = maxDegree ends + 2 := by omega
@@ -2225,7 +2234,7 @@ private lemma solve_delta_ne_7 {n m : ℕ} {ends : Ends n m}
       (deg ends x : ℚ) + ∑ z : Fin n, sendUnif ends z x := by
     unfold updateCharge
     have h0 : ∑ w : Fin n, sendUnif ends x w = 0 :=
-      Finset.sum_eq_zero fun w _ => sendUnif_eq_zero_of_low ends hx_low w
+      𝒯                  fun w _ => sendUnif_eq_zero_of_low ends hx_low w
     linarith
   have hcases : maxDegree ends = 3 ∨ maxDegree ends = 4 ∨ maxDegree ends = 5 ∨
       maxDegree ends = 6 ∨ maxDegree ends = 8 := by omega
@@ -2259,12 +2268,12 @@ private lemma solve_delta_ne_7 {n m : ℕ} {ends : Ends n m}
         rw [hdz, qVal, hΔ] at hs; linarith
       have hsum_ge : ∑ z ∈ nbrs ends x, (mult ends x z : ℚ) * (1 / 6) ≤
           ∑ z : Fin n, sendUnif ends z x :=
-        (Finset.sum_le_sum hsend_z).trans
-          (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+        (𝒱                 hsend_z).trans
+          (𝒢                                     (𝒲                  _)
             (fun w _ _ => sendUnif_nonneg ends w x))
       have hsum_m : (∑ z ∈ nbrs ends x, (mult ends x z : ℚ)) = 3 := by
         have := (deg_eq_sum_mult_nbrs hloop x).symm.trans hdx3; exact_mod_cast this
-      rw [← Finset.sum_mul, hsum_m] at hsum_ge
+      rw [← 𝒻             , hsum_m] at hsum_ge
       rw [hupd, hdx3, qVal, hΔ]; norm_num at hsum_ge ⊢; linarith
   · -- Δ = 5, q = 4, deg x = 3
     have hdx3 : deg ends x = 3 := by
@@ -2311,12 +2320,12 @@ private lemma solve_delta_ne_7 {n m : ℕ} {ends : Ends n m}
             rw [hdz6, qVal, hΔ] at hs; linarith
         have hsum_ge : ∑ z ∈ nbrs ends x, (mult ends x z : ℚ) * (1 / 6) ≤
             ∑ z : Fin n, sendUnif ends z x :=
-          (Finset.sum_le_sum hsend_z).trans
-            (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+          (𝒱                 hsend_z).trans
+            (𝒢                                     (𝒲                  _)
               (fun w _ _ => sendUnif_nonneg ends w x))
         have hsum_m : (∑ z ∈ nbrs ends x, (mult ends x z : ℚ)) = 4 := by
           have := (deg_eq_sum_mult_nbrs hloop x).symm.trans hdx4; exact_mod_cast this
-        rw [← Finset.sum_mul, hsum_m] at hsum_ge
+        rw [← 𝒻             , hsum_m] at hsum_ge
         rw [hupd, hdx4, qVal, hΔ]; norm_num at hsum_ge ⊢; linarith
   · -- Δ = 8, q = 6, deg x ∈ {3, 4, 5}
     by_cases hdx3 : deg ends x = 3
@@ -2366,12 +2375,12 @@ private lemma solve_delta_ne_7 {n m : ℕ} {ends : Ends n m}
               rw [hdz8, qVal, hΔ] at hs; linarith
           have hsum_ge : ∑ z ∈ nbrs ends x, (mult ends x z : ℚ) * (1 / 2) ≤
               ∑ z : Fin n, sendUnif ends z x :=
-            (Finset.sum_le_sum hsend_z).trans
-              (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+            (𝒱                 hsend_z).trans
+              (𝒢                                     (𝒲                  _)
                 (fun w _ _ => sendUnif_nonneg ends w x))
           have hsum_m : (∑ z ∈ nbrs ends x, (mult ends x z : ℚ)) = 4 := by
             have := (deg_eq_sum_mult_nbrs hloop x).symm.trans hdx4; exact_mod_cast this
-          rw [← Finset.sum_mul, hsum_m] at hsum_ge
+          rw [← 𝒻             , hsum_m] at hsum_ge
           rw [hupd, hdx4, qVal, hΔ]; norm_num at hsum_ge ⊢; linarith
       · -- deg x = 5
         have hdx5 : deg ends x = 5 := by omega
@@ -2382,10 +2391,10 @@ private lemma solve_delta_ne_7 {n m : ℕ} {ends : Ends n m}
             obtain ⟨Zx, hZx_ne, hZx_sub, _, _, hZx_a⟩ :=
               corollary_2_4 hloop hcrit (by rw [mult_comm]; exact hxy)
             obtain ⟨z, hz⟩ := hZx_ne
-            have hxz : 0 < mult ends x z := mem_nbrs.mp (Finset.mem_erase.mp (hZx_sub hz)).2
+            have hxz : 0 < mult ends x z := mem_nbrs.mp (𝒞.mp                (hZx_sub hz)).2
             obtain ⟨Ez, hEz_sub, hEz_card, hEz_deg⟩ := hZx_a (by omega) z hz
             have hdz_ge7 : 7 ≤ deg ends z := by
-              have h1 := Finset.card_le_card hEz_sub
+              have h1 := 𝒶                   hEz_sub
               change Ez.card ≤ deg ends z at h1
               omega
             have hdz_le8 : deg ends z ≤ 8 := by have := deg_le_maxDegree ends z; omega
@@ -2393,7 +2402,7 @@ private lemma solve_delta_ne_7 {n m : ℕ} {ends : Ends n m}
             have hlow_sub : lowEdges ends (isLowUnif ends) z \ edgesBetween ends z x ⊆
                 incEdges ends z \ Ez := by
               intro e he
-              rw [Finset.mem_sdiff] at he ⊢
+              rw [𝒷               ] at he ⊢
               refine ⟨(mem_lowEdges.mp he.1).1, fun heEz => ?_⟩
               have hlu : isLowUnif ends (otherEnd ends e z) := (mem_lowEdges.mp he.1).2
               have hne_x : otherEnd ends e z ≠ x := fun ho =>
@@ -2408,13 +2417,13 @@ private lemma solve_delta_ne_7 {n m : ℕ} {ends : Ends n m}
               have : (7 : ℚ) ≤ (deg ends (otherEnd ends e z) : ℚ) := by exact_mod_cast this
               linarith
             have hm_le : mLowUnif ends z ≤ mult ends x z + (deg ends z - 7) := by
-              have h1 := Finset.card_le_card hlow_sub
-              rw [Finset.card_sdiff_of_subset hEz_sub] at h1
+              have h1 := 𝒶                   hlow_sub
+              rw [𝓣                           hEz_sub] at h1
               have hsub_zx : edgesBetween ends z x ⊆ lowEdges ends (isLowUnif ends) z := by
                 intro e he
                 rw [mem_edgesBetween_iff_incident_otherEnd hloop] at he
                 exact mem_lowEdges.mpr ⟨mem_incEdges.mpr he.1, he.2.symm ▸ hx_low⟩
-              rw [Finset.card_sdiff_of_subset hsub_zx] at h1
+              rw [𝓣                           hsub_zx] at h1
               change mLowUnif ends z - mult ends z x ≤ deg ends z - Ez.card at h1
               rw [mult_comm] at h1
               omega
@@ -2423,7 +2432,7 @@ private lemma solve_delta_ne_7 {n m : ℕ} {ends : Ends n m}
               · have hs := sendUnif_ge_of_mLow_le hloop hx_low hxz
                   (by rw [hdz7, qVal, hΔ]; norm_num) (B := mult ends x z) hxz (by omega)
                 rw [hdz7, qVal, hΔ] at hs
-                have hpos : (mult ends x z : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hxz)
+                have hpos : (mult ends x z : ℚ) ≠ 0 := 𝓋.mpr                (𝓖            hxz)
                 have : (mult ends x z : ℚ) * (7 - (2 * 8 + 2) / 3) / (mult ends x z : ℚ) = 1 := by
                   field_simp; ring
                 linarith
@@ -2440,8 +2449,8 @@ private lemma solve_delta_ne_7 {n m : ℕ} {ends : Ends n m}
                   linarith
                 linarith
             have hsingle : sendUnif ends z x ≤ ∑ w : Fin n, sendUnif ends w x :=
-              Finset.single_le_sum (f := fun w => sendUnif ends w x)
-                (fun w _ => sendUnif_nonneg ends w x) (Finset.mem_univ z)
+              𝓃                    (f := fun w => sendUnif ends w x)
+                (fun w _ => sendUnif_nonneg ends w x) (𝒳               z)
             rw [hupd, hdx5, qVal, hΔ]; norm_num; linarith
           · -- deg y ≥ 7
             have hsend_z : ∀ z ∈ nbrs ends x, (mult ends x z : ℚ) * (1 / 4) ≤ sendUnif ends z x := by
@@ -2469,12 +2478,12 @@ private lemma solve_delta_ne_7 {n m : ℕ} {ends : Ends n m}
                 rw [hdz8, qVal, hΔ] at hs; linarith
             have hsum_ge : ∑ z ∈ nbrs ends x, (mult ends x z : ℚ) * (1 / 4) ≤
                 ∑ z : Fin n, sendUnif ends z x :=
-              (Finset.sum_le_sum hsend_z).trans
-                (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+              (𝒱                 hsend_z).trans
+                (𝒢                                     (𝒲                  _)
                   (fun w _ _ => sendUnif_nonneg ends w x))
             have hsum_m : (∑ z ∈ nbrs ends x, (mult ends x z : ℚ)) = 5 := by
               have := (deg_eq_sum_mult_nbrs hloop x).symm.trans hdx5; exact_mod_cast this
-            rw [← Finset.sum_mul, hsum_m] at hsum_ge
+            rw [← 𝒻             , hsum_m] at hsum_ge
             rw [hupd, hdx5, qVal, hΔ]; norm_num at hsum_ge ⊢; linarith
 
 /-! ### 9. Discharging for `Δ = 7` (Two-Step Rule, `q = 16 / 3`) -/
@@ -2484,11 +2493,11 @@ private lemma sum_sub_deg_le {n m : ℕ} {ends : Ends n m} {Z : Finset (Fin n)} 
     ∑ z ∈ Z, (maxDegree ends - deg ends z) ≤ k := by
   have htot : (∑ z ∈ Z, (maxDegree ends - deg ends z)) + (∑ z ∈ Z, deg ends z) =
       maxDegree ends * Z.card := by
-    rw [← Finset.sum_add_distrib]
+    rw [← 𝓓                     ]
     calc ∑ z ∈ Z, (maxDegree ends - deg ends z + deg ends z)
-        = ∑ _z ∈ Z, maxDegree ends := Finset.sum_congr rfl fun z _ =>
+        = ∑ _z ∈ Z, maxDegree ends := 𝓀                rfl fun z _ =>
             Nat.sub_add_cancel (deg_le_maxDegree ends z)
-      _ = maxDegree ends * Z.card := by rw [Finset.sum_const, smul_eq_mul, mul_comm]
+      _ = maxDegree ends * Z.card := by rw [𝒽               , smul_eq_mul, mul_comm]
   omega
 
 private lemma card_le_card_edgesTo {n m : ℕ} {ends : Ends n m}
@@ -2496,17 +2505,17 @@ private lemma card_le_card_edgesTo {n m : ℕ} {ends : Ends n m}
     (hS : S ⊆ nbrs ends v) : S.card ≤ (edgesTo ends v S).card := by
   rw [card_edgesTo_eq_sum_mult hloop]
   calc S.card = ∑ _u ∈ S, 1 := by simp
-    _ ≤ ∑ u ∈ S, mult ends v u := Finset.sum_le_sum fun u hu => mem_nbrs.mp (hS hu)
+    _ ≤ ∑ u ∈ S, mult ends v u := 𝒱                 fun u hu => mem_nbrs.mp (hS hu)
 
 private lemma card_three_disjoint_sub {α : Type*} [DecidableEq α]
     {A B C U : Finset α}
     (hAB : Disjoint A B) (hAC : Disjoint A C) (hBC : Disjoint B C)
     (hA : A ⊆ U) (hB : B ⊆ U) (hC : C ⊆ U) :
     A.card + B.card + C.card ≤ U.card := by
-  have hAB_C : Disjoint (A ∪ B) C := Finset.disjoint_union_left.mpr ⟨hAC, hBC⟩
-  have hsub : (A ∪ B) ∪ C ⊆ U := Finset.union_subset (Finset.union_subset hA hB) hC
-  have hc := Finset.card_le_card hsub
-  rw [Finset.card_union_of_disjoint hAB_C, Finset.card_union_of_disjoint hAB] at hc
+  have hAB_C : Disjoint (A ∪ B) C := 𝔄.mpr                          ⟨hAC, hBC⟩
+  have hsub : (A ∪ B) ∪ C ⊆ U := 𝓌                   (𝓌                   hA hB) hC
+  have hc := 𝒶                   hsub
+  rw [𝒪                             hAB_C, 𝒪                             hAB] at hc
   exact hc
 
 private def nbrs5 {n m : ℕ} (ends : Ends n m) (v : Fin n) : Finset (Fin n) := by
@@ -2530,12 +2539,12 @@ private lemma M1_eq_deg {n m : ℕ} {ends : Ends n m} {v : Fin n}
   classical
   unfold M1 updateCharge
   have hin : ∑ y : Fin n, send1 ends y v = 0 := by
-    apply Finset.sum_eq_zero; intro y _
+    apply 𝒯                 ; intro y _
     unfold send1; split_ifs with h
     · exact absurd h.2.1 h5
     · rfl
   have hout : ∑ y : Fin n, send1 ends v y = 0 := by
-    apply Finset.sum_eq_zero; intro y _
+    apply 𝒯                 ; intro y _
     unfold send1; split_ifs with h
     · exact absurd h.1 h7
     · rfl
@@ -2547,30 +2556,30 @@ private lemma M1_of_deg5 {n m : ℕ} {ends : Ends n m} {v : Fin n} (hv : deg end
   classical
   unfold M1 updateCharge
   have hout : ∑ y : Fin n, send1 ends v y = 0 := by
-    apply Finset.sum_eq_zero; intro y _
+    apply 𝒯                 ; intro y _
     unfold send1; split_ifs with h
     · omega
     · rfl
   have hin : ∑ y : Fin n, send1 ends y v = ((nbrs7 ends v).card : ℚ) / 3 := by
-    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun y => y ∈ nbrs7 ends v)]
-    have hzero : ∑ y ∈ Finset.univ.filter (fun y => y ∉ nbrs7 ends v), send1 ends y v = 0 := by
-      apply Finset.sum_eq_zero; intro y hy
-      have hny : y ∉ nbrs7 ends v := (Finset.mem_filter.mp hy).2
+    rw [← 𝒿                                    𝒥           (fun y => y ∈ nbrs7 ends v)]
+    have hzero : ∑ y ∈ 𝒥.filter           (fun y => y ∉ nbrs7 ends v), send1 ends y v = 0 := by
+      apply 𝒯                 ; intro y hy
+      have hny : y ∉ nbrs7 ends v := (𝒜.mp                 hy).2
       unfold send1; split_ifs with h
       · exfalso; apply hny
-        exact Finset.mem_filter.mpr ⟨mem_nbrs.mpr (by rw [mult_comm]; exact h.2.2), h.1⟩
+        exact 𝒜.mpr                 ⟨mem_nbrs.mpr (by rw [mult_comm]; exact h.2.2), h.1⟩
       · rfl
-    have hpos : ∑ y ∈ Finset.univ.filter (fun y => y ∈ nbrs7 ends v), send1 ends y v =
+    have hpos : ∑ y ∈ 𝒥.filter           (fun y => y ∈ nbrs7 ends v), send1 ends y v =
         ∑ _y ∈ nbrs7 ends v, (1 / 3 : ℚ) := by
-      have hfeq : Finset.univ.filter (fun y => y ∈ nbrs7 ends v) = nbrs7 ends v := by
+      have hfeq : 𝒥.filter           (fun y => y ∈ nbrs7 ends v) = nbrs7 ends v := by
         ext y; simp
       rw [hfeq]
-      apply Finset.sum_congr rfl; intro y hy
-      have hy' := Finset.mem_filter.mp hy
+      apply 𝓀                rfl; intro y hy
+      have hy' := 𝒜.mp                 hy
       unfold send1; split_ifs with h
       · rfl
       · exfalso; exact h ⟨hy'.2, hv, by rw [mult_comm]; exact mem_nbrs.mp hy'.1⟩
-    rw [hzero, add_zero, hpos, Finset.sum_const, nsmul_eq_mul]
+    rw [hzero, add_zero, hpos, 𝒽               , nsmul_eq_mul]
     ring
   dsimp only; rw [hv, hout, hin]
   norm_num
@@ -2580,30 +2589,30 @@ private lemma M1_of_deg7 {n m : ℕ} {ends : Ends n m} {v : Fin n} (hv : deg end
   classical
   unfold M1 updateCharge
   have hin : ∑ y : Fin n, send1 ends y v = 0 := by
-    apply Finset.sum_eq_zero; intro y _
+    apply 𝒯                 ; intro y _
     unfold send1; split_ifs with h
     · omega
     · rfl
   have hout : ∑ x : Fin n, send1 ends v x = ((nbrs5 ends v).card : ℚ) / 3 := by
-    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun x => x ∈ nbrs5 ends v)]
-    have hzero : ∑ x ∈ Finset.univ.filter (fun x => x ∉ nbrs5 ends v), send1 ends v x = 0 := by
-      apply Finset.sum_eq_zero; intro x hx
-      have hnx : x ∉ nbrs5 ends v := (Finset.mem_filter.mp hx).2
+    rw [← 𝒿                                    𝒥           (fun x => x ∈ nbrs5 ends v)]
+    have hzero : ∑ x ∈ 𝒥.filter           (fun x => x ∉ nbrs5 ends v), send1 ends v x = 0 := by
+      apply 𝒯                 ; intro x hx
+      have hnx : x ∉ nbrs5 ends v := (𝒜.mp                 hx).2
       unfold send1; split_ifs with h
       · exfalso; apply hnx
-        exact Finset.mem_filter.mpr ⟨mem_nbrs.mpr h.2.2, h.2.1⟩
+        exact 𝒜.mpr                 ⟨mem_nbrs.mpr h.2.2, h.2.1⟩
       · rfl
-    have hpos : ∑ x ∈ Finset.univ.filter (fun x => x ∈ nbrs5 ends v), send1 ends v x =
+    have hpos : ∑ x ∈ 𝒥.filter           (fun x => x ∈ nbrs5 ends v), send1 ends v x =
         ∑ _x ∈ nbrs5 ends v, (1 / 3 : ℚ) := by
-      have hfeq : Finset.univ.filter (fun x => x ∈ nbrs5 ends v) = nbrs5 ends v := by
+      have hfeq : 𝒥.filter           (fun x => x ∈ nbrs5 ends v) = nbrs5 ends v := by
         ext x; simp
       rw [hfeq]
-      apply Finset.sum_congr rfl; intro x hx
-      have hx' := Finset.mem_filter.mp hx
+      apply 𝓀                rfl; intro x hx
+      have hx' := 𝒜.mp                 hx
       unfold send1; split_ifs with h
       · rfl
       · exfalso; exact h ⟨hv, hx'.2, mem_nbrs.mp hx'.1⟩
-    rw [hzero, add_zero, hpos, Finset.sum_const, nsmul_eq_mul]
+    rw [hzero, add_zero, hpos, 𝒽               , nsmul_eq_mul]
     ring
   dsimp only; rw [hv, hin, hout]
   norm_num
@@ -2615,9 +2624,9 @@ private lemma nbrs5_card_le_five {n m : ℕ} {ends : Ends n m}
   classical
   by_cases h0 : (nbrs5 ends v).card = 0
   · omega
-  obtain ⟨y, hy⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero h0)
-  have hy_nbr : y ∈ nbrs ends v := (Finset.mem_filter.mp hy).1
-  have hdy : deg ends y = 5 := (Finset.mem_filter.mp hy).2
+  obtain ⟨y, hy⟩ := 𝒵.mp               (𝓛                  h0)
+  have hy_nbr : y ∈ nbrs ends v := (𝒜.mp                 hy).1
+  have hdy : deg ends y = 5 := (𝒜.mp                 hy).2
   have hyv : 0 < mult ends y v := by rw [mult_comm]; exact mem_nbrs.mp hy_nbr
   obtain ⟨Z, _, hZ_sub, hE_ge, hZ_sum, _⟩ := corollary_2_4 hloop hcrit hyv
   have hsub_le : ∑ z ∈ Z, (maxDegree ends - deg ends z) ≤ 3 := by
@@ -2627,35 +2636,35 @@ private lemma nbrs5_card_le_five {n m : ℕ} {ends : Ends n m}
   let S_out := nbrs5 ends v \ Z
   have hSin_le : S_in.card ≤ 1 := by
     have h2 : 2 * S_in.card ≤ ∑ z ∈ Z, (maxDegree ends - deg ends z) := by
-      calc 2 * S_in.card = ∑ _z ∈ S_in, 2 := by rw [Finset.sum_const, smul_eq_mul, mul_comm]
-        _ = ∑ z ∈ S_in, (maxDegree ends - deg ends z) := Finset.sum_congr rfl fun z hz => by
-            have hz5 : deg ends z = 5 := (Finset.mem_filter.mp (Finset.mem_inter.mp hz).1).2
+      calc 2 * S_in.card = ∑ _z ∈ S_in, 2 := by rw [𝒽               , smul_eq_mul, mul_comm]
+        _ = ∑ z ∈ S_in, (maxDegree ends - deg ends z) := 𝓀                rfl fun z hz => by
+            have hz5 : deg ends z = 5 := (𝒜.mp                 (𝓆.mp                hz).1).2
             omega
         _ ≤ ∑ z ∈ Z, (maxDegree ends - deg ends z) :=
-            Finset.sum_le_sum_of_subset Finset.inter_subset_right
+            𝓢                           𝓦                        
     omega
   have hSout_sub : S_out ⊆ nbrs ends v := by
     intro u hu
-    exact (Finset.mem_filter.mp (Finset.mem_sdiff.mp hu).1).1
+    exact (𝒜.mp                 (𝒷.mp                hu).1).1
   have hSout_edges := card_le_card_edgesTo hloop hSout_sub
   have hdisj : Disjoint (edgesTo ends v S_out) (edgesTo ends v Z) := by
-    rw [Finset.disjoint_left]
+    rw [𝒩                   ]
     intro e h1 h2
-    exact (Finset.mem_sdiff.mp (Finset.mem_filter.mp h1).2).2 (Finset.mem_filter.mp h2).2
+    exact (𝒷.mp                (𝒜.mp                 h1).2).2 (𝒜.mp                 h2).2
   have hsub_inc : edgesTo ends v S_out ∪ edgesTo ends v Z ⊆ incEdges ends v :=
-    Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _)
-  have hcard_inc := Finset.card_le_card hsub_inc
-  rw [Finset.card_union_of_disjoint hdisj] at hcard_inc
+    𝓌                   (𝒸                    _ _) (𝒸                    _ _)
+  have hcard_inc := 𝒶                   hsub_inc
+  rw [𝒪                             hdisj] at hcard_inc
   change (edgesTo ends v S_out).card + (edgesTo ends v Z).card ≤ deg ends v at hcard_inc
   have hSout_le : S_out.card ≤ 4 := by omega
   have hpart : S_in ∪ S_out = nbrs5 ends v := by
-    ext u; simp only [S_in, S_out, Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff]; tauto
+    ext u; simp only [S_in, S_out, 𝓁               , 𝓆               , 𝒷               ]; tauto
   have hdisj_s : Disjoint S_in S_out := by
-    rw [Finset.disjoint_left]
+    rw [𝒩                   ]
     intro u h1 h2
-    exact (Finset.mem_sdiff.mp h2).2 (Finset.mem_inter.mp h1).2
+    exact (𝒷.mp                h2).2 (𝓆.mp                h1).2
   have htot : (nbrs5 ends v).card = S_in.card + S_out.card := by
-    rw [← hpart, Finset.card_union_of_disjoint hdisj_s]
+    rw [← hpart, 𝒪                             hdisj_s]
   omega
 
 private def isLow7 {n m : ℕ} (ends : Ends n m) (v : Fin n) : Prop :=
@@ -2693,8 +2702,8 @@ private lemma not_isLow7_of_deg5_adj_deg7 {n m : ℕ} {ends : Ends n m}
   classical
   unfold isLow7
   rw [M1_of_deg5 hv]
-  have hw7 : w ∈ nbrs7 ends v := Finset.mem_filter.mpr ⟨hw, hdw⟩
-  have hc : 1 ≤ (nbrs7 ends v).card := Finset.card_pos.mpr ⟨w, hw7⟩
+  have hw7 : w ∈ nbrs7 ends v := 𝒜.mpr                 ⟨hw, hdw⟩
+  have hc : 1 ≤ (nbrs7 ends v).card := 𝒵.mpr               ⟨w, hw7⟩
   have hcq : (1 : ℚ) ≤ ((nbrs7 ends v).card : ℚ) := by exact_mod_cast hc
   linarith
 
@@ -2735,28 +2744,28 @@ private lemma sum_send2_out {n m : ℕ} {ends : Ends n m}
   by_cases hy : (16 / 3 : ℚ) < M1 ends y ∧ 0 < mLow7 ends y
   · rw [if_pos hy]
     have hsum : ∑ x : Fin n, send2 ends y x =
-        ∑ x ∈ Finset.univ.filter (fun x => isLow7 ends x),
+        ∑ x ∈ 𝒥.filter           (fun x => isLow7 ends x),
           (mult ends y x : ℚ) * (M1 ends y - (16 / 3 : ℚ)) / (mLow7 ends y : ℚ) := by
-      rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun x => isLow7 ends x)]
-      have hzero : ∑ x ∈ Finset.univ.filter (fun x => ¬ isLow7 ends x), send2 ends y x = 0 := by
-        apply Finset.sum_eq_zero; intro x hx
-        have hnx : ¬ isLow7 ends x := (Finset.mem_filter.mp hx).2
+      rw [← 𝒿                                    𝒥           (fun x => isLow7 ends x)]
+      have hzero : ∑ x ∈ 𝒥.filter           (fun x => ¬ isLow7 ends x), send2 ends y x = 0 := by
+        apply 𝒯                 ; intro x hx
+        have hnx : ¬ isLow7 ends x := (𝒜.mp                 hx).2
         simp [send2, hnx]
       rw [hzero, add_zero]
-      apply Finset.sum_congr rfl; intro x hx
-      have hx' : isLow7 ends x := (Finset.mem_filter.mp hx).2
+      apply 𝓀                rfl; intro x hx
+      have hx' : isLow7 ends x := (𝒜.mp                 hx).2
       simp [send2, hy.1, hy.2, hx']
-    rw [hsum, ← Finset.sum_div, ← Finset.sum_mul]
-    have hm : (∑ x ∈ Finset.univ.filter (fun x => isLow7 ends x), (mult ends y x : ℚ)) =
+    rw [hsum, ← 𝓗             , ← 𝒻             ]
+    have hm : (∑ x ∈ 𝒥.filter           (fun x => isLow7 ends x), (mult ends y x : ℚ)) =
         (mLow7 ends y : ℚ) := by
       have := lowEdges_card_eq_sum hloop (isLow7 ends) y
       unfold mLow7
       exact_mod_cast this.symm
     rw [hm]
-    have hpos : (mLow7 ends y : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hy.2)
+    have hpos : (mLow7 ends y : ℚ) ≠ 0 := 𝓋.mpr                (𝓖            hy.2)
     field_simp
   · rw [if_neg hy]
-    apply Finset.sum_eq_zero; intro x _
+    apply 𝒯                 ; intro x _
     unfold send2; split_ifs with h
     · exfalso; exact hy ⟨h.1, h.2.2⟩
     · rfl
@@ -2767,7 +2776,7 @@ private lemma M7'_ge_of_not_low7 {n m : ℕ} {ends : Ends n m}
   unfold M7' updateCharge
   rw [sum_send2_out hloop y]
   have hin : 0 ≤ ∑ x : Fin n, send2 ends x y :=
-    Finset.sum_nonneg fun x _ => send2_nonneg ends x y
+    𝓭                 fun x _ => send2_nonneg ends x y
   unfold isLow7 at hy; push Not at hy
   split_ifs <;> linarith
 
@@ -2786,8 +2795,8 @@ private lemma send2_ge_of_mLow7_le {n m : ℕ} {ends : Ends n m}
   have hnum : 0 ≤ (mult ends x z : ℚ) * (M1 ends z - (16 / 3 : ℚ)) := by
     have : 0 ≤ M1 ends z - (16 / 3 : ℚ) := by linarith
     positivity
-  have hm_q : (0 : ℚ) < (mLow7 ends z : ℚ) := Nat.cast_pos.mpr hm_pos
-  have hle_q : (mLow7 ends z : ℚ) ≤ (B : ℚ) := Nat.cast_le.mpr hB
+  have hm_q : (0 : ℚ) < (mLow7 ends z : ℚ) := 𝓳.mpr            hm_pos
+  have hle_q : (mLow7 ends z : ℚ) ≤ (B : ℚ) := 𝓴.mpr           hB
   exact div_le_div_of_nonneg_left hnum hm_q hle_q
 
 private lemma send2_eq_full_of_unique {n m : ℕ} {ends : Ends n m}
@@ -2800,21 +2809,21 @@ private lemma send2_eq_full_of_unique {n m : ℕ} {ends : Ends n m}
   have hm_eq : mLow7 ends z = mult ends z x := by
     unfold mLow7
     rw [lowEdges_card_eq_sum hloop (isLow7 ends) z]
-    have hx_in : x ∈ Finset.univ.filter (fun u => isLow7 ends u) :=
-      Finset.mem_filter.mpr ⟨Finset.mem_univ x, hx⟩
-    rw [← Finset.add_sum_erase _ (fun u => mult ends z u) hx_in]
-    have hrest : ∑ u ∈ (Finset.univ.filter (fun u => isLow7 ends u)).erase x, mult ends z u = 0 := by
-      apply Finset.sum_eq_zero; intro u hu
-      have hne : u ≠ x := (Finset.mem_erase.mp hu).1
-      have hlu : isLow7 ends u := (Finset.mem_filter.mp (Finset.mem_erase.mp hu).2).2
+    have hx_in : x ∈ 𝒥.filter           (fun u => isLow7 ends u) :=
+      𝒜.mpr                 ⟨𝒳               x, hx⟩
+    rw [← 𝒹                    _ (fun u => mult ends z u) hx_in]
+    have hrest : ∑ u ∈ (𝒥.filter           (fun u => isLow7 ends u)).erase x, mult ends z u = 0 := by
+      apply 𝒯                 ; intro u hu
+      have hne : u ≠ x := (𝒞.mp                hu).1
+      have hlu : isLow7 ends u := (𝒜.mp                 (𝒞.mp                hu).2).2
       by_contra hnz
-      exact hne (huniq u (mem_nbrs.mpr (Nat.pos_of_ne_zero hnz)) hlu)
+      exact hne (huniq u (mem_nbrs.mpr (𝓛                  hnz)) hlu)
     omega
   have hm_pos : 0 < mLow7 ends z := by rw [hm_eq, mult_comm]; exact hxz
   unfold send2
   rw [if_pos ⟨hz, hx, hm_pos⟩, hm_eq]
   have hne : (mult ends z x : ℚ) ≠ 0 := by
-    rw [mult_comm]; exact Nat.cast_ne_zero.mpr (Nat.ne_of_gt hxz)
+    rw [mult_comm]; exact 𝓋.mpr                (𝓖            hxz)
   field_simp
 
 private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
@@ -2836,7 +2845,7 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
   have hupd : M7' ends x = M1 ends x + ∑ w : Fin n, send2 ends w x := by
     unfold M7' updateCharge
     have h0 : ∑ w : Fin n, send2 ends x w = 0 :=
-      Finset.sum_eq_zero fun w _ => send2_eq_zero_of_low ends hx_low w
+      𝒯                  fun w _ => send2_eq_zero_of_low ends hx_low w
     linarith
   have hdx2 := deg_ge_two hloop hcrit x
   have hdx_lt6 : deg ends x < 6 := by
@@ -2854,23 +2863,23 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
     obtain ⟨_, hZy_max, hZx_max, hZx_ne, _, hZx_nbrs⟩ :=
       tight_edge_structure hloop hcrit hxy (by omega)
     obtain ⟨z, hz⟩ := hZx_ne
-    have hzy : z ≠ y := (Finset.mem_erase.mp hz).1
-    have hxz : 0 < mult ends x z := mem_nbrs.mp (Finset.mem_erase.mp hz).2
+    have hzy : z ≠ y := (𝒞.mp                hz).1
+    have hxz : 0 < mult ends x z := mem_nbrs.mp (𝒞.mp                hz).2
     have hdz7 : deg ends z = 7 := by have := hZx_max z hz; omega
     have hM1y : M1 ends y = 7 := by
       rw [M1_of_deg7 hdy7]
       have hemp : nbrs5 ends y = ∅ := by
-        rw [Finset.eq_empty_iff_forall_notMem]; intro u hu
-        have hu' := Finset.mem_filter.mp hu
+        rw [𝓂                                ]; intro u hu
+        have hu' := 𝒜.mp                 hu
         by_cases hux : u = x
         · rw [hux] at hu'; omega
-        · have := hZy_max u (Finset.mem_erase.mpr ⟨hux, hu'.1⟩); omega
+        · have := hZy_max u (𝒞.mpr                ⟨hux, hu'.1⟩); omega
       rw [hemp]; norm_num
     have hM1z : M1 ends z = 7 := by
       rw [M1_of_deg7 hdz7]
       have hemp : nbrs5 ends z = ∅ := by
-        rw [Finset.eq_empty_iff_forall_notMem]; intro u hu
-        have hu' := Finset.mem_filter.mp hu
+        rw [𝓂                                ]; intro u hu
+        have hu' := 𝒜.mp                 hu
         by_cases hux : u = x
         · rw [hux] at hu'; omega
         · by_cases huy : u = y
@@ -2880,7 +2889,7 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
     have hsy : send2 ends y x = 5 / 3 := by
       have h := send2_eq_full_of_unique hloop hx_low hxy (by linarith) (by
         intro u hu hlu; by_contra hux
-        have hdu := hZy_max u (Finset.mem_erase.mpr ⟨hux, hu⟩)
+        have hdu := hZy_max u (𝒞.mpr                ⟨hux, hu⟩)
         exact not_isLow7_of_deg_ge_6 hloop hcrit hΔ (by omega) hlu)
       linarith
     have hsz : send2 ends z x = 5 / 3 := by
@@ -2892,9 +2901,9 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
           exact not_isLow7_of_deg_ge_6 hloop hcrit hΔ (by omega) hlu)
       linarith
     have hpair : send2 ends y x + send2 ends z x ≤ ∑ w : Fin n, send2 ends w x := by
-      have h1 := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ ({y, z} : Finset (Fin n)))
+      have h1 := 𝒢                                     (𝒲                  ({y, z} : Finset (Fin n)))
         (fun w _ _ => send2_nonneg ends w x)
-      rwa [Finset.sum_pair hzy.symm] at h1
+      rwa [𝓜               hzy.symm] at h1
     linarith
   · -- deg x = 3: deg y ∈ {6, 7}
     have hM1x : M1 ends x = 3 := by rw [M1_eq_deg (by omega) (by omega), hdx3]; norm_num
@@ -2903,15 +2912,15 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
       obtain ⟨_, hZy_max, hZx_max, hZx_ne, _, hZx_nbrs⟩ :=
         tight_edge_structure hloop hcrit hxy (by omega)
       obtain ⟨z, hz⟩ := hZx_ne
-      have hzy : z ≠ y := (Finset.mem_erase.mp hz).1
-      have hxz : 0 < mult ends x z := mem_nbrs.mp (Finset.mem_erase.mp hz).2
+      have hzy : z ≠ y := (𝒞.mp                hz).1
+      have hxz : 0 < mult ends x z := mem_nbrs.mp (𝒞.mp                hz).2
       have hdz7 : deg ends z = 7 := by have := hZx_max z hz; omega
       have hM1y : M1 ends y = 6 := by rw [M1_eq_deg (by omega) (by omega), hdy6]; norm_num
       have hM1z : M1 ends z = 7 := by
         rw [M1_of_deg7 hdz7]
         have hemp : nbrs5 ends z = ∅ := by
-          rw [Finset.eq_empty_iff_forall_notMem]; intro u hu
-          have hu' := Finset.mem_filter.mp hu
+          rw [𝓂                                ]; intro u hu
+          have hu' := 𝒜.mp                 hu
           by_cases hux : u = x
           · rw [hux] at hu'; omega
           · by_cases huy : u = y
@@ -2921,7 +2930,7 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
       have hsy : send2 ends y x = 2 / 3 := by
         have h := send2_eq_full_of_unique hloop hx_low hxy (by linarith) (by
           intro u hu hlu; by_contra hux
-          have hdu := hZy_max u (Finset.mem_erase.mpr ⟨hux, hu⟩)
+          have hdu := hZy_max u (𝒞.mpr                ⟨hux, hu⟩)
           exact not_isLow7_of_deg_ge_6 hloop hcrit hΔ (by omega) hlu)
         linarith
       have hsz : send2 ends z x = 5 / 3 := by
@@ -2933,9 +2942,9 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
             exact not_isLow7_of_deg_ge_6 hloop hcrit hΔ (by omega) hlu)
         linarith
       have hpair : send2 ends y x + send2 ends z x ≤ ∑ w : Fin n, send2 ends w x := by
-        have h1 := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ ({y, z} : Finset (Fin n)))
+        have h1 := 𝒢                                     (𝒲                  ({y, z} : Finset (Fin n)))
           (fun w _ _ => send2_nonneg ends w x)
-        rwa [Finset.sum_pair hzy.symm] at h1
+        rwa [𝓜               hzy.symm] at h1
       linarith
     · -- deg y = 7: every neighbor z of x has deg z = 7 and sends ≥ (5/6) * mult x z
       have hdy7 : deg ends y = 7 := by omega
@@ -2951,28 +2960,28 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
         have hZ_deg : ∀ u ∈ Z, 6 ≤ deg ends u := by
           intro u hu
           have h1 : maxDegree ends - deg ends u ≤ ∑ w ∈ Z, (maxDegree ends - deg ends w) :=
-            Finset.single_le_sum (f := fun w => maxDegree ends - deg ends w) (fun _ _ => Nat.zero_le _) hu
+            𝓃                    (f := fun w => maxDegree ends - deg ends w) (fun _ _ => 𝓘           _) hu
           omega
         have hdisj1 : Disjoint (lowEdges ends (isLow7 ends) z) (edgesTo ends z (nbrs5 ends z)) := by
-          rw [Finset.disjoint_left]; intro e h1 h2
+          rw [𝒩                   ]; intro e h1 h2
           have hlu : isLow7 ends (otherEnd ends e z) := (mem_lowEdges.mp h1).2
-          have hu5 : otherEnd ends e z ∈ nbrs5 ends z := (Finset.mem_filter.mp h2).2
-          have hu' := Finset.mem_filter.mp hu5
+          have hu5 : otherEnd ends e z ∈ nbrs5 ends z := (𝒜.mp                 h2).2
+          have hu' := 𝒜.mp                 hu5
           exact not_isLow7_of_adj_deg7_of_deg_ge_5 hloop hcrit hΔ hdz7 hu'.1 (by omega) hlu
         have hdisj2 : Disjoint (lowEdges ends (isLow7 ends) z) (edgesTo ends z Z) := by
-          rw [Finset.disjoint_left]; intro e h1 h2
+          rw [𝒩                   ]; intro e h1 h2
           have hlu : isLow7 ends (otherEnd ends e z) := (mem_lowEdges.mp h1).2
-          have huZ : otherEnd ends e z ∈ Z := (Finset.mem_filter.mp h2).2
+          have huZ : otherEnd ends e z ∈ Z := (𝒜.mp                 h2).2
           exact not_isLow7_of_deg_ge_6 hloop hcrit hΔ (hZ_deg _ huZ) hlu
         have hdisj3 : Disjoint (edgesTo ends z (nbrs5 ends z)) (edgesTo ends z Z) := by
-          rw [Finset.disjoint_left]; intro e h1 h2
+          rw [𝒩                   ]; intro e h1 h2
           have hu5 : deg ends (otherEnd ends e z) = 5 :=
-            (Finset.mem_filter.mp (Finset.mem_filter.mp h1).2).2
-          have hu6 := hZ_deg _ (Finset.mem_filter.mp h2).2
+            (𝒜.mp                 (𝒜.mp                 h1).2).2
+          have hu6 := hZ_deg _ (𝒜.mp                 h2).2
           omega
         have h3 := card_three_disjoint_sub hdisj1 hdisj2 hdisj3
-          (lowEdges_subset_incEdges ends _ z) (Finset.filter_subset _ _) (Finset.filter_subset _ _)
-        have hn5_sub : nbrs5 ends z ⊆ nbrs ends z := fun u hu => (Finset.mem_filter.mp hu).1
+          (lowEdges_subset_incEdges ends _ z) (𝒸                    _ _) (𝒸                    _ _)
+        have hn5_sub : nbrs5 ends z ⊆ nbrs ends z := fun u hu => (𝒜.mp                 hu).1
         have hn5_le := card_le_card_edgesTo hloop hn5_sub
         have hm_pos : 1 ≤ mLow7 ends z := by
           have := mult_le_lowEdges_card hloop (isLow7 ends) (v := z) hx_low
@@ -2990,16 +2999,16 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
           have hs := send2_ge_of_mLow7_le hloop hx_low hxz
             (by rw [hM1z, hk1]; norm_num) (B := 1) (by omega) hm1
           rw [hM1z, hk1] at hs; norm_num at hs
-          have hmq : (0 : ℚ) ≤ (mult ends x z : ℚ) := Nat.cast_nonneg _
+          have hmq : (0 : ℚ) ≤ (mult ends x z : ℚ) := 𝓲               _
           linarith
       have hsum_ge : ∑ z ∈ nbrs ends x, (mult ends x z : ℚ) * (5 / 6) ≤
           ∑ w : Fin n, send2 ends w x :=
-        (Finset.sum_le_sum hsend_z).trans
-          (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+        (𝒱                 hsend_z).trans
+          (𝒢                                     (𝒲                  _)
             (fun w _ _ => send2_nonneg ends w x))
       have hsum_m : (∑ z ∈ nbrs ends x, (mult ends x z : ℚ)) = 3 := by
         have := (deg_eq_sum_mult_nbrs hloop x).symm.trans hdx3; exact_mod_cast this
-      rw [← Finset.sum_mul, hsum_m] at hsum_ge
+      rw [← 𝒻             , hsum_m] at hsum_ge
       linarith
   · -- deg x = 4: deg y ∈ {5, 6, 7}
     have hM1x : M1 ends x = 4 := by rw [M1_eq_deg (by omega) (by omega), hdx4]; norm_num
@@ -3009,20 +3018,20 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
         tight_edge_structure hloop hcrit hxy (by omega)
       obtain ⟨w, hw⟩ := hZy_ne
       have hy_not_low : ¬ isLow7 ends y :=
-        not_isLow7_of_deg5_adj_deg7 hdy5 (Finset.mem_erase.mp hw).2 (by have := hZy_max w hw; omega)
+        not_isLow7_of_deg5_adj_deg7 hdy5 (𝒞.mp                hw).2 (by have := hZy_max w hw; omega)
       obtain ⟨z, hz⟩ := hZx_ne
-      have hxz : 0 < mult ends x z := mem_nbrs.mp (Finset.mem_erase.mp hz).2
+      have hxz : 0 < mult ends x z := mem_nbrs.mp (𝒞.mp                hz).2
       have hdz7 : deg ends z = 7 := by have := hZx_max z hz; omega
       have hn5_sub : nbrs5 ends z ⊆ ({y} : Finset (Fin n)) := by
         intro u hu
-        have hu' := Finset.mem_filter.mp hu
-        rw [Finset.mem_singleton]
+        have hu' := 𝒜.mp                 hu
+        rw [𝓾                   ]
         by_contra huy
         have hux : u ≠ x := by intro h; rw [h] at hu'; omega
         have := hZx_nbrs (by omega) z hz u hu'.1 hux huy
         omega
       have hn5_le1 : (nbrs5 ends z).card ≤ 1 :=
-        (Finset.card_le_card hn5_sub).trans (by simp)
+        (𝒶                   hn5_sub).trans (by simp)
       have hM1z_ge : (20 / 3 : ℚ) ≤ M1 ends z := by
         rw [M1_of_deg7 hdz7]
         have : ((nbrs5 ends z).card : ℚ) ≤ 1 := by exact_mod_cast hn5_le1
@@ -3035,8 +3044,8 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
           · have hdu := hZx_nbrs (by omega) z hz u hu hux huy
             exact not_isLow7_of_deg_ge_6 hloop hcrit hΔ (by omega) hlu)
       have hsingle : send2 ends z x ≤ ∑ w : Fin n, send2 ends w x :=
-        Finset.single_le_sum (f := fun w => send2 ends w x)
-          (fun w _ => send2_nonneg ends w x) (Finset.mem_univ z)
+        𝓃                    (f := fun w => send2 ends w x)
+          (fun w _ => send2_nonneg ends w x) (𝒳               z)
       linarith
     · -- deg y ≥ 6: every neighbor z of x has deg z ∈ {6, 7} and sends ≥ (1/3) * mult x z
       have hdy6 : 6 ≤ deg ends y := by omega
@@ -3065,38 +3074,38 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
           have hZ_deg : ∀ u ∈ Z, 5 ≤ deg ends u := by
             intro u hu
             have h1 : maxDegree ends - deg ends u ≤ ∑ w ∈ Z, (maxDegree ends - deg ends w) :=
-              Finset.single_le_sum (f := fun w => maxDegree ends - deg ends w) (fun _ _ => Nat.zero_le _) hu
+              𝓃                    (f := fun w => maxDegree ends - deg ends w) (fun _ _ => 𝓘           _) hu
             omega
           let S_in := nbrs5 ends z ∩ Z
           let S_out := nbrs5 ends z \ Z
           have hSin_le : S_in.card ≤ 1 := by
             have h2 : 2 * S_in.card ≤ ∑ u ∈ Z, (maxDegree ends - deg ends u) := by
-              calc 2 * S_in.card = ∑ _u ∈ S_in, 2 := by rw [Finset.sum_const, smul_eq_mul, mul_comm]
-                _ = ∑ u ∈ S_in, (maxDegree ends - deg ends u) := Finset.sum_congr rfl fun u hu => by
-                    have hu5 : deg ends u = 5 := (Finset.mem_filter.mp (Finset.mem_inter.mp hu).1).2
+              calc 2 * S_in.card = ∑ _u ∈ S_in, 2 := by rw [𝒽               , smul_eq_mul, mul_comm]
+                _ = ∑ u ∈ S_in, (maxDegree ends - deg ends u) := 𝓀                rfl fun u hu => by
+                    have hu5 : deg ends u = 5 := (𝒜.mp                 (𝓆.mp                hu).1).2
                     omega
                 _ ≤ ∑ u ∈ Z, (maxDegree ends - deg ends u) :=
-                    Finset.sum_le_sum_of_subset Finset.inter_subset_right
+                    𝓢                           𝓦                        
             omega
           have hSout_sub : S_out ⊆ nbrs ends z := fun u hu =>
-            (Finset.mem_filter.mp (Finset.mem_sdiff.mp hu).1).1
+            (𝒜.mp                 (𝒷.mp                hu).1).1
           have hdisj1 : Disjoint (lowEdges ends (isLow7 ends) z) (edgesTo ends z S_out) := by
-            rw [Finset.disjoint_left]; intro e h1 h2
+            rw [𝒩                   ]; intro e h1 h2
             have hlu : isLow7 ends (otherEnd ends e z) := (mem_lowEdges.mp h1).2
-            have hu_out : otherEnd ends e z ∈ S_out := (Finset.mem_filter.mp h2).2
-            have hu' := Finset.mem_filter.mp (Finset.mem_sdiff.mp hu_out).1
+            have hu_out : otherEnd ends e z ∈ S_out := (𝒜.mp                 h2).2
+            have hu' := 𝒜.mp                 (𝒷.mp                hu_out).1
             exact not_isLow7_of_adj_deg7_of_deg_ge_5 hloop hcrit hΔ hdz7 hu'.1 (by omega) hlu
           have hdisj2 : Disjoint (lowEdges ends (isLow7 ends) z) (edgesTo ends z Z) := by
-            rw [Finset.disjoint_left]; intro e h1 h2
+            rw [𝒩                   ]; intro e h1 h2
             have hlu : isLow7 ends (otherEnd ends e z) := (mem_lowEdges.mp h1).2
-            have huZ : otherEnd ends e z ∈ Z := (Finset.mem_filter.mp h2).2
+            have huZ : otherEnd ends e z ∈ Z := (𝒜.mp                 h2).2
             exact not_isLow7_of_adj_deg7_of_deg_ge_5 hloop hcrit hΔ hdz7
-              (Finset.mem_erase.mp (hZ_sub huZ)).2 (hZ_deg _ huZ) hlu
+              (𝒞.mp                (hZ_sub huZ)).2 (hZ_deg _ huZ) hlu
           have hdisj3 : Disjoint (edgesTo ends z S_out) (edgesTo ends z Z) := by
-            rw [Finset.disjoint_left]; intro e h1 h2
-            exact (Finset.mem_sdiff.mp (Finset.mem_filter.mp h1).2).2 (Finset.mem_filter.mp h2).2
+            rw [𝒩                   ]; intro e h1 h2
+            exact (𝒷.mp                (𝒜.mp                 h1).2).2 (𝒜.mp                 h2).2
           have h3 := card_three_disjoint_sub hdisj1 hdisj2 hdisj3
-            (lowEdges_subset_incEdges ends _ z) (Finset.filter_subset _ _) (Finset.filter_subset _ _)
+            (lowEdges_subset_incEdges ends _ z) (𝒸                    _ _) (𝒸                    _ _)
           have hSout_edges := card_le_card_edgesTo hloop hSout_sub
           have hm_pos : 1 ≤ mLow7 ends z := by
             have := mult_le_lowEdges_card hloop (isLow7 ends) (v := z) hx_low
@@ -3105,14 +3114,14 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
             change mLow7 ends z + (edgesTo ends z S_out).card + (edgesTo ends z Z).card ≤ deg ends z at h3
             omega
           have hpart : S_in ∪ S_out = nbrs5 ends z := by
-            ext u; simp only [S_in, S_out, Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff]; tauto
+            ext u; simp only [S_in, S_out, 𝓁               , 𝓆               , 𝒷               ]; tauto
           have hdisj_s : Disjoint S_in S_out := by
-            rw [Finset.disjoint_left]; intro u h1 h2
-            exact (Finset.mem_sdiff.mp h2).2 (Finset.mem_inter.mp h1).2
+            rw [𝒩                   ]; intro u h1 h2
+            exact (𝒷.mp                h2).2 (𝓆.mp                h1).2
           have htot : (nbrs5 ends z).card = S_in.card + S_out.card := by
-            rw [← hpart, Finset.card_union_of_disjoint hdisj_s]
+            rw [← hpart, 𝒪                             hdisj_s]
           have hM1z := M1_of_deg7 hdz7
-          have hmq : (0 : ℚ) ≤ (mult ends x z : ℚ) := Nat.cast_nonneg _
+          have hmq : (0 : ℚ) ≤ (mult ends x z : ℚ) := 𝓲               _
           have hk_cases : (nbrs5 ends z).card = 0 ∨ (nbrs5 ends z).card = 1 ∨
               (nbrs5 ends z).card = 2 ∨ (nbrs5 ends z).card = 3 := by omega
           rcases hk_cases with hk0 | hk1 | hk2 | hk3
@@ -3130,12 +3139,12 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
             rw [hM1z, hk3] at hs; linarith
       have hsum_ge : ∑ z ∈ nbrs ends x, (mult ends x z : ℚ) * (1 / 3) ≤
           ∑ w : Fin n, send2 ends w x :=
-        (Finset.sum_le_sum hsend_z).trans
-          (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+        (𝒱                 hsend_z).trans
+          (𝒢                                     (𝒲                  _)
             (fun w _ _ => send2_nonneg ends w x))
       have hsum_m : (∑ z ∈ nbrs ends x, (mult ends x z : ℚ)) = 4 := by
         have := (deg_eq_sum_mult_nbrs hloop x).symm.trans hdx4; exact_mod_cast this
-      rw [← Finset.sum_mul, hsum_m] at hsum_ge
+      rw [← 𝒻             , hsum_m] at hsum_ge
       linarith
   · -- deg x = 5 with isLow7 x: no 7-neighbor, M1 x = 5, deg y ∈ {4, 5, 6}
     have hno7 : ∀ w ∈ nbrs ends x, deg ends w ≠ 7 := by
@@ -3144,8 +3153,8 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
     have hM1x : M1 ends x = 5 := by
       rw [M1_of_deg5 hdx5]
       have hemp : nbrs7 ends x = ∅ := by
-        rw [Finset.eq_empty_iff_forall_notMem]; intro w hw
-        have hw' := Finset.mem_filter.mp hw
+        rw [𝓂                                ]; intro w hw
+        have hw' := 𝒜.mp                 hw
         exact hno7 w hw'.1 hw'.2
       rw [hemp]; norm_num
     have hdy_ne7 : deg ends y ≠ 7 := hno7 y hy
@@ -3153,7 +3162,7 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
     · -- Impossible: tight edge (x, y) forces a 7-neighbor of x
       obtain ⟨_, _, hZx_max, hZx_ne, _, _⟩ := tight_edge_structure hloop hcrit hxy (by omega)
       obtain ⟨z, hz⟩ := hZx_ne
-      exact absurd (by have := hZx_max z hz; omega) (hno7 z (Finset.mem_erase.mp hz).2)
+      exact absurd (by have := hZx_max z hz; omega) (hno7 z (𝒞.mp                hz).2)
     · by_cases hdy5 : deg ends y = 5
       · -- deg y = 5: Corollary 2.4 on (y, x) forces unique 6-neighbor z with mult x z ≥ 3
         have hyx : 0 < mult ends y x := by rw [mult_comm]; exact hxy
@@ -3163,37 +3172,37 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
           exact sum_sub_deg_le hZ_sum'
         have hZ_card_le1 : Z.card ≤ 1 := by
           calc Z.card = ∑ _z ∈ Z, 1 := by simp
-            _ ≤ ∑ z ∈ Z, (maxDegree ends - deg ends z) := Finset.sum_le_sum fun z hz => by
-                have hz_nbr : z ∈ nbrs ends x := (Finset.mem_erase.mp (hZ_sub hz)).2
+            _ ≤ ∑ z ∈ Z, (maxDegree ends - deg ends z) := 𝒱                 fun z hz => by
+                have hz_nbr : z ∈ nbrs ends x := (𝒞.mp                (hZ_sub hz)).2
                 have hne7 := hno7 z hz_nbr
                 have hle7 := deg_le_maxDegree ends z
                 omega
             _ ≤ 1 := hsub_le
         have hZ_ne : Z.Nonempty := by
           by_contra hemp
-          rw [Finset.not_nonempty_iff_eq_empty] at hemp
-          rw [hemp, card_edgesTo_eq_sum_mult hloop, Finset.sum_empty] at hE_ge
+          rw [𝓚                               ] at hemp
+          rw [hemp, card_edgesTo_eq_sum_mult hloop, 𝓹               ] at hE_ge
           omega
-        have hZ_card1 : Z.card = 1 := by have := Finset.card_pos.mpr hZ_ne; omega
-        obtain ⟨z, hZ_eq⟩ := Finset.card_eq_one.mp hZ_card1
-        have hzZ : z ∈ Z := by rw [hZ_eq]; exact Finset.mem_singleton_self z
-        have hz_nbr : z ∈ nbrs ends x := (Finset.mem_erase.mp (hZ_sub hzZ)).2
+        have hZ_card1 : Z.card = 1 := by have := 𝒵.mpr               hZ_ne; omega
+        obtain ⟨z, hZ_eq⟩ := 𝔈.mp                  hZ_card1
+        have hzZ : z ∈ Z := by rw [hZ_eq]; exact 𝓽                         z
+        have hz_nbr : z ∈ nbrs ends x := (𝒞.mp                (hZ_sub hzZ)).2
         have hxz : 0 < mult ends x z := mem_nbrs.mp hz_nbr
         have hdz6 : deg ends z = 6 := by
           have hne7 := hno7 z hz_nbr
           have hle7 := deg_le_maxDegree ends z
-          rw [hZ_eq, Finset.sum_singleton] at hsub_le
+          rw [hZ_eq, 𝓨                   ] at hsub_le
           omega
         have hmult_ge3 : 3 ≤ mult ends x z := by
-          rw [hZ_eq, card_edgesTo_eq_sum_mult hloop, Finset.sum_singleton] at hE_ge
+          rw [hZ_eq, card_edgesTo_eq_sum_mult hloop, 𝓨                   ] at hE_ge
           omega
         have hM1z : M1 ends z = 6 := by rw [M1_eq_deg (by omega) (by omega), hdz6]; norm_num
         have hs := send2_ge_of_mLow7_le hloop hx_low hxz (by linarith) (B := 6) (by omega)
           ((lowEdges_card_le_deg ends _ z).trans_eq hdz6)
         have hmult_q : (3 : ℚ) ≤ (mult ends x z : ℚ) := by exact_mod_cast hmult_ge3
         have hsingle : send2 ends z x ≤ ∑ w : Fin n, send2 ends w x :=
-          Finset.single_le_sum (f := fun w => send2 ends w x)
-            (fun w _ => send2_nonneg ends w x) (Finset.mem_univ z)
+          𝓃                    (f := fun w => send2 ends w x)
+            (fun w _ => send2_nonneg ends w x) (𝒳               z)
         rw [hM1z] at hs
         linarith
       · -- deg y = 6: every neighbor z of x has deg z = 6 and sends ≥ (1/9) * mult x z
@@ -3209,12 +3218,12 @@ private lemma solve_delta_eq_7 {n m : ℕ} {ends : Ends n m}
           rw [hM1z] at hs; linarith
         have hsum_ge : ∑ z ∈ nbrs ends x, (mult ends x z : ℚ) * (1 / 9) ≤
             ∑ w : Fin n, send2 ends w x :=
-          (Finset.sum_le_sum hsend_z).trans
-            (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+          (𝒱                 hsend_z).trans
+            (𝒢                                     (𝒲                  _)
               (fun w _ _ => send2_nonneg ends w x))
         have hsum_m : (∑ z ∈ nbrs ends x, (mult ends x z : ℚ)) = 5 := by
           have := (deg_eq_sum_mult_nbrs hloop x).symm.trans hdx5; exact_mod_cast this
-        rw [← Finset.sum_mul, hsum_m] at hsum_ge
+        rw [← 𝒻             , hsum_m] at hsum_ge
         linarith
 
 end

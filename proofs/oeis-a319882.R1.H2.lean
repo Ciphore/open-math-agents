@@ -1,4 +1,17 @@
 import OMAReductions.R_oeis_a319882_R1
+open Complex renaming norm_real → 𝒰,log → 𝒿,I_sq → 𝓁,exp → 𝓆,exp_ofReal_mul_I_im → 𝓧,sub_re → 𝓨,ofReal_re → 𝓬,ofReal_im → 𝓭,mul_im → 𝓻,natCast_re → 𝔄,exp_ofReal_mul_I_re → 𝔒,sub_im → 𝔘,one_re → 𝔙,neg_im → 𝔚,inv_I → 𝔤,I_re → 𝔨,norm_natCast → 𝔯,ofReal_prod → 𝔳,exp_nat_mul → 𝔴,im → 𝕀,natCast_im → 𝕌,slitPlane → 𝕎,exp_add → 𝕛,mul_re → 𝕤,im_sum → 𝕥,add_re → 𝕦,I_im → 𝕯,re → 𝕵,zero_re → 𝕿,sin → 𝖀,one_im → 𝖁,ofReal_sin → 𝖂,norm_exp_ofReal_mul_I → 𝖃,neg_re → 𝖄,log_im → 𝖅,hasSum_taylorSeries_log → 𝖆,ext → 𝖇,exp_two_pi_mul_I → 𝖈,exp_sum → 𝖉,exp_nat_mul_two_pi_mul_I → 𝖊,exp_eq_one_iff → 𝖋,div_ofReal_im → 𝖌,continuous_ofReal → 𝖍,continuous_im → 𝖎,arg_real_mul → 𝖏,arg_exp_mul_I → 𝖐,arg → 𝖑,add_im → 𝖒
+open ENNReal renaming ofReal_le_ofReal_iff → 𝔏,ofReal → 𝔗,ofReal_natCast → 𝔩,ofReal_mul → 𝕊,ofReal_pow → 𝕾
+open Finset renaming sum_congr → 𝒜,mul_sum → 𝒦,sum_nbij → 𝒲,sum_const → 𝒳,card_nbij → 𝒸,univ → 𝓀,card_eq_sum_card_fiberwise → 𝓅,sum_insert → 𝓇,sum_fiberwise_of_maps_to → 𝓈,sum_sub_distrib → 𝓌,sum_le_sum → 𝓑,sum_add_distrib → 𝓗,card_univ → 𝓚,sum_eq_single → 𝓠,sum_comm → 𝓦,filter_eq_empty_iff → 𝓪,abs_sum_le_sum_abs → 𝓮,card_pair → 𝓳,prod_mul_distrib → 𝓴,sum_range_succ' → 𝓵,sum_range_succ → 𝓹,sum_mul → 𝓼,sum_erase_add → 𝓽,disjoint_left → 𝓾,sum_filter_add_sum_filter_not → 𝔀,sum_union → 𝔊,sum_range_id → 𝕃,sum_product' → 𝕄,card_product → 𝕆,sum_filter → 𝕕,prod_const → 𝕖,prod_congr → 𝕗,prod_pos → 𝕣,sum_div → 𝕧,mem_Ioi → 𝕨,sum_range_zero → Ĉ,sum_range_eq_add_Ico → ĉ,sum_nonneg → Ċ,sum_neg_distrib → ċ,sum_map → Č,sum_ite_eq' → č,sum_apply → Ď,single_le_sum → ď,prod_pow_eq_pow_sum → Đ,mem_range → đ,card_range → Ē,card_erase_of_mem → ē,card_erase_add_one → Ĕ,add_sum_erase → ĕ
+open Fintype renaming card_fin → 𝓉,sum_sigma → 𝔅,linearIndependent_iff → 𝔍,card → 𝕮,prod_sigma → 𝕼,card_sigma → 𝕽
+open Function renaming comp_apply → 𝓢,onFun → 𝕚
+open Int renaming natCast_dvd_natCast → 𝒵,mul_ediv_cancel' → 𝒻,gcd_dvd_right → 𝓲,gcd_dvd_left → 𝓸,mul_ediv_add_emod → 𝓿,one_le_abs → 𝔂,lt_floor_add_one → 𝔃,cast_natCast → 𝔖,isCoprime_iff_nat_coprime → 𝔡,emod_nonneg → 𝔣,isCoprime_iff_gcd_eq_one → 𝔥,add_mul_emod_self_right → 𝔧,cast_zero → 𝔫,mul_ediv_cancel_left → 𝔮,floor_le → 𝔹,cast_one → 𝔾,toNat_of_nonneg → 𝕙,natAbs_natCast → 𝕡,emod_lt_of_pos → 𝕢,natCast_emod → 𝕬,gcd_mul_left → 𝕭,cast_neg → 𝕹
+open Matrix renaming cons_val_zero → 𝒹,cons_val_one → 𝒾,toLin' → 𝓎,mul_smul → 𝓔,smul_mul → 𝓥,smul_apply → 𝓯,of_apply → 𝓷,one_apply → 𝔈,add_apply → 𝔉,cons_val → 𝔑,mul_add → 𝔜,add_mul → 𝔞,trace_toLin'_eq → 𝔪,trace_diagonal → 𝔭,mulVec_mulVec → 𝔲,mul_apply → 𝕘,diagonal → 𝕠,trace → 𝕳,diag → 𝕴,vandermonde_apply → 𝖓,vandermonde → 𝖔,trace_smul → 𝖕,toLin'_mul → 𝖖,sum_apply → 𝖗,smul_mulVec → 𝖘,one_mulVec → 𝖙,one_mul → 𝖚,of → 𝖛,mul_one → 𝖜,mul_assoc → 𝖝,mulVec_zero → 𝖞,mulVec_sum → 𝖟,mulVec_smul → Ā,mulVec → ā,diagonal_mul_diagonal → Ă,diagonal_apply → ă,det_vandermonde → Ą,det_smul → ą,det_fin_two → Ć,det_diagonal → ć
+open Nat renaming div_add_mod → 𝒥,mem_divisors → 𝒩,mod_eq_of_lt → 𝒪,le_of_dvd → 𝒱,pos_of_dvd_of_pos → 𝒴,dvd_of_mod_eq_zero → 𝓂,mod_lt → 𝓃,mul_div_cancel' → 𝓊,strong_induction_on → 𝓋,cast_mul → 𝓍,gcd_dvd_right → 𝓒,sqrt → 𝓓,pos_of_ne_zero → 𝓖,cast_one → 𝓙,le_div_iff_mul_le → 𝓛,div_lt_iff_lt_mul → 𝓜,cast_zero → 𝓣,mul_le_mul_left → 𝓩,prime_dvd_prime_iff_eq → 𝓰,odd_iff → 𝓱,le_induction → 𝓶,cast_sub → 𝓺,cast_ofNat → 𝔁,sub_zero → 𝔎,succ_ne_self → 𝔔,div_pos → 𝔛,pow_dvd_pow → 𝔢,le_mul_of_pos_right → 𝔱,mod_self → 𝔵,cast_sum → 𝔶,cast_add → 𝔷,card_Icc → 𝔸,le_mul_of_pos_left → 𝕂,ceil → 𝕏,not_odd_iff_even → 𝕒,not_dvd_ordCompl → 𝕓,coprime_two_left → 𝕔,sub_add_cancel → 𝕝,div_dvd_of_dvd → 𝕞,add_sub_cancel → 𝕟,gcd_dvd_left → 𝕪,dvd_antisymm → 𝕫,ordProj_dvd → 𝕰,mul_add_mod → 𝕱,gcd_eq_left → 𝕲,prime_two → 𝕶,succ_pos → 𝕷,cast_pow → 𝕸
+open Nat.Coprime renaming gcd_mul → 𝔦
+open Real renaming sqrt → 𝒞,norm_of_nonneg → 𝒬,sin → 𝓏,sqrt_pos → 𝓐,sq_sqrt → 𝓘,norm_eq_abs → 𝔐,sin_pos_of_pos_of_lt_pi → 𝔟,tendsto_sqrt_atTop → 𝔬,le_sqrt → 𝔰,pi_pos → 𝕍,cos → 𝕺,volume_pi_Ico → ė,two_pi_pos → Ę,sin_two_mul → ę,sin_sub_pi_div_two → Ě,sin_sq_add_cos_sq → ě,dist_eq → ĝ,cos_two_mul → Ğ,cos_sub_pi_div_two → ğ,cos_le_one → Ġ,cos_eq_one_iff → ġ
+open Set renaming mem_univ → 𝓫,mem_Ico → 𝕐
+open ZMod renaming natCast_eq_natCast_iff' → 𝒢,val_natCast_of_lt → 𝒯,natCast_zmod_val → 𝒶,natCast_eq_zero_iff → 𝒷,intCast_zmod_eq_zero_iff_dvd → 𝒽,val → 𝔇,val_lt → 𝔓,chineseRemainder → 𝕁
+
 
 -- Step oeis-a319882.R1.H2: Dirichlet's quadratic-excess class-number identity for p ≡ 7 mod 8.
 -- Credit: @Rickxscz
@@ -16,7 +29,7 @@ private lemma chiZ_mod (p : ℕ) (n : ℤ) : chiZ p (n % p) = chiZ p n := by
   simp [chiZ, jacobiSym.mod_left]
 
 private lemma chiZ_add_mul (p : ℕ) (n k : ℤ) : chiZ p (n + k * p) = chiZ p n := by
-  rw [← chiZ_mod, Int.add_mul_emod_self_right, chiZ_mod]
+  rw [← chiZ_mod, 𝔧                          , chiZ_mod]
 
 private lemma chiZ_mul (p : ℕ) (a b : ℤ) : chiZ p (a * b) = chiZ p a * chiZ p b :=
   jacobiSym.mul_left a b p
@@ -28,14 +41,14 @@ private lemma chiZ_one (p : ℕ) : chiZ p 1 = 1 :=
   jacobiSym.one_left p
 
 private lemma chiZ_neg_one (p : ℕ) (hp8 : p % 8 = 7) : chiZ p (-1) = -1 := by
-  have hodd : Odd p := Nat.odd_iff.mpr (by omega)
+  have hodd : Odd p := 𝓱.mpr           (by omega)
   rw [chiZ, jacobiSym.at_neg_one hodd, ZMod.χ₄_nat_three_mod_four (by omega)]
 
 private lemma chiZ_neg (p : ℕ) (hp8 : p % 8 = 7) (a : ℤ) : chiZ p (-a) = -chiZ p a := by
   rw [show -a = (-1) * a by ring, chiZ_mul, chiZ_neg_one p hp8, neg_one_mul]
 
 private lemma chiZ_two (p : ℕ) (hp8 : p % 8 = 7) : chiZ p 2 = 1 := by
-  have hodd : Odd p := Nat.odd_iff.mpr (by omega)
+  have hodd : Odd p := 𝓱.mpr           (by omega)
   rw [chiZ, jacobiSym.at_two hodd, ZMod.χ₈_nat_eq_if_mod_eight]
   have h2 : p % 2 ≠ 0 := by omega
   simp [h2, hp8]
@@ -49,7 +62,7 @@ private lemma chiZ_sq_eq_one (p : ℕ) [Fact p.Prime] {a : ℤ} (ha : ¬ (p : �
   rw [chiZ_eq_quadraticChar]
   have hne : (a : ZMod p) ≠ 0 := by
     intro h
-    exact ha ((ZMod.intCast_zmod_eq_zero_iff_dvd a p).mp h)
+    exact ha ((𝒽                                 a p).mp h)
   rcases quadraticChar_dichotomy hne with h | h <;> simp [h]
 
 private lemma abs_chiZ_le_one (p : ℕ) (n : ℤ) : |chiZ p n| ≤ 1 := by
@@ -60,14 +73,14 @@ private lemma sum_chiZ_range (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
   have : Fact p.Prime := ⟨hp⟩
   have h0 : chiZ p 0 = 0 := chiZ_zero p hp
   have hsplit : ∑ a ∈ range p, chiZ p a = ∑ a ∈ Ico 1 p, chiZ p a := by
-    rw [← Finset.sum_erase_add _ _ (Finset.mem_range.mpr hp.pos), Nat.cast_zero, h0, add_zero]
+    rw [← 𝓽                    _ _ (đ.mpr                hp.pos), 𝓣            , h0, add_zero]
     congr 1
     ext x
     simp only [mem_erase, mem_range, mem_Ico]
     omega
   rw [hsplit]
   have hrev : ∑ a ∈ Ico 1 p, chiZ p a = ∑ a ∈ Ico 1 p, chiZ p (p - a : ℕ) := by
-    refine Finset.sum_nbij (fun a => p - a) ?_ ?_ ?_ ?_
+    refine 𝒲               (fun a => p - a) ?_ ?_ ?_ ?_
     · intro a ha
       simp only [mem_Ico] at ha ⊢
       omega
@@ -83,10 +96,10 @@ private lemma sum_chiZ_range (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
       congr 2
       omega
   have hneg : ∑ a ∈ Ico 1 p, chiZ p (p - a : ℕ) = - ∑ a ∈ Ico 1 p, chiZ p a := by
-    rw [← Finset.sum_neg_distrib]
-    refine Finset.sum_congr rfl fun a ha => ?_
+    rw [← ċ                     ]
+    refine 𝒜                rfl fun a ha => ?_
     simp only [mem_Ico] at ha
-    rw [Nat.cast_sub ha.2.le, show (p : ℤ) - a = -a + 1 * p by ring, chiZ_add_mul, chiZ_neg p hp8]
+    rw [𝓺            ha.2.le, show (p : ℤ) - a = -a + 1 * p by ring, chiZ_add_mul, chiZ_neg p hp8]
   omega
 
 /-- For `p ≡ 7 (mod 8)`, `∑_{a=1}^{p-1} a χ(a) = -p ∑_{x=1}^{(p-1)/2} χ(x)`. -/
@@ -103,13 +116,13 @@ private lemma weighted_sum_chiZ (p : ℕ) (_hp : p.Prime) (hp8 : p % 8 = 7) :
       simp only [mem_Ico, mem_union, mem_Icc]
       omega
     have hdisj : Disjoint (Icc 1 m) (Ico (m + 1) p) := by
-      rw [Finset.disjoint_left]
+      rw [𝓾                   ]
       intro x hx1 hx2
       simp only [mem_Icc, mem_Ico] at hx1 hx2
       omega
     have hsecond : ∑ a ∈ Ico (m + 1) p, (a : ℤ) * chiZ p a =
         ∑ x ∈ Icc 1 m, ((p : ℤ) - x) * (-chiZ p x) := by
-      refine Finset.sum_nbij (fun a => p - a) ?_ ?_ ?_ ?_
+      refine 𝒲               (fun a => p - a) ?_ ?_ ?_ ?_
       · intro a ha
         simp only [mem_Ico, mem_Icc] at ha ⊢
         omega
@@ -122,7 +135,7 @@ private lemma weighted_sum_chiZ (p : ℕ) (_hp : p.Prime) (hp8 : p % 8 = 7) :
         exact ⟨p - x, mem_coe.mpr (mem_Ico.mpr ⟨by omega, by omega⟩), by dsimp only; omega⟩
       · intro a ha
         simp only [mem_Ico] at ha
-        have hsub : ((p - a : ℕ) : ℤ) = (p : ℤ) - a := Nat.cast_sub ha.2.le
+        have hsub : ((p - a : ℕ) : ℤ) = (p : ℤ) - a := 𝓺            ha.2.le
         rw [hsub]
         have hchi : chiZ p ((p : ℤ) - a) = -chiZ p a := by
           rw [show (p : ℤ) - a = -(a : ℤ) + 1 * p by ring, chiZ_add_mul, chiZ_neg p hp8]
@@ -131,25 +144,25 @@ private lemma weighted_sum_chiZ (p : ℕ) (_hp : p.Prime) (hp8 : p % 8 = 7) :
     calc
       S = (∑ a ∈ Icc 1 m, (a : ℤ) * chiZ p a) + ∑ a ∈ Ico (m + 1) p, (a : ℤ) * chiZ p a := by
         dsimp only [S]
-        rw [hunion, Finset.sum_union hdisj]
+        rw [hunion, 𝔊                hdisj]
       _ = A + ∑ x ∈ Icc 1 m, ((x : ℤ) * chiZ p x - (p : ℤ) * chiZ p x) := by
         rw [hsecond]
         congr 1
-        refine Finset.sum_congr rfl fun x _ => by ring
+        refine 𝒜                rfl fun x _ => by ring
       _ = 2 * A - (p : ℤ) * B := by
-        rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
+        rw [𝓌                     , ← 𝒦             ]
         dsimp [A, B]
         ring
   have hS2 : S = 4 * A - (p : ℤ) * B := by
     let E := (Ico 1 p).filter (fun a => a % 2 = 0)
     let O := (Ico 1 p).filter (fun a => a % 2 ≠ 0)
-    have hsplit := Finset.sum_filter_add_sum_filter_not (s := Ico 1 p)
+    have hsplit := 𝔀                                    (s := Ico 1 p)
       (fun a : ℕ => a % 2 = 0) (fun a => (a : ℤ) * chiZ p a)
     have hE : ∑ a ∈ E, (a : ℤ) * chiZ p a = 2 * A := by
       rw [show (2 : ℤ) * A = ∑ x ∈ Icc 1 m, (2 * (x : ℤ)) * chiZ p x by
-        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun x _ => by ring]
+        rw [𝒦             ]; refine 𝒜                rfl fun x _ => by ring]
       symm
-      refine Finset.sum_nbij (fun x => 2 * x) ?_ ?_ ?_ ?_
+      refine 𝒲               (fun x => 2 * x) ?_ ?_ ?_ ?_
       · intro x hx
         simp only [mem_Icc, E, mem_filter, mem_Ico] at hx ⊢
         omega
@@ -160,12 +173,12 @@ private lemma weighted_sum_chiZ (p : ℕ) (_hp : p.Prime) (hp8 : p % 8 = 7) :
         simp only [mem_coe, E, mem_filter, mem_Ico] at ha
         exact ⟨a / 2, mem_coe.mpr (mem_Icc.mpr ⟨by omega, by omega⟩), by dsimp only; omega⟩
       · intro x _
-        rw [Nat.cast_mul, Nat.cast_ofNat, chiZ_mul, chiZ_two p hp8, one_mul]
+        rw [𝓍           , 𝔁             , chiZ_mul, chiZ_two p hp8, one_mul]
     have hO : ∑ a ∈ O, (a : ℤ) * chiZ p a = 2 * A - (p : ℤ) * B := by
       have hOeq : ∑ a ∈ O, (a : ℤ) * chiZ p a =
           ∑ x ∈ Icc 1 m, (2 * (x : ℤ) * chiZ p x - (p : ℤ) * chiZ p x) := by
         symm
-        refine Finset.sum_nbij (fun x => p - 2 * x) ?_ ?_ ?_ ?_
+        refine 𝒲               (fun x => p - 2 * x) ?_ ?_ ?_ ?_
         · intro x hx
           simp only [mem_Icc, O, mem_filter, mem_Ico] at hx ⊢
           omega
@@ -178,16 +191,16 @@ private lemma weighted_sum_chiZ (p : ℕ) (_hp : p.Prime) (hp8 : p % 8 = 7) :
           exact ⟨(p - a) / 2, mem_coe.mpr (mem_Icc.mpr ⟨by omega, by omega⟩), by dsimp only; omega⟩
         · intro x hx
           simp only [mem_Icc] at hx
-          rw [Nat.cast_sub (by omega : 2 * x ≤ p), Nat.cast_mul, Nat.cast_ofNat]
+          rw [𝓺            (by omega : 2 * x ≤ p), 𝓍           , 𝔁             ]
           have hchi : chiZ p ((p : ℤ) - 2 * x) = -chiZ p x := by
             rw [show (p : ℤ) - 2 * x = -(2 * (x : ℤ)) + 1 * p by ring, chiZ_add_mul,
               chiZ_neg p hp8, chiZ_mul, chiZ_two p hp8, one_mul]
           rw [hchi]
           ring
-      rw [hOeq, Finset.sum_sub_distrib, ← Finset.mul_sum]
+      rw [hOeq, 𝓌                     , ← 𝒦             ]
       have h2A : ∑ x ∈ Icc 1 m, 2 * (x : ℤ) * chiZ p x = 2 * A := by
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun x _ => by ring
+        rw [𝒦             ]
+        refine 𝒜                rfl fun x _ => by ring
       rw [h2A]
     change ∑ a ∈ E, (a : ℤ) * chiZ p a + ∑ a ∈ O, (a : ℤ) * chiZ p a = S at hsplit
     rw [hE, hO] at hsplit
@@ -196,13 +209,13 @@ private lemma weighted_sum_chiZ (p : ℕ) (_hp : p.Prime) (hp8 : p % 8 = 7) :
 
 /-! ## Section 2: Sign of the quadratic Gauss sum via Waterhouse's Vandermonde proof -/
 
-private noncomputable def zeta (p : ℕ) : ℂ := Complex.exp (2 * Real.pi * I / p)
+private noncomputable def zeta (p : ℕ) : ℂ := 𝓆           (2 * Real.pi * I / p)
 
 private noncomputable def gaussS (p : ℕ) : ℂ := ∑ a ∈ range p, (chiZ p a : ℂ) * zeta p ^ a
 
 private lemma zeta_pow (p : ℕ) (k : ℕ) :
-    zeta p ^ k = Complex.exp (2 * Real.pi * I * k / p) := by
-  rw [zeta, ← Complex.exp_nat_mul]
+    zeta p ^ k = 𝓆           (2 * Real.pi * I * k / p) := by
+  rw [zeta, ← 𝔴                  ]
   congr 1
   ring
 
@@ -210,15 +223,15 @@ private lemma zeta_pow_p (p : ℕ) (hp : 0 < p) : zeta p ^ p = 1 := by
   rw [zeta_pow]
   have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
   rw [mul_div_cancel_right₀ _ hp0]
-  exact Complex.exp_two_pi_mul_I
+  exact 𝖈                       
 
 private lemma zeta_pow_mod (p : ℕ) (hp : 0 < p) (k : ℕ) : zeta p ^ (k % p) = zeta p ^ k := by
-  conv_rhs => rw [← Nat.div_add_mod k p, pow_add, pow_mul, zeta_pow_p p hp, one_pow, one_mul]
+  conv_rhs => rw [← 𝒥               k p, pow_add, pow_mul, zeta_pow_p p hp, one_pow, one_mul]
 
 private lemma zeta_pow_ne_one (p : ℕ) (hp : 0 < p) {k : ℕ} (hk0 : 0 < k) (hkp : k < p) :
     zeta p ^ k ≠ 1 := by
   intro h
-  rw [zeta_pow, Complex.exp_eq_one_iff] at h
+  rw [zeta_pow, 𝖋                     ] at h
   obtain ⟨m, hm⟩ := h
   have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
   have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
@@ -227,8 +240,8 @@ private lemma zeta_pow_ne_one (p : ℕ) (hp : 0 < p) {k : ℕ} (hk0 : 0 < k) (hk
     linear_combination hm
   have hZ : (k : ℤ) = m * (p : ℤ) := by exact_mod_cast heq
   have hdiv : (p : ℤ) ∣ (k : ℤ) := ⟨m, by linarith⟩
-  have hdivN : p ∣ k := Int.natCast_dvd_natCast.mp hdiv
-  have := Nat.le_of_dvd hk0 hdivN
+  have hdivN : p ∣ k := 𝒵.mp                       hdiv
+  have := 𝒱             hk0 hdivN
   omega
 
 private lemma sum_zeta_pow (p : ℕ) (hp : 0 < p) (r : ℕ) :
@@ -237,9 +250,9 @@ private lemma sum_zeta_pow (p : ℕ) (hp : 0 < p) (r : ℕ) :
   · obtain ⟨q, rfl⟩ := h
     have h1 : ∀ k ∈ range p, zeta p ^ (p * q * k) = 1 := fun k _ => by
       rw [mul_assoc, pow_mul, zeta_pow_p p hp, one_pow]
-    rw [Finset.sum_congr rfl h1, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+    rw [𝒜                rfl h1, 𝒳               , Ē                , nsmul_eq_mul, mul_one]
   · have hrmod : 0 < r % p ∧ r % p < p :=
-      ⟨Nat.pos_of_ne_zero (fun h0 => h (Nat.dvd_of_mod_eq_zero h0)), Nat.mod_lt r hp⟩
+      ⟨𝓖                  (fun h0 => h (𝓂                      h0)), 𝓃          r hp⟩
     have hne : zeta p ^ r ≠ 1 := by
       rw [← zeta_pow_mod p hp]
       exact zeta_pow_ne_one p hp hrmod.1 hrmod.2
@@ -248,7 +261,7 @@ private lemma sum_zeta_pow (p : ℕ) (hp : 0 < p) (r : ℕ) :
     have htop : (zeta p ^ r) ^ p = 1 := by
       rw [← pow_mul, mul_comm, pow_mul, zeta_pow_p p hp, one_pow]
     have hrew : ∑ k ∈ range p, zeta p ^ (r * k) = ∑ k ∈ range p, (zeta p ^ r) ^ k :=
-      Finset.sum_congr rfl fun k _ => pow_mul (zeta p) r k
+      𝒜                rfl fun k _ => pow_mul (zeta p) r k
     rw [hrew, hgeom, htop, sub_self, zero_div]
 
 private lemma gaussS_eq_sum_sq (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
@@ -256,12 +269,12 @@ private lemma gaussS_eq_sum_sq (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
   have : Fact p.Prime := ⟨hp⟩
   have hfib : ∑ k ∈ range p, zeta p ^ (k ^ 2) =
       ∑ r ∈ range p, (((range p).filter (fun k => k ^ 2 % p = r)).card : ℂ) * zeta p ^ r := by
-    rw [← Finset.sum_fiberwise_of_maps_to (g := fun k => k ^ 2 % p)
-      (fun k _ => mem_range.mpr (Nat.mod_lt _ hp.pos))]
-    refine Finset.sum_congr rfl fun r _ => ?_
-    rw [Finset.sum_congr rfl (fun k hk => by
+    rw [← 𝓈                               (g := fun k => k ^ 2 % p)
+      (fun k _ => mem_range.mpr (𝓃          _ hp.pos))]
+    refine 𝒜                rfl fun r _ => ?_
+    rw [𝒜                rfl (fun k hk => by
       rw [← zeta_pow_mod p hp.pos (k ^ 2), (mem_filter.mp hk).2])]
-    rw [Finset.sum_const, nsmul_eq_mul]
+    rw [𝒳               , nsmul_eq_mul]
   rw [hfib]
   have hcount : ∀ r ∈ range p,
       (((range p).filter (fun k => k ^ 2 % p = r)).card : ℂ) = 1 + (chiZ p r : ℂ) := by
@@ -269,49 +282,49 @@ private lemma gaussS_eq_sum_sq (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
     rw [mem_range] at hr
     by_cases hr0 : r = 0
     · subst hr0
-      rw [Nat.cast_zero, chiZ_zero p hp, Int.cast_zero, add_zero]
+      rw [𝓣            , chiZ_zero p hp, 𝔫            , add_zero]
       have hset : (range p).filter (fun k => k ^ 2 % p = 0) = {0} := by
         ext k
         simp only [mem_filter, mem_range, mem_singleton]
         constructor
         · rintro ⟨hk, hmod⟩
-          have hd : p ∣ k ^ 2 := Nat.dvd_of_mod_eq_zero hmod
+          have hd : p ∣ k ^ 2 := 𝓂                      hmod
           have hdk : p ∣ k := hp.dvd_of_dvd_pow hd
           by_contra hk0
-          have := Nat.le_of_dvd (Nat.pos_of_ne_zero hk0) hdk
+          have := 𝒱             (𝓖                  hk0) hdk
           omega
         · rintro rfl
           exact ⟨hp.pos, by simp⟩
-      rw [hset, card_singleton, Nat.cast_one]
+      rw [hset, card_singleton, 𝓙           ]
     · have hrz : (r : ZMod p) ≠ 0 := by
         intro h
-        have hd := (ZMod.natCast_eq_zero_iff r p).mp h
-        have := Nat.le_of_dvd (Nat.pos_of_ne_zero hr0) hd
+        have hd := (𝒷                        r p).mp h
+        have := 𝒱             (𝓖                  hr0) hd
         omega
       have hchi : chiZ p r = quadraticChar (ZMod p) (r : ZMod p) := by
         simpa using chiZ_eq_quadraticChar p (r : ℤ)
       have hcardZ : ((range p).filter (fun k => k ^ 2 % p = r)).card =
-          (Finset.univ.filter (fun x : ZMod p => x ^ 2 = (r : ZMod p))).card := by
-        refine Finset.card_nbij (fun k => (k : ZMod p)) ?_ ?_ ?_
+          (𝓀.filter           (fun x : ZMod p => x ^ 2 = (r : ZMod p))).card := by
+        refine 𝒸                (fun k => (k : ZMod p)) ?_ ?_ ?_
         · intro k hk
           simp only [mem_coe, mem_filter, mem_range, mem_univ, true_and] at hk ⊢
-          rw [← Nat.cast_pow, ZMod.natCast_eq_natCast_iff', hk.2, Nat.mod_eq_of_lt hr]
+          rw [← 𝕸           , 𝒢                           , hk.2, 𝒪                hr]
         · intro a ha b hb hab
           simp only [mem_coe, mem_filter, mem_range] at ha hb
-          have := congrArg ZMod.val hab
-          rw [ZMod.val_natCast_of_lt ha.1, ZMod.val_natCast_of_lt hb.1] at this
+          have := congrArg 𝔇        hab
+          rw [𝒯                      ha.1, 𝒯                      hb.1] at this
           exact this
         · intro x hx
           simp only [mem_coe, mem_filter, mem_univ, true_and] at hx
           refine ⟨x.val, mem_coe.mpr (mem_filter.mpr ⟨mem_range.mpr x.val_lt, ?_⟩),
-            ZMod.natCast_zmod_val x⟩
+            𝒶                     x⟩
           have h1 : ((x.val ^ 2 : ℕ) : ZMod p) = (r : ZMod p) := by
-            rw [Nat.cast_pow, ZMod.natCast_zmod_val, hx]
-          rw [ZMod.natCast_eq_natCast_iff'] at h1
-          rwa [Nat.mod_eq_of_lt hr] at h1
+            rw [𝕸           , 𝒶                    , hx]
+          rw [𝒢                           ] at h1
+          rwa [𝒪                hr] at h1
       rw [hcardZ, hchi]
       rcases quadraticChar_dichotomy hrz with hq | hq
-      · rw [hq, Int.cast_one]
+      · rw [hq, 𝔾           ]
         obtain ⟨u, hu⟩ := (quadraticChar_one_iff_isSquare hrz).mp hq
         have hu2 : u ^ 2 = (r : ZMod p) := by rw [sq, ← hu]
         have hu0 : u ≠ 0 := by rintro rfl; simp at hu2; exact hrz hu2.symm
@@ -319,29 +332,29 @@ private lemma gaussS_eq_sum_sq (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
           intro h
           have h2u : (2 : ZMod p) * u = 0 := by linear_combination h
           rcases mul_eq_zero.mp h2u with h2 | hu'
-          · have hd := (ZMod.natCast_eq_zero_iff 2 p).mp (by simpa using h2)
-            have := Nat.le_of_dvd (by decide : 0 < 2) hd
+          · have hd := (𝒷                        2 p).mp (by simpa using h2)
+            have := 𝒱             (by decide : 0 < 2) hd
             omega
           · exact hu0 hu'
-        have hset : Finset.univ.filter (fun x : ZMod p => x ^ 2 = (r : ZMod p)) = {u, -u} := by
+        have hset : 𝓀.filter           (fun x : ZMod p => x ^ 2 = (r : ZMod p)) = {u, -u} := by
           ext x
           simp only [mem_filter, mem_univ, true_and, mem_insert, mem_singleton, ← hu2,
             sq_eq_sq_iff_eq_or_eq_neg]
-        rw [hset, Finset.card_pair hne]
+        rw [hset, 𝓳                hne]
         norm_num
-      · rw [hq, Int.cast_neg, Int.cast_one, add_neg_cancel]
+      · rw [hq, 𝕹           , 𝔾           , add_neg_cancel]
         have hnsq : ¬ IsSquare (r : ZMod p) := quadraticChar_neg_one_iff_not_isSquare.mp hq
-        have hset : Finset.univ.filter (fun x : ZMod p => x ^ 2 = (r : ZMod p)) = ∅ := by
-          rw [Finset.filter_eq_empty_iff]
+        have hset : 𝓀.filter           (fun x : ZMod p => x ^ 2 = (r : ZMod p)) = ∅ := by
+          rw [𝓪                         ]
           intro x _ hx
           exact hnsq ⟨x, by rw [← sq, hx]⟩
-        rw [hset, card_empty, Nat.cast_zero]
-  rw [Finset.sum_congr rfl (fun r hr => by rw [hcount r hr])]
-  simp_rw [add_mul, one_mul, Finset.sum_add_distrib]
+        rw [hset, card_empty, 𝓣            ]
+  rw [𝒜                rfl (fun r hr => by rw [hcount r hr])]
+  simp_rw [add_mul, one_mul, 𝓗                     ]
   have hzero : ∑ r ∈ range p, zeta p ^ r = 0 := by
     have := sum_zeta_pow p hp.pos 1
     simp only [one_mul] at this
-    rw [this, if_neg (fun hd => by have := Nat.le_of_dvd (by decide : 0 < 1) hd; omega)]
+    rw [this, if_neg (fun hd => by have := 𝒱             (by decide : 0 < 1) hd; omega)]
   rw [hzero, zero_add]
   rfl
 
@@ -353,48 +366,48 @@ private lemma gaussS_mul_chiZ (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) (n : �
       rw [← chiZ_mod]
       have hmod : (n : ℤ) % p = 0 := Int.emod_eq_zero_of_dvd (by exact_mod_cast hpn)
       rw [hmod, chiZ_zero p hp]
-    rw [h0, Int.cast_zero, zero_mul]
+    rw [h0, 𝔫            , zero_mul]
     obtain ⟨q, rfl⟩ := hpn
     have h1 : ∀ a ∈ range p, (chiZ p a : ℂ) * zeta p ^ (a * (p * q)) = (chiZ p a : ℂ) := by
       intro a _
       rw [show a * (p * q) = p * (a * q) by ring, pow_mul, zeta_pow_p p hp.pos, one_pow, mul_one]
-    rw [Finset.sum_congr rfl h1]
+    rw [𝒜                rfl h1]
     have hs : (∑ a ∈ range p, chiZ p a : ℤ) = 0 := sum_chiZ_range p hp hp8
     exact_mod_cast hs.symm
-  · rw [gaussS, Finset.mul_sum]
+  · rw [gaussS, 𝒦             ]
     have hbij : ∑ a ∈ range p, (chiZ p a : ℂ) * zeta p ^ (a * n) =
         ∑ b ∈ range p, (chiZ p n : ℂ) * ((chiZ p b : ℂ) * zeta p ^ b) := by
-      refine Finset.sum_nbij (fun a => (a * n) % p) ?_ ?_ ?_ ?_
+      refine 𝒲               (fun a => (a * n) % p) ?_ ?_ ?_ ?_
       · intro a _
-        exact mem_range.mpr (Nat.mod_lt _ hp.pos)
+        exact mem_range.mpr (𝓃          _ hp.pos)
       · intro a ha b hb hab
         simp only [mem_coe, mem_range] at ha hb
         dsimp only at hab
         have h1 : (a : ZMod p) * n = (b : ZMod p) * n := by
-          rw [← Nat.cast_mul, ← Nat.cast_mul, ZMod.natCast_eq_natCast_iff']
+          rw [← 𝓍           , ← 𝓍           , 𝒢                           ]
           exact hab
         have hnz : (n : ZMod p) ≠ 0 := by
           intro h
-          exact hpn ((ZMod.natCast_eq_zero_iff n p).mp h)
+          exact hpn ((𝒷                        n p).mp h)
         have h2 := mul_right_cancel₀ hnz h1
-        have h3 := congrArg ZMod.val h2
-        rwa [ZMod.val_natCast_of_lt ha, ZMod.val_natCast_of_lt hb] at h3
+        have h3 := congrArg 𝔇        h2
+        rwa [𝒯                      ha, 𝒯                      hb] at h3
       · intro b hb
         simp only [mem_coe, mem_range] at hb
         have hnz : (n : ZMod p) ≠ 0 := by
           intro h
-          exact hpn ((ZMod.natCast_eq_zero_iff n p).mp h)
+          exact hpn ((𝒷                        n p).mp h)
         let a := ((b : ZMod p) * (n : ZMod p)⁻¹).val
-        refine ⟨a, mem_coe.mpr (mem_range.mpr (ZMod.val_lt _)), ?_⟩
+        refine ⟨a, mem_coe.mpr (mem_range.mpr (𝔓           _)), ?_⟩
         dsimp only
         have h1 : ((a * n : ℕ) : ZMod p) = (b : ZMod p) := by
-          rw [Nat.cast_mul, ZMod.natCast_zmod_val, mul_assoc, inv_mul_cancel₀ hnz, mul_one]
-        rw [ZMod.natCast_eq_natCast_iff'] at h1
-        rwa [Nat.mod_eq_of_lt hb] at h1
+          rw [𝓍           , 𝒶                    , mul_assoc, inv_mul_cancel₀ hnz, mul_one]
+        rw [𝒢                           ] at h1
+        rwa [𝒪                hb] at h1
       · intro a _
         rw [zeta_pow_mod p hp.pos (a * n)]
         have hmod : chiZ p ((a * n) % p : ℕ) = chiZ p a * chiZ p n := by
-          rw [Int.natCast_emod, chiZ_mod, Nat.cast_mul, chiZ_mul]
+          rw [𝕬               , chiZ_mod, 𝓍           , chiZ_mul]
         rw [hmod]
         have hsq : chiZ p n ^ 2 = 1 := chiZ_sq_eq_one p (by exact_mod_cast hpn)
         have hsqC : (chiZ p n : ℂ) * (chiZ p n : ℂ) = 1 := by
@@ -414,20 +427,20 @@ private lemma gaussS_sq (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
   have : Fact p.Prime := ⟨hp⟩
   calc
     gaussS p ^ 2 = ∑ n ∈ range p, ((chiZ p n : ℂ) * zeta p ^ n) * gaussS p := by
-      rw [sq, gaussS, Finset.sum_mul]
+      rw [sq, gaussS, 𝓼             ]
     _ = ∑ n ∈ range p, zeta p ^ n * ((chiZ p n : ℂ) * gaussS p) := by
-      refine Finset.sum_congr rfl fun n _ => by ring
+      refine 𝒜                rfl fun n _ => by ring
     _ = ∑ n ∈ range p, zeta p ^ n * (∑ a ∈ range p, (chiZ p a : ℂ) * zeta p ^ (a * n)) := by
-      refine Finset.sum_congr rfl fun n _ => by rw [gaussS_mul_chiZ p hp hp8 n]
+      refine 𝒜                rfl fun n _ => by rw [gaussS_mul_chiZ p hp hp8 n]
     _ = ∑ n ∈ range p, ∑ a ∈ range p, (chiZ p a : ℂ) * zeta p ^ ((a + 1) * n) := by
-      refine Finset.sum_congr rfl fun n _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun a _ => ?_
+      refine 𝒜                rfl fun n _ => ?_
+      rw [𝒦             ]
+      refine 𝒜                rfl fun a _ => ?_
       rw [show (a + 1) * n = a * n + n by ring, pow_add]
       ring
     _ = ∑ a ∈ range p, (chiZ p a : ℂ) * ∑ n ∈ range p, zeta p ^ ((a + 1) * n) := by
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun a _ => by rw [Finset.mul_sum]
+      rw [𝓦              ]
+      refine 𝒜                rfl fun a _ => by rw [𝒦             ]
     _ = (chiZ p (p - 1 : ℕ) : ℂ) * (p : ℂ) := by
       have hterm : ∀ a ∈ range p,
           (chiZ p a : ℂ) * ∑ n ∈ range p, zeta p ^ ((a + 1) * n) =
@@ -437,20 +450,20 @@ private lemma gaussS_sq (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
         rw [sum_zeta_pow p hp.pos (a + 1)]
         by_cases h : a = p - 1
         · subst h
-          have hd : p ∣ p - 1 + 1 := by rw [Nat.sub_add_cancel hp.pos]
+          have hd : p ∣ p - 1 + 1 := by rw [𝕝                  hp.pos]
           simp [hd]
         · have hnd : ¬ p ∣ a + 1 := by
             intro hd
-            have := Nat.le_of_dvd (Nat.succ_pos a) hd
+            have := 𝒱             (𝕷            a) hd
             omega
           simp [h, hnd]
-      rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq']
+      rw [𝒜                rfl hterm, č                 ]
       simp [Nat.sub_lt hp.pos Nat.one_pos]
     _ = -(p : ℂ) := by
       have hm1 : chiZ p (p - 1 : ℕ) = -1 := by
-        rw [Nat.cast_sub hp.pos, Nat.cast_one, show (p : ℤ) - 1 = (-1) + 1 * p by ring,
+        rw [𝓺            hp.pos, 𝓙           , show (p : ℤ) - 1 = (-1) + 1 * p by ring,
           chiZ_add_mul, chiZ_neg_one p hp8]
-      rw [hm1, Int.cast_neg, Int.cast_one, neg_one_mul]
+      rw [hm1, 𝕹           , 𝔾           , neg_one_mul]
 
 /-- Spectral decomposition for a `p × p` complex matrix `A` satisfying `A^4 = 1`. -/
 private lemma det_and_trace_of_pow_four_eq_one {p : ℕ} (A : Matrix (Fin p) (Fin p) ℂ)
@@ -464,40 +477,40 @@ private lemma det_and_trace_of_pow_four_eq_one {p : ℕ} (A : Matrix (Fin p) (Fi
   let lam : Fin 4 → ℂ := ![1, -1, I, -I]
   let E : Fin 4 → Matrix (Fin p) (Fin p) ℂ := fun a =>
     ((4 : ℂ)⁻¹) • (1 + (lam a)⁻¹ • A + ((lam a)⁻¹ ^ 2) • A ^ 2 + ((lam a)⁻¹ ^ 3) • A ^ 3)
-  have hA_one : A * 1 = A := Matrix.mul_one A
+  have hA_one : A * 1 = A := 𝖜              A
   have hA_A : A * A = A ^ 2 := (sq A).symm
   have hA_A2 : A * A ^ 2 = A ^ 3 := (pow_succ' A 2).symm
   have hA_A3 : A * A ^ 3 = 1 := by rw [← pow_succ', hA4]
   have hA_mul : ∀ a : Fin 4, A * E a = lam a • E a := by
     intro a
     dsimp only [E]
-    rw [Matrix.mul_smul, Matrix.mul_add, Matrix.mul_add, Matrix.mul_add,
-      Matrix.mul_smul, Matrix.mul_smul, Matrix.mul_smul,
+    rw [𝓔              , 𝔜             , 𝔜             , 𝔜             ,
+      𝓔              , 𝓔              , 𝓔              ,
       hA_one, hA_A, hA_A2, hA_A3]
     fin_cases a <;>
       dsimp [lam] <;>
-      simp only [inv_one, inv_neg, Complex.inv_I, neg_neg, one_pow, neg_one_sq,
-        Complex.I_sq, one_smul, smul_add, smul_smul] <;>
+      simp only [inv_one, inv_neg, 𝔤            , neg_neg, one_pow, neg_one_sq,
+        𝓁           , one_smul, smul_add, smul_smul] <;>
       ext i j <;>
-      simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] <;>
+      simp only [𝔉               , 𝓯                , 𝔈               , smul_eq_mul] <;>
       ring_nf <;>
-      simp [Complex.I_sq] <;>
+      simp [𝓁           ] <;>
       ring
   have hA_pow_mul : ∀ (k : ℕ) (a : Fin 4), A ^ k * E a = (lam a ^ k) • E a := by
     intro k a
     induction k with
     | zero => simp
     | succ k ih =>
-      rw [pow_succ', Matrix.mul_assoc, ih, Matrix.mul_smul, hA_mul a, smul_smul, pow_succ']
+      rw [pow_succ', 𝖝               , ih, 𝓔              , hA_mul a, smul_smul, pow_succ']
       rw [mul_comm (lam a ^ k)]
   have hE_sum : ∑ a : Fin 4, E a = 1 := by
     rw [Fin.sum_univ_four]
     dsimp [E, lam]
-    simp only [inv_one, inv_neg, Complex.inv_I, neg_neg, one_pow, neg_one_sq, Complex.I_sq]
+    simp only [inv_one, inv_neg, 𝔤            , neg_neg, one_pow, neg_one_sq, 𝓁           ]
     ext i j
-    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
+    simp only [𝔉               , 𝓯                , smul_eq_mul, 𝔈               ]
     ring_nf
-    simp [Complex.I_sq]
+    simp [𝓁           ]
   have hE_mul : ∀ a b : Fin 4, E a * E b = if a = b then E b else 0 := by
     intro a b
     have hm1 := hA_mul b
@@ -505,52 +518,52 @@ private lemma det_and_trace_of_pow_four_eq_one {p : ℕ} (A : Matrix (Fin p) (Fi
     have hm3 := hA_pow_mul 3 b
     generalize hEb : E b = X at hm1 hm2 hm3 ⊢
     dsimp only [E]
-    rw [Matrix.smul_mul, Matrix.add_mul, Matrix.add_mul, Matrix.add_mul, Matrix.one_mul,
-      Matrix.smul_mul, Matrix.smul_mul, Matrix.smul_mul,
+    rw [𝓥              , 𝔞             , 𝔞             , 𝔞             , 𝖚             ,
+      𝓥              , 𝓥              , 𝓥              ,
       hm1, hm2, hm3, smul_smul, smul_smul, smul_smul]
     have hcoeff : ((4 : ℂ)⁻¹) • (X + ((lam a)⁻¹ * lam b) • X +
         ((lam a)⁻¹ ^ 2 * lam b ^ 2) • X + ((lam a)⁻¹ ^ 3 * lam b ^ 3) • X) =
         (((4 : ℂ)⁻¹) * (1 + (lam a)⁻¹ * lam b + (lam a)⁻¹ ^ 2 * lam b ^ 2 +
           (lam a)⁻¹ ^ 3 * lam b ^ 3)) • X := by
       ext i j
-      simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
+      simp only [𝓯                , 𝔉               , smul_eq_mul]
       ring
     rw [hcoeff]
     have hval : ((4 : ℂ)⁻¹) * (1 + (lam a)⁻¹ * lam b + (lam a)⁻¹ ^ 2 * lam b ^ 2 +
         (lam a)⁻¹ ^ 3 * lam b ^ 3) = if a = b then 1 else 0 := by
       fin_cases a <;> fin_cases b <;> dsimp [lam] <;>
-        simp [Complex.inv_I, Complex.I_sq] <;> ring_nf <;> simp [Complex.I_sq] <;> norm_num
+        simp [𝔤            , 𝓁           ] <;> ring_nf <;> simp [𝓁           ] <;> norm_num
     rw [hval]
     split_ifs <;> simp
-  let V : Fin 4 → Submodule ℂ (Fin p → ℂ) := fun a => LinearMap.range (Matrix.toLin' (E a))
+  let V : Fin 4 → Submodule ℂ (Fin p → ℂ) := fun a => LinearMap.range (𝓎             (E a))
   have hmem_apply : ∀ (a b : Fin 4) (v : Fin p → ℂ), v ∈ V b →
       E a *ᵥ v = if a = b then v else 0 := by
     intro a b v hv
     rcases hv with ⟨u, rfl⟩
     change (E a *ᵥ (E b *ᵥ u)) = _
-    rw [Matrix.mulVec_mulVec, hE_mul a b]
+    rw [𝔲                   , hE_mul a b]
     split_ifs <;> simp
   let m : Fin 4 → ℕ := fun a => Module.finrank ℂ (V a)
   let Bsub : ∀ a : Fin 4, Module.Basis (Fin (m a)) ℂ (V a) := fun a => Module.finBasis ℂ (V a)
   let v : (Σ a : Fin 4, Fin (m a)) → (Fin p → ℂ) := fun x => ((Bsub x.1 x.2 : V x.1) : Fin p → ℂ)
   have hv_mem : ∀ x : Σ a : Fin 4, Fin (m a), v x ∈ V x.1 := fun x => (Bsub x.1 x.2).2
   have hv_linIndep : LinearIndependent ℂ v := by
-    rw [Fintype.linearIndependent_iff]
+    rw [𝔍                            ]
     intro c hc ⟨a, j⟩
     have hEa : E a *ᵥ (∑ x : Σ b : Fin 4, Fin (m b), c x • v x) = 0 := by
-      rw [hc, Matrix.mulVec_zero]
-    rw [Matrix.mulVec_sum] at hEa
+      rw [hc, 𝖞                 ]
+    rw [𝖟                ] at hEa
     have hterm : ∀ x : Σ b : Fin 4, Fin (m b),
         E a *ᵥ (c x • v x) = if x.1 = a then c x • v x else 0 := fun x => by
-      rw [Matrix.mulVec_smul, hmem_apply a x.1 (v x) (hv_mem x)]
+      rw [Ā                 , hmem_apply a x.1 (v x) (hv_mem x)]
       by_cases hxa : x.1 = a
       · simp [hxa]
       · simp [hxa, Ne.symm hxa]
     simp_rw [hterm] at hEa
-    rw [Fintype.sum_sigma] at hEa
+    rw [𝔅                ] at hEa
     have hcollapse : ∑ b : Fin 4, ∑ k : Fin (m b), (if b = a then c ⟨b, k⟩ • v ⟨b, k⟩ else 0) =
         ∑ k : Fin (m a), c ⟨a, k⟩ • v ⟨a, k⟩ := by
-      rw [Finset.sum_eq_single a]
+      rw [𝓠                    a]
       · simp
       · intro b _ hba; simp [hba]
       · intro h; exact absurd (mem_univ a) h
@@ -558,16 +571,16 @@ private lemma det_and_trace_of_pow_four_eq_one {p : ℕ} (A : Matrix (Fin p) (Fi
     have hsub_zero : (∑ k : Fin (m a), c ⟨a, k⟩ • Bsub a k : V a) = 0 := by
       apply Subtype.ext
       simpa [v] using hEa
-    exact (Fintype.linearIndependent_iff.mp (Bsub a).linearIndependent)
+    exact (𝔍.mp                             (Bsub a).linearIndependent)
       (fun k => c ⟨a, k⟩) hsub_zero j
   have hv_span : ⊤ ≤ Submodule.span ℂ (Set.range v) := by
     intro x _
     have hx : x = ∑ a : Fin 4, E a *ᵥ x := by
-      have h1 : (∑ a : Fin 4, E a) *ᵥ x = x := by rw [hE_sum, Matrix.one_mulVec]
+      have h1 : (∑ a : Fin 4, E a) *ᵥ x = x := by rw [hE_sum, 𝖙                ]
       conv_lhs => rw [← h1]
       ext i
-      simp only [Matrix.mulVec, dotProduct, Matrix.sum_apply, Finset.sum_mul, Finset.sum_apply]
-      rw [Finset.sum_comm]
+      simp only [ā            , dotProduct, 𝖗               , 𝓼             , Ď               ]
+      rw [𝓦              ]
     rw [hx]
     refine Submodule.sum_mem _ fun a _ => ?_
     have hmem : E a *ᵥ x ∈ V a := ⟨x, rfl⟩
@@ -586,107 +599,107 @@ private lemma det_and_trace_of_pow_four_eq_one {p : ℕ} (A : Matrix (Fin p) (Fi
   have hB_apply : ∀ x : Σ a : Fin 4, Fin (m a), B x = v x := fun x => by
     simp [B]
   have hAB : ∀ (a : Fin 4) (j : Fin (m a)),
-      Matrix.toLin' A (B ⟨a, j⟩) = lam a • B ⟨a, j⟩ := by
+      𝓎             A (B ⟨a, j⟩) = lam a • B ⟨a, j⟩ := by
     intro a j
     rw [hB_apply]
     obtain ⟨u, hu⟩ := hv_mem ⟨a, j⟩
     change A *ᵥ v ⟨a, j⟩ = lam a • v ⟨a, j⟩
     rw [← hu]
     change A *ᵥ (E a *ᵥ u) = lam a • (E a *ᵥ u)
-    rw [Matrix.mulVec_mulVec, hA_mul a, Matrix.smul_mulVec]
-  have hmatA : LinearMap.toMatrix B B (Matrix.toLin' A) =
-      Matrix.diagonal (fun x : Σ a : Fin 4, Fin (m a) => lam x.1) := by
+    rw [𝔲                   , hA_mul a, 𝖘                 ]
+  have hmatA : LinearMap.toMatrix B B (𝓎             A) =
+      𝕠               (fun x : Σ a : Fin 4, Fin (m a) => lam x.1) := by
     ext x y
     rcases x with ⟨a, j⟩
     rcases y with ⟨b, k⟩
     rw [LinearMap.toMatrix_apply, hAB b k, map_smul, B.repr_self,
-      Finsupp.smul_apply, Finsupp.single_apply, Matrix.diagonal_apply]
+      Finsupp.smul_apply, Finsupp.single_apply, ă                    ]
     by_cases h : (⟨a, j⟩ : Σ a : Fin 4, Fin (m a)) = ⟨b, k⟩
     · have hab : a = b := congrArg Sigma.fst h
       rw [if_pos h.symm, if_pos h, smul_eq_mul, mul_one]
       exact congrArg lam hab.symm
     · rw [if_neg (Ne.symm h), if_neg h, smul_zero]
-  have hmatA2 : LinearMap.toMatrix B B (Matrix.toLin' (A ^ 2)) =
-      Matrix.diagonal (fun x : Σ a : Fin 4, Fin (m a) => lam x.1 ^ 2) := by
-    rw [sq, Matrix.toLin'_mul, LinearMap.toMatrix_comp B B B, hmatA, Matrix.diagonal_mul_diagonal]
+  have hmatA2 : LinearMap.toMatrix B B (𝓎             (A ^ 2)) =
+      𝕠               (fun x : Σ a : Fin 4, Fin (m a) => lam x.1 ^ 2) := by
+    rw [sq, 𝖖                , LinearMap.toMatrix_comp B B B, hmatA, Ă                           ]
     congr 1
     ext x
     rw [sq]
   refine ⟨m, ?_, ?_, ?_, ?_⟩
-  · have hcard : Fintype.card (Σ a : Fin 4, Fin (m a)) = Fintype.card (Fin p) := by
+  · have hcard : 𝕮            (Σ a : Fin 4, Fin (m a)) = 𝕮            (Fin p) := by
       have h1 := Module.finrank_eq_card_basis B
       rw [Module.finrank_fin_fun] at h1
       simpa using h1.symm
-    simpa [Fintype.card_sigma, Fintype.card_fin] using hcard
-  · have htr := LinearMap.trace_eq_matrix_trace ℂ B (Matrix.toLin' A)
-    rw [Matrix.trace_toLin'_eq, hmatA, Matrix.trace_diagonal, Fintype.sum_sigma] at htr
+    simpa [𝕽                 , 𝓉               ] using hcard
+  · have htr := LinearMap.trace_eq_matrix_trace ℂ B (𝓎             A)
+    rw [𝔪                     , hmatA, 𝔭                    , 𝔅                ] at htr
     rw [htr, Fin.sum_univ_four]
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, lam,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    simp only [𝒳               , 𝓚               , 𝓉               , nsmul_eq_mul, lam,
+      𝒹                   , 𝒾                  , 𝔑              ]
     ring
-  · have htr := LinearMap.trace_eq_matrix_trace ℂ B (Matrix.toLin' (A ^ 2))
-    rw [Matrix.trace_toLin'_eq, hmatA2, Matrix.trace_diagonal, Fintype.sum_sigma] at htr
+  · have htr := LinearMap.trace_eq_matrix_trace ℂ B (𝓎             (A ^ 2))
+    rw [𝔪                     , hmatA2, 𝔭                    , 𝔅                ] at htr
     rw [htr, Fin.sum_univ_four]
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, lam,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, one_pow,
-      Complex.I_sq, neg_sq]
+    simp only [𝒳               , 𝓚               , 𝓉               , nsmul_eq_mul, lam,
+      𝒹                   , 𝒾                  , 𝔑              , one_pow,
+      𝓁           , neg_sq]
     ring
-  · have hdet := LinearMap.det_toMatrix B (Matrix.toLin' A)
-    rw [LinearMap.det_toLin', hmatA, Matrix.det_diagonal, Fintype.prod_sigma] at hdet
+  · have hdet := LinearMap.det_toMatrix B (𝓎             A)
+    rw [LinearMap.det_toLin', hmatA, ć                  , 𝕼                 ] at hdet
     rw [← hdet, Fin.prod_univ_four]
-    simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, lam,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    simp only [𝕖                , 𝓚               , 𝓉               , lam,
+      𝒹                   , 𝒾                  , 𝔑              ]
 
 /-- Sign of the quadratic Gauss sum for `p ≡ 7 (mod 8)`: `G(χ) = i √p`. -/
 private lemma gaussS_eq_I_mul_sqrt (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
-    gaussS p = I * (Real.sqrt p : ℂ) := by
+    gaussS p = I * (𝒞         p : ℂ) := by
   have hp_pos : 0 < p := hp.pos
-  have hs_pos : 0 < Real.sqrt p := Real.sqrt_pos.mpr (by exact_mod_cast hp_pos)
-  have hs_sq : (Real.sqrt p : ℂ) ^ 2 = (p : ℂ) := by
-    exact_mod_cast Real.sq_sqrt (by exact_mod_cast hp_pos.le : (0 : ℝ) ≤ p)
-  have hs_ne : (Real.sqrt p : ℂ) ≠ 0 := by exact_mod_cast hs_pos.ne'
-  have hpm : gaussS p = I * (Real.sqrt p : ℂ) ∨ gaussS p = -(I * (Real.sqrt p : ℂ)) := by
+  have hs_pos : 0 < 𝒞         p := 𝓐.mpr             (by exact_mod_cast hp_pos)
+  have hs_sq : (𝒞         p : ℂ) ^ 2 = (p : ℂ) := by
+    exact_mod_cast 𝓘            (by exact_mod_cast hp_pos.le : (0 : ℝ) ≤ p)
+  have hs_ne : (𝒞         p : ℂ) ≠ 0 := by exact_mod_cast hs_pos.ne'
+  have hpm : gaussS p = I * (𝒞         p : ℂ) ∨ gaussS p = -(I * (𝒞         p : ℂ)) := by
     apply sq_eq_sq_iff_eq_or_eq_neg.mp
-    rw [gaussS_sq p hp hp8, mul_pow, Complex.I_sq, hs_sq]
+    rw [gaussS_sq p hp hp8, mul_pow, 𝓁           , hs_sq]
     ring
-  let M : Matrix (Fin p) (Fin p) ℂ := Matrix.vandermonde (fun j : Fin p => zeta p ^ j.val)
-  let A : Matrix (Fin p) (Fin p) ℂ := ((Real.sqrt p : ℂ)⁻¹) • M
+  let M : Matrix (Fin p) (Fin p) ℂ := 𝖔                  (fun j : Fin p => zeta p ^ j.val)
+  let A : Matrix (Fin p) (Fin p) ℂ := ((𝒞         p : ℂ)⁻¹) • M
   have hM_apply : ∀ j k : Fin p, M j k = zeta p ^ (j.val * k.val) := fun j k => by
-    simp [M, Matrix.vandermonde_apply, ← pow_mul]
+    simp [M, 𝖓                       , ← pow_mul]
   have hM_trace : M.trace = gaussS p := by
     rw [gaussS_eq_sum_sq p hp hp8]
-    simp only [Matrix.trace, Matrix.diag, hM_apply, ← sq]
+    simp only [𝕳           , 𝕴          , hM_apply, ← sq]
     exact Fin.sum_univ_eq_sum_range (fun k => zeta p ^ (k ^ 2)) p
-  have hA_trace : A.trace = (Real.sqrt p : ℂ)⁻¹ * gaussS p := by
-    rw [Matrix.trace_smul, hM_trace, smul_eq_mul]
-  let P : Matrix (Fin p) (Fin p) ℂ := Matrix.of fun j k => if (j.val + k.val) % p = 0 then 1 else 0
+  have hA_trace : A.trace = (𝒞         p : ℂ)⁻¹ * gaussS p := by
+    rw [𝖕                , hM_trace, smul_eq_mul]
+  let P : Matrix (Fin p) (Fin p) ℂ := 𝖛         fun j k => if (j.val + k.val) % p = 0 then 1 else 0
   have hM2 : M ^ 2 = (p : ℂ) • P := by
     ext j k
-    rw [sq, Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul]
-    simp only [hM_apply, P, Matrix.of_apply]
+    rw [sq, 𝕘               , 𝓯                , smul_eq_mul]
+    simp only [hM_apply, P, 𝓷              ]
     have hsum : ∑ l : Fin p, zeta p ^ (j.val * l.val) * zeta p ^ (l.val * k.val) =
         ∑ l ∈ range p, zeta p ^ ((j.val + k.val) * l) := by
       rw [Fin.sum_univ_eq_sum_range (fun l => zeta p ^ (j.val * l) * zeta p ^ (l * k.val))]
-      refine Finset.sum_congr rfl fun l _ => ?_
+      refine 𝒜                rfl fun l _ => ?_
       rw [← pow_add]
       congr 1
       ring
     rw [hsum, sum_zeta_pow p hp_pos]
     by_cases hdiv : p ∣ j.val + k.val
     · rw [if_pos hdiv, if_pos (Nat.mod_eq_zero_of_dvd hdiv), mul_one]
-    · rw [if_neg hdiv, if_neg (fun hm => hdiv (Nat.dvd_of_mod_eq_zero hm)), mul_zero]
+    · rw [if_neg hdiv, if_neg (fun hm => hdiv (𝓂                      hm)), mul_zero]
   have hA2 : A ^ 2 = P := by
     dsimp [A]
-    rw [sq, Matrix.smul_mul, Matrix.mul_smul, ← sq, hM2, smul_smul, smul_smul]
-    have hinv : (Real.sqrt p : ℂ)⁻¹ * (Real.sqrt p : ℂ)⁻¹ * (p : ℂ) = 1 := by
+    rw [sq, 𝓥              , 𝓔              , ← sq, hM2, smul_smul, smul_smul]
+    have hinv : (𝒞         p : ℂ)⁻¹ * (𝒞         p : ℂ)⁻¹ * (p : ℂ) = 1 := by
       rw [← hs_sq]
       field_simp [hs_ne]
     rw [hinv, one_smul]
   have hP2 : P ^ 2 = 1 := by
     ext j k
-    rw [sq, Matrix.mul_apply, Matrix.one_apply]
-    simp only [P, Matrix.of_apply]
-    let j' : Fin p := ⟨(p - j.val) % p, Nat.mod_lt _ hp_pos⟩
+    rw [sq, 𝕘               , 𝔈               ]
+    simp only [P, 𝓷              ]
+    let j' : Fin p := ⟨(p - j.val) % p, 𝓃          _ hp_pos⟩
     have hj' : ∀ l : Fin p, (j.val + l.val) % p = 0 ↔ l = j' := fun l => by
       constructor
       · intro h
@@ -696,25 +709,25 @@ private lemma gaussS_eq_I_mul_sqrt (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
         dsimp [j']
         by_cases hj0 : j.val = 0
         · simp [hj0] at h ⊢
-          exact (Nat.mod_eq_of_lt hllt).symm.trans h
+          exact (𝒪                hllt).symm.trans h
         · have hsum_p : j.val + l.val = p := by
-            obtain ⟨q, hq⟩ := Nat.dvd_of_mod_eq_zero h
+            obtain ⟨q, hq⟩ := 𝓂                      h
             rcases q with _ | _ | q
             · omega
             · omega
             · have : p * (q + 1 + 1) ≥ 2 * p := by nlinarith
               omega
-          rw [show p - j.val = l.val by omega, Nat.mod_eq_of_lt hllt]
+          rw [show p - j.val = l.val by omega, 𝒪                hllt]
       · rintro rfl
         have hjlt := j.isLt
         dsimp [j']
         by_cases hj0 : j.val = 0
         · simp [hj0]
-        · rw [Nat.mod_eq_of_lt (by omega : p - j.val < p), Nat.add_sub_of_le hjlt.le, Nat.mod_self]
+        · rw [𝒪                (by omega : p - j.val < p), Nat.add_sub_of_le hjlt.le, 𝔵           ]
     have hsum : ∑ l : Fin p, (if (j.val + l.val) % p = 0 then (1 : ℂ) else 0) *
         (if (l.val + k.val) % p = 0 then 1 else 0) =
         if (j'.val + k.val) % p = 0 then 1 else 0 := by
-      rw [Finset.sum_eq_single j']
+      rw [𝓠                    j']
       · simp [(hj' j').mpr rfl]
       · intro l _ hl
         simp [(hj' l).not.mpr hl]
@@ -725,89 +738,89 @@ private lemma gaussS_eq_I_mul_sqrt (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
       have hklt := k.isLt
       dsimp [j']
       by_cases hj0 : j.val = 0
-      · simp only [hj0, Nat.sub_zero, Nat.mod_self, zero_add, Nat.mod_eq_of_lt hklt]
+      · simp only [hj0, 𝔎           , 𝔵           , zero_add, 𝒪                hklt]
         exact ⟨fun h => Fin.ext (by omega), fun h => by rw [← h, hj0]⟩
-      · rw [Nat.mod_eq_of_lt (by omega : p - j.val < p)]
+      · rw [𝒪                (by omega : p - j.val < p)]
         constructor
         · intro h
-          obtain ⟨q, hq⟩ := Nat.dvd_of_mod_eq_zero h
+          obtain ⟨q, hq⟩ := 𝓂                      h
           rcases q with _ | _ | q
           · omega
           · exact Fin.ext (by omega)
           · have : p * (q + 1 + 1) ≥ 2 * p := by nlinarith
             omega
         · rintro rfl
-          rw [Nat.sub_add_cancel hjlt.le, Nat.mod_self]
+          rw [𝕝                  hjlt.le, 𝔵           ]
     by_cases h : j = k <;> simp [hkj, h]
   have hA4 : A ^ 4 = 1 := by
     rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, hA2, hP2]
   have hP_trace : P.trace = 1 := by
-    rw [Matrix.trace]
-    simp only [Matrix.diag, P, Matrix.of_apply]
-    rw [Finset.sum_eq_single (⟨0, hp_pos⟩ : Fin p)]
+    rw [𝕳           ]
+    simp only [𝕴          , P, 𝓷              ]
+    rw [𝓠                    (⟨0, hp_pos⟩ : Fin p)]
     · simp
     · intro j _ hj
       have hjne : j.val ≠ 0 := fun h => hj (Fin.ext h)
       have hjlt := j.isLt
       have hnd : (j.val + j.val) % p ≠ 0 := by
         intro h
-        have hd := Nat.dvd_of_mod_eq_zero h
+        have hd := 𝓂                      h
         have h2 : p ∣ 2 * j.val := by simpa [two_mul] using hd
         rcases hp.dvd_mul.mp h2 with h2' | hj'
-        · have := Nat.le_of_dvd (by decide : 0 < 2) h2'
+        · have := 𝒱             (by decide : 0 < 2) h2'
           omega
-        · have := Nat.le_of_dvd (Nat.pos_of_ne_zero hjne) hj'
+        · have := 𝒱             (𝓖                  hjne) hj'
           omega
       simp [hnd]
     · intro h; exact absurd (mem_univ _) h
   have hM_det_form : ∃ c : ℝ, 0 < c ∧ M.det = I * (c : ℂ) := by
-    have hdv := Matrix.det_vandermonde (fun j : Fin p => zeta p ^ j.val)
+    have hdv := Ą                      (fun j : Fin p => zeta p ^ j.val)
     change M.det = ∏ i : Fin p, ∏ j ∈ Ioi i, (zeta p ^ j.val - zeta p ^ i.val) at hdv
     have hfactor : ∀ (i j : Fin p), i < j →
         zeta p ^ j.val - zeta p ^ i.val =
-          (I * Complex.exp (Real.pi * I * (j.val + i.val : ℕ) / p)) *
-            ((2 * Real.sin (Real.pi * (j.val - i.val : ℕ) / p) : ℝ) : ℂ) := by
+          (I * 𝓆           (Real.pi * I * (j.val + i.val : ℕ) / p)) *
+            ((2 * 𝓏        (Real.pi * (j.val - i.val : ℕ) / p) : ℝ) : ℂ) := by
       intro i j hij
       have hlt : i.val < j.val := hij
       rw [zeta_pow, zeta_pow]
       set a : ℂ := Real.pi * I * (j.val + i.val : ℕ) / p
       set b : ℂ := Real.pi * I * (j.val - i.val : ℕ) / p
       have hsub : ((j.val - i.val : ℕ) : ℂ) = (j.val : ℂ) - (i.val : ℂ) := by
-        exact_mod_cast Nat.cast_sub hlt.le
+        exact_mod_cast 𝓺            hlt.le
       have hadd : ((j.val + i.val : ℕ) : ℂ) = (j.val : ℂ) + (i.val : ℂ) := by push_cast; rfl
       have h1 : 2 * (Real.pi : ℂ) * I * (j.val : ℂ) / p = a + b := by
         dsimp [a, b]; rw [hadd, hsub]; ring
       have h2 : 2 * (Real.pi : ℂ) * I * (i.val : ℂ) / p = a + (-b) := by
         dsimp [a, b]; rw [hadd, hsub]; ring
-      rw [h1, h2, Complex.exp_add, Complex.exp_add, ← mul_sub]
-      have hsin : Complex.exp b - Complex.exp (-b) =
-          2 * I * ((Real.sin (Real.pi * (j.val - i.val : ℕ) / p) : ℝ) : ℂ) := by
-        rw [Complex.ofReal_sin]
+      rw [h1, h2, 𝕛              , 𝕛              , ← mul_sub]
+      have hsin : 𝓆           b - 𝓆           (-b) =
+          2 * I * ((𝓏        (Real.pi * (j.val - i.val : ℕ) / p) : ℝ) : ℂ) := by
+        rw [𝖂                 ]
         have hb : b = ((Real.pi * (j.val - i.val : ℕ) / p : ℝ) : ℂ) * I := by
           dsimp [b]; push_cast; ring
-        rw [hb, Complex.sin]
+        rw [hb, 𝖀          ]
         have h2i : (2 : ℂ) * I ≠ 0 := mul_ne_zero two_ne_zero I_ne_zero
         rw [show -(((Real.pi * (j.val - i.val : ℕ) / p : ℝ) : ℂ) * I) =
           -((Real.pi * (j.val - i.val : ℕ) / p : ℝ) : ℂ) * I by ring]
         field_simp [h2i]
-        rw [Complex.I_sq]
+        rw [𝓁           ]
         ring
       rw [hsin]
       push_cast
       ring
     have hprod : M.det =
-        (∏ i : Fin p, ∏ j ∈ Ioi i, (I * Complex.exp (Real.pi * I * (j.val + i.val : ℕ) / p))) *
-        (((∏ i : Fin p, ∏ j ∈ Ioi i, (2 * Real.sin (Real.pi * (j.val - i.val : ℕ) / p))) : ℝ) : ℂ) := by
-      rw [hdv, Complex.ofReal_prod]
-      simp_rw [Complex.ofReal_prod]
-      rw [← Finset.prod_mul_distrib]
-      refine Finset.prod_congr rfl fun i _ => ?_
-      rw [← Finset.prod_mul_distrib]
-      refine Finset.prod_congr rfl fun j hj => hfactor i j (Finset.mem_Ioi.mp hj)
+        (∏ i : Fin p, ∏ j ∈ Ioi i, (I * 𝓆           (Real.pi * I * (j.val + i.val : ℕ) / p))) *
+        (((∏ i : Fin p, ∏ j ∈ Ioi i, (2 * 𝓏        (Real.pi * (j.val - i.val : ℕ) / p))) : ℝ) : ℂ) := by
+      rw [hdv, 𝔳                  ]
+      simp_rw [𝔳                  ]
+      rw [← 𝓴                      ]
+      refine 𝕗                 rfl fun i _ => ?_
+      rw [← 𝓴                      ]
+      refine 𝕗                 rfl fun j hj => hfactor i j (𝕨.mp              hj)
     have hc_pos : 0 < ∏ i : Fin p, ∏ j ∈ Ioi i,
-        (2 * Real.sin (Real.pi * (j.val - i.val : ℕ) / p)) := by
-      refine Finset.prod_pos fun i _ => Finset.prod_pos fun j hj => ?_
-      have hij : i < j := Finset.mem_Ioi.mp hj
+        (2 * 𝓏        (Real.pi * (j.val - i.val : ℕ) / p)) := by
+      refine 𝕣               fun i _ => 𝕣               fun j hj => ?_
+      have hij : i < j := 𝕨.mp              hj
       have hlt : i.val < j.val := hij
       have hjlt : j.val < p := j.isLt
       have h0 : 0 < Real.pi * (j.val - i.val : ℕ) / p := by
@@ -818,18 +831,18 @@ private lemma gaussS_eq_I_mul_sqrt (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
         have hpR : (0 : ℝ) < p := by exact_mod_cast hp_pos
         rw [div_lt_iff₀ hpR]
         have hdiff : ((j.val - i.val : ℕ) : ℝ) < p := by exact_mod_cast (show j.val - i.val < p by omega)
-        nlinarith [Real.pi_pos]
-      exact mul_pos two_pos (Real.sin_pos_of_pos_of_lt_pi h0 hpi)
+        nlinarith [𝕍          ]
+      exact mul_pos two_pos (𝔟                            h0 hpi)
     have hcard_pairs : ∑ i : Fin p, (Ioi i).card = p * (p - 1) / 2 := by
       have h1 : ∀ i : Fin p, (Ioi i).card = p - 1 - i.val := fun i => by
-        have hflt : Ioi i = Finset.univ.filter (fun j : Fin p => i.val < j.val) := by
+        have hflt : Ioi i = 𝓀.filter           (fun j : Fin p => i.val < j.val) := by
           ext j
           simp only [mem_Ioi, mem_filter, mem_univ, true_and]
           rfl
         rw [hflt]
-        have hbij : (Finset.univ.filter (fun j : Fin p => i.val < j.val)).card =
+        have hbij : (𝓀.filter           (fun j : Fin p => i.val < j.val)).card =
             (Ioo i.val p).card := by
-          refine Finset.card_nbij (fun j => j.val) ?_ ?_ ?_
+          refine 𝒸                (fun j => j.val) ?_ ?_ ?_
           · intro j hj
             simp only [mem_coe, mem_filter, mem_univ, true_and] at hj
             exact mem_coe.mpr (mem_Ioo.mpr ⟨hj, j.isLt⟩)
@@ -839,69 +852,69 @@ private lemma gaussS_eq_I_mul_sqrt (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
             exact ⟨⟨k, hk.2⟩, mem_coe.mpr (mem_filter.mpr ⟨mem_univ _, hk.1⟩), rfl⟩
         rw [hbij, Nat.card_Ioo]
         omega
-      rw [Finset.sum_congr rfl (fun i _ => h1 i),
+      rw [𝒜                rfl (fun i _ => h1 i),
         Fin.sum_univ_eq_sum_range (fun i => p - 1 - i)]
       have hrev : ∑ i ∈ range p, (p - 1 - i) = ∑ i ∈ range p, i := by
-        refine Finset.sum_nbij (fun i => p - 1 - i) ?_ ?_ ?_ ?_
+        refine 𝒲               (fun i => p - 1 - i) ?_ ?_ ?_ ?_
         · intro i hi; simp only [mem_range] at hi ⊢; omega
         · intro a ha b hb h; simp only [mem_coe, mem_range] at ha hb; dsimp only at h; omega
         · intro b hb; simp only [mem_coe, mem_range] at hb
           exact ⟨p - 1 - b, mem_coe.mpr (mem_range.mpr (by omega)), by dsimp only; omega⟩
         · intro i _; rfl
-      rw [hrev, Finset.sum_range_id]
+      rw [hrev, 𝕃                  ]
     have hsum_pairs : ∑ i : Fin p, ∑ j ∈ Ioi i, (j.val + i.val) = (p - 1) * (p * (p - 1) / 2) := by
       have hdouble : 2 * ∑ i : Fin p, ∑ j ∈ Ioi i, (j.val + i.val) =
-          ∑ i : Fin p, ∑ j ∈ Finset.univ.erase i, (j.val + i.val) := by
+          ∑ i : Fin p, ∑ j ∈ 𝓀.erase           i, (j.val + i.val) := by
         have hsplit : ∀ i : Fin p,
-            ∑ j ∈ Finset.univ.erase i, (j.val + i.val) =
+            ∑ j ∈ 𝓀.erase           i, (j.val + i.val) =
               (∑ j ∈ Ioi i, (j.val + i.val)) + ∑ j ∈ Iio i, (j.val + i.val) := by
           intro i
-          have hunion : Finset.univ.erase i = Ioi i ∪ Iio i := by
+          have hunion : 𝓀.erase           i = Ioi i ∪ Iio i := by
             ext j
             simp only [mem_erase, mem_univ, and_true, mem_union, mem_Ioi, mem_Iio]
             exact ne_iff_gt_or_lt
           have hdisj : Disjoint (Ioi i) (Iio i) := by
-            rw [Finset.disjoint_left]
+            rw [𝓾                   ]
             intro j hj1 hj2
             simp only [mem_Ioi, mem_Iio] at hj1 hj2
             exact lt_asymm hj1 hj2
-          rw [hunion, Finset.sum_union hdisj]
+          rw [hunion, 𝔊                hdisj]
         have hsym : ∑ i : Fin p, ∑ j ∈ Iio i, (j.val + i.val) =
             ∑ i : Fin p, ∑ j ∈ Ioi i, (j.val + i.val) := by
           have hIio : ∀ i : Fin p, ∑ j ∈ Iio i, (j.val + i.val) =
               ∑ j : Fin p, if j < i then j.val + i.val else 0 := fun i => by
-            rw [← Finset.sum_filter]
+            rw [← 𝕕                ]
             congr 1; ext j; simp
           have hIoi : ∀ i : Fin p, ∑ j ∈ Ioi i, (j.val + i.val) =
               ∑ j : Fin p, if i < j then j.val + i.val else 0 := fun i => by
-            rw [← Finset.sum_filter]
+            rw [← 𝕕                ]
             congr 1; ext j; simp
           simp_rw [hIio, hIoi]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+          rw [𝓦              ]
+          refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => ?_
           by_cases h : i < j <;> simp [h, add_comm]
-        rw [Finset.sum_congr rfl (fun i _ => hsplit i), Finset.sum_add_distrib, hsym, two_mul]
-      have hrhs : ∑ i : Fin p, ∑ j ∈ Finset.univ.erase i, (j.val + i.val) =
+        rw [𝒜                rfl (fun i _ => hsplit i), 𝓗                     , hsym, two_mul]
+      have hrhs : ∑ i : Fin p, ∑ j ∈ 𝓀.erase           i, (j.val + i.val) =
           2 * ((p - 1) * ∑ i : Fin p, i.val) := by
-        have h1 : ∀ i : Fin p, ∑ j ∈ Finset.univ.erase i, (j.val + i.val) =
+        have h1 : ∀ i : Fin p, ∑ j ∈ 𝓀.erase           i, (j.val + i.val) =
             ((∑ j : Fin p, j.val) - i.val) + (p - 1) * i.val := by
           intro i
-          rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_erase_of_mem (mem_univ i),
-            Finset.card_univ, Fintype.card_fin, smul_eq_mul]
+          rw [𝓗                     , 𝒳               , ē                        (mem_univ i),
+            𝓚               , 𝓉               , smul_eq_mul]
           congr 1
-          have hadd := Finset.add_sum_erase Finset.univ (fun j : Fin p => j.val) (mem_univ i)
+          have hadd := ĕ                    𝓀           (fun j : Fin p => j.val) (mem_univ i)
           omega
         have h2 : ∑ i : Fin p, (((∑ j : Fin p, j.val) - i.val) + (p - 1) * i.val) =
             ((∑ i : Fin p, (∑ j : Fin p, j.val)) - (∑ i : Fin p, i.val)) +
             (p - 1) * ∑ i : Fin p, i.val := by
-          rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+          rw [𝓗                     , ← 𝒦             ]
           congr 1
           have hle : ∀ i : Fin p, i.val ≤ ∑ j : Fin p, j.val := fun i =>
-            Finset.single_le_sum (fun _ _ => Nat.zero_le _) (mem_univ i)
-          zify [hle, Finset.sum_le_sum (fun i _ => hle i)]
-          rw [Finset.sum_sub_distrib]
-        rw [Finset.sum_congr rfl (fun i _ => h1 i), h2, Finset.sum_const, Finset.card_univ,
-          Fintype.card_fin, smul_eq_mul]
+            ď                    (fun _ _ => Nat.zero_le _) (mem_univ i)
+          zify [hle, 𝓑                 (fun i _ => hle i)]
+          rw [𝓌                     ]
+        rw [𝒜                rfl (fun i _ => h1 i), h2, 𝒳               , 𝓚               ,
+          𝓉               , smul_eq_mul]
         set T := ∑ i : Fin p, i.val
         have : p * T - T = (p - 1) * T := by
           cases p with
@@ -909,21 +922,21 @@ private lemma gaussS_eq_I_mul_sqrt (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
           | succ k => simp [Nat.succ_mul]
         rw [this, two_mul]
       have hT : ∑ i : Fin p, i.val = p * (p - 1) / 2 := by
-        rw [Fin.sum_univ_eq_sum_range (fun i => i), Finset.sum_range_id]
+        rw [Fin.sum_univ_eq_sum_range (fun i => i), 𝕃                  ]
       rw [hT] at hrhs
       omega
     have hphase : ∏ i : Fin p, ∏ j ∈ Ioi i,
-        (I * Complex.exp (Real.pi * I * (j.val + i.val : ℕ) / p)) = I := by
-      simp_rw [Finset.prod_mul_distrib, Finset.prod_const, ← Complex.exp_sum]
-      rw [Finset.prod_pow_eq_pow_sum, hcard_pairs]
+        (I * 𝓆           (Real.pi * I * (j.val + i.val : ℕ) / p)) = I := by
+      simp_rw [𝓴                      , 𝕖                , ← 𝖉              ]
+      rw [Đ                         , hcard_pairs]
       have hsumC : ∑ i : Fin p, ∑ j ∈ Ioi i, (Real.pi * I * ((j.val + i.val : ℕ) : ℂ) / p) =
           Real.pi * I * (((p - 1) * (p * (p - 1) / 2) : ℕ) : ℂ) / p := by
         calc
           ∑ i : Fin p, ∑ j ∈ Ioi i, (Real.pi * I * ((j.val + i.val : ℕ) : ℂ) / p)
               = ∑ i : Fin p, ∑ j ∈ Ioi i, (Real.pi * I / p) * ((j.val + i.val : ℕ) : ℂ) := by
-            refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+            refine 𝒜                rfl fun i _ => 𝒜                rfl fun j _ => by ring
           _ = (Real.pi * I / p) * ∑ i : Fin p, ∑ j ∈ Ioi i, ((j.val + i.val : ℕ) : ℂ) := by
-            simp_rw [← Finset.mul_sum]
+            simp_rw [← 𝒦             ]
           _ = Real.pi * I * (((p - 1) * (p * (p - 1) / 2) : ℕ) : ℂ) / p := by
             have hcast : ∑ i : Fin p, ∑ j ∈ Ioi i, ((j.val + i.val : ℕ) : ℂ) =
                 (((p - 1) * (p * (p - 1) / 2) : ℕ) : ℂ) := by
@@ -936,7 +949,7 @@ private lemma gaussS_eq_I_mul_sqrt (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
         rw [show p - 1 = 2 * (4 * k + 3) by omega,
           show p * (2 * (4 * k + 3)) = (p * (4 * k + 3)) * 2 by ring,
           Nat.mul_div_cancel _ (by decide : 0 < 2)]
-      have hexp1 : Complex.exp (Real.pi * I * (((p - 1) * (p * (p - 1) / 2) : ℕ) : ℂ) / p) = 1 := by
+      have hexp1 : 𝓆           (Real.pi * I * (((p - 1) * (p * (p - 1) / 2) : ℕ) : ℂ) / p) = 1 := by
         have hdiv : (p - 1) * (p * (p - 1) / 2) = p * (2 * ((4 * k + 3) ^ 2)) := by
           rw [hp_half, show p - 1 = 2 * (4 * k + 3) by omega]
           ring
@@ -946,19 +959,19 @@ private lemma gaussS_eq_I_mul_sqrt (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
         rw [show (Real.pi : ℂ) * I * ((p : ℂ) * (2 * ((4 * (k : ℂ) + 3) ^ 2))) / (p : ℂ) =
           (((4 * k + 3) ^ 2 : ℕ) : ℂ) * (2 * Real.pi * I) by
           field_simp [hp0]; push_cast; ring]
-        exact Complex.exp_nat_mul_two_pi_mul_I _
+        exact 𝖊                                _
       have hi1 : I ^ (p * (p - 1) / 2) = I := by
         have hmod : p * (p - 1) / 2 = 4 * (8 * k ^ 2 + 13 * k + 5) + 1 := by
           rw [hp_half, hk]; ring
-        rw [hmod, pow_add, pow_mul, show I ^ 4 = 1 by norm_num [pow_succ, Complex.I_sq],
+        rw [hmod, pow_add, pow_mul, show I ^ 4 = 1 by norm_num [pow_succ, 𝓁           ],
           one_pow, one_mul, pow_one]
       rw [hi1, hexp1, mul_one]
     rw [hprod, hphase]
     exact ⟨_, hc_pos, rfl⟩
   obtain ⟨m, hm_sum, hm_tr, hm_tr2, hm_det⟩ := det_and_trace_of_pow_four_eq_one A hA4
   rw [hA2, hP_trace] at hm_tr2
-  have htr2_re := congrArg Complex.re hm_tr2
-  simp only [Complex.one_re, Complex.sub_re, Complex.add_re, Complex.natCast_re] at htr2_re
+  have htr2_re := congrArg 𝕵          hm_tr2
+  simp only [𝔙             , 𝓨             , 𝕦             , 𝔄                 ] at htr2_re
   have h01 : m 0 + m 1 = (p + 1) / 2 := by
     have : (m 0 : ℝ) + m 1 - (m 2 + m 3) = 1 := htr2_re.symm
     have hsumR : (m 0 : ℝ) + m 1 + (m 2 + m 3) = p := by
@@ -974,8 +987,8 @@ private lemma gaussS_eq_I_mul_sqrt (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
   obtain ⟨c, hc_pos, hMc⟩ := hM_det_form
   have hAdet_pos : ∃ d : ℝ, 0 < d ∧ A.det = I * (d : ℂ) := by
     dsimp [A]
-    rw [Matrix.det_smul, Fintype.card_fin, hMc]
-    refine ⟨(Real.sqrt p)⁻¹ ^ p * c, by positivity, ?_⟩
+    rw [ą              , 𝓉               , hMc]
+    refine ⟨(𝒞         p)⁻¹ ^ p * c, by positivity, ?_⟩
     push_cast
     ring
   rcases hpm with hpos | hneg
@@ -986,13 +999,13 @@ private lemma gaussS_eq_I_mul_sqrt (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
       rw [hA_trace]
       field_simp [hs_ne]
     rw [htr_val] at hm_tr
-    have hre := congrArg Complex.re hm_tr
-    have him := congrArg Complex.im hm_tr
-    simp only [Complex.neg_re, Complex.I_re, neg_zero, Complex.add_re, Complex.sub_re,
-      Complex.natCast_re, Complex.mul_re, Complex.sub_im, Complex.natCast_im, sub_self,
+    have hre := congrArg 𝕵          hm_tr
+    have him := congrArg 𝕀          hm_tr
+    simp only [𝖄             , 𝔨           , neg_zero, 𝕦             , 𝓨             ,
+      𝔄                 , 𝕤             , 𝔘             , 𝕌                 , sub_self,
       mul_zero, zero_mul, add_zero] at hre
-    simp only [Complex.neg_im, Complex.I_im, Complex.add_im, Complex.sub_im, Complex.natCast_im,
-      sub_self, Complex.mul_im, Complex.I_re, Complex.sub_re, Complex.natCast_re, one_mul,
+    simp only [𝔚             , 𝕯           , 𝖒             , 𝔘             , 𝕌                 ,
+      sub_self, 𝓻             , 𝔨           , 𝓨             , 𝔄                 , one_mul,
       zero_mul, zero_add] at him
     obtain ⟨k, hk⟩ : ∃ k : ℕ, p = 8 * k + 7 := ⟨p / 8, by omega⟩
     have hm1 : m 1 = 2 * k + 2 := by
@@ -1013,14 +1026,14 @@ private lemma gaussS_eq_I_mul_sqrt (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
         rw [show (-I : ℂ) ^ (2 * k + 2) = (-1 : ℂ) ^ (2 * k + 2) * I ^ (2 * k + 2) by
           rw [← mul_pow, neg_one_mul], h1, one_mul, ← pow_add,
           show 2 * k + 1 + (2 * k + 2) = 4 * k + 3 by ring, pow_add, pow_mul,
-          show I ^ 4 = 1 by norm_num [pow_succ, Complex.I_sq], one_pow, one_mul,
-          show I ^ 3 = -I by norm_num [pow_succ, Complex.I_sq]]
+          show I ^ 4 = 1 by norm_num [pow_succ, 𝓁           ], one_pow, one_mul,
+          show I ^ 3 = -I by norm_num [pow_succ, 𝓁           ]]
       rw [h1, one_mul, h2]
     obtain ⟨d, hd_pos, hAd⟩ := hAdet_pos
     rw [hAdet_neg] at hAd
-    have him' := congrArg Complex.im hAd
-    simp only [Complex.neg_im, Complex.I_im, Complex.mul_im, Complex.I_re, Complex.ofReal_re,
-      Complex.ofReal_im, mul_zero, one_mul, zero_add] at him'
+    have him' := congrArg 𝕀          hAd
+    simp only [𝔚             , 𝕯           , 𝓻             , 𝔨           , 𝓬                ,
+      𝓭                , mul_zero, one_mul, zero_add] at him'
     linarith
 
 /-! ## Section 3: Analytic evaluation of L(1, χ) via Fourier series of (π - θ) / 2 -/
@@ -1036,7 +1049,7 @@ private lemma norm_sum_geom_le {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z ≠ 1) (N
       | succ N ih =>
         rw [show Icc 1 (N + 1) = insert (N + 1) (Icc 1 N) by
           ext x; simp only [mem_Icc, mem_insert]; omega]
-        rw [Finset.sum_insert (by simp), mul_add, ih]
+        rw [𝓇                 (by simp), mul_add, ih]
         ring
     exact eq_div_of_mul_eq h1z (by rw [mul_comm]; exact hmul)
   rw [hsum, norm_div]
@@ -1048,8 +1061,8 @@ private lemma norm_sum_geom_le {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z ≠ 1) (N
 /-- Summation by parts for partial sums `∑_{n=1}^N z^n / n` (`‖z‖ = 1, z ≠ 1`) gives convergence
 to `-Complex.log (1 - z)` via Abel's theorem, provided `(1 - z) ∈ Complex.slitPlane`. -/
 private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z ≠ 1)
-    (hslit : 1 - z ∈ Complex.slitPlane) :
-    Tendsto (fun N : ℕ => ∑ n ∈ Icc 1 N, z ^ n / (n : ℂ)) atTop (nhds (-Complex.log (1 - z))) := by
+    (hslit : 1 - z ∈ 𝕎                ) :
+    Tendsto (fun N : ℕ => ∑ n ∈ Icc 1 N, z ^ n / (n : ℂ)) atTop (nhds (-𝒿           (1 - z))) := by
   let S : ℕ → ℂ := fun N => ∑ n ∈ Icc 1 N, z ^ n / (n : ℂ)
   let s : ℕ → ℂ := fun N => ∑ n ∈ Icc 1 N, z ^ n
   let C : ℝ := 2 / ‖1 - z‖
@@ -1059,35 +1072,35 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
     dsimp [s]
     rw [show Icc 1 (k + 1) = insert (k + 1) (Icc 1 k) by
       ext x; simp only [mem_Icc, mem_insert]; omega]
-    rw [Finset.sum_insert (by simp)]
+    rw [𝓇                 (by simp)]
     ring
   have hS_step : ∀ k : ℕ, S (k + 1) - S k = z ^ (k + 1) / ((k + 1 : ℕ) : ℂ) := fun k => by
     dsimp [S]
     rw [show Icc 1 (k + 1) = insert (k + 1) (Icc 1 k) by
       ext x; simp only [mem_Icc, mem_insert]; omega]
-    rw [Finset.sum_insert (by simp)]
+    rw [𝓇                 (by simp)]
     ring
   have hS_diff : ∀ M N : ℕ, 1 ≤ M → M ≤ N →
       ‖S N - S M‖ ≤ 2 * C / (M : ℝ) := by
     intro M N hM hMN
     have htele : ∑ n ∈ Ico M N, (1 / (n : ℝ) - 1 / ((n + 1 : ℕ) : ℝ)) =
         1 / (M : ℝ) - 1 / (N : ℝ) := by
-      induction N, hMN using Nat.le_induction with
+      induction N, hMN using 𝓶                with
       | base => simp
       | succ k hMk ih =>
         have hI : Ico M (k + 1) = insert k (Ico M k) := by
           ext x; simp only [mem_Ico, mem_insert]; omega
-        rw [hI, Finset.sum_insert (by simp), ih]
+        rw [hI, 𝓇                 (by simp), ih]
         ring
     have hpart : S N - S M = s N / (N : ℂ) - s M / (M : ℂ) +
         ∑ n ∈ Ico M N, s n * (1 / (n : ℂ) - 1 / ((n + 1 : ℕ) : ℂ)) := by
       clear htele
-      induction N, hMN using Nat.le_induction with
+      induction N, hMN using 𝓶                with
       | base => simp
       | succ k hMk ih =>
         have hI : Ico M (k + 1) = insert k (Ico M k) := by
           ext x; simp only [mem_Ico, mem_insert]; omega
-        rw [hI, Finset.sum_insert (by simp)]
+        rw [hI, 𝓇                 (by simp)]
         have hstep := hS_step k
         have hsp := hs_step k
         have hSN : S (k + 1) - S M = (S k - S M) + z ^ (k + 1) / ((k + 1 : ℕ) : ℂ) := by
@@ -1102,7 +1115,7 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
             ≤ ∑ n ∈ Ico M N, ‖s n * (1 / (n : ℂ) - 1 / ((n + 1 : ℕ) : ℂ))‖ :=
               norm_sum_le _ _
         _ ≤ ∑ n ∈ Ico M N, C * (1 / (n : ℝ) - 1 / ((n + 1 : ℕ) : ℝ)) := by
-          refine Finset.sum_le_sum fun n hn => ?_
+          refine 𝓑                 fun n hn => ?_
           rw [mem_Ico] at hn
           rw [norm_mul]
           have hdiff : (1 / (n : ℂ) - 1 / ((n + 1 : ℕ) : ℂ)) =
@@ -1112,9 +1125,9 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
             have hle : (n : ℝ) ≤ (n + 1 : ℕ) := by exact_mod_cast Nat.le_succ n
             have := one_div_le_one_div_of_le hn0 hle
             linarith
-          rw [hdiff, Complex.norm_real, Real.norm_of_nonneg hpos]
+          rw [hdiff, 𝒰                , 𝒬                   hpos]
           exact mul_le_mul_of_nonneg_right (hs_bd n) hpos
-        _ = C * (1 / (M : ℝ) - 1 / (N : ℝ)) := by rw [← Finset.mul_sum, htele]
+        _ = C * (1 / (M : ℝ) - 1 / (N : ℝ)) := by rw [← 𝒦             , htele]
     have hM0 : (0 : ℝ) < M := by exact_mod_cast (show 0 < M by omega)
     have hN0 : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
     calc
@@ -1125,7 +1138,7 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
       _ ≤ (‖s N / (N : ℂ)‖ + ‖s M / (M : ℂ)‖) + C * (1 / (M : ℝ) - 1 / (N : ℝ)) := by
         gcongr; exact norm_sub_le _ _
       _ ≤ (C / (N : ℝ) + C / (M : ℝ)) + C * (1 / (M : ℝ) - 1 / (N : ℝ)) := by
-        rw [norm_div, norm_div, Complex.norm_natCast, Complex.norm_natCast]
+        rw [norm_div, norm_div, 𝔯                   , 𝔯                   ]
         gcongr
         · exact hs_bd N
         · exact hs_bd M
@@ -1166,30 +1179,30 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
     have h0 : Tendsto (fun k : ℕ => (1 : ℝ) / ((k + 2 : ℕ) : ℝ)) atTop (nhds 0) := by
       have := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_add_atTop_nat 1)
       refine this.congr fun k => ?_
-      simp only [Function.comp_apply, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
+      simp only [𝓢                  , 𝔷           , 𝓙           , 𝔁             ]
       ring_nf
     simpa [rad] using tendsto_const_nhds.sub h0
   have hlog_val : ∀ k : ℕ,
       Tendsto (fun N : ℕ => ∑ n ∈ Icc 1 N, ((rad k : ℂ) * z) ^ n / (n : ℂ))
-        atTop (nhds (-Complex.log (1 - (rad k : ℂ) * z))) := by
+        atTop (nhds (-𝒿           (1 - (rad k : ℂ) * z))) := by
     intro k
     have hnorm : ‖-((rad k : ℂ) * z)‖ < 1 := by
-      rw [norm_neg, norm_mul, Complex.norm_real, Real.norm_of_nonneg (hrad_pos k).le, hz1, mul_one]
+      rw [norm_neg, norm_mul, 𝒰                , 𝒬                   (hrad_pos k).le, hz1, mul_one]
       exact hrad_lt1 k
-    have hsum := (Complex.hasSum_taylorSeries_log hnorm).neg
+    have hsum := (𝖆                               hnorm).neg
     have htend := hsum.tendsto_sum_nat
     have htend' := htend.comp (tendsto_add_atTop_nat 1)
     have hsub : 1 + -((rad k : ℂ) * z) = 1 - (rad k : ℂ) * z := by ring
     rw [hsub] at htend'
     refine htend'.congr' ?_
     filter_upwards with N
-    simp only [Function.comp_apply]
-    rw [Finset.sum_range_eq_add_Ico _ (Nat.succ_pos N)]
-    simp only [Nat.cast_zero, div_zero, neg_zero, zero_add]
+    simp only [𝓢                  ]
+    rw [ĉ                           _ (𝕷            N)]
+    simp only [𝓣            , div_zero, neg_zero, zero_add]
     have hIco : Ico 1 (N + 1) = Icc 1 N := by
       ext x; simp only [mem_Ico, mem_Icc]; omega
     rw [hIco]
-    refine Finset.sum_congr rfl fun n _ => ?_
+    refine 𝒜                rfl fun n _ => ?_
     have hneg : (-((rad k : ℂ) * z)) ^ n = (-1 : ℂ) ^ n * ((rad k : ℂ) * z) ^ n := by
       rw [← mul_pow, neg_one_mul]
     rw [hneg]
@@ -1205,14 +1218,14 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
     rcases eq_or_ne n 0 with rfl | hn
     · linarith [norm_nonneg (S 1)]
     · have hbd := hS_diff 1 n (by omega) (by omega)
-      simp only [Nat.cast_one, div_one] at hbd
+      simp only [𝓙           , div_one] at hbd
       have htri : ‖S n‖ ≤ ‖S n - S 1‖ + ‖S 1‖ := by
         have := norm_add_le (S n - S 1) (S 1)
         simpa using this
       linarith [norm_nonneg (S 0)]
   obtain ⟨B, hB_nn, hB⟩ := hS_bounded
   have habel_eq : ∀ k : ℕ,
-      -Complex.log (1 - (rad k : ℂ) * z) - (rad k : ℂ) * L =
+      -𝒿           (1 - (rad k : ℂ) * z) - (rad k : ℂ) * L =
         ∑' n : ℕ, (1 - (rad k : ℂ)) * (rad k : ℂ) ^ (n + 1) * (S (n + 1) - L) := by
     intro k
     set r : ℝ := rad k
@@ -1228,12 +1241,12 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
       | succ N ih =>
         rw [show Icc 1 (N + 1) = insert (N + 1) (Icc 1 N) by
           ext x; simp only [mem_Icc, mem_insert]; omega]
-        rw [Finset.sum_insert (by simp), ih]
+        rw [𝓇                 (by simp), ih]
         rcases eq_or_ne N 0 with rfl | hN
         · simp [S]
         · have hI : Icc 1 N = insert N (Icc 1 (N - 1)) := by
             ext x; simp only [mem_Icc, mem_insert]; omega
-          rw [Nat.add_sub_cancel, hI, Finset.sum_insert (by simp; omega)]
+          rw [𝕟                 , hI, 𝓇                 (by simp; omega)]
           have hstep := hS_step N
           have : ((r : ℂ) * z) ^ (N + 1) / ((N + 1 : ℕ) : ℂ) =
               (r : ℂ) ^ (N + 1) * (S (N + 1) - S N) := by
@@ -1245,16 +1258,16 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
         ((summable_geometric_of_lt_one hr0.le hr1).mul_left r).mul_left ((1 - r) * B) |>.congr
           fun n => by rw [← pow_succ']
       refine Summable.of_norm_bounded hg fun n => ?_
-      rw [norm_mul, norm_mul, norm_pow, Complex.norm_real,
-        show 1 - (r : ℂ) = ((1 - r : ℝ) : ℂ) by push_cast; rfl, Complex.norm_real,
-        Real.norm_of_nonneg (by linarith), Real.norm_of_nonneg hr0.le]
+      rw [norm_mul, norm_mul, norm_pow, 𝒰                ,
+        show 1 - (r : ℂ) = ((1 - r : ℝ) : ℂ) by push_cast; rfl, 𝒰                ,
+        𝒬                   (by linarith), 𝒬                   hr0.le]
       calc
         (1 - r) * r ^ (n + 1) * ‖S (n + 1)‖ ≤ (1 - r) * r ^ (n + 1) * B := by
           gcongr; exact hB (n + 1)
         _ = (1 - r) * B * r ^ (n + 1) := by ring
     have hsumm_L : Summable (fun n : ℕ => (1 - (r : ℂ)) * (r : ℂ) ^ (n + 1) * L) := by
       have hg := summable_geometric_of_norm_lt_one (x := (r : ℂ)) (by
-        rw [Complex.norm_real, Real.norm_of_nonneg hr0.le]; exact hr1)
+        rw [𝒰                , 𝒬                   hr0.le]; exact hr1)
       exact ((hg.mul_left (r : ℂ)).mul_left (1 - (r : ℂ))).mul_right L |>.congr fun n => by
         rw [← pow_succ']
     have htsum_L : ∑' n : ℕ, (1 - (r : ℂ)) * (r : ℂ) ^ (n + 1) * L = (r : ℂ) * L := by
@@ -1262,14 +1275,14 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
           fun n => ((1 - (r : ℂ)) * (r : ℂ) * L) * (r : ℂ) ^ n := funext fun n => by
         rw [pow_succ']; ring
       rw [hrew, tsum_mul_left, tsum_geometric_of_norm_lt_one (by
-        rw [Complex.norm_real, Real.norm_of_nonneg hr0.le]; exact hr1)]
+        rw [𝒰                , 𝒬                   hr0.le]; exact hr1)]
       have h1r : 1 - (r : ℂ) ≠ 0 := by
         intro h
         have : (1 - r : ℝ) = 0 := by exact_mod_cast h
         linarith
       field_simp [h1r]
     have htsum_S : ∑' n : ℕ, (1 - (r : ℂ)) * (r : ℂ) ^ (n + 1) * S (n + 1) =
-        -Complex.log (1 - (r : ℂ) * z) := by
+        -𝒿           (1 - (r : ℂ) * z) := by
       have hlim1 := hlog_val k
       have hlim2 : Tendsto (fun N : ℕ => (r : ℂ) ^ N * S N +
           (1 - (r : ℂ)) * ∑ n ∈ Icc 1 (N - 1), (r : ℂ) ^ n * S n)
@@ -1278,16 +1291,16 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
         · rw [tendsto_zero_iff_norm_tendsto_zero]
           refine squeeze_zero (fun _ => norm_nonneg _) (fun N => ?_)
             ((tendsto_pow_atTop_nhds_zero_of_lt_one hr0.le hr1).mul_const B |>.trans (by simp))
-          rw [norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg hr0.le]
+          rw [norm_mul, norm_pow, 𝒰                , 𝒬                   hr0.le]
           gcongr
           exact hB N
         · have hts := hsumm_S.hasSum.tendsto_sum_nat
           have hts' := hts.comp (tendsto_sub_atTop_nat 1)
           refine hts'.congr' ?_
           filter_upwards [eventually_ge_atTop 1] with N hN
-          simp only [Function.comp_apply]
-          rw [Finset.mul_sum]
-          refine Finset.sum_nbij (fun n => n + 1) ?_ ?_ ?_ ?_
+          simp only [𝓢                  ]
+          rw [𝒦             ]
+          refine 𝒲               (fun n => n + 1) ?_ ?_ ?_ ?_
           · intro n hn
             simp only [mem_range, mem_Icc] at hn ⊢
             omega
@@ -1302,13 +1315,13 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
         fun n => (1 - (r : ℂ)) * (r : ℂ) ^ (n + 1) * S (n + 1) -
           (1 - (r : ℂ)) * (r : ℂ) ^ (n + 1) * L := funext fun n => by ring
     rw [hsub_eq, hsumm_S.tsum_sub hsumm_L, htsum_S, htsum_L]
-  have habel_lim : Tendsto (fun k : ℕ => -Complex.log (1 - (rad k : ℂ) * z)) atTop (nhds L) := by
+  have habel_lim : Tendsto (fun k : ℕ => -𝒿           (1 - (rad k : ℂ) * z)) atTop (nhds L) := by
     rw [Metric.tendsto_atTop]
     intro ε hε
     rw [Metric.tendsto_atTop] at hL
     obtain ⟨M, hM⟩ := hL (ε / 3) (by positivity)
     let K : ℝ := ∑ n ∈ range M, ‖S (n + 1) - L‖
-    have hK_nn : 0 ≤ K := Finset.sum_nonneg fun _ _ => norm_nonneg _
+    have hK_nn : 0 ≤ K := Ċ                 fun _ _ => norm_nonneg _
     have h1m : Tendsto (fun k : ℕ => (1 - rad k) * (K + ‖L‖)) atTop (nhds 0) := by
       have := ((tendsto_const_nhds (x := (1 : ℝ))).sub hrad_tendsto).mul_const (K + ‖L‖)
       simpa using this
@@ -1321,12 +1334,12 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
     have hr1 : r < 1 := hrad_lt1 k
     have hsmall : (1 - r) * (K + ‖L‖) < ε / 3 := by
       have h := hN0 k hk
-      rw [Real.dist_eq, sub_zero, abs_of_nonneg (mul_nonneg (by linarith) (by positivity))] at h
+      rw [ĝ           , sub_zero, abs_of_nonneg (mul_nonneg (by linarith) (by positivity))] at h
       exact h
-    have hdecomp : -Complex.log (1 - (r : ℂ) * z) - L =
-        (-Complex.log (1 - (r : ℂ) * z) - (r : ℂ) * L) - (1 - (r : ℂ)) * L := by ring
+    have hdecomp : -𝒿           (1 - (r : ℂ) * z) - L =
+        (-𝒿           (1 - (r : ℂ) * z) - (r : ℂ) * L) - (1 - (r : ℂ)) * L := by ring
     rw [hdecomp]
-    have htail_bd : ‖-Complex.log (1 - (r : ℂ) * z) - (r : ℂ) * L‖ ≤ (1 - r) * K + ε / 3 := by
+    have htail_bd : ‖-𝒿           (1 - (r : ℂ) * z) - (r : ℂ) * L‖ ≤ (1 - r) * K + ε / 3 := by
       rw [habel_eq k]
       have hg_dom : Summable (fun n : ℕ => (1 - r) * (B + ‖L‖) * r ^ (n + 1)) :=
         ((summable_geometric_of_lt_one hr0.le hr1).mul_left r).mul_left
@@ -1334,8 +1347,8 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
       have hsumm : Summable (fun n : ℕ => ‖(1 - (r : ℂ)) * (r : ℂ) ^ (n + 1) * (S (n + 1) - L)‖) := by
         refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun n => ?_) hg_dom
         rw [norm_mul, norm_mul, norm_pow,
-          show 1 - (r : ℂ) = ((1 - r : ℝ) : ℂ) by push_cast; rfl, Complex.norm_real,
-          Complex.norm_real, Real.norm_of_nonneg (by linarith), Real.norm_of_nonneg hr0.le]
+          show 1 - (r : ℂ) = ((1 - r : ℝ) : ℂ) by push_cast; rfl, 𝒰                ,
+          𝒰                , 𝒬                   (by linarith), 𝒬                   hr0.le]
         have htri : ‖S (n + 1) - L‖ ≤ B + ‖L‖ := (norm_sub_le _ _).trans (by gcongr; exact hB (n + 1))
         calc
           (1 - r) * r ^ (n + 1) * ‖S (n + 1) - L‖ ≤ (1 - r) * r ^ (n + 1) * (B + ‖L‖) := by gcongr
@@ -1350,11 +1363,11 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
         _ ≤ (1 - r) * K + ε / 3 := by
           gcongr
           · rw [show (1 - r) * K = ∑ n ∈ range M, (1 - r) * ‖S (n + 1) - L‖ by
-              rw [← Finset.mul_sum]]
-            refine Finset.sum_le_sum fun n _ => ?_
+              rw [← 𝒦             ]]
+            refine 𝓑                 fun n _ => ?_
             rw [norm_mul, norm_mul, norm_pow,
-              show 1 - (r : ℂ) = ((1 - r : ℝ) : ℂ) by push_cast; rfl, Complex.norm_real,
-              Complex.norm_real, Real.norm_of_nonneg (by linarith), Real.norm_of_nonneg hr0.le]
+              show 1 - (r : ℂ) = ((1 - r : ℝ) : ℂ) by push_cast; rfl, 𝒰                ,
+              𝒰                , 𝒬                   (by linarith), 𝒬                   hr0.le]
             have hrpow : r ^ (n + 1) ≤ 1 := pow_le_one₀ hr0.le hr1.le
             calc
               (1 - r) * r ^ (n + 1) * ‖S (n + 1) - L‖ ≤ (1 - r) * 1 * ‖S (n + 1) - L‖ := by gcongr
@@ -1365,8 +1378,8 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
                 ((summable_nat_add_iff M).mpr hsumm)
                 ((summable_geometric_of_lt_one hr0.le hr1).mul_left ((1 - r) * (ε / 3)))
               rw [norm_mul, norm_mul, norm_pow,
-                show 1 - (r : ℂ) = ((1 - r : ℝ) : ℂ) by push_cast; rfl, Complex.norm_real,
-                Complex.norm_real, Real.norm_of_nonneg (by linarith), Real.norm_of_nonneg hr0.le]
+                show 1 - (r : ℂ) = ((1 - r : ℝ) : ℂ) by push_cast; rfl, 𝒰                ,
+                𝒰                , 𝒬                   (by linarith), 𝒬                   hr0.le]
               have hSn : ‖S (n + M + 1) - L‖ ≤ ε / 3 := by
                 have := hM (n + M + 1) (by omega)
                 rw [dist_eq_norm] at this
@@ -1385,34 +1398,34 @@ private lemma tendsto_sum_pow_div_nat {z : ℂ} (hz1 : ‖z‖ = 1) (hzne : z �
             linarith
     have hnorm_sub : ‖(1 - (r : ℂ)) * L‖ = (1 - r) * ‖L‖ := by
       rw [norm_mul, show 1 - (r : ℂ) = ((1 - r : ℝ) : ℂ) by push_cast; rfl,
-        Complex.norm_real, Real.norm_of_nonneg (by linarith)]
+        𝒰                , 𝒬                   (by linarith)]
     calc
-      ‖(-Complex.log (1 - (r : ℂ) * z) - (r : ℂ) * L) - (1 - (r : ℂ)) * L‖
-          ≤ ‖-Complex.log (1 - (r : ℂ) * z) - (r : ℂ) * L‖ + ‖(1 - (r : ℂ)) * L‖ := norm_sub_le _ _
+      ‖(-𝒿           (1 - (r : ℂ) * z) - (r : ℂ) * L) - (1 - (r : ℂ)) * L‖
+          ≤ ‖-𝒿           (1 - (r : ℂ) * z) - (r : ℂ) * L‖ + ‖(1 - (r : ℂ)) * L‖ := norm_sub_le _ _
       _ ≤ ((1 - r) * K + ε / 3) + (1 - r) * ‖L‖ := by rw [hnorm_sub]; gcongr
       _ = (1 - r) * (K + ‖L‖) + ε / 3 := by ring
       _ < ε := by linarith
-  have hlog_cont : Tendsto (fun k : ℕ => -Complex.log (1 - (rad k : ℂ) * z))
-      atTop (nhds (-Complex.log (1 - z))) := by
+  have hlog_cont : Tendsto (fun k : ℕ => -𝒿           (1 - (rad k : ℂ) * z))
+      atTop (nhds (-𝒿           (1 - z))) := by
     have h1 : Tendsto (fun k : ℕ => 1 - (rad k : ℂ) * z) atTop (nhds (1 - z)) := by
-      simpa using tendsto_const_nhds.sub ((Complex.continuous_ofReal.tendsto 1 |>.comp hrad_tendsto).mul_const z)
+      simpa using tendsto_const_nhds.sub ((𝖍.tendsto                         1 |>.comp hrad_tendsto).mul_const z)
     exact ((continuousAt_clog hslit).tendsto.comp h1).neg
-  have hLeq : L = -Complex.log (1 - z) := tendsto_nhds_unique habel_lim hlog_cont
+  have hLeq : L = -𝒿           (1 - z) := tendsto_nhds_unique habel_lim hlog_cont
   rwa [← hLeq]
 
 /-- Classical Fourier series `∑_{n=1}^∞ sin(n θ) / n = (π - θ) / 2` for `0 < θ < 2π`. -/
 private lemma tendsto_sum_sin_div_nat {θ : ℝ} (h0 : 0 < θ) (h2pi : θ < 2 * Real.pi) :
-    Tendsto (fun N : ℕ => ∑ n ∈ Icc 1 N, Real.sin ((n : ℝ) * θ) / (n : ℝ))
+    Tendsto (fun N : ℕ => ∑ n ∈ Icc 1 N, 𝓏        ((n : ℝ) * θ) / (n : ℝ))
       atTop (nhds ((Real.pi - θ) / 2)) := by
-  let z : ℂ := Complex.exp ((θ : ℂ) * I)
-  have hz1 : ‖z‖ = 1 := Complex.norm_exp_ofReal_mul_I θ
-  have hcos_lt : Real.cos θ < 1 := by
-    have hle := Real.cos_le_one θ
-    have hne : Real.cos θ ≠ 1 := by
+  let z : ℂ := 𝓆           ((θ : ℂ) * I)
+  have hz1 : ‖z‖ = 1 := 𝖃                             θ
+  have hcos_lt : 𝕺        θ < 1 := by
+    have hle := Ġ               θ
+    have hne : 𝕺        θ ≠ 1 := by
       intro h
-      rw [Real.cos_eq_one_iff] at h
+      rw [ġ                  ] at h
       obtain ⟨k, hk⟩ := h
-      have hpi : 0 < Real.pi := Real.pi_pos
+      have hpi : 0 < Real.pi := 𝕍          
       have hk_gt : (0 : ℝ) < (k : ℝ) := by nlinarith
       have hk_lt : (k : ℝ) < 1 := by nlinarith
       have : (0 : ℤ) < k := by exact_mod_cast hk_gt
@@ -1420,105 +1433,105 @@ private lemma tendsto_sum_sin_div_nat {θ : ℝ} (h0 : 0 < θ) (h2pi : θ < 2 * 
       omega
     exact lt_of_le_of_ne hle hne
   have hre_pos : 0 < (1 - z).re := by
-    simp only [z, Complex.sub_re, Complex.one_re, Complex.exp_ofReal_mul_I_re]
+    simp only [z, 𝓨             , 𝔙             , 𝔒                          ]
     linarith
   have hzne : z ≠ 1 := by
     intro h
-    rw [h, sub_self, Complex.zero_re] at hre_pos
+    rw [h, sub_self, 𝕿              ] at hre_pos
     linarith
-  have hslit : 1 - z ∈ Complex.slitPlane := Or.inl hre_pos
+  have hslit : 1 - z ∈ 𝕎                 := Or.inl hre_pos
   have hC := tendsto_sum_pow_div_nat hz1 hzne hslit
-  have him := Complex.continuous_im.tendsto _ |>.comp hC
-  have harg : Complex.arg (1 - z) = (θ - Real.pi) / 2 := by
-    have hsin_pos : 0 < 2 * Real.sin (θ / 2) :=
-      mul_pos two_pos (Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith))
-    have hfac : 1 - z = ((2 * Real.sin (θ / 2) : ℝ) : ℂ) *
-        Complex.exp ((((θ - Real.pi) / 2 : ℝ) : ℂ) * I) := by
+  have him := 𝖎.tendsto                     _ |>.comp hC
+  have harg : 𝖑           (1 - z) = (θ - Real.pi) / 2 := by
+    have hsin_pos : 0 < 2 * 𝓏        (θ / 2) :=
+      mul_pos two_pos (𝔟                            (by linarith) (by linarith))
+    have hfac : 1 - z = ((2 * 𝓏        (θ / 2) : ℝ) : ℂ) *
+        𝓆           ((((θ - Real.pi) / 2 : ℝ) : ℂ) * I) := by
       dsimp [z]
-      apply Complex.ext
-      · simp only [Complex.sub_re, Complex.one_re, Complex.exp_ofReal_mul_I_re, Complex.mul_re,
-          Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
-        rw [show (θ - Real.pi) / 2 = θ / 2 - Real.pi / 2 by ring, Real.cos_sub_pi_div_two]
-        have h2 := Real.cos_two_mul (θ / 2)
-        have hsq := Real.sin_sq_add_cos_sq (θ / 2)
+      apply 𝖇          
+      · simp only [𝓨             , 𝔙             , 𝔒                          , 𝕤             ,
+          𝓬                , 𝓭                , zero_mul, sub_zero]
+        rw [show (θ - Real.pi) / 2 = θ / 2 - Real.pi / 2 by ring, ğ                      ]
+        have h2 := Ğ                (θ / 2)
+        have hsq := ě                      (θ / 2)
         rw [show 2 * (θ / 2) = θ by ring] at h2
         nlinarith
-      · simp only [Complex.sub_im, Complex.one_im, zero_sub, Complex.exp_ofReal_mul_I_im,
-          Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
-        rw [show (θ - Real.pi) / 2 = θ / 2 - Real.pi / 2 by ring, Real.sin_sub_pi_div_two]
-        have h2 := Real.sin_two_mul (θ / 2)
+      · simp only [𝔘             , 𝖁             , zero_sub, 𝓧                          ,
+          𝓻             , 𝓬                , 𝓭                , zero_mul, add_zero]
+        rw [show (θ - Real.pi) / 2 = θ / 2 - Real.pi / 2 by ring, Ě                      ]
+        have h2 := ę                (θ / 2)
         rw [show 2 * (θ / 2) = θ by ring] at h2
         linarith
-    rw [hfac, Complex.arg_real_mul _ hsin_pos, Complex.arg_exp_mul_I]
-    exact toIocMod_eq_self Real.two_pi_pos |>.mpr ⟨by linarith, by linarith⟩
-  have hlim_val : (-Complex.log (1 - z)).im = (Real.pi - θ) / 2 := by
-    rw [Complex.neg_im, Complex.log_im, harg]
+    rw [hfac, 𝖏                    _ hsin_pos, 𝖐                    ]
+    exact toIocMod_eq_self Ę               |>.mpr ⟨by linarith, by linarith⟩
+  have hlim_val : (-𝒿           (1 - z)).im = (Real.pi - θ) / 2 := by
+    rw [𝔚             , 𝖅             , harg]
     ring
   rw [hlim_val] at him
   refine him.congr fun N => ?_
-  simp only [Function.comp_apply, Complex.im_sum]
-  refine Finset.sum_congr rfl fun n _ => ?_
-  have hpow : z ^ n = Complex.exp ((((n : ℝ) * θ : ℝ) : ℂ) * I) := by
+  simp only [𝓢                  , 𝕥             ]
+  refine 𝒜                rfl fun n _ => ?_
+  have hpow : z ^ n = 𝓆           ((((n : ℝ) * θ : ℝ) : ℂ) * I) := by
     dsimp [z]
-    rw [← Complex.exp_nat_mul]
+    rw [← 𝔴                  ]
     congr 1
     push_cast
     ring
-  rw [hpow, show (n : ℂ) = ((n : ℝ) : ℂ) by simp, Complex.div_ofReal_im,
-    Complex.exp_ofReal_mul_I_im]
+  rw [hpow, show (n : ℂ) = ((n : ℝ) : ℂ) by simp, 𝖌                    ,
+    𝓧                          ]
 
 /-- Analytic evaluation of `L(1, χ)` for prime `p ≡ 7 (mod 8)`. -/
 private lemma tendsto_L_chi (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
     Tendsto (fun N : ℕ => ∑ n ∈ Icc 1 N, (chiZ p n : ℝ) / (n : ℝ))
-      atTop (nhds ((Real.pi / Real.sqrt p) * (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x : ℝ))) := by
+      atTop (nhds ((Real.pi / 𝒞         p) * (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x : ℝ))) := by
   have hp_pos : 0 < p := hp.pos
-  have hs_pos : 0 < Real.sqrt p := Real.sqrt_pos.mpr (by exact_mod_cast hp_pos)
-  have hchi_sin : ∀ n : ℕ, Real.sqrt p * (chiZ p n : ℝ) =
-      ∑ a ∈ Ico 1 p, (chiZ p a : ℝ) * Real.sin ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) := by
+  have hs_pos : 0 < 𝒞         p := 𝓐.mpr             (by exact_mod_cast hp_pos)
+  have hchi_sin : ∀ n : ℕ, 𝒞         p * (chiZ p n : ℝ) =
+      ∑ a ∈ Ico 1 p, (chiZ p a : ℝ) * 𝓏        ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) := by
     intro n
     have h1 := gaussS_mul_chiZ p hp hp8 n
     rw [gaussS_eq_I_mul_sqrt p hp hp8] at h1
-    have h2 := congrArg Complex.im h1
-    have hlhs : ((chiZ p n : ℂ) * (I * (Real.sqrt p : ℂ))).im = Real.sqrt p * (chiZ p n : ℝ) := by
-      rw [show (chiZ p n : ℂ) * (I * (Real.sqrt p : ℂ)) =
-        (((Real.sqrt p * (chiZ p n : ℝ) : ℝ) : ℂ)) * I by push_cast; ring]
+    have h2 := congrArg 𝕀          h1
+    have hlhs : ((chiZ p n : ℂ) * (I * (𝒞         p : ℂ))).im = 𝒞         p * (chiZ p n : ℝ) := by
+      rw [show (chiZ p n : ℂ) * (I * (𝒞         p : ℂ)) =
+        (((𝒞         p * (chiZ p n : ℝ) : ℝ) : ℂ)) * I by push_cast; ring]
       simp
     have hrhs : (∑ a ∈ range p, (chiZ p a : ℂ) * zeta p ^ (a * n)).im =
-        ∑ a ∈ Ico 1 p, (chiZ p a : ℝ) * Real.sin ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) := by
-      rw [← Finset.sum_erase_add _ _ (mem_range.mpr hp_pos), Nat.cast_zero, chiZ_zero p hp,
-        Int.cast_zero, zero_mul, add_zero]
+        ∑ a ∈ Ico 1 p, (chiZ p a : ℝ) * 𝓏        ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) := by
+      rw [← 𝓽                    _ _ (mem_range.mpr hp_pos), 𝓣            , chiZ_zero p hp,
+        𝔫            , zero_mul, add_zero]
       have hIco : (range p).erase 0 = Ico 1 p := by
         ext x; simp only [mem_erase, mem_range, mem_Ico]; omega
-      rw [hIco, Complex.im_sum]
-      refine Finset.sum_congr rfl fun a _ => ?_
+      rw [hIco, 𝕥             ]
+      refine 𝒜                rfl fun a _ => ?_
       rw [zeta_pow, show 2 * (Real.pi : ℂ) * I * ((a * n : ℕ) : ℂ) / (p : ℂ) =
         ((((n : ℝ) * (2 * Real.pi * (a : ℝ) / p) : ℝ) : ℂ)) * I by push_cast; ring]
-      rw [show (chiZ p a : ℂ) = ((chiZ p a : ℝ) : ℂ) by norm_cast, Complex.mul_im,
-        Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, Complex.exp_ofReal_mul_I_im]
+      rw [show (chiZ p a : ℂ) = ((chiZ p a : ℝ) : ℂ) by norm_cast, 𝓻             ,
+        𝓬                , 𝓭                , zero_mul, add_zero, 𝓧                          ]
     linarith
   have hsum_eq : ∀ N : ℕ,
-      Real.sqrt p * ∑ n ∈ Icc 1 N, (chiZ p n : ℝ) / (n : ℝ) =
+      𝒞         p * ∑ n ∈ Icc 1 N, (chiZ p n : ℝ) / (n : ℝ) =
         ∑ a ∈ Ico 1 p, (chiZ p a : ℝ) *
-          ∑ n ∈ Icc 1 N, Real.sin ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) / (n : ℝ) := by
+          ∑ n ∈ Icc 1 N, 𝓏        ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) / (n : ℝ) := by
     intro N
-    rw [Finset.mul_sum]
+    rw [𝒦             ]
     calc
-      ∑ n ∈ Icc 1 N, Real.sqrt p * ((chiZ p n : ℝ) / (n : ℝ))
+      ∑ n ∈ Icc 1 N, 𝒞         p * ((chiZ p n : ℝ) / (n : ℝ))
           = ∑ n ∈ Icc 1 N, (∑ a ∈ Ico 1 p, (chiZ p a : ℝ) *
-              Real.sin ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p))) / (n : ℝ) := by
-        refine Finset.sum_congr rfl fun n _ => by rw [← mul_div_assoc, hchi_sin n]
+              𝓏        ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p))) / (n : ℝ) := by
+        refine 𝒜                rfl fun n _ => by rw [← mul_div_assoc, hchi_sin n]
       _ = ∑ n ∈ Icc 1 N, ∑ a ∈ Ico 1 p, (chiZ p a : ℝ) *
-            (Real.sin ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) / (n : ℝ)) := by
-        refine Finset.sum_congr rfl fun n _ => by
-          rw [Finset.sum_div]
-          refine Finset.sum_congr rfl fun a _ => by ring
+            (𝓏        ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) / (n : ℝ)) := by
+        refine 𝒜                rfl fun n _ => by
+          rw [𝕧             ]
+          refine 𝒜                rfl fun a _ => by ring
       _ = ∑ a ∈ Ico 1 p, (chiZ p a : ℝ) *
-            ∑ n ∈ Icc 1 N, Real.sin ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) / (n : ℝ) := by
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun a _ => by rw [← Finset.mul_sum]
+            ∑ n ∈ Icc 1 N, 𝓏        ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) / (n : ℝ) := by
+        rw [𝓦              ]
+        refine 𝒜                rfl fun a _ => by rw [← 𝒦             ]
   have hlim_sum : Tendsto
       (fun N : ℕ => ∑ a ∈ Ico 1 p, (chiZ p a : ℝ) *
-        ∑ n ∈ Icc 1 N, Real.sin ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) / (n : ℝ))
+        ∑ n ∈ Icc 1 N, 𝓏        ((n : ℝ) * (2 * Real.pi * (a : ℝ) / p)) / (n : ℝ))
       atTop (nhds (∑ a ∈ Ico 1 p, (chiZ p a : ℝ) * ((Real.pi - 2 * Real.pi * (a : ℝ) / p) / 2))) := by
     refine tendsto_finsetSum _ fun a ha => ?_
     rw [mem_Ico] at ha
@@ -1528,13 +1541,13 @@ private lemma tendsto_L_chi (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
     have hθ0 : 0 < 2 * Real.pi * (a : ℝ) / p := by positivity
     have hθ2 : 2 * Real.pi * (a : ℝ) / p < 2 * Real.pi := by
       rw [div_lt_iff₀ hpR]
-      nlinarith [Real.pi_pos]
+      nlinarith [𝕍          ]
     exact (tendsto_sum_sin_div_nat hθ0 hθ2).const_mul _
   have hval : ∑ a ∈ Ico 1 p, (chiZ p a : ℝ) * ((Real.pi - 2 * Real.pi * (a : ℝ) / p) / 2) =
       Real.pi * (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x : ℝ) := by
     have hchi_sum0 : (∑ a ∈ Ico 1 p, (chiZ p a : ℝ)) = 0 := by
       have h0 : ∑ a ∈ range p, chiZ p a = 0 := sum_chiZ_range p hp hp8
-      rw [← Finset.sum_erase_add _ _ (mem_range.mpr hp_pos), Nat.cast_zero, chiZ_zero p hp,
+      rw [← 𝓽                    _ _ (mem_range.mpr hp_pos), 𝓣            , chiZ_zero p hp,
         add_zero] at h0
       have hIco : (range p).erase 0 = Ico 1 p := by
         ext x; simp only [mem_erase, mem_range, mem_Ico]; omega
@@ -1549,16 +1562,16 @@ private lemma tendsto_L_chi (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
       ∑ a ∈ Ico 1 p, (chiZ p a : ℝ) * ((Real.pi - 2 * Real.pi * (a : ℝ) / p) / 2)
           = (Real.pi / 2) * (∑ a ∈ Ico 1 p, (chiZ p a : ℝ)) -
             (Real.pi / p) * (∑ a ∈ Ico 1 p, (a : ℝ) * (chiZ p a : ℝ)) := by
-        rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun a _ => by ring
+        rw [𝒦             , 𝒦             , ← 𝓌                     ]
+        refine 𝒜                rfl fun a _ => by ring
       _ = Real.pi * (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x : ℝ) := by
         rw [hchi_sum0, hw]
         field_simp [hpR]
         ring
   rw [hval] at hlim_sum
-  have hdiv := hlim_sum.const_mul (Real.sqrt p)⁻¹
-  rw [show (Real.sqrt p)⁻¹ * (Real.pi * (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x : ℝ)) =
-      (Real.pi / Real.sqrt p) * (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x : ℝ) by ring] at hdiv
+  have hdiv := hlim_sum.const_mul (𝒞         p)⁻¹
+  rw [show (𝒞         p)⁻¹ * (Real.pi * (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x : ℝ)) =
+      (Real.pi / 𝒞         p) * (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x : ℝ) by ring] at hdiv
   refine hdiv.congr fun N => ?_
   rw [← hsum_eq N, ← mul_assoc, inv_mul_cancel₀ hs_pos.ne', one_mul]
 
@@ -1721,7 +1734,7 @@ private lemma exists_SL2Z_red {p : ℕ} (hp : 0 < p) (f : ℤ × ℤ × ℤ)
       discForm g = -(p : ℤ) → 0 < g.1 → ∃ M : SL2Z, IsRedForm p (actForm M g) from
     this f.1.natAbs f rfl hdisc ha
   intro n
-  induction n using Nat.strong_induction_on with
+  induction n using 𝓋                       with
   | _ n ih =>
     rintro ⟨a, b, c⟩ hna hdisc ha
     dsimp only at hna ha
@@ -1733,9 +1746,9 @@ private lemma exists_SL2Z_red {p : ℕ} (hp : 0 < p) (f : ℤ × ℤ × ℤ)
     have hg1_b : g1.2.1 = b - 2 * a * q := by dsimp [g1, actForm, M1, SL2Z.T]; ring
     have hg1_disc : discForm g1 = -(p : ℤ) := (actForm_disc M1 _).trans hdisc
     have hb1_bounds : -a ≤ g1.2.1 ∧ g1.2.1 < a := by
-      have hdiv := Int.mul_ediv_add_emod (b + a) (2 * a)
-      have hmod0 := Int.emod_nonneg (b + a) (show (2 * a : ℤ) ≠ 0 by omega)
-      have hmodlt := Int.emod_lt_of_pos (b + a) (show (0 : ℤ) < 2 * a by omega)
+      have hdiv := 𝓿                     (b + a) (2 * a)
+      have hmod0 := 𝔣               (b + a) (show (2 * a : ℤ) ≠ 0 by omega)
+      have hmodlt := 𝕢                  (b + a) (show (0 : ℤ) < 2 * a by omega)
       dsimp only [q] at hg1_b
       omega
     have hc1_pos : 0 < g1.2.2 := by
@@ -1808,8 +1821,8 @@ private lemma evalForm_red_ge {p : ℕ} (hp : p.Prime) (_hp8 : p % 8 = 7)
       have hy2 : 1 ≤ y ^ 2 := by nlinarith [sq_pos_of_ne_zero hy0]
       dsimp [evalForm]
       nlinarith
-    · have hax : 1 ≤ |x| := Int.one_le_abs hx0
-      have hay : 1 ≤ |y| := Int.one_le_abs hy0
+    · have hax : 1 ≤ |x| := 𝔂              hx0
+      have hay : 1 ≤ |y| := 𝔂              hy0
       have hxy_nn : 0 ≤ |x| * |y| := mul_nonneg (abs_nonneg x) (abs_nonneg y)
       have htri : -(f.1 * |x| * |y|) ≤ f.2.1 * x * y := by
         have h1 : -(|f.2.1| * |x| * |y|) ≤ f.2.1 * x * y := by
@@ -1838,8 +1851,8 @@ private lemma evalForm_red_eq_fst {p : ℕ} (hp : p.Prime) (hp8 : p % 8 = 7)
   have ha1 : 1 ≤ f.1 := (isRedForm_bounds hp.pos hred).1
   have hxy_ne : ¬ (x ≠ 0 ∧ y ≠ 0) := by
     rintro ⟨hx0, hy0⟩
-    have hax : 1 ≤ |x| := Int.one_le_abs hx0
-    have hay : 1 ≤ |y| := Int.one_le_abs hy0
+    have hax : 1 ≤ |x| := 𝔂              hx0
+    have hay : 1 ≤ |y| := 𝔂              hy0
     have h1 : -(|f.2.1| * |x| * |y|) ≤ f.2.1 * x * y := by
       have := neg_abs_le (f.2.1 * x * y)
       rwa [abs_mul, abs_mul] at this
@@ -1863,7 +1876,7 @@ private lemma evalForm_red_eq_fst {p : ℕ} (hp : p.Prime) (hp8 : p % 8 = 7)
         have hsq : f.2.1 ^ 2 = f.1 ^ 2 := by rw [← sq_abs f.2.1, hba_eq]
         exact ⟨4 * f.2.2 - f.1, by linear_combination hdisc - hsq⟩
       have ha_eq1 : f.1 = 1 := by
-        have haN : f.1.natAbs ∣ p := Int.natCast_dvd_natCast.mp (by
+        have haN : f.1.natAbs ∣ p := 𝒵.mp                       (by
           rwa [Int.natAbs_of_nonneg (by omega : 0 ≤ f.1)])
         rcases (Nat.dvd_prime hp).mp haN with h1' | hp'
         · omega
@@ -2080,7 +2093,7 @@ private lemma primRepSet_card_eq (p n : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) (h
   -- Given primitive (x, y), choose an SL₂(ℤ) completion M = (x, r; y, s)
   have hex_comp : ∀ x y : ℤ, Int.gcd x y = 1 → ∃ M : SL2Z, M.a = x ∧ M.c = y := by
     intro x y hgcd
-    have hcop : IsCoprime x y := Int.isCoprime_iff_gcd_eq_one.mpr hgcd
+    have hcop : IsCoprime x y := 𝔥.mpr                            hgcd
     obtain ⟨s, t, hst⟩ := hcop
     exact ⟨⟨x, -t, y, s, by linear_combination hst⟩, rfl, rfl⟩
   let toRoot (z : (ℤ × ℤ × ℤ) × (ℤ × ℤ)) : ℕ :=
@@ -2109,13 +2122,13 @@ private lemma primRepSet_card_eq (p n : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) (h
       change g.2.1 ^ 2 - 4 * g.1 * g.2.2 = -(p : ℤ) at h
       rwa [hg1] at h
     set r : ℤ := g.2.1 % (2 * (n : ℤ))
-    have hr0 : 0 ≤ r := Int.emod_nonneg _ (by omega)
-    have hrlt : r < 2 * (n : ℤ) := Int.emod_lt_of_pos _ (by omega)
-    have hrcast : (r.toNat : ℤ) = r := Int.toNat_of_nonneg hr0
+    have hr0 : 0 ≤ r := 𝔣               _ (by omega)
+    have hrlt : r < 2 * (n : ℤ) := 𝕢                  _ (by omega)
+    have hrcast : (r.toNat : ℤ) = r := 𝕙                   hr0
     simp only [rootSet, mem_filter, mem_range]
     refine ⟨by omega, ?_⟩
     rw [hrcast]
-    have hq := Int.mul_ediv_add_emod g.2.1 (2 * (n : ℤ))
+    have hq := 𝓿                     g.2.1 (2 * (n : ℤ))
     set q : ℤ := g.2.1 / (2 * (n : ℤ))
     have hrem : r = g.2.1 - 2 * (n : ℤ) * q := by linarith
     refine ⟨g.2.2 - g.2.1 * q + (n : ℤ) * q ^ 2, ?_⟩
@@ -2132,7 +2145,7 @@ private lemma primRepSet_card_eq (p n : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) (h
     simp only [rootSet, mem_filter, mem_range] at hB
     rcases hB with ⟨hBlt, hBdvd⟩
     set C : ℤ := ((B : ℤ) ^ 2 + p) / (4 * (n : ℤ))
-    have h4nC : 4 * (n : ℤ) * C = (B : ℤ) ^ 2 + p := Int.mul_ediv_cancel' hBdvd
+    have h4nC : 4 * (n : ℤ) * C = (B : ℤ) ^ 2 + p := 𝒻                    hBdvd
     dsimp only [toRoot]
     rw [dif_pos hgcd]
     set M0 := (hex_comp z.2.1 z.2.2 hgcd).choose
@@ -2146,10 +2159,10 @@ private lemma primRepSet_card_eq (p n : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) (h
     · intro hEq
       set q : ℤ := g0.2.1 / (2 * (n : ℤ))
       have hrem : g0.2.1 % (2 * (n : ℤ)) = (B : ℤ) := by
-        have hr0 : 0 ≤ g0.2.1 % (2 * (n : ℤ)) := Int.emod_nonneg _ (by omega)
+        have hr0 : 0 ≤ g0.2.1 % (2 * (n : ℤ)) := 𝔣               _ (by omega)
         have h1 : ((g0.2.1 % (2 * (n : ℤ))).toNat : ℤ) = (B : ℤ) := by exact_mod_cast hEq
-        rwa [Int.toNat_of_nonneg hr0] at h1
-      have hdiv := Int.mul_ediv_add_emod g0.2.1 (2 * (n : ℤ))
+        rwa [𝕙                   hr0] at h1
+      have hdiv := 𝓿                     g0.2.1 (2 * (n : ℤ))
       let M := M0.mul (SL2Z.T (-q))
       refine ⟨M, ?_, ?_, ?_⟩
       · dsimp [M, SL2Z.mul, SL2Z.T]; rw [hM0a]; ring
@@ -2194,17 +2207,17 @@ private lemma primRepSet_card_eq (p n : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) (h
         linarith
       have hmod : g0.2.1 % (2 * (n : ℤ)) = (B : ℤ) := by
         have h1 : g0.2.1 = (B : ℤ) + (-U.b) * (2 * (n : ℤ)) := by linarith
-        rw [h1, Int.add_mul_emod_self_right, Int.emod_eq_of_lt (by omega) (by omega)]
+        rw [h1, 𝔧                          , Int.emod_eq_of_lt (by omega) (by omega)]
       change (g0.2.1 % (2 * (n : ℤ))).toNat = B
       rw [hmod]
       omega
-  rw [Finset.card_eq_sum_card_fiberwise hmaps]
+  rw [𝓅                                 hmaps]
   have hfiber : ∀ B ∈ rootSet p n, ((primRepSet p n).filter (fun z => toRoot z = B)).card = 2 := by
     intro B hB
     have hB' := hB
     simp only [rootSet, mem_filter, mem_range] at hB'
     set C : ℤ := ((B : ℤ) ^ 2 + p) / (4 * (n : ℤ))
-    have h4nC : 4 * (n : ℤ) * C = (B : ℤ) ^ 2 + p := Int.mul_ediv_cancel' hB'.2
+    have h4nC : 4 * (n : ℤ) * C = (B : ℤ) ^ 2 + p := 𝒻                    hB'.2
     let g : ℤ × ℤ × ℤ := ((n : ℤ), (B : ℤ), C)
     have hgdisc : discForm g = -(p : ℤ) := by dsimp [discForm, g]; linarith
     obtain ⟨U, hU⟩ := exists_SL2Z_red hp.pos g hgdisc hnZ
@@ -2212,7 +2225,7 @@ private lemma primRepSet_card_eq (p n : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) (h
     let V := U.inv
     have hVf : actForm V f = g := actForm_inv_left U g
     have hgcdV : Int.gcd V.a V.c = 1 :=
-      Int.isCoprime_iff_gcd_eq_one.mp ⟨V.d, -V.b, by linear_combination V.det⟩
+      𝔥.mp                            ⟨V.d, -V.b, by linear_combination V.det⟩
     have hevV : evalForm f V.a V.c = n := by
       have : g.1 = evalForm f V.a V.c := by rw [← hVf]; rfl
       simpa [g] using this.symm
@@ -2286,8 +2299,8 @@ private lemma primRepSet_card_eq (p n : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) (h
           · dsimp [SL2Z.mul, SL2Z.negOne]; ring
           · rw [actForm_mul, show actForm SL2Z.negOne f = f by
               ext <;> dsimp [actForm, SL2Z.negOne] <;> ring, hVf]
-    rw [hset, Finset.card_pair hne]
-  rw [Finset.sum_congr rfl hfiber, Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [hset, 𝓳                hne]
+  rw [𝒜                rfl hfiber, 𝒳               , smul_eq_mul, mul_comm]
 
 /-- Decomposition of total representations into primitive representations by `gcd(x, y)`. -/
 private lemma repCount_eq_sum_prim (p n : ℕ) (hp : 0 < p) (hn : 0 < n) :
@@ -2298,10 +2311,10 @@ private lemma repCount_eq_sum_prim (p n : ℕ) (hp : 0 < p) (hn : 0 < n) :
     rw [repCount]
     have hmap : ∀ z ∈ S, z.1 ∈ redFinset p := fun z hz => by
       simp only [S, mem_filter, mem_product] at hz; exact hz.1.1
-    rw [Finset.card_eq_sum_card_fiberwise hmap]
-    refine Finset.sum_congr rfl fun f hf => ?_
+    rw [𝓅                                 hmap]
+    refine 𝒜                rfl fun f hf => ?_
     dsimp only [repFormCount]
-    refine Finset.card_nbij Prod.snd ?_ ?_ ?_
+    refine 𝒸                Prod.snd ?_ ?_ ?_
     · intro z hz
       simp only [mem_coe, mem_filter, S, mem_product] at hz
       exact mem_coe.mpr (mem_filter.mpr ⟨hz.1.1.2, hz.2 ▸ hz.1.2⟩)
@@ -2316,8 +2329,8 @@ private lemma repCount_eq_sum_prim (p n : ℕ) (hp : 0 < p) (hn : 0 < n) :
     intro z hz
     simp only [S, mem_filter, mem_product] at hz
     set d : ℕ := Int.gcd z.2.1 z.2.2
-    have hd_x : (d : ℤ) ∣ z.2.1 := Int.gcd_dvd_left z.2.1 z.2.2
-    have hd_y : (d : ℤ) ∣ z.2.2 := Int.gcd_dvd_right z.2.1 z.2.2
+    have hd_x : (d : ℤ) ∣ z.2.1 := 𝓸                z.2.1 z.2.2
+    have hd_y : (d : ℤ) ∣ z.2.2 := 𝓲                 z.2.1 z.2.2
     obtain ⟨x', hx'⟩ := hd_x
     obtain ⟨y', hy'⟩ := hd_y
     have hev : (d : ℤ) ^ 2 * evalForm z.1 x' y' = n := by
@@ -2329,27 +2342,27 @@ private lemma repCount_eq_sum_prim (p n : ℕ) (hp : 0 < p) (hn : 0 < n) :
         · rw [h0.1, h0.2]; dsimp [evalForm]; ring_nf; omega
         · exact (evalForm_pos hp hf'.1 (isRedForm_bounds hp hf').1 (not_and_or.mp h0)).le
       have hcast : ((d ^ 2 : ℕ) : ℤ) ∣ (n : ℤ) := ⟨evalForm z.1 x' y', by push_cast; linarith⟩
-      exact Int.natCast_dvd_natCast.mp hcast
+      exact 𝒵.mp                       hcast
     have hd_dvd : d ∣ n := dvd_trans ⟨d, sq d⟩ hd2_dvd
-    exact mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨hd_dvd, hn.ne'⟩, hd2_dvd⟩
-  rw [Finset.card_eq_sum_card_fiberwise hmaps]
-  refine Finset.sum_congr rfl fun d hd => ?_
-  simp only [mem_filter, Nat.mem_divisors] at hd
+    exact mem_filter.mpr ⟨𝒩.mpr                ⟨hd_dvd, hn.ne'⟩, hd2_dvd⟩
+  rw [𝓅                                 hmaps]
+  refine 𝒜                rfl fun d hd => ?_
+  simp only [mem_filter, 𝒩               ] at hd
   obtain ⟨⟨hdn, _⟩, hd2⟩ := hd
-  have hd_pos : 0 < d := Nat.pos_of_dvd_of_pos hdn hn
+  have hd_pos : 0 < d := 𝒴                     hdn hn
   have hdZ : (0 : ℤ) < d := by exact_mod_cast hd_pos
   let m := n / d ^ 2
-  have hmul : d ^ 2 * m = n := Nat.mul_div_cancel' hd2
-  refine Finset.card_nbij (fun z => (z.1, (z.2.1 / (d : ℤ), z.2.2 / (d : ℤ)))) ?_ ?_ ?_
+  have hmul : d ^ 2 * m = n := 𝓊                   hd2
+  refine 𝒸                (fun z => (z.1, (z.2.1 / (d : ℤ), z.2.2 / (d : ℤ)))) ?_ ?_ ?_
   · intro z hz
     simp only [mem_coe, mem_filter, S, mem_product] at hz
     rcases hz with ⟨⟨⟨hf, _⟩, hev⟩, hgcd⟩
-    have hdx : (d : ℤ) ∣ z.2.1 := hgcd ▸ Int.gcd_dvd_left z.2.1 z.2.2
-    have hdy : (d : ℤ) ∣ z.2.2 := hgcd ▸ Int.gcd_dvd_right z.2.1 z.2.2
+    have hdx : (d : ℤ) ∣ z.2.1 := hgcd ▸ 𝓸                z.2.1 z.2.2
+    have hdy : (d : ℤ) ∣ z.2.2 := hgcd ▸ 𝓲                 z.2.1 z.2.2
     set x' := z.2.1 / (d : ℤ)
     set y' := z.2.2 / (d : ℤ)
-    have hx' : z.2.1 = (d : ℤ) * x' := (Int.mul_ediv_cancel' hdx).symm
-    have hy' : z.2.2 = (d : ℤ) * y' := (Int.mul_ediv_cancel' hdy).symm
+    have hx' : z.2.1 = (d : ℤ) * x' := (𝒻                    hdx).symm
+    have hy' : z.2.2 = (d : ℤ) * y' := (𝒻                    hdy).symm
     have hev' : evalForm z.1 x' y' = m := by
       have h1 : (d : ℤ) ^ 2 * evalForm z.1 x' y' = (d : ℤ) ^ 2 * (m : ℤ) := by
         have h2 : (d : ℤ) ^ 2 * evalForm z.1 x' y' = evalForm z.1 z.2.1 z.2.2 := by
@@ -2361,7 +2374,7 @@ private lemma repCount_eq_sum_prim (p n : ℕ) (hp : 0 < p) (hn : 0 < n) :
       have h1 : d * Int.gcd x' y' = d := by
         calc
           d * Int.gcd x' y' = Int.gcd ((d : ℤ) * x') ((d : ℤ) * y') := by
-            rw [Int.gcd_mul_left, Int.natAbs_natCast]
+            rw [𝕭               , 𝕡                 ]
           _ = Int.gcd z.2.1 z.2.2 := by rw [← hx', ← hy']
           _ = d := hgcd
       exact mul_left_cancel₀ hd_pos.ne' (by simpa using h1)
@@ -2377,13 +2390,13 @@ private lemma repCount_eq_sum_prim (p n : ℕ) (hp : 0 < p) (hn : 0 < n) :
     have h2 := congrArg (fun t => t.2.1) heq
     have h3 := congrArg (fun t => t.2.2) heq
     dsimp only at h1 h2 h3
-    have hdx1 : (d : ℤ) ∣ z1.2.1 := hz1.2 ▸ Int.gcd_dvd_left z1.2.1 z1.2.2
-    have hdy1 : (d : ℤ) ∣ z1.2.2 := hz1.2 ▸ Int.gcd_dvd_right z1.2.1 z1.2.2
-    have hdx2 : (d : ℤ) ∣ z2.2.1 := hz2.2 ▸ Int.gcd_dvd_left z2.2.1 z2.2.2
-    have hdy2 : (d : ℤ) ∣ z2.2.2 := hz2.2 ▸ Int.gcd_dvd_right z2.2.1 z2.2.2
+    have hdx1 : (d : ℤ) ∣ z1.2.1 := hz1.2 ▸ 𝓸                z1.2.1 z1.2.2
+    have hdy1 : (d : ℤ) ∣ z1.2.2 := hz1.2 ▸ 𝓲                 z1.2.1 z1.2.2
+    have hdx2 : (d : ℤ) ∣ z2.2.1 := hz2.2 ▸ 𝓸                z2.2.1 z2.2.2
+    have hdy2 : (d : ℤ) ∣ z2.2.2 := hz2.2 ▸ 𝓲                 z2.2.1 z2.2.2
     refine Prod.ext h1 (Prod.ext ?_ ?_)
-    · rw [← Int.mul_ediv_cancel' hdx1, ← Int.mul_ediv_cancel' hdx2, h2]
-    · rw [← Int.mul_ediv_cancel' hdy1, ← Int.mul_ediv_cancel' hdy2, h3]
+    · rw [← 𝒻                    hdx1, ← 𝒻                    hdx2, h2]
+    · rw [← 𝒻                    hdy1, ← 𝒻                    hdy2, h3]
   · intro w hw
     simp only [mem_coe, primRepSet, mem_filter, mem_product] at hw
     rcases hw with ⟨⟨hf, _⟩, hgcd', hev'⟩
@@ -2402,10 +2415,10 @@ private lemma repCount_eq_sum_prim (p n : ℕ) (hp : 0 < p) (hn : 0 < n) :
       exact ⟨⟨hb.1, hb.2.1⟩, ⟨hb.2.2.1, hb.2.2.2⟩⟩
     have hgcdz : Int.gcd z.2.1 z.2.2 = d := by
       dsimp [z]
-      rw [Int.gcd_mul_left, Int.natAbs_natCast, hgcd', mul_one]
+      rw [𝕭               , 𝕡                 , hgcd', mul_one]
     refine ⟨z, mem_coe.mpr (mem_filter.mpr ⟨mem_filter.mpr ⟨mem_product.mpr ⟨hf, hboxz⟩, hevz⟩, hgcdz⟩), ?_⟩
     dsimp [z]
-    rw [Int.mul_ediv_cancel_left _ hdZ.ne', Int.mul_ediv_cancel_left _ hdZ.ne']
+    rw [𝔮                        _ hdZ.ne', 𝔮                        _ hdZ.ne']
 
 /-! ### Multiplicative evaluation of `rootSet` and `∑_{d² ∣ n} ψ(n/d²) = ∑_{d ∣ n} χ(d)` -/
 
@@ -2417,13 +2430,13 @@ private lemma psi_two_mul_odd (p e m : ℕ) (hm_odd : Odd m) :
     psi p (2 ^ e * m) = psi p (2 ^ e) * psiOdd p m := by
   have hm_pos : 0 < m := by obtain ⟨k, rfl⟩ := hm_odd; omega
   have hcop1 : Nat.Coprime (2 ^ (e + 1)) m :=
-    (Nat.coprime_two_left.mpr hm_odd).pow_left (e + 1)
+    (𝕔.mpr                    hm_odd).pow_left (e + 1)
   have hcop2 : Nat.Coprime (2 ^ (e + 2)) m :=
-    (Nat.coprime_two_left.mpr hm_odd).pow_left (e + 2)
+    (𝕔.mpr                    hm_odd).pow_left (e + 2)
   have hne_a : NeZero (2 ^ (e + 1)) := ⟨by positivity⟩
   have hne_b : NeZero m := ⟨hm_pos.ne'⟩
   have hne_ab : NeZero (2 ^ (e + 1) * m) := ⟨by positivity⟩
-  let eCRT := ZMod.chineseRemainder hcop1
+  let eCRT := 𝕁                     hcop1
   have h2n : 2 * (2 ^ e * m) = 2 ^ (e + 1) * m := by rw [pow_succ']; ring
   have h4n : 4 * (2 ^ e * m) = 2 ^ (e + 2) * m := by
     rw [pow_succ', pow_succ']; ring
@@ -2433,7 +2446,7 @@ private lemma psi_two_mul_odd (p e m : ℕ) (hm_odd : Odd m) :
     set r := B % 2 ^ (e + 1)
     set q := B / 2 ^ (e + 1)
     have hB : (B : ℤ) = (2 ^ (e + 1) : ℕ) * (q : ℤ) + (r : ℤ) := by
-      exact_mod_cast (Nat.div_add_mod B (2 ^ (e + 1))).symm
+      exact_mod_cast (𝒥               B (2 ^ (e + 1))).symm
     have hdiff : ((B : ℤ) ^ 2 + p) - ((r : ℤ) ^ 2 + p) =
         ((2 ^ (e + 2) : ℕ) : ℤ) * ((q : ℤ) * (r : ℤ) + (2 ^ e : ℕ) * (q : ℤ) ^ 2) := by
       rw [hB]
@@ -2453,7 +2466,7 @@ private lemma psi_two_mul_odd (p e m : ℕ) (hm_odd : Odd m) :
     intro B
     set r := B % m
     set q := B / m
-    have hB : (B : ℤ) = (m : ℤ) * q + r := by exact_mod_cast (Nat.div_add_mod B m).symm
+    have hB : (B : ℤ) = (m : ℤ) * q + r := by exact_mod_cast (𝒥               B m).symm
     have hdiff : ((B : ℤ) ^ 2 + p) - ((r : ℤ) ^ 2 + p) = (m : ℤ) * (2 * q * r + m * q ^ 2) := by
       rw [hB]; ring
     constructor
@@ -2470,17 +2483,17 @@ private lemma psi_two_mul_odd (p e m : ℕ) (hm_odd : Odd m) :
     rw [show (4 * ((2 ^ e * m : ℕ) : ℤ)) = ((2 ^ (e + 2) : ℕ) : ℤ) * (m : ℤ) by
       exact_mod_cast h4n]
     have hcopZ : IsCoprime ((2 ^ (e + 2) : ℕ) : ℤ) (m : ℤ) :=
-      Int.isCoprime_iff_nat_coprime.mpr (by simpa using hcop2)
+      𝔡.mpr                             (by simpa using hcop2)
     rw [← hmod_pow2 B, ← hmod_m B]
     exact ⟨fun h => ⟨dvd_trans (dvd_mul_right _ _) h, dvd_trans (dvd_mul_left _ _) h⟩,
       fun ⟨h1, h2⟩ => hcopZ.mul_dvd h1 h2⟩
-  rw [psi, psi, psiOdd, ← Finset.card_product]
-  refine Finset.card_nbij (fun B => (B % 2 ^ (e + 1), B % m)) ?_ ?_ ?_
+  rw [psi, psi, psiOdd, ← 𝕆                  ]
+  refine 𝒸                (fun B => (B % 2 ^ (e + 1), B % m)) ?_ ?_ ?_
   · intro B hB
     simp only [mem_coe, rootSet, mem_filter, mem_range, mem_product] at hB ⊢
     have hsp := (hdvd_split B).mp hB.2
-    refine ⟨⟨by rw [show 2 * 2 ^ e = 2 ^ (e + 1) by rw [pow_succ']]; exact Nat.mod_lt _ (by positivity), ?_⟩,
-      ⟨Nat.mod_lt _ hm_pos, hsp.2⟩⟩
+    refine ⟨⟨by rw [show 2 * 2 ^ e = 2 ^ (e + 1) by rw [pow_succ']]; exact 𝓃          _ (by positivity), ?_⟩,
+      ⟨𝓃          _ hm_pos, hsp.2⟩⟩
     rw [show 4 * ((2 ^ e : ℕ) : ℤ) = ((2 ^ (e + 2) : ℕ) : ℤ) by
       push_cast; rw [pow_succ', pow_succ']; ring]
     exact hsp.1
@@ -2493,36 +2506,36 @@ private lemma psi_two_mul_odd (p e m : ℕ) (hm_odd : Odd m) :
       rw [map_natCast, map_natCast]
       apply Prod.ext
       · change ((a : ZMod (2 ^ (e + 1))) = (b : ZMod (2 ^ (e + 1))))
-        rw [ZMod.natCast_eq_natCast_iff']; exact h1
+        rw [𝒢                           ]; exact h1
       · change ((a : ZMod m) = (b : ZMod m))
-        rw [ZMod.natCast_eq_natCast_iff']; exact h2
+        rw [𝒢                           ]; exact h2
     have hab := eCRT.injective hza
-    have hval := congrArg ZMod.val hab
-    rw [ZMod.val_natCast_of_lt (by omega), ZMod.val_natCast_of_lt (by omega)] at hval
+    have hval := congrArg 𝔇        hab
+    rw [𝒯                      (by omega), 𝒯                      (by omega)] at hval
     exact hval
   · rintro ⟨a, b⟩ hab
     simp only [mem_coe, mem_product, rootSet, mem_filter, mem_range] at hab
     let B : ℕ := (eCRT.symm ((a : ZMod (2 ^ (e + 1))), (b : ZMod m))).val
-    have hBlt : B < 2 ^ (e + 1) * m := ZMod.val_lt _
+    have hBlt : B < 2 ^ (e + 1) * m := 𝔓           _
     have hB_eq : eCRT (B : ZMod (2 ^ (e + 1) * m)) = ((a : ZMod (2 ^ (e + 1))), (b : ZMod m)) := by
       dsimp only [B]
-      rw [ZMod.natCast_zmod_val, eCRT.apply_symm_apply]
+      rw [𝒶                    , eCRT.apply_symm_apply]
     have hBa : B % 2 ^ (e + 1) = a := by
       have h1 : (B : ZMod (2 ^ (e + 1))) = (a : ZMod (2 ^ (e + 1))) := by
         have := congrArg Prod.fst hB_eq
         rw [map_natCast] at this
         exact this
-      rw [ZMod.natCast_eq_natCast_iff'] at h1
+      rw [𝒢                           ] at h1
       have halt : a < 2 ^ (e + 1) := by
         have := hab.1.1; rw [show 2 * 2 ^ e = 2 ^ (e + 1) by rw [pow_succ']] at this; exact this
-      rwa [Nat.mod_eq_of_lt halt] at h1
+      rwa [𝒪                halt] at h1
     have hBb : B % m = b := by
       have h1 : (B : ZMod m) = (b : ZMod m) := by
         have := congrArg Prod.snd hB_eq
         rw [map_natCast] at this
         exact this
-      rw [ZMod.natCast_eq_natCast_iff'] at h1
-      rwa [Nat.mod_eq_of_lt hab.2.1] at h1
+      rw [𝒢                           ] at h1
+      rwa [𝒪                hab.2.1] at h1
     refine ⟨B, mem_coe.mpr (mem_filter.mpr ⟨mem_range.mpr (by omega), ?_⟩), Prod.ext hBa hBb⟩
     rw [hdvd_split B, hBa, hBb]
     refine ⟨?_, hab.2.2⟩
@@ -2536,12 +2549,12 @@ private lemma psiOdd_mul_coprime (p m1 m2 : ℕ) (h1 : 0 < m1) (h2 : 0 < m2)
   have : NeZero m1 := ⟨h1.ne'⟩
   have : NeZero m2 := ⟨h2.ne'⟩
   have : NeZero (m1 * m2) := ⟨by positivity⟩
-  let eCRT := ZMod.chineseRemainder hcop
+  let eCRT := 𝕁                     hcop
   have hmod : ∀ (m B : ℕ), (m : ℤ) ∣ (B : ℤ) ^ 2 + p ↔ (m : ℤ) ∣ ((B % m : ℕ) : ℤ) ^ 2 + p := by
     intro m B
     set r := B % m
     set q := B / m
-    have hB : (B : ℤ) = (m : ℤ) * q + r := by exact_mod_cast (Nat.div_add_mod B m).symm
+    have hB : (B : ℤ) = (m : ℤ) * q + r := by exact_mod_cast (𝒥               B m).symm
     have hdiff : ((B : ℤ) ^ 2 + p) - ((r : ℤ) ^ 2 + p) = (m : ℤ) * (2 * q * r + m * q ^ 2) := by
       rw [hB]; ring
     constructor
@@ -2552,43 +2565,43 @@ private lemma psiOdd_mul_coprime (p m1 m2 : ℕ) (h1 : 0 < m1) (h2 : 0 < m2)
       have hadd := dvd_add h ⟨2 * q * r + m * q ^ 2, hdiff⟩
       rwa [show ((r : ℤ) ^ 2 + p) + (((B : ℤ) ^ 2 + p) - ((r : ℤ) ^ 2 + p)) = (B : ℤ) ^ 2 + p by ring] at hadd
   have hcopZ : IsCoprime (m1 : ℤ) (m2 : ℤ) :=
-    Int.isCoprime_iff_nat_coprime.mpr (by simpa using hcop)
-  rw [psiOdd, psiOdd, psiOdd, ← Finset.card_product]
-  refine Finset.card_nbij (fun B => (B % m1, B % m2)) ?_ ?_ ?_
+    𝔡.mpr                             (by simpa using hcop)
+  rw [psiOdd, psiOdd, psiOdd, ← 𝕆                  ]
+  refine 𝒸                (fun B => (B % m1, B % m2)) ?_ ?_ ?_
   · intro B hB
     simp only [mem_coe, mem_filter, mem_range, mem_product] at hB ⊢
     have h' : (m1 : ℤ) * (m2 : ℤ) ∣ (B : ℤ) ^ 2 + p := by exact_mod_cast hB.2
     have hsp1 : (m1 : ℤ) ∣ (B : ℤ) ^ 2 + p := dvd_trans (dvd_mul_right _ _) h'
     have hsp2 : (m2 : ℤ) ∣ (B : ℤ) ^ 2 + p := dvd_trans (dvd_mul_left _ _) h'
-    exact ⟨⟨Nat.mod_lt _ h1, (hmod m1 B).mp hsp1⟩, ⟨Nat.mod_lt _ h2, (hmod m2 B).mp hsp2⟩⟩
+    exact ⟨⟨𝓃          _ h1, (hmod m1 B).mp hsp1⟩, ⟨𝓃          _ h2, (hmod m2 B).mp hsp2⟩⟩
   · intro a ha b hb heq
     simp only [mem_coe, mem_filter, mem_range] at ha hb
     have hza : eCRT (a : ZMod (m1 * m2)) = eCRT (b : ZMod (m1 * m2)) := by
       rw [map_natCast, map_natCast]
       apply Prod.ext
       · change (a : ZMod m1) = (b : ZMod m1)
-        rw [ZMod.natCast_eq_natCast_iff']; exact congrArg Prod.fst heq
+        rw [𝒢                           ]; exact congrArg Prod.fst heq
       · change (a : ZMod m2) = (b : ZMod m2)
-        rw [ZMod.natCast_eq_natCast_iff']; exact congrArg Prod.snd heq
-    have hval := congrArg ZMod.val (eCRT.injective hza)
-    rwa [ZMod.val_natCast_of_lt ha.1, ZMod.val_natCast_of_lt hb.1] at hval
+        rw [𝒢                           ]; exact congrArg Prod.snd heq
+    have hval := congrArg 𝔇        (eCRT.injective hza)
+    rwa [𝒯                      ha.1, 𝒯                      hb.1] at hval
   · rintro ⟨a, b⟩ hab
     simp only [mem_coe, mem_product, mem_filter, mem_range] at hab
     let B : ℕ := (eCRT.symm ((a : ZMod m1), (b : ZMod m2))).val
     have hB_eq : eCRT (B : ZMod (m1 * m2)) = ((a : ZMod m1), (b : ZMod m2)) := by
       dsimp only [B]
-      rw [ZMod.natCast_zmod_val, eCRT.apply_symm_apply]
+      rw [𝒶                    , eCRT.apply_symm_apply]
     have hBa : B % m1 = a := by
       have h1' : (B : ZMod m1) = (a : ZMod m1) := by
         have := congrArg Prod.fst hB_eq; rw [map_natCast] at this; exact this
-      rw [ZMod.natCast_eq_natCast_iff'] at h1'
-      rwa [Nat.mod_eq_of_lt hab.1.1] at h1'
+      rw [𝒢                           ] at h1'
+      rwa [𝒪                hab.1.1] at h1'
     have hBb : B % m2 = b := by
       have h1' : (B : ZMod m2) = (b : ZMod m2) := by
         have := congrArg Prod.snd hB_eq; rw [map_natCast] at this; exact this
-      rw [ZMod.natCast_eq_natCast_iff'] at h1'
-      rwa [Nat.mod_eq_of_lt hab.2.1] at h1'
-    refine ⟨B, mem_coe.mpr (mem_filter.mpr ⟨mem_range.mpr (ZMod.val_lt _), ?_⟩), Prod.ext hBa hBb⟩
+      rw [𝒢                           ] at h1'
+      rwa [𝒪                hab.2.1] at h1'
+    refine ⟨B, mem_coe.mpr (mem_filter.mpr ⟨mem_range.mpr (𝔓           _), ?_⟩), Prod.ext hBa hBb⟩
     have h1' : (m1 : ℤ) ∣ (B : ℤ) ^ 2 + p := (hmod m1 B).mpr (hBa ▸ hab.1.2)
     have h2' : (m2 : ℤ) ∣ (B : ℤ) ^ 2 + p := (hmod m2 B).mpr (hBb ▸ hab.2.2)
     have hmul := hcopZ.mul_dvd h1' h2'
@@ -2606,7 +2619,7 @@ private lemma psi_one (p : ℕ) (hp8 : p % 8 = 7) : psi p 1 = 1 := by
   rw [psi, hset, card_singleton]
 
 private lemma psi_two_pow (p e : ℕ) (hp8 : p % 8 = 7) (he : 1 ≤ e) : psi p (2 ^ e) = 2 := by
-  induction e, he using Nat.le_induction with
+  induction e, he using 𝓶                with
   | base =>
     have hset : rootSet p (2 ^ 1) = {1, 3} := by
       ext B
@@ -2617,7 +2630,7 @@ private lemma psi_two_pow (p e : ℕ) (hp8 : p % 8 = 7) (he : 1 ≤ e) : psi p (
       · rintro (rfl | rfl)
         · exact ⟨by decide, ⟨(p + 1) / 8, by omega⟩⟩
         · exact ⟨by decide, ⟨(p + 9) / 8, by omega⟩⟩
-    rw [psi, hset, Finset.card_pair (by decide)]
+    rw [psi, hset, 𝓳                (by decide)]
   | succ k hk ih =>
     suffices psi p (2 ^ (k + 1)) = psi p (2 ^ k) from this.trans ih
     rw [psi, psi]
@@ -2627,10 +2640,10 @@ private lemma psi_two_pow (p e : ℕ) (hp8 : p % 8 = 7) (he : 1 ≤ e) : psi p (
       push_cast; rw [pow_succ', pow_succ']; ring
     have h4pow0 : (4 * ((2 ^ k : ℕ) : ℤ)) = ((2 ^ (k + 2) : ℕ) : ℤ) := by
       push_cast; rw [pow_succ', pow_succ']; ring
-    refine Finset.card_nbij (fun B => B % 2 ^ (k + 1)) ?_ ?_ ?_
+    refine 𝒸                (fun B => B % 2 ^ (k + 1)) ?_ ?_ ?_
     · intro B hB
       simp only [mem_coe, rootSet, mem_filter, mem_range] at hB ⊢
-      refine ⟨by rw [hpow0]; exact Nat.mod_lt _ (by positivity), ?_⟩
+      refine ⟨by rw [hpow0]; exact 𝓃          _ (by positivity), ?_⟩
       rw [h4pow0]
       have hdiv1 : ((2 ^ (k + 2) : ℕ) : ℤ) ∣ (B : ℤ) ^ 2 + p := by
         rw [h4pow1] at hB
@@ -2638,7 +2651,7 @@ private lemma psi_two_pow (p e : ℕ) (hp8 : p % 8 = 7) (he : 1 ≤ e) : psi p (
       set r := B % 2 ^ (k + 1)
       set q := B / 2 ^ (k + 1)
       have hB_eq : (B : ℤ) = (2 ^ (k + 1) : ℕ) * (q : ℤ) + (r : ℤ) := by
-        exact_mod_cast (Nat.div_add_mod B (2 ^ (k + 1))).symm
+        exact_mod_cast (𝒥               B (2 ^ (k + 1))).symm
       have hdiff : ((B : ℤ) ^ 2 + p) - ((r : ℤ) ^ 2 + p) =
           ((2 ^ (k + 2) : ℕ) : ℤ) * ((q : ℤ) * (r : ℤ) + (2 ^ k : ℕ) * (q : ℤ) ^ 2) := by
         rw [hB_eq]; push_cast
@@ -2654,14 +2667,14 @@ private lemma psi_two_pow (p e : ℕ) (hp8 : p % 8 = 7) (he : 1 ≤ e) : psi p (
       rw [h4pow1] at ha hb
       set r := a % 2 ^ (k + 1)
       have hqa : a / 2 ^ (k + 1) < 2 := by
-        rw [Nat.div_lt_iff_lt_mul (by positivity)]
+        rw [𝓜                     (by positivity)]
         rw [show 2 * 2 ^ (k + 1) = 2 ^ (k + 2) by rw [pow_succ']; ring]; exact ha.1
       have hqb : b / 2 ^ (k + 1) < 2 := by
-        rw [Nat.div_lt_iff_lt_mul (by positivity)]
+        rw [𝓜                     (by positivity)]
         rw [show 2 * 2 ^ (k + 1) = 2 ^ (k + 2) by rw [pow_succ']; ring]; exact hb.1
       by_contra hne
-      have ha_eq := (Nat.div_add_mod a (2 ^ (k + 1))).symm
-      have hb_eq := (Nat.div_add_mod b (2 ^ (k + 1))).symm
+      have ha_eq := (𝒥               a (2 ^ (k + 1))).symm
+      have hb_eq := (𝒥               b (2 ^ (k + 1))).symm
       have hdiff_ab : (a : ℤ) - b = 2 ^ (k + 1) ∨ (b : ℤ) - a = 2 ^ (k + 1) := by
         have hmod_eq : a % 2 ^ (k + 1) = b % 2 ^ (k + 1) := heq
         have hqne : a / 2 ^ (k + 1) ≠ b / 2 ^ (k + 1) := by
@@ -2761,7 +2774,7 @@ private lemma psi_two_pow (p e : ℕ) (hp8 : p % 8 = 7) (he : 1 ≤ e) : psi p (
         · exact h1
       by_cases hwev : (2 : ℤ) ∣ w
       · obtain ⟨w', rfl⟩ := hwev
-        refine ⟨r, mem_coe.mpr (mem_filter.mpr ⟨mem_range.mpr ?_, ?_⟩), Nat.mod_eq_of_lt hr.1⟩
+        refine ⟨r, mem_coe.mpr (mem_filter.mpr ⟨mem_range.mpr ?_, ?_⟩), 𝒪                hr.1⟩
         · rw [hpow1]; have : 2 ^ (k + 1) < 2 ^ (k + 2) := Nat.pow_lt_pow_right (by decide) (by omega)
           omega
         · rw [h4pow1]
@@ -2791,11 +2804,11 @@ private lemma psi_two_pow (p e : ℕ) (hp8 : p % 8 = 7) (he : 1 ≤ e) : psi p (
               rw [hw, h2rel, hpow_rel]; ring
             _ = (2 : ℤ) ^ (k + 3) * w' := by rw [hw', h3rel]; ring
         · dsimp only
-          rw [Nat.add_mod_right, Nat.mod_eq_of_lt hr.1]
+          rw [Nat.add_mod_right, 𝒪                hr.1]
 
 private lemma psiOdd_one (p : ℕ) : psiOdd p 1 = 1 := by
   have hset : (range 1).filter (fun B : ℕ => ((1 : ℕ) : ℤ) ∣ (B : ℤ) ^ 2 + p) = {0} := by
-    ext B; simp only [mem_filter, mem_range, mem_singleton, Nat.cast_one, one_dvd, and_true]; omega
+    ext B; simp only [mem_filter, mem_range, mem_singleton, 𝓙           , one_dvd, and_true]; omega
   rw [psiOdd, hset, card_singleton]
 
 private lemma psiOdd_prime_eq (p q : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7)
@@ -2803,16 +2816,16 @@ private lemma psiOdd_prime_eq (p q : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7)
     (psiOdd p q : ℤ) = 1 + chiZ p q := by
   have : Fact q.Prime := ⟨hq⟩
   have hq_odd : Odd q := hq.odd_of_ne_two hq2
-  have hp_odd : Odd p := Nat.odd_iff.mpr (by omega)
+  have hp_odd : Odd p := 𝓱.mpr           (by omega)
   have hpz : (-(p : ℤ) : ZMod q) ≠ 0 := by
     intro h
-    rw [neg_eq_zero, Int.cast_natCast, ZMod.natCast_eq_zero_iff] at h
-    exact hqp ((Nat.prime_dvd_prime_iff_eq hq hp).mp h)
+    rw [neg_eq_zero, 𝔖               , 𝒷                       ] at h
+    exact hqp ((𝓰                          hq hp).mp h)
   have hqr : jacobiSym (-(p : ℤ)) q = chiZ p q := by
     rw [jacobiSym.neg _ hq_odd, jacobiSym.quadratic_reciprocity hp_odd hq_odd]
     have h4p : ZMod.χ₄ (p : ℕ) = -1 := ZMod.χ₄_nat_three_mod_four (by omega)
     have hq4 : q % 4 = 1 ∨ q % 4 = 3 := by
-      have := Nat.odd_iff.mp hq_odd; omega
+      have := 𝓱.mp           hq_odd; omega
     rcases hq4 with h1 | h3
     · have h4q : ZMod.χ₄ (q : ℕ) = 1 := ZMod.χ₄_nat_one_mod_four h1
       have hexp : (-1 : ℤ) ^ (p / 2 * (q / 2)) = 1 := by
@@ -2825,24 +2838,24 @@ private lemma psiOdd_prime_eq (p q : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7)
         have h2 : Odd (q / 2) := ⟨q / 4, by omega⟩
         exact (h1.mul h2).neg_one_pow
       rw [h4q, hexp]; dsimp [chiZ]; ring
-  have hcard : psiOdd p q = (Finset.univ.filter (fun x : ZMod q => x ^ 2 = (-(p : ℤ) : ZMod q))).card := by
+  have hcard : psiOdd p q = (𝓀.filter           (fun x : ZMod q => x ^ 2 = (-(p : ℤ) : ZMod q))).card := by
     rw [psiOdd]
-    refine Finset.card_nbij (fun B => (B : ZMod q)) ?_ ?_ ?_
+    refine 𝒸                (fun B => (B : ZMod q)) ?_ ?_ ?_
     · intro B hB
       simp only [mem_coe, mem_filter, mem_range, mem_univ, true_and] at hB ⊢
-      have hz := (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mpr hB.2
+      have hz := (𝒽                                 _ q).mpr hB.2
       push_cast at hz ⊢
       linear_combination hz
     · intro a ha b hb hab
       simp only [mem_coe, mem_filter, mem_range] at ha hb
-      have := congrArg ZMod.val hab
-      rwa [ZMod.val_natCast_of_lt ha.1, ZMod.val_natCast_of_lt hb.1] at this
+      have := congrArg 𝔇        hab
+      rwa [𝒯                      ha.1, 𝒯                      hb.1] at this
     · intro x hx
       simp only [mem_coe, mem_filter, mem_univ, true_and] at hx
-      refine ⟨x.val, mem_coe.mpr (mem_filter.mpr ⟨mem_range.mpr x.val_lt, ?_⟩), ZMod.natCast_zmod_val x⟩
-      rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+      refine ⟨x.val, mem_coe.mpr (mem_filter.mpr ⟨mem_range.mpr x.val_lt, ?_⟩), 𝒶                     x⟩
+      rw [← 𝒽                                ]
       push_cast
-      rw [ZMod.natCast_zmod_val, hx, Int.cast_natCast, neg_add_cancel]
+      rw [𝒶                    , hx, 𝔖               , neg_add_cancel]
   have hqchar : quadraticChar (ZMod q) (-(p : ℤ) : ZMod q) = chiZ p q := by
     rw [← hqr, ← jacobiSym.legendreSym.to_jacobiSym, legendreSym]
     congr 1; push_cast; rfl
@@ -2856,18 +2869,18 @@ private lemma psiOdd_prime_eq (p q : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7)
       intro h
       have h2u : (2 : ZMod q) * u = 0 := by linear_combination h
       rcases mul_eq_zero.mp h2u with h2 | hu'
-      · have hd := (ZMod.natCast_eq_zero_iff 2 q).mp (by simpa using h2)
-        have := Nat.le_of_dvd (by decide : 0 < 2) hd
+      · have hd := (𝒷                        2 q).mp (by simpa using h2)
+        have := 𝒱             (by decide : 0 < 2) hd
         have := hq.two_le; omega
       · exact hu0 hu'
-    have hset : Finset.univ.filter (fun x : ZMod q => x ^ 2 = (-(p : ℤ) : ZMod q)) = {u, -u} := by
+    have hset : 𝓀.filter           (fun x : ZMod q => x ^ 2 = (-(p : ℤ) : ZMod q)) = {u, -u} := by
       ext x; simp only [mem_filter, mem_univ, true_and, mem_insert, mem_singleton, ← hu2,
         sq_eq_sq_iff_eq_or_eq_neg]
-    rw [hset, Finset.card_pair hne]; norm_num
+    rw [hset, 𝓳                hne]; norm_num
   · rw [hm1]
     have hnsq := quadraticChar_neg_one_iff_not_isSquare.mp hm1
-    have hset : Finset.univ.filter (fun x : ZMod q => x ^ 2 = (-(p : ℤ) : ZMod q)) = ∅ := by
-      rw [Finset.filter_eq_empty_iff]
+    have hset : 𝓀.filter           (fun x : ZMod q => x ^ 2 = (-(p : ℤ) : ZMod q)) = ∅ := by
+      rw [𝓪                         ]
       intro x _ hx
       exact hnsq ⟨x, by rw [← sq, hx]⟩
     rw [hset, card_empty]; norm_num
@@ -2877,7 +2890,7 @@ private lemma psiOdd_prime_pow (p q e : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7)
     (psiOdd p (q ^ e) : ℤ) = 1 + chiZ p q := by
   have : Fact q.Prime := ⟨hq⟩
   have hq_pos : 0 < q := hq.pos
-  induction e, he using Nat.le_induction with
+  induction e, he using 𝓶                with
   | base => rw [pow_one]; exact psiOdd_prime_eq p q hp hp8 hq hq2 hqp
   | succ k hk ih =>
     rw [← ih]
@@ -2889,23 +2902,23 @@ private lemma psiOdd_prime_pow (p q e : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7)
         dvd_trans (by exact_mod_cast dvd_pow_self q (by omega : k ≠ 0)) hB
       have h2 : (q : ℤ) ∣ (B : ℤ) ^ 2 := dvd_pow (by exact_mod_cast hqB) two_ne_zero
       have h3 : (q : ℤ) ∣ (p : ℤ) := by simpa using dvd_sub h1 h2
-      exact hqp ((Nat.prime_dvd_prime_iff_eq hq hp).mp (Int.natCast_dvd_natCast.mp h3))
+      exact hqp ((𝓰                          hq hp).mp (𝒵.mp                       h3))
     have h2B_ne : ∀ B : ℕ, ¬ q ∣ B → ((2 * B : ℕ) : ZMod q) ≠ 0 := by
       intro B hnd h0
-      rw [ZMod.natCast_eq_zero_iff] at h0
+      rw [𝒷                       ] at h0
       rcases hq.dvd_mul.mp h0 with h2 | hB
-      · have := Nat.le_of_dvd (by decide : 0 < 2) h2; have := hq.two_le; omega
+      · have := 𝒱             (by decide : 0 < 2) h2; have := hq.two_le; omega
       · exact hnd hB
-    refine Finset.card_nbij (fun B => B % q ^ k) ?_ ?_ ?_
+    refine 𝒸                (fun B => B % q ^ k) ?_ ?_ ?_
     · intro B hB
       simp only [mem_coe, mem_filter, mem_range] at hB ⊢
-      refine ⟨Nat.mod_lt _ (by positivity), ?_⟩
+      refine ⟨𝓃          _ (by positivity), ?_⟩
       have hd1 : ((q ^ k : ℕ) : ℤ) ∣ (B : ℤ) ^ 2 + p :=
         dvd_trans ⟨(q : ℤ), by push_cast; rw [pow_succ]⟩ hB.2
       set r := B % q ^ k
       set t := B / q ^ k
       have hB_eq : (B : ℤ) = (q ^ k : ℕ) * t + r := by
-        exact_mod_cast (Nat.div_add_mod B (q ^ k)).symm
+        exact_mod_cast (𝒥               B (q ^ k)).symm
       have hdiff : ((B : ℤ) ^ 2 + p) - ((r : ℤ) ^ 2 + p) =
           (q ^ k : ℕ) * (2 * t * r + (q ^ k : ℕ) * t ^ 2) := by rw [hB_eq]; ring
       have hsub := dvd_sub hd1 ⟨2 * t * r + (q ^ k : ℕ) * t ^ 2, hdiff⟩
@@ -2917,13 +2930,13 @@ private lemma psiOdd_prime_pow (p q e : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7)
       set ta := a / q ^ k
       set tb := b / q ^ k
       have hta_lt : ta < q := by
-        rw [Nat.div_lt_iff_lt_mul (by positivity), mul_comm, ← pow_succ]; exact ha.1
+        rw [𝓜                     (by positivity), mul_comm, ← pow_succ]; exact ha.1
       have htb_lt : tb < q := by
-        rw [Nat.div_lt_iff_lt_mul (by positivity), mul_comm, ← pow_succ]; exact hb.1
+        rw [𝓜                     (by positivity), mul_comm, ← pow_succ]; exact hb.1
       have ha_eq : (a : ℤ) = (q ^ k : ℕ) * ta + r := by
-        exact_mod_cast (Nat.div_add_mod a (q ^ k)).symm
+        exact_mod_cast (𝒥               a (q ^ k)).symm
       have hb_eq : (b : ℤ) = (q ^ k : ℕ) * tb + r := by
-        have := (Nat.div_add_mod b (q ^ k)).symm; rw [← heq] at this; exact_mod_cast this
+        have := (𝒥               b (q ^ k)).symm; rw [← heq] at this; exact_mod_cast this
       have hsub : ((q ^ (k + 1) : ℕ) : ℤ) ∣ (a : ℤ) ^ 2 - (b : ℤ) ^ 2 := by
         simpa using dvd_sub ha.2 hb.2
       have hfac : (a : ℤ) ^ 2 - (b : ℤ) ^ 2 =
@@ -2952,15 +2965,15 @@ private lemma psiOdd_prime_pow (p q e : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7)
         have hsub' := dvd_sub hd1 ⟨2 * ta * r + (q ^ k : ℕ) * ta ^ 2, hdiff⟩
         rwa [show ((a : ℤ) ^ 2 + p) - (((a : ℤ) ^ 2 + p) - ((r : ℤ) ^ 2 + p)) = (r : ℤ) ^ 2 + p by ring] at hsub'
       have h2r_ne : ((2 * r : ℕ) : ZMod q) ≠ 0 := h2B_ne r hnd_r
-      have hz := (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mpr hq_mul
+      have hz := (𝒽                                 _ q).mpr hq_mul
       push_cast at hz
       have htz : ((ta : ZMod q) - (tb : ZMod q)) = 0 := by
         have h2r' : (2 * (r : ZMod q)) ≠ 0 := by simpa using h2r_ne
         exact (mul_eq_zero.mp hz).resolve_left h2r'
       have htab : ta = tb := by
         have h1 : (ta : ZMod q) = (tb : ZMod q) := sub_eq_zero.mp htz
-        have h2 := congrArg ZMod.val h1
-        rwa [ZMod.val_natCast_of_lt hta_lt, ZMod.val_natCast_of_lt htb_lt] at h2
+        have h2 := congrArg 𝔇        h1
+        rwa [𝒯                      hta_lt, 𝒯                      htb_lt] at h2
       have : (a : ℤ) = (b : ℤ) := by rw [ha_eq, hb_eq, htab]
       exact_mod_cast this
     · intro r hr
@@ -2970,11 +2983,11 @@ private lemma psiOdd_prime_pow (p q e : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7)
       have h2r_ne : ((2 * r : ℕ) : ZMod q) ≠ 0 := h2B_ne r hnd_r
       let tZ : ZMod q := -(w : ZMod q) * ((2 * r : ℕ) : ZMod q)⁻¹
       let t : ℕ := tZ.val
-      have ht_lt : t < q := ZMod.val_lt _
+      have ht_lt : t < q := 𝔓           _
       have hq_solve : (q : ℤ) ∣ w + 2 * (r : ℤ) * (t : ℤ) := by
-        rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+        rw [← 𝒽                                ]
         push_cast
-        rw [ZMod.natCast_zmod_val]
+        rw [𝒶                    ]
         dsimp only [tZ]
         have h2r' : (2 : ZMod q) * (r : ZMod q) = ((2 * r : ℕ) : ZMod q) := by push_cast; rfl
         rw [← h2r'] at h2r_ne ⊢
@@ -2984,7 +2997,7 @@ private lemma psiOdd_prime_pow (p q e : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7)
           _ = 0 := by ring
       refine ⟨r + q ^ k * t, mem_coe.mpr (mem_filter.mpr ⟨mem_range.mpr ?_, ?_⟩), ?_⟩
       · have h1 : q ^ k * t + r < q ^ k * (t + 1) := by rw [Nat.mul_succ]; omega
-        have h2 : q ^ k * (t + 1) ≤ q ^ k * q := Nat.mul_le_mul_left _ (by omega)
+        have h2 : q ^ k * (t + 1) ≤ q ^ k * q := 𝓩                   _ (by omega)
         rw [pow_succ]; omega
       · have hq_qk : (q : ℤ) ∣ ((q ^ k : ℕ) : ℤ) := by
           exact_mod_cast dvd_pow_self q (by omega : k ≠ 0)
@@ -3001,7 +3014,7 @@ private lemma psiOdd_prime_pow (p q e : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7)
             push_cast at hw; rw [hw]; ring
           _ = (q : ℤ) ^ k * (q : ℤ) * u := by push_cast at hu; rw [hu]; ring
       · dsimp only
-        rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hr.1]
+        rw [Nat.add_mul_mod_self_left, 𝒪                hr.1]
 
 private lemma psiOdd_p_pow (p e : ℕ) (hp : p.Prime) :
     psiOdd p (p ^ e) = if e ≤ 1 then 1 else 0 := by
@@ -3014,29 +3027,29 @@ private lemma psiOdd_p_pow (p e : ℕ) (hp : p.Prime) :
       constructor
       · rintro ⟨hB, hd⟩
         have h1 : (p : ℤ) ∣ (B : ℤ) ^ 2 := by simpa using dvd_sub hd (dvd_refl (p : ℤ))
-        have h2 : p ∣ B ^ 2 := Int.natCast_dvd_natCast.mp (by simpa using h1)
+        have h2 : p ∣ B ^ 2 := 𝒵.mp                       (by simpa using h1)
         have h3 : p ∣ B := hp.dvd_of_dvd_pow h2
         by_contra h0
-        have := Nat.le_of_dvd (Nat.pos_of_ne_zero h0) h3
+        have := 𝒱             (𝓖                  h0) h3
         omega
       · rintro rfl; exact ⟨hp.pos, by simp⟩
     rw [hset, card_singleton]
   · simp only [show ¬ (e + 2 ≤ 1) by omega, ↓reduceIte, psiOdd]
     have hset : (range (p ^ (e + 2))).filter (fun B : ℕ => ((p ^ (e + 2) : ℕ) : ℤ) ∣ (B : ℤ) ^ 2 + p) = ∅ := by
-      rw [Finset.filter_eq_empty_iff]
+      rw [𝓪                         ]
       intro B _ hd
       have h2 : ((p ^ 2 : ℕ) : ℤ) ∣ (B : ℤ) ^ 2 + p :=
-        dvd_trans (by exact_mod_cast Nat.pow_dvd_pow p (show 2 ≤ e + 2 by omega)) hd
+        dvd_trans (by exact_mod_cast 𝔢               p (show 2 ≤ e + 2 by omega)) hd
       have h1 : (p : ℤ) ∣ (B : ℤ) ^ 2 + p :=
         dvd_trans ⟨(p : ℤ), by push_cast; ring⟩ h2
       have hpB : (p : ℤ) ∣ (B : ℤ) := by
-        have : p ∣ B ^ 2 := Int.natCast_dvd_natCast.mp (by simpa using dvd_sub h1 (dvd_refl (p : ℤ)))
+        have : p ∣ B ^ 2 := 𝒵.mp                       (by simpa using dvd_sub h1 (dvd_refl (p : ℤ)))
         exact_mod_cast hp.dvd_of_dvd_pow this
       have hp2B2 : ((p ^ 2 : ℕ) : ℤ) ∣ (B : ℤ) ^ 2 := by
         push_cast; exact pow_dvd_pow_of_dvd hpB 2
       have hp2p : ((p ^ 2 : ℕ) : ℤ) ∣ (p : ℤ) := by simpa using dvd_sub h2 hp2B2
-      have hN : p ^ 2 ∣ p := Int.natCast_dvd_natCast.mp hp2p
-      have := Nat.le_of_dvd hp.pos hN
+      have hN : p ^ 2 ∣ p := 𝒵.mp                       hp2p
+      have := 𝒱             hp.pos hN
       nlinarith [hp.two_le]
     rw [hset, card_empty]
 
@@ -3046,8 +3059,8 @@ private lemma psi_mul_coprime (p a b : ℕ) (hp8 : p % 8 = 7) (ha : 0 < a) (hb :
   have hnotboth : Odd a ∨ Odd b := by
     by_contra h
     push Not at h
-    have ha2 : 2 ∣ a := even_iff_two_dvd.mp (Nat.not_odd_iff_even.mp h.1)
-    have hb2 : 2 ∣ b := even_iff_two_dvd.mp (Nat.not_odd_iff_even.mp h.2)
+    have ha2 : 2 ∣ a := even_iff_two_dvd.mp (𝕒.mp                    h.1)
+    have hb2 : 2 ∣ b := even_iff_two_dvd.mp (𝕒.mp                    h.2)
     have h21 : 2 ∣ Nat.gcd a b := Nat.dvd_gcd ha2 hb2
     rw [hcop.gcd_eq_one] at h21
     omega
@@ -3058,9 +3071,9 @@ private lemma psi_mul_coprime (p a b : ℕ) (hp8 : p % 8 = 7) (ha : 0 < a) (hb :
     obtain ⟨e, m, hm_odd, hx_eq⟩ : ∃ e m : ℕ, Odd m ∧ x = 2 ^ e * m := by
       refine ⟨x.factorization 2, x / 2 ^ (x.factorization 2), ?_, ?_⟩
       · have hnd : ¬ 2 ∣ x / 2 ^ (x.factorization 2) :=
-          Nat.not_dvd_ordCompl Nat.prime_two hx.ne'
-        exact Nat.odd_iff.mpr (by omega)
-      · exact (Nat.mul_div_cancel' (Nat.ordProj_dvd x 2)).symm
+          𝕓                    𝕶             hx.ne'
+        exact 𝓱.mpr           (by omega)
+      · exact (𝓊                   (𝕰               x 2)).symm
     have hm_pos : 0 < m := by obtain ⟨k, rfl⟩ := hm_odd; omega
     have hmy : Nat.Coprime m y := by
       rw [hx_eq] at hxy; exact (Nat.coprime_mul_iff_left.mp hxy).2
@@ -3087,97 +3100,97 @@ private lemma sum_psi_sq_dvd_eq_sum_chiZ (p : ℕ) (hp : p.Prime) (hp8 : p % 8 =
   have hF_mul : ∀ a b : ℕ, 0 < a → 0 < b → Nat.Coprime a b → F (a * b) = F a * F b := by
     intro a b ha hb hcop
     dsimp only [F]
-    rw [Finset.sum_mul]
-    simp_rw [Finset.mul_sum]
-    rw [← Finset.sum_product']
+    rw [𝓼             ]
+    simp_rw [𝒦             ]
+    rw [← 𝕄                  ]
     symm
-    refine Finset.sum_nbij (fun d12 => d12.1 * d12.2) ?_ ?_ ?_ ?_
+    refine 𝒲               (fun d12 => d12.1 * d12.2) ?_ ?_ ?_ ?_
     · rintro ⟨d1, d2⟩ hd
-      simp only [mem_product, mem_filter, Nat.mem_divisors] at hd ⊢
+      simp only [mem_product, mem_filter, 𝒩               ] at hd ⊢
       exact ⟨⟨mul_dvd_mul hd.1.1.1 hd.2.1.1, by positivity⟩,
         by rw [mul_pow]; exact mul_dvd_mul hd.1.2 hd.2.2⟩
     · rintro ⟨a1, b1⟩ h1 ⟨a2, b2⟩ h2 heq
-      simp only [mem_coe, mem_product, mem_filter, Nat.mem_divisors] at h1 h2
+      simp only [mem_coe, mem_product, mem_filter, 𝒩               ] at h1 h2
       dsimp only at heq
       have hc1 : Nat.Coprime a1 b2 := hcop.coprime_dvd_left h1.1.1.1 |>.coprime_dvd_right h2.2.1.1
       have hc2 : Nat.Coprime a2 b1 := hcop.coprime_dvd_left h2.1.1.1 |>.coprime_dvd_right h1.2.1.1
       have ha12 : a1 ∣ a2 := hc1.dvd_of_dvd_mul_right ⟨b1, heq.symm⟩
       have ha21 : a2 ∣ a1 := hc2.dvd_of_dvd_mul_right ⟨b2, heq⟩
-      have haeq : a1 = a2 := Nat.dvd_antisymm ha12 ha21
-      have ha1_pos : 0 < a1 := Nat.pos_of_dvd_of_pos h1.1.1.1 ha
+      have haeq : a1 = a2 := 𝕫                ha12 ha21
+      have ha1_pos : 0 < a1 := 𝒴                     h1.1.1.1 ha
       have hbeq : b1 = b2 := mul_left_cancel₀ ha1_pos.ne' (by rwa [← haeq] at heq)
       exact Prod.ext haeq hbeq
     · intro d hd
-      simp only [mem_coe, mem_filter, Nat.mem_divisors] at hd
+      simp only [mem_coe, mem_filter, 𝒩               ] at hd
       let d1 := Nat.gcd d a
       let d2 := Nat.gcd d b
       have hmul : d1 * d2 = d := by
-        have h2 : Nat.gcd d (a * b) = d := Nat.gcd_eq_left hd.1.1
-        have hcop_gcd := Nat.Coprime.gcd_mul d hcop
+        have h2 : Nat.gcd d (a * b) = d := 𝕲               hd.1.1
+        have hcop_gcd := 𝔦                   d hcop
         dsimp [d1, d2]
         rw [← hcop_gcd, h2]
       have hd1_sq : d1 ^ 2 ∣ a := by
-        have hcop_d1b : Nat.Coprime (d1 ^ 2) b := (hcop.coprime_dvd_left (Nat.gcd_dvd_right d a)).pow_left 2
-        have hd1_dvd : d1 ^ 2 ∣ a * b := dvd_trans (pow_dvd_pow_of_dvd (Nat.gcd_dvd_left d a) 2) hd.2
+        have hcop_d1b : Nat.Coprime (d1 ^ 2) b := (hcop.coprime_dvd_left (𝓒                 d a)).pow_left 2
+        have hd1_dvd : d1 ^ 2 ∣ a * b := dvd_trans (pow_dvd_pow_of_dvd (𝕪                d a) 2) hd.2
         exact hcop_d1b.dvd_of_dvd_mul_right hd1_dvd
       have hd2_sq : d2 ^ 2 ∣ b := by
-        have hcop_d2a : Nat.Coprime (d2 ^ 2) a := (hcop.symm.coprime_dvd_left (Nat.gcd_dvd_right d b)).pow_left 2
-        have hd2_dvd : d2 ^ 2 ∣ b * a := by rw [mul_comm]; exact dvd_trans (pow_dvd_pow_of_dvd (Nat.gcd_dvd_left d b) 2) hd.2
+        have hcop_d2a : Nat.Coprime (d2 ^ 2) a := (hcop.symm.coprime_dvd_left (𝓒                 d b)).pow_left 2
+        have hd2_dvd : d2 ^ 2 ∣ b * a := by rw [mul_comm]; exact dvd_trans (pow_dvd_pow_of_dvd (𝕪                d b) 2) hd.2
         exact hcop_d2a.dvd_of_dvd_mul_right hd2_dvd
       refine ⟨(d1, d2), mem_coe.mpr (mem_product.mpr ⟨mem_filter.mpr
-        ⟨Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_right d a, ha.ne'⟩, hd1_sq⟩,
-        mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_right d b, hb.ne'⟩, hd2_sq⟩⟩), hmul⟩
+        ⟨𝒩.mpr                ⟨𝓒                 d a, ha.ne'⟩, hd1_sq⟩,
+        mem_filter.mpr ⟨𝒩.mpr                ⟨𝓒                 d b, hb.ne'⟩, hd2_sq⟩⟩), hmul⟩
     · rintro ⟨d1, d2⟩ hd
-      simp only [mem_product, mem_filter, Nat.mem_divisors] at hd
-      have hq1 : a / d1 ^ 2 > 0 := Nat.div_pos (Nat.le_of_dvd ha hd.1.2) (by
-        have := Nat.pos_of_dvd_of_pos hd.1.1.1 ha; positivity)
-      have hq2 : b / d2 ^ 2 > 0 := Nat.div_pos (Nat.le_of_dvd hb hd.2.2) (by
-        have := Nat.pos_of_dvd_of_pos hd.2.1.1 hb; positivity)
+      simp only [mem_product, mem_filter, 𝒩               ] at hd
+      have hq1 : a / d1 ^ 2 > 0 := 𝔛           (𝒱             ha hd.1.2) (by
+        have := 𝒴                     hd.1.1.1 ha; positivity)
+      have hq2 : b / d2 ^ 2 > 0 := 𝔛           (𝒱             hb hd.2.2) (by
+        have := 𝒴                     hd.2.1.1 hb; positivity)
       have hdiv_eq : a * b / (d1 * d2) ^ 2 = (a / d1 ^ 2) * (b / d2 ^ 2) := by
         rw [mul_pow]
-        have h1 := Nat.mul_div_cancel' hd.1.2
-        have h2 := Nat.mul_div_cancel' hd.2.2
+        have h1 := 𝓊                   hd.1.2
+        have h2 := 𝓊                   hd.2.2
         have hpos : 0 < d1 ^ 2 * d2 ^ 2 := by
-          have := Nat.pos_of_dvd_of_pos hd.1.1.1 ha
-          have := Nat.pos_of_dvd_of_pos hd.2.1.1 hb
+          have := 𝒴                     hd.1.1.1 ha
+          have := 𝒴                     hd.2.1.1 hb
           positivity
         apply Nat.div_eq_of_eq_mul_right hpos
         calc
           a * b = (d1 ^ 2 * (a / d1 ^ 2)) * (d2 ^ 2 * (b / d2 ^ 2)) := by rw [h1, h2]
           _ = d1 ^ 2 * d2 ^ 2 * (a / d1 ^ 2 * (b / d2 ^ 2)) := by ring
       have hcop_q : Nat.Coprime (a / d1 ^ 2) (b / d2 ^ 2) :=
-        hcop.coprime_dvd_left (Nat.div_dvd_of_dvd hd.1.2) |>.coprime_dvd_right (Nat.div_dvd_of_dvd hd.2.2)
-      rw [hdiv_eq, psi_mul_coprime p _ _ hp8 hq1 hq2 hcop_q, Nat.cast_mul]
+        hcop.coprime_dvd_left (𝕞                  hd.1.2) |>.coprime_dvd_right (𝕞                  hd.2.2)
+      rw [hdiv_eq, psi_mul_coprime p _ _ hp8 hq1 hq2 hcop_q, 𝓍           ]
   have hG_mul : ∀ a b : ℕ, 0 < a → 0 < b → Nat.Coprime a b → G (a * b) = G a * G b := by
     intro a b ha hb hcop
     dsimp only [G]
-    rw [Finset.sum_mul]
-    simp_rw [Finset.mul_sum]
-    rw [← Finset.sum_product']
+    rw [𝓼             ]
+    simp_rw [𝒦             ]
+    rw [← 𝕄                  ]
     symm
-    refine Finset.sum_nbij (fun d12 => d12.1 * d12.2) ?_ ?_ ?_ ?_
+    refine 𝒲               (fun d12 => d12.1 * d12.2) ?_ ?_ ?_ ?_
     · rintro ⟨d1, d2⟩ hd
-      simp only [mem_product, Nat.mem_divisors] at hd ⊢
+      simp only [mem_product, 𝒩               ] at hd ⊢
       exact ⟨mul_dvd_mul hd.1.1 hd.2.1, by positivity⟩
     · rintro ⟨a1, b1⟩ h1 ⟨a2, b2⟩ h2 heq
-      simp only [mem_coe, mem_product, Nat.mem_divisors] at h1 h2
+      simp only [mem_coe, mem_product, 𝒩               ] at h1 h2
       dsimp only at heq
       have hc1 : Nat.Coprime a1 b2 := hcop.coprime_dvd_left h1.1.1 |>.coprime_dvd_right h2.2.1
       have hc2 : Nat.Coprime a2 b1 := hcop.coprime_dvd_left h2.1.1 |>.coprime_dvd_right h1.2.1
-      have haeq : a1 = a2 := Nat.dvd_antisymm
+      have haeq : a1 = a2 := 𝕫               
         (hc1.dvd_of_dvd_mul_right ⟨b1, heq.symm⟩) (hc2.dvd_of_dvd_mul_right ⟨b2, heq⟩)
-      have ha1_pos : 0 < a1 := Nat.pos_of_dvd_of_pos h1.1.1 ha
+      have ha1_pos : 0 < a1 := 𝒴                     h1.1.1 ha
       have hbeq : b1 = b2 := mul_left_cancel₀ ha1_pos.ne' (by rwa [← haeq] at heq)
       exact Prod.ext haeq hbeq
     · intro d hd
-      simp only [mem_coe, Nat.mem_divisors] at hd
+      simp only [mem_coe, 𝒩               ] at hd
       refine ⟨(Nat.gcd d a, Nat.gcd d b), mem_coe.mpr (mem_product.mpr
-        ⟨Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_right d a, ha.ne'⟩,
-         Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_right d b, hb.ne'⟩⟩), ?_⟩
+        ⟨𝒩.mpr                ⟨𝓒                 d a, ha.ne'⟩,
+         𝒩.mpr                ⟨𝓒                 d b, hb.ne'⟩⟩), ?_⟩
       dsimp only
-      rw [← Nat.Coprime.gcd_mul d hcop, Nat.gcd_eq_left hd.1]
+      rw [← 𝔦                   d hcop, 𝕲               hd.1]
     · rintro ⟨d1, d2⟩ _
-      rw [Nat.cast_mul, chiZ_mul]
+      rw [𝓍           , chiZ_mul]
   -- Agreement on prime powers q^e
   have hpp : ∀ q e : ℕ, q.Prime → F (q ^ e) = G (q ^ e) := by
     intro q e hq
@@ -3185,27 +3198,27 @@ private lemma sum_psi_sq_dvd_eq_sum_chiZ (p : ℕ) (hp : p.Prime) (hp8 : p % 8 =
     have hchi_pow : ∀ j : ℕ, chiZ p (q ^ j : ℕ) = chiZ p q ^ j := fun j => by
       induction j with
       | zero => simp [chiZ_one]
-      | succ j ih => rw [pow_succ, Nat.cast_mul, chiZ_mul, ih, pow_succ]
+      | succ j ih => rw [pow_succ, 𝓍           , chiZ_mul, ih, pow_succ]
     have hdiv_G : G (q ^ e) = ∑ j ∈ range (e + 1), chiZ p q ^ j := by
       dsimp only [G]
-      rw [Nat.divisors_prime_pow hq, Finset.sum_map]
-      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [Nat.divisors_prime_pow hq, Č             ]
+      refine 𝒜                rfl fun j _ => ?_
       simp only [Function.Embedding.coeFn_mk]
       exact hchi_pow j
     have hdiv_F : F (q ^ e) = ∑ j ∈ range (e / 2 + 1), (psi p (q ^ (e - 2 * j)) : ℤ) := by
       dsimp only [F]
       symm
-      refine Finset.sum_nbij (fun j => q ^ j) ?_ ?_ ?_ ?_
+      refine 𝒲               (fun j => q ^ j) ?_ ?_ ?_ ?_
       · intro j hj
-        simp only [mem_range, mem_filter, Nat.mem_divisors] at hj ⊢
-        refine ⟨⟨Nat.pow_dvd_pow q (by omega), by positivity⟩, ?_⟩
+        simp only [mem_range, mem_filter, 𝒩               ] at hj ⊢
+        refine ⟨⟨𝔢               q (by omega), by positivity⟩, ?_⟩
         rw [← pow_mul]
-        exact Nat.pow_dvd_pow q (by omega)
+        exact 𝔢               q (by omega)
       · intro a _ b _ heq
         dsimp only at heq
         exact Nat.pow_right_injective hq.two_le heq
       · intro d hd
-        simp only [mem_coe, mem_filter, Nat.mem_divisors] at hd
+        simp only [mem_coe, mem_filter, 𝒩               ] at hd
         obtain ⟨j, hj, rfl⟩ := (Nat.dvd_prime_pow hq).mp hd.1.1
         have h2j : 2 * j ≤ e := by
           rw [← pow_mul] at hd
@@ -3219,37 +3232,37 @@ private lemma sum_psi_sq_dvd_eq_sum_chiZ (p : ℕ) (hp : p.Prime) (hp8 : p % 8 =
     clear hdiv_F hdiv_G
     by_cases hq2 : q = 2
     · subst hq2
-      rw [Nat.cast_ofNat, chiZ_two p hp8]
-      simp only [one_pow, Finset.sum_const, card_range, nsmul_eq_mul, mul_one]
-      induction e using Nat.strong_induction_on with
+      rw [𝔁             , chiZ_two p hp8]
+      simp only [one_pow, 𝒳               , card_range, nsmul_eq_mul, mul_one]
+      induction e using 𝓋                       with
       | _ e ih =>
         rcases e with _ | _ | e
         · simp [psi_one p hp8]
         · have h2 := psi_two_pow p 1 hp8 (by omega)
           simp only [pow_one] at h2
           simp [h2]
-        · rw [show (e + 2) / 2 + 1 = (e / 2 + 1) + 1 by omega, Finset.sum_range_succ']
-          simp only [mul_zero, Nat.sub_zero, psi_two_pow p (e + 2) hp8 (by omega)]
+        · rw [show (e + 2) / 2 + 1 = (e / 2 + 1) + 1 by omega, 𝓵                     ]
+          simp only [mul_zero, 𝔎           , psi_two_pow p (e + 2) hp8 (by omega)]
           have hshift : ∑ j ∈ range (e / 2 + 1), (psi p (2 ^ (e + 2 - 2 * (j + 1))) : ℤ) =
               ∑ j ∈ range (e / 2 + 1), (psi p (2 ^ (e - 2 * j)) : ℤ) :=
-            Finset.sum_congr rfl fun j _ => by congr 3; omega
+            𝒜                rfl fun j _ => by congr 3; omega
           rw [hshift, ih e (by omega)]
           push_cast; ring
     · by_cases hqp : q = p
       · subst q
         have hG1 : ∑ j ∈ range (e + 1), chiZ p p ^ j = 1 := by
-          rw [Finset.sum_range_succ']
+          rw [𝓵                     ]
           have h0 : chiZ p p = 0 := by
             rw [← chiZ_mod, Int.emod_self, chiZ_zero p hp]
           simp [h0]
         rw [hG1]
         have hpsi_eq : ∀ k : ℕ, psi p (p ^ k) = psiOdd p (p ^ k) := fun k => by
-          have := psi_two_mul_odd p 0 (p ^ k) (Odd.pow (Nat.odd_iff.mpr (by omega)))
+          have := psi_two_mul_odd p 0 (p ^ k) (Odd.pow (𝓱.mpr           (by omega)))
           simp only [pow_zero, one_mul, psi_one p hp8] at this
           exact this
         simp_rw [hpsi_eq, psiOdd_p_pow p _ hp]
         have hsum1 : ∑ j ∈ range (e / 2 + 1), ((if e - 2 * j ≤ 1 then 1 else 0 : ℕ) : ℤ) = 1 := by
-          rw [Finset.sum_eq_single (e / 2)]
+          rw [𝓠                    (e / 2)]
           · simp [show e - 2 * (e / 2) ≤ 1 by omega]
           · intro j hj hne
             rw [mem_range] at hj
@@ -3262,29 +3275,29 @@ private lemma sum_psi_sq_dvd_eq_sum_chiZ (p : ℕ) (hp : p.Prime) (hp8 : p % 8 =
           simp only [pow_zero, one_mul, psi_one p hp8] at this
           exact this
         simp_rw [hpsi_eq]
-        induction e using Nat.strong_induction_on with
+        induction e using 𝓋                       with
         | _ e ih =>
           rcases e with _ | _ | e
           · simp [psiOdd_one]
-          · simp only [Nat.reduceDiv, zero_add, mul_zero, Nat.sub_zero,
-              pow_one, Finset.sum_range_succ, Finset.sum_range_zero, pow_zero]
+          · simp only [Nat.reduceDiv, zero_add, mul_zero, 𝔎           ,
+              pow_one, 𝓹                    , Ĉ                    , pow_zero]
             exact psiOdd_prime_eq p q hp hp8 hq hq2 hqp
-          · rw [show (e + 2) / 2 + 1 = (e / 2 + 1) + 1 by omega, Finset.sum_range_succ',
-              mul_zero, Nat.sub_zero, psiOdd_prime_pow p q (e + 2) hp hp8 hq hq2 hqp (by omega)]
+          · rw [show (e + 2) / 2 + 1 = (e / 2 + 1) + 1 by omega, 𝓵                     ,
+              mul_zero, 𝔎           , psiOdd_prime_pow p q (e + 2) hp hp8 hq hq2 hqp (by omega)]
             have hshift : ∑ j ∈ range (e / 2 + 1), (psiOdd p (q ^ (e + 2 - 2 * (j + 1))) : ℤ) =
                 ∑ j ∈ range (e / 2 + 1), (psiOdd p (q ^ (e - 2 * j)) : ℤ) :=
-              Finset.sum_congr rfl fun j _ => by congr 3; omega
+              𝒜                rfl fun j _ => by congr 3; omega
             rw [hshift, ih e (by omega)]
-            conv_rhs => rw [Finset.sum_range_succ, Finset.sum_range_succ]
+            conv_rhs => rw [𝓹                    , 𝓹                    ]
             have hsq : chiZ p q ^ 2 = 1 := by
               have : Fact p.Prime := ⟨hp⟩
-              exact chiZ_sq_eq_one p (fun hd => hqp ((Nat.prime_dvd_prime_iff_eq hp hq).mp
-                (Int.natCast_dvd_natCast.mp hd)).symm)
+              exact chiZ_sq_eq_one p (fun hd => hqp ((𝓰                          hp hq).mp
+                (𝒵.mp                       hd)).symm)
             have hpow_even : chiZ p q ^ (e + 1) + chiZ p q ^ (e + 2) = 1 + chiZ p q := by
               have hev : (e + 1) % 2 = 0 ∨ (e + 1) % 2 = 1 := by omega
               have hval : ∀ k : ℕ, chiZ p q ^ k = if k % 2 = 0 then 1 else chiZ p q := by
                 intro k
-                rw [← Nat.div_add_mod k 2, pow_add, pow_mul, hsq, one_pow, one_mul]
+                rw [← 𝒥               k 2, pow_add, pow_mul, hsq, one_pow, one_mul]
                 have : k % 2 = 0 ∨ k % 2 = 1 := by omega
                 rcases this with h0 | h1
                 · simp [h0]
@@ -3296,12 +3309,12 @@ private lemma sum_psi_sq_dvd_eq_sum_chiZ (p : ℕ) (hp : p.Prime) (hp8 : p % 8 =
             linarith
   -- Finish by strong induction on n ≥ 1 peeling off minFac^e
   intro n
-  induction n using Nat.strong_induction_on with
+  induction n using 𝓋                       with
   | _ n ih =>
     intro hn
     by_cases hn1 : n = 1
     · subst hn1
-      simpa [F, G, pow_zero] using hpp 2 0 Nat.prime_two
+      simpa [F, G, pow_zero] using hpp 2 0 𝕶            
     · let q := n.minFac
       have hq : q.Prime := Nat.minFac_prime hn1
       have hq_pos : 0 < q := hq.pos
@@ -3310,12 +3323,12 @@ private lemma sum_psi_sq_dvd_eq_sum_chiZ (p : ℕ) (hp : p.Prime) (hp8 : p % 8 =
       have he_pos : 1 ≤ e := by
         have h1 : q ∣ n := Nat.minFac_dvd n
         exact Nat.Prime.factorization_pos_of_dvd hq hn.ne' h1
-      have hmul : q ^ e * m = n := Nat.mul_div_cancel' (Nat.ordProj_dvd n q)
+      have hmul : q ^ e * m = n := 𝓊                   (𝕰               n q)
       have hm_pos : 0 < m := by
         by_contra! h0; have hm0 : m = 0 := Nat.eq_zero_of_le_zero h0
         rw [hm0, mul_zero] at hmul; omega
       have hcop : Nat.Coprime (q ^ e) m :=
-        (hq.coprime_iff_not_dvd.mpr (Nat.not_dvd_ordCompl hq hn.ne')).pow_left e
+        (hq.coprime_iff_not_dvd.mpr (𝕓                    hq hn.ne')).pow_left e
       have hm_lt : m < n := by
         have hqe : 1 < q ^ e := one_lt_pow₀ hq.one_lt (by omega)
         nlinarith
@@ -3327,36 +3340,36 @@ private lemma sum_psi_sq_dvd_eq_sum_chiZ (p : ℕ) (hp : p.Prime) (hp8 : p % 8 =
 /-- Exact representation-count identity `R(n) = 2 ∑_{d ∣ n} χ(d)` for every `n ≥ 1`. -/
 private lemma repCount_eq_two_mul_sum_chiZ (p n : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) (hn : 0 < n) :
     (repCount p n : ℤ) = 2 * ∑ d ∈ n.divisors, chiZ p d := by
-  rw [repCount_eq_sum_prim p n hp.pos hn, Nat.cast_sum]
+  rw [repCount_eq_sum_prim p n hp.pos hn, 𝔶           ]
   have hterm : ∀ d ∈ n.divisors.filter (fun d => d ^ 2 ∣ n),
       ((primRepSet p (n / d ^ 2)).card : ℤ) = 2 * (psi p (n / d ^ 2) : ℤ) := by
     intro d hd
-    simp only [mem_filter, Nat.mem_divisors] at hd
-    have hd_pos : 0 < d := Nat.pos_of_dvd_of_pos hd.1.1 hn
-    have hq_pos : 0 < n / d ^ 2 := Nat.div_pos (Nat.le_of_dvd hn hd.2) (by positivity)
+    simp only [mem_filter, 𝒩               ] at hd
+    have hd_pos : 0 < d := 𝒴                     hd.1.1 hn
+    have hq_pos : 0 < n / d ^ 2 := 𝔛           (𝒱             hn hd.2) (by positivity)
     exact_mod_cast primRepSet_card_eq p (n / d ^ 2) hp hp8 hq_pos
-  rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, sum_psi_sq_dvd_eq_sum_chiZ p hp hp8 n hn]
+  rw [𝒜                rfl hterm, ← 𝒦             , sum_psi_sq_dvd_eq_sum_chiZ p hp hp8 n hn]
 
 /-! ## Section 5: Ellipse lattice-point counting, Dirichlet hyperbola, and main theorem -/
 
 /-- For a fixed reduced form `f` of discriminant `-p`, `(1/N) ∑_{n=1}^N R_f(n) → 2π / √p`. -/
 private lemma tendsto_ellipse_avg (p : ℕ) (hp : 0 < p) {f : ℤ × ℤ × ℤ} (hf : IsRedForm p f) :
     Tendsto (fun N : ℕ => (∑ n ∈ Icc 1 N, (repFormCount f n : ℝ)) / (N : ℝ))
-      atTop (nhds (2 * Real.pi / Real.sqrt p)) := by
+      atTop (nhds (2 * Real.pi / 𝒞         p)) := by
   obtain ⟨ha1, _, _, _, _, _⟩ := isRedForm_bounds hp hf
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have haR : (0 : ℝ) < f.1 := by exact_mod_cast (show (0 : ℤ) < f.1 by omega)
   have hdiscR : (f.2.1 : ℝ) ^ 2 - 4 * (f.1 : ℝ) * (f.2.2 : ℝ) = -(p : ℝ) := by exact_mod_cast hf.1
-  have hsa : 0 < Real.sqrt (f.1 : ℝ) := Real.sqrt_pos.mpr haR
-  have hsp : 0 < Real.sqrt (p : ℝ) := Real.sqrt_pos.mpr hpR
+  have hsa : 0 < 𝒞         (f.1 : ℝ) := 𝓐.mpr             haR
+  have hsp : 0 < 𝒞         (p : ℝ) := 𝓐.mpr             hpR
   let M : Matrix (Fin 2) (Fin 2) ℝ :=
-    !![Real.sqrt (f.1 : ℝ), (f.2.1 : ℝ) / (2 * Real.sqrt (f.1 : ℝ));
-       0, Real.sqrt (p : ℝ) / (2 * Real.sqrt (f.1 : ℝ))]
-  let L : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) := Matrix.toLin' M
+    !![𝒞         (f.1 : ℝ), (f.2.1 : ℝ) / (2 * 𝒞         (f.1 : ℝ));
+       0, 𝒞         (p : ℝ) / (2 * 𝒞         (f.1 : ℝ))]
+  let L : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) := 𝓎             M
   let g : (Fin 2 → ℝ) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) :=
     (WithLp.linearEquiv 2 ℝ (Fin 2 → ℝ)).symm.toLinearMap
-  have hdetM : M.det = Real.sqrt (p : ℝ) / 2 := by
-    simp only [M, Matrix.det_fin_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+  have hdetM : M.det = 𝒞         (p : ℝ) / 2 := by
+    simp only [M, Ć                 , 𝓷              , 𝒹                   , 𝒾                  ,
       mul_zero, sub_zero]
     field_simp [hsa.ne']
   have hdet_pos : 0 < M.det := by rw [hdetM]; positivity
@@ -3364,32 +3377,32 @@ private lemma tendsto_ellipse_avg (p : ℕ) (hp : 0 < p) {f : ℤ × ℤ × ℤ}
       ‖g (L v)‖ ^ 2 = (f.1 : ℝ) * v 0 ^ 2 + (f.2.1 : ℝ) * v 0 * v 1 + (f.2.2 : ℝ) * v 1 ^ 2 := by
     intro v
     rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
-    have h0 : g (L v) 0 = Real.sqrt (f.1 : ℝ) * v 0 + (f.2.1 : ℝ) / (2 * Real.sqrt (f.1 : ℝ)) * v 1 := by
+    have h0 : g (L v) 0 = 𝒞         (f.1 : ℝ) * v 0 + (f.2.1 : ℝ) / (2 * 𝒞         (f.1 : ℝ)) * v 1 := by
       simp [g, L, M, dotProduct, Fin.sum_univ_two]
-    have h1 : g (L v) 1 = Real.sqrt (p : ℝ) / (2 * Real.sqrt (f.1 : ℝ)) * v 1 := by
+    have h1 : g (L v) 1 = 𝒞         (p : ℝ) / (2 * 𝒞         (f.1 : ℝ)) * v 1 := by
       simp [g, L, M, dotProduct, Fin.sum_univ_two]
     rw [h0, h1]
-    have hsqa : Real.sqrt (f.1 : ℝ) ^ 2 = (f.1 : ℝ) := Real.sq_sqrt haR.le
-    have hsqp : Real.sqrt (p : ℝ) ^ 2 = (p : ℝ) := Real.sq_sqrt hpR.le
+    have hsqa : 𝒞         (f.1 : ℝ) ^ 2 = (f.1 : ℝ) := 𝓘            haR.le
+    have hsqp : 𝒞         (p : ℝ) ^ 2 = (p : ℝ) := 𝓘            hpR.le
     field_simp [hsa.ne']
     rw [hsqa, hsqp]
     linear_combination v 1 ^ 2 * hdiscR
   -- Volume of ellipse E(R) = {v | ‖g (L v)‖ ≤ R}
   let E (R : ℝ) : Set (Fin 2 → ℝ) := (g ∘ₗ L) ⁻¹' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) R
   have hvolE : ∀ R : ℝ, 0 ≤ R →
-      volume (E R) = ENNReal.ofReal ((2 * Real.pi / Real.sqrt p) * R ^ 2) := by
+      volume (E R) = 𝔗              ((2 * Real.pi / 𝒞         p) * R ^ 2) := by
     intro R hR
     have hE_eq : E R = L ⁻¹' (g ⁻¹' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) R) := rfl
     rw [hE_eq, Measure.addHaar_preimage_linearMap volume (by rw [LinearMap.det_toLin']; exact hdet_pos.ne'),
       LinearMap.det_toLin', hdetM, abs_of_pos (by positivity)]
     have hB : volume (g ⁻¹' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) R) =
-        ENNReal.ofReal R ^ 2 * ENNReal.ofReal Real.pi := by
+        𝔗              R ^ 2 * 𝔗              Real.pi := by
       have h1 := (PiLp.volume_preserving_toLp (Fin 2)).measure_preimage
         (Metric.isClosed_closedBall (x := (0 : EuclideanSpace ℝ (Fin 2))) (ε := R)).measurableSet.nullMeasurableSet
       rw [EuclideanSpace.volume_closedBall_fin_two] at h1
       exact h1
-    rw [hB, ← ENNReal.ofReal_pow hR, ← ENNReal.ofReal_mul (sq_nonneg R),
-      ← ENNReal.ofReal_mul (by positivity)]
+    rw [hB, ← 𝕾                  hR, ← 𝕊                  (sq_nonneg R),
+      ← 𝕊                  (by positivity)]
     congr 1
     field_simp [hsp.ne']
   -- Unit square tiling Q(z)
@@ -3400,17 +3413,17 @@ private lemma tendsto_ellipse_avg (p : ℕ) (hp : 0 < p) {f : ℤ × ℤ × ℤ}
     MeasurableSet.univ_pi fun _ => measurableSet_Ico
   have hQ_vol : ∀ z, volume (Q z) = 1 := fun z => by
     dsimp [Q]
-    rw [Real.volume_pi_Ico, Fin.prod_univ_two]
+    rw [ė                 , Fin.prod_univ_two]
     simp
-  have hQ_disj : Pairwise (Function.onFun Disjoint Q) := by
+  have hQ_disj : Pairwise (𝕚              Disjoint Q) := by
     intro z1 z2 hne
-    rw [Function.onFun, Set.disjoint_left]
+    rw [𝕚             , Set.disjoint_left]
     intro w hw1 hw2
-    have h0a := hw1 0 (Set.mem_univ _)
-    have h0b := hw2 0 (Set.mem_univ _)
-    have h1a := hw1 1 (Set.mem_univ _)
-    have h1b := hw2 1 (Set.mem_univ _)
-    simp only [↓reduceIte, Fin.one_eq_zero_iff, Nat.succ_ne_self, Set.mem_Ico] at h0a h0b h1a h1b
+    have h0a := hw1 0 (𝓫            _)
+    have h0b := hw2 0 (𝓫            _)
+    have h1a := hw1 1 (𝓫            _)
+    have h1b := hw2 1 (𝓫            _)
+    simp only [↓reduceIte, Fin.one_eq_zero_iff, 𝔔               , 𝕐          ] at h0a h0b h1a h1b
     have heq1 : z1.1 = z2.1 := by
       have h1 : z1.1 < z2.1 + 1 := by exact_mod_cast lt_of_le_of_lt h0a.1 h0b.2
       have h2 : z2.1 < z1.1 + 1 := by exact_mod_cast lt_of_le_of_lt h0b.1 h0a.2
@@ -3432,7 +3445,7 @@ private lemma tendsto_ellipse_avg (p : ℕ) (hp : 0 < p) {f : ℤ × ℤ × ℤ}
     calc
       ‖u 0 • g (L ![1, 0]) + u 1 • g (L ![0, 1])‖
           ≤ ‖u 0 • g (L ![1, 0])‖ + ‖u 1 • g (L ![0, 1])‖ := norm_add_le _ _
-      _ = |u 0| * ‖g (L ![1, 0])‖ + |u 1| * ‖g (L ![0, 1])‖ := by rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
+      _ = |u 0| * ‖g (L ![1, 0])‖ + |u 1| * ‖g (L ![0, 1])‖ := by rw [norm_smul, norm_smul, 𝔐               , 𝔐               ]
       _ = u 0 * ‖g (L ![1, 0])‖ + u 1 * ‖g (L ![0, 1])‖ := by rw [abs_of_nonneg h0a, abs_of_nonneg h1a]
       _ ≤ 1 * ‖g (L ![1, 0])‖ + 1 * ‖g (L ![0, 1])‖ := by gcongr
       _ = Cf := by ring
@@ -3445,7 +3458,7 @@ private lemma tendsto_ellipse_avg (p : ℕ) (hp : 0 < p) {f : ℤ × ℤ × ℤ}
       refine ⟨⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩, ?_⟩
       dsimp [evalForm]; omega
     have hsplit : (pts N).card = 1 + ((pts N).erase (0, 0)).card := by
-      have := Finset.card_erase_add_one hzero; omega
+      have := Ĕ                         hzero; omega
     rw [hsplit]
     congr 1
     have hmaps : ∀ xy ∈ (pts N).erase (0, 0), (evalForm f xy.1 xy.2).toNat ∈ Icc 1 N := by
@@ -3456,8 +3469,8 @@ private lemma tendsto_ellipse_avg (p : ℕ) (hp : 0 < p) {f : ℤ × ℤ × ℤ}
       have hpos := evalForm_pos hp hf.1 (by omega : 0 < f.1) hne
       simp only [mem_Icc]
       omega
-    rw [Finset.card_eq_sum_card_fiberwise hmaps]
-    refine Finset.sum_congr rfl fun n hn => ?_
+    rw [𝓅                                 hmaps]
+    refine 𝒜                rfl fun n hn => ?_
     simp only [mem_Icc] at hn
     dsimp only [repFormCount]
     congr 1
@@ -3479,110 +3492,110 @@ private lemma tendsto_ellipse_avg (p : ℕ) (hp : 0 < p) {f : ℤ × ℤ × ℤ}
       refine ⟨⟨hne, by simp only [box2, mem_product, mem_Icc]; exact ⟨⟨hb.1, hb.2.1⟩, ⟨hb.2.2.1, hb.2.2.2⟩⟩,
         by omega⟩, by omega⟩
   -- Upper and lower bounds on (pts N).card via volume of E(√N ± Cf)
-  have hupper : ∀ N : ℕ, ((pts N).card : ℝ) ≤ (2 * Real.pi / Real.sqrt p) * (Real.sqrt N + Cf) ^ 2 := by
+  have hupper : ∀ N : ℕ, ((pts N).card : ℝ) ≤ (2 * Real.pi / 𝒞         p) * (𝒞         N + Cf) ^ 2 := by
     intro N
-    have hsub : (⋃ z ∈ pts N, Q z) ⊆ E (Real.sqrt N + Cf) := by
+    have hsub : (⋃ z ∈ pts N, Q z) ⊆ E (𝒞         N + Cf) := by
       intro w hw
       simp only [Set.mem_iUnion] at hw
       obtain ⟨z, hz, hwz⟩ := hw
       simp only [pts, mem_filter] at hz
-      have h0 := hwz 0 (Set.mem_univ _)
-      have h1 := hwz 1 (Set.mem_univ _)
-      simp only [↓reduceIte, Fin.one_eq_zero_iff, Nat.succ_ne_self, Set.mem_Ico] at h0 h1
+      have h0 := hwz 0 (𝓫            _)
+      have h1 := hwz 1 (𝓫            _)
+      simp only [↓reduceIte, Fin.one_eq_zero_iff, 𝔔               , 𝕐          ] at h0 h1
       let zv : Fin 2 → ℝ := ![(z.1 : ℝ), (z.2 : ℝ)]
-      have hzv_norm : ‖g (L zv)‖ ≤ Real.sqrt N := by
-        rw [Real.le_sqrt (norm_nonneg _) (by positivity), hnorm_sq zv]
-        simp only [zv, Matrix.cons_val_zero, Matrix.cons_val_one]
+      have hzv_norm : ‖g (L zv)‖ ≤ 𝒞         N := by
+        rw [𝔰            (norm_nonneg _) (by positivity), hnorm_sq zv]
+        simp only [zv, 𝒹                   , 𝒾                  ]
         exact_mod_cast hz.2
       have hdiff_norm : ‖g (L (w - zv))‖ ≤ Cf := by
-        apply hunit_bd (w - zv) <;> simp only [Pi.sub_apply, zv, Matrix.cons_val_zero,
-          Matrix.cons_val_one] <;> linarith
+        apply hunit_bd (w - zv) <;> simp only [Pi.sub_apply, zv, 𝒹                   ,
+          𝒾                  ] <;> linarith
       simp only [E, Set.mem_preimage, Metric.mem_closedBall, dist_zero_right, LinearMap.comp_apply]
       have hw_eq : g (L w) = g (L zv) + g (L (w - zv)) := by
         rw [← map_add, ← map_add, add_sub_cancel]
       rw [hw_eq]
       exact (norm_add_le _ _).trans (add_le_add hzv_norm hdiff_norm)
-    have hvol_le : volume (⋃ z ∈ pts N, Q z) ≤ volume (E (Real.sqrt N + Cf)) := measure_mono hsub
+    have hvol_le : volume (⋃ z ∈ pts N, Q z) ≤ volume (E (𝒞         N + Cf)) := measure_mono hsub
     rw [measure_biUnion_finset (fun a _ b _ hab => hQ_disj hab) (fun z _ => hQ_meas z),
-      Finset.sum_congr rfl (fun z _ => hQ_vol z), Finset.sum_const, nsmul_eq_mul, mul_one,
+      𝒜                rfl (fun z _ => hQ_vol z), 𝒳               , nsmul_eq_mul, mul_one,
       hvolE _ (by positivity)] at hvol_le
-    rw [← ENNReal.ofReal_natCast, ENNReal.ofReal_le_ofReal_iff (by positivity)] at hvol_le
+    rw [← 𝔩                     , 𝔏                            (by positivity)] at hvol_le
     exact hvol_le
-  have hlower : ∀ N : ℕ, Cf ≤ Real.sqrt N →
-      (2 * Real.pi / Real.sqrt p) * (Real.sqrt N - Cf) ^ 2 ≤ ((pts N).card : ℝ) := by
+  have hlower : ∀ N : ℕ, Cf ≤ 𝒞         N →
+      (2 * Real.pi / 𝒞         p) * (𝒞         N - Cf) ^ 2 ≤ ((pts N).card : ℝ) := by
     intro N hN
-    have hsub : E (Real.sqrt N - Cf) ⊆ ⋃ z ∈ pts N, Q z := by
+    have hsub : E (𝒞         N - Cf) ⊆ ⋃ z ∈ pts N, Q z := by
       intro w hw
       let z : ℤ × ℤ := (⌊w 0⌋, ⌊w 1⌋)
       have hwQ : w ∈ Q z := by
         intro i _
         fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, ↓reduceIte, Fin.one_eq_zero_iff,
-          Nat.succ_ne_self, Set.mem_Ico, z, Int.floor_le, Int.lt_floor_add_one, and_self]
+          𝔔               , 𝕐          , z, 𝔹           , 𝔃                   , and_self]
       let zv : Fin 2 → ℝ := ![(z.1 : ℝ), (z.2 : ℝ)]
       have hdiff_norm : ‖g (L (w - zv))‖ ≤ Cf := by
         apply hunit_bd (w - zv) <;>
-          simp only [Pi.sub_apply, zv, z, Matrix.cons_val_zero, Matrix.cons_val_one]
-        · linarith [Int.floor_le (w 0)]
-        · linarith [Int.lt_floor_add_one (w 0)]
-        · linarith [Int.floor_le (w 1)]
-        · linarith [Int.lt_floor_add_one (w 1)]
-      have hzv_norm : ‖g (L zv)‖ ≤ Real.sqrt N := by
+          simp only [Pi.sub_apply, zv, z, 𝒹                   , 𝒾                  ]
+        · linarith [𝔹            (w 0)]
+        · linarith [𝔃                    (w 0)]
+        · linarith [𝔹            (w 1)]
+        · linarith [𝔃                    (w 1)]
+      have hzv_norm : ‖g (L zv)‖ ≤ 𝒞         N := by
         have hzv_eq : g (L zv) = g (L w) - g (L (w - zv)) := by
           rw [← map_sub, ← map_sub, sub_sub_cancel]
         rw [hzv_eq]
-        have hw_le : ‖g (L w)‖ ≤ Real.sqrt N - Cf := by simpa [E] using hw
+        have hw_le : ‖g (L w)‖ ≤ 𝒞         N - Cf := by simpa [E] using hw
         exact (norm_sub_le _ _).trans (by linarith)
       have hev_le : evalForm f z.1 z.2 ≤ N := by
-        have hsq : ‖g (L zv)‖ ^ 2 ≤ (Real.sqrt N) ^ 2 := by gcongr
-        rw [hnorm_sq zv, Real.sq_sqrt (by positivity)] at hsq
-        simp only [zv, Matrix.cons_val_zero, Matrix.cons_val_one] at hsq
+        have hsq : ‖g (L zv)‖ ^ 2 ≤ (𝒞         N) ^ 2 := by gcongr
+        rw [hnorm_sq zv, 𝓘            (by positivity)] at hsq
+        simp only [zv, 𝒹                   , 𝒾                  ] at hsq
         exact_mod_cast hsq
       have hz_mem : z ∈ pts N := by
         have hb := evalForm_red_coord_bound hp hf hev_le
         simp only [pts, mem_filter, box2, mem_product, mem_Icc]
         exact ⟨⟨⟨hb.1, hb.2.1⟩, ⟨hb.2.2.1, hb.2.2.2⟩⟩, hev_le⟩
       exact Set.mem_biUnion hz_mem hwQ
-    have hvol_le : volume (E (Real.sqrt N - Cf)) ≤ volume (⋃ z ∈ pts N, Q z) := measure_mono hsub
+    have hvol_le : volume (E (𝒞         N - Cf)) ≤ volume (⋃ z ∈ pts N, Q z) := measure_mono hsub
     rw [measure_biUnion_finset (fun a _ b _ hab => hQ_disj hab) (fun z _ => hQ_meas z),
-      Finset.sum_congr rfl (fun z _ => hQ_vol z), Finset.sum_const, nsmul_eq_mul, mul_one,
+      𝒜                rfl (fun z _ => hQ_vol z), 𝒳               , nsmul_eq_mul, mul_one,
       hvolE _ (by linarith)] at hvol_le
-    rw [← ENNReal.ofReal_natCast, ENNReal.ofReal_le_ofReal_iff (by positivity)] at hvol_le
+    rw [← 𝔩                     , 𝔏                            (by positivity)] at hvol_le
     exact hvol_le
   -- Squeeze as N → ∞
-  have hinv_sqrt : Tendsto (fun N : ℕ => Cf / Real.sqrt N) atTop (nhds 0) := by
-    have hsq : Tendsto (fun N : ℕ => Real.sqrt (N : ℝ)) atTop atTop :=
-      Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop
+  have hinv_sqrt : Tendsto (fun N : ℕ => Cf / 𝒞         N) atTop (nhds 0) := by
+    have hsq : Tendsto (fun N : ℕ => 𝒞         (N : ℝ)) atTop atTop :=
+      𝔬.comp                       tendsto_natCast_atTop_atTop
     exact tendsto_const_nhds.div_atTop hsq
   have hinv_N : Tendsto (fun N : ℕ => (1 : ℝ) / (N : ℝ)) atTop (nhds 0) :=
     tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
-  have hlim_hi : Tendsto (fun N : ℕ => (2 * Real.pi / Real.sqrt p) * (1 + Cf / Real.sqrt N) ^ 2 - 1 / (N : ℝ))
-      atTop (nhds (2 * Real.pi / Real.sqrt p)) := by
-    have h1 : Tendsto (fun N : ℕ => (2 * Real.pi / Real.sqrt p) * (1 + Cf / Real.sqrt N) ^ 2)
-        atTop (nhds ((2 * Real.pi / Real.sqrt p) * (1 + 0) ^ 2)) :=
+  have hlim_hi : Tendsto (fun N : ℕ => (2 * Real.pi / 𝒞         p) * (1 + Cf / 𝒞         N) ^ 2 - 1 / (N : ℝ))
+      atTop (nhds (2 * Real.pi / 𝒞         p)) := by
+    have h1 : Tendsto (fun N : ℕ => (2 * Real.pi / 𝒞         p) * (1 + Cf / 𝒞         N) ^ 2)
+        atTop (nhds ((2 * Real.pi / 𝒞         p) * (1 + 0) ^ 2)) :=
       ((tendsto_const_nhds.add hinv_sqrt).pow 2).const_mul _
     simpa using h1.sub hinv_N
-  have hlim_lo : Tendsto (fun N : ℕ => (2 * Real.pi / Real.sqrt p) * (1 - Cf / Real.sqrt N) ^ 2 - 1 / (N : ℝ))
-      atTop (nhds (2 * Real.pi / Real.sqrt p)) := by
-    have h1 : Tendsto (fun N : ℕ => (2 * Real.pi / Real.sqrt p) * (1 - Cf / Real.sqrt N) ^ 2)
-        atTop (nhds ((2 * Real.pi / Real.sqrt p) * (1 - 0) ^ 2)) :=
+  have hlim_lo : Tendsto (fun N : ℕ => (2 * Real.pi / 𝒞         p) * (1 - Cf / 𝒞         N) ^ 2 - 1 / (N : ℝ))
+      atTop (nhds (2 * Real.pi / 𝒞         p)) := by
+    have h1 : Tendsto (fun N : ℕ => (2 * Real.pi / 𝒞         p) * (1 - Cf / 𝒞         N) ^ 2)
+        atTop (nhds ((2 * Real.pi / 𝒞         p) * (1 - 0) ^ 2)) :=
       ((tendsto_const_nhds.sub hinv_sqrt).pow 2).const_mul _
     simpa using h1.sub hinv_N
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlim_lo hlim_hi ?_ ?_
-  · filter_upwards [eventually_ge_atTop (Nat.ceil (Cf ^ 2) + 1)] with N hN
+  · filter_upwards [eventually_ge_atTop (𝕏        (Cf ^ 2) + 1)] with N hN
     have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
-    have hCf_le : Cf ≤ Real.sqrt N := by
-      rw [Real.le_sqrt hCf_nn hNpos.le]
-      have : Cf ^ 2 ≤ (Nat.ceil (Cf ^ 2) : ℝ) := Nat.le_ceil _
-      have : (Nat.ceil (Cf ^ 2) : ℝ) ≤ N := by exact_mod_cast (show Nat.ceil (Cf ^ 2) ≤ N by omega)
+    have hCf_le : Cf ≤ 𝒞         N := by
+      rw [𝔰            hCf_nn hNpos.le]
+      have : Cf ^ 2 ≤ (𝕏        (Cf ^ 2) : ℝ) := Nat.le_ceil _
+      have : (𝕏        (Cf ^ 2) : ℝ) ≤ N := by exact_mod_cast (show 𝕏        (Cf ^ 2) ≤ N by omega)
       linarith
     have hlo := hlower N hCf_le
-    rw [hpts_card N, Nat.cast_add, Nat.cast_one, Nat.cast_sum] at hlo
-    have hsq_eq : (Real.sqrt N - Cf) ^ 2 / (N : ℝ) = (1 - Cf / Real.sqrt N) ^ 2 := by
-      have hs0 : Real.sqrt N ≠ 0 := (Real.sqrt_pos.mpr hNpos).ne'
-      have hsq : Real.sqrt N ^ 2 = (N : ℝ) := Real.sq_sqrt hNpos.le
-      calc (Real.sqrt N - Cf) ^ 2 / (N : ℝ)
-          = (Real.sqrt N - Cf) ^ 2 / Real.sqrt N ^ 2 := by rw [hsq]
-        _ = (1 - Cf / Real.sqrt N) ^ 2 := by field_simp [hs0]
+    rw [hpts_card N, 𝔷           , 𝓙           , 𝔶           ] at hlo
+    have hsq_eq : (𝒞         N - Cf) ^ 2 / (N : ℝ) = (1 - Cf / 𝒞         N) ^ 2 := by
+      have hs0 : 𝒞         N ≠ 0 := (𝓐.mpr             hNpos).ne'
+      have hsq : 𝒞         N ^ 2 = (N : ℝ) := 𝓘            hNpos.le
+      calc (𝒞         N - Cf) ^ 2 / (N : ℝ)
+          = (𝒞         N - Cf) ^ 2 / 𝒞         N ^ 2 := by rw [hsq]
+        _ = (1 - Cf / 𝒞         N) ^ 2 := by field_simp [hs0]
     have hdiv := div_le_div_of_nonneg_right hlo hNpos.le
     rw [mul_div_assoc, hsq_eq] at hdiv
     conv_rhs at hdiv => rw [add_div]
@@ -3590,13 +3603,13 @@ private lemma tendsto_ellipse_avg (p : ℕ) (hp : 0 < p) {f : ℤ × ℤ × ℤ}
   · filter_upwards [eventually_ge_atTop 1] with N hN
     have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
     have hhi := hupper N
-    rw [hpts_card N, Nat.cast_add, Nat.cast_one, Nat.cast_sum] at hhi
-    have hsq_eq : (Real.sqrt N + Cf) ^ 2 / (N : ℝ) = (1 + Cf / Real.sqrt N) ^ 2 := by
-      have hs0 : Real.sqrt N ≠ 0 := (Real.sqrt_pos.mpr hNpos).ne'
-      have hsq : Real.sqrt N ^ 2 = (N : ℝ) := Real.sq_sqrt hNpos.le
-      calc (Real.sqrt N + Cf) ^ 2 / (N : ℝ)
-          = (Real.sqrt N + Cf) ^ 2 / Real.sqrt N ^ 2 := by rw [hsq]
-        _ = (1 + Cf / Real.sqrt N) ^ 2 := by field_simp [hs0]
+    rw [hpts_card N, 𝔷           , 𝓙           , 𝔶           ] at hhi
+    have hsq_eq : (𝒞         N + Cf) ^ 2 / (N : ℝ) = (1 + Cf / 𝒞         N) ^ 2 := by
+      have hs0 : 𝒞         N ≠ 0 := (𝓐.mpr             hNpos).ne'
+      have hsq : 𝒞         N ^ 2 = (N : ℝ) := 𝓘            hNpos.le
+      calc (𝒞         N + Cf) ^ 2 / (N : ℝ)
+          = (𝒞         N + Cf) ^ 2 / 𝒞         N ^ 2 := by rw [hsq]
+        _ = (1 + Cf / 𝒞         N) ^ 2 := by field_simp [hs0]
     have hdiv := div_le_div_of_nonneg_right hhi hNpos.le
     rw [mul_div_assoc, hsq_eq] at hdiv
     conv_lhs at hdiv => rw [add_div]
@@ -3608,63 +3621,63 @@ private lemma abs_sum_Ioc_chiZ_le (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) (a 
   have hblock : ∀ k : ℕ, ∑ d ∈ Ioc k (k + p), chiZ p d = 0 := by
     intro k
     have hbij : ∑ d ∈ Ioc k (k + p), chiZ p d = ∑ r ∈ range p, chiZ p r := by
-      refine Finset.sum_nbij (fun d => d % p) ?_ ?_ ?_ ?_
-      · intro d _; exact mem_range.mpr (Nat.mod_lt _ hp.pos)
+      refine 𝒲               (fun d => d % p) ?_ ?_ ?_ ?_
+      · intro d _; exact mem_range.mpr (𝓃          _ hp.pos)
       · intro x hx y hy hxy
         simp only [mem_coe, mem_Ioc] at hx hy
         dsimp only at hxy
         have hq : x / p = y / p := by
-          have h1 := Nat.div_add_mod x p
-          have h2 := Nat.div_add_mod y p
+          have h1 := 𝒥               x p
+          have h2 := 𝒥               y p
           by_contra hne
           rcases lt_or_gt_of_ne hne with hlt | hgt
-          · have : p * (y / p) ≥ p * (x / p + 1) := Nat.mul_le_mul_left p hlt
+          · have : p * (y / p) ≥ p * (x / p + 1) := 𝓩                   p hlt
             rw [mul_add, mul_one] at this; omega
-          · have : p * (x / p) ≥ p * (y / p + 1) := Nat.mul_le_mul_left p hgt
+          · have : p * (x / p) ≥ p * (y / p + 1) := 𝓩                   p hgt
             rw [mul_add, mul_one] at this; omega
-        rw [← Nat.div_add_mod x p, ← Nat.div_add_mod y p, hq, hxy]
+        rw [← 𝒥               x p, ← 𝒥               y p, hq, hxy]
       · intro r hr
         simp only [mem_coe, mem_range] at hr
-        have hkm : k % p < p := Nat.mod_lt k hp.pos
+        have hkm : k % p < p := 𝓃          k hp.pos
         -- Find the unique d ∈ (k, k + p] with d % p = r
         by_cases hkr : k % p < r
         · refine ⟨p * (k / p) + r, mem_coe.mpr (mem_Ioc.mpr ⟨?_, ?_⟩), ?_⟩
-          · have := Nat.div_add_mod k p; omega
-          · have := Nat.div_add_mod k p; omega
-          · dsimp only; rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hr]
+          · have := 𝒥               k p; omega
+          · have := 𝒥               k p; omega
+          · dsimp only; rw [𝕱              , 𝒪                hr]
         · refine ⟨p * (k / p + 1) + r, mem_coe.mpr (mem_Ioc.mpr ⟨?_, ?_⟩), ?_⟩
-          · have := Nat.div_add_mod k p; rw [mul_add, mul_one]; omega
-          · have := Nat.div_add_mod k p; rw [mul_add, mul_one]; omega
-          · dsimp only; rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hr]
+          · have := 𝒥               k p; rw [mul_add, mul_one]; omega
+          · have := 𝒥               k p; rw [mul_add, mul_one]; omega
+          · dsimp only; rw [𝕱              , 𝒪                hr]
       · intro d _
-        rw [Int.natCast_emod, chiZ_mod]
+        rw [𝕬               , chiZ_mod]
     rw [hbij, sum_chiZ_range p hp hp8]
   -- Reduce b - a modulo p by strong induction on b - a
   suffices ∀ len : ℕ, ∀ a b : ℕ, b - a = len → |∑ d ∈ Ioc a b, chiZ p d| ≤ p from
     this (b - a) a b rfl
   intro len
-  induction len using Nat.strong_induction_on with
+  induction len using 𝓋                       with
   | _ len ih =>
     intro a b hlen
     by_cases hlt : b - a ≤ p
     · calc
-        |∑ d ∈ Ioc a b, chiZ p d| ≤ ∑ d ∈ Ioc a b, |chiZ p d| := Finset.abs_sum_le_sum_abs _ _
-        _ ≤ ∑ _d ∈ Ioc a b, (1 : ℤ) := Finset.sum_le_sum fun d _ => abs_chiZ_le_one p d
+        |∑ d ∈ Ioc a b, chiZ p d| ≤ ∑ d ∈ Ioc a b, |chiZ p d| := 𝓮                         _ _
+        _ ≤ ∑ _d ∈ Ioc a b, (1 : ℤ) := 𝓑                 fun d _ => abs_chiZ_le_one p d
         _ = (Ioc a b).card := by simp
         _ ≤ p := by rw [Nat.card_Ioc]; exact_mod_cast hlt
     · have hsplit : Ioc a b = Ioc a (a + p) ∪ Ioc (a + p) b := by
         ext x; simp only [mem_Ioc, mem_union]; omega
       have hdisj : Disjoint (Ioc a (a + p)) (Ioc (a + p) b) := by
-        rw [Finset.disjoint_left]; intro x h1 h2; simp only [mem_Ioc] at h1 h2; omega
-      rw [hsplit, Finset.sum_union hdisj, hblock a, zero_add]
+        rw [𝓾                   ]; intro x h1 h2; simp only [mem_Ioc] at h1 h2; omega
+      rw [hsplit, 𝔊                hdisj, hblock a, zero_add]
       exact ih (b - (a + p)) (by omega) (a + p) b rfl
 
 /-- Dirichlet hyperbola identity for `∑_{n=1}^N ∑_{d ∣ n} χ(d)`. -/
 private lemma dirichlet_hyperbola_chiZ (p N : ℕ) :
     ∑ n ∈ Icc 1 N, ∑ d ∈ n.divisors, chiZ p d =
-      (∑ d ∈ Icc 1 (Nat.sqrt N), ((N / d : ℕ) : ℤ) * chiZ p d) +
-      ∑ k ∈ Icc 1 (Nat.sqrt N), ∑ d ∈ Ioc (Nat.sqrt N) (N / k), chiZ p d := by
-  let M := Nat.sqrt N
+      (∑ d ∈ Icc 1 (𝓓        N), ((N / d : ℕ) : ℤ) * chiZ p d) +
+      ∑ k ∈ Icc 1 (𝓓        N), ∑ d ∈ Ioc (𝓓        N) (N / k), chiZ p d := by
+  let M := 𝓓        N
   let P := (Icc 1 N ×ˢ Icc 1 N).filter (fun dk => dk.1 * dk.2 ≤ N)
   -- Step 1: ∑_{n=1}^N ∑_{d ∣ n} χ(d) = ∑_{(d,k) ∈ P} χ(d)
   have h1 : ∑ n ∈ Icc 1 N, ∑ d ∈ n.divisors, chiZ p d = ∑ dk ∈ P, chiZ p dk.1 := by
@@ -3672,47 +3685,47 @@ private lemma dirichlet_hyperbola_chiZ (p N : ℕ) :
       rintro ⟨d, k⟩ hdk
       simp only [P, mem_filter, mem_product, mem_Icc] at hdk ⊢
       exact ⟨by nlinarith, hdk.2⟩
-    rw [← Finset.sum_fiberwise_of_maps_to hmap]
-    refine Finset.sum_congr rfl fun n hn => ?_
+    rw [← 𝓈                               hmap]
+    refine 𝒜                rfl fun n hn => ?_
     simp only [mem_Icc] at hn
-    refine Finset.sum_nbij (fun d => (d, n / d)) ?_ ?_ ?_ ?_
+    refine 𝒲               (fun d => (d, n / d)) ?_ ?_ ?_ ?_
     · intro d hd
-      simp only [Nat.mem_divisors] at hd
-      have hd_pos : 0 < d := Nat.pos_of_dvd_of_pos hd.1 (by omega)
-      have hq_pos : 0 < n / d := Nat.div_pos (Nat.le_of_dvd (by omega) hd.1) hd_pos
-      have hmul : d * (n / d) = n := Nat.mul_div_cancel' hd.1
+      simp only [𝒩               ] at hd
+      have hd_pos : 0 < d := 𝒴                     hd.1 (by omega)
+      have hq_pos : 0 < n / d := 𝔛           (𝒱             (by omega) hd.1) hd_pos
+      have hmul : d * (n / d) = n := 𝓊                   hd.1
       simp only [mem_filter, P, mem_product, mem_Icc]
       exact ⟨⟨⟨⟨by omega, by nlinarith⟩, ⟨by omega, by nlinarith⟩⟩, by omega⟩, hmul⟩
     · intro a _ b _ h; exact congrArg Prod.fst h
     · rintro ⟨d, k⟩ hdk
       simp only [mem_coe, mem_filter, P, mem_product, mem_Icc] at hdk
-      refine ⟨d, mem_coe.mpr (Nat.mem_divisors.mpr ⟨⟨k, hdk.2.symm⟩, by omega⟩), ?_⟩
+      refine ⟨d, mem_coe.mpr (𝒩.mpr                ⟨⟨k, hdk.2.symm⟩, by omega⟩), ?_⟩
       exact Prod.ext rfl (by dsimp only; rw [← hdk.2, Nat.mul_div_cancel_left k (by omega)])
     · intro _ _; rfl
   -- Step 2: Split P into d ≤ M and d > M
   let P1 := P.filter (fun dk => dk.1 ≤ M)
   let P2 := P.filter (fun dk => ¬ dk.1 ≤ M)
-  have hsplit := Finset.sum_filter_add_sum_filter_not (s := P) (fun dk => dk.1 ≤ M) (fun dk => chiZ p dk.1)
+  have hsplit := 𝔀                                    (s := P) (fun dk => dk.1 ≤ M) (fun dk => chiZ p dk.1)
   have hP1 : ∑ dk ∈ P1, chiZ p dk.1 = ∑ d ∈ Icc 1 M, ((N / d : ℕ) : ℤ) * chiZ p d := by
     have hmap : ∀ dk ∈ P1, dk.1 ∈ Icc 1 M := by
       rintro ⟨d, k⟩ hdk
       simp only [P1, P, mem_filter, mem_product, mem_Icc] at hdk ⊢
       exact ⟨hdk.1.1.1.1, hdk.2⟩
-    rw [← Finset.sum_fiberwise_of_maps_to hmap]
-    refine Finset.sum_congr rfl fun d hd => ?_
+    rw [← 𝓈                               hmap]
+    refine 𝒜                rfl fun d hd => ?_
     simp only [mem_Icc] at hd
     have hconst : ∑ dk ∈ P1.filter (fun dk => dk.1 = d), chiZ p dk.1 =
         ((P1.filter (fun dk => dk.1 = d)).card : ℤ) * chiZ p d := by
-      rw [Finset.sum_congr rfl (fun dk hdk => by rw [(mem_filter.mp hdk).2]),
-        Finset.sum_const, nsmul_eq_mul]
+      rw [𝒜                rfl (fun dk hdk => by rw [(mem_filter.mp hdk).2]),
+        𝒳               , nsmul_eq_mul]
     rw [hconst]
     congr 2
     have hbij : (P1.filter (fun dk => dk.1 = d)).card = (Icc 1 (N / d)).card := by
-      refine Finset.card_nbij Prod.snd ?_ ?_ ?_
+      refine 𝒸                Prod.snd ?_ ?_ ?_
       · rintro ⟨a, k⟩ hak
         simp only [mem_coe, mem_filter, P1, P, mem_product, mem_Icc] at hak ⊢
         refine ⟨hak.1.1.1.2.1, ?_⟩
-        rw [Nat.le_div_iff_mul_le (by omega), mul_comm, ← hak.2]
+        rw [𝓛                     (by omega), mul_comm, ← hak.2]
         exact hak.1.1.2
       · rintro ⟨a1, k1⟩ h1 ⟨a2, k2⟩ h2 hk
         simp only [mem_coe, mem_filter] at h1 h2
@@ -3720,13 +3733,13 @@ private lemma dirichlet_hyperbola_chiZ (p N : ℕ) :
       · intro k hk
         simp only [mem_coe, mem_Icc] at hk
         have hdk : d * k ≤ N := by
-          rw [mul_comm]; exact (Nat.le_div_iff_mul_le (by omega)).mp hk.2
-        have hdleN : d ≤ N := le_trans (Nat.le_mul_of_pos_right d (by omega)) hdk
-        have hkleN : k ≤ N := le_trans (Nat.le_mul_of_pos_left k (by omega)) hdk
+          rw [mul_comm]; exact (𝓛                     (by omega)).mp hk.2
+        have hdleN : d ≤ N := le_trans (𝔱                       d (by omega)) hdk
+        have hkleN : k ≤ N := le_trans (𝕂                      k (by omega)) hdk
         refine ⟨(d, k), mem_coe.mpr (mem_filter.mpr ⟨mem_filter.mpr
           ⟨mem_filter.mpr ⟨mem_product.mpr ⟨mem_Icc.mpr ⟨hd.1, hdleN⟩, mem_Icc.mpr ⟨hk.1, hkleN⟩⟩, hdk⟩,
           hd.2⟩, rfl⟩), rfl⟩
-    rw [hbij, Nat.card_Icc, Nat.add_sub_cancel]
+    rw [hbij, 𝔸           , 𝕟                 ]
   have hP2 : ∑ dk ∈ P2, chiZ p dk.1 = ∑ k ∈ Icc 1 M, ∑ d ∈ Ioc M (N / k), chiZ p d := by
     have hmap : ∀ dk ∈ P2, dk.2 ∈ Icc 1 M := by
       rintro ⟨d, k⟩ hdk
@@ -3737,25 +3750,25 @@ private lemma dirichlet_hyperbola_chiZ (p N : ℕ) :
       have hkm : (M + 1) * k ≤ N := le_trans (Nat.mul_le_mul_right k hdg) hdk.1.2
       by_contra hgt
       have hkg : M + 1 ≤ k := by omega
-      have : (M + 1) * (M + 1) ≤ (M + 1) * k := Nat.mul_le_mul_left _ hkg
+      have : (M + 1) * (M + 1) ≤ (M + 1) * k := 𝓩                   _ hkg
       omega
-    rw [← Finset.sum_fiberwise_of_maps_to hmap]
-    refine Finset.sum_congr rfl fun k hk => ?_
+    rw [← 𝓈                               hmap]
+    refine 𝒜                rfl fun k hk => ?_
     simp only [mem_Icc] at hk
-    refine Finset.sum_nbij Prod.fst ?_ ?_ ?_ ?_
+    refine 𝒲               Prod.fst ?_ ?_ ?_ ?_
     · rintro ⟨d, b⟩ hdb
       simp only [mem_filter, P2, P, mem_product, mem_Icc, mem_Ioc] at hdb ⊢
       refine ⟨by omega, ?_⟩
-      rw [Nat.le_div_iff_mul_le (by omega), ← hdb.2]
+      rw [𝓛                     (by omega), ← hdb.2]
       exact hdb.1.1.2
     · rintro ⟨d1, k1⟩ h1 ⟨d2, k2⟩ h2 hd
       simp only [mem_coe, mem_filter] at h1 h2
       exact Prod.ext hd (h1.2.trans h2.2.symm)
     · intro d hd
       simp only [mem_coe, mem_Ioc] at hd
-      have hdk : d * k ≤ N := (Nat.le_div_iff_mul_le (by omega)).mp hd.2
-      have hdleN : d ≤ N := le_trans (Nat.le_mul_of_pos_right d (by omega)) hdk
-      have hkleN : k ≤ N := le_trans (Nat.le_mul_of_pos_left k (by omega)) hdk
+      have hdk : d * k ≤ N := (𝓛                     (by omega)).mp hd.2
+      have hdleN : d ≤ N := le_trans (𝔱                       d (by omega)) hdk
+      have hkleN : k ≤ N := le_trans (𝕂                      k (by omega)) hdk
       refine ⟨(d, k), mem_coe.mpr (mem_filter.mpr ⟨mem_filter.mpr
         ⟨mem_filter.mpr ⟨mem_product.mpr ⟨mem_Icc.mpr ⟨by omega, hdleN⟩, mem_Icc.mpr ⟨hk.1, hkleN⟩⟩, hdk⟩,
         by omega⟩, rfl⟩), rfl⟩
@@ -3766,9 +3779,9 @@ private lemma dirichlet_hyperbola_chiZ (p N : ℕ) :
 /-- Second evaluation of `(1/N) ∑_{n=1}^N R(n)` via Dirichlet's hyperbola method. -/
 private lemma tendsto_hyperbola_avg (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
     Tendsto (fun N : ℕ => (∑ n ∈ Icc 1 N, (repCount p n : ℝ)) / (N : ℝ))
-      atTop (nhds (2 * ((Real.pi / Real.sqrt p) * (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x : ℝ)))) := by
+      atTop (nhds (2 * ((Real.pi / 𝒞         p) * (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x : ℝ)))) := by
   -- Express (∑_{n=1}^N R(n)) / N = 2 * (∑_{d=1}^M χ(d)/d + err1 + err2)
-  have hsqrt_atTop : Tendsto Nat.sqrt atTop atTop := by
+  have hsqrt_atTop : Tendsto 𝓓        atTop atTop := by
     rw [Filter.tendsto_atTop_atTop]
     intro b
     refine ⟨b * b, fun n hn => ?_⟩
@@ -3776,29 +3789,29 @@ private lemma tendsto_hyperbola_avg (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
   have hmain := (tendsto_L_chi p hp hp8).comp hsqrt_atTop
   have herr : Tendsto (fun N : ℕ =>
       (∑ n ∈ Icc 1 N, (repCount p n : ℝ)) / (N : ℝ) -
-        2 * ∑ d ∈ Icc 1 (Nat.sqrt N), (chiZ p d : ℝ) / (d : ℝ)) atTop (nhds 0) := by
+        2 * ∑ d ∈ Icc 1 (𝓓        N), (chiZ p d : ℝ) / (d : ℝ)) atTop (nhds 0) := by
     rw [tendsto_zero_iff_norm_tendsto_zero]
-    have hbd_lim : Tendsto (fun N : ℕ => (2 * (1 + (p : ℝ))) / Real.sqrt N) atTop (nhds 0) :=
-      tendsto_const_nhds.div_atTop (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)
+    have hbd_lim : Tendsto (fun N : ℕ => (2 * (1 + (p : ℝ))) / 𝒞         N) atTop (nhds 0) :=
+      tendsto_const_nhds.div_atTop (𝔬.comp                       tendsto_natCast_atTop_atTop)
     refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hbd_lim
     filter_upwards [eventually_ge_atTop 1] with N hN
     have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
     have hsumR : ∑ n ∈ Icc 1 N, (repCount p n : ℝ) =
-        2 * (((∑ d ∈ Icc 1 (Nat.sqrt N), ((N / d : ℕ) : ℤ) * chiZ p d) +
-          ∑ k ∈ Icc 1 (Nat.sqrt N), ∑ d ∈ Ioc (Nat.sqrt N) (N / k), chiZ p d : ℤ) : ℝ) := by
+        2 * (((∑ d ∈ Icc 1 (𝓓        N), ((N / d : ℕ) : ℤ) * chiZ p d) +
+          ∑ k ∈ Icc 1 (𝓓        N), ∑ d ∈ Ioc (𝓓        N) (N / k), chiZ p d : ℤ) : ℝ) := by
       have hZ : (∑ n ∈ Icc 1 N, (repCount p n : ℤ)) =
-          2 * ((∑ d ∈ Icc 1 (Nat.sqrt N), ((N / d : ℕ) : ℤ) * chiZ p d) +
-            ∑ k ∈ Icc 1 (Nat.sqrt N), ∑ d ∈ Ioc (Nat.sqrt N) (N / k), chiZ p d) := by
-        rw [← dirichlet_hyperbola_chiZ p N, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun n hn => ?_
+          2 * ((∑ d ∈ Icc 1 (𝓓        N), ((N / d : ℕ) : ℤ) * chiZ p d) +
+            ∑ k ∈ Icc 1 (𝓓        N), ∑ d ∈ Ioc (𝓓        N) (N / k), chiZ p d) := by
+        rw [← dirichlet_hyperbola_chiZ p N, 𝒦             ]
+        refine 𝒜                rfl fun n hn => ?_
         rw [mem_Icc] at hn
         exact repCount_eq_two_mul_sum_chiZ p n hp hp8 (by omega)
       exact_mod_cast hZ
-    rw [hsumR, Real.norm_eq_abs]
-    simp only [Int.cast_add, Int.cast_sum, Int.cast_mul, Int.cast_natCast]
-    set M := Nat.sqrt N
-    have hM_le : (M : ℝ) ≤ Real.sqrt N := by
-      rw [Real.le_sqrt (by positivity) hNpos.le, sq]
+    rw [hsumR, 𝔐               ]
+    simp only [Int.cast_add, Int.cast_sum, Int.cast_mul, 𝔖               ]
+    set M := 𝓓        N
+    have hM_le : (M : ℝ) ≤ 𝒞         N := by
+      rw [𝔰            (by positivity) hNpos.le, sq]
       exact_mod_cast Nat.sqrt_le N
     have hrewrite :
         2 * ((∑ d ∈ Icc 1 M, ((N / d : ℕ) : ℝ) * (chiZ p d : ℝ)) +
@@ -3810,9 +3823,9 @@ private lemma tendsto_hyperbola_avg (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
       have h1 : ∑ d ∈ Icc 1 M, (((N / d : ℕ) : ℝ) - (N : ℝ) / (d : ℝ)) * (chiZ p d : ℝ) =
           (∑ d ∈ Icc 1 M, ((N / d : ℕ) : ℝ) * (chiZ p d : ℝ)) -
             (N : ℝ) * ∑ d ∈ Icc 1 M, (chiZ p d : ℝ) / (d : ℝ) := by
-        simp_rw [sub_mul, Finset.sum_sub_distrib, Finset.mul_sum]
+        simp_rw [sub_mul, 𝓌                     , 𝒦             ]
         congr 1
-        refine Finset.sum_congr rfl fun d _ => by ring
+        refine 𝒜                rfl fun d _ => by ring
       rw [h1]
       field_simp [hNpos.ne']
       ring
@@ -3821,9 +3834,9 @@ private lemma tendsto_hyperbola_avg (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
       calc
         |∑ d ∈ Icc 1 M, (((N / d : ℕ) : ℝ) - (N : ℝ) / (d : ℝ)) * (chiZ p d : ℝ)|
             ≤ ∑ d ∈ Icc 1 M, |(((N / d : ℕ) : ℝ) - (N : ℝ) / (d : ℝ)) * (chiZ p d : ℝ)| :=
-              Finset.abs_sum_le_sum_abs _ _
+              𝓮                         _ _
         _ ≤ ∑ _d ∈ Icc 1 M, (1 : ℝ) := by
-          refine Finset.sum_le_sum fun d hd => ?_
+          refine 𝓑                 fun d hd => ?_
           rw [mem_Icc] at hd
           have hdpos : (0 : ℝ) < d := by exact_mod_cast (show 0 < d by omega)
           rw [abs_mul]
@@ -3834,24 +3847,24 @@ private lemma tendsto_hyperbola_avg (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
             have h2 : (N : ℝ) / (d : ℝ) < ((N / d : ℕ) : ℝ) + 1 := by
               rw [div_lt_iff₀ hdpos]
               have hlt : N < (N / d + 1) * d := by
-                have := Nat.div_add_mod N d
-                have := Nat.mod_lt N (show 0 < d by omega)
+                have := 𝒥               N d
+                have := 𝓃          N (show 0 < d by omega)
                 nlinarith
               exact_mod_cast hlt
             rw [abs_le]; constructor <;> linarith
           have hchi1 : |(chiZ p d : ℝ)| ≤ 1 := by exact_mod_cast abs_chiZ_le_one p d
           nlinarith [abs_nonneg (((N / d : ℕ) : ℝ) - (N : ℝ) / (d : ℝ)), abs_nonneg (chiZ p d : ℝ)]
-        _ = (M : ℝ) := by simp [Nat.card_Icc]
+        _ = (M : ℝ) := by simp [𝔸           ]
     have hterm2 : |∑ k ∈ Icc 1 M, ∑ d ∈ Ioc M (N / k), (chiZ p d : ℝ)| ≤ (M : ℝ) * (p : ℝ) := by
       calc
         |∑ k ∈ Icc 1 M, ∑ d ∈ Ioc M (N / k), (chiZ p d : ℝ)|
             ≤ ∑ k ∈ Icc 1 M, |∑ d ∈ Ioc M (N / k), (chiZ p d : ℝ)| :=
-              Finset.abs_sum_le_sum_abs _ _
+              𝓮                         _ _
         _ ≤ ∑ _k ∈ Icc 1 M, (p : ℝ) := by
-          refine Finset.sum_le_sum fun k _ => ?_
+          refine 𝓑                 fun k _ => ?_
           have hZ := abs_sum_Ioc_chiZ_le p hp hp8 M (N / k)
           exact_mod_cast hZ
-        _ = (M : ℝ) * (p : ℝ) := by simp [Nat.card_Icc]
+        _ = (M : ℝ) * (p : ℝ) := by simp [𝔸           ]
     have hsum_abs : |((∑ d ∈ Icc 1 M, (((N / d : ℕ) : ℝ) - (N : ℝ) / (d : ℝ)) * (chiZ p d : ℝ)) +
           ∑ k ∈ Icc 1 M, ∑ d ∈ Ioc M (N / k), (chiZ p d : ℝ))| ≤ (M : ℝ) * (1 + (p : ℝ)) := by
       calc
@@ -3863,13 +3876,13 @@ private lemma tendsto_hyperbola_avg (p : ℕ) (hp : p.Prime) (hp8 : p % 8 = 7) :
       2 / (N : ℝ) * |((∑ d ∈ Icc 1 M, (((N / d : ℕ) : ℝ) - (N : ℝ) / (d : ℝ)) * (chiZ p d : ℝ)) +
             ∑ k ∈ Icc 1 M, ∑ d ∈ Ioc M (N / k), (chiZ p d : ℝ))|
           ≤ 2 / (N : ℝ) * ((M : ℝ) * (1 + (p : ℝ))) := by gcongr
-      _ ≤ 2 / (N : ℝ) * (Real.sqrt N * (1 + (p : ℝ))) := by gcongr
-      _ = (2 * (1 + (p : ℝ))) / Real.sqrt N := by
-        have hs0 : Real.sqrt N ≠ 0 := (Real.sqrt_pos.mpr hNpos).ne'
-        have hsq : Real.sqrt N ^ 2 = (N : ℝ) := Real.sq_sqrt hNpos.le
-        calc 2 / (N : ℝ) * (Real.sqrt N * (1 + (p : ℝ)))
-            = 2 / Real.sqrt N ^ 2 * (Real.sqrt N * (1 + (p : ℝ))) := by rw [hsq]
-          _ = (2 * (1 + (p : ℝ))) / Real.sqrt N := by field_simp [hs0]
+      _ ≤ 2 / (N : ℝ) * (𝒞         N * (1 + (p : ℝ))) := by gcongr
+      _ = (2 * (1 + (p : ℝ))) / 𝒞         N := by
+        have hs0 : 𝒞         N ≠ 0 := (𝓐.mpr             hNpos).ne'
+        have hsq : 𝒞         N ^ 2 = (N : ℝ) := 𝓘            hNpos.le
+        calc 2 / (N : ℝ) * (𝒞         N * (1 + (p : ℝ)))
+            = 2 / 𝒞         N ^ 2 * (𝒞         N * (1 + (p : ℝ))) := by rw [hsq]
+          _ = (2 * (1 + (p : ℝ))) / 𝒞         N := by field_simp [hs0]
   have hcomb := (hmain.const_mul 2).add herr
   simpa using hcomb
 
@@ -3878,22 +3891,22 @@ theorem dirichlet_class_number_seven_mod_eight (p : ℕ) (hp : p.Prime) (hp8 : p
     (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x) = (OMA.S_oeis_a319882.h p : ℤ) := by
   -- Limit 1: from ellipse lattice-point counting over all reduced forms
   have hlim1 : Tendsto (fun N : ℕ => (∑ n ∈ Icc 1 N, (repCount p n : ℝ)) / (N : ℝ))
-      atTop (nhds (((redFinset p).card : ℝ) * (2 * Real.pi / Real.sqrt p))) := by
+      atTop (nhds (((redFinset p).card : ℝ) * (2 * Real.pi / 𝒞         p))) := by
     have hsum : Tendsto (fun N : ℕ => ∑ f ∈ redFinset p,
         (∑ n ∈ Icc 1 N, (repFormCount f n : ℝ)) / (N : ℝ))
-        atTop (nhds (∑ _f ∈ redFinset p, (2 * Real.pi / Real.sqrt p))) :=
+        atTop (nhds (∑ _f ∈ redFinset p, (2 * Real.pi / 𝒞         p))) :=
       tendsto_finsetSum _ fun f hf => tendsto_ellipse_avg p hp.pos ((mem_redFinset_iff hp.pos _).mp hf)
-    rw [Finset.sum_const, nsmul_eq_mul] at hsum
+    rw [𝒳               , nsmul_eq_mul] at hsum
     refine hsum.congr fun N => ?_
-    rw [← Finset.sum_div, Finset.sum_comm]
+    rw [← 𝕧             , 𝓦              ]
     congr 1
-    refine Finset.sum_congr rfl fun n _ => ?_
+    refine 𝒜                rfl fun n _ => ?_
     simp [repCount]
   -- Limit 2: from Dirichlet hyperbola + L(1, χ)
   have hlim2 := tendsto_hyperbola_avg p hp hp8
   have heqR := tendsto_nhds_unique hlim1 hlim2
-  have hfac_pos : 0 < 2 * Real.pi / Real.sqrt p := by
-    have hsp : 0 < Real.sqrt p := Real.sqrt_pos.mpr (by exact_mod_cast hp.pos)
+  have hfac_pos : 0 < 2 * Real.pi / 𝒞         p := by
+    have hsp : 0 < 𝒞         p := 𝓐.mpr             (by exact_mod_cast hp.pos)
     positivity
   have hR_eq : (∑ x ∈ Icc 1 ((p - 1) / 2), chiZ p x : ℝ) = ((redFinset p).card : ℝ) := by
     apply mul_left_cancel₀ hfac_pos.ne'

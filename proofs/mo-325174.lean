@@ -1,6 +1,21 @@
 import OMAStatements.S_mo_325174
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+open Algebra renaming subset_adjoin → 𝒦,trdeg → 𝒩,adjoin_induction → 𝓂,adjoin → 𝓅,IsIntegral → 𝓘,adjoin_le_iff → 𝓦,ofId → 𝔙,algebraMap_self → 𝔵
+open Algebra.FiniteType renaming trans → 𝔒,of_surjective → 𝔓,isNoetherianRing → 𝔔,adjoin_of_finite → 𝔖
+open Finset renaming mem_univ → 𝒯,mem_coe → 𝒵,mem_union_left → 𝒶,sum_congr → 𝒽,mem_erase → 𝒾,sum_eq_single → 𝒿,mem_image → 𝓆,univ → 𝓇,mem_image_of_mem → 𝓑,sum_eq_zero → 𝓙,mem_filter → 𝓛,mem_union_right → 𝓣,mul_prod_erase → 𝓨,mem_singleton → 𝓪,prod_eq_zero → 𝓭,prod_congr → 𝓯,mem_insert → 𝓰,mem_union → 𝓴,prod_bij → 𝓷,prod_const → 𝔅,card_univ → 𝔍,sum_mul → 𝔐,mul_sum → 𝔑,sum_subset → 𝕊,sum_le_sum → 𝕌,sum_filter_add_sum_filter_not → 𝕍,sum_comm → 𝕎,sum_bij → 𝕏,sum_attach → 𝕐,subset_univ → 𝕒,prod_pow_eq_pow_sum → 𝕓,prod_const_one → 𝕔,mem_singleton_self → 𝕕,mem_insert_self → 𝕖,mem_insert_of_mem → 𝕗,mem_attach → 𝕘,finite_toSet → 𝕙,dvd_sum → 𝕚,coe_singleton → 𝕛,coe_empty → 𝕜,card_erase_of_mem → 𝕝,card_eq_zero → 𝕞,add_sum_erase → 𝕟
+open Fintype renaming card_fin → 𝓠,card_subtype_compl → 𝓺,card → 𝓽,card_unique → 𝔁,equivFin → 𝔄,card_sum → 𝔲,card_prod → 𝔳,card_coe → 𝔴
+open Function renaming Surjective → 𝒰,Injective → 𝒻,RightInverse → 𝓾,LeftInverse → 𝓿
+open Int renaming units_eq_one_or → 𝔊
+open Matrix renaming of → 𝓀,of_apply → 𝓌,map_apply → 𝓖,one_apply → 𝔇,mul_apply → 𝔈,det_apply → 𝔉,smul_apply → 𝔷,mul_adjugate → 𝔹,ext → 𝔾,diagonal_apply → 𝕀,diagonal → 𝕁,det_one → 𝕂,det_mul → 𝕃,det_eq_zero_of_column_eq_zero → 𝕄,det_diagonal → 𝕆
+open Multiset renaming mem_toFinset → 𝓒,mem_cons_of_mem → 𝓚,mem_cons_self → 𝓼,prod_cons → 𝔀,prod_zero → 𝔮,induction_on → 𝔯,induction → 𝔰,dvd_prod → 𝔱
+open MvPolynomial renaming X → 𝒜,aeval_X → 𝒞,aeval → 𝒢,C → 𝒥,algebraMap_eq → 𝒪,algHom_ext → 𝒬,coeff → 𝒱,monomial_eq → 𝒲,aeval_C → 𝒳,induction_on → 𝒴,mem_support_iff → 𝒸,aeval_monomial → 𝒹,coeff_zero → 𝓁,optionEquivLeft_X_some → 𝓃,coeff_monomial → 𝓈,C_mul_monomial → 𝓉,mem_degrees → 𝓋,vars_def → 𝓎,rename_X → 𝓏,monomial → 𝓐,rename → 𝓔,renameEquiv → 𝓗,optionEquivLeft_X_none → 𝓧,vars_rename → 𝓵,coeff_sum → 𝓸,coeff_X → 𝓻,ringKrullDim_of_isNoetherianRing → 𝔞,rename_injective → 𝔟,optionEquivLeft → 𝔡,notMem_support_iff → 𝔢,coeff_sub → 𝔣,coeff_C_mul → 𝔤,coeff_C → 𝔥,C_injective → 𝔦
+open Nat renaming lt_succ_of_le → 𝒷,card_eq_fintype_card → 𝓍,le_of_succ_le → 𝓓,zero_lt_succ → 𝓥,card_fin → 𝓩,cast_injective → 𝓳,card → 𝓶,lt_succ_self → 𝓹,le_of_lt_succ → 𝔏,succ_ne_zero → 𝔘,lt_one_iff → 𝔚,le_trans → 𝔛,zero_le → 𝔜
+open Order renaming krullDim → 𝓫,height → 𝓲
+open Polynomial renaming C → 𝓜,X → 𝓬,coeff → 𝓮,coeff_C_mul_X_pow → 𝓱,natDegree_le_of_dvd → 𝔧,natDegree_C → 𝔨,map_injective → 𝔩,le_natDegree_of_ne_zero → 𝔪,finsetSum_coeff → 𝔫,aeval_def → 𝔬,aeval → 𝔭
+open Ring renaming krullDimLE_iff → 𝔃,KrullDimLE → 𝔗,krullDimLE_zero_iff → 𝕠
+open Set renaming range → 𝓊,singleton_subset_iff → 𝓢
+
 
 namespace OMA.P_mo_325174
 
@@ -11,22 +26,22 @@ open OMA.S_mo_325174
 section KrullTrdeg
 
 lemma ringKrullDim_field (k : Type*) [Field k] : ringKrullDim k = 0 := by
-  have h0 : Ring.KrullDimLE 0 k := by
-    rw [Ring.krullDimLE_zero_iff]
+  have h0 : 𝔗               0 k := by
+    rw [𝕠                       ]
     intro I hI
     have hbot : I = ⊥ := (Ideal.eq_bot_or_top I).resolve_right hI.ne_top
     rw [hbot]
     exact Ideal.bot_isMaximal
-  exact le_antisymm (by simpa using Ring.krullDimLE_iff.mp h0) ringKrullDim_nonneg_of_nontrivial
+  exact le_antisymm (by simpa using 𝔃.mp                   h0) ringKrullDim_nonneg_of_nontrivial
 
 lemma ringKrullDim_mvPolynomial_field (k : Type*) [Field k] (ι : Type*) [Finite ι] :
-    ringKrullDim (MvPolynomial ι k) = (Nat.card ι : ℕ) := by
-  rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_field, zero_add]
+    ringKrullDim (MvPolynomial ι k) = (𝓶        ι : ℕ) := by
+  rw [𝔞                                            , ringKrullDim_field, zero_add]
 
 lemma ringKrullDim_le_of_isIntegral {R S : Type*} [CommRing R] [CommRing S]
-    [Algebra R S] [Algebra.IsIntegral R S] :
+    [Algebra R S] [𝓘                  R S] :
     ringKrullDim S ≤ ringKrullDim R := by
-  unfold ringKrullDim Order.krullDim
+  unfold ringKrullDim 𝓫             
   refine iSup_le fun p => ?_
   let q : LTSeries (PrimeSpectrum R) :=
     { length := p.length
@@ -38,50 +53,50 @@ lemma ringKrullDim_le_of_isIntegral {R S : Type*} [CommRing R] [CommRing S]
   exact le_iSup (fun s : LTSeries (PrimeSpectrum R) => (s.length : WithBot ℕ∞)) q
 
 lemma ringKrullDim_ge_of_isIntegral_of_injective {R S : Type*} [CommRing R] [CommRing S]
-    [Algebra R S] [Algebra.IsIntegral R S] (hinj : Function.Injective (algebraMap R S)) :
+    [Algebra R S] [𝓘                  R S] (hinj : 𝒻                  (algebraMap R S)) :
     ringKrullDim R ≤ ringKrullDim S := by
-  unfold ringKrullDim Order.krullDim
+  unfold ringKrullDim 𝓫             
   refine iSup_le fun p => ?_
   have hex : ∀ m (hm : m ≤ p.length),
       ∃ q : Fin (m + 1) → PrimeSpectrum S,
         (∀ i : Fin m, q i.castSucc < q i.succ) ∧
         (∀ i : Fin (m + 1),
           (q i).asIdeal.comap (algebraMap R S) =
-            (p ⟨i.1, Nat.lt_succ_of_le (Nat.le_trans (Nat.le_of_lt_succ i.2) hm)⟩).asIdeal) := by
+            (p ⟨i.1, 𝒷                 (𝔛            (𝔏                 i.2) hm)⟩).asIdeal) := by
     intro m
     induction m with
     | zero =>
       intro _
-      have hle : (⊥ : Ideal S).comap (algebraMap R S) ≤ (p ⟨0, Nat.zero_lt_succ _⟩).asIdeal := by
+      have hle : (⊥ : Ideal S).comap (algebraMap R S) ≤ (p ⟨0, 𝓥                _⟩).asIdeal := by
         intro x hx
         have h0 : algebraMap R S x = 0 := hx
         have hx0 : x = 0 := hinj (by simpa using h0)
         rw [hx0]
-        exact (p ⟨0, Nat.zero_lt_succ _⟩).asIdeal.zero_mem
+        exact (p ⟨0, 𝓥                _⟩).asIdeal.zero_mem
       obtain ⟨Q, _, hQprime, hQcomap⟩ :=
-        Ideal.exists_ideal_over_prime_of_isIntegral (p ⟨0, Nat.zero_lt_succ _⟩).asIdeal
+        Ideal.exists_ideal_over_prime_of_isIntegral (p ⟨0, 𝓥                _⟩).asIdeal
           (⊥ : Ideal S) hle
       refine ⟨fun _ => ⟨Q, hQprime⟩, fun i => Fin.elim0 i, fun i => ?_⟩
-      have hi : i.1 = 0 := Nat.lt_one_iff.mp i.2
-      have hidx : (⟨i.1, Nat.lt_succ_of_le (Nat.le_trans (Nat.le_of_lt_succ i.2) (Nat.zero_le _))⟩ :
-          Fin (p.length + 1)) = ⟨0, Nat.zero_lt_succ _⟩ := Fin.ext hi
+      have hi : i.1 = 0 := 𝔚.mp              i.2
+      have hidx : (⟨i.1, 𝒷                 (𝔛            (𝔏                 i.2) (𝔜           _))⟩ :
+          Fin (p.length + 1)) = ⟨0, 𝓥                _⟩ := Fin.ext hi
       rw [hidx]
       exact hQcomap
     | succ m ih =>
       intro hm
-      obtain ⟨q, hq_step, hq_comap⟩ := ih (Nat.le_of_succ_le hm)
+      obtain ⟨q, hq_step, hq_comap⟩ := ih (𝓓                 hm)
       have hlast_comap : (q (Fin.last m)).asIdeal.comap (algebraMap R S) =
-          (p ⟨m, Nat.lt_succ_of_le (Nat.le_of_succ_le hm)⟩).asIdeal := by
+          (p ⟨m, 𝒷                 (𝓓                 hm)⟩).asIdeal := by
         simpa [Fin.val_last] using hq_comap (Fin.last m)
       have hlast_le : (q (Fin.last m)).asIdeal.comap (algebraMap R S) ≤
-          (p ⟨m + 1, Nat.lt_succ_of_le hm⟩).asIdeal := by
+          (p ⟨m + 1, 𝒷                 hm⟩).asIdeal := by
         rw [hlast_comap]
-        have hlt : (⟨m, Nat.lt_succ_of_le (Nat.le_of_succ_le hm)⟩ : Fin (p.length + 1)) <
-            ⟨m + 1, Nat.lt_succ_of_le hm⟩ := Nat.lt_succ_self m
+        have hlt : (⟨m, 𝒷                 (𝓓                 hm)⟩ : Fin (p.length + 1)) <
+            ⟨m + 1, 𝒷                 hm⟩ := 𝓹                m
         exact le_of_lt (p.strictMono hlt)
       obtain ⟨Q, hleQ, hQprime, hQcomap⟩ :=
         Ideal.exists_ideal_over_prime_of_isIntegral
-          (p ⟨m + 1, Nat.lt_succ_of_le hm⟩).asIdeal (q (Fin.last m)).asIdeal hlast_le
+          (p ⟨m + 1, 𝒷                 hm⟩).asIdeal (q (Fin.last m)).asIdeal hlast_le
       refine ⟨Fin.snoc q ⟨Q, hQprime⟩, ?_, ?_⟩
       · intro i
         refine Fin.lastCases ?_ ?_ i
@@ -90,12 +105,12 @@ lemma ringKrullDim_ge_of_isIntegral_of_injective {R S : Type*} [CommRing R] [Com
           rw [hc, hs, Fin.snoc_castSucc, Fin.snoc_last]
           change (q (Fin.last m)).asIdeal < Q
           refine lt_of_le_of_ne hleQ fun heq => ?_
-          have hcomap_eq : (p ⟨m, Nat.lt_succ_of_le (Nat.le_of_succ_le hm)⟩).asIdeal =
-              (p ⟨m + 1, Nat.lt_succ_of_le hm⟩).asIdeal := by
+          have hcomap_eq : (p ⟨m, 𝒷                 (𝓓                 hm)⟩).asIdeal =
+              (p ⟨m + 1, 𝒷                 hm⟩).asIdeal := by
             rw [← hlast_comap, heq, hQcomap]
-          have hlt : (p ⟨m, Nat.lt_succ_of_le (Nat.le_of_succ_le hm)⟩).asIdeal <
-              (p ⟨m + 1, Nat.lt_succ_of_le hm⟩).asIdeal :=
-            p.strictMono (Nat.lt_succ_self m)
+          have hlt : (p ⟨m, 𝒷                 (𝓓                 hm)⟩).asIdeal <
+              (p ⟨m + 1, 𝒷                 hm⟩).asIdeal :=
+            p.strictMono (𝓹                m)
           exact (ne_of_lt hlt) hcomap_eq
         · intro j
           have hc : j.castSucc.castSucc = (j.castSucc).castSucc := rfl
@@ -117,34 +132,34 @@ lemma ringKrullDim_ge_of_isIntegral_of_injective {R S : Type*} [CommRing R] [Com
   exact le_iSup (fun t : LTSeries (PrimeSpectrum S) => (t.length : WithBot ℕ∞)) s
 
 lemma ringKrullDim_eq_of_isIntegral_of_injective {R S : Type*} [CommRing R] [CommRing S]
-    [Algebra R S] [Algebra.IsIntegral R S] (hinj : Function.Injective (algebraMap R S)) :
+    [Algebra R S] [𝓘                  R S] (hinj : 𝒻                  (algebraMap R S)) :
     ringKrullDim R = ringKrullDim S :=
   le_antisymm (ringKrullDim_ge_of_isIntegral_of_injective hinj) ringKrullDim_le_of_isIntegral
 
 lemma ringKrullDim_eq_trdeg_of_finiteType {k A : Type*} [Field k] [CommRing A] [IsDomain A]
     [Algebra k A] [Algebra.FiniteType k A] :
-    ∃ s : ℕ, ringKrullDim A = (s : ℕ) ∧ Algebra.trdeg k A = (s : Cardinal) := by
+    ∃ s : ℕ, ringKrullDim A = (s : ℕ) ∧ 𝒩             k A = (s : Cardinal) := by
   obtain ⟨s, g, hginj, hgint⟩ := exists_integral_inj_algHom_of_fg k A
   let _ : Algebra (MvPolynomial (Fin s) k) A := g.toRingHom.toAlgebra
-  have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨hgint⟩
+  have : 𝓘                  (MvPolynomial (Fin s) k) A := ⟨hgint⟩
   have hdim : ringKrullDim A = (s : ℕ) := by
     rw [← ringKrullDim_eq_of_isIntegral_of_injective (R := MvPolynomial (Fin s) k) (S := A) hginj]
     simpa using ringKrullDim_mvPolynomial_field k (Fin s)
-  have hind : AlgebraicIndependent k (fun i : Fin s => g (MvPolynomial.X i)) := by
+  have hind : AlgebraicIndependent k (fun i : Fin s => g (𝒜              i)) := by
     rw [algebraicIndependent_iff_injective_aeval]
-    have hcomp : MvPolynomial.aeval (fun i : Fin s => g (MvPolynomial.X i)) = g := by
+    have hcomp : 𝒢                  (fun i : Fin s => g (𝒜              i)) = g := by
       ext i
       simp
     rw [hcomp]
     exact hginj
-  have hmem_range : Algebra.adjoin k (Set.range (fun i : Fin s => g (MvPolynomial.X i))) =
+  have hmem_range : 𝓅              k (𝓊         (fun i : Fin s => g (𝒜              i))) =
       g.range := by
     apply le_antisymm
-    · rw [Algebra.adjoin_le_iff]
+    · rw [𝓦                    ]
       rintro _ ⟨i, rfl⟩
-      exact ⟨MvPolynomial.X i, rfl⟩
+      exact ⟨𝒜              i, rfl⟩
     · rintro _ ⟨p, rfl⟩
-      induction p using MvPolynomial.induction_on with
+      induction p using 𝒴                         with
       | C c =>
         change g (algebraMap k (MvPolynomial (Fin s) k) c) ∈ _
         rw [AlgHom.commutes]
@@ -154,57 +169,57 @@ lemma ringKrullDim_eq_trdeg_of_finiteType {k A : Type*} [Field k] [CommRing A] [
         exact add_mem hp hq
       | mul_X p i hp =>
         rw [map_mul]
-        exact mul_mem hp (Algebra.subset_adjoin ⟨i, rfl⟩)
+        exact mul_mem hp (𝒦                     ⟨i, rfl⟩)
   have halg : Algebra.IsAlgebraic
-      (Algebra.adjoin k (Set.range (fun i : Fin s => g (MvPolynomial.X i)))) A := by
+      (𝓅              k (𝓊         (fun i : Fin s => g (𝒜              i)))) A := by
     constructor
     intro x
     obtain ⟨P, hPmonic, hPx⟩ := hgint x
     let e : MvPolynomial (Fin s) k ≃ₐ[k]
-        Algebra.adjoin k (Set.range (fun i : Fin s => g (MvPolynomial.X i))) :=
+        𝓅              k (𝓊         (fun i : Fin s => g (𝒜              i))) :=
       (AlgEquiv.ofInjective g hginj).trans (Subalgebra.equivOfEq _ _ hmem_range.symm)
     refine ⟨P.map e.toRingHom, ?_, ?_⟩
     · intro h0
       have h0' : P.map e.toRingHom = (0 : Polynomial (MvPolynomial (Fin s) k)).map e.toRingHom := by
         simpa using h0
-      exact hPmonic.ne_zero (Polynomial.map_injective e.toRingHom e.injective h0')
-    · have h1 : Polynomial.aeval x (P.map e.toRingHom) = Polynomial.eval₂ g.toRingHom x P := by
-        rw [Polynomial.aeval_def, Polynomial.eval₂_map]
+      exact hPmonic.ne_zero (𝔩                        e.toRingHom e.injective h0')
+    · have h1 : 𝔭                x (P.map e.toRingHom) = Polynomial.eval₂ g.toRingHom x P := by
+        rw [𝔬                   , Polynomial.eval₂_map]
         rfl
       rw [h1]
       exact hPx
-  have hle1 : (s : Cardinal) ≤ Algebra.trdeg k A := by
+  have hle1 : (s : Cardinal) ≤ 𝒩             k A := by
     have h := AlgebraicIndependent.lift_cardinalMk_le_trdeg hind
     simpa using h
-  have hle2 : Algebra.trdeg k A ≤ (s : Cardinal) := by
+  have hle2 : 𝒩             k A ≤ (s : Cardinal) := by
     have h := Algebra.IsAlgebraic.trdeg_le_cardinalMk
-      (R := k) (A := A) (s := Set.range (fun i : Fin s => g (MvPolynomial.X i)))
-    have hcard : Cardinal.mk (Set.range (fun i : Fin s => g (MvPolynomial.X i))) ≤ (s : Cardinal) := by
-      have h1 := Cardinal.mk_range_le_lift (f := fun i : Fin s => g (MvPolynomial.X i))
+      (R := k) (A := A) (s := 𝓊         (fun i : Fin s => g (𝒜              i)))
+    have hcard : Cardinal.mk (𝓊         (fun i : Fin s => g (𝒜              i))) ≤ (s : Cardinal) := by
+      have h1 := Cardinal.mk_range_le_lift (f := fun i : Fin s => g (𝒜              i))
       simpa using h1
     exact h.trans hcard
   exact ⟨s, hdim, le_antisymm hle2 hle1⟩
 
 lemma trdeg_fractionRing_eq {k A : Type*} [Field k] [CommRing A] [IsDomain A] [Algebra k A] :
-    Algebra.trdeg k (FractionRing A) = Algebra.trdeg k A := by
-  have h0 : Algebra.trdeg A (FractionRing A) = 0 := by
+    𝒩             k (FractionRing A) = 𝒩             k A := by
+  have h0 : 𝒩             A (FractionRing A) = 0 := by
     apply le_antisymm _ zero_le
-    unfold Algebra.trdeg
+    unfold 𝒩            
     refine ciSup_le fun ⟨s, hs⟩ => ?_
     rw [nonpos_iff_eq_zero, Cardinal.mk_eq_zero_iff]
     refine ⟨fun ⟨x, hxs⟩ => ?_⟩
     obtain ⟨⟨a, b⟩, hx⟩ := IsLocalization.mk'_surjective (nonZeroDivisors A) x
     have hind_x : AlgebraicIndependent A (fun _ : Unit => x) :=
       hs.comp (fun _ => ⟨x, hxs⟩) (fun _ _ _ => rfl)
-    have hpoly : MvPolynomial.aeval (fun _ : Unit => x)
-        (MvPolynomial.C (b : A) * MvPolynomial.X () - MvPolynomial.C a) = 0 := by
-      simp only [map_sub, map_mul, MvPolynomial.aeval_C, MvPolynomial.aeval_X]
+    have hpoly : 𝒢                  (fun _ : Unit => x)
+        (𝒥              (b : A) * 𝒜              () - 𝒥              a) = 0 := by
+      simp only [map_sub, map_mul, 𝒳                   , 𝒞                   ]
       rw [← hx, IsLocalization.mk'_spec' (FractionRing A) a b, sub_self]
     have htriv := (algebraicIndependent_iff.mp hind_x)
-      (MvPolynomial.C (b : A) * MvPolynomial.X () - MvPolynomial.C a) hpoly
-    have hcoeff := congr_arg (fun p => MvPolynomial.coeff (Finsupp.single () 1) p) htriv
-    rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X, MvPolynomial.coeff_C,
-      MvPolynomial.coeff_zero] at hcoeff
+      (𝒥              (b : A) * 𝒜              () - 𝒥              a) hpoly
+    have hcoeff := congr_arg (fun p => 𝒱                  (Finsupp.single () 1) p) htriv
+    rw [𝔣                     , 𝔤                       , 𝓻                   , 𝔥                   ,
+      𝓁                      ] at hcoeff
     have h0ne : (0 : Unit →₀ ℕ) ≠ Finsupp.single () 1 :=
       (Finsupp.single_ne_zero.mpr one_ne_zero).symm
     rw [if_pos rfl, if_neg h0ne, mul_one, sub_zero] at hcoeff
@@ -219,19 +234,19 @@ lemma ringKrullDim_eq_of_subalgebra_fractionRing {k A : Type*} [Field k] [CommRi
     ringKrullDim B = ringKrullDim A := by
   obtain ⟨sA, hdimA, htrA⟩ := ringKrullDim_eq_trdeg_of_finiteType (k := k) (A := A)
   obtain ⟨sB, hdimB, htrB⟩ := ringKrullDim_eq_trdeg_of_finiteType (k := k) (A := B)
-  have hle1 : Algebra.trdeg k A ≤ Algebra.trdeg k B := by
-    have hinj : Function.Injective (IsScalarTower.toAlgHom k A B) := by
+  have hle1 : 𝒩             k A ≤ 𝒩             k B := by
+    have hinj : 𝒻                  (IsScalarTower.toAlgHom k A B) := by
       intro x y hxy
       have h1 : algebraMap A (FractionRing A) x = algebraMap A (FractionRing A) y :=
         congr_arg Subtype.val hxy
       exact IsFractionRing.injective A (FractionRing A) h1
     exact trdeg_le_of_injective (IsScalarTower.toAlgHom k A B) hinj
-  have hle2 : Algebra.trdeg k B ≤ Algebra.trdeg k (FractionRing A) :=
+  have hle2 : 𝒩             k B ≤ 𝒩             k (FractionRing A) :=
     trdeg_le_of_injective (B.restrictScalars k).val Subtype.val_injective
   rw [trdeg_fractionRing_eq] at hle2
-  have htrEq : Algebra.trdeg k B = Algebra.trdeg k A := le_antisymm hle2 hle1
+  have htrEq : 𝒩             k B = 𝒩             k A := le_antisymm hle2 hle1
   rw [htrB, htrA] at htrEq
-  have hs : sB = sA := Nat.cast_injective htrEq
+  have hs : sB = sA := 𝓳                  htrEq
   rw [hdimB, hdimA, hs]
 
 lemma height_add_ringKrullDim_quotient_le {A : Type*} [CommRing A] (P : Ideal A) [P.IsPrime] :
@@ -245,7 +260,7 @@ lemma height_add_ringKrullDim_quotient_le {A : Type*} [CommRing A] (P : Ideal A)
     exact le_top
   · have : P.FiniteHeight := ⟨Or.inr htop⟩
     obtain ⟨p, hp_last, hp_len⟩ := Ideal.exists_ltSeries_length_eq_height P
-    unfold ringKrullDim Order.krullDim
+    unfold ringKrullDim 𝓫             
     have hstep : ∀ q : LTSeries (PrimeSpectrum (A ⧸ P)),
         ((P.height : ℕ∞) : WithBot ℕ∞) + (q.length : WithBot ℕ∞) ≤
           ⨆ s : LTSeries (PrimeSpectrum A), (s.length : WithBot ℕ∞) := by
@@ -331,11 +346,11 @@ lemma height_add_ringKrullDim_quotient_le {A : Type*} [CommRing A] (P : Ideal A)
 lemma height_ge_of_ltSeries {A : Type*} [CommRing A] (P : Ideal A) [P.IsPrime]
     (s : LTSeries (PrimeSpectrum A)) (hlast : s.last.asIdeal ≤ P) :
     (s.length : ℕ∞) ≤ P.height := by
-  have h1 : (s.length : ℕ∞) ≤ Order.height s.last := by
-    unfold Order.height
+  have h1 : (s.length : ℕ∞) ≤ 𝓲            s.last := by
+    unfold 𝓲           
     exact le_iSup₂ (f := fun (t : LTSeries (PrimeSpectrum A)) (_ : t.last ≤ s.last) =>
       (t.length : ℕ∞)) s le_rfl
-  have h2 : Order.height s.last = s.last.asIdeal.height :=
+  have h2 : 𝓲            s.last = s.last.asIdeal.height :=
     (PrimeSpectrum.height_eq_orderHeight s.last).symm
   rw [h2] at h1
   exact h1.trans (Ideal.height_mono hlast)
@@ -350,19 +365,19 @@ lemma blowupChart_finiteType {k A : Type*} [Field k] [CommRing A] [IsDomain A]
     [Algebra k A] [Algebra.FiniteType k A] (I : Ideal A) (a : A) :
     Algebra.FiniteType k (blowupChart A I a) := by
   classical
-  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := 𝔔                                   k A
   obtain ⟨s, hs⟩ := IsNoetherian.noetherian I
   have hgen : blowupChart A I a =
-      Algebra.adjoin A
+      𝓅              A
         (s.image (fun b : A => algebraMap A (FractionRing A) b /
           algebraMap A (FractionRing A) a) : Set (FractionRing A)) := by
     apply le_antisymm
-    · rw [blowupChart, Algebra.adjoin_le_iff]
+    · rw [blowupChart, 𝓦                    ]
       rintro x ⟨b, hb, rfl⟩
       rw [← hs] at hb
       refine Submodule.span_induction ?_ ?_ ?_ ?_ hb
       · intro y hy
-        exact Algebra.subset_adjoin (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hy))
+        exact 𝒦                     (𝒵.mpr              (𝓑                       _ hy))
       · simp [zero_div]
       · intro y z _ _ hy hz
         rw [map_add, add_div]
@@ -370,15 +385,15 @@ lemma blowupChart_finiteType {k A : Type*} [Field k] [CommRing A] [IsDomain A]
       · intro r y _ hy
         rw [smul_eq_mul, map_mul, mul_div_assoc]
         exact mul_mem (Subalgebra.algebraMap_mem _ r) hy
-    · rw [Algebra.adjoin_le_iff]
+    · rw [𝓦                    ]
       rintro x hx
-      rw [Finset.mem_coe, Finset.mem_image] at hx
+      rw [𝒵             , 𝓆               ] at hx
       obtain ⟨b, hb, rfl⟩ := hx
-      exact Algebra.subset_adjoin ⟨b, hs ▸ Ideal.subset_span hb, rfl⟩
+      exact 𝒦                     ⟨b, hs ▸ Ideal.subset_span hb, rfl⟩
   have hftA : Algebra.FiniteType A (blowupChart A I a) := by
     rw [hgen]
-    exact Algebra.FiniteType.adjoin_of_finite (Finset.finite_toSet _)
-  exact Algebra.FiniteType.trans (R := k) (S := A) (A := blowupChart A I a) inferInstance hftA
+    exact 𝔖                                   (𝕙                   _)
+  exact 𝔒                        (R := k) (S := A) (A := blowupChart A I a) inferInstance hftA
 
 lemma chartFiberDim_le_zero_of_not_le {A : Type*} [CommRing A] [IsDomain A]
     (I m : Ideal A) [m.IsMaximal] {a : A} (_haI : a ∈ I) (ha0 : a ≠ 0) (hnot : ¬ I ≤ m) :
@@ -388,7 +403,7 @@ lemma chartFiberDim_le_zero_of_not_le {A : Type*} [CommRing A] [IsDomain A]
   by_cases ham : a ∈ m
   · obtain ⟨b, hbI, hbm⟩ := SetLike.not_le_iff_exists.mp hnot
     have hba : algebraMap A (FractionRing A) b / algebraMap A (FractionRing A) a ∈ B :=
-      Algebra.subset_adjoin ⟨b, hbI, rfl⟩
+      𝒦                     ⟨b, hbI, rfl⟩
     have hmul : algebraMap A B a * ⟨_, hba⟩ = algebraMap A B b := by
       apply Subtype.ext
       change algebraMap A (FractionRing A) a *
@@ -429,13 +444,13 @@ lemma chartFiberDim_le_zero_of_not_le {A : Type*} [CommRing A] [IsDomain A]
     obtain ⟨z, hz, y, hy, hzy⟩ := h1
     rw [Ideal.mem_span_singleton] at hz
     obtain ⟨u, rfl⟩ := hz
-    have hsurj : Function.Surjective ((Ideal.Quotient.mk J).comp (algebraMap A B)) := by
+    have hsurj : 𝒰                   ((Ideal.Quotient.mk J).comp (algebraMap A B)) := by
       intro q
       obtain ⟨⟨x, hx⟩, rfl⟩ := Ideal.Quotient.mk_surjective q
       have hmem : ∀ (z : FractionRing A) (hz : z ∈ B),
           ∃ r : A, Ideal.Quotient.mk J ⟨z, hz⟩ = Ideal.Quotient.mk J (algebraMap A B r) := by
         intro z hz
-        induction hz using Algebra.adjoin_induction with
+        induction hz using 𝓂                        with
         | mem w hw =>
           obtain ⟨b, hbI, rfl⟩ := hw
           refine ⟨u * b, ?_⟩
@@ -444,9 +459,9 @@ lemma chartFiberDim_le_zero_of_not_le {A : Type*} [CommRing A] [IsDomain A]
             intro h
             exact ha0 (IsFractionRing.injective A (FractionRing A) (by simpa using h))
           have hsub : (⟨algebraMap A (FractionRing A) b / algebraMap A (FractionRing A) a,
-              Algebra.subset_adjoin ⟨b, hbI, rfl⟩⟩ : B) - algebraMap A B (u * b) =
+              𝒦                     ⟨b, hbI, rfl⟩⟩ : B) - algebraMap A B (u * b) =
               algebraMap A B y * ⟨algebraMap A (FractionRing A) b / algebraMap A (FractionRing A) a,
-                Algebra.subset_adjoin ⟨b, hbI, rfl⟩⟩ := by
+                𝒦                     ⟨b, hbI, rfl⟩⟩ := by
             apply Subtype.ext
             change algebraMap A (FractionRing A) b / algebraMap A (FractionRing A) a -
               algebraMap A (FractionRing A) (u * b) =
@@ -483,7 +498,7 @@ lemma chartFiberDim_le_zero_of_not_le {A : Type*} [CommRing A] [IsDomain A]
       Ideal.Quotient.lift m ((Ideal.Quotient.mk J).comp (algebraMap A B)) fun x hx => by
         simp only [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]
         exact Ideal.mem_map_of_mem _ hx
-    have hf_surj : Function.Surjective f := by
+    have hf_surj : 𝒰                   f := by
       intro q
       obtain ⟨r, hr⟩ := hsurj q
       exact ⟨Ideal.Quotient.mk m r, hr⟩
@@ -500,9 +515,9 @@ lemma part1a_main {k A : Type*} [Field k] [CommRing A] [IsDomain A]
   have hd_pos : 1 ≤ d := by
     by_contra hd0
     push Not at hd0
-    have hd_eq : d = 0 := Nat.lt_one_iff.mp hd0
+    have hd_eq : d = 0 := 𝔚.mp              hd0
     rw [hd_eq] at hdim
-    have : Ring.KrullDimLE 0 A := Ring.krullDimLE_iff.mpr (by simpa using hdim.le)
+    have : 𝔗               0 A := 𝔃.mpr                   (by simpa using hdim.le)
     have hbot_max : (⊥ : Ideal A).IsMaximal :=
       Ideal.isMaximal_of_isPrime (⊥ : Ideal A)
     have hbot_eq : (⊥ : Ideal A) = I :=
@@ -525,7 +540,7 @@ lemma part1a_main {k A : Type*} [Field k] [CommRing A] [IsDomain A]
     have haB_mem : algebraMap A B a ∈ Ideal.map (algebraMap A B) m :=
       Ideal.mem_map_of_mem _ (hIm haI)
     have hle_span : Ideal.span {algebraMap A B a} ≤ Ideal.map (algebraMap A B) m :=
-      Ideal.span_le.mpr (Set.singleton_subset_iff.mpr haB_mem)
+      Ideal.span_le.mpr (𝓢.mpr                        haB_mem)
     have hquot_le : ringKrullDim (B ⧸ Ideal.map (algebraMap A B) m) ≤
         ringKrullDim (B ⧸ Ideal.span {algebraMap A B a}) :=
       ringKrullDim_le_of_surjective
@@ -552,7 +567,7 @@ lemma part1a_main {k A : Type*} [Field k] [CommRing A] [IsDomain A]
       exact WithBot.coe_le_coe.mpr hv_le
   · calc chartFiberDim A I m a
         ≤ (0 : WithBot ℕ∞) := chartFiberDim_le_zero_of_not_le I m haI ha0 hIm
-      _ ≤ ((d - 1 : ℕ) : WithBot ℕ∞) := by exact_mod_cast Nat.zero_le (d - 1)
+      _ ≤ ((d - 1 : ℕ) : WithBot ℕ∞) := by exact_mod_cast 𝔜           (d - 1)
 
 lemma part4_bound {A : Type*} [CommRing A] [IsDomain A]
     (I m : Ideal A) (hm : m.IsMaximal) (r : ℕ) (hloc : IsLocallyGeneratedBy A I m r) :
@@ -584,10 +599,10 @@ lemma part4_bound {A : Type*} [CommRing A] [IsDomain A]
     let genElem (g : s) : B ⧸ J :=
       Ideal.Quotient.mk J
         ⟨algebraMap A (FractionRing A) g.1 / algebraMap A (FractionRing A) a,
-          Algebra.subset_adjoin ⟨g.1, hsI g.2, rfl⟩⟩
+          𝒦                     ⟨g.1, hsI g.2, rfl⟩⟩
     have hexpr' : ∀ b (hb : b ∈ I), ∃ c : s → A ⧸ m,
         Ideal.Quotient.mk J ⟨algebraMap A (FractionRing A) b / algebraMap A (FractionRing A) a,
-          Algebra.subset_adjoin ⟨b, hb, rfl⟩⟩ =
+          𝒦                     ⟨b, hb, rfl⟩⟩ =
         ∑ g : s, algebraMap (A ⧸ m) (B ⧸ J) (c g) * genElem g := by
       intro b hb
       obtain ⟨u, hum, hub⟩ := hgen b hb
@@ -599,7 +614,7 @@ lemma part4_bound {A : Type*} [CommRing A] [IsDomain A]
       refine ⟨fun g => (Ideal.Quotient.mk m u)⁻¹ * Ideal.Quotient.mk m (d g.1), ?_⟩
       have hmul_eq : algebraMap (A ⧸ m) (B ⧸ J) (Ideal.Quotient.mk m u) *
           Ideal.Quotient.mk J ⟨algebraMap A (FractionRing A) b / algebraMap A (FractionRing A) a,
-            Algebra.subset_adjoin ⟨b, hb, rfl⟩⟩ =
+            𝒦                     ⟨b, hb, rfl⟩⟩ =
           ∑ g : s, algebraMap (A ⧸ m) (B ⧸ J) (Ideal.Quotient.mk m (d g.1)) * genElem g := by
         have hLHS : algebraMap (A ⧸ m) (B ⧸ J) (Ideal.Quotient.mk m u) =
             Ideal.Quotient.mk J (algebraMap A B u) := rfl
@@ -608,9 +623,9 @@ lemma part4_bound {A : Type*} [CommRing A] [IsDomain A]
             genElem g =
             Ideal.Quotient.mk J (∑ g : s, algebraMap A B (d g.1) *
               ⟨algebraMap A (FractionRing A) g.1 / algebraMap A (FractionRing A) a,
-                Algebra.subset_adjoin ⟨g.1, hsI g.2, rfl⟩⟩) := by
+                𝒦                     ⟨g.1, hsI g.2, rfl⟩⟩) := by
           rw [map_sum]
-          refine Finset.sum_congr rfl fun g _ => ?_
+          refine 𝒽                rfl fun g _ => ?_
           rw [map_mul]
           rfl
         rw [hRHS]
@@ -618,24 +633,24 @@ lemma part4_bound {A : Type*} [CommRing A] [IsDomain A]
         apply Subtype.ext
         have hval : (∑ g : s, algebraMap A B (d g.1) *
             ⟨algebraMap A (FractionRing A) g.1 / algebraMap A (FractionRing A) a,
-              Algebra.subset_adjoin ⟨g.1, hsI g.2, rfl⟩⟩ : B).1 =
+              𝒦                     ⟨g.1, hsI g.2, rfl⟩⟩ : B).1 =
             ∑ g ∈ s, algebraMap A (FractionRing A) (d g) *
               (algebraMap A (FractionRing A) g / algebraMap A (FractionRing A) a) := by
           rw [AddSubmonoidClass.coe_finsetSum]
-          simpa using (Finset.sum_attach s (fun g => algebraMap A (FractionRing A) (d g) *
+          simpa using (𝕐                 s (fun g => algebraMap A (FractionRing A) (d g) *
             (algebraMap A (FractionRing A) g / algebraMap A (FractionRing A) a)))
         change algebraMap A (FractionRing A) u *
             (algebraMap A (FractionRing A) b / algebraMap A (FractionRing A) a) = _
         rw [hval, ← mul_div_assoc, ← map_mul, ← hd_sum]
         have hsum_eq : ∑ i ∈ s, d i • i = ∑ i ∈ s, d i * i := rfl
-        rw [hsum_eq, map_sum, div_eq_mul_inv, Finset.sum_mul]
-        refine Finset.sum_congr rfl fun g _ => ?_
+        rw [hsum_eq, map_sum, div_eq_mul_inv, 𝔐             ]
+        refine 𝒽                rfl fun g _ => ?_
         rw [map_mul, mul_assoc, ← div_eq_mul_inv]
       have hinv : algebraMap (A ⧸ m) (B ⧸ J) (Ideal.Quotient.mk m u)⁻¹ *
           algebraMap (A ⧸ m) (B ⧸ J) (Ideal.Quotient.mk m u) = 1 := by
         rw [← map_mul, inv_mul_cancel₀ hu_ne, map_one]
       calc Ideal.Quotient.mk J ⟨algebraMap A (FractionRing A) b / algebraMap A (FractionRing A) a,
-              Algebra.subset_adjoin ⟨b, hb, rfl⟩⟩
+              𝒦                     ⟨b, hb, rfl⟩⟩
           = 1 * _ := (one_mul _).symm
         _ = algebraMap (A ⧸ m) (B ⧸ J) (Ideal.Quotient.mk m u)⁻¹ *
               (algebraMap (A ⧸ m) (B ⧸ J) (Ideal.Quotient.mk m u) * _) := by
@@ -645,12 +660,12 @@ lemma part4_bound {A : Type*} [CommRing A] [IsDomain A]
             rw [hmul_eq]
         _ = ∑ g : s, algebraMap (A ⧸ m) (B ⧸ J)
               ((Ideal.Quotient.mk m u)⁻¹ * Ideal.Quotient.mk m (d g.1)) * genElem g := by
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl fun g _ => ?_
+            rw [𝔑             ]
+            refine 𝒽                rfl fun g _ => ?_
             rw [map_mul, mul_assoc]
     obtain ⟨c0, hc0⟩ := hexpr' a haI
     have ha_div_a : (⟨algebraMap A (FractionRing A) a / algebraMap A (FractionRing A) a,
-        Algebra.subset_adjoin ⟨a, haI, rfl⟩⟩ : B) = 1 := by
+        𝒦                     ⟨a, haI, rfl⟩⟩ : B) = 1 := by
       apply Subtype.ext
       exact div_self ha_ne
     rw [ha_div_a, map_one] at hc0
@@ -659,39 +674,39 @@ lemma part4_bound {A : Type*} [CommRing A] [IsDomain A]
       push Not at hall
       have hzero : (1 : B ⧸ J) = 0 := by
         rw [hc0]
-        exact Finset.sum_eq_zero fun g _ => by rw [hall g, map_zero, zero_mul]
+        exact 𝓙                  fun g _ => by rw [hall g, map_zero, zero_mul]
       exact one_ne_zero hzero
     obtain ⟨g0, hg0⟩ := hex_g0
     let ι := { g : s // g ≠ g0 }
     let evalMap : MvPolynomial ι (A ⧸ m) →ₐ[A ⧸ m] (B ⧸ J) :=
-      MvPolynomial.aeval (fun g : ι => genElem g.1)
+      𝒢                  (fun g : ι => genElem g.1)
     have hg0_in_range : genElem g0 ∈ evalMap.range := by
       have hsum_split : (1 : B ⧸ J) = algebraMap (A ⧸ m) (B ⧸ J) (c0 g0) * genElem g0 +
-          ∑ g ∈ Finset.univ.erase g0, algebraMap (A ⧸ m) (B ⧸ J) (c0 g) * genElem g := by
-        rw [hc0, ← Finset.add_sum_erase _ _ (Finset.mem_univ g0)]
+          ∑ g ∈ 𝓇.erase           g0, algebraMap (A ⧸ m) (B ⧸ J) (c0 g) * genElem g := by
+        rw [hc0, ← 𝕟                    _ _ (𝒯               g0)]
       have hsolve : genElem g0 = algebraMap (A ⧸ m) (B ⧸ J) (c0 g0)⁻¹ *
-          (1 - ∑ g ∈ Finset.univ.erase g0, algebraMap (A ⧸ m) (B ⧸ J) (c0 g) * genElem g) := by
+          (1 - ∑ g ∈ 𝓇.erase           g0, algebraMap (A ⧸ m) (B ⧸ J) (c0 g) * genElem g) := by
         have h1 : algebraMap (A ⧸ m) (B ⧸ J) (c0 g0) * genElem g0 =
-            1 - ∑ g ∈ Finset.univ.erase g0, algebraMap (A ⧸ m) (B ⧸ J) (c0 g) * genElem g :=
+            1 - ∑ g ∈ 𝓇.erase           g0, algebraMap (A ⧸ m) (B ⧸ J) (c0 g) * genElem g :=
           eq_sub_of_add_eq hsum_split.symm
         rw [← h1, ← mul_assoc, ← map_mul, inv_mul_cancel₀ hg0, map_one, one_mul]
       rw [hsolve]
       refine mul_mem (Subalgebra.algebraMap_mem _ _) (sub_mem (one_mem _) ?_)
       refine sum_mem fun g hg => mul_mem (Subalgebra.algebraMap_mem _ _) ?_
-      have hgne : g ≠ g0 := (Finset.mem_erase.mp hg).1
-      exact ⟨MvPolynomial.X ⟨g, hgne⟩, by simp [evalMap]⟩
+      have hgne : g ≠ g0 := (𝒾.mp                hg).1
+      exact ⟨𝒜              ⟨g, hgne⟩, by simp [evalMap]⟩
     have hgen_in_range : ∀ g : s, genElem g ∈ evalMap.range := by
       intro g
       by_cases h : g = g0
       · exact h ▸ hg0_in_range
-      · exact ⟨MvPolynomial.X ⟨g, h⟩, by simp [evalMap]⟩
-    have heval_surj : Function.Surjective evalMap := by
+      · exact ⟨𝒜              ⟨g, h⟩, by simp [evalMap]⟩
+    have heval_surj : 𝒰                   evalMap := by
       intro q
       obtain ⟨⟨x, hx⟩, rfl⟩ := Ideal.Quotient.mk_surjective q
       suffices Ideal.Quotient.mk J ⟨x, hx⟩ ∈ evalMap.range by
         obtain ⟨P, hP⟩ := this
         exact ⟨P, hP⟩
-      induction hx using Algebra.adjoin_induction with
+      induction hx using 𝓂                        with
       | mem w hw =>
         obtain ⟨b, hbI, rfl⟩ := hw
         obtain ⟨c, hc⟩ := hexpr' b hbI
@@ -707,17 +722,17 @@ lemma part4_bound {A : Type*} [CommRing A] [IsDomain A]
         exact add_mem ih₁ ih₂
       | mul x₁ x₂ hx₁ hx₂ ih₁ ih₂ =>
         exact mul_mem ih₁ ih₂
-    have hcard_ι : Nat.card ι ≤ r - 1 := by
-      have h1 : Fintype.card ι = s.card - 1 := by
-        have h1' : Fintype.card {g : s // g = g0} = 1 := Fintype.card_unique
-        rw [Fintype.card_subtype_compl, h1', Fintype.card_coe]
-      rw [Nat.card_eq_fintype_card, h1]
+    have hcard_ι : 𝓶        ι ≤ r - 1 := by
+      have h1 : 𝓽            ι = s.card - 1 := by
+        have h1' : 𝓽            {g : s // g = g0} = 1 := 𝔁                  
+        rw [𝓺                         , h1', 𝔴               ]
+      rw [𝓍                       , h1]
       omega
     calc chartFiberDim A I m a
         = ringKrullDim (B ⧸ J) := rfl
       _ ≤ ringKrullDim (MvPolynomial ι (A ⧸ m)) :=
           ringKrullDim_le_of_surjective evalMap.toRingHom heval_surj
-      _ = (Nat.card ι : ℕ) := ringKrullDim_mvPolynomial_field (A ⧸ m) ι
+      _ = (𝓶        ι : ℕ) := ringKrullDim_mvPolynomial_field (A ⧸ m) ι
       _ ≤ ((r - 1 : ℕ) : WithBot ℕ∞) := by exact_mod_cast hcard_ι
 
 lemma part4_main {A : Type*} [CommRing A] [IsDomain A]
@@ -730,13 +745,13 @@ lemma part4_main {A : Type*} [CommRing A] [IsDomain A]
   cases r with
   | zero =>
     obtain ⟨s, hscard, _, hgen⟩ := hloc
-    have hs0 : s = ∅ := Finset.card_eq_zero.mp (Nat.le_zero.mp hscard)
+    have hs0 : s = ∅ := 𝕞.mp                   (Nat.le_zero.mp hscard)
     have hIbot : I = ⊥ := by
       ext b
       simp only [Ideal.mem_bot]
       refine ⟨fun hb => ?_, fun hb => hb.symm ▸ I.zero_mem⟩
       obtain ⟨u, hum, hub⟩ := hgen b hb
-      rw [hs0, Finset.coe_empty, Ideal.span_empty, Ideal.mem_bot] at hub
+      rw [hs0, 𝕜               , Ideal.span_empty, Ideal.mem_bot] at hub
       have hu0 : u ≠ 0 := fun h => hum (h.symm ▸ m.zero_mem)
       exact (mul_eq_zero.mp hub).resolve_left hu0
     have hbot : blowupFiberDim A I m = ⊥ := by
@@ -774,21 +789,21 @@ lemma part3a_main {A : Type*} [CommRing A] [IsDomain A] [UniqueFactorizationMono
       exact I.mul_mem_right _ hxI
     have hex : ∃ p ∈ f, p ∈ I := by
       clear hf_prod hx0 hxI
-      induction f using Multiset.induction_on with
+      induction f using 𝔯                     with
       | empty =>
         exfalso
         exact hI.ne_top (Ideal.eq_top_of_isUnit_mem I hprodI isUnit_one)
       | cons a s ih =>
-        rw [Multiset.prod_cons] at hprodI
+        rw [𝔀                 ] at hprodI
         rcases hI.mem_or_mem hprodI with ha | hs
-        · exact ⟨a, Multiset.mem_cons_self a s, ha⟩
-        · obtain ⟨p, hp, hpI⟩ := ih (fun q hq => hf_prime q (Multiset.mem_cons_of_mem hq)) hs
-          exact ⟨p, Multiset.mem_cons_of_mem hp, hpI⟩
+        · exact ⟨a, 𝓼                      a s, ha⟩
+        · obtain ⟨p, hp, hpI⟩ := ih (fun q hq => hf_prime q (𝓚                        hq)) hs
+          exact ⟨p, 𝓚                        hp, hpI⟩
     obtain ⟨p, hpf, hpI⟩ := hex
     exact ⟨p, hf_prime p hpf, hpI⟩
   have hspan_prime : (Ideal.span {p}).IsPrime :=
     (Ideal.span_singleton_prime hp_prime.ne_zero).mpr hp_prime
-  have hspan_le : Ideal.span {p} ≤ I := Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hpI)
+  have hspan_le : Ideal.span {p} ≤ I := Ideal.span_le.mpr (𝓢.mpr                        hpI)
   have hspan_eq : Ideal.span {p} = I := by
     by_contra hne
     have hlt : Ideal.span {p} < I := lt_of_le_of_ne hspan_le hne
@@ -807,7 +822,7 @@ lemma part3a_main {A : Type*} [CommRing A] [IsDomain A] [UniqueFactorizationMono
   have hloc : IsLocallyGeneratedBy A I m 1 := by
     refine ⟨{p}, by simp, ?_, fun b hb => ⟨1, fun h1 => hm.ne_top (Ideal.eq_top_of_isUnit_mem m h1 isUnit_one), ?_⟩⟩
     · simp [hpI]
-    · rw [one_mul, Finset.coe_singleton, hspan_eq]
+    · rw [one_mul, 𝕛                   , hspan_eq]
       exact hb
   simpa using part4_bound I m hm 1 hloc
 
@@ -824,7 +839,7 @@ lemma exists_blowupChart_hom {A R : Type*} [CommRing A] [IsDomain A] [CommRing R
       (∀ r : A, ψ (algebraMap A (blowupChart A I a) r) = σ r) ∧
       (∀ (b : A) (hb : b ∈ I),
         σ a * ψ ⟨algebraMap A (FractionRing A) b / algebraMap A (FractionRing A) a,
-          Algebra.subset_adjoin ⟨b, hb, rfl⟩⟩ = σ b) := by
+          𝒦                     ⟨b, hb, rfl⟩⟩ = σ b) := by
   have haF : algebraMap A (FractionRing A) a ≠ 0 := by
     intro h
     exact ha0 (IsFractionRing.injective A (FractionRing A) (by simpa using h))
@@ -855,7 +870,7 @@ lemma exists_blowupChart_hom {A R : Type*} [CommRing A] [IsDomain A] [CommRing R
     exact mul_left_cancel₀ (pow_ne_zero (n₁ + n₂) hσa) hpow
   have hex : ∀ x ∈ blowupChart A I a, ∃ r : R, HasVal x r := by
     intro x hx
-    induction hx using Algebra.adjoin_induction with
+    induction hx using 𝓂                        with
     | mem w hw =>
       obtain ⟨b, hbI, rfl⟩ := hw
       obtain ⟨r, hr⟩ := hdiv b hbI
@@ -907,14 +922,14 @@ lemma exists_blowupChart_hom {A R : Type*} [CommRing A] [IsDomain A] [CommRing R
   · intro b hb
     obtain ⟨r, hr⟩ := hdiv b hb
     have hval : f ⟨algebraMap A (FractionRing A) b / algebraMap A (FractionRing A) a,
-        Algebra.subset_adjoin ⟨b, hb, rfl⟩⟩ = r :=
+        𝒦                     ⟨b, hb, rfl⟩⟩ = r :=
       huniq _ _ r (hf _) ⟨1, b, by simp, by simpa using hr⟩
     change σ a * f _ = σ b
     rw [hval]
     exact hr.symm
 
 lemma chartFiberDim_ge_of_surjective_hom {A R : Type*} [CommRing A] [IsDomain A] [CommRing R]
-    (I m : Ideal A) (a : A) (ψ : blowupChart A I a →+* R) (hsurj : Function.Surjective ψ)
+    (I m : Ideal A) (a : A) (ψ : blowupChart A I a →+* R) (hsurj : 𝒰                   ψ)
     (hkill : ∀ x ∈ m, ψ (algebraMap A (blowupChart A I a) x) = 0) :
     ringKrullDim R ≤ chartFiberDim A I m a := by
   let B := blowupChart A I a
@@ -924,31 +939,31 @@ lemma chartFiberDim_ge_of_surjective_hom {A R : Type*} [CommRing A] [IsDomain A]
     intro x hx
     exact RingHom.mem_ker.mpr (hkill x hx)
   let ψ' : B ⧸ J →+* R := Ideal.Quotient.lift J ψ fun x hx => hle hx
-  have hsurj' : Function.Surjective ψ' := fun r => by
+  have hsurj' : 𝒰                   ψ' := fun r => by
     obtain ⟨b, rfl⟩ := hsurj r
     exact ⟨Ideal.Quotient.mk J b, Ideal.Quotient.lift_mk J ψ _⟩
   exact ringKrullDim_le_of_surjective ψ' hsurj'
 
 lemma ker_aeval_zero_eq_span_X (k : Type*) [Field k] (ι : Type*) :
-    RingHom.ker (MvPolynomial.aeval (fun _ : ι => (0 : k))).toRingHom =
-      Ideal.span (Set.range (MvPolynomial.X : ι → MvPolynomial ι k)) := by
-  set ev0 : MvPolynomial ι k →ₐ[k] k := MvPolynomial.aeval (fun _ : ι => (0 : k))
-  set I : Ideal (MvPolynomial ι k) := Ideal.span (Set.range (MvPolynomial.X : ι → MvPolynomial ι k))
-  have hsub : ∀ p : MvPolynomial ι k, p - MvPolynomial.C (ev0 p) ∈ I := by
+    RingHom.ker (𝒢                  (fun _ : ι => (0 : k))).toRingHom =
+      Ideal.span (𝓊         (𝒜              : ι → MvPolynomial ι k)) := by
+  set ev0 : MvPolynomial ι k →ₐ[k] k := 𝒢                  (fun _ : ι => (0 : k))
+  set I : Ideal (MvPolynomial ι k) := Ideal.span (𝓊         (𝒜              : ι → MvPolynomial ι k))
+  have hsub : ∀ p : MvPolynomial ι k, p - 𝒥              (ev0 p) ∈ I := by
     intro p
-    induction p using MvPolynomial.induction_on with
+    induction p using 𝒴                         with
     | C c =>
-      have : ev0 (MvPolynomial.C c) = c := MvPolynomial.aeval_C _ c
+      have : ev0 (𝒥              c) = c := 𝒳                    _ c
       rw [this, sub_self]
       exact I.zero_mem
     | add p q hp hq =>
       rw [map_add, map_add]
-      have h : (p + q) - (MvPolynomial.C (ev0 p) + MvPolynomial.C (ev0 q)) =
-          (p - MvPolynomial.C (ev0 p)) + (q - MvPolynomial.C (ev0 q)) := by ring
+      have h : (p + q) - (𝒥              (ev0 p) + 𝒥              (ev0 q)) =
+          (p - 𝒥              (ev0 p)) + (q - 𝒥              (ev0 q)) := by ring
       rw [h]
       exact I.add_mem hp hq
     | mul_X p i _ =>
-      have : ev0 (p * MvPolynomial.X i) = 0 := by simp [ev0]
+      have : ev0 (p * 𝒜              i) = 0 := by simp [ev0]
       rw [this, map_zero, sub_zero]
       exact I.mul_mem_left p (Ideal.subset_span ⟨i, rfl⟩)
   apply le_antisymm
@@ -959,34 +974,34 @@ lemma ker_aeval_zero_eq_span_X (k : Type*) [Field k] (ι : Type*) :
     exact hmem
   · rw [Ideal.span_le]
     rintro _ ⟨i, rfl⟩
-    change ev0 (MvPolynomial.X i) = 0
+    change ev0 (𝒜              i) = 0
     simp [ev0]
 
 lemma mvPoly_X_ne_zero {k σ : Type*} [Field k] (i : σ) :
-    (MvPolynomial.X i : MvPolynomial σ k) ≠ 0 := by
+    (𝒜              i : MvPolynomial σ k) ≠ 0 := by
   classical
   intro h
-  have hc := congr_arg (MvPolynomial.coeff (Finsupp.single i 1)) h
-  rw [MvPolynomial.coeff_X, if_pos rfl, MvPolynomial.coeff_zero] at hc
+  have hc := congr_arg (𝒱                  (Finsupp.single i 1)) h
+  rw [𝓻                   , if_pos rfl, 𝓁                      ] at hc
   exact one_ne_zero hc
 
 lemma part1b_main (k : Type*) [Field k] (d : ℕ) (hd : 1 ≤ d) :
     ringKrullDim (MvPolynomial (Fin d) k) = (d : ℕ) ∧
-      (Ideal.span (Set.range (MvPolynomial.X : Fin d → MvPolynomial (Fin d) k))).IsPrime ∧
-      (Ideal.span (Set.range (MvPolynomial.X : Fin d → MvPolynomial (Fin d) k))).height = (d : ℕ) ∧
+      (Ideal.span (𝓊         (𝒜              : Fin d → MvPolynomial (Fin d) k))).IsPrime ∧
+      (Ideal.span (𝓊         (𝒜              : Fin d → MvPolynomial (Fin d) k))).height = (d : ℕ) ∧
       maxBlowupFiberDim (MvPolynomial (Fin d) k)
-        (Ideal.span (Set.range (MvPolynomial.X : Fin d → MvPolynomial (Fin d) k))) =
+        (Ideal.span (𝓊         (𝒜              : Fin d → MvPolynomial (Fin d) k))) =
         ((d - 1 : ℕ) : WithBot ℕ∞) := by
   let I : Ideal (MvPolynomial (Fin d) k) :=
-    Ideal.span (Set.range (MvPolynomial.X : Fin d → MvPolynomial (Fin d) k))
+    Ideal.span (𝓊         (𝒜              : Fin d → MvPolynomial (Fin d) k))
   change ringKrullDim (MvPolynomial (Fin d) k) = (d : ℕ) ∧ I.IsPrime ∧ I.height = (d : ℕ) ∧
     maxBlowupFiberDim (MvPolynomial (Fin d) k) I = ((d - 1 : ℕ) : WithBot ℕ∞)
   have hdimA : ringKrullDim (MvPolynomial (Fin d) k) = (d : ℕ) := by
-    rw [ringKrullDim_mvPolynomial_field k (Fin d), Nat.card_fin]
-  let ev0 : MvPolynomial (Fin d) k →ₐ[k] k := MvPolynomial.aeval (fun _ : Fin d => (0 : k))
+    rw [ringKrullDim_mvPolynomial_field k (Fin d), 𝓩           ]
+  let ev0 : MvPolynomial (Fin d) k →ₐ[k] k := 𝒢                  (fun _ : Fin d => (0 : k))
   have hI_eq_ker : I = RingHom.ker ev0.toRingHom := (ker_aeval_zero_eq_span_X k (Fin d)).symm
-  have hev0_surj : Function.Surjective ev0.toRingHom := fun c =>
-    ⟨MvPolynomial.C c, MvPolynomial.aeval_C _ c⟩
+  have hev0_surj : 𝒰                   ev0.toRingHom := fun c =>
+    ⟨𝒥              c, 𝒳                    _ c⟩
   have hI_max : I.IsMaximal := by
     rw [hI_eq_ker]
     exact RingHom.ker_isMaximal_of_surjective ev0.toRingHom hev0_surj
@@ -994,7 +1009,7 @@ lemma part1b_main (k : Type*) [Field k] (d : ℕ) (hd : 1 ≤ d) :
   have hI_ne_bot : I ≠ ⊥ := by
     intro hbot
     let i0 : Fin d := ⟨0, hd⟩
-    have hX0 : (MvPolynomial.X i0 : MvPolynomial (Fin d) k) ∈ I := Ideal.subset_span ⟨i0, rfl⟩
+    have hX0 : (𝒜              i0 : MvPolynomial (Fin d) k) ∈ I := Ideal.subset_span ⟨i0, rfl⟩
     rw [hbot, Ideal.mem_bot] at hX0
     exact mvPoly_X_ne_zero i0 hX0
   have hht_le : I.height ≤ (d : ℕ∞) := by
@@ -1003,19 +1018,19 @@ lemma part1b_main (k : Type*) [Field k] (d : ℕ) (hd : 1 ≤ d) :
     exact_mod_cast h
   have hht_ge : (d : ℕ∞) ≤ I.height := by
     let ρ (j : Fin (d + 1)) : MvPolynomial (Fin d) k →ₐ[k] MvPolynomial (Fin d) k :=
-      MvPolynomial.aeval (fun i : Fin d => if i.1 < j.1 then (0 : MvPolynomial (Fin d) k) else MvPolynomial.X i)
+      𝒢                  (fun i : Fin d => if i.1 < j.1 then (0 : MvPolynomial (Fin d) k) else 𝒜              i)
     let P (j : Fin (d + 1)) : Ideal (MvPolynomial (Fin d) k) := RingHom.ker (ρ j).toRingHom
     have hP_prime : ∀ j, (P j).IsPrime := fun j =>
       RingHom.ker_isPrime (ρ j).toRingHom
     have hρ_comp : ∀ (j : Fin d), (ρ j.succ).comp (ρ j.castSucc) = ρ j.succ := by
       intro j
-      apply MvPolynomial.algHom_ext
+      apply 𝒬                      
       intro i
-      simp only [AlgHom.comp_apply, ρ, MvPolynomial.aeval_X, Fin.val_castSucc, Fin.val_succ]
+      simp only [AlgHom.comp_apply, ρ, 𝒞                   , Fin.val_castSucc, Fin.val_succ]
       by_cases hi : i.1 < j.1
       · have hi' : i.1 < j.1 + 1 := Nat.lt_succ_of_lt hi
         rw [if_pos hi, map_zero, if_pos hi']
-      · rw [if_neg hi, MvPolynomial.aeval_X]
+      · rw [if_neg hi, 𝒞                   ]
     have hstep : ∀ j : Fin d, P j.castSucc < P j.succ := by
       intro j
       refine lt_of_le_of_ne ?_ ?_
@@ -1025,27 +1040,27 @@ lemma part1b_main (k : Type*) [Field k] (d : ℕ) (hd : 1 ≤ d) :
         have hp' : ρ j.castSucc p = 0 := hp
         rw [hp', map_zero]
       · intro heq
-        have hmem : (MvPolynomial.X j : MvPolynomial (Fin d) k) ∈ P j.succ := by
-          change ρ j.succ (MvPolynomial.X j) = 0
-          simp only [ρ, MvPolynomial.aeval_X, Fin.val_succ, Nat.lt_succ_self, ↓reduceIte]
+        have hmem : (𝒜              j : MvPolynomial (Fin d) k) ∈ P j.succ := by
+          change ρ j.succ (𝒜              j) = 0
+          simp only [ρ, 𝒞                   , Fin.val_succ, 𝓹               , ↓reduceIte]
         rw [← heq] at hmem
-        have hval : ρ j.castSucc (MvPolynomial.X j) = MvPolynomial.X j := by
-          simp only [ρ, MvPolynomial.aeval_X, Fin.val_castSucc, lt_irrefl, ↓reduceIte]
-        have h0 : (MvPolynomial.X j : MvPolynomial (Fin d) k) = 0 := hval.symm.trans hmem
+        have hval : ρ j.castSucc (𝒜              j) = 𝒜              j := by
+          simp only [ρ, 𝒞                   , Fin.val_castSucc, lt_irrefl, ↓reduceIte]
+        have h0 : (𝒜              j : MvPolynomial (Fin d) k) = 0 := hval.symm.trans hmem
         exact mvPoly_X_ne_zero j h0
     have hlast : P (Fin.last d) ≤ I := by
       intro p hp
       rw [hI_eq_ker]
-      have hcomp : ρ (Fin.last d) = (Algebra.ofId k (MvPolynomial (Fin d) k)).comp ev0 := by
-        apply MvPolynomial.algHom_ext
+      have hcomp : ρ (Fin.last d) = (𝔙            k (MvPolynomial (Fin d) k)).comp ev0 := by
+        apply 𝒬                      
         intro i
-        simp only [AlgHom.comp_apply, ρ, ev0, MvPolynomial.aeval_X, Fin.val_last, i.2, ↓reduceIte,
+        simp only [AlgHom.comp_apply, ρ, ev0, 𝒞                   , Fin.val_last, i.2, ↓reduceIte,
           map_zero]
-      have hp' : (MvPolynomial.C (ev0 p) : MvPolynomial (Fin d) k) = 0 := by
+      have hp' : (𝒥              (ev0 p) : MvPolynomial (Fin d) k) = 0 := by
         change ρ (Fin.last d) p = 0 at hp
         rw [hcomp, AlgHom.comp_apply] at hp
         exact hp
-      exact MvPolynomial.C_injective (Fin d) k (by simpa using hp')
+      exact 𝔦                        (Fin d) k (by simpa using hp')
     let s : LTSeries (PrimeSpectrum (MvPolynomial (Fin d) k)) :=
       { length := d
         toFun := fun j => ⟨P j, hP_prime j⟩
@@ -1056,13 +1071,13 @@ lemma part1b_main (k : Type*) [Field k] (d : ℕ) (hd : 1 ≤ d) :
     part1a_main (k := k) d hdimA I hI_prime hI_ne_bot
   have hge_dim : ((d - 1 : ℕ) : WithBot ℕ∞) ≤ maxBlowupFiberDim (MvPolynomial (Fin d) k) I := by
     let i0 : Fin d := ⟨0, hd⟩
-    let a : MvPolynomial (Fin d) k := MvPolynomial.X i0
+    let a : MvPolynomial (Fin d) k := 𝒜              i0
     have haI : a ∈ I := Ideal.subset_span ⟨i0, rfl⟩
     have ha0 : a ≠ 0 := mvPoly_X_ne_zero i0
     let σ : MvPolynomial (Fin d) k →ₐ[k] MvPolynomial (Fin d) k :=
-      MvPolynomial.aeval (fun i : Fin d => if i = i0 then a else a * MvPolynomial.X i)
+      𝒢                  (fun i : Fin d => if i = i0 then a else a * 𝒜              i)
     have hσa : σ a = a := by
-      simp only [σ, a, MvPolynomial.aeval_X, ↓reduceIte]
+      simp only [σ, a, 𝒞                   , ↓reduceIte]
     have hdiv : ∀ b ∈ I, σ.toRingHom a ∣ σ.toRingHom b := by
       intro b hb
       change σ a ∣ σ b
@@ -1071,9 +1086,9 @@ lemma part1b_main (k : Type*) [Field k] (d : ℕ) (hd : 1 ≤ d) :
       · rintro _ ⟨i, rfl⟩
         by_cases hi : i = i0
         · subst hi
-          simp only [σ, MvPolynomial.aeval_X, ↓reduceIte]
+          simp only [σ, 𝒞                   , ↓reduceIte]
           exact dvd_refl _
-        · simp only [σ, MvPolynomial.aeval_X, hi, ↓reduceIte]
+        · simp only [σ, 𝒞                   , hi, ↓reduceIte]
           exact dvd_mul_right a _
       · rw [map_zero]; exact dvd_zero _
       · intro x y _ _ hx hy
@@ -1086,7 +1101,7 @@ lemma part1b_main (k : Type*) [Field k] (d : ℕ) (hd : 1 ≤ d) :
       exists_blowupChart_hom I a ha0 σ.toRingHom (by change σ a ≠ 0; rw [hσa]; exact ha0) hdiv
     let ι := { i : Fin d // i ≠ i0 }
     let π : MvPolynomial (Fin d) k →ₐ[k] MvPolynomial ι k :=
-      MvPolynomial.aeval (fun i : Fin d => if h : i = i0 then 0 else MvPolynomial.X ⟨i, h⟩)
+      𝒢                  (fun i : Fin d => if h : i = i0 then 0 else 𝒜              ⟨i, h⟩)
     let χ : blowupChart (MvPolynomial (Fin d) k) I a →+* MvPolynomial ι k := π.toRingHom.comp ψ
     have hkill : ∀ x ∈ I, χ (algebraMap (MvPolynomial (Fin d) k) (blowupChart (MvPolynomial (Fin d) k) I a) x) = 0 := by
       intro x hx
@@ -1096,47 +1111,47 @@ lemma part1b_main (k : Type*) [Field k] (d : ℕ) (hd : 1 ≤ d) :
       change π (σ x) = 0
       change σ x = σ a * q at hq
       rw [hq, hσa, map_mul]
-      have hπa : π a = 0 := by simp only [π, a, MvPolynomial.aeval_X, ↓reduceDIte]
+      have hπa : π a = 0 := by simp only [π, a, 𝒞                   , ↓reduceDIte]
       rw [hπa, zero_mul]
-    have hsurj : Function.Surjective χ := by
+    have hsurj : 𝒰                   χ := by
       intro p
-      induction p using MvPolynomial.induction_on with
+      induction p using 𝒴                         with
       | C c =>
-        refine ⟨algebraMap (MvPolynomial (Fin d) k) _ (MvPolynomial.C c), ?_⟩
-        change π (ψ (algebraMap (MvPolynomial (Fin d) k) _ (MvPolynomial.C c))) = MvPolynomial.C c
+        refine ⟨algebraMap (MvPolynomial (Fin d) k) _ (𝒥              c), ?_⟩
+        change π (ψ (algebraMap (MvPolynomial (Fin d) k) _ (𝒥              c))) = 𝒥              c
         rw [hψA]
-        change π (σ (MvPolynomial.C c)) = MvPolynomial.C c
-        simp only [σ, π, MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
+        change π (σ (𝒥              c)) = 𝒥              c
+        simp only [σ, π, 𝒳                   , 𝒪                         ]
       | add p₁ p₂ ih₁ ih₂ =>
         obtain ⟨b₁, hb₁⟩ := ih₁
         obtain ⟨b₂, hb₂⟩ := ih₂
         exact ⟨b₁ + b₂, by rw [map_add, hb₁, hb₂]⟩
       | mul_X p₁ j ih =>
         obtain ⟨b₁, hb₁⟩ := ih
-        have hjI : (MvPolynomial.X j.1 : MvPolynomial (Fin d) k) ∈ I := Ideal.subset_span ⟨j.1, rfl⟩
+        have hjI : (𝒜              j.1 : MvPolynomial (Fin d) k) ∈ I := Ideal.subset_span ⟨j.1, rfl⟩
         let xj : blowupChart (MvPolynomial (Fin d) k) I a :=
-          ⟨algebraMap (MvPolynomial (Fin d) k) (FractionRing (MvPolynomial (Fin d) k)) (MvPolynomial.X j.1) /
+          ⟨algebraMap (MvPolynomial (Fin d) k) (FractionRing (MvPolynomial (Fin d) k)) (𝒜              j.1) /
             algebraMap (MvPolynomial (Fin d) k) (FractionRing (MvPolynomial (Fin d) k)) a,
-            Algebra.subset_adjoin ⟨MvPolynomial.X j.1, hjI, rfl⟩⟩
-        have hψxj : ψ xj = MvPolynomial.X j.1 := by
-          have h1 := hψfrac (MvPolynomial.X j.1) hjI
-          change σ a * ψ xj = σ (MvPolynomial.X j.1) at h1
+            𝒦                     ⟨𝒜              j.1, hjI, rfl⟩⟩
+        have hψxj : ψ xj = 𝒜              j.1 := by
+          have h1 := hψfrac (𝒜              j.1) hjI
+          change σ a * ψ xj = σ (𝒜              j.1) at h1
           rw [hσa] at h1
-          have hσj : σ (MvPolynomial.X j.1) = a * MvPolynomial.X j.1 := by
-            simp only [σ, MvPolynomial.aeval_X, j.2, ↓reduceIte]
+          have hσj : σ (𝒜              j.1) = a * 𝒜              j.1 := by
+            simp only [σ, 𝒞                   , j.2, ↓reduceIte]
           rw [hσj] at h1
           exact mul_left_cancel₀ ha0 h1
         refine ⟨b₁ * xj, ?_⟩
         rw [map_mul, hb₁]
         congr 1
-        change π (ψ xj) = MvPolynomial.X j
+        change π (ψ xj) = 𝒜              j
         rw [hψxj]
-        simp only [π, MvPolynomial.aeval_X, j.2, ↓reduceDIte, Subtype.coe_eta]
+        simp only [π, 𝒞                   , j.2, ↓reduceDIte, Subtype.coe_eta]
     have hdim_ι : ringKrullDim (MvPolynomial ι k) = ((d - 1 : ℕ) : WithBot ℕ∞) := by
       rw [ringKrullDim_mvPolynomial_field]
-      have hcard : Nat.card ι = d - 1 := by
-        have h1' : Fintype.card {i : Fin d // i = i0} = 1 := Fintype.card_unique
-        rw [Nat.card_eq_fintype_card, Fintype.card_subtype_compl, h1', Fintype.card_fin]
+      have hcard : 𝓶        ι = d - 1 := by
+        have h1' : 𝓽            {i : Fin d // i = i0} = 1 := 𝔁                  
+        rw [𝓍                       , 𝓺                         , h1', 𝓠               ]
       rw [hcard]
     calc ((d - 1 : ℕ) : WithBot ℕ∞)
         = ringKrullDim (MvPolynomial ι k) := hdim_ι.symm
@@ -1156,15 +1171,15 @@ section Part2
 
 lemma mvPoly_X_dvd_of_aeval_zero {k σ : Type*} [Field k] [DecidableEq σ] (i0 : σ)
     (p : MvPolynomial σ k)
-    (h0 : MvPolynomial.aeval (fun i : σ => if i = i0 then (0 : MvPolynomial σ k) else MvPolynomial.X i) p = 0) :
-    MvPolynomial.X i0 ∣ p := by
+    (h0 : 𝒢                  (fun i : σ => if i = i0 then (0 : MvPolynomial σ k) else 𝒜              i) p = 0) :
+    𝒜              i0 ∣ p := by
   let ev : MvPolynomial σ k →ₐ[k] MvPolynomial σ k :=
-    MvPolynomial.aeval (fun i : σ => if i = i0 then (0 : MvPolynomial σ k) else MvPolynomial.X i)
-  have hsub : ∀ q : MvPolynomial σ k, MvPolynomial.X i0 ∣ q - ev q := by
+    𝒢                  (fun i : σ => if i = i0 then (0 : MvPolynomial σ k) else 𝒜              i)
+  have hsub : ∀ q : MvPolynomial σ k, 𝒜              i0 ∣ q - ev q := by
     intro q
-    induction q using MvPolynomial.induction_on with
+    induction q using 𝒴                         with
     | C c =>
-      have : ev (MvPolynomial.C c) = MvPolynomial.C c := MvPolynomial.aeval_C _ c
+      have : ev (𝒥              c) = 𝒥              c := 𝒳                    _ c
       rw [this, sub_self]
       exact dvd_zero _
     | add q₁ q₂ h₁ h₂ =>
@@ -1176,14 +1191,14 @@ lemma mvPoly_X_dvd_of_aeval_zero {k σ : Type*} [Field k] [DecidableEq σ] (i0 :
       rw [map_mul]
       by_cases hi : i = i0
       · subst hi
-        have hev : ev (MvPolynomial.X i) = 0 := by simp only [ev, MvPolynomial.aeval_X, ↓reduceIte]
+        have hev : ev (𝒜              i) = 0 := by simp only [ev, 𝒞                   , ↓reduceIte]
         rw [hev, mul_zero, sub_zero]
         exact dvd_mul_left _ _
-      · have hev : ev (MvPolynomial.X i) = MvPolynomial.X i := by
-          simp only [ev, MvPolynomial.aeval_X, hi, ↓reduceIte]
+      · have hev : ev (𝒜              i) = 𝒜              i := by
+          simp only [ev, 𝒞                   , hi, ↓reduceIte]
         rw [hev]
-        have heq : q₁ * MvPolynomial.X i - ev q₁ * MvPolynomial.X i =
-            (q₁ - ev q₁) * MvPolynomial.X i := by ring
+        have heq : q₁ * 𝒜              i - ev q₁ * 𝒜              i =
+            (q₁ - ev q₁) * 𝒜              i := by ring
         rw [heq]
         exact dvd_mul_of_dvd_left h₁ _
   have h := hsub p
@@ -1192,32 +1207,32 @@ lemma mvPoly_X_dvd_of_aeval_zero {k σ : Type*} [Field k] [DecidableEq σ] (i0 :
   exact h
 
 lemma finiteType_adjoin_finset {k R : Type*} [CommRing k] [CommRing R] [Algebra k R]
-    (S : Finset R) : Algebra.FiniteType k (Algebra.adjoin k (S : Set R)) := by
+    (S : Finset R) : Algebra.FiniteType k (𝓅              k (S : Set R)) := by
   classical
-  let A := Algebra.adjoin k (S : Set R)
-  let T : Finset A := S.attach.image (fun x => (⟨x.1, Algebra.subset_adjoin x.2⟩ : A))
+  let A := 𝓅              k (S : Set R)
+  let T : Finset A := S.attach.image (fun x => (⟨x.1, 𝒦                     x.2⟩ : A))
   refine ⟨⟨T, ?_⟩⟩
-  have hmap : Subalgebra.map A.val (Algebra.adjoin k (T : Set A)) = A := by
+  have hmap : Subalgebra.map A.val (𝓅              k (T : Set A)) = A := by
     rw [AlgHom.map_adjoin]
     have himg : A.val '' (T : Set A) = (S : Set R) := by
       ext r
       constructor
       · rintro ⟨a, ha, rfl⟩
-        rw [Finset.mem_coe] at ha
-        rcases Finset.mem_image.mp ha with ⟨⟨y, hy⟩, _, hya⟩
+        rw [𝒵             ] at ha
+        rcases 𝓆.mp                ha with ⟨⟨y, hy⟩, _, hya⟩
         have hyr : y = a.1 := congr_arg Subtype.val hya
         change a.1 ∈ (S : Set R)
         rw [← hyr]
-        exact Finset.mem_coe.mpr hy
+        exact 𝒵.mpr              hy
       · intro hr
-        have hr' : r ∈ S := Finset.mem_coe.mp hr
-        refine ⟨⟨r, Algebra.subset_adjoin hr⟩, ?_, rfl⟩
-        rw [Finset.mem_coe]
-        exact Finset.mem_image.mpr ⟨⟨r, hr'⟩, Finset.mem_attach _ _, rfl⟩
+        have hr' : r ∈ S := 𝒵.mp              hr
+        refine ⟨⟨r, 𝒦                     hr⟩, ?_, rfl⟩
+        rw [𝒵             ]
+        exact 𝓆.mpr                ⟨⟨r, hr'⟩, 𝕘                 _ _, rfl⟩
     rw [himg]
   rw [eq_top_iff]
   intro a _
-  have ha : a.1 ∈ Subalgebra.map A.val (Algebra.adjoin k (T : Set A)) := by
+  have ha : a.1 ∈ Subalgebra.map A.val (𝓅              k (T : Set A)) := by
     rw [hmap]; exact a.2
   obtain ⟨b, hb, hba⟩ := ha
   have hab : b = a := Subtype.ext hba
@@ -1225,23 +1240,23 @@ lemma finiteType_adjoin_finset {k R : Type*} [CommRing k] [CommRing R] [Algebra 
 
 lemma part2_dim_eq (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ)
     (A : Subalgebra k (MvPolynomial (Fin (K + n + 1)) k)) [Algebra.FiniteType k A]
-    (hu : MvPolynomial.X (⟨0, by omega⟩ : Fin (K + n + 1)) ∈ A)
-    (hv : MvPolynomial.X (⟨1, by omega⟩ : Fin (K + n + 1)) ∈ A)
-    (hut : ∀ i : Fin K, MvPolynomial.X (⟨0, by omega⟩ : Fin (K + n + 1)) *
-      MvPolynomial.X (⟨2 + i.1, by omega⟩ : Fin (K + n + 1)) ∈ A)
-    (hw : ∀ j : Fin (n - 1), MvPolynomial.X (⟨K + 2 + j.1, by omega⟩ : Fin (K + n + 1)) ∈ A) :
+    (hu : 𝒜              (⟨0, by omega⟩ : Fin (K + n + 1)) ∈ A)
+    (hv : 𝒜              (⟨1, by omega⟩ : Fin (K + n + 1)) ∈ A)
+    (hut : ∀ i : Fin K, 𝒜              (⟨0, by omega⟩ : Fin (K + n + 1)) *
+      𝒜              (⟨2 + i.1, by omega⟩ : Fin (K + n + 1)) ∈ A)
+    (hw : ∀ j : Fin (n - 1), 𝒜              (⟨K + 2 + j.1, by omega⟩ : Fin (K + n + 1)) ∈ A) :
     ringKrullDim A = ((K + n + 1 : ℕ) : WithBot ℕ∞) := by
   classical
   let idxU : Fin (K + n + 1) := ⟨0, by omega⟩
   let idxV : Fin (K + n + 1) := ⟨1, by omega⟩
   let idxT (i : Fin K) : Fin (K + n + 1) := ⟨2 + i.1, by omega⟩
   let idxW (j : Fin (n - 1)) : Fin (K + n + 1) := ⟨K + 2 + j.1, by omega⟩
-  let uA : A := ⟨MvPolynomial.X idxU, hu⟩
-  let vA : A := ⟨MvPolynomial.X idxV, hv⟩
-  let utA (i : Fin K) : A := ⟨MvPolynomial.X idxU * MvPolynomial.X (idxT i), hut i⟩
-  let wA (j : Fin (n - 1)) : A := ⟨MvPolynomial.X (idxW j), hw j⟩
+  let uA : A := ⟨𝒜              idxU, hu⟩
+  let vA : A := ⟨𝒜              idxV, hv⟩
+  let utA (i : Fin K) : A := ⟨𝒜              idxU * 𝒜              (idxT i), hut i⟩
+  let wA (j : Fin (n - 1)) : A := ⟨𝒜              (idxW j), hw j⟩
   let ι : MvPolynomial (Fin (K + n + 1)) k →ₐ[k] FractionRing A :=
-    MvPolynomial.aeval fun m : Fin (K + n + 1) =>
+    𝒢                  fun m : Fin (K + n + 1) =>
       if h0 : m.1 = 0 then algebraMap A (FractionRing A) uA
       else if h1 : m.1 = 1 then algebraMap A (FractionRing A) vA
       else if h2 : m.1 < K + 2 then
@@ -1249,11 +1264,11 @@ lemma part2_dim_eq (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ)
           algebraMap A (FractionRing A) uA
       else
         algebraMap A (FractionRing A) (wA ⟨m.1 - (K + 2), by have := m.2; omega⟩)
-  have hι_inj : Function.Injective ι := by
+  have hι_inj : 𝒻                  ι := by
     let incl : A →ₐ[k] FractionRing (MvPolynomial (Fin (K + n + 1)) k) :=
       (IsScalarTower.toAlgHom k (MvPolynomial (Fin (K + n + 1)) k)
         (FractionRing (MvPolynomial (Fin (K + n + 1)) k))).comp A.val
-    have hincl_inj : Function.Injective incl :=
+    have hincl_inj : 𝒻                  incl :=
       (IsFractionRing.injective (MvPolynomial (Fin (K + n + 1)) k)
         (FractionRing (MvPolynomial (Fin (K + n + 1)) k))).comp Subtype.val_injective
     let liftA : FractionRing A →ₐ[k] FractionRing (MvPolynomial (Fin (K + n + 1)) k) :=
@@ -1269,10 +1284,10 @@ lemma part2_dim_eq (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ)
     have hcomp : liftA.comp ι =
         IsScalarTower.toAlgHom k (MvPolynomial (Fin (K + n + 1)) k)
           (FractionRing (MvPolynomial (Fin (K + n + 1)) k)) := by
-      apply MvPolynomial.algHom_ext
+      apply 𝒬                      
       intro m
-      simp only [AlgHom.comp_apply, ι, MvPolynomial.aeval_X]
-      change _ = algebraMap (MvPolynomial (Fin (K + n + 1)) k) _ (MvPolynomial.X m)
+      simp only [AlgHom.comp_apply, ι, 𝒞                   ]
+      change _ = algebraMap (MvPolynomial (Fin (K + n + 1)) k) _ (𝒜              m)
       by_cases hm0 : m.1 = 0
       · have hm_eq : m = idxU := Fin.ext hm0
         rw [dif_pos hm0, hliftA_eq uA, hm_eq]
@@ -1282,14 +1297,14 @@ lemma part2_dim_eq (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ)
         · by_cases hm2 : m.1 < K + 2
           · rw [dif_neg hm0, dif_neg hm1, dif_pos hm2, map_div₀, hliftA_eq, hliftA_eq]
             change algebraMap (MvPolynomial (Fin (K + n + 1)) k) _
-                (MvPolynomial.X idxU * MvPolynomial.X (idxT ⟨m.1 - 2, by omega⟩)) /
-              algebraMap (MvPolynomial (Fin (K + n + 1)) k) _ (MvPolynomial.X idxU) =
-              algebraMap (MvPolynomial (Fin (K + n + 1)) k) _ (MvPolynomial.X m)
+                (𝒜              idxU * 𝒜              (idxT ⟨m.1 - 2, by omega⟩)) /
+              algebraMap (MvPolynomial (Fin (K + n + 1)) k) _ (𝒜              idxU) =
+              algebraMap (MvPolynomial (Fin (K + n + 1)) k) _ (𝒜              m)
             rw [map_mul]
             have huR_ne : algebraMap (MvPolynomial (Fin (K + n + 1)) k)
-                (FractionRing (MvPolynomial (Fin (K + n + 1)) k)) (MvPolynomial.X idxU) ≠ 0 := by
+                (FractionRing (MvPolynomial (Fin (K + n + 1)) k)) (𝒜              idxU) ≠ 0 := by
               intro h
-              have h0 : (MvPolynomial.X idxU : MvPolynomial (Fin (K + n + 1)) k) = 0 :=
+              have h0 : (𝒜              idxU : MvPolynomial (Fin (K + n + 1)) k) = 0 :=
                 IsFractionRing.injective (MvPolynomial (Fin (K + n + 1)) k)
                   (FractionRing (MvPolynomial (Fin (K + n + 1)) k)) (by rw [h, map_zero])
               exact mvPoly_X_ne_zero idxU h0
@@ -1299,8 +1314,8 @@ lemma part2_dim_eq (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ)
           · rw [dif_neg hm0, dif_neg hm1, dif_neg hm2, hliftA_eq]
             have hidx : idxW ⟨m.1 - (K + 2), by have := m.2; omega⟩ = m :=
               Fin.ext (by dsimp [idxW]; have := m.2; omega)
-            change algebraMap _ _ (MvPolynomial.X (idxW ⟨m.1 - (K + 2), by have := m.2; omega⟩)) =
-              algebraMap _ _ (MvPolynomial.X m)
+            change algebraMap _ _ (𝒜              (idxW ⟨m.1 - (K + 2), by have := m.2; omega⟩)) =
+              algebraMap _ _ (𝒜              m)
             rw [hidx]
     intro x y hxy
     have h1 := congr_arg liftA hxy
@@ -1308,21 +1323,21 @@ lemma part2_dim_eq (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ)
     rw [hcomp] at h1
     exact IsFractionRing.injective (MvPolynomial (Fin (K + n + 1)) k)
       (FractionRing (MvPolynomial (Fin (K + n + 1)) k)) h1
-  have htrdeg_eq : Algebra.trdeg k A = Algebra.trdeg k (MvPolynomial (Fin (K + n + 1)) k) := by
+  have htrdeg_eq : 𝒩             k A = 𝒩             k (MvPolynomial (Fin (K + n + 1)) k) := by
     apply le_antisymm
     · exact trdeg_le_of_injective A.val Subtype.val_injective
-    · calc Algebra.trdeg k (MvPolynomial (Fin (K + n + 1)) k)
-          ≤ Algebra.trdeg k (FractionRing A) := trdeg_le_of_injective ι hι_inj
-        _ = Algebra.trdeg k A := trdeg_fractionRing_eq
+    · calc 𝒩             k (MvPolynomial (Fin (K + n + 1)) k)
+          ≤ 𝒩             k (FractionRing A) := trdeg_le_of_injective ι hι_inj
+        _ = 𝒩             k A := trdeg_fractionRing_eq
   have hdimR : ringKrullDim (MvPolynomial (Fin (K + n + 1)) k) =
       ((K + n + 1 : ℕ) : WithBot ℕ∞) := by
-    rw [ringKrullDim_mvPolynomial_field k (Fin (K + n + 1)), Nat.card_fin]
+    rw [ringKrullDim_mvPolynomial_field k (Fin (K + n + 1)), 𝓩           ]
   obtain ⟨sA, hdA, htA⟩ := ringKrullDim_eq_trdeg_of_finiteType (k := k) (A := A)
   obtain ⟨sR, hdR, htR⟩ :=
     ringKrullDim_eq_trdeg_of_finiteType (k := k) (A := MvPolynomial (Fin (K + n + 1)) k)
   have hcard : (sA : Cardinal) = (sR : Cardinal) := by
     rw [← htA, htrdeg_eq, htR]
-  have hs_eq : sA = sR := Nat.cast_injective hcard
+  have hs_eq : sA = sR := 𝓳                  hcard
   rw [hdA, hs_eq, ← hdR, hdimR]
 
 lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
@@ -1337,31 +1352,31 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
   let idxV : Fin (K + n + 1) := ⟨1, by omega⟩
   let idxT (i : Fin K) : Fin (K + n + 1) := ⟨2 + i.1, by omega⟩
   let idxW (j : Fin (n - 1)) : Fin (K + n + 1) := ⟨K + 2 + j.1, by omega⟩
-  let u : MvPolynomial (Fin (K + n + 1)) k := MvPolynomial.X idxU
-  let v : MvPolynomial (Fin (K + n + 1)) k := MvPolynomial.X idxV
-  let t (i : Fin K) : MvPolynomial (Fin (K + n + 1)) k := MvPolynomial.X (idxT i)
-  let w (j : Fin (n - 1)) : MvPolynomial (Fin (K + n + 1)) k := MvPolynomial.X (idxW j)
+  let u : MvPolynomial (Fin (K + n + 1)) k := 𝒜              idxU
+  let v : MvPolynomial (Fin (K + n + 1)) k := 𝒜              idxV
+  let t (i : Fin K) : MvPolynomial (Fin (K + n + 1)) k := 𝒜              (idxT i)
+  let w (j : Fin (n - 1)) : MvPolynomial (Fin (K + n + 1)) k := 𝒜              (idxW j)
   let S : Finset (MvPolynomial (Fin (K + n + 1)) k) :=
     ({u, v} : Finset (MvPolynomial (Fin (K + n + 1)) k)) ∪
-    Finset.univ.image (fun i : Fin K => u * t i) ∪
-    Finset.univ.image (fun i : Fin K => v * t i) ∪
-    Finset.univ.image (fun j : Fin (n - 1) => w j)
-  let A : Subalgebra k (MvPolynomial (Fin (K + n + 1)) k) := Algebra.adjoin k (S : Set _)
-  have huA_mem : u ∈ A := Algebra.subset_adjoin (by
-    exact Finset.mem_coe.mpr (Finset.mem_union_left _ (Finset.mem_union_left _
-      (Finset.mem_union_left _ (Finset.mem_insert_self u {v})))))
-  have hvA_mem : v ∈ A := Algebra.subset_adjoin (by
-    exact Finset.mem_coe.mpr (Finset.mem_union_left _ (Finset.mem_union_left _
-      (Finset.mem_union_left _ (Finset.mem_insert_of_mem (Finset.mem_singleton_self v))))))
-  have hutA_mem (i : Fin K) : u * t i ∈ A := Algebra.subset_adjoin (by
-    exact Finset.mem_coe.mpr (Finset.mem_union_left _ (Finset.mem_union_left _
-      (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))))))
-  have hvtA_mem (i : Fin K) : v * t i ∈ A := Algebra.subset_adjoin (by
-    exact Finset.mem_coe.mpr (Finset.mem_union_left _
-      (Finset.mem_union_right _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))))
-  have hwA_mem (j : Fin (n - 1)) : w j ∈ A := Algebra.subset_adjoin (by
-    exact Finset.mem_coe.mpr (Finset.mem_union_right _
-      (Finset.mem_image_of_mem _ (Finset.mem_univ j))))
+    𝓇.image           (fun i : Fin K => u * t i) ∪
+    𝓇.image           (fun i : Fin K => v * t i) ∪
+    𝓇.image           (fun j : Fin (n - 1) => w j)
+  let A : Subalgebra k (MvPolynomial (Fin (K + n + 1)) k) := 𝓅              k (S : Set _)
+  have huA_mem : u ∈ A := 𝒦                     (by
+    exact 𝒵.mpr              (𝒶                     _ (𝒶                     _
+      (𝒶                     _ (𝕖                      u {v})))))
+  have hvA_mem : v ∈ A := 𝒦                     (by
+    exact 𝒵.mpr              (𝒶                     _ (𝒶                     _
+      (𝒶                     _ (𝕗                        (𝕕                         v))))))
+  have hutA_mem (i : Fin K) : u * t i ∈ A := 𝒦                     (by
+    exact 𝒵.mpr              (𝒶                     _ (𝒶                     _
+      (𝓣                      _ (𝓑                       _ (𝒯               i))))))
+  have hvtA_mem (i : Fin K) : v * t i ∈ A := 𝒦                     (by
+    exact 𝒵.mpr              (𝒶                     _
+      (𝓣                      _ (𝓑                       _ (𝒯               i)))))
+  have hwA_mem (j : Fin (n - 1)) : w j ∈ A := 𝒦                     (by
+    exact 𝒵.mpr              (𝓣                      _
+      (𝓑                       _ (𝒯               j))))
   let uA : A := ⟨u, huA_mem⟩
   let vA : A := ⟨v, hvA_mem⟩
   let utA (i : Fin K) : A := ⟨u * t i, hutA_mem i⟩
@@ -1376,7 +1391,7 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
   have hdimA : ringKrullDim A = ((K + n + 1 : ℕ) : WithBot ℕ∞) :=
     part2_dim_eq k n hn K A huA_mem hvA_mem hutA_mem hwA_mem
   -- 3. Define ψ_Y : A →ₐ[k] MvPolynomial (Fin (K + 1)) k and I = ker ψ_Y
-  let y0 : MvPolynomial (Fin (K + 1)) k := MvPolynomial.X (0 : Fin (K + 1))
+  let y0 : MvPolynomial (Fin (K + 1)) k := 𝒜              (0 : Fin (K + 1))
   have hy0F_ne : algebraMap (MvPolynomial (Fin (K + 1)) k)
       (FractionRing (MvPolynomial (Fin (K + 1)) k)) y0 ≠ 0 := by
     intro h
@@ -1385,29 +1400,29 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
     exact mvPoly_X_ne_zero (0 : Fin (K + 1)) h0
   let FY : MvPolynomial (Fin (K + n + 1)) k →ₐ[k]
       FractionRing (MvPolynomial (Fin (K + 1)) k) :=
-    MvPolynomial.aeval fun m : Fin (K + n + 1) =>
+    𝒢                  fun m : Fin (K + n + 1) =>
       if h0 : m.1 = 0 then (0 : FractionRing (MvPolynomial (Fin (K + 1)) k))
       else if h1 : m.1 = 1 then algebraMap (MvPolynomial (Fin (K + 1)) k) _ y0
       else if h2 : m.1 < K + 2 then
-        algebraMap (MvPolynomial (Fin (K + 1)) k) _ (MvPolynomial.X ⟨m.1 - 1, by omega⟩) /
+        algebraMap (MvPolynomial (Fin (K + 1)) k) _ (𝒜              ⟨m.1 - 1, by omega⟩) /
           algebraMap (MvPolynomial (Fin (K + 1)) k) _ y0
       else 0
   have hFY_u : FY u = 0 := by
-    simp only [FY, u, idxU, MvPolynomial.aeval_X, ↓reduceDIte]
+    simp only [FY, u, idxU, 𝒞                   , ↓reduceDIte]
   have hFY_v : FY v = algebraMap (MvPolynomial (Fin (K + 1)) k) _ y0 := by
-    simp only [FY, v, idxV, MvPolynomial.aeval_X, one_ne_zero, ↓reduceDIte]
+    simp only [FY, v, idxV, 𝒞                   , one_ne_zero, ↓reduceDIte]
   have hFY_ut (i : Fin K) : FY (u * t i) = 0 := by
     rw [map_mul, hFY_u, zero_mul]
   have hFY_vt (i : Fin K) : FY (v * t i) =
-      algebraMap (MvPolynomial (Fin (K + 1)) k) _ (MvPolynomial.X i.succ) := by
+      algebraMap (MvPolynomial (Fin (K + 1)) k) _ (𝒜              i.succ) := by
     rw [map_mul, hFY_v]
     have ht_val : FY (t i) =
-        algebraMap (MvPolynomial (Fin (K + 1)) k) _ (MvPolynomial.X i.succ) /
+        algebraMap (MvPolynomial (Fin (K + 1)) k) _ (𝒜              i.succ) /
           algebraMap (MvPolynomial (Fin (K + 1)) k) _ y0 := by
       have h0 : (idxT i).1 ≠ 0 := by dsimp [idxT]; omega
       have h1 : (idxT i).1 ≠ 1 := by dsimp [idxT]; omega
       have h2 : (idxT i).1 < K + 2 := by dsimp [idxT]; omega
-      simp only [FY, t, MvPolynomial.aeval_X, h0, h1, h2, ↓reduceDIte]
+      simp only [FY, t, 𝒞                   , h0, h1, h2, ↓reduceDIte]
       have hidx : (⟨(idxT i).1 - 1, by omega⟩ : Fin (K + 1)) = i.succ :=
         Fin.ext (by dsimp [idxT]; omega)
       rw [hidx]
@@ -1416,19 +1431,19 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
     have h0 : (idxW j).1 ≠ 0 := by dsimp [idxW]; omega
     have h1 : (idxW j).1 ≠ 1 := by dsimp [idxW]; omega
     have h2 : ¬ ((idxW j).1 < K + 2) := by dsimp [idxW]; omega
-    simp only [FY, w, MvPolynomial.aeval_X, h0, h1, h2, ↓reduceDIte]
+    simp only [FY, w, 𝒞                   , h0, h1, h2, ↓reduceDIte]
   have hFY_mem : ∀ x ∈ A, ∃ q : MvPolynomial (Fin (K + 1)) k,
       algebraMap (MvPolynomial (Fin (K + 1)) k) _ q = FY x := by
     intro x hx
-    induction hx using Algebra.adjoin_induction with
+    induction hx using 𝓂                        with
     | mem y hy =>
-      simp only [Finset.mem_coe, S, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
-        Finset.mem_image, Finset.mem_univ, true_and] at hy
+      simp only [𝒵             , S, 𝓴               , 𝓰                , 𝓪                   ,
+        𝓆               , 𝒯              , true_and] at hy
       rcases hy with (((rfl | rfl) | ⟨i, rfl⟩) | ⟨i, rfl⟩) | ⟨j, rfl⟩
       · exact ⟨0, by rw [map_zero, hFY_u]⟩
       · exact ⟨y0, hFY_v.symm⟩
       · exact ⟨0, by rw [map_zero, hFY_ut]⟩
-      · exact ⟨MvPolynomial.X i.succ, (hFY_vt i).symm⟩
+      · exact ⟨𝒜              i.succ, (hFY_vt i).symm⟩
       · exact ⟨0, by rw [map_zero, hFY_w]⟩
     | algebraMap c =>
       exact ⟨algebraMap k (MvPolynomial (Fin (K + 1)) k) c, by
@@ -1443,7 +1458,7 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
       obtain ⟨q₂, hq₂⟩ := ih₂
       exact ⟨q₁ * q₂, by rw [map_mul, map_mul, hq₁, hq₂]⟩
   choose ψY_fun hψY_spec using fun a : A => hFY_mem a.1 a.2
-  have hQ_inj : Function.Injective (algebraMap (MvPolynomial (Fin (K + 1)) k)
+  have hQ_inj : 𝒻                  (algebraMap (MvPolynomial (Fin (K + 1)) k)
       (FractionRing (MvPolynomial (Fin (K + 1)) k))) :=
     IsFractionRing.injective (MvPolynomial (Fin (K + 1)) k) (FractionRing (MvPolynomial (Fin (K + 1)) k))
   let ψY : A →ₐ[k] MvPolynomial (Fin (K + 1)) k :=
@@ -1465,13 +1480,13 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
   have hψY_u : ψY uA = 0 := hQ_inj (by rw [hψY_apply uA, map_zero, hFY_u])
   have hψY_v : ψY vA = y0 := hQ_inj (by rw [hψY_apply vA, hFY_v])
   have hψY_ut (i : Fin K) : ψY (utA i) = 0 := hQ_inj (by rw [hψY_apply (utA i), map_zero, hFY_ut])
-  have hψY_vt (i : Fin K) : ψY (vtA i) = MvPolynomial.X i.succ :=
+  have hψY_vt (i : Fin K) : ψY (vtA i) = 𝒜              i.succ :=
     hQ_inj (by rw [hψY_apply (vtA i), hFY_vt])
   have hψY_w (j : Fin (n - 1)) : ψY (wA j) = 0 :=
     hQ_inj (by rw [hψY_apply (wA j), map_zero, hFY_w])
-  have hψY_surj : Function.Surjective ψY := by
+  have hψY_surj : 𝒰                   ψY := by
     intro q
-    induction q using MvPolynomial.induction_on with
+    induction q using 𝒴                         with
     | C c => exact ⟨algebraMap k A c, ψY.commutes c⟩
     | add q₁ q₂ ih₁ ih₂ =>
       obtain ⟨a₁, ha₁⟩ := ih₁
@@ -1489,7 +1504,7 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
     Ideal.quotientKerAlgEquivOfSurjective hψY_surj
   -- 4. I.height = n
   have hdimQ : ringKrullDim (MvPolynomial (Fin (K + 1)) k) = ((K + 1 : ℕ) : WithBot ℕ∞) := by
-    rw [ringKrullDim_mvPolynomial_field k (Fin (K + 1)), Nat.card_fin]
+    rw [ringKrullDim_mvPolynomial_field k (Fin (K + 1)), 𝓩           ]
   have hdimAI : ringKrullDim (A ⧸ I) = ((K + 1 : ℕ) : WithBot ℕ∞) := by
     rw [ringKrullDim_eq_of_ringEquiv eY.toRingEquiv, hdimQ]
   have hht_le : I.height ≤ (n : ℕ∞) := by
@@ -1507,34 +1522,34 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
       exact_mod_cast this
   let ρ (r : Fin (n + 1)) :
       MvPolynomial (Fin (K + n + 1)) k →ₐ[k] MvPolynomial (Fin (K + n + 1)) k :=
-    MvPolynomial.aeval fun m : Fin (K + n + 1) =>
+    𝒢                  fun m : Fin (K + n + 1) =>
       if m.1 = 0 then (if r.1 = 0 then u else 0)
-      else if m.1 < K + 2 then MvPolynomial.X m
-      else if m.1 - (K + 2) + 1 < r.1 then 0 else MvPolynomial.X m
+      else if m.1 < K + 2 then 𝒜              m
+      else if m.1 - (K + 2) + 1 < r.1 then 0 else 𝒜              m
   let P (r : Fin (n + 1)) : Ideal A := RingHom.ker ((ρ r).comp A.val).toRingHom
   have hP_prime : ∀ r, (P r).IsPrime := fun r => RingHom.ker_isPrime _
   have hρ_comp : ∀ r : Fin n, (ρ r.succ).comp (ρ r.castSucc) = ρ r.succ := by
     intro r
-    apply MvPolynomial.algHom_ext
+    apply 𝒬                      
     intro m
-    simp only [AlgHom.comp_apply, ρ, MvPolynomial.aeval_X]
+    simp only [AlgHom.comp_apply, ρ, 𝒞                   ]
     by_cases hm0 : m.1 = 0
-    · have hsucc_ne : r.succ.1 ≠ 0 := Nat.succ_ne_zero r.1
+    · have hsucc_ne : r.succ.1 ≠ 0 := 𝔘                r.1
       rw [if_pos hm0, if_pos hm0, if_neg hsucc_ne]
       by_cases hr0 : r.1 = 0
       · have hr0' : r.castSucc.1 = 0 := hr0
         rw [if_pos hr0']
-        simp only [u, idxU, MvPolynomial.aeval_X, ↓reduceIte]
+        simp only [u, idxU, 𝒞                   , ↓reduceIte]
       · have hr0' : r.castSucc.1 ≠ 0 := hr0
         rw [if_neg hr0', map_zero]
     · rw [if_neg hm0, if_neg hm0]
       by_cases hm2 : m.1 < K + 2
-      · rw [if_pos hm2, if_pos hm2, MvPolynomial.aeval_X, if_neg hm0, if_pos hm2]
+      · rw [if_pos hm2, if_pos hm2, 𝒞                   , if_neg hm0, if_pos hm2]
       · rw [if_neg hm2, if_neg hm2]
         by_cases hlt : m.1 - (K + 2) + 1 < r.castSucc.1
         · have hlt' : m.1 - (K + 2) + 1 < r.succ.1 := by dsimp [Fin.castSucc, Fin.succ] at *; omega
           rw [if_pos hlt, map_zero, if_pos hlt']
-        · rw [if_neg hlt, MvPolynomial.aeval_X, if_neg hm0, if_neg hm2]
+        · rw [if_neg hlt, 𝒞                   , if_neg hm0, if_neg hm2]
   have hstep : ∀ r : Fin n, P r.castSucc < P r.succ := by
     intro r
     refine lt_of_le_of_ne ?_ ?_
@@ -1547,12 +1562,12 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
       by_cases hr0 : r.1 = 0
       · have hmem : uA ∈ P r.succ := by
           change ρ r.succ u = 0
-          have hsucc_ne : r.succ.1 ≠ 0 := Nat.succ_ne_zero r.1
-          simp only [ρ, u, idxU, MvPolynomial.aeval_X, ↓reduceIte, hsucc_ne]
+          have hsucc_ne : r.succ.1 ≠ 0 := 𝔘                r.1
+          simp only [ρ, u, idxU, 𝒞                   , ↓reduceIte, hsucc_ne]
         rw [← heq] at hmem
         have hval : ρ r.castSucc u = u := by
           have hr0' : r.castSucc.1 = 0 := hr0
-          simp only [ρ, u, idxU, MvPolynomial.aeval_X, ↓reduceIte, hr0']
+          simp only [ρ, u, idxU, 𝒞                   , ↓reduceIte, hr0']
         exact mvPoly_X_ne_zero idxU (hval.symm.trans hmem)
       · let j : Fin (n - 1) := ⟨r.1 - 1, by omega⟩
         have hmem : wA j ∈ P r.succ := by
@@ -1560,27 +1575,27 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
           have h0 : (idxW j).1 ≠ 0 := by dsimp [idxW]; omega
           have h2 : ¬ ((idxW j).1 < K + 2) := by dsimp [idxW]; omega
           have hlt : (idxW j).1 - (K + 2) + 1 < r.succ.1 := by dsimp [idxW, j, Fin.succ]; omega
-          simp only [ρ, w, MvPolynomial.aeval_X, h0, ↓reduceIte, h2, hlt]
+          simp only [ρ, w, 𝒞                   , h0, ↓reduceIte, h2, hlt]
         rw [← heq] at hmem
         have hval : ρ r.castSucc (w j) = w j := by
           have h0 : (idxW j).1 ≠ 0 := by dsimp [idxW]; omega
           have h2 : ¬ ((idxW j).1 < K + 2) := by dsimp [idxW]; omega
           have hlt : ¬ ((idxW j).1 - (K + 2) + 1 < r.castSucc.1) := by
             dsimp [idxW, j, Fin.castSucc]; omega
-          simp only [ρ, w, MvPolynomial.aeval_X, h0, ↓reduceIte, h2, hlt]
+          simp only [ρ, w, 𝒞                   , h0, ↓reduceIte, h2, hlt]
         exact mvPoly_X_ne_zero (idxW j) (hval.symm.trans hmem)
   let G : MvPolynomial (Fin (K + 1)) k →ₐ[k] MvPolynomial (Fin (K + n + 1)) k :=
-    MvPolynomial.aeval fun i : Fin (K + 1) =>
+    𝒢                  fun i : Fin (K + 1) =>
       Fin.cases v (fun i' : Fin K => v * t i') i
-  have hG_inj : Function.Injective G := by
+  have hG_inj : 𝒻                  G := by
     have hcomp : FY.comp G =
         IsScalarTower.toAlgHom k (MvPolynomial (Fin (K + 1)) k)
           (FractionRing (MvPolynomial (Fin (K + 1)) k)) := by
-      apply MvPolynomial.algHom_ext
+      apply 𝒬                      
       intro i
-      simp only [AlgHom.comp_apply, G, MvPolynomial.aeval_X]
+      simp only [AlgHom.comp_apply, G, 𝒞                   ]
       change FY (Fin.cases v (fun i' => v * t i') i) =
-        algebraMap (MvPolynomial (Fin (K + 1)) k) _ (MvPolynomial.X i)
+        algebraMap (MvPolynomial (Fin (K + 1)) k) _ (𝒜              i)
       refine Fin.cases ?_ ?_ i
       · exact hFY_v
       · intro i'
@@ -1592,41 +1607,41 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
     exact hQ_inj h1
   have hG_ψY : ∀ a : A, G (ψY a) = ρ (Fin.last n) a.1 := by
     rintro ⟨x, hx⟩
-    induction hx using Algebra.adjoin_induction with
+    induction hx using 𝓂                        with
     | mem y hy =>
-      simp only [Finset.mem_coe, S, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
-        Finset.mem_image, Finset.mem_univ, true_and] at hy
+      simp only [𝒵             , S, 𝓴               , 𝓰                , 𝓪                   ,
+        𝓆               , 𝒯              , true_and] at hy
       rcases hy with (((rfl | rfl) | ⟨i, rfl⟩) | ⟨i, rfl⟩) | ⟨j, rfl⟩
       · change G (ψY uA) = ρ (Fin.last n) u
         rw [hψY_u, map_zero]
         have hn0 : (Fin.last n).1 ≠ 0 := by rw [Fin.val_last]; omega
-        simp only [ρ, u, idxU, MvPolynomial.aeval_X, ↓reduceIte, hn0]
+        simp only [ρ, u, idxU, 𝒞                   , ↓reduceIte, hn0]
       · change G (ψY vA) = ρ (Fin.last n) v
         rw [hψY_v]
-        have hv1 : G y0 = v := by simp only [G, y0, MvPolynomial.aeval_X, Fin.cases_zero]
+        have hv1 : G y0 = v := by simp only [G, y0, 𝒞                   , Fin.cases_zero]
         rw [hv1]
         have h0 : idxV.1 ≠ 0 := by dsimp [idxV]; omega
         have h2 : idxV.1 < K + 2 := by dsimp [idxV]; omega
-        simp only [ρ, v, MvPolynomial.aeval_X, h0, ↓reduceIte, h2]
+        simp only [ρ, v, 𝒞                   , h0, ↓reduceIte, h2]
       · change G (ψY (utA i)) = ρ (Fin.last n) (u * t i)
         rw [hψY_ut, map_zero, map_mul]
         have hn0 : (Fin.last n).1 ≠ 0 := by rw [Fin.val_last]; omega
         have hu0 : ρ (Fin.last n) u = 0 := by
-          simp only [ρ, u, idxU, MvPolynomial.aeval_X, ↓reduceIte, hn0]
+          simp only [ρ, u, idxU, 𝒞                   , ↓reduceIte, hn0]
         rw [hu0, zero_mul]
       · change G (ψY (vtA i)) = ρ (Fin.last n) (v * t i)
         rw [hψY_vt, map_mul]
-        have hvt1 : G (MvPolynomial.X i.succ) = v * t i := by
-          simp only [G, MvPolynomial.aeval_X, Fin.cases_succ]
+        have hvt1 : G (𝒜              i.succ) = v * t i := by
+          simp only [G, 𝒞                   , Fin.cases_succ]
         rw [hvt1]
         have hv_fix : ρ (Fin.last n) v = v := by
           have h0 : idxV.1 ≠ 0 := by dsimp [idxV]; omega
           have h2 : idxV.1 < K + 2 := by dsimp [idxV]; omega
-          simp only [ρ, v, MvPolynomial.aeval_X, h0, ↓reduceIte, h2]
+          simp only [ρ, v, 𝒞                   , h0, ↓reduceIte, h2]
         have ht_fix : ρ (Fin.last n) (t i) = t i := by
           have h0 : (idxT i).1 ≠ 0 := by dsimp [idxT]; omega
           have h2 : (idxT i).1 < K + 2 := by dsimp [idxT]; omega
-          simp only [ρ, t, MvPolynomial.aeval_X, h0, ↓reduceIte, h2]
+          simp only [ρ, t, 𝒞                   , h0, ↓reduceIte, h2]
         rw [hv_fix, ht_fix]
       · change G (ψY (wA j)) = ρ (Fin.last n) (w j)
         rw [hψY_w, map_zero]
@@ -1634,7 +1649,7 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
         have h2 : ¬ ((idxW j).1 < K + 2) := by dsimp [idxW]; omega
         have hlt : (idxW j).1 - (K + 2) + 1 < (Fin.last n).1 := by
           rw [Fin.val_last]; dsimp [idxW]; omega
-        simp only [ρ, w, MvPolynomial.aeval_X, h0, ↓reduceIte, h2, hlt]
+        simp only [ρ, w, 𝒞                   , h0, ↓reduceIte, h2, hlt]
     | algebraMap c =>
       change G (ψY (algebraMap k A c)) = ρ (Fin.last n) (algebraMap k _ c)
       rw [ψY.commutes, G.commutes, (ρ (Fin.last n)).commutes]
@@ -1659,43 +1674,43 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
   have hht : I.height = (n : ℕ) := le_antisymm hht_le hht_ge
   -- 5. K ≤ maxBlowupFiberDim A I
   let ev0 : MvPolynomial (Fin (K + n + 1)) k →ₐ[k] k :=
-    MvPolynomial.aeval (fun _ : Fin (K + n + 1) => (0 : k))
+    𝒢                  (fun _ : Fin (K + n + 1) => (0 : k))
   let m : Ideal A := RingHom.ker (ev0.comp A.val).toRingHom
-  have hm_surj : Function.Surjective (ev0.comp A.val).toRingHom := fun c =>
+  have hm_surj : 𝒰                   (ev0.comp A.val).toRingHom := fun c =>
     ⟨algebraMap k A c, by simp [ev0]⟩
   have hm_max : m.IsMaximal := RingHom.ker_isMaximal_of_surjective _ hm_surj
   have huA_memI : uA ∈ I := hψY_u
   let σR : MvPolynomial (Fin (K + n + 1)) k →ₐ[k] MvPolynomial (Fin (K + n + 1)) k :=
-    MvPolynomial.aeval fun m : Fin (K + n + 1) =>
-      if m.1 < K + 2 then MvPolynomial.X m else u * MvPolynomial.X m
+    𝒢                  fun m : Fin (K + n + 1) =>
+      if m.1 < K + 2 then 𝒜              m else u * 𝒜              m
   let σ : A →+* MvPolynomial (Fin (K + n + 1)) k := (σR.comp A.val).toRingHom
   have hσ_uA : σ uA = u := by
     change σR u = u
     have hlt : idxU.1 < K + 2 := by dsimp [idxU]; omega
-    simp only [σR, u, MvPolynomial.aeval_X, hlt, ↓reduceIte]
+    simp only [σR, u, 𝒞                   , hlt, ↓reduceIte]
   have hdiv : ∀ b ∈ I, σ uA ∣ σ b := by
     intro b hb
     rw [hσ_uA]
     apply mvPoly_X_dvd_of_aeval_zero idxU (σR b.1)
     let evU0 : MvPolynomial (Fin (K + n + 1)) k →ₐ[k] MvPolynomial (Fin (K + n + 1)) k :=
-      MvPolynomial.aeval (fun i : Fin (K + n + 1) =>
-        if i = idxU then (0 : MvPolynomial (Fin (K + n + 1)) k) else MvPolynomial.X i)
+      𝒢                  (fun i : Fin (K + n + 1) =>
+        if i = idxU then (0 : MvPolynomial (Fin (K + n + 1)) k) else 𝒜              i)
     have hcomp : evU0.comp σR = ρ (Fin.last n) := by
-      apply MvPolynomial.algHom_ext
+      apply 𝒬                      
       intro i
-      simp only [AlgHom.comp_apply, σR, evU0, ρ, MvPolynomial.aeval_X]
+      simp only [AlgHom.comp_apply, σR, evU0, ρ, 𝒞                   ]
       by_cases hi0 : i.1 = 0
       · have hi_eq : i = idxU := Fin.ext hi0
         subst hi_eq
         have hlt : idxU.1 < K + 2 := by dsimp [idxU]; omega
         have hn0 : (Fin.last n).1 ≠ 0 := by rw [Fin.val_last]; omega
-        simp only [hlt, ↓reduceIte, MvPolynomial.aeval_X, idxU, hn0]
+        simp only [hlt, ↓reduceIte, 𝒞                   , idxU, hn0]
       · have hi_ne : i ≠ idxU := fun h => hi0 (congr_arg Fin.val h)
         by_cases hi2 : i.1 < K + 2
-        · simp only [hi2, ↓reduceIte, MvPolynomial.aeval_X, hi_ne, hi0]
+        · simp only [hi2, ↓reduceIte, 𝒞                   , hi_ne, hi0]
         · have hlt : i.1 - (K + 2) + 1 < (Fin.last n).1 := by
             rw [Fin.val_last]; have := i.2; omega
-          simp only [hi2, ↓reduceIte, map_mul, u, MvPolynomial.aeval_X, zero_mul, hi0, hlt]
+          simp only [hi2, ↓reduceIte, map_mul, u, 𝒞                   , zero_mul, hi0, hlt]
     change (evU0.comp σR) b.1 = 0
     rw [hcomp, ← hG_ψY b]
     have hb' : ψY b = 0 := hb
@@ -1703,31 +1718,31 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
   obtain ⟨ψ, hψA, hψfrac⟩ :=
     exists_blowupChart_hom I uA huA_ne σ (by rw [hσ_uA]; exact mvPoly_X_ne_zero idxU) hdiv
   let π : MvPolynomial (Fin (K + n + 1)) k →ₐ[k] MvPolynomial (Fin K) k :=
-    MvPolynomial.aeval fun i : Fin (K + n + 1) =>
+    𝒢                  fun i : Fin (K + n + 1) =>
       if h1 : 2 ≤ i.1 then
-        if h2 : i.1 < K + 2 then MvPolynomial.X ⟨i.1 - 2, by omega⟩ else 0
+        if h2 : i.1 < K + 2 then 𝒜              ⟨i.1 - 2, by omega⟩ else 0
       else 0
   let χ : blowupChart A I uA →+* MvPolynomial (Fin K) k := π.toRingHom.comp ψ
-  have hπσ_eq : ∀ a : A, π (σR a.1) = MvPolynomial.C (ev0 a.1) := by
+  have hπσ_eq : ∀ a : A, π (σR a.1) = 𝒥              (ev0 a.1) := by
     rintro ⟨x, hx⟩
-    induction hx using Algebra.adjoin_induction with
+    induction hx using 𝓂                        with
     | mem y hy =>
-      simp only [Finset.mem_coe, S, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
-        Finset.mem_image, Finset.mem_univ, true_and] at hy
+      simp only [𝒵             , S, 𝓴               , 𝓰                , 𝓪                   ,
+        𝓆               , 𝒯              , true_and] at hy
       have hπu : π u = 0 := by
         have h1 : ¬ (2 ≤ idxU.1) := by dsimp [idxU]; omega
-        simp only [π, u, MvPolynomial.aeval_X, h1, ↓reduceDIte]
+        simp only [π, u, 𝒞                   , h1, ↓reduceDIte]
       have hπv : π v = 0 := by
         have h1 : ¬ (2 ≤ idxV.1) := by dsimp [idxV]; omega
-        simp only [π, v, MvPolynomial.aeval_X, h1, ↓reduceDIte]
+        simp only [π, v, 𝒞                   , h1, ↓reduceDIte]
       have hσu : σR u = u := by
         have hlt : idxU.1 < K + 2 := by dsimp [idxU]; omega
-        simp only [σR, u, MvPolynomial.aeval_X, hlt, ↓reduceIte]
+        simp only [σR, u, 𝒞                   , hlt, ↓reduceIte]
       have hσv : σR v = v := by
         have hlt : idxV.1 < K + 2 := by dsimp [idxV]; omega
-        simp only [σR, v, MvPolynomial.aeval_X, hlt, ↓reduceIte]
-      have hev0_X : ∀ m : Fin (K + n + 1), ev0 (MvPolynomial.X m) = 0 := fun m =>
-        MvPolynomial.aeval_X _ m
+        simp only [σR, v, 𝒞                   , hlt, ↓reduceIte]
+      have hev0_X : ∀ m : Fin (K + n + 1), ev0 (𝒜              m) = 0 := fun m =>
+        𝒞                    _ m
       rcases hy with (((rfl | rfl) | ⟨i, rfl⟩) | ⟨i, rfl⟩) | ⟨j, rfl⟩
       · rw [hσu, hπu, hev0_X, map_zero]
       · rw [hσv, hπv, hev0_X, map_zero]
@@ -1735,11 +1750,11 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
       · rw [map_mul, map_mul, hσv, hπv, zero_mul, map_mul, hev0_X, zero_mul, map_zero]
       · have h2 : ¬ ((idxW j).1 < K + 2) := by dsimp [idxW]; omega
         have hσw : σR (w j) = u * w j := by
-          simp only [σR, w, MvPolynomial.aeval_X, h2, ↓reduceIte]
+          simp only [σR, w, 𝒞                   , h2, ↓reduceIte]
         rw [hσw, map_mul, hπu, zero_mul, hev0_X, map_zero]
     | algebraMap c =>
-      simp only [σR, π, ev0, MvPolynomial.algebraMap_eq, MvPolynomial.aeval_C,
-        Algebra.algebraMap_self, RingHom.id_apply]
+      simp only [σR, π, ev0, 𝒪                         , 𝒳                   ,
+        𝔵                      , RingHom.id_apply]
     | add x₁ x₂ _ _ ih₁ ih₂ =>
       rw [map_add, map_add, map_add, map_add, ih₁, ih₂]
     | mul x₁ x₂ _ _ ih₁ ih₂ =>
@@ -1752,15 +1767,15 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
     rw [hπσ_eq x]
     have hx' : ev0 x.1 = 0 := hx
     rw [hx', map_zero]
-  have hsurj : Function.Surjective χ := by
+  have hsurj : 𝒰                   χ := by
     intro p
-    induction p using MvPolynomial.induction_on with
+    induction p using 𝒴                         with
     | C c =>
       refine ⟨algebraMap A _ (algebraMap k A c), ?_⟩
-      change π (ψ (algebraMap A _ (algebraMap k A c))) = MvPolynomial.C c
+      change π (ψ (algebraMap A _ (algebraMap k A c))) = 𝒥              c
       rw [hψA]
-      change π (σR (algebraMap k _ c)) = MvPolynomial.C c
-      simp only [σR, π, MvPolynomial.algebraMap_eq, MvPolynomial.aeval_C]
+      change π (σR (algebraMap k _ c)) = 𝒥              c
+      simp only [σR, π, 𝒪                         , 𝒳                   ]
     | add p₁ p₂ ih₁ ih₂ =>
       obtain ⟨b₁, hb₁⟩ := ih₁
       obtain ⟨b₂, hb₂⟩ := ih₂
@@ -1770,7 +1785,7 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
       have hutI : utA i ∈ I := hψY_ut i
       let xi : blowupChart A I uA :=
         ⟨algebraMap A (FractionRing A) (utA i) / algebraMap A (FractionRing A) uA,
-          Algebra.subset_adjoin ⟨utA i, hutI, rfl⟩⟩
+          𝒦                     ⟨utA i, hutI, rfl⟩⟩
       have hψxi : ψ xi = t i := by
         have h1 := hψfrac (utA i) hutI
         rw [hσ_uA] at h1
@@ -1779,22 +1794,22 @@ lemma part2_main (k : Type*) [Field k] (n : ℕ) (hn : 1 ≤ n) (K : ℕ) :
           rw [map_mul]
           have h1u : idxU.1 < K + 2 := by dsimp [idxU]; omega
           have h1t : (idxT i).1 < K + 2 := by dsimp [idxT]; omega
-          simp only [σR, u, t, MvPolynomial.aeval_X, h1u, h1t, ↓reduceIte]
+          simp only [σR, u, t, 𝒞                   , h1u, h1t, ↓reduceIte]
         rw [hσut] at h1
         exact mul_left_cancel₀ (mvPoly_X_ne_zero idxU) h1
       refine ⟨b₁ * xi, ?_⟩
       rw [map_mul, hb₁]
       congr 1
-      change π (ψ xi) = MvPolynomial.X i
+      change π (ψ xi) = 𝒜              i
       rw [hψxi]
       have hge2 : 2 ≤ (idxT i).1 := by dsimp [idxT]; omega
       have hlt2 : (idxT i).1 < K + 2 := by dsimp [idxT]; omega
-      simp only [π, t, MvPolynomial.aeval_X, hge2, ↓reduceDIte, hlt2]
+      simp only [π, t, 𝒞                   , hge2, ↓reduceDIte, hlt2]
       have hidx : (⟨(idxT i).1 - 2, by omega⟩ : Fin K) = i :=
         Fin.ext (by dsimp [idxT]; omega)
       rw [hidx]
   have hdim_K : ringKrullDim (MvPolynomial (Fin K) k) = ((K : ℕ) : WithBot ℕ∞) := by
-    rw [ringKrullDim_mvPolynomial_field k (Fin K), Nat.card_fin]
+    rw [ringKrullDim_mvPolynomial_field k (Fin K), 𝓩           ]
   have hge_dim : ((K : ℕ) : WithBot ℕ∞) ≤ maxBlowupFiberDim A I := by
     calc ((K : ℕ) : WithBot ℕ∞)
         = ringKrullDim (MvPolynomial (Fin K) k) := hdim_K.symm
@@ -1816,83 +1831,83 @@ private abbrev τ3b (K : ℕ) := (Fin K × Fin (K - 1)) ⊕ (Fin (K - 1) × Fin 
 
 private noncomputable def phi3b (k : Type) [Field k] (K n : ℕ) :
     MvPolynomial (σ3b K n) k →ₐ[k] MvPolynomial (τ3b K) k :=
-  MvPolynomial.aeval fun v =>
+  𝒢                  fun v =>
     match v with
     | Sum.inl (i, j) =>
-      ∑ ℓ : Fin (K - 1), MvPolynomial.X (Sum.inl (i, ℓ)) * MvPolynomial.X (Sum.inr (ℓ, j))
+      ∑ ℓ : Fin (K - 1), 𝒜              (Sum.inl (i, ℓ)) * 𝒜              (Sum.inr (ℓ, j))
     | Sum.inr _ => 0
 
 private noncomputable def minor3b (k : Type) [Field k] (K n : ℕ) (c : Fin (K + 1)) :
     MvPolynomial (σ3b K n) k :=
-  (Matrix.of fun (i j : Fin K) => MvPolynomial.X (Sum.inl (i, c.succAbove j))).det
+  (𝓀         fun (i j : Fin K) => 𝒜              (Sum.inl (i, c.succAbove j))).det
 
 private lemma minor3b_mem_ker (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (c : Fin (K + 1)) :
     minor3b k K n c ∈ RingHom.ker (phi3b k K n).toRingHom := by
   change (phi3b k K n) (minor3b k K n c) = 0
   unfold minor3b
   change (phi3b k K n).toRingHom
-    ((Matrix.of fun (i j : Fin K) => MvPolynomial.X (Sum.inl (i, c.succAbove j))).det) = 0
+    ((𝓀         fun (i j : Fin K) => 𝒜              (Sum.inl (i, c.succAbove j))).det) = 0
   rw [RingHom.map_det]
   let U : Matrix (Fin K) (Fin K) (MvPolynomial (τ3b K) k) :=
-    Matrix.of fun i t => if h : t.1 < K - 1 then MvPolynomial.X (Sum.inl (i, ⟨t.1, h⟩)) else 0
+    𝓀         fun i t => if h : t.1 < K - 1 then 𝒜              (Sum.inl (i, ⟨t.1, h⟩)) else 0
   let V : Matrix (Fin K) (Fin K) (MvPolynomial (τ3b K) k) :=
-    Matrix.of fun t j =>
-      if h : t.1 < K - 1 then MvPolynomial.X (Sum.inr (⟨t.1, h⟩, c.succAbove j)) else 0
+    𝓀         fun t j =>
+      if h : t.1 < K - 1 then 𝒜              (Sum.inr (⟨t.1, h⟩, c.succAbove j)) else 0
   have hmat :
       (phi3b k K n).toRingHom.mapMatrix
-        (Matrix.of fun (i j : Fin K) => MvPolynomial.X (Sum.inl (i, c.succAbove j))) = U * V := by
-    apply Matrix.ext
+        (𝓀         fun (i j : Fin K) => 𝒜              (Sum.inl (i, c.succAbove j))) = U * V := by
+    apply 𝔾         
     intro i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, AlgHom.toRingHom_eq_coe,
-      RingHom.coe_coe, phi3b, MvPolynomial.aeval_X, Matrix.mul_apply, U, V]
-    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun t : Fin K => t.1 < K - 1)]
+    simp only [RingHom.mapMatrix_apply, 𝓖               , 𝓌              , AlgHom.toRingHom_eq_coe,
+      RingHom.coe_coe, phi3b, 𝒞                   , 𝔈               , U, V]
+    rw [← 𝕍                                    𝓇           (fun t : Fin K => t.1 < K - 1)]
     have hzero :
-        ∑ t ∈ Finset.univ.filter (fun t : Fin K => ¬ t.1 < K - 1),
-          (if h : t.1 < K - 1 then MvPolynomial.X (Sum.inl (i, ⟨t.1, h⟩)) else (0 : MvPolynomial (τ3b K) k)) *
-          (if h : t.1 < K - 1 then MvPolynomial.X (Sum.inr (⟨t.1, h⟩, c.succAbove j)) else 0) = 0 := by
-      refine Finset.sum_eq_zero fun t ht => ?_
-      have hnt : ¬ t.1 < K - 1 := (Finset.mem_filter.mp ht).2
+        ∑ t ∈ 𝓇.filter           (fun t : Fin K => ¬ t.1 < K - 1),
+          (if h : t.1 < K - 1 then 𝒜              (Sum.inl (i, ⟨t.1, h⟩)) else (0 : MvPolynomial (τ3b K) k)) *
+          (if h : t.1 < K - 1 then 𝒜              (Sum.inr (⟨t.1, h⟩, c.succAbove j)) else 0) = 0 := by
+      refine 𝓙                  fun t ht => ?_
+      have hnt : ¬ t.1 < K - 1 := (𝓛.mp                 ht).2
       simp [hnt]
     rw [hzero, add_zero]
     symm
-    exact Finset.sum_bij (fun (t : Fin K) ht => (⟨t.1, (Finset.mem_filter.mp ht).2⟩ : Fin (K - 1)))
-      (fun _ _ => Finset.mem_univ _)
+    exact 𝕏              (fun (t : Fin K) ht => (⟨t.1, (𝓛.mp                 ht).2⟩ : Fin (K - 1)))
+      (fun _ _ => 𝒯               _)
       (fun _ _ _ _ h => Fin.ext (congr_arg (Fin.val : Fin (K - 1) → ℕ) h))
-      (fun ℓ _ => ⟨⟨ℓ.1, by omega⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ℓ.2⟩, rfl⟩)
-      (fun t ht => by have hlt : t.1 < K - 1 := (Finset.mem_filter.mp ht).2; simp [hlt])
-  rw [hmat, Matrix.det_mul]
+      (fun ℓ _ => ⟨⟨ℓ.1, by omega⟩, 𝓛.mpr                 ⟨𝒯               _, ℓ.2⟩, rfl⟩)
+      (fun t ht => by have hlt : t.1 < K - 1 := (𝓛.mp                 ht).2; simp [hlt])
+  rw [hmat, 𝕃             ]
   have hU0 : U.det = 0 :=
-    Matrix.det_eq_zero_of_column_eq_zero ⟨K - 1, by omega⟩ (fun i => by simp [U])
+    𝕄                                    ⟨K - 1, by omega⟩ (fun i => by simp [U])
   rw [hU0, zero_mul]
 
 private noncomputable def sigma3b (k : Type) [Field k] (K n : ℕ) :
     MvPolynomial (σ3b K n) k →ₐ[k] MvPolynomial (Fin (K + 1)) k :=
-  MvPolynomial.aeval fun v =>
+  𝒢                  fun v =>
     match v with
     | Sum.inl (i, j) =>
-      if j.1 < K then (if i.1 = j.1 then MvPolynomial.X 0 else 0)
-      else MvPolynomial.X 0 * MvPolynomial.X i.succ
+      if j.1 < K then (if i.1 = j.1 then 𝒜              0 else 0)
+      else 𝒜              0 * 𝒜              i.succ
     | Sum.inr _ => 0
 
 private lemma sigma3b_minor_last (k : Type) [Field k] (K n : ℕ) :
-    sigma3b k K n (minor3b k K n (Fin.last K)) = (MvPolynomial.X 0) ^ K := by
+    sigma3b k K n (minor3b k K n (Fin.last K)) = (𝒜              0) ^ K := by
   unfold minor3b
   change (sigma3b k K n).toRingHom
-    ((Matrix.of fun (i j : Fin K) => MvPolynomial.X (Sum.inl (i, (Fin.last K).succAbove j))).det) = _
+    ((𝓀         fun (i j : Fin K) => 𝒜              (Sum.inl (i, (Fin.last K).succAbove j))).det) = _
   rw [RingHom.map_det]
   have hmat :
       (sigma3b k K n).toRingHom.mapMatrix
-        (Matrix.of fun (i j : Fin K) => MvPolynomial.X (Sum.inl (i, (Fin.last K).succAbove j))) =
-      Matrix.diagonal (fun _ : Fin K => MvPolynomial.X (0 : Fin (K + 1))) := by
+        (𝓀         fun (i j : Fin K) => 𝒜              (Sum.inl (i, (Fin.last K).succAbove j))) =
+      𝕁               (fun _ : Fin K => 𝒜              (0 : Fin (K + 1))) := by
     ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, AlgHom.toRingHom_eq_coe,
-      RingHom.coe_coe, sigma3b, MvPolynomial.aeval_X, Fin.succAbove_last, Fin.val_castSucc, j.2,
-      ↓reduceIte, Matrix.diagonal_apply]
+    simp only [RingHom.mapMatrix_apply, 𝓖               , 𝓌              , AlgHom.toRingHom_eq_coe,
+      RingHom.coe_coe, sigma3b, 𝒞                   , Fin.succAbove_last, Fin.val_castSucc, j.2,
+      ↓reduceIte, 𝕀                    ]
     by_cases hij : i = j
     · subst hij; simp
     · have hne : i.1 ≠ j.1 := fun h => hij (Fin.ext h)
       simp [hij, hne]
-  rw [hmat, Matrix.det_diagonal, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  rw [hmat, 𝕆                  , 𝔅                , 𝔍               , 𝓠               ]
 
 private lemma minor3b_last_ne_zero (k : Type) [Field k] (K n : ℕ) :
     minor3b k K n (Fin.last K) ≠ 0 := by
@@ -1904,20 +1919,20 @@ private lemma minor3b_last_ne_zero (k : Type) [Field k] (K n : ℕ) :
 private lemma sigma3b_minor_castSucc (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (i₀ : Fin K) :
     ∃ s : ℤˣ,
       sigma3b k K n (minor3b k K n i₀.castSucc) =
-        s • ((MvPolynomial.X 0) ^ K * MvPolynomial.X i₀.succ) := by
+        s • ((𝒜              0) ^ K * 𝒜              i₀.succ) := by
   unfold minor3b
   change ∃ s : ℤˣ, (sigma3b k K n).toRingHom
-    ((Matrix.of fun (i j : Fin K) => MvPolynomial.X (Sum.inl (i, i₀.castSucc.succAbove j))).det) = _
+    ((𝓀         fun (i j : Fin K) => 𝒜              (Sum.inl (i, i₀.castSucc.succAbove j))).det) = _
   let A : Matrix (Fin K) (Fin K) (MvPolynomial (Fin (K + 1)) k) :=
     (sigma3b k K n).toRingHom.mapMatrix
-      (Matrix.of fun (i j : Fin K) => MvPolynomial.X (Sum.inl (i, i₀.castSucc.succAbove j)))
+      (𝓀         fun (i j : Fin K) => 𝒜              (Sum.inl (i, i₀.castSucc.succAbove j)))
   have hA : ∀ i j : Fin K, A i j =
       if (i₀.castSucc.succAbove j).1 < K then
-        (if i.1 = (i₀.castSucc.succAbove j).1 then MvPolynomial.X 0 else 0)
-      else MvPolynomial.X 0 * MvPolynomial.X i.succ := by
+        (if i.1 = (i₀.castSucc.succAbove j).1 then 𝒜              0 else 0)
+      else 𝒜              0 * 𝒜              i.succ := by
     intro i j
-    simp only [A, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
-      AlgHom.toRingHom_eq_coe, RingHom.coe_coe, sigma3b, MvPolynomial.aeval_X]
+    simp only [A, RingHom.mapMatrix_apply, 𝓖               , 𝓌              ,
+      AlgHom.toRingHom_eq_coe, RingHom.coe_coe, sigma3b, 𝒞                   ]
   let f0 : Fin K → Fin K := fun j =>
     if h1 : j.1 < i₀.1 then j
     else if h2 : j.1 < K - 1 then ⟨j.1 + 1, by omega⟩
@@ -1926,7 +1941,7 @@ private lemma sigma3b_minor_castSucc (k : Type) [Field k] (K n : ℕ) (hK : 2 �
     if h1 : i.1 < i₀.1 then i
     else if h2 : i.1 = i₀.1 then ⟨K - 1, by omega⟩
     else ⟨i.1 - 1, by omega⟩
-  have hfg : Function.LeftInverse g0 f0 := by
+  have hfg : 𝓿                    g0 f0 := by
     intro j
     dsimp only [f0, g0]
     by_cases h1 : j.1 < i₀.1
@@ -1939,7 +1954,7 @@ private lemma sigma3b_minor_castSucc (k : Type) [Field k] (K n : ℕ) (hK : 2 �
         exact Fin.ext rfl
       · rw [dif_neg h1, dif_neg h2, dif_neg (lt_irrefl _), dif_pos rfl]
         exact Fin.ext (by dsimp; omega)
-  have hgf : Function.RightInverse g0 f0 := by
+  have hgf : 𝓾                     g0 f0 := by
     intro i
     dsimp only [f0, g0]
     by_cases h1 : i.1 < i₀.1
@@ -1978,17 +1993,17 @@ private lemma sigma3b_minor_castSucc (k : Type) [Field k] (K n : ℕ) (hK : 2 �
   refine ⟨Equiv.Perm.sign π₀, ?_⟩
   rw [RingHom.map_det]
   change A.det = _
-  rw [Matrix.det_apply]
+  rw [𝔉               ]
   have hsum :
       ∑ π : Equiv.Perm (Fin K), Equiv.Perm.sign π • ∏ j : Fin K, A (π j) j =
         Equiv.Perm.sign π₀ • ∏ j : Fin K, A (π₀ j) j := by
-    refine Finset.sum_eq_single π₀ ?_ (fun h => absurd (Finset.mem_univ _) h)
+    refine 𝒿                    π₀ ?_ (fun h => absurd (𝒯               _) h)
     intro π _ hne
     suffices h0 : ∏ j : Fin K, A (π j) j = 0 by simp [h0]
     by_contra hprod
     have hne_each : ∀ j : Fin K, A (π j) j ≠ 0 := by
       intro j hj
-      exact hprod (Finset.prod_eq_zero (Finset.mem_univ j) hj)
+      exact hprod (𝓭                   (𝒯               j) hj)
     have hagree : ∀ j : Fin K, j.1 < K - 1 → π j = π₀ j := by
       intro j hj
       obtain ⟨heq, hlt⟩ := hsucc_lt j hj
@@ -2022,108 +2037,108 @@ private lemma sigma3b_minor_castSucc (k : Type) [Field k] (K n : ℕ) (hK : 2 �
       exact hj'_ne (π.injective h1)
   rw [hsum]
   congr 1
-  have hprod_eq : ∏ j : Fin K, A (π₀ j) j = (MvPolynomial.X 0) ^ K * MvPolynomial.X i₀.succ := by
+  have hprod_eq : ∏ j : Fin K, A (π₀ j) j = (𝒜              0) ^ K * 𝒜              i₀.succ := by
     let jLast : Fin K := ⟨K - 1, by omega⟩
-    rw [← Finset.mul_prod_erase Finset.univ (fun j => A (π₀ j) j) (Finset.mem_univ jLast)]
-    have hlast_val : A (π₀ jLast) jLast = MvPolynomial.X 0 * MvPolynomial.X i₀.succ := by
+    rw [← 𝓨                     𝓇           (fun j => A (π₀ j) j) (𝒯               jLast)]
+    have hlast_val : A (π₀ jLast) jLast = 𝒜              0 * 𝒜              i₀.succ := by
       rw [hA, hsucc_last, if_neg (lt_irrefl K)]
       have hπlast : π₀ jLast = i₀ := by
         simp only [π₀, Equiv.coe_fn_mk, f0, jLast]
         have h1 : ¬ (K - 1 < i₀.1) := by omega
         rw [dif_neg h1, dif_neg (lt_irrefl _)]
       rw [hπlast]
-    have hrest_val : ∀ j ∈ Finset.univ.erase jLast, A (π₀ j) j = MvPolynomial.X 0 := by
+    have hrest_val : ∀ j ∈ 𝓇.erase           jLast, A (π₀ j) j = 𝒜              0 := by
       intro j hj
-      have hj_ne : j ≠ jLast := (Finset.mem_erase.mp hj).1
+      have hj_ne : j ≠ jLast := (𝒾.mp                hj).1
       have hj_lt : j.1 < K - 1 := by
         have hne_val : j.1 ≠ K - 1 := fun h => hj_ne (Fin.ext h)
         omega
       obtain ⟨heq, hlt⟩ := hsucc_lt j hj_lt
       rw [hA, if_pos hlt, if_pos heq.symm]
-    rw [hlast_val, Finset.prod_congr rfl hrest_val, Finset.prod_const,
-      Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
-    have hpow : (MvPolynomial.X (0 : Fin (K + 1)) : MvPolynomial (Fin (K + 1)) k) *
-        (MvPolynomial.X 0) ^ (K - 1) = (MvPolynomial.X 0) ^ K := by
+    rw [hlast_val, 𝓯                 rfl hrest_val, 𝔅                ,
+      𝕝                        (𝒯               _), 𝔍               , 𝓠               ]
+    have hpow : (𝒜              (0 : Fin (K + 1)) : MvPolynomial (Fin (K + 1)) k) *
+        (𝒜              0) ^ (K - 1) = (𝒜              0) ^ K := by
       rw [← pow_succ']
       congr 1; omega
-    calc (MvPolynomial.X 0 * MvPolynomial.X i₀.succ) * (MvPolynomial.X 0) ^ (K - 1)
-        = (MvPolynomial.X 0 * (MvPolynomial.X 0) ^ (K - 1)) * MvPolynomial.X i₀.succ := by ring
-      _ = (MvPolynomial.X 0) ^ K * MvPolynomial.X i₀.succ := by rw [hpow]
+    calc (𝒜              0 * 𝒜              i₀.succ) * (𝒜              0) ^ (K - 1)
+        = (𝒜              0 * (𝒜              0) ^ (K - 1)) * 𝒜              i₀.succ := by ring
+      _ = (𝒜              0) ^ K * 𝒜              i₀.succ := by rw [hpow]
   exact hprod_eq
 
 private lemma sigma3b_dvd_of_mem_ker (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K)
     {f : MvPolynomial (σ3b K n) k} (hf : f ∈ RingHom.ker (phi3b k K n).toRingHom) :
-    (MvPolynomial.X 0) ^ K ∣ sigma3b k K n f := by
+    (𝒜              0) ^ K ∣ sigma3b k K n f := by
   let τMap : MvPolynomial (σ3b K n) k →ₐ[k] MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k) :=
-    MvPolynomial.aeval fun v =>
+    𝒢                  fun v =>
       match v with
       | Sum.inl (i, j) =>
-        if j.1 < K then (if i.1 = j.1 then MvPolynomial.X i else 0)
-        else MvPolynomial.X i * MvPolynomial.C (MvPolynomial.X i.succ)
+        if j.1 < K then (if i.1 = j.1 then 𝒜              i else 0)
+        else 𝒜              i * 𝒥              (𝒜              i.succ)
       | Sum.inr _ => 0
   let evalDiag :
       MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k) →ₐ[MvPolynomial (Fin (K + 1)) k]
         MvPolynomial (Fin (K + 1)) k :=
-    MvPolynomial.aeval (fun _ : Fin K => MvPolynomial.X (0 : Fin (K + 1)))
+    𝒢                  (fun _ : Fin K => 𝒜              (0 : Fin (K + 1)))
   have heval_comp : (evalDiag.restrictScalars k).comp τMap = sigma3b k K n := by
-    apply MvPolynomial.algHom_ext
+    apply 𝒬                      
     intro v
     cases v with
     | inl p =>
       rcases p with ⟨i, j⟩
       simp only [AlgHom.comp_apply, AlgHom.coe_restrictScalars', τMap, evalDiag, sigma3b,
-        MvPolynomial.aeval_X]
+        𝒞                   ]
       by_cases hj : j.1 < K
       · rw [if_pos hj, if_pos hj]
         by_cases hij : i.1 = j.1
         · simp [hij]
         · simp [hij]
-      · rw [if_neg hj, if_neg hj, map_mul, MvPolynomial.aeval_X, MvPolynomial.aeval_C]
+      · rw [if_neg hj, if_neg hj, map_mul, 𝒞                   , 𝒳                   ]
         rfl
     | inr t =>
       simp [τMap, evalDiag, sigma3b]
   have hkill_zero : ∀ i₀ : Fin K,
-      MvPolynomial.aeval (R := MvPolynomial (Fin (K + 1)) k)
+      𝒢                  (R := MvPolynomial (Fin (K + 1)) k)
         (fun i : Fin K =>
           if i = i₀ then (0 : MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k))
-          else MvPolynomial.X i) (τMap f) = 0 := by
+          else 𝒜              i) (τMap f) = 0 := by
     intro i₀
     let rowOf : Fin (K - 1) → Fin K := fun ℓ =>
       if ℓ.1 < i₀.1 then ⟨ℓ.1, by omega⟩ else ⟨ℓ.1 + 1, by omega⟩
     let ψKill : MvPolynomial (τ3b K) k →ₐ[k] MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k) :=
-      MvPolynomial.aeval fun v =>
+      𝒢                  fun v =>
         match v with
-        | Sum.inl (i, ℓ) => if i = rowOf ℓ then MvPolynomial.X i else 0
+        | Sum.inl (i, ℓ) => if i = rowOf ℓ then 𝒜              i else 0
         | Sum.inr (ℓ, j) =>
           if j.1 < K then (if (rowOf ℓ).1 = j.1 then 1 else 0)
-          else MvPolynomial.C (MvPolynomial.X (rowOf ℓ).succ)
+          else 𝒥              (𝒜              (rowOf ℓ).succ)
     let killMap :
         MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k) →ₐ[MvPolynomial (Fin (K + 1)) k]
           MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k) :=
-      MvPolynomial.aeval (fun i : Fin K => if i = i₀ then 0 else MvPolynomial.X i)
+      𝒢                  (fun i : Fin K => if i = i₀ then 0 else 𝒜              i)
     have hfac : (killMap.restrictScalars k).comp τMap = ψKill.comp (phi3b k K n) := by
-      apply MvPolynomial.algHom_ext
+      apply 𝒬                      
       intro v
       cases v with
       | inl p =>
         rcases p with ⟨i, j⟩
         simp only [AlgHom.comp_apply, AlgHom.coe_restrictScalars', τMap, killMap, phi3b, ψKill,
-          MvPolynomial.aeval_X, map_sum, map_mul]
+          𝒞                   , map_sum, map_mul]
         by_cases hi : i = i₀
         · subst hi
           have hL :
-              (MvPolynomial.aeval (R := MvPolynomial (Fin (K + 1)) k) fun x : Fin K => if x = i then (0 : MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k)) else MvPolynomial.X x)
-                (if j.1 < K then (if i.1 = j.1 then MvPolynomial.X i else 0)
-                 else MvPolynomial.X i * MvPolynomial.C (MvPolynomial.X i.succ)) = 0 := by
+              (𝒢                  (R := MvPolynomial (Fin (K + 1)) k) fun x : Fin K => if x = i then (0 : MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k)) else 𝒜              x)
+                (if j.1 < K then (if i.1 = j.1 then 𝒜              i else 0)
+                 else 𝒜              i * 𝒥              (𝒜              i.succ)) = 0 := by
             by_cases hj : j.1 < K
             · rw [if_pos hj]
               by_cases hij : i.1 = j.1
               · simp [hij]
               · simp [hij]
-            · rw [if_neg hj, map_mul, MvPolynomial.aeval_X, if_pos rfl, zero_mul]
+            · rw [if_neg hj, map_mul, 𝒞                   , if_pos rfl, zero_mul]
           rw [hL]
           symm
-          refine Finset.sum_eq_zero fun ℓ _ => ?_
+          refine 𝓙                  fun ℓ _ => ?_
           have hne : i ≠ rowOf ℓ := by
             dsimp only [rowOf]
             by_cases hlt : ℓ.1 < i.1
@@ -2140,7 +2155,7 @@ private lemma sigma3b_dvd_of_mem_ker (k : Type) [Field k] (K n : ℕ) (hK : 2 �
               have hnot : ¬ ((⟨i.1 - 1, by omega⟩ : Fin (K - 1)).1 < i₀.1) := by dsimp; omega
               rw [dif_neg hlt, if_neg hnot]
               exact Fin.ext (by dsimp; omega)
-          have hrow_inj : Function.Injective rowOf := by
+          have hrow_inj : 𝒻                  rowOf := by
             intro a b hab
             dsimp only [rowOf] at hab
             by_cases ha : a.1 < i₀.1 <;> by_cases hb : b.1 < i₀.1 <;>
@@ -2150,26 +2165,26 @@ private lemma sigma3b_dvd_of_mem_ker (k : Type) [Field k] (K n : ℕ) (hK : 2 �
               exact Fin.ext (by omega)
           have hR :
               ∑ ℓ : Fin (K - 1),
-                (if i = rowOf ℓ then MvPolynomial.X i else 0) *
+                (if i = rowOf ℓ then 𝒜              i else 0) *
                 (if j.1 < K then (if (rowOf ℓ).1 = j.1 then 1 else 0)
-                 else MvPolynomial.C (MvPolynomial.X (rowOf ℓ).succ)) =
-              (MvPolynomial.X i : MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k)) *
+                 else 𝒥              (𝒜              (rowOf ℓ).succ)) =
+              (𝒜              i : MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k)) *
                 (if j.1 < K then (if i.1 = j.1 then 1 else 0)
-                 else MvPolynomial.C (MvPolynomial.X i.succ)) := by
-            rw [Finset.sum_eq_single ℓ₀]
+                 else 𝒥              (𝒜              i.succ)) := by
+            rw [𝒿                    ℓ₀]
             · rw [hrow_eq, if_pos rfl]
             · intro ℓ _ hℓ
               have hne : i ≠ rowOf ℓ := fun h => hℓ (hrow_inj (hrow_eq.trans h)).symm
               simp [hne]
-            · intro h; exact absurd (Finset.mem_univ _) h
+            · intro h; exact absurd (𝒯               _) h
           rw [hR]
           by_cases hj : j.1 < K
           · rw [if_pos hj, if_pos hj]
             by_cases hij : i.1 = j.1
             · simp [hij, hi]
             · simp [hij]
-          · rw [if_neg hj, if_neg hj, map_mul, MvPolynomial.aeval_X, if_neg hi,
-              MvPolynomial.aeval_C]
+          · rw [if_neg hj, if_neg hj, map_mul, 𝒞                   , if_neg hi,
+              𝒳                   ]
             rfl
       | inr t =>
         simp [τMap, killMap, phi3b, ψKill]
@@ -2182,66 +2197,66 @@ private lemma sigma3b_dvd_of_mem_ker (k : Type) [Field k] (K n : ℕ) (hK : 2 �
     intro d hd i₀
     by_contra hlt
     have hd0 : d i₀ = 0 := by omega
-    have hk := congr_arg (MvPolynomial.coeff d) (hkill_zero i₀)
-    rw [MvPolynomial.coeff_zero] at hk
+    have hk := congr_arg (𝒱                  d) (hkill_zero i₀)
+    rw [𝓁                      ] at hk
     have hcoeff_eq :
-        MvPolynomial.coeff d
-          (MvPolynomial.aeval (R := MvPolynomial (Fin (K + 1)) k)
-            (fun i : Fin K => if i = i₀ then 0 else MvPolynomial.X i) (τMap f)) =
-        MvPolynomial.coeff d (τMap f) := by
+        𝒱                  d
+          (𝒢                  (R := MvPolynomial (Fin (K + 1)) k)
+            (fun i : Fin K => if i = i₀ then 0 else 𝒜              i) (τMap f)) =
+        𝒱                  d (τMap f) := by
       conv_lhs => rw [(τMap f).as_sum]
-      rw [map_sum, MvPolynomial.coeff_sum]
-      rw [Finset.sum_eq_single d]
-      · rw [MvPolynomial.aeval_monomial]
+      rw [map_sum, 𝓸                     ]
+      rw [𝒿                    d]
+      · rw [𝒹                          ]
         have hprod :
-            (d.prod fun i e => (if i = i₀ then (0 : MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k)) else MvPolynomial.X i) ^ e) =
-            MvPolynomial.monomial d 1 := by
-          rw [MvPolynomial.monomial_eq, map_one, one_mul]
+            (d.prod fun i e => (if i = i₀ then (0 : MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k)) else 𝒜              i) ^ e) =
+            𝓐                     d 1 := by
+          rw [𝒲                       , map_one, one_mul]
           refine Finsupp.prod_congr fun i hi => ?_
           have hne : i ≠ i₀ := fun h => by subst h; exact Finsupp.mem_support_iff.mp hi hd0
           rw [if_neg hne]
-        rw [hprod, MvPolynomial.algebraMap_eq, MvPolynomial.C_mul_monomial, mul_one, MvPolynomial.coeff_monomial, if_pos rfl]
+        rw [hprod, 𝒪                         , 𝓉                          , mul_one, 𝓈                          , if_pos rfl]
       · intro b _ hbd
-        rw [MvPolynomial.aeval_monomial]
+        rw [𝒹                          ]
         by_cases hb0 : b i₀ = 0
         · have hprod :
-              (b.prod fun i e => (if i = i₀ then (0 : MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k)) else MvPolynomial.X i) ^ e) =
-              MvPolynomial.monomial b 1 := by
-            rw [MvPolynomial.monomial_eq, map_one, one_mul]
+              (b.prod fun i e => (if i = i₀ then (0 : MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k)) else 𝒜              i) ^ e) =
+              𝓐                     b 1 := by
+            rw [𝒲                       , map_one, one_mul]
             refine Finsupp.prod_congr fun i hi => ?_
             have hne : i ≠ i₀ := fun h => by subst h; exact Finsupp.mem_support_iff.mp hi hb0
             rw [if_neg hne]
-          rw [hprod, MvPolynomial.algebraMap_eq, MvPolynomial.C_mul_monomial, mul_one, MvPolynomial.coeff_monomial, if_neg hbd]
+          rw [hprod, 𝒪                         , 𝓉                          , mul_one, 𝓈                          , if_neg hbd]
         · have hmem : i₀ ∈ b.support := Finsupp.mem_support_iff.mpr hb0
           have hprod0 :
-              (b.prod fun i e => (if i = i₀ then (0 : MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k)) else MvPolynomial.X i) ^ e) = 0 := by
+              (b.prod fun i e => (if i = i₀ then (0 : MvPolynomial (Fin K) (MvPolynomial (Fin (K + 1)) k)) else 𝒜              i) ^ e) = 0 := by
             unfold Finsupp.prod
-            refine Finset.prod_eq_zero hmem ?_
+            refine 𝓭                   hmem ?_
             dsimp only
             rw [if_pos rfl, zero_pow hb0]
-          rw [hprod0, mul_zero, MvPolynomial.coeff_zero]
+          rw [hprod0, mul_zero, 𝓁                      ]
       · intro hnot; exact absurd hd hnot
     rw [hcoeff_eq] at hk
-    exact MvPolynomial.mem_support_iff.mp hd hk
+    exact 𝒸.mp                            hd hk
   have hev : sigma3b k K n f = evalDiag (τMap f) := by
     have := AlgHom.congr_fun heval_comp f
     simpa [AlgHom.comp_apply] using this.symm
   rw [hev, (τMap f).as_sum, map_sum]
-  refine Finset.dvd_sum fun d hd => ?_
-  rw [MvPolynomial.aeval_monomial]
+  refine 𝕚              fun d hd => ?_
+  rw [𝒹                          ]
   have hprod_eq :
-      (d.prod fun (_ : Fin K) e => (MvPolynomial.X (0 : Fin (K + 1)) : MvPolynomial (Fin (K + 1)) k) ^ e) =
-      (MvPolynomial.X 0) ^ (∑ i : Fin K, d i) := by
+      (d.prod fun (_ : Fin K) e => (𝒜              (0 : Fin (K + 1)) : MvPolynomial (Fin (K + 1)) k) ^ e) =
+      (𝒜              0) ^ (∑ i : Fin K, d i) := by
     unfold Finsupp.prod
-    rw [Finset.prod_pow_eq_pow_sum]
+    rw [𝕓                         ]
     congr 1
-    rw [← Finset.sum_subset (Finset.subset_univ d.support)]
+    rw [← 𝕊                 (𝕒                  d.support)]
     intro i _ hi
     exact Finsupp.notMem_support_iff.mp hi
   rw [hprod_eq]
   have hle : K ≤ ∑ i : Fin K, d i := by
     calc K = ∑ _ : Fin K, 1 := by simp
-      _ ≤ ∑ i : Fin K, d i := Finset.sum_le_sum fun i _ => hsupp_pos d hd i
+      _ ≤ ∑ i : Fin K, d i := 𝕌                 fun i _ => hsupp_pos d hd i
   exact dvd_mul_of_dvd_right (pow_dvd_pow _ hle) _
 
 private lemma height_le_map_ringEquiv {A B : Type*} [CommRing A] [CommRing B]
@@ -2250,7 +2265,7 @@ private lemma height_le_map_ringEquiv {A B : Type*} [CommRing A] [CommRing B]
   have hPmap : (P.map f.toRingHom).IsPrime := Ideal.map_isPrime_of_equiv f
   change (⟨P, ‹P.IsPrime›⟩ : PrimeSpectrum A).asIdeal.height ≤ _
   rw [PrimeSpectrum.height_eq_orderHeight ⟨P, ‹P.IsPrime›⟩]
-  unfold Order.height
+  unfold 𝓲           
   refine iSup₂_le fun s hs => ?_
   let s' : LTSeries (PrimeSpectrum B) :=
     { length := s.length
@@ -2280,9 +2295,9 @@ private lemma height_map_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
   simpa [hcomp] using hback
 
 private lemma ringKrullDim_le_of_surjective {A B : Type*} [CommRing A] [CommRing B]
-    (f : A →+* B) (hf : Function.Surjective f) :
+    (f : A →+* B) (hf : 𝒰                   f) :
     ringKrullDim B ≤ ringKrullDim A := by
-  unfold ringKrullDim Order.krullDim
+  unfold ringKrullDim 𝓫             
   refine iSup_le fun s => ?_
   let s' : LTSeries (PrimeSpectrum A) :=
     { length := s.length
@@ -2301,11 +2316,11 @@ private abbrev γ3b (K : ℕ) := Fin (K - 1) ⊕ (Fin (K - 1) × Fin (K + 1))
 
 private noncomputable def ψSpec3b (k : Type) [Field k] (K : ℕ) :
     MvPolynomial (τ3b K) k →ₐ[k] MvPolynomial (γ3b K) k :=
-  MvPolynomial.aeval fun v =>
+  𝒢                  fun v =>
     match v with
     | Sum.inl (i, ℓ) =>
-      if i.1 < K - 1 then (if i.1 = ℓ.1 then 1 else 0) else MvPolynomial.X (Sum.inl ℓ)
-    | Sum.inr (ℓ, j) => MvPolynomial.X (Sum.inr (ℓ, j))
+      if i.1 < K - 1 then (if i.1 = ℓ.1 then 1 else 0) else 𝒜              (Sum.inl ℓ)
+    | Sum.inr (ℓ, j) => 𝒜              (Sum.inr (ℓ, j))
 
 private lemma part3b_subalgebra_dim (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) :
     ringKrullDim ((ψSpec3b k K).comp (phi3b k K n)).range =
@@ -2313,34 +2328,34 @@ private lemma part3b_subalgebra_dim (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤
   set Φ : MvPolynomial (σ3b K n) k →ₐ[k] MvPolynomial (γ3b K) k := (ψSpec3b k K).comp (phi3b k K n)
   set T : Subalgebra k (MvPolynomial (γ3b K) k) := Φ.range
   have hT_ft : Algebra.FiniteType k T :=
-    Algebra.FiniteType.of_surjective Φ.rangeRestrict Φ.rangeRestrict_surjective
+    𝔓                                Φ.rangeRestrict Φ.rangeRestrict_surjective
   have hV_mem : ∀ (ℓ : Fin (K - 1)) (j : Fin (K + 1)),
-      MvPolynomial.X (Sum.inr (ℓ, j)) ∈ T := by
+      𝒜              (Sum.inr (ℓ, j)) ∈ T := by
     intro ℓ j
-    refine ⟨MvPolynomial.X (Sum.inl (⟨ℓ.1, by omega⟩, j)), ?_⟩
-    change ψSpec3b k K (phi3b k K n (MvPolynomial.X (Sum.inl (⟨ℓ.1, by omega⟩, j)))) = _
-    simp only [phi3b, ψSpec3b, MvPolynomial.aeval_X, map_sum, map_mul, ℓ.2, ↓reduceIte]
-    rw [Finset.sum_eq_single ℓ]
+    refine ⟨𝒜              (Sum.inl (⟨ℓ.1, by omega⟩, j)), ?_⟩
+    change ψSpec3b k K (phi3b k K n (𝒜              (Sum.inl (⟨ℓ.1, by omega⟩, j)))) = _
+    simp only [phi3b, ψSpec3b, 𝒞                   , map_sum, map_mul, ℓ.2, ↓reduceIte]
+    rw [𝒿                    ℓ]
     · simp
     · intro ℓ' _ hne
       have hnv : ℓ.1 ≠ ℓ'.1 := fun h => hne (Fin.ext h).symm
       simp [hnv]
-    · intro h; exact absurd (Finset.mem_univ _) h
+    · intro h; exact absurd (𝒯               _) h
   let B : Matrix (Fin (K - 1)) (Fin (K - 1)) T :=
-    Matrix.of fun ℓ m => ⟨MvPolynomial.X (Sum.inr (ℓ, ⟨m.1, by omega⟩)), hV_mem ℓ ⟨m.1, by omega⟩⟩
+    𝓀         fun ℓ m => ⟨𝒜              (Sum.inr (ℓ, ⟨m.1, by omega⟩)), hV_mem ℓ ⟨m.1, by omega⟩⟩
   let detB : T := B.det
   have hdetB_ne : detB ≠ 0 := by
     intro h0
     have hval : (detB : MvPolynomial (γ3b K) k) = 0 := congr_arg Subtype.val h0
     let evId : MvPolynomial (γ3b K) k →ₐ[k] k :=
-      MvPolynomial.aeval fun v =>
+      𝒢                  fun v =>
         match v with
         | Sum.inl _ => 0
         | Sum.inr (ℓ, j) => if ℓ.1 = j.1 then 1 else 0
     have hev0 : evId (detB : MvPolynomial (γ3b K) k) = 0 := by rw [hval, map_zero]
     have hdet_val : (detB : MvPolynomial (γ3b K) k) =
-        (Matrix.of fun (ℓ m : Fin (K - 1)) =>
-          (MvPolynomial.X (Sum.inr (ℓ, ⟨m.1, by omega⟩)) : MvPolynomial (γ3b K) k)).det := by
+        (𝓀         fun (ℓ m : Fin (K - 1)) =>
+          (𝒜              (Sum.inr (ℓ, ⟨m.1, by omega⟩)) : MvPolynomial (γ3b K) k)).det := by
       change T.val.toRingHom B.det = _
       rw [RingHom.map_det]
       congr 1
@@ -2349,51 +2364,51 @@ private lemma part3b_subalgebra_dim (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤
     rw [RingHom.map_det] at hev0
     have hmat1 :
         evId.toRingHom.mapMatrix
-          (Matrix.of fun (ℓ m : Fin (K - 1)) =>
-            (MvPolynomial.X (Sum.inr (ℓ, ⟨m.1, by omega⟩)) : MvPolynomial (γ3b K) k)) = 1 := by
+          (𝓀         fun (ℓ m : Fin (K - 1)) =>
+            (𝒜              (Sum.inr (ℓ, ⟨m.1, by omega⟩)) : MvPolynomial (γ3b K) k)) = 1 := by
       ext ℓ m
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
-        AlgHom.toRingHom_eq_coe, RingHom.coe_coe, evId, MvPolynomial.aeval_X, Matrix.one_apply]
+      simp only [RingHom.mapMatrix_apply, 𝓖               , 𝓌              ,
+        AlgHom.toRingHom_eq_coe, RingHom.coe_coe, evId, 𝒞                   , 𝔇               ]
       by_cases hlm : ℓ = m
       · subst hlm; simp
       · have hnv : ℓ.1 ≠ m.1 := fun h => hlm (Fin.ext h)
         simp [hlm, hnv]
-    rw [hmat1, Matrix.det_one] at hev0
+    rw [hmat1, 𝕂             ] at hev0
     exact one_ne_zero hev0
   have ha_mul_mem : ∀ ℓ : Fin (K - 1),
-      MvPolynomial.X (Sum.inl ℓ) * (detB : MvPolynomial (γ3b K) k) ∈ T := by
+      𝒜              (Sum.inl ℓ) * (detB : MvPolynomial (γ3b K) k) ∈ T := by
     intro ℓ
     have hbot : ∀ m : Fin (K - 1),
         (∑ ℓ' : Fin (K - 1),
-          MvPolynomial.X (Sum.inl ℓ') * MvPolynomial.X (Sum.inr (ℓ', ⟨m.1, by omega⟩))) ∈ T := by
+          𝒜              (Sum.inl ℓ') * 𝒜              (Sum.inr (ℓ', ⟨m.1, by omega⟩))) ∈ T := by
       intro m
-      refine ⟨MvPolynomial.X (Sum.inl (⟨K - 1, by omega⟩, ⟨m.1, by omega⟩)), ?_⟩
-      change ψSpec3b k K (phi3b k K n (MvPolynomial.X (Sum.inl (⟨K - 1, by omega⟩, ⟨m.1, by omega⟩)))) = _
-      simp only [phi3b, ψSpec3b, MvPolynomial.aeval_X, map_sum, map_mul, lt_irrefl, ↓reduceIte]
+      refine ⟨𝒜              (Sum.inl (⟨K - 1, by omega⟩, ⟨m.1, by omega⟩)), ?_⟩
+      change ψSpec3b k K (phi3b k K n (𝒜              (Sum.inl (⟨K - 1, by omega⟩, ⟨m.1, by omega⟩)))) = _
+      simp only [phi3b, ψSpec3b, 𝒞                   , map_sum, map_mul, lt_irrefl, ↓reduceIte]
     have hsum_mem :
         (∑ m : Fin (K - 1),
           (∑ ℓ' : Fin (K - 1),
-            MvPolynomial.X (Sum.inl ℓ') * MvPolynomial.X (Sum.inr (ℓ', ⟨m.1, by omega⟩))) *
+            𝒜              (Sum.inl ℓ') * 𝒜              (Sum.inr (ℓ', ⟨m.1, by omega⟩))) *
           ((B.adjugate m ℓ : T) : MvPolynomial (γ3b K) k)) ∈ T :=
       Subalgebra.sum_mem T fun m _ => Subalgebra.mul_mem T (hbot m) (B.adjugate m ℓ).2
-    have hmul_adj := Matrix.mul_adjugate B
+    have hmul_adj := 𝔹                   B
     have hentry : ∀ ℓ' : Fin (K - 1),
         (∑ m : Fin (K - 1),
-          MvPolynomial.X (Sum.inr (ℓ', ⟨m.1, by omega⟩)) *
+          𝒜              (Sum.inr (ℓ', ⟨m.1, by omega⟩)) *
           ((B.adjugate m ℓ : T) : MvPolynomial (γ3b K) k)) =
         if ℓ' = ℓ then (detB : MvPolynomial (γ3b K) k) else 0 := by
       intro ℓ'
       have h0 : (∑ m : Fin (K - 1), B ℓ' m * B.adjugate m ℓ : T) =
           if ℓ' = ℓ then detB else 0 := by
         have h := congr_fun (congr_fun hmul_adj ℓ') ℓ
-        simpa [Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, detB] using h
+        simpa [𝔈               , 𝔷                , 𝔇               , smul_eq_mul, detB] using h
       have h1 := congr_arg Subtype.val h0
       rw [AddSubmonoidClass.coe_finsetSum] at h1
       have h2 : (∑ m : Fin (K - 1), ((B ℓ' m * B.adjugate m ℓ : T) : MvPolynomial (γ3b K) k)) =
           ∑ m : Fin (K - 1),
-            MvPolynomial.X (Sum.inr (ℓ', ⟨m.1, by omega⟩)) *
+            𝒜              (Sum.inr (ℓ', ⟨m.1, by omega⟩)) *
               ((B.adjugate m ℓ : T) : MvPolynomial (γ3b K) k) :=
-        Finset.sum_congr rfl fun m _ => Subalgebra.coe_mul T (B ℓ' m) (B.adjugate m ℓ)
+        𝒽                rfl fun m _ => Subalgebra.coe_mul T (B ℓ' m) (B.adjugate m ℓ)
       rw [h2] at h1
       by_cases hll : ℓ' = ℓ
       · rw [if_pos hll] at h1 ⊢; exact h1
@@ -2401,45 +2416,45 @@ private lemma part3b_subalgebra_dim (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤
     have hsum_eq :
         (∑ m : Fin (K - 1),
           (∑ ℓ' : Fin (K - 1),
-            MvPolynomial.X (Sum.inl ℓ') * MvPolynomial.X (Sum.inr (ℓ', ⟨m.1, by omega⟩))) *
+            𝒜              (Sum.inl ℓ') * 𝒜              (Sum.inr (ℓ', ⟨m.1, by omega⟩))) *
           ((B.adjugate m ℓ : T) : MvPolynomial (γ3b K) k)) =
-        MvPolynomial.X (Sum.inl ℓ) * (detB : MvPolynomial (γ3b K) k) := by
+        𝒜              (Sum.inl ℓ) * (detB : MvPolynomial (γ3b K) k) := by
       have hstep1 :
           (∑ m : Fin (K - 1),
             (∑ ℓ' : Fin (K - 1),
-              MvPolynomial.X (Sum.inl ℓ') * MvPolynomial.X (Sum.inr (ℓ', ⟨m.1, by omega⟩))) *
+              𝒜              (Sum.inl ℓ') * 𝒜              (Sum.inr (ℓ', ⟨m.1, by omega⟩))) *
             ((B.adjugate m ℓ : T) : MvPolynomial (γ3b K) k)) =
           ∑ m : Fin (K - 1), ∑ ℓ' : Fin (K - 1),
-            MvPolynomial.X (Sum.inl ℓ') *
-              (MvPolynomial.X (Sum.inr (ℓ', ⟨m.1, by omega⟩)) *
+            𝒜              (Sum.inl ℓ') *
+              (𝒜              (Sum.inr (ℓ', ⟨m.1, by omega⟩)) *
                 ((B.adjugate m ℓ : T) : MvPolynomial (γ3b K) k)) :=
-        Finset.sum_congr rfl fun m _ => by
-          rw [Finset.sum_mul]
-          exact Finset.sum_congr rfl fun ℓ' _ => mul_assoc _ _ _
-      rw [hstep1, Finset.sum_comm]
+        𝒽                rfl fun m _ => by
+          rw [𝔐             ]
+          exact 𝒽                rfl fun ℓ' _ => mul_assoc _ _ _
+      rw [hstep1, 𝕎              ]
       have hstep2 :
           (∑ ℓ' : Fin (K - 1), ∑ m : Fin (K - 1),
-            MvPolynomial.X (Sum.inl ℓ') *
-              (MvPolynomial.X (Sum.inr (ℓ', ⟨m.1, by omega⟩)) *
+            𝒜              (Sum.inl ℓ') *
+              (𝒜              (Sum.inr (ℓ', ⟨m.1, by omega⟩)) *
                 ((B.adjugate m ℓ : T) : MvPolynomial (γ3b K) k))) =
           ∑ ℓ' : Fin (K - 1),
-            MvPolynomial.X (Sum.inl ℓ') * (if ℓ' = ℓ then (detB : MvPolynomial (γ3b K) k) else 0) :=
-        Finset.sum_congr rfl fun ℓ' _ => by rw [← Finset.mul_sum, hentry ℓ']
-      rw [hstep2, Finset.sum_eq_single ℓ]
+            𝒜              (Sum.inl ℓ') * (if ℓ' = ℓ then (detB : MvPolynomial (γ3b K) k) else 0) :=
+        𝒽                rfl fun ℓ' _ => by rw [← 𝔑             , hentry ℓ']
+      rw [hstep2, 𝒿                    ℓ]
       · simp
       · intro ℓ' _ hne; simp [hne]
-      · intro h; exact absurd (Finset.mem_univ _) h
+      · intro h; exact absurd (𝒯               _) h
     rw [← hsum_eq]
     exact hsum_mem
   let emb : MvPolynomial (γ3b K) k →ₐ[k] FractionRing T :=
-    MvPolynomial.aeval fun v =>
+    𝒢                  fun v =>
       match v with
       | Sum.inl ℓ =>
-        algebraMap T (FractionRing T) ⟨MvPolynomial.X (Sum.inl ℓ) * detB.1, ha_mul_mem ℓ⟩ /
+        algebraMap T (FractionRing T) ⟨𝒜              (Sum.inl ℓ) * detB.1, ha_mul_mem ℓ⟩ /
           algebraMap T (FractionRing T) detB
       | Sum.inr (ℓ, j) =>
-        algebraMap T (FractionRing T) ⟨MvPolynomial.X (Sum.inr (ℓ, j)), hV_mem ℓ j⟩
-  have hemb_inj : Function.Injective emb := by
+        algebraMap T (FractionRing T) ⟨𝒜              (Sum.inr (ℓ, j)), hV_mem ℓ j⟩
+  have hemb_inj : 𝒻                  emb := by
     let liftT : FractionRing T →+* FractionRing (MvPolynomial (γ3b K) k) :=
       IsLocalization.lift (M := nonZeroDivisors T)
         (g := (algebraMap (MvPolynomial (γ3b K) k) (FractionRing (MvPolynomial (γ3b K) k))).comp
@@ -2452,9 +2467,9 @@ private lemma part3b_subalgebra_dim (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤
     have hcomp_eq : ∀ x : MvPolynomial (γ3b K) k,
         liftT (emb x) = algebraMap (MvPolynomial (γ3b K) k) (FractionRing (MvPolynomial (γ3b K) k)) x := by
       intro x
-      induction x using MvPolynomial.induction_on with
+      induction x using 𝒴                         with
       | C c =>
-        rw [← MvPolynomial.algebraMap_eq, AlgHom.commutes,
+        rw [← 𝒪                         , AlgHom.commutes,
           IsScalarTower.algebraMap_apply k T (FractionRing T) c, IsLocalization.lift_eq]
         rfl
       | add p q ihp ihq =>
@@ -2464,7 +2479,7 @@ private lemma part3b_subalgebra_dim (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤
         congr 1
         cases v with
         | inl ℓ =>
-          simp only [emb, MvPolynomial.aeval_X, map_div₀]
+          simp only [emb, 𝒞                   , map_div₀]
           rw [IsLocalization.lift_eq, IsLocalization.lift_eq]
           simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
             Subalgebra.coe_val, map_mul]
@@ -2476,7 +2491,7 @@ private lemma part3b_subalgebra_dim (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤
           exact mul_div_cancel_right₀ _ hdet_ne_fr
         | inr q =>
           rcases q with ⟨ℓ, j⟩
-          simp only [emb, MvPolynomial.aeval_X]
+          simp only [emb, 𝒞                   ]
           rw [IsLocalization.lift_eq]
           rfl
     intro x y hxy
@@ -2486,19 +2501,19 @@ private lemma part3b_subalgebra_dim (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤
     exact IsFractionRing.injective (MvPolynomial (γ3b K) k) (FractionRing (MvPolynomial (γ3b K) k)) h1
   obtain ⟨sP, hdimP, htrP⟩ := ringKrullDim_eq_trdeg_of_finiteType (k := k) (A := MvPolynomial (γ3b K) k)
   obtain ⟨sT, hdimT', htrT⟩ := ringKrullDim_eq_trdeg_of_finiteType (k := k) (A := T)
-  have hle1 : Algebra.trdeg k (MvPolynomial (γ3b K) k) ≤ Algebra.trdeg k T := by
-    calc Algebra.trdeg k (MvPolynomial (γ3b K) k)
-        ≤ Algebra.trdeg k (FractionRing T) := trdeg_le_of_injective emb hemb_inj
-      _ = Algebra.trdeg k T := trdeg_fractionRing_eq
-  have hle2 : Algebra.trdeg k T ≤ Algebra.trdeg k (MvPolynomial (γ3b K) k) :=
+  have hle1 : 𝒩             k (MvPolynomial (γ3b K) k) ≤ 𝒩             k T := by
+    calc 𝒩             k (MvPolynomial (γ3b K) k)
+        ≤ 𝒩             k (FractionRing T) := trdeg_le_of_injective emb hemb_inj
+      _ = 𝒩             k T := trdeg_fractionRing_eq
+  have hle2 : 𝒩             k T ≤ 𝒩             k (MvPolynomial (γ3b K) k) :=
     trdeg_le_of_injective T.val Subtype.val_injective
-  have htrEq : Algebra.trdeg k T = Algebra.trdeg k (MvPolynomial (γ3b K) k) := le_antisymm hle2 hle1
+  have htrEq : 𝒩             k T = 𝒩             k (MvPolynomial (γ3b K) k) := le_antisymm hle2 hle1
   rw [htrT, htrP] at htrEq
-  have hs : sT = sP := Nat.cast_injective htrEq
+  have hs : sT = sP := 𝓳                  htrEq
   rw [hdimT', hs, ← hdimP, ringKrullDim_mvPolynomial_field k (γ3b K)]
-  have hcard : Nat.card (γ3b K) = K * (K + 1) - 2 := by
-    rw [Nat.card_eq_fintype_card]
-    simp only [γ3b, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
+  have hcard : 𝓶        (γ3b K) = K * (K + 1) - 2 := by
+    rw [𝓍                       ]
+    simp only [γ3b, 𝔲               , 𝔳                , 𝓠               ]
     have hK1 : 1 ≤ K := by omega
     have hge2 : 2 ≤ K * (K + 1) := by nlinarith
     zify [hK1, hge2]
@@ -2510,7 +2525,7 @@ private lemma part3b_height_le (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
   let I' : Ideal (MvPolynomial (σ3b K n) k) := RingHom.ker (phi3b k K n).toRingHom
   have hI'_prime : I'.IsPrime := RingHom.ker_isPrime _
   let Φ : MvPolynomial (σ3b K n) k →ₐ[k] MvPolynomial (γ3b K) k := (ψSpec3b k K).comp (phi3b k K n)
-  have hsurj_quot : Function.Surjective
+  have hsurj_quot : 𝒰                  
       (Ideal.Quotient.lift I' Φ.rangeRestrict.toRingHom fun a ha => by
         have ha0 : phi3b k K n a = 0 := ha
         apply Subtype.ext
@@ -2526,8 +2541,8 @@ private lemma part3b_height_le (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
   have hdim_amb : ringKrullDim (MvPolynomial (σ3b K n) k) =
       ((K * (K + 1) + (n - 2) : ℕ) : WithBot ℕ∞) := by
     rw [ringKrullDim_mvPolynomial_field k (σ3b K n)]
-    have hcard : Nat.card (σ3b K n) = K * (K + 1) + (n - 2) := by
-      rw [Nat.card_eq_fintype_card]
+    have hcard : 𝓶        (σ3b K n) = K * (K + 1) + (n - 2) := by
+      rw [𝓍                       ]
       simp [σ3b]
     rw [hcard]
   rw [hdim_amb] at hadd
@@ -2559,115 +2574,115 @@ private lemma notMem_vars_of_dvd {k : Type} [Field k] {α : Type} [DecidableEq �
       left_inv := fun x => by by_cases h : x = v <;> simp [h]
       right_inv := fun o => by cases o with | none => simp | some x => simp [x.2] }
   let ePoly : MvPolynomial α k ≃ₐ[k] Polynomial (MvPolynomial {x : α // x ≠ v} k) :=
-    (MvPolynomial.renameEquiv k eOpt).trans (MvPolynomial.optionEquivLeft k {x : α // x ≠ v})
+    (𝓗                        k eOpt).trans (𝔡                            k {x : α // x ≠ v})
   have hmem_iff : ∀ r : MvPolynomial α k,
       v ∉ r.vars ↔ (ePoly r).natDegree = 0 := by
     intro r
     have hdeg : ∀ (a : MvPolynomial α k),
-        v ∉ a.vars → ∃ c : MvPolynomial {x : α // x ≠ v} k, ePoly a = Polynomial.C c := by
+        v ∉ a.vars → ∃ c : MvPolynomial {x : α // x ≠ v} k, ePoly a = 𝓜            c := by
       intro a ha
-      refine ⟨MvPolynomial.aeval (fun x : α =>
-        if h : x = v then (0 : MvPolynomial {x : α // x ≠ v} k) else MvPolynomial.X ⟨x, h⟩) a, ?_⟩
+      refine ⟨𝒢                  (fun x : α =>
+        if h : x = v then (0 : MvPolynomial {x : α // x ≠ v} k) else 𝒜              ⟨x, h⟩) a, ?_⟩
       rw [a.as_sum, map_sum, map_sum, map_sum]
-      refine Finset.sum_congr rfl fun d hd => ?_
+      refine 𝒽                rfl fun d hd => ?_
       have hdv : d v = 0 := by
         by_contra hne
-        exact ha (by rw [MvPolynomial.vars_def, Multiset.mem_toFinset, MvPolynomial.mem_degrees]; exact ⟨d, MvPolynomial.mem_support_iff.mp hd, Finsupp.mem_support_iff.mpr hne⟩)
-      rw [MvPolynomial.aeval_monomial, map_mul, MvPolynomial.monomial_eq]
-      simp only [map_mul, MvPolynomial.algebraMap_eq, map_pow, Finsupp.prod, map_prod]
+        exact ha (by rw [𝓎                    , 𝓒                    , 𝓋                       ]; exact ⟨d, 𝒸.mp                            hd, Finsupp.mem_support_iff.mpr hne⟩)
+      rw [𝒹                          , map_mul, 𝒲                       ]
+      simp only [map_mul, 𝒪                         , map_pow, Finsupp.prod, map_prod]
       refine congrArg₂ (· * ·) ?_ ?_
-      · rw [← MvPolynomial.algebraMap_eq, AlgEquiv.commutes]; rfl
-      refine Finset.prod_congr rfl fun x hx => ?_
+      · rw [← 𝒪                         , AlgEquiv.commutes]; rfl
+      refine 𝓯                 rfl fun x hx => ?_
       have hxv : x ≠ v := fun h => by subst h; exact Finsupp.mem_support_iff.mp hx hdv
       congr 1
-      simp [ePoly, eOpt, hxv, MvPolynomial.optionEquivLeft_X_some]
+      simp [ePoly, eOpt, hxv, 𝓃                                  ]
     constructor
     · intro hv_not
       obtain ⟨c, hc⟩ := hdeg r hv_not
-      rw [hc, Polynomial.natDegree_C]
+      rw [hc, 𝔨                     ]
     · intro hdeg0 hv_in
-      rw [MvPolynomial.vars_def, Multiset.mem_toFinset, MvPolynomial.mem_degrees] at hv_in
+      rw [𝓎                    , 𝓒                    , 𝓋                       ] at hv_in
       obtain ⟨d, hd_ne, hdv⟩ := hv_in
-      have hd : d ∈ r.support := MvPolynomial.mem_support_iff.mpr hd_ne
+      have hd : d ∈ r.support := 𝒸.mpr                            hd_ne
       have hdv_pos : 0 < d v := Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hdv)
-      have hcoeff_ne : Polynomial.coeff (ePoly r) (d v) ≠ 0 := by
+      have hcoeff_ne : 𝓮                (ePoly r) (d v) ≠ 0 := by
         intro hc0
-        have h1 : MvPolynomial.coeff (d.comapDomain Subtype.val Subtype.val_injective.injOn)
-            (Polynomial.coeff (ePoly r) (d v)) = MvPolynomial.coeff d r := by
+        have h1 : 𝒱                  (d.comapDomain Subtype.val Subtype.val_injective.injOn)
+            (𝓮                (ePoly r) (d v)) = 𝒱                  d r := by
           have : ∀ m : MvPolynomial α k,
-              MvPolynomial.coeff (d.comapDomain Subtype.val Subtype.val_injective.injOn)
-                (Polynomial.coeff (ePoly m) (d v)) = MvPolynomial.coeff d m := by
+              𝒱                  (d.comapDomain Subtype.val Subtype.val_injective.injOn)
+                (𝓮                (ePoly m) (d v)) = 𝒱                  d m := by
             intro m
             conv_lhs => rw [m.as_sum]
-            rw [map_sum, Polynomial.finsetSum_coeff, MvPolynomial.coeff_sum]
-            rw [Finset.sum_eq_single d]
-            · rw [MvPolynomial.monomial_eq]
+            rw [map_sum, 𝔫                         , 𝓸                     ]
+            rw [𝒿                    d]
+            · rw [𝒲                       ]
               simp only [map_mul, map_pow, Finsupp.prod, map_prod]
               have hprod :
-                  (∏ x ∈ d.support, (ePoly (MvPolynomial.X x)) ^ d x) =
-                  Polynomial.C (MvPolynomial.monomial
+                  (∏ x ∈ d.support, (ePoly (𝒜              x)) ^ d x) =
+                  𝓜            (𝓐                    
                     (d.comapDomain Subtype.val Subtype.val_injective.injOn) 1) *
-                    Polynomial.X ^ d v := by
-                rw [← Finset.mul_prod_erase d.support _ hdv]
-                have hX : ePoly (MvPolynomial.X v) = Polynomial.X := by
-                  simp [ePoly, eOpt, MvPolynomial.optionEquivLeft_X_none]
+                    𝓬            ^ d v := by
+                rw [← 𝓨                     d.support _ hdv]
+                have hX : ePoly (𝒜              v) = 𝓬            := by
+                  simp [ePoly, eOpt, 𝓧                                  ]
                 rw [hX, mul_comm]
                 congr 1
-                rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod, map_prod]
-                refine Finset.prod_bij (fun x hx => (⟨x, fun h => by
-                  subst h; exact (Finset.mem_erase.mp hx).1 rfl⟩ : {x : α // x ≠ v}))
+                rw [𝒲                       , map_one, one_mul, Finsupp.prod, map_prod]
+                refine 𝓷               (fun x hx => (⟨x, fun h => by
+                  subst h; exact (𝒾.mp                hx).1 rfl⟩ : {x : α // x ≠ v}))
                   (fun x hx => by
                     rw [Finsupp.mem_support_iff, Finsupp.comapDomain_apply]
-                    exact Finsupp.mem_support_iff.mp (Finset.mem_erase.mp hx).2)
+                    exact Finsupp.mem_support_iff.mp (𝒾.mp                hx).2)
                   (fun a _ b _ h => congr_arg Subtype.val h)
-                  (fun y hy => ⟨y.1, Finset.mem_erase.mpr ⟨y.2,
+                  (fun y hy => ⟨y.1, 𝒾.mpr                ⟨y.2,
                     Finsupp.mem_support_iff.mpr (by simpa [Finsupp.comapDomain_apply] using Finsupp.mem_support_iff.mp hy)⟩, rfl⟩)
                   (fun x hx => by
-                    have hxv : x ≠ v := (Finset.mem_erase.mp hx).1
-                    simp [ePoly, eOpt, hxv, MvPolynomial.optionEquivLeft_X_some,
+                    have hxv : x ≠ v := (𝒾.mp                hx).1
+                    simp [ePoly, eOpt, hxv, 𝓃                                  ,
                       Finsupp.comapDomain_apply])
               rw [hprod]
-              have hC : ePoly (MvPolynomial.C (MvPolynomial.coeff d m)) =
-                  Polynomial.C (MvPolynomial.C (MvPolynomial.coeff d m)) := by
-                rw [← MvPolynomial.algebraMap_eq, AlgEquiv.commutes]
+              have hC : ePoly (𝒥              (𝒱                  d m)) =
+                  𝓜            (𝒥              (𝒱                  d m)) := by
+                rw [← 𝒪                         , AlgEquiv.commutes]
                 rfl
-              rw [hC, ← mul_assoc, ← map_mul, Polynomial.coeff_C_mul_X_pow, if_pos rfl,
-                MvPolynomial.C_mul_monomial, mul_one, MvPolynomial.coeff_monomial, if_pos rfl]
+              rw [hC, ← mul_assoc, ← map_mul, 𝓱                           , if_pos rfl,
+                𝓉                          , mul_one, 𝓈                          , if_pos rfl]
             · intro b _ hbd
-              rw [MvPolynomial.monomial_eq]
+              rw [𝒲                       ]
               simp only [map_mul, map_pow, Finsupp.prod, map_prod]
-              have hC : ePoly (MvPolynomial.C (MvPolynomial.coeff b m)) =
-                  Polynomial.C (MvPolynomial.C (MvPolynomial.coeff b m)) := by
-                rw [← MvPolynomial.algebraMap_eq, AlgEquiv.commutes]
+              have hC : ePoly (𝒥              (𝒱                  b m)) =
+                  𝓜            (𝒥              (𝒱                  b m)) := by
+                rw [← 𝒪                         , AlgEquiv.commutes]
                 rfl
               have hprod :
-                  (∏ x ∈ b.support, (ePoly (MvPolynomial.X x)) ^ b x) =
-                  Polynomial.C (MvPolynomial.monomial
+                  (∏ x ∈ b.support, (ePoly (𝒜              x)) ^ b x) =
+                  𝓜            (𝓐                    
                     (b.comapDomain Subtype.val Subtype.val_injective.injOn) 1) *
-                    Polynomial.X ^ b v := by
+                    𝓬            ^ b v := by
                 by_cases hbv : v ∈ b.support
-                · rw [← Finset.mul_prod_erase b.support _ hbv]
-                  have hX : ePoly (MvPolynomial.X v) = Polynomial.X := by
-                    simp [ePoly, eOpt, MvPolynomial.optionEquivLeft_X_none]
+                · rw [← 𝓨                     b.support _ hbv]
+                  have hX : ePoly (𝒜              v) = 𝓬            := by
+                    simp [ePoly, eOpt, 𝓧                                  ]
                   rw [hX, mul_comm]
                   congr 1
-                  rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod, map_prod]
-                  refine Finset.prod_bij (fun x hx => (⟨x, fun h => by
-                    subst h; exact (Finset.mem_erase.mp hx).1 rfl⟩ : {x : α // x ≠ v}))
+                  rw [𝒲                       , map_one, one_mul, Finsupp.prod, map_prod]
+                  refine 𝓷               (fun x hx => (⟨x, fun h => by
+                    subst h; exact (𝒾.mp                hx).1 rfl⟩ : {x : α // x ≠ v}))
                     (fun x hx => by
                       rw [Finsupp.mem_support_iff, Finsupp.comapDomain_apply]
-                      exact Finsupp.mem_support_iff.mp (Finset.mem_erase.mp hx).2)
+                      exact Finsupp.mem_support_iff.mp (𝒾.mp                hx).2)
                     (fun a _ b' _ h => congr_arg Subtype.val h)
-                    (fun y hy => ⟨y.1, Finset.mem_erase.mpr ⟨y.2,
+                    (fun y hy => ⟨y.1, 𝒾.mpr                ⟨y.2,
                       Finsupp.mem_support_iff.mpr (by simpa [Finsupp.comapDomain_apply] using Finsupp.mem_support_iff.mp hy)⟩, rfl⟩)
                     (fun x hx => by
-                      have hxv : x ≠ v := (Finset.mem_erase.mp hx).1
-                      simp [ePoly, eOpt, hxv, MvPolynomial.optionEquivLeft_X_some,
+                      have hxv : x ≠ v := (𝒾.mp                hx).1
+                      simp [ePoly, eOpt, hxv, 𝓃                                  ,
                         Finsupp.comapDomain_apply])
                 · have hbv0 : b v = 0 := Finsupp.notMem_support_iff.mp hbv
-                  rw [hbv0, pow_zero, mul_one, MvPolynomial.monomial_eq, map_one, one_mul,
+                  rw [hbv0, pow_zero, mul_one, 𝒲                       , map_one, one_mul,
                     Finsupp.prod, map_prod]
-                  refine Finset.prod_bij (fun x hx => (⟨x, fun h => by
+                  refine 𝓷               (fun x hx => (⟨x, fun h => by
                     subst h; exact hbv hx⟩ : {x : α // x ≠ v}))
                     (fun x hx => by
                       rw [Finsupp.mem_support_iff, Finsupp.comapDomain_apply]
@@ -2677,12 +2692,12 @@ private lemma notMem_vars_of_dvd {k : Type} [Field k] {α : Type} [DecidableEq �
                       (by simpa [Finsupp.comapDomain_apply] using Finsupp.mem_support_iff.mp hy), rfl⟩)
                     (fun x hx => by
                       have hxv : x ≠ v := fun h => by subst h; exact hbv hx
-                      simp [ePoly, eOpt, hxv, MvPolynomial.optionEquivLeft_X_some,
+                      simp [ePoly, eOpt, hxv, 𝓃                                  ,
                         Finsupp.comapDomain_apply])
-              rw [hC, hprod, ← mul_assoc, ← map_mul, Polynomial.coeff_C_mul_X_pow]
+              rw [hC, hprod, ← mul_assoc, ← map_mul, 𝓱                           ]
               by_cases hbv_eq : d v = b v
-              · rw [if_pos hbv_eq, MvPolynomial.C_mul_monomial, mul_one,
-                  MvPolynomial.coeff_monomial]
+              · rw [if_pos hbv_eq, 𝓉                          , mul_one,
+                  𝓈                          ]
                 have hne_sub : b.comapDomain (Subtype.val : {x : α // x ≠ v} → α) Subtype.val_injective.injOn ≠
                     d.comapDomain (Subtype.val : {x : α // x ≠ v} → α) Subtype.val_injective.injOn := by
                   intro hsub
@@ -2693,19 +2708,19 @@ private lemma notMem_vars_of_dvd {k : Type} [Field k] {α : Type} [DecidableEq �
                   · have := Finsupp.ext_iff.mp hsub ⟨x, hxv⟩
                     simpa [Finsupp.comapDomain_apply] using this
                 rw [if_neg hne_sub]
-              · rw [if_neg hbv_eq, MvPolynomial.coeff_zero]
+              · rw [if_neg hbv_eq, 𝓁                      ]
             · intro hd_not
-              rw [MvPolynomial.notMem_support_iff.mp hd_not]; simp
+              rw [𝔢.mp                               hd_not]; simp
           exact this r
-        rw [hc0, MvPolynomial.coeff_zero] at h1
-        exact MvPolynomial.mem_support_iff.mp hd h1.symm
-      have hle := Polynomial.le_natDegree_of_ne_zero hcoeff_ne
+        rw [hc0, 𝓁                      ] at h1
+        exact 𝒸.mp                            hd h1.symm
+      have hle := 𝔪                                  hcoeff_ne
       omega
   have hq0 : (ePoly q).natDegree = 0 := (hmem_iff q).mp hv
   have hdvd' : ePoly p ∣ ePoly q := map_dvd ePoly hdvd
   have hq_ne : ePoly q ≠ 0 := fun h => hq (ePoly.injective (by simpa using h))
   have hp0 : (ePoly p).natDegree = 0 :=
-    Nat.eq_zero_of_le_zero ((Polynomial.natDegree_le_of_dvd hdvd' hq_ne).trans_eq hq0)
+    Nat.eq_zero_of_le_zero ((𝔧                              hdvd' hq_ne).trans_eq hq0)
   exact (hmem_iff p).mpr hp0
 
 private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (hn : 2 ≤ n) :
@@ -2714,25 +2729,25 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
   have hI'_prime : I'.IsPrime := RingHom.ker_isPrime _
   let φr : Fin (n - 1) → MvPolynomial (σ3b K n) k →ₐ[k]
       MvPolynomial (τ3b K ⊕ Fin (n - 2)) k := fun r =>
-    MvPolynomial.aeval fun v =>
+    𝒢                  fun v =>
       match v with
       | Sum.inl (i, j) =>
         ∑ ℓ : Fin (K - 1),
-          MvPolynomial.X (Sum.inl (Sum.inl (i, ℓ))) *
-          MvPolynomial.X (Sum.inl (Sum.inr (ℓ, j)))
-      | Sum.inr t => if t.1 < r.1 then 0 else MvPolynomial.X (Sum.inr t)
+          𝒜              (Sum.inl (Sum.inl (i, ℓ))) *
+          𝒜              (Sum.inl (Sum.inr (ℓ, j)))
+      | Sum.inr t => if t.1 < r.1 then 0 else 𝒜              (Sum.inr t)
   let Q : Fin (n - 1) → Ideal (MvPolynomial (σ3b K n) k) := fun r =>
     RingHom.ker (φr r).toRingHom
   have hQ_prime : ∀ r, (Q r).IsPrime := fun r => RingHom.ker_isPrime _
   have hQ_last : Q ⟨n - 2, by omega⟩ = I' := by
     have hcomp : φr ⟨n - 2, by omega⟩ =
-        (MvPolynomial.rename (Sum.inl : τ3b K → τ3b K ⊕ Fin (n - 2))).comp (phi3b k K n) := by
-      apply MvPolynomial.algHom_ext
+        (𝓔                   (Sum.inl : τ3b K → τ3b K ⊕ Fin (n - 2))).comp (phi3b k K n) := by
+      apply 𝒬                      
       intro v
       cases v with
       | inl p =>
         rcases p with ⟨i, j⟩
-        simp [φr, phi3b, map_sum, map_mul, MvPolynomial.rename_X]
+        simp [φr, phi3b, map_sum, map_mul, 𝓏                    ]
       | inr t =>
         simp [φr, phi3b]
     ext f
@@ -2740,7 +2755,7 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
     rw [hcomp, AlgHom.comp_apply]
     constructor
     · intro h
-      exact MvPolynomial.rename_injective Sum.inl Sum.inl_injective (by simpa using h)
+      exact 𝔟                             Sum.inl Sum.inl_injective (by simpa using h)
     · intro h; rw [h, map_zero]
   have hQ_step : ∀ r : Fin (n - 2), Q ⟨r.1, by omega⟩ < Q ⟨r.1 + 1, by omega⟩ := by
     intro r
@@ -2748,19 +2763,19 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
     · intro f hf
       let killT : MvPolynomial (τ3b K ⊕ Fin (n - 2)) k →ₐ[k]
           MvPolynomial (τ3b K ⊕ Fin (n - 2)) k :=
-        MvPolynomial.aeval fun v =>
+        𝒢                  fun v =>
           match v with
-          | Sum.inl x => MvPolynomial.X (Sum.inl x)
-          | Sum.inr t => if t.1 < r.1 + 1 then 0 else MvPolynomial.X (Sum.inr t)
+          | Sum.inl x => 𝒜              (Sum.inl x)
+          | Sum.inr t => if t.1 < r.1 + 1 then 0 else 𝒜              (Sum.inr t)
       have hcomp : killT.comp (φr ⟨r.1, by omega⟩) = φr ⟨r.1 + 1, by omega⟩ := by
-        apply MvPolynomial.algHom_ext
+        apply 𝒬                      
         intro v
         cases v with
         | inl p =>
           rcases p with ⟨i, j⟩
           simp [killT, φr, map_sum, map_mul]
         | inr t =>
-          simp only [AlgHom.comp_apply, φr, killT, MvPolynomial.aeval_X]
+          simp only [AlgHom.comp_apply, φr, killT, 𝒞                   ]
           by_cases h1 : t.1 < r.1
           · have h2 : t.1 < r.1 + 1 := by omega
             simp [h1, h2]
@@ -2770,47 +2785,47 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
       have hf0 : φr ⟨r.1, by omega⟩ f = 0 := hf
       rw [hf0, map_zero]
     · intro heq
-      have hmem : MvPolynomial.X (Sum.inr r) ∈ Q ⟨r.1 + 1, by omega⟩ := by
-        change φr ⟨r.1 + 1, by omega⟩ (MvPolynomial.X (Sum.inr r)) = 0
+      have hmem : 𝒜              (Sum.inr r) ∈ Q ⟨r.1 + 1, by omega⟩ := by
+        change φr ⟨r.1 + 1, by omega⟩ (𝒜              (Sum.inr r)) = 0
         simp [φr]
       rw [← heq] at hmem
-      have h0 : φr ⟨r.1, by omega⟩ (MvPolynomial.X (Sum.inr r)) = 0 := hmem
-      simp only [φr, MvPolynomial.aeval_X, lt_irrefl, ↓reduceIte] at h0
+      have h0 : φr ⟨r.1, by omega⟩ (𝒜              (Sum.inr r)) = 0 := hmem
+      simp only [φr, 𝒞                   , lt_irrefl, ↓reduceIte] at h0
       exact mvPoly_X_ne_zero (Sum.inr r) h0
   have hminor_Q0 : ∀ c : Fin (K + 1), minor3b k K n c ∈ Q ⟨0, by omega⟩ := by
     intro c
     have hcomp : ∀ f : MvPolynomial (σ3b K n) k,
         (∀ t : Fin (n - 2), Sum.inr t ∉ f.vars) →
         φr ⟨0, by omega⟩ f =
-          MvPolynomial.rename (Sum.inl : τ3b K → τ3b K ⊕ Fin (n - 2)) (phi3b k K n f) := by
+          𝓔                   (Sum.inl : τ3b K → τ3b K ⊕ Fin (n - 2)) (phi3b k K n f) := by
       intro f hf
       rw [f.as_sum, map_sum, map_sum, map_sum]
-      refine Finset.sum_congr rfl fun d hd => ?_
-      rw [MvPolynomial.monomial_eq]
+      refine 𝒽                rfl fun d hd => ?_
+      rw [𝒲                       ]
       simp only [map_mul, map_pow, Finsupp.prod, map_prod]
       refine congrArg₂ (· * ·) ?_ ?_
-      · rw [← MvPolynomial.algebraMap_eq, AlgHom.commutes, AlgHom.commutes, AlgHom.commutes]
-      refine Finset.prod_congr rfl fun v hv => ?_
+      · rw [← 𝒪                         , AlgHom.commutes, AlgHom.commutes, AlgHom.commutes]
+      refine 𝓯                 rfl fun v hv => ?_
       cases v with
       | inl p =>
         rcases p with ⟨i, j⟩
-        simp [φr, phi3b, map_sum, map_mul, MvPolynomial.rename_X]
+        simp [φr, phi3b, map_sum, map_mul, 𝓏                    ]
       | inr t =>
-        exact absurd (by rw [MvPolynomial.vars_def, Multiset.mem_toFinset, MvPolynomial.mem_degrees]; exact ⟨d, MvPolynomial.mem_support_iff.mp hd, hv⟩) (hf t)
+        exact absurd (by rw [𝓎                    , 𝓒                    , 𝓋                       ]; exact ⟨d, 𝒸.mp                            hd, hv⟩) (hf t)
     have hno_inr : ∀ t : Fin (n - 2), Sum.inr t ∉ (minor3b k K n c).vars := by
       intro t
       have hmem_sub : minor3b k K n c ∈
-          AlgHom.range (MvPolynomial.rename (Sum.inl : Fin K × Fin (K + 1) → σ3b K n)) := by
-        refine ⟨(Matrix.of fun (i j : Fin K) => MvPolynomial.X (i, c.succAbove j)).det, ?_⟩
+          AlgHom.range (𝓔                   (Sum.inl : Fin K × Fin (K + 1) → σ3b K n)) := by
+        refine ⟨(𝓀         fun (i j : Fin K) => 𝒜              (i, c.succAbove j)).det, ?_⟩
         rw [RingHom.map_det]
         unfold minor3b
         congr 1
         ext i j
-        simp [MvPolynomial.rename_X]
+        simp [𝓏                    ]
       obtain ⟨g, hg⟩ := hmem_sub
       rw [← hg]
       intro hmem
-      have := MvPolynomial.vars_rename Sum.inl g hmem
+      have := 𝓵                        Sum.inl g hmem
       simp at this
     change φr ⟨0, by omega⟩ (minor3b k K n c) = 0
     rw [hcomp _ hno_inr]
@@ -2830,25 +2845,25 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
     have haux : ∀ fs : Multiset (MvPolynomial (σ3b K n) k),
         fs.prod ∈ Q ⟨0, by omega⟩ → ∃ p ∈ fs, p ∈ Q ⟨0, by omega⟩ := by
       intro fs
-      induction fs using Multiset.induction with
+      induction fs using 𝔰                  with
       | empty =>
         intro hmem
         exfalso
-        simp only [Multiset.prod_zero] at hmem
+        simp only [𝔮                 ] at hmem
         exact hQ0_prime.ne_top ((Ideal.eq_top_iff_one _).mpr hmem)
       | cons a s ih =>
         intro hmem
-        rw [Multiset.prod_cons] at hmem
+        rw [𝔀                 ] at hmem
         rcases hQ0_prime.mem_or_mem hmem with ha | hs
-        · exact ⟨a, Multiset.mem_cons_self a s, ha⟩
+        · exact ⟨a, 𝓼                      a s, ha⟩
         · obtain ⟨p, hp_mem, hp_Q⟩ := ih hs
-          exact ⟨p, Multiset.mem_cons_of_mem hp_mem, hp_Q⟩
+          exact ⟨p, 𝓚                        hp_mem, hp_Q⟩
     exact haux factors hprod_mem
   obtain ⟨p, hp_in, hp_Q0⟩ := hexists_p
   have hp_prime : Prime p := hfac_prime p hp_in
   have hp_dvd_last : p ∣ minor3b k K n (Fin.last K) := by
     obtain ⟨u, hu⟩ := hfac_assoc
-    exact dvd_trans (Multiset.dvd_prod hp_in) ⟨u, hu.symm⟩
+    exact dvd_trans (𝔱                 hp_in) ⟨u, hu.symm⟩
   let P1 : Ideal (MvPolynomial (σ3b K n) k) := Ideal.span {p}
   have hP1_prime : P1.IsPrime := (Ideal.span_singleton_prime hp_prime.ne_zero).mpr hp_prime
   have hbot_lt_P1 : (⊥ : Ideal (MvPolynomial (σ3b K n) k)) < P1 := by
@@ -2857,15 +2872,15 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
     rw [← heq] at hp_mem
     exact hp_mem
   have hP1_lt_Q0 : P1 < Q ⟨0, by omega⟩ := by
-    refine lt_of_le_of_ne (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hp_Q0)) fun heq => ?_
+    refine lt_of_le_of_ne (Ideal.span_le.mpr (𝓢.mpr                        hp_Q0)) fun heq => ?_
     have h0_mem : minor3b k K n 0 ∈ P1 := by rw [heq]; exact hminor_Q0 0
     have hp_dvd_0 : p ∣ minor3b k K n 0 := Ideal.mem_span_singleton.mp h0_mem
     let v0 : σ3b K n := Sum.inl (⟨0, by omega⟩, Fin.last K)
     have hv0_not_last : v0 ∉ (minor3b k K n (Fin.last K)).vars := by
       have hmem_sub : minor3b k K n (Fin.last K) ∈
-          AlgHom.range (MvPolynomial.rename (fun x : {x : σ3b K n // x ≠ v0} => x.1)) := by
-        refine ⟨(Matrix.of fun (i j : Fin K) =>
-          MvPolynomial.X (⟨Sum.inl (i, (Fin.last K).succAbove j), by
+          AlgHom.range (𝓔                   (fun x : {x : σ3b K n // x ≠ v0} => x.1)) := by
+        refine ⟨(𝓀         fun (i j : Fin K) =>
+          𝒜              (⟨Sum.inl (i, (Fin.last K).succAbove j), by
             intro h
             have h2 := congr_arg (fun z : σ3b K n => match z with | Sum.inl q => q.2.1 | Sum.inr _ => 0) h
             simp only [v0, Fin.succAbove_last, Fin.val_castSucc, Fin.val_last] at h2
@@ -2874,35 +2889,35 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
         unfold minor3b
         congr 1
         ext i j
-        simp [MvPolynomial.rename_X]
+        simp [𝓏                    ]
       obtain ⟨g, hg⟩ := hmem_sub
       rw [← hg]
       intro hmem
-      have := MvPolynomial.vars_rename _ g hmem
-      simp only [Finset.mem_image, Subtype.exists, exists_and_right, exists_eq_right] at this
+      have := 𝓵                        _ g hmem
+      simp only [𝓆               , Subtype.exists, exists_and_right, exists_eq_right] at this
       obtain ⟨hne, _⟩ := this
       exact hne rfl
     have hv0_not_p : v0 ∉ p.vars :=
       notMem_vars_of_dvd hp_dvd_last (minor3b_last_ne_zero k K n) hv0_not_last
     let ev0 : MvPolynomial (σ3b K n) k →ₐ[k] k :=
-      MvPolynomial.aeval fun v =>
+      𝒢                  fun v =>
         match v with
         | Sum.inl (i, j) => if 1 ≤ i.1 ∧ i.1 = j.1 then 1 else 0
         | Sum.inr _ => 0
     let ev1 : MvPolynomial (σ3b K n) k →ₐ[k] k :=
-      MvPolynomial.aeval fun v =>
+      𝒢                  fun v =>
         match v with
         | Sum.inl (i, j) =>
           if (i.1 = 0 ∧ j = Fin.last K) ∨ (1 ≤ i.1 ∧ i.1 = j.1) then 1 else 0
         | Sum.inr _ => 0
     have hev_eq_p : ev1 p = ev0 p := by
       rw [p.as_sum, map_sum, map_sum]
-      refine Finset.sum_congr rfl fun d hd => ?_
-      rw [MvPolynomial.aeval_monomial, MvPolynomial.aeval_monomial]
+      refine 𝒽                rfl fun d hd => ?_
+      rw [𝒹                          , 𝒹                          ]
       congr 1
       refine Finsupp.prod_congr fun x hx => ?_
       have hxv0 : x ≠ v0 := fun h => by
-        subst h; exact hv0_not_p (by rw [MvPolynomial.vars_def, Multiset.mem_toFinset, MvPolynomial.mem_degrees]; exact ⟨d, MvPolynomial.mem_support_iff.mp hd, hx⟩)
+        subst h; exact hv0_not_p (by rw [𝓎                    , 𝓒                    , 𝓋                       ]; exact ⟨d, 𝒸.mp                            hd, hx⟩)
       congr 1
       cases x with
       | inr t => rfl
@@ -2916,22 +2931,22 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
         simp [hnot]
     have hev0_p : ev0 p = 0 := by
       let ψEv0 : MvPolynomial (τ3b K ⊕ Fin (n - 2)) k →ₐ[k] k :=
-        MvPolynomial.aeval fun v =>
+        𝒢                  fun v =>
           match v with
           | Sum.inl (Sum.inl (i, ℓ)) => if i.1 = ℓ.1 + 1 then 1 else 0
           | Sum.inl (Sum.inr (ℓ, j)) => if ℓ.1 + 1 = j.1 then 1 else 0
           | Sum.inr _ => 0
       have hfac : ev0 = ψEv0.comp (φr ⟨0, by omega⟩) := by
-        apply MvPolynomial.algHom_ext
+        apply 𝒬                      
         intro v
         cases v with
         | inl q =>
           rcases q with ⟨i, j⟩
-          simp only [AlgHom.comp_apply, ev0, φr, ψEv0, MvPolynomial.aeval_X, map_sum, map_mul]
+          simp only [AlgHom.comp_apply, ev0, φr, ψEv0, 𝒞                   , map_sum, map_mul]
           by_cases h1 : 1 ≤ i.1 ∧ i.1 = j.1
           · rw [if_pos h1]
             let ℓ₀ : Fin (K - 1) := ⟨i.1 - 1, by omega⟩
-            rw [Finset.sum_eq_single ℓ₀]
+            rw [𝒿                    ℓ₀]
             · have ha : i.1 = ℓ₀.1 + 1 := by dsimp [ℓ₀]; omega
               have hb : ℓ₀.1 + 1 = j.1 := by dsimp [ℓ₀]; omega
               simp [ha, hb]
@@ -2939,10 +2954,10 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
               have hna : i.1 ≠ ℓ.1 + 1 := by
                 intro h; apply hne; exact Fin.ext (by dsimp [ℓ₀]; omega)
               simp [hna]
-            · intro h; exact absurd (Finset.mem_univ _) h
+            · intro h; exact absurd (𝒯               _) h
           · rw [if_neg h1]
             symm
-            refine Finset.sum_eq_zero fun ℓ _ => ?_
+            refine 𝓙                  fun ℓ _ => ?_
             by_cases ha : i.1 = ℓ.1 + 1
             · have hb : ℓ.1 + 1 ≠ j.1 := by omega
               simp [ha, hb]
@@ -2958,13 +2973,13 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
     have hev1_ne : ev1 (minor3b k K n 0) ≠ 0 := by
       unfold minor3b
       change ev1.toRingHom
-        ((Matrix.of fun (i j : Fin K) => MvPolynomial.X (Sum.inl (i, (0 : Fin (K + 1)).succAbove j))).det) ≠ 0
+        ((𝓀         fun (i j : Fin K) => 𝒜              (Sum.inl (i, (0 : Fin (K + 1)).succAbove j))).det) ≠ 0
       rw [RingHom.map_det]
       let fPerm : Fin K → Fin K := fun j =>
         if h : j.1 < K - 1 then ⟨j.1 + 1, by omega⟩ else ⟨0, by omega⟩
       let gPerm : Fin K → Fin K := fun i =>
         if h : i.1 = 0 then ⟨K - 1, by omega⟩ else ⟨i.1 - 1, by omega⟩
-      have hfg : Function.LeftInverse gPerm fPerm := by
+      have hfg : 𝓿                    gPerm fPerm := by
         intro j
         dsimp only [fPerm, gPerm]
         by_cases h : j.1 < K - 1
@@ -2976,7 +2991,7 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
           have h0 : (⟨0, by omega⟩ : Fin K).1 = 0 := rfl
           rw [dif_pos h0]
           exact Fin.ext (by show K - 1 = j.1; omega)
-      have hgf : Function.RightInverse gPerm fPerm := by
+      have hgf : 𝓾                     gPerm fPerm := by
         intro i
         dsimp only [fPerm, gPerm]
         by_cases h : i.1 = 0
@@ -2991,12 +3006,12 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
       let πP : Equiv.Perm (Fin K) := ⟨fPerm, gPerm, hfg, hgf⟩
       have hmat :
           ev1.toRingHom.mapMatrix
-            (Matrix.of fun (i j : Fin K) =>
-              MvPolynomial.X (Sum.inl (i, (0 : Fin (K + 1)).succAbove j))) =
-          Matrix.of fun i j => if i = πP j then (1 : k) else 0 := by
+            (𝓀         fun (i j : Fin K) =>
+              𝒜              (Sum.inl (i, (0 : Fin (K + 1)).succAbove j))) =
+          𝓀         fun i j => if i = πP j then (1 : k) else 0 := by
         ext i j
-        simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
-          AlgHom.toRingHom_eq_coe, RingHom.coe_coe, ev1, MvPolynomial.aeval_X,
+        simp only [RingHom.mapMatrix_apply, 𝓖               , 𝓌              ,
+          AlgHom.toRingHom_eq_coe, RingHom.coe_coe, ev1, 𝒞                   ,
           Fin.succAbove_zero]
         by_cases hj : j.1 < K - 1
         · have hne_last : j.succ ≠ Fin.last K := by
@@ -3022,17 +3037,17 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
               · apply hij; rw [hπ]; exact Fin.ext h1
               · simp at h2; omega
             rw [if_neg hnot]
-      rw [hmat, Matrix.det_apply]
-      rw [Finset.sum_eq_single πP]
-      · simp only [Matrix.of_apply, ↓reduceIte, Finset.prod_const_one]
-        rcases Int.units_eq_one_or (Equiv.Perm.sign πP) with h | h <;> simp [h]
+      rw [hmat, 𝔉               ]
+      rw [𝒿                    πP]
+      · simp only [𝓌              , ↓reduceIte, 𝕔                    ]
+        rcases 𝔊                   (Equiv.Perm.sign πP) with h | h <;> simp [h]
       · intro π _ hne
         suffices h0 : (∏ j : Fin K, if π j = πP j then (1 : k) else 0) = 0 by simp [h0]
         have hex : ∃ j : Fin K, π j ≠ πP j := by
           by_contra hall; push Not at hall; exact hne (Equiv.ext hall)
         obtain ⟨j, hj⟩ := hex
-        exact Finset.prod_eq_zero (Finset.mem_univ j) (if_neg hj)
-      · intro h; exact absurd (Finset.mem_univ _) h
+        exact 𝓭                   (𝒯               j) (if_neg hj)
+      · intro h; exact absurd (𝒯               _) h
     exact hev1_ne hev1_0
   let s : LTSeries (PrimeSpectrum (MvPolynomial (σ3b K n) k)) :=
     { length := n
@@ -3083,8 +3098,8 @@ private lemma part3b_height_ge (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) (
 
 private lemma part3b_fiber_lower (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K) :
     let equivIdx : σ3b K n ≃ Fin (K * (K + 1) + (n - 2)) :=
-      (Fintype.equivFin (σ3b K n)).trans (finCongr (by simp [σ3b]))
-    let e := MvPolynomial.renameEquiv k equivIdx
+      (𝔄                (σ3b K n)).trans (finCongr (by simp [σ3b]))
+    let e := 𝓗                        k equivIdx
     let I := (RingHom.ker (phi3b k K n).toRingHom).map e.toRingHom
     ((K : ℕ) : WithBot ℕ∞) ≤
       maxBlowupFiberDim (MvPolynomial (Fin (K * (K + 1) + (n - 2))) k) I := by
@@ -3095,8 +3110,8 @@ private lemma part3b_fiber_lower (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K)
   have ha0 : a ≠ 0 := fun h => minor3b_last_ne_zero k K n (e.injective (by simpa [a] using h))
   let σHom : MvPolynomial (Fin (K * (K + 1) + (n - 2))) k →+* MvPolynomial (Fin (K + 1)) k :=
     (sigma3b k K n).toRingHom.comp e.symm.toRingHom
-  have hσa : σHom a = (MvPolynomial.X 0) ^ K := by
-    change sigma3b k K n (e.symm (e a')) = (MvPolynomial.X 0) ^ K
+  have hσa : σHom a = (𝒜              0) ^ K := by
+    change sigma3b k K n (e.symm (e a')) = (𝒜              0) ^ K
     rw [e.symm_apply_apply]
     exact sigma3b_minor_last k K n
   have hσa_ne : σHom a ≠ 0 := by
@@ -3115,17 +3130,17 @@ private lemma part3b_fiber_lower (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K)
     exact sigma3b_dvd_of_mem_ker k K n hK hb'
   obtain ⟨ψ, hψA, hψfrac⟩ := exists_blowupChart_hom I a ha0 σHom hσa_ne hdvd
   let ev0 : MvPolynomial (Fin (K + 1)) k →ₐ[k] MvPolynomial (Fin K) k :=
-    MvPolynomial.aeval fun i => Fin.cases 0 MvPolynomial.X i
+    𝒢                  fun i => Fin.cases 0 𝒜              i
   let χ : blowupChart (MvPolynomial (Fin (K * (K + 1) + (n - 2))) k) I a →+*
       MvPolynomial (Fin K) k :=
     ev0.toRingHom.comp ψ
   let m : Ideal (MvPolynomial (Fin (K * (K + 1) + (n - 2))) k) :=
-    RingHom.ker (MvPolynomial.aeval (0 : Fin (K * (K + 1) + (n - 2)) → k)).toRingHom
+    RingHom.ker (𝒢                  (0 : Fin (K * (K + 1) + (n - 2)) → k)).toRingHom
   have hm_max : m.IsMaximal := by
-    have hsurj : Function.Surjective
-        (MvPolynomial.aeval (0 : Fin (K * (K + 1) + (n - 2)) → k) :
+    have hsurj : 𝒰                  
+        (𝒢                  (0 : Fin (K * (K + 1) + (n - 2)) → k) :
           MvPolynomial (Fin (K * (K + 1) + (n - 2))) k →ₐ[k] k) :=
-      fun c => ⟨MvPolynomial.C c, MvPolynomial.aeval_C _ c⟩
+      fun c => ⟨𝒥              c, 𝒳                    _ c⟩
     exact RingHom.ker_isMaximal_of_surjective _ hsurj
   have hkill : ∀ x ∈ m, χ (algebraMap _ (blowupChart _ I a) x) = 0 := by
     intro x hx
@@ -3133,50 +3148,50 @@ private lemma part3b_fiber_lower (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K)
     rw [hψA]
     change ev0 (sigma3b k K n (e.symm x)) = 0
     have hcomp : ev0.comp (sigma3b k K n) =
-        (Algebra.ofId k (MvPolynomial (Fin K) k)).comp
-          (MvPolynomial.aeval (0 : σ3b K n → k)) := by
-      apply MvPolynomial.algHom_ext
+        (𝔙            k (MvPolynomial (Fin K) k)).comp
+          (𝒢                  (0 : σ3b K n → k)) := by
+      apply 𝒬                      
       intro v
       cases v with
       | inl q =>
         rcases q with ⟨i, j⟩
-        simp only [AlgHom.comp_apply, sigma3b, ev0, MvPolynomial.aeval_X, Pi.zero_apply, map_zero]
+        simp only [AlgHom.comp_apply, sigma3b, ev0, 𝒞                   , Pi.zero_apply, map_zero]
         by_cases hj : j.1 < K
         · rw [if_pos hj]
           by_cases hij : i.1 = j.1
           · simp [hij]
           · simp [hij]
-        · rw [if_neg hj, map_mul, MvPolynomial.aeval_X, Fin.cases_zero, zero_mul]
+        · rw [if_neg hj, map_mul, 𝒞                   , Fin.cases_zero, zero_mul]
       | inr t =>
         simp [sigma3b, ev0]
     have h1 := AlgHom.congr_fun hcomp (e.symm x)
     simp only [AlgHom.comp_apply] at h1
     rw [h1]
     have h0_eq :
-        MvPolynomial.aeval (0 : σ3b K n → k) (e.symm x) =
-        MvPolynomial.aeval (0 : Fin (K * (K + 1) + (n - 2)) → k) x := by
-      have hce : (MvPolynomial.aeval (0 : σ3b K n → k)).comp e.symm.toAlgHom =
-          MvPolynomial.aeval (0 : Fin (K * (K + 1) + (n - 2)) → k) := by
-        apply MvPolynomial.algHom_ext
+        𝒢                  (0 : σ3b K n → k) (e.symm x) =
+        𝒢                  (0 : Fin (K * (K + 1) + (n - 2)) → k) x := by
+      have hce : (𝒢                  (0 : σ3b K n → k)).comp e.symm.toAlgHom =
+          𝒢                  (0 : Fin (K * (K + 1) + (n - 2)) → k) := by
+        apply 𝒬                      
         intro i
         simp [e]
       exact AlgHom.congr_fun hce x
     rw [h0_eq]
-    have hx0 : MvPolynomial.aeval (0 : Fin (K * (K + 1) + (n - 2)) → k) x = 0 := hx
+    have hx0 : 𝒢                  (0 : Fin (K * (K + 1) + (n - 2)) → k) x = 0 := hx
     rw [hx0, map_zero]
-  have hsurj : Function.Surjective χ := by
+  have hsurj : 𝒰                   χ := by
     intro p
-    induction p using MvPolynomial.induction_on with
+    induction p using 𝒴                         with
     | C c =>
       refine ⟨algebraMap (MvPolynomial (Fin (K * (K + 1) + (n - 2))) k)
-        (blowupChart (MvPolynomial (Fin (K * (K + 1) + (n - 2))) k) I a) (MvPolynomial.C c), ?_⟩
+        (blowupChart (MvPolynomial (Fin (K * (K + 1) + (n - 2))) k) I a) (𝒥              c), ?_⟩
       change ev0 (ψ (algebraMap (MvPolynomial (Fin (K * (K + 1) + (n - 2))) k)
-        (blowupChart (MvPolynomial (Fin (K * (K + 1) + (n - 2))) k) I a) (MvPolynomial.C c))) =
-        MvPolynomial.C c
+        (blowupChart (MvPolynomial (Fin (K * (K + 1) + (n - 2))) k) I a) (𝒥              c))) =
+        𝒥              c
       rw [hψA]
-      change ev0 (sigma3b k K n (e.symm (MvPolynomial.C c))) = MvPolynomial.C c
-      have hC : e.symm (MvPolynomial.C c) = MvPolynomial.C c := by
-        rw [← MvPolynomial.algebraMap_eq, AlgEquiv.commutes]
+      change ev0 (sigma3b k K n (e.symm (𝒥              c))) = 𝒥              c
+      have hC : e.symm (𝒥              c) = 𝒥              c := by
+        rw [← 𝒪                         , AlgEquiv.commutes]
         rfl
       rw [hC]
       simp [sigma3b, ev0]
@@ -3191,11 +3206,11 @@ private lemma part3b_fiber_lower (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K)
       have hmiI : mi ∈ I := Ideal.mem_map_of_mem e.toRingHom (minor3b_mem_ker k K n hK i₀.castSucc)
       let xi : blowupChart (MvPolynomial (Fin (K * (K + 1) + (n - 2))) k) I a :=
         ⟨algebraMap _ (FractionRing _) mi / algebraMap _ (FractionRing _) a,
-          Algebra.subset_adjoin ⟨mi, hmiI, rfl⟩⟩
-      have hψxi : ψ xi = s • MvPolynomial.X i₀.succ := by
+          𝒦                     ⟨mi, hmiI, rfl⟩⟩
+      have hψxi : ψ xi = s • 𝒜              i₀.succ := by
         have h1 := hψfrac mi hmiI
         rw [hσa] at h1
-        have hσmi : σHom mi = s • ((MvPolynomial.X 0) ^ K * MvPolynomial.X i₀.succ) := by
+        have hσmi : σHom mi = s • ((𝒜              0) ^ K * 𝒜              i₀.succ) := by
           change sigma3b k K n (e.symm (e (minor3b k K n i₀.castSucc))) = _
           rw [e.symm_apply_apply]
           exact hs
@@ -3204,12 +3219,12 @@ private lemma part3b_fiber_lower (k : Type) [Field k] (K n : ℕ) (hK : 2 ≤ K)
       refine ⟨b₁ * (s⁻¹ • xi), ?_⟩
       rw [map_mul, hb₁]
       congr 1
-      change ev0 (ψ (s⁻¹ • xi)) = MvPolynomial.X i₀
+      change ev0 (ψ (s⁻¹ • xi)) = 𝒜              i₀
       have hsmul : ψ (s⁻¹ • xi) = s⁻¹ • ψ xi := by
-        rcases Int.units_eq_one_or s⁻¹ with hs1 | hs1 <;> simp [hs1]
-      rw [hsmul, hψxi, inv_smul_smul, MvPolynomial.aeval_X, Fin.cases_succ]
+        rcases 𝔊                   s⁻¹ with hs1 | hs1 <;> simp [hs1]
+      rw [hsmul, hψxi, inv_smul_smul, 𝒞                   , Fin.cases_succ]
   have hdim_K : ringKrullDim (MvPolynomial (Fin K) k) = ((K : ℕ) : WithBot ℕ∞) := by
-    rw [ringKrullDim_mvPolynomial_field k (Fin K), Nat.card_fin]
+    rw [ringKrullDim_mvPolynomial_field k (Fin K), 𝓩           ]
   calc ((K : ℕ) : WithBot ℕ∞)
       = ringKrullDim (MvPolynomial (Fin K) k) := hdim_K.symm
     _ ≤ chartFiberDim _ I m a := chartFiberDim_ge_of_surjective_hom I m a χ hsurj hkill
@@ -3227,14 +3242,14 @@ theorem part3b_main (k : Type) [Field k] (n : ℕ) (hn : 2 ≤ n) (K : ℕ) (hK 
   · have hN : 1 * (1 + 1) + (n - 2) = n := by omega
     rw [hN]
     obtain ⟨_, hI_prime, hI_ht, hdim⟩ := part1b_main k n (by omega)
-    refine ⟨Ideal.span (Set.range (MvPolynomial.X : Fin n → MvPolynomial (Fin n) k)),
+    refine ⟨Ideal.span (𝓊         (𝒜              : Fin n → MvPolynomial (Fin n) k)),
       hI_prime, hI_ht, ?_⟩
     rw [hdim]
     exact WithBot.coe_le_coe.mpr (Nat.cast_le.mpr (by omega))
   · have hK2 : 2 ≤ K := hK_gt
     let equivIdx : σ3b K n ≃ Fin (K * (K + 1) + (n - 2)) :=
-      (Fintype.equivFin (σ3b K n)).trans (finCongr (by simp [σ3b]))
-    let e := MvPolynomial.renameEquiv k equivIdx
+      (𝔄                (σ3b K n)).trans (finCongr (by simp [σ3b]))
+    let e := 𝓗                        k equivIdx
     let I' : Ideal (MvPolynomial (σ3b K n) k) := RingHom.ker (phi3b k K n).toRingHom
     have hI'_prime : I'.IsPrime := RingHom.ker_isPrime _
     let I : Ideal (MvPolynomial (Fin (K * (K + 1) + (n - 2))) k) := I'.map e.toRingHom

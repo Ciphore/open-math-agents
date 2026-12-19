@@ -3894,5 +3894,3 @@ end E67H2
 
 theorem OMA.solution : OMA.R_Erdos67_erdos_67_R1_H2_R1.H1 :=
   E67H2.prove_R1_H2_R1_H1
-
--- checker infrastructure retry marker; removed in the next commit

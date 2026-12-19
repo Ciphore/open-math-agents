@@ -1,4 +1,11 @@
 import OMAReductions.R_wp_brouwer_s_conjecture_R1
+open Finset renaming sum_congr → 𝒜,mem_filter → 𝒞,mem_erase → 𝒢,add_sum_erase → 𝒦,mem_univ → 𝒩,univ → 𝒪,sum_subset → 𝒬,subset_univ → 𝒯,sum_le_sum → 𝒰,sum_sub_distrib → 𝒲,card_singleton → 𝒴,sum_const → 𝒵,mem_image → 𝒶,mem_singleton → 𝒷,sum_eq_zero → 𝒹,sum_add_distrib → 𝒻,card_union_of_disjoint → 𝒽,mul_sum → 𝒾,card_insert_of_notMem → 𝒿,disjoint_left → 𝓀,eq_empty_iff_forall_notMem → 𝓁,card_le_card → 𝓂,mem_union → 𝓃,card_image_of_injective → 𝓅,sum_comm → 𝓆,card_pos → 𝓇,sum_le_univ_sum_of_nonneg → 𝓉,not_nonempty_iff_eq_empty → 𝓊,card_erase_of_mem → 𝓋,erase_subset → 𝓌,card_eq_zero → 𝓍,sum_mul → 𝓑,sum_insert → 𝓓,mem_insert → 𝓔,filter_subset → 𝓗,sum_nonneg → 𝓘,sum_union → 𝓚,card_pair → 𝓛,card_filter_add_card_filter_not → 𝓠,sum_filter → 𝓣,card_union_add_card_inter → 𝓥,sum_mul_sq_le_sq_mul_sq → 𝓦,sum_neg_distrib → 𝓧,card_insert_le → 𝓨,sum_singleton → 𝓩,sum_eq_single → 𝓪,card_image_le → 𝓫,card_empty → 𝓭,sum_empty → 𝓯,mem_inter → 𝓰,sum_pair → 𝓽,sum_le_sum_of_subset_of_nonneg → 𝓾,sum_div → 𝓿,subset_union_right → 𝔀,subset_union_left → 𝔁,single_le_sum → 𝔂,ne_of_mem_erase → 𝔃,mem_powersetCard → 𝔄,mem_insert_self → 𝔅,mem_insert_of_mem → 𝔇,disjoint_right → 𝔈,card_powersetCard → 𝔉,card_le_card_of_injOn → 𝔊,card_eq_two → 𝔍,card_eq_sum_ones → 𝔎
+open Finset.Nonempty renaming card_pos → 𝓐
+open Fintype renaming card → 𝒥,equivOfCardEq → 𝒳,card_fin → 𝒸,sum_equiv → 𝓒
+open Matrix renaming mulVec_smul → 𝓎,mulVec → 𝓢,mulVec_sum → 𝓬,sub_mulVec → 𝓴,sub_apply → 𝓵,mulVec_single_one → 𝓶,mulVec_mulVec → 𝓷,mulVec_diagonal → 𝓸,mulVec_add → 𝓹,diagonal_apply → 𝓺,add_mulVec → 𝓻,add_apply → 𝓼
+open Nat renaming pos_of_ne_zero → 𝓏,zero_le → 𝓙,cast_nonneg → 𝓜,choose → 𝓳
+open Real renaming norm_eq_abs → 𝒱,sqrt → 𝓈,sq_sqrt → 𝓖,mul_self_sqrt → 𝓮,sqrt_pos → 𝓱
+
 
 -- Credit: @RiverMint78
 
@@ -16,16 +23,16 @@ lemma lap_quadForm (G : SimpleGraph V) [DecidableRel G.Adj] (x : V → ℝ) :
 
 lemma lap_mulVec_apply (G : SimpleGraph V) [DecidableRel G.Adj] (x : V → ℝ) (v : V) :
     (G.lapMatrix ℝ).mulVec x v = ∑ w ∈ G.neighborFinset v, (x v - x w) := by
-  rw [SimpleGraph.lapMatrix, Matrix.sub_mulVec, Pi.sub_apply]
+  rw [SimpleGraph.lapMatrix, 𝓴                , Pi.sub_apply]
   have hdeg : ((G.degMatrix ℝ).mulVec x) v = (G.degree v : ℝ) * x v := by
-    simp [SimpleGraph.degMatrix, Matrix.mulVec_diagonal]
+    simp [SimpleGraph.degMatrix, 𝓸                     ]
   have hadj : ((G.adjMatrix ℝ).mulVec x) v = ∑ w ∈ G.neighborFinset v, x w := by
-    simp only [Matrix.mulVec, dotProduct, SimpleGraph.adjMatrix_apply, boole_mul]
-    rw [← Finset.sum_filter]
+    simp only [𝓢            , dotProduct, SimpleGraph.adjMatrix_apply, boole_mul]
+    rw [← 𝓣                ]
     congr 1
     ext w
     simp [SimpleGraph.mem_neighborFinset]
-  rw [hdeg, hadj, Finset.sum_sub_distrib, Finset.sum_const, G.card_neighborFinset_eq_degree, nsmul_eq_mul]
+  rw [hdeg, hadj, 𝒲                     , 𝒵               , G.card_neighborFinset_eq_degree, nsmul_eq_mul]
 
 lemma dotProduct_mulVec_eq_sum_eig {A : Matrix V V ℝ} (hA : A.IsHermitian)
     (x : EuclideanSpace ℝ V) :
@@ -37,9 +44,9 @@ lemma dotProduct_mulVec_eq_sum_eig {A : Matrix V V ℝ} (hA : A.IsHermitian)
     have hx' : x.ofLp = ∑ i : V, inner ℝ (b i) x • (b i).ofLp := by
       ext v
       simpa using congrArg (fun y : EuclideanSpace ℝ V => y.ofLp v) hrepr
-    rw [hx', Matrix.mulVec_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Matrix.mulVec_smul, hA.mulVec_eigenvectorBasis i, smul_smul]
+    rw [hx', 𝓬                ]
+    refine 𝒜                rfl fun i _ => ?_
+    rw [𝓎                 , hA.mulVec_eigenvectorBasis i, smul_smul]
   have hinner : dotProduct x.ofLp (A.mulVec x.ofLp) =
       inner ℝ x (WithLp.toLp 2 (A.mulVec x.ofLp)) := by
     simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm]
@@ -49,7 +56,7 @@ lemma dotProduct_mulVec_eq_sum_eig {A : Matrix V V ℝ} (hA : A.IsHermitian)
     ext v
     simpa using congrArg (fun f => f v) hmul
   rw [htoLp, inner_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
+  refine 𝒜                rfl fun i _ => ?_
   rw [inner_smul_right, real_inner_comm x (b i)]
   ring
 
@@ -64,10 +71,10 @@ lemma dotProduct_sq_mulVec_eq_sum_eig_sq {A : Matrix V V ℝ} (hA : A.IsHermitia
     have hx' : x.ofLp = ∑ i : V, inner ℝ (b i) x • (b i).ofLp := by
       ext v
       simpa using congrArg (fun y : EuclideanSpace ℝ V => y.ofLp v) hrepr
-    rw [hx', Matrix.mulVec_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Matrix.mulVec_smul, ← Matrix.mulVec_mulVec, hA.mulVec_eigenvectorBasis i,
-      Matrix.mulVec_smul, hA.mulVec_eigenvectorBasis i, smul_smul, smul_smul]
+    rw [hx', 𝓬                ]
+    refine 𝒜                rfl fun i _ => ?_
+    rw [𝓎                 , ← 𝓷                   , hA.mulVec_eigenvectorBasis i,
+      𝓎                 , hA.mulVec_eigenvectorBasis i, smul_smul, smul_smul]
     congr 1
     ring
   have hinner : dotProduct x.ofLp ((A * A).mulVec x.ofLp) =
@@ -79,7 +86,7 @@ lemma dotProduct_sq_mulVec_eq_sum_eig_sq {A : Matrix V V ℝ} (hA : A.IsHermitia
     ext v
     simpa using congrArg (fun f => f v) hmul
   rw [htoLp, inner_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
+  refine 𝒜                rfl fun i _ => ?_
   rw [inner_smul_right, real_inner_comm x (b i)]
   ring
 
@@ -91,7 +98,7 @@ lemma eigvec_quadForm {A : Matrix V V ℝ} (hA : A.IsHermitian) (i : V) :
     have hn := hA.eigenvectorBasis.orthonormal.1 i
     have hsq : ‖hA.eigenvectorBasis i‖ ^ 2 = 1 := by rw [hn]; ring
     rw [EuclideanSpace.norm_sq_eq] at hsq
-    simpa [dotProduct, Real.norm_eq_abs, sq_abs, pow_two] using hsq
+    simpa [dotProduct, 𝒱               , sq_abs, pow_two] using hsq
   rw [h1, mul_one]
 
 lemma sum_eigvec_apply_sq {A : Matrix V V ℝ} (hA : A.IsHermitian) (v : V) :
@@ -103,7 +110,7 @@ lemma sum_eigvec_apply_sq {A : Matrix V V ℝ} (hA : A.IsHermitian) (v : V) :
   have hinner : ∀ i : V, inner ℝ (b i) ev = (b i).ofLp v := by
     intro i
     simp [ev, EuclideanSpace.inner_single_right]
-  simpa [hinner, Real.norm_eq_abs, sq_abs, hev_norm] using hp
+  simpa [hinner, 𝒱               , sq_abs, hev_norm] using hp
 
 lemma sum_eigenvalues_sq_eq_trace_sq {A : Matrix V V ℝ} (hA : A.IsHermitian) :
     ∑ i : V, (hA.eigenvalues i) ^ 2 = (A * A).trace := by
@@ -115,7 +122,7 @@ lemma sum_eigenvalues_sq_eq_trace_sq {A : Matrix V V ℝ} (hA : A.IsHermitian) :
     have hlhs : dotProduct ev.ofLp ((A * A).mulVec ev.ofLp) = (A * A) v v := by
       have hev : ev.ofLp = Pi.single v (1 : ℝ) := by
         ext u; simp [ev, Pi.single_apply]
-      rw [hev, Matrix.mulVec_single_one, single_dotProduct, one_mul]
+      rw [hev, 𝓶                       , single_dotProduct, one_mul]
       rfl
     have hinner : ∀ i : V, inner ℝ (hA.eigenvectorBasis i) ev = (hA.eigenvectorBasis i).ofLp v := by
       intro i; simp [ev, EuclideanSpace.inner_single_right]
@@ -124,18 +131,18 @@ lemma sum_eigenvalues_sq_eq_trace_sq {A : Matrix V V ℝ} (hA : A.IsHermitian) :
   calc
     ∑ i : V, (hA.eigenvalues i) ^ 2
         = ∑ i : V, (∑ v : V, ((hA.eigenvectorBasis i).ofLp v) ^ 2) * (hA.eigenvalues i) ^ 2 := by
-          refine Finset.sum_congr rfl fun i _ => ?_
+          refine 𝒜                rfl fun i _ => ?_
           have h1 : ∑ v : V, ((hA.eigenvectorBasis i).ofLp v) ^ 2 = 1 := by
             -- Wait: sum_eigvec_apply_sq sums over i, whereas here we sum over v (which is norm^2 of b i = 1)!
             have hn := hA.eigenvectorBasis.orthonormal.1 i
             have hsq : ‖hA.eigenvectorBasis i‖ ^ 2 = 1 := by rw [hn]; ring
             rw [EuclideanSpace.norm_sq_eq] at hsq
-            simpa [Real.norm_eq_abs, sq_abs] using hsq
+            simpa [𝒱               , sq_abs] using hsq
           rw [h1, one_mul]
     _ = ∑ i : V, ∑ v : V, ((hA.eigenvectorBasis i).ofLp v) ^ 2 * (hA.eigenvalues i) ^ 2 := by
-          refine Finset.sum_congr rfl fun i _ => Finset.sum_mul _ _ _
-    _ = ∑ v : V, ∑ i : V, ((hA.eigenvectorBasis i).ofLp v) ^ 2 * (hA.eigenvalues i) ^ 2 := Finset.sum_comm
-    _ = ∑ v : V, (A * A) v v := Finset.sum_congr rfl fun v _ => (hdiag v).symm
+          refine 𝒜                rfl fun i _ => 𝓑              _ _ _
+    _ = ∑ v : V, ∑ i : V, ((hA.eigenvectorBasis i).ofLp v) ^ 2 * (hA.eigenvalues i) ^ 2 := 𝓆              
+    _ = ∑ v : V, (A * A) v v := 𝒜                rfl fun v _ => (hdiag v).symm
     _ = (A * A).trace := rfl
 
 lemma lap_sum_eigenvalues_sq (G : SimpleGraph V) [DecidableRel G.Adj] :
@@ -151,66 +158,66 @@ lemma lap_sum_eigenvalues_sq (G : SimpleGraph V) [DecidableRel G.Adj] :
       simpa [L] using this
     calc
       (L * L) v v = ∑ w : V, L v w * L w v := rfl
-      _ = ∑ w : V, (L v w) ^ 2 := Finset.sum_congr rfl fun w _ => by rw [hsymm w, pow_two]
-      _ = (L v v) ^ 2 + ∑ w ∈ Finset.univ.erase v, (L v w) ^ 2 :=
-            (Finset.add_sum_erase Finset.univ (fun w => (L v w) ^ 2) (Finset.mem_univ v)).symm
+      _ = ∑ w : V, (L v w) ^ 2 := 𝒜                rfl fun w _ => by rw [hsymm w, pow_two]
+      _ = (L v v) ^ 2 + ∑ w ∈ 𝒪.erase           v, (L v w) ^ 2 :=
+            (𝒦                    𝒪           (fun w => (L v w) ^ 2) (𝒩               v)).symm
       _ = (G.degree v : ℝ) ^ 2 + (G.degree v : ℝ) := by
             have hdiag : L v v = (G.degree v : ℝ) := by
               simp [L, SimpleGraph.lapMatrix, SimpleGraph.degMatrix, SimpleGraph.adjMatrix_apply]
-            have hoff : ∑ w ∈ Finset.univ.erase v, (L v w) ^ 2 = (G.degree v : ℝ) := by
-              have hsub : G.neighborFinset v ⊆ Finset.univ.erase v := fun w hw =>
-                Finset.mem_erase.mpr ⟨((G.mem_neighborFinset v w).mp hw).ne.symm, Finset.mem_univ w⟩
-              rw [← Finset.sum_subset hsub]
+            have hoff : ∑ w ∈ 𝒪.erase           v, (L v w) ^ 2 = (G.degree v : ℝ) := by
+              have hsub : G.neighborFinset v ⊆ 𝒪.erase           v := fun w hw =>
+                𝒢.mpr                ⟨((G.mem_neighborFinset v w).mp hw).ne.symm, 𝒩               w⟩
+              rw [← 𝒬                 hsub]
               · trans ∑ _w ∈ G.neighborFinset v, (1 : ℝ)
-                · refine Finset.sum_congr rfl fun w hw => ?_
+                · refine 𝒜                rfl fun w hw => ?_
                   have hadj : G.Adj v w := (G.mem_neighborFinset v w).mp hw
                   have hne : v ≠ w := hadj.ne
                   simp [L, SimpleGraph.lapMatrix, SimpleGraph.degMatrix,
                     SimpleGraph.adjMatrix_apply, hne, hadj]
                 · simp [G.card_neighborFinset_eq_degree]
               · intro w hw hwn
-                have hne : v ≠ w := (Finset.mem_erase.mp hw).1.symm
+                have hne : v ≠ w := (𝒢.mp                hw).1.symm
                 have hna : ¬ G.Adj v w := fun ha => hwn ((G.mem_neighborFinset v w).mpr ha)
                 simp [L, SimpleGraph.lapMatrix, SimpleGraph.degMatrix,
                   SimpleGraph.adjMatrix_apply, hne, hna]
             rw [hdiag, hoff]
   calc
     (L * L).trace = ∑ v : V, (L * L) v v := rfl
-    _ = ∑ v : V, ((G.degree v : ℝ) ^ 2 + (G.degree v : ℝ)) := Finset.sum_congr rfl fun v _ => hvv v
-    _ = (∑ v : V, (G.degree v : ℝ) ^ 2) + ∑ v : V, (G.degree v : ℝ) := Finset.sum_add_distrib
+    _ = ∑ v : V, ((G.degree v : ℝ) ^ 2 + (G.degree v : ℝ)) := 𝒜                rfl fun v _ => hvv v
+    _ = (∑ v : V, (G.degree v : ℝ) ^ 2) + ∑ v : V, (G.degree v : ℝ) := 𝒻                     
     _ = (∑ v : V, (G.degree v : ℝ) ^ 2) + ((∑ v : V, G.degree v : ℕ) : ℝ) := by push_cast; rfl
     _ = (∑ v : V, (G.degree v : ℝ) ^ 2) + 2 * (G.edgeFinset.card : ℝ) := by
           rw [G.sum_degrees_eq_twice_card_edges]; push_cast; ring
 
 lemma rayleigh_le_eigenvalues₀_zero {A : Matrix V V ℝ} (hA : A.IsHermitian)
-    (hpos : 0 < Fintype.card V) (x : EuclideanSpace ℝ V) (hx : ‖x‖ = 1) :
+    (hpos : 0 < 𝒥            V) (x : EuclideanSpace ℝ V) (hx : ‖x‖ = 1) :
     dotProduct x.ofLp (A.mulVec x.ofLp) ≤ hA.eigenvalues₀ ⟨0, hpos⟩ := by
   let b := hA.eigenvectorBasis
-  let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
+  let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
   have heig_le : ∀ i : V, hA.eigenvalues i ≤ hA.eigenvalues₀ ⟨0, hpos⟩ := by
     intro i
     change hA.eigenvalues₀ (e.symm i) ≤ hA.eigenvalues₀ ⟨0, hpos⟩
-    exact hA.eigenvalues₀_antitone (show (⟨0, hpos⟩ : Fin (Fintype.card V)) ≤ e.symm i from Nat.zero_le _)
+    exact hA.eigenvalues₀_antitone (show (⟨0, hpos⟩ : Fin (𝒥            V)) ≤ e.symm i from 𝓙           _)
   have hnorm : ∑ i : V, (inner ℝ (b i) x) ^ 2 = 1 := by
     have hp := b.sum_sq_norm_inner_right x
     have hx2 : ‖x‖ ^ 2 = 1 := by rw [hx]; ring
-    simpa [Real.norm_eq_abs, sq_abs, hx2] using hp
+    simpa [𝒱               , sq_abs, hx2] using hp
   rw [dotProduct_mulVec_eq_sum_eig hA x]
   calc
     ∑ i : V, (inner ℝ (b i) x) ^ 2 * hA.eigenvalues i
         ≤ ∑ i : V, (inner ℝ (b i) x) ^ 2 * hA.eigenvalues₀ ⟨0, hpos⟩ := by
-          refine Finset.sum_le_sum fun i _ => ?_
+          refine 𝒰                 fun i _ => ?_
           exact mul_le_mul_of_nonneg_left (heig_le i) (sq_nonneg _)
-    _ = (∑ i : V, (inner ℝ (b i) x) ^ 2) * hA.eigenvalues₀ ⟨0, hpos⟩ := by rw [← Finset.sum_mul]
+    _ = (∑ i : V, (inner ℝ (b i) x) ^ 2) * hA.eigenvalues₀ ⟨0, hpos⟩ := by rw [← 𝓑             ]
     _ = hA.eigenvalues₀ ⟨0, hpos⟩ := by rw [hnorm, one_mul]
 
 lemma quadForm_le_lam0_mul_norm_sq {A : Matrix V V ℝ} (hA : A.IsHermitian)
-    (hpos : 0 < Fintype.card V) (x : V → ℝ) :
+    (hpos : 0 < 𝒥            V) (x : V → ℝ) :
     dotProduct x (A.mulVec x) ≤ hA.eigenvalues₀ ⟨0, hpos⟩ * (∑ v : V, x v ^ 2) := by
   let y : EuclideanSpace ℝ V := WithLp.toLp 2 x
   have hy_norm_sq : ‖y‖ ^ 2 = ∑ v : V, x v ^ 2 := by
     rw [EuclideanSpace.norm_sq_eq]
-    simp [y, Real.norm_eq_abs, sq_abs]
+    simp [y, 𝒱               , sq_abs]
   by_cases hz : ‖y‖ = 0
   · have hy0 : y = 0 := norm_eq_zero.mp hz
     have hx0 : x = 0 := by ext v; exact congrArg (fun z : EuclideanSpace ℝ V => z.ofLp v) hy0
@@ -221,7 +228,7 @@ lemma quadForm_le_lam0_mul_norm_sq {A : Matrix V V ℝ} (hA : A.IsHermitian)
     have hray := rayleigh_le_eigenvalues₀_zero hA hpos u hu
     have hscale : dotProduct u.ofLp (A.mulVec u.ofLp) = (‖y‖ ^ 2)⁻¹ * dotProduct x (A.mulVec x) := by
       have hu_lp : u.ofLp = (‖y‖⁻¹) • x := rfl
-      rw [hu_lp, Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul]
+      rw [hu_lp, 𝓎                 , dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul]
       ring
     rw [hscale] at hray
     have hmul := mul_le_mul_of_nonneg_right hray (sq_nonneg ‖y‖)
@@ -232,13 +239,13 @@ lemma quadForm_le_lam0_mul_norm_sq {A : Matrix V V ℝ} (hA : A.IsHermitian)
     exact hmul
 
 lemma ky_fan_two {A : Matrix V V ℝ} (hA : A.IsHermitian)
-    (hcard : 2 ≤ Fintype.card V) (u w : EuclideanSpace ℝ V)
+    (hcard : 2 ≤ 𝒥            V) (u w : EuclideanSpace ℝ V)
     (hu : ‖u‖ = 1) (hw : ‖w‖ = 1) (huw : inner ℝ u w = 0) :
     dotProduct u.ofLp (A.mulVec u.ofLp) + dotProduct w.ofLp (A.mulVec w.ofLp) ≤
       hA.eigenvalues₀ ⟨0, by omega⟩ + hA.eigenvalues₀ ⟨1, by omega⟩ := by
   let b := hA.eigenvectorBasis
-  let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
-  let s : Fin (Fintype.card V) → ℝ := fun j =>
+  let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
+  let s : Fin (𝒥            V) → ℝ := fun j =>
     (inner ℝ (b (e j)) u) ^ 2 + (inner ℝ (b (e j)) w) ^ 2
   have hs_nonneg : ∀ j, 0 ≤ s j := fun j => add_nonneg (sq_nonneg _) (sq_nonneg _)
   have hs_le_one : ∀ j, s j ≤ 1 := by
@@ -259,62 +266,62 @@ lemma ky_fan_two {A : Matrix V V ℝ} (hA : A.IsHermitian)
       inner_smul_left, inner_smul_right, RCLike.conj_to_real, hb1, hu1, hw1, huw, hwu, hux, hwx] at hnn
     change c ^ 2 + d ^ 2 ≤ 1
     nlinarith
-  have hs_sum : ∑ j : Fin (Fintype.card V), s j = 2 := by
+  have hs_sum : ∑ j : Fin (𝒥            V), s j = 2 := by
     have hu_sum : ∑ i : V, (inner ℝ (b i) u) ^ 2 = 1 := by
       have hp := b.sum_sq_norm_inner_right u
       have hu2 : ‖u‖ ^ 2 = 1 := by rw [hu]; ring
-      simpa [Real.norm_eq_abs, sq_abs, hu2] using hp
+      simpa [𝒱               , sq_abs, hu2] using hp
     have hw_sum : ∑ i : V, (inner ℝ (b i) w) ^ 2 = 1 := by
       have hp := b.sum_sq_norm_inner_right w
       have hw2 : ‖w‖ ^ 2 = 1 := by rw [hw]; ring
-      simpa [Real.norm_eq_abs, sq_abs, hw2] using hp
-    have h1 : ∑ j : Fin (Fintype.card V), (inner ℝ (b (e j)) u) ^ 2 = 1 := by
-      rw [← hu_sum]; exact Fintype.sum_equiv e _ _ (fun _ => rfl)
-    have h2 : ∑ j : Fin (Fintype.card V), (inner ℝ (b (e j)) w) ^ 2 = 1 := by
-      rw [← hw_sum]; exact Fintype.sum_equiv e _ _ (fun _ => rfl)
-    simp only [s, Finset.sum_add_distrib, h1, h2]
+      simpa [𝒱               , sq_abs, hw2] using hp
+    have h1 : ∑ j : Fin (𝒥            V), (inner ℝ (b (e j)) u) ^ 2 = 1 := by
+      rw [← hu_sum]; exact 𝓒                 e _ _ (fun _ => rfl)
+    have h2 : ∑ j : Fin (𝒥            V), (inner ℝ (b (e j)) w) ^ 2 = 1 := by
+      rw [← hw_sum]; exact 𝓒                 e _ _ (fun _ => rfl)
+    simp only [s, 𝒻                     , h1, h2]
     norm_num
   have hqf : dotProduct u.ofLp (A.mulVec u.ofLp) + dotProduct w.ofLp (A.mulVec w.ofLp) =
-      ∑ j : Fin (Fintype.card V), s j * hA.eigenvalues₀ j := by
-    rw [dotProduct_mulVec_eq_sum_eig hA u, dotProduct_mulVec_eq_sum_eig hA w, ← Finset.sum_add_distrib]
-    refine Fintype.sum_equiv e.symm _ _ ?_
+      ∑ j : Fin (𝒥            V), s j * hA.eigenvalues₀ j := by
+    rw [dotProduct_mulVec_eq_sum_eig hA u, dotProduct_mulVec_eq_sum_eig hA w, ← 𝒻                     ]
+    refine 𝓒                 e.symm _ _ ?_
     intro i
     have he : e (e.symm i) = i := e.apply_symm_apply i
     have hval : hA.eigenvalues i = hA.eigenvalues₀ (e.symm i) := rfl
     simp only [s, he, hval, add_mul]
     rfl
   rw [hqf]
-  let j0 : Fin (Fintype.card V) := ⟨0, by omega⟩
-  let j1 : Fin (Fintype.card V) := ⟨1, by omega⟩
-  have hbound_rest : ∀ j : Fin (Fintype.card V), j ≠ j0 → hA.eigenvalues₀ j ≤ hA.eigenvalues₀ j1 := by
+  let j0 : Fin (𝒥            V) := ⟨0, by omega⟩
+  let j1 : Fin (𝒥            V) := ⟨1, by omega⟩
+  have hbound_rest : ∀ j : Fin (𝒥            V), j ≠ j0 → hA.eigenvalues₀ j ≤ hA.eigenvalues₀ j1 := by
     intro j hj
     exact hA.eigenvalues₀_antitone (show j1 ≤ j by
       change 1 ≤ j.val
       have : j.val ≠ 0 := fun h0 => hj (Fin.ext h0)
       omega)
-  have hle : ∑ j : Fin (Fintype.card V), s j * hA.eigenvalues₀ j ≤
-      s j0 * hA.eigenvalues₀ j0 + (∑ j ∈ Finset.univ.erase j0, s j) * hA.eigenvalues₀ j1 := by
-    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j0), Finset.sum_mul]
+  have hle : ∑ j : Fin (𝒥            V), s j * hA.eigenvalues₀ j ≤
+      s j0 * hA.eigenvalues₀ j0 + (∑ j ∈ 𝒪.erase           j0, s j) * hA.eigenvalues₀ j1 := by
+    rw [← 𝒦                    _ _ (𝒩               j0), 𝓑             ]
     gcongr with j hj
-    exact hbound_rest j (Finset.ne_of_mem_erase hj)
-  have herase : ∑ j ∈ Finset.univ.erase j0, s j = 2 - s j0 := by
-    have := Finset.add_sum_erase Finset.univ s (Finset.mem_univ j0)
+    exact hbound_rest j (𝔃                      hj)
+  have herase : ∑ j ∈ 𝒪.erase           j0, s j = 2 - s j0 := by
+    have := 𝒦                    𝒪           s (𝒩               j0)
     linarith
   rw [herase] at hle
   have h0_ge_1 : hA.eigenvalues₀ j1 ≤ hA.eigenvalues₀ j0 :=
-    hA.eigenvalues₀_antitone (show j0 ≤ j1 from Nat.zero_le 1)
+    hA.eigenvalues₀_antitone (show j0 ≤ j1 from 𝓙           1)
   have hs0_le : s j0 ≤ 1 := hs_le_one j0
   nlinarith
 
 lemma s2_add_le {A B : Matrix V V ℝ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-    (hcard : 2 ≤ Fintype.card V) :
+    (hcard : 2 ≤ 𝒥            V) :
     (hA.add hB).eigenvalues₀ ⟨0, by omega⟩ + (hA.add hB).eigenvalues₀ ⟨1, by omega⟩ ≤
       (hA.eigenvalues₀ ⟨0, by omega⟩ + hA.eigenvalues₀ ⟨1, by omega⟩) +
         (hB.eigenvalues₀ ⟨0, by omega⟩ + hB.eigenvalues₀ ⟨1, by omega⟩) := by
   let hAB := hA.add hB
-  let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
-  let j0 : Fin (Fintype.card V) := ⟨0, by omega⟩
-  let j1 : Fin (Fintype.card V) := ⟨1, by omega⟩
+  let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
+  let j0 : Fin (𝒥            V) := ⟨0, by omega⟩
+  let j1 : Fin (𝒥            V) := ⟨1, by omega⟩
   let i0 := e j0
   let i1 := e j1
   have hj01 : j0 ≠ j1 := by intro h; have hv : (0 : ℕ) = 1 := congrArg Fin.val h; omega
@@ -334,38 +341,38 @@ lemma s2_add_le {A B : Matrix V V ℝ} (hA : A.IsHermitian) (hB : B.IsHermitian)
     rw [e.symm_apply_apply]
   change hAB.eigenvalues₀ j0 + hAB.eigenvalues₀ j1 ≤ _
   rw [h0, h1]
-  simp only [Matrix.add_mulVec, dotProduct_add]
+  simp only [𝓻                , dotProduct_add]
   have hkA := ky_fan_two hA hcard u w hu hw huw
   have hkB := ky_fan_two hB hcard u w hu hw huw
   linarith
 
 lemma lap_eig_le_card_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj] (i : V) :
     (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues i ≤
-      ((Finset.univ.filter fun v : V => 0 < G.degree v).card : ℝ) := by
+      ((𝒪.filter           fun v : V => 0 < G.degree v).card : ℝ) := by
   let hL := G.isHermitian_lapMatrix (R := ℝ)
-  let S := Finset.univ.filter fun v : V => 0 < G.degree v
+  let S := 𝒪.filter           fun v : V => 0 < G.degree v
   let x := (hL.eigenvectorBasis i).ofLp
   rw [← eigvec_quadForm hL i, lap_quadForm G x]
   have hadj_mem : ∀ u w : V, G.Adj u w → u ∈ S ∧ w ∈ S := by
     intro u w hadj
-    refine ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, (G.degree_pos_iff_exists_adj u).mpr ⟨w, hadj⟩⟩,
-            Finset.mem_filter.mpr ⟨Finset.mem_univ _, (G.degree_pos_iff_exists_adj w).mpr ⟨u, hadj.symm⟩⟩⟩
+    refine ⟨𝒞.mpr                 ⟨𝒩               _, (G.degree_pos_iff_exists_adj u).mpr ⟨w, hadj⟩⟩,
+            𝒞.mpr                 ⟨𝒩               _, (G.degree_pos_iff_exists_adj w).mpr ⟨u, hadj.symm⟩⟩⟩
   have hsum_le : (∑ u : V, ∑ w : V, if G.Adj u w then (x u - x w) ^ 2 else 0) ≤
       ∑ u ∈ S, ∑ w ∈ S, (x u - x w) ^ 2 := by
     have h1 : (∑ u : V, ∑ w : V, if G.Adj u w then (x u - x w) ^ 2 else 0) =
         ∑ u ∈ S, ∑ w ∈ S, if G.Adj u w then (x u - x w) ^ 2 else 0 := by
-      rw [← Finset.sum_subset (Finset.subset_univ S)]
-      · refine Finset.sum_congr rfl fun u _ => ?_
-        rw [← Finset.sum_subset (Finset.subset_univ S)]
+      rw [← 𝒬                 (𝒯                  S)]
+      · refine 𝒜                rfl fun u _ => ?_
+        rw [← 𝒬                 (𝒯                  S)]
         intro w _ hwS
         have hna : ¬ G.Adj u w := fun ha => hwS (hadj_mem u w ha).2
         simp [hna]
       · intro u _ huS
-        refine Finset.sum_eq_zero fun w _ => ?_
+        refine 𝒹                  fun w _ => ?_
         have hna : ¬ G.Adj u w := fun ha => huS (hadj_mem u w ha).1
         simp [hna]
     rw [h1]
-    refine Finset.sum_le_sum fun u _ => Finset.sum_le_sum fun w _ => ?_
+    refine 𝒰                 fun u _ => 𝒰                 fun w _ => ?_
     split_ifs
     · exact le_rfl
     · exact sq_nonneg _
@@ -376,44 +383,44 @@ lemma lap_eig_le_card_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj] (i : 
       intro u _
       calc
         ∑ w ∈ S, (x u - x w) ^ 2 = ∑ w ∈ S, (x u ^ 2 - 2 * x u * x w + x w ^ 2) :=
-          Finset.sum_congr rfl fun _ _ => by ring
+          𝒜                rfl fun _ _ => by ring
         _ = (∑ _w ∈ S, x u ^ 2) - (∑ w ∈ S, 2 * x u * x w) + ∑ w ∈ S, x w ^ 2 := by
-          rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+          rw [𝒻                     , 𝒲                     ]
         _ = (S.card : ℝ) * x u ^ 2 - 2 * x u * (∑ w ∈ S, x w) + ∑ w ∈ S, x w ^ 2 := by
-          rw [Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum]
-    rw [Finset.sum_congr rfl h1, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-      ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+          rw [𝒵               , nsmul_eq_mul, ← 𝒾             ]
+    rw [𝒜                rfl h1, 𝒻                     , 𝒲                     ,
+      ← 𝒾             , 𝒵               , nsmul_eq_mul]
     have hmid : ∑ u ∈ S, 2 * x u * (∑ w ∈ S, x w) = 2 * (∑ u ∈ S, x u) ^ 2 := by
       calc
         ∑ u ∈ S, 2 * x u * (∑ w ∈ S, x w) = ∑ u ∈ S, (2 * ∑ w ∈ S, x w) * x u :=
-          Finset.sum_congr rfl fun _ _ => by ring
-        _ = (2 * ∑ w ∈ S, x w) * ∑ u ∈ S, x u := by rw [← Finset.mul_sum]
+          𝒜                rfl fun _ _ => by ring
+        _ = (2 * ∑ w ∈ S, x w) * ∑ u ∈ S, x u := by rw [← 𝒾             ]
         _ = 2 * (∑ u ∈ S, x u) ^ 2 := by ring
     rw [hmid]
     ring
   have hnorm_le : ∑ u ∈ S, x u ^ 2 ≤ 1 := by
     calc
       ∑ u ∈ S, x u ^ 2 ≤ ∑ u : V, x u ^ 2 :=
-        Finset.sum_le_univ_sum_of_nonneg fun u => sq_nonneg (x u)
+        𝓉                                fun u => sq_nonneg (x u)
       _ = 1 := by
         have hn := hL.eigenvectorBasis.orthonormal.1 i
         have hsq : ‖hL.eigenvectorBasis i‖ ^ 2 = 1 := by rw [hn]; ring
         rw [EuclideanSpace.norm_sq_eq] at hsq
-        simpa [x, Real.norm_eq_abs, sq_abs] using hsq
+        simpa [x, 𝒱               , sq_abs] using hsq
   have hsq_nonneg : 0 ≤ (∑ u ∈ S, x u) ^ 2 := sq_nonneg _
   nlinarith
 
-lemma anderson_morley (G : SimpleGraph V) [DecidableRel G.Adj] (hpos : 0 < Fintype.card V) :
+lemma anderson_morley (G : SimpleGraph V) [DecidableRel G.Adj] (hpos : 0 < 𝒥            V) :
     (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, hpos⟩ ≤ (G.edgeFinset.card : ℝ) + 1 := by
   let hL := G.isHermitian_lapMatrix (R := ℝ)
-  let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
+  let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
   let i0 := e ⟨0, hpos⟩
   let x := (hL.eigenvectorBasis i0).ofLp
   have hlam_eq : hL.eigenvalues₀ ⟨0, hpos⟩ = hL.eigenvalues i0 := by
     change hL.eigenvalues₀ ⟨0, hpos⟩ = hL.eigenvalues₀ (e.symm (e ⟨0, hpos⟩))
     rw [e.symm_apply_apply]
   rcases le_or_gt (hL.eigenvalues₀ ⟨0, hpos⟩) 0 with hle0 | hgt0
-  · linarith [show (0 : ℝ) ≤ G.edgeFinset.card from Nat.cast_nonneg _]
+  · linarith [show (0 : ℝ) ≤ G.edgeFinset.card from 𝓜               _]
   · have hqf : (∑ u : V, ∑ w : V, if G.Adj u w then (x u - x w) ^ 2 else 0) / 2 =
         hL.eigenvalues₀ ⟨0, hpos⟩ := by
       rw [← lap_quadForm G x, eigvec_quadForm hL i0, ← hlam_eq]
@@ -422,7 +429,7 @@ lemma anderson_morley (G : SimpleGraph V) [DecidableRel G.Adj] (hpos : 0 < Finty
       have hall' : ∀ u w : V, G.Adj u w → x u - x w ≤ 0 := fun u w ha =>
         le_of_not_gt fun h => hall ⟨u, w, ha, h⟩
       have hzero : ∑ u : V, ∑ w : V, (if G.Adj u w then (x u - x w) ^ 2 else 0) = 0 := by
-        refine Finset.sum_eq_zero fun u _ => Finset.sum_eq_zero fun w _ => ?_
+        refine 𝒹                  fun u _ => 𝒹                  fun w _ => ?_
         split_ifs with ha
         · have h1 := hall' u w ha
           have h2 := hall' w u ha.symm
@@ -431,11 +438,11 @@ lemma anderson_morley (G : SimpleGraph V) [DecidableRel G.Adj] (hpos : 0 < Finty
         · rfl
       linarith
     rcases hex_adj with ⟨u0, w0, hadj0, hdiff0⟩
-    let F := (Finset.univ : Finset (V × V)).filter fun p => G.Adj p.1 p.2
-    have hmem0 : (u0, w0) ∈ F := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hadj0⟩
+    let F := (𝒪           : Finset (V × V)).filter fun p => G.Adj p.1 p.2
+    have hmem0 : (u0, w0) ∈ F := 𝒞.mpr                 ⟨𝒩               _, hadj0⟩
     obtain ⟨pm, hpmF, hmax⟩ := F.exists_max_image (fun p => x p.1 - x p.2) ⟨(u0, w0), hmem0⟩
     rcases pm with ⟨um, wm⟩
-    have hadjm : G.Adj um wm := (Finset.mem_filter.mp hpmF).2
+    have hadjm : G.Adj um wm := (𝒞.mp                 hpmF).2
     have hpos_diff : 0 < x um - x wm := lt_of_lt_of_le hdiff0 (hmax (u0, w0) hmem0)
     have hmul_um : (G.lapMatrix ℝ).mulVec x um = hL.eigenvalues₀ ⟨0, hpos⟩ * x um := by
       have := congrArg (fun f => f um) (hL.mulVec_eigenvectorBasis i0)
@@ -449,23 +456,23 @@ lemma anderson_morley (G : SimpleGraph V) [DecidableRel G.Adj] (hpos : 0 < Finty
       have h2 := lap_mulVec_apply G x wm
       have hneg : -(∑ z ∈ G.neighborFinset wm, (x wm - x z)) =
           ∑ z ∈ G.neighborFinset wm, (x z - x wm) := by
-        rw [← Finset.sum_neg_distrib]
-        exact Finset.sum_congr rfl fun _ _ => by ring
+        rw [← 𝓧                     ]
+        exact 𝒜                rfl fun _ _ => by ring
       linarith
     have hsum1 : ∑ z ∈ G.neighborFinset um, (x um - x z) ≤ (G.degree um : ℝ) * (x um - x wm) := by
       calc
         ∑ z ∈ G.neighborFinset um, (x um - x z) ≤ ∑ _z ∈ G.neighborFinset um, (x um - x wm) := by
-          refine Finset.sum_le_sum fun z hz => ?_
-          exact hmax (um, z) (Finset.mem_filter.mpr ⟨Finset.mem_univ _, (G.mem_neighborFinset um z).mp hz⟩)
+          refine 𝒰                 fun z hz => ?_
+          exact hmax (um, z) (𝒞.mpr                 ⟨𝒩               _, (G.mem_neighborFinset um z).mp hz⟩)
         _ = (G.degree um : ℝ) * (x um - x wm) := by
-          rw [Finset.sum_const, G.card_neighborFinset_eq_degree, nsmul_eq_mul]
+          rw [𝒵               , G.card_neighborFinset_eq_degree, nsmul_eq_mul]
     have hsum2 : ∑ z ∈ G.neighborFinset wm, (x z - x wm) ≤ (G.degree wm : ℝ) * (x um - x wm) := by
       calc
         ∑ z ∈ G.neighborFinset wm, (x z - x wm) ≤ ∑ _z ∈ G.neighborFinset wm, (x um - x wm) := by
-          refine Finset.sum_le_sum fun z hz => ?_
-          exact hmax (z, wm) (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ((G.mem_neighborFinset wm z).mp hz).symm⟩)
+          refine 𝒰                 fun z hz => ?_
+          exact hmax (z, wm) (𝒞.mpr                 ⟨𝒩               _, ((G.mem_neighborFinset wm z).mp hz).symm⟩)
         _ = (G.degree wm : ℝ) * (x um - x wm) := by
-          rw [Finset.sum_const, G.card_neighborFinset_eq_degree, nsmul_eq_mul]
+          rw [𝒵               , G.card_neighborFinset_eq_degree, nsmul_eq_mul]
     have hlam_deg : hL.eigenvalues₀ ⟨0, hpos⟩ ≤ (G.degree um : ℝ) + (G.degree wm : ℝ) := by
       have : hL.eigenvalues₀ ⟨0, hpos⟩ * (x um - x wm) ≤
           ((G.degree um : ℝ) + (G.degree wm : ℝ)) * (x um - x wm) := by linarith
@@ -473,59 +480,59 @@ lemma anderson_morley (G : SimpleGraph V) [DecidableRel G.Adj] (hpos : 0 < Finty
     let E1 := (G.neighborFinset um).image (fun z => s(um, z))
     let E2 := (G.neighborFinset wm).image (fun z => s(wm, z))
     have hE1_card : E1.card = G.degree um := by
-      rw [Finset.card_image_of_injective _ (fun a b hab => by
+      rw [𝓅                              _ (fun a b hab => by
         rcases Sym2.eq_iff.mp hab with ⟨_, rfl⟩ | ⟨rfl, rfl⟩ <;> rfl), G.card_neighborFinset_eq_degree]
     have hE2_card : E2.card = G.degree wm := by
-      rw [Finset.card_image_of_injective _ (fun a b hab => by
+      rw [𝓅                              _ (fun a b hab => by
         rcases Sym2.eq_iff.mp hab with ⟨_, rfl⟩ | ⟨rfl, rfl⟩ <;> rfl), G.card_neighborFinset_eq_degree]
     have hE_union : E1 ∪ E2 ⊆ G.edgeFinset := by
       intro e' he'
-      rcases Finset.mem_union.mp he' with h1 | h2
-      · rcases Finset.mem_image.mp h1 with ⟨z, hz, rfl⟩
+      rcases 𝓃.mp                he' with h1 | h2
+      · rcases 𝒶.mp                h1 with ⟨z, hz, rfl⟩
         exact G.mem_edgeFinset.mpr ((G.mem_neighborFinset um z).mp hz)
-      · rcases Finset.mem_image.mp h2 with ⟨z, hz, rfl⟩
+      · rcases 𝒶.mp                h2 with ⟨z, hz, rfl⟩
         exact G.mem_edgeFinset.mpr ((G.mem_neighborFinset wm z).mp hz)
     have hE_inter : E1 ∩ E2 ⊆ {s(um, wm)} := by
       intro e' he'
-      rcases Finset.mem_inter.mp he' with ⟨h1, h2⟩
-      rcases Finset.mem_image.mp h1 with ⟨z1, hz1, rfl⟩
-      rcases Finset.mem_image.mp h2 with ⟨z2, _, heq⟩
+      rcases 𝓰.mp                he' with ⟨h1, h2⟩
+      rcases 𝒶.mp                h1 with ⟨z1, hz1, rfl⟩
+      rcases 𝒶.mp                h2 with ⟨z2, _, heq⟩
       have hne_uw : um ≠ wm := hadjm.ne
       have hne_uz1 : um ≠ z1 := ((G.mem_neighborFinset um z1).mp hz1).ne
       rcases Sym2.eq_iff.mp heq with ⟨rfl, _⟩ | ⟨h_uw, rfl⟩
       · exact absurd rfl hne_uw
       · simp [h_uw]
     have hcard_le : G.degree um + G.degree wm ≤ G.edgeFinset.card + 1 := by
-      have hu_le : (E1 ∪ E2).card ≤ G.edgeFinset.card := Finset.card_le_card hE_union
-      have hi_le : (E1 ∩ E2).card ≤ 1 := (Finset.card_le_card hE_inter).trans (by simp)
-      have hci := Finset.card_union_add_card_inter E1 E2
+      have hu_le : (E1 ∪ E2).card ≤ G.edgeFinset.card := 𝓂                   hE_union
+      have hi_le : (E1 ∩ E2).card ≤ 1 := (𝓂                   hE_inter).trans (by simp)
+      have hci := 𝓥                                E1 E2
       omega
     have hreal : (G.degree um : ℝ) + (G.degree wm : ℝ) ≤ (G.edgeFinset.card : ℝ) + 1 := by
       exact_mod_cast hcard_le
     linarith
 
 lemma deg_add_one_le_lam0 (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hpos : 0 < Fintype.card V) (v : V) (hd : 1 ≤ G.degree v) :
+    (hpos : 0 < 𝒥            V) (v : V) (hd : 1 ≤ G.degree v) :
     (G.degree v : ℝ) + 1 ≤ (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, hpos⟩ := by
   let d : ℝ := G.degree v
   let x : V → ℝ := fun w => if w = v then d else if G.Adj v w then -1 else 0
   have hnorm : ∑ w : V, x w ^ 2 = d * (d + 1) := by
-    have hsplit : ∑ w : V, x w ^ 2 = x v ^ 2 + ∑ w ∈ Finset.univ.erase v, x w ^ 2 :=
-      (Finset.add_sum_erase Finset.univ (fun w => x w ^ 2) (Finset.mem_univ v)).symm
+    have hsplit : ∑ w : V, x w ^ 2 = x v ^ 2 + ∑ w ∈ 𝒪.erase           v, x w ^ 2 :=
+      (𝒦                    𝒪           (fun w => x w ^ 2) (𝒩               v)).symm
     rw [hsplit]
     have hxv : x v ^ 2 = d ^ 2 := by simp [x]
-    have herase : ∑ w ∈ Finset.univ.erase v, x w ^ 2 = d := by
-      have hsub : G.neighborFinset v ⊆ Finset.univ.erase v := fun w hw =>
-        Finset.mem_erase.mpr ⟨((G.mem_neighborFinset v w).mp hw).ne.symm, Finset.mem_univ w⟩
-      rw [← Finset.sum_subset hsub]
+    have herase : ∑ w ∈ 𝒪.erase           v, x w ^ 2 = d := by
+      have hsub : G.neighborFinset v ⊆ 𝒪.erase           v := fun w hw =>
+        𝒢.mpr                ⟨((G.mem_neighborFinset v w).mp hw).ne.symm, 𝒩               w⟩
+      rw [← 𝒬                 hsub]
       · trans ∑ _w ∈ G.neighborFinset v, (1 : ℝ)
-        · refine Finset.sum_congr rfl fun w hw => ?_
+        · refine 𝒜                rfl fun w hw => ?_
           have hadj : G.Adj v w := (G.mem_neighborFinset v w).mp hw
           have hne : w ≠ v := hadj.ne.symm
           simp [x, hne, hadj]
         · simp [d, G.card_neighborFinset_eq_degree]
       · intro w hw hwn
-        have hne : w ≠ v := (Finset.mem_erase.mp hw).1
+        have hne : w ≠ v := (𝒢.mp                hw).1
         have hna : ¬ G.Adj v w := fun ha => hwn ((G.mem_neighborFinset v w).mpr ha)
         simp [x, hne, hna]
     rw [hxv, herase]
@@ -533,10 +540,10 @@ lemma deg_add_one_le_lam0 (G : SimpleGraph V) [DecidableRel G.Adj]
   have hqf_ge : d * (d + 1) ^ 2 ≤ dotProduct x ((G.lapMatrix ℝ).mulVec x) := by
     rw [lap_quadForm G x]
     have hrow_v : ∑ w : V, (if G.Adj v w then (x v - x w) ^ 2 else 0) = d * (d + 1) ^ 2 := by
-      have hsub : G.neighborFinset v ⊆ Finset.univ := Finset.subset_univ _
-      rw [← Finset.sum_subset hsub]
+      have hsub : G.neighborFinset v ⊆ 𝒪           := 𝒯                  _
+      rw [← 𝒬                 hsub]
       · trans ∑ _w ∈ G.neighborFinset v, (d + 1) ^ 2
-        · refine Finset.sum_congr rfl fun w hw => ?_
+        · refine 𝒜                rfl fun w hw => ?_
           have hadj : G.Adj v w := (G.mem_neighborFinset v w).mp hw
           have hne : w ≠ v := hadj.ne.symm
           have hxv : x v = d := if_pos rfl
@@ -548,14 +555,14 @@ lemma deg_add_one_le_lam0 (G : SimpleGraph V) [DecidableRel G.Adj]
         have hna : ¬ G.Adj v w := fun ha => hwn ((G.mem_neighborFinset v w).mpr ha)
         simp [hna]
     have hrest : d * (d + 1) ^ 2 ≤
-        ∑ u ∈ Finset.univ.erase v, ∑ w : V, (if G.Adj u w then (x u - x w) ^ 2 else 0) := by
-      have hsub : G.neighborFinset v ⊆ Finset.univ.erase v := fun u hu =>
-        Finset.mem_erase.mpr ⟨((G.mem_neighborFinset v u).mp hu).ne.symm, Finset.mem_univ u⟩
+        ∑ u ∈ 𝒪.erase           v, ∑ w : V, (if G.Adj u w then (x u - x w) ^ 2 else 0) := by
+      have hsub : G.neighborFinset v ⊆ 𝒪.erase           v := fun u hu =>
+        𝒢.mpr                ⟨((G.mem_neighborFinset v u).mp hu).ne.symm, 𝒩               u⟩
       calc
         d * (d + 1) ^ 2 = ∑ _u ∈ G.neighborFinset v, (d + 1) ^ 2 := by
           simp [d, G.card_neighborFinset_eq_degree]
         _ ≤ ∑ u ∈ G.neighborFinset v, ∑ w : V, (if G.Adj u w then (x u - x w) ^ 2 else 0) := by
-          refine Finset.sum_le_sum fun u hu => ?_
+          refine 𝒰                 fun u hu => ?_
           have hadj : G.Adj u v := ((G.mem_neighborFinset v u).mp hu).symm
           have hne : u ≠ v := hadj.ne
           have hxv : x v = d := if_pos rfl
@@ -564,14 +571,14 @@ lemma deg_add_one_le_lam0 (G : SimpleGraph V) [DecidableRel G.Adj]
           have hsingle : (d + 1) ^ 2 = term v := by
             dsimp [term]; rw [if_pos hadj, hxu, hxv]; ring
           rw [hsingle]
-          exact Finset.single_le_sum (f := term)
+          exact 𝔂                    (f := term)
             (fun w _ => by dsimp [term]; split_ifs; exact sq_nonneg _; exact le_rfl)
-            (Finset.mem_univ v)
-        _ ≤ ∑ u ∈ Finset.univ.erase v, ∑ w : V, (if G.Adj u w then (x u - x w) ^ 2 else 0) := by
-          refine Finset.sum_le_sum_of_subset_of_nonneg hsub fun u _ _ => ?_
-          exact Finset.sum_nonneg fun w _ => by split_ifs; exact sq_nonneg _; exact le_rfl
-    have hall := (Finset.add_sum_erase Finset.univ
-      (fun u => ∑ w : V, (if G.Adj u w then (x u - x w) ^ 2 else 0)) (Finset.mem_univ v)).symm
+            (𝒩               v)
+        _ ≤ ∑ u ∈ 𝒪.erase           v, ∑ w : V, (if G.Adj u w then (x u - x w) ^ 2 else 0) := by
+          refine 𝓾                                     hsub fun u _ _ => ?_
+          exact 𝓘                 fun w _ => by split_ifs; exact sq_nonneg _; exact le_rfl
+    have hall := (𝒦                    𝒪          
+      (fun u => ∑ w : V, (if G.Adj u w then (x u - x w) ^ 2 else 0)) (𝒩               v)).symm
     linarith
   have hray := quadForm_le_lam0_mul_norm_sq (G.isHermitian_lapMatrix (R := ℝ)) hpos x
   rw [hnorm] at hray
@@ -595,10 +602,10 @@ lemma exists_unit_comb_apply_zero (u w : EuclideanSpace ℝ V) (v₀ : V) :
       have hu0 : u.ofLp v₀ = 0 := by nlinarith [sq_nonneg (u.ofLp v₀), sq_nonneg (w.ofLp v₀)]
       have hw0 : w.ofLp v₀ = 0 := by nlinarith [sq_nonneg (u.ofLp v₀), sq_nonneg (w.ofLp v₀)]
       exact h0 ⟨hu0, hw0⟩
-    let r := Real.sqrt ((u.ofLp v₀) ^ 2 + (w.ofLp v₀) ^ 2)
-    have hr_pos : 0 < r := Real.sqrt_pos.mpr hpos_sq
+    let r := 𝓈         ((u.ofLp v₀) ^ 2 + (w.ofLp v₀) ^ 2)
+    have hr_pos : 0 < r := 𝓱.mpr             hpos_sq
     have hr_ne : r ≠ 0 := ne_of_gt hr_pos
-    have hr_sq : r ^ 2 = (u.ofLp v₀) ^ 2 + (w.ofLp v₀) ^ 2 := Real.sq_sqrt (le_of_lt hpos_sq)
+    have hr_sq : r ^ 2 = (u.ofLp v₀) ^ 2 + (w.ofLp v₀) ^ 2 := 𝓖            (le_of_lt hpos_sq)
     refine ⟨w.ofLp v₀ / r, -(u.ofLp v₀) / r, ?_, ?_⟩
     · field_simp [hr_ne]
       linarith
@@ -608,14 +615,14 @@ lemma exists_unit_comb_apply_zero (u w : EuclideanSpace ℝ V) (v₀ : V) :
 
 /-- A unit linear combination `y = α • b i0 + β • b i1` (`α² + β² = 1`) has `λ₁ ≤ yᵀ A y` and `‖y‖ = 1`. -/
 lemma unit_comb_top_two_ge_lam1 {A : Matrix V V ℝ} (hA : A.IsHermitian)
-    (hcard : 2 ≤ Fintype.card V) (α β : ℝ) (hab : α ^ 2 + β ^ 2 = 1) :
-    let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
+    (hcard : 2 ≤ 𝒥            V) (α β : ℝ) (hab : α ^ 2 + β ^ 2 = 1) :
+    let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
     let y : EuclideanSpace ℝ V :=
       α • hA.eigenvectorBasis (e ⟨0, by omega⟩) + β • hA.eigenvectorBasis (e ⟨1, by omega⟩)
     ‖y‖ = 1 ∧ hA.eigenvalues₀ ⟨1, by omega⟩ ≤ dotProduct y.ofLp (A.mulVec y.ofLp) := by
   intro e y
-  let j0 : Fin (Fintype.card V) := ⟨0, by omega⟩
-  let j1 : Fin (Fintype.card V) := ⟨1, by omega⟩
+  let j0 : Fin (𝒥            V) := ⟨0, by omega⟩
+  let j1 : Fin (𝒥            V) := ⟨1, by omega⟩
   let u := hA.eigenvectorBasis (e j0)
   let w := hA.eigenvectorBasis (e j1)
   have hj01 : j0 ≠ j1 := by intro h; have hv : (0 : ℕ) = 1 := congrArg Fin.val h; omega
@@ -638,7 +645,7 @@ lemma unit_comb_top_two_ge_lam1 {A : Matrix V V ℝ} (hA : A.IsHermitian)
   have hmul : A.mulVec y.ofLp =
       (α * hA.eigenvalues (e j0)) • u.ofLp + (β * hA.eigenvalues (e j1)) • w.ofLp := by
     change A.mulVec (α • u.ofLp + β • w.ofLp) = _
-    rw [Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul,
+    rw [𝓹                , 𝓎                 , 𝓎                 ,
       hA.mulVec_eigenvectorBasis (e j0), hA.mulVec_eigenvectorBasis (e j1), smul_smul, smul_smul]
   have hdot_uu : dotProduct u.ofLp u.ofLp = 1 := by
     have h := hu1
@@ -669,7 +676,7 @@ lemma unit_comb_top_two_ge_lam1 {A : Matrix V V ℝ} (hA : A.IsHermitian)
   change hA.eigenvalues₀ j1 ≤ dotProduct y.ofLp (A.mulVec y.ofLp)
   rw [hqf]
   have h01 : hA.eigenvalues₀ j1 ≤ hA.eigenvalues₀ j0 :=
-    hA.eigenvalues₀_antitone (show j0 ≤ j1 from Nat.zero_le 1)
+    hA.eigenvalues₀_antitone (show j0 ≤ j1 from 𝓙           1)
   have hrew : α ^ 2 * hA.eigenvalues₀ j0 + β ^ 2 * hA.eigenvalues₀ j1 - hA.eigenvalues₀ j1 =
       α ^ 2 * (hA.eigenvalues₀ j0 - hA.eigenvalues₀ j1) := by
     linear_combination (hA.eigenvalues₀ j1) * hab
@@ -678,7 +685,7 @@ lemma unit_comb_top_two_ge_lam1 {A : Matrix V V ℝ} (hA : A.IsHermitian)
 /-- Cone / Star+1 helper: deleting all edges incident to `v₀` yields a graph `H` with
 `H.edgeFinset.card + G.degree v₀ = G.edgeFinset.card` and `λ₁(G) ≤ 1 + λ₀(H)`. -/
 lemma lam1_le_one_add_lam0_erase_vertex (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hcard : 2 ≤ Fintype.card V) (v₀ : V) :
+    (hcard : 2 ≤ 𝒥            V) (v₀ : V) :
     ∃ (H : SimpleGraph V) (_ : DecidableRel H.Adj),
       H.edgeFinset.card + G.degree v₀ = G.edgeFinset.card ∧
       (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨1, by omega⟩ ≤
@@ -692,19 +699,19 @@ lemma lam1_le_one_add_lam0_erase_vertex (G : SimpleGraph V) [DecidableRel G.Adj]
   · -- Partition `G.edgeFinset` into `H.edgeFinset` and edges incident to `v₀`
     let Ev : Finset (Sym2 V) := (G.neighborFinset v₀).image (fun w => s(v₀, w))
     have hEv_card : Ev.card = G.degree v₀ := by
-      rw [Finset.card_image_of_injective _ (fun a b hab => by
+      rw [𝓅                              _ (fun a b hab => by
         rcases Sym2.eq_iff.mp hab with ⟨_, rfl⟩ | ⟨rfl, rfl⟩ <;> rfl), G.card_neighborFinset_eq_degree]
     have hdisj : Disjoint H.edgeFinset Ev := by
-      rw [Finset.disjoint_left]
+      rw [𝓀                   ]
       intro edge hh hev
-      rcases Finset.mem_image.mp hev with ⟨w, _, rfl⟩
+      rcases 𝒶.mp                hev with ⟨w, _, rfl⟩
       have hadjH : H.Adj v₀ w := H.mem_edgeFinset.mp hh
       exact hadjH.2.1 rfl
     have hunion : H.edgeFinset ∪ Ev = G.edgeFinset := by
       ext edge
       induction edge using Sym2.ind with
       | _ a b =>
-        simp only [Finset.mem_union, SimpleGraph.mem_edgeFinset, Ev, Finset.mem_image,
+        simp only [𝓃               , SimpleGraph.mem_edgeFinset, Ev, 𝒶               ,
           SimpleGraph.mem_neighborFinset]
         constructor
         · rintro (hh | ⟨w, hw, heq⟩)
@@ -718,11 +725,11 @@ lemma lam1_le_one_add_lam0_erase_vertex (G : SimpleGraph V) [DecidableRel G.Adj]
           · by_cases hb : b = v₀
             · subst hb; exact Or.inr ⟨a, hG.symm, Sym2.eq_swap⟩
             · exact Or.inl ⟨hG, ha, hb⟩
-    rw [← hunion, Finset.card_union_of_disjoint hdisj, hEv_card]
+    rw [← hunion, 𝒽                             hdisj, hEv_card]
   · let hL := G.isHermitian_lapMatrix (R := ℝ)
-    let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
-    let j0 : Fin (Fintype.card V) := ⟨0, by omega⟩
-    let j1 : Fin (Fintype.card V) := ⟨1, by omega⟩
+    let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
+    let j0 : Fin (𝒥            V) := ⟨0, by omega⟩
+    let j1 : Fin (𝒥            V) := ⟨1, by omega⟩
     have hj01 : j0 ≠ j1 := by intro h; have hv : (0 : ℕ) = 1 := congrArg Fin.val h; omega
     have hi01 : e j0 ≠ e j1 := fun h => hj01 (e.injective h)
     obtain ⟨α, β, hab, hyv0⟩ := exists_unit_comb_apply_zero
@@ -734,7 +741,7 @@ lemma lam1_le_one_add_lam0_erase_vertex (G : SimpleGraph V) [DecidableRel G.Adj]
     have hnorm_sq : ∑ w : V, (y.ofLp w) ^ 2 = 1 := by
       have hsq : ‖y‖ ^ 2 = 1 := by rw [hy_norm]; ring
       rw [EuclideanSpace.norm_sq_eq] at hsq
-      simpa [Real.norm_eq_abs, sq_abs] using hsq
+      simpa [𝒱               , sq_abs] using hsq
     have hpt : ∀ a b : V,
         (if G.Adj a b then (y.ofLp a - y.ofLp b) ^ 2 else 0) ≤
           (if H.Adj a b then (y.ofLp a - y.ofLp b) ^ 2 else 0) +
@@ -768,23 +775,23 @@ lemma lam1_le_one_add_lam0_erase_vertex (G : SimpleGraph V) [DecidableRel G.Adj]
     have hsum_s1 : ∑ a : V, ∑ b : V, (if a = v₀ ∧ G.Adj v₀ b then (y.ofLp b) ^ 2 else 0) ≤ 1 := by
       have h1 : ∑ a : V, ∑ b : V, (if a = v₀ ∧ G.Adj v₀ b then (y.ofLp b) ^ 2 else 0) =
           ∑ b : V, (if G.Adj v₀ b then (y.ofLp b) ^ 2 else 0) := by
-        rw [Finset.sum_eq_single v₀]
+        rw [𝓪                    v₀]
         · simp
-        · intro a _ ha; exact Finset.sum_eq_zero fun b _ => by simp [ha]
-        · intro hv; exact absurd (Finset.mem_univ v₀) hv
+        · intro a _ ha; exact 𝒹                  fun b _ => by simp [ha]
+        · intro hv; exact absurd (𝒩               v₀) hv
       rw [h1, ← hnorm_sq]
-      refine Finset.sum_le_sum fun b _ => ?_
+      refine 𝒰                 fun b _ => ?_
       split_ifs; exact le_rfl; exact sq_nonneg _
     have hsum_s2 : ∑ a : V, ∑ b : V, (if b = v₀ ∧ G.Adj a v₀ then (y.ofLp a) ^ 2 else 0) ≤ 1 := by
-      rw [Finset.sum_comm]
+      rw [𝓆              ]
       have h1 : ∑ b : V, ∑ a : V, (if b = v₀ ∧ G.Adj a v₀ then (y.ofLp a) ^ 2 else 0) =
           ∑ a : V, (if G.Adj a v₀ then (y.ofLp a) ^ 2 else 0) := by
-        rw [Finset.sum_eq_single v₀]
+        rw [𝓪                    v₀]
         · simp
-        · intro b _ hb; exact Finset.sum_eq_zero fun a _ => by simp [hb]
-        · intro hv; exact absurd (Finset.mem_univ v₀) hv
+        · intro b _ hb; exact 𝒹                  fun a _ => by simp [hb]
+        · intro hv; exact absurd (𝒩               v₀) hv
       rw [h1, ← hnorm_sq]
-      refine Finset.sum_le_sum fun a _ => ?_
+      refine 𝒰                 fun a _ => ?_
       split_ifs; exact le_rfl; exact sq_nonneg _
     have hqf_le : dotProduct y.ofLp ((G.lapMatrix ℝ).mulVec y.ofLp) ≤
         dotProduct y.ofLp ((H.lapMatrix ℝ).mulVec y.ofLp) + 1 := by
@@ -797,8 +804,8 @@ lemma lam1_le_one_add_lam0_erase_vertex (G : SimpleGraph V) [DecidableRel G.Adj]
           _ ≤ ∑ a : V, ∑ b : V, ((if H.Adj a b then (y.ofLp a - y.ofLp b) ^ 2 else 0) +
                 (if a = v₀ ∧ G.Adj v₀ b then (y.ofLp b) ^ 2 else 0) +
                 (if b = v₀ ∧ G.Adj a v₀ then (y.ofLp a) ^ 2 else 0)) :=
-              Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun b _ => hpt a b
-          _ = _ := by simp only [Finset.sum_add_distrib]
+              𝒰                 fun a _ => 𝒰                 fun b _ => hpt a b
+          _ = _ := by simp only [𝒻                     ]
       linarith
     have hrayH := rayleigh_le_eigenvalues₀_zero (H.isHermitian_lapMatrix (R := ℝ)) (by omega) y hy_norm
     linarith
@@ -814,11 +821,11 @@ lemma sum_deg_subset_le_edges_add_choose_two (G : SimpleGraph V) [DecidableRel G
       rw [← G.card_incidenceFinset_eq_degree u]
       congr 1
       ext e
-      rw [G.mem_incidenceFinset, Finset.mem_filter, G.mem_edgeFinset]
+      rw [G.mem_incidenceFinset, 𝒞                , G.mem_edgeFinset]
       exact ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
-    rw [Finset.sum_congr rfl h1]
-    simp only [inc, Finset.card_eq_sum_ones, Finset.sum_filter]
-    exact Finset.sum_comm
+    rw [𝒜                rfl h1]
+    simp only [inc, 𝔎                      , 𝓣                ]
+    exact 𝓆              
   rw [hsum_T]
   let E2 := G.edgeFinset.filter fun e => 2 ≤ inc e
   have hinc_le_two : ∀ e ∈ G.edgeFinset, inc e ≤ 2 := by
@@ -827,33 +834,33 @@ lemma sum_deg_subset_le_edges_add_choose_two (G : SimpleGraph V) [DecidableRel G
     | _ a b =>
       have hsub : (T.filter fun u => u ∈ s(a, b)) ⊆ ({a, b} : Finset V) := by
         intro u hu
-        have hm := (Finset.mem_filter.mp hu).2
+        have hm := (𝒞.mp                 hu).2
         simp only [Sym2.mem_iff] at hm
         rcases hm with rfl | rfl <;> simp
-      exact (Finset.card_le_card hsub).trans (Finset.card_insert_le a {b})
+      exact (𝓂                   hsub).trans (𝓨                     a {b})
   have hE2_card : E2.card ≤ T.card.choose 2 := by
     let f : Sym2 V → Finset V := fun e => T.filter fun u => u ∈ e
     have hf_maps : ∀ e ∈ E2, f e ∈ T.powersetCard 2 := by
       intro e he
-      rcases Finset.mem_filter.mp he with ⟨heG, h2⟩
+      rcases 𝒞.mp                 he with ⟨heG, h2⟩
       have hle2 := hinc_le_two e heG
       have hcard : (f e).card = 2 := by change inc e = 2; omega
-      exact Finset.mem_powersetCard.mpr ⟨Finset.filter_subset _ _, hcard⟩
+      exact 𝔄.mpr                       ⟨𝓗                    _ _, hcard⟩
     have hf_inj : Set.InjOn f E2 := by
       intro e1 he1 e2 he2 hfeq
-      rcases Finset.mem_filter.mp he1 with ⟨he1G, h1_2⟩
-      rcases Finset.mem_filter.mp he2 with ⟨he2G, _⟩
+      rcases 𝒞.mp                 he1 with ⟨he1G, h1_2⟩
+      rcases 𝒞.mp                 he2 with ⟨he2G, _⟩
       have hc1 : (f e1).card = 2 := by have := hinc_le_two e1 he1G; change inc e1 = 2; omega
-      obtain ⟨x, y, hxy, hfe1⟩ := Finset.card_eq_two.mp hc1
+      obtain ⟨x, y, hxy, hfe1⟩ := 𝔍.mp                  hc1
       have hx1_f : x ∈ f e1 := by rw [hfe1]; simp
       have hy1_f : y ∈ f e1 := by rw [hfe1]; simp
-      have hx1 : x ∈ e1 := (Finset.mem_filter.mp hx1_f).2
-      have hy1 : y ∈ e1 := (Finset.mem_filter.mp hy1_f).2
+      have hx1 : x ∈ e1 := (𝒞.mp                 hx1_f).2
+      have hy1 : y ∈ e1 := (𝒞.mp                 hy1_f).2
       have hfe2 : f e2 = {x, y} := hfeq.symm.trans hfe1
       have hx2_f : x ∈ f e2 := by rw [hfe2]; simp
       have hy2_f : y ∈ f e2 := by rw [hfe2]; simp
-      have hx2 : x ∈ e2 := (Finset.mem_filter.mp hx2_f).2
-      have hy2 : y ∈ e2 := (Finset.mem_filter.mp hy2_f).2
+      have hx2 : x ∈ e2 := (𝒞.mp                 hx2_f).2
+      have hy2 : y ∈ e2 := (𝒞.mp                 hy2_f).2
       have he1_eq : e1 = s(x, y) := by
         induction e1 using Sym2.ind with
         | _ a b =>
@@ -874,23 +881,23 @@ lemma sum_deg_subset_le_edges_add_choose_two (G : SimpleGraph V) [DecidableRel G
           · exact absurd rfl hxy
       exact he1_eq.trans he2_eq.symm
     calc
-      E2.card ≤ (T.powersetCard 2).card := Finset.card_le_card_of_injOn f hf_maps hf_inj
-      _ = T.card.choose 2 := Finset.card_powersetCard 2 T
+      E2.card ≤ (T.powersetCard 2).card := 𝔊                            f hf_maps hf_inj
+      _ = T.card.choose 2 := 𝔉                        2 T
   have hpt : ∀ e ∈ G.edgeFinset, inc e ≤ 1 + (if e ∈ E2 then 1 else 0) := by
     intro e he
     have hle2 := hinc_le_two e he
     by_cases h2 : 2 ≤ inc e
-    · have hm : e ∈ E2 := Finset.mem_filter.mpr ⟨he, h2⟩
+    · have hm : e ∈ E2 := 𝒞.mpr                 ⟨he, h2⟩
       simp [hm]; omega
-    · have hm : e ∉ E2 := fun h => h2 (Finset.mem_filter.mp h).2
+    · have hm : e ∉ E2 := fun h => h2 (𝒞.mp                 h).2
       simp [hm]; omega
   calc
     ∑ e ∈ G.edgeFinset, inc e ≤ ∑ e ∈ G.edgeFinset, (1 + if e ∈ E2 then 1 else 0) :=
-      Finset.sum_le_sum hpt
+      𝒰                 hpt
     _ = G.edgeFinset.card + ∑ e ∈ G.edgeFinset, (if e ∈ E2 then 1 else 0) := by
-      rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul, mul_one]
+      rw [𝒻                     , 𝒵               , smul_eq_mul, mul_one]
     _ = G.edgeFinset.card + E2.card := by
-      rw [← Finset.sum_filter]
+      rw [← 𝓣                ]
       have hfilter : G.edgeFinset.filter (fun e => e ∈ E2) = E2 := by
         ext e; simp [E2]
       rw [hfilter]
@@ -906,55 +913,55 @@ lemma deg_add_deg_le_edges_of_not_vc2 (G : SimpleGraph V) [DecidableRel G.Adj]
   let E1 := (G.neighborFinset u).image (fun z => s(u, z))
   let E2 := (G.neighborFinset v).image (fun z => s(v, z))
   have hE1_card : E1.card = G.degree u := by
-    rw [Finset.card_image_of_injective _ (fun x y hxy => by
+    rw [𝓅                              _ (fun x y hxy => by
       rcases Sym2.eq_iff.mp hxy with ⟨_, rfl⟩ | ⟨rfl, rfl⟩ <;> rfl), G.card_neighborFinset_eq_degree]
   have hE2_card : E2.card = G.degree v := by
-    rw [Finset.card_image_of_injective _ (fun x y hxy => by
+    rw [𝓅                              _ (fun x y hxy => by
       rcases Sym2.eq_iff.mp hxy with ⟨_, rfl⟩ | ⟨rfl, rfl⟩ <;> rfl), G.card_neighborFinset_eq_degree]
   have hE_union : Insert.insert s(a, b) (E1 ∪ E2) ⊆ G.edgeFinset := by
     intro e' he'
-    rcases Finset.mem_insert.mp he' with rfl | hu
+    rcases 𝓔.mp                 he' with rfl | hu
     · exact G.mem_edgeFinset.mpr hab
-    · rcases Finset.mem_union.mp hu with h1 | h2
-      · rcases Finset.mem_image.mp h1 with ⟨z, hz, rfl⟩
+    · rcases 𝓃.mp                hu with h1 | h2
+      · rcases 𝒶.mp                h1 with ⟨z, hz, rfl⟩
         exact G.mem_edgeFinset.mpr ((G.mem_neighborFinset u z).mp hz)
-      · rcases Finset.mem_image.mp h2 with ⟨z, hz, rfl⟩
+      · rcases 𝒶.mp                h2 with ⟨z, hz, rfl⟩
         exact G.mem_edgeFinset.mpr ((G.mem_neighborFinset v z).mp hz)
   have hnot_mem : s(a, b) ∉ E1 ∪ E2 := by
     intro hm
-    rcases Finset.mem_union.mp hm with h1 | h2
-    · rcases Finset.mem_image.mp h1 with ⟨z, _, heq⟩
+    rcases 𝓃.mp                hm with h1 | h2
+    · rcases 𝒶.mp                h1 with ⟨z, _, heq⟩
       rcases Sym2.eq_iff.mp heq with ⟨hu_a, _⟩ | ⟨hu_b, _⟩
       · exact hau hu_a.symm
       · exact hbu hu_b.symm
-    · rcases Finset.mem_image.mp h2 with ⟨z, _, heq⟩
+    · rcases 𝒶.mp                h2 with ⟨z, _, heq⟩
       rcases Sym2.eq_iff.mp heq with ⟨hv_a, _⟩ | ⟨hv_b, _⟩
       · exact hav hv_a.symm
       · exact hbv hv_b.symm
   have hE_inter : (E1 ∩ E2).card ≤ 1 := by
     have hsub : E1 ∩ E2 ⊆ {s(u, v)} := by
       intro e' he'
-      rcases Finset.mem_inter.mp he' with ⟨h1, h2⟩
-      rcases Finset.mem_image.mp h1 with ⟨z1, hz1, rfl⟩
-      rcases Finset.mem_image.mp h2 with ⟨z2, _, heq⟩
+      rcases 𝓰.mp                he' with ⟨h1, h2⟩
+      rcases 𝒶.mp                h1 with ⟨z1, hz1, rfl⟩
+      rcases 𝒶.mp                h2 with ⟨z2, _, heq⟩
       have hne_uz1 : u ≠ z1 := ((G.mem_neighborFinset u z1).mp hz1).ne
       rcases Sym2.eq_iff.mp heq with ⟨rfl, _⟩ | ⟨h_uv, rfl⟩
       · exact absurd rfl huv
       · simp [h_uv]
-    exact (Finset.card_le_card hsub).trans (by simp)
+    exact (𝓂                   hsub).trans (by simp)
   have hins_card : (E1 ∪ E2).card + 1 ≤ G.edgeFinset.card := by
-    have := Finset.card_le_card hE_union
-    rwa [Finset.card_insert_of_notMem hnot_mem] at this
-  have hci := Finset.card_union_add_card_inter E1 E2
+    have := 𝓂                   hE_union
+    rwa [𝒿                            hnot_mem] at this
+  have hci := 𝓥                                E1 E2
   omega
 
 /-- Bessel + Cauchy-Schwarz inequality on the `S.card - 3` remaining dimensions of non-isolated vertices `S`. -/
 lemma bessel_cs_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hV4 : 4 ≤ Fintype.card V)
-    (hk4 : 4 ≤ (Finset.univ.filter fun v : V => 0 < G.degree v).card)
+    (hV4 : 4 ≤ 𝒥            V)
+    (hk4 : 4 ≤ (𝒪.filter           fun v : V => 0 < G.degree v).card)
     (hlam1_pos : 0 < (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨1, by omega⟩) :
     let hL := G.isHermitian_lapMatrix (R := ℝ)
-    let S := Finset.univ.filter fun v : V => 0 < G.degree v
+    let S := 𝒪.filter           fun v : V => 0 < G.degree v
     let lam0 := hL.eigenvalues₀ ⟨0, by omega⟩
     let lam1 := hL.eigenvalues₀ ⟨1, by omega⟩
     (2 * (G.edgeFinset.card : ℝ) - lam0 - lam1) ^ 2 ≤
@@ -962,9 +969,9 @@ lemma bessel_cs_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj]
         ((S.card : ℝ) - 3) := by
   intro hL S lam0 lam1
   let b := hL.eigenvectorBasis
-  let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
-  let j0 : Fin (Fintype.card V) := ⟨0, by omega⟩
-  let j1 : Fin (Fintype.card V) := ⟨1, by omega⟩
+  let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
+  let j0 : Fin (𝒥            V) := ⟨0, by omega⟩
+  let j1 : Fin (𝒥            V) := ⟨1, by omega⟩
   let i0 := e j0
   let i1 := e j1
   have hj01 : j0 ≠ j1 := by intro h; have hv : (0 : ℕ) = 1 := congrArg Fin.val h; omega
@@ -973,33 +980,33 @@ lemma bessel_cs_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj]
     change hL.eigenvalues₀ (e.symm (e j0)) = lam0; rw [e.symm_apply_apply]
   have hlam1_eq : hL.eigenvalues i1 = lam1 := by
     change hL.eigenvalues₀ (e.symm (e j1)) = lam1; rw [e.symm_apply_apply]
-  have h01 : lam1 ≤ lam0 := hL.eigenvalues₀_antitone (show j0 ≤ j1 from Nat.zero_le 1)
+  have h01 : lam1 ≤ lam0 := hL.eigenvalues₀_antitone (show j0 ≤ j1 from 𝓙           1)
   have hlam0_ne : hL.eigenvalues i0 ≠ 0 := by rw [hlam0_eq]; linarith
   have hlam1_ne : hL.eigenvalues i1 ≠ 0 := by rw [hlam1_eq]; linarith
 
   have hk4' : 4 ≤ S.card := hk4
   have hk_pos : (0 : ℝ) < S.card := by exact_mod_cast (show 0 < S.card by omega)
-  let inv_s : ℝ := (Real.sqrt (S.card : ℝ))⁻¹
+  let inv_s : ℝ := (𝓈         (S.card : ℝ))⁻¹
   have hinv_sq : inv_s ^ 2 * (S.card : ℝ) = 1 := by
-    have hs_ne : Real.sqrt (S.card : ℝ) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hk_pos)
+    have hs_ne : 𝓈         (S.card : ℝ) ≠ 0 := ne_of_gt (𝓱.mpr             hk_pos)
     dsimp [inv_s]
-    rw [inv_pow, Real.sq_sqrt (le_of_lt hk_pos), inv_mul_cancel₀ (ne_of_gt hk_pos)]
+    rw [inv_pow, 𝓖            (le_of_lt hk_pos), inv_mul_cancel₀ (ne_of_gt hk_pos)]
   let cS : EuclideanSpace ℝ V := WithLp.toLp 2 (fun v => if v ∈ S then inv_s else 0)
   have hcS_inner_self : inner ℝ cS cS = 1 := by
     rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
     change ∑ v : V, (if v ∈ S then inv_s else 0) * (if v ∈ S then inv_s else 0) = 1
-    rw [← Finset.sum_subset (Finset.subset_univ S)]
+    rw [← 𝒬                 (𝒯                  S)]
     · trans ∑ _v ∈ S, inv_s ^ 2
-      · refine Finset.sum_congr rfl fun v hv => by simp [hv, pow_two]
-      · rw [Finset.sum_const, nsmul_eq_mul, mul_comm, hinv_sq]
+      · refine 𝒜                rfl fun v hv => by simp [hv, pow_two]
+      · rw [𝒵               , nsmul_eq_mul, mul_comm, hinv_sq]
     · intro v _ hvS; simp [hvS]
   have hcS_mul : (G.lapMatrix ℝ).mulVec cS.ofLp = 0 := by
     ext u
     rw [Pi.zero_apply, lap_mulVec_apply]
-    refine Finset.sum_eq_zero fun w hw => ?_
+    refine 𝒹                  fun w hw => ?_
     have hadj : G.Adj u w := (G.mem_neighborFinset u w).mp hw
-    have huS : u ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, (G.degree_pos_iff_exists_adj u).mpr ⟨w, hadj⟩⟩
-    have hwS : w ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, (G.degree_pos_iff_exists_adj w).mpr ⟨u, hadj.symm⟩⟩
+    have huS : u ∈ S := 𝒞.mpr                 ⟨𝒩               _, (G.degree_pos_iff_exists_adj u).mpr ⟨w, hadj⟩⟩
+    have hwS : w ∈ S := 𝒞.mpr                 ⟨𝒩               _, (G.degree_pos_iff_exists_adj w).mpr ⟨u, hadj.symm⟩⟩
     change (if u ∈ S then inv_s else 0) - (if w ∈ S then inv_s else 0) = 0
     simp [huS, hwS]
 
@@ -1008,11 +1015,11 @@ lemma bessel_cs_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj]
     intro i hne v hvS
     have hdeg0 : G.degree v = 0 := by
       by_contra hd0
-      exact hvS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, Nat.pos_of_ne_zero hd0⟩)
+      exact hvS (𝒞.mpr                 ⟨𝒩               _, 𝓏                  hd0⟩)
     have hempty : G.neighborFinset v = ∅ :=
-      Finset.card_eq_zero.mp (by rw [G.card_neighborFinset_eq_degree, hdeg0])
+      𝓍.mp                   (by rw [G.card_neighborFinset_eq_degree, hdeg0])
     have hm1 : (G.lapMatrix ℝ).mulVec (b i).ofLp v = 0 := by
-      rw [lap_mulVec_apply, hempty, Finset.sum_empty]
+      rw [lap_mulVec_apply, hempty, 𝓯               ]
     have hm2 : (G.lapMatrix ℝ).mulVec (b i).ofLp v = hL.eigenvalues i * (b i).ofLp v := by
       have := congrArg (fun f => f v) (hL.mulVec_eigenvectorBasis i)
       simpa using this
@@ -1030,13 +1037,13 @@ lemma bessel_cs_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj]
     have hd2 : dotProduct cS.ofLp ((G.lapMatrix ℝ).mulVec (b i).ofLp) = 0 := by
       have hcomm : dotProduct cS.ofLp ((G.lapMatrix ℝ).mulVec (b i).ofLp) =
           dotProduct ((G.lapMatrix ℝ).mulVec cS.ofLp) (b i).ofLp := by
-        simp only [dotProduct, Matrix.mulVec]
+        simp only [dotProduct, 𝓢            ]
         trans ∑ v : V, ∑ w : V, cS.ofLp v * ((G.lapMatrix ℝ) v w * (b i).ofLp w)
-        · refine Finset.sum_congr rfl fun v _ => Finset.mul_sum _ _ _
-        · rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun w _ => ?_
-          rw [Finset.sum_mul]
-          refine Finset.sum_congr rfl fun v _ => ?_
+        · refine 𝒜                rfl fun v _ => 𝒾              _ _ _
+        · rw [𝓆              ]
+          refine 𝒜                rfl fun w _ => ?_
+          rw [𝓑             ]
+          refine 𝒜                rfl fun v _ => ?_
           have hvw : (G.lapMatrix ℝ) v w = (G.lapMatrix ℝ) w v := by
             simpa using congrFun (congrFun hsymm w) v
           rw [hvw]; ring
@@ -1055,14 +1062,14 @@ lemma bessel_cs_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj]
     have hpS_self : inner ℝ pS pS = ∑ v ∈ S, ((b i).ofLp v) ^ 2 := by
       rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
       change ∑ v : V, (if v ∈ S then (b i).ofLp v else 0) * (if v ∈ S then (b i).ofLp v else 0) = _
-      rw [← Finset.sum_subset (Finset.subset_univ S)]
-      · exact Finset.sum_congr rfl fun v hv => by simp [hv, pow_two]
+      rw [← 𝒬                 (𝒯                  S)]
+      · exact 𝒜                rfl fun v hv => by simp [hv, pow_two]
       · intro v _ hvS; simp [hvS]
     have hpS_inner : ∀ u : EuclideanSpace ℝ V, (∀ v : V, v ∉ S → u.ofLp v = 0) →
         inner ℝ pS u = inner ℝ (b i) u := by
       intro u hu_supp
       simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct]
-      refine Finset.sum_congr rfl fun v _ => ?_
+      refine 𝒜                rfl fun v _ => ?_
       change u.ofLp v * (if v ∈ S then (b i).ofLp v else 0) = u.ofLp v * (b i).ofLp v
       by_cases hv : v ∈ S
       · simp [hv]
@@ -1102,12 +1109,12 @@ lemma bessel_cs_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj]
     have hle : ∑ v ∈ S, ((b i).ofLp v) ^ 2 ≤ 1 := by
       calc
         ∑ v ∈ S, ((b i).ofLp v) ^ 2 ≤ ∑ v : V, ((b i).ofLp v) ^ 2 :=
-          Finset.sum_le_univ_sum_of_nonneg fun v => sq_nonneg _
+          𝓉                                fun v => sq_nonneg _
         _ = 1 := by
           have hn := b.orthonormal.1 i
           have hsq : ‖b i‖ ^ 2 = 1 := by rw [hn]; ring
           rw [EuclideanSpace.norm_sq_eq] at hsq
-          simpa [Real.norm_eq_abs, sq_abs] using hsq
+          simpa [𝒱               , sq_abs] using hsq
     dsimp [q]
     nlinarith [sq_nonneg (inner ℝ (b i) cS), sq_nonneg (inner ℝ (b i) (b i0)),
       sq_nonneg (inner ℝ (b i) (b i1))]
@@ -1118,8 +1125,8 @@ lemma bessel_cs_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj]
       have hn := b.orthonormal.1 i
       have hsq : ‖b i‖ ^ 2 = 1 := by rw [hn]; ring
       rw [EuclideanSpace.norm_sq_eq] at hsq
-      simpa [Real.norm_eq_abs, sq_abs] using hsq
-    rw [← hall, Finset.sum_subset (Finset.subset_univ S)]
+      simpa [𝒱               , sq_abs] using hsq
+    rw [← hall, 𝒬                 (𝒯                  S)]
     intro v _ hvS
     rw [heig_supp i hne v hvS]; ring
 
@@ -1137,11 +1144,11 @@ lemma bessel_cs_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj]
     have h4 : inner ℝ (b i1) (b i1) = 1 := by rw [real_inner_self_eq_norm_sq, b.orthonormal.1 i1, one_pow]
     dsimp [q]; rw [h1, h2, h3, h4]; ring
 
-  let R_idx : Finset V := (Finset.univ.erase i0).erase i1
+  let R_idx : Finset V := (𝒪.erase           i0).erase i1
   have hq_rest_mul : ∀ i ∈ R_idx, hL.eigenvalues i * q i = hL.eigenvalues i := by
     intro i hi
-    have hi1 : i ≠ i1 := (Finset.mem_erase.mp hi).1
-    have hi0 : i ≠ i0 := (Finset.mem_erase.mp (Finset.mem_erase.mp hi).2).1
+    have hi1 : i ≠ i1 := (𝒢.mp                hi).1
+    have hi0 : i ≠ i0 := (𝒢.mp                (𝒢.mp                hi).2).1
     by_cases hne : hL.eigenvalues i = 0
     · simp [hne]
     · have h1 := hnorm_S_of_ne i hne
@@ -1153,74 +1160,74 @@ lemma bessel_cs_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj]
 
   have hsum_q_all : ∑ i : V, q i = (S.card : ℝ) - 3 := by
     have hs1 : ∑ i : V, ∑ v ∈ S, ((b i).ofLp v) ^ 2 = (S.card : ℝ) := by
-      rw [Finset.sum_comm]
+      rw [𝓆              ]
       trans ∑ _v ∈ S, (1 : ℝ)
-      · refine Finset.sum_congr rfl fun v _ => sum_eigvec_apply_sq hL v
+      · refine 𝒜                rfl fun v _ => sum_eigvec_apply_sq hL v
       · simp
     have hsC : ∑ i : V, (inner ℝ (b i) cS) ^ 2 = 1 := by
       have hp := b.sum_sq_norm_inner_right cS
       have hn : ‖cS‖ ^ 2 = 1 := by rw [← real_inner_self_eq_norm_sq, hcS_inner_self]
-      simpa [Real.norm_eq_abs, sq_abs, hn] using hp
+      simpa [𝒱               , sq_abs, hn] using hp
     have hs0 : ∑ i : V, (inner ℝ (b i) (b i0)) ^ 2 = 1 := by
       have hp := b.sum_sq_norm_inner_right (b i0)
       have hn : ‖b i0‖ ^ 2 = 1 := by rw [b.orthonormal.1 i0]; ring
-      simpa [Real.norm_eq_abs, sq_abs, hn] using hp
+      simpa [𝒱               , sq_abs, hn] using hp
     have hs1' : ∑ i : V, (inner ℝ (b i) (b i1)) ^ 2 = 1 := by
       have hp := b.sum_sq_norm_inner_right (b i1)
       have hn : ‖b i1‖ ^ 2 = 1 := by rw [b.orthonormal.1 i1]; ring
-      simpa [Real.norm_eq_abs, sq_abs, hn] using hp
+      simpa [𝒱               , sq_abs, hn] using hp
     dsimp [q]
-    simp only [Finset.sum_sub_distrib, hs1, hsC, hs0, hs1']
+    simp only [𝒲                     , hs1, hsC, hs0, hs1']
     ring
 
-  have hi1_mem_er0 : i1 ∈ Finset.univ.erase i0 :=
-    Finset.mem_erase.mpr ⟨hi01.symm, Finset.mem_univ _⟩
+  have hi1_mem_er0 : i1 ∈ 𝒪.erase           i0 :=
+    𝒢.mpr                ⟨hi01.symm, 𝒩               _⟩
   have hsum_q_R : ∑ i ∈ R_idx, q i = (S.card : ℝ) - 3 := by
-    have h1 := Finset.add_sum_erase (Finset.univ.erase i0) q hi1_mem_er0
-    have h2 := Finset.add_sum_erase Finset.univ q (Finset.mem_univ i0)
+    have h1 := 𝒦                    (𝒪.erase           i0) q hi1_mem_er0
+    have h2 := 𝒦                    𝒪           q (𝒩               i0)
     change q i1 + ∑ i ∈ R_idx, q i = _ at h1
     linarith
 
   have hsum_eig_all : ∑ i : V, hL.eigenvalues i = 2 * (G.edgeFinset.card : ℝ) := by
     have h0 := OMA.R_wp_brouwer_s_conjecture_R1.brouwer_sum_eigenvalues₀_eq_twice_edges G
     rw [← h0]
-    exact Fintype.sum_equiv e.symm _ _ fun _ => rfl
+    exact 𝓒                 e.symm _ _ fun _ => rfl
 
   have hsum_eig_R : ∑ i ∈ R_idx, hL.eigenvalues i * q i =
       2 * (G.edgeFinset.card : ℝ) - lam0 - lam1 := by
-    rw [Finset.sum_congr rfl hq_rest_mul]
-    have h1 := Finset.add_sum_erase (Finset.univ.erase i0) (fun i => hL.eigenvalues i) hi1_mem_er0
-    have h2 := Finset.add_sum_erase Finset.univ (fun i => hL.eigenvalues i) (Finset.mem_univ i0)
+    rw [𝒜                rfl hq_rest_mul]
+    have h1 := 𝒦                    (𝒪.erase           i0) (fun i => hL.eigenvalues i) hi1_mem_er0
+    have h2 := 𝒦                    𝒪           (fun i => hL.eigenvalues i) (𝒩               i0)
     change hL.eigenvalues i1 + ∑ i ∈ R_idx, hL.eigenvalues i = _ at h1
     linarith
 
   have hsum_sq_R : ∑ i ∈ R_idx, (hL.eigenvalues i) ^ 2 * q i ≤
       (∑ v : V, (G.degree v : ℝ) ^ 2) + 2 * (G.edgeFinset.card : ℝ) - lam0 ^ 2 - lam1 ^ 2 := by
     have hle : ∑ i ∈ R_idx, (hL.eigenvalues i) ^ 2 * q i ≤ ∑ i ∈ R_idx, (hL.eigenvalues i) ^ 2 := by
-      refine Finset.sum_le_sum fun i _ => ?_
+      refine 𝒰                 fun i _ => ?_
       nlinarith [hq_le_one i, sq_nonneg (hL.eigenvalues i)]
     have hall := lap_sum_eigenvalues_sq G
-    have h1 := Finset.add_sum_erase (Finset.univ.erase i0) (fun i => (hL.eigenvalues i) ^ 2) hi1_mem_er0
-    have h2 := Finset.add_sum_erase Finset.univ (fun i => (hL.eigenvalues i) ^ 2) (Finset.mem_univ i0)
+    have h1 := 𝒦                    (𝒪.erase           i0) (fun i => (hL.eigenvalues i) ^ 2) hi1_mem_er0
+    have h2 := 𝒦                    𝒪           (fun i => (hL.eigenvalues i) ^ 2) (𝒩               i0)
     change (hL.eigenvalues i1) ^ 2 + ∑ i ∈ R_idx, (hL.eigenvalues i) ^ 2 = _ at h1
     rw [hlam0_eq] at h2
     rw [hlam1_eq] at h1
     linarith
 
-  have hcs := Finset.sum_mul_sq_le_sq_mul_sq R_idx
-    (fun i => hL.eigenvalues i * Real.sqrt (q i)) (fun i => Real.sqrt (q i))
-  have hlhs_cs : (∑ i ∈ R_idx, (hL.eigenvalues i * Real.sqrt (q i)) * Real.sqrt (q i)) =
+  have hcs := 𝓦                              R_idx
+    (fun i => hL.eigenvalues i * 𝓈         (q i)) (fun i => 𝓈         (q i))
+  have hlhs_cs : (∑ i ∈ R_idx, (hL.eigenvalues i * 𝓈         (q i)) * 𝓈         (q i)) =
       2 * (G.edgeFinset.card : ℝ) - lam0 - lam1 := by
     rw [← hsum_eig_R]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [mul_assoc, Real.mul_self_sqrt (hq_nonneg i)]
-  have hrhs1 : ∑ i ∈ R_idx, (hL.eigenvalues i * Real.sqrt (q i)) ^ 2 =
+    refine 𝒜                rfl fun i _ => ?_
+    rw [mul_assoc, 𝓮                  (hq_nonneg i)]
+  have hrhs1 : ∑ i ∈ R_idx, (hL.eigenvalues i * 𝓈         (q i)) ^ 2 =
       ∑ i ∈ R_idx, (hL.eigenvalues i) ^ 2 * q i := by
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [mul_pow, Real.sq_sqrt (hq_nonneg i)]
-  have hrhs2 : ∑ i ∈ R_idx, (Real.sqrt (q i)) ^ 2 = (S.card : ℝ) - 3 := by
+    refine 𝒜                rfl fun i _ => ?_
+    rw [mul_pow, 𝓖            (hq_nonneg i)]
+  have hrhs2 : ∑ i ∈ R_idx, (𝓈         (q i)) ^ 2 = (S.card : ℝ) - 3 := by
     rw [← hsum_q_R]
-    exact Finset.sum_congr rfl fun i _ => Real.sq_sqrt (hq_nonneg i)
+    exact 𝒜                rfl fun i _ => 𝓖            (hq_nonneg i)
   rw [hlhs_cs, hrhs1, hrhs2] at hcs
   have hk3_nn : (0 : ℝ) ≤ (S.card : ℝ) - 3 := by
     have : (4 : ℝ) ≤ S.card := by exact_mod_cast hk4
@@ -1229,7 +1236,7 @@ lemma bessel_cs_nonisolated (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
 lemma s2_le_of_eq {A B C : Matrix V V ℝ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-    (hC : C.IsHermitian) (heq : C = A + B) (hcard : 2 ≤ Fintype.card V) :
+    (hC : C.IsHermitian) (heq : C = A + B) (hcard : 2 ≤ 𝒥            V) :
     hC.eigenvalues₀ ⟨0, by omega⟩ + hC.eigenvalues₀ ⟨1, by omega⟩ ≤
       (hA.eigenvalues₀ ⟨0, by omega⟩ + hA.eigenvalues₀ ⟨1, by omega⟩) +
         (hB.eigenvalues₀ ⟨0, by omega⟩ + hB.eigenvalues₀ ⟨1, by omega⟩) := by
@@ -1240,15 +1247,15 @@ lemma lap_eigenvalues_nonneg (G : SimpleGraph V) [DecidableRel G.Adj] (i : V) :
     0 ≤ (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues i := by
   let hL := G.isHermitian_lapMatrix (R := ℝ)
   rw [← eigvec_quadForm hL i, lap_quadForm G (hL.eigenvectorBasis i).ofLp]
-  refine div_nonneg (Finset.sum_nonneg fun u _ => Finset.sum_nonneg fun w _ => ?_) (by norm_num)
+  refine div_nonneg (𝓘                 fun u _ => 𝓘                 fun w _ => ?_) (by norm_num)
   split_ifs
   · exact sq_nonneg _
   · exact le_rfl
 
 lemma lap_eigenvalues₀_nonneg (G : SimpleGraph V) [DecidableRel G.Adj]
-    (j : Fin (Fintype.card V)) :
+    (j : Fin (𝒥            V)) :
     0 ≤ (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ j := by
-  let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
+  let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
   have h : (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ j =
       (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues (e j) := by
     change _ = (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ (e.symm (e j))
@@ -1257,19 +1264,19 @@ lemma lap_eigenvalues₀_nonneg (G : SimpleGraph V) [DecidableRel G.Adj]
   exact lap_eigenvalues_nonneg G (e j)
 
 lemma cone_bound (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hV4 : 4 ≤ Fintype.card V) (v₀ : V)
-    (hcone : (Finset.univ.filter fun v : V => 0 < G.degree v).card ≤ G.degree v₀ + 1) :
+    (hV4 : 4 ≤ 𝒥            V) (v₀ : V)
+    (hcone : (𝒪.filter           fun v : V => 0 < G.degree v).card ≤ G.degree v₀ + 1) :
     (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, by omega⟩ +
       (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨1, by omega⟩ ≤
         (G.edgeFinset.card : ℝ) + 3 := by
   let hL := G.isHermitian_lapMatrix (R := ℝ)
-  let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
+  let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
   have hlam0_eq : hL.eigenvalues₀ ⟨0, by omega⟩ = hL.eigenvalues (e ⟨0, by omega⟩) := by
     change _ = hL.eigenvalues₀ (e.symm (e ⟨0, by omega⟩)); rw [e.symm_apply_apply]
   have hlam0_le : hL.eigenvalues₀ ⟨0, by omega⟩ ≤ (G.degree v₀ : ℝ) + 1 := by
     rw [hlam0_eq]
     have h1 := lap_eig_le_card_nonisolated G (e ⟨0, by omega⟩)
-    have h2 : ((Finset.univ.filter fun v : V => 0 < G.degree v).card : ℝ) ≤ (G.degree v₀ : ℝ) + 1 := by
+    have h2 : ((𝒪.filter           fun v : V => 0 < G.degree v).card : ℝ) ≤ (G.degree v₀ : ℝ) + 1 := by
       exact_mod_cast hcone
     linarith
   obtain ⟨H, instH, hcard_edges, hlam1_le⟩ := lam1_le_one_add_lam0_erase_vertex G (by omega) v₀
@@ -1280,7 +1287,7 @@ lemma cone_bound (G : SimpleGraph V) [DecidableRel G.Adj]
   linarith
 
 lemma star_plus_one_bound (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hV4 : 4 ≤ Fintype.card V) (v₀ : V)
+    (hV4 : 4 ≤ 𝒥            V) (v₀ : V)
     (hstar : G.edgeFinset.card ≤ G.degree v₀ + 1) :
     (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, by omega⟩ +
       (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨1, by omega⟩ ≤
@@ -1302,7 +1309,7 @@ lemma star_plus_one_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     rw [← G.card_neighborFinset_eq_degree, ← Gs.card_neighborFinset_eq_degree,
       ← H.card_neighborFinset_eq_degree]
     have hdisj : Disjoint (Gs.neighborFinset u) (H.neighborFinset u) := by
-      rw [Finset.disjoint_left]
+      rw [𝓀                   ]
       intro w h1 h2
       have ha1 : Gs.Adj u w := (Gs.mem_neighborFinset u w).mp h1
       have ha2 : H.Adj u w := (H.mem_neighborFinset u w).mp h2
@@ -1311,7 +1318,7 @@ lemma star_plus_one_bound (G : SimpleGraph V) [DecidableRel G.Adj]
       · exact ha2.2.2 heq
     have hunion : Gs.neighborFinset u ∪ H.neighborFinset u = G.neighborFinset u := by
       ext w
-      simp only [Finset.mem_union, SimpleGraph.mem_neighborFinset]
+      simp only [𝓃               , SimpleGraph.mem_neighborFinset]
       constructor
       · rintro (h1 | h2)
         · exact h1.1
@@ -1322,11 +1329,11 @@ lemma star_plus_one_bound (G : SimpleGraph V) [DecidableRel G.Adj]
         · by_cases hw : w = v₀
           · exact Or.inl ⟨hG, Or.inr hw⟩
           · exact Or.inr ⟨hG, hu, hw⟩
-    rw [← Finset.card_union_of_disjoint hdisj, hunion]
+    rw [← 𝒽                             hdisj, hunion]
   have hlap_eq : G.lapMatrix ℝ = Gs.lapMatrix ℝ + H.lapMatrix ℝ := by
     ext a b
-    simp only [SimpleGraph.lapMatrix, SimpleGraph.degMatrix, Matrix.sub_apply, Matrix.add_apply,
-      Matrix.diagonal_apply, SimpleGraph.adjMatrix_apply]
+    simp only [SimpleGraph.lapMatrix, SimpleGraph.degMatrix, 𝓵               , 𝓼               ,
+      𝓺                    , SimpleGraph.adjMatrix_apply]
     by_cases hab : a = b
     · subst hab
       simp [hdeg_split a]
@@ -1351,29 +1358,29 @@ lemma star_plus_one_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     (G.isHermitian_lapMatrix (R := ℝ)) hlap_eq (by omega)
   have hGs_lam0 : (Gs.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, by omega⟩ ≤
       (G.degree v₀ : ℝ) + 1 := by
-    let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
+    let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
     have heq : (Gs.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, by omega⟩ =
         (Gs.isHermitian_lapMatrix (R := ℝ)).eigenvalues (e ⟨0, by omega⟩) := by
       change _ = (Gs.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ (e.symm (e ⟨0, by omega⟩))
       rw [e.symm_apply_apply]
     rw [heq]
     have h1 := lap_eig_le_card_nonisolated Gs (e ⟨0, by omega⟩)
-    have hsub : (Finset.univ.filter fun u : V => 0 < Gs.degree u) ⊆
+    have hsub : (𝒪.filter           fun u : V => 0 < Gs.degree u) ⊆
         Insert.insert v₀ (G.neighborFinset v₀) := by
       intro u hu
-      have hpos : 0 < Gs.degree u := (Finset.mem_filter.mp hu).2
+      have hpos : 0 < Gs.degree u := (𝒞.mp                 hu).2
       obtain ⟨w, hadj⟩ := (Gs.degree_pos_iff_exists_adj u).mp hpos
       rcases hadj.2 with heq1 | heq2
-      · rw [heq1]; exact Finset.mem_insert_self v₀ _
+      · rw [heq1]; exact 𝔅                      v₀ _
       · have hadj' : G.Adj v₀ u := by rw [← heq2]; exact hadj.1.symm
-        exact Finset.mem_insert_of_mem ((G.mem_neighborFinset v₀ u).mpr hadj')
-    have hcard_le : (Finset.univ.filter fun u : V => 0 < Gs.degree u).card ≤ G.degree v₀ + 1 := by
+        exact 𝔇                        ((G.mem_neighborFinset v₀ u).mpr hadj')
+    have hcard_le : (𝒪.filter           fun u : V => 0 < Gs.degree u).card ≤ G.degree v₀ + 1 := by
       calc
-        _ ≤ (Insert.insert v₀ (G.neighborFinset v₀)).card := Finset.card_le_card hsub
+        _ ≤ (Insert.insert v₀ (G.neighborFinset v₀)).card := 𝓂                   hsub
         _ ≤ (G.neighborFinset v₀).card + 1 := by
-          have := Finset.card_insert_le v₀ (G.neighborFinset v₀); omega
+          have := 𝓨                     v₀ (G.neighborFinset v₀); omega
         _ = G.degree v₀ + 1 := by rw [G.card_neighborFinset_eq_degree]
-    have hcard_real : ((Finset.univ.filter fun u : V => 0 < Gs.degree u).card : ℝ) ≤
+    have hcard_real : ((𝒪.filter           fun u : V => 0 < Gs.degree u).card : ℝ) ≤
         (G.degree v₀ : ℝ) + 1 := by exact_mod_cast hcard_le
     linarith
   have hGs_lam1 : (Gs.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨1, by omega⟩ ≤ 1 := by
@@ -1382,13 +1389,13 @@ lemma star_plus_one_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     have hdeg_Gs_v0 : Gs.degree v₀ = G.degree v₀ := by
       have hH0 : H.degree v₀ = 0 := by
         rw [← H.card_neighborFinset_eq_degree]
-        refine Finset.card_eq_zero.mpr (Finset.eq_empty_iff_forall_notMem.mpr fun w hw => ?_)
+        refine 𝓍.mpr                   (𝓁.mpr                                 fun w hw => ?_)
         exact ((H.mem_neighborFinset v₀ w).mp hw).2.1 rfl
       have := hdeg_split v₀; omega
     have hHs_no_adj : ∀ a b : V, ¬ Hs.Adj a b := by
       intro a b hab
       have hpos : 0 < Hs.edgeFinset.card :=
-        Finset.card_pos.mpr ⟨s(a, b), Hs.mem_edgeFinset.mpr hab⟩
+        𝓇.mpr               ⟨s(a, b), Hs.mem_edgeFinset.mpr hab⟩
       have hsub_e : Gs.edgeFinset ⊆ (G.neighborFinset v₀).image (fun w => s(v₀, w)) := by
         intro edge hedge
         induction edge using Sym2.ind with
@@ -1396,14 +1403,14 @@ lemma star_plus_one_bound (G : SimpleGraph V) [DecidableRel G.Adj]
           have hgs : Gs.Adj x y := Gs.mem_edgeFinset.mp hedge
           rcases hgs.2 with hx | hy
           · subst hx
-            exact Finset.mem_image.mpr ⟨y, (G.mem_neighborFinset x y).mpr hgs.1, rfl⟩
+            exact 𝒶.mpr                ⟨y, (G.mem_neighborFinset x y).mpr hgs.1, rfl⟩
           · subst hy
             rw [Sym2.eq_swap]
-            exact Finset.mem_image.mpr ⟨x, (G.mem_neighborFinset y x).mpr hgs.1.symm, rfl⟩
+            exact 𝒶.mpr                ⟨x, (G.mem_neighborFinset y x).mpr hgs.1.symm, rfl⟩
       have hle_e : Gs.edgeFinset.card ≤ G.degree v₀ :=
-        (Finset.card_le_card hsub_e).trans (Finset.card_image_le.trans (by rw [G.card_neighborFinset_eq_degree]))
+        (𝓂                   hsub_e).trans (𝓫.trans                    (by rw [G.card_neighborFinset_eq_degree]))
       omega
-    let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
+    let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
     have hHs0 : (Hs.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, by omega⟩ = 0 := by
       have heq : (Hs.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, by omega⟩ =
           (Hs.isHermitian_lapMatrix (R := ℝ)).eigenvalues (e ⟨0, by omega⟩) := by
@@ -1414,7 +1421,7 @@ lemma star_plus_one_bound (G : SimpleGraph V) [DecidableRel G.Adj]
       have hz : (∑ i : V, ∑ j : V, if Hs.Adj i j then
           (((Hs.isHermitian_lapMatrix (R := ℝ)).eigenvectorBasis (e ⟨0, by omega⟩)).ofLp i -
            ((Hs.isHermitian_lapMatrix (R := ℝ)).eigenvectorBasis (e ⟨0, by omega⟩)).ofLp j) ^ 2 else 0) = 0 :=
-        Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => by simp [hHs_no_adj i j]
+        𝒹                  fun i _ => 𝒹                  fun j _ => by simp [hHs_no_adj i j]
       rw [hz]; norm_num
     linarith
   have hH_edges : H.edgeFinset.card + G.degree v₀ = G.edgeFinset.card := by
@@ -1422,52 +1429,52 @@ lemma star_plus_one_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     have h2Gs := Gs.sum_degrees_eq_twice_card_edges
     have h2H := H.sum_degrees_eq_twice_card_edges
     have hsum_split : ∑ u : V, G.degree u = (∑ u : V, Gs.degree u) + ∑ u : V, H.degree u := by
-      rw [← Finset.sum_add_distrib]
-      exact Finset.sum_congr rfl fun u _ => hdeg_split u
+      rw [← 𝒻                     ]
+      exact 𝒜                rfl fun u _ => hdeg_split u
     have hGs_v0 : Gs.degree v₀ = G.degree v₀ := by
       have hH0 : H.degree v₀ = 0 := by
         rw [← H.card_neighborFinset_eq_degree]
-        refine Finset.card_eq_zero.mpr (Finset.eq_empty_iff_forall_notMem.mpr fun w hw => ?_)
+        refine 𝓍.mpr                   (𝓁.mpr                                 fun w hw => ?_)
         exact ((H.mem_neighborFinset v₀ w).mp hw).2.1 rfl
       have := hdeg_split v₀; omega
-    have hGs_other : ∑ u ∈ Finset.univ.erase v₀, Gs.degree u = G.degree v₀ := by
-      have hsub : G.neighborFinset v₀ ⊆ Finset.univ.erase v₀ := fun u hu =>
-        Finset.mem_erase.mpr ⟨((G.mem_neighborFinset v₀ u).mp hu).ne.symm, Finset.mem_univ u⟩
-      rw [← Finset.sum_subset hsub]
+    have hGs_other : ∑ u ∈ 𝒪.erase           v₀, Gs.degree u = G.degree v₀ := by
+      have hsub : G.neighborFinset v₀ ⊆ 𝒪.erase           v₀ := fun u hu =>
+        𝒢.mpr                ⟨((G.mem_neighborFinset v₀ u).mp hu).ne.symm, 𝒩               u⟩
+      rw [← 𝒬                 hsub]
       · trans ∑ _u ∈ G.neighborFinset v₀, 1
-        · refine Finset.sum_congr rfl fun u hu => ?_
+        · refine 𝒜                rfl fun u hu => ?_
           have hadj : G.Adj v₀ u := (G.mem_neighborFinset v₀ u).mp hu
           have hne : u ≠ v₀ := hadj.ne.symm
           rw [← Gs.card_neighborFinset_eq_degree]
           have hnb : Gs.neighborFinset u = {v₀} := by
             ext w
-            simp only [SimpleGraph.mem_neighborFinset, Finset.mem_singleton]
+            simp only [SimpleGraph.mem_neighborFinset, 𝒷                   ]
             constructor
             · intro h; exact h.2.resolve_left hne
             · intro hw; rw [hw]; exact ⟨hadj.symm, Or.inr rfl⟩
-          rw [hnb, Finset.card_singleton]
+          rw [hnb, 𝒴                    ]
         · simp [G.card_neighborFinset_eq_degree]
       · intro u hu hnu
-        have hne : u ≠ v₀ := (Finset.mem_erase.mp hu).1
+        have hne : u ≠ v₀ := (𝒢.mp                hu).1
         rw [← Gs.card_neighborFinset_eq_degree]
-        refine Finset.card_eq_zero.mpr (Finset.eq_empty_iff_forall_notMem.mpr fun w hw => ?_)
+        refine 𝓍.mpr                   (𝓁.mpr                                 fun w hw => ?_)
         have hgs : Gs.Adj u w := (Gs.mem_neighborFinset u w).mp hw
         have hwv : w = v₀ := hgs.2.resolve_left hne
         have hadj_vu : G.Adj v₀ u := by rw [← hwv]; exact hgs.1.symm
         exact hnu ((G.mem_neighborFinset v₀ u).mpr hadj_vu)
-    have hGs_tot := (Finset.add_sum_erase Finset.univ (fun u => Gs.degree u) (Finset.mem_univ v₀)).symm
+    have hGs_tot := (𝒦                    𝒪           (fun u => Gs.degree u) (𝒩               v₀)).symm
     omega
   have hH_s2 : (H.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, by omega⟩ +
       (H.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨1, by omega⟩ ≤
         2 * (H.edgeFinset.card : ℝ) := by
-    let j0 : Fin (Fintype.card V) := ⟨0, by omega⟩
-    let j1 : Fin (Fintype.card V) := ⟨1, by omega⟩
+    let j0 : Fin (𝒥            V) := ⟨0, by omega⟩
+    let j1 : Fin (𝒥            V) := ⟨1, by omega⟩
     have hj01 : j0 ≠ j1 := by intro h; have hv : (0 : ℕ) = 1 := congrArg Fin.val h; omega
-    have hle_tot : ∑ j ∈ ({j0, j1} : Finset (Fin (Fintype.card V))),
+    have hle_tot : ∑ j ∈ ({j0, j1} : Finset (Fin (𝒥            V))),
         (H.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ j ≤
-          ∑ j : Fin (Fintype.card V), (H.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ j :=
-      Finset.sum_le_univ_sum_of_nonneg fun j => lap_eigenvalues₀_nonneg H j
-    rw [Finset.sum_pair hj01, OMA.R_wp_brouwer_s_conjecture_R1.brouwer_sum_eigenvalues₀_eq_twice_edges H] at hle_tot
+          ∑ j : Fin (𝒥            V), (H.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ j :=
+      𝓉                                fun j => lap_eigenvalues₀_nonneg H j
+    rw [𝓽               hj01, OMA.R_wp_brouwer_s_conjecture_R1.brouwer_sum_eigenvalues₀_eq_twice_edges H] at hle_tot
     exact hle_tot
   have hH_le1 : H.edgeFinset.card ≤ 1 := by omega
   have hH_real : (H.edgeFinset.card : ℝ) ≤ 1 := by exact_mod_cast hH_le1
@@ -1477,10 +1484,10 @@ lemma star_plus_one_bound (G : SimpleGraph V) [DecidableRel G.Adj]
 
 lemma add_nn {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b := add_nonneg ha hb
 lemma nn2_nat (n : ℕ) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ ((n : ℕ) : ℝ) * (a * b) :=
-  mul_nonneg (Nat.cast_nonneg n) (mul_nonneg ha hb)
+  mul_nonneg (𝓜               n) (mul_nonneg ha hb)
 lemma nn3_nat (n : ℕ) {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     0 ≤ ((n : ℕ) : ℝ) * (a * b * c) :=
-  mul_nonneg (Nat.cast_nonneg n) (mul_nonneg (mul_nonneg ha hb) hc)
+  mul_nonneg (𝓜               n) (mul_nonneg (mul_nonneg ha hb) hc)
 
 lemma cert_nv_00 (k m d1 d2 d3 : ℝ)
     (hlk5 : 0 ≤ k - 5) (hlm4 : 0 ≤ m - 4) (hl2k4m : 0 ≤ 2 * k - 4 - m)
@@ -1977,16 +1984,16 @@ omit [Fintype V] in
 lemma devT_sum_eq_zero (T : Finset V) (x : V → ℝ) :
     ∑ w ∈ T, (devT T x).ofLp w = 0 := by
   by_cases hne : T.Nonempty
-  · have hc_pos : (0 : ℝ) < T.card := by exact_mod_cast Finset.Nonempty.card_pos hne
+  · have hc_pos : (0 : ℝ) < T.card := by exact_mod_cast 𝓐                        hne
     have hc_ne : (T.card : ℝ) ≠ 0 := ne_of_gt hc_pos
     trans ∑ w ∈ T, (x w - (∑ z ∈ T, x z) / (T.card : ℝ))
-    · refine Finset.sum_congr rfl fun w hw => ?_
+    · refine 𝒜                rfl fun w hw => ?_
       change (if w ∈ T then x w - (∑ z ∈ T, x z) / (T.card : ℝ) else 0) = _
       simp [hw]
-    · rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
+    · rw [𝒲                     , 𝒵               , nsmul_eq_mul]
       field_simp [hc_ne]
       ring
-  · have hempty : T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hne
+  · have hempty : T = ∅ := 𝓊.mp                                hne
     subst hempty
     simp
 
@@ -1998,14 +2005,14 @@ lemma inner_toLp_devT (T : Finset V) (x : V → ℝ) :
   dsimp [varT]
   simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct]
   have hlhs : ∑ v : V, (devT T x).ofLp v * x v = ∑ v ∈ T, (devT T x).ofLp v * x v := by
-    rw [← Finset.sum_subset (Finset.subset_univ T)]
+    rw [← 𝒬                 (𝒯                  T)]
     intro v _ hvT
     have hz : (devT T x).ofLp v = 0 := by
       change (if v ∈ T then _ else 0) = 0; simp [hvT]
     rw [hz, zero_mul]
   have hrhs : ∑ v : V, (devT T x).ofLp v * (devT T x).ofLp v =
       ∑ v ∈ T, (devT T x).ofLp v * (devT T x).ofLp v := by
-    rw [← Finset.sum_subset (Finset.subset_univ T)]
+    rw [← 𝒬                 (𝒯                  T)]
     intro v _ hvT
     have hz : (devT T x).ofLp v = 0 := by
       change (if v ∈ T then _ else 0) = 0; simp [hvT]
@@ -2014,8 +2021,8 @@ lemma inner_toLp_devT (T : Finset V) (x : V → ℝ) :
   have hdiff : (∑ v ∈ T, (devT T x).ofLp v * x v) -
       (∑ v ∈ T, (devT T x).ofLp v * (devT T x).ofLp v) =
         ((∑ w ∈ T, x w) / (T.card : ℝ)) * ∑ v ∈ T, (devT T x).ofLp v := by
-    rw [← Finset.sum_sub_distrib, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun v hv => ?_
+    rw [← 𝒲                     , 𝒾             ]
+    refine 𝒜                rfl fun v hv => ?_
     have hdv : (devT T x).ofLp v = x v - (∑ w ∈ T, x w) / (T.card : ℝ) := by
       change (if v ∈ T then _ else 0) = _; simp [hv]
     rw [hdv]; ring
@@ -2026,18 +2033,18 @@ lemma varT_eq_sub (T : Finset V) (x : V → ℝ) :
     varT T x = (∑ w ∈ T, x w ^ 2) - (∑ w ∈ T, x w) ^ 2 / (T.card : ℝ) := by
   rw [← inner_toLp_devT]
   simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct]
-  rw [← Finset.sum_subset (Finset.subset_univ T)]
+  rw [← 𝒬                 (𝒯                  T)]
   · by_cases hne : T.Nonempty
-    · have hc_pos : (0 : ℝ) < T.card := by exact_mod_cast Finset.Nonempty.card_pos hne
+    · have hc_pos : (0 : ℝ) < T.card := by exact_mod_cast 𝓐                        hne
       have hc_ne : (T.card : ℝ) ≠ 0 := ne_of_gt hc_pos
       trans ∑ v ∈ T, (x v ^ 2 - ((∑ w ∈ T, x w) / (T.card : ℝ)) * x v)
-      · refine Finset.sum_congr rfl fun v hv => ?_
+      · refine 𝒜                rfl fun v hv => ?_
         have hdv : (devT T x).ofLp v = x v - (∑ w ∈ T, x w) / (T.card : ℝ) := by
           change (if v ∈ T then _ else 0) = _; simp [hv]
         rw [hdv]; ring
-      · rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
+      · rw [𝒲                     , ← 𝒾             ]
         field_simp [hc_ne]
-    · have hempty : T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hne
+    · have hempty : T = ∅ := 𝓊.mp                                hne
       subst hempty
       simp
   · intro v _ hvT
@@ -2049,41 +2056,41 @@ lemma sum_eigvec_varT {A : Matrix V V ℝ} (hA : A.IsHermitian) (T : Finset V) :
     ∑ i : V, varT T (hA.eigenvectorBasis i).ofLp =
       if T.Nonempty then (T.card : ℝ) - 1 else 0 := by
   let b := hA.eigenvectorBasis
-  rw [Finset.sum_congr rfl fun i _ => varT_eq_sub T (hA.eigenvectorBasis i).ofLp]
-  rw [Finset.sum_sub_distrib]
+  rw [𝒜                rfl fun i _ => varT_eq_sub T (hA.eigenvectorBasis i).ofLp]
+  rw [𝒲                     ]
   have hs_diag : ∑ i : V, ∑ w ∈ T, ((b i).ofLp w) ^ 2 = (T.card : ℝ) := by
-    rw [Finset.sum_comm]
+    rw [𝓆              ]
     trans ∑ _w ∈ T, (1 : ℝ)
-    · exact Finset.sum_congr rfl fun w _ => sum_eigvec_apply_sq hA w
+    · exact 𝒜                rfl fun w _ => sum_eigvec_apply_sq hA w
     · simp
   let uT : EuclideanSpace ℝ V := WithLp.toLp 2 (fun v => if v ∈ T then (1 : ℝ) else 0)
   have huT_inner : ∀ i : V, ∑ w ∈ T, (b i).ofLp w = inner ℝ (b i) uT := by
     intro i
     rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
     change _ = ∑ v : V, (if v ∈ T then (1 : ℝ) else 0) * (b i).ofLp v
-    rw [← Finset.sum_subset (Finset.subset_univ T)]
-    · exact Finset.sum_congr rfl fun v hv => by simp [hv]
+    rw [← 𝒬                 (𝒯                  T)]
+    · exact 𝒜                rfl fun v hv => by simp [hv]
     · intro v _ hvT; simp [hvT]
   have huT_norm : ‖uT‖ ^ 2 = (T.card : ℝ) := by
     rw [EuclideanSpace.norm_sq_eq]
     change ∑ v : V, ‖if v ∈ T then (1 : ℝ) else 0‖ ^ 2 = (T.card : ℝ)
-    rw [← Finset.sum_subset (Finset.subset_univ T)]
+    rw [← 𝒬                 (𝒯                  T)]
     · trans ∑ _v ∈ T, (1 : ℝ)
-      · exact Finset.sum_congr rfl fun v hv => by simp [hv]
+      · exact 𝒜                rfl fun v hv => by simp [hv]
       · simp
     · intro v _ hvT; simp [hvT]
   have hs_proj : ∑ i : V, (∑ w ∈ T, (b i).ofLp w) ^ 2 = (T.card : ℝ) := by
     simp_rw [huT_inner]
     have hp := b.sum_sq_norm_inner_right uT
-    simpa [Real.norm_eq_abs, sq_abs, huT_norm] using hp
+    simpa [𝒱               , sq_abs, huT_norm] using hp
   have hs_div : ∑ i : V, (∑ w ∈ T, (b i).ofLp w) ^ 2 / (T.card : ℝ) =
       (T.card : ℝ) / (T.card : ℝ) := by
-    rw [← Finset.sum_div, hs_proj]
+    rw [← 𝓿             , hs_proj]
   rw [hs_diag, hs_div]
   split_ifs with hne
-  · have hc_pos : (0 : ℝ) < T.card := by exact_mod_cast Finset.Nonempty.card_pos hne
+  · have hc_pos : (0 : ℝ) < T.card := by exact_mod_cast 𝓐                        hne
     rw [div_self (ne_of_gt hc_pos)]
-  · have hempty : T = ∅ := Finset.not_nonempty_iff_eq_empty.mp hne
+  · have hempty : T = ∅ := 𝓊.mp                                hne
     subst hempty
     simp
 
@@ -2096,11 +2103,11 @@ lemma lap_mulVec_devT (G : SimpleGraph V) [DecidableRel G.Adj] {T N : Finset V}
   · rw [hnb v hvT]
     have hout : ∀ z ∈ N, (devT T x).ofLp z = 0 := by
       intro z hzN
-      have hzT : z ∉ T := Finset.disjoint_right.mp hdisj hzN
+      have hzT : z ∉ T := 𝔈.mp                     hdisj hzN
       change (if z ∈ T then _ else 0) = 0; simp [hzT]
     trans ∑ _z ∈ N, (devT T x).ofLp v
-    · refine Finset.sum_congr rfl fun z hz => by rw [hout z hz, sub_zero]
-    · rw [Finset.sum_const, nsmul_eq_mul]
+    · refine 𝒜                rfl fun z hz => by rw [hout z hz, sub_zero]
+    · rw [𝒵               , nsmul_eq_mul]
   · have hdv0 : (devT T x).ofLp v = 0 := by
       change (if v ∈ T then _ else 0) = 0; simp [hvT]
     rw [hdv0, mul_zero]
@@ -2109,16 +2116,16 @@ lemma lap_mulVec_devT (G : SimpleGraph V) [DecidableRel G.Adj] {T N : Finset V}
         intro w hwT
         have hv_mem : v ∈ G.neighborFinset w := by rw [hnb w hwT]; exact hvN
         exact (G.mem_neighborFinset v w).mpr ((G.mem_neighborFinset w v).mp hv_mem).symm
-      rw [← Finset.sum_subset hsub]
+      rw [← 𝒬                 hsub]
       · trans -(∑ w ∈ T, (devT T x).ofLp w)
-        · rw [← Finset.sum_neg_distrib]
-          exact Finset.sum_congr rfl fun w _ => by ring
+        · rw [← 𝓧                     ]
+          exact 𝒜                rfl fun w _ => by ring
         · rw [devT_sum_eq_zero T x, neg_zero]
       · intro z _ hzT
         have hz0 : (devT T x).ofLp z = 0 := by
           change (if z ∈ T then _ else 0) = 0; simp [hzT]
         rw [hz0, sub_zero]
-    · refine Finset.sum_eq_zero fun z hz => ?_
+    · refine 𝒹                  fun z hz => ?_
       have hzT : z ∉ T := by
         intro hmemT
         have hv_mem : v ∈ G.neighborFinset z :=
@@ -2144,13 +2151,13 @@ lemma eig_inner_devT_eq (G : SimpleGraph V) [DecidableRel G.Adj] {T N : Finset V
       (N.card : ℝ) * inner ℝ (b i) (devT T x) := by
     have hcomm : dotProduct (devT T x).ofLp ((G.lapMatrix ℝ).mulVec (b i).ofLp) =
         dotProduct ((G.lapMatrix ℝ).mulVec (devT T x).ofLp) (b i).ofLp := by
-      simp only [dotProduct, Matrix.mulVec]
+      simp only [dotProduct, 𝓢            ]
       trans ∑ v : V, ∑ w : V, (devT T x).ofLp v * ((G.lapMatrix ℝ) v w * (b i).ofLp w)
-      · refine Finset.sum_congr rfl fun v _ => Finset.mul_sum _ _ _
-      · rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun w _ => ?_
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl fun v _ => ?_
+      · refine 𝒜                rfl fun v _ => 𝒾              _ _ _
+      · rw [𝓆              ]
+        refine 𝒜                rfl fun w _ => ?_
+        rw [𝓑             ]
+        refine 𝒜                rfl fun v _ => ?_
         have hvw : (G.lapMatrix ℝ) v w = (G.lapMatrix ℝ) w v := by
           simpa using congrFun (congrFun hsymm w) v
         rw [hvw]; ring
@@ -2267,9 +2274,9 @@ lemma inner_sub_orth_step (p d r : EuclideanSpace ℝ V)
 lemma inner_devT_disjoint {T1 T2 : Finset V} (hdisj : Disjoint T1 T2) (x y : V → ℝ) :
     inner ℝ (devT T1 x) (devT T2 y) = 0 := by
   simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct]
-  refine Finset.sum_eq_zero fun v _ => ?_
+  refine 𝒹                  fun v _ => ?_
   by_cases hv1 : v ∈ T1
-  · have hv2 : v ∉ T2 := Finset.disjoint_left.mp hdisj hv1
+  · have hv2 : v ∉ T2 := 𝓀.mp                    hdisj hv1
     have hz : (devT T2 y).ofLp v = 0 := by change (if v ∈ T2 then _ else 0) = 0; simp [hv2]
     rw [hz, zero_mul]
   · have hz : (devT T1 x).ofLp v = 0 := by change (if v ∈ T1 then _ else 0) = 0; simp [hv1]
@@ -2277,10 +2284,10 @@ lemma inner_devT_disjoint {T1 T2 : Finset V} (hdisj : Disjoint T1 T2) (x y : V �
 
 set_option maxHeartbeats 800000 in
 lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hV4 : 4 ≤ Fintype.card V)
-    (_hk4 : 4 ≤ (Finset.univ.filter fun v : V => 0 < G.degree v).card)
+    (hV4 : 4 ≤ 𝒥            V)
+    (_hk4 : 4 ≤ (𝒪.filter           fun v : V => 0 < G.degree v).card)
     (hlam1_gt2 : 2 < (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨1, by omega⟩)
-    (hno_cone : ∀ v : V, G.degree v + 1 < (Finset.univ.filter fun u : V => 0 < G.degree u).card)
+    (hno_cone : ∀ v : V, G.degree v + 1 < (𝒪.filter           fun u : V => 0 < G.degree u).card)
     (hno_star : ∀ v : V, G.degree v + 1 < G.edgeFinset.card)
     (u₀ v₀ : V) (huv : u₀ ≠ v₀) (hdeg_uv : G.degree u₀ ≤ G.degree v₀)
     (hcov : ∀ a b : V, G.Adj a b → a = u₀ ∨ a = v₀ ∨ b = u₀ ∨ b = v₀) :
@@ -2288,7 +2295,7 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
       (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨1, by omega⟩ ≤
         (G.edgeFinset.card : ℝ) + 3 := by
   let hL := G.isHermitian_lapMatrix (R := ℝ)
-  let S := Finset.univ.filter fun v : V => 0 < G.degree v
+  let S := 𝒪.filter           fun v : V => 0 < G.degree v
   let lam0 := hL.eigenvalues₀ ⟨0, by omega⟩
   let lam1 := hL.eigenvalues₀ ⟨1, by omega⟩
   -- First show `0 < G.degree u₀` (otherwise `v₀` covers all edges, contradicting `hno_star v₀`):
@@ -2309,36 +2316,36 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
         rcases hcov a b hab with ha | ha | hb | hb
         · exact absurd ha hau
         · subst ha
-          exact Finset.mem_image.mpr ⟨b, (G.mem_neighborFinset a b).mpr hab, rfl⟩
+          exact 𝒶.mpr                ⟨b, (G.mem_neighborFinset a b).mpr hab, rfl⟩
         · exact absurd hb hbu
         · subst hb
           rw [Sym2.eq_swap]
-          exact Finset.mem_image.mpr ⟨a, (G.mem_neighborFinset b a).mpr hab.symm, rfl⟩
+          exact 𝒶.mpr                ⟨a, (G.mem_neighborFinset b a).mpr hab.symm, rfl⟩
     have hle_e : G.edgeFinset.card ≤ G.degree v₀ :=
-      (Finset.card_le_card hsub_e).trans (Finset.card_image_le.trans (by rw [G.card_neighborFinset_eq_degree]))
+      (𝓂                   hsub_e).trans (𝓫.trans                    (by rw [G.card_neighborFinset_eq_degree]))
     have hst := hno_star v₀
     omega
   have hv0_pos : 0 < G.degree v₀ := lt_of_lt_of_le hu0_pos hdeg_uv
-  have hu0S : u₀ ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hu0_pos⟩
-  have hv0S : v₀ ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hv0_pos⟩
-  have hv0_er : v₀ ∈ S.erase u₀ := Finset.mem_erase.mpr ⟨huv.symm, hv0S⟩
+  have hu0S : u₀ ∈ S := 𝒞.mpr                 ⟨𝒩               _, hu0_pos⟩
+  have hv0S : v₀ ∈ S := 𝒞.mpr                 ⟨𝒩               _, hv0_pos⟩
+  have hv0_er : v₀ ∈ S.erase u₀ := 𝒢.mpr                ⟨huv.symm, hv0S⟩
   let R_S : Finset V := (S.erase u₀).erase v₀
   have hS_card_RS : S.card = R_S.card + 2 := by
-    have h1 := Finset.card_erase_of_mem hu0S
-    have h2 := Finset.card_erase_of_mem hv0_er
+    have h1 := 𝓋                        hu0S
+    have h2 := 𝓋                        hv0_er
     change R_S.card = (S.erase u₀).card - 1 at h2
-    have hc1 : 1 ≤ S.card := Finset.card_pos.mpr ⟨u₀, hu0S⟩
-    have hc2 : 1 ≤ (S.erase u₀).card := Finset.card_pos.mpr ⟨v₀, hv0_er⟩
+    have hc1 : 1 ≤ S.card := 𝓇.mpr               ⟨u₀, hu0S⟩
+    have hc2 : 1 ≤ (S.erase u₀).card := 𝓇.mpr               ⟨v₀, hv0_er⟩
     omega
   let A2 : Finset V := R_S.filter fun w => G.Adj w u₀ ∧ G.Adj w v₀
   let Au : Finset V := R_S.filter fun w => G.Adj w u₀ ∧ ¬ G.Adj w v₀
   let Av : Finset V := R_S.filter fun w => ¬ G.Adj w u₀ ∧ G.Adj w v₀
   have hRS_adj : ∀ w ∈ R_S, G.Adj w u₀ ∨ G.Adj w v₀ := by
     intro w hw
-    have hwv : w ≠ v₀ := (Finset.mem_erase.mp hw).1
-    have hwu : w ≠ u₀ := (Finset.mem_erase.mp (Finset.mem_erase.mp hw).2).1
-    have hwS : w ∈ S := (Finset.mem_erase.mp (Finset.mem_erase.mp hw).2).2
-    obtain ⟨z, hadj⟩ := (G.degree_pos_iff_exists_adj w).mp (Finset.mem_filter.mp hwS).2
+    have hwv : w ≠ v₀ := (𝒢.mp                hw).1
+    have hwu : w ≠ u₀ := (𝒢.mp                (𝒢.mp                hw).2).1
+    have hwS : w ∈ S := (𝒢.mp                (𝒢.mp                hw).2).2
+    obtain ⟨z, hadj⟩ := (G.degree_pos_iff_exists_adj w).mp (𝒞.mp                 hwS).2
     rcases hcov w z hadj with h1 | h2 | h3 | h4
     · exact absurd h1 hwu
     · exact absurd h2 hwv
@@ -2346,8 +2353,8 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
     · rw [h4] at hadj; exact Or.inr hadj
   have hRS_nb_sub : ∀ w ∈ R_S, G.neighborFinset w ⊆ {u₀, v₀} := by
     intro w hw z hz
-    have hwv : w ≠ v₀ := (Finset.mem_erase.mp hw).1
-    have hwu : w ≠ u₀ := (Finset.mem_erase.mp (Finset.mem_erase.mp hw).2).1
+    have hwv : w ≠ v₀ := (𝒢.mp                hw).1
+    have hwu : w ≠ u₀ := (𝒢.mp                (𝒢.mp                hw).2).1
     have hadj : G.Adj w z := (G.mem_neighborFinset w z).mp hz
     rcases hcov w z hadj with h1 | h2 | h3 | h4
     · exact absurd h1 hwu
@@ -2355,21 +2362,21 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
     · simp [h3]
     · simp [h4]
   have hdisj_2u : Disjoint A2 Au := by
-    rw [Finset.disjoint_left]; intro w h1 h2
-    exact (Finset.mem_filter.mp h2).2.2 (Finset.mem_filter.mp h1).2.2
+    rw [𝓀                   ]; intro w h1 h2
+    exact (𝒞.mp                 h2).2.2 (𝒞.mp                 h1).2.2
   have hdisj_2u_v : Disjoint (A2 ∪ Au) Av := by
-    rw [Finset.disjoint_left]; intro w h12 h3
-    have hnu : ¬ G.Adj w u₀ := (Finset.mem_filter.mp h3).2.1
-    rcases Finset.mem_union.mp h12 with h1 | h2
-    · exact hnu (Finset.mem_filter.mp h1).2.1
-    · exact hnu (Finset.mem_filter.mp h2).2.1
+    rw [𝓀                   ]; intro w h12 h3
+    have hnu : ¬ G.Adj w u₀ := (𝒞.mp                 h3).2.1
+    rcases 𝓃.mp                h12 with h1 | h2
+    · exact hnu (𝒞.mp                 h1).2.1
+    · exact hnu (𝒞.mp                 h2).2.1
   have hdisj_2v : Disjoint A2 Av :=
-    Disjoint.mono_left Finset.subset_union_left hdisj_2u_v
+    Disjoint.mono_left 𝔁                        hdisj_2u_v
   have hdisj_uv : Disjoint Au Av :=
-    Disjoint.mono_left Finset.subset_union_right hdisj_2u_v
+    Disjoint.mono_left 𝔀                         hdisj_2u_v
   have hunion_RS : (A2 ∪ Au) ∪ Av = R_S := by
     ext w
-    simp only [Finset.mem_union, A2, Au, Av, Finset.mem_filter]
+    simp only [𝓃               , A2, Au, Av, 𝒞                ]
     constructor
     · rintro ((⟨hw, _⟩ | ⟨hw, _⟩) | ⟨hw, _⟩) <;> exact hw
     · intro hw
@@ -2381,198 +2388,198 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
         · exact Or.inl (Or.inl ⟨hw, hau', hav⟩)
         · exact Or.inr ⟨hw, hau', hav⟩
   have hRS_card : R_S.card = A2.card + Au.card + Av.card := by
-    rw [← hunion_RS, Finset.card_union_of_disjoint hdisj_2u_v, Finset.card_union_of_disjoint hdisj_2u]
+    rw [← hunion_RS, 𝒽                             hdisj_2u_v, 𝒽                             hdisj_2u]
   have hS_card : S.card = A2.card + Au.card + Av.card + 2 := by omega
   -- Twin neighborhood & disjointness properties:
   have hA2_disj : Disjoint A2 ({u₀, v₀} : Finset V) := by
-    rw [Finset.disjoint_left]
+    rw [𝓀                   ]
     intro w hw hmem
-    have hwR : w ∈ R_S := (Finset.mem_filter.mp hw).1
-    have hwv : w ≠ v₀ := (Finset.mem_erase.mp hwR).1
-    have hwu : w ≠ u₀ := (Finset.mem_erase.mp (Finset.mem_erase.mp hwR).2).1
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+    have hwR : w ∈ R_S := (𝒞.mp                 hw).1
+    have hwv : w ≠ v₀ := (𝒢.mp                hwR).1
+    have hwu : w ≠ u₀ := (𝒢.mp                (𝒢.mp                hwR).2).1
+    simp only [𝓔                , 𝒷                   ] at hmem
     rcases hmem with h1 | h2
     · exact hwu h1
     · exact hwv h2
   have hAu_disj : Disjoint Au ({u₀} : Finset V) := by
-    rw [Finset.disjoint_left]
+    rw [𝓀                   ]
     intro w hw hmem
-    have hwR : w ∈ R_S := (Finset.mem_filter.mp hw).1
-    have hwu : w ≠ u₀ := (Finset.mem_erase.mp (Finset.mem_erase.mp hwR).2).1
-    exact hwu (Finset.mem_singleton.mp hmem)
+    have hwR : w ∈ R_S := (𝒞.mp                 hw).1
+    have hwu : w ≠ u₀ := (𝒢.mp                (𝒢.mp                hwR).2).1
+    exact hwu (𝒷.mp                    hmem)
   have hAv_disj : Disjoint Av ({v₀} : Finset V) := by
-    rw [Finset.disjoint_left]
+    rw [𝓀                   ]
     intro w hw hmem
-    have hwR : w ∈ R_S := (Finset.mem_filter.mp hw).1
-    have hwv : w ≠ v₀ := (Finset.mem_erase.mp hwR).1
-    exact hwv (Finset.mem_singleton.mp hmem)
+    have hwR : w ∈ R_S := (𝒞.mp                 hw).1
+    have hwv : w ≠ v₀ := (𝒢.mp                hwR).1
+    exact hwv (𝒷.mp                    hmem)
   have hA2_nb : ∀ w ∈ A2, G.neighborFinset w = {u₀, v₀} := by
     intro w hw
-    rcases Finset.mem_filter.mp hw with ⟨hwR, hau, hav⟩
+    rcases 𝒞.mp                 hw with ⟨hwR, hau, hav⟩
     apply Finset.Subset.antisymm (hRS_nb_sub w hwR)
     intro z hz
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    simp only [𝓔                , 𝒷                   ] at hz
     rcases hz with h1 | h2
     · rw [h1]; exact (G.mem_neighborFinset w u₀).mpr hau
     · rw [h2]; exact (G.mem_neighborFinset w v₀).mpr hav
   have hAu_nb : ∀ w ∈ Au, G.neighborFinset w = {u₀} := by
     intro w hw
-    rcases Finset.mem_filter.mp hw with ⟨hwR, hau, hnav⟩
+    rcases 𝒞.mp                 hw with ⟨hwR, hau, hnav⟩
     ext z
-    simp only [Finset.mem_singleton]
+    simp only [𝒷                   ]
     constructor
     · intro hz
       have hsub := hRS_nb_sub w hwR hz
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hsub
+      simp only [𝓔                , 𝒷                   ] at hsub
       rcases hsub with h1 | h2
       · exact h1
       · exfalso; apply hnav; rw [← h2]; exact (G.mem_neighborFinset w z).mp hz
     · intro hz; rw [hz]; exact (G.mem_neighborFinset w u₀).mpr hau
   have hAv_nb : ∀ w ∈ Av, G.neighborFinset w = {v₀} := by
     intro w hw
-    rcases Finset.mem_filter.mp hw with ⟨hwR, hnau, hav⟩
+    rcases 𝒞.mp                 hw with ⟨hwR, hnau, hav⟩
     ext z
-    simp only [Finset.mem_singleton]
+    simp only [𝒷                   ]
     constructor
     · intro hz
       have hsub := hRS_nb_sub w hwR hz
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hsub
+      simp only [𝓔                , 𝒷                   ] at hsub
       rcases hsub with h1 | h2
       · exfalso; apply hnau; rw [← h1]; exact (G.mem_neighborFinset w z).mp hz
       · exact h2
     · intro hz; rw [hz]; exact (G.mem_neighborFinset w v₀).mpr hav
   have hA2_deg : ∀ w ∈ A2, G.degree w = 2 := by
     intro w hw
-    rw [← G.card_neighborFinset_eq_degree, hA2_nb w hw, Finset.card_pair huv]
+    rw [← G.card_neighborFinset_eq_degree, hA2_nb w hw, 𝓛                huv]
   have hAu_deg : ∀ w ∈ Au, G.degree w = 1 := by
     intro w hw
-    rw [← G.card_neighborFinset_eq_degree, hAu_nb w hw, Finset.card_singleton]
+    rw [← G.card_neighborFinset_eq_degree, hAu_nb w hw, 𝒴                    ]
   have hAv_deg : ∀ w ∈ Av, G.degree w = 1 := by
     intro w hw
-    rw [← G.card_neighborFinset_eq_degree, hAv_nb w hw, Finset.card_singleton]
+    rw [← G.card_neighborFinset_eq_degree, hAv_nb w hw, 𝒴                    ]
   -- Exact degrees of `u₀` and `v₀`, edge count `m`, and `∑ deg^2`:
   let eps_n : ℕ := if G.Adj u₀ v₀ then 1 else 0
   have hdu0_eq : G.degree u₀ = eps_n + A2.card + Au.card := by
     rw [← G.card_neighborFinset_eq_degree]
     have hpart : (G.neighborFinset u₀).filter (fun z => z ≠ v₀) = A2 ∪ Au := by
       ext z
-      simp only [Finset.mem_filter, SimpleGraph.mem_neighborFinset, Finset.mem_union, A2, Au]
+      simp only [𝒞                , SimpleGraph.mem_neighborFinset, 𝓃               , A2, Au]
       constructor
       · rintro ⟨hadj, hzv⟩
         have hzu : z ≠ u₀ := hadj.ne.symm
-        have hzS : z ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        have hzS : z ∈ S := 𝒞.mpr                 ⟨𝒩               _,
           (G.degree_pos_iff_exists_adj z).mpr ⟨u₀, hadj.symm⟩⟩
-        have hzR : z ∈ R_S := Finset.mem_erase.mpr ⟨hzv, Finset.mem_erase.mpr ⟨hzu, hzS⟩⟩
+        have hzR : z ∈ R_S := 𝒢.mpr                ⟨hzv, 𝒢.mpr                ⟨hzu, hzS⟩⟩
         by_cases hzv_adj : G.Adj z v₀
         · exact Or.inl ⟨hzR, hadj.symm, hzv_adj⟩
         · exact Or.inr ⟨hzR, hadj.symm, hzv_adj⟩
       · rintro (⟨hzR, hadj, _⟩ | ⟨hzR, hadj, _⟩)
-        · exact ⟨hadj.symm, (Finset.mem_erase.mp hzR).1⟩
-        · exact ⟨hadj.symm, (Finset.mem_erase.mp hzR).1⟩
+        · exact ⟨hadj.symm, (𝒢.mp                hzR).1⟩
+        · exact ⟨hadj.symm, (𝒢.mp                hzR).1⟩
     have hcard_ne : ((G.neighborFinset u₀).filter (fun z => z ≠ v₀)).card = A2.card + Au.card := by
-      rw [hpart, Finset.card_union_of_disjoint hdisj_2u]
+      rw [hpart, 𝒽                             hdisj_2u]
     have hcard_eq : ((G.neighborFinset u₀).filter (fun z => z = v₀)).card = eps_n := by
       by_cases hadj : G.Adj u₀ v₀
       · have hf : (G.neighborFinset u₀).filter (fun z => z = v₀) = {v₀} := by
-          ext z; simp only [Finset.mem_filter, SimpleGraph.mem_neighborFinset, Finset.mem_singleton]
+          ext z; simp only [𝒞                , SimpleGraph.mem_neighborFinset, 𝒷                   ]
           exact ⟨fun h => h.2, fun h => ⟨h ▸ hadj, h⟩⟩
-        rw [hf, Finset.card_singleton]; simp [eps_n, hadj]
+        rw [hf, 𝒴                    ]; simp [eps_n, hadj]
       · have hf : (G.neighborFinset u₀).filter (fun z => z = v₀) = ∅ := by
-          refine Finset.eq_empty_iff_forall_notMem.mpr fun z hz => ?_
-          rcases Finset.mem_filter.mp hz with ⟨hz1, rfl⟩
+          refine 𝓁.mpr                                 fun z hz => ?_
+          rcases 𝒞.mp                 hz with ⟨hz1, rfl⟩
           exact hadj ((G.mem_neighborFinset u₀ z).mp hz1)
-        rw [hf, Finset.card_empty]; simp [eps_n, hadj]
-    have htot : ((G.neighborFinset u₀).filter (fun z => z = v₀)).card + ((G.neighborFinset u₀).filter (fun z => z ≠ v₀)).card = (G.neighborFinset u₀).card := Finset.card_filter_add_card_filter_not _
+        rw [hf, 𝓭                ]; simp [eps_n, hadj]
+    have htot : ((G.neighborFinset u₀).filter (fun z => z = v₀)).card + ((G.neighborFinset u₀).filter (fun z => z ≠ v₀)).card = (G.neighborFinset u₀).card := 𝓠                                      _
     omega
   have hdv0_eq : G.degree v₀ = eps_n + A2.card + Av.card := by
     rw [← G.card_neighborFinset_eq_degree]
     have hpart : (G.neighborFinset v₀).filter (fun z => z ≠ u₀) = A2 ∪ Av := by
       ext z
-      simp only [Finset.mem_filter, SimpleGraph.mem_neighborFinset, Finset.mem_union, A2, Av]
+      simp only [𝒞                , SimpleGraph.mem_neighborFinset, 𝓃               , A2, Av]
       constructor
       · rintro ⟨hadj, hzu⟩
         have hzv : z ≠ v₀ := hadj.ne.symm
-        have hzS : z ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        have hzS : z ∈ S := 𝒞.mpr                 ⟨𝒩               _,
           (G.degree_pos_iff_exists_adj z).mpr ⟨v₀, hadj.symm⟩⟩
-        have hzR : z ∈ R_S := Finset.mem_erase.mpr ⟨hzv, Finset.mem_erase.mpr ⟨hzu, hzS⟩⟩
+        have hzR : z ∈ R_S := 𝒢.mpr                ⟨hzv, 𝒢.mpr                ⟨hzu, hzS⟩⟩
         by_cases hzu_adj : G.Adj z u₀
         · exact Or.inl ⟨hzR, hzu_adj, hadj.symm⟩
         · exact Or.inr ⟨hzR, hzu_adj, hadj.symm⟩
       · rintro (⟨hzR, _, hadj⟩ | ⟨hzR, _, hadj⟩)
-        · exact ⟨hadj.symm, (Finset.mem_erase.mp (Finset.mem_erase.mp hzR).2).1⟩
-        · exact ⟨hadj.symm, (Finset.mem_erase.mp (Finset.mem_erase.mp hzR).2).1⟩
+        · exact ⟨hadj.symm, (𝒢.mp                (𝒢.mp                hzR).2).1⟩
+        · exact ⟨hadj.symm, (𝒢.mp                (𝒢.mp                hzR).2).1⟩
     have hcard_ne : ((G.neighborFinset v₀).filter (fun z => z ≠ u₀)).card = A2.card + Av.card := by
-      rw [hpart, Finset.card_union_of_disjoint hdisj_2v]
+      rw [hpart, 𝒽                             hdisj_2v]
     have hcard_eq : ((G.neighborFinset v₀).filter (fun z => z = u₀)).card = eps_n := by
       by_cases hadj : G.Adj u₀ v₀
       · have hf : (G.neighborFinset v₀).filter (fun z => z = u₀) = {u₀} := by
-          ext z; simp only [Finset.mem_filter, SimpleGraph.mem_neighborFinset, Finset.mem_singleton]
+          ext z; simp only [𝒞                , SimpleGraph.mem_neighborFinset, 𝒷                   ]
           exact ⟨fun h => h.2, fun h => ⟨h ▸ hadj.symm, h⟩⟩
-        rw [hf, Finset.card_singleton]; simp [eps_n, hadj]
+        rw [hf, 𝒴                    ]; simp [eps_n, hadj]
       · have hf : (G.neighborFinset v₀).filter (fun z => z = u₀) = ∅ := by
-          refine Finset.eq_empty_iff_forall_notMem.mpr fun z hz => ?_
-          rcases Finset.mem_filter.mp hz with ⟨hz1, rfl⟩
+          refine 𝓁.mpr                                 fun z hz => ?_
+          rcases 𝒞.mp                 hz with ⟨hz1, rfl⟩
           exact hadj ((G.mem_neighborFinset v₀ z).mp hz1).symm
-        rw [hf, Finset.card_empty]; simp [eps_n, hadj]
-    have htot : ((G.neighborFinset v₀).filter (fun z => z = u₀)).card + ((G.neighborFinset v₀).filter (fun z => z ≠ u₀)).card = (G.neighborFinset v₀).card := Finset.card_filter_add_card_filter_not _
+        rw [hf, 𝓭                ]; simp [eps_n, hadj]
+    have htot : ((G.neighborFinset v₀).filter (fun z => z = u₀)).card + ((G.neighborFinset v₀).filter (fun z => z ≠ u₀)).card = (G.neighborFinset v₀).card := 𝓠                                      _
     omega
   have hm_eq : G.edgeFinset.card = eps_n + 2 * A2.card + Au.card + Av.card := by
     have h2m := G.sum_degrees_eq_twice_card_edges
     have hsum_S : ∑ v : V, G.degree v = ∑ v ∈ S, G.degree v := by
-      rw [← Finset.sum_subset (Finset.subset_univ S)]
+      rw [← 𝒬                 (𝒯                  S)]
       intro v _ hvS
       by_contra hne
-      exact hvS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, Nat.pos_of_ne_zero hne⟩)
-    have hS1 := (Finset.add_sum_erase S (fun v => G.degree v) hu0S).symm
-    have hS2 := (Finset.add_sum_erase (S.erase u₀) (fun v => G.degree v) hv0_er).symm
+      exact hvS (𝒞.mpr                 ⟨𝒩               _, 𝓏                  hne⟩)
+    have hS1 := (𝒦                    S (fun v => G.degree v) hu0S).symm
+    have hS2 := (𝒦                    (S.erase u₀) (fun v => G.degree v) hv0_er).symm
     change ∑ v ∈ S.erase u₀, G.degree v = G.degree v₀ + ∑ v ∈ R_S, G.degree v at hS2
     have hsum_RS : ∑ v ∈ R_S, G.degree v = 2 * A2.card + Au.card + Av.card := by
-      rw [← hunion_RS, Finset.sum_union hdisj_2u_v, Finset.sum_union hdisj_2u]
+      rw [← hunion_RS, 𝓚                hdisj_2u_v, 𝓚                hdisj_2u]
       have hs1 : ∑ w ∈ A2, G.degree w = 2 * A2.card := by
-        rw [Finset.sum_congr rfl hA2_deg, Finset.sum_const, smul_eq_mul, mul_comm]
+        rw [𝒜                rfl hA2_deg, 𝒵               , smul_eq_mul, mul_comm]
       have hs2 : ∑ w ∈ Au, G.degree w = Au.card := by
-        rw [Finset.sum_congr rfl hAu_deg, Finset.sum_const, smul_eq_mul, mul_one]
+        rw [𝒜                rfl hAu_deg, 𝒵               , smul_eq_mul, mul_one]
       have hs3 : ∑ w ∈ Av, G.degree w = Av.card := by
-        rw [Finset.sum_congr rfl hAv_deg, Finset.sum_const, smul_eq_mul, mul_one]
+        rw [𝒜                rfl hAv_deg, 𝒵               , smul_eq_mul, mul_one]
       omega
     omega
   have hsum_deg_sq : ∑ v : V, (G.degree v : ℝ) ^ 2 =
       (G.degree u₀ : ℝ) ^ 2 + (G.degree v₀ : ℝ) ^ 2 +
         4 * (A2.card : ℝ) + (Au.card : ℝ) + (Av.card : ℝ) := by
     have hsum_S : ∑ v : V, (G.degree v : ℝ) ^ 2 = ∑ v ∈ S, (G.degree v : ℝ) ^ 2 := by
-      rw [← Finset.sum_subset (Finset.subset_univ S)]
+      rw [← 𝒬                 (𝒯                  S)]
       intro v _ hvS
       have hd0 : G.degree v = 0 := by
         by_contra hne
-        exact hvS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, Nat.pos_of_ne_zero hne⟩)
+        exact hvS (𝒞.mpr                 ⟨𝒩               _, 𝓏                  hne⟩)
       simp [hd0]
-    have hS1 := (Finset.add_sum_erase S (fun v => (G.degree v : ℝ) ^ 2) hu0S).symm
-    have hS2 := (Finset.add_sum_erase (S.erase u₀) (fun v => (G.degree v : ℝ) ^ 2) hv0_er).symm
+    have hS1 := (𝒦                    S (fun v => (G.degree v : ℝ) ^ 2) hu0S).symm
+    have hS2 := (𝒦                    (S.erase u₀) (fun v => (G.degree v : ℝ) ^ 2) hv0_er).symm
     change ∑ v ∈ S.erase u₀, (G.degree v : ℝ) ^ 2 =
       (G.degree v₀ : ℝ) ^ 2 + ∑ v ∈ R_S, (G.degree v : ℝ) ^ 2 at hS2
     have hsum_RS : ∑ v ∈ R_S, (G.degree v : ℝ) ^ 2 =
         4 * (A2.card : ℝ) + (Au.card : ℝ) + (Av.card : ℝ) := by
-      rw [← hunion_RS, Finset.sum_union hdisj_2u_v, Finset.sum_union hdisj_2u]
+      rw [← hunion_RS, 𝓚                hdisj_2u_v, 𝓚                hdisj_2u]
       have hs1 : ∑ w ∈ A2, (G.degree w : ℝ) ^ 2 = 4 * (A2.card : ℝ) := by
         trans ∑ _w ∈ A2, (4 : ℝ)
-        · refine Finset.sum_congr rfl fun w hw => by rw [hA2_deg w hw]; norm_num
-        · rw [Finset.sum_const, nsmul_eq_mul, mul_comm]
+        · refine 𝒜                rfl fun w hw => by rw [hA2_deg w hw]; norm_num
+        · rw [𝒵               , nsmul_eq_mul, mul_comm]
       have hs2 : ∑ w ∈ Au, (G.degree w : ℝ) ^ 2 = (Au.card : ℝ) := by
         trans ∑ _w ∈ Au, (1 : ℝ)
-        · refine Finset.sum_congr rfl fun w hw => by rw [hAu_deg w hw]; norm_num
+        · refine 𝒜                rfl fun w hw => by rw [hAu_deg w hw]; norm_num
         · simp
       have hs3 : ∑ w ∈ Av, (G.degree w : ℝ) ^ 2 = (Av.card : ℝ) := by
         trans ∑ _w ∈ Av, (1 : ℝ)
-        · refine Finset.sum_congr rfl fun w hw => by rw [hAv_deg w hw]; norm_num
+        · refine 𝒜                rfl fun w hw => by rw [hAv_deg w hw]; norm_num
         · simp
       linarith
     linarith
 
   -- Spectral setup on `W_5`:
   let b := hL.eigenvectorBasis
-  let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
-  let j0 : Fin (Fintype.card V) := ⟨0, by omega⟩
-  let j1 : Fin (Fintype.card V) := ⟨1, by omega⟩
+  let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
+  let j0 : Fin (𝒥            V) := ⟨0, by omega⟩
+  let j1 : Fin (𝒥            V) := ⟨1, by omega⟩
   let i0 := e j0
   let i1 := e j1
   have hj01 : j0 ≠ j1 := by intro h; have hv : (0 : ℕ) = 1 := congrArg Fin.val h; omega
@@ -2581,44 +2588,44 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
     change hL.eigenvalues₀ (e.symm (e j0)) = lam0; rw [e.symm_apply_apply]
   have hlam1_eq : hL.eigenvalues i1 = lam1 := by
     change hL.eigenvalues₀ (e.symm (e j1)) = lam1; rw [e.symm_apply_apply]
-  have h01 : lam1 ≤ lam0 := hL.eigenvalues₀_antitone (show j0 ≤ j1 from Nat.zero_le 1)
+  have h01 : lam1 ≤ lam0 := hL.eigenvalues₀_antitone (show j0 ≤ j1 from 𝓙           1)
   have hlam0_gt2 : 2 < hL.eigenvalues i0 := by rw [hlam0_eq]; linarith
   have hlam1_gt2' : 2 < hL.eigenvalues i1 := by rw [hlam1_eq]; exact hlam1_gt2
   have hlam0_ne : hL.eigenvalues i0 ≠ 0 := by linarith
   have hlam1_ne : hL.eigenvalues i1 ≠ 0 := by linarith
 
   have hk_pos : (0 : ℝ) < S.card := by exact_mod_cast (show 0 < S.card by omega)
-  let inv_s : ℝ := (Real.sqrt (S.card : ℝ))⁻¹
+  let inv_s : ℝ := (𝓈         (S.card : ℝ))⁻¹
   have hinv_sq : inv_s ^ 2 * (S.card : ℝ) = 1 := by
     dsimp [inv_s]
-    rw [inv_pow, Real.sq_sqrt (le_of_lt hk_pos), inv_mul_cancel₀ (ne_of_gt hk_pos)]
+    rw [inv_pow, 𝓖            (le_of_lt hk_pos), inv_mul_cancel₀ (ne_of_gt hk_pos)]
   let cS : EuclideanSpace ℝ V := WithLp.toLp 2 (fun v => if v ∈ S then inv_s else 0)
   have hcS_inner_self : inner ℝ cS cS = 1 := by
     rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
     change ∑ v : V, (if v ∈ S then inv_s else 0) * (if v ∈ S then inv_s else 0) = 1
-    rw [← Finset.sum_subset (Finset.subset_univ S)]
+    rw [← 𝒬                 (𝒯                  S)]
     · trans ∑ _v ∈ S, inv_s ^ 2
-      · exact Finset.sum_congr rfl fun v hv => by simp [hv, pow_two]
-      · rw [Finset.sum_const, nsmul_eq_mul, mul_comm, hinv_sq]
+      · exact 𝒜                rfl fun v hv => by simp [hv, pow_two]
+      · rw [𝒵               , nsmul_eq_mul, mul_comm, hinv_sq]
     · intro v _ hvS; simp [hvS]
   have hcS_mul : (G.lapMatrix ℝ).mulVec cS.ofLp = 0 := by
     ext u
     rw [Pi.zero_apply, lap_mulVec_apply]
-    refine Finset.sum_eq_zero fun w hw => ?_
+    refine 𝒹                  fun w hw => ?_
     have hadj : G.Adj u w := (G.mem_neighborFinset u w).mp hw
-    have huS : u ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, (G.degree_pos_iff_exists_adj u).mpr ⟨w, hadj⟩⟩
-    have hwS : w ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, (G.degree_pos_iff_exists_adj w).mpr ⟨u, hadj.symm⟩⟩
+    have huS : u ∈ S := 𝒞.mpr                 ⟨𝒩               _, (G.degree_pos_iff_exists_adj u).mpr ⟨w, hadj⟩⟩
+    have hwS : w ∈ S := 𝒞.mpr                 ⟨𝒩               _, (G.degree_pos_iff_exists_adj w).mpr ⟨u, hadj.symm⟩⟩
     change (if u ∈ S then inv_s else 0) - (if w ∈ S then inv_s else 0) = 0
     simp [huS, hwS]
   have heig_supp : ∀ i : V, hL.eigenvalues i ≠ 0 → ∀ v : V, v ∉ S → (b i).ofLp v = 0 := by
     intro i hne v hvS
     have hdeg0 : G.degree v = 0 := by
       by_contra hd0
-      exact hvS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, Nat.pos_of_ne_zero hd0⟩)
+      exact hvS (𝒞.mpr                 ⟨𝒩               _, 𝓏                  hd0⟩)
     have hempty : G.neighborFinset v = ∅ :=
-      Finset.card_eq_zero.mp (by rw [G.card_neighborFinset_eq_degree, hdeg0])
+      𝓍.mp                   (by rw [G.card_neighborFinset_eq_degree, hdeg0])
     have hm1 : (G.lapMatrix ℝ).mulVec (b i).ofLp v = 0 := by
-      rw [lap_mulVec_apply, hempty, Finset.sum_empty]
+      rw [lap_mulVec_apply, hempty, 𝓯               ]
     have hm2 : (G.lapMatrix ℝ).mulVec (b i).ofLp v = hL.eigenvalues i * (b i).ofLp v := by
       simpa using congrArg (fun f => f v) (hL.mulVec_eigenvectorBasis i)
     rw [hm1] at hm2
@@ -2633,13 +2640,13 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
     have hd2 : dotProduct cS.ofLp ((G.lapMatrix ℝ).mulVec (b i).ofLp) = 0 := by
       have hcomm : dotProduct cS.ofLp ((G.lapMatrix ℝ).mulVec (b i).ofLp) =
           dotProduct ((G.lapMatrix ℝ).mulVec cS.ofLp) (b i).ofLp := by
-        simp only [dotProduct, Matrix.mulVec]
+        simp only [dotProduct, 𝓢            ]
         trans ∑ v : V, ∑ w : V, cS.ofLp v * ((G.lapMatrix ℝ) v w * (b i).ofLp w)
-        · refine Finset.sum_congr rfl fun v _ => Finset.mul_sum _ _ _
-        · rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun w _ => ?_
-          rw [Finset.sum_mul]
-          refine Finset.sum_congr rfl fun v _ => ?_
+        · refine 𝒜                rfl fun v _ => 𝒾              _ _ _
+        · rw [𝓆              ]
+          refine 𝒜                rfl fun w _ => ?_
+          rw [𝓑             ]
+          refine 𝒜                rfl fun v _ => ?_
           have hvw : (G.lapMatrix ℝ) v w = (G.lapMatrix ℝ) w v := by
             simpa using congrFun (congrFun hsymm w) v
           rw [hvw]; ring
@@ -2649,42 +2656,42 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
 
   -- Orthogonality of `cS, b i0, b i1` to `devT A2, devT Au, devT Av`:
   have hA2_sub_S : A2 ⊆ S :=
-    (Finset.filter_subset _ _).trans ((Finset.erase_subset _ _).trans (Finset.erase_subset _ _))
+    (𝓗                    _ _).trans ((𝓌                   _ _).trans (𝓌                   _ _))
   have hAu_sub_S : Au ⊆ S :=
-    (Finset.filter_subset _ _).trans ((Finset.erase_subset _ _).trans (Finset.erase_subset _ _))
+    (𝓗                    _ _).trans ((𝓌                   _ _).trans (𝓌                   _ _))
   have hAv_sub_S : Av ⊆ S :=
-    (Finset.filter_subset _ _).trans ((Finset.erase_subset _ _).trans (Finset.erase_subset _ _))
+    (𝓗                    _ _).trans ((𝓌                   _ _).trans (𝓌                   _ _))
   have hcS_orth_devT : ∀ (T : Finset V), T ⊆ S → ∀ x : V → ℝ, inner ℝ cS (devT T x) = 0 := by
     intro T hTS x
     simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct]
-    rw [← Finset.sum_subset (Finset.subset_univ T)]
+    rw [← 𝒬                 (𝒯                  T)]
     · trans ∑ w ∈ T, (devT T x).ofLp w * inv_s
-      · refine Finset.sum_congr rfl fun w hw => ?_
+      · refine 𝒜                rfl fun w hw => ?_
         have hwS : w ∈ S := hTS hw
         change (devT T x).ofLp w * (if w ∈ S then inv_s else 0) = _
         simp [hwS]
-      · rw [← Finset.sum_mul, devT_sum_eq_zero T x, zero_mul]
+      · rw [← 𝓑             , devT_sum_eq_zero T x, zero_mul]
     · intro v _ hvT
       have hz : (devT T x).ofLp v = 0 := by change (if v ∈ T then _ else 0) = 0; simp [hvT]
       rw [hz, zero_mul]
   have hi_gt2_orth_A2 : ∀ i : V, 2 < hL.eigenvalues i → ∀ x : V → ℝ, inner ℝ (b i) (devT A2 x) = 0 := by
     intro i hgt x
     have h0 := eig_inner_devT_eq G hA2_disj hA2_nb i x
-    rw [Finset.card_pair huv] at h0
+    rw [𝓛                huv] at h0
     change (hL.eigenvalues i - ((2 : ℕ) : ℝ)) * inner ℝ (b i) (devT A2 x) = 0 at h0
     have hne : hL.eigenvalues i - ((2 : ℕ) : ℝ) ≠ 0 := by norm_num; linarith
     exact (mul_eq_zero.mp h0).resolve_left hne
   have hi_gt2_orth_Au : ∀ i : V, 2 < hL.eigenvalues i → ∀ x : V → ℝ, inner ℝ (b i) (devT Au x) = 0 := by
     intro i hgt x
     have h0 := eig_inner_devT_eq G hAu_disj hAu_nb i x
-    rw [Finset.card_singleton] at h0
+    rw [𝒴                    ] at h0
     change (hL.eigenvalues i - ((1 : ℕ) : ℝ)) * inner ℝ (b i) (devT Au x) = 0 at h0
     have hne : hL.eigenvalues i - ((1 : ℕ) : ℝ) ≠ 0 := by norm_num; linarith
     exact (mul_eq_zero.mp h0).resolve_left hne
   have hi_gt2_orth_Av : ∀ i : V, 2 < hL.eigenvalues i → ∀ x : V → ℝ, inner ℝ (b i) (devT Av x) = 0 := by
     intro i hgt x
     have h0 := eig_inner_devT_eq G hAv_disj hAv_nb i x
-    rw [Finset.card_singleton] at h0
+    rw [𝒴                    ] at h0
     change (hL.eigenvalues i - ((1 : ℕ) : ℝ)) * inner ℝ (b i) (devT Av x) = 0 at h0
     have hne : hL.eigenvalues i - ((1 : ℕ) : ℝ) ≠ 0 := by norm_num; linarith
     exact (mul_eq_zero.mp h0).resolve_left hne
@@ -2714,14 +2721,14 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
     have hpS_self : inner ℝ pS pS = ∑ v ∈ S, ((b i).ofLp v) ^ 2 := by
       rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
       change ∑ v : V, (if v ∈ S then (b i).ofLp v else 0) * (if v ∈ S then (b i).ofLp v else 0) = _
-      rw [← Finset.sum_subset (Finset.subset_univ S)]
-      · exact Finset.sum_congr rfl fun v hv => by simp [hv, pow_two]
+      rw [← 𝒬                 (𝒯                  S)]
+      · exact 𝒜                rfl fun v hv => by simp [hv, pow_two]
       · intro v _ hvS; simp [hvS]
     have hpS_inner : ∀ u : EuclideanSpace ℝ V, (∀ v : V, v ∉ S → u.ofLp v = 0) →
         inner ℝ pS u = inner ℝ (b i) u := by
       intro u hu_supp
       simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct]
-      refine Finset.sum_congr rfl fun v _ => ?_
+      refine 𝒜                rfl fun v _ => ?_
       change u.ofLp v * (if v ∈ S then (b i).ofLp v else 0) = u.ofLp v * (b i).ofLp v
       by_cases hv : v ∈ S
       · simp [hv]
@@ -2802,12 +2809,12 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
     have hle : ∑ v ∈ S, ((b i).ofLp v) ^ 2 ≤ 1 := by
       calc
         ∑ v ∈ S, ((b i).ofLp v) ^ 2 ≤ ∑ v : V, ((b i).ofLp v) ^ 2 :=
-          Finset.sum_le_univ_sum_of_nonneg fun v => sq_nonneg _
+          𝓉                                fun v => sq_nonneg _
         _ = 1 := by
           have hn := b.orthonormal.1 i
           have hsq : ‖b i‖ ^ 2 = 1 := by rw [hn]; ring
           rw [EuclideanSpace.norm_sq_eq] at hsq
-          simpa [Real.norm_eq_abs, sq_abs] using hsq
+          simpa [𝒱               , sq_abs] using hsq
     dsimp [q_S]
     nlinarith [sq_nonneg (inner ℝ (b i) cS), sq_nonneg (inner ℝ (b i) (b i0)),
       sq_nonneg (inner ℝ (b i) (b i1))]
@@ -2818,8 +2825,8 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
       have hn := b.orthonormal.1 i
       have hsq : ‖b i‖ ^ 2 = 1 := by rw [hn]; ring
       rw [EuclideanSpace.norm_sq_eq] at hsq
-      simpa [Real.norm_eq_abs, sq_abs] using hsq
-    rw [← hall, Finset.sum_subset (Finset.subset_univ S)]
+      simpa [𝒱               , sq_abs] using hsq
+    rw [← hall, 𝒬                 (𝒯                  S)]
     intro v _ hvS
     rw [heig_supp i hne v hvS]; ring
 
@@ -2836,30 +2843,30 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
     have h4 : inner ℝ (b i1) (b i1) = 1 := by rw [real_inner_self_eq_norm_sq, b.orthonormal.1 i1, one_pow]
     dsimp [q_S]; rw [h1, h2, h3, h4]; ring
 
-  let R_idx : Finset V := (Finset.univ.erase i0).erase i1
-  have hi1_mem_er0 : i1 ∈ Finset.univ.erase i0 :=
-    Finset.mem_erase.mpr ⟨hi01.symm, Finset.mem_univ _⟩
+  let R_idx : Finset V := (𝒪.erase           i0).erase i1
+  have hi1_mem_er0 : i1 ∈ 𝒪.erase           i0 :=
+    𝒢.mpr                ⟨hi01.symm, 𝒩               _⟩
 
   have hsum_var_R_A2 : ∑ i ∈ R_idx, varT A2 (b i).ofLp =
       if A2.Nonempty then (A2.card : ℝ) - 1 else 0 := by
-    have h1 := Finset.add_sum_erase (Finset.univ.erase i0) (fun i => varT A2 (b i).ofLp) hi1_mem_er0
-    have h2 := Finset.add_sum_erase Finset.univ (fun i => varT A2 (b i).ofLp) (Finset.mem_univ i0)
+    have h1 := 𝒦                    (𝒪.erase           i0) (fun i => varT A2 (b i).ofLp) hi1_mem_er0
+    have h2 := 𝒦                    𝒪           (fun i => varT A2 (b i).ofLp) (𝒩               i0)
     change varT A2 (b i1).ofLp + ∑ i ∈ R_idx, varT A2 (b i).ofLp = _ at h1
     rw [sum_eigvec_varT hL A2, hvar_i0_A2] at h2
     rw [hvar_i1_A2] at h1
     linarith
   have hsum_var_R_Au : ∑ i ∈ R_idx, varT Au (b i).ofLp =
       if Au.Nonempty then (Au.card : ℝ) - 1 else 0 := by
-    have h1 := Finset.add_sum_erase (Finset.univ.erase i0) (fun i => varT Au (b i).ofLp) hi1_mem_er0
-    have h2 := Finset.add_sum_erase Finset.univ (fun i => varT Au (b i).ofLp) (Finset.mem_univ i0)
+    have h1 := 𝒦                    (𝒪.erase           i0) (fun i => varT Au (b i).ofLp) hi1_mem_er0
+    have h2 := 𝒦                    𝒪           (fun i => varT Au (b i).ofLp) (𝒩               i0)
     change varT Au (b i1).ofLp + ∑ i ∈ R_idx, varT Au (b i).ofLp = _ at h1
     rw [sum_eigvec_varT hL Au, hvar_i0_Au] at h2
     rw [hvar_i1_Au] at h1
     linarith
   have hsum_var_R_Av : ∑ i ∈ R_idx, varT Av (b i).ofLp =
       if Av.Nonempty then (Av.card : ℝ) - 1 else 0 := by
-    have h1 := Finset.add_sum_erase (Finset.univ.erase i0) (fun i => varT Av (b i).ofLp) hi1_mem_er0
-    have h2 := Finset.add_sum_erase Finset.univ (fun i => varT Av (b i).ofLp) (Finset.mem_univ i0)
+    have h1 := 𝒦                    (𝒪.erase           i0) (fun i => varT Av (b i).ofLp) hi1_mem_er0
+    have h2 := 𝒦                    𝒪           (fun i => varT Av (b i).ofLp) (𝒩               i0)
     change varT Av (b i1).ofLp + ∑ i ∈ R_idx, varT Av (b i).ofLp = _ at h1
     rw [sum_eigvec_varT hL Av, hvar_i0_Av] at h2
     rw [hvar_i1_Av] at h1
@@ -2867,8 +2874,8 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
 
   have hqS_rest_mul : ∀ i ∈ R_idx, hL.eigenvalues i * q_S i = hL.eigenvalues i := by
     intro i hi
-    have hi1 : i ≠ i1 := (Finset.mem_erase.mp hi).1
-    have hi0 : i ≠ i0 := (Finset.mem_erase.mp (Finset.mem_erase.mp hi).2).1
+    have hi1 : i ≠ i1 := (𝒢.mp                hi).1
+    have hi0 : i ≠ i0 := (𝒢.mp                (𝒢.mp                hi).2).1
     by_cases hne : hL.eigenvalues i = 0
     · simp [hne]
     · have h1 := hnorm_S_of_ne i hne
@@ -2882,13 +2889,13 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
       hL.eigenvalues i - 2 * varT A2 (b i).ofLp - varT Au (b i).ofLp - varT Av (b i).ofLp := by
     intro i hi
     have hmA2 := (eig_mul_varT_eq G hA2_disj hA2_nb i).1
-    rw [Finset.card_pair huv] at hmA2
+    rw [𝓛                huv] at hmA2
     change hL.eigenvalues i * varT A2 (b i).ofLp = ((2 : ℕ) : ℝ) * varT A2 (b i).ofLp at hmA2
     have hmAu := (eig_mul_varT_eq G hAu_disj hAu_nb i).1
-    rw [Finset.card_singleton] at hmAu
+    rw [𝒴                    ] at hmAu
     change hL.eigenvalues i * varT Au (b i).ofLp = ((1 : ℕ) : ℝ) * varT Au (b i).ofLp at hmAu
     have hmAv := (eig_mul_varT_eq G hAv_disj hAv_nb i).1
-    rw [Finset.card_singleton] at hmAv
+    rw [𝒴                    ] at hmAv
     change hL.eigenvalues i * varT Av (b i).ofLp = ((1 : ℕ) : ℝ) * varT Av (b i).ofLp at hmAv
     dsimp [q_vc]
     rw [mul_sub, mul_sub, mul_sub, hqS_rest_mul i hi, hmA2, hmAu, hmAv]
@@ -2897,12 +2904,12 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
   have hsum_eig_all : ∑ i : V, hL.eigenvalues i = 2 * (G.edgeFinset.card : ℝ) := by
     have h0 := OMA.R_wp_brouwer_s_conjecture_R1.brouwer_sum_eigenvalues₀_eq_twice_edges G
     rw [← h0]
-    exact Fintype.sum_equiv e.symm _ _ fun _ => rfl
+    exact 𝓒                 e.symm _ _ fun _ => rfl
 
   have hsum_eig_R : ∑ i ∈ R_idx, hL.eigenvalues i =
       2 * (G.edgeFinset.card : ℝ) - lam0 - lam1 := by
-    have h1 := Finset.add_sum_erase (Finset.univ.erase i0) (fun i => hL.eigenvalues i) hi1_mem_er0
-    have h2 := Finset.add_sum_erase Finset.univ (fun i => hL.eigenvalues i) (Finset.mem_univ i0)
+    have h1 := 𝒦                    (𝒪.erase           i0) (fun i => hL.eigenvalues i) hi1_mem_er0
+    have h2 := 𝒦                    𝒪           (fun i => hL.eigenvalues i) (𝒩               i0)
     change hL.eigenvalues i1 + ∑ i ∈ R_idx, hL.eigenvalues i = _ at h1
     rw [hlam0_eq] at h2
     rw [hlam1_eq] at h1
@@ -2913,8 +2920,8 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
         2 * (if A2.Nonempty then (A2.card : ℝ) - 1 else 0) -
         (if Au.Nonempty then (Au.card : ℝ) - 1 else 0) -
         (if Av.Nonempty then (Av.card : ℝ) - 1 else 0) := by
-    rw [Finset.sum_congr rfl heig_q_vc]
-    simp only [Finset.sum_sub_distrib, ← Finset.mul_sum, hsum_eig_R,
+    rw [𝒜                rfl heig_q_vc]
+    simp only [𝒲                     , ← 𝒾             , hsum_eig_R,
       hsum_var_R_A2, hsum_var_R_Au, hsum_var_R_Av]
 
   -- Check `eps_n ≤ Au.card` (from `hno_cone v₀`) and `Au.card ≤ Av.card` (from `hdeg_uv`):
@@ -2926,16 +2933,16 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
   -- Split into degenerate (`A2 = ∅ ∨ Au = ∅ ∨ Av = ∅`) vs nondegenerate (`1 ≤ k2, ku, kv`):
   by_cases hdeg_case : A2.card = 0 ∨ Au.card = 0 ∨ Av.card = 0
   · have hsum_nn : 0 ≤ ∑ i ∈ R_idx, hL.eigenvalues i * q_vc i :=
-      Finset.sum_nonneg fun i _ => mul_nonneg (lap_eigenvalues_nonneg G i) (hq_vc_nonneg i)
+      𝓘                 fun i _ => mul_nonneg (lap_eigenvalues_nonneg G i) (hq_vc_nonneg i)
     rw [hsum_eig_qvc] at hsum_nn
     -- Convert `if T.Nonempty then (T.card : ℝ) - 1 else 0` to `((T.card - 1 : ℕ) : ℝ)`:
     have hc_nat : ∀ T : Finset V,
         (if T.Nonempty then (T.card : ℝ) - 1 else 0) = ((T.card - 1 : ℕ) : ℝ) := by
       intro T
       by_cases hne : T.Nonempty
-      · have hpos : 1 ≤ T.card := Finset.Nonempty.card_pos hne
+      · have hpos : 1 ≤ T.card := 𝓐                        hne
         simp [hne, Nat.cast_sub hpos]
-      · have hemp : T.card = 0 := Finset.card_eq_zero.mpr (Finset.not_nonempty_iff_eq_empty.mp hne)
+      · have hemp : T.card = 0 := 𝓍.mpr                   (𝓊.mp                                hne)
         simp [hne, hemp]
     rw [hc_nat A2, hc_nat Au, hc_nat Av] at hsum_nn
     have hnat_bound : 2 * G.edgeFinset.card ≤
@@ -2950,40 +2957,40 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
     have hk2_1 : 1 ≤ A2.card := by omega
     have hku_1 : 1 ≤ Au.card := by omega
     have hkv_1 : 1 ≤ Av.card := by omega
-    have hA2_ne : A2.Nonempty := Finset.card_pos.mp (by omega)
-    have hAu_ne : Au.Nonempty := Finset.card_pos.mp (by omega)
-    have hAv_ne : Av.Nonempty := Finset.card_pos.mp (by omega)
+    have hA2_ne : A2.Nonempty := 𝓇.mp               (by omega)
+    have hAu_ne : Au.Nonempty := 𝓇.mp               (by omega)
+    have hAv_ne : Av.Nonempty := 𝓇.mp               (by omega)
     have hsum_qS_all : ∑ i : V, q_S i = (S.card : ℝ) - 3 := by
       have hs1 : ∑ i : V, ∑ v ∈ S, ((b i).ofLp v) ^ 2 = (S.card : ℝ) := by
-        rw [Finset.sum_comm]
+        rw [𝓆              ]
         trans ∑ _v ∈ S, (1 : ℝ)
-        · exact Finset.sum_congr rfl fun v _ => sum_eigvec_apply_sq hL v
+        · exact 𝒜                rfl fun v _ => sum_eigvec_apply_sq hL v
         · simp
       have hsC : ∑ i : V, (inner ℝ (b i) cS) ^ 2 = 1 := by
         have hp := b.sum_sq_norm_inner_right cS
         have hn : ‖cS‖ ^ 2 = 1 := by rw [← real_inner_self_eq_norm_sq, hcS_inner_self]
-        simpa [Real.norm_eq_abs, sq_abs, hn] using hp
+        simpa [𝒱               , sq_abs, hn] using hp
       have hs0 : ∑ i : V, (inner ℝ (b i) (b i0)) ^ 2 = 1 := by
         have hp := b.sum_sq_norm_inner_right (b i0)
         have hn : ‖b i0‖ ^ 2 = 1 := by rw [b.orthonormal.1 i0]; ring
-        simpa [Real.norm_eq_abs, sq_abs, hn] using hp
+        simpa [𝒱               , sq_abs, hn] using hp
       have hs1' : ∑ i : V, (inner ℝ (b i) (b i1)) ^ 2 = 1 := by
         have hp := b.sum_sq_norm_inner_right (b i1)
         have hn : ‖b i1‖ ^ 2 = 1 := by rw [b.orthonormal.1 i1]; ring
-        simpa [Real.norm_eq_abs, sq_abs, hn] using hp
+        simpa [𝒱               , sq_abs, hn] using hp
       dsimp [q_S]
-      simp only [Finset.sum_sub_distrib, hs1, hsC, hs0, hs1']
+      simp only [𝒲                     , hs1, hsC, hs0, hs1']
       ring
     have hsum_qS_R : ∑ i ∈ R_idx, q_S i = (S.card : ℝ) - 3 := by
-      have h1 := Finset.add_sum_erase (Finset.univ.erase i0) q_S hi1_mem_er0
-      have h2 := Finset.add_sum_erase Finset.univ q_S (Finset.mem_univ i0)
+      have h1 := 𝒦                    (𝒪.erase           i0) q_S hi1_mem_er0
+      have h2 := 𝒦                    𝒪           q_S (𝒩               i0)
       change q_S i1 + ∑ i ∈ R_idx, q_S i = _ at h1
       linarith
     have hS_real : (S.card : ℝ) = (A2.card : ℝ) + (Au.card : ℝ) + (Av.card : ℝ) + 2 := by
       exact_mod_cast hS_card
     have hsum_qvc_R : ∑ i ∈ R_idx, q_vc i = 2 := by
       dsimp [q_vc]
-      simp only [Finset.sum_sub_distrib, hsum_qS_R, hsum_var_R_A2, hsum_var_R_Au, hsum_var_R_Av,
+      simp only [𝒲                     , hsum_qS_R, hsum_var_R_A2, hsum_var_R_Au, hsum_var_R_Av,
         if_pos hA2_ne, if_pos hAu_ne, if_pos hAv_ne, hS_real]
       ring
     have heig_sq_qvc : ∀ i ∈ R_idx, (hL.eigenvalues i) ^ 2 * q_vc i ≤
@@ -2991,13 +2998,13 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
           varT Au (b i).ofLp - varT Av (b i).ofLp := by
       intro i _
       have hmA2 := (eig_mul_varT_eq G hA2_disj hA2_nb i).2
-      rw [Finset.card_pair huv] at hmA2
+      rw [𝓛                huv] at hmA2
       change (hL.eigenvalues i) ^ 2 * varT A2 (b i).ofLp = ((2 : ℕ) : ℝ) ^ 2 * varT A2 (b i).ofLp at hmA2
       have hmAu := (eig_mul_varT_eq G hAu_disj hAu_nb i).2
-      rw [Finset.card_singleton] at hmAu
+      rw [𝒴                    ] at hmAu
       change (hL.eigenvalues i) ^ 2 * varT Au (b i).ofLp = ((1 : ℕ) : ℝ) ^ 2 * varT Au (b i).ofLp at hmAu
       have hmAv := (eig_mul_varT_eq G hAv_disj hAv_nb i).2
-      rw [Finset.card_singleton] at hmAv
+      rw [𝒴                    ] at hmAv
       change (hL.eigenvalues i) ^ 2 * varT Av (b i).ofLp = ((1 : ℕ) : ℝ) ^ 2 * varT Av (b i).ofLp at hmAv
       have hq1 : (hL.eigenvalues i) ^ 2 * q_S i ≤ (hL.eigenvalues i) ^ 2 := by
         nlinarith [hq_S_le_one i, sq_nonneg (hL.eigenvalues i)]
@@ -3008,8 +3015,8 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
     have hsum_sq_R_base : ∑ i ∈ R_idx, (hL.eigenvalues i) ^ 2 =
         (∑ v : V, (G.degree v : ℝ) ^ 2) + 2 * (G.edgeFinset.card : ℝ) - lam0 ^ 2 - lam1 ^ 2 := by
       have hall := lap_sum_eigenvalues_sq G
-      have h1 := Finset.add_sum_erase (Finset.univ.erase i0) (fun i => (hL.eigenvalues i) ^ 2) hi1_mem_er0
-      have h2 := Finset.add_sum_erase Finset.univ (fun i => (hL.eigenvalues i) ^ 2) (Finset.mem_univ i0)
+      have h1 := 𝒦                    (𝒪.erase           i0) (fun i => (hL.eigenvalues i) ^ 2) hi1_mem_er0
+      have h2 := 𝒦                    𝒪           (fun i => (hL.eigenvalues i) ^ 2) (𝒩               i0)
       change (hL.eigenvalues i1) ^ 2 + ∑ i ∈ R_idx, (hL.eigenvalues i) ^ 2 = _ at h1
       rw [hlam0_eq] at h2
       rw [hlam1_eq] at h1
@@ -3017,23 +3024,23 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
     have hsum_sq_qvc : ∑ i ∈ R_idx, (hL.eigenvalues i) ^ 2 * q_vc i ≤
         (∑ v : V, (G.degree v : ℝ) ^ 2) + 2 * (G.edgeFinset.card : ℝ) - lam0 ^ 2 - lam1 ^ 2 -
           4 * ((A2.card : ℝ) - 1) - ((Au.card : ℝ) - 1) - ((Av.card : ℝ) - 1) := by
-      have hle := Finset.sum_le_sum heig_sq_qvc
-      simp only [Finset.sum_sub_distrib, ← Finset.mul_sum, hsum_sq_R_base,
+      have hle := 𝒰                 heig_sq_qvc
+      simp only [𝒲                     , ← 𝒾             , hsum_sq_R_base,
         hsum_var_R_A2, hsum_var_R_Au, hsum_var_R_Av, if_pos hA2_ne, if_pos hAu_ne, if_pos hAv_ne] at hle
       exact hle
-    have hcs := Finset.sum_mul_sq_le_sq_mul_sq R_idx
-      (fun i => hL.eigenvalues i * Real.sqrt (q_vc i)) (fun i => Real.sqrt (q_vc i))
-    have hlhs_cs : (∑ i ∈ R_idx, (hL.eigenvalues i * Real.sqrt (q_vc i)) * Real.sqrt (q_vc i)) =
+    have hcs := 𝓦                              R_idx
+      (fun i => hL.eigenvalues i * 𝓈         (q_vc i)) (fun i => 𝓈         (q_vc i))
+    have hlhs_cs : (∑ i ∈ R_idx, (hL.eigenvalues i * 𝓈         (q_vc i)) * 𝓈         (q_vc i)) =
         ∑ i ∈ R_idx, hL.eigenvalues i * q_vc i := by
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [mul_assoc, Real.mul_self_sqrt (hq_vc_nonneg i)]
-    have hrhs1 : ∑ i ∈ R_idx, (hL.eigenvalues i * Real.sqrt (q_vc i)) ^ 2 =
+      refine 𝒜                rfl fun i _ => ?_
+      rw [mul_assoc, 𝓮                  (hq_vc_nonneg i)]
+    have hrhs1 : ∑ i ∈ R_idx, (hL.eigenvalues i * 𝓈         (q_vc i)) ^ 2 =
         ∑ i ∈ R_idx, (hL.eigenvalues i) ^ 2 * q_vc i := by
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [mul_pow, Real.sq_sqrt (hq_vc_nonneg i)]
-    have hrhs2 : ∑ i ∈ R_idx, (Real.sqrt (q_vc i)) ^ 2 = 2 := by
+      refine 𝒜                rfl fun i _ => ?_
+      rw [mul_pow, 𝓖            (hq_vc_nonneg i)]
+    have hrhs2 : ∑ i ∈ R_idx, (𝓈         (q_vc i)) ^ 2 = 2 := by
       rw [← hsum_qvc_R]
-      exact Finset.sum_congr rfl fun i _ => Real.sq_sqrt (hq_vc_nonneg i)
+      exact 𝒜                rfl fun i _ => 𝓖            (hq_vc_nonneg i)
     rw [hlhs_cs, hrhs1, hrhs2] at hcs
     -- Apply `vc2_real_contradiction`:
     let a : ℝ := (A2.card : ℝ) - 1
@@ -3096,47 +3103,47 @@ lemma vc2_bound_ordered (G : SimpleGraph V) [DecidableRel G.Adj]
     exact hres
 
 lemma non_vc2_bound (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hV4 : 4 ≤ Fintype.card V) (hm4 : 4 ≤ G.edgeFinset.card)
-    (hk5 : 5 ≤ (Finset.univ.filter fun v : V => 0 < G.degree v).card)
-    (hm_sparse : G.edgeFinset.card ≤ 2 * (Finset.univ.filter fun v : V => 0 < G.degree v).card - 4)
+    (hV4 : 4 ≤ 𝒥            V) (hm4 : 4 ≤ G.edgeFinset.card)
+    (hk5 : 5 ≤ (𝒪.filter           fun v : V => 0 < G.degree v).card)
+    (hm_sparse : G.edgeFinset.card ≤ 2 * (𝒪.filter           fun v : V => 0 < G.degree v).card - 4)
     (hlam1_pos : 0 < (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨1, by omega⟩)
-    (hno_cone : ∀ v : V, G.degree v + 1 < (Finset.univ.filter fun u : V => 0 < G.degree u).card)
+    (hno_cone : ∀ v : V, G.degree v + 1 < (𝒪.filter           fun u : V => 0 < G.degree u).card)
     (hno_star : ∀ v : V, G.degree v + 1 < G.edgeFinset.card)
     (hnot_vc2 : ¬ ∃ u₀ v₀ : V, u₀ ≠ v₀ ∧ ∀ a b : V, G.Adj a b → a = u₀ ∨ a = v₀ ∨ b = u₀ ∨ b = v₀) :
     (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, by omega⟩ +
       (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨1, by omega⟩ ≤
         (G.edgeFinset.card : ℝ) + 3 := by
   let hL := G.isHermitian_lapMatrix (R := ℝ)
-  let S := Finset.univ.filter fun v : V => 0 < G.degree v
+  let S := 𝒪.filter           fun v : V => 0 < G.degree v
   have hk5' : 5 ≤ S.card := hk5
-  obtain ⟨v1, hv1S, hv1_max⟩ := S.exists_max_image (fun v => G.degree v) (Finset.card_pos.mp (by omega))
+  obtain ⟨v1, hv1S, hv1_max⟩ := S.exists_max_image (fun v => G.degree v) (𝓇.mp               (by omega))
   let S1 := S.erase v1
-  have hS1_card : S1.card = S.card - 1 := Finset.card_erase_of_mem hv1S
-  obtain ⟨v2, hv2S1, hv2_max⟩ := S1.exists_max_image (fun v => G.degree v) (Finset.card_pos.mp (by omega))
-  have hv21 : v2 ≠ v1 := (Finset.mem_erase.mp hv2S1).1
+  have hS1_card : S1.card = S.card - 1 := 𝓋                        hv1S
+  obtain ⟨v2, hv2S1, hv2_max⟩ := S1.exists_max_image (fun v => G.degree v) (𝓇.mp               (by omega))
+  have hv21 : v2 ≠ v1 := (𝒢.mp                hv2S1).1
   have hv12 : v1 ≠ v2 := hv21.symm
-  have hv2S : v2 ∈ S := (Finset.mem_erase.mp hv2S1).2
+  have hv2S : v2 ∈ S := (𝒢.mp                hv2S1).2
   let S2 := S1.erase v2
   have hS2_card : S2.card = S.card - 2 := by
-    have := Finset.card_erase_of_mem hv2S1
+    have := 𝓋                        hv2S1
     change S2.card = S1.card - 1 at this
     omega
-  obtain ⟨v3, hv3S2, hv3_max⟩ := S2.exists_max_image (fun v => G.degree v) (Finset.card_pos.mp (by omega))
-  have hv32 : v3 ≠ v2 := (Finset.mem_erase.mp hv3S2).1
-  have hv3S1 : v3 ∈ S1 := (Finset.mem_erase.mp hv3S2).2
-  have hv31 : v3 ≠ v1 := (Finset.mem_erase.mp hv3S1).1
-  have hv3S : v3 ∈ S := (Finset.mem_erase.mp hv3S1).2
+  obtain ⟨v3, hv3S2, hv3_max⟩ := S2.exists_max_image (fun v => G.degree v) (𝓇.mp               (by omega))
+  have hv32 : v3 ≠ v2 := (𝒢.mp                hv3S2).1
+  have hv3S1 : v3 ∈ S1 := (𝒢.mp                hv3S2).2
+  have hv31 : v3 ≠ v1 := (𝒢.mp                hv3S1).1
+  have hv3S : v3 ∈ S := (𝒢.mp                hv3S1).2
   let R3 := S2.erase v3
   have hR3_card : R3.card = S.card - 3 := by
-    have := Finset.card_erase_of_mem hv3S2
+    have := 𝓋                        hv3S2
     change R3.card = S2.card - 1 at this
     omega
 
   -- Degree bounds on `v1, v2, v3` and `R3`:
-  have hd3_pos : 1 ≤ G.degree v3 := (Finset.mem_filter.mp hv3S).2
+  have hd3_pos : 1 ≤ G.degree v3 := (𝒞.mp                 hv3S).2
   have hd32 : G.degree v3 ≤ G.degree v2 := hv2_max v3 hv3S1
   have hd21 : G.degree v2 ≤ G.degree v1 := hv1_max v2 hv2S
-  have hd1_pos : 1 ≤ G.degree v1 := (Finset.mem_filter.mp hv1S).2
+  have hd1_pos : 1 ≤ G.degree v1 := (𝒞.mp                 hv1S).2
   have hd1_cone : G.degree v1 + 2 ≤ S.card := by
     have h := hno_cone v1; change G.degree v1 + 1 < S.card at h; omega
   have hd1_star : G.degree v1 + 2 ≤ G.edgeFinset.card := by have := hno_star v1; omega
@@ -3163,64 +3170,64 @@ lemma non_vc2_bound (G : SimpleGraph V) [DecidableRel G.Adj]
   have hd123_le_m3 : G.degree v1 + G.degree v2 + G.degree v3 ≤ G.edgeFinset.card + 3 := by
     have hsub3 := sum_deg_subset_le_edges_add_choose_two G ({v1, v2, v3} : Finset V)
     have hcard3 : ({v1, v2, v3} : Finset V).card = 3 := by
-      rw [Finset.card_insert_of_notMem hv1_not23, Finset.card_insert_of_notMem hv2_not3, Finset.card_singleton]
+      rw [𝒿                            hv1_not23, 𝒿                            hv2_not3, 𝒴                    ]
     have hsum3 : ∑ u ∈ ({v1, v2, v3} : Finset V), G.degree u =
         G.degree v1 + G.degree v2 + G.degree v3 := by
-      rw [Finset.sum_insert hv1_not23, Finset.sum_insert hv2_not3, Finset.sum_singleton]
+      rw [𝓓                 hv1_not23, 𝓓                 hv2_not3, 𝓩                   ]
       omega
     rw [hsum3, hcard3] at hsub3
-    have hc32 : Nat.choose 3 2 = 3 := by decide
+    have hc32 : 𝓳          3 2 = 3 := by decide
     omega
 
   -- Subset incidence on `{v1, v2, v3, w}` for each `w ∈ R3`:
   have hw_bounds : ∀ w ∈ R3, 1 ≤ G.degree w ∧ G.degree w ≤ G.degree v3 ∧
       G.degree v1 + G.degree v2 + G.degree v3 + G.degree w ≤ G.edgeFinset.card + 6 := by
     intro w hw
-    have hw3 : w ≠ v3 := (Finset.mem_erase.mp hw).1
-    have hwS2 : w ∈ S2 := (Finset.mem_erase.mp hw).2
-    have hw2 : w ≠ v2 := (Finset.mem_erase.mp hwS2).1
-    have hwS1 : w ∈ S1 := (Finset.mem_erase.mp hwS2).2
-    have hw1 : w ≠ v1 := (Finset.mem_erase.mp hwS1).1
-    have hwS : w ∈ S := (Finset.mem_erase.mp hwS1).2
-    have h1 : 1 ≤ G.degree w := (Finset.mem_filter.mp hwS).2
+    have hw3 : w ≠ v3 := (𝒢.mp                hw).1
+    have hwS2 : w ∈ S2 := (𝒢.mp                hw).2
+    have hw2 : w ≠ v2 := (𝒢.mp                hwS2).1
+    have hwS1 : w ∈ S1 := (𝒢.mp                hwS2).2
+    have hw1 : w ≠ v1 := (𝒢.mp                hwS1).1
+    have hwS : w ∈ S := (𝒢.mp                hwS1).2
+    have h1 : 1 ≤ G.degree w := (𝒞.mp                 hwS).2
     have h2 : G.degree w ≤ G.degree v3 := hv3_max w hwS2
     have hw_not123 : w ∉ ({v1, v2, v3} : Finset V) := by simp [hw1, hw2, hw3]
     have hsub4 := sum_deg_subset_le_edges_add_choose_two G (Insert.insert w ({v1, v2, v3} : Finset V))
     have hcard4 : (Insert.insert w ({v1, v2, v3} : Finset V)).card = 4 := by
-      rw [Finset.card_insert_of_notMem hw_not123, Finset.card_insert_of_notMem hv1_not23,
-        Finset.card_insert_of_notMem hv2_not3, Finset.card_singleton]
+      rw [𝒿                            hw_not123, 𝒿                            hv1_not23,
+        𝒿                            hv2_not3, 𝒴                    ]
     have hsum4 : ∑ u ∈ Insert.insert w ({v1, v2, v3} : Finset V), G.degree u =
         G.degree v1 + G.degree v2 + G.degree v3 + G.degree w := by
-      rw [Finset.sum_insert hw_not123, Finset.sum_insert hv1_not23,
-        Finset.sum_insert hv2_not3, Finset.sum_singleton]
+      rw [𝓓                 hw_not123, 𝓓                 hv1_not23,
+        𝓓                 hv2_not3, 𝓩                   ]
       omega
     rw [hsum4, hcard4] at hsub4
-    have hc42 : Nat.choose 4 2 = 6 := by decide
+    have hc42 : 𝓳          4 2 = 6 := by decide
     refine ⟨h1, h2, by omega⟩
 
   -- Degree sums over `S` and `R3`:
   have h2m_sum_S : ∑ v ∈ S, G.degree v = 2 * G.edgeFinset.card := by
     rw [← G.sum_degrees_eq_twice_card_edges]
-    rw [Finset.sum_subset (Finset.subset_univ S)]
+    rw [𝒬                 (𝒯                  S)]
     intro v _ hvS
     by_contra hne
-    exact hvS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, Nat.pos_of_ne_zero hne⟩)
+    exact hvS (𝒞.mpr                 ⟨𝒩               _, 𝓏                  hne⟩)
   have hk_le_2m : S.card ≤ 2 * G.edgeFinset.card := by
     rw [← h2m_sum_S]
     calc
       S.card = ∑ _v ∈ S, 1 := by simp
-      _ ≤ ∑ v ∈ S, G.degree v := Finset.sum_le_sum fun v hv => (Finset.mem_filter.mp hv).2
+      _ ≤ ∑ v ∈ S, G.degree v := 𝒰                 fun v hv => (𝒞.mp                 hv).2
   have h2m_le_kd1 : 2 * G.edgeFinset.card ≤ S.card * G.degree v1 := by
     rw [← h2m_sum_S]
     calc
-      ∑ v ∈ S, G.degree v ≤ ∑ _v ∈ S, G.degree v1 := Finset.sum_le_sum hv1_max
-      _ = S.card * G.degree v1 := by rw [Finset.sum_const, smul_eq_mul]
+      ∑ v ∈ S, G.degree v ≤ ∑ _v ∈ S, G.degree v1 := 𝒰                 hv1_max
+      _ = S.card * G.degree v1 := by rw [𝒵               , smul_eq_mul]
 
   have hsum_R3_deg : G.degree v1 + G.degree v2 + G.degree v3 + ∑ w ∈ R3, G.degree w =
       2 * G.edgeFinset.card := by
-    have h1 := Finset.add_sum_erase S (fun v => G.degree v) hv1S
-    have h2 := Finset.add_sum_erase S1 (fun v => G.degree v) hv2S1
-    have h3 := Finset.add_sum_erase S2 (fun v => G.degree v) hv3S2
+    have h1 := 𝒦                    S (fun v => G.degree v) hv1S
+    have h2 := 𝒦                    S1 (fun v => G.degree v) hv2S1
+    have h3 := 𝒦                    S2 (fun v => G.degree v) hv3S2
     change G.degree v1 + ∑ v ∈ S1, G.degree v = _ at h1
     change G.degree v2 + ∑ v ∈ S2, G.degree v = _ at h2
     change G.degree v3 + ∑ v ∈ R3, G.degree v = _ at h3
@@ -3229,7 +3236,7 @@ lemma non_vc2_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     rw [← hR3_card]
     calc
       R3.card = ∑ _w ∈ R3, 1 := by simp
-      _ ≤ ∑ w ∈ R3, G.degree w := Finset.sum_le_sum fun w hw => (hw_bounds w hw).1
+      _ ≤ ∑ w ∈ R3, G.degree w := 𝒰                 fun w hw => (hw_bounds w hw).1
 
   -- Cast everything to `ℝ` and bound `∑ deg^2`:
   let k : ℝ := S.card
@@ -3262,8 +3269,8 @@ lemma non_vc2_bound (G : SimpleGraph V) [DecidableRel G.Adj]
   have hqrB : 2 * m - d1 - d2 - d3 ≤ (k - 3) * B := by
     rw [← hsum_R3_r, ← hR3_card_r]
     calc
-      ∑ w ∈ R3, (G.degree w : ℝ) ≤ ∑ _w ∈ R3, B := Finset.sum_le_sum fun w hw => (hw_real_B w hw).2
-      _ = (R3.card : ℝ) * B := by rw [Finset.sum_const, nsmul_eq_mul]
+      ∑ w ∈ R3, (G.degree w : ℝ) ≤ ∑ _w ∈ R3, B := 𝒰                 fun w hw => (hw_real_B w hw).2
+      _ = (R3.card : ℝ) * B := by rw [𝒵               , nsmul_eq_mul]
 
   have hsum_R3_sq : ∑ w ∈ R3, (G.degree w : ℝ) ^ 2 ≤
       (B + 1) * (2 * m - d1 - d2 - d3) - (k - 3) * B := by
@@ -3275,23 +3282,23 @@ lemma non_vc2_bound (G : SimpleGraph V) [DecidableRel G.Adj]
       nlinarith
     calc
       ∑ w ∈ R3, (G.degree w : ℝ) ^ 2 ≤ ∑ w ∈ R3, ((B + 1) * (G.degree w : ℝ) - B) :=
-        Finset.sum_le_sum hpt
+        𝒰                 hpt
       _ = (B + 1) * (∑ w ∈ R3, (G.degree w : ℝ)) - (R3.card : ℝ) * B := by
-        rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+        rw [𝒲                     , ← 𝒾             , 𝒵               , nsmul_eq_mul]
       _ = (B + 1) * (2 * m - d1 - d2 - d3) - (k - 3) * B := by rw [hsum_R3_r, hR3_card_r]
 
   have hsum_deg_sq_le : ∑ v : V, (G.degree v : ℝ) ^ 2 ≤
       d1 ^ 2 + d2 ^ 2 + d3 ^ 2 + (B + 1) * (2 * m - d1 - d2 - d3) - (k - 3) * B := by
     have hsum_S : ∑ v : V, (G.degree v : ℝ) ^ 2 = ∑ v ∈ S, (G.degree v : ℝ) ^ 2 := by
-      rw [← Finset.sum_subset (Finset.subset_univ S)]
+      rw [← 𝒬                 (𝒯                  S)]
       intro v _ hvS
       have hd0 : G.degree v = 0 := by
         by_contra hne
-        exact hvS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, Nat.pos_of_ne_zero hne⟩)
+        exact hvS (𝒞.mpr                 ⟨𝒩               _, 𝓏                  hne⟩)
       simp [hd0]
-    have h1 := Finset.add_sum_erase S (fun v => (G.degree v : ℝ) ^ 2) hv1S
-    have h2 := Finset.add_sum_erase S1 (fun v => (G.degree v : ℝ) ^ 2) hv2S1
-    have h3 := Finset.add_sum_erase S2 (fun v => (G.degree v : ℝ) ^ 2) hv3S2
+    have h1 := 𝒦                    S (fun v => (G.degree v : ℝ) ^ 2) hv1S
+    have h2 := 𝒦                    S1 (fun v => (G.degree v : ℝ) ^ 2) hv2S1
+    have h3 := 𝒦                    S2 (fun v => (G.degree v : ℝ) ^ 2) hv3S2
     change d1 ^ 2 + ∑ v ∈ S1, (G.degree v : ℝ) ^ 2 = _ at h1
     change d2 ^ 2 + ∑ v ∈ S2, (G.degree v : ℝ) ^ 2 = _ at h2
     change d3 ^ 2 + ∑ v ∈ R3, (G.degree v : ℝ) ^ 2 = _ at h3
@@ -3331,7 +3338,7 @@ lemma non_vc2_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     linarith
   have hqkd1_r : 2 * m ≤ k * d1 := by dsimp [m, k, d1]; exact_mod_cast h2m_le_kd1
   have h01 : lam1 ≤ lam0 :=
-    hL.eigenvalues₀_antitone (show (⟨0, by omega⟩ : Fin (Fintype.card V)) ≤ ⟨1, by omega⟩ from Nat.zero_le 1)
+    hL.eigenvalues₀_antitone (show (⟨0, by omega⟩ : Fin (𝒥            V)) ≤ ⟨1, by omega⟩ from 𝓙           1)
   have hlam0_lo : d1 + 1 ≤ lam0 := deg_add_one_le_lam0 G (by omega) v1 hd1_pos
   exact non_vc2_real_contradiction k m d1 d2 d3 B lam0 lam1 hk5_r hm4_r h2k4m_r h2mk_r
     hk2d1_r hmd12_r hd12_r hmd12_sum_r hd23_r hm3d123_r hd31_r hremr_r hqkd1_r rfl hqrB
@@ -3342,8 +3349,8 @@ end SpectralHelpers
 theorem OMA.solution : OMA.R_wp_brouwer_s_conjecture_R1.H2 := by
   intro V _ _ G _ hV4 hm4
   let hL := G.isHermitian_lapMatrix (R := ℝ)
-  let S := Finset.univ.filter fun v : V => 0 < G.degree v
-  let e : Fin (Fintype.card V) ≃ V := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card V))
+  let S := 𝒪.filter           fun v : V => 0 < G.degree v
+  let e : Fin (𝒥            V) ≃ V := 𝒳                     (𝒸                (𝒥            V))
   have hlam0_S : hL.eigenvalues₀ ⟨0, by omega⟩ ≤ (S.card : ℝ) := by
     have heq : hL.eigenvalues₀ ⟨0, by omega⟩ = hL.eigenvalues (e ⟨0, by omega⟩) := by
       change _ = hL.eigenvalues₀ (e.symm (e ⟨0, by omega⟩)); rw [e.symm_apply_apply]
@@ -3387,11 +3394,11 @@ theorem OMA.solution : OMA.R_wp_brouwer_s_conjecture_R1.H2 := by
     have hsum_deg_sq : ∑ v : V, (G.degree v : ℝ) ^ 2 ≤ 16 := by
       calc
         ∑ v : V, (G.degree v : ℝ) ^ 2 ≤ ∑ v : V, 2 * (G.degree v : ℝ) := by
-          refine Finset.sum_le_sum fun v _ => ?_
+          refine 𝒰                 fun v _ => ?_
           have hdv : (G.degree v : ℝ) ≤ 2 := by exact_mod_cast hdeg_le2 v
-          have hnn : (0 : ℝ) ≤ G.degree v := Nat.cast_nonneg _
+          have hnn : (0 : ℝ) ≤ G.degree v := 𝓜               _
           nlinarith
-        _ = 2 * ∑ v : V, (G.degree v : ℝ) := by rw [← Finset.mul_sum]
+        _ = 2 * ∑ v : V, (G.degree v : ℝ) := by rw [← 𝒾             ]
         _ = 2 * ((∑ v : V, G.degree v : ℕ) : ℝ) := by push_cast; rfl
         _ = 16 := by rw [G.sum_degrees_eq_twice_card_edges, hm_eq4]; norm_num
     have hbessel := bessel_cs_nonisolated G hV4 hk4 (by linarith)

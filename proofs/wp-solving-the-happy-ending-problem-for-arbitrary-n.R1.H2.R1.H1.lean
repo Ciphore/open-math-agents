@@ -1,4 +1,8 @@
 import OMAReductions.R_wp_solving_the_happy_ending_problem_for_arbitrary_n_R1_H2_R1
+open Finset renaming mem_singleton → 𝒜,mem_filter → 𝒞,mem_insert → 𝒢,mem_erase → 𝒥,card_insert_of_notMem → 𝒦,exists_subset_card_eq → 𝒩,mem_singleton_self → 𝒪,mem_insert_of_mem → 𝒬,mem_insert_self → 𝒯,card_eq_two → 𝒰,card_pos → 𝒱,mem_sdiff → 𝒲,mem_coe → 𝒳,card_le_card → 𝒴,card_sdiff_of_subset → 𝒵,card_pair → 𝒷,card_union_le → 𝒸,card_singleton → 𝒻,card_eq_one → 𝒾,mem_union → 𝒿,card_eq_three → 𝓀,card_erase_of_mem → 𝓁,coe_singleton → 𝓂,sdiff_subset → 𝓃,coe_insert → 𝓅,insert_erase → 𝓈,erase_subset → 𝓉,disjoint_left → 𝓊,card_union_of_disjoint → 𝓋,card_eq_zero → 𝓌
+open Nat renaming add_le_add_right → 𝒽
+open Set renaming mem_singleton_iff → 𝒶,mem_insert_iff → 𝒹
+
 
 -- Step wp-solving-the-happy-ending-problem-for-arbitrary-n.R1.H2.R1.H1: hypothesis H1 of reduction wp-solving-the-happy-ending-problem-for-arbitrary-n.R1.H2_R1
 -- Credit: @scipher888
@@ -100,10 +104,10 @@ lemma orient_ne_zero_of_gp {S : Finset Plane} (hG : GeneralPosition S)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : orient a b c ≠ 0 := by
   intro hz
   have hsub : ({a, b, c} : Finset Plane) ⊆ S := by
-    intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    intro x hx; simp only [𝒢                , 𝒜                   ] at hx
     rcases hx with rfl | rfl | rfl <;> assumption
   have hcard : ({a, b, c} : Finset Plane).card = 3 := by
-    rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+    rw [𝒦                           , 𝒦                           , 𝒻                    ]
     · simp [hbc]
     · simp [hab, hac]
   have hcol := collinear_of_orient_eq_zero hz
@@ -251,7 +255,7 @@ lemma convexPosition_subset {T H : Finset Plane} (hTH : T ⊆ H) (hH : ConvexPos
   apply hH p (hTH hp)
   have hsub : ((T.erase p : Finset Plane) : Set Plane) ⊆ ((H.erase p : Finset Plane) : Set Plane) := by
     intro x hx
-    simp only [Finset.mem_coe, Finset.mem_erase] at hx ⊢
+    simp only [𝒳             , 𝒥               ] at hx ⊢
     exact ⟨hx.1, hTH hx.2⟩
   exact convexHull_mono hsub hmem
 
@@ -267,16 +271,16 @@ lemma exists_min_hull (S : Finset Plane) :
   intro p hp hmem
   have hsub_eq : convexHull ℝ ((H.erase p : Finset Plane) : Set Plane) = convexHull ℝ (H : Set Plane) := by
     apply Set.Subset.antisymm
-    · exact convexHull_mono (by intro x hx; simp only [Finset.mem_coe, Finset.mem_erase] at hx; exact hx.2)
+    · exact convexHull_mono (by intro x hx; simp only [𝒳             , 𝒥               ] at hx; exact hx.2)
     · apply convexHull_min _ (convex_convexHull ℝ _)
       intro x hx
       by_cases hxp : x = p
       · subst hxp; exact hmem
-      · exact subset_convexHull ℝ _ (by simp only [Finset.mem_coe, Finset.mem_erase]; exact ⟨hxp, hx⟩)
+      · exact subset_convexHull ℝ _ (by simp only [𝒳             , 𝒥               ]; exact ⟨hxp, hx⟩)
   have hlt : (H.erase p).card < m := by
-    have hpos : 0 < H.card := Finset.card_pos.mpr ⟨p, hp⟩
-    rw [Finset.card_erase_of_mem hp, hHcard]; omega
-  exact Nat.find_min hP hlt ⟨H.erase p, (Finset.erase_subset p H).trans hHS, rfl, hsub_eq.trans hHhull⟩
+    have hpos : 0 < H.card := 𝒱.mpr               ⟨p, hp⟩
+    rw [𝓁                        hp, hHcard]; omega
+  exact Nat.find_min hP hlt ⟨H.erase p, (𝓉                   p H).trans hHS, rfl, hsub_eq.trans hHhull⟩
 
 lemma mem_hull_not_mem_convexHull_erase_S {S H : Finset Plane} {a : Plane}
     (_hHS : H ⊆ S) (hHhull : convexHull ℝ (H : Set Plane) = convexHull ℝ (S : Set Plane))
@@ -320,7 +324,7 @@ lemma mem_hull_not_mem_convexHull_erase_S {S H : Finset Plane} {a : Plane}
     · have hα1 : α = 1 := by linarith
       subst hα1; simpa using hx
     rcases hx with rfl | hxK <;> rcases hy with rfl | hyK
-    · left; rw [Set.mem_singleton_iff, ← add_smul, hαβ, one_smul]
+    · left; rw [𝒶                    , ← add_smul, hαβ, one_smul]
     · right
       rcases hyK with ⟨t2, ht20, ht21, y2, hy2, rfl⟩
       refine ⟨α + β * t2, by nlinarith, by nlinarith, y2, hy2, ?_⟩
@@ -340,14 +344,14 @@ lemma mem_hull_not_mem_convexHull_erase_S {S H : Finset Plane} {a : Plane}
     · exact Or.inl hxa
     · right
       refine ⟨0, le_refl 0, zero_lt_one, x, subset_convexHull ℝ _ ?_, by simp⟩
-      simp only [Finset.mem_coe, Finset.mem_erase]
+      simp only [𝒳             , 𝒥               ]
       exact ⟨hxa, hx⟩
   have hShull : convexHull ℝ (S : Set Plane) ⊆ {a} ∪ K := by
     rw [← hHhull]
     exact convexHull_min hHsub hAKconv
   have hSerase : ((S.erase a : Finset Plane) : Set Plane) ⊆ K := by
     intro x hx
-    simp only [Finset.mem_coe, Finset.mem_erase] at hx
+    simp only [𝒳             , 𝒥               ] at hx
     rcases hShull (subset_convexHull ℝ _ hx.2) with hxa | hxK
     · exact absurd hxa hx.1
     · exact hxK
@@ -369,16 +373,16 @@ lemma card_hull_ge_three {S H : Finset Plane} (hG : GeneralPosition S)
     3 ≤ H.card := by
   by_contra hlt
   have hle : H.card = 0 ∨ H.card = 1 ∨ H.card = 2 := by omega
-  obtain ⟨T, hTS, hTcard⟩ := Finset.exists_subset_card_eq h3
+  obtain ⟨T, hTS, hTcard⟩ := 𝒩                            h3
   have hTcol : Collinear ℝ (T : Set Plane) := by
     rcases hle with h0 | h1 | h2
-    · have hHe : H = ∅ := Finset.card_eq_zero.mp h0
+    · have hHe : H = ∅ := 𝓌.mp                   h0
       rw [hHe] at hHhull
-      obtain ⟨x, hx⟩ := Finset.card_pos.mp (by omega : 0 < T.card)
+      obtain ⟨x, hx⟩ := 𝒱.mp               (by omega : 0 < T.card)
       have hmem := subset_convexHull ℝ (S : Set Plane) (hTS hx)
       rw [← hHhull] at hmem
       simp at hmem
-    · obtain ⟨a, rfl⟩ := Finset.card_eq_one.mp h1
+    · obtain ⟨a, rfl⟩ := 𝒾.mp                  h1
       have hsub : (T : Set Plane) ⊆ ({a} : Set Plane) := by
         intro x hx
         have hmem : x ∈ convexHull ℝ (({a} : Finset Plane) : Set Plane) := by
@@ -386,7 +390,7 @@ lemma card_hull_ge_three {S H : Finset Plane} (hG : GeneralPosition S)
           rwa [← hHhull] at this
         simpa using hmem
       exact (collinear_singleton ℝ a).subset hsub
-    · obtain ⟨a, b, _, rfl⟩ := Finset.card_eq_two.mp h2
+    · obtain ⟨a, b, _, rfl⟩ := 𝒰.mp                  h2
       rw [collinear_iff_exists_forall_eq_smul_vadd]
       refine ⟨a, b - a, fun x hx => ?_⟩
       have hmem : x ∈ convexHull ℝ ({a, b} : Set Plane) := by
@@ -409,21 +413,21 @@ lemma happy_ending_4 (S : Finset Plane) (hcard : S.card = 5) (hG : GeneralPositi
   obtain ⟨H, hHS, hHhull, hHconv⟩ := exists_min_hull S
   have hH3 : 3 ≤ H.card := card_hull_ge_three hG (by omega) hHS hHhull
   by_cases hH4 : 4 ≤ H.card
-  · obtain ⟨T, hTH, hT4⟩ := Finset.exists_subset_card_eq hH4
+  · obtain ⟨T, hTH, hT4⟩ := 𝒩                            hH4
     exact ⟨T, hTH.trans hHS, hT4, convexPosition_subset hTH hHconv⟩
   · have hHcard : H.card = 3 := by omega
-    have hIcard : (S \ H).card = 2 := by rw [Finset.card_sdiff_of_subset hHS, hcard, hHcard]
-    obtain ⟨d, e, hde, hIH⟩ := Finset.card_eq_two.mp hIcard
-    have hdS : d ∈ S := (Finset.mem_sdiff.mp (by rw [hIH]; simp)).1
-    have heS : e ∈ S := (Finset.mem_sdiff.mp (by rw [hIH]; simp)).1
-    have hdH : d ∉ H := (Finset.mem_sdiff.mp (by rw [hIH]; simp)).2
-    have heH : e ∉ H := (Finset.mem_sdiff.mp (by rw [hIH]; simp)).2
+    have hIcard : (S \ H).card = 2 := by rw [𝒵                           hHS, hcard, hHcard]
+    obtain ⟨d, e, hde, hIH⟩ := 𝒰.mp                  hIcard
+    have hdS : d ∈ S := (𝒲.mp                (by rw [hIH]; simp)).1
+    have heS : e ∈ S := (𝒲.mp                (by rw [hIH]; simp)).1
+    have hdH : d ∉ H := (𝒲.mp                (by rw [hIH]; simp)).2
+    have heH : e ∉ H := (𝒲.mp                (by rw [hIH]; simp)).2
     -- Split H by sign of `orient d e`
     let Hpos := H.filter (fun x => 0 < orient d e x)
     let Hneg := H.filter (fun x => orient d e x < 0)
     have hpart : Hpos.card + Hneg.card = H.card := by
-      rw [← Finset.card_union_of_disjoint]
-      · congr 1; ext x; simp only [Hpos, Hneg, Finset.mem_union, Finset.mem_filter]
+      rw [← 𝓋                            ]
+      · congr 1; ext x; simp only [Hpos, Hneg, 𝒿               , 𝒞                ]
         constructor
         · rintro (⟨hx, _⟩ | ⟨hx, _⟩) <;> exact hx
         · intro hx
@@ -433,21 +437,21 @@ lemma happy_ending_4 (S : Finset Plane) (hcard : S.card = 5) (hG : GeneralPositi
           rcases lt_or_gt_of_ne hne with hlt | hgt
           · exact Or.inr ⟨hx, hlt⟩
           · exact Or.inl ⟨hx, hgt⟩
-      · rw [Finset.disjoint_left]; intro x hx1 hx2
-        simp only [Hpos, Hneg, Finset.mem_filter] at hx1 hx2; linarith
+      · rw [𝓊                   ]; intro x hx1 hx2
+        simp only [Hpos, Hneg, 𝒞                ] at hx1 hx2; linarith
     have hex_pair : ∃ a b, a ∈ H ∧ b ∈ H ∧ a ≠ b ∧
         ((0 < orient d e a ∧ 0 < orient d e b) ∨ (orient d e a < 0 ∧ orient d e b < 0)) := by
       by_cases hp : 2 ≤ Hpos.card
-      · obtain ⟨P, hPsub, hP2⟩ := Finset.exists_subset_card_eq hp
-        obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp hP2
-        have ha := Finset.mem_filter.mp (hPsub (Finset.mem_insert_self a {b}))
-        have hb := Finset.mem_filter.mp (hPsub (Finset.mem_insert_of_mem (Finset.mem_singleton_self b)))
+      · obtain ⟨P, hPsub, hP2⟩ := 𝒩                            hp
+        obtain ⟨a, b, hab, rfl⟩ := 𝒰.mp                  hP2
+        have ha := 𝒞.mp                 (hPsub (𝒯                      a {b}))
+        have hb := 𝒞.mp                 (hPsub (𝒬                        (𝒪                         b)))
         exact ⟨a, b, ha.1, hb.1, hab, Or.inl ⟨ha.2, hb.2⟩⟩
       · have hn : 2 ≤ Hneg.card := by omega
-        obtain ⟨P, hPsub, hP2⟩ := Finset.exists_subset_card_eq hn
-        obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp hP2
-        have ha := Finset.mem_filter.mp (hPsub (Finset.mem_insert_self a {b}))
-        have hb := Finset.mem_filter.mp (hPsub (Finset.mem_insert_of_mem (Finset.mem_singleton_self b)))
+        obtain ⟨P, hPsub, hP2⟩ := 𝒩                            hn
+        obtain ⟨a, b, hab, rfl⟩ := 𝒰.mp                  hP2
+        have ha := 𝒞.mp                 (hPsub (𝒯                      a {b}))
+        have hb := 𝒞.mp                 (hPsub (𝒬                        (𝒪                         b)))
         exact ⟨a, b, ha.1, hb.1, hab, Or.inr ⟨ha.2, hb.2⟩⟩
     obtain ⟨a, b, haH, hbH, hab, hsign⟩ := hex_pair
     have had : a ≠ d := fun h => hdH (h ▸ haH)
@@ -455,24 +459,24 @@ lemma happy_ending_4 (S : Finset Plane) (hcard : S.card = 5) (hG : GeneralPositi
     have hbd : b ≠ d := fun h => hdH (h ▸ hbH)
     have hbe : b ≠ e := fun h => heH (h ▸ hbH)
     refine ⟨{a, b, d, e}, ?_, ?_, ?_⟩
-    · intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    · intro x hx; simp only [𝒢                , 𝒜                   ] at hx
       rcases hx with rfl | rfl | rfl | rfl
       · exact hHS haH
       · exact hHS hbH
       · exact hdS
       · exact heS
-    · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-          Finset.card_insert_of_notMem, Finset.card_singleton]
+    · rw [𝒦                           , 𝒦                           ,
+          𝒦                           , 𝒻                    ]
       · simp [hde]
       · simp [hbd, hbe]
       · simp [hab, had, hae]
     · intro p hp hmem
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+      simp only [𝒢                , 𝒜                   ] at hp
       rcases hp with rfl | rfl | rfl | rfl
       · exact mem_hull_not_mem_convexHull_erase_S hHS hHhull hHconv haH
           (convexHull_mono (by
             intro x hx
-            simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hx ⊢
+            simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hx ⊢
             refine ⟨hx.1, ?_⟩
             rcases hx.2 with rfl | rfl | rfl | rfl
             · exact absurd rfl hx.1
@@ -482,7 +486,7 @@ lemma happy_ending_4 (S : Finset Plane) (hcard : S.card = 5) (hG : GeneralPositi
       · exact mem_hull_not_mem_convexHull_erase_S hHS hHhull hHconv hbH
           (convexHull_mono (by
             intro x hx
-            simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hx ⊢
+            simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hx ⊢
             refine ⟨hx.1, ?_⟩
             rcases hx.2 with rfl | rfl | rfl | rfl
             · exact hHS haH
@@ -491,14 +495,14 @@ lemma happy_ending_4 (S : Finset Plane) (hcard : S.card = 5) (hG : GeneralPositi
             · exact heS) hmem)
       · rcases hsign with ⟨ha, hb⟩ | ⟨ha, hb⟩
         · exact not_mem_convexHull_of_strict_pos hde (fun r hr => by
-            simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+            simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
             rcases hr.2 with rfl | rfl | rfl | rfl
             · exact Or.inr ha
             · exact Or.inr hb
             · exact absurd rfl hr.1
             · exact Or.inl rfl) hmem
         · exact not_mem_convexHull_of_strict_neg hde (fun r hr => by
-            simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+            simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
             rcases hr.2 with rfl | rfl | rfl | rfl
             · exact Or.inr ha
             · exact Or.inr hb
@@ -506,14 +510,14 @@ lemma happy_ending_4 (S : Finset Plane) (hcard : S.card = 5) (hG : GeneralPositi
             · exact Or.inl rfl) hmem
       · rcases hsign with ⟨ha, hb⟩ | ⟨ha, hb⟩
         · exact not_mem_convexHull_of_strict_neg hde.symm (fun r hr => by
-            simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+            simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
             rcases hr.2 with rfl | rfl | rfl | rfl
             · exact Or.inr (by rw [orient_swap_ab]; linarith)
             · exact Or.inr (by rw [orient_swap_ab]; linarith)
             · exact Or.inl rfl
             · exact absurd rfl hr.1) hmem
         · exact not_mem_convexHull_of_strict_pos hde.symm (fun r hr => by
-            simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+            simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
             rcases hr.2 with rfl | rfl | rfl | rfl
             · exact Or.inr (by rw [orient_swap_ab]; linarith)
             · exact Or.inr (by rw [orient_swap_ab]; linarith)
@@ -564,8 +568,8 @@ lemma convex5_of_two_in_sector {S H₁ : Finset Plane}
     intro hm
     apply mem_hull_not_mem_convexHull_erase_S hH₁S hH₁hull hH₁conv hxH
     exact convexHull_mono (by
-      intro p hp; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
-      simp only [Finset.mem_coe, Finset.mem_erase]
+      intro p hp; simp only [𝒹                 , 𝒶                    ] at hp
+      simp only [𝒳             , 𝒥               ]
       rcases hp with rfl | rfl | rfl
       · exact ⟨hxz.symm, hzS⟩
       · exact ⟨hxu.symm, huS⟩
@@ -574,8 +578,8 @@ lemma convex5_of_two_in_sector {S H₁ : Finset Plane}
     intro hm
     apply mem_hull_not_mem_convexHull_erase_S hH₁S hH₁hull hH₁conv hyH
     exact convexHull_mono (by
-      intro p hp; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
-      simp only [Finset.mem_coe, Finset.mem_erase]
+      intro p hp; simp only [𝒹                 , 𝒶                    ] at hp
+      simp only [𝒳             , 𝒥               ]
       rcases hp with rfl | rfl | rfl
       · exact ⟨hyz.symm, hzS⟩
       · exact ⟨hyu.symm, huS⟩
@@ -583,25 +587,25 @@ lemma convex5_of_two_in_sector {S H₁ : Finset Plane}
   have hox : orient u v x < 0 := orient_of_inSector_outside hzuv hxsec hxout
   have hoy : orient u v y < 0 := orient_of_inSector_outside hzuv hysec hyout
   refine ⟨{x, y, u, v, z}, ?_, ?_, ?_⟩
-  · intro p hp; simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  · intro p hp; simp only [𝒢                , 𝒜                   ] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl
     · exact hH₁S hxH
     · exact hH₁S hyH
     · exact huS
     · exact hvS
     · exact hzS
-  · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-        Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+  · rw [𝒦                           , 𝒦                           ,
+        𝒦                           , 𝒦                           , 𝒻                    ]
     · simp [hzv.symm]
     · simp [huv, hzu.symm]
     · simp [hyu, hyv, hyz]
     · simp [hxy, hxu, hxv, hxz]
   · intro p hp hmem
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+    simp only [𝒢                , 𝒜                   ] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl
     · exact mem_hull_not_mem_convexHull_erase_S hH₁S hH₁hull hH₁conv hxH
         (convexHull_mono (by
-          intro q hq; simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hq ⊢
+          intro q hq; simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hq ⊢
           refine ⟨hq.1, ?_⟩
           rcases hq.2 with rfl | rfl | rfl | rfl | rfl
           · exact absurd rfl hq.1
@@ -611,7 +615,7 @@ lemma convex5_of_two_in_sector {S H₁ : Finset Plane}
           · exact hzS) hmem)
     · exact mem_hull_not_mem_convexHull_erase_S hH₁S hH₁hull hH₁conv hyH
         (convexHull_mono (by
-          intro q hq; simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hq ⊢
+          intro q hq; simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hq ⊢
           refine ⟨hq.1, ?_⟩
           rcases hq.2 with rfl | rfl | rfl | rfl | rfl
           · exact hH₁S hxH
@@ -620,7 +624,7 @@ lemma convex5_of_two_in_sector {S H₁ : Finset Plane}
           · exact hvS
           · exact hzS) hmem)
     · exact not_mem_convexHull_of_strict_neg hzu.symm (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact Or.inr (by rw [orient_swap_ab]; linarith [hxsec.1])
         · exact Or.inr (by rw [orient_swap_ab]; linarith [hysec.1])
@@ -628,7 +632,7 @@ lemma convex5_of_two_in_sector {S H₁ : Finset Plane}
         · exact Or.inr (by rw [orient_swap_ab]; linarith)
         · exact Or.inl rfl) hmem
     · exact not_mem_convexHull_of_strict_pos hzv.symm (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact Or.inr (by rw [orient_swap_ab]; linarith [hxsec.2])
         · exact Or.inr (by rw [orient_swap_ab]; linarith [hysec.2])
@@ -636,7 +640,7 @@ lemma convex5_of_two_in_sector {S H₁ : Finset Plane}
         · exact absurd rfl hr.1
         · exact Or.inl rfl) hmem
     · exact not_mem_convexHull_of_sep_neg (by rw [orient_cycle]; exact hzuv) (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact hox.le
         · exact hoy.le
@@ -753,7 +757,7 @@ lemma case_431 {S H₁ : Finset Plane} (hG : GeneralPosition S)
   let S3 := H₁.filter (fun h => inSector z c a h)
   have hcov : H₁ ⊆ S1 ∪ S2 ∪ S3 := by
     intro h hh
-    simp only [S1, S2, S3, Finset.mem_union, Finset.mem_filter]
+    simp only [S1, S2, S3, 𝒿               , 𝒞                ]
     have hzh : z ≠ h := fun e => hzH (e ▸ hh)
     have hha : h ≠ a := fun e => haH (e ▸ hh)
     have hhb : h ≠ b := fun e => hbH (e ▸ hh)
@@ -763,26 +767,26 @@ lemma case_431 {S H₁ : Finset Plane} (hG : GeneralPosition S)
     · exact Or.inl (Or.inr ⟨hh, h2⟩)
     · exact Or.inr ⟨hh, h3⟩
   have hsum : H₁.card ≤ S1.card + S2.card + S3.card :=
-    (Finset.card_le_card hcov).trans
-      ((Finset.card_union_le _ _).trans (Nat.add_le_add_right (Finset.card_union_le _ _) _))
+    (𝒴                   hcov).trans
+      ((𝒸                    _ _).trans (𝒽                    (𝒸                    _ _) _))
   have h2 : 2 ≤ S1.card ∨ 2 ≤ S2.card ∨ 2 ≤ S3.card := by omega
   rcases h2 with h21 | h22 | h23
-  · obtain ⟨P, hPsub, hP2⟩ := Finset.exists_subset_card_eq h21
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp hP2
-    have hx := Finset.mem_filter.mp (hPsub (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hPsub (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hPsub, hP2⟩ := 𝒩                            h21
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  hP2
+    have hx := 𝒞.mp                 (hPsub (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hPsub (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hzS haS hbS hzH haH hbH hza hzb hab hzab
       hx.1 hy.1 hxy hx.2 hy.2
-  · obtain ⟨P, hPsub, hP2⟩ := Finset.exists_subset_card_eq h22
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp hP2
-    have hx := Finset.mem_filter.mp (hPsub (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hPsub (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hPsub, hP2⟩ := 𝒩                            h22
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  hP2
+    have hx := 𝒞.mp                 (hPsub (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hPsub (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hzS hbS hcS hzH hbH hcH hzb hzc hbc hzbc
       hx.1 hy.1 hxy hx.2 hy.2
-  · obtain ⟨P, hPsub, hP2⟩ := Finset.exists_subset_card_eq h23
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp hP2
-    have hx := Finset.mem_filter.mp (hPsub (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hPsub (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hPsub, hP2⟩ := 𝒩                            h23
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  hP2
+    have hx := 𝒞.mp                 (hPsub (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hPsub (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hzS hcS haS hzH hcH haH hzc hza hac.symm hzca
       hx.1 hy.1 hxy hx.2 hy.2
 
@@ -806,24 +810,24 @@ lemma convex5_of_same_sector_edge {S H₁ : Finset Plane}
     have h1 : 0 < orient z₁ h v := by rw [orient_swap_bc]; linarith [hh1.2]
     nlinarith [hh1.1]
   refine ⟨{z₁, z₂, u, v, h}, ?_, ?_, ?_⟩
-  · intro p hp; simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  · intro p hp; simp only [𝒢                , 𝒜                   ] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl
     · exact hz₁S
     · exact hz₂S
     · exact huS
     · exact hvS
     · exact hH₁S hhH
-  · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-        Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+  · rw [𝒦                           , 𝒦                           ,
+        𝒦                           , 𝒦                           , 𝒻                    ]
     · simp [hhv.symm]
     · simp [huv, hhu.symm]
     · simp [hz₂u, hz₂v, hhz₂.symm]
     · simp [hz12, hz₁u, hz₁v, hhz₁.symm]
   · intro p hp hmem
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+    simp only [𝒢                , 𝒜                   ] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl
     · exact not_mem_convexHull_of_strict_pos hz12 (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact absurd rfl hr.1
         · exact Or.inl rfl
@@ -831,7 +835,7 @@ lemma convex5_of_same_sector_edge {S H₁ : Finset Plane}
         · exact Or.inr hzv
         · exact Or.inr hzh) hmem
     · exact not_mem_convexHull_of_strict_neg hz12.symm (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact Or.inl rfl
         · exact absurd rfl hr.1
@@ -839,7 +843,7 @@ lemma convex5_of_same_sector_edge {S H₁ : Finset Plane}
         · exact Or.inr (by rw [orient_swap_ab]; linarith)
         · exact Or.inr (by rw [orient_swap_ab]; linarith)) hmem
     · exact not_mem_convexHull_of_strict_neg hz₂u.symm (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact Or.inr (by rw [orient_swap_ab, orient_cycle]; linarith [orient_swap_ab r z₂ p])
         · exact Or.inl rfl
@@ -847,7 +851,7 @@ lemma convex5_of_same_sector_edge {S H₁ : Finset Plane}
         · exact Or.inr (by rw [orient_swap_ab]; linarith)
         · exact Or.inr (by rw [orient_swap_ab]; linarith [hh2.1])) hmem
     · exact not_mem_convexHull_of_strict_pos hz₁v.symm (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact Or.inl rfl
         · exact Or.inr (by rw [orient_swap_ab, orient_swap_bc]; linarith)
@@ -856,7 +860,7 @@ lemma convex5_of_same_sector_edge {S H₁ : Finset Plane}
         · exact Or.inr (by rw [orient_swap_ab]; linarith [hh1.2])) hmem
     · exact mem_hull_not_mem_convexHull_erase_S hH₁S hH₁hull hH₁conv hhH
         (convexHull_mono (by
-          intro q hq; simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hq ⊢
+          intro q hq; simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hq ⊢
           refine ⟨hq.1, ?_⟩
           rcases hq.2 with rfl | rfl | rfl | rfl | rfl
           · exact hz₁S
@@ -882,24 +886,24 @@ lemma convex5_of_diff_sector_u {S H₁ : Finset Plane}
   have hh₂z₂ : h₂ ≠ z₂ := fun e => hz₂H (e ▸ hh₂H)
   have hh₂u : h₂ ≠ u := fun e => huH (e ▸ hh₂H)
   refine ⟨{z₁, z₂, h₁, h₂, u}, ?_, ?_, ?_⟩
-  · intro p hp; simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  · intro p hp; simp only [𝒢                , 𝒜                   ] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl
     · exact hz₁S
     · exact hz₂S
     · exact hH₁S hh₁H
     · exact hH₁S hh₂H
     · exact huS
-  · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-        Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+  · rw [𝒦                           , 𝒦                           ,
+        𝒦                           , 𝒦                           , 𝒻                    ]
     · simp [hh₂u]
     · simp [hh12, hh₁u]
     · simp [hh₁z₂.symm, hh₂z₂.symm, hz₂u]
     · simp [hz12, hh₁z₁.symm, hh₂z₁.symm, hz₁u]
   · intro p hp hmem
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+    simp only [𝒢                , 𝒜                   ] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl
     · exact not_mem_convexHull_of_strict_pos hz12 (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact absurd rfl hr.1
         · exact Or.inl rfl
@@ -907,7 +911,7 @@ lemma convex5_of_diff_sector_u {S H₁ : Finset Plane}
         · exact Or.inr hzh₂
         · exact Or.inr hzu) hmem
     · exact not_mem_convexHull_of_strict_neg hz12.symm (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact Or.inl rfl
         · exact absurd rfl hr.1
@@ -916,7 +920,7 @@ lemma convex5_of_diff_sector_u {S H₁ : Finset Plane}
         · exact Or.inr (by rw [orient_swap_ab]; linarith)) hmem
     · exact mem_hull_not_mem_convexHull_erase_S hH₁S hH₁hull hH₁conv hh₁H
         (convexHull_mono (by
-          intro q hq; simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hq ⊢
+          intro q hq; simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hq ⊢
           refine ⟨hq.1, ?_⟩
           rcases hq.2 with rfl | rfl | rfl | rfl | rfl
           · exact hz₁S
@@ -926,7 +930,7 @@ lemma convex5_of_diff_sector_u {S H₁ : Finset Plane}
           · exact huS) hmem)
     · exact mem_hull_not_mem_convexHull_erase_S hH₁S hH₁hull hH₁conv hh₂H
         (convexHull_mono (by
-          intro q hq; simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hq ⊢
+          intro q hq; simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hq ⊢
           refine ⟨hq.1, ?_⟩
           rcases hq.2 with rfl | rfl | rfl | rfl | rfl
           · exact hz₁S
@@ -935,7 +939,7 @@ lemma convex5_of_diff_sector_u {S H₁ : Finset Plane}
           · exact absurd rfl hq.1
           · exact huS) hmem)
     · exact not_mem_convexHull_of_strict_neg hz₂u.symm (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact Or.inr (by rw [orient_swap_ab, orient_cycle]; linarith [orient_swap_ab r z₂ p])
         · exact Or.inl rfl
@@ -960,24 +964,24 @@ lemma convex5_of_diff_sector_v {S H₁ : Finset Plane}
   have hh₂z₂ : h₂ ≠ z₂ := fun e => hz₂H (e ▸ hh₂H)
   have hh₂v : h₂ ≠ v := fun e => hvH (e ▸ hh₂H)
   refine ⟨{z₁, z₂, h₁, h₂, v}, ?_, ?_, ?_⟩
-  · intro p hp; simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+  · intro p hp; simp only [𝒢                , 𝒜                   ] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl
     · exact hz₁S
     · exact hz₂S
     · exact hH₁S hh₁H
     · exact hH₁S hh₂H
     · exact hvS
-  · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-        Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+  · rw [𝒦                           , 𝒦                           ,
+        𝒦                           , 𝒦                           , 𝒻                    ]
     · simp [hh₂v]
     · simp [hh12, hh₁v]
     · simp [hh₁z₂.symm, hh₂z₂.symm, hz₂v]
     · simp [hz12, hh₁z₁.symm, hh₂z₁.symm, hz₁v]
   · intro p hp hmem
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+    simp only [𝒢                , 𝒜                   ] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl
     · exact not_mem_convexHull_of_strict_pos hz12 (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact absurd rfl hr.1
         · exact Or.inl rfl
@@ -985,7 +989,7 @@ lemma convex5_of_diff_sector_v {S H₁ : Finset Plane}
         · exact Or.inr hzh₂
         · exact Or.inr hzv) hmem
     · exact not_mem_convexHull_of_strict_neg hz12.symm (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact Or.inl rfl
         · exact absurd rfl hr.1
@@ -994,7 +998,7 @@ lemma convex5_of_diff_sector_v {S H₁ : Finset Plane}
         · exact Or.inr (by rw [orient_swap_ab]; linarith)) hmem
     · exact mem_hull_not_mem_convexHull_erase_S hH₁S hH₁hull hH₁conv hh₁H
         (convexHull_mono (by
-          intro q hq; simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hq ⊢
+          intro q hq; simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hq ⊢
           refine ⟨hq.1, ?_⟩
           rcases hq.2 with rfl | rfl | rfl | rfl | rfl
           · exact hz₁S
@@ -1004,7 +1008,7 @@ lemma convex5_of_diff_sector_v {S H₁ : Finset Plane}
           · exact hvS) hmem)
     · exact mem_hull_not_mem_convexHull_erase_S hH₁S hH₁hull hH₁conv hh₂H
         (convexHull_mono (by
-          intro q hq; simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hq ⊢
+          intro q hq; simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hq ⊢
           refine ⟨hq.1, ?_⟩
           rcases hq.2 with rfl | rfl | rfl | rfl | rfl
           · exact hz₁S
@@ -1013,7 +1017,7 @@ lemma convex5_of_diff_sector_v {S H₁ : Finset Plane}
           · exact absurd rfl hq.1
           · exact hvS) hmem)
     · exact not_mem_convexHull_of_strict_pos hz₁v.symm (fun r hr => by
-        simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+        simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
         rcases hr.2 with rfl | rfl | rfl | rfl | rfl
         · exact Or.inl rfl
         · exact Or.inr (by rw [orient_swap_ab, orient_swap_bc]; linarith)
@@ -1050,66 +1054,66 @@ lemma case_332_oriented {S H₁ : Finset Plane} (hG : GeneralPosition S)
   let S2bc := H₁.filter (fun h => inSector z₂ b c h)
   let S2ca := H₁.filter (fun h => inSector z₂ c a h)
   by_cases h2_1ab : 2 ≤ S1ab.card
-  · obtain ⟨P, hPsub, hP2⟩ := Finset.exists_subset_card_eq h2_1ab
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp hP2
-    have hx := Finset.mem_filter.mp (hPsub (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hPsub (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hPsub, hP2⟩ := 𝒩                            h2_1ab
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  hP2
+    have hx := 𝒞.mp                 (hPsub (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hPsub (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₁S haS hbS hz₁H haH hbH hz₁a hz₁b hab hz₁ab hx.1 hy.1 hxy hx.2 hy.2
   by_cases h2_1bc : 2 ≤ S1bc.card
-  · obtain ⟨P, hPsub, hP2⟩ := Finset.exists_subset_card_eq h2_1bc
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp hP2
-    have hx := Finset.mem_filter.mp (hPsub (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hPsub (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hPsub, hP2⟩ := 𝒩                            h2_1bc
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  hP2
+    have hx := 𝒞.mp                 (hPsub (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hPsub (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₁S hbS hcS hz₁H hbH hcH hz₁b hz₁c hbc hz₁bc hx.1 hy.1 hxy hx.2 hy.2
   by_cases h2_1ca : 2 ≤ S1ca.card
-  · obtain ⟨P, hPsub, hP2⟩ := Finset.exists_subset_card_eq h2_1ca
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp hP2
-    have hx := Finset.mem_filter.mp (hPsub (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hPsub (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hPsub, hP2⟩ := 𝒩                            h2_1ca
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  hP2
+    have hx := 𝒞.mp                 (hPsub (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hPsub (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₁S hcS haS hz₁H hcH haH hz₁c hz₁a hac.symm hz₁ca hx.1 hy.1 hxy hx.2 hy.2
   by_cases h2_2ab : 2 ≤ S2ab.card
-  · obtain ⟨P, hPsub, hP2⟩ := Finset.exists_subset_card_eq h2_2ab
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp hP2
-    have hx := Finset.mem_filter.mp (hPsub (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hPsub (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hPsub, hP2⟩ := 𝒩                            h2_2ab
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  hP2
+    have hx := 𝒞.mp                 (hPsub (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hPsub (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₂S haS hbS hz₂H haH hbH hz₂a hz₂b hab hz₂ab hx.1 hy.1 hxy hx.2 hy.2
   by_cases h2_2bc : 2 ≤ S2bc.card
-  · obtain ⟨P, hPsub, hP2⟩ := Finset.exists_subset_card_eq h2_2bc
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp hP2
-    have hx := Finset.mem_filter.mp (hPsub (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hPsub (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hPsub, hP2⟩ := 𝒩                            h2_2bc
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  hP2
+    have hx := 𝒞.mp                 (hPsub (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hPsub (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₂S hbS hcS hz₂H hbH hcH hz₂b hz₂c hbc hz₂bc hx.1 hy.1 hxy hx.2 hy.2
   by_cases h2_2ca : 2 ≤ S2ca.card
-  · obtain ⟨P, hPsub, hP2⟩ := Finset.exists_subset_card_eq h2_2ca
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp hP2
-    have hx := Finset.mem_filter.mp (hPsub (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hPsub (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hPsub, hP2⟩ := 𝒩                            h2_2ca
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  hP2
+    have hx := 𝒞.mp                 (hPsub (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hPsub (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₂S hcS haS hz₂H hcH haH hz₂c hz₂a hac.symm hz₂ca hx.1 hy.1 hxy hx.2 hy.2
   -- Otherwise every sector of z₁ and z₂ has exactly 1 point of H₁!
   have hcov1 : H₁ ⊆ S1ab ∪ S1bc ∪ S1ca := by
-    intro h hh; simp only [S1ab, S1bc, S1ca, Finset.mem_union, Finset.mem_filter]
+    intro h hh; simp only [S1ab, S1bc, S1ca, 𝒿               , 𝒞                ]
     rcases sector_partition_tri hG haS hbS hcS hz₁S (hH₁S hh) hz₁a hz₁b hz₁c
         (fun e => hz₁H (e ▸ hh)) (fun e => haH (e ▸ hh)) (fun e => hbH (e ▸ hh)) (fun e => hcH (e ▸ hh)) hz₁_mem with h1 | h2 | h3
     · exact Or.inl (Or.inl ⟨hh, h1⟩)
     · exact Or.inl (Or.inr ⟨hh, h2⟩)
     · exact Or.inr ⟨hh, h3⟩
   have hcov2 : H₁ ⊆ S2ab ∪ S2bc ∪ S2ca := by
-    intro h hh; simp only [S2ab, S2bc, S2ca, Finset.mem_union, Finset.mem_filter]
+    intro h hh; simp only [S2ab, S2bc, S2ca, 𝒿               , 𝒞                ]
     rcases sector_partition_tri hG haS hbS hcS hz₂S (hH₁S hh) hz₂a hz₂b hz₂c
         (fun e => hz₂H (e ▸ hh)) (fun e => haH (e ▸ hh)) (fun e => hbH (e ▸ hh)) (fun e => hcH (e ▸ hh)) hz₂_mem with h1 | h2 | h3
     · exact Or.inl (Or.inl ⟨hh, h1⟩)
     · exact Or.inl (Or.inr ⟨hh, h2⟩)
     · exact Or.inr ⟨hh, h3⟩
   have hsum1 : H₁.card ≤ S1ab.card + S1bc.card + S1ca.card :=
-    (Finset.card_le_card hcov1).trans
-      ((Finset.card_union_le _ _).trans (Nat.add_le_add_right (Finset.card_union_le _ _) _))
+    (𝒴                   hcov1).trans
+      ((𝒸                    _ _).trans (𝒽                    (𝒸                    _ _) _))
   have hsum2 : H₁.card ≤ S2ab.card + S2bc.card + S2ca.card :=
-    (Finset.card_le_card hcov2).trans
-      ((Finset.card_union_le _ _).trans (Nat.add_le_add_right (Finset.card_union_le _ _) _))
-  obtain ⟨h₁, hh₁_mem⟩ := Finset.card_pos.mp (by omega : 0 < S1ab.card)
-  obtain ⟨h₂, hh₂_mem⟩ := Finset.card_pos.mp (by omega : 0 < S2ab.card)
-  obtain ⟨hh₁H, hh₁sec⟩ := Finset.mem_filter.mp hh₁_mem
-  obtain ⟨hh₂H, hh₂sec⟩ := Finset.mem_filter.mp hh₂_mem
+    (𝒴                   hcov2).trans
+      ((𝒸                    _ _).trans (𝒽                    (𝒸                    _ _) _))
+  obtain ⟨h₁, hh₁_mem⟩ := 𝒱.mp               (by omega : 0 < S1ab.card)
+  obtain ⟨h₂, hh₂_mem⟩ := 𝒱.mp               (by omega : 0 < S2ab.card)
+  obtain ⟨hh₁H, hh₁sec⟩ := 𝒞.mp                 hh₁_mem
+  obtain ⟨hh₂H, hh₂sec⟩ := 𝒞.mp                 hh₂_mem
   by_cases heq : h₁ = h₂
   · subst heq
     exact convex5_of_same_sector_edge hH₁S hH₁hull hH₁conv hz₁S hz₂S haS hbS hh₁H hz₁H hz₂H haH hbH
@@ -1152,18 +1156,18 @@ lemma case_332_oriented {S H₁ : Finset Plane} (hG : GeneralPosition S)
       rw [orient_swap_bc] at hpos; linarith
     -- Grab the unique h₃ ∈ H₁ \ {h₁, h₂}
     have hrem_card : (H₁ \ ({h₁, h₂} : Finset Plane)).card = 1 := by
-      rw [Finset.card_sdiff_of_subset (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> assumption),
-          hH₁3, Finset.card_pair heq]
-    obtain ⟨h₃, hh₃_eq⟩ := Finset.card_eq_one.mp hrem_card
-    have hh₃H : h₃ ∈ H₁ := (Finset.mem_sdiff.mp (by rw [hh₃_eq]; simp)).1
+      rw [𝒵                           (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> assumption),
+          hH₁3, 𝒷                heq]
+    obtain ⟨h₃, hh₃_eq⟩ := 𝒾.mp                  hrem_card
+    have hh₃H : h₃ ∈ H₁ := (𝒲.mp                (by rw [hh₃_eq]; simp)).1
     have hH₁_eq : H₁ = {h₁, h₂, h₃} := by
-      ext x; simp only [Finset.mem_insert, Finset.mem_singleton]
+      ext x; simp only [𝒢                , 𝒜                   ]
       constructor
       · intro hx
         by_cases hx1 : x = h₁; · exact Or.inl hx1
         by_cases hx2 : x = h₂; · exact Or.inr (Or.inl hx2)
-        have : x ∈ H₁ \ ({h₁, h₂} : Finset Plane) := Finset.mem_sdiff.mpr ⟨hx, by simp [hx1, hx2]⟩
-        rw [hh₃_eq, Finset.mem_singleton] at this
+        have : x ∈ H₁ \ ({h₁, h₂} : Finset Plane) := 𝒲.mpr                ⟨hx, by simp [hx1, hx2]⟩
+        rw [hh₃_eq, 𝒜                   ] at this
         exact Or.inr (Or.inr this)
       · rintro (rfl | rfl | rfl) <;> assumption
     -- h₃ must have orient z₁ z₂ h₃ < 0 (else all of H₁ has orient z₁ z₂ · > 0, contradicting c ∈ convexHull H₁)
@@ -1173,26 +1177,26 @@ lemma case_332_oriented {S H₁ : Finset Plane} (hG : GeneralPosition S)
       have hc_mem : c ∈ convexHull ℝ (H₁ : Set Plane) := by
         rw [hH₁hull]; exact subset_convexHull ℝ _ hcS
       exact not_mem_convexHull_of_sep_pos hzc (fun r hr => by
-        rw [hH₁_eq] at hr; simp only [Finset.mem_insert, Finset.mem_singleton] at hr
+        rw [hH₁_eq] at hr; simp only [𝒢                , 𝒜                   ] at hr
         rcases hr with rfl | rfl | rfl
         · exact hzh₁.le
         · exact hzh₂.le
         · exact hge) hc_mem
     -- Around z₁, S1ca has card 1; neither h₁ (in S1ab) nor h₂ (orient z₁ a h₂ > 0) is in S1ca, so h₃ ∈ S1ca!
-    obtain ⟨u1, hu1⟩ := Finset.card_pos.mp (by omega : 0 < S1ca.card)
-    obtain ⟨hu1H, hu1sec⟩ := Finset.mem_filter.mp hu1
+    obtain ⟨u1, hu1⟩ := 𝒱.mp               (by omega : 0 < S1ca.card)
+    obtain ⟨hu1H, hu1sec⟩ := 𝒞.mp                 hu1
     have hu1_eq : u1 = h₃ := by
-      rw [hH₁_eq] at hu1H; simp only [Finset.mem_insert, Finset.mem_singleton] at hu1H
+      rw [hH₁_eq] at hu1H; simp only [𝒢                , 𝒜                   ] at hu1H
       rcases hu1H with rfl | rfl | rfl
       · linarith [hh₁sec.1, hu1sec.2]
       · linarith [h1a2_pos, hu1sec.2]
       · rfl
     subst hu1_eq
     -- Around z₂, S2bc has card 1; neither h₂ (in S2ab) nor h₁ (orient z₂ b h₁ < 0) is in S2bc, so h₃ ∈ S2bc!
-    obtain ⟨u2, hu2⟩ := Finset.card_pos.mp (by omega : 0 < S2bc.card)
-    obtain ⟨hu2H, hu2sec⟩ := Finset.mem_filter.mp hu2
+    obtain ⟨u2, hu2⟩ := 𝒱.mp               (by omega : 0 < S2bc.card)
+    obtain ⟨hu2H, hu2sec⟩ := 𝒞.mp                 hu2
     have hu2_eq : u2 = u1 := by
-      rw [hH₁_eq] at hu2H; simp only [Finset.mem_insert, Finset.mem_singleton] at hu2H
+      rw [hH₁_eq] at hu2H; simp only [𝒢                , 𝒜                   ] at hu2H
       rcases hu2H with rfl | rfl | rfl
       · linarith [h2b1_neg, hu2sec.1]
       · linarith [hh₂sec.2, hu2sec.1]
@@ -1206,8 +1210,8 @@ lemma case_332_oriented {S H₁ : Finset Plane} (hG : GeneralPosition S)
       · exact hu1sec.1.le
     exact mem_hull_not_mem_convexHull_erase_S hH₁S hH₁hull hH₁conv hh₃H
       (convexHull_mono (by
-        intro x hx; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-        simp only [Finset.mem_coe, Finset.mem_erase]
+        intro x hx; simp only [𝒹                 , 𝒶                    ] at hx
+        simp only [𝒳             , 𝒥               ]
         rcases hx with rfl | rfl | rfl
         · exact ⟨fun e => hz₁H (e ▸ hh₃H), hz₁S⟩
         · exact ⟨fun e => hcH (e ▸ hh₃H), hcS⟩
@@ -1234,23 +1238,23 @@ lemma case_332 {S H₁ : Finset Plane} (hG : GeneralPosition S)
   have hnot_all_pos : ¬ (0 < orient z₁ z₂ a ∧ 0 < orient z₁ z₂ b ∧ 0 < orient z₁ z₂ c) := by
     rintro ⟨ha, hb, hc⟩
     exact not_mem_convexHull_of_strict_pos (A := {a, b, c}) hz12 (fun r hr => by
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hr
+      simp only [𝒢                , 𝒜                   ] at hr
       rcases hr with rfl | rfl | rfl
       · exact Or.inr ha
       · exact Or.inr hb
-      · exact Or.inr hc) (by simpa [Finset.coe_insert, Finset.coe_singleton] using hz₁_mem)
+      · exact Or.inr hc) (by simpa [𝓅                , 𝓂                   ] using hz₁_mem)
   have hnot_all_neg : ¬ (orient z₁ z₂ a < 0 ∧ orient z₁ z₂ b < 0 ∧ orient z₁ z₂ c < 0) := by
     rintro ⟨ha, hb, hc⟩
     exact not_mem_convexHull_of_strict_neg (A := {a, b, c}) hz12 (fun r hr => by
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hr
+      simp only [𝒢                , 𝒜                   ] at hr
       rcases hr with rfl | rfl | rfl
       · exact Or.inr ha
       · exact Or.inr hb
-      · exact Or.inr hc) (by simpa [Finset.coe_insert, Finset.coe_singleton] using hz₁_mem)
+      · exact Or.inr hc) (by simpa [𝓅                , 𝓂                   ] using hz₁_mem)
   have hrot_bc : ({b, c, a} : Set Plane) = {a, b, c} := by
-    ext x; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+    ext x; simp only [𝒹                 , 𝒶                    ]; tauto
   have hrot_ca : ({c, a, b} : Set Plane) = {a, b, c} := by
-    ext x; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+    ext x; simp only [𝒹                 , 𝒶                    ]; tauto
   rcases lt_or_gt_of_ne ha0 with ha_neg | ha_pos <;>
   rcases lt_or_gt_of_ne hb0 with hb_neg | hb_pos <;>
   rcases lt_or_gt_of_ne hc0 with hc_neg | hc_pos
@@ -1286,17 +1290,17 @@ lemma ordered_quad {S Q : Finset Plane} (hG : GeneralPosition S) (hQS : Q ⊆ S)
       0 < orient q0 q1 q2 ∧ 0 < orient q1 q2 q3 ∧ 0 < orient q2 q3 q0 ∧ 0 < orient q3 q0 q1 ∧
       0 < orient q0 q1 q3 ∧ 0 < orient q0 q2 q3 := by
   classical
-  obtain ⟨q0, hq0⟩ := Finset.card_pos.mp (by omega : 0 < Q.card)
-  have h3 : (Q.erase q0).card = 3 := by rw [Finset.card_erase_of_mem hq0, hQ4]
-  obtain ⟨a, b, c, hab, hac, hbc, herase⟩ := Finset.card_eq_three.mp h3
+  obtain ⟨q0, hq0⟩ := 𝒱.mp               (by omega : 0 < Q.card)
+  have h3 : (Q.erase q0).card = 3 := by rw [𝓁                        hq0, hQ4]
+  obtain ⟨a, b, c, hab, hac, hbc, herase⟩ := 𝓀.mp                    h3
   have hQeq : Q = {q0, a, b, c} := by
-    rw [← Finset.insert_erase hq0, herase]
+    rw [← 𝓈                   hq0, herase]
   have haQ : a ∈ Q := by rw [hQeq]; simp
   have hbQ : b ∈ Q := by rw [hQeq]; simp
   have hcQ : c ∈ Q := by rw [hQeq]; simp
-  have hq0a : q0 ≠ a := fun e => (Finset.mem_erase.mp (by rw [herase]; simp)).1 e.symm
-  have hq0b : q0 ≠ b := fun e => (Finset.mem_erase.mp (by rw [herase]; simp)).1 e.symm
-  have hq0c : q0 ≠ c := fun e => (Finset.mem_erase.mp (by rw [herase]; simp)).1 e.symm
+  have hq0a : q0 ≠ a := fun e => (𝒥.mp                (by rw [herase]; simp)).1 e.symm
+  have hq0b : q0 ≠ b := fun e => (𝒥.mp                (by rw [herase]; simp)).1 e.symm
+  have hq0c : q0 ≠ c := fun e => (𝒥.mp                (by rw [herase]; simp)).1 e.symm
   -- Helper: given (u, v, w) = permutation of (a, b, c) with orient q0 u v > 0, orient q0 v w > 0, orient q0 u w > 0:
   -- since Q is in convex position, orient u v w > 0!
   have mk_quad : ∀ u v w : Plane, Q = {q0, u, v, w} →
@@ -1319,8 +1323,8 @@ lemma ordered_quad {S Q : Finset Plane} (hG : GeneralPosition S) (hQS : Q ⊆ S)
           · exact h1.le
         apply hQconv v (by rw [hQe]; simp)
         exact convexHull_mono (by
-          intro x hx; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-          simp only [Finset.mem_coe, Finset.mem_erase, hQe, Finset.mem_insert, Finset.mem_singleton]
+          intro x hx; simp only [𝒹                 , 𝒶                    ] at hx
+          simp only [𝒳             , 𝒥               , hQe, 𝒢                , 𝒜                   ]
           rcases hx with rfl | rfl | rfl
           · exact ⟨h0v, Or.inl rfl⟩
           · exact ⟨huv, Or.inr (Or.inl rfl)⟩
@@ -1345,8 +1349,8 @@ lemma ordered_quad {S Q : Finset Plane} (hG : GeneralPosition S) (hQS : Q ⊆ S)
       mem_convexHull_tri_of_orient_pos habc h2'.le h3''.le h1'.le
     apply hQconv q0 hq0
     exact convexHull_mono (by
-      intro x hx; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-      simp only [Finset.mem_coe, Finset.mem_erase, hQeq, Finset.mem_insert, Finset.mem_singleton]
+      intro x hx; simp only [𝒹                 , 𝒶                    ] at hx
+      simp only [𝒳             , 𝒥               , hQeq, 𝒢                , 𝒜                   ]
       rcases hx with rfl | rfl | rfl
       · exact ⟨hq0a.symm, Or.inr (Or.inl rfl)⟩
       · exact ⟨hq0b.symm, Or.inr (Or.inr (Or.inl rfl))⟩
@@ -1363,8 +1367,8 @@ lemma ordered_quad {S Q : Finset Plane} (hG : GeneralPosition S) (hQS : Q ⊆ S)
       mem_convexHull_tri_of_orient_pos hacb h2'.le h1'.le h3''.le
     apply hQconv q0 hq0
     exact convexHull_mono (by
-      intro x hx; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-      simp only [Finset.mem_coe, Finset.mem_erase, hQeq, Finset.mem_insert, Finset.mem_singleton]
+      intro x hx; simp only [𝒹                 , 𝒶                    ] at hx
+      simp only [𝒳             , 𝒥               , hQeq, 𝒢                , 𝒜                   ]
       rcases hx with rfl | rfl | rfl
       · exact ⟨hq0a.symm, Or.inr (Or.inl rfl)⟩
       · exact ⟨hq0c.symm, Or.inr (Or.inr (Or.inr rfl))⟩
@@ -1373,15 +1377,15 @@ lemma ordered_quad {S Q : Finset Plane} (hG : GeneralPosition S) (hQS : Q ⊆ S)
   rcases lt_or_gt_of_ne hbc0 with hbc_n | hbc_p <;>
   rcases lt_or_gt_of_ne hca0 with hca_n | hca_p
   · exact absurd ⟨hab_n, hbc_n, hca_n⟩ hnot_neg
-  · exact mk_quad c b a (by rw [hQeq]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto) hq0c hq0b hq0a hbc.symm hac.symm hab.symm
+  · exact mk_quad c b a (by rw [hQeq]; ext x; simp only [𝒢                , 𝒜                   ]; tauto) hq0c hq0b hq0a hbc.symm hac.symm hab.symm
       (by rw [orient_swap_bc]; linarith) (by rw [orient_swap_bc]; linarith) hca_p
-  · exact mk_quad b a c (by rw [hQeq]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto) hq0b hq0a hq0c hab.symm hbc hac
+  · exact mk_quad b a c (by rw [hQeq]; ext x; simp only [𝒢                , 𝒜                   ]; tauto) hq0b hq0a hq0c hab.symm hbc hac
       (by rw [orient_swap_bc]; linarith) (by rw [orient_swap_bc]; linarith) hbc_p
-  · exact mk_quad b c a (by rw [hQeq]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto) hq0b hq0c hq0a hbc hab.symm hac.symm
+  · exact mk_quad b c a (by rw [hQeq]; ext x; simp only [𝒢                , 𝒜                   ]; tauto) hq0b hq0c hq0a hbc hab.symm hac.symm
       hbc_p hca_p (by rw [orient_swap_bc]; linarith)
-  · exact mk_quad a c b (by rw [hQeq]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto) hq0a hq0c hq0b hac hab hbc.symm
+  · exact mk_quad a c b (by rw [hQeq]; ext x; simp only [𝒢                , 𝒜                   ]; tauto) hq0a hq0c hq0b hac hab hbc.symm
       (by rw [orient_swap_bc]; linarith) (by rw [orient_swap_bc]; linarith) hab_p
-  · exact mk_quad c a b (by rw [hQeq]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto) hq0c hq0a hq0b hac.symm hbc.symm hab
+  · exact mk_quad c a b (by rw [hQeq]; ext x; simp only [𝒢                , 𝒜                   ]; tauto) hq0c hq0a hq0b hac.symm hbc.symm hab
       hca_p hab_p (by rw [orient_swap_bc]; linarith)
   · exact mk_quad a b c hQeq hq0a hq0b hq0c hab hac hbc
       hab_p hbc_p (by rw [orient_swap_bc]; linarith)
@@ -1541,52 +1545,52 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
   let S223 := H₁.filter (fun h => inSector z₂ q2 q3 h)
   let S230 := H₁.filter (fun h => inSector z₂ q3 q0 h)
   by_cases c101 : 2 ≤ S101.card
-  · obtain ⟨P, hP, h2⟩ := Finset.exists_subset_card_eq c101
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp h2
-    have hx := Finset.mem_filter.mp (hP (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hP (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hP, h2⟩ := 𝒩                            c101
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  h2
+    have hx := 𝒞.mp                 (hP (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hP (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₁S hq0S hq1S hz₁H hq0H hq1H hz₁0 hz₁1 h01 hz₁01 hx.1 hy.1 hxy hx.2 hy.2
   by_cases c112 : 2 ≤ S112.card
-  · obtain ⟨P, hP, h2⟩ := Finset.exists_subset_card_eq c112
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp h2
-    have hx := Finset.mem_filter.mp (hP (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hP (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hP, h2⟩ := 𝒩                            c112
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  h2
+    have hx := 𝒞.mp                 (hP (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hP (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₁S hq1S hq2S hz₁H hq1H hq2H hz₁1 hz₁2 h12 hz₁12 hx.1 hy.1 hxy hx.2 hy.2
   by_cases c123 : 2 ≤ S123.card
-  · obtain ⟨P, hP, h2⟩ := Finset.exists_subset_card_eq c123
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp h2
-    have hx := Finset.mem_filter.mp (hP (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hP (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hP, h2⟩ := 𝒩                            c123
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  h2
+    have hx := 𝒞.mp                 (hP (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hP (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₁S hq2S hq3S hz₁H hq2H hq3H hz₁2 hz₁3 h23 hz₁23 hx.1 hy.1 hxy hx.2 hy.2
   by_cases c130 : 2 ≤ S130.card
-  · obtain ⟨P, hP, h2⟩ := Finset.exists_subset_card_eq c130
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp h2
-    have hx := Finset.mem_filter.mp (hP (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hP (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hP, h2⟩ := 𝒩                            c130
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  h2
+    have hx := 𝒞.mp                 (hP (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hP (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₁S hq3S hq0S hz₁H hq3H hq0H hz₁3 hz₁0 h03.symm hz₁30 hx.1 hy.1 hxy hx.2 hy.2
   by_cases c201 : 2 ≤ S201.card
-  · obtain ⟨P, hP, h2⟩ := Finset.exists_subset_card_eq c201
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp h2
-    have hx := Finset.mem_filter.mp (hP (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hP (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hP, h2⟩ := 𝒩                            c201
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  h2
+    have hx := 𝒞.mp                 (hP (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hP (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₂S hq0S hq1S hz₂H hq0H hq1H hz₂0 hz₂1 h01 hz₂01 hx.1 hy.1 hxy hx.2 hy.2
   by_cases c212 : 2 ≤ S212.card
-  · obtain ⟨P, hP, h2⟩ := Finset.exists_subset_card_eq c212
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp h2
-    have hx := Finset.mem_filter.mp (hP (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hP (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hP, h2⟩ := 𝒩                            c212
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  h2
+    have hx := 𝒞.mp                 (hP (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hP (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₂S hq1S hq2S hz₂H hq1H hq2H hz₂1 hz₂2 h12 hz₂12 hx.1 hy.1 hxy hx.2 hy.2
   by_cases c223 : 2 ≤ S223.card
-  · obtain ⟨P, hP, h2⟩ := Finset.exists_subset_card_eq c223
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp h2
-    have hx := Finset.mem_filter.mp (hP (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hP (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hP, h2⟩ := 𝒩                            c223
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  h2
+    have hx := 𝒞.mp                 (hP (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hP (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₂S hq2S hq3S hz₂H hq2H hq3H hz₂2 hz₂3 h23 hz₂23 hx.1 hy.1 hxy hx.2 hy.2
   by_cases c230 : 2 ≤ S230.card
-  · obtain ⟨P, hP, h2⟩ := Finset.exists_subset_card_eq c230
-    obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp h2
-    have hx := Finset.mem_filter.mp (hP (Finset.mem_insert_self x {y}))
-    have hy := Finset.mem_filter.mp (hP (Finset.mem_insert_of_mem (Finset.mem_singleton_self y)))
+  · obtain ⟨P, hP, h2⟩ := 𝒩                            c230
+    obtain ⟨x, y, hxy, rfl⟩ := 𝒰.mp                  h2
+    have hx := 𝒞.mp                 (hP (𝒯                      x {y}))
+    have hy := 𝒞.mp                 (hP (𝒬                        (𝒪                         y)))
     exact convex5_of_two_in_sector hH₁S hH₁hull hH₁conv hz₂S hq3S hq0S hz₂H hq3H hq0H hz₂3 hz₂0 h03.symm hz₂30 hx.1 hy.1 hxy hx.2 hy.2
   -- Helper: any h ∈ H₁ cannot lie in convexHull {z₁, z₂, q3} or convexHull {z₂, z₁, q1} or convexHull {z₂, z₁, q2} or convexHull {z₁, z₂, q0}
   have hnot_tri : ∀ (h a b c : Plane), h ∈ H₁ → a ∈ S → b ∈ S → c ∈ S →
@@ -1594,18 +1598,18 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
     intro h a b c hh ha hb hc ha' hb' hc' hm
     exact mem_hull_not_mem_convexHull_erase_S hH₁S hH₁hull hH₁conv hh
       (convexHull_mono (by
-        intro x hx; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-        simp only [Finset.mem_coe, Finset.mem_erase]
+        intro x hx; simp only [𝒹                 , 𝒶                    ] at hx
+        simp only [𝒳             , 𝒥               ]
         rcases hx with rfl | rfl | rfl
         · exact ⟨fun e => ha' (e ▸ hh), ha⟩
         · exact ⟨fun e => hb' (e ▸ hh), hb⟩
         · exact ⟨fun e => hc' (e ▸ hh), hc⟩) hm)
   -- Try edge (q3, q0) on + side first!
   by_cases h30_both : 0 < S130.card ∧ 0 < S230.card
-  · obtain ⟨h₁, hh₁m⟩ := Finset.card_pos.mp h30_both.1
-    obtain ⟨h₂, hh₂m⟩ := Finset.card_pos.mp h30_both.2
-    obtain ⟨hh₁H, hh₁sec⟩ := Finset.mem_filter.mp hh₁m
-    obtain ⟨hh₂H, hh₂sec⟩ := Finset.mem_filter.mp hh₂m
+  · obtain ⟨h₁, hh₁m⟩ := 𝒱.mp               h30_both.1
+    obtain ⟨h₂, hh₂m⟩ := 𝒱.mp               h30_both.2
+    obtain ⟨hh₁H, hh₁sec⟩ := 𝒞.mp                 hh₁m
+    obtain ⟨hh₂H, hh₂sec⟩ := 𝒞.mp                 hh₂m
     by_cases heq : h₁ = h₂
     · subst heq
       exact convex5_of_same_sector_edge hH₁S hH₁hull hH₁conv hz₁S hz₂S hq3S hq0S hh₁H hz₁H hz₂H hq3H hq0H
@@ -1627,24 +1631,24 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
           hz12 hz₁0 hz₂0 heq hsq0 hzh₁ hzh₂ hh₁sec.2 h102
       -- Both fail: grab the 3rd point h₃ ∈ H₁; it has orient z₁ z₂ h₃ < 0.
       have hrem_card : (H₁ \ ({h₁, h₂} : Finset Plane)).card = 1 := by
-        rw [Finset.card_sdiff_of_subset (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> assumption),
-            hH₁3, Finset.card_pair heq]
-      obtain ⟨h₃, hh₃_eq⟩ := Finset.card_eq_one.mp hrem_card
-      have hh₃H : h₃ ∈ H₁ := (Finset.mem_sdiff.mp (by rw [hh₃_eq]; simp)).1
+        rw [𝒵                           (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> assumption),
+            hH₁3, 𝒷                heq]
+      obtain ⟨h₃, hh₃_eq⟩ := 𝒾.mp                  hrem_card
+      have hh₃H : h₃ ∈ H₁ := (𝒲.mp                (by rw [hh₃_eq]; simp)).1
       have hH₁_eq : H₁ = {h₁, h₂, h₃} := by
-        ext x; simp only [Finset.mem_insert, Finset.mem_singleton]
+        ext x; simp only [𝒢                , 𝒜                   ]
         constructor
         · intro hx
           by_cases hx1 : x = h₁; · exact Or.inl hx1
           by_cases hx2 : x = h₂; · exact Or.inr (Or.inl hx2)
-          have : x ∈ H₁ \ ({h₁, h₂} : Finset Plane) := Finset.mem_sdiff.mpr ⟨hx, by simp [hx1, hx2]⟩
-          rw [hh₃_eq, Finset.mem_singleton] at this; exact Or.inr (Or.inr this)
+          have : x ∈ H₁ \ ({h₁, h₂} : Finset Plane) := 𝒲.mpr                ⟨hx, by simp [hx1, hx2]⟩
+          rw [hh₃_eq, 𝒜                   ] at this; exact Or.inr (Or.inr this)
         · rintro (rfl | rfl | rfl) <;> assumption
       have hzh₃_neg : orient z₁ z₂ h₃ < 0 := by
         by_contra hge; push Not at hge
         have hq1m : q1 ∈ convexHull ℝ (H₁ : Set Plane) := by rw [hH₁hull]; exact subset_convexHull ℝ _ hq1S
         exact not_mem_convexHull_of_sep_pos hsq1 (fun r hr => by
-          rw [hH₁_eq] at hr; simp only [Finset.mem_insert, Finset.mem_singleton] at hr
+          rw [hH₁_eq] at hr; simp only [𝒢                , 𝒜                   ] at hr
           rcases hr with rfl | rfl | rfl
           · exact hzh₁.le
           · exact hzh₂.le
@@ -1714,24 +1718,24 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
         have h3_n101 : ¬ inSector z₁ q0 q1 h₃ := fun hs => by
           have h2le : 2 ≤ S101.card := by
             have hsub : ({h₂, h₃} : Finset Plane) ⊆ S101 := by
-              intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-              simp only [S101, Finset.mem_filter]
+              intro x hx; simp only [𝒢                , 𝒜                   ] at hx
+              simp only [S101, 𝒞                ]
               rcases hx with rfl | rfl
               · exact ⟨hh₂H, hh₂_101⟩
               · exact ⟨hh₃H, hs⟩
-            have hne23 : h₂ ≠ h₃ := fun e => (Finset.mem_sdiff.mp (show h₃ ∈ H₁ \ ({h₁, h₂} : Finset Plane) by rw [hh₃_eq]; simp)).2 (by simp [e])
-            simpa [Finset.card_pair hne23] using Finset.card_le_card hsub
+            have hne23 : h₂ ≠ h₃ := fun e => (𝒲.mp                (show h₃ ∈ H₁ \ ({h₁, h₂} : Finset Plane) by rw [hh₃_eq]; simp)).2 (by simp [e])
+            simpa [𝒷                hne23] using 𝒴                   hsub
           exact c101 h2le
         have h3_n223 : ¬ inSector z₂ q2 q3 h₃ := fun hs => by
           have h2le : 2 ≤ S223.card := by
             have hsub : ({h₁, h₃} : Finset Plane) ⊆ S223 := by
-              intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-              simp only [S223, Finset.mem_filter]
+              intro x hx; simp only [𝒢                , 𝒜                   ] at hx
+              simp only [S223, 𝒞                ]
               rcases hx with rfl | rfl
               · exact ⟨hh₁H, hh₁_223⟩
               · exact ⟨hh₃H, hs⟩
-            have hne13 : h₁ ≠ h₃ := fun e => (Finset.mem_sdiff.mp (show h₃ ∈ H₁ \ ({h₁, h₂} : Finset Plane) by rw [hh₃_eq]; simp)).2 (by simp [e])
-            simpa [Finset.card_pair hne13] using Finset.card_le_card hsub
+            have hne13 : h₁ ≠ h₃ := fun e => (𝒲.mp                (show h₃ ∈ H₁ \ ({h₁, h₂} : Finset Plane) by rw [hh₃_eq]; simp)).2 (by simp [e])
+            simpa [𝒷                hne13] using 𝒴                   hsub
           exact c223 h2le
         rcases hp1 with s101 | s112 | s123 | s130
         · exact h3_n101 s101
@@ -1767,10 +1771,10 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
   -- If NOT (0 < S130.card ∧ 0 < S230.card): try edge (q1, q2) on - side!
   by_cases h12_both : 0 < S112.card ∧ 0 < S212.card
   · -- Exact symmetric argument with (z₂, z₁) and (q1, q2)!
-    obtain ⟨h₁, hh₁m⟩ := Finset.card_pos.mp h12_both.2
-    obtain ⟨h₂, hh₂m⟩ := Finset.card_pos.mp h12_both.1
-    obtain ⟨hh₁H, hh₁sec⟩ := Finset.mem_filter.mp hh₁m
-    obtain ⟨hh₂H, hh₂sec⟩ := Finset.mem_filter.mp hh₂m
+    obtain ⟨h₁, hh₁m⟩ := 𝒱.mp               h12_both.2
+    obtain ⟨h₂, hh₂m⟩ := 𝒱.mp               h12_both.1
+    obtain ⟨hh₁H, hh₁sec⟩ := 𝒞.mp                 hh₁m
+    obtain ⟨hh₂H, hh₂sec⟩ := 𝒞.mp                 hh₂m
     have hsq1' : 0 < orient z₂ z₁ q1 := by rw [orient_swap_ab]; linarith
     have hsq2' : 0 < orient z₂ z₁ q2 := by rw [orient_swap_ab]; linarith
     by_cases heq : h₁ = h₂
@@ -1795,24 +1799,24 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
       -- Both fail: 3rd point h₃ has orient z₁ z₂ h₃ > 0, and by symmetry must be in S130 ∩ S230, contradicting h30_both!
       exfalso
       have hrem_card : (H₁ \ ({h₁, h₂} : Finset Plane)).card = 1 := by
-        rw [Finset.card_sdiff_of_subset (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> assumption),
-            hH₁3, Finset.card_pair heq]
-      obtain ⟨h₃, hh₃_eq⟩ := Finset.card_eq_one.mp hrem_card
-      have hh₃H : h₃ ∈ H₁ := (Finset.mem_sdiff.mp (by rw [hh₃_eq]; simp)).1
+        rw [𝒵                           (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> assumption),
+            hH₁3, 𝒷                heq]
+      obtain ⟨h₃, hh₃_eq⟩ := 𝒾.mp                  hrem_card
+      have hh₃H : h₃ ∈ H₁ := (𝒲.mp                (by rw [hh₃_eq]; simp)).1
       have hH₁_eq : H₁ = {h₁, h₂, h₃} := by
-        ext x; simp only [Finset.mem_insert, Finset.mem_singleton]
+        ext x; simp only [𝒢                , 𝒜                   ]
         constructor
         · intro hx
           by_cases hx1 : x = h₁; · exact Or.inl hx1
           by_cases hx2 : x = h₂; · exact Or.inr (Or.inl hx2)
-          have : x ∈ H₁ \ ({h₁, h₂} : Finset Plane) := Finset.mem_sdiff.mpr ⟨hx, by simp [hx1, hx2]⟩
-          rw [hh₃_eq, Finset.mem_singleton] at this; exact Or.inr (Or.inr this)
+          have : x ∈ H₁ \ ({h₁, h₂} : Finset Plane) := 𝒲.mpr                ⟨hx, by simp [hx1, hx2]⟩
+          rw [hh₃_eq, 𝒜                   ] at this; exact Or.inr (Or.inr this)
         · rintro (rfl | rfl | rfl) <;> assumption
       have hzh₃_pos : 0 < orient z₁ z₂ h₃ := by
         by_contra hle; push Not at hle
         have hq0m : q0 ∈ convexHull ℝ (H₁ : Set Plane) := by rw [hH₁hull]; exact subset_convexHull ℝ _ hq0S
         exact not_mem_convexHull_of_sep_neg hsq0 (fun r hr => by
-          rw [hH₁_eq] at hr; simp only [Finset.mem_insert, Finset.mem_singleton] at hr
+          rw [hH₁_eq] at hr; simp only [𝒢                , 𝒜                   ] at hr
           rcases hr with rfl | rfl | rfl
           · rw [orient_swap_ab] at hzh₁; linarith
           · rw [orient_swap_ab] at hzh₂; linarith
@@ -1864,14 +1868,14 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
         have h1 : 0 < orient z₂ h₃ q2 := by rw [orient_swap_bc]; linarith [hs.2]
         nlinarith [hs.1, orient_swap_ab z₁ z₂ q1, orient_swap_ab z₁ z₂ q2, orient_swap_ab z₁ z₂ h₃]
       have h3_n101 : ¬ inSector z₁ q0 q1 h₃ := fun hs => by
-        have hne13 : h₁ ≠ h₃ := fun e => (Finset.mem_sdiff.mp (show h₃ ∈ H₁ \ ({h₁, h₂} : Finset Plane) by rw [hh₃_eq]; simp)).2 (by simp [e])
-        exact c101 (by simpa [Finset.card_pair hne13] using Finset.card_le_card (show ({h₁, h₃} : Finset Plane) ⊆ S101 from by
-          intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; simp only [S101, Finset.mem_filter]
+        have hne13 : h₁ ≠ h₃ := fun e => (𝒲.mp                (show h₃ ∈ H₁ \ ({h₁, h₂} : Finset Plane) by rw [hh₃_eq]; simp)).2 (by simp [e])
+        exact c101 (by simpa [𝒷                hne13] using 𝒴                   (show ({h₁, h₃} : Finset Plane) ⊆ S101 from by
+          intro x hx; simp only [𝒢                , 𝒜                   ] at hx; simp only [S101, 𝒞                ]
           rcases hx with rfl | rfl; exact ⟨hh₁H, hh₁_101⟩; exact ⟨hh₃H, hs⟩))
       have h3_n223 : ¬ inSector z₂ q2 q3 h₃ := fun hs => by
-        have hne23 : h₂ ≠ h₃ := fun e => (Finset.mem_sdiff.mp (show h₃ ∈ H₁ \ ({h₁, h₂} : Finset Plane) by rw [hh₃_eq]; simp)).2 (by simp [e])
-        exact c223 (by simpa [Finset.card_pair hne23] using Finset.card_le_card (show ({h₂, h₃} : Finset Plane) ⊆ S223 from by
-          intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; simp only [S223, Finset.mem_filter]
+        have hne23 : h₂ ≠ h₃ := fun e => (𝒲.mp                (show h₃ ∈ H₁ \ ({h₁, h₂} : Finset Plane) by rw [hh₃_eq]; simp)).2 (by simp [e])
+        exact c223 (by simpa [𝒷                hne23] using 𝒴                   (show ({h₂, h₃} : Finset Plane) ⊆ S223 from by
+          intro x hx; simp only [𝒢                , 𝒜                   ] at hx; simp only [S223, 𝒞                ]
           rcases hx with rfl | rfl; exact ⟨hh₂H, hh₂_223⟩; exact ⟨hh₃H, hs⟩))
       rcases hp1 with s101 | s112 | s123 | s130
       · exact h3_n101 s101
@@ -1897,12 +1901,12 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
               (by rw [orient_swap_bc]; linarith [s130.2]) hzh₃_pos.le)
         · exact h3_n212 s212
         · exact h3_n223 s223
-        · exact h30_both ⟨Finset.card_pos.mpr ⟨h₃, Finset.mem_filter.mpr ⟨hh₃H, s130⟩⟩,
-                          Finset.card_pos.mpr ⟨h₃, Finset.mem_filter.mpr ⟨hh₃H, s230⟩⟩⟩
+        · exact h30_both ⟨𝒱.mpr               ⟨h₃, 𝒞.mpr                 ⟨hh₃H, s130⟩⟩,
+                          𝒱.mpr               ⟨h₃, 𝒞.mpr                 ⟨hh₃H, s230⟩⟩⟩
   -- Finally: cross-empty is impossible!
   exfalso
   have hcov1 : H₁ ⊆ S101 ∪ S112 ∪ S123 ∪ S130 := by
-    intro h hh; simp only [S101, S112, S123, S130, Finset.mem_union, Finset.mem_filter]
+    intro h hh; simp only [S101, S112, S123, S130, 𝒿               , 𝒞                ]
     rcases sector_partition_quad hG hq0S hq1S hq2S hq3S hz₁S (hH₁S hh) hz₁0 hz₁1 hz₁2 hz₁3
         (fun e => hz₁H (e ▸ hh)) (fun e => hq0H (e ▸ hh)) (fun e => hq1H (e ▸ hh))
         (fun e => hq2H (e ▸ hh)) (fun e => hq3H (e ▸ hh)) hz₁_mem with s1 | s2 | s3 | s4
@@ -1911,7 +1915,7 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
     · exact Or.inl (Or.inr ⟨hh, s3⟩)
     · exact Or.inr ⟨hh, s4⟩
   have hcov2 : H₁ ⊆ S201 ∪ S212 ∪ S223 ∪ S230 := by
-    intro h hh; simp only [S201, S212, S223, S230, Finset.mem_union, Finset.mem_filter]
+    intro h hh; simp only [S201, S212, S223, S230, 𝒿               , 𝒞                ]
     rcases sector_partition_quad hG hq0S hq1S hq2S hq3S hz₂S (hH₁S hh) hz₂0 hz₂1 hz₂2 hz₂3
         (fun e => hz₂H (e ▸ hh)) (fun e => hq0H (e ▸ hh)) (fun e => hq1H (e ▸ hh))
         (fun e => hq2H (e ▸ hh)) (fun e => hq3H (e ▸ hh)) hz₂_mem with s1 | s2 | s3 | s4
@@ -1920,22 +1924,22 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
     · exact Or.inl (Or.inr ⟨hh, s3⟩)
     · exact Or.inr ⟨hh, s4⟩
   have hsum1 : H₁.card ≤ S101.card + S112.card + S123.card + S130.card :=
-    (Finset.card_le_card hcov1).trans ((Finset.card_union_le _ _).trans
-      (Nat.add_le_add_right ((Finset.card_union_le _ _).trans
-        (Nat.add_le_add_right (Finset.card_union_le _ _) _)) _))
+    (𝒴                   hcov1).trans ((𝒸                    _ _).trans
+      (𝒽                    ((𝒸                    _ _).trans
+        (𝒽                    (𝒸                    _ _) _)) _))
   have hsum2 : H₁.card ≤ S201.card + S212.card + S223.card + S230.card :=
-    (Finset.card_le_card hcov2).trans ((Finset.card_union_le _ _).trans
-      (Nat.add_le_add_right ((Finset.card_union_le _ _).trans
-        (Nat.add_le_add_right (Finset.card_union_le _ _) _)) _))
+    (𝒴                   hcov2).trans ((𝒸                    _ _).trans
+      (𝒽                    ((𝒸                    _ _).trans
+        (𝒽                    (𝒸                    _ _) _)) _))
   -- Since each of the 4 sectors has card ≤ 1 and sum ≥ 3, at most 1 sector is 0 for z₁ and for z₂!
   -- Thus either (S130 = 0 ∧ S212 = 0) or (S112 = 0 ∧ S230 = 0)!
   have hcross : (S130.card = 0 ∧ S212.card = 0) ∨ (S112.card = 0 ∧ S230.card = 0) := by omega
   rcases hcross with ⟨hz130_0, hz212_0⟩ | ⟨hz112_0, hz230_0⟩
   · -- S130 = 0 (so S101, S112, S123 all = 1) and S212 = 0 (so S201, S223, S230 all = 1)
-    obtain ⟨ha, hha⟩ := Finset.card_pos.mp (by omega : 0 < S230.card)
-    obtain ⟨hb, hhb⟩ := Finset.card_pos.mp (by omega : 0 < S112.card)
-    obtain ⟨hhaH, hha230⟩ := Finset.mem_filter.mp hha
-    obtain ⟨hhbH, hhb112⟩ := Finset.mem_filter.mp hhb
+    obtain ⟨ha, hha⟩ := 𝒱.mp               (by omega : 0 < S230.card)
+    obtain ⟨hb, hhb⟩ := 𝒱.mp               (by omega : 0 < S112.card)
+    obtain ⟨hhaH, hha230⟩ := 𝒞.mp                 hha
+    obtain ⟨hhbH, hhb112⟩ := 𝒞.mp                 hhb
     have hzh_a : 0 < orient z₁ z₂ ha := by
       have hp := orient_plucker z₂ q3 q0 z₁ ha
       have h1 : 0 < orient z₂ ha q0 := by rw [orient_swap_bc]; linarith [hha230.2]
@@ -1958,7 +1962,7 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
       · exfalso; exact hnot_tri ha z₁ z₂ q3 hhaH hz₁S hz₂S hq3S hz₁H hz₂H hq3H
           (mem_convexHull_tri_of_orient_pos hsq3 (by rw [orient_cycle, orient_cycle]; exact hha230.1.le)
             (by rw [orient_swap_bc]; linarith [s23.2]) hzh_a.le)
-      · exfalso; have : 0 < S130.card := Finset.card_pos.mpr ⟨ha, Finset.mem_filter.mpr ⟨hhaH, s30⟩⟩; omega
+      · exfalso; have : 0 < S130.card := 𝒱.mpr               ⟨ha, 𝒞.mpr                 ⟨hhaH, s30⟩⟩; omega
     -- hb ∈ S223 (cannot be S212=0, S230 wrong side, S201 → tri z₂ z₁ q1)
     have hhb223 : inSector z₂ q2 q3 hb := by
       rcases sector_partition_quad hG hq0S hq1S hq2S hq3S hz₂S (hH₁S hhbH) hz₂0 hz₂1 hz₂2 hz₂3
@@ -1968,52 +1972,52 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
           (mem_convexHull_tri_of_orient_pos (by rw [orient_swap_ab]; linarith)
             (by rw [orient_cycle, orient_cycle]; exact hhb112.1.le)
             (by rw [orient_swap_bc]; linarith [s01.2]) (by rw [orient_swap_ab]; linarith))
-      · exfalso; have : 0 < S212.card := Finset.card_pos.mpr ⟨hb, Finset.mem_filter.mpr ⟨hhbH, s12⟩⟩; omega
+      · exfalso; have : 0 < S212.card := 𝒱.mpr               ⟨hb, 𝒞.mpr                 ⟨hhbH, s12⟩⟩; omega
       · exact s23
       · exfalso; have hp := orient_plucker z₂ q3 q0 z₁ hb
         have h1 : 0 < orient z₂ hb q0 := by rw [orient_swap_bc]; linarith [s30.2]
         nlinarith [s30.1, orient_swap_ab z₁ z₂ q3, orient_swap_ab z₁ z₂ q0, orient_swap_ab z₁ z₂ hb]
     -- The 3rd point hc ∈ S123 ∩ S201 → impossible!
     have hrem_card : (H₁ \ ({ha, hb} : Finset Plane)).card = 1 := by
-      rw [Finset.card_sdiff_of_subset (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> assumption),
-          hH₁3, Finset.card_pair hab_ne]
-    obtain ⟨hc, hhc_eq⟩ := Finset.card_eq_one.mp hrem_card
+      rw [𝒵                           (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> assumption),
+          hH₁3, 𝒷                hab_ne]
+    obtain ⟨hc, hhc_eq⟩ := 𝒾.mp                  hrem_card
     have hhc_sd : hc ∈ H₁ \ ({ha, hb} : Finset Plane) := by rw [hhc_eq]; simp
-    have hhcH : hc ∈ H₁ := (Finset.mem_sdiff.mp hhc_sd).1
-    have hca_ne : hc ≠ ha := fun e => (Finset.mem_sdiff.mp hhc_sd).2 (by simp [e])
-    have hcb_ne : hc ≠ hb := fun e => (Finset.mem_sdiff.mp hhc_sd).2 (by simp [e])
+    have hhcH : hc ∈ H₁ := (𝒲.mp                hhc_sd).1
+    have hca_ne : hc ≠ ha := fun e => (𝒲.mp                hhc_sd).2 (by simp [e])
+    have hcb_ne : hc ≠ hb := fun e => (𝒲.mp                hhc_sd).2 (by simp [e])
     have hhc123 : inSector z₁ q2 q3 hc := by
       rcases sector_partition_quad hG hq0S hq1S hq2S hq3S hz₁S (hH₁S hhcH) hz₁0 hz₁1 hz₁2 hz₁3
           (fun e => hz₁H (e ▸ hhcH)) (fun e => hq0H (e ▸ hhcH)) (fun e => hq1H (e ▸ hhcH))
           (fun e => hq2H (e ▸ hhcH)) (fun e => hq3H (e ▸ hhcH)) hz₁_mem with s01 | s12 | s23 | s30
       · exfalso
         have hsub : ({ha, hc} : Finset Plane) ⊆ S101 := by
-          intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; simp only [S101, Finset.mem_filter]
+          intro x hx; simp only [𝒢                , 𝒜                   ] at hx; simp only [S101, 𝒞                ]
           rcases hx with rfl | rfl; exact ⟨hhaH, hha101⟩; exact ⟨hhcH, s01⟩
-        exact c101 (by simpa [Finset.card_pair hca_ne.symm] using Finset.card_le_card hsub)
+        exact c101 (by simpa [𝒷                hca_ne.symm] using 𝒴                   hsub)
       · exfalso
         have hsub : ({hb, hc} : Finset Plane) ⊆ S112 := by
-          intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; simp only [S112, Finset.mem_filter]
+          intro x hx; simp only [𝒢                , 𝒜                   ] at hx; simp only [S112, 𝒞                ]
           rcases hx with rfl | rfl; exact ⟨hhbH, hhb112⟩; exact ⟨hhcH, s12⟩
-        exact c112 (by simpa [Finset.card_pair hcb_ne.symm] using Finset.card_le_card hsub)
+        exact c112 (by simpa [𝒷                hcb_ne.symm] using 𝒴                   hsub)
       · exact s23
-      · exfalso; have : 0 < S130.card := Finset.card_pos.mpr ⟨hc, Finset.mem_filter.mpr ⟨hhcH, s30⟩⟩; omega
+      · exfalso; have : 0 < S130.card := 𝒱.mpr               ⟨hc, 𝒞.mpr                 ⟨hhcH, s30⟩⟩; omega
     have hhc201 : inSector z₂ q0 q1 hc := by
       rcases sector_partition_quad hG hq0S hq1S hq2S hq3S hz₂S (hH₁S hhcH) hz₂0 hz₂1 hz₂2 hz₂3
           (fun e => hz₂H (e ▸ hhcH)) (fun e => hq0H (e ▸ hhcH)) (fun e => hq1H (e ▸ hhcH))
           (fun e => hq2H (e ▸ hhcH)) (fun e => hq3H (e ▸ hhcH)) hz₂_mem with s01 | s12 | s23 | s30
       · exact s01
-      · exfalso; have : 0 < S212.card := Finset.card_pos.mpr ⟨hc, Finset.mem_filter.mpr ⟨hhcH, s12⟩⟩; omega
+      · exfalso; have : 0 < S212.card := 𝒱.mpr               ⟨hc, 𝒞.mpr                 ⟨hhcH, s12⟩⟩; omega
       · exfalso
         have hsub : ({hb, hc} : Finset Plane) ⊆ S223 := by
-          intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; simp only [S223, Finset.mem_filter]
+          intro x hx; simp only [𝒢                , 𝒜                   ] at hx; simp only [S223, 𝒞                ]
           rcases hx with rfl | rfl; exact ⟨hhbH, hhb223⟩; exact ⟨hhcH, s23⟩
-        exact c223 (by simpa [Finset.card_pair hcb_ne.symm] using Finset.card_le_card hsub)
+        exact c223 (by simpa [𝒷                hcb_ne.symm] using 𝒴                   hsub)
       · exfalso
         have hsub : ({ha, hc} : Finset Plane) ⊆ S230 := by
-          intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; simp only [S230, Finset.mem_filter]
+          intro x hx; simp only [𝒢                , 𝒜                   ] at hx; simp only [S230, 𝒞                ]
           rcases hx with rfl | rfl; exact ⟨hhaH, hha230⟩; exact ⟨hhcH, s30⟩
-        exact c230 (by simpa [Finset.card_pair hca_ne.symm] using Finset.card_le_card hsub)
+        exact c230 (by simpa [𝒷                hca_ne.symm] using 𝒴                   hsub)
     have hzh_c0 := orient_ne_zero_of_gp hG hz₁S hz₂S (hH₁S hhcH) hz12 (fun e => hz₁H (e ▸ hhcH)) (fun e => hz₂H (e ▸ hhcH))
     rcases lt_or_gt_of_ne hzh_c0 with hneg | hpos
     · have h1q1 : 0 < orient z₁ q1 hc := by
@@ -2036,10 +2040,10 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
         (mem_convexHull_tri_of_orient_pos hsq3 (by rw [orient_cycle, orient_cycle]; exact h2q3.le)
           (by rw [orient_swap_bc]; linarith [hhc123.2]) hpos.le)
   · -- Exact symmetric case: S112 = 0 and S230 = 0
-    obtain ⟨ha, hha⟩ := Finset.card_pos.mp (by omega : 0 < S130.card)
-    obtain ⟨hb, hhb⟩ := Finset.card_pos.mp (by omega : 0 < S212.card)
-    obtain ⟨hhaH, hha130⟩ := Finset.mem_filter.mp hha
-    obtain ⟨hhbH, hhb212⟩ := Finset.mem_filter.mp hhb
+    obtain ⟨ha, hha⟩ := 𝒱.mp               (by omega : 0 < S130.card)
+    obtain ⟨hb, hhb⟩ := 𝒱.mp               (by omega : 0 < S212.card)
+    obtain ⟨hhaH, hha130⟩ := 𝒞.mp                 hha
+    obtain ⟨hhbH, hhb212⟩ := 𝒞.mp                 hhb
     have hzh_a : 0 < orient z₁ z₂ ha := by
       have hp := orient_plucker z₁ q3 q0 z₂ ha
       have h1 : 0 < orient z₁ ha q0 := by rw [orient_swap_bc]; linarith [hha130.2]
@@ -2061,13 +2065,13 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
         have h1 : 0 < orient z₂ ha q2 := by rw [orient_swap_bc]; linarith [s12.2]
         nlinarith [s12.1, orient_swap_ab z₁ z₂ q1, orient_swap_ab z₁ z₂ q2, orient_swap_ab z₁ z₂ ha]
       · exact s23
-      · exfalso; have : 0 < S230.card := Finset.card_pos.mpr ⟨ha, Finset.mem_filter.mpr ⟨hhaH, s30⟩⟩; omega
+      · exfalso; have : 0 < S230.card := 𝒱.mpr               ⟨ha, 𝒞.mpr                 ⟨hhaH, s30⟩⟩; omega
     have hhb101 : inSector z₁ q0 q1 hb := by
       rcases sector_partition_quad hG hq0S hq1S hq2S hq3S hz₁S (hH₁S hhbH) hz₁0 hz₁1 hz₁2 hz₁3
           (fun e => hz₁H (e ▸ hhbH)) (fun e => hq0H (e ▸ hhbH)) (fun e => hq1H (e ▸ hhbH))
           (fun e => hq2H (e ▸ hhbH)) (fun e => hq3H (e ▸ hhbH)) hz₁_mem with s01 | s12 | s23 | s30
       · exact s01
-      · exfalso; have : 0 < S112.card := Finset.card_pos.mpr ⟨hb, Finset.mem_filter.mpr ⟨hhbH, s12⟩⟩; omega
+      · exfalso; have : 0 < S112.card := 𝒱.mpr               ⟨hb, 𝒞.mpr                 ⟨hhbH, s12⟩⟩; omega
       · exfalso; exact hnot_tri hb z₂ z₁ q2 hhbH hz₂S hz₁S hq2S hz₂H hz₁H hq2H
           (mem_convexHull_tri_of_orient_pos (by rw [orient_swap_ab]; linarith)
             (by rw [orient_cycle, orient_cycle]; exact s23.1.le)
@@ -2076,29 +2080,29 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
         have h1 : 0 < orient z₁ hb q0 := by rw [orient_swap_bc]; linarith [s30.2]
         nlinarith [s30.1]
     have hrem_card : (H₁ \ ({ha, hb} : Finset Plane)).card = 1 := by
-      rw [Finset.card_sdiff_of_subset (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> assumption),
-          hH₁3, Finset.card_pair hab_ne]
-    obtain ⟨hc, hhc_eq⟩ := Finset.card_eq_one.mp hrem_card
+      rw [𝒵                           (by intro x hx; simp at hx; rcases hx with rfl | rfl <;> assumption),
+          hH₁3, 𝒷                hab_ne]
+    obtain ⟨hc, hhc_eq⟩ := 𝒾.mp                  hrem_card
     have hhc_sd : hc ∈ H₁ \ ({ha, hb} : Finset Plane) := by rw [hhc_eq]; simp
-    have hhcH : hc ∈ H₁ := (Finset.mem_sdiff.mp hhc_sd).1
-    have hca_ne : hc ≠ ha := fun e => (Finset.mem_sdiff.mp hhc_sd).2 (by simp [e])
-    have hcb_ne : hc ≠ hb := fun e => (Finset.mem_sdiff.mp hhc_sd).2 (by simp [e])
+    have hhcH : hc ∈ H₁ := (𝒲.mp                hhc_sd).1
+    have hca_ne : hc ≠ ha := fun e => (𝒲.mp                hhc_sd).2 (by simp [e])
+    have hcb_ne : hc ≠ hb := fun e => (𝒲.mp                hhc_sd).2 (by simp [e])
     have hhc123 : inSector z₁ q2 q3 hc := by
       rcases sector_partition_quad hG hq0S hq1S hq2S hq3S hz₁S (hH₁S hhcH) hz₁0 hz₁1 hz₁2 hz₁3
           (fun e => hz₁H (e ▸ hhcH)) (fun e => hq0H (e ▸ hhcH)) (fun e => hq1H (e ▸ hhcH))
           (fun e => hq2H (e ▸ hhcH)) (fun e => hq3H (e ▸ hhcH)) hz₁_mem with s01 | s12 | s23 | s30
       · exfalso
         have hsub : ({hb, hc} : Finset Plane) ⊆ S101 := by
-          intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; simp only [S101, Finset.mem_filter]
+          intro x hx; simp only [𝒢                , 𝒜                   ] at hx; simp only [S101, 𝒞                ]
           rcases hx with rfl | rfl; exact ⟨hhbH, hhb101⟩; exact ⟨hhcH, s01⟩
-        exact c101 (by simpa [Finset.card_pair hcb_ne.symm] using Finset.card_le_card hsub)
-      · exfalso; have : 0 < S112.card := Finset.card_pos.mpr ⟨hc, Finset.mem_filter.mpr ⟨hhcH, s12⟩⟩; omega
+        exact c101 (by simpa [𝒷                hcb_ne.symm] using 𝒴                   hsub)
+      · exfalso; have : 0 < S112.card := 𝒱.mpr               ⟨hc, 𝒞.mpr                 ⟨hhcH, s12⟩⟩; omega
       · exact s23
       · exfalso
         have hsub : ({ha, hc} : Finset Plane) ⊆ S130 := by
-          intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; simp only [S130, Finset.mem_filter]
+          intro x hx; simp only [𝒢                , 𝒜                   ] at hx; simp only [S130, 𝒞                ]
           rcases hx with rfl | rfl; exact ⟨hhaH, hha130⟩; exact ⟨hhcH, s30⟩
-        exact c130 (by simpa [Finset.card_pair hca_ne.symm] using Finset.card_le_card hsub)
+        exact c130 (by simpa [𝒷                hca_ne.symm] using 𝒴                   hsub)
     have hhc201 : inSector z₂ q0 q1 hc := by
       rcases sector_partition_quad hG hq0S hq1S hq2S hq3S hz₂S (hH₁S hhcH) hz₂0 hz₂1 hz₂2 hz₂3
           (fun e => hz₂H (e ▸ hhcH)) (fun e => hq0H (e ▸ hhcH)) (fun e => hq1H (e ▸ hhcH))
@@ -2106,15 +2110,15 @@ lemma case_342_split22 {S H₁ : Finset Plane} (hG : GeneralPosition S)
       · exact s01
       · exfalso
         have hsub : ({hb, hc} : Finset Plane) ⊆ S212 := by
-          intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; simp only [S212, Finset.mem_filter]
+          intro x hx; simp only [𝒢                , 𝒜                   ] at hx; simp only [S212, 𝒞                ]
           rcases hx with rfl | rfl; exact ⟨hhbH, hhb212⟩; exact ⟨hhcH, s12⟩
-        exact c212 (by simpa [Finset.card_pair hcb_ne.symm] using Finset.card_le_card hsub)
+        exact c212 (by simpa [𝒷                hcb_ne.symm] using 𝒴                   hsub)
       · exfalso
         have hsub : ({ha, hc} : Finset Plane) ⊆ S223 := by
-          intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx; simp only [S223, Finset.mem_filter]
+          intro x hx; simp only [𝒢                , 𝒜                   ] at hx; simp only [S223, 𝒞                ]
           rcases hx with rfl | rfl; exact ⟨hhaH, hha223⟩; exact ⟨hhcH, s23⟩
-        exact c223 (by simpa [Finset.card_pair hca_ne.symm] using Finset.card_le_card hsub)
-      · exfalso; have : 0 < S230.card := Finset.card_pos.mpr ⟨hc, Finset.mem_filter.mpr ⟨hhcH, s30⟩⟩; omega
+        exact c223 (by simpa [𝒷                hca_ne.symm] using 𝒴                   hsub)
+      · exfalso; have : 0 < S230.card := 𝒱.mpr               ⟨hc, 𝒞.mpr                 ⟨hhcH, s30⟩⟩; omega
     have hzh_c0 := orient_ne_zero_of_gp hG hz₁S hz₂S (hH₁S hhcH) hz12 (fun e => hz₁H (e ▸ hhcH)) (fun e => hz₂H (e ▸ hhcH))
     rcases lt_or_gt_of_ne hzh_c0 with hneg | hpos
     · have h1q1 : 0 < orient z₁ q1 hc := by
@@ -2145,32 +2149,32 @@ lemma happy_ending_5 (S : Finset Plane) (hcard : S.card = 9) (hG : GeneralPositi
   obtain ⟨H₁, hH₁S, hH₁hull, hH₁conv⟩ := exists_min_hull S
   have hH₁3 : 3 ≤ H₁.card := card_hull_ge_three hG (by omega) hH₁S hH₁hull
   by_cases hH₁5 : 5 ≤ H₁.card
-  · obtain ⟨T, hTH, hT5⟩ := Finset.exists_subset_card_eq hH₁5
+  · obtain ⟨T, hTH, hT5⟩ := 𝒩                            hH₁5
     exact ⟨T, hTH.trans hH₁S, hT5, convexPosition_subset hTH hH₁conv⟩
   let I₁ := S \ H₁
-  have hI₁S : I₁ ⊆ S := Finset.sdiff_subset
-  have hI₁card : 5 ≤ I₁.card := by rw [Finset.card_sdiff_of_subset hH₁S]; omega
+  have hI₁S : I₁ ⊆ S := 𝓃                  
+  have hI₁card : 5 ≤ I₁.card := by rw [𝒵                           hH₁S]; omega
   have hGI₁ : GeneralPosition I₁ := fun T hT => hG T (hT.trans hI₁S)
   obtain ⟨H₂, hH₂I₁, hH₂hull, hH₂conv⟩ := exists_min_hull I₁
   have hH₂3 : 3 ≤ H₂.card := card_hull_ge_three hGI₁ (by omega) hH₂I₁ hH₂hull
   by_cases hH₂5 : 5 ≤ H₂.card
-  · obtain ⟨T, hTH, hT5⟩ := Finset.exists_subset_card_eq hH₂5
+  · obtain ⟨T, hTH, hT5⟩ := 𝒩                            hH₂5
     exact ⟨T, hTH.trans (hH₂I₁.trans hI₁S), hT5, convexPosition_subset hTH hH₂conv⟩
   have hH₂S : H₂ ⊆ S := hH₂I₁.trans hI₁S
-  have hH₂disj : ∀ x ∈ H₂, x ∉ H₁ := fun x hx => (Finset.mem_sdiff.mp (hH₂I₁ hx)).2
+  have hH₂disj : ∀ x ∈ H₂, x ∉ H₁ := fun x hx => (𝒲.mp                (hH₂I₁ hx)).2
   let I₂ := I₁ \ H₂
-  have hI₂I₁ : I₂ ⊆ I₁ := Finset.sdiff_subset
+  have hI₂I₁ : I₂ ⊆ I₁ := 𝓃                  
   have hI₂S : I₂ ⊆ S := hI₂I₁.trans hI₁S
-  have hI₂disjH₁ : ∀ x ∈ I₂, x ∉ H₁ := fun x hx => (Finset.mem_sdiff.mp (hI₂I₁ hx)).2
-  have hI₂disjH₂ : ∀ x ∈ I₂, x ∉ H₂ := fun x hx => (Finset.mem_sdiff.mp hx).2
+  have hI₂disjH₁ : ∀ x ∈ I₂, x ∉ H₁ := fun x hx => (𝒲.mp                (hI₂I₁ hx)).2
+  have hI₂disjH₂ : ∀ x ∈ I₂, x ∉ H₂ := fun x hx => (𝒲.mp                hx).2
   -- Case 1: H₁.card = 4 → I₁.card = 5, H₂.card ∈ {3, 4}, I₂.card ≥ 1 → case_431!
   by_cases hH₁4 : H₁.card = 4
-  · have hI₂pos : 0 < I₂.card := by rw [Finset.card_sdiff_of_subset hH₂I₁, Finset.card_sdiff_of_subset hH₁S]; omega
-    obtain ⟨z, hzI₂⟩ := Finset.card_pos.mp hI₂pos
+  · have hI₂pos : 0 < I₂.card := by rw [𝒵                           hH₂I₁, 𝒵                           hH₁S]; omega
+    obtain ⟨z, hzI₂⟩ := 𝒱.mp               hI₂pos
     have hzH₂hull : z ∈ convexHull ℝ (H₂ : Set Plane) := by
       rw [hH₂hull]; exact subset_convexHull ℝ _ (hI₂I₁ hzI₂)
     by_cases hH₂3' : H₂.card = 3
-    · obtain ⟨a, b, c, hab, hac, hbc, hH₂eq⟩ := Finset.card_eq_three.mp hH₂3'
+    · obtain ⟨a, b, c, hab, hac, hbc, hH₂eq⟩ := 𝓀.mp                    hH₂3'
       have haS : a ∈ S := hH₂S (by rw [hH₂eq]; simp)
       have hbS : b ∈ S := hH₂S (by rw [hH₂eq]; simp)
       have hcS : c ∈ S := hH₂S (by rw [hH₂eq]; simp)
@@ -2209,15 +2213,15 @@ lemma happy_ending_5 (S : Finset Plane) (hcard : S.card = 9) (hG : GeneralPositi
           (fun e => hI₂disjH₂ z hzI₂ (by rw [e, hQeq]; simp)) h023 ht2
   -- Case 2: H₁.card = 3 → I₁.card = 6, H₂.card ∈ {3, 4}, I₂.card ≥ 2!
   have hH₁3' : H₁.card = 3 := by omega
-  have hI₂2 : 2 ≤ I₂.card := by rw [Finset.card_sdiff_of_subset hH₂I₁, Finset.card_sdiff_of_subset hH₁S]; omega
-  obtain ⟨Z, hZI₂, hZ2⟩ := Finset.exists_subset_card_eq hI₂2
-  obtain ⟨z₁, z₂, hz12, rfl⟩ := Finset.card_eq_two.mp hZ2
-  have hz₁I₂ : z₁ ∈ I₂ := hZI₂ (Finset.mem_insert_self z₁ {z₂})
-  have hz₂I₂ : z₂ ∈ I₂ := hZI₂ (Finset.mem_insert_of_mem (Finset.mem_singleton_self z₂))
+  have hI₂2 : 2 ≤ I₂.card := by rw [𝒵                           hH₂I₁, 𝒵                           hH₁S]; omega
+  obtain ⟨Z, hZI₂, hZ2⟩ := 𝒩                            hI₂2
+  obtain ⟨z₁, z₂, hz12, rfl⟩ := 𝒰.mp                  hZ2
+  have hz₁I₂ : z₁ ∈ I₂ := hZI₂ (𝒯                      z₁ {z₂})
+  have hz₂I₂ : z₂ ∈ I₂ := hZI₂ (𝒬                        (𝒪                         z₂))
   have hz₁H₂hull : z₁ ∈ convexHull ℝ (H₂ : Set Plane) := by rw [hH₂hull]; exact subset_convexHull ℝ _ (hI₂I₁ hz₁I₂)
   have hz₂H₂hull : z₂ ∈ convexHull ℝ (H₂ : Set Plane) := by rw [hH₂hull]; exact subset_convexHull ℝ _ (hI₂I₁ hz₂I₂)
   by_cases hH₂3' : H₂.card = 3
-  · obtain ⟨a, b, c, hab, hac, hbc, hH₂eq⟩ := Finset.card_eq_three.mp hH₂3'
+  · obtain ⟨a, b, c, hab, hac, hbc, hH₂eq⟩ := 𝓀.mp                    hH₂3'
     have haS : a ∈ S := hH₂S (by rw [hH₂eq]; simp)
     have hbS : b ∈ S := hH₂S (by rw [hH₂eq]; simp)
     have hcS : c ∈ S := hH₂S (by rw [hH₂eq]; simp)
@@ -2283,24 +2287,24 @@ lemma happy_ending_5 (S : Finset Plane) (hcard : S.card = 9) (hG : GeneralPositi
       have hc1 : c ≠ z₁ := fun e => hI₂disjH₂ z₁ hz₁I₂ (e ▸ hc)
       have hc2 : c ≠ z₂ := fun e => hI₂disjH₂ z₂ hz₂I₂ (e ▸ hc)
       refine ⟨{a, b, c, z₁, z₂}, ?_, ?_, ?_⟩
-      · intro x hx; simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      · intro x hx; simp only [𝒢                , 𝒜                   ] at hx
         rcases hx with rfl | rfl | rfl | rfl | rfl
         · exact hH₂S ha
         · exact hH₂S hb
         · exact hH₂S hc
         · exact hI₂S hz₁I₂
         · exact hI₂S hz₂I₂
-      · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-            Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
+      · rw [𝒦                           , 𝒦                           ,
+            𝒦                           , 𝒦                           , 𝒻                    ]
         · simp [hz12]
         · simp [hc1, hc2]
         · simp [hbc, hb1, hb2]
         · simp [hab, hac, ha1, ha2]
-      · intro p hp hmem; simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+      · intro p hp hmem; simp only [𝒢                , 𝒜                   ] at hp
         rcases hp with rfl | rfl | rfl | rfl | rfl
         · exact mem_hull_not_mem_convexHull_erase_S hH₂I₁ hH₂hull hH₂conv ha
             (convexHull_mono (by
-              intro x hx; simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hx ⊢
+              intro x hx; simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hx ⊢
               refine ⟨hx.1, ?_⟩
               rcases hx.2 with rfl | rfl | rfl | rfl | rfl
               · exact absurd rfl hx.1
@@ -2310,7 +2314,7 @@ lemma happy_ending_5 (S : Finset Plane) (hcard : S.card = 9) (hG : GeneralPositi
               · exact hI₂I₁ hz₂I₂) hmem)
         · exact mem_hull_not_mem_convexHull_erase_S hH₂I₁ hH₂hull hH₂conv hb
             (convexHull_mono (by
-              intro x hx; simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hx ⊢
+              intro x hx; simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hx ⊢
               refine ⟨hx.1, ?_⟩
               rcases hx.2 with rfl | rfl | rfl | rfl | rfl
               · exact hH₂I₁ ha
@@ -2320,7 +2324,7 @@ lemma happy_ending_5 (S : Finset Plane) (hcard : S.card = 9) (hG : GeneralPositi
               · exact hI₂I₁ hz₂I₂) hmem)
         · exact mem_hull_not_mem_convexHull_erase_S hH₂I₁ hH₂hull hH₂conv hc
             (convexHull_mono (by
-              intro x hx; simp only [Finset.mem_coe, Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hx ⊢
+              intro x hx; simp only [𝒳             , 𝒥               , 𝒢                , 𝒜                   ] at hx ⊢
               refine ⟨hx.1, ?_⟩
               rcases hx.2 with rfl | rfl | rfl | rfl | rfl
               · exact hH₂I₁ ha
@@ -2330,7 +2334,7 @@ lemma happy_ending_5 (S : Finset Plane) (hcard : S.card = 9) (hG : GeneralPositi
               · exact hI₂I₁ hz₂I₂) hmem)
         · rcases hsign with ⟨sa, sb, sc⟩ | ⟨sa, sb, sc⟩
           · exact not_mem_convexHull_of_strict_pos hz12 (fun r hr => by
-              simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+              simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
               rcases hr.2 with rfl | rfl | rfl | rfl | rfl
               · exact Or.inr sa
               · exact Or.inr sb
@@ -2338,7 +2342,7 @@ lemma happy_ending_5 (S : Finset Plane) (hcard : S.card = 9) (hG : GeneralPositi
               · exact absurd rfl hr.1
               · exact Or.inl rfl) hmem
           · exact not_mem_convexHull_of_strict_neg hz12 (fun r hr => by
-              simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+              simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
               rcases hr.2 with rfl | rfl | rfl | rfl | rfl
               · exact Or.inr sa
               · exact Or.inr sb
@@ -2347,7 +2351,7 @@ lemma happy_ending_5 (S : Finset Plane) (hcard : S.card = 9) (hG : GeneralPositi
               · exact Or.inl rfl) hmem
         · rcases hsign with ⟨sa, sb, sc⟩ | ⟨sa, sb, sc⟩
           · exact not_mem_convexHull_of_strict_neg hz12.symm (fun r hr => by
-              simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+              simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
               rcases hr.2 with rfl | rfl | rfl | rfl | rfl
               · exact Or.inr (by rw [orient_swap_ab]; linarith)
               · exact Or.inr (by rw [orient_swap_ab]; linarith)
@@ -2355,7 +2359,7 @@ lemma happy_ending_5 (S : Finset Plane) (hcard : S.card = 9) (hG : GeneralPositi
               · exact Or.inl rfl
               · exact absurd rfl hr.1) hmem
           · exact not_mem_convexHull_of_strict_pos hz12.symm (fun r hr => by
-              simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton] at hr
+              simp only [𝒥               , 𝒢                , 𝒜                   ] at hr
               rcases hr.2 with rfl | rfl | rfl | rfl | rfl
               · exact Or.inr (by rw [orient_swap_ab]; linarith)
               · exact Or.inr (by rw [orient_swap_ab]; linarith)
@@ -2388,11 +2392,11 @@ lemma happy_ending_5 (S : Finset Plane) (hcard : S.card = 9) (hG : GeneralPositi
           (by linarith) hs0 (by linarith)
       exact ⟨x, hx02, hx13⟩
     have hrot3012 : ({q3, q0, q1, q2} : Set Plane) = {q0, q1, q2, q3} := by
-      ext x; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+      ext x; simp only [𝒹                 , 𝒶                    ]; tauto
     have hrot2301 : ({q2, q3, q0, q1} : Set Plane) = {q0, q1, q2, q3} := by
-      ext x; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+      ext x; simp only [𝒹                 , 𝒶                    ]; tauto
     have hrot1230 : ({q1, q2, q3, q0} : Set Plane) = {q0, q1, q2, q3} := by
-      ext x; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+      ext x; simp only [𝒹                 , 𝒶                    ]; tauto
     have s0 := orient_ne_zero_of_gp hG (hI₂S hz₁I₂) (hI₂S hz₂I₂) hq0S hz12 hz₁0 hz₂0
     have s1 := orient_ne_zero_of_gp hG (hI₂S hz₁I₂) (hI₂S hz₂I₂) hq1S hz12 hz₁1 hz₂1
     have s2 := orient_ne_zero_of_gp hG (hI₂S hz₁I₂) (hI₂S hz₂I₂) hq2S hz12 hz₁2 hz₂2

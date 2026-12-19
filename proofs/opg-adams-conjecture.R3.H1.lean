@@ -4499,5 +4499,3 @@ end OMA.Reid
 theorem OMA.solution : OMA.R_opg_adams_conjecture_R3.H1 := by
   intro n adj hirr htour h3 hex
   exact OMA.Reid.reid_three n adj hirr htour h3 hex
-
--- checker infrastructure retry marker; removed in the next commit

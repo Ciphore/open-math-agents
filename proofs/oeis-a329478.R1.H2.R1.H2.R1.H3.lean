@@ -1,4 +1,12 @@
 import OMAReductions.R_oeis_a329478_R1_H2_R1_H2_R1
+open Finset renaming range → 𝒥,mem_range → 𝒩,sum_range_succ → 𝒰,mem_singleton → 𝒵,sum_range_succ' → 𝒷,sum_congr → 𝓁,sum_subset → 𝓌,mul_sum → 𝓐,dvd_sum → 𝓑,mem_insert → 𝓒,sum_insert → 𝓶,sum_range_reflect → 𝔏,sum_sub_distrib → 𝔓,prod_range_succ → 𝔔,sum_singleton → 𝔙,sum_ite_eq → 𝔣,sum_range_sub → 𝕕,sum_range_one → 𝕖,sum_neg_distrib → 𝕗,sum_add_distrib → 𝕘,range_subset_range → 𝕙,prod_range_reflect → 𝕚,prod_congr → 𝕛,mem_erase → 𝕜,add_sum_erase → 𝕝
+open Function renaming Injective → 𝓲
+open Int renaming cast → 𝓨,cast_natCast → 𝔥,cast_sum → 𝔫,cast_pow → 𝔬,cast_mul → 𝔭
+open Nat renaming choose_eq_zero_of_lt → 𝒸,factorial_succ → 𝒾,cast_ne_zero → 𝓉,cast → 𝓓,eq_zero_or_pos → 𝓠,add_one_mul_choose_eq → 𝓢,le_of_dvd → 𝓣,succ_ne_zero → 𝓩,choose_mul_succ_eq → 𝓬,choose_zero_right → 𝓱,add_sub_cancel → 𝓷,cast_one → 𝔁,cast_add → 𝔂,gcd_eq_gcd_ab → 𝔃,coprime_comm → 𝔅,choose_self → 𝔉,cast_zero → 𝔖,sub_zero → 𝔛,cast_sub → 𝔜,cast_pow → 𝔞,cast_mul → 𝔟,gcdB → 𝔢,sub_add_cancel → 𝔤,cast_nonneg → 𝔦,castRingHom → 𝔧,gcdA → 𝔨,cast_ofNat → 𝔩,sub_self → 𝔪
+open Nat.Coprime renaming gcd_eq_one → 𝔇,pow_right → 𝔈
+open Polynomial renaming C → 𝒜,derivative → 𝒞,X → 𝒢,coeff_zero_eq_eval_zero → 𝒦,X_pow_dvd_iff → 𝒪,coeff_sub → 𝒬,coeff_C_mul → 𝒯,coeff_map → 𝒱,X_dvd_iff → 𝒲,coeff_derivative → 𝒳,map_pow → 𝒴,eval_mul → 𝒶,eval_X → 𝒹,C_mul → 𝒻,eval_C → 𝒽,coeff_X_mul → 𝒿,map_X → 𝓀,mul_coeff_zero → 𝓂,mul_comp → 𝓃,eval_pow → 𝓅,eval_add → 𝓆,map_mul → 𝓈,coeff_eq_zero_of_natDegree_lt → 𝓊,C_1 → 𝓋,map_C → 𝓍,derivative_sub → 𝓎,derivative_mul → 𝓏,pow_comp → 𝓔,eval_sub → 𝓖,prime_X → 𝓗,map_sub → 𝓘,derivative_map → 𝓙,X_comp → 𝓚,C_comp → 𝓛,coeff_C_zero → 𝓜,C_0 → 𝓥,eval_comp → 𝓦,coeff_mul → 𝓧,sub_comp → 𝓪,add_comp → 𝓫,map_sum → 𝓭,map_dvd → 𝓮,coe_pow → 𝓯,coe_mul → 𝓰,coe_C → 𝓳,eval_eq_sum_range' → 𝓴,eval → 𝓵,natDegree_map_le → 𝓸,derivative_X_pow → 𝓹,derivative_C_mul → 𝓺,coeff_X_mul_zero → 𝓻,mem_support_iff → 𝓽,finsetSum_coeff → 𝓾,derivative_comp → 𝓿,coeff_X_pow_mul → 𝔀,coeff_one_zero → 𝔄,coeff_coe → 𝔍,coeff_add → 𝔎,one_comp → 𝔐,map_comp → 𝔑,coe_add → 𝔒,coe_X → 𝔘,sum_def → 𝔮,natDegree_le_iff_coeff_eq_zero → 𝔯,map_one → 𝔰,map_injective → 𝔱,map_add → 𝔲,map → 𝔳,le_natDegree_of_ne_zero → 𝔴,eval_one → 𝔵,eval_finsetSum → 𝔶,eval_eq_sum_range → 𝔷,eq_of_infinite_eval_eq → 𝔸,derivative_sq → 𝔹,derivative_X → 𝔾,derivative_C → 𝕀,comp_eq_sum_left → 𝕁,comp_assoc → 𝕂,coeff_neg → 𝕃,coeff_X_pow → 𝕄,coeff_C_mul_X_pow → 𝕆,coeff_C → 𝕊,coe_sub → 𝕌,coe_one → 𝕍,X_pow_comp → 𝕎,C_pow → 𝕏,C_add → 𝕐
+open ZMod renaming natCast_eq_zero_iff → 𝓇,natCast_self → 𝓼,natCast_eq_natCast_iff → 𝔊,castHom → 𝔗,natCast_zmod_val → 𝕞,intCast_zmod_eq_zero_iff_dvd → 𝕟,coe_mul_inv_eq_one → 𝕠
+
 
 -- Step oeis-a329478.R1.H2.R1.H2.R1.H3: hypothesis H3 of reduction oeis-a329478.R1.H2.R1.H2.R1 (Satz E + choice of the conjugate),
 -- bundled from b12/satzE, b12/lok, b12/br, h4/HA (comments stripped). Credit: @MK-Henry
@@ -25,12 +33,12 @@ theorem b12e_unit_nat {O : Type*} [CommRing O] (p : ℕ)
   · exact h
   · exfalso
     apply hnu
-    have h1 := Nat.gcd_eq_gcd_ab p q
-    rw [Nat.Coprime.gcd_eq_one hq] at h1
-    have h2 := congrArg (Int.cast : ℤ → O) h1
+    have h1 := 𝔃                 p q
+    rw [𝔇                      hq] at h1
+    have h2 := congrArg (𝓨        : ℤ → O) h1
     push_cast at h2
-    refine isUnit_of_dvd_one ⟨(Nat.gcdA p q : O) + c * (Nat.gcdB p q : O), ?_⟩
-    linear_combination h2 + (Nat.gcdB p q : O) * hc
+    refine isUnit_of_dvd_one ⟨(𝔨        p q : O) + c * (𝔢        p q : O), ?_⟩
+    linear_combination h2 + (𝔢        p q : O) * hc
 theorem b12e_case5 (m0 n0 : ℤ) (p : ℕ) (h : m0 ^ 2 + m0 * n0 + 4 * n0 ^ 2 = p) :
     ((m0 - 2 * n0) % 5 = 1 ∨ (m0 - 2 * n0) % 5 = 4 → p % 5 = 1) ∧
     ((m0 - 2 * n0) % 5 = 2 ∨ (m0 - 2 * n0) % 5 = 3 → p % 5 = 4) ∧
@@ -49,17 +57,17 @@ theorem b12e_case5 (m0 n0 : ℤ) (p : ℕ) (h : m0 ^ 2 + m0 * n0 + 4 * n0 ^ 2 = 
 theorem b12e_evalA {O : Type*} [CommRing O] (c : O) (n : ℕ) (A : Polynomial O)
     (hdeg : A.natDegree ≤ n + 1) (hA : ∀ i, 0 < i → i < n + 1 → c ∣ A.coeff i) (x : O) :
     c ∣ A.eval x - (A.coeff 0 + A.coeff (n + 1) * x ^ (n + 1)) := by
-  rw [Polynomial.eval_eq_sum_range' (n := n + 1 + 1) (by omega), Finset.sum_range_succ,
-    Finset.sum_range_succ']
-  obtain ⟨d, hd⟩ : c ∣ ∑ i ∈ Finset.range n, A.coeff (i + 1) * x ^ (i + 1) :=
-    Finset.dvd_sum fun i hi => Dvd.dvd.mul_right
-      (hA (i + 1) (by omega) (by rw [Finset.mem_range] at hi; omega)) _
+  rw [𝓴                             (n := n + 1 + 1) (by omega), 𝒰                    ,
+    𝒷                     ]
+  obtain ⟨d, hd⟩ : c ∣ ∑ i ∈ 𝒥            n, A.coeff (i + 1) * x ^ (i + 1) :=
+    𝓑              fun i hi => Dvd.dvd.mul_right
+      (hA (i + 1) (by omega) (by rw [𝒩               ] at hi; omega)) _
   exact ⟨d, by linear_combination hd⟩
 theorem b12e_evalB {O : Type*} [CommRing O] (c : O) (B : Polynomial O)
     (hB : ∀ i, 0 < i → c ∣ B.coeff i) (x : O) : c ∣ B.eval x - B.coeff 0 := by
-  rw [Polynomial.eval_eq_sum_range, Finset.sum_range_succ']
-  obtain ⟨d, hd⟩ : c ∣ ∑ i ∈ Finset.range B.natDegree, B.coeff (i + 1) * x ^ (i + 1) :=
-    Finset.dvd_sum fun i _ => Dvd.dvd.mul_right (hB (i + 1) (by omega)) _
+  rw [𝔷                           , 𝒷                     ]
+  obtain ⟨d, hd⟩ : c ∣ ∑ i ∈ 𝒥            B.natDegree, B.coeff (i + 1) * x ^ (i + 1) :=
+    𝓑              fun i _ => Dvd.dvd.mul_right (hB (i + 1) (by omega)) _
   exact ⟨d, by linear_combination hd⟩
 theorem b12e_rescale_C {R : Type*} [CommRing R] (a r : R) :
     PowerSeries.rescale a (PowerSeries.C r) = PowerSeries.C r := by
@@ -226,35 +234,35 @@ section
 namespace OMA.B12lok
 open Finset
 lemma b12lok_sumX_coeff {R : Type*} [Semiring R] (d : ℕ → R) (n j : ℕ) :
-    (∑ i ∈ range (n + 1), Polynomial.C (d i) * Polynomial.X ^ i).coeff j =
+    (∑ i ∈ range (n + 1), 𝒜            (d i) * 𝒢            ^ i).coeff j =
       if j < n + 1 then d j else 0 := by
-  rw [Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_C_mul_X_pow]
-  rw [Finset.sum_ite_eq]
-  simp only [Finset.mem_range]
+  rw [𝓾                         ]
+  simp only [𝕆                           ]
+  rw [𝔣                ]
+  simp only [𝒩               ]
 lemma b12lok_comp_dvd {R : Type*} [CommRing R] {P Θ : Polynomial R} {n : ℕ}
-    (hP : Polynomial.X ^ n ∣ P) (hΘ : Polynomial.X ∣ Θ) : Polynomial.X ^ n ∣ P.comp Θ := by
+    (hP : 𝒢            ^ n ∣ P) (hΘ : 𝒢            ∣ Θ) : 𝒢            ^ n ∣ P.comp Θ := by
   obtain ⟨Q, rfl⟩ := hP
-  rw [Polynomial.mul_comp, Polynomial.X_pow_comp]
+  rw [𝓃                  , 𝕎                    ]
   exact Dvd.dvd.mul_right (pow_dvd_pow_of_dvd hΘ n) _
 theorem b12lok_compcoeff {R : Type*} [CommRing R] (P Θ : Polynomial R) (hΘ : Θ.coeff 0 = 0)
     (n : ℕ) : (P.comp Θ).coeff n = ∑ k ∈ range (n + 1), P.coeff k * (Θ ^ k).coeff n := by
-  have hX : Polynomial.X ∣ Θ := Polynomial.X_dvd_iff.mpr hΘ
+  have hX : 𝒢            ∣ Θ := 𝒲.mpr                    hΘ
   have hvan : ∀ k, n < k → (Θ ^ k).coeff n = 0 := by
     intro k hk
-    exact (Polynomial.X_pow_dvd_iff.mp (pow_dvd_pow_of_dvd hX k)) n hk
-  rw [Polynomial.comp_eq_sum_left, Polynomial.sum_def, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_C_mul]
+    exact (𝒪.mp                        (pow_dvd_pow_of_dvd hX k)) n hk
+  rw [𝕁                          , 𝔮                 , 𝓾                         ]
+  simp only [𝒯                     ]
   have hs : P.support ⊆ range (P.natDegree + n + 1) := by
     intro k hk
-    rw [Finset.mem_range]
-    have := Polynomial.le_natDegree_of_ne_zero (Polynomial.mem_support_iff.mp hk)
+    rw [𝒩               ]
+    have := 𝔴                                  (𝓽.mp                          hk)
     omega
-  rw [Finset.sum_subset hs (fun k _ hk => by
-    rw [Polynomial.mem_support_iff, not_not] at hk; rw [hk, zero_mul])]
+  rw [𝓌                 hs (fun k _ hk => by
+    rw [𝓽                         , not_not] at hk; rw [hk, zero_mul])]
   symm
-  refine Finset.sum_subset (Finset.range_subset_range.mpr (by omega)) (fun k _ hk => ?_)
-  rw [Finset.mem_range, not_lt] at hk
+  refine 𝓌                 (𝕙.mpr                         (by omega)) (fun k _ hk => ?_)
+  rw [𝒩               , not_lt] at hk
   rw [hvan k (by omega), mul_zero]
 lemma b12lok_natUnit {O : Type*} [CommRing O] (p : ℕ) [Fact p.Prime]
     (hloc : ∀ x : O, IsUnit x ∨ (p : O) ∣ x) (hnu : ¬ IsUnit (p : O)) (n : ℕ) (hn : ¬ p ∣ n) :
@@ -263,11 +271,11 @@ lemma b12lok_natUnit {O : Type*} [CommRing O] (p : ℕ) [Fact p.Prime]
   · exact h
   · exfalso
     have hc : Nat.Coprime n p :=
-      Nat.coprime_comm.mp ((Nat.Prime.coprime_iff_not_dvd Fact.out).mpr hn)
-    have hb := Nat.gcd_eq_gcd_ab n p
-    rw [Nat.Coprime.gcd_eq_one hc] at hb
-    have h1 : (1 : O) = (n : O) * ((Nat.gcdA n p : ℤ) : O) + (p : O) * ((Nat.gcdB n p : ℤ) : O) := by
-      have := congrArg (Int.cast : ℤ → O) hb
+      𝔅.mp                ((Nat.Prime.coprime_iff_not_dvd Fact.out).mpr hn)
+    have hb := 𝔃                 n p
+    rw [𝔇                      hc] at hb
+    have h1 : (1 : O) = (n : O) * ((𝔨        n p : ℤ) : O) + (p : O) * ((𝔢        n p : ℤ) : O) := by
+      have := congrArg (𝓨        : ℤ → O) hb
       push_cast at this
       exact this
     apply hnu
@@ -284,37 +292,37 @@ lemma b12lok_oddUnit {O : Type*} [CommRing O] (p : ℕ) [Fact p.Prime]
   · simp at hne
   · nlinarith
 lemma b12lok_inv {O : Type*} [CommRing O] (U : Polynomial O) (u : O) (hu : u * U.coeff 0 = 1)
-    (N : ℕ) : ∃ V : Polynomial O, Polynomial.X ^ (N + 1) ∣ U * V - 1 := by
+    (N : ℕ) : ∃ V : Polynomial O, 𝒢            ^ (N + 1) ∣ U * V - 1 := by
   obtain ⟨d, hd⟩ : ∃ d : Polynomial O,
-      d = -(Polynomial.C u * (U - Polynomial.C (U.coeff 0))) := ⟨_, rfl⟩
+      d = -(𝒜            u * (U - 𝒜            (U.coeff 0))) := ⟨_, rfl⟩
   have hd0 : d.coeff 0 = 0 := by
-    rw [hd, Polynomial.coeff_neg, Polynomial.coeff_C_mul, Polynomial.coeff_sub,
-      Polynomial.coeff_C_zero, sub_self, mul_zero, neg_zero]
-  have hXd : Polynomial.X ∣ d := Polynomial.X_dvd_iff.mpr hd0
-  have hU' : Polynomial.C u * Polynomial.C (U.coeff 0) = (1 : Polynomial O) := by
-    rw [← Polynomial.C_mul, hu, Polynomial.C_1]
-  have hUd : U * Polynomial.C u = 1 - d := by
+    rw [hd, 𝕃                   , 𝒯                     , 𝒬                   ,
+      𝓜                      , sub_self, mul_zero, neg_zero]
+  have hXd : 𝒢            ∣ d := 𝒲.mpr                    hd0
+  have hU' : 𝒜            u * 𝒜            (U.coeff 0) = (1 : Polynomial O) := by
+    rw [← 𝒻               , hu, 𝓋             ]
+  have hUd : U * 𝒜            u = 1 - d := by
     rw [hd]; linear_combination hU'
-  refine ⟨Polynomial.C u * ∑ k ∈ range (N + 1), d ^ k, ?_⟩
+  refine ⟨𝒜            u * ∑ k ∈ range (N + 1), d ^ k, ?_⟩
   have hg := geom_sum_mul d (N + 1)
-  have e : U * (Polynomial.C u * ∑ k ∈ range (N + 1), d ^ k) - 1 = -(d ^ (N + 1)) := by
+  have e : U * (𝒜            u * ∑ k ∈ range (N + 1), d ^ k) - 1 = -(d ^ (N + 1)) := by
     linear_combination (∑ k ∈ range (N + 1), d ^ k) * hUd + (-1 : Polynomial O) * hg
   rw [e]
   exact (dvd_neg).mpr (pow_dvd_pow_of_dvd hXd _)
 lemma b12lok_pow0 {O : Type*} [CommRing O] (Θ : Polynomial O) (hΘ0 : Θ.coeff 0 = 0) (k : ℕ) :
     (Θ ^ (k + 1)).coeff 0 = 0 := by
-  rw [Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_pow,
-    ← Polynomial.coeff_zero_eq_eval_zero, hΘ0, zero_pow (Nat.succ_ne_zero k)]
+  rw [𝒦                                 , 𝓅                  ,
+    ← 𝒦                                 , hΘ0, zero_pow (𝓩                k)]
 lemma b12lok_powstep {O : Type*} [CommRing O] (p : ℕ) (Θ : Polynomial O) (hΘ0 : Θ.coeff 0 = 0)
     (hΘi : ∀ i, 0 < i → i < p → (p : O) ∣ Θ.coeff i) (n : ℕ) (P : O)
     (hk : ∀ i, i < p → P ∣ (Θ ^ (n + 1)).coeff i) (i : ℕ) (hi : i ≤ p) :
     P * (p : O) ∣ (Θ ^ (n + 1 + 1)).coeff i := by
-  rw [pow_succ, Polynomial.coeff_mul]
-  refine Finset.dvd_sum (fun x hx => ?_)
+  rw [pow_succ, 𝓧                   ]
+  refine 𝓑              (fun x hx => ?_)
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
-  rcases Nat.eq_zero_or_pos x.2 with h2 | h2
+  rcases 𝓠                  x.2 with h2 | h2
   · rw [h2, hΘ0, mul_zero]; exact dvd_zero _
-  rcases Nat.eq_zero_or_pos x.1 with h1 | h1
+  rcases 𝓠                  x.1 with h1 | h1
   · rw [h1, b12lok_pow0 Θ hΘ0 n, zero_mul]; exact dvd_zero _
   exact mul_dvd_mul (hk _ (by omega)) (hΘi _ h2 (by omega))
 theorem b12lok_powcoeff {O : Type*} [CommRing O] (p : ℕ) (Θ : Polynomial O)
@@ -326,7 +334,7 @@ theorem b12lok_powcoeff {O : Type*} [CommRing O] (p : ℕ) (Θ : Polynomial O)
     | zero =>
       intro i hi
       rw [zero_add, pow_one, pow_one]
-      rcases Nat.eq_zero_or_pos i with h | h
+      rcases 𝓠                  i with h | h
       · rw [h, hΘ0]; exact dvd_zero _
       · exact hΘi i h hi
     | succ n ih =>
@@ -338,32 +346,32 @@ theorem b12lok_powcoeff {O : Type*} [CommRing O] (p : ℕ) (Θ : Polynomial O)
   exact b12lok_powstep p Θ hΘ0 hΘi n _ (hall n) p le_rfl
 lemma b12lok_trunc {O : Type*} [CommRing O] (Φ : PowerSeries O) (F : Polynomial O) (c : O)
     (N : ℕ) (h : Φ ^ 2 * (F : PowerSeries O) = PowerSeries.C c) :
-    Polynomial.X ^ (N + 1) ∣ (∑ j ∈ range (N + 1),
-      Polynomial.C (PowerSeries.coeff j Φ) * Polynomial.X ^ j) ^ 2 * F - Polynomial.C c := by
+    𝒢            ^ (N + 1) ∣ (∑ j ∈ range (N + 1),
+      𝒜            (PowerSeries.coeff j Φ) * 𝒢            ^ j) ^ 2 * F - 𝒜            c := by
   obtain ⟨T, hT⟩ : ∃ T : Polynomial O, T = ∑ j ∈ range (N + 1),
-      Polynomial.C (PowerSeries.coeff j Φ) * Polynomial.X ^ j := ⟨_, rfl⟩
+      𝒜            (PowerSeries.coeff j Φ) * 𝒢            ^ j := ⟨_, rfl⟩
   rw [← hT]
   have hd : (PowerSeries.X : PowerSeries O) ^ (N + 1) ∣ (T : PowerSeries O) - Φ := by
     rw [PowerSeries.X_pow_dvd_iff]
     intro m hm
-    rw [map_sub, Polynomial.coeff_coe, hT, b12lok_sumX_coeff, if_pos hm, sub_self]
+    rw [map_sub, 𝔍                   , hT, b12lok_sumX_coeff, if_pos hm, sub_self]
   obtain ⟨E, hE⟩ := hd
   have hT' : (T : PowerSeries O) = Φ + PowerSeries.X ^ (N + 1) * E := by
     rw [← hE]; ring
-  have key : ((T ^ 2 * F - Polynomial.C c : Polynomial O) : PowerSeries O) =
+  have key : ((T ^ 2 * F - 𝒜            c : Polynomial O) : PowerSeries O) =
       PowerSeries.X ^ (N + 1) * (E * (2 * Φ + PowerSeries.X ^ (N + 1) * E) *
         (F : PowerSeries O)) := by
-    rw [Polynomial.coe_sub, Polynomial.coe_mul, Polynomial.coe_pow, Polynomial.coe_C, hT']
+    rw [𝕌                 , 𝓰                 , 𝓯                 , 𝓳               , hT']
     linear_combination h
-  rw [Polynomial.X_pow_dvd_iff]
+  rw [𝒪                       ]
   intro m hm
-  rw [← Polynomial.coeff_coe, key]
+  rw [← 𝔍                   , key]
   exact PowerSeries.X_pow_dvd_iff.mp (dvd_mul_right _ _) m hm
 lemma b12lok_dvd_deriv {R : Type*} [CommRing R] (n : ℕ) (E : Polynomial R)
-    (hE : Polynomial.X ^ (n + 1) ∣ E) : Polynomial.X ^ n ∣ Polynomial.derivative E := by
+    (hE : 𝒢            ^ (n + 1) ∣ E) : 𝒢            ^ n ∣ 𝒞                     E := by
   obtain ⟨G, rfl⟩ := hE
-  rw [Polynomial.derivative_mul, Polynomial.derivative_X_pow, Nat.add_sub_cancel]
-  exact ⟨Polynomial.C ((n + 1 : ℕ) : R) * G + Polynomial.X * Polynomial.derivative G, by ring⟩
+  rw [𝓏                        , 𝓹                          , 𝓷                 ]
+  exact ⟨𝒜            ((n + 1 : ℕ) : R) * G + 𝒢            * 𝒞                     G, by ring⟩
 lemma b12lok_quot_key {R : Type*} [CommRing R] (L P dP Q dQ Y dY E dE c f0 f1 f2 f3 f4 : R)
     (hP : P = Q * Y - E) (hdP : dP = dQ * Y + Q * dY - dE)
     (h : L * (dP * Q - P * dQ) ^ 2 =
@@ -377,49 +385,49 @@ lemma b12lok_quot_key {R : Type*} [CommRing R] (L P dP Q dQ Y dY E dE c f0 f1 f2
   linear_combination h
 theorem b12lok_quot {O : Type*} [CommRing O] [IsDomain O] (n k : ℕ) (hk : k ≤ 1)
     (c f0 f1 f2 f3 f4 : O) (L P Q Y : Polynomial O) (hQ0 : Q.coeff 0 ≠ 0)
-    (hY : Polynomial.X ^ (n + 1) ∣ Q * Y - P) (hL : Polynomial.X ^ k ∣ L)
-    (h : L * (Polynomial.derivative P * Q - P * Polynomial.derivative Q) ^ 2 =
-      Polynomial.C c * (Polynomial.C f0 * Q ^ 4 + Polynomial.C f1 * P * Q ^ 3 +
-        Polynomial.C f2 * P ^ 2 * Q ^ 2 + Polynomial.C f3 * P ^ 3 * Q +
-        Polynomial.C f4 * P ^ 4)) :
-    Polynomial.X ^ (n + k) ∣ L * (Polynomial.derivative Y) ^ 2 -
-      Polynomial.C c * (Polynomial.C f0 + Polynomial.C f1 * Y + Polynomial.C f2 * Y ^ 2 +
-        Polynomial.C f3 * Y ^ 3 + Polynomial.C f4 * Y ^ 4) := by
+    (hY : 𝒢            ^ (n + 1) ∣ Q * Y - P) (hL : 𝒢            ^ k ∣ L)
+    (h : L * (𝒞                     P * Q - P * 𝒞                     Q) ^ 2 =
+      𝒜            c * (𝒜            f0 * Q ^ 4 + 𝒜            f1 * P * Q ^ 3 +
+        𝒜            f2 * P ^ 2 * Q ^ 2 + 𝒜            f3 * P ^ 3 * Q +
+        𝒜            f4 * P ^ 4)) :
+    𝒢            ^ (n + k) ∣ L * (𝒞                     Y) ^ 2 -
+      𝒜            c * (𝒜            f0 + 𝒜            f1 * Y + 𝒜            f2 * Y ^ 2 +
+        𝒜            f3 * Y ^ 3 + 𝒜            f4 * Y ^ 4) := by
   obtain ⟨E, hEdef⟩ : ∃ E, E = Q * Y - P := ⟨_, rfl⟩
   rw [← hEdef] at hY
   have hP : P = Q * Y - E := by rw [hEdef]; ring
-  have hdP : Polynomial.derivative P = Polynomial.derivative Q * Y +
-      Q * Polynomial.derivative Y - Polynomial.derivative E := by
-    rw [hEdef, Polynomial.derivative_sub, Polynomial.derivative_mul]; ring
-  have key := b12lok_quot_key L P (Polynomial.derivative P) Q (Polynomial.derivative Q) Y
-    (Polynomial.derivative Y) E (Polynomial.derivative E) (Polynomial.C c) (Polynomial.C f0)
-    (Polynomial.C f1) (Polynomial.C f2) (Polynomial.C f3) (Polynomial.C f4) hP hdP h
-  have hT : Polynomial.X ^ n ∣ Q * Polynomial.derivative E - Polynomial.derivative Q * E :=
+  have hdP : 𝒞                     P = 𝒞                     Q * Y +
+      Q * 𝒞                     Y - 𝒞                     E := by
+    rw [hEdef, 𝓎                        , 𝓏                        ]; ring
+  have key := b12lok_quot_key L P (𝒞                     P) Q (𝒞                     Q) Y
+    (𝒞                     Y) E (𝒞                     E) (𝒜            c) (𝒜            f0)
+    (𝒜            f1) (𝒜            f2) (𝒜            f3) (𝒜            f4) hP hdP h
+  have hT : 𝒢            ^ n ∣ Q * 𝒞                     E - 𝒞                     Q * E :=
     dvd_sub (Dvd.dvd.mul_left (b12lok_dvd_deriv n E hY) _)
       (Dvd.dvd.mul_left ((pow_dvd_pow _ (Nat.le_succ n)).trans hY) _)
-  have h1 : Polynomial.X ^ (n + k) ∣
-      L * (Q * Polynomial.derivative E - Polynomial.derivative Q * E) := by
+  have h1 : 𝒢            ^ (n + k) ∣
+      L * (Q * 𝒞                     E - 𝒞                     Q * E) := by
     rw [pow_add, mul_comm L]; exact mul_dvd_mul hT hL
-  have h2 : Polynomial.X ^ (n + k) ∣ Polynomial.C c * E :=
+  have h2 : 𝒢            ^ (n + k) ∣ 𝒜            c * E :=
     Dvd.dvd.mul_left ((pow_dvd_pow _ (by omega)).trans hY) _
-  have hall : Polynomial.X ^ (n + k) ∣ Q ^ 4 * (L * (Polynomial.derivative Y) ^ 2 -
-      Polynomial.C c * (Polynomial.C f0 + Polynomial.C f1 * Y + Polynomial.C f2 * Y ^ 2 +
-        Polynomial.C f3 * Y ^ 3 + Polynomial.C f4 * Y ^ 4)) := by
+  have hall : 𝒢            ^ (n + k) ∣ Q ^ 4 * (L * (𝒞                     Y) ^ 2 -
+      𝒜            c * (𝒜            f0 + 𝒜            f1 * Y + 𝒜            f2 * Y ^ 2 +
+        𝒜            f3 * Y ^ 3 + 𝒜            f4 * Y ^ 4)) := by
     rw [key]
     exact dvd_sub (Dvd.dvd.mul_right h1 _) (Dvd.dvd.mul_right h2 _)
-  refine Polynomial.prime_X.pow_dvd_of_dvd_mul_left (n + k) ?_ hall
+  refine 𝓗.pow_dvd_of_dvd_mul_left                  (n + k) ?_ hall
   intro hX
-  exact hQ0 (Polynomial.X_dvd_iff.mp (Polynomial.prime_X.dvd_of_dvd_pow hX))
+  exact hQ0 (𝒲.mp                    (𝓗.dvd_of_dvd_pow                  hX))
 lemma b12lok_integ {K : Type*} [Field K] [CharZero K] (n : ℕ) (D : Polynomial K)
-    (h0 : D.coeff 0 = 0) (h : Polynomial.X ^ n ∣ Polynomial.derivative D) :
-    Polynomial.X ^ (n + 1) ∣ D := by
-  rw [Polynomial.X_pow_dvd_iff] at h ⊢
+    (h0 : D.coeff 0 = 0) (h : 𝒢            ^ n ∣ 𝒞                     D) :
+    𝒢            ^ (n + 1) ∣ D := by
+  rw [𝒪                       ] at h ⊢
   intro d hd
   rcases d with _ | d
   · exact h0
   · have h1 := h d (by omega)
-    rw [Polynomial.coeff_derivative] at h1
-    have h2 : ((d : K) + 1) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero d
+    rw [𝒳                          ] at h1
+    have h2 : ((d : K) + 1) ≠ 0 := by exact_mod_cast 𝓩                d
     exact (mul_eq_zero.mp h1).resolve_right h2
 lemma b12lok_term1 {O K : Type*} [CommRing O] [Field K] (ι : O →+* K) (x : O) (n : ℕ)
     (hn : IsUnit (n : O)) : ∃ y : O, ι x / (n : K) = ι y := by
@@ -442,71 +450,71 @@ namespace OMA.B12lok
 open Finset
 lemma b12lok_refl_eval {K : Type*} [Field K] (p : ℕ) (Q : Polynomial K) (hQ : Q.natDegree ≤ p)
     (x : K) (hx : x ≠ 0) :
-    (∑ j ∈ range (p + 1), Polynomial.C (Q.coeff (p - j)) * Polynomial.X ^ j).eval x =
+    (∑ j ∈ range (p + 1), 𝒜            (Q.coeff (p - j)) * 𝒢            ^ j).eval x =
       x ^ p * Q.eval x⁻¹ := by
-  rw [Polynomial.eval_finsetSum, Polynomial.eval_eq_sum_range' (n := p + 1) (by omega),
-    Finset.mul_sum]
-  simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
-  rw [← Finset.sum_range_reflect (fun j => Q.coeff (p - j) * x ^ j) (p + 1)]
-  refine Finset.sum_congr rfl (fun j hj => ?_)
-  rw [Finset.mem_range] at hj
+  rw [𝔶                        , 𝓴                             (n := p + 1) (by omega),
+    𝓐             ]
+  simp only [𝒶                  , 𝒽                , 𝓅                  , 𝒹                ]
+  rw [← 𝔏                        (fun j => Q.coeff (p - j) * x ^ j) (p + 1)]
+  refine 𝓁                rfl (fun j hj => ?_)
+  rw [𝒩               ] at hj
   rw [show p + 1 - 1 - j = p - j by omega, show p - (p - j) = j by omega,
     pow_sub₀ x hx (by omega : j ≤ p), inv_pow]
   ring
 lemma b12lok_refl_XD_coeff {K : Type*} [Field K] (Q : Polynomial K) (m : ℕ) :
-    (Polynomial.X * Polynomial.derivative Q).coeff m = Q.coeff m * m := by
+    (𝒢            * 𝒞                     Q).coeff m = Q.coeff m * m := by
   rcases m with _ | m
   · simp
-  · rw [Polynomial.coeff_X_mul, Polynomial.coeff_derivative]
+  · rw [𝒿                     , 𝒳                          ]
     push_cast
     ring
 lemma b12lok_refl_deriv {K : Type*} [Field K] (p : ℕ) (Q : Polynomial K) :
-    Polynomial.X * Polynomial.derivative
-        (∑ j ∈ range (p + 1), Polynomial.C (Q.coeff (p - j)) * Polynomial.X ^ j) =
-      Polynomial.C (p : K) *
-          (∑ j ∈ range (p + 1), Polynomial.C (Q.coeff (p - j)) * Polynomial.X ^ j) -
-        ∑ j ∈ range (p + 1), Polynomial.C ((Polynomial.X * Polynomial.derivative Q).coeff (p - j)) *
-          Polynomial.X ^ j := by
+    𝒢            * 𝒞                    
+        (∑ j ∈ range (p + 1), 𝒜            (Q.coeff (p - j)) * 𝒢            ^ j) =
+      𝒜            (p : K) *
+          (∑ j ∈ range (p + 1), 𝒜            (Q.coeff (p - j)) * 𝒢            ^ j) -
+        ∑ j ∈ range (p + 1), 𝒜            ((𝒢            * 𝒞                     Q).coeff (p - j)) *
+          𝒢            ^ j := by
   ext m
-  simp only [b12lok_refl_XD_coeff, b12lok_sumX_coeff, Polynomial.coeff_sub, Polynomial.coeff_C_mul]
+  simp only [b12lok_refl_XD_coeff, b12lok_sumX_coeff, 𝒬                   , 𝒯                     ]
   split_ifs with hm
-  · rw [Nat.cast_sub (by omega)]
+  · rw [𝔜            (by omega)]
     ring
   · simp
 lemma b12lok_refl_deval {K : Type*} [Field K] (p : ℕ) (Q : Polynomial K) (hQ : Q.natDegree ≤ p)
     (x : K) (hx : x ≠ 0) :
-    x * (Polynomial.derivative
-        (∑ j ∈ range (p + 1), Polynomial.C (Q.coeff (p - j)) * Polynomial.X ^ j)).eval x =
-      x ^ p * ((p : K) * Q.eval x⁻¹ - x⁻¹ * (Polynomial.derivative Q).eval x⁻¹) := by
-  have hXD : (Polynomial.X * Polynomial.derivative Q).natDegree ≤ p := by
-    rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
+    x * (𝒞                    
+        (∑ j ∈ range (p + 1), 𝒜            (Q.coeff (p - j)) * 𝒢            ^ j)).eval x =
+      x ^ p * ((p : K) * Q.eval x⁻¹ - x⁻¹ * (𝒞                     Q).eval x⁻¹) := by
+  have hXD : (𝒢            * 𝒞                     Q).natDegree ≤ p := by
+    rw [𝔯                                        ]
     intro N hN
-    rw [b12lok_refl_XD_coeff, Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), zero_mul]
-  have e := congrArg (Polynomial.eval x) (b12lok_refl_deriv p Q)
-  rw [Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_sub, Polynomial.eval_mul,
-    Polynomial.eval_C, b12lok_refl_eval p Q hQ x hx,
-    b12lok_refl_eval p _ hXD x hx, Polynomial.eval_mul, Polynomial.eval_X] at e
+    rw [b12lok_refl_XD_coeff, 𝓊                                        (by omega), zero_mul]
+  have e := congrArg (𝓵               x) (b12lok_refl_deriv p Q)
+  rw [𝒶                  , 𝒹                , 𝓖                  , 𝒶                  ,
+    𝒽                , b12lok_refl_eval p Q hQ x hx,
+    b12lok_refl_eval p _ hXD x hx, 𝒶                  , 𝒹                ] at e
   rw [e]
   ring
 theorem b12lok_reflK {K : Type*} [Field K] [CharZero K] (p : ℕ)
     (c e0 e1 e2 e3 f0 f1 f2 f3 f4 : K) (A B : Polynomial K)
     (hA : A.natDegree ≤ p) (hB : B.natDegree ≤ p)
-    (h : (Polynomial.derivative A * B - A * Polynomial.derivative B) ^ 2 *
-        (Polynomial.C e3 * Polynomial.X ^ 3 + Polynomial.C e2 * Polynomial.X ^ 2 +
-          Polynomial.C e1 * Polynomial.X + Polynomial.C e0) =
-      Polynomial.C c * (Polynomial.C f0 * B ^ 4 + Polynomial.C f1 * A * B ^ 3 +
-        Polynomial.C f2 * A ^ 2 * B ^ 2 + Polynomial.C f3 * A ^ 3 * B + Polynomial.C f4 * A ^ 4))
+    (h : (𝒞                     A * B - A * 𝒞                     B) ^ 2 *
+        (𝒜            e3 * 𝒢            ^ 3 + 𝒜            e2 * 𝒢            ^ 2 +
+          𝒜            e1 * 𝒢            + 𝒜            e0) =
+      𝒜            c * (𝒜            f0 * B ^ 4 + 𝒜            f1 * A * B ^ 3 +
+        𝒜            f2 * A ^ 2 * B ^ 2 + 𝒜            f3 * A ^ 3 * B + 𝒜            f4 * A ^ 4))
     (At Bt : Polynomial K)
-    (hAt : At = ∑ j ∈ range (p + 1), Polynomial.C (A.coeff (p - j)) * Polynomial.X ^ j)
-    (hBt : Bt = ∑ j ∈ range (p + 1), Polynomial.C (B.coeff (p - j)) * Polynomial.X ^ j) :
-    Polynomial.X * (Polynomial.C e3 + Polynomial.C e2 * Polynomial.X +
-        Polynomial.C e1 * Polynomial.X ^ 2 + Polynomial.C e0 * Polynomial.X ^ 3) *
-        (Polynomial.derivative At * Bt - At * Polynomial.derivative Bt) ^ 2 =
-      Polynomial.C c * (Polynomial.C f0 * Bt ^ 4 + Polynomial.C f1 * At * Bt ^ 3 +
-        Polynomial.C f2 * At ^ 2 * Bt ^ 2 + Polynomial.C f3 * At ^ 3 * Bt +
-        Polynomial.C f4 * At ^ 4) := by
+    (hAt : At = ∑ j ∈ range (p + 1), 𝒜            (A.coeff (p - j)) * 𝒢            ^ j)
+    (hBt : Bt = ∑ j ∈ range (p + 1), 𝒜            (B.coeff (p - j)) * 𝒢            ^ j) :
+    𝒢            * (𝒜            e3 + 𝒜            e2 * 𝒢            +
+        𝒜            e1 * 𝒢            ^ 2 + 𝒜            e0 * 𝒢            ^ 3) *
+        (𝒞                     At * Bt - At * 𝒞                     Bt) ^ 2 =
+      𝒜            c * (𝒜            f0 * Bt ^ 4 + 𝒜            f1 * At * Bt ^ 3 +
+        𝒜            f2 * At ^ 2 * Bt ^ 2 + 𝒜            f3 * At ^ 3 * Bt +
+        𝒜            f4 * At ^ 4) := by
   have : Infinite K := CharZero.infinite K
-  apply Polynomial.eq_of_infinite_eval_eq
+  apply 𝔸                                
   have hinf : Set.Infinite ({0}ᶜ : Set K) := (Set.finite_singleton (0 : K)).infinite_compl
   refine hinf.mono (fun x hx => ?_)
   have hx0 : x ≠ 0 := hx
@@ -517,20 +525,20 @@ theorem b12lok_reflK {K : Type*} [Field K] [CharZero K] (p : ℕ)
   have dB := b12lok_refl_deval p B hB x hx0
   rw [← hAt] at eA dA
   rw [← hBt] at eB dB
-  have hh := congrArg (Polynomial.eval x⁻¹) h
+  have hh := congrArg (𝓵               x⁻¹) h
   have hxy : x * x⁻¹ = 1 := mul_inv_cancel₀ hx0
-  simp only [Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_pow,
-    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_one] at hh ⊢
+  simp only [𝒶                  , 𝓆                  , 𝓖                  , 𝓅                  ,
+    𝒽                , 𝒹                , 𝔵                  ] at hh ⊢
   generalize x⁻¹ = y at eA eB dA dB hh hxy
   generalize x ^ p = P at eA eB dA dB
-  generalize (Polynomial.derivative At).eval x = u at dA ⊢
-  generalize (Polynomial.derivative Bt).eval x = v at dB ⊢
+  generalize (𝒞                     At).eval x = u at dA ⊢
+  generalize (𝒞                     Bt).eval x = v at dB ⊢
   generalize At.eval x = Ax at eA ⊢
   generalize Bt.eval x = Bx at eB ⊢
   generalize A.eval y = α at eA dA hh
   generalize B.eval y = β at eB dB hh
-  generalize (Polynomial.derivative A).eval y = α' at dA hh
-  generalize (Polynomial.derivative B).eval y = β' at dB hh
+  generalize (𝒞                     A).eval y = α' at dA hh
+  generalize (𝒞                     B).eval y = β' at dB hh
   subst eA eB
   have hD : u * (P * β) - P * α * v = -(P ^ 2 * y ^ 2 * (α' * β - α * β')) := by
     apply mul_left_cancel₀ hx0
@@ -542,87 +550,87 @@ theorem b12lok_reflK {K : Type*} [Field K] [CharZero K] (p : ℕ)
 theorem b12lok_refl {O : Type*} [CommRing O] [IsDomain O] [CharZero O] (p : ℕ)
     (c e0 e1 e2 e3 f0 f1 f2 f3 f4 : O) (A B : Polynomial O)
     (hA : A.natDegree ≤ p) (hB : B.natDegree ≤ p)
-    (h : (Polynomial.derivative A * B - A * Polynomial.derivative B) ^ 2 *
-        (Polynomial.C e3 * Polynomial.X ^ 3 + Polynomial.C e2 * Polynomial.X ^ 2 +
-          Polynomial.C e1 * Polynomial.X + Polynomial.C e0) =
-      Polynomial.C c * (Polynomial.C f0 * B ^ 4 + Polynomial.C f1 * A * B ^ 3 +
-        Polynomial.C f2 * A ^ 2 * B ^ 2 + Polynomial.C f3 * A ^ 3 * B + Polynomial.C f4 * A ^ 4))
+    (h : (𝒞                     A * B - A * 𝒞                     B) ^ 2 *
+        (𝒜            e3 * 𝒢            ^ 3 + 𝒜            e2 * 𝒢            ^ 2 +
+          𝒜            e1 * 𝒢            + 𝒜            e0) =
+      𝒜            c * (𝒜            f0 * B ^ 4 + 𝒜            f1 * A * B ^ 3 +
+        𝒜            f2 * A ^ 2 * B ^ 2 + 𝒜            f3 * A ^ 3 * B + 𝒜            f4 * A ^ 4))
     (At Bt : Polynomial O)
-    (hAt : At = ∑ j ∈ range (p + 1), Polynomial.C (A.coeff (p - j)) * Polynomial.X ^ j)
-    (hBt : Bt = ∑ j ∈ range (p + 1), Polynomial.C (B.coeff (p - j)) * Polynomial.X ^ j) :
-    Polynomial.X * (Polynomial.C e3 + Polynomial.C e2 * Polynomial.X +
-        Polynomial.C e1 * Polynomial.X ^ 2 + Polynomial.C e0 * Polynomial.X ^ 3) *
-        (Polynomial.derivative At * Bt - At * Polynomial.derivative Bt) ^ 2 =
-      Polynomial.C c * (Polynomial.C f0 * Bt ^ 4 + Polynomial.C f1 * At * Bt ^ 3 +
-        Polynomial.C f2 * At ^ 2 * Bt ^ 2 + Polynomial.C f3 * At ^ 3 * Bt +
-        Polynomial.C f4 * At ^ 4) := by
+    (hAt : At = ∑ j ∈ range (p + 1), 𝒜            (A.coeff (p - j)) * 𝒢            ^ j)
+    (hBt : Bt = ∑ j ∈ range (p + 1), 𝒜            (B.coeff (p - j)) * 𝒢            ^ j) :
+    𝒢            * (𝒜            e3 + 𝒜            e2 * 𝒢            +
+        𝒜            e1 * 𝒢            ^ 2 + 𝒜            e0 * 𝒢            ^ 3) *
+        (𝒞                     At * Bt - At * 𝒞                     Bt) ^ 2 =
+      𝒜            c * (𝒜            f0 * Bt ^ 4 + 𝒜            f1 * At * Bt ^ 3 +
+        𝒜            f2 * At ^ 2 * Bt ^ 2 + 𝒜            f3 * At ^ 3 * Bt +
+        𝒜            f4 * At ^ 4) := by
   obtain ⟨ι, hι⟩ : ∃ ι : O →+* FractionRing O, ι = algebraMap O (FractionRing O) := ⟨_, rfl⟩
-  have hinj : Function.Injective ι := by rw [hι]; exact IsFractionRing.injective O _
-  apply Polynomial.map_injective ι hinj
-  have hm := congrArg (Polynomial.map ι) h
-  simp only [Polynomial.map_mul, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_pow,
-    Polynomial.map_C, Polynomial.map_X, ← Polynomial.derivative_map] at hm ⊢
+  have hinj : 𝓲                  ι := by rw [hι]; exact IsFractionRing.injective O _
+  apply 𝔱                        ι hinj
+  have hm := congrArg (𝔳              ι) h
+  simp only [𝓈                 , 𝓘                 , 𝔲                 , 𝒴                 ,
+    𝓍               , 𝓀               , ← 𝓙                        ] at hm ⊢
   refine b12lok_reflK p (ι c) (ι e0) (ι e1) (ι e2) (ι e3) (ι f0) (ι f1) (ι f2) (ι f3) (ι f4)
-    (A.map ι) (B.map ι) (Polynomial.natDegree_map_le.trans hA)
-    (Polynomial.natDegree_map_le.trans hB) hm (At.map ι) (Bt.map ι) ?_ ?_
-  · rw [hAt, Polynomial.map_sum]
-    simp only [Polynomial.map_mul, Polynomial.map_C, Polynomial.map_pow, Polynomial.map_X,
-      Polynomial.coeff_map]
-  · rw [hBt, Polynomial.map_sum]
-    simp only [Polynomial.map_mul, Polynomial.map_C, Polynomial.map_pow, Polynomial.map_X,
-      Polynomial.coeff_map]
+    (A.map ι) (B.map ι) (𝓸.trans                           hA)
+    (𝓸.trans                           hB) hm (At.map ι) (Bt.map ι) ?_ ?_
+  · rw [hAt, 𝓭                 ]
+    simp only [𝓈                 , 𝓍               , 𝒴                 , 𝓀               ,
+      𝒱                   ]
+  · rw [hBt, 𝓭                 ]
+    simp only [𝓈                 , 𝓍               , 𝒴                 , 𝓀               ,
+      𝒱                   ]
 end OMA.B12lok
 end
 section
 namespace OMA.B12lok
 open Finset
 theorem b12lok_Mcoeff {K : Type*} [Field K] (N : ℕ) (g : ℕ → K) (Λ : Polynomial K)
-    (hΛ : Λ = ∑ j ∈ range (N + 1), Polynomial.C (g j / (2 * (j : K) + 1)) * Polynomial.X ^ j)
+    (hΛ : Λ = ∑ j ∈ range (N + 1), 𝒜            (g j / (2 * (j : K) + 1)) * 𝒢            ^ j)
     (k : ℕ) (hk : k ≤ N + 1) :
-    (Polynomial.X * Λ ^ 2).coeff k = ∑ j ∈ range k,
+    (𝒢            * Λ ^ 2).coeff k = ∑ j ∈ range k,
       g j * g (k - 1 - j) / ((2 * (j : K) + 1) * (2 * ((k - 1 - j : ℕ) : K) + 1)) := by
   rcases k with _ | k
   · simp
-  · rw [Polynomial.coeff_X_mul, pow_two, Polynomial.coeff_mul,
+  · rw [𝒿                     , pow_two, 𝓧                   ,
       Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-    refine Finset.sum_congr rfl (fun j hj => ?_)
-    rw [Finset.mem_range] at hj
+    refine 𝓁                rfl (fun j hj => ?_)
+    rw [𝒩               ] at hj
     dsimp only
     rw [hΛ, b12lok_sumX_coeff, b12lok_sumX_coeff, if_pos (by omega), if_pos (by omega),
       show k + 1 - 1 - j = k - j by omega, div_mul_div_comm]
 theorem b12lok_lem1 {K : Type*} [Field K] [CharZero K] (N : ℕ) (g : ℕ → K) (F Λ G : Polynomial K)
-    (hΛ : Λ = ∑ j ∈ range (N + 1), Polynomial.C (g j / (2 * (j : K) + 1)) * Polynomial.X ^ j)
-    (hG : G = ∑ j ∈ range (N + 1), Polynomial.C (g j) * Polynomial.X ^ j)
-    (hGF : Polynomial.X ^ (N + 1) ∣ G ^ 2 * F - 1) :
-    Polynomial.X ^ (N + 2) ∣ Polynomial.X * F * (Polynomial.derivative (Polynomial.X * Λ ^ 2)) ^ 2 -
-      Polynomial.X * Λ ^ 2 := by
-  have key : Λ + Polynomial.C 2 * (Polynomial.X * Polynomial.derivative Λ) = G := by
+    (hΛ : Λ = ∑ j ∈ range (N + 1), 𝒜            (g j / (2 * (j : K) + 1)) * 𝒢            ^ j)
+    (hG : G = ∑ j ∈ range (N + 1), 𝒜            (g j) * 𝒢            ^ j)
+    (hGF : 𝒢            ^ (N + 1) ∣ G ^ 2 * F - 1) :
+    𝒢            ^ (N + 2) ∣ 𝒢            * F * (𝒞                     (𝒢            * Λ ^ 2)) ^ 2 -
+      𝒢            * Λ ^ 2 := by
+  have key : Λ + 𝒜            2 * (𝒢            * 𝒞                     Λ) = G := by
     ext n
-    rw [Polynomial.coeff_add, Polynomial.coeff_C_mul, hG, b12lok_sumX_coeff]
+    rw [𝔎                   , 𝒯                     , hG, b12lok_sumX_coeff]
     rcases n with _ | k
-    · rw [Polynomial.coeff_X_mul_zero, mul_zero, add_zero, hΛ, b12lok_sumX_coeff]
+    · rw [𝓻                          , mul_zero, add_zero, hΛ, b12lok_sumX_coeff]
       simp
-    · rw [Polynomial.coeff_X_mul, Polynomial.coeff_derivative, hΛ]
+    · rw [𝒿                     , 𝒳                          , hΛ]
       simp only [b12lok_sumX_coeff]
       split_ifs with h1
-      · have hne : ((2 * (k + 1) + 1 : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+      · have hne : ((2 * (k + 1) + 1 : ℕ) : K) ≠ 0 := 𝓉.mpr                (by omega)
         push_cast at hne ⊢
         field_simp
         ring
       · simp
-  have hM' : Polynomial.derivative (Polynomial.X * Λ ^ 2) = Λ * G := by
-    rw [← key, Polynomial.derivative_mul, Polynomial.derivative_X, Polynomial.derivative_sq]
+  have hM' : 𝒞                     (𝒢            * Λ ^ 2) = Λ * G := by
+    rw [← key, 𝓏                        , 𝔾                      , 𝔹                       ]
     ring
   rw [hM']
-  have e : Polynomial.X * F * (Λ * G) ^ 2 - Polynomial.X * Λ ^ 2 =
-      (Polynomial.X * Λ ^ 2) * (G ^ 2 * F - 1) := by ring
+  have e : 𝒢            * F * (Λ * G) ^ 2 - 𝒢            * Λ ^ 2 =
+      (𝒢            * Λ ^ 2) * (G ^ 2 * F - 1) := by ring
   rw [e, show N + 2 = 1 + (N + 1) by omega, pow_add, pow_one]
-  exact mul_dvd_mul (dvd_mul_right Polynomial.X _) hGF
+  exact mul_dvd_mul (dvd_mul_right 𝒢            _) hGF
 lemma b12lok_low_split {K : Type*} [Field K] (n : ℕ) (Θ : Polynomial K) (hΘ0 : Θ.coeff 0 = 0)
-    (hne : ¬ Polynomial.X ^ (n + 1) ∣ Θ) :
-    ∃ s : ℕ, ∃ T : Polynomial K, s + 1 ≤ n ∧ Θ = Polynomial.X ^ (s + 1) * T ∧
+    (hne : ¬ 𝒢            ^ (n + 1) ∣ Θ) :
+    ∃ s : ℕ, ∃ T : Polynomial K, s + 1 ≤ n ∧ Θ = 𝒢            ^ (s + 1) * T ∧
       T.coeff 0 ≠ 0 ∧ T.coeff 0 = Θ.coeff (s + 1) := by
-  rw [Polynomial.X_pow_dvd_iff] at hne
+  rw [𝒪                       ] at hne
   push Not at hne
   obtain ⟨d, hd, hdne⟩ := hne
   have hex : ∃ r, Θ.coeff r ≠ 0 := ⟨d, hdne⟩
@@ -639,50 +647,50 @@ lemma b12lok_low_split {K : Type*} [Field K] (n : ℕ) (Θ : Polynomial K) (hΘ0
     rw [h0] at hrne
     exact hrne hΘ0
   obtain ⟨s, hs⟩ := Nat.exists_eq_succ_of_ne_zero hr0
-  have hdvd : Polynomial.X ^ r ∣ Θ := (Polynomial.X_pow_dvd_iff).2 hlt
+  have hdvd : 𝒢            ^ r ∣ Θ := (𝒪                       ).2 hlt
   obtain ⟨T, hT⟩ := hdvd
   have hT0 : T.coeff 0 = Θ.coeff r := by
-    rw [hT, ← Polynomial.coeff_X_pow_mul T r 0, zero_add]
+    rw [hT, ← 𝔀                          T r 0, zero_add]
   refine ⟨s, T, by omega, ?_, ?_, ?_⟩
   · rw [hT, hs]
   · rw [hT0]; exact hrne
   · rw [hT0, hs]
 lemma b12lok_low_deriv {K : Type*} [Field K] (s : ℕ) (T : Polynomial K) :
-    Polynomial.derivative (Polynomial.X ^ (s + 1) * T) =
-      Polynomial.X ^ s * (Polynomial.C ((s : K) + 1) * T + Polynomial.X * Polynomial.derivative T) := by
-  rw [Polynomial.derivative_mul, Polynomial.derivative_X_pow]
-  simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, Polynomial.C_add, Polynomial.C_1]
+    𝒞                     (𝒢            ^ (s + 1) * T) =
+      𝒢            ^ s * (𝒜            ((s : K) + 1) * T + 𝒢            * 𝒞                     T) := by
+  rw [𝓏                        , 𝓹                          ]
+  simp only [𝓷                 , 𝔂           , 𝔁           , 𝕐               , 𝓋             ]
   ring
 lemma b12lok_low_coeff {K : Type*} [Field K] (k : ℕ) (A : Polynomial K) :
-    (Polynomial.X ^ k * A).coeff k = A.eval 0 := by
-  rw [← Polynomial.coeff_zero_eq_eval_zero, ← Polynomial.coeff_X_pow_mul A k 0, zero_add]
+    (𝒢            ^ k * A).coeff k = A.eval 0 := by
+  rw [← 𝒦                                 , ← 𝔀                          A k 0, zero_add]
 theorem b12lok_low {K : Type*} [Field K] [CharZero K] (n : ℕ) (c : K) (hc : c ≠ 0)
     (F H Θ : Polynomial K) (hF : F.coeff 0 = 1) (hH : H.coeff 0 = 1) (hΘ0 : Θ.coeff 0 = 0)
-    (hne : ¬ Polynomial.X ^ (n + 1) ∣ Θ)
-    (h : Polynomial.X ^ (n + 1) ∣ Polynomial.X * F * (Polynomial.derivative Θ) ^ 2 -
-      Polynomial.C c * Θ * H) :
+    (hne : ¬ 𝒢            ^ (n + 1) ∣ Θ)
+    (h : 𝒢            ^ (n + 1) ∣ 𝒢            * F * (𝒞                     Θ) ^ 2 -
+      𝒜            c * Θ * H) :
     Θ.coeff 1 = c := by
   obtain ⟨s, T, hsn, hT, hT0, hT0'⟩ := b12lok_low_split n Θ hΘ0 hne
-  have hF' : F.eval 0 = 1 := by rw [← Polynomial.coeff_zero_eq_eval_zero, hF]
-  have hH' : H.eval 0 = 1 := by rw [← Polynomial.coeff_zero_eq_eval_zero, hH]
-  have hT' : T.eval 0 ≠ 0 := by rw [← Polynomial.coeff_zero_eq_eval_zero]; exact hT0
-  set U := Polynomial.C ((s : K) + 1) * T + Polynomial.X * Polynomial.derivative T with hU
-  have hd : Polynomial.derivative Θ = Polynomial.X ^ s * U := by
+  have hF' : F.eval 0 = 1 := by rw [← 𝒦                                 , hF]
+  have hH' : H.eval 0 = 1 := by rw [← 𝒦                                 , hH]
+  have hT' : T.eval 0 ≠ 0 := by rw [← 𝒦                                 ]; exact hT0
+  set U := 𝒜            ((s : K) + 1) * T + 𝒢            * 𝒞                     T with hU
+  have hd : 𝒞                     Θ = 𝒢            ^ s * U := by
     rw [hT, b12lok_low_deriv]
-  have hc0 := (Polynomial.X_pow_dvd_iff.1 h) (s + 1) (by omega)
-  have hsplit : Polynomial.X * F * (Polynomial.derivative Θ) ^ 2 - Polynomial.C c * Θ * H =
-      Polynomial.X ^ (s + 1) * (Polynomial.X ^ s * (F * U ^ 2) - Polynomial.C c * T * H) := by
+  have hc0 := (𝒪.1                        h) (s + 1) (by omega)
+  have hsplit : 𝒢            * F * (𝒞                     Θ) ^ 2 - 𝒜            c * Θ * H =
+      𝒢            ^ (s + 1) * (𝒢            ^ s * (F * U ^ 2) - 𝒜            c * T * H) := by
     rw [hd, hT]; ring
   rw [hsplit, b12lok_low_coeff] at hc0
-  simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X,
-    Polynomial.eval_C, hF', hH', hU, Polynomial.eval_add] at hc0
-  rcases Nat.eq_zero_or_pos s with hs | hs
+  simp only [𝓖                  , 𝒶                  , 𝓅                  , 𝒹                ,
+    𝒽                , hF', hH', hU, 𝓆                  ] at hc0
+  rcases 𝓠                  s with hs | hs
   · subst hs
-    simp only [pow_zero, one_mul, Nat.cast_zero, zero_add, zero_mul, add_zero, mul_one] at hc0
+    simp only [pow_zero, one_mul, 𝔖            , zero_add, zero_mul, add_zero, mul_one] at hc0
     have : T.eval 0 * (T.eval 0 - c) = 0 := by linear_combination hc0
     rcases mul_eq_zero.1 this with h1 | h1
     · exact absurd h1 hT'
-    · rw [← hT0', Polynomial.coeff_zero_eq_eval_zero]; linear_combination h1
+    · rw [← hT0', 𝒦                                 ]; linear_combination h1
   · have : (0 : K) ^ s = 0 := zero_pow (by omega)
     rw [this] at hc0
     simp only [zero_mul, zero_sub, mul_one, neg_eq_zero, mul_eq_zero] at hc0
@@ -692,39 +700,39 @@ theorem b12lok_low {K : Type*} [Field K] [CharZero K] (n : ℕ) (c : K) (hc : c 
 theorem b12lok_uniq {K : Type*} [Field K] [CharZero K] (n : ℕ) (F P Q : Polynomial K)
     (hF : F.coeff 0 = 1) (hP0 : P.coeff 0 = 0) (hP1 : P.coeff 1 = 1) (hQ0 : Q.coeff 0 = 0)
     (hQ1 : Q.coeff 1 = 1)
-    (hP : Polynomial.X ^ (n + 1) ∣ Polynomial.X * F * (Polynomial.derivative P) ^ 2 - P)
-    (hQ : Polynomial.X ^ (n + 1) ∣ Polynomial.X * F * (Polynomial.derivative Q) ^ 2 - Q) :
-    Polynomial.X ^ (n + 1) ∣ P - Q := by
+    (hP : 𝒢            ^ (n + 1) ∣ 𝒢            * F * (𝒞                     P) ^ 2 - P)
+    (hQ : 𝒢            ^ (n + 1) ∣ 𝒢            * F * (𝒞                     Q) ^ 2 - Q) :
+    𝒢            ^ (n + 1) ∣ P - Q := by
   by_contra hne
-  have hD0 : (P - Q).coeff 0 = 0 := by rw [Polynomial.coeff_sub, hP0, hQ0, sub_self]
+  have hD0 : (P - Q).coeff 0 = 0 := by rw [𝒬                   , hP0, hQ0, sub_self]
   obtain ⟨s, T, hsn, hT, hT0, -⟩ := b12lok_low_split n (P - Q) hD0 hne
-  have hF' : F.eval 0 = 1 := by rw [← Polynomial.coeff_zero_eq_eval_zero, hF]
-  have hT' : T.eval 0 ≠ 0 := by rw [← Polynomial.coeff_zero_eq_eval_zero]; exact hT0
-  have hP' : (Polynomial.derivative P).eval 0 = 1 := by
-    rw [← Polynomial.coeff_zero_eq_eval_zero, Polynomial.coeff_derivative, hP1]; simp
-  have hQ' : (Polynomial.derivative Q).eval 0 = 1 := by
-    rw [← Polynomial.coeff_zero_eq_eval_zero, Polynomial.coeff_derivative, hQ1]; simp
-  set U := Polynomial.C ((s : K) + 1) * T + Polynomial.X * Polynomial.derivative T with hU
-  have hd : Polynomial.derivative P - Polynomial.derivative Q = Polynomial.X ^ s * U := by
-    rw [← Polynomial.derivative_sub, hT, b12lok_low_deriv]
+  have hF' : F.eval 0 = 1 := by rw [← 𝒦                                 , hF]
+  have hT' : T.eval 0 ≠ 0 := by rw [← 𝒦                                 ]; exact hT0
+  have hP' : (𝒞                     P).eval 0 = 1 := by
+    rw [← 𝒦                                 , 𝒳                          , hP1]; simp
+  have hQ' : (𝒞                     Q).eval 0 = 1 := by
+    rw [← 𝒦                                 , 𝒳                          , hQ1]; simp
+  set U := 𝒜            ((s : K) + 1) * T + 𝒢            * 𝒞                     T with hU
+  have hd : 𝒞                     P - 𝒞                     Q = 𝒢            ^ s * U := by
+    rw [← 𝓎                        , hT, b12lok_low_deriv]
   have hsub := dvd_sub hP hQ
-  have hc0 := (Polynomial.X_pow_dvd_iff.1 hsub) (s + 1) (by omega)
-  have hsplit : Polynomial.X * F * (Polynomial.derivative P) ^ 2 - P -
-      (Polynomial.X * F * (Polynomial.derivative Q) ^ 2 - Q) =
-      Polynomial.X ^ (s + 1) *
-        (F * U * (Polynomial.derivative P + Polynomial.derivative Q) - T) := by
-    have e1 : Polynomial.X * F * (Polynomial.derivative P) ^ 2 - P -
-        (Polynomial.X * F * (Polynomial.derivative Q) ^ 2 - Q) =
-        Polynomial.X * F * (Polynomial.derivative P - Polynomial.derivative Q) *
-          (Polynomial.derivative P + Polynomial.derivative Q) - (P - Q) := by ring
+  have hc0 := (𝒪.1                        hsub) (s + 1) (by omega)
+  have hsplit : 𝒢            * F * (𝒞                     P) ^ 2 - P -
+      (𝒢            * F * (𝒞                     Q) ^ 2 - Q) =
+      𝒢            ^ (s + 1) *
+        (F * U * (𝒞                     P + 𝒞                     Q) - T) := by
+    have e1 : 𝒢            * F * (𝒞                     P) ^ 2 - P -
+        (𝒢            * F * (𝒞                     Q) ^ 2 - Q) =
+        𝒢            * F * (𝒞                     P - 𝒞                     Q) *
+          (𝒞                     P + 𝒞                     Q) - (P - Q) := by ring
     rw [e1, hd, hT]; ring
   rw [hsplit, b12lok_low_coeff] at hc0
-  simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_X,
-    Polynomial.eval_C, hF', hU, hP', hQ', zero_mul, add_zero, one_mul] at hc0
+  simp only [𝓖                  , 𝒶                  , 𝓆                  , 𝒹                ,
+    𝒽                , hF', hU, hP', hQ', zero_mul, add_zero, one_mul] at hc0
   have h2 : ((2 * s + 1 : ℕ) : K) * T.eval 0 = 0 := by
     push_cast; linear_combination hc0
   rcases mul_eq_zero.1 h2 with h3 | h3
-  · exact absurd h3 (Nat.cast_ne_zero.2 (Nat.succ_ne_zero (2 * s)))
+  · exact absurd h3 (𝓉.2                (𝓩                (2 * s)))
   · exact hT' h3
 end OMA.B12lok
 end
@@ -748,7 +756,7 @@ theorem b12lok_mu {O K : Type*} [CommRing O] [Field K] [CharZero K] (ι : O →+
         ((2 * (j : K) + 1) * (2 * ((k - 1 - j : ℕ) : K) + 1)) = ι y) ∧
     (∃ y : O, (p : K) ^ 2 * ∑ j ∈ range p, ι (g j) * ι (g (p - 1 - j)) /
         ((2 * (j : K) + 1) * (2 * ((p - 1 - j : ℕ) : K) + 1)) = ι (g m ^ 2 + (p : O) ^ 2 * y)) := by
-  have hpK : (p : K) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
+  have hpK : (p : K) ≠ 0 := 𝓉.mpr                (Fact.out : p.Prime).ne_zero
   have hU : ∀ j, 2 * j + 1 < 2 * p → 2 * j + 1 ≠ p → IsUnit ((2 * j + 1 : ℕ) : O) :=
     fun j h1 h2 => b12lok_oddUnit p hloc hnu _ (by omega) h1 h2
   have hT1 : ∀ (x : O) (j : ℕ), 2 * j + 1 < 2 * p → 2 * j + 1 ≠ p →
@@ -765,14 +773,14 @@ theorem b12lok_mu {O K : Type*} [CommRing O] [Field K] [CharZero K] (ι : O →+
   refine ⟨?_, ?_, ?_⟩
   · intro k hk
     refine b12lok_sumint ι _ _ (fun j hj => ?_)
-    rw [Finset.mem_range] at hj
+    rw [𝒩               ] at hj
     beta_reduce
     rw [← map_mul]
     exact hT2 _ j (k - 1 - j) (by omega) (by omega) (by omega) (by omega)
   · intro k hk
-    rw [Finset.mul_sum]
+    rw [𝓐             ]
     refine b12lok_sumint ι _ _ (fun j hj => ?_)
-    rw [Finset.mem_range] at hj
+    rw [𝒩               ] at hj
     beta_reduce
     rw [← map_mul]
     by_cases h1 : 2 * j + 1 = p
@@ -786,16 +794,16 @@ theorem b12lok_mu {O K : Type*} [CommRing O] [Field K] [CharZero K] (ι : O →+
         exact hT1 _ j (by omega) h1
       · rw [← mul_div_assoc, ← map_natCast ι p, ← map_mul]
         exact hT2 _ j (k - 1 - j) (by omega) h1 (by omega) h2
-  · have hmem : m ∈ range p := by rw [Finset.mem_range]; omega
+  · have hmem : m ∈ range p := by rw [𝒩               ]; omega
     obtain ⟨y, hy⟩ := b12lok_sumint ι ((range p).erase m) (fun j => ι (g j) * ι (g (p - 1 - j)) /
         ((2 * (j : K) + 1) * (2 * ((p - 1 - j : ℕ) : K) + 1))) (fun j hj => by
-      rw [Finset.mem_erase, Finset.mem_range] at hj
+      rw [𝕜               , 𝒩               ] at hj
       beta_reduce
       rw [← map_mul]
       exact hT2 _ j (p - 1 - j) (by omega) (by omega) (by omega) (by omega))
     beta_reduce at hy
     refine ⟨y, ?_⟩
-    rw [← Finset.add_sum_erase _ _ hmem, hy, show p - 1 - m = m by omega, hpm]
+    rw [← 𝕝                    _ _ hmem, hy, show p - 1 - m = m by omega, hpm]
     rw [map_add, map_mul, map_pow, map_pow, map_natCast]
     field_simp
 end OMA.B12lok
@@ -804,16 +812,16 @@ section
 namespace OMA.B12lok
 open Finset
 theorem b12lok_L1K {O K : Type*} [CommRing O] [IsDomain O] [Field K] [CharZero K]
-    (ι : O →+* K) (hinj : Function.Injective ι)
+    (ι : O →+* K) (hinj : 𝓲                  ι)
     (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (m : ℕ) (hm : p = 2 * m + 1)
     (hloc : ∀ x : O, IsUnit x ∨ (p : O) ∣ x) (hnu : ¬ IsUnit (p : O))
     (F : Polynomial O) (hF0 : F.coeff 0 = 1) (G : PowerSeries O)
     (hG0 : PowerSeries.constantCoeff G = 1) (hG : G ^ 2 * (F : PowerSeries O) = 1)
     (la lb : O) (hll : la * lb = p)
     (Θ : Polynomial O) (hΘ0 : Θ.coeff 0 = 0)
-    (hΘi : ∀ i, 0 < i → i < p → (p : O) ∣ Θ.coeff i) (hne : ¬ Polynomial.X ^ (p + 1) ∣ Θ)
-    (hD : Polynomial.X ^ (p + 1) ∣ Polynomial.X * F * (Polynomial.derivative Θ) ^ 2 -
-      Polynomial.C (la ^ 2) * Θ * F.comp Θ) :
+    (hΘi : ∀ i, 0 < i → i < p → (p : O) ∣ Θ.coeff i) (hne : ¬ 𝒢            ^ (p + 1) ∣ Θ)
+    (hD : 𝒢            ^ (p + 1) ∣ 𝒢            * F * (𝒞                     Θ) ^ 2 -
+      𝒜            (la ^ 2) * Θ * F.comp Θ) :
     (p : O) ^ 2 ∣ (PowerSeries.coeff m G) ^ 2 - Θ.coeff p * lb ^ 2 := by
   obtain ⟨g, hg⟩ : ∃ g : ℕ → O, g = fun j => PowerSeries.coeff j G := ⟨_, rfl⟩
   have hg0 : g 0 = 1 := by
@@ -822,20 +830,20 @@ theorem b12lok_L1K {O K : Type*} [CommRing O] [IsDomain O] [Field K] [CharZero K
   have hGt := b12lok_trunc G F 1 p (by rw [map_one]; exact hG)
   obtain ⟨Fk, hFk⟩ : ∃ Fk : Polynomial K, Fk = F.map ι := ⟨_, rfl⟩
   obtain ⟨Gk, hGk⟩ : ∃ Gk : Polynomial K,
-      Gk = ∑ j ∈ range (p + 1), Polynomial.C (ι (g j)) * Polynomial.X ^ j := ⟨_, rfl⟩
-  have hGF : Polynomial.X ^ (p + 1) ∣ Gk ^ 2 * Fk - 1 := by
+      Gk = ∑ j ∈ range (p + 1), 𝒜            (ι (g j)) * 𝒢            ^ j := ⟨_, rfl⟩
+  have hGF : 𝒢            ^ (p + 1) ∣ Gk ^ 2 * Fk - 1 := by
     rw [hGk, hFk, hg]
-    convert Polynomial.map_dvd ι hGt using 1
-    · simp only [Polynomial.map_pow, Polynomial.map_X]
-    · simp only [Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_sum,
-        Polynomial.map_C, Polynomial.map_X, map_one, Polynomial.C_1, Polynomial.map_one]
+    convert 𝓮                  ι hGt using 1
+    · simp only [𝒴                 , 𝓀               ]
+    · simp only [𝓘                 , 𝓈                 , 𝒴                 , 𝓭                 ,
+        𝓍               , 𝓀               , map_one, 𝓋             , 𝔰                 ]
   obtain ⟨Λ, hΛ⟩ : ∃ Λ : Polynomial K, Λ = ∑ j ∈ range (p + 1),
-      Polynomial.C (ι (g j) / (2 * (j : K) + 1)) * Polynomial.X ^ j := ⟨_, rfl⟩
-  obtain ⟨M, hM⟩ : ∃ M : Polynomial K, M = Polynomial.X * Λ ^ 2 := ⟨_, rfl⟩
-  have hL1 : Polynomial.X ^ (p + 1) ∣ Polynomial.X * Fk * (Polynomial.derivative M) ^ 2 - M := by
+      𝒜            (ι (g j) / (2 * (j : K) + 1)) * 𝒢            ^ j := ⟨_, rfl⟩
+  obtain ⟨M, hM⟩ : ∃ M : Polynomial K, M = 𝒢            * Λ ^ 2 := ⟨_, rfl⟩
+  have hL1 : 𝒢            ^ (p + 1) ∣ 𝒢            * Fk * (𝒞                     M) ^ 2 - M := by
     have h1 := b12lok_lem1 p (fun j => ι (g j)) Fk Λ Gk hΛ hGk hGF
     rw [← hM] at h1
-    exact (pow_dvd_pow Polynomial.X (by omega : p + 1 ≤ p + 2)).trans h1
+    exact (pow_dvd_pow 𝒢            (by omega : p + 1 ≤ p + 2)).trans h1
   obtain ⟨μ, hμ⟩ : ∃ μ : ℕ → K, μ = fun k => ∑ j ∈ range k, ι (g j) * ι (g (k - 1 - j)) /
       ((2 * (j : K) + 1) * (2 * ((k - 1 - j : ℕ) : K) + 1)) := ⟨_, rfl⟩
   have hMc : ∀ k, k ≤ p + 1 → M.coeff k = μ k := by
@@ -845,80 +853,80 @@ theorem b12lok_L1K {O K : Type*} [CommRing O] [IsDomain O] [Field K] [CharZero K
   have hμ1 : μ 1 = 1 := by rw [hμ]; simp [hg0]
   have hM0 : M.coeff 0 = 0 := by rw [hMc 0 (by omega), hμ0]
   have hM1 : M.coeff 1 = 1 := by rw [hMc 1 (by omega), hμ1]
-  have hpne : (p : K) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
+  have hpne : (p : K) ≠ 0 := 𝓉.mpr                (Fact.out : p.Prime).ne_zero
   have hlk : ι la * ι lb = (p : K) := by rw [← map_mul, hll, map_natCast]
   have hla0 : ι la ≠ 0 := by
     intro h; rw [h, zero_mul] at hlk; exact hpne hlk.symm
   have hπ20 : ι la ^ 2 ≠ 0 := pow_ne_zero 2 hla0
-  have hF0k : Fk.coeff 0 = 1 := by rw [hFk, Polynomial.coeff_map, hF0, map_one]
+  have hF0k : Fk.coeff 0 = 1 := by rw [hFk, 𝒱                   , hF0, map_one]
   obtain ⟨Θk, hΘk⟩ : ∃ Θk : Polynomial K, Θk = Θ.map ι := ⟨_, rfl⟩
-  have hΘk0 : Θk.coeff 0 = 0 := by rw [hΘk, Polynomial.coeff_map, hΘ0, map_zero]
-  have hnek : ¬ Polynomial.X ^ (p + 1) ∣ Θk := by
+  have hΘk0 : Θk.coeff 0 = 0 := by rw [hΘk, 𝒱                   , hΘ0, map_zero]
+  have hnek : ¬ 𝒢            ^ (p + 1) ∣ Θk := by
     intro h; apply hne
-    rw [Polynomial.X_pow_dvd_iff] at h ⊢
+    rw [𝒪                       ] at h ⊢
     intro d hd
     have h1 := h d hd
-    rw [hΘk, Polynomial.coeff_map] at h1
+    rw [hΘk, 𝒱                   ] at h1
     exact hinj (by rw [h1, map_zero])
   obtain ⟨H, hH⟩ : ∃ H : Polynomial K, H = Fk.comp Θk := ⟨_, rfl⟩
-  have hDk : Polynomial.X ^ (p + 1) ∣ Polynomial.X * Fk * (Polynomial.derivative Θk) ^ 2 -
-      Polynomial.C (ι la ^ 2) * Θk * H := by
+  have hDk : 𝒢            ^ (p + 1) ∣ 𝒢            * Fk * (𝒞                     Θk) ^ 2 -
+      𝒜            (ι la ^ 2) * Θk * H := by
     rw [hH, hFk, hΘk]
-    convert Polynomial.map_dvd ι hD using 1
-    · simp only [Polynomial.map_pow, Polynomial.map_X]
-    · simp only [Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_X,
-        Polynomial.map_C, Polynomial.map_comp, Polynomial.derivative_map, map_pow]
-  have hXΘ : Polynomial.X ∣ Θk := Polynomial.X_dvd_iff.mpr hΘk0
+    convert 𝓮                  ι hD using 1
+    · simp only [𝒴                 , 𝓀               ]
+    · simp only [𝓘                 , 𝓈                 , 𝒴                 , 𝓀               ,
+        𝓍               , 𝔑                  , 𝓙                        , map_pow]
+  have hXΘ : 𝒢            ∣ Θk := 𝒲.mpr                    hΘk0
   have hH0 : H.coeff 0 = 1 := by
-    rw [hH, Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_comp,
-      ← Polynomial.coeff_zero_eq_eval_zero Θk, hΘk0, ← Polynomial.coeff_zero_eq_eval_zero, hF0k]
+    rw [hH, 𝒦                                 , 𝓦                   ,
+      ← 𝒦                                  Θk, hΘk0, ← 𝒦                                 , hF0k]
   have hθ1 : Θk.coeff 1 = ι la ^ 2 :=
     b12lok_low p (ι la ^ 2) hπ20 Fk H Θk hF0k hH0 hΘk0 hnek hDk
-  have hL1c : Polynomial.X ^ (p + 1) ∣
-      Θk * H * ((Polynomial.derivative M).comp Θk) ^ 2 - M.comp Θk := by
+  have hL1c : 𝒢            ^ (p + 1) ∣
+      Θk * H * ((𝒞                     M).comp Θk) ^ 2 - M.comp Θk := by
     have h1 := b12lok_comp_dvd hL1 hXΘ
-    have e : (Polynomial.X * Fk * (Polynomial.derivative M) ^ 2 - M).comp Θk =
-        Θk * H * ((Polynomial.derivative M).comp Θk) ^ 2 - M.comp Θk := by
-      simp only [Polynomial.sub_comp, Polynomial.mul_comp, Polynomial.pow_comp,
-        Polynomial.X_comp]
+    have e : (𝒢            * Fk * (𝒞                     M) ^ 2 - M).comp Θk =
+        Θk * H * ((𝒞                     M).comp Θk) ^ 2 - M.comp Θk := by
+      simp only [𝓪                  , 𝓃                  , 𝓔                  ,
+        𝓚                ]
       rw [hH]
     rwa [e] at h1
-  obtain ⟨Kp, hK⟩ : ∃ Kp : Polynomial K, Kp = Polynomial.C ((ι la ^ 2)⁻¹) * M.comp Θk :=
+  obtain ⟨Kp, hK⟩ : ∃ Kp : Polynomial K, Kp = 𝒜            ((ι la ^ 2)⁻¹) * M.comp Θk :=
     ⟨_, rfl⟩
-  have hcc : Polynomial.C ((ι la ^ 2)⁻¹) * Polynomial.C (ι la ^ 2) = (1 : Polynomial K) := by
-    rw [← Polynomial.C_mul, inv_mul_cancel₀ hπ20, Polynomial.C_1]
-  have hKD : Polynomial.X ^ (p + 1) ∣ Polynomial.X * Fk * (Polynomial.derivative Kp) ^ 2 - Kp := by
+  have hcc : 𝒜            ((ι la ^ 2)⁻¹) * 𝒜            (ι la ^ 2) = (1 : Polynomial K) := by
+    rw [← 𝒻               , inv_mul_cancel₀ hπ20, 𝓋             ]
+  have hKD : 𝒢            ^ (p + 1) ∣ 𝒢            * Fk * (𝒞                     Kp) ^ 2 - Kp := by
     obtain ⟨R1, hR1⟩ := hDk
     obtain ⟨R2, hR2⟩ := hL1c
-    refine ⟨Polynomial.C ((ι la ^ 2)⁻¹) * R2 +
-      Polynomial.C ((ι la ^ 2)⁻¹) ^ 2 * ((Polynomial.derivative M).comp Θk) ^ 2 * R1, ?_⟩
-    rw [hK, Polynomial.derivative_C_mul, Polynomial.derivative_comp]
-    linear_combination Polynomial.C ((ι la ^ 2)⁻¹) ^ 2 *
-        ((Polynomial.derivative M).comp Θk) ^ 2 * hR1 +
-      Polynomial.C ((ι la ^ 2)⁻¹) * hR2 +
-      Polynomial.C ((ι la ^ 2)⁻¹) * Θk * H * ((Polynomial.derivative M).comp Θk) ^ 2 * hcc
+    refine ⟨𝒜            ((ι la ^ 2)⁻¹) * R2 +
+      𝒜            ((ι la ^ 2)⁻¹) ^ 2 * ((𝒞                     M).comp Θk) ^ 2 * R1, ?_⟩
+    rw [hK, 𝓺                          , 𝓿                         ]
+    linear_combination 𝒜            ((ι la ^ 2)⁻¹) ^ 2 *
+        ((𝒞                     M).comp Θk) ^ 2 * hR1 +
+      𝒜            ((ι la ^ 2)⁻¹) * hR2 +
+      𝒜            ((ι la ^ 2)⁻¹) * Θk * H * ((𝒞                     M).comp Θk) ^ 2 * hcc
   have hK0 : Kp.coeff 0 = 0 := by
-    rw [hK, Polynomial.coeff_C_mul, b12lok_compcoeff M Θk hΘk0 0]; simp [hM0]
+    rw [hK, 𝒯                     , b12lok_compcoeff M Θk hΘk0 0]; simp [hM0]
   have hK1 : Kp.coeff 1 = 1 := by
-    rw [hK, Polynomial.coeff_C_mul, b12lok_compcoeff M Θk hΘk0 1, Finset.sum_range_succ,
-      Finset.sum_range_one, hM0, hM1, pow_one, hθ1, zero_mul, zero_add, one_mul]
+    rw [hK, 𝒯                     , b12lok_compcoeff M Θk hΘk0 1, 𝒰                    ,
+      𝕖                   , hM0, hM1, pow_one, hθ1, zero_mul, zero_add, one_mul]
     exact inv_mul_cancel₀ hπ20
   have huniq := b12lok_uniq p Fk Kp M hF0k hK0 hK1 hM0 hM1 hKD hL1
   have hcompp : (M.comp Θk).coeff p = ι la ^ 2 * μ p := by
-    have h2 := (Polynomial.X_pow_dvd_iff.mp huniq) p (by omega)
-    rw [Polynomial.coeff_sub, sub_eq_zero, hK, Polynomial.coeff_C_mul, hMc p (by omega)] at h2
+    have h2 := (𝒪.mp                        huniq) p (by omega)
+    rw [𝒬                   , sub_eq_zero, hK, 𝒯                     , hMc p (by omega)] at h2
     rw [← h2, ← mul_assoc, mul_inv_cancel₀ hπ20, one_mul]
   have hsum : ∑ k ∈ range (p + 1), μ k * ι ((Θ ^ k).coeff p) = ι la ^ 2 * μ p := by
     rw [← hcompp, b12lok_compcoeff M Θk hΘk0 p]
-    refine Finset.sum_congr rfl (fun k hk => ?_)
-    rw [Finset.mem_range] at hk
-    rw [hMc k (by omega), hΘk, ← Polynomial.map_pow, Polynomial.coeff_map]
+    refine 𝓁                rfl (fun k hk => ?_)
+    rw [𝒩               ] at hk
+    rw [hMc k (by omega), hΘk, ← 𝒴                 , 𝒱                   ]
   have e : p + 1 = (p - 1) + 1 + 1 := by omega
-  rw [e, Finset.sum_range_succ', Finset.sum_range_succ'] at hsum
+  rw [e, 𝒷                     , 𝒷                     ] at hsum
   simp only [hμ0, hμ1, zero_mul, add_zero, one_mul, zero_add, pow_one] at hsum
   obtain ⟨Z, hZ⟩ := b12lok_sumint2 ι ((p : O) ^ 2) (range (p - 1))
     (fun i => μ (i + 1 + 1) * ι ((Θ ^ (i + 1 + 1)).coeff p)) (fun i hi => by
-      rw [Finset.mem_range] at hi
+      rw [𝒩               ] at hi
       beta_reduce
       obtain ⟨w, hw⟩ := b12lok_powcoeff p Θ hΘ0 hΘi (i + 1 + 1) (by omega)
       rw [hw]
@@ -969,9 +977,9 @@ theorem b12lok_L1 {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     (hG0 : PowerSeries.constantCoeff G = 1) (hG : G ^ 2 * (F : PowerSeries O) = 1)
     (la lb : O) (hll : la * lb = p)
     (Θ : Polynomial O) (hΘ0 : Θ.coeff 0 = 0)
-    (hΘi : ∀ i, 0 < i → i < p → (p : O) ∣ Θ.coeff i) (hne : ¬ Polynomial.X ^ (p + 1) ∣ Θ)
-    (hD : Polynomial.X ^ (p + 1) ∣ Polynomial.X * F * (Polynomial.derivative Θ) ^ 2 -
-      Polynomial.C (la ^ 2) * Θ * F.comp Θ) :
+    (hΘi : ∀ i, 0 < i → i < p → (p : O) ∣ Θ.coeff i) (hne : ¬ 𝒢            ^ (p + 1) ∣ Θ)
+    (hD : 𝒢            ^ (p + 1) ∣ 𝒢            * F * (𝒞                     Θ) ^ 2 -
+      𝒜            (la ^ 2) * Θ * F.comp Θ) :
     (p : O) ^ 2 ∣ (PowerSeries.coeff m G) ^ 2 - Θ.coeff p * lb ^ 2 :=
   b12lok_L1K (algebraMap O (FractionRing O)) (IsFractionRing.injective O (FractionRing O))
     p hp5 m hm hloc hnu F hF0 G hG0 hG la lb hll Θ hΘ0 hΘi hne hD
@@ -983,17 +991,17 @@ open Finset
 lemma b12lok_mulcoeff {R : Type*} [CommRing R] (P Q : Polynomial R) (i : ℕ) :
     (P * Q).coeff i = P.coeff 0 * Q.coeff i +
       ∑ a ∈ range i, P.coeff (a + 1) * Q.coeff (i - (a + 1)) := by
-  rw [Polynomial.coeff_mul,
+  rw [𝓧                   ,
     Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun a b => P.coeff a * Q.coeff b),
-    Finset.sum_range_succ', Nat.sub_zero, add_comm]
+    𝒷                     , 𝔛           , add_comm]
 theorem b12lok_L1app {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (m : ℕ) (hm : p = 2 * m + 1)
     (hloc : ∀ x : O, IsUnit x ∨ (p : O) ∣ x) (hnu : ¬ IsUnit (p : O))
     (b2 b4 b6 i4 : O) (hi4 : 4 * i4 = 1) (q : Polynomial O)
-    (hq : q = 4 * Polynomial.X ^ 3 + Polynomial.C b2 * Polynomial.X ^ 2 +
-      Polynomial.C (2 * b4) * Polynomial.X + Polynomial.C b6)
-    (F : Polynomial O) (hF : F = 1 + Polynomial.C (i4 * b2) * Polynomial.X +
-      Polynomial.C (2 * i4 * b4) * Polynomial.X ^ 2 + Polynomial.C (i4 * b6) * Polynomial.X ^ 3)
+    (hq : q = 4 * 𝒢            ^ 3 + 𝒜            b2 * 𝒢            ^ 2 +
+      𝒜            (2 * b4) * 𝒢            + 𝒜            b6)
+    (F : Polynomial O) (hF : F = 1 + 𝒜            (i4 * b2) * 𝒢            +
+      𝒜            (2 * i4 * b4) * 𝒢            ^ 2 + 𝒜            (i4 * b6) * 𝒢            ^ 3)
     (G : PowerSeries O) (hG0 : PowerSeries.constantCoeff G = 1)
     (hG : G ^ 2 * (F : PowerSeries O) = 1)
     (la lb : O) (hll : la * lb = p) (hlb : IsUnit lb)
@@ -1001,16 +1009,16 @@ theorem b12lok_L1app {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     (hAi : ∀ i, 0 < i → i < p → (p : O) ∣ A.coeff i)
     (hBdeg : B.natDegree ≤ p - 1) (hB0 : IsUnit (B.coeff 0))
     (hBi : ∀ i, 0 < i → (p : O) ∣ B.coeff i)
-    (hDGL : (Polynomial.derivative A * B - A * Polynomial.derivative B) ^ 2 * q =
-      Polynomial.C (la ^ 2) * (4 * A ^ 3 * B + Polynomial.C b2 * A ^ 2 * B ^ 2 +
-        Polynomial.C (2 * b4) * A * B ^ 3 + Polynomial.C b6 * B ^ 4)) :
+    (hDGL : (𝒞                     A * B - A * 𝒞                     B) ^ 2 * q =
+      𝒜            (la ^ 2) * (4 * A ^ 3 * B + 𝒜            b2 * A ^ 2 * B ^ 2 +
+        𝒜            (2 * b4) * A * B ^ 3 + 𝒜            b6 * B ^ 4)) :
     (p : O) ^ 2 ∣ (PowerSeries.coeff m G) ^ 2 * A.coeff p - B.coeff 0 * lb ^ 2 := by
-  have h4 : (Polynomial.C (4 : O)) = 4 := map_ofNat Polynomial.C 4
-  have hBp : B.coeff p = 0 := Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
+  have h4 : (𝒜            (4 : O)) = 4 := map_ofNat 𝒜            4
+  have hBp : B.coeff p = 0 := 𝓊                                        (by omega)
   obtain ⟨At, hAt⟩ : ∃ At : Polynomial O, At = ∑ j ∈ range (p + 1),
-      Polynomial.C (A.coeff (p - j)) * Polynomial.X ^ j := ⟨_, rfl⟩
+      𝒜            (A.coeff (p - j)) * 𝒢            ^ j := ⟨_, rfl⟩
   obtain ⟨Bt, hBt⟩ : ∃ Bt : Polynomial O, Bt = ∑ j ∈ range (p + 1),
-      Polynomial.C (B.coeff (p - j)) * Polynomial.X ^ j := ⟨_, rfl⟩
+      𝒜            (B.coeff (p - j)) * 𝒢            ^ j := ⟨_, rfl⟩
   have hAtc : ∀ j, j ≤ p → At.coeff j = A.coeff (p - j) := by
     intro j hj; rw [hAt, b12lok_sumX_coeff, if_pos (by omega)]
   have hBtc : ∀ j, j ≤ p → Bt.coeff j = B.coeff (p - j) := by
@@ -1018,32 +1026,32 @@ theorem b12lok_L1app {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
   have hrefl := b12lok_refl p (la ^ 2) b6 (2 * b4) b2 4 b6 (2 * b4) b2 4 0 A B hAdeg
     (hBdeg.trans (Nat.sub_le p 1)) (by
       rw [hq] at hDGL
-      rw [h4, Polynomial.C_0]
+      rw [h4, 𝓥             ]
       linear_combination hDGL) At Bt hAt hBt
   obtain ⟨u, hu⟩ : ∃ u : O, u * A.coeff p = 1 := by
     obtain ⟨v, hv⟩ := hAp; exact ⟨↑v⁻¹, by rw [← hv, Units.inv_mul]⟩
-  have hAt0 : At.coeff 0 = A.coeff p := by rw [hAtc 0 (by omega), Nat.sub_zero]
+  have hAt0 : At.coeff 0 = A.coeff p := by rw [hAtc 0 (by omega), 𝔛           ]
   obtain ⟨V, hV⟩ := b12lok_inv At u (by rw [hAt0]; exact hu) p
   obtain ⟨Θ, hΘ⟩ : ∃ Θ : Polynomial O, Θ = Bt * V := ⟨_, rfl⟩
-  have hdiv : Polynomial.X ^ (p + 1) ∣ At * Θ - Bt := by
+  have hdiv : 𝒢            ^ (p + 1) ∣ At * Θ - Bt := by
     rw [hΘ, show At * (Bt * V) - Bt = Bt * (At * V - 1) by ring]
     exact Dvd.dvd.mul_left hV Bt
   have hcoef : ∀ i, i ≤ p → (At * Θ).coeff i = Bt.coeff i := by
     intro i hi
-    have h1 := (Polynomial.X_pow_dvd_iff.mp hdiv) i (by omega)
-    rwa [Polynomial.coeff_sub, sub_eq_zero] at h1
+    have h1 := (𝒪.mp                        hdiv) i (by omega)
+    rwa [𝒬                   , sub_eq_zero] at h1
   have hApu : A.coeff p ≠ 0 := hAp.ne_zero
   have hΘ0 : Θ.coeff 0 = 0 := by
     have h := hcoef 0 (by omega)
-    rw [Polynomial.mul_coeff_zero, hAt0, hBtc 0 (by omega), Nat.sub_zero, hBp] at h
+    rw [𝓂                        , hAt0, hBtc 0 (by omega), 𝔛           , hBp] at h
     exact (mul_eq_zero.mp h).resolve_left hApu
   have hΘi : ∀ i, 0 < i → i < p → (p : O) ∣ Θ.coeff i := by
     intro i hi1 hi2
     have h := hcoef i (by omega)
     rw [b12lok_mulcoeff, hAt0, hBtc i (by omega)] at h
     have hs : (p : O) ∣ ∑ a ∈ range i, At.coeff (a + 1) * Θ.coeff (i - (a + 1)) := by
-      refine Finset.dvd_sum (fun a ha => ?_)
-      rw [Finset.mem_range] at ha
+      refine 𝓑              (fun a ha => ?_)
+      rw [𝒩               ] at ha
       rw [hAtc (a + 1) (by omega)]
       exact Dvd.dvd.mul_right (hAi _ (by omega) (by omega)) _
     have h2 : (p : O) ∣ A.coeff p * Θ.coeff i := by
@@ -1054,48 +1062,48 @@ theorem b12lok_L1app {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     rw [e2]; exact Dvd.dvd.mul_left h2 u
   have hΘp : (p : O) ^ 2 ∣ A.coeff p * Θ.coeff p - B.coeff 0 := by
     have h := hcoef p le_rfl
-    rw [b12lok_mulcoeff, hAt0, hBtc p le_rfl, Nat.sub_self] at h
+    rw [b12lok_mulcoeff, hAt0, hBtc p le_rfl, 𝔪           ] at h
     have hs : (p : O) ^ 2 ∣ ∑ a ∈ range p, At.coeff (a + 1) * Θ.coeff (p - (a + 1)) := by
-      refine Finset.dvd_sum (fun a ha => ?_)
-      rw [Finset.mem_range] at ha
+      refine 𝓑              (fun a ha => ?_)
+      rw [𝒩               ] at ha
       rcases lt_or_eq_of_le (show a + 1 ≤ p by omega) with h1 | h1
       · rw [pow_two]
         refine mul_dvd_mul ?_ (hΘi _ (by omega) (by omega))
         rw [hAtc (a + 1) (by omega)]; exact hAi _ (by omega) (by omega)
-      · rw [h1, Nat.sub_self, hΘ0, mul_zero]; exact dvd_zero _
+      · rw [h1, 𝔪           , hΘ0, mul_zero]; exact dvd_zero _
     have e : A.coeff p * Θ.coeff p - B.coeff 0 =
         -(∑ a ∈ range p, At.coeff (a + 1) * Θ.coeff (p - (a + 1))) := by rw [← h]; ring
     rw [e]; exact (dvd_neg).mpr hs
-  have hne : ¬ Polynomial.X ^ (p + 1) ∣ Θ := by
+  have hne : ¬ 𝒢            ^ (p + 1) ∣ Θ := by
     intro hX
-    have h0 := (Polynomial.X_pow_dvd_iff.mp hX) p (by omega)
+    have h0 := (𝒪.mp                        hX) p (by omega)
     rw [h0, mul_zero, zero_sub] at hΘp
     apply hnu
     have h1 : (p : O) ∣ B.coeff 0 :=
       (dvd_neg).mp ((dvd_pow_self (p : O) two_ne_zero).trans hΘp)
     exact isUnit_of_dvd_unit h1 hB0
   have hq1 := b12lok_quot p 1 le_rfl (la ^ 2) 0 4 b2 (2 * b4) b6
-    (Polynomial.X * (Polynomial.C 4 + Polynomial.C b2 * Polynomial.X +
-      Polynomial.C (2 * b4) * Polynomial.X ^ 2 + Polynomial.C b6 * Polynomial.X ^ 3))
+    (𝒢            * (𝒜            4 + 𝒜            b2 * 𝒢            +
+      𝒜            (2 * b4) * 𝒢            ^ 2 + 𝒜            b6 * 𝒢            ^ 3))
     Bt At Θ (by rw [hAt0]; exact hApu) hdiv (by rw [pow_one]; exact dvd_mul_right _ _)
     (by linear_combination hrefl)
-  have hD : Polynomial.X ^ (p + 1) ∣ Polynomial.X * F * (Polynomial.derivative Θ) ^ 2 -
-      Polynomial.C (la ^ 2) * Θ * F.comp Θ := by
-    have hC4 : Polynomial.C i4 * Polynomial.C 4 = (1 : Polynomial O) := by
-      rw [← Polynomial.C_mul, mul_comm, hi4, Polynomial.C_1]
-    have e : Polynomial.X * F * (Polynomial.derivative Θ) ^ 2 -
-        Polynomial.C (la ^ 2) * Θ * F.comp Θ = Polynomial.C i4 *
-        (Polynomial.X * (Polynomial.C 4 + Polynomial.C b2 * Polynomial.X +
-          Polynomial.C (2 * b4) * Polynomial.X ^ 2 + Polynomial.C b6 * Polynomial.X ^ 3) *
-          (Polynomial.derivative Θ) ^ 2 -
-        Polynomial.C (la ^ 2) * (Polynomial.C 0 + Polynomial.C 4 * Θ + Polynomial.C b2 * Θ ^ 2 +
-          Polynomial.C (2 * b4) * Θ ^ 3 + Polynomial.C b6 * Θ ^ 4)) := by
+  have hD : 𝒢            ^ (p + 1) ∣ 𝒢            * F * (𝒞                     Θ) ^ 2 -
+      𝒜            (la ^ 2) * Θ * F.comp Θ := by
+    have hC4 : 𝒜            i4 * 𝒜            4 = (1 : Polynomial O) := by
+      rw [← 𝒻               , mul_comm, hi4, 𝓋             ]
+    have e : 𝒢            * F * (𝒞                     Θ) ^ 2 -
+        𝒜            (la ^ 2) * Θ * F.comp Θ = 𝒜            i4 *
+        (𝒢            * (𝒜            4 + 𝒜            b2 * 𝒢            +
+          𝒜            (2 * b4) * 𝒢            ^ 2 + 𝒜            b6 * 𝒢            ^ 3) *
+          (𝒞                     Θ) ^ 2 -
+        𝒜            (la ^ 2) * (𝒜            0 + 𝒜            4 * Θ + 𝒜            b2 * Θ ^ 2 +
+          𝒜            (2 * b4) * Θ ^ 3 + 𝒜            b6 * Θ ^ 4)) := by
       rw [hF]
-      simp only [Polynomial.add_comp, Polynomial.mul_comp, Polynomial.C_comp, Polynomial.X_comp,
-        Polynomial.one_comp, Polynomial.pow_comp]
-      simp only [Polynomial.C_mul, Polynomial.C_0]
-      linear_combination (-(Polynomial.X * (Polynomial.derivative Θ) ^ 2 -
-        Polynomial.C (la ^ 2) * Θ)) * hC4
+      simp only [𝓫                  , 𝓃                  , 𝓛                , 𝓚                ,
+        𝔐                  , 𝓔                  ]
+      simp only [𝒻               , 𝓥             ]
+      linear_combination (-(𝒢            * (𝒞                     Θ) ^ 2 -
+        𝒜            (la ^ 2) * Θ)) * hC4
     rw [e]; exact Dvd.dvd.mul_left hq1 _
   have hF0 : F.coeff 0 = 1 := by rw [hF]; simp
   have hL := b12lok_L1 p hp5 m hm hloc hnu F hF0 G hG0 hG la lb hll Θ hΘ0 hΘi hne hD
@@ -1111,44 +1119,44 @@ namespace OMA.B12lok
 open Finset
 lemma b12lok_sqrtinv {O : Type*} [CommRing O] (Q : Polynomial O) (hQ0 : Q.coeff 0 = 1)
     (v : O) (hv : 2 * v = 1) (N : ℕ) :
-    ∃ Φ : Polynomial O, Φ.coeff 0 = 1 ∧ Polynomial.X ^ (N + 1) ∣ Φ ^ 2 * Q - 1 := by
+    ∃ Φ : Polynomial O, Φ.coeff 0 = 1 ∧ 𝒢            ^ (N + 1) ∣ Φ ^ 2 * Q - 1 := by
   induction N with
   | zero =>
-    refine ⟨1, Polynomial.coeff_one_zero, ?_⟩
-    rw [zero_add, pow_one, one_pow, one_mul, Polynomial.X_dvd_iff, Polynomial.coeff_sub, hQ0,
-      Polynomial.coeff_one_zero, sub_self]
+    refine ⟨1, 𝔄                        , ?_⟩
+    rw [zero_add, pow_one, one_pow, one_mul, 𝒲                   , 𝒬                   , hQ0,
+      𝔄                        , sub_self]
   | succ N ih =>
     obtain ⟨Φ, h0, T, hT⟩ := ih
     obtain ⟨c, hc⟩ : ∃ c : O, c = v * T.coeff 0 := ⟨_, rfl⟩
-    refine ⟨Φ - Polynomial.C c * Polynomial.X ^ (N + 1), ?_, ?_⟩
-    · rw [Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, if_neg (by omega),
+    refine ⟨Φ - 𝒜            c * 𝒢            ^ (N + 1), ?_, ?_⟩
+    · rw [𝒬                   , 𝒯                     , 𝕄                     , if_neg (by omega),
         mul_zero, sub_zero, h0]
-    · have hc2 : Polynomial.C (2 * c) = 2 * Polynomial.C c := by
-        rw [Polynomial.C_mul, map_ofNat Polynomial.C 2]
-      have e : (Φ - Polynomial.C c * Polynomial.X ^ (N + 1)) ^ 2 * Q - 1 =
-          Polynomial.X ^ (N + 1) * (T - Polynomial.C (2 * c) * (Φ * Q) +
-            Polynomial.C c ^ 2 * Polynomial.X ^ (N + 1) * Q) := by
-        linear_combination hT + Polynomial.X ^ (N + 1) * Φ * Q * hc2
-      have hW : Polynomial.X ∣ T - Polynomial.C (2 * c) * (Φ * Q) +
-          Polynomial.C c ^ 2 * Polynomial.X ^ (N + 1) * Q := by
-        rw [Polynomial.X_dvd_iff]
+    · have hc2 : 𝒜            (2 * c) = 2 * 𝒜            c := by
+        rw [𝒻               , map_ofNat 𝒜            2]
+      have e : (Φ - 𝒜            c * 𝒢            ^ (N + 1)) ^ 2 * Q - 1 =
+          𝒢            ^ (N + 1) * (T - 𝒜            (2 * c) * (Φ * Q) +
+            𝒜            c ^ 2 * 𝒢            ^ (N + 1) * Q) := by
+        linear_combination hT + 𝒢            ^ (N + 1) * Φ * Q * hc2
+      have hW : 𝒢            ∣ T - 𝒜            (2 * c) * (Φ * Q) +
+          𝒜            c ^ 2 * 𝒢            ^ (N + 1) * Q := by
+        rw [𝒲                   ]
         subst hc
-        simp [Polynomial.mul_coeff_zero, h0, hQ0]
+        simp [𝓂                        , h0, hQ0]
         linear_combination (-(T.coeff 0)) * hv
       rw [e, pow_succ]
       exact mul_dvd_mul_left _ hW
 lemma b12lok_antider {K : Type*} [Field K] [CharZero K] (N : ℕ) (d : ℕ → K) (P : Polynomial K)
     (hP : ∀ j, j < N + 1 → P.coeff j = d j) :
-    Polynomial.X ^ (N + 1) ∣ Polynomial.derivative (Polynomial.X * ∑ j ∈ range (N + 1),
-      Polynomial.C (d j / ((j : K) + 1)) * Polynomial.X ^ j) - P := by
-  rw [Polynomial.X_pow_dvd_iff]
+    𝒢            ^ (N + 1) ∣ 𝒞                     (𝒢            * ∑ j ∈ range (N + 1),
+      𝒜            (d j / ((j : K) + 1)) * 𝒢            ^ j) - P := by
+  rw [𝒪                       ]
   intro k hk
-  rw [Polynomial.coeff_sub, Polynomial.coeff_derivative, Polynomial.coeff_X_mul,
+  rw [𝒬                   , 𝒳                          , 𝒿                     ,
     b12lok_sumX_coeff, if_pos hk, hP k hk]
-  have h1 : ((k : K) + 1) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero k
+  have h1 : ((k : K) + 1) ≠ 0 := by exact_mod_cast 𝓩                k
   rw [div_mul_cancel₀ _ h1, sub_self]
 theorem b12lok_L2K {O K : Type*} [CommRing O] [IsDomain O] [CharZero O] [Field K] [CharZero K]
-    (ι : O →+* K) (hinj : Function.Injective ι)
+    (ι : O →+* K) (hinj : 𝓲                  ι)
     (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p)
     (hloc : ∀ x : O, IsUnit x ∨ (p : O) ∣ x) (hnu : ¬ IsUnit (p : O))
     (q : Polynomial O) (q0 : O) (hq0 : q.coeff 0 = q0) (hq0u : IsUnit q0)
@@ -1157,86 +1165,86 @@ theorem b12lok_L2K {O K : Type*} [CommRing O] [IsDomain O] [CharZero O] [Field K
     (la lb : O) (hll : la * lb = p)
     (r0 : O) (hr0 : IsUnit (q.eval r0))
     (R : Polynomial O) (hR0 : R.coeff 0 = r0) (hRi : ∀ i, 0 < i → i < p → (p : O) ∣ R.coeff i)
-    (hD : Polynomial.X ^ p ∣ (Polynomial.derivative R) ^ 2 * q -
-      Polynomial.C (la ^ 2) * q.comp R) :
+    (hD : 𝒢            ^ p ∣ (𝒞                     R) ^ 2 * q -
+      𝒜            (la ^ 2) * q.comp R) :
     (p : O) ^ 2 ∣ (PowerSeries.coeff (p - 1) H) ^ 2 * q.eval r0 -
       q0 * (R.coeff p) ^ 2 * lb ^ 2 := by
   obtain ⟨N, hN⟩ : ∃ N, p = N + 1 := ⟨p - 1, by omega⟩
   have hpN : p - 1 = N := by omega
   rw [hpN]
-  have hpK : (p : K) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
-  have hpO : (p : O) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
+  have hpK : (p : K) ≠ 0 := 𝓉.mpr                (Fact.out : p.Prime).ne_zero
+  have hpO : (p : O) ≠ 0 := 𝓉.mpr                (Fact.out : p.Prime).ne_zero
   obtain ⟨cc, hcc⟩ : ∃ cc : ℕ → O, cc = fun j => PowerSeries.coeff j H := ⟨_, rfl⟩
   have hcc0 : cc 0 = 1 := by
     rw [hcc]; show PowerSeries.coeff 0 H = 1
     rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, hH0]
   obtain ⟨Ht, hHt⟩ : ∃ Ht : Polynomial O,
-      Ht = ∑ j ∈ range (N + 1), Polynomial.C (cc j) * Polynomial.X ^ j := ⟨_, rfl⟩
-  have hHq : Polynomial.X ^ p ∣ Ht ^ 2 * q - Polynomial.C q0 := by
+      Ht = ∑ j ∈ range (N + 1), 𝒜            (cc j) * 𝒢            ^ j := ⟨_, rfl⟩
+  have hHq : 𝒢            ^ p ∣ Ht ^ 2 * q - 𝒜            q0 := by
     rw [hN, hHt, hcc]; exact b12lok_trunc H q q0 N hH
   have hHt0 : Ht.coeff 0 = 1 := by rw [hHt, b12lok_sumX_coeff, if_pos (by omega), hcc0]
   obtain ⟨w, hw⟩ : ∃ w : O, q.eval r0 * w = 1 := by
     obtain ⟨v, hv⟩ := hr0; exact ⟨↑v⁻¹, by rw [← hv, Units.mul_inv]⟩
   obtain ⟨v2, hv2⟩ : ∃ v : O, 2 * v = 1 := by
     have h2 := b12lok_natUnit p hloc hnu 2 (by
-      intro h; have := Nat.le_of_dvd (by norm_num) h; omega)
+      intro h; have := 𝓣             (by norm_num) h; omega)
     obtain ⟨v, hv⟩ := h2
     exact ⟨↑v⁻¹, by rw [show (2 : O) = ((2 : ℕ) : O) by norm_num, ← hv, Units.mul_inv]⟩
   obtain ⟨Qs, hQs⟩ : ∃ Qs : Polynomial O,
-      Qs = Polynomial.C w * q.comp (Polynomial.X + Polynomial.C r0) := ⟨_, rfl⟩
+      Qs = 𝒜            w * q.comp (𝒢            + 𝒜            r0) := ⟨_, rfl⟩
   have hQs0 : Qs.coeff 0 = 1 := by
-    rw [hQs, Polynomial.coeff_C_mul, Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_comp]
-    simp only [Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C, zero_add]
+    rw [hQs, 𝒯                     , 𝒦                                 , 𝓦                   ]
+    simp only [𝓆                  , 𝒹                , 𝒽                , zero_add]
     rw [mul_comm, hw]
   obtain ⟨Φ, hΦ0, hΦ⟩ := b12lok_sqrtinv Qs hQs0 v2 hv2 N
   rw [← hN] at hΦ
-  obtain ⟨S, hS⟩ : ∃ S : Polynomial O, S = R - Polynomial.C r0 := ⟨_, rfl⟩
+  obtain ⟨S, hS⟩ : ∃ S : Polynomial O, S = R - 𝒜            r0 := ⟨_, rfl⟩
   have hS0 : S.coeff 0 = 0 := by
-    rw [hS, Polynomial.coeff_sub, Polynomial.coeff_C_zero, hR0, sub_self]
-  have hXS : Polynomial.X ∣ S := Polynomial.X_dvd_iff.mpr hS0
+    rw [hS, 𝒬                   , 𝓜                      , hR0, sub_self]
+  have hXS : 𝒢            ∣ S := 𝒲.mpr                    hS0
   have hSi : ∀ i, 0 < i → S.coeff i = R.coeff i := by
-    intro i hi; rw [hS, Polynomial.coeff_sub, Polynomial.coeff_C, if_neg (by omega), sub_zero]
+    intro i hi; rw [hS, 𝒬                   , 𝕊                 , if_neg (by omega), sub_zero]
   have hSi' : ∀ i, 0 < i → i < p → (p : O) ∣ S.coeff i := by
     intro i h1 h2; rw [hSi i h1]; exact hRi i h1 h2
-  have hΦS : Polynomial.X ^ p ∣ (Φ.comp S) ^ 2 * (Polynomial.C w * q.comp R) - 1 := by
+  have hΦS : 𝒢            ^ p ∣ (Φ.comp S) ^ 2 * (𝒜            w * q.comp R) - 1 := by
     have h1 := b12lok_comp_dvd hΦ hXS
-    have e : (Φ ^ 2 * Qs - 1).comp S = (Φ.comp S) ^ 2 * (Polynomial.C w * q.comp R) - 1 := by
-      rw [hQs, Polynomial.sub_comp, Polynomial.mul_comp, Polynomial.pow_comp, Polynomial.mul_comp,
-        Polynomial.C_comp, Polynomial.comp_assoc, Polynomial.one_comp, Polynomial.add_comp,
-        Polynomial.X_comp, Polynomial.C_comp, hS, sub_add_cancel]
+    have e : (Φ ^ 2 * Qs - 1).comp S = (Φ.comp S) ^ 2 * (𝒜            w * q.comp R) - 1 := by
+      rw [hQs, 𝓪                  , 𝓃                  , 𝓔                  , 𝓃                  ,
+        𝓛                , 𝕂                    , 𝔐                  , 𝓫                  ,
+        𝓚                , 𝓛                , hS, sub_add_cancel]
     rwa [e] at h1
-  obtain ⟨f, hf⟩ : ∃ f : Polynomial O, f = Polynomial.derivative R * Φ.comp S := ⟨_, rfl⟩
-  have hwC : Polynomial.C (q.eval r0) * Polynomial.C w = (1 : Polynomial O) := by
-    rw [← Polynomial.C_mul, hw, Polynomial.C_1]
+  obtain ⟨f, hf⟩ : ∃ f : Polynomial O, f = 𝒞                     R * Φ.comp S := ⟨_, rfl⟩
+  have hwC : 𝒜            (q.eval r0) * 𝒜            w = (1 : Polynomial O) := by
+    rw [← 𝒻               , hw, 𝓋             ]
   have hq0ne : q.coeff 0 ≠ 0 := by rw [hq0]; exact hq0u.ne_zero
-  have hf2 : Polynomial.X ^ p ∣ f ^ 2 * Polynomial.C q0 -
-      Polynomial.C (la ^ 2 * q.eval r0) * Ht ^ 2 := by
-    have hall : Polynomial.X ^ p ∣ q * (f ^ 2 * Polynomial.C q0 -
-        Polynomial.C (la ^ 2 * q.eval r0) * Ht ^ 2) := by
-      have e : q * (f ^ 2 * Polynomial.C q0 - Polynomial.C (la ^ 2 * q.eval r0) * Ht ^ 2) =
-          Polynomial.C q0 * (Φ.comp S) ^ 2 * ((Polynomial.derivative R) ^ 2 * q -
-            Polynomial.C (la ^ 2) * q.comp R) +
-          Polynomial.C (la ^ 2 * q0 * q.eval r0) *
-            ((Φ.comp S) ^ 2 * (Polynomial.C w * q.comp R) - 1) -
-          Polynomial.C (la ^ 2 * q.eval r0) * (Ht ^ 2 * q - Polynomial.C q0) := by
+  have hf2 : 𝒢            ^ p ∣ f ^ 2 * 𝒜            q0 -
+      𝒜            (la ^ 2 * q.eval r0) * Ht ^ 2 := by
+    have hall : 𝒢            ^ p ∣ q * (f ^ 2 * 𝒜            q0 -
+        𝒜            (la ^ 2 * q.eval r0) * Ht ^ 2) := by
+      have e : q * (f ^ 2 * 𝒜            q0 - 𝒜            (la ^ 2 * q.eval r0) * Ht ^ 2) =
+          𝒜            q0 * (Φ.comp S) ^ 2 * ((𝒞                     R) ^ 2 * q -
+            𝒜            (la ^ 2) * q.comp R) +
+          𝒜            (la ^ 2 * q0 * q.eval r0) *
+            ((Φ.comp S) ^ 2 * (𝒜            w * q.comp R) - 1) -
+          𝒜            (la ^ 2 * q.eval r0) * (Ht ^ 2 * q - 𝒜            q0) := by
         rw [hf]
-        simp only [Polynomial.C_mul]
-        linear_combination (-(Polynomial.C q0 * Polynomial.C (la ^ 2) * (Φ.comp S) ^ 2 *
+        simp only [𝒻               ]
+        linear_combination (-(𝒜            q0 * 𝒜            (la ^ 2) * (Φ.comp S) ^ 2 *
           q.comp R)) * hwC
       rw [e]
       exact dvd_sub (dvd_add (Dvd.dvd.mul_left hD _) (Dvd.dvd.mul_left hΦS _))
         (Dvd.dvd.mul_left hHq _)
-    refine Polynomial.prime_X.pow_dvd_of_dvd_mul_left p ?_ hall
-    intro hX; exact hq0ne (Polynomial.X_dvd_iff.mp hX)
+    refine 𝓗.pow_dvd_of_dvd_mul_left                  p ?_ hall
+    intro hX; exact hq0ne (𝒲.mp                    hX)
   obtain ⟨a, ha⟩ : ∃ a : O, a = R.coeff 1 := ⟨_, rfl⟩
   have hf0 : f.coeff 0 = a := by
-    rw [hf, Polynomial.mul_coeff_zero, Polynomial.coeff_zero_eq_eval_zero (Φ.comp S),
-      Polynomial.eval_comp, ← Polynomial.coeff_zero_eq_eval_zero S, hS0,
-      ← Polynomial.coeff_zero_eq_eval_zero, hΦ0, Polynomial.coeff_derivative, ha]
+    rw [hf, 𝓂                        , 𝒦                                  (Φ.comp S),
+      𝓦                   , ← 𝒦                                  S, hS0,
+      ← 𝒦                                 , hΦ0, 𝒳                          , ha]
     simp
   have hc2 : a ^ 2 * q0 = la ^ 2 * q.eval r0 := by
-    have h1 := (Polynomial.X_pow_dvd_iff.mp hf2) 0 (by omega)
-    simp only [Polynomial.coeff_sub, Polynomial.mul_coeff_zero, Polynomial.coeff_C_zero, sq,
+    have h1 := (𝒪.mp                        hf2) 0 (by omega)
+    simp only [𝒬                   , 𝓂                        , 𝓜                      , sq,
       hf0, hHt0] at h1
     linear_combination h1
   have hla0 : la ≠ 0 := by intro h; rw [h, zero_mul] at hll; exact hpO hll.symm
@@ -1247,93 +1255,93 @@ theorem b12lok_L2K {O K : Type*} [CommRing O] [IsDomain O] [CharZero O] [Field K
     rcases mul_eq_zero.mp h1 with h2 | h2
     · exact hla0 (pow_eq_zero_iff (by norm_num) |>.mp h2)
     · exact hr0.ne_zero h2
-  have hfa : Polynomial.X ^ p ∣ f - Polynomial.C a * Ht := by
-    have h1 : Polynomial.X ^ p ∣ (f - Polynomial.C a * Ht) * (f + Polynomial.C a * Ht) := by
+  have hfa : 𝒢            ^ p ∣ f - 𝒜            a * Ht := by
+    have h1 : 𝒢            ^ p ∣ (f - 𝒜            a * Ht) * (f + 𝒜            a * Ht) := by
       obtain ⟨z, hz⟩ := hq0u
-      have hzz : Polynomial.C (↑z⁻¹ : O) * Polynomial.C q0 = (1 : Polynomial O) := by
-        rw [← Polynomial.C_mul, ← hz, Units.inv_mul, Polynomial.C_1]
-      have e : (f - Polynomial.C a * Ht) * (f + Polynomial.C a * Ht) =
-          Polynomial.C (↑z⁻¹ : O) * (f ^ 2 * Polynomial.C q0 -
-            Polynomial.C (la ^ 2 * q.eval r0) * Ht ^ 2) := by
+      have hzz : 𝒜            (↑z⁻¹ : O) * 𝒜            q0 = (1 : Polynomial O) := by
+        rw [← 𝒻               , ← hz, Units.inv_mul, 𝓋             ]
+      have e : (f - 𝒜            a * Ht) * (f + 𝒜            a * Ht) =
+          𝒜            (↑z⁻¹ : O) * (f ^ 2 * 𝒜            q0 -
+            𝒜            (la ^ 2 * q.eval r0) * Ht ^ 2) := by
         rw [← hc2]
-        simp only [Polynomial.C_mul, Polynomial.C_pow]
-        linear_combination (-(f ^ 2 - Polynomial.C a ^ 2 * Ht ^ 2)) * hzz
+        simp only [𝒻               , 𝕏               ]
+        linear_combination (-(f ^ 2 - 𝒜            a ^ 2 * Ht ^ 2)) * hzz
       rw [e]; exact Dvd.dvd.mul_left hf2 _
-    refine Polynomial.prime_X.pow_dvd_of_dvd_mul_right p ?_ h1
+    refine 𝓗.pow_dvd_of_dvd_mul_right                  p ?_ h1
     intro hX
-    have h2 := Polynomial.X_dvd_iff.mp hX
-    rw [Polynomial.coeff_add, Polynomial.coeff_C_mul, hf0, hHt0, mul_one] at h2
+    have h2 := 𝒲.mp                    hX
+    rw [𝔎                   , 𝒯                     , hf0, hHt0, mul_one] at h2
     have h3 : (2 : O) * a = 0 := by linear_combination h2
     rcases mul_eq_zero.mp h3 with h4 | h4
     · exact two_ne_zero h4
     · exact ha0 h4
-  obtain ⟨l2, hl2⟩ : ∃ l2 : Polynomial K, l2 = Polynomial.X * ∑ j ∈ range (N + 1),
-      Polynomial.C (ι (Φ.coeff j) / ((j : K) + 1)) * Polynomial.X ^ j := ⟨_, rfl⟩
-  obtain ⟨l1, hl1⟩ : ∃ l1 : Polynomial K, l1 = Polynomial.X * ∑ j ∈ range (N + 1),
-      Polynomial.C (ι (cc j) / ((j : K) + 1)) * Polynomial.X ^ j := ⟨_, rfl⟩
-  have hA2 : Polynomial.X ^ p ∣ Polynomial.derivative l2 - Φ.map ι := by
+  obtain ⟨l2, hl2⟩ : ∃ l2 : Polynomial K, l2 = 𝒢            * ∑ j ∈ range (N + 1),
+      𝒜            (ι (Φ.coeff j) / ((j : K) + 1)) * 𝒢            ^ j := ⟨_, rfl⟩
+  obtain ⟨l1, hl1⟩ : ∃ l1 : Polynomial K, l1 = 𝒢            * ∑ j ∈ range (N + 1),
+      𝒜            (ι (cc j) / ((j : K) + 1)) * 𝒢            ^ j := ⟨_, rfl⟩
+  have hA2 : 𝒢            ^ p ∣ 𝒞                     l2 - Φ.map ι := by
     rw [hl2, hN]
     exact b12lok_antider N (fun j => ι (Φ.coeff j)) (Φ.map ι)
-      (fun j _ => Polynomial.coeff_map _ _)
-  have hA1 : Polynomial.X ^ p ∣ Polynomial.derivative l1 - Ht.map ι := by
+      (fun j _ => 𝒱                    _ _)
+  have hA1 : 𝒢            ^ p ∣ 𝒞                     l1 - Ht.map ι := by
     rw [hl1, hN]
     exact b12lok_antider N (fun j => ι (cc j)) (Ht.map ι)
-      (fun j hj => by rw [Polynomial.coeff_map, hHt, b12lok_sumX_coeff, if_pos hj])
+      (fun j hj => by rw [𝒱                   , hHt, b12lok_sumX_coeff, if_pos hj])
   obtain ⟨Sk, hSk⟩ : ∃ Sk : Polynomial K, Sk = S.map ι := ⟨_, rfl⟩
-  have hSk0 : Sk.coeff 0 = 0 := by rw [hSk, Polynomial.coeff_map, hS0, map_zero]
-  have hXSk : Polynomial.X ∣ Sk := Polynomial.X_dvd_iff.mpr hSk0
-  have hdSk : Polynomial.derivative Sk = (Polynomial.derivative R).map ι := by
-    rw [hSk, hS, Polynomial.derivative_map, Polynomial.derivative_sub, Polynomial.derivative_C,
+  have hSk0 : Sk.coeff 0 = 0 := by rw [hSk, 𝒱                   , hS0, map_zero]
+  have hXSk : 𝒢            ∣ Sk := 𝒲.mpr                    hSk0
+  have hdSk : 𝒞                     Sk = (𝒞                     R).map ι := by
+    rw [hSk, hS, 𝓙                        , 𝓎                        , 𝕀                      ,
       sub_zero]
-  have hfK : Polynomial.X ^ p ∣ (f - Polynomial.C a * Ht).map ι := by
-    have h1 := Polynomial.map_dvd ι hfa
-    rwa [Polynomial.map_pow, Polynomial.map_X] at h1
-  obtain ⟨Dp, hDp⟩ : ∃ Dp : Polynomial K, Dp = l2.comp Sk - Polynomial.C (ι a) * l1 := ⟨_, rfl⟩
-  have hDd : Polynomial.X ^ p ∣ Polynomial.derivative Dp := by
-    have e : Polynomial.derivative Dp =
-        (Polynomial.derivative l2 - Φ.map ι).comp Sk * Polynomial.derivative Sk -
-          Polynomial.C (ι a) * (Polynomial.derivative l1 - Ht.map ι) +
-          (f - Polynomial.C a * Ht).map ι := by
+  have hfK : 𝒢            ^ p ∣ (f - 𝒜            a * Ht).map ι := by
+    have h1 := 𝓮                  ι hfa
+    rwa [𝒴                 , 𝓀               ] at h1
+  obtain ⟨Dp, hDp⟩ : ∃ Dp : Polynomial K, Dp = l2.comp Sk - 𝒜            (ι a) * l1 := ⟨_, rfl⟩
+  have hDd : 𝒢            ^ p ∣ 𝒞                     Dp := by
+    have e : 𝒞                     Dp =
+        (𝒞                     l2 - Φ.map ι).comp Sk * 𝒞                     Sk -
+          𝒜            (ι a) * (𝒞                     l1 - Ht.map ι) +
+          (f - 𝒜            a * Ht).map ι := by
       rw [hDp, hf]
-      simp only [Polynomial.derivative_sub, Polynomial.derivative_comp,
-        Polynomial.derivative_C_mul, Polynomial.sub_comp, Polynomial.map_sub, Polynomial.map_mul,
-        Polynomial.map_C, Polynomial.map_comp]
+      simp only [𝓎                        , 𝓿                         ,
+        𝓺                          , 𝓪                  , 𝓘                 , 𝓈                 ,
+        𝓍               , 𝔑                  ]
       rw [← hSk, ← hdSk]
       ring
     rw [e]
     exact dvd_add (dvd_sub (Dvd.dvd.mul_right (b12lok_comp_dvd hA2 hXSk) _)
       (Dvd.dvd.mul_left hA1 _)) hfK
   have hDp0 : Dp.coeff 0 = 0 := by
-    rw [hDp, Polynomial.coeff_sub, Polynomial.coeff_C_mul, b12lok_compcoeff l2 Sk hSk0 0, hl1, hl2]
+    rw [hDp, 𝒬                   , 𝒯                     , b12lok_compcoeff l2 Sk hSk0 0, hl1, hl2]
     simp
-  have hDp1 := (Polynomial.X_pow_dvd_iff.mp (b12lok_integ p Dp hDp0 hDd)) p (by omega)
-  rw [hDp, Polynomial.coeff_sub, Polynomial.coeff_C_mul, sub_eq_zero] at hDp1
+  have hDp1 := (𝒪.mp                        (b12lok_integ p Dp hDp0 hDd)) p (by omega)
+  rw [hDp, 𝒬                   , 𝒯                     , sub_eq_zero] at hDp1
   have hl1p : l1.coeff p = ι (cc N) / (p : K) := by
-    rw [hl1, hN, Polynomial.coeff_X_mul, b12lok_sumX_coeff, if_pos (by omega)]
+    rw [hl1, hN, 𝒿                     , b12lok_sumX_coeff, if_pos (by omega)]
     push_cast; ring
   have hl2c : ∀ k, k < N + 1 → l2.coeff (k + 1) = ι (Φ.coeff k) / ((k : K) + 1) := by
-    intro k hk; rw [hl2, Polynomial.coeff_X_mul, b12lok_sumX_coeff, if_pos hk]
-  have hl20 : l2.coeff 0 = 0 := by rw [hl2, Polynomial.coeff_X_mul_zero]
+    intro k hk; rw [hl2, 𝒿                     , b12lok_sumX_coeff, if_pos hk]
+  have hl20 : l2.coeff 0 = 0 := by rw [hl2, 𝓻                          ]
   have hl21 : l2.coeff 1 = 1 := by
     have h1 := hl2c 0 (by omega)
-    simp only [hΦ0, map_one, Nat.cast_zero, zero_add, div_one] at h1
+    simp only [hΦ0, map_one, 𝔖            , zero_add, div_one] at h1
     exact h1
   have hSkp : ∀ k, (Sk ^ k).coeff p = ι ((S ^ k).coeff p) := by
-    intro k; rw [hSk, ← Polynomial.map_pow, Polynomial.coeff_map]
+    intro k; rw [hSk, ← 𝒴                 , 𝒱                   ]
   rw [b12lok_compcoeff l2 Sk hSk0 p, hl1p] at hDp1
   simp only [hSkp] at hDp1
   have e : p + 1 = (p - 1) + 1 + 1 := by omega
-  rw [e, Finset.sum_range_succ', Finset.sum_range_succ'] at hDp1
+  rw [e, 𝒷                     , 𝒷                     ] at hDp1
   simp only [hl20, hl21, zero_add, zero_mul, add_zero, one_mul, pow_one] at hDp1
   obtain ⟨Z, hZ⟩ := b12lok_sumint2 ι ((p : O) ^ 2) (range (p - 1))
     (fun i => l2.coeff (i + 1 + 1) * ι ((S ^ (i + 1 + 1)).coeff p)) (fun i hi => by
-      rw [Finset.mem_range] at hi
+      rw [𝒩               ] at hi
       beta_reduce
       obtain ⟨w, hw⟩ := b12lok_powcoeff p S hS0 hSi' (i + 1 + 1) (by omega)
       rw [hw, hl2c (i + 1) (by omega)]
       rcases lt_or_eq_of_le (show i + 1 + 1 ≤ p by omega) with h | h
       · have hu : IsUnit ((i + 1 + 1 : ℕ) : O) := b12lok_natUnit p hloc hnu _ (by
-          intro hd; have := Nat.le_of_dvd (by omega) hd; omega)
+          intro hd; have := 𝓣             (by omega) hd; omega)
         obtain ⟨y, hy⟩ := b12lok_term1 ι (Φ.coeff (i + 1)) _ hu
         have e1 : ((i + 1 : ℕ) : K) + 1 = ((i + 1 + 1 : ℕ) : K) := by push_cast; ring
         rw [e1, hy, ← map_mul]
@@ -1378,8 +1386,8 @@ theorem b12lok_L2 {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     (la lb : O) (hll : la * lb = p)
     (r0 : O) (hr0 : IsUnit (q.eval r0))
     (R : Polynomial O) (hR0 : R.coeff 0 = r0) (hRi : ∀ i, 0 < i → i < p → (p : O) ∣ R.coeff i)
-    (hD : Polynomial.X ^ p ∣ (Polynomial.derivative R) ^ 2 * q -
-      Polynomial.C (la ^ 2) * q.comp R) :
+    (hD : 𝒢            ^ p ∣ (𝒞                     R) ^ 2 * q -
+      𝒜            (la ^ 2) * q.comp R) :
     (p : O) ^ 2 ∣ (PowerSeries.coeff (p - 1) H) ^ 2 * q.eval r0 -
       q0 * (R.coeff p) ^ 2 * lb ^ 2 :=
   b12lok_L2K (algebraMap O (FractionRing O)) (IsFractionRing.injective O (FractionRing O))
@@ -1393,8 +1401,8 @@ theorem b12lok_L2app {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p)
     (hloc : ∀ x : O, IsUnit x ∨ (p : O) ∣ x) (hnu : ¬ IsUnit (p : O))
     (b2 b4 b6 : O) (q : Polynomial O)
-    (hq : q = 4 * Polynomial.X ^ 3 + Polynomial.C b2 * Polynomial.X ^ 2 +
-      Polynomial.C (2 * b4) * Polynomial.X + Polynomial.C b6)
+    (hq : q = 4 * 𝒢            ^ 3 + 𝒜            b2 * 𝒢            ^ 2 +
+      𝒜            (2 * b4) * 𝒢            + 𝒜            b6)
     (t0 : O) (ht0 : IsUnit t0) (hb6 : b6 = t0 ^ 2)
     (H : PowerSeries O) (hH0 : PowerSeries.constantCoeff H = 1)
     (hH : H ^ 2 * (q : PowerSeries O) = PowerSeries.C b6)
@@ -1403,36 +1411,36 @@ theorem b12lok_L2app {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     (hAi : ∀ i, 0 < i → i < p → (p : O) ∣ A.coeff i)
     (hBdeg : B.natDegree ≤ p - 1) (hB0 : IsUnit (B.coeff 0))
     (hBi : ∀ i, 0 < i → (p : O) ∣ B.coeff i)
-    (hDGL : (Polynomial.derivative A * B - A * Polynomial.derivative B) ^ 2 * q =
-      Polynomial.C (la ^ 2) * (4 * A ^ 3 * B + Polynomial.C b2 * A ^ 2 * B ^ 2 +
-        Polynomial.C (2 * b4) * A * B ^ 3 + Polynomial.C b6 * B ^ 4))
+    (hDGL : (𝒞                     A * B - A * 𝒞                     B) ^ 2 * q =
+      𝒜            (la ^ 2) * (4 * A ^ 3 * B + 𝒜            b2 * A ^ 2 * B ^ 2 +
+        𝒜            (2 * b4) * A * B ^ 3 + 𝒜            b6 * B ^ 4))
     (qh : O) (hqh : qh = 4 * A.coeff 0 ^ 3 + b2 * A.coeff 0 ^ 2 * B.coeff 0 +
       2 * b4 * A.coeff 0 * B.coeff 0 ^ 2 + b6 * B.coeff 0 ^ 3) (hqhu : IsUnit qh) :
     (p : O) ^ 2 ∣ (PowerSeries.coeff (p - 1) H) ^ 2 * qh -
       b6 * (A.coeff p) ^ 2 * B.coeff 0 * lb ^ 2 := by
-  have h4 : (Polynomial.C (4 : O)) = 4 := map_ofNat Polynomial.C 4
-  have hBp : B.coeff p = 0 := Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
+  have h4 : (𝒜            (4 : O)) = 4 := map_ofNat 𝒜            4
+  have hBp : B.coeff p = 0 := 𝓊                                        (by omega)
   obtain ⟨u, hu⟩ : ∃ u : O, u * B.coeff 0 = 1 := by
     obtain ⟨v, hv⟩ := hB0; exact ⟨↑v⁻¹, by rw [← hv, Units.inv_mul]⟩
   obtain ⟨V, hV⟩ := b12lok_inv B u hu p
   obtain ⟨R, hR⟩ : ∃ R : Polynomial O, R = A * V := ⟨_, rfl⟩
-  have hdiv : Polynomial.X ^ (p + 1) ∣ B * R - A := by
+  have hdiv : 𝒢            ^ (p + 1) ∣ B * R - A := by
     rw [hR, show B * (A * V) - A = A * (B * V - 1) by ring]
     exact Dvd.dvd.mul_left hV A
   have hcoef : ∀ i, i ≤ p → (B * R).coeff i = A.coeff i := by
     intro i hi
-    have h1 := (Polynomial.X_pow_dvd_iff.mp hdiv) i (by omega)
-    rwa [Polynomial.coeff_sub, sub_eq_zero] at h1
+    have h1 := (𝒪.mp                        hdiv) i (by omega)
+    rwa [𝒬                   , sub_eq_zero] at h1
   have hR0 : R.coeff 0 = u * A.coeff 0 := by
     have h := hcoef 0 (by omega)
-    rw [Polynomial.mul_coeff_zero] at h
+    rw [𝓂                        ] at h
     rw [← h, ← mul_assoc, hu, one_mul]
   have hRi : ∀ i, 0 < i → i < p → (p : O) ∣ R.coeff i := by
     intro i hi1 hi2
     have h := hcoef i (by omega)
     rw [b12lok_mulcoeff] at h
     have hs : (p : O) ∣ ∑ a ∈ range i, B.coeff (a + 1) * R.coeff (i - (a + 1)) :=
-      Finset.dvd_sum (fun a _ => Dvd.dvd.mul_right (hBi _ (by omega)) _)
+      𝓑              (fun a _ => Dvd.dvd.mul_right (hBi _ (by omega)) _)
     have h2 : (p : O) ∣ B.coeff 0 * R.coeff i := by
       have e : B.coeff 0 * R.coeff i = A.coeff i -
           ∑ a ∈ range i, B.coeff (a + 1) * R.coeff (i - (a + 1)) := by rw [← h]; ring
@@ -1443,8 +1451,8 @@ theorem b12lok_L2app {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     have h := hcoef p le_rfl
     rw [b12lok_mulcoeff] at h
     have hs : (p : O) ^ 2 ∣ ∑ a ∈ range p, B.coeff (a + 1) * R.coeff (p - (a + 1)) := by
-      refine Finset.dvd_sum (fun a ha => ?_)
-      rw [Finset.mem_range] at ha
+      refine 𝓑              (fun a ha => ?_)
+      rw [𝒩               ] at ha
       rcases lt_or_eq_of_le (show a + 1 ≤ p by omega) with h1 | h1
       · rw [pow_two]
         exact mul_dvd_mul (hBi _ (by omega)) (hRi _ (by omega) (by omega))
@@ -1454,23 +1462,23 @@ theorem b12lok_L2app {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     rw [e]; exact (dvd_neg).mpr hs
   have hq1 := b12lok_quot p 0 (by norm_num) (la ^ 2) b6 (2 * b4) b2 4 0 q A B R hB0.ne_zero
     hdiv (by rw [pow_zero]; exact one_dvd _) (by
-      rw [h4, Polynomial.C_0]
+      rw [h4, 𝓥             ]
       linear_combination hDGL)
-  have hD : Polynomial.X ^ p ∣ (Polynomial.derivative R) ^ 2 * q -
-      Polynomial.C (la ^ 2) * q.comp R := by
-    have e : (Polynomial.derivative R) ^ 2 * q - Polynomial.C (la ^ 2) * q.comp R =
-        q * (Polynomial.derivative R) ^ 2 - Polynomial.C (la ^ 2) * (Polynomial.C b6 +
-          Polynomial.C (2 * b4) * R + Polynomial.C b2 * R ^ 2 + Polynomial.C 4 * R ^ 3 +
-          Polynomial.C 0 * R ^ 4) := by
+  have hD : 𝒢            ^ p ∣ (𝒞                     R) ^ 2 * q -
+      𝒜            (la ^ 2) * q.comp R := by
+    have e : (𝒞                     R) ^ 2 * q - 𝒜            (la ^ 2) * q.comp R =
+        q * (𝒞                     R) ^ 2 - 𝒜            (la ^ 2) * (𝒜            b6 +
+          𝒜            (2 * b4) * R + 𝒜            b2 * R ^ 2 + 𝒜            4 * R ^ 3 +
+          𝒜            0 * R ^ 4) := by
       rw [hq, ← h4]
-      simp only [Polynomial.add_comp, Polynomial.mul_comp, Polynomial.C_comp, Polynomial.pow_comp,
-        Polynomial.X_comp, Polynomial.C_0]
+      simp only [𝓫                  , 𝓃                  , 𝓛                , 𝓔                  ,
+        𝓚                , 𝓥             ]
       ring
     rw [e]; exact hq1
   have hev : q.eval (u * A.coeff 0) = 4 * (u * A.coeff 0) ^ 3 + b2 * (u * A.coeff 0) ^ 2 +
       2 * b4 * (u * A.coeff 0) + b6 := by
     rw [hq, ← h4]
-    simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C]
+    simp only [𝓆                  , 𝒶                  , 𝓅                  , 𝒹                , 𝒽                ]
     try ring
   have hqr : qh = B.coeff 0 ^ 3 * q.eval (u * A.coeff 0) := by
     rw [hev, hqh]
@@ -1479,8 +1487,8 @@ theorem b12lok_L2app {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
   have hr0u : IsUnit (q.eval (u * A.coeff 0)) := by
     rw [hqr] at hqhu; exact isUnit_of_mul_isUnit_right hqhu
   have hq0 : q.coeff 0 = b6 := by
-    rw [Polynomial.coeff_zero_eq_eval_zero, hq, ← h4]
-    simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C]
+    rw [𝒦                                 , hq, ← h4]
+    simp only [𝓆                  , 𝒶                  , 𝓅                  , 𝒹                , 𝒽                ]
     ring
   have hb6u : IsUnit b6 := by rw [hb6]; exact ht0.pow 2
   have hL := b12lok_L2 p hp5 hloc hnu q b6 hq0 hb6u H hH0 hH la lb hll (u * A.coeff 0) hr0u R
@@ -1500,17 +1508,17 @@ open Polynomial
 theorem b12br_unit {B : Type*} [CommRing B] (p : ℕ) (hp : p.Prime) (hpp : ((p : ℕ) : B) ^ 2 = 0)
     (k : ℕ) (hk : ¬ p ∣ k) : ∃ w : B, (k : B) * w = 1 := by
   have hc : Nat.Coprime k (p ^ 2) :=
-    Nat.Coprime.pow_right 2 (Nat.coprime_comm.mp (hp.coprime_iff_not_dvd.mpr hk))
-  have h := Nat.gcd_eq_gcd_ab k (p ^ 2)
+    𝔈                     2 (𝔅.mp                (hp.coprime_iff_not_dvd.mpr hk))
+  have h := 𝔃                 k (p ^ 2)
   rw [hc.gcd_eq_one] at h
-  refine ⟨(Nat.gcdA k (p ^ 2) : B), ?_⟩
-  have h' := congrArg (Int.cast : ℤ → B) h
+  refine ⟨(𝔨        k (p ^ 2) : B), ?_⟩
+  have h' := congrArg (𝓨        : ℤ → B) h
   push_cast at h'
-  linear_combination -h' - (Nat.gcdB k (p ^ 2) : B) * hpp
+  linear_combination -h' - (𝔢        k (p ^ 2) : B) * hpp
 theorem b12br_unit_lt {B : Type*} [CommRing B] (p : ℕ) (hp : p.Prime)
     (hpp : ((p : ℕ) : B) ^ 2 = 0) (k : ℕ) (hk0 : 0 < k) (hkp : k < p) :
     ∃ w : B, (k : B) * w = 1 :=
-  b12br_unit p hp hpp k (fun h => absurd (Nat.le_of_dvd hk0 h) (by omega))
+  b12br_unit p hp hpp k (fun h => absurd (𝓣             hk0 h) (by omega))
 theorem b12br_cancel_sq {B : Type*} [CommRing B] (k w x y : B) (hw : k * w = 1)
     (h : k ^ 2 * x = k ^ 2 * y) : x = y := by
   linear_combination w ^ 2 * h - (1 + k * w) * (x - y) * hw
@@ -1699,57 +1707,57 @@ theorem b12br_choose_pred_mod (p : ℕ) (hp : p.Prime) :
     have h := Nat.choose_succ_succ' (p - 1) k
     rw [show p - 1 + 1 = p by omega] at h
     have hd : p ∣ p.choose (k + 1) := hp.dvd_choose_self (by omega) hk
-    have h' := congrArg (Nat.cast : ℕ → ZMod p) h
-    rw [(ZMod.natCast_eq_zero_iff _ _).mpr hd, Nat.cast_add, ih (by omega)] at h'
+    have h' := congrArg (𝓓        : ℕ → ZMod p) h
+    rw [(𝓇                        _ _).mpr hd, 𝔂           , ih (by omega)] at h'
     rw [pow_succ]
     linear_combination -h'
 theorem b12br_sum_inv_zero (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
-    ∑ i ∈ Finset.range (p - 1), (((i + 1 : ℕ) : ZMod p))⁻¹ = 0 := by
+    ∑ i ∈ 𝒥            (p - 1), (((i + 1 : ℕ) : ZMod p))⁻¹ = 0 := by
   haveI := Fact.mk hp
   have h2le := hp.two_le
-  have hrefl : ∑ j ∈ Finset.range (p - 1), (((p - 1 - 1 - j + 1 : ℕ) : ZMod p))⁻¹
-      = ∑ i ∈ Finset.range (p - 1), (((i + 1 : ℕ) : ZMod p))⁻¹ :=
-    Finset.sum_range_reflect (fun i => (((i + 1 : ℕ) : ZMod p))⁻¹) (p - 1)
-  have hneg : ∑ j ∈ Finset.range (p - 1), (((p - 1 - 1 - j + 1 : ℕ) : ZMod p))⁻¹
-      = -∑ i ∈ Finset.range (p - 1), (((i + 1 : ℕ) : ZMod p))⁻¹ := by
-    rw [← Finset.sum_neg_distrib]
-    apply Finset.sum_congr rfl
+  have hrefl : ∑ j ∈ 𝒥            (p - 1), (((p - 1 - 1 - j + 1 : ℕ) : ZMod p))⁻¹
+      = ∑ i ∈ 𝒥            (p - 1), (((i + 1 : ℕ) : ZMod p))⁻¹ :=
+    𝔏                        (fun i => (((i + 1 : ℕ) : ZMod p))⁻¹) (p - 1)
+  have hneg : ∑ j ∈ 𝒥            (p - 1), (((p - 1 - 1 - j + 1 : ℕ) : ZMod p))⁻¹
+      = -∑ i ∈ 𝒥            (p - 1), (((i + 1 : ℕ) : ZMod p))⁻¹ := by
+    rw [← 𝕗                     ]
+    apply 𝓁                rfl
     intro j hj
-    rw [Finset.mem_range] at hj
+    rw [𝒩               ] at hj
     have hc : ((p - 1 - 1 - j + 1 : ℕ) : ZMod p) = -((j + 1 : ℕ) : ZMod p) := by
       have hs : (p - 1 - 1 - j + 1) + (j + 1) = p := by omega
-      have h0 := congrArg (Nat.cast : ℕ → ZMod p) hs
-      rw [Nat.cast_add (p - 1 - 1 - j + 1) (j + 1), ZMod.natCast_self] at h0
+      have h0 := congrArg (𝓓        : ℕ → ZMod p) hs
+      rw [𝔂            (p - 1 - 1 - j + 1) (j + 1), 𝓼                ] at h0
       linear_combination h0
     rw [hc, inv_neg]
   rw [hneg] at hrefl
   have h2 : (2 : ZMod p) ≠ 0 := by
     intro h
     have h' : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
-    rw [ZMod.natCast_eq_zero_iff] at h'
-    have := Nat.le_of_dvd (by norm_num) h'
+    rw [𝓇                       ] at h'
+    have := 𝓣             (by norm_num) h'
     omega
-  have h3 : (2 : ZMod p) * ∑ i ∈ Finset.range (p - 1), (((i + 1 : ℕ) : ZMod p))⁻¹ = 0 := by
+  have h3 : (2 : ZMod p) * ∑ i ∈ 𝒥            (p - 1), (((i + 1 : ℕ) : ZMod p))⁻¹ = 0 := by
     linear_combination -hrefl
   rcases mul_eq_zero.mp h3 with h | h
   · exact absurd h h2
   · exact h
 theorem b12br_fact_double (m : ℕ) :
-    (2 * m).factorial = 2 ^ m * m.factorial * ∏ j ∈ Finset.range m, (2 * j + 1) := by
+    (2 * m).factorial = 2 ^ m * m.factorial * ∏ j ∈ 𝒥            m, (2 * j + 1) := by
   induction m with
   | zero => simp
   | succ m ih =>
-    rw [show 2 * (m + 1) = 2 * m + 1 + 1 by ring, Nat.factorial_succ, Nat.factorial_succ, ih,
-      Nat.factorial_succ, Finset.prod_range_succ]
+    rw [show 2 * (m + 1) = 2 * m + 1 + 1 by ring, 𝒾                 , 𝒾                 , ih,
+      𝒾                 , 𝔔                     ]
     ring
 theorem b12br_transfer (p : ℕ) (hp : p.Prime) (x : ZMod (p ^ 2))
-    (hx : ZMod.castHom (dvd_pow_self p two_ne_zero) (ZMod p) x = 0) :
+    (hx : 𝔗            (dvd_pow_self p two_ne_zero) (ZMod p) x = 0) :
     (p : ZMod (p ^ 2)) * x = 0 := by
   haveI : NeZero (p ^ 2) := ⟨pow_ne_zero 2 hp.ne_zero⟩
-  rw [← ZMod.natCast_zmod_val x] at hx ⊢
-  rw [map_natCast, ZMod.natCast_eq_zero_iff] at hx
+  rw [← 𝕞                     x] at hx ⊢
+  rw [map_natCast, 𝓇                       ] at hx
   obtain ⟨c, hc⟩ := hx
-  have h0 : ((p ^ 2 : ℕ) : ZMod (p ^ 2)) = 0 := ZMod.natCast_self _
+  have h0 : ((p ^ 2 : ℕ) : ZMod (p ^ 2)) = 0 := 𝓼                 _
   rw [hc]
   push_cast at h0 ⊢
   linear_combination (c : ZMod (p ^ 2)) * h0
@@ -1761,20 +1769,20 @@ theorem b12br_central (p m : ℕ) (hp : p.Prime) (hpm : p = 2 * m + 1) :
   have hp2 : p ≠ 2 := by omega
   obtain ⟨e, he⟩ : ∃ e : ZMod (p ^ 2), e = (p : ZMod (p ^ 2)) := ⟨_, rfl⟩
   have hee : e ^ 2 = 0 := by
-    rw [he, ← Nat.cast_pow, ZMod.natCast_self]
+    rw [he, ← 𝔞           , 𝓼                ]
   have hinv : ∀ k : ℕ, ∃ w : ZMod (p ^ 2), 0 < k → k < p → (k : ZMod (p ^ 2)) * w = 1 := by
     intro k
     by_cases hk : 0 < k ∧ k < p
-    · have hnd : ¬ p ∣ k := fun h => absurd (Nat.le_of_dvd hk.1 h) (by omega)
+    · have hnd : ¬ p ∣ k := fun h => absurd (𝓣             hk.1 h) (by omega)
       have hc : Nat.Coprime k (p ^ 2) :=
-        Nat.Coprime.pow_right 2 (Nat.coprime_comm.mp (hp.coprime_iff_not_dvd.mpr hnd))
-      exact ⟨(k : ZMod (p ^ 2))⁻¹, fun _ _ => ZMod.coe_mul_inv_eq_one k hc⟩
+        𝔈                     2 (𝔅.mp                (hp.coprime_iff_not_dvd.mpr hnd))
+      exact ⟨(k : ZMod (p ^ 2))⁻¹, fun _ _ => 𝕠                       k hc⟩
     · exact ⟨0, fun h1 h2 => absurd ⟨h1, h2⟩ hk⟩
   choose w hw using hinv
   have hφw : ∀ k : ℕ, 0 < k → k < p →
-      ZMod.castHom (dvd_pow_self p two_ne_zero) (ZMod p) (w k) = ((k : ℕ) : ZMod p)⁻¹ := by
+      𝔗            (dvd_pow_self p two_ne_zero) (ZMod p) (w k) = ((k : ℕ) : ZMod p)⁻¹ := by
     intro k hk0 hkp
-    have h1 := congrArg (ZMod.castHom (dvd_pow_self p two_ne_zero) (ZMod p)) (hw k hk0 hkp)
+    have h1 := congrArg (𝔗            (dvd_pow_self p two_ne_zero) (ZMod p)) (hw k hk0 hkp)
     rw [map_mul, map_natCast, map_one] at h1
     exact eq_inv_of_mul_eq_one_right h1
   have huniq : ∀ k : ℕ, 0 < k → k < p → ∀ y : ZMod (p ^ 2), (k : ZMod (p ^ 2)) * y = 1 →
@@ -1783,50 +1791,50 @@ theorem b12br_central (p m : ℕ) (hp : p.Prime) (hpm : p = 2 * m + 1) :
     linear_combination w k * hy - y * hw k hk0 hkp
   have i2 := hw 2 (by norm_num) (by omega)
   push_cast at i2
-  have hprod : ∀ j : ℕ, j ≤ m → ∏ i ∈ Finset.range j, (e - 2 * ((i : ZMod (p ^ 2)) + 1))
+  have hprod : ∀ j : ℕ, j ≤ m → ∏ i ∈ 𝒥            j, (e - 2 * ((i : ZMod (p ^ 2)) + 1))
       = (-2) ^ j * (j.factorial : ZMod (p ^ 2))
-        * (1 - e * w 2 * ∑ i ∈ Finset.range j, w (i + 1)) := by
+        * (1 - e * w 2 * ∑ i ∈ 𝒥            j, w (i + 1)) := by
     intro j
     induction j with
     | zero => intro _; simp
     | succ j ih =>
       intro hj
-      rw [Finset.prod_range_succ, ih (by omega), Finset.sum_range_succ, Nat.factorial_succ]
+      rw [𝔔                     , ih (by omega), 𝒰                    , 𝒾                 ]
       have hj1 := hw (j + 1) (by omega) (by omega)
       push_cast at hj1 ⊢
       linear_combination (-2) ^ j * (j.factorial : ZMod (p ^ 2))
-          * (-(w 2 * ∑ i ∈ Finset.range j, w (i + 1))) * hee
+          * (-(w 2 * ∑ i ∈ 𝒥            j, w (i + 1))) * hee
         - (-2) ^ j * (j.factorial : ZMod (p ^ 2)) * e * i2
         - 2 * (-2) ^ j * (j.factorial : ZMod (p ^ 2)) * e * w 2 * hj1
-  have hrefl : ∏ j ∈ Finset.range m, (2 * (((m - 1 - j : ℕ)) : ZMod (p ^ 2)) + 1)
-      = ∏ j ∈ Finset.range m, (2 * ((j : ℕ) : ZMod (p ^ 2)) + 1) :=
-    Finset.prod_range_reflect (fun j => (2 * ((j : ℕ) : ZMod (p ^ 2)) + 1)) m
+  have hrefl : ∏ j ∈ 𝒥            m, (2 * (((m - 1 - j : ℕ)) : ZMod (p ^ 2)) + 1)
+      = ∏ j ∈ 𝒥            m, (2 * ((j : ℕ) : ZMod (p ^ 2)) + 1) :=
+    𝕚                         (fun j => (2 * ((j : ℕ) : ZMod (p ^ 2)) + 1)) m
   have hfact : ((2 * m).factorial : ZMod (p ^ 2)) = 2 ^ m * (m.factorial : ZMod (p ^ 2))
       * ((-2) ^ m * (m.factorial : ZMod (p ^ 2))
-        * (1 - e * w 2 * ∑ i ∈ Finset.range m, w (i + 1))) := by
+        * (1 - e * w 2 * ∑ i ∈ 𝒥            m, w (i + 1))) := by
     rw [b12br_fact_double]
     push_cast
     rw [← hrefl, ← hprod m le_rfl]
     congr 1
-    apply Finset.prod_congr rfl
+    apply 𝕛                 rfl
     intro i hi
-    rw [Finset.mem_range] at hi
+    rw [𝒩               ] at hi
     have hs : (2 * (m - 1 - i) + 1) + 2 * (i + 1) = p := by omega
-    have h0 := congrArg (Nat.cast : ℕ → ZMod (p ^ 2)) hs
+    have h0 := congrArg (𝓓        : ℕ → ZMod (p ^ 2)) hs
     push_cast at h0
     linear_combination h0 - he
   have hbin : (2 : ZMod (p ^ 2)) ^ (2 * m + 1)
-      = 2 + e * ∑ i ∈ Finset.range (2 * m), (-1) ^ i * w (i + 1) := by
+      = 2 + e * ∑ i ∈ 𝒥            (2 * m), (-1) ^ i * w (i + 1) := by
     have h := Nat.sum_range_choose (2 * m + 1)
-    have h' := congrArg (Nat.cast : ℕ → ZMod (p ^ 2)) h
+    have h' := congrArg (𝓓        : ℕ → ZMod (p ^ 2)) h
     push_cast at h'
-    rw [← h', Finset.sum_range_succ, Finset.sum_range_succ', Nat.choose_self,
-      Nat.choose_zero_right, Finset.mul_sum]
-    have hterm : ∀ i ∈ Finset.range (2 * m), (((2 * m + 1).choose (i + 1) : ℕ) : ZMod (p ^ 2))
+    rw [← h', 𝒰                    , 𝒷                     , 𝔉              ,
+      𝓱                    , 𝓐             ]
+    have hterm : ∀ i ∈ 𝒥            (2 * m), (((2 * m + 1).choose (i + 1) : ℕ) : ZMod (p ^ 2))
         = e * ((-1) ^ i * w (i + 1)) := by
       intro i hi
-      rw [Finset.mem_range] at hi
-      have hc := congrArg (Nat.cast : ℕ → ZMod (p ^ 2)) (Nat.add_one_mul_choose_eq (2 * m) i)
+      rw [𝒩               ] at hi
+      have hc := congrArg (𝓓        : ℕ → ZMod (p ^ 2)) (𝓢                         (2 * m) i)
       push_cast at hc
       have hW := hw (i + 1) (by omega) (by omega)
       push_cast at hW
@@ -1842,18 +1850,18 @@ theorem b12br_central (p m : ℕ) (hp : p.Prime) (hpm : p = 2 * m + 1) :
       rw [hpe] at hc
       linear_combination -(((2 * m + 1).choose (i + 1) : ℕ) : ZMod (p ^ 2)) * hW
         - w (i + 1) * hc + w (i + 1) * ht
-    rw [Finset.sum_congr rfl hterm]
+    rw [𝓁                rfl hterm]
     push_cast
     ring
-  have hpair : ∀ j : ℕ, j ≤ m → ∑ i ∈ Finset.range (2 * j), (-1) ^ i * w (i + 1)
-      = ∑ i ∈ Finset.range (2 * j), w (i + 1) - ∑ i ∈ Finset.range j, w (i + 1) := by
+  have hpair : ∀ j : ℕ, j ≤ m → ∑ i ∈ 𝒥            (2 * j), (-1) ^ i * w (i + 1)
+      = ∑ i ∈ 𝒥            (2 * j), w (i + 1) - ∑ i ∈ 𝒥            j, w (i + 1) := by
     intro j
     induction j with
     | zero => intro _; simp
     | succ j ih =>
       intro hj
-      rw [show 2 * (j + 1) = 2 * j + 1 + 1 by ring, Finset.sum_range_succ, Finset.sum_range_succ,
-        Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, ih (by omega)]
+      rw [show 2 * (j + 1) = 2 * j + 1 + 1 by ring, 𝒰                    , 𝒰                    ,
+        𝒰                    , 𝒰                    , 𝒰                    , ih (by omega)]
       have h2w : 2 * w (2 * j + 1 + 1) = w (j + 1) := by
         apply huniq (j + 1) (by omega) (by omega)
         have := hw (2 * j + 1 + 1) (by omega) (by omega)
@@ -1863,18 +1871,18 @@ theorem b12br_central (p m : ℕ) (hp : p.Prime) (hpm : p = 2 * m + 1) :
       have e2 : ((-1 : ZMod (p ^ 2))) ^ (2 * j + 1) = -1 := by rw [pow_add, e1]; ring
       rw [e1, e2]
       linear_combination -h2w
-  have hH2 : e * ∑ i ∈ Finset.range (2 * m), w (i + 1) = 0 := by
+  have hH2 : e * ∑ i ∈ 𝒥            (2 * m), w (i + 1) = 0 := by
     rw [he]
     apply b12br_transfer p hp
     rw [map_sum]
     have hs := b12br_sum_inv_zero p hp hp2
     rw [show p - 1 = 2 * m by omega] at hs
     rw [← hs]
-    apply Finset.sum_congr rfl
+    apply 𝓁                rfl
     intro i hi
-    rw [Finset.mem_range] at hi
+    rw [𝒩               ] at hi
     exact hφw (i + 1) (by omega) (by omega)
-  have hT : (4 : ZMod (p ^ 2)) ^ m = 1 - e * w 2 * ∑ i ∈ Finset.range m, w (i + 1) := by
+  have hT : (4 : ZMod (p ^ 2)) ^ m = 1 - e * w 2 * ∑ i ∈ 𝒥            m, w (i + 1) := by
     have h4 : (4 : ZMod (p ^ 2)) ^ m = 2 ^ (2 * m) := by
       rw [pow_mul]; norm_num
     rw [h4]
@@ -1889,12 +1897,12 @@ theorem b12br_central (p m : ℕ) (hp : p.Prime) (hpm : p = 2 * m + 1) :
       = 16 ^ m * ((m.factorial : ZMod (p ^ 2))) ^ 2 := by
     rw [hfact]
     linear_combination ((m.factorial : ZMod (p ^ 2))) ^ 2
-      * ((1 - e * w 2 * ∑ i ∈ Finset.range m, w (i + 1)) * hc - 4 ^ m * hT - h16)
+      * ((1 - e * w 2 * ∑ i ∈ 𝒥            m, w (i + 1)) * hc - 4 ^ m * hT - h16)
   have hz : (((-1) ^ m * ((2 * m).factorial : ℤ) - 16 ^ m * ((m.factorial : ℤ)) ^ 2 : ℤ)
       : ZMod (p ^ 2)) = 0 := by
     push_cast
     linear_combination hmain
-  have := (ZMod.intCast_zmod_eq_zero_iff_dvd _ (p ^ 2)).mp hz
+  have := (𝕟                                 _ (p ^ 2)).mp hz
   push_cast at this
   exact this
 end
@@ -1917,13 +1925,13 @@ theorem b12br_fd_nat {S : Type*} [CommRing S] (D : S → S)
     ∀ n : ℕ, D (n : S) = 0 := by
   intro n
   induction n with
-  | zero => rw [Nat.cast_zero]; exact b12br_fd_zero D hA
+  | zero => rw [𝔖            ]; exact b12br_fd_zero D hA
   | succ n ih => rw [Nat.cast_succ, hA, ih, b12br_fd_one D hM, add_zero]
 theorem b12br_fd_ofNat {S : Type*} [CommRing S] (D : S → S)
     (hA : ∀ a b, D (a + b) = D a + D b) (hM : ∀ a b, D (a * b) = a * D b + b * D a)
     (n : ℕ) [n.AtLeastTwo] : D (no_index (OfNat.ofNat n : S)) = 0 := by
   have h := b12br_fd_nat D hA hM (OfNat.ofNat n)
-  rwa [Nat.cast_ofNat] at h
+  rwa [𝔩             ] at h
 theorem b12br_fd_neg {S : Type*} [CommRing S] (D : S → S)
     (hA : ∀ a b, D (a + b) = D a + D b) (a : S) : D (-a) = -D a := by
   have h := hA a (-a)
@@ -1950,8 +1958,8 @@ theorem b12br_Dx_exists (B : Type*) [CommRing B] :
   · intro a b
     refine PowerSeries.ext fun n => ?_
     rw [map_add, mul_comm b, PowerSeries.coeff_mul, PowerSeries.coeff_mul, PowerSeries.coeff_mk,
-      PowerSeries.coeff_mul, map_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
+      PowerSeries.coeff_mul, map_sum, 𝓐             , ← 𝕘                     ]
+    apply 𝓁                rfl
     intro x _
     simp only [PowerSeries.coeff_mk, derivative_mul]
     ring
@@ -2035,8 +2043,8 @@ theorem b12br_sqrt_exists {A : Type*} [CommRing A] (i4 : A) (h4 : 4 * i4 = 1) (Q
     (hQ0 : PowerSeries.constantCoeff Q = 1) :
     ∃ G : PowerSeries A, PowerSeries.constantCoeff G = 1 ∧ G ^ 2 * Q = 1 := by
   obtain ⟨Cat, hCat⟩ : ∃ Cat : PowerSeries A, Cat ^ 2 * PowerSeries.X + 1 = Cat := by
-    refine ⟨PowerSeries.map (Nat.castRingHom A) PowerSeries.catalanSeries, ?_⟩
-    have h := congrArg (PowerSeries.map (Nat.castRingHom A))
+    refine ⟨PowerSeries.map (𝔧               A) PowerSeries.catalanSeries, ?_⟩
+    have h := congrArg (PowerSeries.map (𝔧               A))
       PowerSeries.catalanSeries_sq_mul_X_add_one
     simpa only [map_add, map_mul, map_pow, map_one, PowerSeries.map_X] using h
   have hK0 : (1 - 2 * PowerSeries.X * Cat) ^ 2 = 1 - 4 * (PowerSeries.X : PowerSeries A) := by
@@ -2200,11 +2208,11 @@ theorem b12br_perturb_c {B : Type*} [CommRing B] (p : ℕ) (hp : p.Prime)
     linear_combination w * ha n hn - (((n : B) + 2) ^ 2 * a (n + 2)
         - (11 * (n : B) ^ 2 + 33 * n + 25) * a (n + 1) - ((n : B) + 1) ^ 2 * a n) * hw
 theorem b12br_coeff_sum {B : Type*} [CommRing B] (p : ℕ) (v : ℕ → B) (i : ℕ) :
-    coeff (∑ n ∈ Finset.range p, C (v n) * X ^ n) i = if i < p then v i else 0 := by
+    coeff (∑ n ∈ 𝒥            p, C (v n) * X ^ n) i = if i < p then v i else 0 := by
   rw [finsetSum_coeff]
   simp only [coeff_C_mul_X_pow]
-  rw [Finset.sum_ite_eq]
-  simp only [Finset.mem_range]
+  rw [𝔣                ]
+  simp only [𝒩               ]
 theorem b12br_fact_unit {B : Type*} [CommRing B] (p : ℕ) (hp : p.Prime)
     (hpp : ((p : ℕ) : B) ^ 2 = 0) : ∀ j : ℕ, j < p → IsUnit ((j.factorial : ℕ) : B) := by
   intro j
@@ -2213,7 +2221,7 @@ theorem b12br_fact_unit {B : Type*} [CommRing B] (p : ℕ) (hp : p.Prime)
   | succ j ih =>
     intro hj
     obtain ⟨w, hw⟩ := b12br_unit_lt p hp hpp (j + 1) (by omega) hj
-    rw [Nat.factorial_succ, Nat.cast_mul]
+    rw [𝒾                 , 𝔟           ]
     exact (b12br_isUnit _ w hw).mul (ih (by omega))
 theorem b12br_bridge1 {B : Type*} [CommRing B] (p m : ℕ) (hp : p.Prime) (hp5 : 5 < p)
     (hpm : p = 2 * m + 1) (hpp : ((p : ℕ) : B) ^ 2 = 0)
@@ -2231,8 +2239,8 @@ theorem b12br_bridge1 {B : Type*} [CommRing B] (p m : ℕ) (hp : p.Prime) (hp5 :
       + PowerSeries.C (C i2 * (X * (1 + X))) * PowerSeries.X ^ 2
       + PowerSeries.C (C (i2 ^ 2) * X ^ 2) * PowerSeries.X ^ 3) = 1) :
     5 * PowerSeries.coeff m G
-      = 5 * ∑ n ∈ Finset.range p, C (u n) * X ^ n
-        - 2 * (p : B[X]) * ∑ n ∈ Finset.range p, C (th n) * X ^ n := by
+      = 5 * ∑ n ∈ 𝒥            p, C (u n) * X ^ n
+        - 2 * (p : B[X]) * ∑ n ∈ 𝒥            p, C (th n) * X ^ n := by
   have hp2 := hp.two_le
   obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
   obtain ⟨j, hj⟩ : ∃ j : PowerSeries B[X], j = PowerSeries.C (C i2) := ⟨_, rfl⟩
@@ -2296,15 +2304,15 @@ theorem b12br_bridge1 {B : Type*} [CommRing B] (p m : ℕ) (hp : p.Prime) (hp5 :
     | zero =>
       simp [PowerSeries.coeff_zero_eq_constantCoeff_apply, hG0]
     | succ n ih =>
-      rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, Nat.factorial_succ, Nat.factorial_succ,
-        Nat.factorial_succ]
+      rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, 𝒾                 , 𝒾                 ,
+        𝒾                 ]
       push_cast
       linear_combination (16 ^ n * ((n.factorial : ℕ) : B) ^ 2 * (2 * ((n : B) + 1))) * hc n
         - ((2 * (n : B) + 2) * (2 * (n : B) + 1)) * ih
   have hcen : (-1) ^ (m' + 1) * (((2 * (m' + 1)).factorial : ℕ) : B)
       = 16 ^ (m' + 1) * (((m' + 1).factorial : ℕ) : B) ^ 2 := by
     obtain ⟨z, hz⟩ := b12br_central p (m' + 1) hp hpm
-    have h := congrArg (Int.cast : ℤ → B) hz
+    have h := congrArg (𝓨        : ℤ → B) hz
     push_cast at h
     linear_combination h + z * hpp
   have hγ0 : (PowerSeries.coeff (m' + 1) G).eval 0 = 1 := by
@@ -2458,8 +2466,8 @@ theorem b12br_bridge2 {B : Type*} [CommRing B] (p : ℕ) (hp : p.Prime) (hp5 : 5
       + PowerSeries.C (X ^ 2 + 6 * X + 1) * PowerSeries.X ^ 2
       + PowerSeries.C (4 * X) * PowerSeries.X ^ 3) = 1) :
     5 * PowerSeries.coeff (p - 1) G
-      = 5 * ∑ n ∈ Finset.range p, C (u n) * X ^ n
-        - (p : B[X]) * ∑ n ∈ Finset.range p, C (th n) * X ^ n := by
+      = 5 * ∑ n ∈ 𝒥            p, C (u n) * X ^ n
+        - (p : B[X]) * ∑ n ∈ 𝒥            p, C (th n) * X ^ n := by
   have hp2 := hp.two_le
   obtain ⟨n0, hn0⟩ : ∃ n0, p = n0 + 1 := ⟨p - 1, by omega⟩
   rw [show p - 1 = n0 by omega]
@@ -2681,7 +2689,7 @@ theorem b12br_bridge1_eval {B : Type*} [CommRing B] (p m : ℕ) (hp : p.Prime) (
       + PowerSeries.C (i2 * (z * (1 + z))) * PowerSeries.X ^ 2
       + PowerSeries.C (i2 ^ 2 * z ^ 2) * PowerSeries.X ^ 3) = 1) :
     5 * PowerSeries.coeff m Gz
-      = 5 * ∑ n ∈ Finset.range p, u n * z ^ n - 2 * (p : B) * ∑ n ∈ Finset.range p, th n * z ^ n := by
+      = 5 * ∑ n ∈ 𝒥            p, u n * z ^ n - 2 * (p : B) * ∑ n ∈ 𝒥            p, th n * z ^ n := by
   have h4 : 4 * C (i2 ^ 2) = (1 : B[X]) := by
     have h := congrArg (fun b : B => C b) (show 4 * i2 ^ 2 = 1 by linear_combination (2 * i2 + 1) * h2)
     simp only [map_mul, map_ofNat, map_one] at h
@@ -2724,7 +2732,7 @@ theorem b12br_bridge2_eval {B : Type*} [CommRing B] (p : ℕ) (hp : p.Prime) (hp
       + PowerSeries.C (z ^ 2 + 6 * z + 1) * PowerSeries.X ^ 2
       + PowerSeries.C (4 * z) * PowerSeries.X ^ 3) = 1) :
     5 * PowerSeries.coeff (p - 1) Gz
-      = 5 * ∑ n ∈ Finset.range p, u n * z ^ n - (p : B) * ∑ n ∈ Finset.range p, th n * z ^ n := by
+      = 5 * ∑ n ∈ 𝒥            p, u n * z ^ n - (p : B) * ∑ n ∈ 𝒥            p, th n * z ^ n := by
   obtain ⟨i2, h2⟩ := b12br_unit_lt p hp hpp 2 (by norm_num) (by omega)
   push_cast at h2
   have h4 : 4 * C (i2 ^ 2) = (1 : B[X]) := by
@@ -2777,10 +2785,10 @@ theorem b12e_bridges {O : Type*} [CommRing O] (p m : ℕ) (hp : p.Prime) (hp5 : 
     (hK : K ^ 2 * (1 + PowerSeries.C (2 * (1 + z)) * PowerSeries.X
       + PowerSeries.C (z ^ 2 + 6 * z + 1) * PowerSeries.X ^ 2
       + PowerSeries.C (4 * z) * PowerSeries.X ^ 3) = 1) :
-    (p : O) ^ 2 ∣ 5 * PowerSeries.coeff m G - (5 * ∑ n ∈ Finset.range p, u n * z ^ n
-        - 2 * (p : O) * ∑ n ∈ Finset.range p, th n * z ^ n) ∧
-    (p : O) ^ 2 ∣ 5 * PowerSeries.coeff (p - 1) K - (5 * ∑ n ∈ Finset.range p, u n * z ^ n
-        - (p : O) * ∑ n ∈ Finset.range p, th n * z ^ n) := by
+    (p : O) ^ 2 ∣ 5 * PowerSeries.coeff m G - (5 * ∑ n ∈ 𝒥            p, u n * z ^ n
+        - 2 * (p : O) * ∑ n ∈ 𝒥            p, th n * z ^ n) ∧
+    (p : O) ^ 2 ∣ 5 * PowerSeries.coeff (p - 1) K - (5 * ∑ n ∈ 𝒥            p, u n * z ^ n
+        - (p : O) * ∑ n ∈ 𝒥            p, th n * z ^ n) := by
   have hpp : ((p : ℕ) : B) ^ 2 = 0 := by
     rw [← map_natCast f p, ← map_pow]
     exact (hf _).mpr dvd_rfl
@@ -2802,11 +2810,11 @@ theorem b12e_bridges {O : Type*} [CommRing O] (p m : ℕ) (hp : p.Prime) (hp5 : 
   have hu1' : f (u 1) = 3 := by rw [hu1, map_ofNat]
   have hth0' : f (th 0) = 0 := by rw [hth0, map_zero]
   have hth1' : f (th 1) = 5 := by rw [hth1, map_ofNat]
-  have hF : f (∑ n ∈ Finset.range p, u n * z ^ n) = ∑ n ∈ Finset.range p, f (u n) * f z ^ n := by
+  have hF : f (∑ n ∈ 𝒥            p, u n * z ^ n) = ∑ n ∈ 𝒥            p, f (u n) * f z ^ n := by
     rw [map_sum]
     simp only [map_mul, map_pow]
-  have hT : f (∑ n ∈ Finset.range p, th n * z ^ n)
-      = ∑ n ∈ Finset.range p, f (th n) * f z ^ n := by
+  have hT : f (∑ n ∈ 𝒥            p, th n * z ^ n)
+      = ∑ n ∈ 𝒥            p, f (th n) * f z ^ n := by
     rw [map_sum]
     simp only [map_mul, map_pow]
   constructor
@@ -2864,11 +2872,11 @@ theorem b12e_core {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     (hglob : ∃ A B : Polynomial O, A.natDegree ≤ p ∧ IsUnit (A.coeff p) ∧
       (∀ i, 0 < i → i < p → (p : O) ∣ A.coeff i) ∧ B.natDegree ≤ p - 1 ∧
       IsUnit (B.coeff 0) ∧ (∀ i, 0 < i → (p : O) ∣ B.coeff i) ∧
-      (Polynomial.derivative A * B - A * Polynomial.derivative B) ^ 2 *
-          (4 * Polynomial.X ^ 3 + Polynomial.C b2 * Polynomial.X ^ 2 +
-            Polynomial.C (2 * b4) * Polynomial.X + Polynomial.C b6) =
-        Polynomial.C (la ^ 2) * (4 * A ^ 3 * B + Polynomial.C b2 * A ^ 2 * B ^ 2 +
-          Polynomial.C (2 * b4) * A * B ^ 3 + Polynomial.C b6 * B ^ 4) ∧
+      (𝒞                     A * B - A * 𝒞                     B) ^ 2 *
+          (4 * 𝒢            ^ 3 + 𝒜            b2 * 𝒢            ^ 2 +
+            𝒜            (2 * b4) * 𝒢            + 𝒜            b6) =
+        𝒜            (la ^ 2) * (4 * A ^ 3 * B + 𝒜            b2 * A ^ 2 * B ^ 2 +
+          𝒜            (2 * b4) * A * B ^ 3 + 𝒜            b6 * B ^ 4) ∧
       ((m0 - 2 * n0) % 5 = 1 ∨ (m0 - 2 * n0) % 5 = 4 →
         A.coeff 0 = 0 ∧ A.eval t = t * B.eval t) ∧
       ((m0 - 2 * n0) % 5 = 2 ∨ (m0 - 2 * n0) % 5 = 3 →
@@ -2883,10 +2891,10 @@ theorem b12e_core {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
         + 2 * ((n : O) + 1) * u n))) :
     ∃ g H a b : O, IsUnit a ∧ IsUnit b ∧ IsUnit z ∧
       (p : O) ^ 2 ∣ g ^ 2 * a - b * lb ^ 2 ∧
-      (p : O) ^ 2 ∣ 5 * g - (5 * ∑ n ∈ Finset.range p, u n * z ^ n
-        - 2 * (p : O) * ∑ n ∈ Finset.range p, th n * z ^ n) ∧
-      (p : O) ^ 2 ∣ 5 * (z ^ (p - 1) * H) - (5 * ∑ n ∈ Finset.range p, u n * z ^ n
-        - (p : O) * ∑ n ∈ Finset.range p, th n * z ^ n) ∧
+      (p : O) ^ 2 ∣ 5 * g - (5 * ∑ n ∈ 𝒥            p, u n * z ^ n
+        - 2 * (p : O) * ∑ n ∈ 𝒥            p, th n * z ^ n) ∧
+      (p : O) ^ 2 ∣ 5 * (z ^ (p - 1) * H) - (5 * ∑ n ∈ 𝒥            p, u n * z ^ n
+        - (p : O) * ∑ n ∈ 𝒥            p, th n * z ^ n) ∧
       (p % 5 = 1 → (p : O) ^ 2 ∣ H ^ 2 * b ^ 2 * 1 - a ^ 2 * lb ^ 2 ∧
         (p : O) ∣ a * z ^ p - 1 * z * b) ∧
       (p % 5 = 4 → (p : O) ^ 2 ∣ H ^ 2 * b ^ 2 * z ^ 2 - a ^ 2 * lb ^ 2 ∧
@@ -2905,9 +2913,9 @@ theorem b12e_core {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
       + PowerSeries.C ((5 * t10) * (z * (1 + z))) * PowerSeries.X ^ 2
       + PowerSeries.C ((5 * t10) ^ 2 * z ^ 2) * PowerSeries.X ^ 3)
     (by simp [PowerSeries.constantCoeff_X])
-  have hFQ : ((1 + Polynomial.C ((5 * t10) ^ 2 * b2) * Polynomial.X
-      + Polynomial.C (2 * (5 * t10) ^ 2 * b4) * Polynomial.X ^ 2
-      + Polynomial.C ((5 * t10) ^ 2 * b6) * Polynomial.X ^ 3 : Polynomial O) : PowerSeries O)
+  have hFQ : ((1 + 𝒜            ((5 * t10) ^ 2 * b2) * 𝒢           
+      + 𝒜            (2 * (5 * t10) ^ 2 * b4) * 𝒢            ^ 2
+      + 𝒜            ((5 * t10) ^ 2 * b6) * 𝒢            ^ 3 : Polynomial O) : PowerSeries O)
       = 1 + PowerSeries.C ((5 * t10) ^ 2 * (1 + 6 * z + z ^ 2)) * PowerSeries.X
         + PowerSeries.C ((5 * t10) * (z * (1 + z))) * PowerSeries.X ^ 2
         + PowerSeries.C ((5 * t10) ^ 2 * z ^ 2) * PowerSeries.X ^ 3 := by
@@ -2916,27 +2924,27 @@ theorem b12e_core {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
       rw [hb4, ht]
       linear_combination ((5 * t10) * z * (1 + z)) * h2
     have e3 : (5 * t10) ^ 2 * b6 = (5 * t10) ^ 2 * z ^ 2 := by rw [hb6, ht]; ring
-    simp only [Polynomial.coe_add, Polynomial.coe_mul, Polynomial.coe_pow, Polynomial.coe_C,
-      Polynomial.coe_X, Polynomial.coe_one]
+    simp only [𝔒                 , 𝓰                 , 𝓯                 , 𝓳               ,
+      𝔘               , 𝕍                 ]
     rw [e1, e2, e3]
   have hL1 := OMA.B12lok.b12lok_L1app p hp5 m hm hloc hnu b2 b4 b6 ((5 * t10) ^ 2) hi4 _ rfl _ rfl
     G hG0 (by rw [hFQ]; exact hG) la lb hll hlb A Bq hAdeg hAp hAi hBdeg hB0 hBi hDGL
   obtain ⟨ib6, hib6⟩ := hb6u.exists_left_inv
-  have hqc : ((4 * Polynomial.X ^ 3 + Polynomial.C b2 * Polynomial.X ^ 2
-      + Polynomial.C (2 * b4) * Polynomial.X + Polynomial.C b6 : Polynomial O) : PowerSeries O)
+  have hqc : ((4 * 𝒢            ^ 3 + 𝒜            b2 * 𝒢            ^ 2
+      + 𝒜            (2 * b4) * 𝒢            + 𝒜            b6 : Polynomial O) : PowerSeries O)
       = 4 * PowerSeries.X ^ 3 + PowerSeries.C b2 * PowerSeries.X ^ 2
         + PowerSeries.C (2 * b4) * PowerSeries.X + PowerSeries.C b6 := by
-    have h4C : (4 : Polynomial O) = Polynomial.C 4 := (map_ofNat Polynomial.C 4).symm
+    have h4C : (4 : Polynomial O) = 𝒜            4 := (map_ofNat 𝒜            4).symm
     rw [h4C]
-    simp only [Polynomial.coe_add, Polynomial.coe_mul, Polynomial.coe_pow, Polynomial.coe_C,
-      Polynomial.coe_X]
+    simp only [𝔒                 , 𝓰                 , 𝓯                 , 𝓳               ,
+      𝔘               ]
     rw [show (PowerSeries.C (4 : O)) = 4 from map_ofNat _ 4]
   obtain ⟨H, hH0, hH⟩ := b12br_sqrt_exists ((5 * t10) ^ 2) hi4
     (PowerSeries.C ib6 * (4 * PowerSeries.X ^ 3 + PowerSeries.C b2 * PowerSeries.X ^ 2
         + PowerSeries.C (2 * b4) * PowerSeries.X + PowerSeries.C b6))
     (by simp [PowerSeries.constantCoeff_X, hib6])
-  have hHq : H ^ 2 * ((4 * Polynomial.X ^ 3 + Polynomial.C b2 * Polynomial.X ^ 2
-      + Polynomial.C (2 * b4) * Polynomial.X + Polynomial.C b6 : Polynomial O) : PowerSeries O)
+  have hHq : H ^ 2 * ((4 * 𝒢            ^ 3 + 𝒜            b2 * 𝒢            ^ 2
+      + 𝒜            (2 * b4) * 𝒢            + 𝒜            b6 : Polynomial O) : PowerSeries O)
       = PowerSeries.C b6 := by
     rw [hqc]
     have hCC : PowerSeries.C ib6 * PowerSeries.C b6 = (1 : PowerSeries O) := by
@@ -2987,7 +2995,7 @@ theorem b12e_core {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     rw [ht]
     exact Odd.neg_pow ⟨m, hm⟩ z
   have eA := b12e_evalA (p : O) (p - 1) A (by omega) (fun i hi1 hi2 => hAi i hi1 (by omega)) t
-  rw [Nat.sub_add_cancel hp.one_lt.le] at eA
+  rw [𝔤                  hp.one_lt.le] at eA
   obtain ⟨c1, hc1⟩ := eA
   obtain ⟨c2, hc2⟩ := b12e_evalB (p : O) Bq hBi t
   refine ⟨PowerSeries.coeff m G, PowerSeries.coeff (p - 1) H, A.coeff p, Bq.coeff 0, hAp, hB0,
@@ -3011,7 +3019,7 @@ theorem b12e_core {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
       exact ⟨c, by linear_combination hc⟩
     · exact ⟨c1 + z * c2, by
         linear_combination hc1 + z * hc2 - hAt + hA0 + A.coeff p * htp
-          - Polynomial.eval t Bq * ht⟩
+          - 𝓵               t Bq * ht⟩
   · intro h54
     have hjj : (m0 - 2 * n0) % 5 = 2 ∨ (m0 - 2 * n0) % 5 = 3 := by
       rcases hj with h | h | h | h | h
@@ -3046,11 +3054,11 @@ theorem b12e_kern {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     (hglob : ∃ A B : Polynomial O, A.natDegree ≤ p ∧ IsUnit (A.coeff p) ∧
       (∀ i, 0 < i → i < p → (p : O) ∣ A.coeff i) ∧ B.natDegree ≤ p - 1 ∧
       IsUnit (B.coeff 0) ∧ (∀ i, 0 < i → (p : O) ∣ B.coeff i) ∧
-      (Polynomial.derivative A * B - A * Polynomial.derivative B) ^ 2 *
-          (4 * Polynomial.X ^ 3 + Polynomial.C b2 * Polynomial.X ^ 2 +
-            Polynomial.C (2 * b4) * Polynomial.X + Polynomial.C b6) =
-        Polynomial.C (la ^ 2) * (4 * A ^ 3 * B + Polynomial.C b2 * A ^ 2 * B ^ 2 +
-          Polynomial.C (2 * b4) * A * B ^ 3 + Polynomial.C b6 * B ^ 4) ∧
+      (𝒞                     A * B - A * 𝒞                     B) ^ 2 *
+          (4 * 𝒢            ^ 3 + 𝒜            b2 * 𝒢            ^ 2 +
+            𝒜            (2 * b4) * 𝒢            + 𝒜            b6) =
+        𝒜            (la ^ 2) * (4 * A ^ 3 * B + 𝒜            b2 * A ^ 2 * B ^ 2 +
+          𝒜            (2 * b4) * A * B ^ 3 + 𝒜            b6 * B ^ 4) ∧
       ((m0 - 2 * n0) % 5 = 1 ∨ (m0 - 2 * n0) % 5 = 4 →
         A.coeff 0 = 0 ∧ A.eval t = t * B.eval t) ∧
       ((m0 - 2 * n0) % 5 = 2 ∨ (m0 - 2 * n0) % 5 = 3 →
@@ -3063,18 +3071,18 @@ theorem b12e_kern {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
       - ((11 * (n : O) ^ 2 + 33 * n + 25) * th (n + 1) + ((n : O) + 1) ^ 2 * th n
         - 2 * ((n : O) + 2) * u (n + 2) + (22 * (n : O) + 33) * u (n + 1)
         + 2 * ((n : O) + 1) * u n))) :
-    (p % 5 = 1 → (p : O) ^ 2 ∣ ((∑ n ∈ Finset.range p, u n * z ^ n) ^ 6
-        - 2 * (p : O) * (∑ n ∈ Finset.range p, u n * z ^ n) ^ 5
-          * ∑ n ∈ Finset.range p, th n * z ^ n) * z ^ 2 - (z ^ p) ^ 2 * lb ^ 6) ∧
-    (p % 5 = 4 → (p : O) ^ 2 ∣ ((∑ n ∈ Finset.range p, u n * z ^ n) ^ 6
-        - 2 * (p : O) * (∑ n ∈ Finset.range p, u n * z ^ n) ^ 5
-          * ∑ n ∈ Finset.range p, th n * z ^ n) * z ^ 4 - (z ^ p) ^ 2 * lb ^ 6) := by
+    (p % 5 = 1 → (p : O) ^ 2 ∣ ((∑ n ∈ 𝒥            p, u n * z ^ n) ^ 6
+        - 2 * (p : O) * (∑ n ∈ 𝒥            p, u n * z ^ n) ^ 5
+          * ∑ n ∈ 𝒥            p, th n * z ^ n) * z ^ 2 - (z ^ p) ^ 2 * lb ^ 6) ∧
+    (p % 5 = 4 → (p : O) ^ 2 ∣ ((∑ n ∈ 𝒥            p, u n * z ^ n) ^ 6
+        - 2 * (p : O) * (∑ n ∈ 𝒥            p, u n * z ^ n) ^ 5
+          * ∑ n ∈ 𝒥            p, th n * z ^ n) * z ^ 4 - (z ^ p) ^ 2 * lb ^ 6) := by
   obtain ⟨g, H, a, b, ha, hb, hzu, hL1, hB1, hB2, h1, h4⟩ := b12e_core p hp13 hloc hnu k hk t10
     ht10 z hz t ht b2 b4 b6 hb2 hb4 hb6 m0 n0 hmn la lb hll hlb hglob u th hu0 hu1 hur hth0 hth1
     hrel
   have h5 : IsUnit (5 : O) := IsUnit.of_mul_eq_one (2 * t10) (by linear_combination ht10)
   have hzz : z ^ (p - 1) * z = z ^ p := by
-    rw [← pow_succ, Nat.sub_add_cancel (Fact.out : p.Prime).one_lt.le]
+    rw [← pow_succ, 𝔤                  (Fact.out : p.Prime).one_lt.le]
   constructor
   · intro h51
     obtain ⟨c, hc⟩ := b12e_finK p g H a b lb _ _ (z ^ (p - 1)) 1 ha hb h5 hL1 (h1 h51).1 hB1 hB2
@@ -3099,11 +3107,11 @@ theorem b12e_satzE {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     (hglob : ∃ A B : Polynomial O, A.natDegree ≤ p ∧ IsUnit (A.coeff p) ∧
       (∀ i, 0 < i → i < p → (p : O) ∣ A.coeff i) ∧ B.natDegree ≤ p - 1 ∧
       IsUnit (B.coeff 0) ∧ (∀ i, 0 < i → (p : O) ∣ B.coeff i) ∧
-      (Polynomial.derivative A * B - A * Polynomial.derivative B) ^ 2 *
-          (4 * Polynomial.X ^ 3 + Polynomial.C b2 * Polynomial.X ^ 2 +
-            Polynomial.C (2 * b4) * Polynomial.X + Polynomial.C b6) =
-        Polynomial.C (la ^ 2) * (4 * A ^ 3 * B + Polynomial.C b2 * A ^ 2 * B ^ 2 +
-          Polynomial.C (2 * b4) * A * B ^ 3 + Polynomial.C b6 * B ^ 4) ∧
+      (𝒞                     A * B - A * 𝒞                     B) ^ 2 *
+          (4 * 𝒢            ^ 3 + 𝒜            b2 * 𝒢            ^ 2 +
+            𝒜            (2 * b4) * 𝒢            + 𝒜            b6) =
+        𝒜            (la ^ 2) * (4 * A ^ 3 * B + 𝒜            b2 * A ^ 2 * B ^ 2 +
+          𝒜            (2 * b4) * A * B ^ 3 + 𝒜            b6 * B ^ 4) ∧
       ((m0 - 2 * n0) % 5 = 1 ∨ (m0 - 2 * n0) % 5 = 4 →
         A.coeff 0 = 0 ∧ A.eval t = t * B.eval t) ∧
       ((m0 - 2 * n0) % 5 = 2 ∨ (m0 - 2 * n0) % 5 = 3 →
@@ -3116,22 +3124,22 @@ theorem b12e_satzE {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
       - ((11 * (n : O) ^ 2 + 33 * n + 25) * th (n + 1) + ((n : O) + 1) ^ 2 * th n
         - 2 * ((n : O) + 2) * u (n + 2) + (22 * (n : O) + 33) * u (n + 1)
         + 2 * ((n : O) + 1) * u n)))
-    (s : O) (hM : (p : O) ^ 2 ∣ (∑ n ∈ Finset.range p, u n * z ^ n) * (z ^ p - s)
-      + (p : O) * z ^ p * ∑ n ∈ Finset.range p, th n * z ^ n) :
-    (p % 5 = 1 → (p : O) ^ 2 ∣ (∑ n ∈ Finset.range p, u n * z ^ n) ^ 6 * z ^ 2 - lb ^ 6 * s ^ 2 ∧
-      (p : O) ∣ (∑ n ∈ Finset.range p, u n * z ^ n) ^ 2 * z - lb ^ 2 * s) ∧
-    (p % 5 = 4 → (p : O) ^ 2 ∣ (∑ n ∈ Finset.range p, u n * z ^ n) ^ 6 * z ^ 4 - lb ^ 6 * s ^ 2 ∧
-      (p : O) ∣ (∑ n ∈ Finset.range p, u n * z ^ n) ^ 2 * z + lb ^ 2 * s) := by
+    (s : O) (hM : (p : O) ^ 2 ∣ (∑ n ∈ 𝒥            p, u n * z ^ n) * (z ^ p - s)
+      + (p : O) * z ^ p * ∑ n ∈ 𝒥            p, th n * z ^ n) :
+    (p % 5 = 1 → (p : O) ^ 2 ∣ (∑ n ∈ 𝒥            p, u n * z ^ n) ^ 6 * z ^ 2 - lb ^ 6 * s ^ 2 ∧
+      (p : O) ∣ (∑ n ∈ 𝒥            p, u n * z ^ n) ^ 2 * z - lb ^ 2 * s) ∧
+    (p % 5 = 4 → (p : O) ^ 2 ∣ (∑ n ∈ 𝒥            p, u n * z ^ n) ^ 6 * z ^ 4 - lb ^ 6 * s ^ 2 ∧
+      (p : O) ∣ (∑ n ∈ 𝒥            p, u n * z ^ n) ^ 2 * z + lb ^ 2 * s) := by
   obtain ⟨g, H, a, b, ha, hb, hzu, hL1, hB1, hB2, h1, h4⟩ := b12e_core p hp13 hloc hnu k hk t10
     ht10 z hz t ht b2 b4 b6 hb2 hb4 hb6 m0 n0 hmn la lb hll hlb hglob u th hu0 hu1 hur hth0 hth1
     hrel
   obtain ⟨hK1, hK4⟩ := b12e_kern p hp13 hloc hnu k hk t10 ht10 z hz t ht b2 b4 b6 hb2 hb4 hb6
     m0 n0 hmn la lb hll hlb hglob u th hu0 hu1 hur hth0 hth1 hrel
   have h5 : IsUnit (5 : O) := IsUnit.of_mul_eq_one (2 * t10) (by linear_combination ht10)
-  have hg : (p : O) ∣ g - ∑ n ∈ Finset.range p, u n * z ^ n := by
+  have hg : (p : O) ∣ g - ∑ n ∈ 𝒥            p, u n * z ^ n := by
     obtain ⟨c, hc⟩ := hB1
     exact b12e_dvd_cancel _ 5 _ h5
-      ⟨(p : O) * c - 2 * ∑ n ∈ Finset.range p, th n * z ^ n, by linear_combination hc⟩
+      ⟨(p : O) * c - 2 * ∑ n ∈ 𝒥            p, th n * z ^ n, by linear_combination hc⟩
   constructor
   · intro h51
     obtain ⟨hd, hE⟩ := b12e_finE p hloc hnu _ _ (z ^ 2) (z ^ p) s lb (hzu.pow p) hlb (hK1 h51) hM
@@ -3159,11 +3167,11 @@ theorem b12e_satzE_fix {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     (hglob : ∃ A B : Polynomial O, A.natDegree ≤ p ∧ IsUnit (A.coeff p) ∧
       (∀ i, 0 < i → i < p → (p : O) ∣ A.coeff i) ∧ B.natDegree ≤ p - 1 ∧
       IsUnit (B.coeff 0) ∧ (∀ i, 0 < i → (p : O) ∣ B.coeff i) ∧
-      (Polynomial.derivative A * B - A * Polynomial.derivative B) ^ 2 *
-          (4 * Polynomial.X ^ 3 + Polynomial.C b2 * Polynomial.X ^ 2 +
-            Polynomial.C (2 * b4) * Polynomial.X + Polynomial.C b6) =
-        Polynomial.C (la ^ 2) * (4 * A ^ 3 * B + Polynomial.C b2 * A ^ 2 * B ^ 2 +
-          Polynomial.C (2 * b4) * A * B ^ 3 + Polynomial.C b6 * B ^ 4) ∧
+      (𝒞                     A * B - A * 𝒞                     B) ^ 2 *
+          (4 * 𝒢            ^ 3 + 𝒜            b2 * 𝒢            ^ 2 +
+            𝒜            (2 * b4) * 𝒢            + 𝒜            b6) =
+        𝒜            (la ^ 2) * (4 * A ^ 3 * B + 𝒜            b2 * A ^ 2 * B ^ 2 +
+          𝒜            (2 * b4) * A * B ^ 3 + 𝒜            b6 * B ^ 4) ∧
       ((m0 - 2 * n0) % 5 = 1 ∨ (m0 - 2 * n0) % 5 = 4 →
         A.coeff 0 = 0 ∧ A.eval t = t * B.eval t) ∧
       ((m0 - 2 * n0) % 5 = 2 ∨ (m0 - 2 * n0) % 5 = 3 →
@@ -3176,11 +3184,11 @@ theorem b12e_satzE_fix {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
       - ((11 * (n : O) ^ 2 + 33 * n + 25) * th (n + 1) + ((n : O) + 1) ^ 2 * th n
         - 2 * ((n : O) + 2) * u (n + 2) + (22 * (n : O) + 33) * u (n + 1)
         + 2 * ((n : O) + 1) * u n)))
-    (s : O) (hM : (p : O) ^ 2 ∣ (∑ n ∈ Finset.range p, u n * z ^ n) * (z ^ p - s)
-      + (p : O) * z ^ p * ∑ n ∈ Finset.range p, th n * z ^ n)
+    (s : O) (hM : (p : O) ^ 2 ∣ (∑ n ∈ 𝒥            p, u n * z ^ n) * (z ^ p - s)
+      + (p : O) * z ^ p * ∑ n ∈ 𝒥            p, th n * z ^ n)
     (hs1 : p % 5 = 1 → s = z) (hs4 : p % 5 = 4 → s * z = -1) :
-    (p % 5 = 1 → (p : O) ^ 2 ∣ (∑ n ∈ Finset.range p, u n * z ^ n) ^ 2 - lb ^ 2) ∧
-    (p % 5 = 4 → (p : O) ^ 2 ∣ (z * ∑ n ∈ Finset.range p, u n * z ^ n) ^ 2 - lb ^ 2) := by
+    (p % 5 = 1 → (p : O) ^ 2 ∣ (∑ n ∈ 𝒥            p, u n * z ^ n) ^ 2 - lb ^ 2) ∧
+    (p % 5 = 4 → (p : O) ^ 2 ∣ (z * ∑ n ∈ 𝒥            p, u n * z ^ n) ^ 2 - lb ^ 2) := by
   have hp : p.Prime := Fact.out
   obtain ⟨E1, E4⟩ := b12e_satzE p hp13 hloc hnu k hk t10 ht10 z hz t ht b2 b4 b6 hb2 hb4 hb6 gt
     hgt m0 n0 hmn la lb hla hll hlb hglob u th hu0 hu1 hur hth0 hth1 hrel s hM
@@ -3249,74 +3257,74 @@ lemma local_id (n k : ℕ) :
     simp [Fq, Gq, Qq]
     field_simp
     ring
-  · have hn : (0 : ℚ) ≤ n := Nat.cast_nonneg n
-    have hj : (0 : ℚ) ≤ j := Nat.cast_nonneg j
+  · have hn : (0 : ℚ) ≤ n := 𝔦               n
+    have hj : (0 : ℚ) ≤ j := 𝔦               j
     have r2 : ((n : ℚ) + 2) * (((n + 1).choose j : ℕ) : ℚ)
         = (((n + 2).choose (j + 1) : ℕ) : ℚ) * ((j : ℚ) + 1) := by
       have h : (n + 2) * (n + 1).choose j = (n + 2).choose (j + 1) * (j + 1) :=
-        Nat.add_one_mul_choose_eq (n + 1) j
-      have h' := congrArg (Nat.cast : ℕ → ℚ) h
+        𝓢                         (n + 1) j
+      have h' := congrArg (𝓓        : ℕ → ℚ) h
       push_cast at h'
       linear_combination h'
     have r1 : (((n + 1).choose (j + 1) : ℕ) : ℚ) * ((j : ℚ) + 1)
         = (((n + 1).choose j : ℕ) : ℚ) * ((n : ℚ) + 1 - j) := by
       by_cases hjn : j ≤ n + 1
       · have h := Nat.choose_succ_right_eq (n + 1) j
-        have h' := congrArg (Nat.cast : ℕ → ℚ) h
-        push_cast [Nat.cast_sub hjn] at h'
+        have h' := congrArg (𝓓        : ℕ → ℚ) h
+        push_cast [𝔜            hjn] at h'
         linear_combination h'
-      · rw [Nat.choose_eq_zero_of_lt (show n + 1 < j + 1 by omega),
-          Nat.choose_eq_zero_of_lt (show n + 1 < j by omega)]
+      · rw [𝒸                        (show n + 1 < j + 1 by omega),
+          𝒸                        (show n + 1 < j by omega)]
         simp
     have r0 : (((n).choose (j + 1) : ℕ) : ℚ) * ((n : ℚ) + 1)
         = (((n + 1).choose (j + 1) : ℕ) : ℚ) * ((n : ℚ) - j) := by
       by_cases hjn : j ≤ n
-      · have h := Nat.choose_mul_succ_eq n (j + 1)
+      · have h := 𝓬                      n (j + 1)
         rw [show n + 1 - (j + 1) = n - j by omega] at h
-        have h' := congrArg (Nat.cast : ℕ → ℚ) h
-        push_cast [Nat.cast_sub hjn] at h'
+        have h' := congrArg (𝓓        : ℕ → ℚ) h
+        push_cast [𝔜            hjn] at h'
         linear_combination h'
-      · rw [Nat.choose_eq_zero_of_lt (show n < j + 1 by omega),
-          Nat.choose_eq_zero_of_lt (show n + 1 < j + 1 by omega)]
+      · rw [𝒸                        (show n < j + 1 by omega),
+          𝒸                        (show n + 1 < j + 1 by omega)]
         simp
     have rw1 : (((n + (j + 1)).choose (j + 1) : ℕ) : ℚ) * ((n : ℚ) + j + 2)
         = (((n + 1 + (j + 1)).choose (j + 1) : ℕ) : ℚ) * ((n : ℚ) + 1) := by
-      have h := Nat.choose_mul_succ_eq (n + (j + 1)) (j + 1)
+      have h := 𝓬                      (n + (j + 1)) (j + 1)
       rw [show n + (j + 1) + 1 - (j + 1) = n + 1 by omega,
         show n + (j + 1) + 1 = n + 1 + (j + 1) by omega] at h
-      have h' := congrArg (Nat.cast : ℕ → ℚ) h
+      have h' := congrArg (𝓓        : ℕ → ℚ) h
       push_cast at h'
       linear_combination h'
     have rw2 : (((n + 1 + (j + 1)).choose (j + 1) : ℕ) : ℚ) * ((n : ℚ) + j + 3)
         = (((n + 2 + (j + 1)).choose (j + 1) : ℕ) : ℚ) * ((n : ℚ) + 2) := by
-      have h := Nat.choose_mul_succ_eq (n + 1 + (j + 1)) (j + 1)
+      have h := 𝓬                      (n + 1 + (j + 1)) (j + 1)
       rw [show n + 1 + (j + 1) + 1 - (j + 1) = n + 2 by omega,
         show n + 1 + (j + 1) + 1 = n + 2 + (j + 1) by omega] at h
-      have h' := congrArg (Nat.cast : ℕ → ℚ) h
+      have h' := congrArg (𝓓        : ℕ → ℚ) h
       push_cast at h'
       linear_combination h'
     have rw1' : ((n : ℚ) + j + 2) * (((n + (j + 1)).choose (j + 1) : ℕ) : ℚ)
         = (((n + (j + 1 + 1)).choose (j + 1 + 1) : ℕ) : ℚ) * ((j : ℚ) + 2) := by
-      have h := Nat.add_one_mul_choose_eq (n + (j + 1)) (j + 1)
+      have h := 𝓢                         (n + (j + 1)) (j + 1)
       rw [show n + (j + 1) + 1 = n + (j + 1 + 1) by omega] at h
-      have h' := congrArg (Nat.cast : ℕ → ℚ) h
+      have h' := congrArg (𝓓        : ℕ → ℚ) h
       push_cast at h'
       linear_combination h'
     have K := key_alg (n : ℚ) (j : ℚ) _ _ _ _ _ _ _ _ hn hj r2 r1 r0 rw1 rw2 rw1'
-    simp only [Fq, Gq, Qq, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
+    simp only [Fq, Gq, Qq, 𝓷                 , 𝔂           , 𝔁           , 𝔩             ]
     linear_combination K
 lemma beta_q (m M : ℕ) (h : m ≤ M) :
-    ((beta m : ℤ) : ℚ) = ∑ k ∈ Finset.range (M + 1), Fq m k := by
-  have e : ((beta m : ℤ) : ℚ) = ∑ k ∈ Finset.range (m + 1), Fq m k := by
-    simp only [beta, Fq, Int.cast_sum, Int.cast_mul, Int.cast_pow, Int.cast_natCast, Nat.cast_mul, Nat.cast_pow]
+    ((beta m : ℤ) : ℚ) = ∑ k ∈ 𝒥            (M + 1), Fq m k := by
+  have e : ((beta m : ℤ) : ℚ) = ∑ k ∈ 𝒥            (m + 1), Fq m k := by
+    simp only [beta, Fq, 𝔫           , 𝔭           , 𝔬           , 𝔥               , 𝔟           , 𝔞           ]
   rw [e]
-  apply Finset.sum_subset
+  apply 𝓌                
   · intro x hx
-    simp only [Finset.mem_range] at hx ⊢
+    simp only [𝒩               ] at hx ⊢
     omega
   · intro k hk hk'
-    simp only [Finset.mem_range] at hk hk'
-    simp [Fq, Nat.choose_eq_zero_of_lt (show m < k by omega)]
+    simp only [𝒩               ] at hk hk'
+    simp [Fq, 𝒸                        (show m < k by omega)]
 theorem beta_rec (n : ℕ) :
     ((n : ℤ) + 2) ^ 2 * beta (n + 2)
       = (11 * (n : ℤ) ^ 2 + 33 * n + 25) * beta (n + 1) + ((n : ℤ) + 1) ^ 2 * beta n := by
@@ -3325,79 +3333,79 @@ theorem beta_rec (n : ℕ) :
         + ((n : ℚ) + 1) ^ 2 * ((beta n : ℤ) : ℚ) := by
     rw [beta_q (n + 2) (n + 2) le_rfl, beta_q (n + 1) (n + 2) (by omega),
       beta_q n (n + 2) (by omega)]
-    have hs : ∑ k ∈ Finset.range (n + 2 + 1), (((n : ℚ) + 2) ^ 2 * Fq (n + 2) k
+    have hs : ∑ k ∈ 𝒥            (n + 2 + 1), (((n : ℚ) + 2) ^ 2 * Fq (n + 2) k
         - (11 * (n : ℚ) ^ 2 + 33 * n + 25) * Fq (n + 1) k - ((n : ℚ) + 1) ^ 2 * Fq n k)
         = Gq n (n + 2 + 1) - Gq n 0 := by
-      rw [← Finset.sum_range_sub (Gq n) (n + 2 + 1)]
-      exact Finset.sum_congr rfl (fun k _ => local_id n k)
+      rw [← 𝕕                    (Gq n) (n + 2 + 1)]
+      exact 𝓁                rfl (fun k _ => local_id n k)
     have hG0 : Gq n 0 = 0 := by unfold Gq; simp
-    have hc : (n + 1).choose (n + 2 + 1 - 1) = 0 := Nat.choose_eq_zero_of_lt (by omega)
+    have hc : (n + 1).choose (n + 2 + 1 - 1) = 0 := 𝒸                        (by omega)
     have hG3 : Gq n (n + 2 + 1) = 0 := by unfold Gq; rw [hc]; simp
-    rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
-      ← Finset.mul_sum, hG0, hG3] at hs
+    rw [𝔓                     , 𝔓                     , ← 𝓐             , ← 𝓐             ,
+      ← 𝓐             , hG0, hG3] at hs
     linear_combination hs
   exact_mod_cast key
 theorem beta_zero : beta 0 = 1 := by
   simp [beta]
 theorem beta_one : beta 1 = 3 := by
-  simp [beta, Finset.sum_range_succ]
+  simp [beta, 𝒰                    ]
 lemma beta_zmod (p m : ℕ) : ((beta m : ℤ) : ZMod p)
-    = ∑ j ∈ Finset.range (m + 1), ((m.choose j : ℕ) : ZMod p) ^ 2 * ((m + j).choose j : ℕ) := by
-  simp only [beta, Int.cast_sum, Int.cast_mul, Int.cast_pow, Int.cast_natCast, Nat.cast_mul, Nat.cast_pow]
+    = ∑ j ∈ 𝒥            (m + 1), ((m.choose j : ℕ) : ZMod p) ^ 2 * ((m + j).choose j : ℕ) := by
+  simp only [beta, 𝔫           , 𝔭           , 𝔬           , 𝔥               , 𝔟           , 𝔞           ]
 lemma luc (p a b : ℕ) [Fact p.Prime] :
     (((p * a).choose (p * b) : ℕ) : ZMod p) = ((a.choose b : ℕ) : ZMod p) :=
-  (ZMod.natCast_eq_natCast_iff _ _ _).mpr Choose.choose_mul_mul_modEq_choose_nat
+  (𝔊                           _ _ _).mpr Choose.choose_mul_mul_modEq_choose_nat
 theorem beta_pred_prime (p : ℕ) (hp : p.Prime) : ((beta (p - 1) : ℤ) : ZMod p) = 1 := by
   rw [beta_zmod]
-  have hsub : ({0} : Finset ℕ) ⊆ Finset.range (p - 1 + 1) := by
+  have hsub : ({0} : Finset ℕ) ⊆ 𝒥            (p - 1 + 1) := by
     intro x hx
-    simp only [Finset.mem_singleton] at hx
+    simp only [𝒵                   ] at hx
     simp [hx]
-  rw [← Finset.sum_subset hsub ?_]
+  rw [← 𝓌                 hsub ?_]
   · simp
   · intro j hj hj0
-    simp only [Finset.mem_range, Finset.mem_singleton] at hj hj0
+    simp only [𝒩               , 𝒵                   ] at hj hj0
     have hp2 := hp.two_le
     have hd : p ∣ (p - 1 + j).choose j := hp.dvd_choose (by omega) (by omega) (by omega)
-    rw [(ZMod.natCast_eq_zero_iff _ _).mpr hd]
+    rw [(𝓇                        _ _).mpr hd]
     ring
 theorem beta_prime (p : ℕ) (hp : p.Prime) : ((beta p : ℤ) : ZMod p) = 3 := by
   haveI := Fact.mk hp
   rw [beta_zmod]
   have hp0 := hp.ne_zero
-  have hsub : ({0, p} : Finset ℕ) ⊆ Finset.range (p + 1) := by
+  have hsub : ({0, p} : Finset ℕ) ⊆ 𝒥            (p + 1) := by
     intro x hx
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-    simp only [Finset.mem_range]
+    simp only [𝓒                , 𝒵                   ] at hx
+    simp only [𝒩               ]
     omega
-  rw [← Finset.sum_subset hsub ?_]
+  rw [← 𝓌                 hsub ?_]
   · have h21 : (((p + p).choose p : ℕ) : ZMod p) = 2 := by
       have h := luc p 2 1
       rw [mul_one, mul_two] at h
       rw [h]
       simp
     have hn1 : (0 : ℕ) ∉ ({p} : Finset ℕ) := by
-      simp only [Finset.mem_singleton]
+      simp only [𝒵                   ]
       omega
-    simp only [Finset.sum_insert hn1, Finset.sum_singleton]
-    simp only [Nat.choose_zero_right, Nat.choose_self, add_zero, Nat.cast_one, one_pow, mul_one,
+    simp only [𝓶                 hn1, 𝔙                   ]
+    simp only [𝓱                    , 𝔉              , add_zero, 𝔁           , one_pow, mul_one,
       one_mul, h21]
     norm_num
   · intro j hj hjs
-    simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_singleton, not_or] at hj hjs
+    simp only [𝒩               , 𝓒                , 𝒵                   , not_or] at hj hjs
     have hd : p ∣ p.choose j := hp.dvd_choose_self hjs.1 (by omega)
-    rw [(ZMod.natCast_eq_zero_iff _ _).mpr hd]
+    rw [(𝓇                        _ _).mpr hd]
     ring
 theorem beta_two_prime (p : ℕ) (hp : p.Prime) : ((beta (2 * p) : ℤ) : ZMod p) = 19 := by
   haveI := Fact.mk hp
   rw [beta_zmod]
   have hp0 := hp.ne_zero
-  have hsub : ({0, p, 2 * p} : Finset ℕ) ⊆ Finset.range (2 * p + 1) := by
+  have hsub : ({0, p, 2 * p} : Finset ℕ) ⊆ 𝒥            (2 * p + 1) := by
     intro x hx
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-    simp only [Finset.mem_range]
+    simp only [𝓒                , 𝒵                   ] at hx
+    simp only [𝒩               ]
     omega
-  rw [← Finset.sum_subset hsub ?_]
+  rw [← 𝓌                 hsub ?_]
   · have h21 : (((2 * p).choose p : ℕ) : ZMod p) = 2 := by
       have h := luc p 2 1
       rw [mul_one, mul_comm p 2] at h
@@ -3414,18 +3422,18 @@ theorem beta_two_prime (p : ℕ) (hp : p.Prime) : ((beta (2 * p) : ℤ) : ZMod p
       rw [h, show Nat.choose 4 2 = 6 from rfl]
       simp
     have hn1 : (0 : ℕ) ∉ ({p, 2 * p} : Finset ℕ) := by
-      simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+      simp only [𝓒                , 𝒵                   , not_or]
       omega
     have hn2 : p ∉ ({2 * p} : Finset ℕ) := by
-      simp only [Finset.mem_singleton]
+      simp only [𝒵                   ]
       omega
-    simp only [Finset.sum_insert hn1, Finset.sum_insert hn2, Finset.sum_singleton]
+    simp only [𝓶                 hn1, 𝓶                 hn2, 𝔙                   ]
     rw [h21, h31, h42]
-    simp only [Nat.choose_zero_right, Nat.choose_self, add_zero, Nat.cast_one, one_pow, mul_one,
+    simp only [𝓱                    , 𝔉              , add_zero, 𝔁           , one_pow, mul_one,
       one_mul]
     norm_num
   · intro x hx hxs
-    simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_singleton, not_or] at hx hxs
+    simp only [𝒩               , 𝓒                , 𝒵                   , not_or] at hx hxs
     have hmod : x % p ≠ 0 := by
       intro h0
       have h1 := Nat.mod_add_div x p
@@ -3435,9 +3443,9 @@ theorem beta_two_prime (p : ℕ) (hp : p.Prime) : ((beta (2 * p) : ℤ) : ZMod p
       generalize x / p = q at h1 h2
       interval_cases q <;> omega
     have hL := Choose.choose_modEq_choose_mod_mul_choose_div_nat (n := 2 * p) (k := x) (p := p)
-    rw [show 2 * p % p = 0 by simp, Nat.choose_eq_zero_of_lt (Nat.pos_of_ne_zero hmod),
+    rw [show 2 * p % p = 0 by simp, 𝒸                        (Nat.pos_of_ne_zero hmod),
       zero_mul] at hL
-    rw [(ZMod.natCast_eq_natCast_iff _ _ _).mpr hL]
+    rw [(𝔊                           _ _ _).mpr hL]
     simp
 end OMA.H4
 end
@@ -3453,7 +3461,7 @@ theorem b12u_unit_O {O : Type*} [CommRing O] (p : ℕ) (hp : p.Prime)
     obtain ⟨a, b, hab⟩ := (Prime.coprime_iff_not_dvd (Nat.prime_iff_prime_int.mp hp)).mpr hn
     apply hnu
     have h1 : ((a : ℤ) : O) * (p : O) + ((b : ℤ) : O) * (n : O) = 1 := by
-      have := congrArg (Int.cast : ℤ → O) hab
+      have := congrArg (𝓨        : ℤ → O) hab
       push_cast at this
       exact this
     rw [hc] at h1
@@ -3471,16 +3479,16 @@ theorem b12u_pick {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
         ((m0 - 2 * n0) % 5 = 2 ∨ (m0 - 2 * n0) % 5 = 3 → A.coeff 0 = -z * B.coeff 0 ∧ A.eval (-z) = 0))
     (hth0 : th 0 = 0) (hth1 : th 1 = 5) (hrel : ∀ n : ℕ, n + 2 < p → (p : ℤ) ∣ ((n : ℤ) + 2) ^ 2 * th (n + 2) - ((11 * (n : ℤ) ^ 2 + 33 * n + 25) * th (n + 1) + ((n : ℤ) + 1) ^ 2 * th n - 2 * ((n : ℤ) + 2) * beta (n + 2) + (22 * (n : ℤ) + 33) * beta (n + 1) + 2 * ((n : ℤ) + 1) * beta n))
     (hs1 : p % 5 = 1 → s = z) (hs4 : p % 5 = 4 → s * z = -1)
-    (hM : (p : O) ^ 2 ∣ (∑ n ∈ Finset.range p, ((beta n : ℤ) : O) * z ^ n) * (z ^ p - s) +
-      (p : O) * z ^ p * ∑ n ∈ Finset.range p, ((th n : ℤ) : O) * z ^ n)
+    (hM : (p : O) ^ 2 ∣ (∑ n ∈ 𝒥            p, ((beta n : ℤ) : O) * z ^ n) * (z ^ p - s) +
+      (p : O) * z ^ p * ∑ n ∈ 𝒥            p, ((th n : ℤ) : O) * z ^ n)
     (x0 : ℤ) (gt : O) (hgt : 5 * gt = 2 + 23 * k + 26 * k ^ 2 - 15 * k ^ 3 - 15 * k ^ 4 + 21 * k ^ 5 + 4 * k ^ 6 + 3 * k ^ 7)
     (m0 n0 : ℤ) (hmn : m0 ^ 2 + m0 * n0 + 4 * n0 ^ 2 = p) (la lb c : O) (hla : la = (m0 : O) + (n0 : O) * gt)
     (hll : la * lb = p) (hc : la = (p : O) * c) (hsum : la + lb = 2 * (x0 : O)) :
-    (p % 5 = 1 → (p : O) ^ 2 ∣ (∑ n ∈ Finset.range p, ((beta n : ℤ) : O) * z ^ n) ^ 2 -
+    (p % 5 = 1 → (p : O) ^ 2 ∣ (∑ n ∈ 𝒥            p, ((beta n : ℤ) : O) * z ^ n) ^ 2 -
       ((4 * x0 ^ 2 - 2 * p : ℤ) : O)) ∧
-    (p % 5 = 4 → (p : O) ^ 2 ∣ (z * ∑ n ∈ Finset.range p, ((beta n : ℤ) : O) * z ^ n) ^ 2 -
+    (p % 5 = 4 → (p : O) ^ 2 ∣ (z * ∑ n ∈ 𝒥            p, ((beta n : ℤ) : O) * z ^ n) ^ 2 -
       ((4 * x0 ^ 2 - 2 * p : ℤ) : O)) := by
-  have hp0 : (p : O) ≠ 0 := Nat.cast_ne_zero.mpr hpf.out.ne_zero
+  have hp0 : (p : O) ≠ 0 := 𝓉.mpr                hpf.out.ne_zero
   have hlb : IsUnit lb := by
     refine IsUnit.of_mul_eq_one c ?_
     have h1 : (p : O) * (c * lb - 1) = 0 := by linear_combination lb * hc.symm + hll
@@ -3488,11 +3496,11 @@ theorem b12u_pick {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     linear_combination h2
   have hg := hglob gt la lb m0 n0 hgt hmn hla hll hlb
   have hu0 : ((beta 0 : ℤ) : O) = 1 := by norm_num [beta]
-  have hu1 : ((beta 1 : ℤ) : O) = 3 := by norm_num [beta, Finset.sum_range_succ]
+  have hu1 : ((beta 1 : ℤ) : O) = 3 := by norm_num [beta, 𝒰                    ]
   have hur : ∀ n : ℕ, ((n : O) + 2) ^ 2 * ((beta (n + 2) : ℤ) : O)
       = (11 * (n : O) ^ 2 + 33 * n + 25) * ((beta (n + 1) : ℤ) : O) + ((n : O) + 1) ^ 2 * ((beta n : ℤ) : O) := by
     intro n
-    have h := congrArg (Int.cast : ℤ → O) (OMA.H4.beta_rec n)
+    have h := congrArg (𝓨        : ℤ → O) (OMA.H4.beta_rec n)
     push_cast at h
     exact h
   have hrel' : ∀ n : ℕ, n + 2 < p → (p : O) ^ 2 ∣ (p : O) * (((n : O) + 2) ^ 2 * ((th (n + 2) : ℤ) : O)
@@ -3502,7 +3510,7 @@ theorem b12u_pick {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
     intro n hn
     obtain ⟨d, hd⟩ := hrel n hn
     refine ⟨(d : O), ?_⟩
-    have h := congrArg (Int.cast : ℤ → O) hd
+    have h := congrArg (𝓨        : ℤ → O) hd
     push_cast at h
     linear_combination (p : O) * h
   have hconc := OMA.B12e.b12e_satzE_fix (O := O) p h13 hloc hnu k (by linear_combination hk) t ht z hz (-z) rfl
@@ -3522,7 +3530,7 @@ theorem b12u_pick {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
 theorem b12u_H3_of_ext : ∀ p : ℕ, p.Prime → 13 ≤ p → ∀ (O : Type) [CommRing O] [IsDomain O] [CharZero O],
     (∀ a : O, IsUnit a ∨ (p : O) ∣ a) → ¬ IsUnit (p : O) →
     ∀ (k t z s F Θ : O) (th : ℕ → ℤ), k ^ 8 + k ^ 7 + 7 * k ^ 6 - 7 * k ^ 5 + 7 * k ^ 3 + 7 * k ^ 2 - k + 1 = 0 → 10 * t = 1 → z = t ^ 3 * (875 - 1000 * k + 4625 * k ^ 2 + 3250 * k ^ 3 - 6750 * k ^ 4 + 4125 * k ^ 5 + 250 * k ^ 6 + 625 * k ^ 7) →
-    F = ∑ n ∈ Finset.range p, ((beta n : ℤ) : O) * z ^ n → Θ = ∑ n ∈ Finset.range p, ((th n : ℤ) : O) * z ^ n →
+    F = ∑ n ∈ 𝒥            p, ((beta n : ℤ) : O) * z ^ n → Θ = ∑ n ∈ 𝒥            p, ((th n : ℤ) : O) * z ^ n →
     (∀ (gt la lb : O) (m0 n0 : ℤ), 5 * gt = 2 + 23 * k + 26 * k ^ 2 - 15 * k ^ 3 - 15 * k ^ 4 + 21 * k ^ 5 + 4 * k ^ 6 + 3 * k ^ 7 → m0 ^ 2 + m0 * n0 + 4 * n0 ^ 2 = p → la = (m0 : O) + (n0 : O) * gt → la * lb = p → IsUnit lb →
       ∃ A B : O[X], A.natDegree ≤ p ∧ IsUnit (A.coeff p) ∧ (∀ i, 0 < i → i < p → (p : O) ∣ A.coeff i) ∧
         B.natDegree ≤ p - 1 ∧ IsUnit (B.coeff 0) ∧ (∀ i, 0 < i → (p : O) ∣ B.coeff i) ∧
@@ -3554,7 +3562,7 @@ theorem b12u_H3_of_ext : ∀ p : ℕ, p.Prime → 13 ≤ p → ∀ (O : Type) [C
     · norm_num at h
     · exact h
   have hxyO : (p : O) = (x0 : O) ^ 2 + 15 * (y0 : O) ^ 2 := by
-    have := congrArg (Int.cast : ℤ → O) hxy
+    have := congrArg (𝓨        : ℤ → O) hxy
     push_cast at this
     exact this
   obtain ⟨l1, hl1⟩ : ∃ l : O, l = ((x0 - y0 : ℤ) : O) + ((2 * y0 : ℤ) : O) * gt := ⟨_, rfl⟩

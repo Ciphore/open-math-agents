@@ -1,4 +1,15 @@
 import OMAStatements.S_mo_139274
+open ENNReal renaming ofReal → 𝒦,ofReal_le_ofReal → 𝓣,ofReal_add → 𝓯,ofReal_ne_top → 𝓹,toReal_ofReal → 𝔒,ofReal_zero → 𝔓,ofReal_pos → 𝔔,ofReal_lt_ofReal_iff → 𝔖,ofReal_eq_ofReal_iff → 𝔗,iInf_add → 𝔘,add_le_add_iff_right → 𝔙,add_le_add_iff_left → 𝔚,add_iInf → 𝔛
+open Finset renaming mem_filter → 𝒜,mem_univ → 𝒢,univ → 𝒥,mem_singleton → 𝒬,mem_image → 𝒯,sum_congr → 𝒰,mem_image_of_mem → 𝒳,mem_insert → 𝒴,mul_sum → 𝒵,eq_of_subset_of_card_le → 𝒶,sum_const → 𝒸,sum_filter_add_sum_filter_not → 𝒻,subset_univ → 𝓀,card_image_of_injective → 𝓁,subset_union_left → 𝓂,sum_add_distrib → 𝓃,insert_nonempty → 𝓅,card_singleton → 𝓇,card_univ → 𝓊,card_insert_of_notMem → 𝓌,sum_eq_single → 𝓍,singleton_nonempty → 𝓏,mem_insert_of_mem → 𝓐,card → 𝓒,sum_subset → 𝓔,sum_sub_distrib → 𝓖,image_singleton → 𝓗,sum_apply → 𝓘,subset_union_right → 𝓜,image_subset_image → 𝓠,mem_range → 𝓦,mem_insert_self → 𝓧,sum_pair → 𝓨,insert_subset → 𝓪,union_subset → 𝓬,image_insert → 𝓭,card_le_card → 𝓮,sum_image → 𝓳,card_pair → 𝓴,sum_div → 𝓷,card_attach → 𝓼,sum_nonneg → 𝓾,sum_insert → 𝓿,sum_filter → 𝔀,mem_attach → 𝔁,card_range → 𝔂,sum_sdiff → 𝔄,sum_comm → 𝔅,range → 𝔉,union_idempotent → 𝔜,union_comm → 𝔞,sum_le_sum → 𝔟,ssubset_iff_subset_ne → 𝔡,sort_nodup → 𝔢,pairwise_sort → 𝔣,not_nonempty_iff_eq_empty → 𝔤,not_nonempty_empty → 𝔥,notMem_empty → 𝔦,nonempty_of_ne_empty → 𝔧,mem_sort → 𝔨,mem_singleton_self → 𝔩,image_union → 𝔪,image_image → 𝔫,image_empty → 𝔬,eq_univ_of_card → 𝔭,card_sdiff_of_subset → 𝔮,card_pos → 𝔯,card_lt_card → 𝔰,card_le_univ → 𝔱
+open Finset.Nonempty renaming mono → 𝓢
+open Finset.Subset renaming refl → 𝒽,trans → 𝓈
+open Fintype renaming card_fin → 𝒿,card → 𝓙,sum_equiv → 𝓻,equivFin → 𝓽
+open Function renaming Injective → 𝓫,comp_apply → 𝓺
+open List renaming rel_of_pairwise_cons → 𝓉,mem_cons_self → 𝓋,mem_cons_of_mem → 𝓎,mem_cons → 𝓥,pairwise_cons → 𝓰,head?_cons → 𝓶,getLast_mem → 𝔇,nodup_cons → 𝕄,ne_nil_of_mem → 𝕆,mem_singleton → 𝕊,getLast_cons → 𝕌,getLast?_singleton → 𝕍,getLast?_eq_some_getLast → 𝕎,cons_ne_nil → 𝕏
+open Nat renaming mul_pos → 𝒾,reduceLeDiff → 𝔈,cast_pos → 𝔐
+open Option.some renaming injEq → 𝓑
+open Real renaming sin → 𝒞,sqrt → 𝒩,sin_pos_of_pos_of_lt_pi → 𝒪,norm_eq_abs → 𝒱,cos → 𝒲,sqrt_nonneg → 𝒷,sin_sq_add_cos_sq → 𝒹,sqrt_pos → 𝓆,sin_nonneg_of_nonneg_of_le_pi → 𝓓,arccos_cos → 𝓚,sqrt_sq → 𝓛,arccos_le_arccos → 𝓩,sq_sqrt → 𝓱,sin_sub → 𝓲,arccos_zero → 𝓵,sin_zero → 𝓸,arccos_nonneg → 𝔃,sin_add → 𝔊,cos_sub → 𝔍,cos_add → 𝔎,cos_abs → 𝔏,sqrt_lt' → 𝔲,sqrt_le_sqrt → 𝔳,sin_sub_pi → 𝔴,sin_arccos → 𝔵,pi_pos → 𝔶,cos_zero → 𝔷,cos_sq_add_sin_sq → 𝔸,cos_pi → 𝔹,cos_arccos → 𝔾,arccos_lt_arccos → 𝕀,arccos_le_pi → 𝕁,arccos_eq_zero → 𝕂,arccos → 𝕃
+
 
 open OMA.S_mo_139274
 
@@ -9,14 +20,14 @@ namespace OMA.P_mo_139274
 lemma euclidean_inner_eq {k : ℕ} (x y : EuclideanSpace ℝ (Fin k)) :
     inner ℝ x y = ∑ i, x.ofLp i * y.ofLp i := by
   rw [PiLp.inner_apply]
-  refine Finset.sum_congr rfl fun i _ => ?_
+  refine 𝒰                rfl fun i _ => ?_
   simp [mul_comm]
 
 lemma euclidean_norm_sq_eq {k : ℕ} (x : EuclideanSpace ℝ (Fin k)) :
     ‖x‖ ^ 2 = ∑ i, (x.ofLp i) ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp [Real.norm_eq_abs, sq_abs]
+  refine 𝒰                rfl fun i _ => ?_
+  simp [𝒱               , sq_abs]
 
 lemma inner_le_one_of_norm_one {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)}
     (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) : inner ℝ u v ≤ 1 := by
@@ -32,11 +43,11 @@ lemma neg_one_le_inner_of_norm_one {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)}
 
 lemma sphereDist_nonneg {k : ℕ} (u v : EuclideanSpace ℝ (Fin k)) :
     0 ≤ sphereDist u v :=
-  Real.arccos_nonneg _
+  𝔃                  _
 
 lemma sphereDist_le_pi {k : ℕ} (u v : EuclideanSpace ℝ (Fin k)) :
     sphereDist u v ≤ Real.pi :=
-  Real.arccos_le_pi _
+  𝕁                 _
 
 lemma sphereDist_comm {k : ℕ} (u v : EuclideanSpace ℝ (Fin k)) :
     sphereDist u v = sphereDist v u := by
@@ -48,12 +59,12 @@ lemma sphereDist_self {k : ℕ} {u : EuclideanSpace ℝ (Fin k)} (hu : ‖u‖ =
 
 lemma cos_sphereDist {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)}
     (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) :
-    Real.cos (sphereDist u v) = inner ℝ u v :=
-  Real.cos_arccos (neg_one_le_inner_of_norm_one hu hv) (inner_le_one_of_norm_one hu hv)
+    𝒲        (sphereDist u v) = inner ℝ u v :=
+  𝔾               (neg_one_le_inner_of_norm_one hu hv) (inner_le_one_of_norm_one hu hv)
 
 lemma sin_sphereDist {k : ℕ} (u v : EuclideanSpace ℝ (Fin k)) :
-    Real.sin (sphereDist u v) = Real.sqrt (1 - (inner ℝ u v) ^ 2) :=
-  Real.sin_arccos _
+    𝒞        (sphereDist u v) = 𝒩         (1 - (inner ℝ u v) ^ 2) :=
+  𝔵               _
 
 lemma eq_of_inner_eq_one {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)}
     (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (h : inner ℝ u v = 1) : u = v := by
@@ -66,7 +77,7 @@ lemma eq_of_inner_eq_one {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)}
 lemma eq_of_sphereDist_eq_zero {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)}
     (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (h : sphereDist u v = 0) : u = v := by
   have hc := cos_sphereDist hu hv
-  rw [h, Real.cos_zero] at hc
+  rw [h, 𝔷            ] at hc
   exact eq_of_inner_eq_one hu hv hc.symm
 
 lemma sphereDist_pos_of_ne {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)}
@@ -88,7 +99,7 @@ lemma sphereDist_lt_pi_of_ne_neg {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)}
   rcases lt_or_eq_of_le (sphereDist_le_pi u v) with hlt | heq
   · exact hlt
   · have hc := cos_sphereDist hu hv
-    rw [heq, Real.cos_pi] at hc
+    rw [heq, 𝔹          ] at hc
     exact absurd (eq_neg_of_inner_eq_neg_one hu hv hc.symm) hne
 
 /-- Spherical triangle inequality for unit vectors in `EuclideanSpace ℝ (Fin k)`. -/
@@ -106,17 +117,17 @@ lemma sphereDist_triangle {k : ℕ} {u v w : EuclideanSpace ℝ (Fin k)}
     set u' : EuclideanSpace ℝ (Fin k) := u - inner ℝ u v • v
     set w' : EuclideanSpace ℝ (Fin k) := w - inner ℝ v w • v
     have hu'_sq : ‖u'‖ ^ 2 = 1 - (inner ℝ u v) ^ 2 := by
-      rw [norm_sub_sq_real, hu, norm_smul, hv, Real.norm_eq_abs, mul_one,
+      rw [norm_sub_sq_real, hu, norm_smul, hv, 𝒱               , mul_one,
           inner_smul_right, sq_abs]
       ring
     have hw'_sq : ‖w'‖ ^ 2 = 1 - (inner ℝ v w) ^ 2 := by
-      rw [norm_sub_sq_real, hw, norm_smul, hv, Real.norm_eq_abs, mul_one,
+      rw [norm_sub_sq_real, hw, norm_smul, hv, 𝒱               , mul_one,
           inner_smul_right, real_inner_comm w v, sq_abs]
       ring
-    have hu'_norm : ‖u'‖ = Real.sqrt (1 - (inner ℝ u v) ^ 2) := by
-      rw [← hu'_sq, Real.sqrt_sq (norm_nonneg u')]
-    have hw'_norm : ‖w'‖ = Real.sqrt (1 - (inner ℝ v w) ^ 2) := by
-      rw [← hw'_sq, Real.sqrt_sq (norm_nonneg w')]
+    have hu'_norm : ‖u'‖ = 𝒩         (1 - (inner ℝ u v) ^ 2) := by
+      rw [← hu'_sq, 𝓛            (norm_nonneg u')]
+    have hw'_norm : ‖w'‖ = 𝒩         (1 - (inner ℝ v w) ^ 2) := by
+      rw [← hw'_sq, 𝓛            (norm_nonneg w')]
     have hinner_decomp : inner ℝ u w = inner ℝ u v * inner ℝ v w + inner ℝ u' w' := by
       have h1 : inner ℝ u' w' =
           inner ℝ u w - inner ℝ v w * inner ℝ u v - inner ℝ u v * inner ℝ v w +
@@ -130,12 +141,12 @@ lemma sphereDist_triangle {k : ℕ} {u v w : EuclideanSpace ℝ (Fin k)}
       have h := real_inner_le_norm (-u') w'
       rw [inner_neg_left, norm_neg] at h
       exact h
-    have hcos_le : Real.cos (α + β) ≤ inner ℝ u w := by
-      rw [Real.cos_add, cos_sphereDist hu hv, cos_sphereDist hv hw,
+    have hcos_le : 𝒲        (α + β) ≤ inner ℝ u w := by
+      rw [𝔎           , cos_sphereDist hu hv, cos_sphereDist hv hw,
           sin_sphereDist u v, sin_sphereDist v w, ← hu'_norm, ← hw'_norm]
       linarith
-    have harccos := Real.arccos_le_arccos hcos_le
-    rw [Real.arccos_cos hsum0 (le_of_lt hpi)] at harccos
+    have harccos := 𝓩                     hcos_le
+    rw [𝓚               hsum0 (le_of_lt hpi)] at harccos
     exact harccos
 
 /-- Additivity of `sphereDist` along any nonnegative unit combination `q = a • u + b • v`. -/
@@ -153,7 +164,7 @@ lemma sphereDist_add_of_nonneg_comb {k : ℕ} {u v q : EuclideanSpace ℝ (Fin k
     have hq_eq : q = (a + b) • u := by rw [hcomb, add_smul]
     have hab_norm : |a + b| = 1 := by
       have h1 : ‖(a + b) • u‖ = 1 := hq_eq ▸ hq
-      rw [norm_smul, hu, mul_one, Real.norm_eq_abs] at h1
+      rw [norm_smul, hu, mul_one, 𝒱               ] at h1
       exact h1
     have hab : a + b = 1 := by
       rw [abs_of_nonneg (add_nonneg ha hb)] at hab_norm
@@ -162,49 +173,49 @@ lemma sphereDist_add_of_nonneg_comb {k : ℕ} {u v q : EuclideanSpace ℝ (Fin k
     dsimp only [α, β, θ]
     rw [hqu, sphereDist_self hu, add_zero]
   · have hθpos : 0 < θ := lt_of_le_of_ne hθ0 (Ne.symm hθz)
-    have hsinθ : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθpos hlt
-    have hcosθ : inner ℝ u v = Real.cos θ := (cos_sphereDist hu hv).symm
-    have hnorm_ab : a ^ 2 + 2 * a * b * Real.cos θ + b ^ 2 = 1 := by
+    have hsinθ : 0 < 𝒞        θ := 𝒪                            hθpos hlt
+    have hcosθ : inner ℝ u v = 𝒲        θ := (cos_sphereDist hu hv).symm
+    have hnorm_ab : a ^ 2 + 2 * a * b * 𝒲        θ + b ^ 2 = 1 := by
       have h1 : ‖a • u + b • v‖ ^ 2 = 1 := by rw [← hcomb, hq, one_pow]
       rw [norm_add_sq_real, norm_smul, norm_smul, hu, hv, mul_one, mul_one,
-          Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs,
+          𝒱               , 𝒱               , sq_abs, sq_abs,
           inner_smul_left, inner_smul_right, RCLike.conj_to_real, hcosθ] at h1
       linarith
-    have huq : inner ℝ u q = a + b * Real.cos θ := by
+    have huq : inner ℝ u q = a + b * 𝒲        θ := by
       rw [hcomb, inner_add_right, inner_smul_right, inner_smul_right,
           real_inner_self_eq_norm_sq, hu, hcosθ]
       ring
-    have hqv : inner ℝ q v = a * Real.cos θ + b := by
+    have hqv : inner ℝ q v = a * 𝒲        θ + b := by
       rw [hcomb, inner_add_left, inner_smul_left, inner_smul_left,
           RCLike.conj_to_real, RCLike.conj_to_real,
           real_inner_self_eq_norm_sq, hv, hcosθ]
       ring
-    have hsinα : Real.sin α = b * Real.sin θ := by
+    have hsinα : 𝒞        α = b * 𝒞        θ := by
       rw [sin_sphereDist u q, huq]
-      have hsq : 1 - (a + b * Real.cos θ) ^ 2 = (b * Real.sin θ) ^ 2 := by
-        have hsc := Real.sin_sq_add_cos_sq θ
+      have hsq : 1 - (a + b * 𝒲        θ) ^ 2 = (b * 𝒞        θ) ^ 2 := by
+        have hsc := 𝒹                      θ
         nlinarith
-      rw [hsq, Real.sqrt_sq (mul_nonneg hb (le_of_lt hsinθ))]
-    have hsinβ : Real.sin β = a * Real.sin θ := by
+      rw [hsq, 𝓛            (mul_nonneg hb (le_of_lt hsinθ))]
+    have hsinβ : 𝒞        β = a * 𝒞        θ := by
       rw [sin_sphereDist q v, hqv]
-      have hsq : 1 - (a * Real.cos θ + b) ^ 2 = (a * Real.sin θ) ^ 2 := by
-        have hsc := Real.sin_sq_add_cos_sq θ
+      have hsq : 1 - (a * 𝒲        θ + b) ^ 2 = (a * 𝒞        θ) ^ 2 := by
+        have hsc := 𝒹                      θ
         nlinarith
-      rw [hsq, Real.sqrt_sq (mul_nonneg ha (le_of_lt hsinθ))]
-    have hcos_sum : Real.cos (α + β) = Real.cos θ := by
-      rw [Real.cos_add, cos_sphereDist hu hq, cos_sphereDist hq hv, huq, hqv, hsinα, hsinβ]
-      have hsc := Real.sin_sq_add_cos_sq θ
-      calc (a + b * Real.cos θ) * (a * Real.cos θ + b) - b * Real.sin θ * (a * Real.sin θ)
-          = (a ^ 2 + 2 * a * b * Real.cos θ + b ^ 2) * Real.cos θ +
-              a * b * (1 - (Real.sin θ ^ 2 + Real.cos θ ^ 2)) := by ring
-        _ = 1 * Real.cos θ + a * b * (1 - 1) := by rw [hnorm_ab, hsc]
-        _ = Real.cos θ := by ring
-    have hsin_sum : Real.sin (α + β) = Real.sin θ := by
-      rw [Real.sin_add, cos_sphereDist hu hq, cos_sphereDist hq hv, huq, hqv, hsinα, hsinβ]
-      calc b * Real.sin θ * (a * Real.cos θ + b) + (a + b * Real.cos θ) * (a * Real.sin θ)
-          = (a ^ 2 + 2 * a * b * Real.cos θ + b ^ 2) * Real.sin θ := by ring
-        _ = 1 * Real.sin θ := by rw [hnorm_ab]
-        _ = Real.sin θ := one_mul _
+      rw [hsq, 𝓛            (mul_nonneg ha (le_of_lt hsinθ))]
+    have hcos_sum : 𝒲        (α + β) = 𝒲        θ := by
+      rw [𝔎           , cos_sphereDist hu hq, cos_sphereDist hq hv, huq, hqv, hsinα, hsinβ]
+      have hsc := 𝒹                      θ
+      calc (a + b * 𝒲        θ) * (a * 𝒲        θ + b) - b * 𝒞        θ * (a * 𝒞        θ)
+          = (a ^ 2 + 2 * a * b * 𝒲        θ + b ^ 2) * 𝒲        θ +
+              a * b * (1 - (𝒞        θ ^ 2 + 𝒲        θ ^ 2)) := by ring
+        _ = 1 * 𝒲        θ + a * b * (1 - 1) := by rw [hnorm_ab, hsc]
+        _ = 𝒲        θ := by ring
+    have hsin_sum : 𝒞        (α + β) = 𝒞        θ := by
+      rw [𝔊           , cos_sphereDist hu hq, cos_sphereDist hq hv, huq, hqv, hsinα, hsinβ]
+      calc b * 𝒞        θ * (a * 𝒲        θ + b) + (a + b * 𝒲        θ) * (a * 𝒞        θ)
+          = (a ^ 2 + 2 * a * b * 𝒲        θ + b ^ 2) * 𝒞        θ := by ring
+        _ = 1 * 𝒞        θ := by rw [hnorm_ab]
+        _ = 𝒞        θ := one_mul _
     have hsum0 : 0 ≤ α + β := add_nonneg (sphereDist_nonneg u q) (sphereDist_nonneg q v)
     have hsum_le_2pi : α + β ≤ 2 * Real.pi := by
       linarith [sphereDist_le_pi u q, sphereDist_le_pi q v]
@@ -213,11 +224,11 @@ lemma sphereDist_add_of_nonneg_comb {k : ℕ} {u v q : EuclideanSpace ℝ (Fin k
       push Not at hge
       have h1 : 0 ≤ α + β - Real.pi := by linarith
       have h2 : α + β - Real.pi ≤ Real.pi := by linarith
-      have h3 : 0 ≤ Real.sin (α + β - Real.pi) := Real.sin_nonneg_of_nonneg_of_le_pi h1 h2
-      rw [Real.sin_sub_pi] at h3
+      have h3 : 0 ≤ 𝒞        (α + β - Real.pi) := 𝓓                                  h1 h2
+      rw [𝔴              ] at h3
       linarith
-    have h1 := Real.arccos_cos hsum0 (le_of_lt hsum_lt_pi)
-    have h2 := Real.arccos_cos hθ0 (le_of_lt hlt)
+    have h1 := 𝓚               hsum0 (le_of_lt hsum_lt_pi)
+    have h2 := 𝓚               hθ0 (le_of_lt hlt)
     rw [← h1, hcos_sum, h2]
 
 /-- Uniqueness of unit-speed spherical geodesics of length `< π` in `EuclideanSpace ℝ (Fin k)`. -/
@@ -225,32 +236,32 @@ lemma sphere_geodesic_eq {k : ℕ} {u v x : EuclideanSpace ℝ (Fin k)} {L t : �
     (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (hx : ‖x‖ = 1)
     (hL0 : 0 < L) (hLpi : L < Real.pi)
     (huv : sphereDist u v = L) (hux : sphereDist u x = t) (hxv : sphereDist x v = L - t) :
-    x = (Real.sin (L - t) / Real.sin L) • u + (Real.sin t / Real.sin L) • v := by
-  set α := Real.sin (L - t) / Real.sin L
-  set β := Real.sin t / Real.sin L
-  have hsinL : Real.sin L ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hL0 hLpi)
-  have hc_uv : inner ℝ u v = Real.cos L := by rw [← huv, cos_sphereDist hu hv]
-  have hc_ux : inner ℝ u x = Real.cos t := by rw [← hux, cos_sphereDist hu hx]
-  have hc_xv : inner ℝ x v = Real.cos (L - t) := by rw [← hxv, cos_sphereDist hx hv]
+    x = (𝒞        (L - t) / 𝒞        L) • u + (𝒞        t / 𝒞        L) • v := by
+  set α := 𝒞        (L - t) / 𝒞        L
+  set β := 𝒞        t / 𝒞        L
+  have hsinL : 𝒞        L ≠ 0 := ne_of_gt (𝒪                            hL0 hLpi)
+  have hc_uv : inner ℝ u v = 𝒲        L := by rw [← huv, cos_sphereDist hu hv]
+  have hc_ux : inner ℝ u x = 𝒲        t := by rw [← hux, cos_sphereDist hu hx]
+  have hc_xv : inner ℝ x v = 𝒲        (L - t) := by rw [← hxv, cos_sphereDist hx hv]
   have hcomb_sq : ‖α • u + β • v‖ ^ 2 = 1 := by
     rw [norm_add_sq_real, norm_smul, norm_smul, hu, hv, mul_one, mul_one,
-        Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs,
+        𝒱               , 𝒱               , sq_abs, sq_abs,
         inner_smul_left, inner_smul_right, RCLike.conj_to_real, hc_uv]
-    have h1 : Real.sin (L - t) = Real.sin L * Real.cos t - Real.cos L * Real.sin t :=
-      Real.sin_sub L t
-    have h2 := Real.sin_sq_add_cos_sq L
-    have h3 := Real.sin_sq_add_cos_sq t
-    have htrig : Real.sin (L - t) ^ 2 + 2 * Real.sin (L - t) * Real.sin t * Real.cos L +
-        Real.sin t ^ 2 = Real.sin L ^ 2 := by
+    have h1 : 𝒞        (L - t) = 𝒞        L * 𝒲        t - 𝒲        L * 𝒞        t :=
+      𝓲            L t
+    have h2 := 𝒹                      L
+    have h3 := 𝒹                      t
+    have htrig : 𝒞        (L - t) ^ 2 + 2 * 𝒞        (L - t) * 𝒞        t * 𝒲        L +
+        𝒞        t ^ 2 = 𝒞        L ^ 2 := by
       rw [h1]
-      linear_combination Real.sin L ^ 2 * h3 - Real.sin t ^ 2 * h2
+      linear_combination 𝒞        L ^ 2 * h3 - 𝒞        t ^ 2 * h2
     simp only [α, β]
     field_simp [hsinL]
     linarith
   have hinner_x : inner ℝ x (α • u + β • v) = 1 := by
     rw [inner_add_right, inner_smul_right, inner_smul_right,
         real_inner_comm u x, hc_ux, hc_xv]
-    have h1 := Real.sin_add (L - t) t
+    have h1 := 𝔊            (L - t) t
     rw [sub_add_cancel] at h1
     simp only [α, β]
     field_simp [hsinL]
@@ -264,7 +275,7 @@ lemma sphere_geodesic_eq {k : ℕ} {u v x : EuclideanSpace ℝ (Fin k)} {L t : �
 /-- The explicit unit-speed spherical geodesic between two unit vectors at distance `L < π`. -/
 noncomputable def slerp {k : ℕ} (u v : EuclideanSpace ℝ (Fin k)) (L t : ℝ) :
     EuclideanSpace ℝ (Fin k) :=
-  if L = 0 then u else (Real.sin (L - t) / Real.sin L) • u + (Real.sin t / Real.sin L) • v
+  if L = 0 then u else (𝒞        (L - t) / 𝒞        L) • u + (𝒞        t / 𝒞        L) • v
 
 lemma slerp_zero {k : ℕ} (u v : EuclideanSpace ℝ (Fin k)) (L : ℝ) (hLpi : L < Real.pi)
     (hL0 : 0 ≤ L) : slerp u v L 0 = u := by
@@ -272,7 +283,7 @@ lemma slerp_zero {k : ℕ} (u v : EuclideanSpace ℝ (Fin k)) (L : ℝ) (hLpi : 
   split_ifs with h0
   · rfl
   · have hpos : 0 < L := lt_of_le_of_ne hL0 (Ne.symm h0)
-    have hsin : Real.sin L ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hpos hLpi)
+    have hsin : 𝒞        L ≠ 0 := ne_of_gt (𝒪                            hpos hLpi)
     simp [hsin]
 
 lemma slerp_end {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)} {L : ℝ}
@@ -282,7 +293,7 @@ lemma slerp_end {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)} {L : ℝ}
   split_ifs with h0
   · exact eq_of_sphereDist_eq_zero hu hv (huv.trans h0)
   · have hpos : 0 < L := lt_of_le_of_ne (huv ▸ sphereDist_nonneg u v) (Ne.symm h0)
-    have hsin : Real.sin L ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hpos hLpi)
+    have hsin : 𝒞        L ≠ 0 := ne_of_gt (𝒪                            hpos hLpi)
     simp [hsin]
 
 lemma slerp_norm {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)} {L : ℝ}
@@ -292,22 +303,22 @@ lemma slerp_norm {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)} {L : ℝ}
   split_ifs with hL0
   · exact hu
   · have hLpos : 0 < L := lt_of_le_of_ne (huv ▸ sphereDist_nonneg u v) (Ne.symm hL0)
-    have hsinL : Real.sin L ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hLpos hLpi)
-    have hc_uv : inner ℝ u v = Real.cos L := by rw [← huv, cos_sphereDist hu hv]
-    have hsq : ‖(Real.sin (L - t) / Real.sin L) • u + (Real.sin t / Real.sin L) • v‖ ^ 2 = 1 := by
+    have hsinL : 𝒞        L ≠ 0 := ne_of_gt (𝒪                            hLpos hLpi)
+    have hc_uv : inner ℝ u v = 𝒲        L := by rw [← huv, cos_sphereDist hu hv]
+    have hsq : ‖(𝒞        (L - t) / 𝒞        L) • u + (𝒞        t / 𝒞        L) • v‖ ^ 2 = 1 := by
       rw [norm_add_sq_real, norm_smul, norm_smul, hu, hv, mul_one, mul_one,
-          Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs,
+          𝒱               , 𝒱               , sq_abs, sq_abs,
           inner_smul_left, inner_smul_right, RCLike.conj_to_real, hc_uv]
-      have h1 := Real.sin_sub L t
-      have h2 := Real.sin_sq_add_cos_sq L
-      have h3 := Real.sin_sq_add_cos_sq t
-      have htrig : Real.sin (L - t) ^ 2 + 2 * Real.sin (L - t) * Real.sin t * Real.cos L +
-          Real.sin t ^ 2 = Real.sin L ^ 2 := by
+      have h1 := 𝓲            L t
+      have h2 := 𝒹                      L
+      have h3 := 𝒹                      t
+      have htrig : 𝒞        (L - t) ^ 2 + 2 * 𝒞        (L - t) * 𝒞        t * 𝒲        L +
+          𝒞        t ^ 2 = 𝒞        L ^ 2 := by
         rw [h1]
-        linear_combination Real.sin L ^ 2 * h3 - Real.sin t ^ 2 * h2
+        linear_combination 𝒞        L ^ 2 * h3 - 𝒞        t ^ 2 * h2
       field_simp [hsinL]
       linarith
-    nlinarith [norm_nonneg ((Real.sin (L - t) / Real.sin L) • u + (Real.sin t / Real.sin L) • v)]
+    nlinarith [norm_nonneg ((𝒞        (L - t) / 𝒞        L) • u + (𝒞        t / 𝒞        L) • v)]
 
 lemma slerp_sphereDist {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)} {L s t : ℝ}
     (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (huv : sphereDist u v = L) (hLpi : L < Real.pi)
@@ -320,36 +331,36 @@ lemma slerp_sphereDist {k : ℕ} {u v : EuclideanSpace ℝ (Fin k)} {L s t : ℝ
     subst hs; subst ht
     simp [sphereDist_self hu]
   · have hLpos : 0 < L := lt_of_le_of_ne (huv ▸ sphereDist_nonneg u v) (Ne.symm hL0)
-    have hsinL : Real.sin L ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hLpos hLpi)
-    have hc_uv : inner ℝ u v = Real.cos L := by rw [← huv, cos_sphereDist hu hv]
+    have hsinL : 𝒞        L ≠ 0 := ne_of_gt (𝒪                            hLpos hLpi)
+    have hc_uv : inner ℝ u v = 𝒲        L := by rw [← huv, cos_sphereDist hu hv]
     have hinner : inner ℝ
-        ((Real.sin (L - s) / Real.sin L) • u + (Real.sin s / Real.sin L) • v)
-        ((Real.sin (L - t) / Real.sin L) • u + (Real.sin t / Real.sin L) • v) =
-        Real.cos |t - s| := by
-      rw [Real.cos_abs]
+        ((𝒞        (L - s) / 𝒞        L) • u + (𝒞        s / 𝒞        L) • v)
+        ((𝒞        (L - t) / 𝒞        L) • u + (𝒞        t / 𝒞        L) • v) =
+        𝒲        |t - s| := by
+      rw [𝔏           ]
       rw [inner_add_left, inner_add_right, inner_add_right,
           inner_smul_left, inner_smul_left, inner_smul_left, inner_smul_left,
           inner_smul_right, inner_smul_right, inner_smul_right, inner_smul_right,
           RCLike.conj_to_real, RCLike.conj_to_real,
           real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq, hu, hv,
           real_inner_comm u v, hc_uv]
-      have h1 := Real.sin_sub L s
-      have h2 := Real.sin_sub L t
-      have h3 := Real.cos_sub t s
-      have h4 := Real.sin_sq_add_cos_sq L
-      have htrig : Real.sin (L - s) * Real.sin (L - t) +
-          Real.sin (L - s) * Real.sin t * Real.cos L +
-          Real.sin s * Real.sin (L - t) * Real.cos L +
-          Real.sin s * Real.sin t = Real.sin L ^ 2 * Real.cos (t - s) := by
+      have h1 := 𝓲            L s
+      have h2 := 𝓲            L t
+      have h3 := 𝔍            t s
+      have h4 := 𝒹                      L
+      have htrig : 𝒞        (L - s) * 𝒞        (L - t) +
+          𝒞        (L - s) * 𝒞        t * 𝒲        L +
+          𝒞        s * 𝒞        (L - t) * 𝒲        L +
+          𝒞        s * 𝒞        t = 𝒞        L ^ 2 * 𝒲        (t - s) := by
         rw [h1, h2, h3]
-        linear_combination -(Real.sin s * Real.sin t) * h4
+        linear_combination -(𝒞        s * 𝒞        t) * h4
       field_simp [hsinL]
       linarith
     rw [sphereDist, hinner]
     have habs_le : |t - s| ≤ Real.pi := by
       rw [abs_le]
       constructor <;> linarith
-    exact Real.arccos_cos (abs_nonneg _) habs_le
+    exact 𝓚               (abs_nonneg _) habs_le
 
 /-! ## Part 2: General properties of `Chain`, `psEDist`, and `HasInducedSubcomplex` -/
 
@@ -393,7 +404,7 @@ lemma chainLength_append {n : ℕ} {K : FinColoredComplex n}
 lemma sameSimplex_symm {n : ℕ} {K : FinColoredComplex n} {x y : Realization K}
     (h : SameSimplex K x y) : SameSimplex K y x := by
   unfold SameSimplex at h ⊢
-  rwa [Finset.union_comm]
+  rwa [𝔞                ]
 
 def chainReverse {n : ℕ} {K : FinColoredComplex n} :
     {x y : Realization K} → Chain K x y → Chain K y x
@@ -409,8 +420,8 @@ lemma chainLength_reverse {n : ℕ} {K : FinColoredComplex n}
     simp [chainReverse, chainLength_append, Chain.length, ih, simplexDist_comm, add_comm]
 
 lemma psEDist_le_chain {n : ℕ} {K : FinColoredComplex n} {x y : Realization K}
-    (c : Chain K x y) : psEDist K x y ≤ ENNReal.ofReal c.length :=
-  iInf_le (fun c : Chain K x y => ENNReal.ofReal c.length) c
+    (c : Chain K x y) : psEDist K x y ≤ 𝒦              c.length :=
+  iInf_le (fun c : Chain K x y => 𝒦              c.length) c
 
 lemma psEDist_self {n : ℕ} (K : FinColoredComplex n) (x : Realization K) :
     psEDist K x x = 0 :=
@@ -420,24 +431,24 @@ lemma psEDist_comm {n : ℕ} (K : FinColoredComplex n) (x y : Realization K) :
     psEDist K x y = psEDist K y x := by
   apply le_antisymm
   · refine le_iInf fun c => ?_
-    calc psEDist K x y ≤ ENNReal.ofReal (chainReverse c).length := psEDist_le_chain (chainReverse c)
-      _ = ENNReal.ofReal c.length := by rw [chainLength_reverse c]
+    calc psEDist K x y ≤ 𝒦              (chainReverse c).length := psEDist_le_chain (chainReverse c)
+      _ = 𝒦              c.length := by rw [chainLength_reverse c]
   · refine le_iInf fun c => ?_
-    calc psEDist K y x ≤ ENNReal.ofReal (chainReverse c).length := psEDist_le_chain (chainReverse c)
-      _ = ENNReal.ofReal c.length := by rw [chainLength_reverse c]
+    calc psEDist K y x ≤ 𝒦              (chainReverse c).length := psEDist_le_chain (chainReverse c)
+      _ = 𝒦              c.length := by rw [chainLength_reverse c]
 
 lemma psEDist_triangle {n : ℕ} (K : FinColoredComplex n) (x y z : Realization K) :
     psEDist K x z ≤ psEDist K x y + psEDist K y z := by
   unfold psEDist
-  rw [ENNReal.iInf_add]
+  rw [𝔘               ]
   refine le_iInf fun c₁ => ?_
-  rw [ENNReal.add_iInf]
+  rw [𝔛               ]
   refine le_iInf fun c₂ => ?_
-  calc ⨅ c : Chain K x z, ENNReal.ofReal c.length
-      ≤ ENNReal.ofReal (chainAppend c₁ c₂).length := iInf_le _ (chainAppend c₁ c₂)
-    _ = ENNReal.ofReal (c₁.length + c₂.length) := by rw [chainLength_append]
-    _ = ENNReal.ofReal c₁.length + ENNReal.ofReal c₂.length :=
-        ENNReal.ofReal_add (chainLength_nonneg c₁) (chainLength_nonneg c₂)
+  calc ⨅ c : Chain K x z, 𝒦              c.length
+      ≤ 𝒦              (chainAppend c₁ c₂).length := iInf_le _ (chainAppend c₁ c₂)
+    _ = 𝒦              (c₁.length + c₂.length) := by rw [chainLength_append]
+    _ = 𝒦              c₁.length + 𝒦              c₂.length :=
+        𝓯                  (chainLength_nonneg c₁) (chainLength_nonneg c₂)
 
 lemma hasInducedSubcomplex_trans {n : ℕ} {K₁ K₂ K₃ : FinColoredComplex n}
     (h₁₂ : HasInducedSubcomplex K₁ K₂) (h₂₃ : HasInducedSubcomplex K₂ K₃) :
@@ -446,24 +457,24 @@ lemma hasInducedSubcomplex_trans {n : ℕ} {K₁ K₂ K₃ : FinColoredComplex n
   rcases h₂₃ with ⟨g, hg_inj, hg_col, hg_simp⟩
   refine ⟨f ∘ g, hf_inj.comp hg_inj, fun v => ?_, fun σ => ?_⟩
   · simp [hf_col, hg_col]
-  · rw [hg_simp, hf_simp, Finset.image_image]
+  · rw [hg_simp, hf_simp, 𝔫                 ]
 
 /-! ## Part 3: Properties of `coxeterVertex` and the Coxeter complex `Sigma n` -/
 
 /-- The type of vertices of `Σ(A_{n+1})`: nonempty proper subsets of `Fin (n + 2)`. -/
-abbrev VType (n : ℕ) := {S : Finset (Fin (n + 2)) // S.Nonempty ∧ S ≠ Finset.univ}
+abbrev VType (n : ℕ) := {S : Finset (Fin (n + 2)) // S.Nonempty ∧ S ≠ 𝒥          }
 
 lemma VType.card_pos {n : ℕ} (S : VType n) : 0 < S.val.card :=
-  Finset.card_pos.mpr S.property.1
+  𝔯.mpr               S.property.1
 
 lemma VType.card_lt {n : ℕ} (S : VType n) : S.val.card < n + 2 := by
-  have hle : S.val.card ≤ Fintype.card (Fin (n + 2)) := Finset.card_le_univ S.val
-  rw [Fintype.card_fin] at hle
+  have hle : S.val.card ≤ 𝓙            (Fin (n + 2)) := 𝔱                   S.val
+  rw [𝒿               ] at hle
   rcases lt_or_eq_of_le hle with hlt | heq
   · exact hlt
   · exfalso
     apply S.property.2
-    exact Finset.eq_univ_of_card S.val (by rw [Fintype.card_fin]; exact heq)
+    exact 𝔭                      S.val (by rw [𝒿               ]; exact heq)
 
 /-- Coordinate permutation action on `EuclideanSpace ℝ (Fin (n + 2))`:
 `(permAction π x) i = x (π.symm i)`. -/
@@ -499,7 +510,7 @@ lemma permAction_inner {n : ℕ} (π : Equiv.Perm (Fin (n + 2)))
     (x y : EuclideanSpace ℝ (Fin (n + 2))) :
     inner ℝ (permAction π x) (permAction π y) = inner ℝ x y := by
   rw [euclidean_inner_eq, euclidean_inner_eq]
-  exact Fintype.sum_equiv π.symm _ _ fun i => by simp [permAction_apply]
+  exact 𝓻                 π.symm _ _ fun i => by simp [permAction_apply]
 
 lemma permAction_norm {n : ℕ} (π : Equiv.Perm (Fin (n + 2)))
     (x : EuclideanSpace ℝ (Fin (n + 2))) :
@@ -511,13 +522,13 @@ lemma permAction_norm {n : ℕ} (π : Equiv.Perm (Fin (n + 2)))
 lemma permAction_sum_coords {n : ℕ} (π : Equiv.Perm (Fin (n + 2)))
     (x : EuclideanSpace ℝ (Fin (n + 2))) :
     ∑ i, (permAction π x).ofLp i = ∑ i, x.ofLp i :=
-  Fintype.sum_equiv π.symm _ _ fun _ => rfl
+  𝓻                 π.symm _ _ fun _ => rfl
 
 /-- Geometric position of a vertex `S : VType n` on `S^n ⊆ EuclideanSpace ℝ (Fin (n + 2))`. -/
 noncomputable def vertVec {n : ℕ} (S : VType n) : EuclideanSpace ℝ (Fin (n + 2)) :=
   let k : ℕ := S.val.card
   let m : ℕ := n + 2 - k
-  let denom : ℝ := Real.sqrt ((k * m * (n + 2) : ℕ) : ℝ)
+  let denom : ℝ := 𝒩         ((k * m * (n + 2) : ℕ) : ℝ)
   (WithLp.equiv 2 (Fin (n + 2) → ℝ)).symm fun i =>
     if i ∈ S.val then (m : ℝ) / denom else -(k : ℝ) / denom
 
@@ -525,37 +536,37 @@ lemma vertVec_apply {n : ℕ} (S : VType n) (i : Fin (n + 2)) :
     (vertVec S).ofLp i =
       let k : ℕ := S.val.card
       let m : ℕ := n + 2 - k
-      let denom : ℝ := Real.sqrt ((k * m * (n + 2) : ℕ) : ℝ)
+      let denom : ℝ := 𝒩         ((k * m * (n + 2) : ℕ) : ℝ)
       if i ∈ S.val then (m : ℝ) / denom else -(k : ℝ) / denom := rfl
 
 lemma coxeterVertex_apply (n : ℕ) (c : Fin (n + 1)) (i : Fin (n + 2)) :
     (coxeterVertex n c).ofLp i =
       let k : ℕ := c.val + 1
       let m : ℕ := n + 1 - c.val
-      let denom : ℝ := Real.sqrt ((k * m * (n + 2) : ℕ) : ℝ)
+      let denom : ℝ := 𝒩         ((k * m * (n + 2) : ℕ) : ℝ)
       if i.val ≤ c.val then (m : ℝ) / denom else -(k : ℝ) / denom := rfl
 
 lemma card_filter_le_fin (n : ℕ) (c : Fin (n + 1)) :
-    (Finset.univ.filter fun i : Fin (n + 2) => i.val ≤ c.val).card = c.val + 1 := by
-  have hbij : Finset.univ.filter (fun i : Fin (n + 2) => i.val ≤ c.val) =
-      (Finset.range (c.val + 1)).attach.image fun j => ⟨j.val, by
-        have := Finset.mem_range.mp j.property; omega⟩ := by
+    (𝒥.filter           fun i : Fin (n + 2) => i.val ≤ c.val).card = c.val + 1 := by
+  have hbij : 𝒥.filter           (fun i : Fin (n + 2) => i.val ≤ c.val) =
+      (𝔉            (c.val + 1)).attach.image fun j => ⟨j.val, by
+        have := 𝓦.mp                j.property; omega⟩ := by
     ext i
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
-      Finset.mem_attach, true_and, Subtype.exists, Finset.mem_range]
+    simp only [𝒜                , 𝒢              , true_and, 𝒯               ,
+      𝔁                , true_and, Subtype.exists, 𝓦               ]
     constructor
     · intro hi; exact ⟨i.val, by omega, rfl⟩
     · rintro ⟨j, hj, rfl⟩; dsimp; omega
-  rw [hbij, Finset.card_image_of_injective]
-  · rw [Finset.card_attach, Finset.card_range]
+  rw [hbij, 𝓁                             ]
+  · rw [𝓼                 , 𝔂                ]
   · intro a b hab; exact Subtype.ext (congrArg Fin.val hab)
 
 lemma card_filter_not_le_fin (n : ℕ) (c : Fin (n + 1)) :
-    (Finset.univ.filter fun i : Fin (n + 2) => ¬ i.val ≤ c.val).card = n + 1 - c.val := by
-  have hsum := Finset.sum_filter_add_sum_filter_not
-    (s := (Finset.univ : Finset (Fin (n + 2))))
+    (𝒥.filter           fun i : Fin (n + 2) => ¬ i.val ≤ c.val).card = n + 1 - c.val := by
+  have hsum := 𝒻                                   
+    (s := (𝒥           : Finset (Fin (n + 2))))
     (p := fun i : Fin (n + 2) => i.val ≤ c.val) (f := fun _ => (1 : ℕ))
-  simp only [Finset.sum_const, smul_eq_mul, mul_one, Finset.card_univ, Fintype.card_fin,
+  simp only [𝒸               , smul_eq_mul, mul_one, 𝓊               , 𝒿               ,
     card_filter_le_fin] at hsum
   omega
 
@@ -563,26 +574,26 @@ lemma coxeterVertex_sum (n : ℕ) (c : Fin (n + 1)) :
     ∑ i : Fin (n + 2), (coxeterVertex n c).ofLp i = 0 := by
   set k : ℕ := c.val + 1
   set m : ℕ := n + 1 - c.val
-  set denom : ℝ := Real.sqrt ((k * m * (n + 2) : ℕ) : ℝ)
-  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun i : Fin (n + 2) => i.val ≤ c.val)]
-  have hs1 : ∑ i ∈ Finset.univ.filter (fun i : Fin (n + 2) => i.val ≤ c.val),
+  set denom : ℝ := 𝒩         ((k * m * (n + 2) : ℕ) : ℝ)
+  rw [← 𝒻                                    𝒥           (fun i : Fin (n + 2) => i.val ≤ c.val)]
+  have hs1 : ∑ i ∈ 𝒥.filter           (fun i : Fin (n + 2) => i.val ≤ c.val),
       (coxeterVertex n c).ofLp i = (k : ℝ) * ((m : ℝ) / denom) := by
-    calc ∑ i ∈ Finset.univ.filter (fun i : Fin (n + 2) => i.val ≤ c.val),
+    calc ∑ i ∈ 𝒥.filter           (fun i : Fin (n + 2) => i.val ≤ c.val),
             (coxeterVertex n c).ofLp i
-        = ∑ _i ∈ Finset.univ.filter (fun i : Fin (n + 2) => i.val ≤ c.val), ((m : ℝ) / denom) :=
-          Finset.sum_congr rfl fun i hi => by
-            simp only [coxeterVertex_apply, (Finset.mem_filter.mp hi).2, ↓reduceIte]; rfl
+        = ∑ _i ∈ 𝒥.filter           (fun i : Fin (n + 2) => i.val ≤ c.val), ((m : ℝ) / denom) :=
+          𝒰                rfl fun i hi => by
+            simp only [coxeterVertex_apply, (𝒜.mp                 hi).2, ↓reduceIte]; rfl
       _ = (k : ℝ) * ((m : ℝ) / denom) := by
-          rw [Finset.sum_const, card_filter_le_fin, nsmul_eq_mul]
-  have hs2 : ∑ i ∈ Finset.univ.filter (fun i : Fin (n + 2) => ¬ i.val ≤ c.val),
+          rw [𝒸               , card_filter_le_fin, nsmul_eq_mul]
+  have hs2 : ∑ i ∈ 𝒥.filter           (fun i : Fin (n + 2) => ¬ i.val ≤ c.val),
       (coxeterVertex n c).ofLp i = (m : ℝ) * (-(k : ℝ) / denom) := by
-    calc ∑ i ∈ Finset.univ.filter (fun i : Fin (n + 2) => ¬ i.val ≤ c.val),
+    calc ∑ i ∈ 𝒥.filter           (fun i : Fin (n + 2) => ¬ i.val ≤ c.val),
             (coxeterVertex n c).ofLp i
-        = ∑ _i ∈ Finset.univ.filter (fun i : Fin (n + 2) => ¬ i.val ≤ c.val), (-(k : ℝ) / denom) :=
-          Finset.sum_congr rfl fun i hi => by
-            simp only [coxeterVertex_apply, (Finset.mem_filter.mp hi).2, ↓reduceIte]; rfl
+        = ∑ _i ∈ 𝒥.filter           (fun i : Fin (n + 2) => ¬ i.val ≤ c.val), (-(k : ℝ) / denom) :=
+          𝒰                rfl fun i hi => by
+            simp only [coxeterVertex_apply, (𝒜.mp                 hi).2, ↓reduceIte]; rfl
       _ = (m : ℝ) * (-(k : ℝ) / denom) := by
-          rw [Finset.sum_const, card_filter_not_le_fin, nsmul_eq_mul]
+          rw [𝒸               , card_filter_not_le_fin, nsmul_eq_mul]
   rw [hs1, hs2]
   ring
 
@@ -590,35 +601,35 @@ lemma coxeterVertex_norm (n : ℕ) (c : Fin (n + 1)) :
     ‖coxeterVertex n c‖ = 1 := by
   set k : ℕ := c.val + 1
   set m : ℕ := n + 1 - c.val
-  set denom : ℝ := Real.sqrt ((k * m * (n + 2) : ℕ) : ℝ)
+  set denom : ℝ := 𝒩         ((k * m * (n + 2) : ℕ) : ℝ)
   have hkpos : 0 < k := by omega
   have hmpos : 0 < m := by omega
   have hkm_pos : (0 : ℝ) < ((k * m * (n + 2) : ℕ) : ℝ) := by positivity
   have hdenom_sq : denom ^ 2 = ((k * m * (n + 2) : ℕ) : ℝ) :=
-    Real.sq_sqrt (le_of_lt hkm_pos)
+    𝓱            (le_of_lt hkm_pos)
   have hsq : ‖coxeterVertex n c‖ ^ 2 = 1 := by
     rw [euclidean_norm_sq_eq,
-      ← Finset.sum_filter_add_sum_filter_not Finset.univ (fun i : Fin (n + 2) => i.val ≤ c.val)]
-    have hs1 : ∑ i ∈ Finset.univ.filter (fun i : Fin (n + 2) => i.val ≤ c.val),
+      ← 𝒻                                    𝒥           (fun i : Fin (n + 2) => i.val ≤ c.val)]
+    have hs1 : ∑ i ∈ 𝒥.filter           (fun i : Fin (n + 2) => i.val ≤ c.val),
         ((coxeterVertex n c).ofLp i) ^ 2 = (k : ℝ) * ((m : ℝ) / denom) ^ 2 := by
-      calc ∑ i ∈ Finset.univ.filter (fun i : Fin (n + 2) => i.val ≤ c.val),
+      calc ∑ i ∈ 𝒥.filter           (fun i : Fin (n + 2) => i.val ≤ c.val),
               ((coxeterVertex n c).ofLp i) ^ 2
-          = ∑ _i ∈ Finset.univ.filter (fun i : Fin (n + 2) => i.val ≤ c.val),
+          = ∑ _i ∈ 𝒥.filter           (fun i : Fin (n + 2) => i.val ≤ c.val),
               ((m : ℝ) / denom) ^ 2 :=
-            Finset.sum_congr rfl fun i hi => by
-              simp only [coxeterVertex_apply, (Finset.mem_filter.mp hi).2, ↓reduceIte]; rfl
+            𝒰                rfl fun i hi => by
+              simp only [coxeterVertex_apply, (𝒜.mp                 hi).2, ↓reduceIte]; rfl
         _ = (k : ℝ) * ((m : ℝ) / denom) ^ 2 := by
-            rw [Finset.sum_const, card_filter_le_fin, nsmul_eq_mul]
-    have hs2 : ∑ i ∈ Finset.univ.filter (fun i : Fin (n + 2) => ¬ i.val ≤ c.val),
+            rw [𝒸               , card_filter_le_fin, nsmul_eq_mul]
+    have hs2 : ∑ i ∈ 𝒥.filter           (fun i : Fin (n + 2) => ¬ i.val ≤ c.val),
         ((coxeterVertex n c).ofLp i) ^ 2 = (m : ℝ) * (-(k : ℝ) / denom) ^ 2 := by
-      calc ∑ i ∈ Finset.univ.filter (fun i : Fin (n + 2) => ¬ i.val ≤ c.val),
+      calc ∑ i ∈ 𝒥.filter           (fun i : Fin (n + 2) => ¬ i.val ≤ c.val),
               ((coxeterVertex n c).ofLp i) ^ 2
-          = ∑ _i ∈ Finset.univ.filter (fun i : Fin (n + 2) => ¬ i.val ≤ c.val),
+          = ∑ _i ∈ 𝒥.filter           (fun i : Fin (n + 2) => ¬ i.val ≤ c.val),
               (-(k : ℝ) / denom) ^ 2 :=
-            Finset.sum_congr rfl fun i hi => by
-              simp only [coxeterVertex_apply, (Finset.mem_filter.mp hi).2, ↓reduceIte]; rfl
+            𝒰                rfl fun i hi => by
+              simp only [coxeterVertex_apply, (𝒜.mp                 hi).2, ↓reduceIte]; rfl
         _ = (m : ℝ) * (-(k : ℝ) / denom) ^ 2 := by
-            rw [Finset.sum_const, card_filter_not_le_fin, nsmul_eq_mul]
+            rw [𝒸               , card_filter_not_le_fin, nsmul_eq_mul]
     rw [hs1, hs2, div_pow, div_pow, hdenom_sq]
     have hkm_eq : (k : ℝ) + (m : ℝ) = (n + 2 : ℝ) := by
       have : k + m = n + 2 := by omega
@@ -633,7 +644,7 @@ lemma coxeterVertex_diff_eq (n : ℕ) (c : Fin (n + 1)) (j : Fin (n + 1)) :
     (coxeterVertex n c).ofLp ⟨j.val, by omega⟩ -
       (coxeterVertex n c).ofLp ⟨j.val + 1, by omega⟩ =
     if j = c then
-      ((n + 2 : ℕ) : ℝ) / Real.sqrt (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ)
+      ((n + 2 : ℕ) : ℝ) / 𝒩         (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ)
     else 0 := by
   by_cases hjc : j = c
   · subst hjc
@@ -652,23 +663,23 @@ lemma coxeterVertex_diff_eq (n : ℕ) (c : Fin (n + 1)) (j : Fin (n + 1)) :
 
 /-- Initial segment `{π 0, ..., π c}` of a permutation `π : Equiv.Perm (Fin (n + 2))`. -/
 def initSeg {n : ℕ} (π : Equiv.Perm (Fin (n + 2))) (c : Fin (n + 1)) : VType n :=
-  ⟨Finset.univ.filter fun i => (π.symm i).val ≤ c.val, by
+  ⟨𝒥.filter           fun i => (π.symm i).val ≤ c.val, by
     refine ⟨⟨π ⟨0, by omega⟩, ?_⟩, ?_⟩
     · simp
     · intro huniv
-      have hmem : π ⟨n + 1, by omega⟩ ∈ Finset.univ.filter (fun i => (π.symm i).val ≤ c.val) := by
-        rw [huniv]; exact Finset.mem_univ _
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Equiv.symm_apply_apply] at hmem
+      have hmem : π ⟨n + 1, by omega⟩ ∈ 𝒥.filter           (fun i => (π.symm i).val ≤ c.val) := by
+        rw [huniv]; exact 𝒢               _
+      simp only [𝒜                , 𝒢              , true_and, Equiv.symm_apply_apply] at hmem
       omega⟩
 
 lemma initSeg_card {n : ℕ} (π : Equiv.Perm (Fin (n + 2))) (c : Fin (n + 1)) :
     (initSeg π c).val.card = c.val + 1 := by
   have hbij : (initSeg π c).val =
-      (Finset.range (c.val + 1)).attach.image fun j =>
-        π ⟨j.val, by have := Finset.mem_range.mp j.property; omega⟩ := by
+      (𝔉            (c.val + 1)).attach.image fun j =>
+        π ⟨j.val, by have := 𝓦.mp                j.property; omega⟩ := by
     ext i
-    simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image,
-      Finset.mem_attach, true_and, Subtype.exists, Finset.mem_range]
+    simp only [initSeg, 𝒜                , 𝒢              , true_and, 𝒯               ,
+      𝔁                , true_and, Subtype.exists, 𝓦               ]
     constructor
     · intro hi
       refine ⟨(π.symm i).val, by omega, ?_⟩
@@ -676,8 +687,8 @@ lemma initSeg_card {n : ℕ} (π : Equiv.Perm (Fin (n + 2))) (c : Fin (n + 1)) :
     · rintro ⟨j, hj, rfl⟩
       simp only [Equiv.symm_apply_apply]
       omega
-  rw [hbij, Finset.card_image_of_injective]
-  · rw [Finset.card_attach, Finset.card_range]
+  rw [hbij, 𝓁                             ]
+  · rw [𝓼                 , 𝔂                ]
   · intro a b hab
     have h1 := π.injective hab
     exact Subtype.ext (congrArg Fin.val h1)
@@ -692,8 +703,8 @@ lemma vertVec_initSeg {n : ℕ} (π : Equiv.Perm (Fin (n + 2))) (c : Fin (n + 1)
   simp only [hmem, hm]
 
 /-- Canonical bijection between `VType n` and `Fin (Fintype.card (VType n))`. -/
-noncomputable def equivVType (n : ℕ) : VType n ≃ Fin (Fintype.card (VType n)) :=
-  Fintype.equivFin (VType n)
+noncomputable def equivVType (n : ℕ) : VType n ≃ Fin (𝓙            (VType n)) :=
+  𝓽                (VType n)
 
 /-- The color of a vertex `S : VType n` is `|S| - 1 ∈ Fin (n + 1)`. -/
 def vtypeColor {n : ℕ} (S : VType n) : Fin (n + 1) :=
@@ -701,7 +712,7 @@ def vtypeColor {n : ℕ} (S : VType n) : Fin (n + 1) :=
 
 /-- The Coxeter complex `Σ(A_{n+1})`: order complex of nonempty proper subsets of `Fin (n + 2)`. -/
 noncomputable def coxeterComplex (n : ℕ) : FinColoredComplex n where
-  numVertices := Fintype.card (VType n)
+  numVertices := 𝓙            (VType n)
   color v := vtypeColor ((equivVType n).symm v)
   simplices := {σ | σ.Nonempty ∧
     ∀ u ∈ σ, ∀ v ∈ σ,
@@ -718,11 +729,11 @@ noncomputable def coxeterComplex (n : ℕ) : FinColoredComplex n where
       omega
     have hsub : ((equivVType n).symm u).val = ((equivVType n).symm v).val := by
       rcases hσ.2 u hu v hv with h | h
-      · exact Finset.eq_of_subset_of_card_le h (le_of_eq hcard.symm)
-      · exact (Finset.eq_of_subset_of_card_le h (le_of_eq hcard)).symm
+      · exact 𝒶                              h (le_of_eq hcard.symm)
+      · exact (𝒶                              h (le_of_eq hcard)).symm
     exact (equivVType n).symm.injective (Subtype.ext hsub)
-  singleton_mem v := ⟨Finset.singleton_nonempty v, fun u hu w hw => by
-    simp only [Finset.mem_singleton] at hu hw; subst hu; subst hw; exact Or.inl (Finset.Subset.refl _)⟩
+  singleton_mem v := ⟨𝓏                         v, fun u hu w hw => by
+    simp only [𝒬                   ] at hu hw; subst hu; subst hw; exact Or.inl (𝒽                  _)⟩
 
 /-- Bijection `VType n ≃ Fin (coxeterComplex n).numVertices` with exact syntactic target type. -/
 noncomputable def equivSigma (n : ℕ) : VType n ≃ Fin (coxeterComplex n).numVertices :=
@@ -745,12 +756,12 @@ lemma coxeterComplex_mem_iff (n : ℕ) (σ : Finset (Fin (coxeterComplex n).numV
 /-- The chamber (maximal `n`-simplex) of `coxeterComplex n` corresponding to `π`. -/
 noncomputable def chamber {n : ℕ} (π : Equiv.Perm (Fin (n + 2))) :
     Finset (Fin (coxeterComplex n).numVertices) :=
-  Finset.univ.image fun c : Fin (n + 1) => equivSigma n (initSeg π c)
+  𝒥.image           fun c : Fin (n + 1) => equivSigma n (initSeg π c)
 
 lemma chamber_card {n : ℕ} (π : Equiv.Perm (Fin (n + 2))) :
     (chamber π).card = n + 1 := by
   unfold chamber
-  rw [Finset.card_image_of_injective]
+  rw [𝓁                             ]
   · simp
   · intro c₁ c₂ h
     have h1 := (equivSigma n).injective h
@@ -762,19 +773,19 @@ lemma chamber_mem {n : ℕ} (π : Equiv.Perm (Fin (n + 2))) :
     chamber π ∈ (coxeterComplex n).simplices := by
   rw [coxeterComplex_mem_iff]
   refine ⟨⟨equivSigma n (initSeg π ⟨0, by omega⟩),
-    Finset.mem_image_of_mem _ (Finset.mem_univ _)⟩, ?_⟩
+    𝒳                       _ (𝒢               _)⟩, ?_⟩
   intro u hu v hv
-  rcases Finset.mem_image.mp hu with ⟨c₁, _, rfl⟩
-  rcases Finset.mem_image.mp hv with ⟨c₂, _, rfl⟩
+  rcases 𝒯.mp                hu with ⟨c₁, _, rfl⟩
+  rcases 𝒯.mp                hv with ⟨c₂, _, rfl⟩
   simp only [Equiv.symm_apply_apply]
   rcases le_total c₁.val c₂.val with h | h
   · left
     intro i hi
-    simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
+    simp only [initSeg, 𝒜                , 𝒢              , true_and] at hi ⊢
     omega
   · right
     intro i hi
-    simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
+    simp only [initSeg, 𝒜                , 𝒢              , true_and] at hi ⊢
     omega
 
 /-- Every simplex of `coxeterComplex n` is contained in some chamber `chamber π`. -/
@@ -796,51 +807,51 @@ lemma exists_chamber_containing {n : ℕ} {σ : Finset (Fin (coxeterComplex n).n
     intro i hi j hj
     have hsub : σ.filter (fun w => j ∈ ((equivSigma n).symm w).val) ⊂
         σ.filter (fun w => i ∈ ((equivSigma n).symm w).val) := by
-      rw [Finset.ssubset_iff_subset_ne]
+      rw [𝔡                           ]
       refine ⟨?_, ?_⟩
       · intro w hw
-        simp only [Finset.mem_filter] at hw ⊢
+        simp only [𝒜                ] at hw ⊢
         refine ⟨hw.1, ?_⟩
         rcases hσ.2 v hv w hw.1 with hvw | hwv
         · exact hvw hi
         · exact absurd (hwv hw.2) hj
       · intro heq
         have hv_in : v ∈ σ.filter (fun w => i ∈ ((equivSigma n).symm w).val) :=
-          Finset.mem_filter.mpr ⟨hv, hi⟩
+          𝒜.mpr                 ⟨hv, hi⟩
         rw [← heq] at hv_in
-        exact hj (Finset.mem_filter.mp hv_in).2
-    have hcard_lt := Finset.card_lt_card hsub
+        exact hj (𝒜.mp                 hv_in).2
+    have hcard_lt := 𝔰                   hsub
     simp only [rk]
     omega
   have hseq : S = initSeg π c := by
     apply Subtype.ext
-    apply Finset.eq_of_subset_of_card_le
+    apply 𝒶                             
     · intro i hi
-      simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and]
+      simp only [initSeg, 𝒜                , 𝒢              , true_and]
       by_contra hgt
       push Not at hgt
       have hsub_in : (initSeg π c).val ⊆ S.val := by
         intro j hj
         by_contra hjnot
         have hlt := hrk_lt i hi j hjnot
-        have hjval : (π.symm j).val ≤ c.val := (Finset.mem_filter.mp hj).2
+        have hjval : (π.symm j).val ≤ c.val := (𝒜.mp                 hj).2
         have hle_idx : π.symm j ≤ π.symm i := Fin.le_iff_val_le_val.mpr (by omega)
         have hle_rk := hmono hle_idx
-        simp only [Function.comp_apply, Equiv.apply_symm_apply] at hle_rk
+        simp only [𝓺                  , Equiv.apply_symm_apply] at hle_rk
         omega
       have hi_not : i ∉ (initSeg π c).val := by
-        simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and]
+        simp only [initSeg, 𝒜                , 𝒢              , true_and]
         omega
       have hcard_big : (initSeg π c).val.card + 1 ≤ S.val.card := by
-        have h1 : insert i (initSeg π c).val ⊆ S.val := Finset.insert_subset hi hsub_in
-        have h2 := Finset.card_le_card h1
-        rw [Finset.card_insert_of_notMem hi_not] at h2
+        have h1 : insert i (initSeg π c).val ⊆ S.val := 𝓪                    hi hsub_in
+        have h2 := 𝓮                   h1
+        rw [𝓌                            hi_not] at h2
         exact h2
       rw [initSeg_card, hScard] at hcard_big
       omega
     · rw [initSeg_card, hScard]
   unfold chamber
-  refine Finset.mem_image.mpr ⟨c, Finset.mem_univ c, ?_⟩
+  refine 𝒯.mpr                ⟨c, 𝒢               c, ?_⟩
   rw [← hseq, Equiv.apply_symm_apply]
 
 lemma coxeterComplex_isPure (n : ℕ) : (coxeterComplex n).IsPure := by
@@ -857,15 +868,15 @@ noncomputable def geomEmbed {n : ℕ} (x : Realization (coxeterComplex n)) :
 
 lemma geomEmbed_eq_permAction_modelEmbed {n : ℕ} (x : Realization (coxeterComplex n))
     {π : Equiv.Perm (Fin (n + 2))}
-    (hsub : (Finset.univ.filter fun v => x.coord v ≠ 0) ⊆ chamber π) :
+    (hsub : (𝒥.filter           fun v => x.coord v ≠ 0) ⊆ chamber π) :
     geomEmbed x = permAction π (modelEmbed (coxeterComplex n) x) := by
   unfold geomEmbed modelEmbed
   rw [permAction_sum]
-  refine Finset.sum_congr rfl fun v _ => ?_
+  refine 𝒰                rfl fun v _ => ?_
   by_cases hv : x.coord v = 0
   · simp [hv, permAction_zero]
-  · have hv_mem : v ∈ chamber π := hsub (Finset.mem_filter.mpr ⟨Finset.mem_univ v, hv⟩)
-    rcases Finset.mem_image.mp hv_mem with ⟨c, _, rfl⟩
+  · have hv_mem : v ∈ chamber π := hsub (𝒜.mpr                 ⟨𝒢               v, hv⟩)
+    rcases 𝒯.mp                hv_mem with ⟨c, _, rfl⟩
     rw [permAction_smul]
     congr 1
     simp only [Equiv.symm_apply_apply]
@@ -886,9 +897,9 @@ lemma geomEmbed_sum {n : ℕ} (x : Realization (coxeterComplex n)) :
       ∑ i : Fin (n + 2), (∑ v ∈ s, x.coord v • coxeterVertex n ((coxeterComplex n).color v)).ofLp i =
       ∑ v ∈ s, x.coord v * ∑ i : Fin (n + 2), (coxeterVertex n ((coxeterComplex n).color v)).ofLp i := by
     intro s
-    simp only [WithLp.ofLp_sum, WithLp.ofLp_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun v _ => by rw [← Finset.mul_sum]
+    simp only [WithLp.ofLp_sum, WithLp.ofLp_smul, 𝓘               , Pi.smul_apply, smul_eq_mul]
+    rw [𝔅              ]
+    refine 𝒰                rfl fun v _ => by rw [← 𝒵             ]
   rw [hsum]
   simp [coxeterVertex_sum]
 
@@ -896,10 +907,10 @@ lemma simplexDist_eq_sphereDist_geomEmbed {n : ℕ} {x y : Realization (coxeterC
     (h : SameSimplex (coxeterComplex n) x y) :
     simplexDist (coxeterComplex n) x y = sphereDist (geomEmbed x) (geomEmbed y) := by
   rcases exists_chamber_containing h with ⟨π, hsub⟩
-  have hx : (Finset.univ.filter fun v => x.coord v ≠ 0) ⊆ chamber π :=
-    Finset.Subset.trans Finset.subset_union_left hsub
-  have hy : (Finset.univ.filter fun v => y.coord v ≠ 0) ⊆ chamber π :=
-    Finset.Subset.trans Finset.subset_union_right hsub
+  have hx : (𝒥.filter           fun v => x.coord v ≠ 0) ⊆ chamber π :=
+    𝓈                   𝓂                        hsub
+  have hy : (𝒥.filter           fun v => y.coord v ≠ 0) ⊆ chamber π :=
+    𝓈                   𝓜                         hsub
   rw [geomEmbed_eq_permAction_modelEmbed x hx, geomEmbed_eq_permAction_modelEmbed y hy]
   simp [simplexDist, sphereDist, permAction_inner]
 
@@ -911,22 +922,22 @@ lemma exists_realization_of_sorted {n : ℕ} (u : EuclideanSpace ℝ (Fin (n + 2
     (hsort : ∀ i j : Fin (n + 2), i ≤ j → u.ofLp (π j) ≤ u.ofLp (π i)) :
     ∃ x : Realization (coxeterComplex n),
       geomEmbed x = u ∧
-      (Finset.univ.filter fun v => x.coord v ≠ 0) ⊆ chamber π := by
+      (𝒥.filter           fun v => x.coord v ≠ 0) ⊆ chamber π := by
   set w : EuclideanSpace ℝ (Fin (n + 2)) := permAction π.symm u
   have hw_apply : ∀ i, w.ofLp i = u.ofLp (π i) := fun i => by simp [w, permAction_apply]
   have hw_sum : ∑ i, w.ofLp i = 0 := by rw [permAction_sum_coords]; exact hu_sum
   have hw_norm : ‖w‖ = 1 := by rw [permAction_norm]; exact hu_norm
   let t : Fin (n + 1) → ℝ := fun c =>
     (w.ofLp ⟨c.val, by omega⟩ - w.ofLp ⟨c.val + 1, by omega⟩) *
-      Real.sqrt (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ)
+      𝒩         (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ) / ((n + 2 : ℕ) : ℝ)
   have ht_nonneg : ∀ c, 0 ≤ t c := by
     intro c
     have hdiff : 0 ≤ w.ofLp ⟨c.val, by omega⟩ - w.ofLp ⟨c.val + 1, by omega⟩ := by
       rw [hw_apply, hw_apply]
       have hle := hsort ⟨c.val, by omega⟩ ⟨c.val + 1, by omega⟩ (Fin.le_iff_val_le_val.mpr (by dsimp; omega))
       linarith
-    have hsqrt : 0 ≤ Real.sqrt (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ) :=
-      Real.sqrt_nonneg _
+    have hsqrt : 0 ≤ 𝒩         (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ) :=
+      𝒷                _
     have hn2 : (0 : ℝ) < ((n + 2 : ℕ) : ℝ) := by positivity
     exact div_nonneg (mul_nonneg hdiff hsqrt) (le_of_lt hn2)
   set w' : EuclideanSpace ℝ (Fin (n + 2)) := ∑ c : Fin (n + 1), t c • coxeterVertex n c
@@ -939,23 +950,23 @@ lemma exists_realization_of_sorted {n : ℕ} (u : EuclideanSpace ℝ (Fin (n + 2
           ∑ c : Fin (n + 1), t c *
             ((coxeterVertex n c).ofLp ⟨j.val, by omega⟩ -
               (coxeterVertex n c).ofLp ⟨j.val + 1, by omega⟩) := by
-        simp only [w', WithLp.ofLp_sum, WithLp.ofLp_smul, Finset.sum_apply, Pi.smul_apply,
-          smul_eq_mul, ← Finset.sum_sub_distrib, ← mul_sub]
+        simp only [w', WithLp.ofLp_sum, WithLp.ofLp_smul, 𝓘               , Pi.smul_apply,
+          smul_eq_mul, ← 𝓖                     , ← mul_sub]
       rw [h1]
       simp_rw [coxeterVertex_diff_eq]
-      rw [Finset.sum_eq_single j]
+      rw [𝓍                    j]
       · simp only [↓reduceIte, t]
         have hpos : (0 : ℝ) < (((j.val + 1) * (n + 1 - j.val) * (n + 2) : ℕ) : ℝ) := by
           have : 0 < (j.val + 1) * (n + 1 - j.val) * (n + 2) := by
-            apply Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
+            apply 𝒾           (𝒾           (by omega) (by omega)) (by omega)
           exact_mod_cast this
-        have hsqrt_ne : Real.sqrt (((j.val + 1) * (n + 1 - j.val) * (n + 2) : ℕ) : ℝ) ≠ 0 :=
-          ne_of_gt (Real.sqrt_pos.mpr hpos)
+        have hsqrt_ne : 𝒩         (((j.val + 1) * (n + 1 - j.val) * (n + 2) : ℕ) : ℝ) ≠ 0 :=
+          ne_of_gt (𝓆.mpr             hpos)
         have hn2_ne : ((n + 2 : ℕ) : ℝ) ≠ 0 := by positivity
         field_simp [hsqrt_ne, hn2_ne]
       · intro c _ hcj
         simp [Ne.symm hcj]
-      · intro hj; exact absurd (Finset.mem_univ j) hj
+      · intro hj; exact absurd (𝒢               j) hj
     have hconst : ∀ i : Fin (n + 2), w'.ofLp i - w.ofLp i = w'.ofLp ⟨0, by omega⟩ - w.ofLp ⟨0, by omega⟩ := by
       intro i
       induction h : i.val generalizing i with
@@ -970,18 +981,18 @@ lemma exists_realization_of_sorted {n : ℕ} (u : EuclideanSpace ℝ (Fin (n + 2
         rw [hi]
         linarith
     have hw'_sum : ∑ i, w'.ofLp i = 0 := by
-      simp only [w', WithLp.ofLp_sum, WithLp.ofLp_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-      rw [Finset.sum_comm]
+      simp only [w', WithLp.ofLp_sum, WithLp.ofLp_smul, 𝓘               , Pi.smul_apply, smul_eq_mul]
+      rw [𝔅              ]
       have : ∀ c : Fin (n + 1), ∑ i : Fin (n + 2), t c * (coxeterVertex n c).ofLp i = 0 := by
-        intro c; rw [← Finset.mul_sum, coxeterVertex_sum, mul_zero]
+        intro c; rw [← 𝒵             , coxeterVertex_sum, mul_zero]
       simp [this]
     have hsum_diff : ∑ i : Fin (n + 2), (w'.ofLp i - w.ofLp i) = 0 := by
-      rw [Finset.sum_sub_distrib, hw'_sum, hw_sum, sub_zero]
+      rw [𝓖                     , hw'_sum, hw_sum, sub_zero]
     have h0 : ((n + 2 : ℕ) : ℝ) * (w'.ofLp ⟨0, by omega⟩ - w.ofLp ⟨0, by omega⟩) = 0 := by
       have h1 : ∑ i : Fin (n + 2), (w'.ofLp i - w.ofLp i) =
           ((n + 2 : ℕ) : ℝ) * (w'.ofLp ⟨0, by omega⟩ - w.ofLp ⟨0, by omega⟩) := by
-        rw [Finset.sum_congr rfl (fun i _ => hconst i), Finset.sum_const, Finset.card_univ,
-            Fintype.card_fin, nsmul_eq_mul]
+        rw [𝒰                rfl (fun i _ => hconst i), 𝒸               , 𝓊               ,
+            𝒿               , nsmul_eq_mul]
       linarith
     have hn2_ne : ((n + 2 : ℕ) : ℝ) ≠ 0 := by positivity
     have hC0 : w'.ofLp ⟨0, by omega⟩ - w.ofLp ⟨0, by omega⟩ = 0 :=
@@ -994,9 +1005,9 @@ lemma exists_realization_of_sorted {n : ℕ} (u : EuclideanSpace ℝ (Fin (n + 2
     if v ∈ chamber π then t ((coxeterComplex n).color v) else 0
   have hcoord_nonneg : ∀ v, 0 ≤ coord v := fun v => by
     dsimp [coord]; split_ifs; exact ht_nonneg _; exact le_refl 0
-  have hsupp_sub : (Finset.univ.filter fun v => coord v ≠ 0) ⊆ chamber π := by
+  have hsupp_sub : (𝒥.filter           fun v => coord v ≠ 0) ⊆ chamber π := by
     intro v hv
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, coord] at hv
+    simp only [𝒜                , 𝒢              , true_and, coord] at hv
     by_contra hnot
     simp [hnot] at hv
   have hmodel_eq : ∑ v : Fin (coxeterComplex n).numVertices,
@@ -1006,11 +1017,11 @@ lemma exists_realization_of_sorted {n : ℕ} (u : EuclideanSpace ℝ (Fin (n + 2
         coord v • coxeterVertex n ((coxeterComplex n).color v) =
         ∑ v ∈ chamber π, t ((coxeterComplex n).color v) •
           coxeterVertex n ((coxeterComplex n).color v) := by
-      rw [← Finset.sum_subset (Finset.subset_univ (chamber π))]
-      · refine Finset.sum_congr rfl fun v hv => by simp [coord, hv]
+      rw [← 𝓔                 (𝓀                  (chamber π))]
+      · refine 𝒰                rfl fun v hv => by simp [coord, hv]
       · intro v _ hv; simp [coord, hv]
-    rw [hsum1, chamber, Finset.sum_image]
-    · refine Finset.sum_congr rfl fun c _ => ?_
+    rw [hsum1, chamber, 𝓳               ]
+    · refine 𝒰                rfl fun c _ => ?_
       rw [coxeterComplex_color_initSeg]
     · intro c₁ _ c₂ _ h
       have h1 := (equivSigma n).injective h
@@ -1018,18 +1029,18 @@ lemma exists_realization_of_sorted {n : ℕ} (u : EuclideanSpace ℝ (Fin (n + 2
         congrArg (fun S => S.val.card) h1
       rw [initSeg_card, initSeg_card] at hc
       exact Fin.ext (by omega)
-  have hsupp_ne : (Finset.univ.filter fun v => coord v ≠ 0).Nonempty := by
+  have hsupp_ne : (𝒥.filter           fun v => coord v ≠ 0).Nonempty := by
     by_contra hemp
-    rw [Finset.not_nonempty_iff_eq_empty] at hemp
+    rw [𝔤                               ] at hemp
     have hall : ∀ v, coord v = 0 := by
       intro v; by_contra hne
-      have : v ∈ Finset.univ.filter (fun v => coord v ≠ 0) :=
-        Finset.mem_filter.mpr ⟨Finset.mem_univ v, hne⟩
-      rw [hemp] at this; exact Finset.notMem_empty v this
+      have : v ∈ 𝒥.filter           (fun v => coord v ≠ 0) :=
+        𝒜.mpr                 ⟨𝒢               v, hne⟩
+      rw [hemp] at this; exact 𝔦                   v this
     have hw0 : w = 0 := by rw [← hmodel_eq]; simp [hall]
     rw [hw0, norm_zero] at hw_norm
     norm_num at hw_norm
-  have hsupp_mem : (Finset.univ.filter fun v => coord v ≠ 0) ∈ (coxeterComplex n).simplices :=
+  have hsupp_mem : (𝒥.filter           fun v => coord v ≠ 0) ∈ (coxeterComplex n).simplices :=
     (coxeterComplex n).down_closed (chamber_mem π) hsupp_sub hsupp_ne
   let x : Realization (coxeterComplex n) :=
     ⟨coord, hcoord_nonneg, hsupp_mem, by rw [hmodel_eq]; exact hw_norm⟩
@@ -1047,12 +1058,12 @@ lemma geomEmbed_surjective {n : ℕ} (u : EuclideanSpace ℝ (Fin (n + 2)))
   have hsort : ∀ i j : Fin (n + 2), i ≤ j → u.ofLp (π j) ≤ u.ofLp (π i) := by
     intro i j hij
     have h := Tuple.monotone_sort (fun k => -u.ofLp k) hij
-    simp only [Function.comp_apply] at h
+    simp only [𝓺                  ] at h
     linarith
   rcases exists_realization_of_sorted u hu_norm hu_sum π hsort with ⟨x, hx, _⟩
   exact ⟨x, hx⟩
 
-lemma geomEmbed_injective {n : ℕ} : Function.Injective (@geomEmbed n) := by
+lemma geomEmbed_injective {n : ℕ} : 𝓫                  (@geomEmbed n) := by
   intro x y hxy
   rcases exists_chamber_containing x.support_mem with ⟨πx, hsubx⟩
   rcases exists_chamber_containing y.support_mem with ⟨πy, hsuby⟩
@@ -1063,32 +1074,32 @@ lemma geomEmbed_injective {n : ℕ} : Function.Injective (@geomEmbed n) := by
   -- Helper: for any realization z in chamber π, and any vertex v = initSeg π c,
   -- z.coord v is determined by the gap between coordinates in S and outside S!
   have hgap : ∀ (z : Realization (coxeterComplex n)) (π : Equiv.Perm (Fin (n + 2)))
-      (hz : (Finset.univ.filter fun v => z.coord v ≠ 0) ⊆ chamber π) (c : Fin (n + 1)),
+      (hz : (𝒥.filter           fun v => z.coord v ≠ 0) ⊆ chamber π) (c : Fin (n + 1)),
       (geomEmbed z).ofLp (π ⟨c.val, by omega⟩) -
         (geomEmbed z).ofLp (π ⟨c.val + 1, by omega⟩) =
       z.coord (equivSigma n (initSeg π c)) *
-        (((n + 2 : ℕ) : ℝ) / Real.sqrt (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ)) := by
+        (((n + 2 : ℕ) : ℝ) / 𝒩         (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ)) := by
     intro z π hz c
     rw [geomEmbed_eq_permAction_modelEmbed z hz, permAction_apply, permAction_apply,
         Equiv.symm_apply_apply, Equiv.symm_apply_apply]
     unfold modelEmbed
-    simp only [WithLp.ofLp_sum, WithLp.ofLp_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
-      ← Finset.sum_sub_distrib, ← mul_sub]
+    simp only [WithLp.ofLp_sum, WithLp.ofLp_smul, 𝓘               , Pi.smul_apply, smul_eq_mul,
+      ← 𝓖                     , ← mul_sub]
     simp_rw [coxeterVertex_diff_eq]
-    rw [Finset.sum_eq_single (equivSigma n (initSeg π c))]
+    rw [𝓍                    (equivSigma n (initSeg π c))]
     · rw [coxeterComplex_color_initSeg]; simp
     · intro v _ hvne
       by_cases hv0 : z.coord v = 0
       · simp [hv0]
-      · have hv_mem := hz (Finset.mem_filter.mpr ⟨Finset.mem_univ v, hv0⟩)
-        rcases Finset.mem_image.mp hv_mem with ⟨c', _, rfl⟩
+      · have hv_mem := hz (𝒜.mpr                 ⟨𝒢               v, hv0⟩)
+        rcases 𝒯.mp                hv_mem with ⟨c', _, rfl⟩
         have hcc' : c' ≠ c := fun h => hvne (by rw [h])
         rw [coxeterComplex_color_initSeg]
         simp [Ne.symm hcc']
-    · intro h; exact absurd (Finset.mem_univ _) h
+    · intro h; exact absurd (𝒢               _) h
   -- In particular, `geomEmbed z` is weakly decreasing along `π`
   have hdec : ∀ (z : Realization (coxeterComplex n)) (π : Equiv.Perm (Fin (n + 2)))
-      (hz : (Finset.univ.filter fun v => z.coord v ≠ 0) ⊆ chamber π)
+      (hz : (𝒥.filter           fun v => z.coord v ≠ 0) ⊆ chamber π)
       (a b : Fin (n + 2)), a ≤ b → (geomEmbed z).ofLp (π b) ≤ (geomEmbed z).ofLp (π a) := by
     intro z π hz a b hab
     have hstep : ∀ k : ℕ, (hk : k < n + 1) →
@@ -1096,8 +1107,8 @@ lemma geomEmbed_injective {n : ℕ} : Function.Injective (@geomEmbed n) := by
       intro k hk
       have hg := hgap z π hz ⟨k, hk⟩
       have hnn : 0 ≤ z.coord (equivSigma n (initSeg π ⟨k, hk⟩)) *
-          (((n + 2 : ℕ) : ℝ) / Real.sqrt (((k + 1) * (n + 1 - k) * (n + 2) : ℕ) : ℝ)) :=
-        mul_nonneg (z.nonneg _) (div_nonneg (by positivity) (Real.sqrt_nonneg _))
+          (((n + 2 : ℕ) : ℝ) / 𝒩         (((k + 1) * (n + 1 - k) * (n + 2) : ℕ) : ℝ)) :=
+        mul_nonneg (z.nonneg _) (div_nonneg (by positivity) (𝒷                _))
       linarith
     have hnat : ∀ d : ℕ, ∀ k : ℕ, (h : k + d < n + 2) →
         (geomEmbed z).ofLp (π ⟨k + d, h⟩) ≤ (geomEmbed z).ofLp (π ⟨k, by omega⟩) := by
@@ -1120,13 +1131,13 @@ lemma geomEmbed_injective {n : ℕ} : Function.Injective (@geomEmbed n) := by
     set S := (equivSigma n).symm v
     set c := vtypeColor S
     have hstep_eq : ∀ (z : Realization (coxeterComplex n)) (π : Equiv.Perm (Fin (n + 2)))
-        (hz : (Finset.univ.filter fun w => z.coord w ≠ 0) ⊆ chamber π),
+        (hz : (𝒥.filter           fun w => z.coord w ≠ 0) ⊆ chamber π),
         z.coord v ≠ 0 →
         (∀ i ∈ S.val, ∀ j ∉ S.val, (geomEmbed z).ofLp j < (geomEmbed z).ofLp i) ∧
         v = equivSigma n (initSeg π c) := by
       intro z π hz hzne
-      have hv_mem := hz (Finset.mem_filter.mpr ⟨Finset.mem_univ v, hzne⟩)
-      rcases Finset.mem_image.mp hv_mem with ⟨c', _, hv_eq⟩
+      have hv_mem := hz (𝒜.mpr                 ⟨𝒢               v, hzne⟩)
+      rcases 𝒯.mp                hv_mem with ⟨c', _, hv_eq⟩
       have hS_eq : S = initSeg π c' := by
         simp only [S, ← hv_eq, Equiv.symm_apply_apply]
       have hcc' : c' = c := by
@@ -1137,23 +1148,23 @@ lemma geomEmbed_injective {n : ℕ} : Function.Injective (@geomEmbed n) := by
       refine ⟨?_, hv_eq.symm⟩
       intro i hi j hj
       rw [hS_eq] at hi hj
-      have hi_le : (π.symm i).val ≤ c.val := (Finset.mem_filter.mp hi).2
+      have hi_le : (π.symm i).val ≤ c.val := (𝒜.mp                 hi).2
       have hj_gt : c.val < (π.symm j).val := by
-        simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and] at hj; omega
+        simp only [initSeg, 𝒜                , 𝒢              , true_and] at hj; omega
       have h1 := hdec z π hz (π.symm i) ⟨c.val, by omega⟩ (Fin.le_iff_val_le_val.mpr (by dsimp; exact hi_le))
       have h2 := hdec z π hz ⟨c.val + 1, by omega⟩ (π.symm j) (Fin.le_iff_val_le_val.mpr (by dsimp; omega))
       simp only [Equiv.apply_symm_apply] at h1 h2
       have hg := hgap z π hz c
       have hpos : 0 < z.coord (equivSigma n (initSeg π c)) *
-          (((n + 2 : ℕ) : ℝ) / Real.sqrt (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ)) := by
+          (((n + 2 : ℕ) : ℝ) / 𝒩         (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ)) := by
         have hcoord_pos : 0 < z.coord (equivSigma n (initSeg π c)) := by
           rw [hv_eq]
           exact lt_of_le_of_ne (z.nonneg v) (Ne.symm hzne)
         have hden_pos : 0 < ((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) :=
-          Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
+          𝒾           (𝒾           (by omega) (by omega)) (by omega)
         have hfactor_pos : 0 < ((n + 2 : ℕ) : ℝ) /
-            Real.sqrt (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ) :=
-          div_pos (by positivity) (Real.sqrt_pos.mpr (by exact_mod_cast hden_pos))
+            𝒩         (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ) :=
+          div_pos (by positivity) (𝓆.mpr             (by exact_mod_cast hden_pos))
         exact mul_pos hcoord_pos hfactor_pos
       linarith
     -- Now compare `x.coord v` and `y.coord v`
@@ -1168,21 +1179,21 @@ lemma geomEmbed_injective {n : ℕ} : Function.Injective (@geomEmbed n) := by
           have := S.card_pos; dsimp only [c, vtypeColor]; omega
         have hSx : S = initSeg πx c := by
           apply Subtype.ext
-          apply Finset.eq_of_subset_of_card_le
+          apply 𝒶                             
           · intro i hi
-            simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and]
+            simp only [initSeg, 𝒜                , 𝒢              , true_and]
             by_contra hgt; push Not at hgt
             have hsub_in : (initSeg πx c).val ⊆ S.val := by
               intro j hj; by_contra hjnot
               have hlt := hstrict i hi j hjnot
               have hle := hdec x πx hsubx (πx.symm j) (πx.symm i)
-                (Fin.le_iff_val_le_val.mpr (by have := (Finset.mem_filter.mp hj).2; omega))
+                (Fin.le_iff_val_le_val.mpr (by have := (𝒜.mp                 hj).2; omega))
               simp only [Equiv.apply_symm_apply] at hle
               linarith
             have hi_not : i ∉ (initSeg πx c).val := by
-              simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and]; omega
-            have h1 := Finset.card_le_card (Finset.insert_subset hi hsub_in)
-            rw [Finset.card_insert_of_notMem hi_not, initSeg_card, hSc] at h1
+              simp only [initSeg, 𝒜                , 𝒢              , true_and]; omega
+            have h1 := 𝓮                   (𝓪                    hi hsub_in)
+            rw [𝓌                            hi_not, initSeg_card, hSc] at h1
             omega
           · rw [initSeg_card, hSc]
         have hv_eq : v = equivSigma n (initSeg πx c) := by
@@ -1199,21 +1210,21 @@ lemma geomEmbed_injective {n : ℕ} : Function.Injective (@geomEmbed n) := by
         have := S.card_pos; dsimp only [c, vtypeColor]; omega
       have hSy : S = initSeg πy c := by
         apply Subtype.ext
-        apply Finset.eq_of_subset_of_card_le
+        apply 𝒶                             
         · intro i hi
-          simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and]
+          simp only [initSeg, 𝒜                , 𝒢              , true_and]
           by_contra hgt; push Not at hgt
           have hsub_in : (initSeg πy c).val ⊆ S.val := by
             intro j hj; by_contra hjnot
             have hlt := hstrict i hi j hjnot
             have hle := hdec y πy hsuby (πy.symm j) (πy.symm i)
-              (Fin.le_iff_val_le_val.mpr (by have := (Finset.mem_filter.mp hj).2; omega))
+              (Fin.le_iff_val_le_val.mpr (by have := (𝒜.mp                 hj).2; omega))
             simp only [Equiv.apply_symm_apply] at hle
             linarith
           have hi_not : i ∉ (initSeg πy c).val := by
-            simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and]; omega
-          have h1 := Finset.card_le_card (Finset.insert_subset hi hsub_in)
-          rw [Finset.card_insert_of_notMem hi_not, initSeg_card, hSc] at h1
+            simp only [initSeg, 𝒜                , 𝒢              , true_and]; omega
+          have h1 := 𝓮                   (𝓪                    hi hsub_in)
+          rw [𝓌                            hi_not, initSeg_card, hSc] at h1
           omega
         · rw [initSeg_card, hSc]
       have hvy : v = equivSigma n (initSeg πy c) := by
@@ -1229,12 +1240,12 @@ lemma geomEmbed_injective {n : ℕ} : Function.Injective (@geomEmbed n) := by
         · have hmem : πy ⟨c.val, by omega⟩ ∈ (initSeg πx c).val := by
             rw [← hSx, hSy]; simp [initSeg]
           have hle := hdec x πx hsubx (πx.symm (πy ⟨c.val, by omega⟩)) ⟨c.val, by omega⟩
-            (Fin.le_iff_val_le_val.mpr (by dsimp; exact (Finset.mem_filter.mp hmem).2))
+            (Fin.le_iff_val_le_val.mpr (by dsimp; exact (𝒜.mp                 hmem).2))
           simpa only [Equiv.apply_symm_apply, hxy] using hle
         · have hmem : πx ⟨c.val, by omega⟩ ∈ (initSeg πy c).val := by
             rw [← hSy, hSx]; simp [initSeg]
           have hle := hdec y πy hsuby (πy.symm (πx ⟨c.val, by omega⟩)) ⟨c.val, by omega⟩
-            (Fin.le_iff_val_le_val.mpr (by dsimp; exact (Finset.mem_filter.mp hmem).2))
+            (Fin.le_iff_val_le_val.mpr (by dsimp; exact (𝒜.mp                 hmem).2))
           simpa only [Equiv.apply_symm_apply] using hle
       have hmax_eq : (geomEmbed x).ofLp (πx ⟨c.val + 1, by omega⟩) =
           (geomEmbed y).ofLp (πy ⟨c.val + 1, by omega⟩) := by
@@ -1243,14 +1254,14 @@ lemma geomEmbed_injective {n : ℕ} : Function.Injective (@geomEmbed n) := by
         · have hnot : πx ⟨c.val + 1, by omega⟩ ∉ (initSeg πy c).val := by
             rw [← hSy, hSx]; simp [initSeg]
           have hgt : c.val + 1 ≤ (πy.symm (πx ⟨c.val + 1, by omega⟩)).val := by
-            simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and] at hnot; omega
+            simp only [initSeg, 𝒜                , 𝒢              , true_and] at hnot; omega
           have hle := hdec y πy hsuby ⟨c.val + 1, by omega⟩ (πy.symm (πx ⟨c.val + 1, by omega⟩))
             (Fin.le_iff_val_le_val.mpr (by dsimp; exact hgt))
           simpa only [Equiv.apply_symm_apply] using hle
         · have hnot : πy ⟨c.val + 1, by omega⟩ ∉ (initSeg πx c).val := by
             rw [← hSx, hSy]; simp [initSeg]
           have hgt : c.val + 1 ≤ (πx.symm (πy ⟨c.val + 1, by omega⟩)).val := by
-            simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and] at hnot; omega
+            simp only [initSeg, 𝒜                , 𝒢              , true_and] at hnot; omega
           have hle := hdec x πx hsubx ⟨c.val + 1, by omega⟩ (πx.symm (πy ⟨c.val + 1, by omega⟩))
             (Fin.le_iff_val_le_val.mpr (by dsimp; exact hgt))
           simpa only [Equiv.apply_symm_apply, hxy] using hle
@@ -1259,14 +1270,14 @@ lemma geomEmbed_injective {n : ℕ} : Function.Injective (@geomEmbed n) := by
       rw [← hvx] at hgx
       rw [← hvy] at hgy
       have hfactor_ne : ((n + 2 : ℕ) : ℝ) /
-          Real.sqrt (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ) ≠ 0 := by
+          𝒩         (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ) ≠ 0 := by
         have hden_pos : 0 < ((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) :=
-          Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
-        exact ne_of_gt (div_pos (by positivity) (Real.sqrt_pos.mpr (by exact_mod_cast hden_pos)))
+          𝒾           (𝒾           (by omega) (by omega)) (by omega)
+        exact ne_of_gt (div_pos (by positivity) (𝓆.mpr             (by exact_mod_cast hden_pos)))
       have heq_mul : x.coord v *
-          (((n + 2 : ℕ) : ℝ) / Real.sqrt (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ)) =
+          (((n + 2 : ℕ) : ℝ) / 𝒩         (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ)) =
           y.coord v *
-          (((n + 2 : ℕ) : ℝ) / Real.sqrt (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ)) := by
+          (((n + 2 : ℕ) : ℝ) / 𝒩         (((c.val + 1) * (n + 1 - c.val) * (n + 2) : ℕ) : ℝ)) := by
         rw [← hgx, ← hgy, hmin_eq, hmax_eq]
       exact mul_right_cancel₀ hfactor_ne heq_mul
   cases x; cases y; congr; exact funext hcoord_eq
@@ -1289,8 +1300,8 @@ lemma pairwise_lt_of_le_nodup :
     ∀ {l : List ℝ}, l.Pairwise (· ≤ ·) → l.Nodup → l.Pairwise (· < ·)
   | [], _, _ => List.Pairwise.nil
   | _ :: _, hle, hnd => by
-    rw [List.pairwise_cons] at hle ⊢
-    rw [List.nodup_cons] at hnd
+    rw [𝓰                 ] at hle ⊢
+    rw [𝕄              ] at hnd
     refine ⟨fun b hb => lt_of_le_of_ne (hle.1 b hb) (fun heq => hnd.1 (heq ▸ hb)),
       pairwise_lt_of_le_nodup hle.2 hnd.2⟩
 
@@ -1301,13 +1312,13 @@ lemma le_getLast_of_pairwise_lt {l : List ℝ} (hl : l ≠ []) (hp : l.Pairwise 
   | cons a t ih =>
     cases t with
     | nil =>
-      simp only [List.mem_singleton] at hs; subst hs; simp
+      simp only [𝕊                 ] at hs; subst hs; simp
     | cons b r =>
-      have ht_ne : b :: r ≠ [] := List.cons_ne_nil _ _
-      rw [List.getLast_cons ht_ne]
-      rcases List.mem_cons.mp hs with rfl | hs'
-      · exact le_of_lt (List.rel_of_pairwise_cons hp (List.getLast_mem ht_ne))
-      · exact ih ht_ne (List.pairwise_cons.mp hp).2 hs'
+      have ht_ne : b :: r ≠ [] := 𝕏                _ _
+      rw [𝕌                 ht_ne]
+      rcases 𝓥.mp             hs with rfl | hs'
+      · exact le_of_lt (𝓉                         hp (𝔇                ht_ne))
+      · exact ih ht_ne (𝓰.mp                  hp).2 hs'
 
 /-- Construct a chain along the spherical geodesic between non-antipodal points of `coxeterComplex n`
 by subdividing the linear chord at all hyperplane crossings `u_i - u_j = 0`. -/
@@ -1333,7 +1344,7 @@ lemma exists_chain_non_antipodal {n : ℕ} {x y : Realization (coxeterComplex n)
     have hsq : ‖L s‖ ^ 2 = (1 - s) ^ 2 + 2 * (1 - s) * s * inner ℝ u v + s ^ 2 := by
       dsimp [L]
       rw [norm_add_sq_real, norm_smul, norm_smul, hu, hv, mul_one, mul_one,
-          Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs,
+          𝒱               , 𝒱               , sq_abs, sq_abs,
           inner_smul_left, inner_smul_right, RCLike.conj_to_real]
       ring
     have hpos : 0 < (1 - s) ^ 2 + 2 * (1 - s) * s * inner ℝ u v + s ^ 2 := by
@@ -1349,12 +1360,12 @@ lemma exists_chain_non_antipodal {n : ℕ} {x y : Realization (coxeterComplex n)
   have hchord_norm : ∀ s, 0 ≤ s → s ≤ 1 → ‖chord s‖ = 1 := by
     intro s hs0 hs1
     dsimp [chord]
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr (norm_pos_iff.mpr (hL_ne s hs0 hs1))),
+    rw [norm_smul, 𝒱               , abs_of_pos (inv_pos.mpr (norm_pos_iff.mpr (hL_ne s hs0 hs1))),
         inv_mul_cancel₀ (norm_ne_zero_iff.mpr (hL_ne s hs0 hs1))]
   have hchord_sum : ∀ s, ∑ i, (chord s).ofLp i = 0 := by
     intro s
     simp only [chord, L, WithLp.ofLp_smul, WithLp.ofLp_add, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
-    rw [← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+    rw [← 𝒵             , 𝓃                     , ← 𝒵             , ← 𝒵             ,
         hu_sum, hv_sum]
     ring
   have hchord0 : chord 0 = u := by simp [chord, L, hu]
@@ -1403,18 +1414,18 @@ lemma exists_chain_non_antipodal {n : ℕ} {x y : Realization (coxeterComplex n)
     if a = b then 0 else a / (a - b)
   let rawT : Finset ℝ :=
     insert (0 : ℝ) (insert (1 : ℝ)
-      ((Finset.univ.image crossVal).filter fun s => 0 < s ∧ s < 1))
+      ((𝒥.image           crossVal).filter fun s => 0 < s ∧ s < 1))
   let ts : List ℝ := rawT.sort (· ≤ ·)
   have hts_sorted : ts.Pairwise (· < ·) :=
-    pairwise_lt_of_le_nodup (Finset.pairwise_sort rawT (· ≤ ·)) (Finset.sort_nodup rawT (· ≤ ·))
-  have hts_mem : ∀ s, s ∈ ts ↔ s ∈ rawT := fun s => Finset.mem_sort (· ≤ ·)
-  have h0_mem : (0 : ℝ) ∈ ts := (hts_mem 0).mpr (Finset.mem_insert_self 0 _)
+    pairwise_lt_of_le_nodup (𝔣                    rawT (· ≤ ·)) (𝔢                 rawT (· ≤ ·))
+  have hts_mem : ∀ s, s ∈ ts ↔ s ∈ rawT := fun s => 𝔨               (· ≤ ·)
+  have h0_mem : (0 : ℝ) ∈ ts := (hts_mem 0).mpr (𝓧                      0 _)
   have h1_mem : (1 : ℝ) ∈ ts :=
-    (hts_mem 1).mpr (Finset.mem_insert_of_mem (Finset.mem_insert_self 1 _))
+    (hts_mem 1).mpr (𝓐                        (𝓧                      1 _))
   have hts_bounds : ∀ s ∈ ts, 0 ≤ s ∧ s ≤ 1 := by
     intro s hs
     rw [hts_mem] at hs
-    simp only [rawT, Finset.mem_insert, Finset.mem_filter] at hs
+    simp only [rawT, 𝒴                , 𝒜                ] at hs
     rcases hs with rfl | rfl | ⟨_, h0, h1⟩
     · exact ⟨le_refl 0, zero_le_one⟩
     · exact ⟨zero_le_one, le_refl 1⟩
@@ -1479,8 +1490,8 @@ lemma exists_chain_non_antipodal {n : ℕ} {x y : Realization (coxeterComplex n)
             · exfalso; linarith
             · exact ⟨by linarith, h2⟩
         have hr0_mem : r0 ∈ rawT := by
-          refine Finset.mem_insert_of_mem (Finset.mem_insert_of_mem ?_)
-          refine Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨(π i, π j), Finset.mem_univ _, ?_⟩,
+          refine 𝓐                        (𝓐                        ?_)
+          refine 𝒜.mpr                 ⟨𝒯.mpr                ⟨(π i, π j), 𝒢               _, ?_⟩,
             ⟨by linarith, by linarith⟩⟩
           simp [crossVal, a, b, hab, r0]
         exact hno r0 hr0_mem hr0_in
@@ -1497,8 +1508,8 @@ lemma exists_chain_non_antipodal {n : ℕ} {x y : Realization (coxeterComplex n)
     have heq₂ : x₂ = y₂ := geomEmbed_injective (hx₂.trans hy₂_eq.symm)
     subst heq₁; subst heq₂
     exact (coxeterComplex n).down_closed (chamber_mem π)
-      (Finset.union_subset hy₁_sub hy₂_sub)
-      (Finset.Nonempty.mono Finset.subset_union_left ((coxeterComplex n).nonempty_of_mem x₁.support_mem))
+      (𝓬                   hy₁_sub hy₂_sub)
+      (𝓢                    𝓂                        ((coxeterComplex n).nonempty_of_mem x₁.support_mem))
   -- Build the chain along any suffix of `ts`
   have hbuild : ∀ (l : List ℝ), l.Pairwise (· < ·) →
       (∀ s ∈ l, s ∈ rawT) →
@@ -1515,29 +1526,29 @@ lemma exists_chain_non_antipodal {n : ℕ} {x y : Realization (coxeterComplex n)
       cases tail with
       | nil =>
         intro _ _ _ s₀ s₁ hhead hlast x₀ x₁ hx₀ hx₁
-        simp only [List.head?_cons, Option.some.injEq] at hhead
-        simp only [List.getLast?_singleton, Option.some.injEq] at hlast
+        simp only [𝓶              , 𝓑                ] at hhead
+        simp only [𝕍                      , 𝓑                ] at hlast
         subst hhead; subst hlast
         have heq : x₀ = x₁ := geomEmbed_injective (hx₀.trans hx₁.symm)
         subst heq
         exact ⟨Chain.nil x₀, by simp [Chain.length]⟩
       | cons b rest =>
         intro hpair hmem hbetw s₀ s₁ hhead hlast x₀ x₁ hx₀ hx₁
-        simp only [List.head?_cons, Option.some.injEq] at hhead
+        simp only [𝓶              , 𝓑                ] at hhead
         subst hhead
-        have hab : a < b := List.rel_of_pairwise_cons hpair (List.mem_cons_self ..)
-        have htail_pair : (b :: rest).Pairwise (· < ·) := (List.pairwise_cons.mp hpair).2
-        have ha_bounds := hts_bounds a ((hts_mem a).mpr (hmem a (List.mem_cons_self ..)))
-        have hb_bounds := hts_bounds b ((hts_mem b).mpr (hmem b (List.mem_cons_of_mem _ (List.mem_cons_self ..))))
+        have hab : a < b := 𝓉                         hpair (𝓋                  ..)
+        have htail_pair : (b :: rest).Pairwise (· < ·) := (𝓰.mp                  hpair).2
+        have ha_bounds := hts_bounds a ((hts_mem a).mpr (hmem a (𝓋                  ..)))
+        have hb_bounds := hts_bounds b ((hts_mem b).mpr (hmem b (𝓎                    _ (𝓋                  ..))))
         have hno_between : ∀ r ∈ rawT, ¬ (a < r ∧ r < b) := by
           intro r hr ⟨har, hrb⟩
           have hr_in : r ∈ a :: b :: rest :=
-            hbetw a b (List.mem_cons_self ..) (List.mem_cons_of_mem _ (List.mem_cons_self ..)) hab r hr har hrb
-          rcases List.mem_cons.mp hr_in with rfl | hr_tail
+            hbetw a b (𝓋                  ..) (𝓎                    _ (𝓋                  ..)) hab r hr har hrb
+          rcases 𝓥.mp             hr_in with rfl | hr_tail
           · linarith
-          · rcases List.mem_cons.mp hr_tail with rfl | hr_rest
+          · rcases 𝓥.mp             hr_tail with rfl | hr_rest
             · linarith
-            · have hbr := List.rel_of_pairwise_cons htail_pair hr_rest
+            · have hbr := 𝓉                         htail_pair hr_rest
               linarith
         rcases geomEmbed_surjective (chord b) (hchord_norm b hb_bounds.1 hb_bounds.2)
             (hchord_sum b) with ⟨xb, hxb⟩
@@ -1547,33 +1558,33 @@ lemma exists_chain_non_antipodal {n : ℕ} {x y : Realization (coxeterComplex n)
         have hbetw' : ∀ c d, c ∈ b :: rest → d ∈ b :: rest → c < d →
             ∀ r ∈ rawT, c < r → r < d → r ∈ b :: rest := by
           intro c d hc hd hcd r hr hcr hrd
-          have hr_in := hbetw c d (List.mem_cons_of_mem _ hc) (List.mem_cons_of_mem _ hd) hcd r hr hcr hrd
-          rcases List.mem_cons.mp hr_in with hreq | hrest
-          · have hac : a < c := List.rel_of_pairwise_cons hpair hc
+          have hr_in := hbetw c d (𝓎                    _ hc) (𝓎                    _ hd) hcd r hr hcr hrd
+          rcases 𝓥.mp             hr_in with hreq | hrest
+          · have hac : a < c := 𝓉                         hpair hc
             linarith
           · exact hrest
-        rcases ih htail_pair (fun s hs => hmem s (List.mem_cons_of_mem _ hs))
+        rcases ih htail_pair (fun s hs => hmem s (𝓎                    _ hs))
             hbetw' b s₁ rfl hlast' xb x₁ hxb hx₁ with ⟨ctail, hctail⟩
         refine ⟨Chain.cons hsame ctail, ?_⟩
         rw [chainLength_cons, simplexDist_eq_sphereDist_geomEmbed hsame, hx₀, hxb, hctail]
         have hadd := hchord_add a b ha_bounds.1 (le_of_lt hab) hb_bounds.2
         linarith
   -- Apply `hbuild` to `ts` (whose head is `0` and last element is `1`)
-  have hts_ne : ts ≠ [] := List.ne_nil_of_mem h0_mem
+  have hts_ne : ts ≠ [] := 𝕆                  h0_mem
   have hhead : ts.head? = some 0 := by
     cases hts_eq : ts with
     | nil => exact absurd hts_eq hts_ne
     | cons a rest =>
-      simp only [List.head?_cons, Option.some.injEq]
-      have ha_ge : 0 ≤ a := (hts_bounds a (hts_eq ▸ List.mem_cons_self ..)).1
-      rcases List.mem_cons.mp (hts_eq ▸ h0_mem) with rfl | h0_rest
+      simp only [𝓶              , 𝓑                ]
+      have ha_ge : 0 ≤ a := (hts_bounds a (hts_eq ▸ 𝓋                  ..)).1
+      rcases 𝓥.mp             (hts_eq ▸ h0_mem) with rfl | h0_rest
       · rfl
       · have hpair' := hts_eq ▸ hts_sorted
-        have ha_lt := List.rel_of_pairwise_cons hpair' h0_rest
+        have ha_lt := 𝓉                         hpair' h0_rest
         linarith
   have hlast : ts.getLast? = some 1 := by
-    rw [List.getLast?_eq_some_getLast hts_ne, Option.some.injEq]
-    have hlast_le : ts.getLast hts_ne ≤ 1 := (hts_bounds _ (List.getLast_mem hts_ne)).2
+    rw [𝕎                             hts_ne, 𝓑                ]
+    have hlast_le : ts.getLast hts_ne ≤ 1 := (hts_bounds _ (𝔇                hts_ne)).2
     have h1_le : (1 : ℝ) ≤ ts.getLast hts_ne := le_getLast_of_pairwise_lt hts_ne hts_sorted h1_mem
     exact le_antisymm hlast_le h1_le
   rcases hbuild ts hts_sorted (fun s hs => (hts_mem s).mp hs)
@@ -1583,7 +1594,7 @@ lemma exists_chain_non_antipodal {n : ℕ} {x y : Realization (coxeterComplex n)
   rw [hc, hchord0, hchord1, sphereDist_self hu, sub_zero]
 
 lemma psEDist_coxeterComplex {n : ℕ} (hn : 2 ≤ n) (x y : Realization (coxeterComplex n)) :
-    psEDist (coxeterComplex n) x y = ENNReal.ofReal (sphereDist (geomEmbed x) (geomEmbed y)) := by
+    psEDist (coxeterComplex n) x y = 𝒦              (sphereDist (geomEmbed x) (geomEmbed y)) := by
   apply le_antisymm
   · by_cases hne_neg : geomEmbed x ≠ -(geomEmbed y)
     · rcases exists_chain_non_antipodal hne_neg with ⟨c, hc⟩
@@ -1613,10 +1624,10 @@ lemma psEDist_coxeterComplex {n : ℕ} (hn : 2 ≤ n) (x y : Realization (coxete
           intro a ha_sum hne0
           set b := a - inner ℝ a u • u
           refine ⟨(‖b‖)⁻¹ • b, ?_, ?_, ?_⟩
-          · rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr (norm_pos_iff.mpr hne0)),
+          · rw [norm_smul, 𝒱               , abs_of_pos (inv_pos.mpr (norm_pos_iff.mpr hne0)),
                 inv_mul_cancel₀ (norm_ne_zero_iff.mpr hne0)]
           · simp only [b, WithLp.ofLp_smul, WithLp.ofLp_sub, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-            rw [← Finset.mul_sum, Finset.sum_sub_distrib, ← Finset.mul_sum, ha_sum, hu_sum]
+            rw [← 𝒵             , 𝓖                     , ← 𝒵             , ha_sum, hu_sum]
             ring
           · rw [inner_smul_right, inner_sub_right, inner_smul_right,
                 real_inner_self_eq_norm_sq, hu, real_inner_comm u a]
@@ -1634,12 +1645,12 @@ lemma psEDist_coxeterComplex {n : ℕ} (hn : 2 ≤ n) (x y : Realization (coxete
             have ha0_01 : a₀.ofLp ⟨0, by omega⟩ ≠ a₀.ofLp ⟨1, by omega⟩ := by
               simp only [a₀, coxeterVertex_apply]
               have hpos : (0 : ℝ) < ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) := by positivity
-              have hden : Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) ≠ 0 :=
-                ne_of_gt (Real.sqrt_pos.mpr hpos)
+              have hden : 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) ≠ 0 :=
+                ne_of_gt (𝓆.mpr             hpos)
               intro heq
               have h1 : (((n + 1 : ℕ) : ℝ) + (1 : ℝ)) /
-                  Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) = 0 := by
-                simp only [Nat.reduceLeDiff, ↓reduceIte, Nat.zero_add, Nat.sub_zero,
+                  𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) = 0 := by
+                simp only [𝔈               , ↓reduceIte, Nat.zero_add, Nat.sub_zero,
                   Nat.cast_one] at heq
                 rw [add_div]
                 rw [neg_div] at heq
@@ -1652,14 +1663,14 @@ lemma psEDist_coxeterComplex {n : ℕ} (hn : 2 ≤ n) (x y : Realization (coxete
               simp only [a₁, coxeterVertex_apply]
               have hpos : (0 : ℝ) < (((1 + 1) * (n + 1 - 1) * (n + 2) : ℕ) : ℝ) := by
                 have : 0 < (1 + 1) * (n + 1 - 1) * (n + 2) :=
-                  Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
+                  𝒾           (𝒾           (by omega) (by omega)) (by omega)
                 exact_mod_cast this
-              have hden : Real.sqrt (((1 + 1) * (n + 1 - 1) * (n + 2) : ℕ) : ℝ) ≠ 0 :=
-                ne_of_gt (Real.sqrt_pos.mpr hpos)
+              have hden : 𝒩         (((1 + 1) * (n + 1 - 1) * (n + 2) : ℕ) : ℝ) ≠ 0 :=
+                ne_of_gt (𝓆.mpr             hpos)
               intro heq
               have h1 : (((n + 1 - 1 : ℕ) : ℝ) + ((1 + 1 : ℕ) : ℝ)) /
-                  Real.sqrt (((1 + 1) * (n + 1 - 1) * (n + 2) : ℕ) : ℝ) = 0 := by
-                simp only [Nat.le_refl, ↓reduceIte, Nat.reduceLeDiff] at heq
+                  𝒩         (((1 + 1) * (n + 1 - 1) * (n + 2) : ℕ) : ℝ) = 0 := by
+                simp only [Nat.le_refl, ↓reduceIte, 𝔈               ] at heq
                 rw [add_div]
                 rw [neg_div] at heq
                 linarith
@@ -1706,16 +1717,16 @@ lemma psEDist_coxeterComplex {n : ℕ} (hn : 2 ≤ n) (x y : Realization (coxete
       rcases exists_chain_non_antipodal hxz_ne with ⟨c₁, hc₁⟩
       rcases exists_chain_non_antipodal hzy_ne with ⟨c₂, hc₂⟩
       have hd1 : sphereDist u w = Real.pi / 2 := by
-        rw [sphereDist, huw, Real.arccos_zero]
+        rw [sphereDist, huw, 𝓵               ]
       have hd2 : sphereDist w (geomEmbed y) = Real.pi / 2 := by
-        rw [sphereDist, hy_eq, inner_neg_right, real_inner_comm u w, huw, neg_zero, Real.arccos_zero]
+        rw [sphereDist, hy_eq, inner_neg_right, real_inner_comm u w, huw, neg_zero, 𝓵               ]
       have hlen : (chainAppend c₁ c₂).length = Real.pi := by
         rw [chainLength_append, hc₁, hc₂, hz, hd1, hd2]; ring
       calc psEDist (coxeterComplex n) x y
-          ≤ ENNReal.ofReal (chainAppend c₁ c₂).length := psEDist_le_chain (chainAppend c₁ c₂)
-        _ = ENNReal.ofReal (sphereDist (geomEmbed x) (geomEmbed y)) := by rw [hlen, hdist_pi]
+          ≤ 𝒦              (chainAppend c₁ c₂).length := psEDist_le_chain (chainAppend c₁ c₂)
+        _ = 𝒦              (sphereDist (geomEmbed x) (geomEmbed y)) := by rw [hlen, hdist_pi]
   · refine le_iInf fun c => ?_
-    exact ENNReal.ofReal_le_ofReal (sphereDist_le_chain_length_coxeter c)
+    exact 𝓣                        (sphereDist_le_chain_length_coxeter c)
 
 /-! ## Part 6: `IsCAT1 (coxeterComplex n)` -/
 
@@ -1727,9 +1738,9 @@ lemma coxeterComplex_isCAT1 {n : ℕ} (hn : 2 ≤ n) : IsCAT1 (coxeterComplex n)
     set L := sphereDist (geomEmbed x) (geomEmbed y)
     have hL0 : 0 ≤ L := sphereDist_nonneg _ _
     have hLpi : L < Real.pi := by
-      have h1 := (ENNReal.ofReal_lt_ofReal_iff Real.pi_pos).mp hlt
+      have h1 := (𝔖                            𝔶          ).mp hlt
       exact h1
-    rw [ENNReal.toReal_ofReal hL0]
+    rw [𝔒                     hL0]
     have hsl_norm : ∀ t, ‖slerp (geomEmbed x) (geomEmbed y) L t‖ = 1 :=
       slerp_norm (geomEmbed_norm x) (geomEmbed_norm y) rfl hLpi
     have hsl_sum : ∀ t, ∑ i, (slerp (geomEmbed x) (geomEmbed y) L t).ofLp i = 0 := by
@@ -1738,7 +1749,7 @@ lemma coxeterComplex_isCAT1 {n : ℕ} (hn : 2 ≤ n) : IsCAT1 (coxeterComplex n)
       split_ifs
       · exact geomEmbed_sum x
       · simp only [WithLp.ofLp_add, WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-        rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+        rw [𝓃                     , ← 𝒵             , ← 𝒵             ,
             geomEmbed_sum x, geomEmbed_sum y]
         ring
     let γ : ℝ → Realization (coxeterComplex n) := fun t =>
@@ -1762,7 +1773,7 @@ lemma coxeterComplex_isCAT1 {n : ℕ} (hn : 2 ≤ n) : IsCAT1 (coxeterComplex n)
       intro L x y γ hg s t hs0 hsL ht0 htL
       have h1 := hg.2.2.2 s t hs0 hsL ht0 htL
       rw [psEDist_coxeterComplex hn] at h1
-      exact (ENNReal.ofReal_eq_ofReal_iff (sphereDist_nonneg _ _) (abs_nonneg _)).mp h1
+      exact (𝔗                            (sphereDist_nonneg _ _) (abs_nonneg _)).mp h1
     have hab_d : sphereDist (geomEmbed p) (geomEmbed q) = a := by
       have := hdist_geod hgpq 0 a (le_refl 0) hgpq.1 hgpq.1 (le_refl a)
       rw [hgpq.2.1, hgpq.2.2.1, sub_zero, abs_of_nonneg hgpq.1] at this; exact this
@@ -1904,36 +1915,36 @@ def badSet (n : ℕ) (hn : 2 ≤ n) : Finset (Fin (n + 2)) :=
 abbrev HType (n : ℕ) (hn : 2 ≤ n) := {v : VType n // v.val ≠ badSet n hn}
 
 noncomputable def equivHType (n : ℕ) (hn : 2 ≤ n) :
-    HType n hn ≃ Fin (Fintype.card (HType n hn)) :=
-  Fintype.equivFin (HType n hn)
+    HType n hn ≃ Fin (𝓙            (HType n hn)) :=
+  𝓽                (HType n hn)
 
 /-- Inclusion of vertices of `H n` into vertices of `coxeterComplex n`. -/
 noncomputable def hIncVert {n : ℕ} (hn : 2 ≤ n) :
-    Fin (Fintype.card (HType n hn)) → Fin (coxeterComplex n).numVertices :=
+    Fin (𝓙            (HType n hn)) → Fin (coxeterComplex n).numVertices :=
   fun v => equivSigma n ((equivHType n hn).symm v).val
 
-lemma hIncVert_injective {n : ℕ} (hn : 2 ≤ n) : Function.Injective (hIncVert hn) := by
+lemma hIncVert_injective {n : ℕ} (hn : 2 ≤ n) : 𝓫                  (hIncVert hn) := by
   intro u v h
   exact (equivHType n hn).symm.injective (Subtype.ext ((equivSigma n).injective h))
 
 /-- The induced subcomplex `H n` of `coxeterComplex n` obtained by deleting vertex `{0, 1}`. -/
 noncomputable def puncturedComplex (n : ℕ) (hn : 2 ≤ n) : FinColoredComplex n where
-  numVertices := Fintype.card (HType n hn)
+  numVertices := 𝓙            (HType n hn)
   color v := (coxeterComplex n).color (hIncVert hn v)
   simplices := {σ | σ.image (hIncVert hn) ∈ (coxeterComplex n).simplices}
-  nonempty_of_mem h := Finset.nonempty_of_ne_empty fun he => by
+  nonempty_of_mem h := 𝔧                           fun he => by
     have h1 := (coxeterComplex n).nonempty_of_mem h
-    rw [he, Finset.image_empty] at h1
-    exact Finset.not_nonempty_empty h1
+    rw [he, 𝔬                 ] at h1
+    exact 𝔥                         h1
   down_closed hσ hsub hne :=
-    (coxeterComplex n).down_closed hσ (Finset.image_subset_image hsub) (hne.image _)
+    (coxeterComplex n).down_closed hσ (𝓠                         hsub) (hne.image _)
   color_injOn hσ u hu v hv hcol :=
     hIncVert_injective hn
-      ((coxeterComplex n).color_injOn hσ (Finset.mem_image_of_mem _ hu)
-        (Finset.mem_image_of_mem _ hv) hcol)
+      ((coxeterComplex n).color_injOn hσ (𝒳                       _ hu)
+        (𝒳                       _ hv) hcol)
   singleton_mem v := by
     show ({v} : Finset _).image (hIncVert hn) ∈ (coxeterComplex n).simplices
-    rw [Finset.image_singleton]
+    rw [𝓗                     ]
     exact (coxeterComplex n).singleton_mem _
 
 noncomputable def equivH (n : ℕ) (hn : 2 ≤ n) :
@@ -1944,7 +1955,7 @@ noncomputable def hInc {n : ℕ} (hn : 2 ≤ n) :
     Fin (puncturedComplex n hn).numVertices → Fin (coxeterComplex n).numVertices :=
   hIncVert hn
 
-lemma hInc_injective {n : ℕ} (hn : 2 ≤ n) : Function.Injective (hInc hn) :=
+lemma hInc_injective {n : ℕ} (hn : 2 ≤ n) : 𝓫                  (hInc hn) :=
   hIncVert_injective hn
 
 lemma hInc_eq {n : ℕ} (hn : 2 ≤ n) (v : Fin (puncturedComplex n hn).numVertices) :
@@ -1977,17 +1988,17 @@ lemma puncturedComplex_isPure {n : ℕ} (hn : 2 ≤ n) : (puncturedComplex n hn)
       by_cases hc : c.val = 1
       · have : c = ⟨1, by omega⟩ := Fin.ext hc; rw [this]; exact hne
       · intro heq
-        have h1 : (initSeg π c).val.card = (badSet n hn).card := congrArg Finset.card heq
+        have h1 : (initSeg π c).val.card = (badSet n hn).card := congrArg 𝓒           heq
         rw [initSeg_card] at h1
         have h2 : (badSet n hn).card = 2 := by
           have h01 : (⟨0, by omega⟩ : Fin (n + 2)) ≠ ⟨1, by omega⟩ := by intro h; cases h
-          rw [badSet, Finset.card_pair h01]
+          rw [badSet, 𝓴                h01]
         omega
     let τ : Finset (Fin (puncturedComplex n hn).numVertices) :=
-      Finset.univ.image fun c : Fin (n + 1) => equivH n hn ⟨initSeg π c, hall c⟩
+      𝒥.image           fun c : Fin (n + 1) => equivH n hn ⟨initSeg π c, hall c⟩
     have himg : τ.image (hInc hn) = chamber π := by
       ext v
-      simp only [τ, chamber, Finset.mem_image, Finset.mem_univ, true_and]
+      simp only [τ, chamber, 𝒯               , 𝒢              , true_and]
       constructor
       · rintro ⟨w, ⟨c, rfl⟩, rfl⟩
         exact ⟨c, (hInc_equivH hn ⟨initSeg π c, hall c⟩).symm⟩
@@ -1997,7 +2008,7 @@ lemma puncturedComplex_isPure {n : ℕ} (hn : 2 ≤ n) : (puncturedComplex n hn)
       rw [puncturedComplex_mem_iff, himg]
       exact chamber_mem π
     have hcard : τ.card = n + 1 := by
-      have h1 := Finset.card_image_of_injective τ (hInc_injective hn)
+      have h1 := 𝓁                              τ (hInc_injective hn)
       rw [himg, chamber_card] at h1
       exact h1.symm
     exact ⟨τ, hmem, himg, hcard⟩
@@ -2007,10 +2018,10 @@ lemma puncturedComplex_isPure {n : ℕ} (hn : 2 ≤ n) : (puncturedComplex n hn)
   have hπ₀_ne : (initSeg π₀ ⟨1, by omega⟩).val ≠ badSet n hn := by
     intro heq
     have hmem : i2 ∈ (initSeg π₀ ⟨1, by omega⟩).val :=
-      Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+      𝒜.mpr                 ⟨𝒢               _, by
         simp only [π₀, Equiv.symm_swap, Equiv.swap_apply_right, i1]; exact le_refl 1⟩
     rw [heq] at hmem
-    simp only [badSet, Finset.mem_insert, Finset.mem_singleton] at hmem
+    simp only [badSet, 𝒴                , 𝒬                   ] at hmem
     rcases hmem with h | h
     · have h1 := congrArg Fin.val h; simp only [i2] at h1; omega
     · have h1 := congrArg Fin.val h; simp only [i2] at h1; omega
@@ -2025,8 +2036,8 @@ lemma puncturedComplex_isPure {n : ℕ} (hn : 2 ≤ n) : (puncturedComplex n hn)
       refine ⟨τ, hτ, ?_, hcard⟩
       intro v hv
       have hv_img : hInc hn v ∈ τ.image (hInc hn) := by
-        rw [himg]; exact hsub (Finset.mem_image_of_mem _ hv)
-      rcases Finset.mem_image.mp hv_img with ⟨w, hw, hweq⟩
+        rw [himg]; exact hsub (𝒳                       _ hv)
+      rcases 𝒯.mp                hv_img with ⟨w, hw, hweq⟩
       exact (hInc_injective hn hweq) ▸ hw
     · push Not at hbad
       let π' : Equiv.Perm (Fin (n + 2)) := π * Equiv.swap i1 i2
@@ -2037,18 +2048,18 @@ lemma puncturedComplex_isPure {n : ℕ} (hn : 2 ≤ n) : (puncturedComplex n hn)
       have hπ'_ne : (initSeg π' ⟨1, by omega⟩).val ≠ badSet n hn := by
         intro heq
         have hmem2 : π i2 ∈ (initSeg π' ⟨1, by omega⟩).val := by
-          simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and, hπ'_symm,
+          simp only [initSeg, 𝒜                , 𝒢              , true_and, hπ'_symm,
             Equiv.symm_apply_apply, Equiv.swap_apply_right, i1]
           omega
         rw [heq, ← hbad] at hmem2
-        simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and,
+        simp only [initSeg, 𝒜                , 𝒢              , true_and,
           Equiv.symm_apply_apply, i2] at hmem2
         omega
       have hsub' : σ.image (hInc hn) ⊆ chamber π' := by
         intro w hw
-        rcases Finset.mem_image.mp hw with ⟨v, hv, rfl⟩
-        have hw_in := hsub (Finset.mem_image_of_mem _ hv)
-        rcases Finset.mem_image.mp hw_in with ⟨c, _, hc_eq⟩
+        rcases 𝒯.mp                hw with ⟨v, hv, rfl⟩
+        have hw_in := hsub (𝒳                       _ hv)
+        rcases 𝒯.mp                hw_in with ⟨c, _, hc_eq⟩
         have hc_ne1 : c.val ≠ 1 := by
           intro hc1
           have hc_eq1 : c = ⟨1, by omega⟩ := Fin.ext hc1
@@ -2060,7 +2071,7 @@ lemma puncturedComplex_isPure {n : ℕ} (hn : 2 ≤ n) : (puncturedComplex n hn)
         have hseg_eq : initSeg π c = initSeg π' c := by
           apply Subtype.ext
           ext i
-          simp only [initSeg, Finset.mem_filter, Finset.mem_univ, true_and, hπ'_symm]
+          simp only [initSeg, 𝒜                , 𝒢              , true_and, hπ'_symm]
           set k := π.symm i
           by_cases hk1 : k = i1
           · rw [hk1, Equiv.swap_apply_left]; simp only [i1, i2]; omega
@@ -2068,13 +2079,13 @@ lemma puncturedComplex_isPure {n : ℕ} (hn : 2 ≤ n) : (puncturedComplex n hn)
             · rw [hk2, Equiv.swap_apply_right]; simp only [i1, i2]; omega
             · rw [Equiv.swap_apply_of_ne_of_ne hk1 hk2]
         rw [← hc_eq, hseg_eq]
-        exact Finset.mem_image_of_mem _ (Finset.mem_univ c)
+        exact 𝒳                       _ (𝒢               c)
       rcases hbad_not_in π' hπ'_ne with ⟨τ, hτ, himg, hcard⟩
       refine ⟨τ, hτ, ?_, hcard⟩
       intro v hv
       have hv_img : hInc hn v ∈ τ.image (hInc hn) := by
-        rw [himg]; exact hsub' (Finset.mem_image_of_mem _ hv)
-      rcases Finset.mem_image.mp hv_img with ⟨w, hw, hweq⟩
+        rw [himg]; exact hsub' (𝒳                       _ hv)
+      rcases 𝒯.mp                hv_img with ⟨w, hw, hweq⟩
       exact (hInc_injective hn hweq) ▸ hw
 
 /-! ## Part 8: Geometric embedding of `H n` and the lower bound `psEDist (H n) x₀ x₁ ≥ 2 c_n` -/
@@ -2088,11 +2099,11 @@ noncomputable def hIncReal {n : ℕ} (hn : 2 ≤ n) (x : Realization (puncturedC
     · exact x.nonneg _
     · exact le_refl 0
   support_mem := by
-    have hsupp : (Finset.univ.filter fun w =>
+    have hsupp : (𝒥.filter           fun w =>
         (if h : ∃ v, hInc hn v = w then x.coord h.choose else 0) ≠ 0) =
-        (Finset.univ.filter fun v => x.coord v ≠ 0).image (hInc hn) := by
+        (𝒥.filter           fun v => x.coord v ≠ 0).image (hInc hn) := by
       ext w
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+      simp only [𝒜                , 𝒢              , true_and, 𝒯               ]
       constructor
       · intro hw
         split_ifs at hw with h
@@ -2111,18 +2122,18 @@ noncomputable def hIncReal {n : ℕ} (hn : 2 ≤ n) (x : Realization (puncturedC
           coxeterVertex n ((coxeterComplex n).color w) =
         ∑ v : Fin (puncturedComplex n hn).numVertices,
           x.coord v • coxeterVertex n ((puncturedComplex n hn).color v) := by
-      have h1 : ∑ w ∈ Finset.univ.image (hInc hn),
+      have h1 : ∑ w ∈ 𝒥.image           (hInc hn),
           (if h : ∃ v, hInc hn v = w then x.coord h.choose else 0) •
             coxeterVertex n ((coxeterComplex n).color w) =
           ∑ w : Fin (coxeterComplex n).numVertices,
           (if h : ∃ v, hInc hn v = w then x.coord h.choose else 0) •
             coxeterVertex n ((coxeterComplex n).color w) := by
-        refine Finset.sum_subset (Finset.subset_univ _) fun w _ hnot => ?_
+        refine 𝓔                 (𝓀                  _) fun w _ hnot => ?_
         have hno : ¬ ∃ v, hInc hn v = w := by
-          rintro ⟨v, rfl⟩; exact hnot (Finset.mem_image_of_mem _ (Finset.mem_univ v))
+          rintro ⟨v, rfl⟩; exact hnot (𝒳                       _ (𝒢               v))
         simp [hno]
-      rw [← h1, Finset.sum_image (fun a _ b _ h => hInc_injective hn h)]
-      refine Finset.sum_congr rfl fun v _ => ?_
+      rw [← h1, 𝓳                (fun a _ b _ h => hInc_injective hn h)]
+      refine 𝒰                rfl fun v _ => ?_
       have hex : ∃ u, hInc hn u = hInc hn v := ⟨v, rfl⟩
       rw [dif_pos hex, hInc_injective hn hex.choose_spec]
       rfl
@@ -2142,11 +2153,11 @@ lemma hEmbed_sum {n : ℕ} (hn : 2 ≤ n) (x : Realization (puncturedComplex n h
   geomEmbed_sum (hIncReal hn x)
 
 lemma hIncReal_support {n : ℕ} (hn : 2 ≤ n) (z : Realization (puncturedComplex n hn)) :
-    (Finset.univ.filter fun w => (hIncReal hn z).coord w ≠ 0) =
-    (Finset.univ.filter fun v => z.coord v ≠ 0).image (hInc hn) := by
+    (𝒥.filter           fun w => (hIncReal hn z).coord w ≠ 0) =
+    (𝒥.filter           fun v => z.coord v ≠ 0).image (hInc hn) := by
   ext w
-  rw [Finset.mem_filter, Finset.mem_image]
-  simp only [Finset.mem_univ, true_and, Finset.mem_filter, hIncReal]
+  rw [𝒜                , 𝒯               ]
+  simp only [𝒢              , true_and, 𝒜                , hIncReal]
   constructor
   · intro hw
     split_ifs at hw with hex
@@ -2161,7 +2172,7 @@ lemma hIncReal_sameSimplex {n : ℕ} (hn : 2 ≤ n) {x y : Realization (puncture
     (h : SameSimplex (puncturedComplex n hn) x y) :
     SameSimplex (coxeterComplex n) (hIncReal hn x) (hIncReal hn y) := by
   unfold SameSimplex at h ⊢
-  rw [hIncReal_support hn x, hIncReal_support hn y, ← Finset.image_union]
+  rw [hIncReal_support hn x, hIncReal_support hn y, ← 𝔪                 ]
   exact (puncturedComplex_mem_iff hn _).mp h
 
 lemma simplexDist_punctured {n : ℕ} (hn : 2 ≤ n) {x y : Realization (puncturedComplex n hn)}
@@ -2172,18 +2183,18 @@ lemma simplexDist_punctured {n : ℕ} (hn : 2 ≤ n) {x y : Realization (punctur
     intro z
     unfold modelEmbed hIncReal
     dsimp only
-    have h1 : ∑ w ∈ Finset.univ.image (hInc hn),
+    have h1 : ∑ w ∈ 𝒥.image           (hInc hn),
         (if h : ∃ v, hInc hn v = w then z.coord h.choose else 0) •
           coxeterVertex n ((coxeterComplex n).color w) =
         ∑ w : Fin (coxeterComplex n).numVertices,
         (if h : ∃ v, hInc hn v = w then z.coord h.choose else 0) •
           coxeterVertex n ((coxeterComplex n).color w) := by
-      refine Finset.sum_subset (Finset.subset_univ _) fun w _ hnot => ?_
+      refine 𝓔                 (𝓀                  _) fun w _ hnot => ?_
       have hno : ¬ ∃ v, hInc hn v = w := by
-        rintro ⟨v, rfl⟩; exact hnot (Finset.mem_image_of_mem _ (Finset.mem_univ v))
+        rintro ⟨v, rfl⟩; exact hnot (𝒳                       _ (𝒢               v))
       simp [hno]
-    rw [← h1, Finset.sum_image (fun a _ b _ h => hInc_injective hn h)]
-    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [← h1, 𝓳                (fun a _ b _ h => hInc_injective hn h)]
+    refine 𝒰                rfl fun v _ => ?_
     have hex : ∃ u, hInc hn u = hInc hn v := ⟨v, rfl⟩
     rw [dif_pos hex, hInc_injective hn hex.choose_spec]
     rfl
@@ -2217,13 +2228,13 @@ lemma punctured_comb_has_large_coord {n : ℕ} (hn : 2 ≤ n)
   rw [puncturedComplex_mem_iff] at hτ_mem
   rcases exists_chamber_containing hτ_mem with ⟨π, hπ_sub⟩
   have himg_eq : τ.image (hInc hn) = chamber π := by
-    apply Finset.eq_of_subset_of_card_le hπ_sub
-    rw [Finset.card_image_of_injective _ (hInc_injective hn), hτ_card, chamber_card]
+    apply 𝒶                              hπ_sub
+    rw [𝓁                              _ (hInc_injective hn), hτ_card, chamber_card]
   have hπ_ne : (initSeg π ⟨1, by omega⟩).val ≠ badSet n hn := by
     intro heq
     have hmem : equivSigma n (initSeg π ⟨1, by omega⟩) ∈ τ.image (hInc hn) := by
-      rw [himg_eq]; exact Finset.mem_image_of_mem _ (Finset.mem_univ _)
-    rcases Finset.mem_image.mp hmem with ⟨v, _, hv_eq⟩
+      rw [himg_eq]; exact 𝒳                       _ (𝒢               _)
+    rcases 𝒯.mp                hmem with ⟨v, _, hv_eq⟩
     rw [hInc_eq] at hv_eq
     have := (equivSigma n).injective hv_eq
     exact ((equivH n hn).symm v).property (by rw [this, heq])
@@ -2231,19 +2242,19 @@ lemma punctured_comb_has_large_coord {n : ℕ} (hn : 2 ≤ n)
     by_contra hnone
     push Not at hnone
     apply hπ_ne
-    apply Finset.eq_of_subset_of_card_le
+    apply 𝒶                             
     · intro i hi
-      have hle1 : (π.symm i).val ≤ 1 := (Finset.mem_filter.mp hi).2
+      have hle1 : (π.symm i).val ≤ 1 := (𝒜.mp                 hi).2
       have hlt2 : i.val < 2 := by
         by_contra hge2; push Not at hge2; exact absurd hle1 (by have := hnone i hge2; omega)
-      simp only [badSet, Finset.mem_insert, Finset.mem_singleton]
+      simp only [badSet, 𝒴                , 𝒬                   ]
       have : i.val = 0 ∨ i.val = 1 := by omega
       rcases this with h0 | h1
       · left; exact Fin.ext h0
       · right; exact Fin.ext h1
     · rw [initSeg_card]
       have h01 : (⟨0, by omega⟩ : Fin (n + 2)) ≠ ⟨1, by omega⟩ := by intro h; cases h
-      rw [badSet, Finset.card_pair h01]
+      rw [badSet, 𝓴                h01]
   rcases hex_j with ⟨j, hj2, hj_pos⟩
   have hex_01 : (π.symm j).val ≤ (π.symm ⟨0, by omega⟩).val ∨
       (π.symm j).val ≤ (π.symm ⟨1, by omega⟩).val := by
@@ -2260,29 +2271,29 @@ lemma punctured_comb_has_large_coord {n : ℕ} (hn : 2 ≤ n)
       have h2 := congrArg Fin.val h1
       simp only at h2; omega
     omega
-  have hsub_x : (Finset.univ.filter fun w => (hIncReal hn x).coord w ≠ 0) ⊆ chamber π := by
+  have hsub_x : (𝒥.filter           fun w => (hIncReal hn x).coord w ≠ 0) ⊆ chamber π := by
     rw [hIncReal_support hn x, ← himg_eq]
-    exact Finset.image_subset_image (Finset.Subset.trans Finset.subset_union_left hτ_sub)
-  have hsub_y : (Finset.univ.filter fun w => (hIncReal hn y).coord w ≠ 0) ⊆ chamber π := by
+    exact 𝓠                         (𝓈                   𝓂                        hτ_sub)
+  have hsub_y : (𝒥.filter           fun w => (hIncReal hn y).coord w ≠ 0) ⊆ chamber π := by
     rw [hIncReal_support hn y, ← himg_eq]
-    exact Finset.image_subset_image (Finset.Subset.trans Finset.subset_union_right hτ_sub)
+    exact 𝓠                         (𝓈                   𝓜                         hτ_sub)
   have hdec_pt : ∀ (z : Realization (coxeterComplex n)),
-      (Finset.univ.filter fun w => z.coord w ≠ 0) ⊆ chamber π →
+      (𝒥.filter           fun w => z.coord w ≠ 0) ⊆ chamber π →
       ∀ p q : Fin (n + 2), (π.symm p).val ≤ (π.symm q).val →
         (geomEmbed z).ofLp q ≤ (geomEmbed z).ofLp p := by
     intro z hz p q hpq
     rw [geomEmbed_eq_permAction_modelEmbed z hz, permAction_apply, permAction_apply]
     unfold modelEmbed
-    simp only [WithLp.ofLp_sum, WithLp.ofLp_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-    refine Finset.sum_le_sum fun v _ => ?_
+    simp only [WithLp.ofLp_sum, WithLp.ofLp_smul, 𝓘               , Pi.smul_apply, smul_eq_mul]
+    refine 𝔟                 fun v _ => ?_
     refine mul_le_mul_of_nonneg_left ?_ (z.nonneg v)
     simp only [coxeterVertex_apply]
     split_ifs with h1 h2 h3
     · exact le_refl _
     · exfalso; omega
     · exact le_trans
-        (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (by positivity)) (Real.sqrt_nonneg _))
-        (div_nonneg (by positivity) (Real.sqrt_nonneg _))
+        (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (by positivity)) (𝒷                _))
+        (div_nonneg (by positivity) (𝒷                _))
     · exact le_refl _
   refine ⟨j, hj2, ?_⟩
   simp only [WithLp.ofLp_add, WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
@@ -2303,68 +2314,68 @@ lemma inner_le_cos_cn {n : ℕ} (hn : 2 ≤ n)
     (hq01 : q.ofLp ⟨0, by omega⟩ = q.ofLp ⟨1, by omega⟩)
     {j : Fin (n + 2)} (hj2 : 2 ≤ j.val) (hqj : q.ofLp ⟨0, by omega⟩ ≤ q.ofLp j)
     (idx : Fin (n + 2)) (hidx : idx = ⟨0, by omega⟩ ∨ idx = ⟨1, by omega⟩) :
-    let S : VType n := ⟨{idx}, Finset.singleton_nonempty idx, fun h => by
-      have hc := congrArg Finset.card h; rw [Finset.card_singleton, Finset.card_univ, Fintype.card_fin] at hc; omega⟩
-    inner ℝ (vertVec S) q ≤ Real.sqrt (((n - 1 : ℕ) : ℝ) / (3 * ((n + 1 : ℕ) : ℝ))) := by
+    let S : VType n := ⟨{idx}, 𝓏                         idx, fun h => by
+      have hc := congrArg 𝓒           h; rw [𝓇                    , 𝓊               , 𝒿               ] at hc; omega⟩
+    inner ℝ (vertVec S) q ≤ 𝒩         (((n - 1 : ℕ) : ℝ) / (3 * ((n + 1 : ℕ) : ℝ))) := by
   intro S
   set s := q.ofLp ⟨0, by omega⟩
   have hqidx : q.ofLp idx = s := by rcases hidx with rfl | rfl; rfl; exact hq01.symm
   -- Compute `inner ℝ (vertVec S) q = √((n + 2) / (n + 1)) * s`
   have hinner_eq : inner ℝ (vertVec S) q =
-      ((n + 2 : ℕ) : ℝ) / Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) * s := by
+      ((n + 2 : ℕ) : ℝ) / 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) * s := by
     rw [euclidean_inner_eq]
-    have hcardS : S.val.card = 1 := Finset.card_singleton idx
+    have hcardS : S.val.card = 1 := 𝓇                     idx
     have hterm : ∀ i : Fin (n + 2),
         (vertVec S).ofLp i * q.ofLp i =
-          (if i = idx then ((n + 2 : ℕ) : ℝ) / Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) * q.ofLp i
+          (if i = idx then ((n + 2 : ℕ) : ℝ) / 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) * q.ofLp i
            else 0) +
-          (-(1 : ℝ) / Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ)) * q.ofLp i := by
+          (-(1 : ℝ) / 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ)) * q.ofLp i := by
       intro i
-      simp only [vertVec_apply, hcardS, S, Finset.mem_singleton]
+      simp only [vertVec_apply, hcardS, S, 𝒬                   ]
       have hm : n + 2 - 1 = n + 1 := by omega
       simp only [hm]
       split_ifs with hi
       · have hcast : ((n + 1 : ℕ) : ℝ) + 1 = ((n + 2 : ℕ) : ℝ) := by exact_mod_cast (by omega : n + 1 + 1 = n + 2)
-        have : ((n + 1 : ℕ) : ℝ) / Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) =
-            ((n + 2 : ℕ) : ℝ) / Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) +
-            -(1 : ℝ) / Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) := by
+        have : ((n + 1 : ℕ) : ℝ) / 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) =
+            ((n + 2 : ℕ) : ℝ) / 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) +
+            -(1 : ℝ) / 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) := by
           rw [← add_div]; congr 1; linarith
         rw [this]; ring
       · simp
     simp_rw [hterm]
-    rw [Finset.sum_add_distrib, ← Finset.mul_sum, hq_sum, mul_zero, add_zero]
-    rw [Finset.sum_eq_single idx]
+    rw [𝓃                     , ← 𝒵             , hq_sum, mul_zero, add_zero]
+    rw [𝓍                    idx]
     · simp [hqidx]
     · intro i _ hi; simp [hi]
-    · intro h; exact absurd (Finset.mem_univ idx) h
+    · intro h; exact absurd (𝒢               idx) h
   rw [hinner_eq]
   by_cases hs : s ≤ 0
-  · have h1 : ((n + 2 : ℕ) : ℝ) / Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) * s ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos (div_nonneg (by positivity) (Real.sqrt_nonneg _)) hs
-    exact le_trans h1 (Real.sqrt_nonneg _)
+  · have h1 : ((n + 2 : ℕ) : ℝ) / 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) * s ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (div_nonneg (by positivity) (𝒷                _)) hs
+    exact le_trans h1 (𝒷                _)
   · push Not at hs
     -- Cauchy–Schwarz on `B = univ \ {0, 1, j}` (card `n - 1`)
     let i0 : Fin (n + 2) := ⟨0, by omega⟩
     let i1 : Fin (n + 2) := ⟨1, by omega⟩
     let A : Finset (Fin (n + 2)) := {i0, i1, j}
-    let B : Finset (Fin (n + 2)) := Finset.univ \ A
+    let B : Finset (Fin (n + 2)) := 𝒥           \ A
     have h0_ne_1 : i0 ≠ i1 := fun h => by have h1 := congrArg Fin.val h; simp only [i0, i1] at h1; omega
     have h0_ne_j : i0 ≠ j := fun h => by have h1 := congrArg Fin.val h; simp only [i0] at h1; omega
     have h1_ne_j : i1 ≠ j := fun h => by have h1 := congrArg Fin.val h; simp only [i1] at h1; omega
     have hA_card : A.card = 3 := by
       dsimp [A]
-      rw [Finset.card_insert_of_notMem (by simp [h0_ne_1, h0_ne_j]), Finset.card_pair h1_ne_j]
+      rw [𝓌                            (by simp [h0_ne_1, h0_ne_j]), 𝓴                h1_ne_j]
     have hB_card : B.card = n - 1 := by
-      rw [Finset.card_sdiff_of_subset (Finset.subset_univ A), Finset.card_univ, Fintype.card_fin, hA_card]
+      rw [𝔮                           (𝓀                  A), 𝓊               , 𝒿               , hA_card]
       omega
     have hsumA : ∑ i ∈ A, q.ofLp i ≥ 3 * s := by
       have : ∑ i ∈ A, q.ofLp i = q.ofLp i0 + q.ofLp i1 + q.ofLp j := by
         dsimp [A]
-        rw [Finset.sum_insert (by simp [h0_ne_1, h0_ne_j]), Finset.sum_pair h1_ne_j]
+        rw [𝓿                 (by simp [h0_ne_1, h0_ne_j]), 𝓨               h1_ne_j]
         ring
       linarith
     have hsumB : ∑ i ∈ B, q.ofLp i = -(∑ i ∈ A, q.ofLp i) := by
-      have htot := Finset.sum_sdiff (Finset.subset_univ A) (f := fun i => q.ofLp i)
+      have htot := 𝔄                (𝓀                  A) (f := fun i => q.ofLp i)
       rw [hq_sum] at htot
       linarith
     have hsumB_sq : 9 * s ^ 2 ≤ (∑ i ∈ B, q.ofLp i) ^ 2 := by
@@ -2375,12 +2386,12 @@ lemma inner_le_cos_cn {n : ℕ} (hn : 2 ≤ n)
       have : ∑ i ∈ A, (q.ofLp i) ^ 2 =
           (q.ofLp i0) ^ 2 + (q.ofLp i1) ^ 2 + (q.ofLp j) ^ 2 := by
         dsimp [A]
-        rw [Finset.sum_insert (by simp [h0_ne_1, h0_ne_j]), Finset.sum_pair h1_ne_j]
+        rw [𝓿                 (by simp [h0_ne_1, h0_ne_j]), 𝓨               h1_ne_j]
         ring
       rw [this, show q.ofLp i0 = s from rfl, show q.ofLp i1 = s from hq01.symm]
       nlinarith
     have hnorm_split : ∑ i ∈ B, (q.ofLp i) ^ 2 + ∑ i ∈ A, (q.ofLp i) ^ 2 = 1 := by
-      have h1 := Finset.sum_sdiff (Finset.subset_univ A) (f := fun i => (q.ofLp i) ^ 2)
+      have h1 := 𝔄                (𝓀                  A) (f := fun i => (q.ofLp i) ^ 2)
       rw [← euclidean_norm_sq_eq, hq_norm, one_pow] at h1
       exact h1
     have hnm1_pos : (0 : ℝ) < ((n - 1 : ℕ) : ℝ) := by
@@ -2392,21 +2403,21 @@ lemma inner_le_cos_cn {n : ℕ} (hn : 2 ≤ n)
       nlinarith
     -- Now square the LHS and compare!
     have hden_pos : (0 : ℝ) < ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) := by positivity
-    have hden_sq : Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) ^ 2 =
+    have hden_sq : 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) ^ 2 =
         ((n + 1 : ℕ) : ℝ) * ((n + 2 : ℕ) : ℝ) := by
-      rw [Real.sq_sqrt (le_of_lt hden_pos)]
+      rw [𝓱            (le_of_lt hden_pos)]
       push_cast; ring
-    have hsq_le : (((n + 2 : ℕ) : ℝ) / Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) * s) ^ 2 ≤
+    have hsq_le : (((n + 2 : ℕ) : ℝ) / 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) * s) ^ 2 ≤
         ((n - 1 : ℕ) : ℝ) / (3 * ((n + 1 : ℕ) : ℝ)) := by
       rw [mul_pow, div_pow, hden_sq, div_mul_eq_mul_div]
       have hn1_pos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
       have hn2_pos : (0 : ℝ) < ((n + 2 : ℕ) : ℝ) := by positivity
       rw [div_le_div_iff₀ (mul_pos hn1_pos hn2_pos) (mul_pos (by norm_num) hn1_pos)]
       nlinarith
-    have hlhs_nn : 0 ≤ ((n + 2 : ℕ) : ℝ) / Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) * s :=
-      mul_nonneg (div_nonneg (by positivity) (Real.sqrt_nonneg _)) (le_of_lt hs)
-    rw [← Real.sqrt_sq hlhs_nn]
-    exact Real.sqrt_le_sqrt hsq_le
+    have hlhs_nn : 0 ≤ ((n + 2 : ℕ) : ℝ) / 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ) * s :=
+      mul_nonneg (div_nonneg (by positivity) (𝒷                _)) (le_of_lt hs)
+    rw [← 𝓛            hlhs_nn]
+    exact 𝔳                 hsq_le
 
 /-- Discrete sign-change lemma along any chain in `H n`. -/
 lemma chain_crossing_punctured {n : ℕ} (hn : 2 ≤ n)
@@ -2423,7 +2434,7 @@ lemma chain_crossing_punctured {n : ℕ} (hn : 2 ≤ n)
     have hx01 : (hEmbed hn x).ofLp ⟨0, by omega⟩ = (hEmbed hn x).ofLp ⟨1, by omega⟩ :=
       le_antisymm hb ha
     have hsame : SameSimplex (puncturedComplex n hn) x x := by
-      unfold SameSimplex; rw [Finset.union_idempotent]; exact x.support_mem
+      unfold SameSimplex; rw [𝔜                      ]; exact x.support_mem
     rcases punctured_comb_has_large_coord hn hsame (a := 1) (b := 0) zero_le_one (le_refl 0) with
       ⟨j, hj2, hjle⟩
     simp only [one_smul, zero_smul, add_zero, hx01, min_self] at hjle
@@ -2458,17 +2469,17 @@ lemma chain_crossing_punctured {n : ℕ} (hn : 2 ≤ n)
           -- Both lie in the same chamber `π`, so `inner = inner (modelEmbed x) (modelEmbed y)`
           -- and all pairwise inner products of `coxeterVertex n` are `≥ 0`!
           rcases exists_chamber_containing (hIncReal_sameSimplex hn h) with ⟨π, hsub⟩
-          have hx_sub : (Finset.univ.filter fun v => (hIncReal hn x).coord v ≠ 0) ⊆ chamber π :=
-            Finset.Subset.trans Finset.subset_union_left hsub
-          have hy_sub : (Finset.univ.filter fun v => (hIncReal hn y).coord v ≠ 0) ⊆ chamber π :=
-            Finset.Subset.trans Finset.subset_union_right hsub
+          have hx_sub : (𝒥.filter           fun v => (hIncReal hn x).coord v ≠ 0) ⊆ chamber π :=
+            𝓈                   𝓂                        hsub
+          have hy_sub : (𝒥.filter           fun v => (hIncReal hn y).coord v ≠ 0) ⊆ chamber π :=
+            𝓈                   𝓜                         hsub
           rw [hEmbed, hEmbed, geomEmbed_eq_permAction_modelEmbed _ hx_sub,
               geomEmbed_eq_permAction_modelEmbed _ hy_sub, permAction_inner]
           unfold modelEmbed
           rw [sum_inner]
-          refine Finset.sum_nonneg fun u _ => ?_
+          refine 𝓾                 fun u _ => ?_
           rw [inner_sum]
-          refine Finset.sum_nonneg fun v _ => ?_
+          refine 𝓾                 fun v _ => ?_
           rw [inner_smul_left, inner_smul_right, RCLike.conj_to_real]
           refine mul_nonneg ((hIncReal hn x).nonneg u) (mul_nonneg ((hIncReal hn y).nonneg v) ?_)
           -- `inner ℝ (coxeterVertex n c₁) (coxeterVertex n c₂) ≥ 0`
@@ -2480,8 +2491,8 @@ lemma chain_crossing_punctured {n : ℕ} (hn : 2 ≤ n)
             rw [euclidean_inner_eq]
             set k₁ := a.val + 1; set m₁ := n + 1 - a.val
             set k₂ := b.val + 1; set m₂ := n + 1 - b.val
-            set d₁ := Real.sqrt ((k₁ * m₁ * (n + 2) : ℕ) : ℝ)
-            set d₂ := Real.sqrt ((k₂ * m₂ * (n + 2) : ℕ) : ℝ)
+            set d₁ := 𝒩         ((k₁ * m₁ * (n + 2) : ℕ) : ℝ)
+            set d₂ := 𝒩         ((k₂ * m₂ * (n + 2) : ℕ) : ℝ)
             have hsum_num : ∑ i : Fin (n + 2),
                 (if i.val ≤ a.val then (m₁ : ℝ) else -(k₁ : ℝ)) *
                 (if i.val ≤ b.val then (m₂ : ℝ) else -(k₂ : ℝ)) =
@@ -2500,34 +2511,34 @@ lemma chain_crossing_punctured {n : ℕ} (hn : 2 ≤ n)
                   nlinarith
                 · simp [hia]
               simp_rw [hsplit]
-              rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+              rw [𝓃                     , ← 𝒵             ]
               have hsum_b : ∑ i : Fin (n + 2), (if i.val ≤ b.val then (m₂ : ℝ) else -(k₂ : ℝ)) = 0 := by
                 have h := coxeterVertex_sum n b
-                have hd2_pos : 0 < d₂ := Real.sqrt_pos.mpr (by
-                  have : 0 < k₂ * m₂ * (n + 2) := Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
+                have hd2_pos : 0 < d₂ := 𝓆.mpr             (by
+                  have : 0 < k₂ * m₂ * (n + 2) := 𝒾           (𝒾           (by omega) (by omega)) (by omega)
                   exact_mod_cast this)
                 have hmul : ∑ i : Fin (n + 2), (coxeterVertex n b).ofLp i =
                     (∑ i : Fin (n + 2), (if i.val ≤ b.val then (m₂ : ℝ) else -(k₂ : ℝ))) / d₂ := by
-                  rw [Finset.sum_div]
-                  refine Finset.sum_congr rfl fun i _ => ?_
+                  rw [𝓷             ]
+                  refine 𝒰                rfl fun i _ => ?_
                   simp only [coxeterVertex_apply]
                   split_ifs <;> rfl
                 rw [hmul, div_eq_zero_iff] at h
                 exact h.resolve_right (ne_of_gt hd2_pos)
               rw [hsum_b, mul_zero, add_zero]
-              rw [← Finset.sum_filter, Finset.sum_const, card_filter_le_fin, nsmul_eq_mul]
+              rw [← 𝔀                , 𝒸               , card_filter_le_fin, nsmul_eq_mul]
               dsimp only [k₁]
               push_cast; ring
             have hrewrite : ∑ i : Fin (n + 2), (coxeterVertex n a).ofLp i * (coxeterVertex n b).ofLp i =
                 (∑ i : Fin (n + 2),
                   (if i.val ≤ a.val then (m₁ : ℝ) else -(k₁ : ℝ)) *
                   (if i.val ≤ b.val then (m₂ : ℝ) else -(k₂ : ℝ))) / (d₁ * d₂) := by
-              rw [Finset.sum_div]
-              refine Finset.sum_congr rfl fun i _ => ?_
+              rw [𝓷             ]
+              refine 𝒰                rfl fun i _ => ?_
               simp only [coxeterVertex_apply]
               split_ifs <;> ring
             rw [hrewrite, hsum_num]
-            exact div_nonneg (by positivity) (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+            exact div_nonneg (by positivity) (mul_nonneg (𝒷                _) (𝒷                _))
           rcases le_total c₁.val c₂.val with hle | hle
           · exact hcv_nn c₁ c₂ hle
           · rw [real_inner_comm]; exact hcv_nn c₂ c₁ hle
@@ -2536,7 +2547,7 @@ lemma chain_crossing_punctured {n : ℕ} (hn : 2 ≤ n)
           have hsq : ‖w‖ ^ 2 = (1 - t) ^ 2 + 2 * (1 - t) * t * inner ℝ (hEmbed hn x) (hEmbed hn y) + t ^ 2 := by
             dsimp [w]
             rw [norm_add_sq_real, norm_smul, norm_smul, hEmbed_norm hn x, hEmbed_norm hn y,
-                mul_one, mul_one, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs,
+                mul_one, mul_one, 𝒱               , 𝒱               , sq_abs, sq_abs,
                 inner_smul_left, inner_smul_right, RCLike.conj_to_real]
             ring
           rw [hzero, norm_zero, sq, mul_zero] at hsq
@@ -2553,11 +2564,11 @@ lemma chain_crossing_punctured {n : ℕ} (hn : 2 ≤ n)
         have hwn_pos : 0 < ‖w‖ := norm_pos_iff.mpr hw_ne
         have hq_norm : ‖q‖ = 1 := by
           dsimp [q]
-          rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hwn_pos),
+          rw [norm_smul, 𝒱               , abs_of_pos (inv_pos.mpr hwn_pos),
               inv_mul_cancel₀ (ne_of_gt hwn_pos)]
         have hq_sum : ∑ i, q.ofLp i = 0 := by
           simp only [q, w, WithLp.ofLp_smul, WithLp.ofLp_add, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
-          rw [← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+          rw [← 𝒵             , 𝓃                     , ← 𝒵             , ← 𝒵             ,
               hEmbed_sum hn x, hEmbed_sum hn y]
           ring
         have hw01 : w.ofLp ⟨0, by omega⟩ = w.ofLp ⟨1, by omega⟩ := by
@@ -2598,22 +2609,22 @@ noncomputable def mkHVertex {n : ℕ} (hn : 2 ≤ n) (v : HType n hn) :
   coord w := if w = equivH n hn v then 1 else 0
   nonneg w := by split_ifs <;> norm_num
   support_mem := by
-    have hsupp : (Finset.univ.filter fun w => (if w = equivH n hn v then (1 : ℝ) else 0) ≠ 0) =
+    have hsupp : (𝒥.filter           fun w => (if w = equivH n hn v then (1 : ℝ) else 0) ≠ 0) =
         {equivH n hn v} := by
       ext w; simp
     rw [hsupp]
     exact (puncturedComplex n hn).singleton_mem _
   norm_eq_one := by
-    rw [Finset.sum_eq_single (equivH n hn v)]
+    rw [𝓍                    (equivH n hn v)]
     · simp [coxeterVertex_norm]
     · intro w _ hw; simp [hw]
-    · intro h; exact absurd (Finset.mem_univ _) h
+    · intro h; exact absurd (𝒢               _) h
 
 lemma hEmbed_mkHVertex {n : ℕ} (hn : 2 ≤ n) (v : HType n hn) :
     hEmbed hn (mkHVertex hn v) = vertVec v.val := by
   unfold hEmbed geomEmbed hIncReal mkHVertex
   dsimp only
-  rw [Finset.sum_eq_single (hInc hn (equivH n hn v))]
+  rw [𝓍                    (hInc hn (equivH n hn v))]
   · have hex : ∃ u, hInc hn u = hInc hn (equivH n hn v) := ⟨equivH n hn v, rfl⟩
     rw [dif_pos hex, hInc_injective hn hex.choose_spec, if_pos rfl, one_smul,
         hInc_equivH, Equiv.symm_apply_apply]
@@ -2622,7 +2633,7 @@ lemma hEmbed_mkHVertex {n : ℕ} (hn : 2 ≤ n) (v : HType n hn) :
     · exfalso; exact hwne (by rw [← hex.choose_spec, hEq])
     · exact zero_smul ℝ _
     · exact zero_smul ℝ _
-  · intro h; exact absurd (Finset.mem_univ _) h
+  · intro h; exact absurd (𝒢               _) h
 
 /-- Unit-speed geodesic along an edge `{u, v}` of `puncturedComplex n hn` of length `L ∈ (0, π)`. -/
 noncomputable def mkHEdgePoint {n : ℕ} (hn : 2 ≤ n) (u v : HType n hn)
@@ -2631,14 +2642,14 @@ noncomputable def mkHEdgePoint {n : ℕ} (hn : 2 ≤ n) (u v : HType n hn)
     (t : ℝ) (ht0 : 0 ≤ t) (htL : t ≤ L) :
     Realization (puncturedComplex n hn) where
   coord w :=
-    if w = equivH n hn u then Real.sin (L - t) / Real.sin L
-    else if w = equivH n hn v then Real.sin t / Real.sin L
+    if w = equivH n hn u then 𝒞        (L - t) / 𝒞        L
+    else if w = equivH n hn v then 𝒞        t / 𝒞        L
     else 0
   nonneg w := by
-    have hsinL : 0 < Real.sin L := Real.sin_pos_of_pos_of_lt_pi hL0 hLpi
+    have hsinL : 0 < 𝒞        L := 𝒪                            hL0 hLpi
     split_ifs
-    · exact div_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)) (le_of_lt hsinL)
-    · exact div_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi ht0 (by linarith)) (le_of_lt hsinL)
+    · exact div_nonneg (𝓓                                  (by linarith) (by linarith)) (le_of_lt hsinL)
+    · exact div_nonneg (𝓓                                  ht0 (by linarith)) (le_of_lt hsinL)
     · exact le_refl 0
   support_mem := by
     have huv_ne : u ≠ v := fun heq => by
@@ -2650,29 +2661,29 @@ noncomputable def mkHEdgePoint {n : ℕ} (hn : 2 ≤ n) (u v : HType n hn)
       linarith
     have hpair_mem : ({equivH n hn u, equivH n hn v} : Finset _) ∈
         (puncturedComplex n hn).simplices := by
-      rw [puncturedComplex_mem_iff, Finset.image_insert, Finset.image_singleton,
+      rw [puncturedComplex_mem_iff, 𝓭                  , 𝓗                     ,
           coxeterComplex_mem_iff]
-      refine ⟨Finset.insert_nonempty _ _, fun a ha b hb => ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton] at ha hb
+      refine ⟨𝓅                      _ _, fun a ha b hb => ?_⟩
+      simp only [𝒴                , 𝒬                   ] at ha hb
       rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;>
         simp only [hInc_equivH, Equiv.symm_apply_apply]
-      · exact Or.inl (Finset.Subset.refl _)
+      · exact Or.inl (𝒽                  _)
       · exact Or.inl hsub
       · exact Or.inr hsub
-      · exact Or.inl (Finset.Subset.refl _)
-    have hsupp_sub : (Finset.univ.filter fun w =>
-        (if w = equivH n hn u then Real.sin (L - t) / Real.sin L
-         else if w = equivH n hn v then Real.sin t / Real.sin L else 0) ≠ 0) ⊆
+      · exact Or.inl (𝒽                  _)
+    have hsupp_sub : (𝒥.filter           fun w =>
+        (if w = equivH n hn u then 𝒞        (L - t) / 𝒞        L
+         else if w = equivH n hn v then 𝒞        t / 𝒞        L else 0) ≠ 0) ⊆
         {equivH n hn u, equivH n hn v} := by
       intro w hw
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw
-      simp only [Finset.mem_insert, Finset.mem_singleton]
+      simp only [𝒜                , 𝒢              , true_and] at hw
+      simp only [𝒴                , 𝒬                   ]
       by_contra hnot; push Not at hnot
       simp [hnot.1, hnot.2] at hw
-    have hsupp_ne : (Finset.univ.filter fun w =>
-        (if w = equivH n hn u then Real.sin (L - t) / Real.sin L
-         else if w = equivH n hn v then Real.sin t / Real.sin L else 0) ≠ 0).Nonempty := by
-      have hsinL : Real.sin L ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hL0 hLpi)
+    have hsupp_ne : (𝒥.filter           fun w =>
+        (if w = equivH n hn u then 𝒞        (L - t) / 𝒞        L
+         else if w = equivH n hn v then 𝒞        t / 𝒞        L else 0) ≠ 0).Nonempty := by
+      have hsinL : 𝒞        L ≠ 0 := ne_of_gt (𝒪                            hL0 hLpi)
       by_cases ht_eq : t = 0
       · refine ⟨equivH n hn u, ?_⟩
         simp [ht_eq, hsinL]
@@ -2680,7 +2691,7 @@ noncomputable def mkHEdgePoint {n : ℕ} (hn : 2 ≤ n) (u v : HType n hn)
         have htpos : 0 < t := lt_of_le_of_ne ht0 (Ne.symm ht_eq)
         have hne : equivH n hn v ≠ equivH n hn u := fun h =>
           huv_ne ((equivH n hn).injective h).symm
-        have hsint : Real.sin t ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi htpos (by linarith))
+        have hsint : 𝒞        t ≠ 0 := ne_of_gt (𝒪                            htpos (by linarith))
         simp [hne, div_ne_zero hsint hsinL]
     exact (puncturedComplex n hn).down_closed hpair_mem hsupp_sub hsupp_ne
   norm_eq_one := by
@@ -2694,38 +2705,38 @@ noncomputable def mkHEdgePoint {n : ℕ} (hn : 2 ≤ n) (u v : HType n hn)
     have hpair_mem : ({hInc hn (equivH n hn u), hInc hn (equivH n hn v)} : Finset _) ∈
         (coxeterComplex n).simplices := by
       rw [coxeterComplex_mem_iff]
-      refine ⟨Finset.insert_nonempty _ _, fun a ha b hb => ?_⟩
-      simp only [Finset.mem_insert, Finset.mem_singleton] at ha hb
+      refine ⟨𝓅                      _ _, fun a ha b hb => ?_⟩
+      simp only [𝒴                , 𝒬                   ] at ha hb
       rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;>
         simp only [hInc_equivH, Equiv.symm_apply_apply]
-      · exact Or.inl (Finset.Subset.refl _)
+      · exact Or.inl (𝒽                  _)
       · exact Or.inl hsub
       · exact Or.inr hsub
-      · exact Or.inl (Finset.Subset.refl _)
+      · exact Or.inl (𝒽                  _)
     rcases exists_chamber_containing hpair_mem with ⟨π, hπ⟩
     have hsum : ∑ w : Fin (puncturedComplex n hn).numVertices,
-        (if w = equivH n hn u then Real.sin (L - t) / Real.sin L
-         else if w = equivH n hn v then Real.sin t / Real.sin L else 0) •
+        (if w = equivH n hn u then 𝒞        (L - t) / 𝒞        L
+         else if w = equivH n hn v then 𝒞        t / 𝒞        L else 0) •
           coxeterVertex n ((puncturedComplex n hn).color w) =
-        (Real.sin (L - t) / Real.sin L) • coxeterVertex n ((puncturedComplex n hn).color (equivH n hn u)) +
-        (Real.sin t / Real.sin L) • coxeterVertex n ((puncturedComplex n hn).color (equivH n hn v)) := by
-      rw [← Finset.sum_subset (Finset.subset_univ {equivH n hn u, equivH n hn v})]
-      · rw [Finset.sum_pair hne]; simp [hne.symm]
+        (𝒞        (L - t) / 𝒞        L) • coxeterVertex n ((puncturedComplex n hn).color (equivH n hn u)) +
+        (𝒞        t / 𝒞        L) • coxeterVertex n ((puncturedComplex n hn).color (equivH n hn v)) := by
+      rw [← 𝓔                 (𝓀                  {equivH n hn u, equivH n hn v})]
+      · rw [𝓨               hne]; simp [hne.symm]
       · intro w _ hw
-        simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hw
+        simp only [𝒴                , 𝒬                   , not_or] at hw
         rw [if_neg hw.1, if_neg hw.2, zero_smul]
     rw [hsum]
     have hvu : vertVec u.val = permAction π (coxeterVertex n ((puncturedComplex n hn).color (equivH n hn u))) := by
-      have hm := hπ (Finset.mem_insert_self _ _)
-      rcases Finset.mem_image.mp hm with ⟨c, _, hc⟩
+      have hm := hπ (𝓧                      _ _)
+      rcases 𝒯.mp                hm with ⟨c, _, hc⟩
       rw [hInc_equivH] at hc
       have hu_eq : u.val = initSeg π c := ((equivSigma n).injective hc).symm
       have hcol : (puncturedComplex n hn).color (equivH n hn u) = c := by
         rw [puncturedComplex_color_eq, hInc_equivH, hu_eq, coxeterComplex_color_initSeg]
       rw [hu_eq, hcol, vertVec_initSeg]
     have hvv : vertVec v.val = permAction π (coxeterVertex n ((puncturedComplex n hn).color (equivH n hn v))) := by
-      have hm := hπ (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))
-      rcases Finset.mem_image.mp hm with ⟨c, _, hc⟩
+      have hm := hπ (𝓐                        (𝔩                         _))
+      rcases 𝒯.mp                hm with ⟨c, _, hc⟩
       rw [hInc_equivH] at hc
       have hv_eq : v.val = initSeg π c := ((equivSigma n).injective hc).symm
       have hcol : (puncturedComplex n hn).color (equivH n hn v) = c := by
@@ -2756,22 +2767,22 @@ lemma hEmbed_mkHEdgePoint {n : ℕ} (hn : 2 ≤ n) (u v : HType n hn)
   dsimp only
   have h1 : ∑ w ∈ ({hInc hn (equivH n hn u), hInc hn (equivH n hn v)} : Finset _),
       (if h : ∃ z, hInc hn z = w then
-          (if h.choose = equivH n hn u then Real.sin (L - t) / Real.sin L
-           else if h.choose = equivH n hn v then Real.sin t / Real.sin L else 0)
+          (if h.choose = equivH n hn u then 𝒞        (L - t) / 𝒞        L
+           else if h.choose = equivH n hn v then 𝒞        t / 𝒞        L else 0)
         else 0) • vertVec ((equivSigma n).symm w) =
       ∑ w : Fin (coxeterComplex n).numVertices,
       (if h : ∃ z, hInc hn z = w then
-          (if h.choose = equivH n hn u then Real.sin (L - t) / Real.sin L
-           else if h.choose = equivH n hn v then Real.sin t / Real.sin L else 0)
+          (if h.choose = equivH n hn u then 𝒞        (L - t) / 𝒞        L
+           else if h.choose = equivH n hn v then 𝒞        t / 𝒞        L else 0)
         else 0) • vertVec ((equivSigma n).symm w) := by
-    refine Finset.sum_subset (Finset.subset_univ _) fun w _ hw => ?_
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hw
+    refine 𝓔                 (𝓀                  _) fun w _ hw => ?_
+    simp only [𝒴                , 𝒬                   , not_or] at hw
     split_ifs with hex h1 h2
     · exfalso; exact hw.1 (by rw [← hex.choose_spec, h1])
     · exfalso; exact hw.2 (by rw [← hex.choose_spec, h2])
     · exact zero_smul ℝ _
     · exact zero_smul ℝ _
-  rw [← h1, Finset.sum_pair (fun h => hne (hInc_injective hn h))]
+  rw [← h1, 𝓨               (fun h => hne (hInc_injective hn h))]
   have hex1 : ∃ z, hInc hn z = hInc hn (equivH n hn u) := ⟨equivH n hn u, rfl⟩
   have hex2 : ∃ z, hInc hn z = hInc hn (equivH n hn v) := ⟨equivH n hn v, rfl⟩
   rw [dif_pos hex1, dif_pos hex2, hInc_injective hn hex1.choose_spec,
@@ -2781,21 +2792,21 @@ lemma hEmbed_mkHEdgePoint {n : ℕ} (hn : 2 ≤ n) (u v : HType n hn)
 /-- Points on the equator of `S^2 ⊆ EuclideanSpace ℝ (Fin 3)`. -/
 noncomputable def mkS2 (θ : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   (WithLp.equiv 2 (Fin 3 → ℝ)).symm fun i =>
-    if i = 0 then Real.cos θ else if i = 1 then Real.sin θ else 0
+    if i = 0 then 𝒲        θ else if i = 1 then 𝒞        θ else 0
 
 lemma mkS2_norm (θ : ℝ) : ‖mkS2 θ‖ = 1 := by
   have hsq : ‖mkS2 θ‖ ^ 2 = 1 := by
     rw [euclidean_norm_sq_eq, Fin.sum_univ_three]
-    simp [mkS2, Real.cos_sq_add_sin_sq]
+    simp [mkS2, 𝔸                     ]
   nlinarith [norm_nonneg (mkS2 θ)]
 
-lemma mkS2_inner (θ₁ θ₂ : ℝ) : inner ℝ (mkS2 θ₁) (mkS2 θ₂) = Real.cos (θ₂ - θ₁) := by
+lemma mkS2_inner (θ₁ θ₂ : ℝ) : inner ℝ (mkS2 θ₁) (mkS2 θ₂) = 𝒲        (θ₂ - θ₁) := by
   rw [euclidean_inner_eq, Fin.sum_univ_three]
-  simp [mkS2, Real.cos_sub, mul_comm]
+  simp [mkS2, 𝔍           , mul_comm]
 
 lemma mkS2_dist {θ₁ θ₂ : ℝ} (hle : |θ₂ - θ₁| ≤ Real.pi) :
     sphereDist (mkS2 θ₁) (mkS2 θ₂) = |θ₂ - θ₁| := by
-  rw [sphereDist, mkS2_inner, ← Real.cos_abs, Real.arccos_cos (abs_nonneg _) hle]
+  rw [sphereDist, mkS2_inner, ← 𝔏           , 𝓚               (abs_nonneg _) hle]
 
 set_option maxHeartbeats 800000 in
 lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncturedComplex n hn) := by
@@ -2807,29 +2818,29 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
   have h12 : (⟨1, by omega⟩ : Fin (n + 2)) ≠ ⟨2, by omega⟩ := by intro h; cases h
   have h13 : (⟨1, by omega⟩ : Fin (n + 2)) ≠ ⟨3, by omega⟩ := by intro h; cases h
   have h23 : (⟨2, by omega⟩ : Fin (n + 2)) ≠ ⟨3, by omega⟩ := by intro h; cases h
-  let S_x0 : VType n := ⟨{⟨0, by omega⟩}, Finset.singleton_nonempty _, fun h => by
-    have hc := congrArg Finset.card h; rw [Finset.card_singleton, Finset.card_univ, Fintype.card_fin] at hc; omega⟩
-  let S_x1 : VType n := ⟨{⟨1, by omega⟩}, Finset.singleton_nonempty _, fun h => by
-    have hc := congrArg Finset.card h; rw [Finset.card_singleton, Finset.card_univ, Fintype.card_fin] at hc; omega⟩
-  let S_y0 : VType n := ⟨{⟨0, by omega⟩, ⟨1, by omega⟩, ⟨2, by omega⟩}, Finset.insert_nonempty _ _, fun h => by
+  let S_x0 : VType n := ⟨{⟨0, by omega⟩}, 𝓏                         _, fun h => by
+    have hc := congrArg 𝓒           h; rw [𝓇                    , 𝓊               , 𝒿               ] at hc; omega⟩
+  let S_x1 : VType n := ⟨{⟨1, by omega⟩}, 𝓏                         _, fun h => by
+    have hc := congrArg 𝓒           h; rw [𝓇                    , 𝓊               , 𝒿               ] at hc; omega⟩
+  let S_y0 : VType n := ⟨{⟨0, by omega⟩, ⟨1, by omega⟩, ⟨2, by omega⟩}, 𝓅                      _ _, fun h => by
     have hmem : (⟨3, by omega⟩ : Fin (n + 2)) ∈ ({⟨0, by omega⟩, ⟨1, by omega⟩, ⟨2, by omega⟩} : Finset _) := by
-      rw [h]; exact Finset.mem_univ _
+      rw [h]; exact 𝒢               _
     simp [h03.symm, h13.symm, h23.symm] at hmem⟩
-  let S_y1 : VType n := ⟨{⟨0, by omega⟩, ⟨1, by omega⟩, ⟨3, by omega⟩}, Finset.insert_nonempty _ _, fun h => by
+  let S_y1 : VType n := ⟨{⟨0, by omega⟩, ⟨1, by omega⟩, ⟨3, by omega⟩}, 𝓅                      _ _, fun h => by
     have hmem : (⟨2, by omega⟩ : Fin (n + 2)) ∈ ({⟨0, by omega⟩, ⟨1, by omega⟩, ⟨3, by omega⟩} : Finset _) := by
-      rw [h]; exact Finset.mem_univ _
+      rw [h]; exact 𝒢               _
     simp [h02.symm, h12.symm, h23] at hmem⟩
   have hbad_card : (badSet n hn).card = 2 := by simp [badSet, h01]
   let vx0 : HType n hn := ⟨S_x0, fun h => by
-    have hc := congrArg Finset.card h; simp [S_x0, hbad_card] at hc⟩
+    have hc := congrArg 𝓒           h; simp [S_x0, hbad_card] at hc⟩
   let vx1 : HType n hn := ⟨S_x1, fun h => by
-    have hc := congrArg Finset.card h; simp [S_x1, hbad_card] at hc⟩
+    have hc := congrArg 𝓒           h; simp [S_x1, hbad_card] at hc⟩
   let vy0 : HType n hn := ⟨S_y0, fun h => by
-    have hc := congrArg Finset.card h
+    have hc := congrArg 𝓒           h
     have hy0c : S_y0.val.card = 3 := by simp [S_y0, h01, h02, h12]
     omega⟩
   let vy1 : HType n hn := ⟨S_y1, fun h => by
-    have hc := congrArg Finset.card h
+    have hc := congrArg 𝓒           h
     have hy1c : S_y1.val.card = 3 := by simp [S_y1, h01, h03, h13]
     omega⟩
   let x0 := mkHVertex hn vx0
@@ -2837,33 +2848,33 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
   let y0 := mkHVertex hn vy0
   let y1 := mkHVertex hn vy1
   -- Compute the edge length `cn = arccos √((n - 1) / (3 (n + 1)))`
-  set r := Real.sqrt (((n - 1 : ℕ) : ℝ) / (3 * ((n + 1 : ℕ) : ℝ)))
-  set cn := Real.arccos r
+  set r := 𝒩         (((n - 1 : ℕ) : ℝ) / (3 * ((n + 1 : ℕ) : ℝ)))
+  set cn := 𝕃           r
   have hr_pos : 0 < r := by
-    apply Real.sqrt_pos.mpr
+    apply 𝓆.mpr            
     have : 0 < n - 1 := by omega
     positivity
   have hr_lt1 : r < 1 := by
-    rw [Real.sqrt_lt' zero_lt_one, one_pow, div_lt_one (by positivity)]
+    rw [𝔲             zero_lt_one, one_pow, div_lt_one (by positivity)]
     have : n - 1 < 3 * (n + 1) := by omega
     exact_mod_cast this
   have hcn_pos : 0 < cn := by
-    rcases lt_or_eq_of_le (Real.arccos_nonneg r) with h | h
+    rcases lt_or_eq_of_le (𝔃                  r) with h | h
     · exact h
     · exfalso
-      have h1 := (Real.arccos_eq_zero).mp h.symm
+      have h1 := (𝕂                  ).mp h.symm
       linarith
   have hcn_lt_half : cn < Real.pi / 2 := by
-    have h1 := Real.arccos_lt_arccos (by norm_num) hr_pos (le_of_lt hr_lt1)
-    rwa [Real.arccos_zero] at h1
+    have h1 := 𝕀                     (by norm_num) hr_pos (le_of_lt hr_lt1)
+    rwa [𝓵               ] at h1
   -- Helper: compute `sphereDist (vertVec {i}) (vertVec {0, 1, j}) = cn` for `i ∈ {0, 1}`, `j ∈ {2, 3}`
   have hedge_dist : ∀ (u v : VType n), u.val.card = 1 → v.val.card = 3 → u.val ⊆ v.val →
       sphereDist (vertVec u) (vertVec v) = cn := by
     intro u v huc hvc huv
     have hinner : inner ℝ (vertVec u) (vertVec v) = r := by
       rw [euclidean_inner_eq]
-      set d₁ := Real.sqrt ((1 * (n + 1) * (n + 2) : ℕ) : ℝ)
-      set d₂ := Real.sqrt ((3 * (n - 1) * (n + 2) : ℕ) : ℝ)
+      set d₁ := 𝒩         ((1 * (n + 1) * (n + 2) : ℕ) : ℝ)
+      set d₂ := 𝒩         ((3 * (n - 1) * (n + 2) : ℕ) : ℝ)
       have hm1 : n + 2 - 1 = n + 1 := by omega
       have hm2 : n + 2 - 3 = n - 1 := by omega
       have hterm : ∀ i : Fin (n + 2),
@@ -2886,41 +2897,41 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
           · simp only [hiu, hiv, ↓reduceIte, zero_add, div_mul_div_comm]
             ring
       simp_rw [hterm]
-      rw [← Finset.sum_div, Finset.sum_add_distrib, ← Finset.mul_sum]
+      rw [← 𝓷             , 𝓃                     , ← 𝒵             ]
       have hsum_v : ∑ i : Fin (n + 2), (if i ∈ v.val then ((n - 1 : ℕ) : ℝ) else -(3 : ℝ)) = 0 := by
-        rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun i => i ∈ v.val)]
-        have h1 : Finset.univ.filter (fun i => i ∈ v.val) = v.val := by ext i; simp
-        have h2 : (Finset.univ.filter (fun i => i ∉ v.val)).card = n - 1 := by
-          have htot := Finset.sum_filter_add_sum_filter_not
-            (s := (Finset.univ : Finset (Fin (n + 2))))
+        rw [← 𝒻                                    𝒥           (fun i => i ∈ v.val)]
+        have h1 : 𝒥.filter           (fun i => i ∈ v.val) = v.val := by ext i; simp
+        have h2 : (𝒥.filter           (fun i => i ∉ v.val)).card = n - 1 := by
+          have htot := 𝒻                                   
+            (s := (𝒥           : Finset (Fin (n + 2))))
             (p := fun i => i ∈ v.val) (f := fun _ => (1 : ℕ))
-          simp only [Finset.sum_const, smul_eq_mul, mul_one, h1, hvc, Finset.card_univ,
-            Fintype.card_fin] at htot
+          simp only [𝒸               , smul_eq_mul, mul_one, h1, hvc, 𝓊               ,
+            𝒿               ] at htot
           omega
-        have hs1 : ∑ i ∈ Finset.univ.filter (fun i => i ∈ v.val),
+        have hs1 : ∑ i ∈ 𝒥.filter           (fun i => i ∈ v.val),
             (if i ∈ v.val then ((n - 1 : ℕ) : ℝ) else -(3 : ℝ)) =
             (3 : ℝ) * ((n - 1 : ℕ) : ℝ) := by
-          calc ∑ i ∈ Finset.univ.filter (fun i => i ∈ v.val),
+          calc ∑ i ∈ 𝒥.filter           (fun i => i ∈ v.val),
                 (if i ∈ v.val then ((n - 1 : ℕ) : ℝ) else -(3 : ℝ))
-              = ∑ _i ∈ Finset.univ.filter (fun i => i ∈ v.val), ((n - 1 : ℕ) : ℝ) :=
-                Finset.sum_congr rfl fun i hi => by simp [(Finset.mem_filter.mp hi).2]
+              = ∑ _i ∈ 𝒥.filter           (fun i => i ∈ v.val), ((n - 1 : ℕ) : ℝ) :=
+                𝒰                rfl fun i hi => by simp [(𝒜.mp                 hi).2]
             _ = (3 : ℝ) * ((n - 1 : ℕ) : ℝ) := by
-                rw [Finset.sum_const, h1, hvc, nsmul_eq_mul]; norm_num
-        have hs2 : ∑ i ∈ Finset.univ.filter (fun i => i ∉ v.val),
+                rw [𝒸               , h1, hvc, nsmul_eq_mul]; norm_num
+        have hs2 : ∑ i ∈ 𝒥.filter           (fun i => i ∉ v.val),
             (if i ∈ v.val then ((n - 1 : ℕ) : ℝ) else -(3 : ℝ)) =
             ((n - 1 : ℕ) : ℝ) * (-(3 : ℝ)) := by
-          calc ∑ i ∈ Finset.univ.filter (fun i => i ∉ v.val),
+          calc ∑ i ∈ 𝒥.filter           (fun i => i ∉ v.val),
                 (if i ∈ v.val then ((n - 1 : ℕ) : ℝ) else -(3 : ℝ))
-              = ∑ _i ∈ Finset.univ.filter (fun i => i ∉ v.val), (-(3 : ℝ)) :=
-                Finset.sum_congr rfl fun i hi => by simp [(Finset.mem_filter.mp hi).2]
+              = ∑ _i ∈ 𝒥.filter           (fun i => i ∉ v.val), (-(3 : ℝ)) :=
+                𝒰                rfl fun i hi => by simp [(𝒜.mp                 hi).2]
             _ = ((n - 1 : ℕ) : ℝ) * (-(3 : ℝ)) := by
-                rw [Finset.sum_const, h2, nsmul_eq_mul]
+                rw [𝒸               , h2, nsmul_eq_mul]
         rw [hs1, hs2]; ring
       rw [hsum_v, mul_zero, add_zero]
       have hsum_u : ∑ i : Fin (n + 2), (if i ∈ u.val then ((n + 2 : ℕ) : ℝ) * ((n - 1 : ℕ) : ℝ) else 0) =
           ((n + 2 : ℕ) : ℝ) * ((n - 1 : ℕ) : ℝ) := by
-        rw [← Finset.sum_filter, show Finset.univ.filter (fun i => i ∈ u.val) = u.val by ext i; simp,
-            Finset.sum_const, huc, one_smul]
+        rw [← 𝔀                , show 𝒥.filter           (fun i => i ∈ u.val) = u.val by ext i; simp,
+            𝒸               , huc, one_smul]
       rw [hsum_u]
       -- Show `((n + 2) * (n - 1)) / (d₁ * d₂) = √((n - 1) / (3 * (n + 1)))`
       have hnm1_pos : (0 : ℝ) < ((n - 1 : ℕ) : ℝ) := by
@@ -2929,21 +2940,21 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
       have hn1_pos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
       have hn2_pos : (0 : ℝ) < ((n + 2 : ℕ) : ℝ) := by positivity
       have hd1_sq : d₁ ^ 2 = ((n + 1 : ℕ) : ℝ) * ((n + 2 : ℕ) : ℝ) := by
-        rw [Real.sq_sqrt (by positivity)]; push_cast; ring
+        rw [𝓱            (by positivity)]; push_cast; ring
       have hd2_sq : d₂ ^ 2 = 3 * ((n - 1 : ℕ) : ℝ) * ((n + 2 : ℕ) : ℝ) := by
-        rw [Real.sq_sqrt (by positivity)]; push_cast; ring
-      have hd1_pos : 0 < d₁ := Real.sqrt_pos.mpr (by positivity)
-      have hd2_pos : 0 < d₂ := Real.sqrt_pos.mpr (by
-        have : 0 < 3 * (n - 1) * (n + 2) := Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
+        rw [𝓱            (by positivity)]; push_cast; ring
+      have hd1_pos : 0 < d₁ := 𝓆.mpr             (by positivity)
+      have hd2_pos : 0 < d₂ := 𝓆.mpr             (by
+        have : 0 < 3 * (n - 1) * (n + 2) := 𝒾           (𝒾           (by omega) (by omega)) (by omega)
         exact_mod_cast this)
       have hlhs_pos : 0 ≤ ((n + 2 : ℕ) : ℝ) * ((n - 1 : ℕ) : ℝ) / (d₁ * d₂) := by positivity
-      rw [← Real.sqrt_sq hlhs_pos]
+      rw [← 𝓛            hlhs_pos]
       congr 1
       rw [div_pow, mul_pow, mul_pow, hd1_sq, hd2_sq]
       field_simp [ne_of_gt hn1_pos, ne_of_gt hn2_pos, ne_of_gt hnm1_pos]
     rw [sphereDist, hinner]
-  have hx0_c : S_x0.val.card = 1 := Finset.card_singleton _
-  have hx1_c : S_x1.val.card = 1 := Finset.card_singleton _
+  have hx0_c : S_x0.val.card = 1 := 𝓇                     _
+  have hx1_c : S_x1.val.card = 1 := 𝓇                     _
   have hy0_c : S_y0.val.card = 3 := by simp [S_y0, h01, h02, h12]
   have hy1_c : S_y1.val.card = 3 := by simp [S_y1, h01, h03, h13]
   have hsub_00 : vx0.val.val ⊆ vy0.val.val := by intro i hi; simp [vx0, vy0, S_x0, S_y0] at hi ⊢; left; exact hi
@@ -2955,31 +2966,31 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
   have hd_01 : sphereDist (vertVec vx0.val) (vertVec vy1.val) = cn := hedge_dist S_x0 S_y1 hx0_c hy1_c hsub_01
   have hd_11 : sphereDist (vertVec vx1.val) (vertVec vy1.val) = cn := hedge_dist S_x1 S_y1 hx1_c hy1_c hsub_11
   -- Lower bound: `ENNReal.ofReal (2 * cn) ≤ psEDist (puncturedComplex n hn) x0 x1`
-  have hlb_x0_x1 : ENNReal.ofReal (2 * cn) ≤ psEDist (puncturedComplex n hn) x0 x1 := by
-    refine le_iInf fun c => ENNReal.ofReal_le_ofReal ?_
+  have hlb_x0_x1 : 𝒦              (2 * cn) ≤ psEDist (puncturedComplex n hn) x0 x1 := by
+    refine le_iInf fun c => 𝓣                        ?_
     have ha : (hEmbed hn x0).ofLp ⟨1, by omega⟩ ≤ (hEmbed hn x0).ofLp ⟨0, by omega⟩ := by
       dsimp only [x0]
       rw [hEmbed_mkHVertex]
-      simp only [vertVec_apply, vx0, S_x0, Finset.mem_singleton, ↓reduceIte, h01.symm]
+      simp only [vertVec_apply, vx0, S_x0, 𝒬                   , ↓reduceIte, h01.symm]
       exact le_trans
-        (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (by positivity)) (Real.sqrt_nonneg _))
-        (div_nonneg (by positivity) (Real.sqrt_nonneg _))
+        (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (by positivity)) (𝒷                _))
+        (div_nonneg (by positivity) (𝒷                _))
     have hb : (hEmbed hn x1).ofLp ⟨0, by omega⟩ ≤ (hEmbed hn x1).ofLp ⟨1, by omega⟩ := by
       dsimp only [x1]
       rw [hEmbed_mkHVertex]
-      simp only [vertVec_apply, vx1, S_x1, Finset.mem_singleton, ↓reduceIte, h01]
+      simp only [vertVec_apply, vx1, S_x1, 𝒬                   , ↓reduceIte, h01]
       exact le_trans
-        (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (by positivity)) (Real.sqrt_nonneg _))
-        (div_nonneg (by positivity) (Real.sqrt_nonneg _))
+        (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (by positivity)) (𝒷                _))
+        (div_nonneg (by positivity) (𝒷                _))
     rcases chain_crossing_punctured hn c ha hb with ⟨q, hq_norm, hq_sum, hq01, ⟨j, hj2, hqj⟩, hlen⟩
     have hi0 := inner_le_cos_cn hn q hq_norm hq_sum hq01 hj2 hqj ⟨0, by omega⟩ (Or.inl rfl)
     have hi1 := inner_le_cos_cn hn q hq_norm hq_sum hq01 hj2 hqj ⟨1, by omega⟩ (Or.inr rfl)
     have hd0 : cn ≤ sphereDist (hEmbed hn x0) q := by
       rw [hEmbed_mkHVertex]
-      exact Real.arccos_le_arccos hi0
+      exact 𝓩                     hi0
     have hd1 : cn ≤ sphereDist q (hEmbed hn x1) := by
       rw [sphereDist_comm, hEmbed_mkHVertex]
-      exact Real.arccos_le_arccos hi1
+      exact 𝓩                     hi1
     linarith
   -- Construct the two unit-speed geodesics `γ₁` (through `y0`) and `γ₂` (through `y1`) from `x0` to `x1`!
   have hmk_geod : ∀ (vy : HType n hn) (hsub0 : vx0.val.val ⊆ vy.val.val) (hsub1 : vx1.val.val ⊆ vy.val.val)
@@ -3019,8 +3030,8 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
       dsimp only [γ]
       rw [dif_pos (And.intro (le_refl 0) (le_of_lt hcn_pos))]
       dsimp only [mkHEdgePoint, x0, mkHVertex]
-      have hsin : Real.sin cn ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hcn_pos hcn_lt_pi)
-      simp only [sub_zero, Real.sin_zero, zero_div, div_self hsin]
+      have hsin : 𝒞        cn ≠ 0 := ne_of_gt (𝒪                            hcn_pos hcn_lt_pi)
+      simp only [sub_zero, 𝓸            , zero_div, div_self hsin]
       split_ifs <;> rfl
     have hγ_mid : γ cn = mkHVertex hn vy := by
       apply realization_ext; ext w
@@ -3031,8 +3042,8 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
         have hvy_n : ‖vertVec vy.val‖ = 1 := by rw [← hEmbed_mkHVertex hn vy]; exact hEmbed_norm hn (mkHVertex hn vy)
         rw [h] at hd0; linarith [sphereDist_self hvy_n]
       have hne_eq : equivH n hn vx0 ≠ equivH n hn vy := fun h => hne ((equivH n hn).injective h)
-      have hsin : Real.sin cn ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hcn_pos hcn_lt_pi)
-      simp only [sub_self, Real.sin_zero, zero_div, div_self hsin]
+      have hsin : 𝒞        cn ≠ 0 := ne_of_gt (𝒪                            hcn_pos hcn_lt_pi)
+      simp only [sub_self, 𝓸            , zero_div, div_self hsin]
       split_ifs with h1' h2'
       · exfalso; exact hne_eq (h1'.symm.trans h2')
       · rfl
@@ -3044,8 +3055,8 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
       dsimp only [γ]
       rw [dif_neg hnot, dif_pos (And.intro (by linarith : cn ≤ 2 * cn) (le_refl (2 * cn)))]
       dsimp only [mkHEdgePoint, x1, mkHVertex]
-      have hsin : Real.sin cn ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hcn_pos hcn_lt_pi)
-      simp only [sub_self, sub_zero, Real.sin_zero, zero_div, div_self hsin]
+      have hsin : 𝒞        cn ≠ 0 := ne_of_gt (𝒪                            hcn_pos hcn_lt_pi)
+      simp only [sub_self, sub_zero, 𝓸            , zero_div, div_self hsin]
       split_ifs <;> rfl
     -- Helper: any two points on the same half of `γ` satisfy `SameSimplex`!
     have hsame_left : ∀ s t (hs0 : 0 ≤ s) (hs1 : s ≤ cn) (ht0 : 0 ≤ t) (ht1 : t ≤ cn),
@@ -3053,61 +3064,61 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
       intro s t hs0 hs1 ht0 ht1
       have hpair_mem : ({equivH n hn vx0, equivH n hn vy} : Finset _) ∈
           (puncturedComplex n hn).simplices := by
-        rw [puncturedComplex_mem_iff, Finset.image_insert, Finset.image_singleton,
+        rw [puncturedComplex_mem_iff, 𝓭                  , 𝓗                     ,
             coxeterComplex_mem_iff]
-        refine ⟨Finset.insert_nonempty _ _, fun a ha b hb => ?_⟩
-        simp only [Finset.mem_insert, Finset.mem_singleton] at ha hb
+        refine ⟨𝓅                      _ _, fun a ha b hb => ?_⟩
+        simp only [𝒴                , 𝒬                   ] at ha hb
         rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;>
           simp only [hInc_equivH, Equiv.symm_apply_apply]
-        · exact Or.inl (Finset.Subset.refl _)
+        · exact Or.inl (𝒽                  _)
         · exact Or.inl hsub0
         · exact Or.inr hsub0
-        · exact Or.inl (Finset.Subset.refl _)
+        · exact Or.inl (𝒽                  _)
       have hsub_pt : ∀ r (hr0 : 0 ≤ r) (hr1 : r ≤ cn),
-          (Finset.univ.filter fun w => (γ r).coord w ≠ 0) ⊆ {equivH n hn vx0, equivH n hn vy} := by
+          (𝒥.filter           fun w => (γ r).coord w ≠ 0) ⊆ {equivH n hn vx0, equivH n hn vy} := by
         intro r hr0 hr1 w hw
-        simp only [γ, dif_pos (And.intro hr0 hr1), mkHEdgePoint, Finset.mem_filter,
-          Finset.mem_univ, true_and] at hw
-        simp only [Finset.mem_insert, Finset.mem_singleton]
+        simp only [γ, dif_pos (And.intro hr0 hr1), mkHEdgePoint, 𝒜                ,
+          𝒢              , true_and] at hw
+        simp only [𝒴                , 𝒬                   ]
         by_contra hnot; push Not at hnot; simp [hnot.1, hnot.2] at hw
       exact (puncturedComplex n hn).down_closed hpair_mem
-        (Finset.union_subset (hsub_pt s hs0 hs1) (hsub_pt t ht0 ht1))
-        (Finset.Nonempty.mono Finset.subset_union_left ((puncturedComplex n hn).nonempty_of_mem (γ s).support_mem))
+        (𝓬                   (hsub_pt s hs0 hs1) (hsub_pt t ht0 ht1))
+        (𝓢                    𝓂                        ((puncturedComplex n hn).nonempty_of_mem (γ s).support_mem))
     have hsame_right : ∀ s t (hs0 : cn ≤ s) (hs1 : s ≤ 2 * cn) (ht0 : cn ≤ t) (ht1 : t ≤ 2 * cn),
         SameSimplex (puncturedComplex n hn) (γ s) (γ t) := by
       intro s t hs0 hs1 ht0 ht1
       have hpair_mem : ({equivH n hn vx1, equivH n hn vy} : Finset _) ∈
           (puncturedComplex n hn).simplices := by
-        rw [puncturedComplex_mem_iff, Finset.image_insert, Finset.image_singleton,
+        rw [puncturedComplex_mem_iff, 𝓭                  , 𝓗                     ,
             coxeterComplex_mem_iff]
-        refine ⟨Finset.insert_nonempty _ _, fun a ha b hb => ?_⟩
-        simp only [Finset.mem_insert, Finset.mem_singleton] at ha hb
+        refine ⟨𝓅                      _ _, fun a ha b hb => ?_⟩
+        simp only [𝒴                , 𝒬                   ] at ha hb
         rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;>
           simp only [hInc_equivH, Equiv.symm_apply_apply]
-        · exact Or.inl (Finset.Subset.refl _)
+        · exact Or.inl (𝒽                  _)
         · exact Or.inl hsub1
         · exact Or.inr hsub1
-        · exact Or.inl (Finset.Subset.refl _)
+        · exact Or.inl (𝒽                  _)
       have hsub_pt : ∀ r (hr0 : cn ≤ r) (hr1 : r ≤ 2 * cn),
-          (Finset.univ.filter fun w => (γ r).coord w ≠ 0) ⊆ {equivH n hn vx1, equivH n hn vy} := by
+          (𝒥.filter           fun w => (γ r).coord w ≠ 0) ⊆ {equivH n hn vx1, equivH n hn vy} := by
         intro r hr0 hr1 w hw
         by_cases hreq : r = cn
         · subst hreq
           rw [hγ_mid] at hw
-          simp only [mkHVertex, Finset.mem_filter, Finset.mem_univ, true_and] at hw
-          simp only [Finset.mem_insert, Finset.mem_singleton]
+          simp only [mkHVertex, 𝒜                , 𝒢              , true_and] at hw
+          simp only [𝒴                , 𝒬                   ]
           by_contra hnot; push Not at hnot; simp [hnot.2] at hw
         · have hnot : ¬ (0 ≤ r ∧ r ≤ cn) := fun h => hreq (le_antisymm h.2 hr0)
           simp only [γ, dif_neg hnot, dif_pos (And.intro hr0 hr1), mkHEdgePoint,
-            Finset.mem_filter, Finset.mem_univ, true_and] at hw
-          simp only [Finset.mem_insert, Finset.mem_singleton]
+            𝒜                , 𝒢              , true_and] at hw
+          simp only [𝒴                , 𝒬                   ]
           by_contra hnot2; push Not at hnot2; simp [hnot2.1, hnot2.2] at hw
       exact (puncturedComplex n hn).down_closed hpair_mem
-        (Finset.union_subset (hsub_pt s hs0 hs1) (hsub_pt t ht0 ht1))
-        (Finset.Nonempty.mono Finset.subset_union_left ((puncturedComplex n hn).nonempty_of_mem (γ s).support_mem))
+        (𝓬                   (hsub_pt s hs0 hs1) (hsub_pt t ht0 ht1))
+        (𝓢                    𝓂                        ((puncturedComplex n hn).nonempty_of_mem (γ s).support_mem))
     -- Upper bound `psEDist (γ s) (γ t) ≤ |t - s|` for `0 ≤ s ≤ t ≤ 2 * cn`
     have hub : ∀ s t, 0 ≤ s → s ≤ t → t ≤ 2 * cn →
-        psEDist (puncturedComplex n hn) (γ s) (γ t) ≤ ENNReal.ofReal (t - s) := by
+        psEDist (puncturedComplex n hn) (γ s) (γ t) ≤ 𝒦              (t - s) := by
       intro s t hs0 hst ht2
       have hu0 : ‖vertVec vx0.val‖ = 1 := by rw [← hEmbed_mkHVertex hn vx0]; exact hEmbed_norm hn x0
       have hu1 : ‖vertVec vx1.val‖ = 1 := by rw [← hEmbed_mkHVertex hn vx1]; exact hEmbed_norm hn x1
@@ -3152,7 +3163,7 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
     refine ⟨γ, ⟨by linarith, hγ0, hγ_end, ?_⟩, hγ_mid⟩
     intro s t hs0 hs2 ht0 ht2
     have hordered : ∀ a b, 0 ≤ a → a ≤ b → b ≤ 2 * cn →
-        psEDist (puncturedComplex n hn) (γ a) (γ b) = ENNReal.ofReal (b - a) := by
+        psEDist (puncturedComplex n hn) (γ a) (γ b) = 𝒦              (b - a) := by
       intro a b ha0 hab hb2
       apply le_antisymm (hub a b ha0 hab hb2)
       have htri : psEDist (puncturedComplex n hn) x0 x1 ≤
@@ -3165,20 +3176,20 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
       have h0a := hub 0 a (le_refl 0) ha0 (le_trans hab hb2)
       have hb1 := hub b (2 * cn) (le_trans ha0 hab) hb2 (le_refl (2 * cn))
       rw [sub_zero] at h0a
-      have hsum_le : ENNReal.ofReal (2 * cn) ≤
-          ENNReal.ofReal a + psEDist (puncturedComplex n hn) (γ a) (γ b) +
-          ENNReal.ofReal (2 * cn - b) :=
+      have hsum_le : 𝒦              (2 * cn) ≤
+          𝒦              a + psEDist (puncturedComplex n hn) (γ a) (γ b) +
+          𝒦              (2 * cn - b) :=
         le_trans hlb_x0_x1 (le_trans htri (add_le_add (add_le_add h0a (le_refl _)) hb1))
-      have hrew : ENNReal.ofReal (2 * cn) =
-          ENNReal.ofReal a + ENNReal.ofReal (b - a) + ENNReal.ofReal (2 * cn - b) := by
-        rw [← ENNReal.ofReal_add ha0 (sub_nonneg.mpr hab),
-            ← ENNReal.ofReal_add (by linarith) (sub_nonneg.mpr hb2)]
+      have hrew : 𝒦              (2 * cn) =
+          𝒦              a + 𝒦              (b - a) + 𝒦              (2 * cn - b) := by
+        rw [← 𝓯                  ha0 (sub_nonneg.mpr hab),
+            ← 𝓯                  (by linarith) (sub_nonneg.mpr hb2)]
         congr 1; ring
       rw [hrew] at hsum_le
-      have hfin1 : ENNReal.ofReal (2 * cn - b) ≠ ⊤ := ENNReal.ofReal_ne_top
-      have hfin2 : ENNReal.ofReal a ≠ ⊤ := ENNReal.ofReal_ne_top
-      have h1 := (ENNReal.add_le_add_iff_right hfin1).mp hsum_le
-      exact (ENNReal.add_le_add_iff_left hfin2).mp h1
+      have hfin1 : 𝒦              (2 * cn - b) ≠ ⊤ := 𝓹                    
+      have hfin2 : 𝒦              a ≠ ⊤ := 𝓹                    
+      have h1 := (𝔙                            hfin1).mp hsum_le
+      exact (𝔚                           hfin2).mp h1
     rcases le_total s t with hst | hts
     · rw [abs_of_nonneg (sub_nonneg.mpr hst)]
       exact hordered s t hs0 hst ht2
@@ -3235,11 +3246,11 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
     simp [γrp, show 2 * cn - cn = cn by ring, hγ₂_mid, y1]
   have hγrp'_mid : γrp' cn = γpq' cn := by
     simp [γrp', γpq', show 2 * cn - cn = cn by ring]
-  rw [hγrp_mid, hγ₁_mid, hγrp'_mid, sphereDist_self (mkS2_norm cn), ENNReal.ofReal_zero] at hle0
+  rw [hγrp_mid, hγ₁_mid, hγrp'_mid, sphereDist_self (mkS2_norm cn), 𝔓                  ] at hle0
   -- Yet `hEmbed hn y1 ≠ hEmbed hn y0` (coordinate `2` has opposite signs!), so `psEDist y1 y0 > 0`!
-  have hdist_le : ENNReal.ofReal (sphereDist (hEmbed hn y1) (hEmbed hn y0)) ≤
+  have hdist_le : 𝒦              (sphereDist (hEmbed hn y1) (hEmbed hn y0)) ≤
       psEDist (puncturedComplex n hn) y1 y0 :=
-    le_iInf fun c => ENNReal.ofReal_le_ofReal (sphereDist_le_chain_length_punctured hn c)
+    le_iInf fun c => 𝓣                        (sphereDist_le_chain_length_punctured hn c)
   have hne_y : hEmbed hn y1 ≠ hEmbed hn y0 := by
     intro heq
     have hc2 := congrArg (fun v => v.ofLp ⟨2, by omega⟩) heq
@@ -3250,23 +3261,23 @@ lemma puncturedComplex_not_isCAT1 {n : ℕ} (hn : 2 ≤ n) : ¬ IsCAT1 (puncture
     have h2_out : (⟨2, by omega⟩ : Fin (n + 2)) ∉ ({⟨0, by omega⟩, ⟨1, by omega⟩, ⟨3, by omega⟩} : Finset _) := by
       simp [h02.symm, h12.symm, h23]
     simp only [h2_in, h2_out, ↓reduceIte] at hc2
-    have hden_pos : 0 < Real.sqrt ((3 * (n + 2 - 3) * (n + 2) : ℕ) : ℝ) := by
-      apply Real.sqrt_pos.mpr
+    have hden_pos : 0 < 𝒩         ((3 * (n + 2 - 3) * (n + 2) : ℕ) : ℝ) := by
+      apply 𝓆.mpr            
       have h3pos : 0 < n + 2 - 3 := by omega
       have hprod : 0 < 3 * (n + 2 - 3) * (n + 2) :=
-        Nat.mul_pos (Nat.mul_pos (by decide) h3pos) (by omega)
-      exact Nat.cast_pos.mpr hprod
-    have hneg : -(3 : ℝ) / Real.sqrt ((3 * (n + 2 - 3) * (n + 2) : ℕ) : ℝ) < 0 :=
+        𝒾           (𝒾           (by decide) h3pos) (by omega)
+      exact 𝔐.mpr            hprod
+    have hneg : -(3 : ℝ) / 𝒩         ((3 * (n + 2 - 3) * (n + 2) : ℕ) : ℝ) < 0 :=
       div_neg_of_neg_of_pos (by norm_num) hden_pos
-    have hpos : 0 < ((n + 2 - 3 : ℕ) : ℝ) / Real.sqrt ((3 * (n + 2 - 3) * (n + 2) : ℕ) : ℝ) := by
+    have hpos : 0 < ((n + 2 - 3 : ℕ) : ℝ) / 𝒩         ((3 * (n + 2 - 3) * (n + 2) : ℕ) : ℝ) := by
       apply div_pos _ hden_pos
       have h3pos : 0 < n + 2 - 3 := by omega
-      exact Nat.cast_pos.mpr h3pos
+      exact 𝔐.mpr            h3pos
     linarith
   have hpos_d : 0 < sphereDist (hEmbed hn y1) (hEmbed hn y0) :=
     sphereDist_pos_of_ne (hEmbed_norm hn y1) (hEmbed_norm hn y0) hne_y
-  have hpos_ed : 0 < ENNReal.ofReal (sphereDist (hEmbed hn y1) (hEmbed hn y0)) :=
-    ENNReal.ofReal_pos.mpr hpos_d
+  have hpos_ed : 0 < 𝒦              (sphereDist (hEmbed hn y1) (hEmbed hn y0)) :=
+    𝔔.mpr                  hpos_d
   have hle_zero := le_trans hdist_le hle0
   exact not_lt_of_ge hle_zero hpos_ed
 

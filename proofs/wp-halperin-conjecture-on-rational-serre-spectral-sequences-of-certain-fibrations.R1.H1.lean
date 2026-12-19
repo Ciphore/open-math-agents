@@ -1,5 +1,18 @@
 import OMAReductions.R_wp_halperin_conjecture_on_rational_serre_spectral_sequences_of_certain_fibrations_R1
 import Mathlib
+open Finset renaming sum_congr → 𝒵,sum_add_distrib → 𝒶,mem_univ → 𝓁,sum_eq_zero → 𝓂,single_le_sum → 𝓈,mul_sum → 𝓏,sum_eq_single → 𝓗,exists_ne_zero_of_sum_ne_zero → 𝓰,sum_sub_distrib → 𝔫,sum_insert → 𝔬,prod_insert → 𝔭,prod_eq_zero → 𝔮,induction_on → 𝔯
+open Finset.HasAntidiagonal renaming mem_antidiagonal → 𝒳
+open Fintype renaming sum_equiv → 𝔍
+open Function renaming Surjective → 𝒿,Injective → 𝔇
+open List renaming ofFn → 𝒩,mem_ofFn → 𝓔,map_ofFn → 𝓢,length_ofFn → 𝓺,length_cons → 𝓻,ofFn_succ → 𝔑,map_nil → 𝔰,map_cons → 𝔱
+open Matrix renaming cons_val_zero → 𝔅,cons_val_one → 𝔉
+open MvPolynomial renaming pderiv → 𝒞,X → 𝒢,aeval → 𝒥,C → 𝒦,isWeightedHomogeneous_X → 𝒪,induction_on → 𝒬,coeff_weightedHomogeneousComponent → 𝒯,weightedHomogeneousComponent → 𝒱,aeval_X → 𝒲,aeval_X_left_apply → 𝒷,mem_support_iff → 𝒹,pderiv_X_of_ne → 𝒻,isWeightedHomogeneous_zero → 𝒽,coeff_pderiv → 𝒾,coeff_zero → 𝓀,algebraMap_eq → 𝓃,coeff_C_mul → 𝓆,isWeightedHomogeneous_C → 𝓉,coeff_mul → 𝓊,aeval_monomial → 𝓋,ringKrullDim_of_isNoetherianRing → 𝓌,rename → 𝓍,algHom_ext → 𝓙,induction_on' → 𝓜,coeff_mul_X' → 𝓣,isWeightedHomogeneous_monomial → 𝓨,aeval_C → 𝓬,support_nonempty → 𝓱,coeff_monomial → 𝓴,pderiv_X_self → 𝓵,constantCoeff → 𝓶,coeff_X_pow → 𝓷,coeff_sum → 𝓼,coeff_C → 𝓾,coeff → 𝔂,rename_monomial → 𝔔,renameEquiv → 𝔖,monomial → 𝔗,isWeightedHomogeneous_one → 𝔘,X_ne_zero → 𝔙
+open MvPolynomial.IsWeightedHomogeneous renaming sum → 𝒸
+open Nat renaming pos_of_ne_zero → 𝓇,le_of_not_lt → 𝓐,cast_one → 𝓑,cast_add → 𝓒,sub_add_cancel → 𝓓,eq_of_mul_eq_mul_right → 𝓘,lt_of_not_ge → 𝓚,zero_le → 𝓥,add_mul → 𝓦,ne_of_gt → 𝓧,succ_ne_zero → 𝓭,add_comm → 𝓯,add_sub_of_le → 𝓸,exists_eq_succ_of_ne_zero → 𝓽,cast_zero → 𝔃,strong_induction_on → 𝔄,succ_mul → 𝔈,mul_le_mul_right → 𝔎,add_sub_cancel → 𝔏,add_assoc → 𝔒,le_succ → 𝔓
+open Nat.succ renaming injEq → 𝓹
+open Polynomial renaming derivative → 𝒰,X → 𝒴,C → 𝓅,ringKrullDim_of_isNoetherianRing → 𝓎,derivative_mul → 𝓖,coeff_derivative → 𝓛,coeff_C_succ → 𝓩,coeff_C_mul → 𝓪,eq_C_of_derivative_eq_zero → 𝓮,aeval → 𝓲,C_dvd_iff_dvd_coeff → 𝓳,coeff_zero → 𝓿,coeff_sub → 𝔀,coeff_add → 𝔁,ext → 𝔊,mul_coeff_zero → 𝔚,map_surjective → 𝔛,mapRingHom → 𝔜,induction_on' → 𝔞,eval → 𝔟,derivative_C → 𝔡,coeff_zero_eq_eval_zero → 𝔢,coeff_mul_C → 𝔣,coeff_monomial → 𝔤,coeff_map → 𝔥,coeff_C → 𝔦,algebraMap_apply → 𝔧,algHom_ext → 𝔨,aeval_monomial → 𝔩,C_ne_zero → 𝔪
+open Set renaming range → 𝓠,mem_ofPred_eq → 𝓫,mem_singleton → 𝔐
+
 
 
 /-!
@@ -49,7 +62,7 @@ def H1 : Prop :=
     weights 0 ≤ weights 1 → weights 1 ≤ weights 2 →
     (∀ i, 0 < weights i ∧ Even (weights i)) →
     (∀ i, ∃ d : ℕ, 0 < d ∧ (relations i).IsWeightedHomogeneous weights d) →
-    let relationList := List.ofFn relations
+    let relationList := 𝒩         relations
     RingTheory.Sequence.IsRegular (MvPolynomial (Fin 3) ℚ) relationList →
     let I := Ideal.ofList relationList
     let A := MvPolynomial (Fin 3) ℚ ⧸ I
@@ -62,8 +75,8 @@ def H1 : Prop :=
         (drop ≤ degree → ∃ q : MvPolynomial (Fin 3) ℚ,
           q.IsWeightedHomogeneous weights (degree - drop) ∧
           D (project p) = project q)) →
-      D (project (MvPolynomial.X 0)) = 0 →
-      D (project (MvPolynomial.X 1)) = 0 →
+      D (project (𝒢              0)) = 0 →
+      D (project (𝒢              1)) = 0 →
       D = 0
 
 /-- Rank `n = 3` with sorted even positive weights, `D (project (X 0)) = 0`, and
@@ -74,7 +87,7 @@ def H2 : Prop :=
     weights 0 ≤ weights 1 → weights 1 ≤ weights 2 →
     (∀ i, 0 < weights i ∧ Even (weights i)) →
     (∀ i, ∃ d : ℕ, 0 < d ∧ (relations i).IsWeightedHomogeneous weights d) →
-    let relationList := List.ofFn relations
+    let relationList := 𝒩         relations
     RingTheory.Sequence.IsRegular (MvPolynomial (Fin 3) ℚ) relationList →
     let I := Ideal.ofList relationList
     let A := MvPolynomial (Fin 3) ℚ ⧸ I
@@ -87,8 +100,8 @@ def H2 : Prop :=
         (drop ≤ degree → ∃ q : MvPolynomial (Fin 3) ℚ,
           q.IsWeightedHomogeneous weights (degree - drop) ∧
           D (project p) = project q)) →
-      D (project (MvPolynomial.X 0)) = 0 →
-      D (project (MvPolynomial.X 1)) ≠ 0 →
+      D (project (𝒢              0)) = 0 →
+      D (project (𝒢              1)) ≠ 0 →
       D = 0
 
 section
@@ -135,7 +148,7 @@ private lemma ringKrullDim_quotient_add_length_le_of_isRegular_aux (k : ℕ) :
     cases rs with
     | nil =>
       rw [Ideal.ofList_nil]
-      simp only [Nat.cast_zero, add_zero]
+      simp only [𝔃            , add_zero]
       exact (ringKrullDim_eq_of_ringEquiv (RingEquiv.quotientBot R)).le
     | cons _ _ => simp at hlen
   | succ k ih =>
@@ -143,7 +156,7 @@ private lemma ringKrullDim_quotient_add_length_le_of_isRegular_aux (k : ℕ) :
     cases rs with
     | nil => simp at hlen
     | cons r rs =>
-      simp only [List.length_cons, Nat.succ.injEq] at hlen
+      simp only [𝓻               , 𝓹             ] at hlen
       obtain ⟨hr, hreg'⟩ := isRegular_quotient_step r rs h
       have hstep := ringKrullDim_quotient_succ_le_of_nonZeroDivisor hr
       have hih := ih (rs.map (Ideal.Quotient.mk (Ideal.span {r}))) (by simp [hlen]) hreg'
@@ -153,62 +166,62 @@ private lemma ringKrullDim_quotient_add_length_le_of_isRegular_aux (k : ℕ) :
         exact (DoubleQuot.quotQuotEquivQuotSup (Ideal.span {r}) (Ideal.ofList rs)).trans
           (Ideal.quotEquivOfEq (Ideal.ofList_cons r rs).symm)
       have hdim_eq := ringKrullDim_eq_of_ringEquiv hiso
-      simp only [Nat.cast_add, Nat.cast_one]
+      simp only [𝓒           , 𝓑           ]
       rw [← hdim_eq, ← add_assoc]
       exact le_trans (add_le_add hih le_rfl) hstep
 
 private lemma not_le_ker_eval_single {n : ℕ}
     (relations : Fin n → MvPolynomial (Fin n) ℚ)
-    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) ℚ) (List.ofFn relations))
+    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) ℚ) (𝒩         relations))
     (i : Fin n)
     (hker : ∀ k : Fin n,
-      MvPolynomial.aeval (fun j : Fin n => if j = i then (Polynomial.X : Polynomial ℚ) else 0)
+      𝒥                  (fun j : Fin n => if j = i then (𝒴            : Polynomial ℚ) else 0)
         (relations k) = 0) :
     False := by
   let ev : MvPolynomial (Fin n) ℚ →+* Polynomial ℚ :=
-    (MvPolynomial.aeval (fun j : Fin n => if j = i then (Polynomial.X : Polynomial ℚ) else 0)).toRingHom
-  have hev_surj : Function.Surjective ev := by
+    (𝒥                  (fun j : Fin n => if j = i then (𝒴            : Polynomial ℚ) else 0)).toRingHom
+  have hev_surj : 𝒿                   ev := by
     intro p
-    refine ⟨Polynomial.aeval (MvPolynomial.X i) p, ?_⟩
-    induction p using Polynomial.induction_on' with
+    refine ⟨𝓲                (𝒢              i) p, ?_⟩
+    induction p using 𝔞                        with
     | add p q ihp ihq => simp [map_add, ihp, ihq]
     | monomial k a =>
-      simp only [ev, Polynomial.aeval_monomial, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-        MvPolynomial.algebraMap_eq, map_mul, map_pow, MvPolynomial.aeval_C, MvPolynomial.aeval_X]
+      simp only [ev, 𝔩                        , AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
+        𝓃                         , map_mul, map_pow, 𝓬                   , 𝒲                   ]
       ext j
-      simp only [Polynomial.coeff_monomial]
+      simp only [𝔤                        ]
       by_cases hjk : j = k
       · subst hjk; simp
       · simp [hjk, Ne.symm hjk]
-  let I := Ideal.ofList (List.ofFn relations)
+  let I := Ideal.ofList (𝒩         relations)
   have hI_le : I ≤ RingHom.ker ev := by
-    change Ideal.span {r | r ∈ List.ofFn relations} ≤ RingHom.ker ev
+    change Ideal.span {r | r ∈ 𝒩         relations} ≤ RingHom.ker ev
     rw [Ideal.span_le]
     intro p hp
-    simp only [Set.mem_ofPred_eq, List.mem_ofFn] at hp
+    simp only [𝓫                , 𝓔            ] at hp
     obtain ⟨k, rfl⟩ := hp
     exact hker k
   let liftEv : (MvPolynomial (Fin n) ℚ ⧸ I) →+* Polynomial ℚ :=
     Ideal.Quotient.lift I ev (fun _ h => hI_le h)
-  have hlift_surj : Function.Surjective liftEv := by
+  have hlift_surj : 𝒿                   liftEv := by
     intro p
     obtain ⟨q, rfl⟩ := hev_surj p
     exact ⟨Ideal.Quotient.mk I q, rfl⟩
   have h1 : ringKrullDim (Polynomial ℚ) ≤ ringKrullDim (MvPolynomial (Fin n) ℚ ⧸ I) :=
     ringKrullDim_le_of_surjective liftEv hlift_surj
   have hpoly : ringKrullDim (Polynomial ℚ) = 1 := by
-    rw [Polynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add]
+    rw [𝓎                                          , ringKrullDim_eq_zero_of_field, zero_add]
   have hmv : ringKrullDim (MvPolynomial (Fin n) ℚ) = (n : WithBot ℕ∞) := by
-    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add]
+    rw [𝓌                                            , ringKrullDim_eq_zero_of_field, zero_add]
     simp
-  have hle := ringKrullDim_quotient_add_length_le_of_isRegular_aux n (List.ofFn relations)
-    (List.length_ofFn) hreg
+  have hle := ringKrullDim_quotient_add_length_le_of_isRegular_aux n (𝒩         relations)
+    (𝓺               ) hreg
   rw [hmv] at hle
   rw [hpoly] at h1
   have hcomb : (1 : WithBot ℕ∞) + (n : WithBot ℕ∞) ≤ (n : WithBot ℕ∞) :=
     le_trans (add_le_add h1 le_rfl) hle
   have hnat : ((1 + n : ℕ) : WithBot ℕ∞) ≤ ((n : ℕ) : WithBot ℕ∞) := by
-    simpa [Nat.cast_add, Nat.cast_one] using hcomb
+    simpa [𝓒           , 𝓑           ] using hcomb
   have : 1 + n ≤ n := by exact_mod_cast hnat
   omega
 
@@ -227,12 +240,12 @@ private lemma weight_single {n : ℕ} (weights : Fin n → ℕ) (i : Fin n) (k :
 private lemma derivation_eq_zero_of_X_eq_zero {n : ℕ}
     (I : Ideal (MvPolynomial (Fin n) ℚ))
     (D : Derivation ℚ (MvPolynomial (Fin n) ℚ ⧸ I) (MvPolynomial (Fin n) ℚ ⧸ I))
-    (hX : ∀ i : Fin n, D (Ideal.Quotient.mk I (MvPolynomial.X i)) = 0) :
+    (hX : ∀ i : Fin n, D (Ideal.Quotient.mk I (𝒢              i)) = 0) :
     D = 0 := by
   ext a
   simp only [Derivation.zero_apply]
   obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective a
-  induction p using MvPolynomial.induction_on with
+  induction p using 𝒬                         with
   | C q =>
     change D (algebraMap ℚ (MvPolynomial (Fin n) ℚ ⧸ I) q) = 0
     exact D.map_algebraMap q
@@ -242,27 +255,27 @@ private lemma derivation_eq_zero_of_X_eq_zero {n : ℕ}
     rw [map_mul, D.leibniz, ihp, hX i, smul_zero, smul_zero, add_zero]
 
 private lemma pderiv_eq_zero_iff_no_var {n : ℕ} (i : Fin n) (p : MvPolynomial (Fin n) ℚ) :
-    MvPolynomial.pderiv i p = 0 ↔ ∀ m : Fin n →₀ ℕ, p.coeff m ≠ 0 → m i = 0 := by
+    𝒞                   i p = 0 ↔ ∀ m : Fin n →₀ ℕ, p.coeff m ≠ 0 → m i = 0 := by
   constructor
   · intro hp m hm
     by_contra hmi
-    have hpos : 0 < m i := Nat.pos_of_ne_zero hmi
+    have hpos : 0 < m i := 𝓇                  hmi
     let m' : Fin n →₀ ℕ := m - Finsupp.single i 1
     have hadd : m' + Finsupp.single i 1 = m := by
       ext j
       by_cases hji : j = i
       · subst hji; simp [m']; omega
       · simp [m', hji]
-    have hcoeff := congrArg (fun q => MvPolynomial.coeff m' q) hp
-    rw [MvPolynomial.coeff_zero, MvPolynomial.coeff_pderiv, hadd] at hcoeff
+    have hcoeff := congrArg (fun q => 𝔂                  m' q) hp
+    rw [𝓀                      , 𝒾                        , hadd] at hcoeff
     have : p.coeff m = 0 := by
       have : p.coeff m * ((m' i : ℕ) + 1 : ℚ) = 0 := by
-        simpa [Nat.cast_add, Nat.cast_one] using hcoeff
-      exact (mul_eq_zero.mp this).resolve_right (by exact_mod_cast (Nat.succ_ne_zero (m' i)))
+        simpa [𝓒           , 𝓑           ] using hcoeff
+      exact (mul_eq_zero.mp this).resolve_right (by exact_mod_cast (𝓭                (m' i)))
     exact hm this
   · intro h
     ext m
-    rw [MvPolynomial.coeff_pderiv, MvPolynomial.coeff_zero]
+    rw [𝒾                        , 𝓀                      ]
     by_cases hzero : p.coeff (m + Finsupp.single i 1) = 0
     · simp [hzero]
     · exfalso
@@ -272,24 +285,24 @@ private lemma pderiv_eq_zero_iff_no_var {n : ℕ} (i : Fin n) (p : MvPolynomial 
 private lemma isWeightedHomogeneous_pderiv_lt {n : ℕ} (weights : Fin n → ℕ)
     {p : MvPolynomial (Fin n) ℚ} {d : ℕ} (hp : p.IsWeightedHomogeneous weights d)
     (i : Fin n) (hlt : d < weights i) :
-    MvPolynomial.pderiv i p = 0 := by
+    𝒞                   i p = 0 := by
   rw [pderiv_eq_zero_iff_no_var]
   intro m hm
   have hwt := hp hm
   rw [weight_eq_sum] at hwt
   have hle : m i * weights i ≤ d := by
     rw [← hwt]
-    exact Finset.single_le_sum (fun j _ => Nat.zero_le (m j * weights j)) (Finset.mem_univ i)
+    exact 𝓈                    (fun j _ => 𝓥           (m j * weights j)) (𝓁               i)
   by_contra hne
-  have : 1 ≤ m i := Nat.pos_of_ne_zero hne
+  have : 1 ≤ m i := 𝓇                  hne
   nlinarith
 
 private lemma isWeightedHomogeneous_pderiv_ge {n : ℕ} (weights : Fin n → ℕ)
     {p : MvPolynomial (Fin n) ℚ} {d : ℕ} (hp : p.IsWeightedHomogeneous weights d)
     (i : Fin n) (hle : weights i ≤ d) :
-    (MvPolynomial.pderiv i p).IsWeightedHomogeneous weights (d - weights i) := by
+    (𝒞                   i p).IsWeightedHomogeneous weights (d - weights i) := by
   intro m hm
-  rw [MvPolynomial.coeff_pderiv] at hm
+  rw [𝒾                        ] at hm
   have hne : p.coeff (m + Finsupp.single i 1) ≠ 0 := by
     intro h0; simp [h0] at hm
   have hwt := hp hne
@@ -301,31 +314,31 @@ private lemma isWeightedHomogeneous_zero_of_lt_min {n : ℕ} (weights : Fin n �
     (hd : 0 < d) (hlt : ∀ j : Fin n, d < weights j) :
     p = 0 := by
   ext m
-  rw [MvPolynomial.coeff_zero]
+  rw [𝓀                      ]
   by_contra hne
   have hwt := hp hne
   rw [weight_eq_sum] at hwt
   have hex : ∃ j : Fin n, m j ≠ 0 := by
     by_contra hall
     push Not at hall
-    have : ∑ j : Fin n, m j * weights j = 0 := Finset.sum_eq_zero (fun j _ => by simp [hall j])
+    have : ∑ j : Fin n, m j * weights j = 0 := 𝓂                  (fun j _ => by simp [hall j])
     omega
   obtain ⟨j, hj⟩ := hex
   have hle : m j * weights j ≤ d := by
     rw [← hwt]
-    exact Finset.single_le_sum (fun k _ => Nat.zero_le (m k * weights k)) (Finset.mem_univ j)
-  have : 1 ≤ m j := Nat.pos_of_ne_zero hj
+    exact 𝓈                    (fun k _ => 𝓥           (m k * weights k)) (𝓁               j)
+  have : 1 ≤ m j := 𝓇                  hj
   have := hlt j
   nlinarith
 
 private lemma isWeightedHomogeneous_const_of_zero {n : ℕ} (weights : Fin n → ℕ)
     (hw : ∀ i, 0 < weights i) {p : MvPolynomial (Fin n) ℚ}
     (hp : p.IsWeightedHomogeneous weights 0) :
-    p = MvPolynomial.C (p.coeff 0) := by
+    p = 𝒦              (p.coeff 0) := by
   ext m
   by_cases hm : m = 0
   · subst hm; simp
-  · rw [MvPolynomial.coeff_C, if_neg (Ne.symm hm)]
+  · rw [𝓾                   , if_neg (Ne.symm hm)]
     by_contra hne
     have hwt := hp hne
     rw [weight_eq_sum] at hwt
@@ -333,7 +346,7 @@ private lemma isWeightedHomogeneous_const_of_zero {n : ℕ} (weights : Fin n →
     ext j
     have hle : m j * weights j ≤ 0 := by
       rw [← hwt]
-      exact Finset.single_le_sum (fun k _ => Nat.zero_le (m k * weights k)) (Finset.mem_univ j)
+      exact 𝓈                    (fun k _ => 𝓥           (m k * weights k)) (𝓁               j)
     have := hw j
     have : m j = 0 := by nlinarith
     simpa using this
@@ -355,27 +368,27 @@ private lemma no_var_of_isWeightedHomogeneous_lt {n : ℕ} (weights : Fin n → 
   rw [weight_eq_sum] at hwt
   have hle : m j * weights j ≤ d := by
     rw [← hwt]
-    exact Finset.single_le_sum (fun k _ => Nat.zero_le (m k * weights k)) (Finset.mem_univ j)
+    exact 𝓈                    (fun k _ => 𝓥           (m k * weights k)) (𝓁               j)
   by_contra hne
-  have : 1 ≤ m j := Nat.pos_of_ne_zero hne
+  have : 1 ≤ m j := 𝓇                  hne
   nlinarith
 
 private lemma weightedHomogeneousComponent_mul_of_hom {n : ℕ} (weights : Fin n → ℕ)
     (a g : MvPolynomial (Fin n) ℚ) {dg : ℕ} (hg : g.IsWeightedHomogeneous weights dg) (m : ℕ) :
-    (m < dg → MvPolynomial.weightedHomogeneousComponent weights m (a * g) = 0) ∧
-    (dg ≤ m → MvPolynomial.weightedHomogeneousComponent weights m (a * g) =
-      MvPolynomial.weightedHomogeneousComponent weights (m - dg) a * g) := by
+    (m < dg → 𝒱                                         weights m (a * g) = 0) ∧
+    (dg ≤ m → 𝒱                                         weights m (a * g) =
+      𝒱                                         weights (m - dg) a * g) := by
   constructor
   · intro hlt
     ext e
-    rw [MvPolynomial.coeff_zero, MvPolynomial.coeff_weightedHomogeneousComponent]
+    rw [𝓀                      , 𝒯                                              ]
     split_ifs with he
-    · rw [MvPolynomial.coeff_mul]
-      refine Finset.sum_eq_zero fun x hx => ?_
+    · rw [𝓊                     ]
+      refine 𝓂                  fun x hx => ?_
       by_cases hgx : g.coeff x.2 = 0
       · simp [hgx]
       · exfalso
-        have hadd : x.1 + x.2 = e := Finset.HasAntidiagonal.mem_antidiagonal.mp hx
+        have hadd : x.1 + x.2 = e := 𝒳.mp                                       hx
         have hwt2 := hg hgx
         have hsum : Finsupp.weight weights x.1 + Finsupp.weight weights x.2 = m := by
           rw [← map_add, hadd, he]
@@ -383,26 +396,26 @@ private lemma weightedHomogeneousComponent_mul_of_hom {n : ℕ} (weights : Fin n
     · rfl
   · intro hle
     ext e
-    rw [MvPolynomial.coeff_weightedHomogeneousComponent, MvPolynomial.coeff_mul,
-      MvPolynomial.coeff_mul]
+    rw [𝒯                                              , 𝓊                     ,
+      𝓊                     ]
     split_ifs with he
-    · refine Finset.sum_congr rfl fun x hx => ?_
+    · refine 𝒵                rfl fun x hx => ?_
       by_cases hgx : g.coeff x.2 = 0
       · simp [hgx]
-      · have hadd : x.1 + x.2 = e := Finset.HasAntidiagonal.mem_antidiagonal.mp hx
+      · have hadd : x.1 + x.2 = e := 𝒳.mp                                       hx
         have hwt2 := hg hgx
         have hsum : Finsupp.weight weights x.1 + Finsupp.weight weights x.2 = m := by
           rw [← map_add, hadd, he]
         have hwt1 : Finsupp.weight weights x.1 = m - dg := by omega
-        rw [MvPolynomial.coeff_weightedHomogeneousComponent, if_pos hwt1]
+        rw [𝒯                                              , if_pos hwt1]
     · symm
-      refine Finset.sum_eq_zero fun x hx => ?_
+      refine 𝓂                  fun x hx => ?_
       by_cases hgx : g.coeff x.2 = 0
       · simp [hgx]
-      · rw [MvPolynomial.coeff_weightedHomogeneousComponent]
+      · rw [𝒯                                              ]
         split_ifs with hwt1
         · exfalso
-          have hadd : x.1 + x.2 = e := Finset.HasAntidiagonal.mem_antidiagonal.mp hx
+          have hadd : x.1 + x.2 = e := 𝒳.mp                                       hx
           have hwt2 := hg hgx
           have hsum : Finsupp.weight weights e = m := by
             rw [← hadd, map_add, hwt1, hwt2]
@@ -414,23 +427,23 @@ private lemma mem_span_hom_elim {n k : ℕ} (weights : Fin n → ℕ)
     (g : Fin k → MvPolynomial (Fin n) ℚ) (dg : Fin k → ℕ)
     (hg : ∀ j, (g j).IsWeightedHomogeneous weights (dg j))
     {h : MvPolynomial (Fin n) ℚ} {m : ℕ} (hh : h.IsWeightedHomogeneous weights m)
-    (hmem : h ∈ Ideal.ofList (List.ofFn g)) :
+    (hmem : h ∈ Ideal.ofList (𝒩         g)) :
     h ∈ Ideal.span {p : MvPolynomial (Fin n) ℚ | ∃ j : Fin k, dg j ≤ m ∧ p = g j} := by
-  have hrange : Ideal.ofList (List.ofFn g) = Ideal.span (Set.range g) := by
-    change Ideal.span {r | r ∈ List.ofFn g} = Ideal.span (Set.range g)
+  have hrange : Ideal.ofList (𝒩         g) = Ideal.span (𝓠         g) := by
+    change Ideal.span {r | r ∈ 𝒩         g} = Ideal.span (𝓠         g)
     congr 1
     ext p
-    simp [List.mem_ofFn]
+    simp [𝓔            ]
   rw [hrange, Ideal.mem_span_range_iff_exists_fun] at hmem
   obtain ⟨a, ha⟩ := hmem
-  have hcomp : MvPolynomial.weightedHomogeneousComponent weights m h = h :=
+  have hcomp : 𝒱                                         weights m h = h :=
     hh.weightedHomogeneousComponent_same
   rw [← hcomp, ← ha, map_sum]
   refine Ideal.sum_mem _ fun j _ => ?_
   by_cases hjm : dg j ≤ m
   · rw [(weightedHomogeneousComponent_mul_of_hom weights (a j) (g j) (hg j) m).2 hjm]
     exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨j, hjm, rfl⟩)
-  · rw [(weightedHomogeneousComponent_mul_of_hom weights (a j) (g j) (hg j) m).1 (Nat.lt_of_not_ge hjm)]
+  · rw [(weightedHomogeneousComponent_mul_of_hom weights (a j) (g j) (hg j) m).1 (𝓚                hjm)]
     exact Ideal.zero_mem _
 
 private lemma isWeightedHomogeneous_lift_deriv {n : ℕ} (weights : Fin n → ℕ) (drop : ℕ)
@@ -438,23 +451,23 @@ private lemma isWeightedHomogeneous_lift_deriv {n : ℕ} (weights : Fin n → �
     (hp : ∀ i : Fin n, (weights i < drop ∧ p i = 0) ∨
       (drop ≤ weights i ∧ (p i).IsWeightedHomogeneous weights (weights i - drop)))
     {h : MvPolynomial (Fin n) ℚ} {d : ℕ} (hh : h.IsWeightedHomogeneous weights d) :
-    (d < drop → ∑ i : Fin n, p i * MvPolynomial.pderiv i h = 0) ∧
-    (drop ≤ d → (∑ i : Fin n, p i * MvPolynomial.pderiv i h).IsWeightedHomogeneous weights (d - drop)) := by
+    (d < drop → ∑ i : Fin n, p i * 𝒞                   i h = 0) ∧
+    (drop ≤ d → (∑ i : Fin n, p i * 𝒞                   i h).IsWeightedHomogeneous weights (d - drop)) := by
   constructor
   · intro hlt
-    refine Finset.sum_eq_zero fun i _ => ?_
+    refine 𝓂                  fun i _ => ?_
     rcases hp i with ⟨_, hp0⟩ | ⟨hwi, _⟩
     · simp [hp0]
     · rw [isWeightedHomogeneous_pderiv_lt weights hh i (by omega), mul_zero]
   · intro hle
-    refine MvPolynomial.IsWeightedHomogeneous.sum _ _ _ fun i _ => ?_
+    refine 𝒸                                      _ _ _ fun i _ => ?_
     rcases hp i with ⟨_, hp0⟩ | ⟨hwi, hphom⟩
     · rw [hp0, zero_mul]
-      exact MvPolynomial.isWeightedHomogeneous_zero _ _ _
+      exact 𝒽                                       _ _ _
     · by_cases hdw : d < weights i
       · rw [isWeightedHomogeneous_pderiv_lt weights hh i hdw, mul_zero]
-        exact MvPolynomial.isWeightedHomogeneous_zero _ _ _
-      · have hpd := isWeightedHomogeneous_pderiv_ge weights hh i (Nat.le_of_not_lt hdw)
+        exact 𝒽                                       _ _ _
+      · have hpd := isWeightedHomogeneous_pderiv_ge weights hh i (𝓐                hdw)
         have hmul := hphom.mul hpd
         have heq : (weights i - drop) + (d - weights i) = d - drop := by omega
         simpa [heq] using hmul
@@ -462,12 +475,12 @@ private lemma isWeightedHomogeneous_lift_deriv {n : ℕ} (weights : Fin n → �
 private lemma eval_lift_deriv {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ))
     (D : Derivation ℚ (MvPolynomial (Fin n) ℚ ⧸ I) (MvPolynomial (Fin n) ℚ ⧸ I))
     (p : Fin n → MvPolynomial (Fin n) ℚ)
-    (hp : ∀ i : Fin n, D (Ideal.Quotient.mk I (MvPolynomial.X i)) = Ideal.Quotient.mk I (p i))
+    (hp : ∀ i : Fin n, D (Ideal.Quotient.mk I (𝒢              i)) = Ideal.Quotient.mk I (p i))
     (h : MvPolynomial (Fin n) ℚ) :
-    D (Ideal.Quotient.mk I h) = Ideal.Quotient.mk I (∑ i : Fin n, p i * MvPolynomial.pderiv i h) := by
-  induction h using MvPolynomial.induction_on with
+    D (Ideal.Quotient.mk I h) = Ideal.Quotient.mk I (∑ i : Fin n, p i * 𝒞                   i h) := by
+  induction h using 𝒬                         with
   | C c =>
-    have h0 : D (Ideal.Quotient.mk I (MvPolynomial.C c)) = 0 := by
+    have h0 : D (Ideal.Quotient.mk I (𝒦              c)) = 0 := by
       change D (algebraMap ℚ (MvPolynomial (Fin n) ℚ ⧸ I) c) = 0
       exact D.map_algebraMap c
     rw [h0]
@@ -475,83 +488,83 @@ private lemma eval_lift_deriv {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ))
   | add f g ihf ihg =>
     rw [map_add, D.map_add, ihf, ihg, ← map_add]
     congr 1
-    simp [map_add, mul_add, Finset.sum_add_distrib]
+    simp [map_add, mul_add, 𝒶                     ]
   | mul_X f j ihf =>
     rw [map_mul, D.leibniz, ihf, hp j]
     simp only [smul_eq_mul, ← map_mul, ← map_add]
     congr 1
     have hsum :
-        ∑ i : Fin n, p i * MvPolynomial.pderiv i (f * MvPolynomial.X j) =
-        ∑ i : Fin n, (p i * (MvPolynomial.pderiv i f * MvPolynomial.X j) +
-          p i * (f * MvPolynomial.pderiv i (MvPolynomial.X j))) := by
-      refine Finset.sum_congr rfl fun i _ => ?_
+        ∑ i : Fin n, p i * 𝒞                   i (f * 𝒢              j) =
+        ∑ i : Fin n, (p i * (𝒞                   i f * 𝒢              j) +
+          p i * (f * 𝒞                   i (𝒢              j))) := by
+      refine 𝒵                rfl fun i _ => ?_
       rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, mul_add]
       ring
-    rw [hsum, Finset.sum_add_distrib]
+    rw [hsum, 𝒶                     ]
     have h1 :
-        ∑ i : Fin n, p i * (MvPolynomial.pderiv i f * MvPolynomial.X j) =
-        MvPolynomial.X j * ∑ i : Fin n, p i * MvPolynomial.pderiv i f := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ => by ring
+        ∑ i : Fin n, p i * (𝒞                   i f * 𝒢              j) =
+        𝒢              j * ∑ i : Fin n, p i * 𝒞                   i f := by
+      rw [𝓏             ]
+      refine 𝒵                rfl fun i _ => by ring
     have h2 :
-        ∑ i : Fin n, p i * (f * MvPolynomial.pderiv i (MvPolynomial.X j)) = f * p j := by
-      rw [Finset.sum_eq_single j]
+        ∑ i : Fin n, p i * (f * 𝒞                   i (𝒢              j)) = f * p j := by
+      rw [𝓗                    j]
       · simp [mul_comm]
       · intro i _ hij
-        simp [MvPolynomial.pderiv_X_of_ne (Ne.symm hij)]
-      · intro hj; exact (hj (Finset.mem_univ j)).elim
+        simp [𝒻                           (Ne.symm hij)]
+      · intro hj; exact (hj (𝓁               j)).elim
     rw [h1, h2]
     ring
 
 private lemma eval_single_pderiv {n : ℕ} (i : Fin n) (h : MvPolynomial (Fin n) ℚ) :
-    MvPolynomial.aeval (fun j : Fin n => if j = i then (Polynomial.X : Polynomial ℚ) else 0)
-      (MvPolynomial.pderiv i h) =
-    Polynomial.derivative
-      (MvPolynomial.aeval (fun j : Fin n => if j = i then (Polynomial.X : Polynomial ℚ) else 0) h) := by
+    𝒥                  (fun j : Fin n => if j = i then (𝒴            : Polynomial ℚ) else 0)
+      (𝒞                   i h) =
+    𝒰                    
+      (𝒥                  (fun j : Fin n => if j = i then (𝒴            : Polynomial ℚ) else 0) h) := by
   let ev : MvPolynomial (Fin n) ℚ →ₐ[ℚ] Polynomial ℚ :=
-    MvPolynomial.aeval (fun j : Fin n => if j = i then (Polynomial.X : Polynomial ℚ) else 0)
-  change ev (MvPolynomial.pderiv i h) = Polynomial.derivative (ev h)
-  induction h using MvPolynomial.induction_on with
+    𝒥                  (fun j : Fin n => if j = i then (𝒴            : Polynomial ℚ) else 0)
+  change ev (𝒞                   i h) = 𝒰                     (ev h)
+  induction h using 𝒬                         with
   | C c => simp [ev]
   | add f g ihf ihg => simp [map_add, ihf, ihg]
   | mul_X f j ihf =>
     rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add ev, map_mul ev, map_mul ev,
-      map_mul ev, Polynomial.derivative_mul, ihf]
+      map_mul ev, 𝓖                        , ihf]
     by_cases hji : j = i
     · subst hji
-      simp [ev, MvPolynomial.aeval_X]
+      simp [ev, 𝒲                   ]
       ring
-    · simp [ev, MvPolynomial.aeval_X, hji]
+    · simp [ev, 𝒲                   , hji]
 
 private lemma polynomial_eq_zero_of_derivative_eq_zero_of_coeff_zero
-    {q : Polynomial ℚ} (hd : Polynomial.derivative q = 0) (hc : q.coeff 0 = 0) :
+    {q : Polynomial ℚ} (hd : 𝒰                     q = 0) (hc : q.coeff 0 = 0) :
     q = 0 := by
   ext k
   cases k with
   | zero => simpa using hc
   | succ k =>
     have hk := congrArg (fun p : Polynomial ℚ => p.coeff k) hd
-    rw [Polynomial.coeff_derivative, Polynomial.coeff_zero] at hk
+    rw [𝓛                          , 𝓿                    ] at hk
     have hne : ((k : ℚ) + 1) ≠ 0 := by positivity
-    simpa [Polynomial.coeff_zero] using (mul_eq_zero.mp hk).resolve_right hne
+    simpa [𝓿                    ] using (mul_eq_zero.mp hk).resolve_right hne
 
 private lemma eval_single_eval_zero {n : ℕ} (i : Fin n) (h : MvPolynomial (Fin n) ℚ) :
-    Polynomial.eval 0
-      (MvPolynomial.aeval (fun j : Fin n => if j = i then (Polynomial.X : Polynomial ℚ) else 0) h) =
+    𝔟               0
+      (𝒥                  (fun j : Fin n => if j = i then (𝒴            : Polynomial ℚ) else 0) h) =
     h.coeff 0 := by
-  induction h using MvPolynomial.induction_on with
+  induction h using 𝒬                         with
   | C c => simp
   | add f g ihf ihg => simp [map_add, ihf, ihg]
   | mul_X f j ihf =>
     by_cases hji : j = i
     · subst hji
-      simp [MvPolynomial.aeval_X, MvPolynomial.coeff_mul_X']
-    · simp [MvPolynomial.aeval_X, hji, MvPolynomial.coeff_mul_X']
+      simp [𝒲                   , 𝓣                        ]
+    · simp [𝒲                   , hji, 𝓣                        ]
 
 private lemma eval_single_coeff_zero_of_hom_pos {n : ℕ} (weights : Fin n → ℕ) (i : Fin n)
     {h : MvPolynomial (Fin n) ℚ} {d : ℕ} (hh : h.IsWeightedHomogeneous weights d) (hd : 0 < d) :
-    (MvPolynomial.aeval (fun j : Fin n => if j = i then (Polynomial.X : Polynomial ℚ) else 0) h).coeff 0 = 0 := by
-  rw [Polynomial.coeff_zero_eq_eval_zero, eval_single_eval_zero]
+    (𝒥                  (fun j : Fin n => if j = i then (𝒴            : Polynomial ℚ) else 0) h).coeff 0 = 0 := by
+  rw [𝔢                                 , eval_single_eval_zero]
   exact coeff_zero_of_isWeightedHomogeneous_pos weights hh hd
 
 /-- If `pderiv 0` preserves the ideal `I = Ideal.ofList (List.ofFn rels)` generated by a regular
@@ -562,21 +575,21 @@ private lemma contradiction_of_pderiv_zero_preserves {n : ℕ} [NeZero n] (weigh
     (rels : Fin n → MvPolynomial (Fin n) ℚ) (degs : Fin n → ℕ)
     (hdeg_pos : ∀ j, 0 < degs j)
     (hrel_hom : ∀ j, (rels j).IsWeightedHomogeneous weights (degs j))
-    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) ℚ) (List.ofFn rels))
-    (hpres : ∀ j : Fin n, MvPolynomial.pderiv (0 : Fin n) (rels j) ∈ Ideal.ofList (List.ofFn rels)) :
+    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) ℚ) (𝒩         rels))
+    (hpres : ∀ j : Fin n, 𝒞                   (0 : Fin n) (rels j) ∈ Ideal.ofList (𝒩         rels)) :
     False := by
   let ev0 : MvPolynomial (Fin n) ℚ →+* Polynomial ℚ :=
-    (MvPolynomial.aeval (fun j : Fin n => if j = 0 then (Polynomial.X : Polynomial ℚ) else 0)).toRingHom
+    (𝒥                  (fun j : Fin n => if j = 0 then (𝒴            : Polynomial ℚ) else 0)).toRingHom
   have hker_all : ∀ d : ℕ, ∀ j : Fin n, degs j ≤ d → ev0 (rels j) = 0 := by
     intro d
-    induction d using Nat.strong_induction_on with
+    induction d using 𝔄                       with
     | h d ih =>
       intro j hj
       have hpd_mem := hpres j
-      have hpd_ev0 : ev0 (MvPolynomial.pderiv 0 (rels j)) = 0 := by
+      have hpd_ev0 : ev0 (𝒞                   0 (rels j)) = 0 := by
         by_cases hlt : degs j < weights 0
         · rw [isWeightedHomogeneous_pderiv_lt weights (hrel_hom j) 0 hlt, map_zero]
-        · have hge : weights 0 ≤ degs j := Nat.le_of_not_lt hlt
+        · have hge : weights 0 ≤ degs j := 𝓐                hlt
           have hpd_hom := isWeightedHomogeneous_pderiv_ge weights (hrel_hom j) 0 hge
           have hspan := mem_span_hom_elim weights rels degs hrel_hom hpd_hom hpd_mem
           have hsub : Ideal.span {p | ∃ l : Fin n, degs l ≤ degs j - weights 0 ∧ p = rels l} ≤
@@ -585,7 +598,7 @@ private lemma contradiction_of_pderiv_zero_preserves {n : ℕ} [NeZero n] (weigh
             rintro p ⟨l, hl, rfl⟩
             exact ih (degs j - weights 0) (by omega) l hl
           exact hsub hspan
-      have hderiv0 : Polynomial.derivative (ev0 (rels j)) = 0 := by
+      have hderiv0 : 𝒰                     (ev0 (rels j)) = 0 := by
         dsimp only [ev0]
         rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, ← eval_single_pderiv 0 (rels j)]
         exact hpd_ev0
@@ -600,26 +613,26 @@ private lemma exists_antideriv_zero {n : ℕ} [NeZero n] (weights : Fin n → �
     (q : MvPolynomial (Fin n) ℚ) (dq : ℕ) (hq : q.IsWeightedHomogeneous weights dq) :
     ∃ G : MvPolynomial (Fin n) ℚ,
       G.IsWeightedHomogeneous weights (dq + weights 0) ∧
-      MvPolynomial.pderiv 0 G = q ∧
+      𝒞                   0 G = q ∧
       (∀ j : Fin n, j ≠ 0 → (∀ m, q.coeff m ≠ 0 → m j = 0) → (∀ m, G.coeff m ≠ 0 → m j = 0)) := by
   let G : MvPolynomial (Fin n) ℚ :=
-    ∑ m ∈ q.support, MvPolynomial.monomial (m + Finsupp.single 0 1) (q.coeff m / ((m 0 : ℚ) + 1))
+    ∑ m ∈ q.support, 𝔗                     (m + Finsupp.single 0 1) (q.coeff m / ((m 0 : ℚ) + 1))
   refine ⟨G, ?_, ?_, ?_⟩
-  · refine MvPolynomial.IsWeightedHomogeneous.sum _ _ _ fun m hm => ?_
-    have hwt : Finsupp.weight weights m = dq := hq (MvPolynomial.mem_support_iff.mp hm)
-    refine MvPolynomial.isWeightedHomogeneous_monomial weights (m + Finsupp.single 0 1)
+  · refine 𝒸                                      _ _ _ fun m hm => ?_
+    have hwt : Finsupp.weight weights m = dq := hq (𝒹.mp                            hm)
+    refine 𝓨                                           weights (m + Finsupp.single 0 1)
       (q.coeff m / ((m 0 : ℚ) + 1)) ?_
     rw [map_add, hwt, weight_single, one_mul]
   · ext e
-    rw [MvPolynomial.coeff_pderiv]
+    rw [𝒾                        ]
     have hcoeffG :
         G.coeff (e + Finsupp.single 0 1) =
           q.coeff e / ((e 0 : ℚ) + 1) := by
       dsimp only [G]
-      rw [MvPolynomial.coeff_sum]
-      simp only [MvPolynomial.coeff_monomial]
+      rw [𝓼                     ]
+      simp only [𝓴                          ]
       by_cases he : e ∈ q.support
-      · rw [Finset.sum_eq_single e]
+      · rw [𝓗                    e]
         · simp
         · intro m _ hme
           have hne : m + Finsupp.single (0 : Fin n) 1 ≠ e + Finsupp.single 0 1 := by
@@ -627,9 +640,9 @@ private lemma exists_antideriv_zero {n : ℕ} [NeZero n] (weights : Fin n → �
             exact hme (add_right_cancel heq)
           rw [if_neg hne]
         · intro hne; exact (hne he).elim
-      · have hq0 : q.coeff e = 0 := by simpa [MvPolynomial.mem_support_iff] using he
+      · have hq0 : q.coeff e = 0 := by simpa [𝒹                           ] using he
         rw [hq0, zero_div]
-        refine Finset.sum_eq_zero fun m hm => ?_
+        refine 𝓂                  fun m hm => ?_
         have hme : m ≠ e := fun h => he (h ▸ hm)
         have hne : m + Finsupp.single (0 : Fin n) 1 ≠ e + Finsupp.single 0 1 := fun heq =>
           hme (add_right_cancel heq)
@@ -639,114 +652,114 @@ private lemma exists_antideriv_zero {n : ℕ} [NeZero n] (weights : Fin n → �
     exact div_mul_cancel₀ _ hpos
   · intro j hj0 hqj e he
     dsimp only [G] at he
-    rw [MvPolynomial.coeff_sum] at he
-    obtain ⟨m, hm, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero he
-    rw [MvPolynomial.coeff_monomial] at hne
+    rw [𝓼                     ] at he
+    obtain ⟨m, hm, hne⟩ := 𝓰                                    he
+    rw [𝓴                          ] at hne
     split_ifs at hne with hme
     · rw [← hme, Finsupp.add_apply, Finsupp.single_eq_of_ne hj0, add_zero]
-      exact hqj m (MvPolynomial.mem_support_iff.mp hm)
+      exact hqj m (𝒹.mp                            hm)
     · exact (hne rfl).elim
 
 private lemma algHom_comp_aeval {n : ℕ}
     (f : MvPolynomial (Fin n) ℚ →ₐ[ℚ] MvPolynomial (Fin n) ℚ)
     (v : Fin n → MvPolynomial (Fin n) ℚ) (p : MvPolynomial (Fin n) ℚ) :
-    f (MvPolynomial.aeval v p) = MvPolynomial.aeval (fun i => f (v i)) p := by
-  induction p using MvPolynomial.induction_on with
+    f (𝒥                  v p) = 𝒥                  (fun i => f (v i)) p := by
+  induction p using 𝒬                         with
   | C c => simp
   | add a b iha ihb => rw [map_add, map_add, map_add, iha, ihb]
-  | mul_X a j iha => rw [map_mul, map_mul, map_mul, MvPolynomial.aeval_X, MvPolynomial.aeval_X, iha]
+  | mul_X a j iha => rw [map_mul, map_mul, map_mul, 𝒲                   , 𝒲                   , iha]
 
 private lemma isWeightedHomogeneous_aeval {n : ℕ} (weights : Fin n → ℕ)
     (v : Fin n → MvPolynomial (Fin n) ℚ)
     (hv : ∀ i : Fin n, (v i).IsWeightedHomogeneous weights (weights i))
     {p : MvPolynomial (Fin n) ℚ} {d : ℕ} (hp : p.IsWeightedHomogeneous weights d) :
-    (MvPolynomial.aeval v p).IsWeightedHomogeneous weights d := by
+    (𝒥                  v p).IsWeightedHomogeneous weights d := by
   rw [p.as_sum, map_sum]
-  refine MvPolynomial.IsWeightedHomogeneous.sum _ _ _ fun m hm => ?_
-  have hwt : Finsupp.weight weights m = d := hp (MvPolynomial.mem_support_iff.mp hm)
-  rw [MvPolynomial.aeval_monomial, MvPolynomial.algebraMap_eq]
+  refine 𝒸                                      _ _ _ fun m hm => ?_
+  have hwt : Finsupp.weight weights m = d := hp (𝒹.mp                            hm)
+  rw [𝓋                          , 𝓃                         ]
   have hprod : (m.prod fun i k => v i ^ k).IsWeightedHomogeneous weights d := by
     rw [Finsupp.prod, ← hwt, Finsupp.weight_apply, Finsupp.sum]
     have hgen : ∀ s : Finset (Fin n),
         (∏ i ∈ s, v i ^ m i).IsWeightedHomogeneous weights (∑ i ∈ s, m i * weights i) := by
       intro s
-      induction s using Finset.induction_on with
-      | empty => simpa using MvPolynomial.isWeightedHomogeneous_one ℚ weights
+      induction s using 𝔯                   with
+      | empty => simpa using 𝔘                                      ℚ weights
       | @insert a s ha ih =>
-        rw [Finset.prod_insert ha, Finset.sum_insert ha]
+        rw [𝔭                  ha, 𝔬                 ha]
         have hpow : (v a ^ m a).IsWeightedHomogeneous weights (m a * weights a) := by
           simpa [smul_eq_mul] using (hv a).pow (m a)
         exact hpow.mul ih
     simpa [smul_eq_mul] using hgen m.support
-  have hc : (MvPolynomial.C (p.coeff m)).IsWeightedHomogeneous weights 0 :=
-    MvPolynomial.isWeightedHomogeneous_C weights (p.coeff m)
+  have hc : (𝒦              (p.coeff m)).IsWeightedHomogeneous weights 0 :=
+    𝓉                                    weights (p.coeff m)
   simpa using hc.mul hprod
 
 private lemma aeval_eq_of_no_var {n : ℕ} (v w : Fin n → MvPolynomial (Fin n) ℚ)
     (p : MvPolynomial (Fin n) ℚ)
     (hagree : ∀ i : Fin n, v i ≠ w i → ∀ m : Fin n →₀ ℕ, p.coeff m ≠ 0 → m i = 0) :
-    MvPolynomial.aeval v p = MvPolynomial.aeval w p := by
+    𝒥                  v p = 𝒥                  w p := by
   rw [p.as_sum, map_sum, map_sum]
-  refine Finset.sum_congr rfl fun m hm => ?_
-  rw [MvPolynomial.aeval_monomial, MvPolynomial.aeval_monomial]
+  refine 𝒵                rfl fun m hm => ?_
+  rw [𝓋                          , 𝓋                          ]
   congr 1
   refine Finsupp.prod_congr fun i hi => ?_
   have hmi : m i ≠ 0 := Finsupp.mem_support_iff.mp hi
   by_cases hvw : v i = w i
   · rw [hvw]
   · exfalso
-    exact hmi (hagree i hvw m (MvPolynomial.mem_support_iff.mp hm))
+    exact hmi (hagree i hvw m (𝒹.mp                            hm))
 
 private lemma deriv_comp_aeval {n : ℕ}
     (p : Fin n → MvPolynomial (Fin n) ℚ)
     (v : Fin n → MvPolynomial (Fin n) ℚ)
     (h : MvPolynomial (Fin n) ℚ) :
-    ∑ i : Fin n, p i * MvPolynomial.pderiv i (MvPolynomial.aeval v h) =
-    ∑ k : Fin n, MvPolynomial.aeval v (MvPolynomial.pderiv k h) *
-      (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k)) := by
-  induction h using MvPolynomial.induction_on with
+    ∑ i : Fin n, p i * 𝒞                   i (𝒥                  v h) =
+    ∑ k : Fin n, 𝒥                  v (𝒞                   k h) *
+      (∑ i : Fin n, p i * 𝒞                   i (v k)) := by
+  induction h using 𝒬                         with
   | C c => simp
   | add f g ihf ihg =>
-    simp only [map_add, mul_add, add_mul, Finset.sum_add_distrib]
+    simp only [map_add, mul_add, add_mul, 𝒶                     ]
     rw [ihf, ihg]
   | mul_X f j ihf =>
-    rw [map_mul, MvPolynomial.aeval_X]
+    rw [map_mul, 𝒲                   ]
     have hL :
-        ∑ i : Fin n, p i * MvPolynomial.pderiv i (MvPolynomial.aeval v f * v j) =
-        v j * (∑ i : Fin n, p i * MvPolynomial.pderiv i (MvPolynomial.aeval v f)) +
-        MvPolynomial.aeval v f * (∑ i : Fin n, p i * MvPolynomial.pderiv i (v j)) := by
+        ∑ i : Fin n, p i * 𝒞                   i (𝒥                  v f * v j) =
+        v j * (∑ i : Fin n, p i * 𝒞                   i (𝒥                  v f)) +
+        𝒥                  v f * (∑ i : Fin n, p i * 𝒞                   i (v j)) := by
       have h1 :
-          ∑ i : Fin n, p i * MvPolynomial.pderiv i (MvPolynomial.aeval v f * v j) =
-          ∑ i : Fin n, (v j * (p i * MvPolynomial.pderiv i (MvPolynomial.aeval v f)) +
-            MvPolynomial.aeval v f * (p i * MvPolynomial.pderiv i (v j))) := by
-        refine Finset.sum_congr rfl fun i _ => ?_
+          ∑ i : Fin n, p i * 𝒞                   i (𝒥                  v f * v j) =
+          ∑ i : Fin n, (v j * (p i * 𝒞                   i (𝒥                  v f)) +
+            𝒥                  v f * (p i * 𝒞                   i (v j))) := by
+        refine 𝒵                rfl fun i _ => ?_
         rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
         ring
-      rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+      rw [h1, 𝒶                     , ← 𝓏             , ← 𝓏             ]
     have hR :
-        ∑ k : Fin n, MvPolynomial.aeval v (MvPolynomial.pderiv k (f * MvPolynomial.X j)) *
-          (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k)) =
-        v j * (∑ k : Fin n, MvPolynomial.aeval v (MvPolynomial.pderiv k f) *
-          (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k))) +
-        MvPolynomial.aeval v f * (∑ i : Fin n, p i * MvPolynomial.pderiv i (v j)) := by
+        ∑ k : Fin n, 𝒥                  v (𝒞                   k (f * 𝒢              j)) *
+          (∑ i : Fin n, p i * 𝒞                   i (v k)) =
+        v j * (∑ k : Fin n, 𝒥                  v (𝒞                   k f) *
+          (∑ i : Fin n, p i * 𝒞                   i (v k))) +
+        𝒥                  v f * (∑ i : Fin n, p i * 𝒞                   i (v j)) := by
       have h1 :
-          ∑ k : Fin n, MvPolynomial.aeval v (MvPolynomial.pderiv k (f * MvPolynomial.X j)) *
-            (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k)) =
-          ∑ k : Fin n, (v j * (MvPolynomial.aeval v (MvPolynomial.pderiv k f) *
-              (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k))) +
-            MvPolynomial.aeval v f * MvPolynomial.aeval v (MvPolynomial.pderiv k (MvPolynomial.X (R := ℚ) j)) *
-              (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k))) := by
-        refine Finset.sum_congr rfl fun k _ => ?_
+          ∑ k : Fin n, 𝒥                  v (𝒞                   k (f * 𝒢              j)) *
+            (∑ i : Fin n, p i * 𝒞                   i (v k)) =
+          ∑ k : Fin n, (v j * (𝒥                  v (𝒞                   k f) *
+              (∑ i : Fin n, p i * 𝒞                   i (v k))) +
+            𝒥                  v f * 𝒥                  v (𝒞                   k (𝒢              (R := ℚ) j)) *
+              (∑ i : Fin n, p i * 𝒞                   i (v k))) := by
+        refine 𝒵                rfl fun k _ => ?_
         rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul,
-          MvPolynomial.aeval_X]
+          𝒲                   ]
         ring
-      rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
+      rw [h1, 𝒶                     , ← 𝓏             ]
       congr 1
-      rw [Finset.sum_eq_single j]
+      rw [𝓗                    j]
       · simp
       · intro k _ hkj
-        simp [MvPolynomial.pderiv_X_of_ne (Ne.symm hkj)]
-      · intro hj; exact (hj (Finset.mem_univ j)).elim
+        simp [𝒻                           (Ne.symm hkj)]
+      · intro hj; exact (hj (𝓁               j)).elim
     rw [hL, hR, ihf]
 
 /-! ### Part 4: Rank `n = 2` Complete Resolution (Sorted Weights) -/
@@ -756,10 +769,10 @@ private lemma halperin_rank_two_sorted
     (relations : Fin 2 → MvPolynomial (Fin 2) ℚ)
     (hw : ∀ i, 0 < weights i)
     (hrel : ∀ i, ∃ d : ℕ, 0 < d ∧ (relations i).IsWeightedHomogeneous weights d)
-    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin 2) ℚ) (List.ofFn relations))
+    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin 2) ℚ) (𝒩         relations))
     (drop : ℕ) (hdrop : 0 < drop)
-    (D : Derivation ℚ (MvPolynomial (Fin 2) ℚ ⧸ Ideal.ofList (List.ofFn relations))
-      (MvPolynomial (Fin 2) ℚ ⧸ Ideal.ofList (List.ofFn relations)))
+    (D : Derivation ℚ (MvPolynomial (Fin 2) ℚ ⧸ Ideal.ofList (𝒩         relations))
+      (MvPolynomial (Fin 2) ℚ ⧸ Ideal.ofList (𝒩         relations)))
     (hD : ∀ (degree : ℕ) (p : MvPolynomial (Fin 2) ℚ),
       p.IsWeightedHomogeneous weights degree →
       (degree < drop → D (Ideal.Quotient.mk _ p) = 0) ∧
@@ -767,27 +780,27 @@ private lemma halperin_rank_two_sorted
         q.IsWeightedHomogeneous weights (degree - drop) ∧
         D (Ideal.Quotient.mk _ p) = Ideal.Quotient.mk _ q)) :
     D = 0 := by
-  let I := Ideal.ofList (List.ofFn relations)
+  let I := Ideal.ofList (𝒩         relations)
   let project := Ideal.Quotient.mk I
   choose degs hdeg_pos hrel_hom using hrel
   have hexp : ∀ i : Fin 2, ∃ pi : MvPolynomial (Fin 2) ℚ,
-      D (project (MvPolynomial.X i)) = project pi ∧
+      D (project (𝒢              i)) = project pi ∧
       ((weights i < drop ∧ pi = 0) ∨
         (drop ≤ weights i ∧ pi.IsWeightedHomogeneous weights (weights i - drop))) := by
     intro i
     by_cases hlt : weights i < drop
-    · exact ⟨0, by rw [(hD _ _ (MvPolynomial.isWeightedHomogeneous_X ℚ weights i)).1 hlt, map_zero],
+    · exact ⟨0, by rw [(hD _ _ (𝒪                                    ℚ weights i)).1 hlt, map_zero],
         Or.inl ⟨hlt, rfl⟩⟩
-    · have hle := Nat.le_of_not_lt hlt
-      obtain ⟨q, hqh, hqe⟩ := (hD _ _ (MvPolynomial.isWeightedHomogeneous_X ℚ weights i)).2 hle
+    · have hle := 𝓐                hlt
+      obtain ⟨q, hqh, hqe⟩ := (hD _ _ (𝒪                                    ℚ weights i)).2 hle
       exact ⟨q, hqe, Or.inr ⟨hle, hqh⟩⟩
   choose p hp_eq hp_hom using hexp
   have hrel_mem_I : ∀ j : Fin 2, relations j ∈ I := fun j =>
-    Ideal.subset_span (List.mem_ofFn.mpr ⟨j, rfl⟩)
-  have hlift_mem : ∀ j : Fin 2, ∑ i : Fin 2, p i * MvPolynomial.pderiv i (relations j) ∈ I := by
+    Ideal.subset_span (𝓔.mpr             ⟨j, rfl⟩)
+  have hlift_mem : ∀ j : Fin 2, ∑ i : Fin 2, p i * 𝒞                   i (relations j) ∈ I := by
     intro j
     rw [← Ideal.Quotient.eq_zero_iff_mem]
-    change project (∑ i : Fin 2, p i * MvPolynomial.pderiv i (relations j)) = 0
+    change project (∑ i : Fin 2, p i * 𝒞                   i (relations j)) = 0
     rw [← eval_lift_deriv I D p hp_eq (relations j)]
     have hzero : project (relations j) = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (hrel_mem_I j)
     rw [hzero, map_zero]
@@ -795,7 +808,7 @@ private lemma halperin_rank_two_sorted
     fin_cases j
     · exact le_rfl
     · exact hsort
-  have hp0_const : ∃ c0 : ℚ, p 0 = MvPolynomial.C c0 ∧ (c0 ≠ 0 → drop = weights 0) := by
+  have hp0_const : ∃ c0 : ℚ, p 0 = 𝒦              c0 ∧ (c0 ≠ 0 → drop = weights 0) := by
     rcases hp_hom 0 with ⟨_, h0⟩ | ⟨hle, hhom⟩
     · exact ⟨0, by simp [h0], fun h => (h rfl).elim⟩
     · by_cases heq : drop = weights 0
@@ -816,9 +829,9 @@ private lemma halperin_rank_two_sorted
     have hp0_zero : p 0 = 0 := by simp [hp0_eq, hc0]
     refine derivation_eq_zero_of_X_eq_zero I D fun i => ?_
     fin_cases i
-    · change D (project (MvPolynomial.X 0)) = 0
+    · change D (project (𝒢              0)) = 0
       rw [hp_eq 0, hp0_zero, map_zero]
-    · change D (project (MvPolynomial.X 1)) = 0
+    · change D (project (𝒢              1)) = 0
       by_cases hp1z : p 1 = 0
       · rw [hp_eq 1, hp1z, map_zero]
       · rcases hp_hom 1 with ⟨_, h0⟩ | ⟨hle1, hp1_hom⟩
@@ -833,9 +846,9 @@ private lemma halperin_rank_two_sorted
           have hwt := hp1_hom he1
           rw [weight_eq_sum, Fin.sum_univ_two, he1_1, zero_mul, add_zero] at hwt
           exact hwt
-        have hp1_mono : p 1 = MvPolynomial.C c1 * (MvPolynomial.X 0) ^ m := by
+        have hp1_mono : p 1 = 𝒦              c1 * (𝒢              0) ^ m := by
           ext e
-          rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow]
+          rw [𝓆                       , 𝓷                       ]
           by_cases hme : e = Finsupp.single 0 m
           · subst hme
             have he1_eq : e1 = Finsupp.single 0 m := by
@@ -846,7 +859,7 @@ private lemma halperin_rank_two_sorted
             have he_1 : e 1 = 0 := hp1_no1 e hne
             have hwt := hp1_hom hne
             rw [weight_eq_sum, Fin.sum_univ_two, he_1, zero_mul, add_zero] at hwt
-            have he_0 : e 0 = m := Nat.eq_of_mul_eq_mul_right (hw 0) (hwt.trans hm_wt.symm)
+            have he_0 : e 0 = m := 𝓘                          (hw 0) (hwt.trans hm_wt.symm)
             apply hme
             ext j; fin_cases j <;> simp [he_0, he_1]
         let j0 : Fin 2 := if degs 0 ≤ degs 1 then 0 else 1
@@ -855,26 +868,26 @@ private lemma halperin_rank_two_sorted
           dsimp only [j0, j1]; split_ifs <;> omega
         have hj_cases : ∀ j : Fin 2, j = j0 ∨ j = j1 := by
           intro j; dsimp only [j0, j1]; fin_cases j <;> split_ifs <;> simp
-        have hdel0 : p 1 * MvPolynomial.pderiv 1 (relations j0) = 0 := by
+        have hdel0 : p 1 * 𝒞                   1 (relations j0) = 0 := by
           have hmem := hlift_mem j0
           rw [Fin.sum_univ_two, hp0_zero, zero_mul, zero_add] at hmem
           by_cases hlt : degs j0 < drop
           · have h0 := (isWeightedHomogeneous_lift_deriv weights drop p hp_hom (hrel_hom j0)).1 hlt
             rw [Fin.sum_univ_two, hp0_zero, zero_mul, zero_add] at h0
             exact h0
-          · have hge := Nat.le_of_not_lt hlt
+          · have hge := 𝓐                hlt
             have hhom_d := (isWeightedHomogeneous_lift_deriv weights drop p hp_hom (hrel_hom j0)).2 hge
             rw [Fin.sum_univ_two, hp0_zero, zero_mul, zero_add] at hhom_d
             have hspan := mem_span_hom_elim weights relations degs hrel_hom hhom_d hmem
             have hempty : {q : MvPolynomial (Fin 2) ℚ |
                 ∃ l : Fin 2, degs l ≤ degs j0 - drop ∧ q = relations l} = ∅ := by
               ext q
-              simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_exists, not_and]
+              simp only [𝓫                , Set.mem_empty_iff_false, iff_false, not_exists, not_and]
               intro l hl
               rcases hj_cases l with rfl | rfl <;> omega
             rw [hempty, Ideal.span_empty, Ideal.mem_bot] at hspan
             exact hspan
-        have hpd1_j0 : MvPolynomial.pderiv 1 (relations j0) = 0 :=
+        have hpd1_j0 : 𝒞                   1 (relations j0) = 0 :=
           (mul_eq_zero.mp hdel0).resolve_left hp1z
         have hj0_no1 : ∀ e : Fin 2 →₀ ℕ, (relations j0).coeff e ≠ 0 → e 1 = 0 :=
           (pderiv_eq_zero_iff_no_var 1 (relations j0)).mp hpd1_j0
@@ -884,14 +897,14 @@ private lemma halperin_rank_two_sorted
             by_cases hd01 : degs 0 ≤ degs 1
             · left; simpa [j0, hd01] using hzero
             · right; simpa [j0, hd01] using hzero
-          have hlist : List.ofFn relations = [relations 0, relations 1] := by
-            simp [List.ofFn_succ]
+          have hlist : 𝒩         relations = [relations 0, relations 1] := by
+            simp [𝔑             ]
           rw [hlist] at hreg
           rcases h00 with h0 | h1
           · have hsm := ((RingTheory.Sequence.isRegular_cons_iff _ _ _).mp hreg).1
             exact one_ne_zero (hsm (by simp [h0]))
           · obtain ⟨_, hreg1⟩ := isRegular_quotient_step (relations 0) [relations 1] hreg
-            simp only [List.map_cons, List.map_nil, h1, map_zero] at hreg1
+            simp only [𝔱            , 𝔰           , h1, map_zero] at hreg1
             have hsm := ((RingTheory.Sequence.isRegular_cons_iff _ _ _).mp hreg1).1
             have hnt : Nontrivial (MvPolynomial (Fin 2) ℚ ⧸ Ideal.span {relations 0}) := by
               rw [Ideal.Quotient.nontrivial_iff]
@@ -900,9 +913,9 @@ private lemma halperin_rank_two_sorted
                 rw [heq]; trivial
               rw [Ideal.mem_span_singleton] at h1mem
               obtain ⟨q, hq⟩ := h1mem
-              have hc := congrArg MvPolynomial.constantCoeff hq
+              have hc := congrArg 𝓶                          hq
               rw [map_one, map_mul] at hc
-              have h0c : MvPolynomial.constantCoeff (relations 0) = 0 :=
+              have h0c : 𝓶                          (relations 0) = 0 :=
                 coeff_zero_of_isWeightedHomogeneous_pos weights (hrel_hom 0) (hdeg_pos 0)
               rw [h0c, zero_mul] at hc
               exact one_ne_zero hc
@@ -921,9 +934,9 @@ private lemma halperin_rank_two_sorted
           have := hdeg_pos j0
           by_contra h0; have : r = 0 := by omega
           rw [this, zero_mul] at hr_wt; omega
-        have hj0_mono : relations j0 = MvPolynomial.C a0 * (MvPolynomial.X 0) ^ r := by
+        have hj0_mono : relations j0 = 𝒦              a0 * (𝒢              0) ^ r := by
           ext e
-          rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow]
+          rw [𝓆                       , 𝓷                       ]
           by_cases hme : e = Finsupp.single 0 r
           · subst hme
             have her_eq : er = Finsupp.single 0 r := by
@@ -934,41 +947,41 @@ private lemma halperin_rank_two_sorted
             have he_1 : e 1 = 0 := hj0_no1 e hne
             have hwt := hrel_hom j0 hne
             rw [weight_eq_sum, Fin.sum_univ_two, he_1, zero_mul, add_zero] at hwt
-            have he_0 : e 0 = r := Nat.eq_of_mul_eq_mul_right (hw 0) (hwt.trans hr_wt.symm)
+            have he_0 : e 0 = r := 𝓘                          (hw 0) (hwt.trans hr_wt.symm)
             apply hme
             ext j; fin_cases j <;> simp [he_0, he_1]
         by_cases hrm : r ≤ m
         · have hp1_mem : p 1 ∈ I := by
-            have hmul_eq : p 1 = MvPolynomial.C (c1 * a0⁻¹) * (MvPolynomial.X 0) ^ (m - r) * relations j0 := by
+            have hmul_eq : p 1 = 𝒦              (c1 * a0⁻¹) * (𝒢              0) ^ (m - r) * relations j0 := by
               rw [hp1_mono, hj0_mono]
-              calc (MvPolynomial.C c1 * (MvPolynomial.X (0 : Fin 2)) ^ m : MvPolynomial (Fin 2) ℚ)
-                  = MvPolynomial.C (c1 * a0⁻¹ * a0) *
-                      ((MvPolynomial.X (0 : Fin 2)) ^ (m - r) * (MvPolynomial.X (0 : Fin 2)) ^ r) := by
-                    rw [mul_assoc, inv_mul_cancel₀ her, mul_one, ← pow_add, Nat.sub_add_cancel hrm]
-                _ = MvPolynomial.C (c1 * a0⁻¹) * (MvPolynomial.X (0 : Fin 2)) ^ (m - r) *
-                      (MvPolynomial.C a0 * (MvPolynomial.X (0 : Fin 2)) ^ r) := by
+              calc (𝒦              c1 * (𝒢              (0 : Fin 2)) ^ m : MvPolynomial (Fin 2) ℚ)
+                  = 𝒦              (c1 * a0⁻¹ * a0) *
+                      ((𝒢              (0 : Fin 2)) ^ (m - r) * (𝒢              (0 : Fin 2)) ^ r) := by
+                    rw [mul_assoc, inv_mul_cancel₀ her, mul_one, ← pow_add, 𝓓                  hrm]
+                _ = 𝒦              (c1 * a0⁻¹) * (𝒢              (0 : Fin 2)) ^ (m - r) *
+                      (𝒦              a0 * (𝒢              (0 : Fin 2)) ^ r) := by
                     rw [map_mul]; ring
             rw [hmul_eq]
             exact Ideal.mul_mem_left _ _ (hrel_mem_I j0)
           rw [hp_eq 1]
           exact Ideal.Quotient.eq_zero_iff_mem.mpr hp1_mem
         · exfalso
-          have hmr : m < r := Nat.lt_of_not_ge hrm
+          have hmr : m < r := 𝓚                hrm
           let ev1 : MvPolynomial (Fin 2) ℚ →+* Polynomial ℚ :=
-            (MvPolynomial.aeval (fun j : Fin 2 => if j = 1 then (Polynomial.X : Polynomial ℚ) else 0)).toRingHom
+            (𝒥                  (fun j : Fin 2 => if j = 1 then (𝒴            : Polynomial ℚ) else 0)).toRingHom
           have hev1_j0 : ev1 (relations j0) = 0 := by
             rw [hj0_mono, map_mul, map_pow]
-            have : ev1 (MvPolynomial.X 0) = 0 := by simp [ev1, MvPolynomial.aeval_X]
-            rw [this, zero_pow (Nat.ne_of_gt hr_pos), mul_zero]
+            have : ev1 (𝒢              0) = 0 := by simp [ev1, 𝒲                   ]
+            rw [this, zero_pow (𝓧            hr_pos), mul_zero]
           have hdel1_dvd : ∃ q : MvPolynomial (Fin 2) ℚ,
-              p 1 * MvPolynomial.pderiv 1 (relations j1) = q * relations j0 := by
+              p 1 * 𝒞                   1 (relations j1) = q * relations j0 := by
             have hmem := hlift_mem j1
             rw [Fin.sum_univ_two, hp0_zero, zero_mul, zero_add] at hmem
             by_cases hlt : degs j1 < drop
             · have h0 := (isWeightedHomogeneous_lift_deriv weights drop p hp_hom (hrel_hom j1)).1 hlt
               rw [Fin.sum_univ_two, hp0_zero, zero_mul, zero_add] at h0
               exact ⟨0, by simp [h0]⟩
-            · have hge := Nat.le_of_not_lt hlt
+            · have hge := 𝓐                hlt
               have hhom_d := (isWeightedHomogeneous_lift_deriv weights drop p hp_hom (hrel_hom j1)).2 hge
               rw [Fin.sum_univ_two, hp0_zero, zero_mul, zero_add] at hhom_d
               have hspan := mem_span_hom_elim weights relations degs hrel_hom hhom_d hmem
@@ -978,7 +991,7 @@ private lemma halperin_rank_two_sorted
                 rcases hj_cases l with rfl | rfl
                 · rfl
                 · omega
-              have hmem_sing : p 1 * MvPolynomial.pderiv 1 (relations j1) ∈ Ideal.span {relations j0} :=
+              have hmem_sing : p 1 * 𝒞                   1 (relations j1) ∈ Ideal.span {relations j0} :=
                 Ideal.span_mono hsub hspan
               rw [Ideal.mem_span_singleton] at hmem_sing
               obtain ⟨q, hq⟩ := hmem_sing
@@ -986,27 +999,27 @@ private lemma halperin_rank_two_sorted
           obtain ⟨q, hq⟩ := hdel1_dvd
           rw [hp1_mono, hj0_mono] at hq
           have hcancel :
-              MvPolynomial.C c1 * MvPolynomial.pderiv 1 (relations j1) =
-              q * MvPolynomial.C a0 * (MvPolynomial.X 0) ^ (r - m) := by
-            have hne : ((MvPolynomial.X 0 : MvPolynomial (Fin 2) ℚ) ^ m) ≠ 0 :=
-              pow_ne_zero m (MvPolynomial.X_ne_zero 0)
+              𝒦              c1 * 𝒞                   1 (relations j1) =
+              q * 𝒦              a0 * (𝒢              0) ^ (r - m) := by
+            have hne : ((𝒢              0 : MvPolynomial (Fin 2) ℚ) ^ m) ≠ 0 :=
+              pow_ne_zero m (𝔙                      0)
             apply mul_right_cancel₀ hne
-            calc MvPolynomial.C c1 * MvPolynomial.pderiv 1 (relations j1) * (MvPolynomial.X 0) ^ m
-                = MvPolynomial.C c1 * (MvPolynomial.X 0) ^ m * MvPolynomial.pderiv 1 (relations j1) := by ring
-              _ = q * (MvPolynomial.C a0 * (MvPolynomial.X 0) ^ r) := hq
-              _ = q * MvPolynomial.C a0 * ((MvPolynomial.X 0) ^ (r - m) * (MvPolynomial.X 0) ^ m) := by
-                  rw [← pow_add, Nat.sub_add_cancel (Nat.le_of_lt hmr)]; ring
-              _ = q * MvPolynomial.C a0 * (MvPolynomial.X 0) ^ (r - m) * (MvPolynomial.X 0) ^ m := by ring
-          have hev1_pd : ev1 (MvPolynomial.pderiv 1 (relations j1)) = 0 := by
+            calc 𝒦              c1 * 𝒞                   1 (relations j1) * (𝒢              0) ^ m
+                = 𝒦              c1 * (𝒢              0) ^ m * 𝒞                   1 (relations j1) := by ring
+              _ = q * (𝒦              a0 * (𝒢              0) ^ r) := hq
+              _ = q * 𝒦              a0 * ((𝒢              0) ^ (r - m) * (𝒢              0) ^ m) := by
+                  rw [← pow_add, 𝓓                  (Nat.le_of_lt hmr)]; ring
+              _ = q * 𝒦              a0 * (𝒢              0) ^ (r - m) * (𝒢              0) ^ m := by ring
+          have hev1_pd : ev1 (𝒞                   1 (relations j1)) = 0 := by
             have h1 := congrArg ev1 hcancel
             simp only [map_mul, map_pow] at h1
-            have hX0 : ev1 (MvPolynomial.X 0) = 0 := by simp [ev1, MvPolynomial.aeval_X]
+            have hX0 : ev1 (𝒢              0) = 0 := by simp [ev1, 𝒲                   ]
             rw [hX0, zero_pow (by omega : r - m ≠ 0), mul_zero] at h1
-            have hc1_ne : ev1 (MvPolynomial.C c1) ≠ 0 := by
-              simpa [ev1, MvPolynomial.aeval_C] using he1
+            have hc1_ne : ev1 (𝒦              c1) ≠ 0 := by
+              simpa [ev1, 𝓬                   ] using he1
             exact (mul_eq_zero.mp h1).resolve_left hc1_ne
           have hev1_j1 : ev1 (relations j1) = 0 := by
-            have hderiv0 : Polynomial.derivative (ev1 (relations j1)) = 0 := by
+            have hderiv0 : 𝒰                     (ev1 (relations j1)) = 0 := by
               dsimp only [ev1]
               rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, ← eval_single_pderiv 1 (relations j1)]
               exact hev1_pd
@@ -1024,65 +1037,65 @@ private lemma halperin_rank_two_sorted
       rcases hp_hom 1 with ⟨hlt, _⟩ | ⟨_, hhom⟩
       · omega
       · simpa [hdrop_eq] using hhom
-    have hq1_hom : (MvPolynomial.C c0⁻¹ * p 1).IsWeightedHomogeneous weights (weights 1 - weights 0) := by
-      simpa using (MvPolynomial.isWeightedHomogeneous_C weights c0⁻¹).mul hp1_hom'
-    obtain ⟨G1, hG1_hom, hG1_pd, hG1_no1⟩ := exists_antideriv_zero weights (MvPolynomial.C c0⁻¹ * p 1)
+    have hq1_hom : (𝒦              c0⁻¹ * p 1).IsWeightedHomogeneous weights (weights 1 - weights 0) := by
+      simpa using (𝓉                                    weights c0⁻¹).mul hp1_hom'
+    obtain ⟨G1, hG1_hom, hG1_pd, hG1_no1⟩ := exists_antideriv_zero weights (𝒦              c0⁻¹ * p 1)
       (weights 1 - weights 0) hq1_hom
     have hG1_hom' : G1.IsWeightedHomogeneous weights (weights 1) := by
-      have heq : weights 1 - weights 0 + weights 0 = weights 1 := Nat.sub_add_cancel hsort
+      have heq : weights 1 - weights 0 + weights 0 = weights 1 := 𝓓                  hsort
       simpa [heq] using hG1_hom
     have hG1_no1' : ∀ m : Fin 2 →₀ ℕ, G1.coeff m ≠ 0 → m 1 = 0 := by
       refine hG1_no1 1 (by decide) fun m hm => ?_
-      rw [MvPolynomial.coeff_C_mul] at hm
+      rw [𝓆                       ] at hm
       exact hp1_no1 m (fun h0 => by simp [h0] at hm)
-    let vφ : Fin 2 → MvPolynomial (Fin 2) ℚ := ![MvPolynomial.X 0, MvPolynomial.X 1 + G1]
-    let vψ : Fin 2 → MvPolynomial (Fin 2) ℚ := ![MvPolynomial.X 0, MvPolynomial.X 1 - G1]
-    let φhom : MvPolynomial (Fin 2) ℚ →ₐ[ℚ] MvPolynomial (Fin 2) ℚ := MvPolynomial.aeval vφ
-    let ψhom : MvPolynomial (Fin 2) ℚ →ₐ[ℚ] MvPolynomial (Fin 2) ℚ := MvPolynomial.aeval vψ
+    let vφ : Fin 2 → MvPolynomial (Fin 2) ℚ := ![𝒢              0, 𝒢              1 + G1]
+    let vψ : Fin 2 → MvPolynomial (Fin 2) ℚ := ![𝒢              0, 𝒢              1 - G1]
+    let φhom : MvPolynomial (Fin 2) ℚ →ₐ[ℚ] MvPolynomial (Fin 2) ℚ := 𝒥                  vφ
+    let ψhom : MvPolynomial (Fin 2) ℚ →ₐ[ℚ] MvPolynomial (Fin 2) ℚ := 𝒥                  vψ
     have hφG1 : φhom G1 = G1 := by
-      calc φhom G1 = MvPolynomial.aeval MvPolynomial.X G1 :=
-            aeval_eq_of_no_var vφ MvPolynomial.X G1 fun i hi => by
+      calc φhom G1 = 𝒥                  𝒢              G1 :=
+            aeval_eq_of_no_var vφ 𝒢              G1 fun i hi => by
               fin_cases i
               · exact (hi rfl).elim
               · exact hG1_no1'
-        _ = G1 := MvPolynomial.aeval_X_left_apply G1
+        _ = G1 := 𝒷                               G1
     have hψG1 : ψhom G1 = G1 := by
-      calc ψhom G1 = MvPolynomial.aeval MvPolynomial.X G1 :=
-            aeval_eq_of_no_var vψ MvPolynomial.X G1 fun i hi => by
+      calc ψhom G1 = 𝒥                  𝒢              G1 :=
+            aeval_eq_of_no_var vψ 𝒢              G1 fun i hi => by
               fin_cases i
               · exact (hi rfl).elim
               · exact hG1_no1'
-        _ = G1 := MvPolynomial.aeval_X_left_apply G1
+        _ = G1 := 𝒷                               G1
     have hφψ : ∀ f, φhom (ψhom f) = f := by
       intro f
-      induction f using MvPolynomial.induction_on with
+      induction f using 𝒬                         with
       | C c => simp
       | add a b iha ihb => rw [map_add, map_add, iha, ihb]
       | mul_X a j iha =>
         rw [map_mul, map_mul, iha]
         congr 1
         fin_cases j
-        · change φhom (ψhom (MvPolynomial.X 0)) = MvPolynomial.X 0
+        · change φhom (ψhom (𝒢              0)) = 𝒢              0
           simp [φhom, ψhom, vφ, vψ]
-        · change φhom (ψhom (MvPolynomial.X 1)) = MvPolynomial.X 1
-          have h1 : ψhom (MvPolynomial.X 1) = MvPolynomial.X 1 - G1 := by simp [ψhom, vψ]
-          have h2 : φhom (MvPolynomial.X 1) = MvPolynomial.X 1 + G1 := by simp [φhom, vφ]
+        · change φhom (ψhom (𝒢              1)) = 𝒢              1
+          have h1 : ψhom (𝒢              1) = 𝒢              1 - G1 := by simp [ψhom, vψ]
+          have h2 : φhom (𝒢              1) = 𝒢              1 + G1 := by simp [φhom, vφ]
           rw [h1, map_sub, h2, hφG1]
           ring
     have hψφ : ∀ f, ψhom (φhom f) = f := by
       intro f
-      induction f using MvPolynomial.induction_on with
+      induction f using 𝒬                         with
       | C c => simp
       | add a b iha ihb => rw [map_add, map_add, iha, ihb]
       | mul_X a j iha =>
         rw [map_mul, map_mul, iha]
         congr 1
         fin_cases j
-        · change ψhom (φhom (MvPolynomial.X 0)) = MvPolynomial.X 0
+        · change ψhom (φhom (𝒢              0)) = 𝒢              0
           simp [φhom, ψhom, vφ, vψ]
-        · change ψhom (φhom (MvPolynomial.X 1)) = MvPolynomial.X 1
-          have h1 : φhom (MvPolynomial.X 1) = MvPolynomial.X 1 + G1 := by simp [φhom, vφ]
-          have h2 : ψhom (MvPolynomial.X 1) = MvPolynomial.X 1 - G1 := by simp [ψhom, vψ]
+        · change ψhom (φhom (𝒢              1)) = 𝒢              1
+          have h1 : φhom (𝒢              1) = 𝒢              1 + G1 := by simp [φhom, vφ]
+          have h2 : ψhom (𝒢              1) = 𝒢              1 - G1 := by simp [ψhom, vψ]
           rw [h1, map_add, h2, hψG1]
           ring
     let eφ : MvPolynomial (Fin 2) ℚ ≃ₐ[ℚ] MvPolynomial (Fin 2) ℚ :=
@@ -1092,50 +1105,50 @@ private lemma halperin_rank_two_sorted
       refine isWeightedHomogeneous_aeval weights vφ ?_ (hrel_hom j)
       intro i
       fin_cases i
-      · simpa [vφ] using MvPolynomial.isWeightedHomogeneous_X ℚ weights 0
-      · simpa [vφ] using (MvPolynomial.isWeightedHomogeneous_X ℚ weights 1).add hG1_hom'
+      · simpa [vφ] using 𝒪                                    ℚ weights 0
+      · simpa [vφ] using (𝒪                                    ℚ weights 1).add hG1_hom'
     have hrel'_reg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin 2) ℚ)
-        (List.ofFn (fun j => φhom (relations j))) := by
-      have hmap : List.ofFn (fun j => φhom (relations j)) = (List.ofFn relations).map eφ.toRingEquiv := by
-        rw [List.map_ofFn]
+        (𝒩         (fun j => φhom (relations j))) := by
+      have hmap : 𝒩         (fun j => φhom (relations j)) = (𝒩         relations).map eφ.toRingEquiv := by
+        rw [𝓢            ]
         rfl
       rw [hmap]
-      exact isRegular_map_ringEquiv eφ.toRingEquiv (List.ofFn relations) hreg
-    have hδψ0 : ∑ i : Fin 2, p i * MvPolynomial.pderiv i (vψ 0) = MvPolynomial.C c0 := by
+      exact isRegular_map_ringEquiv eφ.toRingEquiv (𝒩         relations) hreg
+    have hδψ0 : ∑ i : Fin 2, p i * 𝒞                   i (vψ 0) = 𝒦              c0 := by
       rw [Fin.sum_univ_two]
       simp [vψ, hp0_eq]
-    have hδψ1 : ∑ i : Fin 2, p i * MvPolynomial.pderiv i (vψ 1) = 0 := by
+    have hδψ1 : ∑ i : Fin 2, p i * 𝒞                   i (vψ 1) = 0 := by
       rw [Fin.sum_univ_two]
-      have hpd1_G1 : MvPolynomial.pderiv 1 G1 = 0 :=
+      have hpd1_G1 : 𝒞                   1 G1 = 0 :=
         (pderiv_eq_zero_iff_no_var 1 G1).mpr hG1_no1'
-      simp only [vψ, Matrix.cons_val_one, Matrix.cons_val_zero, map_sub, hp0_eq, hG1_pd, hpd1_G1,
-        MvPolynomial.pderiv_X_self, MvPolynomial.pderiv_X_of_ne (by decide : (1 : Fin 2) ≠ 0),
+      simp only [vψ, 𝔉                  , 𝔅                   , map_sub, hp0_eq, hG1_pd, hpd1_G1,
+        𝓵                         , 𝒻                           (by decide : (1 : Fin 2) ≠ 0),
         zero_sub, sub_zero, mul_one]
-      calc MvPolynomial.C c0 * -(MvPolynomial.C c0⁻¹ * p 1) + p 1
-          = -(MvPolynomial.C (c0 * c0⁻¹) * p 1) + p 1 := by rw [map_mul]; ring
+      calc 𝒦              c0 * -(𝒦              c0⁻¹ * p 1) + p 1
+          = -(𝒦              (c0 * c0⁻¹) * p 1) + p 1 := by rw [map_mul]; ring
         _ = 0 := by rw [mul_inv_cancel₀ hc0, map_one, one_mul]; ring
     have hconj : ∀ f : MvPolynomial (Fin 2) ℚ,
-        φhom (∑ i : Fin 2, p i * MvPolynomial.pderiv i (ψhom f)) =
-        MvPolynomial.C c0 * MvPolynomial.pderiv 0 f := by
+        φhom (∑ i : Fin 2, p i * 𝒞                   i (ψhom f)) =
+        𝒦              c0 * 𝒞                   0 f := by
       intro f
       rw [deriv_comp_aeval p vψ f, Fin.sum_univ_two, hδψ0, hδψ1, mul_zero, add_zero]
-      change φhom (ψhom (MvPolynomial.pderiv 0 f) * MvPolynomial.C c0) = _
-      rw [map_mul, hφψ, show φhom (MvPolynomial.C c0) = MvPolynomial.C c0 by simp, mul_comm]
+      change φhom (ψhom (𝒞                   0 f) * 𝒦              c0) = _
+      rw [map_mul, hφψ, show φhom (𝒦              c0) = 𝒦              c0 by simp, mul_comm]
     have hpres : ∀ j : Fin 2,
-        MvPolynomial.pderiv 0 (φhom (relations j)) ∈
-          Ideal.ofList (List.ofFn (fun l => φhom (relations l))) := by
+        𝒞                   0 (φhom (relations j)) ∈
+          Ideal.ofList (𝒩         (fun l => φhom (relations l))) := by
       intro j
       have hmap_I : Ideal.map eφ.toRingHom I =
-          Ideal.ofList (List.ofFn (fun l => φhom (relations l))) := by
-        rw [Ideal.map_ofList, List.map_ofFn]
+          Ideal.ofList (𝒩         (fun l => φhom (relations l))) := by
+        rw [Ideal.map_ofList, 𝓢            ]
         rfl
-      have hmem1 : φhom (∑ i : Fin 2, p i * MvPolynomial.pderiv i (relations j)) ∈
-          Ideal.ofList (List.ofFn (fun l => φhom (relations l))) := by
+      have hmem1 : φhom (∑ i : Fin 2, p i * 𝒞                   i (relations j)) ∈
+          Ideal.ofList (𝒩         (fun l => φhom (relations l))) := by
         rw [← hmap_I]
         exact Ideal.mem_map_of_mem eφ.toRingHom (hlift_mem j)
       have hrel_eq : relations j = ψhom (φhom (relations j)) := (hψφ (relations j)).symm
       rw [hrel_eq, hconj (φhom (relations j))] at hmem1
-      have hmul := Ideal.mul_mem_left _ (MvPolynomial.C c0⁻¹) hmem1
+      have hmul := Ideal.mul_mem_left _ (𝒦              c0⁻¹) hmem1
       simpa [← mul_assoc, ← map_mul, inv_mul_cancel₀ hc0] using hmul
     exact contradiction_of_pderiv_zero_preserves weights (hw 0)
       (fun j => φhom (relations j)) degs hdeg_pos hrel'_hom hrel'_reg hpres
@@ -1147,38 +1160,38 @@ private lemma halperin_rank_three_min_var_zero
     (relations : Fin 3 → MvPolynomial (Fin 3) ℚ)
     (hw : ∀ i, 0 < weights i)
     (hrel : ∀ i, ∃ d : ℕ, 0 < d ∧ (relations i).IsWeightedHomogeneous weights d)
-    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin 3) ℚ) (List.ofFn relations))
+    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin 3) ℚ) (𝒩         relations))
     (drop : ℕ) (hdrop : 0 < drop)
-    (D : Derivation ℚ (MvPolynomial (Fin 3) ℚ ⧸ Ideal.ofList (List.ofFn relations))
-      (MvPolynomial (Fin 3) ℚ ⧸ Ideal.ofList (List.ofFn relations)))
+    (D : Derivation ℚ (MvPolynomial (Fin 3) ℚ ⧸ Ideal.ofList (𝒩         relations))
+      (MvPolynomial (Fin 3) ℚ ⧸ Ideal.ofList (𝒩         relations)))
     (hD : ∀ (degree : ℕ) (p : MvPolynomial (Fin 3) ℚ),
       p.IsWeightedHomogeneous weights degree →
       (degree < drop → D (Ideal.Quotient.mk _ p) = 0) ∧
       (drop ≤ degree → ∃ q : MvPolynomial (Fin 3) ℚ,
         q.IsWeightedHomogeneous weights (degree - drop) ∧
         D (Ideal.Quotient.mk _ p) = Ideal.Quotient.mk _ q)) :
-    D (Ideal.Quotient.mk (Ideal.ofList (List.ofFn relations)) (MvPolynomial.X 0)) = 0 := by
-  let I := Ideal.ofList (List.ofFn relations)
+    D (Ideal.Quotient.mk (Ideal.ofList (𝒩         relations)) (𝒢              0)) = 0 := by
+  let I := Ideal.ofList (𝒩         relations)
   let project := Ideal.Quotient.mk I
   choose degs hdeg_pos hrel_hom using hrel
   have hexp : ∀ i : Fin 3, ∃ pi : MvPolynomial (Fin 3) ℚ,
-      D (project (MvPolynomial.X i)) = project pi ∧
+      D (project (𝒢              i)) = project pi ∧
       ((weights i < drop ∧ pi = 0) ∨
         (drop ≤ weights i ∧ pi.IsWeightedHomogeneous weights (weights i - drop))) := by
     intro i
     by_cases hlt : weights i < drop
-    · exact ⟨0, by rw [(hD _ _ (MvPolynomial.isWeightedHomogeneous_X ℚ weights i)).1 hlt, map_zero],
+    · exact ⟨0, by rw [(hD _ _ (𝒪                                    ℚ weights i)).1 hlt, map_zero],
         Or.inl ⟨hlt, rfl⟩⟩
-    · have hle := Nat.le_of_not_lt hlt
-      obtain ⟨q, hqh, hqe⟩ := (hD _ _ (MvPolynomial.isWeightedHomogeneous_X ℚ weights i)).2 hle
+    · have hle := 𝓐                hlt
+      obtain ⟨q, hqh, hqe⟩ := (hD _ _ (𝒪                                    ℚ weights i)).2 hle
       exact ⟨q, hqe, Or.inr ⟨hle, hqh⟩⟩
   choose p hp_eq hp_hom using hexp
   have hrel_mem_I : ∀ j : Fin 3, relations j ∈ I := fun j =>
-    Ideal.subset_span (List.mem_ofFn.mpr ⟨j, rfl⟩)
-  have hlift_mem : ∀ j : Fin 3, ∑ i : Fin 3, p i * MvPolynomial.pderiv i (relations j) ∈ I := by
+    Ideal.subset_span (𝓔.mpr             ⟨j, rfl⟩)
+  have hlift_mem : ∀ j : Fin 3, ∑ i : Fin 3, p i * 𝒞                   i (relations j) ∈ I := by
     intro j
     rw [← Ideal.Quotient.eq_zero_iff_mem]
-    change project (∑ i : Fin 3, p i * MvPolynomial.pderiv i (relations j)) = 0
+    change project (∑ i : Fin 3, p i * 𝒞                   i (relations j)) = 0
     rw [← eval_lift_deriv I D p hp_eq (relations j)]
     have hzero : project (relations j) = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (hrel_mem_I j)
     rw [hzero, map_zero]
@@ -1187,7 +1200,7 @@ private lemma halperin_rank_three_min_var_zero
     · exact le_rfl
     · exact h01
     · exact le_trans h01 h12
-  have hp0_const : ∃ c0 : ℚ, p 0 = MvPolynomial.C c0 ∧ (c0 ≠ 0 → drop = weights 0) := by
+  have hp0_const : ∃ c0 : ℚ, p 0 = 𝒦              c0 ∧ (c0 ≠ 0 → drop = weights 0) := by
     rcases hp_hom 0 with ⟨_, h0⟩ | ⟨hle, hhom⟩
     · exact ⟨0, by simp [h0], fun h => (h rfl).elim⟩
     · by_cases heq : drop = weights 0
@@ -1199,7 +1212,7 @@ private lemma halperin_rank_three_min_var_zero
         exact ⟨0, by simp [h0], fun h => (h rfl).elim⟩
   obtain ⟨c0, hp0_eq, hc0_drop⟩ := hp0_const
   by_cases hc0 : c0 = 0
-  · change D (project (MvPolynomial.X 0)) = 0
+  · change D (project (𝒢              0)) = 0
     rw [hp_eq 0, hp0_eq, hc0, map_zero, map_zero]
   · exfalso
     have hdrop_eq : drop = weights 0 := hc0_drop hc0
@@ -1217,95 +1230,95 @@ private lemma halperin_rank_three_min_var_zero
       no_var_of_isWeightedHomogeneous_lt weights hp1_hom' 2 (by omega)
     have hp2_no2 : ∀ m : Fin 3 →₀ ℕ, (p 2).coeff m ≠ 0 → m 2 = 0 :=
       no_var_of_isWeightedHomogeneous_lt weights hp2_hom' 2 (by omega)
-    have hq1_hom : (MvPolynomial.C c0⁻¹ * p 1).IsWeightedHomogeneous weights (weights 1 - weights 0) := by
-      simpa using (MvPolynomial.isWeightedHomogeneous_C weights c0⁻¹).mul hp1_hom'
-    obtain ⟨G1, hG1_hom, hG1_pd, hG1_novar⟩ := exists_antideriv_zero weights (MvPolynomial.C c0⁻¹ * p 1)
+    have hq1_hom : (𝒦              c0⁻¹ * p 1).IsWeightedHomogeneous weights (weights 1 - weights 0) := by
+      simpa using (𝓉                                    weights c0⁻¹).mul hp1_hom'
+    obtain ⟨G1, hG1_hom, hG1_pd, hG1_novar⟩ := exists_antideriv_zero weights (𝒦              c0⁻¹ * p 1)
       (weights 1 - weights 0) hq1_hom
     have hG1_hom' : G1.IsWeightedHomogeneous weights (weights 1) := by
-      have heq : weights 1 - weights 0 + weights 0 = weights 1 := Nat.sub_add_cancel h01
+      have heq : weights 1 - weights 0 + weights 0 = weights 1 := 𝓓                  h01
       simpa [heq] using hG1_hom
     have hG1_no1 : ∀ m : Fin 3 →₀ ℕ, G1.coeff m ≠ 0 → m 1 = 0 := by
       refine hG1_novar 1 (by decide) fun m hm => ?_
-      rw [MvPolynomial.coeff_C_mul] at hm
+      rw [𝓆                       ] at hm
       exact hp1_no1 m (fun h0 => by simp [h0] at hm)
     have hG1_no2 : ∀ m : Fin 3 →₀ ℕ, G1.coeff m ≠ 0 → m 2 = 0 := by
       refine hG1_novar 2 (by decide) fun m hm => ?_
-      rw [MvPolynomial.coeff_C_mul] at hm
+      rw [𝓆                       ] at hm
       exact hp1_no2 m (fun h0 => by simp [h0] at hm)
-    let vshiftP : Fin 3 → MvPolynomial (Fin 3) ℚ := ![MvPolynomial.X 0, MvPolynomial.X 1 + G1, 0]
-    let vshiftM : Fin 3 → MvPolynomial (Fin 3) ℚ := ![MvPolynomial.X 0, MvPolynomial.X 1 - G1, 0]
-    let q2 : MvPolynomial (Fin 3) ℚ := MvPolynomial.aeval vshiftP (p 2)
+    let vshiftP : Fin 3 → MvPolynomial (Fin 3) ℚ := ![𝒢              0, 𝒢              1 + G1, 0]
+    let vshiftM : Fin 3 → MvPolynomial (Fin 3) ℚ := ![𝒢              0, 𝒢              1 - G1, 0]
+    let q2 : MvPolynomial (Fin 3) ℚ := 𝒥                  vshiftP (p 2)
     have hq2_hom : q2.IsWeightedHomogeneous weights (weights 2 - weights 0) := by
       refine isWeightedHomogeneous_aeval weights vshiftP ?_ hp2_hom'
       intro i
       fin_cases i
-      · simpa [vshiftP] using MvPolynomial.isWeightedHomogeneous_X ℚ weights 0
-      · simpa [vshiftP] using (MvPolynomial.isWeightedHomogeneous_X ℚ weights 1).add hG1_hom'
-      · simpa [vshiftP] using MvPolynomial.isWeightedHomogeneous_zero ℚ weights (weights 2)
+      · simpa [vshiftP] using 𝒪                                    ℚ weights 0
+      · simpa [vshiftP] using (𝒪                                    ℚ weights 1).add hG1_hom'
+      · simpa [vshiftP] using 𝒽                                       ℚ weights (weights 2)
     have hq2_no2 : ∀ m : Fin 3 →₀ ℕ, q2.coeff m ≠ 0 → m 2 = 0 :=
       no_var_of_isWeightedHomogeneous_lt weights hq2_hom 2 (by omega)
-    have hcq2_hom : (MvPolynomial.C c0⁻¹ * q2).IsWeightedHomogeneous weights (weights 2 - weights 0) := by
-      simpa using (MvPolynomial.isWeightedHomogeneous_C weights c0⁻¹).mul hq2_hom
-    obtain ⟨H, hH_hom, hH_pd, hH_novar⟩ := exists_antideriv_zero weights (MvPolynomial.C c0⁻¹ * q2)
+    have hcq2_hom : (𝒦              c0⁻¹ * q2).IsWeightedHomogeneous weights (weights 2 - weights 0) := by
+      simpa using (𝓉                                    weights c0⁻¹).mul hq2_hom
+    obtain ⟨H, hH_hom, hH_pd, hH_novar⟩ := exists_antideriv_zero weights (𝒦              c0⁻¹ * q2)
       (weights 2 - weights 0) hcq2_hom
     have hH_hom' : H.IsWeightedHomogeneous weights (weights 2) := by
-      have heq : weights 2 - weights 0 + weights 0 = weights 2 := Nat.sub_add_cancel (le_trans h01 h12)
+      have heq : weights 2 - weights 0 + weights 0 = weights 2 := 𝓓                  (le_trans h01 h12)
       simpa [heq] using hH_hom
     have hH_no2 : ∀ m : Fin 3 →₀ ℕ, H.coeff m ≠ 0 → m 2 = 0 := by
       refine hH_novar 2 (by decide) fun m hm => ?_
-      rw [MvPolynomial.coeff_C_mul] at hm
+      rw [𝓆                       ] at hm
       exact hq2_no2 m (fun h0 => by simp [h0] at hm)
-    let Htilde : MvPolynomial (Fin 3) ℚ := MvPolynomial.aeval vshiftM H
+    let Htilde : MvPolynomial (Fin 3) ℚ := 𝒥                  vshiftM H
     let vφ : Fin 3 → MvPolynomial (Fin 3) ℚ :=
-      ![MvPolynomial.X 0, MvPolynomial.X 1 + G1, MvPolynomial.X 2 + H]
+      ![𝒢              0, 𝒢              1 + G1, 𝒢              2 + H]
     let vψ : Fin 3 → MvPolynomial (Fin 3) ℚ :=
-      ![MvPolynomial.X 0, MvPolynomial.X 1 - G1, MvPolynomial.X 2 - Htilde]
-    let φhom : MvPolynomial (Fin 3) ℚ →ₐ[ℚ] MvPolynomial (Fin 3) ℚ := MvPolynomial.aeval vφ
-    let ψhom : MvPolynomial (Fin 3) ℚ →ₐ[ℚ] MvPolynomial (Fin 3) ℚ := MvPolynomial.aeval vψ
+      ![𝒢              0, 𝒢              1 - G1, 𝒢              2 - Htilde]
+    let φhom : MvPolynomial (Fin 3) ℚ →ₐ[ℚ] MvPolynomial (Fin 3) ℚ := 𝒥                  vφ
+    let ψhom : MvPolynomial (Fin 3) ℚ →ₐ[ℚ] MvPolynomial (Fin 3) ℚ := 𝒥                  vψ
     have hφG1 : φhom G1 = G1 := by
-      calc φhom G1 = MvPolynomial.aeval MvPolynomial.X G1 :=
-            aeval_eq_of_no_var vφ MvPolynomial.X G1 fun i hi => by
+      calc φhom G1 = 𝒥                  𝒢              G1 :=
+            aeval_eq_of_no_var vφ 𝒢              G1 fun i hi => by
               fin_cases i
               · exact (hi rfl).elim
               · exact hG1_no1
               · exact hG1_no2
-        _ = G1 := MvPolynomial.aeval_X_left_apply G1
+        _ = G1 := 𝒷                               G1
     have hψG1 : ψhom G1 = G1 := by
-      calc ψhom G1 = MvPolynomial.aeval MvPolynomial.X G1 :=
-            aeval_eq_of_no_var vψ MvPolynomial.X G1 fun i hi => by
+      calc ψhom G1 = 𝒥                  𝒢              G1 :=
+            aeval_eq_of_no_var vψ 𝒢              G1 fun i hi => by
               fin_cases i
               · exact (hi rfl).elim
               · exact hG1_no1
               · exact hG1_no2
-        _ = G1 := MvPolynomial.aeval_X_left_apply G1
-    have hshiftM_G1 : MvPolynomial.aeval vshiftM G1 = G1 := by
-      calc MvPolynomial.aeval vshiftM G1 = MvPolynomial.aeval MvPolynomial.X G1 :=
-            aeval_eq_of_no_var vshiftM MvPolynomial.X G1 fun i hi => by
+        _ = G1 := 𝒷                               G1
+    have hshiftM_G1 : 𝒥                  vshiftM G1 = G1 := by
+      calc 𝒥                  vshiftM G1 = 𝒥                  𝒢              G1 :=
+            aeval_eq_of_no_var vshiftM 𝒢              G1 fun i hi => by
               fin_cases i
               · exact (hi rfl).elim
               · exact hG1_no1
               · exact hG1_no2
-        _ = G1 := MvPolynomial.aeval_X_left_apply G1
-    have hφX0 : φhom (MvPolynomial.X 0) = MvPolynomial.X 0 := by simp [φhom, vφ]
-    have hφX1 : φhom (MvPolynomial.X 1) = MvPolynomial.X 1 + G1 := by simp [φhom, vφ]
-    have hφX2 : φhom (MvPolynomial.X 2) = MvPolynomial.X 2 + H := by simp [φhom, vφ]
-    have hψX0 : ψhom (MvPolynomial.X 0) = MvPolynomial.X 0 := by simp [ψhom, vψ]
-    have hψX1 : ψhom (MvPolynomial.X 1) = MvPolynomial.X 1 - G1 := by simp [ψhom, vψ]
-    have hψX2 : ψhom (MvPolynomial.X 2) = MvPolynomial.X 2 - Htilde := by simp [ψhom, vψ]
+        _ = G1 := 𝒷                               G1
+    have hφX0 : φhom (𝒢              0) = 𝒢              0 := by simp [φhom, vφ]
+    have hφX1 : φhom (𝒢              1) = 𝒢              1 + G1 := by simp [φhom, vφ]
+    have hφX2 : φhom (𝒢              2) = 𝒢              2 + H := by simp [φhom, vφ]
+    have hψX0 : ψhom (𝒢              0) = 𝒢              0 := by simp [ψhom, vψ]
+    have hψX1 : ψhom (𝒢              1) = 𝒢              1 - G1 := by simp [ψhom, vψ]
+    have hψX2 : ψhom (𝒢              2) = 𝒢              2 - Htilde := by simp [ψhom, vψ]
     have hφHtilde : φhom Htilde = H := by
-      have hcomp : φhom Htilde = MvPolynomial.aeval (fun i => φhom (vshiftM i)) H :=
+      have hcomp : φhom Htilde = 𝒥                  (fun i => φhom (vshiftM i)) H :=
         algHom_comp_aeval φhom vshiftM H
       rw [hcomp]
-      calc MvPolynomial.aeval (fun i => φhom (vshiftM i)) H
-          = MvPolynomial.aeval MvPolynomial.X H :=
-            aeval_eq_of_no_var _ MvPolynomial.X H fun i hi => by
+      calc 𝒥                  (fun i => φhom (vshiftM i)) H
+          = 𝒥                  𝒢              H :=
+            aeval_eq_of_no_var _ 𝒢              H fun i hi => by
               fin_cases i
               · exfalso; apply hi; exact hφX0
               · exfalso; apply hi
-                change φhom (MvPolynomial.X 1 - G1) = MvPolynomial.X 1
+                change φhom (𝒢              1 - G1) = 𝒢              1
                 rw [map_sub, hφX1, hφG1]; ring
               · exact hH_no2
-        _ = H := MvPolynomial.aeval_X_left_apply H
+        _ = H := 𝒷                               H
     have hψH : ψhom H = Htilde := by
       exact aeval_eq_of_no_var vψ vshiftM H fun i hi => by
         fin_cases i
@@ -1313,26 +1326,26 @@ private lemma halperin_rank_three_min_var_zero
         · exact (hi rfl).elim
         · exact hH_no2
     have hφψ_alg : φhom.comp ψhom = AlgHom.id ℚ (MvPolynomial (Fin 3) ℚ) := by
-      apply MvPolynomial.algHom_ext
+      apply 𝓙                      
       intro j
       simp only [AlgHom.comp_apply, AlgHom.id_apply]
       fin_cases j
-      · change φhom (ψhom (MvPolynomial.X 0)) = MvPolynomial.X 0
+      · change φhom (ψhom (𝒢              0)) = 𝒢              0
         rw [hψX0, hφX0]
-      · change φhom (ψhom (MvPolynomial.X 1)) = MvPolynomial.X 1
+      · change φhom (ψhom (𝒢              1)) = 𝒢              1
         rw [hψX1, map_sub, hφX1, hφG1]; ring
-      · change φhom (ψhom (MvPolynomial.X 2)) = MvPolynomial.X 2
+      · change φhom (ψhom (𝒢              2)) = 𝒢              2
         rw [hψX2, map_sub, hφX2, hφHtilde]; ring
     have hψφ_alg : ψhom.comp φhom = AlgHom.id ℚ (MvPolynomial (Fin 3) ℚ) := by
-      apply MvPolynomial.algHom_ext
+      apply 𝓙                      
       intro j
       simp only [AlgHom.comp_apply, AlgHom.id_apply]
       fin_cases j
-      · change ψhom (φhom (MvPolynomial.X 0)) = MvPolynomial.X 0
+      · change ψhom (φhom (𝒢              0)) = 𝒢              0
         rw [hφX0, hψX0]
-      · change ψhom (φhom (MvPolynomial.X 1)) = MvPolynomial.X 1
+      · change ψhom (φhom (𝒢              1)) = 𝒢              1
         rw [hφX1, map_add, hψX1, hψG1]; ring
-      · change ψhom (φhom (MvPolynomial.X 2)) = MvPolynomial.X 2
+      · change ψhom (φhom (𝒢              2)) = 𝒢              2
         rw [hφX2, map_add, hψX2, hψH]; ring
     have hφψ : ∀ f, φhom (ψhom f) = f := fun f => AlgHom.congr_fun hφψ_alg f
     have hψφ : ∀ f, ψhom (φhom f) = f := fun f => AlgHom.congr_fun hψφ_alg f
@@ -1343,91 +1356,91 @@ private lemma halperin_rank_three_min_var_zero
       refine isWeightedHomogeneous_aeval weights vφ ?_ (hrel_hom j)
       intro i
       fin_cases i
-      · simpa [vφ] using MvPolynomial.isWeightedHomogeneous_X ℚ weights 0
-      · simpa [vφ] using (MvPolynomial.isWeightedHomogeneous_X ℚ weights 1).add hG1_hom'
-      · simpa [vφ] using (MvPolynomial.isWeightedHomogeneous_X ℚ weights 2).add hH_hom'
+      · simpa [vφ] using 𝒪                                    ℚ weights 0
+      · simpa [vφ] using (𝒪                                    ℚ weights 1).add hG1_hom'
+      · simpa [vφ] using (𝒪                                    ℚ weights 2).add hH_hom'
     have hrel'_reg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin 3) ℚ)
-        (List.ofFn (fun j => φhom (relations j))) := by
-      have hmap : List.ofFn (fun j => φhom (relations j)) = (List.ofFn relations).map eφ.toRingEquiv := by
-        rw [List.map_ofFn]
+        (𝒩         (fun j => φhom (relations j))) := by
+      have hmap : 𝒩         (fun j => φhom (relations j)) = (𝒩         relations).map eφ.toRingEquiv := by
+        rw [𝓢            ]
         rfl
       rw [hmap]
-      exact isRegular_map_ringEquiv eφ.toRingEquiv (List.ofFn relations) hreg
-    have hδψ0 : ∑ i : Fin 3, p i * MvPolynomial.pderiv i (vψ 0) = MvPolynomial.C c0 := by
+      exact isRegular_map_ringEquiv eφ.toRingEquiv (𝒩         relations) hreg
+    have hδψ0 : ∑ i : Fin 3, p i * 𝒞                   i (vψ 0) = 𝒦              c0 := by
       rw [Fin.sum_univ_three]
       simp [vψ, hp0_eq]
-    have hδψ1 : ∑ i : Fin 3, p i * MvPolynomial.pderiv i (vψ 1) = 0 := by
+    have hδψ1 : ∑ i : Fin 3, p i * 𝒞                   i (vψ 1) = 0 := by
       rw [Fin.sum_univ_three]
-      have hpd1_G1 : MvPolynomial.pderiv 1 G1 = 0 := (pderiv_eq_zero_iff_no_var 1 G1).mpr hG1_no1
-      have hpd2_G1 : MvPolynomial.pderiv 2 G1 = 0 := (pderiv_eq_zero_iff_no_var 2 G1).mpr hG1_no2
-      simp only [vψ, Matrix.cons_val_one, Matrix.cons_val_zero, map_sub, hp0_eq, hG1_pd,
-        hpd1_G1, hpd2_G1, MvPolynomial.pderiv_X_self,
-        MvPolynomial.pderiv_X_of_ne (by decide : (1 : Fin 3) ≠ 0),
-        MvPolynomial.pderiv_X_of_ne (by decide : (1 : Fin 3) ≠ 2),
+      have hpd1_G1 : 𝒞                   1 G1 = 0 := (pderiv_eq_zero_iff_no_var 1 G1).mpr hG1_no1
+      have hpd2_G1 : 𝒞                   2 G1 = 0 := (pderiv_eq_zero_iff_no_var 2 G1).mpr hG1_no2
+      simp only [vψ, 𝔉                  , 𝔅                   , map_sub, hp0_eq, hG1_pd,
+        hpd1_G1, hpd2_G1, 𝓵                         ,
+        𝒻                           (by decide : (1 : Fin 3) ≠ 0),
+        𝒻                           (by decide : (1 : Fin 3) ≠ 2),
         zero_sub, sub_zero, mul_one, mul_zero, add_zero]
-      calc MvPolynomial.C c0 * -(MvPolynomial.C c0⁻¹ * p 1) + p 1
-          = -(MvPolynomial.C (c0 * c0⁻¹) * p 1) + p 1 := by rw [map_mul]; ring
+      calc 𝒦              c0 * -(𝒦              c0⁻¹ * p 1) + p 1
+          = -(𝒦              (c0 * c0⁻¹) * p 1) + p 1 := by rw [map_mul]; ring
         _ = 0 := by rw [mul_inv_cancel₀ hc0, map_one, one_mul]; ring
-    have hδHtilde : ∑ i : Fin 3, p i * MvPolynomial.pderiv i Htilde = p 2 := by
+    have hδHtilde : ∑ i : Fin 3, p i * 𝒞                   i Htilde = p 2 := by
       dsimp only [Htilde]
       rw [deriv_comp_aeval p vshiftM H, Fin.sum_univ_three]
-      have hs0 : ∑ i : Fin 3, p i * MvPolynomial.pderiv i (vshiftM 0) = MvPolynomial.C c0 := hδψ0
-      have hs1 : ∑ i : Fin 3, p i * MvPolynomial.pderiv i (vshiftM 1) = 0 := hδψ1
-      have hs2 : ∑ i : Fin 3, p i * MvPolynomial.pderiv i (vshiftM 2) = 0 := by simp [vshiftM]
+      have hs0 : ∑ i : Fin 3, p i * 𝒞                   i (vshiftM 0) = 𝒦              c0 := hδψ0
+      have hs1 : ∑ i : Fin 3, p i * 𝒞                   i (vshiftM 1) = 0 := hδψ1
+      have hs2 : ∑ i : Fin 3, p i * 𝒞                   i (vshiftM 2) = 0 := by simp [vshiftM]
       rw [hs0, hs1, hs2, mul_zero, mul_zero, add_zero, add_zero, hH_pd, map_mul,
-        MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
-      have hshift_q2 : MvPolynomial.aeval vshiftM q2 = p 2 := by
+        𝓬                   , 𝓃                         ]
+      have hshift_q2 : 𝒥                  vshiftM q2 = p 2 := by
         dsimp only [q2]
         rw [algHom_comp_aeval]
-        calc MvPolynomial.aeval (fun i => MvPolynomial.aeval vshiftM (vshiftP i)) (p 2)
-            = MvPolynomial.aeval MvPolynomial.X (p 2) :=
-              aeval_eq_of_no_var _ MvPolynomial.X (p 2) fun i hi => by
+        calc 𝒥                  (fun i => 𝒥                  vshiftM (vshiftP i)) (p 2)
+            = 𝒥                  𝒢              (p 2) :=
+              aeval_eq_of_no_var _ 𝒢              (p 2) fun i hi => by
                 fin_cases i
                 · exfalso; apply hi; simp [vshiftP, vshiftM]
                 · exfalso; apply hi
-                  change MvPolynomial.aeval vshiftM (MvPolynomial.X 1 + G1) = MvPolynomial.X 1
-                  rw [map_add, MvPolynomial.aeval_X, hshiftM_G1]
-                  change MvPolynomial.X 1 - G1 + G1 = MvPolynomial.X 1
+                  change 𝒥                  vshiftM (𝒢              1 + G1) = 𝒢              1
+                  rw [map_add, 𝒲                   , hshiftM_G1]
+                  change 𝒢              1 - G1 + G1 = 𝒢              1
                   ring
                 · exact hp2_no2
-          _ = p 2 := MvPolynomial.aeval_X_left_apply (p 2)
+          _ = p 2 := 𝒷                               (p 2)
       rw [hshift_q2]
-      calc MvPolynomial.C c0⁻¹ * p 2 * MvPolynomial.C c0
-          = MvPolynomial.C (c0⁻¹ * c0) * p 2 := by rw [map_mul]; ring
+      calc 𝒦              c0⁻¹ * p 2 * 𝒦              c0
+          = 𝒦              (c0⁻¹ * c0) * p 2 := by rw [map_mul]; ring
         _ = p 2 := by rw [inv_mul_cancel₀ hc0, map_one, one_mul]
-    have hδψ2 : ∑ i : Fin 3, p i * MvPolynomial.pderiv i (vψ 2) = 0 := by
+    have hδψ2 : ∑ i : Fin 3, p i * 𝒞                   i (vψ 2) = 0 := by
       have hsub :
-          ∑ i : Fin 3, p i * MvPolynomial.pderiv i (vψ 2) =
-          (∑ i : Fin 3, p i * MvPolynomial.pderiv i (MvPolynomial.X 2)) -
-          (∑ i : Fin 3, p i * MvPolynomial.pderiv i Htilde) := by
-        rw [← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun i _ => ?_
+          ∑ i : Fin 3, p i * 𝒞                   i (vψ 2) =
+          (∑ i : Fin 3, p i * 𝒞                   i (𝒢              2)) -
+          (∑ i : Fin 3, p i * 𝒞                   i Htilde) := by
+        rw [← 𝔫                     ]
+        refine 𝒵                rfl fun i _ => ?_
         simp [vψ, map_sub, mul_sub]
       rw [hsub, hδHtilde, Fin.sum_univ_three]
       simp
     have hconj : ∀ f : MvPolynomial (Fin 3) ℚ,
-        φhom (∑ i : Fin 3, p i * MvPolynomial.pderiv i (ψhom f)) =
-        MvPolynomial.C c0 * MvPolynomial.pderiv 0 f := by
+        φhom (∑ i : Fin 3, p i * 𝒞                   i (ψhom f)) =
+        𝒦              c0 * 𝒞                   0 f := by
       intro f
       rw [deriv_comp_aeval p vψ f, Fin.sum_univ_three, hδψ0, hδψ1, hδψ2,
         mul_zero, mul_zero, add_zero, add_zero]
-      change φhom (ψhom (MvPolynomial.pderiv 0 f) * MvPolynomial.C c0) = _
-      rw [map_mul, hφψ, show φhom (MvPolynomial.C c0) = MvPolynomial.C c0 by simp, mul_comm]
+      change φhom (ψhom (𝒞                   0 f) * 𝒦              c0) = _
+      rw [map_mul, hφψ, show φhom (𝒦              c0) = 𝒦              c0 by simp, mul_comm]
     have hpres : ∀ j : Fin 3,
-        MvPolynomial.pderiv 0 (φhom (relations j)) ∈
-          Ideal.ofList (List.ofFn (fun l => φhom (relations l))) := by
+        𝒞                   0 (φhom (relations j)) ∈
+          Ideal.ofList (𝒩         (fun l => φhom (relations l))) := by
       intro j
       have hmap_I : Ideal.map eφ.toRingHom I =
-          Ideal.ofList (List.ofFn (fun l => φhom (relations l))) := by
-        rw [Ideal.map_ofList, List.map_ofFn]
+          Ideal.ofList (𝒩         (fun l => φhom (relations l))) := by
+        rw [Ideal.map_ofList, 𝓢            ]
         rfl
-      have hmem1 : φhom (∑ i : Fin 3, p i * MvPolynomial.pderiv i (relations j)) ∈
-          Ideal.ofList (List.ofFn (fun l => φhom (relations l))) := by
+      have hmem1 : φhom (∑ i : Fin 3, p i * 𝒞                   i (relations j)) ∈
+          Ideal.ofList (𝒩         (fun l => φhom (relations l))) := by
         rw [← hmap_I]
         exact Ideal.mem_map_of_mem eφ.toRingHom (hlift_mem j)
       have hrel_eq : relations j = ψhom (φhom (relations j)) := (hψφ (relations j)).symm
       rw [hrel_eq, hconj (φhom (relations j))] at hmem1
-      have hmul := Ideal.mul_mem_left _ (MvPolynomial.C c0⁻¹) hmem1
+      have hmul := Ideal.mul_mem_left _ (𝒦              c0⁻¹) hmem1
       simpa [← mul_assoc, ← map_mul, inv_mul_cancel₀ hc0] using hmul
     exact contradiction_of_pderiv_zero_preserves weights (hw 0)
       (fun j => φhom (relations j)) degs hdeg_pos hrel'_hom hrel'_reg hpres
@@ -1437,14 +1450,14 @@ private lemma halperin_rank_three_min_var_zero
 private lemma isWeightedHomogeneous_rename_equiv {n : ℕ} (weights : Fin n → ℕ)
     (σ : Fin n ≃ Fin n) {p : MvPolynomial (Fin n) ℚ} {d : ℕ}
     (hp : p.IsWeightedHomogeneous weights d) :
-    (MvPolynomial.rename σ.symm p).IsWeightedHomogeneous (weights ∘ σ) d := by
+    (𝓍                   σ.symm p).IsWeightedHomogeneous (weights ∘ σ) d := by
   rw [p.as_sum, map_sum]
-  refine MvPolynomial.IsWeightedHomogeneous.sum _ _ _ fun m hm => ?_
-  have hwt : Finsupp.weight weights m = d := hp (MvPolynomial.mem_support_iff.mp hm)
-  rw [MvPolynomial.rename_monomial]
-  refine MvPolynomial.isWeightedHomogeneous_monomial (weights ∘ σ) (Finsupp.mapDomain σ.symm m) (p.coeff m) ?_
+  refine 𝒸                                      _ _ _ fun m hm => ?_
+  have hwt : Finsupp.weight weights m = d := hp (𝒹.mp                            hm)
+  rw [𝔔                           ]
+  refine 𝓨                                           (weights ∘ σ) (Finsupp.mapDomain σ.symm m) (p.coeff m) ?_
   rw [weight_eq_sum, ← hwt, weight_eq_sum]
-  refine Fintype.sum_equiv σ _ _ fun i => ?_
+  refine 𝔍                 σ _ _ fun i => ?_
   simp [Finsupp.mapDomain_equiv_apply]
 
 private lemma halperin_transport_perm {n : ℕ} (σ : Fin n ≃ Fin n)
@@ -1452,10 +1465,10 @@ private lemma halperin_transport_perm {n : ℕ} (σ : Fin n ≃ Fin n)
     (relations : Fin n → MvPolynomial (Fin n) ℚ)
     (hw : ∀ i, 0 < weights i ∧ Even (weights i))
     (hrel : ∀ i, ∃ d : ℕ, 0 < d ∧ (relations i).IsWeightedHomogeneous weights d)
-    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) ℚ) (List.ofFn relations))
+    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) ℚ) (𝒩         relations))
     (drop : ℕ)
-    (D : Derivation ℚ (MvPolynomial (Fin n) ℚ ⧸ Ideal.ofList (List.ofFn relations))
-      (MvPolynomial (Fin n) ℚ ⧸ Ideal.ofList (List.ofFn relations)))
+    (D : Derivation ℚ (MvPolynomial (Fin n) ℚ ⧸ Ideal.ofList (𝒩         relations))
+      (MvPolynomial (Fin n) ℚ ⧸ Ideal.ofList (𝒩         relations)))
     (hD : ∀ (degree : ℕ) (p : MvPolynomial (Fin n) ℚ),
       p.IsWeightedHomogeneous weights degree →
       (degree < drop → D (Ideal.Quotient.mk _ p) = 0) ∧
@@ -1464,12 +1477,12 @@ private lemma halperin_transport_perm {n : ℕ} (σ : Fin n ≃ Fin n)
         D (Ideal.Quotient.mk _ p) = Ideal.Quotient.mk _ q))
     (hperm :
       (∀ i, 0 < (weights ∘ σ) i ∧ Even ((weights ∘ σ) i)) →
-      (∀ i, ∃ d : ℕ, 0 < d ∧ (MvPolynomial.rename σ.symm (relations i)).IsWeightedHomogeneous (weights ∘ σ) d) →
+      (∀ i, ∃ d : ℕ, 0 < d ∧ (𝓍                   σ.symm (relations i)).IsWeightedHomogeneous (weights ∘ σ) d) →
       RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) ℚ)
-        (List.ofFn (fun i => MvPolynomial.rename σ.symm (relations i))) →
+        (𝒩         (fun i => 𝓍                   σ.symm (relations i))) →
       ∀ D' : Derivation ℚ
-          (MvPolynomial (Fin n) ℚ ⧸ Ideal.ofList (List.ofFn (fun i => MvPolynomial.rename σ.symm (relations i))))
-          (MvPolynomial (Fin n) ℚ ⧸ Ideal.ofList (List.ofFn (fun i => MvPolynomial.rename σ.symm (relations i)))),
+          (MvPolynomial (Fin n) ℚ ⧸ Ideal.ofList (𝒩         (fun i => 𝓍                   σ.symm (relations i))))
+          (MvPolynomial (Fin n) ℚ ⧸ Ideal.ofList (𝒩         (fun i => 𝓍                   σ.symm (relations i)))),
         (∀ (degree : ℕ) (p : MvPolynomial (Fin n) ℚ),
           p.IsWeightedHomogeneous (weights ∘ σ) degree →
           (degree < drop → D' (Ideal.Quotient.mk _ p) = 0) ∧
@@ -1478,14 +1491,14 @@ private lemma halperin_transport_perm {n : ℕ} (σ : Fin n ≃ Fin n)
             D' (Ideal.Quotient.mk _ p) = Ideal.Quotient.mk _ q)) →
         D' = 0) :
     D = 0 := by
-  let e : MvPolynomial (Fin n) ℚ ≃ₐ[ℚ] MvPolynomial (Fin n) ℚ := MvPolynomial.renameEquiv ℚ σ.symm
+  let e : MvPolynomial (Fin n) ℚ ≃ₐ[ℚ] MvPolynomial (Fin n) ℚ := 𝔖                        ℚ σ.symm
   let weights' := weights ∘ σ
-  let relations' := fun i => MvPolynomial.rename σ.symm (relations i)
-  let I := Ideal.ofList (List.ofFn relations)
-  let I' := Ideal.ofList (List.ofFn relations')
+  let relations' := fun i => 𝓍                   σ.symm (relations i)
+  let I := Ideal.ofList (𝒩         relations)
+  let I' := Ideal.ofList (𝒩         relations')
   have hmapI : Ideal.map e.toRingHom I = I' := by
     dsimp only [I, I', relations', e]
-    rw [Ideal.map_ofList, List.map_ofFn]
+    rw [Ideal.map_ofList, 𝓢            ]
     rfl
   let qEquiv : (MvPolynomial (Fin n) ℚ ⧸ I) ≃ₐ[ℚ] (MvPolynomial (Fin n) ℚ ⧸ I') :=
     Ideal.quotientEquivAlg I I' e hmapI.symm
@@ -1506,12 +1519,12 @@ private lemma halperin_transport_perm {n : ℕ} (σ : Fin n ≃ Fin n)
     intro i
     obtain ⟨d, hd, hhom⟩ := hrel i
     exact ⟨d, hd, isWeightedHomogeneous_rename_equiv weights σ hhom⟩
-  have hreg' : RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) ℚ) (List.ofFn relations') := by
-    have hmap : List.ofFn relations' = (List.ofFn relations).map e.toRingEquiv := by
-      rw [List.map_ofFn]
+  have hreg' : RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) ℚ) (𝒩         relations') := by
+    have hmap : 𝒩         relations' = (𝒩         relations).map e.toRingEquiv := by
+      rw [𝓢            ]
       rfl
     rw [hmap]
-    exact isRegular_map_ringEquiv e.toRingEquiv (List.ofFn relations) hreg
+    exact isRegular_map_ringEquiv e.toRingEquiv (𝒩         relations) hreg
   have hqEquiv_mk : ∀ p : MvPolynomial (Fin n) ℚ,
       qEquiv (Ideal.Quotient.mk I p) = Ideal.Quotient.mk I' (e p) := fun _ => rfl
   have hqEquiv_symm_mk : ∀ p : MvPolynomial (Fin n) ℚ,
@@ -1621,14 +1634,14 @@ theorem main : H1 → H2 →
       have hstep := hle_max (σ.symm i)
       rw [Equiv.apply_symm_apply] at hstep
       exact le_trans hi hstep
-    have hX0 : D' (Ideal.Quotient.mk _ (MvPolynomial.X 0)) = 0 :=
+    have hX0 : D' (Ideal.Quotient.mk _ (𝒢              0)) = 0 :=
       halperin_rank_three_min_var_zero (weights ∘ σ) h01 h12 _ (fun i => (hw' i).1)
         hrel' hreg' drop hdrop D' hD'
-    by_cases hX1 : D' (Ideal.Quotient.mk _ (MvPolynomial.X 1)) = 0
+    by_cases hX1 : D' (Ideal.Quotient.mk _ (𝒢              1)) = 0
     · exact h1 (weights ∘ σ) _ h01 h12 hw' hrel' hreg' drop hdrop heven hdrop2 D' hD' hX0 hX1
     · have hdrop1 : drop ≤ (weights ∘ σ) 1 := by
         by_contra hlt
-        exact hX1 ((hD' _ _ (MvPolynomial.isWeightedHomogeneous_X ℚ _ 1)).1 (Nat.lt_of_not_ge hlt))
+        exact hX1 ((hD' _ _ (𝒪                                    ℚ _ 1)).1 (𝓚                hlt))
       exact h2 (weights ∘ σ) _ h01 h12 hw' hrel' hreg' drop hdrop heven hdrop1 D' hD' hX0 hX1
 
 end
@@ -1675,7 +1688,7 @@ private lemma ringKrullDim_quotient_add_length_le_of_isRegular_aux (k : ℕ) :
     cases rs with
     | nil =>
       rw [Ideal.ofList_nil]
-      simp only [Nat.cast_zero, add_zero]
+      simp only [𝔃            , add_zero]
       exact (ringKrullDim_eq_of_ringEquiv (RingEquiv.quotientBot R)).le
     | cons _ _ => simp at hlen
   | succ k ih =>
@@ -1683,7 +1696,7 @@ private lemma ringKrullDim_quotient_add_length_le_of_isRegular_aux (k : ℕ) :
     cases rs with
     | nil => simp at hlen
     | cons r rs =>
-      simp only [List.length_cons, Nat.succ.injEq] at hlen
+      simp only [𝓻               , 𝓹             ] at hlen
       obtain ⟨hr, hreg'⟩ := isRegular_quotient_step r rs h
       have hstep := ringKrullDim_quotient_succ_le_of_nonZeroDivisor hr
       have hih := ih (rs.map (Ideal.Quotient.mk (Ideal.span {r}))) (by simp [hlen]) hreg'
@@ -1693,44 +1706,44 @@ private lemma ringKrullDim_quotient_add_length_le_of_isRegular_aux (k : ℕ) :
         exact (DoubleQuot.quotQuotEquivQuotSup (Ideal.span {r}) (Ideal.ofList rs)).trans
           (Ideal.quotEquivOfEq (Ideal.ofList_cons r rs).symm)
       have hdim_eq := ringKrullDim_eq_of_ringEquiv hiso
-      simp only [Nat.cast_add, Nat.cast_one]
+      simp only [𝓒           , 𝓑           ]
       rw [← hdim_eq, ← add_assoc]
       exact le_trans (add_le_add hih le_rfl) hstep
 
 private lemma not_all_map_zero {n : ℕ}
     (relations : Fin n → MvPolynomial (Fin n) ℚ)
-    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) ℚ) (List.ofFn relations))
-    (ev : MvPolynomial (Fin n) ℚ →+* Polynomial ℚ) (hev_surj : Function.Surjective ev)
+    (hreg : RingTheory.Sequence.IsRegular (MvPolynomial (Fin n) ℚ) (𝒩         relations))
+    (ev : MvPolynomial (Fin n) ℚ →+* Polynomial ℚ) (hev_surj : 𝒿                   ev)
     (hker : ∀ k : Fin n, ev (relations k) = 0) : False := by
-  let I := Ideal.ofList (List.ofFn relations)
+  let I := Ideal.ofList (𝒩         relations)
   have hI_le : I ≤ RingHom.ker ev := by
-    change Ideal.span {r | r ∈ List.ofFn relations} ≤ RingHom.ker ev
+    change Ideal.span {r | r ∈ 𝒩         relations} ≤ RingHom.ker ev
     rw [Ideal.span_le]
     intro p hp
-    simp only [Set.mem_ofPred_eq, List.mem_ofFn] at hp
+    simp only [𝓫                , 𝓔            ] at hp
     obtain ⟨k, rfl⟩ := hp
     exact hker k
   let liftEv : (MvPolynomial (Fin n) ℚ ⧸ I) →+* Polynomial ℚ :=
     Ideal.Quotient.lift I ev (fun _ h => hI_le h)
-  have hlift_surj : Function.Surjective liftEv := by
+  have hlift_surj : 𝒿                   liftEv := by
     intro p
     obtain ⟨q, rfl⟩ := hev_surj p
     exact ⟨Ideal.Quotient.mk I q, rfl⟩
   have h1 : ringKrullDim (Polynomial ℚ) ≤ ringKrullDim (MvPolynomial (Fin n) ℚ ⧸ I) :=
     ringKrullDim_le_of_surjective liftEv hlift_surj
   have hpoly : ringKrullDim (Polynomial ℚ) = 1 := by
-    rw [Polynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add]
+    rw [𝓎                                          , ringKrullDim_eq_zero_of_field, zero_add]
   have hmv : ringKrullDim (MvPolynomial (Fin n) ℚ) = (n : WithBot ℕ∞) := by
-    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add]
+    rw [𝓌                                            , ringKrullDim_eq_zero_of_field, zero_add]
     simp
-  have hle := ringKrullDim_quotient_add_length_le_of_isRegular_aux n (List.ofFn relations)
-    (List.length_ofFn) hreg
+  have hle := ringKrullDim_quotient_add_length_le_of_isRegular_aux n (𝒩         relations)
+    (𝓺               ) hreg
   rw [hmv] at hle
   rw [hpoly] at h1
   have hcomb : (1 : WithBot ℕ∞) + (n : WithBot ℕ∞) ≤ (n : WithBot ℕ∞) :=
     le_trans (add_le_add h1 le_rfl) hle
   have hnat : ((1 + n : ℕ) : WithBot ℕ∞) ≤ ((n : ℕ) : WithBot ℕ∞) := by
-    simpa [Nat.cast_add, Nat.cast_one] using hcomb
+    simpa [𝓒           , 𝓑           ] using hcomb
   have : 1 + n ≤ n := by exact_mod_cast hnat
   omega
 
@@ -1739,11 +1752,11 @@ private abbrev R := MvPolynomial (Fin 3) ℚ
 private abbrev B := MvPolynomial (Fin 2) ℚ
 
 private lemma ofList_ofFn (f : Fin 3 → R) :
-    Ideal.ofList (List.ofFn f) = Ideal.span (Set.range f) := by
-  change Ideal.span {r | r ∈ List.ofFn f} = _
+    Ideal.ofList (𝒩         f) = Ideal.span (𝓠         f) := by
+  change Ideal.span {r | r ∈ 𝒩         f} = _
   congr 1
   ext p
-  exact List.mem_ofFn
+  exact 𝓔            
 
 private lemma regular_mod_ofList {S : Type*} [CommRing S] {rs : List S}
     (h : RingTheory.Sequence.IsRegular S rs) (i : ℕ) (hi : i < rs.length)
@@ -1763,10 +1776,10 @@ private lemma regular_mod_ofList {S : Type*} [CommRing S] {rs : List S}
 
 /-- Each coefficient of a syzygy of a regular triple belongs to the ideal of the other two. -/
 private lemma syzygy_mem {f : Fin 3 → R}
-    (hreg : RingTheory.Sequence.IsRegular R (List.ofFn f)) {a : Fin 3 → R}
+    (hreg : RingTheory.Sequence.IsRegular R (𝒩         f)) {a : Fin 3 → R}
     (h : ∑ j, a j * f j = 0) (i : Fin 3) :
     a i ∈ Ideal.span {r | ∃ j, j ≠ i ∧ r = f j} := by
-  have hlist : List.ofFn f = [f 0, f 1, f 2] := by simp [List.ofFn_succ]
+  have hlist : 𝒩         f = [f 0, f 1, f 2] := by simp [𝔑             ]
   rw [hlist] at hreg
   rw [Fin.sum_univ_three] at h
   have ha2 : a 2 ∈ Ideal.ofList [f 0, f 1] := by
@@ -1833,7 +1846,7 @@ private lemma weighted_component_mul (w : Fin 3 → ℕ) (a g : R) {d : ℕ}
 private lemma homogeneous_coefficients {ι : Type*} [Fintype ι] (w : Fin 3 → ℕ)
     (f : ι → R) (d : ι → ℕ) (hf : ∀ i, (f i).IsWeightedHomogeneous w (d i))
     {u : R} {m : ℕ} (hu : u.IsWeightedHomogeneous w m)
-    (hmem : u ∈ Ideal.span (Set.range f)) :
+    (hmem : u ∈ Ideal.span (𝓠         f)) :
     ∃ a : ι → R, (∑ i, a i * f i) = u ∧
       (∀ i, (a i).IsWeightedHomogeneous w (m - d i)) ∧ (∀ i, m < d i → a i = 0) := by
   obtain ⟨b, hb⟩ := Ideal.mem_span_range_iff_exists_fun.mp hmem
@@ -1841,7 +1854,7 @@ private lemma homogeneous_coefficients {ι : Type*} [Fintype ι] (w : Fin 3 → 
   refine ⟨a, ?_, ?_, ?_⟩
   · calc
       ∑ i, a i * f i = ∑ i, weightedHomogeneousComponent w m (b i * f i) := by
-        exact Finset.sum_congr rfl fun i _ => (weighted_component_mul w _ _ (hf i) m).symm
+        exact 𝒵                rfl fun i _ => (weighted_component_mul w _ _ (hf i) m).symm
       _ = u := by rw [← map_sum, hb, hu.weightedHomogeneousComponent_same]
   · intro i
     dsimp [a]
@@ -1857,27 +1870,27 @@ private abbrev swapVariables : Equiv.Perm (Fin 3) := Equiv.swap 0 2
 private noncomputable def asPolynomial : R ≃ₐ[ℚ] Polynomial B :=
   (renameEquiv ℚ swapVariables).trans (finSuccEquiv ℚ 2)
 
-private lemma asPolynomial_X2 : asPolynomial (X 2) = Polynomial.X := by
+private lemma asPolynomial_X2 : asPolynomial (X 2) = 𝒴            := by
   simp [asPolynomial, swapVariables, finSuccEquiv_X_zero]
 
-private lemma asPolynomial_X0 : asPolynomial (X 0) = Polynomial.C (X 1) := by
+private lemma asPolynomial_X0 : asPolynomial (X 0) = 𝓅            (X 1) := by
   simpa [asPolynomial, swapVariables] using (finSuccEquiv_X_succ (R := ℚ) (j := (1 : Fin 2)))
 
-private lemma asPolynomial_X1 : asPolynomial (X 1) = Polynomial.C (X 0) := by
+private lemma asPolynomial_X1 : asPolynomial (X 1) = 𝓅            (X 0) := by
   have h : swapVariables 1 = 1 := by decide
   simpa [asPolynomial, h] using (finSuccEquiv_X_succ (R := ℚ) (j := (0 : Fin 2)))
 
-private lemma asPolynomial_C (c : ℚ) : asPolynomial (C c) = Polynomial.C (C c) := by
+private lemma asPolynomial_C (c : ℚ) : asPolynomial (C c) = 𝓅            (C c) := by
   simp [asPolynomial, finSuccEquiv_apply]
 
 private lemma asPolynomial_pderiv (q : R) :
     asPolynomial (pderiv 2 q) = (asPolynomial q).derivative := by
-  induction q using MvPolynomial.induction_on with
+  induction q using 𝒬                         with
   | C c => simp [asPolynomial_C]
   | add p q hp hq => simp [hp, hq]
   | mul_X p i hp =>
     rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, map_mul,
-      Polynomial.derivative_mul, hp]
+      𝓖                        , hp]
     have hX : asPolynomial (pderiv 2 (X i)) = (asPolynomial (X i)).derivative := by
       fin_cases i
       · change asPolynomial (pderiv 2 (X 0)) = (asPolynomial (X 0)).derivative
@@ -1929,15 +1942,15 @@ private lemma coeff_zero_of_degree_lt {w : Fin 3 → ℕ} {q : R} {d : ℕ}
 
 private lemma asPolynomial_eq_C_of_degree_lt {w : Fin 3 → ℕ} {q : R} {d : ℕ}
     (hq : q.IsWeightedHomogeneous w d) (hd : d < w 2) :
-    asPolynomial q = Polynomial.C ((asPolynomial q).coeff 0) := by
-  apply Polynomial.ext
+    asPolynomial q = 𝓅            ((asPolynomial q).coeff 0) := by
+  apply 𝔊             
   intro k
   cases k with
   | zero => simp
   | succ k =>
-    rw [Polynomial.coeff_C_succ]
+    rw [𝓩                      ]
     apply coeff_zero_of_degree_lt hq
-    simpa [Nat.succ_mul, Nat.add_comm] using lt_of_lt_of_le hd (Nat.le_add_right (w 2) (k * w 2))
+    simpa [𝔈           , 𝓯           ] using lt_of_lt_of_le hd (Nat.le_add_right (w 2) (k * w 2))
 
 private lemma coeff_C_at_weight {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
     {q : R} {k : ℕ} (hq : q.IsWeightedHomogeneous w (k * w 2)) :
@@ -1953,10 +1966,10 @@ private lemma coeff_C_at_weight {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
   have h1 := hw 1
   have h2 : m 1 = 0 := by
     have hh : m 1 * w 0 = 0 := by omega
-    exact (mul_eq_zero.mp hh).resolve_right (Nat.ne_of_gt h0)
+    exact (mul_eq_zero.mp hh).resolve_right (𝓧            h0)
   have h3 : m 0 = 0 := by
     have hh : m 0 * w 1 = 0 := by omega
-    exact (mul_eq_zero.mp hh).resolve_right (Nat.ne_of_gt h1)
+    exact (mul_eq_zero.mp hh).resolve_right (𝓧            h1)
   apply hm
   ext i
   fin_cases i
@@ -1964,10 +1977,10 @@ private lemma coeff_C_at_weight {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
   · exact h2
 
 private noncomputable def zCoeff (k : ℕ) (q : R) : R :=
-  asPolynomial.symm (Polynomial.C ((asPolynomial q).coeff k))
+  asPolynomial.symm (𝓅            ((asPolynomial q).coeff k))
 
 @[simp] private lemma asPolynomial_zCoeff (k : ℕ) (q : R) :
-    asPolynomial (zCoeff k q) = Polynomial.C ((asPolynomial q).coeff k) :=
+    asPolynomial (zCoeff k q) = 𝓅            ((asPolynomial q).coeff k) :=
   asPolynomial.apply_symm_apply _
 
 @[simp] private lemma zCoeff_zero (k : ℕ) : zCoeff k 0 = 0 := by
@@ -1975,28 +1988,28 @@ private noncomputable def zCoeff (k : ℕ) (q : R) : R :=
 
 @[simp] private lemma zCoeff_add (k : ℕ) (p q : R) :
     zCoeff k (p + q) = zCoeff k p + zCoeff k q := by
-  simp [zCoeff, Polynomial.coeff_add]
+  simp [zCoeff, 𝔁                   ]
 
 @[simp] private lemma zCoeff_sub (k : ℕ) (p q : R) :
     zCoeff k (p - q) = zCoeff k p - zCoeff k q := by
-  simp [zCoeff, Polynomial.coeff_sub]
+  simp [zCoeff, 𝔀                   ]
 
 private lemma zCoeff_eq_zero {k : ℕ} {q : R} (h : (asPolynomial q).coeff k = 0) :
     zCoeff k q = 0 := by
   simp [zCoeff, h]
 
 private lemma zCoeff_mul_right (k : ℕ) (p q : R)
-    (hq : asPolynomial q = Polynomial.C ((asPolynomial q).coeff 0)) :
+    (hq : asPolynomial q = 𝓅            ((asPolynomial q).coeff 0)) :
     zCoeff k (p * q) = zCoeff k p * q := by
   apply asPolynomial.injective
   simp only [asPolynomial_zCoeff, map_mul]
   conv_lhs => rw [hq]
-  rw [Polynomial.coeff_mul_C, map_mul, ← hq]
+  rw [𝔣                     , map_mul, ← hq]
 
 private lemma zCoeff_zero_hom {w : Fin 3 → ℕ} {q : R} {d : ℕ}
     (hq : q.IsWeightedHomogeneous w d) : (zCoeff 0 q).IsWeightedHomogeneous w d := by
   intro s hs
-  rw [← coeff_asPolynomial (zCoeff 0 q) s, asPolynomial_zCoeff, Polynomial.coeff_C] at hs
+  rw [← coeff_asPolynomial (zCoeff 0 q) s, asPolynomial_zCoeff, 𝔦                 ] at hs
   split_ifs at hs with hz
   · apply hq
     rw [← coeff_asPolynomial q s, hz]
@@ -2018,31 +2031,31 @@ private lemma isUnit_succ_natCast (S : Type*) [Semiring S] [Algebra ℚ S] (k : 
   simpa only [map_add, map_natCast, map_one] using hu.map (algebraMap ℚ S)
 
 private lemma mul_sub_zCoeff_dvd {p q f : R} {v b : B}
-    (hp : asPolynomial p = Polynomial.C v) (hf : asPolynomial f = Polynomial.C b)
+    (hp : asPolynomial p = 𝓅            v) (hf : asPolynomial f = 𝓅            b)
     (h : f ∣ p * pderiv 2 q) :
     f ∣ p * (q - zCoeff 0 q) := by
   have h' := map_dvd asPolynomial h
-  rw [map_mul, asPolynomial_pderiv, hp, hf, Polynomial.C_dvd_iff_dvd_coeff] at h'
+  rw [map_mul, asPolynomial_pderiv, hp, hf, 𝓳                             ] at h'
   rw [← map_dvd_iff asPolynomial, map_mul, map_sub, asPolynomial_zCoeff, hp, hf,
-    Polynomial.C_dvd_iff_dvd_coeff]
+    𝓳                             ]
   intro k
-  rw [Polynomial.coeff_C_mul, Polynomial.coeff_sub]
+  rw [𝓪                     , 𝔀                   ]
   cases k with
   | zero => simp
   | succ k =>
-    rw [Polynomial.coeff_C_succ, sub_zero]
+    rw [𝓩                      , sub_zero]
     have hk := h' k
-    rw [Polynomial.coeff_C_mul, Polynomial.coeff_derivative, ← mul_assoc] at hk
+    rw [𝓪                     , 𝓛                          , ← mul_assoc] at hk
     exact (isUnit_succ_natCast B k).dvd_mul_right.mp hk
 
 private lemma mem_of_zCoeff_deriv_mem {I : Ideal R} {p q : R} {k : ℕ} {v : B} {c : ℚ}
-    (hp : asPolynomial p = Polynomial.C v)
+    (hp : asPolynomial p = 𝓅            v)
     (hc : (asPolynomial q).coeff (k + 1) = C c) (hc0 : c ≠ 0)
     (h : zCoeff k (p * pderiv 2 q) ∈ I) : p ∈ I := by
   have heq : zCoeff k (p * pderiv 2 q) = p * (C c * ((k : R) + 1)) := by
     apply asPolynomial.injective
-    simp only [asPolynomial_zCoeff, map_mul, asPolynomial_pderiv, hp, Polynomial.coeff_C_mul,
-      Polynomial.coeff_derivative, hc, asPolynomial_C, map_add, map_natCast, map_one]
+    simp only [asPolynomial_zCoeff, map_mul, asPolynomial_pderiv, hp, 𝓪                     ,
+      𝓛                          , hc, asPolynomial_C, map_add, map_natCast, map_one]
   rw [heq] at h
   have hu : IsUnit (C c * ((k : R) + 1)) :=
     ((isUnit_iff_ne_zero.mpr hc0).map C).mul (isUnit_succ_natCast R k)
@@ -2052,21 +2065,21 @@ private lemma mem_of_zCoeff_deriv_mem {I : Ideal R} {p q : R} {k : ℕ} {v : B} 
   exact (hu.map (Ideal.Quotient.mk I)).mul_right_cancel (hz.trans (zero_mul _).symm)
 
 private lemma exists_pure_coefficient (f : Fin 3 → R)
-    (hreg : RingTheory.Sequence.IsRegular R (List.ofFn f)) :
+    (hreg : RingTheory.Sequence.IsRegular R (𝒩         f)) :
     ∃ j k, ((asPolynomial (f j)).coeff k).coeff 0 ≠ 0 := by
   by_contra! h
   let ev : R →+* Polynomial ℚ :=
-    (Polynomial.mapRingHom (constantCoeff : B →+* ℚ)).comp asPolynomial.toRingHom
+    (𝔜                     (constantCoeff : B →+* ℚ)).comp asPolynomial.toRingHom
   apply not_all_map_zero f hreg ev
-  · exact (Polynomial.map_surjective _ (fun c => ⟨C c, by simp⟩)).comp asPolynomial.surjective
+  · exact (𝔛                         _ (fun c => ⟨C c, by simp⟩)).comp asPolynomial.surjective
   · intro j
-    apply Polynomial.ext
+    apply 𝔊             
     intro k
-    simpa [ev, Polynomial.coeff_map, constantCoeff] using h j k
+    simpa [ev, 𝔥                   , constantCoeff] using h j k
 
 /-- Cancel the middle relation in weights strictly below the third relation. -/
 private lemma cancel_middle (w : Fin 3 → ℕ) {f : Fin 3 → R}
-    (hreg : RingTheory.Sequence.IsRegular R (List.ofFn f)) (σ : Equiv.Perm (Fin 3))
+    (hreg : RingTheory.Sequence.IsRegular R (𝒩         f)) (σ : Equiv.Perm (Fin 3))
     {d₀ d₂ : ℕ} (h₀ : (f (σ 0)).IsWeightedHomogeneous w d₀)
     (h₂ : (f (σ 2)).IsWeightedHomogeneous w d₂)
     {u : R} {m : ℕ} (hu : u.IsWeightedHomogeneous w m) (hm : m < d₂)
@@ -2079,7 +2092,7 @@ private lemma cancel_middle (w : Fin 3 → ℕ) {f : Fin 3 → R}
     calc
       ∑ j, b j * f j = ∑ j, a j * f (σ j) := by
         symm
-        exact Fintype.sum_equiv σ _ _ fun j => by simp [b]
+        exact 𝔍                 σ _ _ fun j => by simp [b]
       _ = 0 := by
         rw [Fin.sum_univ_three]
         change -v * f (σ 0) + u * f (σ 1) + 0 * f (σ 2) = 0
@@ -2089,7 +2102,7 @@ private lemma cancel_middle (w : Fin 3 → ℕ) {f : Fin 3 → R}
   have hmem := syzygy_mem hreg hsum (σ 1)
   rw [hb] at hmem
   let g : Fin 2 → R := ![f (σ 0), f (σ 2)]
-  have hmem' : u ∈ Ideal.span (Set.range g) := by
+  have hmem' : u ∈ Ideal.span (𝓠         g) := by
     refine Ideal.span_mono ?_ hmem
     rintro r ⟨j, hj, rfl⟩
     obtain ⟨i, rfl⟩ := σ.surjective j
@@ -2107,7 +2120,7 @@ private lemma cancel_middle (w : Fin 3 → ℕ) {f : Fin 3 → R}
   obtain ⟨a', heq, _, hz⟩ := homogeneous_coefficients w g d hg hu hmem'
   rw [Fin.sum_univ_two, hz 1 hm, zero_mul, add_zero] at heq
   rw [← heq]
-  exact Ideal.mul_mem_left _ _ (Ideal.subset_span (Set.mem_singleton _))
+  exact Ideal.mul_mem_left _ _ (Ideal.subset_span (𝔐                 _))
 
 private lemma eval_single_lift (I : Ideal R) (D : Derivation ℚ (R ⧸ I) (R ⧸ I))
     (p : R) (h₀ : D (Ideal.Quotient.mk I (X 0)) = 0)
@@ -2123,7 +2136,7 @@ private lemma eval_single_lift (I : Ideal R) (D : Derivation ℚ (R ⧸ I) (R �
       simp [h₁, pderiv_X_of_ne (by decide : (1 : Fin 3) ≠ 2)]
     · change D (Ideal.Quotient.mk I (X 2)) = Ideal.Quotient.mk I (p * pderiv 2 (X 2))
       simp [h₂]
-  induction q using MvPolynomial.induction_on with
+  induction q using 𝒬                         with
   | C c =>
     have hz : D (Ideal.Quotient.mk I (C c)) = 0 := D.map_algebraMap c
     simp [hz]
@@ -2142,7 +2155,7 @@ private lemma proveH1 :
   intro w relations _ _ hw hrel
   dsimp only
   intro hreg drop hdrop _ hle D hD hX0 hX1
-  let I := Ideal.ofList (List.ofFn relations)
+  let I := Ideal.ofList (𝒩         relations)
   let project := Ideal.Quotient.mk I
   obtain ⟨p, hp, hp_eq⟩ := (hD (w 2) (X 2) (isWeightedHomogeneous_X ℚ w 2)).2 hle
   have hpC := asPolynomial_eq_C_of_degree_lt hp (show w 2 - drop < w 2 by omega)
@@ -2162,8 +2175,8 @@ private lemma proveH1 :
   have hsort : Monotone d := Tuple.monotone_sort degrees
   have hpos : ∀ i, 0 < d i := fun i => hdeg_pos (σ i)
   have hf : ∀ i, (f i).IsWeightedHomogeneous w (d i) := fun i => hhom (σ i)
-  have hI : I = Ideal.span (Set.range f) := by
-    change Ideal.ofList (List.ofFn relations) = _
+  have hI : I = Ideal.span (𝓠         f) := by
+    change Ideal.ofList (𝒩         relations) = _
     rw [ofList_ofFn]
     congr 1
     ext q
@@ -2183,8 +2196,8 @@ private lemma proveH1 :
       exact heq ▸ hp.mul (pderiv_hom w (hf i) hi)
     · have hz : pderiv 2 (f i) = 0 := by
         apply asPolynomial.injective
-        rw [asPolynomial_pderiv, asPolynomial_eq_C_of_degree_lt (hf i) (Nat.lt_of_not_ge hi),
-          Polynomial.derivative_C, map_zero]
+        rw [asPolynomial_pderiv, asPolynomial_eq_C_of_degree_lt (hf i) (𝓚                hi),
+          𝔡                      , map_zero]
       dsimp only [δ]
       rw [hz, mul_zero]
       exact isWeightedHomogeneous_zero _ _ _
@@ -2200,9 +2213,9 @@ private lemma proveH1 :
     omega
   have hδ0 : δ (f 0) = 0 := by
     rw [← ha 0]
-    exact Finset.sum_eq_zero fun j _ => by rw [ha_zero 0 j (Fin.zero_le _), zero_mul]
-  have hf0C : asPolynomial (f 0) = Polynomial.C ((asPolynomial (f 0)).coeff 0) := by
-    apply Polynomial.eq_C_of_derivative_eq_zero
+    exact 𝓂                  fun j _ => by rw [ha_zero 0 j (Fin.zero_le _), zero_mul]
+  have hf0C : asPolynomial (f 0) = 𝓅            ((asPolynomial (f 0)).coeff 0) := by
+    apply 𝓮                                    
     have hz : pderiv 2 (f 0) = 0 := (mul_eq_zero.mp hδ0).resolve_left hp_ne
     rw [← asPolynomial_pderiv, hz, map_zero]
   have hδ1 : δ (f 1) = a 1 0 * f 0 := by
@@ -2211,7 +2224,7 @@ private lemma proveH1 :
   have hδ2 : δ (f 2) = a 2 0 * f 0 + a 2 1 * f 1 := by
     rw [← ha 2, Fin.sum_univ_three, ha_zero 2 2 le_rfl, zero_mul, add_zero]
   have coeff_mul_mem (k : ℕ) (u : R) {v : R}
-      (hv : asPolynomial v = Polynomial.C ((asPolynomial v).coeff 0)) (h : v ∈ I) :
+      (hv : asPolynomial v = 𝓅            ((asPolynomial v).coeff 0)) (h : v ∈ I) :
       zCoeff k (u * v) ∈ I := by
     rw [zCoeff_mul_right k u v hv]
     exact I.mul_mem_left _ h
@@ -2227,7 +2240,7 @@ private lemma proveH1 :
     have : k = 0 := by omega
     rw [this, zero_mul] at heq
     omega
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hkpos)
+  obtain ⟨k, rfl⟩ := 𝓽                             (𝓧            hkpos)
   have hscalar : (asPolynomial (f j)).coeff (k + 1) =
       C (((asPolynomial (f j)).coeff (k + 1)).coeff 0) :=
     coeff_C_at_weight (fun i => (hw i).1) (heq.symm ▸ hf j)
@@ -2237,7 +2250,7 @@ private lemma proveH1 :
   have fin3_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by
     fin_cases i <;> decide
   rcases fin3_cases j with hj | hj | hj
-  · rw [hj, hf0C, Polynomial.coeff_C_succ, coeff_zero] at hk'
+  · rw [hj, hf0C, 𝓩                      , coeff_zero] at hk'
     exact (hk' rfl).elim
   · rw [hj, hδ1]
     exact coeff_mul_mem k _ hf0C (hmem 0)
@@ -2251,7 +2264,7 @@ private lemma proveH1 :
       -- replace the middle relation in the derivative equation.
       let b := zCoeff 0 (f 1)
       let J : Ideal R := Ideal.span {f 0}
-      have hf0_mem : f 0 ∈ J := Ideal.subset_span (Set.mem_singleton _)
+      have hf0_mem : f 0 ∈ J := Ideal.subset_span (𝔐                 _)
       have hdvd : f 0 ∣ δ (f 1) := ⟨a 1 0, by rw [hδ1, mul_comm]⟩
       have hpb : p * (f 1 - b) ∈ J :=
         Ideal.mem_span_singleton.mpr (mul_sub_zCoeff_dvd hpC hf0C hdvd)
@@ -2267,7 +2280,7 @@ private lemma proveH1 :
         by_cases h : d 1 ≤ d 2 - drop
         · have heq : d 1 + (d 2 - drop - d 1) = d 2 - drop := by omega
           exact heq ▸ (zCoeff_zero_hom (hf 1)).mul (hahom 2 1)
-        · rw [hazero 2 1 (Nat.lt_of_not_ge h), mul_zero]
+        · rw [hazero 2 1 (𝓚                h), mul_zero]
           exact isWeightedHomogeneous_zero _ _ _
       have hu : u ∈ J :=
         cancel_middle w hreg σ (hf 0) (hf 2) ((hδhom 2).sub hub)
@@ -2280,9 +2293,9 @@ private lemma proveH1 :
         by_cases h : d 2 - drop < d 1
         · rw [hazero 2 1 h, zCoeff_zero]
         · apply zCoeff_eq_zero (coeff_zero_of_degree_lt (hahom 2 1) ?_)
-          rw [Nat.succ_mul] at heq
+          rw [𝔈           ] at heq
           omega
-      have hbC : asPolynomial b = Polynomial.C ((asPolynomial b).coeff 0) := by
+      have hbC : asPolynomial b = 𝓅            ((asPolynomial b).coeff 0) := by
         simp [b]
       change zCoeff k (δ (f 2) - b * a 2 1) ∈ I at huv
       rw [zCoeff_sub, mul_comm b, zCoeff_mul_right _ _ _ hbC, hac, zero_mul, sub_zero] at huv
@@ -2344,7 +2357,7 @@ private lemma ringKrullDim_quotient_add_length_le_of_isRegular_aux (k : ℕ) :
     cases rs with
     | nil =>
       rw [Ideal.ofList_nil]
-      simp only [Nat.cast_zero, add_zero]
+      simp only [𝔃            , add_zero]
       exact (ringKrullDim_eq_of_ringEquiv (RingEquiv.quotientBot R)).le
     | cons _ _ => simp at hlen
   | succ k ih =>
@@ -2352,7 +2365,7 @@ private lemma ringKrullDim_quotient_add_length_le_of_isRegular_aux (k : ℕ) :
     cases rs with
     | nil => simp at hlen
     | cons r rs =>
-      simp only [List.length_cons, Nat.succ.injEq] at hlen
+      simp only [𝓻               , 𝓹             ] at hlen
       obtain ⟨hr, hreg'⟩ := isRegular_quotient_step r rs h
       have hstep := ringKrullDim_quotient_succ_le_of_nonZeroDivisor hr
       have hih := ih (rs.map (Ideal.Quotient.mk (Ideal.span {r}))) (by simp [hlen]) hreg'
@@ -2362,7 +2375,7 @@ private lemma ringKrullDim_quotient_add_length_le_of_isRegular_aux (k : ℕ) :
         exact (DoubleQuot.quotQuotEquivQuotSup (Ideal.span {r}) (Ideal.ofList rs)).trans
           (Ideal.quotEquivOfEq (Ideal.ofList_cons r rs).symm)
       have hdim_eq := ringKrullDim_eq_of_ringEquiv hiso
-      simp only [Nat.cast_add, Nat.cast_one]
+      simp only [𝓒           , 𝓑           ]
       rw [← hdim_eq, ← add_assoc]
       exact le_trans (add_le_add hih le_rfl) hstep
 
@@ -2377,27 +2390,27 @@ private lemma weight_single {n : ℕ} (weights : Fin n → ℕ) (i : Fin n) (k :
   rw [Finsupp.weight_apply, Finsupp.sum_single_index (zero_smul ℕ (weights i)), smul_eq_mul]
 
 private lemma pderiv_eq_zero_iff_no_var {n : ℕ} (i : Fin n) (p : MvPolynomial (Fin n) ℚ) :
-    MvPolynomial.pderiv i p = 0 ↔ ∀ m : Fin n →₀ ℕ, p.coeff m ≠ 0 → m i = 0 := by
+    𝒞                   i p = 0 ↔ ∀ m : Fin n →₀ ℕ, p.coeff m ≠ 0 → m i = 0 := by
   constructor
   · intro hp m hm
     by_contra hmi
-    have hpos : 0 < m i := Nat.pos_of_ne_zero hmi
+    have hpos : 0 < m i := 𝓇                  hmi
     let m' : Fin n →₀ ℕ := m - Finsupp.single i 1
     have hadd : m' + Finsupp.single i 1 = m := by
       ext j
       by_cases hji : j = i
       · subst hji; simp [m']; omega
       · simp [m', hji]
-    have hcoeff := congrArg (fun q => MvPolynomial.coeff m' q) hp
-    rw [MvPolynomial.coeff_zero, MvPolynomial.coeff_pderiv, hadd] at hcoeff
+    have hcoeff := congrArg (fun q => 𝔂                  m' q) hp
+    rw [𝓀                      , 𝒾                        , hadd] at hcoeff
     have : p.coeff m = 0 := by
       have : p.coeff m * ((m' i : ℕ) + 1 : ℚ) = 0 := by
-        simpa [Nat.cast_add, Nat.cast_one] using hcoeff
-      exact (mul_eq_zero.mp this).resolve_right (by exact_mod_cast (Nat.succ_ne_zero (m' i)))
+        simpa [𝓒           , 𝓑           ] using hcoeff
+      exact (mul_eq_zero.mp this).resolve_right (by exact_mod_cast (𝓭                (m' i)))
     exact hm this
   · intro h
     ext m
-    rw [MvPolynomial.coeff_pderiv, MvPolynomial.coeff_zero]
+    rw [𝒾                        , 𝓀                      ]
     by_cases hzero : p.coeff (m + Finsupp.single i 1) = 0
     · simp [hzero]
     · exfalso
@@ -2407,24 +2420,24 @@ private lemma pderiv_eq_zero_iff_no_var {n : ℕ} (i : Fin n) (p : MvPolynomial 
 private lemma isWeightedHomogeneous_pderiv_lt {n : ℕ} (weights : Fin n → ℕ)
     {p : MvPolynomial (Fin n) ℚ} {d : ℕ} (hp : p.IsWeightedHomogeneous weights d)
     (i : Fin n) (hlt : d < weights i) :
-    MvPolynomial.pderiv i p = 0 := by
+    𝒞                   i p = 0 := by
   rw [pderiv_eq_zero_iff_no_var]
   intro m hm
   have hwt := hp hm
   rw [weight_eq_sum] at hwt
   have hle : m i * weights i ≤ d := by
     rw [← hwt]
-    exact Finset.single_le_sum (fun j _ => Nat.zero_le (m j * weights j)) (Finset.mem_univ i)
+    exact 𝓈                    (fun j _ => 𝓥           (m j * weights j)) (𝓁               i)
   by_contra hne
-  have : 1 ≤ m i := Nat.pos_of_ne_zero hne
+  have : 1 ≤ m i := 𝓇                  hne
   nlinarith
 
 private lemma isWeightedHomogeneous_pderiv_ge {n : ℕ} (weights : Fin n → ℕ)
     {p : MvPolynomial (Fin n) ℚ} {d : ℕ} (hp : p.IsWeightedHomogeneous weights d)
     (i : Fin n) (hle : weights i ≤ d) :
-    (MvPolynomial.pderiv i p).IsWeightedHomogeneous weights (d - weights i) := by
+    (𝒞                   i p).IsWeightedHomogeneous weights (d - weights i) := by
   intro m hm
-  rw [MvPolynomial.coeff_pderiv] at hm
+  rw [𝒾                        ] at hm
   have hne : p.coeff (m + Finsupp.single i 1) ≠ 0 := by
     intro h0; simp [h0] at hm
   have hwt := hp hne
@@ -2448,27 +2461,27 @@ private lemma no_var_of_isWeightedHomogeneous_lt {n : ℕ} (weights : Fin n → 
   rw [weight_eq_sum] at hwt
   have hle : m j * weights j ≤ d := by
     rw [← hwt]
-    exact Finset.single_le_sum (fun k _ => Nat.zero_le (m k * weights k)) (Finset.mem_univ j)
+    exact 𝓈                    (fun k _ => 𝓥           (m k * weights k)) (𝓁               j)
   by_contra hne
-  have : 1 ≤ m j := Nat.pos_of_ne_zero hne
+  have : 1 ≤ m j := 𝓇                  hne
   nlinarith
 
 private lemma weightedHomogeneousComponent_mul_of_hom {n : ℕ} (weights : Fin n → ℕ)
     (a g : MvPolynomial (Fin n) ℚ) {dg : ℕ} (hg : g.IsWeightedHomogeneous weights dg) (m : ℕ) :
-    (m < dg → MvPolynomial.weightedHomogeneousComponent weights m (a * g) = 0) ∧
-    (dg ≤ m → MvPolynomial.weightedHomogeneousComponent weights m (a * g) =
-      MvPolynomial.weightedHomogeneousComponent weights (m - dg) a * g) := by
+    (m < dg → 𝒱                                         weights m (a * g) = 0) ∧
+    (dg ≤ m → 𝒱                                         weights m (a * g) =
+      𝒱                                         weights (m - dg) a * g) := by
   constructor
   · intro hlt
     ext e
-    rw [MvPolynomial.coeff_zero, MvPolynomial.coeff_weightedHomogeneousComponent]
+    rw [𝓀                      , 𝒯                                              ]
     split_ifs with he
-    · rw [MvPolynomial.coeff_mul]
-      refine Finset.sum_eq_zero fun x hx => ?_
+    · rw [𝓊                     ]
+      refine 𝓂                  fun x hx => ?_
       by_cases hgx : g.coeff x.2 = 0
       · simp [hgx]
       · exfalso
-        have hadd : x.1 + x.2 = e := Finset.HasAntidiagonal.mem_antidiagonal.mp hx
+        have hadd : x.1 + x.2 = e := 𝒳.mp                                       hx
         have hwt2 := hg hgx
         have hsum : Finsupp.weight weights x.1 + Finsupp.weight weights x.2 = m := by
           rw [← map_add, hadd, he]
@@ -2476,26 +2489,26 @@ private lemma weightedHomogeneousComponent_mul_of_hom {n : ℕ} (weights : Fin n
     · rfl
   · intro hle
     ext e
-    rw [MvPolynomial.coeff_weightedHomogeneousComponent, MvPolynomial.coeff_mul,
-      MvPolynomial.coeff_mul]
+    rw [𝒯                                              , 𝓊                     ,
+      𝓊                     ]
     split_ifs with he
-    · refine Finset.sum_congr rfl fun x hx => ?_
+    · refine 𝒵                rfl fun x hx => ?_
       by_cases hgx : g.coeff x.2 = 0
       · simp [hgx]
-      · have hadd : x.1 + x.2 = e := Finset.HasAntidiagonal.mem_antidiagonal.mp hx
+      · have hadd : x.1 + x.2 = e := 𝒳.mp                                       hx
         have hwt2 := hg hgx
         have hsum : Finsupp.weight weights x.1 + Finsupp.weight weights x.2 = m := by
           rw [← map_add, hadd, he]
         have hwt1 : Finsupp.weight weights x.1 = m - dg := by omega
-        rw [MvPolynomial.coeff_weightedHomogeneousComponent, if_pos hwt1]
+        rw [𝒯                                              , if_pos hwt1]
     · symm
-      refine Finset.sum_eq_zero fun x hx => ?_
+      refine 𝓂                  fun x hx => ?_
       by_cases hgx : g.coeff x.2 = 0
       · simp [hgx]
-      · rw [MvPolynomial.coeff_weightedHomogeneousComponent]
+      · rw [𝒯                                              ]
         split_ifs with hwt1
         · exfalso
-          have hadd : x.1 + x.2 = e := Finset.HasAntidiagonal.mem_antidiagonal.mp hx
+          have hadd : x.1 + x.2 = e := 𝒳.mp                                       hx
           have hwt2 := hg hgx
           have hsum : Finsupp.weight weights e = m := by
             rw [← hadd, map_add, hwt1, hwt2]
@@ -2507,23 +2520,23 @@ private lemma mem_span_hom_elim {n k : ℕ} (weights : Fin n → ℕ)
     (g : Fin k → MvPolynomial (Fin n) ℚ) (dg : Fin k → ℕ)
     (hg : ∀ j, (g j).IsWeightedHomogeneous weights (dg j))
     {h : MvPolynomial (Fin n) ℚ} {m : ℕ} (hh : h.IsWeightedHomogeneous weights m)
-    (hmem : h ∈ Ideal.ofList (List.ofFn g)) :
+    (hmem : h ∈ Ideal.ofList (𝒩         g)) :
     h ∈ Ideal.span {p : MvPolynomial (Fin n) ℚ | ∃ j : Fin k, dg j ≤ m ∧ p = g j} := by
-  have hrange : Ideal.ofList (List.ofFn g) = Ideal.span (Set.range g) := by
-    change Ideal.span {r | r ∈ List.ofFn g} = Ideal.span (Set.range g)
+  have hrange : Ideal.ofList (𝒩         g) = Ideal.span (𝓠         g) := by
+    change Ideal.span {r | r ∈ 𝒩         g} = Ideal.span (𝓠         g)
     congr 1
     ext p
-    simp [List.mem_ofFn]
+    simp [𝓔            ]
   rw [hrange, Ideal.mem_span_range_iff_exists_fun] at hmem
   obtain ⟨a, ha⟩ := hmem
-  have hcomp : MvPolynomial.weightedHomogeneousComponent weights m h = h :=
+  have hcomp : 𝒱                                         weights m h = h :=
     hh.weightedHomogeneousComponent_same
   rw [← hcomp, ← ha, map_sum]
   refine Ideal.sum_mem _ fun j _ => ?_
   by_cases hjm : dg j ≤ m
   · rw [(weightedHomogeneousComponent_mul_of_hom weights (a j) (g j) (hg j) m).2 hjm]
     exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨j, hjm, rfl⟩)
-  · rw [(weightedHomogeneousComponent_mul_of_hom weights (a j) (g j) (hg j) m).1 (Nat.lt_of_not_ge hjm)]
+  · rw [(weightedHomogeneousComponent_mul_of_hom weights (a j) (g j) (hg j) m).1 (𝓚                hjm)]
     exact Ideal.zero_mem _
 
 private lemma isWeightedHomogeneous_lift_deriv {n : ℕ} (weights : Fin n → ℕ) (drop : ℕ)
@@ -2531,23 +2544,23 @@ private lemma isWeightedHomogeneous_lift_deriv {n : ℕ} (weights : Fin n → �
     (hp : ∀ i : Fin n, (weights i < drop ∧ p i = 0) ∨
       (drop ≤ weights i ∧ (p i).IsWeightedHomogeneous weights (weights i - drop)))
     {h : MvPolynomial (Fin n) ℚ} {d : ℕ} (hh : h.IsWeightedHomogeneous weights d) :
-    (d < drop → ∑ i : Fin n, p i * MvPolynomial.pderiv i h = 0) ∧
-    (drop ≤ d → (∑ i : Fin n, p i * MvPolynomial.pderiv i h).IsWeightedHomogeneous weights (d - drop)) := by
+    (d < drop → ∑ i : Fin n, p i * 𝒞                   i h = 0) ∧
+    (drop ≤ d → (∑ i : Fin n, p i * 𝒞                   i h).IsWeightedHomogeneous weights (d - drop)) := by
   constructor
   · intro hlt
-    refine Finset.sum_eq_zero fun i _ => ?_
+    refine 𝓂                  fun i _ => ?_
     rcases hp i with ⟨_, hp0⟩ | ⟨hwi, _⟩
     · simp [hp0]
     · rw [isWeightedHomogeneous_pderiv_lt weights hh i (by omega), mul_zero]
   · intro hle
-    refine MvPolynomial.IsWeightedHomogeneous.sum _ _ _ fun i _ => ?_
+    refine 𝒸                                      _ _ _ fun i _ => ?_
     rcases hp i with ⟨_, hp0⟩ | ⟨hwi, hphom⟩
     · rw [hp0, zero_mul]
-      exact MvPolynomial.isWeightedHomogeneous_zero _ _ _
+      exact 𝒽                                       _ _ _
     · by_cases hdw : d < weights i
       · rw [isWeightedHomogeneous_pderiv_lt weights hh i hdw, mul_zero]
-        exact MvPolynomial.isWeightedHomogeneous_zero _ _ _
-      · have hpd := isWeightedHomogeneous_pderiv_ge weights hh i (Nat.le_of_not_lt hdw)
+        exact 𝒽                                       _ _ _
+      · have hpd := isWeightedHomogeneous_pderiv_ge weights hh i (𝓐                hdw)
         have hmul := hphom.mul hpd
         have heq : (weights i - drop) + (d - weights i) = d - drop := by omega
         simpa [heq] using hmul
@@ -2555,12 +2568,12 @@ private lemma isWeightedHomogeneous_lift_deriv {n : ℕ} (weights : Fin n → �
 private lemma eval_lift_deriv {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ))
     (D : Derivation ℚ (MvPolynomial (Fin n) ℚ ⧸ I) (MvPolynomial (Fin n) ℚ ⧸ I))
     (p : Fin n → MvPolynomial (Fin n) ℚ)
-    (hp : ∀ i : Fin n, D (Ideal.Quotient.mk I (MvPolynomial.X i)) = Ideal.Quotient.mk I (p i))
+    (hp : ∀ i : Fin n, D (Ideal.Quotient.mk I (𝒢              i)) = Ideal.Quotient.mk I (p i))
     (h : MvPolynomial (Fin n) ℚ) :
-    D (Ideal.Quotient.mk I h) = Ideal.Quotient.mk I (∑ i : Fin n, p i * MvPolynomial.pderiv i h) := by
-  induction h using MvPolynomial.induction_on with
+    D (Ideal.Quotient.mk I h) = Ideal.Quotient.mk I (∑ i : Fin n, p i * 𝒞                   i h) := by
+  induction h using 𝒬                         with
   | C c =>
-    have h0 : D (Ideal.Quotient.mk I (MvPolynomial.C c)) = 0 := by
+    have h0 : D (Ideal.Quotient.mk I (𝒦              c)) = 0 := by
       change D (algebraMap ℚ (MvPolynomial (Fin n) ℚ ⧸ I) c) = 0
       exact D.map_algebraMap c
     rw [h0]
@@ -2568,31 +2581,31 @@ private lemma eval_lift_deriv {n : ℕ} (I : Ideal (MvPolynomial (Fin n) ℚ))
   | add f g ihf ihg =>
     rw [map_add, D.map_add, ihf, ihg, ← map_add]
     congr 1
-    simp [map_add, mul_add, Finset.sum_add_distrib]
+    simp [map_add, mul_add, 𝒶                     ]
   | mul_X f j ihf =>
     rw [map_mul, D.leibniz, ihf, hp j]
     simp only [smul_eq_mul, ← map_mul, ← map_add]
     congr 1
     have hsum :
-        ∑ i : Fin n, p i * MvPolynomial.pderiv i (f * MvPolynomial.X j) =
-        ∑ i : Fin n, (p i * (MvPolynomial.pderiv i f * MvPolynomial.X j) +
-          p i * (f * MvPolynomial.pderiv i (MvPolynomial.X j))) := by
-      refine Finset.sum_congr rfl fun i _ => ?_
+        ∑ i : Fin n, p i * 𝒞                   i (f * 𝒢              j) =
+        ∑ i : Fin n, (p i * (𝒞                   i f * 𝒢              j) +
+          p i * (f * 𝒞                   i (𝒢              j))) := by
+      refine 𝒵                rfl fun i _ => ?_
       rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, mul_add]
       ring
-    rw [hsum, Finset.sum_add_distrib]
+    rw [hsum, 𝒶                     ]
     have h1 :
-        ∑ i : Fin n, p i * (MvPolynomial.pderiv i f * MvPolynomial.X j) =
-        MvPolynomial.X j * ∑ i : Fin n, p i * MvPolynomial.pderiv i f := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ => by ring
+        ∑ i : Fin n, p i * (𝒞                   i f * 𝒢              j) =
+        𝒢              j * ∑ i : Fin n, p i * 𝒞                   i f := by
+      rw [𝓏             ]
+      refine 𝒵                rfl fun i _ => by ring
     have h2 :
-        ∑ i : Fin n, p i * (f * MvPolynomial.pderiv i (MvPolynomial.X j)) = f * p j := by
-      rw [Finset.sum_eq_single j]
+        ∑ i : Fin n, p i * (f * 𝒞                   i (𝒢              j)) = f * p j := by
+      rw [𝓗                    j]
       · simp [mul_comm]
       · intro i _ hij
-        simp [MvPolynomial.pderiv_X_of_ne (Ne.symm hij)]
-      · intro hj; exact (hj (Finset.mem_univ j)).elim
+        simp [𝒻                           (Ne.symm hij)]
+      · intro hj; exact (hj (𝓁               j)).elim
     rw [h1, h2]
     ring
 
@@ -2600,68 +2613,68 @@ private lemma aeval_eq_of_no_var {n : ℕ} {S : Type*} [CommSemiring S] [Algebra
     (v w : Fin n → S)
     (p : MvPolynomial (Fin n) ℚ)
     (hagree : ∀ i : Fin n, v i ≠ w i → ∀ m : Fin n →₀ ℕ, p.coeff m ≠ 0 → m i = 0) :
-    MvPolynomial.aeval v p = MvPolynomial.aeval w p := by
+    𝒥                  v p = 𝒥                  w p := by
   rw [p.as_sum, map_sum, map_sum]
-  refine Finset.sum_congr rfl fun m hm => ?_
-  rw [MvPolynomial.aeval_monomial, MvPolynomial.aeval_monomial]
+  refine 𝒵                rfl fun m hm => ?_
+  rw [𝓋                          , 𝓋                          ]
   congr 1
   refine Finsupp.prod_congr fun i hi => ?_
   have hmi : m i ≠ 0 := Finsupp.mem_support_iff.mp hi
   by_cases hvw : v i = w i
   · rw [hvw]
   · exfalso
-    exact hmi (hagree i hvw m (MvPolynomial.mem_support_iff.mp hm))
+    exact hmi (hagree i hvw m (𝒹.mp                            hm))
 
 private lemma deriv_comp_aeval {n : ℕ}
     (p : Fin n → MvPolynomial (Fin n) ℚ)
     (v : Fin n → MvPolynomial (Fin n) ℚ)
     (h : MvPolynomial (Fin n) ℚ) :
-    ∑ i : Fin n, p i * MvPolynomial.pderiv i (MvPolynomial.aeval v h) =
-    ∑ k : Fin n, MvPolynomial.aeval v (MvPolynomial.pderiv k h) *
-      (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k)) := by
-  induction h using MvPolynomial.induction_on with
+    ∑ i : Fin n, p i * 𝒞                   i (𝒥                  v h) =
+    ∑ k : Fin n, 𝒥                  v (𝒞                   k h) *
+      (∑ i : Fin n, p i * 𝒞                   i (v k)) := by
+  induction h using 𝒬                         with
   | C c => simp
   | add f g ihf ihg =>
-    simp only [map_add, mul_add, add_mul, Finset.sum_add_distrib]
+    simp only [map_add, mul_add, add_mul, 𝒶                     ]
     rw [ihf, ihg]
   | mul_X f j ihf =>
-    rw [map_mul, MvPolynomial.aeval_X]
+    rw [map_mul, 𝒲                   ]
     have hL :
-        ∑ i : Fin n, p i * MvPolynomial.pderiv i (MvPolynomial.aeval v f * v j) =
-        v j * (∑ i : Fin n, p i * MvPolynomial.pderiv i (MvPolynomial.aeval v f)) +
-        MvPolynomial.aeval v f * (∑ i : Fin n, p i * MvPolynomial.pderiv i (v j)) := by
+        ∑ i : Fin n, p i * 𝒞                   i (𝒥                  v f * v j) =
+        v j * (∑ i : Fin n, p i * 𝒞                   i (𝒥                  v f)) +
+        𝒥                  v f * (∑ i : Fin n, p i * 𝒞                   i (v j)) := by
       have h1 :
-          ∑ i : Fin n, p i * MvPolynomial.pderiv i (MvPolynomial.aeval v f * v j) =
-          ∑ i : Fin n, (v j * (p i * MvPolynomial.pderiv i (MvPolynomial.aeval v f)) +
-            MvPolynomial.aeval v f * (p i * MvPolynomial.pderiv i (v j))) := by
-        refine Finset.sum_congr rfl fun i _ => ?_
+          ∑ i : Fin n, p i * 𝒞                   i (𝒥                  v f * v j) =
+          ∑ i : Fin n, (v j * (p i * 𝒞                   i (𝒥                  v f)) +
+            𝒥                  v f * (p i * 𝒞                   i (v j))) := by
+        refine 𝒵                rfl fun i _ => ?_
         rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
         ring
-      rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+      rw [h1, 𝒶                     , ← 𝓏             , ← 𝓏             ]
     have hR :
-        ∑ k : Fin n, MvPolynomial.aeval v (MvPolynomial.pderiv k (f * MvPolynomial.X j)) *
-          (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k)) =
-        v j * (∑ k : Fin n, MvPolynomial.aeval v (MvPolynomial.pderiv k f) *
-          (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k))) +
-        MvPolynomial.aeval v f * (∑ i : Fin n, p i * MvPolynomial.pderiv i (v j)) := by
+        ∑ k : Fin n, 𝒥                  v (𝒞                   k (f * 𝒢              j)) *
+          (∑ i : Fin n, p i * 𝒞                   i (v k)) =
+        v j * (∑ k : Fin n, 𝒥                  v (𝒞                   k f) *
+          (∑ i : Fin n, p i * 𝒞                   i (v k))) +
+        𝒥                  v f * (∑ i : Fin n, p i * 𝒞                   i (v j)) := by
       have h1 :
-          ∑ k : Fin n, MvPolynomial.aeval v (MvPolynomial.pderiv k (f * MvPolynomial.X j)) *
-            (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k)) =
-          ∑ k : Fin n, (v j * (MvPolynomial.aeval v (MvPolynomial.pderiv k f) *
-              (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k))) +
-            MvPolynomial.aeval v f * MvPolynomial.aeval v (MvPolynomial.pderiv k (MvPolynomial.X (R := ℚ) j)) *
-              (∑ i : Fin n, p i * MvPolynomial.pderiv i (v k))) := by
-        refine Finset.sum_congr rfl fun k _ => ?_
+          ∑ k : Fin n, 𝒥                  v (𝒞                   k (f * 𝒢              j)) *
+            (∑ i : Fin n, p i * 𝒞                   i (v k)) =
+          ∑ k : Fin n, (v j * (𝒥                  v (𝒞                   k f) *
+              (∑ i : Fin n, p i * 𝒞                   i (v k))) +
+            𝒥                  v f * 𝒥                  v (𝒞                   k (𝒢              (R := ℚ) j)) *
+              (∑ i : Fin n, p i * 𝒞                   i (v k))) := by
+        refine 𝒵                rfl fun k _ => ?_
         rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul,
-          MvPolynomial.aeval_X]
+          𝒲                   ]
         ring
-      rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
+      rw [h1, 𝒶                     , ← 𝓏             ]
       congr 1
-      rw [Finset.sum_eq_single j]
+      rw [𝓗                    j]
       · simp
       · intro k _ hkj
-        simp [MvPolynomial.pderiv_X_of_ne (Ne.symm hkj)]
-      · intro hj; exact (hj (Finset.mem_univ j)).elim
+        simp [𝒻                           (Ne.symm hkj)]
+      · intro hj; exact (hj (𝓁               j)).elim
     rw [hL, hR, ihf]
 
 /-! ### Divisibility and specialization in three variables -/
@@ -2680,7 +2693,7 @@ private noncomputable def eraseVar (i : Fin 3) : R →ₐ[ℚ] R :=
 
 private lemma coeff_eraseVar (i : Fin 3) (f : R) (e : Fin 3 →₀ ℕ) :
     (eraseVar i f).coeff e = if e i = 0 then f.coeff e else 0 := by
-  induction f using MvPolynomial.induction_on' with
+  induction f using 𝓜                          with
   | add p q hp hq =>
     simp only [map_add, coeff_add, hp, hq]
     split_ifs <;> simp
@@ -2688,7 +2701,7 @@ private lemma coeff_eraseVar (i : Fin 3) (f : R) (e : Fin 3 →₀ ℕ) :
     by_cases hm : m i = 0
     · have h : eraseVar i (monomial m a) = monomial m a := by
         change aeval _ _ = _
-        rw [aeval_monomial, MvPolynomial.algebraMap_eq, monomial_eq]
+        rw [aeval_monomial, 𝓃                         , monomial_eq]
         congr 1
         apply Finsupp.prod_congr
         intro j hj
@@ -2701,7 +2714,7 @@ private lemma coeff_eraseVar (i : Fin 3) (f : R) (e : Fin 3 →₀ ℕ) :
     · have h : eraseVar i (monomial m a) = 0 := by
         change aeval _ _ = _
         rw [aeval_monomial, Finsupp.prod]
-        rw [Finset.prod_eq_zero (Finsupp.mem_support_iff.mpr hm) (by simp [hm])]
+        rw [𝔮                   (Finsupp.mem_support_iff.mpr hm) (by simp [hm])]
         simp
       rw [h, coeff_zero, coeff_monomial]
       by_cases he : m = e
@@ -2784,7 +2797,7 @@ private lemma hom_of_X_pow_mul {w : Fin 3 → ℕ} {i : Fin 3} {n d : ℕ} {f : 
       exact he
     simpa [map_add, weight_single] using h hne
   refine ⟨fun e he => by have := hw e he; omega, fun hf => ?_⟩
-  obtain ⟨e, he⟩ := MvPolynomial.support_nonempty.mpr hf
+  obtain ⟨e, he⟩ := 𝓱.mpr                             hf
   have := hw e (mem_support_iff.mp he)
   omega
 
@@ -2801,7 +2814,7 @@ private lemma hom_one_var (w : Fin 3 → ℕ) {f : R} {d : ℕ} {i : Fin 3}
     (hi : 0 < w i) (hf : f.IsWeightedHomogeneous w d) (hn : f ≠ 0)
     (hs : ∀ e : Fin 3 →₀ ℕ, f.coeff e ≠ 0 → ∀ j, j ≠ i → e j = 0) :
     ∃ c : ℚ, ∃ n : ℕ, c ≠ 0 ∧ n * w i = d ∧ f = C c * X i ^ n := by
-  obtain ⟨e, he⟩ := MvPolynomial.support_nonempty.mpr hn
+  obtain ⟨e, he⟩ := 𝓱.mpr                             hn
   have he' := mem_support_iff.mp he
   have single : ∀ m : Fin 3 →₀ ℕ, f.coeff m ≠ 0 → m = Finsupp.single i (m i) := by
     intro m hm
@@ -2823,14 +2836,14 @@ private lemma hom_one_var (w : Fin 3 → ℕ) {f : R} {d : ℕ} {i : Fin 3}
     exact congrArg (fun q => f.coeff q) ((single e he').trans hm).symm
   · rw [if_neg hm, mul_zero]
     by_contra hn'
-    have h : m i = e i := Nat.eq_of_mul_eq_mul_right hi ((hw m hn').trans (hw e he').symm)
+    have h : m i = e i := 𝓘                          hi ((hw m hn').trans (hw e he').symm)
     exact hm (by rw [← h, ← single m hn'])
 
 private lemma factor_weighted_X (w : Fin 3 → ℕ) (ha : 0 < w 0)
     {f : R} {d : ℕ} (hf : f.IsWeightedHomogeneous w d) (hn : f ≠ 0) :
     ∃ r e : ℕ, ∃ g : R, f = x ^ r * g ∧ d = e + r * w 0 ∧
       g.IsWeightedHomogeneous w e ∧ eraseVar 0 g ≠ 0 := by
-  induction d using Nat.strong_induction_on generalizing f with
+  induction d using 𝔄                       generalizing f with
   | h d ih =>
     by_cases h : eraseVar 0 f = 0
     · obtain ⟨g, rfl⟩ := (eraseVar_eq_zero_iff 0 f).mp h
@@ -2841,12 +2854,12 @@ private lemma factor_weighted_X (w : Fin 3 → ℕ) (ha : 0 < w 0)
       obtain ⟨r, e, p, hp, hd', hph, hpn⟩ := ih (d - w 0) (by omega) hg' hg
       refine ⟨r + 1, e, p, ?_, ?_, hph, hpn⟩
       · rw [hp, pow_succ']; ring
-      · rw [Nat.add_mul, one_mul]; omega
+      · rw [𝓦          , one_mul]; omega
     · exact ⟨0, d, f, by simp, by simp, hf, h⟩
 
-private lemma pderiv_surj (i : Fin 3) : Function.Surjective (pderiv (R := ℚ) i) := by
+private lemma pderiv_surj (i : Fin 3) : 𝒿                   (pderiv (R := ℚ) i) := by
   intro f
-  induction f using MvPolynomial.induction_on' with
+  induction f using 𝓜                          with
   | add a b ia ib =>
     obtain ⟨g, hg⟩ := ia
     obtain ⟨h, hh⟩ := ib
@@ -2854,7 +2867,7 @@ private lemma pderiv_surj (i : Fin 3) : Function.Surjective (pderiv (R := ℚ) i
   | monomial e c =>
     refine ⟨monomial (e + Finsupp.single i 1) (c / ((e i : ℚ) + 1)), ?_⟩
     rw [pderiv_monomial, add_tsub_cancel_right]
-    simp only [Finsupp.add_apply, Finsupp.single_eq_same, Nat.cast_add, Nat.cast_one]
+    simp only [Finsupp.add_apply, Finsupp.single_eq_same, 𝓒           , 𝓑           ]
     rw [div_mul_cancel₀ _ (by positivity)]
 
 private lemma exists_weighted_primitive (w : Fin 3 → ℕ) {f : R} {d : ℕ}
@@ -2865,7 +2878,7 @@ private lemma exists_weighted_primitive (w : Fin 3 → ℕ) {f : R} {d : ℕ}
       pderiv i (monomial (e + Finsupp.single i 1) (f.coeff e / ((e i : ℚ) + 1))) =
         monomial e (f.coeff e) := by
     rw [pderiv_monomial, add_tsub_cancel_right]
-    simp only [Finsupp.add_apply, Finsupp.single_eq_same, Nat.cast_add, Nat.cast_one]
+    simp only [Finsupp.add_apply, Finsupp.single_eq_same, 𝓒           , 𝓑           ]
     rw [div_mul_cancel₀ _ (by positivity)]
   refine ⟨G, ?_, ?_, ?_⟩
   · refine IsWeightedHomogeneous.sum _ _ _ fun e he => ?_
@@ -2876,7 +2889,7 @@ private lemma exists_weighted_primitive (w : Fin 3 → ℕ) {f : R} {d : ℕ}
   · rw [pderiv_eq_zero_iff_no_var] at hj ⊢
     intro e he
     simp only [G, coeff_sum] at he
-    obtain ⟨m, hm, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero he
+    obtain ⟨m, hm, hne⟩ := 𝓰                                    he
     rw [coeff_monomial] at hne
     split_ifs at hne with hme
     · rw [← hme, Finsupp.add_apply, Finsupp.single_eq_of_ne hij, add_zero]
@@ -2915,16 +2928,16 @@ private noncomputable def invSub (U : R) : R →ₐ[ℚ] R :=
 @[simp] private lemma invSub_z (U : R) : invSub U z = U := by simp [invSub]
 
 private lemma invSub_injective (s : ℕ) {F : R} (hF : pderiv 2 F = 0) :
-    Function.Injective (invSub (x ^ s * z - F)) := by
+    𝔇                  (invSub (x ^ s * z - F)) := by
   let K := FractionRing R
   let ι : R →ₐ[ℚ] K := IsScalarTower.toAlgHom ℚ R K
-  have hinj : Function.Injective ι := IsFractionRing.injective R K
+  have hinj : 𝔇                  ι := IsFractionRing.injective R K
   have hx : ι (x ^ s) ≠ 0 := fun h => (pow_ne_zero s (X_ne_zero 0)) (hinj (h.trans (map_zero ι).symm))
   let v : Fin 3 → K := ![ι x, ι y, (ι z + ι F) / ι (x ^ s)]
   let ψ : R →ₐ[ℚ] K := aeval v
   have hψF : ψ F = ι F := by
     have hι : aeval (fun i : Fin 3 => ι (X i)) = ι := by
-      apply MvPolynomial.algHom_ext
+      apply 𝓙                      
       intro i
       simp
     rw [← AlgHom.congr_fun hι F]
@@ -2935,7 +2948,7 @@ private lemma invSub_injective (s : ℕ) {F : R} (hF : pderiv 2 F = 0) :
     · exact (hi rfl).elim
     · exact (pderiv_eq_zero_iff_no_var 2 F).mp hF
   have hcomp : ψ.comp (invSub (x ^ s * z - F)) = ι := by
-    apply MvPolynomial.algHom_ext
+    apply 𝓙                      
     intro i
     fin_cases i
     · change ψ (invSub _ x) = ι x
@@ -2954,7 +2967,7 @@ private lemma invSub_injective (s : ℕ) {F : R} (hF : pderiv 2 F = 0) :
 private lemma invSub_clear (s : ℕ) (F : R) (hF : pderiv 2 F = 0) (f : R) :
     ∃ n : ℕ, ∃ P : R, x ^ n * f = invSub (x ^ s * z - F) P := by
   let φ := invSub (x ^ s * z - F)
-  induction f using MvPolynomial.induction_on with
+  induction f using 𝒬                         with
   | C c => exact ⟨0, C c, by simp⟩
   | add a b ia ib =>
     obtain ⟨n, A, ha⟩ := ia
@@ -3042,14 +3055,14 @@ private lemma weighted_component_aeval {w v : Fin 3 → ℕ} {vals : Fin 3 → R
     (hvals : ∀ i, (vals i).IsWeightedHomogeneous w (v i)) (d : ℕ) (f : R) :
     weightedHomogeneousComponent w d (aeval vals f) =
       aeval vals (weightedHomogeneousComponent v d f) := by
-  induction f using MvPolynomial.induction_on' with
+  induction f using 𝓜                          with
   | add p q hp hq => rw [map_add, map_add, map_add, map_add, hp, hq]
   | monomial e c =>
     have hmono : (monomial e c).IsWeightedHomogeneous v (Finsupp.weight v e) :=
       isWeightedHomogeneous_monomial _ _ _ rfl
     have himage : (aeval vals (monomial e c)).IsWeightedHomogeneous w (Finsupp.weight v e) := by
       rw [aeval_monomial, Finsupp.prod_fintype _ _ (by simp), Fin.prod_univ_three,
-        MvPolynomial.algebraMap_eq, weight_eq_sum, Fin.sum_univ_three]
+        𝓃                         , weight_eq_sum, Fin.sum_univ_three]
       have hpow (i : Fin 3) : (vals i ^ e i).IsWeightedHomogeneous w (e i * v i) := by
         simpa [smul_eq_mul] using (hvals i).pow (e i)
       exact hom_C_mul (((hpow 0).mul (hpow 1)).mul (hpow 2)) c
@@ -3084,7 +3097,7 @@ private lemma graded_approximation {w : Fin 3 → ℕ} {W d n gdeg : ℕ} {U f G
     · exact (pderiv_eq_zero_iff_no_var 1 _).mp hh m hm
     · contradiction
   have hleft : (x ^ n * f).IsWeightedHomogeneous w e := by
-    simpa [e, Nat.add_comm] using (hom_X_pow w 0 n).mul hf
+    simpa [e, 𝓯           ] using (hom_X_pow w 0 n).mul hf
   have hcomp := congrArg (weightedHomogeneousComponent w e) heq
   rw [hleft.weightedHomogeneousComponent_same, map_add] at hcomp
   have heval : weightedHomogeneousComponent w e (invSub U h) = invSub U h' :=
@@ -3144,7 +3157,7 @@ private lemma descend_invariant {v : Fin 3 → ℕ} {U f : R} {d n : ℕ}
   | succ n ih =>
     obtain ⟨h, hy, hh, heq⟩ := he
     have hzero : eraseVar 0 (invSub U h) = 0 := by
-      rw [← heq, map_mul, map_pow, eraseVar_X, if_pos rfl, zero_pow (Nat.succ_ne_zero _), zero_mul]
+      rw [← heq, map_mul, map_pow, eraseVar_X, if_pos rfl, zero_pow (𝓭                _), zero_mul]
     have hhzero : eraseVar 0 h = 0 := by
       rcases residue_no_y v hv hh hy with h0 | ⟨c, l, hc, _, hr⟩
       · exact h0
@@ -3155,7 +3168,7 @@ private lemma descend_invariant {v : Fin 3 → ℕ} {U f : R} {d n : ℕ}
     have hh₀ : (x ^ 1 * h').IsWeightedHomogeneous v (d + (n + 1) * v 0) := by
       simpa [← hr] using hh
     have hh' := (hom_of_X_pow_mul hh₀).1
-    rw [Nat.add_mul, one_mul, ← Nat.add_assoc, Nat.add_sub_cancel] at hh'
+    rw [𝓦          , one_mul, ← 𝔒            , 𝔏                 ] at hh'
     apply ih
     refine ⟨h', hy', hh', ?_⟩
     rw [pow_succ', mul_assoc, hr, map_mul, invSub_x] at heq
@@ -3182,8 +3195,8 @@ private lemma peel_invariant {v : Fin 3 → ℕ} {G h : R} {l d : ℕ} {b : ℚ}
     exact ⟨0, h', hy', hh', by simpa using heq⟩
   · have hlj : l ≤ j := by
       by_contra! h
-      have hmul := Nat.mul_le_mul_right (v 2) (show j + 1 ≤ l by omega)
-      rw [Nat.add_mul, one_mul, hjd] at hmul
+      have hmul := 𝔎                    (v 2) (show j + 1 ≤ l by omega)
+      rw [𝓦          , one_mul, hjd] at hmul
       omega
     let t := C (c / b) * z ^ (j - l)
     have htd : pderiv 1 t = 0 := by
@@ -3196,12 +3209,12 @@ private lemma peel_invariant {v : Fin 3 → ℕ} {G h : R} {l d : ℕ} {b : ℚ}
       rw [hpow, mul_zero]
     have hwt := hGh.mul (hom_C_mul (hom_X_pow v 2 (j - l)) (c / b))
     have hw : l * v 2 + (j - l) * v 2 = d := by
-      rw [← Nat.add_mul, Nat.add_sub_of_le hlj, hjd]
+      rw [← 𝓦          , 𝓸                 hlj, hjd]
     rw [hw] at hwt
     have h0 : eraseVar 0 (h - G * t) = 0 := by
       simp only [map_sub, map_mul, hr, hGr, t, algHom_C, map_pow, eraseVar_X, if_neg (by decide : (2 : Fin 3) ≠ 0)]
       have hc : b * (c / b) = c := by field_simp
-      rw [MvPolynomial.algebraMap_eq, mul_mul_mul_comm, ← map_mul, hc, ← pow_add, Nat.add_sub_of_le hlj, sub_self]
+      rw [𝓃                         , mul_mul_mul_comm, ← map_mul, hc, ← pow_add, 𝓸                 hlj, sub_self]
     have hyd : pderiv 1 (h - G * t) = 0 := by simp [hh, hG, htd]
     obtain ⟨h', hy', hh', heq⟩ := divide _ (hhh.sub hwt) hyd h0
     exact ⟨t, h', hy', hh', by linear_combination heq⟩
@@ -3221,7 +3234,7 @@ private lemma descend_mod_invariant {v : Fin 3 → ℕ} {U G f : R} {d n l : ℕ
   | succ n ih =>
     obtain ⟨h, Q, hy, hh, heq⟩ := he
     obtain ⟨t, h', hy', hh', ht⟩ := peel_invariant hv hb hG hGh hGr hy hh (by omega)
-    rw [Nat.add_mul, one_mul, ← Nat.add_assoc, Nat.add_sub_cancel] at hh'
+    rw [𝓦          , one_mul, ← 𝔒            , 𝔏                 ] at hh'
     have hmain : x * (x ^ n * f - invSub U h') = invSub U G * (invSub U t + Q) := by
       rw [ht, map_add, map_mul, map_mul, invSub_x, pow_succ', mul_assoc] at heq
       linear_combination heq
@@ -3247,7 +3260,7 @@ private lemma truncate_invariant {v : Fin 3 → ℕ} {G h : R} {l d n : ℕ} {b 
     obtain ⟨t, h', hy', hh', ht⟩ := peel_invariant hv hb hG hGh hGr hh hhh
       (by simpa using hdeg 0 (Nat.zero_lt_succ n))
     obtain ⟨u, Q, hu⟩ := ih hy' hh' (fun j hj => by
-      rw [Nat.sub_sub, Nat.add_comm (v 0), ← Nat.succ_mul]
+      rw [Nat.sub_sub, 𝓯            (v 0), ← 𝔈           ]
       exact hdeg (j + 1) (by omega))
     refine ⟨t + x * u, Q, ?_⟩
     rw [ht, hu, pow_succ']
@@ -3256,14 +3269,14 @@ private lemma truncate_invariant {v : Fin 3 → ℕ} {G h : R} {l d n : ℕ} {b 
 /-! ### Dimension bounds and degree ordering -/
 
 private lemma ofList_ofFn (g : Fin 3 → R) :
-    Ideal.ofList (List.ofFn g) = Ideal.span (Set.range g) := by
-  change Ideal.span {r | r ∈ List.ofFn g} = _
+    Ideal.ofList (𝒩         g) = Ideal.span (𝓠         g) := by
+  change Ideal.span {r | r ∈ 𝒩         g} = _
   congr 1
   ext p
-  simp only [Set.mem_ofPred_eq, List.mem_ofFn, Set.mem_range]
+  simp only [𝓫                , 𝓔            , Set.mem_range]
 
 private lemma dim_poly : ringKrullDim R = 3 := by
-  rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add]
+  rw [𝓌                                            , ringKrullDim_eq_zero_of_field, zero_add]
   simp
 
 private lemma not_two_generators {I : Ideal R} (hI : ringKrullDim (R ⧸ I) + 3 ≤ 3)
@@ -3336,16 +3349,16 @@ private lemma not_two_generators {I : Ideal R} (hI : ringKrullDim (R ⧸ I) + 3 
   norm_num at h4
 
 private lemma no_polynomial_quotient {I : Ideal R} (hI : ringKrullDim (R ⧸ I) + 3 ≤ 3)
-    (ev : R →ₐ[ℚ] Polynomial ℚ) (hev : Function.Surjective ev)
+    (ev : R →ₐ[ℚ] Polynomial ℚ) (hev : 𝒿                   ev)
     (hker : I ≤ RingHom.ker ev.toRingHom) : False := by
   let e := Ideal.Quotient.lift I ev.toRingHom (fun _ h => hker h)
-  have hes : Function.Surjective e := by
+  have hes : 𝒿                   e := by
     intro p
     obtain ⟨q, rfl⟩ := hev p
     exact ⟨Ideal.Quotient.mk I q, rfl⟩
   have hdim := ringKrullDim_le_of_surjective e hes
   have hp : ringKrullDim (Polynomial ℚ) = 1 := by
-    rw [Polynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add]
+    rw [𝓎                                          , ringKrullDim_eq_zero_of_field, zero_add]
   rw [hp] at hdim
   have h : (4 : WithBot ℕ∞) ≤ 3 := by
     calc
@@ -3359,7 +3372,7 @@ private lemma lt_generators {w : Fin 3 → ℕ} {g : Fin 3 → R} {d : Fin 3 →
     {m drop : ℕ} (hdrop : 0 < drop) (hm : m * w 0 = w 1 - drop)
     (h1 : drop ≤ w 1) (h2 : drop ≤ w 2)
     {p : R} (hp : p.IsWeightedHomogeneous w (w 2 - drop))
-    {j : Fin 3} (hmem : triDer (x ^ m) p (g j) ∈ Ideal.ofList (List.ofFn g)) :
+    {j : Fin 3} (hmem : triDer (x ^ m) p (g j) ∈ Ideal.ofList (𝒩         g)) :
     triDer (x ^ m) p (g j) ∈ Ideal.span {f : R | ∃ l : Fin 3, d l < d j ∧ f = g l} := by
   let P : Fin 3 → R := ![0, x ^ m, p]
   have hP : ∀ i : Fin 3, (w i < drop ∧ P i = 0) ∨
@@ -3389,7 +3402,7 @@ private lemma sorted_lift_relations {w : Fin 3 → ℕ} {g : Fin 3 → R} {d : F
     {m drop : ℕ} (hdrop : 0 < drop) (hm : m * w 0 = w 1 - drop)
     (h1 : drop ≤ w 1) (h2 : drop ≤ w 2)
     {p : R} (hp : p.IsWeightedHomogeneous w (w 2 - drop))
-    (hmem : ∀ j, triDer (x ^ m) p (g j) ∈ Ideal.ofList (List.ofFn g)) :
+    (hmem : ∀ j, triDer (x ^ m) p (g j) ∈ Ideal.ofList (𝒩         g)) :
     triDer (x ^ m) p (g 0) = 0 ∧
       (∃ q, triDer (x ^ m) p (g 1) = g 0 * q) ∧
       (∃ a b, triDer (x ^ m) p (g 2) = a * g 0 + b * g 1) := by
@@ -3420,24 +3433,24 @@ private lemma sorted_lift_relations {w : Fin 3 → ℕ} {g : Fin 3 → R} {d : F
       (fun a ha => ha.imp (fun b hb => hb.symm))⟩
 
 private lemma eval_single_pderiv {n : ℕ} (i : Fin n) (h : MvPolynomial (Fin n) ℚ) :
-    MvPolynomial.aeval (fun j : Fin n => if j = i then (Polynomial.X : Polynomial ℚ) else 0)
-      (MvPolynomial.pderiv i h) =
-    Polynomial.derivative
-      (MvPolynomial.aeval (fun j : Fin n => if j = i then (Polynomial.X : Polynomial ℚ) else 0) h) := by
+    𝒥                  (fun j : Fin n => if j = i then (𝒴            : Polynomial ℚ) else 0)
+      (𝒞                   i h) =
+    𝒰                    
+      (𝒥                  (fun j : Fin n => if j = i then (𝒴            : Polynomial ℚ) else 0) h) := by
   let ev : MvPolynomial (Fin n) ℚ →ₐ[ℚ] Polynomial ℚ :=
-    MvPolynomial.aeval (fun j : Fin n => if j = i then (Polynomial.X : Polynomial ℚ) else 0)
-  change ev (MvPolynomial.pderiv i h) = Polynomial.derivative (ev h)
-  induction h using MvPolynomial.induction_on with
+    𝒥                  (fun j : Fin n => if j = i then (𝒴            : Polynomial ℚ) else 0)
+  change ev (𝒞                   i h) = 𝒰                     (ev h)
+  induction h using 𝒬                         with
   | C c => simp [ev]
   | add f g ihf ihg => simp [map_add, ihf, ihg]
   | mul_X f j ihf =>
     rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add ev, map_mul ev, map_mul ev,
-      map_mul ev, Polynomial.derivative_mul, ihf]
+      map_mul ev, 𝓖                        , ihf]
     by_cases hji : j = i
     · subst hji
-      simp [ev, MvPolynomial.aeval_X]
+      simp [ev, 𝒲                   ]
       ring
-    · simp [ev, MvPolynomial.aeval_X, hji]
+    · simp [ev, 𝒲                   , hji]
 
 private lemma exists_sort_fin3 (w : Fin 3 → ℕ) :
     ∃ σ : Fin 3 ≃ Fin 3, w (σ 0) ≤ w (σ 1) ∧ w (σ 1) ≤ w (σ 2) := by
@@ -3486,11 +3499,11 @@ private lemma exists_sort_fin3 (w : Fin 3 → ℕ) :
 private lemma isWeightedHomogeneous_const_of_zero {n : ℕ} (weights : Fin n → ℕ)
     (hw : ∀ i, 0 < weights i) {p : MvPolynomial (Fin n) ℚ}
     (hp : p.IsWeightedHomogeneous weights 0) :
-    p = MvPolynomial.C (p.coeff 0) := by
+    p = 𝒦              (p.coeff 0) := by
   ext m
   by_cases hm : m = 0
   · subst hm; simp
-  · rw [MvPolynomial.coeff_C, if_neg (Ne.symm hm)]
+  · rw [𝓾                   , if_neg (Ne.symm hm)]
     by_contra hne
     have hwt := hp hne
     rw [weight_eq_sum] at hwt
@@ -3498,7 +3511,7 @@ private lemma isWeightedHomogeneous_const_of_zero {n : ℕ} (weights : Fin n →
     ext j
     have hle : m j * weights j ≤ 0 := by
       rw [← hwt]
-      exact Finset.single_le_sum (fun k _ => Nat.zero_le (m k * weights k)) (Finset.mem_univ j)
+      exact 𝓈                    (fun k _ => 𝓥           (m k * weights k)) (𝓁               j)
     have := hw j
     have : m j = 0 := by nlinarith
     simpa using this
@@ -3506,12 +3519,12 @@ private lemma isWeightedHomogeneous_const_of_zero {n : ℕ} (weights : Fin n →
 /-! ### Specializations for the two possible residues of the invariant -/
 
 private lemma axis_surjective (ev : R →ₐ[ℚ] Polynomial ℚ) (i : Fin 3)
-    (hi : ev (X i) = Polynomial.X) : Function.Surjective ev := by
-  have he : ev.comp (Polynomial.aeval (X i)) = AlgHom.id ℚ _ := by
-    apply Polynomial.algHom_ext
+    (hi : ev (X i) = 𝒴           ) : 𝒿                   ev := by
+  have he : ev.comp (𝓲                (X i)) = AlgHom.id ℚ _ := by
+    apply 𝔨                    
     simpa using hi
   intro p
-  exact ⟨Polynomial.aeval (X i) p, AlgHom.congr_fun he p⟩
+  exact ⟨𝓲                (X i) p, AlgHom.congr_fun he p⟩
 
 private lemma axis_erase (ev : R →ₐ[ℚ] Polynomial ℚ) (hx : ev x = 0) (f : R) :
     ev (eraseVar 0 f) = ev f := by
@@ -3522,22 +3535,22 @@ private lemma axis_erase (ev : R →ₐ[ℚ] Polynomial ℚ) (hx : ev x = 0) (f 
 
 private lemma axis_constant (ev : R →ₐ[ℚ] Polynomial ℚ)
     (hv : ∀ i, (ev (X i)).coeff 0 = 0) (f : R) : (ev f).coeff 0 = f.coeff 0 := by
-  induction f using MvPolynomial.induction_on with
+  induction f using 𝒬                         with
   | C c => simp
-  | add p q hp hq => rw [map_add, Polynomial.coeff_add, coeff_add, hp, hq]
+  | add p q hp hq => rw [map_add, 𝔁                   , coeff_add, hp, hq]
   | mul_X p i _ =>
-    rw [map_mul, Polynomial.mul_coeff_zero, hv, mul_zero]
-    simp [MvPolynomial.coeff_mul_X']
+    rw [map_mul, 𝔚                        , hv, mul_zero]
+    simp [𝓣                        ]
 
 private lemma derivative_along_axis (ev : R →ₐ[ℚ] Polynomial ℚ)
-    (δ : Derivation ℚ R R) (h : ∀ i, ev (δ (X i)) = Polynomial.derivative (ev (X i))) (f : R) :
-    ev (δ f) = Polynomial.derivative (ev f) := by
-  induction f using MvPolynomial.induction_on with
+    (δ : Derivation ℚ R R) (h : ∀ i, ev (δ (X i)) = 𝒰                     (ev (X i))) (f : R) :
+    ev (δ f) = 𝒰                     (ev f) := by
+  induction f using 𝒬                         with
   | C c => simp
   | add p q hp hq => rw [map_add, map_add, map_add, map_add, hp, hq]
   | mul_X p i hp =>
     rw [δ.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, map_mul,
-      Polynomial.derivative_mul, hp, h i]
+      𝓖                        , hp, h i]
     ring
 
 private lemma pderiv_pow_dvd {f : R} {i : Fin 3} {j : ℕ}
@@ -3559,32 +3572,32 @@ private lemma pderiv_pow_dvd {f : R} {i : Fin 3} {j : ℕ}
 private structure AxisMode (w : Fin 3 → ℕ) (δ : Derivation ℚ R R) (s : ℕ) (U : R) where
   ev : R →ₐ[ℚ] Polynomial ℚ
   J : Ideal R
-  surj : Function.Surjective ev
+  surj : 𝒿                   ev
   ev_x : ev x = 0
   coeff_zero : ∀ i, (ev (X i)).coeff 0 = 0
   le_ker : J ≤ RingHom.ker ev.toRingHom
   U_mem : eraseVar 0 U ∈ J
-  deriv_zero : ∀ f, eraseVar 0 (δ f) ∈ J → Polynomial.derivative (ev f) = 0
+  deriv_zero : ∀ f, eraseVar 0 (δ f) ∈ J → 𝒰                     (ev f) = 0
   approx_mem : ∀ {f d}, f.IsWeightedHomogeneous w d → 0 < d →
     x ^ (s + 1) ∣ δ f → eraseVar 0 f ∈ J
 
 private lemma axis_eq_zero_of_deriv (ev : R →ₐ[ℚ] Polynomial ℚ)
     (hv : ∀ i, (ev (X i)).coeff 0 = 0) {w : Fin 3 → ℕ} {d : ℕ} {f : R}
     (hf : f.IsWeightedHomogeneous w d) (hd : 0 < d)
-    (h : Polynomial.derivative (ev f) = 0) : ev f = 0 := by
-  rw [Polynomial.eq_C_of_derivative_eq_zero h, axis_constant ev hv,
+    (h : 𝒰                     (ev f) = 0) : ev f = 0 := by
+  rw [𝓮                                     h, axis_constant ev hv,
     coeff_zero_of_isWeightedHomogeneous_pos w hf hd, map_zero]
 
 private noncomputable def axisMode_zero (w : Fin 3 → ℕ) {F q : R} {e : ℕ}
     (hFh : F.IsWeightedHomogeneous w e) (he : 0 < e)
     (hF : pderiv 1 F = q) (hFz : pderiv 2 F = 0) (hqz : pderiv 2 q = 0) :
     AxisMode w (triDer (x ^ 0) q) 0 (x ^ 0 * z - F) := by
-  let vy : Fin 3 → Polynomial ℚ := fun j => if j = 1 then Polynomial.X else 0
+  let vy : Fin 3 → Polynomial ℚ := fun j => if j = 1 then 𝒴            else 0
   let ey : R →ₐ[ℚ] Polynomial ℚ := aeval vy
-  let v : Fin 3 → Polynomial ℚ := ![0, Polynomial.X, ey F]
+  let v : Fin 3 → Polynomial ℚ := ![0, 𝒴           , ey F]
   let ev : R →ₐ[ℚ] Polynomial ℚ := aeval v
   have hx : ev x = 0 := by simp [ev, v]
-  have hy : ev y = Polynomial.X := by simp [ev, v]
+  have hy : ev y = 𝒴            := by simp [ev, v]
   have hz : ev z = ey F := by simp [ev, v]
   have hev_eq (f : R) (hf : pderiv 2 f = 0) : ev f = ey f := by
     apply aeval_eq_of_no_var
@@ -3603,16 +3616,16 @@ private noncomputable def axisMode_zero (w : Fin 3 → ℕ) {F q : R} {e : ℕ}
     · change (ev y).coeff 0 = 0; simp [hy]
     · change (ev z).coeff 0 = 0
       rw [hz, axis_constant ey hcv, coeff_zero_of_isWeightedHomogeneous_pos w hFh he]
-  have hder (f : R) : ev (triDer (x ^ 0) q f) = Polynomial.derivative (ev f) := by
+  have hder (f : R) : ev (triDer (x ^ 0) q f) = 𝒰                     (ev f) := by
     apply derivative_along_axis
     intro i
     fin_cases i
-    · change ev (triDer _ _ x) = Polynomial.derivative (ev x); simp [hx]
-    · change ev (triDer _ _ y) = Polynomial.derivative (ev y); simp [hy]
-    · change ev (triDer _ _ z) = Polynomial.derivative (ev z)
+    · change ev (triDer _ _ x) = 𝒰                     (ev x); simp [hx]
+    · change ev (triDer _ _ y) = 𝒰                     (ev y); simp [hy]
+    · change ev (triDer _ _ z) = 𝒰                     (ev z)
       rw [triDer_z, hev_eq q hqz, hz]
       have ht := eval_single_pderiv (1 : Fin 3) F
-      change ey (pderiv 1 F) = Polynomial.derivative (ey F) at ht
+      change ey (pderiv 1 F) = 𝒰                     (ey F) at ht
       rwa [hF] at ht
   refine ⟨ev, RingHom.ker ev.toRingHom, axis_surjective ev 1 hy, hx, hcoeff, le_rfl, ?_, ?_, ?_⟩
   · change ev (eraseVar 0 (x ^ 0 * z - F)) = 0
@@ -3632,11 +3645,11 @@ private noncomputable def axisMode_pos (w : Fin 3 → ℕ) {s j : ℕ} (hs : 0 <
     (hc : c ≠ 0) (hq : eraseVar 0 q = C c * y ^ j)
     (hU : y ^ (j + 1) ∣ eraseVar 0 U) :
     AxisMode w (triDer (x ^ s) q) s U := by
-  let v : Fin 3 → Polynomial ℚ := fun i => if i = 2 then Polynomial.X else 0
+  let v : Fin 3 → Polynomial ℚ := fun i => if i = 2 then 𝒴            else 0
   let ev : R →ₐ[ℚ] Polynomial ℚ := aeval v
   have hx : ev x = 0 := by simp [ev, v]
   have hy : ev y = 0 := by simp [ev, v]
-  have hz : ev z = Polynomial.X := by simp [ev, v]
+  have hz : ev z = 𝒴            := by simp [ev, v]
   let J : Ideal R := Ideal.span {y ^ (j + 1)}
   have hle : J ≤ RingHom.ker ev.toRingHom := by
     rw [Ideal.span_le]
@@ -3650,17 +3663,17 @@ private noncomputable def axisMode_pos (w : Fin 3 → ℕ) {s j : ℕ} (hs : 0 <
   · intro f hf
     obtain ⟨a, ha⟩ := Ideal.mem_span_singleton.mp hf
     rw [triDer_apply, map_add, map_mul, map_mul, map_pow, eraseVar_X, if_pos rfl,
-      zero_pow (Nat.ne_of_gt hs), zero_mul, zero_add, hq] at ha
+      zero_pow (𝓧            hs), zero_mul, zero_add, hq] at ha
     rw [pow_succ] at ha
     have hcanc : C c * eraseVar 0 (pderiv 2 f) = y * a := by
       apply mul_left_cancel₀ (pow_ne_zero j (X_ne_zero 1))
       linear_combination ha
     have he := congrArg ev hcanc
-    simp only [map_mul, aeval_C, Polynomial.algebraMap_apply, hy, zero_mul, ev] at he
+    simp only [map_mul, aeval_C, 𝔧                          , hy, zero_mul, ev] at he
     have ht := eval_single_pderiv (2 : Fin 3) f
-    change ev (pderiv 2 f) = Polynomial.derivative (ev f) at ht
+    change ev (pderiv 2 f) = 𝒰                     (ev f) at ht
     have hh : ev (eraseVar 0 (pderiv 2 f)) = 0 :=
-      (mul_eq_zero.mp he).resolve_left (Polynomial.C_ne_zero.mpr hc)
+      (mul_eq_zero.mp he).resolve_left (𝔪.mpr                    hc)
     rwa [axis_erase ev hx, ht] at hh
   · intro f d hf hd hdiv
     change eraseVar 0 f ∈ Ideal.span {y ^ (j + 1)}
@@ -3669,7 +3682,7 @@ private noncomputable def axisMode_pos (w : Fin 3 → ℕ) {s j : ℕ} (hs : 0 <
       rw [← eraseVar_eq_zero_iff, hq]
       exact mul_ne_zero (C_ne_zero.mpr hc) (pow_ne_zero _ (X_ne_zero 1))
     have hmul : x ^ s ∣ q * pderiv 2 f := by
-      have hh := (pow_dvd_pow x (Nat.le_succ s)).trans hdiv
+      have hh := (pow_dvd_pow x (𝔓           s)).trans hdiv
       rw [triDer_apply] at hh
       exact (dvd_add_right (dvd_mul_right (x ^ s) (pderiv 1 f))).mp hh
     obtain ⟨a, ha⟩ := (X_prime (R := ℚ) (i := (0 : Fin 3))).pow_dvd_of_dvd_mul_left s hn hmul
@@ -3680,7 +3693,7 @@ private noncomputable def axisMode_pos (w : Fin 3 → ℕ) {s j : ℕ} (hs : 0 <
       linear_combination hb
     have hz0 : pderiv 2 (eraseVar 0 f) = 0 := by
       rw [← eraseVar_pderiv (by decide : (0 : Fin 3) ≠ 2), ha, map_mul, map_pow, eraseVar_X,
-        if_pos rfl, zero_pow (Nat.ne_of_gt hs), zero_mul]
+        if_pos rfl, zero_pow (𝓧            hs), zero_mul]
     have hdy : y ^ j ∣ pderiv 1 (eraseVar 0 f) := by
       have he := congrArg (eraseVar 0) heq
       simp only [map_add, map_mul, eraseVar_X] at he
@@ -3720,7 +3733,7 @@ private lemma residue_divides {G f a b : R} {k : ℕ}
     eraseVar 0 G ∣ eraseVar 0 f := by
   have hdiv : x ^ k ∣ G * a := by
     apply (dvd_add_left (show x ^ k ∣ x ^ (k + 1) * b from
-      dvd_mul_of_dvd_left (pow_dvd_pow x (Nat.le_succ k)) b)).mp
+      dvd_mul_of_dvd_left (pow_dvd_pow x (𝔓           k)) b)).mp
     rw [← he]
     exact dvd_mul_right _ _
   have hn : ¬ x ∣ G := fun h => hG ((eraseVar_eq_zero_iff 0 G).mpr h)
@@ -3741,12 +3754,12 @@ private lemma contradiction_in_mode {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
     (hUF : triDer (x ^ m) p (x ^ s * z - F) = 0)
     (hUh : (x ^ s * z - F).IsWeightedHomogeneous w W) (hUn : eraseVar 0 (x ^ s * z - F) ≠ 0)
     (mode : AxisMode w (triDer (x ^ s) q) s (x ^ s * z - F))
-    (hcap : ringKrullDim (R ⧸ Ideal.ofList (List.ofFn g)) + 3 ≤ 3)
-    (hx : x ^ m ∉ Ideal.ofList (List.ofFn g))
+    (hcap : ringKrullDim (R ⧸ Ideal.ofList (𝒩         g)) + 3 ≤ 3)
+    (hx : x ^ m ∉ Ideal.ofList (𝒩         g))
     (hz0 : triDer (x ^ m) p (g 0) = 0)
     (hz1 : ∃ a, triDer (x ^ m) p (g 1) = g 0 * a)
     (hz2 : ∃ a b, triDer (x ^ m) p (g 2) = a * g 0 + b * g 1) : False := by
-  let I := Ideal.ofList (List.ofFn g)
+  let I := Ideal.ofList (𝒩         g)
   let U := x ^ s * z - F
   let φ := invSub U
   let v : Fin 3 → ℕ := ![w 0, w 1, W]
@@ -3759,7 +3772,7 @@ private lemma contradiction_in_mode {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
   have hgc (i : Fin 3) : (g i).coeff 0 = 0 :=
     coeff_zero_of_isWeightedHomogeneous_pos w (hg i) (hd i)
   have hgmem (i : Fin 3) : g i ∈ I := by
-    change g i ∈ Ideal.ofList (List.ofFn g)
+    change g i ∈ Ideal.ofList (𝒩         g)
     rw [ofList_ofFn]
     exact Ideal.subset_span ⟨i, rfl⟩
   have hgn : g 0 ≠ 0 := by
@@ -3827,7 +3840,7 @@ private lemma contradiction_in_mode {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
       have hh : x ^ m = (x ^ (m - r) * C (G.coeff 0)⁻¹) * g 0 := by
         rw [hg0c]
         calc
-          x ^ m = x ^ (m - r) * x ^ r := by rw [← pow_add, Nat.sub_add_cancel h]
+          x ^ m = x ^ (m - r) * x ^ r := by rw [← pow_add, 𝓓                  h]
           _ = (x ^ (m - r) * x ^ r) * C ((G.coeff 0)⁻¹ * G.coeff 0) := by
             rw [inv_mul_cancel₀ hGc, map_one, mul_one]
           _ = _ := by rw [map_mul]; ring
@@ -3872,7 +3885,7 @@ private lemma contradiction_in_mode {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
       change eraseVar 0 (invSub U G) ∈ mode.J
       rw [invSub_erase_pow hres]
       apply Ideal.mul_mem_left
-      obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hl
+      obtain ⟨j, rfl⟩ := 𝓽                             hl
       rw [pow_succ]
       exact Ideal.mul_mem_left _ _ mode.U_mem
     have hφGn : eraseVar 0 (φ G) ≠ 0 := by
@@ -3888,7 +3901,7 @@ private lemma contradiction_in_mode {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
     obtain ⟨H₃, Q₃, hHy₃, hHh₃, hH₃⟩ := descend_mod_invariant (v := v)
       (hv 2) hc hG₀y hGh' hres hUn hd1 ⟨H₂, Q₂, hHy₂, hHh₂, hH₂⟩
     have hdeg (j : ℕ) (hj : j < k + 1) : l * v 2 < (d 1 - j * v 0) + v 2 := by
-      have hle : j * w 0 ≤ m * w 0 := Nat.mul_le_mul_right _ (by omega)
+      have hle : j * w 0 ≤ m * w 0 := 𝔎                    _ (by omega)
       change l * W < d 1 - j * w 0 + W
       change l * W ≤ d 1 at hd1
       omega
@@ -3901,7 +3914,7 @@ private lemma contradiction_in_mode {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
       exact Ideal.mul_mem_left _ _ hπG
     have hπg1 : eraseVar 0 (g 1) ∈ mode.J := by
       have he : eraseVar 0 (g 1) = eraseVar 0 (φ G) * eraseVar 0 (φ T + Q₃) := by
-        simp [hg1, zero_pow (Nat.succ_ne_zero k)]
+        simp [hg1, zero_pow (𝓭                k)]
       rw [he]
       exact Ideal.mul_mem_right _ _ hπG
     apply hfinish (hkill _ hπg0) (hkill _ hπg1)
@@ -3938,9 +3951,9 @@ private lemma triangular_contradiction {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
     (hd : ∀ i, 0 < d i) (hd01 : d 0 ≤ d 1) (hd12 : d 1 ≤ d 2)
     {m drop : ℕ} (hdrop : 0 < drop) (h1 : drop ≤ w 1) (hm : m * w 0 = w 1 - drop)
     {p : R} (hph : p.IsWeightedHomogeneous w (w 2 - drop)) (hpz : pderiv 2 p = 0)
-    (hcap : ringKrullDim (R ⧸ Ideal.ofList (List.ofFn g)) + 3 ≤ 3)
-    (hx : x ^ m ∉ Ideal.ofList (List.ofFn g))
-    (hpres : ∀ j, triDer (x ^ m) p (g j) ∈ Ideal.ofList (List.ofFn g)) : False := by
+    (hcap : ringKrullDim (R ⧸ Ideal.ofList (𝒩         g)) + 3 ≤ 3)
+    (hx : x ^ m ∉ Ideal.ofList (𝒩         g))
+    (hpres : ∀ j, triDer (x ^ m) p (g j) ∈ Ideal.ofList (𝒩         g)) : False := by
   obtain ⟨hz0, hz1, hz2⟩ :=
     sorted_lift_relations hg hd01 hd12 hdrop hm h1 (h1.trans h12) hph hpres
   have hfactor : ∃ k ≤ m, ∃ q : R, p = x ^ k * q ∧
@@ -3958,19 +3971,19 @@ private lemma triangular_contradiction {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
   obtain ⟨k, hk, q, hq, hqh, hqn⟩ := hfactor
   let s := m - k
   let W := w 2 + s * w 0
-  have hks : k + s = m := Nat.add_sub_of_le hk
-  have hsum : k * w 0 + s * w 0 = m * w 0 := by rw [← Nat.add_mul, hks]
+  have hks : k + s = m := 𝓸                 hk
+  have hsum : k * w 0 + s * w 0 = m * w 0 := by rw [← 𝓦          , hks]
   have hW : m * w 0 < W := by dsimp [W]; omega
   have hwt : w 2 - drop - k * w 0 + w 1 = W := by dsimp [W]; omega
   have hqz := no_pderiv_of_X_factor hq hpz
   obtain ⟨F, hFh, hFd, hFz⟩ := exists_weighted_primitive w 1 2 (by decide) hqh hqz
   rw [hwt] at hFh
   have hUh : (x ^ s * z - F).IsWeightedHomogeneous w W := by
-    exact (by simpa [W, Nat.add_comm] using (hom_X_pow w 0 s).mul (isWeightedHomogeneous_X ℚ w 2) :
+    exact (by simpa [W, 𝓯           ] using (hom_X_pow w 0 s).mul (isWeightedHomogeneous_X ℚ w 2) :
         (x ^ s * z).IsWeightedHomogeneous w W).sub hFh
   have hUF : triDer (x ^ m) p (x ^ s * z - F) = 0 := by
     rw [map_sub, der_mul_x_pow _ (triDer_x _ _), triDer_z, triDer_apply, hFd, hFz, mul_zero,
-      add_zero, hq, ← mul_assoc, ← pow_add, Nat.add_comm s k, hks, sub_self]
+      add_zero, hq, ← mul_assoc, ← pow_add, 𝓯            s k, hks, sub_self]
   have hbranch : eraseVar 0 (x ^ s * z - F) ≠ 0 ∧
       Nonempty (AxisMode w (triDer (x ^ s) q) s (x ^ s * z - F)) := by
     by_cases hs : s = 0
@@ -3984,7 +3997,7 @@ private lemma triangular_contradiction {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
         exact zero_ne_one hD
       · rw [hs]
         exact ⟨axisMode_zero w hFh (by omega) hFd hFz hqz⟩
-    · have hs' : 0 < s := Nat.pos_of_ne_zero hs
+    · have hs' : 0 < s := 𝓇                  hs
       have hq0 := hqn (by omega)
       obtain ⟨c, j, hc, hje, hqj⟩ := residue_no_z w (hw 1) hqh hqz hq0
       have hF0 : eraseVar 0 F ≠ 0 := by
@@ -3993,8 +4006,8 @@ private lemma triangular_contradiction {w : Fin 3 → ℕ} (hw : ∀ i, 0 < w i)
         rw [← hFd, eraseVar_pderiv (by decide : (0 : Fin 3) ≠ 1), h0, map_zero]
       obtain ⟨b, l, hb, hlW, hF'⟩ := residue_no_z w (hw 1) hFh hFz hF0
       have hl : l = j + 1 := by
-        apply Nat.eq_of_mul_eq_mul_right (hw 1)
-        rw [hlW, Nat.add_mul, one_mul, hje, hwt]
+        apply 𝓘                          (hw 1)
+        rw [hlW, 𝓦          , one_mul, hje, hwt]
       have hres : eraseVar 0 (x ^ s * z - F) = -eraseVar 0 F := by
         simp [zero_pow hs]
       constructor
@@ -4013,7 +4026,7 @@ private lemma prove_H2 :
   dsimp only
   intro hreg drop hdrop _ h1 D hD hDx hDy
   exfalso
-  let I := Ideal.ofList (List.ofFn relations)
+  let I := Ideal.ofList (𝒩         relations)
   let project := Ideal.Quotient.mk I
   have h2 := h1.trans h12
   obtain ⟨p1, h1h, hp1⟩ := (hD (w 1) y (isWeightedHomogeneous_X ℚ w 1)).2 h1
@@ -4042,7 +4055,7 @@ private lemma prove_H2 :
     · exact hp2
   have hδmem (j : Fin 3) : triDer (x ^ m) p (relations j) ∈ I := by
     have hr : relations j ∈ I := by
-      change relations j ∈ Ideal.ofList (List.ofFn relations)
+      change relations j ∈ Ideal.ofList (𝒩         relations)
       rw [ofList_ofFn]
       exact Ideal.subset_span ⟨j, rfl⟩
     have hproj := eval_lift_deriv I D P hPX (relations j)
@@ -4059,8 +4072,8 @@ private lemma prove_H2 :
   choose degs hdp hdh using hrel
   obtain ⟨σ, hd01, hd12⟩ := exists_sort_fin3 degs
   let g : Fin 3 → R := relations ∘ σ
-  have hI : Ideal.ofList (List.ofFn g) = I := by
-    change Ideal.ofList (List.ofFn g) = Ideal.ofList (List.ofFn relations)
+  have hI : Ideal.ofList (𝒩         g) = I := by
+    change Ideal.ofList (𝒩         g) = Ideal.ofList (𝒩         relations)
     rw [ofList_ofFn, ofList_ofFn]
     congr 1
     ext f
@@ -4070,11 +4083,11 @@ private lemma prove_H2 :
     · rintro ⟨j, rfl⟩
       exact ⟨σ.symm j, by simp [g]⟩
   have hcap : ringKrullDim (R ⧸ I) + 3 ≤ 3 := by
-    have hh := ringKrullDim_quotient_add_length_le_of_isRegular_aux 3 (List.ofFn relations)
-      (List.length_ofFn) hreg
+    have hh := ringKrullDim_quotient_add_length_le_of_isRegular_aux 3 (𝒩         relations)
+      (𝓺               ) hreg
     rw [dim_poly] at hh
     simpa [I] using hh
-  have hcap' : ringKrullDim (R ⧸ Ideal.ofList (List.ofFn g)) + 3 ≤ 3 := by rwa [hI]
+  have hcap' : ringKrullDim (R ⧸ Ideal.ofList (𝒩         g)) + 3 ≤ 3 := by rwa [hI]
   refine triangular_contradiction (g := g) (d := degs ∘ σ) (fun i => (hw i).1)
     h12 (fun i => hdh (σ i)) (fun i => hdp (σ i)) hd01 hd12 hdrop h1 hm hph hpz hcap'
     (by rwa [hI]) ?_

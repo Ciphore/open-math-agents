@@ -1,5 +1,12 @@
 import OMAReductions.R_Arxiv_2507_17780_tx_graffiti_conjecture_1_R1_H1_R1
 import Mathlib
+open Finset renaming univ → 𝒦,mem_insert → 𝒪,mem_erase → 𝒬,mem_of_mem_erase → 𝒲,card_erase_of_mem → 𝒳,mem_sdiff → 𝒴,card_insert_of_notMem → 𝒻,mem_singleton → 𝒽,mem_filter → 𝓁,mem_powersetCard → 𝓂,mem_val → 𝓆,card_pos → 𝓈,mem_range → 𝓏,mem_univ → 𝓑,sdiff_eq_empty_iff_subset → 𝓖,insert_val_of_notMem → 𝓜,not_nonempty_iff_eq_empty → 𝓶,eq_of_subset_of_card_le → 𝓸,insert_subset_iff → 𝓻,exists_max_image → 𝓽,erase_eq_self → 𝓿,add_sum_erase → 𝔀,notMem_erase → 𝔂,erase_subset → 𝔃,sum_insert → 𝔊,sum_congr → 𝔎,mem_map → 𝔑,range → 𝔓,ssubset_iff_of_subset → 𝔢,sdiff_self → 𝔣,mem_union → 𝔤,insert_erase → 𝔥,disjoint_left → 𝔦,card_univ → 𝔧,card_union_of_disjoint → 𝔨,card_map → 𝔩,card_lt_card → 𝔪,card_eq_zero → 𝔫,card → 𝔬
+open Fintype renaming card → 𝓛,card_subtype → 𝔞,card_pos_iff → 𝔟,card_eq_zero_iff → 𝔡
+open Function.Embedding renaming subtype → 𝓔,coe_subtype → 𝓥
+open List renaming mem_cons → 𝒯,length_take → 𝒰,mem_iff_getElem → 𝒱,getElem_take → 𝒵,mergeSort_perm → 𝒷,getElem_set_ne → 𝒸,take_succ_cons → 𝒿,sum_cons → 𝓍,getElem_set_self → 𝓎,mem_append → 𝓒,length_append → 𝓓,mem_map → 𝓗,pairwise_iff_getElem → 𝓢,length_drop → 𝓣,sum_append → 𝓧,length_map → 𝓨,take_append_drop → 𝓪,mem_of_mem_take → 𝓫,getD_cons_zero → 𝓮,filter_eq_self → 𝓯,pairwise_cons → 𝓳,mem_cons_self → 𝓴,filter_append → 𝓵,getElem_drop → 𝓷,filter_cons → 𝓹,getD_cons_succ → 𝔈,drop_succ_cons → 𝔉,set_cons_succ → 𝔍,length_cons → 𝔐,replicate → 𝔒,map_set → 𝔔,take_take → 𝔭,take_of_length_le → 𝔮,take_append_of_le_length → 𝔯,sum_replicate → 𝔰,replicate_succ → 𝔱,pairwise_mergeSort → 𝔲,pairwise_append → 𝔳,mem_of_mem_drop → 𝔴,map_singleton → 𝔵,map_cons → 𝔶,map_append → 𝔷,length_mergeSort → 𝔸,le_sum_of_mem → 𝔹,getElem_mem → 𝔾,getElem_cons_zero → 𝕀,getElem_cons_succ → 𝕁,filter_eq_nil_iff → 𝕂,drop_of_length_le → 𝕃,drop_eq_nil_iff → 𝕄,drop_append_of_le_length → 𝕆,cons_append → 𝕊
+open Multiset renaming cons_inj_right → 𝒜,cons_swap → 𝒞,mem_coe → 𝒢,mem_cons → 𝒥,exists_cons_of_mem → 𝒶,card → 𝒾,add_cons → 𝓀,coe_add → 𝓃,card_cons → 𝓅,coe_card → 𝓇,count_eq_zero → 𝓉,count_eq_one_of_mem → 𝓋,cons_add → 𝓌,map_congr → 𝓐,mem_map → 𝓘,sum → 𝓚,coe_eq_coe → 𝓩,sum_cons → 𝓬,map_cons → 𝓭,sum_coe → 𝓰,sort_eq → 𝓱,map_add → 𝓲,mem_cons_self → 𝓺,map_map → 𝔄,map_coe → 𝔗,ext → 𝔘,count_add → 𝔙,coe_sort → 𝔚,add_zero → 𝔛
+open Nat renaming sub_add_cancel → 𝒩,le_of_not_lt → 𝒹,strong_induction_on → 𝓊,eq_zero_of_le_zero → 𝓙,le_of_lt → 𝓠,lt_of_not_le → 𝓦,sub_le → 𝓼,exists_eq_add_of_le' → 𝓾,le_trans → 𝔁,zero_le → 𝔅,eq_sub_of_add_eq → 𝔇,pos_of_ne_zero → 𝔏
+
 
 /-!
 Local deletion bound for the Havel-Hakimi residue.
@@ -30,7 +37,7 @@ theorem sortedDesc_mergeSort (L : List ℕ) : SortedDesc (L.mergeSort (· ≥ ·
       decide (a ≥ c) = true := fun a b c => by simp; omega
   have htot : ∀ a b : ℕ, (decide (a ≥ b) || decide (b ≥ a)) = true := fun a b => by
     simp; omega
-  have hpw := List.pairwise_mergeSort htrans htot L
+  have hpw := 𝔲                       htrans htot L
   exact hpw.imp fun {a b} h => by simpa using h
 
 theorem sortedDesc_decTop (d : ℕ) (L : List ℕ) : SortedDesc (decTop d L) :=
@@ -39,36 +46,36 @@ theorem sortedDesc_decTop (d : ℕ) (L : List ℕ) : SortedDesc (decTop d L) :=
 theorem multiset_decTop (d : ℕ) (L : List ℕ) :
     (decTop d L : Multiset ℕ) = ((L.take d).map (· - 1) : Multiset ℕ) + (L.drop d : Multiset ℕ) := by
   rw [decTop]
-  have hp := Multiset.coe_eq_coe.mpr (List.mergeSort_perm ((L.take d).map (· - 1) ++ L.drop d) (· ≥ ·))
-  rw [hp, ← Multiset.coe_add]
+  have hp := 𝓩.mpr                   (𝒷                   ((L.take d).map (· - 1) ++ L.drop d) (· ≥ ·))
+  rw [hp, ← 𝓃               ]
 
 theorem length_decTop (d : ℕ) (L : List ℕ) : (decTop d L).length = L.length := by
-  simp [decTop, List.length_mergeSort, List.length_append, List.length_map,
-    List.length_take, List.length_drop]
+  simp [decTop, 𝔸                    , 𝓓                 , 𝓨              ,
+    𝒰               , 𝓣               ]
   omega
 
 theorem sortedDesc_eq_of_coe {A B : List ℕ} (hA : SortedDesc A) (hB : SortedDesc B)
     (hM : (A : Multiset ℕ) = (B : Multiset ℕ)) : A = B :=
-  (Multiset.coe_eq_coe.mp hM).eq_of_pairwise (fun _ _ _ _ h1 h2 => Nat.le_antisymm h2 h1) hA hB
+  (𝓩.mp                   hM).eq_of_pairwise (fun _ _ _ _ h1 h2 => Nat.le_antisymm h2 h1) hA hB
 
 theorem exists_sortedDesc_of_multiset (M : Multiset ℕ) :
     ∃ L : List ℕ, SortedDesc L ∧ (L : Multiset ℕ) = M := by
   refine Quotient.inductionOn M fun l => ?_
   refine ⟨l.mergeSort (· ≥ ·), sortedDesc_mergeSort l, ?_⟩
-  exact Multiset.coe_eq_coe.mpr (List.mergeSort_perm l (· ≥ ·))
+  exact 𝓩.mpr                   (𝒷                   l (· ≥ ·))
 
 theorem sortedDesc_tail {a : ℕ} {r : List ℕ} (h : SortedDesc (a :: r)) : SortedDesc r :=
-  (List.pairwise_cons.mp h).2
+  (𝓳.mp                  h).2
 
 theorem sortedDesc_head_ge {a : ℕ} {r : List ℕ} (h : SortedDesc (a :: r)) :
     ∀ x ∈ r, x ≤ a :=
-  (List.pairwise_cons.mp h).1
+  (𝓳.mp                  h).1
 
 theorem sortedDesc_antitone {A : List ℕ} (hA : SortedDesc A) {i j : ℕ}
     (hij : i ≤ j) (hj : j < A.length) : A[j] ≤ A[i] := by
   rcases eq_or_lt_of_le hij with rfl | hlt
   · exact le_rfl
-  · exact List.pairwise_iff_getElem.mp hA i j (by omega) hj hlt
+  · exact 𝓢.mp                         hA i j (by omega) hj hlt
 
 theorem getD_eq_getElem {A : List ℕ} {i : ℕ} (hi : i < A.length) : A.getD i 0 = A[i] := by
   induction A generalizing i with
@@ -98,7 +105,7 @@ theorem sortedDesc_getD_antitone {A : List ℕ} (hA : SortedDesc A) {i j : ℕ}
   · rw [getD_eq_getElem (by omega : i < A.length), getD_eq_getElem hj]
     exact sortedDesc_antitone hA hij hj
   · rw [getD_of_length_le (by omega)]
-    exact Nat.zero_le _
+    exact 𝔅           _
 
 theorem list_split_getElem (A : List ℕ) (i v : ℕ) (hi : i < A.length) :
     A = A.take i ++ A[i] :: A.drop (i + 1) ∧ A.set i v = A.take i ++ v :: A.drop (i + 1) := by
@@ -120,19 +127,19 @@ theorem multiset_split_set (A : List ℕ) (i v : ℕ) (hi : i < A.length) :
   · calc (A : Multiset ℕ)
         = ↑(A.take i ++ A[i] :: A.drop (i + 1)) := congrArg (Coe.coe : List ℕ → Multiset ℕ) h1
       _ = (A.take i : Multiset ℕ) + (A[i] ::ₘ (A.drop (i + 1) : Multiset ℕ)) := by
-          rw [← Multiset.coe_add]; rfl
+          rw [← 𝓃               ]; rfl
       _ = A[i] ::ₘ ((A.take i : Multiset ℕ) + (A.drop (i + 1) : Multiset ℕ)) := by
-          rw [Multiset.add_cons]
+          rw [𝓀                ]
       _ = A[i] ::ₘ ((A.take i ++ A.drop (i + 1) : List ℕ) : Multiset ℕ) := by
-          rw [← Multiset.coe_add]
+          rw [← 𝓃               ]
   · calc ((A.set i v : List ℕ) : Multiset ℕ)
         = ↑(A.take i ++ v :: A.drop (i + 1)) := congrArg (Coe.coe : List ℕ → Multiset ℕ) h2
       _ = (A.take i : Multiset ℕ) + (v ::ₘ (A.drop (i + 1) : Multiset ℕ)) := by
-          rw [← Multiset.coe_add]; rfl
+          rw [← 𝓃               ]; rfl
       _ = v ::ₘ ((A.take i : Multiset ℕ) + (A.drop (i + 1) : Multiset ℕ)) := by
-          rw [Multiset.add_cons]
+          rw [𝓀                ]
       _ = v ::ₘ ((A.take i ++ A.drop (i + 1) : List ℕ) : Multiset ℕ) := by
-          rw [← Multiset.coe_add]
+          rw [← 𝓃               ]
 
 theorem take_set_list (A : List ℕ) (i d v : ℕ) :
     (A.set i v).take d = if i < d then (A.take d).set i v else A.take d := by
@@ -148,7 +155,7 @@ theorem take_set_list (A : List ℕ) (i d v : ℕ) :
       cases d with
       | zero => simp
       | succ d =>
-        simp only [List.set_cons_succ, List.take_succ_cons, ih i d]
+        simp only [𝔍                 , 𝒿                  , ih i d]
         by_cases h : i < d <;> simp [h]
 
 theorem drop_set_list (A : List ℕ) (i d v : ℕ) :
@@ -165,7 +172,7 @@ theorem drop_set_list (A : List ℕ) (i d v : ℕ) :
       cases d with
       | zero => simp
       | succ d =>
-        simp only [List.set_cons_succ, List.drop_succ_cons, ih i d]
+        simp only [𝔍                 , 𝔉                  , ih i d]
         by_cases h : i < d <;> simp [h]
 
 theorem take_succ_getElem (A : List ℕ) (d : ℕ) (hd : d < A.length) :
@@ -176,7 +183,7 @@ theorem take_succ_getElem (A : List ℕ) (d : ℕ) (hd : d < A.length) :
     cases d with
     | zero => simp
     | succ d =>
-      simp only [List.take_succ_cons, List.cons_append, List.getElem_cons_succ,
+      simp only [𝒿                  , 𝕊               , 𝕁                     ,
         List.cons.injEq, true_and]
       exact ih d (by simpa using hd)
 
@@ -196,9 +203,9 @@ theorem getD_set_list (A : List ℕ) (i v k : ℕ) :
     rw [getD_eq_getElem hk', getD_eq_getElem hk]
     by_cases hki : k = i
     · subst hki; simp [hk]
-    · simp [hki, List.getElem_set_ne (Ne.symm hki)]
-  · have hk' : (A.set i v).length ≤ k := by simpa using Nat.le_of_not_lt hk
-    rw [getD_of_length_le hk', getD_of_length_le (Nat.le_of_not_lt hk)]
+    · simp [hki, 𝒸                   (Ne.symm hki)]
+  · have hk' : (A.set i v).length ≤ k := by simpa using 𝒹                hk
+    rw [getD_of_length_le hk', getD_of_length_le (𝒹                hk)]
     split_ifs with h
     · omega
     · rfl
@@ -215,7 +222,7 @@ decreasing_by simp_wf; rw [length_decTop]
 /-- Peeled-head sequence produced by Havel-Hakimi reduction. -/
 def E : List ℕ → List ℕ
   | [] => []
-  | 0 :: rest => 0 :: List.replicate rest.length 0
+  | 0 :: rest => 0 :: 𝔒              rest.length 0
   | (d + 1) :: rest => (d + 1) :: E (decTop (d + 1) rest)
 termination_by L => L.length
 decreasing_by simp_wf; rw [length_decTop]
@@ -230,20 +237,20 @@ theorem length_E (L : List ℕ) : (E L).length = L.length := by
 termination_by L.length
 decreasing_by simp_wf; rw [length_decTop]
 
-theorem E_of_all_zero {L : List ℕ} (h : ∀ x ∈ L, x = 0) : E L = List.replicate L.length 0 := by
+theorem E_of_all_zero {L : List ℕ} (h : ∀ x ∈ L, x = 0) : E L = 𝔒              L.length 0 := by
   cases L with
   | nil => rw [E.eq_1]; simp
   | cons a r =>
     have ha : a = 0 := h a (by simp)
     subst ha
     rw [E.eq_2]
-    simp [List.replicate_succ]
+    simp [𝔱                  ]
 
 theorem E_cons_of_sortedDesc {d : ℕ} {r : List ℕ} (h : SortedDesc (d :: r)) :
     E (d :: r) = d :: E (decTop d r) := by
   cases d with
   | zero =>
-    have hr0 : ∀ x ∈ r, x = 0 := fun x hx => Nat.eq_zero_of_le_zero (sortedDesc_head_ge h x hx)
+    have hr0 : ∀ x ∈ r, x = 0 := fun x hx => 𝓙                      (sortedDesc_head_ge h x hx)
     have hdec0 : decTop 0 r = r := by
       apply sortedDesc_eq_of_coe (sortedDesc_decTop 0 r) (sortedDesc_tail h)
       rw [multiset_decTop]
@@ -260,7 +267,7 @@ theorem valid_decTop_zero {r : List ℕ} (h : SortedDesc (0 :: r)) : Valid (decT
   cases r with
   | nil => rw [Valid.eq_1]; trivial
   | cons a t =>
-    have ha : a = 0 := Nat.eq_zero_of_le_zero (sortedDesc_head_ge h a (by simp))
+    have ha : a = 0 := 𝓙                      (sortedDesc_head_ge h a (by simp))
     subst ha
     rw [Valid.eq_2]; trivial
 
@@ -268,7 +275,7 @@ theorem valid_take_le {d : ℕ} {r : List ℕ} (hV : Valid (d :: r)) :
     d ≤ r.length ∧ (∀ x ∈ r.take d, 1 ≤ x) ∧ (SortedDesc (d :: r) → Valid (decTop d r)) := by
   cases d with
   | zero =>
-    refine ⟨Nat.zero_le _, by simp, fun hs => valid_decTop_zero hs⟩
+    refine ⟨𝔅           _, by simp, fun hs => valid_decTop_zero hs⟩
   | succ d =>
     rw [Valid.eq_3] at hV
     exact ⟨hV.1, hV.2.1, fun _ => hV.2.2⟩
@@ -278,7 +285,7 @@ theorem E_residue_partition : ∀ (n : ℕ) (L : List ℕ), L.length = n → Sor
     (∀ x ∈ (E L).take (L.length - SimpleGraph.residueAux L), 1 ≤ x) ∧
     (∀ x ∈ (E L).drop (L.length - SimpleGraph.residueAux L), x = 0) := by
   intro n
-  refine Nat.strong_induction_on n ?_
+  refine 𝓊                       n ?_
   intro n ih L hlen hS hV
   cases L with
   | nil =>
@@ -298,14 +305,14 @@ theorem E_residue_partition : ∀ (n : ℕ) (L : List ℕ), L.length = n → Sor
       rw [length_decTop] at h1 h2 h3
       have hsub : ((d + 1) :: r).length - SimpleGraph.residueAux (decTop (d + 1) r) =
           (r.length - SimpleGraph.residueAux (decTop (d + 1) r)) + 1 := by
-        simp only [List.length_cons]; omega
+        simp only [𝔐               ]; omega
       refine ⟨by simp; omega, ?_, ?_⟩
-      · rw [hsub, List.take_succ_cons]
+      · rw [hsub, 𝒿                  ]
         intro x hx
-        rcases List.mem_cons.mp hx with rfl | hx'
+        rcases 𝒯.mp             hx with rfl | hx'
         · omega
         · exact h2 x hx'
-      · rw [hsub, List.drop_succ_cons]
+      · rw [hsub, 𝔉                  ]
         exact h3
 
 theorem sum_eq_zero_of_all_zero {L : List ℕ} (h : ∀ x ∈ L, x = 0) : L.sum = 0 := by
@@ -327,15 +334,15 @@ theorem residue_le_of_domLe {X Y : List ℕ} (hSX : SortedDesc X) (hSY : SortedD
     have := hDom.1
     rwa [length_E, length_E] at this
   by_contra hlt
-  have hr : SimpleGraph.residueAux Y < SimpleGraph.residueAux X := Nat.lt_of_not_le hlt
+  have hr : SimpleGraph.residueAux Y < SimpleGraph.residueAux X := 𝓦                hlt
   let kX := X.length - SimpleGraph.residueAux X
   let kY := Y.length - SimpleGraph.residueAux Y
   have hklt : kX < kY := by omega
   have hEX_split : (E X).sum = ((E X).take kX).sum + ((E X).drop kX).sum := by
-    rw [← List.sum_append, List.take_append_drop]
+    rw [← 𝓧              , 𝓪                    ]
   have hEX_drop0 : ((E X).drop kX).sum = 0 := sum_eq_zero_of_all_zero hX_zero
   have hEY_split : (E Y).sum = ((E Y).take kX).sum + ((E Y).drop kX).sum := by
-    rw [← List.sum_append, List.take_append_drop]
+    rw [← 𝓧              , 𝓪                    ]
   have hk_sum : ((E X).take kX).sum ≤ ((E Y).take kX).sum := hDom.2.2 kX
   have hEY_drop0 : ((E Y).drop kX).sum = 0 := by
     have hsum := hDom.2.1
@@ -343,16 +350,16 @@ theorem residue_le_of_domLe {X Y : List ℕ} (hSX : SortedDesc X) (hSY : SortedD
   have hkX_lt_EY : kX < (E Y).length := by rw [length_E]; omega
   have hmem_drop : (E Y)[kX] ∈ (E Y).drop kX := by
     rw [drop_eq_cons_getElem (E Y) kX hkX_lt_EY]
-    exact List.mem_cons_self
+    exact 𝓴                 
   have helem0 : (E Y)[kX] = 0 := by
-    have hle := List.le_sum_of_mem hmem_drop
+    have hle := 𝔹                  hmem_drop
     omega
   have hmem_take : (E Y)[kX] ∈ (E Y).take kY := by
     have hkY_le : kY ≤ (E Y).length := by rw [length_E]; omega
-    rw [List.mem_iff_getElem]
+    rw [𝒱                   ]
     refine ⟨kX, ?_, ?_⟩
-    · rw [List.length_take]; omega
-    · simp [List.getElem_take]
+    · rw [𝒰               ]; omega
+    · simp [𝒵                ]
   have hge1 := hY_pos (E Y)[kX] hmem_take
   omega
 
@@ -367,9 +374,9 @@ def Dec1 (A B : List ℕ) (y : ℕ) : Prop :=
 
 theorem inc1_length {A B : List ℕ} {x : ℕ} (h : Inc1 A B x) : A.length = B.length := by
   obtain ⟨_, _, M, hA, hB⟩ := h
-  have := congrArg Multiset.card hA
-  have := congrArg Multiset.card hB
-  simp only [Multiset.coe_card, Multiset.card_cons] at *
+  have := congrArg 𝒾             hA
+  have := congrArg 𝒾             hB
+  simp only [𝓇                , 𝓅                 ] at *
   omega
 
 theorem dec1_length {A B : List ℕ} {y : ℕ} (h : Dec1 A B y) : A.length = B.length :=
@@ -381,47 +388,47 @@ theorem inc1_eq_set {A B : List ℕ} {x : ℕ} (h : Inc1 A B x) :
   have hx_mem : x ∈ A := by
     have : x ∈ (A : Multiset ℕ) := by rw [hMA]; simp
     simpa using this
-  let S : Finset ℕ := (Finset.range A.length).filter (fun i => A.getD i 0 = x)
+  let S : Finset ℕ := (𝔓            A.length).filter (fun i => A.getD i 0 = x)
   have hS : S.Nonempty := by
-    obtain ⟨k, hk, hkx⟩ := List.mem_iff_getElem.mp hx_mem
-    exact ⟨k, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hk, by rw [getD_eq_getElem hk, hkx]⟩⟩
+    obtain ⟨k, hk, hkx⟩ := 𝒱.mp                    hx_mem
+    exact ⟨k, 𝓁.mpr                 ⟨𝓏.mpr                hk, by rw [getD_eq_getElem hk, hkx]⟩⟩
   let i := S.min' hS
   have hiS := S.min'_mem hS
-  have hi : i < A.length := Finset.mem_range.mp (Finset.mem_filter.mp hiS).1
+  have hi : i < A.length := 𝓏.mp                (𝓁.mp                 hiS).1
   have hAi : A[i] = x := by
-    have hD := (Finset.mem_filter.mp hiS).2
+    have hD := (𝓁.mp                 hiS).2
     rwa [getD_eq_getElem hi] at hD
   have hlt : ∀ j (hj : j < i), x < A[j]'(by omega) := by
     intro j hj
     have hj_len : j < A.length := by omega
-    have hge : A[i] ≤ A[j] := sortedDesc_antitone hSA (Nat.le_of_lt hj) hi
+    have hge : A[i] ≤ A[j] := sortedDesc_antitone hSA (𝓠            hj) hi
     have hne : A[j] ≠ x := by
       intro heq
-      have hjS : j ∈ S := Finset.mem_filter.mpr
-        ⟨Finset.mem_range.mpr hj_len, by rw [getD_eq_getElem hj_len, heq]⟩
+      have hjS : j ∈ S := 𝓁.mpr                
+        ⟨𝓏.mpr                hj_len, by rw [getD_eq_getElem hj_len, heq]⟩
       have := S.min'_le j hjS
       omega
     omega
   have hSset : SortedDesc (A.set i (x + 1)) := by
-    rw [SortedDesc, List.pairwise_iff_getElem]
+    rw [SortedDesc, 𝓢                        ]
     intro p q hp hq hpq
     have hpA : p < A.length := by simpa using hp
     have hqA : q < A.length := by simpa using hq
     by_cases hpi : p = i
     · subst hpi
-      rw [List.getElem_set_self, List.getElem_set_ne (by omega : i ≠ q)]
-      have := sortedDesc_antitone hSA (Nat.le_of_lt hpq) hqA
+      rw [𝓎                    , 𝒸                   (by omega : i ≠ q)]
+      have := sortedDesc_antitone hSA (𝓠            hpq) hqA
       omega
     · by_cases hqi : q = i
       · subst hqi
-        rw [List.getElem_set_self, List.getElem_set_ne (by omega : i ≠ p)]
+        rw [𝓎                    , 𝒸                   (by omega : i ≠ p)]
         have := hlt p hpq
         omega
-      · rw [List.getElem_set_ne (Ne.symm hpi), List.getElem_set_ne (Ne.symm hqi)]
-        exact sortedDesc_antitone hSA (Nat.le_of_lt hpq) hqA
+      · rw [𝒸                   (Ne.symm hpi), 𝒸                   (Ne.symm hqi)]
+        exact sortedDesc_antitone hSA (𝓠            hpq) hqA
   obtain ⟨M', hMA', hMset⟩ := multiset_split_set A i (x + 1) hi
   rw [hAi, hMA] at hMA'
-  have hMM' : M = M' := (Multiset.cons_inj_right x).mp hMA'
+  have hMM' : M = M' := (𝒜                       x).mp hMA'
   have hBset : B = A.set i (x + 1) := by
     apply sortedDesc_eq_of_coe hSB hSset
     rw [hMB, hMM', hMset]
@@ -432,51 +439,51 @@ theorem dec1_eq_set {A B : List ℕ} {y : ℕ} (h : Dec1 A B y) :
       B = A.set j (y - 1) := by
   obtain ⟨hy1, hInc⟩ := h
   obtain ⟨hSB, hSA, M, hMB, hMA⟩ := hInc
-  have hy_eq : (y - 1) + 1 = y := Nat.sub_add_cancel hy1
+  have hy_eq : (y - 1) + 1 = y := 𝒩                  hy1
   rw [hy_eq] at hMA
   have hy_mem : y ∈ A := by
     have : y ∈ (A : Multiset ℕ) := by rw [hMA]; simp
     simpa using this
-  let S : Finset ℕ := (Finset.range A.length).filter (fun j => A.getD j 0 = y)
+  let S : Finset ℕ := (𝔓            A.length).filter (fun j => A.getD j 0 = y)
   have hS : S.Nonempty := by
-    obtain ⟨k, hk, hky⟩ := List.mem_iff_getElem.mp hy_mem
-    exact ⟨k, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hk, by rw [getD_eq_getElem hk, hky]⟩⟩
+    obtain ⟨k, hk, hky⟩ := 𝒱.mp                    hy_mem
+    exact ⟨k, 𝓁.mpr                 ⟨𝓏.mpr                hk, by rw [getD_eq_getElem hk, hky]⟩⟩
   let j := S.max' hS
   have hjS := S.max'_mem hS
-  have hj : j < A.length := Finset.mem_range.mp (Finset.mem_filter.mp hjS).1
+  have hj : j < A.length := 𝓏.mp                (𝓁.mp                 hjS).1
   have hAj : A[j] = y := by
-    have hD := (Finset.mem_filter.mp hjS).2
+    have hD := (𝓁.mp                 hjS).2
     rwa [getD_eq_getElem hj] at hD
   have hlt : ∀ k, j < k → ∀ hk : k < A.length, A[k] < y := by
     intro k hjk hk
-    have hle : A[k] ≤ A[j] := sortedDesc_antitone hSA (Nat.le_of_lt hjk) hk
+    have hle : A[k] ≤ A[j] := sortedDesc_antitone hSA (𝓠            hjk) hk
     have hne : A[k] ≠ y := by
       intro heq
-      have hkS : k ∈ S := Finset.mem_filter.mpr
-        ⟨Finset.mem_range.mpr hk, by rw [getD_eq_getElem hk, heq]⟩
+      have hkS : k ∈ S := 𝓁.mpr                
+        ⟨𝓏.mpr                hk, by rw [getD_eq_getElem hk, heq]⟩
       have := S.le_max' k hkS
       omega
     omega
   have hSset : SortedDesc (A.set j (y - 1)) := by
-    rw [SortedDesc, List.pairwise_iff_getElem]
+    rw [SortedDesc, 𝓢                        ]
     intro p q hp hq hpq
     have hpA : p < A.length := by simpa using hp
     have hqA : q < A.length := by simpa using hq
     by_cases hpj : p = j
     · subst hpj
-      rw [List.getElem_set_self, List.getElem_set_ne (by omega : j ≠ q)]
+      rw [𝓎                    , 𝒸                   (by omega : j ≠ q)]
       have := hlt q hpq hqA
       omega
     · by_cases hqj : q = j
       · subst hqj
-        rw [List.getElem_set_self, List.getElem_set_ne (by omega : j ≠ p)]
-        have := sortedDesc_antitone hSA (Nat.le_of_lt hpq) hqA
+        rw [𝓎                    , 𝒸                   (by omega : j ≠ p)]
+        have := sortedDesc_antitone hSA (𝓠            hpq) hqA
         omega
-      · rw [List.getElem_set_ne (Ne.symm hpj), List.getElem_set_ne (Ne.symm hqj)]
-        exact sortedDesc_antitone hSA (Nat.le_of_lt hpq) hqA
+      · rw [𝒸                   (Ne.symm hpj), 𝒸                   (Ne.symm hqj)]
+        exact sortedDesc_antitone hSA (𝓠            hpq) hqA
   obtain ⟨M', hMA', hMset⟩ := multiset_split_set A j (y - 1) hj
   rw [hAj, hMA] at hMA'
-  have hMM' : M = M' := (Multiset.cons_inj_right y).mp hMA'
+  have hMM' : M = M' := (𝒜                       y).mp hMA'
   have hBset : B = A.set j (y - 1) := by
     apply sortedDesc_eq_of_coe hSB hSset
     rw [hMB, hMM', hMset]
@@ -514,7 +521,7 @@ theorem dec1_lt_iff {A B : List ℕ} {y d : ℕ} (h : Dec1 A B y) (hd : d ≤ A.
       exact hlt d hjd hdlt
     · intro hAd
       by_contra hnot
-      have hdj : d ≤ j := Nat.le_of_not_lt hnot
+      have hdj : d ≤ j := 𝒹                hnot
       have := sortedDesc_antitone h.2.2.1 hdj hj
       omega
 
@@ -529,34 +536,34 @@ theorem decTop_inc1 {A B : List ℕ} {x d : ℕ} (h : Inc1 A B x) (hd : d ≤ A.
     rw [if_pos hcond]
     have hx1 : 1 ≤ x := by
       have hmem : A[i] ∈ A.take d := by
-        rw [List.mem_iff_getElem]
-        exact ⟨i, by rw [List.length_take]; omega, by simp [List.getElem_take]⟩
+        rw [𝒱                   ]
+        exact ⟨i, by rw [𝒰               ]; omega, by simp [𝒵                ]⟩
       rw [← hAi]
       exact hpos A[i] hmem
-    have hit : i < (A.take d).length := by rw [List.length_take]; omega
+    have hit : i < (A.take d).length := by rw [𝒰               ]; omega
     have hmap : ((A.take d).set i (x + 1)).map (· - 1) =
         ((A.take d).map (· - 1)).set i x := by
-      rw [List.map_set]; simp
+      rw [𝔔           ]; simp
     obtain ⟨M1, hM1A, hM1B⟩ := multiset_split_set ((A.take d).map (· - 1)) i x (by simpa using hit)
     have hget : ((A.take d).map (· - 1))[i]'(by simpa using hit) = x - 1 := by
-      simp [List.getElem_take, hAi]
+      simp [𝒵                , hAi]
     rw [hget] at hM1A
     refine ⟨M1 + (A.drop d : Multiset ℕ), ?_, ?_⟩
-    · rw [multiset_decTop, hM1A, Multiset.cons_add]
+    · rw [multiset_decTop, hM1A, 𝓌                ]
     · rw [multiset_decTop, take_set_list, drop_set_list, if_pos hid, if_pos hid, hmap, hM1B,
-        show (x - 1) + 1 = x by omega, Multiset.cons_add]
+        show (x - 1) + 1 = x by omega, 𝓌                ]
   · have hnot : ¬(1 ≤ d ∧ A.getD (d - 1) 0 ≤ x) := fun hc => hid (hiff.mpr hc)
     rw [if_neg hnot]
-    have hid_le : d ≤ i := Nat.le_of_not_lt hid
-    have hlen_drop : i - d < (A.drop d).length := by rw [List.length_drop]; omega
+    have hid_le : d ≤ i := 𝒹                hid
+    have hlen_drop : i - d < (A.drop d).length := by rw [𝓣               ]; omega
     obtain ⟨M2, hM2A, hM2B⟩ := multiset_split_set (A.drop d) (i - d) (x + 1) hlen_drop
     have hget : (A.drop d)[i - d]'hlen_drop = x := by
-      simp [List.getElem_drop, show d + (i - d) = i by omega, hAi]
+      simp [𝓷                , show d + (i - d) = i by omega, hAi]
     rw [hget] at hM2A
     refine ⟨((A.take d).map (· - 1) : Multiset ℕ) + M2, ?_, ?_⟩
-    · rw [multiset_decTop, hM2A, Multiset.add_cons]
+    · rw [multiset_decTop, hM2A, 𝓀                ]
     · rw [multiset_decTop, take_set_list, drop_set_list, if_neg hid, if_neg hid, hM2B,
-        Multiset.add_cons]
+        𝓀                ]
 
 theorem decTop_dec1 {A B : List ℕ} {y d : ℕ} (h : Dec1 A B y) (hd : d ≤ A.length)
     (hpos : ∀ z ∈ B.take d, 1 ≤ z) :
@@ -568,40 +575,40 @@ theorem decTop_dec1 {A B : List ℕ} {y d : ℕ} (h : Dec1 A B y) (hd : d ≤ A.
   · have hcond : A.getD d 0 < y := hiff.mp hjd
     rw [if_pos hcond]
     have hj_mem : ((A.set j (y - 1)).take d)[j]'(by
-        rw [List.length_take]; simp; omega) = y - 1 := by
-      simp [List.getElem_take]
+        rw [𝒰               ]; simp; omega) = y - 1 := by
+      simp [𝒵                ]
     have hposj : 1 ≤ y - 1 := by
       have hmem : y - 1 ∈ (A.set j (y - 1)).take d := by
-        rw [List.mem_iff_getElem]
-        exact ⟨j, by rw [List.length_take]; simp; omega, hj_mem⟩
+        rw [𝒱                   ]
+        exact ⟨j, by rw [𝒰               ]; simp; omega, hj_mem⟩
       exact hpos (y - 1) hmem
-    have hjt : j < (A.take d).length := by rw [List.length_take]; omega
+    have hjt : j < (A.take d).length := by rw [𝒰               ]; omega
     have hmap : ((A.take d).set j (y - 1)).map (· - 1) =
         ((A.take d).map (· - 1)).set j (y - 2) := by
-      rw [List.map_set]; simp [show y - 1 - 1 = y - 2 by omega]
+      rw [𝔔           ]; simp [show y - 1 - 1 = y - 2 by omega]
     obtain ⟨M1, hM1A, hM1B⟩ := multiset_split_set ((A.take d).map (· - 1)) j (y - 2)
       (by simpa using hjt)
     have hget : ((A.take d).map (· - 1))[j]'(by simpa using hjt) = y - 1 := by
-      simp [List.getElem_take, hAj]
+      simp [𝒵                , hAj]
     rw [hget] at hM1A
     refine ⟨by omega, sortedDesc_decTop d _, sortedDesc_decTop d A,
       M1 + (A.drop d : Multiset ℕ), ?_, ?_⟩
     · rw [multiset_decTop, take_set_list, drop_set_list, if_pos hjd, if_pos hjd, hmap, hM1B,
-        Multiset.cons_add, show y - 2 = y - 1 - 1 by omega]
-    · rw [multiset_decTop, hM1A, show (y - 1 - 1) + 1 = y - 1 by omega, Multiset.cons_add]
+        𝓌                , show y - 2 = y - 1 - 1 by omega]
+    · rw [multiset_decTop, hM1A, show (y - 1 - 1) + 1 = y - 1 by omega, 𝓌                ]
   · have hnot : ¬(A.getD d 0 < y) := fun hc => hjd (hiff.mpr hc)
     rw [if_neg hnot]
-    have hdj : d ≤ j := Nat.le_of_not_lt hjd
-    have hlen_drop : j - d < (A.drop d).length := by rw [List.length_drop]; omega
+    have hdj : d ≤ j := 𝒹                hjd
+    have hlen_drop : j - d < (A.drop d).length := by rw [𝓣               ]; omega
     obtain ⟨M2, hM2A, hM2B⟩ := multiset_split_set (A.drop d) (j - d) (y - 1) hlen_drop
     have hget : (A.drop d)[j - d]'hlen_drop = y := by
-      simp [List.getElem_drop, show d + (j - d) = j by omega, hAj]
+      simp [𝓷                , show d + (j - d) = j by omega, hAj]
     rw [hget] at hM2A
     refine ⟨hy1, sortedDesc_decTop d _, sortedDesc_decTop d A,
       ((A.take d).map (· - 1) : Multiset ℕ) + M2, ?_, ?_⟩
     · rw [multiset_decTop, take_set_list, drop_set_list, if_neg hjd, if_neg hjd, hM2B,
-        Multiset.add_cons]
-    · rw [multiset_decTop, hM2A, show (y - 1) + 1 = y by omega, Multiset.add_cons]
+        𝓀                ]
+    · rw [multiset_decTop, hM2A, show (y - 1) + 1 = y by omega, 𝓀                ]
 
 theorem decTop_succ {A : List ℕ} {d : ℕ} (hd : d + 1 ≤ A.length)
     (hpos : 1 ≤ A.getD d 0) :
@@ -610,13 +617,13 @@ theorem decTop_succ {A : List ℕ} {d : ℕ} (hd : d + 1 ≤ A.length)
   rw [getD_eq_getElem hdlt] at hpos ⊢
   refine ⟨hpos, sortedDesc_decTop (d + 1) A, sortedDesc_decTop d A,
     ((A.take d).map (· - 1) : Multiset ℕ) + (A.drop (d + 1) : Multiset ℕ), ?_, ?_⟩
-  · rw [multiset_decTop, take_succ_getElem A d hdlt, List.map_append, List.map_singleton,
-      ← Multiset.coe_add]
+  · rw [multiset_decTop, take_succ_getElem A d hdlt, 𝔷              , 𝔵                 ,
+      ← 𝓃               ]
     change ((A.take d).map (· - 1) : Multiset ℕ) + ((A[d] - 1) ::ₘ 0) + (A.drop (d + 1) : Multiset ℕ) = _
-    rw [Multiset.add_cons, Multiset.add_zero, Multiset.cons_add]
-  · rw [multiset_decTop, drop_eq_cons_getElem A d hdlt, Nat.sub_add_cancel hpos]
+    rw [𝓀                , 𝔛                , 𝓌                ]
+  · rw [multiset_decTop, drop_eq_cons_getElem A d hdlt, 𝒩                  hpos]
     change ((A.take d).map (· - 1) : Multiset ℕ) + (A[d] ::ₘ (A.drop (d + 1) : Multiset ℕ)) = _
-    rw [Multiset.add_cons]
+    rw [𝓀                ]
 
 theorem sortedDesc_filter_le_idx : ∀ (L : List ℕ), SortedDesc L → ∀ k v,
     ∀ hk : k < L.length, L[k]'hk < v → (L.filter (fun z => decide (v ≤ z))).length ≤ k := by
@@ -627,23 +634,23 @@ theorem sortedDesc_filter_le_idx : ∀ (L : List ℕ), SortedDesc L → ∀ k v,
     intro hS k v hk hlt
     cases k with
     | zero =>
-      simp only [List.getElem_cons_zero] at hlt
+      simp only [𝕀                     ] at hlt
       have hall : ∀ z ∈ a :: t, ¬(decide (v ≤ z) = true) := by
         intro z hz
         simp only [decide_eq_true_eq]
-        rcases List.mem_cons.mp hz with rfl | hzt
+        rcases 𝒯.mp             hz with rfl | hzt
         · omega
         · have := sortedDesc_head_ge hS z hzt
           omega
       have hf : (a :: t).filter (fun z => decide (v ≤ z)) = [] := by
-        rw [List.filter_eq_nil_iff]
+        rw [𝕂                     ]
         exact fun z hz => by simpa using hall z hz
       simp [hf]
     | succ k =>
       have hk' : k < t.length := by simpa using hk
       have hlt' : t[k]'hk' < v := by simpa using hlt
       have ht := ih (sortedDesc_tail hS) k v hk' hlt'
-      simp only [List.filter_cons]
+      simp only [𝓹               ]
       split_ifs <;> simp <;> omega
 
 theorem sortedDesc_le_getD_of_filter {L : List ℕ} (hS : SortedDesc L) {k v : ℕ}
@@ -651,7 +658,7 @@ theorem sortedDesc_le_getD_of_filter {L : List ℕ} (hS : SortedDesc L) {k v : �
     v ≤ L.getD k 0 := by
   rw [getD_eq_getElem hk]
   by_contra hnot
-  have := sortedDesc_filter_le_idx L hS k v hk (Nat.lt_of_not_le hnot)
+  have := sortedDesc_filter_le_idx L hS k v hk (𝓦                hnot)
   omega
 
 theorem decTop_getD_ge_pred {A : List ℕ} {d : ℕ} (hS : SortedDesc A) (hd1 : 1 ≤ d)
@@ -660,25 +667,25 @@ theorem decTop_getD_ge_pred {A : List ℕ} {d : ℕ} (hS : SortedDesc A) (hd1 : 
   let v := A.getD (d - 1) 0 - 1
   have hlen : d - 1 < (decTop d A).length := by rw [length_decTop]; omega
   have hp : (decTop d A).Perm ((A.take d).map (· - 1) ++ A.drop d) :=
-    List.mergeSort_perm _ _
+    𝒷                   _ _
   have hflt : ((decTop d A).filter (fun z => decide (v ≤ z))).length =
       (((A.take d).map (· - 1) ++ A.drop d).filter (fun z => decide (v ≤ z))).length :=
     (hp.filter _).length_eq
   have htake : ((A.take d).map (· - 1)).filter (fun z => decide (v ≤ z)) = (A.take d).map (· - 1) := by
-    rw [List.filter_eq_self]
+    rw [𝓯                  ]
     intro z hz
-    simp only [List.mem_map] at hz
+    simp only [𝓗           ] at hz
     obtain ⟨w, hw, rfl⟩ := hz
-    obtain ⟨i, hi, hiw⟩ := List.mem_iff_getElem.mp hw
-    have hid : i < d := by rw [List.length_take] at hi; omega
+    obtain ⟨i, hi, hiw⟩ := 𝒱.mp                    hw
+    have hid : i < d := by rw [𝒰               ] at hi; omega
     have hiA : i < A.length := by omega
-    simp only [List.getElem_take] at hiw
+    simp only [𝒵                ] at hiw
     have hanti := sortedDesc_getD_antitone hS (by omega : i ≤ d - 1)
     rw [getD_eq_getElem hiA, hiw] at hanti
     simp only [decide_eq_true_eq, v]
     omega
   have hc : (d - 1) + 1 ≤ ((decTop d A).filter (fun z => decide (v ≤ z))).length := by
-    rw [hflt, List.filter_append, htake, List.length_append, List.length_map, List.length_take]
+    rw [hflt, 𝓵                 , htake, 𝓓                 , 𝓨              , 𝒰               ]
     omega
   have hle := sortedDesc_le_getD_of_filter (sortedDesc_decTop d A) hlen hc
   simp only [v] at hle
@@ -689,25 +696,25 @@ theorem decTop_getD_ge_curr {A : List ℕ} {d : ℕ} (hS : SortedDesc A) (hd : d
   let v := A.getD d 0 - 1
   have hlen : d < (decTop d A).length := by rw [length_decTop]; exact hd
   have hp : (decTop d A).Perm ((A.take d).map (· - 1) ++ A.drop d) :=
-    List.mergeSort_perm _ _
+    𝒷                   _ _
   have hflt : ((decTop d A).filter (fun z => decide (v ≤ z))).length =
       (((A.take d).map (· - 1) ++ A.drop d).filter (fun z => decide (v ≤ z))).length :=
     (hp.filter _).length_eq
   have htake : ((A.take d).map (· - 1)).filter (fun z => decide (v ≤ z)) = (A.take d).map (· - 1) := by
-    rw [List.filter_eq_self]
+    rw [𝓯                  ]
     intro z hz
-    simp only [List.mem_map] at hz
+    simp only [𝓗           ] at hz
     obtain ⟨w, hw, rfl⟩ := hz
-    obtain ⟨i, hi, hiw⟩ := List.mem_iff_getElem.mp hw
-    have hid : i < d := by rw [List.length_take] at hi; omega
+    obtain ⟨i, hi, hiw⟩ := 𝒱.mp                    hw
+    have hid : i < d := by rw [𝒰               ] at hi; omega
     have hiA : i < A.length := by omega
-    simp only [List.getElem_take] at hiw
+    simp only [𝒵                ] at hiw
     have hanti := sortedDesc_getD_antitone hS (by omega : i ≤ d)
     rw [getD_eq_getElem hiA, hiw] at hanti
     simp only [decide_eq_true_eq, v]
     omega
   have hdrop : 1 ≤ ((A.drop d).filter (fun z => decide (v ≤ z))).length := by
-    rw [drop_eq_cons_getElem A d hd, List.filter_cons]
+    rw [drop_eq_cons_getElem A d hd, 𝓹               ]
     have hdec : decide (v ≤ A[d]) = true := by
       rw [decide_eq_true_eq]
       simp only [v, getD_eq_getElem hd]
@@ -715,7 +722,7 @@ theorem decTop_getD_ge_curr {A : List ℕ} {d : ℕ} (hS : SortedDesc A) (hd : d
     rw [if_pos hdec]
     simp
   have hc : d + 1 ≤ ((decTop d A).filter (fun z => decide (v ≤ z))).length := by
-    rw [hflt, List.filter_append, htake, List.length_append, List.length_map, List.length_take]
+    rw [hflt, 𝓵                 , htake, 𝓓                 , 𝓨              , 𝒰               ]
     omega
   have hle := sortedDesc_le_getD_of_filter (sortedDesc_decTop d A) hlen hc
   simp only [v] at hle
@@ -738,21 +745,21 @@ def Step2 (U V : List ℕ) : Prop :=
 
 theorem elemTrans_length {X Y : List ℕ} (h : ElemTrans X Y) : X.length = Y.length := by
   obtain ⟨_, _, _, _, M, a, b, hb1, _, hX, hY⟩ := h
-  have := congrArg Multiset.card hX
-  have := congrArg Multiset.card hY
-  simp only [Multiset.coe_card, Multiset.card_cons] at *
+  have := congrArg 𝒾             hX
+  have := congrArg 𝒾             hY
+  simp only [𝓇                , 𝓅                 ] at *
   omega
 
 theorem step2_length {U V : List ℕ} (h : Step2 U V) : U.length = V.length := by
   obtain ⟨_, _, _, _, _, _, _, _, hcase⟩ := h
   rcases hcase with ⟨M, a, b, _, _, _, hU, hV⟩ | ⟨M, a, _, _, hU, hV⟩
-  · have := congrArg Multiset.card hU
-    have := congrArg Multiset.card hV
-    simp only [Multiset.coe_card, Multiset.card_cons] at *
+  · have := congrArg 𝒾             hU
+    have := congrArg 𝒾             hV
+    simp only [𝓇                , 𝓅                 ] at *
     omega
-  · have := congrArg Multiset.card hU
-    have := congrArg Multiset.card hV
-    simp only [Multiset.coe_card, Multiset.card_cons] at *
+  · have := congrArg 𝒾             hU
+    have := congrArg 𝒾             hV
+    simp only [𝓇                , 𝓅                 ] at *
     omega
 
 theorem sortedDesc_eq_head_of_le {d : ℕ} {ru : List ℕ} (hS : SortedDesc (d :: ru))
@@ -760,8 +767,8 @@ theorem sortedDesc_eq_head_of_le {d : ℕ} {ru : List ℕ} (hS : SortedDesc (d :
     ∀ k ≤ d, (d :: ru).getD k 0 = d := by
   intro k hk
   have hk_anti := sortedDesc_getD_antitone hS hk
-  have hk_ge0 := sortedDesc_getD_antitone hS (Nat.zero_le k)
-  simp only [List.getD_cons_zero] at hk_ge0
+  have hk_ge0 := sortedDesc_getD_antitone hS (𝔅           k)
+  simp only [𝓮                  ] at hk_ge0
   omega
 
 theorem step2_heads {U V : List ℕ} (h : Step2 U V) :
@@ -770,47 +777,47 @@ theorem step2_heads {U V : List ℕ} (h : Step2 U V) :
   obtain ⟨hSU, hSV, hVU, _, d, ru, rfl, hd1, hcase⟩ := h
   rcases hcase with ⟨M, a, b, hb1, hba, _, hU, hV⟩ | ⟨M, a, ha2, hale, hU, hV⟩
   · have hlen : 2 ≤ (d :: ru).length := by
-      have := congrArg Multiset.card hU
-      simp only [Multiset.coe_card, Multiset.card_cons] at this
+      have := congrArg 𝒾             hU
+      simp only [𝓇                , 𝓅                 ] at this
       omega
     have hVlen : 2 ≤ V.length := by rw [← hlen_UV]; exact hlen
     cases V with
     | nil => simp at hVlen
     | cons d' rv =>
       have had : a ≤ d := by
-        have : a ∈ d :: ru := by rw [← Multiset.mem_coe, hU]; simp
-        rcases List.mem_cons.mp this with rfl | hmem
+        have : a ∈ d :: ru := by rw [← 𝒢               , hU]; simp
+        rcases 𝒯.mp             this with rfl | hmem
         · exact le_rfl
         · exact sortedDesc_head_ge hSU a hmem
-      have hbd : b ≤ d := Nat.le_trans hba had
+      have hbd : b ≤ d := 𝔁            hba had
       have hle_d : d' ≤ d := by
         have : d' ∈ ((d' :: rv : List ℕ) : Multiset ℕ) := by simp
         rw [hV] at this
-        rcases Multiset.mem_cons.mp this with rfl | hthis
+        rcases 𝒥.mp                 this with rfl | hthis
         · omega
-        · rcases Multiset.mem_cons.mp hthis with rfl | hm
+        · rcases 𝒥.mp                 hthis with rfl | hm
           · omega
-          · have : d' ∈ d :: ru := by rw [← Multiset.mem_coe, hU]; simp [hm]
-            rcases List.mem_cons.mp this with rfl | hmem
+          · have : d' ∈ d :: ru := by rw [← 𝒢               , hU]; simp [hm]
+            rcases 𝒯.mp             this with rfl | hmem
             · exact le_rfl
             · exact sortedDesc_head_ge hSU d' hmem
       have hge_d1 : d - 1 ≤ d' := by
         have hd_mem : d ∈ ((d :: ru : List ℕ) : Multiset ℕ) := by simp
         rw [hU] at hd_mem
-        rcases Multiset.mem_cons.mp hd_mem with hda | h1
+        rcases 𝒥.mp                 hd_mem with hda | h1
         · have : a - 1 ∈ ((d' :: rv : List ℕ) : Multiset ℕ) := by rw [hV]; simp
-          rcases List.mem_cons.mp (Multiset.mem_coe.mp this) with heq | hmem
+          rcases 𝒯.mp             (𝒢.mp                this) with heq | hmem
           · omega
           · exact le_trans (by omega) (sortedDesc_head_ge hSV (a - 1) hmem)
-        · rcases Multiset.mem_cons.mp h1 with hdb | hm
+        · rcases 𝒥.mp                 h1 with hdb | hm
           · have : b - 1 ∈ ((d' :: rv : List ℕ) : Multiset ℕ) := by rw [hV]; simp
-            rcases List.mem_cons.mp (Multiset.mem_coe.mp this) with heq | hmem
+            rcases 𝒯.mp             (𝒢.mp                this) with heq | hmem
             · omega
             · exact le_trans (by omega) (sortedDesc_head_ge hSV (b - 1) hmem)
           · have : d ∈ ((d' :: rv : List ℕ) : Multiset ℕ) := by rw [hV]; simp [hm]
-            rcases List.mem_cons.mp (Multiset.mem_coe.mp this) with heq | hmem
+            rcases 𝒯.mp             (𝒢.mp                this) with heq | hmem
             · omega
-            · exact le_trans (Nat.sub_le d 1) (sortedDesc_head_ge hSV d hmem)
+            · exact le_trans (𝓼          d 1) (sortedDesc_head_ge hSV d hmem)
       refine ⟨d, ru, rv, rfl, hd1, ?_⟩
       rcases eq_or_lt_of_le hge_d1 with h1 | h2
       · exact Or.inl (by congr 1; omega)
@@ -821,8 +828,8 @@ theorem step2_heads {U V : List ℕ} (h : Step2 U V) :
     | nil => simp at hVlen
     | cons d' rv =>
       have had : a ≤ d := by
-        have : a ∈ d :: ru := by rw [← Multiset.mem_coe, hU]; simp
-        rcases List.mem_cons.mp this with rfl | hmem
+        have : a ∈ d :: ru := by rw [← 𝒢               , hU]; simp
+        rcases 𝒯.mp             this with rfl | hmem
         · exact le_rfl
         · exact sortedDesc_head_ge hSU a hmem
       have hd_len : d ≤ ru.length := (valid_take_le hVU).1
@@ -837,26 +844,26 @@ theorem step2_heads {U V : List ℕ} (h : Step2 U V) :
               have hr0_le : r0 ≤ a := sortedDesc_head_ge hSU r0 (by simp)
               have heq : (a :: r0 :: rs).getD 1 0 = a :=
                 sortedDesc_eq_head_of_le hSU hle_dd 1 (by omega)
-              simp only [List.getD_cons_succ, List.getD_cons_zero] at heq
+              simp only [𝔈                  , 𝓮                  ] at heq
               exact ⟨rs, congrArg (· :: rs) heq⟩
           obtain ⟨ru', rfl⟩ := hru_head
           have hU' : a ::ₘ a ::ₘ (ru' : Multiset ℕ) = a ::ₘ M := hU
-          have : a ::ₘ (ru' : Multiset ℕ) = M := (Multiset.cons_inj_right a).mp hU'
+          have : a ::ₘ (ru' : Multiset ℕ) = M := (𝒜                       a).mp hU'
           rw [← this]; simp
         · have : d ∈ a ::ₘ M := by rw [← hU]; simp
-          exact (Multiset.mem_cons.mp this).resolve_left (Ne.symm hda)
+          exact (𝒥.mp                 this).resolve_left (Ne.symm hda)
       have hge_d : d ≤ d' := by
         have : d ∈ ((d' :: rv : List ℕ) : Multiset ℕ) := by rw [hV]; simp [hdM]
-        rcases List.mem_cons.mp (Multiset.mem_coe.mp this) with rfl | hmem
+        rcases 𝒯.mp             (𝒢.mp                this) with rfl | hmem
         · exact le_rfl
         · exact sortedDesc_head_ge hSV d hmem
       have hle_d : d' ≤ d := by
         have : d' ∈ ((d' :: rv : List ℕ) : Multiset ℕ) := by simp
         rw [hV] at this
-        rcases Multiset.mem_cons.mp this with heq | hm
+        rcases 𝒥.mp                 this with heq | hm
         · omega
-        · have : d' ∈ d :: ru := by rw [← Multiset.mem_coe, hU]; simp [hm]
-          rcases List.mem_cons.mp this with rfl | hmem
+        · have : d' ∈ d :: ru := by rw [← 𝒢               , hU]; simp [hm]
+          rcases 𝒯.mp             this with rfl | hmem
           · exact le_rfl
           · exact sortedDesc_head_ge hSU d' hmem
       exact ⟨d, ru, rv, rfl, hd1, Or.inr (by congr 1; omega)⟩
@@ -866,8 +873,8 @@ theorem elemTrans_heads {X Y : List ℕ} (h : ElemTrans X Y) :
   have hlen_XY := elemTrans_length h
   obtain ⟨hSX, hSY, _, _, M, a, b, hb1, hba, hX, hY⟩ := h
   have hlen : 2 ≤ X.length := by
-    have := congrArg Multiset.card hX
-    simp only [Multiset.coe_card, Multiset.card_cons] at this
+    have := congrArg 𝒾             hX
+    simp only [𝓇                , 𝓅                 ] at this
     omega
   have hYlen : 2 ≤ Y.length := by rw [← hlen_XY]; exact hlen
   cases X with
@@ -877,37 +884,37 @@ theorem elemTrans_heads {X Y : List ℕ} (h : ElemTrans X Y) :
     | nil => simp at hYlen
     | cons d' ry =>
       have had : a ≤ d := by
-        have : a ∈ d :: rx := by rw [← Multiset.mem_coe, hX]; simp
-        rcases List.mem_cons.mp this with rfl | hmem
+        have : a ∈ d :: rx := by rw [← 𝒢               , hX]; simp
+        rcases 𝒯.mp             this with rfl | hmem
         · exact le_rfl
         · exact sortedDesc_head_ge hSX a hmem
-      have hbd : b ≤ d := Nat.le_trans hba had
+      have hbd : b ≤ d := 𝔁            hba had
       have hle_d1 : d' ≤ d + 1 := by
         have : d' ∈ ((d' :: ry : List ℕ) : Multiset ℕ) := by simp
         rw [hY] at this
-        rcases Multiset.mem_cons.mp this with heq | hthis
+        rcases 𝒥.mp                 this with heq | hthis
         · omega
-        · rcases Multiset.mem_cons.mp hthis with heq | hm
+        · rcases 𝒥.mp                 hthis with heq | hm
           · omega
-          · have : d' ∈ d :: rx := by rw [← Multiset.mem_coe, hX]; simp [hm]
-            rcases List.mem_cons.mp this with heq | hmem
+          · have : d' ∈ d :: rx := by rw [← 𝒢               , hX]; simp [hm]
+            rcases 𝒯.mp             this with heq | hmem
             · omega
             · have := sortedDesc_head_ge hSX d' hmem; omega
       have hge_d : d ≤ d' := by
         have hd_mem : d ∈ ((d :: rx : List ℕ) : Multiset ℕ) := by simp
         rw [hX] at hd_mem
-        rcases Multiset.mem_cons.mp hd_mem with hda | h1
+        rcases 𝒥.mp                 hd_mem with hda | h1
         · have : a + 1 ∈ ((d' :: ry : List ℕ) : Multiset ℕ) := by rw [hY]; simp
-          rcases List.mem_cons.mp (Multiset.mem_coe.mp this) with heq | hmem
+          rcases 𝒯.mp             (𝒢.mp                this) with heq | hmem
           · omega
           · have := sortedDesc_head_ge hSY (a + 1) hmem; omega
-        · rcases Multiset.mem_cons.mp h1 with hdb | hM
+        · rcases 𝒥.mp                 h1 with hdb | hM
           · have : a + 1 ∈ ((d' :: ry : List ℕ) : Multiset ℕ) := by rw [hY]; simp
-            rcases List.mem_cons.mp (Multiset.mem_coe.mp this) with heq | hmem
+            rcases 𝒯.mp             (𝒢.mp                this) with heq | hmem
             · omega
             · have := sortedDesc_head_ge hSY (a + 1) hmem; omega
           · have : d ∈ ((d' :: ry : List ℕ) : Multiset ℕ) := by rw [hY]; simp [hM]
-            rcases List.mem_cons.mp (Multiset.mem_coe.mp this) with heq | hmem
+            rcases 𝒯.mp             (𝒢.mp                this) with heq | hmem
             · exact le_of_eq heq
             · exact sortedDesc_head_ge hSY d hmem
       rcases eq_or_lt_of_le hge_d with hdeq | hlt
@@ -919,37 +926,37 @@ theorem elemTrans_same_head {d : ℕ} {rx ry : List ℕ} (h : ElemTrans (d :: rx
   obtain ⟨hSX, hSY, hVX, hVY, M, a, b, hb1, hba, hX, hY⟩ := h
   have had : a < d := by
     have : a + 1 ∈ ((d :: ry : List ℕ) : Multiset ℕ) := by rw [hY]; simp
-    rcases List.mem_cons.mp (Multiset.mem_coe.mp this) with heq | hmem
+    rcases 𝒯.mp             (𝒢.mp                this) with heq | hmem
     · omega
     · have := sortedDesc_head_ge hSY (a + 1) hmem; omega
   have hbd : b < d := Nat.lt_of_le_of_lt hba had
   have hdM : d ∈ M := by
     have : d ∈ ((d :: rx : List ℕ) : Multiset ℕ) := by simp
     rw [hX] at this
-    rcases Multiset.mem_cons.mp this with heq | h1
+    rcases 𝒥.mp                 this with heq | h1
     · omega
-    · rcases Multiset.mem_cons.mp h1 with heq | hm
+    · rcases 𝒥.mp                 h1 with heq | hm
       · omega
       · exact hm
-  obtain ⟨M', rfl⟩ := Multiset.exists_cons_of_mem hdM
+  obtain ⟨M', rfl⟩ := 𝒶                           hdM
   have hrx : (rx : Multiset ℕ) = a ::ₘ b ::ₘ M' := by
     have hX' : d ::ₘ (rx : Multiset ℕ) = d ::ₘ (a ::ₘ b ::ₘ M') := by
       calc d ::ₘ (rx : Multiset ℕ) = ((d :: rx : List ℕ) : Multiset ℕ) := rfl
         _ = a ::ₘ b ::ₘ (d ::ₘ M') := hX
-        _ = d ::ₘ (a ::ₘ b ::ₘ M') := by simp [Multiset.cons_swap]
-    exact (Multiset.cons_inj_right d).mp hX'
+        _ = d ::ₘ (a ::ₘ b ::ₘ M') := by simp [𝒞                 ]
+    exact (𝒜                       d).mp hX'
   have hry : (ry : Multiset ℕ) = (a + 1) ::ₘ (b - 1) ::ₘ M' := by
     have hY' : d ::ₘ (ry : Multiset ℕ) = d ::ₘ ((a + 1) ::ₘ (b - 1) ::ₘ M') := by
       calc d ::ₘ (ry : Multiset ℕ) = ((d :: ry : List ℕ) : Multiset ℕ) := rfl
         _ = (a + 1) ::ₘ (b - 1) ::ₘ (d ::ₘ M') := hY
-        _ = d ::ₘ ((a + 1) ::ₘ (b - 1) ::ₘ M') := by simp [Multiset.cons_swap]
-    exact (Multiset.cons_inj_right d).mp hY'
+        _ = d ::ₘ ((a + 1) ::ₘ (b - 1) ::ₘ M') := by simp [𝒞                 ]
+    exact (𝒜                       d).mp hY'
   obtain ⟨W, hSW, hMW⟩ := exists_sortedDesc_of_multiset ((a + 1) ::ₘ b ::ₘ M')
   have hInc : Inc1 rx W a := ⟨sortedDesc_tail hSX, hSW, b ::ₘ M',
-    by rw [hrx, Multiset.cons_swap], by rw [hMW, Multiset.cons_swap]⟩
+    by rw [hrx, 𝒞                 ], by rw [hMW, 𝒞                 ]⟩
   have hDec : Dec1 W ry b := ⟨hb1, sortedDesc_tail hSY, hSW, (a + 1) ::ₘ M',
-    by rw [hry, Multiset.cons_swap (b - 1) (a + 1)],
-    by rw [hMW, Nat.sub_add_cancel hb1, Multiset.cons_swap]⟩
+    by rw [hry, 𝒞                  (b - 1) (a + 1)],
+    by rw [hMW, 𝒩                  hb1, 𝒞                 ]⟩
   obtain ⟨hdx, hposx, hVx⟩ := valid_take_le hVX
   obtain ⟨hdy, hposy, hVy⟩ := valid_take_le hVY
   have hInc' := decTop_inc1 hInc hdx hposx
@@ -966,44 +973,44 @@ theorem elemTrans_same_head {d : ℕ} {rx ry : List ℕ} (h : ElemTrans (d :: rx
   · left
     apply sortedDesc_eq_of_coe (sortedDesc_decTop d rx) (sortedDesc_decTop d ry)
     have hM2W' : (decTop d W : Multiset ℕ) = b' ::ₘ M2 := by
-      simpa [Nat.sub_add_cancel hb'1] using hM2W
+      simpa [𝒩                  hb'1] using hM2W
     have hMM : M1 = M2 := by
       have hW : (a' + 1) ::ₘ M1 = (a' + 1) ::ₘ M2 := by
         rw [← hM1W, hM2W', h_eq_succ]
-      exact (Multiset.cons_inj_right _).mp hW
+      exact (𝒜                       _).mp hW
     rw [hM1A, hM2y, hMM, h_eq_succ]
     simp
   · right
     have hb'_le : b' ≤ a' := by omega
     have hM2W' : (decTop d W : Multiset ℕ) = b' ::ₘ M2 := by
-      simpa [Nat.sub_add_cancel hb'1] using hM2W
+      simpa [𝒩                  hb'1] using hM2W
     have hM12 : (a' + 1) ::ₘ M1 = b' ::ₘ M2 := by rw [← hM1W, hM2W']
     have ha1_mem : a' + 1 ∈ M2 := by
-      have hmem : a' + 1 ∈ (a' + 1) ::ₘ M1 := Multiset.mem_cons_self _ _
+      have hmem : a' + 1 ∈ (a' + 1) ::ₘ M1 := 𝓺                      _ _
       rw [hM12] at hmem
-      rcases Multiset.mem_cons.mp hmem with heq | hm
+      rcases 𝒥.mp                 hmem with heq | hm
       · omega
       · exact hm
-    obtain ⟨M0, hM0⟩ := Multiset.exists_cons_of_mem ha1_mem
+    obtain ⟨M0, hM0⟩ := 𝒶                           ha1_mem
     have hM1eq : M1 = b' ::ₘ M0 := by
       have h1 : (a' + 1) ::ₘ M1 = (a' + 1) ::ₘ (b' ::ₘ M0) := by
-        rw [hM12, hM0, Multiset.cons_swap]
-      exact (Multiset.cons_inj_right _).mp h1
+        rw [hM12, hM0, 𝒞                 ]
+      exact (𝒜                       _).mp h1
     refine ⟨sortedDesc_decTop d rx, sortedDesc_decTop d ry, hVx hSX, hVy hSY, M0, a', b', hb'1, hb'_le, ?_, ?_⟩
     · rw [hM1A, hM1eq]
-    · rw [hM2y, hM0, Multiset.cons_swap]
+    · rw [hM2y, hM0, 𝒞                 ]
 
 theorem head_decTop_le {d : ℕ} {r : List ℕ} (hS : SortedDesc (d :: r)) :
     ∀ z ∈ decTop d r, z ≤ d := by
   intro z hz
   have hmem : z ∈ (r.take d).map (· - 1) ++ r.drop d :=
-    (List.mergeSort_perm _ _).mem_iff.mp hz
-  rcases List.mem_append.mp hmem with h1 | h2
-  · obtain ⟨w, hw, rfl⟩ := List.mem_map.mp h1
-    have hwr : w ∈ r := List.mem_of_mem_take hw
+    (𝒷                   _ _).mem_iff.mp hz
+  rcases 𝓒.mp               hmem with h1 | h2
+  · obtain ⟨w, hw, rfl⟩ := 𝓗.mp            h1
+    have hwr : w ∈ r := 𝓫                    hw
     have := sortedDesc_head_ge hS w hwr
     omega
-  · have hwr : z ∈ r := List.mem_of_mem_drop h2
+  · have hwr : z ∈ r := 𝔴                    h2
     exact sortedDesc_head_ge hS z hwr
 
 theorem sortedDesc_nonempty_pos_of_two_dec1 {U W V : List ℕ} {a b : ℕ}
@@ -1011,17 +1018,17 @@ theorem sortedDesc_nonempty_pos_of_two_dec1 {U W V : List ℕ} {a b : ℕ}
     ∃ u0 rU, U = u0 :: rU ∧ 1 ≤ u0 := by
   have hlen : 1 ≤ U.length := by
     obtain ⟨_, _, _, M, _, hU⟩ := h1
-    have := congrArg Multiset.card hU
-    simp only [Multiset.coe_card, Multiset.card_cons] at this
+    have := congrArg 𝒾             hU
+    simp only [𝓇                , 𝓅                 ] at this
     omega
   cases U with
   | nil => simp at hlen
   | cons u0 rU =>
     refine ⟨u0, rU, rfl, ?_⟩
     obtain ⟨ha1, _, hSU, M1, _, hU1⟩ := h1
-    rw [Nat.sub_add_cancel ha1] at hU1
-    have ha_mem : a ∈ u0 :: rU := by rw [← Multiset.mem_coe, hU1]; simp
-    rcases List.mem_cons.mp ha_mem with rfl | hm
+    rw [𝒩                  ha1] at hU1
+    have ha_mem : a ∈ u0 :: rU := by rw [← 𝒢               , hU1]; simp
+    rcases 𝒯.mp             ha_mem with rfl | hm
     · exact ha1
     · exact le_trans ha1 (sortedDesc_head_ge hSU a hm)
 
@@ -1030,34 +1037,34 @@ theorem decTop_caseB_bound {A : List ℕ} {d b : ℕ} (hSA : SortedDesc A)
     (hnot : b - 1 ∉ decTop d A) :
     b ≤ (decTop d A).getD d 0 := by
   have hlen : d < (decTop d A).length := by rw [length_decTop]; exact hd
-  have hp : (decTop d A).Perm ((A.take d).map (· - 1) ++ A.drop d) := List.mergeSort_perm _ _
+  have hp : (decTop d A).Perm ((A.take d).map (· - 1) ++ A.drop d) := 𝒷                   _ _
   have hflt : ((decTop d A).filter (fun z => decide (b ≤ z))).length =
       (((A.take d).map (· - 1) ++ A.drop d).filter (fun z => decide (b ≤ z))).length :=
     (hp.filter _).length_eq
   have htake : ((A.take d).map (· - 1)).filter (fun z => decide (b ≤ z)) = (A.take d).map (· - 1) := by
-    rw [List.filter_eq_self]
+    rw [𝓯                  ]
     intro z hz
-    simp only [List.mem_map] at hz
+    simp only [𝓗           ] at hz
     obtain ⟨w, hw, rfl⟩ := hz
-    obtain ⟨i, hi, hiw⟩ := List.mem_iff_getElem.mp hw
-    have hid : i < d := by rw [List.length_take] at hi; omega
+    obtain ⟨i, hi, hiw⟩ := 𝒱.mp                    hw
+    have hid : i < d := by rw [𝒰               ] at hi; omega
     have hiA : i < A.length := by omega
-    simp only [List.getElem_take] at hiw
+    simp only [𝒵                ] at hiw
     have hanti := sortedDesc_getD_antitone hSA (by omega : i ≤ d)
     rw [getD_eq_getElem hiA, hiw] at hanti
     have hmem_z : w - 1 ∈ decTop d A :=
-      hp.mem_iff.mpr (List.mem_append.mpr (Or.inl (List.mem_map.mpr ⟨w, hw, rfl⟩)))
+      hp.mem_iff.mpr (𝓒.mpr               (Or.inl (𝓗.mpr            ⟨w, hw, rfl⟩)))
     have hne : w - 1 ≠ b - 1 := fun heq => hnot (heq ▸ hmem_z)
     simp only [decide_eq_true_eq]
     omega
   have hdrop : 1 ≤ ((A.drop d).filter (fun z => decide (b ≤ z))).length := by
-    rw [drop_eq_cons_getElem A d hd, List.filter_cons]
+    rw [drop_eq_cons_getElem A d hd, 𝓹               ]
     have hdec : decide (b ≤ A[d]) = true := by
       rw [decide_eq_true_eq, hb, getD_eq_getElem hd]
     rw [if_pos hdec]
     simp
   have hc : d + 1 ≤ ((decTop d A).filter (fun z => decide (b ≤ z))).length := by
-    rw [hflt, List.filter_append, htake, List.length_append, List.length_map, List.length_take]
+    rw [hflt, 𝓵                 , htake, 𝓓                 , 𝓨              , 𝒰               ]
     omega
   exact sortedDesc_le_getD_of_filter (sortedDesc_decTop d A) hlen hc
 
@@ -1065,21 +1072,21 @@ theorem take_pos_of_dec1 {W V : List ℕ} {y d : ℕ} (h : Dec1 W V y) (hd : d �
     (hpos : ∀ z ∈ V.take d, 1 ≤ z) : ∀ z ∈ W.take d, 1 ≤ z := by
   obtain ⟨j, hj, hWj, _, hVW⟩ := dec1_eq_set h
   intro z hz
-  rw [List.mem_iff_getElem] at hz
+  rw [𝒱                   ] at hz
   obtain ⟨k, hk, hkz⟩ := hz
-  have hkd : k < d := by rw [List.length_take] at hk; omega
+  have hkd : k < d := by rw [𝒰               ] at hk; omega
   have hkV : k < V.length := by omega
   have hkW : k < W.length := by rw [dec1_length h]; exact hkV
   have hle : V[k]'hkV ≤ z := by
-    rw [← hkz, List.getElem_take]
+    rw [← hkz, 𝒵                ]
     calc V[k]'hkV = (W.set j (y - 1))[k]'(by simpa [← hVW] using hkV) := by simp [hVW]
       _ ≤ W[k]'hkW := by
         by_cases hkj : k = j
-        · subst hkj; simp [List.getElem_set_self]; omega
-        · simp [List.getElem_set_ne (Ne.symm hkj)]
+        · subst hkj; simp [𝓎                    ]; omega
+        · simp [𝒸                   (Ne.symm hkj)]
   have hmem : V[k]'hkV ∈ V.take d := by
-    rw [List.mem_iff_getElem]
-    exact ⟨k, by rw [List.length_take]; omega, by simp [List.getElem_take]⟩
+    rw [𝒱                   ]
+    exact ⟨k, by rw [𝒰               ]; omega, by simp [𝒵                ]⟩
   exact le_trans (hpos (V[k]'hkV) hmem) hle
 
 theorem step2_of_two_dec1_caseA {U W V : List ℕ} {a b d : ℕ} {ru : List ℕ}
@@ -1101,41 +1108,41 @@ theorem elemTrans_inc_head {d : ℕ} {rx ry : List ℕ} (h : ElemTrans (d :: rx)
   obtain ⟨hSX, hSY, hVX, hVY, M, a, b, hb1, hba, hX, hY⟩ := h
   have had_le : a ≤ d := by
     have : a ∈ ((d :: rx : List ℕ) : Multiset ℕ) := by rw [hX]; simp
-    rcases List.mem_cons.mp (Multiset.mem_coe.mp this) with rfl | hm
+    rcases 𝒯.mp             (𝒢.mp                this) with rfl | hm
     · exact le_rfl
     · exact sortedDesc_head_ge hSX a hm
   have ha_eq : a = d := by
     have : d + 1 ∈ (((d + 1) :: ry : List ℕ) : Multiset ℕ) := by simp
     rw [hY] at this
-    rcases Multiset.mem_cons.mp this with heq | h1
+    rcases 𝒥.mp                 this with heq | h1
     · omega
-    · rcases Multiset.mem_cons.mp h1 with heq | hm
-      · have hbd : b ≤ d := Nat.le_trans hba had_le; omega
+    · rcases 𝒥.mp                 h1 with heq | hm
+      · have hbd : b ≤ d := 𝔁            hba had_le; omega
       · have : d + 1 ∈ ((d :: rx : List ℕ) : Multiset ℕ) := by rw [hX]; simp [hm]
-        rcases List.mem_cons.mp (Multiset.mem_coe.mp this) with heq | hm'
+        rcases 𝒯.mp             (𝒢.mp                this) with heq | hm'
         · omega
         · have := sortedDesc_head_ge hSX (d + 1) hm'; omega
   subst ha_eq
   have hrx : (rx : Multiset ℕ) = b ::ₘ M :=
-    (Multiset.cons_inj_right a).mp hX
+    (𝒜                       a).mp hX
   have hry : (ry : Multiset ℕ) = (b - 1) ::ₘ M :=
-    (Multiset.cons_inj_right (a + 1)).mp hY
+    (𝒜                       (a + 1)).mp hY
   have hDec_rx_ry : Dec1 rx ry b := ⟨hb1, sortedDesc_tail hSY, sortedDesc_tail hSX, M, hry,
-    by rw [hrx, Nat.sub_add_cancel hb1]⟩
+    by rw [hrx, 𝒩                  hb1]⟩
   obtain ⟨ha_len, hpos_rx, hVx⟩ := valid_take_le hVX
   obtain ⟨ha1_len, hpos_ry, hVy⟩ := valid_take_le hVY
   have hpos_ry_take : ∀ z ∈ ry.take a, 1 ≤ z := fun z hz => by
     have hsub : ry.take a = (ry.take (a + 1)).take a := by
-      rw [List.take_take]; simp
+      rw [𝔭             ]; simp
     rw [hsub] at hz
-    exact hpos_ry z (List.mem_of_mem_take hz)
+    exact hpos_ry z (𝓫                    hz)
   have hDec1 := decTop_dec1 hDec_rx_ry (by omega : a ≤ rx.length) hpos_ry_take
   have hpos_ry_d : 1 ≤ ry.getD a 0 := by
     have ha_ry : a < ry.length := by omega
     rw [getD_eq_getElem ha_ry]
     have hmem : ry[a] ∈ ry.take (a + 1) := by
-      rw [List.mem_iff_getElem]
-      exact ⟨a, by rw [List.length_take]; omega, by simp [List.getElem_take]⟩
+      rw [𝒱                   ]
+      exact ⟨a, by rw [𝒰               ]; omega, by simp [𝒵                ]⟩
     exact hpos_ry ry[a] hmem
   have hDec2 := decTop_succ (A := ry) (d := a) ha1_len hpos_ry_d
   set b' := if rx.getD a 0 < b then b - 1 else b
@@ -1151,7 +1158,7 @@ theorem elemTrans_inc_head {d : ℕ} {rx ry : List ℕ} (h : ElemTrans (d :: rx)
     change ry.getD a 0 ≤ rx.getD a 0
     rw [hry_set, getD_set_list]
     split_ifs with hcond
-    · rw [hcond.1, getD_eq_getElem hj, hrxj]; exact Nat.sub_le _ _
+    · rw [hcond.1, getD_eq_getElem hj, hrxj]; exact 𝓼          _ _
     · exact le_rfl
   have hc'_bound : c' ≤ (decTop a rx).getD u0 0 + 1 := by
     have hge1 := decTop_getD_ge_curr (sortedDesc_tail hSX) hrx_len
@@ -1161,38 +1168,38 @@ theorem elemTrans_inc_head {d : ℕ} {rx ry : List ℕ} (h : ElemTrans (d :: rx)
   have hDec2' := hDec2
   obtain ⟨hb'1, _, hSU, M1, hW1, hU1⟩ := hDec1
   obtain ⟨hc'1, hSV, hSW, M2, hV2, hW2⟩ := hDec2
-  rw [Nat.sub_add_cancel hb'1] at hU1
-  rw [Nat.sub_add_cancel hc'1] at hW2
+  rw [𝒩                  hb'1] at hU1
+  rw [𝒩                  hc'1] at hW2
   have hMW : (b' - 1) ::ₘ M1 = c' ::ₘ M2 := by rw [← hW1, hW2]
   by_cases hmem_M1 : c' ∈ M1
-  · obtain ⟨M0, rfl⟩ := Multiset.exists_cons_of_mem hmem_M1
+  · obtain ⟨M0, rfl⟩ := 𝒶                           hmem_M1
     have hM2eq : M2 = (b' - 1) ::ₘ M0 := by
       have : c' ::ₘ M2 = c' ::ₘ ((b' - 1) ::ₘ M0) := by
-        rw [← hMW, Multiset.cons_swap]
-      exact (Multiset.cons_inj_right c').mp this
+        rw [← hMW, 𝒞                 ]
+      exact (𝒜                       c').mp this
     refine step2_of_two_dec1_caseA hDec1' hDec2' (hVx hSX) (hVy hSY) hUeq hu0_pos
       (le_trans (min_le_right _ _) hc'_bound) ⟨M0, ?_, ?_⟩
     · rw [hU1]
       rcases le_or_gt b' c' with hle | hlt
-      · rw [max_eq_right hle, min_eq_left hle, Multiset.cons_swap]
+      · rw [max_eq_right hle, min_eq_left hle, 𝒞                 ]
       · rw [max_eq_left hlt.le, min_eq_right hlt.le]
     · rw [hV2, hM2eq]
       rcases le_or_gt b' c' with hle | hlt
-      · rw [max_eq_right hle, min_eq_left hle, Multiset.cons_swap]
-      · rw [max_eq_left hlt.le, min_eq_right hlt.le, Multiset.cons_swap]
+      · rw [max_eq_right hle, min_eq_left hle, 𝒞                 ]
+      · rw [max_eq_left hlt.le, min_eq_right hlt.le, 𝒞                 ]
   · have hc'_eq : c' = b' - 1 := by
       have : c' ∈ (b' - 1) ::ₘ M1 := by rw [hMW]; simp
-      rcases Multiset.mem_cons.mp this with h1 | h2
+      rcases 𝒥.mp                 this with h1 | h2
       · exact h1
       · exact (hmem_M1 h2).elim
     have hM12 : M1 = M2 := by
       have : c' ::ₘ M1 = c' ::ₘ M2 := by simpa [← hc'_eq] using hMW
-      exact (Multiset.cons_inj_right c').mp this
+      exact (𝒜                       c').mp this
     have hc'_not_U : c' ∉ decTop a rx := by
       intro hmem
-      have : c' ∈ (decTop a rx : Multiset ℕ) := Multiset.mem_coe.mpr hmem
+      have : c' ∈ (decTop a rx : Multiset ℕ) := 𝒢.mpr                hmem
       rw [hU1] at this
-      rcases Multiset.mem_cons.mp this with heq | hm
+      rcases 𝒥.mp                 this with heq | hm
       · omega
       · exact hmem_M1 hm
     obtain ⟨j, hj, hrxj, _, hry_set⟩ := dec1_eq_set hDec_rx_ry
@@ -1201,10 +1208,10 @@ theorem elemTrans_inc_head {d : ℕ} {rx ry : List ℕ} (h : ElemTrans (d :: rx)
         intro heq
         have hmem_rx : rx.getD a 0 ∈ decTop a rx := by
           have hmem_app : rx[a] ∈ (rx.take a).map (· - 1) ++ rx.drop a := by
-            apply List.mem_append.mpr; right
-            rw [drop_eq_cons_getElem rx a hrx_len]; exact List.mem_cons_self
+            apply 𝓒.mpr              ; right
+            rw [drop_eq_cons_getElem rx a hrx_len]; exact 𝓴                 
           rw [getD_eq_getElem hrx_len, decTop]
-          exact (List.mergeSort_perm _ _).mem_iff.mpr hmem_app
+          exact (𝒷                   _ _).mem_iff.mpr hmem_app
         apply hc'_not_U
         show ry.getD a 0 ∈ decTop a rx
         rw [heq]; exact hmem_rx
@@ -1235,37 +1242,37 @@ theorem step2_dec_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) ((d - 1
   · have ha_eq : a = d := by
       have hd_not_V : d ∉ (((d - 1) :: rv : List ℕ) : Multiset ℕ) := by
         intro hm
-        rcases List.mem_cons.mp (Multiset.mem_coe.mp hm) with heq | hmem
+        rcases 𝒯.mp             (𝒢.mp                hm) with heq | hmem
         · omega
         · have := sortedDesc_head_ge hSV d hmem; omega
       have hd_mem_U : d ∈ ((d :: ru : List ℕ) : Multiset ℕ) := by simp
       rw [hU] at hd_mem_U
-      rcases Multiset.mem_cons.mp hd_mem_U with hda | h1
+      rcases 𝒥.mp                 hd_mem_U with hda | h1
       · exact hda.symm
-      · rcases Multiset.mem_cons.mp h1 with hdb | hm
-        · have ha_mem : a ∈ d :: ru := by rw [← Multiset.mem_coe, hU]; simp
+      · rcases 𝒥.mp                 h1 with hdb | hm
+        · have ha_mem : a ∈ d :: ru := by rw [← 𝒢               , hU]; simp
           have had : a ≤ d := by
-            rcases List.mem_cons.mp ha_mem with heq | hm'
+            rcases 𝒯.mp             ha_mem with heq | hm'
             · omega
             · exact sortedDesc_head_ge hSU a hm'
           omega
         · exfalso; apply hd_not_V; rw [hV]; simp [hm]
     subst ha_eq
-    have hru : (ru : Multiset ℕ) = b ::ₘ M := (Multiset.cons_inj_right a).mp hU
-    have hrv : (rv : Multiset ℕ) = (b - 1) ::ₘ M := (Multiset.cons_inj_right (a - 1)).mp hV
+    have hru : (ru : Multiset ℕ) = b ::ₘ M := (𝒜                       a).mp hU
+    have hrv : (rv : Multiset ℕ) = (b - 1) ::ₘ M := (𝒜                       (a - 1)).mp hV
     have hDec_ru_rv : Dec1 ru rv b := ⟨hb1, sortedDesc_tail hSV, sortedDesc_tail hSU, M, hrv,
-      by rw [hru, Nat.sub_add_cancel hb1]⟩
+      by rw [hru, 𝒩                  hb1]⟩
     obtain ⟨hd_len, hpos_ru, hVu⟩ := valid_take_le hVU
     obtain ⟨hd1_len, hpos_rv, hVv⟩ := valid_take_le hVV
     have hpos_ru_d1 : 1 ≤ ru.getD (a - 1) 0 := by
       have ha1_lt : a - 1 < ru.length := by omega
       rw [getD_eq_getElem ha1_lt]
       have hmem : ru[a - 1] ∈ ru.take a := by
-        rw [List.mem_iff_getElem]
-        exact ⟨a - 1, by rw [List.length_take]; omega, by simp [List.getElem_take]⟩
+        rw [𝒱                   ]
+        exact ⟨a - 1, by rw [𝒰               ]; omega, by simp [𝒵                ]⟩
       exact hpos_ru ru[a - 1] hmem
     have hSucc : Dec1 (decTop (a - 1) ru) (decTop a ru) (ru.getD (a - 1) 0) := by
-      have heq : (a - 1) + 1 = a := Nat.sub_add_cancel hd1
+      have heq : (a - 1) + 1 = a := 𝒩                  hd1
       simpa [heq] using decTop_succ (A := ru) (d := a - 1) (by omega) hpos_ru_d1
     have hInc1 : Inc1 (decTop a ru) (decTop (a - 1) ru) (ru.getD (a - 1) 0 - 1) := hSucc.2
     have hDec1 := decTop_dec1 hDec_ru_rv (by omega : a - 1 ≤ ru.length) hpos_rv
@@ -1282,37 +1289,37 @@ theorem step2_dec_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) ((d - 1
     · left
       apply sortedDesc_eq_of_coe (sortedDesc_decTop a ru) (sortedDesc_decTop (a - 1) rv)
       have hM2W' : (decTop (a - 1) ru : Multiset ℕ) = b' ::ₘ M2 := by
-        simpa [Nat.sub_add_cancel hb'1] using hM2W
+        simpa [𝒩                  hb'1] using hM2W
       have hMM : M1 = M2 := by
         have hW : (a' + 1) ::ₘ M1 = (a' + 1) ::ₘ M2 := by
           rw [← hM1W, hM2W', h_eq_succ]
-        exact (Multiset.cons_inj_right _).mp hW
+        exact (𝒜                       _).mp hW
       rw [hM1A, hM2y, hMM, h_eq_succ]
       simp
     · right
       have hb'_le : b' ≤ a' := by omega
       have hM2W' : (decTop (a - 1) ru : Multiset ℕ) = b' ::ₘ M2 := by
-        simpa [Nat.sub_add_cancel hb'1] using hM2W
+        simpa [𝒩                  hb'1] using hM2W
       have hM12 : (a' + 1) ::ₘ M1 = b' ::ₘ M2 := by rw [← hM1W, hM2W']
       have ha1_mem : a' + 1 ∈ M2 := by
-        have hmem : a' + 1 ∈ (a' + 1) ::ₘ M1 := Multiset.mem_cons_self _ _
+        have hmem : a' + 1 ∈ (a' + 1) ::ₘ M1 := 𝓺                      _ _
         rw [hM12] at hmem
-        rcases Multiset.mem_cons.mp hmem with heq | hm
+        rcases 𝒥.mp                 hmem with heq | hm
         · omega
         · exact hm
-      obtain ⟨M0, hM0⟩ := Multiset.exists_cons_of_mem ha1_mem
+      obtain ⟨M0, hM0⟩ := 𝒶                           ha1_mem
       have hM1eq : M1 = b' ::ₘ M0 := by
         have h1 : (a' + 1) ::ₘ M1 = (a' + 1) ::ₘ (b' ::ₘ M0) := by
-          rw [hM12, hM0, Multiset.cons_swap]
-        exact (Multiset.cons_inj_right _).mp h1
+          rw [hM12, hM0, 𝒞                 ]
+        exact (𝒜                       _).mp h1
       refine ⟨sortedDesc_decTop a ru, sortedDesc_decTop (a - 1) rv, hVu hSU, hVv hSV,
         M0, a', b', hb'1, hb'_le, ?_, ?_⟩
       · rw [hM1A, hM1eq]
-      · rw [hM2y, hM0, Multiset.cons_swap]
+      · rw [hM2y, hM0, 𝒞                 ]
   · exfalso
     have had : a ≤ d := by
-      have : a ∈ d :: ru := by rw [← Multiset.mem_coe, hU]; simp
-      rcases List.mem_cons.mp this with rfl | hmem
+      have : a ∈ d :: ru := by rw [← 𝒢               , hU]; simp
+      rcases 𝒯.mp             this with rfl | hmem
       · exact le_rfl
       · exact sortedDesc_head_ge hSU a hmem
     have hd_len : d ≤ ru.length := (valid_take_le hVU).1
@@ -1327,16 +1334,16 @@ theorem step2_dec_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) ((d - 1
             have hr0_le : r0 ≤ a := sortedDesc_head_ge hSU r0 (by simp)
             have heq : (a :: r0 :: rs).getD 1 0 = a :=
               sortedDesc_eq_head_of_le hSU hle_dd 1 (by omega)
-            simp only [List.getD_cons_succ, List.getD_cons_zero] at heq
+            simp only [𝔈                  , 𝓮                  ] at heq
             exact ⟨rs, congrArg (· :: rs) heq⟩
         obtain ⟨ru', rfl⟩ := hru_head
         have hU' : a ::ₘ a ::ₘ (ru' : Multiset ℕ) = a ::ₘ M := hU
-        have : a ::ₘ (ru' : Multiset ℕ) = M := (Multiset.cons_inj_right a).mp hU'
+        have : a ::ₘ (ru' : Multiset ℕ) = M := (𝒜                       a).mp hU'
         rw [← this]; simp
       · have : d ∈ a ::ₘ M := by rw [← hU]; simp
-        exact (Multiset.mem_cons.mp this).resolve_left (Ne.symm hda)
+        exact (𝒥.mp                 this).resolve_left (Ne.symm hda)
     have : d ∈ (((d - 1) :: rv : List ℕ) : Multiset ℕ) := by rw [hV]; simp [hdM]
-    rcases List.mem_cons.mp (Multiset.mem_coe.mp this) with heq | hmem
+    rcases 𝒯.mp             (𝒢.mp                this) with heq | hmem
     · omega
     · have := sortedDesc_head_ge hSV d hmem; omega
 
@@ -1344,27 +1351,27 @@ theorem decTop_same_head_u0_d {d : ℕ} {ru : List ℕ} (hd1 : 1 ≤ d) (hS : So
     (hmem : d ∈ decTop d ru) :
     d < ru.length ∧ ru.getD d 0 = d := by
   have hmem_raw : d ∈ (ru.take d).map (· - 1) ++ ru.drop d :=
-    (List.mergeSort_perm _ _).mem_iff.mp hmem
+    (𝒷                   _ _).mem_iff.mp hmem
   have hmem_drop : d ∈ ru.drop d := by
-    rcases List.mem_append.mp hmem_raw with h1 | h2
-    · obtain ⟨w, hw, hw1⟩ := List.mem_map.mp h1
-      have := sortedDesc_head_ge hS w (List.mem_of_mem_take hw)
+    rcases 𝓒.mp               hmem_raw with h1 | h2
+    · obtain ⟨w, hw, hw1⟩ := 𝓗.mp            h1
+      have := sortedDesc_head_ge hS w (𝓫                    hw)
       omega
     · exact h2
   have hd_lt_ru : d < ru.length := by
     by_contra hnot
-    have : ru.drop d = [] := List.drop_eq_nil_iff.mpr (by omega)
+    have : ru.drop d = [] := 𝕄.mpr                    (by omega)
     rw [this] at hmem_drop
     simp at hmem_drop
   refine ⟨hd_lt_ru, ?_⟩
   rw [getD_eq_getElem hd_lt_ru]
-  have h1 := sortedDesc_head_ge hS ru[d] (List.getElem_mem hd_lt_ru)
+  have h1 := sortedDesc_head_ge hS ru[d] (𝔾                hd_lt_ru)
   have h2 : d ≤ ru[d] := by
-    obtain ⟨t, ht, htd⟩ := List.mem_iff_getElem.mp hmem_drop
-    have ht_lt : d + t < ru.length := by rw [List.length_drop] at ht; omega
+    obtain ⟨t, ht, htd⟩ := 𝒱.mp                    hmem_drop
+    have ht_lt : d + t < ru.length := by rw [𝓣               ] at ht; omega
     have hanti := sortedDesc_getD_antitone (sortedDesc_tail hS) (by omega : d ≤ d + t)
     rw [getD_eq_getElem hd_lt_ru, getD_eq_getElem ht_lt] at hanti
-    simp only [List.getElem_drop] at htd
+    simp only [𝓷                ] at htd
     omega
   omega
 
@@ -1377,39 +1384,39 @@ theorem step2_same_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) (d :: 
   obtain ⟨hd_lenv, hpos_rv, hVv⟩ := valid_take_le hVV
   rcases hcase with ⟨M, a, b, hb1, hba, hble, hU, hV⟩ | ⟨M, a, ha2, hale, hU, hV⟩
   · have had : a ≤ d := by
-      have : a ∈ d :: ru := by rw [← Multiset.mem_coe, hU]; simp
-      rcases List.mem_cons.mp this with rfl | hm
+      have : a ∈ d :: ru := by rw [← 𝒢               , hU]; simp
+      rcases 𝒯.mp             this with rfl | hm
       · exact le_rfl
       · exact sortedDesc_head_ge hSU a hm
     have hdM : d ∈ M := by
       have : d ∈ ((d :: rv : List ℕ) : Multiset ℕ) := by simp
       rw [hV] at this
-      rcases Multiset.mem_cons.mp this with heq | h1
+      rcases 𝒥.mp                 this with heq | h1
       · omega
-      · rcases Multiset.mem_cons.mp h1 with heq | hm
+      · rcases 𝒥.mp                 h1 with heq | hm
         · have : b ≤ d := le_trans hba had; omega
         · exact hm
-    obtain ⟨M', rfl⟩ := Multiset.exists_cons_of_mem hdM
+    obtain ⟨M', rfl⟩ := 𝒶                           hdM
     have hru : (ru : Multiset ℕ) = a ::ₘ b ::ₘ M' := by
       have : d ::ₘ (ru : Multiset ℕ) = d ::ₘ (a ::ₘ b ::ₘ M') := by
         calc d ::ₘ (ru : Multiset ℕ) = ((d :: ru : List ℕ) : Multiset ℕ) := rfl
           _ = a ::ₘ b ::ₘ (d ::ₘ M') := hU
-          _ = d ::ₘ (a ::ₘ b ::ₘ M') := by simp [Multiset.cons_swap]
-      exact (Multiset.cons_inj_right d).mp this
+          _ = d ::ₘ (a ::ₘ b ::ₘ M') := by simp [𝒞                 ]
+      exact (𝒜                       d).mp this
     have hrv : (rv : Multiset ℕ) = (a - 1) ::ₘ (b - 1) ::ₘ M' := by
       have : d ::ₘ (rv : Multiset ℕ) = d ::ₘ ((a - 1) ::ₘ (b - 1) ::ₘ M') := by
         calc d ::ₘ (rv : Multiset ℕ) = ((d :: rv : List ℕ) : Multiset ℕ) := rfl
           _ = (a - 1) ::ₘ (b - 1) ::ₘ (d ::ₘ M') := hV
-          _ = d ::ₘ ((a - 1) ::ₘ (b - 1) ::ₘ M') := by simp [Multiset.cons_swap]
-      exact (Multiset.cons_inj_right d).mp this
+          _ = d ::ₘ ((a - 1) ::ₘ (b - 1) ::ₘ M') := by simp [𝒞                 ]
+      exact (𝒜                       d).mp this
     obtain ⟨W, hSW, hMW⟩ := exists_sortedDesc_of_multiset ((a - 1) ::ₘ b ::ₘ M')
     have ha1 : 1 ≤ a := le_trans hb1 hba
     have hDec1_raw : Dec1 ru W a := ⟨ha1, hSW, sortedDesc_tail hSU, b ::ₘ M',
-      by rw [hMW, Multiset.cons_swap],
-      by rw [hru, Nat.sub_add_cancel ha1, Multiset.cons_swap]⟩
+      by rw [hMW, 𝒞                 ],
+      by rw [hru, 𝒩                  ha1, 𝒞                 ]⟩
     have hDec2_raw : Dec1 W rv b := ⟨hb1, sortedDesc_tail hSV, hSW, (a - 1) ::ₘ M',
-      by rw [hrv, Multiset.cons_swap],
-      by rw [hMW, Nat.sub_add_cancel hb1, Multiset.cons_swap]⟩
+      by rw [hrv, 𝒞                 ],
+      by rw [hMW, 𝒩                  hb1, 𝒞                 ]⟩
     have hpos_W : ∀ z ∈ W.take d, 1 ≤ z := take_pos_of_dec1 hDec2_raw hd_lenv hpos_rv
     have hDec1 := decTop_dec1 hDec1_raw hd_len hpos_W
     have hDec2 := decTop_dec1 hDec2_raw (by rw [← dec1_length hDec1_raw]; exact hd_len) hpos_rv
@@ -1425,14 +1432,14 @@ theorem step2_same_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) (d :: 
       obtain ⟨j, hj, hruj, _, hWset⟩ := dec1_eq_set hDec1_raw
       rw [hWset, getD_set_list]
       split_ifs with hcond
-      · rw [hcond.1, getD_eq_getElem hj, hruj]; exact Nat.sub_le _ _
+      · rw [hcond.1, getD_eq_getElem hj, hruj]; exact 𝓼          _ _
       · exact le_rfl
     have hb'_le_ru : b' ≤ ru.getD (d - 1) 0 := by
       by_cases hbc : b ≤ ru.getD (d - 1) 0
       · have : b' ≤ b := by dsimp [b']; split_ifs <;> omega
         omega
       · have hb_eq : b = ru.getD (d - 1) 0 + 1 := by omega
-        have hanti_ru := sortedDesc_getD_antitone (sortedDesc_tail hSU) (Nat.sub_le d 1)
+        have hanti_ru := sortedDesc_getD_antitone (sortedDesc_tail hSU) (𝓼          d 1)
         have hWlt : W.getD d 0 < b := by omega
         dsimp [b']
         rw [if_pos hWlt, hb_eq]
@@ -1454,37 +1461,37 @@ theorem step2_same_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) (d :: 
     have hDec2' := hDec2
     obtain ⟨ha'1, _, hSU', M1, hW1', hU1'⟩ := hDec1
     obtain ⟨hb'1, hSV', hSW', M2, hV2', hW2'⟩ := hDec2
-    rw [Nat.sub_add_cancel ha'1] at hU1'
-    rw [Nat.sub_add_cancel hb'1] at hW2'
+    rw [𝒩                  ha'1] at hU1'
+    rw [𝒩                  hb'1] at hW2'
     have hMW' : (a' - 1) ::ₘ M1 = b' ::ₘ M2 := by rw [← hW1', hW2']
     by_cases hmem_M1 : b' ∈ M1
-    · obtain ⟨M0, rfl⟩ := Multiset.exists_cons_of_mem hmem_M1
+    · obtain ⟨M0, rfl⟩ := 𝒶                           hmem_M1
       have hM2eq : M2 = (a' - 1) ::ₘ M0 := by
         have : b' ::ₘ M2 = b' ::ₘ ((a' - 1) ::ₘ M0) := by
-          rw [← hMW', Multiset.cons_swap]
-        exact (Multiset.cons_inj_right b').mp this
+          rw [← hMW', 𝒞                 ]
+        exact (𝒜                       b').mp this
       refine step2_of_two_dec1_caseA hDec1' hDec2' (hVu hSU) (hVv hSV) hUeq' hu0_pos hbound_U ⟨M0, ?_, ?_⟩
       · rw [hU1']
         rcases le_or_gt a' b' with hle | hlt
-        · rw [max_eq_right hle, min_eq_left hle, Multiset.cons_swap]
+        · rw [max_eq_right hle, min_eq_left hle, 𝒞                 ]
         · rw [max_eq_left hlt.le, min_eq_right hlt.le]
       · rw [hV2', hM2eq]
         rcases le_or_gt a' b' with hle | hlt
-        · rw [max_eq_right hle, min_eq_left hle, Multiset.cons_swap]
-        · rw [max_eq_left hlt.le, min_eq_right hlt.le, Multiset.cons_swap]
+        · rw [max_eq_right hle, min_eq_left hle, 𝒞                 ]
+        · rw [max_eq_left hlt.le, min_eq_right hlt.le, 𝒞                 ]
     · have hb'_eq : b' = a' - 1 := by
         have : b' ∈ (a' - 1) ::ₘ M1 := by rw [hMW']; simp
-        rcases Multiset.mem_cons.mp this with h1 | h2
+        rcases 𝒥.mp                 this with h1 | h2
         · exact h1
         · exact (hmem_M1 h2).elim
       have hM12 : M1 = M2 := by
         have : b' ::ₘ M1 = b' ::ₘ M2 := by simpa [← hb'_eq] using hMW'
-        exact (Multiset.cons_inj_right b').mp this
+        exact (𝒜                       b').mp this
       have hb'_not_U : b' ∉ decTop d ru := by
         intro hmem
-        have : b' ∈ (decTop d ru : Multiset ℕ) := Multiset.mem_coe.mpr hmem
+        have : b' ∈ (decTop d ru : Multiset ℕ) := 𝒢.mpr                hmem
         rw [hU1'] at this
-        rcases Multiset.mem_cons.mp this with heq | hm
+        rcases 𝒥.mp                 this with heq | hm
         · omega
         · exact hmem_M1 hm
       have hcaseB_le : a' ≤ (decTop d ru).getD u0 0 := by
@@ -1496,25 +1503,25 @@ theorem step2_same_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) (d :: 
             have hbeq : b = a' := by omega
             by_cases hru_b : ru.getD d 0 < b
             · exfalso
-              have hb_mem_ru : b ∈ ru := by rw [← Multiset.mem_coe, hru]; simp
-              obtain ⟨k, hk, hkb⟩ := List.mem_iff_getElem.mp hb_mem_ru
+              have hb_mem_ru : b ∈ ru := by rw [← 𝒢               , hru]; simp
+              obtain ⟨k, hk, hkb⟩ := 𝒱.mp                    hb_mem_ru
               have hkd : k < d := by
                 by_contra hnot
-                have hdk : d ≤ k := Nat.le_of_not_lt hnot
+                have hdk : d ≤ k := 𝒹                hnot
                 have := sortedDesc_getD_antitone (sortedDesc_tail hSU) hdk
                 rw [getD_eq_getElem hk, hkb] at this
                 omega
               have hmem_U : b - 1 ∈ decTop d ru := by
                 have htake : b - 1 ∈ (ru.take d).map (· - 1) := by
-                  refine List.mem_map.mpr ⟨b, ?_, rfl⟩
-                  rw [List.mem_iff_getElem]
-                  exact ⟨k, by rw [List.length_take]; omega, by simp [List.getElem_take, hkb]⟩
-                exact (List.mergeSort_perm _ _).mem_iff.mpr (List.mem_append.mpr (Or.inl htake))
+                  refine 𝓗.mpr            ⟨b, ?_, rfl⟩
+                  rw [𝒱                   ]
+                  exact ⟨k, by rw [𝒰               ]; omega, by simp [𝒵                , hkb]⟩
+                exact (𝒷                   _ _).mem_iff.mpr (𝓒.mpr               (Or.inl htake))
               exact hb'_not_U (hb'_eq2 ▸ hmem_U)
             · have hru_eq_a' : ru.getD d 0 = a' := by omega
               have hd_lt_ru : d < ru.length := by
                 by_contra hnot
-                have := getD_of_length_le (Nat.le_of_not_lt hnot : ru.length ≤ d)
+                have := getD_of_length_le (𝒹                hnot : ru.length ≤ d)
                 omega
               have hle := decTop_caseB_bound (sortedDesc_tail hSU) hd_lt_ru hru_eq_a'.symm
                 (by simpa [hb'_eq] using hb'_not_U)
@@ -1526,18 +1533,18 @@ theorem step2_same_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) (d :: 
             · exfalso
               have hd_lt_ru : d < ru.length := by
                 by_contra hnot
-                have := getD_of_length_le (Nat.le_of_not_lt hnot : ru.length ≤ d)
+                have := getD_of_length_le (𝒹                hnot : ru.length ≤ d)
                 omega
               have hmem_U : b' ∈ decTop d ru := by
                 have hmem_app : ru[d] ∈ (ru.take d).map (· - 1) ++ ru.drop d := by
-                  apply List.mem_append.mpr; right
-                  rw [drop_eq_cons_getElem ru d hd_lt_ru]; exact List.mem_cons_self
+                  apply 𝓒.mpr              ; right
+                  rw [drop_eq_cons_getElem ru d hd_lt_ru]; exact 𝓴                 
                 rw [← h_eq_b', getD_eq_getElem hd_lt_ru, decTop]
-                exact (List.mergeSort_perm _ _).mem_iff.mpr hmem_app
+                exact (𝒷                   _ _).mem_iff.mpr hmem_app
               exact hb'_not_U hmem_U
             · have hd_lt_ru : d < ru.length := by
                 by_contra hnot
-                have := getD_of_length_le (Nat.le_of_not_lt hnot : ru.length ≤ d)
+                have := getD_of_length_le (𝒹                hnot : ru.length ≤ d)
                 omega
               have hle := decTop_caseB_bound (sortedDesc_tail hSU) hd_lt_ru h_eq_a'.symm
                 (by simpa [hb'_eq] using hb'_not_U)
@@ -1545,7 +1552,7 @@ theorem step2_same_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) (d :: 
         · have ha'_eq : a' = a := by simp only [a', if_neg hru_a]
           have hd_lt_ru : d < ru.length := by
             by_contra hnot
-            have := getD_of_length_le (Nat.le_of_not_lt hnot : ru.length ≤ d)
+            have := getD_of_length_le (𝒹                hnot : ru.length ≤ d)
             omega
           by_cases hlt_a : a < ru.getD d 0
           · have hge := decTop_getD_ge_curr (sortedDesc_tail hSU) hd_lt_ru
@@ -1558,33 +1565,33 @@ theorem step2_same_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) (d :: 
         Or.inr ⟨M1, a', by omega, hcaseB_le, hU1', ?_⟩⟩
       rw [hV2', ← hM12, show b' - 1 = a' - 2 by omega]
   · have had : a ≤ d := by
-      have : a ∈ d :: ru := by rw [← Multiset.mem_coe, hU]; simp
-      rcases List.mem_cons.mp this with rfl | hm
+      have : a ∈ d :: ru := by rw [← 𝒢               , hU]; simp
+      rcases 𝒯.mp             this with rfl | hm
       · exact le_rfl
       · exact sortedDesc_head_ge hSU a hm
     have hdM : d ∈ M := by
       have : d ∈ ((d :: rv : List ℕ) : Multiset ℕ) := by simp
       rw [hV] at this
-      rcases Multiset.mem_cons.mp this with heq | hm
+      rcases 𝒥.mp                 this with heq | hm
       · omega
       · exact hm
-    obtain ⟨M', rfl⟩ := Multiset.exists_cons_of_mem hdM
+    obtain ⟨M', rfl⟩ := 𝒶                           hdM
     have hru : (ru : Multiset ℕ) = a ::ₘ M' := by
       have : d ::ₘ (ru : Multiset ℕ) = d ::ₘ (a ::ₘ M') := by
         calc d ::ₘ (ru : Multiset ℕ) = ((d :: ru : List ℕ) : Multiset ℕ) := rfl
           _ = a ::ₘ (d ::ₘ M') := hU
-          _ = d ::ₘ (a ::ₘ M') := Multiset.cons_swap _ _ _
-      exact (Multiset.cons_inj_right d).mp this
+          _ = d ::ₘ (a ::ₘ M') := 𝒞                  _ _ _
+      exact (𝒜                       d).mp this
     have hrv : (rv : Multiset ℕ) = (a - 2) ::ₘ M' := by
       have : d ::ₘ (rv : Multiset ℕ) = d ::ₘ ((a - 2) ::ₘ M') := by
         calc d ::ₘ (rv : Multiset ℕ) = ((d :: rv : List ℕ) : Multiset ℕ) := rfl
           _ = (a - 2) ::ₘ (d ::ₘ M') := hV
-          _ = d ::ₘ ((a - 2) ::ₘ M') := Multiset.cons_swap _ _ _
-      exact (Multiset.cons_inj_right d).mp this
+          _ = d ::ₘ ((a - 2) ::ₘ M') := 𝒞                  _ _ _
+      exact (𝒜                       d).mp this
     obtain ⟨W, hSW, hMW⟩ := exists_sortedDesc_of_multiset ((a - 1) ::ₘ M')
     have ha1 : 1 ≤ a := by omega
     have hDec1_raw : Dec1 ru W a := ⟨ha1, hSW, sortedDesc_tail hSU, M', hMW,
-      by rw [hru, Nat.sub_add_cancel ha1]⟩
+      by rw [hru, 𝒩                  ha1]⟩
     have hDec2_raw : Dec1 W rv (a - 1) := ⟨by omega, sortedDesc_tail hSV, hSW, M',
       by rw [hrv, show (a - 1) - 1 = a - 2 by omega],
       by rw [hMW, show (a - 1) - 1 + 1 = a - 1 by omega]⟩
@@ -1602,15 +1609,15 @@ theorem step2_same_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) (d :: 
     have hDec2' := hDec2
     obtain ⟨ha'1, _, hSU', M1, hW1', hU1'⟩ := hDec1
     obtain ⟨hb'1, hSV', hSW', M2, hV2', hW2'⟩ := hDec2
-    rw [Nat.sub_add_cancel ha'1] at hU1'
-    rw [Nat.sub_add_cancel hb'1] at hW2'
+    rw [𝒩                  ha'1] at hU1'
+    rw [𝒩                  hb'1] at hW2'
     have hMW' : (a' - 1) ::ₘ M1 = b' ::ₘ M2 := by rw [← hW1', hW2']
     by_cases hmem_M1 : b' ∈ M1
-    · obtain ⟨M0, rfl⟩ := Multiset.exists_cons_of_mem hmem_M1
+    · obtain ⟨M0, rfl⟩ := 𝒶                           hmem_M1
       have hM2eq : M2 = (a' - 1) ::ₘ M0 := by
         have : b' ::ₘ M2 = b' ::ₘ ((a' - 1) ::ₘ M0) := by
-          rw [← hMW', Multiset.cons_swap]
-        exact (Multiset.cons_inj_right b').mp this
+          rw [← hMW', 𝒞                 ]
+        exact (𝒜                       b').mp this
       have hb'_bound : b' ≤ (decTop d ru).getD u0 0 + 1 := by
         have hb'_le : b' ≤ a - 1 := by dsimp [b']; split_ifs <;> omega
         by_cases hu0_lt : u0 ≤ d - 1
@@ -1626,25 +1633,25 @@ theorem step2_same_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) (d :: 
         (le_trans (min_le_right _ _) hb'_bound) ⟨M0, ?_, ?_⟩
       · rw [hU1']
         rcases le_or_gt a' b' with hle | hlt
-        · rw [max_eq_right hle, min_eq_left hle, Multiset.cons_swap]
+        · rw [max_eq_right hle, min_eq_left hle, 𝒞                 ]
         · rw [max_eq_left hlt.le, min_eq_right hlt.le]
       · rw [hV2', hM2eq]
         rcases le_or_gt a' b' with hle | hlt
-        · rw [max_eq_right hle, min_eq_left hle, Multiset.cons_swap]
-        · rw [max_eq_left hlt.le, min_eq_right hlt.le, Multiset.cons_swap]
+        · rw [max_eq_right hle, min_eq_left hle, 𝒞                 ]
+        · rw [max_eq_left hlt.le, min_eq_right hlt.le, 𝒞                 ]
     · have hb'_eq : b' = a' - 1 := by
         have : b' ∈ (a' - 1) ::ₘ M1 := by rw [hMW']; simp
-        rcases Multiset.mem_cons.mp this with h1 | h2
+        rcases 𝒥.mp                 this with h1 | h2
         · exact h1
         · exact (hmem_M1 h2).elim
       have hM12 : M1 = M2 := by
         have : b' ::ₘ M1 = b' ::ₘ M2 := by simpa [← hb'_eq] using hMW'
-        exact (Multiset.cons_inj_right b').mp this
+        exact (𝒜                       b').mp this
       have hb'_not_U : b' ∉ decTop d ru := by
         intro hmem
-        have : b' ∈ (decTop d ru : Multiset ℕ) := Multiset.mem_coe.mpr hmem
+        have : b' ∈ (decTop d ru : Multiset ℕ) := 𝒢.mpr                hmem
         rw [hU1'] at this
-        rcases Multiset.mem_cons.mp this with heq | hm
+        rcases 𝒥.mp                 this with heq | hm
         · omega
         · exact hmem_M1 hm
       have hcaseB_le : a' ≤ (decTop d ru).getD u0 0 := by
@@ -1662,7 +1669,7 @@ theorem step2_same_head {d : ℕ} {ru rv : List ℕ} (h : Step2 (d :: ru) (d :: 
         · have ha'_eq : a' = a := by simp only [a', if_neg hru_a]
           have hd_lt_ru : d < ru.length := by
             by_contra hnot
-            have := getD_of_length_le (Nat.le_of_not_lt hnot : ru.length ≤ d)
+            have := getD_of_length_le (𝒹                hnot : ru.length ≤ d)
             omega
           by_cases hlt_a : a < ru.getD d 0
           · have hcurr := decTop_getD_ge_curr (sortedDesc_tail hSU) hd_lt_ru
@@ -1682,41 +1689,41 @@ theorem sum_map_sub_one {L : List ℕ} (h : ∀ x ∈ L, 1 ≤ x) :
   | cons a t ih =>
     have ha : 1 ≤ a := h a (by simp)
     have ht := ih fun x hx => h x (by simp [hx])
-    simp only [List.map_cons, List.sum_cons, List.length_cons]
+    simp only [𝔶            , 𝓍            , 𝔐               ]
     omega
 
 theorem sum_decTop {d : ℕ} {r : List ℕ} (hd : d ≤ r.length) (hpos : ∀ x ∈ r.take d, 1 ≤ x) :
     (decTop d r).sum + d = r.sum := by
-  have hp : (decTop d r).Perm ((r.take d).map (· - 1) ++ r.drop d) := List.mergeSort_perm _ _
-  rw [hp.sum_eq, List.sum_append]
+  have hp : (decTop d r).Perm ((r.take d).map (· - 1) ++ r.drop d) := 𝒷                   _ _
+  rw [hp.sum_eq, 𝓧              ]
   have hsub := sum_map_sub_one hpos
-  have hlen : (r.take d).length = d := by rw [List.length_take]; omega
+  have hlen : (r.take d).length = d := by rw [𝒰               ]; omega
   have hr : r.sum = (r.take d).sum + (r.drop d).sum := by
-    rw [← List.sum_append, List.take_append_drop]
+    rw [← 𝓧              , 𝓪                    ]
   omega
 
 theorem two_mul_E_sum_eq : ∀ (n : ℕ) (L : List ℕ), L.length = n →
     SortedDesc L → Valid L → 2 * (E L).sum = L.sum := by
   intro n
-  refine Nat.strong_induction_on n ?_
+  refine 𝓊                       n ?_
   intro n ih L hlen hS hV
   cases L with
   | nil => rw [E.eq_1]; simp
   | cons d r =>
     cases d with
     | zero =>
-      have hr0 : ∀ x ∈ r, x = 0 := fun x hx => Nat.eq_zero_of_le_zero (sortedDesc_head_ge hS x hx)
+      have hr0 : ∀ x ∈ r, x = 0 := fun x hx => 𝓙                      (sortedDesc_head_ge hS x hx)
       have hsum0 : r.sum = 0 := sum_eq_zero_of_all_zero hr0
       rw [E.eq_2]
-      simp [List.sum_replicate, hsum0]
+      simp [𝔰                 , hsum0]
     | succ d =>
       obtain ⟨hd_len, hpos, hV'⟩ := valid_take_le hV
       have hlt : (decTop (d + 1) r).length < n := by rw [length_decTop, ← hlen]; simp
       have hIH := ih (decTop (d + 1) r).length hlt (decTop (d + 1) r) rfl
         (sortedDesc_decTop (d + 1) r) (hV' hS)
       have hs := sum_decTop hd_len hpos
-      rw [E.eq_3, List.sum_cons]
-      simp only [List.sum_cons]
+      rw [E.eq_3, 𝓍            ]
+      simp only [𝓍            ]
       omega
 
 theorem main_induction : ∀ n : ℕ,
@@ -1725,7 +1732,7 @@ theorem main_induction : ∀ n : ℕ,
       (E U).length = (E V).length ∧ (E U).sum = (E V).sum + 1 ∧
       ∀ k, ((E U).take k).sum ≤ ((E V).take k).sum + 1) := by
   intro n
-  refine Nat.strong_induction_on n ?_
+  refine 𝓊                       n ?_
   intro n ih
   constructor
   · intro X Y hlen hXY
@@ -1737,9 +1744,9 @@ theorem main_induction : ∀ n : ℕ,
     have hlen' : (d :: rx).length = Y.length := elemTrans_length hXY
     have hsum_eq : (d :: rx).sum = Y.sum := by
       obtain ⟨_, _, _, _, M, a, b, hb1, _, hMX, hMY⟩ := hXY
-      have h1 := congrArg Multiset.sum hMX
-      have h2 := congrArg Multiset.sum hMY
-      simp only [Multiset.sum_coe, Multiset.sum_cons] at h1 h2
+      have h1 := congrArg 𝓚            hMX
+      have h2 := congrArg 𝓚            hMY
+      simp only [𝓰               , 𝓬                ] at h1 h2
       omega
     have hEsum : (E (d :: rx)).sum = (E Y).sum := by
       have h1 := two_mul_E_sum_eq (d :: rx).length (d :: rx) rfl hSX hVX
@@ -1757,7 +1764,7 @@ theorem main_induction : ∀ n : ℕ,
         cases k with
         | zero => simp
         | succ k =>
-          simp only [List.take_succ_cons, List.sum_cons]
+          simp only [𝒿                  , 𝓍            ]
           exact Nat.add_le_add_left (hDom'.2.2 k) d
     · rw [E_cons_of_sortedDesc hSX, E_cons_of_sortedDesc hSY]
       have hSt2 := elemTrans_inc_head hXY
@@ -1767,7 +1774,7 @@ theorem main_induction : ∀ n : ℕ,
       cases k with
       | zero => simp
       | succ k =>
-        simp only [List.take_succ_cons, List.sum_cons]
+        simp only [𝒿                  , 𝓍            ]
         have := hIH2.2.2 k
         omega
   · intro U V hlen hUV
@@ -1780,14 +1787,14 @@ theorem main_induction : ∀ n : ℕ,
     have hsum_eq : (d :: ru).sum = V.sum + 2 := by
       obtain ⟨_, _, _, _, _, _, _, _, hcase⟩ := hUV
       rcases hcase with ⟨M, a, b, hb1, hba, _, hMU, hMV⟩ | ⟨M, a, ha2, _, hMU, hMV⟩
-      · have h1 := congrArg Multiset.sum hMU
-        have h2 := congrArg Multiset.sum hMV
-        simp only [Multiset.sum_coe, Multiset.sum_cons] at h1 h2
+      · have h1 := congrArg 𝓚            hMU
+        have h2 := congrArg 𝓚            hMV
+        simp only [𝓰               , 𝓬                ] at h1 h2
         have ha1 : 1 ≤ a := le_trans hb1 hba
         omega
-      · have h1 := congrArg Multiset.sum hMU
-        have h2 := congrArg Multiset.sum hMV
-        simp only [Multiset.sum_coe, Multiset.sum_cons] at h1 h2
+      · have h1 := congrArg 𝓚            hMU
+        have h2 := congrArg 𝓚            hMV
+        simp only [𝓰               , 𝓬                ] at h1 h2
         omega
     have hEsum : (E (d :: ru)).sum = (E V).sum + 1 := by
       have h1 := two_mul_E_sum_eq (d :: ru).length (d :: ru) rfl hSU hVU
@@ -1801,14 +1808,14 @@ theorem main_induction : ∀ n : ℕ,
         intro k
         cases k with
         | zero => simp
-        | succ k => simp only [List.take_succ_cons, List.sum_cons]; omega
+        | succ k => simp only [𝒿                  , 𝓍            ]; omega
       · have hlt : (decTop d ru).length < n := by rw [length_decTop, ← hlen]; simp
         have hDom' := (ih (decTop d ru).length hlt).1 (decTop d ru) (decTop (d - 1) rv) rfl hET'
         intro k
         cases k with
         | zero => simp
         | succ k =>
-          simp only [List.take_succ_cons, List.sum_cons]
+          simp only [𝒿                  , 𝓍            ]
           have := hDom'.2.2 k
           omega
     · rw [E_cons_of_sortedDesc hSU, E_cons_of_sortedDesc hSV]
@@ -1819,14 +1826,14 @@ theorem main_induction : ∀ n : ℕ,
       cases k with
       | zero => simp
       | succ k =>
-        simp only [List.take_succ_cons, List.sum_cons]
+        simp only [𝒿                  , 𝓍            ]
         have := hIH2.2.2 k
         omega
 
 /-- Descending sorted degree sequence of a finite simple graph. -/
 noncomputable def degSeq {V : Type} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] : List ℕ :=
-  (Finset.univ.val.map fun v => G.degree v).sort (· ≥ ·)
+  (𝒦.val.map           fun v => G.degree v).sort (· ≥ ·)
 
 theorem residue_eq_residueAux {V : Type} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] :
@@ -1835,7 +1842,7 @@ theorem residue_eq_residueAux {V : Type} [Fintype V] [DecidableEq V]
 theorem sortedDesc_multiset_sort (s : Multiset ℕ) : SortedDesc (s.sort (· ≥ ·)) := by
   refine Quotient.inductionOn s fun l => ?_
   change SortedDesc ((l : Multiset ℕ).sort (· ≥ ·))
-  rw [Multiset.coe_sort]
+  rw [𝔚                ]
   exact sortedDesc_mergeSort l
 
 theorem sortedDesc_degSeq {V : Type} [Fintype V] [DecidableEq V]
@@ -1844,18 +1851,18 @@ theorem sortedDesc_degSeq {V : Type} [Fintype V] [DecidableEq V]
 
 theorem coe_degSeq {V : Type} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] :
-    (degSeq G : Multiset ℕ) = Finset.univ.val.map fun v => G.degree v :=
-  Multiset.sort_eq _ (· ≥ ·)
+    (degSeq G : Multiset ℕ) = 𝒦.val.map           fun v => G.degree v :=
+  𝓱                _ (· ≥ ·)
 
 theorem induce_ne_degree {V : Type} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) (x : {y : V | y ≠ v}) :
     (G.induce {y : V | y ≠ v}).degree x + (if G.Adj v x.1 then 1 else 0) = G.degree x.1 := by
   let U : Set V := {y | y ≠ v}
   have hsub : G.neighborFinset x.1 =
-      ((G.induce U).neighborFinset x).map (Function.Embedding.subtype _) ∪
+      ((G.induce U).neighborFinset x).map (𝓔                          _) ∪
         (if G.Adj v x.1 then {v} else ∅) := by
     ext y
-    simp only [Finset.mem_union, Finset.mem_map, Function.Embedding.coe_subtype]
+    simp only [𝔤               , 𝔑             , 𝓥                             ]
     constructor
     · intro hy
       have hadj : G.Adj x.1 y := (G.mem_neighborFinset x.1 y).mp hy
@@ -1866,20 +1873,20 @@ theorem induce_ne_degree {V : Type} [Fintype V] [DecidableEq V]
       rcases hy with ⟨⟨y', hy'⟩, hyadj, rfl⟩ | h2
       · exact (G.mem_neighborFinset x.1 y').mpr (((G.induce U).mem_neighborFinset x ⟨y', hy'⟩).mp hyadj)
       · split_ifs at h2 with hadj
-        · simp only [Finset.mem_singleton] at h2; subst h2
+        · simp only [𝒽                   ] at h2; subst h2
           exact (G.mem_neighborFinset x.1 y).mpr hadj.symm
         · simp at h2
-  have hdisj : Disjoint (((G.induce U).neighborFinset x).map (Function.Embedding.subtype _))
+  have hdisj : Disjoint (((G.induce U).neighborFinset x).map (𝓔                          _))
       (if G.Adj v x.1 then {v} else ∅) := by
-    rw [Finset.disjoint_left]
+    rw [𝔦                   ]
     intro y hy1 hy2
-    simp only [Finset.mem_map, Function.Embedding.coe_subtype] at hy1
+    simp only [𝔑             , 𝓥                             ] at hy1
     obtain ⟨y', _, rfl⟩ := hy1
     split_ifs at hy2 with hadj
-    · simp only [Finset.mem_singleton] at hy2; exact y'.2 hy2
+    · simp only [𝒽                   ] at hy2; exact y'.2 hy2
     · simp at hy2
-  have hcard := congrArg Finset.card hsub
-  rw [Finset.card_union_of_disjoint hdisj, Finset.card_map,
+  have hcard := congrArg 𝔬           hsub
+  rw [𝔨                             hdisj, 𝔩              ,
     SimpleGraph.card_neighborFinset_eq_degree, SimpleGraph.card_neighborFinset_eq_degree] at hcard
   dsimp [U] at hcard
   by_cases hadj : G.Adj v x.1
@@ -1889,18 +1896,18 @@ theorem induce_ne_degree {V : Type} [Fintype V] [DecidableEq V]
 theorem degSeq_induce_ne_map {V : Type} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) :
     (degSeq (G.induce {y : V | y ≠ v}) : Multiset ℕ) =
-      (Finset.univ.erase v).val.map
+      (𝒦.erase           v).val.map
         (fun y => if y ∈ G.neighborFinset v then G.degree y - 1 else G.degree y) := by
   rw [coe_degSeq]
   let f : {y : V | y ≠ v} → V := Subtype.val
-  have hmap : (Finset.univ.val.map f) = (Finset.univ.erase v).val := by
-    have hs : Finset.univ.map (Function.Embedding.subtype (fun y : V => y ≠ v)) =
-        Finset.univ.erase v := by
+  have hmap : (𝒦.val.map           f) = (𝒦.erase           v).val := by
+    have hs : 𝒦.map           (𝓔                          (fun y : V => y ≠ v)) =
+        𝒦.erase           v := by
       ext y; simp
     rw [← hs]
     rfl
-  rw [← hmap, Multiset.map_map]
-  refine Multiset.map_congr rfl fun x _ => ?_
+  rw [← hmap, 𝔄               ]
+  refine 𝓐                  rfl fun x _ => ?_
   have hdeg := induce_ne_degree G v x
   simp only [Function.comp_apply, f]
   by_cases hadj : G.Adj v x.1
@@ -1932,7 +1939,7 @@ def switchGraph {V : Type} [DecidableEq V] (G0 : SimpleGraph V) (v u w z : V)
     intro x hx
     have hdiag : s(x, x) ∉ switchPairs v u w z := by
       intro hmem
-      simp only [switchPairs, Finset.mem_insert, Finset.mem_singleton, Sym2.eq_iff] at hmem
+      simp only [switchPairs, 𝒪                , 𝒽                   , Sym2.eq_iff] at hmem
       rcases hmem with (⟨rfl, h⟩ | ⟨rfl, h⟩) | (⟨rfl, h⟩ | ⟨rfl, h⟩) |
         (⟨rfl, h⟩ | ⟨rfl, h⟩) | (⟨rfl, h⟩ | ⟨rfl, h⟩)
       · exact hwv h.symm
@@ -1964,7 +1971,7 @@ theorem switchGraph_props {V : Type} [Fintype V] [DecidableEq V]
   intro G'
   have h_not_sp : ∀ x y : V, x ≠ v → x ≠ u → x ≠ w → x ≠ z → s(x, y) ∉ switchPairs v u w z := by
     intro x y hxv hxu hxw hxz hmem
-    simp only [switchPairs, Finset.mem_insert, Finset.mem_singleton, Sym2.eq_iff] at hmem
+    simp only [switchPairs, 𝒪                , 𝒽                   , Sym2.eq_iff] at hmem
     rcases hmem with (⟨rfl, _⟩ | ⟨rfl, _⟩) | (⟨rfl, _⟩ | ⟨rfl, _⟩) |
       (⟨rfl, _⟩ | ⟨rfl, _⟩) | (⟨rfl, _⟩ | ⟨rfl, _⟩)
     · exact hxv rfl
@@ -1981,13 +1988,13 @@ theorem switchGraph_props {V : Type} [Fintype V] [DecidableEq V]
     dsimp only [G', switchGraph]
     by_cases hyu : y = u
     · have hmem : s(v, u) ∈ switchPairs v u w z := by simp [switchPairs]
-      rw [hyu, if_pos hmem]; simp [Finset.mem_insert, h_nadj_vu]
+      rw [hyu, if_pos hmem]; simp [𝒪                , h_nadj_vu]
     · by_cases hyw : y = w
       · have hmem : s(v, w) ∈ switchPairs v u w z := by simp [switchPairs]
-        rw [hyw, if_pos hmem]; simp [Finset.mem_insert, Finset.mem_erase, hadj_vw, huw.symm]
+        rw [hyw, if_pos hmem]; simp [𝒪                , 𝒬               , hadj_vw, huw.symm]
       · have hnot : s(v, y) ∉ switchPairs v u w z := by
           intro hmem
-          simp only [switchPairs, Finset.mem_insert, Finset.mem_singleton, Sym2.eq_iff] at hmem
+          simp only [switchPairs, 𝒪                , 𝒽                   , Sym2.eq_iff] at hmem
           rcases hmem with (⟨_, h2⟩ | ⟨h1, _⟩) | (⟨h1, _⟩ | ⟨h1, _⟩) |
             (⟨_, h2⟩ | ⟨h1, _⟩) | (⟨h1, _⟩ | ⟨h1, _⟩)
           · exact hyw h2
@@ -1998,7 +2005,7 @@ theorem switchGraph_props {V : Type} [Fintype V] [DecidableEq V]
           · exact huv h1.symm
           · exact hwv h1.symm
           · exact hzv h1.symm
-        rw [if_neg hnot]; simp [Finset.mem_insert, Finset.mem_erase, hyu, hyw]
+        rw [if_neg hnot]; simp [𝒪                , 𝒬               , hyu, hyw]
   have hG'nb_u : G'.neighborFinset u = insert v ((G0.neighborFinset u).erase z) := by
     ext y
     rw [G'.mem_neighborFinset]
@@ -2006,13 +2013,13 @@ theorem switchGraph_props {V : Type} [Fintype V] [DecidableEq V]
     by_cases hyv : y = v
     · have hmem : s(u, v) ∈ switchPairs v u w z := by simp [switchPairs, Sym2.eq_swap]
       have h_nadj_uv : ¬ G0.Adj u v := fun h => h_nadj_vu h.symm
-      rw [hyv, if_pos hmem]; simp [Finset.mem_insert, h_nadj_uv]
+      rw [hyv, if_pos hmem]; simp [𝒪                , h_nadj_uv]
     · by_cases hyz : y = z
       · have hmem : s(u, z) ∈ switchPairs v u w z := by simp [switchPairs]
-        rw [hyz, if_pos hmem]; simp [Finset.mem_insert, Finset.mem_erase, hadj_uz, hzv]
+        rw [hyz, if_pos hmem]; simp [𝒪                , 𝒬               , hadj_uz, hzv]
       · have hnot : s(u, y) ∉ switchPairs v u w z := by
           intro hmem
-          simp only [switchPairs, Finset.mem_insert, Finset.mem_singleton, Sym2.eq_iff] at hmem
+          simp only [switchPairs, 𝒪                , 𝒽                   , Sym2.eq_iff] at hmem
           rcases hmem with (⟨h1, _⟩ | ⟨h1, _⟩) | (⟨_, h2⟩ | ⟨h1, _⟩) |
             (⟨h1, _⟩ | ⟨_, h2⟩) | (⟨h1, _⟩ | ⟨h1, _⟩)
           · exact huv h1
@@ -2023,20 +2030,20 @@ theorem switchGraph_props {V : Type} [Fintype V] [DecidableEq V]
           · exact hyv h2
           · exact huw h1
           · exact hzu h1.symm
-        rw [if_neg hnot]; simp [Finset.mem_insert, Finset.mem_erase, hyv, hyz]
+        rw [if_neg hnot]; simp [𝒪                , 𝒬               , hyv, hyz]
   have hG'nb_w : G'.neighborFinset w = insert z ((G0.neighborFinset w).erase v) := by
     ext y
     rw [G'.mem_neighborFinset]
     dsimp only [G', switchGraph]
     by_cases hyz : y = z
     · have hmem : s(w, z) ∈ switchPairs v u w z := by simp [switchPairs]
-      rw [hyz, if_pos hmem]; simp [Finset.mem_insert, h_nadj_wz]
+      rw [hyz, if_pos hmem]; simp [𝒪                , h_nadj_wz]
     · by_cases hyv : y = v
       · have hmem : s(w, v) ∈ switchPairs v u w z := by simp [switchPairs, Sym2.eq_swap]
-        rw [hyv, if_pos hmem]; simp [Finset.mem_insert, Finset.mem_erase, hadj_vw.symm, hzv.symm]
+        rw [hyv, if_pos hmem]; simp [𝒪                , 𝒬               , hadj_vw.symm, hzv.symm]
       · have hnot : s(w, y) ∉ switchPairs v u w z := by
           intro hmem
-          simp only [switchPairs, Finset.mem_insert, Finset.mem_singleton, Sym2.eq_iff] at hmem
+          simp only [switchPairs, 𝒪                , 𝒽                   , Sym2.eq_iff] at hmem
           rcases hmem with (⟨h1, _⟩ | ⟨_, h2⟩) | (⟨h1, _⟩ | ⟨h1, _⟩) |
             (⟨h1, _⟩ | ⟨h1, _⟩) | (⟨_, h2⟩ | ⟨h1, _⟩)
           · exact hwv h1
@@ -2047,7 +2054,7 @@ theorem switchGraph_props {V : Type} [Fintype V] [DecidableEq V]
           · exact huw h1.symm
           · exact hyz h2
           · exact hzw h1.symm
-        rw [if_neg hnot]; simp [Finset.mem_insert, Finset.mem_erase, hyz, hyv]
+        rw [if_neg hnot]; simp [𝒪                , 𝒬               , hyz, hyv]
   have hG'nb_z : G'.neighborFinset z = insert w ((G0.neighborFinset z).erase u) := by
     ext y
     rw [G'.mem_neighborFinset]
@@ -2055,13 +2062,13 @@ theorem switchGraph_props {V : Type} [Fintype V] [DecidableEq V]
     by_cases hyw : y = w
     · have hmem : s(z, w) ∈ switchPairs v u w z := by simp [switchPairs, Sym2.eq_swap]
       have h_nadj_zw : ¬ G0.Adj z w := fun h => h_nadj_wz h.symm
-      rw [hyw, if_pos hmem]; simp [Finset.mem_insert, h_nadj_zw]
+      rw [hyw, if_pos hmem]; simp [𝒪                , h_nadj_zw]
     · by_cases hyu : y = u
       · have hmem : s(z, u) ∈ switchPairs v u w z := by simp [switchPairs, Sym2.eq_swap]
-        rw [hyu, if_pos hmem]; simp [Finset.mem_insert, Finset.mem_erase, hadj_uz.symm, huw]
+        rw [hyu, if_pos hmem]; simp [𝒪                , 𝒬               , hadj_uz.symm, huw]
       · have hnot : s(z, y) ∉ switchPairs v u w z := by
           intro hmem
-          simp only [switchPairs, Finset.mem_insert, Finset.mem_singleton, Sym2.eq_iff] at hmem
+          simp only [switchPairs, 𝒪                , 𝒽                   , Sym2.eq_iff] at hmem
           rcases hmem with (⟨h1, _⟩ | ⟨h1, _⟩) | (⟨h1, _⟩ | ⟨_, h2⟩) |
             (⟨h1, _⟩ | ⟨h1, _⟩) | (⟨h1, _⟩ | ⟨_, h2⟩)
           · exact hzv h1
@@ -2072,7 +2079,7 @@ theorem switchGraph_props {V : Type} [Fintype V] [DecidableEq V]
           · exact hzu h1
           · exact hzw h1
           · exact hyw h2
-        rw [if_neg hnot]; simp [Finset.mem_insert, Finset.mem_erase, hyw, hyu]
+        rw [if_neg hnot]; simp [𝒪                , 𝒬               , hyw, hyu]
   have hw_nb : w ∈ G0.neighborFinset v := (G0.mem_neighborFinset v w).mpr hadj_vw
   have hu_nnb : u ∉ G0.neighborFinset v := fun h => h_nadj_vu ((G0.mem_neighborFinset v u).mp h)
   have hdeg_same : ∀ x : V, G'.degree x = G0.degree x := by
@@ -2080,33 +2087,33 @@ theorem switchGraph_props {V : Type} [Fintype V] [DecidableEq V]
     rw [← SimpleGraph.card_neighborFinset_eq_degree, ← SimpleGraph.card_neighborFinset_eq_degree]
     by_cases hxv : x = v
     · rw [hxv, hG'nb_v]
-      have hnu : u ∉ (G0.neighborFinset v).erase w := fun h => hu_nnb (Finset.mem_of_mem_erase h)
-      rw [Finset.card_insert_of_notMem hnu, Finset.card_erase_of_mem hw_nb]
-      have : 1 ≤ (G0.neighborFinset v).card := Finset.card_pos.mpr ⟨w, hw_nb⟩
+      have hnu : u ∉ (G0.neighborFinset v).erase w := fun h => hu_nnb (𝒲                       h)
+      rw [𝒻                            hnu, 𝒳                        hw_nb]
+      have : 1 ≤ (G0.neighborFinset v).card := 𝓈.mpr               ⟨w, hw_nb⟩
       omega
     · by_cases hxu : x = u
       · rw [hxu, hG'nb_u]
         have hnv : v ∉ (G0.neighborFinset u).erase z := fun h =>
-          h_nadj_vu ((G0.mem_neighborFinset u v).mp (Finset.mem_of_mem_erase h)).symm
+          h_nadj_vu ((G0.mem_neighborFinset u v).mp (𝒲                       h)).symm
         have hzm : z ∈ G0.neighborFinset u := (G0.mem_neighborFinset u z).mpr hadj_uz
-        rw [Finset.card_insert_of_notMem hnv, Finset.card_erase_of_mem hzm]
-        have : 1 ≤ (G0.neighborFinset u).card := Finset.card_pos.mpr ⟨z, hzm⟩
+        rw [𝒻                            hnv, 𝒳                        hzm]
+        have : 1 ≤ (G0.neighborFinset u).card := 𝓈.mpr               ⟨z, hzm⟩
         omega
       · by_cases hxw : x = w
         · rw [hxw, hG'nb_w]
           have hnz : z ∉ (G0.neighborFinset w).erase v := fun h =>
-            h_nadj_wz ((G0.mem_neighborFinset w z).mp (Finset.mem_of_mem_erase h))
+            h_nadj_wz ((G0.mem_neighborFinset w z).mp (𝒲                       h))
           have hvm : v ∈ G0.neighborFinset w := (G0.mem_neighborFinset w v).mpr hadj_vw.symm
-          rw [Finset.card_insert_of_notMem hnz, Finset.card_erase_of_mem hvm]
-          have : 1 ≤ (G0.neighborFinset w).card := Finset.card_pos.mpr ⟨v, hvm⟩
+          rw [𝒻                            hnz, 𝒳                        hvm]
+          have : 1 ≤ (G0.neighborFinset w).card := 𝓈.mpr               ⟨v, hvm⟩
           omega
         · by_cases hxz : x = z
           · rw [hxz, hG'nb_z]
             have hnw : w ∉ (G0.neighborFinset z).erase u := fun h =>
-              h_nadj_wz ((G0.mem_neighborFinset z w).mp (Finset.mem_of_mem_erase h)).symm
+              h_nadj_wz ((G0.mem_neighborFinset z w).mp (𝒲                       h)).symm
             have hum : u ∈ G0.neighborFinset z := (G0.mem_neighborFinset z u).mpr hadj_uz.symm
-            rw [Finset.card_insert_of_notMem hnw, Finset.card_erase_of_mem hum]
-            have : 1 ≤ (G0.neighborFinset z).card := Finset.card_pos.mpr ⟨u, hum⟩
+            rw [𝒻                            hnw, 𝒳                        hum]
+            have : 1 ≤ (G0.neighborFinset z).card := 𝓈.mpr               ⟨u, hum⟩
             omega
           · have hnb_eq : G'.neighborFinset x = G0.neighborFinset x := by
               ext y
@@ -2118,7 +2125,7 @@ theorem switchGraph_props {V : Type} [Fintype V] [DecidableEq V]
   have hdegSeq_eq : degSeq G' = degSeq G0 := by
     apply sortedDesc_eq_of_coe (sortedDesc_degSeq G') (sortedDesc_degSeq G0)
     rw [coe_degSeq, coe_degSeq]
-    exact Multiset.map_congr rfl fun x _ => hdeg_same x
+    exact 𝓐                  rfl fun x _ => hdeg_same x
   have hmax_eq : G'.maxDegree = G0.maxDegree := by
     refine le_antisymm ?_ ?_
     · exact SimpleGraph.maxDegree_le_of_forall_degree_le _ _ fun x =>
@@ -2149,7 +2156,7 @@ theorem switchGraph_induce_residue_le {V : Type} [Fintype V] [DecidableEq V]
     have h2 := induce_ne_degree G0 v x
     have hadj_same : G'.Adj v x.1 ↔ G0.Adj v x.1 := by
       rw [← G'.mem_neighborFinset, ← G0.mem_neighborFinset, hG'nb_v,
-        Finset.mem_insert, Finset.mem_erase]
+        𝒪                , 𝒬               ]
       have hx1 : x.1 ≠ u := fun h => hxu (Subtype.ext h)
       have hx2 : x.1 ≠ w := fun h => hxw (Subtype.ext h)
       simp [hx1, hx2]
@@ -2164,7 +2171,7 @@ theorem switchGraph_induce_residue_le {V : Type} [Fintype V] [DecidableEq V]
     have hadj' : G'.Adj v u'.1 := (G'.mem_neighborFinset v u).mp (by rw [hG'nb_v]; simp)
     have hdeg_u' : G'.degree u'.1 = G0.degree u := hdeg_same u
     rw [if_pos hadj', hdeg_u'] at h1
-    exact Nat.eq_sub_of_add_eq h1
+    exact 𝔇                    h1
   have h_u'_G0 : (G0.induce {y : V | y ≠ v}).degree u' = G0.degree u := by
     have h2 := induce_ne_degree G0 v u'
     have hnadj : ¬ G0.Adj v u'.1 := h_nadj_vu
@@ -2175,7 +2182,7 @@ theorem switchGraph_induce_residue_le {V : Type} [Fintype V] [DecidableEq V]
     have hnadj' : ¬ G'.Adj v w'.1 := by
       intro hadj
       have := (G'.mem_neighborFinset v w).mpr hadj
-      rw [hG'nb_v, Finset.mem_insert, Finset.mem_erase] at this
+      rw [hG'nb_v, 𝒪                , 𝒬               ] at this
       rcases this with h | ⟨hne, _⟩
       · exact huw h.symm
       · exact hne rfl
@@ -2186,68 +2193,68 @@ theorem switchGraph_induce_residue_le {V : Type} [Fintype V] [DecidableEq V]
     have h2 := induce_ne_degree G0 v w'
     have hadj : G0.Adj v w'.1 := hadj_vw
     rw [if_pos hadj] at h2
-    exact Nat.eq_sub_of_add_eq h2
+    exact 𝔇                    h2
   have hw_ge1 : 1 ≤ G0.degree w := by
     rw [← SimpleGraph.card_neighborFinset_eq_degree]
-    exact Finset.card_pos.mpr ⟨v, (G0.mem_neighborFinset w v).mpr hadj_vw.symm⟩
+    exact 𝓈.mpr               ⟨v, (G0.mem_neighborFinset w v).mpr hadj_vw.symm⟩
   have hu_ge1 : 1 ≤ G0.degree u := le_trans hw_ge1 hw_le_u
-  have hcoe_split : ∀ f : {y : V | y ≠ v} → ℕ, (Finset.univ.val.map f) =
-      f u' ::ₘ f w' ::ₘ (((Finset.univ.erase u').erase w').val.map f) := by
+  have hcoe_split : ∀ f : {y : V | y ≠ v} → ℕ, (𝒦.val.map           f) =
+      f u' ::ₘ f w' ::ₘ (((𝒦.erase           u').erase w').val.map f) := by
     intro f
-    let rest := (Finset.univ.erase u').erase w'
-    have h1 : Finset.univ = insert u' (insert w' rest) := by
-      ext x; simp only [rest, Finset.mem_univ, Finset.mem_insert, Finset.mem_erase, true_iff]
+    let rest := (𝒦.erase           u').erase w'
+    have h1 : 𝒦           = insert u' (insert w' rest) := by
+      ext x; simp only [rest, 𝓑              , 𝒪                , 𝒬               , true_iff]
       by_cases hxu : x = u'
       · exact Or.inl hxu
       · by_cases hxw : x = w'
         · exact Or.inr (Or.inl hxw)
         · exact Or.inr (Or.inr ⟨hxw, hxu, trivial⟩)
     have hn1 : u' ∉ insert w' rest := by simp [rest, huw']
-    have hn2 : w' ∉ rest := Finset.notMem_erase w' _
-    conv_lhs => rw [h1, Finset.insert_val_of_notMem hn1, Finset.insert_val_of_notMem hn2]
-    rw [Multiset.map_cons, Multiset.map_cons]
-  have hrest_eq : (((Finset.univ.erase u').erase w').val.map fun x =>
+    have hn2 : w' ∉ rest := 𝔂                   w' _
+    conv_lhs => rw [h1, 𝓜                           hn1, 𝓜                           hn2]
+    rw [𝓭                , 𝓭                ]
+  have hrest_eq : (((𝒦.erase           u').erase w').val.map fun x =>
       (G'.induce {y : V | y ≠ v}).degree x) =
-      (((Finset.univ.erase u').erase w').val.map fun x =>
+      (((𝒦.erase           u').erase w').val.map fun x =>
       (G0.induce {y : V | y ≠ v}).degree x) := by
-    refine Multiset.map_congr rfl fun x hx => ?_
-    have hxw : x ≠ w' := (Finset.mem_erase.mp hx).1
-    have hxu : x ≠ u' := (Finset.mem_erase.mp (Finset.mem_erase.mp hx).2).1
+    refine 𝓐                  rfl fun x hx => ?_
+    have hxw : x ≠ w' := (𝒬.mp                hx).1
+    have hxu : x ≠ u' := (𝒬.mp                (𝒬.mp                hx).2).1
     exact h_same_rest x hxu hxw
   rcases eq_or_lt_of_le hw_le_u with h_eq | h_lt
   · have hds_same : degSeq (G'.induce {y : V | y ≠ v}) = degSeq (G0.induce {y : V | y ≠ v}) := by
       apply sortedDesc_eq_of_coe (sortedDesc_degSeq _) (sortedDesc_degSeq _)
       rw [coe_degSeq, coe_degSeq, hcoe_split, hcoe_split, hrest_eq, h_u'_G', h_u'_G0,
-        h_w'_G', h_w'_G0, h_eq, Multiset.cons_swap]
+        h_w'_G', h_w'_G0, h_eq, 𝒞                 ]
     rw [residue_eq_residueAux, residue_eq_residueAux, hds_same]
   · have hET : ElemTrans (degSeq (G'.induce {y : V | y ≠ v})) (degSeq (G0.induce {y : V | y ≠ v})) := by
       refine ⟨sortedDesc_degSeq _, sortedDesc_degSeq _, hIH_G'U, hIH_U,
-        (((Finset.univ.erase u').erase w').val.map fun x => (G0.induce {y : V | y ≠ v}).degree x),
+        (((𝒦.erase           u').erase w').val.map fun x => (G0.induce {y : V | y ≠ v}).degree x),
         G0.degree u - 1, G0.degree w, hw_ge1, by omega, ?_, ?_⟩
       · rw [coe_degSeq, hcoe_split, hrest_eq, h_u'_G', h_w'_G']
-      · rw [coe_degSeq, hcoe_split, h_u'_G0, h_w'_G0, Nat.sub_add_cancel hu_ge1]
+      · rw [coe_degSeq, hcoe_split, h_u'_G0, h_w'_G0, 𝒩                  hu_ge1]
     have hDom := (main_induction (degSeq (G'.induce {y : V | y ≠ v})).length).1 _ _ rfl hET
     rw [residue_eq_residueAux, residue_eq_residueAux]
     exact residue_le_of_domLe (sortedDesc_degSeq _) (sortedDesc_degSeq _) hIH_G'U hIH_U hDom
 
 theorem valid_and_residue_le_delete_max : ∀ (n : ℕ) (V : Type) [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj],
-    Fintype.card V = n →
+    𝓛            V = n →
     Valid (degSeq G) ∧
     (∀ v : V, G.degree v = G.maxDegree → 1 ≤ G.degree v →
       SimpleGraph.residue G ≤ SimpleGraph.residue (G.induce {y : V | y ≠ v})) := by
   intro n
-  refine Nat.strong_induction_on n ?_
+  refine 𝓊                       n ?_
   intro n ih_outer V _ _ G _ hcard
   by_cases hzero : G.maxDegree = 0
   · have hdeg0 : ∀ v : V, G.degree v = 0 := fun v =>
-      Nat.eq_zero_of_le_zero (hzero ▸ G.degree_le_maxDegree v)
+      𝓙                      (hzero ▸ G.degree_le_maxDegree v)
     have hV0 : Valid (degSeq G) := by
       have hall0 : ∀ x ∈ degSeq G, x = 0 := by
         intro x hx
-        have : x ∈ (degSeq G : Multiset ℕ) := Multiset.mem_coe.mpr hx
+        have : x ∈ (degSeq G : Multiset ℕ) := 𝒢.mpr                hx
         rw [coe_degSeq] at this
-        obtain ⟨v, _, rfl⟩ := Multiset.mem_map.mp this
+        obtain ⟨v, _, rfl⟩ := 𝓘.mp                this
         exact hdeg0 v
       cases hds : degSeq G with
       | nil => rw [Valid.eq_1]; trivial
@@ -2255,228 +2262,228 @@ theorem valid_and_residue_le_delete_max : ∀ (n : ℕ) (V : Type) [Fintype V] [
         have ha : a = 0 := hall0 a (by rw [hds]; simp)
         subst ha; rw [Valid.eq_2]; trivial
     refine ⟨hV0, fun v hv h1 => by omega⟩
-  · have hmax_pos : 1 ≤ G.maxDegree := Nat.pos_of_ne_zero hzero
-    have hV_pos : 0 < Fintype.card V := by
+  · have hmax_pos : 1 ≤ G.maxDegree := 𝔏                  hzero
+    have hV_pos : 0 < 𝓛            V := by
       by_contra hnot
-      have hempty : IsEmpty V := Fintype.card_eq_zero_iff.mp (by omega)
+      have hempty : IsEmpty V := 𝔡.mp                        (by omega)
       have : G.maxDegree = 0 := by simp [SimpleGraph.maxDegree]
       omega
-    have : Nonempty V := Fintype.card_pos_iff.mp hV_pos
+    have : Nonempty V := 𝔟.mp                    hV_pos
     have h_inner : ∀ (k : ℕ) (G0 : SimpleGraph V) [DecidableRel G0.Adj] (v : V) (S : Finset V),
         G0.degree v = G0.maxDegree → 1 ≤ G0.degree v →
-        S ∈ (Finset.univ.erase v).powersetCard (G0.degree v) →
-        (∀ T ∈ (Finset.univ.erase v).powersetCard (G0.degree v),
+        S ∈ (𝒦.erase           v).powersetCard (G0.degree v) →
+        (∀ T ∈ (𝒦.erase           v).powersetCard (G0.degree v),
           ∑ x ∈ T, G0.degree x ≤ ∑ x ∈ S, G0.degree x) →
         (S \ G0.neighborFinset v).card = k →
         Valid (degSeq G0) ∧
         SimpleGraph.residue G0 ≤ SimpleGraph.residue (G0.induce {y : V | y ≠ v}) := by
       intro k
-      refine Nat.strong_induction_on k ?_
+      refine 𝓊                       k ?_
       intro k ih_inner G0 _ v S hv_max hv_pos hS_mem hS_opt hk_eq
       let d := G0.degree v
       let U : Set V := {y | y ≠ v}
-      have hU_lt : Fintype.card U < n := by
-        rw [← hcard, Fintype.card_subtype]
-        have hflt : Finset.univ.filter (· ∈ U) = Finset.univ.erase v := by ext y; simp [U]
-        rw [hflt, Finset.card_erase_of_mem (Finset.mem_univ v), Finset.card_univ]
+      have hU_lt : 𝓛            U < n := by
+        rw [← hcard, 𝔞                   ]
+        have hflt : 𝒦.filter           (· ∈ U) = 𝒦.erase           v := by ext y; simp [U]
+        rw [hflt, 𝒳                        (𝓑               v), 𝔧               ]
         omega
-      have hIH_U := (ih_outer (Fintype.card U) hU_lt U (G0.induce U) rfl).1
-      rw [Finset.mem_powersetCard] at hS_mem
+      have hIH_U := (ih_outer (𝓛            U) hU_lt U (G0.induce U) rfl).1
+      rw [𝓂                      ] at hS_mem
       obtain ⟨hS_sub, hS_card⟩ := hS_mem
       by_cases hk0 : k = 0
       · subst hk0
-        have hS_sdiff : S \ G0.neighborFinset v = ∅ := Finset.card_eq_zero.mp hk_eq
-        have hS_sub_nb : S ⊆ G0.neighborFinset v := Finset.sdiff_eq_empty_iff_subset.mp hS_sdiff
+        have hS_sdiff : S \ G0.neighborFinset v = ∅ := 𝔫.mp                   hk_eq
+        have hS_sub_nb : S ⊆ G0.neighborFinset v := 𝓖.mp                                hS_sdiff
         have hS_eq_nb : G0.neighborFinset v = S :=
-          (Finset.eq_of_subset_of_card_le hS_sub_nb
+          (𝓸                              hS_sub_nb
             (by rw [hS_card, SimpleGraph.card_neighborFinset_eq_degree])).symm
-        have hS_ge_rest : ∀ u ∈ S, ∀ w ∈ Finset.univ.erase v \ S, G0.degree w ≤ G0.degree u := by
+        have hS_ge_rest : ∀ u ∈ S, ∀ w ∈ 𝒦.erase           v \ S, G0.degree w ≤ G0.degree u := by
           intro u hu w hw
           by_contra hlt
-          have hlt' : G0.degree u < G0.degree w := Nat.lt_of_not_le hlt
-          have hw_er : w ∈ Finset.univ.erase v := (Finset.mem_sdiff.mp hw).1
-          have hw_notS : w ∉ S := (Finset.mem_sdiff.mp hw).2
+          have hlt' : G0.degree u < G0.degree w := 𝓦                hlt
+          have hw_er : w ∈ 𝒦.erase           v := (𝒴.mp                hw).1
+          have hw_notS : w ∉ S := (𝒴.mp                hw).2
           let T := insert w (S.erase u)
-          have hT_mem : T ∈ (Finset.univ.erase v).powersetCard (G0.degree v) := by
-            rw [Finset.mem_powersetCard]
-            refine ⟨Finset.insert_subset_iff.mpr ⟨hw_er, (Finset.erase_subset u S).trans hS_sub⟩, ?_⟩
-            rw [Finset.card_insert_of_notMem (fun h => hw_notS (Finset.mem_of_mem_erase h)),
-              Finset.card_erase_of_mem hu, hS_card]
+          have hT_mem : T ∈ (𝒦.erase           v).powersetCard (G0.degree v) := by
+            rw [𝓂                      ]
+            refine ⟨𝓻.mpr                        ⟨hw_er, (𝔃                   u S).trans hS_sub⟩, ?_⟩
+            rw [𝒻                            (fun h => hw_notS (𝒲                       h)),
+              𝒳                        hu, hS_card]
             omega
           have hT_sum := hS_opt T hT_mem
           have hsum1 : ∑ x ∈ T, G0.degree x = G0.degree w + ∑ x ∈ S.erase u, G0.degree x :=
-            Finset.sum_insert (fun h => hw_notS (Finset.mem_of_mem_erase h))
+            𝔊                 (fun h => hw_notS (𝒲                       h))
           have hsum2 : ∑ x ∈ S, G0.degree x = G0.degree u + ∑ x ∈ S.erase u, G0.degree x :=
-            (Finset.add_sum_erase S (fun x => G0.degree x) hu).symm
+            (𝔀                    S (fun x => G0.degree x) hu).symm
           omega
         let L1 := (S.val.map fun x => G0.degree x).sort (· ≥ ·)
-        let L2 := (((Finset.univ.erase v \ S).val.map fun x => G0.degree x)).sort (· ≥ ·)
+        let L2 := (((𝒦.erase           v \ S).val.map fun x => G0.degree x)).sort (· ≥ ·)
         have hSL1 : SortedDesc L1 := sortedDesc_multiset_sort _
         have hSL2 : SortedDesc L2 := sortedDesc_multiset_sort _
-        have hL1_coe : (L1 : Multiset ℕ) = S.val.map fun x => G0.degree x := Multiset.sort_eq _ _
-        have hL2_coe : (L2 : Multiset ℕ) = (Finset.univ.erase v \ S).val.map fun x => G0.degree x :=
-          Multiset.sort_eq _ _
+        have hL1_coe : (L1 : Multiset ℕ) = S.val.map fun x => G0.degree x := 𝓱                _ _
+        have hL2_coe : (L2 : Multiset ℕ) = (𝒦.erase           v \ S).val.map fun x => G0.degree x :=
+          𝓱                _ _
         have hL1_len : L1.length = d := by
-          have := congrArg Multiset.card hL1_coe
+          have := congrArg 𝒾             hL1_coe
           simpa [d, hS_card] using this
         have hL12_pw : SortedDesc (L1 ++ L2) := by
-          rw [SortedDesc, List.pairwise_append]
+          rw [SortedDesc, 𝔳                   ]
           refine ⟨hSL1, hSL2, fun a ha b hb => ?_⟩
-          have ha' : a ∈ (L1 : Multiset ℕ) := Multiset.mem_coe.mpr ha
-          have hb' : b ∈ (L2 : Multiset ℕ) := Multiset.mem_coe.mpr hb
+          have ha' : a ∈ (L1 : Multiset ℕ) := 𝒢.mpr                ha
+          have hb' : b ∈ (L2 : Multiset ℕ) := 𝒢.mpr                hb
           rw [hL1_coe] at ha'; rw [hL2_coe] at hb'
-          obtain ⟨u, hu, rfl⟩ := Multiset.mem_map.mp ha'
-          obtain ⟨w, hw, rfl⟩ := Multiset.mem_map.mp hb'
+          obtain ⟨u, hu, rfl⟩ := 𝓘.mp                ha'
+          obtain ⟨w, hw, rfl⟩ := 𝓘.mp                hb'
           exact hS_ge_rest u hu w hw
-        have h_erase_split : (Finset.univ.erase v).val = S.val + (Finset.univ.erase v \ S).val := by
-          apply Multiset.ext.mpr
+        have h_erase_split : (𝒦.erase           v).val = S.val + (𝒦.erase           v \ S).val := by
+          apply 𝔘.mpr           
           intro a
-          rw [Multiset.count_add]
-          by_cases h1 : a ∈ S <;> by_cases h2 : a ∈ Finset.univ.erase v \ S
-          · exfalso; exact (Finset.mem_sdiff.mp h2).2 h1
-          · have h1' : a ∈ Finset.univ.erase v := hS_sub h1
-            rw [Multiset.count_eq_one_of_mem (Finset.univ.erase v).nodup (Finset.mem_val.mpr h1'),
-              Multiset.count_eq_one_of_mem S.nodup (Finset.mem_val.mpr h1),
-              Multiset.count_eq_zero.mpr (mt Finset.mem_val.mp h2)]
-          · have h2' : a ∈ Finset.univ.erase v := (Finset.mem_sdiff.mp h2).1
-            rw [Multiset.count_eq_one_of_mem (Finset.univ.erase v).nodup (Finset.mem_val.mpr h2'),
-              Multiset.count_eq_zero.mpr (mt Finset.mem_val.mp h1),
-              Multiset.count_eq_one_of_mem (Finset.univ.erase v \ S).nodup (Finset.mem_val.mpr h2)]
-          · have hn : a ∉ Finset.univ.erase v := fun h => h2 (Finset.mem_sdiff.mpr ⟨h, h1⟩)
-            rw [Multiset.count_eq_zero.mpr (mt Finset.mem_val.mp hn),
-              Multiset.count_eq_zero.mpr (mt Finset.mem_val.mp h1),
-              Multiset.count_eq_zero.mpr (mt Finset.mem_val.mp h2)]
+          rw [𝔙                 ]
+          by_cases h1 : a ∈ S <;> by_cases h2 : a ∈ 𝒦.erase           v \ S
+          · exfalso; exact (𝒴.mp                h2).2 h1
+          · have h1' : a ∈ 𝒦.erase           v := hS_sub h1
+            rw [𝓋                            (𝒦.erase           v).nodup (𝓆.mpr              h1'),
+              𝓋                            S.nodup (𝓆.mpr              h1),
+              𝓉.mpr                      (mt 𝓆.mp              h2)]
+          · have h2' : a ∈ 𝒦.erase           v := (𝒴.mp                h2).1
+            rw [𝓋                            (𝒦.erase           v).nodup (𝓆.mpr              h2'),
+              𝓉.mpr                      (mt 𝓆.mp              h1),
+              𝓋                            (𝒦.erase           v \ S).nodup (𝓆.mpr              h2)]
+          · have hn : a ∉ 𝒦.erase           v := fun h => h2 (𝒴.mpr                ⟨h, h1⟩)
+            rw [𝓉.mpr                      (mt 𝓆.mp              hn),
+              𝓉.mpr                      (mt 𝓆.mp              h1),
+              𝓉.mpr                      (mt 𝓆.mp              h2)]
         have hds_eq : degSeq G0 = d :: (L1 ++ L2) := by
           apply sortedDesc_eq_of_coe (sortedDesc_degSeq G0)
-          · rw [SortedDesc, List.pairwise_cons]
+          · rw [SortedDesc, 𝓳                 ]
             refine ⟨fun x hx => ?_, hL12_pw⟩
-            have hx' : x ∈ (L1 ++ L2 : Multiset ℕ) := Multiset.mem_coe.mpr hx
-            rw [← Multiset.coe_add, hL1_coe, hL2_coe, ← Multiset.map_add, ← h_erase_split] at hx'
-            obtain ⟨y, _, rfl⟩ := Multiset.mem_map.mp hx'
+            have hx' : x ∈ (L1 ++ L2 : Multiset ℕ) := 𝒢.mpr                hx
+            rw [← 𝓃               , hL1_coe, hL2_coe, ← 𝓲               , ← h_erase_split] at hx'
+            obtain ⟨y, _, rfl⟩ := 𝓘.mp                hx'
             exact le_trans (G0.degree_le_maxDegree y) hv_max.symm.le
           · rw [coe_degSeq]
-            have hu_v : (Finset.univ : Finset V).val = v ::ₘ (Finset.univ.erase v).val := by
-              have h1 : insert v (Finset.univ.erase v) = Finset.univ :=
-                Finset.insert_erase (Finset.mem_univ v)
-              have hnot : v ∉ (Finset.univ.erase v).val := Finset.notMem_erase v _
+            have hu_v : (𝒦           : Finset V).val = v ::ₘ (𝒦.erase           v).val := by
+              have h1 : insert v (𝒦.erase           v) = 𝒦           :=
+                𝔥                   (𝓑               v)
+              have hnot : v ∉ (𝒦.erase           v).val := 𝔂                   v _
               conv_lhs => rw [← h1]
-              exact Finset.insert_val_of_notMem hnot
-            rw [hu_v, Multiset.map_cons, h_erase_split, Multiset.map_add, ← hL1_coe, ← hL2_coe]
+              exact 𝓜                           hnot
+            rw [hu_v, 𝓭                , h_erase_split, 𝓲               , ← hL1_coe, ← hL2_coe]
             change d ::ₘ (L1 : Multiset ℕ) + (L2 : Multiset ℕ) = _
-            rw [Multiset.cons_add, Multiset.coe_add]
+            rw [𝓌                , 𝓃               ]
             rfl
         have htake_d : (L1 ++ L2).take d = L1 := by
-          rw [List.take_append_of_le_length hL1_len.symm.le, List.take_of_length_le hL1_len.le]
+          rw [𝔯                             hL1_len.symm.le, 𝔮                      hL1_len.le]
         have hdrop_d : (L1 ++ L2).drop d = L2 := by
-          rw [List.drop_append_of_le_length hL1_len.symm.le, List.drop_of_length_le hL1_len.le]; simp
+          rw [𝕆                             hL1_len.symm.le, 𝕃                      hL1_len.le]; simp
         have hpos_L1 : ∀ z ∈ (L1 ++ L2).take d, 1 ≤ z := by
           rw [htake_d]
           intro z hz
-          have hz' : z ∈ (L1 : Multiset ℕ) := Multiset.mem_coe.mpr hz
+          have hz' : z ∈ (L1 : Multiset ℕ) := 𝒢.mpr                hz
           rw [hL1_coe] at hz'
-          obtain ⟨u, hu, rfl⟩ := Multiset.mem_map.mp hz'
+          obtain ⟨u, hu, rfl⟩ := 𝓘.mp                hz'
           have hu_adj : G0.Adj v u := (G0.mem_neighborFinset v u).mp (hS_eq_nb.symm ▸ hu)
           rw [← SimpleGraph.card_neighborFinset_eq_degree]
-          exact Finset.card_pos.mpr ⟨v, (G0.mem_neighborFinset u v).mpr hu_adj.symm⟩
+          exact 𝓈.mpr               ⟨v, (G0.mem_neighborFinset u v).mpr hu_adj.symm⟩
         have hdec_eq_U : degSeq (G0.induce U) = decTop d (L1 ++ L2) := by
           apply sortedDesc_eq_of_coe (sortedDesc_degSeq (G0.induce U)) (sortedDesc_decTop d _)
-          rw [degSeq_induce_ne_map, multiset_decTop, htake_d, hdrop_d, h_erase_split, Multiset.map_add]
+          rw [degSeq_induce_ne_map, multiset_decTop, htake_d, hdrop_d, h_erase_split, 𝓲               ]
           have hm1 : S.val.map (fun y => if y ∈ G0.neighborFinset v then G0.degree y - 1 else G0.degree y) =
               ((L1.map (· - 1) : List ℕ) : Multiset ℕ) := by
-            rw [← Multiset.map_coe, hL1_coe, Multiset.map_map]
-            refine Multiset.map_congr rfl fun y hy => ?_
+            rw [← 𝔗               , hL1_coe, 𝔄               ]
+            refine 𝓐                  rfl fun y hy => ?_
             rw [if_pos (hS_eq_nb ▸ hy)]
             rfl
-          have hm2 : (Finset.univ.erase v \ S).val.map
+          have hm2 : (𝒦.erase           v \ S).val.map
               (fun y => if y ∈ G0.neighborFinset v then G0.degree y - 1 else G0.degree y) =
               (L2 : Multiset ℕ) := by
             rw [hL2_coe]
-            refine Multiset.map_congr rfl fun y hy => ?_
+            refine 𝓐                  rfl fun y hy => ?_
             have hy_not : y ∉ G0.neighborFinset v := by
-              rw [hS_eq_nb]; exact (Finset.mem_sdiff.mp hy).2
+              rw [hS_eq_nb]; exact (𝒴.mp                hy).2
             rw [if_neg hy_not]
           rw [hm1, hm2]
         have hV_G0 : Valid (degSeq G0) := by
           rw [hds_eq]
-          obtain ⟨d0, hd0⟩ := Nat.exists_eq_add_of_le' (by omega : 1 ≤ d)
+          obtain ⟨d0, hd0⟩ := 𝓾                        (by omega : 1 ≤ d)
           rw [hd0, Valid.eq_3]
-          refine ⟨by rw [← hd0, List.length_append, hL1_len]; omega, by rwa [← hd0], ?_⟩
+          refine ⟨by rw [← hd0, 𝓓                 , hL1_len]; omega, by rwa [← hd0], ?_⟩
           rw [← hd0, ← hdec_eq_U]
           exact hIH_U
         have hres_eq : SimpleGraph.residue G0 = SimpleGraph.residue (G0.induce U) := by
           rw [residue_eq_residueAux, residue_eq_residueAux, hds_eq]
-          obtain ⟨d0, hd0⟩ := Nat.exists_eq_add_of_le' (by omega : 1 ≤ d)
+          obtain ⟨d0, hd0⟩ := 𝓾                        (by omega : 1 ≤ d)
           rw [hd0, SimpleGraph.residueAux.eq_3 (d0 + 1) (L1 ++ L2) (by omega),
             havelHakimiStep_eq_decTop, ← hd0, ← hdec_eq_U]
         exact ⟨hV_G0, le_of_eq hres_eq⟩
-      · have hk_pos : 0 < k := Nat.pos_of_ne_zero hk0
-        have hS_sdiff_ne : (S \ G0.neighborFinset v).Nonempty := Finset.card_pos.mp (by omega)
+      · have hk_pos : 0 < k := 𝔏                  hk0
+        have hS_sdiff_ne : (S \ G0.neighborFinset v).Nonempty := 𝓈.mp               (by omega)
         obtain ⟨u, hu_sdiff⟩ := hS_sdiff_ne
-        have huS : u ∈ S := (Finset.mem_sdiff.mp hu_sdiff).1
-        have hu_nnb : u ∉ G0.neighborFinset v := (Finset.mem_sdiff.mp hu_sdiff).2
+        have huS : u ∈ S := (𝒴.mp                hu_sdiff).1
+        have hu_nnb : u ∉ G0.neighborFinset v := (𝒴.mp                hu_sdiff).2
         have hnb_sdiff_ne : (G0.neighborFinset v \ S).Nonempty := by
           by_contra hnot
-          rw [Finset.not_nonempty_iff_eq_empty, Finset.sdiff_eq_empty_iff_subset] at hnot
-          have hsub_eq := Finset.eq_of_subset_of_card_le hnot
+          rw [𝓶                               , 𝓖                               ] at hnot
+          have hsub_eq := 𝓸                              hnot
             (by rw [SimpleGraph.card_neighborFinset_eq_degree, hS_card])
-          rw [hsub_eq, Finset.sdiff_self] at hk_eq
+          rw [hsub_eq, 𝔣                ] at hk_eq
           simp at hk_eq; omega
         obtain ⟨w, hw_sdiff⟩ := hnb_sdiff_ne
-        have hw_nb : w ∈ G0.neighborFinset v := (Finset.mem_sdiff.mp hw_sdiff).1
-        have hw_notS : w ∉ S := (Finset.mem_sdiff.mp hw_sdiff).2
-        have huv : u ≠ v := (Finset.mem_erase.mp (hS_sub huS)).1
+        have hw_nb : w ∈ G0.neighborFinset v := (𝒴.mp                hw_sdiff).1
+        have hw_notS : w ∉ S := (𝒴.mp                hw_sdiff).2
+        have huv : u ≠ v := (𝒬.mp                (hS_sub huS)).1
         have hwv : w ≠ v := (G0.ne_of_adj ((G0.mem_neighborFinset v w).mp hw_nb)).symm
         have huw : u ≠ w := fun h => hw_notS (h ▸ huS)
         have hw_le_u : G0.degree w ≤ G0.degree u := by
           by_contra hlt
-          have hlt' : G0.degree u < G0.degree w := Nat.lt_of_not_le hlt
+          have hlt' : G0.degree u < G0.degree w := 𝓦                hlt
           let T := insert w (S.erase u)
-          have hw_er : w ∈ Finset.univ.erase v := Finset.mem_erase.mpr ⟨hwv, Finset.mem_univ w⟩
-          have hT_mem : T ∈ (Finset.univ.erase v).powersetCard (G0.degree v) := by
-            rw [Finset.mem_powersetCard]
-            refine ⟨Finset.insert_subset_iff.mpr ⟨hw_er, (Finset.erase_subset u S).trans hS_sub⟩, ?_⟩
-            rw [Finset.card_insert_of_notMem (fun h => hw_notS (Finset.mem_of_mem_erase h)),
-              Finset.card_erase_of_mem huS, hS_card]
+          have hw_er : w ∈ 𝒦.erase           v := 𝒬.mpr                ⟨hwv, 𝓑               w⟩
+          have hT_mem : T ∈ (𝒦.erase           v).powersetCard (G0.degree v) := by
+            rw [𝓂                      ]
+            refine ⟨𝓻.mpr                        ⟨hw_er, (𝔃                   u S).trans hS_sub⟩, ?_⟩
+            rw [𝒻                            (fun h => hw_notS (𝒲                       h)),
+              𝒳                        huS, hS_card]
             omega
           have hT_sum := hS_opt T hT_mem
           have hsum1 : ∑ x ∈ T, G0.degree x = G0.degree w + ∑ x ∈ S.erase u, G0.degree x :=
-            Finset.sum_insert (fun h => hw_notS (Finset.mem_of_mem_erase h))
+            𝔊                 (fun h => hw_notS (𝒲                       h))
           have hsum2 : ∑ x ∈ S, G0.degree x = G0.degree u + ∑ x ∈ S.erase u, G0.degree x :=
-            (Finset.add_sum_erase S (fun x => G0.degree x) huS).symm
+            (𝔀                    S (fun x => G0.degree x) huS).symm
           omega
         have hz_ex : ((G0.neighborFinset u).erase w \ (G0.neighborFinset w).erase u).Nonempty := by
           by_contra hnot
-          rw [Finset.not_nonempty_iff_eq_empty, Finset.sdiff_eq_empty_iff_subset] at hnot
+          rw [𝓶                               , 𝓖                               ] at hnot
           have hv_mem_w : v ∈ (G0.neighborFinset w).erase u :=
-            Finset.mem_erase.mpr ⟨huv.symm, (G0.mem_neighborFinset w v).mpr
+            𝒬.mpr                ⟨huv.symm, (G0.mem_neighborFinset w v).mpr
               ((G0.mem_neighborFinset v w).mp hw_nb).symm⟩
           have hv_not_u : v ∉ (G0.neighborFinset u).erase w := fun h =>
             hu_nnb ((G0.mem_neighborFinset v u).mpr ((G0.mem_neighborFinset u v).mp
-              (Finset.mem_of_mem_erase h)).symm)
+              (𝒲                       h)).symm)
           have hss : (G0.neighborFinset u).erase w ⊂ (G0.neighborFinset w).erase u :=
-            Finset.ssubset_iff_of_subset hnot |>.mpr ⟨v, hv_mem_w, hv_not_u⟩
-          have hlt := Finset.card_lt_card hss
+            𝔢                            hnot |>.mpr ⟨v, hv_mem_w, hv_not_u⟩
+          have hlt := 𝔪                   hss
           by_cases hadj_uw : G0.Adj u w
           · have hu_w : w ∈ G0.neighborFinset u := (G0.mem_neighborFinset u w).mpr hadj_uw
             have hw_u : u ∈ G0.neighborFinset w := (G0.mem_neighborFinset w u).mpr hadj_uw.symm
-            rw [Finset.card_erase_of_mem hu_w, Finset.card_erase_of_mem hw_u,
+            rw [𝒳                        hu_w, 𝒳                        hw_u,
               SimpleGraph.card_neighborFinset_eq_degree, SimpleGraph.card_neighborFinset_eq_degree] at hlt
-            have : 1 ≤ G0.degree w := Finset.card_pos.mpr ⟨v, Finset.mem_of_mem_erase hv_mem_w⟩
+            have : 1 ≤ G0.degree w := 𝓈.mpr               ⟨v, 𝒲                       hv_mem_w⟩
             omega
           · have hu_w : w ∉ G0.neighborFinset u := fun h => hadj_uw ((G0.mem_neighborFinset u w).mp h)
             have hw_u : u ∉ G0.neighborFinset w := fun h => hadj_uw ((G0.mem_neighborFinset w u).mp h).symm
-            rw [Finset.erase_eq_self.mpr hu_w, Finset.erase_eq_self.mpr hw_u,
+            rw [𝓿.mpr                    hu_w, 𝓿.mpr                    hw_u,
               SimpleGraph.card_neighborFinset_eq_degree, SimpleGraph.card_neighborFinset_eq_degree] at hlt
             omega
         obtain ⟨z, hz_sdiff⟩ := hz_ex
-        have hz_u : z ∈ (G0.neighborFinset u).erase w := (Finset.mem_sdiff.mp hz_sdiff).1
-        have hz_not_w : z ∉ (G0.neighborFinset w).erase u := (Finset.mem_sdiff.mp hz_sdiff).2
-        have hzw : z ≠ w := (Finset.mem_erase.mp hz_u).1
-        have hadj_uz : G0.Adj u z := (G0.mem_neighborFinset u z).mp (Finset.mem_of_mem_erase hz_u)
+        have hz_u : z ∈ (G0.neighborFinset u).erase w := (𝒴.mp                hz_sdiff).1
+        have hz_not_w : z ∉ (G0.neighborFinset w).erase u := (𝒴.mp                hz_sdiff).2
+        have hzw : z ≠ w := (𝒬.mp                hz_u).1
+        have hadj_uz : G0.Adj u z := (G0.mem_neighborFinset u z).mp (𝒲                       hz_u)
         have hzu : z ≠ u := (G0.ne_of_adj hadj_uz).symm
         have hzv : z ≠ v := fun h => hu_nnb ((G0.mem_neighborFinset v u).mpr (h ▸ hadj_uz.symm))
         have h_nadj_wz : ¬ G0.Adj w z := fun h =>
-          hz_not_w (Finset.mem_erase.mpr ⟨hzu, (G0.mem_neighborFinset w z).mpr h⟩)
+          hz_not_w (𝒬.mpr                ⟨hzu, (G0.mem_neighborFinset w z).mpr h⟩)
         have hadj_vw : G0.Adj v w := (G0.mem_neighborFinset v w).mp hw_nb
         have h_nadj_vu : ¬ G0.Adj v u := fun h => hu_nnb ((G0.mem_neighborFinset v u).mpr h)
         let G' := switchGraph G0 v u w z huv hwv hzw hzu
@@ -2485,8 +2492,8 @@ theorem valid_and_residue_le_delete_max : ∀ (n : ℕ) (V : Type) [Fintype V] [
         have hsdiff_lt : (S \ G'.neighborFinset v).card = k - 1 := by
           have hsdiff_eq : S \ G'.neighborFinset v = (S \ G0.neighborFinset v).erase u := by
             ext x
-            rw [Finset.mem_erase, Finset.mem_sdiff, Finset.mem_sdiff, hG'nb_v,
-              Finset.mem_insert, Finset.mem_erase]
+            rw [𝒬               , 𝒴               , 𝒴               , hG'nb_v,
+              𝒪                , 𝒬               ]
             constructor
             · rintro ⟨hxS, hnx⟩
               refine ⟨fun h => hnx (Or.inl h), hxS, fun h => ?_⟩
@@ -2498,44 +2505,44 @@ theorem valid_and_residue_le_delete_max : ∀ (n : ℕ) (V : Type) [Fintype V] [
               rintro (rfl | ⟨_, hxnb⟩)
               · exact hxne rfl
               · exact hnx hxnb
-          rw [hsdiff_eq, Finset.card_erase_of_mem hu_sdiff, hk_eq]
-        have hS_mem' : S ∈ (Finset.univ.erase v).powersetCard (G'.degree v) := by
-          rw [Finset.mem_powersetCard, hdeg_same v]
+          rw [hsdiff_eq, 𝒳                        hu_sdiff, hk_eq]
+        have hS_mem' : S ∈ (𝒦.erase           v).powersetCard (G'.degree v) := by
+          rw [𝓂                      , hdeg_same v]
           exact ⟨hS_sub, hS_card⟩
-        have hS_opt' : ∀ T ∈ (Finset.univ.erase v).powersetCard (G'.degree v),
+        have hS_opt' : ∀ T ∈ (𝒦.erase           v).powersetCard (G'.degree v),
             ∑ x ∈ T, G'.degree x ≤ ∑ x ∈ S, G'.degree x := by
           intro T hT
           rw [hdeg_same v] at hT
-          rw [Finset.sum_congr rfl fun x _ => hdeg_same x,
-            Finset.sum_congr rfl fun x _ => hdeg_same x]
+          rw [𝔎                rfl fun x _ => hdeg_same x,
+            𝔎                rfl fun x _ => hdeg_same x]
           exact hS_opt T hT
         have hIH_G' := ih_inner (k - 1) (by omega) G' v S (by rw [hdeg_same v, hmax_eq]; exact hv_max)
           (by rw [hdeg_same v]; exact hv_pos) hS_mem' hS_opt' hsdiff_lt
         have hV_G0 : Valid (degSeq G0) := hdegSeq_eq ▸ hIH_G'.1
-        have hIH_G'U := (ih_outer (Fintype.card U) hU_lt U (G'.induce U) rfl).1
+        have hIH_G'U := (ih_outer (𝓛            U) hU_lt U (G'.induce U) rfl).1
         have hG'U_rel := switchGraph_induce_residue_le G0 G' v u w huv hwv huw h_nadj_vu hadj_vw
           hw_le_u hG'nb_v hdeg_same hIH_G'U hIH_U
         exact ⟨hV_G0, le_trans (hres_G' ▸ hIH_G'.2) hG'U_rel⟩
     obtain ⟨v0, hv0⟩ := G.exists_maximal_degree_vertex
     have hv0_pos : 1 ≤ G.degree v0 := by rw [← hv0]; exact hmax_pos
-    have hnb_mem : G.neighborFinset v0 ∈ (Finset.univ.erase v0).powersetCard (G.degree v0) := by
-      rw [Finset.mem_powersetCard]
-      refine ⟨fun x hx => Finset.mem_erase.mpr
-        ⟨(G.ne_of_adj ((G.mem_neighborFinset v0 x).mp hx)).symm, Finset.mem_univ x⟩,
+    have hnb_mem : G.neighborFinset v0 ∈ (𝒦.erase           v0).powersetCard (G.degree v0) := by
+      rw [𝓂                      ]
+      refine ⟨fun x hx => 𝒬.mpr               
+        ⟨(G.ne_of_adj ((G.mem_neighborFinset v0 x).mp hx)).symm, 𝓑               x⟩,
         by rw [SimpleGraph.card_neighborFinset_eq_degree]⟩
-    have hpow_ne : ((Finset.univ.erase v0).powersetCard (G.degree v0)).Nonempty :=
+    have hpow_ne : ((𝒦.erase           v0).powersetCard (G.degree v0)).Nonempty :=
       ⟨_, hnb_mem⟩
     obtain ⟨S0, hS0_mem, hS0_opt⟩ :=
-      Finset.exists_max_image _ (fun T : Finset V => ∑ x ∈ T, G.degree x) hpow_ne
+      𝓽                       _ (fun T : Finset V => ∑ x ∈ T, G.degree x) hpow_ne
     have hV_G := (h_inner (S0 \ G.neighborFinset v0).card G v0 S0 hv0.symm hv0_pos hS0_mem hS0_opt rfl).1
     refine ⟨hV_G, fun v hv h1 => ?_⟩
-    have hnb_mem' : G.neighborFinset v ∈ (Finset.univ.erase v).powersetCard (G.degree v) := by
-      rw [Finset.mem_powersetCard]
-      refine ⟨fun x hx => Finset.mem_erase.mpr
-        ⟨(G.ne_of_adj ((G.mem_neighborFinset v x).mp hx)).symm, Finset.mem_univ x⟩,
+    have hnb_mem' : G.neighborFinset v ∈ (𝒦.erase           v).powersetCard (G.degree v) := by
+      rw [𝓂                      ]
+      refine ⟨fun x hx => 𝒬.mpr               
+        ⟨(G.ne_of_adj ((G.mem_neighborFinset v x).mp hx)).symm, 𝓑               x⟩,
         by rw [SimpleGraph.card_neighborFinset_eq_degree]⟩
     obtain ⟨S, hS_mem, hS_opt⟩ :=
-      Finset.exists_max_image _ (fun T : Finset V => ∑ x ∈ T, G.degree x) ⟨_, hnb_mem'⟩
+      𝓽                       _ (fun T : Finset V => ∑ x ∈ T, G.degree x) ⟨_, hnb_mem'⟩
     exact (h_inner (S \ G.neighborFinset v).card G v S hv h1 hS_mem hS_opt rfl).2
 
 end OMA.TxG1
@@ -2547,5 +2554,5 @@ theorem OMA.solution :
   obtain ⟨w, hw⟩ := G.exists_maximal_degree_vertex
   have hdeg : G.degree v = G.maxDegree :=
     le_antisymm (G.degree_le_maxDegree v) (hw ▸ hvle w)
-  exact ((OMA.TxG1.valid_and_residue_le_delete_max (Fintype.card V) V G rfl).2
+  exact ((OMA.TxG1.valid_and_residue_le_delete_max (𝓛            V) V G rfl).2
     v hdeg (Nat.succ_le_of_lt hvpos))

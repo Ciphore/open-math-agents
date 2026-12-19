@@ -1,4 +1,10 @@
 import OMAStatements.S_mo_343038
+open Bool renaming false_eq_true → 𝒰,and_false → 𝒵,noConfusion → 𝒶,false_and → 𝒹,not_false → 𝓌,false_xor → 𝓍,not_true → 𝓎,and_assoc → 𝓙,true_xor → 𝓭,and_comm → 𝓮
+open Int renaming ofNat → 𝒦,sub_add_cancel → 𝒯,sub_zero → 𝒷,add_zero → 𝒸,ofNat_sub → 𝒽,natCast_add → 𝒾,negSucc → 𝓃,add_sub_assoc → 𝓅,sub_sub → 𝓇,add_comm → 𝓥
+open List renaming map_congr_left → 𝒲,filter_cons → 𝓁,map_append → 𝓘,map_cons → 𝓚,finRange → 𝓛,map_map → 𝓜,take_append_drop → 𝓧,mem_append_right → 𝓨,mem_append_left → 𝓩,finRange_succ → 𝓪,cons_append → 𝓫,all_eq_true → 𝓬
+open List.Mem renaming tail → 𝓔,head → 𝓖
+open Nat renaming add_sub_of_le → 𝒜,exists_eq_add_of_le' → 𝒞,add_assoc → 𝒢,lt_succ_iff → 𝒥,le_add_right → 𝒩,le_add_left → 𝒪,add_comm → 𝒬,lt_of_lt_of_le → 𝒱,not_le_of_gt → 𝒳,le_trans → 𝒴,lt_of_not_ge → 𝒻,sub_zero → 𝒿,eq_zero_of_le_zero → 𝓀,sub_self → 𝓂,eq_of_beq_eq_true → 𝓆,lt_irrefl → 𝓈,sub_add_cancel → 𝓉,sub_pos_of_lt → 𝓊,le_refl → 𝓋,zero_add → 𝓏,beq_refl → 𝓐,le_of_succ_le_succ → 𝓑,not_succ_le_zero → 𝓒,eq_or_lt_of_le → 𝓓,succ_ne_zero → 𝓗,succ_pos → 𝓠,ne_of_lt → 𝓢,le_of_eq → 𝓣,sub_le → 𝓦
+
 
 namespace OMA.S_mo_343038
 
@@ -160,7 +166,7 @@ private theorem chi_deg0 (A : ConnGradedF2HopfAlg) (a : (A.deg 0).Carrier) :
     A.chi 0 a = a := by
   have hc := A.deg0_connected a
   cases h : A.counit a
-  · rw [h] at hc; simp only [Bool.false_eq_true, ↓reduceIte] at hc
+  · rw [h] at hc; simp only [𝒰                 , ↓reduceIte] at hc
     rw [hc, A.chi_zero]
   · rw [h] at hc; simp only [↓reduceIte] at hc
     rw [hc, A.chi_one]
@@ -170,17 +176,17 @@ private theorem mul_deg0_right (A : ConnGradedF2HopfAlg) {p : Nat}
     A.mul a b = if A.counit b then a else (A.deg p).zero := by
   have hc := A.deg0_connected b
   cases h : A.counit b
-  · rw [h] at hc; simp only [Bool.false_eq_true, ↓reduceIte] at hc ⊢
+  · rw [h] at hc; simp only [𝒰                 , ↓reduceIte] at hc ⊢
     rw [hc, A.mul_zero_right]; rfl
   · rw [h] at hc; simp only [↓reduceIte] at hc ⊢
     rw [hc, A.mul_one]
 
 private theorem mul_deg0_left (A : ConnGradedF2HopfAlg) {p : Nat}
     (a : (A.deg 0).Carrier) (b : (A.deg p).Carrier) :
-    castDeg A.deg (Nat.zero_add p) (A.mul a b) = if A.counit a then b else (A.deg p).zero := by
+    castDeg A.deg (𝓏            p) (A.mul a b) = if A.counit a then b else (A.deg p).zero := by
   have hc := A.deg0_connected a
   cases h : A.counit a
-  · rw [h] at hc; simp only [Bool.false_eq_true, ↓reduceIte] at hc ⊢
+  · rw [h] at hc; simp only [𝒰                 , ↓reduceIte] at hc ⊢
     rw [hc, A.mul_zero_left, castDeg_zero]
   · rw [h] at hc; simp only [↓reduceIte] at hc ⊢
     rw [hc, A.one_mul]
@@ -214,22 +220,22 @@ private theorem kron_castInt {A : ConnGradedF2HopfAlg} (P : StableHF2Pairing A)
 
 private theorem coAct_deg0 {A : ConnGradedF2HopfAlg} (P : StableHF2Pairing A)
     {n : Int} (a : (A.deg 0).Carrier) (u : (P.cohom n).Carrier) :
-    castInt P.cohom (Int.add_zero n) (P.coAct a u) =
+    castInt P.cohom (𝒸            n) (P.coAct a u) =
     if A.counit a then u else (P.cohom n).zero := by
   have hc := A.deg0_connected a
   cases h : A.counit a
-  · rw [h] at hc; simp only [Bool.false_eq_true, ↓reduceIte] at hc ⊢
+  · rw [h] at hc; simp only [𝒰                 , ↓reduceIte] at hc ⊢
     rw [hc, P.coAct_zero_left]; exact castInt_zero P.cohom _
   · rw [h] at hc; simp only [↓reduceIte] at hc ⊢
     rw [hc, P.coAct_one]
 
 private theorem homAct_deg0 {A : ConnGradedF2HopfAlg} (P : StableHF2Pairing A)
     {n : Int} (a : (A.deg 0).Carrier) (x : (P.homol n).Carrier) :
-    castInt P.homol (Int.sub_zero n) (P.homAct a x) =
+    castInt P.homol (𝒷            n) (P.homAct a x) =
     if A.counit a then x else (P.homol n).zero := by
   have hc := A.deg0_connected a
   cases h : A.counit a
-  · rw [h] at hc; simp only [Bool.false_eq_true, ↓reduceIte] at hc ⊢
+  · rw [h] at hc; simp only [𝒰                 , ↓reduceIte] at hc ⊢
     rw [hc, P.homAct_zero_left]; exact castInt_zero P.homol _
   · rw [h] at hc; simp only [↓reduceIte] at hc ⊢
     rw [hc, P.homAct_one]
@@ -265,32 +271,32 @@ private theorem mul_castDeg_right (A : ConnGradedF2HopfAlg) {p q q' : Nat} (h : 
 private theorem int_eq_from_add3 {r a b c : Nat} (n : Int) (habc : a + b + c = r) :
     (n - (r : Int)) + (c : Int) + (b : Int) = n - (a : Int) := by
   have h1 : (r : Int) = (a : Int) + (b : Int) + (c : Int) := by
-    rw [← habc, Int.natCast_add, Int.natCast_add]
-  rw [h1, ← Int.sub_sub, ← Int.sub_sub, Int.sub_add_cancel, Int.sub_add_cancel]
+    rw [← habc, 𝒾              , 𝒾              ]
+  rw [h1, ← 𝓇          , ← 𝓇          , 𝒯                 , 𝒯                 ]
 
 private theorem int_eq_from_add2 {r p c : Nat} (n : Int) (hpc : p + c = r) :
     (n - (r : Int)) + (c : Int) = n - (p : Int) := by
   have h1 : (r : Int) = (p : Int) + (c : Int) := by
-    rw [← hpc, Int.natCast_add]
-  rw [h1, ← Int.sub_sub, Int.sub_add_cancel]
+    rw [← hpc, 𝒾              ]
+  rw [h1, ← 𝓇          , 𝒯                 ]
 
 private theorem part1_adjoint_zero (A : ConnGradedF2HopfAlg) (P : StableHF2Pairing A)
     (n : Int) (theta : (A.deg 0).Carrier) (x : (P.homol n).Carrier)
     (u : (P.cohom (n - (0 : Nat))).Carrier) :
     P.kron u (P.homAct theta x) =
-    P.kron (castInt P.cohom (Int.sub_add_cancel n (0 : Nat)) (P.coAct (A.chi 0 theta) u)) x := by
+    P.kron (castInt P.cohom (𝒯                  n (0 : Nat)) (P.coAct (A.chi 0 theta) u)) x := by
   rw [chi_deg0]
   have hc := A.deg0_connected theta
   cases h : A.counit theta
-  · rw [h] at hc; simp only [Bool.false_eq_true, ↓reduceIte] at hc
+  · rw [h] at hc; simp only [𝒰                 , ↓reduceIte] at hc
     rw [hc, P.homAct_zero_left, P.coAct_zero_left, castInt_zero, P.kron_zero_right, P.kron_zero_left]
   · rw [h] at hc; simp only [↓reduceIte] at hc
     rw [hc]
-    have h0 : n - ((0 : Nat) : Int) = n := Int.sub_zero n
+    have h0 : n - ((0 : Nat) : Int) = n := 𝒷            n
     rw [← kron_castInt P h0 u (P.homAct A.one x)]
     rw [P.homAct_one x]
     have hco : castInt P.cohom h0 u =
-        castInt P.cohom (Int.sub_add_cancel n (0 : Nat)) (P.coAct A.one u) := by
+        castInt P.cohom (𝒯                  n (0 : Nat)) (P.coAct A.one u) := by
       have h1 := congrArg (castInt P.cohom h0) (P.coAct_one u).symm
       rw [castInt_trans] at h1
       exact h1
@@ -320,7 +326,7 @@ private theorem part1_adjoint_pos (A : ConnGradedF2HopfAlg) (P : StableHF2Pairin
     {r : Nat} (n : Int) (theta : (A.deg r).Carrier) (x : (P.homol n).Carrier)
     (u : (P.cohom (n - (r : Int))).Carrier) :
     P.kron u (P.homAct theta x) =
-    P.kron (castInt P.cohom (Int.sub_add_cancel n r) (P.coAct (A.chi r theta) u)) x := by
+    P.kron (castInt P.cohom (𝒯                  n r) (P.coAct (A.chi r theta) u)) x := by
   have hcoassoc := A.comul_coassoc boolF2Vec (kronTrilinear A P r n u x) theta
   -- Simplify LHS of coassociativity to <chi(theta) u, x>
   have hlhs :
@@ -328,28 +334,28 @@ private theorem part1_adjoint_pos (A : ConnGradedF2HopfAlg) (P : StableHF2Pairin
         vecSum boolF2Vec ((A.comul t1.2.1).map fun t2 =>
           (kronTrilinear A P r n u x).eval t2.1.val (t1.1.val - t2.1.val) (r - t1.1.val)
             (by
-              have h1 : t1.1.val ≤ r := Nat.lt_succ_iff.mp t1.1.isLt
-              have h2 : t2.1.val ≤ t1.1.val := Nat.lt_succ_iff.mp t2.1.isLt
-              rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+              have h1 : t1.1.val ≤ r := 𝒥.mp               t1.1.isLt
+              have h2 : t2.1.val ≤ t1.1.val := 𝒥.mp               t2.1.isLt
+              rw [𝒜                 h2, 𝒜                 h1])
             t2.2.1 t2.2.2 t1.2.2)) =
-      P.kron (castInt P.cohom (Int.sub_add_cancel n r) (P.coAct (A.chi r theta) u)) x := by
+      P.kron (castInt P.cohom (𝒯                  n r) (P.coAct (A.chi r theta) u)) x := by
     have hinner :
         ((A.comul theta).map fun t1 =>
           vecSum boolF2Vec ((A.comul t1.2.1).map fun t2 =>
             (kronTrilinear A P r n u x).eval t2.1.val (t1.1.val - t2.1.val) (r - t1.1.val)
               (by
-                have h1 : t1.1.val ≤ r := Nat.lt_succ_iff.mp t1.1.isLt
-                have h2 : t2.1.val ≤ t1.1.val := Nat.lt_succ_iff.mp t2.1.isLt
-                rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+                have h1 : t1.1.val ≤ r := 𝒥.mp               t1.1.isLt
+                have h2 : t2.1.val ≤ t1.1.val := 𝒥.mp               t2.1.isLt
+                rw [𝒜                 h2, 𝒜                 h1])
               t2.2.1 t2.2.2 t1.2.2)) =
         ((A.comul theta).map fun t1 =>
           P.kron
-            (castInt P.cohom (Int.sub_add_cancel n r)
+            (castInt P.cohom (𝒯                  n r)
               (P.coAct (A.chi r
                 (if h : t1.1.val = 0 then
-                  if A.counit t1.2.1 then castDeg A.deg (by rw [h, Nat.sub_zero]) t1.2.2 else (A.deg r).zero
+                  if A.counit t1.2.1 then castDeg A.deg (by rw [h, 𝒿           ]) t1.2.2 else (A.deg r).zero
                  else (A.deg r).zero)) u)) x) := by
-      apply List.map_congr_left
+      apply 𝒲                  
       intro t1 _
       rcases t1 with ⟨⟨p, hp⟩, a1, a2⟩
       cases p with
@@ -359,21 +365,21 @@ private theorem part1_adjoint_pos (A : ConnGradedF2HopfAlg) (P : StableHF2Pairin
             ((A.comul a1).map fun t2 =>
               (kronTrilinear A P r n u x).eval t2.1.val (0 - t2.1.val) (r - 0)
                 (by
-                  have h2 : t2.1.val ≤ 0 := Nat.lt_succ_iff.mp t2.1.isLt
-                  rw [Nat.add_sub_of_le h2, Nat.zero_add, Nat.sub_zero])
+                  have h2 : t2.1.val ≤ 0 := 𝒥.mp               t2.1.isLt
+                  rw [𝒜                 h2, 𝓏           , 𝒿           ])
                 t2.2.1 t2.2.2 a2) =
             ((A.comul a1).map fun t2 =>
               P.kron
-                (castInt P.cohom (Int.sub_add_cancel n r) (P.coAct (A.chi r a2) u))
-                (castInt P.homol (Int.sub_zero n)
+                (castInt P.cohom (𝒯                  n r) (P.coAct (A.chi r a2) u))
+                (castInt P.homol (𝒷            n)
                   (P.homAct
                     (if h2 : t2.1.val = 0 then
                       if A.counit t2.2.2 then castDeg A.deg h2 t2.2.1 else (A.deg 0).zero
                      else (A.deg 0).zero) x))) := by
-          apply List.map_congr_left
+          apply 𝒲                  
           intro t2 _
           rcases t2 with ⟨⟨q, hq⟩, b1, b2⟩
-          have hq0 : q = 0 := Nat.eq_zero_of_le_zero (Nat.lt_succ_iff.mp hq)
+          have hq0 : q = 0 := 𝓀                      (𝒥.mp               hq)
           subst hq0
           simp only [↓reduceDIte]
           change P.kron
@@ -381,39 +387,39 @@ private theorem part1_adjoint_pos (A : ConnGradedF2HopfAlg) (P : StableHF2Pairin
               (P.homAct b1 x) = _
           have hdeg0 := coAct_deg0 P b2 (P.coAct (A.chi r a2) u)
           cases hc2 : A.counit b2
-          · rw [hc2] at hdeg0; simp only [Bool.false_eq_true, ↓reduceIte] at hdeg0 ⊢
+          · rw [hc2] at hdeg0; simp only [𝒰                 , ↓reduceIte] at hdeg0 ⊢
             have hzero : P.coAct b2 (P.coAct (A.chi r a2) u) =
                 (P.cohom (((n - (r : Int)) + (r : Int)) + (0 : Nat))).zero := by
-              have hz := congrArg (castInt P.cohom (Int.add_zero _).symm) hdeg0
+              have hz := congrArg (castInt P.cohom (𝒸            _).symm) hdeg0
               rw [castInt_trans, castInt_rfl, castInt_zero] at hz
               exact hz
             rw [hzero, castInt_zero, P.kron_zero_left, P.homAct_zero_left]
-            have hz0 : castInt P.homol (Int.sub_zero n) (P.homol (n - (0 : Nat))).zero = (P.homol n).zero := castInt_zero P.homol _
+            have hz0 : castInt P.homol (𝒷            n) (P.homol (n - (0 : Nat))).zero = (P.homol n).zero := castInt_zero P.homol _
             rw [hz0, P.kron_zero_right]
           · rw [hc2] at hdeg0; simp only [↓reduceIte] at hdeg0 ⊢
             have hval : P.coAct b2 (P.coAct (A.chi r a2) u) =
-                castInt P.cohom (Int.add_zero _).symm (P.coAct (A.chi r a2) u) := by
-              have hv := congrArg (castInt P.cohom (Int.add_zero _).symm) hdeg0
+                castInt P.cohom (𝒸            _).symm (P.coAct (A.chi r a2) u) := by
+              have hv := congrArg (castInt P.cohom (𝒸            _).symm) hdeg0
               rw [castInt_trans, castInt_rfl] at hv
               exact hv
             rw [hval, castInt_trans]
-            rw [← kron_castInt P (Int.sub_zero n)
+            rw [← kron_castInt P (𝒷            n)
               (castInt P.cohom _ (P.coAct (A.chi r a2) u)) (P.homAct b1 x)]
             rw [castInt_trans]
             rfl
         rw [hstep]
         rw [vecSum_map_linear_map (A.deg 0) boolF2Vec
           (fun w => P.kron
-            (castInt P.cohom (Int.sub_add_cancel n r) (P.coAct (A.chi r a2) u))
-            (castInt P.homol (Int.sub_zero n) (P.homAct w x)))
+            (castInt P.cohom (𝒯                  n r) (P.coAct (A.chi r a2) u))
+            (castInt P.homol (𝒷            n) (P.homAct w x)))
           (by
             rw [P.homAct_zero_left]
-            have hz : castInt P.homol (Int.sub_zero n) (P.homol (n - (0 : Nat))).zero = (P.homol n).zero := castInt_zero P.homol _
+            have hz : castInt P.homol (𝒷            n) (P.homol (n - (0 : Nat))).zero = (P.homol n).zero := castInt_zero P.homol _
             rw [hz, P.kron_zero_right])
           (fun w1 w2 => by
             rw [P.homAct_add_left]
-            have ha : castInt P.homol (Int.sub_zero n) ((P.homol (n - (0 : Nat))).add (P.homAct w1 x) (P.homAct w2 x)) =
-              (P.homol n).add (castInt P.homol (Int.sub_zero n) (P.homAct w1 x)) (castInt P.homol (Int.sub_zero n) (P.homAct w2 x)) :=
+            have ha : castInt P.homol (𝒷            n) ((P.homol (n - (0 : Nat))).add (P.homAct w1 x) (P.homAct w2 x)) =
+              (P.homol n).add (castInt P.homol (𝒷            n) (P.homAct w1 x)) (castInt P.homol (𝒷            n) (P.homAct w2 x)) :=
               castInt_add P.homol _ _ _
             rw [ha, P.kron_add_right])
           (A.comul a1)
@@ -424,23 +430,23 @@ private theorem part1_adjoint_pos (A : ConnGradedF2HopfAlg) (P : StableHF2Pairin
         rw [A.comul_counit_right a1]
         rw [homAct_deg0]
         cases hc1 : A.counit a1
-        · simp only [Bool.false_eq_true, ↓reduceIte]
+        · simp only [𝒰                 , ↓reduceIte]
           rw [P.kron_zero_right, A.chi_zero, P.coAct_zero_left, castInt_zero, P.kron_zero_left]
         · simp only [↓reduceIte]
           rfl
       | succ p' =>
-        simp only [Nat.succ_ne_zero, ↓reduceDIte]
+        simp only [𝓗               , ↓reduceDIte]
         rw [A.chi_zero, P.coAct_zero_left, castInt_zero, P.kron_zero_left]
         rw [vecSum_bool_eq_f2Sum]
-        have h1_le : p' + 1 ≤ r := Nat.lt_succ_iff.mp hp
-        have hpos : 0 < p' + 1 := Nat.succ_pos p'
+        have h1_le : p' + 1 ≤ r := 𝒥.mp               hp
+        have hpos : 0 < p' + 1 := 𝓠            p'
         let v : (P.cohom (n - ((p' + 1 : Nat) : Int))).Carrier :=
-          castInt P.cohom (int_eq_from_add2 n (Nat.add_sub_of_le h1_le))
+          castInt P.cohom (int_eq_from_add2 n (𝒜                 h1_le))
             (P.coAct (A.chi (r - (p' + 1)) a2) u)
         have hcv := P.cartan_vanish hpos a1 v x
         rw [← hcv]
         congr 1
-        apply List.map_congr_left
+        apply 𝒲                  
         intro t2 _
         change P.kron (castInt P.cohom _ (P.coAct t2.2.2 (P.coAct (A.chi (r - (p' + 1)) a2) u))) (P.homAct t2.2.1 x) =
           P.kron (castInt P.cohom _ (P.coAct t2.2.2 v)) (P.homAct t2.2.1 x)
@@ -448,13 +454,13 @@ private theorem part1_adjoint_pos (A : ConnGradedF2HopfAlg) (P : StableHF2Pairin
         rw [coAct_castInt, castInt_trans]
     rw [hinner]
     rw [vecSum_map_linear_map (A.deg r) boolF2Vec
-      (fun w => P.kron (castInt P.cohom (Int.sub_add_cancel n r) (P.coAct (A.chi r w) u)) x)
+      (fun w => P.kron (castInt P.cohom (𝒯                  n r) (P.coAct (A.chi r w) u)) x)
       (by rw [A.chi_zero, P.coAct_zero_left, castInt_zero, P.kron_zero_left])
       (fun w1 w2 => by rw [A.chi_add, P.coAct_add_left, castInt_add, P.kron_add_left])
       (A.comul theta)
       (fun t1 =>
         if h : t1.1.val = 0 then
-          if A.counit t1.2.1 then castDeg A.deg (by rw [h, Nat.sub_zero]) t1.2.2 else (A.deg r).zero
+          if A.counit t1.2.1 then castDeg A.deg (by rw [h, 𝒿           ]) t1.2.2 else (A.deg r).zero
         else (A.deg r).zero)]
     rw [A.comul_counit_left theta]
   -- Simplify RHS of coassociativity to <u, theta_*(x)>
@@ -463,9 +469,9 @@ private theorem part1_adjoint_pos (A : ConnGradedF2HopfAlg) (P : StableHF2Pairin
         vecSum boolF2Vec ((A.comul t1.2.2).map fun t2 =>
           (kronTrilinear A P r n u x).eval t1.1.val t2.1.val ((r - t1.1.val) - t2.1.val)
             (by
-              have h1 : t1.1.val ≤ r := Nat.lt_succ_iff.mp t1.1.isLt
-              have h2 : t2.1.val ≤ r - t1.1.val := Nat.lt_succ_iff.mp t2.1.isLt
-              rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+              have h1 : t1.1.val ≤ r := 𝒥.mp               t1.1.isLt
+              have h2 : t2.1.val ≤ r - t1.1.val := 𝒥.mp               t2.1.isLt
+              rw [𝒢            , 𝒜                 h2, 𝒜                 h1])
             t1.2.1 t2.2.1 t2.2.2)) =
       P.kron u (P.homAct theta x) := by
     have hinner :
@@ -473,34 +479,34 @@ private theorem part1_adjoint_pos (A : ConnGradedF2HopfAlg) (P : StableHF2Pairin
           vecSum boolF2Vec ((A.comul t1.2.2).map fun t2 =>
             (kronTrilinear A P r n u x).eval t1.1.val t2.1.val ((r - t1.1.val) - t2.1.val)
               (by
-                have h1 : t1.1.val ≤ r := Nat.lt_succ_iff.mp t1.1.isLt
-                have h2 : t2.1.val ≤ r - t1.1.val := Nat.lt_succ_iff.mp t2.1.isLt
-                rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+                have h1 : t1.1.val ≤ r := 𝒥.mp               t1.1.isLt
+                have h2 : t2.1.val ≤ r - t1.1.val := 𝒥.mp               t2.1.isLt
+                rw [𝒢            , 𝒜                 h2, 𝒜                 h1])
               t1.2.1 t2.2.1 t2.2.2)) =
         ((A.comul theta).map fun t1 =>
           P.kron u (P.homAct
             (if h : t1.1.val = r then
               if A.counit t1.2.2 then castDeg A.deg h t1.2.1 else (A.deg r).zero
              else (A.deg r).zero) x)) := by
-      apply List.map_congr_left
+      apply 𝒲                  
       intro t1 _
       rcases t1 with ⟨⟨p, hp⟩, a1, a2⟩
-      have h1_le : p ≤ r := Nat.lt_succ_iff.mp hp
+      have h1_le : p ≤ r := 𝒥.mp               hp
       have hstep :
           ((A.comul a2).map fun t2 =>
             (kronTrilinear A P r n u x).eval p t2.1.val ((r - p) - t2.1.val)
               (by
-                have h2 : t2.1.val ≤ r - p := Nat.lt_succ_iff.mp t2.1.isLt
-                rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1_le])
+                have h2 : t2.1.val ≤ r - p := 𝒥.mp               t2.1.isLt
+                rw [𝒢            , 𝒜                 h2, 𝒜                 h1_le])
               a1 t2.2.1 t2.2.2) =
           ((A.comul a2).map fun t2 =>
             P.kron
-              (castInt P.cohom (int_eq_from_add2 n (Nat.add_sub_of_le h1_le))
+              (castInt P.cohom (int_eq_from_add2 n (𝒜                 h1_le))
                 (P.coAct
-                  (castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+                  (castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
                     (A.mul t2.2.1 (A.chi ((r - p) - t2.1.val) t2.2.2))) u))
               (P.homAct a1 x)) := by
-        apply List.map_congr_left
+        apply 𝒲                  
         intro t2 _
         change P.kron (castInt P.cohom _ (P.coAct t2.2.1 (P.coAct (A.chi ((r - p) - t2.1.val) t2.2.2) u)))
             (P.homAct a1 x) = _
@@ -509,37 +515,37 @@ private theorem part1_adjoint_pos (A : ConnGradedF2HopfAlg) (P : StableHF2Pairin
       rw [hstep]
       rw [vecSum_map_linear_map (A.deg (r - p)) boolF2Vec
         (fun w => P.kron
-          (castInt P.cohom (int_eq_from_add2 n (Nat.add_sub_of_le h1_le)) (P.coAct w u))
+          (castInt P.cohom (int_eq_from_add2 n (𝒜                 h1_le)) (P.coAct w u))
           (P.homAct a1 x))
         (by rw [P.coAct_zero_left, castInt_zero, P.kron_zero_left])
         (fun w1 w2 => by rw [P.coAct_add_left, castInt_add, P.kron_add_left])
         (A.comul a2)
         (fun t2 =>
-          castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+          castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
             (A.mul t2.2.1 (A.chi ((r - p) - t2.1.val) t2.2.2)))]
-      cases Nat.eq_or_lt_of_le h1_le with
+      cases 𝓓                  h1_le with
       | inl htr =>
         subst htr
         simp only [↓reduceDIte]
         have hsum0 :
             vecSum (A.deg (p - p)) ((A.comul a2).map fun t2 =>
-              castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+              castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
                 (A.mul t2.2.1 (A.chi ((p - p) - t2.1.val) t2.2.2))) = a2 := by
           have hmap :
               ((A.comul a2).map fun t2 =>
-                castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+                castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
                   (A.mul t2.2.1 (A.chi ((p - p) - t2.1.val) t2.2.2))) =
               ((A.comul a2).map fun t2 =>
                 if h2 : t2.1.val = p - p then
                   if A.counit t2.2.2 then castDeg A.deg h2 t2.2.1 else (A.deg (p - p)).zero
                 else (A.deg (p - p)).zero) := by
-            apply List.map_congr_left
+            apply 𝒲                  
             intro t2 _
-            have hpp : p - p = 0 := Nat.sub_self p
+            have hpp : p - p = 0 := 𝓂            p
             have ht20 : t2.1.val = 0 :=
-              Nat.eq_zero_of_le_zero (Nat.le_trans (Nat.lt_succ_iff.mp t2.1.isLt) (Nat.le_of_eq hpp))
+              𝓀                      (𝒴            (𝒥.mp               t2.1.isLt) (𝓣            hpp))
             have ht2eq : t2.1.val = p - p := ht20.trans hpp.symm
-            have hrem0 : (p - p) - t2.1.val = 0 := by rw [ht20, Nat.sub_zero, Nat.sub_self]
+            have hrem0 : (p - p) - t2.1.val = 0 := by rw [ht20, 𝒿           , 𝓂           ]
             rw [dif_pos ht2eq]
             have hchi0 : A.chi ((p - p) - t2.1.val) t2.2.2 = t2.2.2 := by
               have h1 := chi_castDeg A hrem0 t2.2.2
@@ -556,11 +562,11 @@ private theorem part1_adjoint_pos (A : ConnGradedF2HopfAlg) (P : StableHF2Pairin
             have hc2_cast : A.counit (castDeg A.deg hrem0 t2.2.2) = A.counit t2.2.2 := counit_castDeg A hrem0 t2.2.2
             rw [hc2_cast]
             cases A.counit t2.2.2
-            · simp only [Bool.false_eq_true, ↓reduceIte]; exact castDeg_zero A.deg _
+            · simp only [𝒰                 , ↓reduceIte]; exact castDeg_zero A.deg _
             · simp only [↓reduceIte]
           rw [hmap, A.comul_counit_right a2]
         rw [hsum0]
-        have hpp : p - p = 0 := Nat.sub_self p
+        have hpp : p - p = 0 := 𝓂            p
         have hco0 : P.coAct a2 u =
             castInt P.cohom (congrArg (fun k : Nat => (n - (p : Int)) + (k : Int)) hpp.symm)
               (P.coAct (castDeg A.deg hpp a2) u) := by
@@ -570,25 +576,25 @@ private theorem part1_adjoint_pos (A : ConnGradedF2HopfAlg) (P : StableHF2Pairin
         have hc2_cast : A.counit (castDeg A.deg hpp a2) = A.counit a2 := counit_castDeg A hpp a2
         rw [hc2_cast] at hdeg0
         cases hc2 : A.counit a2
-        · rw [hc2] at hdeg0; simp only [Bool.false_eq_true, ↓reduceIte] at hdeg0 ⊢
+        · rw [hc2] at hdeg0; simp only [𝒰                 , ↓reduceIte] at hdeg0 ⊢
           have hzero : P.coAct (castDeg A.deg hpp a2) u =
               (P.cohom ((n - (p : Int)) + (0 : Nat))).zero := by
-            have hz := congrArg (castInt P.cohom (Int.add_zero _).symm) hdeg0
+            have hz := congrArg (castInt P.cohom (𝒸            _).symm) hdeg0
             rw [castInt_trans, castInt_rfl, castInt_zero] at hz
             exact hz
           rw [hzero, castInt_zero, P.kron_zero_left, P.homAct_zero_left, P.kron_zero_right]
         · rw [hc2] at hdeg0; simp only [↓reduceIte] at hdeg0 ⊢
           have hval : P.coAct (castDeg A.deg hpp a2) u =
-              castInt P.cohom (Int.add_zero _).symm u := by
-            have hv := congrArg (castInt P.cohom (Int.add_zero _).symm) hdeg0
+              castInt P.cohom (𝒸            _).symm u := by
+            have hv := congrArg (castInt P.cohom (𝒸            _).symm) hdeg0
             rw [castInt_trans, castInt_rfl] at hv
             exact hv
           rw [hval, castInt_trans, castInt_rfl]
           rfl
       | inr hlt =>
-        have hne : p ≠ r := Nat.ne_of_lt hlt
+        have hne : p ≠ r := 𝓢            hlt
         rw [dif_neg hne, P.homAct_zero_left, P.kron_zero_right]
-        have hpos : 0 < r - p := Nat.sub_pos_of_lt hlt
+        have hpos : 0 < r - p := 𝓊                 hlt
         rw [A.chi_right hpos a2, P.coAct_zero_left, castInt_zero, P.kron_zero_left]
     rw [hinner]
     rw [vecSum_map_linear_map (A.deg r) boolF2Vec
@@ -608,14 +614,14 @@ private theorem part1_kronecker_adjoint (A : ConnGradedF2HopfAlg) (P : StableHF2
     (r : Nat) (n : Int) (theta : (A.deg r).Carrier) (x : (P.homol n).Carrier) :
     (∀ u : (P.cohom (n - r)).Carrier,
       P.kron u (P.homAct theta x) =
-      P.kron (castInt P.cohom (Int.sub_add_cancel n r) (P.coAct (A.chi r theta) u)) x) ∧
+      P.kron (castInt P.cohom (𝒯                  n r) (P.coAct (A.chi r theta) u)) x) ∧
     (∀ y : (P.homol (n - r)).Carrier,
       (∀ u : (P.cohom (n - r)).Carrier,
-        P.kron u y = P.kron (castInt P.cohom (Int.sub_add_cancel n r) (P.coAct (A.chi r theta) u)) x) ↔
+        P.kron u y = P.kron (castInt P.cohom (𝒯                  n r) (P.coAct (A.chi r theta) u)) x) ↔
       y = P.homAct theta x) := by
   have hadj : ∀ u : (P.cohom (n - r)).Carrier,
       P.kron u (P.homAct theta x) =
-      P.kron (castInt P.cohom (Int.sub_add_cancel n r) (P.coAct (A.chi r theta) u)) x := by
+      P.kron (castInt P.cohom (𝒯                  n r) (P.coAct (A.chi r theta) u)) x := by
     intro u
     cases r with
     | zero => exact part1_adjoint_zero A P n theta x u
@@ -634,20 +640,20 @@ private theorem part1_kronecker_adjoint (A : ConnGradedF2HopfAlg) (P : StableHF2
 private theorem part2_recursion (A : ConnGradedF2HopfAlg) (S : CartanFamily A)
     (r : Nat) (hr : 0 < r) :
     A.chi r (S.sq r) =
-    vecSum (A.deg r) ((List.finRange r).map fun i =>
+    vecSum (A.deg r) ((𝓛             r).map fun i =>
       castDeg A.deg
         (by
           have hle : i.val + 1 ≤ r := i.isLt
-          exact Nat.add_sub_of_le hle)
+          exact 𝒜                 hle)
         (A.mul (S.sq (i.val + 1)) (A.chi (r - (i.val + 1)) (S.sq (r - (i.val + 1)))))) := by
   have hcr := A.chi_right hr (S.sq r)
-  rw [S.sq_cartan r, List.map_map, List.finRange_succ] at hcr
+  rw [S.sq_cartan r, 𝓜           , 𝓪                 ] at hcr
   change (A.deg r).add
-      (castDeg A.deg (Nat.add_sub_of_le (Nat.zero_le r)) (A.mul (S.sq 0) (A.chi (r - 0) (S.sq (r - 0)))))
-      (vecSum (A.deg r) (((List.finRange r).map Fin.succ).map fun p =>
-        castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp p.isLt))
+      (castDeg A.deg (𝒜                 (Nat.zero_le r)) (A.mul (S.sq 0) (A.chi (r - 0) (S.sq (r - 0)))))
+      (vecSum (A.deg r) (((𝓛             r).map Fin.succ).map fun p =>
+        castDeg A.deg (𝒜                 (𝒥.mp               p.isLt))
           (A.mul (S.sq p.val) (A.chi (r - p.val) (S.sq (r - p.val)))))) = (A.deg r).zero at hcr
-  rw [S.sq_zero, A.one_mul, List.map_map] at hcr
+  rw [S.sq_zero, A.one_mul, 𝓜           ] at hcr
   exact f2_eq_of_add_eq_zero (A.deg r) hcr
 
 private theorem part2_low_degree (A : ConnGradedF2HopfAlg) (S : CartanFamily A)
@@ -658,7 +664,7 @@ private theorem part2_low_degree (A : ConnGradedF2HopfAlg) (S : CartanFamily A)
     A.chi 3 (S.sq 3) = A.mul (S.sq 2) (S.sq 1) ∧
     ∀ (P : StableHF2Pairing A) (n : Int) (u : (P.cohom (n - 3)).Carrier) (x : (P.homol n).Carrier),
       P.kron u (P.homAct (S.sq 3) x) =
-      P.kron (castInt P.cohom (Int.sub_add_cancel n 3) (P.coAct (A.mul (S.sq 2) (S.sq 1)) u)) x := by
+      P.kron (castInt P.cohom (𝒯                  n 3) (P.coAct (A.mul (S.sq 2) (S.sq 1)) u)) x := by
   have hchi1 : A.chi 1 (S.sq 1) = S.sq 1 := by
     have h1 := part2_recursion A S 1 (by decide)
     change A.chi 1 (S.sq 1) = (A.deg 1).add (A.mul (S.sq 1) (A.chi 0 (S.sq 0))) (A.deg 1).zero at h1
@@ -716,14 +722,14 @@ private theorem part3_antipode_unique (A : ConnGradedF2HopfAlg)
     (hpsi_one : psi 0 A.one = A.one)
     (hpsi_right : ∀ r, 0 < r → ∀ a : (A.deg r).Carrier,
       vecSum (A.deg r) ((A.comul a).map fun t =>
-        castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t.1.isLt))
+        castDeg A.deg (𝒜                 (𝒥.mp               t.1.isLt))
           (A.mul t.2.1 (psi (r - t.1.val) t.2.2))) = (A.deg r).zero)
     (r : Nat) (a : (A.deg r).Carrier) : psi r a = A.chi r a := by
   have hpsi_deg0 : ∀ b : (A.deg 0).Carrier, psi 0 b = b := by
     intro b
     have hc := A.deg0_connected b
     cases h : A.counit b
-    · rw [h] at hc; simp only [Bool.false_eq_true, ↓reduceIte] at hc
+    · rw [h] at hc; simp only [𝒰                 , ↓reduceIte] at hc
       rw [hc, hpsi_zero]
     · rw [h] at hc; simp only [↓reduceIte] at hc
       rw [hc, hpsi_one]
@@ -737,72 +743,72 @@ private theorem part3_antipode_unique (A : ConnGradedF2HopfAlg)
         vecSum (A.deg r) ((A.comul t1.2.1).map fun t2 =>
           (antipodeTrilinear A psi hpsi_zero hpsi_add r).eval t2.1.val (t1.1.val - t2.1.val) (r - t1.1.val)
             (by
-              have h1 : t1.1.val ≤ r := Nat.lt_succ_iff.mp t1.1.isLt
-              have h2 : t2.1.val ≤ t1.1.val := Nat.lt_succ_iff.mp t2.1.isLt
-              rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+              have h1 : t1.1.val ≤ r := 𝒥.mp               t1.1.isLt
+              have h2 : t2.1.val ≤ t1.1.val := 𝒥.mp               t2.1.isLt
+              rw [𝒜                 h2, 𝒜                 h1])
             t2.2.1 t2.2.2 t1.2.2)) = psi r a := by
     have hinner :
         ((A.comul a).map fun t1 =>
           vecSum (A.deg r) ((A.comul t1.2.1).map fun t2 =>
             (antipodeTrilinear A psi hpsi_zero hpsi_add r).eval t2.1.val (t1.1.val - t2.1.val) (r - t1.1.val)
               (by
-                have h1 : t1.1.val ≤ r := Nat.lt_succ_iff.mp t1.1.isLt
-                have h2 : t2.1.val ≤ t1.1.val := Nat.lt_succ_iff.mp t2.1.isLt
-                rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+                have h1 : t1.1.val ≤ r := 𝒥.mp               t1.1.isLt
+                have h2 : t2.1.val ≤ t1.1.val := 𝒥.mp               t2.1.isLt
+                rw [𝒜                 h2, 𝒜                 h1])
               t2.2.1 t2.2.2 t1.2.2)) =
         ((A.comul a).map fun t1 =>
           psi r (if h : t1.1.val = 0 then
-            if A.counit t1.2.1 then castDeg A.deg (by rw [h, Nat.sub_zero]) t1.2.2 else (A.deg r).zero
+            if A.counit t1.2.1 then castDeg A.deg (by rw [h, 𝒿           ]) t1.2.2 else (A.deg r).zero
           else (A.deg r).zero)) := by
-      apply List.map_congr_left
+      apply 𝒲                  
       intro t1 _
       rcases t1 with ⟨⟨p, hp⟩, a1, a2⟩
-      have h1_le : p ≤ r := Nat.lt_succ_iff.mp hp
+      have h1_le : p ≤ r := 𝒥.mp               hp
       have hstep :
           ((A.comul a1).map fun t2 =>
             (antipodeTrilinear A psi hpsi_zero hpsi_add r).eval t2.1.val (p - t2.1.val) (r - p)
               (by
-                have h2 : t2.1.val ≤ p := Nat.lt_succ_iff.mp t2.1.isLt
-                rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1_le])
+                have h2 : t2.1.val ≤ p := 𝒥.mp               t2.1.isLt
+                rw [𝒜                 h2, 𝒜                 h1_le])
               t2.2.1 t2.2.2 a2) =
           ((A.comul a1).map fun t2 =>
-            castDeg A.deg (Nat.add_sub_of_le h1_le)
+            castDeg A.deg (𝒜                 h1_le)
               (A.mul
-                (castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+                (castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
                   (A.mul (A.chi t2.1.val t2.2.1) t2.2.2))
                 (psi (r - p) a2))) := by
-        apply List.map_congr_left
+        apply 𝒲                  
         intro t2 _
         change castDeg A.deg _ (A.mul (A.mul (A.chi t2.1.val t2.2.1) t2.2.2) (psi (r - p) a2)) = _
         rw [mul_castDeg_left, castDeg_trans]
       rw [hstep]
       rw [vecSum_map_linear_map (A.deg p) (A.deg r)
-        (fun w => castDeg A.deg (Nat.add_sub_of_le h1_le) (A.mul w (psi (r - p) a2)))
+        (fun w => castDeg A.deg (𝒜                 h1_le) (A.mul w (psi (r - p) a2)))
         (by rw [A.mul_zero_left, castDeg_zero])
         (fun w1 w2 => by rw [A.mul_add_left, castDeg_add])
         (A.comul a1)
         (fun t2 =>
-          castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+          castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
             (A.mul (A.chi t2.1.val t2.2.1) t2.2.2))]
       cases p with
       | zero =>
         simp only [↓reduceDIte]
         have hsum0 :
             vecSum (A.deg 0) ((A.comul a1).map fun t2 =>
-              castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+              castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
                 (A.mul (A.chi t2.1.val t2.2.1) t2.2.2)) = a1 := by
           have hmap :
               ((A.comul a1).map fun t2 =>
-                castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+                castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
                   (A.mul (A.chi t2.1.val t2.2.1) t2.2.2)) =
               ((A.comul a1).map fun t2 =>
                 if h2 : t2.1.val = 0 then
                   if A.counit t2.2.2 then castDeg A.deg h2 t2.2.1 else (A.deg 0).zero
                 else (A.deg 0).zero) := by
-            apply List.map_congr_left
+            apply 𝒲                  
             intro t2 _
             rcases t2 with ⟨⟨q, hq⟩, b1, b2⟩
-            have hq0 : q = 0 := Nat.eq_zero_of_le_zero (Nat.lt_succ_iff.mp hq)
+            have hq0 : q = 0 := 𝓀                      (𝒥.mp               hq)
             subst hq0
             simp only [↓reduceDIte]
             rw [chi_deg0, mul_deg0_right]
@@ -810,17 +816,17 @@ private theorem part3_antipode_unique (A : ConnGradedF2HopfAlg)
           rw [hmap, A.comul_counit_right a1]
         rw [hsum0, mul_deg0_left]
         cases A.counit a1
-        · simp only [Bool.false_eq_true, ↓reduceIte, hpsi_zero]
+        · simp only [𝒰                 , ↓reduceIte, hpsi_zero]
         · simp only [↓reduceIte]; rfl
       | succ d =>
-        simp only [Nat.succ_ne_zero, ↓reduceDIte, hpsi_zero]
-        rw [A.chi_left (Nat.succ_pos d) a1, A.mul_zero_left, castDeg_zero]
+        simp only [𝓗               , ↓reduceDIte, hpsi_zero]
+        rw [A.chi_left (𝓠            d) a1, A.mul_zero_left, castDeg_zero]
     rw [hinner]
     rw [vecSum_map_linear_map (A.deg r) (A.deg r) (psi r) (hpsi_zero r) (hpsi_add r)
       (A.comul a)
       (fun t1 =>
         if h : t1.1.val = 0 then
-          if A.counit t1.2.1 then castDeg A.deg (by rw [h, Nat.sub_zero]) t1.2.2 else (A.deg r).zero
+          if A.counit t1.2.1 then castDeg A.deg (by rw [h, 𝒿           ]) t1.2.2 else (A.deg r).zero
         else (A.deg r).zero)]
     rw [A.comul_counit_left a]
   -- RHS of coassociativity = A.chi r a
@@ -829,76 +835,76 @@ private theorem part3_antipode_unique (A : ConnGradedF2HopfAlg)
         vecSum (A.deg r) ((A.comul t1.2.2).map fun t2 =>
           (antipodeTrilinear A psi hpsi_zero hpsi_add r).eval t1.1.val t2.1.val ((r - t1.1.val) - t2.1.val)
             (by
-              have h1 : t1.1.val ≤ r := Nat.lt_succ_iff.mp t1.1.isLt
-              have h2 : t2.1.val ≤ r - t1.1.val := Nat.lt_succ_iff.mp t2.1.isLt
-              rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+              have h1 : t1.1.val ≤ r := 𝒥.mp               t1.1.isLt
+              have h2 : t2.1.val ≤ r - t1.1.val := 𝒥.mp               t2.1.isLt
+              rw [𝒢            , 𝒜                 h2, 𝒜                 h1])
             t1.2.1 t2.2.1 t2.2.2)) = A.chi r a := by
     have hinner :
         ((A.comul a).map fun t1 =>
           vecSum (A.deg r) ((A.comul t1.2.2).map fun t2 =>
             (antipodeTrilinear A psi hpsi_zero hpsi_add r).eval t1.1.val t2.1.val ((r - t1.1.val) - t2.1.val)
               (by
-                have h1 : t1.1.val ≤ r := Nat.lt_succ_iff.mp t1.1.isLt
-                have h2 : t2.1.val ≤ r - t1.1.val := Nat.lt_succ_iff.mp t2.1.isLt
-                rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+                have h1 : t1.1.val ≤ r := 𝒥.mp               t1.1.isLt
+                have h2 : t2.1.val ≤ r - t1.1.val := 𝒥.mp               t2.1.isLt
+                rw [𝒢            , 𝒜                 h2, 𝒜                 h1])
               t1.2.1 t2.2.1 t2.2.2)) =
         ((A.comul a).map fun t1 =>
           A.chi r (if h : t1.1.val = r then
             if A.counit t1.2.2 then castDeg A.deg h t1.2.1 else (A.deg r).zero
           else (A.deg r).zero)) := by
-      apply List.map_congr_left
+      apply 𝒲                  
       intro t1 _
       rcases t1 with ⟨⟨p, hp⟩, a1, a2⟩
-      have h1_le : p ≤ r := Nat.lt_succ_iff.mp hp
+      have h1_le : p ≤ r := 𝒥.mp               hp
       have hstep :
           ((A.comul a2).map fun t2 =>
             (antipodeTrilinear A psi hpsi_zero hpsi_add r).eval p t2.1.val ((r - p) - t2.1.val)
               (by
-                have h2 : t2.1.val ≤ r - p := Nat.lt_succ_iff.mp t2.1.isLt
-                rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1_le])
+                have h2 : t2.1.val ≤ r - p := 𝒥.mp               t2.1.isLt
+                rw [𝒢            , 𝒜                 h2, 𝒜                 h1_le])
               a1 t2.2.1 t2.2.2) =
           ((A.comul a2).map fun t2 =>
-            castDeg A.deg (Nat.add_sub_of_le h1_le)
+            castDeg A.deg (𝒜                 h1_le)
               (A.mul (A.chi p a1)
-                (castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+                (castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
                   (A.mul t2.2.1 (psi ((r - p) - t2.1.val) t2.2.2))))) := by
-        apply List.map_congr_left
+        apply 𝒲                  
         intro t2 _
         change castDeg A.deg _ (A.mul (A.mul (A.chi p a1) t2.2.1) (psi ((r - p) - t2.1.val) t2.2.2)) = _
         rw [mul_castDeg_right, castDeg_trans]
         rw [← A.mul_assoc (A.chi p a1) t2.2.1 (psi ((r - p) - t2.1.val) t2.2.2), castDeg_trans]
       rw [hstep]
       rw [vecSum_map_linear_map (A.deg (r - p)) (A.deg r)
-        (fun w => castDeg A.deg (Nat.add_sub_of_le h1_le) (A.mul (A.chi p a1) w))
+        (fun w => castDeg A.deg (𝒜                 h1_le) (A.mul (A.chi p a1) w))
         (by rw [A.mul_zero_right, castDeg_zero])
         (fun w1 w2 => by rw [A.mul_add_right, castDeg_add])
         (A.comul a2)
         (fun t2 =>
-          castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+          castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
             (A.mul t2.2.1 (psi ((r - p) - t2.1.val) t2.2.2)))]
-      cases Nat.eq_or_lt_of_le h1_le with
+      cases 𝓓                  h1_le with
       | inl htr =>
         subst htr
         simp only [↓reduceDIte]
         have hsum0 :
             vecSum (A.deg (p - p)) ((A.comul a2).map fun t2 =>
-              castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+              castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
                 (A.mul t2.2.1 (psi ((p - p) - t2.1.val) t2.2.2))) = a2 := by
           have hmap :
               ((A.comul a2).map fun t2 =>
-                castDeg A.deg (Nat.add_sub_of_le (Nat.lt_succ_iff.mp t2.1.isLt))
+                castDeg A.deg (𝒜                 (𝒥.mp               t2.1.isLt))
                   (A.mul t2.2.1 (psi ((p - p) - t2.1.val) t2.2.2))) =
               ((A.comul a2).map fun t2 =>
                 if h2 : t2.1.val = p - p then
                   if A.counit t2.2.2 then castDeg A.deg h2 t2.2.1 else (A.deg (p - p)).zero
                 else (A.deg (p - p)).zero) := by
-            apply List.map_congr_left
+            apply 𝒲                  
             intro t2 _
-            have hpp : p - p = 0 := Nat.sub_self p
+            have hpp : p - p = 0 := 𝓂            p
             have ht20 : t2.1.val = 0 :=
-              Nat.eq_zero_of_le_zero (Nat.le_trans (Nat.lt_succ_iff.mp t2.1.isLt) (Nat.le_of_eq hpp))
+              𝓀                      (𝒴            (𝒥.mp               t2.1.isLt) (𝓣            hpp))
             have ht2eq : t2.1.val = p - p := ht20.trans hpp.symm
-            have hrem0 : (p - p) - t2.1.val = 0 := by rw [ht20, Nat.sub_zero, Nat.sub_self]
+            have hrem0 : (p - p) - t2.1.val = 0 := by rw [ht20, 𝒿           , 𝓂           ]
             rw [dif_pos ht2eq]
             have hp0 : psi ((p - p) - t2.1.val) t2.2.2 = t2.2.2 := by
               have h1 := hpsi_castDeg hrem0 t2.2.2
@@ -915,11 +921,11 @@ private theorem part3_antipode_unique (A : ConnGradedF2HopfAlg)
             have hc2 : A.counit (castDeg A.deg hrem0 t2.2.2) = A.counit t2.2.2 := counit_castDeg A hrem0 t2.2.2
             rw [hc2]
             cases A.counit t2.2.2
-            · simp only [Bool.false_eq_true, ↓reduceIte]; exact castDeg_zero A.deg _
+            · simp only [𝒰                 , ↓reduceIte]; exact castDeg_zero A.deg _
             · simp only [↓reduceIte]
           rw [hmap, A.comul_counit_right a2]
         rw [hsum0]
-        have hpp : p - p = 0 := Nat.sub_self p
+        have hpp : p - p = 0 := 𝓂            p
         have hmul0 : A.mul (A.chi p a1) a2 =
             castDeg A.deg (congrArg (fun k : Nat => p + k) hpp.symm)
               (A.mul (A.chi p a1) (castDeg A.deg hpp a2)) := by
@@ -928,12 +934,12 @@ private theorem part3_antipode_unique (A : ConnGradedF2HopfAlg)
         have hc2 : A.counit (castDeg A.deg hpp a2) = A.counit a2 := counit_castDeg A hpp a2
         rw [hc2]
         cases A.counit a2
-        · simp only [Bool.false_eq_true, ↓reduceIte]; exact (castDeg_rfl A.deg _).trans (A.chi_zero p).symm
+        · simp only [𝒰                 , ↓reduceIte]; exact (castDeg_rfl A.deg _).trans (A.chi_zero p).symm
         · simp only [↓reduceIte]; exact castDeg_rfl A.deg _
       | inr hlt =>
-        have hne : p ≠ r := Nat.ne_of_lt hlt
+        have hne : p ≠ r := 𝓢            hlt
         rw [dif_neg hne, A.chi_zero]
-        have hpos : 0 < r - p := Nat.sub_pos_of_lt hlt
+        have hpos : 0 < r - p := 𝓊                 hlt
         rw [hpsi_right (r - p) hpos a2, A.mul_zero_right, castDeg_zero]
     rw [hinner]
     rw [vecSum_map_linear_map (A.deg r) (A.deg r) (A.chi r) (A.chi_zero r) (A.chi_add r)
@@ -958,7 +964,7 @@ private def tripleEq (x y : A1Triple) : Bool :=
 private theorem tripleEq_refl (x : A1Triple) : tripleEq x x = true := by
   rcases x with ⟨⟨a, _⟩, ⟨b, _⟩, ⟨c, _⟩⟩
   change (Nat.beq a a && Nat.beq b b && Nat.beq c c) = true
-  rw [Nat.beq_refl, Nat.beq_refl, Nat.beq_refl]
+  rw [𝓐           , 𝓐           , 𝓐           ]
   rfl
 
 private theorem eq_of_tripleEq_true {x y : A1Triple} (h : tripleEq x y = true) : x = y := by
@@ -966,10 +972,10 @@ private theorem eq_of_tripleEq_true {x y : A1Triple} (h : tripleEq x y = true) :
   rcases y with ⟨⟨a2, ha2⟩, ⟨b2, hb2⟩, ⟨c2, hc2⟩⟩
   change (Nat.beq a1 a2 && Nat.beq b1 b2 && Nat.beq c1 c2) = true at h
   cases h1 : Nat.beq a1 a2 <;> cases h2 : Nat.beq b1 b2 <;> cases h3 : Nat.beq c1 c2
-  all_goals try (rw [h1, h2, h3] at h; exact False.elim (Bool.noConfusion h))
-  have ea := Nat.eq_of_beq_eq_true h1
-  have eb := Nat.eq_of_beq_eq_true h2
-  have ec := Nat.eq_of_beq_eq_true h3
+  all_goals try (rw [h1, h2, h3] at h; exact False.elim (𝒶                h))
+  have ea := 𝓆                     h1
+  have eb := 𝓆                     h2
+  have ec := 𝓆                     h3
   subst ea; subst eb; subst ec; rfl
 
 private def parityCount (l : List A1Triple) (k : A1Triple) : Bool :=
@@ -990,9 +996,9 @@ private theorem parityCount_of_not_mem {l : List A1Triple} {k : A1Triple} (h : k
       · exfalso
         have hak : a = k := eq_of_tripleEq_true heq
         subst hak
-        exact h (List.Mem.head t)
-    rw [hne, Bool.false_xor]
-    exact ih (fun hm => h (List.Mem.tail a hm))
+        exact h (𝓖             t)
+    rw [hne, 𝓍             ]
+    exact ih (fun hm => h (𝓔             a hm))
 
 private theorem parityCount_filter_ne (l : List A1Triple) (a k : A1Triple) :
     parityCount (l.filter fun x => !(tripleEq x a)) k =
@@ -1001,9 +1007,9 @@ private theorem parityCount_filter_ne (l : List A1Triple) (a k : A1Triple) :
   | nil =>
     cases tripleEq k a <;> rfl
   | cons x xs ih =>
-    rw [List.filter_cons]
+    rw [𝓁               ]
     cases hxa : tripleEq x a
-    · simp only [Bool.not_false, ↓reduceIte, parityCount_cons, ih]
+    · simp only [𝓌             , ↓reduceIte, parityCount_cons, ih]
       cases hka : tripleEq k a
       · rfl
       · have hxk : tripleEq x k = false := by
@@ -1013,9 +1019,9 @@ private theorem parityCount_filter_ne (l : List A1Triple) (a k : A1Triple) :
             have h1 := eq_of_tripleEq_true hxk'
             have h2 := eq_of_tripleEq_true hka
             rw [h1, h2, tripleEq_refl] at hxa
-            exact Bool.noConfusion hxa
+            exact 𝒶                hxa
         rw [hxk]; rfl
-    · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte, ih, parityCount_cons]
+    · simp only [𝓎            , 𝒰                 , ↓reduceIte, ih, parityCount_cons]
       cases hka : tripleEq k a
       · have hxk : tripleEq x k = false := by
           cases hxk' : tripleEq x k
@@ -1024,8 +1030,8 @@ private theorem parityCount_filter_ne (l : List A1Triple) (a k : A1Triple) :
             have h1 := eq_of_tripleEq_true hxk'
             have h2 := eq_of_tripleEq_true hxa
             rw [← h1, h2, tripleEq_refl] at hka
-            exact Bool.noConfusion hka
-        rw [hxk, Bool.false_xor]
+            exact 𝒶                hka
+        rw [hxk, 𝓍             ]
       · rfl
 
 private theorem vecSum_partition (V : F2Vec) (f : A1Triple → V.Carrier) (a : A1Triple) (l : List A1Triple) :
@@ -1037,30 +1043,30 @@ private theorem vecSum_partition (V : F2Vec) (f : A1Triple → V.Carrier) (a : A
     change V.zero = V.add V.zero V.zero
     rw [V.zero_add]
   | cons x xs ih =>
-    rw [List.filter_cons, parityCount_cons]
+    rw [𝓁               , parityCount_cons]
     cases hxa : tripleEq x a
-    · simp only [Bool.false_xor, Bool.not_false, ↓reduceIte, List.map_cons]
+    · simp only [𝓍             , 𝓌             , ↓reduceIte, 𝓚            ]
       change V.add (f x) (vecSum V (xs.map f)) =
         V.add (if parityCount xs a then f a else V.zero)
           (V.add (f x) (vecSum V ((xs.filter fun y => !(tripleEq y a)).map f)))
       rw [ih, f2_add_left_comm]
-    · simp only [Bool.true_xor, Bool.not_true, Bool.false_eq_true, ↓reduceIte, List.map_cons]
+    · simp only [𝓭            , 𝓎            , 𝒰                 , ↓reduceIte, 𝓚            ]
       have heq : x = a := eq_of_tripleEq_true hxa
       rw [heq]
       change V.add (f a) (vecSum V (xs.map f)) = _
       rw [ih]
       cases parityCount xs a
-      · simp only [Bool.not_false, ↓reduceIte, Bool.false_eq_true, V.zero_add]
-      · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte, V.zero_add, f2_add_cancel_self]
+      · simp only [𝓌             , ↓reduceIte, 𝒰                 , V.zero_add]
+      · simp only [𝓎            , 𝒰                 , ↓reduceIte, V.zero_add, f2_add_cancel_self]
 
 private theorem length_filter_le {α : Type} (p : α → Bool) (l : List α) :
     (l.filter p).length ≤ l.length := by
   induction l with
-  | nil => exact Nat.le_refl 0
+  | nil => exact 𝓋           0
   | cons x xs ih =>
-    rw [List.filter_cons]
+    rw [𝓁               ]
     cases p x
-    · simp only [Bool.false_eq_true, ↓reduceIte]
+    · simp only [𝒰                 , ↓reduceIte]
       exact Nat.le_succ_of_le ih
     · simp only [↓reduceIte]
       exact Nat.succ_le_succ ih
@@ -1074,19 +1080,19 @@ private theorem vecSum_zero_of_parity_false (V : F2Vec) (f : A1Triple → V.Carr
     intro l hlen _
     cases l with
     | nil => rfl
-    | cons _ _ => exact False.elim (Nat.not_succ_le_zero _ hlen)
+    | cons _ _ => exact False.elim (𝓒                    _ hlen)
   | succ n ih =>
     intro l hlen hpar
     cases l with
     | nil => rfl
     | cons a t =>
       rw [vecSum_partition V f a (a :: t), hpar a]
-      simp only [Bool.false_eq_true, ↓reduceIte, V.zero_add]
+      simp only [𝒰                 , ↓reduceIte, V.zero_add]
       have hfil : ((a :: t).filter fun x => !(tripleEq x a)) = t.filter (fun x => !(tripleEq x a)) := by
-        rw [List.filter_cons, tripleEq_refl]; rfl
+        rw [𝓁               , tripleEq_refl]; rfl
       rw [hfil]
       apply ih
-      · exact Nat.le_trans (length_filter_le _ t) (Nat.le_of_succ_le_succ hlen)
+      · exact 𝒴            (length_filter_le _ t) (𝓑                      hlen)
       · intro k
         rw [← hfil, parityCount_filter_ne]
         cases tripleEq k a
@@ -1103,21 +1109,21 @@ private theorem vecSum_eq_of_parity_aux (V : F2Vec) (f : A1Triple → V.Carrier)
     intro l1 l2 hlen hpar
     cases l1 with
     | nil =>
-      exact (vecSum_zero_of_parity_false V f l2.length l2 (Nat.le_refl _) (fun k => (hpar k).symm)).symm
-    | cons _ _ => exact False.elim (Nat.not_succ_le_zero _ hlen)
+      exact (vecSum_zero_of_parity_false V f l2.length l2 (𝓋           _) (fun k => (hpar k).symm)).symm
+    | cons _ _ => exact False.elim (𝓒                    _ hlen)
   | succ n ih =>
     intro l1 l2 hlen hpar
     cases l1 with
     | nil =>
-      exact (vecSum_zero_of_parity_false V f l2.length l2 (Nat.le_refl _) (fun k => (hpar k).symm)).symm
+      exact (vecSum_zero_of_parity_false V f l2.length l2 (𝓋           _) (fun k => (hpar k).symm)).symm
     | cons a t =>
       rw [vecSum_partition V f a (a :: t), vecSum_partition V f a l2, hpar a]
       congr 1
       have hfil : ((a :: t).filter fun x => !(tripleEq x a)) = t.filter (fun x => !(tripleEq x a)) := by
-        rw [List.filter_cons, tripleEq_refl]; rfl
+        rw [𝓁               , tripleEq_refl]; rfl
       rw [hfil]
       apply ih
-      · exact Nat.le_trans (length_filter_le _ t) (Nat.le_of_succ_le_succ hlen)
+      · exact 𝒴            (length_filter_le _ t) (𝓑                      hlen)
       · intro k
         rw [← hfil, parityCount_filter_ne, parityCount_filter_ne]
         cases tripleEq k a
@@ -1130,15 +1136,15 @@ private def tripleMem (k : A1Triple) : List A1Triple → Bool
 
 private theorem tripleMem_true_mem {k : A1Triple} {l : List A1Triple} (h : tripleMem k l = true) : k ∈ l := by
   induction l with
-  | nil => exact False.elim (Bool.noConfusion h)
+  | nil => exact False.elim (𝒶                h)
   | cons x xs ih =>
     change (tripleEq x k || tripleMem k xs) = true at h
     cases hxk : tripleEq x k
     · rw [hxk] at h
-      exact List.Mem.tail x (ih h)
+      exact 𝓔             x (ih h)
     · have heq := eq_of_tripleEq_true hxk
       subst heq
-      exact List.Mem.head xs
+      exact 𝓖             xs
 
 private theorem tripleMem_false_not_mem {k : A1Triple} {l : List A1Triple} (h : tripleMem k l = false) : k ∉ l := by
   induction l with
@@ -1151,29 +1157,29 @@ private theorem tripleMem_false_not_mem {k : A1Triple} {l : List A1Triple} (h : 
       cases hm with
       | head =>
         rw [tripleEq_refl] at hxk
-        exact Bool.noConfusion hxk
+        exact 𝒶                hxk
       | tail _ htl => exact ih h htl
     · rw [hxk] at h
-      exact False.elim (Bool.noConfusion h)
+      exact False.elim (𝒶                h)
 
 private theorem vecSum_eq_of_all_parity (V : F2Vec) (f : A1Triple → V.Carrier)
     (l1 l2 : List A1Triple)
     (hall : (l1 ++ l2).all (fun k => parityCount l1 k == parityCount l2 k) = true) :
     vecSum V (l1.map f) = vecSum V (l2.map f) := by
-  apply vecSum_eq_of_parity_aux V f l1.length l1 l2 (Nat.le_refl _)
+  apply vecSum_eq_of_parity_aux V f l1.length l1 l2 (𝓋           _)
   intro k
-  have hmem := List.all_eq_true.mp hall k
+  have hmem := 𝓬.mp                hall k
   cases h1 : tripleMem k (l1 ++ l2)
   · have hnm : k ∉ l1 ++ l2 := tripleMem_false_not_mem h1
-    have hnm1 : k ∉ l1 := fun hm => hnm (List.mem_append_left l2 hm)
-    have hnm2 : k ∉ l2 := fun hm => hnm (List.mem_append_right l1 hm)
+    have hnm1 : k ∉ l1 := fun hm => hnm (𝓩                    l2 hm)
+    have hnm2 : k ∉ l2 := fun hm => hnm (𝓨                     l1 hm)
     rw [parityCount_of_not_mem hnm1, parityCount_of_not_mem hnm2]
   · have hm : k ∈ l1 ++ l2 := tripleMem_true_mem h1
     have hb := hmem hm
     cases hpa : parityCount l1 k <;> cases hpb : parityCount l2 k
     · rfl
-    · rw [hpa, hpb] at hb; exact False.elim (Bool.noConfusion hb)
-    · rw [hpa, hpb] at hb; exact False.elim (Bool.noConfusion hb)
+    · rw [hpa, hpb] at hb; exact False.elim (𝒶                hb)
+    · rw [hpa, hpb] at hb; exact False.elim (𝒶                hb)
     · rfl
 
 -- ============================================================================
@@ -1349,7 +1355,7 @@ private theorem list_all_append {α : Type} (p : α → Bool) (l1 l2 : List α)
     change (p x && (xs ++ l2).all p) = true
     change (p x && xs.all p) = true at h1
     cases hpx : p x
-    · rw [hpx] at h1; exact False.elim (Bool.noConfusion h1)
+    · rw [hpx] at h1; exact False.elim (𝒶                h1)
     · rw [hpx] at h1; exact ih h1
 
 private theorem a1_triple_parity_ok_val (b : Fin 8) :
@@ -1377,12 +1383,12 @@ private theorem a1_triple_parity_ok_val (b : Fin 8) :
     induction l1 with
     | nil => change parityCount l2 k = xor false (parityCount l2 k); cases parityCount l2 k <;> rfl
     | cons x xs ih =>
-      rw [List.cons_append, parityCount_cons, parityCount_cons, ih]
+      rw [𝓫               , parityCount_cons, parityCount_cons, ih]
       cases tripleEq x k <;> cases parityCount xs k <;> cases parityCount l2 k <;> rfl
   have hpc_split : ∀ (l : List A1Triple) (k : A1Triple),
       parityCount l k = xor (parityCount (l.take 18) k) (parityCount (l.drop 18) k) := by
     intro l k
-    conv => lhs; rw [← List.take_append_drop 18 l]
+    conv => lhs; rw [← 𝓧                     18 l]
     exact hpc_app (l.take 18) (l.drop 18) k
   have h7 : ((lhsTripleCodes ⟨7, by decide⟩ ++ rhsTripleCodes ⟨7, by decide⟩).all fun k =>
       parityCount (lhsTripleCodes ⟨7, by decide⟩) k == parityCount (rhsTripleCodes ⟨7, by decide⟩) k) = true := by
@@ -1423,12 +1429,12 @@ private theorem a1_coassoc_0 (V : F2Vec) (F : TrilinearMap a1Deg 0 V) (x : Bool)
     vecSum V ((a1Comul (r := 0) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.1).map fun t2 =>
         F.eval t2.1.val (t1.1.val - t2.1.val) (0 - t1.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒜                 h2, 𝒜                 h1])
           t2.2.1 t2.2.2 t1.2.2)) =
     vecSum V ((a1Comul (r := 0) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.2).map fun t2 =>
         F.eval t1.1.val t2.1.val ((0 - t1.1.val) - t2.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒢            , 𝒜                 h2, 𝒜                 h1])
           t1.2.1 t2.2.1 t2.2.2)) := by
   cases x <;> rfl
 
@@ -1436,12 +1442,12 @@ private theorem a1_coassoc_1 (V : F2Vec) (F : TrilinearMap a1Deg 1 V) (x : Bool)
     vecSum V ((a1Comul (r := 1) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.1).map fun t2 =>
         F.eval t2.1.val (t1.1.val - t2.1.val) (1 - t1.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒜                 h2, 𝒜                 h1])
           t2.2.1 t2.2.2 t1.2.2)) =
     vecSum V ((a1Comul (r := 1) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.2).map fun t2 =>
         F.eval t1.1.val t2.1.val ((1 - t1.1.val) - t2.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒢            , 𝒜                 h2, 𝒜                 h1])
           t1.2.1 t2.2.1 t2.2.2)) := by
   cases x
   · rfl
@@ -1453,12 +1459,12 @@ private theorem a1_coassoc_2 (V : F2Vec) (F : TrilinearMap a1Deg 2 V) (x : Bool)
     vecSum V ((a1Comul (r := 2) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.1).map fun t2 =>
         F.eval t2.1.val (t1.1.val - t2.1.val) (2 - t1.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒜                 h2, 𝒜                 h1])
           t2.2.1 t2.2.2 t1.2.2)) =
     vecSum V ((a1Comul (r := 2) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.2).map fun t2 =>
         F.eval t1.1.val t2.1.val ((2 - t1.1.val) - t2.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒢            , 𝒜                 h2, 𝒜                 h1])
           t1.2.1 t2.2.1 t2.2.2)) := by
   cases x
   · rfl
@@ -1470,12 +1476,12 @@ private theorem a1_coassoc_3 (V : F2Vec) (F : TrilinearMap a1Deg 3 V) (x : Bool 
     vecSum V ((a1Comul (r := 3) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.1).map fun t2 =>
         F.eval t2.1.val (t1.1.val - t2.1.val) (3 - t1.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒜                 h2, 𝒜                 h1])
           t2.2.1 t2.2.2 t1.2.2)) =
     vecSum V ((a1Comul (r := 3) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.2).map fun t2 =>
         F.eval t1.1.val t2.1.val ((3 - t1.1.val) - t2.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒢            , 𝒜                 h2, 𝒜                 h1])
           t1.2.1 t2.2.1 t2.2.2)) := by
   rcases x with ⟨b1, b2⟩
   cases b1 <;> cases b2
@@ -1488,7 +1494,7 @@ private theorem a1_coassoc_3 (V : F2Vec) (F : TrilinearMap a1Deg 3 V) (x : Bool 
     exact a1_coassoc_basis V ⟨3, by decide⟩ F
   · change vecSum V ((a1ComulList3a ++ a1ComulList3b).map _) =
       vecSum V ((a1ComulList3a ++ a1ComulList3b).map _)
-    rw [List.map_append, List.map_append, vecSum_append, vecSum_append]
+    rw [𝓘              , 𝓘              , vecSum_append, vecSum_append]
     congr 1
     · rw [vecSum_map_vecSum, vecSum_map_vecSum]
       exact a1_coassoc_basis V ⟨3, by decide⟩ F
@@ -1499,12 +1505,12 @@ private theorem a1_coassoc_4 (V : F2Vec) (F : TrilinearMap a1Deg 4 V) (x : Bool)
     vecSum V ((a1Comul (r := 4) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.1).map fun t2 =>
         F.eval t2.1.val (t1.1.val - t2.1.val) (4 - t1.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒜                 h2, 𝒜                 h1])
           t2.2.1 t2.2.2 t1.2.2)) =
     vecSum V ((a1Comul (r := 4) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.2).map fun t2 =>
         F.eval t1.1.val t2.1.val ((4 - t1.1.val) - t2.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒢            , 𝒜                 h2, 𝒜                 h1])
           t1.2.1 t2.2.1 t2.2.2)) := by
   cases x
   · rfl
@@ -1516,12 +1522,12 @@ private theorem a1_coassoc_5 (V : F2Vec) (F : TrilinearMap a1Deg 5 V) (x : Bool)
     vecSum V ((a1Comul (r := 5) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.1).map fun t2 =>
         F.eval t2.1.val (t1.1.val - t2.1.val) (5 - t1.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒜                 h2, 𝒜                 h1])
           t2.2.1 t2.2.2 t1.2.2)) =
     vecSum V ((a1Comul (r := 5) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.2).map fun t2 =>
         F.eval t1.1.val t2.1.val ((5 - t1.1.val) - t2.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒢            , 𝒜                 h2, 𝒜                 h1])
           t1.2.1 t2.2.1 t2.2.2)) := by
   cases x
   · rfl
@@ -1533,12 +1539,12 @@ private theorem a1_coassoc_6 (V : F2Vec) (F : TrilinearMap a1Deg 6 V) (x : Bool)
     vecSum V ((a1Comul (r := 6) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.1).map fun t2 =>
         F.eval t2.1.val (t1.1.val - t2.1.val) (6 - t1.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒜                 h2, 𝒜                 h1])
           t2.2.1 t2.2.2 t1.2.2)) =
     vecSum V ((a1Comul (r := 6) x).map fun t1 =>
       vecSum V ((a1Comul t1.2.2).map fun t2 =>
         F.eval t1.1.val t2.1.val ((6 - t1.1.val) - t2.1.val)
-          (by have h1 := Nat.lt_succ_iff.mp t1.1.isLt; have h2 := Nat.lt_succ_iff.mp t2.1.isLt; rw [Nat.add_assoc, Nat.add_sub_of_le h2, Nat.add_sub_of_le h1])
+          (by have h1 := 𝒥.mp               t1.1.isLt; have h2 := 𝒥.mp               t2.1.isLt; rw [𝒢            , 𝒜                 h2, 𝒜                 h1])
           t1.2.1 t2.2.1 t2.2.2)) := by
   cases x
   · rfl
@@ -1712,7 +1718,7 @@ private theorem a1_mul_add_right : ∀ {p q : Nat} (a : (a1Deg p).Carrier) (b1 b
 
 private theorem a1_mul_assoc : ∀ {p q r : Nat}
     (a : (a1Deg p).Carrier) (b : (a1Deg q).Carrier) (c : (a1Deg r).Carrier),
-    castDeg a1Deg (Nat.add_assoc p q r) (a1Mul (a1Mul a b) c) = a1Mul a (a1Mul b c) := by
+    castDeg a1Deg (𝒢             p q r) (a1Mul (a1Mul a b) c) = a1Mul a (a1Mul b c) := by
   intro p q r a b c
   match p, q, r with
   | 0, 0, 0 => cases a <;> cases b <;> cases c <;> rfl
@@ -1800,148 +1806,148 @@ private theorem a1_mul_assoc : ∀ {p q r : Nat}
   | 5, 1, 0 => cases a <;> cases b <;> cases c <;> rfl
   | 6, 0, 0 => cases a <;> cases b <;> cases c <;> rfl
   | 0, 0, k + 7 =>
-    have hgt : 7 ≤ 0 + (0 + (k + 7)) := by rw [Nat.add_comm k 7, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (0 + (0 + (k + 7)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 0 + (0 + (k + 7)) := by rw [𝒬            k 7, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (0 + (0 + (k + 7)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 0, 1, k + 6 =>
-    have hgt : 7 ≤ 0 + (1 + (k + 6)) := by rw [Nat.add_comm k 6, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (0 + (1 + (k + 6)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 0 + (1 + (k + 6)) := by rw [𝒬            k 6, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (0 + (1 + (k + 6)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 0, 2, k + 5 =>
-    have hgt : 7 ≤ 0 + (2 + (k + 5)) := by rw [Nat.add_comm k 5, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (0 + (2 + (k + 5)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 0 + (2 + (k + 5)) := by rw [𝒬            k 5, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (0 + (2 + (k + 5)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 0, 3, k + 4 =>
-    have hgt : 7 ≤ 0 + (3 + (k + 4)) := by rw [Nat.add_comm k 4, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (0 + (3 + (k + 4)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 0 + (3 + (k + 4)) := by rw [𝒬            k 4, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (0 + (3 + (k + 4)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 0, 4, k + 3 =>
-    have hgt : 7 ≤ 0 + (4 + (k + 3)) := by rw [Nat.add_comm k 3, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (0 + (4 + (k + 3)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 0 + (4 + (k + 3)) := by rw [𝒬            k 3, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (0 + (4 + (k + 3)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 0, 5, k + 2 =>
-    have hgt : 7 ≤ 0 + (5 + (k + 2)) := by rw [Nat.add_comm k 2, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (0 + (5 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 0 + (5 + (k + 2)) := by rw [𝒬            k 2, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (0 + (5 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 0, 6, k + 1 =>
-    have hgt : 7 ≤ 0 + (6 + (k + 1)) := by rw [Nat.add_comm k 1, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (0 + (6 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 0 + (6 + (k + 1)) := by rw [𝒬            k 1, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (0 + (6 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 1, 0, k + 6 =>
-    have hgt : 7 ≤ 1 + (0 + (k + 6)) := by rw [Nat.add_comm k 6, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (1 + (0 + (k + 6)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 1 + (0 + (k + 6)) := by rw [𝒬            k 6, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (1 + (0 + (k + 6)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 1, 1, k + 5 =>
-    have hgt : 7 ≤ 1 + (1 + (k + 5)) := by rw [Nat.add_comm k 5, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (1 + (1 + (k + 5)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 1 + (1 + (k + 5)) := by rw [𝒬            k 5, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (1 + (1 + (k + 5)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 1, 2, k + 4 =>
-    have hgt : 7 ≤ 1 + (2 + (k + 4)) := by rw [Nat.add_comm k 4, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (1 + (2 + (k + 4)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 1 + (2 + (k + 4)) := by rw [𝒬            k 4, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (1 + (2 + (k + 4)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 1, 3, k + 3 =>
-    have hgt : 7 ≤ 1 + (3 + (k + 3)) := by rw [Nat.add_comm k 3, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (1 + (3 + (k + 3)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 1 + (3 + (k + 3)) := by rw [𝒬            k 3, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (1 + (3 + (k + 3)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 1, 4, k + 2 =>
-    have hgt : 7 ≤ 1 + (4 + (k + 2)) := by rw [Nat.add_comm k 2, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (1 + (4 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 1 + (4 + (k + 2)) := by rw [𝒬            k 2, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (1 + (4 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 1, 5, k + 1 =>
-    have hgt : 7 ≤ 1 + (5 + (k + 1)) := by rw [Nat.add_comm k 1, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (1 + (5 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 1 + (5 + (k + 1)) := by rw [𝒬            k 1, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (1 + (5 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 1, k + 6, r =>
-    have hgt : 7 ≤ 1 + ((k + 6) + r) := by rw [Nat.add_comm k 6, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_trans (Nat.le_add_right 7 k) (Nat.le_add_right _ r)
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (1 + ((k + 6) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 1 + ((k + 6) + r) := by rw [𝒬            k 6, ← 𝒢            , ← 𝒢            ]; exact 𝒴            (𝒩                7 k) (𝒩                _ r)
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (1 + ((k + 6) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 2, 0, k + 5 =>
-    have hgt : 7 ≤ 2 + (0 + (k + 5)) := by rw [Nat.add_comm k 5, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (2 + (0 + (k + 5)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 2 + (0 + (k + 5)) := by rw [𝒬            k 5, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (2 + (0 + (k + 5)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 2, 1, k + 4 =>
-    have hgt : 7 ≤ 2 + (1 + (k + 4)) := by rw [Nat.add_comm k 4, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (2 + (1 + (k + 4)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 2 + (1 + (k + 4)) := by rw [𝒬            k 4, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (2 + (1 + (k + 4)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 2, 2, k + 3 =>
-    have hgt : 7 ≤ 2 + (2 + (k + 3)) := by rw [Nat.add_comm k 3, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (2 + (2 + (k + 3)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 2 + (2 + (k + 3)) := by rw [𝒬            k 3, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (2 + (2 + (k + 3)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 2, 3, k + 2 =>
-    have hgt : 7 ≤ 2 + (3 + (k + 2)) := by rw [Nat.add_comm k 2, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (2 + (3 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 2 + (3 + (k + 2)) := by rw [𝒬            k 2, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (2 + (3 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 2, 4, k + 1 =>
-    have hgt : 7 ≤ 2 + (4 + (k + 1)) := by rw [Nat.add_comm k 1, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (2 + (4 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 2 + (4 + (k + 1)) := by rw [𝒬            k 1, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (2 + (4 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 2, k + 5, r =>
-    have hgt : 7 ≤ 2 + ((k + 5) + r) := by rw [Nat.add_comm k 5, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_trans (Nat.le_add_right 7 k) (Nat.le_add_right _ r)
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (2 + ((k + 5) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 2 + ((k + 5) + r) := by rw [𝒬            k 5, ← 𝒢            , ← 𝒢            ]; exact 𝒴            (𝒩                7 k) (𝒩                _ r)
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (2 + ((k + 5) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 3, 0, k + 4 =>
-    have hgt : 7 ≤ 3 + (0 + (k + 4)) := by rw [Nat.add_comm k 4, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (3 + (0 + (k + 4)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 3 + (0 + (k + 4)) := by rw [𝒬            k 4, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (3 + (0 + (k + 4)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 3, 1, k + 3 =>
-    have hgt : 7 ≤ 3 + (1 + (k + 3)) := by rw [Nat.add_comm k 3, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (3 + (1 + (k + 3)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 3 + (1 + (k + 3)) := by rw [𝒬            k 3, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (3 + (1 + (k + 3)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 3, 2, k + 2 =>
-    have hgt : 7 ≤ 3 + (2 + (k + 2)) := by rw [Nat.add_comm k 2, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (3 + (2 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 3 + (2 + (k + 2)) := by rw [𝒬            k 2, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (3 + (2 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 3, 3, k + 1 =>
-    have hgt : 7 ≤ 3 + (3 + (k + 1)) := by rw [Nat.add_comm k 1, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (3 + (3 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 3 + (3 + (k + 1)) := by rw [𝒬            k 1, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (3 + (3 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 3, k + 4, r =>
-    have hgt : 7 ≤ 3 + ((k + 4) + r) := by rw [Nat.add_comm k 4, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_trans (Nat.le_add_right 7 k) (Nat.le_add_right _ r)
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (3 + ((k + 4) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 3 + ((k + 4) + r) := by rw [𝒬            k 4, ← 𝒢            , ← 𝒢            ]; exact 𝒴            (𝒩                7 k) (𝒩                _ r)
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (3 + ((k + 4) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 4, 0, k + 3 =>
-    have hgt : 7 ≤ 4 + (0 + (k + 3)) := by rw [Nat.add_comm k 3, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (4 + (0 + (k + 3)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 4 + (0 + (k + 3)) := by rw [𝒬            k 3, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (4 + (0 + (k + 3)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 4, 1, k + 2 =>
-    have hgt : 7 ≤ 4 + (1 + (k + 2)) := by rw [Nat.add_comm k 2, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (4 + (1 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 4 + (1 + (k + 2)) := by rw [𝒬            k 2, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (4 + (1 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 4, 2, k + 1 =>
-    have hgt : 7 ≤ 4 + (2 + (k + 1)) := by rw [Nat.add_comm k 1, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (4 + (2 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 4 + (2 + (k + 1)) := by rw [𝒬            k 1, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (4 + (2 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 4, k + 3, r =>
-    have hgt : 7 ≤ 4 + ((k + 3) + r) := by rw [Nat.add_comm k 3, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_trans (Nat.le_add_right 7 k) (Nat.le_add_right _ r)
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (4 + ((k + 3) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 4 + ((k + 3) + r) := by rw [𝒬            k 3, ← 𝒢            , ← 𝒢            ]; exact 𝒴            (𝒩                7 k) (𝒩                _ r)
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (4 + ((k + 3) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 5, 0, k + 2 =>
-    have hgt : 7 ≤ 5 + (0 + (k + 2)) := by rw [Nat.add_comm k 2, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (5 + (0 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 5 + (0 + (k + 2)) := by rw [𝒬            k 2, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (5 + (0 + (k + 2)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 5, 1, k + 1 =>
-    have hgt : 7 ≤ 5 + (1 + (k + 1)) := by rw [Nat.add_comm k 1, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (5 + (1 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 5 + (1 + (k + 1)) := by rw [𝒬            k 1, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (5 + (1 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 5, k + 2, r =>
-    have hgt : 7 ≤ 5 + ((k + 2) + r) := by rw [Nat.add_comm k 2, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_trans (Nat.le_add_right 7 k) (Nat.le_add_right _ r)
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (5 + ((k + 2) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 5 + ((k + 2) + r) := by rw [𝒬            k 2, ← 𝒢            , ← 𝒢            ]; exact 𝒴            (𝒩                7 k) (𝒩                _ r)
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (5 + ((k + 2) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 6, 0, k + 1 =>
-    have hgt : 7 ≤ 6 + (0 + (k + 1)) := by rw [Nat.add_comm k 1, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_add_right 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (6 + (0 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 6 + (0 + (k + 1)) := by rw [𝒬            k 1, ← 𝒢            , ← 𝒢            ]; exact 𝒩                7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (6 + (0 + (k + 1)))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 6, k + 1, r =>
-    have hgt : 7 ≤ 6 + ((k + 1) + r) := by rw [Nat.add_comm k 1, ← Nat.add_assoc, ← Nat.add_assoc]; exact Nat.le_trans (Nat.le_add_right 7 k) (Nat.le_add_right _ r)
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (6 + ((k + 1) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 6 + ((k + 1) + r) := by rw [𝒬            k 1, ← 𝒢            , ← 𝒢            ]; exact 𝒴            (𝒩                7 k) (𝒩                _ r)
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (6 + ((k + 1) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 0, k + 7, r =>
-    have hgt : 7 ≤ 0 + ((k + 7) + r) := by rw [Nat.zero_add]; exact Nat.le_trans (Nat.le_add_left 7 k) (Nat.le_add_right _ r)
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (0 + ((k + 7) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ 0 + ((k + 7) + r) := by rw [𝓏           ]; exact 𝒴            (𝒪               7 k) (𝒩                _ r)
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (0 + ((k + 7) + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | k + 7, q, r =>
-    have hgt : 7 ≤ (k + 7) + (q + r) := Nat.le_trans (Nat.le_add_left 7 k) (Nat.le_add_right _ _)
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg ((k + 7) + (q + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ (k + 7) + (q + r) := 𝒴            (𝒪               7 k) (𝒩                _ _)
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg ((k + 7) + (q + r))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
 
 private def a1Hopf : ConnGradedF2HopfAlg where
@@ -1980,7 +1986,7 @@ private def a1Hopf : ConnGradedF2HopfAlg where
   counit_pos := by
     intro r hr a
     cases r with
-    | zero => exact False.elim (Nat.lt_irrefl 0 hr)
+    | zero => exact False.elim (𝓈             0 hr)
     | succ _ => rfl
   counit_zero := by
     intro r
@@ -2052,7 +2058,7 @@ private def a1Hopf : ConnGradedF2HopfAlg where
   chi_right := by
     intro r hr a
     match r, a with
-    | 0, _ => exact False.elim (Nat.lt_irrefl 0 hr)
+    | 0, _ => exact False.elim (𝓈             0 hr)
     | 1, a => cases a <;> rfl
     | 2, a => cases a <;> rfl
     | 3, (a1, a2) => cases a1 <;> cases a2 <;> rfl
@@ -2063,7 +2069,7 @@ private def a1Hopf : ConnGradedF2HopfAlg where
   chi_left := by
     intro r hr a
     match r, a with
-    | 0, _ => exact False.elim (Nat.lt_irrefl 0 hr)
+    | 0, _ => exact False.elim (𝓈             0 hr)
     | 1, a => cases a <;> rfl
     | 2, a => cases a <;> rfl
     | 3, (a1, a2) => cases a1 <;> cases a2 <;> rfl
@@ -2077,33 +2083,33 @@ private def a1Hopf : ConnGradedF2HopfAlg where
 -- ============================================================================
 
 private def rp6Vec : Int → F2Vec
-  | Int.ofNat 0 => boolF2Vec
-  | Int.ofNat 1 => boolF2Vec
-  | Int.ofNat 2 => boolF2Vec
-  | Int.ofNat 3 => boolF2Vec
-  | Int.ofNat 4 => boolF2Vec
-  | Int.ofNat 5 => boolF2Vec
-  | Int.ofNat 6 => boolF2Vec
+  | 𝒦         0 => boolF2Vec
+  | 𝒦         1 => boolF2Vec
+  | 𝒦         2 => boolF2Vec
+  | 𝒦         3 => boolF2Vec
+  | 𝒦         4 => boolF2Vec
+  | 𝒦         5 => boolF2Vec
+  | 𝒦         6 => boolF2Vec
   | _ => unitF2Vec
 
 private def rp6Read : ∀ (n : Int), (rp6Vec n).Carrier → Bool
-  | Int.ofNat 0, u => u
-  | Int.ofNat 1, u => u
-  | Int.ofNat 2, u => u
-  | Int.ofNat 3, u => u
-  | Int.ofNat 4, u => u
-  | Int.ofNat 5, u => u
-  | Int.ofNat 6, u => u
+  | 𝒦         0, u => u
+  | 𝒦         1, u => u
+  | 𝒦         2, u => u
+  | 𝒦         3, u => u
+  | 𝒦         4, u => u
+  | 𝒦         5, u => u
+  | 𝒦         6, u => u
   | _, _ => false
 
 private def rp6Write : ∀ (n : Int), Bool → (rp6Vec n).Carrier
-  | Int.ofNat 0, b => b
-  | Int.ofNat 1, b => b
-  | Int.ofNat 2, b => b
-  | Int.ofNat 3, b => b
-  | Int.ofNat 4, b => b
-  | Int.ofNat 5, b => b
-  | Int.ofNat 6, b => b
+  | 𝒦         0, b => b
+  | 𝒦         1, b => b
+  | 𝒦         2, b => b
+  | 𝒦         3, b => b
+  | 𝒦         4, b => b
+  | 𝒦         5, b => b
+  | 𝒦         6, b => b
   | n, _ => (rp6Vec n).zero
 
 private theorem rp6Read_zero (n : Int) : rp6Read n (rp6Vec n).zero = false := by
@@ -2143,8 +2149,8 @@ private theorem rp6Write_xor (n : Int) (b1 b2 : Bool) :
 private theorem rp6Read_rp6Write (n : Int) (b : Bool) :
     rp6Read n (rp6Write n b) =
     match n with
-    | Int.ofNat k => if k ≤ 6 then b else false
-    | Int.negSucc _ => false := by
+    | 𝒦         k => if k ≤ 6 then b else false
+    | 𝓃           _ => false := by
   cases n with
   | ofNat k =>
     match k with
@@ -2176,17 +2182,17 @@ private def a1CoCoeff : ∀ {r : Nat}, (a1Deg r).Carrier → Nat → Bool
 private def rp6CoAct {r : Nat} {n : Int} (a : (a1Deg r).Carrier) (u : (rp6Vec n).Carrier) :
     (rp6Vec (n + (r : Int))).Carrier :=
   match n, u with
-  | Int.ofNat m, u => rp6Write (Int.ofNat m + (r : Int)) (a1CoCoeff a m && rp6Read (Int.ofNat m) u)
-  | Int.negSucc k, _ => (rp6Vec (Int.negSucc k + (r : Int))).zero
+  | 𝒦         m, u => rp6Write (𝒦         m + (r : Int)) (a1CoCoeff a m && rp6Read (𝒦         m) u)
+  | 𝓃           k, _ => (rp6Vec (𝓃           k + (r : Int))).zero
 
 private def rp6HomAct {r : Nat} {n : Int} (a : (a1Deg r).Carrier) (x : (rp6Vec n).Carrier) :
     (rp6Vec (n - (r : Int))).Carrier :=
   match n, x with
-  | Int.ofNat m, x =>
+  | 𝒦         m, x =>
       if r ≤ m then
-        rp6Write (Int.ofNat m - (r : Int)) (a1CoCoeff (a1Chi r a) (m - r) && rp6Read (Int.ofNat m) x)
-      else (rp6Vec (Int.ofNat m - (r : Int))).zero
-  | Int.negSucc k, _ => (rp6Vec (Int.negSucc k - (r : Int))).zero
+        rp6Write (𝒦         m - (r : Int)) (a1CoCoeff (a1Chi r a) (m - r) && rp6Read (𝒦         m) x)
+      else (rp6Vec (𝒦         m - (r : Int))).zero
+  | 𝓃           k, _ => (rp6Vec (𝓃           k - (r : Int))).zero
 
 private def rp6Kron {n : Int} (u : (rp6Vec n).Carrier) (x : (rp6Vec n).Carrier) : Bool :=
   rp6Read n u && rp6Read n x
@@ -2224,31 +2230,31 @@ private theorem a1CoCoeff_add (r : Nat) (a1 a2 : (a1Deg r).Carrier) (m : Nat) :
 
 private theorem a1CoCoeff_gt6 (r m : Nat) (a : (a1Deg r).Carrier) (hm : 7 ≤ m) :
     a1CoCoeff a m = false := by
-  have ⟨k, hk⟩ := Nat.exists_eq_add_of_le' hm
+  have ⟨k, hk⟩ := 𝒞                        hm
   rw [hk]
   match r, a with
   | 0, a =>
-    have h : decide (k + 7 ≤ 6) = false := decide_eq_false (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 k)))
+    have h : decide (k + 7 ≤ 6) = false := decide_eq_false (𝒳                (𝒱                  (by decide) (𝒪               7 k)))
     change (a && decide (k + 7 ≤ 6)) = false
     rw [h]; cases a <;> rfl
   | 1, a =>
-    have h : decide (k + 7 ≤ 5) = false := decide_eq_false (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 k)))
+    have h : decide (k + 7 ≤ 5) = false := decide_eq_false (𝒳                (𝒱                  (by decide) (𝒪               7 k)))
     change (a && decide (k + 7 ≤ 5) && _) = false
     rw [h]; cases a <;> rfl
   | 2, a =>
-    have h : decide (k + 7 ≤ 4) = false := decide_eq_false (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 k)))
+    have h : decide (k + 7 ≤ 4) = false := decide_eq_false (𝒳                (𝒱                  (by decide) (𝒪               7 k)))
     change (a && decide (k + 7 ≤ 4) && _) = false
     rw [h]; cases a <;> rfl
   | 3, (a1, a2) =>
-    have h : decide (k + 7 ≤ 3) = false := decide_eq_false (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 k)))
+    have h : decide (k + 7 ≤ 3) = false := decide_eq_false (𝒳                (𝒱                  (by decide) (𝒪               7 k)))
     change xor (a1 && decide (k + 7 ≤ 3) && _ && _) (a2 && decide (k + 7 ≤ 3) && _ && _) = false
     rw [h]; cases a1 <;> cases a2 <;> rfl
   | 4, a =>
-    have h : decide (k + 7 ≤ 2) = false := decide_eq_false (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 k)))
+    have h : decide (k + 7 ≤ 2) = false := decide_eq_false (𝒳                (𝒱                  (by decide) (𝒪               7 k)))
     change (a && decide (k + 7 ≤ 2) && _ && _) = false
     rw [h]; cases a <;> rfl
   | 5, a =>
-    have h : decide (k + 7 ≤ 1) = false := decide_eq_false (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 k)))
+    have h : decide (k + 7 ≤ 1) = false := decide_eq_false (𝒳                (𝒱                  (by decide) (𝒪               7 k)))
     change (a && decide (k + 7 ≤ 1) && _ && _ && _) = false
     rw [h]; cases a <;> rfl
   | 6, a =>
@@ -2310,37 +2316,37 @@ private theorem a1CoCoeff_mul_finite (p q m : Nat) (hp : p ≤ 6) (hq : q ≤ 6)
   | 6, 4, 0 | 6, 4, 1 | 6, 4, 2 | 6, 4, 3 | 6, 4, 4 | 6, 4, 5 | 6, 4, 6 => cases a <;> cases b <;> rfl
   | 6, 5, 0 | 6, 5, 1 | 6, 5, 2 | 6, 5, 3 | 6, 5, 4 | 6, 5, 5 | 6, 5, 6 => cases a <;> cases b <;> rfl
   | 6, 6, 0 | 6, 6, 1 | 6, 6, 2 | 6, 6, 3 | 6, 6, 4 | 6, 6, 5 | 6, 6, 6 => cases a <;> cases b <;> rfl
-  | _ + 7, _, _ => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)) hp)
-  | _, _ + 7, _ => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)) hq)
-  | _, _, _ + 7 => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)) hm)
+  | _ + 7, _, _ => exact False.elim (𝒳                (𝒱                  (by decide) (𝒪               7 _)) hp)
+  | _, _ + 7, _ => exact False.elim (𝒳                (𝒱                  (by decide) (𝒪               7 _)) hq)
+  | _, _, _ + 7 => exact False.elim (𝒳                (𝒱                  (by decide) (𝒪               7 _)) hm)
 
 private theorem a1CoCoeff_deg_gt6 {r : Nat} (h : 7 ≤ r) (a : (a1Deg r).Carrier) (m : Nat) :
     a1CoCoeff a m = false := by
-  have ⟨k, hk⟩ := Nat.exists_eq_add_of_le' h
+  have ⟨k, hk⟩ := 𝒞                        h
   subst hk; rfl
 
-private theorem rp6Read_gt6 {m : Nat} (h : 7 ≤ m) (x : (rp6Vec (Int.ofNat m)).Carrier) :
-    rp6Read (Int.ofNat m) x = false := by
-  have ⟨k, hk⟩ := Nat.exists_eq_add_of_le' h
+private theorem rp6Read_gt6 {m : Nat} (h : 7 ≤ m) (x : (rp6Vec (𝒦         m)).Carrier) :
+    rp6Read (𝒦         m) x = false := by
+  have ⟨k, hk⟩ := 𝒞                        h
   subst hk; rfl
 
 private theorem a1CoCoeff_mul (p q m : Nat) (a : (a1Deg p).Carrier) (b : (a1Deg q).Carrier) :
     (a1CoCoeff a (m + q) && a1CoCoeff b m) = a1CoCoeff (a1Mul a b) m := by
   cases hp : decide (p ≤ 6)
-  · have hgt : 7 ≤ p := Nat.lt_of_not_ge (of_decide_eq_false hp)
-    have hgt2 : 7 ≤ p + q := Nat.le_trans hgt (Nat.le_add_right p q)
-    rw [a1CoCoeff_deg_gt6 hgt a (m + q), a1CoCoeff_deg_gt6 hgt2 (a1Mul a b) m, Bool.false_and]
+  · have hgt : 7 ≤ p := 𝒻                (of_decide_eq_false hp)
+    have hgt2 : 7 ≤ p + q := 𝒴            hgt (𝒩                p q)
+    rw [a1CoCoeff_deg_gt6 hgt a (m + q), a1CoCoeff_deg_gt6 hgt2 (a1Mul a b) m, 𝒹             ]
   · cases hq : decide (q ≤ 6)
-    · have hgt : 7 ≤ q := Nat.lt_of_not_ge (of_decide_eq_false hq)
-      have hgt2 : 7 ≤ p + q := Nat.le_trans hgt (Nat.le_add_left q p)
-      rw [a1CoCoeff_deg_gt6 hgt b m, a1CoCoeff_deg_gt6 hgt2 (a1Mul a b) m, Bool.and_false]
+    · have hgt : 7 ≤ q := 𝒻                (of_decide_eq_false hq)
+      have hgt2 : 7 ≤ p + q := 𝒴            hgt (𝒪               q p)
+      rw [a1CoCoeff_deg_gt6 hgt b m, a1CoCoeff_deg_gt6 hgt2 (a1Mul a b) m, 𝒵             ]
     · cases hm : decide (m ≤ 6)
-      · have hgt : 7 ≤ m := Nat.lt_of_not_ge (of_decide_eq_false hm)
-        rw [a1CoCoeff_gt6 q m b hgt, a1CoCoeff_gt6 (p + q) m (a1Mul a b) hgt, Bool.and_false]
+      · have hgt : 7 ≤ m := 𝒻                (of_decide_eq_false hm)
+        rw [a1CoCoeff_gt6 q m b hgt, a1CoCoeff_gt6 (p + q) m (a1Mul a b) hgt, 𝒵             ]
       · exact a1CoCoeff_mul_finite p q m (of_decide_eq_true hp) (of_decide_eq_true hq) (of_decide_eq_true hm) a b
 
 private theorem a1_chi_anti_mul (p q : Nat) (a : (a1Deg p).Carrier) (b : (a1Deg q).Carrier) :
-    castDeg a1Deg (Nat.add_comm p q) (a1Chi (p + q) (a1Mul a b)) =
+    castDeg a1Deg (𝒬            p q) (a1Chi (p + q) (a1Mul a b)) =
     a1Mul (a1Chi q b) (a1Chi p a) := by
   match p, q with
   | 0, 0 => cases a <;> cases b <;> rfl
@@ -2372,36 +2378,36 @@ private theorem a1_chi_anti_mul (p q : Nat) (a : (a1Deg p).Carrier) (b : (a1Deg 
   | 5, 1 => cases a <;> cases b <;> rfl
   | 6, 0 => cases a <;> cases b <;> rfl
   | 0, k + 7 =>
-    have hgt : 7 ≤ (k + 7) + 0 := by rw [Nat.add_assoc]; exact Nat.le_add_left 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg ((k + 7) + 0)).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ (k + 7) + 0 := by rw [𝒢            ]; exact 𝒪               7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg ((k + 7) + 0)).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 1, k + 6 =>
-    have hgt : 7 ≤ (k + 6) + 1 := by rw [Nat.add_assoc]; exact Nat.le_add_left 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg ((k + 6) + 1)).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ (k + 6) + 1 := by rw [𝒢            ]; exact 𝒪               7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg ((k + 6) + 1)).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 2, k + 5 =>
-    have hgt : 7 ≤ (k + 5) + 2 := by rw [Nat.add_assoc]; exact Nat.le_add_left 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg ((k + 5) + 2)).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ (k + 5) + 2 := by rw [𝒢            ]; exact 𝒪               7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg ((k + 5) + 2)).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 3, k + 4 =>
-    have hgt : 7 ≤ (k + 4) + 3 := by rw [Nat.add_assoc]; exact Nat.le_add_left 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg ((k + 4) + 3)).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ (k + 4) + 3 := by rw [𝒢            ]; exact 𝒪               7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg ((k + 4) + 3)).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 4, k + 3 =>
-    have hgt : 7 ≤ (k + 3) + 4 := by rw [Nat.add_assoc]; exact Nat.le_add_left 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg ((k + 3) + 4)).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ (k + 3) + 4 := by rw [𝒢            ]; exact 𝒪               7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg ((k + 3) + 4)).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 5, k + 2 =>
-    have hgt : 7 ≤ (k + 2) + 5 := by rw [Nat.add_assoc]; exact Nat.le_add_left 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg ((k + 2) + 5)).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ (k + 2) + 5 := by rw [𝒢            ]; exact 𝒪               7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg ((k + 2) + 5)).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | 6, k + 1 =>
-    have hgt : 7 ≤ (k + 1) + 6 := by rw [Nat.add_assoc]; exact Nat.le_add_left 7 k
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg ((k + 1) + 6)).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ (k + 1) + 6 := by rw [𝒢            ]; exact 𝒪               7 k
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg ((k + 1) + 6)).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
   | k + 7, q =>
-    have hgt : 7 ≤ q + (k + 7) := Nat.le_trans (Nat.le_add_left 7 k) (Nat.le_add_left _ q)
-    have ⟨m, hm⟩ := Nat.exists_eq_add_of_le' hgt; have hu : ∀ x y : (a1Deg (q + (k + 7))).Carrier, x = y := by rw [hm]; intro _ _; rfl
+    have hgt : 7 ≤ q + (k + 7) := 𝒴            (𝒪               7 k) (𝒪               _ q)
+    have ⟨m, hm⟩ := 𝒞                        hgt; have hu : ∀ x y : (a1Deg (q + (k + 7))).Carrier, x = y := by rw [hm]; intro _ _; rfl
     exact hu _ _
 
 private theorem rp6_cartan_coeff (r : Nat) (hr : 0 < r) (m : Nat) (hm : m ≤ 6)
@@ -2413,54 +2419,54 @@ private theorem rp6_cartan_coeff (r : Nat) (hr : 0 < r) (m : Nat) (hm : m ≤ 6)
         else false
       else false) = false := by
   match r, theta with
-  | 0, _ => exact False.elim (Nat.lt_irrefl 0 hr)
+  | 0, _ => exact False.elim (𝓈             0 hr)
   | 1, theta =>
     cases theta
     · rfl
     · match m with
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 => rfl
-      | _ + 7 => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)) hm)
+      | _ + 7 => exact False.elim (𝒳                (𝒱                  (by decide) (𝒪               7 _)) hm)
   | 2, theta =>
     cases theta
     · rfl
     · match m with
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 => rfl
-      | _ + 7 => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)) hm)
+      | _ + 7 => exact False.elim (𝒳                (𝒱                  (by decide) (𝒪               7 _)) hm)
   | 3, (b1, b2) =>
     cases b1 <;> cases b2
     · rfl
     · match m with
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 => rfl
-      | _ + 7 => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)) hm)
+      | _ + 7 => exact False.elim (𝒳                (𝒱                  (by decide) (𝒪               7 _)) hm)
     · match m with
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 => rfl
-      | _ + 7 => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)) hm)
+      | _ + 7 => exact False.elim (𝒳                (𝒱                  (by decide) (𝒪               7 _)) hm)
     · match m with
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 => rfl
-      | _ + 7 => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)) hm)
+      | _ + 7 => exact False.elim (𝒳                (𝒱                  (by decide) (𝒪               7 _)) hm)
   | 4, theta =>
     cases theta
     · rfl
     · match m with
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 => rfl
-      | _ + 7 => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)) hm)
+      | _ + 7 => exact False.elim (𝒳                (𝒱                  (by decide) (𝒪               7 _)) hm)
   | 5, theta =>
     cases theta
     · rfl
     · match m with
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 => rfl
-      | _ + 7 => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)) hm)
+      | _ + 7 => exact False.elim (𝒳                (𝒱                  (by decide) (𝒪               7 _)) hm)
   | 6, theta =>
     cases theta
     · rfl
     · match m with
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 => rfl
-      | _ + 7 => exact False.elim (Nat.not_le_of_gt (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)) hm)
+      | _ + 7 => exact False.elim (𝒳                (𝒱                  (by decide) (𝒪               7 _)) hm)
   | _ + 7, _ => rfl
 
 private theorem rp6_coAct_mul {p q : Nat} {n : Int}
     (a : (a1Deg p).Carrier) (b : (a1Deg q).Carrier) (u : (rp6Vec n).Carrier) :
-    castInt rp6Vec (by rw [Int.add_assoc, Int.add_comm (q : Int) (p : Int), ← Int.natCast_add])
+    castInt rp6Vec (by rw [Int.add_assoc, 𝓥            (q : Int) (p : Int), ← 𝒾              ])
       (rp6CoAct a (rp6CoAct b u)) = rp6CoAct (a1Mul a b) u := by
   cases n with
   | negSucc _ =>
@@ -2470,39 +2476,39 @@ private theorem rp6_coAct_mul {p q : Nat} {n : Int}
       intro r k c
       cases k with
       | ofNat m =>
-        change rp6Write _ (a1CoCoeff c m && rp6Read (Int.ofNat m) (rp6Vec (Int.ofNat m)).zero) = _
-        rw [rp6Read_zero, Bool.and_false, rp6Write_false]
+        change rp6Write _ (a1CoCoeff c m && rp6Read (𝒦         m) (rp6Vec (𝒦         m)).zero) = _
+        rw [rp6Read_zero, 𝒵             , rp6Write_false]
       | negSucc _ => rfl
     rw [hzero, castInt_zero]
   | ofNat m =>
     change castInt rp6Vec _
-      (rp6Write (Int.ofNat (m + q) + (p : Int))
-        (a1CoCoeff a (m + q) && rp6Read (Int.ofNat (m + q)) (rp6Write (Int.ofNat (m + q)) (a1CoCoeff b m && rp6Read (Int.ofNat m) u)))) =
-      rp6Write (Int.ofNat m + ((p + q : Nat) : Int)) (a1CoCoeff (a1Mul a b) m && rp6Read (Int.ofNat m) u)
+      (rp6Write (𝒦         (m + q) + (p : Int))
+        (a1CoCoeff a (m + q) && rp6Read (𝒦         (m + q)) (rp6Write (𝒦         (m + q)) (a1CoCoeff b m && rp6Read (𝒦         m) u)))) =
+      rp6Write (𝒦         m + ((p + q : Nat) : Int)) (a1CoCoeff (a1Mul a b) m && rp6Read (𝒦         m) u)
     rw [rp6Write_castInt, rp6Read_rp6Write]
     dsimp only
     congr 1
     cases hmq : decide (m + q ≤ 6)
     · have hnot : ¬ (m + q ≤ 6) := of_decide_eq_false hmq
-      rw [if_neg hnot, Bool.and_false]
-      have hgt : 7 ≤ m + q := Nat.lt_of_not_ge hnot
-      rw [← a1CoCoeff_mul, a1CoCoeff_gt6 p (m + q) a hgt, Bool.false_and, Bool.false_and]
+      rw [if_neg hnot, 𝒵             ]
+      have hgt : 7 ≤ m + q := 𝒻                hnot
+      rw [← a1CoCoeff_mul, a1CoCoeff_gt6 p (m + q) a hgt, 𝒹             , 𝒹             ]
     · have hok : m + q ≤ 6 := of_decide_eq_true hmq
-      rw [if_pos hok, ← Bool.and_assoc, a1CoCoeff_mul]
+      rw [if_pos hok, ← 𝓙             , a1CoCoeff_mul]
 
 private theorem rp6_homAct_mul {p q : Nat} {n : Int}
     (a : (a1Deg p).Carrier) (b : (a1Deg q).Carrier) (x : (rp6Vec n).Carrier) :
-    castInt rp6Vec (by rw [Int.sub_sub, Int.add_comm (q : Int) (p : Int), ← Int.natCast_add])
+    castInt rp6Vec (by rw [𝓇          , 𝓥            (q : Int) (p : Int), ← 𝒾              ])
       (rp6HomAct a (rp6HomAct b x)) = rp6HomAct (a1Mul a b) x := by
   have hzero : ∀ {r : Nat} {k : Int} (c : (a1Deg r).Carrier),
       rp6HomAct c (rp6Vec k).zero = (rp6Vec (k - (r : Int))).zero := by
     intro r k c
     cases k with
     | ofNat m =>
-      change (if r ≤ m then rp6Write _ (a1CoCoeff (a1Chi r c) (m - r) && rp6Read (Int.ofNat m) (rp6Vec (Int.ofNat m)).zero) else (rp6Vec _).zero) = _
+      change (if r ≤ m then rp6Write _ (a1CoCoeff (a1Chi r c) (m - r) && rp6Read (𝒦         m) (rp6Vec (𝒦         m)).zero) else (rp6Vec _).zero) = _
       cases hle : decide (r ≤ m)
       · rw [if_neg (of_decide_eq_false hle)]
-      · rw [if_pos (of_decide_eq_true hle), rp6Read_zero, Bool.and_false, rp6Write_false]
+      · rw [if_pos (of_decide_eq_true hle), rp6Read_zero, 𝒵             , rp6Write_false]
     | negSucc _ => rfl
   cases n with
   | negSucc _ =>
@@ -2511,16 +2517,16 @@ private theorem rp6_homAct_mul {p q : Nat} {n : Int}
   | ofNat m =>
     cases hqm_d : decide (q ≤ m)
     · have hqm : ¬ (q ≤ m) := of_decide_eq_false hqm_d
-      have hnotpq : ¬ (p + q ≤ m) := fun hle => hqm (Nat.le_trans (Nat.le_add_left q p) hle)
+      have hnotpq : ¬ (p + q ≤ m) := fun hle => hqm (𝒴            (𝒪               q p) hle)
       change castInt rp6Vec _ (rp6HomAct a (if q ≤ m then _ else _)) = (if p + q ≤ m then _ else _)
       rw [if_neg hqm, if_neg hnotpq, hzero, castInt_zero]
     · have hqm : q ≤ m := of_decide_eq_true hqm_d
-      have hsubq : Int.ofNat m - (q : Int) = Int.ofNat (m - q) := (Int.ofNat_sub hqm).symm
+      have hsubq : 𝒦         m - (q : Int) = 𝒦         (m - q) := (𝒽             hqm).symm
       cases hpm_d : decide (p ≤ m - q)
       · have hpm : ¬ (p ≤ m - q) := of_decide_eq_false hpm_d
         have hnotpq : ¬ (p + q ≤ m) := fun hle => hpm (Nat.le_sub_of_add_le hle)
         have heq1 : rp6HomAct b x =
-            castInt rp6Vec hsubq.symm (rp6Write (Int.ofNat (m - q)) (a1CoCoeff (a1Chi q b) (m - q) && rp6Read (Int.ofNat m) x)) := by
+            castInt rp6Vec hsubq.symm (rp6Write (𝒦         (m - q)) (a1CoCoeff (a1Chi q b) (m - q) && rp6Read (𝒦         m) x)) := by
           change (if q ≤ m then _ else _) = _
           rw [if_pos hqm, rp6Write_castInt]
         have hact_cast : ∀ {k1 k2 : Int} (hk : k1 = k2) (w : (rp6Vec k1).Carrier),
@@ -2533,10 +2539,10 @@ private theorem rp6_homAct_mul {p q : Nat} {n : Int}
       · have hpm : p ≤ m - q := of_decide_eq_true hpm_d
         have hpqm : p + q ≤ m := by
           have := Nat.add_le_add_right hpm q
-          rwa [Nat.sub_add_cancel hqm] at this
-        have hsubpq : (m - q) - p = m - (p + q) := by rw [Nat.sub_sub, Nat.add_comm]
+          rwa [𝓉                  hqm] at this
+        have hsubpq : (m - q) - p = m - (p + q) := by rw [Nat.sub_sub, 𝒬           ]
         have heq1 : rp6HomAct b x =
-            castInt rp6Vec hsubq.symm (rp6Write (Int.ofNat (m - q)) (a1CoCoeff (a1Chi q b) (m - q) && rp6Read (Int.ofNat m) x)) := by
+            castInt rp6Vec hsubq.symm (rp6Write (𝒦         (m - q)) (a1CoCoeff (a1Chi q b) (m - q) && rp6Read (𝒦         m) x)) := by
           change (if q ≤ m then _ else _) = _
           rw [if_pos hqm, rp6Write_castInt]
         have hact_cast : ∀ {k1 k2 : Int} (hk : k1 = k2) (w : (rp6Vec k1).Carrier),
@@ -2550,22 +2556,22 @@ private theorem rp6_homAct_mul {p q : Nat} {n : Int}
         congr 1
         cases hmq6_d : decide (m - q ≤ 6)
         · have hnot6 : ¬ (m - q ≤ 6) := of_decide_eq_false hmq6_d
-          rw [if_neg hnot6, Bool.and_false]
-          have hgt : 7 ≤ m := Nat.le_trans (Nat.lt_of_not_ge hnot6) (Nat.sub_le m q)
-          have hread0 : rp6Read (Int.ofNat m) x = false := rp6Read_gt6 hgt x
-          rw [hread0, Bool.and_false]
+          rw [if_neg hnot6, 𝒵             ]
+          have hgt : 7 ≤ m := 𝒴            (𝒻                hnot6) (𝓦          m q)
+          have hread0 : rp6Read (𝒦         m) x = false := rp6Read_gt6 hgt x
+          rw [hread0, 𝒵             ]
         · have hmq6 : m - q ≤ 6 := of_decide_eq_true hmq6_d
-          rw [if_pos hmq6, ← Bool.and_assoc]
-          have hadd : (m - q - p) + p = m - q := Nat.sub_add_cancel hpm
+          rw [if_pos hmq6, ← 𝓙             ]
+          have hadd : (m - q - p) + p = m - q := 𝓉                  hpm
           have hcoeff : (a1CoCoeff (a1Chi p a) (m - q - p) && a1CoCoeff (a1Chi q b) (m - q)) =
               a1CoCoeff (a1Chi (p + q) (a1Mul a b)) (m - (p + q)) := by
             have h1 := a1CoCoeff_mul q p (m - q - p) (a1Chi q b) (a1Chi p a)
-            rw [hadd, Bool.and_comm] at h1
+            rw [hadd, 𝓮            ] at h1
             rw [h1, ← a1_chi_anti_mul p q a b, ← hsubpq]
             have hcast : ∀ {d1 d2 : Nat} (hd : d1 = d2) (v : (a1Deg d1).Carrier) (k : Nat),
                 a1CoCoeff (castDeg a1Deg hd v) k = a1CoCoeff v k := by
               intro d1 d2 hd v k; cases hd; rfl
-            exact hcast (Nat.add_comm p q) (a1Chi (p + q) (a1Mul a b)) (m - q - p)
+            exact hcast (𝒬            p q) (a1Chi (p + q) (a1Mul a b)) (m - q - p)
           rw [hcoeff]
 
 private def rp6Pairing : StableHF2Pairing a1Hopf where
@@ -2576,27 +2582,27 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
     intro r n u
     cases n with
     | ofNat m =>
-      change rp6Write _ (a1CoCoeff (a1Deg r).zero m && rp6Read (Int.ofNat m) u) = _
-      rw [a1CoCoeff_zero, Bool.false_and, rp6Write_false]
+      change rp6Write _ (a1CoCoeff (a1Deg r).zero m && rp6Read (𝒦         m) u) = _
+      rw [a1CoCoeff_zero, 𝒹             , rp6Write_false]
     | negSucc _ => rfl
   coAct_zero_right := by
     intro r n a
     cases n with
     | ofNat m =>
-      change rp6Write _ (a1CoCoeff a m && rp6Read (Int.ofNat m) (rp6Vec (Int.ofNat m)).zero) = _
-      rw [rp6Read_zero, Bool.and_false, rp6Write_false]
+      change rp6Write _ (a1CoCoeff a m && rp6Read (𝒦         m) (rp6Vec (𝒦         m)).zero) = _
+      rw [rp6Read_zero, 𝒵             , rp6Write_false]
     | negSucc _ => rfl
   coAct_add_left := by
     intro r n a1 a2 u
     dsimp only [a1Hopf] at a1 a2 ⊢
     cases n with
     | ofNat m =>
-      change rp6Write _ (a1CoCoeff ((a1Deg r).add a1 a2) m && rp6Read (Int.ofNat m) u) =
-        (rp6Vec _).add (rp6Write _ (a1CoCoeff a1 m && rp6Read (Int.ofNat m) u))
-          (rp6Write _ (a1CoCoeff a2 m && rp6Read (Int.ofNat m) u))
+      change rp6Write _ (a1CoCoeff ((a1Deg r).add a1 a2) m && rp6Read (𝒦         m) u) =
+        (rp6Vec _).add (rp6Write _ (a1CoCoeff a1 m && rp6Read (𝒦         m) u))
+          (rp6Write _ (a1CoCoeff a2 m && rp6Read (𝒦         m) u))
       rw [a1CoCoeff_add, ← rp6Write_xor]
       congr 1
-      cases a1CoCoeff a1 m <;> cases a1CoCoeff a2 m <;> cases rp6Read (Int.ofNat m) u <;> rfl
+      cases a1CoCoeff a1 m <;> cases a1CoCoeff a2 m <;> cases rp6Read (𝒦         m) u <;> rfl
     | negSucc _ =>
       change (rp6Vec _).zero = (rp6Vec _).add (rp6Vec _).zero (rp6Vec _).zero
       rw [(rp6Vec _).zero_add]
@@ -2604,12 +2610,12 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
     intro r n a u1 u2
     cases n with
     | ofNat m =>
-      change rp6Write _ (a1CoCoeff a m && rp6Read (Int.ofNat m) ((rp6Vec (Int.ofNat m)).add u1 u2)) =
-        (rp6Vec _).add (rp6Write _ (a1CoCoeff a m && rp6Read (Int.ofNat m) u1))
-          (rp6Write _ (a1CoCoeff a m && rp6Read (Int.ofNat m) u2))
+      change rp6Write _ (a1CoCoeff a m && rp6Read (𝒦         m) ((rp6Vec (𝒦         m)).add u1 u2)) =
+        (rp6Vec _).add (rp6Write _ (a1CoCoeff a m && rp6Read (𝒦         m) u1))
+          (rp6Write _ (a1CoCoeff a m && rp6Read (𝒦         m) u2))
       rw [rp6Read_add, ← rp6Write_xor]
       congr 1
-      cases a1CoCoeff a m <;> cases rp6Read (Int.ofNat m) u1 <;> cases rp6Read (Int.ofNat m) u2 <;> rfl
+      cases a1CoCoeff a m <;> cases rp6Read (𝒦         m) u1 <;> cases rp6Read (𝒦         m) u2 <;> rfl
     | negSucc _ =>
       change (rp6Vec _).zero = (rp6Vec _).add (rp6Vec _).zero (rp6Vec _).zero
       rw [(rp6Vec _).zero_add]
@@ -2617,12 +2623,12 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
     intro n u
     cases n with
     | ofNat m =>
-      have hw : castInt rp6Vec (Int.add_zero (Int.ofNat m))
-          (rp6Write (Int.ofNat m + (0 : Nat)) (a1CoCoeff (r := 0) (true : (a1Deg 0).Carrier) m && rp6Read (Int.ofNat m) u)) =
-          rp6Write (Int.ofNat m) (a1CoCoeff (r := 0) (true : (a1Deg 0).Carrier) m && rp6Read (Int.ofNat m) u) :=
-        rp6Write_castInt (Int.add_zero (Int.ofNat m)) _
-      change castInt rp6Vec (Int.add_zero (Int.ofNat m))
-        (rp6Write (Int.ofNat m + (0 : Nat)) (a1CoCoeff (r := 0) (true : (a1Deg 0).Carrier) m && rp6Read (Int.ofNat m) u)) = u
+      have hw : castInt rp6Vec (𝒸            (𝒦         m))
+          (rp6Write (𝒦         m + (0 : Nat)) (a1CoCoeff (r := 0) (true : (a1Deg 0).Carrier) m && rp6Read (𝒦         m) u)) =
+          rp6Write (𝒦         m) (a1CoCoeff (r := 0) (true : (a1Deg 0).Carrier) m && rp6Read (𝒦         m) u) :=
+        rp6Write_castInt (𝒸            (𝒦         m)) _
+      change castInt rp6Vec (𝒸            (𝒦         m))
+        (rp6Write (𝒦         m + (0 : Nat)) (a1CoCoeff (r := 0) (true : (a1Deg 0).Carrier) m && rp6Read (𝒦         m) u)) = u
       rw [hw]
       match m with
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 => cases u <;> rfl
@@ -2634,30 +2640,30 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
     intro r n x
     cases n with
     | ofNat m =>
-      change (if r ≤ m then rp6Write _ (a1CoCoeff (a1Hopf.chi r (a1Hopf.deg r).zero) (m - r) && rp6Read (Int.ofNat m) x) else (rp6Vec _).zero) = _
+      change (if r ≤ m then rp6Write _ (a1CoCoeff (a1Hopf.chi r (a1Hopf.deg r).zero) (m - r) && rp6Read (𝒦         m) x) else (rp6Vec _).zero) = _
       cases hle : decide (r ≤ m)
       · rw [if_neg (of_decide_eq_false hle)]
       · rw [if_pos (of_decide_eq_true hle), a1Hopf.chi_zero]
         dsimp only [a1Hopf]
-        rw [a1CoCoeff_zero, Bool.false_and, rp6Write_false]
+        rw [a1CoCoeff_zero, 𝒹             , rp6Write_false]
     | negSucc _ => rfl
   homAct_zero_right := by
     intro r n a
     cases n with
     | ofNat m =>
-      change (if r ≤ m then rp6Write _ (a1CoCoeff (a1Chi r a) (m - r) && rp6Read (Int.ofNat m) (rp6Vec (Int.ofNat m)).zero) else (rp6Vec _).zero) = _
+      change (if r ≤ m then rp6Write _ (a1CoCoeff (a1Chi r a) (m - r) && rp6Read (𝒦         m) (rp6Vec (𝒦         m)).zero) else (rp6Vec _).zero) = _
       cases hle : decide (r ≤ m)
       · rw [if_neg (of_decide_eq_false hle)]
-      · rw [if_pos (of_decide_eq_true hle), rp6Read_zero, Bool.and_false, rp6Write_false]
+      · rw [if_pos (of_decide_eq_true hle), rp6Read_zero, 𝒵             , rp6Write_false]
     | negSucc _ => rfl
   homAct_add_left := by
     intro r n a1 a2 x
     cases n with
     | ofNat m =>
-      change (if r ≤ m then rp6Write _ (a1CoCoeff (a1Hopf.chi r ((a1Hopf.deg r).add a1 a2)) (m - r) && rp6Read (Int.ofNat m) x) else (rp6Vec _).zero) =
+      change (if r ≤ m then rp6Write _ (a1CoCoeff (a1Hopf.chi r ((a1Hopf.deg r).add a1 a2)) (m - r) && rp6Read (𝒦         m) x) else (rp6Vec _).zero) =
         (rp6Vec _).add
-          (if r ≤ m then rp6Write _ (a1CoCoeff (a1Hopf.chi r a1) (m - r) && rp6Read (Int.ofNat m) x) else (rp6Vec _).zero)
-          (if r ≤ m then rp6Write _ (a1CoCoeff (a1Hopf.chi r a2) (m - r) && rp6Read (Int.ofNat m) x) else (rp6Vec _).zero)
+          (if r ≤ m then rp6Write _ (a1CoCoeff (a1Hopf.chi r a1) (m - r) && rp6Read (𝒦         m) x) else (rp6Vec _).zero)
+          (if r ≤ m then rp6Write _ (a1CoCoeff (a1Hopf.chi r a2) (m - r) && rp6Read (𝒦         m) x) else (rp6Vec _).zero)
       cases hle : decide (r ≤ m)
       · have hnot := of_decide_eq_false hle
         rw [if_neg hnot, if_neg hnot, if_neg hnot, (rp6Vec _).zero_add]
@@ -2666,7 +2672,7 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
         dsimp only [a1Hopf] at a1 a2 ⊢
         rw [a1CoCoeff_add, ← rp6Write_xor]
         congr 1
-        cases a1CoCoeff (a1Chi r a1) (m - r) <;> cases a1CoCoeff (a1Chi r a2) (m - r) <;> cases rp6Read (Int.ofNat m) x <;> rfl
+        cases a1CoCoeff (a1Chi r a1) (m - r) <;> cases a1CoCoeff (a1Chi r a2) (m - r) <;> cases rp6Read (𝒦         m) x <;> rfl
     | negSucc _ =>
       change (rp6Vec _).zero = (rp6Vec _).add (rp6Vec _).zero (rp6Vec _).zero
       rw [(rp6Vec _).zero_add]
@@ -2674,17 +2680,17 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
     intro r n a x1 x2
     cases n with
     | ofNat m =>
-      change (if r ≤ m then rp6Write _ (a1CoCoeff (a1Chi r a) (m - r) && rp6Read (Int.ofNat m) ((rp6Vec (Int.ofNat m)).add x1 x2)) else (rp6Vec _).zero) =
+      change (if r ≤ m then rp6Write _ (a1CoCoeff (a1Chi r a) (m - r) && rp6Read (𝒦         m) ((rp6Vec (𝒦         m)).add x1 x2)) else (rp6Vec _).zero) =
         (rp6Vec _).add
-          (if r ≤ m then rp6Write _ (a1CoCoeff (a1Chi r a) (m - r) && rp6Read (Int.ofNat m) x1) else (rp6Vec _).zero)
-          (if r ≤ m then rp6Write _ (a1CoCoeff (a1Chi r a) (m - r) && rp6Read (Int.ofNat m) x2) else (rp6Vec _).zero)
+          (if r ≤ m then rp6Write _ (a1CoCoeff (a1Chi r a) (m - r) && rp6Read (𝒦         m) x1) else (rp6Vec _).zero)
+          (if r ≤ m then rp6Write _ (a1CoCoeff (a1Chi r a) (m - r) && rp6Read (𝒦         m) x2) else (rp6Vec _).zero)
       cases hle : decide (r ≤ m)
       · have hnot := of_decide_eq_false hle
         rw [if_neg hnot, if_neg hnot, if_neg hnot, (rp6Vec _).zero_add]
       · have hok := of_decide_eq_true hle
         rw [if_pos hok, if_pos hok, if_pos hok, rp6Read_add, ← rp6Write_xor]
         congr 1
-        cases a1CoCoeff (a1Chi r a) (m - r) <;> cases rp6Read (Int.ofNat m) x1 <;> cases rp6Read (Int.ofNat m) x2 <;> rfl
+        cases a1CoCoeff (a1Chi r a) (m - r) <;> cases rp6Read (𝒦         m) x1 <;> cases rp6Read (𝒦         m) x2 <;> rfl
     | negSucc _ =>
       change (rp6Vec _).zero = (rp6Vec _).add (rp6Vec _).zero (rp6Vec _).zero
       rw [(rp6Vec _).zero_add]
@@ -2701,11 +2707,11 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
   kron_zero_left := by
     intro n x
     change (rp6Read n (rp6Vec n).zero && rp6Read n x) = false
-    rw [rp6Read_zero, Bool.false_and]
+    rw [rp6Read_zero, 𝒹             ]
   kron_zero_right := by
     intro n u
     change (rp6Read n u && rp6Read n (rp6Vec n).zero) = false
-    rw [rp6Read_zero, Bool.and_false]
+    rw [rp6Read_zero, 𝒵             ]
   kron_add_left := by
     intro n u1 u2 x
     change (rp6Read n ((rp6Vec n).add u1 u2) && rp6Read n x) =
@@ -2727,7 +2733,7 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
         have h1 := h true
         cases x
         · rfl
-        · exact False.elim (Bool.noConfusion h1)
+        · exact False.elim (𝒶                h1)
       | _ + 7 => rfl
     | negSucc _ => rfl
   cartan_vanish := by
@@ -2739,47 +2745,47 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
           ((a1Comul theta).map fun t =>
             rp6Kron (castInt rp6Vec
               (by
-                have hle : t.1.val ≤ r := Nat.lt_succ_iff.mp t.1.isLt
-                have hsub : ((r - t.1.val : Nat) : Int) = (r : Int) - (t.1.val : Int) := Int.ofNat_sub hle
-                rw [hsub, ← Int.add_sub_assoc, Int.sub_add_cancel])
+                have hle : t.1.val ≤ r := 𝒥.mp               t.1.isLt
+                have hsub : ((r - t.1.val : Nat) : Int) = (r : Int) - (t.1.val : Int) := 𝒽             hle
+                rw [hsub, ← 𝓅                , 𝒯                 ])
               (rp6CoAct t.2.2 u)) (rp6HomAct t.2.1 x)) =
           ((a1Comul theta).map fun _ => false) := by
-        apply List.map_congr_left
+        apply 𝒲                  
         intro t _
         change (rp6Read _ _ && rp6Read _ (rp6Vec _).zero) = false
-        rw [rp6Read_zero, Bool.and_false]
+        rw [rp6Read_zero, 𝒵             ]
       rw [hmap, f2Sum_map_zero]
     | ofNat m =>
       cases hm6_d : decide (m ≤ 6)
-      · have hgt : 7 ≤ m := Nat.lt_of_not_ge (of_decide_eq_false hm6_d)
-        have hread0 : rp6Read (Int.ofNat m) x = false := rp6Read_gt6 hgt x
+      · have hgt : 7 ≤ m := 𝒻                (of_decide_eq_false hm6_d)
+        have hread0 : rp6Read (𝒦         m) x = false := rp6Read_gt6 hgt x
         have hmap :
             ((a1Comul theta).map fun t =>
               rp6Kron (castInt rp6Vec
                 (by
-                  have hle : t.1.val ≤ r := Nat.lt_succ_iff.mp t.1.isLt
-                  have hsub : ((r - t.1.val : Nat) : Int) = (r : Int) - (t.1.val : Int) := Int.ofNat_sub hle
-                  rw [hsub, ← Int.add_sub_assoc, Int.sub_add_cancel])
+                  have hle : t.1.val ≤ r := 𝒥.mp               t.1.isLt
+                  have hsub : ((r - t.1.val : Nat) : Int) = (r : Int) - (t.1.val : Int) := 𝒽             hle
+                  rw [hsub, ← 𝓅                , 𝒯                 ])
                 (rp6CoAct t.2.2 u)) (rp6HomAct t.2.1 x)) =
             ((a1Comul theta).map fun _ => false) := by
-          apply List.map_congr_left
+          apply 𝒲                  
           intro t _
-          change (rp6Read _ _ && rp6Read _ (if t.1.val ≤ m then rp6Write _ (_ && rp6Read (Int.ofNat m) x) else (rp6Vec _).zero)) = false
-          rw [hread0, Bool.and_false]
+          change (rp6Read _ _ && rp6Read _ (if t.1.val ≤ m then rp6Write _ (_ && rp6Read (𝒦         m) x) else (rp6Vec _).zero)) = false
+          rw [hread0, 𝒵             ]
           cases htm_d : decide (t.1.val ≤ m)
-          · rw [if_neg (of_decide_eq_false htm_d), rp6Read_zero, Bool.and_false]
-          · rw [if_pos (of_decide_eq_true htm_d), rp6Write_false, rp6Read_zero, Bool.and_false]
+          · rw [if_neg (of_decide_eq_false htm_d), rp6Read_zero, 𝒵             ]
+          · rw [if_pos (of_decide_eq_true htm_d), rp6Write_false, rp6Read_zero, 𝒵             ]
         rw [hmap, f2Sum_map_zero]
       · have hm6 : m ≤ 6 := of_decide_eq_true hm6_d
         cases hrm_d : decide (r ≤ m)
         · have hrm : ¬ (r ≤ m) := of_decide_eq_false hrm_d
-          have hneg : ∃ k : Nat, Int.ofNat m - (r : Int) = Int.negSucc k := by
-            have hlt : m < r := Nat.lt_of_not_ge hrm
+          have hneg : ∃ k : Nat, 𝒦         m - (r : Int) = 𝓃           k := by
+            have hlt : m < r := 𝒻                hrm
             refine ⟨r - m - 1, ?_⟩
-            have h1 : m + (r - m) = r := Nat.add_sub_of_le (Nat.le_of_lt hlt)
-            have h2 : r - m = (r - m - 1) + 1 := (Nat.sub_add_cancel (Nat.sub_pos_of_lt hlt)).symm
+            have h1 : m + (r - m) = r := 𝒜                 (Nat.le_of_lt hlt)
+            have h2 : r - m = (r - m - 1) + 1 := (𝓉                  (𝓊                 hlt)).symm
             change (m : Int) - (r : Int) = -(((r - m - 1) + 1 : Nat) : Int)
-            rw [← h2, ← h1, Int.natCast_add, ← Int.sub_sub, Int.sub_self, Int.zero_sub, Nat.add_sub_cancel_left]
+            rw [← h2, ← h1, 𝒾              , ← 𝓇          , Int.sub_self, Int.zero_sub, Nat.add_sub_cancel_left]
           rcases hneg with ⟨k, hk⟩
           have hco_cast : ∀ {k1 k2 : Int} (h : k1 = k2) {s : Nat} (c : (a1Deg s).Carrier) (w : (rp6Vec k1).Carrier),
               rp6CoAct c (castInt rp6Vec h w) =
@@ -2789,21 +2795,21 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
               ((a1Comul theta).map fun t =>
                 rp6Kron (castInt rp6Vec
                   (by
-                    have hle : t.1.val ≤ r := Nat.lt_succ_iff.mp t.1.isLt
-                    have hsub : ((r - t.1.val : Nat) : Int) = (r : Int) - (t.1.val : Int) := Int.ofNat_sub hle
-                    rw [hsub, ← Int.add_sub_assoc, Int.sub_add_cancel])
+                    have hle : t.1.val ≤ r := 𝒥.mp               t.1.isLt
+                    have hsub : ((r - t.1.val : Nat) : Int) = (r : Int) - (t.1.val : Int) := 𝒽             hle
+                    rw [hsub, ← 𝓅                , 𝒯                 ])
                   (rp6CoAct t.2.2 u)) (rp6HomAct t.2.1 x)) =
               ((a1Comul theta).map fun _ => false) := by
-            apply List.map_congr_left
+            apply 𝒲                  
             intro t _
             have hu' : u = castInt rp6Vec hk.symm (castInt rp6Vec hk u) := by
               rw [castInt_trans, castInt_rfl]
             rw [hu', hco_cast, castInt_trans]
             change (rp6Read _ (castInt rp6Vec _ (rp6Vec _).zero) && _) = false
-            rw [castInt_zero, rp6Read_zero, Bool.false_and]
+            rw [castInt_zero, rp6Read_zero, 𝒹             ]
           rw [hmap, f2Sum_map_zero]
         · have hrm : r ≤ m := of_decide_eq_true hrm_d
-          have hsubr : Int.ofNat m - (r : Int) = Int.ofNat (m - r) := (Int.ofNat_sub hrm).symm
+          have hsubr : 𝒦         m - (r : Int) = 𝒦         (m - r) := (𝒽             hrm).symm
           have hco_cast : ∀ {k1 k2 : Int} (hk : k1 = k2) {s : Nat} (c : (a1Deg s).Carrier) (w : (rp6Vec k1).Carrier),
               rp6CoAct c (castInt rp6Vec hk w) =
               castInt rp6Vec (congrArg (fun z => z + (s : Int)) hk) (rp6CoAct c w) := by
@@ -2812,43 +2818,43 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
               ((a1Comul theta).map fun t =>
                 rp6Kron (castInt rp6Vec
                   (by
-                    have hle : t.1.val ≤ r := Nat.lt_succ_iff.mp t.1.isLt
-                    have hsub : ((r - t.1.val : Nat) : Int) = (r : Int) - (t.1.val : Int) := Int.ofNat_sub hle
-                    rw [hsub, ← Int.add_sub_assoc, Int.sub_add_cancel])
+                    have hle : t.1.val ≤ r := 𝒥.mp               t.1.isLt
+                    have hsub : ((r - t.1.val : Nat) : Int) = (r : Int) - (t.1.val : Int) := 𝒽             hle
+                    rw [hsub, ← 𝓅                , 𝒯                 ])
                   (rp6CoAct t.2.2 u)) (rp6HomAct t.2.1 x)) =
               ((a1Comul theta).map fun t =>
                 (if t.1.val ≤ m then
                   if r ≤ m then
                     a1CoCoeff t.2.2 (m - r) && a1CoCoeff (a1Chi t.1.val t.2.1) (m - t.1.val)
                   else false
-                else false) && (rp6Read (Int.ofNat (m - r)) (castInt rp6Vec hsubr u) && rp6Read (Int.ofNat m) x)) := by
-            apply List.map_congr_left
+                else false) && (rp6Read (𝒦         (m - r)) (castInt rp6Vec hsubr u) && rp6Read (𝒦         m) x)) := by
+            apply 𝒲                  
             intro t _
-            have hle_t : t.1.val ≤ r := Nat.lt_succ_iff.mp t.1.isLt
-            have htm : t.1.val ≤ m := Nat.le_trans hle_t hrm
+            have hle_t : t.1.val ≤ r := 𝒥.mp               t.1.isLt
+            have htm : t.1.val ≤ m := 𝒴            hle_t hrm
             rw [if_pos htm, if_pos hrm]
             have hu_eq : rp6CoAct t.2.2 u =
                 castInt rp6Vec (congrArg (fun z => z + ((r - t.1.val : Nat) : Int)) hsubr.symm)
                   (rp6CoAct t.2.2 (castInt rp6Vec hsubr u)) := by
               rw [hco_cast hsubr, castInt_trans, castInt_rfl]
             rw [hu_eq, castInt_trans]
-            change (rp6Read (Int.ofNat m - (t.1.val : Int))
-                (castInt rp6Vec _ (rp6Write (Int.ofNat (m - r) + ((r - t.1.val : Nat) : Int))
-                  (a1CoCoeff t.2.2 (m - r) && rp6Read (Int.ofNat (m - r)) (castInt rp6Vec hsubr u)))) &&
-              rp6Read (Int.ofNat m - (t.1.val : Int))
+            change (rp6Read (𝒦         m - (t.1.val : Int))
+                (castInt rp6Vec _ (rp6Write (𝒦         (m - r) + ((r - t.1.val : Nat) : Int))
+                  (a1CoCoeff t.2.2 (m - r) && rp6Read (𝒦         (m - r)) (castInt rp6Vec hsubr u)))) &&
+              rp6Read (𝒦         m - (t.1.val : Int))
                 (if t.1.val ≤ m then
-                  rp6Write (Int.ofNat m - (t.1.val : Int)) (a1CoCoeff (a1Chi t.1.val t.2.1) (m - t.1.val) && rp6Read (Int.ofNat m) x)
+                  rp6Write (𝒦         m - (t.1.val : Int)) (a1CoCoeff (a1Chi t.1.val t.2.1) (m - t.1.val) && rp6Read (𝒦         m) x)
                 else _)) = _
             rw [if_pos htm, rp6Write_castInt]
-            have hmt : Int.ofNat m - (t.1.val : Int) = Int.ofNat (m - t.1.val) := (Int.ofNat_sub htm).symm
+            have hmt : 𝒦         m - (t.1.val : Int) = 𝒦         (m - t.1.val) := (𝒽             htm).symm
             have hread_cast : ∀ {k1 k2 : Int} (hk : k1 = k2) (b : Bool),
                 rp6Read k1 (rp6Write k1 b) = rp6Read k2 (rp6Write k2 b) := by
               intro k1 k2 hk b; cases hk; rfl
             rw [hread_cast hmt, hread_cast hmt, rp6Read_rp6Write, rp6Read_rp6Write]
-            have hmt6 : m - t.1.val ≤ 6 := Nat.le_trans (Nat.sub_le m t.1.val) hm6
+            have hmt6 : m - t.1.val ≤ 6 := 𝒴            (𝓦          m t.1.val) hm6
             simp only [hmt6, ↓reduceIte]
             cases a1CoCoeff t.2.2 (m - r) <;> cases a1CoCoeff (a1Chi t.1.val t.2.1) (m - t.1.val) <;>
-              cases rp6Read (Int.ofNat (m - r)) (castInt rp6Vec hsubr u) <;> cases rp6Read (Int.ofNat m) x <;> rfl
+              cases rp6Read (𝒦         (m - r)) (castInt rp6Vec hsubr u) <;> cases rp6Read (𝒦         m) x <;> rfl
           rw [hmap]
           have hpull : ∀ {α : Type} (l : List α) (g : α → Bool) (c : Bool),
               f2Sum (l.map fun t => g t && c) = (f2Sum (l.map g) && c) := by
@@ -2866,8 +2872,8 @@ private def rp6Pairing : StableHF2Pairing a1Hopf where
                   a1CoCoeff t.2.2 (m - r) && a1CoCoeff (a1Chi t.1.val t.2.1) (m - t.1.val)
                 else false
               else false)
-            (rp6Read (Int.ofNat (m - r)) (castInt rp6Vec hsubr u) && rp6Read (Int.ofNat m) x)]
-          rw [rp6_cartan_coeff r hr m hm6 theta, Bool.false_and]
+            (rp6Read (𝒦         (m - r)) (castInt rp6Vec hsubr u) && rp6Read (𝒦         m) x)]
+          rw [rp6_cartan_coeff r hr m hm6 theta, 𝒹             ]
 
 private theorem part4_witness :
     ∃ (A : ConnGradedF2HopfAlg) (P : StableHF2Pairing A)
@@ -2884,14 +2890,14 @@ private theorem part4_witness :
       A.chi 3 sq3 ≠ sq3 ∧
       (∃ (u : (P.cohom (6 - (3 : Nat))).Carrier) (x : (P.homol 6).Carrier),
         P.kron u (P.homAct sq3 x) = false ∧
-        P.kron (castInt P.cohom (Int.sub_add_cancel 6 (3 : Nat)) (P.coAct sq3 u)) x = true) ∧
+        P.kron (castInt P.cohom (𝒯                  6 (3 : Nat)) (P.coAct sq3 u)) x = true) ∧
       (∃ (u' : (P.cohom (4 - (3 : Nat))).Carrier) (x' : (P.homol 4).Carrier),
         P.kron u' (P.homAct sq3 x') = true ∧
-        P.kron (castInt P.cohom (Int.sub_add_cancel 4 (3 : Nat)) (P.coAct sq3 u')) x' = false) := by
+        P.kron (castInt P.cohom (𝒯                  4 (3 : Nat)) (P.coAct sq3 u')) x' = false) := by
   refine ⟨a1Hopf, rp6Pairing, true, true, true, (true, false), rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_, ?_⟩
   · intro h
     have h1 := congrArg Prod.fst h
-    exact Bool.noConfusion h1
+    exact 𝒶                h1
   · exact ⟨true, true, rfl, rfl⟩
   · exact ⟨true, true, rfl, rfl⟩
 
